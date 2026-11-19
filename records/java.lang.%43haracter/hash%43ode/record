@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Character/hashCode
 source src/java/lang/Character.vs
 span sha256:dfa475feaa4a043c05517916dfa0e37a6cf66ca31c0e543217762d436d7984b0 26
+order 1006981
 module fn fn.wasm sha256:5cc3eb58d1a7365d35b35b9b7afdf7dade45de765a2d91e0d6e0863129b3da66 1155 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"

@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/copy
 source src/java/util/Collections.vs
 span sha256:337425e6330bca860f3fdb410475e489f246a1384a3e846a4df29e35fd4a5057 303
+order 1007347
 module fn fn.wasm sha256:452b91f1a374b101e8572b246f4dbfd7b908730aa0d04c9027f5a371cdd9f645 5198 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"

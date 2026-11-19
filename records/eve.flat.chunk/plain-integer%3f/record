@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/plain-integer?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:90375c61c67298eecb077911db05d469f28d74c6b4cc19cec02974e6f9322641 774
+order 1009114
 module fn fn.wasm sha256:03a6f6ccb3794f713ccf26d2a11b0150cdfe47f84faa6a439b08b39a260292e0 3346 kind=1 arity=65
 leaf fn 0 "vs.core/num-integer?"
 leaf fn 1 "clojure.lang/BigInt"

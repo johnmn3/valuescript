@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractList/-first-or-throw
 source src/java/util/AbstractList.vs
 span sha256:016b4e830352a23a6cde3690297db14308fb1b7e96a02126513dc23fece34b61 127
+order 1007172
 module fn fn.wasm sha256:048819d21bb439980a0ddf7c52aa0ebb3f01d3a408ce86a04134c33293b3ea04 665 kind=1 arity=65
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"

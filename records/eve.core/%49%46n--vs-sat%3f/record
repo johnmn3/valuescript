@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IFn--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:e2a52e8ccbc6810d7113a5b2173654126cca8e4e04487b168fbaf8cbd7089ade 55
+order 1008053
 module fn fn.wasm sha256:d6ab15d6d2d3939988fbfc4d45c6c85cc9146244ebded6cbfa0583ed60a5f36b 2743 kind=1 arity=65
 module clo-be81fdbcdf3a8768 clo-be81fdbcdf3a8768.wasm sha256:e36134c1e01a25b6813bbf40af6792632bbb763617a4b3f53e09e2a364c17cb9 5198 kind=1 cid=clo-be81fdbcdf3a8768 capc=0 argc=1 arity=65
 module clo-a1b267df5c5d82ac clo-a1b267df5c5d82ac.wasm sha256:8b69f863b603240495ca195f452ccfdc0748e84a84020b28de96b6f57d746a96 5200 kind=1 cid=clo-a1b267df5c5d82ac capc=0 argc=2 arity=66

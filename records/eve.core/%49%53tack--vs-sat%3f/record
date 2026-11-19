@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IStack--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:4cf8f2b36f01d116be7b661485fba79d62722e58c0855380899f5e58cfb43610 49
+order 1008084
 module fn fn.wasm sha256:829e88bf319ea5275edd4fd62f458b6d8e508846df72aef7fb0ee3cbaa2a56a8 2746 kind=1 arity=65
 module clo-0622d20b21cf9994 clo-0622d20b21cf9994.wasm sha256:930bf362ae637f1740a31b3478d6f4b92e0eeaeaab3d37a1692be803789c09ae 5205 kind=1 cid=clo-0622d20b21cf9994 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

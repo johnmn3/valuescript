@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/-key
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:70b7cfdd201d23b95f2fec9c9d1c9b2eb0acf65b162b8904f55a0ce6b7c073e9 51
+order 1008155
 module fn fn.wasm sha256:f48d02c580693e41d0e2d4f9f8ff7a6566280f780cbc65933e9625a90bcf81f6 411 kind=1 arity=65
 module clo-aa83b412182fbd3e clo-aa83b412182fbd3e.wasm sha256:cba0069110a0061553845eee99204217eb3e15c7289c89fe34efb9516b037ae9 5213 kind=1 cid=clo-aa83b412182fbd3e capc=0 argc=1 arity=65
 leaf fn 0 "eve.core/IMapEntry--vs-t--key"

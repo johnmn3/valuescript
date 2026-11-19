@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IMap--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:69aa15c7316d2b0527a9c889227fd9bded83796d56c1a13cab31d7daaad4148d 37
+order 1008077
 module fn fn.wasm sha256:6ef5b7423737d7ac8adc53ba3c5a81f9b5575bf6e029c85a35b17ab152366a43 2744 kind=1 arity=65
 module clo-2462a213044dd01c clo-2462a213044dd01c.wasm sha256:77b34de02690ce8e1786a0fec94149fa51136e40f6a87b094acf1dd8b8be977d 5203 kind=1 cid=clo-2462a213044dd01c capc=0 argc=2 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"

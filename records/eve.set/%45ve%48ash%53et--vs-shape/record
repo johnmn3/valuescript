@@ -2,6 +2,7 @@ vs-record 1
 name eve.set/EveHashSet--vs-shape
 source vendor/eve/src/eve/set.cljc
 span sha256:ae25a4c7e4407539801eba87ab5d100563527e19660165aa80c98f1ef94ff100 4569
+order 2
 module value value.wasm sha256:a1f9855a550ef45b84305b43826b4e2c0899fcb0b3af3fdbd643ac746d487288 495 kind=2
 module meta meta.wasm sha256:3012034587f10979d9a2b31427c01aadc16b748f954088f38eb02b176e9a17a6 415 kind=0
 module meta.1 meta.1.wasm sha256:55e88e30e0777a95064d4f2cd41c7e6a32c2807ce9d5737c83f539ae66b8993d 675 kind=0

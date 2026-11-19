@@ -2,6 +2,7 @@ vs-record 1
 name vs.mmap/truncate!
 source src/vs/mmap.vs
 span sha256:ed855b3e582628b35877e589346508830b32050406ef551647770817f12c924e 367
+order 1008454
 module fn fn.wasm sha256:6decb0137b4f1c667a5ea0d3b6cfd48ff0b6d697f8eb397576745f406b922444 1034 kind=1 arity=66
 leaf fn 0 "\x02:path"
 leaf fn 1 "get"

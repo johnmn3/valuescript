@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Arrays/compare
 source src/java/util/Arrays.vs
 span sha256:e190eb3e6e050be5494f9acd8436b1b7bc072c29228026b18bf6712a3f36a47c 185
+order 1000374
 module fn fn.wasm sha256:8158fd1e613e9d2d4db110133e2bc9997e03c4d1c99bd15abda2c2dd83849731 1992 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:396e40636466ac6e50041e3a61ddcc3f478dca70707c16678b9e808d68782b2e 2016 kind=1 arity=67
 leaf fn 0 "identical?"

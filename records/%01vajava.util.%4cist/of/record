@@ -2,6 +2,7 @@ vs-record 1
 name vajava.util.List/of
 source src/java/util/List.vs
 span sha256:367f3a2b5d7892ff855198cb02aba11cdc59b69d086425a50494610c63ed634d 326
+order 1006933
 module fn fn.wasm sha256:dfb55b146e52986943e551d66a067b64d6502eabf526a3533b95ce43ceaeaf6b 875 kind=1 arity=67
 leaf fn 0 "concat"
 leaf fn 1 "seq"

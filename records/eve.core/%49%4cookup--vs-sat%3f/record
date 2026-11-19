@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ILookup--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:2da0ea00b4596aa44a8028a38682cf4c7f466b44f1a28833cae86e21b6c769cf 53
+order 1008022
 module fn fn.wasm sha256:3daebe2f7e1a28b707388b1237c3a6f0d4c533aa871bae66d7118eafeb885d71 2747 kind=1 arity=65
 module clo-2c1d5f4a854088e8 clo-2c1d5f4a854088e8.wasm sha256:4973851d262324eea3ba58b75be381b2c0bec4df4385bcda1cae5df58910a9fd 5212 kind=1 cid=clo-2c1d5f4a854088e8 capc=0 argc=2 arity=66
 module clo-012f02872ee6e4bc clo-012f02872ee6e4bc.wasm sha256:5e264616bea4ead2e86e68793c9ccd1229602b81047056dc6f3609eaad538c65 5214 kind=1 cid=clo-012f02872ee6e4bc capc=0 argc=3 arity=67

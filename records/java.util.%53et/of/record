@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Set/of
 source src/java/util/Set.vs
 span sha256:edb6c3ab560719d53876e3272ffd0fde6732a9a315182235f3d0caee3f91f782 282
+order 1006905
 module fn fn.wasm sha256:d53172d29d836c11535ba3112578982383b04ffaafa3a4c71d45a431411afc1e 367 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:180ef91f6b36d485fcac44f749c605603be208e2ae55f3f1e3860dd08551a9b1 920 kind=1 arity=65
 leaf fn 0 "vs.core/rt-setof-own"

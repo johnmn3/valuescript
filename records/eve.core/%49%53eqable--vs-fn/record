@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ISeqable--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:7f8b1db98bedba9a4bafaa5137bab1597920dd54ca97d0be05123d6888a59788 33
+order 1008025
 module fn fn.wasm sha256:89f0905eac404b8357cb7fc571e2c0acf137b6ac94d8e01c75b56f5a6334571e 5168 kind=1 arity=66
 leaf fn 0 "eve.core/ISeqable"
 leaf fn 1 "lookup-value"

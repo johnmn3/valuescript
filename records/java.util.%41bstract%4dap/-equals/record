@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-equals
 source src/java/util/AbstractMap.vs
 span sha256:942aa4d542e2e5bfc80665b19bbd25887ec142ad0ae1f58dfc619b4d8d09c9df 372
+order 1000192
 module fn fn.wasm sha256:349808983d045d4a8c31fa6bcf6a6ab5a0e4f6b31817ee2cdc7779545d1b534a 2560 kind=1 arity=66
 module clo-0b866db043babd10 clo-0b866db043babd10.wasm sha256:fb1c045100a9a963f862ae7e3a3534e5254e977ec07735a9594145b95357a613 2490 kind=1 cid=clo-0b866db043babd10 capc=0 argc=2 arity=66
 leaf fn 0 "identical?"

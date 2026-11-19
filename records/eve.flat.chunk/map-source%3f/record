@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/map-source?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:93e5c7eb683ad345a3945f2b33edfd27f20563be138979c5e9b7a87bdfc08820 577
+order 1009251
 module fn fn.wasm sha256:487935cb936feaa1c1b27258b3b1983108bb656b06ff9c22344498acd428acd8 5210 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/IMapSource"
 leaf fn 1 "vs.core/prog-h-type-object"

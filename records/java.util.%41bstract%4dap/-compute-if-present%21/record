@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-compute-if-present!
 source src/java/util/AbstractMap.vs
 span sha256:e1e7ed4bc27b6c862f80200c86fe1bb423aeb9c08fe85e98ce99c1a050c53acb 223
+order 1006923
 module fn fn.wasm sha256:61546daf9604d0d71b1ac2f1210cf9a5c3ff8789522e6361e3085214978f5813 2858 kind=1 arity=67
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"

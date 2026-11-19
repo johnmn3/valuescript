@@ -2,6 +2,7 @@ vs-record 1
 name eve.list/empty-list
 source vendor/eve/src/eve/list.cljc
 span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
+order 6
 module fn fn.wasm sha256:7d663ca8d3731dfcc44a8cd637d81e995356191c01e4ed09c08688fd0047cd31 786 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:5dae5f5c31688342c21fa384315a1b67b2e78f27ec66cb97a62f98e1dee61f4a 515 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"

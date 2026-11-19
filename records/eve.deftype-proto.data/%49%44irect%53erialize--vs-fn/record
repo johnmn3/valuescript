@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/IDirectSerialize--vs-fn
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:9008303b9a64ce61dba41b19e9b8ce9e4aa90a825fc375c22e03ac3c75e757ec 59
+order 1007705
 module fn fn.wasm sha256:e704b24fc47aad2ff3c2c7bc2675cc406f2318ac616ee0e525a61f6c8d878447 5234 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.data/IDirectSerialize"
 leaf fn 1 "lookup-value"

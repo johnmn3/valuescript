@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IStack--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:4cf8f2b36f01d116be7b661485fba79d62722e58c0855380899f5e58cfb43610 49
+order 1008083
 module fn fn.wasm sha256:8a7289605904a78f2fb92edc78c2b56abaddb2925ac1a6e8e90c52096c3a71bf 5162 kind=1 arity=66
 leaf fn 0 "eve.core/IStack"
 leaf fn 1 "lookup-value"

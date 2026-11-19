@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IMeta--vs-t--meta
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:28eedc76e08708b758f51964428138ae5eeaa92a7dac0ba3b940b7546a725e45 31
+order 4
 module value value.wasm sha256:0eceec29f57e9cac3df33f337ae5dc73e736b7ad68eed6cc4ef11f6832b98115 409 kind=2
 module meta meta.wasm sha256:c3d0277907eeb5e9251c2aa18e149886c20e6a113a961e9ac38bccfe88726752 413 kind=0
 module meta.1 meta.1.wasm sha256:36d25a5b24a7238ee8b4afa4177450cab61d2815473c5c76f91d53142e379dda 486 kind=0

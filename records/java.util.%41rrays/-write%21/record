@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Arrays/-write!
 source src/java/util/Arrays.vs
 span sha256:69d390b53ff611113c8d48f3efc4e3fc8746bbcd7bda4956ace3cb8449a85e55 112
+order 1007090
 module fn fn.wasm sha256:6e9e27a1832cc0c6cd3382c9692eed9d982e897a961faf819149a992774ee553 738 kind=1 arity=67
 leaf fn 0 "vector"
 leaf fn 1 "lookup-value"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat-io/utf8
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:f4edf15e5a789d6041240b439a129b8d194e9a5c77a7954b50ee595995084b73 2428
+order 1008773
 module fn fn.wasm sha256:2dfb36bfd3a010eca5cd6890085ef69aa888eac31674bdc7981bf80d7a0c8f68 1496 kind=1 arity=67
 leaf fn 0 "eve.encoding/-cell"
 leaf fn 1 "lookup-value"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IComparable--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8c42c37c07c10fa2fa3b86da274ea0c5bfec44546300bbc2eb6c53fc527b64f9 42
+order 1008112
 module fn fn.wasm sha256:b34be82f48d2eb4b3ae1c7ae4c75175701a46b3bcd92a1a3c2a93965039d6604 2751 kind=1 arity=65
 module clo-f64f0d217584d7fc clo-f64f0d217584d7fc.wasm sha256:4ee25755b7a8b997bc02432e7184d2490bd933e62437d9bfc4f7eb41ffa0b13b 5225 kind=1 cid=clo-f64f0d217584d7fc capc=0 argc=2 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IFlatHandle--vs-fn
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d20ad0016ae35981840ab4f94c983d2cb2335c05d4a89b6a4435774bf36f89ae 152
+order 1009087
 module fn fn.wasm sha256:0129d85a6817a9aa1cc7d7cf1be087406d39e8d8cd2b794c8e03433d6b06abf9 5195 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/IFlatHandle"
 leaf fn 1 "lookup-value"

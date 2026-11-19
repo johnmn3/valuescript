@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/find-method*
 source src/vs/interop.vs
 span sha256:962f0aea4e9454951243138113cbf4aa2a4d6446876ef9646da676b69eff8647 315
+order 1000189
 module fn fn.wasm sha256:2c7a54bdd57363733085c045ef6d1ff3cba5eb1931dba3d98e2774d9a69982e9 1495 kind=1 arity=66
 leaf fn 0 "vs.interop/linearize"
 leaf fn 1 "empty?"

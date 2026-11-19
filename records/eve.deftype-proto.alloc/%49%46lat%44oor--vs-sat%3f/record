@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/IFlatDoor--vs-sat?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:567d1006c3ea49f69c8595a936e3eaaa5787e6589d1f874d554ede25176ea749 645
+order 1008541
 module fn fn.wasm sha256:a886c34d838237d9011e31b365df8a98ced824b4b83acb4b1e79dc039973a3c2 2764 kind=1 arity=65
 module clo-01351c91401c0a6b clo-01351c91401c0a6b.wasm sha256:c3b7726346b8658e6911dd21b0198f65e076ed6d09ee08cb1f6542bf6c036930 5278 kind=1 cid=clo-01351c91401c0a6b capc=0 argc=2 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"

@@ -2,6 +2,7 @@ vs-record 1
 name java.util.UUID/-signed32
 source src/java/util/UUID.vs
 span sha256:802fbd08d4a8bc038bed47c46471b58f191d7c37699f8f328bc249b623edf879 62
+order 1006812
 module fn fn.wasm sha256:c018ec2e81fcf63256894a28b9d431eb455ffc3e1bbdda2e194aec47209159d6 468 kind=1 arity=65
 layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

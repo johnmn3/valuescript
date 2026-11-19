@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.Murmur3/hashLong
 source src/clojure/lang/Murmur3.vs
 span sha256:68efe80ecd12b39b40652fad3835360e12d254e98bb5b050fcf92ca4a5fba3fb 221
+order 1000529
 module fn fn.wasm sha256:5f4e3691c8f6c40812211a676a9e5b5a98f8bbfef870ff1068d05934db51ac9c 2980 kind=1 arity=65
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-litkind"

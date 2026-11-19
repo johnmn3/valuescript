@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Long/toHexString
 source src/java/lang/Long.vs
 span sha256:f85088c433a18734b500b7feedb4d0c8a59e4b64b59254978287c8924d88677c 67
+order 1007204
 module fn fn.wasm sha256:4e9faaf9f8a4fcf646c813e5e3fd7756b3e77cf57fce67e3d878d12c26f80cd5 3586 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "

@@ -2,6 +2,7 @@ vs-record 1
 name eve.set/EveHashSet-type-id--dispose
 source vendor/eve/src/eve/set.cljc
 span sha256:37fbfc57f6206b5bcae351e74a9c63fb0bddbf14e2d11bde8b31266dbfbba0e3 388
+order 1010092
 module fn fn.wasm sha256:f04d03d59717593ea3402c5eda53c0c865dc86972454990ef9702b8f0973dac4 2304 kind=1 arity=66
 leaf fn 0 "eve.set/EveHashSet--vs-shape"
 leaf fn 1 "lookup-value"

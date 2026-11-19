@@ -2,6 +2,7 @@ vs-record 1
 name eve.rseq/__form1
 source vendor/eve/src/eve/rseq.cljc
 span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+order 32
 module meta meta.wasm sha256:d322cde0f4944d61abff20febf1aad94994da80bdde0de022f37ccee53cf4e8a 478 kind=0
 leaf meta 0 "eve.rseq/RSeq"
 leaf meta 1 "lookup-value"

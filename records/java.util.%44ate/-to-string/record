@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Date/-to-string
 source src/java/util/Date.vs
 span sha256:45a6958f6f13971d015c5fb6ec91793af71dfc5e1a548ec5db4e3f22389f7a4b 542
+order 1006733
 module fn fn.wasm sha256:0e5f16031164229a613482105eb3111267fbfc48efc1d1493a3b097a4e450422 5583 kind=1 arity=65
 leaf fn 0 "java.util.TimeZone/-default"
 leaf fn 1 "lookup-value"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/-notify-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
+order 1008350
 module fn fn.wasm sha256:a92f660ca2f7d765ec31b223ab948d6b3f774742fb4fb1608b1ae9e618be60b5 423 kind=1 arity=67
 module clo-bf086b2af0339eb3 clo-bf086b2af0339eb3.wasm sha256:e312c6ef4be01946cf80bc4478951e42cb15ea6007ee876536017a887627d2d5 5225 kind=1 cid=clo-bf086b2af0339eb3 capc=0 argc=1 arity=65
 leaf fn 0 "eve.mem/IMemRegion--vs-t--notify-i32!"

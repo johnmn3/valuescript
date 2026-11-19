@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Number/decode-integral!
 source src/java/lang/Number.vs
 span sha256:d5bf47aeb0349491b6c4a561b534995e457c767087dad19dc67277a95e39fda5 1630
+order 1007006
 module fn fn.wasm sha256:aa95567a11f1be4bebe7751657cf870443803f6106a0dce6e8c4f013d998e2f4 4056 kind=1 arity=69
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

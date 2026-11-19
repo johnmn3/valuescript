@@ -2,6 +2,7 @@ vs-record 1
 name eve.rseq/->RSeq
 source vendor/eve/src/eve/rseq.cljc
 span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+order 1009480
 module fn fn.wasm sha256:89e449dafa3c5fb3768470f9ac3ce45e27e40c07262d6c648dadab8c82b2c2b7 580 kind=1 arity=67
 module clo-f0b11e63902599b3 clo-f0b11e63902599b3.wasm sha256:f6511d4d4143b0c976f055dadb0b9aa5d6199b430bfc1e8277f39d9acb15071e 567 kind=1 cid=clo-f0b11e63902599b3 capc=0 argc=1 arity=65
 module clo-a997368bb6b92f01 clo-a997368bb6b92f01.wasm sha256:a97fa9522444967ac9fc61dce822728220e6bdbc6a0d60ec08b6d351bcdcf292 375 kind=1 cid=clo-a997368bb6b92f01 capc=2 argc=1 arity=67

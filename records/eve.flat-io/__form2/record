@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat-io/__form2
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:f4edf15e5a789d6041240b439a129b8d194e9a5c77a7954b50ee595995084b73 2428
+order 16
 module meta meta.wasm sha256:01d6256e25036e976823ff257c4c2227d36aa79f380302c4c1951dee3966dde7 756 kind=0
 leaf meta 0 "eve.flat-io/utf8"
 leaf meta 1 "vs.core/rt-var-of-fn"

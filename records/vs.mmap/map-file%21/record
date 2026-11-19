@@ -2,6 +2,7 @@ vs-record 1
 name vs.mmap/map-file!
 source src/vs/mmap.vs
 span sha256:3b09fba5b906cddc1453c42ae695a080059b5ebba370c655cbdd4077224f7c28 324
+order 1005191
 module fn fn.wasm sha256:c3c283a286fe833ea754cb8a0e998487b08a899b5075f3f5e2d9576ffb8f513f 523 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:5e71eb4f14cd4ab84837a7e3486bf7bd9ef33b872498e31cb7f4b56251554f25 2309 kind=1 arity=67
 module clo-7c307ecaebbfe9c9 clo-7c307ecaebbfe9c9.wasm sha256:b5aa5801cde68334cd908068e8b9dd1f74a14c4ddbc08cc389cc58fa30151774 4438 kind=1 cid=clo-7c307ecaebbfe9c9 capc=2 argc=0 arity=66

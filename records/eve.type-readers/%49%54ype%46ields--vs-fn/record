@@ -2,6 +2,7 @@ vs-record 1
 name eve.type-readers/ITypeFields--vs-fn
 source vendor/eve/src/eve/type_readers.cljc
 span sha256:e1f793347b2aa653cb435eaeffc8b675ea273c8669ea66e48949712790ef2791 95
+order 1007876
 module fn fn.wasm sha256:a6aebfde7753e4575d717e5f866b71552d21823de71acd16020c1bd8b5ba788f 5201 kind=1 arity=66
 leaf fn 0 "eve.type-readers/ITypeFields"
 leaf fn 1 "lookup-value"

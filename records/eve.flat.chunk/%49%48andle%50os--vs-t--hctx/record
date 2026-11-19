@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IHandlePos--vs-t--hctx
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:02fcdc64670d9a9b3b87d01b71ee3c1d410d933485f894d344aa7541221b5e05 48
+order 4
 module value value.wasm sha256:2f7b80b384bbe9f19e343b0cf15072a3e4cc04aea0a7241faa865fb1ca359b70 420 kind=2
 module meta meta.wasm sha256:609bfa975ee82426a8c03269b424c432926e50f1c92c19961954e8ee5a1a5a85 424 kind=0
 module meta.1 meta.1.wasm sha256:44b61f9c0ee14afc98fb318f1a395911252a8c4f088b08160c70c2b0351aad95 497 kind=0

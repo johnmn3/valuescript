@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/IRetireDiff--vs-sat?
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:d8cbb014155aaa45b05be2c2ce3a8d9507f18e75f9613595a10d6be2d1167ca2 642
+order 1007722
 module fn fn.wasm sha256:7c679a9f57cc6536a4234412726687146e015e68241a82beab75073db388b5ef 2765 kind=1 arity=65
 module clo-6982a9922a595d07 clo-6982a9922a595d07.wasm sha256:7aa3d1af5ebfc13ada18891a2a4a028be2222ab0b474c4c7460972190541eea3 5271 kind=1 cid=clo-6982a9922a595d07 capc=0 argc=2 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"

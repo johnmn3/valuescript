@@ -2,6 +2,7 @@ vs-record 1
 name eve.array/IEveArray--vs-t--subtype
 source vendor/eve/src/eve/array.cljc
 span sha256:13b68f870fd34063fe89b0679c5e907e14e3ace1d18b67e462989e4979af6ff6 605
+order 4
 module value value.wasm sha256:30509e49c95932559635bd677f6c58b66c9feb8b6ee500f06f0a14486e563d0f 417 kind=2
 module meta meta.wasm sha256:f06b388303e06f749d93c8e76f82a93da8de82db6b5ecd8859eee3312b7b86e5 421 kind=0
 module meta.1 meta.1.wasm sha256:66592520b84034e8fff90cc5798b0828b78bfed7f55912c223832750163967fe 494 kind=0

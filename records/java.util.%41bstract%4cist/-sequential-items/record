@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractList/-sequential-items
 source src/java/util/AbstractList.vs
 span sha256:c83d72cedf1d180ee3d918fe3f66564a6816c722e118080b655900b3d00a4023 319
+order 1000367
 module fn fn.wasm sha256:47cd49ac74fe797c584bfdecbf07d2db205b1bd3b5106449ccf020795d452922 4090 kind=1 arity=65
 module clo-c001b09fe48a67ee clo-c001b09fe48a67ee.wasm sha256:89c070667e987e98d5e924ad88b1343106849fa8ee7031ef90e87deaa46b5c94 1525 kind=1 cid=clo-c001b09fe48a67ee capc=0 argc=2 arity=66
 module clo-2f4adf9cc3b0df6e clo-2f4adf9cc3b0df6e.wasm sha256:986b9d4b58b7004b7da5e0797acec0d3eb3f799bab34be02dbcbe423ed8cf651 1729 kind=1 cid=clo-2f4adf9cc3b0df6e capc=0 argc=2 arity=66

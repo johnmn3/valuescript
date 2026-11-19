@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/ISabpType--vs-fn
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:1270a9ccb144d4abac65eedd8737d0ef7eb8a77ad19a605dbdfc8e884662cd5c 49
+order 1007725
 module fn fn.wasm sha256:37aaca41910d6740fffb6b2e2959a8a950a434510fc3f431a53455948f85d954 5213 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.data/ISabpType"
 leaf fn 1 "lookup-value"

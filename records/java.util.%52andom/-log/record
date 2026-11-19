@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Random/-log
 source src/java/util/Random.vs
 span sha256:660ab1ecfde9cf39adca8f2c0922d42b99a9c6797131a13b760cb3261120c1e5 1261
+order 1006783
 module fn fn.wasm sha256:26f3f2ee2b45e11856c1d17383f99ef427bce3b22fabc4c8bc28ac0531a55574 3403 kind=1 arity=65
 leaf fn 0 "values-equal"
 leaf fn 1 "long"

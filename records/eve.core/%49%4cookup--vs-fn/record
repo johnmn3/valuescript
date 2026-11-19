@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ILookup--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:2da0ea00b4596aa44a8028a38682cf4c7f466b44f1a28833cae86e21b6c769cf 53
+order 1008021
 module fn fn.wasm sha256:ad39309f857837ff69f342b5a3c1673ca36b4401529c156700ce2f42f7743dd5 5165 kind=1 arity=66
 leaf fn 0 "eve.core/ILookup"
 leaf fn 1 "lookup-value"

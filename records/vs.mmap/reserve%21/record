@@ -2,6 +2,7 @@ vs-record 1
 name vs.mmap/reserve!
 source src/vs/mmap.vs
 span sha256:8d9428f43b86dfe0dfdd60bf9bb2a099ab15d487d8e4a2294987f4eaa0e76560 307
+order 1008446
 module fn fn.wasm sha256:99c2e8168bcaa7a82b9e328bb0763894bc786bf90f92674df6d522f63d7d5e51 933 kind=1 arity=65
 leaf fn 0 "vs.mmap/WASM_PAGE"
 leaf fn 1 "lookup-value"

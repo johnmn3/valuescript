@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Long/max
 source src/java/lang/Long.vs
 span sha256:937868b80b7bb13a9e58fbc7a650c0d15807923f00f5e182a7609b295229cf88 34
+order 1007218
 module fn fn.wasm sha256:546505aebeaeaa21b58f47e889b3bbee5325e2b4698238d6c2bc180f2ec2a73a 402 kind=1 arity=66
 layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ITransientMap--vs-t--dissoc!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c4d3ed11f23b1650d08ea1b04dc63eb09dc77ceba11fa73885648d1300cc2d56 50
+order 4
 module value value.wasm sha256:74bb1375ad6722b4c5affcc0b103e84e8c615bf5c35c303192456df2aa6d4a9d 420 kind=2
 module meta meta.wasm sha256:b322ba586e70ade40b92455a6714a1a7c5b1b3aee7b43ee005de0f91c65bc02d 424 kind=0
 module meta.1 meta.1.wasm sha256:23cde06dfe71d25732a522d7235081977c53236ddcc972c4dd5b8fc779ca66e6 497 kind=0

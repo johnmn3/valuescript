@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Integer/hashCode
 source src/java/lang/Integer.vs
 span sha256:6e88fb2b3bdd3fb97796d936c81b43777ce2a61ef9e30077558436b33e305dea 38
+order 1007247
 module fn fn.wasm sha256:60b0ab76d44ddb6f36cf382b002e6bbab8cbf7bddea616e477a189208e56dbaa 2433 kind=1 arity=65
 leaf fn 0 "values-equal"
 leaf fn 1 "java.lang.Number/two32"

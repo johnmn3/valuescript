@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IDeref--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:9485d26a53e3da4e4ca8d94212cd9b0b717d2f2dd3a47679c9aab5d6d7fde702 33
+order 1008158
 module fn fn.wasm sha256:4ca7f26f80ee5e126f1b0aaa88752d4aa612579afa256436cc5c1a78caf2fc1d 5162 kind=1 arity=66
 leaf fn 0 "eve.core/IDeref"
 leaf fn 1 "lookup-value"

@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.Murmur3/float-box?
 source src/clojure/lang/Murmur3.vs
 span sha256:e2b9929117fc00e3a7b0cb09bc7b651fff659dbabf59b36c2be204cd287a0545 50
+order 1007286
 module fn fn.wasm sha256:4a09a1db0b4b9c9b29f1af606d34194102495eb50640d24fd33aa4d6db09b213 460 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/num-float?"

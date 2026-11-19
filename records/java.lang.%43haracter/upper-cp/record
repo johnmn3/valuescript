@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Character/upper-cp
 source src/java/lang/Character.vs
 span sha256:d2ffbe1df53c1dee5d5a6faf63794c6492ad1de37e9c530426ab9cdd14ba4cfe 1158
+order 1006969
 module fn fn.wasm sha256:c47582f8ba5288d1d5fad82de6ee7755e4ad121a4b76b413cdc0d10a91c56dec 7321 kind=1 arity=65
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-or-equal"

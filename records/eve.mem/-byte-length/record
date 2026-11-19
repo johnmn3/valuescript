@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/-byte-length
 source vendor/eve/src/eve/mem.cljc
 span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
+order 1008332
 module fn fn.wasm sha256:705917725e20662553b236803e3a7a14f1eebac36458bedb098a2c65d145f0b8 419 kind=1 arity=65
 module clo-d554d096d09aed5e clo-d554d096d09aed5e.wasm sha256:e1070188a5d42ed9c03f0ea9d3260c1ce5664b44e60d14b97000b47a33e76c3d 5220 kind=1 cid=clo-d554d096d09aed5e capc=0 argc=2 arity=66
 module clo-8e051f0d23636f86 clo-8e051f0d23636f86.wasm sha256:3ca9503cdaecba59434e304554c8a337f804da5d6400acc2ca5d8d8ffd0aada6 5224 kind=1 cid=clo-8e051f0d23636f86 capc=0 argc=3 arity=67

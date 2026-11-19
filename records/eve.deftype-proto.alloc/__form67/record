@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/__form67
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:eb4f82d111b4f51cd413b3a9fe10f99bfca293e96b3e0d830a87ea0800534c63 53
+order 2
 module clo-413984bb1c0f2815 clo-413984bb1c0f2815.wasm sha256:9377c3bda62a45736a37216c1a0961860d340245d8a65ee4f5283eeba635c120 429 kind=1 cid=clo-413984bb1c0f2815 capc=0 argc=0 arity=64
 leaf clo-413984bb1c0f2815 0 "atom"
 layout value

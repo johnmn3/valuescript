@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Arrays/mismatch
 source src/java/util/Arrays.vs
 span sha256:76ce0062b3c064ca09c7958d5cb35a15c346ffabd454c933de6176a932ab5c24 342
+order 1000380
 module fn fn.wasm sha256:0c6a423ffe9012459804bba14d9bde86b60c29295c0c0e0ca38d7e6116aedbd2 991 kind=1 arity=66
 module clo-58b42d28a55be0ad clo-58b42d28a55be0ad.wasm sha256:2a7898c848f5f895cec97338024ccd79920979105b4c5ce5b7324ec7b9bed50b 1141 kind=1 cid=clo-58b42d28a55be0ad capc=1 argc=2 arity=67
 leaf fn 0 "count"

@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/unmodifiableSortedMap
 source src/java/util/Collections.vs
 span sha256:22dfe8fc00255ad850a217f9e64a4ad15c9a9b70eb6bebd1f572ce346d3494d7 82
+order 1007310
 module fn fn.wasm sha256:4ee0650bd012f1ebee2a11283b3065865ffe56526aecc034a39f07399e98bc51 959 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

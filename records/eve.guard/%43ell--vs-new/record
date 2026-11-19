@@ -2,6 +2,7 @@ vs-record 1
 name eve.guard/Cell--vs-new
 source vendor/eve/src/eve/guard.clj
 span sha256:4ae96bcca8bc869c31ec4cd9153814428ba977de76a2ff605bd44b09b11a2f50 29
+order 1007900
 module fn fn.wasm sha256:bea837701b0539d6cdf9ae40b8fb188dc117302bb45985c1d4405abbc98768f4 557 kind=1 arity=66
 leaf fn 0 "eve.guard/Cell--vs-shape"
 leaf fn 1 "lookup-value"

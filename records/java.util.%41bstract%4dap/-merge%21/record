@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-merge!
 source src/java/util/AbstractMap.vs
 span sha256:8c98529c582260d6be8c38f8a2989e9f2d10623fac15a21b5eda922f00346758 265
+order 1006924
 module fn fn.wasm sha256:0e204cbb1e8e7ef3c90de4ff2a7affb27873cf4db7145ee61db6395e0901eb6f 3036 kind=1 arity=68
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

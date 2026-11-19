@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IReduce--vs-t--reduce
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c06c8a41a57ca66554acd211bdb8ed3e9347bf5695e77ddf4d1da3002040c91b 55
+order 4
 module value value.wasm sha256:bd4d9d71658059ae4d3115f48b7d7d4abe69f5795b079a109d4ba398ec74e1cf 413 kind=2
 module meta meta.wasm sha256:0e136b645675e97e6b633a2799497d7f99c7221c5bf99508c0a89d1926bf0e61 417 kind=0
 module meta.1 meta.1.wasm sha256:6001e0a5662721e1c591b3b15873bed7713ce7583096aa66179693a5391dbc00 595 kind=0

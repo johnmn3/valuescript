@@ -2,6 +2,7 @@ vs-record 1
 name eve.list/__form26
 source vendor/eve/src/eve/list.cljc
 span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
+order 3
 module meta meta.wasm sha256:cca9993fbfdd908d5c75a56e99a54590cd83f6dc77e951c050419e960da9f9ee 782 kind=0
 leaf meta 0 "eve.list/eve-list"
 leaf meta 1 "vs.core/rt-var-of-fn"

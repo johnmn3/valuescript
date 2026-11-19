@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/IFlatDoor--vs-fn
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:567d1006c3ea49f69c8595a936e3eaaa5787e6589d1f874d554ede25176ea749 645
+order 1008540
 module fn fn.wasm sha256:d1c970ec4515027023527fcd331df7d8748ddc99224794fbd7da4524dd8a0a6a 5216 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.alloc/IFlatDoor"
 leaf fn 1 "lookup-value"

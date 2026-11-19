@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/IBackingArray--vs-t--backing-array
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:5bfd885b4f580a33dc1332760c58df4c59a9f440a308ef9488c0b27e2934e021 381
+order 4
 module value value.wasm sha256:ee5fcd9a98ad48303c82d00f14caac27eb1dde33e46f0f1c7f46e74c0055e34c 440 kind=2
 module meta meta.wasm sha256:e2e93c989a4240d8eb5020beb1551f4b4bb9be9a660b823c362d9c2b5f2f96e4 444 kind=0
 module meta.1 meta.1.wasm sha256:fb5bff16a6aa19c2d5da1d43f25774704b50bf6e1287c5cc595d73f1b3fe8b22 517 kind=0

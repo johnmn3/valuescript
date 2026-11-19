@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Random/-new
 source src/java/util/Random.vs
 span sha256:747aacea533911b39c2d0eb9bf6208bf2c45d6185637d084c3a85d9f3f2703cd 106
+order 1006788
 module fn fn.wasm sha256:ee1ae70beb15e9346cfff679be626d7cd5e83f5886511a702d63b94e3f2c80d0 1122 kind=1 arity=65
 module clo-4f21da5baec12e14 clo-4f21da5baec12e14.wasm sha256:5cb619a3b41957d0adc6300c6d211a06a7544c7f04a82ee0d41f2024bfca3a6d 1432 kind=1 cid=clo-4f21da5baec12e14 capc=0 argc=0 arity=64
 module clo-582b36e388873a07 clo-582b36e388873a07.wasm sha256:91038ae6a6f658d17b2aa2244d8206c88597f8433d7095d3529702f167fa33f9 1122 kind=1 cid=clo-582b36e388873a07 capc=0 argc=1 arity=65

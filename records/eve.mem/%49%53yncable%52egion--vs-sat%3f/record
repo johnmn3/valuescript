@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/ISyncableRegion--vs-sat?
 source vendor/eve/src/eve/mem.cljc
 span sha256:aa5e64a0b0ed1c51a5014c06b9e875a19fa735e03d567dffdc2b61a766282dc3 465
+order 1008358
 module fn fn.wasm sha256:fa142edb3242b338a88b0490a89dbe1d25745e9053ee6d550a4c00463ba2bfd9 2754 kind=1 arity=65
 module clo-3df3dc367d2b44eb clo-3df3dc367d2b44eb.wasm sha256:8eef61057d066e23fbad5750d7e472a1573cb63b5701ee62720b000c4c8c8dc8 5230 kind=1 cid=clo-3df3dc367d2b44eb capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ICounted--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:829e7989c3da5ee70d699aa6e5c483f6e877d69d517c0214ffb90811f8b0e473 38
+order 1008013
 module fn fn.wasm sha256:38f0daf02ca6c85cda75ab971469960335ad3292d1c78efd30dbf7f821938747 5168 kind=1 arity=66
 leaf fn 0 "eve.core/ICounted"
 leaf fn 1 "lookup-value"

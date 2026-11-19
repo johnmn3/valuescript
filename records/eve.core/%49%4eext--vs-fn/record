@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/INext--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:23ec1a480e02e418e276afb93c8a6d0c194ffac1d7be954f4a2f9d52ec38a124 34
+order 1008099
 module fn fn.wasm sha256:837516dd3460b6ae46f0ddec98c6269fabde5fbe66309800057a10e1332675bd 5159 kind=1 arity=66
 leaf fn 0 "eve.core/INext"
 leaf fn 1 "lookup-value"

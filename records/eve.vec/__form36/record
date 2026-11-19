@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/__form36
 source vendor/eve/src/eve/vec.cljc
 span sha256:69d4c770c72107cc923c520c8083c47992f06a8f6589fb9bb4dea6e6660dd463 3436
+order 2
 module meta meta.wasm sha256:9c368308a438ef70c42707880f8becf845db846c0a43d0b63e116666a978ed8c 798 kind=0
 leaf meta 0 "eve.vec/vec-pop-impl"
 leaf meta 1 "vs.core/rt-var-of-fn"

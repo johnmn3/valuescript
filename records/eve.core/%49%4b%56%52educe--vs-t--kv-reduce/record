@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IKVReduce--vs-t--kv-reduce
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8d9c788dd5d7d8c360e0a388f2af32cf39ecb53c4084b4f64c36bf6f73d2d52e 50
+order 4
 module value value.wasm sha256:87fddc754062c3fecd7129509d23236e1a794ea44b75c2973e68bce5bcd45f25 418 kind=2
 module meta meta.wasm sha256:2d9c55074251b0d4d4ef4a156ad947107fbe6396f45dc2e8a0d0085c6036132b 422 kind=0
 module meta.1 meta.1.wasm sha256:12052c2100a1851769a7fdfe65e62397e0668d4475c7f72ec8567f55c643e3dc 495 kind=0

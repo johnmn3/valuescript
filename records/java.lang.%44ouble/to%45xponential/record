@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/toExponential
 source src/java/lang/Double.vs
 span sha256:1bc08a9b6e5c0d1d13658d2bff31a273224609c9d0cf6d9f88e8384b9c796d12 1395
+order 1007040
 module fn fn.wasm sha256:2530b565f72eca35d782a30565284401603dd8253bf94e2a345d69a4d18a7023 4121 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:53b0ed8fc67cb5ee6bc9e086ef102f5fa0f32d7c36cc25236b5a4d3ed5d785f7 3090 kind=1 arity=66
 leaf fn 0 "number?"

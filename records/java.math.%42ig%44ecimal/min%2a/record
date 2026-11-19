@@ -2,6 +2,7 @@ vs-record 1
 name java.math.BigDecimal/min*
 source src/java/math/BigDecimal.vs
 span sha256:198b79f8d27b1b879cbf4b3a7c98ea3e66daa5b544f6ce6805d6ede63d5fbb53 56
+order 1007270
 module fn fn.wasm sha256:058ca06b93074bc0d9f329b48892b48410e85a6490101acd5f3beadbdf387669 396 kind=1 arity=66
 leaf fn 0 "compare"
 layout value

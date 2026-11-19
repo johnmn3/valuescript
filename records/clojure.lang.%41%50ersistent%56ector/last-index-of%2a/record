@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.APersistentVector/last-index-of*
 source src/clojure/lang/APersistentVector.vs
 span sha256:fb27343736898a4d46ea4dc3b4d554371eae05dba5dca7485476e527266ae28e 112
+order 1006848
 module fn fn.wasm sha256:42f8f427de561f33bb8b6c676b929d98df4435051a019e8849ea66e6209b3abc 668 kind=1 arity=66
 leaf fn 0 "count"
 leaf fn 1 "nth"

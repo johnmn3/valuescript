@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Number/wrap-bits
 source src/java/lang/Number.vs
 span sha256:0fcefe6bf7c9e049efb51afddc58e2b48d10b8bf5589c298a35f0b1a0080728c 320
+order 1007008
 module fn fn.wasm sha256:2c7d675ac42973c71df343fd93308e811bb59c92c191b220f112a6d64a823ff4 2429 kind=1 arity=66
 leaf fn 0 "values-equal"
 leaf fn 1 "java.lang.Number/two32"

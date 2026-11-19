@@ -2,6 +2,7 @@ vs-record 1
 name java.util.TimeZone/-day-of-week
 source src/java/util/TimeZone.vs
 span sha256:3fde741e3771c496d37c7d9838e3390414b76625ecd290bd78e58653aab433cc 144
+order 1006690
 module fn fn.wasm sha256:e855c73eeb46564c0d86dab3778400c3178710df8cc707caa33e454fc1ac4121 500 kind=1 arity=65
 leaf fn 0 "mod"
 layout value

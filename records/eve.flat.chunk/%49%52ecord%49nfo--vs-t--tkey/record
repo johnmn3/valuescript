@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IRecordInfo--vs-t--tkey
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:69af2f7e18db7227da69ffbc3442c6555e6c8a2d3c38ea425889480848b0f8cc 47
+order 4
 module value value.wasm sha256:abab362495664888828d00c0babd16b4d47d6ab5027be67813ff52e7758b5a74 421 kind=2
 module meta meta.wasm sha256:eab8af65b33b71952ddee862b58a3dd9f0cc44bd7a149a85200f02794d27b099 425 kind=0
 module meta.1 meta.1.wasm sha256:2c0ab1643d9dd7f41a18014a02306ca13a8d683fa5503ab92e4cc6dbc20ae559 498 kind=0

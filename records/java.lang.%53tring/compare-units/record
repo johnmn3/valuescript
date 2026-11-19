@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/compare-units
 source src/java/lang/String.vs
 span sha256:f84c535aa077261d20f3bfb3d3e5ec89d18fa63d6ac6add6cae17889851e3884 368
+order 1007503
 module fn fn.wasm sha256:ba0aa0098edd86f8161c5bad9ee505a8fd888e8ff213633ae69eb174d64b80a9 1111 kind=1 arity=67
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "count"

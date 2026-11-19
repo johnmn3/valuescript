@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/jvm-read-scalar-block
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+order 1008580
 module fn fn.wasm sha256:7ec5853adace51d2e2c8985a8f5dec37d36bf308860c5810703b60d64de82f23 4490 kind=1 arity=66
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/rt-lng-bits"

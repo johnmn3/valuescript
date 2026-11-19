@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/emptyIterator
 source src/java/util/Collections.vs
 span sha256:40eefea9b794a34868bac3f87d3f307786d45019971ab800c52806db13c34a94 41
+order 1007332
 module fn fn.wasm sha256:cfbc0fe2973958d169a62bb9a7c98e805485548a61547dd80f9bb98c962ec0fd 552 kind=1 arity=64
 leaf fn 0 "\x02:items"
 leaf fn 1 "vec"

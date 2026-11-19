@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/field-class
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2ff687829aa93ce8c310c6596adce491bb1f828d3de775e5231be297afb8744c 4372
+order 1009110
 module fn fn.wasm sha256:4b3b2e2f0527becfc87ee200466ba7dc7d249bcaeb6c06510534c5efff2de25a 6868 kind=1 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.flat.chunk/TypedVal"

@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Long/hashCode
 source src/java/lang/Long.vs
 span sha256:b5b60d3f64029cb80099405ce3053aecfdec460f2e1f957fc324e107c6433b35 125
+order 1007211
 module fn fn.wasm sha256:5e034b3da87aad13dde79af6a4208db353e7a53af361244dc47f2fbd4cfe0fc7 1636 kind=1 arity=65
 leaf fn 0 "vs.core/rt-litkind"
 leaf fn 1 "values-equal"

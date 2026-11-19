@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/IEveSio--vs-fn
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:1fef8481871623f941a73134e2e4542e19a173a347cf2f1c1b4cd7c5ecf6cab1 223
+order 1007699
 module fn fn.wasm sha256:05fcd95cc9a1a95a7cdd5510ffc5f3c154b0e2916ed8c5a736f85c32ac2db476 5207 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.data/IEveSio"
 leaf fn 1 "lookup-value"

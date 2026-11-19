@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/typed-rep
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:08bfc8f8d3a92fe87d7642e9940ac4be589eaff1cd6522763768a78f6e3c2375 506
+order 1009103
 module fn fn.wasm sha256:d4e772f9468b31b62170161756e7355d00b4a188dd6fa47aa275fc62ede229fc 2415 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "string?"

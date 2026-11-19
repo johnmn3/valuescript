@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Arrays/-range-check
 source src/java/util/Arrays.vs
 span sha256:7a93bdebdb43fd35a89b77f59d0772cfb14526ded6a714c1ac57f9369a623f2f 228
+order 1007089
 module fn fn.wasm sha256:27648bcec9cbedfaae3e7cd3cdcfed5ae83586a27bdb6d9ee27e12be1f84a8e7 907 kind=1 arity=67
 leaf fn 0 "fromIndex("
 leaf fn 1 ") > toIndex("

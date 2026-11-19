@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-to-string
 source src/java/util/AbstractMap.vs
 span sha256:9a2f090a6b715e090364aac8b469aa0bf8d5e8555fd7b300db70fc238fd46393 209
+order 1000194
 module fn fn.wasm sha256:1c58b239761dffca9549b66c35a3b1b2db92db86d1c0b91ffc0689ef82006bae 777 kind=1 arity=65
 leaf fn 0 "clo-7f5a00b33ea131c5"
 leaf fn 1 "identity"

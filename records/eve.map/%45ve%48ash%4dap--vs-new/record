@@ -2,6 +2,7 @@ vs-record 1
 name eve.map/EveHashMap--vs-new
 source vendor/eve/src/eve/map.cljc
 span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
+order 1009785
 module fn fn.wasm sha256:f3d41e75a054f702e9c7857764912a369b4c9108d07529810b6ac692f964ff25 557 kind=1 arity=66
 leaf fn 0 "eve.map/EveHashMap--vs-shape"
 leaf fn 1 "lookup-value"

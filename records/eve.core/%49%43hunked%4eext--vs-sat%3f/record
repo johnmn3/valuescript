@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IChunkedNext--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:bc549123ffaa8f78f118061454d878fa20b2ed3837a99a683535adb2c900f414 49
+order 1008149
 module fn fn.wasm sha256:7382db28e194372f4045215c358707e7a87cd82ad665d71275d866c7b7f6a85c 2752 kind=1 arity=65
 module clo-ebaaa501fb3a1b6e clo-ebaaa501fb3a1b6e.wasm sha256:1485e9478ac035b8e89c6a62a5e7cb75de1c448f02687d7dfa9112cad736632d 5231 kind=1 cid=clo-ebaaa501fb3a1b6e capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

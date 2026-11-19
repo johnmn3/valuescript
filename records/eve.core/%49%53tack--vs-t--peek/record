@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IStack--vs-t--peek
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:4cf8f2b36f01d116be7b661485fba79d62722e58c0855380899f5e58cfb43610 49
+order 4
 module value value.wasm sha256:dd02515800607e6ab3bc195d2dbfdcbc72cb41e042e823f87043dc7e90ca8230 410 kind=2
 module meta meta.wasm sha256:ba884de5ba12134656423810dd62b882c2c4b14f32e76500c1e09a9ead58e4c9 414 kind=0
 module meta.1 meta.1.wasm sha256:f7789c98b75eec2b1ab2775da35a64db09021df7357c1c41f6d401c02acd5f30 487 kind=0

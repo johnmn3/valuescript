@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/array-descriptor?
 source src/vs/interop.vs
 span sha256:34ef99af0981a78d5529b71ed9581d1dc80147b2d218ccd1fcfb54f2a05769fa 621
+order 1006640
 module fn fn.wasm sha256:7368ae87dd28f09dfffb71f4c5814775c9f4818408c759938396c26b17e39f1b 2366 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "count"

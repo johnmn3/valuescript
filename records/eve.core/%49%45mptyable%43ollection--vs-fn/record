@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IEmptyableCollection--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d068a12d08e94b30b4644d3c20604bd5cfe0dc9a284ac6d811d490bf6ac1a783 50
+order 1008032
 module fn fn.wasm sha256:1cc7344a766efc3035bc4b94cd8d5f106fa1807e1ce843c5ce225846ae1a0a7a 5204 kind=1 arity=66
 leaf fn 0 "eve.core/IEmptyableCollection"
 leaf fn 1 "lookup-value"

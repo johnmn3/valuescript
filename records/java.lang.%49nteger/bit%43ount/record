@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Integer/bitCount
 source src/java/lang/Integer.vs
 span sha256:f6415e8a5ce0b505b5a88bbb71cf37dc7fa48246b10204131749095a2356375e 229
+order 1007251
 module fn fn.wasm sha256:9156c3f947de6c175435591e9829b18e13f2370f2332d9ce68e1e5d0751287df 3733 kind=1 arity=65
 module clo-50471534475a1a0c clo-50471534475a1a0c.wasm sha256:8e4e29e6663fba23514cf8cf177c7a6d69b48f3e80cb7b51eb88123dbc8479fc 1974 kind=1 cid=clo-50471534475a1a0c capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/rt-litkind"

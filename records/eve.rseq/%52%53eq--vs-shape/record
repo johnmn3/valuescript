@@ -2,6 +2,7 @@ vs-record 1
 name eve.rseq/RSeq--vs-shape
 source vendor/eve/src/eve/rseq.cljc
 span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+order 2
 module value value.wasm sha256:6d60ebe161a208965b9a72cc5835e594d3935ae04d05d2c18f9a621c1911d2dd 494 kind=2
 module meta meta.wasm sha256:7bcf55bf6db902d78e78815d1beba1bf504b911947457fd5cf8da6f1c16581f1 410 kind=0
 module meta.1 meta.1.wasm sha256:0c7b4b49ff1937b424ed31d1b1058c6b38a1a6627ca6bf2428f3300fd19015f4 673 kind=0

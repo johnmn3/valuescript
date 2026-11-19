@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/IFlatDoor--vs-t--sio-alloc-flat-block!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:567d1006c3ea49f69c8595a936e3eaaa5787e6589d1f874d554ede25176ea749 645
+order 4
 module value value.wasm sha256:c210a31fda32e0757611b355fde2b36b6f0e487e0dd4d49aa8219be2ce2c32e1 445 kind=2
 module meta meta.wasm sha256:0caf30c89400fdd6aff0e69276ad40198b7462f61120e61451597601f3feb0c5 449 kind=0
 module meta.1 meta.1.wasm sha256:7d9743f13ccaed077947785e71e8216f6c568f2516765c179f013806cbfff5bc 522 kind=0

@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/IMemRegion--vs-sat?
 source vendor/eve/src/eve/mem.cljc
 span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
+order 1008330
 module fn fn.wasm sha256:0d8e25ee8b855287d7dd08bd0a10120f7949ca48f5c824a67d3e5ac3b713012f 2749 kind=1 arity=65
 module clo-be2918bf7c46e0d5 clo-be2918bf7c46e0d5.wasm sha256:232e21eeb7e5ad8f1f0015d062033ebc6b70f6e4c5b8fffe63d9dea69e303e45 5221 kind=1 cid=clo-be2918bf7c46e0d5 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

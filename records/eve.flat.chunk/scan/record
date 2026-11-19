@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/scan
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2ff687829aa93ce8c310c6596adce491bb1f828d3de775e5231be297afb8744c 4372
+order 1009111
 module fn fn.wasm sha256:91d6af0e3b961bb5991c3cdbf79a8eade43d25864355393237fe8e322aee807b 1238 kind=1 arity=65
 leaf fn 0 "java.util.HashMap"
 leaf fn 1 "vs.interop/construct"

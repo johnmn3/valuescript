@@ -2,6 +2,7 @@ vs-record 1
 name eve.obj.impl/__form28
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:c7433a33d921a9a441e9a2f7ed903e3e902e6757f0e463c436b713eb4473037d 901
+order 24
 module meta meta.wasm sha256:c21b38209ffb986d513d0c03a57e4257271d883f25caefd42a5461907de8ea91 486 kind=0
 leaf meta 0 "eve.obj.impl/ObjArray"
 leaf meta 1 "lookup-value"

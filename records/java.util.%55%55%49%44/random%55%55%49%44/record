@@ -2,6 +2,7 @@ vs-record 1
 name java.util.UUID/randomUUID
 source src/java/util/UUID.vs
 span sha256:20a0fc76f1beaad6d4ed3da086e9e438076fa964df78b708771ddf142762b0f8 617
+order 1006818
 module fn fn.wasm sha256:91c94e528296a6a59fc9ca53fb04f2e303f5aac25952bca67b7e9ac117f91571 4509 kind=1 arity=64
 leaf fn 0 "java.util.UUID/-rng"
 leaf fn 1 "lookup-value"

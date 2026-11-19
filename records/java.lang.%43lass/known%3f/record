@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Class/known?
 source src/java/lang/Class.vs
 span sha256:7d450d0101f25404af53ffe5a688c1a0ff9c8c046fc8c57e4c57d484d6d72ec3 222
+order 1007178
 module fn fn.wasm sha256:7abe2e0d928740a816711f7dd2ee1878deeb89992d5d02978f4a6be25a21f366 1245 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "vs.interop/-builtin"

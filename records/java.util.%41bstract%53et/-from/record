@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractSet/-from
 source src/java/util/AbstractSet.vs
 span sha256:40bbbf4ca6612bcca02be35dd246e6dfe48a80252e65928088cd49ebf8a40559 281
+order 1007295
 module fn fn.wasm sha256:1184e311c59851b42f2ad4d7409406a165543b03e9ff645be94730c0b904cd10 3022 kind=1 arity=68
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

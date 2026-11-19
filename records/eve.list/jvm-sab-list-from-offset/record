@@ -2,6 +2,7 @@ vs-record 1
 name eve.list/jvm-sab-list-from-offset
 source vendor/eve/src/eve/list.cljc
 span sha256:de730dc5088c873ca46c7d2b5c0739f011ccd8f2bb515ebb068c51dc7249e48d 576
+order 1010202
 module fn fn.wasm sha256:7e6bc70b42037fe202adf8506fe34b1f898a95bb905a034e792769c4ce89b996 554 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:aaafa56f63decb6de19c85726e43d90f5aadaaf0e75ed5687970e00a66e24938 554 kind=1 arity=67
 leaf fn 0 "eve.list/EveList--vs-shape"

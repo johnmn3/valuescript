@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractList/-set-v!
 source src/java/util/AbstractList.vs
 span sha256:6caffc38855bb2407f0ff1568f34e5e5aedab4b60ba68177e3ffd4b6c5355e02 62
+order 1007162
 module fn fn.wasm sha256:c24f411b5fc8bcc65d1f5f8aa4d2c61726df58a504f5df21bdf0de572e00db5f 399 kind=1 arity=66
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"

@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/CASE_INSENSITIVE_ORDER
 source src/java/lang/String.vs
 span sha256:c1335f508816c915a21880758897ccc24a7e0a7ad93854f19a23f7de806da6d1 66
+order 1007530
 module fn fn.wasm sha256:df473b77b1ef0392a3d843e42db1f5526a0342e52039b5b4fe4a1b48f62ec6ab 1823 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "\x02:vs-type"

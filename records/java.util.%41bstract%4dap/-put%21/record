@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-put!
 source src/java/util/AbstractMap.vs
 span sha256:567a07c06f216d7ebd78c4948fb75aa6a8a443b4003a783e35ed21a8a626554b 119
+order 1000187
 module fn fn.wasm sha256:67bc9791d4fa8ebf52e6a55f2323214e427ca84cc571dbfe0cd1b90f86065d7b 2779 kind=1 arity=67
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"

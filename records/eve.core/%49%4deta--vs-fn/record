@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IMeta--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:28eedc76e08708b758f51964428138ae5eeaa92a7dac0ba3b940b7546a725e45 31
+order 1008044
 module fn fn.wasm sha256:a22e1d437faee8c5c9d6ac41ac39f19a2516b75dcd5a330df72779736850ec65 5159 kind=1 arity=66
 leaf fn 0 "eve.core/IMeta"
 leaf fn 1 "lookup-value"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/IPlain--vs-sat?
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:41ec7ebe07ed988a35d1f5d0079c7b2cffc88b31842de63d7bb7261eae63a55f 241
+order 1007741
 module fn fn.wasm sha256:7649de88fd2cff77a6dca5f20279ab977267c4286cac822f57f091ffdc7b5006 2760 kind=1 arity=65
 module clo-90b8c78efb626b4f clo-90b8c78efb626b4f.wasm sha256:1762bd5850a37ff280954aad391abd2e5727ad0e7c9ea5eb515040d661b4f62c 5248 kind=1 cid=clo-90b8c78efb626b4f capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

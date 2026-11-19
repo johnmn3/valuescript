@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Character/getNumericValue
 source src/java/lang/Character.vs
 span sha256:1b41ea8cf72dd9dc6adac0312e9da6dba7f651d03ba312b311c95579e585327e 134
+order 1006947
 module fn fn.wasm sha256:a2dd02fdcb694e4de2293d6b93d511fbba9c216dc91a156970cb6a99245292a3 3560 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"

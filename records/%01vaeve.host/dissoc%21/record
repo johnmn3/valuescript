@@ -2,6 +2,7 @@ vs-record 1
 name vaeve.host/dissoc!
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+order 170
 module meta meta.wasm sha256:c99cd132b138af1b1ab57da2d44976347d6bd8e58e92b7f6de6cde205997518b 540 kind=0
 module meta.1 meta.1.wasm sha256:35503818fc011af174ae3d4941abb00ceb7789596bf4b84dc343a6c9952aacda 758 kind=0
 module meta.2 meta.2.wasm sha256:c99cd132b138af1b1ab57da2d44976347d6bd8e58e92b7f6de6cde205997518b 540 kind=0

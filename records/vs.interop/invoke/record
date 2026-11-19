@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/invoke
 source src/vs/interop.vs
 span sha256:2cc99bd2e484b39618ae1e91476fdad0e41b4d56082b893dbe5d48aa6b0040f7 432
+order 1000180
 module fn fn.wasm sha256:85b69896ac8f12366a804805ab109fdb9b54d5f7aee1b5c19ef9011908341a5b 478 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:94e3c9c0856edbe09ad090657f6b0e86dfbb9bc00faf0fdc3d6b2418701e2339 517 kind=1 arity=67
 module fn.2 fn.2.wasm sha256:1a35106f06035c1d16782c87c864128097d9ffb97d4daa85d0e02b4420d0238d 595 kind=1 arity=68

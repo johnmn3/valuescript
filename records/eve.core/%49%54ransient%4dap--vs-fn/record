@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ITransientMap--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c4d3ed11f23b1650d08ea1b04dc63eb09dc77ceba11fa73885648d1300cc2d56 50
+order 1008128
 module fn fn.wasm sha256:6ed1215119201395de82379f92b43feb23e23e1e636af2d592f10286cb0156d6 5183 kind=1 arity=66
 leaf fn 0 "eve.core/ITransientMap"
 leaf fn 1 "lookup-value"

@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/register-class!
 source src/vs/interop.vs
 span sha256:26daef02c76d62ea7be30ae3ce30be47a3589edaefe180bebe44d62eaff6fd36 858
+order 1006633
 module fn fn.wasm sha256:77c5ca37e8f0dfd3dd227db3606538464232b6596247cc22b32531fa6d741b07 771 kind=1 arity=66
 leaf fn 0 "vs.core/rt-win-open"
 leaf fn 1 "vs.core/rt-win-q1"

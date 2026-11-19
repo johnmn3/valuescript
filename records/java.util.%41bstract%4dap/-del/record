@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-del
 source src/java/util/AbstractMap.vs
 span sha256:4656dbc275d4f23ccbf95d3769729496ccadf37d6298f46c87d0e27c0bfd93ef 361
+order 1000210
 module fn fn.wasm sha256:8277f83afe3cd286f7e07b566cbd7124448a8b4232bebacd842e4cc331e53820 2723 kind=1 arity=66
 module clo-889fd891c48fcc67 clo-889fd891c48fcc67.wasm sha256:2c7a3074b6dcbabca3cead0f2dec83f5d59364e435ddbc9a74d99313ce64bfe7 1296 kind=1 cid=clo-889fd891c48fcc67 capc=0 argc=1 arity=65
 module clo-5440b1f599d3c6e6 clo-5440b1f599d3c6e6.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-5440b1f599d3c6e6 capc=0 argc=2 arity=66

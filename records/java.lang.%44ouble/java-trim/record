@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/java-trim
 source src/java/lang/Double.vs
 span sha256:a10cdcb40a73685fa16123c6ad41dbaff99cf7cb5e98d3ae6e2bc4b9abf6a22f 369
+order 1007044
 module fn fn.wasm sha256:b8f380a63bf2f8cadb83ebe5d75233b146c1acce19eb4ae6d8106ad7bcf75d81 1598 kind=1 arity=65
 leaf fn 0 "int"
 leaf fn 1 "lookup-value"

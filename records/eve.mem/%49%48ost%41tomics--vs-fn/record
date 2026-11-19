@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/IHostAtomics--vs-fn
 source vendor/eve/src/eve/mem.cljc
 span sha256:fe8c20b794987afce6e6b725d6238d9067921685ef15c6486b5092e8ba39acf4 666
+order 1008363
 module fn fn.wasm sha256:cbb6c5256dd931e2dbafbd1ba2ee7a1aa9fdbf2e0fba72c14b2c112f8cec4967 5177 kind=1 arity=66
 leaf fn 0 "eve.mem/IHostAtomics"
 leaf fn 1 "lookup-value"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/IRetireDiff--vs-t--retire-diff
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:d8cbb014155aaa45b05be2c2ce3a8d9507f18e75f9613595a10d6be2d1167ca2 642
+order 4
 module value value.wasm sha256:ba91b2540f510e36a0e53cd62e7fd7dcce00e55e961e1b80b140915fc8b9daeb 436 kind=2
 module meta meta.wasm sha256:89b7eb0c1dfbb42bbf4981a5d14b70c88e25224e9b612896ed228b9945aedec7 440 kind=0
 module meta.1 meta.1.wasm sha256:58df675cc5e948def284457d402dcc5122f276f30206f8b1593e8301182abdb2 513 kind=0

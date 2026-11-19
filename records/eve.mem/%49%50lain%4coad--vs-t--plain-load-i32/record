@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/IPlainLoad--vs-t--plain-load-i32
 source vendor/eve/src/eve/mem.cljc
 span sha256:9709b9fa939ee4c35f36f0002a29d4a83fe31ec771405b305c4bda77bd2466eb 307
+order 4
 module value value.wasm sha256:5e15b43d919cbc3ab177cbf6e6ff676b03f8e8118c38039754aebc0731b4f590 423 kind=2
 module meta meta.wasm sha256:7f11a5e868e6c88a6325e92893bbe9f104e21fc75793a67d87a58f7d59250c59 427 kind=0
 module meta.1 meta.1.wasm sha256:08de49a55735ba82b929d0b0694792dc33ae589be19f9a5ba1625e793c7da59d 500 kind=0

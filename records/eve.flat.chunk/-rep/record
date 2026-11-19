@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/-rep
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d20ad0016ae35981840ab4f94c983d2cb2335c05d4a89b6a4435774bf36f89ae 152
+order 1009090
 module fn fn.wasm sha256:a51212345de5106d6cd7f6c79d01ff5d4146aaec07e8c20ed8f44c2558dd13f0 419 kind=1 arity=65
 module clo-6a547405b2c49512 clo-6a547405b2c49512.wasm sha256:7d78621b4a574dad9dfa83f17788c02f83ea5ae4e46e77b53725e0bcf39c06f4 5245 kind=1 cid=clo-6a547405b2c49512 capc=0 argc=1 arity=65
 leaf fn 0 "eve.flat.chunk/IFlatHandle--vs-t--rep"

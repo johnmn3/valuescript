@@ -2,6 +2,7 @@ vs-record 1
 name vaeve.host/short-array
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+order 25
 module meta meta.wasm sha256:2b808e1b93fc584c2409621d901ba67e52060a0f52519da1eee31d74d8bb489e 544 kind=0
 module meta.1 meta.1.wasm sha256:66a4e0069a4ae8c0f3cbb795268b9fa89711d7205e68911de26fbf51176cc8ee 766 kind=0
 module meta.2 meta.2.wasm sha256:2b808e1b93fc584c2409621d901ba67e52060a0f52519da1eee31d74d8bb489e 544 kind=0

@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/INext--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:23ec1a480e02e418e276afb93c8a6d0c194ffac1d7be954f4a2f9d52ec38a124 34
+order 1008100
 module fn fn.wasm sha256:c1e47bd442ca28d9dd58193596a32134535aa5280506ade9f780be368f9f4d91 2745 kind=1 arity=65
 module clo-b66de116ec15bb54 clo-b66de116ec15bb54.wasm sha256:5183ad7ccd816417c092e6c4bcee0df523bce1bf3c6a4e936b68a710b6240813 5202 kind=1 cid=clo-b66de116ec15bb54 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

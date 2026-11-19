@@ -2,6 +2,7 @@ vs-record 1
 name vs.mmap/extend-file!
 source src/vs/mmap.vs
 span sha256:e86453c440e9a629603e83f682f1df67850b5a83e3c701cccdc855bbe4440e3b 251
+order 1008448
 module fn fn.wasm sha256:c33fa7ecdea02675d3212097c0138490d4e7a1d42be25553ae9cb51b07b767a4 1270 kind=1 arity=66
 leaf fn 0 "\x02:len"
 leaf fn 1 "get"

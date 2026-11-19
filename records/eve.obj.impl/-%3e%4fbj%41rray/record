@@ -2,6 +2,7 @@ vs-record 1
 name eve.obj.impl/->ObjArray
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:c7433a33d921a9a441e9a2f7ed903e3e902e6757f0e463c436b713eb4473037d 901
+order 1010464
 module fn fn.wasm sha256:0fbd4337bbfb6ec85d08f2da7af0af83c6646d284114381de7cea61a857c5774 620 kind=1 arity=68
 module clo-f3e12cf5e829e3e4 clo-f3e12cf5e829e3e4.wasm sha256:17a66f01ae51e081fe005b7c4fe4d118d1659dd4dc55ab5ece23c63ad2e3b5e7 542 kind=1 cid=clo-f3e12cf5e829e3e4 capc=0 argc=1 arity=65
 module clo-0a62dd7c668f8d6b clo-0a62dd7c668f8d6b.wasm sha256:c686d589bf911e74914b3320cce876e6f10b036b680498ff082feee40c6d4306 374 kind=1 cid=clo-0a62dd7c668f8d6b capc=2 argc=1 arity=67

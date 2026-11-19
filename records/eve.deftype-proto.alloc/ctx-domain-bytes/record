@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/ctx-domain-bytes
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+order 1005183
 module fn fn.wasm sha256:9300262d0b3539296699ddb9ca091ec222488884f9ab4936ff4340369afc75e5 1520 kind=1 arity=65
 leaf fn 0 "clo-1d328ea3b9be64f2"
 leaf fn 1 "identity"

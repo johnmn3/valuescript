@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Character/isISOControl
 source src/java/lang/Character.vs
 span sha256:461ee7436c6b3ca7862b839316fb3887e28a9e9c9d4d5f75b71beca09efed2aa 83
+order 1006958
 module fn fn.wasm sha256:94edd82875b8c084ae14974d1e977df1b53bf20c29294966c28f60a31ed4384d 1410 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"

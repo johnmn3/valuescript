@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IVector--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:966be2f3fb60d13a47b036d3342e65b223fd0f216f47c4445f29e74976d41a9a 45
+order 1008090
 module fn fn.wasm sha256:302c835004b312f8a6bb34fb7540da2a827263ff9f3a0fba280f0202cd6cb20d 2747 kind=1 arity=65
 module clo-5a32b086c4b00f3e clo-5a32b086c4b00f3e.wasm sha256:6b3731069b3f6579c2561f9b976ebe4999733bf5d0f78d150876c1f73939cfe3 5215 kind=1 cid=clo-5a32b086c4b00f3e capc=0 argc=3 arity=67
 leaf fn 0 "vs.core/prog-h-vs-type"

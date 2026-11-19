@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/valueOf
 source src/java/lang/Double.vs
 span sha256:6befc56e66709454331eec0bb91de6588659003d417d7a6afdd934de914c853f 108
+order 1007047
 module fn fn.wasm sha256:f42717f04e0afd97f8f9b98bbd08353b1b9932f8757ea7ae16202306d669763c 3094 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-dbl"

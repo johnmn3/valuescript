@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Integer/valueOf
 source src/java/lang/Integer.vs
 span sha256:8495199549382e44e53a20196a804f1ce731592e928bb1d4f102f0cae542653d 141
+order 1007236
 module fn fn.wasm sha256:636f8f28b4a625cd505a9dad20ef1f4e9ab699e15203244efe33cbf907f6e13c 1808 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:4d6d51ee6a7cbea367192ada1cda68c5a83f5432f5985cbb26e34ee4e67e7bb4 359 kind=1 arity=66
 leaf fn 0 "number?"

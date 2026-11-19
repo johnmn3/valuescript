@@ -2,6 +2,7 @@ vs-record 1
 name eve.map/into-hash-map
 source vendor/eve/src/eve/map.cljc
 span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
+order 1009873
 module fn fn.wasm sha256:03db29815ade47ecb61810c6817d9ec741456afc038649e52a274a21036992d0 712 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:17ef29382994a60acb5974bd45f02a5b190b8eb0e0c8bf163161efcf1d2435cd 1201 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"

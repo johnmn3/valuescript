@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Character/isTitleCase
 source src/java/lang/Character.vs
 span sha256:a5044a60718bddec0b233d82e36265900733d7159724fe1a8385d9974b9e76fa 28
+order 1006978
 module fn fn.wasm sha256:31ebb19959fa2bfb650fe21b840335142458f3bbc685a818eab379b5a06cb373 329 kind=1 arity=65
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

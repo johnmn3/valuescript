@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IMapEntry--vs-t--key
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:70b7cfdd201d23b95f2fec9c9d1c9b2eb0acf65b162b8904f55a0ce6b7c073e9 51
+order 4
 module value value.wasm sha256:2cbf634d231d84922cb11e541cb3dc7344e0338e3306068729e8a027735919a3 412 kind=2
 module meta meta.wasm sha256:51ea19bd7dc71f5ee4005640f8a6b7b4087192afaf2536d424cb3d56188750fd 416 kind=0
 module meta.1 meta.1.wasm sha256:bfed54731e5f8d8bd1231ffc8a4140dcd608227c11a3ef9d891d8188ecb2a3db 489 kind=0

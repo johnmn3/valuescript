@@ -2,6 +2,7 @@ vs-record 1
 name vaeve.host/unchecked-add-int
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+order 85
 module meta meta.wasm sha256:3200466459add5d62fed3447bc89b7b3dda766a80382ad66e83674dc10cec285 550 kind=0
 module meta.1 meta.1.wasm sha256:f0ea6aceccfca63e9881b220605530c0c31a83aaede44a4ad2b665fe95921677 781 kind=0
 module meta.2 meta.2.wasm sha256:3200466459add5d62fed3447bc89b7b3dda766a80382ad66e83674dc10cec285 550 kind=0

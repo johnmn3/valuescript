@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Character/charCount
 source src/java/lang/Character.vs
 span sha256:eecc371d67e5ca41bb645a8e6a2e4f826eec492768ebece2df622139ba0c1903 42
+order 1006965
 module fn fn.wasm sha256:b05bf41e4dbb5157494437015ed73966b9b77401bf361600f316de9abc173e0a 382 kind=1 arity=65
 layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

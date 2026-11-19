@@ -2,6 +2,7 @@ vs-record 1
 name java.util.TimeZone/-fields
 source src/java/util/TimeZone.vs
 span sha256:82c504819a53f022cf3db918248614ef1ddf4ccef8b22c1137d95aec4f9a8544 650
+order 1006702
 module fn fn.wasm sha256:c2485dde4ebb3d3497688c70d75de9de5a3b6fa264498f06a644ec71378d344b 4998 kind=1 arity=66
 leaf fn 0 "quot"
 leaf fn 1 "values-equal"

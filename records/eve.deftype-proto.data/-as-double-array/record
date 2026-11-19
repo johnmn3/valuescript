@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/-as-double-array
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:27cb080b7682cfea79b31260a7d61d14e968e136a6b0abd8e0a9ad5fc54ddf8e 435
+order 1007747
 module fn fn.wasm sha256:0f382daa0ef864771c2ef9acb5cefd821056306ff4f82a7250bf8e01e09afce3 439 kind=1 arity=65
 module clo-44bbf8657530d6c3 clo-44bbf8657530d6c3.wasm sha256:dba64e3a336b76e8627b92712ab973228efb5305471f4edd23c10207d3abc13b 5270 kind=1 cid=clo-44bbf8657530d6c3 capc=0 argc=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/IBulkAccess--vs-t--as-double-array"

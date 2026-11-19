@@ -2,6 +2,7 @@ vs-record 1
 name eve.atom/IEveAtom--vs-t--domain-state
 source vendor/eve/src/eve/atom.cljc
 span sha256:42309dc9797afe7896337bb7557cf73ee57af40be242e78131f7da2fcb4e084b 144
+order 4
 module value value.wasm sha256:27871046c587c4566522c4e5dfce0ecbb23ad5f87d2e4df1fb88bea464f11a56 420 kind=2
 module meta meta.wasm sha256:22d5e132af4071befc3f3c2d550d17964fa0e5c4f2c2bb27438c56365d3bc48b 424 kind=0
 module meta.1 meta.1.wasm sha256:30917afba8d065a5257df33f5ac2758b2f4d7c80e2edbc08d40ff1d62cf22b46 497 kind=0

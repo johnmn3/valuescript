@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/->transient-vec
 source vendor/eve/src/eve/vec.cljc
 span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+order 1005039
 module value value.wasm sha256:bf3239178cd88edc42718a4c1f0a845af02496206cbae192a0332c859d6ec9d3 397 kind=2
 module meta meta.wasm sha256:bb33c65684a6ff5da66064c8a7cd047c73ccb759bc51a39ac94d35d3a6a987dc 620 kind=0
 module fn fn.wasm sha256:b8e6f22174f4b25c9ac0b4133a3a9c7f02458ad5feda71d17ec5555c1df0f68a 1637 kind=1 arity=65

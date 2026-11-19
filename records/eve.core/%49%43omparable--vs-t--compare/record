@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IComparable--vs-t--compare
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8c42c37c07c10fa2fa3b86da274ea0c5bfec44546300bbc2eb6c53fc527b64f9 42
+order 4
 module value value.wasm sha256:9b69fc4e9be016515684e32fe69abf0cb1eec3b0f53d13c4a5bfb4c1014758ad 418 kind=2
 module meta meta.wasm sha256:d9be1ab07f49ec0349beec5bb9465dafaf31c3da587f5896929e1723e39a7172 422 kind=0
 module meta.1 meta.1.wasm sha256:a669463cbb9ad04b2addd58ff48a1d19681e3da323029b85d4de589963b26811 495 kind=0

@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/IHeapBytes--vs-fn
 source vendor/eve/src/eve/mem.cljc
 span sha256:b8b2ab233ffb6d69ca30450bca6b5086166e71cb8864fb9a2c7d2dc2d62fab25 118
+order 1008369
 module fn fn.wasm sha256:5171712f20e97cf6417ef6dea7db7217543c18e579cccc7a76ef0629a442b111 5171 kind=1 arity=66
 leaf fn 0 "eve.mem/IHeapBytes"
 leaf fn 1 "lookup-value"

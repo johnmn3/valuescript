@@ -2,6 +2,7 @@ vs-record 1
 name eve.map/EveHashMap--vs-shape
 source vendor/eve/src/eve/map.cljc
 span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
+order 2
 module value value.wasm sha256:915763e7936999f7be47f7183b12d4da8a44f4295508b1dcb054ec43c08fb1a3 495 kind=2
 module meta meta.wasm sha256:79fe1d3e165aedcdfa33b7c19171f78663c07cd4d33d406d9e4a202a652f28ab 415 kind=0
 module meta.1 meta.1.wasm sha256:b51acda8ae4c5cc9ecc1d4dac9fc5cce68b52f25d3ea245bae67526579fb123a 675 kind=0

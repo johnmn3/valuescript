@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ITransientSet--vs-t--disjoin!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:ca2695e72bcadf35e5b6045ad67ecc8bbd0a8b17a0f913bd0b0cb5c687de2019 49
+order 4
 module value value.wasm sha256:cbfee5d307374f9fe8d353e6cab70c34bf3dd4b4db5b6e2ed81f6ed6ca854721 421 kind=2
 module meta meta.wasm sha256:8a61fafa00e26faa9e8743ce55b088e6fd4abb30e20e36ab098964332c146632 425 kind=0
 module meta.1 meta.1.wasm sha256:2ae718464785b165971892973e9b47ac709abc0c9303fef0f83aaa56ac704acc 498 kind=0

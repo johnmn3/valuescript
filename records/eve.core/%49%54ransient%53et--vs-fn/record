@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ITransientSet--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:ca2695e72bcadf35e5b6045ad67ecc8bbd0a8b17a0f913bd0b0cb5c687de2019 49
+order 1008138
 module fn fn.wasm sha256:6acb24d49aaf33999006567e18464133b0b1cc4c14066504934a22a564309b28 5183 kind=1 arity=66
 leaf fn 0 "eve.core/ITransientSet"
 leaf fn 1 "lookup-value"

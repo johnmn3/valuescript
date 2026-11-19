@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ITransientCollection--vs-t--conj!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:e0eb77f22c22375d9ef19df5be3ba5613cf83c2e5d01b20623b769a792848a0c 78
+order 4
 module value value.wasm sha256:78ceeb5bcc4e29bb45caa841aacdd107bf53c6a71b465ce78b1275512e101e1c 425 kind=2
 module meta meta.wasm sha256:d29fbfaa0b74a112468362470863d912a0bec03df49b42fd12693b73f4b908ad 429 kind=0
 module meta.1 meta.1.wasm sha256:e1b9c667fe4eb59bf10961484c06d7a6ee98464c88c8f9a6307cbe21391338f2 502 kind=0

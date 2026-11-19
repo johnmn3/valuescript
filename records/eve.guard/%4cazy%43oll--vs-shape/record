@@ -2,6 +2,7 @@ vs-record 1
 name eve.guard/LazyColl--vs-shape
 source vendor/eve/src/eve/guard.clj
 span sha256:46460f625937db8aa6127c81869a555a7732a605f02eac27c2a00ef62cbdaa41 1332
+order 2
 module value value.wasm sha256:797f98748dd943d2d18d4fa64dad07a3c8c0ee8ddc32edf913eff2eceba6d48c 487 kind=2
 module meta meta.wasm sha256:d08d3bf5abd7428caf54ab111ab2a2a02c230b9db01504152f9c05a970f21d49 415 kind=0
 module meta.1 meta.1.wasm sha256:4280640fdcbb9ad56411c1adecc5086e859a60915bc250053f1399a329fd4625 667 kind=0

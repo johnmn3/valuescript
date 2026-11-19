@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.source/ISister--vs-sat?
 source vendor/eve/src/eve/flat/source.cljc
 span sha256:54efdb97e6c0864a4f13c718c60c8faeec213adf96eb5530c73ab7e5b88c4e50 234
+order 1008758
 module fn fn.wasm sha256:38bc76849594e1556739ad0972c3f8de46559a6f00c488f70dd3b33e3784d01d 2754 kind=1 arity=65
 module clo-7bcc552ee09bbb23 clo-7bcc552ee09bbb23.wasm sha256:0b8a3e2092c847bda53982352b86599852618c09e09295baeccbe8a386a93e01 5238 kind=1 cid=clo-7bcc552ee09bbb23 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/vec-assoc-n-impl
 source vendor/eve/src/eve/vec.cljc
 span sha256:69d4c770c72107cc923c520c8083c47992f06a8f6589fb9bb4dea6e6660dd463 3436
+order 1009577
 module fn fn.wasm sha256:3343afc60a6a7e388ff610e9a688b2daee11294e3d596cbf070276b00e7f80fe 8690 kind=1 arity=72
 leaf fn 0 "eve.codec/value+sio->eve-bytes"
 leaf fn 1 "alength"

@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/from-units
 source src/java/lang/String.vs
 span sha256:1f123bf5eac0e5335be33e3152b79c3c15bf18a791be8933615461230b03a56d 109
+order 1007477
 module fn fn.wasm sha256:a0f0c0f1dde250969240cd718a85addfec3a2c09b8a291d2345792cadbb4f5d9 1611 kind=1 arity=65
 leaf fn 0 "str"
 leaf fn 1 "lookup-value"

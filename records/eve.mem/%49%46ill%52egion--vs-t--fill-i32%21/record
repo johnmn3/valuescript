@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/IFillRegion--vs-t--fill-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:b674e1f7aa7ceefb2230a77a2bf718bbebdc69a290c631e0af2dd0ad54fc34b1 136
+order 4
 module value value.wasm sha256:0df25d4ead4b1c63b7c8ac00dafd25b18ae6806ab745b03e402de05e4e0a463a 419 kind=2
 module meta meta.wasm sha256:d16d8d0e59ac5e1d41f31728bd1f324c942ccc81620be888ee6204ea2a55bd11 423 kind=0
 module meta.1 meta.1.wasm sha256:7dea85c7443f9a037158c00257eee4fe65973c8388806b4b24da0255b67e91b0 468 kind=0

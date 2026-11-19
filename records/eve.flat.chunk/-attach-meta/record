@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/-attach-meta
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9cfacf828a06357d3e4abf9aa8309ab7e2f58bb22b861721bc967ada591a7c47 393
+order 1009146
 module fn fn.wasm sha256:c40471d15abe5177affc420dcb972e533fc5f746480f2d40bf418275eb259abf 429 kind=1 arity=66
 module clo-da0925d1ece15aad clo-da0925d1ece15aad.wasm sha256:adeafcb5e89aa8380e310d7f23e55e3b9332a0bf2443b74176d7830407b53387 5239 kind=1 cid=clo-da0925d1ece15aad capc=0 argc=1 arity=65
 leaf fn 0 "eve.flat.chunk/IAttachMeta--vs-t--attach-meta"

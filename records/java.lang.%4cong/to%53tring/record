@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Long/toString
 source src/java/lang/Long.vs
 span sha256:a91b1672bc293938cad6539a8acc81f8a59cbdbd2123276c910ce7110d0eace9 164
+order 1007202
 module fn fn.wasm sha256:d2775c8101acdf79ebe6ef884b91d29a07d04fa134e93fc0c262f9c83d021489 767 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:3b69de059de48c71f6af8e10918081389816541bcd898e17eb778685634ac1c8 765 kind=1 arity=66
 leaf fn 0 "number?"

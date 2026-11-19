@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IReduce--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c06c8a41a57ca66554acd211bdb8ed3e9347bf5695e77ddf4d1da3002040c91b 55
+order 1008062
 module fn fn.wasm sha256:812753cac59444f44c280da2ea163a11c87a3597a439e4162fa161dc1f8bb845 5165 kind=1 arity=66
 leaf fn 0 "eve.core/IReduce"
 leaf fn 1 "lookup-value"

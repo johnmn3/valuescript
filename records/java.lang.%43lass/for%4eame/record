@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Class/forName
 source src/java/lang/Class.vs
 span sha256:17fc5705b994fc7134cb90574d78506e688ec74368b30e4b05275ea77e2fff96 398
+order 1007179
 module fn fn.wasm sha256:8ccd7ef9e033385d9eb3d2cfa5af05bfd3ce7779fa5aabcbd3a461e475ae218e 1839 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:a185d685e9a2e3e86712fdd05a5c512d257ad6b7d34f5be5f8ec6c71934a31a0 1839 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"

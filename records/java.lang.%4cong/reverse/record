@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Long/reverse
 source src/java/lang/Long.vs
 span sha256:6397e462d8817c8b7af7f84dd6ee40c693a8efe55300d0e74253f2072c51d4e0 430
+order 1005742
 module fn fn.wasm sha256:b937d314bc7ea3975a528548e3954754e967b70d3dd17841f63522dba870c14a 3415 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "

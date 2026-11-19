@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IMeta--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:28eedc76e08708b758f51964428138ae5eeaa92a7dac0ba3b940b7546a725e45 31
+order 1008045
 module fn fn.wasm sha256:fb5ed086066a990f5ee4bbb69daa0d161672a3cf022965cbffaf73321e4f6be5 2745 kind=1 arity=65
 module clo-6fda9a0e0f9c63a8 clo-6fda9a0e0f9c63a8.wasm sha256:ca24bf718e5cf070535928484beddc08b5e01f6fa38bdd369db14eec539de2e5 5202 kind=1 cid=clo-6fda9a0e0f9c63a8 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

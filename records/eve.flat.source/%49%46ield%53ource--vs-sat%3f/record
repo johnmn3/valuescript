@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.source/IFieldSource--vs-sat?
 source vendor/eve/src/eve/flat/source.cljc
 span sha256:160e296de1676c87d712c1c003a04981ae60901ec15d70e1321adfca8f36cfa5 453
+order 1008750
 module fn fn.wasm sha256:758b70c1552b2cdf53cf4403b9d2a45f98c08b768008cbb511225c4d5b5abb9c 2759 kind=1 arity=65
 module clo-24312c643e324839 clo-24312c643e324839.wasm sha256:da033b95ad75e1f24b690a91cb1c32c4db6f69488ef365383a59254c68bb2944 5247 kind=1 cid=clo-24312c643e324839 capc=0 argc=2 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"

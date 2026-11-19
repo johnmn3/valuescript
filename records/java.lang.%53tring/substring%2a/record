@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/substring*
 source src/java/lang/String.vs
 span sha256:bdf3ad24dd14a42541ba0f961e73692630613fa0e5a5b119cf985c8a59bbd91b 393
+order 1007495
 module fn fn.wasm sha256:9ab1402bae76e00fb8870684a5cc688602251c0f6284382d1fd1aef3d321cc14 409 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:afe3269b07e6b7a55429f3472af68091a734607c397bd9d4172610fb4135fc69 2351 kind=1 arity=67
 leaf fn 0 "java.lang.String/units"

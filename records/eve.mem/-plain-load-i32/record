@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/-plain-load-i32
 source vendor/eve/src/eve/mem.cljc
 span sha256:9709b9fa939ee4c35f36f0002a29d4a83fe31ec771405b305c4bda77bd2466eb 307
+order 1008378
 module fn fn.wasm sha256:f8ac5106175b0065d0c3b1b276012f6094a5c019d13c1949cc4723183cb90e3c 424 kind=1 arity=66
 module clo-13383e40b8aec764 clo-13383e40b8aec764.wasm sha256:ab3b02ee282c07a9cf1f640f3983df2f6fe6af9aec7acde8f8636cd3b48ba27f 5225 kind=1 cid=clo-13383e40b8aec764 capc=0 argc=2 arity=66
 leaf fn 0 "eve.mem/IPlainLoad--vs-t--plain-load-i32"

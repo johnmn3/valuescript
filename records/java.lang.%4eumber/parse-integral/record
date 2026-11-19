@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Number/parse-integral
 source src/java/lang/Number.vs
 span sha256:67ba737eafc6ba52a11daa98c6fb653b1175158c30d57680c01084e607ceb5a0 1189
+order 1007004
 module fn fn.wasm sha256:c9ff11bd5b27350cf97cceaccf1b91af185ef555ec451fe918b242f3e11437d9 5514 kind=1 arity=70
 leaf fn 0 "int"
 leaf fn 1 "lookup-value"

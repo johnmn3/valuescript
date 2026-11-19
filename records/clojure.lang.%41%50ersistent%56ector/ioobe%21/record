@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.APersistentVector/ioobe!
 source src/clojure/lang/APersistentVector.vs
 span sha256:65ede6aa344576cf537082d64048f58f786d58d3e112c7207a75724478cc403d 116
+order 1006844
 module fn fn.wasm sha256:9a6e06e12c38662c44837051b04cce849c80cf90aabbb831cd3ebd24ffe1cec9 565 kind=1 arity=66
 leaf fn 0 "Index "
 leaf fn 1 " out of bounds for length "

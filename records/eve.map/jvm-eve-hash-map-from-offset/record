@@ -2,6 +2,7 @@ vs-record 1
 name eve.map/jvm-eve-hash-map-from-offset
 source vendor/eve/src/eve/map.cljc
 span sha256:a67cbafc8e38b1269a7000a5ed898b94bc8eb84b52293e82b9f3a9cc8eb81079 681
+order 1009936
 module fn fn.wasm sha256:f6af1d14160832e10a774be82c36d7192ef24ce9a3b31b8636a6908b9bd41277 984 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:1f65762e08b269abeb26ea7cc43adfdf4791e2a0f31c99cb719f207552dd29e8 984 kind=1 arity=67
 leaf fn 0 "eve.map/EveHashMap--vs-shape"

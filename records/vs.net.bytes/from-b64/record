@@ -2,6 +2,7 @@ vs-record 1
 name vs.net.bytes/from-b64
 source src/vs/net/bytes.vs
 span sha256:9ee45e946725cc1eadd22497211cdfff89565b8637f4b4e9a6c1be894a8c6c84 1233
+order 1009044
 module fn fn.wasm sha256:69f0a226650bc1a2947fa2d942d721cb1f92ab822950977f19a464bdb9529e24 2111 kind=1 arity=65
 leaf fn 0 ""
 leaf fn 1 "vs.net.bytes/len"

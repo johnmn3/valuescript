@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IPrintWithWriter--vs-t--pr-writer
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:53416717313ef7a3da7a0e1c9243fa7655e0a62183b8d60aa5756c17f4cc06fe 59
+order 4
 module value value.wasm sha256:b1e83c00d8922be5368af5db39b0ade037c067053d6211f5b2230fa895fedcb3 425 kind=2
 module meta meta.wasm sha256:5ed380b0467386b78f73a386021ed2cc5a99a5d90eeb74a89d5dbab879c9205b 429 kind=0
 module meta.1 meta.1.wasm sha256:729b8a149daf338676534aea00c01a921fcfb05dc78fb03a0ef531f4e35595c8 502 kind=0

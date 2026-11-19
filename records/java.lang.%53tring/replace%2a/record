@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/replace*
 source src/java/lang/String.vs
 span sha256:506053f20551aecd0946f702330b0873d64acb55eaed13bc665cbfac895bc567 544
+order 1007508
 module fn fn.wasm sha256:98a68162520b2f0331aecece2ef5398921567a92342b7c18382682690043feaf 5544 kind=1 arity=67
 leaf fn 0 "number?"
 leaf fn 1 "char"

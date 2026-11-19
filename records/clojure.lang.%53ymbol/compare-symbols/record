@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.Symbol/compare-symbols
 source src/clojure/lang/Symbol.vs
 span sha256:1eba8722d81b8f14fae00073f93ac2e282f46a213612ae10d5673b8e7cddeefd 405
+order 1007375
 module fn fn.wasm sha256:cfb83ca6e7fcdacf3ca8d4d8759477c2755b3d63f8755880d483fd14c5ed160e 1232 kind=1 arity=66
 module clo-5e4919c3cafae6ce clo-5e4919c3cafae6ce.wasm sha256:694bbfc0fa83af5c0dd29b78b7e531dc437e24d66dc478b605fda575b9fd3101 335 kind=1 cid=clo-5e4919c3cafae6ce capc=0 argc=1 arity=65
 module clo-87a662ebbf2db627 clo-87a662ebbf2db627.wasm sha256:232f2b054efc4807d884ee58f86ff608ff3f84bd451fd151c3eef5e7b936ac0b 340 kind=1 cid=clo-87a662ebbf2db627 capc=0 argc=1 arity=65

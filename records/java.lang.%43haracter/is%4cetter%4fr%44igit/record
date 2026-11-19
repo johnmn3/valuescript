@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Character/isLetterOrDigit
 source src/java/lang/Character.vs
 span sha256:6f3f8b44ff33ef82d6146d6895b645a643c492319959aeb717da6cfff8830af8 77
+order 1006954
 module fn fn.wasm sha256:0eb60c224b2be00a9ab41d0244b51c7a6d9379868393875c2b249389a910badf 2689 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"

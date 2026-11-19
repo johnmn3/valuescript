@@ -2,6 +2,7 @@ vs-record 1
 name java.util.UUID/-parse-field
 source src/java/util/UUID.vs
 span sha256:045f4cd640d48d27812a56d4d92c717284017303305af8fec11c161d40225d12 1816
+order 1006806
 module fn fn.wasm sha256:2d91a9ee5aa3ef19c3e0f9d17dd94547b5f785c490af8cbb23fefd3ecc7d5b87 3375 kind=1 arity=67
 leaf fn 0 "count"
 leaf fn 1 "greater-than"

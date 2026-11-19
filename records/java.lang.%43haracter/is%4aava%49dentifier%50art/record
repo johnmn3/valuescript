@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Character/isJavaIdentifierPart
 source src/java/lang/Character.vs
 span sha256:e21e5550a0e4fb07fcc45352c0568e9cad4edfea8a76969a1ccaad195432b7dc 100
+order 1006967
 module fn fn.wasm sha256:68291dee2c85079fc31999577a4720154575b793d27b5ae14f50bad263587273 2890 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"

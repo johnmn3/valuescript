@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/-read-builtin
 source src/vs/interop.vs
 span sha256:41b4cc6e4396499d6ba5fc592e56440d85631bcd81e8b03cbd5dee8ac4b7cdf1 812
+order 1000200
 module fn fn.wasm sha256:1dbd64045327d0becbe15177e3bcf3fb5da1ba9225812e46e5ae0b095523bed2 1480 kind=1 arity=64
 module clo-f590da07b1352e9f clo-f590da07b1352e9f.wasm sha256:f3d4dde5723d07179a6cf80637016f48ca2b74444d35819e34520068761882c8 484 kind=1 cid=clo-f590da07b1352e9f capc=1 argc=1 arity=66
 module clo-b2581ac719d0cb18 clo-b2581ac719d0cb18.wasm sha256:4333a3f08aa99c7b08c1f051d9322134d75c9d2ac691c4b972d9afe10819f879 2340 kind=1 cid=clo-b2581ac719d0cb18 capc=1 argc=1 arity=66

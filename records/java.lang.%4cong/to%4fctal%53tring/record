@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Long/toOctalString
 source src/java/lang/Long.vs
 span sha256:461e0398cb50da364dbd2f2db9953050d7feb4146b124934721def2d00b75799 68
+order 1007205
 module fn fn.wasm sha256:66101af8509412de9ddc3f428f3c303dd9d99a0ac5cb1e5b4792d2dfd08a0f5f 3586 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "

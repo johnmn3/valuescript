@@ -2,6 +2,7 @@ vs-record 1
 name eve.map/->transient-map
 source vendor/eve/src/eve/map.cljc
 span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
+order 1005316
 module value value.wasm sha256:7dfe724c17dab29161bbd0851d4f45f479519efacc4546177581f9caa1b862b9 397 kind=2
 module meta meta.wasm sha256:9d067a33f516bae4ed513ddec259c0365028953814f28bbcc9cfe583a86c86d6 620 kind=0
 module fn fn.wasm sha256:ecde03499e27855f1632759b6fef5ff45f5c397b98365148c2e0c5aac888ad2c 2002 kind=1 arity=65

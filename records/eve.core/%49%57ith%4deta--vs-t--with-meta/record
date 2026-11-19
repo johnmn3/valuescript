@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IWithMeta--vs-t--with-meta
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:61678c47509d39d2c959378c8a2b2cfda7d1acb5bb8169a601bdd72b21cbb5d1 45
+order 4
 module value value.wasm sha256:dadfbe10a56157c59e5f80242f9769936a3c313472f430c60817796e8679e34d 418 kind=2
 module meta meta.wasm sha256:8151ee8670f3650f88cc98b06d46703e61202c2780e8ab6b28f8942c0e4f21de 422 kind=0
 module meta.1 meta.1.wasm sha256:df06d6cbc6324bb92c9b9d8d30d2169a110894375afbcd309a19b22c5d7315d6 495 kind=0

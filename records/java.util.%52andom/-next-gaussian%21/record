@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Random/-next-gaussian!
 source src/java/util/Random.vs
 span sha256:3d9571c062c5f9afc13b055ea51386375e41e9c043a495a0d56cecabf8b554b8 521
+order 1006787
 module fn fn.wasm sha256:3e890ca6227759022c0d09e9e354be3548c31de11ea00683970ea926415cab44 1920 kind=1 arity=65
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"

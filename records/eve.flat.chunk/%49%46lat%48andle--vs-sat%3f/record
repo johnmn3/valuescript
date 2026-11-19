@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IFlatHandle--vs-sat?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d20ad0016ae35981840ab4f94c983d2cb2335c05d4a89b6a4435774bf36f89ae 152
+order 1009088
 module fn fn.wasm sha256:b9afdaaec900210c8283b3ffcf02a866abf32c3ab8a68e8e6d2901b7408ac7c7 2757 kind=1 arity=65
 module clo-6f0921451ca9f78a clo-6f0921451ca9f78a.wasm sha256:8d0a92dd056d0f08fee38c2cc31a302924698a6f13623daefc39d3037a0f755a 5237 kind=1 cid=clo-6f0921451ca9f78a capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

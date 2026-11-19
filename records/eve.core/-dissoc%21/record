@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/-dissoc!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c4d3ed11f23b1650d08ea1b04dc63eb09dc77ceba11fa73885648d1300cc2d56 50
+order 1008131
 module fn fn.wasm sha256:08f7e82b22340984957534ad4d1323d79c707ed763459e3a329622ead8eeccd6 421 kind=1 arity=66
 leaf fn 0 "eve.core/ITransientMap--vs-t--dissoc!"
 leaf fn 1 "lookup-value"

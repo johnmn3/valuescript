@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/jvm-read-header-type-byte
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+order 1008578
 module fn fn.wasm sha256:9cec41cc20bf49aa96829186e6d44cb41152a3c8931d1fa0b9bc2e9af729a174 1869 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"

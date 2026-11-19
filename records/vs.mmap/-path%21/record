@@ -2,6 +2,7 @@ vs-record 1
 name vs.mmap/-path!
 source src/vs/mmap.vs
 span sha256:d8d1bafc1deb2c2bd05d54f52e605b7b899156842cb35482534ffb9017cdce32 270
+order 1005211
 module fn fn.wasm sha256:70be53517db4a4bbe0bb1a0399a5632cf99a7c8584bf160617fff339190f8a42 627 kind=1 arity=66
 leaf fn 0 "clo-c4bd6875253fc2db"
 leaf fn 1 "clo-fc6aa70329ad0d18"

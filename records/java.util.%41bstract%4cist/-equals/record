@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractList/-equals
 source src/java/util/AbstractList.vs
 span sha256:cfea976f64801faa4f921c8bb9f7280abd77891e0b06fa29c0db37b7ee4250ee 224
+order 1000359
 module fn fn.wasm sha256:9ee723d942b860baefc10113ba03e1d2079636e40193fbd9731b649c3795dde1 1197 kind=1 arity=66
 leaf fn 0 "identical?"
 leaf fn 1 "\x02:state"

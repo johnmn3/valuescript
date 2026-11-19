@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/-pm-append
 source src/vs/interop.vs
 span sha256:23e7c84abc0ab27104b5964a6691d377fc3ad267c0b8985dac06a41cee79034a 95
+order 1000026
 module fn fn.wasm sha256:f173886848f9ebda806f00645668be4884a8203f71ba656eaadfff8240c28c02 706 kind=1 arity=66
 leaf fn 0 "vs.core/rt-win-open"
 leaf fn 1 "vs.core/rt-win-q1"

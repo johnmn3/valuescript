@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/npe!
 source src/java/lang/String.vs
 span sha256:58350c70243ab0050eea560f33942f96ac1ba5fe53f24196ed8a7dad7b594d29 65
+order 1007479
 module fn fn.wasm sha256:0c554860f847b20f9860b433c9cdfe69ec465a3409fcb78434be93d8f2a67fac 491 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

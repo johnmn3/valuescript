@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/valueOf
 source src/java/lang/String.vs
 span sha256:929f1c0935a60d42b8dcc0dd1cc71be5665344fceb23d346fac4f0b5d4e9ec83 291
+order 1007517
 module fn fn.wasm sha256:3c880f3f6a04217d6ea51904914f720f6929d83dd991cc6831df4090d5c14207 2678 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:b222b04501754df4c720902139fa00d8d58798ffda0db8a7227921f923bed96e 1783 kind=1 arity=67
 leaf fn 0 "vector?"

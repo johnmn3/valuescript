@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/invoke*
 source src/vs/interop.vs
 span sha256:64b5c9e2e765f4b3a067d4060b3b0ab3381c0f680e516c6e1cf1df9d15d5693b 1557
+order 1000195
 module fn fn.wasm sha256:64edd7c3145604ff84bb6242cd45603c4ff030233be18f33e0f7a27d4218c330 3107 kind=1 arity=67
 module clo-3f9e615702fa2482 clo-3f9e615702fa2482.wasm sha256:4ecf000637bd5c9c4a08412ab54e7f0c47daad583b35761fc0d3dbef5ee95c15 476 kind=1 cid=clo-3f9e615702fa2482 capc=0 argc=1 arity=65
 module clo-bf714e45d6128d26 clo-bf714e45d6128d26.wasm sha256:4b947a7867e65337e86df7b296689c79f4155c25490c32a33d61758c32639021 493 kind=1 cid=clo-bf714e45d6128d26 capc=1 argc=1 arity=66

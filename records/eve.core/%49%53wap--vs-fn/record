@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ISwap--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:985cb8309cea22b64cd80cb45bceae79392b94703fcb177da7ef401660978cc5 65
+order 1008162
 module fn fn.wasm sha256:fb3043da430be1dace2f0b435e761cdfdbef8bdb598515b0521af825c49aff5f 5159 kind=1 arity=66
 leaf fn 0 "eve.core/ISwap"
 leaf fn 1 "lookup-value"

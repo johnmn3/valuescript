@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.Var/find
 source src/clojure/lang/Var.vs
 span sha256:1690aa5face9938b45dc5c77605b7a896454300f087b37c81f22f407384572bb 150
+order 1007134
 module fn fn.wasm sha256:019ef34ef95610b1445d73fef80a680956bbc8a4c8b1d60d513bfaf5b6db2147 339 kind=1 arity=65
 leaf fn 0 "find-var"
 layout none

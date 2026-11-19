@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Float/isFinite
 source src/java/lang/Float.vs
 span sha256:c5e575aa1874993ab632eb68983ef0a7542e0a4027c286b41d84a85457a5a7c9 64
+order 1007075
 module fn fn.wasm sha256:4affb36e98fe55082940f1be3a7e7958503f3a9099406c48b5b794b20ccdfea6 756 kind=1 arity=65
 leaf fn 0 "NaN?"
 leaf fn 1 "values-equal"

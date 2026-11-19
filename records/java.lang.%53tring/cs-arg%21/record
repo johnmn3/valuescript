@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/cs-arg!
 source src/java/lang/String.vs
 span sha256:d50507a8015c51f1dc896615e409326e305df095f2c43a59f68e0f77f0772e94 515
+order 1007482
 module fn fn.wasm sha256:42cd41119f7bb88dc8c3ca8f39f791716dd4b54d974ebb710ce4f042f8e63a2b 2231 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""

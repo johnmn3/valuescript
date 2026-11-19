@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.AFn/compare-by
 source src/clojure/lang/AFn.vs
 span sha256:fef1f7ffa384a7b94a4a41af777a78e374a76c6948f25a00b258ae3a6d50e3f5 251
+order 1006838
 module fn fn.wasm sha256:c808ab159e38a4811d73de6671b292102bf20cf3073b38154f9d5b7c8e79bdf1 896 kind=1 arity=67
 leaf fn 0 "true?"
 leaf fn 1 "false?"

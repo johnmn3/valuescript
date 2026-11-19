@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Class/superclass
 source src/java/lang/Class.vs
 span sha256:b357feb51393388a9afc5f48a65bb2ec1609800f0de4c346693ff621503291a9 290
+order 1007182
 module fn fn.wasm sha256:c0ce7364335ff111b6a63c93af8afd542ca9230aa6e6ff9d5b142c7d89f0cc3b 2136 kind=1 arity=65
 leaf fn 0 "java.lang.Object"
 leaf fn 1 "values-equal"

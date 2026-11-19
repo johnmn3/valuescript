@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IEmptyableCollection--vs-t--empty
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d068a12d08e94b30b4644d3c20604bd5cfe0dc9a284ac6d811d490bf6ac1a783 50
+order 4
 module value value.wasm sha256:1694e7eb63289d4d4257b3e9ec29b7730692501fcd5ab09ba7480f7f976d921e 425 kind=2
 module meta meta.wasm sha256:424353aafafe89aece35e1f73d54871a65ea80d437771a7b70261b61bad41b82 429 kind=0
 module meta.1 meta.1.wasm sha256:4387a966cf6c0975b77de7041ded24512d2fe700bc210edf5dbe90802093b43f 502 kind=0

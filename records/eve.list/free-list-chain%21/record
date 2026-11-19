@@ -2,6 +2,7 @@ vs-record 1
 name eve.list/free-list-chain!
 source vendor/eve/src/eve/list.cljc
 span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
+order 1010188
 module fn fn.wasm sha256:66cdbe5b981b570eca1436d485a04731e6230a39b1778437e9a8478188bd91bd 3022 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 1 "lookup-value"

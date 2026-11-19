@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Character/isLowSurrogate
 source src/java/lang/Character.vs
 span sha256:6000dea03a5e7d4ae051e388038b8d9b8d9ad2317d5012bf7803f73283ef626f 74
+order 1006960
 module fn fn.wasm sha256:099287a6c6f3f681d9c82d7d21dc764a794c1cd56ae39408e3e16aec844850da 1312 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"

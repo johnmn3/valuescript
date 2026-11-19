@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/-disjoin
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d3d2452d7af63f4a64bf11d375ee7755832c74612fd677891c5cbb4a0cdead3f 38
+order 1008082
 module fn fn.wasm sha256:fe1bf5fd4b8a0b7b35f0e8722cf9c596f3535ca64c8af0b36e837a0f3a20ef6c 412 kind=1 arity=66
 leaf fn 0 "eve.core/ISet--vs-t--disjoin"
 leaf fn 1 "lookup-value"

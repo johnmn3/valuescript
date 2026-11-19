@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Long/bitCount
 source src/java/lang/Long.vs
 span sha256:750a630236a6529aac63de4540b1ed5507398348d29c93bef53a2dd9e494d892 366
+order 1007216
 module fn fn.wasm sha256:2d60a2fdd738747cdf98726dbbc446da09f5ef9f70e682185c3118d88c0c958f 2718 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "

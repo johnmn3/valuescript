@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/Subvec--vs-new
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8c3fab8ebc206029c288e1d678f96da35d3e21c8513fbd7852e72021ba34811d 578
+order 1008306
 module fn fn.wasm sha256:2b29855e13c7365363ca16f755179a23d88586c21407063ca23e78d305dfcc96 613 kind=1 arity=68
 leaf fn 0 "eve.core/Subvec--vs-shape"
 leaf fn 1 "lookup-value"

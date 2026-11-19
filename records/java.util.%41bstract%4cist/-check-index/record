@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractList/-check-index
 source src/java/util/AbstractList.vs
 span sha256:a5de6b56134fd97b65f335719c92f25a45d7160ef96109312913928edf084ff9 122
+order 1007164
 module fn fn.wasm sha256:0dd1fdd9cdf0b9bf0d6e75071dcd4d82d1e1ac391818375cac13e208e07d5bb8 1026 kind=1 arity=66
 leaf fn 0 "vs.core/num-integer?"
 leaf fn 1 "less-than"

@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/string-arg!
 source src/java/lang/String.vs
 span sha256:1f77b514553ccd16445068f672b82e85e7ddad6b2b3f37c5a558e22eaa291f65 166
+order 1007502
 module fn fn.wasm sha256:560301d1ae37913a512ac2c8094116e0c31e4a0dba6c642722f90a1cac004a55 988 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "\x02:vs-type"

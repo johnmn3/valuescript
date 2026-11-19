@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/swap
 source src/java/util/Collections.vs
 span sha256:e3b3cd0e8825a2a50bcb74d360412f77f7038778824b9475166f274b53fb9a4d 107
+order 1007342
 module fn fn.wasm sha256:e1f3abe6122e3ac27d73d6a9008c512f7a290d34cdc9d6c502cf68decce98279 1800 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

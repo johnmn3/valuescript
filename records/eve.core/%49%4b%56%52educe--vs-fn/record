@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IKVReduce--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8d9c788dd5d7d8c360e0a388f2af32cf39ecb53c4084b4f64c36bf6f73d2d52e 50
+order 1008066
 module fn fn.wasm sha256:6f5cf7128bc46ea2ca52ba6a7f9969bc915fd6f9b8897c93c857af8ea5e17f22 5171 kind=1 arity=66
 leaf fn 0 "eve.core/IKVReduce"
 leaf fn 1 "lookup-value"

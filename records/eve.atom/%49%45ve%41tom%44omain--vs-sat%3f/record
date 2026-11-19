@@ -2,6 +2,7 @@ vs-record 1
 name eve.atom/IEveAtomDomain--vs-sat?
 source vendor/eve/src/eve/atom.cljc
 span sha256:7df5857df7ce35045ae71ba01083e1841bd6b5aca157a5d3e316b1ece46e04cb 120
+order 1010567
 module fn fn.wasm sha256:7c115bb0808229197b7183ecc601306b19f9db16ac8729a9619923296e0c9bad 2754 kind=1 arity=65
 module clo-e66fe45fe64ec648 clo-e66fe45fe64ec648.wasm sha256:b345a44ceea9fc9804511a271dd830f37d48360cf15d6d70be59ad79da53b0f8 5239 kind=1 cid=clo-e66fe45fe64ec648 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

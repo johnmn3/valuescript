@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/-write-all!
 source src/java/util/Collections.vs
 span sha256:60bb49b55b92883da0f5c58f372a12e645dc092196ba3b56d065df7959bf06c5 206
+order 1007340
 module fn fn.wasm sha256:6ef0ccc788ae0a52aa02383e0da7e83909342a2a5999d730e98efd398247206f 2032 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

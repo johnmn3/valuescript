@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/-view
 source src/java/util/Collections.vs
 span sha256:c371da257b12fe679fbb51d617d6892b122c965a670a24bfdf31ab463e5d4dff 158
+order 1007301
 module fn fn.wasm sha256:8bc3297f5a1fc1ce74e05726b9bd1f0a9cd52578e8a6f5a64238f43843a77745 916 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

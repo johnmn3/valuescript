@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Arrays/parallelSort
 source src/java/util/Arrays.vs
 span sha256:9d3103a2b327a9792f96ec13004bf201ef466a9f0c151866ef9319a3497d9782 163
+order 1007091
 module fn fn.wasm sha256:84499a08d4f54760e4e312f920f6081b88e8461353a5635a0ec7f7e8637f7637 1482 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:9f25378f602953739fe3cbfc9082e9401244fb99e560168398b84239906cfed8 1480 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:14602219b6bc95951eb4302bd41919072af49e071f2cf7a1b68733eca06a7881 381 kind=1 arity=67

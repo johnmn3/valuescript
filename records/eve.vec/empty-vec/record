@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/empty-vec
 source vendor/eve/src/eve/vec.cljc
 span sha256:ef34e157b3c34bb82851687043764946f460c2b410eaba52dd7b9a8b2711bb28 785
+order 1005165
 module fn fn.wasm sha256:a053e12756b2fa7a0c47ed3d7b3240635f8334cfe8cfce802ce80c5bbbb4849c 784 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:b4a851c7fe2ccb139094976fb26fa6535a5f1925b262db97389128da6fac2e9d 3850 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"

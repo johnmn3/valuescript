@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.PersistentHashSet/create
 source src/clojure/lang/PersistentHashSet.vs
 span sha256:e96a1e0835e778a8357e8e8b1e4691f89cfc42eaefa16795acb18f8154faff4d 33
+order 1007399
 module fn fn.wasm sha256:0685e550305877c6468e094ced4d962ea3ef3e91e738fee3997ec20091f277e1 334 kind=1 arity=65
 leaf fn 0 "set"
 layout none

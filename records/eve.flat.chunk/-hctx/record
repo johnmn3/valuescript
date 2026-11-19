@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/-hctx
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:02fcdc64670d9a9b3b87d01b71ee3c1d410d933485f894d344aa7541221b5e05 48
+order 1009217
 module fn fn.wasm sha256:3f574789328696c1184d94b5d8cecc06fa58d540e8ffeeda415e96639ce70661 419 kind=1 arity=65
 module clo-66c1f810bff10261 clo-66c1f810bff10261.wasm sha256:2dded445bbe35a40498eec6ab6455e23298604bb77fb11a5d1430273fc95c277 5235 kind=1 cid=clo-66c1f810bff10261 capc=0 argc=1 arity=65
 leaf fn 0 "eve.flat.chunk/IHandlePos--vs-t--hctx"

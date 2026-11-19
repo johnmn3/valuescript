@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Number/nan?*
 source src/java/lang/Number.vs
 span sha256:be354e4f7dd619a8db4f18e3ea4f5d937ab997989f1bf9128864afc23d3b70e2 60
+order 1007009
 module fn fn.wasm sha256:ea1d6c693714e8395fa5d541a98266c651d560e46a37190c7117e62d2b711499 446 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "NaN?"

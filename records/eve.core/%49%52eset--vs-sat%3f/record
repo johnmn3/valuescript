@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IReset--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:bb80fdef30dbfaf2a7613ed9e2fd845e8ba73e68c88aff8cbc295754bcd51aa1 36
+order 1008173
 module fn fn.wasm sha256:faa22b75e76d44d8a26f0d3e246446a12bc736c0574c2ba32b73838112517f09 2746 kind=1 arity=65
 module clo-3f55ae01f1f58c12 clo-3f55ae01f1f58c12.wasm sha256:e97d4630bc21c551074c77f175a67f47d23079c90184c91e20fe91e056781542 5209 kind=1 cid=clo-3f55ae01f1f58c12 capc=0 argc=2 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"

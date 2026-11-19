@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IReset--vs-t--reset!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:bb80fdef30dbfaf2a7613ed9e2fd845e8ba73e68c88aff8cbc295754bcd51aa1 36
+order 4
 module value value.wasm sha256:ef3d0e3b18b7bb0f70b430b239bb5b137ef1192620035dced3fe3b0677ded26a 412 kind=2
 module meta meta.wasm sha256:1eb47c45389fd17e228dcfcd0afd89b229058d222998260276d37c9a032847a1 416 kind=0
 module meta.1 meta.1.wasm sha256:1385eb33b9abcd523a913814987f0561cb385a8d13241250303c265064242665 489 kind=0

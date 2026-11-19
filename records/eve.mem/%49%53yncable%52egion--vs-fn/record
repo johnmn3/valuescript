@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/ISyncableRegion--vs-fn
 source vendor/eve/src/eve/mem.cljc
 span sha256:aa5e64a0b0ed1c51a5014c06b9e875a19fa735e03d567dffdc2b61a766282dc3 465
+order 1008357
 module fn fn.wasm sha256:bfd8611937a97bc676af9994a520a7f9bbad2f388fae5bd18c8cedc894bec363 5186 kind=1 arity=66
 leaf fn 0 "eve.mem/ISyncableRegion"
 leaf fn 1 "lookup-value"

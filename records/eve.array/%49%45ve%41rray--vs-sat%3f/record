@@ -2,6 +2,7 @@ vs-record 1
 name eve.array/IEveArray--vs-sat?
 source vendor/eve/src/eve/array.cljc
 span sha256:13b68f870fd34063fe89b0679c5e907e14e3ace1d18b67e462989e4979af6ff6 605
+order 1010227
 module fn fn.wasm sha256:27964060529651b34865f2263b9a719ba6260a4a26d107369aa89a8e4bc6d116 2750 kind=1 arity=65
 module clo-2950617af23edf75 clo-2950617af23edf75.wasm sha256:6fdb685335677ee8f512c4f9ce9283aeaee11e617097aae788656bf5668a98b4 5220 kind=1 cid=clo-2950617af23edf75 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

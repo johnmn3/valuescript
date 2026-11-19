@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Random/-next!
 source src/java/util/Random.vs
 span sha256:239f78ef80d9bf5829d5633de7dc81b2347b8c9f77d877b0711c0afd583d0454 377
+order 1006775
 module fn fn.wasm sha256:c2657065b7cb4351981e7c6301a3ddd1c35e84ab6e063dc5d1a3fd4aab46d11c 1802 kind=1 arity=66
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"

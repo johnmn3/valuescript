@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractCollection/-java-str
 source src/java/util/AbstractCollection.vs
 span sha256:fba2be0268e62e4e3b8ea5dfdad2a69c679bd2ee49c36b67b042b547443827c0 166
+order 1006886
 module fn fn.wasm sha256:263471d27ca194ef82ebc3d7fff6d06e5d3d9e161711689da670807af3108f20 1425 kind=1 arity=65
 leaf fn 0 "null"
 leaf fn 1 "string?"

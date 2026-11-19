@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/-meta
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:28eedc76e08708b758f51964428138ae5eeaa92a7dac0ba3b940b7546a725e45 31
+order 1008047
 module fn fn.wasm sha256:3d148c6c7acc45fa57460968bb2d0429f36956f4a83eb9af4840894a7d1ae019 408 kind=1 arity=65
 leaf fn 0 "eve.core/IMeta--vs-t--meta"
 leaf fn 1 "lookup-value"

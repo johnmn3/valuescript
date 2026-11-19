@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IReversible--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:28f375f11a750a15bdf27f8632b3198e354a7d390d35c0ccefa813fe766a5a53 40
+order 1008108
 module fn fn.wasm sha256:4cdfc8d43bf2c905b2f9aae2edcb86846be12301e6a2dcb0bc08eef2538434ab 2751 kind=1 arity=65
 module clo-5a6cd8c47e784cbc clo-5a6cd8c47e784cbc.wasm sha256:ab5acb5d0b0e360d5749bb2e246dac0b11c8b8fada0970186177f6f14376c4e5 5220 kind=1 cid=clo-5a6cd8c47e784cbc capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

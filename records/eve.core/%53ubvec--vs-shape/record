@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/Subvec--vs-shape
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8c3fab8ebc206029c288e1d678f96da35d3e21c8513fbd7852e72021ba34811d 578
+order 2
 module value value.wasm sha256:642f9317719fbc1aa2c22ad9f8e7afb7a9ec1b882f19f3d8b4bf7a01a13405a5 521 kind=2
 module meta meta.wasm sha256:76ba0978bcb2bf27b87917ed914902cd11783d5b284e39788228bdc8f9702cbb 412 kind=0
 module meta.1 meta.1.wasm sha256:ead698ee829db431ef87560e90b9b0a3fc52b7f80b53cc4c98e71ae6523aa4f6 700 kind=0

@@ -2,6 +2,7 @@ vs-record 1
 name vs.mmap/page-window!
 source src/vs/mmap.vs
 span sha256:d6e625847d4bf4d7836604737b656eeb199c191fd6b3f522241d0a8d2bcd2cfa 461
+order 1008463
 module fn fn.wasm sha256:ec744603f5117cc6ad6185e1ad3989015444f7f671dfb0e67315bb6b8f2b821d 678 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:207ff826b6f94315eda3294b380a6942a82bb42755db4a6d2e6415581e5ee6e1 1287 kind=1 arity=65
 leaf fn 0 "VS_EVE_WINDOW_MB"

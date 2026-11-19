@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IHash--vs-t--hash
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:1b5a57c5305d6c01e74408d18086063c5adba0e2244085987892c6c2633255c9 31
+order 4
 module value value.wasm sha256:0f364ee4bbc7456238212d77c08477d1e5bd6f07d8dd7e7e8727aac2fd369157 409 kind=2
 module meta meta.wasm sha256:dffdcd66217185a5ba55827be1cc5f2d9e33d9064566154aadc01d676e60b8d6 413 kind=0
 module meta.1 meta.1.wasm sha256:e0e67b1ee2dd1cc168bb023908a7d09ef700ba53ab95adce536662a90620fa04 486 kind=0

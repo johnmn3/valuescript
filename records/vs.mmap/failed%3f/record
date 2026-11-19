@@ -2,6 +2,7 @@ vs-record 1
 name vs.mmap/failed?
 source src/vs/mmap.vs
 span sha256:418fca9876c44d76263a2f1451e70d6c3f0feacf27b3b5d91e01a81f6c77a11a 82
+order 1008442
 module fn fn.wasm sha256:a8f6a3564399e7bac14d40ee2141068ae27cc38a9ffc53b7b37d613af0ca9a09 457 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "less-than"

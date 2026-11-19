@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Character/isWhitespace
 source src/java/lang/Character.vs
 span sha256:d2cf2f8de91323ec7e53aa10a88a66064a8ca94d174e91f54199073b693d6ef7 47
+order 1006956
 module fn fn.wasm sha256:6f12882761213307b8dd69a8a7946e6eaadd5ba9cb977b7df49d737f41dc9614 1679 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"

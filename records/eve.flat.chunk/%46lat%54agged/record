@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/FlatTagged
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+order 107
 module value value.wasm sha256:c5e3e6c54f80701f981214da2004986353b3b15a8d0b5281aa6367a573b2a078 417 kind=2
 module meta meta.wasm sha256:ba9540f43e1fb5894a5006fe9a02c913bbdbe784de8e812cbafe1109c9603b51 412 kind=0
 module meta.1 meta.1.wasm sha256:db1370994ae0e00fb40b7477c68d6cda8dc258b1f7f5baa7779126ef1c3124e8 771 kind=0

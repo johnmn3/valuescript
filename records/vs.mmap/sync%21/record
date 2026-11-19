@@ -2,6 +2,7 @@ vs-record 1
 name vs.mmap/sync!
 source src/vs/mmap.vs
 span sha256:60b3c46ff542426f8ca1c24d112da5cbb3266e36abc058dc4b4a29d491f15dbd 521
+order 1008451
 module fn fn.wasm sha256:c8d78c1e3416dc9dc00e46aabc5fe4b2f7eec504d156e0176608f80ae547b9ec 997 kind=1 arity=66
 leaf fn 0 "vs.mmap/OP_SYNC"
 leaf fn 1 "lookup-value"

@@ -2,6 +2,7 @@ vs-record 1
 name java.util.UUID/-long->hex16
 source src/java/util/UUID.vs
 span sha256:81f8f7ec8d6316f415ed1a3ef1d462a487ffdc14d7b5b313dfd89b0076355266 314
+order 1006809
 module fn fn.wasm sha256:6d145fe156a6c5bb13a1e1f34a730c82a1bb7a0e9e6df5120fd4f7207e435c87 2376 kind=1 arity=65
 leaf fn 0 "quot"
 leaf fn 1 "number-negative?"

@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/-through
 source src/java/util/Collections.vs
 span sha256:887f9adf900dcf71c2ada4eb3bf7db3b17e555a1e9d2d0e5de5bf08d6f102255 585
+order 1007297
 module fn fn.wasm sha256:0b7e5750f4df21b8d2978008feaf1f5eba5de7ceff8019521873e1790e0c2b6c 461 kind=1 arity=65
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "clo-56021b982b205445"

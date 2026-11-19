@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/parseDouble
 source src/java/lang/Double.vs
 span sha256:d40727f40c65c070aa98b7989fca8fa3a9892274249773adac8ca60c81c8a8cd 729
+order 1007046
 module fn fn.wasm sha256:7616aa8bae5a78377be8f54e1d300d7b26f0a1f8ee772c2c1583d861ae2a75e5 2985 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

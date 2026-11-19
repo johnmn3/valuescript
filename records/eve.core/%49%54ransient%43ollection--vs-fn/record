@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ITransientCollection--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:e0eb77f22c22375d9ef19df5be3ba5613cf83c2e5d01b20623b769a792848a0c 78
+order 1008119
 module fn fn.wasm sha256:8841fd7fff62b7377fc5897a953600d8a0c99d3a534dd4d0b115ed84f5b4c35f 5204 kind=1 arity=66
 leaf fn 0 "eve.core/ITransientCollection"
 leaf fn 1 "lookup-value"

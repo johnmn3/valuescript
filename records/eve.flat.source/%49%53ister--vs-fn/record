@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.source/ISister--vs-fn
 source vendor/eve/src/eve/flat/source.cljc
 span sha256:54efdb97e6c0864a4f13c718c60c8faeec213adf96eb5530c73ab7e5b88c4e50 234
+order 1008757
 module fn fn.wasm sha256:573c2bf56d9e6f6125c81819890369935f799e1fba031557f827a518c7d86d14 5186 kind=1 arity=66
 leaf fn 0 "eve.flat.source/ISister"
 leaf fn 1 "lookup-value"

@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/two-digit-subnormal
 source src/java/lang/Double.vs
 span sha256:c094dbbb9568c01385c4cfeaddf9d80b2b5ec24f75968c172199f43e4795c033 545
+order 1007023
 module fn fn.wasm sha256:f441e3a53513b5d1123e25daf186dd9c14b74ac342509ab6240a27cb909939e8 1306 kind=1 arity=65
 leaf fn 0 "nth"
 leaf fn 1 "quot"

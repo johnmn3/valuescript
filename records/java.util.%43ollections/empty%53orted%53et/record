@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/emptySortedSet
 source src/java/util/Collections.vs
 span sha256:c16a03f51fb2661945a7dcb2da4a31ad8f2907d7d811862798dd794d30b94df4 28
+order 1007327
 module fn fn.wasm sha256:d53172d29d836c11535ba3112578982383b04ffaafa3a4c71d45a431411afc1e 367 kind=1 arity=64
 leaf fn 0 "vs.core/rt-setof-own"
 layout none

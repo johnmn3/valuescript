@@ -2,6 +2,7 @@ vs-record 1
 name eve.set/TransientEveHashSet--vs-new
 source vendor/eve/src/eve/set.cljc
 span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
+order 1010063
 module fn fn.wasm sha256:6caf5e846912fc414d3527119434c583674026974e82b8569fa5d09041b8576c 545 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.set/TransientEveHashSet"

@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/fill
 source src/java/util/Collections.vs
 span sha256:2774743f3d7e820956488f41a9c2b1f81402f215bc9e199e9eb07a20c95dd61a 66
+order 1007346
 module fn fn.wasm sha256:022678346293541cceed9c038fc14b1b5194cb9f7dbd53148eeda43a5dca251e 3575 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"

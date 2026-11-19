@@ -2,6 +2,7 @@ vs-record 1
 name vaeve.host/aclone
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+order 15
 module meta meta.wasm sha256:5643f3494f2bc1090dcf544f7719c480f1974682aa703ad814c26753aad04d83 539 kind=0
 module meta.1 meta.1.wasm sha256:3323ee4b3a9dff55a4e3dc3104eaa8b6d3c67d160069e1a8ad472e1b948e6fe3 756 kind=0
 module meta.2 meta.2.wasm sha256:5643f3494f2bc1090dcf544f7719c480f1974682aa703ad814c26753aad04d83 539 kind=0

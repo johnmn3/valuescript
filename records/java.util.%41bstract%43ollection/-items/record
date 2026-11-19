@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractCollection/-items
 source src/java/util/AbstractCollection.vs
 span sha256:8475a6b1a99617a4e8ebe59d06432ae5edce4dc0fede4a302097995e1c578b28 432
+order 1006893
 module fn fn.wasm sha256:96eb6f4af4dda52005d0d696a9dde15aed34a2ad69555c1f61c0d404167e4a08 2226 kind=1 arity=65
 module clo-dfe18ab48c3febed clo-dfe18ab48c3febed.wasm sha256:b8695b962e33e8da59005c116d27577be0ca4370a2453e68eb31d150ba5c09f9 3226 kind=1 cid=clo-dfe18ab48c3febed capc=0 argc=1 arity=65
 leaf fn 0 "map?"

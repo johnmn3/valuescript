@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IAttachMeta--vs-sat?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9cfacf828a06357d3e4abf9aa8309ab7e2f58bb22b861721bc967ada591a7c47 393
+order 1009144
 module fn fn.wasm sha256:ffb1296e0a1b195a27e1b2eb0fe8664e98106870ae98a8ea375b5a8f71abf15a 2757 kind=1 arity=65
 module clo-c39c7dcefe884b35 clo-c39c7dcefe884b35.wasm sha256:030d27815766615165734241c31741ee43661cf17e6fa51a74f1a6d45107d659 5247 kind=1 cid=clo-c39c7dcefe884b35 capc=0 argc=2 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"

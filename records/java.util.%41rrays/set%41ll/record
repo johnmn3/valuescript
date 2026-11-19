@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Arrays/setAll
 source src/java/util/Arrays.vs
 span sha256:2ad064f5a8da8e8477a85166b9c0e12cfac9605c4f6479563fa297b556ea5992 161
+order 1007097
 module fn fn.wasm sha256:d6d351439da66fa57d88daefcf60683b352c71a0e234bfaa65b62fc319584af7 1527 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

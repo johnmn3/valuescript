@@ -2,6 +2,7 @@ vs-record 1
 name eve.guard/IGuarded--vs-fn
 source vendor/eve/src/eve/guard.clj
 span sha256:6d9944f137d6b092885247292f1d4b90ab3fb17d318211343d8f5d83aa573a99 92
+order 1007911
 module fn fn.wasm sha256:976bd996e2b0495c3ebd61d7f6d43fe9d8cb5f3806a55f43261d1766cfec4830 5171 kind=1 arity=66
 leaf fn 0 "eve.guard/IGuarded"
 leaf fn 1 "lookup-value"

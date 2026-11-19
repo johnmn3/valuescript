@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.sister/-freeze
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:59d6d5f06dc78c8307ea532c69c88aed19d9eadfb729ac3fefed023b5e2773a5 519
+order 1009454
 module fn fn.wasm sha256:f5715116a040710fc72c8e700dd29e219b3989f34de6ae6852585220a61d7f56 425 kind=1 arity=66
 module clo-99323f18f0109426 clo-99323f18f0109426.wasm sha256:0adbde39906b5d81145c652e76057340d83a41c4554fdbb33ca897808f6bc180 5241 kind=1 cid=clo-99323f18f0109426 capc=0 argc=1 arity=65
 leaf fn 0 "eve.flat.sister/IFreezeThaw--vs-t--freeze"

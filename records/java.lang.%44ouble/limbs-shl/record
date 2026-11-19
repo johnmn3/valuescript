@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/limbs-shl
 source src/java/lang/Double.vs
 span sha256:83332cdf5f34e289efde7f3522364ab3c48b8b641db75b07c069b71b40878f6b 508
+order 1007028
 module fn fn.wasm sha256:614edb73ca8ac93513a5a5fcd676645ec0d0a3be1fda4a33a299c18d37fdd16f 1839 kind=1 arity=66
 leaf fn 0 "quot"
 leaf fn 1 "rem"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/IHeapBytes--vs-t--heap-bytes
 source vendor/eve/src/eve/mem.cljc
 span sha256:b8b2ab233ffb6d69ca30450bca6b5086166e71cb8864fb9a2c7d2dc2d62fab25 118
+order 4
 module value value.wasm sha256:aa8fbea4003d49b52c407ee2e27d5e9480af77bf3387ef337619f0c613d9ae80 419 kind=2
 module meta meta.wasm sha256:c6680fd2be4bc39fdb849931ad44fe76c100c95f967bb0cd341e086f0b87f2fa 423 kind=0
 module meta.1 meta.1.wasm sha256:f033b938487a2c65ae94e43a7be995fce6b330dc62a48b54a539e0954cf41911 496 kind=0

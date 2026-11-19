@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Integer/toOctalString
 source src/java/lang/Integer.vs
 span sha256:264c658662702c1cb791c4f347f5996f6ede44911eda0de84a133607dbeb6317 68
+order 1007242
 module fn fn.wasm sha256:f97f67dcafff7dee7cd73881d7caacb9c90189bf81f8addd8e2ba2557a02e3e9 3585 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "

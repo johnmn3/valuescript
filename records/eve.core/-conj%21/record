@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/-conj!
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:3f29a0d3dc6a0c8d5a989b35a2d56f9cd1d0f2ab02dafd96932a46477d1ddfa6 114
+order 2
 module clo-69e4fd979f082a06 clo-69e4fd979f082a06.wasm sha256:22bdbab1848afd752aa20bbf96dc504a581a2bc1b3fd5f452928252c27700b63 496 kind=1 cid=clo-69e4fd979f082a06 capc=0 argc=2 arity=66
 module fn fn.wasm sha256:9a266a3719bdaac5b4b7d6fd74120ddcd82427f12d11e9435162a044ae553f3b 551 kind=1 arity=66
 module clo-56233e81a5c6ad79 clo-56233e81a5c6ad79.wasm sha256:ea41c53d5169ac814396c67cde85aa4a1bea47ba216e322271245a7969f3abee 528 kind=1 cid=clo-56233e81a5c6ad79 capc=1 argc=0 arity=65

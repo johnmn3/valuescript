@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/supers
 source src/vs/interop.vs
 span sha256:bf788025a3b6576d1572c32210ebf80a036c2c40d6bbd069b2179d468defb82b 247
+order 1006648
 module fn fn.wasm sha256:b1b7809fcdf4607b57ce8a95d4a164487e3af8e690271737e0379049329a19c5 876 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"

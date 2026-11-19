@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Enumeration/-over
 source src/java/util/Enumeration.vs
 span sha256:e4a9325bf2e76d90d86906f2d54b77f31ddd1e8dfdbd600ba571887ae164d7c2 96
+order 1007287
 module fn fn.wasm sha256:7f2cd0825a73b2973a7e531d2bcd79d32c685f60d54e2ee10ced09d4d791e411 487 kind=1 arity=65
 module clo-2aa7194f1a4f903a clo-2aa7194f1a4f903a.wasm sha256:42413501ba64164f2d1ede9d4d87a14d31c181a66d5cc055b9cb961ec732d638 417 kind=1 cid=clo-2aa7194f1a4f903a capc=0 argc=1 arity=65
 module clo-bb78969a3de19bd5 clo-bb78969a3de19bd5.wasm sha256:3b1291143f8793a2eec8d66b290386e8a8f077bb7c67d44638e9865483f92ae9 774 kind=1 cid=clo-bb78969a3de19bd5 capc=0 argc=1 arity=65

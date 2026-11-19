@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/->TransientEveVector
 source vendor/eve/src/eve/vec.cljc
 span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+order 1009685
 module fn fn.wasm sha256:dcaf8ed864da025097d1d7d41309f168614a364cc111204a926ff793c1b1e392 517 kind=1 arity=66
 module clo-567a9eaa4814fef4 clo-567a9eaa4814fef4.wasm sha256:c1c9df28bbfa360b83a582c41fa1b4442ba2a1cdc6d50707c99837e25c1b7308 2512 kind=1 cid=clo-567a9eaa4814fef4 capc=0 argc=3 arity=67
 module clo-05f5f3160b7d2d7f clo-05f5f3160b7d2d7f.wasm sha256:3c1d09732e209bb23f0af1c2bed87289a8774977530671478195f0f1b84bd7d3 378 kind=1 cid=clo-05f5f3160b7d2d7f capc=2 argc=1 arity=67

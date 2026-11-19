@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IEquiv--vs-t--equiv
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d29d8d3f20d127dc53806348bb9ee5860bd7e05180109487f5a0cee19132046a 39
+order 4
 module value value.wasm sha256:9d6aa2968f6a11ee8afbf961f5c74dba600eb5813bbe61685e4e5470a9362114 411 kind=2
 module meta meta.wasm sha256:85264709a42649eb6d39723ea1b5df2123fab516d1a8f158b5b1f86d83fe6523 415 kind=0
 module meta.1 meta.1.wasm sha256:eadfa0036f908ed4754436ca69d12082a0369e58f3d752ac32bc4428cd3d1293 488 kind=0

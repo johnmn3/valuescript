@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IMap--vs-t--dissoc
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:69aa15c7316d2b0527a9c889227fd9bded83796d56c1a13cab31d7daaad4148d 37
+order 4
 module value value.wasm sha256:1f953d2b06ac918f8f70aa7ee85b941de19a959747ce14ab891e8cd90faed18f 410 kind=2
 module meta meta.wasm sha256:36b173bfdcf35a5ae2c00ebc1ceb4b5765fc2bf871ea4f4b85bedaf079eff9f5 414 kind=0
 module meta.1 meta.1.wasm sha256:deda11bdbd3343ce22c68d036af0e45ef85bd85240f0065ae715e12b25b92610 487 kind=0

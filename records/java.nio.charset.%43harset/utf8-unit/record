@@ -2,6 +2,7 @@ vs-record 1
 name java.nio.charset.Charset/utf8-unit
 source src/java/nio/charset/Charset.vs
 span sha256:a4f114caad1069d286af16b18c52ac8ac82c863770344697859917bc5a08030d 2399
+order 1007452
 module fn fn.wasm sha256:d9b60d84c8a35ad8e38905feee323d651a31365e9cb7072400f3232744fb5196 11443 kind=1 arity=68
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"

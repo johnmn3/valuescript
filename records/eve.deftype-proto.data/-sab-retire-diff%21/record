@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/-sab-retire-diff!
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:c44e597bd4c6e68af85dc498a27bda90e64d705c2d148d5c8ba32d1c82c9024a 85
+order 1007720
 module fn fn.wasm sha256:d7c19b5b1abd1e5c0f86d08a669d65c7fa8c28c50c64b6fd1b25d0659dff1ab8 472 kind=1 arity=68
 leaf fn 0 "eve.deftype-proto.data/ISabRetirable--vs-t--sab-retire-diff!"
 leaf fn 1 "lookup-value"

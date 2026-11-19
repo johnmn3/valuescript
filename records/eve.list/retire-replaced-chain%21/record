@@ -2,6 +2,7 @@ vs-record 1
 name eve.list/retire-replaced-chain!
 source vendor/eve/src/eve/list.cljc
 span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
+order 1010190
 module fn fn.wasm sha256:1895abe6ac3e8dc377a4e2f8cc6398ec61f7e6045e120582c1af107445fc4a00 380 kind=1 arity=67
 module fn.1 fn.1.wasm sha256:18cc8201ac339620c2276a8abcb7ce621b9c3d7890333c45f8ab8a553d7834f8 3614 kind=1 arity=68
 module clo-5f4da53695222b46 clo-5f4da53695222b46.wasm sha256:b3b471a2866dd7b99deefd5a8a6ee951f3d472496f0700a06a9dfd1f316c5e4f 6950 kind=1 cid=clo-5f4da53695222b46 capc=0 argc=4 arity=68

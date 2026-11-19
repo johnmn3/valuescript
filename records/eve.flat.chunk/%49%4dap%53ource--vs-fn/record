@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IMapSource--vs-fn
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:93e5c7eb683ad345a3945f2b33edfd27f20563be138979c5e9b7a87bdfc08820 577
+order 1009239
 module fn fn.wasm sha256:47eb1f62fd1806c6d0069ac171c82f0f17560b9cc7e32e1bbd196e448fa96f26 5192 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/IMapSource"
 leaf fn 1 "lookup-value"

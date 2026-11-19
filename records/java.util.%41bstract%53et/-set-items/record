@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractSet/-set-items
 source src/java/util/AbstractSet.vs
 span sha256:6f6e316c085686e82d3e2c4f1710acf40ba6fbea52a7d2b0086f5d95437415f8 248
+order 1000470
 module fn fn.wasm sha256:ba8ed7a72bccd84e842052a190d2f7b917b92d30219d29ed9c8ac490bef38dbb 3709 kind=1 arity=65
 module clo-5f0a73c69e06e4e1 clo-5f0a73c69e06e4e1.wasm sha256:4619629104525a88cc44547a439609f6987de64df68f6b5709e8c86ab1a15a0b 2609 kind=1 cid=clo-5f0a73c69e06e4e1 capc=1 argc=1 arity=66
 module clo-ec7631b654a7b902 clo-ec7631b654a7b902.wasm sha256:963b1156bba223777b20707e4a985a1786d914764191f460a75f10c133cafdf0 1725 kind=1 cid=clo-ec7631b654a7b902 capc=0 argc=2 arity=66

@@ -2,6 +2,7 @@ vs-record 1
 name eve.map/__form60
 source vendor/eve/src/eve/map.cljc
 span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
+order 2
 module meta meta.wasm sha256:cabfea7bccfd06c2ace560041f26f11e74b28668199a1079b4d1c44eca38a377 824 kind=0
 leaf meta 0 "eve.map/empty-hash-map"
 leaf meta 1 "vs.core/rt-var-of-fn"

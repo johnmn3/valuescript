@@ -2,6 +2,7 @@ vs-record 1
 name java.util.UUID/fromString
 source src/java/util/UUID.vs
 span sha256:28f671768fd560cd719a70568f76ef48fa00852fb96f787be325e6f5fe31fbf6 644
+order 1006808
 module fn fn.wasm sha256:3fdaa76fd82cb22db103122846b739f36e1ea69c65d13a31ff680d9544e08850 1400 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

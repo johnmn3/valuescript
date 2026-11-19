@@ -2,6 +2,7 @@ vs-record 1
 name vs.thread/thread-configure-pool
 source src/vs/thread.vs
 span sha256:9a59d60e094e0f3f677ae84fc67e93446fedfaec75895a8cc5b100b88fc0098e 73
+order 1007599
 module fn fn.wasm sha256:8746388ae55670e43bebbb03d9d9f242db8fe72d6071cc04f50ced8c90f45036 580 kind=1 arity=65
 leaf fn 0 "vs.core/rt-win-open"
 leaf fn 1 "vs.core/rt-win-q1"

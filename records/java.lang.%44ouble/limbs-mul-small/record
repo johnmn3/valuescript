@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/limbs-mul-small
 source src/java/lang/Double.vs
 span sha256:e848698421d1e252f495f4ad1fb02166e8c460168577e9f8af46f101e445b697 361
+order 1007027
 module fn fn.wasm sha256:f981dcbefb83cc5ce6b552a5ee82a3d88468b4c7e9e321fe7d83aacda50545e8 1303 kind=1 arity=66
 leaf fn 0 "count"
 leaf fn 1 "nth"

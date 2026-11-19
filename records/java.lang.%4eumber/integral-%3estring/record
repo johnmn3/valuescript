@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Number/integral->string
 source src/java/lang/Number.vs
 span sha256:c7a8ff789d0a3896e40c4ffadd0f5c7d3705c87f69c21520162c956b4c82f3dd 383
+order 1007002
 module fn fn.wasm sha256:ddcee1e9e533b6ef7aa4dc36fd5d4d0c75d7bac2a73e51caa27742fc306d5504 3750 kind=1 arity=66
 leaf fn 0 "less-than"
 leaf fn 1 "greater-than"

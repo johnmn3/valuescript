@@ -2,6 +2,7 @@ vs-record 1
 name eve.list/__form31
 source vendor/eve/src/eve/list.cljc
 span sha256:de730dc5088c873ca46c7d2b5c0739f011ccd8f2bb515ebb068c51dc7249e48d 576
+order 1
 module meta meta.wasm sha256:b8f15db038b10412ced69b60ece5b206da9a406bba434302daf7be063b89d416 915 kind=0
 leaf meta 0 "eve.list/jvm-sab-list-from-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"

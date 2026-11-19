@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/limbs->digits
 source src/java/lang/Double.vs
 span sha256:bc26fd270badf91ffc959ed7a2269c29efa9b4da8633b623b018ab0e2fc1dfd4 805
+order 1007031
 module fn fn.wasm sha256:449939c5c011d6b33b4d8d6072b6dbd15d7cac411634699a16d2c2528509b71a 2595 kind=1 arity=65
 leaf fn 0 "java.lang.Double/limbs-trim"
 leaf fn 1 "count"

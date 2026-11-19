@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.source/IFieldSource--vs-t--field
 source vendor/eve/src/eve/flat/source.cljc
 span sha256:160e296de1676c87d712c1c003a04981ae60901ec15d70e1321adfca8f36cfa5 453
+order 4
 module value value.wasm sha256:c87cf96c880c6ddca60dee92b916e216a13cf2ee7ed357a99e9e64a0c181d239 424 kind=2
 module meta meta.wasm sha256:63c76e970be0313d5c6bb4f4d67b1ea38be985a4f926c4fad8ce30c1871822a1 428 kind=0
 module meta.1 meta.1.wasm sha256:51c50beee3c04001dc121a72451d793d1c27da1bc01e0a17c2cf9a5b29d9afda 501 kind=0

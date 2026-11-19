@@ -2,6 +2,7 @@ vs-record 1
 name vaeve.host/volatile!
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+order 140
 module meta meta.wasm sha256:e544d7074e2a6a864a2b75f84918bc46d80ef3ad7388e4abf58877d6ed683113 542 kind=0
 module meta.1 meta.1.wasm sha256:3e80ebb92773aad615b83639c5f0e656a7865bf7d2ea8be56d90eed7376e7de5 762 kind=0
 module meta.2 meta.2.wasm sha256:e544d7074e2a6a864a2b75f84918bc46d80ef3ad7388e4abf58877d6ed683113 542 kind=0

@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/ISabRetirable--vs-fn
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:c44e597bd4c6e68af85dc498a27bda90e64d705c2d148d5c8ba32d1c82c9024a 85
+order 1007717
 module fn fn.wasm sha256:6fbd67c20d738892241c1ef48569dc8bbb48ffb2b5e1d81d867249507d16d09a 5225 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.data/ISabRetirable"
 leaf fn 1 "lookup-value"

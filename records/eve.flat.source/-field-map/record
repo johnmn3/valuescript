@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.source/-field-map
 source vendor/eve/src/eve/flat/source.cljc
 span sha256:160e296de1676c87d712c1c003a04981ae60901ec15d70e1321adfca8f36cfa5 453
+order 1008754
 module fn fn.wasm sha256:2d94f0bbc4c97ae5e57ae99c99217a4b21e4fff51cd20dd3fb0e8534ffcbc7bd 427 kind=1 arity=65
 module clo-1620d28c89fd6cfd clo-1620d28c89fd6cfd.wasm sha256:53d2eeb68af1a0ebd97017a1b0a4adc652809f01d7b56e84fc51afe6cd19e586 5252 kind=1 cid=clo-1620d28c89fd6cfd capc=0 argc=1 arity=65
 leaf fn 0 "eve.flat.source/IFieldSource--vs-t--field-map"

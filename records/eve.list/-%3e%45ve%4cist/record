@@ -2,6 +2,7 @@ vs-record 1
 name eve.list/->EveList
 source vendor/eve/src/eve/list.cljc
 span sha256:5e684615a8b61a60f40755f8b45909846fc4723a3d9102de42d930cd941719ce 3756
+order 1010110
 module fn fn.wasm sha256:4a8091a08a2d73676b7c8d0cfc9e19e4827be484271744ccada4f8c88fcd9c76 554 kind=1 arity=66
 module clo-f644819d015c7e0b clo-f644819d015c7e0b.wasm sha256:dbcc5afa566c45e4a20a0d126ee679bdf0ac6d373218637595e9b051b8436ce9 335 kind=1 cid=clo-f644819d015c7e0b capc=0 argc=1 arity=65
 module clo-5901d3c7c71898a1 clo-5901d3c7c71898a1.wasm sha256:753547998895a05cc2d0ac7f2360e21a0edaa41a337a0649fbabd51e44dfc0df 383 kind=1 cid=clo-5901d3c7c71898a1 capc=2 argc=1 arity=67

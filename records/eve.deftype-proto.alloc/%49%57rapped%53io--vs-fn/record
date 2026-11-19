@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/IWrappedSio--vs-fn
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:87458ef030d4572d09704b813646bee9aa834d3b9ab73ac919ed672ebb9a22d5 171
+order 1008622
 module fn fn.wasm sha256:840f8683df69ab1e508251938bb31a29cce3c23670341c4e94d3efad0f4a5fd4 5222 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.alloc/IWrappedSio"
 leaf fn 1 "lookup-value"

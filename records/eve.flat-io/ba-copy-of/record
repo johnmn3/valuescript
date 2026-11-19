@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat-io/ba-copy-of
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:f4edf15e5a789d6041240b439a129b8d194e9a5c77a7954b50ee595995084b73 2428
+order 1004034
 module fn fn.wasm sha256:1bd5f77baa00c3312c2985c12e71d01a48c3f5f73e2af2c1f29d5784a3f63e42 1776 kind=1 arity=66
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-int"

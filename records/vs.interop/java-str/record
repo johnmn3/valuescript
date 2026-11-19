@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/java-str
 source src/vs/interop.vs
 span sha256:c434ba568da73d1d88049bb830e0869b4f3ba1ee1a91f82962042a83737a4311 144
+order 1004445
 module fn fn.wasm sha256:b6cc28ed68ae0f462b5ecde6eaa22031b8526d101fb47ece38fae37adb42fd30 527 kind=1 arity=65
 module clo-47d3bd3dde5263e2 clo-47d3bd3dde5263e2.wasm sha256:728a9bef62ab4664dc8767abc5a8363061840e47c7465a136dad6fcd2244a96a 690 kind=1 cid=clo-47d3bd3dde5263e2 capc=0 argc=1 arity=65
 module clo-06f2fd8aa659fffe clo-06f2fd8aa659fffe.wasm sha256:9470ac94d5aaacfc7def7c6f09759bf4205a683a8228ed83a3238b4198a0de95 579 kind=1 cid=clo-06f2fd8aa659fffe capc=0 argc=1 arity=65

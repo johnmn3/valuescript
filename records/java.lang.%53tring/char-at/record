@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/char-at
 source src/java/lang/String.vs
 span sha256:52418546b27610603b276f76e71f298cb830eec7f8b16f4f67fdaa64c5dee4a3 276
+order 1007494
 module fn fn.wasm sha256:3ac72e563fe203e1f216cda0159f7cdc0581433b6500a32a88c81f0129995533 888 kind=1 arity=66
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "count"

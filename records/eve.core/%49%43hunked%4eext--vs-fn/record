@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IChunkedNext--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:bc549123ffaa8f78f118061454d878fa20b2ed3837a99a683535adb2c900f414 49
+order 1008148
 module fn fn.wasm sha256:66c7b69ff76ee4b9b3c6b8a0e59ce97e46ad60d946e875385212f8e0eae5e11a 5180 kind=1 arity=66
 leaf fn 0 "eve.core/IChunkedNext"
 leaf fn 1 "lookup-value"

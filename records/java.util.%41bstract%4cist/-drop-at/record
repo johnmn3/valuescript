@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractList/-drop-at
 source src/java/util/AbstractList.vs
 span sha256:66daa097448e9d449f60ada3b79c51d9b99446d0d7902621f3589b7a061ba7ff 82
+order 1007167
 module fn fn.wasm sha256:a782db79073b0947c35b78da67ea0e2672389704fc8415f4abb84dfbf1863e74 459 kind=1 arity=66
 leaf fn 0 "subvec"
 leaf fn 1 "concat"

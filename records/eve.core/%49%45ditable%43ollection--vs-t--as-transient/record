@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IEditableCollection--vs-t--as-transient
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:52e175adc626d680799d2854d8c0e5669e4519844f0465bee6fb8747f886de66 56
+order 4
 module value value.wasm sha256:03ae607213ccb119e16378da1f8ea5ca5e9354eebc1b68348f41145fe9750f70 431 kind=2
 module meta meta.wasm sha256:048a1d91ffa8620216172ee774933e2d3fd04152ab24804849c72e71096ddc51 435 kind=0
 module meta.1 meta.1.wasm sha256:eb1a83b93ec363b7bfd954df21b412d78467a4eaf2a487f223dd2233f313b78d 508 kind=0

@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/-chunked-first
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:943d31e525b42509b305b880b1ccc71e0a93dc2acbc4512ca4fcc75994eae59b 72
+order 1008145
 module fn fn.wasm sha256:6b23ffd40102d08b8793b5269be65c2e5230f282a36ae1e691273fc4fe047ac8 423 kind=1 arity=65
 module clo-2a4b797998c0dee4 clo-2a4b797998c0dee4.wasm sha256:10b9042afc8e996e87e13e89399098446716d519dabebf3618ee1bcd9c4edec0 5228 kind=1 cid=clo-2a4b797998c0dee4 capc=0 argc=1 arity=65
 leaf fn 0 "eve.core/IChunkedSeq--vs-t--chunked-first"

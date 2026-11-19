@@ -2,6 +2,7 @@ vs-record 1
 name vs.net.bytes/-table
 source src/vs/net/bytes.vs
 span sha256:15e2b0cac0bc558e89a7f39ede7d616731492b6a3b7aa2cf9c33ba74af39a507 358
+order 1009028
 module fn fn.wasm sha256:3fa82dfeb8735c25f7c88a17e056e5db273065a362290677ccaa4f9c12e9fa57 663 kind=1 arity=65
 leaf fn 0 "vs.net.bytes/-tables"
 leaf fn 1 "lookup-value"

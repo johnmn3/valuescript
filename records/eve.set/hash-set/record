@@ -2,6 +2,7 @@ vs-record 1
 name eve.set/hash-set
 source vendor/eve/src/eve/set.cljc
 span sha256:795ed24275fa3a0232ccb15af1e8031fd0f5d9e90ebb37a0a41e51290638acef 1063
+order 1010059
 module fn fn.wasm sha256:9356b00e5f341f7f8b7b484a3669ade626738e6f0f21a34c29b0f7fca064d346 1592 kind=1 arity=65
 leaf fn 0 "seq"
 leaf fn 1 "eve.deftype-proto.alloc/ISlabIO"

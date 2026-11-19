@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/trim-by
 source src/java/lang/String.vs
 span sha256:62562f3552774d8ad04384ea81d48b1378f7c802b170f735f0105030d541f904 482
+order 1007500
 module fn fn.wasm sha256:2748206a2e1fbbfffc70038f6cee58e89ae9cc567f3f3e29e8c8e83eef3cc0d3 2890 kind=1 arity=68
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "count"

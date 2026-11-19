@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IMapSource--vs-sat?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:93e5c7eb683ad345a3945f2b33edfd27f20563be138979c5e9b7a87bdfc08820 577
+order 1009240
 module fn fn.wasm sha256:66168c1ac1050e7566dca70ca7ae1ae570a5b242f7bf883dd8435babb1ce1970 2756 kind=1 arity=65
 module clo-904598cf4a897c36 clo-904598cf4a897c36.wasm sha256:35399d9e0cad73b009155d78829b10a28b257d66df94c2955fc533477ef3387b 5238 kind=1 cid=clo-904598cf4a897c36 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/vec-pop-impl
 source vendor/eve/src/eve/vec.cljc
 span sha256:69d4c770c72107cc923c520c8083c47992f06a8f6589fb9bb4dea6e6660dd463 3436
+order 1009578
 module fn fn.wasm sha256:d417eb65670449f5e6e868d6145d76c1dbf86cbcec998e1791f0f3d43d124f1a 5553 kind=1 arity=70
 leaf fn 0 "=="
 leaf fn 1 "eve.vec/NODE_SIZE"

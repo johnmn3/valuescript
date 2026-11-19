@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Arrays/deepEquals
 source src/java/util/Arrays.vs
 span sha256:9bb97f368eebdf5405a58defbf839bdcb1314c5656cb966935bef36d669bd06a 267
+order 1007105
 module fn fn.wasm sha256:f60a7d3fc254e14166219c3d2ae13e24c3bb3ee4879145777318ed055415944e 1189 kind=1 arity=66
 leaf fn 0 "count"
 leaf fn 1 "values-equal"

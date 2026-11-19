@@ -566,7 +566,14 @@ def units_of(sdir, out, reqsrc, every=False):
                 continue
             u['idxs'] = (u.get('idxs') or list(range(u['r0'], u['r0'] + u['nr']))) + idx
             if dps: u['deps'] = (u['deps'] or []) + dps
-        for u in units: u['inline'] = js.get(u['r0'], [])
+        for u in units:
+            u['inline'] = js.get(u['r0'], [])
+            # THE ORDER IN ITS FORM: the unit's first record's place in the session's run of this request — the order a
+            # form's definitions and statements ran in (a deftype's expansion: its statements before a value that reads
+            # what they registered). MEASURED before: eve.vec/EveVector-type-key ran ahead of eve.vec/__form43 (by name)
+            # and at.vs tripped a NullPointerException at its load
+            first = (u.get('idxs') or [u['r0']])[0]
+            u['seq'] = first - lo if lo <= first < hi else 1000000 + first
         result.setdefault(src, []).extend(units)
     return result, recs, clos
 
@@ -581,11 +588,12 @@ def roles(recs, idxs):
         out.append(role)
     return out
 
-def record_text(name, source, span, mods, drop_hc, inline=()):
+def record_text(name, source, span, mods, drop_hc, inline=(), seq=None):
     offs = {}
     for m in mods: mem_offsets(m['canon'], offs)
     L = ['vs-record 1', f'name {name}', f'source {source}']
     if span is not None: L.append(f'span sha256:{sha(span)} {len(span)}')
+    if seq: L.append(f'order {seq}')   # its place among its form's units in the session's run (evestream's order)
     for m in mods:
         extra = f' cid={m["cid"]} capc={m["capc"]} argc={m["argc"]}' if m.get('cid') else ''
         if m.get('arity'): extra += f' arity={m["arity"]}'
@@ -653,7 +661,7 @@ def write_unit(root, u, recs, clos, sdir, srcbytes):
     os.makedirs(d, exist_ok=True)
     rp = os.path.join(d, 'record')
     old = open(rp, 'rb').read().decode('latin1') if os.path.exists(rp) else None
-    rec = with_minter(record_text(name, u['source'], span, mods, drop_hc, u.get('inline') or ()), old, MINTER or os.environ.get(MINTER_ENV))
+    rec = with_minter(record_text(name, u['source'], span, mods, drop_hc, u.get('inline') or (), u.get('seq')), old, MINTER or os.environ.get(MINTER_ENV))
     changed = old is None or record_digest(old) != record_digest(rec)   # a provenance-only change is not a change
     if old != rec: open(rp, 'wb').write(rec.encode('latin1'))
     for m in mods:
@@ -734,6 +742,7 @@ def read_record(d):
         if f[0] == 'name': r['name'] = line.rstrip('\n')[5:]
         elif f[0] == 'source': r['source'] = f[1]
         elif f[0] == 'span': r['span'] = f[1]
+        elif f[0] == 'order': r['order'] = int(f[1])
         elif f[0] == 'module':
             m = dict(role=f[1], file=f[2], digest=f[3], bytes=int(f[4]))
             for kv in f[5:]:
@@ -1210,7 +1219,8 @@ def cmd_evestream(root, outd):
         defs = by_src[src]
         order = {sha(f): i for i, f in enumerate(split_forms(open(os.path.join(REPO, 'vs', src), 'rb').read()))}
         def dig_of(r): return r['span'].split(':', 1)[1] if r['span'] else None
-        defs.sort(key=lambda dr: (0, order[dig_of(dr[1])], dr[1]['name']) if dig_of(dr[1]) in order else (1, 0, dr[1]['name']))
+        defs.sort(key=lambda dr: (0, order[dig_of(dr[1])], dr[1].get('order', 0), dr[1]['name']) if dig_of(dr[1]) in order
+                  else (1, 0, 0, dr[1]['name']))
         for d, r in defs:
             if dig_of(r) not in order: unmatched.append(r['name'])
             mac = False

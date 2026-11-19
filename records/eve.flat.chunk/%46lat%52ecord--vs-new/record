@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/FlatRecord--vs-new
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+order 1009338
 module fn fn.wasm sha256:6853ca0dd43d1496d95b9ace75ad1b6e93bd05865df243941f0c71b0765bb791 614 kind=1 arity=71
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.flat.chunk/FlatRecord"

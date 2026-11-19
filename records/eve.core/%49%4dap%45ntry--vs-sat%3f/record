@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IMapEntry--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:70b7cfdd201d23b95f2fec9c9d1c9b2eb0acf65b162b8904f55a0ce6b7c073e9 51
+order 1008153
 module fn fn.wasm sha256:dbb9303bcd71f0da2ca2d0e267c7cc8fa991f8392593e51ed6f026c06cf755c5 2749 kind=1 arity=65
 module clo-7234df981d2ac536 clo-7234df981d2ac536.wasm sha256:89e0433e97636040cb04f9c8ca6f9e34c091922e45edab9a619559bf9a2924f9 5213 kind=1 cid=clo-7234df981d2ac536 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

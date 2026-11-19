@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Arrays/asList
 source src/java/util/Arrays.vs
 span sha256:b15bb0f957ab602fcdf0441feb8c775f72d8ad384f5e33ddb815bc815244863e 348
+order 1007132
 module fn fn.wasm sha256:a8b39715c96f9b3085cdbf478a9f5d38ae9e5393376ed8eae1c953b1c5c83916 1290 kind=1 arity=65
 leaf fn 0 "count"
 leaf fn 1 "values-equal"

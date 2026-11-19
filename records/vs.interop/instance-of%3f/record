@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/instance-of?
 source src/vs/interop.vs
 span sha256:e8c884ede136ab1b15de7f8b1e93ceacead1e06fcb2cb110af1c02d9a6ab5ae9 265
+order 1006646
 module fn fn.wasm sha256:d007e7db214cc15772f2b53abc430d70721b017328356bb9346cb770fc856cac 1230 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"

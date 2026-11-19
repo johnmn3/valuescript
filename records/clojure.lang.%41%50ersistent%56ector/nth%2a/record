@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.APersistentVector/nth*
 source src/clojure/lang/APersistentVector.vs
 span sha256:2457da5b6c3555c379c0fb5bfc2fe198f029c382bb9aa6a4070c4cf4c40cea9f 176
+order 1006845
 module fn fn.wasm sha256:899892610a491bf373b88b2ce14371ccbf8a5ecccc636b5fe6f5873056d07af2 958 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:af5cb3340aeb1029c689178de68f6e7dc75ecb19dec509eb3fa2c37cf49946dc 708 kind=1 arity=67
 leaf fn 0 "vs.core/num-integer?"

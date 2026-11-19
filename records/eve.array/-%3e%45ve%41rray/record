@@ -2,6 +2,7 @@ vs-record 1
 name eve.array/->EveArray
 source vendor/eve/src/eve/array.cljc
 span sha256:696f4ee99d996bbe44d27ae6a9ebb18c5a3051fb130161595789c8f9ea541209 4764
+order 1010240
 module fn fn.wasm sha256:c682eca2271e7c149d7e85f2c5f5c34901dffaf6dc8447627916781b2dec30e3 624 kind=1 arity=70
 module clo-dfdf8f6e4b0e86bd clo-dfdf8f6e4b0e86bd.wasm sha256:193b484f017e35728227c389deed1b7b2bcb601ef71955e497e433030da77d52 337 kind=1 cid=clo-dfdf8f6e4b0e86bd capc=0 argc=1 arity=65
 module clo-5901d3c7c71898a1 clo-5901d3c7c71898a1.wasm sha256:753547998895a05cc2d0ac7f2360e21a0edaa41a337a0649fbabd51e44dfc0df 383 kind=1 cid=clo-5901d3c7c71898a1 capc=2 argc=1 arity=67

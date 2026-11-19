@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/longBitsToDouble
 source src/java/lang/Double.vs
 span sha256:fb46e1afc9d68a2c05963df8be949e98adccf2f19b44eaac77816b49425204e4 648
+order 1004698
 module fn fn.wasm sha256:ed2557690ca700324916857f3f16f118508b6281ef8d030347fd7987a293f9fa 4698 kind=1 arity=65
 module clo-0661ab2b53685cf5 clo-0661ab2b53685cf5.wasm sha256:42c7dc145e5594f4a0e8df91165c3b57ef7c3d336d4ba3af144f771bdbbfdcb5 734 kind=1 cid=clo-0661ab2b53685cf5 capc=3 argc=1 arity=68
 module clo-9437760ca6c9b0ea clo-9437760ca6c9b0ea.wasm sha256:c5b187b08d0184458dab709790095b6289e7663dc984d6a13a4588b4a1a7d802 947 kind=1 cid=clo-9437760ca6c9b0ea capc=2 argc=1 arity=67

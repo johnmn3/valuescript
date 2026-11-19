@@ -2,6 +2,7 @@ vs-record 1
 name vs.thread/thread-pmap-sync
 source src/vs/thread.vs
 span sha256:18c330e70ca248d3bfae7f69438284a688a13098411795fd63c41e2a01ff1ed8 151
+order 1004730
 module fn fn.wasm sha256:e13163e6077679ce74dd7a97a94b6a916e4424e91d798ae33641b2ce6c015083 491 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:29d421a267058a2e90743249f06a56d71fcb4bcabcc9f191259faa4461ebe09a 526 kind=1 arity=67
 module clo-8a0cbafa41f4f1cf clo-8a0cbafa41f4f1cf.wasm sha256:fc196e3d00e94ed01c3a87a43001ffb1e27ec0375591725fb41bc9e49100f246 565 kind=1 cid=clo-8a0cbafa41f4f1cf capc=1 argc=1 arity=66

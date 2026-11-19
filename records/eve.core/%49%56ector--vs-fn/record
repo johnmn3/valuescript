@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IVector--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:966be2f3fb60d13a47b036d3342e65b223fd0f216f47c4445f29e74976d41a9a 45
+order 1008089
 module fn fn.wasm sha256:35e2913549efdabbad007ac59fc3cf57c174561c6562f371548d46352182e7aa 5165 kind=1 arity=66
 leaf fn 0 "eve.core/IVector"
 leaf fn 1 "lookup-value"

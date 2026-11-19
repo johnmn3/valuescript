@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/compare-doubles
 source src/java/lang/Double.vs
 span sha256:f56384f4f593e28ab2a70194f78674d04af063a694b1bc5b4c19fb22b949ef2b 311
+order 1007048
 module fn fn.wasm sha256:bfaf276ca94d6863b9ff0d9f8a82cc5d58239d3cc7ff14e052d1e6d215e0e055 867 kind=1 arity=66
 leaf fn 0 "java.lang.Double/double-limbs"
 leaf fn 1 "nth"

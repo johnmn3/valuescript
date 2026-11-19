@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IFn--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:e2a52e8ccbc6810d7113a5b2173654126cca8e4e04487b168fbaf8cbd7089ade 55
+order 1008052
 module fn fn.wasm sha256:400cc849b8307352bc8d3080ddadc1c7cbc2b91451c82edf769e30df466af84c 5153 kind=1 arity=66
 leaf fn 0 "eve.core/IFn"
 leaf fn 1 "lookup-value"

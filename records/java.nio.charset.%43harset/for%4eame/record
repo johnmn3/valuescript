@@ -2,6 +2,7 @@ vs-record 1
 name java.nio.charset.Charset/forName
 source src/java/nio/charset/Charset.vs
 span sha256:74fdc475f2f8a0b2a934045a0b7112613e3aec952dfcfaee6527a27d105355ba 354
+order 1007465
 module fn fn.wasm sha256:6ed00bc24baa3203f5dc7f62993f7679be3f92194cc91ee0ab41439eede933ca 542 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:8c3a057a6dcf4717d67add66ba646594dbd04d40da276b577486d899cdb5b8b0 724 kind=1 arity=66
 leaf fn 0 "java.nio.charset.UnsupportedCharsetException"

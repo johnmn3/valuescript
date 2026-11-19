@@ -2,6 +2,7 @@ vs-record 1
 name vs.thread/mesh-result
 source src/vs/thread.vs
 span sha256:7563fa7cdc3f7a3713d3bc5e17d5210d80a722a39ff3bab9f79547bcc7c2aa53 45
+order 1007609
 module fn fn.wasm sha256:a0efcb3d7cb4e4f667ab7c14e13c7b5c8fb6e1947f73528b1e1f8cc18319446e 353 kind=1 arity=65
 leaf fn 0 "vs.thread/mesh-result*"
 layout none

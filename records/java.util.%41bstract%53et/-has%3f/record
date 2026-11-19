@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractSet/-has?
 source src/java/util/AbstractSet.vs
 span sha256:19c23d9c3d4800ef7677d9e30e927390febf5c5d062c74da1baba316389860b6 58
+order 1007293
 module fn fn.wasm sha256:6576efe8c62d6335b955bcda0fa2918db941aae749dbeaa4fd904352a8f849f3 2484 kind=1 arity=66
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"

@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Long/numberOfTrailingZeros
 source src/java/lang/Long.vs
 span sha256:77474701c5ecb6fd6f2098412538cf9cacea100588f96da1031edf0661fd14fe 397
+order 1007215
 module fn fn.wasm sha256:c3bec08775e546ce4491d83160564532eb8bc093cec803205b57ff4347f93c4e 2671 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "

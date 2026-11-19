@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IIndexed--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:69a40147e5243f3cd11efb65212d270016d0db444e064a0c2b1df0ecd7c03383 57
+order 1008018
 module fn fn.wasm sha256:05bceafc4619d1c0b039532418e9b87c151687d70f0d66f11f046adcfcd287d0 2748 kind=1 arity=65
 module clo-fd5e24149ff3280d clo-fd5e24149ff3280d.wasm sha256:5927113ee181ded1f4693f79a71105c6987c7ca1703fc4d44000b2270d17e427 5212 kind=1 cid=clo-fd5e24149ff3280d capc=0 argc=2 arity=66
 module clo-6825384bc027b9c5 clo-6825384bc027b9c5.wasm sha256:e2e0f611671e714973303f490cfda78aed245192cda488d263e6c304366b2c4d 5214 kind=1 cid=clo-6825384bc027b9c5 capc=0 argc=3 arity=67

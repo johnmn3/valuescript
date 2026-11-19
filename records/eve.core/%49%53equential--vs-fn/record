@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ISequential--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:813cca143b414e33895aa156ae74f36457002b53eec45601820f348bb979a75c 25
+order 1008103
 module fn fn.wasm sha256:cf4e58f5cebb306fd637be60de2f9656116244a1dac35e0c36c0ffbf07169a1b 5177 kind=1 arity=66
 leaf fn 0 "eve.core/ISequential"
 leaf fn 1 "lookup-value"

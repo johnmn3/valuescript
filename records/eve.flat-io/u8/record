@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat-io/u8
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:f4edf15e5a789d6041240b439a129b8d194e9a5c77a7954b50ee595995084b73 2428
+order 1008763
 module fn fn.wasm sha256:cc4920875e288270347aca43f1bb1867b8b21b68b02ef3dc13944fc2a053fb67 871 kind=1 arity=66
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-int"

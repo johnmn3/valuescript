@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IGenericRecord--vs-sat?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4ffbaa49bc948eb58f3518493d0f00e601d590324bf4ecf1b5e9470f0245df90 28
+order 1009238
 module fn fn.wasm sha256:3a871038972eb8ff1fdfb80d7febb58b8612540158cdff098713f6fcfbd67c7b 2760 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"

@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Class/interface?
 source src/java/lang/Class.vs
 span sha256:0f494df69aacca0771aafa874a7acc0f851f2d2ed6117c5686a45c7db5f40dad 154
+order 1007177
 module fn fn.wasm sha256:e37e0a82892186827edfaadcabf68f87e6649c0cfd86e5834d3ce734780a6e87 1159 kind=1 arity=65
 leaf fn 0 "java.lang.Class/interface-names"
 leaf fn 1 "lookup-value"

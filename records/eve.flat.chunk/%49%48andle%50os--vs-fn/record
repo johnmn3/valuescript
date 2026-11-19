@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IHandlePos--vs-fn
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:02fcdc64670d9a9b3b87d01b71ee3c1d410d933485f894d344aa7541221b5e05 48
+order 1009214
 module fn fn.wasm sha256:5c9f64707c62c34c100afbbb71d0312b2af447ab2c2b1d5905cb75abc241ba0c 5192 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/IHandlePos"
 leaf fn 1 "lookup-value"

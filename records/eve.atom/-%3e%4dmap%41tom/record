@@ -2,6 +2,7 @@ vs-record 1
 name eve.atom/->MmapAtom
 source vendor/eve/src/eve/atom.cljc
 span sha256:9ab831329d98f2db9dfc5c6c5d9eb9874212a62885be0aea78e8d485b13306e6 1803
+order 1010580
 module fn fn.wasm sha256:6dce0ce18fd3e96e52aa746342c363870b835b5e60491e5edfae804c8cd3d11d 558 kind=1 arity=66
 module clo-8f84d8956e5bfa06 clo-8f84d8956e5bfa06.wasm sha256:0f0701ff575d266d3785a1f9ca1b5d4df6d6d7ac4c04e405703f4833aa225c82 1076 kind=1 cid=clo-8f84d8956e5bfa06 capc=0 argc=1 arity=65
 module clo-9b7fb59806f33fd1 clo-9b7fb59806f33fd1.wasm sha256:1102283852a45c0ed74855590848b1703f4862151e007a1b9a72823628b5e632 375 kind=1 cid=clo-9b7fb59806f33fd1 capc=2 argc=1 arity=67

@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IWithMeta--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:61678c47509d39d2c959378c8a2b2cfda7d1acb5bb8169a601bdd72b21cbb5d1 45
+order 1008048
 module fn fn.wasm sha256:944a748619d7e28cb7c70209f4002f059ce6cad93f2a4f15ffc73dc138181f6e 5171 kind=1 arity=66
 leaf fn 0 "eve.core/IWithMeta"
 leaf fn 1 "lookup-value"

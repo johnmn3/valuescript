@@ -2,6 +2,7 @@ vs-record 1
 name vs.mmap/try-map-file!
 source src/vs/mmap.vs
 span sha256:4762cbd591a8efdd6182cc3b243450a6ffd8106cd80448594861ef1911546203 421
+order 1008447
 module fn fn.wasm sha256:cd7b1c70e8ff1d28af2504a5601b7485fda65757d2544302600f6e1c6f7636ec 2622 kind=1 arity=67
 leaf fn 0 "vs.mmap/WASM_PAGE"
 leaf fn 1 "lookup-value"

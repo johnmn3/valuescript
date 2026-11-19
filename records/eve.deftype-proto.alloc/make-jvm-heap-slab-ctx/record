@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/make-jvm-heap-slab-ctx
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+order 1003213
 module fn fn.wasm sha256:3eeffa795d04e9dc5db9e29831af8619dee524b04e6947f105ca455af9265563 501 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:f11122a4335cbaf34a2dd0f2d10ae8af03e247c94d3c2f5af8149f9d95b38590 2409 kind=1 arity=65
 module clo-4bfec78dc1662cbc clo-4bfec78dc1662cbc.wasm sha256:ffa9a5b8c3ae9e10601205896a0880fdd3002ce066d40593c44fe7f21da02323 638 kind=1 cid=clo-4bfec78dc1662cbc capc=1 argc=1 arity=66

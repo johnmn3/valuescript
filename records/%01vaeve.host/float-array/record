@@ -2,6 +2,7 @@ vs-record 1
 name vaeve.host/float-array
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+order 40
 module meta meta.wasm sha256:19f98afc3bd5604c8b3e4800147fb05ef7fd4d9f9bd14ae397ab70848d25ea79 544 kind=0
 module meta.1 meta.1.wasm sha256:2fdc4e6ef4a3ac94537d78d95d85ba5e078bea8823553f65485bb46b1eb2ae9d 766 kind=0
 module meta.2 meta.2.wasm sha256:19f98afc3bd5604c8b3e4800147fb05ef7fd4d9f9bd14ae397ab70848d25ea79 544 kind=0

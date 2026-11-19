@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/TypedVal--vs-new
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5506761282da26ae1c2043cc43d5707c24e53c15245513b4e7921943b6c8c401 35
+order 1009082
 module fn fn.wasm sha256:deb063f8dac6875c14151df9eab75a1d5a2061110cefe5cd4b59252f9cbe57cd 592 kind=1 arity=67
 leaf fn 0 "eve.flat.chunk/TypedVal--vs-shape"
 leaf fn 1 "lookup-value"

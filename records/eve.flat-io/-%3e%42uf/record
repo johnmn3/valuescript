@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat-io/->Buf
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:c06ad9890f2c5accb2a4ff237ff8482adcdd2f6eb1e16c32035facf1038a2c76 5563
+order 1008779
 module fn fn.wasm sha256:1eaf72209749cb341a81152be9e2d4ab7404d92d0a1939c2d654d0c736116307 529 kind=1 arity=67
 module clo-b97b6d4a8b210453 clo-b97b6d4a8b210453.wasm sha256:2134a8b2a56f67097aa11afb3c2e1dc80c3783f068385998d6726b7788516f53 403 kind=1 cid=clo-b97b6d4a8b210453 capc=0 argc=1 arity=65
 module clo-5a2801b0300af829 clo-5a2801b0300af829.wasm sha256:e53b17e08771566999c158af813a3ad62faeaba241d83dd9ec37462f21270417 403 kind=1 cid=clo-5a2801b0300af829 capc=0 argc=1 arity=65

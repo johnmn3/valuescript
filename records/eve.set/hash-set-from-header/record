@@ -2,6 +2,7 @@ vs-record 1
 name eve.set/hash-set-from-header
 source vendor/eve/src/eve/set.cljc
 span sha256:795ed24275fa3a0232ccb15af1e8031fd0f5d9e90ebb37a0a41e51290638acef 1063
+order 1010056
 module fn fn.wasm sha256:b9f047efbf47ff2b0106303159144b42e5f187c6a2be478348c9e22789f32ca3 558 kind=1 arity=66
 leaf fn 0 "eve.set/EveHashSet--vs-shape"
 leaf fn 1 "lookup-value"

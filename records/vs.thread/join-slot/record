@@ -2,6 +2,7 @@ vs-record 1
 name vs.thread/join-slot
 source src/vs/thread.vs
 span sha256:6fb1c5ac265f52b66deb265f3a25828ee9485a054bb710e437f9d7354a358dc7 669
+order 1007592
 module fn fn.wasm sha256:f2b577d9d3bbc5165e813f863414cb631536cd0fc69ffbefbf9fb161ae1b88b7 1954 kind=1 arity=66
 leaf fn 0 "vs.core/prog-h-vfuture-cell"
 leaf fn 1 "deref"

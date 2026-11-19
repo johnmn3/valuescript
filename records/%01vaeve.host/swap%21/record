@@ -2,6 +2,7 @@ vs-record 1
 name vaeve.host/swap!
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+order 225
 module meta meta.wasm sha256:f2b56f613e950cdd5ad4563d06562b1c715d9ceccef829c1455515fe49dcad8b 538 kind=0
 module meta.1 meta.1.wasm sha256:f90a704a597e1e71e4ca5d50b7d949e338a9f3bd62a4948b793d71a42dfa02fc 754 kind=0
 module meta.2 meta.2.wasm sha256:f2b56f613e950cdd5ad4563d06562b1c715d9ceccef829c1455515fe49dcad8b 538 kind=0

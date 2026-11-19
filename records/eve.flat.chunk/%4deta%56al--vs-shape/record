@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/MetaVal--vs-shape
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1fa64c862854e582c731cea7f2db7dbecc802b653fd65da916b105a0fcf4aeb5 278
+order 2
 module value value.wasm sha256:f83a4deca686d904d2be190207b66149e5369af18d8af4e2f366031f41b7783c 503 kind=2
 module meta meta.wasm sha256:6a8a48aee395a31f7c6d0b440626bf6853174e3b9decd035a1588e90452ab2a2 419 kind=0
 module meta.1 meta.1.wasm sha256:c88c6c3e65430ecc294296022ad1d8a15f2de82c5604dd4e4609c75c0522d2e9 683 kind=0

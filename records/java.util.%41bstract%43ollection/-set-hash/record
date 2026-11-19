@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractCollection/-set-hash
 source src/java/util/AbstractCollection.vs
 span sha256:ac258fad08de86f4a9cd13b981c53bcbb5151717af2cf128373f14492707fd17 139
+order 1000467
 module fn fn.wasm sha256:34172a9ebec6d2fe04ce402448c30132741078204a4bc0340071898afa571464 528 kind=1 arity=65
 module clo-712b01867a104a7c clo-712b01867a104a7c.wasm sha256:877941fbea68da42291796715d83389dd1f7c0ff3a4840110dbc0b2fa5c75428 2611 kind=1 cid=clo-712b01867a104a7c capc=1 argc=1 arity=66
 module clo-4bd308bde446e97f clo-4bd308bde446e97f.wasm sha256:f3d4dde5723d07179a6cf80637016f48ca2b74444d35819e34520068761882c8 484 kind=1 cid=clo-4bd308bde446e97f capc=1 argc=1 arity=66

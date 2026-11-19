@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Arrays/-writable!
 source src/java/util/Arrays.vs
 span sha256:1d909e648a216beeb5cfe3ef3af5b17faa7884cc32cc5216475b02a213cee2d6 293
+order 1007087
 module fn fn.wasm sha256:9bb22ca29abc46f4ded6d069a80c0567491d533ab144dd13b8ddd5c83781dcec 1040 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

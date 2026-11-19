@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Character/isLowerCase
 source src/java/lang/Character.vs
 span sha256:45acc24a6f76f9e5e2bf4f052783bc0cc484ca82f55686df77b321a9ad0d13aa 46
+order 1006977
 module fn fn.wasm sha256:4a682b9f69ec2929f9ec4f68772fabd1d20c9e3cd79e363bb7c4655e33f87cc7 1647 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"

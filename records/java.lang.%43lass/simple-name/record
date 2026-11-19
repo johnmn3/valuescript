@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Class/simple-name
 source src/java/lang/Class.vs
 span sha256:172957e59b3506728dd2324666eb5b848e4f4a1c14f91b326c4a441992be9d63 299
+order 1007181
 module fn fn.wasm sha256:befa35ebdce72857a094d12365df38266ebaef30fa3f02a25db08f52e7cb07c7 877 kind=1 arity=65
 leaf fn 0 "."
 leaf fn 1 "clojure.string/last-index-of"

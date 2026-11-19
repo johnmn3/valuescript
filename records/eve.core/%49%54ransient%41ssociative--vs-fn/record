@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ITransientAssociative--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:4bf42da0fe915bbe40b382b1377c690a7f4508fc79a4a0db25aea090aa051fc2 61
+order 1008124
 module fn fn.wasm sha256:e3b7ecfa7e8ec8aebc5244fa49f4b951273d4a9311370f919a6c60c1eb0799cc 5207 kind=1 arity=66
 leaf fn 0 "eve.core/ITransientAssociative"
 leaf fn 1 "lookup-value"

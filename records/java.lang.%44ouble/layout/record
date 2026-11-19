@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/layout
 source src/java/lang/Double.vs
 span sha256:ffcb5d7bfafd7694da87830a5c47e28621dbad6241409ff37e64f45898cce2a5 699
+order 1007024
 module fn fn.wasm sha256:893f64bc9cd74c272b47dbff9fe5bdedf6fc6625bc59ed0bfcd54ba2a45b5695 1555 kind=1 arity=67
 leaf fn 0 "count"
 leaf fn 1 "greater-or-equal"

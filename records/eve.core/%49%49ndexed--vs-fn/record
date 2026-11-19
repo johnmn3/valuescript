@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IIndexed--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:69a40147e5243f3cd11efb65212d270016d0db444e064a0c2b1df0ecd7c03383 57
+order 1008017
 module fn fn.wasm sha256:2c16de226dab45fe0d02db98da4d26ae0f8b698de4fd9a56e015020f0466e061 5168 kind=1 arity=66
 leaf fn 0 "eve.core/IIndexed"
 leaf fn 1 "lookup-value"

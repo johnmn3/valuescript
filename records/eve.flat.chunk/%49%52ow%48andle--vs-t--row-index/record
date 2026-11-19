@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IRowHandle--vs-t--row-index
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:bd8dd38783b2850612b7b6df93a45c50dadb53e4b60ffa08a8757c5b8876f679 41
+order 4
 module value value.wasm sha256:f218b70cc95e8af1a9ee88369c35ed4de23337d55b5ca687785c7df1c016aa07 425 kind=2
 module meta meta.wasm sha256:8f1510b1efaab656d91adb69ee5fb99b816aed1a2eece96077114f2a5866d1d1 429 kind=0
 module meta.1 meta.1.wasm sha256:08c7fdcfecb826b6aa4c09aeb7e0a8e888180809c65d52b86e87a07183690c3e 502 kind=0

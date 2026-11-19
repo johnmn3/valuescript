@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IChunkedNext--vs-t--chunked-next
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:bc549123ffaa8f78f118061454d878fa20b2ed3837a99a683535adb2c900f414 49
+order 4
 module value value.wasm sha256:f24d7cbb4355cfded2dbcb055d0976859dd9a19ae89b010e8c619aca30db84a4 424 kind=2
 module meta meta.wasm sha256:9d5e9fa645180c48977ff58f6c2ab5d9f88ac2200589010130c67771a81201c9 428 kind=0
 module meta.1 meta.1.wasm sha256:75d6373d3f772c02d73310c91c5b913e1e4e2baf09bc0c251c491eeb8354eade 501 kind=0

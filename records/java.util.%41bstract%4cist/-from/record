@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractList/-from
 source src/java/util/AbstractList.vs
 span sha256:28ce3b8c2fb061996f1c01cb3e7b11358f2f89aa9c4d1fe287e73bcc1fd97896 214
+order 1007169
 module fn fn.wasm sha256:ab5b962c38da1a5fb14bda24ea1305b0ebbd4478ce01f2eece80c3ad0f681427 2572 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

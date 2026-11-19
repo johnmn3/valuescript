@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IReduce--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c06c8a41a57ca66554acd211bdb8ed3e9347bf5695e77ddf4d1da3002040c91b 55
+order 1008063
 module fn fn.wasm sha256:37270fbe9bc0426868019deaec16b34d10da4a19ea63dca18bab7e1fef362eb4 2747 kind=1 arity=65
 module clo-d21f45a18369aae0 clo-d21f45a18369aae0.wasm sha256:aaf00f0458116d1bcd2e21553969cebc7aa725a26c3482e2639e808761f5931b 5212 kind=1 cid=clo-d21f45a18369aae0 capc=0 argc=2 arity=66
 module clo-e5c480d3e5a9d0f4 clo-e5c480d3e5a9d0f4.wasm sha256:98a209873d9b9c21619cbeeb5a31d1779dccab1ccf3003c8d9bd2d80c6ace6c6 5214 kind=1 cid=clo-e5c480d3e5a9d0f4 capc=0 argc=3 arity=67

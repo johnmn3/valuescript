@@ -2,6 +2,7 @@ vs-record 1
 name eve.set/empty-hash-set
 source vendor/eve/src/eve/set.cljc
 span sha256:795ed24275fa3a0232ccb15af1e8031fd0f5d9e90ebb37a0a41e51290638acef 1063
+order 1010057
 module fn fn.wasm sha256:aef7eff0fd56b4a1ddc6e5bb3c8c95bd5fbbfd0fb771342535692d136c05f1d2 711 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:ab701ba4a0de054cdd300cc227033297bdf3459337ef1c0a7526c342cf1bf2b3 651 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"

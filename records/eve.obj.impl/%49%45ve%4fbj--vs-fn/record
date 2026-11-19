@@ -2,6 +2,7 @@ vs-record 1
 name eve.obj.impl/IEveObj--vs-fn
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:6bfbc41ff024e2af05645f22adf3272fd3695c5847fef0432eba8b1c335fec08 182
+order 1010382
 module fn fn.wasm sha256:eb73f3ede9b94c21b96a140425951ccf526ceb00ccd7b35dcf609372e2751fa6 5177 kind=1 arity=66
 leaf fn 0 "eve.obj.impl/IEveObj"
 leaf fn 1 "lookup-value"

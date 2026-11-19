@@ -2,6 +2,7 @@ vs-record 1
 name vaeve.host/booleans
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+order 220
 module meta meta.wasm sha256:5924ba2f22f8cf1e4e7f9c03dd7c04bb34b713a144a0e862c68f0e5514e0e165 541 kind=0
 module meta.1 meta.1.wasm sha256:88d33a9c386bf0a34bf376853fbb040a761af9d71e126a63152cf5fd3f568ebf 760 kind=0
 module meta.2 meta.2.wasm sha256:5924ba2f22f8cf1e4e7f9c03dd7c04bb34b713a144a0e862c68f0e5514e0e165 541 kind=0

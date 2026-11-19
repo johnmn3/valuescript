@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Character/compare
 source src/java/lang/Character.vs
 span sha256:0ff632d7e9c5eac45e82e222c32893abdda9a6ffd7632fe0eadd0e0c06365355 40
+order 1000371
 module fn fn.wasm sha256:2ddeb0172b9af68ba987fec28570ec9a23ae22c6d317420538ed7eb78a1a39f3 1903 kind=1 arity=66
 leaf fn 0 "char?"
 leaf fn 1 "int"

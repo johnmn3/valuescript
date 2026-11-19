@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/scan!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2ff687829aa93ce8c310c6596adce491bb1f828d3de775e5231be297afb8744c 4372
+order 1004102
 module value value.wasm sha256:72a1d241c33d0f0e404b3771727d828bd92d697eb7aafd80de2039ce8e0b5272 394 kind=2
 module meta meta.wasm sha256:340566b484ea8b12cbc7661ed17327ffef245559592e46148fcc03552a80651f 614 kind=0
 module fn fn.wasm sha256:1963ef13d15d9a5c136414ca8bd8a0942eabc91f8b68e993337f173ba6691aef 5241 kind=1 arity=69

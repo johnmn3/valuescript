@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Date/-local-millis
 source src/java/util/Date.vs
 span sha256:a1636393e5b97ad844edbc8068659cb6b4871ecc70557a63a7f94cd06b654b11 403
+order 1006731
 module fn fn.wasm sha256:537784907e40574ac1c7f1d06a7d474c239b585fb7ec126d27db8a7fd3a3ed73 2382 kind=1 arity=70
 leaf fn 0 "quot"
 leaf fn 1 "values-equal"

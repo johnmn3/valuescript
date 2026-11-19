@@ -2,6 +2,7 @@ vs-record 1
 name eve.set/EveHashSet-type-id--build
 source vendor/eve/src/eve/set.cljc
 span sha256:37fbfc57f6206b5bcae351e74a9c63fb0bddbf14e2d11bde8b31266dbfbba0e3 388
+order 1010093
 module fn fn.wasm sha256:804bc29d8c1004646a790ff818f79b371661b49bb71a4808b5aba13607b88df4 584 kind=1 arity=66
 leaf fn 0 "eve.core/conj"
 leaf fn 1 "make-fn-value"

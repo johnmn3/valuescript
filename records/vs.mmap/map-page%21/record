@@ -2,6 +2,7 @@ vs-record 1
 name vs.mmap/map-page!
 source src/vs/mmap.vs
 span sha256:9991dc43cd0a6522e921e33b1d591c78c6190d934617ad5d88ff96f90a72ec06 438
+order 1008465
 module fn fn.wasm sha256:c13af4ada4b2a48388db4aa9ae5b2307ad4ace0bda9ef02584e0578865529a18 1006 kind=1 arity=66
 leaf fn 0 "vs.mmap/OP_PAGE"
 leaf fn 1 "lookup-value"

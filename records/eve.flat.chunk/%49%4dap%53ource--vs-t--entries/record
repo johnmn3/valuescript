@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IMapSource--vs-t--entries
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:93e5c7eb683ad345a3945f2b33edfd27f20563be138979c5e9b7a87bdfc08820 577
+order 4
 module value value.wasm sha256:c1b5c6545983428f4e688ada59b2f852b346f3158d587f01d572f87c96a842cf 423 kind=2
 module meta meta.wasm sha256:098dd96f5697f6d6410f620322ea68dd630e5847594e95e788f8e4d726f12d66 427 kind=0
 module meta.1 meta.1.wasm sha256:102e562c9fb0177a3df8f56559bb0e6499f9a9a45e4ecfbb14fb9bc140435c50 500 kind=0

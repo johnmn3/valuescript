@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IFlatHandle--vs-t--rep
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d20ad0016ae35981840ab4f94c983d2cb2335c05d4a89b6a4435774bf36f89ae 152
+order 4
 module value value.wasm sha256:0142ab64035570346e3c3c9337d321695690aa1cbab33e87e5a7a76bd08ba76b 420 kind=2
 module meta meta.wasm sha256:8a8883aedbbb4fa7bca220d1cb0015dde68004f2388d34d39ac6791223ab4d2d 424 kind=0
 module meta.1 meta.1.wasm sha256:c583be7f3d958ab33c3f796982644c9a699cef97216da2720f0bbc309ac9f98f 497 kind=0

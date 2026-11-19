@@ -2,6 +2,7 @@ vs-record 1
 name eve.list/list-from-header
 source vendor/eve/src/eve/list.cljc
 span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
+order 1010194
 module fn fn.wasm sha256:4a8091a08a2d73676b7c8d0cfc9e19e4827be484271744ccada4f8c88fcd9c76 554 kind=1 arity=66
 leaf fn 0 "eve.list/EveList--vs-shape"
 leaf fn 1 "lookup-value"

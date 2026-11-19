@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.sister/IFreezeThaw--vs-sat?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:59d6d5f06dc78c8307ea532c69c88aed19d9eadfb729ac3fefed023b5e2773a5 519
+order 1009452
 module fn fn.wasm sha256:482240259c59293b6f1e786e30697b3032d72d9a172d519d4ce5d8a485f40885 2758 kind=1 arity=65
 module clo-92ffc2ceeff8f9d9 clo-92ffc2ceeff8f9d9.wasm sha256:239fa8e08534499eb978f29c99de11f3a989d8bce4cef3fb795cc9fcd4bd9c06 5245 kind=1 cid=clo-92ffc2ceeff8f9d9 capc=0 argc=2 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"

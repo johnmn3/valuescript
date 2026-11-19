@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IEditableCollection--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:52e175adc626d680799d2854d8c0e5669e4519844f0465bee6fb8747f886de66 56
+order 1008116
 module fn fn.wasm sha256:21ab32f5525e2f3c8fe511d7bfd8e8911186ece17f77efecbedaa07431fa9320 2759 kind=1 arity=65
 module clo-050234d7a2a6b5e1 clo-050234d7a2a6b5e1.wasm sha256:01f624c848353997327a4502153502cfc5f05df4b9c246752039aafddaef0f27 5252 kind=1 cid=clo-050234d7a2a6b5e1 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

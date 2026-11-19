@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/toString
 source src/java/lang/Double.vs
 span sha256:70951a795efffdc814c21b47fbd46e599290f955323883ef4394e48f557f77fa 510
+order 1007025
 module fn fn.wasm sha256:10ff01c9a0f62f2667f62b02574424619d17fc183c7eff66d68223f26cce56c2 6460 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "

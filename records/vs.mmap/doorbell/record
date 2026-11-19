@@ -2,6 +2,7 @@ vs-record 1
 name vs.mmap/doorbell
 source src/vs/mmap.vs
 span sha256:9584f7f87e9642efc26b8ffac9957415269bc9094a6f31f54a75a1cdd88587a1 76
+order 1008439
 module fn fn.wasm sha256:94354ad5f2ef98bb7c99ae635579ffdce99d3df771d0c09ab66fc00f7ba0d8a4 1314 kind=1 arity=64
 leaf fn 0 "vs.mmap/-doorbell"
 leaf fn 1 "lookup-value"

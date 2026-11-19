@@ -2,6 +2,7 @@ vs-record 1
 name vs.thread/worker-id*
 source src/vs/thread.vs
 span sha256:01e2747c660a17247333df047b8b6e58fe28dfbb8b3a8fb45abf3183eb15c6f2 22
+order 1005184
 module fn fn.wasm sha256:57e2516ac2a1b6d32de32e4ee96ef5e9e8ca2fcc6df4eb83a6c1b5df4b732556 393 kind=1 arity=64
 module clo-1e4cc891befa0cea clo-1e4cc891befa0cea.wasm sha256:3603ba4a094193a9e0eaca7bdba32dd2979cf660174f97d1c8af3116b4089ffa 520 kind=1 cid=clo-1e4cc891befa0cea capc=2 argc=0 arity=66
 module clo-a9ec2871d004374f clo-a9ec2871d004374f.wasm sha256:0ed7921b7ae27f609bfe919032d13297e45a4fcf49386c899df6b55b41ca3c89 1542 kind=1 cid=clo-a9ec2871d004374f capc=1 argc=0 arity=65

@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/ISlabRegion--vs-fn
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:3d7e0aa4cdde70ff8960f87a0e499b677977f671631abb6bec5e6f2c53c4d35b 313
+order 1008546
 module fn fn.wasm sha256:6e47c38bcaf1763b6f47d2380f15008b583ab287676d274edf731e8e9e506366 5222 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.alloc/ISlabRegion"
 leaf fn 1 "lookup-value"

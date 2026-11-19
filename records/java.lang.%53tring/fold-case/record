@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/fold-case
 source src/java/lang/String.vs
 span sha256:231582dbf69193fcc9556b9b10595054d55d22a14c1c551fdc89fd87406cd3cd 147
+order 1007504
 module fn fn.wasm sha256:f34d1016b3ffb561655bbcf92b04d4743aff3e7f03e39ae3f8292f0b3ef2188c 397 kind=1 arity=65
 leaf fn 0 "java.lang.Character/upper-cp"
 leaf fn 1 "java.lang.Character/lower-cp"

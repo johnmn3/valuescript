@@ -2,6 +2,7 @@ vs-record 1
 name eve.list/EveList-type-id--build
 source vendor/eve/src/eve/list.cljc
 span sha256:3f4c7cd7fd50a713902e5db96b88b9bb17a7d41fe2330fc858a248a6d5e6bab2 376
+order 1010200
 module fn fn.wasm sha256:9c993596fcb558f91a47b368861a87e7d5e0b3ef7d2810792bf34a706064e885 667 kind=1 arity=66
 leaf fn 0 "eve.core/conj"
 leaf fn 1 "make-fn-value"

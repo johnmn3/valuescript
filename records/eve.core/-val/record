@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/-val
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:70b7cfdd201d23b95f2fec9c9d1c9b2eb0acf65b162b8904f55a0ce6b7c073e9 51
+order 1008157
 module fn fn.wasm sha256:227e8975c6d53469fcc5c901751414fe9220cd71fd34c724bf4d78df2a314ce7 411 kind=1 arity=65
 leaf fn 0 "eve.core/IMapEntry--vs-t--val"
 leaf fn 1 "lookup-value"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/JvmSlabCtx
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+order 6
 module value value.wasm sha256:d63dad8acd3086a68261f7e1f23da69da03f47c05ee574a6c373c07eaad023b2 426 kind=2
 module meta meta.wasm sha256:952765d149877312b434416a325552897383fbb9c9d702db4303239b3f67e031 421 kind=0
 leaf value 0 "eve.deftype-proto.alloc/JvmSlabCtx"

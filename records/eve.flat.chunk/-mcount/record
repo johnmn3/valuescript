@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/-mcount
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:93e5c7eb683ad345a3945f2b33edfd27f20563be138979c5e9b7a87bdfc08820 577
+order 1009246
 module fn fn.wasm sha256:8a46745a5b11802d14a63e09567ca608d3199d6cbb6cbc955b4936e9315cfbc6 421 kind=1 arity=65
 module clo-3fb002a44a079c98 clo-3fb002a44a079c98.wasm sha256:77514884ba5a6da9c2bcd630f609cebae33d9cd576b325a79881ee0c516510fb 5246 kind=1 cid=clo-3fb002a44a079c98 capc=0 argc=3 arity=67
 leaf fn 0 "eve.flat.chunk/IMapSource--vs-t--mcount"

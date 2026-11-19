@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Float/max
 source src/java/lang/Float.vs
 span sha256:114f343bfdab10d9ec8707eeaf34b2e12f6523c03082a355044e009f606a6426 28
+order 1007083
 module fn fn.wasm sha256:a7c9687d59ad530bc21d7f9242ec7d9c1c0bdf02b6513af750a07f32cdeded83 1012 kind=1 arity=66
 module clo-fbf29f9b853c91a6 clo-fbf29f9b853c91a6.wasm sha256:06e9340a4e0f55e15918b6fce82b49ada1ebf083a8397371077930004490b4f3 3768 kind=1 cid=clo-fbf29f9b853c91a6 capc=0 argc=1 arity=65
 leaf fn 0 "NaN?"

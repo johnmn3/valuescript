@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/Ctx--vs-shape
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e5851c5787e4c11093e702e342a6299aa9dae553892bccff815dc5abd5958b9a 264
+order 2
 module value value.wasm sha256:ad722c7ca1af26420c6f80bdeb08d03371a1b7d0333c08957c838c9d4ced6105 677 kind=2
 module meta meta.wasm sha256:1d6277a385b8868636096934d236b5f1bbe4b9af2e8256f36ce749ce534a5979 415 kind=0
 module meta.1 meta.1.wasm sha256:658caf709d3d8aae60b72e85c560ba891d0e3c088072d2be8eef33da225b5031 848 kind=0

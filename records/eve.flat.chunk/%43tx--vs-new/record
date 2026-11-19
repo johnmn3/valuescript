@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/Ctx--vs-new
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e5851c5787e4c11093e702e342a6299aa9dae553892bccff815dc5abd5958b9a 264
+order 1009136
 module fn fn.wasm sha256:eb5839009e794b9c3b049047e5e40592afb1dcda2ca458433e17d04fb0a39318 884 kind=1 arity=71
 leaf fn 0 "nth"
 leaf fn 1 "eve.flat.chunk/Ctx--vs-shape"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/ISabRetirable--vs-sat?
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:c44e597bd4c6e68af85dc498a27bda90e64d705c2d148d5c8ba32d1c82c9024a 85
+order 1007718
 module fn fn.wasm sha256:29c4cf4b54e318b769cd05a29d364c3356e833e06e4827b3460bb6145cf324a7 2767 kind=1 arity=65
 module clo-bd824de1ec07a744 clo-bd824de1ec07a744.wasm sha256:e5a4271a7d6f233a6c3bc8a3c323f821f40de9c28c698ac959e6b82925c1a3a5 5281 kind=1 cid=clo-bd824de1ec07a744 capc=0 argc=4 arity=68
 leaf fn 0 "vs.core/prog-h-vs-type"

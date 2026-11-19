@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/parse-hex
 source src/java/lang/Double.vs
 span sha256:dc835fe2885673304f9a4b610c32de41b4c74bba65d226ea8025aa45e5366dd4 1848
+order 1007045
 module fn fn.wasm sha256:0f0a21ead1862b4c6c3b1e18ea03ec6c705a9a329e1e30fb81b4f978d52ab914 10036 kind=1 arity=65
 leaf fn 0 "int"
 leaf fn 1 "lookup-value"

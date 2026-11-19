@@ -2,6 +2,7 @@ vs-record 1
 name vs.net.bytes/of-ints
 source src/vs/net/bytes.vs
 span sha256:05bcca7802723d1434950495de87af315b7ce26f882d62bb98567c99c13cb672 439
+order 1009029
 module fn fn.wasm sha256:1be997e9fb6b3442101f7edb9598159e038e039e88f155e37aa4e5992017a2d3 998 kind=1 arity=65
 leaf fn 0 "vector?"
 leaf fn 1 "vec"

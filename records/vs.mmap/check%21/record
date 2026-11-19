@@ -2,6 +2,7 @@ vs-record 1
 name vs.mmap/check!
 source src/vs/mmap.vs
 span sha256:1f8710e08af08fc61d659b29aefaf2ecb1eadf4d0e016b9a9a697e72527a22b3 376
+order 1008444
 module fn fn.wasm sha256:1a8123eeabd38932873b67c990f4a46433868b7ca52697a3cb89a938e3eb6fd6 885 kind=1 arity=67
 leaf fn 0 "number?"
 leaf fn 1 "less-than"

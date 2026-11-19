@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IFlatDigest--vs-t--digest
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1bd6736410b8c7db3ff6c64838306061b66fffd012a5dcf1f59d3e6e33a2bb4d 39
+order 4
 module value value.wasm sha256:6d1d8c847ff5552cb2e1610016743f2dd570bd02a1555752d0efcc6b70efc124 423 kind=2
 module meta meta.wasm sha256:ad35f85b2ad2f9a0f4f432f8b3962302eb12536b6a88e9a6dc25ae8c223ab0ce 427 kind=0
 module meta.1 meta.1.wasm sha256:d9b0b8007bb14b7bb55b1bb705612a0f270bf5a92615ddb2df0ca84f7766f047 500 kind=0

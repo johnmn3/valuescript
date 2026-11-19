@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/-assoc
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:68c0a415b3ea7d1c299fd0a2051bb0e9010c0c9b3e14ca9248bec9ab34140e6f 72
+order 1008075
 module fn fn.wasm sha256:8259512ccf3a5db29d111320fea4d4b834f0b248798f9e5e983dc6652113fa1f 420 kind=1 arity=67
 leaf fn 0 "eve.core/IAssociative--vs-t--assoc"
 leaf fn 1 "lookup-value"

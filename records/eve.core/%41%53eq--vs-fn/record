@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ASeq--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:11901b406e1c361c58f2320217d306a7232100b87ce4695f3d94d6bf08b50f93 18
+order 1008105
 module fn fn.wasm sha256:117bf81d8065534a3dca6cb81f4bb463903477224034d4b89506d717e3b58f36 5156 kind=1 arity=66
 leaf fn 0 "eve.core/ASeq"
 leaf fn 1 "lookup-value"

@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.Util/hasheq
 source src/clojure/lang/Util.vs
 span sha256:7f083c1f3b921711b01cab023e999cc44685cabddc6eda1c250150e0edccb308 31
+order 1007402
 module fn fn.wasm sha256:22b8377e662a2421fd6202161ee7f8ca503259c556305447703c34f45e9cc9d2 359 kind=1 arity=65
 leaf fn 0 "clojure.lang.Murmur3/hasheq*"
 layout none

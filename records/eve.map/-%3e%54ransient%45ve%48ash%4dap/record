@@ -2,6 +2,7 @@ vs-record 1
 name eve.map/->TransientEveHashMap
 source vendor/eve/src/eve/map.cljc
 span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
+order 1009881
 module fn fn.wasm sha256:ceee8747f616267f31333ff0cdcd68ad48f1d5ef00af58d45a84e2cf12f06b49 545 kind=1 arity=67
 module clo-8ebed00daccaa21d clo-8ebed00daccaa21d.wasm sha256:4e7f1e171fa447c6d27b5119efdc10759f5286ff232e2e24085b69722b0cfab5 3252 kind=1 cid=clo-8ebed00daccaa21d capc=0 argc=3 arity=67
 module clo-b0e62f0a59aa6aa5 clo-b0e62f0a59aa6aa5.wasm sha256:432a902badee8384e2916959cc439a7db6c6715c71feabd1a2c27f18d685c7a4 376 kind=1 cid=clo-b0e62f0a59aa6aa5 capc=2 argc=1 arity=67

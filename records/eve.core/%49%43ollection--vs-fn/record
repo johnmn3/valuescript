@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ICollection--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:acbf447fea2871d7cc37320e1d757bea5fbd88fcb7fe5fcd6cfdf256754ffdc1 42
+order 1008029
 module fn fn.wasm sha256:8b0295b73e4e11d084cd2eab1c940f0c8860be3ba59de51ebd1179b79b52393f 5177 kind=1 arity=66
 leaf fn 0 "eve.core/ICollection"
 leaf fn 1 "lookup-value"

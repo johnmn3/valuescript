@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/shortest-digits
 source src/java/lang/Double.vs
 span sha256:9320d8425a4ab703b3ca6aff60c90e2f097995b382a191bab924d98601ffa3d6 1100
+order 1007022
 module fn fn.wasm sha256:f030b64af4d27dd95156d54f364858054d184a409b3b81467b507d3d2174076b 2629 kind=1 arity=65
 leaf fn 0 "str"
 leaf fn 1 "e"

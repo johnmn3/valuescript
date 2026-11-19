@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.PersistentHashMap/createWithCheck
 source src/clojure/lang/PersistentHashMap.vs
 span sha256:5bdbd0a98cefeacf73ce664092293a1cfb943cef6aa0516f05e66c2c27878046 53
+order 1007398
 module fn fn.wasm sha256:f8226d13740087a14ba22d57c2c5542a5824d20c82f6edee52df682b6b463f01 994 kind=1 arity=65
 leaf fn 0 "vec"
 leaf fn 1 "vs.core/rt-kvmap-own"

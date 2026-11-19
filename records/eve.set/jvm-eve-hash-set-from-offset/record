@@ -2,6 +2,7 @@ vs-record 1
 name eve.set/jvm-eve-hash-set-from-offset
 source vendor/eve/src/eve/set.cljc
 span sha256:16980c63c0d6e2be19acdfa177f7c9dc2e4708b9ae1c31da9a34085aff7ff35c 555
+order 1010095
 module fn fn.wasm sha256:30a445ea1954718938d8c8680ea2721847aefc7634e8bd14bb43d671c2301886 558 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:1a8d4f1b1435815b4c757aedb5bfdd689d17e0579226bb2927d3da140ca4882f 558 kind=1 arity=67
 leaf fn 0 "eve.set/EveHashSet--vs-shape"

@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Date/-immutable
 source src/java/util/Date.vs
 span sha256:bea44f7bff506d39c69c5c7bcf8c9e20161e144c3d3651894856b009a25fc5c6 213
+order 1006736
 module fn fn.wasm sha256:99c5e3e52cc00886d2c574cc61484f9c13254571b45fbb411bd95d3f4a9d1752 416 kind=1 arity=65
 module clo-66e0e115d58f8095 clo-66e0e115d58f8095.wasm sha256:0d4c577ead049ee7395d3a8cf80e1e5c3a1848b69a68573cdad5cc9dbaf84684 469 kind=1 cid=clo-66e0e115d58f8095 capc=0 argc=0 arity=64
 module clo-a30641ed3d759ab0 clo-a30641ed3d759ab0.wasm sha256:2089452da688f3d9494d037c10ee0d2fd2ae7a1dd6bc987265d6f021db9635ca 734 kind=1 cid=clo-a30641ed3d759ab0 capc=0 argc=1 arity=65

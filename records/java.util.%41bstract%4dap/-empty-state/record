@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-empty-state
 source src/java/util/AbstractMap.vs
 span sha256:73dcb06c458710cc09e7be82f6c3f1ad3c76c4ffd035331191787687a22306ba 94
+order 1006909
 module fn fn.wasm sha256:65ce4130854c500be8326ac15c4126f508d25d6df348b121fc19f42c6235175d 593 kind=1 arity=66
 leaf fn 0 "\x02:sorted"
 leaf fn 1 "\x02:cmp"

@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/ends-with?*
 source src/java/lang/String.vs
 span sha256:97256845a33420dd35d17fbd1cbd1a71ee2b9550ea5c85c5a865951fea475af4 172
+order 1007493
 module fn fn.wasm sha256:bf8ceb658545e14ba8a16bde6358883099a112fc05c3eac2221e404685420624 2924 kind=1 arity=66
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "string?"

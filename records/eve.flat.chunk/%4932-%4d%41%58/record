@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/I32-MAX
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:eb13a6338da6d441380bef3533c9c4e651add11ce4315e491cfd8fb06f769bc6 754
+order 6
 module value value.wasm sha256:709e1af0698258a97f695f19723e3388f131120ccc02f0fc4eeeda648cffc92c 513 kind=2
 module meta meta.wasm sha256:e4d4ac921d768ec6d99c8ea5593a3045b34461aac962ad9af34b4518fda0f192 692 kind=0
 leaf value 0 "eve.flat.chunk/I32-MAX"

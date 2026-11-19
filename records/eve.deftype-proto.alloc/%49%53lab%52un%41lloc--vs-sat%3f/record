@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/ISlabRunAlloc--vs-sat?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:d60ec53ab956be741991888801216912bfc3359d65c02e23dfa35b3581a44e91 484
+order 1008537
 module fn fn.wasm sha256:1dff1ab50e6790714596c970c106c87ebbdb9987e1eb5e288a1739f4e20b2733 2768 kind=1 arity=65
 module clo-ece8884f352bb871 clo-ece8884f352bb871.wasm sha256:d763c1f498d7860c20541af38782a3f8846b04957802b88e973e882116f1fd61 5285 kind=1 cid=clo-ece8884f352bb871 capc=0 argc=3 arity=67
 leaf fn 0 "vs.core/prog-h-vs-type"

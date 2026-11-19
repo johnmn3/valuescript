@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IReset--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:bb80fdef30dbfaf2a7613ed9e2fd845e8ba73e68c88aff8cbc295754bcd51aa1 36
+order 1008172
 module fn fn.wasm sha256:eefa5a87026fd86a0ce90b8c08ebdf63fb09fdd5b4162237c8feaa7c9e1b6f73 5162 kind=1 arity=66
 leaf fn 0 "eve.core/IReset"
 leaf fn 1 "lookup-value"

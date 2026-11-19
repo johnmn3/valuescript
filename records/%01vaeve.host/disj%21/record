@@ -2,6 +2,7 @@ vs-record 1
 name vaeve.host/disj!
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+order 175
 module meta meta.wasm sha256:4ffb8ea93a12d2415d1a495c2b477e69f21086220f73d3a92e2f486f94cd2d58 538 kind=0
 module meta.1 meta.1.wasm sha256:0a9a6dbbfae2a1bab995d4d37bf1d885c1e0e1aae742bc289ba89e1b4076aae3 754 kind=0
 module meta.2 meta.2.wasm sha256:4ffb8ea93a12d2415d1a495c2b477e69f21086220f73d3a92e2f486f94cd2d58 538 kind=0

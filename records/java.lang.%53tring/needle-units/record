@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/needle-units
 source src/java/lang/String.vs
 span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+order 1007483
 module fn fn.wasm sha256:a65f28c849dd0af1ac76676a24095106e84ca7dd65b8c98b7439ce6caf7aef9f 2547 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "char"

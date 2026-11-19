@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Random/-step
 source src/java/util/Random.vs
 span sha256:474f9deb7b888fc11be8aaab16bb355fed65638cfd9f93a30352f3a7e5bb2d8f 243
+order 1006773
 module fn fn.wasm sha256:a2956045e70a6497b76ebcbd1771c93ca97c4a17ff270d7cc9d757997ba90000 928 kind=1 arity=65
 leaf fn 0 "java.util.Random/-p24"
 leaf fn 1 "lookup-value"

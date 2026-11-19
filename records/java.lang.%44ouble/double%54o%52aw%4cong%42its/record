@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/doubleToRawLongBits
 source src/java/lang/Double.vs
 span sha256:a84c82938ed0be4807bcc26d4b2845aba30f69d61ddbd712c14d3fee4c30de2e 154
+order 1007021
 module fn fn.wasm sha256:756aab5ad35f32cb2098e84c9c90a1b761ffdd5b4cf4242462a7e92468ee3305 1441 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "

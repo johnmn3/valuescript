@@ -2,6 +2,7 @@ vs-record 1
 name eve.atom/IEveAtomDomain--vs-fn
 source vendor/eve/src/eve/atom.cljc
 span sha256:7df5857df7ce35045ae71ba01083e1841bd6b5aca157a5d3e316b1ece46e04cb 120
+order 1010566
 module fn fn.wasm sha256:560657aa320b00c69081747ec839cb184e7b8e572ee8f7d9559e18f3e49c06b4 5186 kind=1 arity=66
 leaf fn 0 "eve.atom/IEveAtomDomain"
 leaf fn 1 "lookup-value"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.atom/MmapAtomDomain--vs-shape
 source vendor/eve/src/eve/atom.cljc
 span sha256:730a5fef223eb8e9511700b8979f795078d7e55b3763bab67b4d3047332ddb55 1319
+order 2
 module value value.wasm sha256:21a0203657b162b53d7511c16ab78d5e941d89e118543d359ab673988d56e6dc 518 kind=2
 module meta meta.wasm sha256:53d12fecfad8c258638d1a630d43206cf86cb86bbeb7fd8fa3c2ed8bdf2e9acd 420 kind=0
 module meta.1 meta.1.wasm sha256:f4762871bc464987382ab102d369c42e00f6a51092d52d59056470f747692acb 698 kind=0

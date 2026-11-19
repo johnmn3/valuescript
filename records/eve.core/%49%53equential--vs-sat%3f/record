@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ISequential--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:813cca143b414e33895aa156ae74f36457002b53eec45601820f348bb979a75c 25
+order 1008104
 module fn fn.wasm sha256:fae054d30248709833a2fde5511c00a2cb52b5a70eb1eb8b43e84700bda5e252 2751 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"

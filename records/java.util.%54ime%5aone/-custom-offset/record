@@ -2,6 +2,7 @@ vs-record 1
 name java.util.TimeZone/-custom-offset
 source src/java/util/TimeZone.vs
 span sha256:fa4d93d37b027499784aece189178c2f9f993d667463c81f62b452b685e36776 1071
+order 1006693
 module fn fn.wasm sha256:629b9b1b3714e02a0eb8dcd9b0af6aa0f1edd6eee35f2fe98822277190c42fb7 4763 kind=1 arity=65
 leaf fn 0 "count"
 leaf fn 1 "greater-than"

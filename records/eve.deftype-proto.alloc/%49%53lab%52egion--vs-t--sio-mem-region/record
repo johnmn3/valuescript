@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/ISlabRegion--vs-t--sio-mem-region
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:3d7e0aa4cdde70ff8960f87a0e499b677977f671631abb6bec5e6f2c53c4d35b 313
+order 4
 module value value.wasm sha256:d3212e7582f6e3daf77efb96843132d1ae8d617d28eaac77a9619ee68baee843 440 kind=2
 module meta meta.wasm sha256:46ceeea523ebf86ed9c8ee2ebdc9bd84db1e3c3a7fa64a9788721018a395c859 444 kind=0
 module meta.1 meta.1.wasm sha256:0fe318cb4937136080b3aeb0edf0858f37dbca88f97d215e8d1ef8da2722e139 517 kind=0

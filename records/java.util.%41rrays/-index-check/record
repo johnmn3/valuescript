@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Arrays/-index-check
 source src/java/util/Arrays.vs
 span sha256:9456238ab95091781726f4ba54849a9e91f3d5451535f4e378321c923559c4e6 256
+order 1007114
 module fn fn.wasm sha256:cb5a85f0696d0b30f4e4c9cdcf963211fb1999de957841d71e18e79495477185 805 kind=1 arity=66
 module clo-97ce7304949c93d2 clo-97ce7304949c93d2.wasm sha256:bc118f4be1bdcb14ff342b257f603622c87b8cedefdd7e52118e2efbd4af32ad 364 kind=1 cid=clo-97ce7304949c93d2 capc=0 argc=1 arity=65
 module clo-75142ed5b1f9b62f clo-75142ed5b1f9b62f.wasm sha256:d2c28fb66690218010936500aedb9759503be914ee77b222e1afd3843dd4e0cb 390 kind=1 cid=clo-75142ed5b1f9b62f capc=0 argc=1 arity=65

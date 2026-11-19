@@ -2,6 +2,7 @@ vs-record 1
 name java.util.TimeZone/-civil-from-days
 source src/java/util/TimeZone.vs
 span sha256:84ee04adee2bd5d7ed3f5803b8846789ecbe2252f1179caf6bc7b759a28dcae8 525
+order 1006687
 module fn fn.wasm sha256:ad1b3bad0227ddd8f5659ebf580797351175062a56cebdcd8e2656edecf13612 2170 kind=1 arity=65
 leaf fn 0 "quot"
 leaf fn 1 "values-equal"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IHash--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:1b5a57c5305d6c01e74408d18086063c5adba0e2244085987892c6c2633255c9 31
+order 1008041
 module fn fn.wasm sha256:0b5db17bbaa5fe1486257b95aab63d9e2c44b393bb0c9090ac519fa90c03c7c0 2745 kind=1 arity=65
 module clo-2afe46a0c1571734 clo-2afe46a0c1571734.wasm sha256:5fe203cc763139b03c14f9e5bf8d029c5fc5da725c62e50d422ebecaf0fe4c63 5202 kind=1 cid=clo-2afe46a0c1571734 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

@@ -2,6 +2,7 @@ vs-record 1
 name java.nio.charset.Charset/-byte-string
 source src/java/nio/charset/Charset.vs
 span sha256:765a36c9e15b6d07ef7e46a4efaa2f1f48c1c758d98802ef2b0075c57f4d642c 283
+order 1007447
 module fn fn.wasm sha256:9859800169f1fc7a7a9e51220d45f1df96a2fc96dd40951b6c2336acd11eea44 844 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "\x02:vs-type"

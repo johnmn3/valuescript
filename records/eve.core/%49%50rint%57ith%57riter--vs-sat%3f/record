@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IPrintWithWriter--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:53416717313ef7a3da7a0e1c9243fa7655e0a62183b8d60aa5756c17f4cc06fe 59
+order 1008177
 module fn fn.wasm sha256:f83a683c20659b50720f0030253ec4762b3c585e6467b430d1dc580905dfbfb5 2756 kind=1 arity=65
 module clo-26e8a9039a6edfec clo-26e8a9039a6edfec.wasm sha256:4bcd8acb6ef33d2d2ee9fdd3d6da5df75222b8138e615109f960c89f458b7336 5244 kind=1 cid=clo-26e8a9039a6edfec capc=0 argc=3 arity=67
 leaf fn 0 "vs.core/prog-h-vs-type"

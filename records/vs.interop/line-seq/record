@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/line-seq
 source src/vs/interop.vs
 span sha256:c17e4e93627daaafad92ef09db3fc20e70e45f109f5ad3981e214f0dfe4bc73d 401
+order 1006676
 module fn fn.wasm sha256:7de424498e72657c8c408f7d1c075c28c6012045abc6cee264f1842cbb5fa1ef 784 kind=1 arity=65
 leaf fn 0 "vs.core/rt-stream?"
 leaf fn 1 "vs.core/prog-h-stream-lines"

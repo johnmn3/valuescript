@@ -2,6 +2,7 @@ vs-record 1
 name eve.host/token
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+order 244
 module fn fn.wasm sha256:2242e4954fdc19e3ed0f9a743f5aae7bdf6b9908c7497a987a0de5f252737f20 507 kind=1 arity=66
 module meta meta.wasm sha256:faaa02c6134807d6b941c97b6c29b8fde7b6dcd2f7fa7353c0b3899dc444603c 544 kind=0
 module meta.1 meta.1.wasm sha256:a9313c04dbfdb3d948d4226ba6b8ef9947d2fbdff09ef5fa3bd79c83b8b54491 769 kind=0

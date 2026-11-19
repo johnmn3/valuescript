@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Float/round-float
 source src/java/lang/Float.vs
 span sha256:9c5ccbedb9dc0cc7e61dbdc441f0d01bbebdce6da43d0f19395973eaf736f252 608
+order 1007069
 module fn fn.wasm sha256:f86af937aecc4798b409e8b642366f11dadcc8689100671c97f8bdf64188976d 3418 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "

@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/RowSource--vs-new
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2eac9048a132869e1b916e105ea314f81ff1566ab49ba4499d404f87f56ff2e6 260
+order 1009203
 module fn fn.wasm sha256:ce4257c87f96c2ddb86e486d3f78a8676619456863378a25d6ffdc37e7e7257d 623 kind=1 arity=68
 leaf fn 0 "eve.flat.chunk/RowSource--vs-shape"
 leaf fn 1 "lookup-value"

@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.RT/classForName
 source src/clojure/lang/RT.vs
 span sha256:04f2414a0e096e4a4ea77398e54322497ebf2386b8398030b073c8a5f5521cf0 171
+order 1007406
 module fn fn.wasm sha256:b7ec024f65e99c42da4441704f715e3c5b3a5f629c046c6e34324d3c320aca99 1839 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:a185d685e9a2e3e86712fdd05a5c512d257ad6b7d34f5be5f8ec6c71934a31a0 1839 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"

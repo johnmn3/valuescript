@@ -2,6 +2,7 @@ vs-record 1
 name eve.list/EveList--vs-shape
 source vendor/eve/src/eve/list.cljc
 span sha256:5e684615a8b61a60f40755f8b45909846fc4723a3d9102de42d930cd941719ce 3756
+order 2
 module value value.wasm sha256:d9a186edbca18b3d72c363d3e41ed00cd01bda142bccc42ffbb004d25d47ef26 491 kind=2
 module meta meta.wasm sha256:67cdbaf1b5512a4a50da39c2daa9ee7aa2ac67a4a06d86d67ac979e2e6ef9753 413 kind=0
 module meta.1 meta.1.wasm sha256:3f204878dee00b7e77ff9eb4ac599071f2c7f576572d22ac6f4ef762f1fb22b3 671 kind=0

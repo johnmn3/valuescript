@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/-assoc-entry
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:93e5c7eb683ad345a3945f2b33edfd27f20563be138979c5e9b7a87bdfc08820 577
+order 1009248
 module fn fn.wasm sha256:e78a8152c68951e24843f89733ba8d47a9479b8ea1d7ac1d194415f78186107c 430 kind=1 arity=67
 module clo-bfcf2bad62675a0b clo-bfcf2bad62675a0b.wasm sha256:e4529ed96e3d9a5f003bc063fe1a1e855b5b18be0223d5a8f7cff0f1195b9036 5245 kind=1 cid=clo-bfcf2bad62675a0b capc=0 argc=2 arity=66
 leaf fn 0 "eve.flat.chunk/IMapSource--vs-t--assoc-entry"

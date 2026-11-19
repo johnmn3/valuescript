@@ -2,6 +2,7 @@ vs-record 1
 name eve.obj.impl/IEveObj--vs-sat?
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:6bfbc41ff024e2af05645f22adf3272fd3695c5847fef0432eba8b1c335fec08 182
+order 1010383
 module fn fn.wasm sha256:df5e53f254931bb06a470b2c812324cc7ac65f08d6b8aba0b5675f6d49c22813 2751 kind=1 arity=65
 module clo-8a82f056edb627f8 clo-8a82f056edb627f8.wasm sha256:a84eed5ad8c787c3f0d823340aa5b745e5feaf8c1d9aac21aaf8ccca6bc1b40a 5225 kind=1 cid=clo-8a82f056edb627f8 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

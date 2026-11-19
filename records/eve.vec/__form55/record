@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/__form55
 source vendor/eve/src/eve/vec.cljc
 span sha256:08e2b60f5ec4ff4886f3243b286b17cb210b3b832b10963effb2f6acaa47d7eb 66
+order 33
 module clo-7eefe4aec9540339 clo-7eefe4aec9540339.wasm sha256:069b1c9fc9545b68f3b87d524d63581707e5eeaae6ba62f115f34ae767d55413 5488 kind=1 cid=clo-7eefe4aec9540339 capc=1 argc=0 arity=65
 module clo-d617b76ee9261d68 clo-d617b76ee9261d68.wasm sha256:0ed7921b7ae27f609bfe919032d13297e45a4fcf49386c899df6b55b41ca3c89 1542 kind=1 cid=clo-d617b76ee9261d68 capc=1 argc=0 arity=65
 leaf clo-7eefe4aec9540339 0 "\x02:vs-lay--613944556"

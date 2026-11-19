@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.Murmur3/mixCollHash
 source src/clojure/lang/Murmur3.vs
 span sha256:317a4a58875956a423e94483a2dbfc23b53bee55f6b12978c77c0e3a330d76ce 106
+order 1000536
 module fn fn.wasm sha256:8e61fd991a79752f96d55f9333ab927fd9e7506ae571e43ed5a69541edb2f545 1298 kind=1 arity=66
 module clo-f8131faf05cb69af clo-f8131faf05cb69af.wasm sha256:3fda47fa6bf77ecad2374184da211e61c2578f2ce2ebd0980999899e4849be8d 821 kind=1 cid=clo-f8131faf05cb69af capc=0 argc=2 arity=66
 module clo-2e924252fefc42c5 clo-2e924252fefc42c5.wasm sha256:7740493e7d0896064e6bdcb74aa961f1dc0ae6472e206d1fcd72e55c16cc06ce 872 kind=1 cid=clo-2e924252fefc42c5 capc=0 argc=2 arity=66

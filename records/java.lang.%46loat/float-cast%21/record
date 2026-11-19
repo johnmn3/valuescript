@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Float/float-cast!
 source src/java/lang/Float.vs
 span sha256:fe75904454a692b88f4224f9dae47310988deb054fe7a27fdea6fec18ff41a70 323
+order 1007070
 module fn fn.wasm sha256:912b16d3d91efed1c39090dc4ad1e982805a16c77afee7d467cabbfbe82ccafc 1242 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "

@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Number/nfe!
 source src/java/lang/Number.vs
 span sha256:587cf0a442241fc4c943d62653f41a174e4cf0d3e7aee075f36bac08801a9ba7 132
+order 1006991
 module fn fn.wasm sha256:7962cae2641d41ba849bfb933b25f43b0a5ad3b86eb74cd47d607b5900cffb3f 492 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NumberFormatException"

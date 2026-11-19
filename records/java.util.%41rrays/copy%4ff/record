@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Arrays/copyOf
 source src/java/util/Arrays.vs
 span sha256:9a97bb76c79078132da4ac444a178cba088fe0461df870e8d29d3319b3a285ce 399
+order 1007099
 module fn fn.wasm sha256:b00a00af0d956890ecc526708b91573249e15c35fbd775c14a11e74c7d74ba1c 1385 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

@@ -2,6 +2,7 @@ vs-record 1
 name java.nio.charset.Charset/availableCharsets
 source src/java/nio/charset/Charset.vs
 span sha256:18467b6ce0830c0098fa32c44845a2bb00a110b149d6a3e5086d33f78891a6d5 87
+order 1007469
 module fn fn.wasm sha256:ac444ac36ef72e6b7047a73f46a2df82d3f856b3e634e85302c82d4465edd74c 534 kind=1 arity=64
 module clo-42af6abf7821319d clo-42af6abf7821319d.wasm sha256:f0c3cde9d453aa83690d01c983234038fd31f53645449cbed2a9a5ccb2135a1b 348 kind=1 cid=clo-42af6abf7821319d capc=0 argc=1 arity=65
 module clo-d6fba36e7e05ae78 clo-d6fba36e7e05ae78.wasm sha256:dbc11d71498851b00d437caab8f82bfe7897c4b76f471056bc2dbc801ce3e9f5 348 kind=1 cid=clo-d6fba36e7e05ae78 capc=0 argc=2 arity=66

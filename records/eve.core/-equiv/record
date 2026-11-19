@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/-equiv
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d29d8d3f20d127dc53806348bb9ee5860bd7e05180109487f5a0cee19132046a 39
+order 1008039
 module fn fn.wasm sha256:69f97b5532328197390e4792b8acab8e5dc2e4a5b8d28b7de5f95073e27294ae 412 kind=1 arity=66
 leaf fn 0 "eve.core/IEquiv--vs-t--equiv"
 leaf fn 1 "lookup-value"

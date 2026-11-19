@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/-backing-subtype
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:5bfd885b4f580a33dc1332760c58df4c59a9f440a308ef9488c0b27e2934e021 381
+order 1007739
 module fn fn.wasm sha256:7fbe4fec449175c658b8fe7f6639a4ae814a30b26b699af9833d54eca25c7ac3 441 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/IBackingArray--vs-t--backing-subtype"
 leaf fn 1 "lookup-value"

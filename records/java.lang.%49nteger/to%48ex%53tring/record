@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Integer/toHexString
 source src/java/lang/Integer.vs
 span sha256:6627d5f434bdc9205fe29330783ea5cae3f4a3770f7b81dfe964121b63455c63 67
+order 1007241
 module fn fn.wasm sha256:ba85d30889238c182558f8db8551c9d748ef7adfe2e4b5bbd8ce907c3451f1b1 3585 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "

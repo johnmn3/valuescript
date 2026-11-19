@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/hashCode
 source src/java/lang/Double.vs
 span sha256:f629ea92aafb54cebf7fe3c4d01cd78b517f90320d05de92ee8618b565d29a82 161
+order 1007049
 module fn fn.wasm sha256:2ff1a89694a5ff5962405c12d0e77a2a0a748b63a2102d27887fa864ec99d868 941 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "

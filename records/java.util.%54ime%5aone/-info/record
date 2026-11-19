@@ -2,6 +2,7 @@ vs-record 1
 name java.util.TimeZone/-info
 source src/java/util/TimeZone.vs
 span sha256:6c467a960bb6a41aa2e515c71cfb8084923d3de9a23f726ed9619a50f319433e 363
+order 1006695
 module fn fn.wasm sha256:984dd8ef31c748fb398b19b120d5f92c217d9d9a57e720a72151ec0b27042840 1095 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "\x02:id"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.obj.impl/ObjArray--vs-shape
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:c7433a33d921a9a441e9a2f7ed903e3e902e6757f0e463c436b713eb4473037d 901
+order 2
 module value value.wasm sha256:2d7ffedc3eb72f740fa2d6a39b8d1125a7e4d3fe5ed01c3dfd2f62eee30b7b54 542 kind=2
 module meta meta.wasm sha256:18d8f00338bcb38166c9bf448c716af4d4db56de955cb79a8cf7d89c41c1fd41 418 kind=0
 module meta.1 meta.1.wasm sha256:9a992cd9e4bd0fb91dd14fc56aac0571b07e76a509a5e87523032e08f650cf70 721 kind=0

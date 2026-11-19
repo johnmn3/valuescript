@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Number/number-arg!
 source src/java/lang/Number.vs
 span sha256:b3fe12c3886c7256c0bf04a7644e43af9ca3194cbe0efeb17c7fabd47ee2f6b4 141
+order 1007011
 module fn fn.wasm sha256:0b22e737753e29002a74a0fb9fdf17badcb6d2d1ad2082cdbca47243950f1176 720 kind=1 arity=65
 module clo-782442bbed710160 clo-782442bbed710160.wasm sha256:6df9ace398cdaeac9ce846f2587eff4a90af8915a9e4220d131b9b945e44b558 2480 kind=1 cid=clo-782442bbed710160 capc=0 argc=1 arity=65
 module clo-7af97249acf92cb8 clo-7af97249acf92cb8.wasm sha256:2c5febe7b1e1c3534ce0a90f52a44196fbd020cfe7b77db26295cb227cbeebb7 2480 kind=1 cid=clo-7af97249acf92cb8 capc=0 argc=1 arity=65

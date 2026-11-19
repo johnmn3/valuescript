@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/IHeapBytes--vs-sat?
 source vendor/eve/src/eve/mem.cljc
 span sha256:b8b2ab233ffb6d69ca30450bca6b5086166e71cb8864fb9a2c7d2dc2d62fab25 118
+order 1008370
 module fn fn.wasm sha256:a2c2bbd35d31b7273a4800799692aedb615e2396c71a3855804909c3c9f7ac61 2749 kind=1 arity=65
 module clo-86c19f69c3667ffb clo-86c19f69c3667ffb.wasm sha256:835295061b9e5b9d93a7aa8f53cdf860ab01a59c3986c9d82bdb5583c416f5e2 5220 kind=1 cid=clo-86c19f69c3667ffb capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

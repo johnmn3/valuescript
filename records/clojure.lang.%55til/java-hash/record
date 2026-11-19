@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.Util/java-hash
 source src/clojure/lang/Util.vs
 span sha256:547bafb5001d82517e632384034f650c8b3663afc9636fa0949c885152f1b80a 988
+order 1000522
 module fn fn.wasm sha256:60b2beb6c27c8b4aa1c7873c0f3e0cf7c1f095bdee1284210c1aaaea5d16aa7f 4941 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "java.lang.Object/string-hash"

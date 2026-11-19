@@ -2,6 +2,7 @@ vs-record 1
 name java.nio.charset.Charset/-legal-name?
 source src/java/nio/charset/Charset.vs
 span sha256:4fba8a1ed14484c85f87dfa895cf520ec1a512110d13c5f1b195015b3b3acc14 303
+order 1007444
 module fn fn.wasm sha256:025bec8af04b0e09f82b45fd0e233d560f948e18a768aa384a685caa0e408083 2551 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "count"

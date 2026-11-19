@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/IDirectSerialize--vs-sat?
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:9008303b9a64ce61dba41b19e9b8ce9e4aa90a825fc375c22e03ac3c75e757ec 59
+order 1007706
 module fn fn.wasm sha256:6a45601b1e317ff089ce6bb9b34154ba0138a47f749f2ce5d8a9db0c13346ab0 2770 kind=1 arity=65
 module clo-c6924e0573e1077f clo-c6924e0573e1077f.wasm sha256:7a771691aa616bb430c11bbaf1a3fe5059b50e4207a7f2be26f242cee5ac11b6 5289 kind=1 cid=clo-c6924e0573e1077f capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.array/-subtype
 source vendor/eve/src/eve/array.cljc
 span sha256:13b68f870fd34063fe89b0679c5e907e14e3ace1d18b67e462989e4979af6ff6 605
+order 1010229
 module fn fn.wasm sha256:5597c892b50994af2b3dfea4f578b7e53b8a520d923749f2e4023bb0501a5b02 416 kind=1 arity=65
 module clo-b71e4a647034118b clo-b71e4a647034118b.wasm sha256:e3840c86b09cb6153b0328ced3d64a620565cf417b2f295200432aeb4bb25ccc 5219 kind=1 cid=clo-b71e4a647034118b capc=0 argc=2 arity=66
 leaf fn 0 "eve.array/IEveArray--vs-t--subtype"

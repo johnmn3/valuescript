@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/IHostAtomics--vs-sat?
 source vendor/eve/src/eve/mem.cljc
 span sha256:fe8c20b794987afce6e6b725d6238d9067921685ef15c6486b5092e8ba39acf4 666
+order 1008364
 module fn fn.wasm sha256:8a8c46b1ccd3d3aac590b0ffbf522e726f54e1e12a933c4fb000ab544ba1cc34 2751 kind=1 arity=65
 module clo-d1f6f01cbb42332a clo-d1f6f01cbb42332a.wasm sha256:06823137636c0918423b1e7e8bd2db1a151eb8d7c536f1b9e74cd3a94ab4f535 5227 kind=1 cid=clo-d1f6f01cbb42332a capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

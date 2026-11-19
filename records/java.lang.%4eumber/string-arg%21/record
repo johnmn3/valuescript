@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Number/string-arg!
 source src/java/lang/Number.vs
 span sha256:8aee3fdd687b9c52661fa9e9c7fae491ad0fbc8c292d82a0b9cb3e3bae54ebe2 308
+order 1006994
 module fn fn.wasm sha256:c499d70a1a6c8e7fd76e8ed11984a8834dca6b4f730a4eff4dad758df52086f6 970 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NumberFormatException"

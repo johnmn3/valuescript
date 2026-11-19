@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Number/parse-integral!
 source src/java/lang/Number.vs
 span sha256:9a665e265b9528fa27fb90df69ac7583a66d118bfb35016e18e708c543b4e98e 313
+order 1007005
 module fn fn.wasm sha256:907a1f2f7d409b62e95856af6a9f9fcfa29d565d4eb4234d2fc64a51c0b9cc03 1657 kind=1 arity=70
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NumberFormatException"

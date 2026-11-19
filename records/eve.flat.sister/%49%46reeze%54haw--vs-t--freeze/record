@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.sister/IFreezeThaw--vs-t--freeze
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:59d6d5f06dc78c8307ea532c69c88aed19d9eadfb729ac3fefed023b5e2773a5 519
+order 4
 module value value.wasm sha256:02a54591c842da93b61fa9ce018751f18bf404d750be0839d5a10b5f03847a90 424 kind=2
 module meta meta.wasm sha256:915e5fced7078b7528bbf1a927d026b5a744c7d0d80cb969e2405a666f36ba63 428 kind=0
 module meta.1 meta.1.wasm sha256:3e7cd40411db92e3b8ea1c00cd0f1e8db7ce292b78229a87af7273638376fe1d 501 kind=0

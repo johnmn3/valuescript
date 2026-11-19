@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.Util/equiv
 source src/clojure/lang/Util.vs
 span sha256:952c07a56726a04851ac300a6448fad878ed3839577fa28ac82a65db20bdf897 26
+order 1007403
 module fn fn.wasm sha256:bfdd566aee7085a8e2c7de00ed2ca8dd0f8ba7e49410aa406d51bd7bd7776072 345 kind=1 arity=66
 leaf fn 0 "values-equal"
 layout none

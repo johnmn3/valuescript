@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/ISlabIO--vs-sat?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:fb6161750d20842963c3436559cb9c6b5ccd8ffa87d94cb844b665b9982c34e3 1886
+order 1008522
 module fn fn.wasm sha256:275bf134684c2227bb10e3f1569eadb7bcb31846ff785c5309af915a388e867b 2762 kind=1 arity=65
 module clo-9f7d424f0dae575e clo-9f7d424f0dae575e.wasm sha256:597a1675a9855def42c539fe2753ff036b35339c2a450437fe8fff4f2ff6100a 5264 kind=1 cid=clo-9f7d424f0dae575e capc=0 argc=3 arity=67
 module clo-62cace127cdb1cc8 clo-62cace127cdb1cc8.wasm sha256:cd737dea95a7d670c406f955869b7d0b133c1f950aef66aad088b71c7c567595 5263 kind=1 cid=clo-62cace127cdb1cc8 capc=0 argc=4 arity=68

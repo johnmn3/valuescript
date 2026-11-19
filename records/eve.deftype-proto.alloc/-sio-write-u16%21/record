@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/-sio-write-u16!
 source vendor/eve/src/eve/obj.cljc
 span sha256:0516f41b1ca7d5d8cabc8b321a33cbda27a41fd3b5deb68ae2745f289b20ecd7 18
+order 6
 module fn fn.wasm sha256:94171ecd26a0fb107cfc9752e3f45d50dc197be3a625c0e660c391a8397f3f1b 699 kind=1 arity=68
 module fn.1 fn.1.wasm sha256:f575b1c9e0b43a2fed044132490ab875701f940193a94c9d8e3f79a4a92fe251 701 kind=1 arity=68 fname=eve.deftype-proto.alloc%2f-sio-write-bytes%21
 leaf fn 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-write-u16!"

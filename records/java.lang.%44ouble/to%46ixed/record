@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/toFixed
 source src/java/lang/Double.vs
 span sha256:903c9ca09b2b1994ef704f0508448ccfeb54d5509eb586ac870188fc46fcf356 1059
+order 1007039
 module fn fn.wasm sha256:7a97b56145f95613e896bd45bf9806f31a9044394253f5b1af5d222665879997 3439 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "class "

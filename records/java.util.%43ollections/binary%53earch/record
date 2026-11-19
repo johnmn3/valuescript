@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/binarySearch
 source src/java/util/Collections.vs
 span sha256:c4f69bd9a3c05ce6d4fa8f3aacecbfa0bff1be8aa6f19b0f5b2a95fb5502620c 457
+order 1007356
 module fn fn.wasm sha256:76af2cc68f2d27513e596729777d64c03ea26b60e59df4c3406889c10159002b 385 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:eb737d6a049f2e385997721fd2ec02dd3a0d90ad6660bb4bfaf3d644b214df1f 3263 kind=1 arity=67
 leaf fn 0 "java.util.Collections/binarySearch"

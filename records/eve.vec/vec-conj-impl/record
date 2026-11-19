@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/vec-conj-impl
 source vendor/eve/src/eve/vec.cljc
 span sha256:69d4c770c72107cc923c520c8083c47992f06a8f6589fb9bb4dea6e6660dd463 3436
+order 1009576
 module fn fn.wasm sha256:ecbfca667da0eefae71afa0752109152bb8644fdb4d5bfda124f7f1b89d829c9 11752 kind=1 arity=71
 leaf fn 0 "eve.codec/value+sio->eve-bytes"
 leaf fn 1 "alength"

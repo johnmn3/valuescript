@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/IBackingArray--vs-sat?
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:5bfd885b4f580a33dc1332760c58df4c59a9f440a308ef9488c0b27e2934e021 381
+order 1007735
 module fn fn.wasm sha256:7a279429c521bac00f4701c8b2aa4b9d0a0f84c3666e4fa7f1eeb3cc51946529 2767 kind=1 arity=65
 module clo-b790d7a65d4afb7b clo-b790d7a65d4afb7b.wasm sha256:03dc6a46d338f43e9e2e321705b6bb4023a933265581fd70fc8a829c800a8134 5277 kind=1 cid=clo-b790d7a65d4afb7b capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

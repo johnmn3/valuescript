@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/IEveRoot--vs-t--root-header-off
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:a9ba1a7f73a00935a4f842388e4d8f894ba198000a01606b77a6169e158b4313 262
+order 4
 module value value.wasm sha256:45e41feb94bb63f448459e9c78acf0d59d074118022a0ffd4e88ae2e3e1c1dad 437 kind=2
 module meta meta.wasm sha256:4ae5baa8ac7e9fde28685b799663bcd1040c6f879cdd90e34751f661c08d4851 441 kind=0
 module meta.1 meta.1.wasm sha256:c9744315997188c4b8395f668b36fa055e0a147f76c51b927fbd13457ed22056 514 kind=0

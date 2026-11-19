@@ -2,6 +2,7 @@ vs-record 1
 name java.nio.charset.cjk/sjis-encode
 source src/java/nio/charset/cjk.vs
 span sha256:0109d88c1cf4ae4667ae0a3a9a84f1abe62e29d520b4023f8d8f15a656ecd099 620
+order 1007437
 module fn fn.wasm sha256:41662abd10415f7e05e4193e1663807e337d3e79ba3b2df20e725af6c6e67477 505 kind=1 arity=65
 leaf fn 0 "bytes"
 leaf fn 1 "lookup-value"

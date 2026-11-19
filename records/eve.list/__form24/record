@@ -2,6 +2,7 @@ vs-record 1
 name eve.list/__form24
 source vendor/eve/src/eve/list.cljc
 span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
+order 3
 module meta meta.wasm sha256:cdba626919190d92633d113996b5269559f49312bf00669e32da981d6bcb5757 500 kind=0
 module meta.1 meta.1.wasm sha256:9dac0933a784bf259490d615d8706445a025e0b394af987dfcf39b2e268bac0f 781 kind=0
 leaf meta 0 "eve.deftype-proto.data/ISabRetirable"

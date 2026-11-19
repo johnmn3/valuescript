@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/equalsIgnoreCase*
 source src/java/lang/String.vs
 span sha256:16ace8941233fe91e836f36712411357c327ffb5579df70e0112b4ceaf1e47ab 128
+order 1007507
 module fn fn.wasm sha256:4364b6dc56b8510329fa0661bd3f221b659921011cc0cf019730ae84f07f5b88 1401 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "java.lang.String/units"

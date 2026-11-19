@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Number/->double
 source src/java/lang/Number.vs
 span sha256:cc465785e7cc60c065552073d45f6ac62f902b7aaccaabf11b12b218292fda2b 201
+order 1007007
 module fn fn.wasm sha256:8feeb5f9f6813661ca929474fc8d2c1bc64e405548d684da38b5cf5b4e2e7913 345 kind=1 arity=65
 leaf fn 0 "vs.core/rt-dbl"
 layout none

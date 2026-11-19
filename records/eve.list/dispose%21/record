@@ -2,6 +2,7 @@ vs-record 1
 name eve.list/dispose!
 source vendor/eve/src/eve/list.cljc
 span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
+order 1010189
 module fn fn.wasm sha256:d4ffb8061e890fb26a8cadaf86c605d67c85529df5310407adf6afa11bbd9eb0 3778 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.list/EveList"

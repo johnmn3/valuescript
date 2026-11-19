@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Number/radix!
 source src/java/lang/Number.vs
 span sha256:bcc108bbf3b32ad369bd4291ba66fadc94b66169a39a2acb06a8c15d0fa15aab 321
+order 1006995
 module fn fn.wasm sha256:92ecf9441bc51988fcbea7bcc5c2b686e277ab3654c394105ca1e543dad65a75 730 kind=1 arity=65
 leaf fn 0 "radix "
 leaf fn 1 " less than Character.MIN_RADIX"

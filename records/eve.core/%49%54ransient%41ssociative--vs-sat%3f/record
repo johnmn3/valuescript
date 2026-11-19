@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ITransientAssociative--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:4bf42da0fe915bbe40b382b1377c690a7f4508fc79a4a0db25aea090aa051fc2 61
+order 1008125
 module fn fn.wasm sha256:3de54a4a31a13454bef91c7a5fb66228d1dc83f8959274d0fea58468025ec002 2761 kind=1 arity=65
 module clo-ebfff5e7dcde10b1 clo-ebfff5e7dcde10b1.wasm sha256:1e6531ba1dede5b74e8e2865513ae150ac029a01129739f1dcff4d7ad8dfb299 5256 kind=1 cid=clo-ebfff5e7dcde10b1 capc=0 argc=3 arity=67
 leaf fn 0 "vs.core/prog-h-vs-type"

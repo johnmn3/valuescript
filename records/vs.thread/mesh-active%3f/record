@@ -2,6 +2,7 @@ vs-record 1
 name vs.thread/mesh-active?
 source src/vs/thread.vs
 span sha256:ee1a53de3c7e70f789492ca52bc43a1c8364f094c03d0db83137fead418f5352 38
+order 1007605
 module fn fn.wasm sha256:4de933b9ad1616a222f663c43a96bbada423583370c10bf173fb8c5ea8932006 352 kind=1 arity=64
 leaf fn 0 "vs.thread/mesh-active?*"
 layout none

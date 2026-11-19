@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IHash--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:1b5a57c5305d6c01e74408d18086063c5adba0e2244085987892c6c2633255c9 31
+order 1008040
 module fn fn.wasm sha256:08dd6441c581f8ff4d59e772992ba7c60db1f24fb2dfed2c37057d3a4ec087ba 5159 kind=1 arity=66
 leaf fn 0 "eve.core/IHash"
 leaf fn 1 "lookup-value"

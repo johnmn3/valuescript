@@ -2,6 +2,7 @@ vs-record 1
 name vs.thread/available-processors
 source src/vs/thread.vs
 span sha256:6db37adc591e333a4d1798ba32d68ca5a04d764ae4213c97906cf7e2de2dd1f1 47
+order 1007596
 module fn fn.wasm sha256:d9609a047efa510f7b673566425dba087b284dedbee6611eaea8c7ae4c15d878 353 kind=1 arity=64
 leaf fn 0 "vs.thread/mesh-pool-size"
 layout none

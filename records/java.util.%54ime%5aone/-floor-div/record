@@ -2,6 +2,7 @@ vs-record 1
 name java.util.TimeZone/-floor-div
 source src/java/util/TimeZone.vs
 span sha256:a70b6ac178a512c98bced434bea3939a32bf7ea2cfcbda1f17b70ba090ac50e7 158
+order 1006685
 module fn fn.wasm sha256:a8dbc8d3c878c0351cce014ac4707ce1cd6dbc775966b10adeb8ceee291ee8be 946 kind=1 arity=66
 leaf fn 0 "quot"
 leaf fn 1 "values-equal"

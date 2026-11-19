@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ITransientVector--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d96e614353ed39f4660a4696f98caacc15678f7bcfa0404cebea27996cec9c5d 72
+order 1008132
 module fn fn.wasm sha256:a3eb13832a212d88885c2d4aa72dfef93a57e095712fc79a98c8670791f49c01 5192 kind=1 arity=66
 leaf fn 0 "eve.core/ITransientVector"
 leaf fn 1 "lookup-value"

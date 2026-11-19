@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/refresh-jvm-slab-regions!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+order 1006450
 module fn fn.wasm sha256:615e9721f7a2e4f35a68c0177e7af2569e29cf062c6ead3eecd43a8038eeb407 13604 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "eve.slab-io/domains"

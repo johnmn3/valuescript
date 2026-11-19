@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractList/__form17
 source src/java/util/AbstractList.vs
 span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+order 1
 module clo-fbc315dde97e9c86 clo-fbc315dde97e9c86.wasm sha256:b5867d5df3d5e956eccf9ebe30c19df95ae78310e2fcf5eca9337ecbbd00b751 427 kind=1 cid=clo-fbc315dde97e9c86 capc=0 argc=1 arity=65
 module clo-e23f8261ecd25ce6 clo-e23f8261ecd25ce6.wasm sha256:645771298408dac38cfc81e46eb06039f5ca3370bb89be5768fe8a51ee991cc0 477 kind=1 cid=clo-e23f8261ecd25ce6 capc=0 argc=1 arity=65
 module clo-f1a22167f279bc58 clo-f1a22167f279bc58.wasm sha256:d2e7b4c2994a5ea28a9ea3d3ecac2f7eb7f67199958d1e0fea3a2bb18373d889 478 kind=1 cid=clo-f1a22167f279bc58 capc=0 argc=1 arity=65

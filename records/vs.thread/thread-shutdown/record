@@ -2,6 +2,7 @@ vs-record 1
 name vs.thread/thread-shutdown
 source src/vs/thread.vs
 span sha256:cc6b9099d266e06d2d51e38d96593c5aa2d56a51b5fa9c02f478b01a3bd3a0f6 276
+order 1007598
 module fn fn.wasm sha256:12f6673d869457018da02bf476e8ae9cd37185ec13416faab6d653a2b85c02b7 622 kind=1 arity=64
 leaf fn 0 "vs.core/rt-win-open"
 leaf fn 1 "vs.core/rt-win-q1"

@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/class-name-of
 source src/vs/interop.vs
 span sha256:081026be0d07bb078f2756e16639a1cd982e1a69ed07afe6c14da6f2c6634879 3846
+order 1000188
 module fn fn.wasm sha256:ae3623ffa3b5f5065ce6978f37a0ac85798a69113c68456967dae52b273a4219 6570 kind=1 arity=65
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"

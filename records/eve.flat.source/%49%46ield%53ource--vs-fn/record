@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.source/IFieldSource--vs-fn
 source vendor/eve/src/eve/flat/source.cljc
 span sha256:160e296de1676c87d712c1c003a04981ae60901ec15d70e1321adfca8f36cfa5 453
+order 1008749
 module fn fn.wasm sha256:242efc57f5acdec6ca63c4c33ec7032d310ffdba4584940aba25a39ce807f066 5201 kind=1 arity=66
 leaf fn 0 "eve.flat.source/IFieldSource"
 leaf fn 1 "lookup-value"

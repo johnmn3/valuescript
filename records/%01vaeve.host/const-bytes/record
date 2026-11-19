@@ -2,6 +2,7 @@ vs-record 1
 name vaeve.host/const-bytes
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+order 249
 module fn fn.wasm sha256:5206913dba8650f7769f991694c2372a5268a72e47bb340f6f7194fe63747233 527 kind=1 arity=67
 leaf fn 0 "\x01clojure.core\x00byte-array"
 leaf fn 1 "cons"

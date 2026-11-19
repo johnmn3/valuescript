@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/-java-hash
 source src/vs/interop.vs
 span sha256:9332f2288a8b10579d046e8ad93e33fa97527c2c9a671686a887f0fc2e247ec6 921
+order 1000220
 module fn fn.wasm sha256:3e4f482536d061ada2277b5492d7d7d2909f0f85089ff93ded1bab417e66a424 1758 kind=1 arity=65
 leaf fn 0 "boolean?"
 leaf fn 1 "keyword?"

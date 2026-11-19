@@ -2,6 +2,7 @@ vs-record 1
 name eve.type-readers/ITypeFields--vs-sat?
 source vendor/eve/src/eve/type_readers.cljc
 span sha256:e1f793347b2aa653cb435eaeffc8b675ea273c8669ea66e48949712790ef2791 95
+order 1007877
 module fn fn.wasm sha256:87b53db06ec6c26f74f5c46ff099772d458c8799ec2aeb128b612d56550b5f8a 2759 kind=1 arity=65
 module clo-43783ac8fdb1cb62 clo-43783ac8fdb1cb62.wasm sha256:7ffdb0217f36dcd7db5064fc88d43c8048c389ebf03b51af2dfea85b4c1d1ee0 5251 kind=1 cid=clo-43783ac8fdb1cb62 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

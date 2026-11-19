@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/-assoc-n!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d96e614353ed39f4660a4696f98caacc15678f7bcfa0404cebea27996cec9c5d 72
+order 1008135
 module fn fn.wasm sha256:7d90abbda52632fc9033b2d9ababcc6858d4a45f2726206bde4cbf2ac303e21f 427 kind=1 arity=67
 module clo-c82d568aaacf454e clo-c82d568aaacf454e.wasm sha256:f312d78782f5e9a9e6340a11c4a3d6f044c7126748343affb328ecb20b2d1c11 5235 kind=1 cid=clo-c82d568aaacf454e capc=0 argc=1 arity=65
 leaf fn 0 "eve.core/ITransientVector--vs-t--assoc-n!"

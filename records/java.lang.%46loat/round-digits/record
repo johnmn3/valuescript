@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Float/round-digits
 source src/java/lang/Float.vs
 span sha256:9f685aba837c39770011fe7dfaa0b4ebb56d3013987fb5e68798441e88c5af3e 370
+order 1007079
 module fn fn.wasm sha256:efccddd729230a44db8c881d214de1eb98a3be2349958e2873526ce7a6788dbc 901 kind=1 arity=67
 leaf fn 0 "count"
 leaf fn 1 "subs"

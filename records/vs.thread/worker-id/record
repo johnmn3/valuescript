@@ -2,6 +2,7 @@ vs-record 1
 name vs.thread/worker-id
 source src/vs/thread.vs
 span sha256:db6c588c64147c3e0d852747d0103e3d92dbbef2e4000a27653b52447905ae3a 36
+order 1007612
 module fn fn.wasm sha256:7421c10176916fec843ea0a0348895f154dac1a9a328484038d72937d9ea3c19 349 kind=1 arity=64
 leaf fn 0 "vs.thread/worker-id*"
 layout none

@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractCollection/-shim?
 source src/java/util/AbstractCollection.vs
 span sha256:058c2df1e95f2e4d77524c44960e5a966153fa28c43f70ee42d8a4cb297aa931 125
+order 1006883
 module fn fn.wasm sha256:9f63ba5717636cdddcf8e6a937320a019e2e911de76d08c21fcb4591951b6c12 476 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"

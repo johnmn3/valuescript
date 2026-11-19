@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/__form6
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:437198efc7429e4916a081da72ca632dbfc60336e2eec9bbbc5deb0e68779544 2150
+order 6
 module meta meta.wasm sha256:9365add0ff6b5ee3e5ac5957bca1da1ca5b729e2306b80e619e0cdb9aa817280 940 kind=0
 leaf meta 0 "eve.flat.chunk/f32->host"
 leaf meta 1 "vs.core/rt-var-of-fn"

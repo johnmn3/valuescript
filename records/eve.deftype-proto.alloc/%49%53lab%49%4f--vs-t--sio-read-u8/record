@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-u8
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:fb6161750d20842963c3436559cb9c6b5ccd8ffa87d94cb844b665b9982c34e3 1886
+order 4
 module value value.wasm sha256:422f2cc236916104a648bed94411fe40936b888b6817542c89d3c0a878531f45 433 kind=2
 module meta meta.wasm sha256:f7b451041c319dce69298ac057a1fede7a272cfab2155828b4950e5512c09c47 437 kind=0
 module meta.1 meta.1.wasm sha256:b4fbbfc7cf792a311fc77f43db7526f08c9473ae2eef1403529bf63006265244 510 kind=0

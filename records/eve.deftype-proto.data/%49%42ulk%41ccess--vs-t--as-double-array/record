@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/IBulkAccess--vs-t--as-double-array
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:27cb080b7682cfea79b31260a7d61d14e968e136a6b0abd8e0a9ad5fc54ddf8e 435
+order 4
 module value value.wasm sha256:b415818290de36070f5684ab98244fe95656123d3473a005e8aafb46db04e72f 440 kind=2
 module meta meta.wasm sha256:cea05d4216a108d2c06b18c079d9c652cd1ee8494ed7b2e0a326ea9fce4f3398 444 kind=0
 module meta.1 meta.1.wasm sha256:3cc9f19f48ca72c8c371259e391b0e05ff04de59804ed90640ac6f5991237d29 517 kind=0

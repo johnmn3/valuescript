@@ -2,6 +2,7 @@ vs-record 1
 name eve.guard/->LazyMap
 source vendor/eve/src/eve/guard.clj
 span sha256:c4f46977ab5d2b59fe8b7122b35ad5bafe924c3545f41ef90163e4c0fad28344 1664
+order 1007916
 module fn fn.wasm sha256:ebe74cf5d2808a32edbf25d054340f4ea09da0375e39129ba4c472dfcf32cc22 560 kind=1 arity=66
 module clo-51b9fe68fdcbcc93 clo-51b9fe68fdcbcc93.wasm sha256:699f847a80fc622ee50eceb0e7615ad7fa2bd4507bc59d3c1672d1cb9fc3941d 1762 kind=1 cid=clo-51b9fe68fdcbcc93 capc=0 argc=1 arity=65
 module clo-6b33364cd64376c7 clo-6b33364cd64376c7.wasm sha256:c0b50c8386187b17e2742fa371a0c3bbcda5b7afc5673005a84ef77f423c8906 376 kind=1 cid=clo-6b33364cd64376c7 capc=2 argc=1 arity=67

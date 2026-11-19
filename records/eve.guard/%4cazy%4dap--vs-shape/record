@@ -2,6 +2,7 @@ vs-record 1
 name eve.guard/LazyMap--vs-shape
 source vendor/eve/src/eve/guard.clj
 span sha256:c4f46977ab5d2b59fe8b7122b35ad5bafe924c3545f41ef90163e4c0fad28344 1664
+order 2
 module value value.wasm sha256:9106458b7105b568ad79a1d2986800dc31176033511f6231fdc77924bfe7f8cf 485 kind=2
 module meta meta.wasm sha256:e5fad234cf624d00e061c118434c04f8d434c19300232c6998ca3928b3ebae4f 414 kind=0
 module meta.1 meta.1.wasm sha256:4f28704a46fcf867c2886772e97a0e72247cf0faed6d5ae154fb26542d975f9f 665 kind=0

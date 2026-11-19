@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/IFillRegion--vs-fn
 source vendor/eve/src/eve/mem.cljc
 span sha256:b674e1f7aa7ceefb2230a77a2bf718bbebdc69a290c631e0af2dd0ad54fc34b1 136
+order 1008385
 module fn fn.wasm sha256:6b54cc817685ce4686890a96e991d02ab89ab6069fd7710b82718149f7bfe62f 5174 kind=1 arity=66
 leaf fn 0 "eve.mem/IFillRegion"
 leaf fn 1 "lookup-value"

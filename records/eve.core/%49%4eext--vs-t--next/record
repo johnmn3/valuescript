@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/INext--vs-t--next
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:23ec1a480e02e418e276afb93c8a6d0c194ffac1d7be954f4a2f9d52ec38a124 34
+order 4
 module value value.wasm sha256:9ed5212910e490bddbaa66e273d8f12b2fcb47601cf6b0267c2153bd2b789f28 409 kind=2
 module meta meta.wasm sha256:ccab67bb68e78ab16c06be8471117d00079b3be217e296ba773567b9f5518d08 413 kind=0
 module meta.1 meta.1.wasm sha256:94dbfb7842a8ed0a5d8674afb316749542a7f97dc2ee2b252cf0d3072744e1c3 486 kind=0

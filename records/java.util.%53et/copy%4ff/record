@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Set/copyOf
 source src/java/util/Set.vs
 span sha256:90ed44c12e0cc06f3cfcfee679038cdad564f3fd57ac6ddeeb81c88517248346 272
+order 1006908
 module fn fn.wasm sha256:f6ad6a6b6de50407f008b3ff78e91c6285b18d7805e0466585a29dae56ad5320 2628 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

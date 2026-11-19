@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractMap/__form24
 source src/java/util/AbstractMap.vs
 span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
+order 1
 module clo-24a3c0f64b39f142 clo-24a3c0f64b39f142.wasm sha256:2a3ce0109e1ccd957aed64f606fbb55d248bc3e98bacfd36fe9700b21049dd4c 643 kind=1 cid=clo-24a3c0f64b39f142 capc=0 argc=1 arity=65
 module clo-41b3ed7dd0e4ad0d clo-41b3ed7dd0e4ad0d.wasm sha256:0ad95ec48358ef31f1087fc9f97dc025357eedafb18148fb9e3d1def2ee3bcd9 669 kind=1 cid=clo-41b3ed7dd0e4ad0d capc=0 argc=1 arity=65
 module clo-dccb7447f09d81d3 clo-dccb7447f09d81d3.wasm sha256:93cc1e58194c2e3e39cc6c7cf95b3062283aa9b2c559166795dc370e13c79638 2477 kind=1 cid=clo-dccb7447f09d81d3 capc=0 argc=2 arity=66

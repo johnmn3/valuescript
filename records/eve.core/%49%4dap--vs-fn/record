@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IMap--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:69aa15c7316d2b0527a9c889227fd9bded83796d56c1a13cab31d7daaad4148d 37
+order 1008076
 module fn fn.wasm sha256:35f25da05fafcd23af8aa5adaf275747303bd254800972b01a7c4c61475c2353 5156 kind=1 arity=66
 leaf fn 0 "eve.core/IMap"
 leaf fn 1 "lookup-value"

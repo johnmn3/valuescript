@@ -2,6 +2,7 @@ vs-record 1
 name vs.net.bytes/at
 source src/vs/net/bytes.vs
 span sha256:62eecad2a464fc72e1abfda4e807eaf8f395b55b3e431d596eb57303f6dff0e8 49
+order 1009024
 module fn fn.wasm sha256:a8c3aa24e978dd9df013fb219a5ba99735a6f77b9ed55ec0972789e422ff4b52 343 kind=1 arity=66
 leaf fn 0 "charCodeAt"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member

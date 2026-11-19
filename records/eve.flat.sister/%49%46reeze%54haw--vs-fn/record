@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.sister/IFreezeThaw--vs-fn
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:59d6d5f06dc78c8307ea532c69c88aed19d9eadfb729ac3fefed023b5e2773a5 519
+order 1009451
 module fn fn.wasm sha256:0ee688df70ec0c090e9849096f56ca0917e941f6b1c9ef5ca694c1ab5f30eacd 5198 kind=1 arity=66
 leaf fn 0 "eve.flat.sister/IFreezeThaw"
 leaf fn 1 "lookup-value"

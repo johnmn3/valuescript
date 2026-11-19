@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/IWrappedSio--vs-t--wrapped-sio
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:87458ef030d4572d09704b813646bee9aa834d3b9ab73ac919ed672ebb9a22d5 171
+order 4
 module value value.wasm sha256:07993377343aaad2bdb7b8a580a2c132fa02ef665a77aebf7f87aa3be401a249 437 kind=2
 module meta meta.wasm sha256:128d636f23b24a6a158aa543d6daeb20116b0d2ee42d748d86d80798b391d42a 441 kind=0
 module meta.1 meta.1.wasm sha256:2228d07ea465cb3b7bf0d592b34784118a4deef735c8c54446b16a78467198be 514 kind=0

@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IEditableCollection--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:52e175adc626d680799d2854d8c0e5669e4519844f0465bee6fb8747f886de66 56
+order 1008115
 module fn fn.wasm sha256:eef7d485d85ec585b318565f2906d46e9a6a88785d6198ebd90bd9e4a63fadba 5201 kind=1 arity=66
 leaf fn 0 "eve.core/IEditableCollection"
 leaf fn 1 "lookup-value"

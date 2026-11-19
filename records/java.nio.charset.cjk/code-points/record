@@ -2,6 +2,7 @@ vs-record 1
 name java.nio.charset.cjk/code-points
 source src/java/nio/charset/cjk.vs
 span sha256:081ca3e1338627de4080568c909f758e4ba5baf1a9770cafc5e62845117d9092 42
+order 1007433
 module fn fn.wasm sha256:d13a6b972453326387a8c3a5f53ad54bcdecf17730245fd680ef1ea13756938a 381 kind=1 arity=65
 leaf fn 0 "int"
 leaf fn 1 "lookup-value"

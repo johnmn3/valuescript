@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/find-method
 source src/vs/interop.vs
 span sha256:584b9e87a4734c1b06cef6f3a06de7a7b1cc5b8d521b643ce75ccddb25118ffe 172
+order 1006657
 module fn fn.wasm sha256:652c248a45fbcabad3aa77f0bff88c49a7d08096e1b916b7770db6472e2ba072 773 kind=1 arity=66
 leaf fn 0 "#"
 leaf fn 1 "str"

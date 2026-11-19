@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractList/-last-or-throw
 source src/java/util/AbstractList.vs
 span sha256:a9c5fcc898e8861b4737df96773c58ac9d1910ac9d7fe88f6877d29f7c8bd90c 125
+order 1007173
 module fn fn.wasm sha256:0e35d4859d5ec5390f13c632c7ce39fc2f1330871c31e2d47844266a9f7bd23a 664 kind=1 arity=65
 module clo-81edc014dac6e69c clo-81edc014dac6e69c.wasm sha256:92114afd4c5cfd11a3b8c2a57604e051ed8776fd4c6e0c220fbd0b2ff4a3408d 468 kind=1 cid=clo-81edc014dac6e69c capc=0 argc=0 arity=64
 module clo-b6e7e6e0021b7b7d clo-b6e7e6e0021b7b7d.wasm sha256:c5af9077d1ecf4f21c6c72e3d92c3020f19228cdd9066e5c61c94cacb8f3ff1b 2886 kind=1 cid=clo-b6e7e6e0021b7b7d capc=0 argc=1 arity=65

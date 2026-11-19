@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/singletonList
 source src/java/util/Collections.vs
 span sha256:756a63056cb5245ed232f415d1d70faeb8f8503ef84f526b69298bd5022dbbbb 28
+order 1007335
 module fn fn.wasm sha256:df576c0023071fe3d8759eb6c02cbd63c3bf199dae16c10a90858c0f38d1b3d8 325 kind=1 arity=65
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

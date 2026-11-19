@@ -2,6 +2,7 @@ vs-record 1
 name vaeve.core/dissoc
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:f1cba6c1bcc643e5e5c61f364bd7c14abba9ff01f66dd73125440c6f5719bccc 374
+order 1004754
 module fn fn.wasm sha256:7d8416b6461240b6acc58b53389a2c7d9f678378398d685cc3c0fd943c194d5c 636 kind=1 arity=67
 module clo-0d8d7c70ca5811b4 clo-0d8d7c70ca5811b4.wasm sha256:fe7f1d527a5a72e5d254acf7bc8422e884437a0287e9740a88eedde1eac182b9 1400 kind=1 cid=clo-0d8d7c70ca5811b4 capc=0 argc=1 arity=65
 leaf fn 0 "eve.core/-dissoc"

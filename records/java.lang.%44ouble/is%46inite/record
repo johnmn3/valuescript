@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/isFinite
 source src/java/lang/Double.vs
 span sha256:f021110ccada4f0a3bc1907689dcbf0679b2f761cf1a8adf302147300414639e 64
+order 1007016
 module fn fn.wasm sha256:4affb36e98fe55082940f1be3a7e7958503f3a9099406c48b5b794b20ccdfea6 756 kind=1 arity=65
 leaf fn 0 "NaN?"
 leaf fn 1 "values-equal"

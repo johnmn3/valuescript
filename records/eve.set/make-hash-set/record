@@ -2,6 +2,7 @@ vs-record 1
 name eve.set/make-hash-set
 source vendor/eve/src/eve/set.cljc
 span sha256:795ed24275fa3a0232ccb15af1e8031fd0f5d9e90ebb37a0a41e51290638acef 1063
+order 1005513
 module value value.wasm sha256:aed8789e551d29e94ddaba6bed8298f1fe15cc0802e002ee15f6328eb131e7c6 395 kind=2
 module meta meta.wasm sha256:0f44d9abf34348cf988a65d472a68c4ba69eafab181ce9105f8b569e21e09b6e 616 kind=0
 module fn fn.wasm sha256:d78663b867e6f292d661ad76f68d8db9f1158e73f10163d9f12ecc3ec3b815fe 601 kind=1 arity=67

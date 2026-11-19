@@ -2,6 +2,7 @@ vs-record 1
 name eve.map/->EveHashMap
 source vendor/eve/src/eve/map.cljc
 span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
+order 1009786
 module fn fn.wasm sha256:5fbdd103b09db337bb65e23bffb337d64ce96526b0ab21d5a213f8bbf9faa356 557 kind=1 arity=66
 module clo-b279e0e6d111c8b7 clo-b279e0e6d111c8b7.wasm sha256:d5e2022cceaacceb2f3476132c09e564ab817ae6105c30c27fee307af85a3993 337 kind=1 cid=clo-b279e0e6d111c8b7 capc=0 argc=1 arity=65
 module clo-5901d3c7c71898a1 clo-5901d3c7c71898a1.wasm sha256:753547998895a05cc2d0ac7f2360e21a0edaa41a337a0649fbabd51e44dfc0df 383 kind=1 cid=clo-5901d3c7c71898a1 capc=2 argc=1 arity=67

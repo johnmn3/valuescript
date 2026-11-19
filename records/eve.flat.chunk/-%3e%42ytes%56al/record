@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/->BytesVal
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:0d8639af3242fd3dae83d3cd68a466cd97954c4a64ba62310285a9977225417d 30
+order 1009081
 module fn fn.wasm sha256:cd635df24bf06de48dae531233f20d38a3811c880c45a2d47682fde1bed5acba 534 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/BytesVal--vs-shape"
 leaf fn 1 "lookup-value"

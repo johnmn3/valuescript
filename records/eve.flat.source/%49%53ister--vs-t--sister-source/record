@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.source/ISister--vs-t--sister-source
 source vendor/eve/src/eve/flat/source.cljc
 span sha256:54efdb97e6c0864a4f13c718c60c8faeec213adf96eb5530c73ab7e5b88c4e50 234
+order 4
 module value value.wasm sha256:b0f2aa62ccb2ab1ef8cb2e508631062a6e64113faad9227006a27a9fb8e69a61 427 kind=2
 module meta meta.wasm sha256:8fed58be6a4f1b90ea8b6d6d7c751fc3779a70aceb1c58568952ac263b59f68f 431 kind=0
 module meta.1 meta.1.wasm sha256:318c9cbb52269e5396d677ee590eb0a479a3f4cc9fa7b4f2c051a7a8a9c58d21 504 kind=0

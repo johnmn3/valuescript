@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-bsearch
 source src/java/util/AbstractMap.vs
 span sha256:5ca21309581bfbdb01ac1917f8d23ffbb04334d9899d8e5e187c94b16177a2e1 508
+order 1006910
 module fn fn.wasm sha256:c310b55cd9c31ab29f316becde707f68fa4f6975c7b31a45a0493f30ae8d1375 1878 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

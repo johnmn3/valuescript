@@ -2,6 +2,7 @@ vs-record 1
 name eve.set/->EveHashSet
 source vendor/eve/src/eve/set.cljc
 span sha256:ae25a4c7e4407539801eba87ab5d100563527e19660165aa80c98f1ef94ff100 4569
+order 1009973
 module fn fn.wasm sha256:b9f047efbf47ff2b0106303159144b42e5f187c6a2be478348c9e22789f32ca3 558 kind=1 arity=66
 module clo-520213a6432b901f clo-520213a6432b901f.wasm sha256:dcf3b849f3d180a5b36b78be53172a28200dd80cd5dd7ec003bbad3e16369789 337 kind=1 cid=clo-520213a6432b901f capc=0 argc=1 arity=65
 module clo-5901d3c7c71898a1 clo-5901d3c7c71898a1.wasm sha256:753547998895a05cc2d0ac7f2360e21a0edaa41a337a0649fbabd51e44dfc0df 383 kind=1 cid=clo-5901d3c7c71898a1 capc=2 argc=1 arity=67

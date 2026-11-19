@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/direct-supers
 source src/vs/interop.vs
 span sha256:e6fda2f8003cc8620ed118d31ad5c9148a596a913fa79ec7eb4d4341fc235cd5 390
+order 1000207
 module fn fn.wasm sha256:bf9c1c79b3d10efd086cfa4d79f79329a537d010092b4aed250523eef842fdfc 1581 kind=1 arity=65
 module clo-1623d9c323f1dddc clo-1623d9c323f1dddc.wasm sha256:637d3f63ed3d791d5d93797b33db9b41ef93c25925b2ae9385732723ad6ac715 572 kind=1 cid=clo-1623d9c323f1dddc capc=0 argc=0 arity=64
 leaf fn 0 "vs.interop/-builtin"

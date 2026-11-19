@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IEmptyableCollection--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d068a12d08e94b30b4644d3c20604bd5cfe0dc9a284ac6d811d490bf6ac1a783 50
+order 1008033
 module fn fn.wasm sha256:ffb733151846f74fbe7bdbfd9cfe80d24933644896950677729d49f7b3acfde2 2760 kind=1 arity=65
 module clo-180db91188066168 clo-180db91188066168.wasm sha256:a1c4a28a32067de90000b58ee9ea74cabf915b0b70702b36e6dd198145737e34 5248 kind=1 cid=clo-180db91188066168 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

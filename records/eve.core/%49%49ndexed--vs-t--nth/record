@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IIndexed--vs-t--nth
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:69a40147e5243f3cd11efb65212d270016d0db444e064a0c2b1df0ecd7c03383 57
+order 4
 module value value.wasm sha256:e8f7837598d56cd6f3d74332e0ce5453a75b8739420a29ce949c81ca2204e2de 411 kind=2
 module meta meta.wasm sha256:5c9032d4099b480b14e695b3d4213ca4ac309e7ca608d5b24db704e319496284 415 kind=0
 module meta.1 meta.1.wasm sha256:55fb45573df79c61b60d395681cc3284d49c8550ff2d80523b80df6730f81976 593 kind=0

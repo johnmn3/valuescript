@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IFn--vs-t--invoke
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:e2a52e8ccbc6810d7113a5b2173654126cca8e4e04487b168fbaf8cbd7089ade 55
+order 4
 module value value.wasm sha256:f032a9214649abcfa5123d000147134fe93de7192bb70cf197b81a01f8055a49 409 kind=2
 module meta meta.wasm sha256:3bf5123a7879294257277d5f83469791fb1b4525ed6905bb83f77d2e2f1e97fa 413 kind=0
 module meta.1 meta.1.wasm sha256:2f09940a015a919b8a6212cd125e80d1015c45a153f1b293b07837c4466659cf 675 kind=0

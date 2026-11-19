@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/-shuffle-list
 source src/java/util/Collections.vs
 span sha256:285448b9acfdeafa0257cfa83ad5e9153b9dbf06526179a78240fa754f164288 401
+order 1007343
 module fn fn.wasm sha256:00c6497f6a2aad8da62b12bab7e42fbfb55449b28864c66c5ae84a515549f073 6250 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

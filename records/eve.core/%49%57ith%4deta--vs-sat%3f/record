@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IWithMeta--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:61678c47509d39d2c959378c8a2b2cfda7d1acb5bb8169a601bdd72b21cbb5d1 45
+order 1008049
 module fn fn.wasm sha256:d1850f17f72945989f66f7309461d580702a4bd734928ca00b7589235cc12ae6 2749 kind=1 arity=65
 module clo-0ea7c15071efb6d6 clo-0ea7c15071efb6d6.wasm sha256:8535cf2aa8ce4c9676da2d3e8a4460cbb6fa40afa68a0be6a4bd07e59d810e95 5221 kind=1 cid=clo-0ea7c15071efb6d6 capc=0 argc=2 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"

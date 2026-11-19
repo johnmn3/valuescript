@@ -2,6 +2,7 @@ vs-record 1
 name java.util.List/copyOf
 source src/java/util/List.vs
 span sha256:3c3af01a1c4b12bbbed981d2086353644e3d9b3078f8a06f60aa93ae08b37e55 179
+order 1006934
 module fn fn.wasm sha256:f90bd49333d73ee02e4a2af6b1620fcfb4eaf878dd754bb9173ea795da2c2f8b 2883 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

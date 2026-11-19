@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/-pr-writer
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:53416717313ef7a3da7a0e1c9243fa7655e0a62183b8d60aa5756c17f4cc06fe 59
+order 1008179
 module fn fn.wasm sha256:155a70699b7c913f5bb13505af469476b92663cd9e5f99a8eaef34c27f5bb09c 428 kind=1 arity=67
 module clo-8f9d1d44d71ab14e clo-8f9d1d44d71ab14e.wasm sha256:70678c043afa85622f9123386807445a224aa8807b42eb4cfc93aead9478ed35 315 kind=1 cid=clo-8f9d1d44d71ab14e capc=0 argc=1 arity=65
 module clo-a997368bb6b92f01 clo-a997368bb6b92f01.wasm sha256:a97fa9522444967ac9fc61dce822728220e6bdbc6a0d60ec08b6d351bcdcf292 375 kind=1 cid=clo-a997368bb6b92f01 capc=2 argc=1 arity=67

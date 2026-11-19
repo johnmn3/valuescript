@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/-atomic-rmw?
 source vendor/eve/src/eve/mem.cljc
 span sha256:fe8c20b794987afce6e6b725d6238d9067921685ef15c6486b5092e8ba39acf4 666
+order 1008366
 module fn fn.wasm sha256:9ca8d55e82e95460239146f3f8c83a6c76980961bcb900c9d5bea12903afc968 421 kind=1 arity=65
 module clo-03ad52134202dfab clo-03ad52134202dfab.wasm sha256:04982bed41f85c7a83f5c4203b471fcbd8c5390e1621ea4e97c03d8769ffb91e 5234 kind=1 cid=clo-03ad52134202dfab capc=0 argc=3 arity=67
 leaf fn 0 "eve.mem/IHostAtomics--vs-t--atomic-rmw?"

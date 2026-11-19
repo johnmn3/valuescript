@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Object/string-hash
 source src/java/lang/Object.vs
 span sha256:7a9e370aedd3613f3d81fe5cc359dfea3716eeede7ee30b06137434fcf166ca5 419
+order 1000524
 module fn fn.wasm sha256:d22f3f35ad98f94b15c65de71c9da156dd38cd674b70f2e086fce1525c355d08 588 kind=1 arity=65
 module clo-e0c74cf1e3484a2e clo-e0c74cf1e3484a2e.wasm sha256:06e6a446659d13ab00a5683c0f09989791fe17f79979be0264d0dc45b6ea985c 699 kind=1 cid=clo-e0c74cf1e3484a2e capc=0 argc=2 arity=66
 module clo-e2bc6e0087056c14 clo-e2bc6e0087056c14.wasm sha256:e835b38eb38c2502394877c2135e66ff3b54a2eecac79224e9329a017db7d721 557 kind=1 cid=clo-e2bc6e0087056c14 capc=0 argc=2 arity=66

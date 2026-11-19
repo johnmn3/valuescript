@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/-sub-i64!
 source vendor/eve/src/eve/mem.cljc
 span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
+order 1008346
 module fn fn.wasm sha256:ea1c2acf70747dabad14cb276bb10d91f67f053b1ca9a50782ce9df311b3b5de 420 kind=1 arity=67
 module clo-226aeca5137ff92b clo-226aeca5137ff92b.wasm sha256:8d639b9f7c74d97b6f7e20f88f91014ad5cd03b4497f7def1d7886fd0a1d9282 5220 kind=1 cid=clo-226aeca5137ff92b capc=0 argc=4 arity=68
 leaf fn 0 "eve.mem/IMemRegion--vs-t--sub-i64!"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ITransientCollection--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:e0eb77f22c22375d9ef19df5be3ba5613cf83c2e5d01b20623b769a792848a0c 78
+order 1008120
 module fn fn.wasm sha256:f14f1c7e8cd32ff38a1abca6f409c85bb7baedebc934b104f25ae9ed7f70ca2f 2760 kind=1 arity=65
 module clo-804fb938110d68fd clo-804fb938110d68fd.wasm sha256:c73836ab5e0dc82770a0830330f4166aa0b8f7543260dcddffb3c025be9f135e 5250 kind=1 cid=clo-804fb938110d68fd capc=0 argc=2 arity=66
 module clo-5e1249f6238cc1ee clo-5e1249f6238cc1ee.wasm sha256:b7281663a7c4bcb80b707431f81f591ee8997da354b3b63a5eb049e62d465e13 5254 kind=1 cid=clo-5e1249f6238cc1ee capc=0 argc=1 arity=65

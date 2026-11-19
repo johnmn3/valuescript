@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-count
 source src/java/util/AbstractMap.vs
 span sha256:62f8d5f47f3340b2fde8151cd01b57ab6ffae78ea9579b5f4de4c2ae988bc45d 89
+order 1006913
 module fn fn.wasm sha256:289491bd4f49753f341d9e7d17f0ab35b044640ee16932ce93bcff34e9776e1b 505 kind=1 arity=65
 leaf fn 0 "\x02:sorted"
 leaf fn 1 "get"

@@ -2,6 +2,7 @@ vs-record 1
 name java.nio.charset.Charset/isSupported
 source src/java/nio/charset/Charset.vs
 span sha256:3d819d7b23bbf607d32390957fb8d8816332ffdbf227d19f059972299bf949d5 49
+order 1007468
 module fn fn.wasm sha256:dfe2037798ecb9373cadd6d9bf2dcea038cf9cbb98059bc4a99c99480af396ff 3050 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "count"

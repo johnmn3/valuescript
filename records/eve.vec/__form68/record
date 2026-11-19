@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/__form68
 source vendor/eve/src/eve/vec.cljc
 span sha256:196f367e64c251bd94c0115be91b7d6989547aef480bc5da492595839c063e67 574
+order 1
 module meta meta.wasm sha256:d7397386241940c67dedfa59d0a0778373ddc6cb9d3ecb53da5593884b6c2a0c 911 kind=0
 leaf meta 0 "eve.vec/jvm-sabvec-from-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"

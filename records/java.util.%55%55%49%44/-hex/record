@@ -2,6 +2,7 @@ vs-record 1
 name java.util.UUID/-hex
 source src/java/util/UUID.vs
 span sha256:ece6571a4b6e02a993ca96f2d494393c90900af27408c65ad9cc6c31413f50a1 326
+order 1006805
 module fn fn.wasm sha256:709fabff9b41fa40245fc4420abb3a0ba940308b4d38e53bd5782e4143ae9a56 1015 kind=1 arity=66
 leaf fn 0 "values-equal"
 leaf fn 1 "0"

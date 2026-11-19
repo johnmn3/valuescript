@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ISwap--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:985cb8309cea22b64cd80cb45bceae79392b94703fcb177da7ef401660978cc5 65
+order 1008163
 module fn fn.wasm sha256:06fa7c9484244370c63a33894fcd89fc0a99e4212d8ead80864bdca653724b48 2745 kind=1 arity=65
 module clo-c85558c0ac851ba0 clo-c85558c0ac851ba0.wasm sha256:cb049f9308b92b8d29b1891bdc4151154d10ce3ab47b575520573dbabb024b0e 5205 kind=1 cid=clo-c85558c0ac851ba0 capc=0 argc=2 arity=66
 module clo-817e1d8549b6a79c clo-817e1d8549b6a79c.wasm sha256:d20e5ed030c81b645006ad7af45d49bdc566feea13015e099d698954f2500ace 5207 kind=1 cid=clo-817e1d8549b6a79c capc=0 argc=3 arity=67

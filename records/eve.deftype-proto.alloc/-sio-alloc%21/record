@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/-sio-alloc!
 source vendor/eve/src/eve/vec.cljc
 span sha256:08e2b60f5ec4ff4886f3243b286b17cb210b3b832b10963effb2f6acaa47d7eb 66
+order 5
 module fn fn.wasm sha256:ab18d2637f788b0e6b790b88ef008c8692076a8a34c12db957c4b2cc287132b6 558 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:207c1fe15496a72408ed6b0937a7b23b6525a23670cb2a6a7f9f3b579a4cdab5 699 kind=1 arity=68 fname=eve.deftype-proto.alloc%2f-sio-write-i32%21
 module fn.2 fn.2.wasm sha256:29d5cbbc2a9dd49c0d4ef749074fbf2a958720cc364c92b296b70ffd90004c77 698 kind=1 arity=68 fname=eve.deftype-proto.alloc%2f-sio-write-u8%21

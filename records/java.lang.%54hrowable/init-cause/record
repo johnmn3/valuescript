@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Throwable/init-cause
 source src/java/lang/Throwable.vs
 span sha256:22a1933da79f20bb497573142691159853d1d786ea932c829ce43910f31edbe6 516
+order 1006763
 module fn fn.wasm sha256:544e51043f1e52799d8b12d7963107b040816d7915594b5fd39f9505db09edf8 1408 kind=1 arity=66
 leaf fn 0 "\x02:cause"
 leaf fn 1 "get"

@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/-refuse
 source src/java/util/Collections.vs
 span sha256:b3ccc7e27d98f4567b481bc24fde540a5bd5e5bacf01f3bf72598ab9eb5f0f49 135
+order 1007298
 module fn fn.wasm sha256:a4013d7543adf33e30ddb4b8aceafdd841bb78d645523f1ed332e77626e3b20c 461 kind=1 arity=65
 module clo-2513f37b569771ce clo-2513f37b569771ce.wasm sha256:5da9f2a2c1f8d9b22a30ed4ce2ad6d9e598b4965a27629881ee749f8d24b9cbe 2431 kind=1 cid=clo-2513f37b569771ce capc=0 argc=1 arity=65
 module clo-2513f37b569771ce.1 clo-2513f37b569771ce.1.wasm sha256:5da9f2a2c1f8d9b22a30ed4ce2ad6d9e598b4965a27629881ee749f8d24b9cbe 2431 kind=1 cid=clo-2513f37b569771ce capc=0 argc=1 arity=65

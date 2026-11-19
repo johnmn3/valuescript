@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/jvm-sabvec-from-offset
 source vendor/eve/src/eve/vec.cljc
 span sha256:196f367e64c251bd94c0115be91b7d6989547aef480bc5da492595839c063e67 574
+order 1009744
 module fn fn.wasm sha256:5d653229bd3f1eb80b6cb3f6605ebbdf659f5add35839b82fb5c12ce1319a7f8 557 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:aef65a017635b62ea5c6b0402bb7250bac61ead83ff988a8ab5fc0d53dc4c61e 557 kind=1 arity=67
 leaf fn 0 "eve.vec/EveVector--vs-shape"

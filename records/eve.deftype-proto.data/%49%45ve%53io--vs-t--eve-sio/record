@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/IEveSio--vs-t--eve-sio
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:1fef8481871623f941a73134e2e4542e19a173a347cf2f1c1b4cd7c5ecf6cab1 223
+order 4
 module value value.wasm sha256:28a626fedd7abef39f3a06e7288ed0d5645c17c4cfd9be3dab6d01d03744d5a4 428 kind=2
 module meta meta.wasm sha256:5959d9847c43d65d40d50d2c925776957d73ca4eced0de57b2fa2fa3c06d097a 432 kind=0
 module meta.1 meta.1.wasm sha256:86b3a53915a6bc85c3ec4ec2dada23b8a95e93d870fc59343ff86281383a86a8 505 kind=0

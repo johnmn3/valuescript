@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/type-key-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:7c1e1fe8544035a91ea9f0cc4da34ca97c815b270ba54d97863cf9f008512df8 1428
+order 1009096
 module fn fn.wasm sha256:c5c0e5aec118b1081eaba9db33839c8bc3bc79f2242afa436cf6943863e99581 926 kind=1 arity=65
 leaf fn 0 "getName"
 leaf fn 1 "vs.interop/invoke"

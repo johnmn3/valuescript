@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/IPlain--vs-fn
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:41ec7ebe07ed988a35d1f5d0079c7b2cffc88b31842de63d7bb7261eae63a55f 241
+order 1007740
 module fn fn.wasm sha256:6aa30564f5576da2e82dc1945d904c53b5b8dfa98b14de4e6aadf2e5f1434c58 5204 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.data/IPlain"
 leaf fn 1 "lookup-value"

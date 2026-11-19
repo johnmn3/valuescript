@@ -2,6 +2,7 @@ vs-record 1
 name java.util.TimeZone/getAvailableIDs
 source src/java/util/TimeZone.vs
 span sha256:31a585b335fd33e09645021f0f09a56fe6896e40fd3d270b6344236cba722291 272
+order 1006710
 module fn fn.wasm sha256:80180acfd550c825b48ec58987993c38909d5b8720572a143a0f761d6c1edce4 515 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:de39f589264d820f607673b6cb559ca1236625d6acef1fbf819a67d158dacee2 602 kind=1 arity=65
 module clo-cb6470df1ef74b21 clo-cb6470df1ef74b21.wasm sha256:6edd854908edbfa7eef2017c613eee9400f89c236f8736e38a747d99d8431b88 346 kind=1 cid=clo-cb6470df1ef74b21 capc=0 argc=1 arity=65

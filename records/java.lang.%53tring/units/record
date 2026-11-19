@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/units
 source src/java/lang/String.vs
 span sha256:a6d4ccb49e00a8270faaf40a7e32a7d27652b0561d3413b4f385d6d41cef5d6a 276
+order 1007475
 module fn fn.wasm sha256:94080c7a6159b2e28037375e053bb10b6889fb60998c0a86aa955f6e9c5fac1c 464 kind=1 arity=65
 leaf fn 0 "clo-2e924252fefc42c5"
 leaf fn 1 "int"

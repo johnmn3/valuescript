@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/->FlatSet
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c03b62774792a67aacb4f0c769e9ac890cd8c76009f56f53ca7200b955458473 211
+order 1009383
 module fn fn.wasm sha256:4fdff3931b57fb59269f38617b3c9d24855c650a006efcb8539e8400da14fb47 573 kind=1 arity=69
 module clo-79ee4db9c78391b5 clo-79ee4db9c78391b5.wasm sha256:986e79ca15ed81dd78376d9065b0f12d246b5ca7dbef5cdddb7506ef83a2fcfb 962 kind=1 cid=clo-79ee4db9c78391b5 capc=0 argc=1 arity=65
 module clo-febba2f2186c7bdd clo-febba2f2186c7bdd.wasm sha256:c45b3c35073934c357c1f7cdd1eba4408afaf8bafdcf463f56386a98765c24ab 654 kind=1 cid=clo-febba2f2186c7bdd capc=0 argc=1 arity=65

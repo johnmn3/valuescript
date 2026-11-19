@@ -2,6 +2,7 @@ vs-record 1
 name eve.array/IEveArray--vs-fn
 source vendor/eve/src/eve/array.cljc
 span sha256:13b68f870fd34063fe89b0679c5e907e14e3ace1d18b67e462989e4979af6ff6 605
+order 1010226
 module fn fn.wasm sha256:a7be77e2c22dcde067b318b30ac253d554648a3d2e689d8907cf1caee4f2aff6 5174 kind=1 arity=66
 leaf fn 0 "eve.array/IEveArray"
 leaf fn 1 "lookup-value"

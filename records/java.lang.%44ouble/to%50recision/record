@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/toPrecision
 source src/java/lang/Double.vs
 span sha256:55130de4838229858247d800fc9ba627b9996bdcce2c0d5a32199c1e7128b3d3 1603
+order 1007042
 module fn fn.wasm sha256:b78378eeb962effe813032fbde617404ce29f5c7d203223c4002f44bea6e7dbb 1321 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:e0e41cb4377a88c85da69f7d64063f06c13166c1571d2833082deed41d2ea311 3762 kind=1 arity=66
 leaf fn 0 "number?"

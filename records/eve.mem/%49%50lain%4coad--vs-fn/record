@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/IPlainLoad--vs-fn
 source vendor/eve/src/eve/mem.cljc
 span sha256:9709b9fa939ee4c35f36f0002a29d4a83fe31ec771405b305c4bda77bd2466eb 307
+order 1008375
 module fn fn.wasm sha256:58797013cb41f3194e26555e1eaac315bad02e2c3cd3792d571a5647a2bc1863 5171 kind=1 arity=66
 leaf fn 0 "eve.mem/IPlainLoad"
 leaf fn 1 "lookup-value"

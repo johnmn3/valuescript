@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractList/-remove-at!
 source src/java/util/AbstractList.vs
 span sha256:1cd530e6424caf9d855c5bed14724872ecb26c9e69429701df32488d18aa80cd 136
+order 1007171
 module fn fn.wasm sha256:6b84517e0411faed227157d35f635af03518c594ce62d9c98124d29fad8b9a52 1294 kind=1 arity=66
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"

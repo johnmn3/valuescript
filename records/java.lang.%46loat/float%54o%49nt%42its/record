@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Float/floatToIntBits
 source src/java/lang/Float.vs
 span sha256:62b8957b4b79e7b714e3eee7add1406f0aeae93686024b0046355ebcf0c9d96c 139
+order 1007077
 module fn fn.wasm sha256:d0ae18f7d6ee26370fdc02e69a5c763d33731aa0da379aeb0e65c275ebeb2c90 1315 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "

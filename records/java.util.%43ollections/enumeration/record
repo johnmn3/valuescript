@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/enumeration
 source src/java/util/Collections.vs
 span sha256:939a182f8a2680965225cac145b238cfd4d1e5ff5d348aa5cf87cc718f925ef6 47
+order 1007364
 module fn fn.wasm sha256:4f35b466a5c66ae7ab3a8339c60d0e55c2873636ebee4786f07e6eba6aa3f177 2359 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"

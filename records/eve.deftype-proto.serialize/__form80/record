@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.serialize/__form80
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:ae4b391a89300a5f20d3df43e66c9dd672bdcd1c946d55830149eb92eadcbb02 44
+order 2
 module clo-413984bb1c0f2815 clo-413984bb1c0f2815.wasm sha256:9377c3bda62a45736a37216c1a0961860d340245d8a65ee4f5283eeba635c120 429 kind=1 cid=clo-413984bb1c0f2815 capc=0 argc=0 arity=64
 leaf clo-413984bb1c0f2815 0 "atom"
 layout value

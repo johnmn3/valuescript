@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/fmt-fixed
 source src/java/lang/Double.vs
 span sha256:facf5080f0cd997fad8ee9c77c0d78e1888fc3f1fdcdb67e63650232d94d875d 344
+order 1007036
 module fn fn.wasm sha256:463101ae506402aeecb52d4b91fb87d5130c6bf4c0e59c0bde72817bf0897d82 977 kind=1 arity=67
 leaf fn 0 "-"
 leaf fn 1 ""

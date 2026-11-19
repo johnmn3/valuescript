@@ -2,6 +2,7 @@ vs-record 1
 name vs.thread/mesh-claim*
 source src/vs/thread.vs
 span sha256:198e5e59bf29e7bc5f53017de05eb80aac742ea6819a5aae661f7430c56a37c7 30
+order 1007618
 module fn fn.wasm sha256:bb83092d103faa1b94c471b0a2527cf5fb093525616a14883c345aa182e82ee7 315 kind=1 arity=66
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

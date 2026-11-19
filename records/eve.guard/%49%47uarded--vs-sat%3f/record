@@ -2,6 +2,7 @@ vs-record 1
 name eve.guard/IGuarded--vs-sat?
 source vendor/eve/src/eve/guard.clj
 span sha256:6d9944f137d6b092885247292f1d4b90ab3fb17d318211343d8f5d83aa573a99 92
+order 1007912
 module fn fn.wasm sha256:e7c09cdedcbe403e376521df4cc4012df526bc0ff2dd338de88e968102851580 2749 kind=1 arity=65
 module clo-378c6ffaf4f6c881 clo-378c6ffaf4f6c881.wasm sha256:5a9fb8e19d8b4262e9211c66a98c6c00e2f438232bcab67e14c9890ed7509eda 5216 kind=1 cid=clo-378c6ffaf4f6c881 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

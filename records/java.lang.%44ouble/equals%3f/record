@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/equals?
 source src/java/lang/Double.vs
 span sha256:9ad32b55f876830dc51ea4a2109f4d0c1652aba843cdb7a7d3e40827a7905079 201
+order 1007052
 module fn fn.wasm sha256:716254045a5fe358fb5c1ddd3e65ced7ba79ecca50db2d0f81c7c98fb432a9cc 655 kind=1 arity=66
 module clo-131f18eb6638b7c6 clo-131f18eb6638b7c6.wasm sha256:129bf83bf52d715fcc03ac939dbfd16ddc27d93776eddd1d4bef1620ff897814 3264 kind=1 cid=clo-131f18eb6638b7c6 capc=0 argc=1 arity=65
 module clo-0d651003f59ebce0 clo-0d651003f59ebce0.wasm sha256:8feeb5f9f6813661ca929474fc8d2c1bc64e405548d684da38b5cf5b4e2e7913 345 kind=1 cid=clo-0d651003f59ebce0 capc=0 argc=1 arity=65

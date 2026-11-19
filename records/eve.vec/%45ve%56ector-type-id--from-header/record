@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/EveVector-type-id--from-header
 source vendor/eve/src/eve/vec.cljc
 span sha256:2f5af7fb5e4bcb4ecd0a7b401366235680ccff3d2ba5faf09ce0a7ee1795344a 377
+order 1009740
 module fn fn.wasm sha256:824bf128109705c008fd4d06cd61c321b04ecd49567f32e38ded22ebc0401195 923 kind=1 arity=66
 leaf fn 0 "eve.vec/read-vec-header"
 leaf fn 1 "nth"

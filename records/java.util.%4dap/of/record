@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Map/of
 source src/java/util/Map.vs
 span sha256:04be332bc9cb493cc3113989ac68b07bd32d77f75ddc33cc944466ee06126e45 184
+order 1006926
 module fn fn.wasm sha256:0576d3691378249c4fcc44436012360503fa5aa8fa4106e58f0130da25b460a2 703 kind=1 arity=65
 leaf fn 0 "count"
 leaf fn 1 "odd?"

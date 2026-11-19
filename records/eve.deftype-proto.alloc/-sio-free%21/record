@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/-sio-free!
 source vendor/eve/src/eve/atom.cljc
 span sha256:ba86bead8520bebe87032496a3cc5ab7ea7c9c0f26467591d55faa3d2e2ed611 202
+order 139
 module fn fn.wasm sha256:062cbd4893117433b318bbda91591224aff26243db027c15a6adbc42e44acd7a 557 kind=1 arity=66
 module clo-f2e056874fd0d071 clo-f2e056874fd0d071.wasm sha256:907efbcaaae1a4484709ac6da5975f3e95c9242551770d97a787ea27e8a16cdb 488 kind=1 cid=clo-f2e056874fd0d071 capc=1 argc=1 arity=66
 module clo-c13912a58bea9191 clo-c13912a58bea9191.wasm sha256:1f97bef9f5ac9fcf65b5404c30028bfbfe4527d1e3863a815ccfa2106573ca42 449 kind=1 cid=clo-c13912a58bea9191 capc=1 argc=0 arity=65

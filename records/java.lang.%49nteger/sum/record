@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Integer/sum
 source src/java/lang/Integer.vs
 span sha256:4adfd5fbe558b2d66cef467a5b570d6d25ace1929b1655b98b9a9e21f39dcb3d 41
+order 1007248
 module fn fn.wasm sha256:65ef9bd52fec8978815d8b250de9cac9c391c51af1d2bd71816a6f0a41e29119 2583 kind=1 arity=66
 leaf fn 0 "values-equal"
 leaf fn 1 "java.lang.Number/two32"

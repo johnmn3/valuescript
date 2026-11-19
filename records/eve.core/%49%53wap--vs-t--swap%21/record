@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ISwap--vs-t--swap!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:985cb8309cea22b64cd80cb45bceae79392b94703fcb177da7ef401660978cc5 65
+order 4
 module value value.wasm sha256:8927b672a377275592db50680ab031e58d531de80f6a1a91475fe764b149b6c6 410 kind=2
 module meta meta.wasm sha256:d95e66b4eb88df2e9b73185a983a5be85d92dcf05a2bbf0b83beb608d5336b7a 414 kind=0
 module meta.1 meta.1.wasm sha256:1bef27fd7319812ef3b2df7cd2dc0797f97663f25adb50074fa05a77c38be107 676 kind=0

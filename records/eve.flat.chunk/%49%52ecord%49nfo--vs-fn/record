@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IRecordInfo--vs-fn
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:69af2f7e18db7227da69ffbc3442c6555e6c8a2d3c38ea425889480848b0f8cc 47
+order 1009227
 module fn fn.wasm sha256:1b9cabf3b7efee34c081fb8db72464b93924bf1609337d91cc7d140d40d4fead 5195 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/IRecordInfo"
 leaf fn 1 "lookup-value"

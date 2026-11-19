@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.Var/-tag
 source src/clojure/lang/Var.vs
 span sha256:50d68fa2afb1b516076c28eb34e3d97f64120f944cdaef1fc4c832b7c517abbc 430
+order 1007138
 module fn fn.wasm sha256:c8c30d54b43309916363e599f6bff6bc080dcc553b91b4448f6f994d2fa8a66c 2183 kind=1 arity=65
 module clo-d2717cea44e6680d clo-d2717cea44e6680d.wasm sha256:8b503e10d0d7e50188c8f7e5f955e1b6aaebd6bc3bf085a8ad8a8eab75cefbd3 380 kind=1 cid=clo-d2717cea44e6680d capc=0 argc=1 arity=65
 module clo-995cf089c07305f3 clo-995cf089c07305f3.wasm sha256:cadfa523f288fe27d8f6f5b64a981533ba758b174f10bb0fab035dd87091d1e1 415 kind=1 cid=clo-995cf089c07305f3 capc=0 argc=1 arity=65

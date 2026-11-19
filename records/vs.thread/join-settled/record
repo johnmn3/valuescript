@@ -2,6 +2,7 @@ vs-record 1
 name vs.thread/join-settled
 source src/vs/thread.vs
 span sha256:111e2db3a4ecaf4be83f01f7f55237a11d99fc587f633977f9156454468f67fe 237
+order 1007591
 module fn fn.wasm sha256:1be1d257525be1917a22dc1734bc78de2a3c98fa9e28bb3f6ade0cefd7a4edb6 707 kind=1 arity=65
 leaf fn 0 "nth"
 leaf fn 1 "values-equal"

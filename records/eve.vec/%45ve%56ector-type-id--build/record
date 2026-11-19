@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/EveVector-type-id--build
 source vendor/eve/src/eve/vec.cljc
 span sha256:2f5af7fb5e4bcb4ecd0a7b401366235680ccff3d2ba5faf09ce0a7ee1795344a 377
+order 1009742
 module fn fn.wasm sha256:a875ae0d5b273277c7f30c3cfec3f96c5312b7f018bb374ebec92fe8dafee6c9 4063 kind=1 arity=66
 leaf fn 0 "eve.core/conj"
 leaf fn 1 "make-fn-value"

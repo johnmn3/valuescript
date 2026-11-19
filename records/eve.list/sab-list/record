@@ -2,6 +2,7 @@ vs-record 1
 name eve.list/sab-list
 source vendor/eve/src/eve/list.cljc
 span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
+order 9
 module value value.wasm sha256:57d4331f080d25dcce657339eb935aaaf947b3a9619004cf33326d299ed557a9 499 kind=2
 module meta meta.wasm sha256:19c53ecb0a0849b65f8efc1ae634d08035e1461145fdf7253a1a170674b2a38b 482 kind=0
 leaf value 0 "eve.list/sab-list"

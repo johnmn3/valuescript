@@ -2,6 +2,7 @@ vs-record 1
 name vs.mmap/file-size
 source src/vs/mmap.vs
 span sha256:d5d45af6308e82bbf568f6aa389cf243442fda71b113920e970bf6bbf042ebd2 93
+order 1008449
 module fn fn.wasm sha256:b6b0bd04c942b921323455901eaa26708da6c7307ad821b5b62c7a7d0f4f3023 1031 kind=1 arity=65
 leaf fn 0 "\x02:path"
 leaf fn 1 "get"

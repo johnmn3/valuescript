@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Float/valueOf
 source src/java/lang/Float.vs
 span sha256:302bbabba7750a54067888c81412eb3fa13f2c996739f89bf530d2e36b2ac28e 120
+order 1007072
 module fn fn.wasm sha256:5a25681a3107043caab50a9093a7ae5a79a1ddb503730021c8c356a9879c5876 3768 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "

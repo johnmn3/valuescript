@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IDeref--vs-t--deref
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:9485d26a53e3da4e4ca8d94212cd9b0b717d2f2dd3a47679c9aab5d6d7fde702 33
+order 4
 module value value.wasm sha256:26b70d509f992a6fa2419fde99cc6fdbd85b935cf5dbdfc4655ca875c0cf1c2b 411 kind=2
 module meta meta.wasm sha256:c82d25af6c2d114bb5f54307c3a2987508d8157303a0fe52f579bf7bc78afe88 415 kind=0
 module meta.1 meta.1.wasm sha256:393a7de2f6f1512b0d555a2302aa2447554dd3ae0f10502a954214c57cf060a4 488 kind=0

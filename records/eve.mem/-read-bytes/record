@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/-read-bytes
 source vendor/eve/src/eve/mem.cljc
 span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
+order 1008354
 module fn fn.wasm sha256:9134b8e42db03c5492208a6bcaee2ae476824b0fed334843f3a79e7b249217ba 422 kind=1 arity=67
 module clo-a7a536b265c2e8ed clo-a7a536b265c2e8ed.wasm sha256:9843382d56fc2c8c05a51146832f12e458979fdd0ba8e58564b1949992a0a276 5226 kind=1 cid=clo-a7a536b265c2e8ed capc=0 argc=3 arity=67
 leaf fn 0 "eve.mem/IMemRegion--vs-t--read-bytes"

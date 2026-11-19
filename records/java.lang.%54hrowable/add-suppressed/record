@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Throwable/add-suppressed
 source src/java/lang/Throwable.vs
 span sha256:62e3bc33d5b49c42735e03bddb04bf743ac349c2c08670bda062ad45c4f29232 418
+order 1006764
 module fn fn.wasm sha256:c038d11817c8e95852fca72ef728ab6f5d71480f6e879eba7a54ef2f382dbde6 1216 kind=1 arity=66
 module clo-2a7b3ac48c35466e clo-2a7b3ac48c35466e.wasm sha256:83ea5d0f836f386a91d3aad12dba69b0408065cb2830ad65d4547387c01f02cc 351 kind=1 cid=clo-2a7b3ac48c35466e capc=0 argc=1 arity=65
 module clo-e6cb8851961dfffa clo-e6cb8851961dfffa.wasm sha256:d9802f43c2fd119fe629d1bcceebdc1692944b53a08c4c36e5648af7a3517e17 366 kind=1 cid=clo-e6cb8851961dfffa capc=0 argc=1 arity=65

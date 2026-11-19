@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractCollection/-has-method?
 source src/java/util/AbstractCollection.vs
 span sha256:548f477511c25d8417dcd16ec33604bddf01386c5e32215bb671e2ca65648628 86
+order 1006884
 module fn fn.wasm sha256:1f77796bf7f8f526f5f5953c40b85326b579b4ba9dc3cf6eca24e2db648a97f6 961 kind=1 arity=66
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "#"

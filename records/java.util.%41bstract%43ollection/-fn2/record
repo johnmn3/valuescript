@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractCollection/-fn2
 source src/java/util/AbstractCollection.vs
 span sha256:1ae10da3d601fed5356775b87fc53e82f38021ab6d80d415018551132f09d347 65
+order 1006892
 module fn fn.wasm sha256:e6c20ac519b42583d939429677cae188579fc120b31ab9d7fc2acbe8baf63209 489 kind=1 arity=68
 leaf fn 0 "fn?"
 leaf fn 1 "vs.interop/invoke"

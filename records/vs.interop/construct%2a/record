@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/construct*
 source src/vs/interop.vs
 span sha256:2f69c7a10e6c7060530968ec06388c588c50a23d92f4363606502e695a6d9341 1235
+order 1000614
 module fn fn.wasm sha256:6c45b8a2aae44633a6baa5a89134ba8db74230fc0235f6f992b527e6bd4d8d0b 3232 kind=1 arity=66
 leaf fn 0 "vs.interop/-builtin"
 leaf fn 1 "lookup-value"

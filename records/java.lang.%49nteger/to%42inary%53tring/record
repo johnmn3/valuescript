@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Integer/toBinaryString
 source src/java/lang/Integer.vs
 span sha256:7595c58111913c5fb62df80dd7571f66e7939819dd28ef4c2f992d0d924576e4 69
+order 1007243
 module fn fn.wasm sha256:0287ec01b7b8c509a15ed7699a0539c332e220cc00d196ef111607e58ec34f83 3585 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "

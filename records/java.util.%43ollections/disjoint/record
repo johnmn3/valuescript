@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/disjoint
 source src/java/util/Collections.vs
 span sha256:37f1673a1af24a6d7ef3d3e868d050d42895b79f98b409dacca9aff3b8c23479 105
+order 1007355
 module fn fn.wasm sha256:a9f1f8458d9b6aedcb317f5f21d1cbc69edbd2bee5153feea07e8f7e023cfa42 3867 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"

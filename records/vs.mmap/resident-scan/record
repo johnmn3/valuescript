@@ -2,6 +2,7 @@ vs-record 1
 name vs.mmap/resident-scan
 source src/vs/mmap.vs
 span sha256:b1c473bda163d76bbcad34efb0d64489ab13f2f64ba5d956dd24004688f67ef1 1702
+order 1008460
 module fn fn.wasm sha256:5acdac3852e2a748ffe949002ccb4fb47145ead9c5c7e867e3586f6b200b1385 1119 kind=1 arity=66
 leaf fn 0 "vs.mmap/OP_RESIDENT"
 leaf fn 1 "lookup-value"

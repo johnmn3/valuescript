@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractList/-sort
 source src/java/util/AbstractList.vs
 span sha256:c1db3010163b96dc0049dc3daa41caa7b6207337ade462c138f69431c33676e7 75
+order 1000358
 module fn fn.wasm sha256:9d4a6a2a020f627c5f77bfcd863ead094f0f4f320473bc27bdd72c4fe5006973 564 kind=1 arity=66
 leaf fn 0 "clo-d55e7eb382b4f4a4"
 leaf fn 1 "sort"

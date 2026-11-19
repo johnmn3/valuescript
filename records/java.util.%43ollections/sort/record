@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/sort
 source src/java/util/Collections.vs
 span sha256:26f1669bbc2f8ac4e82e44d4da1dd4a00f92476e1db222d281b859c8679705d0 157
+order 1004842
 module fn fn.wasm sha256:e1500cbd63b92d58dd0851bac1de6a3a4b417eeb5fc94792f29685348cf15afb 1890 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:e55b4dad2e2ca67a5bef38a1004d09087a848577195b1e7221cb151e00a3f8ab 1915 kind=1 arity=66
 module clo-ddd8c90757861849 clo-ddd8c90757861849.wasm sha256:54ac5258bf740bc54c7e2afe26d93074edd4e95731f1ff0af72ebca035ad9c26 469 kind=1 cid=clo-ddd8c90757861849 capc=0 argc=1 arity=65

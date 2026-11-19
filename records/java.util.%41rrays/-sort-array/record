@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Arrays/-sort-array
 source src/java/util/Arrays.vs
 span sha256:2a2ef8a1ef64cd2964a3678f9ea3d4b716511f535e4a8a050067e68a9558efac 363
+order 1000377
 module fn fn.wasm sha256:8624cbcbdf24b992782a5a32710f2c14eba58c4d5db828d434368bb0cc2ec96b 1605 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:5bea3a6d444e8a1fc615ae1e2e2866c500731f597d3b7b2949c73f0b0f25bac8 2264 kind=1 arity=68
 leaf fn 0 "\x02:vs-type"

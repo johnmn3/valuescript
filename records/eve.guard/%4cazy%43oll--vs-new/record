@@ -2,6 +2,7 @@ vs-record 1
 name eve.guard/LazyColl--vs-new
 source vendor/eve/src/eve/guard.clj
 span sha256:46460f625937db8aa6127c81869a555a7732a605f02eac27c2a00ef62cbdaa41 1332
+order 1007948
 module fn fn.wasm sha256:dd3e5c63ab89708654d4cba417a0c8662cbbd7e33e5f2770578d14265b5e3179 559 kind=1 arity=66
 leaf fn 0 "eve.guard/LazyColl--vs-shape"
 leaf fn 1 "lookup-value"

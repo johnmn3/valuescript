@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/IsEve--vs-sat?
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:b26b96f3e5d10079cf86e1c2f7735e62000aa39e1fb9035bcf910a0764aaecca 156
+order 1007731
 module fn fn.wasm sha256:871b8c402edf5cc38167622c7a42239e47af38e69fea91d34cd73f810ac734de 2759 kind=1 arity=65
 module clo-32a20ab1e3477121 clo-32a20ab1e3477121.wasm sha256:6cba00e30b7469ff630088c803424a4bd4dbead50339b39ccb8849fb5ffa5035 5244 kind=1 cid=clo-32a20ab1e3477121 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

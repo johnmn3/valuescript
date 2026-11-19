@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/decode-bytes
 source src/java/lang/String.vs
 span sha256:c604a84d2b83536666c1e9f8e556df4cb6322bd7d42f9a7d14ea9e7ccf3dd0a2 273
+order 1007514
 module fn fn.wasm sha256:18644fc98b122cb756859ed35aa29ee41730e6028359f92f6d4c500fea3bc1ed 1201 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

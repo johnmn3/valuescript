@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/-swap!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:985cb8309cea22b64cd80cb45bceae79392b94703fcb177da7ef401660978cc5 65
+order 1008168
 module fn fn.wasm sha256:8fe5f2560dca021aaa6f8f037c9186f5eb3a1e8bc5dd05ff1c3741be4866f6cf 440 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:4f34e44aad78f73881a279675651293a98dfd779e865ba2769d920031bf26c5a 442 kind=1 arity=67
 module fn.2 fn.2.wasm sha256:d450842ff5d8cb3f711781c524665e69f9f9394500e8b33f35122ae8e962585e 439 kind=1 arity=68

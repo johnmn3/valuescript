@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/-sort-list
 source src/java/util/Collections.vs
 span sha256:33bb88cbb42f1b9f81cd11b560622f3287be5037e3535372d57ff33c5279a2d5 170
+order 1007341
 module fn fn.wasm sha256:0608f3c86968dde4e74e9fef0952e29e91d1f3e1259413516f888506882510e1 1790 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

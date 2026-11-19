@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ICounted--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:829e7989c3da5ee70d699aa6e5c483f6e877d69d517c0214ffb90811f8b0e473 38
+order 1008014
 module fn fn.wasm sha256:40eb63252ea3fd64e2c2ebe2b8d3b137c514d01ac525d91e4b07f04c757b1fe3 2748 kind=1 arity=65
 module clo-ef12ad428cbd86ef clo-ef12ad428cbd86ef.wasm sha256:0f77928e11b85ba65a2837f60e6c38f45930138fafd90141c8cff079e8d45fec 5212 kind=1 cid=clo-ef12ad428cbd86ef capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

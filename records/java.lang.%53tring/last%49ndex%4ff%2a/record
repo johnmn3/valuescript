@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/lastIndexOf*
 source src/java/lang/String.vs
 span sha256:4cb5eeddc7c22317ba9838de728aff6f95d3b5dfaec004c73d5f036f4ad47aca 184
+order 1007489
 module fn fn.wasm sha256:4d4e4f4e217166405ba3f167b5fe807122034ecc96778e63fb4584491d7ea777 3456 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:facda3ae9c959ef99216b7a456b8a647b5c3ca06e267548d4ea137120f180bd7 3448 kind=1 arity=67
 leaf fn 0 "java.lang.String/units"

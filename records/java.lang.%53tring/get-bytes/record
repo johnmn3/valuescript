@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/get-bytes
 source src/java/lang/String.vs
 span sha256:3180bb5d70ddc0ebad8b909a9bacd60b5f11f893537e8968aff3dbbcddde1b70 341
+order 1007512
 module fn fn.wasm sha256:8b6962202cbf862b4b66f25b5886b7c920dc7b7a1e74c8457bfa5e1f60739868 422 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:e860f078d923cf97c719a3cd99795cd1ef9b1fae9d616909553c499fbd57bb05 832 kind=1 arity=66
 leaf fn 0 "UTF-8"

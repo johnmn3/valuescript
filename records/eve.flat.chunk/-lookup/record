@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/-lookup
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:93e5c7eb683ad345a3945f2b33edfd27f20563be138979c5e9b7a87bdfc08820 577
+order 1009244
 module fn fn.wasm sha256:974353c44c599f79aef40a8767df9c2b7d5112c92e9bde1b94d83f659c177dc3 425 kind=1 arity=67
 module clo-11f8e9b9143cba13 clo-11f8e9b9143cba13.wasm sha256:6c8f9f04d819012a7cd84583227148d4d3699d982aab3f433f5422106256818d 5237 kind=1 cid=clo-11f8e9b9143cba13 capc=0 argc=1 arity=65
 leaf fn 0 "eve.flat.chunk/IMapSource--vs-t--lookup"

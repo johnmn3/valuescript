@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/TypedVal--vs-shape
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5506761282da26ae1c2043cc43d5707c24e53c15245513b4e7921943b6c8c401 35
+order 2
 module value value.wasm sha256:8cff9de356bbd74dfe99d97839709915995bd1020f072a8725ef920beaa43580 520 kind=2
 module meta meta.wasm sha256:8450ba5c9883ec53813bd9fc7647d7367ad4fe6f4657221d4dfa9e2880326a19 420 kind=0
 module meta.1 meta.1.wasm sha256:72e23f8e1172411a72ffe329ec5a3953e0852a5138279b0ba0c308712bfeba67 699 kind=0

@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/min
 source src/java/lang/Double.vs
 span sha256:d85a015554e1e42998387a35bd6ec92d08db31c0bf42fe9ec368f597f18f05c9 89
+order 1000382
 module fn fn.wasm sha256:162b1f9d5ca710d4cc67579fb3178c82b8427b9b1c799e8dd8c5ea45f990a875 1137 kind=1 arity=66
 leaf fn 0 "NaN?"
 leaf fn 1 "values-equal"

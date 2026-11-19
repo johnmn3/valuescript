@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IAttachMeta--vs-fn
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9cfacf828a06357d3e4abf9aa8309ab7e2f58bb22b861721bc967ada591a7c47 393
+order 1009143
 module fn fn.wasm sha256:308f76455ff60604cb84bc241ecc54f4ae45f132d8e6ad37e00b90b24f739fe5 5195 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/IAttachMeta"
 leaf fn 1 "lookup-value"

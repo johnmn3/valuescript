@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IRecordInfo--vs-sat?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:69af2f7e18db7227da69ffbc3442c6555e6c8a2d3c38ea425889480848b0f8cc 47
+order 1009228
 module fn fn.wasm sha256:e2b300f7619c8ce8f62a42b142be25cbabd2743a63e49764bab4727fb5f6801f 2757 kind=1 arity=65
 module clo-2539906bef641c91 clo-2539906bef641c91.wasm sha256:1fd1b37ab598a31b0cb8a67a3466049fa72a52e1ae9907f2ed6618bac17b4064 5238 kind=1 cid=clo-2539906bef641c91 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

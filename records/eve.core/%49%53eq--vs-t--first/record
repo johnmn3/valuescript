@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ISeq--vs-t--first
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:878f979c5ec3dd0d083a0d7763ae38e16f0bb417f37f21359035a277b1203376 49
+order 4
 module value value.wasm sha256:8ef806708fa938ecc36a0c7809097e2c2d3e34bd4ae33f6497c1c615600ecd4f 409 kind=2
 module meta meta.wasm sha256:aac15e11804f7830b0dee3d007b1a9fb595796c06de2c4bc595ffe1abce4eb0f 413 kind=0
 module meta.1 meta.1.wasm sha256:0c8baac7dae3186bdee0f63d37024ba8660932da4c745bb8a3d5fd71c648638a 486 kind=0

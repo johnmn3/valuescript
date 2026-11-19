@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/IBulkAccess--vs-fn
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:27cb080b7682cfea79b31260a7d61d14e968e136a6b0abd8e0a9ad5fc54ddf8e 435
+order 1007744
 module fn fn.wasm sha256:f15bad4dd67cbc87451bcb9e98c7cf69bf31677752a6c317706d23a4f63b5e8d 5219 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.data/IBulkAccess"
 leaf fn 1 "lookup-value"

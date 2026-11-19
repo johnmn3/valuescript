@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/jvm-write-vec!
 source vendor/eve/src/eve/vec.cljc
 span sha256:196f367e64c251bd94c0115be91b7d6989547aef480bc5da492595839c063e67 574
+order 1009743
 module fn fn.wasm sha256:b8ad02168727ed8bc57d41068624dc0fd47dd502def3d8ff4fa775322ac4f5ce 373 kind=1 arity=67
 leaf fn 0 "\x02:vec"
 leaf fn 1 "eve.codec/write-collection!"

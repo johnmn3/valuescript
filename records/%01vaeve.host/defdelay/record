@@ -2,6 +2,7 @@ vs-record 1
 name vaeve.host/defdelay
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+order 255
 module meta meta.wasm sha256:a167349b4d2c0f3489f5e9c0c1ef8a0defde4ba46d57035f8cee34136d85d0ab 541 kind=0
 module meta.1 meta.1.wasm sha256:90eab07d12c5075fbccebec0977e464e97e73888e024f175c9b1c29b46335e53 776 kind=0
 module meta.2 meta.2.wasm sha256:a167349b4d2c0f3489f5e9c0c1ef8a0defde4ba46d57035f8cee34136d85d0ab 541 kind=0

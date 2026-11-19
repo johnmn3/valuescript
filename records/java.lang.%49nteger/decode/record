@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Integer/decode
 source src/java/lang/Integer.vs
 span sha256:4e819609e0393bdca51f1445018aa29b6d2b37c123f3d7582ac67601e1693027 165
+order 1007238
 module fn fn.wasm sha256:85c9e1a72d4c9b54e4e332f8b0111d4722d00cefba762835bb720547729f86ab 462 kind=1 arity=65
 leaf fn 0 "java.lang.Integer/pos-lo"
 leaf fn 1 "lookup-value"

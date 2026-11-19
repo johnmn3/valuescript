@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/claim-run-at!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+order 1008574
 module fn fn.wasm sha256:d06fe74f0e1070302d35e7f8d58550f025dd4c65ec8f8d11cf847e7d15cd305c 6121 kind=1 arity=68
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-add"

@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/-fill-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:b674e1f7aa7ceefb2230a77a2bf718bbebdc69a290c631e0af2dd0ad54fc34b1 136
+order 1008388
 module fn fn.wasm sha256:50ed271f9bd8b6b7d4638d502f970ec54fa4c381dc7faed9cbb344231cbb1e6f 448 kind=1 arity=68
 leaf fn 0 "eve.mem/IFillRegion--vs-t--fill-i32!"
 leaf fn 1 "lookup-value"

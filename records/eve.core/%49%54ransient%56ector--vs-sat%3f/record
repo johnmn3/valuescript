@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ITransientVector--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d96e614353ed39f4660a4696f98caacc15678f7bcfa0404cebea27996cec9c5d 72
+order 1008133
 module fn fn.wasm sha256:c55bd9d24c56fdf09c3dda1229872fc53425d5e4b0369484a1143aea8ab8934d 2756 kind=1 arity=65
 module clo-da160348abae7111 clo-da160348abae7111.wasm sha256:83008ad4809dd55efdab7addeb3a7c4ca8c77d676511a9ddeccbaea6b2d019db 5243 kind=1 cid=clo-da160348abae7111 capc=0 argc=3 arity=67
 leaf fn 0 "vs.core/prog-h-vs-type"

@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/new-string
 source src/java/lang/String.vs
 span sha256:32fbf6b559e97b6b22c711cb12e2ee71842881195439ea055e223b8fdbda6970 1126
+order 1007531
 module fn fn.wasm sha256:21a2f1b46ee2bcb2e3c1486277b96452e213b68ac450da9fb330683456d4a313 319 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:1523817760d637bc91c3c9ac1e5c3fb99f161c992da83dc6b75ac43fa74fdde2 4486 kind=1 arity=65
 module fn.2 fn.2.wasm sha256:15ea2801813bcf077a809a1013b27a69589a0f36b7b871b4e69a45c68dc8b9de 1218 kind=1 arity=66

@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IFlatDigest--vs-fn
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1bd6736410b8c7db3ff6c64838306061b66fffd012a5dcf1f59d3e6e33a2bb4d 39
+order 1009222
 module fn fn.wasm sha256:95d70f8003eb5cdbc7cc5c231e735d6eb4c7348a2f4f864d376d3c2a6b5ad712 5195 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/IFlatDigest"
 leaf fn 1 "lookup-value"

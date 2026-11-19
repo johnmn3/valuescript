@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/make-vec-impl
 source vendor/eve/src/eve/vec.cljc
 span sha256:ef34e157b3c34bb82851687043764946f460c2b410eaba52dd7b9a8b2711bb28 785
+order 1005037
 module value value.wasm sha256:728c6e7b90f8fddfc42c84dd2ae0e26170ee161d2f4aea80886351502131dfff 395 kind=2
 module meta meta.wasm sha256:a00c1dc529640a66abc8aea5ebf2fdcd8ad9bf9c4bff5b8ece58214502c978d1 616 kind=0
 module fn fn.wasm sha256:bb787a8a0fbc287f5ce40bd4b5b7c8f31df4ca4ac887118b507457d2ff7e07e3 606 kind=1 arity=70

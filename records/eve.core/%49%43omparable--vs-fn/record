@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IComparable--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8c42c37c07c10fa2fa3b86da274ea0c5bfec44546300bbc2eb6c53fc527b64f9 42
+order 1008111
 module fn fn.wasm sha256:099929d6e0cf66653a2951f59d6083f290998ae4d02b82d5a2d69f05bf4e3a2e 5177 kind=1 arity=66
 leaf fn 0 "eve.core/IComparable"
 leaf fn 1 "lookup-value"

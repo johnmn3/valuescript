@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Character/isSpaceChar
 source src/java/lang/Character.vs
 span sha256:d95dc86e69934edeac71ea591d3927f8054583f92093438e2e58077d44162bab 55
+order 1006957
 module fn fn.wasm sha256:bda9055a07fad266c7ce746fa12069e9e3bef8c46bff5b7727bc39f66a068f59 1674 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"

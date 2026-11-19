@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/jvm-alloc-scalar-block!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+order 1008579
 module fn fn.wasm sha256:e2ed3fddda3320e307a2f7eafc65ede4c38f3e186f09dabe2cd928000365b90a 3647 kind=1 arity=66
 leaf fn 0 "eve.codec/value+sio->eve-bytes"
 leaf fn 1 "alength"

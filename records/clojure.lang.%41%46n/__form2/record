@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.AFn/__form2
 source src/clojure/lang/AFn.vs
 span sha256:dce3b43aa5990957d92e0d94e98c8f961a72f464a5f7455928b165a6ecf50c78 381
+order 1
 module clo-cd9a09f753797692 clo-cd9a09f753797692.wasm sha256:1f97bef9f5ac9fcf65b5404c30028bfbfe4527d1e3863a815ccfa2106573ca42 449 kind=1 cid=clo-cd9a09f753797692 capc=0 argc=1 arity=65
 module clo-fa572d5a412956f8 clo-fa572d5a412956f8.wasm sha256:f81e51528c62791cc574ec3e38955512cf9a9e788526ba0a963c2d9009b906ea 478 kind=1 cid=clo-fa572d5a412956f8 capc=0 argc=2 arity=66
 module clo-f2d5651e024d54f2 clo-f2d5651e024d54f2.wasm sha256:40b442cafc75316924e79596ebf354b7370f08266a8211686cb94cc915c9020e 515 kind=1 cid=clo-f2d5651e024d54f2 capc=0 argc=3 arity=67

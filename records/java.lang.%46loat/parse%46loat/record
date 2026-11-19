@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Float/parseFloat
 source src/java/lang/Float.vs
 span sha256:2bede3d2cd60cf08059d88c00935d49c8daa9f27463966425e74922be7a1b152 141
+order 1007071
 module fn fn.wasm sha256:acaca6ce276cdfe75f7cb33eecd985fe7054eedd1aa24ff95fdcd73909d37fb9 3022 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"

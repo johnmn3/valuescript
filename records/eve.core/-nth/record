@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/-nth
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:40f6b167ead439807d2e49f55c5adf0b2291ccf0cb3694636aee9b2c3a4bf3ab 181
+order 16
 module fn fn.wasm sha256:642715dd7dc776a1aa3918dd971d2a1ff3a764db95377bac782ab170558c489c 566 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:526c40da2520c338ebdabe373aa86351a08b10043fd565005fea2b3208ad8523 603 kind=1 arity=67
 module fn.2 fn.2.wasm sha256:1ba7f687e6744ab39295312cad8c3c35b75a07533aa96fa9a06cfd884f91ee80 568 kind=1 arity=66 fname=eve.core%2f-lookup

@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/-tkey
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:69af2f7e18db7227da69ffbc3442c6555e6c8a2d3c38ea425889480848b0f8cc 47
+order 1009230
 module fn fn.wasm sha256:203760bc19f4466b2e72b5c451c5ba50d7c6d31da277f379c710dc09c195f6d7 420 kind=1 arity=65
 module clo-481787923b2415f2 clo-481787923b2415f2.wasm sha256:9d1dc98cb1540982f955cfce65793a388f199a251094099b711706273a93e355 5236 kind=1 cid=clo-481787923b2415f2 capc=0 argc=1 arity=65
 leaf fn 0 "eve.flat.chunk/IRecordInfo--vs-t--tkey"

@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Number/split64
 source src/java/lang/Number.vs
 span sha256:5f1b5cd634e61028fe16fffd49936e19f0b360e0a26827bb26342584a3252b0b 677
+order 1006998
 module fn fn.wasm sha256:e8bc5948f2b8c84c2f85f2359495005f842ac4d660aa81cb5af08553f0b93a40 1454 kind=1 arity=65
 leaf fn 0 "vs.core/rt-litkind"
 leaf fn 1 "values-equal"

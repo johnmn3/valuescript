@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Random/-next-int-range!
 source src/java/util/Random.vs
 span sha256:4cad4c1ce01f48a380e054f72bfcfd4ad5cb46cefb414effb03f6e82c443e7a2 802
+order 1006777
 module fn fn.wasm sha256:ddee0d102d70598d4463385c4143431a705fd229863541cd375a638a4ab6a8ec 2302 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.IllegalArgumentException"

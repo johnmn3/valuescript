@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/__form20
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+order 57
 module meta meta.wasm sha256:87dca446ac5323e0f2d44609f163aea09b02c465d84e4113d326ac60f50b6dc0 854 kind=0
 leaf meta 0 "eve.deftype-proto.alloc/jvm-read-scalar-block"
 leaf meta 1 "vs.core/rt-var-of-fn"

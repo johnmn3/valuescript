@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/IBulkAccess--vs-sat?
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:27cb080b7682cfea79b31260a7d61d14e968e136a6b0abd8e0a9ad5fc54ddf8e 435
+order 1007745
 module fn fn.wasm sha256:14438e1c444fd4af89f0ee075673a0a266d2495659008629caab6688aa7e9944 2765 kind=1 arity=65
 module clo-a9d144a9027cfda8 clo-a9d144a9027cfda8.wasm sha256:7975a4e34d23e8220e7faea49ef7590a4ea17700a7b8f85215ab173f509622c3 5273 kind=1 cid=clo-a9d144a9027cfda8 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

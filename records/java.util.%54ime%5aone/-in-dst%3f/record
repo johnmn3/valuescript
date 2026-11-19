@@ -2,6 +2,7 @@ vs-record 1
 name java.util.TimeZone/-in-dst?
 source src/java/util/TimeZone.vs
 span sha256:f5b5ed3847e2c0c173b91e73d55dc80d75aeba046a7eb946ddf2ac1d38628363 1138
+order 1006699
 module fn fn.wasm sha256:c52ba8af47c10de5316c056b1ba0e22a0c79e95629d81e283c37bcbff2eda86b 16903 kind=1 arity=66
 leaf fn 0 "\x02:rule"
 leaf fn 1 "get"

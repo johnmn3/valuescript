@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/IMemRegion--vs-t--byte-length
 source vendor/eve/src/eve/mem.cljc
 span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
+order 4
 module value value.wasm sha256:e8edb59f8a59c5747568af056a4fa96a6cdffeefc8a9736f394f7497a47dd66a 420 kind=2
 module meta meta.wasm sha256:b55e767601d7288531219c659851272ea9d8c9e5594cc80e3014226799899d4b 424 kind=0
 module meta.1 meta.1.wasm sha256:988ee5c87d2c8bb18619ae6fea6a13df62ed4594fbb56f97b4a7ad0b4ab8522c 497 kind=0

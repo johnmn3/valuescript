@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ISeqable--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:7f8b1db98bedba9a4bafaa5137bab1597920dd54ca97d0be05123d6888a59788 33
+order 1008026
 module fn fn.wasm sha256:db3691a3367280f638f56e98e6b0823bc1f33503d91702e1ab9002a9ca1fe8af 2748 kind=1 arity=65
 module clo-d727c6277d271ed6 clo-d727c6277d271ed6.wasm sha256:0bb008b1ab90e8f3fe3fc03357944649caf0735f1b77b819c71310b2b57548d6 5210 kind=1 cid=clo-d727c6277d271ed6 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"

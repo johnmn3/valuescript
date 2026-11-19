@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/->EveVector
 source vendor/eve/src/eve/vec.cljc
 span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
+order 1009586
 module fn fn.wasm sha256:797a6d378154f75a42291cc45b28f160fbfd99ca02567b58ff71bd9657743500 557 kind=1 arity=66
 module clo-f9003d08f9598d57 clo-f9003d08f9598d57.wasm sha256:3e2a615bd772c9c36bcaabfe2147b8b16718216f717bd134824a32132f0f777e 336 kind=1 cid=clo-f9003d08f9598d57 capc=0 argc=1 arity=65
 module clo-5901d3c7c71898a1 clo-5901d3c7c71898a1.wasm sha256:753547998895a05cc2d0ac7f2360e21a0edaa41a337a0649fbabd51e44dfc0df 383 kind=1 cid=clo-5901d3c7c71898a1 capc=2 argc=1 arity=67

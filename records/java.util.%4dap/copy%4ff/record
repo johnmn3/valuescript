@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Map/copyOf
 source src/java/util/Map.vs
 span sha256:67cd8e3279e4d09d7c31bffc5a1275ce9280afc5f19ce3b90780aab0188980ba 194
+order 1006929
 module fn fn.wasm sha256:9310a6834335a15a8cb5e8785f86705030aff70d2ca0059e96194a82cb146bd9 2102 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"

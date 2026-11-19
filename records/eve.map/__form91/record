@@ -2,6 +2,7 @@ vs-record 1
 name eve.map/__form91
 source vendor/eve/src/eve/map.cljc
 span sha256:a67cbafc8e38b1269a7000a5ed898b94bc8eb84b52293e82b9f3a9cc8eb81079 681
+order 1
 module meta meta.wasm sha256:a3da3783eb429e7d198e1387b250b18f8f54d4a6c707b1a0b76ccd4d42aa4ccf 950 kind=0
 leaf meta 0 "eve.map/jvm-eve-hash-map-from-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"

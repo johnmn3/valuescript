@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/-deref
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:9485d26a53e3da4e4ca8d94212cd9b0b717d2f2dd3a47679c9aab5d6d7fde702 33
+order 1008161
 module fn fn.wasm sha256:f9196aeac6b7fed3bf5bb5cef0e7c5db699000aa16c429a3fc285539e21ce9c7 410 kind=1 arity=65
 leaf fn 0 "eve.core/IDeref--vs-t--deref"
 leaf fn 1 "lookup-value"

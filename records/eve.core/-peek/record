@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/-peek
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:4cf8f2b36f01d116be7b661485fba79d62722e58c0855380899f5e58cfb43610 49
+order 1008086
 module fn fn.wasm sha256:59999ffbd1fcfc2ccfd65c505ec752c738c3d17cbbdb95a062669b5abb587577 409 kind=1 arity=65
 module clo-d52848e8dde67389 clo-d52848e8dde67389.wasm sha256:8076392795194ea2a872d229eae514649649dcb251d1d1b0648a45c1a9e39442 5204 kind=1 cid=clo-d52848e8dde67389 capc=0 argc=1 arity=65
 leaf fn 0 "eve.core/IStack--vs-t--peek"

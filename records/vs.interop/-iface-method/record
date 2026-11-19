@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/-iface-method
 source src/vs/interop.vs
 span sha256:f46c12adc3aac078dccea6167888de8dd31d4238d4a5c634cd06766cc0d18650 124
+order 1006663
 module fn fn.wasm sha256:5e1b381bcb2e6278d5439d302e83dd7244f50255f574ca26b0843f5222f03d4b 936 kind=1 arity=67
 module clo-cd5e4289c1a3f6f8 clo-cd5e4289c1a3f6f8.wasm sha256:901559a8a2b0b03600106f223418bccb903786a9c67bd30125813545fb3491f0 1154 kind=1 cid=clo-cd5e4289c1a3f6f8 capc=0 argc=1 arity=65
 leaf fn 0 "vs.interop/class-name-of"

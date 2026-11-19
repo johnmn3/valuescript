@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/IRowHandle--vs-fn
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:bd8dd38783b2850612b7b6df93a45c50dadb53e4b60ffa08a8757c5b8876f679 41
+order 1009233
 module fn fn.wasm sha256:b6d6bc881bfb13a14684a563285ce7739db6b7db737f36b7b1a422a16af274b9 5192 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/IRowHandle"
 leaf fn 1 "lookup-value"

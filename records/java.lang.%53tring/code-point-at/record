@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.String/code-point-at
 source src/java/lang/String.vs
 span sha256:e8bc71fe71a7c4cf63542c2d8059dd3d46e7b0665dec6bc965a178e255a3426a 381
+order 1007497
 module fn fn.wasm sha256:385ba85ae4fb12ec0950cda7f702d498b1ac9da2bb5bb193f73bee4e5478ca31 1867 kind=1 arity=66
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "count"

@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.Murmur3/hashOrdered
 source src/clojure/lang/Murmur3.vs
 span sha256:ef5afad0c67ae1b06e4d03ebbbbe6c49bde10ec492bca4fe80864438d8bf0409 260
+order 1000532
 module fn fn.wasm sha256:e20abbf53bac32415fa0908bb95b765095e7c819739cb47015675b417c6bde4d 644 kind=1 arity=65
 module clo-88f4e1a3dbfb5c72 clo-88f4e1a3dbfb5c72.wasm sha256:828e76e82f30a03118d5ec209969b2f00675905a0a386432d6e673ac251407b1 884 kind=1 cid=clo-88f4e1a3dbfb5c72 capc=0 argc=2 arity=66
 leaf fn 0 "clo-f8131faf05cb69af"

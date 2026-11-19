@@ -2,6 +2,7 @@ vs-record 1
 name eve.atom/MmapAtom--vs-new
 source vendor/eve/src/eve/atom.cljc
 span sha256:9ab831329d98f2db9dfc5c6c5d9eb9874212a62885be0aea78e8d485b13306e6 1803
+order 1010579
 module fn fn.wasm sha256:0f7816e1e230921bf837b3c083ce6c748ce59869b6cf922292553a5dd30a4f2d 558 kind=1 arity=66
 leaf fn 0 "eve.atom/MmapAtom--vs-shape"
 leaf fn 1 "lookup-value"

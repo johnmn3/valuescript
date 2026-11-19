@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ITransientMap--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c4d3ed11f23b1650d08ea1b04dc63eb09dc77ceba11fa73885648d1300cc2d56 50
+order 1008129
 module fn fn.wasm sha256:4ffa4898eea0573bfe058c47c9561e61fdac37582de45a8335394cf2ff6a682d 2753 kind=1 arity=65
 module clo-65ae3de8db52dbdb clo-65ae3de8db52dbdb.wasm sha256:b02469f4724ac76e38ef0601ef926769c8dfabc543b5153ae8bf64d5845389c9 5231 kind=1 cid=clo-65ae3de8db52dbdb capc=0 argc=2 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"

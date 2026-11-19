@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/EveVector--vs-new
 source vendor/eve/src/eve/vec.cljc
 span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
+order 1009585
 module fn fn.wasm sha256:e3a70952f4c2d90dabdfae21594c92651c5e71a5195fa4d4ba59d26bf2d8fe5c 557 kind=1 arity=66
 leaf fn 0 "eve.vec/EveVector--vs-shape"
 leaf fn 1 "lookup-value"

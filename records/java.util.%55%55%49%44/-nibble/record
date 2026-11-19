@@ -2,6 +2,7 @@ vs-record 1
 name java.util.UUID/-nibble
 source src/java/util/UUID.vs
 span sha256:efdd92b38e3b37a675e3399f83651b54b24ca7414a0999a6975be1cb9dd28199 84
+order 1006816
 module fn fn.wasm sha256:c29b8b261756934b461b3152617dd44d8489c1d7ccae47e0b26183e8c60a7bbd 630 kind=1 arity=66
 leaf fn 0 "\x02:uuid"
 leaf fn 1 "get"

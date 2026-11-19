@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/reverse
 source src/java/util/Collections.vs
 span sha256:8a7e763141483310206acb236365ebc10a3c2b05952a18cab4da548a1d98a412 71
+order 1005743
 module fn fn.wasm sha256:64c2964ad47254f363b0e7d37863d02aedcdec27baa486760d403a406dada679 3657 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"

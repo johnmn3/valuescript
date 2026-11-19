@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/i64-delta
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:437198efc7429e4916a081da72ca632dbfc60336e2eec9bbbc5deb0e68779544 2150
+order 1009071
 module fn fn.wasm sha256:af356988666a92af331bdf1c2d34c7962d59150b4b518e4b76264255a4993369 382 kind=1 arity=66
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/num-sub"

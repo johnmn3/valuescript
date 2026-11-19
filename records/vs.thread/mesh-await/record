@@ -2,6 +2,7 @@ vs-record 1
 name vs.thread/mesh-await
 source src/vs/thread.vs
 span sha256:682d3dab337b19b794a85c7a9ee9987f55ad6b03f8aac10957be0fff1775dd2d 49
+order 1007608
 module fn fn.wasm sha256:bf891fbaef695f9e9e371b06c4b30d8b21b5d06826cfb3e6f4a3d751eab3e4ba 354 kind=1 arity=66
 leaf fn 0 "vs.thread/mesh-await*"
 layout none

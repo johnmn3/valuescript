@@ -2,6 +2,7 @@ vs-record 1
 name java.util.UUID/-time-based!
 source src/java/util/UUID.vs
 span sha256:d6670891e7d9d75484f3601df19bc453edae7039a90f279a889599718d332fe3 136
+order 1006820
 module fn fn.wasm sha256:53648f0702c769a66617f17ba5ee2b9e670b8188e6b251f975279a481c9e271c 961 kind=1 arity=65
 module clo-faee6e6ab3e728f9 clo-faee6e6ab3e728f9.wasm sha256:8a77e176413d718e52f8cbec9f515b297ac30c341eb31d650a043ad9885bf07a 357 kind=1 cid=clo-faee6e6ab3e728f9 capc=0 argc=2 arity=66
 module clo-7207ed07c8f4b9fd clo-7207ed07c8f4b9fd.wasm sha256:0d1f2345c4f74429e80bcd22302845dee69359d9d57ce154fbbdaa37a510a34d 348 kind=1 cid=clo-7207ed07c8f4b9fd capc=0 argc=1 arity=65

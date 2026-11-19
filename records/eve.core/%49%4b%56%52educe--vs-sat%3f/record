@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IKVReduce--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8d9c788dd5d7d8c360e0a388f2af32cf39ecb53c4084b4f64c36bf6f73d2d52e 50
+order 1008067
 module fn fn.wasm sha256:c5a4115fc7dcae925e964f0d3bdc9b891b526cddf7d3b90ec7d83800f33fbcda 2749 kind=1 arity=65
 module clo-29901ecdfcd7cfb8 clo-29901ecdfcd7cfb8.wasm sha256:9fceb2376aa3e24eb69f7c4f8f3cbda50ce1c11270a0f6ab2a6cf57eee10c7f9 5223 kind=1 cid=clo-29901ecdfcd7cfb8 capc=0 argc=3 arity=67
 leaf fn 0 "vs.core/prog-h-vs-type"

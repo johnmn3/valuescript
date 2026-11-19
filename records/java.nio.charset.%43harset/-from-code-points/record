@@ -2,6 +2,7 @@ vs-record 1
 name java.nio.charset.Charset/-from-code-points
 source src/java/nio/charset/Charset.vs
 span sha256:c8764b9deda41cdb080e9419077d7aac5dd10aab812703c391e3ccb394e66e65 192
+order 1007450
 module fn fn.wasm sha256:44fae1da95e0b3557d441246d0117cc45a4460102375cfe7ad6b91e00bd4fa40 447 kind=1 arity=65
 leaf fn 0 "str"
 leaf fn 1 "lookup-value"

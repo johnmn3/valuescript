@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/RowSource--vs-shape
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2eac9048a132869e1b916e105ea314f81ff1566ab49ba4499d404f87f56ff2e6 260
+order 2
 module value value.wasm sha256:b8eb0e9ba95eb55e9612eb0fc784ea0df733645c83a56eb1239510eafc0c6657 540 kind=2
 module meta meta.wasm sha256:ceb90b5e7c96295115b4313d939ec5a5022cbcbdfa8cf8af57633c55ac53febb 421 kind=0
 module meta.1 meta.1.wasm sha256:0776930053fd02542365d5d46c086363616d197e75b0c660768d4f5e528879e4 719 kind=0

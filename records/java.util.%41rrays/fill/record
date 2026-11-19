@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Arrays/fill
 source src/java/util/Arrays.vs
 span sha256:0b873ba29ef18d60eb5e29461b87a361ad64c340d2688f27a66e28cee3264343 251
+order 1007095
 module fn fn.wasm sha256:4df432f5a2f246da717af51e7fdc704809d45b4347999b7a09677c05966f508a 1450 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:c9d738ca6eca7abaea37bfe2344ec3aa91a6c61b6b3e22109200ded58cb8379c 2072 kind=1 arity=68
 leaf fn 0 "\x02:vs-type"

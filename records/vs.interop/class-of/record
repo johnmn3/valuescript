@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/class-of
 source src/vs/interop.vs
 span sha256:876144ab610828328b77e1a361f2bdfcdbda0a4e22a2b237cf6dd101e9f82794 658
+order 1006638
 module fn fn.wasm sha256:ef532168c2d53a30c942ca00e2326bee81737588d3703f68852863623b39c50c 1198 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "string?"

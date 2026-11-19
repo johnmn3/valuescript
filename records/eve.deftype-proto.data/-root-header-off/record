@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/-root-header-off
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:a9ba1a7f73a00935a4f842388e4d8f894ba198000a01606b77a6169e158b4313 262
+order 1007698
 module fn fn.wasm sha256:aff4c4cd2e5091158252fdb7001d91c9d75454442a48ba985fb7dbce05a84a09 436 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
 leaf fn 1 "lookup-value"

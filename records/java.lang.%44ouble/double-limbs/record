@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/double-limbs
 source src/java/lang/Double.vs
 span sha256:d6cf5d9d7ec17b36fa8bc0e15f8af1e2159a2223a3917c5290a97bf5a8dcf0d9 808
+order 1000379
 module fn fn.wasm sha256:7bead75cc900c49df159f1c67f5eb42d7547b4324472584d22ff6da7063c0b5e 3600 kind=1 arity=65
 leaf fn 0 "NaN?"
 leaf fn 1 "less-than"

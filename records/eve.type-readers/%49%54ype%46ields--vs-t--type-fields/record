@@ -2,6 +2,7 @@ vs-record 1
 name eve.type-readers/ITypeFields--vs-t--type-fields
 source vendor/eve/src/eve/type_readers.cljc
 span sha256:e1f793347b2aa653cb435eaeffc8b675ea273c8669ea66e48949712790ef2791 95
+order 4
 module value value.wasm sha256:b00476fdcdd4b2417861ff4bbc59b934788d84ae4329a6ab6f6c1fe5ffabe9d4 430 kind=2
 module meta meta.wasm sha256:b0ab5b31c30b79b52699ee8b156e5c2a9cdc59d029e1887b31c7b1991d3ef252 434 kind=0
 module meta.1 meta.1.wasm sha256:341484e50b1a12a95012902c3462b40930008a211f3c200bb37a3771b2281a49 507 kind=0

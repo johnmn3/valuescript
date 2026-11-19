@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IVector--vs-t--assoc-n
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:966be2f3fb60d13a47b036d3342e65b223fd0f216f47c4445f29e74976d41a9a 45
+order 4
 module value value.wasm sha256:00a138365098152fa0fb5a7fc7f35c3fb295b5b82c7da234bfc5cbff2aa3e8fa 414 kind=2
 module meta meta.wasm sha256:8a661308160b90a4e875d4b30b7b2e768b6ba0975b71e4bbc26af9132f91237e 418 kind=0
 module meta.1 meta.1.wasm sha256:7e66208b3d76922ccf1cee656ba49092630655da59336f54e4c0e9dca542ad52 491 kind=0

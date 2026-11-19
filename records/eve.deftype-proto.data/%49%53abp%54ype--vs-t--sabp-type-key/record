@@ -2,6 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:1270a9ccb144d4abac65eedd8737d0ef7eb8a77ad19a605dbdfc8e884662cd5c 49
+order 4
 module value value.wasm sha256:c59eca03ae572292c15be90405b7820738ff273e52c0b1c3fd862f3772d67daf 436 kind=2
 module meta meta.wasm sha256:ba860f4fff8b10f00fe44558240ed7ebaffafc90c11e7967db55c53cda70869a 440 kind=0
 module meta.1 meta.1.wasm sha256:ffffddc68be59cec68c9b1c422334c0cf5b39fce76be297b85335a902d7131ed 513 kind=0

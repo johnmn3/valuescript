@@ -2,6 +2,7 @@ vs-record 1
 name vaeve.host/compare-and-set!
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+order 235
 module meta meta.wasm sha256:4d02098547b3597c5482440a11e61e60e2d3343a196ebffabe0f3b6349099840 549 kind=0
 module meta.1 meta.1.wasm sha256:39b38fd2376d6be0cd3bfa6b33d219165cf27842f6c040977ef49487651e6e73 776 kind=0
 module meta.2 meta.2.wasm sha256:4d02098547b3597c5482440a11e61e60e2d3343a196ebffabe0f3b6349099840 549 kind=0

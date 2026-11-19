@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Double/exact-decimal
 source src/java/lang/Double.vs
 span sha256:4a4235ad9c4eca6db23b9ed2ecbc2e81b61b2c08bb3b8415baa0189993e4277f 681
+order 1007032
 module fn fn.wasm sha256:914c19e4751cf5932d5f63da8090ce09e139238da2c5d748377693cf2ffe7274 10034 kind=1 arity=65
 leaf fn 0 "values-equal"
 leaf fn 1 "0"

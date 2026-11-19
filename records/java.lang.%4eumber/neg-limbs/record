@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Number/neg-limbs
 source src/java/lang/Number.vs
 span sha256:a915be6956a5df54dfc464a6a5d9a7125ee6986316f06b56563bf6a858471580 120
+order 1007000
 module fn fn.wasm sha256:a6248d98e86ff9b872b2ae4cb30bab07aac4af2f4f56d185d1066d90e231abd2 775 kind=1 arity=66
 leaf fn 0 "values-equal"
 leaf fn 1 "java.lang.Number/two32"

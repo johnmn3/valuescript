@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/IPrintWithWriter--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:53416717313ef7a3da7a0e1c9243fa7655e0a62183b8d60aa5756c17f4cc06fe 59
+order 1008176
 module fn fn.wasm sha256:d2ac70013a54571ab57d389a8cad7a0b24dfbbbee9a94b18b540cf2c3adf6fb7 5192 kind=1 arity=66
 leaf fn 0 "eve.core/IPrintWithWriter"
 leaf fn 1 "lookup-value"

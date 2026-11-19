@@ -2,6 +2,7 @@ vs-record 1
 name eve.mem/-exchange-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
+order 1008339
 module fn fn.wasm sha256:c33a92964401fb8b6d9c71d9d7c53df7f45dcdccf7e03e6af3bc000fddd90b6e 425 kind=1 arity=67
 module clo-24dc2582f0f3c709 clo-24dc2582f0f3c709.wasm sha256:8ee778c6d449709c25e3b1d46a7bb488062eb1b04760cb9f486d58ef6bc8042e 5220 kind=1 cid=clo-24dc2582f0f3c709 capc=0 argc=2 arity=66
 module clo-b71df5b6b12a5ab3 clo-b71df5b6b12a5ab3.wasm sha256:77da104553d1d564c8eb3934894142f92a153d319357e6a0319f64aa6211389a 5224 kind=1 cid=clo-b71df5b6b12a5ab3 capc=0 argc=3 arity=67

@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Integer/toUnsignedString
 source src/java/lang/Integer.vs
 span sha256:bb169fbd2a1ad295533a8d2b4c5be1ddbeabe9b057ed77e87fdf92d356a0f317 176
+order 1007244
 module fn fn.wasm sha256:9036f60f74106e4e0a2cae11b39efd0de0734de1e95a08d790c7711a61ca4a1d 3585 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:3d77f15a7461cc03386bad5cd8579f710a25aab0a56aba6547a44ce6dc5ccd53 3905 kind=1 arity=66
 leaf fn 0 "number?"

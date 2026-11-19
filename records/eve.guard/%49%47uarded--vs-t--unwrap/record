@@ -2,6 +2,7 @@ vs-record 1
 name eve.guard/IGuarded--vs-t--unwrap
 source vendor/eve/src/eve/guard.clj
 span sha256:6d9944f137d6b092885247292f1d4b90ab3fb17d318211343d8f5d83aa573a99 92
+order 4
 module value value.wasm sha256:65c4fd65b957be0e29e74ede30053ebcdcfc72fa0c6483417ebe7b9c70bf3ad1 415 kind=2
 module meta meta.wasm sha256:72a0f8c1d26b3d6ec6d6e909b78f9a7002b8d521b7f5f1475f4e3d509d02e9b7 419 kind=0
 module meta.1 meta.1.wasm sha256:a989bbf622aff446b278355fb8eca230af3cfd2c393cb4a3593bc6fda48307a7 492 kind=0

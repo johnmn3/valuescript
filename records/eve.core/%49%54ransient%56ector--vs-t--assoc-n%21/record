@@ -2,6 +2,7 @@ vs-record 1
 name eve.core/ITransientVector--vs-t--assoc-n!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d96e614353ed39f4660a4696f98caacc15678f7bcfa0404cebea27996cec9c5d 72
+order 4
 module value value.wasm sha256:6f5ef64353487f5834039267d5290abd3c6162574ae5b58fd29026b3a0c0738b 424 kind=2
 module meta meta.wasm sha256:0c5367e25faecbc85a8556e75aac45b7205c29e79774ff50834ef4e294d3e8b6 428 kind=0
 module meta.1 meta.1.wasm sha256:260f1ba8c2ada3054d7c994b2300f1e07642a4b76189fa8ab70c8359bd564ba7 501 kind=0
