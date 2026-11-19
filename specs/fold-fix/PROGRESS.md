@@ -692,3 +692,30 @@ is inconclusive (pread64=3, mmap-FIXED=20 in both arms). The local
 "doorbell runs" claim is UNVERIFIED until the dbchk vehicle reports:
 it prints the __row-db flag at the head and one line per pread
 fallback chunk, making engagement directly observable. Running now.
+
+## 2026-11-19 ~09:36 ET — CORRECTION: THE LOCAL HOST PLANTS THE DOORBELL (dbchk verdict)
+
+The dbchk probe (prints the doorbell flag at the head, one line per
+pread-fallback chunk) settles it, and a scrubbed-environment rerun
+removes all doubt: under `env -i` — no VS_EVE_DOORBELL anywhere — the
+guest STILL prints DBFLAG true with zero fallback lines (fold 475,
+hash exact); with the variable set, same (fold 341). On this host
+(vs-embed mesh) the HOST plants the announcement in the guest's
+environment; the shell variable is irrelevant locally.
+
+Consequences, banked as corrections:
+1. The 09:06 ET dbpath A/B is VOID: it compared the zero-copy path
+   against itself; its deltas (314 vs 327 @1w, 180 vs 231 @4w) were
+   noise. There is no local pread-vs-dbmap pricing.
+2. Every local vehicle A/B to date (nonl, take-once, right-size,
+   serial, kb10, shared-fd) ran BOTH arms on the zero-copy path
+   (absolute input paths throughout) — those verdicts stand as
+   comparisons; only their path label was wrong.
+3. Heron's guest never rang (RESULT #562): either that host does not
+   plant the announcement, or the input path was not absolute. The
+   dbchk source is committed with this entry
+   (specs/fold-fix/probes/p17-dbchk.vs); DISPATCH #563 (heron) runs it
+   there — one run separates the causes: flag false = no announcement
+   on that host/route; flag true + fallback lines = the map refuses
+   there; flag true + no fallbacks = zero-copy engages and #562's
+   arms differed some other way.
