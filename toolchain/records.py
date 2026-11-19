@@ -688,7 +688,11 @@ def write_unit(root, u, recs, clos, sdir, srcbytes):
             m['arity'] = ARITY[i] & 0xffff
             # THE SHAPE (EVE-IN-LANDING-PLAN E4): a single-arity variadic defn (boot `dump`'s A row | 65536, program-runtime
             # rowarity_get) — its stream record is kind 5, so THE LINK packs every direct call of it
-            if ARITY[i] & 0x10000: m['rest'] = 1
+            # — only for a single-arity defn: a split defn's name is va:-registered for its REST ARM (0x01"va"+N, which
+            # the link knows by its name), so its fixed arms carry the bit too and are NOT rest-shaped (MEASURED, probe
+            # image 4e3fed48: (defn f3 ([a] a) ([a & r] r)) wrote 65601 for the [a] arm)
+            if ARITY[i] & 0x10000 and not r['name'].startswith('\x01va') and ('\x01va' + r['name']) not in VANAMES:
+                m['rest'] = 1
         # THE MODULE'S OWN NAME: a unit's definition record named otherwise than the unit — a statement's defs (a
         # defprotocol's methods, an extend's fns), a defmacro's rest arm (`\x01va<ns>/<name>`) — keeps its name, the one the
         # link resolves its callers by and the loader publishes it under. MEASURED before (at.vs served from eve's records,
@@ -804,6 +808,7 @@ def read_record(d):
 
 MINTER = None   # `write --minter=<sha>` (else VS_RECORDS_MINTER)
 
+VANAMES = set()   # the dump's rest-arm records' names (0x01"va"+N): N is a split defn
 ARITY = {}   # record index -> its arm count + 64, from the session's A rows (cmd_write)
 
 def cmd_write(sdir, out, root, pairs):
@@ -821,6 +826,7 @@ def cmd_write(sdir, out, root, pairs):
     snap = snapshot(root)   # the tree before this write: mark_divergence reads it
     units, recs, clos = units_of(sdir, out, reqsrc, every=forms)
     ARITY.clear(); ARITY.update({int(f[2]): int(f[3]) for f in parse_rows(out) if f[0] == 'A'})   # count + 64, | 65536 rest
+    VANAMES.clear(); VANAMES.update(r['name'] for r in recs if r['name'].startswith('\x01va'))
     for _, (s_, _) in reqsrc.items():
         if s_ not in STMT_NS:
             sp = os.path.join(REPO, 'vs', s_)
