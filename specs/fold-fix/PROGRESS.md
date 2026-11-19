@@ -571,3 +571,21 @@ NK1 proof x4 ALL EXACT: v500k @1w/@4w = 9259dd6c5f124c92, m5 @1w/@4w =
 — the venue bar table judges the stack on the Bar 2 cell (pair 18 stood at
 fold 17 ms vs bench_stream 13 ms = 1.31x) plus Bar 3 cold regression cells.
 Bar run filed as DISPATCH #558 (heron) + #559 (cedar), first result wins.
+
+## 2026-11-19 ~04:38 ET — RESULT #558 (heron): PAIR 19 DOES NOT CLOSE THE CELL; SERIAL PATH CONVICTED
+
+NK1, best-of-7 interleaved, all 18 cells hash-exact (126/126). Bar 2 cell
+(v500k @4w cold, min fold vs bench_stream workers-ms 19): pair 19 = 22 ms =
+1.16x (STILL OPEN); pair 18 = 19 ms = 1.00x; R9D = 20 ms = 1.05x. The venue's
+reading, adopted here: pair 19's adaptive serial path folds any input under
+8 MB as one inline unit — v500k is ~7 MB, so at 4 workers pair 19 forgoes
+the split pair 18 uses, and the lost parallelism costs more than the
+take-once / right-sized-window wins return. Bar 3 cold m5: @1w pair 19 fold
+145 ms = 1.80x cfast vs pair 18 133 ms = 1.65x (pair 19 ~9% slower, does not
+hold); @4w tie (52/55/54 fold, ~2.25x). Bar 4 repeat (pair 19): m5 beats C
+(0.32x @1w, 0.86x @4w); v500k behind (2.50x / 2.76x, fixed cost).
+Box-sensitivity note: bench_stream itself read 19 ms here vs 13 ms on cedar
+(#557, where pair 18 read 1.31x) — the comparator swings more between boxes
+than the gap being chased. Next step: pair 20 = pair 19 minus the serial
+path (right-size kept), isolating the one unconvicted stack member.
+STAND-DOWN #559 filed on cedar (read-back verified).
