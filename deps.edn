@@ -19,28 +19,34 @@
 ;; this file travels with the VS repo unchanged, and the private
 ;; repo's {:local/root} becomes its dep checkout of VS.
 ;;
-;; The :deps below are VS's OWN vendored dependencies — the npm
-;; shape, for deps.edn: declare the coordinate and the pinned sha
-;; here, and the normal setup (npm install's postinstall, or
-;; `npm run vendor:eve`) resolves the declaration into the tree
-;; through cohost's vendoring (scripts/vendor.py is VS's thin
-;; invocation of it; the machinery is cohost.cljc's
-;; tools/vendoring.py over the one re-vendor driver): the sources
-;; are materialized as
-;; vendored code — vendor/cohost/ — hash-verified against the pin
-;; declared here. Fixes are made upstream (cohost.cljc main) and the
-;; pin here is bumped — a local edit inside a vendored tree stops the
-;; resolve, naming the file.
+;; :deps is cohost, the toolchain VS is built with, as a coordinate.
+;;
+;; :cohost/vendor is what VS carries as SOURCE in its own tree — never a
+;; classpath dependency it hands its users. Each lib lands at :dest, and
+;; <dest>/PIN records the upstream commit it was last synced to, file by
+;; file. Fixes are made in place in the vendored files (a VS-only fix in a
+;; reader conditional, #?(:vs ...)), sent upstream with `python3
+;; scripts/vendor.py contribute <lib> --branch <name>`, and carried onto a
+;; new :git/sha by `python3 scripts/vendor.py sync` (a three-way merge per
+;; file). `scripts/vendor.py check` gates it. The tool is cohost's
+;; tools/vendor.py at :cohost/vendor-tool (cohost.cljc VENDORING.md).
 ;;
 ;; EVE IS NOT A DEPENDENCY (specs/eve-surface/IMPL-PLAN.md S0; operator,
 ;; 2026-11-18: "I wanted eve vendor'd in, but not the surface api for VS
-;; users. And not as a dep."). eve is VS's internal system, committed
-;; under vendor/eve/ — eve's src/, hosts.edn and its :vs row's adapter
-;; roots, pinned file by file (git blob ids) to an eve commit in
-;; vendor/eve/PIN and verified by scripts/check-vendor-eve; re-vendored
-;; with `scripts/check-vendor-eve --from <eve checkout>`. Only VS's own
-;; sources, tests and probes may require eve.* (scripts/vs-wasm-leg,
-;; THE INTERNAL EVE).
+;; users. And not as a dep."). eve is VS's internal system, vendored at
+;; vendor/eve/: its src/, hosts.edn, LICENSE, NOTICE and the adapter roots
+;; its hosts.edn :vs row names. Only VS's own sources, tests and probes may
+;; require eve.* (scripts/vs-wasm-leg, THE INTERNAL EVE). An edit under
+;; vendor/eve/ also re-mints eve's records (docs/build.md).
 {:paths []
  :deps {cohost/cohost {:git/url "https://github.com/johnmn3/cohost.cljc"
-                       :git/sha "f0961074bd619a48c100f4aafa3d24801ab0b28a"}}}
+                       :git/sha "f0961074bd619a48c100f4aafa3d24801ab0b28a"}}
+ :cohost/vendor-tool {:git/url "https://github.com/johnmn3/cohost.cljc"
+                      :git/sha "1d8f1c8a57a8faa52ab242ae950321949d292a3d"}
+ :cohost/vendor
+ {eve/eve {:git/url "https://github.com/SeniorCareMarket/eve"
+           :git/sha "e6cddc906da3620b912287f30046ffb67058ac4e"
+           :dest "vendor/eve"
+           :paths ["src" "hosts.edn" "LICENSE" "NOTICE"]
+           :paths-from {"hosts.edn" :vs}
+           :version "0.9.3.2"}}}

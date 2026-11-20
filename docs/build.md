@@ -157,18 +157,27 @@ the core (their primitives, the `mmap/*` rows, are: D4). A program that names ei
 (`vs.eve-disk/named-atom`) needs no `require`: the launcher composes the module in front of it as a require would
 (`scripts/vs-wasm-leg`, THE DEFAULT MODULES), and a program that names neither composes nothing.
 
-**The vendored eve, and its version bump (specs/eve-surface/EVE-IN-LANDING-PLAN.md E6).** eve is VS's internal system,
-committed under `vendor/eve/` (its `src/`, `hosts.edn`, LICENSE, NOTICE and the adapter roots its `:vs` row names) and
-pinned per file by git blob id in `vendor/eve/PIN`; it is not a `deps.edn` dependency, and an `eve.*` namespace resolves
-only for a requirer inside VS's own trees (`scripts/vs-wasm-leg`, THE INTERNAL EVE — on the source path, `lib_path`, and
-on the artifact's, `missing_ns`). A bump, in order:
+**The vendored eve: edits, contributions, and the version bump.** eve is VS's internal system, carried as source
+under `vendor/eve/` (its `src/`, `hosts.edn`, LICENSE, NOTICE and the adapter roots its `:vs` row names). It is declared
+in `deps.edn` under `:cohost/vendor`, never `:deps`, and `vendor/eve/PIN` records the eve commit it was last synced to,
+file by file (git blob ids). An `eve.*` namespace resolves only for a requirer inside VS's own trees
+(`scripts/vs-wasm-leg`, THE INTERNAL EVE: on the source path, `lib_path`; on the artifact's, `missing_ns`). The tool is
+cohost's `tools/vendor.py` at `deps.edn` `:cohost/vendor-tool`; `python3 scripts/vendor.py <cmd>` fetches it with
+plain git and runs it (cohost.cljc `VENDORING.md`).
 
-1. Re-vendor from an eve checkout at the commit to pin: `python3 scripts/check-vendor-eve --from <eve checkout>` (it
-   copies the tree its `hosts.edn` `:vs` row names and rewrites `PIN`); then `python3 scripts/check-vendor-eve` must
-   read `VENDOR-EVE: OK`. `VS_EVE_ROOT=<eve checkout>` runs a program against an unvendored eve first, for eve work.
-2. Commit `vendor/eve/` and `PIN` together. Re-mint eve's records (`toolchain/eve-mint toolchain/eve-closure.txt
-   records`) in the same commit — THE SERVED STREAM (below) is built from them and refuses a stale one. Run the eve probes the
-   change names (`bin/vs run specs/eve-surface/probes/{mxp,at}.vs`, `specs/macro/probes/flat1.vs`).
+- **Fix eve:** edit the files under `vendor/eve/` directly. A fix that must hold only on VS goes in a reader
+  conditional, `#?(:vs …)` (the VS reader reads `.cljc` with `:vs`; other hosts skip it). `python3 scripts/vendor.py
+  status` / `diff` show the edits against the pin.
+- **Send it upstream:** `python3 scripts/vendor.py contribute eve/eve --branch <name>` pushes the edits as one commit
+  on top of the pinned eve commit (`--patch <file>` writes it instead).
+- **Bump eve:** set `:git/sha` (and `:version`), then `python3 scripts/vendor.py sync`. Each file is merged three ways.
+  Files VS never touched take eve's new version, and edits eve already took disappear. A real clash is left with
+  conflict markers and named (exit 4). `python3 scripts/vendor.py check` must read OK. `VS_EVE_ROOT=<eve checkout>`
+  runs a program against an unvendored eve first, for eve work.
+- **Any change under `vendor/eve/`** (edit or bump) re-mints eve's records in the same commit
+  (`toolchain/eve-mint toolchain/eve-closure.txt records`). THE SERVED STREAM (below) is built from them and refuses a
+  stale one. Run the eve probes the change names (`bin/vs run specs/eve-surface/probes/{mxp,at}.vs`,
+  `specs/macro/probes/flat1.vs`).
 
 **eve vendored as records: THE SERVED STREAM (specs/eve-surface/EVE-IN-LANDING-PLAN.md E3/E4; `scripts/vs-wasm-leg`,
 THE SERVED STREAM).** eve's closure — `toolchain/eve-closure.txt`, 128 sources: eve's sources and adapters,

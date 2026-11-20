@@ -134,7 +134,7 @@ operator's "compiled with VS" (IMPL-PLAN §0), and S7's named first post-spike u
   locate` row; the same from `specs/` compiles. Delta: scoreboard 4 holds.
 
 ### E6 — The eve version bump, written down
-- `scripts/check-vendor-eve --from <eve checkout>` re-vendors at a new pin; with eve in the records, a bump must also
+- (2026-11-19: `scripts/check-vendor-eve` is retired; the bump is `deps.edn` `:cohost/vendor` + `python3 scripts/vendor.py sync`, docs/build.md.) `scripts/check-vendor-eve --from <eve checkout>` re-vendors at a new pin; with eve in the records, a bump must also
   re-mint eve's files and land. Write that as a short section of `docs/procedure.md` (or `docs/build.md`) and test it
   once by re-vendoring S2's eve commit (`aac940b`) — which is also S2's measurement (`mxp2.vs` against the new pair).
 - **Done bar:** the doc section; S2's probe rows recorded.

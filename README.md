@@ -53,5 +53,5 @@ ValueScript vendors Eve from its `deps.edn` declaration, and develops against on
 
 | | |
 |---|---|
-| [SeniorCareMarket/eve](https://github.com/SeniorCareMarket/eve) | Eve — the slab, STM and host substrate VS builds on. Pin: `e6cddc906da3620b912287f30046ffb67058ac4e` (tag `v0.9.3.2`) |
+| [SeniorCareMarket/eve](https://github.com/SeniorCareMarket/eve), vendored at `vendor/eve/` | Eve — the slab, STM and host substrate VS builds on, VS's internal system (not a dependency). Pin: `e6cddc906da3620b912287f30046ffb67058ac4e` (tag `v0.9.3.2`), declared in `deps.edn` under `:cohost/vendor`, with `vendor/eve/PIN` as the committed copy's per-file base. Fixes are made in place (VS-only ones in `#?(:vs …)`) and sent upstream with `python3 scripts/vendor.py contribute`; a bump is `:git/sha` + `python3 scripts/vendor.py sync`, which carries the fixes over (docs/build.md). `VS_EVE_ROOT` reads another Eve tree instead |
 | [johnmn3/cohost.cljc](https://github.com/johnmn3/cohost.cljc) | cohost — the multi-runtime host layer (stock Clojure on clj* hosts). Pin: `3300201819b8ee1d5b2e77ea2e41d30880dcffcf` |
