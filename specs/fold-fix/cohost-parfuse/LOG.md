@@ -816,3 +816,26 @@ cohost: claude/pensive-einstein-3n121g (45b2b36 + the comment trim + the alter-m
   and JVM Clojure 1.12.0 print the same vector (/home/user/work/pf/rx/rx.clj).
 - **Issue 5:** not fixed. Compiler files take the file mint (VS_DECOMMISSIONED_FLOW=1), as all three landings here did.
 - **Issue 6:** reader_cond_vs_feature_test passes on 0dd582b0; struct_value_test still fails 1 of 119 — OPEN.
+
+## 2026-11-20 (later) — why the emitted program is slow, the policy seam, and where the chain stopped
+
+- **The emitted program IS fused; its row path is stock.** `vs compile` of cohost_vanilla8b.vs (session route, why
+  channel on): the names table carries `vanilla-1brc/fold-chunk__line-fold1`. The probes P1 (`cohost.core/` heads) fuse
+  on builder 0dd582b0 on the windowed route and on the session route alike (2 fold helpers each, no F1-OFF). The cost
+  is per row and flat: 20,000 rows fold in 38.7–41.3 s at chunk sizes 100 / 1,000 / 5,000 / 20,000 (~2 ms a row; the
+  v500k runs' 1,018–1,080 s is the same rate). parse-tenths / parse-line / add-row call subs, parse-long, min, max, get,
+  assoc!, inc, *, =, -, str/index-of — each the STOCK core.clj definition in the emitted program (shells over the shim).
+- **The seam (cohost 1ce4fcd + b8c0d2d, policy.cljc / hosts/vs.vs):** on :vs a stock fn whose body calls
+  clojure.lang.RT / Numbers / Util is taken from the host where the host has the name (`jvm-shell?`, ~120 names of
+  core.clj 1.12.0), a :stock list kept (reader, loader, gensym, hash, the array verbs); subs, parse-*, the transient
+  verbs, sort, sort-by, reduce-kv, partition-all named; ten clojure.string natives added. NOT MEASURED: the boot's
+  counts with it, any taken name against the JVM, the program's timing.
+- **Where the chain stopped (/home/user/work/pf/chain9.sh):** boot.sh build on 0dd582b0 took THE MACRO ROUTE (the
+  session compile — cohost.io defines macros): 3,790 s, boot5.wasm 24,803,304 B. Running it traps at start, before
+  any output: `unreachable` in program/scat <- vs.core/coll-print-str-rest <- vs-pr-str <- prog--pr-str--1 <- … <-
+  rt-cs-split <- vs.core/prog-h-ns-load! <- form90. An ns form's load mark handed prog-h-ns-load! something its
+  split prints instead of a string. boot4.wasm (the lane's) was a WINDOWED compile on CP4; a session-compiled boot
+  program has not run on any pair. NOT DIAGNOSED further. Until the boot program runs there is no re-record, so the
+  seam is untested end to end.
+- Also fixed on the way: cohost policy.cljc did not read after the comment trim (07272aa cut the :vs entry's first
+  two lines; restored in b8c0d2d).
