@@ -1,0 +1,12 @@
+p21-v500k-1w             best     44.8 ms     89.6 ns/row  med     48.1  n=7/7 hash=9259dd6c5f124c92 load1@best=1.00 minfold 21 medfold 21 | MAIN rows 500000 slurp-ms 2 split-ms 0 fold-ms 21 format-ms 8
+r11-v500k-1w             best     44.0 ms     88.1 ns/row  med     47.1  n=7/7 hash=9259dd6c5f124c92 load1@best=0.92 minfold 20 medfold 21 | MAIN rows 500000 slurp-ms 2 split-ms 0 fold-ms 21 format-ms 8
+cfast-v500k-1w           best     11.1 ms     22.2 ns/row  med     11.7  n=7/7 hash=9259dd6c5f124c92 load1@best=0.92 | 
+p21-v500k-4w             best     37.2 ms     74.4 ns/row  med     45.3  n=7/7 hash=9259dd6c5f124c92 load1@best=0.92 minfold 16 medfold 19 | MAIN rows 500000 slurp-ms 1 split-ms 0 fold-ms 16 format-ms 6
+r11-v500k-4w             best     42.1 ms     84.3 ns/row  med     44.2  n=7/7 hash=9259dd6c5f124c92 load1@best=1.00 minfold 18 medfold 19 | MAIN rows 500000 slurp-ms 2 split-ms 0 fold-ms 18 format-ms 8
+cfast-v500k-4w           best     10.1 ms     20.3 ns/row  med     11.2  n=7/7 hash=9259dd6c5f124c92 load1@best=1.00 | 
+p21-m5-1w                best    126.9 ms     25.4 ns/row  med    153.8  n=7/7 hash=4ca733e3dfa80073 load1@best=1.00 minfold 103 medfold 130 | MAIN rows 5000000 slurp-ms 1 split-ms 0 fold-ms 103 format-ms 10
+r11-m5-1w                best    139.1 ms     27.8 ns/row  med    157.2  n=7/7 hash=4ca733e3dfa80073 load1@best=0.91 minfold 115 medfold 130 | MAIN rows 5000000 slurp-ms 2 split-ms 0 fold-ms 115 format-ms 8
+cfast-m5-1w              best     91.2 ms     18.2 ns/row  med     92.0  n=7/7 hash=4ca733e3dfa80073 load1@best=0.91 | 
+p21-m5-4w                best     75.5 ms     15.1 ns/row  med     85.4  n=7/7 hash=4ca733e3dfa80073 load1@best=0.92 minfold 50 medfold 60 | MAIN rows 5000000 slurp-ms 1 split-ms 0 fold-ms 50 format-ms 8
+r11-m5-4w                best     75.2 ms     15.0 ns/row  med     82.3  n=7/7 hash=4ca733e3dfa80073 load1@best=1.00 minfold 46 medfold 58 | MAIN rows 5000000 slurp-ms 2 split-ms 0 fold-ms 46 format-ms 10
+cfast-m5-4w              best     31.9 ms      6.4 ns/row  med     37.8  n=7/7 hash=4ca733e3dfa80073 load1@best=1.00 | 
