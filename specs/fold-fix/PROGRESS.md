@@ -795,3 +795,22 @@ price at venue scale remains unpriced (local @1w parity carries the
 same doubt, weaker). No fold change follows: the fold already takes
 the zero-copy path whenever the host announces it. John's 10:30 ET
 poke at the local numbers is what sent this to the venue.
+
+## 2026-11-19 ~19:50 ET — PAIR 21 ON 1brc: THE FIXES MERGED (John's order, 11:38 ET)
+
+Pair 21 = pair 18 + pair 20's fold fixes (nonl scan, take-once,
+right-sized windows) rebased onto the 1brc tip (R11 base 25537744f):
+source commits 8492106f6 + 721f9e059 cherry-picked clean (the rebased
+analyzer differs from pair 20's only by the R11-side changes; the
+convicted serial path stays out). Records + pair rebuilt at the new
+base: mint settled in one round, gate stale 0 / doubled 0, one kernel
+stale re-encoded. Pair: builder 253c5ee8243c0794, core ae1c5d83d3138767,
+kernel 4d7ebfac, runtime 7173432c. Speed gate STOPped at fastest-of-3
+1.05 and was adjudicated by interleaved medians x7 (digests verified):
+20.80 vs 20.49 = 1.015, inside tolerance — parity, the pair 18
+precedent. NK1 proof x4 exact. Build survived two deaths (one machine
+replacement, one session reaping) and a land price-guard STOP (435 s
+venue-calibrated row; raised locally like the link row before it).
+Records+pair commit f491f5893; pushed to 1brc as a fast-forward.
+The venue bar table for pair 21 itself is not run — its fixes are the
+ones #557/#560 already judged; a confirming table is a cheap follow-up.
