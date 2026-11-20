@@ -1,8 +1,8 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript.wasm",
   "artifactKind": "hostless",
-  "bytes": 17125742,
-  "sha256": "0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02",
+  "bytes": 17136555,
+  "sha256": "9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223",
   "memory": {
     "defined": true,
     "min": 263,
@@ -16,18 +16,18 @@
     "count": 2,
     "start": true,
     "memory": true,
-    "published": 28412
+    "published": 28424
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript.symtab",
-    "sha256": "08df3c3fe14fa11b0538123af7922e05e9fa25ce17d2024b1066dfa14edcd84c",
-    "rows": 9623,
-    "bytes": 500336,
-    "sigSourceDefault": 6415
+    "sha256": "c81c40bf4540c0b478a00a9f9782480b7d2a0ef42104257bcb4bf9cb67689c22",
+    "rows": 9626,
+    "bytes": 500496,
+    "sigSourceDefault": 6417
   },
   "names": {
     "file": "src/vs/kernel/wasm/valuescript.names",
-    "sha256": "2d3da124bc9ca162269db884dec3391eaf97219fe01ae67c13753370064d22ec"
+    "sha256": "013d1a2a198b6726cdd02b7eb95c63cd26e5bf792c5f4ca44590ad0941462908"
   },
   "memberNames": [
     "vs.analyzer-scope/-git-pin",
@@ -3290,6 +3290,7 @@
     "vs.core/prog-h-invalid-state",
     "vs.core/prog-h-io!",
     "vs.core/prog-h-iref-check",
+    "vs.core/prog-h-iref-refuse",
     "vs.core/prog-h-isa?",
     "vs.core/prog-h-jdouble-big",
     "vs.core/prog-h-jdouble-small",
@@ -3425,6 +3426,7 @@
     "vs.core/prog-h-ns-known?",
     "vs.core/prog-h-ns-load!",
     "vs.core/prog-h-ns-load-libs!",
+    "vs.core/prog-h-ns-meta",
     "vs.core/prog-h-ns-names",
     "vs.core/prog-h-ns-of",
     "vs.core/prog-h-ns-own",
@@ -6703,30 +6705,30 @@
   ],
   "generation": {
     "maker": "BY-FORM (vs/toolchain/records.py linkstream over the checked-in records tree vs/records, then `pairlink <template> all.rec`): the corpus taken from its records, no generation windows compiled",
-    "sourceCommit": "02adbc96f0dc6c88b7ed3c9f20a09217c415b21a",
+    "sourceCommit": "f3f936c82e490a492774023d50340f268c83c20b",
     "corpus": {
       "vs/src/vs/reader.vs": "9e22959ea6f4fbaf8562455ab86c73bf8d08709a2cd4f899dfd010970423149f",
       "vs/src/vs/ir.vs": "2e6ffef80c98d99df994aa2a39321e816f859d6db2682c38543d7737f3aa9919",
       "vs/src/vs/analyzer_scope.vs": "10d72b20b84003bfb8b73e5b9ecd8b0198f3511654e0fbc427f9638cd953977b",
-      "vs/src/vs/macros.vs": "6fcf299538bbba40bb0a46d195b40c3be65f1d29c3c133986c2eff093cf04b76",
+      "vs/src/vs/macros.vs": "e99d0d0908375a0429fd146fcdb1691dee51164b12250c04b8eb550fefec2d84",
       "vs/src/vs/analyzer.vs": "0ad609ac7808ffbc98b9dd506819094e09e1ffe05b660c7674d439602109724f",
-      "vs/src/vs/core.vs": "37fc184e28833c6a5c5c2c6855a0a1d8fe2122fa4b5d444fe82484dc9535fae7",
+      "vs/src/vs/core.vs": "0050e537778cea2b7e7877ead30e35a352a8f8e894e2b70a3be9dc339b8f5ce9",
       "vs/src/vs/jit/wasm_numtype.vs": "2ce2e1aef1534a703a669d1a2ac8ab03750199a59160eb69af268b7994230d4e",
       "vs/src/vs/jit/wasm_builder.vs": "d1df15b6ac2ad6fc391c428f3bb62085b34bc126e6bccf5d047355995f5dae43",
-      "vs/src/vs/jit_wasm.vs": "afc6c29305ffa8105873bc2c37271ed1bd70948a5546e9ab7ec1e2b83b3408d3",
+      "vs/src/vs/jit_wasm.vs": "134d8936d1736b6d8229c052df7f92f27c063330af3cbf52ed92aad2adec42d2",
       "vs/src/vs/jit/runtime_abi.vs": "1e5067d7b8f58afee2fcf89544f80a53f79b7d7408c1d375ed588678a1a91aa7",
       "vs/src/vs/compiler_utils.vs": "5204b6b763330cfd7fcdabf18651c87cb1cfa03d962e6386dbcdb6d4230363ef",
       "vs/src/vs/wasm/backend.vs": "f41fd3198e9edb8493e2785442d933bfff36db963884256a772b47dd90f2350c",
       "vs/src/vs/wasm/encode.vs": "a6148a20605ff0f5cba6c240c8be068f287943d726b7d6510b788a13ebdbd4a1"
     },
     "template": {
-      "sha256": "4eb7c3bede425484f88bd9de8b83ecf176b14e57670ef2a046f758a9370b8c42",
-      "bytes": 1851885,
+      "sha256": "3a206e030482591b6ae0e7b6a0ca4a984135dc5fe2bbb78c1d2c55c04f557826",
+      "bytes": 1851933,
       "was": "src/vs/kernel/wasm/valuescript.wasm",
-      "wasSha256": "426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3"
+      "wasSha256": "0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02"
     },
     "method": "by-form",
-    "records": 7288,
+    "records": 7291,
     "kept": [],
     "orphans": [],
     "dropped": []
