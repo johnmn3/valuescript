@@ -10,6 +10,9 @@ vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
 vs.analyzer/form-set?
 vs.analyzer/make-list
+vs.analyzer/quote-meta-build
+vs.analyzer/quote-meta-coll?
+vs.analyzer/quote-meta-nested?
 vs.analyzer/quote-meta-skip
 vs.analyzer/reader-form-meta-form
 vs.analyzer/reader-symbol

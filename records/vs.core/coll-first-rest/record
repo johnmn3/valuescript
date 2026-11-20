@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/coll-first-rest
 source src/vs/core.vs
 span sha256:6d1e01ad384dc5826f67423fd395aa30d9691ce0671fddab9d6381a1b4ef6dae 1148
+order 8
 module fn fn.wasm sha256:09a665ffd1480d3b86aa80883022e75a9a54d9c383152c057ee1f914e6ba9ad4 2400 kind=1
 leaf fn 0 "js/undefined"
 leaf fn 1 "lookup-value"
@@ -36,4 +37,4 @@ inline vs.core/-hostless-wall
 inline vs.core/coll-jsmap-tagged?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

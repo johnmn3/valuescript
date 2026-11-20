@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/class-value-node
 source src/vs/analyzer.vs
 span sha256:1aa58c7a37b3e9a569d7ab37ac18e6df5a0aa7694f08377fc5a80fb870f1a400 387
+order 82
 module fn fn.wasm sha256:da9039092aec3c8acaf35df837173286629b5f0db688e1d9266c920cd3e381f0 1011 kind=1
 leaf fn 0 "vs.analyzer-scope/-last-dot"
 leaf fn 1 "subs"
@@ -14,4 +15,4 @@ leaf fn 7 "vs.analyzer/reader-accum-push"
 leaf fn 8 "vs.analyzer-scope/form-vec-from-acc"
 inline vs.analyzer/form-vec
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

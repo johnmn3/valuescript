@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/vs-try-core
 source src/vs/analyzer.vs
 span sha256:10385fafab57ab55608ac2a533967e6e27bfd23d33b35f883aed5d0c3e27be58 2671
+order 48
 module fn fn.wasm sha256:f951eb40d336a2af4363fdeba8edee451181ea3c54c32d42ac80b9da674ceb5c 3073 kind=1
 leaf fn 0 "vs.analyzer/try-check!"
 leaf fn 1 "vs.analyzer/try-dispatch-form"
@@ -24,4 +25,4 @@ leaf fn 17 "vs.analyzer/analyze-tail"
 leaf fn 18 "vs.analyzer/reader-accum-push"
 leaf fn 19 "finally"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

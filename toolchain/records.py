@@ -195,7 +195,10 @@ def calls_to(module, names):
 # existing tag moves.
 LAYOUT_VALUE = (0, 4, 8, 12, 16, 20, 24, 28, 36, 40, 44, 48, 52)
 LAYOUT_COLLECTION = (256, 325, 32)
-PROVENANCE = ('layout ', 'minter ')
+# `order` (a unit's place in its form's run, evestream's sort) rides with them outside the digest: it is the record's
+# position, no byte of its output — MEASURED (2026-11-19): with it inside, a harvest by the next builder of a form whose
+# module bytes were unchanged read as changed output, its minter replaced instead of cut off, and the file UNVERIFIED
+PROVENANCE = ('layout ', 'minter ', 'order ')
 
 def record_digest(raw):
     """sha256 of a `record` file's bytes with its provenance lines left out (the stamps' and seals' digest)"""

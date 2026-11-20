@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/vs-analyze-expansion
 source src/vs/analyzer.vs
 span sha256:de7d992c524b19043737111a31ed8297f002528b7dca3a6a685debcb84c7ac2b 855
+order 33
 module fn fn.wasm sha256:35575755559d2ad16aaae06c9f93bdaaacc72a06f823e2168dfd0916b066e5a6 2860 kind=1
 leaf fn 0 "declare"
 leaf fn 1 "values-equal"
@@ -33,4 +34,4 @@ leaf fn 26 "vs.analyzer/vs-analyze"
 inline vs.analyzer/user-def-meta?
 inline vs.analyzer/vs-declare-lang
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

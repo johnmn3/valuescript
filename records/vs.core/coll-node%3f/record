@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/coll-node?
 source src/vs/core.vs
 span sha256:5e71d40ae7bc3d866fd8c9aa82ec6911bf7ccba1474881a1c2ca20c52c35e217 124
+order 2
 module fn fn.wasm sha256:a41af28f6fe6b5651f10b6a09c40bafa87bd496d0c15f1fc345a90634486840c 967 kind=1
 leaf fn 0 "_isCons"
 leaf fn 1 "aget"
@@ -15,4 +16,4 @@ inline vs.core/coll-chunked?
 inline vs.core/coll-cons?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc
