@@ -12534,7 +12534,9 @@
          (wasm/when (wasm/> va 0)
            (wasm/set! vn (uzp1 (vars/vr-find-str (vn_key nm))))
            (wasm/when (wasm/zero? vn) (wasm/return 0))
-           (wasm/set! r (sv_aent (wasm/- 0 va) (sv_vfn vn (wasm/- va 1)) r)))
+           (wasm/set! r (sv_aent (wasm/- 0 va)
+                                 ;; a wide rest arm (vw:, $wide_rest_def): its vfn takes six fixed; the entry keeps the true count
+                                 (sv_vfn vn (wasm/if (wasm/> (uzp1 (vars/vr-find-str (vw_key nm))) 0) 6 (wasm/- va 1))) r)))
          (wasm/set! i 30)
          (wasm/block wdone
            (wasm/loop wlp
@@ -12683,7 +12685,9 @@
            (wasm/when (wasm/bit-and (wasm/> va 0) (wasm/zero? (rd_has v)))
              (wasm/set! l (ppblk 1818850164 2))
              (wasm/i32-store (wasm/+ l 24) c)
-             (wasm/i32-store (wasm/+ l 28) (irlit (wasm/- va 1) 0 0))
+             ;; a wide rest defn (vw:) is framed six-plus-rest ($va_mark → $wide_rest_def): six fixed, not its true count
+             (wasm/i32-store (wasm/+ l 28)
+               (irlit (wasm/if (wasm/> (uzp1 (vars/vr-find-str (vw_key nm))) 0) 6 (wasm/- va 1)) 0 0))
              (wasm/set! c
                (mkcallv (mklit (wasm/i64-const "0x7261762d656b616d") (wasm/i64-const "0x6e662d6369646169") 16)
                  l)))   ;; "make-variadic-fn"
@@ -14406,6 +14410,15 @@
          (wasm/when (wasm/zero? (wasm/i32-load (wasm/+ ps 16))) (wasm/return))
          (wasm/drop
            (vars/vr-set (intern_leaf (va_key nm)) (cbox_i32 (wasm/i32-load (wasm/+ ps 16)))))
+         ;; a WIDE single-arity rest defn — `(defn f [p0 … p(n-2) & r] …)`, nine or more params — is $masplit's wide rest
+         ;; arm: re-framed at seven ($wide_rest_def) and marked vw: so $va_call packs its calls to seven and its value
+         ;; wraps at six ($sv_fix's make-variadic-fn); va: above keeps the true count for the too-few check. MEASURED before
+         ;; (pair 96a3910fdc): only the flag was cleared here, so the later $wide_def pass re-framed it as a FIXED fn of n
+         ;; params and read r positionally — `(defn dv8 [a b c d e f g h & r] [h r])`: `(dv8 0 … 7 99)` answered [7 99]
+         ;; (Clojure [7 (99)]) and `(dv8 0 … 7)` threw `nth: index out of bounds: 2`; 12 and 19 fixed the same.
+         (wasm/when (wasm/>= (wasm/i32-load (wasm/+ ps 16)) 9)
+           (wasm/drop (vars/vr-set (intern_leaf (vw_key nm)) (cbox_i32 (wasm/i32-load (wasm/+ ps 16)))))
+           (wide_rest_def f))
          (wasm/i32-store (wasm/+ f 40) 0)))
      (wasm/defn- va_n [sym]
        ;; the param count, or 0
@@ -90141,12 +90154,19 @@
      ;; the lifted frame dense. MEASURED before (pair 92b650637ab4bc06 and main's installed pair alike): `(let [g (fn [a …
      ;; i] [:new i])] (g 1 … 9))` and `(apply g (range 1 10))` threw "Wrong number of args (9)" — an eight-param literal
      ;; and a nine-param defn answered; var_optout's call-d9 / call-r9 (a ^:dynamic / ^:redef def bound to one) the same.
+     ;; A WIDE VARIADIC fn VALUE — `(fn [p0 … p(n-2) & r] body)`, eight or more fixed params (n ≥ 9 with the rest) — is
+     ;; re-framed the same way, $wide_rest_def's binding carried here: params [p0 … p5 R], body `(let [p6 (nth R 0) …
+     ;; p(n-2) (nth R n-8) r (seq (nthrest R n-7))] body)`, so $sv_vlam wraps it `(make-variadic-fn <fn> 6)` and $vfn_acc
+     ;; packs every arg from the seventh on into R — its fixed count within the pack's seven. A `recur` of the fn's own
+     ;; full count is not rewritten (as $wide_rest_def's): the frame refuses it, a compile gap, never a miscompile.
+     ;; MEASURED before (pair 96a3910fdc, `vs run` and a compiled program alike): `(apply (fn [a b c d e f g h & r] [h r])
+     ;; (range 8))` threw "Wrong number of args (8) passed to a fn", 12 and 19 fixed the same — Clojure takes 20.
      (wasm/defn- wide_lam [a]
-       (wasm/let [f 0 ps 0 n 0 np 0 b 0 i 0 r 0 rl 0 x 0 let 0]
+       (wasm/let [f 0 ps 0 n 0 np 0 b 0 i 0 r 0 rl 0 x 0 let 0 rs 0 m 0]
          (wasm/set! f (wasm/i32-load a))
          (wasm/when (wasm/zero? (pw_ok f)) (wasm/return 0))
          (wasm/when (wasm/not= (wasm/i32-load f) 1313230368) (wasm/return 0))
-         (wasm/when (wasm/i32-load (wasm/+ f 40)) (wasm/return 0))   ;; a rest param already
+         (wasm/set! rs (wasm/i32-load (wasm/+ f 40)))   ;; a rest param: the variadic reframe
          (wasm/when (wasm/i32-load (wasm/+ f 36)) (wasm/return 0))   ;; a self slot (a named fn)
          (wasm/set! ps (wasm/i32-load (wasm/+ f 24)))
          (wasm/when (wasm/zero? (irlist_p ps)) (wasm/return 0))   ;; multi-arity: $sv_alam's
@@ -90164,12 +90184,13 @@
          (wasm/set! rl (ppblk 1313623875 1))
          (wasm/i32-store (wasm/+ rl 24) r)
          (wasm/i32-store (wasm/+ np 48) rl)
-         ;; the bindings [p6 (nth r 0) …], each at p_k's own slot
+         ;; the bindings [p6 (nth r 0) …], each at p_k's own slot — for a variadic fn up to p(n-2), its rest below
          (wasm/set! b (ppblk 1818850164 (wasm/shl (wasm/- n 6) 1)))
+         (wasm/set! m (wasm/if rs (wasm/- n 1) n))
          (wasm/set! i 6)
          (wasm/block d1
            (wasm/loop l1
-             (wasm/br-if d1 (wasm/>= i n))
+             (wasm/br-if d1 (wasm/>= i m))
              (wasm/set! rl (ppblk 1313623875 1))
              (wasm/i32-store (wasm/+ rl 24) (wasm/i32-load (wasm/+ (wasm/i32-load (wasm/+ (wasm/+ ps 24) (wasm/shl i 2))) 24)))
              (wasm/i32-store (wasm/+ (wasm/+ b 24) (wasm/shl (wasm/- i 6) 3)) rl)
@@ -90181,7 +90202,22 @@
              (wasm/i32-store (wasm/+ (wasm/+ b 28) (wasm/shl (wasm/- i 6) 3)) (mkcallv (mklit 6845550 0 3) x))   ;; "nth"
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l1)))
-         (wide_recur (wasm/i32-load (wasm/+ f 28)) n)
+         (wasm/if rs
+           (wasm/do
+             ;; the fn's own rest param r at R's tail: (seq (nthrest R n-7)), nil when nothing is left
+             (wasm/set! rl (ppblk 1313623875 1))
+             (wasm/i32-store (wasm/+ rl 24) (wasm/i32-load (wasm/+ (wasm/i32-load (wasm/+ (wasm/+ ps 24) (wasm/shl (wasm/- n 1) 2))) 24)))
+             (wasm/i32-store (wasm/+ (wasm/+ b 24) (wasm/shl (wasm/- n 7) 3)) rl)
+             (wasm/set! rl (ppblk 1313623875 1))
+             (wasm/i32-store (wasm/+ rl 24) r)
+             (wasm/set! x (ppblk 1818850164 2))
+             (wasm/i32-store (wasm/+ x 24) rl)
+             (wasm/i32-store (wasm/+ x 28) (irlit (wasm/- n 7) 0 0))
+             (wasm/set! x (mkcallv (mklit (wasm/i64-const "0x7473657268746e") 0 7) x))   ;; "nthrest"
+             (wasm/set! rl (ppblk 1818850164 1))
+             (wasm/i32-store (wasm/+ rl 24) x)
+             (wasm/i32-store (wasm/+ (wasm/+ b 28) (wasm/shl (wasm/- n 7) 3)) (mkcallv (mklit 7431539 0 3) rl)))   ;; "seq"
+           (wide_recur (wasm/i32-load (wasm/+ f 28)) n))
          (wasm/set! let (ppblk 1313621332 2))   ;; IRLet [bindings body]
          (wasm/i32-store (wasm/+ let 24) b)
          (wasm/i32-store (wasm/+ let 28) (wasm/i32-load (wasm/+ f 28)))
