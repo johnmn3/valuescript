@@ -50,6 +50,7 @@ WASMTIME = ["wasmtime", "run", "-W", "threads=y", "-W", "shared-memory=y", "-W",
 OUT = os.path.join(VS, "src/vs/repl/vocab.vs")
 ARGLISTS = os.path.join(HERE, "arglists.tsv")
 EXPAND = 5
+VS_MAX_FIXED = 7
 # char-escape-string / char-name-string are clojure.core's maps (UP1 A1), values with no arglists
 KEPT_VALUES = {"System/currentTimeMillis", "sleep", "uuid", "vswap!", "char-escape-string", "char-name-string"}
 # VS's own arities where they differ from Clojure's: `bytes` builds a byte string from any number of parts (bytes and
@@ -344,7 +345,12 @@ def wrapper(name, arglists):
     rest_at = None
     if var:
         r = min(var)
-        top = max([r + EXPAND] + fixed)
+        # the `& more` arm's fixed params stay within VS_MAX_FIXED, the most a variadic fn VALUE is served with
+        # (program_runtime.vs vfn_acc packs its fixed args and the rest into one 4-8-slot pack: nf <= 7). MEASURED before
+        # (2026-11-20, pair 96a3910fdc): the arm at EXPAND alone reached 8 fixed params for 42 names (`concat`, `str`,
+        # `list` …), and every call of those with 8 or more args — a syntax-quote of 8 parts calls `concat` — threw
+        # `Wrong number of args (8) passed to a fn` (stock core.clj's assert-args, so its if-let, when-let …).
+        top = max([min(r + EXPAND, VS_MAX_FIXED - 1)] + fixed + [r - 1])
         arities = sorted(set(fixed) | set(range(r, top + 1)))
         rest_at = top + 1
     arms = []
