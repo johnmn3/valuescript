@@ -38,7 +38,7 @@ step mint-universe 3600 bash -c 'cd "$1" && python3 vs/toolchain/mint-records "$
 # ── a :redef macro image of the new records, then eve's closure ──
 rm -rf $M/records; cp -a $R $M/records
 step dev-stream 600 bash -c 'cd "$1" && python3 vs/toolchain/records.py linkstream vs/records "$2"' _ "$M" "$D/dev-stream" || die "dev linkstream: $(grep -a STALE $D/dev-stream.log | head -3 | tr '\n' '|' | cut -c1-300)"
-step dev-link 2400 bash -c 'cd "$1" && BYFORM_LINK_POLICY=redef KERNEL_KEYSTREAM=1 vs/toolchain/byform-link "$2" "$3"' _ "$M" "$D/dev" "$D/dev-stream" || die "dev link"
+step dev-link 2400 bash -c 'cd "$1" && VS_DECOMMISSIONED_FLOW=1 BYFORM_LINK_POLICY=redef KERNEL_KEYSTREAM=1 vs/toolchain/byform-link "$2" "$3"' _ "$M" "$D/dev" "$D/dev-stream" || die "dev link"
 [ -s $D/dev/byform.wasm ] || die "no macro image"; say "macro image $(sha $D/dev/byform.wasm)"
 step eve-mint 5400 env VS_CLI_SESSION_IMAGE=$D/dev/byform.wasm bash -c 'cd "$1" && bash vs/toolchain/eve-mint vs/toolchain/eve-closure.txt "$2" "$3"' _ "$M" "$R" "$D/eve-work" || die "eve-mint: $(grep -a '^E ' $D/eve-mint.log | head -3 | tr '\n' '|' | cut -c1-300)"
 step records-check 600 bash -c 'cd "$1" && python3 vs/toolchain/records.py check "$2"' _ "$M" "$R"

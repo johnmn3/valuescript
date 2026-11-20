@@ -1,5 +1,7 @@
 #!/bin/bash
 # r12-resume.sh — r12-build.sh from the macro image on (its ports + universe mint are in /home/user/w/runs/r12/records; the universe mint's own check reads the eve-closure records stale until eve-mint re-mints them).
+# VS_DECOMMISSIONED_FLOW=1 on the :redef link: eve-mint needs a macro image of the RE-MINTED records (a landing's re-mint after a
+# main merge, not a lane's per-change relink — the flow byform-link decommissions).
 # r12-build.sh — R12 = main merged into the race lineage (R11 + pair 21). One driver, stops at the first failure:
 # mint root (the worktree copied, main's kernel/runtime for the mints) → re-encode boot / program_runtime / vars →
 # universe mint (the 13 corpus files; their old records dropped first — no zombies, no doubles) → a :redef macro image
@@ -19,7 +21,7 @@ K=$M/src/vs/kernel/wasm; W2W="--enable-threads --enable-exceptions --enable-mult
 say "R12 RESUME from the macro image; records $R"
 rm -rf $M/records; cp -a $R $M/records
 step dev-stream 600 bash -c 'cd "$1" && python3 vs/toolchain/records.py linkstream vs/records "$2"' _ "$M" "$D/dev-stream" || die "dev linkstream: $(grep -a STALE $D/dev-stream.log | head -3 | tr '\n' '|' | cut -c1-300)"
-step dev-link 2400 bash -c 'cd "$1" && BYFORM_LINK_POLICY=redef KERNEL_KEYSTREAM=1 vs/toolchain/byform-link "$2" "$3"' _ "$M" "$D/dev" "$D/dev-stream" || die "dev link"
+step dev-link 2400 bash -c 'cd "$1" && VS_DECOMMISSIONED_FLOW=1 BYFORM_LINK_POLICY=redef KERNEL_KEYSTREAM=1 vs/toolchain/byform-link "$2" "$3"' _ "$M" "$D/dev" "$D/dev-stream" || die "dev link"
 [ -s $D/dev/byform.wasm ] || die "no macro image"; say "macro image $(sha $D/dev/byform.wasm)"
 step eve-mint 5400 env VS_CLI_SESSION_IMAGE=$D/dev/byform.wasm bash -c 'cd "$1" && bash vs/toolchain/eve-mint vs/toolchain/eve-closure.txt "$2" "$3"' _ "$M" "$R" "$D/eve-work" || die "eve-mint: $(grep -a '^E ' $D/eve-mint.log | head -3 | tr '\n' '|' | cut -c1-300)"
 step records-check 600 bash -c 'cd "$1" && python3 vs/toolchain/records.py check "$2"' _ "$M" "$R"
