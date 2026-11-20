@@ -940,3 +940,28 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   after the boot: `(def-aset aset-int3 setInt int)` defines, `(aset-int3 a 0 7)` then `(aget a 0)` -> 7, and
   add-doc-and-meta applies. **Fix (cohost boot.cljc scan-macros!):** a host-known macro var gets :macro when it lacks it.
   boot14 rebuilding (3:00 PM ET).
+
+### 3:28 PM ET — CORRECTION of the 3:00 entry: :macro on these vars breaks the boot whoever sets it
+- boot14 (REPL change reverted; cohost scan-macros! marking host-known macro vars :macro, 4729a88): **58 errors**, the
+  same set as boot13. So the 3:00 entry's attribution to the REPL change was wrong: setting :macro at all — at the
+  defmacro's eval or in cohost's scan — sends every stock macro call to the analyzer as a user macro. In boot12 (no
+  :macro) if-let, when-let, binding, doseq … work only because the bare heads name VS's BUILT-IN macros; with :macro the
+  analyzer takes cohost's stock definitions, and expanding stock if-let fails in assert-args with `Wrong number of args
+  (8) passed to a fn` (not a VS apply limit: apply of 7, 8, 9 args to a variadic fn, and to ([&form &env & pairs]),
+  answer right in the same REPL). The hand-marked test of 3:00 marked two vars after the boot, which is why it passed.
+  NOT diagnosed further. The scan-macros! change is reverted.
+- The measured best: boot12 + load as a host name = **26 errors**, every one a top-level call of a macro VS has no
+  built-in of (add-doc-and-meta ×18: doc meta on core's dynamic vars; def-aset ×8: aset-int … aset-char). The vanilla 1BRC
+  program reads none of them. chain10 runs on boot12 (3:30 PM ET).
+
+### 3:30–3:45 PM ET — item 4 started on boot12: the row path is the host's; the program did not load (ns metadata)
+- chain10 on boot12 (+ load as a host name): BOOT **{:ok 396 :replaced 61 :host 190 :skipped 137 :error 26}**, and
+  every row-path name is cohost.core's HOST value — subs parse-long min max get assoc! inc = - persistent! transient
+  conj! + < count nth — except `*` (STOCK).
+- `cohost.boot/eval-str` of vanilla_stream.vs then threw at its ns form: `"reset-meta!: not a reference"`. Stock `ns`
+  resets its name's metadata ((.resetMeta (Namespace/find 'n) m)), the shim hands it to VS's reset-meta!, and VS's
+  reset-meta! / alter-meta! refuse a namespace (re-derived in a bare REPL: `(reset-meta! (find-ns 'user) {:a 1})`).
+  Two VS defects, both OPEN: no namespace metadata, and core.vs prog--reset-meta!--2 throws a bare STRING, which
+  `(catch Throwable e …)` does not catch (the record script's try let it through; eval-str answered nil, 775 events,
+  one module). Fix on cohost's side: shim -resetMeta keeps no metadata on a :vs namespace (a run-time alter-var-root
+  could not reach it: the boot's dispatchers hold the fn). boot15 building with it (3:43 PM ET).
