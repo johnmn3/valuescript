@@ -193,8 +193,12 @@ def calls_to(module, names):
 # box's mark words (+8 'UPA2', +12, its long at +24: backend.vs d-lng-of / jit_wasm.vs w5-emit-lng-of). MEASURED: 250 of
 # eve's records were `other=` (8 · 12 · 20 · 36 · 40 · 44 · 48) and none of the thirteen's 5,973 bakes any of them, so no
 # existing tag moves.
-LAYOUT_VALUE = (0, 4, 8, 12, 16, 20, 24, 28, 36, 40, 44, 48, 52)
-LAYOUT_COLLECTION = (256, 325, 32)
+# RACE-NK (2026-11-20, the main merge's re-mint): six `__line-fold1` records of the race's F1 line fold (clojure.lang.Murmur3
+# char-units, eve.net.ed25519 mod-l, java.lang.Object string-hash, java.lang.String units) bake 328 · 332 · 336 — words
+# beside 325, the HAMT root's payload; which family owns them is not yet read, so they sit in BOTH (a record tagged with
+# both re-mints on either family's change — the conservative tag).
+LAYOUT_VALUE = (0, 4, 8, 12, 16, 20, 24, 28, 36, 40, 44, 48, 52, 328, 332, 336)
+LAYOUT_COLLECTION = (256, 325, 32, 328, 332, 336)
 # `order` (a unit's place in its form's run, evestream's sort) rides with them outside the digest: it is the record's
 # position, no byte of its output — MEASURED (2026-11-19): with it inside, a harvest by the next builder of a form whose
 # module bytes were unchanged read as changed output, its minter replaced instead of cut off, and the file UNVERIFIED
