@@ -1,0 +1,14 @@
+vs-record 1
+name eve.list/EveList--vs-new
+source vendor/eve/src/eve/list.cljc
+span sha256:5e684615a8b61a60f40755f8b45909846fc4723a3d9102de42d930cd941719ce 3756
+order 1010109
+module fn fn.wasm sha256:4f1ec320a595cec2440f5ebfd46853be13dd963ec70d587bf28a3d31209a0755 554 kind=1 arity=66
+leaf fn 0 "eve.list/EveList--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay-466857137"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-dbl-bits"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,44 @@
+vs-record 1
+name eve.atom/heartbeat-stale?
+source vendor/eve/src/eve/atom.cljc
+span sha256:fd4ac9866b651634cfc203e9b54c1b6ea903a62c127ce8027fde1581e977ce02 428
+module meta meta.wasm sha256:27ffb79fc2d027f87b4b79d3ff1d0d538afeb94e0cad5b7d7dd56abd39573a32 840 kind=0
+module fn fn.wasm sha256:4fccecda90a54451f5fbf82d8eebc497ebe3993b7419ee0f1f968f8f99438e94 1438 kind=1 arity=66
+leaf meta 0 "eve.atom/heartbeat-stale?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01heartbeat-stale?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True if slot-idx's heartbeat is older than HEARTBEAT_TIMEOUT_MS."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01root-r"
+leaf meta 12 "\x01slot-idx"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 3 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 7 "vs.core/rt-ptab-call2"
+leaf fn 8 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+leaf fn 9 "vs.core/num-neg?"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "System/currentTimeMillis"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf fn 14 "vs.core/num-gt"
+inline eve.atom/worker-slot-offset
+inline eve.mem/-load-i32
+inline eve.process/now-ms
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

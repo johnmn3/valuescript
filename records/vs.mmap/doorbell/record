@@ -1,0 +1,23 @@
+vs-record 1
+name vs.mmap/doorbell
+source src/vs/mmap.vs
+span sha256:9584f7f87e9642efc26b8ffac9957415269bc9094a6f31f54a75a1cdd88587a1 76
+order 1008439
+module fn fn.wasm sha256:94354ad5f2ef98bb7c99ae635579ffdce99d3df771d0c09ab66fc00f7ba0d8a4 1314 kind=1 arity=64
+leaf fn 0 "vs.mmap/-doorbell"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "VS_EVE_DOORBELL"
+leaf fn 4 "System/getenv"
+leaf fn 5 "vs.mmap: no embedder serves the doorbell \xe2\x80\x94 run the program under vs-eve-host (vs/hosts/eve-mmap)"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "parse-long"
+leaf fn 10 "mmap/load-i32"
+leaf fn 11 "values-not-equal"
+leaf fn 12 "vs.mmap: the doorbell is not served (version word is not 1)"
+leaf fn 13 "\x02:doorbell"
+leaf fn 14 "reset!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

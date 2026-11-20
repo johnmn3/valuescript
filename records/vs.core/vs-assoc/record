@@ -1,16 +1,12 @@
 vs-record 1
 name vs.core/vs-assoc
 source src/vs/core.vs
-span sha256:d4cfd9020da5ef515522ae73374a47d0dc0f3d1328f1349f60a919ef8f358c42 691
-module fn fn.wasm sha256:e851c7dcf6a16d30f10b8334649f695c042bcf11e881b6c1691cf60568f93140 1108 kind=1
-leaf fn 0 "alength"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/-c2-assoc3"
-leaf fn 3 "vs.core/am-assoc-arm"
-leaf fn 4 "vs.core/array-map-assoc-rest"
-leaf fn 5 "vs.core/assoc-slab-arm"
-leaf fn 6 "vs.core/assoc-fallback"
-leaf fn 7 "lookup-value"
-leaf fn 8 "apply"
-layout value collection
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+span sha256:46586c4585186c60c03dccd97f69da6db166b96cf823360144611a1bb9c0623e 291
+module fn fn.wasm sha256:4d434c8e0c38396ed8594915f7da993858bc5c737ee79dfbaa75fc637fb2e8e1 656 kind=1
+leaf fn 0 "vs.core/prog--assoc--3"
+leaf fn 1 "vs.core/prog--seq"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/prog--first"
+leaf fn 4 "vs.core/prog--next"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

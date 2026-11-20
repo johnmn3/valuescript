@@ -1,0 +1,10 @@
+vs-record 1
+name clo-f449eb1797833c11
+source vendor/eve/src/eve/net/u64.cljc
+span sha256:dad50927fc6a81444fd7b7946f6e23b00134140a089eaa46159930f48038e3d7 183
+order 1010876
+module clo-f449eb1797833c11 clo-f449eb1797833c11.wasm sha256:7aae9959ce8eb574ed07a8e27b7f3aea82f634c3478684194a335482814effc5 443 kind=1 cid=clo-f449eb1797833c11 capc=0 argc=1 arity=65
+leaf clo-f449eb1797833c11 0 "vs.core/num-quot"
+leaf clo-f449eb1797833c11 1 "vs.core/num-mod"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

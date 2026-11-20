@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Random/-p48
+source src/java/util/Random.vs
+span sha256:01397229f84e528fb922564e7cdc9979a3efd7ca30aa6bd42465fb619a899a79 26
+module value value.wasm sha256:ba2c5ff40501e13475fc946eb6ad5c4cec30dcef5645472e6c09d9a95bdcd0c4 511 kind=2
+leaf value 0 "java.util.Random/-p48"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

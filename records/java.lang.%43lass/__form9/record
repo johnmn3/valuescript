@@ -1,0 +1,60 @@
+vs-record 1
+name java.lang.Class/__form9
+source src/java/lang/Class.vs
+span sha256:26b82d12d810aa6614b4ecf2bdd9355addfefd7c62df78a02bf0c3945a4b41cb 1714
+module meta meta.wasm sha256:8836d5933e65f5aa7cfbc491bd8ab07b2b57ea0d493e25e17576de6bb4be9657 1559 kind=0
+leaf meta 0 "java.lang.Class"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "java.io.Serializable"
+leaf meta 6 "getName"
+leaf meta 7 "clo-5dff787d370fe482"
+leaf meta 8 "getTypeName"
+leaf meta 9 "getCanonicalName"
+leaf meta 10 "clo-bf16dcac02d05770"
+leaf meta 11 "getSimpleName"
+leaf meta 12 "clo-42511ead728c7140"
+leaf meta 13 "getPackageName"
+leaf meta 14 "clo-1495229049feedb4"
+leaf meta 15 "isInstance"
+leaf meta 16 "clo-43c36020bea1f415"
+leaf meta 17 "isAssignableFrom"
+leaf meta 18 "clo-3fee98fddcc7f4c5"
+leaf meta 19 "getSuperclass"
+leaf meta 20 "clo-cbcb0efb5f98d60c"
+leaf meta 21 "getInterfaces"
+leaf meta 22 "clo-5fbd44b656610ada"
+leaf meta 23 "isInterface"
+leaf meta 24 "clo-6b725c16f7f05db1"
+leaf meta 25 "isArray"
+leaf meta 26 "clo-e96a4f9622b37fa4"
+leaf meta 27 "isPrimitive"
+leaf meta 28 "isEnum"
+leaf meta 29 "isAnnotation"
+leaf meta 30 "isRecord"
+leaf meta 31 "getComponentType"
+leaf meta 32 "clo-fbc315dde97e9c86"
+leaf meta 33 "cast"
+leaf meta 34 "clo-669bda1da7c4a4d7"
+leaf meta 35 "desiredAssertionStatus"
+leaf meta 36 "toString"
+leaf meta 37 "clo-7bd96c7edade5b5f"
+leaf meta 38 "hashCode"
+leaf meta 39 "clo-ccc597d227ae3e8e"
+leaf meta 40 "equals"
+leaf meta 41 "clo-ace59c53e86c727e"
+leaf meta 42 "vs.core/rt-kvmap-own"
+leaf meta 43 "zipmap"
+leaf meta 44 "vs.interop/register-class!"
+inline java.lang.Class/cast!
+inline java.lang.Class/class-name
+inline java.lang.Class/interface?
+inline java.lang.Class/simple-name
+inline java.lang.Class/superclass
+inline vs.interop/class-info
+inline vs.interop/instance-of?
+inline vs.interop/subclass?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

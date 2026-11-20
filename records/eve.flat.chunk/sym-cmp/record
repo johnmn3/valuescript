@@ -1,0 +1,54 @@
+vs-record 1
+name eve.flat.chunk/sym-cmp
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:0beeafe27a5b0cebe2fb7fd10b76ff653adc841c9d262b4a0ee30c60a968806f 420
+module meta meta.wasm sha256:79fb6e9a2a959bca6f166a842ac728636e458bdc2ef98b56a45b0dc323b40ec1 854 kind=0
+module fn fn.wasm sha256:bc20f4bccc0deff2bd7e9adb826ef0cd539fb977bbe2bb307ece8cb17df8c34a 7820 kind=1 arity=68
+leaf meta 0 "eve.flat.chunk/sym-cmp"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sym-cmp"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "body-cmp of symbol code c's symbol-table entry against key k."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01c"
+leaf meta 13 "\x01k"
+leaf meta 14 "\x01kb"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "\x02:vs-lay--1075100881"
+leaf fn 2 "vs.core/rt-slot-ref"
+leaf fn 3 "\x02:b"
+leaf fn 4 "vs.core/rt-field"
+leaf fn 5 "\x02:wide?"
+leaf fn 6 "eve.flat-io/u32"
+leaf fn 7 "eve.flat-io/u16"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.core/num-long"
+leaf fn 12 "vs.core/num-ulong"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "vs.core/num-int"
+leaf fn 15 "aget"
+leaf fn 16 "vs.core/num-band"
+leaf fn 17 "string?"
+leaf fn 18 "=="
+leaf fn 19 "eve.flat-io/key-cmp"
+leaf fn 20 "vs.core/num-lt"
+leaf fn 21 "alength"
+leaf fn 22 "eve.flat-io/hb"
+leaf fn 23 "vs.core/num-gt"
+inline eve.flat.chunk/body-cmp
+inline eve.flat.chunk/off-at
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

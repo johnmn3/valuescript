@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-emit-rung
 source src/vs/wasm/backend.vs
-span sha256:12672324d8b54a011b4e80792b1979a5123a4972c6005dcb860ba37bc8dc7b76 1621
-module fn fn.wasm sha256:21d1579c9ab43eb59297711c020146cb469a96c333adc0e75cf75e013eaf9b37 4207 kind=1
+span sha256:177cde0e8800f3db79955a43424f229799a6186dd40991af934ddac9f4d14ea3 1392
+module fn fn.wasm sha256:2274f506aa0cf80394aaad99d7a1741929bb543f5c9a440d0120f927d6de89e8 4016 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x01wasm\x00i64-extend-i32-s"
@@ -25,30 +25,29 @@ leaf fn 18 "vs.jit-wasm/w6-valtype"
 leaf fn 19 "vs.wasm.backend/vt-kw"
 leaf fn 20 "vs.wasm.backend/d-emit-test"
 leaf fn 21 "vs.wasm.backend/d-emit-rung"
-leaf fn 22 "vs.wasm.backend/d-rung-boxed-long"
-leaf fn 23 "vs.compiler-utils/dsl-list6"
-leaf fn 24 "vs.wasm.backend/d-rung-let"
-leaf fn 25 "vs.wasm.backend/d-emit-loop-at"
-leaf fn 26 "vs.compiler-utils/pair-form"
-leaf fn 27 "vs.wasm.backend/gap-mode"
-leaf fn 28 "lookup-value"
-leaf fn 29 "deref"
-leaf fn 30 "vs.wasm.backend/gap-why-mode"
-leaf fn 31 "VS_UNI_FRAME"
-leaf fn 32 "System/getenv"
-leaf fn 33 "why"
-leaf fn 34 "reset!"
-leaf fn 35 "UNI-GAP"
-leaf fn 36 "w5-emit-rung: a node the rung does not carry"
-leaf fn 37 "println"
-leaf fn 38 "vs.jit-wasm/emit-gap"
-leaf fn 39 "\x02:dsl-gap"
-leaf fn 40 "vs.core/rt-kvmap-own"
-leaf fn 41 "throw-error"
-leaf fn 42 "w5-emit-rung: the operand's class is not the target's"
+leaf fn 22 "vs.compiler-utils/dsl-list6"
+leaf fn 23 "vs.wasm.backend/d-rung-let"
+leaf fn 24 "vs.wasm.backend/d-emit-loop-at"
+leaf fn 25 "vs.compiler-utils/pair-form"
+leaf fn 26 "vs.wasm.backend/gap-mode"
+leaf fn 27 "lookup-value"
+leaf fn 28 "deref"
+leaf fn 29 "vs.wasm.backend/gap-why-mode"
+leaf fn 30 "VS_UNI_FRAME"
+leaf fn 31 "System/getenv"
+leaf fn 32 "why"
+leaf fn 33 "reset!"
+leaf fn 34 "UNI-GAP"
+leaf fn 35 "w5-emit-rung: a node the rung does not carry"
+leaf fn 36 "println"
+leaf fn 37 "vs.jit-wasm/emit-gap"
+leaf fn 38 "\x02:dsl-gap"
+leaf fn 39 "vs.core/rt-kvmap-own"
+leaf fn 40 "throw-error"
+leaf fn 41 "w5-emit-rung: the operand's class is not the target's"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 layout value collection
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -5,7 +5,7 @@ span sha256:89586d2075113b624ae037f0184bd54f46a06e83308f07b4acb128379b78935d 868
 module fn fn.wasm sha256:d464cbb036f076a4ebdcafef3c414cf9d94e4a682c7d4b1a75fb81969dae20f5 1400 kind=1
 module clo-41366bcee676d15f clo-41366bcee676d15f.wasm sha256:7275eebf841b2b1646884d8cb24ce62d6819f8203a57f4e9af67c5454161e62e 1317 kind=1 cid=clo-41366bcee676d15f capc=1 argc=1
 module clo-ec518a0e16e60199 clo-ec518a0e16e60199.wasm sha256:b3b2ebba7e8e9a5a7fe2177d611439e6c9b021805dc360269d8789796734b85b 1132 kind=1 cid=clo-ec518a0e16e60199 capc=1 argc=1
-module clo-cf055d2dd0eabaef clo-cf055d2dd0eabaef.wasm sha256:6a9dfc9ee99d49a2723dc538771b8363c182016c1ae0cf9bd3536f683e3f6049 350 kind=1 cid=clo-cf055d2dd0eabaef capc=0 argc=1
+module clo-cf055d2dd0eabaef clo-cf055d2dd0eabaef.wasm sha256:d75b6f1e4b7345b33ced37f0d3a293e87055222adfc50fef3cd237db15bf88d9 1270 kind=1 cid=clo-cf055d2dd0eabaef capc=0 argc=1
 leaf fn 0 "vs.core/prog-h-kv"
 leaf fn 1 "vs.core/prog--seq"
 leaf fn 2 "vs.core/rt-map0"
@@ -52,10 +52,25 @@ leaf clo-ec518a0e16e60199 10 "throw-error"
 leaf clo-ec518a0e16e60199 11 "vs.core/rt-accnew"
 leaf clo-ec518a0e16e60199 12 "vs.core/rt-accpush"
 leaf clo-ec518a0e16e60199 13 "vs.core/rt-acclist"
-leaf clo-cf055d2dd0eabaef 0 "vs.core/prog-h-str1"
+leaf clo-cf055d2dd0eabaef 0 "vs.core/rt-map?"
+leaf clo-cf055d2dd0eabaef 1 "vs.core/prog-h-uuid?"
+leaf clo-cf055d2dd0eabaef 2 "\x02:uuid"
+leaf clo-cf055d2dd0eabaef 3 "vs.core/rt-nil"
+leaf clo-cf055d2dd0eabaef 4 "vs.core/-c2-get3"
+leaf clo-cf055d2dd0eabaef 5 "vs.core/prog-h-str-object"
+leaf clo-cf055d2dd0eabaef 6 "vs.core/rt-nil?"
+leaf clo-cf055d2dd0eabaef 7 "vs.core/prog-h-hier-class?"
+leaf clo-cf055d2dd0eabaef 8 "class "
+leaf clo-cf055d2dd0eabaef 9 "\x02:name"
+leaf clo-cf055d2dd0eabaef 10 "vs.core/rt-str1"
+leaf clo-cf055d2dd0eabaef 11 "vs.core/rt-scat"
+leaf clo-cf055d2dd0eabaef 12 "vs.core/prog-h-struct?"
+leaf clo-cf055d2dd0eabaef 13 " vs-struct-print"
+leaf clo-cf055d2dd0eabaef 14 "vs.core/prog-h-struct-call"
 inline vs.core/prog--keys--1
 inline vs.core/prog--keyword--2
 inline vs.core/prog--list--2
 inline vs.core/prog--symbol--2
+inline vs.core/prog-h-str1
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

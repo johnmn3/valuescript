@@ -1,30 +1,13 @@
 == fn
 vs-pos 1 relative
 341 2 2 14 2 37
-355 2 -35 9 -35 17
-357 2 -17 31 -17 44 vs.jit-wasm/w9e-none?
-422 2 -31 15 -31 23
-435 2 -17 31 -17 44 vs.jit-wasm/w9e-none?
-440 2 -12 24 -12 46
-492 2 -17 31 -17 44 vs.jit-wasm/w9e-none?
-494 2 -15 33 -15 54 vs.jit-wasm/w9e-none?
-522 2 -24 13 -24 53 or
-535 2 -15 33 -15 54 vs.jit-wasm/w9e-none?
-540 2 -41 30 -41 50 vs.jit-wasm/ir-count
-552 2 -11 17 0 59
-557 2 -41 30 -41 50 vs.jit-wasm/ir-count
-591 2 -15 33 -15 54 vs.jit-wasm/w9e-none?
-601 2 -22 20 -22 43
-614 2 -15 33 -15 54 vs.jit-wasm/w9e-none?
-628 2 -35 9 -35 17
-635 2 -15 33 -15 54 vs.jit-wasm/w9e-none?
-642 2 -14 13 0 61
-654 2 -32 17 -32 35 vs.jit-wasm/w9e-w2-args-of
-667 2 -29 13 -25 82
-672 2 -15 33 -15 54 vs.jit-wasm/w9e-none?
-679 2 -31 15 -31 23
-684 2 -15 33 -15 54 vs.jit-wasm/w9e-none?
+355 2 2 3 3 58
+357 2 -48 29 -48 57 vs.jit-wasm/w9e-w2-local?
+361 2 -1 37 -1 95
+362 2 3 9 3 25 vs.jit-wasm/w9e-none?
+369 2 -3 39 -3 47
+371 2 3 9 3 25 vs.jit-wasm/w9e-none?
 696 2 3 5 3 57
-703 2 -24 9 0 63
+703 2 -1 86 -1 93
 712 2 3 5 3 57
 713 0 0 0 0 0

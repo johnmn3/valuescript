@@ -2,6 +2,6 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-pow2
 source src/vs/jit/wasm_builder.vs
 span sha256:43d8eb690582fafe6f455561c41a7a0c23e6f9c71907fe1668ff63b86627ca84 189
-module fn fn.wasm sha256:1e4c941235aa9c1abbfe1249cfa51a13d30430285cd6a4f449d077daa2b6f52a 644 kind=1
+module fn fn.wasm sha256:e6583a2fd824361f1b4407db8c6972beb6622c5b55d2f0dd7f6c659f885d8a7c 644 kind=1
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,12 @@
+clojure.core/merge
+eve.net.u64/xor
+eve.net.xxh3/fold64
+eve.net.xxh3/r64
+eve.net.xxh3/s64
+list
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

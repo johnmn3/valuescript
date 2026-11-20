@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.Double/limbs-divmod-1e9
+source src/java/lang/Double.vs
+span sha256:e30f28ea601e0b6835a7e0e90f636d296ea6b9bb2803b3e184dd3b39245b6fe4 649
+order 1007029
+module fn fn.wasm sha256:7b111a253e54f97defe06a450d79016c170d6c09adeb580a00c133ad404e1fdf 1679 kind=1 arity=65
+leaf fn 0 "count"
+leaf fn 1 "vec"
+leaf fn 2 "nth"
+leaf fn 3 "quot"
+leaf fn 4 "less-than"
+leaf fn 5 "values-not-equal"
+leaf fn 6 "assoc"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

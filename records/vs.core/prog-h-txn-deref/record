@@ -2,15 +2,19 @@ vs-record 1
 name vs.core/prog-h-txn-deref
 source src/vs/core.vs
 span sha256:ca5370691fbe7d409ce86ea221da24fcf3b23398a3eba473425c6c0efc95eafd 95
-module fn fn.wasm sha256:30e8e5b90912d04e0fb16a65bbd53e010b60b7462b21eb6939932477871460ec 802 kind=1
+module fn fn.wasm sha256:476085d98c2218973e30933e131b0e27afa75bd8cd81e089c89c2382a030480a 1213 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "ref"
 leaf fn 5 "values-equal"
-leaf fn 6 "vs.core/prog-h-txn-val"
-leaf fn 7 "js/kr.runtime_deref"
+leaf fn 6 "vs.core/rt-seqat"
+leaf fn 7 "vs.core/rt-seqn"
+leaf fn 8 "vs.core/rt-ident?"
+leaf fn 9 "vs.core/rt-atom-peek"
+leaf fn 10 "js/kr.runtime_deref"
 inline vs.core/prog-h-ref?
+inline vs.core/prog-h-txn-val
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

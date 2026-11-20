@@ -2,16 +2,28 @@ vs-record 1
 name vs.core/prog-h-lzstep
 source src/vs/core.vs
 span sha256:306310f82fb8cd2423689e92b14678d2596d71fab3edf6e90457e5f9e21ef6a3 224
-module fn fn.wasm sha256:21febe37bb553621c9449cc40073d6ab100ccff9e4c93104a0ca53b54fee4081 1071 kind=1
+module fn fn.wasm sha256:8436e2a15a0ca34e7ea33cebd387d3c9f0c3fe77129655b488ce3a551fdfaa4f 1709 kind=1
 leaf fn 0 "vs.core/rt-lzv"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-cell?"
-leaf fn 3 "vs.core/prog-h-lzitems"
-leaf fn 4 "vs.core/rt-lix"
-leaf fn 5 "vs.core/rt-hof-len"
-leaf fn 6 "vs.core/rt-seqkind"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/prog-h-lzix"
+leaf fn 3 "vs.core/rt-lazy?"
+leaf fn 4 "vs.core/rt-seqkind"
+leaf fn 5 "vs.core/rt-text?"
+leaf fn 6 "vs.core/rt-map?"
+leaf fn 7 "vs.core/rt-items"
+leaf fn 8 "vs.core/prog-h-ea?"
+leaf fn 9 "vs.core/prog-h-ea-snapshot"
+leaf fn 10 "java.lang.IllegalArgumentException"
+leaf fn 11 "Don't know how to create ISeq from: "
+leaf fn 12 "vs.core/prog-h-class-name"
+leaf fn 13 "vs.core/rt-scat"
+leaf fn 14 "vs.core/prog-h-throwable"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.core/rt-lix"
+leaf fn 17 "vs.core/rt-hof-len"
+leaf fn 18 "values-equal"
+leaf fn 19 "vs.core/prog-h-lzix"
 inline vs.core/prog-h-lzchunked?
+inline vs.core/prog-h-lzitems
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

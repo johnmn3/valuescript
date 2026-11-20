@@ -1,0 +1,31 @@
+vs-record 1
+name clojure.lang.RT/classForNameNonLoading
+source src/clojure/lang/RT.vs
+span sha256:a96801c6f82ef3c52c4b0e79770d66ea7e3691259156da98759d7f05894888ae 47
+order 1007408
+module fn fn.wasm sha256:b7ec024f65e99c42da4441704f715e3c5b3a5f629c046c6e34324d3c320aca99 1839 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "Cannot invoke \"String.length()\" because \"className\" is null"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "string?"
+leaf fn 8 "vs.interop/-builtin"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "vs.interop/-read-builtin"
+leaf fn 12 "reset!"
+leaf fn 13 "get"
+leaf fn 14 "vs.interop/registry"
+leaf fn 15 "merge"
+leaf fn 16 "some?"
+leaf fn 17 "java.lang.Class/interface-names"
+leaf fn 18 "contains?"
+leaf fn 19 "java.lang.Class"
+leaf fn 20 "\x02:name"
+leaf fn 21 "str"
+leaf fn 22 "java.lang.ClassNotFoundException"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

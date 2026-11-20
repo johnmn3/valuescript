@@ -1,0 +1,9 @@
+vs-record 1
+name clo-0187df47bc158d69
+source vendor/eve/src/eve/digest.cljc
+span sha256:0421275a6f1f3b72ef9beecf122c320abca4c2712ec188a01e3719f4d312753b 827
+order 1011304
+module clo-0187df47bc158d69 clo-0187df47bc158d69.wasm sha256:4e0c201740c2bcd8040973b6df991ea5cc0394709d0007899dfe507a8b040dd9 356 kind=1 cid=clo-0187df47bc158d69 capc=0 argc=1 arity=65
+leaf clo-0187df47bc158d69 0 "vs.core/num-band"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

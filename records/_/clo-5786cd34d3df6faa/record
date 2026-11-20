@@ -1,0 +1,22 @@
+vs-record 1
+name clo-5786cd34d3df6faa
+source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
+span sha256:601fc6a644d34b46c19a4256dcf1e00419a9e2ad9a92d1e8c7ea0e1c2e74c892 275
+order 1010924
+module clo-5786cd34d3df6faa clo-5786cd34d3df6faa.wasm sha256:f611129f7ac81aec47c9df4f885021d9bf388f8bd182f66c0d40b36889237224 3043 kind=1 cid=clo-5786cd34d3df6faa capc=2 argc=2 arity=68
+leaf clo-5786cd34d3df6faa 0 "vs.core/num-mul"
+leaf clo-5786cd34d3df6faa 1 "nth"
+leaf clo-5786cd34d3df6faa 2 "vs.core/rt-lng-bits"
+leaf clo-5786cd34d3df6faa 3 "vs.core/num-add"
+leaf clo-5786cd34d3df6faa 4 "eve.net.xxh3/SECRET"
+leaf clo-5786cd34d3df6faa 5 "lookup-value"
+leaf clo-5786cd34d3df6faa 6 "eve.net.u64/from-le"
+leaf clo-5786cd34d3df6faa 7 "vs.core/num-bxor"
+leaf clo-5786cd34d3df6faa 8 "eve.net.u64/TWO32"
+leaf clo-5786cd34d3df6faa 9 "vs.core/num-mod"
+leaf clo-5786cd34d3df6faa 10 "identity"
+leaf clo-5786cd34d3df6faa 11 "vs.core/num-inc"
+leaf clo-5786cd34d3df6faa 12 "eve.net.u64/mul128"
+leaf clo-5786cd34d3df6faa 13 "vs.core/num-ge"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

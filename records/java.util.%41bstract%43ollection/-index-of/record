@@ -1,0 +1,27 @@
+vs-record 1
+name java.util.AbstractCollection/-index-of
+source src/java/util/AbstractCollection.vs
+span sha256:04a949f4ab65ac8e95cc7024beb507aeec7657d6f64d0f9842ca64fbe2d0ed41 151
+order 1006895
+module fn fn.wasm sha256:ed4af47dfdb1af6c1af79ec5c89f9a4e78b1853df265f3aa42c5dba59fd28be4 1709 kind=1 arity=66
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "vs.interop/class-name-of"
+leaf fn 3 "#"
+leaf fn 4 "equals"
+leaf fn 5 "str"
+leaf fn 6 "vs.interop/-methods"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "contains?"
+leaf fn 10 "get"
+leaf fn 11 "vs.interop/find-method*"
+leaf fn 12 "vs.core/rt-win-open"
+leaf fn 13 "vs.core/rt-win-q1"
+leaf fn 14 "vs.core/rt-win-q2"
+leaf fn 15 "assoc"
+leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 17 "values-equal"
+leaf fn 18 "true?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

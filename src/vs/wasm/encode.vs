@@ -982,16 +982,34 @@
       (recur (inc k)))))
 
 (defn- invoke-packed-body!
-  "invoke.d1's body for a fn of four to eight params (Lane F, D0-32: the image's one convention for them — program-runtime
-   $calln's 'pak ' block applied through clo-invoke1, boot.vs $lk_rowfill's packed entry): a0 a 'pak ' block of exactly
-   arity args — its typekey @+0 (spelled (n|1) xor 1, as wb/i32-const-int spells an aligned constant), its count @+16 —
-   calls $entry with the args RAW from +24; anything else `unreachable`. The UNI frame's twin of vs.jit.runtime-abi/
-   invoke-packed-body (claude/mm-a3-fnval-packed @ bedf48493), byte for byte: that lane's tree has no encode.vs entries
-   (its UNI encoder refused every exec module, so its session modules took the byte frames), and once this encoder frames
-   them the packed entry must be written here too (Act 3 Lane E, 2026-10-31). 33 + 5 x arity bytes (<= 73: one size byte)"
+  "invoke.d1's body for a fn of four to eight params. Two callers reach it, told apart by the CLO block's capture count
+   (blk @+16, read first: blk is always the row's own 'clo ' block — clo-invoke1 found the row through it):
+   - THE SESSION'S CLOSURE of arity - 1 captures called with ONE argument (EVE-IN-LANDING-PLAN D6): its captures (+24 +
+     4i) first, then a0 — Lane E's capture entry (invoke-bodies! below) at an arity past 3. MEASURED before
+     (specs/eve-surface/probes/d6.vs; the dev image of 0bf7afd15f8981c7): every entry of a lifted closure whose captures
+     + params pass 3 was `unreachable` but this packed one, so `(reduce (fn [acc x] (+ acc x a b)) 0 xs)` — two captures,
+     two params — trapped the image; eve's type macros stopped THE SESSION there (and S2's, by the same trace shape);
+   - Lane F's PACKED call (D0-32: the image's one convention for a 4-8-param fn — program-runtime $calln's 'pak ' block
+     applied through clo-invoke1, boot.vs $lk_rowfill's packed entry): a0 a 'pak ' block of exactly arity args — its
+     typekey @+0 (spelled (n|1) xor 1, as wb/i32-const-int spells an aligned constant), its count @+16 — calls $entry
+     with the args RAW from +24;
+   anything else `unreachable`. The UNI frame's twin of vs.jit.runtime-abi/invoke-packed-body, byte for byte.
+   44 + 10 x arity bytes (<= 124: one size byte). Named limit: a closure WITH captures called with four or more
+   arguments (a pack shorter than its arity) is still `unreachable`"
   [mb efi arity]
-  (wb/wasm-buffer-byte mb (+ 33 (* 5 arity)))
+  (wb/wasm-buffer-byte mb (+ 44 (* 10 arity)))
   (wb/wasm-buffer-bytes mb [0x00                                 ;; no locals
+                            0x20 0x01 0x28 0x02 0x10 0x41])      ;; local.get 1 (blk) · i32.load @+16 (capc) · i32.const
+  (wb/wasm-buffer-byte mb (- arity 1))
+  (wb/wasm-buffer-bytes mb [0x46 0x04 0x7f])                     ;; i32.eq · if (result i32)
+  (loop [i 0]
+    (when (< i (- arity 1))
+      (wb/wasm-buffer-bytes mb [0x20 0x01 0x28 0x02])            ;; local.get 1 · i32.load capture i @+24+4i
+      (wb/wasm-buffer-byte mb (+ 24 (* 4 i)))
+      (recur (inc i))))
+  (wb/wasm-buffer-bytes mb [0x20 0x02 0x10])                     ;; local.get 2 (a0) · call $entry
+  (wb/wasm-buffer-byte mb efi)
+  (wb/wasm-buffer-bytes mb [0x05                                 ;; else: the packed call
                             0x20 0x02 0x28 0x02 0x00             ;; local.get 2 · i32.load @+0
                             0x41 0xf1 0xc2 0xad 0x83 0x02        ;; i32.const 543908209
                             0x41 0x01 0x73 0x46                  ;; i32.const 1 · i32.xor ('pak ') · i32.eq
@@ -1005,21 +1023,22 @@
       (recur (inc j))))
   (wb/wasm-buffer-byte mb 0x10)                                  ;; call $entry
   (wb/wasm-buffer-byte mb efi)
-  (wb/wasm-buffer-bytes mb [0x05 0x00 0x0b 0x0b])                ;; else · unreachable · end · end
+  (wb/wasm-buffer-bytes mb [0x05 0x00 0x0b 0x0b 0x0b])           ;; else · unreachable · end · end (outer if) · end
   :ok)
 
 (defn- invoke-bodies!
-  "the four entries' bodies after $entry's (wuni-code-end has closed it): at arity <= 3, invoke.d<k>(cid, blk, a0 … ak-1)
-   for k <= arity serves a CLO block of c = arity - k captures (THE SESSION'S CLOSURES, Act 3 U2.4 Lane E; backend.vs
-   invoke-defns) — `local.get 1 · i32.load 16` (its capture count), `i32.const c · i32.ne` when c > 0, `if · unreachable ·
-   end`; its captures `local.get 1 · i32.load 24+4i` (i < c); the args `local.get 2 … k+1`; `call efi`; at arity 4 … 8
-   invoke.d1 is the PACKED entry (invoke-packed-body!); every other entry `unreachable`; then the code section's count
-   (positions 1: 1 -> 5) and size (positions 0) re-patched. A capture body's size is 13 + 5c + 2k, + 3 when c > 0 (at
-   most 31: one byte)"
+  "the four entries' bodies after $entry's (wuni-code-end has closed it): invoke.d<k>(cid, blk, a0 … ak-1) for k <= arity
+   serves a CLO block of c = arity - k captures (THE SESSION'S CLOSURES, Act 3 U2.4 Lane E; backend.vs invoke-defns) —
+   `local.get 1 · i32.load 16` (its capture count), `i32.const c · i32.ne` when c > 0, `if · unreachable · end`; its
+   captures `local.get 1 · i32.load 24+4i` (i < c); the args `local.get 2 … k+1`; `call efi` — at EVERY arity the row
+   has (<= 8; EVE-IN-LANDING-PLAN D6: at 4 … 8 the entries were `unreachable`, so a closure of two captures and two
+   params could not be called); at arity 4 … 8 invoke.d1 serves the closure of arity - 1 captures AND the PACKED call
+   (invoke-packed-body!); an entry past the arity `unreachable`; then the code section's count (positions 1: 1 -> 5) and
+   size (positions 0) re-patched. A capture body's size is 13 + 5c + 2k, + 3 when c > 0 (at most 56: one byte)"
   [mb positions efi arity]
   (loop [k 0]
     (when (<= k 3)
-      (if (and (<= arity 3) (<= k arity))
+      (if (and (<= k arity) (not (and (= k 1) (> arity 3))))
         (let [c (- arity k)]
           (wb/wasm-buffer-byte mb (+ 13 (+ (if (> c 0) 3 0) (+ (* 5 c) (* 2 k)))))
           (wb/wasm-buffer-byte mb 0)                                                                     ;; no locals

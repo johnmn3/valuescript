@@ -6,6 +6,8 @@ vs-pos 1 relative
 446 2 2 3 16 50 cond
 447 2 4 16 4 23
 481 2 4 5 4 24 vs.macros/-val-eq
+636 2 -416 11 -416 22 vs.macros/-js-fn?
+640 2 4 5 4 24 vs.macros/-val-eq
 998 2 2 3 16 50 cond
 1000 2 4 25 4 42
 1011 2 2 3 16 50 cond
@@ -20,37 +22,37 @@ vs-pos 1 relative
 1400 2 2 3 16 50 cond
 1402 2 6 15 6 38 vs.macros/tmp-sym
 1431 2 6 7 11 55
-1434 2 7 17 7 29 vs.macros/-sym
-1450 2 7 9 11 54 vs.macros/-list3
-1452 2 8 33 8 50
-1463 2 8 20 8 55 vs.macros/-list3
-1919 2 8 11 8 56 vs.macros/-vec2
-2367 2 7 9 11 54 vs.macros/-list3
-2369 2 9 19 9 30 vs.macros/-sym
-2385 2 -6 3 -4 55 vs.macros/-list4
-2387 2 10 21 10 44
-2389 2 10 36 10 43
-2423 2 10 21 10 44
-2484 2 10 13 10 47 vs.macros/-list2
-2932 2 -6 3 -4 55 vs.macros/-list4
-2934 2 11 13 11 52
-2940 2 11 42 11 49
-2974 2 11 13 11 52
-3037 2 -6 3 -4 55 vs.macros/-list4
-3503 2 7 9 11 54 vs.macros/-list3
-3959 2 2 3 16 50 cond
-3960 2 13 15 13 26 vs.macros/-sym
-3976 2 13 7 16 49 vs.macros/-list4
-3978 2 14 22 14 39
-3989 2 14 9 14 44 vs.macros/-list3
-4445 2 13 7 16 49 vs.macros/-list4
-4447 2 15 9 15 32
-4449 2 15 24 15 31
-4483 2 15 9 15 32
-4544 2 13 7 16 49 vs.macros/-list4
-4546 2 16 9 16 48
-4552 2 16 38 16 45
-4586 2 16 9 16 48
-4649 2 13 7 16 49 vs.macros/-list4
-5129 2 2 3 16 50 cond
-5132 0 0 0 0 0
+1433 2 7 17 7 29 vs.macros/-sym
+1449 2 7 9 11 54 vs.macros/-list3
+1451 2 8 33 8 50
+1462 2 8 20 8 55 vs.macros/-list3
+1918 2 8 11 8 56 vs.macros/-vec2
+2365 2 7 9 11 54 vs.macros/-list3
+2367 2 9 19 9 30 vs.macros/-sym
+2383 2 9 11 11 53 vs.macros/-list4
+2385 2 10 21 10 44
+2387 2 10 36 10 43
+2421 2 10 21 10 44
+2482 2 10 13 10 47 vs.macros/-list2
+2929 2 9 11 11 53 vs.macros/-list4
+2931 2 11 13 11 52
+2937 2 11 42 11 49
+2971 2 11 13 11 52
+3034 2 9 11 11 53 vs.macros/-list4
+3499 2 7 9 11 54 vs.macros/-list3
+3955 2 2 3 16 50 cond
+3956 2 13 15 13 26 vs.macros/-sym
+3972 2 13 7 16 49 vs.macros/-list4
+3974 2 14 22 14 39
+3985 2 14 9 14 44 vs.macros/-list3
+4441 2 13 7 16 49 vs.macros/-list4
+4443 2 15 9 15 32
+4445 2 15 24 15 31
+4479 2 15 9 15 32
+4540 2 13 7 16 49 vs.macros/-list4
+4542 2 16 9 16 48
+4548 2 16 38 16 45
+4582 2 16 9 16 48
+4645 2 13 7 16 49 vs.macros/-list4
+5125 2 2 3 16 50 cond
+5128 0 0 0 0 0

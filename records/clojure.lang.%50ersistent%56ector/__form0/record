@@ -1,0 +1,12 @@
+vs-record 1
+name clojure.lang.PersistentVector/__form0
+source src/clojure/lang/PersistentVector.vs
+span sha256:2fe852fd62597cb26f4b28c58997e2341440b5a3fec41eaabeac8c472f0bdbd5 491
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:6dc8429a95609bc791ed67ac91ce9c00fba331201f4638f6d4169a95e47c7c4e 499 kind=0
+leaf meta.1 0 "clojure.lang.PersistentVector"
+leaf meta.1 1 "i vs.interop"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

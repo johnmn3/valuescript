@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog--vary-meta--3
 source src/vs/core.vs
 span sha256:9e87b2308a5ac5a2d88ee490e5e65ef65654d5f4db6ff5cd22c8ff6d79c58374 89
+<<<<<<< HEAD
 module fn fn.wasm sha256:703f288fb66a736e40fce20112c1ae8bf79336897f2a6acba25e7ce56967364f 1603 kind=1
 leaf fn 0 "vs.core/rt-kroot?"
 leaf fn 1 "vs.core/rt-root-meta"
@@ -23,3 +24,11 @@ leaf fn 16 "vs.core/prog--with-meta--2"
 inline vs.core/prog--meta--1
 layout value
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+module fn fn.wasm sha256:9e82601ad70ca5c3a2a47d0748e0bc320875af8d24401e884456df1e8d0d6795 420 kind=1
+leaf fn 0 "vs.core/prog--meta--1"
+leaf fn 1 "vs.core/rt-call2"
+leaf fn 2 "vs.core/prog--with-meta--2"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

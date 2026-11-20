@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-emit-try-value-i32
 source src/vs/jit_wasm.vs
 span sha256:ad80e8bdb901e4b03d4698f98a6b9016d9540b28aca8c56e7a25fd5cd12d1f66 1649
-module fn fn.wasm sha256:b02c47272a18f2bee69f2675c66c0f196e4ac96a2719179517f446dcfa3e2494 5405 kind=1
+module fn fn.wasm sha256:053319f17b298d45193796c9e56c7e227528351639a3cbc9224aedbefac79f03 5405 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "catches"
@@ -35,4 +35,4 @@ inline vs.jit-wasm/w6-emit-value
 inline vs.jit-wasm/w6-tail-throw-expr
 inline vs.jit-wasm/w6-unreachable
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-clf-run
 source src/vs/core.vs
 span sha256:e41b836929effdec85bc5c5660708f0b319d40e29776b98f2b9e50938f9b4bb8 1247
-module fn fn.wasm sha256:0b7ef4a0e32c07517a1175c9b8cd87ecd2ffdc687eb32ad1217db6f8802a92b4 2787 kind=1
+module fn fn.wasm sha256:e4346d2c48c6443fa1dbe962e9c93ec53833debe1099484275d1a6adcc9eed17 2787 kind=1
 leaf fn 0 "~"
 leaf fn 1 "vs.core/rt-str-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -23,4 +23,4 @@ leaf fn 16 "vs.core/rt-strlen-gt?"
 leaf fn 17 "vs.core/rt-str-byte?"
 leaf fn 18 "identity"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

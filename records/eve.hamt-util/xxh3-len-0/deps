@@ -1,0 +1,10 @@
+clojure.core/merge
+eve.hamt-util/s64
+eve.hamt-util/xor64
+eve.hamt-util/xxh64-avalanche
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

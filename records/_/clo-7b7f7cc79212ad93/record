@@ -1,0 +1,24 @@
+vs-record 1
+name clo-7b7f7cc79212ad93
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:411dc360aeb3236799b1622e423acef2ce478bf7da6e9ca73b51367df31824a8 2483
+order 1010801
+module clo-7b7f7cc79212ad93 clo-7b7f7cc79212ad93.wasm sha256:c3e4fc76808c96bad2548c98f757d8c0eab0f1318221a4cff2d487c7c2327aaf 2671 kind=1 cid=clo-7b7f7cc79212ad93 capc=2 argc=1 arity=67
+leaf clo-7b7f7cc79212ad93 0 "vs.core/num-int"
+leaf clo-7b7f7cc79212ad93 1 "vs.core/num-equals"
+leaf clo-7b7f7cc79212ad93 2 "java.lang.IllegalArgumentException"
+leaf clo-7b7f7cc79212ad93 3 "No matching clause: "
+leaf clo-7b7f7cc79212ad93 4 "str"
+leaf clo-7b7f7cc79212ad93 5 "vs.core/prog-h-throwable"
+leaf clo-7b7f7cc79212ad93 6 "throw-error"
+leaf clo-7b7f7cc79212ad93 7 "number?"
+leaf clo-7b7f7cc79212ad93 8 "eve.slab-io/domains"
+leaf clo-7b7f7cc79212ad93 9 "lookup-value"
+leaf clo-7b7f7cc79212ad93 10 "deref"
+leaf clo-7b7f7cc79212ad93 11 "vs.core/num-add"
+leaf clo-7b7f7cc79212ad93 12 "mmap/i32"
+leaf clo-7b7f7cc79212ad93 13 "nth"
+leaf clo-7b7f7cc79212ad93 14 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf clo-7b7f7cc79212ad93 15 "eve.deftype-proto.alloc/-sio-alloc!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

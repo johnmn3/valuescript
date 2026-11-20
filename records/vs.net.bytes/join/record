@@ -1,0 +1,12 @@
+vs-record 1
+name vs.net.bytes/join
+source src/vs/net/bytes.vs
+span sha256:3197249c1cc12f7916647ada821b6b395956b00fcfee2f904dd14ba7fa197daf 424
+order 1009026
+module fn fn.wasm sha256:5d321ba63973d4834590d692a51054e4b4548bb1bea46860e4a7d696b0b77e3a 501 kind=1 arity=65
+leaf fn 0 "vector?"
+leaf fn 1 "vec"
+leaf fn 2 "count"
+leaf fn 3 "vs.net.bytes/join-range"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

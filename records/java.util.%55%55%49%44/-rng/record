@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.UUID/-rng
+source src/java/util/UUID.vs
+span sha256:13af8213d5f0712d847fb0adbd8eb1d314079076449410f78ffd10250d6ed276 21
+module value value.wasm sha256:550fd1aa3d38acae3822b6fee2e390509db4525ed3d53bd7bf7168675db2494f 485 kind=2
+leaf value 0 "java.util.UUID/-rng"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

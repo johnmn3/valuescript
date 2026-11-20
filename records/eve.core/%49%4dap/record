@@ -1,0 +1,45 @@
+vs-record 1
+name eve.core/IMap
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:69aa15c7316d2b0527a9c889227fd9bded83796d56c1a13cab31d7daaad4148d 37
+module value value.wasm sha256:e8c44c9ad1edf5ed1229e62cf3bbb471ecab0d043530c2f4e9687a1a3c9fbf3d 401 kind=2
+module meta meta.wasm sha256:03cc528579a32621f9d907e83e946575cd06c0190266497ffa81cd3530fd7d67 400 kind=0
+module meta.1 meta.1.wasm sha256:5a1126c628a0fd0e356ac4e1b4d74a76f33d999e741e43b5128cb7605ec77a62 657 kind=0
+module meta.2 meta.2.wasm sha256:06f8318750538a4987ec09dd19fa9f724d67d0df9060928a27fe501af9e92084 643 kind=0
+leaf value 0 "eve.core/IMap"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.core/IMap"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.core/IMap--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IMap--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.core/IMap--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.core"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IMap--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+inline eve.core/IMap--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

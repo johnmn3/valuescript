@@ -1,10 +1,16 @@
 vs-record 1
 name vs.core/prog-h-xf-par-safe?
 source src/vs/core.vs
-span sha256:e0de908edcb462efc60e9da4285bc2f564f316e8822c27526b3092326f1a7851 327
-module fn fn.wasm sha256:f1f75157c4991e85437c725e655d61d891b48292b9aa74fa3e6f1945df8a2469 396 kind=1
-leaf fn 0 "vs.core/prog-h-xf-recipe"
-leaf fn 1 "\x02:stateless"
+span sha256:8fdd84b57167614c7f9b5a6b38b8728ee7608d6f3e6e136be58d2246dcedb2da 384
+module fn fn.wasm sha256:2b6b9342fb29bdaf49bc181835a2b8040b04983946525ee1ccb2c8ab7dfc8262 1371 kind=1
+leaf fn 0 "vs.core/rt-xf?"
+leaf fn 1 "vs.core/rt-xf-kind"
 leaf fn 2 "values-equal"
-layout none
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+leaf fn 3 "vs.core/rt-xf-arg"
+leaf fn 4 "vs.core/rt-accnew"
+leaf fn 5 "vs.core/rt-accpush"
+leaf fn 6 "vs.core/rt-seqn"
+leaf fn 7 "vs.core/rt-seqat"
+inline vs.core/prog-h-hof-stages
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

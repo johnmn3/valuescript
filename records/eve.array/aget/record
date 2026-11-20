@@ -1,0 +1,59 @@
+vs-record 1
+name eve.array/aget
+source vendor/eve/src/eve/array.cljc
+span sha256:ac9cb4ab771de1cd1400ad2c930612b5c3f32f903691f436147efcaf93c67587 225
+module meta meta.wasm sha256:5d4d7f992f5229e3e8b0d3343d76257c1f0288dff40c641530e1cf8097a38305 718 kind=0
+module value value.wasm sha256:6cedfa06f3baebb780670e8b80c9cdd625a47a865b0ae192f13003cca3115a25 388 kind=2
+module meta.1 meta.1.wasm sha256:9203ab15383c339008f173f60c2e0efd85d6d866c53e4090e408a59921f4e33c 599 kind=0
+module fn fn.wasm sha256:596b659264b5e938385917402cf3c596195ce939be0d0fdde25370a8bfd5971c 1075 kind=1 arity=66
+leaf meta 0 "eve.array/aget"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01aget"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Read element at index."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arr"
+leaf meta 12 "\x01idx"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.array/aget"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.array/aget"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.array"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01aget"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.core/ICounted--vs-t--count"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "Index out of bounds: "
+leaf fn 6 "cons"
+leaf fn 7 "seq-rest"
+leaf fn 8 "vs.interop/java-str"
+leaf fn 9 "\x02:eve/index-out-of-bounds"
+leaf fn 10 "zipmap"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "eve.array/IEveArray--vs-t--aget"
+leaf fn 14 "vs.core/rt-ptab-call2"
+inline eve.array/-aget
+inline eve.core/count
+inline eve.encoding/index-out-of-bounds
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

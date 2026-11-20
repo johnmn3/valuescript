@@ -1,0 +1,27 @@
+vs-record 1
+name java.util.Random/-next!
+source src/java/util/Random.vs
+span sha256:239f78ef80d9bf5829d5633de7dc81b2347b8c9f77d877b0711c0afd583d0454 377
+order 1006775
+module fn fn.wasm sha256:c2657065b7cb4351981e7c6301a3ddd1c35e84ab6e063dc5d1a3fd4aab46d11c 1802 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:seed"
+leaf fn 4 "java.util.Random/-p24"
+leaf fn 5 "lookup-value"
+leaf fn 6 "quot"
+leaf fn 7 "java.util.Random/-mult-lo"
+leaf fn 8 "java.util.Random/-mult-hi"
+leaf fn 9 "mod"
+leaf fn 10 "java.util.Random/-p48"
+leaf fn 11 "identity"
+leaf fn 12 "vs.core/rt-win-open"
+leaf fn 13 "vs.core/rt-win-q1"
+leaf fn 14 "vs.core/rt-win-q2"
+leaf fn 15 "clo-2398f662fbe81fdf"
+leaf fn 16 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 17 "values-equal"
+leaf fn 18 "java.util.Random/-p32"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

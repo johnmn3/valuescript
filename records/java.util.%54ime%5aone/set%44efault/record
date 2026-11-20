@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.TimeZone/setDefault
+source src/java/util/TimeZone.vs
+span sha256:25dc8f5209ecc195419d6d9d042d47dbf55aa4b22ecc28c939ffae4d32482bba 118
+order 1006709
+module fn fn.wasm sha256:dcf391543c93508def31617973033d5f3ee3422eb53d193380b5ff7012acca78 413 kind=1 arity=65
+leaf fn 0 "java.util.TimeZone/-default"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

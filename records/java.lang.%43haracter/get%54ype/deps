@@ -1,0 +1,10 @@
+java.lang.Character/cp
+java.lang.Character/digit-cp?
+java.lang.Character/in-ranges?
+java.lang.Character/isISOControl
+java.lang.Character/letter-cp?
+java.lang.Character/lower-case-cp?
+java.lang.Character/space-ranges
+java.lang.Character/upper-case-cp?
+vs.macros/cond-core
+vs.macros/defn-core

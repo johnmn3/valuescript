@@ -1,0 +1,34 @@
+vs-record 1
+name eve.encoding/bytes->uuid
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:ae92b3fa2237c38c17a835ceae6c8a5496fcc6a08f6f45e522475c8610c05aaa 367
+module meta meta.wasm sha256:8d6f3be6834161f35742e746a72f8a46492e9234a5ca8adb3f7e68f33651bb00 662 kind=0
+module fn fn.wasm sha256:b0ad6752a491edca3af2234a83454c172a607d7c3fbe94a9eb16c38a97a1640b 824 kind=1 arity=66
+leaf meta 0 "eve.encoding/bytes->uuid"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bytes->uuid"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01off"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "0123456789abcdef"
+leaf fn 1 "identity"
+leaf fn 2 "str"
+leaf fn 3 "lookup-value"
+leaf fn 4 "clo-0661ab2b53685cf5"
+leaf fn 5 "range"
+leaf fn 6 "map"
+leaf fn 7 "apply"
+leaf fn 8 "vs.core/char-subs"
+leaf fn 9 "-"
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 "uuid"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

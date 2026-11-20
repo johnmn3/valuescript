@@ -1,0 +1,13 @@
+==
+clojure.core/merge
+list
+vs.core/num-le
+vs.core/num-long
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/compare-core
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,0 +1,7 @@
++
+mmap/i64
+vs.core/rt-kvmap-own
+vs.macros/defn-core
+vs.mmap/OP_TIER
+vs.mmap/check!
+vs.mmap/request!

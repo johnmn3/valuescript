@@ -1,0 +1,9 @@
+vs-record 1
+name eve.net.u64/__form3
+source vendor/eve/src/eve/net/u64.cljc
+span sha256:592467eed96e492f8a2411f9cbe3f98c5ae3af51593ebd198a806b2804e980b1 55
+order 2
+module clo-9f713d9a74828a3e clo-9f713d9a74828a3e.wasm sha256:6edd16b8b517c93cdbef35ea4aae821ee9bce6138cbb288f7964c64d54a21aea 452 kind=1 cid=clo-9f713d9a74828a3e capc=0 argc=1 arity=65
+leaf clo-9f713d9a74828a3e 0 "vs.core/num-mul"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

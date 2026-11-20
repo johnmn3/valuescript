@@ -1,0 +1,22 @@
+vs-record 1
+name eve.tally/CDEAD
+source vendor/eve/src/eve/tally.cljc
+span sha256:58b092da04f39cd5d5d2a1a5103bc6815a65de7c988b8886a1939ff9eb353014 22
+module value value.wasm sha256:3d5dfdba8c0af928c6452adbc620319cfb473cc5c44537871326c3412b6c9911 453 kind=2
+module meta meta.wasm sha256:026fdb42e95a74f4661bb9eb889aef890c3ad84271ede20702b2c2d0c3864659 676 kind=0
+leaf value 0 "eve.tally/CDEAD"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.tally/CDEAD"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01CDEAD"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,10 @@
+vs-record 1
+name java.nio.charset.Charset/-hex
+source src/java/nio/charset/Charset.vs
+span sha256:ba00a14240902be0041777bc4b96f4f47170f50c20209eed5007bdc94c76d105 29
+module value value.wasm sha256:c2f89261a9f78a1438ac399a8454af64b79ba2d309dcce361e657ed5883fc613 487 kind=2
+leaf value 0 "java.nio.charset.Charset/-hex"
+leaf value 1 "0123456789ABCDEF"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

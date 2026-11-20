@@ -1,0 +1,35 @@
+vs-record 1
+name eve.obj.impl/type-alignments
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:0109031896e965dc5f13a562233eac20dd11e7d9fc88960046555a086f85ca08 213
+module value value.wasm sha256:9adac5a86b897644483f54ff70064794e398f4095a9e3072b7b67f027e7c4872 717 kind=2
+module meta meta.wasm sha256:38445c9b4e189f9538db14848925a2d3c5dc2fab7344baf0d8d647530c510e6a 773 kind=0
+leaf value 0 "eve.obj.impl/type-alignments"
+leaf value 1 "\x02:int8"
+leaf value 2 "\x02:uint8"
+leaf value 3 "\x02:int16"
+leaf value 4 "\x02:uint16"
+leaf value 5 "\x02:int32"
+leaf value 6 "\x02:uint32"
+leaf value 7 "\x02:float32"
+leaf value 8 "\x02:float64"
+leaf value 9 "\x02:obj"
+leaf value 10 "\x02:array"
+leaf value 11 "zipmap"
+leaf value 12 "vs.core/rt-def-set!"
+leaf meta 0 "eve.obj.impl/type-alignments"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj.impl"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01type-alignments"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "Alignment requirements for each type"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,19 @@
+Merge main into 1brc-race-nice-keller — main's fixes held (eve vendored as records, deftype interface dispatch, the macro lane) with the race lineage (R11 + pair 21) on top; records re-minted
+
+main (origin/main c292c78d96) into the race tip (pair 21 on R11). Source: 23 core.vs hunks resolved as main's
+deftype interface wrappers (prog-h-iface-method: ILookup valAt, IPersistentCollection cons, IPersistentStack
+peek/pop, Reversible rseq, Counted count, implements? on seq?/indexed?/reversible?/associative?) OUTSIDE the
+race's flat-map / line-view / tuple arms; prog-h-jdt? excludes the race's struct blocks (flat map, line view,
+line range, tuple) so merge's deftype branch never takes them; interop class-name-of keeps the RDCD arm before
+main's struct arm; program_runtime count keeps tuple / line-view / flat-map before main's cnt_iface, map?
+ORs fmp into main's IPersistentMap hook; vs-wasm-leg keeps clojure.core served and takes main's lib_path;
+records.py main's layout set; prices both rows; .unresolved-callees the union. Checked: core.vs 3,038
+top-level forms = the three-way expectation, no defn gained a child, the race's reduced reads unchanged.
+Pair files main's (dcebe2d3), replaced by this lineage's landing.
+
+Records follow in the next commit (r12/r12-build.sh, minter = main's builder dcebe2d3): boot, program_runtime, vars re-encoded; the
+thirteen corpus files minted whole (universe); eve's closure (toolchain/eve-closure.txt) re-minted through a
+:redef macro image of the new records; kernel and runtime rebuilt (the race's kernel sources over main's).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018hBD7n4GLwfRUU3PxpYtdd

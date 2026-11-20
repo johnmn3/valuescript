@@ -26,7 +26,11 @@ vs-pos 1 relative
 1316 2 3 5 13 95 cond
 1318 2 7 50 7 67 vs.analyzer/vs-kw
 1448 2 7 86 7 99
+<<<<<<< HEAD
 1457 2 7 68 7 110
+=======
+1457 2 -10 9 -4 78
+>>>>>>> origin/main
 1468 2 7 35 7 111
 1475 2 7 22 7 112
 1482 2 3 5 13 95 cond
@@ -39,10 +43,17 @@ vs-pos 1 relative
 1738 2 9 50 9 97
 1749 2 8 35 9 98
 1756 2 8 22 9 99
+<<<<<<< HEAD
 1763 2 -15 37 -14 122
 1764 2 -2 49 -2 65 vs.analyzer/vs-kw
 1858 2 -23 28 -23 40
 1860 2 -21 7 -21 15 vs.analyzer/vs-kw
+=======
+1763 2 -3 64 -3 99 vs.analyzer/vs-wit-names-data
+1764 2 10 7 10 20
+1858 2 -3 64 -3 99 vs.analyzer/vs-wit-names-data
+1860 2 10 49 10 65 vs.analyzer/vs-kw
+>>>>>>> origin/main
 1990 2 10 85 10 98
 1999 2 10 66 10 109 vs.analyzer/vs-wit-types-data
 2257 2 10 34 10 110

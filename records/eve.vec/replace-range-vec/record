@@ -1,0 +1,41 @@
+vs-record 1
+name eve.vec/replace-range-vec
+source vendor/eve/src/eve/vec.cljc
+span sha256:826f62bdb3b14a5851dd9409ca75c634ea7d40b31c03b05de44586a86d1d3d79 496
+module meta meta.wasm sha256:e3b5604b4fb20ba0b61a4b85c68637bea2adb697eea2109b63e4dc06f6840ae0 962 kind=0
+module fn fn.wasm sha256:c8b7b1cec55db379e5d12091ce0cdff764b7fba3095a65671c1bfd336e9e7a0d 683 kind=1 arity=69
+leaf meta 0 "eve.vec/replace-range-vec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01replace-range-vec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A new EveVector: `to` with the (from-end - from-start) elements at\x0a   to-start replaced by from[from-start, from-end)'s elements, all\x0a   carried over at the block level."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01to"
+leaf meta 12 "\x01to-start"
+leaf meta 13 "\x01from"
+leaf meta 14 "\x01from-start"
+leaf meta 15 "\x01from-end"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.vec/elem-block-offsets"
+leaf fn 1 "subvec"
+leaf fn 2 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/rt-ptab-call1"
+leaf fn 5 "into"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "vec"
+leaf fn 9 "eve.vec/assemble-vec!"
+leaf fn 10 "eve.vec/vec-from-header"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.vec/build-vec
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

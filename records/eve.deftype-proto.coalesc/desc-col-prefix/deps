@@ -1,0 +1,14 @@
+==
+clojure.core/merge
+eve.deftype-proto.coalesc/DESC_DATA_LENGTH
+eve.deftype-proto.coalesc/DESC_LOCK_OWNER
+eve.deftype-proto.coalesc/DESC_RESERVED
+eve.deftype-proto.coalesc/DESC_RESERVED2
+eve.deftype-proto.coalesc/DESC_STATUS
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+vs.macros/defn-core

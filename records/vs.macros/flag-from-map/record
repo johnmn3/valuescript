@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/flag-from-map
 source src/vs/macros.vs
 span sha256:cd87f0e4be7c34e694b72ccb05940303dd7161073aa4b9e8ca6a369a5c42226e 1051
-module fn fn.wasm sha256:5a62a5cc490e946a715a7d5ffc154f5ad375c3b7b7911808de0b4fc6e97d182f 4260 kind=1
+module fn fn.wasm sha256:796c72b713692be6d07d80c1a66b19839038da815825c3a93e11f7467a0a4538 4256 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 ""
 leaf fn 2 "vs.form-runtime/formCount"
@@ -27,4 +27,4 @@ inline vs.macros/-js-obj?
 inline vs.macros/-obj-set
 inline vs.macros/-truthy?
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

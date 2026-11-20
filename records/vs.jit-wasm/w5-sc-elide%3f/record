@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-sc-elide?
 source src/vs/jit_wasm.vs
 span sha256:07b4524ba3613a00ca094fe68d56227ed9f060b8936b396d2549e76c87dec09f 603
-module fn fn.wasm sha256:114feda41388d41e87f2c8f14e6a783916b5bbfd4abf189e1fb37f9088cf56be 1737 kind=1
+module fn fn.wasm sha256:1b0647335f39ab40e546d03402c8f4fe34c18b3bb8437e3393b8f14735719c9c 2475 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -11,15 +11,19 @@ leaf fn 4 "slot"
 leaf fn 5 "vs.jit-wasm/w5-sc-pure?"
 leaf fn 6 "vs.jit-wasm/w5-rung-mt"
 leaf fn 7 "vs.jit-wasm/w5-value-mt"
-leaf fn 8 "vs.jit-wasm/w5-demote-type"
-leaf fn 9 "vs.jit-wasm/w5-env-put"
-leaf fn 10 "body"
-leaf fn 11 "vs.jit-wasm/w5-loop-mts"
-leaf fn 12 "vs.jit-wasm/w5-loop-env"
+leaf fn 8 "vs.jit-wasm/w5-env-get"
+leaf fn 9 "vs.jit-wasm/w6-mt-host-f64"
+leaf fn 10 "vs.jit-wasm/w5-rung-type?"
+leaf fn 11 "vs.jit-wasm/w6-mt-host"
+leaf fn 12 "vs.jit-wasm/w5-env-put"
+leaf fn 13 "body"
+leaf fn 14 "vs.jit-wasm/w5-loop-mts"
+leaf fn 15 "vs.jit-wasm/w5-loop-env"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-bind-slot
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/nbinds
+inline vs.jit-wasm/w5-demote-type
 inline vs.jit-wasm/w5-init-mt
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

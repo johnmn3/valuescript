@@ -1,0 +1,2 @@
+clojure.lang.PersistentArrayMap/createWithCheck
+vs.macros/defn-core

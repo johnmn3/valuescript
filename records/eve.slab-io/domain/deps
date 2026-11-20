@@ -1,0 +1,16 @@
+clojure.core/merge
+compare-and-set!
+conj
+deref
+eve.slab-io/claim-record!
+eve.slab-io/domains
+eve.slab-io/sync-record!
+list
+mmap/i32!
+vs.core/char-count
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

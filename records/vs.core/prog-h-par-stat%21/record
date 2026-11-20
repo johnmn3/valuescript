@@ -3,7 +3,7 @@ name vs.core/prog-h-par-stat!
 source src/vs/core.vs
 span sha256:85f1a70c003140e4414af219e5a85afdc10cadf8039391a07c77b2e1db9f313c 128
 module fn fn.wasm sha256:87dc5bd548352920caa467c0e6c25476df010f5d71d9265a5db04976d4dc943e 730 kind=1
-module clo-20f0692088c3e679 clo-20f0692088c3e679.wasm sha256:1714460e1872864005300760dae24336e64ecb14a90bf2608f96ab8972fe29b5 1212 kind=1 cid=clo-20f0692088c3e679 capc=1 argc=1
+module clo-20f0692088c3e679 clo-20f0692088c3e679.wasm sha256:a22f98dc9e47e4725209d9368e8ddd6d5e9e8be1958c9bfb23d022d976e75691 1223 kind=1 cid=clo-20f0692088c3e679 capc=1 argc=1
 leaf fn 0 " vs-par-stats"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -14,20 +14,22 @@ leaf fn 6 "vs.core/rt-var-put-absent!"
 leaf fn 7 "clo-20f0692088c3e679"
 leaf fn 8 "vs.core/prog-h-place-swap!"
 leaf clo-20f0692088c3e679 0 "vs.core/prog--nth--2"
-leaf clo-20f0692088c3e679 1 "vs.core/line-view?"
-leaf clo-20f0692088c3e679 2 "vs.core/line-view-vec"
-leaf clo-20f0692088c3e679 3 "vs.core/rt-passoc"
-leaf clo-20f0692088c3e679 4 "vs.core/rt-map?"
-leaf clo-20f0692088c3e679 5 "vs.core/rt-set?"
-leaf clo-20f0692088c3e679 6 "java.lang.ClassCastException"
-leaf clo-20f0692088c3e679 7 "class "
-leaf clo-20f0692088c3e679 8 "vs.core/prog-h-class-name"
-leaf clo-20f0692088c3e679 9 "vs.core/rt-scat"
-leaf clo-20f0692088c3e679 10 " cannot be cast to class clojure.lang.Associative"
-leaf clo-20f0692088c3e679 11 "vs.core/prog-h-throwable"
-leaf clo-20f0692088c3e679 12 "throw-error"
-leaf clo-20f0692088c3e679 13 "vs.core/flat-promote"
+leaf clo-20f0692088c3e679 1 "clojure.lang.Associative"
+leaf clo-20f0692088c3e679 2 "assoc"
+leaf clo-20f0692088c3e679 3 "vs.core/prog-h-iface-method"
+leaf clo-20f0692088c3e679 4 "vs.core/rt-nil?"
+leaf clo-20f0692088c3e679 5 "vs.core/rt-map?"
+leaf clo-20f0692088c3e679 6 "vs.core/rt-set?"
+leaf clo-20f0692088c3e679 7 "java.lang.ClassCastException"
+leaf clo-20f0692088c3e679 8 "class "
+leaf clo-20f0692088c3e679 9 "vs.core/prog-h-class-name"
+leaf clo-20f0692088c3e679 10 "vs.core/rt-scat"
+leaf clo-20f0692088c3e679 11 " cannot be cast to class clojure.lang.Associative"
+leaf clo-20f0692088c3e679 12 "vs.core/prog-h-throwable"
+leaf clo-20f0692088c3e679 13 "throw-error"
+leaf clo-20f0692088c3e679 14 "vs.core/rt-passoc"
+leaf clo-20f0692088c3e679 15 "vs.core/rt-call3"
 inline vs.core/prog--assoc--3
 inline vs.core/prog-h-par-place
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

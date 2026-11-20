@@ -1,0 +1,9 @@
+vs-record 1
+name vaeve.deftype/eve-extend-type
+source vendor/eve/src/eve/deftype.cljc
+span sha256:196cec200f1e75750c413795d020f4c13102c2d5f94078e5ad1b05201918361b 180
+order 4
+module fn fn.wasm sha256:8014e7ad9d77976eb0d7e34ffc62123f02834c465b63914802975111de079289 604 kind=1 arity=68
+leaf fn 0 "eve.deftype.macros/eve-extend-type*"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

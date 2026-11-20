@@ -1,0 +1,22 @@
+vs-record 1
+name eve.map/NODE_TYPE_BITMAP
+source vendor/eve/src/eve/map.cljc
+span sha256:418c1e8e5e6a61c8ae78e579a5cdd2eea42fece6dec99c9947a6777798e2f659 32
+module value value.wasm sha256:f12719e4ae999cf30327d43b9c80658a14f3dcae69e8acc30456997c54da13b3 462 kind=2
+module meta meta.wasm sha256:b5fea96a75a8ad46872f3de622cac909cc94fa7d0c20b304b61e81a5b09fb7fd 694 kind=0
+leaf value 0 "eve.map/NODE_TYPE_BITMAP"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.map/NODE_TYPE_BITMAP"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01NODE_TYPE_BITMAP"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

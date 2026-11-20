@@ -1,0 +1,15 @@
+vs-record 1
+name eve.flat.chunk/MetaVal
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:1fa64c862854e582c731cea7f2db7dbecc802b653fd65da916b105a0fcf4aeb5 278
+module value value.wasm sha256:8fe8ae10823f8cdbf50f2bd4ab82ffaadca3536fd49eb9f72b946885058111d8 414 kind=2
+module meta meta.wasm sha256:3c8599a5f69f58db8c2c44847506d002312c78742ada0e6325376fe7d1cd57ca 409 kind=0
+leaf value 0 "eve.flat.chunk/MetaVal"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.chunk/MetaVal"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline eve.flat.chunk/MetaVal--vs-new
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

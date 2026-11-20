@@ -1,0 +1,26 @@
+vs-record 1
+name clo-9435693a2678a34e
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:8f9aa630d044cffd800d2a9a441f5469623e1f970cffadf5c4f1367ef0487a1c 409
+order 4
+module clo-9435693a2678a34e clo-9435693a2678a34e.wasm sha256:9df2c1b55a65b3d694a034273699219ed4275787c63746b7da57b44f31d42d07 2042 kind=1 cid=clo-9435693a2678a34e capc=0 argc=2 arity=66
+leaf clo-9435693a2678a34e 0 "\x02:int"
+leaf clo-9435693a2678a34e 1 "clo-f0da83953856d3a6"
+leaf clo-9435693a2678a34e 2 "\x02:mod"
+leaf clo-9435693a2678a34e 3 "vs.core/num-mod"
+leaf clo-9435693a2678a34e 4 "lookup-value"
+leaf clo-9435693a2678a34e 5 "\x02:quot"
+leaf clo-9435693a2678a34e 6 "vs.core/num-quot"
+leaf clo-9435693a2678a34e 7 "vs.core/rt-kvmap-own"
+leaf clo-9435693a2678a34e 8 "clo-345e07f5ade080d9"
+leaf clo-9435693a2678a34e 9 "seq?"
+leaf clo-9435693a2678a34e 10 "seq-to-map-for-destructuring"
+leaf clo-9435693a2678a34e 11 "get"
+leaf clo-9435693a2678a34e 12 "vs.core/rt-lng-bits"
+leaf clo-9435693a2678a34e 13 "vs.core/num-dec"
+leaf clo-9435693a2678a34e 14 "repeat"
+leaf clo-9435693a2678a34e 15 "vec"
+leaf clo-9435693a2678a34e 16 "assoc"
+leaf clo-9435693a2678a34e 17 "vs.core/num-neg?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

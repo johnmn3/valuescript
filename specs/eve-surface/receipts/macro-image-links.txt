@@ -1,0 +1,11 @@
+# THE MACRO IMAGE's link — a `:redef` byform-link of the records tree (BYFORM_LINK_POLICY=redef
+# BYFORM_LINK_PURPOSE=macro-image, scripts/vs-wasm-leg macro_image_link; the probe images of EVE-IN-LANDING-PLAN E4),
+# measured on this box (4 cores), each run alone. Times: the link's own logs (procedure.log start, byform-valid.log,
+# byform-arms.log — the last check), and the wrapper's wall clock.
+# 2026-11-19 img8  (records at 912312216): VALID at 304 s, last check at 414 s, wall 419 s — byform VALID: 14411713 B sha 95606a58c0135031
+# 2026-11-19 img9  (records at ec14db06f): VALID at 408 s, last check at 518 s, wall 524 s — byform VALID: 14410655 B sha 4e3fed48deda5c8b
+# 2026-11-19 the CLI's own (records at f984f1516, the first link after landing e85fc396a — every kernel tool compiled
+#            for the new builder: boot's assemble 155 s against 110 s, the template 346 s against 61-99 s): VALID at
+#            651 s, then STOPPED at 694 s by price-guard against the `link` row (347 s, the :direct pair link) — a
+#            :redef link is its own leg, and had no row
+# Row `link-redef` = 524 s, the highest complete receipt.

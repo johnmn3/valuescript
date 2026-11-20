@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-cpr-leaf
 source src/vs/core.vs
 span sha256:f602e201e433a759928bd2bee4c9db211aa0f53cb6e3d4635d44079b6a130d72 125
-module fn fn.wasm sha256:7694be1157a0d4fe7cd608f60106670a2003f44298ccc347c8ea486eaf95a54f 809 kind=1
+module fn fn.wasm sha256:e6a1309bb15a1fbaca05e5fe6f109484ec19cf41cb3e46dc58a44393f10d6b21 1565 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-regex?"
 leaf fn 2 "#\""
@@ -11,7 +11,14 @@ leaf fn 4 "\""
 leaf fn 5 "vs.core/rt-scat"
 leaf fn 6 "vs.core/vs-pr-str"
 leaf fn 7 "vs.core/rt-char?"
-leaf fn 8 "vs.core/prog-h-print1"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "nil"
+leaf fn 10 "vs.core/rt-str?"
+leaf fn 11 "vs.core/prog-h-cpr-coll?"
+leaf fn 12 "vs.core/prog-h-print-text?"
+leaf fn 13 "vs.core/rt-nil"
+leaf fn 14 "vs.core/prog-h-cpr"
 inline vs.core/prog-h-pr1
+inline vs.core/prog-h-print1
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

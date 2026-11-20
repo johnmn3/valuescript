@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/vs-rest
 source src/vs/core.vs
 span sha256:f30c1daa1a8353af1f64e274a29df8080da95c772016077dd298d340f074ebac 642
-module fn fn.wasm sha256:7266aee6074f79a528687b020b5b8d430f96704b851624882a02bdee9c815fdf 1703 kind=1
+module fn fn.wasm sha256:ab1ecfd0ff483c2907e5a07b9dcd50ccc4421b4fc2fd03a3516864528dc14539 1703 kind=1
 leaf fn 0 "vs.core/coll-node?"
 leaf fn 1 "vs.core/coll-lazy?"
 leaf fn 2 "values-equal"
@@ -13,4 +13,4 @@ leaf fn 6 "vs.core/vs-rest"
 leaf fn 7 "vs.core/vs-seq"
 inline vs.core/rest-carrier
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-2b5684c0784068fc
+source vendor/eve/src/eve/digest.cljc
+span sha256:0421275a6f1f3b72ef9beecf122c320abca4c2712ec188a01e3719f4d312753b 827
+order 1011302
+module clo-2b5684c0784068fc clo-2b5684c0784068fc.wasm sha256:a93fcd52b95097cfe023542914ec3f31972876eba4887c95f25662379e03516f 357 kind=1 cid=clo-2b5684c0784068fc capc=1 argc=0 arity=65
+leaf clo-2b5684c0784068fc 0 "eve.codec/value->eve-bytes"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

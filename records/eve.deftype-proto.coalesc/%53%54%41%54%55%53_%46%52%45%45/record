@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.coalesc/STATUS_FREE
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:45350a001ed4ef040e4778508d25ffefcfe30e2dd3f85a12d99dd4fa4559db29 27
+module value value.wasm sha256:0e7a98a69ddd7bd84de7ab339f8e3178d679609ee7f2ced8e7084dd094fae715 475 kind=2
+module meta meta.wasm sha256:880f8abd72fa94ceddd2f7ecdce640b21520e615fdd5384540628f6a5a93a9ca 720 kind=0
+leaf value 0 "eve.deftype-proto.coalesc/STATUS_FREE"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.coalesc/STATUS_FREE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01STATUS_FREE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

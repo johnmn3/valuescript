@@ -1,0 +1,11 @@
+vs-record 1
+name eve.process-slab/__form0
+source vendor/eve/adapters/slab/heap/src/eve/process_slab.cljc
+span sha256:61c41178f036afa92f12ee65a9eea6a86cf079182fef3e5217644d167f0c2e8e 302
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:6a351b6ec2bd5e94da51951878e881a14db94b758d57947bf69ecc1302aa3020 468 kind=0
+leaf meta.1 0 "eve.process-slab"
+leaf meta.1 1 ""
+leaf meta.1 2 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

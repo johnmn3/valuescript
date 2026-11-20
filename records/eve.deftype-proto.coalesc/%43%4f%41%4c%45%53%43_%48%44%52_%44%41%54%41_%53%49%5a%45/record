@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.coalesc/COALESC_HDR_DATA_SIZE
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:d8ee50a9693effca566655603484a27bc3d10b856e79fa00ac0985dad2f6246c 38
+module value value.wasm sha256:c1b50133523018e7d4f992358762af9ba062a976de70687cf3e26c6be50a160f 485 kind=2
+module meta meta.wasm sha256:d1b00d57986760f874ff84dfb7b7f0711077dd6967bb4e4eaca03c2a8ed2cb9f 740 kind=0
+leaf value 0 "eve.deftype-proto.coalesc/COALESC_HDR_DATA_SIZE"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.coalesc/COALESC_HDR_DATA_SIZE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01COALESC_HDR_DATA_SIZE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

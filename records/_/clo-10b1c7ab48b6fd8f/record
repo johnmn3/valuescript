@@ -1,0 +1,29 @@
+vs-record 1
+name clo-10b1c7ab48b6fd8f
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+order 15
+module clo-10b1c7ab48b6fd8f clo-10b1c7ab48b6fd8f.wasm sha256:48b8ac379eb247eb6409ae2601e075c966857804897cc6ed7be3f52173c04b0d 1893 kind=1 cid=clo-10b1c7ab48b6fd8f capc=0 argc=2 arity=66
+leaf clo-10b1c7ab48b6fd8f 0 "\x02:state"
+leaf clo-10b1c7ab48b6fd8f 1 "get"
+leaf clo-10b1c7ab48b6fd8f 2 "deref"
+leaf clo-10b1c7ab48b6fd8f 3 "count"
+leaf clo-10b1c7ab48b6fd8f 4 "nth"
+leaf clo-10b1c7ab48b6fd8f 5 "vs.interop/class-name-of"
+leaf clo-10b1c7ab48b6fd8f 6 "#"
+leaf clo-10b1c7ab48b6fd8f 7 "equals"
+leaf clo-10b1c7ab48b6fd8f 8 "str"
+leaf clo-10b1c7ab48b6fd8f 9 "vs.interop/-methods"
+leaf clo-10b1c7ab48b6fd8f 10 "lookup-value"
+leaf clo-10b1c7ab48b6fd8f 11 "contains?"
+leaf clo-10b1c7ab48b6fd8f 12 "vs.interop/find-method*"
+leaf clo-10b1c7ab48b6fd8f 13 "vs.core/rt-win-open"
+leaf clo-10b1c7ab48b6fd8f 14 "vs.core/rt-win-q1"
+leaf clo-10b1c7ab48b6fd8f 15 "vs.core/rt-win-q2"
+leaf clo-10b1c7ab48b6fd8f 16 "assoc"
+leaf clo-10b1c7ab48b6fd8f 17 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-10b1c7ab48b6fd8f 18 "values-equal"
+leaf clo-10b1c7ab48b6fd8f 19 "true?"
+leaf clo-10b1c7ab48b6fd8f 20 "greater-or-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

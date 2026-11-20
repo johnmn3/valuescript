@@ -1,0 +1,32 @@
+vs-record 1
+name java.util.UUID/randomUUID
+source src/java/util/UUID.vs
+span sha256:20a0fc76f1beaad6d4ed3da086e9e438076fa964df78b708771ddf142762b0f8 617
+order 1006818
+module fn fn.wasm sha256:91c94e528296a6a59fc9ca53fb04f2e303f5aac25952bca67b7e9ac117f91571 4509 kind=1 arity=64
+leaf fn 0 "java.util.UUID/-rng"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "java.util.Random"
+leaf fn 4 "vs.interop/construct"
+leaf fn 5 "reset!"
+leaf fn 6 "identity"
+leaf fn 7 "clo-17bcbf224ad855bf"
+leaf fn 8 "quot"
+leaf fn 9 "mod"
+leaf fn 10 "values-equal"
+leaf fn 11 "0"
+leaf fn 12 ""
+leaf fn 13 "java.util.UUID/-hex-digits"
+leaf fn 14 "subs"
+leaf fn 15 "str"
+leaf fn 16 "count"
+leaf fn 17 "-"
+leaf fn 18 "vs.core/rt-scat"
+leaf fn 19 "\x02:uuid"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "\x02:vs-type"
+leaf fn 22 "java.util.UUID"
+leaf fn 23 "assoc"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

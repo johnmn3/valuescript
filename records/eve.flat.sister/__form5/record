@@ -1,0 +1,24 @@
+vs-record 1
+name eve.flat.sister/__form5
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:176ab13a71c9f601601b46785c805b21e0273e0adc71ffde2a7493f4a4c6fd99 1771
+module meta meta.wasm sha256:4a04dfba161aad73089bbe2b2451959bcc3a439baf7d0d97d5acb6a492c13430 841 kind=0
+leaf meta 0 "eve.flat.sister/chunk-var"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01chunk-var"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The var of sym in eve.flat.chunk, or nil when the chunk is not\x0a      loadable on this host."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sym"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

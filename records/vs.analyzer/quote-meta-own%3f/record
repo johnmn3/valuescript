@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/quote-meta-own?
+source src/vs/analyzer.vs
+span sha256:63cdc54adcf48c13b29fa0d5c44df90bb4943008495c70df3f30fa8a370ce085 172
+order 35
+module fn fn.wasm sha256:e14aa3ec728c7f00d5955e8c2f3d4539b7f281cee1536e0c93a1f5a4d944ec1a 1370 kind=1
+leaf fn 0 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 1 "vs.analyzer/form-set?"
+leaf fn 2 "vs.analyzer/reader-form-meta-form"
+inline vs.analyzer/quote-meta-coll?
+layout value
+minter dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

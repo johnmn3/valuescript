@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-327 2 2 13 2 28 vs.jit.wasm-numtype/node-tag
+327 2 -4 40 -4 55 vs.jit.wasm-numtype/node-tag
 340 2 2 3 9 36
 342 2 4 7 4 23
 436 2 3 5 9 35 cond

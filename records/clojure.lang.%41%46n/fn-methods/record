@@ -1,0 +1,27 @@
+vs-record 1
+name clojure.lang.AFn/fn-methods
+source src/clojure/lang/AFn.vs
+span sha256:dce3b43aa5990957d92e0d94e98c8f961a72f464a5f7455928b165a6ecf50c78 381
+module value value.wasm sha256:051d2c6f261c43b6ddfe60e6f310440225fc2fe8c4f3dc75bdd1673affbf1ad2 1228 kind=2
+leaf value 0 "clojure.lang.AFn/fn-methods"
+leaf value 1 "invoke"
+leaf value 2 "clo-cd9a09f753797692"
+leaf value 3 "clo-fa572d5a412956f8"
+leaf value 4 "clo-f2d5651e024d54f2"
+leaf value 5 "clo-e9255856457a30f0"
+leaf value 6 "clo-933ebbab84c1d1b2"
+leaf value 7 "clo-d2d560a6517d69b2"
+leaf value 8 "cons"
+leaf value 9 "make-arity-fn"
+leaf value 10 "applyTo"
+leaf value 11 "clo-d0cb5eb241620e06"
+leaf value 12 "call"
+leaf value 13 "run"
+leaf value 14 "clo-b0e2a5c13738ffd6"
+leaf value 15 "compare"
+leaf value 16 "clo-08896ffecbe22a0b"
+leaf value 17 "vs.core/rt-kvmap-own"
+leaf value 18 "vs.core/rt-def-set!"
+inline clojure.lang.AFn/compare-by
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

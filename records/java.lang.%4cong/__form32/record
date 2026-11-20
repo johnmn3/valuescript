@@ -1,0 +1,51 @@
+vs-record 1
+name java.lang.Long/__form32
+source src/java/lang/Long.vs
+span sha256:36baf86d334bf88a9d83e28200f6014422f116f017227fdbd57e70c644306e38 1398
+module meta meta.wasm sha256:07f2d1b3b808557ec0eae155fcd25ec84f54e453216d4cb2d1cb39248b1ea261 1305 kind=0
+leaf meta 0 "java.lang.Long"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Number"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.lang.Comparable"
+leaf meta 5 "\x02:ctor"
+leaf meta 6 "clo-f0a33691abd384a9"
+leaf meta 7 "\x02:methods"
+leaf meta 8 "longValue"
+leaf meta 9 "clo-3ef319f67bfac53d"
+leaf meta 10 "intValue"
+leaf meta 11 "clo-f868a7ce3bf5ecf0"
+leaf meta 12 "shortValue"
+leaf meta 13 "clo-8d017124d2f1f220"
+leaf meta 14 "byteValue"
+leaf meta 15 "clo-8fd6a0b2927a1d78"
+leaf meta 16 "doubleValue"
+leaf meta 17 "clo-0d651003f59ebce0"
+leaf meta 18 "floatValue"
+leaf meta 19 "compareTo"
+leaf meta 20 "clo-c24b3c3c64229ae1"
+leaf meta 21 "equals"
+leaf meta 22 "clo-0cbfbb5f4c08ff0f"
+leaf meta 23 "hashCode"
+leaf meta 24 "clo-f114905cf6b40588"
+leaf meta 25 "toString"
+leaf meta 26 "clo-94f323acdf4c8fd1"
+leaf meta 27 "toFixed"
+leaf meta 28 "clo-377cad62c6cf0da9"
+leaf meta 29 "make-variadic-fn"
+leaf meta 30 "toExponential"
+leaf meta 31 "clo-5c3f30b4388c38f9"
+leaf meta 32 "toPrecision"
+leaf meta 33 "clo-ec75ee4132218a4b"
+leaf meta 34 "vs.core/rt-kvmap-own"
+leaf meta 35 "vs.interop/register-class!"
+inline java.lang.Double/toPrecision
+inline java.lang.Long/compare-longs
+inline java.lang.Long/hashCode
+inline java.lang.Long/parseLong
+inline java.lang.Long/toString
+inline java.lang.Number/->double
+inline java.lang.Number/number-arg!
+inline java.lang.Number/wrap-bits
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

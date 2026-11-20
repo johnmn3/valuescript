@@ -1,16 +1,8 @@
 == fn
 vs-pos 1 relative
 345 2 1 25 1 32 vs.macros/-vec0
-544 2 -26 5 -26 25 vs.macros/-val-eq
-594 2 -39 5 -39 25 vs.macros/-val-eq
-599 2 -26 5 -26 25 vs.macros/-val-eq
-637 2 -36 5 -36 26 vs.macros/-val-eq
-641 2 -37 5 -37 36 vs.macros/-val-eq
-647 2 -252 5 -252 21 vs.macros/-val-eq
-649 2 -38 5 -38 26 vs.macros/-val-eq
-658 2 -252 5 -252 21 vs.macros/-val-eq
-660 2 -26 5 -26 25 vs.macros/-val-eq
-723 2 -37 5 -37 36 vs.macros/-val-eq
-729 2 -26 5 -26 25 vs.macros/-val-eq
-735 2 1 25 1 32 vs.macros/-vec0
+573 2 -25 5 -25 22 vs.macros/-val-eq
+575 2 1 25 1 32 vs.macros/-vec0
+633 2 -25 5 -25 22 vs.macros/-val-eq
+700 2 1 25 1 32 vs.macros/-vec0
 746 0 0 0 0 0

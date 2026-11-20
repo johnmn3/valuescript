@@ -1,0 +1,11 @@
+vs-record 1
+name vs.interop/__form28
+source src/vs/interop.vs
+span sha256:30dddb00885d4eab8846ec995e44b3f09e8faddeff34e1bf9a02822c834332a8 47
+module meta meta.wasm sha256:060a800c0e41e9b40a3ee5c82cef43cbbb58f08cf95f45c53b37fd43e8616d60 420 kind=0
+leaf meta 0 " vs-catch-isa"
+leaf meta 1 "vs.interop/subclass?"
+leaf meta 2 "make-fn-value"
+leaf meta 3 "vs.core/rt-var-set!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

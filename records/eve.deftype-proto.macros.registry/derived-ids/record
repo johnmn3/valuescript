@@ -1,0 +1,16 @@
+vs-record 1
+name eve.deftype-proto.macros.registry/derived-ids
+source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
+span sha256:c46f10ff605cf3129532f047fe3bc1b1590f06d58dba81a699e21cd6904e7e4c 31
+module value value.wasm sha256:2836d83366cb26105ee6babfcaf6dd35d4b035565329a5e51d4495ca0eef9eb1 643 kind=2
+module meta meta.wasm sha256:9c51fb1d0fad53d1ee4006f2a910facbf4ec6cffeda6b81d3bec9ad96742e64a 510 kind=0
+leaf value 0 "eve.deftype-proto.macros.registry/derived-ids"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-a06c1fcad04d8cd3"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.macros.registry/derived-ids"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

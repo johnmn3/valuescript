@@ -1,0 +1,15 @@
+clojure.core/merge
+eve.set/EveHashSet-type-id
+eve.set/SABSETROOT_CNT_OFFSET
+eve.set/SABSETROOT_ROOT_OFF_OFFSET
+eve.set/SET_FLAG_PORTABLE_HASH
+eve.slab-io/alloc!
+eve.slab-io/write-i32!
+eve.slab-io/write-u16!
+eve.slab-io/write-u8!
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

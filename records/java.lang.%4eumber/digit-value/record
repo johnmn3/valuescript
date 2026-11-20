@@ -1,0 +1,17 @@
+vs-record 1
+name java.lang.Number/digit-value
+source src/java/lang/Number.vs
+span sha256:47934cc31c1d01518c01da62d8d6eb69aef3d91704aa71e6ac4ee7b5dd6af4a4 54
+order 1006996
+module fn fn.wasm sha256:dcb85fb9286dbf349954754c86493fcbf9fd645db2abfe2042a799e2a9738c0e 2734 kind=1 arity=66
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "less-or-equal"
+leaf fn 2 "java.lang.Character/digit-zeros"
+leaf fn 3 "lookup-value"
+leaf fn 4 "count"
+leaf fn 5 "values-equal"
+leaf fn 6 "nth"
+leaf fn 7 "identity"
+leaf fn 8 "less-than"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,7 +1,9 @@
 == fn
 vs-pos 1 relative
 384 2 2 52 2 102
-401 2 2 3 2 103 vs.macros/expand-deftype-leg-k*
-614 2 -9 102 -9 134 vs.macros/-acc-push
-623 2 2 3 2 103 vs.macros/expand-deftype-leg-k*
+401 2 -3 14 -3 47 vs.macros/expand-deftype-leg-k*
+614 2 -2 67 -2 92 vs.macros/-core-sym
+621 2 -3 14 -3 47 vs.macros/expand-deftype-leg-k*
+793 2 -49 15 -49 67
+803 2 -3 14 -3 47 vs.macros/expand-deftype-leg-k*
 823 0 0 0 0 0

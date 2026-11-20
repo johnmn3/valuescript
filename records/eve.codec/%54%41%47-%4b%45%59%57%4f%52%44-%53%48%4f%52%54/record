@@ -1,0 +1,24 @@
+vs-record 1
+name eve.codec/TAG-KEYWORD-SHORT
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:60b0ab881e44e3beffa082217ab98254028964f92dde6f5ba969818e9e1c84bf 64
+module value value.wasm sha256:c17f364bbd9c03ea351374779eb70b91e85c5431e1983fbe44767bb5ae6d68ed 492 kind=2
+module meta meta.wasm sha256:0a1ffd830897d9c2eb65d6f6b260bd5a2d998852c5b294c9045ca8ae7a1485d0 725 kind=0
+leaf value 0 "eve.codec/TAG-KEYWORD-SHORT"
+leaf value 1 "vs.core/num-ubyte"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.codec/TAG-KEYWORD-SHORT"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01TAG-KEYWORD-SHORT"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "\x02:private"
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

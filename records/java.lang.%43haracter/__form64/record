@@ -1,0 +1,30 @@
+vs-record 1
+name java.lang.Character/__form64
+source src/java/lang/Character.vs
+span sha256:6ab24f6a233168925ce272c64c7f64a3f128e35d486f06c5a30a4fdd91cbde38 415
+module meta meta.wasm sha256:9dd2f0f59b9678e925c61eda9a59cfdcbb24a6c8d052c27622a8ce5491837fd3 877 kind=0
+leaf meta 0 "java.lang.Character"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Object"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.io.Serializable"
+leaf meta 5 "java.lang.Comparable"
+leaf meta 6 "\x02:ctor"
+leaf meta 7 "clo-3ef319f67bfac53d"
+leaf meta 8 "\x02:methods"
+leaf meta 9 "charValue"
+leaf meta 10 "compareTo"
+leaf meta 11 "clo-2d947e286b2fa435"
+leaf meta 12 "equals"
+leaf meta 13 "clo-ace59c53e86c727e"
+leaf meta 14 "hashCode"
+leaf meta 15 "clo-c148eceaf774cbfc"
+leaf meta 16 "toString"
+leaf meta 17 "clo-96115d9396fc6af5"
+leaf meta 18 "vs.core/rt-kvmap-own"
+leaf meta 19 "vs.interop/register-class!"
+inline java.lang.Character/compare-chars
+inline java.lang.Character/hashCode
+inline java.lang.Character/toString
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,16 @@
+clojure.core/get
+clojure.core/merge
+clojure.core/seq-to-map-for-destructuring
+clojure.core/seq?
+dissoc
+eve.atom/atom-domain-state
+eve.atom/domain-cache
+eve.atom/release-domain!
+list
+swap!
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-core

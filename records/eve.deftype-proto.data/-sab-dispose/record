@@ -1,0 +1,11 @@
+vs-record 1
+name eve.deftype-proto.data/-sab-dispose
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:0288367bffdbdaa71a1d43d910cf1def3daa594dd0c94bc9c2b1516026113b59 111
+order 1007716
+module fn fn.wasm sha256:d6e726aaad7748efb82ef2101883097f96c662c14b88c165f0b75fafd3a8943e 438 kind=1 arity=66
+leaf fn 0 "eve.deftype-proto.data/ISabStorable--vs-t--sab-dispose"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call2"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

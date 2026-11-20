@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/vs-analyze-all
 source src/vs/analyzer.vs
 span sha256:fa546f6ecf65d8addc3a9cbd016fd9ec8b78af88404741508595dcd0d8020fcf 469
+order 70
 module fn fn.wasm sha256:4fee7bc430836aa4d4ecb2f1e7e757c6e50a6356e7d219dea2be8f1621f13b96 1058 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "vs.analyzer/reader-accum-new"
@@ -16,4 +17,4 @@ leaf fn 9 "vs.analyzer/reader-accum-push"
 leaf fn 10 "vs.analyzer/form-vec"
 inline vs.analyzer/vs-stmt
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

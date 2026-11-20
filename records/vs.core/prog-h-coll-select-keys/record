@@ -2,25 +2,23 @@ vs-record 1
 name vs.core/prog-h-coll-select-keys
 source src/vs/core.vs
 span sha256:741b91c8519efc19e6a1c13199ba087aab81759c7d2cb021896c86fc0efefc04 716
-module fn fn.wasm sha256:a6494ff3391f3ea278c43326d88880466b84f7cd640411da6d76125936f3a34c 1990 kind=1
+module fn fn.wasm sha256:611914e674527eb9732e36279271e04a60b671d0add27ae429d0b49862141b94 1837 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-zipmap"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-lazy?"
 leaf fn 4 "vs.core/rt-items"
-leaf fn 5 "vs.core/prog-h-tuple?"
-leaf fn 6 "vs.core/prog--vec--1"
-leaf fn 7 "vs.core/rt-seqkind"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.core/rt-seqn"
-leaf fn 10 "vs.core/rt-map?"
-leaf fn 11 "vs.core/rt-set?"
-leaf fn 12 "vs.core/rt-seqat"
-leaf fn 13 "vs.core/rt-coll-map-has?"
-leaf fn 14 "vs.core/-c2-get3"
-leaf fn 15 "vs.core/rt-passoc"
-leaf fn 16 "vs.core/prog--find--2"
+leaf fn 5 "vs.core/rt-seqkind"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.core/rt-seqn"
+leaf fn 8 "vs.core/rt-map?"
+leaf fn 9 "vs.core/rt-set?"
+leaf fn 10 "vs.core/rt-seqat"
+leaf fn 11 "vs.core/rt-coll-map-has?"
+leaf fn 12 "vs.core/-c2-get3"
+leaf fn 13 "vs.core/rt-passoc"
+leaf fn 14 "vs.core/prog--find--2"
 inline vs.core/prog-h-coll-lzpath
 inline vs.core/prog-h-coll-map0
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

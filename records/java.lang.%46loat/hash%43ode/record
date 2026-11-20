@@ -1,0 +1,29 @@
+vs-record 1
+name java.lang.Float/hashCode
+source src/java/lang/Float.vs
+span sha256:d42fb616b87f2362431a445d229bb114c70107e60b875299c1c18de839087d53 38
+order 1007081
+module fn fn.wasm sha256:e4e7d4f9941e054a4daefd6b6f00b805d0a6fd0a1b30a00a6f3d686ddc4c91bb 1315 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "class "
+leaf fn 2 "vs.interop/class-name-of"
+leaf fn 3 " cannot be cast to class "
+leaf fn 4 "java.lang.Number"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.ClassCastException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "java.lang.Float/MAX_VALUE"
+leaf fn 13 "lookup-value"
+leaf fn 14 "less-than"
+leaf fn 15 "greater-than"
+leaf fn 16 "Value out of range for float: "
+leaf fn 17 "java.lang.Double/toString"
+leaf fn 18 "java.lang.IllegalArgumentException"
+leaf fn 19 "java.lang.Float/round-float"
+leaf fn 20 "java.lang.Float/float-bits"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

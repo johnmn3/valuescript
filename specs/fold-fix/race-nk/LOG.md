@@ -1493,3 +1493,16 @@ r11/r11-after.sh (10:09–11:16 PM ET, log /home/user/w/runs/after-r11.log), pai
   **264 passed, 0 failed** (dev-m3: the same).
 Owed / open, unchanged by R11: U1's FlatMap-as-key; the 7 walls; the builder's ~16 KB string-constant limit; eve's VS
 adapter on release/eve-0.9.3.2 (the operator's call; the conformance it was held for passes on R11's records).
+
+## 2026-11-20 9:00 PM ET — pair 21 (1brc 8684870531, the other lane's fold edits on R11) validated against R11: correct, gains small
+Race branch fast-forwarded to 1brc (pair 21 253c5ee8 / ae1c5d83 installed). p21/val21.sh + val21b.sh (results in
+p21/results/): pair 21 vs R11 on ONE launcher (this tree copied, R11's pair installed — the build clone's runner refused
+`mesh`, so val21.sh's R11 rows are void). Correctness: every hash = cfast (v500k 9259dd6c5f124c92, m5 4ca733e3dfa80073);
+fin_u15_hash_test and assoc_odd_args_test pass on both (pair 21's one fin_u15 wall in val21.sh was the 60 s compile bound,
+not reproduced: a phantom); probes hs / nil2 / nil4 and the VSFDIAG twins = R11's. MALFORMED row (a newline before any
+';'): pair 21 AND R11 both fold `BadRowNoSemicolon 4.5\nAbha` as one station — not a pair-21 regression (CORRECTION of my
+first reading); a pre-existing divergence from the program's Clojure meaning, filed open.
+Cold (VS_MESH_FOLD=0), best of 7, load1 ~1.0 — p21 / R11 / cfast ms: v500k 1w 44.8 / 44.0 / 11.1 · v500k 4w 37.2 / 42.1 /
+10.1 (medians 45.3 / 44.2) · m5 1w 126.9 / 139.1 / 91.2 (minfold 103 / 115, medians 153.8 / 157.2) · m5 4w 75.5 / 75.2 /
+31.9. Repeat (fold store on): every cell 28–31 ms on both (cfast 10–11 v500k, 88 / 32 m5). Pair 21's gain shows only at m5
+1w (best −9 %, min fold −10 %; medians ~−2 %); the vehicle's −19.5 % fold does not appear here.

@@ -1,0 +1,16 @@
+clojure.core/merge
+first
+list
+reduce
+seq
+vs.core/num-addp
+vs.core/num-bigint
+vs.core/num-ge
+vs.core/num-mulp
+vs.core/num-subp
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/defn-core

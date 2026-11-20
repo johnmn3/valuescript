@@ -1,0 +1,48 @@
+vs-record 1
+name eve.codec/flat-set->eve-bytes
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:0bef031cf64b8f9a3fc8be16f9f2bb74606a31f0be99b0511605fb895cd9cc92 664
+module meta meta.wasm sha256:c4a0aef1476d34a745bc80814e8d55d48d72e4ac89b9c986e70519b3cbfc59cf 1003 kind=0
+module fn fn.wasm sha256:d3f85918ed58ef946750e23576f3d345ff4c88c03791ea399b56e6cec21081ec 1376 kind=1 arity=65
+leaf meta 0 "eve.codec/flat-set->eve-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-set->eve-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Encode a Clojure set as a FLAT_SET byte[].\x0a   Format: [0xEE][0xDB][0xEE][count:i32LE]([e-len:i32LE][e-bytes])*\x0a   Elements in ascending order of their bytes (d/compare-bytes) \xe2\x80\x94 the\x0a   canonical order every host writes (FORMAT-DECISIONS.md \xc2\xa72)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq"
+leaf fn 1 "eve.deftype-proto.data/compare-bytes"
+leaf fn 2 "make-fn-value"
+leaf fn 3 "eve.codec/value->eve-bytes"
+leaf fn 4 "lookup-value"
+leaf fn 5 "mapv"
+leaf fn 6 "sort"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "clo-ddd8c90757861849"
+leaf fn 10 "map"
+leaf fn 11 "reduce"
+leaf fn 12 "byte-array"
+leaf fn 13 "eve.codec/MAGIC-0"
+leaf fn 14 "aset"
+leaf fn 15 "eve.codec/MAGIC-1"
+leaf fn 16 "eve.codec/TAG-FLAT-SET"
+leaf fn 17 "vs.core/num-long"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/num-ubyte"
+leaf fn 20 "vs.core/num-ushr"
+leaf fn 21 "eve.codec/put-flat-elements!"
+inline eve.codec/put-i32-le!
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

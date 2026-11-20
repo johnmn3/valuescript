@@ -1,0 +1,30 @@
+vs-record 1
+name eve.tally/note-touch!
+source vendor/eve/src/eve/tally.cljc
+span sha256:3bedda8b4ad77f5d0118b0e122ef1f6a1ffaebaf4dc32bdf30892839b8dae60a 77
+module meta meta.wasm sha256:f3881ec077ca480c5bb0f47aed1c51aedeb9a2352c625b3bcc0b7cce9b292e50 699 kind=0
+module fn fn.wasm sha256:890fc77ff3fffcc6fe101e03f5ac2cf87b2724251f51220e5f49c8fdc76e91c7 621 kind=1 arity=65
+leaf meta 0 "eve.tally/note-touch!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01note-touch!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01off"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.tally/*touches*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-win-open"
+leaf fn 3 "vs.core/rt-win-q1"
+leaf fn 4 "vs.core/rt-win-q2"
+leaf fn 5 "conj"
+leaf fn 6 "vs.core/prog-h-state-swap-stmt3"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

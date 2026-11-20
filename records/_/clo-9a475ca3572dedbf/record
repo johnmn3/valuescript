@@ -1,0 +1,14 @@
+vs-record 1
+name clo-9a475ca3572dedbf
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+order 1009331
+module clo-9a475ca3572dedbf clo-9a475ca3572dedbf.wasm sha256:e44d974a310be986b4f10c732df1f3d9cf91c51d5084a36629d7af92a4ad28b1 477 kind=1 cid=clo-9a475ca3572dedbf capc=0 argc=2 arity=66
+leaf clo-9a475ca3572dedbf 0 "write"
+leaf clo-9a475ca3572dedbf 1 "eve.flat.chunk/IFlatHandle--vs-t--rep"
+leaf clo-9a475ca3572dedbf 2 "lookup-value"
+leaf clo-9a475ca3572dedbf 3 "vs.core/rt-ptab-call1"
+leaf clo-9a475ca3572dedbf 4 "pr-str"
+leaf clo-9a475ca3572dedbf 5 "vs.interop/invoke"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

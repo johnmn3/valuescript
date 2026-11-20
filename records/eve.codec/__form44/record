@@ -1,0 +1,9 @@
+vs-record 1
+name eve.codec/__form44
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:eb5cd9c18e5ab006fed2a35f3338ad5ad3b24d07d09604b916744d6e7bd848b3 47
+order 2
+module clo-413984bb1c0f2815 clo-413984bb1c0f2815.wasm sha256:9377c3bda62a45736a37216c1a0961860d340245d8a65ee4f5283eeba635c120 429 kind=1 cid=clo-413984bb1c0f2815 capc=0 argc=0 arity=64
+leaf clo-413984bb1c0f2815 0 "atom"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

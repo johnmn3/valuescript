@@ -1,0 +1,37 @@
+vs-record 1
+name eve.deftype-proto.emission/sister-fields
+source vendor/eve/src/eve/deftype_proto/emission.cljc
+span sha256:3b927039adfecaae8abcff7c7c860c9e5295826e953f43ad619f453e1b91d6c1 806
+module meta meta.wasm sha256:3e877c3ae34ac78361f2c88cee1dcb49bfc269dd68bb5a816d4ccbffb20846d8 1225 kind=0
+module fn fn.wasm sha256:37c7b32e7fa4db7958980228916156de33b4dac1b16b7be97dce423e240d1d33 536 kind=1 arity=65
+module clo-6768a679843b7d14 clo-6768a679843b7d14.wasm sha256:bd076818acc32af4f3aa0f2b53925e727479f1b9449ccd62aa706fde85cbff36 551 kind=1 cid=clo-6768a679843b7d14 capc=0 argc=1 arity=65
+module clo-bf668f861fe55bde clo-bf668f861fe55bde.wasm sha256:14cb9c387fbc2ea5cb52654654937f11a91bd3e2ccc0e2c87799ecf49720e7e8 543 kind=1 cid=clo-bf668f861fe55bde capc=0 argc=1 arity=65
+leaf meta 0 "eve.deftype-proto.emission/sister-fields"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.emission"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sister-fields"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A type's sister field descriptors: its written slab fields as data,\x0a   in declaration order \xe2\x80\x94 {:name :keyword :type-class :type-hint\x0a   :mutability :offset} per field, the shape eve.flat.sister/\x0a   register-sister! registers (the fields that are not written are not\x0a   among them \xe2\x80\x94 ^:host fields on the public side, ^:cached fields on\x0a   the proto side; the caller filters its own layout's field list\x0a   before calling, so which fields are written stays each engine's\x0a   layout truth)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01fields"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-ba2136b9d82e210f"
+leaf fn 1 "mapv"
+leaf clo-6768a679843b7d14 0 "\x02:cached?"
+leaf clo-6768a679843b7d14 1 "get"
+leaf clo-bf668f861fe55bde 0 "\x02:protocol"
+leaf clo-bf668f861fe55bde 1 "get"
+leaf clo-bf668f861fe55bde 2 "IEveRoot"
+leaf clo-bf668f861fe55bde 3 "IEveSio"
+leaf clo-bf668f861fe55bde 4 "set"
+leaf clo-bf668f861fe55bde 5 "name"
+leaf clo-bf668f861fe55bde 6 "contains?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

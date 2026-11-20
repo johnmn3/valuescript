@@ -1,0 +1,26 @@
+vs-record 1
+name eve.journal-file/journal-scan
+source vendor/eve/adapters/journal-file/unsupported/src/eve/journal_file.cljc
+span sha256:a72fb934029c99d2e138e4c491436afea4fd37d48886854cad389584f8b80f62 37
+module meta meta.wasm sha256:cdfa6adb7d67c614bd2d24153012505d05eeec55376722b092952e7548b0276c 654 kind=0
+module fn fn.wasm sha256:01f3a39cc4591dfe242cca7bd3557de756c4ed00b0a39fa84559a52f5f494feb 477 kind=1 arity=65
+leaf meta 0 "eve.journal-file/journal-scan"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.journal-file"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01journal-scan"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.journal-file: journal domains are not supported on this host"
+leaf fn 1 "vs.core/rt-kvmap-own"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+inline eve.journal-file/unsupported
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

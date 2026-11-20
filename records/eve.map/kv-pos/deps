@@ -1,0 +1,17 @@
+==
+clojure.core/merge
+eve.deftype-proto.alloc/bytes-i32
+eve.deftype-proto.alloc/node-base
+eve.deftype-proto.alloc/node-heap-array
+eve.host/long
+eve.map/skip-kv-at
+list
+nil?
+vs.core/num-add
+vs.core/num-inc
+vs.core/num-long
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

@@ -1,6 +1,7 @@
 vs-record 1
 name vs.core/prog--select-keys--2
 source src/vs/core.vs
+<<<<<<< HEAD
 span sha256:3f103b3c5e4f016692938eabc2a92a3eb5e26bdb1d4464e4081f7f41d0c39f42 135
 module fn fn.wasm sha256:8ddd0a568c1a48ff8931edae6d378cc3487fb79393a9a506cf8784385e944d3b 548 kind=1
 leaf fn 0 "vs.core/rt-map?"
@@ -9,3 +10,11 @@ leaf fn 2 "vs.core/prog-h-coll-select-keys"
 leaf fn 3 "vs.core/rt-meta-carry"
 layout value
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+span sha256:a5aaf9710119742f78b43011e13421333717176459a2eaf4df235f86463284c3 85
+module fn fn.wasm sha256:4cc5047591bd92b28fc95f358bd57430ce10f704b943c6577f314b93858c73d1 397 kind=1
+leaf fn 0 "vs.core/prog-h-coll-select-keys"
+leaf fn 1 "vs.core/rt-meta-carry"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

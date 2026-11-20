@@ -1,0 +1,39 @@
+vs-record 1
+name clo-b1db1de84008c46c
+source vendor/eve/src/eve/vec.cljc
+span sha256:3e2c5d98dcb1277db92b37ccefe19fdf671a3f58254bf85416b8f0d50873657e 1198
+order 1011103
+module clo-b1db1de84008c46c clo-b1db1de84008c46c.wasm sha256:95af6cc361e6858dbc38e11bcf2aed9b19b76b35589ea97175842b956900c2c9 4399 kind=1 cid=clo-b1db1de84008c46c capc=1 argc=1 arity=66
+leaf clo-b1db1de84008c46c 0 "eve.vec/NODE_SIZE"
+leaf clo-b1db1de84008c46c 1 "lookup-value"
+leaf clo-b1db1de84008c46c 2 "vs.core/num-mul"
+leaf clo-b1db1de84008c46c 3 "number?"
+leaf clo-b1db1de84008c46c 4 "eve.slab-io/domains"
+leaf clo-b1db1de84008c46c 5 "deref"
+leaf clo-b1db1de84008c46c 6 "vs.core/num-add"
+leaf clo-b1db1de84008c46c 7 "mmap/i32"
+leaf clo-b1db1de84008c46c 8 "nth"
+leaf clo-b1db1de84008c46c 9 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf clo-b1db1de84008c46c 10 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf clo-b1db1de84008c46c 11 "vs.core/char-count"
+leaf clo-b1db1de84008c46c 12 "vs.core/num-lt"
+leaf clo-b1db1de84008c46c 13 "vec"
+leaf clo-b1db1de84008c46c 14 "vs.core/num-sub"
+leaf clo-b1db1de84008c46c 15 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf clo-b1db1de84008c46c 16 "repeat"
+leaf clo-b1db1de84008c46c 17 "into"
+leaf clo-b1db1de84008c46c 18 "int-array"
+leaf clo-b1db1de84008c46c 19 "alength"
+leaf clo-b1db1de84008c46c 20 "byte-array"
+leaf clo-b1db1de84008c46c 21 "vs.core/rt-lng-bits"
+leaf clo-b1db1de84008c46c 22 "aget"
+leaf clo-b1db1de84008c46c 23 "vs.core/num-shr"
+leaf clo-b1db1de84008c46c 24 "vs.core/num-band"
+leaf clo-b1db1de84008c46c 25 "vs.core/num-ubyte"
+leaf clo-b1db1de84008c46c 26 "aset"
+leaf clo-b1db1de84008c46c 27 "vs.core/num-inc"
+leaf clo-b1db1de84008c46c 28 "vs.core/num-ushr"
+leaf clo-b1db1de84008c46c 29 "mmap/u8!"
+leaf clo-b1db1de84008c46c 30 "eve.deftype-proto.alloc/-sio-write-bytes!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

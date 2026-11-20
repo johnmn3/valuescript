@@ -1,10 +1,12 @@
 == fn
 vs-pos 1 relative
-327 2 2 11 2 29 vs.core/prog-h-rd-text
-442 2 2 3 2 102
+327 2 -4 32 -4 78 vs.core/prog-h-rd-text
+342 2 -16 3 -4 95
+431 2 -4 32 -4 78 vs.core/prog-h-rd-text
+442 2 -11 15 -11 28
 444 2 2 57 2 100
 446 2 2 68 2 85 vs.core/prog-h-rd-pos
 560 2 2 86 2 99
 569 2 2 57 2 100
-576 2 -6 62 -6 77
+576 2 2 31 2 101
 583 0 0 0 0 0

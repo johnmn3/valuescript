@@ -1,0 +1,11 @@
+vs-record 1
+name clo-2cef7f9783d0977e
+source vendor/eve/src/eve/atom.cljc
+span sha256:aec221f3f6fdf5c8596c723e61b446525d20e395c0db15fac3722e6928a0054b 697
+order 1011237
+module clo-2cef7f9783d0977e clo-2cef7f9783d0977e.wasm sha256:9052aed4a2ce3addeb53083e093f35e3ee80aed44e0be869c1cd3c720845116a 528 kind=1 cid=clo-2cef7f9783d0977e capc=3 argc=1 arity=68
+leaf clo-2cef7f9783d0977e 0 "eve.deftype-proto.data/eve->clj"
+leaf clo-2cef7f9783d0977e 1 "vs.core/num-equals"
+leaf clo-2cef7f9783d0977e 2 "vreset!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

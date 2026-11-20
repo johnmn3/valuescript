@@ -1,0 +1,39 @@
+vs-record 1
+name eve.flat.chunk/host-bytes?
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:955c11daced529ebfae95181fc0381c81370c5dce6f3186210076ea91624832f 999
+module meta meta.wasm sha256:ef20e1250226563a6841d699fa5007fd3cdf2e88fc8fe8c8b30192dc6727edbe 1061 kind=0
+module fn fn.wasm sha256:2675a490a2dc35647041791a5d8dfd39d1ae40b2b15b859f3c363c60298a1d13 1271 kind=1 arity=65
+leaf meta 0 "eve.flat.chunk/host-bytes?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-bytes?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "x is a host byte array (the JVM's [B): the test the flat writer and\x0a   reader use wherever a value itself might be chunk bytes. Jank has\x0a   no Class/forName: its byte arrays are the completion's arrays whose\x0a   eve.encoding subtype is 2 (the byte kinds), discriminated through\x0a   the portable encoding surface."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "[B"
+leaf fn 1 "vs.interop/for-name"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "get"
+leaf fn 5 "java.lang.Class"
+leaf fn 6 "values-equal"
+leaf fn 7 "\x02:name"
+leaf fn 8 "vs.interop/class-name-of"
+leaf fn 9 "vs.interop/linearize"
+leaf fn 10 "empty?"
+leaf fn 11 "first"
+leaf fn 12 "rest"
+inline vs.interop/instance-of?
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

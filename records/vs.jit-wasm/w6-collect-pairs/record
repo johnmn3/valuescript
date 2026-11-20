@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-collect-pairs
 source src/vs/jit_wasm.vs
 span sha256:258b004b9714d34ca8aa923dc2c9adea546b6a61d0fcfd8f7cc8d8253ffb0933 1030
-module fn fn.wasm sha256:02cb4d32eea04c13ddd297da40d693f52c0aa428c960af8e88af09d9882171af 3802 kind=1
+module fn fn.wasm sha256:0fce3310548aae23baad15d0b4ffc383bef265cb56442bd4cbb08e94f7314477 3802 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "body"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -33,4 +33,4 @@ inline vs.jit-wasm/try-catches
 inline vs.jit-wasm/try-finally
 inline vs.jit-wasm/w6-tail-throw-expr
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,9 @@
+vs-record 1
+name vs.mmap/OP_FLOCK
+source src/vs/mmap.vs
+span sha256:3a0fd5cdb2369f764437ed4c123cadcc528212d9f117ff2faf25b3226d481ef9 27
+module value value.wasm sha256:101cfbb099e64b61743b8608bd89444e19db671bb7d28feed6cbfd059e05b14d 454 kind=2
+leaf value 0 "vs.mmap/OP_FLOCK"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,34 @@
+vs-record 1
+name eve.codec/frozen-ctor
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:1a7f22d34b1d224d86848cb740e056053f86bacfad326374f56b6984be1301a6 1093
+module meta meta.wasm sha256:ded2312251249610b2ae7fcdecf33ca82480fe2f0a6d3dc74870c64316fcc983 1204 kind=0
+module fn fn.wasm sha256:0d34dd7e446ad501f897f3aaef56507d30d2bd8e576cbcfcd9886af695553852 1037 kind=1 arity=64
+leaf meta 0 "eve.codec/frozen-ctor"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01frozen-ctor"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The constructor for a frozen flat subtree (tag 0x20), or nil when\x0a   eve.flat.freeze is not on the classpath. freeze registers the\x0a   constructor at load (ser/register-type-constructor!), but a process\x0a   that has only ever decoded \xe2\x80\x94 the cohost-media demo's bb launcher\x0a   is one \xe2\x80\x94 may never have loaded it, and the registry lookup alone\x0a   then misses a constructor that exists. Reached the way eve.atom\x0a   reaches eve.flat.freeze: requiring-resolve, never a static require."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.codec/frozen-ctor-hook"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "fn?"
+leaf fn 4 "\x02:eve.codec/none"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "clo-22b1cf53c83cb24b"
+leaf fn 7 "clo-e05a8dec63968c1f"
+leaf fn 8 "try-runtime"
+leaf fn 9 "reset!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

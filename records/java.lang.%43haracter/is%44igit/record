@@ -1,0 +1,30 @@
+vs-record 1
+name java.lang.Character/isDigit
+source src/java/lang/Character.vs
+span sha256:a5e3a50b5a0fda6587c93a36346d1a99e93608789eeb4614e5caf2a4c2930ea9 37
+order 1006953
+module fn fn.wasm sha256:49554d2ef5f0e2ac401d0971b08cb410239652ab5ec64ceadc702f17e37a4cf3 2160 kind=1 arity=65
+leaf fn 0 "char?"
+leaf fn 1 "int"
+leaf fn 2 "string?"
+leaf fn 3 "number?"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.NullPointerException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "class "
+leaf fn 11 "vs.interop/class-name-of"
+leaf fn 12 " cannot be cast to class java.lang.Character"
+leaf fn 13 "str"
+leaf fn 14 "java.lang.ClassCastException"
+leaf fn 15 "greater-or-equal"
+leaf fn 16 "less-or-equal"
+leaf fn 17 "java.lang.Character/digit-zeros"
+leaf fn 18 "lookup-value"
+leaf fn 19 "count"
+leaf fn 20 "values-equal"
+leaf fn 21 "nth"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

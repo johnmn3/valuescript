@@ -1,0 +1,31 @@
+vs-record 1
+name eve.deftype.registry/qualified-type-key
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:6d88ff3b0ac8e13e34a9d0e515fd2727fa09d930ea5799d340bff36894179958 115
+module meta meta.wasm sha256:c7f29e323bdc768521b6ffd3feb0c557cace607647e90111c3f368441e36f8c1 700 kind=0
+module fn fn.wasm sha256:74f643a0b11bb3e32d02bd3f873193e376c5437a3e6cf6ca07f84b147158ac44 577 kind=1 arity=66
+leaf meta 0 "eve.deftype.registry/qualified-type-key"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype.registry"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01qualified-type-key"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "\x01type-name"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:ns"
+leaf fn 1 "\x02:name"
+leaf fn 2 "get-in"
+leaf fn 3 "vs.core/prog-h-load-ns"
+leaf fn 4 "vs.core/rt-ns-cur"
+leaf fn 5 "ns-name"
+leaf fn 6 "/"
+leaf fn 7 "name"
+leaf fn 8 "str"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

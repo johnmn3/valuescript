@@ -1,0 +1,38 @@
+vs-record 1
+name eve.obj/field-info
+source vendor/eve/src/eve/obj.cljc
+span sha256:a262c7be69e79824be6a4d15b3eea3c58c77800ea96717be91420ae18008b146 153
+module meta meta.wasm sha256:889aa7603a5de32583e973d829479f5c771b0f6e34254b9159813a4807ae99a9 709 kind=0
+module fn fn.wasm sha256:c6cfcb1e140ceacbd0e346a0e8484b703e75ec60820b29063a8a7cbd684c4107 715 kind=1 arity=66
+leaf meta 0 "eve.obj/field-info"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01field-info"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01o"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "first"
+leaf fn 4 "\x02:layout"
+leaf fn 5 "get"
+leaf fn 6 "Unknown field: "
+leaf fn 7 "str"
+leaf fn 8 "\x02:eve/illegal-argument"
+leaf fn 9 "zipmap"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+inline eve.encoding/illegal-argument
+inline eve.obj.impl/-obj-parts
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

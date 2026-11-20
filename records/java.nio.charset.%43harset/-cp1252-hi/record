@@ -1,0 +1,9 @@
+vs-record 1
+name java.nio.charset.Charset/-cp1252-hi
+source src/java/nio/charset/Charset.vs
+span sha256:68064aae3d66df89bd960aed1bbf0a2e4e8ccbcba9a680d5776c38ecbe0183d9 158
+module value value.wasm sha256:5f7d9f80380015cdd834ea3978a0a418475618b87de8f40c1ed3fc2206914d4d 709 kind=2
+leaf value 0 "java.nio.charset.Charset/-cp1252-hi"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

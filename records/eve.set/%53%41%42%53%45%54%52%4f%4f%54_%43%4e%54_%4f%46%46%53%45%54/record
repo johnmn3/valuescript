@@ -1,0 +1,22 @@
+vs-record 1
+name eve.set/SABSETROOT_CNT_OFFSET
+source vendor/eve/src/eve/set.cljc
+span sha256:11516b0557b74d850f2193d844ab41532b0ef14af2306ccce0871735e57dad63 37
+module value value.wasm sha256:5594de056c7b918eb713496d7e5c2bc37420ceee791b03db28334cdf61f19118 467 kind=2
+module meta meta.wasm sha256:14c61f8cfae37c4888ac66dbb36065fbba72f26006048334f74af35b543adb02 704 kind=0
+leaf value 0 "eve.set/SABSETROOT_CNT_OFFSET"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.set/SABSETROOT_CNT_OFFSET"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01SABSETROOT_CNT_OFFSET"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

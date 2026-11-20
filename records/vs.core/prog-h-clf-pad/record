@@ -2,18 +2,31 @@ vs-record 1
 name vs.core/prog-h-clf-pad
 source src/vs/core.vs
 span sha256:fdbbfa595e0278cc96414a2fdc561f6df959dbb7b3640d84cc6e7fa36f762d17 408
-module fn fn.wasm sha256:8bb1d66edebe3d388e1117e1987a9aa0abb3ab753ca9c315c7f0d597ca426945 1659 kind=1
+module fn fn.wasm sha256:4a49fcb70a939d75c56d042c70b654b7ff01bb4236fad17f56148f87ac2e19e5 2537 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 " "
-leaf fn 4 "vs.core/prog-h-str1"
-leaf fn 5 "count"
-leaf fn 6 "greater-than"
-leaf fn 7 ""
-leaf fn 8 "vs.core/rt-scat"
+leaf fn 4 "vs.core/rt-map?"
+leaf fn 5 "vs.core/prog-h-uuid?"
+leaf fn 6 "\x02:uuid"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "vs.core/-c2-get3"
+leaf fn 9 "vs.core/prog-h-str-object"
+leaf fn 10 "vs.core/prog-h-hier-class?"
+leaf fn 11 "class "
+leaf fn 12 "\x02:name"
+leaf fn 13 "vs.core/rt-str1"
+leaf fn 14 "vs.core/rt-scat"
+leaf fn 15 "vs.core/prog-h-struct?"
+leaf fn 16 " vs-struct-print"
+leaf fn 17 "vs.core/prog-h-struct-call"
+leaf fn 18 "count"
+leaf fn 19 "greater-than"
+leaf fn 20 ""
 inline vs.core/prog-h-clf-p
 inline vs.core/prog-h-clf-rep
 inline vs.core/prog-h-pp-w
+inline vs.core/prog-h-str1
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

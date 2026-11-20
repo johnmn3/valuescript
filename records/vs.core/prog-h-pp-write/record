@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog-h-pp-write
 source src/vs/core.vs
 span sha256:83c4904a3941fa11a682f1303351cd227cae09d0dd4a059bf1953f1d950fd7a7 899
-module fn fn.wasm sha256:ae1a59bdfd87b907a92fff6dc3233910756a320ae9a63a849b33650ee031ccc9 1861 kind=1
-module clo-af7865788720a42f clo-af7865788720a42f.wasm sha256:fdac2a4f79c1830c323d9a7606ac55de4da6673970ad58b028550fd91bb30f53 721 kind=1 cid=clo-af7865788720a42f capc=3 argc=0
+module fn fn.wasm sha256:ed89ae64473f305f8ed098d9a15c359064dff545fc9eeda7f98bb149427f8825 1865 kind=1
+module clo-3e839e1f90451907 clo-3e839e1f90451907.wasm sha256:fdac2a4f79c1830c323d9a7606ac55de4da6673970ad58b028550fd91bb30f53 721 kind=1 cid=clo-3e839e1f90451907 capc=3 argc=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:length"
 leaf fn 2 "*print-length*"
@@ -11,33 +11,33 @@ leaf fn 3 "\x02:level"
 leaf fn 4 "*print-level*"
 leaf fn 5 "\x02:readably"
 leaf fn 6 "*print-readably*"
-leaf fn 7 "vs.core/prog--seq"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/prog--first"
-leaf fn 10 "vs.core/rt-seqat"
-leaf fn 11 "vs.core/prog--contains?--2"
-leaf fn 12 "vs.core/rt-var-named"
-leaf fn 13 "vs.core/rt-nil"
-leaf fn 14 "vs.core/-c2-get3"
-leaf fn 15 "vs.core/rt-passoc"
-leaf fn 16 "vs.core/prog--rest"
-leaf fn 17 "\x02:right-margin"
-leaf fn 18 "identity"
-leaf fn 19 "clo-af7865788720a42f"
+leaf fn 7 "identity"
+leaf fn 8 "vs.core/prog--seq"
+leaf fn 9 "vs.core/rt-nil?"
+leaf fn 10 "vs.core/prog--first"
+leaf fn 11 "vs.core/rt-seqat"
+leaf fn 12 "vs.core/prog--contains?--2"
+leaf fn 13 "vs.core/rt-var-named"
+leaf fn 14 "vs.core/rt-nil"
+leaf fn 15 "vs.core/-c2-get3"
+leaf fn 16 "vs.core/rt-passoc"
+leaf fn 17 "vs.core/prog--rest"
+leaf fn 18 "\x02:right-margin"
+leaf fn 19 "clo-3e839e1f90451907"
 leaf fn 20 "vs.core/rt-count"
 leaf fn 21 "values-equal"
 leaf fn 22 "vs.core/rt-call0"
 leaf fn 23 "vs.core/prog--with-bindings*--2"
 leaf fn 24 "\x02:stream"
 leaf fn 25 "vs.core/prog-h-pp-to"
-leaf clo-af7865788720a42f 0 "\x02:pretty"
-leaf clo-af7865788720a42f 1 "vs.core/prog--contains?--2"
-leaf clo-af7865788720a42f 2 "vs.core/rt-nil"
-leaf clo-af7865788720a42f 3 "vs.core/-c2-get3"
-leaf clo-af7865788720a42f 4 "vs.core/rt-truthy?"
-leaf clo-af7865788720a42f 5 "vs.core/prog-h-pp-text"
-leaf clo-af7865788720a42f 6 "vs.core/prog-h-pr-join"
+leaf clo-3e839e1f90451907 0 "\x02:pretty"
+leaf clo-3e839e1f90451907 1 "vs.core/prog--contains?--2"
+leaf clo-3e839e1f90451907 2 "vs.core/rt-nil"
+leaf clo-3e839e1f90451907 3 "vs.core/-c2-get3"
+leaf clo-3e839e1f90451907 4 "vs.core/rt-truthy?"
+leaf clo-3e839e1f90451907 5 "vs.core/prog-h-pp-text"
+leaf clo-3e839e1f90451907 6 "vs.core/prog-h-pr-join"
 inline vs.core/prog--pr-str--1
 inline vs.core/prog-h-pp-opt
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,34 @@
+vs-record 1
+name eve.deftype-proto.alloc/logging-sio
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:d83dff279c55f7cbe588fd526b2ac257bf6ac123fc28ddef8946bd6088d0b0c0 156
+module meta meta.wasm sha256:f303aad8bfe6b78135d1db94ea92cdfb3ea8b03df5c3f2ae44ec09ce216423c6 763 kind=0
+module fn fn.wasm sha256:8ebe08dee920357471e212c9eac8e4ad05f11565b50b13dd1350fb39fa0fd930 728 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.alloc/logging-sio"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01logging-sio"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A fresh allocation log over sio's domain."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.alloc/sio-root"
+leaf fn 1 "vs.core/rt-setof-own"
+leaf fn 2 "atom"
+leaf fn 3 "eve.deftype-proto.alloc/LoggingSlabIO--vs-shape"
+leaf fn 4 "lookup-value"
+leaf fn 5 "\x02:vs-lay--1679067756"
+leaf fn 6 "vs.core/rt-struct-alloc-t"
+leaf fn 7 "vs.core/rt-dbl-bits"
+leaf fn 8 "vs.core/rt-struct-set-mut"
+inline eve.deftype-proto.alloc/LoggingSlabIO--vs-new
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

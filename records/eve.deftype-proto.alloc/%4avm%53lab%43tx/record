@@ -1,0 +1,21 @@
+vs-record 1
+name eve.deftype-proto.alloc/JvmSlabCtx
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+order 6
+module value value.wasm sha256:d63dad8acd3086a68261f7e1f23da69da03f47c05ee574a6c373c07eaad023b2 426 kind=2
+module meta meta.wasm sha256:952765d149877312b434416a325552897383fbb9c9d702db4303239b3f67e031 421 kind=0
+leaf value 0 "eve.deftype-proto.alloc/JvmSlabCtx"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.alloc/JvmSlabCtx"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline eve.deftype-proto.alloc/decode-block-idx
+inline eve.deftype-proto.alloc/decode-class-idx
+inline eve.mem/-cas-i32!
+inline eve.mem/-read-bytes
+inline eve.mem/-write-bytes!
+inline eve.mem/copy-region!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

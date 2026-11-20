@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.Collections/synchronizedSortedMap
+source src/java/util/Collections.vs
+span sha256:c8822f75b08aac494a8c0e376c9024da579bfc3579866113d28d1a654ca015ac 34
+order 1007319
+module fn fn.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 arity=65
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

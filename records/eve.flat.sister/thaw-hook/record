@@ -1,0 +1,25 @@
+vs-record 1
+name eve.flat.sister/thaw-hook
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:de099cc94ecf1624672b4b2434dcb74d694a9a112f4303a3d44bc77f510e3de1 40
+module value value.wasm sha256:df4cf04895bd134dd0ca5f894432f5639feba238fee311af63e856b547d058c9 623 kind=2
+module meta meta.wasm sha256:24295f5492c9c60284790e5d02b2359037d6970854a180e1863fbd7e7ecfc738 698 kind=0
+leaf value 0 "eve.flat.sister/thaw-hook"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-413984bb1c0f2815"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.sister/thaw-hook"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01thaw-hook"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

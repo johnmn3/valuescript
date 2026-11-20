@@ -1,0 +1,45 @@
+vs-record 1
+name eve.core/ISeq
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:878f979c5ec3dd0d083a0d7763ae38e16f0bb417f37f21359035a277b1203376 49
+module value value.wasm sha256:26d14d35e3384b2851a8da5736c0d409fda63001ac6a24314f327c5c1c434ef5 401 kind=2
+module meta meta.wasm sha256:130c294571d76033a1ab42ebb7bf1e4c915f347fcd4631285e531e616dbe7a29 400 kind=0
+module meta.1 meta.1.wasm sha256:af8a86a0025d51fe8b211972f61be940b3abc0ee7d5ebc8dba23ea6a5a24d659 657 kind=0
+module meta.2 meta.2.wasm sha256:62e429fc71864a0cf02f2a9bf62bb6d3cea8ccb82e43c0f06e0a560ef12c43c7 643 kind=0
+leaf value 0 "eve.core/ISeq"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.core/ISeq"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.core/ISeq--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01ISeq--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.core/ISeq--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.core"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01ISeq--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+inline eve.core/ISeq--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

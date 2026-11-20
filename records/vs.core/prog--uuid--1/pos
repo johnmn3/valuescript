@@ -1,8 +1,16 @@
 == fn
 vs-pos 1 relative
+<<<<<<< HEAD
 341 2 -2 45 -2 85 vs.core/prog--string?--1
 813 2 -5 17 -5 63 or
 815 2 3 21 3 41 vs.core/prog-h-fmt-lower
 824 2 3 5 3 42 vs.core/prog-h-uuid-of
 866 2 -5 17 -5 63 or
+=======
+341 2 -4 18 -4 32 vs.core/prog--string?--1
+813 2 2 3 4 40
+815 2 -5 9 -2 136 vs.core/prog-h-fmt-lower
+824 2 -6 15 -6 30 vs.core/prog-h-uuid-of
+866 2 2 3 4 40
+>>>>>>> origin/main
 904 0 0 0 0 0

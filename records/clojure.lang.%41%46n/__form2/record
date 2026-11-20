@@ -1,0 +1,22 @@
+vs-record 1
+name clojure.lang.AFn/__form2
+source src/clojure/lang/AFn.vs
+span sha256:dce3b43aa5990957d92e0d94e98c8f961a72f464a5f7455928b165a6ecf50c78 381
+order 1
+module clo-cd9a09f753797692 clo-cd9a09f753797692.wasm sha256:1f97bef9f5ac9fcf65b5404c30028bfbfe4527d1e3863a815ccfa2106573ca42 449 kind=1 cid=clo-cd9a09f753797692 capc=0 argc=1 arity=65
+module clo-fa572d5a412956f8 clo-fa572d5a412956f8.wasm sha256:f81e51528c62791cc574ec3e38955512cf9a9e788526ba0a963c2d9009b906ea 478 kind=1 cid=clo-fa572d5a412956f8 capc=0 argc=2 arity=66
+module clo-f2d5651e024d54f2 clo-f2d5651e024d54f2.wasm sha256:40b442cafc75316924e79596ebf354b7370f08266a8211686cb94cc915c9020e 515 kind=1 cid=clo-f2d5651e024d54f2 capc=0 argc=3 arity=67
+module clo-e9255856457a30f0 clo-e9255856457a30f0.wasm sha256:d6f6f81a5607c4a88a8b6e2fda32e985ba6bfa7fef428a90a9ff5fe4ef6171fd 591 kind=1 cid=clo-e9255856457a30f0 capc=0 argc=4 arity=68
+module clo-933ebbab84c1d1b2 clo-933ebbab84c1d1b2.wasm sha256:bed506630c4b71365a693fb2286ad864c6111f2dd7b5db90de9a40f22e8afc59 613 kind=1 cid=clo-933ebbab84c1d1b2 capc=0 argc=5 arity=69
+module clo-d2d560a6517d69b2 clo-d2d560a6517d69b2.wasm sha256:028e60b99f60210fe134a2107fba10124c55910a3281c585f58a25770710b9d6 642 kind=1 cid=clo-d2d560a6517d69b2 capc=0 argc=6 arity=70
+module clo-d0cb5eb241620e06 clo-d0cb5eb241620e06.wasm sha256:14c48ebf79f7860e8c6371084e62d093511d7b99374feea6095958ba541dff2e 476 kind=1 cid=clo-d0cb5eb241620e06 capc=0 argc=2 arity=66
+module clo-b0e2a5c13738ffd6 clo-b0e2a5c13738ffd6.wasm sha256:820c72cf8c8bbc213df60b6e7a7c0f7f0e14b575d5aec35866fbe75cb72588b8 468 kind=1 cid=clo-b0e2a5c13738ffd6 capc=0 argc=1 arity=65
+module clo-08896ffecbe22a0b clo-08896ffecbe22a0b.wasm sha256:fe7c3c517fd33bbbfc88106b65b737681da5abc298bf0e97edbecdf9775e5a17 1055 kind=1 cid=clo-08896ffecbe22a0b capc=0 argc=3 arity=67
+leaf clo-933ebbab84c1d1b2 0 "apply"
+leaf clo-d2d560a6517d69b2 0 "apply"
+leaf clo-d0cb5eb241620e06 0 "seq"
+leaf clo-d0cb5eb241620e06 1 "apply"
+leaf clo-08896ffecbe22a0b 0 "true?"
+leaf clo-08896ffecbe22a0b 1 "false?"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/kbody!
 source src/vs/wasm/encode.vs
 span sha256:a66dfc4788bb7d9823bff641dad071b8dfcde3b603206ea5367587c9f827794c 615
-module fn fn.wasm sha256:a793b624bb6eeabef2b3fa91e1cb3fbce4d1b0230b1409cfa1fdf45e56110b69 1649 kind=1
+module fn fn.wasm sha256:029a80ac1adedc0b6d7917a4f692130119b1f3e7e878a625e2e0ebbbe24d6485 1649 kind=1
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.compiler-utils/form-nth"
 leaf fn 2 "values-equal"
@@ -15,4 +15,4 @@ leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/enc!
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

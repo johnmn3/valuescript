@@ -1,0 +1,24 @@
+vs-record 1
+name eve.region/file-backed
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:f2953590c82269567bbc877b516a0c685ed459f4477186bdce11b5c874e8a126 38
+module value value.wasm sha256:68b609c1ea161ea884c13407829cc57c70880d90208a0b8ad001b9f86fd1c362 518 kind=2
+module meta meta.wasm sha256:716ba02519971aac3ea343c0a641d62cb0826fd0ba4e8b25ff7a5200bffc5717 692 kind=0
+leaf value 0 "eve.region/file-backed"
+leaf value 1 "vs.core/rt-setof-own"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.region/file-backed"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.region"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01file-backed"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

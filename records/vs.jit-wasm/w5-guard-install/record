@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-guard-install
 source src/vs/jit_wasm.vs
-span sha256:50316dfb84d6ae163d8c875e43608d3ac3f64522c876b1bb2a3d2bae1d054252 832
-module fn fn.wasm sha256:b077e0f8be1b71cc23670cfcebfef302d265b3ed93582e1165988e2cdac518bd 4891 kind=1
+span sha256:6c69a5cbaf5d73beacd94f67508cc9b74f684e5eb87e9e03aee4083a6ed55b8f 344
+module fn fn.wasm sha256:611ba0a650d28396ccd082de9c81239ebc32f291fedbf494ea2a3dc4409de9a7 2497 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -12,26 +12,9 @@ leaf fn 5 "vs.jit-wasm/contains-recur"
 leaf fn 6 "body"
 leaf fn 7 "vs.jit-wasm/w5-guard-scan"
 leaf fn 8 "vs.jit-wasm/w5-str-scan"
-leaf fn 9 "vs.jit-wasm/w5-f3-mask-memo"
-leaf fn 10 "lookup-value"
-leaf fn 11 "deref"
-leaf fn 12 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 13 "reset!"
-leaf fn 14 "values-equal"
-leaf fn 15 "vs.jit-wasm/w5-why-def"
-leaf fn 16 "fn"
-leaf fn 17 "/"
-leaf fn 18 "str"
-leaf fn 19 "RUNG-OFF"
-leaf fn 20 "fn-recur"
-leaf fn 21 "println"
-leaf fn 22 "vs.jit-wasm/w5-guard-try"
-leaf fn 23 "demote-collision"
-leaf fn 24 "demote-collision string-edge-dropped"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.jit-wasm/w5-guard-try"
 inline vs.jit-wasm/w5-guard-params
 inline vs.jit-wasm/w5-guard-sparams
-inline vs.jit-wasm/w5-rung-why?
-inline vs.jit-wasm/w5-why-frame
-inline vs.jit-wasm/w5-why-line
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,6 +1,8 @@
 vs.core/prog--nth--3
 vs.core/prog-h-entry-cce
+vs.core/prog-h-iface-method
 vs.core/prog-h-throwable
+vs.core/rt-call1
 vs.core/rt-map-entry?
 vs.core/rt-nil
 vs.core/rt-nil?

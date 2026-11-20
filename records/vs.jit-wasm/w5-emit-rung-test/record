@@ -1,22 +1,13 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung-test
 source src/vs/jit_wasm.vs
-span sha256:5c1ceee225a0a9bec963508f653a18b619e83e6c18d4954db0660ef13d608641 764
-module fn fn.wasm sha256:e2bac96c1c0c24b6ec50b34ba84cbf3e0edee3a3c6ecbfa998cf778c2595fa14 1300 kind=1
-leaf fn 0 "vs.jit-wasm/w5-rung-nilfold?"
-leaf fn 1 "args"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/w5-rung-mt"
-leaf fn 4 "vs.jit-wasm/w5-emit-rung"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-drop"
-leaf fn 6 "vs.jit.wasm-builder/i32-const"
-leaf fn 7 "vs.jit-wasm/w5-rung-intfold?"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.jit-wasm/uni-callee-name"
-leaf fn 10 "vs.jit-wasm/w5-rung-opname"
-leaf fn 11 "vs.jit-wasm/w5-emit-rung-cmp"
-leaf fn 12 "vs.jit-wasm/w5-emit-rung-pred"
-inline vs.jit-wasm/call-arg
+span sha256:21f4f1b9c86ec65376706d7d83898acaa8c434a740ff52d54bebe1c2dc28271f 158
+module fn fn.wasm sha256:bb40799dde033fb161534b4099b05ca55c7cf74e869bf92ced61539fdc2cc7cd 713 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/uni-callee-name"
+leaf fn 2 "vs.jit-wasm/w5-rung-opname"
+leaf fn 3 "vs.jit-wasm/w5-emit-rung-cmp"
+leaf fn 4 "vs.jit-wasm/w5-emit-rung-pred"
 inline vs.jit-wasm/w5-rung-op
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

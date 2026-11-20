@@ -1,0 +1,19 @@
+vs-record 1
+name java.util.Arrays/-array-of
+source src/java/util/Arrays.vs
+span sha256:2646c4dad9075b0679211fbc2067c6a418a9fc76769cda45f6b10b01305380e0 168
+order 1007131
+module fn fn.wasm sha256:f504c92f12eb90c769232a3c2300a7995f3408c10475766e5f9d173aa6bbea66 782 kind=1 arity=65
+leaf fn 0 "count"
+leaf fn 1 "make-array"
+leaf fn 2 "vector"
+leaf fn 3 "lookup-value"
+leaf fn 4 "map-indexed"
+leaf fn 5 "seq"
+leaf fn 6 "first"
+leaf fn 7 "second"
+leaf fn 8 "aset"
+leaf fn 9 "next"
+leaf fn 10 "vs.core/rt-drop-own"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

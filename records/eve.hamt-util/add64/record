@@ -1,0 +1,32 @@
+vs-record 1
+name eve.hamt-util/add64
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:0cf510d4c3d60d38fee4140d4bad2c6f04d85edc8ef8da9aea571338e548fc80 199
+module meta meta.wasm sha256:e89fccd52587793b22834b1fb2441741569a45831b61084c6ff49896a6046063 763 kind=0
+module fn fn.wasm sha256:1590044d240ace7a10866037b880700e73f5a63e64d1e315d6087c43f867857e 879 kind=1 arity=66
+leaf meta 0 "eve.hamt-util/add64"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01add64"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ah"
+leaf meta 10 "\x01al"
+leaf meta 11 "\x01bh"
+leaf meta 12 "\x01bl"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "eve.hamt-util/u32-range"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/num-sub"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

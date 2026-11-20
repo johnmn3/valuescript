@@ -5,4 +5,8 @@ span sha256:6775e843fe86fb68bdf6f681c4b5612e21aec965710ec2e21c64eb8bb12a83b2 989
 module fn fn.wasm sha256:396678daf9fab33885e652a4ae0d8dbd959eee4fc728f9a891f4caddae8e30d2 1168 kind=1
 leaf fn 0 "values-equal"
 layout value
+<<<<<<< HEAD
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

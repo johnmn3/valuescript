@@ -1,0 +1,14 @@
+clojure.core/merge
+eve.encoding/utf16-units
+eve.int32/i32
+eve.int32/imul
+list
+reduce
+vs.core/num-band
+vs.core/num-bxor
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-lng-bits
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

@@ -1,0 +1,11 @@
+vs-record 1
+name eve.core/-seq
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:7f8b1db98bedba9a4bafaa5137bab1597920dd54ca97d0be05123d6888a59788 33
+order 1008028
+module fn fn.wasm sha256:f3ffaecf75399c86ab6950b4e8dfd5b0c323aae44e682391ce07b39fec315fbe 410 kind=1 arity=65
+leaf fn 0 "eve.core/ISeqable--vs-t--seq"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.coalesc/LOCK_UNLOCKED
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:409ffce6919761e6b1790272b32b0772da5f2f5bb3bc556a15c40dfc01efccb6 29
+module value value.wasm sha256:f18f0c3509c0574f2b7ef7d4d5ae2303b95baafb1cdb49bd83736f9670aca876 477 kind=2
+module meta meta.wasm sha256:fe5deafa2adceee591fc8bce7a088352a9c478b37ef120601cf1be0c2a32a0ff 724 kind=0
+leaf value 0 "eve.deftype-proto.coalesc/LOCK_UNLOCKED"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.coalesc/LOCK_UNLOCKED"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01LOCK_UNLOCKED"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

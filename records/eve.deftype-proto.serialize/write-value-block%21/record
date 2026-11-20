@@ -1,0 +1,30 @@
+vs-record 1
+name eve.deftype-proto.serialize/write-value-block!
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:0de99141696e7779f41d5cb25638c0f874e136be91c342160469eb5615955b83 145
+module meta meta.wasm sha256:df93578be7c990799db6d289f2b2c630720cb6b7f2cbd5ce70e3cbdcf84e9751 830 kind=0
+module fn fn.wasm sha256:e81c4806e155020baa3e50bd1013a00ab5ebcd906cb15d3acd8048f152f20fdb 468 kind=1 arity=66
+leaf meta 0 "eve.deftype-proto.serialize/write-value-block!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-value-block!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A new value block holding EVE bytes bs, in sio's domain: its offset."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01bs"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/value-block-io"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:write"
+leaf fn 4 "get"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

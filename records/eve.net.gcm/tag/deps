@@ -1,0 +1,15 @@
+clojure.core/merge
+eve.net.gcm/ghash
+eve.net.gcm/pad16
+eve.net.gcm/u64-be
+into
+list
+vec
+vs.core/char-count
+vs.core/num-mul
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/expand-auto-thread-first

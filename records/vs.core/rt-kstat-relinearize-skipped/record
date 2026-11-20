@@ -1,16 +1,16 @@
 vs-record 1
 name vs.core/rt-kstat-relinearize-skipped
 source src/vs/core.vs
-span sha256:960b1bf0f38182e0c366ada3e6061f5cdb7d22c311b377c74667ced7709c52da 137
-module fn fn.wasm sha256:a01b3021cf674eca8f30f24219436e020b516ab085a443432882511d6bdb63f6 842 kind=1
+span sha256:2879fcdad6abf41f5d5145900635bed85c541f8cc78c74e7d8f3e78b3f26ee61 123
+module fn fn.wasm sha256:2abd2560584fb9824abfe183b6c47cbaf1286737a734c5120d93a874308bcb1d 843 kind=1
 leaf fn 0 " vs-arr-skip-lo"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-atom-new"
 leaf fn 4 "vs.core/rt-var-put-absent!"
-leaf fn 5 "js/kr.runtime_deref"
+leaf fn 5 "vs.core/rt-atom-peek"
 leaf fn 6 " vs-arr-skip-hi"
 inline vs.core/prog-h-ea-skip-hi
 inline vs.core/prog-h-ea-skip-lo
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

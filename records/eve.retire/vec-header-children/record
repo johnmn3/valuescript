@@ -1,0 +1,48 @@
+vs-record 1
+name eve.retire/vec-header-children
+source vendor/eve/src/eve/retire.cljc
+span sha256:caa9df132addb33a01a4ca07b4275a4ff084d9807e4a09c463c32127851f508e 557
+module meta meta.wasm sha256:3c621863be89198675994a0eac2b8df52ba6db1a7cf0a4e44e7773ad4cf2606d 866 kind=0
+module fn fn.wasm sha256:85818e586f59abe34be8e931bd4729b933be37d44540e18e84457c6b971194b6 9783 kind=1 arity=66
+leaf meta 0 "eve.retire/vec-header-children"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.retire"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vec-header-children"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A vector header's trie (what its count says it holds \xe2\x80\x94 never a slot past it) and tail."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "vs.core/num-zero?"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.core/num-dec"
+leaf fn 11 "vs.core/num-shr"
+leaf fn 12 "vs.core/num-shl"
+leaf fn 13 "vs.core/num-pos?"
+leaf fn 14 "eve.retire/NIL"
+leaf fn 15 "lookup-value"
+leaf fn 16 "vs.core/num-not-equals"
+leaf fn 17 "\x02:vec"
+leaf fn 18 "conj"
+leaf fn 19 "\x02:leaf"
+leaf fn 20 "vs.core/num-ushr"
+inline eve.slab-io/read-i32
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1252,9 +1252,16 @@
     (= nm "*loaded-libs*") 12          (= nm "*1") 1  (= nm "*2") 1  (= nm "*3") 1  (= nm "*e") 1
     (= nm "*clojure-version*") 13
     :else 0))
+;; *ns* (EVE-IN-LANDING-PLAN D9): the binding in force, else the namespace the LOAD is in (vs.core/prog-h-load-ns: the
+;; last top-level ns / in-ns mark, analyzer ns-load-form; user before any) — Clojure's, whose load binds *ns* to the
+;; namespace being loaded, and what a 1-arity resolve already reads. MEASURED before (JVM Clojure 1.12.0 against the
+;; shipped pair 1b6e4c3b2c51b03b): `(ns zz.a) (defn cur [] (str *ns*)) (ns zz.c) (println (zz.a/cur))` printed zz.a for
+;; the JVM's zz.c — a read lowered to the name of the namespace the READING form was in; eve.deftype.registry's
+;; qualified-type-key keyed every eve type `eve.deftype.registry/<T>` (its derived type id, its name hash) for the
+;; JVM's `<the type's ns>/<T>`. The ns argument is unused now and kept for the callers.
 (defn core-dyn-ns-form [ns]
   (make-list (accumulator-2 (vs.reader-host/sym "rt-ns-cur" "vs.core")
-                            (let [nm (if ns (vs.analyzer-scope/nsc-name ns) nil)] (if nm nm "user")))))
+                            (make-list (accumulator-1 (vs.reader-host/sym "prog-h-load-ns" "vs.core"))))))
 (defn core-dyn-root-form [k ns]
   (cond
     (= k 1) nil
@@ -1871,14 +1878,53 @@
 
 ;; a QUOTED collection read with metadata keeps it, unevaluated, as Clojure's quote keeps the reader's: '^{:a 1} [7]
 ;; is [7] carrying {:a 1} — (clojure.core/with-meta (quote <datum>) (quote <meta form>)), the inner quote taking the
-;; datum bare (quote-meta-skip, lit-meta-skip's flag). A quoted SYMBOL's own metadata is not given: the reader keys a
-;; symbol's by its text (program-runtime.wat $atm, table 456), so every symbol of that name in the read would carry it.
+;; datum bare (quote-meta-skip, lit-meta-skip's flag). The reader keys a symbol's metadata by its occurrence (the symbol
+;; block's offset, program-runtime $atm table 456), so a quote of the same name elsewhere carries none: MEASURED on the
+;; landed pair 2026-11-19, (meta (quote ^:foo a)) {:foo true} and a later (meta (quote a)) nil.
 (def quote-meta-skip (atom false))
+;; D11 (specs/eve-surface/EVE-IN-LANDING-PLAN.md): metadata BELOW a quoted datum's top is kept too, as Clojure's quote
+;; keeps every reader metadata at any depth — '[^:int32 a] is [a] whose a carries {:int32 true}. MEASURED before:
+;; (meta (first '[^:int32 a])) nil, (map meta '(^:x c)) (nil). A datum holding such metadata is built rather than
+;; quoted whole (quote-meta-build): each collection on the way down to it is made by its literal (a list by
+;; clojure.core/list) over its items, every item that holds none quoted whole, and an item that carries its own
+;; metadata goes through quote-meta-wrap again when that quote is analyzed.
+(defn quote-meta-coll? [x] (or (form-vector? x) (form-map? x) (form-set? x) (form-list? x)))
+(defn quote-meta-own? [x]
+  (if (reader-symbol? x)
+    (not (nil? (reader-symbol-meta-form x)))
+    (if (quote-meta-coll? x) (not (nil? (reader-form-meta-form x))) false)))
+(defn quote-meta-nested? [x]
+  (if (quote-meta-coll? x)
+    (let [n (form-count x)]
+      (loop [i 0]
+        (if (< i n)
+          (let [e (form-nth x i)]
+            (if (or (quote-meta-own? e) (quote-meta-nested? e)) true (recur (+ i 1))))
+          false)))
+    false))
+(defn quote-meta-build [x]
+  (if (quote-meta-nested? x)
+    (let [n (form-count x)
+          items (loop [i 0 a (reader-accum-new)]
+                  (if (< i n)
+                    (recur (+ i 1) (reader-accum-push a (quote-meta-build (form-nth x i))))
+                    a))
+          c (cond (form-vector? x) (make-vector items)
+                  (form-map? x) (reader-map items)
+                  (form-set? x) (vs.reader-host/makeSet items)
+                  :else (make-list (accumulator-concat (accumulator-1 (vs.reader-host/sym "list" "clojure.core")) items)))
+          m (reader-form-meta-form x)]
+      (if (nil? m)
+        c
+        (make-list (accumulator-3 (vs.reader-host/sym "with-meta" "clojure.core") c
+                                  (make-list (accumulator-2 (reader-symbol "quote") m))))))
+    (make-list (accumulator-2 (reader-symbol "quote") x))))
 (defn quote-meta-wrap [datum ns]
+  (if (and (quote-meta-coll? datum) (user-def-meta? ns) (quote-meta-nested? datum))
+    (quote-meta-build datum)
   (if (and (reader-symbol? datum) (user-def-meta? ns) (not (nil? (reader-symbol-meta-form datum))))
-    ;; a quoted SYMBOL read with metadata keeps it too (UP1 finish unit 10): the reader's table keys a symbol's metadata
-    ;; by its text, so a quote of the same name elsewhere in the read carries it as well — the one place a quoted
-    ;; symbol's metadata differs from Clojure's. MEASURED before (570ba338): (meta (quote ^:foo bar)) nil (c2985 c6150)
+    ;; a quoted SYMBOL read with metadata keeps it too (UP1 finish unit 10), the occurrence's own (the reader's table
+    ;; keys it by the symbol block, above). MEASURED before (570ba338): (meta (quote ^:foo bar)) nil (c2985 c6150)
     (if @quote-meta-skip
       (do (reset! quote-meta-skip false) nil)
       (do (reset! quote-meta-skip true)
@@ -1895,7 +1941,7 @@
               (make-list (accumulator-3 (vs.reader-host/sym "with-meta" "clojure.core")
                                         (make-list (accumulator-2 (reader-symbol "quote") datum))
                                         (make-list (accumulator-2 (reader-symbol "quote") m))))))))
-    nil)))
+    nil))))
 
 ;; ── calls of VALUE defs ────────────────────────────────────────────
 ;; A def whose init is no (fn …) form holds a VALUE — a set, a map, a keyword, the fn (comp …) or (partial …) or
@@ -3237,8 +3283,10 @@
     (reader-symbol? tform)
       ;; vs.core/prog-h-fieldable?, not map?: a deftype instance is no map? (UP1 finish unit 5) but holds its fields as one,
       ;; or as a fixed-layout struct block's fields (L11 C12: rt-map? or a block of the struct genus, type-byte 26)
+      ;; the FIELD, never `get` (vs.core/prog-h-dot-get): a deftype implementing ILookup answers get through its valAt —
+      ;; MEASURED before (2026-11-18, the matrix): (.-v w) of such a vector deftype answered nil
       (make-if-node (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "prog-h-fieldable?" "vs.core") tform)) scope ns opts)
-                 (vs-analyze (make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") tform (reader-keyword k))) scope ns opts)
+                 (vs-analyze (make-list (accumulator-3 (vs.reader-host/sym "prog-h-dot-get" "vs.core") tform (reader-keyword k))) scope ns opts)
                  (make-interop-prop-node k (vs-analyze-child tform scope ns opts 1)))
     :else
       (vs-analyze (make-list (accumulator-3 (reader-symbol "let")
@@ -14913,7 +14961,8 @@
 ;; program, so it loads exactly what an expansion can reach through a Var: a `defmacro` (its fn), and a VALUE def —
 ;; `(def name init)` whose init is no fn form — whose record runs, Clojure's load rule (its init runs at compile time). A
 ;; fn def a macro body calls is reached by the loader's lazy install from the macro's own records, so it needs no load
-;; of its own; anything else (a deftest, ns, a top-level call) is never run by a compile.
+;; of its own; a top-level ns / in-ns loads too (its load mark: the namespace the compile is in); anything else (a
+;; deftest, a top-level call) is never run by a compile.
 (defn ses-load-now? [form]
   (if @ses-saw-defmacro
     true                                        ;; a defmacro anywhere in the form: `(let [] (defmacro m …))` runs as Clojure runs it
@@ -14931,6 +14980,20 @@
               (let [init (form-nth form (- (form-count form) 1))]
                 (not (and (form-list? init) (> (form-count init) 0) (reader-symbol? (form-nth init 0))
                           (or (= (reader-symbol-name (form-nth init 0)) "fn") (= (reader-symbol-name (form-nth init 0)) "fn*"))))))
+          ;; a defonce is a VALUE def whatever its init: it expands to (def name (vs.core/prog-h-defonce (var name)
+          ;; (fn [] init))) (macros.vs expand-defonce), so no fn form is ever its def's init and the lazy install has
+          ;; no fn of the name to reach — it published the THUNK as the Var's value. MEASURED before
+          ;; (specs/eve-surface/probes/d5.vs; EVE-IN-LANDING-PLAN D5): `(defonce r (atom {}))` read by a macro was a
+          ;; fn at expansion time (`E … #object[fn]` at its swap!, `deref: not an atom or volatile` at its deref) —
+          ;; eve's type macros keep their registries so (eve.deftype-proto.macros.registry, eve.deftype.registry)
+          (= hn "defonce") (> (form-count form) 2)
+          ;; a top-level ns / in-ns: its load mark (ns-load-form) runs, so what the file's macros and value defs read
+          ;; at compile time — *ns*, a 1-arity resolve, read-string's ::k — is the namespace being compiled, as
+          ;; Clojure's compiler has it. MEASURED before (EVE-IN-LANDING-PLAN D9): a macro in (ns zz.d) read
+          ;; (vs.core/prog-h-load-ns) "user"; eve.types/existing-def — `(resolve sym)` — missed eve.vec's
+          ;; (def EveVector-type-id 0x12), so eve/deftype emitted a second def of it, derived from its type key
+          (= hn "ns") true
+          (= hn "in-ns") true
           :else false))
       false)))
 ;; ── THE TOP-LEVEL FORM (Clojure's Compiler.eval, 1.12.0 :7658-7711, and compile1, :8232-8262; the macro lane) ──
@@ -15019,13 +15082,18 @@
 ;; the call: &form, &env and the arguments as the values Clojure's macro fn receives (vs.core/prog-h-misc-form-val: a list
 ;; FORM a list, a vector form a vector, a map form a map, a keyword block a keyword; symbols, strings and numbers as they
 ;; are), then the value it returns read back as a form — printed and read by the compiler's reader, the REPL's crossing
-;; (vs.repl.session form-text + read-forms), in the image
+;; (vs.repl.session form-text + read-forms), in the image. The value is printed with its metadata, as under
+;; *print-meta* (vs.core/prog-h-cpr, the print vars' printer: `^m ` before a symbol or collection that has some), so a
+;; mark rides through the macro as Clojure's macroexpansion carries it — a deftype field's ^:volatile-mutable passed
+;; through ~fields, a with-meta the macro attaches, a defn name's ^:private. MEASURED before (EVE-IN-LANDING-PLAN E1,
+;; specs/macro/sem/meta1.vs: 4 of its 5 rows wrong): every mark dropped by pr-str, so a macro-built deftype's mutable
+;; field was immutable and its set! lost
 (defn mx-call-loaded [f form env]
   (let [n (form-count form)
         args (loop [i 1 v [(vs.core/prog-h-misc-form-val form) (vs.core/prog-h-misc-form-val env)]]
                (if (< i n) (recur (+ i 1) (conj v (vs.core/prog-h-misc-form-val (form-nth form i)))) v))
         r (vs.core/prog--apply--2 f args)
-        acc (vs.reader/read-string-all (pr-str r) nil)]
+        acc (vs.reader/read-string-all (vs.core/prog-h-cpr r [nil nil true true false (vs.core/prog-h-pm-user)] 0) nil)]
     (if (= 0 (form-count acc)) nil (form-nth acc 0))))
 
 ;; an (atom <literal>) init — bare, or the thunk defonce wraps it in, (vs.core/prog-h-defonce (var n) (fn [] (atom …)))

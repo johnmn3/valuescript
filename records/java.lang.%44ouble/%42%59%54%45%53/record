@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Double/BYTES
+source src/java/lang/Double.vs
+span sha256:c5916d118bfb0a4d4cf0e746852db2e857336e7422d30dfd06b39c59b613b122 13
+module value value.wasm sha256:b177a1f53439e9b91ab78ecc5636b62208973275b3bda1a64f7a6f21fb3e0245 460 kind=2
+leaf value 0 "java.lang.Double/BYTES"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

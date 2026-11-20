@@ -1,0 +1,9 @@
+vs-record 1
+name eve.set/EveHashSet-type-id--from-header
+source vendor/eve/src/eve/set.cljc
+span sha256:37fbfc57f6206b5bcae351e74a9c63fb0bddbf14e2d11bde8b31266dbfbba0e3 388
+order 1010091
+module fn fn.wasm sha256:16170984086a5e7b6860f1e525b7c62d7b83a5a4c7f7bfb9d461db4d9a9dc314 356 kind=1 arity=66
+leaf fn 0 "eve.set/set->host-value"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

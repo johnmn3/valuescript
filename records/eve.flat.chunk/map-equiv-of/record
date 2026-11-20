@@ -1,0 +1,29 @@
+vs-record 1
+name eve.flat.chunk/map-equiv-of
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:6b4595c7368f070d9fd42f2b0a6de69c0f94b706fdb09a3ae783b78e708bea49 67
+module meta meta.wasm sha256:27b452700ad942739bd6093b1bfb0b0a13ca6c1f119c6543c6d22beffebcb5b4 731 kind=0
+module fn fn.wasm sha256:dcf706420d2358d3cd27e85526291056cb2af793efddeaa54580bc47ec921175 462 kind=1 arity=66
+leaf meta 0 "eve.flat.chunk/map-equiv-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01map-equiv-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "\x01other"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.chunk/IMapSource--vs-t--entries"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "eve.flat.chunk/entries-equiv"
+inline eve.flat.chunk/-entries
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,13 @@
+vs-record 1
+name eve.deftype-proto.data/__form0
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:abe7b88c4b6d87d4ae8d0d5b5fc7cfe099ed83291bc67c7c4e0972d97c951791 4593
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:2400d77527369c52deea1c4b15815f9c6677f83bbfff23daf9db7d5834c310fd 716 kind=0
+leaf meta.1 0 "eve.deftype-proto.data"
+leaf meta.1 1 ""
+leaf meta.1 2 "unsigned-bit-shift-right alength bytes aget long"
+leaf meta.1 3 "aget eve.host/aget alength eve.host/alength unsigned-bit-shift-right eve.host/unsigned-bit-shift-right bytes eve.host/bytes long eve.host/long extend-default eve.host/extend-default"
+leaf meta.1 4 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

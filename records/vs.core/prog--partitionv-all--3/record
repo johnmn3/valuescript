@@ -5,4 +5,8 @@ span sha256:efa419a232f8b0fe6d08bea3e48a4bc238a9cf80903c47bf1a8e1fc1eb168a69 74
 module fn fn.wasm sha256:da902bc8dcca2fe41d167fddbef7d14aca4ce0a87ee8055f4aaf50e805952a44 364 kind=1
 leaf fn 0 "vs.core/prog-h-partitionv-all"
 layout none
+<<<<<<< HEAD
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

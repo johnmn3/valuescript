@@ -1,15 +1,15 @@
 vs-record 1
 name vs.core/prog-h-promise-val
 source src/vs/core.vs
-span sha256:b914937aecd72a6102951c12ea58af782d670c217b224e79a085828b901856cc 142
-module fn fn.wasm sha256:870f626c94a7ce42215754558cfcc445de7ba44b44096f883da7c72503fc1b3e 953 kind=1
+span sha256:3419641a243c96bed45e4d518084ed2e9a3cfb8bc3dcd601f1f8780d049d223a 135
+module fn fn.wasm sha256:5d0ee7ad18a3433dfb788189426e52fa4432aec9c1aa00690c0a6c07d4dc6c78 954 kind=1
 leaf fn 0 "vs.core/rt-vfn?"
 leaf fn 1 "vs.core/rt-clo?"
 leaf fn 2 "vs.core/prog-h-promise-cap"
 leaf fn 3 "vs.core/rt-nil"
-leaf fn 4 "js/kr.runtime_deref"
+leaf fn 4 "vs.core/rt-atom-peek"
 leaf fn 5 "vs.core/rt-seqat"
 leaf fn 6 "values-equal"
 inline vs.core/prog-h-promise-cell
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

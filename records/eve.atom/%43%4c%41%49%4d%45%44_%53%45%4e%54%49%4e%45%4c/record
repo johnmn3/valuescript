@@ -1,0 +1,22 @@
+vs-record 1
+name eve.atom/CLAIMED_SENTINEL
+source vendor/eve/src/eve/atom.cljc
+span sha256:b139821401b115dd2e9e21ad02910c4a51e6795c511ab5ab2cf548b24651ce0f 33
+module value value.wasm sha256:3f73890ebf95d4e18168a3323f44000ae184b78b083c655e45c24e535f22a4ea 463 kind=2
+module meta meta.wasm sha256:4ce0fcdae07087faa5a49ff3e01db9830fee0e3403452c8e3d6884e548753c85 696 kind=0
+leaf value 0 "eve.atom/CLAIMED_SENTINEL"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/CLAIMED_SENTINEL"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01CLAIMED_SENTINEL"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

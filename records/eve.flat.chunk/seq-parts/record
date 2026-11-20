@@ -1,0 +1,35 @@
+vs-record 1
+name eve.flat.chunk/seq-parts
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c26a613831766313d25629eaadbb729f56293878de3bbf369b1cf5ee60f4b196 162
+module meta meta.wasm sha256:82cb1d6e34e8d02a8309752436f0b2af673ebd09edd0714e951860186de853c1 828 kind=0
+module fn fn.wasm sha256:98a597b56a954707992fb715d8c20a955141f9e557e4869ea28015f26ae68953 1195 kind=1 arity=66
+leaf meta 0 "eve.flat.chunk/seq-parts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01seq-parts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "VEC (0x22) / LIST (0x25): [n varint][offsets]. [n offsets-pos]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "\x02:vs-lay--1075100881"
+leaf fn 2 "vs.core/rt-slot-ref"
+leaf fn 3 "\x02:b"
+leaf fn 4 "vs.core/rt-field"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "eve.flat-io/varint"
+leaf fn 7 "nth"
+leaf fn 8 "vs.core/num-long"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

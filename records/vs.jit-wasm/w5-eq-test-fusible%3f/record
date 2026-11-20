@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-eq-test-fusible?
 source src/vs/jit_wasm.vs
 span sha256:228300023a36cdfa4d112e2f8c7cc5512a3e2eb5d47c1481c4fb6a709b26c172 1037
-module fn fn.wasm sha256:635f56610971a3f7d687d3488422e12ec9ef08bafae1910b9eedef7707f91f91 4312 kind=1
+module fn fn.wasm sha256:0610aefbdb50e67d5c7d290e46cbd822bcdb53694437497e1ebba8e47032efdf 4312 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -28,4 +28,4 @@ inline vs.jit-wasm/ir-lit-kind
 inline vs.jit-wasm/str-idem-arg?
 inline vs.jit-wasm/w5-eq-arm-fi
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

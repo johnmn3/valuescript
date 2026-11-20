@@ -1,0 +1,13 @@
+clojure.core/merge
+clojure.core/nth
+eve.array/bounds-check!
+eve.array/element-region
+eve.array/require-int32!
+eve.mem/-wait-i32!
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-dbl-bits
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

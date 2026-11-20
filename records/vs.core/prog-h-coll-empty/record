@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-coll-empty
 source src/vs/core.vs
-span sha256:3889f81ea7787aae2c5ecb3672f1780a23e0b437353f18d960e9e3cec5167486 540
-module fn fn.wasm sha256:89925ffd7a8a9a64c86eb25cf5b3abf1c8129e67fcad4170929a20ff09d12e02 2637 kind=1
+span sha256:533c8728d60fda911e5af12c781ea1779ac09c1e5337d59f9dbabc29d63538e3 511
+module fn fn.wasm sha256:dedd490cade56e31ef013f97b18cf579e71715f0dad59da65cba8004168fcaf5 2254 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "vs.core/rt-set?"
@@ -16,19 +16,15 @@ leaf fn 9 "vs.core/rt-setof"
 leaf fn 10 "\x02:vs-type"
 leaf fn 11 "vs.core/-c2-get3"
 leaf fn 12 "vs.core/rt-map0"
-leaf fn 13 "vs.core/line-view?"
-leaf fn 14 "vs.core/prog-h-tuple?"
-leaf fn 15 "vs.core/rt-kvec?"
-leaf fn 16 "vs.core/rt-vecform?"
-leaf fn 17 "vs.core/rt-acc?"
-leaf fn 18 "vs.core/rt-seqview?"
-leaf fn 19 "vs.core/rt-vec0"
-leaf fn 20 "vs.core/rt-klist?"
-leaf fn 21 "vs.core/rt-lazy?"
-leaf fn 22 "vs.core/line-range?"
-leaf fn 23 "vs.core/rt-list0"
-leaf fn 24 "vs.core/flat-map?"
+leaf fn 13 "vs.core/rt-kvec?"
+leaf fn 14 "vs.core/rt-vecform?"
+leaf fn 15 "vs.core/rt-acc?"
+leaf fn 16 "vs.core/rt-seqview?"
+leaf fn 17 "vs.core/rt-vec0"
+leaf fn 18 "vs.core/rt-klist?"
+leaf fn 19 "vs.core/rt-lazy?"
+leaf fn 20 "vs.core/rt-list0"
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-vec?
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

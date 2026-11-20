@@ -1,0 +1,13 @@
+clojure.core/double
+clojure.core/merge
+eve.codec/put-i64-le!
+eve.encoding/double->long-bits
+eve.host/double
+eve.host/long
+list
+vs.core/num-long
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

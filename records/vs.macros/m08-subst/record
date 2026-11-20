@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/m08-subst
 source src/vs/macros.vs
 span sha256:f77f9d95d61ff979aeeb5af7cdcd68f29d22f462939495209317984b3a36d79a 575
-module fn fn.wasm sha256:cbd05ef21b78bfe32e49bfff49e60e4888ae281166bb4f491599c3101a084389 2737 kind=1
+module fn fn.wasm sha256:ff1acdd260a77b9e2654c6e810d213d9fcec8754f5145c54549e80d826b148d8 2683 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -21,4 +21,4 @@ inline vs.macros/-vec0
 inline vs.macros/arr-push
 inline vs.macros/m08-row-index
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

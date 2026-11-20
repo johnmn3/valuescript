@@ -1,0 +1,55 @@
+vs-record 1
+name eve.vec/collect-trie-live!
+source vendor/eve/src/eve/vec.cljc
+span sha256:5e65642e500d5828dabca37ed7241a2e83a7f1bf736aea639c20de167cce6c4f 525
+module meta meta.wasm sha256:7ed390d99c1825f0c25a32a4c003371cfaf069bb62ec6ef00c7a30ebaba5d122 987 kind=0
+module fn fn.wasm sha256:fad798f0f6290a0b56e331f003c21c2c2e621bf4aa5d217b43b17a96f826cbcc 1612 kind=1 arity=70
+leaf meta 0 "eve.vec/collect-trie-live!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01collect-trie-live!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The trie node at shift sh covering the elements from base, its live children,\x0a   and at the leaves their (non-nil) values, into result."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01node-off"
+leaf meta 13 "\x01sh"
+leaf meta 14 "\x01base"
+leaf meta 15 "\x01toff"
+leaf meta 16 "\x01result"
+leaf meta 17 "\x02:private"
+leaf meta 18 "zipmap"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "deref"
+leaf fn 1 "conj!"
+leaf fn 2 "vreset!"
+leaf fn 3 "vs.core/num-shl"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-le"
+leaf fn 6 "eve.vec/NODE_SIZE"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.core/num-dec"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.core/num-quot"
+leaf fn 11 "vs.core/num-min"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.core/num-long"
+leaf fn 15 "vs.core/num-mul"
+leaf fn 16 "eve.deftype-proto.alloc/node-i32"
+leaf fn 17 "vs.core/num-zero?"
+leaf fn 18 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 19 "vs.core/num-not-equals"
+leaf fn 20 "eve.vec/SHIFT_STEP"
+leaf fn 21 "eve.vec/collect-trie-live!"
+leaf fn 22 "vs.core/num-inc"
+inline eve.vec/live-slots
+inline eve.vec/node-get
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

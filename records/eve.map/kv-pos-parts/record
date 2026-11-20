@@ -1,0 +1,43 @@
+vs-record 1
+name eve.map/kv-pos-parts
+source vendor/eve/src/eve/map.cljc
+span sha256:4f9797dbd6c12fabe5782072cc322ddc630b2fe58c7c245e7c38d0f009798f93 228
+module meta meta.wasm sha256:92fad95459c63e8c34c048a249d1683df16cdcbae85fa8bc8e3052cfca8f15f0 754 kind=0
+module fn fn.wasm sha256:d653d5b00b4e2c7bcebd75a0f832cab81d46f2c72424cd080d368b46280afe5a 4868 kind=1 arity=68
+leaf meta 0 "eve.map/kv-pos-parts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01kv-pos-parts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01arr"
+leaf meta 10 "\x01rgn"
+leaf meta 11 "\x01start"
+leaf meta 12 "\x01di"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "=="
+leaf fn 2 "vs.core/num-long"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/rt-ptab-call2"
+leaf fn 7 "vs.core/num-int"
+leaf fn 8 "aget"
+leaf fn 9 "vs.core/num-band"
+leaf fn 10 "vs.core/num-uadd-int"
+leaf fn 11 "vs.core/num-shl"
+leaf fn 12 "vs.core/num-bor"
+leaf fn 13 "vs.core/num-uint"
+leaf fn 14 "vs.core/num-ulong"
+leaf fn 15 "vs.core/num-inc"
+inline eve.deftype-proto.alloc/parts-i32
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

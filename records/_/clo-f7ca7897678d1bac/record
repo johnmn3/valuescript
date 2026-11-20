@@ -1,0 +1,43 @@
+vs-record 1
+name clo-f7ca7897678d1bac
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:918195ba567365a2b5a0bc331fb4f9778316d38e0185937c2aba043338c06444 2181
+order 1011008
+module clo-f7ca7897678d1bac clo-f7ca7897678d1bac.wasm sha256:fe7d4e1d59e1edbc2588918ac2bcc75f3f3edd884aed6736c45c9c50992267e1 6441 kind=1 cid=clo-f7ca7897678d1bac capc=2 argc=1 arity=67
+leaf clo-f7ca7897678d1bac 0 "eve.flat-io/buf"
+leaf clo-f7ca7897678d1bac 1 "vs.core/rt-lng-bits"
+leaf clo-f7ca7897678d1bac 2 "\x02:vs-lay--1075100881"
+leaf clo-f7ca7897678d1bac 3 "vs.core/rt-slot-ref"
+leaf clo-f7ca7897678d1bac 4 "\x02:b"
+leaf clo-f7ca7897678d1bac 5 "vs.core/rt-field"
+leaf clo-f7ca7897678d1bac 6 "vs.core/num-int"
+leaf clo-f7ca7897678d1bac 7 "aget"
+leaf clo-f7ca7897678d1bac 8 "vs.core/num-long"
+leaf clo-f7ca7897678d1bac 9 "vs.core/num-band"
+leaf clo-f7ca7897678d1bac 10 "vs.core/num-ulong"
+leaf clo-f7ca7897678d1bac 11 "=="
+leaf clo-f7ca7897678d1bac 12 "vs.core/num-inc"
+leaf clo-f7ca7897678d1bac 13 "eve.flat-io/varint"
+leaf clo-f7ca7897678d1bac 14 "nth"
+leaf clo-f7ca7897678d1bac 15 "\x02:wide?"
+leaf clo-f7ca7897678d1bac 16 "eve.flat.chunk/parse-column"
+leaf clo-f7ca7897678d1bac 17 "eve.flat.chunk/col-at"
+leaf clo-f7ca7897678d1bac 18 "vs.core/num-mul"
+leaf clo-f7ca7897678d1bac 19 "vs.core/num-add"
+leaf clo-f7ca7897678d1bac 20 "eve.flat-io/u32"
+leaf clo-f7ca7897678d1bac 21 "eve.flat-io/u16"
+leaf clo-f7ca7897678d1bac 22 "eve.flat.chunk/read-value"
+leaf clo-f7ca7897678d1bac 23 "flat chunk: not a sequential node"
+leaf clo-f7ca7897678d1bac 24 "\x02:tag"
+leaf clo-f7ca7897678d1bac 25 "\x02:offset"
+leaf clo-f7ca7897678d1bac 26 "vs.core/rt-kvmap-own"
+leaf clo-f7ca7897678d1bac 27 "ex-info"
+leaf clo-f7ca7897678d1bac 28 "throw-error"
+leaf clo-f7ca7897678d1bac 29 "eve.flat.chunk/emit-flat-any!"
+leaf clo-f7ca7897678d1bac 30 "wPos"
+leaf clo-f7ca7897678d1bac 31 "vs.interop/invoke"
+leaf clo-f7ca7897678d1bac 32 "wRaw"
+leaf clo-f7ca7897678d1bac 33 "eve.flat-io/ba-copy-of"
+leaf clo-f7ca7897678d1bac 34 "eve.flat-io/chunk-bytes"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

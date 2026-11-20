@@ -1,0 +1,27 @@
+vs-record 1
+name eve.atom/validator-for
+source vendor/eve/src/eve/atom.cljc
+span sha256:b8c934d2089533de8724009709f0f3ee2b66a65afa587a8f5c57d6308381b824 103
+module meta meta.wasm sha256:b3c1526b6bd0319f727bbfeec9dc2f8148f89bc4c2db222f3dc5056260fa615c 730 kind=0
+module fn fn.wasm sha256:aeb470a325f354d1e51b2df414444b97e15809f3cd6fd5bd4c3d64d2128895c0 491 kind=1 arity=66
+leaf meta 0 "eve.atom/validator-for"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01validator-for"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ds"
+leaf meta 10 "\x01atom-slot-idx"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:validators"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

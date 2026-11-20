@@ -1,0 +1,58 @@
+vs-record 1
+name eve.core/seq-hash-unordered
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:fcdda0aa1d223490e4b45c194ac2cc1ff66d5d9d94b40ad8c2e814d663316f35 336
+module meta meta.wasm sha256:330bf204d92b8a94c33f4dca8109aecce9f9fca63cdee645d29b36d58f1dd829 836 kind=0
+module value value.wasm sha256:7586c9a2ef0a8cb58aaff858df95f8948bf8c61e06f2551a1a5433c2dc4f6f01 401 kind=2
+module meta.1 meta.1.wasm sha256:e02594eb2d8e2b647bb493a68c2dad0fd20beb75dedf6fff1add5e0de18c0861 628 kind=0
+module fn fn.wasm sha256:04b41bbb396111df034cbf0418eb54a23552dc20512ee846243542516b606be8 1753 kind=1 arity=65
+leaf meta 0 "eve.core/seq-hash-unordered"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01seq-hash-unordered"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "hash-unordered-coll by walking coll's seq (Murmur3's unordered hash: the\x0a   elements' hashes summed, then mixed with the count)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01coll"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.core/seq-hash-unordered"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.core/seq-hash-unordered"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01seq-hash-unordered"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-int"
+leaf fn 1 "eve.core/ISeqable--vs-t--seq"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-ptab-call1"
+leaf fn 4 "seq?"
+leaf fn 5 "eve.core/host-seq"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "first"
+leaf fn 9 "eve.core/IHash--vs-t--hash"
+leaf fn 10 "vs.core/num-uint"
+leaf fn 11 "vs.core/num-uadd-int"
+leaf fn 12 "next"
+leaf fn 13 "eve.core/mix-collection-hash*"
+inline eve.core/-hash
+inline eve.core/first
+inline eve.core/next
+inline eve.core/seq
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

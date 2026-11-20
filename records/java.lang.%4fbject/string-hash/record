@@ -1,0 +1,21 @@
+vs-record 1
+name java.lang.Object/string-hash
+source src/java/lang/Object.vs
+span sha256:7a9e370aedd3613f3d81fe5cc359dfea3716eeede7ee30b06137434fcf166ca5 419
+order 1000524
+module fn fn.wasm sha256:d22f3f35ad98f94b15c65de71c9da156dd38cd674b70f2e086fce1525c355d08 588 kind=1 arity=65
+module clo-e0c74cf1e3484a2e clo-e0c74cf1e3484a2e.wasm sha256:06e6a446659d13ab00a5683c0f09989791fe17f79979be0264d0dc45b6ea985c 699 kind=1 cid=clo-e0c74cf1e3484a2e capc=0 argc=2 arity=66
+module clo-e2bc6e0087056c14 clo-e2bc6e0087056c14.wasm sha256:e835b38eb38c2502394877c2135e66ff3b54a2eecac79224e9329a017db7d721 557 kind=1 cid=clo-e2bc6e0087056c14 capc=0 argc=2 arity=66
+module clo-ffbaf1993787f427 clo-ffbaf1993787f427.wasm sha256:46a5fe5b20c30f6584e75824bfc78ac317612bb9a63fd8e26e02801f0bddf60b 670 kind=1 cid=clo-ffbaf1993787f427 capc=0 argc=2 arity=66
+leaf fn 0 "clo-88f4e1a3dbfb5c72"
+leaf fn 1 "int"
+leaf fn 2 "lookup-value"
+leaf fn 3 "map"
+leaf fn 4 "reduce"
+leaf clo-e0c74cf1e3484a2e 0 "first"
+leaf clo-e0c74cf1e3484a2e 1 "clojure.lang.Util/java-hash"
+leaf clo-e0c74cf1e3484a2e 2 "second"
+leaf clo-e2bc6e0087056c14 0 "clojure.lang.Util/java-hash"
+leaf clo-ffbaf1993787f427 0 "clojure.lang.Util/java-hash"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

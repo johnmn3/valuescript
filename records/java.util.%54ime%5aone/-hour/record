@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.TimeZone/-hour
+source src/java/util/TimeZone.vs
+span sha256:0f688736ca2ef5e645a71589c953db2f4b9a4a4fda0fe7e2875bb28bdf0a99b3 19
+module value value.wasm sha256:9fc816f6b26c3ce5ee6e2592480c446b48c21eb6182e4d6b222f6b11e2bda2d3 468 kind=2
+leaf value 0 "java.util.TimeZone/-hour"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

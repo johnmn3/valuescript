@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.Date/-date
+source src/java/util/Date.vs
+span sha256:808e705256d9b615f208a964c2753da2299a7811e6e96a05332823ecc93ee03d 91
+order 1006728
+module fn fn.wasm sha256:2aca7afce333247590e689e716f60e7e3d40060924fe013407a9934503f695d6 433 kind=1 arity=65
+leaf fn 0 "\x02:millis"
+leaf fn 1 "vs.core/rt-kvmap-own"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.util.Date"
+leaf fn 4 "assoc"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

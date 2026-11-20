@@ -1,0 +1,15 @@
+==
+clojure.core/merge
+eve.deftype-proto.alloc/node-viewable?
+eve.host/long
+eve.map/NIL_OFFSET
+eve.map/hamt-get-view
+eve.map/hamt-get-words
+eve.map/key-bytes+hash
+list
+vs.core/num-long
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

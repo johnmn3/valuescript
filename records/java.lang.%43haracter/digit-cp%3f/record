@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.Character/digit-cp?
+source src/java/lang/Character.vs
+span sha256:d525d239fa8708ae08d5e901c8578546effd3689b718466cbda1670bc7c88591 45
+order 1006950
+module fn fn.wasm sha256:ff728541124d2820b10a6481b479d2104aff5a7fac6106c254d2f917980f93ea 1340 kind=1 arity=65
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "less-or-equal"
+leaf fn 2 "java.lang.Character/digit-zeros"
+leaf fn 3 "lookup-value"
+leaf fn 4 "count"
+leaf fn 5 "values-equal"
+leaf fn 6 "nth"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,12 @@
+vs-record 1
+name clo-440f54ca58dd5fe5
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:79913aee1c9d16285cf7b5eed5cf7e993a5946e0057443c02a4db7823e884067 3663
+order 1011078
+module clo-440f54ca58dd5fe5 clo-440f54ca58dd5fe5.wasm sha256:61e84bc502bd65838afed3b41938293f19edded2a4e50bec38eceaea20b514fc 407 kind=1 cid=clo-440f54ca58dd5fe5 capc=0 argc=1 arity=65
+leaf clo-440f54ca58dd5fe5 0 "\x02:name"
+leaf clo-440f54ca58dd5fe5 1 "get"
+leaf clo-440f54ca58dd5fe5 2 "\x02:type-class"
+leaf clo-440f54ca58dd5fe5 3 "\x02:type-hint"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

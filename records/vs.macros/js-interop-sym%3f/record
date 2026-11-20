@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/js-interop-sym?
 source src/vs/macros.vs
 span sha256:ca07fe869ed8e26b53271959b579d1cbb2946c8efa9c4577f5a68af3dc971067 283
-module fn fn.wasm sha256:b4593f7a9aad386fe953d5bfe44a27c63b9013c3c6939b24675b71c14ce357ca 1833 kind=1
+module fn fn.wasm sha256:b6299023363801567347f724e274f1d8558084898bf3222c87300971c2823d30 1833 kind=1
 leaf fn 0 "length"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "startsWith"
@@ -14,4 +14,4 @@ leaf fn 7 "js"
 inline vs.macros/-val-eq
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

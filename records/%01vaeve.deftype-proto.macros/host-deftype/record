@@ -1,0 +1,52 @@
+vs-record 1
+name vaeve.deftype-proto.macros/host-deftype
+source vendor/eve/src/eve/deftype_proto/macros.cljc
+span sha256:2274459287e68d5d6204d50073110af5542bc20d25f98bebe41aa006156854fb 1485
+order 4
+module fn fn.wasm sha256:3c78ddeb578d5c9c5de545301a2ca058bbdb4df7848c2a1d6096c8f2e609ed71 2549 kind=1 arity=69
+module fn.1 fn.1.wasm sha256:8f582ec5f0fc5dcfe3ad9b44df03c0f8b735387807c35eafdc94260b75a164a9 536 kind=1 arity=66 fname=eve.core%2f-dissoc
+leaf fn 0 "eve.deftype-proto.type-io/type-io-spec"
+leaf fn 1 "\x01do"
+leaf fn 2 "\x02:body"
+leaf fn 3 "get"
+leaf fn 4 "empty?"
+leaf fn 5 "conj"
+leaf fn 6 "first"
+leaf fn 7 "symbol?"
+leaf fn 8 "list?"
+leaf fn 9 "rest"
+leaf fn 10 "\x02:protocol"
+leaf fn 11 "\x02:methods"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "seq?"
+leaf fn 14 "lookup-value"
+leaf fn 15 "\x02:name"
+leaf fn 16 "\x02:args"
+leaf fn 17 "second"
+leaf fn 18 "update"
+leaf fn 19 "\x01deftype"
+leaf fn 20 "list"
+leaf fn 21 "eve.types/translate-protos"
+leaf fn 22 "eve.deftype-proto.vocab/impls->forms"
+leaf fn 23 "concat"
+leaf fn 24 "seq"
+leaf fn 25 "eve.deftype-proto.type-io/reader-form"
+leaf fn 26 "\x02:storage"
+leaf fn 27 "\x02:process-local"
+leaf fn 28 "zipmap"
+leaf fn 29 "identity"
+leaf fn 30 "\x01eve.deftype.registry\x00register-host-type!"
+leaf fn 31 "\x02:ns"
+leaf fn 32 "get-in"
+leaf fn 33 "vs.core/prog-h-load-ns"
+leaf fn 34 "vs.core/rt-ns-cur"
+leaf fn 35 "ns-name"
+leaf fn 36 "/"
+leaf fn 37 "name"
+leaf fn 38 "str"
+leaf fn 39 "\x01quote"
+leaf fn.1 0 "eve.core/IMap--vs-t--dissoc"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/rt-ptab-call2"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

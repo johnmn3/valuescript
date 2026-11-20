@@ -1,0 +1,35 @@
+vs-record 1
+name vs.interop/array-descriptor?
+source src/vs/interop.vs
+span sha256:34ef99af0981a78d5529b71ed9581d1dc80147b2d218ccd1fcfb54f2a05769fa 621
+order 1006640
+module fn fn.wasm sha256:7368ae87dd28f09dfffb71f4c5814775c9f4818408c759938396c26b17e39f1b 2366 kind=1 arity=65
+leaf fn 0 "string?"
+leaf fn 1 "count"
+leaf fn 2 "greater-than"
+leaf fn 3 "subs"
+leaf fn 4 "["
+leaf fn 5 "values-equal"
+leaf fn 6 "B"
+leaf fn 7 "S"
+leaf fn 8 "I"
+leaf fn 9 "J"
+leaf fn 10 "F"
+leaf fn 11 "D"
+leaf fn 12 "C"
+leaf fn 13 "Z"
+leaf fn 14 "set"
+leaf fn 15 "contains?"
+leaf fn 16 "L"
+leaf fn 17 ";"
+leaf fn 18 "vs.interop/-builtin"
+leaf fn 19 "lookup-value"
+leaf fn 20 "deref"
+leaf fn 21 "vs.interop/-read-builtin"
+leaf fn 22 "reset!"
+leaf fn 23 "get"
+leaf fn 24 "vs.interop/registry"
+leaf fn 25 "merge"
+leaf fn 26 "vs.interop/array-descriptor?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

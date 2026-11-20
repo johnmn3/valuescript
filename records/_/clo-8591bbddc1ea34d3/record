@@ -1,0 +1,27 @@
+vs-record 1
+name clo-8591bbddc1ea34d3
+source vendor/eve/src/eve/vec.cljc
+span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
+order 1009679
+module clo-8591bbddc1ea34d3 clo-8591bbddc1ea34d3.wasm sha256:c71c8498753cf7b5db7581517eed706e1ea53c6d27efc1358527af29501b6e3d 376 kind=1 cid=clo-8591bbddc1ea34d3 capc=2 argc=1 arity=67
+module clo-8591bbddc1ea34d3.1 clo-8591bbddc1ea34d3.1.wasm sha256:c71c8498753cf7b5db7581517eed706e1ea53c6d27efc1358527af29501b6e3d 376 kind=1 cid=clo-8591bbddc1ea34d3 capc=2 argc=1 arity=67
+module clo-8591bbddc1ea34d3.2 clo-8591bbddc1ea34d3.2.wasm sha256:c71c8498753cf7b5db7581517eed706e1ea53c6d27efc1358527af29501b6e3d 376 kind=1 cid=clo-8591bbddc1ea34d3 capc=2 argc=1 arity=67
+module clo-8591bbddc1ea34d3.3 clo-8591bbddc1ea34d3.3.wasm sha256:c71c8498753cf7b5db7581517eed706e1ea53c6d27efc1358527af29501b6e3d 376 kind=1 cid=clo-8591bbddc1ea34d3 capc=2 argc=1 arity=67
+module clo-8591bbddc1ea34d3.4 clo-8591bbddc1ea34d3.4.wasm sha256:c71c8498753cf7b5db7581517eed706e1ea53c6d27efc1358527af29501b6e3d 376 kind=1 cid=clo-8591bbddc1ea34d3 capc=2 argc=1 arity=67
+leaf clo-8591bbddc1ea34d3 0 "-freeze"
+leaf clo-8591bbddc1ea34d3 1 "get"
+leaf clo-8591bbddc1ea34d3 2 "assoc"
+leaf clo-8591bbddc1ea34d3.1 0 "-freeze"
+leaf clo-8591bbddc1ea34d3.1 1 "get"
+leaf clo-8591bbddc1ea34d3.1 2 "assoc"
+leaf clo-8591bbddc1ea34d3.2 0 "-freeze"
+leaf clo-8591bbddc1ea34d3.2 1 "get"
+leaf clo-8591bbddc1ea34d3.2 2 "assoc"
+leaf clo-8591bbddc1ea34d3.3 0 "-freeze"
+leaf clo-8591bbddc1ea34d3.3 1 "get"
+leaf clo-8591bbddc1ea34d3.3 2 "assoc"
+leaf clo-8591bbddc1ea34d3.4 0 "-freeze"
+leaf clo-8591bbddc1ea34d3.4 1 "get"
+leaf clo-8591bbddc1ea34d3.4 2 "assoc"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

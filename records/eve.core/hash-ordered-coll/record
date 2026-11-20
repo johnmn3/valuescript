@@ -1,0 +1,38 @@
+vs-record 1
+name eve.core/hash-ordered-coll
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:365afeb8a60bb03732103aecfe7a969a6c542c5761ed9ec2756bcc590cde9224 55
+module meta meta.wasm sha256:5146618cb95370a24e0df4209d40f9abb09d6e380fa42805e7b05c4b4bfc065d 648 kind=0
+module value value.wasm sha256:2652c5f1b0d8b0a8c8bb1a1f67ae334ace93a2e2e0f6bcf125578acc049d9281 400 kind=2
+module meta.1 meta.1.wasm sha256:784ed9596bda33bb0a4ff6a1b491fbc3f0993dfbccda9ee43c5dedd1c9a08f26 623 kind=0
+module fn fn.wasm sha256:07230426b4a2e073dc920413948538c32f584085c9dda99c09ed0a0f161db30d 356 kind=1 arity=65
+leaf meta 0 "eve.core/hash-ordered-coll"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hash-ordered-coll"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.core/hash-ordered-coll"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.core/hash-ordered-coll"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01hash-ordered-coll"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.core/seq-hash-ordered"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

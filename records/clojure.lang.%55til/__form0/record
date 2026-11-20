@@ -1,0 +1,12 @@
+vs-record 1
+name clojure.lang.Util/__form0
+source src/clojure/lang/Util.vs
+span sha256:d5687cad5c941dc6284401ad0e254b94fc9af066a1c3babd61afb6d3de1febfe 920
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:ce4b317a2042c13c2212d53e07754b5df80c6a857089c6915799b90220e766ba 567 kind=0
+leaf meta.1 0 "clojure.lang.Util"
+leaf meta.1 1 "i vs.interop n java.lang.Number o java.lang.Object d java.lang.Double m clojure.lang.Murmur3"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

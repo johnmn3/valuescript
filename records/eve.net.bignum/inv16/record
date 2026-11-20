@@ -1,0 +1,32 @@
+vs-record 1
+name eve.net.bignum/inv16
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:15e1f8a30e19d75429c65a5d2bb1676ba377128a43f7a3291657cb1d29fda25d 180
+module meta meta.wasm sha256:1605930f885e4211c16bd52c9dc127cd042491722dc090a33530473d37f7f8e1 783 kind=0
+module fn fn.wasm sha256:86f147025fcdb40e23b390519aa9b736469cd03beabc3d8ea55411eab17f4a13 978 kind=1 arity=65
+leaf meta 0 "eve.net.bignum/inv16"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bignum"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01inv16"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "x^-1 mod 2^16 for odd x (Newton over 2-adics)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-mul"
+leaf fn 1 "eve.net.bignum/BASE"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-mod"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-inc"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

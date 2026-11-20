@@ -1,0 +1,17 @@
+clojure.core/merge
+eve.deftype-proto.data/-sabp-type-key
+eve.flat.sister/*own-type-seen*
+eve.flat.sister/descriptor
+eve.flat.sister/field-values
+eve.flat.sister/own-type-instance?
+eve.flat.sister/typed-rep-of
+get
+list
+vreset!
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-core
+vs.macros/when-let-core

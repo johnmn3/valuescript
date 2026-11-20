@@ -1,0 +1,6 @@
+java.util.AbstractCollection/-items
+java.util.List/-no-nils
+nil?
+vs.interop/throw!
+vs.macros/defn-core
+vs.macros/when-core

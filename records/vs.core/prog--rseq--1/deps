@@ -1,12 +1,20 @@
 =
 vs.core/lazy-seq-named
+<<<<<<< HEAD
 vs.core/line-view-vec
 vs.core/line-view?
 vs.core/prog-h-reversed
 vs.core/prog-h-throwable
 vs.core/prog-h-tuple?
+=======
+vs.core/prog-h-iface-method
+vs.core/prog-h-reversed
+vs.core/prog-h-throwable
+vs.core/rt-call1
+>>>>>>> origin/main
 vs.core/rt-count
 vs.core/rt-nil
+vs.core/rt-nil?
 vs.core/rt-sorted?
 vs.core/rt-vec?
 vs.macros/defn-core

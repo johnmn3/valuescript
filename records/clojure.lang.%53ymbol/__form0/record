@@ -1,0 +1,12 @@
+vs-record 1
+name clojure.lang.Symbol/__form0
+source src/clojure/lang/Symbol.vs
+span sha256:263256a92f67260ffdb1ea68756cf32d71d0ddf96f9264451380696c66af89f2 446
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:c58c2d3363db146cfc952dd93e905152f95b9a5c261a3213749ed89887e500d9 489 kind=0
+leaf meta.1 0 "clojure.lang.Symbol"
+leaf meta.1 1 "i vs.interop"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

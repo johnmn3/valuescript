@@ -1,0 +1,22 @@
+vs-record 1
+name eve.slab-io/RECORD
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:c19948c17b1354faa62bf0592d77872d48eb0e0eaf00668947f30d9677b6a495 25
+module value value.wasm sha256:70da9640528fe5da9b763555cd46c42763c8f83bc569779fb7bd51ceca8d9652 457 kind=2
+module meta meta.wasm sha256:a4cbe6b53888549aed8c1ae5f25fb703daf2a485698543b611258e0449e441f8 684 kind=0
+leaf value 0 "eve.slab-io/RECORD"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.slab-io/RECORD"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01RECORD"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

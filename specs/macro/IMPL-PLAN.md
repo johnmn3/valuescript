@@ -592,6 +592,11 @@ compile: a landing-procedure change — the operator's.
 switch. [M, session 2] with the filter, `flat1` links with the file's own requires missing from the dump
 (`RUN-TRIP … eve.flat.chunk/pack`). Make the whole prelude the default once U3 reads zero E rows; measure the
 compile time both ways.
+**DONE 2026-11-18 (`95bc7a4e4`; EVE-IN-LANDING-PLAN §4 session 3, D13).** U3's condition held — eve's whole closure,
+staged whole, loads `#'eve.host/defcore` with 0 E rows on the probe image `aefb473f0a82b7cc` and the landed pair
+`625e97625ced596e` — and the filter's defect re-derived on both pairs with a two-form library (`unresolved callees: 3`,
+`RUN-TRIP form 1 lz.lib/plus1`; whole: `D13 42 L7 2` = JVM). `session_prelude_filter` is deleted; `VS_SESSION_PRELUDE`
+is no longer read. Compile time both ways: §4 session 3.
 
 ### U10 — a landing and its SPEED-GATE (acceptance 4) — the operator's word
 

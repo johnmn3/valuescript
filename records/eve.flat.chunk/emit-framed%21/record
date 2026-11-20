@@ -1,0 +1,58 @@
+vs-record 1
+name eve.flat.chunk/emit-framed!
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:e35d6ce876e7e04e084200794626a1dfb32811547582e2ce44d800a1cde40572 196
+module meta meta.wasm sha256:8bff494ae38c3bd816780e2ca97b947b2330def537a0ea5991d721c3933d25b5 729 kind=0
+module value value.wasm sha256:b7eba9dc155f6659102343fed00b676d999bf0232d3c405d166ab092a9388685 401 kind=2
+module meta.1 meta.1.wasm sha256:ff160af8d401cf4ffbfbbdf32f3f6a8849be7c72887d8ec5765aa44e576847b9 628 kind=0
+module fn fn.wasm sha256:c0f40a62c99ca26111a373fa23607222ace5c026b3bb43f516b800f46c538dff 856 kind=1 arity=66
+leaf meta 0 "eve.flat.chunk/emit-framed!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01emit-framed!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01out"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.flat.chunk/emit-framed!"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.flat.chunk/emit-framed!"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat.chunk"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01emit-framed!"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat-io/buf"
+leaf fn 1 "eve.flat.chunk/emit-flat-any!"
+leaf fn 2 "wPos"
+leaf fn 3 "vs.interop/invoke"
+leaf fn 4 "wRaw"
+leaf fn 5 "eve.flat-io/ba-copy-of"
+leaf fn 6 "eve.flat-io/chunk-bytes"
+leaf fn 7 "alength"
+leaf fn 8 "vs.core/num-ulong"
+leaf fn 9 "vs.core/num-band"
+leaf fn 10 "wU8"
+leaf fn 11 "vs.core/num-shr"
+leaf fn 12 "wBytes"
+inline eve.flat-io/buf-bytes
+inline eve.flat.chunk/buf-bytes-out
+inline eve.flat.chunk/byte-len
+inline eve.flat.chunk/emit-flat-value!
+inline eve.flat.chunk/emit-i32le
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

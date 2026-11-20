@@ -1,0 +1,24 @@
+vs-record 1
+name eve.tally/*count-at-place*
+source vendor/eve/src/eve/tally.cljc
+span sha256:4f729ded66b18ac1a3268734f1f223c378cde98f01e13c5b06d6a4199ce6f891 334
+module value value.wasm sha256:992e13a16f3cadbb0b26b2317ba7cf9898986f3746e68cb55b1a29a764949263 478 kind=2
+module meta meta.wasm sha256:e1cebc420315ecf42cbaaf973396a259b862a34dae42eb4003ea369b409f5670 1023 kind=0
+leaf value 0 "eve.tally/*count-at-place*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.tally/*count-at-place*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*count-at-place*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:dynamic"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "Fork F5's flag: when true, a root whose placement was registered\x0a   (register-placed!) has its counts written from the placement's tables\x0a   by hold-root! instead of discovered by the walk. Default false: every\x0a   root is walked, exactly as before, and register-placed! records\x0a   nothing."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

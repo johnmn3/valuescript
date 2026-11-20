@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/vs-let-bind!
 source src/vs/analyzer.vs
 span sha256:77e23a6674418664ff30dad9b006e21c3a0d6a2838ab694aa42c50e3356f1558 239
+order 11
 module fn fn.wasm sha256:caf7ee4e47b9eea568ee2fd6ea36667d58fc40297255dcf89881bc9f5bf8c846 491 kind=1
 leaf fn 0 "vs.analyzer/rtail"
 leaf fn 1 "lookup-value"
@@ -9,4 +10,4 @@ leaf fn 2 "deref"
 leaf fn 3 "reset!"
 leaf fn 4 "vs.analyzer/vs-let-bind0!"
 layout none
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

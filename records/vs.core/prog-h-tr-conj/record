@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-tr-conj
 source src/vs/core.vs
-span sha256:6f808798dd71e0061ab2a3159f6d98e8d900872f9a136c321e990db971424cf0 1644
-module fn fn.wasm sha256:89164a4f6d574c05a509d587674adfebaa93c94f2c50bae17533a334e7084a31 2612 kind=1
+span sha256:13518d4097a9df84fec61d92b8e7e469a0c31cda11a78b983b221c4a810372aa 1514
+module fn fn.wasm sha256:63bc641645d41457fc80f0e0cabaf4922a38aee2caff3c4cfcfda514d1d5dbcc 2411 kind=1
 leaf fn 0 "vs.core/rt-set?"
 leaf fn 1 "vs.core/rt-transient-assoc"
 leaf fn 2 "vs.core/rt-nil?"
@@ -14,18 +14,19 @@ leaf fn 7 "vs.core/rt-hof-at"
 leaf fn 8 "vs.core/rt-seqat"
 leaf fn 9 "vs.core/rt-seqkind"
 leaf fn 10 "values-equal"
-leaf fn 11 "vs.core/rt-seqn"
+leaf fn 11 "vs.core/rt-vcount"
 leaf fn 12 "java.lang.IllegalArgumentException"
 leaf fn 13 "Vector arg to map conj must be a pair"
 leaf fn 14 "vs.core/prog-h-throwable"
 leaf fn 15 "throw-error"
 leaf fn 16 "vs.core/prog--seq"
 leaf fn 17 "vs.core/prog--first"
-leaf fn 18 "vs.core/prog--next"
-leaf fn 19 "java.lang.ClassCastException"
-leaf fn 20 "class "
-leaf fn 21 "vs.core/prog-h-class-name"
-leaf fn 22 "vs.core/rt-scat"
-leaf fn 23 " cannot be cast to class java.util.Map$Entry"
+leaf fn 18 "vs.core/rt-seqn"
+leaf fn 19 "vs.core/prog--next"
+leaf fn 20 "java.lang.ClassCastException"
+leaf fn 21 "class "
+leaf fn 22 "vs.core/prog-h-class-name"
+leaf fn 23 "vs.core/rt-scat"
+leaf fn 24 " cannot be cast to class java.util.Map$Entry"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

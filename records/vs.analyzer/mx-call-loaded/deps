@@ -4,9 +4,10 @@
 conj
 form-count
 form-nth
-pr-str
 vs.core/prog--apply--2
+vs.core/prog-h-cpr
 vs.core/prog-h-misc-form-val
+vs.core/prog-h-pm-user
 vs.core/rt-supersede
 vs.macros/defn-core
 vs.reader/read-string-all

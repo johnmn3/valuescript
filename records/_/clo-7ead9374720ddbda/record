@@ -1,0 +1,36 @@
+vs-record 1
+name clo-7ead9374720ddbda
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:6b9291b1f9cedb814b2fbdbcf65728fcdf907be90178c965444b0b94be223d65 754
+order 1011082
+module clo-7ead9374720ddbda clo-7ead9374720ddbda.wasm sha256:a5af15f795955f1302871e02acb6002a50cf5d360d52e16999aee134ceb0e30e 1695 kind=1 cid=clo-7ead9374720ddbda capc=4 argc=1 arity=69
+leaf clo-7ead9374720ddbda 0 "eve.thread-host/window"
+leaf clo-7ead9374720ddbda 1 "lookup-value"
+leaf clo-7ead9374720ddbda 2 "mmap/add-i32!"
+leaf clo-7ead9374720ddbda 3 "vs.core/rt-lng-bits"
+leaf clo-7ead9374720ddbda 4 "vs.core/num-inc"
+leaf clo-7ead9374720ddbda 5 "vs.core/rt-win-open"
+leaf clo-7ead9374720ddbda 6 "vs.core/rt-win-q1"
+leaf clo-7ead9374720ddbda 7 "vs.core/rt-win-q2"
+leaf clo-7ead9374720ddbda 8 "eve.thread-host/registry"
+leaf clo-7ead9374720ddbda 9 "assoc"
+leaf clo-7ead9374720ddbda 10 "\x02:queue"
+leaf clo-7ead9374720ddbda 11 "atom"
+leaf clo-7ead9374720ddbda 12 "\x02:starter"
+leaf clo-7ead9374720ddbda 13 "vs.core/rt-kvmap-own"
+leaf clo-7ead9374720ddbda 14 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-7ead9374720ddbda 15 "vector"
+leaf clo-7ead9374720ddbda 16 "identity"
+leaf clo-7ead9374720ddbda 17 "clo-0957cc5436d872af"
+leaf clo-7ead9374720ddbda 18 "vs.thread/mesh-spawn*"
+leaf clo-7ead9374720ddbda 19 "vs.core/num-neg?"
+leaf clo-7ead9374720ddbda 20 "dissoc"
+leaf clo-7ead9374720ddbda 21 "vs.core/prog-h-state-swap-stmt3"
+leaf clo-7ead9374720ddbda 22 "eve.thread-host: the mesh has no free task slot"
+leaf clo-7ead9374720ddbda 23 "\x02:eve.thread/refused"
+leaf clo-7ead9374720ddbda 24 "\x02:no-threads"
+leaf clo-7ead9374720ddbda 25 "zipmap"
+leaf clo-7ead9374720ddbda 26 "ex-info"
+leaf clo-7ead9374720ddbda 27 "throw-error"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

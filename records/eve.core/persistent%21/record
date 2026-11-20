@@ -1,0 +1,41 @@
+vs-record 1
+name eve.core/persistent!
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:d2a9ff7139c242f963b9ac77be3242a9d63f4cf5f8964141f718721cd9f940b0 47
+module meta meta.wasm sha256:3d9e797661e409fed5827302df6e575be412c850389c2f9b75e3519b2e4d6e2d 637 kind=0
+module value value.wasm sha256:0d55df61c281ba2d7b28a6d4c933e5356bf6c95b7951fb84e80e15c8da90c602 394 kind=2
+module meta.1 meta.1.wasm sha256:c7119dd6898fcdd28134c20f3550eacf76f2ecb52144c47aeb5e4ca07522a437 611 kind=0
+module fn fn.wasm sha256:c16355875b14d9a11a1970d31825331381e999b364f290d68057335603a75eee 528 kind=1 arity=65
+leaf meta 0 "eve.core/persistent!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01persistent!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tcoll"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.core/persistent!"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.core/persistent!"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01persistent!"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.core/ITransientCollection--vs-t--persistent!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+inline eve.core/-persistent!
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

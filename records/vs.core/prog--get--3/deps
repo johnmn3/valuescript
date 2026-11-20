@@ -1,4 +1,7 @@
 vs.core/-c2-get3
+vs.core/prog-h-iface-method
+vs.core/rt-call3
+vs.core/rt-nil?
 vs.core/rt-str-char-at
 vs.core/rt-text?
 vs.macros/defn-core

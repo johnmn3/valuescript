@@ -1,0 +1,40 @@
+vs-record 1
+name eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:1270a9ccb144d4abac65eedd8737d0ef7eb8a77ad19a605dbdfc8e884662cd5c 49
+order 4
+module value value.wasm sha256:c59eca03ae572292c15be90405b7820738ff273e52c0b1c3fd862f3772d67daf 436 kind=2
+module meta meta.wasm sha256:ba860f4fff8b10f00fe44558240ed7ebaffafc90c11e7967db55c53cda70869a 440 kind=0
+module meta.1 meta.1.wasm sha256:ffffddc68be59cec68c9b1c422334c0cf5b39fce76be297b85335a902d7131ed 513 kind=0
+module meta.2 meta.2.wasm sha256:b28d8f3187a16e1deeaa0f5dc02debd065cdeb4efee67ea61247efcdf0f21f1c 502 kind=0
+module meta.3 meta.3.wasm sha256:625c00cc0f72ef86c4bf74074f61e97fa5234c5e3e2c4bd5f795fcc03823f644 673 kind=0
+leaf value 0 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-d5e5195a8c11e015"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.deftype-proto.data/ISabpType"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-sabp-type-key"
+leaf meta.2 3 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.deftype-proto.data/-sabp-type-key"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.deftype-proto.data"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-sabp-type-key"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "list"
+leaf meta.3 11 "merge"
+leaf meta.3 12 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

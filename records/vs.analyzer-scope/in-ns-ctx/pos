@@ -11,6 +11,7 @@ vs-pos 1 relative
 505 2 -46 65 -46 72
 510 2 2 15 2 44
 559 2 2 11 2 81
+<<<<<<< HEAD
 561 2 2 58 2 75
 596 2 -5 54 -5 85 vs.analyzer-scope/quoted-form
 598 2 -37 28 -37 49
@@ -19,6 +20,10 @@ vs-pos 1 relative
 846 2 -58 85 -58 114 vs.analyzer-scope/git-prefix?
 851 2 -37 28 -37 49
 1364 2 -5 54 -5 85 vs.analyzer-scope/quoted-form
+=======
+561 2 -38 79 -38 86
+596 2 -36 87 -36 94 vs.analyzer-scope/quoted-form
+>>>>>>> origin/main
 1407 2 2 11 2 81
 1413 2 2 3 9 16
 1415 2 3 14 3 32

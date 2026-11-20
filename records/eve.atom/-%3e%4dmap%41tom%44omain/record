@@ -1,0 +1,144 @@
+vs-record 1
+name eve.atom/->MmapAtomDomain
+source vendor/eve/src/eve/atom.cljc
+span sha256:730a5fef223eb8e9511700b8979f795078d7e55b3763bab67b4d3047332ddb55 1319
+order 1010597
+module fn fn.wasm sha256:b40d463c64a1a12a85d81fcc7d75accf8d022f91ac3aaada1f5ecf3dc9580d6c 563 kind=1 arity=66
+module clo-a4212917b08302c8 clo-a4212917b08302c8.wasm sha256:3bf4bcfaa6502f6497262cd6e87b80d794a4f509fc65f9a9544e70822674622f 927 kind=1 cid=clo-a4212917b08302c8 capc=0 argc=1 arity=65
+module clo-9b7fb59806f33fd1 clo-9b7fb59806f33fd1.wasm sha256:1102283852a45c0ed74855590848b1703f4862151e007a1b9a72823628b5e632 375 kind=1 cid=clo-9b7fb59806f33fd1 capc=2 argc=1 arity=67
+module clo-edc8d1d1f91d6fc5 clo-edc8d1d1f91d6fc5.wasm sha256:35150f1ec3c54c0b0ce7528e8395b47f44e220de718c544bdc19bb626d0177b8 367 kind=1 cid=clo-edc8d1d1f91d6fc5 capc=0 argc=2 arity=66
+module clo-e62ce8d059e71d0f clo-e62ce8d059e71d0f.wasm sha256:601a093a6fefd79a7d7eab2cd9bb3f7a8c316e01b8701f96a8422b13076187b0 1294 kind=1 cid=clo-e62ce8d059e71d0f capc=0 argc=3 arity=67
+module clo-013e3c1a0906e571 clo-013e3c1a0906e571.wasm sha256:9ad950dd474ad781f64564e7f1aee8f6ac089b7ad02c9cca1d4126185c698a50 376 kind=1 cid=clo-013e3c1a0906e571 capc=2 argc=1 arity=67
+module clo-fbf2ed7940aa03c5 clo-fbf2ed7940aa03c5.wasm sha256:472d60d25539013ab3ea58ff5976931b0eeb38372d977b5d56f8f190277e5293 550 kind=1 cid=clo-fbf2ed7940aa03c5 capc=0 argc=1 arity=65
+module clo-3116acca18e9e005 clo-3116acca18e9e005.wasm sha256:5f76653e3e19c28462da2decb5fe49582e8f4565121a2a5d6d6c27259b9c6a29 382 kind=1 cid=clo-3116acca18e9e005 capc=2 argc=1 arity=67
+module clo-8f9d1d44d71ab14e clo-8f9d1d44d71ab14e.wasm sha256:70678c043afa85622f9123386807445a224aa8807b42eb4cfc93aead9478ed35 315 kind=1 cid=clo-8f9d1d44d71ab14e capc=0 argc=1 arity=65
+module clo-713a74ef48ef5995 clo-713a74ef48ef5995.wasm sha256:5f0e2a4bd7c81b1dae577c85e0b649f3bc4f60fa4c382eaa06cd4e28475028bb 383 kind=1 cid=clo-713a74ef48ef5995 capc=2 argc=1 arity=67
+module clo-86c15b49f0c6cb1d clo-86c15b49f0c6cb1d.wasm sha256:1d76108e70249df42eb2f4956e6f6f370be5adbf4d04ede932d1dc81f7c7ffc7 552 kind=1 cid=clo-86c15b49f0c6cb1d capc=0 argc=1 arity=65
+module clo-725b1a390ff4b661 clo-725b1a390ff4b661.wasm sha256:84a3b5d5a8cb20f78074bd9bd4cff6f6f85edb19ec2847a0f6970b1a4e1db57b 384 kind=1 cid=clo-725b1a390ff4b661 capc=2 argc=1 arity=67
+module clo-a63f3a64fce27c5f clo-a63f3a64fce27c5f.wasm sha256:20070734b45f5d3df59aea96fb1a73ca594b5bc043871bc90484ead519fb8578 730 kind=1 cid=clo-a63f3a64fce27c5f capc=0 argc=1 arity=65
+module clo-254e671d7efb00c5 clo-254e671d7efb00c5.wasm sha256:5fbc5a231e8883702871a6794c56e8390f92f35bcf460d49bf470748b4bf6d74 381 kind=1 cid=clo-254e671d7efb00c5 capc=2 argc=1 arity=67
+module clo-b25577720b6fa6ab clo-b25577720b6fa6ab.wasm sha256:150de0419ce6dfc8bcf8774f9ca2d9fc833b126c31e0c2bc242c1224d6a27c34 420 kind=1 cid=clo-b25577720b6fa6ab capc=0 argc=3 arity=67
+module clo-b91b9fd87e6da225 clo-b91b9fd87e6da225.wasm sha256:5c0b84fdef2bc93a077b2777175253b85ed935e2ba6a4f8c5dc93492949f1559 379 kind=1 cid=clo-b91b9fd87e6da225 capc=2 argc=1 arity=67
+module clo-ca4c9f42c579f29a clo-ca4c9f42c579f29a.wasm sha256:dfc07d41b8acb18b5d9de816805401bd43a6de86bb88cde53d8252c7fd50e52f 760 kind=1 cid=clo-ca4c9f42c579f29a capc=0 argc=1 arity=65
+module clo-34fa66e8cf3919dd clo-34fa66e8cf3919dd.wasm sha256:35150f1ec3c54c0b0ce7528e8395b47f44e220de718c544bdc19bb626d0177b8 367 kind=1 cid=clo-34fa66e8cf3919dd capc=0 argc=2 arity=66
+module clo-3a78d77986404234 clo-3a78d77986404234.wasm sha256:8150dabb7ed47f7737774f0762d8852254c2d55c8132a67e3278721c37be8b36 1004 kind=1 cid=clo-3a78d77986404234 capc=0 argc=3 arity=67
+module clo-adb6bbfb3d7e045d clo-adb6bbfb3d7e045d.wasm sha256:dd283e8837e76764d1822efce2d7b3f6ddd8ccd509e69ca25d4a87247ec87531 381 kind=1 cid=clo-adb6bbfb3d7e045d capc=0 argc=1 arity=65
+module clo-7cafbc003dad45c3 clo-7cafbc003dad45c3.wasm sha256:70678c043afa85622f9123386807445a224aa8807b42eb4cfc93aead9478ed35 315 kind=1 cid=clo-7cafbc003dad45c3 capc=0 argc=1 arity=65
+module clo-22097603bd45998f clo-22097603bd45998f.wasm sha256:d808d52123c02cdbb7780d62a4babefa53c32c6fda4248b208ae53485d89eb27 383 kind=1 cid=clo-22097603bd45998f capc=0 argc=1 arity=65
+module clo-efda3bace7456384 clo-efda3bace7456384.wasm sha256:6845f943e45208d2355115159534ca351fa28f0fbeae40258c86005cda2df91b 438 kind=1 cid=clo-efda3bace7456384 capc=0 argc=1 arity=65
+module clo-10f475e288339fd6 clo-10f475e288339fd6.wasm sha256:aad041f8f131b86f2b5daffebed49794785ccf90b6f75cb1c00dd0f57bfb680b 420 kind=1 cid=clo-10f475e288339fd6 capc=0 argc=3 arity=67
+module clo-ac3a46988e75eaa2 clo-ac3a46988e75eaa2.wasm sha256:901290518a926af530b2e1e8db460e4f0dcab42e1f05b68265e799cb2ac1e772 338 kind=1 cid=clo-ac3a46988e75eaa2 capc=0 argc=1 arity=65
+leaf fn 0 "eve.atom/MmapAtomDomain--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay--965737891"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-dbl-bits"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf clo-a4212917b08302c8 0 "\x02:vs-lay--965737891"
+leaf clo-a4212917b08302c8 1 "vs.core/rt-slot-ref"
+leaf clo-a4212917b08302c8 2 "\x02:domain-state"
+leaf clo-a4212917b08302c8 3 "vs.core/rt-field"
+leaf clo-a4212917b08302c8 4 "eve.read-region/*region*"
+leaf clo-a4212917b08302c8 5 "lookup-value"
+leaf clo-a4212917b08302c8 6 "some?"
+leaf clo-a4212917b08302c8 7 "eve.atom/region-deref"
+leaf clo-a4212917b08302c8 8 "eve.guard/*extent*"
+leaf clo-a4212917b08302c8 9 "eve.atom/guard-deref"
+leaf clo-a4212917b08302c8 10 "eve.atom/flat-deref"
+leaf clo-9b7fb59806f33fd1 0 "-deref"
+leaf clo-9b7fb59806f33fd1 1 "get"
+leaf clo-9b7fb59806f33fd1 2 "assoc"
+leaf clo-edc8d1d1f91d6fc5 0 "eve.core/-lookup"
+leaf clo-e62ce8d059e71d0f 0 "\x02:vs-lay--965737891"
+leaf clo-e62ce8d059e71d0f 1 "vs.core/rt-slot-ref"
+leaf clo-e62ce8d059e71d0f 2 "\x02:domain-state"
+leaf clo-e62ce8d059e71d0f 3 "vs.core/rt-field"
+leaf clo-e62ce8d059e71d0f 4 "\x02:registry-cache"
+leaf clo-e62ce8d059e71d0f 5 "deref"
+leaf clo-e62ce8d059e71d0f 6 "namespace"
+leaf clo-e62ce8d059e71d0f 7 "/"
+leaf clo-e62ce8d059e71d0f 8 "name"
+leaf clo-e62ce8d059e71d0f 9 "cons"
+leaf clo-e62ce8d059e71d0f 10 "seq-rest"
+leaf clo-e62ce8d059e71d0f 11 "vs.interop/java-str"
+leaf clo-e62ce8d059e71d0f 12 "eve.core/ILookup--vs-t--lookup"
+leaf clo-e62ce8d059e71d0f 13 "lookup-value"
+leaf clo-e62ce8d059e71d0f 14 "vs.core/rt-ptab-fn"
+leaf clo-e62ce8d059e71d0f 15 "eve.atom/MmapAtom--vs-shape"
+leaf clo-e62ce8d059e71d0f 16 "\x02:vs-lay--1739884453"
+leaf clo-e62ce8d059e71d0f 17 "vs.core/rt-struct-alloc-t"
+leaf clo-e62ce8d059e71d0f 18 "vs.core/rt-dbl-bits"
+leaf clo-e62ce8d059e71d0f 19 "vs.core/rt-struct-set-mut"
+leaf clo-013e3c1a0906e571 0 "-lookup"
+leaf clo-013e3c1a0906e571 1 "get"
+leaf clo-013e3c1a0906e571 2 "assoc"
+leaf clo-fbf2ed7940aa03c5 0 "\x02:vs-lay--965737891"
+leaf clo-fbf2ed7940aa03c5 1 "vs.core/rt-slot-ref"
+leaf clo-fbf2ed7940aa03c5 2 "\x02:domain-state"
+leaf clo-fbf2ed7940aa03c5 3 "vs.core/rt-field"
+leaf clo-3116acca18e9e005 0 "-domain-state"
+leaf clo-3116acca18e9e005 1 "get"
+leaf clo-3116acca18e9e005 2 "assoc"
+leaf clo-713a74ef48ef5995 0 "-atom-slot-idx"
+leaf clo-713a74ef48ef5995 1 "get"
+leaf clo-713a74ef48ef5995 2 "assoc"
+leaf clo-86c15b49f0c6cb1d 0 "\x02:vs-lay--965737891"
+leaf clo-86c15b49f0c6cb1d 1 "vs.core/rt-slot-ref"
+leaf clo-86c15b49f0c6cb1d 2 "\x02:registry-cache"
+leaf clo-86c15b49f0c6cb1d 3 "vs.core/rt-field"
+leaf clo-725b1a390ff4b661 0 "-registry-cache"
+leaf clo-725b1a390ff4b661 1 "get"
+leaf clo-725b1a390ff4b661 2 "assoc"
+leaf clo-a63f3a64fce27c5f 0 "\x02:vs-lay--965737891"
+leaf clo-a63f3a64fce27c5f 1 "vs.core/rt-slot-ref"
+leaf clo-a63f3a64fce27c5f 2 "\x02:domain-state"
+leaf clo-a63f3a64fce27c5f 3 "vs.core/rt-field"
+leaf clo-a63f3a64fce27c5f 4 "\x02:registry-cache"
+leaf clo-a63f3a64fce27c5f 5 "array-map"
+leaf clo-254e671d7efb00c5 0 "-type-fields"
+leaf clo-254e671d7efb00c5 1 "get"
+leaf clo-254e671d7efb00c5 2 "assoc"
+leaf clo-b25577720b6fa6ab 0 "clo-54ace82da6f0c167"
+leaf clo-b91b9fd87e6da225 0 "-pr-writer"
+leaf clo-b91b9fd87e6da225 1 "get"
+leaf clo-b91b9fd87e6da225 2 "assoc"
+leaf clo-ca4c9f42c579f29a 0 "\x02:domain-state"
+leaf clo-ca4c9f42c579f29a 1 "vs.core/prog-h-raw-get"
+leaf clo-ca4c9f42c579f29a 2 "eve.read-region/*region*"
+leaf clo-ca4c9f42c579f29a 3 "lookup-value"
+leaf clo-ca4c9f42c579f29a 4 "some?"
+leaf clo-ca4c9f42c579f29a 5 "eve.atom/region-deref"
+leaf clo-ca4c9f42c579f29a 6 "eve.guard/*extent*"
+leaf clo-ca4c9f42c579f29a 7 "eve.atom/guard-deref"
+leaf clo-ca4c9f42c579f29a 8 "eve.atom/flat-deref"
+leaf clo-34fa66e8cf3919dd 0 "eve.core/-lookup"
+leaf clo-3a78d77986404234 0 "\x02:domain-state"
+leaf clo-3a78d77986404234 1 "vs.core/prog-h-raw-get"
+leaf clo-3a78d77986404234 2 "\x02:registry-cache"
+leaf clo-3a78d77986404234 3 "deref"
+leaf clo-3a78d77986404234 4 "namespace"
+leaf clo-3a78d77986404234 5 "/"
+leaf clo-3a78d77986404234 6 "name"
+leaf clo-3a78d77986404234 7 "cons"
+leaf clo-3a78d77986404234 8 "seq-rest"
+leaf clo-3a78d77986404234 9 "vs.interop/java-str"
+leaf clo-3a78d77986404234 10 "eve.core/ILookup--vs-t--lookup"
+leaf clo-3a78d77986404234 11 "lookup-value"
+leaf clo-3a78d77986404234 12 "vs.core/rt-ptab-fn"
+leaf clo-3a78d77986404234 13 "eve.atom/MmapAtom--vs-shape"
+leaf clo-3a78d77986404234 14 "\x02:vs-lay--1739884453"
+leaf clo-3a78d77986404234 15 "vs.core/rt-struct-alloc-t"
+leaf clo-3a78d77986404234 16 "vs.core/rt-dbl-bits"
+leaf clo-3a78d77986404234 17 "vs.core/rt-struct-set-mut"
+leaf clo-adb6bbfb3d7e045d 0 "\x02:domain-state"
+leaf clo-adb6bbfb3d7e045d 1 "vs.core/prog-h-raw-get"
+leaf clo-22097603bd45998f 0 "\x02:registry-cache"
+leaf clo-22097603bd45998f 1 "vs.core/prog-h-raw-get"
+leaf clo-efda3bace7456384 0 "\x02:domain-state"
+leaf clo-efda3bace7456384 1 "vs.core/prog-h-raw-get"
+leaf clo-efda3bace7456384 2 "\x02:registry-cache"
+leaf clo-efda3bace7456384 3 "array-map"
+leaf clo-10f475e288339fd6 0 "clo-b8ef7500c0b797ba"
+leaf clo-ac3a46988e75eaa2 0 "#eve/MmapAtomDomain"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

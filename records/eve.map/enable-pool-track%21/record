@@ -1,0 +1,20 @@
+vs-record 1
+name eve.map/enable-pool-track!
+source vendor/eve/src/eve/map.cljc
+span sha256:3bd565bac6036f7fe754a0fb2aaa98e933fb5a96ebcfa8b75cc24696ea401d96 32
+module meta meta.wasm sha256:d4a03c3165a0bcf3d3f2aa862a345846ccfcaecb0ea3c21550f2ab10da45fb43 632 kind=0
+module fn fn.wasm sha256:5e8f1e71bcfc9a1b225cee7c5e37d9dcca171e755ac9749f89b16d7f454a4218 329 kind=1 arity=64
+leaf meta 0 "eve.map/enable-pool-track!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01enable-pool-track!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "list"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

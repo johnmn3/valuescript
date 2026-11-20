@@ -1,0 +1,35 @@
+vs-record 1
+name eve.atom/mmap-deref
+source vendor/eve/src/eve/atom.cljc
+span sha256:2a56a40b15a7d519f60e0ee38778a383a30c27a67567858a9202a5b802012ac3 620
+module meta meta.wasm sha256:b8d03852e26de76ffd0fd5861b3d17ed47bc47e3e035b83ec3d1a303f2963f87 1166 kind=0
+module fn fn.wasm sha256:71e3d90b1d37a44e55993747b8857c82dc86bf7fbce3a9002fe06dae59b514f9 694 kind=1 arity=66
+leaf meta 0 "eve.atom/mmap-deref"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mmap-deref"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "deref: the atom's value as a flat object (flat-deref, FLAT-IN-ATOM R5);\x0a   inside a `$`, the lazy value (region-deref); inside a guard extent\x0a   (step-2 prototype, JVM), the lazy value behind the guard (guard-deref).\x0a   Deref delivers the flat form on every host \xe2\x80\x94 there is no plain\x0a   opt-out: materialization is the caller's explicit eve->clj, never a\x0a   deref mode (operator ruling, 2026-11-16)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ds"
+leaf meta 12 "\x01atom-slot-idx"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.read-region/*region*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "some?"
+leaf fn 3 "eve.atom/region-deref"
+leaf fn 4 "eve.guard/*extent*"
+leaf fn 5 "eve.atom/guard-deref"
+leaf fn 6 "eve.atom/flat-deref"
+inline eve.guard/active?
+inline eve.read-region/active?
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

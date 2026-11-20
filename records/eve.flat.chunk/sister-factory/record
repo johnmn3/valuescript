@@ -1,0 +1,31 @@
+vs-record 1
+name eve.flat.chunk/sister-factory
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:1874bbd39267ad2b911e16041cd7c86eb112597b95abb5d778ffadaa9859a772 133
+module meta meta.wasm sha256:763569ac245d1bcd46f7bca083d2f5c93d4da2e36edc9c110628baaa0eb57298 828 kind=0
+module fn fn.wasm sha256:8adea93d155add171895e422c4d9af2521933526ff028d99bff25eb6e70ed7c4 446 kind=1 arity=66
+leaf meta 0 "eve.flat.chunk/sister-factory"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sister-factory"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The sister factory registered for [tkey fp], or nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01tkey"
+leaf meta 12 "\x01fp"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.chunk/type-registry"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "eve.flat.chunk/fp-key"
+leaf fn 4 "get"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

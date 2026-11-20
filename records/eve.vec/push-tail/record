@@ -1,0 +1,64 @@
+vs-record 1
+name eve.vec/push-tail
+source vendor/eve/src/eve/vec.cljc
+span sha256:9ed62d965b92e2515d5a00b446c6d1f951c1c9b70eba1cf102bdc92e638fcd61 744
+module meta meta.wasm sha256:d70d77f14af89498bb6c6ac9bc5b6d1c5f217f7bbaff260ef55fcbf9467aeb84 779 kind=0
+module fn fn.wasm sha256:215e60ab696151e60ebf64c2e7d37e2642c8463bf2b39ded2b471f8492c68450 9457 kind=1 arity=69
+leaf meta 0 "eve.vec/push-tail"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01push-tail"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sio"
+leaf meta 10 "\x01shift"
+leaf meta 11 "\x01parent-off"
+leaf meta 12 "\x01tail-off"
+leaf meta 13 "\x01cnt"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-dec"
+leaf fn 1 "vs.core/num-ushr"
+leaf fn 2 "eve.vec/MASK"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/num-band"
+leaf fn 5 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 6 "=="
+leaf fn 7 "eve.vec/NODE_SIZE"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "number?"
+leaf fn 10 "eve.slab-io/domains"
+leaf fn 11 "deref"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "mmap/i32"
+leaf fn 14 "nth"
+leaf fn 15 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 16 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "vs.core/num-zero?"
+leaf fn 20 "vs.core/num-uint"
+leaf fn 21 "mmap/store-i32!"
+leaf fn 22 "mmap/i32!"
+leaf fn 23 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 24 "vs.core/num-inc"
+leaf fn 25 "mmap/copy!"
+leaf fn 26 "eve.deftype-proto.alloc/-sio-copy-block!"
+leaf fn 27 "eve.vec/SHIFT_STEP"
+leaf fn 28 "vs.core/num-long"
+leaf fn 29 "eve.deftype-proto.alloc/node-i32"
+leaf fn 30 "vs.core/num-sub"
+leaf fn 31 "eve.vec/new-path"
+leaf fn 32 "eve.vec/push-tail"
+inline eve.vec/alloc-node!
+inline eve.vec/clone-node!
+inline eve.vec/node-get
+inline eve.vec/node-set!
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

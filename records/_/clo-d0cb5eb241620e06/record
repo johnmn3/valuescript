@@ -1,0 +1,10 @@
+vs-record 1
+name clo-d0cb5eb241620e06
+source src/clojure/lang/AFn.vs
+span sha256:dce3b43aa5990957d92e0d94e98c8f961a72f464a5f7455928b165a6ecf50c78 381
+order 7
+module clo-d0cb5eb241620e06 clo-d0cb5eb241620e06.wasm sha256:14c48ebf79f7860e8c6371084e62d093511d7b99374feea6095958ba541dff2e 476 kind=1 cid=clo-d0cb5eb241620e06 capc=0 argc=2 arity=66
+leaf clo-d0cb5eb241620e06 0 "seq"
+leaf clo-d0cb5eb241620e06 1 "apply"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

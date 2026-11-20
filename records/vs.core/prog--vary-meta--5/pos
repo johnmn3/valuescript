@@ -1,6 +1,7 @@
 == fn
 vs-pos 1 relative
 341 2 1 38 1 112
+<<<<<<< HEAD
 343 2 1 80 1 97 vs.core/prog--meta--1
 742 2 0 58 0 92
 746 2 1 80 1 97 vs.core/prog--meta--1
@@ -11,3 +12,11 @@ vs-pos 1 relative
 1264 2 1 60 1 111 vs.core/prog-h-hof-apply
 1592 2 1 38 1 112
 1599 0 0 0 0 0
+=======
+343 2 1 80 1 97
+352 2 1 60 1 111 vs.core/prog-h-hof-apply
+354 2 1 98 1 105
+368 2 1 60 1 111 vs.core/prog-h-hof-apply
+696 2 1 38 1 112
+703 0 0 0 0 0
+>>>>>>> origin/main

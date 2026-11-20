@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.Long/TYPE
+source src/java/lang/Long.vs
+span sha256:0bf7b389667e276cb4e002223946928623c40a2ebeca503e791ddea77ab62c4d 31
+module value value.wasm sha256:93e7beb9efb5bbccd62799aaafb3627218fda6e6caa6e097769eb0b2d66c124a 559 kind=2
+leaf value 0 "java.lang.Long/TYPE"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "java.lang.Class"
+leaf value 3 "\x02:name"
+leaf value 4 "long"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "vs.core/rt-def-set!"
+inline vs.interop/class-for
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,40 @@
+vs-record 1
+name eve.type-readers/ITypeFields--vs-t--type-fields
+source vendor/eve/src/eve/type_readers.cljc
+span sha256:e1f793347b2aa653cb435eaeffc8b675ea273c8669ea66e48949712790ef2791 95
+order 4
+module value value.wasm sha256:b00476fdcdd4b2417861ff4bbc59b934788d84ae4329a6ab6f6c1fe5ffabe9d4 430 kind=2
+module meta meta.wasm sha256:b0ab5b31c30b79b52699ee8b156e5c2a9cdc59d029e1887b31c7b1991d3ef252 434 kind=0
+module meta.1 meta.1.wasm sha256:341484e50b1a12a95012902c3462b40930008a211f3c200bb37a3771b2281a49 507 kind=0
+module meta.2 meta.2.wasm sha256:eec8ff31b3001959c9c56e85b3edcda5e211973ba62ac5958eb9926b91160adf 490 kind=0
+module meta.3 meta.3.wasm sha256:4dce4394033872efc87c1a054768f24be9332983251f5dc8800a32cfa88871c7 657 kind=0
+leaf value 0 "eve.type-readers/ITypeFields--vs-t--type-fields"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.type-readers/ITypeFields--vs-t--type-fields"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.type-readers/ITypeFields--vs-t--type-fields"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-43783ac8fdb1cb62"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.type-readers/ITypeFields"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-type-fields"
+leaf meta.2 3 "eve.type-readers/ITypeFields--vs-t--type-fields"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.type-readers/-type-fields"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.type-readers"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-type-fields"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "list"
+leaf meta.3 11 "merge"
+leaf meta.3 12 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,9 @@
+vs-record 1
+name vs.mmap/OP_SIZE
+source src/vs/mmap.vs
+span sha256:11618b73a136d7424b2b753597783dfb992c26d90002109fe94f367879d9943f 25
+module value value.wasm sha256:081e79270eae6f3a13e0f2dd5fbec2e623917c5bbda152d148e670827a6eaf86 453 kind=2
+leaf value 0 "vs.mmap/OP_SIZE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

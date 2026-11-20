@@ -1,0 +1,13 @@
+clojure.core/merge
+eve.flat-io/buf-pos
+eve.flat-io/buf-u8
+list
+not
+vs.core/num-rem
+vs.core/num-zero?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-not-core

@@ -1,0 +1,35 @@
+vs-record 1
+name java.util.AbstractCollection/__form18
+source src/java/util/AbstractCollection.vs
+span sha256:99e4a4e7787e56ec92fecd9abe4d7b183df90c92af2bdba9e60dfd2dca94ed0a 638
+module meta meta.wasm sha256:9319708189fc99be5767546b942828155a7d4a0691355ef675a3dfd1721cd261 989 kind=0
+leaf meta 0 "java.util.AbstractCollection"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "java.util.Collection"
+leaf meta 6 "java.lang.Iterable"
+leaf meta 7 "isEmpty"
+leaf meta 8 "clo-2ac30866ea93a753"
+leaf meta 9 "size"
+leaf meta 10 "clo-447b8d645454368e"
+leaf meta 11 "contains"
+leaf meta 12 "clo-7d17190c6bc7a32f"
+leaf meta 13 "containsAll"
+leaf meta 14 "clo-d153fe10e30ad68c"
+leaf meta 15 "iterator"
+leaf meta 16 "clo-9c0b0fdefaa55179"
+leaf meta 17 "forEach"
+leaf meta 18 "clo-24125b9b4bc21f13"
+leaf meta 19 "toString"
+leaf meta 20 "clo-f1b25657f878f24c"
+leaf meta 21 "vs.core/rt-kvmap-own"
+leaf meta 22 "zipmap"
+leaf meta 23 "vs.interop/register-class!"
+inline java.util.AbstractCollection/-contains?
+inline java.util.AbstractCollection/-fn1
+inline java.util.AbstractCollection/-items
+inline java.util.Iterator/-over
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

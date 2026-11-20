@@ -1,0 +1,15 @@
+vs-record 1
+name eve.obj/create-schema
+source vendor/eve/src/eve/obj.cljc
+span sha256:8af94c52e40244a48e54501a14ef1ab0f53dbe835471a6e12b1e18aba1efba38 38
+module value value.wasm sha256:2bbacb0d1a14578f059a5b324ec84b935d05af3478e90c6ec582636e60c0b901 512 kind=2
+module meta meta.wasm sha256:5c7b9fe69b606664c637e3ddb07b0cbb2ca6379eced501e3c08cbcef5b50124a 486 kind=0
+leaf value 0 "eve.obj/create-schema"
+leaf value 1 "eve.obj.impl/create-schema"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.obj/create-schema"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

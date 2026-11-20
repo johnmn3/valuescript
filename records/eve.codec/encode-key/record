@@ -1,0 +1,25 @@
+vs-record 1
+name eve.codec/encode-key
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:c9625b1cb31b48ca76c1691dc71e4278f5558cb6abb55535b4a2ca746e0f11b7 186
+module meta meta.wasm sha256:b364ec43b22ba69b866461bb56fb68710fbe957614f8cae374fc0090f430e71b 825 kind=0
+module fn fn.wasm sha256:a93fcd52b95097cfe023542914ec3f31972876eba4887c95f25662379e03516f 357 kind=1 arity=65
+leaf meta 0 "eve.codec/encode-key"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01encode-key"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "k's EVE bytes as a key: a pure function of k's value (a collection flat, in\x0a   canonical order \xe2\x80\x94 what the HAMT hashes and compares)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01k"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.codec/value->eve-bytes"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

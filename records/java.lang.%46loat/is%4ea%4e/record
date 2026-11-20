@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Float/isNaN
+source src/java/lang/Float.vs
+span sha256:6f6fdf0d0d9f19528747f55aea69fb390079785e1e486c2eb92a3364be71fd43 25
+order 1007073
+module fn fn.wasm sha256:a1f60951f2fc3aa247020687099270a0ea17723feb965701c7624a85bf09cbfc 335 kind=1 arity=65
+leaf fn 0 "NaN?"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

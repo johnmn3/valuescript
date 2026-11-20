@@ -1,0 +1,24 @@
+vs-record 1
+name eve.deftype-proto.serialize/register-stored-piece!
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:bf9a1cb77bb0a457608f1bbc20898c080d58e27633d6c831d5153b581ef59cf4 60
+module meta meta.wasm sha256:02706a102ac981f7ee81d19e6c3316c07dee3f745e0ffc1bd6f4655ae6b5f1bf 696 kind=0
+module fn fn.wasm sha256:260585aca82b8297b7276d3fa6e8ea4d63eeca96144f8ccf96e8a36f5713caf7 410 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.serialize/register-stored-piece!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-stored-piece!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/stored-piece-fn"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

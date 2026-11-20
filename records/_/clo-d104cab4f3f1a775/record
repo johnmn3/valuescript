@@ -1,0 +1,20 @@
+vs-record 1
+name clo-d104cab4f3f1a775
+source vendor/eve/src/eve/map.cljc
+span sha256:cf1b3eb721eb2c6e9a3424ea09bb8521de000392713719d3cc183924bd78663a 5505
+order 1011108
+module clo-d104cab4f3f1a775 clo-d104cab4f3f1a775.wasm sha256:8842177c799e1166dff0102bce69cef251ce0e4d73212f9870f604b98372b525 2391 kind=1 cid=clo-d104cab4f3f1a775 capc=2 argc=1 arity=67
+leaf clo-d104cab4f3f1a775 0 "eve.map/NODE_HEADER_SIZE"
+leaf clo-d104cab4f3f1a775 1 "lookup-value"
+leaf clo-d104cab4f3f1a775 2 "vs.core/num-mul"
+leaf clo-d104cab4f3f1a775 3 "vs.core/num-add"
+leaf clo-d104cab4f3f1a775 4 "number?"
+leaf clo-d104cab4f3f1a775 5 "vs.core/rt-lng-bits"
+leaf clo-d104cab4f3f1a775 6 "mmap/i32"
+leaf clo-d104cab4f3f1a775 7 "vs.core/num-band"
+leaf clo-d104cab4f3f1a775 8 "vs.core/num-zero?"
+leaf clo-d104cab4f3f1a775 9 "mmap/load-i32"
+leaf clo-d104cab4f3f1a775 10 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-d104cab4f3f1a775 11 "vs.core/num-ushr"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

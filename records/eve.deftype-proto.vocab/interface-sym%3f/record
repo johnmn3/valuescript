@@ -1,0 +1,30 @@
+vs-record 1
+name eve.deftype-proto.vocab/interface-sym?
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:ea1b1c773f2f5462eea5a664b0ea7384e0f493ec914ead4d578c1c68540e6222 262
+module meta meta.wasm sha256:1549708d3d2ae9b194eed942a3dda12773d7c725a9bae40a1e16d3dc5ab0ae74 828 kind=0
+module fn fn.wasm sha256:081ba81acb767f9b892bcd9e0cc67da3114d794ed0d7f1f6622fcb0aceab1429 659 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.vocab/interface-sym?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.vocab"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01interface-sym?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True for a JVM interface name (an impl the host's type system carries), as\x0a   opposed to a protocol."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sym"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "str"
+leaf fn 1 "Object"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "clojure.lang."
+leaf fn 4 "vs.core/char-starts-with?"
+leaf fn 5 "java."
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

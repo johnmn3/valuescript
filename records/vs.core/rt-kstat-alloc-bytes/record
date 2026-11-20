@@ -2,11 +2,11 @@ vs-record 1
 name vs.core/rt-kstat-alloc-bytes
 source src/vs/core.vs
 span sha256:ff5c3ce73889a3dc712384a0e00773027748475df30ab604aa4b5611802a8afc 321
-module fn fn.wasm sha256:4b47f1c4bd79f5f4b83cb06bb76c0631bfff734c3aa0304a16e1da373637112f 827 kind=1
+module fn fn.wasm sha256:9415501a7aa73db5b5f0f85af039471fefa5a88c2e58ab29d6d97b3acc5f8a3f 827 kind=1
 leaf fn 0 "vs.core/rt-kstat-classes"
 leaf fn 1 "vs.core/rt-kstat-c15"
 leaf fn 2 "vs.core/rt-kstat-at"
 leaf fn 3 "vs.core/rt-class-block-size"
 leaf fn 4 "vs.core/rt-kstat-free"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,8 @@
+clojure.core/merge
+eve.hamt-util/xxh3-128-bytes
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

@@ -1,0 +1,41 @@
+vs-record 1
+name eve.deftype.slab-runtime/slab-stored!
+source vendor/eve/src/eve/deftype/slab_runtime.cljc
+span sha256:876c86fc9c686b4d09b406d1552ce74e278005bb354cd230555067f540037ba3 250
+module meta meta.wasm sha256:31f8898981fd264e7c511709d2e727b9f697bb8db138a926a8ed35592cb54d8a 929 kind=0
+module fn fn.wasm sha256:e535768a3a66fd29f6e7d84e5f87d9c4d7ca9aeefc10cc3ebb72cb7de71254a9 2429 kind=1 arity=69
+leaf meta 0 "eve.deftype.slab-runtime/slab-stored!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype.slab-runtime"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01slab-stored!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Reference field field-offset of instance inst was written in place over old: ref-stored! with the slot's new\x0a   offset."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01inst"
+leaf meta 13 "\x01field-offset"
+leaf meta 14 "\x01old"
+leaf meta 15 "\x01kind"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "vs.core/num-zero?"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 9 "eve.tally/store!"
+leaf fn 10 "vs.core/num-ushr"
+inline eve.deftype.slab-runtime/ref-stored!
+inline eve.slab-io/read-i32
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

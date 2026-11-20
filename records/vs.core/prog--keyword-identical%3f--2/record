@@ -5,4 +5,8 @@ span sha256:30a1935c7924e8175e4a9a48549363627dfa038af21e7743e90f68abd932672a 56
 module fn fn.wasm sha256:bbccdad528f099671e2a2549399be7b8e60f515cbf0f8a437e90719aa6bf9595 350 kind=1
 leaf fn 0 "vs.core/rt-ident?"
 layout none
+<<<<<<< HEAD
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

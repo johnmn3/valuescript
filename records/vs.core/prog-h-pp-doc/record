@@ -2,29 +2,28 @@ vs-record 1
 name vs.core/prog-h-pp-doc
 source src/vs/core.vs
 span sha256:1da175d949b1ca90bb415e1f1936f877600a5408e994d6a5a3665dc171be6225 531
-module fn fn.wasm sha256:285a519056359928545e0825294b0e55d3cf1c4964f9bf580520b6a44282f00d 2117 kind=1
+module fn fn.wasm sha256:4f79571636cf2ff318724710db2561fdc7f249c6fe747d315ebc7a9f467f6b14 2379 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 " vs-pm-cpr"
 leaf fn 4 "vs.core/rt-var-find"
 leaf fn 5 "vs.core/rt-call2"
-leaf fn 6 "vs.core/prog-h-cpr-meta"
-leaf fn 7 "vs.core/prog-h-cpr-coll?"
-leaf fn 8 "vs.core/prog-h-pp-coll"
-leaf fn 9 "vs.core/rt-regex?"
-leaf fn 10 "#\""
-leaf fn 11 "vs.core/rt-str1"
-leaf fn 12 "\""
-leaf fn 13 "vs.core/rt-scat"
-leaf fn 14 "vs.core/vs-pr-str"
-leaf fn 15 "vs.core/rt-char?"
-leaf fn 16 "vs.core/prog-h-print1"
-leaf fn 17 ""
-leaf fn 18 "values-equal"
-leaf fn 19 "vs.core/rt-str?"
-leaf fn 20 "vs.core/rt-vcount"
-inline vs.core/prog-h-cpr-leaf
+leaf fn 6 "vs.core/prog-h-cpr-coll?"
+leaf fn 7 "vs.core/rt-sym?"
+leaf fn 8 "vs.core/prog--meta--1"
+leaf fn 9 ""
+leaf fn 10 "vs.core/rt-count"
+leaf fn 11 "values-equal"
+leaf fn 12 "^"
+leaf fn 13 "vs.core/prog-h-cpr"
+leaf fn 14 "vs.core/rt-scat"
+leaf fn 15 " "
+leaf fn 16 "vs.core/prog-h-pp-coll"
+leaf fn 17 "vs.core/prog-h-cpr-leaf"
+leaf fn 18 "vs.core/rt-str?"
+leaf fn 19 "vs.core/rt-vcount"
+inline vs.core/prog-h-cpr-meta
 inline vs.core/prog-h-pp-block
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

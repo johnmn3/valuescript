@@ -2,6 +2,8 @@
 vs-pos 1 relative
 365 2 2 3 5 69
 367 2 3 9 3 23 vs.macros/-truthy?
+812 2 -59 34 -59 61
+823 2 3 9 3 23 vs.macros/-truthy?
 907 2 3 5 5 68
 909 2 4 15 4 27 vs.macros/-sym
 925 2 4 7 4 75 vs.macros/-list4

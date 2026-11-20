@@ -1,0 +1,14 @@
+clojure.core/merge
+eve.net.ed25519/L
+list
+nth
+vs.core/num-dec
+vs.core/num-gt
+vs.core/num-lt
+vs.core/num-neg?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+vs.macros/defn-core

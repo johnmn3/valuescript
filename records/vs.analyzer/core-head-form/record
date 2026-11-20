@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/core-head-form
 source src/vs/analyzer.vs
 span sha256:5651b039f8edbd5ecead75e3897b61439190ee0ba22fddda1a5f814e81487311 437
-module fn fn.wasm sha256:95046023bd76b1628062a5ba3b70c90f4491b7577213b40d5a70d364b24987d2 2623 kind=1
+order 64
+module fn fn.wasm sha256:3ee38cd56c33a86a21fe893c34d19bae6e5c6116c73dfde5c5fd9d03d12f2d5f 2623 kind=1
 leaf fn 0 "vs.analyzer/cljs-bare-head"
 leaf fn 1 "js-nth"
 leaf fn 2 "syntax-quote"
@@ -19,4 +20,4 @@ leaf fn 12 "vs.analyzer/vs-analyze"
 inline vs.analyzer/core-sync-name?
 inline vs.analyzer/special-form-name?
 layout value collection
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

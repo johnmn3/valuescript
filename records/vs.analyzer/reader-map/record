@@ -5,4 +5,8 @@ span sha256:28caad9c12053a25bee0b494accc13ee5126410c29c11c69e3012e5f95338d69 54
 module fn fn.wasm sha256:4110fc58d98adfde62de0a03facb0e4f60ae38c3e56bce95e19e2743d9079f1e 353 kind=1
 leaf fn 0 "vs.reader-host/makeMap"
 layout none
+<<<<<<< HEAD
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

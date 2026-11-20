@@ -1,0 +1,30 @@
+vs-record 1
+name eve.flat.chunk/off-at
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:5007e88a0f32f4e3a52d961158e488ce251f5acbb250ab7e6cfbced21bcf2b65 79
+module meta meta.wasm sha256:488b8cdc80a8b33b8d7c414a72ff5e7016bcb69a4b53d0a393a5059d4a34d22e 735 kind=0
+module fn fn.wasm sha256:6ef331b4dad24eed7e87b2e1860ae2651947a025ce428f8e53514242422a4651 1235 kind=1 arity=67
+leaf meta 0 "eve.flat.chunk/off-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01off-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01wide?"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "eve.flat-io/u32"
+leaf fn 2 "eve.flat-io/u16"
+leaf fn 3 "vs.core/num-ulong"
+leaf fn 4 "vs.core/num-long"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

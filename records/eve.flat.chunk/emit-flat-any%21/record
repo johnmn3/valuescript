@@ -1,0 +1,79 @@
+vs-record 1
+name eve.flat.chunk/emit-flat-any!
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:8daacdbf5595ddd400962626d1cc7a043e33c8a9d882ad7ff4ba9378b1df3d5c 946
+module meta meta.wasm sha256:1bf505a8bc5fa4baf6c5da80cda54d9a392382c8701e26b6f48545fd95562e41 794 kind=0
+module value value.wasm sha256:e2f049601b7eccb36877d9c101d999f8b9b20eff2d0e676e05d4289a8e7afe20 403 kind=2
+module meta.1 meta.1.wasm sha256:72978fe907757ccc46d09a85f14404dc9942211b696875265077e442c46f09cd 632 kind=0
+module fn fn.wasm sha256:a5362e45f86e7c29f010585d9259fd309aced969d2a8ed19de8162b892e723c4 2342 kind=1 arity=66
+leaf meta 0 "eve.flat.chunk/emit-flat-any!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01emit-flat-any!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The flat bytes of any read value x into out (see emit-flat-value!)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01out"
+leaf meta 12 "\x01x"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.flat.chunk/emit-flat-any!"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.flat.chunk/emit-flat-any!"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat.chunk"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01emit-flat-any!"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.chunk/map-source?"
+leaf fn 1 "eve.flat.chunk/IMapSource--vs-t--entries"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-ptab-call1"
+leaf fn 4 "eve.flat.chunk/MAGIC"
+leaf fn 5 "wBytes"
+leaf fn 6 "vs.interop/invoke"
+leaf fn 7 "wU8"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "vs.core/num-band"
+leaf fn 10 "vs.core/num-shr"
+leaf fn 11 "seq"
+leaf fn 12 "first"
+leaf fn 13 "nth"
+leaf fn 14 "eve.flat-io/buf"
+leaf fn 15 "eve.flat.chunk/emit-flat-any!"
+leaf fn 16 "wPos"
+leaf fn 17 "wRaw"
+leaf fn 18 "eve.flat-io/ba-copy-of"
+leaf fn 19 "eve.flat-io/chunk-bytes"
+leaf fn 20 "alength"
+leaf fn 21 "vs.core/num-ulong"
+leaf fn 22 "next"
+leaf fn 23 "eve.flat.chunk/flat-handle?"
+leaf fn 24 "eve.flat.chunk/IHandlePos--vs-t--hctx"
+leaf fn 25 "eve.flat.chunk/IHandlePos--vs-t--hoff"
+leaf fn 26 "eve.flat.chunk/flat-emit!"
+leaf fn 27 "eve.codec/value->eve-bytes"
+inline eve.flat-io/buf-bytes
+inline eve.flat-io/buf-u8
+inline eve.flat.chunk/-entries
+inline eve.flat.chunk/byte-len
+inline eve.flat.chunk/emit-framed!
+inline eve.flat.chunk/emit-i32le
+inline eve.flat.chunk/emit-magic!
+inline eve.flat.chunk/flat-bytes-of-plain
+inline eve.flat.chunk/handle-ctx
+inline eve.flat.chunk/handle-off
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

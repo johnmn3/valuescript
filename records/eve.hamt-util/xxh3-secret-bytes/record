@@ -1,0 +1,22 @@
+vs-record 1
+name eve.hamt-util/xxh3-secret-bytes
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:5317988e346f20fbfa02dd83f5ac25669f19a763f1344a316c175590a25e421e 1308
+module value value.wasm sha256:16cd4414d1b373ccd85911ff11b9a40359ccc04d3d9f1b2570f5216fd13701c8 1772 kind=2
+module meta meta.wasm sha256:f8d6ddc25ebd0efb3d6e296873d7a0c402b89d594b7be4be5517993aac9c49d9 710 kind=0
+leaf value 0 "eve.hamt-util/xxh3-secret-bytes"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.hamt-util/xxh3-secret-bytes"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01xxh3-secret-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

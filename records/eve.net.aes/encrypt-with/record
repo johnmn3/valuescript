@@ -1,0 +1,34 @@
+vs-record 1
+name eve.net.aes/encrypt-with
+source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
+span sha256:352daf30f8bf302d7d907cc620f21d9ab200a21147017aff05857ae7ca021ed0 214
+module meta meta.wasm sha256:c722e2a835ce289066d86331fa8766167bf164ea9a84a6bcabf3d543f0ccd976 727 kind=0
+module fn fn.wasm sha256:7856bafd081592d16ee112d9678d524ffe77b1c40a011924cbfec4adf48424a1 782 kind=1 arity=66
+leaf meta 0 "eve.net.aes/encrypt-with"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.aes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01encrypt-with"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rks"
+leaf meta 10 "\x01block"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "nth"
+leaf fn 2 "vs.core/num-bxor"
+leaf fn 3 "lookup-value"
+leaf fn 4 "mapv"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-inc"
+leaf fn 7 "eve.net.aes/sub-shift"
+leaf fn 8 "eve.net.aes/mix"
+inline eve.net.aes/ark
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

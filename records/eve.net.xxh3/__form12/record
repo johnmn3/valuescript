@@ -1,0 +1,12 @@
+vs-record 1
+name eve.net.xxh3/__form12
+source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
+span sha256:d8fa180faf18d08c2423820daf5f4a01856429df50ab502e8491fac751a420c2 166
+order 2
+module clo-4373fd72992bff36 clo-4373fd72992bff36.wasm sha256:77f2d16bbfce6d5b1128d3250041b3677437529e1b1f27bc937a94abe5f926f2 599 kind=1 cid=clo-4373fd72992bff36 capc=0 argc=1 arity=65
+leaf clo-4373fd72992bff36 0 "eve.net.u64/TWO32"
+leaf clo-4373fd72992bff36 1 "lookup-value"
+leaf clo-4373fd72992bff36 2 "vs.core/num-mod"
+leaf clo-4373fd72992bff36 3 "vs.core/num-quot"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

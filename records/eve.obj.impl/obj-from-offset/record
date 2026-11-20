@@ -1,0 +1,62 @@
+vs-record 1
+name eve.obj.impl/obj-from-offset
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:6a78f4625f833f197fdcdc3c2741431e13b25843d7706e627d213bc69b12d73b 271
+module meta meta.wasm sha256:4842292f9895c3496bf43b2d8107813425e763ffa2f47139b22e3e396a8c811b 777 kind=0
+module fn fn.wasm sha256:3b7048f63f56fa6655d24294fb4f65d22171c14d81337368bc48ea611b4a7422 4865 kind=1 arity=66
+leaf meta 0 "eve.obj.impl/obj-from-offset"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj.impl"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01obj-from-offset"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The object at the 0x1E block slab-off in sio."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01slab-off"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "mmap/u16"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-read-u16"
+leaf fn 8 "byte-array"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "mmap/u8"
+leaf fn 11 "vs.core/num-ubyte"
+leaf fn 12 "aset"
+leaf fn 13 "vs.core/num-inc"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 15 "eve.obj.impl/decode-obj-schema"
+leaf fn 16 "eve.obj.impl/compute-layout"
+leaf fn 17 "\x02:field-map"
+leaf fn 18 "\x02:layout"
+leaf fn 19 "\x02:fields"
+leaf fn 20 "get"
+leaf fn 21 "\x02:size"
+leaf fn 22 "\x02:total-size"
+leaf fn 23 "\x02:field-keys"
+leaf fn 24 "\x02:order"
+leaf fn 25 "vs.core/rt-kvmap-own"
+leaf fn 26 "eve.obj.impl/Obj--vs-shape"
+leaf fn 27 "lookup-value"
+leaf fn 28 "\x02:vs-lay--96311099"
+leaf fn 29 "vs.core/rt-struct-alloc-t"
+leaf fn 30 "vs.core/rt-dbl-bits"
+leaf fn 31 "vs.core/rt-struct-set-mut"
+leaf fn 32 "vs.core/num-ushr"
+inline eve.obj.impl/->Obj
+inline eve.obj.impl/create-schema
+inline eve.slab-io/read-bytes
+inline eve.slab-io/read-u16
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

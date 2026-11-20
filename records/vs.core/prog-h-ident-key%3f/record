@@ -2,14 +2,13 @@ vs-record 1
 name vs.core/prog-h-ident-key?
 source src/vs/core.vs
 span sha256:dd3e15c5529ab134f80a855247336f0740345178e6c36f1fbea81b3a3332e606 148
-module fn fn.wasm sha256:6d8e3055437bc8ad400c67cefa2fc43317a1ab5df06df34561e55fbc5bb8f39f 1231 kind=1
+module fn fn.wasm sha256:ccfb69ccaced7ce8defd6d78e2c9071fd9d78e9ce9e64f55fbf62b8ee5229ec6 1025 kind=1
 leaf fn 0 "vs.core/rt-fn?"
 leaf fn 1 "vs.core/-atom?"
 leaf fn 2 "vs.core/-volatile?"
 leaf fn 3 "values-equal"
-leaf fn 4 "vs.core/prog-h-tuple?"
-leaf fn 5 "vs.core/rt-arr-kind"
-leaf fn 6 "less-than"
+leaf fn 4 "vs.core/rt-arr-kind"
+leaf fn 5 "less-than"
 inline vs.core/prog-h-struct?
 layout value collection
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,27 @@
+vs-record 1
+name java.lang.Class/superclass
+source src/java/lang/Class.vs
+span sha256:b357feb51393388a9afc5f48a65bb2ec1609800f0de4c346693ff621503291a9 290
+order 1007182
+module fn fn.wasm sha256:c0ce7364335ff111b6a63c93af8afd542ca9230aa6e6ff9d5b142c7d89f0cc3b 2136 kind=1 arity=65
+leaf fn 0 "java.lang.Object"
+leaf fn 1 "values-equal"
+leaf fn 2 "java.lang.Class/interface-names"
+leaf fn 3 "lookup-value"
+leaf fn 4 "contains?"
+leaf fn 5 "vs.interop/-builtin"
+leaf fn 6 "deref"
+leaf fn 7 "vs.interop/-read-builtin"
+leaf fn 8 "reset!"
+leaf fn 9 "get"
+leaf fn 10 "vs.interop/registry"
+leaf fn 11 "merge"
+leaf fn 12 "\x02:interface"
+leaf fn 13 "true?"
+leaf fn 14 "\x02:super"
+leaf fn 15 "\x02:vs-type"
+leaf fn 16 "java.lang.Class"
+leaf fn 17 "\x02:name"
+leaf fn 18 "vs.core/rt-kvmap-own"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -247,6 +247,18 @@ def main():
     if not specs:
         print(__doc__)
         return 2
+    # A LANE'S HARVEST BY FILE MINT — decommissioned 2026-11-18 (procedure.md §1 step 5): --into-existing over explicit
+    # <path>=<logical> files is the lane's per-change mint, and THE SESSION's harvest writes the same records.
+    # MEASURED (core.vs, one form edited): this mint 228.1 s; session-start.py harvest 22.3 s, the edited record and its
+    # stamps byte-equal. A landing's re-mint (core / universe) and toolchain/fixed-point are untouched.
+    if into_existing and all('=' in s for s in specs) and os.environ.get('VS_DECOMMISSIONED_FLOW') != '1':
+        sys.stderr.write(
+            "DECOMMISSIONED: this is being decommissioned - use the fast path.\n"
+            "  A file mint into the records tree is the old harvest. Write the edited files' records through THE SESSION:\n"
+            "    python3 vs/toolchain/session-start.py harvest " + " ".join(specs) + "\n"
+            "  (vs/docs/procedure.md §1 step 5; ~10x faster, the same records). A kernel port is encoded by its own tool.\n"
+            "  Override, with the reason named in your commit: VS_DECOMMISSIONED_FLOW=1\n")
+        return 4
     if not os.path.exists(builder):
         raise SystemExit(f'mint-records: no builder at {builder}')
     if os.path.abspath(out_root) == os.path.join(work, 'root-serial'):

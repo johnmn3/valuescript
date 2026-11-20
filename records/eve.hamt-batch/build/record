@@ -1,0 +1,37 @@
+vs-record 1
+name eve.hamt-batch/build
+source vendor/eve/src/eve/hamt_batch.cljc
+span sha256:64173f01a8c9b49a78600e5862d08caeddf3e8b09be4e4abfb82d2a2bac529c8 949
+module meta meta.wasm sha256:ea14514aa8dc39039b3d0ffab40029a242c4276f3a5e77a2c81a7c693ee7a26f 1033 kind=0
+module fn fn.wasm sha256:c1064436ac03ec00c91865d6c21b0d038f695c6d714d945a68151cf9dd351d76 1380 kind=1 arity=68
+leaf meta 0 "eve.hamt-batch/build"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-batch"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01build"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Emit each final node once. Entries must have distinct encoded keys.\x0a   bitmap! receives [data-bitmap child-bitmap data-entries child-offsets];\x0a   collision! receives entries sharing all 32 hash bits. Numeric slot order\x0a   is explicit, including slot 31 (the sign bit)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01entries"
+leaf meta 12 "\x01shift"
+leaf meta 13 "\x01bitmap!"
+leaf meta 14 "\x01collision!"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "first"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-cff45180c9e171f1"
+leaf fn 3 "group-by"
+leaf fn 4 "sort-by"
+leaf fn 5 "clo-f3a83b97e4d1e5de"
+leaf fn 6 "reduce"
+leaf fn 7 "nth"
+leaf fn 8 "apply"
+leaf fn 9 "vs.core/num-gt"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

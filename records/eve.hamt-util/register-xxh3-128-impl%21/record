@@ -1,0 +1,27 @@
+vs-record 1
+name eve.hamt-util/register-xxh3-128-impl!
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:387b95afeecdd9a4496f3fb9f3c9f0ce5acf3957375480073a7e9d31742f9bea 361
+module meta meta.wasm sha256:9826fe2f584505f990f2d54ddb00ef3660bb06b6f7ac418d35ddefd283d1408b 1011 kind=0
+module fn fn.wasm sha256:c4b74b813a8e0736bcaf085827deb812cca8521bfbf7b760dafeb1951ee044e6 401 kind=1 arity=65
+leaf meta 0 "eve.hamt-util/register-xxh3-128-impl!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-xxh3-128-impl!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Adapter slot: register a host-native xxh3-128 fn (byte array -> 16-byte\x0a   digest) to be used in place of the portable implementation. Register an\x0a   impl ONLY after it has been measured byte-identical to the portable one\x0a   via the KAT suite (test/eve/xxh3_kat_test.cljc) on that host."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.hamt-util/xxh3-128-native-impl"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

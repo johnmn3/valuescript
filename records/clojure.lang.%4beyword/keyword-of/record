@@ -1,0 +1,19 @@
+vs-record 1
+name clojure.lang.Keyword/keyword-of
+source src/clojure/lang/Keyword.vs
+span sha256:7bcf354586e0cf20ed4c680961c9754eb509ceacf89f0141e2cc745151e5a0f1 262
+order 1007382
+module fn fn.wasm sha256:257adbb30424c84c510b8726193c944c6a59c5a6ca2fe08a0f89c0c4f45a4109 1075 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:29c1d271c0e8a877d3677b05ed4b37cda74c59df9e0ad49c81b14694440da718 340 kind=1 arity=66
+leaf fn 0 "symbol?"
+leaf fn 1 "namespace"
+leaf fn 2 "name"
+leaf fn 3 "keyword"
+leaf fn 4 "/"
+leaf fn 5 "clojure.string/index-of"
+leaf fn 6 "values-equal"
+leaf fn 7 "subs"
+leaf fn 8 "nth"
+leaf fn.1 0 "keyword"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

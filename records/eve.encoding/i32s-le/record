@@ -1,0 +1,36 @@
+vs-record 1
+name eve.encoding/i32s-le
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:c37a9cfda857fec053e333da33977dffb9cb982cfe69c4434aca326111a3d7cd 401
+module meta meta.wasm sha256:6fcc9c60440c713918c76ea6027aaec534ba7f4ae533c0af7b115b7d3f8ff25d 670 kind=0
+module fn fn.wasm sha256:100da310aa3b7805b3006613723db096122fb87fbd064bf89c29b23491e7f675 2170 kind=1 arity=67
+leaf meta 0 "eve.encoding/i32s-le"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01i32s-le"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x01n"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "int-array"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "aget"
+leaf fn 6 "vs.core/num-band"
+leaf fn 7 "vs.core/num-shl"
+leaf fn 8 "vs.core/num-bor"
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "aset"
+leaf fn 12 "vs.core/num-inc"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

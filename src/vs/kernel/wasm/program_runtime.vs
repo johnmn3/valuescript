@@ -8915,7 +8915,7 @@
        ;; (list …)) the same way. MEASURED: `(count (list 1 2 3))` trapped in $len_any without it.
        (wasm/when (k7_kncrootp x)
          ;; a deftype instance or an ExceptionInfo ($typed_kind 2) is no Counted (UP1 finish unit 13)
-         (wasm/when (wasm/>= (typed_kind x) 2) (pthrow_nocount_t x))
+         (wasm/when (wasm/>= (typed_kind x) 2) (wasm/return (cnt_iface x)))
          ;; a record / deftype instance ($typed_kind): its fields, not its :vs-type (UP1 finish unit 5)
          (wasm/when (typed_kind x) (wasm/return (cbox_i32 (wasm/- (kernel/cnt x) 1))))
          (wasm/return (cbox_i32 (kernel/cnt x))))
@@ -8926,8 +8926,18 @@
       (wasm/when (tupp x) (wasm/return (cbox_i32 (seqn x 4))))
       (wasm/when (lvp x) (wasm/return (cbox_i32 (seqn x 5))))
       (wasm/when (fmp x) (wasm/return (cbox_i32 (fm_count x))))   ;; a flat map: its rows (RACE-NK FLAT U1)
-      (wasm/when (wasm/= (k7tb0 x) 26) (pthrow_nocount_t x))
+       (wasm/when (wasm/= (k7tb0 x) 26) (wasm/return (cnt_iface x)))
        (len_any x))
+     ;; a deftype instance's count: its class's own clojure.lang.Counted count (vs.interop's hook " vs-jcount", set where a
+     ;; program loads vs.interop — a deftype with a Java block does), else the refusal naming its type, as before
+     (wasm/defn- cnt_iface [x]
+       (wasm/let [h 0 r 0]
+         (wasm/set! h (vars/vr-find-str (mklit (wasm/i64-const "0x756f636a2d737620") (wasm/i64-const "0x746e") 10)))   ;; " vs-jcount"
+         (wasm/when (wasm/zero? (nilp h))
+           (wasm/set! r (pcall1 h x))
+           (wasm/when (wasm/zero? (nilp r)) (wasm/return r)))
+         (pthrow_nocount_t x)
+         (wasm/unreachable)))
      ;; str, 1-arg — c5_str/-c5-str1: nil -> "", a string itself, a number its
      ;; String(n) ($num_leaf's INT32 / integral-FLOAT64 domain; a fractional
      ;; double, a keyword, a bool TRAP — unmeasured classes).
@@ -13797,7 +13807,12 @@
          (hc_put x r)   ;; Phase 3b: a live root stores its computed word (hc_put gates the kind itself)
          r))
      (wasm/defn f603 {:export "prog:hash"} [x]
-       (cbox_i32 (hash_raw x)))
+       (wasm/let [r 0]
+         ;; a deftype instance's own IHashEq hasheq (else hashCode) through vs.interop's " vs-jhash" (nil: none)
+         (wasm/when (jdt_p x)
+           (wasm/set! r (jhook1 (mklit (wasm/i64-const "0x7361686a2d737620") (wasm/i64-const "0x68") 9) x))   ;; " vs-jhash"
+           (wasm/when (wasm/zero? (nilp r)) (wasm/return r)))
+         (cbox_i32 (hash_raw x))))
      ;; a binding init whose IF has a LOOP branch — through lets, a do's last form and
      ;; nested ifs — rides that loop as `(identity <loop>)`. The binding typed from the loop's raw i32 read the if's other,
      ;; boxed branch as a number (MEASURED: `(let [h (when c (loop [e 0] (if (< e 3) (recur (inc e)) e)))] (println h))`
@@ -22478,11 +22493,30 @@
        (wasm/let [n 0 i 0 v 0 ks 0 vs 0 vk 0 sk 0]
          (wasm/when (nilp c) (wasm/return (vec_create)))
          (wasm/when (seqkind c) (wasm/return c))
+         ;; a deftype instance ($jdt_p: a struct block, a typed map of kind 2): its items are its Seqable seq's — Clojure's
+         ;; RT.seq of a Seqable — through vs.interop's " vs-jseq" (a vector of (seq x); nil when its class has no seq, and
+         ;; the arms below read it as before). MEASURED before (2026-11-18, pair a3757db79 + the class-name-of fix, the
+         ;; matrix): (sort-by key h) of a map deftype threw "Don't know how to create ISeq from: object" past its try
+         (wasm/when (jdt_p c)
+           (wasm/set! sk (jhook1 (mklit (wasm/i64-const "0x7165736a2d737620") 0 8) c))   ;; " vs-jseq"
+           (wasm/when (wasm/zero? (nilp sk)) (wasm/return sk)))
          ;; a delayed carrier / cell realized whole — the eager rows (count reduce into map filter …)
          (wasm/when (lzfam_p c) (wasm/return (lzall c)))
          (wasm/when (textp c) (wasm/return (str_chars c)))
          (wasm/when (mapp c)
            (wasm/when (wasm/bit-and (wasm/i32-load8-u c :offset 325) 1) (wasm/return (setseq c)))
+           ;; THE CLOJURE VIEW OF A JAVA COLLECTION (core.vs prog-h-jview, here for every row that reads items — rt-items,
+           ;; sort, reduce, into, frequencies …): a java.util shim, a map whose :vs-type is set and no record, answers the
+           ;; items of the hook " vs-jview" (java.util.AbstractCollection's -items) when the hook is set and answers other
+           ;; than the shim itself. MEASURED before (the landed pair 39fe89e4f): sort, sort-by, frequencies, set, apply,
+           ;; zipmap, reverse, last, concat, mapv, transduce of an ArrayList walked the shim's own [:state …] [:vs-type …]
+           (wasm/when (wasm/zero? (typed_kind c))
+             (wasm/set! sk (k7_hmget c (kw_of_text (mklit (wasm/i64-const "0x657079742d73763a") 0 8)) 0))   ;; ":vs-type"
+             (wasm/when (wasm/zero? (nilp sk))
+               (wasm/set! sk (vars/vr-find-str (mklit (wasm/i64-const "0x6569766a2d737620") (wasm/i64-const "0x77") 9)))   ;; " vs-jview"
+               (wasm/when (wasm/zero? (nilp sk))
+                 (wasm/set! sk (pcall1 sk c))
+                 (wasm/when (wasm/not= sk c) (wasm/return (pitems sk))))))
            (wasm/set! ks (k7keys c))   ;; keys DECODED ($k7_fromkey)
            (wasm/set! vs (map_vals c))
            (wasm/set! n (kernel/cnt c))
@@ -25270,6 +25304,26 @@
          (wasm/when (wasm/= t 544106093)   ;; multimethod
            (wasm/return (mfn_call b n x y z)))
          (wasm/when (wasm/= t 544106081)   ;; multi-arity fn
+           ;; a call of four to eight args reaches here as ONE argument, its CALL PACK ('pak ', $pak_new — a value called
+           ;; past three args through its row's invoke.d1, boot.vs $lk_dredef's dispatch-<n>): the arm is the pack's count's,
+           ;; handed the pack (its invoke.d1 is the packed entry), or a variadic arm the pack's args. MEASURED before
+           ;; (EVE-IN-LANDING-PLAN D8, specs/eve-surface/probes/d8.vs): a multi-arity session fn called with four or more
+           ;; args took its ONE-arg arm or threw `Wrong number of args (1) passed to a fn` — `(defn m5 ([a] …) ([a b c d e]
+           ;; …))` `(m5 1 2 3 4 5)` answered the 1-arg arm over the pack; eve.deftype-proto.emission/register-sister-form
+           ;; (arities 3 and 4) stopped every eve/deftype expansion
+           (wasm/when (wasm/bit-and (wasm/= n 1) (pakp x))
+             (wasm/set! k (wasm/i32-load x :offset 16))
+             (wasm/set! f (afn_pick b k))
+             (wasm/when (vfnp f)
+               (wasm/set! v (accnew))
+               (wasm/block pd
+                 (wasm/loop pl
+                   (wasm/br-if pd (wasm/>= i k))
+                   (wasm/drop (accpush v (wasm/i32-load (wasm/+ x (wasm/+ 24 (wasm/shl i 2))))))
+                   (wasm/set! i (wasm/+ i 1))
+                   (wasm/br pl)))
+               (wasm/return (vfn_acc f v)))
+             (wasm/return (pcall1 f x)))
            (wasm/return (pcalln (afn_pick b n) n x y z)))
          (wasm/when (wasm/= t 544503906)   ;; juxt
            (wasm/set! fs (wasm/i32-load b :offset 24))
@@ -25967,7 +26021,13 @@
      (wasm/defn listq [x]
        (box_bool (wasm/= (ktag x) 19)))
      (wasm/defn mapq [x]   ;; a deftype instance is no map (UP1 finish unit 5, $typed_kind 2); a flat map is (RACE-NK FLAT U1)
-       (box_bool (wasm/bit-or (wasm/bit-and (wasm/= (ktag x) 237) (wasm/not= (typed_kind x) 2)) (fmp x))))
+       (wasm/let [r 0]
+         ;; unless its class implements clojure.lang.IPersistentMap (vs.interop's " vs-jmap?"), as Clojure's map? is
+         ;; (instance? IPersistentMap x). MEASURED before (2026-11-18, the matrix): (map? h) false for a map deftype
+         (wasm/when (jdt_p x)
+           (wasm/set! r (jhook1 (mklit (wasm/i64-const "0x70616d6a2d737620") (wasm/i64-const "0x3f") 9) x))   ;; " vs-jmap?"
+           (wasm/when (wasm/zero? (nilp r)) (wasm/return r)))
+         (box_bool (wasm/bit-or (wasm/bit-and (wasm/= (ktag x) 237) (wasm/not= (typed_kind x) 2)) (fmp x)))))
      (wasm/defn setq [x]
        (box_bool (wasm/= (ktag x) 238)))
      (wasm/defn collq [x]
@@ -26502,8 +26562,46 @@
            (wasm/when (wasm/bit-and (sst_p a) (sst_p b)) (wasm/return (sst_eq a b strict))))
          r))
      (wasm/defn- eqv_raw [a b] (eqv_m a b 0))
-     (wasm/defn fa5eq {:export "prog:vs.core/num-equals/2"} [a b] (box_bool (eqv_m a b 1)))
-     (wasm/defn fa5neq {:export "prog:vs.core/num-not-equals/2"} [a b] (box_bool (wasm/zero? (eqv_m a b 1))))
+     ;; = / not= of a deftype instance on either side: its own IPersistentCollection equiv (else its equals) through
+     ;; vs.interop's hook " vs-jequiv" (nil: no such method, the structural equality below) — Util.equiv. MEASURED before
+     ;; (2026-11-18, the landed pair 80bd638cb): (= h {:a 1 :b 2}) of a map deftype whose equiv compares its map false
+     (wasm/defn fa5eq {:export "prog:vs.core/num-equals/2"} [a b]
+       (wasm/let [r 0]
+         (wasm/when (wasm/bit-or (jdt_p a) (jdt_p b))
+           (wasm/set! r (jhook2 (mklit (wasm/i64-const "0x7571656a2d737620") (wasm/i64-const "0x7669") 10) a b))   ;; " vs-jequiv"
+           (wasm/when (wasm/zero? (nilp r)) (wasm/return r)))
+         (box_bool (eqv_m a b 1))))
+     (wasm/defn fa5neq {:export "prog:vs.core/num-not-equals/2"} [a b]
+       (wasm/let [r 0]
+         (wasm/when (wasm/bit-or (jdt_p a) (jdt_p b))
+           (wasm/set! r (jhook2 (mklit (wasm/i64-const "0x7571656a2d737620") (wasm/i64-const "0x7669") 10) a b))   ;; " vs-jequiv"
+           (wasm/when (wasm/zero? (nilp r)) (wasm/return (box_bool (wasm/zero? (ctruthy r))))))
+         (box_bool (wasm/zero? (eqv_m a b 1)))))
+     ;; a deftype instance — a struct block (type byte 26) or a typed map of kind 2 — the receivers vs.interop's hooks answer
+     ;; for (jequiv, jhash, jinvoke): every other value is two compares
+     (wasm/defn- jdt_p [x]
+       (wasm/when (wasm/<u x 65536) (wasm/return 0))
+       (wasm/when (wasm/>=u x (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+       (wasm/when (k7_handlep x) (wasm/return 0))
+       (wasm/when (wasm/= (k7tb0 x) 26) (wasm/return 1))
+       (wasm/when (k7_kncrootp x) (wasm/return (wasm/>= (typed_kind x) 2)))
+       0)
+     ;; the hook named nm (a var no program spells) applied to (a), (a b), (a b c); 0 when the hook is unset
+     (wasm/defn- jhook1 [nm a]
+       (wasm/let [h 0]
+         (wasm/set! h (vars/vr-find-str nm))
+         (wasm/when (nilp h) (wasm/return 0))
+         (pcall1 h a)))
+     (wasm/defn- jhook2 [nm a b]
+       (wasm/let [h 0]
+         (wasm/set! h (vars/vr-find-str nm))
+         (wasm/when (nilp h) (wasm/return 0))
+         (pcall2 h a b)))
+     (wasm/defn- jhook3 [nm a b c]
+       (wasm/let [h 0]
+         (wasm/set! h (vars/vr-find-str nm))
+         (wasm/when (nilp h) (wasm/return 0))
+         (pcall3 h a b c)))
      ;; MERKLE PHASE 4 (§4c): the seal verdict as a value for core.vs — 1 the two roots are
      ;; seal-equal, 0 seal-unequal (strict), -1 the seals do not decide. vs-merge acts on 1
      ;; only: folding a map into an equal accumulator is entry-wise a no-op, so the fold is
@@ -26738,6 +26836,10 @@
          ;; each item (and the separator) rendered as `str` renders it ($pstr1): Clojure's join is
          ;; (apply str (interpose sep coll)). MEASURED: $str_of handed a symbol item to string_length, which
          ;; trapped — transpile.vs's `join` over emit's tokens (eval.vs's eval_ir).
+         ;; any other seqable (a map's entries, a set, a java.util collection's items) through $pitems, as
+         ;; (apply str (interpose sep coll)) seqs it — MEASURED before (the landed pair c6d600c02):
+         ;; (clojure.string/join "," <ArrayList 1 2>) threw "Don't know how to create ISeq from: object"
+         (wasm/when (wasm/zero? (seqkind c)) (wasm/set! c (lix (pitems c))))
          (wasm/set! k (seqkind c))
          (wasm/when (wasm/zero? k) (pthrow_iseq c))   ;; (UP1 A3) a trap before
          (wasm/set! n (seqn c k))
@@ -27206,12 +27308,15 @@
      (wasm/defn leg_W2 {:export "leg:utility.apply-value-2"} [f a b]
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke2 f a b)))
        (wasm/when (fobjp f) (wasm/return (fobj_call f 2 a b 0)))
+       (wasm/when (jdt_p f) (wasm/return (jhook3 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x32656b6f") 12) f a b)))   ;; " vs-jinvoke2"
        (wasm/when (leg_kwp f) (wasm/return (vs1_get3 a f b)))
        (wasm/when (leg_collp f) (wasm/return (vs1_get3 f a b)))
        (leg_notfn f))
      (wasm/defn leg_W1 {:export "leg:utility.apply-value-1"} [f a]
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke1 f a)))
        (wasm/when (fobjp f) (wasm/return (fobj_call f 1 a 0 0)))
+       ;; a deftype instance called as a fn: its IFn invoke (vs.interop " vs-jinvoke1", which refuses one with none)
+       (wasm/when (jdt_p f) (wasm/return (jhook2 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x31656b6f") 12) f a)))   ;; " vs-jinvoke1"
        (leg_W2 f a 0))
      (wasm/defn f1032 {:export "leg:utility.apply-value-3"} [f a b c]
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke3 f a b c)))
@@ -29552,7 +29657,23 @@
      (wasm/defn f1186 {:export "prog:vs.core/rt-mfn-methods"} [b] (wasm/i32-load b :offset 28))
      ;; THE CLOSURE BLOCK over the lifted def `cid` with 0-4 captures (closures clo0-4 — $clolift's self-ref value
      ;; `(vs--closure "<cid>" cap…)`; the invoke chains reach the lifted member through it)
-     (wasm/defn f1188 {:export "prog:vs.core/rt-clo-mk0"} [c] (closures/clo0 c))
+     ;; THE SESSION (EVE-IN-LANDING-PLAN D7): a linked program's `c` is the lifted def's ROW (THE LINK rewrites the cid
+     ;; constant to it, boot.vs $lk_dsite rule (3)); in THE SESSION it is still the cid's TEXT, and the lifted def NAMED by
+     ;; it holds the loader's fn value, clo0(row) (vr-row-record) — the closure a capture-free self-reference IS (Clojure's
+     ;; `s` inside `(fn s …)` is the fn itself), so rt-clo-mk0 answers that value and mints nothing. A miss keeps the text
+     ;; (var_lookup answers 0). No new mint: THE MINT RULE (boot.vs §5.9) takes a cid only as a constant, a relocated
+     ;; leaf, a forwarded param or clo-cid's result — MEASURED, the landing of d8e0297ba minting over the value's +20:
+     ;; `FATAL the core verb's walk took a coarse fallback: E 1482 32040 33673601 0`. MEASURED before (probe image
+     ;; f2a9be0f462b8169, an empty session): `((fn s [x] (if (sequential? x) (mapv s x) x)) '(a (b c)))` at macro time
+     ;; threw its own cid text, `clo-3f67f7cce9659706`; eve's sister-eligible? (a named recursive `syms` handed to mapcat)
+     ;; stopped every eve/deftype expansion so. Named limit: a self-reference WITH captures (rt-clo-mk1..4, a fresh block
+     ;; over the row and the captures) still mints over the text in THE SESSION.
+     (wasm/defn f1188 {:export "prog:vs.core/rt-clo-mk0"} [c]
+       (wasm/let [v 0]
+         (wasm/when (wasm/>=u c 65536)
+           (wasm/set! v (var_lookup c))
+           (wasm/when (closures/clo-is v) (wasm/return v)))
+         (closures/clo0 c)))
      (wasm/defn f1189 {:export "prog:vs.core/rt-clo-mk1"} [c a] (closures/clo1 c a))
      (wasm/defn f1190 {:export "prog:vs.core/rt-clo-mk2"} [c a b]
        (closures/clo2 c a b))
@@ -91395,6 +91516,36 @@
          (wasm/i32-store e name)
          (wasm/i32-store e c :offset 4)
          c))
+     ;; THE ARMS OF AN INSTALLED RECORD (EVE-IN-LANDING-PLAN E4). $lr_publish joins a defn's arities and wraps a rest arm by
+     ;; the count THE SESSION named when it compiled the record ($rowarity, "\x01ra:"<k>: + 64, never 0). A record installed
+     ;; from a bundle (boot.vs ses_install) was never compiled here, so its count must travel with it: `dump` reads it back
+     ;; (rowarity_get -> boot's A rows, records.py writes it on the module line) and `inst` names it again (rowarity_put,
+     ;; the bundle's tag 10). MEASURED before (probe image bd801b03, `inst` of a variadic defmacro's records): the rest arm
+     ;; was published bare, and its expansion threw `Wrong number of args (5) passed to a fn`
+     ;; … plus 65536 when the record's definition is a REST def (its name registered under va:+name by $va_mark — a
+     ;; single-arity variadic defn, whose record's name says nothing of it): THE LINK packs a call of it (record kind 5,
+     ;; boot.vs $lk_dres) for callers compiled without its analysis (eve served from its records)
+     (wasm/defn rowarity_get [k]
+       (wasm/let [a 0 nm 0]
+         (wasm/set! a (vars/vr-find-str (lr_key 979464705 k)))   ;; "\x01ra:"
+         (wasm/set! a (wasm/if a (runtime/runtime_unbox_i32 a) 0))
+         (wasm/when a
+           (wasm/set! nm (vars/vr-find-str (lr_key 980316673 k)))   ;; "\x01rn:": the record's definition's name
+           (wasm/when (wasm/bit-and (wasm/>=u nm 65536) (wasm/not= (kernel/string_is_string nm) 0))
+             (wasm/when (vars/vr-find-str (va_key nm)) (wasm/set! a (wasm/bit-or a 65536)))))
+         a))
+     ;; … and a REST def's shape (a | 65536: a single-arity variadic defn, the session's A row): its name registered under
+     ;; va:+name -> its param count, as $va_mark registers a rest def the session analyzes — so a later request's call of
+     ;; it packs its rest ($va_call), as eve's own compiled callers do. MEASURED before (at.vs, eve served from its
+     ;; records): the program's `(ea/atom 0)` passed 0 as eve.atom/atom's rest, `count not supported on this type: number`
+     (wasm/defn rowarity_put [k a]
+       (wasm/let [nm 0]
+         (wasm/drop (vars/vr-set (lr_key 979464705 k) (cbox_i32 (wasm/bit-and a 65535))))
+         (wasm/when (wasm/bit-and a 65536)
+           (wasm/set! nm (vars/vr-find-str (lr_key 980316673 k)))   ;; "\x01rn:": the record's definition's name
+           (wasm/when (wasm/bit-and (wasm/>=u nm 65536) (wasm/not= (kernel/string_is_string nm) 0))
+             (wasm/drop (vars/vr-set (intern_leaf (va_key nm)) (cbox_i32 (wasm/- (wasm/bit-and a 65535) 64)))))))
+       0)
      ;; ── THE STRUCT AS A VALUE ── end (the module's close follows)
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)

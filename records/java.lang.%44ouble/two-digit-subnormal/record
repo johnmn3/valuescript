@@ -1,0 +1,16 @@
+vs-record 1
+name java.lang.Double/two-digit-subnormal
+source src/java/lang/Double.vs
+span sha256:c094dbbb9568c01385c4cfeaddf9d80b2b5ec24f75968c172199f43e4795c033 545
+order 1007023
+module fn fn.wasm sha256:f441e3a53513b5d1123e25daf186dd9c14b74ac342509ab6240a27cb909939e8 1306 kind=1 arity=65
+leaf fn 0 "nth"
+leaf fn 1 "quot"
+leaf fn 2 "1"
+leaf fn 3 "str"
+leaf fn 4 "0"
+leaf fn 5 "clojure.string/ends-with?"
+leaf fn 6 "subs"
+leaf fn 7 "identity"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

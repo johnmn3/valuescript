@@ -1,0 +1,28 @@
+vs-record 1
+name eve.obj/column
+source vendor/eve/src/eve/obj.cljc
+span sha256:f52578830ea699a504826a9098bd38b94594111db61eb707ff125ad8e25eb10a 44
+module meta meta.wasm sha256:2ef05edf79d9dde1864323c3a018253f5ec5f7f3530bc3955c1acc28881fb7ca 642 kind=0
+module fn fn.wasm sha256:7e307cb0c4f517509b86aa4732ec1fd1c76c6f0ec007fdd1beb97a3c8679f922 462 kind=1 arity=66
+leaf meta 0 "eve.obj/column"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01column"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01arr"
+leaf meta 10 "\x01k"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "nth"
+leaf fn 4 "get"
+inline eve.obj.impl/column-of
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

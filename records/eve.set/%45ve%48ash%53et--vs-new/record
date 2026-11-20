@@ -1,0 +1,14 @@
+vs-record 1
+name eve.set/EveHashSet--vs-new
+source vendor/eve/src/eve/set.cljc
+span sha256:ae25a4c7e4407539801eba87ab5d100563527e19660165aa80c98f1ef94ff100 4569
+order 1009972
+module fn fn.wasm sha256:610ac9ed404c9fe2908caf49fe416d42b17721959f22d9b2a2924cf1279bfdb7 558 kind=1 arity=66
+leaf fn 0 "eve.set/EveHashSet--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay-1936406032"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-dbl-bits"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

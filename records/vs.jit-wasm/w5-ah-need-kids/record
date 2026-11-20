@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-ah-need-kids
 source src/vs/jit_wasm.vs
 span sha256:f94d8e742795610f723aeb4c196f737618f8fa630e67d8ed0f6296b3aa39500c 806
-module fn fn.wasm sha256:85773522cd16ba35e9290d1f0392041800bd899ecb61659e3b5b52a2b81690c6 2216 kind=1
+module fn fn.wasm sha256:0743ceedff8dda84db7820c8cf0aec61730718ac0e6cde26a679ca26a6953c03 2252 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
 leaf fn 1 "vs.jit-wasm/w7i-node-ref"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -13,4 +13,4 @@ leaf fn 6 "vs.jit-wasm/-ir-slab-unbox-form"
 leaf fn 7 "values-equal"
 inline vs.jit-wasm/ir-count
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

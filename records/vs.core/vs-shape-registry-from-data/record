@@ -5,4 +5,4 @@ span sha256:f70f98795446561debbbfa0d1dbaeb847c22dd1c1e40b17a0533c219c8a7ed13 144
 module fn fn.wasm sha256:f0ca0d366ebe096c63d4ed64e091bac3e2b288895191a6ca554234fd363cf789 363 kind=1
 leaf fn 0 "vs.core/shape-registry-from-data"
 layout none
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

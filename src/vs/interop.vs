@@ -264,9 +264,18 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     (vs.core/rt-var? x) "clojure.lang.Var"  ; a var, a namespace (UP1 A5 values; UP1 D1)
     (vs.core/rt-ns? x) "clojure.lang.Namespace"
     (vs.core/prog-h-reduced? x) "clojure.lang.Reduced"  ; the RDCD one-slot frame (U2.1 K3c, reduced-census interop.vs:256): one typekey load; no :vs-type map stand-in any more; class-info's Reduced row gives it IDeref for instance? / supers
-    (-typed-host? x) (type-key->class-name (get x :vs-type))  ; an ExceptionInfo, a deftype instance (UP1 finish 13)
+    ;; :vs-type read raw (-c2-get3's map arms): `get` of a deftype implementing ILookup asks its valAt through a hook
+    ;; that asks this fn — the re-entrancy of 2026-11-18 by another door
+    (-typed-host? x) (type-key->class-name (vs.core/-c2-get3 x :vs-type nil))  ; an ExceptionInfo, a deftype instance (UP1 finish 13)
+    ;; a fixed-layout deftype instance (L11 C12): one block of the kernel's struct genus, no typed map — its class is its
+    ;; type's, the key core.vs prog-h-vs-type reads back from the shape registry. Asked HERE, before any core predicate:
+    ;; core.vs routes vector? / seq? / list? / sorted? … of a deftype instance through the " vs-implements?" hook, which
+    ;; asks this fn again — MEASURED (2026-11-18, pair a3757db79, ct.vs): the struct arm last, (vector? x) at the arm
+    ;; below recursed class-name-of -> vector? -> prog-h-implements? -> the hook -> class-name-of until the stack ran out
+    (and (vs.core/prog-h-struct? x) (string? (vs.core/prog-h-vs-type x)))
+    (type-key->class-name (vs.core/prog-h-vs-type x))
     (map? x)
-    (let [t (get x :vs-type)]
+    (let [t (vs.core/-c2-get3 x :vs-type nil)]
       (cond
         (= t "clojure.core/Delay") "clojure.lang.Delay"  ; vs.core's delay is a record-style map
         (string? t) (type-key->class-name t)  ; an ex-info too: {:vs-type "clojure.lang.ExceptionInfo" …} (UP1 A3)
@@ -305,10 +314,7 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     (vs.core/prog-h-agent? x) "clojure.lang.Agent"
     (vs.core/-atom? x) "clojure.lang.Atom"
     (vs.core/-volatile? x) "clojure.lang.Volatile"
-    ;; a fixed-layout deftype instance (L11 C12): one block of the kernel's struct genus, no typed map — its class is its
-    ;; type's, the key core.vs prog-h-vs-type reads back from the shape registry. Last, so no other value pays for the test
-    (and (vs.core/prog-h-struct? x) (string? (vs.core/prog-h-vs-type x)))
-    (type-key->class-name (vs.core/prog-h-vs-type x)) :else
+    :else
     "java.lang.Object"))
 
 (defn class-of
@@ -703,6 +709,59 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
   (let [cn (class-name-of x)]
     (if (subclass? "clojure.lang.Indexed" cn) (-own-method cn "nth") nil)))
 (vs.core/rt-var-set! " vs-nth-method" -nth-method)
+;; the same for every clojure.lang interface core.vs's rows read through (prog-h-iface-method): the fn x's class registers
+;; for mname when the class implements iface (Counted / count, Seqable / seq, ILookup / valAt, IPersistentCollection /
+;; equiv), else nil. MEASURED before (2026-11-18, the landed pair ca4b4b5cd): a deftype implementing clojure.lang.Counted,
+;; Seqable and ILookup answered (.count u) 3, (.seq u) (0 1 2), (.valAt u :k) [:got :k] — and count threw "count not
+;; supported on this type", seq "Don't know how to create ISeq", get nil; JVM 1.12.0: 3 (0 1 2) [:got :k]. eve's JVM
+;; handles (eve.flat.chunk's FlatMap, FlatVec …) are such deftypes: eve flat1 stopped at (count f)
+(defn -iface-method [x iface mname]
+  (let [cn (class-name-of x)]
+    (if (subclass? iface cn) (-own-method cn mname) nil)))
+(vs.core/rt-var-set! " vs-iface-method" -iface-method)
+;; the kernel's `count` (program-runtime $cnt, which a direct (count x) is lowered to — core.vs prog--count--1 serves only a
+;; count in value position): a Counted deftype's own count, or nil when its class has none (the kernel then refuses
+;; it as before). MEASURED (2026-11-18): (count u) threw "count not supported on this type: U" while
+;; (vs.core/prog--count--1 u) answered 3
+(vs.core/rt-var-set! " vs-jcount"
+  (fn [x] (let [f (-iface-method x "clojure.lang.Counted" "count")] (if (nil? f) nil (f x)))))
+;; the kernel's = / not= (num-equals/2), hash and fn call of a deftype instance (program-runtime $jdt_p decides who asks),
+;; as Clojure's Util.equiv / Util.hasheq / IFn read one — MEASURED before (2026-11-18, the landed pair 80bd638cb, a map
+;; deftype H over {:a 1 :b 2}): (= h m) false, (hash h) another number than (hash m), (h :b) nil
+(defn -jequals [x o]
+  (let [cn (class-name-of x)
+        e  (or (-iface-method x "clojure.lang.IPersistentCollection" "equiv") (-own-method cn "equals"))]
+    (if (nil? e) nil (boolean (e x o)))))
+(vs.core/rt-var-set! " vs-jequiv"
+  (fn [a b] (let [r (-jequals a b)] (if (nil? r) (-jequals b a) r))))
+(vs.core/rt-var-set! " vs-jhash"
+  (fn [x] (let [cn (class-name-of x)
+                f  (or (-iface-method x "clojure.lang.IHashEq" "hasheq") (-own-method cn "hashCode"))]
+            (if (nil? f) nil (f x)))))
+(defn -jinvoke [f args]
+  (let [m (-iface-method f "clojure.lang.IFn" "invoke")]
+    (if (nil? m)
+      (throw! "java.lang.ClassCastException" (str "class " (class-name-of f) " cannot be cast to class clojure.lang.IFn"))
+      (apply m f args))))
+(vs.core/rt-var-set! " vs-jinvoke1" (fn [f a] (-jinvoke f [a])))
+(vs.core/rt-var-set! " vs-jinvoke2" (fn [f a b] (-jinvoke f [a b])))
+;; core.vs's collection predicates of a deftype instance: does its class implement iface (coll? IPersistentCollection,
+;; associative? Associative, counted? Counted, seqable? Seqable, ifn? IFn, sequential? Sequential, map? IPersistentMap)
+(vs.core/rt-var-set! " vs-implements?" (fn [x iface] (subclass? iface (class-name-of x))))
+;; the kernel's map? of a deftype instance (program-runtime mapq): Clojure's (instance? IPersistentMap x)
+(vs.core/rt-var-set! " vs-jmap?" (fn [x] (subclass? "clojure.lang.IPersistentMap" (class-name-of x))))
+;; the kernel's item reader of a deftype instance (program-runtime $pitems — sort, sort-by, frequencies, set, apply …):
+;; its Seqable seq's items as a vector; nil when its class has no seq (the kernel then reads it as before). A type that is
+;; its own seq ((seq [this] this): an ISeq) is walked by first / next — (vec s) of it would ask the kernel for its items
+;; again
+(vs.core/rt-var-set! " vs-jseq"
+  (fn [x] (let [f (-iface-method x "clojure.lang.Seqable" "seq")]
+            (if (nil? f)
+              nil
+              (let [s (f x)]
+                (if (identical? s x)
+                  (loop [c s acc []] (if (nil? c) acc (recur (next c) (conj acc (first c)))))
+                  (vec s)))))))
 
 (defn -object?
   "does x's class answer `str` / `hash` (its own toString / hashCode)? a typed map — a Java object, a deftype / defrecord

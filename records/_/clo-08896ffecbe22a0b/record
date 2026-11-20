@@ -1,0 +1,10 @@
+vs-record 1
+name clo-08896ffecbe22a0b
+source src/clojure/lang/AFn.vs
+span sha256:dce3b43aa5990957d92e0d94e98c8f961a72f464a5f7455928b165a6ecf50c78 381
+order 9
+module clo-08896ffecbe22a0b clo-08896ffecbe22a0b.wasm sha256:fe7c3c517fd33bbbfc88106b65b737681da5abc298bf0e97edbecdf9775e5a17 1055 kind=1 cid=clo-08896ffecbe22a0b capc=0 argc=3 arity=67
+leaf clo-08896ffecbe22a0b 0 "true?"
+leaf clo-08896ffecbe22a0b 1 "false?"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

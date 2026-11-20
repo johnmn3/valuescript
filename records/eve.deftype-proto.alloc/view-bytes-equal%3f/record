@@ -1,0 +1,42 @@
+vs-record 1
+name eve.deftype-proto.alloc/view-bytes-equal?
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:8b4da910759e72a11537558acc38889696f7661ae4e1186cedb5bebf0153b3c3 543
+module meta meta.wasm sha256:28184f5f93149703462db3abf519a014d80ade1b254060b6c071e92b5acf106a 848 kind=0
+module fn fn.wasm sha256:cdbfe0a46bdeef1d4960728d37113a8fb6437ad748a7554877f6742d425e5493 3642 kind=1 arity=67
+leaf meta 0 "eve.deftype-proto.alloc/view-bytes-equal?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01view-bytes-equal?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Do the (alength b) bytes at field-off of a node view equal byte array b."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01view"
+leaf meta 12 "\x01field-off"
+leaf meta 13 "\x01b"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "nth"
+leaf fn 2 "vs.core/num-long"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "alength"
+leaf fn 5 "eve.mem/IMemRegion--vs-t--read-bytes"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/rt-ptab-call3"
+leaf fn 8 "=="
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "aget"
+leaf fn 11 "vs.core/num-not-equals"
+leaf fn 12 "vs.core/num-inc"
+leaf fn 13 "vs.core/num-int"
+inline eve.encoding/bytes=
+inline eve.mem/-read-bytes
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,13 +1,12 @@
 vs-record 1
 name vs.core/vs-dissoc
 source src/vs/core.vs
-span sha256:3f9b97772b42f23869359beeb101fb70e88f44a0bcbe2e66708342bf8f554e7d 886
-module fn fn.wasm sha256:b198aa85d04dd97847d6e94785e80171c32defc47cafe6e8f29050f8bedf639e 1037 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/array-map-dissoc-rest"
-leaf fn 2 "vs.core/hm-dissoc-arm"
-leaf fn 3 "vs.core/dissoc-fallback"
-leaf fn 4 "lookup-value"
-leaf fn 5 "apply"
-layout value collection
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+span sha256:b4566fb6687548ddf0244d45f7e41932b38d02426e28b877ab02613cc8b9868d 205
+module fn fn.wasm sha256:40d7ab4f28452bac7a42391034b4381afb677146ca57ba99d56ad53a3948c1d7 635 kind=1
+leaf fn 0 "vs.core/prog--seq"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/prog--first"
+leaf fn 3 "vs.core/prog--dissoc--2"
+leaf fn 4 "vs.core/prog--next"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

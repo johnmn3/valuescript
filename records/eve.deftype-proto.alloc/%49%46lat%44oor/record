@@ -1,0 +1,45 @@
+vs-record 1
+name eve.deftype-proto.alloc/IFlatDoor
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:567d1006c3ea49f69c8595a936e3eaaa5787e6589d1f874d554ede25176ea749 645
+module value value.wasm sha256:727bc2d5abab5158e0f115a54c9a20512ecc6862b2cda12e74824226193cbb75 421 kind=2
+module meta meta.wasm sha256:743327c61eb34ac5f8c6f5d4a8ccaf27cd4eabda85e300eaf52e8e0e64934d70 420 kind=0
+module meta.1 meta.1.wasm sha256:f0ccc45ffec181ebac1506a4f5715396602655a218b06ec731f94683557bb8b3 697 kind=0
+module meta.2 meta.2.wasm sha256:f1e570d3984a93441f4a39b36c18d83f7c074b480eb8e28e95ec6013e346ef32 683 kind=0
+leaf value 0 "eve.deftype-proto.alloc/IFlatDoor"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.alloc/IFlatDoor"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.deftype-proto.alloc/IFlatDoor--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.deftype-proto.alloc"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IFlatDoor--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.deftype-proto.alloc/IFlatDoor--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.deftype-proto.alloc"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IFlatDoor--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/IFlatDoor--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

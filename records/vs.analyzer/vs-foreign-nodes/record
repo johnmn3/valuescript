@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/vs-foreign-nodes
 source src/vs/analyzer.vs
 span sha256:840a10b6e223ba22bac86f0dd972d333009be5e5793e10f4e93ee7f4b01139ba 700
-module fn fn.wasm sha256:7d314f227be84ef7cad2bda93956cda84dcac343f18b9a1d73557510be343b47 1769 kind=1
+order 75
+module fn fn.wasm sha256:8414bbd93136dc9f5a3da9fe704533e3f30aed45f1a2558e06d64ba45038cfa9 1765 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer-scope/nsc-wasm-modules"
 leaf fn 2 "vs.analyzer-scope/nsc-wit-modules"
@@ -19,4 +20,4 @@ leaf fn 12 "vs.analyzer/vs-analyze"
 leaf fn 13 "vs.analyzer/vs-wit-module-forms"
 inline vs.analyzer/vs-foreign-analyze
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

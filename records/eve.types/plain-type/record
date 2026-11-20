@@ -1,0 +1,50 @@
+vs-record 1
+name eve.types/plain-type
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:2cc2578c428983ed9c9a727113a0e92b1f98ee7e953b245eb490444c5a4bbabd 415
+module meta meta.wasm sha256:15cd920d3c0a0c60f4da5e6fc1aad0a13e98cf7472d88fa2854e6a94cc5f1b23 819 kind=0
+module fn fn.wasm sha256:b26d344c92ce54e0c4f7ba6d382de6b8d978d3e230d40e48cb838ee492ab5d07 1324 kind=1 arity=68
+leaf meta 0 "eve.types/plain-type"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.types"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01plain-type"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A plain type (eve.deftype/deftype) on eve.core's protocols."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01_env"
+leaf meta 12 "\x01type-name"
+leaf meta 13 "\x01fields"
+leaf meta 14 "\x01parsed"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.sio/plain-renames"
+leaf fn 1 "nth"
+leaf fn 2 "eve.types/translate-protos"
+leaf fn 3 "\x01do"
+leaf fn 4 "list"
+leaf fn 5 "\x01clojure.core\x00deftype"
+leaf fn 6 "eve.deftype-proto.vocab/impls->forms"
+leaf fn 7 "concat"
+leaf fn 8 "seq"
+leaf fn 9 "eve.types/printed?"
+leaf fn 10 "\x01eve.core\x00-pr-writer"
+leaf fn 11 "x"
+leaf fn 12 "gensym"
+leaf fn 13 "w"
+leaf fn 14 "\x01clojure.core\x00defmethod"
+leaf fn 15 "\x01eve.deftype-proto.sio\x00print-method"
+leaf fn 16 "vector"
+leaf fn 17 "lookup-value"
+leaf fn 18 "apply"
+leaf fn 19 "\x01print-dup"
+leaf fn 20 "resolve"
+leaf fn 21 "\x01defmethod"
+inline eve.deftype-proto.sio/print-method-form
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,66 @@
+vs-record 1
+name java.util.Arrays/__form29
+source src/java/util/Arrays.vs
+span sha256:fde10d188873670efbb9bb284b2d917c0f8d8192ce41b0474d0e51c553921e3f 1570
+module meta meta.wasm sha256:c030f2d8a7a03a559e52fec2fcc92738f60eadc4f8c7c73545d598aae4f0b493 1625 kind=0
+leaf meta 0 "java.util.Arrays$ArrayList"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "java.util.List"
+leaf meta 6 "java.util.RandomAccess"
+leaf meta 7 "java.util.Collection"
+leaf meta 8 "java.lang.Iterable"
+leaf meta 9 "java.io.Serializable"
+leaf meta 10 "size"
+leaf meta 11 "clo-97ce7304949c93d2"
+leaf meta 12 "isEmpty"
+leaf meta 13 "clo-75142ed5b1f9b62f"
+leaf meta 14 "get"
+leaf meta 15 "clo-6d144c9120a94535"
+leaf meta 16 "set"
+leaf meta 17 "clo-681f1a647c939940"
+leaf meta 18 "contains"
+leaf meta 19 "clo-3a1545fd90bd52f5"
+leaf meta 20 "indexOf"
+leaf meta 21 "clo-a6e69f65f89cde22"
+leaf meta 22 "toArray"
+leaf meta 23 "clo-57b40e697a53af6c"
+leaf meta 24 "clo-68490f2a344afe25"
+leaf meta 25 "cons"
+leaf meta 26 "make-arity-fn"
+leaf meta 27 "iterator"
+leaf meta 28 "clo-636800ed95001c3b"
+leaf meta 29 "forEach"
+leaf meta 30 "clo-835bf284768d901d"
+leaf meta 31 "sort"
+leaf meta 32 "clo-fb211dae72091a4a"
+leaf meta 33 "equals"
+leaf meta 34 "clo-7839c96a9bb441b4"
+leaf meta 35 "hashCode"
+leaf meta 36 "clo-1e6666e3a99fc60a"
+leaf meta 37 "toString"
+leaf meta 38 "clo-94b2a586fb1f0f08"
+leaf meta 39 "add"
+leaf meta 40 "clo-096c62d223a62846"
+leaf meta 41 "make-variadic-fn"
+leaf meta 42 "remove"
+leaf meta 43 "addAll"
+leaf meta 44 "clear"
+leaf meta 45 "clo-f56d65a66d05d003"
+leaf meta 46 "vs.core/rt-kvmap-own"
+leaf meta 47 "zipmap"
+leaf meta 48 "vs.interop/register-class!"
+inline java.util.AbstractCollection/-contains?
+inline java.util.AbstractCollection/-fn1
+inline java.util.AbstractCollection/-index-of
+inline java.util.AbstractCollection/-items
+inline java.util.Arrays/-index-check
+inline java.util.Arrays/-list-v
+inline java.util.Arrays/-sort-array
+inline java.util.Arrays/-writable!
+inline java.util.Iterator/-over
+inline vs.interop/throw!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

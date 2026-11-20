@@ -1,0 +1,17 @@
+vs-record 1
+name vs.interop/construct
+source src/vs/interop.vs
+span sha256:b631ebd61fa10eb5ab06e0ffc97dd22e8d2a0d9a0988de6c8127bf90c7ba13b5 282
+order 1000609
+module fn fn.wasm sha256:367471ed2810664f5c1569632b72d700b2dd5f8e179994f7a660062b6376b858 452 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:eb236b01957ee0bc488b18d943347d5f937567460440e017abbbc26ff94c9a55 483 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:30dab9fc1e135ab4bbb7876c13c11b45f4cd8100ee1ce324230bb4438b2a84ed 522 kind=1 arity=67
+module fn.3 fn.3.wasm sha256:526a90a31ecffe40c41ccf381320898bbd8c4f1677767957debf849cf8bf9ae9 600 kind=1 arity=68
+module fn.4 fn.4.wasm sha256:5dfd256728e97f103222c47e3840fc1f829db10bb05e2ac02a1ca39733b8e415 629 kind=1 arity=69
+leaf fn 0 "vs.interop/construct*"
+leaf fn.1 0 "vs.interop/construct*"
+leaf fn.2 0 "vs.interop/construct*"
+leaf fn.3 0 "vs.interop/construct*"
+leaf fn.4 0 "vs.interop/construct*"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

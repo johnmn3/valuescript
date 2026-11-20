@@ -1,0 +1,22 @@
+vs-record 1
+name eve.encoding/date-ms
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:0cbc7621192dc4c7df6117244be9698e91e0914d320cc1483bddaa66fa3636a4 30
+module meta meta.wasm sha256:4abe224802ea2f422da0957c854a68d92e244a45c254678c16aeb9ab7f8be848 636 kind=0
+module fn fn.wasm sha256:b78838d7f3ba6cd360b3e9d85ed0b1b510e58d4e8c0277e09d640979118a2d7d 338 kind=1 arity=65
+leaf meta 0 "eve.encoding/date-ms"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01date-ms"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01d"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "inst-ms"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

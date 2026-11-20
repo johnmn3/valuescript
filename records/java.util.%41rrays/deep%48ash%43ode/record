@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Arrays/deepHashCode
+source src/java/util/Arrays.vs
+span sha256:9de1bdc6276fc0f0d1c00b23162fd95c8e43c53bb8432287d1c78201ab201f8b 140
+order 1007107
+module fn fn.wasm sha256:d4848c147320f0608e4a90592dae8bc824658f042e1fdb7d9931a62f27257dbd 567 kind=1 arity=65
+leaf fn 0 "clo-c263dee2ce9c3b9d"
+leaf fn 1 "reduce"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

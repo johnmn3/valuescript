@@ -1,0 +1,40 @@
+vs-record 1
+name eve.deftype-proto.data/IsEve--vs-t--eve?
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:b26b96f3e5d10079cf86e1c2f7735e62000aa39e1fb9035bcf910a0764aaecca 156
+order 4
+module value value.wasm sha256:4460a9eb1feea3af129fe3593b59250a524a237bf87be0b0fce180596f48ad0f 423 kind=2
+module meta meta.wasm sha256:d151f2d2d4fc61f6c072ac50a83cbb44af6018a8767127bab457744fa4d4124e 427 kind=0
+module meta.1 meta.1.wasm sha256:b0e3f860f3ab53b3ee66f8e39da59bb281ca6775f2fdc779a1220a87178c8558 500 kind=0
+module meta.2 meta.2.wasm sha256:f22ef631c505bb5654c3eda679c499489b09cfc93bebdc65852d68e5b60d71d5 476 kind=0
+module meta.3 meta.3.wasm sha256:3f9234001fafb7cef0464b2ec35fe18fec5c30a39ed6b276049c1f396e44f1e3 655 kind=0
+leaf value 0 "eve.deftype-proto.data/IsEve--vs-t--eve?"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/IsEve--vs-t--eve?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.deftype-proto.data/IsEve--vs-t--eve?"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-32a20ab1e3477121"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.deftype-proto.data/IsEve"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-eve?"
+leaf meta.2 3 "eve.deftype-proto.data/IsEve--vs-t--eve?"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.deftype-proto.data/-eve?"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.deftype-proto.data"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-eve?"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "list"
+leaf meta.3 11 "merge"
+leaf meta.3 12 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

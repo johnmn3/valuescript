@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Double/MIN_EXPONENT
+source src/java/lang/Double.vs
+span sha256:5b8e5a4d79e2ad94b02e5b8158a573305c7ec0802514a2896986bab1bdea34af 24
+module value value.wasm sha256:daf7a4287edc16f3a15b2359207fcf5a8f89500dd8ca2c872f13ad5901ce168a 468 kind=2
+leaf value 0 "java.lang.Double/MIN_EXPONENT"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

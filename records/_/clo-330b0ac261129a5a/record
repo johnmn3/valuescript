@@ -1,0 +1,10 @@
+vs-record 1
+name clo-330b0ac261129a5a
+source vendor/eve/src/eve/atom.cljc
+span sha256:58d019016fe051012fbd8f0a05942f5d06a17f9fde738ec2b2afded05d71bff6 385
+order 1011240
+module clo-330b0ac261129a5a clo-330b0ac261129a5a.wasm sha256:a4fcbe9a479beacb90da7e8a5433ed2acd20e3bb37aa8c8d312cc608f17c1cb8 369 kind=1 cid=clo-330b0ac261129a5a capc=3 argc=1 arity=68
+leaf clo-330b0ac261129a5a 0 "get"
+leaf clo-330b0ac261129a5a 1 "assoc"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

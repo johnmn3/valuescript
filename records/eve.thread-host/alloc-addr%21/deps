@@ -1,0 +1,10 @@
+clojure.core/merge
+eve.thread-host/window
+list
+mmap/add-i32!
+vs.core/num-inc
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

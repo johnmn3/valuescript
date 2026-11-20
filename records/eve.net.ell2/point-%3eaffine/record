@@ -1,0 +1,38 @@
+vs-record 1
+name eve.net.ell2/point->affine
+source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
+span sha256:0c5f21250dc2553384c9e95f927a658eac1272f81202a52b85feaaf3d205dab0 127
+module meta meta.wasm sha256:cd820d74092ddc7cbe3094dda8b16f29e78cc0ed8523e1156a1694b02ab1d328 804 kind=0
+module fn fn.wasm sha256:5c9cbf1b7076e3cd81a3e5f1a37f8411d57c3b2998b83df131883ad86f2be7e0 695 kind=1 arity=66
+leaf meta 0 "eve.net.ell2/point->affine"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ell2"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01point->affine"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[x y] (limbs) of a point"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01modpow"
+leaf meta 12 "\x01x"
+leaf meta 13 "\x01y"
+leaf meta 14 "\x01z"
+leaf meta 15 "\x01_"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "eve.net.ell2/P-2-BE"
+leaf fn 2 "lookup-value"
+leaf fn 3 "eve.net.ed25519/pack25519"
+leaf fn 4 "rseq"
+leaf fn 5 "vec"
+leaf fn 6 "eve.net.ell2/P-BE"
+leaf fn 7 "eve.net.ed25519/unpack25519"
+leaf fn 8 "eve.net.ed25519/fmul"
+inline eve.net.ell2/finv
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

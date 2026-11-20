@@ -1,0 +1,24 @@
+vs-record 1
+name java.util.AbstractCollection/-java-hash
+source src/java/util/AbstractCollection.vs
+span sha256:2911713a4e3079ecbb01fce0969ca5b69d9207c8333134dd2d7ed2514641d4e5 143
+order 1006888
+module fn fn.wasm sha256:b36eb717662abbd33670281bbd904eff304f9fe28b6c7aaf883f9bee51ca4937 1322 kind=1 arity=65
+leaf fn 0 "vs.interop/class-name-of"
+leaf fn 1 "#"
+leaf fn 2 "hashCode"
+leaf fn 3 "str"
+leaf fn 4 "vs.interop/-methods"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "contains?"
+leaf fn 8 "get"
+leaf fn 9 "vs.interop/find-method*"
+leaf fn 10 "vs.core/rt-win-open"
+leaf fn 11 "vs.core/rt-win-q1"
+leaf fn 12 "vs.core/rt-win-q2"
+leaf fn 13 "assoc"
+leaf fn 14 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 15 "hash"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,8 @@
+(ns ct.main)
+(deftype T [n] clojure.lang.Counted (count [_] n))
+(deftype U [n] clojure.lang.Counted (count [_] n) clojure.lang.Seqable (seq [_] (seq (range n))) clojure.lang.ILookup (valAt [_ k] [:got k]) (valAt [_ k nf] [:got k nf]))
+(println "CT" (try (count (T. 7)) (catch Throwable e (str "THROW " (.getMessage e))))
+         (try (count (U. 3)) (catch Throwable e (str "THROW " (.getMessage e))))
+         (try (seq (U. 3)) (catch Throwable e (str "THROW " (.getMessage e))))
+         (try (get (U. 3) :k) (catch Throwable e (str "THROW " (.getMessage e))))
+         (try (instance? clojure.lang.Counted (T. 1)) (catch Throwable e (str "THROW " (.getMessage e)))))

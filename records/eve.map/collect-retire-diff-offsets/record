@@ -1,0 +1,75 @@
+vs-record 1
+name eve.map/collect-retire-diff-offsets
+source vendor/eve/src/eve/map.cljc
+span sha256:35d09f1ca8509b1da0ea2f4aebdbd781d2c7b498216794915e8a87940ee2a2b5 1819
+module meta meta.wasm sha256:de499711e42c88e0a2623d476fe2645379dee32a0b50689f26c538585ddf2ce1 936 kind=0
+module value value.wasm sha256:8e458e8a620af10acd2d75ddccc8b4ab106d14b37f601dadeb7f99074a062b83 409 kind=2
+module meta.1 meta.1.wasm sha256:4b72ae4b42da5ee70e4b8d2504ece9b52ced0b957be8d7cfebb3fd907b5027a5 644 kind=0
+module fn fn.wasm sha256:288f07f633baf9622f9900694d184af75d81faf2563c926c019197dd26928058 3105 kind=1 arity=66
+leaf meta 0 "eve.map/collect-retire-diff-offsets"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01collect-retire-diff-offsets"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Collect all slab offsets that would be freed by -sab-retire-diff!.\x0a   Includes both HAMT tree nodes and the header block.\x0a   Returns a vector of offsets to free when the epoch is safe."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01old-map"
+leaf meta 12 "\x01new-value"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.map/collect-retire-diff-offsets"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.map/collect-retire-diff-offsets"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.map"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01collect-retire-diff-offsets"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "identity"
+leaf fn 4 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 5 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
+leaf fn 6 "number?"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-band"
+leaf fn 9 "vs.core/num-ushr"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "mmap/i32"
+leaf fn 13 "vs.core/num-zero?"
+leaf fn 14 "mmap/load-i32"
+leaf fn 15 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 16 "eve.deftype-proto.data/ISabpType"
+leaf fn 17 "satisfies?"
+leaf fn 18 "eve.map/EveHashMap-type-key"
+leaf fn 19 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
+leaf fn 20 "vs.core/num-equals"
+leaf fn 21 "eve.map/collect-tree-diff-offsets"
+leaf fn 22 "eve.map/NIL_OFFSET"
+leaf fn 23 "vs.core/num-not-equals"
+leaf fn 24 "conj"
+leaf fn 25 "transient"
+leaf fn 26 "volatile!"
+leaf fn 27 "clo-78f43de4221f288d"
+leaf fn 28 "deref"
+leaf fn 29 "persistent!"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.map/eve-hash-map?
+inline eve.slab-io/read-i32
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

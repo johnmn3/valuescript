@@ -1,0 +1,14 @@
+clojure.core/merge
+eve.deftype-proto.alloc/-sio-read-i32
+eve.slab-io/addr
+list
+mmap/i32
+mmap/load-i32
+number?
+vs.core/num-band
+vs.core/num-zero?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/prog-h-iface-method
+source src/vs/core.vs
+span sha256:777635dc7eda29f166d8718f5e45e93b479454104336b86a61b91fe564af6cf0 222
+module fn fn.wasm sha256:529743195fa2c76ad53fcfe82512fb51d9543729d557f0c3e74773402dc13a1c 836 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "vs.core/rt-typed-kind"
+leaf fn 2 "less-than"
+leaf fn 3 "vs.core/prog-h-struct?"
+leaf fn 4 " vs-iface-method"
+leaf fn 5 "vs.core/rt-var-find"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "vs.core/rt-call3"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

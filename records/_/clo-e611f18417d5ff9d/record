@@ -1,0 +1,10 @@
+vs-record 1
+name clo-e611f18417d5ff9d
+source vendor/eve/src/eve/map.cljc
+span sha256:cf1b3eb721eb2c6e9a3424ea09bb8521de000392713719d3cc183924bd78663a 5505
+order 1011111
+module clo-e611f18417d5ff9d clo-e611f18417d5ff9d.wasm sha256:945410ffe133f3bbc038c280c5fb8e0febade1187f4630e63db965aacb36dba5 417 kind=1 cid=clo-e611f18417d5ff9d capc=2 argc=2 arity=68
+leaf clo-e611f18417d5ff9d 0 "nth"
+leaf clo-e611f18417d5ff9d 1 "eve.map/write-kv!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

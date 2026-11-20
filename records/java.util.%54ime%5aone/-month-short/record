@@ -1,0 +1,21 @@
+vs-record 1
+name java.util.TimeZone/-month-short
+source src/java/util/TimeZone.vs
+span sha256:202a70c44d5495e451dd2010378720e35e48fc5f1cde683143b384cd7de12637 92
+module value value.wasm sha256:d9f7fea7efea6f008e42dcb8d538b4531337bdc3de4b2cbf12ff3f88eadc86a1 623 kind=2
+leaf value 0 "java.util.TimeZone/-month-short"
+leaf value 1 "Jan"
+leaf value 2 "Feb"
+leaf value 3 "Mar"
+leaf value 4 "Apr"
+leaf value 5 "May"
+leaf value 6 "Jun"
+leaf value 7 "Jul"
+leaf value 8 "Aug"
+leaf value 9 "Sep"
+leaf value 10 "Oct"
+leaf value 11 "Nov"
+leaf value 12 "Dec"
+leaf value 13 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

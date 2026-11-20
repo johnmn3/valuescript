@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/prog-h-ptab-of
 source src/vs/core.vs
-span sha256:df99c99031688774dee1c064b80858a747efaaf4818cba7017ebd73926516e9b 166
-module fn fn.wasm sha256:1fb1ee4fd0db3c45fbc04c375ac3512cfeb5adc7455e93ed78c33937749782f4 585 kind=1
-leaf fn 0 "js/kr.runtime_deref"
+span sha256:09ca4d2933098c476c6d1e1924ddaa81d5979b4108496443bd8427f003c00b1d 159
+module fn fn.wasm sha256:7a99837b0dc3c86865fb5dc57f81160cc3ff83918f260bc61a19bfedead71abb 586 kind=1
+leaf fn 0 "vs.core/rt-atom-peek"
 leaf fn 1 " vs-tabs"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/-c2-get3"
@@ -11,4 +11,4 @@ leaf fn 4 "vs.core/rt-nil?"
 leaf fn 5 " m:"
 leaf fn 6 "vs.core/rt-scat"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

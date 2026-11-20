@@ -2,7 +2,7 @@ vs-record 1
 name vs.reader/vs-number-finish
 source src/vs/reader.vs
 span sha256:e9ad0d7c7aa95b2bf567187b0fcaf0f04ae735eaf4da3d537dabf2d0a70c1bf5 1844
-module fn fn.wasm sha256:6050580b4fdbbe984b8146ed04d3b91757f8aa3a8e24b5a72a9321efbcf65b14 4819 kind=1
+module fn fn.wasm sha256:908933d5922340aa9996fa1202acf95b454095021aa76a71197b526232991cfd 4819 kind=1
 leaf fn 0 "vs.reader/cursor-peek-byte"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.reader/cursor-advance"
@@ -25,4 +25,4 @@ leaf fn 18 "\""
 leaf fn 19 "vs.reader/tagFloat"
 inline vs.reader/vs-scan-digits
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

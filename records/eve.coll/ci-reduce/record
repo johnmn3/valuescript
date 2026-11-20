@@ -1,0 +1,50 @@
+vs-record 1
+name eve.coll/ci-reduce
+source vendor/eve/src/eve/coll.cljc
+span sha256:821a165df97e205ae0e4ff190e35acce1b6386c660f6252ac44e68a174a7c23c 612
+module meta meta.wasm sha256:26541a22f2e55a18292481fd6cb0152e609f7c4ba82957c8626216969d811b2e 803 kind=0
+module fn fn.wasm sha256:57cd08d216c171e177ea6f80b88e4590cd2af73c481cfd36bd274f1872c4c374 1173 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:76aefaa21978e4485fc8c4c2ee2dbd4cfe7c25889cc035ec1071704951faec5d 1562 kind=1 arity=67
+leaf meta 0 "eve.coll/ci-reduce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.coll"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ci-reduce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Reduces a collection with count and nth, without a seq."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cicoll"
+leaf meta 12 "\x01f"
+leaf meta 13 "\x01val"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.core/ICounted--vs-t--count"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "vs.core/num-zero?"
+leaf fn 4 "eve.core/IIndexed--vs-t--nth"
+leaf fn 5 "vs.core/rt-ptab-fn"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "reduced?"
+leaf fn 9 "deref"
+leaf fn 10 "vs.core/num-inc"
+leaf fn.1 0 "eve.core/ICounted--vs-t--count"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/rt-ptab-call1"
+leaf fn.1 3 "vs.core/rt-lng-bits"
+leaf fn.1 4 "vs.core/num-lt"
+leaf fn.1 5 "eve.core/IIndexed--vs-t--nth"
+leaf fn.1 6 "vs.core/rt-ptab-fn"
+leaf fn.1 7 "reduced?"
+leaf fn.1 8 "deref"
+leaf fn.1 9 "vs.core/num-inc"
+inline eve.core/count
+inline eve.core/nth
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
