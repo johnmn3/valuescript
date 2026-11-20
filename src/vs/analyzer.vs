@@ -14987,6 +14987,19 @@
                       (let [s (vs.reader-host/sym (vs.analyzer-scope/sc-names-at names i) nil)]
                         (recur (+ i 1) (reader-accum-push (reader-accum-push a s) (kw-map-form "name" s))))
                       a))))))
+;; a value def's init head that only makes a cell or a collection: cheap, and what a macro's registry is made of
+(defn ses-def-cell-head? [h]
+  (or (= h "atom") (= h "volatile!") (= h "ref") (= h "agent") (= h "delay") (= h "hash-map") (= h "array-map")
+      (= h "hash-set") (= h "sorted-map") (= h "sorted-set") (= h "vector") (= h "list") (= h "set") (= h "vec")
+      (= h "quote")))
+;; has this compile analyzed a defmacro of namespace nsn (mx-table's qnames)?
+(defn ses-ns-has-macro? [nsn]
+  (let [cur (deref mx-table)
+        pre (str nsn "/")]
+    (if (nil? cur)
+      false
+      (loop [i (- (form-count cur) 1)]
+        (if (< i 0) false (if (string-starts-with? (form-nth (form-nth cur i) 0) pre) true (recur (- i 1))))))))
 ;; ── WHAT A COMPILE LOADS BEFORE THE NEXT FORM (U2.5 × U2.4 K1) ──
 ;; ses-load-now? [form]: is the top-level READER form one THE MACROS POSTURE (boot.vs, the CLI's session compile) loads
 ;; into the running compiler before the next form is analyzed? An expansion calls the macro's fn, which may read what the
@@ -15011,8 +15024,20 @@
             (if (< (form-count form) 3)
               false
               (let [init (form-nth form (- (form-count form) 1))]
-                (not (and (form-list? init) (> (form-count init) 0) (reader-symbol? (form-nth init 0))
-                          (or (= (reader-symbol-name (form-nth init 0)) "fn") (= (reader-symbol-name (form-nth init 0)) "fn*"))))))
+                (if (and (form-list? init) (> (form-count init) 0) (reader-symbol? (form-nth init 0)))
+                  (let [ih (reader-symbol-name (form-nth init 0))]
+                    (cond
+                      (or (= ih "fn") (= ih "fn*")) false
+                      ;; A COMPUTED INIT IN A NAMESPACE WITH NO MACRO IS THE PROGRAM'S WORK, NOT THE COMPILE'S: it is
+                      ;; emitted and runs when the program runs. A value a macro reads is a literal, a state cell or a
+                      ;; collection built by its constructor (ses-def-cell-head?), a defonce (below), or a def of a
+                      ;; namespace that defines macros — those load as before. MEASURED before: the emitted cohost
+                      ;; 1BRC program's `(def stats (reduce merge-stats {} (map fold-chunk …)))`, in a namespace with
+                      ;; no defmacro, ran the whole fold inside the session compile — 19+ minutes at 99% CPU and 2 GB
+                      ;; before it was stopped; plain vanilla's the same def cost its compile 67 s.
+                      (ses-def-cell-head? ih) true
+                      :else (ses-ns-has-macro? (vs.core/prog-h-load-ns))))
+                  true)))
           ;; a defonce is a VALUE def whatever its init: it expands to (def name (vs.core/prog-h-defonce (var name)
           ;; (fn [] init))) (macros.vs expand-defonce), so no fn form is ever its def's init and the lazy install has
           ;; no fn of the name to reach — it published the THUNK as the Var's value. MEASURED before
