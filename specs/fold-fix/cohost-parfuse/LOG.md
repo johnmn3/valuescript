@@ -926,3 +926,17 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   Not corpus (the REPL engine is composed from source): boot13 rebuilding with it (2:24 PM ET).
 - 1 of the 27: `load` -> `root-directory` unresolved. The seam's :stock kept load stock; stock load reads loader helpers
   the skip list drops. load is a host name (as before the seam): removed from :stock (cohost policy.cljc).
+
+### 3:00 PM ET — CORRECTION: the REPL mark-defmacro! (d828e1f7b0) made the boot worse; reverted, the fix moved into cohost
+- boot13 (with vs/repl/session.vs mark-defmacro!): **{:ok 364 … :error 58}** — worse than boot12's 27. Stock defmacros'
+  own definitions now fail (if-let, when-let, binding, doseq, for, …: `Wrong number of args (8) passed to a fn` while
+  expanding assert-args), and their uses read `the macro cohost.core/when-let is not loaded`. Marking :macro at the
+  defmacro's evaluation, before cohost's scan wraps the var, changes cohost's expansion order. The cause of the arity-8
+  failure is NOT diagnosed. session.vs is restored to 0d89fb1a7f's; the plain-VS REPL defect stays OPEN:
+  `(defmacro mm [a b] …)` then `(mm 1 2)` in the REPL compiles a fn call (re-derived on boot12 and boot13).
+- Re-derived on boot12: the 26 failing vars are interned, wrapped by cohost and cohost's macro-var? — only :macro meta is
+  missing, and VS's analyzer reads only that (the codemod expands macro calls inside a def's body, which is why if-let
+  and when-let worked; def-aset and add-doc-and-meta are called at top level). Setting :macro by hand on the two vars
+  after the boot: `(def-aset aset-int3 setInt int)` defines, `(aset-int3 a 0 7)` then `(aget a 0)` -> 7, and
+  add-doc-and-meta applies. **Fix (cohost boot.cljc scan-macros!):** a host-known macro var gets :macro when it lacks it.
+  boot14 rebuilding (3:00 PM ET).
