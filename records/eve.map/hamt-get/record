@@ -1,0 +1,58 @@
+vs-record 1
+name eve.map/hamt-get
+source vendor/eve/src/eve/map.cljc
+span sha256:cb89be69efe16d5d3856b18ca2604e33ddfa1842f247190f7da4346e9b96b238 1722
+module meta meta.wasm sha256:156ca734b3161019b7cf4e33215ccf8ed9ad5e64ab890e6089e05b568ddf4b01 1973 kind=0
+module fn fn.wasm sha256:d4a31588a88dd0e3ffc910b979c9bd7883a3702e0b2616da9d12e9efbd451a9d 4111 kind=1 arity=68
+leaf meta 0 "eve.map/hamt-get"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hamt-get"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Find key k in HAMT rooted at root-off. Returns value or not-found.\x0a   The descent resolves each node once and reads its words through\x0a   the resolved view (alloc/node-view) when the sio is a JvmSlabCtx\x0a   under its wrappers \xe2\x80\x94 the per-word readers re-pay the wrapper\x0a   walk, the region lookup, and the offset arithmetic on every\x0a   word (tier-repair round 2, adder A4). Any other sio, and any\x0a   node a view cannot resolve, walks per-word (hamt-get-words).\x0a\x0a   History: a fused per-node-view variant (one bulk read per node\x0a   into a fresh byte array, walked locally) was built and measured\x0a   in round 1 and REVERTED the same night: engagement was total\x0a   (599/599 nodes viewed) but it priced ~2x the per-word path -- a\x0a   bulk region read costs ~0.61us, about two plain word loads, and\x0a   the view pays it twice per node (header, then whole node) plus\x0a   the array copies. That shape wanted a zero-copy region view;\x0a   the resolved view above is it (no copies \xe2\x80\x94 the node's words are\x0a   read in place through the one resolution). The round-1 finding\x0a   is banked in the sweep STATUS (adder A4)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01root-off"
+leaf meta 13 "\x02:tag"
+leaf meta 14 "\x01long"
+leaf meta 15 "zipmap"
+leaf meta 16 "with-meta"
+leaf meta 17 "\x01k"
+leaf meta 18 "\x01not-found"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "keyword?"
+leaf fn 2 "eve.map/key-memo"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "get"
+leaf fn 6 "eve.codec/value->eve-bytes"
+leaf fn 7 "eve.hamt-util/portable-hash-bytes"
+leaf fn 8 "eve.map/KEY-MEMO-MAX"
+leaf fn 9 "eve.encoding/cache-put!"
+leaf fn 10 "eve.map/NIL_OFFSET"
+leaf fn 11 "=="
+leaf fn 12 "vs.core/prog-h-vs-type"
+leaf fn 13 "eve.deftype-proto.alloc/JvmSlabCtx"
+leaf fn 14 "vs.core/prog-h-type-key"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf fn 17 "\x02:vs-lay--1679067756"
+leaf fn 18 "vs.core/rt-slot-ref"
+leaf fn 19 "\x02:inner"
+leaf fn 20 "vs.core/rt-field"
+leaf fn 21 "some?"
+leaf fn 22 "eve.map/hamt-get-view"
+leaf fn 23 "eve.map/hamt-get-words"
+leaf fn 24 "vs.core/num-long"
+inline eve.deftype-proto.alloc/node-viewable?
+inline eve.map/key-bytes+hash
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

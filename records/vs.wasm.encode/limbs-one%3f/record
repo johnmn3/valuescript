@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/limbs-one?
 source src/vs/wasm/encode.vs
 span sha256:4d9f664d44efce041368fc45072813909b551ab2ba9d8a3346ed926c5f2996c7 155
+order 64
 module fn fn.wasm sha256:91b94334f4b70c568a9da99405cd7a2536f382f82727e916729e66f988fe23e8 829 kind=1
 module clo-223ebab19fe7fdcd clo-223ebab19fe7fdcd.wasm sha256:a8d8405c797f8156b90a1a220e32d3b863f897e4b1cf5bd4d0b3906499c40c49 366 kind=1 cid=clo-223ebab19fe7fdcd capc=1 argc=1
 leaf fn 0 "vs.compiler-utils/form-count"
@@ -12,4 +13,4 @@ leaf fn 4 "vs.compiler-utils/form-range"
 leaf fn 5 "vs.wasm.encode/limbs-zero?"
 leaf clo-223ebab19fe7fdcd 0 "vs.compiler-utils/form-nth"
 layout value
-minter 4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96 cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

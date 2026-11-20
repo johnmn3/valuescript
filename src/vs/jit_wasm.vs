@@ -35,7 +35,7 @@
 ;; in this file."
 ;; P2.6 re-base (Branch A at-form rule): names the merge of landing A (3659ca036) uses before their defn —
 ;; census4 over the merged corpus
-(declare w5-rung-simple? w5-field-int32? w5-emit-rung-mmap w5-emit-rung-field w5-rung-test?)
+(declare w5-rung-simple? w5-field-int32? w5-emit-rung-mmap w5-emit-rung-field w5-rung-test? w5-rung-nilfold? w5-rung-intfold?)
 (declare rt-pos-enter rt-pos-leave wasm-intern-str core-name? symref-name emit-gap)
 
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
@@ -71,6 +71,7 @@
   w5-emit-typed w5-emit-typed-node w5-hold-scalar-node? w5-loop-hold-flags w5-recur-held-slots w5-uni-sentinel
   w7i-node-ref w7i-node-ref-count w7i-seq-ref w7i-seq-ref-count w7i-tail-after-slash w9e-none?
   wasm-buffer-length wext-d-funcidx wu-fi-d5 wu-fi-d6)
+(declare w5-rng w5-rng-env w5-rng-loop-env w5-loop-rngs w5-rng-carried-env w5-collect-recur-rngs w5-rng-env-get w5-rngs-put w5-rng-union w5-rng-narrow w5-rng-let-env)
 
 (declare w1-emit-interned)              ;; slice-strings: string/keyword slab-intern leaf
 
@@ -1285,7 +1286,8 @@
 (declare w4-module-for w4-fixed-native? w4-scalar-native? w4-params-dense? w4-param-env
          w4-param-slots w4-body-local-bytes
          w5-env-empty w5-env-put w5-value-mt w5-emit-as w5-collect-pairs
-         w5-pairs-get w5-code-begin w5-tail-result-mt w5-loop-open w5-emit-tail)
+         w5-pairs-get w5-code-begin w5-tail-result-mt w5-loop-open w5-emit-tail
+         w5-rng-door-env)
 
 ;; ── emit-wat-fn → IRFn (VALUE position) ───────────────────────────────
 ;; A fn in value position is a first-class closure (§4b's slab block). The
@@ -1491,7 +1493,7 @@
           ;; parity. The same holds for a fn-level recur's feeds (recur? → f64).
           self?  (body-uses-self-slot node)
           pbyte  (if (or self? recur?) 0x7c 0x7f)
-          env0   (w4-param-env node pbyte)
+          env0   (w5-rng-door-env node (w4-param-env node pbyte))
           ;; rbyte: a recur fn's value is the JOIN of its NON-recur tail exits
           ;; (the loop result, recur arms → -1 skipped), exactly as
           ;; w5-emit-loop-value frames it; a plain fn's value is its body type.
@@ -1543,7 +1545,7 @@
     (let [n      (param-count ref-fn)
           self?  (body-uses-self-slot ref-fn)
           pbyte  (if self? 0x7c 0x7f)
-          env0   (w4-param-env ref-fn pbyte)
+          env0   (w5-rng-door-env ref-fn (w4-param-env ref-fn pbyte))
           body   (ir-body ref-fn)
           rbyte  (let [r (w5-value-mt body env0)] (if (= r -1) 0x7f r))
           env    (if self? (w5-env-put env0 (ir-self-slot ref-fn) rbyte) env0)
@@ -2161,6 +2163,60 @@
 (defn w5-eq-arm-env [env fi]
   (if (>= fi 0) (w5-env-put env (w5-eq-arm-key) (- -2 fi)) env))
 
+;; ── THE UNIT 1 SWITCHES (c-speed PLAN.md §3 Unit 1; vs/bench/runs-2026-11-05/cspeed) ─────────────────────────────────────
+;; Each rung rule of §2.C F3 is on unless its variable reads "0": VS_F3a (memory arms are scope-pure) · VS_F3b (a rung number
+;; is a hold scalar) · VS_F3c (a store's computed value through the i64 scratch) · VS_F3d (num-min / num-max, ops 65 / 66) ·
+;; VS_F3e (the rung body's own slot typing: the boxed body's demotions stay the boxed body's) · VS_F3f (THE LONG BINDING EDGE:
+;; num-long over a boxed operand; nil? / reduced? of a rung value) · VS_F3h (THE LENGTH READ, op 67, and THE SERVED SHAPE) ·
+;; VS_F3r (THE RANGE PROOF). VS_RUNG=why prints, on stdout at compile (w5-why-line), a `RUNG-OFF <frame> <reason>` line for each frame that
+;; falls off unboxed code and a `SCOPE-OPEN <frame> loop first-impure=<what>` line for each rung loop that still opens a scope
+;; an iteration. Read once a thread (the bits of one int, memoized as gap-why? memoizes VS_UNI_FRAME): every thread reads the
+;; same environment, so the per-thread copies agree (rule 11)
+(def w5-f3-mask-memo (atom -1))
+(defn w5-f3-on-bit [nm bit] (if (= (System/getenv nm) "0") 0 bit))
+;; VS_F5, the jit mirror of analyzer.vs f5-on? (read per call like w5-f3-on-bit): on unless exactly "0"
+(defn w5-f5? [] (not (= (System/getenv "VS_F5") "0")))
+(defn w5-f3-read-mask []
+  (+ (w5-f3-on-bit "VS_F3a" 1) (w5-f3-on-bit "VS_F3b" 2) (w5-f3-on-bit "VS_F3c" 4) (w5-f3-on-bit "VS_F3d" 8)
+     (w5-f3-on-bit "VS_F3e" 16) (w5-f3-on-bit "VS_F3f" 32) (w5-f3-on-bit "VS_F3h" 64) (w5-f3-on-bit "VS_F3r" 128)
+     (if (= (System/getenv "VS_RUNG") "why") 256 0)))
+(defn w5-f3-mask []
+  (let [m (deref w5-f3-mask-memo)]
+    (if (< m 0) (let [v (w5-f3-read-mask)] (reset! w5-f3-mask-memo v) v) m)))
+(defn w5-f3-bit? [bit] (not (= (bit-and (w5-f3-mask) bit) 0)))
+(defn w5-f3a? [] (w5-f3-bit? 1))
+(defn w5-f3b? [] (w5-f3-bit? 2))
+(defn w5-f3c? [] (w5-f3-bit? 4))
+(defn w5-f3d? [] (w5-f3-bit? 8))
+(defn w5-f3e? [] (w5-f3-bit? 16))
+(defn w5-f3f? [] (w5-f3-bit? 32))
+(defn w5-f3h? [] (w5-f3-bit? 64))
+(defn w5-f3r? [] (w5-f3-bit? 128))
+(defn w5-rung-why? [] (w5-f3-bit? 256))
+;; a frame's name for the why lines: `<def>/<arity>`. The IRFn meta carries no defName (the kernel's irfnmeta builds only
+;; {variadic paramCount closedOver restParam selfSlot zone}, program_runtime.vs irfnmeta; defName is an AST aux key), so the
+;; def comes from w5-why-def, which wuni-param-env sets under VS_RUNG=why from the frame's 'WBUF' slot 49 — the def's nameId
+;; runtime_abi.vs def-module-for stamps (a lifted closure's def is named by its cid). `fn/<arity>` when no def name resolves
+(def w5-why-def (atom nil))
+(defn w5-why-frame [fn]
+  (let [n (deref w5-why-def)]
+    (str (if (nil? n) "fn" n) "/" (param-count fn))))   ;; nil or -u5-strget's string (w5-why-def-set!); `string?` is not served
+                                                        ;; in this namespace: it threw at emit, `X 4 0 1409 string?` under VS_RUNG=why
+(defn w5-why-def-set! [mb]                              ;; VS_RUNG=why only: the def this member frames, nil when none
+  (let [off (uni-self-name-off mb)]
+    (reset! w5-why-def (if (> off 0) (-u5-strget off) nil))))
+
+(defn w5-why-def-set-id! [nid]  ;; VS_RUNG=why: the def's nameId in hand (DEC EMIT-6 route (b)):
+  (reset! w5-why-def (if (and nid (> nid 0)) (-u5-strget nid) nil)))
+(defn w5-why-line [kind frame reason]
+  ;; a plain println, as vs.wasm.backend's `UNI-GAP` lines are (backend.vs:95): `binding` expands to
+  ;; (push-thread-bindings (hash-map …)) and `hash-map` in this namespace is core.vs's vs-hash-map over
+  ;; `__vs-eveHashMapRawArr`, a host-era constructor the builder image does not serve — every VS_RUNG=why compile
+  ;; tripped at emit, `X 4 0 1457 vs.core/__vs-eveHashMapRawArr` (MEASURED on the Unit 1 pair 3261508d85821993,
+  ;; u1/runs/why-*.log). The line is on the compile's stdout, beside the V rows; the launcher reads past it as it
+  ;; reads past UNI-GAP
+  (println kind frame reason))
+
 ;; ── SLOT-REUSE COUNTER DEMOTION (recur-cluster fix) ──────────────────────────
 ;; The analyzer reuses a DEAD loop-counter slot for a later let binding. An f64
 ;; counter and an i32-valtype binding (e.g. a boxed-bool offset the loop returns)
@@ -2182,9 +2238,22 @@
 ;; for EVERY f64 value (int counters AND float accumulators), so no counter-safety
 ;; restriction is needed — any f64 binding sharing a slot with an i32-valtype binding
 ;; is demoted. Non-f64 / non-demote-slot types pass through unchanged.
+;; F3e (c-speed Unit 1, emitter half; the IR unique-slot pass is Unit 2's): the RUNG body's let / loop locals are its own COPY of
+;; the local range (THE PARAMETER EDGE: slot s -> wasm local s + K), so a demotion the BOXED body needed — its two bindings of one
+;; slot at two valtypes — names no local of the rung body. w5-guard-try first types the rung body with the boxed body's demotions
+;; of RUNG locals ignored (the undemote key, -7045, beside the guard keys): when that typing needs no demotion of its own the
+;; frame is guarded on it, and the typing, the declarations (w5-guard-pairs) and both emitters (all under (w5-guard-on env)) read
+;; the same key; otherwise the boxed body's demotions apply as before. MEASURED (vs/bench/runs-2026-11-06/u0, pair
+;; 6dfaae213161917f; the bisection's probes p0-p5 of bench_mmap.vs): the full key compare's `rk (unchecked-subtract namelen cpk)`
+;; is boxed in the boxed body (namelen is fed from the parameter-derived p and lstart) while its slot-mate t in the :else arm is a
+;; rung long there; the boxed body demotes that slot, the rung body inherited the demotion, t fell to a box, lb typed i32 on the
+;; slot c1 holds as a long, and the guard refused the frame: scan-rows 15 i64.add and 1,033 calls; rk inlined, 85 and 471
+(defn w5-rung-undemote-key [] -7045)
+(defn w5-rung-undemote? [env]
+  (and (= (w5-env-get env -7043) 1) (= (w5-env-get env (w5-rung-undemote-key)) 1)))   ;; -7043: w5-guard-on-key (the rung body)
 (defn w5-demote-type [env slot t]
   (cond (and (= t 0x7c) (w5-demote? env slot)) (w6-mt-host-f64)
-        (and (w5-rung-type? t) (w5-demote? env slot)) (w6-mt-host)     ;; a rung local on a slot another valtype shares: boxed
+        (and (w5-rung-type? t) (w5-demote? env slot) (not (w5-rung-undemote? env))) (w6-mt-host)     ;; a rung local on a slot another valtype shares: boxed
         :else t))
 
 ;; ── get-type-name grounding: TYPE-KEY provenance tag ───────────────────────
@@ -2731,7 +2800,9 @@
       ;; a rung-frame compare / predicate in VALUE position (a bool let, an argument) lowers to a raw
       ;; 0/1 too (w5-emit-call-cmp's rung-test arm) -- type it 0x7f, so its binding is a raw i32 local
       ;; and not a held host offset (boxing Item 1A, F3-bool; census L4: the bool let's binding hold)
-      (w5-rung-test? node env) 0x7f
+      ;; F3f's nil? / reduced? fold is a TEST-position rule (w5-emit-test-node): in value position it stays the row call, whose
+      ;; answer is the canonical false box — w5-nilbool-node? does not stamp a folded raw 0, which would box as the int 0
+      (and (w5-rung-test? node env) (not (w5-rung-nilfold? node env)) (not (w5-rung-intfold? node env))) 0x7f
       ;; = / not= produce an i32 0/1 (the wasm-buffer typed-equality arm in
       ;; w5-emit-call); the result byte is i32 regardless of operand types so
       ;; loop-result / let-binding inference agrees with emission. (When the
@@ -3176,6 +3247,38 @@
       (w5-collect-recur-feeds (ir-body node) bcount (w5-let-env node env) feeds)
       :else feeds)))
 
+;; F3r' (W4 R2): the interval twin of w5-collect-recur-feeds — same tail-position walk, no descent into a
+;; nested IRLoop, w5-recur-arg unwrapping — but each feed's interval is read under the CARRIED env as narrowed
+;; at that recur site (R4: an IRIf's arms are walked under the narrowed envs; an IRLet's body under the let's
+;; interval env). An identity feed contributes the binding's CURRENT interval; any other feed contributes
+;; w5-rng-env of the feed; a nil from a non-identity feed POISONS that binding in acc (false): no partial
+;; credit. acc's elements: 0 = no feed yet, false = poisoned, else the joined feed interval so far.
+(defn w5-collect-recur-rngs [node bcount env slots cur acc]
+  (let [tn (ir-type-key node)]
+    (cond
+      (= tn 0x4e524543)
+      (loop [j 0 a acc]
+        (if (< j bcount)
+          (let [feed (w5-recur-arg node j)
+                contrib (if (and (= (ir-type-key feed) 0x4e4c4f43) (= (ir-local-slot feed) (-vnth slots j)))
+                          (-vnth cur j)
+                          (w5-rng-env feed env))
+                prev (-vnth a j)]
+            (recur (inc j) (w5-rngs-put a j (cond (= prev false) false
+                                                  (nil? contrib) false
+                                                  (= prev 0) contrib
+                                                  :else (let [u (w5-rng-union prev contrib)] (if (nil? u) false u))))))
+          a))
+      (= tn 0x4e494620)
+      (w5-collect-recur-rngs (ir-if-else node) bcount (w5-rng-narrow env (ir-if-test node) false) slots cur
+        (w5-collect-recur-rngs (ir-if-then node) bcount (w5-rng-narrow env (ir-if-test node) true) slots cur acc))
+      (= tn 0x4e444f20)
+      (let [n (forms-count node)]
+        (if (= n 0) acc (w5-collect-recur-rngs (forms-nth node (- n 1)) bcount env slots cur acc)))
+      (= tn 0x4e4c4554)
+      (w5-collect-recur-rngs (ir-body node) bcount (w5-rng-let-env node env) slots cur acc)
+      :else acc)))
+
 ;; ── locals collection (for the frame) ────────────────────────────────
 ;; Walk the whole tree threading env; record [slot type] for every let/loop
 ;; binding (loop types via the same JOIN as emission → frame == emit).
@@ -3202,7 +3305,7 @@
       (= tn 0x4e4c5020)
       (let [nb  (nbinds node)
             mts (w5-loop-mts node env)
-            e2  (w5-loop-env node env mts)
+            e2  (w5-rng-loop-env node env)
             a1  (loop [i 0 a acc]
                   (if (< i nb) (recur (inc i) (-vconj a (-v2 (ir-bind-slot node i) (-vnth mts i)))) a))
             a2  (loop [i 0 a a1]
@@ -3290,7 +3393,8 @@
 
 (declare w5-rung-mt w5-rung-scan w5-emit-rung w5-emit-test w5-emit-test-node w5-rung-let-mt w5-emit-rung-let w5-let-env
          w5-char-code-at? w5-emit-rung-charcode w6-call-pure? w5-i32-scratch w5-emit-guard-test-one
-         w5-loop-rung-mt w5-emit-loop-at w5-ah-noreturn-callee? w5-charcode-dispatch-str?)
+         w5-loop-rung-mt w5-emit-loop-at w5-ah-noreturn-callee? w5-charcode-dispatch-str?
+         w5-emit-rung-scan16 w5-body-scan16?)
 ;; ══ THE UNBOXED RUNG (L12 round 8, C4: a 64-bit integer rung, and its Double twin) ═════════════════════════════════════
 ;; A user namespace's number is a boxed Long or Double (vs/docs/semantics.md, the numeric tower): every `+` `<` `inc` is a call into
 ;; the checked tower (vs.core/num-*, analyzer.vs num-core-name) over boxed operands and answers a fresh box — P1-P6 ran 11.6x-29.9x the
@@ -3383,8 +3487,14 @@
     (= nm "mmap/i32!") 50 (= nm "mmap/store-i32!") 51 (= nm "mmap/u8!") 52 (= nm "mmap/u16!") 53
     (= nm "mmap/i64!") 54 (= nm "mmap/store-i64!") 55
     (= nm "vs.core/rt-field") 60 (= nm "vs.core/rt-field2") 61
+    (and (= nm "vs.core/rt-addr") (w5-f5?)) 68
+    (= nm "vs.core/rt-scan16") 69   ;; OP69 (W9 Phase F): the vector scan — ungated, a new op with no legacy shape riding it
     (= nm "java.lang.Long/numberOfTrailingZeros") 35 (= nm "java.lang.Long/bitCount") 36
     (= nm "java.lang.Long/numberOfLeadingZeros") 37
+    ;; THE LENGTH READ IN THE RUNG (F3h, ported from claude/upbeat-dijkstra-yu8lmo, where it was 65 — renumbered 67 by c-speed
+    ;; PLAN.md §2.0's one op table: 65 / 66 are num-min / num-max): a program's `count` (vs.core/char-count in a text namespace,
+    ;; analyzer.vs text-core-name)
+    (and (or (= nm "vs.core/char-count") (= nm "vs.core/count")) (w5-f3h?)) 67
     (< (count nm) 13) 0
     (not (= (subs nm 0 12) "vs.core/num-")) 0
     :else (cond (= nm "vs.core/num-add") 1 (= nm "vs.core/num-sub") 2 (= nm "vs.core/num-mul") 3
@@ -3400,6 +3510,8 @@
                 (= nm "vs.core/num-ushr") 28 (= nm "vs.core/num-bnot") 29
                 (= nm "vs.core/num-long") 32 (= nm "vs.core/num-uint") 33 (= nm "vs.core/num-umul-int") 34
                 (= nm "vs.core/num-rem") 62 (= nm "vs.core/num-quot") 63 (= nm "vs.core/num-mod") 64
+                ;; F3d: THE MIN / MAX IN THE RUNG — 65 num-min · 66 num-max (c-speed PLAN.md §2.0's op table), two longs only
+                (and (= nm "vs.core/num-min") (w5-f3d?)) 65 (and (= nm "vs.core/num-max") (w5-f3d?)) 66
                 :else 0)))
 (defn w5-rung-op [node]
   (if (= (ir-type-key node) 0x4e43414c) (w5-rung-opname (uni-callee-name node)) 0))
@@ -3435,16 +3547,23 @@
       (= op 0) -1
       (= op 30) (if (w5-dbl-lit? node) 0xF3 -1)
       (= op 31) (if (w5-dbl-lit? node) 0xF2 -1)           ;; (vs.core/rt-lng-bits hi lo) of two i32 literals: a Long constant past i32
-      (and (>= op 1) (<= op 3)) (if (>= argc 2) (w5-rung-fold-mt node argc env) -1)
+      (and (>= op 1) (<= op 3)) (if (>= argc 1) (w5-rung-fold-mt node argc env) -1)
       (or (= op 4) (= op 5)) (if (= argc 1) (w5-rung-mt (call-arg node 0) env) -1)
       (and (>= op 6) (<= op 8)) (if (= argc 2) (w5-rung-long-n node 2 env) -1)
       (or (= op 9) (= op 10)) (if (= argc 1) (w5-rung-long-n node 1 env) -1)
       (and (>= op 22) (<= op 28)) (if (= argc 2) (w5-rung-long-n node 2 env) -1)   ;; THE BIT OPS IN THE RUNG: two longs
       (= op 29) (if (= argc 1) (w5-rung-long-n node 1 env) -1)
-      (or (= op 32) (= op 33)) (if (= argc 1) (w5-rung-long-n node 1 env) -1)   ;; THE INT CASTS IN THE RUNG: a long
+      (or (= op 32) (= op 33)) (if (= argc 1)                                    ;; THE INT CASTS IN THE RUNG: a long
+                                 (let [r (w5-rung-long-n node 1 env)]
+                                   (if (and (< r 0) (= op 32) (w5-f3f?)) 0xF2 r))   ;; F3f: (long x) of a boxed / Double x, THE LONG BINDING EDGE
+                                 -1)
       (= op 34) (if (= argc 2) (w5-rung-long-n node 2 env) -1)                  ;; ... and two
       (and (>= op 35) (<= op 37)) (if (= argc 1) (w5-rung-long-n node 1 env) -1)   ;; THE BIT COUNTS IN THE RUNG: a long
       (and (>= op 62) (<= op 64)) (if (= argc 2) (w5-rung-long-n node 2 env) -1)   ;; THE DIVISION OPS IN THE RUNG: two longs
+      (or (= op 65) (= op 66)) (if (= argc 2) (w5-rung-long-n node 2 env) -1)      ;; F3d: min / max of two longs (a Double keeps the call: NaN)
+      (= op 67) (if (= argc 1) 0xF2 -1)                                       ;; F3h: a count is always an integer (THE LENGTH READ)
+      (= op 68) (if (= argc 1) 0xF2 -1)                                       ;; OP68: an address is always an integer (rt-addr)
+      (= op 69) (if (= argc 4) (w5-rung-long-n node 4 env) -1)               ;; OP69: scan16 — four longs (base ws we C)
       (and (>= op 40) (<= op 45)) (if (= argc 1) 0xF2 -1)                  ;; a memory arm: its long, whatever its address
       (= op 46) (if (and (= argc 3) (= (w5-rung-mt (call-arg node 1) env) 0xF2) (= (w5-rung-mt (call-arg node 2) env) 0xF2)) 0xF2 -1)
       (= op 47) (if (and (= argc 2) (= (w5-rung-mt (call-arg node 1) env) 0xF2)) 0xF2 -1)
@@ -3456,12 +3575,33 @@
   (if (= (w5-rung-mt node env) 0xF2)
     (let [tn (ir-type-key node)] (or (= tn 0x4e4c4f43) (= tn 0x4e4c4954)))
     false))
+(declare w5-served-long-if?)
 (defn w5-rung-if-mt [node env]
   (let [els (ir-if-else node)]
     (if (nil? els)
       -1
       (let [a (w5-rung-mt (ir-if-then node) env)]
-        (if (< a 0) -1 (if (= a (w5-rung-mt els env)) a -1))))))
+        (if (< a 0)
+          (if (w5-served-long-if? node env) 0xF2 -1)   ;; THE SERVED SHAPE IN THE RUNG (F3h, below)
+          (if (= a (w5-rung-mt els env)) a -1))))))
+;; THE SERVED SHAPE IN THE RUNG (F3h, ported from claude/upbeat-dijkstra-yu8lmo, perf-1brc-revive2 2026-10-26): a program
+;; namespace's `(.charCodeAt s i)` reaches the emitter as analyzer.vs java-served-node's `(if (if (rt-map? s) (get s :vs-type)
+;; false) (vs.interop/invoke s "charCodeAt" i) (.charCodeAt s i))` — a shim instance takes the invoke, any other receiver the
+;; interop. Such an `if` — its else arm a rung long, its then arm vs.interop/invoke — is a rung long: the then arm runs boxed and its
+;; answer is held to a Long (vs.core/rt-long-of, as THE FIELD READ's slow path holds its row's) and read as the long; a shim's
+;; non-Long answer throws there as `+` over it would. MEASURED on that branch (its STATUS 2026-10-26 01:25 ET): a charCodeAt feed
+;; 1,842 ns an iteration boxed, 26 ns through the byte emitter. vs.wasm.backend's d-rung-boxed-long and d-emit-rung's `if` arm are
+;; the twins (the branch's twin spelled its -1 as `(wasm/i64-const "-1")`, a head vs.wasm.encode refuses; this tree's
+;; d-rung-charcode already spells -1 as a bare number)
+(defn w5-served-long-if? [node env]
+  (if (w5-f3h?)
+    (let [th (ir-if-then node)
+          els (ir-if-else node)]
+      (if (and (= (ir-type-key els) 0x4e494e54) (= (ir-type-key th) 0x4e43414c))
+        (and (= (uni-callee-name th) "vs.interop/invoke")
+             (= (w5-rung-mt els env) 0xF2))
+        false))
+    false))
 (defn w5-rung-mt [node env]
   (if (w5-rung-frame? env)
     (let [tn (ir-type-key node)]
@@ -3501,7 +3641,7 @@
         (and (= tn 0x4e43414c) (w5-ah-noreturn-callee? node)) -1
         :else (let [r (w5-rung-mt node env)] (if (w5-rung-type? r) r -2))))))
 (defn w5-loop-rung-mt [node env]
-  (let [r (w5-tail-rung-mt (ir-body node) (w5-loop-env node env (w5-loop-mts node env)))]
+  (let [r (w5-tail-rung-mt (ir-body node) (w5-rng-loop-env node env))]
     (if (w5-rung-type? r) r -1)))
 ;; L24 (the let-as-feed typing): an ELIDED let — its inits and body pure, so it opens no scope and holds nothing — is the
 ;; rung class of its body under its bindings. A `(recur (inc i) (let [a (* i 2) b (+ a 1)] (+ s (- b a))))` feed then types
@@ -3514,11 +3654,35 @@
   (let [r (w5-rung-mt init env)]
     (if (< r 0) (w5-value-mt init env) r)))
 
+;; F3f (c-speed Unit 1): (nil? v) and (reduced? v) of a v the rung classes a number are false — an unboxed long / Double is
+;; neither nil nor a Reduced — so F1's `reduced?` check on a long accumulator folds away. A fused test of constant 0: the operand
+;; is still evaluated raw (its effects and exceptions are its own) and dropped (w5-emit-rung-test / d-rung-test)
+;; OP68 (c-speed U2.2, L-EMIT; EMIT-5: guarded parameters only — the frozen list's wording governs): (int? p) of
+;; a guarded parameter is true — the parameter's rung alias is an unboxed long, an integer of the tower — so a
+;; fused test of constant 1: the operand is still evaluated raw (its effects and exceptions are its own) and
+;; dropped (w5-emit-rung-test / d-rung-test). In VALUE position it stays the row call, whose answer is the
+;; canonical true box — exactly as the nil? fold below stays the call there (w5-call-mt-num's guard).
+(defn w5-rung-intfold? [test env]
+  (if (and (w5-f5?) (= (ir-type-key test) 0x4e43414c) (= (ir-call-argc test) 1))
+    (let [nm (call-core-name test)
+          a (call-arg test 0)]
+      (and (= nm "int?")
+           (= (ir-type-key a) 0x4e4c4f43)
+           (w5-guard-param? env (ir-local-slot a))))
+    false))
+(defn w5-rung-nilfold? [test env]
+  (if (and (w5-f3f?) (= (ir-type-key test) 0x4e43414c) (= (ir-call-argc test) 1))
+    (let [nm (call-core-name test)]
+      (and (or (= nm "nil?") (= nm "reduced?"))
+           (w5-rung-type? (w5-rung-mt (call-arg test 0) env))))
+    false))
 ;; the fused tests (w5-emit-test-node): a compare / sign / parity call over rung operands, a raw 0/1
 (defn w5-rung-test? [test env]
   (if (w5-rung-frame? env)
     (let [op (w5-rung-op test) argc (ir-call-argc test)]
       (cond
+        (w5-rung-nilfold? test env) true
+        (w5-rung-intfold? test env) true
         (and (>= op 11) (<= op 14)) (and (= argc 2) (>= (w5-rung-mt (call-arg test 0) env) 0) (>= (w5-rung-mt (call-arg test 1) env) 0))
         (or (= op 15) (= op 16)) (and (= argc 2) (= (w5-rung-mt (call-arg test 0) env) 0xF2) (= (w5-rung-mt (call-arg test 1) env) 0xF2))
         (and (>= op 17) (<= op 19)) (and (= argc 1) (>= (w5-rung-mt (call-arg test 0) env) 0))
@@ -3545,7 +3709,7 @@
                               (= op 30) (if (w5-dbl-lit? node) 0xF3 -1)
                               (= op 31) (if (w5-dbl-lit? node) 0xF2 -1)
                               (and (>= op 1) (<= op 3))
-                              (if (>= argc 2)
+                              (if (>= argc 1)
                                 (loop [i 0 cls 0xF2]
                                   (if (>= i argc)
                                     cls
@@ -3563,6 +3727,10 @@
                               (= op 34) (if (and (= argc 2) (= (w5-rung-mt-static (call-arg node 0)) 0xF2) (= (w5-rung-mt-static (call-arg node 1)) 0xF2)) 0xF2 -1)
                               (and (>= op 40) (<= op 45)) (if (= argc 1) 0xF2 -1)
                               (or (= op 60) (= op 61)) (if (w5-field-int32? node) 0xF2 -1)
+                              ;; F3d's min / max (the two-long arm of w5-rung-call-mt) and F3h's count, kept in agreement
+                              (or (= op 65) (= op 66)) (if (and (= argc 2) (= (w5-rung-mt-static (call-arg node 0)) 0xF2) (= (w5-rung-mt-static (call-arg node 1)) 0xF2)) 0xF2 -1)
+                              (= op 67) (if (= argc 1) 0xF2 -1)
+                              (= op 68) (if (= argc 1) 0xF2 -1)
                               :else -1)))
       (= tn 0x4e494620) (if (nil? (ir-if-else node))
                           -1
@@ -3596,7 +3764,7 @@
 
 ;; a vs.core/num-* op (1..29, 32..34) — what makes a frame a rung frame (w5-rung-scan mode 1) and what consumes its operands
 ;; (w5-guard-scan); the literals 30 / 31, the memory arms and the field reads ride a rung frame something else made
-(defn w5-rung-num-op? [o] (or (and (> o 0) (< o 30)) (and (>= o 32) (<= o 37))))
+(defn w5-rung-num-op? [o] (or (and (> o 0) (< o 30)) (and (>= o 32) (<= o 37)) (= o 65) (= o 66)))   ;; F3d: min / max are num ops
 ;; the frame scan. mode 1: a vs.core/num-* op (1..21) is called · mode 2: a veto — a language-intrinsic numeric call (the corpus's own
 ;; arithmetic, which these rows would change the typing of) or a set! of a local (a rung local has no boxed value to assign).
 ;; An IRFn is its own root, so a closure's body is not this frame's.
@@ -3650,6 +3818,44 @@
 (defn w5-body-rung-frame? [f]
   (let [b (ir-body f)]
     (if (w5-rung-scan b 1) (not (w5-rung-scan b 2)) false)))
+;; VS_RUNG=why: what vetoes a frame that calls a rung op (w5-rung-scan mode 2, named) — the core name of the first
+;; language-intrinsic numeric call that is not a static rung test, or `set!-local`
+(declare w5-why-veto)
+(defn w5-why-veto-seq [c]
+  (let [k (ir-count c)]
+    (loop [j 0] (if (>= j k) nil (let [r (w5-why-veto (ir-nth c j))] (if (nil? r) (recur (inc j)) r))))))
+(defn w5-why-veto-kids [node tk]
+  (let [nn (w7i-node-ref-count tk)
+        hit (loop [i 0]
+              (if (>= i nn)
+                nil
+                (let [c (ir-get node (w7i-node-ref tk i))
+                      r (if (nil? c) nil (w5-why-veto c))]
+                  (if (nil? r) (recur (inc i)) r))))]
+    (if (nil? hit)
+      (let [sn (w7i-seq-ref-count tk)]
+        (loop [i 0]
+          (if (>= i sn)
+            nil
+            (let [c (ir-get node (w7i-seq-ref tk i))
+                  r (if (nil? c) nil (w5-why-veto-seq c))]
+              (if (nil? r) (recur (inc i)) r)))))
+      hit)))
+(defn w5-why-veto [node]
+  (if (nil? node)
+    nil
+    (let [tk (ir-type-key node)]
+      (cond
+        (= tk 0) nil
+        (= tk 0x4e464e20) nil
+        (and (= tk 0x4e43414c) (w5-intrinsic-numeric-call? node) (not (w5-rung-test-shape? node))) (call-core-name node)
+        (and (= tk 0x4e534221) (= (ir-type-key (ir-set-bang-target node)) 0x4e4c4f43)) "set!-local"
+        :else (w5-why-veto-kids node tk)))))
+(defn w5-why-frame-check [fn]                       ;; a frame that calls a rung op and is vetoed: RUNG-OFF not-numeric-frame
+  (when (w5-rung-why?)
+    (let [b (ir-body fn)]
+      (when (and (w5-rung-scan b 1) (w5-rung-scan b 2))
+        (w5-why-line "RUNG-OFF" (w5-why-frame fn) (str "not-numeric-frame " (w5-why-veto b)))))))
 
 ;; ── the parameter edge: which parameters are guarded (L12 C4-1b) ────────────────────────────────────────────────────────────────
 ;; A parameter is guarded when the rung would read it UNBOXED somewhere it pays: as a direct operand of a rung op or a fused test at a position the rung
@@ -3786,23 +3992,31 @@
 ;; the frame's env with the guard installed: the mask, and K — only when the rung body's own typing needs no slot-reuse demotion
 ;; (the boxed body's demote marks are in e and apply to both bodies; a collision left over under them leaves the frame unguarded)
 ;; the frame's env guarded by mask / smask, or nil when the rung body's typing would need a slot-reuse demotion
-(defn w5-guard-try [fn e mask smask]
+(defn w5-guard-try-env [fn e1]                     ;; e1 guarded when the rung body's typing under it needs no demotion, else nil
   (let [body (ir-body fn)
-        e1 (w5-env-put (w5-env-put e (w5-guard-mask-key) (- -2 mask)) (w5-guard-smask-key) (- -2 smask))
         rp (w5-collect-pairs body (w5-guard-on e1) (-vempty))]
     (if (= (-vcount (w5-demote-slots-of rp)) 0)
       (w5-env-put e1 (w5-guard-k-key) (- -2 (w5-guard-k-of body (param-count fn))))
       nil)))
+(defn w5-guard-try [fn e mask smask]
+  (let [e1 (w5-env-put (w5-env-put e (w5-guard-mask-key) (- -2 mask)) (w5-guard-smask-key) (- -2 smask))
+        g (if (w5-f3e?) (w5-guard-try-env fn (w5-env-put e1 (w5-rung-undemote-key) 1)) nil)]   ;; F3e: the rung body's own typing first
+    (if (nil? g) (w5-guard-try-env fn e1) g)))
 ;; both masks; when the string bits' typing collides (a char code long in one let, a box in a sibling that reuses its slot — MEASURED,
 ;; .work/l24/loopx/e3.vs: the frame fell to unguarded, 6,334 -> 9,971 ms), the long parameters alone, as before the string edge
 (defn w5-guard-install [fn e]
   (let [mask (w5-guard-params fn) smask (w5-guard-sparams fn)]
+    (when (and (w5-rung-why?) (= mask 0) (= smask 0) (contains-recur fn))   ;; VS_RUNG=why: no parameter is guarded under a fn-level recur
+      (w5-why-line "RUNG-OFF" (w5-why-frame fn) "fn-recur"))
     (if (and (= mask 0) (= smask 0))
       e
-      (let [g (w5-guard-try fn e mask smask)]
+      (let [g (w5-guard-try fn e mask smask)
+            g2 (if (and (nil? g) (> smask 0) (> mask 0)) (w5-guard-try fn e mask 0) nil)]
+        (when (and (w5-rung-why?) (nil? g))                ;; the rung body's typing needs a demotion of its own: unguarded (or longs only)
+          (w5-why-line "RUNG-OFF" (w5-why-frame fn) (if (nil? g2) "demote-collision" "demote-collision string-edge-dropped")))
         (cond
           (not (nil? g)) g
-          (and (> smask 0) (> mask 0)) (let [g2 (w5-guard-try fn e mask 0)] (if (nil? g2) e g2))
+          (not (nil? g2)) g2
           :else e)))))
 ;; a guarded frame's pairs: the boxed body's, then the rung body's, each slot shifted by K (its copy of the local range)
 (defn w5-guard-pairs [fn env pairs]
@@ -4293,9 +4507,6 @@
 ;; NO machine type → every non-bool binding is byte-identical (fixed-point safe).
 (defn w5-boolmark [slot] (- -4000000 slot))
 (defn w5-boolmark-kind [env slot] (w5-env-get env (w5-boolmark slot)))
-;; the KIND (0 = not a nilbool init) of a binding init that lowers to a RAW i32.
-(defn w5-bool-init-kind [init]
-  (if (w5-nilbool-node? init) (if (w5-nil-literal? init) 2 1) 0))
 ;; the marked bool KIND for an IRLocal node (0 = not a marked bool-local).
 ;; NB: w5-env-get defaults to 0x7f for an ABSENT slot, so a bare read cannot
 ;; stand in for "marked" — accept only the two stamped kinds (1=bool, 2=nil).
@@ -4335,14 +4546,19 @@
 ;; (boolbox-abi), so every other lowering is byte-identical. MEASURED before the
 ;; change (vs/docs/bool-box-census.md): no box_i32 call in the corpus's own uni
 ;; modules boxes a raw nil/bool.
+(declare w5-nilbool-kind)   ;; mutually recursive with w5-let-boolmark-env (an IRLet init's kind is its body's under its marks)
 (defn w5-let-boolmark-env [node env]
   (let [nb (nbinds node)]
     (loop [i 0 e env]
       (if (< i nb)
         (let [slot (ir-bind-slot node i) init (bind-init node i)
               mt   (w5-binding-mt init slot e)
-              bk   (let [d (w5-bool-init-kind init)]
-                     (if (> d 0) d (w5-boollocal-kind e init)))
+              bk   (w5-nilbool-kind init e)   ;; a nilbool node, a marked local, OR the tail of a let / do / if init: THE INLINER
+                                             ;; puts a callee's `(let [b (neg? 5)] b)` where its call stood, and the caller's
+                                             ;; binding of that let lost the mark — `(let [v (g9)] v)` boxed v with box_i32 and
+                                             ;; read the INT 0 (MEASURED, c-speed Unit 1's relink 2026-11-06: gap_value_def_test
+                                             ;; `(false? (g9))`; u1/reds/gap_value_def/hi.vs). The marked-local and direct-node
+                                             ;; answers are w5-nilbool-kind's first two arms, so every other binding is unchanged
               e1   (w5-env-put e slot mt)
               e1b  (if (and (= mt 0x7f) (> bk 0)) (w5-env-put e1 (w5-boolmark slot) bk) e1)]
           (recur (inc i) (if (w5-typekey-call? init) (w5-env-put e1b (w5-typekey-marker slot) 1) e1b)))
@@ -4399,6 +4615,16 @@
 (defn w5-op [mb b] (vs.jit.wasm-builder/wasm-buffer-byte mb b))
 (defn w5-i64-const [mb n] (vs.jit.wasm-builder/wasm-buffer-byte mb 0x42) (vs.jit.wasm-builder/wasm-buffer-sleb mb n))
 (defn w5-rung-s [mb k] (+ (+ (numbox-scratch mb) 2) k))
+(defn w5-op-fd [mb sub]
+  ;; one 0xfd-prefixed SIMD opcode: the prefix byte, then the sub-opcode (every sub-opcode
+  ;; in use is < 128, so the uleb the encoder writes and this raw byte agree)
+  (w5-op mb 0xfd) (w5-op mb sub))
+(defn w5-v128-local [mb env]
+  ;; the scan16 rung's v128 local index: the LAST local of a rung frame that uses scan16,
+  ;; appended after the scope locals by -wuni-local-bytes-from. numbox(0) truthiness(1)
+  ;; rung s0..s2(2..4) — so numbox+5, then the guards, the arg-holds and the scope locals
+  ;; in layout order. wasm/backend.vs's d-rung-scan16 reads the same index through here.
+  (+ (+ (numbox-scratch mb) 5) (w5-guard-count env) (w5-ah-k env) (w5-sc-k env)))
 
 ;; the value of local w (type et: 0xF2 long, 0xF3 dbl) as a slab offset. A long: r.bi when it round-trips through i32, else
 ;; vs.core/rt-lng-bits over its two words' r.bi boxes; a Double: r.bf then vs.core/num-double. No scratch: the local is re-read.
@@ -4495,6 +4721,456 @@
 ;; [a b] (i64 · i64) on the stack -> the checked result (i64). op 1 add · 2 sub · 3 mul (ks kv: its i32 literal, w5-mul-k-side). On
 ;; overflow the operands are boxed and the SAME checked row (the node's own callee leaf) is called — sargc 2 over both (+ - *), 1 over
 ;; a alone (inc dec, whose b is the constant 1): it throws the tower's ArithmeticException, so the call is followed by `unreachable`.
+;; ── F3r: THE RANGE PROOF (c-speed Unit 1, PLAN.md §2.C F3r) ─────────────────────────────────────────────────────────────────────
+;; A checked long + - * inc dec emits the bare i64 op only when its overflow is impossible; otherwise E1's exact overflow flag stays
+;; (w5-emit-long-checked). The proof is an interval [lo hi] per node, env-free, over the node's own subtree: an i32 literal [k k] ·
+;; a Long literal past i32 (rt-lng-bits) [k k] · mmap/u8 [0 255] · mmap/u16 [0 65535] · mmap/i32, load-i32, unchecked-int
+;; [-2^31 2^31-1] · (.charCodeAt s i) [-1 255] · the bit counts [0 64] · (bit-and x y) with one side proven non-negative [0 its hi] ·
+;; (unsigned-bit-shift-right x c), c a literal: x proven non-negative [lo>>c hi>>c], else [0 2^(64-c)-1] · (bit-shift-right x c) of a
+;; proven x · min / max of two proven · (rem x k), k a non-zero literal, |r| < |k| · + - * inc dec and their unchecked rows over
+;; proven operands. Every interval kept lies in [-2^61, 2^61] (a wider one is unknown), so the compiler's own arithmetic on the bounds
+;; cannot overflow, and a + or - of two kept intervals lies in [-2^62, 2^62]: never an i64 overflow; a * needs both operands in
+;; [-2^31, 2^31]. A local, a parameter, a call the list does not name — and `count`, whose bound PLAN.md admits only for string and
+;; vector lengths, which the IR cannot tell here — is unknown, so the check stays. NOT done here (named in the c-speed Unit 1 report):
+;; the loop-carried cursor / accumulator rule (a binding's interval across recurs), which needs a per-slot interval in the env
+(declare w5-char-code-at?)
+(defn w5-rng-cap [] 2305843009213693952)                       ;; 2^61
+;; the bounds' own min / max. The compiler namespace does not serve clojure.core's `min` / `max` (no corpus form called them
+;; before F3r): a bare (min a b) here ran at emit and threw "min" — `X 4 0 1425 min` for any range-proved op over two known
+;; intervals (u1/reds/rng-minmax). The bounds are longs in [-2^62, 2^62], so a compare and a pick is the whole function
+(defn w5-rng-min [a b] (if (< a b) a b))
+(defn w5-rng-max [a b] (if (> a b) a b))
+(defn w5-rng-mk [lo hi]
+  (if (and (<= lo hi) (>= lo (- 0 (w5-rng-cap))) (<= hi (w5-rng-cap))) [lo hi] nil))
+(defn w5-rng-within? [r b] (if (nil? r) false (and (>= (nth r 0) (- 0 b)) (<= (nth r 1) b))))
+(defn w5-rng-lit [node]                                        ;; an i32 literal's value, else nil
+  (if (w5-lit-i32? node) (ir-lit-int node) nil))
+(defn w5-rng-add [a b]
+  (if (or (nil? a) (nil? b)) nil (w5-rng-mk (+ (nth a 0) (nth b 0)) (+ (nth a 1) (nth b 1)))))
+(defn w5-rng-sub [a b]
+  (if (or (nil? a) (nil? b)) nil (w5-rng-mk (- (nth a 0) (nth b 1)) (- (nth a 1) (nth b 0)))))
+(defn w5-rng-mul [a b]
+  (if (and (w5-rng-within? a 2147483648) (w5-rng-within? b 2147483648))
+    (let [p1 (* (nth a 0) (nth b 0)) p2 (* (nth a 0) (nth b 1)) p3 (* (nth a 1) (nth b 0)) p4 (* (nth a 1) (nth b 1))]
+      (w5-rng-mk (w5-rng-min (w5-rng-min p1 p2) (w5-rng-min p3 p4)) (w5-rng-max (w5-rng-max p1 p2) (w5-rng-max p3 p4))))
+    nil))
+(defn w5-rng-band [a b]
+  (let [pa (if (nil? a) false (>= (nth a 0) 0)) pb (if (nil? b) false (>= (nth b 0) 0))]
+    (cond (and pa pb) [0 (w5-rng-min (nth a 1) (nth b 1))]
+          pa [0 (nth a 1)]
+          pb [0 (nth b 1)]
+          :else nil)))
+;; THE BOUNDS ARE LONGS, AND THE COMPILER'S OWN BIT OPS ARE 32-BIT WORDS (docs/semantics.md: the count modulo 32, the result the
+;; word read signed): `(unsigned-bit-shift-right -1 32)` answered -1 here, so (ushr x 32) of an unknown x read [0 -1], "within"
+;; 2^31, and `(* (ushr x 32) (ushr x 32))` lost its overflow check — rung_range_test ushr32-sq answered -8589934591 on the
+;; 2026-11-06 relink (u1/relink/tests/rung_range.log). Every bound here is computed with + - * and compares only:
+;; 2^k by a loop of doublings, and a shift of a proven interval by the SOUND widening [min lo 0, max hi 0] (a right shift
+;; moves a value toward 0, never past its own bound), which keeps the proof exact where it mattered (an unknown x under
+;; (ushr x c): [0 2^(64-c)-1]) and never narrower than the truth
+(defn w5-rng-pow2 [k]                                          ;; 2^k for k in [0 62], by doublings
+  (loop [i k v 1] (if (> i 0) (recur (dec i) (* v 2)) v)))
+(defn w5-rng-pow10 [k]                                         ;; F3r' (W4 R6/P1): 10^k for k in [0 18], by tens; nil outside
+  (if (or (< k 0) (> k 18)) nil (loop [i k v 1] (if (> i 0) (recur (dec i) (* v 10)) v))))
+(defn w5-rng-shl [a c]                                         ;; F3r' (W4 R7): (bit-shift-left a c), c a literal in [0 63]:
+  (if (or (nil? a) (nil? c) (< c 0) (> c 63))                 ;; multiplication by [2^c 2^c] via w5-rng-pow2; w5-rng-mul's
+    nil                                                        ;; own 2^31 gate keeps the wide cases unknown, never wrong
+    (w5-rng-mul a [(w5-rng-pow2 c) (w5-rng-pow2 c)])))
+(defn w5-rng-shr-widen [a]                                     ;; a right shift of a proven interval: toward 0, never past a bound
+  [(w5-rng-min (nth a 0) 0) (w5-rng-max (nth a 1) 0)])
+(defn w5-rng-ushr [a c]
+  (if (or (nil? c) (< c 1) (> c 63))
+    nil
+    (if (and (not (nil? a)) (>= (nth a 0) 0))
+      (w5-rng-shr-widen a)
+      (if (>= c 3) [0 (dec (w5-rng-pow2 (- 64 c)))] nil))))
+(defn w5-rng-shr [a c]
+  (if (or (nil? a) (nil? c) (< c 0) (> c 63)) nil (w5-rng-shr-widen a)))
+(defn w5-rng-rem [a k]
+  (if (or (nil? k) (= k 0))
+    nil
+    (let [m (- (if (< k 0) (- 0 k) k) 1)]
+      (if (and (not (nil? a)) (>= (nth a 0) 0)) [0 (w5-rng-min (nth a 1) m)] [(- 0 m) m]))))
+(defn w5-rng-wparse [node env]                                ;; F3r' (W4 P1, jit analysis only): (vs.core/rt-wparse s from to),
+  (let [d (w5-rng-sub (w5-rng-env (call-arg node 2) env)      ;; argc 3: the result is the integer the window [from to) spells,
+              (w5-rng-env (call-arg node 1) env))]            ;; so |result| <= 10^d - 1 for d = (to - from).hi when d <= 18
+    (if (or (nil? d) (> (nth d 1) 18))
+      nil
+      (let [p (w5-rng-pow10 (nth d 1))]
+        (w5-rng-mk (- 0 (dec p)) (dec p))))))
+(defn w5-rng-call-env [node env]
+  (let [op (w5-rung-op node) argc (ir-call-argc node)]
+    (cond
+      (and (= (call-core-name node) "vs.core/rt-wparse") (= argc 3)) (w5-rng-wparse node env)
+      (= op 0) nil
+      (= op 31) (if (w5-dbl-lit? node)                        ;; (rt-lng-bits hi lo): hi the high word signed, lo the low word as an
+                  (let [hi (ir-lit-int (call-arg node 0))     ;; i32 (program_runtime.vs litbits) — rebuilt with arithmetic, never the
+                        lo (ir-lit-int (call-arg node 1))]     ;; 32-bit bit ops (the first draft's bit-or / shift-left read
+                    (w5-rng-mk (+ (* hi 4294967296) (if (< lo 0) (+ lo 4294967296) lo)) (+ (* hi 4294967296) (if (< lo 0) (+ lo 4294967296) lo))))
+                  nil)
+      (or (= op 40) (= op 41)) (if (= argc 1) [-2147483648 2147483647] nil)
+      (= op 33) (if (= argc 1) [-2147483648 2147483647] nil)
+      (= op 42) (if (= argc 1) [0 255] nil)
+      (= op 43) (if (= argc 1) [0 65535] nil)
+      (and (>= op 35) (<= op 37)) (if (= argc 1) [0 64] nil)
+      (= argc 2)
+      (let [a (w5-rng-env (call-arg node 0) env)]
+        (cond
+          (or (= op 1) (= op 6)) (w5-rng-add a (w5-rng-env (call-arg node 1) env))
+          (or (= op 2) (= op 7)) (w5-rng-sub a (w5-rng-env (call-arg node 1) env))
+          (or (= op 3) (= op 8)) (w5-rng-mul a (w5-rng-env (call-arg node 1) env))
+          (= op 22) (w5-rng-band a (w5-rng-env (call-arg node 1) env))
+          (= op 28) (w5-rng-ushr a (w5-rng-lit (call-arg node 1)))
+          (= op 27) (w5-rng-shr a (w5-rng-lit (call-arg node 1)))
+          (= op 26) (w5-rng-shl a (w5-rng-lit (call-arg node 1)))
+          (= op 62) (w5-rng-rem a (w5-rng-lit (call-arg node 1)))
+          (or (= op 65) (= op 66))
+          (let [b (w5-rng-env (call-arg node 1) env)]
+            (if (or (nil? a) (nil? b))
+              nil
+              (if (= op 65)
+                [(w5-rng-min (nth a 0) (nth b 0)) (w5-rng-min (nth a 1) (nth b 1))]
+                [(w5-rng-max (nth a 0) (nth b 0)) (w5-rng-max (nth a 1) (nth b 1))])))
+          :else nil))
+      (= argc 1)
+      (cond
+        (or (= op 4) (= op 9)) (w5-rng-add (w5-rng-env (call-arg node 0) env) [1 1])
+        (or (= op 5) (= op 10)) (w5-rng-sub (w5-rng-env (call-arg node 0) env) [1 1])
+        :else nil)
+      :else nil)))
+(defn w5-rng-call [node] (w5-rng-call-env node nil))
+(defn w5-rng-env [node env]                                   ;; w5-rng over an env: an IRLocal answers its CARRIED interval
+  (let [tn (ir-type-key node)]                                ;; (W4 R0-R2: the three negative keys in w5-rng-env-get)
+    (cond
+      (= tn 0x4e4c4954) (let [v (w5-rng-lit node)] (if (nil? v) nil [v v]))
+      (= tn 0x4e494e54) (if (w5-char-code-at? node) [-1 255] nil)
+      (= tn 0x4e4c4f43) (w5-rng-env-get env (ir-local-slot node))
+      (= tn 0x4e43414c) (w5-rng-call-env node env)
+      :else nil)))
+(defn w5-rng [node] (w5-rng-env node nil))
+
+;; ── F3r' (W4): LOOP-CARRIED INTERVALS ──────────────────────────────────────────────────────────────────────
+;; R0 (storage): a loop binding slot s < 1000000 carries its interval in the env under three keys no real slot
+;; or type key can equal: lo at (- -30000000 s), hi at (- -31000000 s), presence (1) at (- -32000000 s). Slots
+;; at or past 1000000 get no interval: unknown, never wrong. Every rule is behind w5-f3r? (the consults delegate
+;; with a nil env when it is clear, and w5-rng-loop-env is w5-loop-env then), so the off state is byte-identical.
+(defn w5-rng-lo-key [s] (- -30000000 s))
+(defn w5-rng-hi-key [s] (- -31000000 s))
+(defn w5-rng-has-key [s] (- -32000000 s))
+(defn w5-rng-env-get [env slot]                                ;; the slot's carried interval, or nil
+  (if (or (nil? env) (>= slot 1000000))
+    nil
+    (if (= (w5-env-get env (w5-rng-has-key slot)) 1)
+      [(w5-env-get env (w5-rng-lo-key slot)) (w5-env-get env (w5-rng-hi-key slot))]
+      nil)))
+(defn w5-rng-env-put [env slot r]                              ;; env + slot's interval (r non-nil); the env's
+  (if (and (>= (nth r 0) -2147483648) (<= (nth r 0) 2147483647) ;; frame slots are i32 words, so an interval
+           (>= (nth r 1) -2147483648) (<= (nth r 1) 2147483647)) ;; whose bounds leave i32 range is NOT
+    (w5-env-put (w5-env-put (w5-env-put env (w5-rng-lo-key slot) (nth r 0)) (w5-rng-hi-key slot) (nth r 1))
+                (w5-rng-has-key slot) 1)
+    env))                                                      ;; stored: unknown, never wrong (R0's rule)
+(defn w5-rng-env-replace [env slot r]                          ;; env with slot's interval REPLACED by r (nil
+  (let [n (-vcount env)                                        ;; removes): narrowing must replace, not append —
+        lk (w5-rng-lo-key slot) hk (w5-rng-hi-key slot) pk (w5-rng-has-key slot)]  ;; w5-env-get answers FIRST
+    (let [e (loop [i 0 out (-vempty)]
+              (if (< i n)
+                (let [k (-vnth env i)]
+                  (if (or (= k lk) (= k hk) (= k pk))
+                    (recur (+ i 2) out)
+                    (recur (+ i 2) (-vconj (-vconj out k) (-vnth env (+ i 1))))))
+                out))]
+      (if (nil? r) e (w5-rng-env-put e slot r)))))
+(defn w5-rng-union [a b] (if (or (nil? a) (nil? b)) nil (w5-rng-mk (w5-rng-min (nth a 0) (nth b 0)) (w5-rng-max (nth a 1) (nth b 1)))))
+(defn w5-rng-subset? [a b] (and (not (nil? a)) (not (nil? b)) (>= (nth a 0) (nth b 0)) (<= (nth a 1) (nth b 1))))
+(defn w5-rng-let-env [node env]                                ;; R2's IRLet walk: the let's bindings at their
+  (let [nb (nbinds node)]                                      ;; inits' intervals (no interval REMOVES any stale
+    (loop [i 0 e env]                                          ;; keys for the slot — slots are reused)
+      (if (< i nb)
+        (recur (inc i) (w5-rng-env-replace e (ir-bind-slot node i) (w5-rng-env (bind-init node i) e)))
+        e))))
+;; R4 (narrowing): (op slot B) with B proven: <: then hi := min(hi, B.hi - 1), else lo := max(lo, B.lo);
+;; <=: then hi := B.hi, else lo := B.lo + 1; > / >= mirror. A failed mk means NO narrowing, never unknown.
+(defn w5-rng-narrow-one [env slot B op then?]
+  (let [cur (w5-rng-env-get env slot)]
+    (if (or (nil? cur) (nil? B))
+      env
+      (let [lo (nth cur 0) hi (nth cur 1)
+            r (cond
+                (= op 11) (if then? (w5-rng-mk lo (w5-rng-min hi (- (nth B 1) 1))) (w5-rng-mk (w5-rng-max lo (nth B 0)) hi))
+                (= op 13) (if then? (w5-rng-mk lo (w5-rng-min hi (nth B 1))) (w5-rng-mk (w5-rng-max lo (+ (nth B 0) 1)) hi))
+                (= op 12) (if then? (w5-rng-mk (w5-rng-max lo (+ (nth B 0) 1)) hi) (w5-rng-mk lo (w5-rng-min hi (nth B 1))))
+                (= op 14) (if then? (w5-rng-mk (w5-rng-max lo (nth B 0)) hi) (w5-rng-mk lo (w5-rng-min hi (- (nth B 1) 1))))
+                :else nil)]
+        (if (nil? r) env (w5-rng-env-replace env slot r))))))
+(defn w5-rng-narrow [env test then?]
+  (if (and (= (ir-type-key test) 0x4e43414c) (= (ir-call-argc test) 2))
+    (let [op (w5-rung-op test) a0 (call-arg test 0) a1 (call-arg test 1)]
+      (if (and (>= op 11) (<= op 14))
+        (let [l0 (= (ir-type-key a0) 0x4e4c4f43) l1 (= (ir-type-key a1) 0x4e4c4f43)
+              sw (cond (= op 11) 12 (= op 12) 11 (= op 13) 14 :else 13)]
+          (cond
+            (and l0 l1) (w5-rng-narrow-one (w5-rng-narrow-one env (ir-local-slot a0) (w5-rng-env a1 env) op then?)
+                                           (ir-local-slot a1) (w5-rng-env a0 env) sw then?)
+            l0 (w5-rng-narrow-one env (ir-local-slot a0) (w5-rng-env a1 env) op then?)
+            l1 (w5-rng-narrow-one env (ir-local-slot a1) (w5-rng-env a0 env) sw then?)
+            :else env))
+        env))
+    env))
+;; the collector's per-binding accumulator: a vector of bcount elements — 0 = no feed yet, false = poisoned
+;; (a non-identity feed came back nil: R2's no-partial-credit), else the joined feed interval so far
+(defn w5-rngs-fill [nb] (loop [i 0 v []] (if (< i nb) (recur (inc i) (conj v 0)) v)))
+(defn w5-rngs-put [v j x]
+  (let [n (-vcount v)] (loop [i 0 out []] (if (< i n) (recur (inc i) (conj out (if (= i j) x (-vnth v i)))) out))))
+(defn w5-rngs-env [slots cur base]                             ;; base env + every non-nil carried interval
+  (let [nb (-vcount cur)]
+    (loop [j 0 e base]
+      (if (< j nb)
+        (let [r (-vnth cur j)] (recur (inc j) (if (nil? r) e (w5-rng-env-put e (-vnth slots j) r))))
+        e))))
+(defn w5-rng-carried-env [node env rngs]                       ;; the loop env (final types) + carried intervals
+  (w5-rngs-env (w5-loop-slots node) rngs (w5-loop-env node env (w5-loop-mts node env))))
+(defn w5-rngs-join [cur acc nb]                                ;; R2's join: seed ∪ feeds; poison or an over-cap
+  (loop [j 0 out []]                                          ;; union leaves the binding UNKNOWN (nil)
+    (if (< j nb)
+      (let [a (-vnth acc j) c (-vnth cur j)]
+        (recur (inc j) (conj out (cond (= a false) nil
+                                         (= a 0) c
+                                         (nil? c) nil
+                                         :else (w5-rng-union c a)))))
+      out)))
+(defn w5-rngs-same? [a b nb]
+  (loop [j 0]
+    (if (< j nb)
+      (let [x (-vnth a j) y (-vnth b j)]
+        (if (or (and (nil? x) (nil? y)) (and (not (nil? x)) (not (nil? y)) (= (nth x 0) (nth y 0)) (= (nth x 1) (nth y 1))))
+          (recur (inc j)) false))
+      true)))
+(defn w5-rngs-widen [cur new nb]                               ;; R3: a still-growing bound goes to ±2^61, once
+  (loop [j 0 out []]
+    (if (< j nb)
+      (let [c (-vnth cur j) w (-vnth new j)]
+        (recur (inc j) (conj out (if (or (nil? c) (nil? w) (and (= (nth c 0) (nth w 0)) (= (nth c 1) (nth w 1))))
+                                     c
+                                     (w5-rng-mk (if (< (nth w 0) (nth c 0)) (- 0 (w5-rng-cap)) (nth c 0))
+                                                (if (> (nth w 1) (nth c 1)) (w5-rng-cap) (nth c 1)))))))
+      out)))
+;; ── R5/R6 rescue: feed-shape walks (tail positions only, no nested-loop descent — the collector's discipline) ──
+(defn w5-rng-tail-if [node]                                    ;; the loop's exit test: the tail IRIf, via do/let
+  (let [tn (ir-type-key node)]
+    (cond (= tn 0x4e494620) node
+          (= tn 0x4e444f20) (let [n (forms-count node)] (if (= n 0) nil (w5-rng-tail-if (forms-nth node (- n 1)))))
+          (= tn 0x4e4c4554) (w5-rng-tail-if (ir-body node))
+          :else nil)))
+(defn w5-rng-has-recur? [node]
+  (let [tn (ir-type-key node)]
+    (cond (= tn 0x4e524543) true
+          (= tn 0x4e494620) (or (w5-rng-has-recur? (ir-if-then node)) (w5-rng-has-recur? (ir-if-else node)))
+          (= tn 0x4e444f20) (let [n (forms-count node)] (if (= n 0) false (w5-rng-has-recur? (forms-nth node (- n 1)))))
+          (= tn 0x4e4c4554) (w5-rng-has-recur? (ir-body node))
+          :else false)))
+(defn w5-rng-feed-step [feed slot]                             ;; a counter feed's step: 0 identity, a literal
+  (cond                                                        ;; step, false = not a counter feed (feeds arrive
+    (and (= (ir-type-key feed) 0x4e4c4f43) (= (ir-local-slot feed) slot)) 0   ;; pre-unwrapped by w5-recur-arg)
+    (= (ir-type-key feed) 0x4e43414c)
+    (let [op (w5-rung-op feed) argc (ir-call-argc feed)]
+      (cond
+        (and (= op 4) (= argc 1) (= (ir-type-key (call-arg feed 0)) 0x4e4c4f43) (= (ir-local-slot (call-arg feed 0)) slot)) 1
+        (and (= op 5) (= argc 1) (= (ir-type-key (call-arg feed 0)) 0x4e4c4f43) (= (ir-local-slot (call-arg feed 0)) slot)) -1
+        (and (or (= op 1) (= op 6)) (= argc 2))
+        (cond (and (= (ir-type-key (call-arg feed 0)) 0x4e4c4f43) (= (ir-local-slot (call-arg feed 0)) slot)) (w5-rng-lit (call-arg feed 1))
+              (and (= (ir-type-key (call-arg feed 1)) 0x4e4c4f43) (= (ir-local-slot (call-arg feed 1)) slot)) (w5-rng-lit (call-arg feed 0))
+              :else false)
+        :else false))
+    :else false))
+(defn w5-rng-feed-steps [node slots j]                         ;; binding j's step over all its feeds: the one
+  (let [tn (ir-type-key node) slot (-vnth slots j)]            ;; nonzero literal step, 0 identity-only,
+    (cond                                                      ;; false when any feed is not a counter feed
+      (= tn 0x4e524543) (w5-rng-feed-step (w5-recur-arg node j) slot)
+      (= tn 0x4e494620)
+      (let [a (w5-rng-feed-steps (ir-if-then node) slots j) b (w5-rng-feed-steps (ir-if-else node) slots j)]
+        (cond (or (= a false) (= b false)) false (and (not (= a 0)) (not (= b 0)) (not (= a b))) false
+              (= a 0) b :else a))
+      (= tn 0x4e444f20) (let [n (forms-count node)] (if (= n 0) 0 (w5-rng-feed-steps (forms-nth node (- n 1)) slots j)))
+      (= tn 0x4e4c4554) (w5-rng-feed-steps (ir-body node) slots j)
+      :else 0)))
+(defn w5-rng-counter-trips [node env slots cur c ec]           ;; R5/R6's counter: binding c closed under R1-R4,
+  (let [gif (w5-rng-tail-if (ir-body node))]                   ;; one literal step, the tail guard a compare
+    (if (nil? gif)                                             ;; against a proven bound B — trips = the count
+      nil                                                      ;; of guard-true values from the seed
+      (let [test (ir-if-test gif)]
+        (if (and (= (ir-type-key test) 0x4e43414c) (= (ir-call-argc test) 2))
+          (let [op0 (w5-rung-op test) a0 (call-arg test 0) a1 (call-arg test 1) slot (-vnth slots c) seed (-vnth cur c)
+                side (cond (and (= (ir-type-key a0) 0x4e4c4f43) (= (ir-local-slot a0) slot)) [op0 (w5-rng-env a1 ec)]
+                           (and (= (ir-type-key a1) 0x4e4c4f43) (= (ir-local-slot a1) slot))
+                           [(cond (= op0 11) 12 (= op0 12) 11 (= op0 13) 14 :else 13) (w5-rng-env a0 ec)]
+                           :else nil)]
+            (if (or (nil? side) (nil? (nth side 1)) (nil? seed))
+              nil
+              (let [op (nth side 0) B (nth side 1) s (w5-rng-feed-steps (ir-body node) slots c)
+                    bad (if (or (= op 11) (= op 13)) (w5-rng-has-recur? (ir-if-else gif)) (w5-rng-has-recur? (ir-if-then gif)))]
+                (if (or (= s false) (= s 0) bad)
+                  nil
+                  (let [T (cond (and (> s 0) (= op 11)) (- (nth B 1) (nth seed 0))
+                                (and (> s 0) (= op 13)) (+ (- (nth B 1) (nth seed 0)) 1)
+                                (and (< s 0) (= op 12)) (- (nth seed 1) (nth B 0))
+                                (and (< s 0) (= op 14)) (+ (- (nth seed 1) (nth B 0)) 1)
+                                :else nil)]
+                    (if (and (not (nil? T)) (> T 0)) T nil))))))
+          nil)))))
+(defn w5-rng-loop-trips [node env slots cur j ec]              ;; the trips of any OTHER closed counter, else nil
+  (let [nb (-vcount cur)]
+    (loop [c 0]
+      (if (< c nb)
+        (if (and (not (= c j)) (not (nil? (-vnth cur c))))
+          (let [T (w5-rng-counter-trips node env slots cur c ec)] (if (nil? T) (recur (inc c)) T))
+          (recur (inc c)))
+        nil))))
+(defn w5-rng-geo-form? [m slot]                                ;; (* j 10) or (* 10 j), j the local of slot
+  (and (= (ir-type-key m) 0x4e43414c) (= (w5-rung-op m) 3) (= (ir-call-argc m) 2)
+       (or (and (= (ir-type-key (call-arg m 0)) 0x4e4c4f43) (= (ir-local-slot (call-arg m 0)) slot)
+                (= (w5-rng-lit (call-arg m 1)) 10))
+           (and (= (ir-type-key (call-arg m 1)) 0x4e4c4f43) (= (ir-local-slot (call-arg m 1)) slot)
+                (= (w5-rng-lit (call-arg m 0)) 10)))))
+(defn w5-rng-geo-feed? [feed slot ec]                          ;; R6's feed: (+ (* j 10) d), d in [0 9], or the
+  (cond                                                        ;; bare product; 0 identity, 1 geo, false else
+    (and (= (ir-type-key feed) 0x4e4c4f43) (= (ir-local-slot feed) slot)) 0
+    (w5-rng-geo-form? feed slot) 1
+    (and (= (ir-type-key feed) 0x4e43414c) (or (= (w5-rung-op feed) 1) (= (w5-rung-op feed) 6)) (= (ir-call-argc feed) 2))
+    (let [a0 (call-arg feed 0) a1 (call-arg feed 1)]
+      (cond (w5-rng-geo-form? a0 slot) (let [d (w5-rng-env a1 ec)] (if (and (not (nil? d)) (>= (nth d 0) 0) (<= (nth d 1) 9)) 1 false))
+            (w5-rng-geo-form? a1 slot) (let [d (w5-rng-env a0 ec)] (if (and (not (nil? d)) (>= (nth d 0) 0) (<= (nth d 1) 9)) 1 false))
+            :else false))
+    :else false))
+(defn w5-rng-geo-feeds? [node slots j ec]                      ;; 1 = a geo feed seen and every feed geo/identity
+  (let [tn (ir-type-key node) slot (-vnth slots j)]
+    (cond
+      (= tn 0x4e524543) (w5-rng-geo-feed? (w5-recur-arg node j) slot ec)
+      (= tn 0x4e494620)
+      (let [a (w5-rng-geo-feeds? (ir-if-then node) slots j ec) b (w5-rng-geo-feeds? (ir-if-else node) slots j ec)]
+        (cond (or (= a false) (= b false)) false (= a 1) 1 :else b))
+      (= tn 0x4e444f20) (let [n (forms-count node)] (if (= n 0) 0 (w5-rng-geo-feeds? (forms-nth node (- n 1)) slots j ec)))
+      (= tn 0x4e4c4554) (w5-rng-geo-feeds? (ir-body node) slots j ec)
+      :else 0)))
+(defn w5-rng-add-feed [feed slot ec]                           ;; R5's feed: (+ j X) / (- j X) / (+ X j) — X's
+  (cond                                                        ;; interval (negated for -), 0 identity, false else
+    (and (= (ir-type-key feed) 0x4e4c4f43) (= (ir-local-slot feed) slot)) 0
+    (and (= (ir-type-key feed) 0x4e43414c) (= (ir-call-argc feed) 2))
+    (let [op (w5-rung-op feed) a0 (call-arg feed 0) a1 (call-arg feed 1)
+          l0 (and (= (ir-type-key a0) 0x4e4c4f43) (= (ir-local-slot a0) slot))
+          l1 (and (= (ir-type-key a1) 0x4e4c4f43) (= (ir-local-slot a1) slot))]
+      (cond
+        (and l0 (or (= op 1) (= op 6))) (let [s (w5-rng-env a1 ec)] (if (nil? s) false s))
+        (and l0 (or (= op 2) (= op 7))) (let [s (w5-rng-env a1 ec)] (if (nil? s) false [(- 0 (nth s 1)) (- 0 (nth s 0))]))
+        (and l1 (or (= op 1) (= op 6))) (let [s (w5-rng-env a0 ec)] (if (nil? s) false s))
+        :else false))
+    :else false))
+(defn w5-rng-add-feeds [node slots j ec]                       ;; R5's S: the union of the feeds' step intervals,
+  (let [tn (ir-type-key node) slot (-vnth slots j)]            ;; 0 = identity-only, false = a non-step feed
+    (cond
+      (= tn 0x4e524543) (w5-rng-add-feed (w5-recur-arg node j) slot ec)
+      (= tn 0x4e494620)
+      (let [a (w5-rng-add-feeds (ir-if-then node) slots j ec) b (w5-rng-add-feeds (ir-if-else node) slots j ec)]
+        (cond (or (= a false) (= b false)) false (= a 0) b (= b 0) a :else (w5-rng-union a b)))
+      (= tn 0x4e444f20) (let [n (forms-count node)] (if (= n 0) 0 (w5-rng-add-feeds (forms-nth node (- n 1)) slots j ec)))
+      (= tn 0x4e4c4554) (w5-rng-add-feeds (ir-body node) slots j ec)
+      :else 0)))
+(defn w5-rng-acc-attempt [node env slots cur j ec]             ;; R5/R6: one attempt for a binding R1-R4 left
+  (let [T (w5-rng-loop-trips node env slots cur j ec) seed (w5-rng-env (bind-init node j) env)]  ;; unknown
+    (if (or (nil? T) (nil? seed))
+      nil
+      (if (and (<= T 18) (= (w5-rng-geo-feeds? (ir-body node) slots j ec) 1))
+        (let [p (w5-rng-pow10 T)] (w5-rng-mk (- 0 (dec p)) (dec p)))   ;; R6: the digit fold's exact bound
+        (let [S (w5-rng-add-feeds (ir-body node) slots j ec)]
+          (if (or (= S false) (= S 0) (nil? S) (not (w5-rng-within? S 2147483648)) (> T 2147483647))
+            nil
+            (let [plo (w5-rng-min 0 (w5-rng-min (* (nth S 0) T) (* (nth S 1) T)))   ;; R5: seed ∪ seed + S×[0 T]
+                  phi (w5-rng-max 0 (w5-rng-max (* (nth S 0) T) (* (nth S 1) T)))
+                  sum (w5-rng-add seed [plo phi])
+                  carried (if (nil? sum) nil (w5-rng-mk (w5-rng-min (nth seed 0) (nth sum 0)) (w5-rng-max (nth seed 1) (nth sum 1))))]
+              (if (or (nil? carried) (nil? (w5-rng-add carried S))) nil carried))))))))  ;; R5's add-check
+(defn w5-rngs-rescue [node env slots cur nb ec]
+  (loop [j 0 out cur]
+    (if (< j nb)
+      (if (nil? (-vnth out j))
+        (let [a (w5-rng-acc-attempt node env slots out j ec)] (recur (inc j) (if (nil? a) out (w5-rngs-put out j a))))
+        (recur (inc j) out))
+      out)))
+(defn w5-loop-rngs [node env]                                  ;; R1-R3 + the R5/R6 rescue: a vector of
+  (if (w5-f3r?)                                                ;; [lo hi] / nil per binding
+    (let [nb (nbinds node) slots (w5-loop-slots node)
+          base (w5-loop-env node env (w5-loop-mts node env))
+          seeds (loop [j 0 v []] (if (< j nb) (recur (inc j) (conj v (w5-rng-env (bind-init node j) env))) v))
+          cap (+ (* 2 nb) 2)
+          run (loop [k 0 cur seeds]
+                (let [acc (w5-collect-recur-rngs (ir-body node) nb (w5-rngs-env slots cur base) slots cur (w5-rngs-fill nb))
+                      new (w5-rngs-join cur acc nb)]
+                  (if (w5-rngs-same? new cur nb) [cur new true]
+                    (if (>= k cap) [cur new false] (recur (inc k) new)))))]
+      (let [cur (nth run 0) new (nth run 1)
+            fin (if (nth run 2)
+                  cur
+                  (let [wid (w5-rngs-widen cur new nb)
+                        acc2 (w5-collect-recur-rngs (ir-body node) nb (w5-rngs-env slots wid base) slots wid (w5-rngs-fill nb))]
+                    (loop [j 0 out []]
+                      (if (< j nb)
+                        (let [a (-vnth acc2 j) w (-vnth wid j)]
+                          (recur (inc j) (conj out (cond (= a false) nil
+                                                           (= a 0) w
+                                                           (w5-rng-subset? a w) w
+                                                           :else nil))))
+                        out))))]
+        (w5-rngs-rescue node env slots fin nb (w5-rngs-env slots fin base))))
+    (loop [j 0 v []] (if (< j (nbinds node)) (recur (inc j) (conj v nil)) v))))
+(defn w5-rng-loop-env [node env]                               ;; the body env: final types + carried intervals
+  (let [mts (w5-loop-mts node env) e (w5-loop-env node env mts)]   ;; (VS_F3r on); plain w5-loop-env off
+    (if (w5-f3r?) (w5-rngs-env (w5-loop-slots node) (w5-loop-rngs node env) e) e)))
+;; ── THE PARAMETER-INTERVAL DOOR (W4 DESIGN §7.3's named escalation, 2026-11-13) ──
+;; F3r' carries intervals inside one body; a parameter enters with none, so every
+;; fact derived from a parameter — scan-rows' rows/nl counters (trip bound = the
+;; caller's end - start), p/lstart/namelen/ntop — stays checked (D's A3 census).
+;; The door: the fn's IR meta carries "rngParams", one entry per parameter —
+;; nil (no fact) or [lo hi], the JOIN of the intervals proven at the def's call
+;; sites. w5-rng-door-env installs each entry under the parameter slot's R0 keys
+;; in the body's entry env; from there the ordinary machinery reads it (loop
+;; seeds via w5-rng-env of the inits, R4 narrowing, R5's counter test). The
+;; storage rules are R0's own: w5-rng-env-put refuses bounds outside i32 (frame
+;; slots are i32 words) and slots >= 1,000,000 are never read back — an interval
+;; that cannot be carried exactly is not carried: unknown, never wrong.
+;; SOUNDNESS CONTRACT: the annotation is a proof, not a hint — its only writer
+;; is compiler code that has joined PROVEN call-site ranges (cspeed ruling
+;; D-1.2: a hint chooses a specialisation, the door test stays; a user-facing
+;; spelling of this key therefore requires the entry guard of W11's typed door
+;; before it may be honored). Gated on VS_F3r like the rest of F3r': off, or no
+;; annotation present, the entry env is the plain param env, byte-identical.
+(defn w5-rng-door-annotation [node]
+  (let [m (ir-get node "meta")]
+    (if (nil? m) nil (get m "rngParams"))))
+(defn w5-rng-door-env [node env]
+  (if (not (w5-f3r?))
+    env
+    (let [ann (w5-rng-door-annotation node)]
+      (if (nil? ann)
+        env
+        (let [n (param-count node) na (count ann)]
+          (loop [i 0 e env]
+            (if (< i n)
+              (let [r (if (< i na) (nth ann i) nil)]
+                (recur (inc i) (if (and (not (nil? r)) (vector? r) (= (count r) 2))
+                                 (w5-rng-env-put e (param-slot node i) r)
+                                 e)))
+              e)))))))
+;; a checked long op (1 add 2 sub 3 mul over two operands · 4 inc 5 dec) whose overflow THE RANGE PROOF rules out
+(defn w5-range-safe-env? [node env]                            ;; F3r': the consult over an env — a loop body's
+  (if (w5-f3r?)                                                ;; checked op is bare when the CARRIED intervals
+    (let [op (w5-rung-op node) argc (ir-call-argc node)]       ;; rule overflow out, not only subtree intervals
+      (cond
+        (and (= argc 2) (or (= op 1) (= op 2)))
+        (and (w5-rng-within? (w5-rng-env (call-arg node 0) env) (w5-rng-cap)) (w5-rng-within? (w5-rng-env (call-arg node 1) env) (w5-rng-cap)))
+        (and (= argc 2) (= op 3))
+        (and (w5-rng-within? (w5-rng-env (call-arg node 0) env) 2147483648) (w5-rng-within? (w5-rng-env (call-arg node 1) env) 2147483648))
+        (and (= argc 1) (or (= op 4) (= op 5))) (w5-rng-within? (w5-rng-env (call-arg node 0) env) (w5-rng-cap))
+        :else false))
+    false))
+(defn w5-range-safe? [node] (w5-range-safe-env? node nil))
 (defn w5-emit-long-checked [mb node op sargc ks kv]
   (let [s0 (w5-rung-s mb 0) s1 (w5-rung-s mb 1) s2 (w5-rung-s mb 2) noff (-wcoff node)]
     (if (< noff 0)
@@ -4521,7 +5197,11 @@
 (defn w5-emit-fold-step [mb node env op acc a ci i]
   (cond
     (and (= acc 0xF2) (= ci 0xF2)) (let [ks (w5-mul-k-side node op i)]
-                                     (w5-emit-rung mb a env 0xF2) (w5-emit-long-checked mb node op 2 ks (w5-mul-k node i ks)) 0xF2)
+                                     (w5-emit-rung mb a env 0xF2)
+                                     (if (w5-range-safe-env? node env)          ;; F3r': overflow ruled out — the bare i64 op
+                                       (w5-op mb (cond (= op 1) 0x7c (= op 2) 0x7d :else 0x7e))
+                                       (w5-emit-long-checked mb node op 2 ks (w5-mul-k node i ks)))
+                                     0xF2)
     (= acc 0xF2) (do (w5-op mb 0xb9) (w5-emit-rung mb a env 0xF3) (w5-emit-dbl-op mb op) 0xF3)
     (= ci 0xF2) (do (w5-emit-rung mb a env 0xF2) (w5-op mb 0xb9) (w5-emit-dbl-op mb op) 0xF3)
     :else (do (w5-emit-rung mb a env 0xF3) (w5-emit-dbl-op mb op) 0xF3)))
@@ -4534,11 +5214,29 @@
           (recur (inc i) (w5-emit-fold-step mb node env op acc a (w5-rung-mt a env) i)))
         acc))))
 ;; inc (op 4) / dec (op 5): a +/- the constant 1 — checked for a long, a plain f64.add / f64.sub of 1.0 for a Double
+;; unary minus (op 2 at argc 1): 0 - x, checked for a long (n_neg mode 0's overflow throw on
+;; Long/MIN_VALUE), f64-neg for a Double — the rung form of prog:vs.core/num-sub/1
+;; (LOOPCALL lane, DIAGNOSIS.md §5 fragment 3; the checked tail is w5-emit-rung-step's own
+;; (w5-emit-long-checked mb node 2 1 -1 0) for op 2, and the stack order — constant 0 first,
+;; operand second — is what w5-emit-long-checked's s0/s1 pops compute as s0 - s1)
+(defn w5-emit-rung-neg [mb node env]
+  (let [a (call-arg node 0) c (w5-rung-mt a env)]
+    (if (= c 0xF2)
+      (do (w5-i64-const mb 0)
+          (w5-emit-rung mb a env c)
+          (if (w5-range-safe-env? node env)
+            (w5-op mb 0x7d)
+            (w5-emit-long-checked mb node 2 1 -1 0)))
+      (do (w5-emit-rung mb a env c) (w5-op mb 0x9a)))
+    c))
 (defn w5-emit-rung-step [mb node env op]
   (let [a (call-arg node 0) c (w5-rung-mt a env)]
     (w5-emit-rung mb a env c)
     (if (= c 0xF2)
-      (do (w5-i64-const mb 1) (w5-emit-long-checked mb node (if (= op 4) 1 2) 1 -1 0))
+      (do (w5-i64-const mb 1)
+          (if (w5-range-safe-env? node env)                            ;; F3r': overflow ruled out — the bare i64 add / sub
+            (w5-op mb (if (= op 4) 0x7c 0x7d))
+            (w5-emit-long-checked mb node (if (= op 4) 1 2) 1 -1 0)))
       (do (vs.jit.wasm-builder/f64-const mb 1.0) (w5-op mb (if (= op 4) 0xa0 0xa1))))
     c))
 ;; the unchecked rows (6 uadd 7 usub 8 umul · 9 uinc 10 udec): bare i64 ops, wrapping
@@ -4570,7 +5268,12 @@
 ;; $il_call), and a copy the rung consumes is unboxed — MEASURED on gen-1 of EM1's stopped chain: `(let [x (unchecked-multiply-int
 ;; (unchecked-int a) (unchecked-int b))] (+ x 1))` in a loop 573 -> 244 ns an iteration; a mix of imul over rotl (rotl's `let` body inside
 ;; the feed) stays the num-* row calls. vs.wasm.backend's d-rung-int is the DSL twin
+(declare w5-emit-rung-int-long w5-emit-rung-long-door)
 (defn w5-emit-rung-int [mb node env op]
+  (if (and (= op 32) (not (= (w5-rung-mt (call-arg node 0) env) 0xF2)))
+    (w5-emit-rung-long-door mb node env)                           ;; F3f: THE LONG BINDING EDGE (below)
+    (w5-emit-rung-int-long mb node env op)))
+(defn w5-emit-rung-int-long [mb node env op]
   (w5-emit-rung mb (call-arg node 0) env 0xF2)
   (cond
     (= op 32) nil
@@ -4650,11 +5353,91 @@
   (w5-i64-const mb 32) (w5-op mb 0x86)
   (vs.jit.wasm-builder/i32-const-int mb (ir-lit-int (call-arg node 1))) (w5-op mb 0xad)
   (w5-op mb 0x84))
+(declare w5-emit-rung-minmax w5-emit-rung-length w5-emit-rung-long-door w5-emit-rung-boxed-long w5-range-safe?)
+(declare w5-emit-rung-addr)
+;; ── OP69: rt-scan16 IN THE RUNG (W9 Phase F; vs.wasm.backend's d-rung-scan16 is its DSL twin) ──
+;; (vs.core/rt-scan16 base ws we C) → the smallest i in ws..we with byte(base+i) = C, else we.
+;; Index discipline throughout (addresses only at the loads): s2 = base, s0 = the cursor i
+;; (and the result), s1 = we, numbox+1 = the i32 bitmask holder, the frame's last local
+;; (w5-v128-local) = the splatted needle vector, hoisted before the loop. The vector loop
+;; steps 16 bytes per load; the tail follows W9 §2.3: an overlapping final window when the
+;; window is at least 16 long (the mask shifted right by the overrun), else a scalar finish.
+;; ws and C are re-emitted in the tail — rung operands are pure proven-long forms, and
+;; re-emission is the w5-emit-nsctx-abs precedent ("recompute, pure").
+(defn w5-emit-rung-scan16 [mb node env]
+  (let [s0 (w5-rung-s mb 0) s1 (w5-rung-s mb 1) s2 (w5-rung-s mb 2)
+        m32 (+ (numbox-scratch mb) 1) vl (w5-v128-local mb env)]
+    (w5-emit-rung mb (call-arg node 0) env 0xF2) (vs.jit.wasm-builder/local-set mb s2)
+    (w5-emit-rung mb (call-arg node 1) env 0xF2) (vs.jit.wasm-builder/local-set mb s0)
+    (w5-emit-rung mb (call-arg node 2) env 0xF2) (vs.jit.wasm-builder/local-set mb s1)
+    (w5-emit-rung mb (call-arg node 3) env 0xF2) (w5-op mb 0xa7) (w5-op-fd mb 15) (vs.jit.wasm-builder/local-set mb vl)
+    (vs.jit.wasm-builder/wasm-buffer-block mb 0x40)                 ;; $done
+    (vs.jit.wasm-builder/wasm-buffer-block mb 0x40)                 ;; $totail
+    (vs.jit.wasm-builder/wasm-buffer-loop mb 0x40)                  ;; $lp
+    (vs.jit.wasm-builder/local-get mb s0) (w5-i64-const mb 16) (w5-op mb 0x7c)
+    (vs.jit.wasm-builder/local-get mb s1) (w5-op mb 0x55) (vs.jit.wasm-builder/wasm-buffer-br-if mb 1)
+    (vs.jit.wasm-builder/local-get mb s2) (vs.jit.wasm-builder/local-get mb s0) (w5-op mb 0x7c) (w5-op mb 0xa7)
+    (w5-op-fd mb 0) (w5-op mb 0) (w5-op mb 0)
+    (vs.jit.wasm-builder/local-get mb vl) (w5-op-fd mb 35) (w5-op-fd mb 100)
+    (vs.jit.wasm-builder/local-tee mb m32) (w5-op mb 0x45)
+    (vs.jit.wasm-builder/wasm-buffer-byte mb 0x04) (vs.jit.wasm-builder/wasm-buffer-byte mb 0x40)
+    (vs.jit.wasm-builder/local-get mb s0) (w5-i64-const mb 16) (w5-op mb 0x7c) (vs.jit.wasm-builder/local-set mb s0)
+    (vs.jit.wasm-builder/wasm-buffer-br mb 1)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/local-get mb s0) (vs.jit.wasm-builder/local-get mb m32) (w5-op mb 0x68) (w5-op mb 0xad) (w5-op mb 0x7c)
+    (vs.jit.wasm-builder/local-set mb s0)
+    (vs.jit.wasm-builder/wasm-buffer-br mb 2)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)                        ;; $lp
+    (vs.jit.wasm-builder/wasm-buffer-end mb)                        ;; $totail
+    (vs.jit.wasm-builder/local-get mb s0) (vs.jit.wasm-builder/local-get mb s1) (w5-op mb 0x53)
+    (vs.jit.wasm-builder/wasm-buffer-byte mb 0x04) (vs.jit.wasm-builder/wasm-buffer-byte mb 0x40)
+    (w5-emit-rung mb (call-arg node 2) env 0xF2) (w5-emit-rung mb (call-arg node 1) env 0xF2) (w5-op mb 0x7d)
+    (w5-i64-const mb 16) (w5-op mb 0x59)
+    (vs.jit.wasm-builder/wasm-buffer-byte mb 0x04) (vs.jit.wasm-builder/wasm-buffer-byte mb 0x40)
+    (vs.jit.wasm-builder/local-get mb s2)
+    (vs.jit.wasm-builder/local-get mb s1) (w5-i64-const mb 16) (w5-op mb 0x7d) (w5-op mb 0x7c) (w5-op mb 0xa7)
+    (w5-op-fd mb 0) (w5-op mb 0) (w5-op mb 0)
+    (vs.jit.wasm-builder/local-get mb vl) (w5-op-fd mb 35) (w5-op-fd mb 100)
+    (vs.jit.wasm-builder/local-set mb m32)
+    (vs.jit.wasm-builder/local-get mb m32)
+    (vs.jit.wasm-builder/local-get mb s0)
+    (vs.jit.wasm-builder/local-get mb s1) (w5-i64-const mb 16) (w5-op mb 0x7d) (w5-op mb 0x7d)
+    (w5-op mb 0xa7) (w5-op mb 0x76)
+    (vs.jit.wasm-builder/local-set mb m32)
+    (vs.jit.wasm-builder/local-get mb m32) (w5-op mb 0x45)
+    (vs.jit.wasm-builder/wasm-buffer-byte mb 0x04) (vs.jit.wasm-builder/wasm-buffer-byte mb 0x40)
+    (vs.jit.wasm-builder/local-get mb s1) (vs.jit.wasm-builder/local-set mb s0)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/local-get mb s0) (vs.jit.wasm-builder/local-get mb m32) (w5-op mb 0x68) (w5-op mb 0xad) (w5-op mb 0x7c)
+    (vs.jit.wasm-builder/local-set mb s0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/wasm-buffer-block mb 0x40)                 ;; $sdone
+    (vs.jit.wasm-builder/wasm-buffer-loop mb 0x40)                  ;; $slp
+    (vs.jit.wasm-builder/local-get mb s0) (vs.jit.wasm-builder/local-get mb s1) (w5-op mb 0x59)
+    (vs.jit.wasm-builder/wasm-buffer-byte mb 0x04) (vs.jit.wasm-builder/wasm-buffer-byte mb 0x40)
+    (vs.jit.wasm-builder/local-get mb s1) (vs.jit.wasm-builder/local-set mb s0)
+    (vs.jit.wasm-builder/wasm-buffer-br mb 2)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/local-get mb s2) (vs.jit.wasm-builder/local-get mb s0) (w5-op mb 0x7c) (w5-op mb 0xa7)
+    (w5-op mb 0x2d) (w5-op mb 0) (w5-op mb 0) (w5-op mb 0xad)
+    (w5-emit-rung mb (call-arg node 3) env 0xF2) (w5-op mb 0x51)
+    (vs.jit.wasm-builder/wasm-buffer-br-if mb 1)
+    (vs.jit.wasm-builder/local-get mb s0) (w5-i64-const mb 1) (w5-op mb 0x7c) (vs.jit.wasm-builder/local-set mb s0)
+    (vs.jit.wasm-builder/wasm-buffer-br mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)                        ;; $slp
+    (vs.jit.wasm-builder/wasm-buffer-end mb)                        ;; $sdone
+    (vs.jit.wasm-builder/wasm-buffer-end mb)                        ;; if (we - ws) >= 16
+    (vs.jit.wasm-builder/wasm-buffer-end mb)                        ;; if i < we
+    (vs.jit.wasm-builder/wasm-buffer-end mb)                        ;; $done
+    (vs.jit.wasm-builder/local-get mb s0)))
+
 (defn w5-emit-rung-call [mb node env]
   (let [op (w5-rung-op node)]
     (cond
       (= op 30) (w5-emit-dbl-lit mb node)
       (= op 31) (w5-emit-lng-lit mb node)
+      (and (= op 2) (= (ir-call-argc node) 1)) (w5-emit-rung-neg mb node env)
       (and (>= op 1) (<= op 3)) (w5-emit-rung-fold mb node env op)
       (or (= op 4) (= op 5)) (w5-emit-rung-step mb node env op)
       (and (>= op 62) (<= op 64)) (w5-emit-rung-divmod mb node env op)
@@ -4664,6 +5447,10 @@
       (and (>= op 35) (<= op 37)) (w5-emit-rung-count mb node env op)
       (and (>= op 40) (<= op 47)) (w5-emit-rung-mmap mb node env op)
       (or (= op 60) (= op 61)) (w5-emit-rung-field mb node env)
+      (or (= op 65) (= op 66)) (w5-emit-rung-minmax mb node env op)   ;; F3d
+      (= op 67) (w5-emit-rung-length mb node env)                     ;; F3h: THE LENGTH READ IN THE RUNG
+      (= op 68) (w5-emit-rung-addr mb node env)                       ;; OP68: rt-addr IN THE RUNG
+      (= op 69) (w5-emit-rung-scan16 mb node env)                     ;; OP69: rt-scan16 IN THE RUNG (W9 Phase F)
       :else (emit-gap))))
 
 ;; ── THE MEMORY ARMS INLINE (L20 C5, HOT-3; vs.wasm.backend's d-rung-mmap is its DSL twin, form for form) ───────────────────────
@@ -4743,21 +5530,37 @@
     (let [op (w5-rung-op node)]
       (and (>= op 50) (<= op 55) (= (ir-call-argc node) 2) (= (w5-rung-mt (call-arg node 1) env) 0xF2)))
     false))
+;; F3c (c-speed Unit 1): a store whose value is a rung long but not a long local or an int literal (w5-rung-simple?) and whose
+;; address is not a proven long computes the value ONCE, raw, into the i64 scratch s0, then stores from s0 on the raw path and
+;; boxes s0 (w5-emit-box-local) on the by-name path — where before the by-name path walked the value again through the boxed
+;; emitter, a num-* row call per operation and a box per result. The value is emitted BEFORE the address is boxed into the i32
+;; scratch t: a value can itself write t (a memory read over a boxed address, w5-emit-rung-mmap; a field slow path), so nothing
+;; may run between `set t` and the reads of t. That reorders the operands, so the spill takes only an address that is a local or a
+;; literal — a read with no effect, whose order no program can observe (review of F3-rung-rules, 2026-11-06)
+(defn w5-store-spill? [node env]
+  (and (w5-f3c?) (not (w5-rung-simple? (call-arg node 1) env))
+       (let [tn (ir-type-key (call-arg node 0))] (or (= tn 0x4e4c4f43) (= tn 0x4e4c4954)))))
 (defn w5-emit-mmap-store [mb node env]
   (let [op (w5-rung-op node) a (call-arg node 0) wide (>= op 54)]
     (if (= (w5-rung-mt a env) 0xF2)
       (do (w5-emit-rung mb a env 0xF2) (w5-op mb 0xa7)
           (w5-emit-mmap-vals-raw mb node env 1 wide) (w5-emit-mmap-store-op mb op))
-      (let [t (w5-mmap-scratch mb) noff (-wcoff node)]
+      (let [t (w5-mmap-scratch mb) noff (-wcoff node) sp (w5-store-spill? node env) s0 (w5-rung-s mb 0)]
         (if (< noff 0)
           (emit-gap)
-          (do (w5-emit-as-boxed mb a env (w6-mt-host))
+          (do (when sp (w5-emit-rung mb (call-arg node 1) env 0xF2) (vs.jit.wasm-builder/local-set mb s0))
+              (w5-emit-as-boxed mb a env (w6-mt-host))
               (vs.jit.wasm-builder/local-set mb t)
               (w5-emit-mmap-addr-test mb t)
               (w5-op mb 0x04) (w5-op mb 0x40)
-              (w5-emit-mmap-addr mb t) (w5-emit-mmap-vals-raw mb node env 1 wide) (w5-emit-mmap-store-op mb op)
+              (w5-emit-mmap-addr mb t)
+              (if sp
+                (do (vs.jit.wasm-builder/local-get mb s0) (when (not wide) (w5-op mb 0xa7)))
+                (w5-emit-mmap-vals-raw mb node env 1 wide))
+              (w5-emit-mmap-store-op mb op)
               (vs.jit.wasm-builder/wasm-buffer-else mb)
-              (vs.jit.wasm-builder/local-get mb t) (w5-emit-mmap-vals-boxed mb node env 1)
+              (vs.jit.wasm-builder/local-get mb t)
+              (if sp (w5-emit-box-local mb s0 0xF2) (w5-emit-mmap-vals-boxed mb node env 1))
               (w5-emit-dcall mb noff (wu-fi-d2)) (vs.jit.wasm-builder/wasm-buffer-drop mb)
               (vs.jit.wasm-builder/wasm-buffer-end mb)))))
     (vs.jit.wasm-builder/i32-const mb 0)
@@ -4804,6 +5607,86 @@
             (vs.jit.wasm-builder/local-set mb t)
             (w5-emit-lng-of mb t)
             (vs.jit.wasm-builder/wasm-buffer-end mb)))))))
+;; ── F3d: THE MIN / MAX IN THE RUNG (c-speed Unit 1; vs.wasm.backend's d-rung-minmax is its DSL twin, form for form) ─────────────
+;; (min a b) 65 · (max a b) 66 over two proven longs (w5-rung-long-n): both operands pushed in order, then set into s1 / s0, and
+;; one `select` — a when a < b (min) / a > b (max), else b: clojure.lang.Numbers' long min / max exactly (equal longs are the same
+;; value). A Double operand, and any other arity, keeps the num-min / num-max row's call (its NaN rule; the variadic fold)
+(defn w5-emit-rung-minmax [mb node env op]
+  (let [s0 (w5-rung-s mb 0) s1 (w5-rung-s mb 1)]
+    (w5-emit-rung mb (call-arg node 0) env 0xF2)
+    (w5-emit-rung mb (call-arg node 1) env 0xF2)
+    (vs.jit.wasm-builder/local-set mb s1) (vs.jit.wasm-builder/local-set mb s0)
+    (vs.jit.wasm-builder/local-get mb s0) (vs.jit.wasm-builder/local-get mb s1)
+    (vs.jit.wasm-builder/local-get mb s0) (vs.jit.wasm-builder/local-get mb s1)
+    (w5-op mb (if (= op 65) 0x53 0x55))                ;; i64.lt_s / i64.gt_s
+    (w5-op mb 0x1b)))                                  ;; select
+;; ── F3h: THE LENGTH READ IN THE RUNG (ported from claude/upbeat-dijkstra-yu8lmo; op 67 here) ──────────────────────────────────────
+;; `(count x)` is a rung producer of class long — its answer is always an integer (a count, or a program exception) — so a loop whose
+;; bound or feed is a `count` keeps its rung locals. The row is called by name over the boxed operand (vs.core/char-count in a program
+;; namespace, analyzer.vs text-core-name: chars over UTF-8) and its answer read as the long (w5-emit-lng-of). MEASURED on that branch
+;; (its STATUS 2026-10-26 01:25 ET): a `(count s)` feed 831 -> 64 ns an iteration. vs.wasm.backend's d-rung-length is the DSL twin
+(defn w5-emit-rung-length [mb node env]
+  (let [t (w5-mmap-scratch mb)
+        noff (-wcoff node)]
+    (if (< noff 0)
+      (emit-gap)
+      (do
+        (w5-emit-as-boxed mb (call-arg node 0) env (w6-mt-host))
+        (w5-emit-dcall mb noff (wu-fi-d1))
+        (vs.jit.wasm-builder/local-set mb t)
+        (w5-emit-lng-of mb t)))))
+;; a boxed node's answer held to a Long (vs.core/rt-long-of) and read as the long — THE SERVED SHAPE's then arm (F3h)
+;; ── OP68: rt-addr IN THE RUNG (c-speed U2.2, L-EMIT) ──────────────────────────────────────────────────────────────────────────────────────
+;; `(vs.core/rt-addr x)` is a rung producer of class long — its answer is x's slab offset as a number (the port row
+;; pm_addr) — so F5's tier-1 key base (+ (rt-addr tab) …) stays on the rung. The row is called by name over the boxed
+;; operand and its answer read as the long, form for form with THE LENGTH READ (op 67). Gated on VS_F5 (EMIT-4): with
+;; the switch off the name is no rung op and the call is the port row it always was.
+(defn w5-emit-rung-addr [mb node env]
+  (let [t (w5-mmap-scratch mb)
+        noff (-wcoff node)]
+    (if (< noff 0)
+      (emit-gap)
+      (do
+        (w5-emit-as-boxed mb (call-arg node 0) env (w6-mt-host))
+        (w5-emit-dcall mb noff (wu-fi-d1))
+        (vs.jit.wasm-builder/local-set mb t)
+        (w5-emit-lng-of mb t)))))
+(defn w5-emit-rung-boxed-long [mb node env]
+  (let [t (w5-mmap-scratch mb)
+        noff (wasm-intern-str "vs.core/rt-long-of")]
+    (if (< noff 0)
+      (emit-gap)
+      (do
+        (w5-emit-as-boxed mb node env (w6-mt-host))
+        (w5-emit-dcall mb noff (wu-fi-d1))
+        (vs.jit.wasm-builder/local-set mb t)
+        (w5-emit-lng-of mb t)))))
+;; ── F3f: THE LONG BINDING EDGE (c-speed Unit 1, operator Q2: "tagged by type at the door") ───────────────────────────────────────
+;; (vs.core/num-long x) — a program's `(long x)`, and a `^long` parameter hint's conversion (analyzer.vs pconvs "long" -> num-long) —
+;; over an operand the rung does not class long is a rung producer: x evaluated boxed into the derived i32 scratch; a Long in i32
+;; ($i32p, w5-emit-guard-test-one) unboxed in place (w5-emit-unbox-q); anything else (a Long past i32, a Double, a BigInt, a Ratio,
+;; nil, a non-number) the num-long row by name over the same box, whose truncation / range check / exception is the tower's, its
+;; answer (a Long) read as the long. Everything downstream of the door is then typed on the rung. vs.wasm.backend's d-rung-long-door
+;; is the DSL twin
+(declare w5-emit-guard-test-one w5-emit-unbox-q)
+(defn w5-emit-rung-long-door [mb node env]
+  (let [t (w5-mmap-scratch mb)
+        noff (-wcoff node)]
+    (if (< noff 0)
+      (emit-gap)
+      (do
+        (w5-emit-as-boxed mb (call-arg node 0) env (w6-mt-host))
+        (vs.jit.wasm-builder/local-set mb t)
+        (w5-emit-guard-test-one mb t)
+        (vs.jit.wasm-builder/if-result mb 0x7e)
+        (w5-emit-unbox-q mb t)
+        (vs.jit.wasm-builder/wasm-buffer-else mb)
+        (vs.jit.wasm-builder/local-get mb t)
+        (w5-emit-dcall mb noff (wu-fi-d1))
+        (vs.jit.wasm-builder/local-set mb t)
+        (w5-emit-lng-of mb t)
+        (vs.jit.wasm-builder/wasm-buffer-end mb)))))
+
 ;; ── THE FIELD READ INLINE (L20 C4, HOT-2; vs.wasm.backend's d-emit-field is its DSL twin, form for form) ───────────────────────────
 ;; (vs.core/rt-field x lay ak kw) and (vs.core/rt-field2 x lay1 ak1 lay2 ak2 kw) — a deftype field's read, compiled against its layouts
 ;; (macros.vs -leg-layout: lay the layout's keyword, ak the field's block offset · 8 + its type code) — are the read itself at the
@@ -5007,7 +5890,9 @@
         (w5-emit-rung-charcode mb (ir-if-else node) env)
         (= tn 0x4e494620) (do (w5-emit-test mb (ir-if-test node) env)
                               (vs.jit.wasm-builder/if-result mb (w6-valtype target))
-                              (w5-emit-rung mb (ir-if-then node) env target)
+                              (if (= (w5-rung-mt (ir-if-then node) env) target)
+                                (w5-emit-rung mb (ir-if-then node) env target)
+                                (w5-emit-rung-boxed-long mb (ir-if-then node) env))   ;; THE SERVED SHAPE IN THE RUNG (F3h): the shim call's answer as the long
                               (vs.jit.wasm-builder/wasm-buffer-else mb)
                               (w5-emit-rung mb (ir-if-else node) env target)
                               (vs.jit.wasm-builder/wasm-buffer-end mb))
@@ -5029,6 +5914,52 @@
                 (recur (inc i) (w5-env-put e slot mt)))
               e))]
     (w5-emit-rung mb (ir-body node) e target)))
+
+;; ── K8 (c-speed U2.1): A RUNG CALL WHERE A SLAB OFFSET IS WANTED ───────────────────────────────────────────────────────────────────
+;; A call of a rung VALUE op — the checked and unchecked arithmetic (1-10), the bit ops (22-29), the int casts and bit counts (32-37),
+;; the division ops and min / max (62-66) — whose class is long or Double (every operand a rung value: a rung local, an int literal, a
+;; guarded parameter in the rung body, a nested rung op) met by the VALUE-position walk (w5-emit-typed-node), i.e. where a slab offset
+;; is wanted: a call's argument (a fn value's u.W<n>, a named call's u.d<n>, an interop operand), an if arm or a loop leaf joined
+;; boxed, a collection item, the frame's tail, a recur feed into a boxed slot. It is emitted raw at its class (w5-emit-rung) and its
+;; ANSWER boxed once (w5-emit-box-rung) — what a let-bound rung local read boxed already is (w5-emit-box-local). Before, the walk
+;; called the num-* row over BOXED operands, so each long operand was boxed for the call: `(f (bit-and i 63) 1)` boxed the counter i,
+;; one 32-B block an iteration from i = 4,096 on (MEASURED, u2/k8/fnval_lap.out call-small: 995,910 class-3 blocks at 10^6 calls,
+;; the inline and direct-defn loops none; u2.1/k8/a_loop.call-small.before.wat: `box-i32` of the i64 local, `num-band/2`, u.W2), and
+;; `(f acc (inc i))` boxed i AND its successor (three boxes a call with the sum's). Kept as calls: the literal constructors (30 / 31:
+;; the row's call IS the box), the memory arms and the field reads (their own boxed-frame arms, THE MEMORY ARMS INLINE / THE FIELD
+;; READ INLINE, are tried first), the length read (67), and F3f's LONG DOOR: `(long x)` (32) over an x the rung does not class long is
+;; a long by the door, not by its operand — raw then boxed it would unbox a Long only to box it again, where the row's call answers
+;; the Long it was handed (core.vs prog--aset-long--3 is such a site). So every op taken here has its class from rung operands.
+;; vs.wasm.backend's d-rung-boxed is the DSL twin, form for form
+(defn w5-rung-boxed-op? [op]
+  (or (and (>= op 1) (<= op 10)) (and (>= op 22) (<= op 29)) (and (>= op 32) (<= op 37)) (and (>= op 62) (<= op 66))))
+(defn w5-rung-boxed? [node env]                       ;; a frame that is no rung frame pays one env read (no callee-name lookup)
+  (if (w5-rung-frame? env)
+    (let [op (w5-rung-op node)]
+      (if (w5-rung-boxed-op? op)
+        (if (w5-rung-type? (w5-rung-mt node env))
+          (if (= op 32) (= (w5-rung-mt (call-arg node 0) env) 0xF2) true)
+          false)
+        false))
+    false))
+;; a rung value of class et on the stack -> a slab offset, as w5-emit-box-local boxes a local: a Double by r.bf then
+;; vs.core/num-double (read once, off the stack); a long set into the i64 scratch s0 and boxed from it — s0 is free here: every
+;; other user of s0 (the checked ops, the division ops, min / max, the int casts, the charcode read, F3c's store spill) sets it only
+;; after its own operands are emitted, and no emission runs between this set and the box's three reads
+(defn w5-emit-box-rung [mb et]
+  (if (= et 0xF3)
+    (let [noff (wasm-intern-str "vs.core/num-double")]
+      (if (< noff 0)
+        (emit-gap)
+        (do (vs.jit.wasm-builder/wasm-buffer-call mb (wh-fi-box-f64))
+            (w5-emit-dcall mb noff (wu-fi-d1)))))
+    (do (vs.jit.wasm-builder/local-set mb (w5-rung-s mb 0))
+        (w5-emit-box-local mb (w5-rung-s mb 0) 0xF2))))
+(defn w5-emit-rung-boxed [mb node env]
+  (let [c (w5-rung-mt node env)]
+    (w5-emit-rung mb node env c)
+    (w5-emit-box-rung mb c)
+    (w6-mt-host)))
 
 ;; the fused tests: operands raw, one compare — a raw i32 0/1. Both long: i64 compare (11 lt 12 gt 13 le 14 ge 15 eq 16 ne); a Double in
 ;; the mix: both operands as f64 (a long converts right after it is pushed), f64 compare. 17 zero? 18 pos? 19 neg? over a long / Double,
@@ -5053,8 +5984,18 @@
       (do (vs.jit.wasm-builder/f64-const mb 0.0)
           (w5-op mb (cond (= op 17) 0x61 (= op 18) 0x64 :else 0x63))))))
 (defn w5-emit-rung-test [mb test env]
-  (let [op (w5-rung-op test)]
-    (if (<= op 16) (w5-emit-rung-cmp mb test env op) (w5-emit-rung-pred mb test env op))))
+  (if (w5-rung-nilfold? test env)                     ;; F3f: nil? / reduced? of a rung number — the operand, dropped, then 0
+    (let [a (call-arg test 0)]
+      (w5-emit-rung mb a env (w5-rung-mt a env))
+      (vs.jit.wasm-builder/wasm-buffer-drop mb)
+      (vs.jit.wasm-builder/i32-const mb 0))
+    (if (w5-rung-intfold? test env)                   ;; OP68: int? of a rung long — the operand, dropped, then 1
+      (let [a (call-arg test 0)]
+        (w5-emit-rung mb a env (w5-rung-mt a env))
+        (vs.jit.wasm-builder/wasm-buffer-drop mb)
+        (vs.jit.wasm-builder/i32-const mb 1))
+      (let [op (w5-rung-op test)]
+        (if (<= op 16) (w5-emit-rung-cmp mb test env op) (w5-emit-rung-pred mb test env op))))))
 
 ;; ── THE CHAR CODE IN THE RUNG (L24 R6, L2) ─────────────────────────────────────────────────────────────────────────────────────────
 ;; (.charCodeAt s i) answers a Long on every path of this platform — the UTF-8 byte of s at byte index i, -1 past either end (MEASURED,
@@ -5417,6 +6358,7 @@
                              (w5-mmap-store? node env) (w5-emit-mmap-store mb node env)   ;; L20 C5: a store arm inline (THE MEMORY ARMS INLINE)
                              (w5-mmap-load? mb node env) (w5-emit-mmap-load mb node env)   ;; L20 C5: a load arm in a boxed frame
                              (w5-field? mb node env) (w5-emit-field mb node env)   ;; L20 C4: a field read inline (THE FIELD READ INLINE)
+                             (w5-rung-boxed? node env) (w5-emit-rung-boxed mb node env)   ;; K8: a rung op where an offset is wanted — raw, its answer boxed once
                              :else (w5-emit-call-ah mb node env))   ;; the call (a self-call, b2: direct self-recursion → call 0, or a named call), its in-flight arguments held across it
       (= tn 0x4e494620)      (w5-emit-if-value mb node env)
       (= tn 0x4e444f20)      (w5-emit-do-value mb node env)
@@ -6942,17 +7884,6 @@
 ;; returns strictly a BOOL block, so the one-word compare is total); the in-slab
 ;; arm is i32.const 0 directly. That drops both the r.bb box call and the
 ;; inline-truthiness decode bytes at every test site.
-;; THE READER SENTINELS have two carriers. In the builder they ride the handle table (the host leg answers, as for a
-;; Cons); in a linked program they are SLAB BLOCKS with a pinned CID (runtime_eof_sentinel / runtime_skip_sentinel /
-;; runtime_splice_wrap: the CID's low word is 0x5e5e5e5e / 0x5c5c5c5c / 0x5b5b5b5b), so the in-slab arm compares that
-;; word instead of answering false. MEASURED with the constant false: at run time the reader never dropped a skipped
-;; form — (read-string "[1 #_2 3]") trapped, an unselected #? stayed in its collection. (Taking the names out of the
-;; arm instead broke the builder: its sentinels are handles, which the plain call's ground row cannot unbox.)
-(defn w5-sentinel-word [cn]
-  (cond (= cn "eof-sentinel?") 1583242846
-        (= cn "skip-sentinel?") 1549556828
-        (= cn "splice-marker?") 1532713819
-        :else 0))
 (defn w5-emit-heapclass-pred-x [mb node env raw?]
   (w6-emit-host-operand mb (call-arg node 0) env)   ;; off  [guard test]
   (vs.jit.wasm-builder/memory-size mb)
@@ -6967,13 +7898,7 @@
     (vs.jit.wasm-builder/i32-const mb -2004318072)         ;; 0x88888888
     (vs.jit.wasm-builder/i32-ne mb))
   (vs.jit.wasm-builder/wasm-buffer-else mb)
-  (let [w (w5-sentinel-word (-wcnm node))]
-    (if (= w 0)
-      (vs.jit.wasm-builder/i32-const mb 0)                 ;; ELSE in-slab: NEVER a JS-heap Cons/LazySeq/Ref
-      (do (w6-emit-host-operand mb (call-arg node 0) env)  ;; a reader sentinel's block: its CID's low word
-          (vs.jit.wasm-builder/i32-load mb 2 0)
-          (vs.jit.wasm-builder/i32-const mb w)
-          (vs.jit.wasm-builder/i32-eq mb))))
+  (vs.jit.wasm-builder/i32-const mb 0)                     ;; ELSE in-slab: NEVER a JS-heap Cons/LazySeq/Ref
   (when (not raw?)
     (vs.jit.wasm-builder/wasm-buffer-call mb (boxbool-fi mb))) ;; → canonical BOOL_FALSE offset
   (vs.jit.wasm-builder/wasm-buffer-end mb)
@@ -7283,7 +8208,8 @@
       ;; a rung-frame compare / predicate in VALUE position: the fused test's raw 0/1 IS the value
       ;; (mirrors w5-call-mt-num's 0x7f arm; a later host crossing canon-boxes it through the boolmark --
       ;; w5-nilbool-node? knows the num-* rows) (boxing Item 1A, F3-bool)
-      (w5-rung-test? node env)
+      ;; (not F3f's nil? / reduced? fold: test position only — w5-call-mt-num's arm, above)
+      (and (w5-rung-test? node env) (not (w5-rung-nilfold? node env)) (not (w5-rung-intfold? node env)))
       (do
         (w5-emit-rung-test mb node env)
         0x7f)
@@ -9409,6 +10335,25 @@
 ;; same call boxes its result (runtime.box-i32 / the num-* row's call) and is not pure: its form opens a scope.
 (defn w5-sc-numeric-call? [node] (or (w5-rung-num-op? (w5-rung-op node)) (w5-ah-numeric-callee? node)))
 (defn w5-sc-rung-call? [node env] (or (w5-rung-type? (w5-rung-mt node env)) (w5-rung-test? node env)))
+;; F3a (c-speed Unit 1): a memory arm allocates nothing and holds nothing where it is the arm's own wasm instruction — a load
+;; (40-45, one operand; it passes w5-sc-rung-call?, its class is long) or a store (50-55 inline, w5-mmap-store?) whose EVERY operand
+;; is a proven long (so the raw path is the only path: no boxed address, no by-name fallback that boxes its answer) and pure. The
+;; read-modify-write arms 46 / 47 stay impure. The decision is the env's own (the rung body's, where its operands are longs), so a
+;; loop of such arms over pure rung operands can elide its per-iteration scope (w5-sc-elide?). Before (u0 runs/diag,
+;; bench_mmap_p.scanrows_calls.txt): scan-rows carried 4 r.so and 19 r.sc call sites
+(declare w5-sc-pure?)
+(defn w5-sc-mem-pure? [node env]
+  (if (and (w5-f3a?) (w5-rung-frame? env))
+    (let [op (w5-rung-op node) n (ir-call-argc node)]
+      (if (or (and (>= op 40) (<= op 45) (= n 1) (w5-sc-rung-call? node env))
+              (and (>= op 50) (<= op 55) (w5-mmap-store? node env)))
+        (loop [i 0]
+          (if (< i n)
+            (let [a (call-arg node i)]
+              (if (and (= (w5-rung-mt a env) 0xF2) (w5-sc-pure? a env)) (recur (inc i)) false))
+            true))
+        false))
+    false))
 (defn w5-sc-pure? [node env]
   (if (nil? node)
     true
@@ -9419,9 +10364,10 @@
         (= tn 0x4e494620) (and (w5-sc-pure? (ir-if-test node) env) (w5-sc-pure? (ir-if-then node) env) (w5-sc-pure? (ir-if-else node) env))
         (= tn 0x4e444f20) (let [n (forms-count node)]
                             (loop [i 0] (if (< i n) (if (w5-sc-pure? (forms-nth node i) env) (recur (inc i)) false) true)))
-        (= tn 0x4e43414c) (and (w5-sc-numeric-call? node) (w5-sc-rung-call? node env)
-                               (let [n (ir-call-argc node)]
-                                 (loop [i 0] (if (< i n) (if (w5-sc-pure? (call-arg node i) env) (recur (inc i)) false) true))))
+        (= tn 0x4e43414c) (or (and (w5-sc-numeric-call? node) (w5-sc-rung-call? node env)
+                                   (let [n (ir-call-argc node)]
+                                     (loop [i 0] (if (< i n) (if (w5-sc-pure? (call-arg node i) env) (recur (inc i)) false) true))))
+                              (w5-sc-mem-pure? node env))
         (or (= tn 0x4e4c4554) (= tn 0x4e4c5020)) (w5-sc-elide? node env)       ;; a let / loop of pure inits over a pure body
         (= tn 0x4e524543) (let [n (recur-argc node)]
                             (loop [i 0] (if (< i n) (if (w5-sc-pure? (w5-recur-arg node i) env) (recur (inc i)) false) true)))
@@ -9452,6 +10398,48 @@
     (= (ir-type-key node) 0x4e4c4554) false
     (w5-sc-elide? node env) false
     :else (if (w5-sc-room? mb env) true (if (w5-sc-on? mb env) (emit-gap) false))))
+;; VS_RUNG=why: the first node w5-sc-pure? refuses under a loop (the same walk, the same envs), named — a call by its callee, a
+;; memory arm whose operands are not all proven longs by `boxed-arm:<callee>`, any other node by its IR type key
+(declare w5-why-impure)
+(defn w5-why-impure-n [nodes-of n env]               ;; the first of n children (nodes-of i) that names an impurity
+  (loop [i 0] (if (< i n) (let [r (w5-why-impure (nodes-of i) env)] (if (nil? r) (recur (inc i)) r)) nil)))
+(defn w5-why-impure [node env]
+  (if (nil? node)
+    nil
+    (let [tn (ir-type-key node)]
+      (cond
+        (or (= tn 0x4e4c4954) (= tn 0x4e4c4f43)) nil
+        (= tn 0x4e494620) (let [r (w5-why-impure (ir-if-test node) env)]
+                            (if (nil? r) (let [r2 (w5-why-impure (ir-if-then node) env)] (if (nil? r2) (w5-why-impure (ir-if-else node) env) r2)) r))
+        (= tn 0x4e444f20) (w5-why-impure-n (fn [i] (forms-nth node i)) (forms-count node) env)
+        (= tn 0x4e524543) (w5-why-impure-n (fn [i] (w5-recur-arg node i)) (recur-argc node) env)
+        (= tn 0x4e43414c)
+        (cond
+          (w5-sc-pure? node env) nil
+          (and (w5-sc-numeric-call? node) (w5-sc-rung-call? node env))
+          (w5-why-impure-n (fn [i] (call-arg node i)) (ir-call-argc node) env)
+          (let [op (w5-rung-op node)] (or (and (>= op 40) (<= op 45)) (and (>= op 50) (<= op 55))))
+          (str "boxed-arm:" (uni-callee-name node))
+          :else (str "call:" (uni-callee-name node)))
+        (= tn 0x4e4c4554) (if (w5-sc-elide? node env)
+                            nil
+                            (let [r (w5-why-impure-n (fn [i] (bind-init node i)) (nbinds node) env)]
+                              (if (nil? r) (w5-why-impure (ir-body node) (w5-let-env node env)) r)))
+        (= tn 0x4e4c5020) (if (w5-sc-elide? node env)
+                            nil
+                            (let [r (w5-why-impure-n (fn [i] (bind-init node i)) (nbinds node) env)]
+                              (if (nil? r) (w5-why-impure (ir-body node) (w5-loop-env node env (w5-loop-mts node env))) r)))
+        :else (str "node-key:" tn)))))                     ;; the IR type key, decimal (0x4e494e54 an interop)
+(def w5-why-cur (atom "fn"))                          ;; the frame the emitter is on (wuni-param-env sets it under VS_RUNG=why)
+;; a LOOP's iteration-scope decision (w5-sc-open?), with VS_RUNG=why's SCOPE-OPEN line for a rung loop that still opens one — in
+;; the rung body of a guarded frame, or the one body of an unguarded rung frame (the boxed body of a guarded frame is not the rung)
+(defn w5-sc-open-loop? [mb node env]
+  (let [r (w5-sc-open? mb node env)]
+    (when (and r (w5-rung-why?) (w5-rung-frame? env) (or (w5-guard-on? env) (not (w5-guarded? env))))
+      (w5-why-line "SCOPE-OPEN" (deref w5-why-cur)
+                   (str "loop first-impure="
+                        (let [w (w5-why-impure node env)] (if (nil? w) "none(no-room)" w)))))
+    r))
 (defn w5-emit-sc-open [mb env li]                  ;; → the handle in local li
   (vs.jit.wasm-builder/wasm-buffer-call mb (w5-sc-fi-open env))
   (vs.jit.wasm-builder/local-set mb li))
@@ -9548,8 +10536,7 @@
           ;; box_i32 (an INT box), and u.tr reads box_i32(0) TRUTHY — the
           ;; emit-fn double-rest miscompile (`(function(...l0, ...l1)`).
           (let [e1 (w5-env-put e slot mt)
-                bk (let [d (w5-bool-init-kind init)]
-                     (if (> d 0) d (w5-boollocal-kind e init)))
+                bk (w5-nilbool-kind init e)   ;; seen through a let / do / if init (THE INLINER's copy of a callee's `(let [b (neg? 5)] b)`)
                 e1b (w5-nummark-env (if (and (= mt 0x7f) (> bk 0))
                                       (w5-env-put e1 (w5-boolmark slot) bk) e1)
                                     slot mt init e)]   ;; a number init marks the slot (w5-num-node?)
@@ -9569,7 +10556,7 @@
 (defn w5-emit-loop-at [mb node env rt]
   (let [nb    (nbinds node)
         mts   (w5-loop-mts node env)
-        e2    (w5-loop-env node env mts)
+        e2    (w5-rng-loop-env node env)
         slots (w5-loop-slots node)
         rmt   (if (>= rt 0) rt (let [r (w5-tail-result-mt (ir-body node) e2)] (if (= r -1) 0x7f r)))
         hf    (w5-hold-fi env)
@@ -9595,7 +10582,7 @@
     ;; L24: the ITERATION's scope opens at the loop head (re-entered by every recur's br), one above the carry scope when
     ;; the loop carries; a recur closes the iteration with no value, a leaf closes down to the loop's base with the value
     (let [envi (if cx (w5-sc-open-env env) env)
-          sc (w5-sc-open? mb node envi)
+          sc (w5-sc-open-loop? mb node envi)                   ;; VS_RUNG=why names a rung loop that still opens
           d1 (w5-sc-depth envi)]
       (when sc (w5-emit-sc-open mb env (+ (w5-sc-base mb env) d1)))
       ;; the body's env: the loop's depth and a mark on each held loop local (a leaf releases them, a recur replaces them)
@@ -9665,8 +10652,7 @@
                      ;; Bool provenance also inherits through an IRLocal ALIAS init —
                      ;; see w5-emit-let-value (the emit-fn double-rest miscompile).
                      (let [e1 (w5-env-put e slot mt)
-                           bk (let [d (w5-bool-init-kind init)]
-                                (if (> d 0) d (w5-boollocal-kind e init)))
+                           bk (w5-nilbool-kind init e)   ;; seen through a let / do / if init (see w5-let-boolmark-env)
                            e1a (w5-nummark-env (if (and (= mt 0x7f) (> bk 0))
                                                  (w5-env-put e1 (w5-boolmark slot) bk) e1)
                                                slot mt init e)   ;; a number init marks the slot (w5-num-node?)
@@ -12223,7 +13209,7 @@
 ;; body's let/if type inference (w5-call-mt) types every call as an offset.
 (defn -wuni-param-env-compute [fn] (-wuni-param-env-build fn false))   ;; wmulti's: no rung frame (no i64 scratch is reserved there)
 (defn -wuni-param-env-build [fn rung?]                 ;; the computation; wuni-param-env memoizes it per member
-  (let [e (w5-env-put (whost-param-env fn) (w5-uni-sentinel) (w6-mt-host))
+  (let [e (w5-env-put (w5-rng-door-env fn (whost-param-env fn)) (w5-uni-sentinel) (w6-mt-host))   ;; + the parameter-interval door's R0 keys (w5-rng-door-env; no annotation ⇒ the plain env)
     ;; seed the self-slot → host so a self-call's RESULT types as a slab offset
     ;; (w5-emit-self-call reads rb = env[selfSlot]; an unseeded slot defaults i32,
     ;; which mistypes the offset result and double-boxes it downstream — the
@@ -12241,8 +13227,12 @@
 (defn wuni-param-env [mb fn]                            ;; once per member ('WBUF' 50/51)
   (let [m (-w39-memo-get mb 50 51 fn)]
     ;; L24: K = the body's deepest nesting of binding forms + 1 (the fn body's own scope) + 2 (the frame-store arm's temps)
-    (if (nil? m) (-w39-memo-put mb 50 51 fn (w5-sc-env (w5-ah-env (-wuni-param-env-build fn (w5-body-rung-frame? fn)) (w5-ah-need (ir-body fn)))
-                                                      (+ (w5-sc-need (ir-body fn)) (if (contains-recur fn) 4 3)))) m)))   ;; L24 K7: + the fn-level recur's iteration scope
+    (when (w5-rung-why?) (w5-why-def-set! mb) (reset! w5-why-cur (w5-why-frame fn)))   ;; VS_RUNG=why: the frame the why lines name
+    (if (nil? m)
+      (do (w5-why-frame-check fn)                      ;; VS_RUNG=why, once per member's env
+          (-w39-memo-put mb 50 51 fn (w5-sc-env (w5-ah-env (-wuni-param-env-build fn (w5-body-rung-frame? fn)) (w5-ah-need (ir-body fn)))
+                                                (+ (w5-sc-need (ir-body fn)) (if (contains-recur fn) 4 3)))))   ;; L24 K7: + the fn-level recur's iteration scope
+      m)))
 
 ;; uni-frame body let/loop local type-bytes, computed under the SENTINEL env (so a
 ;; let-bound call result types w6-mt-host → i32 valtype), not the bare whost env
@@ -12277,9 +13267,13 @@
     ;; held argument at the deepest nesting of calls in the body (w5-ah-need). A frame without either appends nothing.
     (let [nb (-vconj (-vconj wsc 0x7c) 0x7f)
           rs (if rung? (-vconj (-vconj (-vconj nb 0x7e) 0x7e) 0x7e) nb)
-          gs (loop [i 0 v rs] (if (< i ng) (recur (inc i) (-vconj v 0x7e)) v))]
+          gs (loop [i 0 v rs] (if (< i ng) (recur (inc i) (-vconj v 0x7e)) v))
+          full (loop [i 0 v (loop [i 0 v gs] (if (< i ahk) (recur (inc i) (-vconj v 0x7f)) v))] (if (< i sck) (recur (inc i) (-vconj v 0x7f)) v))]
       ;; L24 THE SCOPE PER FORM: K = (w5-sc-need body) + 2 scope-handle i32 locals follow the arg-hold scratch (w5-sc-base)
-      (loop [i 0 v (loop [i 0 v gs] (if (< i ahk) (recur (inc i) (-vconj v 0x7f)) v))] (if (< i sck) (recur (inc i) (-vconj v 0x7f)) v)))))
+      ;; W9 Phase F: a rung frame whose body calls (vs.core/rt-scan16 …) appends ONE v128
+      ;; local LAST (the scan16 rung's needle vector, at w5-v128-local). Every other frame
+      ;; appends nothing ⇒ byte-identical (the scanread invariant, same shape).
+      (if (and rung? (w5-body-scan16? fn)) (-vconj full 0x7b) full))))
 (defn wuni-local-bytes [mb fn]                          ;; memoized pairs ('WBUF' 52/53)
   (let [env (wuni-param-env mb fn)]
     (-wuni-local-bytes-from fn (-w39-body-pairs mb fn env) (w5-rung-frame? env) (w5-guard-count env) (w5-ah-k env) (w5-sc-k env))))
@@ -15233,12 +16227,21 @@
         (= nm "git-prefix-ns?") true (= nm "special-form?") true (= nm "ref-instance?") true
         (= nm "ns-defs-has?") true (= nm "ns-resolve-alias") true (= nm "ns-resolve-refer") true
         :else false))
-;; the IRCall arm of the hit: a STATIC IRSymRef callee whose full or short name is a bool op
+;; the IRCall arm of the hit: a STATIC IRSymRef callee whose full or short name is a bool op — or a program namespace's
+;; compare / predicate ROW (the analyzer's vs.core/num-lt … num-odd?, rung ops 11..21: analyzer.vs num-cmpbit-name /
+;; num-arith-name rewrite < > <= >= = not= zero? pos? neg? even? odd? to them), the same rows and arities w5-nilbool-node?
+;; stamps kind 1. In a rung frame such a row lowers in VALUE position to a raw 0/1 (w5-emit-call-cmp's rung-test arm,
+;; backend.vs d-emit-call-cmp's), which the frame's crossing boxes canonically only when this scan imported r.bn / r.bb;
+;; without them it went through box_i32 and `(def r (neg? 5))` read the INT 0 (MEASURED, c-speed Unit 1's probe pair:
+;; vs/bench/runs-2026-11-06/u1/reds/gap_value_def/ — the byte emitter on the shipped pair too, VS_UNI_FRAME=bytes)
 (defn w6nb-call-hit? [node]
   (let [f (ir-get node "fn")]
     (if (= (ir-type-key f) 0x4e53594d)                       ;; IRSymRef
       (or (w6-bool-op-name? (symref-name f))              ;; the full ns-qualified name …
-          (w6-bool-op-name? (-wcnm node)))                       ;; … or the short name after the last '/'
+          (w6-bool-op-name? (-wcnm node))                        ;; … or the short name after the last '/'
+          (let [op (w5-rung-op node) argc (ir-call-argc node)]   ;; … or a num-* compare / predicate row
+            (or (and (>= op 11) (<= op 16) (= argc 2))
+                (and (>= op 17) (<= op 21) (= argc 1)))))
       false)))
 (declare w6nb-walk)
 ;; a ref field's value: an IR list → its elements one level deep (each as a node); a single
@@ -15526,6 +16529,14 @@
   (w8-walk (ir-get node "body") mode which))
 (defn body-has-scanread [node] (w8-body node 0 0))          ;; sr arm ON
 (defn scanread-scratch-count [node] (if (body-has-scanread node) 9 0))    ;; SCANREAD_SCRATCH
+;; does this defn's body call (vs.core/rt-scan16 …) anywhere? (the v128 local's gate in
+;; -wuni-local-bytes-from). Its own walk — w8-callee-in?'s mode sets are the scanread /
+;; objmodel tables and stay untouched; the hit test is the rung op table itself:
+;; w5-rung-op answers 69 exactly for the rt-scan16 callee.
+(defn w5-body-scan16? [node]
+  (or (and (= (ir-type-key node) 0x4e43414c) (= (w5-rung-op node) 69))
+      (let [n (ir-count node)]
+        (loop [i 0] (if (< i n) (if (w5-body-scan16? (ir-nth node i)) true (recur (inc i))) false)))))
 (defn body-has-objmodel-arm [node] (w8-body node 0 1))
 (defn body-has-corename [node] (w8-body node 0 2))          ;; cn arm ON
 (defn body-has-formread [node] (w8-body node 0 3))
@@ -16019,9 +17030,15 @@
 ;; round-2b audit's N8, `(* x)` having been classed a scalar), a nil / bool node (a compare, a predicate, the nil / true / false
 ;; literals: canonical blocks). In a uni frame every such value is still an offset (a boxed int), so without this a loop's
 ;; counter was held and released at every recur and every `(let [n (count x)] …)` paid two calls.
+;; F3b (c-speed Unit 1): a node the rung classes a NUMBER (0xF2 long / 0xF3 dbl — w5-rung-mt, the emitter's own typing under the
+;; env the binding runs under) is a scalar too: its value is an i64 / f64 local, and a number box made for it at an edge is never
+;; reclaimed (program_runtime.vs:15505-15510, as c-speed design C's verdict cites), so a hold of it pays for nothing. This retires
+;; the hand idiom `(bit-or (mmap/i64 …) 0)` around a let-bound memory read (bench_mmap.vs, perf-1brc-emitter R5): a bare memory arm is
+;; not a w5-num-node?, so its binding was held
 (defn w5-hold-scalar-node? [node env]
   (let [tn (ir-type-key node)]
     (cond
+      (and (w5-f3b?) (w5-rung-type? (w5-rung-mt node env))) true   ;; F3b
       (= tn 0x4e4c4954) true                                   ;; IRLit
       (= tn 0x4e43414c) (if (and (= (ir-call-argc node) 1) (or (= (call-core-name node) "+") (= (call-core-name node) "*")))
                           false

@@ -1,10 +1,4 @@
 == fn
 vs-pos 1 relative
-328 2 -9 36 -9 53 vs.analyzer/wit-types
-332 2 -8 11 -8 36 vs.analyzer/accumulator-count
-353 2 -11 47 -11 59 vs.analyzer/wit-type
-355 2 -9 19 -9 31
-359 2 -11 47 -11 59 vs.analyzer/wit-type
-366 2 -8 11 -8 36 vs.analyzer/accumulator-count
-367 2 -6 7 -3 13
-371 0 0 0 0 0
+332 2 1 26 1 40
+367 0 0 0 0 0

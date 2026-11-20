@@ -1,0 +1,46 @@
+vs-record 1
+name eve.core/seq
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:3567bcdf4d92d2bcccbb6488ae18380017fac39f5666e1d5d9cc5f848905587d 225
+module meta meta.wasm sha256:1813b25b1f5d8ada512903330ae20e2d117063d13c73d19f9718fa0570e1575c 794 kind=0
+module value value.wasm sha256:bac2fbcc19254bc713a931e3825f24753bec49b0614783418bcbebe6d7ae8dfd 386 kind=2
+module meta.1 meta.1.wasm sha256:0e2e55a1e4ba1578d12a8fe3b1486ecb1d021bdfa45589bbfcdb657eb095d3c1 595 kind=0
+module fn fn.wasm sha256:6ec881e42c6aded5d08865934e0a54679a40a896b4b01aa8f4ead3874e8c63d4 806 kind=1 arity=65
+leaf meta 0 "eve.core/seq"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "x's seq. For an EVE value it is a Clojure seq (its own seq walked\x0a   lazily), so clojure.core's sequence functions take it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01o"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.core/seq"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.core/seq"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01seq"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.core/ISeqable--vs-t--seq"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "seq?"
+leaf fn 4 "eve.core/host-seq"
+inline eve.core/-seq
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

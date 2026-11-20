@@ -1,0 +1,12 @@
+vs-record 1
+name vs.core/prog--get--0
+source src/vs/core.vs
+span sha256:7101159a7cb92f521feee89cf35a5bda000575630df313cd205c48d9c6ea8fed 121
+order 386
+module fn fn.wasm sha256:19fdefb17a1693f4158ac1e08120af3673091b751ce0d76a1cc0de54920d3863 456 kind=1
+leaf fn 0 "clojure.lang.ArityException"
+leaf fn 1 "Wrong number of args (0) passed to: get"
+leaf fn 2 "vs.core/prog-h-throwable"
+leaf fn 3 "throw-error"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

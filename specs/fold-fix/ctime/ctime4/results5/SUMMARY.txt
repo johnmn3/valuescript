@@ -1,0 +1,6 @@
+transform vanilla_main rc=0 threads=1483950
+transform a11 rc=0 threads=1490373
+mesh rc: vanilla=1 a11=1
+mesh vanilla out bytes: 0
+mesh a11 out bytes: 0
+RUN-CHECK FAIL: see mesh-*.out.txt / mesh-*.err.txt

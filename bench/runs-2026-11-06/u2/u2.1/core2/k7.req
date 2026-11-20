@@ -1,0 +1,21 @@
+(in-ns (quote vs.core))
+
+(in-ns (quote vs.core))
+(declare rt-unit-begin rt-unit-end rt-unit-end-hold rt-take rt-call2 rt-nano-time rt-num)
+(str "decl")
+
+(in-ns (quote vs.core))
+(defn k7-plain [f init n] (loop [i 0 acc init] (if (< i n) (recur (+ i 1) (rt-call2 f acc i)) acc)))
+(str (k7-plain (fn [a x] (+ a x)) 0 100))
+
+(in-ns (quote vs.core))
+(defn k7-scoped [f init n] (loop [i 0 acc init] (if (< i n) (let [lim (if (< (+ i 32) n) (+ i 32) n) m (rt-unit-begin) r (loop [j i a acc] (if (< j lim) (recur (+ j 1) (rt-call2 f a j)) a))] (rt-unit-end-hold m r) (recur lim (rt-take r))) acc)))
+(str (k7-scoped (fn [a x] (+ a x)) 0 100))
+
+(in-ns (quote vs.core))
+(defn k7-tp [n] (let [t0 (rt-num (rt-nano-time)) r (k7-plain (fn [a x] (+ a x)) 0 n) t1 (rt-num (rt-nano-time))] (str r " " (quot (- t1 t0) 1000) "us")))
+(defn k7-ts [n] (let [t0 (rt-num (rt-nano-time)) r (k7-scoped (fn [a x] (+ a x)) 0 n) t1 (rt-num (rt-nano-time))] (str r " " (quot (- t1 t0) 1000) "us")))
+(str (k7-tp 1000) " " (k7-ts 1000))
+
+(in-ns (quote vs.core))
+(str "plain1 " (k7-tp 100000) " scoped1 " (k7-ts 100000) " plain2 " (k7-tp 100000) " scoped2 " (k7-ts 100000) " plain3 " (k7-tp 100000) " scoped3 " (k7-ts 100000))

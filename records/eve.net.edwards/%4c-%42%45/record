@@ -1,0 +1,24 @@
+vs-record 1
+name eve.net.edwards/L-BE
+source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
+span sha256:9421d81119b68598186133f2bf6e86b7fa0dabbcf6f2f1785d58909b29ad1532 220
+module value value.wasm sha256:bbea13c06272627567c66e5a40996a580e6a6bae1c967e7d22124acc611ca49a 663 kind=2
+module meta meta.wasm sha256:5507e1f8bbba5752021000c8fbf8ffa834d5aefdb8509aab86469c2ab8fb9700 799 kind=0
+leaf value 0 "eve.net.edwards/L-BE"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.net.edwards/L-BE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.edwards"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01L-BE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "the group order L = 2^252 + 27742317777372353535851937790883648493, big-endian"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

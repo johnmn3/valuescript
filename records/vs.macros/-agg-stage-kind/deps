@@ -1,0 +1,16 @@
+=
+nil?
+not
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.macros/-agg-defs-name?
+vs.macros/-agg-in-strs?
+vs.macros/-agg-local?
+vs.macros/-fnth
+vs.macros/-val-eq
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

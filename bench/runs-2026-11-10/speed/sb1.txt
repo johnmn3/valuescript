@@ -1,0 +1,14 @@
+waited=140s load=2.11 SB1 1w old #1 wall=8.612s f43829e4791bc3f2 MAIN rows 500000 slurp-ms 48 split-ms 2059 fold-ms 5996 format-ms 345 (08:21:47 ET)
+waited=0s load=1.94 SB1 1w new #1 wall=4.353s f43829e4791bc3f2 MAIN rows 500000 slurp-ms 45 split-ms 935 fold-ms 3152 format-ms 45 (08:21:51 ET)
+waited=85s load=2.33 SB1 1w old #2 wall=8.418s f43829e4791bc3f2 MAIN rows 500000 slurp-ms 53 split-ms 2172 fold-ms 5746 format-ms 290 (08:23:25 ET)
+waited=0s load=2.12 SB1 1w new #2 wall=4.310s f43829e4791bc3f2 MAIN rows 500000 slurp-ms 53 split-ms 926 fold-ms 3104 format-ms 64 (08:23:29 ET)
+waited=0s load=2.03 SB1 1w old #3 wall=8.581s f43829e4791bc3f2 MAIN rows 500000 slurp-ms 51 split-ms 2086 fold-ms 5968 format-ms 311 (08:23:38 ET)
+waited=0s load=1.95 SB1 1w new #3 wall=4.194s f43829e4791bc3f2 MAIN rows 500000 slurp-ms 42 split-ms 798 fold-ms 3150 format-ms 76 (08:23:42 ET)
+waited=0s load=1.87 SB1 4w old #1 wall=6.098s f43829e4791bc3f2 MAIN rows 500000 slurp-ms 51 split-ms 2158 fold-ms 3460 format-ms 272 (08:23:48 ET)
+waited=0s load=1.80 SB1 4w new #1 wall=3.011s f43829e4791bc3f2 MAIN rows 500000 slurp-ms 50 split-ms 843 fold-ms 1916 format-ms 61 (08:23:51 ET)
+waited=0s load=1.74 SB1 4w old #2 wall=6.308s f43829e4791bc3f2 MAIN rows 500000 slurp-ms 44 split-ms 2179 fold-ms 3553 format-ms 384 (08:23:57 ET)
+waited=0s load=1.76 SB1 4w new #2 wall=3.119s f43829e4791bc3f2 MAIN rows 500000 slurp-ms 45 split-ms 871 fold-ms 1994 format-ms 43 (08:24:01 ET)
+waited=0s load=1.78 SB1 4w old #3 wall=6.177s f43829e4791bc3f2 MAIN rows 500000 slurp-ms 51 split-ms 2137 fold-ms 3514 format-ms 317 (08:24:07 ET)
+waited=0s load=1.80 SB1 4w new #3 wall=3.027s f43829e4791bc3f2 MAIN rows 500000 slurp-ms 47 split-ms 932 fold-ms 1852 format-ms 52 (08:24:10 ET)
+
+[exited with code 0]

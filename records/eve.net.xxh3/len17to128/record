@@ -1,0 +1,46 @@
+vs-record 1
+name eve.net.xxh3/len17to128
+source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
+span sha256:0c574b9932525dd8a7d4187159db7664912d0597f4843b1bcde7999739cff01e 500
+module meta meta.wasm sha256:394d06496667a233d21ab90a288386a7460957807ab7a57551bc00c65041cbdc 720 kind=0
+module fn fn.wasm sha256:db37bfe2dbc26af2d31f6de8d2edcdf53be57b112c12a0df7db95cc4111d018f 4647 kind=1 arity=66
+leaf meta 0 "eve.net.xxh3/len17to128"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.xxh3"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01len17to128"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bs"
+leaf meta 10 "\x01n"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.u64/TWO32"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-quot"
+leaf fn 3 "vs.core/num-mod"
+leaf fn 4 "eve.net.xxh3/P64-1"
+leaf fn 5 "eve.net.u64/mul"
+leaf fn 6 "eve.net.u64/ZERO"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "eve.net.xxh3/mix32"
+leaf fn 10 "nth"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-ge"
+leaf fn 13 "identity"
+leaf fn 14 "eve.net.xxh3/P64-4"
+leaf fn 15 "eve.net.xxh3/P64-2"
+leaf fn 16 "eve.net.xxh3/avalanche"
+leaf fn 17 "vs.core/num-dec"
+leaf fn 18 "vs.core/num-gt"
+inline eve.net.u64/from-int
+inline eve.net.u64/neg
+inline eve.net.xxh3/finish-mid
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

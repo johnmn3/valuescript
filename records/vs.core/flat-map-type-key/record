@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/flat-map-type-key
+source src/vs/core.vs
+span sha256:6c4b9e12b4bd790453039ab3bc26160e73d6f8c23fcc1c658348ff3be0eb1b1e 253
+order 2547
+module fn fn.wasm sha256:9812478728f2aa31b155e5b45ca66ec7ae0a2bce1bf60906565bb37f1f1de54e 2123 kind=1
+leaf fn 0 "mmap/u16"
+leaf fn 1 "values-equal"
+leaf fn 2 "mmap/i32"
+leaf fn 3 "mmap/u8"
+leaf fn 4 "vs.core/rt-ssub"
+leaf fn 5 "vs.core/rt-nil"
+inline vs.core/flat-varint-at
+inline vs.core/flat-varint-len
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

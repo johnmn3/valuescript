@@ -8,12 +8,9 @@
 ;;   +0..255  the own header (EXTCID_OWN) · +256 tag T_SSHAPE (0x1D) · +257 n:i32 · +261 stride:i32
 ;;   +265     fields: n × 16 B — [key_off:i32][key_len:i32][type:i32][field_off:i32]
 ;;            (key bytes live in a STRING_LEAF the record points at)
-;;   The header's SHA field (@EXTCID_SHA_OFF) is THE SHAPE'S DIGEST (ss_shape_seal, written before the record is
-;;   registered): SHA-256 of [T_SSHAPE][the signature bytes] — the identity of the type this shape lays out, the same
-;;   32 bytes in every process (the shape id is a slab address and is not). A struct's own digest binds it
-;;   (eve.vs THE STRUCT IMAGE).
 ;; Field types (eve slab_struct.js): 1 int32 (4 B, align 4) · 2 float64
-;; (8, 8) · 3 boolean (1, 1) · 4 ref (a 64-B slot, EXTCID_CORE, align 8). The
+;; (8, 8) · 3 boolean (1, 1) · 4 ref (a 64-B slot, EXTCID_CORE, align 8) · 5 int64 (8, 8 — c-speed U2.1 K6a, PLAN.md
+;; §2.B 1: a Long field, raw; before it a code 5 took the ref arm's 64 B). The
 ;; layout is eve's _computeLayout over the keys AS GIVEN (the caller — the
 ;; .vs wrapper — sorts them, as registerShape does): header 8 B, each field
 ;; aligned, stride rounded to 8.
@@ -30,13 +27,10 @@
 ;; the constructor writes every live field from its initial value (struct_put / struct_put_f64, one call per field of
 ;; the shape, before the block is handed to anyone) — a field the builder does not write is the builder's bug, and no
 ;; memset hides it. struct_set copies the whole payload of an already-built struct (every live byte overwritten).
-;; Field accessors: struct_get (int32 · boolean 0/1 · ref = the referenced value word), struct_get_f64; writers
-;; struct_put (int32 · boolean · ref: the field's whole 64-B slot written by eve.vs slot_store), struct_put_f64.
-;; A STRUCT IS A VALUE WITH A DIGEST (eve.vs THE STRUCT SEAL, lane M struct-defect 2026-11-16): the header's SHA field
-;; is the SHA-256 of THE STRUCT IMAGE — [T_SSTRUCT][its shape's digest][each field: int32 4 B · float64 8 B · boolean
-;; 1 B · ref the child's 32-B image] — zero (PENDING) from struct_alloc until the first holder images the block
-;; (eve.vs _slot_image → _struct_seal_pending), then set once. So the builder's field writes come BEFORE any seal, and
-;; a field write into a sealed struct traps (ss_unsealed): the digest every parent copied would be stale.
+;; Field accessors: struct_get (int32 · boolean 0/1 · ref = the referenced value word), struct_get_f64, struct_get_i64;
+;; writers struct_put (int32 · boolean · ref: the field's whole 64-B slot written by eve.vs slot_store), struct_put_f64,
+;; struct_put_i64. The flags byte @+257 is struct_alloc's operand (PLAN.md §2.B 2: a tuple's 0x40 typed, 0x80|n uniform;
+;; 0 a plain struct).
 
 (ns vs.kernel.wasm.sstruct {:vs/lang true})
 
@@ -52,14 +46,15 @@
      (wasm/global SS_HDR             8)     ;; eve HEADER_SIZE — field offsets are relative to this layout
      (wasm/global SS_BLK_FIELDS    264)     ;; struct block: where eve's byte 8 lands (256 + 8)
      (wasm/global SS_T_INT32 1) (wasm/global SS_T_F64 2) (wasm/global SS_T_BOOL 3) (wasm/global SS_T_REF 4)
+     (wasm/global SS_T_I64 5)     ;; int64 (c-speed U2.1 K6a): 8 B, align 8, raw — the tally reads only type-4 fields
 
      (wasm/defn- ss_type_size [t]
        (wasm/if (wasm/= t (wasm/global-get SS_T_INT32)) 4
-         (wasm/if (wasm/= t (wasm/global-get SS_T_F64)) 8
+         (wasm/if (wasm/bit-or (wasm/= t (wasm/global-get SS_T_F64)) (wasm/= t (wasm/global-get SS_T_I64))) 8
            (wasm/if (wasm/= t (wasm/global-get SS_T_BOOL)) 1 (wasm/global-get EXTCID_CORE)))))
      (wasm/defn- ss_type_align [t]
        (wasm/if (wasm/= t (wasm/global-get SS_T_INT32)) 4
-         (wasm/if (wasm/= t (wasm/global-get SS_T_F64)) 8
+         (wasm/if (wasm/bit-or (wasm/= t (wasm/global-get SS_T_F64)) (wasm/= t (wasm/global-get SS_T_I64))) 8
            (wasm/if (wasm/= t (wasm/global-get SS_T_BOOL)) 1 8))))
 
      ;; THE SHAPE REGISTRY IS AN ATOM (model-migration P1, census R22; scope §6 P1, §14.4 — tally.vs THE REGISTRY ATOM).
@@ -115,21 +110,6 @@
          (wasm/set! r (shape_register_q sig_off sig_len n keys_off types_off))
          (wasm/drop (tally_quiet_end))
          r))
-     ;; ss_shape_seal(rec, sig_off, sig_len) — THE SHAPE'S DIGEST into the record's own SHA field: SHA-256 of the tag
-     ;; byte the record carries (T_SSHAPE, @EXTCID_OWN) followed by the sig_len signature bytes at sig_off. The
-     ;; signature is the registry's key — one signature, one shape (P0-13) — and core.vs prog-h-shape-sig writes it
-     ;; "<qualified type name>|<field>:<type code>|…", so the digest is a function of the type's name and its layout
-     ;; and of nothing a slab places: the type identity a struct's image carries (eve.vs _ser_struct). The stream runs
-     ;; in the one-shot sha256's own state under its lock (eve.vs _val_canon_sha's way): nothing is allocated.
-     (wasm/defn- ss_shape_seal {:return :none} [rec sig_off sig_len]
-       (wasm/let [st :- :i32 (wasm/global-get SHA_PAD_BASE)]
-         (sha_workspace_lock)
-         (sha256_stream_init st)
-         (sha256_stream_update st (wasm/+ rec (wasm/global-get EXTCID_OWN)) 1)
-         (sha256_stream_update st sig_off sig_len)
-         (sha256_stream_final st (wasm/+ rec (wasm/global-get EXTCID_SHA_OFF)))
-         (sha_workspace_unlock)))
-
      ;; the record and its key leaves built here are published only by the swap that registers them: a registration that
      ;; finds the signature registered by a worker whose swap won (P0-13) frees them — seen by no one, noted by no log
      (wasm/defn- shape_register_q [sig_off sig_len n keys_off types_off]
@@ -153,7 +133,6 @@
          (wasm/when (wasm/< rec 0) (wasm/return rec))
          (init_block_extcid rec)
          (write_block_type_tag rec (wasm/global-get T_SSHAPE))
-         (ss_shape_seal rec sig_off sig_len)   ;; THE SHAPE'S DIGEST, before the swap below publishes the record
          (wasm/i32-store (wasm/+ rec (wasm/global-get SS_REC_N)) n :memory data)
          (wasm/block d
            (wasm/loop nxt
@@ -257,16 +236,19 @@
          -1))
 
      ;; ── structs ──
-     ;; struct_alloc(shape) → block: the header written (ExtCID, tag, flags 0, shape id); the payload is NOT touched (rule 12:
-     ;; no memset) — the caller writes all shape_count(shape) fields with struct_put / struct_put_f64 before it publishes
-     ;; the block. A negative answer is the allocator's failure.
-     (wasm/defn struct_alloc [shape]
+     ;; struct_alloc(shape, flags) → block: the header written (ExtCID, tag, the flags byte, shape id); the payload is NOT
+     ;; touched (rule 12: no memset) — the caller writes all shape_count(shape) fields with struct_put / struct_put_f64 /
+     ;; struct_put_i64 before it publishes the block. flags is the byte @+257 (c-speed U2.1 K6a, PLAN.md §2.B 2 "the
+     ;; constructor writes the flags"): 0 a plain struct, 0x40 a typed tuple, 0x80|n a uniform tuple of n Longs — written
+     ;; here, by the constructor, never after (a tuple built with flags 0 is B-1.5's defect). A negative answer is the
+     ;; allocator's failure.
+     (wasm/defn struct_alloc [shape flags]
        (wasm/let [stride :- :i32 (shape_stride shape)
                blk :- :i32 (alloc_block (size_to_class (wasm/+ 256 stride)))]
          (wasm/when (wasm/< blk 0) (wasm/return blk))
          (init_block_extcid blk)
          (write_block_type_tag blk (wasm/global-get T_SSTRUCT))
-         (wasm/i32-store8 (wasm/+ blk 257) 0 :memory data)
+         (wasm/i32-store8 (wasm/+ blk 257) flags :memory data)
          (wasm/i32-store16 (wasm/+ blk 258) 0 :memory data)
          (wasm/i32-store (wasm/+ blk 260) shape :memory data)
          blk))
@@ -288,24 +270,18 @@
          (wasm/unreachable)))
      (wasm/defn struct_get_f64 {:return :f64} [s i]
        (wasm/f64-load (struct_field_addr s i) :memory data))
-     ;; ss_unsealed(s): traps when the struct s already carries its digest (eve.vs THE STRUCT SEAL: the SHA field's first
-     ;; word, zero from struct_alloc until the first holder images the block). The in-place writers below are the
-     ;; builder's, and a builder runs before any seal; a write after one would leave a stale digest in every slot
-     ;; that copied it — a caller's defect, refused here before a byte is written. A plain load: the builder is the
-     ;; block's one thread until it hands the block on.
-     (wasm/defn- ss_unsealed {:return :none} [s]
-       (wasm/when (wasm/not= (wasm/i64-load (wasm/+ s (wasm/global-get EXTCID_SHA_OFF)) :memory data) 0N)
-         (wasm/unreachable)))
+     ;; struct_get_i64(s, i) → field i of an int64 field (code 5), its eight bytes (c-speed U2.1 K6a). struct_get traps on
+     ;; one rather than answer half of it, as it does on a float64 field
+     (wasm/defn struct_get_i64 {:return :i64} [s i]
+       (wasm/i64-load (struct_field_addr s i) :memory data))
      ;; struct_put(s, i, v): write field i of s IN PLACE from the i32 v — an int32 field its four bytes, a boolean field
      ;; one byte (v != 0), a ref field its whole 64-B slot referencing the value word v (eve.vs slot_store: page-CID,
      ;; INNER_OFFSET v, VERSION 3, FLAGS, the child's image — every byte, as the field's own initial value). A float64
      ;; field is struct_put_f64's.
-     ;; In place: for the builder, before the block is published (struct_set is the persistent copy-and-write) and so
-     ;; before it is sealed (ss_unsealed).
+     ;; In place: for the builder, before the block is published (struct_set is the persistent copy-and-write).
      (wasm/defn struct_put {:return :none} [s i v]
        (wasm/let [a :- :i32 (struct_field_addr s i)
                t :- :i32 (shape_field_type (struct_shape s) i)]
-         (ss_unsealed s)
          (wasm/when (wasm/= t (wasm/global-get SS_T_INT32))
            (wasm/i32-store a v :memory data)
            (wasm/return))
@@ -317,8 +293,11 @@
            (wasm/return))
          (wasm/unreachable)))
      (wasm/defn struct_put_f64 {:return :none} [s :- :i32 i :- :i32 v :- :f64]
-       (ss_unsealed s)
        (wasm/f64-store (struct_field_addr s i) v :memory data))
+     ;; struct_put_i64(s, i, v): write the int64 field i of s IN PLACE (the builder's, before the block is published), as
+     ;; struct_put_f64 (c-speed U2.1 K6a)
+     (wasm/defn struct_put_i64 {:return :none} [s :- :i32 i :- :i32 v :- :i64]
+       (wasm/i64-store (struct_field_addr s i) v :memory data))
      ;; struct_set(s, i, src_off) → s': a copy of s with field i overwritten
      ;; from src_off (ss_type_size bytes). Persistent, as eve slabStructSet. The copy is the body, `stride` bytes from
      ;; +256 (the tag, flags, pad, shape and every field). DEFECT FIXED (rule 25, 2026-10-23, by reading — census note
@@ -335,10 +314,8 @@
          (wasm/memory-copy (wasm/+ blk (wasm/global-get EXTCID_OWN)) (wasm/+ s (wasm/global-get EXTCID_OWN)) stride :memory data)
          (wasm/memory-copy (struct_field_addr blk i) src_off (ss_type_size t) :memory data)
          blk))
-     ;; struct_set_mut(s, i, src_off): in place (the .vs wrapper's transient path) — a builder's write, before any seal
-     ;; (ss_unsealed).
+     ;; struct_set_mut(s, i, src_off): in place (the .vs wrapper's transient path).
      (wasm/defn struct_set_mut {:return :none} [s i src_off]
-       (ss_unsealed s)
        (wasm/memory-copy (struct_field_addr s i) src_off
                       (ss_type_size (shape_field_type (struct_shape s) i)) :memory data))
    ])

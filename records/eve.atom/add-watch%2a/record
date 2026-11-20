@@ -1,0 +1,40 @@
+vs-record 1
+name eve.atom/add-watch*
+source vendor/eve/src/eve/atom.cljc
+span sha256:58d019016fe051012fbd8f0a05942f5d06a17f9fde738ec2b2afded05d71bff6 385
+module meta meta.wasm sha256:575779aab514cc907a8ad52e2a09c09d80ba502168f62cee7f74d8f4ce7aea37 928 kind=0
+module fn fn.wasm sha256:f6d9fbbf3cd01994eccbd3a005dff3d78f4b4b50cb0e08cae05a7d05c71f05e4 725 kind=1 arity=67
+leaf meta 0 "eve.atom/add-watch*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01add-watch*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Add a watcher to an Eve atom: (f key atom old new) fires on every\x0a   successful swap!/reset! (spec clauses 2\xe2\x80\x933), old/new delivered under\x0a   the deref law \xe2\x80\x94 the flat form (clause 4).\x0a   Returns the atom."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01f"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "identity"
+leaf fn 4 "vs.core/rt-win-open"
+leaf fn 5 "vs.core/rt-win-q1"
+leaf fn 6 "vs.core/rt-win-q2"
+leaf fn 7 "eve.atom/IEveAtom--vs-t--domain-state"
+leaf fn 8 "\x02:watches"
+leaf fn 9 "get"
+leaf fn 10 "clo-330b0ac261129a5a"
+leaf fn 11 "vs.core/prog-h-state-swap-stmt2"
+inline eve.atom/-atom-slot-idx
+inline eve.atom/atom-domain-state
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

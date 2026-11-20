@@ -1,0 +1,3 @@
+reset!
+vs.macros/defn-core
+vs.macros/f5-splice-mode

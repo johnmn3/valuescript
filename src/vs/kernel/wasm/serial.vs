@@ -8,8 +8,8 @@
 ;; serialize_value is); it is the format eval/IR use for values.
 ;;
 ;; Covers scalars (nil / false / true / i32 / f64), fn values, error
-;; values, raw bytes, and the seq / lazy-cons / collection-ref
-;; carriers below.
+;; values, raw bytes, the collection-ref carrier, and the two reserved
+;; tags of the retired seq / lazy-cons carriers below.
 ;;
 ;; Tags (wire-byte 0):
 ;;   0x00  TAG_NIL
@@ -91,30 +91,15 @@
      ;; eval forwards through the kernel untouched. Wire
      ;; format: [TAG_BYTES:1][len:i32 LE][bytes...]; total = 5 + len.
      (wasm/global TAG_BYTES   16)   ;; 0x10
-     ;; TAG_SEQ — compound seq value (lazy-carrier cons/list ABI).
-     ;; Wire format: [TAG_SEQ:1][i32 LE kernel-LIST root]; total 5 B.
-     ;; The payload i32 is a slab offset of a list.vs LIST root block,
-     ;; NOT an integer — this is the tag that lets lazy_first/lazy_rest
-     ;; tell a compound realization (a seq) from a scalar TAG_INT32 and
-     ;; project head/tail through the list accessors. Distinct from
-     ;; TAG_INT32 precisely so a list-root offset is never mistaken for
-     ;; an int value. Kernel-internal (like TAG_BYTES); not an
-     ;; eve serializer tag.
+     ;; TAG_SEQ (0x11; [TAG_SEQ:1][i32 LE kernel-LIST root], 5 B) and TAG_CONS (0x12;
+     ;; [TAG_CONS:1][head LIST root:i32 LE][tail:i32 LE], 9 B) were the wire tags of the kernel
+     ;; interpreter's lazy-carrier ABI: a compound realization told apart from a scalar TAG_INT32,
+     ;; and one lazy cell whose tail was a node of the kernel's chunked-seq carrier. The interpreter
+     ;; went with model-migration P0 and its carrier (lazy.vs) with c-speed U2.1 K6f (decision (f)):
+     ;; no kernel module writes or reads either tag now. Both stay RESERVED — sized by serial_sizeof
+     ;; — so no other wire value takes 0x11 or 0x12. Kernel-internal (like TAG_BYTES); not eve
+     ;; serializer tags.
      (wasm/global TAG_SEQ     17)   ;; 0x11
-     ;; TAG_CONS — LAZY cons cell (lazy-pipeline ABI).
-     ;; Wire format:
-     ;;   [TAG_CONS:1][head_list_root:i32 LE][tail_node:i32 LE] = 9 B
-     ;; head_list_root is a list.vs LIST root holding EXACTLY ONE
-     ;; element — the head's serial wire bytes (the IR_OP_SEQ storage
-     ;; discipline), so lazy_first's TAG_CONS arm is list_first
-     ;; verbatim. tail_node is a lazy.vs LAZY node offset, possibly
-     ;; UNREALIZED (that's the point: the tail's thunk has not run),
-     ;; or 0 for a nil tail (chunked_cons_create's more=0 convention).
-     ;; Distinct from TAG_SEQ (whose payload is a COMPLETE eager
-     ;; list): TAG_CONS is the realization shape that lets a lazy
-     ;; pipeline realize ONE cell at a time. Kernel-internal (like
-     ;; TAG_SEQ/TAG_BYTES); not an eve serializer tag. 9 B matches
-     ;; the TAG_FN_SIZE/TAG_ERROR_SIZE two-i32 precedent.
      (wasm/global TAG_CONS      18)   ;; 0x12
      (wasm/global TAG_CONS_SIZE 9)
      ;; TAG_REF — a collection REFERENCE by

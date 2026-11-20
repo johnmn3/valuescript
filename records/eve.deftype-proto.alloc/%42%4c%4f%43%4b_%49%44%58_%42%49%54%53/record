@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.alloc/BLOCK_IDX_BITS
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:aa8e6b9e8e5a9dc6c6b0067722fcc7eb7ad2fb0e298b9af21ffce56468bc60e0 31
+module value value.wasm sha256:f4d12d36b53bc6493bb70582f7e4632efa7d1fe3290b00c6a50a4598771de986 476 kind=2
+module meta meta.wasm sha256:4b906e634f56dc69515f4d7504a0025bccc95046f24c75e0606ddbebb92e7cdd 722 kind=0
+leaf value 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01BLOCK_IDX_BITS"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

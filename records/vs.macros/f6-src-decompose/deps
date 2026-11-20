@@ -1,0 +1,9 @@
+=
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.macros/-fnth
+vs.macros/-vec2
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/f6-sym-named?
+vs.macros/or-core

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-f2e056874fd0d071
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:ac715b9d32c0936f5944dc355e983ca98d91b83b22ae49f8ce86f4a05f965e0b 4889
+order 1006577
+module clo-f2e056874fd0d071 clo-f2e056874fd0d071.wasm sha256:907efbcaaae1a4484709ac6da5975f3e95c9242551770d97a787ea27e8a16cdb 488 kind=1 cid=clo-f2e056874fd0d071 capc=1 argc=1 arity=66
+module clo-f2e056874fd0d071.1 clo-f2e056874fd0d071.1.wasm sha256:907efbcaaae1a4484709ac6da5975f3e95c9242551770d97a787ea27e8a16cdb 488 kind=1 cid=clo-f2e056874fd0d071 capc=1 argc=1 arity=66
+module clo-f2e056874fd0d071.2 clo-f2e056874fd0d071.2.wasm sha256:907efbcaaae1a4484709ac6da5975f3e95c9242551770d97a787ea27e8a16cdb 488 kind=1 cid=clo-f2e056874fd0d071 capc=1 argc=1 arity=66
+module clo-f2e056874fd0d071.3 clo-f2e056874fd0d071.3.wasm sha256:907efbcaaae1a4484709ac6da5975f3e95c9242551770d97a787ea27e8a16cdb 488 kind=1 cid=clo-f2e056874fd0d071 capc=1 argc=1 arity=66
+leaf clo-f2e056874fd0d071 0 "eve.codec/value+sio->eve-bytes"
+leaf clo-f2e056874fd0d071.1 0 "eve.codec/value+sio->eve-bytes"
+leaf clo-f2e056874fd0d071.2 0 "eve.codec/value+sio->eve-bytes"
+leaf clo-f2e056874fd0d071.3 0 "eve.codec/value+sio->eve-bytes"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

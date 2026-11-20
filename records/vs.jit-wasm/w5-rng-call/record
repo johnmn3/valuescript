@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-call
+source src/vs/jit_wasm.vs
+span sha256:229e8567762e0a7c5e6cbf25e2416a81fc3e7519c63aa48a3691e287e7b865ac 52
+order 418
+module fn fn.wasm sha256:24898950493e49ddc54bb7b63c01a0299217804f3693815d0ada38e22f1c2c79 376 kind=1
+leaf fn 0 "vs.jit-wasm/w5-rng-call-env"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

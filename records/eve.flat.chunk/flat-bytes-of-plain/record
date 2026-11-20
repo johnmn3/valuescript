@@ -1,0 +1,26 @@
+vs-record 1
+name eve.flat.chunk/flat-bytes-of-plain
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:584dcb5e29fa08a016b290dcd4b8ef63ce66111da76411551d44d1c2ea8e4773 473
+module meta meta.wasm sha256:8a86277d0c28a792ac3ea9125e25b297335d8e8ef8c06b157b9e8a4712193f97 1116 kind=0
+module fn fn.wasm sha256:a93fcd52b95097cfe023542914ec3f31972876eba4887c95f25662379e03516f 357 kind=1 arity=65
+leaf meta 0 "eve.flat.chunk/flat-bytes-of-plain"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-bytes-of-plain"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A plain value's flat (eve.codec) bytes \xe2\x80\x94 the digest's input for a\x0a   value that is not a chunk node. One name per host codec: the JVM\x0a   codec's value->eve-bytes; the JS codec carries the same bytes\x0a   under serialize-flat-element (its value->eve-bytes throws \xe2\x80\x94 the\x0a   X1 finding). The codec adapter's own host variation, surfaced\x0a   once, here."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.codec/value->eve-bytes"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

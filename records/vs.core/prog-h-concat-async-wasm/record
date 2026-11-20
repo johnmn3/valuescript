@@ -1,0 +1,37 @@
+vs-record 1
+name vs.core/prog-h-concat-async-wasm
+source src/vs/core.vs
+span sha256:906b4a7fba6794ec6019b9f3572551f7239b62139a53cebb2e3a92bd74523c60 296
+order 1097
+module fn fn.wasm sha256:c45d9aa1e350ad3a9ce2013c1d7624fca5934595be0be4166c38202d94ef5ecd 512 kind=1
+module clo-2cb46dc1b6cf966a clo-2cb46dc1b6cf966a.wasm sha256:e30c60fab2b939bdd298bd1c9767eddb4bfbda2ecc2b603a3837ac39aad5f8c8 1251 kind=1 cid=clo-2cb46dc1b6cf966a capc=2 argc=0
+leaf fn 0 "clo-2cb46dc1b6cf966a"
+leaf fn 1 "vs.core/rt-map0"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "vs.thread/AsyncIterable"
+leaf fn 4 "vs.core/rt-passoc"
+leaf fn 5 "\x02:next"
+leaf clo-2cb46dc1b6cf966a 0 "\x02:next"
+leaf clo-2cb46dc1b6cf966a 1 "vs.core/rt-nil"
+leaf clo-2cb46dc1b6cf966a 2 "vs.core/-c2-get3"
+leaf clo-2cb46dc1b6cf966a 3 "vs.core/rt-call0"
+leaf clo-2cb46dc1b6cf966a 4 "vs.core/prog-h-future-deref"
+leaf clo-2cb46dc1b6cf966a 5 "vs.core/rt-nil?"
+leaf clo-2cb46dc1b6cf966a 6 "vs.core/rt-map?"
+leaf clo-2cb46dc1b6cf966a 7 "vs.core/rt-sorted?"
+leaf clo-2cb46dc1b6cf966a 8 "\x02:vs-type"
+leaf clo-2cb46dc1b6cf966a 9 "vs.thread/AsyncIterable"
+leaf clo-2cb46dc1b6cf966a 10 "values-equal"
+leaf clo-2cb46dc1b6cf966a 11 "vs.core/prog--seq"
+leaf clo-2cb46dc1b6cf966a 12 "vs.core/prog-h-aiter-seq"
+leaf clo-2cb46dc1b6cf966a 13 "vs.core/rt-seqat"
+leaf clo-2cb46dc1b6cf966a 14 "vs.core/prog-h-concat-async-wasm"
+leaf clo-2cb46dc1b6cf966a 15 "vs.core/prog-h-vfuture-new"
+leaf clo-2cb46dc1b6cf966a 16 "vs.core/prog-h-vfuture-settle!"
+inline vs.core/async-iter-source
+inline vs.core/prog-h-aiter
+inline vs.core/prog-h-async-next
+inline vs.core/prog-h-async-step
+inline vs.core/prog-h-vfuture-done
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,5 @@
+RESULT A-no-log-first-push-U4             PASS  count(x1)=1 count(x2)=1 count(d)=-1 ruleheld(x1)=1 ruleheld(x2)=1 freed-after-ruled-drop=True/True
+RESULT B-log-open-first-push-K6           PASS  scope=1 count(x1)=1 count(x2)=1 count(d)=1 ruleheld(x1)=0 | after close+flush: d-freed=True x1 count=-1 freed=True x2 count=-1 freed=True
+RESULT C-held-before-first-push-CNT       PASS  count(d) before push=2 count(x1)=1 | after drop(h)+close+flush: x1 count=-1 freed=True
+RESULT D-log-open-growth-K6-again         PASS  counts after push=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1] | after close+flush=[-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+K1-RIG: 4/4 PASS

@@ -1,0 +1,24 @@
+vs-record 1
+name eve.encoding/bytes-of
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:c1f17b70c0356dae5d94135e54c6a867dc27f84a55942d328fbd1258232660ea 70
+module meta meta.wasm sha256:52d3fb060bb00ad644e98cb53af4c76f6a0dbb02c9772e5f1941db0b4fbf08d1 639 kind=0
+module fn fn.wasm sha256:945d05aa15880b7dd5e74652cc5cc05abf1f59865f9da44fb8e78bd934e0df05 419 kind=1 arity=65
+leaf meta 0 "eve.encoding/bytes-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bytes-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01xs"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-fa7f975568829729"
+leaf fn 1 "map"
+leaf fn 2 "byte-array"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

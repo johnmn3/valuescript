@@ -1,15 +1,17 @@
 == fn
 vs-pos 1 relative
-345 2 -20 31 -20 55 vs.core/prog-h-fmt-long-hash
+345 2 3 12 3 33
 354 2 3 3 5 58
 356 2 4 11 4 31 vs.core/prog-h-fmt-sp
 373 2 3 3 5 58
 375 2 4 34 4 54 vs.core/prog-h-fmt-sp
 392 2 3 3 5 58
 394 2 5 5 5 57
-396 2 5 36 5 55
+396 2 -5 11 -5 51
 426 2 5 41 5 54
-435 2 5 36 5 55
+435 2 -5 11 -5 51
 466 2 0 53 0 76 vs.core/prog-h-fmt-rep
+499 2 -26 18 -26 34
+560 2 0 53 0 76 vs.core/prog-h-fmt-rep
 561 2 5 5 5 57
 568 0 0 0 0 0

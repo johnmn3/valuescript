@@ -1,29 +1,33 @@
 vs-record 1
 name vs.core/prog-h-state-swap-loop!
 source src/vs/core.vs
-span sha256:3d0d749930a9d528de18c8b00e7d123b2b7e39063b5dec4da9ba315f02c358a1 1035
-module fn fn.wasm sha256:1c181fa2069882355c947213d05d94ceed2efa71b0e1038a3108bdc1c8159cd2 1633 kind=1
-leaf fn 0 "vs.core/rt-atom-peek"
-leaf fn 1 "vs.core/rt-epoch-pin"
-leaf fn 2 "vs.core/rt-atom-mark!"
-leaf fn 3 "vs.core/prog-h-state-guarded-apply"
-leaf fn 4 "vs.core/rt-thrown?"
-leaf fn 5 "validator"
-leaf fn 6 "vs.core/rt-atom-meta-get"
-leaf fn 7 "vs.core/rt-nil?"
-leaf fn 8 "vs.core/prog-h-state-validate-fn"
-leaf fn 9 "vs.core/rt-try2"
-leaf fn 10 "vs.core/rt-epoch-unpin"
-leaf fn 11 "vs.core/rt-rethrow"
-leaf fn 12 "js/kr.runtime_cas_BANG"
-leaf fn 13 "values-equal"
-leaf fn 14 "vs.core/rt-atom-retire!"
-leaf fn 15 "vs.core/prog-h-state-tail"
-leaf fn 16 "java.lang.IllegalStateException"
-leaf fn 17 "swap!: CAS retry cap (1000) exhausted"
-leaf fn 18 "vs.core/prog-h-throwable"
-leaf fn 19 "throw-error"
+span sha256:12fdec07bc355dbf8914fa02792fc13e337e1a055b875d0a2bfff8bd9a1e55a1 1894
+order 1425
+module fn fn.wasm sha256:adf48b283fa52579cdba9d8432b003f35b56391e07cc74f9d9fd688cf13405af 1942 kind=1
+leaf fn 0 "vs.core/-atom?"
+leaf fn 1 "vs.core/-volatile?"
+leaf fn 2 "vs.core/rt-atom-peek"
+leaf fn 3 "vs.core/rt-epoch-pin"
+leaf fn 4 "vs.core/rt-atom-mark!"
+leaf fn 5 "vs.core/prog-h-state-guarded-apply"
+leaf fn 6 "vs.core/rt-thrown?"
+leaf fn 7 "validator"
+leaf fn 8 "vs.core/rt-atom-meta-get"
+leaf fn 9 "vs.core/rt-nil?"
+leaf fn 10 "vs.core/prog-h-state-validate-fn"
+leaf fn 11 "vs.core/rt-try2"
+leaf fn 12 "vs.core/rt-epoch-unpin"
+leaf fn 13 "vs.core/rt-rethrow"
+leaf fn 14 "js/kr.runtime_cas_BANG"
+leaf fn 15 "values-equal"
+leaf fn 16 "vs.core/rt-atom-retire!"
+leaf fn 17 "vs.core/prog-h-state-tail"
+leaf fn 18 "java.lang.IllegalStateException"
+leaf fn 19 "swap!: CAS retry cap (1000) exhausted"
+leaf fn 20 "vs.core/prog-h-throwable"
+leaf fn 21 "throw-error"
+inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-state-cap-exhausted
 inline vs.core/prog-h-state-pinned-apply
 layout value
-minter 981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

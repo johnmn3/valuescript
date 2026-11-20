@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-bool-op-name?
 source src/vs/jit_wasm.vs
 span sha256:c70bc4f2f8b174ca08fac6757a18412db92966d7d2ff302a2830e26e6991af56 1985
+order 1084
 module fn fn.wasm sha256:38a4a9beee0bb04e9f2f3047669ba7a6a125c88046119594e96ba4a83abec49f 6871 kind=1
 leaf fn 0 "="
 leaf fn 1 "values-equal"
@@ -63,4 +64,4 @@ leaf fn 56 "ns-defs-has?"
 leaf fn 57 "ns-resolve-alias"
 leaf fn 58 "ns-resolve-refer"
 layout value
-minter 981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36 cutoff=eb7cddae7f9d371a003a3e6f7464f610d9aa6702648e95e90bfcc6aba5e62396,91ddfe810d26557ccb3a8f792e8a6fb433b2df40f2a0455edb4010cf4ca79274
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

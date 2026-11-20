@@ -2,9 +2,10 @@ vs-record 1
 name vs.ir/-ir-hb-cp
 source src/vs/ir.vs
 span sha256:e2e30d6c2522e9c51da4748c45f0421d8d04f16560b1ce00cdd4c1c51230d578 932
+order 96
 module fn fn.wasm sha256:be410f167292219b348552ca764a2f26cc846c6a6211752262f8406cf0f6d1c1 2024 kind=1
 leaf fn 0 "char"
 leaf fn 1 "str"
 inline vs.ir/ir-hashbuf-u8
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

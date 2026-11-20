@@ -1,0 +1,9 @@
+vs-record 1
+name vs.mmap/WASM_PAGE
+source src/vs/mmap.vs
+span sha256:13937994decb9004928ad5a321b019725992a01e728aab2199733ba6c3eef934 31
+module value value.wasm sha256:f52805a1404dfbce6dba5590efa0bda04fba1e42710dcf43d53d1cd2e64ef8c4 460 kind=2
+leaf value 0 "vs.mmap/WASM_PAGE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.data/STATUS_RETIRED
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:cf6b093907059a187616cc31862646c1ada564200fb47ae91ad67ec9de3cbc39 30
+module value value.wasm sha256:879938fc08e056d9a7790d8308bd71c72e6b444a8c8b03e599a8cbe4e12865e1 475 kind=2
+module meta meta.wasm sha256:75cfd24fd5de5cda08933d92f845fc4cc8ba90989be6617c53ced7b962d65287 720 kind=0
+leaf value 0 "eve.deftype-proto.data/STATUS_RETIRED"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/STATUS_RETIRED"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01STATUS_RETIRED"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

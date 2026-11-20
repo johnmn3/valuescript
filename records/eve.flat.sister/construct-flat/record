@@ -1,0 +1,49 @@
+vs-record 1
+name eve.flat.sister/construct-flat
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:b84b5c2fdbf65cce932d44c47799d632a500025bb93361c90677093299a8a799 2061
+module meta meta.wasm sha256:e7b5cb3e6aab95bf284942e31d39e6d36a40944d62cbf567b1d237e87686d4f0 1286 kind=0
+module fn fn.wasm sha256:f29657f14da7b473aa488bcf8fa6b263c4807815c59b78c16cc11c33d1f33865 1317 kind=1 arity=66
+leaf meta 0 "eve.flat.sister/construct-flat"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01construct-flat"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Build type-key's flat sister from its slab-field values, in\x0a      declaration order \xe2\x80\x94 the construction path when no Eve domain\x0a      is bound. Instantiating an eve-deftype outside a transaction\x0a      produces the type's flat variant (John, Nov 14 2026 \xe2\x80\x94 the\x0a      no-domain throw is retired for eve-deftype types): the result\x0a      is the generated sister over a packed chunk, satisfying the\x0a      type's flat surface; swapped into an atom it embeds by\x0a      reference at its position. Throws when the type has no\x0a      sister registered."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01type-key"
+leaf meta 12 "\x01field-vals"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.sister/descriptors"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
+leaf fn 4 "\x01pack-rep"
+leaf fn 5 "eve.flat.sister/chunk-var"
+leaf fn 6 "\x01open"
+leaf fn 7 "array-map"
+leaf fn 8 "clo-b33d881b28833d80"
+leaf fn 9 "\x02:fields"
+leaf fn 10 "map"
+leaf fn 11 "into"
+leaf fn 12 "\x02:fingerprint"
+leaf fn 13 "eve.flat.sister/typed-rep-of"
+leaf fn 14 "construct-flat: the flat path is unavailable on this host"
+leaf fn 15 "\x02:eve.flat/error"
+leaf fn 16 "\x02:no-flat-path"
+leaf fn 17 "\x02:type-key"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "ex-info"
+leaf fn 20 "throw-error"
+leaf fn 21 "construct-flat: the type has no flat sister registered"
+leaf fn 22 "\x02:no-sister"
+inline eve.flat.sister/descriptor
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

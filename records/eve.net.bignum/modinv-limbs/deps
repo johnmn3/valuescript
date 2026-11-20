@@ -1,0 +1,17 @@
+clojure.core/merge
+clojure.core/nth
+empty?
+eve.net.bignum/divmod
+eve.net.bignum/mod-limbs
+eve.net.bignum/modinv-odd
+eve.net.bignum/mul
+eve.net.bignum/odd?*
+eve.net.bignum/sub
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/when-core

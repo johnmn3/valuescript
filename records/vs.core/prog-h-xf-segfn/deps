@@ -1,0 +1,12 @@
+-
+vs.core/prog-h-hof-xfdone
+vs.core/prog-h-hof-xfstep
+vs.core/prog-h-hof-xfstep-t
+vs.core/prog-h-xf-tuple
+vs.core/rt-afn
+vs.core/rt-call0
+vs.core/rt-call1
+vs.core/rt-hof-len
+vs.core/rt-seqat
+vs.core/rt-vfn
+vs.macros/defn-core

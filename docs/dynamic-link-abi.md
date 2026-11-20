@@ -62,9 +62,41 @@ One rule per class, in this order; nothing is guessed.
 | `env.memory` | the session's shared memory (the image's exported `memory`, a `SharedMemory`) |
 | `c.<name>` — U2.1's by-index members `c.f<i>` `c.g<i>` `c.t<i>` and the table `c.tbl` | the calling thread's image instance's export `<name>` (`f<i>`, `g<i>`, `t<i>`, `tbl`: U2.1's generation exports every function, global and tag by index, and its growable table, max 262144). The embedder strips the module name and asks for the field — it never maps an index to a meaning |
 | any other function `<mod>.<name>` — the session modules' legs `r.* h.* u.f* u.d* u.tr u.m* k.*` | the calling instance's export of exactly the name `<mod>.<name>`; else the image's **leg row** of that key in its sealed symbol table (`<image stem>.symtab`: `VSYMSEAL` + 44 B + `VSYM`; nrows @16, rows @20, pool @32; a 24-byte row = key offset u32, key length u16, kind u8 (5 = leg), n u8, function index i32) → the image's export `f<index>`. The row's binding is THE LINK's; the embedder moves the index, nothing more. Measured on U2.1's probe pair `f2bd75f1172f880d`: 106 leg rows with a function, leaving 4 imports of a session module unbound (`h.n0-2`, `u.mp`: binding none) → stubs |
-| the call-direct slots `u.d0-8` | the same rule: the image's `u.dN` leg row. Under the `:redef` link mode (U2.3, `pairlink … redef`) `u.d0`–`u.d3` name the VAR-ROUTED member THE LINK writes (`DIRECT/redef-<n>`, boot.vs `$lk_dredef`): `(a0 … an-1, name)` → `v = leg:redef-var(name)` (program_runtime.vs: the registry's own read, `vr-find-str` — this thread's binding, the identity pass, then content — and the value only when it is a fn, else 0) → `v ? apply-value-n(v, a…) : dispatch-<n>(a…, name)` (the pair's name-first `u.f<n>` dispatcher, the image's own body). The image's own cross-form calls of a stream def at n ≤ 3 take the same route with their `:direct` body as the fallback, so a redefinition published through the Var (`vr-set`, §4.3) reaches every caller. **Deviation from this row's first text** ("→ its var's slot → the slot's table index → `call_indirect`"): the Var's VALUE is applied through `apply-value-n` (a CLO block's `clo-invoke<k>` is that `call_indirect` on row R), and a Var that holds no fn falls back to the static body instead of a fn value minted for the name — `leg:host.var-or-fn-value` mints one on every miss after walking the registry (`vr-get-tail`), which a per-call route cannot pay (2026-10-31). **`u.d4`–`u.d8` (D0-32, claude/mm-fnval-arity, rides the next cut):** `$lk_dredef` makes a member at n = 4 … 8 too and `$st_succ` binds those rows to it. Before, they kept the template's binding — the name-first `u.f4`–`u.f6` (the name read from `a0`: MEASURED on the dev image d5b8d09f, a loaded `(str "a" "b" "c" "d")` threw `text=a`) or none at 7 and 8 (`LEG!u.d7`, `LEG!u.d8`) — so no loaded record could call any fn with four or more arguments. Past 3 the member has **no Var route** (no `apply-value-4+` leg exists): the canonical name, the by-name route (`fn-fi`), then `dispatch-<n>` (`throw-<n>` at 7 and 8, where the pair has no dispatcher), so a call of an IMAGE fn reaches it. **Open:** a SESSION fn of arity ≥ 4 has no row (the emitter's `invoke-entries?` is ≤ 3, and a row is four table entries, `invoke.d0`–`d3`: closures.vs `clo-invoke<k>`, THE LINK's row prologue, `vr-row-alloc`'s base, the embedders' fill), so it is reached neither by name from another record nor as a value, and its redefinition reaches no caller. Under `:direct` (the shipped link) there is no loader |
+| the call-direct slots `u.d0-8` | the same rule: the image's `u.dN` leg row. In EVERY pair link (U2.3's `:redef`, `pairlink … redef`, and since 2026-11-09 the shipped `:direct` link too — the paragraph after this table) `u.d0`–`u.d3` name the VAR-ROUTED member THE LINK writes (`DIRECT/redef-<n>`, boot.vs `$lk_dredef`): `(a0 … an-1, name)` → `v = leg:redef-var(name)` (program_runtime.vs: the registry's own read, `vr-find-str` — this thread's binding, the identity pass, then content — and the value only when it is a fn, else 0) → `v ? apply-value-n(v, a…) : dispatch-<n>(a…, name)` (the pair's name-first `u.f<n>` dispatcher, the image's own body). The image's own cross-form calls of a stream def at n ≤ 3 take the same route with their `:direct` body as the fallback, so a redefinition published through the Var (`vr-set`, §4.3) reaches every caller. **Deviation from this row's first text** ("→ its var's slot → the slot's table index → `call_indirect`"): the Var's VALUE is applied through `apply-value-n` (a CLO block's `clo-invoke<k>` is that `call_indirect` on row R), and a Var that holds no fn falls back to the static body instead of a fn value minted for the name — `leg:host.var-or-fn-value` mints one on every miss after walking the registry (`vr-get-tail`), which a per-call route cannot pay (2026-10-31). **`u.d4`–`u.d8` (D0-32, claude/mm-fnval-arity, rides the next cut):** `$lk_dredef` makes a member at n = 4 … 8 too and `$st_succ` binds those rows to it. Before, they kept the template's binding — the name-first `u.f4`–`u.f6` (the name read from `a0`: MEASURED on the dev image d5b8d09f, a loaded `(str "a" "b" "c" "d")` threw `text=a`) or none at 7 and 8 (`LEG!u.d7`, `LEG!u.d8`) — so no loaded record could call any fn with four or more arguments. Past 3 the member has **no Var route** (no `apply-value-4+` leg exists): the canonical name, the by-name route (`fn-fi`), then `dispatch-<n>` (`throw-<n>` at 7 and 8, where the pair has no dispatcher), so a call of an IMAGE fn reaches it. **Open:** a SESSION fn of arity ≥ 4 has no row (the emitter's `invoke-entries?` is ≤ 3, and a row is four table entries, `invoke.d0`–`d3`: closures.vs `clo-invoke<k>`, THE LINK's row prologue, `vr-row-alloc`'s base, the embedders' fill), so it is reached neither by name from another record nor as a value, and its redefinition reaches no caller. Under `:direct` (the shipped link) the loader runs on THE SESSION's pair as it does on the dev image (`compile_session`: `--exec-load abi`), and the rows name the same nine members (below); a `:direct` pair's member has no by-name route — THE DENSE REGION is a `:redef` link's |
 | a leaf global `l.<leaf>` | the calling instance's export `l.<leaf>` if it has one; otherwise the embedder writes the leaf's text (the import's own field name) into the image's per-thread `ThreadUnsafeLoadScratch` (an image export; rule 12's four rules) and creates an immutable i32 global holding what the image's `vs.load.intern(len)` returns — interning is the image's, the embedder moves the bytes |
 | anything else | §7 |
+
+**The `u.d<n>` convention is the image's, in every pair (2026-11-09).** MEASURED 2026-11-09 (root-cause unit wf_49aa75d6-51d,
+skeptic CONFIRMED; STATUS-CLOJURE-RUNTIME.md entry 4): on the shipped `:direct` pair the image's `u.d<n>` leg rows named the
+name-FIRST dispatcher `leg:utility.call-by-name-<n>` — the same function as `u.f<n>` (fi 4619 on the control pair `01d1210f`,
+4727 on finisher pair 3 `2f21adca`; `valuescript.symtab` in this tree: `u.d1` and `u.f1` both fi 4727, `u.d7`/`u.d8` none) — while
+every session-compiled record calls `u.d<n>` with the name LAST, `(a0 … an-1, name)`. Every loaded direct call therefore
+reached a dispatcher that read its first ARGUMENT as the name and threw it; a defmacro's def record throws the macro's own
+name (§10a's misreading, corrected there), its Var is never interned, and the first use of any user macro in THE SESSION took
+the not-loaded path (~4 min of memory growth, then a trap in the allocator) — on every pair and both load paths. THE LINK
+already built the nine name-last members (`$lk_dredef L -1 n`, boot.vs), rewrote the `u.d<n>` rows to them (`$st_succ`) and
+allocated their cache (L+1012, `$lk_dinit`), all under `(lk_redef L)` — the `:redef` policy — so a `:direct` pair carried
+none. Since 2026-11-09 the three are every PAIR link's (boot.vs `$link`, `$st_succ`, `$lk_dinit`: the gate is "a pair link
+and not a DELTA", stg+4040 and stg+4112): **the image carries the nine name-last `u.d0`–`u.d8` members in every pair**,
+`:direct` included, at the cost of nine functions. A `:direct` pair's member is the Var route (n ≤ 3 `redef-var` then
+`apply-value-n`; 4–8 the packed call through `redef-pack`), the canonical name (the dispatcher's arms at n, by content), then
+the pair's name-first dispatcher (`dispatch-<n>`; `throw-<n>` at 7 and 8), with no by-name route: `fn-fi`'s hit is applied
+through THE DENSE REGION (`$lk_region`, one funcref slot per function of the output, ~25k), and lifting that region into
+every shipped image was dropped as gratuitous — the region and the by-name route stay a `:redef` link's (`$lk_dredef` asks
+the `fn-fi` leg under `(lk_redef L)` only, so no placeholder is recorded and `$lk_region` sizes no region). Measured and
+rejected the same night: an embedder-side `u.d<n>` adapter. A static argument rotation alone fails (the dispatcher lacks the
+session's names); rotation plus the image's own `fn-fi` answer passes the two-macro reproducer (rc 0, 784 ms) but hangs
+variadic core calls at ≥ 4 args (`(+ 1 2 3 4 5)`, `(max …)`) and reaches no `u.d8` (`LEG!u.d8`) — covering those is the
+member's rest packing and Var-first order re-implemented in C, on a thread-unsafe global. The convention is the image's,
+never an embedder adapter: the embedder moves the row's index, nothing more. The operator's ruling that decides it
+(2026-11-09, ~1:25–1:30 AM ET; STATUS-CLOJURE-RUNTIME.md entry 4 and `.work/status.md` 01:30 ET), verbatim:
+
+> "Why I just don't want is for VS to be built in some other language than VS or wasm. But wasm needs an embbedder... So we
+> want the embedder to be this super minimal thing.. Also, it needs to be formalizable eventually. Because the whole VS
+> runtime, as wasm, will be meterable. And formally specifyable. And the embedder will be part of that whole runtime model
+> that has to be proven one day. Eventually we'll _will_ spit out some wasmc version of the embedder written in VS, so it's
+> all fully specifiable. But in the meantime, it has to be simple and non turing complete... But I'm okay with it having some
+> moving and deciding, in the non-turing complete sense of the expression."
 
 ## 4. A def's publication (U2.1's design, `claude/mm-u2.1-hooks` @ `d984b6988`)
 
@@ -205,13 +237,18 @@ The loader is a door; this is what stands at it.
 
 - Legs resolve (above); forms that call legs run: `(defn te [x] [x x])` → `R … 24310352` (a vector), `[x [x 1]]` →
   `R … 24332816` — T-edit 124 / 164 ms for those edits.
-- **The publication throws.** A def's form record calls `u.d1("user/idf", vs.core/rt-var-of-fn)` first; the call-by-name
-  trampoline (`u.d1` → `f6952`) throws a VS trip whose word is the def's own name — no var `user/idf` exists, because
-  the fn record (exporting only `$entry`) has no row: nothing put it in the table and no fn value names it. The same
-  throw ends every call-by-name to a core fn from a loaded record (`count`, `str`, `+`). The row needs the record to
-  export `invoke.d0–d3` (the emitter's, U2.3) and `vr-row-alloc` in the image (**absent from this builder**: no function
-  in it reads or CASes cell 664 — the cut kept only `vr_store`'s write of 0 there; the by-index exports cover only the
-  functions it kept).
+- **The publication throws.** A def's form record calls `u.d1("user/idf", vs.core/rt-var-of-fn)` first — the name LAST,
+  `(a0, name)` — and the function this pair's `u.d1` leg row named (`f6952`) is the name-FIRST dispatcher
+  `leg:utility.call-by-name-1`, `u.f1`'s own: it read a0, the def's own name `user/idf`, as the callee's name and threw it.
+  **CORRECTED 2026-11-09** (root-cause unit wf_49aa75d6-51d, skeptic CONFIRMED; §3's paragraph): the thrown word was the
+  call's first ARGUMENT, not a missing name — this bullet's first reading ("no var `user/idf` exists, because the fn record,
+  exporting only `$entry`, has no row: nothing put it in the table and no fn value names it") was wrong, and the same
+  misreading sent the 2026-11-09 macro wall's first diagnosis after record-index drift (refuted). The same throw ended every
+  direct call from a loaded record whose row named the dispatcher (`count`, `str`, `+`: each threw its first argument). The
+  fix is THE LINK's — the nine name-last `u.d<n>` members in every pair (§3). Separately true of this builder: a row needs
+  the record to export `invoke.d0–d3` (the emitter's, U2.3) and `vr-row-alloc` in the image (**absent from this builder**:
+  no function in it reads or CASes cell 664 — the cut kept only `vr_store`'s write of 0 there; the by-index exports cover
+  only the functions it kept).
 - **The second thread.** This builder still defines its memory, so a worker gets no image instance and a record that
   calls a leg traps there `LEG!r.so` (§5).
 - **The active segments, reproduced:** the same 7; at run time `@0` (init 17) reads 86→87 and `@65508` (init

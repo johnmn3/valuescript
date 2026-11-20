@@ -1,0 +1,39 @@
+vs-record 1
+name eve.net.bignum/modinv
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:1593aeaf2fb35062e942787495d2a084ddd9895ce337f556700bea938285791d 230
+module meta meta.wasm sha256:70352110ad05420a620184f0a5b2118f8225e7b9c68e45012c3bcf1a0dd1e429 794 kind=0
+module fn fn.wasm sha256:95b47ba3fc02dee916d9867556be4f2d3cc977845922089f5f300315df76c7cd 1593 kind=1 arity=66
+leaf meta 0 "eve.net.bignum/modinv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bignum"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01modinv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a^-1 mod n over big-endian bytes, or nil when none exists; the result is as long as n"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01n"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.bignum/from-bytes-be"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-dec"
+leaf fn 4 "nth"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "vs.core/num-neg?"
+leaf fn 8 "eve.net.bignum/divmod"
+leaf fn 9 "second"
+leaf fn 10 "eve.net.bignum/modinv-limbs"
+leaf fn 11 "eve.net.bignum/to-bytes-be"
+inline eve.net.bignum/bytes-len
+inline eve.net.bignum/mod-limbs
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

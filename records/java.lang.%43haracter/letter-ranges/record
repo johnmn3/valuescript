@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Character/letter-ranges
+source src/java/lang/Character.vs
+span sha256:17659ed4401356a48c42cdd7bdc382f7061fee1e9023de75baf00d7e2eb10498 907
+module value value.wasm sha256:f8e959bb886c3d5e1e5d60c5ab2d41a0d5b2e1a62d584e3148b13d5cbcfd5ecc 1750 kind=2
+leaf value 0 "java.lang.Character/letter-ranges"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

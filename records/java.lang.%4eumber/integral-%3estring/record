@@ -1,0 +1,26 @@
+vs-record 1
+name java.lang.Number/integral->string
+source src/java/lang/Number.vs
+span sha256:c7a8ff789d0a3896e40c4ffadd0f5c7d3705c87f69c21520162c956b4c82f3dd 383
+order 1007007
+module fn fn.wasm sha256:a3375588dff3f67c7d3acc10094973bf69a5985d80da50db4e85e9e0b9fa1404 3750 kind=1 arity=66
+leaf fn 0 "less-than"
+leaf fn 1 "greater-than"
+leaf fn 2 "vs.core/rt-litkind"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/rt-litbits-lo"
+leaf fn 5 "vs.core/rt-litbits-hi"
+leaf fn 6 "java.lang.Number/two32"
+leaf fn 7 "lookup-value"
+leaf fn 8 "quot"
+leaf fn 9 "values-not-equal"
+leaf fn 10 "nth"
+leaf fn 11 "-"
+leaf fn 12 "list"
+leaf fn 13 "java.lang.Number/digit-chars"
+leaf fn 14 "subs"
+leaf fn 15 "cons"
+leaf fn 16 "str"
+leaf fn 17 "apply"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

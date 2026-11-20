@@ -1,0 +1,4 @@
+nil?
+ref-instance?
+vs.core/rt-ident?
+vs.macros/defn-core

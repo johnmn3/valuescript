@@ -1,0 +1,25 @@
+vs-record 1
+name eve.codec/frozen-ctor-hook
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:eb5cd9c18e5ab006fed2a35f3338ad5ad3b24d07d09604b916744d6e7bd848b3 47
+module value value.wasm sha256:461fb48d4709d8982db0467e1d325ea40626cb1bfa0277f42e560d17812273bc 624 kind=2
+module meta meta.wasm sha256:6c5d4acc5bc8f036b4a073d549e3043642d743d92efb1558912af5fb4bcfae7b 700 kind=0
+leaf value 0 "eve.codec/frozen-ctor-hook"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-413984bb1c0f2815"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.codec/frozen-ctor-hook"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01frozen-ctor-hook"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

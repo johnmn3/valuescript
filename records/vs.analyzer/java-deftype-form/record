@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/java-deftype-form
 source src/vs/analyzer.vs
 span sha256:41ba5a6d639bfd9694fc971f31ccbfb47bf2ce1f40bbcfc46e3a48989b62b3da 751
+order 969
 module fn fn.wasm sha256:2a2859616d001e45d70d8c8cd5f6f33c5e6fd80cb3e15e3ca4f2ef327918ea03 2056 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "--vs-record/"
@@ -25,4 +26,4 @@ inline vs.analyzer/accumulator-3
 inline vs.analyzer/deftype-kind
 inline vs.analyzer/form-slice
 layout value
-minter a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

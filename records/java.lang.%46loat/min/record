@@ -1,0 +1,30 @@
+vs-record 1
+name java.lang.Float/min
+source src/java/lang/Float.vs
+span sha256:44ae9406a46a5dee93815a63a244b15387762f478c9fa973ffb60cb7fb2894ec 28
+order 1000383
+module fn fn.wasm sha256:f153f9bac8642ae43780ab0b4d8231c366ad2e24ca5c9a2f9921f31f41b55900 1137 kind=1 arity=66
+module clo-50f7a716f8c53d80 clo-50f7a716f8c53d80.wasm sha256:1edc11b6c213deda0967c45b438901db7484f0bc2cbcd3ce084accf758d5c304 1686 kind=1 cid=clo-50f7a716f8c53d80 capc=2 argc=1 arity=67
+leaf fn 0 "NaN?"
+leaf fn 1 "values-equal"
+leaf clo-50f7a716f8c53d80 0 "vec"
+leaf clo-50f7a716f8c53d80 1 "nth"
+leaf clo-50f7a716f8c53d80 2 "vs.interop/class-name-of"
+leaf clo-50f7a716f8c53d80 3 "#"
+leaf clo-50f7a716f8c53d80 4 "equals"
+leaf clo-50f7a716f8c53d80 5 "str"
+leaf clo-50f7a716f8c53d80 6 "vs.interop/-methods"
+leaf clo-50f7a716f8c53d80 7 "lookup-value"
+leaf clo-50f7a716f8c53d80 8 "deref"
+leaf clo-50f7a716f8c53d80 9 "contains?"
+leaf clo-50f7a716f8c53d80 10 "get"
+leaf clo-50f7a716f8c53d80 11 "vs.interop/find-method*"
+leaf clo-50f7a716f8c53d80 12 "vs.core/rt-win-open"
+leaf clo-50f7a716f8c53d80 13 "vs.core/rt-win-q1"
+leaf clo-50f7a716f8c53d80 14 "vs.core/rt-win-q2"
+leaf clo-50f7a716f8c53d80 15 "assoc"
+leaf clo-50f7a716f8c53d80 16 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-50f7a716f8c53d80 17 "values-equal"
+leaf clo-50f7a716f8c53d80 18 "true?"
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

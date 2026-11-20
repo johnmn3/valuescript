@@ -1,0 +1,28 @@
+vs-record 1
+name eve.digest/compute-digest
+source vendor/eve/src/eve/digest.cljc
+span sha256:0421275a6f1f3b72ef9beecf122c320abca4c2712ec188a01e3719f4d312753b 827
+module meta meta.wasm sha256:135c8367594f1e192a465178d3a587a64560126750af92c44ecdc044f6e0a9a8 1029 kind=0
+module fn fn.wasm sha256:5e83e30c3d5c450bda514b909bb10a43fd44ce4491e197a33aba4d286d193dfb 572 kind=1 arity=65
+leaf meta 0 "eve.digest/compute-digest"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.digest"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01compute-digest"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The root value v's digest words, or nil when its content has no\x0a   canonical bytes (anything held by reference, at any depth: the codec\x0a   refuses a reference under a shared write, and a reference is process-\x0a   local \xe2\x80\x94 a digest over it would name nothing outside this process)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-969e84b388240f4e"
+leaf fn 1 "eve.thread-host/attempt"
+leaf fn 2 "nth"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

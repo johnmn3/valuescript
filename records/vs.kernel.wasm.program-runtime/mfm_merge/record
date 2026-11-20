@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mfm_merge
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:17a836201098c5dc859bae7084db47df7749e2b68a174baaac7eb54b0c35f845 1579
-module kbody k1.body sha256:5b3b35f15919ab61f63cb619920c3bea564ff4a6fc25c496ef2e5d739f7dd578 251 mode=k1
+module kbody k1.body sha256:5cd85edab7b3e4869cd22516190cab982ce71fe95b6948da666681a6fd004ba5 251 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

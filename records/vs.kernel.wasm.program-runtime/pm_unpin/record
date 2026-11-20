@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_unpin
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:3ff8b0a2e2991bac8ae1bd583edc8ed15a95a51770bc912cb67f08c84f4c54b2 113
-module kbody k1.body sha256:9957f269a5a171101a54cec6df7af25d54b43d061aed1d294d62544f632c93ec 16 mode=k1
+module kbody k1.body sha256:c6a41a74daf6bd6701f90aa6dd97f202d078ea7234d9849335b8d4296b848de6 16 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

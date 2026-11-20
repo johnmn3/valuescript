@@ -1,0 +1,133 @@
+ANSWER 1 compile-us=36442 load-us=3134 -
+ANSWER 2 compile-us=950120 load-us=0 -
+ANSWER 3 compile-us=145510 load-us=6860 8 1145259090
+ANSWER 4 compile-us=134227 load-us=6371 5
+ANSWER 5 compile-us=292183 load-us=10916 0 lap
+ANSWER 6 compile-us=110123 load-us=4501 false
+ANSWER 7 compile-us=116142 load-us=4730 true
+ANSWER 8 compile-us=119019 load-us=4999 true
+ANSWER 9 compile-us=124608 load-us=4883 5
+ANSWER 10 compile-us=139430 load-us=4970 6true
+ANSWER 11 compile-us=129368 load-us=4921 #object[clojure.lang.Reduced 0x5d02840 {:status :ready, :val 3}]
+ANSWER 12 compile-us=134752 load-us=5182 truefalsefalse
+ANSWER 13 compile-us=223541 load-us=8229 3
+ANSWER 14 compile-us=277997 load-us=10668 8 2 true
+ANSWER 15 compile-us=113977 load-us=3324 gf
+ANSWER 16 compile-us=274718 load-us=11419 true 7 3
+ANSWER 17 compile-us=146636 load-us=6211 200
+ANSWER 18 compile-us=228219 load-us=13927 45 30
+ANSWER 19 compile-us=178750 load-us=8497 10
+ANSWER 20 compile-us=185801 load-us=9431 10
+ANSWER 21 compile-us=112406 load-us=3155 cn
+ANSWER 22 compile-us=203880 load-us=9993 [1 2 1 2 1]
+ANSWER 23 compile-us=169878 load-us=8148 45
+ANSWER 24 compile-us=285353 load-us=12242 6
+ANSWER 25 compile-us=227626 load-us=8576 6
+ANSWER 26 compile-us=311101 load-us=12126 3
+ANSWER 27 compile-us=184003 load-us=7447 1
+ANSWER 28 compile-us=177005 load-us=6694 7
+ANSWER 29 compile-us=218601 load-us=8183 clojure.lang.Reduced
+ANSWER 30 compile-us=144821 load-us=5334 false
+ANSWER 31 compile-us=168864 load-us=9701 3
+ANSWER 32 compile-us=162258 load-us=6149 1 19
+ANSWER 33 compile-us=179427 load-us=7028 truefalse
+ANSWER 34 compile-us=222103 load-us=7267 5
+ANSWER 35 compile-us=146163 load-us=7709 0
+ANSWER 36 compile-us=173631 load-us=7116 6
+ANSWER 37 compile-us=152467 load-us=6195 truefalse
+ANSWER 38 compile-us=696549 load-us=19426 3
+ANSWER 39 compile-us=225001 load-us=9281 6
+ANSWER 40 compile-us=185463 load-us=8191 7
+ANSWER 41 compile-us=128672 load-us=5099 2
+ANSWER 42 compile-us=584676 load-us=13554 3
+ANSWER 43 compile-us=171457 load-us=14009 2
+ANSWER 44 compile-us=163125 load-us=8114 2
+ANSWER 45 compile-us=135534 load-us=7717 true
+ANSWER 46 compile-us=408952 load-us=11796 5
+ANSWER 47 compile-us=293906 load-us=10270 5
+ANSWER 48 compile-us=200373 load-us=9248 2
+ANSWER 49 compile-us=199144 load-us=9915 false
+ANSWER 50 compile-us=186328 load-us=11289 3
+ANSWER 51 compile-us=170211 load-us=10523 2
+ANSWER 52 compile-us=159192 load-us=5828 truefalsefalsetrue
+ANSWER 53 compile-us=133660 load-us=7771 []
+ANSWER 54 compile-us=118536 load-us=9739 [1]
+ANSWER 55 compile-us=144435 load-us=11761 4
+ANSWER 56 compile-us=124917 load-us=5680 9
+ANSWER 57 compile-us=196259 load-us=9958 9
+ANSWER 58 compile-us=170551 load-us=12379 9
+ANSWER 59 compile-us=144321 load-us=7682 [2 3 4]
+ANSWER 60 compile-us=155827 load-us=7126 [2 3]
+ANSWER 61 compile-us=127572 load-us=9090 3
+ANSWER 62 compile-us=132369 load-us=7851 3
+ANSWER 63 compile-us=176477 load-us=12769 2
+ANSWER 64 compile-us=138358 load-us=8431 2
+ANSWER 65 compile-us=138862 load-us=7701 2
+ANSWER 66 compile-us=124482 load-us=4774 truefalsetrue
+ANSWER 67 compile-us=140197 load-us=5682 truefalse
+ANSWER 68 compile-us=156954 load-us=5940 10
+ANSWER 69 compile-us=194813 load-us=14116 1 45
+ANSWER 70 compile-us=335070 load-us=11870 1 32 8 284
+ANSWER 71 compile-us=142962 load-us=6072 20
+ANSWER 72 compile-us=151004 load-us=7928 3 5
+ANSWER 73 compile-us=197831 load-us=9980 40
+ANSWER 74 compile-us=43591 load-us=3107 -
+ANSWER 75 compile-us=2025585 load-us=55146 [[] 3 true 2]
+ANSWER 76 compile-us=104339 load-us=11133 [:F1 [[1 2] [3]] :F2 5 :F3 [[1 2] [3]]]
+ANSWER 77 compile-us=190177 load-us=11005 [:F4 [(1 2) (3)] false true :F5 0 :F6 7]
+ANSWER 78 compile-us=86182 load-us=6979 [:F7 5 0]
+ANSWER 79 compile-us=187262 load-us=7788 [:F8 {:m 1} [2] :F9 (3 2 1) :F10 #{2 3} true]
+ANSWER 80 compile-us=153670 load-us=7751 [:H1 5 :H2 1 :H3 [[2 4] 5] :H4 3]
+ANSWER 81 compile-us=89162 load-us=6529 [:UP84 [6] [3]]
+ANSWER 82 compile-us=68494 load-us=2256 [:UP88 [] [2] [2]]
+ANSWER 83 compile-us=108743 load-us=5876 [:UP92 [1] true [1 2] true [1 2]]
+ANSWER 84 compile-us=312102 load-us=11797 [:CNT [2 3 4] 1 [1] 1 [1 2 3] 0 3 0 [[1 2] [3]] 1]
+ANSWER 85 compile-us=241844 load-us=13653 [:CNTX [1 2 3] 1 [2 3 4] 1 [1] 1]
+ANSWER 86 compile-us=145937 load-us=9173 [:PA-RUN [nil [(1 2) (3)]] :HW-T 3 :PA-T [[1 2] [3]]]
+ANSWER 87 compile-us=106670 load-us=3707 [:NOINIT 0 5 8]
+ANSWER 88 compile-us=367780 load-us=19505 [:RED 3 [1 2] [nil 2] [true 1] 5 true 6 1 :stop 0 2]
+ANSWER 89 compile-us=151188 load-us=2789 [:PRED false false false false false false false false false false 2 "clojure.lang.Reduced"]
+ANSWER 90 compile-us=29564 load-us=1854 "#object[clojure.lang.Reduced 0x6da99c0 {:status :ready, :val 3}]"
+ANSWER 91 compile-us=165109 load-us=14206 [:CAT [1 2 3] [1 2 3 4] [0 1 2] [1 2]]
+ANSWER 92 compile-us=145542 load-us=4557 [:COMPL 9 10 3 7 0]
+ANSWER 93 compile-us=230311 load-us=24232 [:XF [2 4 6] [[1 3] [2 4]] [1 0 2 0 3] [1 2 1] [1 2 3] [1 3 5] [:b :d]]
+ANSWER 94 compile-us=320412 load-us=25901 [:XF2 [1 2] [[0 4] [1 5] [2 6]] [[1 2]] [[1 2 3]] [[1 2]] [[1 3] [2 4] [5]] [[1]] [1 5]]
+ANSWER 95 compile-us=202467 load-us=12728 [:INTO-MAP {1 1, 2 4, 3 9} #{2 3} (3 2) {:k 2} {1 1, 2 2, 3 3} [2 3 10]]
+ANSWER 96 compile-us=175031 load-us=5521 [:MULTI [1] [3] [3] [15]]
+ANSWER 97 compile-us=190759 load-us=12826 [:RKV [[:a 1] [:b 2]] [[0 :x] [1 :y]] 0 [:a] :stop [[1 :a] [2 :b]]]
+ANSWER 98 compile-us=138162 load-us=4043 [:MAP-NOT-REDUCED {:vs-type "clojure.lang.Reduced", :val 9} false :IDENT false true]
+ANSWER 99 compile-us=305609 load-us=10020 [(1 2) (1 2)]
+ANSWER 100 compile-us=240163 load-us=37334 [:SEQ (2 3) ([1 2] [3]) (1 2 3) (1 2) (1 2 3) () ([1 1 2] [2 3 3] [4 4]) [3 4 5]]
+ANSWER 101 compile-us=87252 load-us=2958 [:NR-VEC 6 true]
+ANSWER 102 compile-us=206244 load-us=9435 [:NR-MAP [[:a 1] [:b 2]] true [true true] [[:a 1] [:b 2]] 0 7]
+ANSWER 103 compile-us=164561 load-us=76551 [:NR-MAP100 100 true true]
+ANSWER 104 compile-us=108786 load-us=3182 [:NR-LIST [1 2 3] true]
+ANSWER 105 compile-us=95583 load-us=5246 [:NR-STR [\a \é \€ \😀] true "ab"]
+ANSWER 106 compile-us=197103 load-us=9252 [:NR-RANGE 45 45 18 30 true 10]
+ANSWER 107 compile-us=197379 load-us=6383 [:NR-SORTED [1 2 3] [[1 :a] [3 :c]] true :NR-SET true]
+ANSWER 108 compile-us=103520 load-us=7106 [:NR-LR ["a" "b" "c"] ["a"] "xy"]
+ANSWER 109 compile-us=220475 load-us=11366 [:NR-GEN 10 [:x :x :x] [1 2 1 2 1] [7 7] 10 [:y :y :y]]
+ANSWER 110 compile-us=191191 load-us=9349 [:RKV [[:a 1] [:b 2]] [[0 :x] [1 :y]] 0 [:a] :stop [[1 :a] [2 :b]]]
+ANSWER 111 compile-us=473458 load-us=11599 [:REC [[:a 1] [:b 2]]]
+ANSWER 112 compile-us=140296 load-us=18114 [:A4 1 3 5 3]
+ANSWER 113 compile-us=1038525 load-us=29212 [1 3]
+ANSWER 114 compile-us=169246 load-us=14061 [:GK 1 1 0 1 2 3 4 0 0 0]
+ANSWER 115 compile-us=223881 load-us=8439 [:RV [0 1 2 3 4] 45 18 30 0 7 0 [-3 -2 -1 0 1 2] 15032385501 21474836445]
+ANSWER 116 compile-us=298293 load-us=28936 [:RSEQ true true true [1225 50 1225]]
+ANSWER 117 compile-us=102363 load-us=9788 [:RRED 10 1 :s]
+ANSWER 118 compile-us=121018 load-us=8269 [:RBIG 1 12 6 nil (0 1 2)]
+ANSWER 119 compile-us=117347 load-us=2586 E:vs.core/strict-equal?
+ANSWER 120 compile-us=142412 load-us=6276 [:IT 3 3 nil (0 1 2) 3]
+ANSWER 121 compile-us=75685 load-us=3713 [:IT2 10 [7 8]]
+ANSWER 122 compile-us=178921 load-us=10906 [:CY [2 3 2 3 2] 7 (2 3 2 3 2) [1 2 3 1 2] [:y :y :y]]
+ANSWER 123 compile-us=101071 load-us=4863 [:CY-N [1 2 3 1 2 3 1 2] 3]
+ANSWER 124 compile-us=186272 load-us=7963 [:CLS "clojure.lang.LongRange" "clojure.lang.Iterate" "clojure.lang.Iterate" "clojure.lang.Cycle" (0 1 2) true 100 (5 6) (2 3 2 3)]
+ANSWER 125 compile-us=153546 load-us=10536 [:TG [0 1 2] [0 1 2] [2 3 2 3] 6]
+ANSWER 126 compile-us=252315 load-us=20659 [:FS true 10 [4 6 8] [3 5 7] [4 6] [4 6 8] (4 6 8) (2 4)]
+ANSWER 127 compile-us=326873 load-us=18869 [:FSC [2 3 4] 1 [[1 2] [3]] 1 [[1 2] [3]] 1 [2 3] 3]
+ANSWER 128 compile-us=161363 load-us=8367 [:FSH 5 [2 4 6] [3 5 7]]
+ANSWER 129 compile-us=272039 load-us=21458 [:CAT2 [1 2 3] 20 [1 2] [0 1 2] (1 2 3) [2 3 4] [] [9]]
+ANSWER 130 compile-us=111138 load-us=9147 [:FSM [12] [3]]
+ANSWER 131 compile-us=136397 load-us=4788 [:FSE (4 6 8) :FS2 [2 4] [4 8] false]
+ANSWER 132 compile-us=66451 load-us=5045 [:FSQ (22 44)]
+ses.sh: done (265 requests sent; rows in /home/user/atom.broker/vs/.work/core3/t2/rows, stderr in /home/user/atom.broker/vs/.work/core3/t2/err)

@@ -1,0 +1,24 @@
+vs-record 1
+name eve.net.gcm/R-BLOCK
+source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
+span sha256:5a40b4f22ccbb42c2c31bf80799ede9d1b4de9f2aa1152599978a5a458e99e24 51
+module value value.wasm sha256:d3090bc570b2b877a8fa1c618b6655d97c03bb09a22b21ed97d84390c101be4a 500 kind=2
+module meta meta.wasm sha256:d749faa517c44bf5846ef029b1165d858968580787e355fe2bf217a71c509c54 686 kind=0
+leaf value 0 "eve.net.gcm/R-BLOCK"
+leaf value 1 "repeat"
+leaf value 2 "into"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.net.gcm/R-BLOCK"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.gcm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01R-BLOCK"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,25 @@
+vs-record 1
+name eve.atom/MEM-BUDGET-BROWSER
+source vendor/eve/src/eve/atom.cljc
+span sha256:50ff429f92fa2c95a7628ffb964bbfd97bcc9cd716ee02e16363687773e8b1ea 125
+module value value.wasm sha256:08c6e33e2581ffb592eeaaa4cb8ba52ec2274a3b004e7e0da0e70db45d5b19c1 842 kind=2
+module meta meta.wasm sha256:43546222635bbd097a9f48513077946c0769c656535f0ff2f56780fd07e774ed 763 kind=0
+leaf value 0 "eve.atom/MEM-BUDGET-BROWSER"
+leaf value 1 "vs.core/rt-lng-bits"
+leaf value 2 "vs.core/num-mul"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/MEM-BUDGET-BROWSER"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01MEM-BUDGET-BROWSER"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The browser per-domain in-mem budget default: 1 GB. See MEM-BUDGET-DESKTOP."
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

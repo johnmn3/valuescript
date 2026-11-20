@@ -9,11 +9,11 @@ vs-pos 1 relative
 475 2 7 5 14 83
 477 2 8 28 8 45
 484 2 8 16 8 135 vs.wasm.backend/call-fi
-486 2 8 46 8 134
+486 2 -34 63 -34 118 vs.wasm.backend/d-emit-as
 488 2 8 64 8 87
 497 2 8 107 8 128
 506 2 8 88 8 133 vs.wasm.backend/d-host-operand
-525 2 8 46 8 134
+525 2 -34 63 -34 118 vs.wasm.backend/d-emit-as
 532 2 8 16 8 135 vs.wasm.backend/call-fi
 554 2 8 7 8 146
 573 2 7 5 14 83
@@ -28,7 +28,7 @@ vs-pos 1 relative
 648 2 9 7 14 82
 650 2 12 13 12 20
 743 2 12 9 14 81
-745 2 -29 40 -29 62
+745 2 13 32 13 50
 752 2 13 20 13 100 vs.wasm.backend/call-fi
 754 2 13 51 13 99
 758 2 13 71 13 98

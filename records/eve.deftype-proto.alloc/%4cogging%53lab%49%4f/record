@@ -1,0 +1,32 @@
+vs-record 1
+name eve.deftype-proto.alloc/LoggingSlabIO
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:411dc360aeb3236799b1622e423acef2ce478bf7da6e9ca73b51367df31824a8 2483
+module value value.wasm sha256:0cb7940c449401d704575f852ab60ebb9d2271c2c97b1fe5f7835f382503af09 429 kind=2
+module meta meta.wasm sha256:1ee1872c18df80cdcfbb6d0d239db7714e361524240ec857fb418310818bf065 424 kind=0
+leaf value 0 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline eve.deftype-proto.alloc/-sio-alloc-run!
+inline eve.deftype-proto.alloc/ISlabRunAlloc--vs-sat?
+inline eve.deftype-proto.alloc/LoggingSlabIO--vs-new
+inline eve.deftype-proto.alloc/decode-block-idx
+inline eve.deftype-proto.alloc/encode-slab-offset
+inline eve.slab-io/alloc!
+inline eve.slab-io/cas-i32!
+inline eve.slab-io/copy-block!
+inline eve.slab-io/free!
+inline eve.slab-io/mem-region
+inline eve.slab-io/read-bytes
+inline eve.slab-io/read-i32
+inline eve.slab-io/read-u16
+inline eve.slab-io/read-u8
+inline eve.slab-io/write-bytes!
+inline eve.slab-io/write-i32!
+inline eve.slab-io/write-u16!
+inline eve.slab-io/write-u8!
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

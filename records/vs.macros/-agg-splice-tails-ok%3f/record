@@ -1,0 +1,21 @@
+vs-record 1
+name vs.macros/-agg-splice-tails-ok?
+source src/vs/macros.vs
+span sha256:0a0a5ef73115fb8b08ebe6d7d0f28c86750215fa7cede747bcf6888a06d948ae 731
+order 493
+module fn fn.wasm sha256:31786d0eb519bd2a439e4ed8b47bd23baf9a861bbf4a018325505d6fc4eb43d7 3401 kind=1
+leaf fn 0 "vs.form-runtime/isVector"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.form-runtime/isList"
+leaf fn 4 "vs.macros/-fnth"
+leaf fn 5 "let"
+leaf fn 6 "vs.macros/-strict-eq"
+leaf fn 7 "let*"
+leaf fn 8 "vs.macros/-agg-splice-tails-ok?"
+leaf fn 9 "if"
+leaf fn 10 "do"
+inline vs.macros/-agg-head
+inline vs.macros/-val-eq
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

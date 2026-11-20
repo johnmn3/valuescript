@@ -1,4 +1,4 @@
 vs.core/lazy-cell
-vs.core/lazy-seq-named
+vs.core/lazy-seq-gen-v
 vs.core/prog-h-coll-iterate-next
 vs.macros/defn-core

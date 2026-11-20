@@ -1,0 +1,26 @@
+vs-record 1
+name eve.net.ell2/fneg
+source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
+span sha256:0dce04109d5b882e3eefa7e36b642c36150723f2de8dacd94373fd11448e9809 34
+module meta meta.wasm sha256:17e4d8cc8dbb1e317ef98f2c3240254930d1ba7de651b7942523e1ac61fc1b8f 630 kind=0
+module fn fn.wasm sha256:e40ad6d98c94f1a3d94181cd81f1dfe3b9db81525d33d779e4e59028e1ea73db 417 kind=1 arity=65
+leaf meta 0 "eve.net.ell2/fneg"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ell2"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fneg"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.ed25519/gf0"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "mapv"
+inline eve.net.ed25519/fsub
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

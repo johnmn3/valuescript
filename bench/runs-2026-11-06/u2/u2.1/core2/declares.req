@@ -1,0 +1,33 @@
+(in-ns (quote vs.core))
+
+(in-ns (quote vs.core))
+(declare coll-rest-empty coll-tag coll-vals-heap coll-vector-nonstorable)
+(str "ok")
+
+(in-ns (quote vs.core))
+(declare conj-fallback conj-slab-arm cons-cell cons-rest count-nonslab)
+(str "ok")
+
+(in-ns (quote vs.core))
+(declare drop-while-async eve-hamt-empty eve-hash-set-raw eve-vector-raw)
+(str "ok")
+
+(in-ns (quote vs.core))
+(declare filter-async hm-dissoc-arm host-chunk host-chunk-cons host-chunk-first)
+(str "ok")
+
+(in-ns (quote vs.core))
+(declare map-async map-multi-seqs print-lazy print-seq-items)
+(str "ok")
+
+(in-ns (quote vs.core))
+(declare strict-equal? struct-get-arm take-async)
+(str "ok")
+
+(in-ns (quote vs.core))
+(declare take-while-async thread-pcalls thread-shutdown to-number-decimal undefined?)
+(str "ok")
+
+(in-ns (quote vs.core))
+(declare vs-apply vs-equal vs-first vs-lazy-seq vs-next)
+(str "ok")

@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.data/SLAB_MAX_BLOCK_SIZE
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:95898c703162ba3723fba5353bef0b2ed73001adf0af8ed280f2fce0e3b4ce0a 38
+module value value.wasm sha256:b493586e65e201ee68c3ebfe3f9850306d1a0933d1b4cb99bf98e7bc487db3d8 481 kind=2
+module meta meta.wasm sha256:83131f5921a8fe3472a42867a275461bffb20677da532b7845afc811aced68ca 730 kind=0
+leaf value 0 "eve.deftype-proto.data/SLAB_MAX_BLOCK_SIZE"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/SLAB_MAX_BLOCK_SIZE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01SLAB_MAX_BLOCK_SIZE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

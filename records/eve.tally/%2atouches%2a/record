@@ -1,0 +1,24 @@
+vs-record 1
+name eve.tally/*touches*
+source vendor/eve/src/eve/tally.cljc
+span sha256:3ddee93b19f55f4c6183ab8059469845ce952b12b60764e3e3bdb417ef0d713e 408
+module value value.wasm sha256:b42bc28a8537aab550a2c3b44db0bc5eade33d9d2fd135877290360f27cd7989 471 kind=2
+module meta meta.wasm sha256:753f05bcc077429c2cabd1be5ba7a45ae0cbc5fdcc43fde77644b6b85615d46b 1092 kind=0
+leaf value 0 "eve.tally/*touches*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.tally/*touches*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*touches*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:dynamic"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "When bound to an atom of offsets, hold!/drop!/store! conj every block\x0a   offset whose descriptor row they mutate (and store!'s containing\x0a   block) into it. eve.atom's swap attempt binds it to collect the\x0a   commit's touched set for the ranged durability force\x0a   (eve.deftype-proto.alloc/sync-touched!); unbound \xe2\x80\x94 the default \xe2\x80\x94\x0a   it costs one nil check per mutation."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

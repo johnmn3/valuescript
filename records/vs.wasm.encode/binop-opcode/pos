@@ -14,7 +14,7 @@ vs-pos 1 relative
 1833 2 2 3 11 17 cond
 1834 2 3 55 3 70
 1928 2 2 3 11 17 cond
-1930 2 -3 3 -1 55 vs.wasm.encode/by-type
+1930 2 3 71 3 102 vs.wasm.encode/by-type
 2336 2 2 3 11 17 cond
 2337 2 4 9 4 26
 2431 2 2 3 11 17 cond

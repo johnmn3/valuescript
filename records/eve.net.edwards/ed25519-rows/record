@@ -1,0 +1,48 @@
+vs-record 1
+name eve.net.edwards/ed25519-rows
+source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
+span sha256:90f12e5890cebd8138039f0c4855472aad6e26a2c964ce9e3e09e752787f67b8 1576
+module meta meta.wasm sha256:750cb672fec2a3a5d5014a4ebc71367b37d89fdb7a9568a04d360281d02362df 1110 kind=0
+module fn fn.wasm sha256:06e1dae0706ea2680341dba4b03f470050fe90e1d8a745455c877c84fd7e62a1 1098 kind=1 arity=67
+leaf meta 0 "eve.net.edwards/ed25519-rows"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.edwards"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ed25519-rows"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Ed25519's public key and signature (RFC 8032 \xc2\xa75.1.5, \xc2\xa75.1.6) over ed = (make ops) and sha512 (bytes \xe2\x86\x92 64 bytes): the\x0a   seed's SHA-512, its clamped low half the secret scalar a, A = [a]B; r = SHA-512(high half \xe2\x80\x96 M) mod L, R = [r]B,\x0a   S = r + SHA-512(R \xe2\x80\x96 A \xe2\x80\x96 M)\xc2\xb7a mod L, the signature R \xe2\x80\x96 S. Deterministic, as the RFC; variable-time, as make's walk."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ops"
+leaf meta 12 "\x01ed"
+leaf meta 13 "\x01sha512"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:from-be"
+leaf fn 3 "get"
+leaf fn 4 "identity"
+leaf fn 5 "\x02:to-be"
+leaf fn 6 "\x02:mul"
+leaf fn 7 "\x02:add"
+leaf fn 8 "\x02:mod"
+leaf fn 9 "eve.net.edwards/L-BE"
+leaf fn 10 "lookup-value"
+leaf fn 11 "clo-83925d78bd4e4c30"
+leaf fn 12 "clo-a9628fac285b6659"
+leaf fn 13 "clo-cc36e0f59576804a"
+leaf fn 14 "clo-cf3d709f59619069"
+leaf fn 15 "\x02:public-key"
+leaf fn 16 "clo-49da8b5883d2c061"
+leaf fn 17 "\x02:sign"
+leaf fn 18 "vector"
+leaf fn 19 "conj"
+leaf fn 20 "clo-ba6785d5023d4b0f"
+leaf fn 21 "vs.core/rt-kvmap-own"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

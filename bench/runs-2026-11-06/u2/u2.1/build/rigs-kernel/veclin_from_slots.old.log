@@ -1,0 +1,3 @@
+CONTROL from_slots-413 vec_conj_off chain: vec_check_canonical=0 count=413 unreadable_from=None sha=7aae50fab9259f3e
+CONTROL from_slots-10000 vec_conj_off chain: vec_check_canonical=0 count=10000 unreadable_from=None sha=41f73a9f7024b762
+RESULT from_slots NOT-YET kernel.wasm does not export `vec_from_slots` (vec.vs has no vec_from_slots; PLAN.md §3 Unit 2 table: vec.vs)

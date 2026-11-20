@@ -1,0 +1,14 @@
+clojure.core/merge
+eve.obj.impl/-obj-parts
+eve.obj.impl/field-value
+eve.obj.impl/obj-from-offset
+first
+get
+into
+list
+map
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-set-validator
 source src/vs/core.vs
 span sha256:4b00dee99e9c0ef8e6ef4537182b8e8a3f6ae09985df2afd53d9628a5d274d1a 240
+order 1658
 module fn fn.wasm sha256:b31a75f7f188a447749992dd35b892c23ad6e265ceeac2485c0825ef2691eac9 1322 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-var-root"
@@ -29,4 +30,4 @@ inline vs.core/prog-h-invalid-state
 inline vs.core/prog-h-var-state
 inline vs.core/prog-h-vw!
 layout value
-minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

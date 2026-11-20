@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Float/MAX_VALUE
+source src/java/lang/Float.vs
+span sha256:4e3d77c8c07ac5a0bfbc23202139c6bf7a77d94e5785913116f7deefa32b887d 37
+module value value.wasm sha256:d25f0ee53b99a2f4768e89cbf51742c62b18f39a8e885fdd1bc6b59bd7d91e26 515 kind=2
+leaf value 0 "java.lang.Float/MAX_VALUE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

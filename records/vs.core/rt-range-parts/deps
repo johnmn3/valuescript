@@ -1,0 +1,5 @@
+=
+vs.core/frame-slot-int
+vs.core/num-long
+vs.core/prog-h-gen-kind
+vs.macros/defn-core

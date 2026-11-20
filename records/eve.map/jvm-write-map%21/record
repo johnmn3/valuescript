@@ -1,0 +1,13 @@
+vs-record 1
+name eve.map/jvm-write-map!
+source vendor/eve/src/eve/map.cljc
+span sha256:a67cbafc8e38b1269a7000a5ed898b94bc8eb84b52293e82b9f3a9cc8eb81079 681
+order 1009946
+module fn fn.wasm sha256:4a05e62b929ad28a62502ca0e2e909173aefa88ba22acbf7d16ae8b1d954630c 373 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:0a18fa4e1d0225e487cc1c3ed924155a3a3135a5b9cdc1ab458a46dd42c07f49 373 kind=1 arity=67
+leaf fn 0 "\x02:map"
+leaf fn 1 "eve.codec/write-collection!"
+leaf fn.1 0 "\x02:map"
+leaf fn.1 1 "eve.codec/write-collection!"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

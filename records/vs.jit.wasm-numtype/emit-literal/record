@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.wasm-numtype/emit-literal
 source src/vs/jit/wasm_numtype.vs
 span sha256:d0b594be2d27e7ec2654aadcf19dc4bf631f9b8b15e6a25bee7db8842f7ac396 453
+order 45
 module fn fn.wasm sha256:2a689a162c5a483aa6f11d7997c77214dd39b1b52155c86da90f7ab145b4bacc 1660 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "values-equal"
@@ -19,4 +20,4 @@ inline vs.jit.wasm-numtype/in-i32-range?
 inline vs.jit.wasm-numtype/lit-type
 inline vs.jit.wasm-numtype/lit-value
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

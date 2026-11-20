@@ -1,0 +1,12 @@
+vs-record 1
+name vs.macros/-agg-head
+source src/vs/macros.vs
+span sha256:c70054139d5e597f27c7a400590e262fd76f8d54abfd5d9d5a23bf6a216d584e 200
+order 421
+module fn fn.wasm sha256:393669134fe9205405121c06038ab435b74d06f954e5c2ebdd9ae6e15f07078b 927 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.macros/-fnth"
+inline vs.macros/-agg-sym?
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

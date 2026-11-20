@@ -1,0 +1,31 @@
+vs-record 1
+name eve.deftype-proto.data/initial-capacity-for-class
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:16d3fb04756a37d52b95523ddf0c27d48fcdc2006402db33ade8f201a32cdc64 322
+module meta meta.wasm sha256:aebc82e5c59cc252ed4b165b17e1792423d14bcd459da7e41837d151ff65966c 860 kind=0
+module fn fn.wasm sha256:7080d2e72b8375f1884bcde04bec635732c81f9276925c5f7c9faaf6d2b08a32 892 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.data/initial-capacity-for-class"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01initial-capacity-for-class"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Get the initial (small) capacity for a slab class index.\x0a   Files start at this size and grow on demand."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01class-idx"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/SLAB_CLASS_INITIAL_CAPACITIES"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "nth"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

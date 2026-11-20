@@ -1,0 +1,28 @@
+vs-record 1
+name vs.core/prog-h-xf-segfn
+source src/vs/core.vs
+span sha256:de9c61995a97f09981207da546d043a389647d59728eb68dce988993349e4b53 343
+order 841
+module fn fn.wasm sha256:2159a4996aa8ecf7e55d9945bdc0e9bf6c239c34169f2742d30010ff6d7458f8 568 kind=1
+module clo-6f17d59c7c7a6ede clo-6f17d59c7c7a6ede.wasm sha256:4e96f65499f4bd70b473c9a188a764bf8e8704b0c785762d6b21cdb7e040c882 488 kind=1 cid=clo-6f17d59c7c7a6ede capc=1 argc=0
+module clo-2c89384140fda10f clo-2c89384140fda10f.wasm sha256:8184cf1044c01f721b2c03762b1fad26bc380d53ff04e84559cb18c4d0f572fe 527 kind=1 cid=clo-2c89384140fda10f capc=1 argc=1
+module clo-c539b444a863e309 clo-c539b444a863e309.wasm sha256:607c271e75d8f952ba1093bd318e01fee29aaba7d7c93414f8b16baf4fb997e4 364 kind=1 cid=clo-c539b444a863e309 capc=1 argc=2
+module clo-55378e7568e26939 clo-55378e7568e26939.wasm sha256:b56aef0d66cbe99d4224a7844f47bd0b06223db9e1587b49b073ccba79cd44f9 399 kind=1 cid=clo-55378e7568e26939 capc=1 argc=2
+leaf fn 0 "clo-6f17d59c7c7a6ede"
+leaf fn 1 "clo-2c89384140fda10f"
+leaf fn 2 "clo-c539b444a863e309"
+leaf fn 3 "clo-55378e7568e26939"
+leaf fn 4 "vs.core/rt-vfn"
+leaf fn 5 "vs.core/rt-afn"
+leaf clo-6f17d59c7c7a6ede 0 "vs.core/rt-hof-len"
+leaf clo-6f17d59c7c7a6ede 1 "vs.core/rt-seqat"
+leaf clo-6f17d59c7c7a6ede 2 "vs.core/rt-call0"
+leaf clo-2c89384140fda10f 0 "vs.core/rt-hof-len"
+leaf clo-2c89384140fda10f 1 "vs.core/rt-seqat"
+leaf clo-2c89384140fda10f 2 "vs.core/prog-h-hof-xfdone"
+leaf clo-2c89384140fda10f 3 "vs.core/rt-call1"
+leaf clo-c539b444a863e309 0 "vs.core/prog-h-hof-xfstep"
+leaf clo-55378e7568e26939 0 "vs.core/prog-h-xf-tuple"
+leaf clo-55378e7568e26939 1 "vs.core/prog-h-hof-xfstep-t"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

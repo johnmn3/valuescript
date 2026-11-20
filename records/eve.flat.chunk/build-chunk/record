@@ -1,0 +1,87 @@
+vs-record 1
+name eve.flat.chunk/build-chunk
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:fea92458042cccfd5fbe77fe9ab9b09ebdc6538d27a70205ecd5fe32c50f4b37 3521
+module meta meta.wasm sha256:8995a5259ca70e0a1c0befc887f8c62af0c6edb8dbaab760cdf4455edbaab094 1754 kind=0
+module fn fn.wasm sha256:7765b3180e014d76edfc4bc820b54958434126a952f5681068d97786d27d6bdd 4740 kind=1 arity=67
+leaf meta 0 "eve.flat.chunk/build-chunk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01build-chunk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "rep -> the chunk's bytes, per FORMAT-V1 \xc2\xa72. Width attempt u16, then\x0a   u32 (the WIDE flag) when the padded total passes the target.\x0a   Every chunk carries the root recipe (R12): flag bit 1 and a\x0a   40-byte slot after the header \xe2\x80\x94 [hasheq i32][digest 32 bytes]\x0a   [pad] \xe2\x80\x94 hq an explicit hasheq when a caller insists on one;\x0a   normally nil, and the slot's hasheq is latched from the\x0a   finished chunk's own walk (node-hasheq*), NEVER from the\x0a   source object's host hash: a recipe must be a function of\x0a   the chunk's content alone, or a repack of the same value in\x0a   another representation (a twin sister, a generic record)\x0a   latches a different word and byte-identity \xe2\x80\x94 and hash\x0a   equality across representations \xe2\x80\x94 breaks. The digest is\x0a   computed over the finished chunk the same way. The tables\x0a   are offset-addressed, so a reader that predates recipes\x0a   skips the slot."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01rep"
+leaf meta 13 "\x01hq"
+leaf meta 14 "\x02:tag"
+leaf meta 15 "\x01bytes"
+leaf meta 16 "zipmap"
+leaf meta 17 "with-meta"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "eve.flat-io/buf"
+leaf fn 2 "wU8"
+leaf fn 3 "vs.interop/invoke"
+leaf fn 4 "vs.core/num-inc"
+leaf fn 5 "wPos"
+leaf fn 6 "\x02:syms"
+leaf fn 7 "get"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "wOff"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "wSeek"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "nth"
+leaf fn 15 "eve.flat.chunk/scalar-body"
+leaf fn 16 "alength"
+leaf fn 17 "vs.core/num-ulong"
+leaf fn 18 "wBytes"
+leaf fn 19 "eve.flat.chunk/write-shapetab!"
+leaf fn 20 "\x02:type-list"
+leaf fn 21 "seq"
+leaf fn 22 "vs.core/num-pos?"
+leaf fn 23 "eve.flat.chunk/write-typetab!"
+leaf fn 24 "eve.flat.chunk/write-node!"
+leaf fn 25 "identity"
+leaf fn 26 "vs.core/num-band"
+leaf fn 27 "=="
+leaf fn 28 "eve.flat.chunk/CHUNK-TARGET"
+leaf fn 29 "lookup-value"
+leaf fn 30 "vs.core/num-gt"
+leaf fn 31 "vs.core/num-lt"
+leaf fn 32 "vs.core/num-bor"
+leaf fn 33 "wU16"
+leaf fn 34 "wU32"
+leaf fn 35 "\x02:shape-list"
+leaf fn 36 "wRaw"
+leaf fn 37 "eve.flat-io/ba-copy-of"
+leaf fn 38 "eve.flat-io/chunk-bytes"
+leaf fn 39 "eve.flat.chunk/header-ctx"
+leaf fn 40 "clo-9f8769e480e7216c"
+leaf fn 41 "clo-a99b9f18b319b19a"
+leaf fn 42 "try-runtime"
+leaf fn 43 "vs.core/num-int"
+leaf fn 44 "clo-051228324dc6d121"
+leaf fn 45 "clo-ad0733a65fc5d70f"
+leaf fn 46 "wPatchU32"
+leaf fn 47 "first"
+leaf fn 48 "next"
+inline eve.flat-io/buf-chunk
+inline eve.flat-io/buf-patch-u32
+inline eve.flat-io/buf-pos
+inline eve.flat-io/buf-seek
+inline eve.flat-io/buf-u16
+inline eve.flat-io/buf-u32
+inline eve.flat-io/buf-u8
+inline eve.flat.chunk/write-symtab!
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

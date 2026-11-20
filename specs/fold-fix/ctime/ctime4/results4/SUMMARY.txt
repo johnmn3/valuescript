@@ -1,0 +1,12 @@
+vanilla_main rc=0 wall=49s forms=23 vrows=23 out=1463372 sha256=94d345c093155ae07a4dd05d6fe61e9d297bcd4d7e5609aebb7a8a022ecacbfd
+a11 rc=0 wall=9s forms=24 vrows=24 out=1469913 sha256=2a316781d9a0c42d9bdcd1549664ae16747afc089cd9e4ec62965d11641f87dc
+hand_vanilla3 rc=0 wall=10s forms=29 vrows=29 out=1477632 sha256=be59b9141cb2f082966c3603b0d10f138148292043418061559ddb71d5bc26cd
+v1 rc=0 wall=2s forms=4 vrows=4 out=1288950 sha256=213afc3715c328653ad0ca4c332d90111d16b0f2f00e124f22331a62bbd1529d
+j1 rc=0 wall=48s forms=239 vrows=238 out=3031683 sha256=7b126dbaad81e5409091180be07bee35d7e901ef4d2298053a99c4a464ab6f59
+j3 rc=0 wall=77s forms=410 vrows=408 out=3369107 sha256=b8db7dc751a749aa31069f6bfd60c99070a96761bcef9d17c384fccc07653050
+round2 vanilla_main.wasm sha256=a92a2df923c9e5a00a93245585d6ce34d0d792ebfd0c892aa5e9c42d986dc5a5
+run rc: vanilla=1 a11=1
+RUN-CHECK: wasmtime route failed or outputs differ; trying vs run fallback
+vs run vanilla rc=2
+vs run a11 rc=2
+RUN-CHECK INCONCLUSIVE: see run-*.out.txt / run-*.err.txt

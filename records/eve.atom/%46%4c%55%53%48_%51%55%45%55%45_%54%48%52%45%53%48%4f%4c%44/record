@@ -1,0 +1,22 @@
+vs-record 1
+name eve.atom/FLUSH_QUEUE_THRESHOLD
+source vendor/eve/src/eve/atom.cljc
+span sha256:e0866396539a5133da7029cac28c2b3cc6acc6434a0bd601426025cbddd851e9 38
+module value value.wasm sha256:34e5108e6d3bf27cb5c7e2338255527660e9cb73d237903e6f775e10a9702c06 469 kind=2
+module meta meta.wasm sha256:b31a3191d936cb73acd30fb31cd00c01b5b91f5411d3b1317d47a87f74cbb135 706 kind=0
+leaf value 0 "eve.atom/FLUSH_QUEUE_THRESHOLD"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/FLUSH_QUEUE_THRESHOLD"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01FLUSH_QUEUE_THRESHOLD"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

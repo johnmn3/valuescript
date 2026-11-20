@@ -1,0 +1,59 @@
+== fn
+vs-pos 1 relative
+429 2 2 12 4 51
+433 2 2 38 2 45 vs.macros/-acc0
+440 2 2 24 2 46 vs.macros/-make-vector
+860 2 2 61 2 68 vs.macros/-acc0
+867 2 -161 76 -157 83
+1122 2 -65 28 -65 95 vs.macros/-agg-head-core-ok?
+1275 2 -161 76 -157 83
+1287 2 3 36 3 43 vs.macros/-acc0
+1294 2 3 22 3 44 vs.macros/-make-vector
+1498 2 -6 41 -5 66 vs.macros/-acc-push
+1505 2 3 22 3 44 vs.macros/-make-vector
+1714 2 3 59 3 66 vs.macros/-acc0
+1721 2 -6 5 -4 45 vs.macros/-make-vector
+1723 2 -4 30 -4 43
+1732 2 -6 5 -4 45 vs.macros/-make-vector
+1734 2 -21 11 -21 23 vs.macros/-vec2
+1822 2 -6 5 -4 45 vs.macros/-make-vector
+1925 2 -81 20 -81 47
+1932 2 -10 59 -10 66 vs.macros/-acc0
+1934 2 -11 38 -11 45 vs.macros/-acc0
+2017 2 -8 27 -8 85
+2019 2 -10 22 -10 44 vs.macros/-make-vector
+2084 2 -8 27 -8 85
+2091 2 -11 38 -11 45 vs.macros/-acc0
+2116 2 -8 11 -8 122
+2128 2 -11 38 -11 45 vs.macros/-acc0
+2130 2 -6 5 -4 45 vs.macros/-make-vector
+2141 2 4 36 4 43 vs.macros/-acc0
+2148 2 4 22 4 44 vs.macros/-make-vector
+2568 2 -108 82 -108 94
+2572 2 2 12 4 51
+2580 2 2 3 9 27
+2582 2 5 11 8 33
+2584 2 5 84 5 91 vs.macros/-acc0
+2591 2 5 70 5 92 vs.macros/-make-vector
+2593 2 -66 28 -66 74 vs.macros/-val-eq
+2793 2 5 70 5 92 vs.macros/-make-vector
+3011 2 5 39 5 93 vs.macros/-vec4
+3476 2 6 108 6 115 vs.macros/-acc0
+3483 2 6 94 6 116 vs.macros/-make-vector
+3903 2 6 87 6 117 vs.macros/-vec1
+4341 2 6 132 6 139 vs.macros/-acc0
+4348 2 6 118 6 140 vs.macros/-make-vector
+4768 2 6 75 6 141
+4775 2 -60 23 -60 69 vs.macros/-acc0
+4782 2 6 142 6 164 vs.macros/-make-vector
+5222 2 6 63 6 165
+5229 2 6 51 6 168
+5240 2 -58 40 -58 55
+5251 2 -6 59 -6 70
+5258 2 7 36 7 43 vs.macros/-acc0
+5265 2 7 22 7 44 vs.macros/-make-vector
+5711 2 5 11 8 33
+5729 2 2 3 9 27
+5731 2 9 12 9 23
+5744 2 9 5 9 26
+5755 0 0 0 0 0

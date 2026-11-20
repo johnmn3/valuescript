@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/f6-fwd-walk
+source src/vs/analyzer.vs
+span sha256:ab1e56281ef749bde9e6256e4aa5dbe8a4fe01a53605f4f8257de268eb0d7690 2032
+order 597
+module fn fn.wasm sha256:8a17cc56df35312650311f02b3e5dfff1e7a464edf275d9b77b9250761fbd322 5738 kind=1
+leaf fn 0 "vs.analyzer/f1-qname"
+leaf fn 1 "/"
+leaf fn 2 "str"
+leaf fn 3 "vs.analyzer/f6-fwd-def?"
+leaf fn 4 "read"
+leaf fn 5 "vs.analyzer/f6-fwd-bump!"
+leaf fn 6 "form-count"
+leaf fn 7 "js-nth"
+leaf fn 8 "values-equal"
+leaf fn 9 "quote"
+leaf fn 10 "syntax-quote"
+leaf fn 11 "var"
+leaf fn 12 "declare"
+leaf fn 13 "vs.analyzer/mx-macro-for-head"
+leaf fn 14 "vs.analyzer/f1-site"
+leaf fn 15 "vs.analyzer/f1-emit-names-culprit"
+leaf fn 16 "fold"
+leaf fn 17 "vs.analyzer/f1-form-locals"
+leaf fn 18 "vs.analyzer/f6-fwd-walk"
+leaf fn 19 "vs.analyzer/form-set?"
+inline vs.analyzer/f1-emit-names-ok?
+inline vs.analyzer/f1-local?
+layout value
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

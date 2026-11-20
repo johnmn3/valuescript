@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/f6-apar-stage?
+source src/vs/analyzer.vs
+span sha256:7cb52ba125497a9687fa0d7108ec3fe5db029c13d868930cedf714f160331c38 415
+order 378
+module fn fn.wasm sha256:6e734498e27aa0fe248fa607e09b210d4c258c001deba43f42d545d1110cdecb 1420 kind=1
+leaf fn 0 "vs.analyzer/f6-walk-ns"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/f1-step-kind"
+leaf fn 4 "js-nth"
+leaf fn 5 "form-count"
+leaf fn 6 "fn"
+leaf fn 7 "vs.analyzer/f1-core-head?"
+leaf fn 8 "fn*"
+leaf fn 9 "vs.analyzer/f1-purity"
+leaf fn 10 "pure"
+leaf fn 11 "values-equal"
+leaf fn 12 "vs.analyzer/f1-arg-purity"
+inline vs.analyzer/f1-step-pure?
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

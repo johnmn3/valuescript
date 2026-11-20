@@ -1,0 +1,36 @@
+vs-record 1
+name vs.macros/f6-classify
+source src/vs/macros.vs
+span sha256:896cf391c49b56bbe4562fd08e0e0e1354367730b74108d7af2d1bed7ef34d90 1615
+order 363
+module fn fn.wasm sha256:21e130ceec9f23c8cf2b3ea7f48dbd90ce07315eba2b42018537edc43beb11b5 6700 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "name"
+leaf fn 4 "nil"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "vs.macros/f6-src-decompose"
+leaf fn 7 "vs.macros/f6-hint"
+leaf fn 8 "run"
+leaf fn 9 "vs.macros/f6-stage-veto"
+leaf fn 10 "vs.macros/f6-stage-purity"
+leaf fn 11 "vs.macros/f6-src-inline?"
+leaf fn 12 "reduce"
+leaf fn 13 "transduce"
+leaf fn 14 "vs.macros/f6-combiner-op"
+leaf fn 15 "add"
+leaf fn 16 "mul"
+leaf fn 17 "vs.macros/f6-long-lit"
+leaf fn 18 "vs.macros/-defined?"
+leaf fn 19 "stateless"
+leaf fn 20 "vs.macros/f6-stage-recipe"
+leaf fn 21 "vs.macros/f6-combiner-decision"
+leaf fn 22 "vs.macros/f6-emit"
+inline vs.macros/-val-eq
+inline vs.macros/f6-xf-purity
+inline vs.macros/f6-xf-recipe
+inline vs.macros/f6-xf-veto
+inline vs.macros/sym-named?
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

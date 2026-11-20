@@ -1,0 +1,11 @@
+=
+>
+form-count
+form-list?
+form-nth
+reader-symbol-name
+reader-symbol?
+vs.analyzer/agg-defn-tail-from
+vs.analyzer/agg-tail-str
+vs.macros/defn-core
+vs.macros/or-core

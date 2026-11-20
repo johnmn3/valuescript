@@ -2,10 +2,13 @@
 <
 =
 >=
+not
+vs.core/-atom-or-volatile?
 vs.core/prog-h-state-cap-exhausted
 vs.core/prog-h-state-guarded-apply
 vs.core/rt-atom-cas-meta!
 vs.core/rt-atom-meta
+vs.core/rt-atom-peek
 vs.core/rt-epoch-pin
 vs.core/rt-epoch-unpin
 vs.core/rt-map0

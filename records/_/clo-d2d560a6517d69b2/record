@@ -1,0 +1,9 @@
+vs-record 1
+name clo-d2d560a6517d69b2
+source src/clojure/lang/AFn.vs
+span sha256:dce3b43aa5990957d92e0d94e98c8f961a72f464a5f7455928b165a6ecf50c78 381
+order 6
+module clo-d2d560a6517d69b2 clo-d2d560a6517d69b2.wasm sha256:028e60b99f60210fe134a2107fba10124c55910a3281c585f58a25770710b9d6 642 kind=1 cid=clo-d2d560a6517d69b2 capc=0 argc=6 arity=70
+leaf clo-d2d560a6517d69b2 0 "apply"
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

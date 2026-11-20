@@ -1,0 +1,58 @@
+vs-record 1
+name eve.thread-host/start-threads!
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:6b9291b1f9cedb814b2fbdbcf65728fcdf907be90178c965444b0b94be223d65 754
+module meta meta.wasm sha256:dbf333b9a0f5ae81f81ee96886cc6fffaa5b1b11936396ed109d2654f51d7b24 715 kind=0
+module fn fn.wasm sha256:2697ccf0c00de7e165e5ba0b9f26ba05150e9a906c4e98601c98513c105e1a8a 2180 kind=1 arity=68
+leaf meta 0 "eve.thread-host/start-threads!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread-host"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01start-threads!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01entry"
+leaf meta 11 "\x01boot"
+leaf meta 12 "\x01opts"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.thread/mesh-active?*"
+leaf fn 1 "eve.thread-host: this seat has no second thread (the program is not running on the mesh)"
+leaf fn 2 "\x02:eve.thread/refused"
+leaf fn 3 "\x02:no-threads"
+leaf fn 4 "zipmap"
+leaf fn 5 "ex-info"
+leaf fn 6 "throw-error"
+leaf fn 7 "eve.thread-host/*self*"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.thread/worker-id*"
+leaf fn 10 "eve.thread-host/selves"
+leaf fn 11 "deref"
+leaf fn 12 "get"
+leaf fn 13 "eve.thread-host/window"
+leaf fn 14 "mmap/add-i32!"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.core/num-inc"
+leaf fn 17 "vs.core/rt-win-open"
+leaf fn 18 "vs.core/rt-win-q1"
+leaf fn 19 "vs.core/rt-win-q2"
+leaf fn 20 "eve.thread-host/registry"
+leaf fn 21 "assoc"
+leaf fn 22 "\x02:queue"
+leaf fn 23 "atom"
+leaf fn 24 "\x02:starter"
+leaf fn 25 "vs.core/rt-kvmap-own"
+leaf fn 26 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 27 "identity"
+leaf fn 28 "get-thread-bindings"
+leaf fn 29 "clo-7ead9374720ddbda"
+leaf fn 30 "range"
+leaf fn 31 "mapv"
+inline eve.thread-host/mesh?
+inline eve.thread-host/self
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

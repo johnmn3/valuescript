@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-341 2 1 63 1 81
-354 2 0 60 0 78 vs.core/prog--dissoc--2
-922 2 0 29 0 84 vs.core/prog--assoc--3
-1181 0 0 0 0 0
+327 2 1 63 1 81
+340 2 1 46 1 84
+349 2 1 26 1 85 vs.core/prog--assoc--3
+875 0 0 0 0 0

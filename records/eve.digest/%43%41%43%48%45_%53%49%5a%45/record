@@ -1,0 +1,22 @@
+vs-record 1
+name eve.digest/CACHE_SIZE
+source vendor/eve/src/eve/digest.cljc
+span sha256:f0684b1d0a0ce5ef57b98465810e40ab5df46a434f6ec2b199164ed3c7d73ab8 27
+module value value.wasm sha256:6afca7ff02d4ca78cf33fc006216682cd4f298bb3f1d19d4dab059d07c6b9a7e 459 kind=2
+module meta meta.wasm sha256:4f898f48e8f6b7bda78f383537f3e497f3b3b9b8bf4b7a075b4f2b4ff232053c 688 kind=0
+leaf value 0 "eve.digest/CACHE_SIZE"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.digest/CACHE_SIZE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.digest"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01CACHE_SIZE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

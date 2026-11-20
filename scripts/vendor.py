@@ -1,89 +1,59 @@
 #!/usr/bin/env python3
-"""vendor.py — VS's vendoring invocation. The machinery is not
-here: vendoring is cohost's functionality (johnmn3/cohost.cljc,
-tools/vendoring.py over the one re-vendor driver), and VS's part
-is the declaration in deps.edn plus this call.
+"""vendor.py — VS's vendored libraries (deps.edn :cohost/vendor), through cohost's tools/vendor.py.
 
-What this script does, and all it does: fetch cohost's vendoring
-module and the driver from the cohost repo at the content pins
-below (git blob hashes, verified before anything runs — the ref
-is only a locator), cache them under .git/vendor-work/machinery,
-and exec the module against this tree. The module reads deps.edn,
-generates the driver manifest from the declaration, and resolves:
-eve/ and vendor/cohost/ materialized hash-verified, planted-delta
-stopped, resumable. Fixes to the machinery land in cohost.cljc;
-bumping the pins below is how VS takes them.
+The tool is cohost's; VS pins it in deps.edn under :cohost/vendor-tool (:git/url, :git/sha). This script fetches that
+one file with plain git (a cache under ~/.cache/cohost/vendor, or $COHOST_VENDOR_CACHE) and runs it on this tree.
+COHOST_ROOT=<a cohost checkout> runs that checkout's tools/vendor.py instead, for work on the tool itself.
+
+  python3 scripts/vendor.py [sync]                  bring the declared libs in, or carry local edits onto a new pin
+  python3 scripts/vendor.py status | diff           local edits against each lib's PIN
+  python3 scripts/vendor.py contribute eve/eve --branch <name> | --patch <file>
+  python3 scripts/vendor.py check                   PIN == declared pin, no conflict markers (a fast gate)
+
+The rest of the contract is the tool's own docstring (cohost.cljc tools/vendor.py, VENDORING.md).
 """
-import base64, hashlib, json, os, subprocess, sys
+import os, re, subprocess, sys
 
-MACHINERY_REPO = "johnmn3/cohost.cljc"
-MACHINERY_REF = "f1e6ade60a1a968c472119c7fb73dcd9949fb3a2"  # a cohost.cljc commit carrying the tools (locator only)
-FILES = {  # tools/<name> in the cohost repo -> pinned git blob sha
-    "vendoring.py": "76ebeb1f9e5a31a0a931654271a67ed70289a2e9",
-    "revendor.py": "50c615b72368b21a7110f337132bbf4d19ce260c",
-}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-def blob_sha(content: bytes) -> str:
-    return hashlib.sha1(b"blob " + str(len(content)).encode() + b"\0" + content).hexdigest()
 
-HELPER = "/opt/muse/skills/custom-connector-setup/bin"
+def tool_pin():
+    t = open(os.path.join(ROOT, "deps.edn"), encoding="utf-8").read()
+    m = re.search(r':cohost/vendor-tool\s*\{\s*:git/url\s+"([^"]+)"\s+:git/sha\s+"([0-9a-f]{40})"\s*\}', t)
+    if not m:
+        sys.exit("vendor: deps.edn has no :cohost/vendor-tool {:git/url \"…\" :git/sha \"<40 hex>\"}")
+    return m.group(1), m.group(2)
 
-def fetch_api(path):
-    sys.path.insert(0, HELPER)
-    from dynamic_credentials import add_surrogate_to_request, read_json_response
-    import urllib.request
-    req = urllib.request.Request(
-        f"https://api.github.com/repos/{MACHINERY_REPO}/contents/tools/{path}?ref={MACHINERY_REF}",
-        headers={"Accept": "application/vnd.github+json"})
-    add_surrogate_to_request(req, "custom.github", allowed_hosts=["api.github.com"])
-    with urllib.request.urlopen(req) as resp:
-        return base64.b64decode(read_json_response(resp)["content"])
 
-def fetch_git(path, cache):
-    """The same file by plain git, for a seat with git access to the cohost repo and no API helper: the
-    commit is fetched by sha into a bare cache and the file read from it. COHOST_VENDOR_GIT_REMOTES
-    ("owner/repo=<url or path>,...") names a remote other than github.com, as in the driver."""
-    remote = f"https://github.com/{MACHINERY_REPO}.git"
-    for ent in os.environ.get("COHOST_VENDOR_GIT_REMOTES", "").split(","):
-        k, _, v = ent.partition("=")
-        if k.strip() == MACHINERY_REPO and v.strip():
-            remote = v.strip()
-    d = os.path.join(cache, "cohost.git")
-    if not os.path.isdir(d):
-        subprocess.run(["git", "init", "-q", "--bare", d], check=True)
-    if subprocess.run(["git", "-C", d, "cat-file", "-e", MACHINERY_REF], capture_output=True).returncode != 0:
-        subprocess.run(["git", "-C", d, "fetch", "-q", "--depth", "1", remote, MACHINERY_REF], check=True)
-    return subprocess.run(["git", "-C", d, "show", f"{MACHINERY_REF}:tools/{path}"], check=True, capture_output=True).stdout
+def tool():
+    if os.environ.get("COHOST_ROOT"):
+        return os.path.join(os.environ["COHOST_ROOT"], "tools", "vendor.py")
+    url, sha = tool_pin()
+    cache = os.environ.get("COHOST_VENDOR_CACHE") or os.path.join(os.path.expanduser("~"), ".cache", "cohost", "vendor")
+    out = os.path.join(cache, "tool", sha, "vendor.py")
+    if os.path.isfile(out):
+        return out
+    repo = os.path.join(cache, re.sub(r"[^A-Za-z0-9._-]+", "_", url) + ".git")
+    if not os.path.isdir(repo):
+        os.makedirs(repo)
+        subprocess.run(["git", "-C", repo, "init", "-q", "--bare"], check=True)
+    have = lambda: subprocess.run(["git", "-C", repo, "cat-file", "-e", sha + "^{commit}"],
+                                  capture_output=True).returncode == 0
+    if not have():
+        subprocess.run(["git", "-C", repo, "fetch", "-q", "--depth", "1", url, sha])
+    if not have():
+        subprocess.run(["git", "-C", repo, "fetch", "-q", url, sha], check=True)
+    body = subprocess.run(["git", "-C", repo, "show", f"{sha}:tools/vendor.py"], capture_output=True, check=True).stdout
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out + ".tmp", "wb") as f:
+        f.write(body)
+    os.replace(out + ".tmp", out)
+    return out
 
-def fetch(path, cache):
-    t = os.environ.get("COHOST_VENDOR_TRANSPORT", "")
-    if t not in ("api", "git"):
-        t = "api" if os.path.isdir(HELPER) else "git"
-    return fetch_api(path) if t == "api" else fetch_git(path, cache)
-
-def main():
-    cache = os.path.join(ROOT, ".git", "vendor-work", "machinery")
-    if not os.path.isdir(os.path.join(ROOT, ".git")):
-        cache = os.path.join(ROOT, ".vendor-work", "machinery")
-    os.makedirs(cache, exist_ok=True)
-    for name, want in FILES.items():
-        dest = os.path.join(cache, name)
-        if os.path.exists(dest) and blob_sha(open(dest, "rb").read()) == want:
-            continue
-        try:
-            content = fetch(name, cache)
-        except Exception as e:
-            print(f"vendor: cannot fetch cohost's tools/{name}: {e}", file=sys.stderr)
-            return 3
-        if blob_sha(content) != want:
-            print(f"vendor: tools/{name} from {MACHINERY_REPO} does not match its pinned blob — refusing to run it",
-                  file=sys.stderr)
-            return 3
-        with open(dest, "wb") as f:
-            f.write(content)
-    r = subprocess.run([sys.executable, os.path.join(cache, "vendoring.py"), ROOT], cwd=ROOT)
-    return r.returncode
 
 if __name__ == "__main__":
-    sys.exit(main())
+    args = sys.argv[1:] or ["sync"]
+    if args[0] in ("-h", "--help"):
+        print(__doc__)
+        sys.exit(0)
+    sys.exit(subprocess.run([sys.executable, tool(), *args, "--root", ROOT]).returncode)

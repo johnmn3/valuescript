@@ -1,0 +1,22 @@
+vs-record 1
+name eve.list/LIST_HEAD_OFFSET
+source vendor/eve/src/eve/list.cljc
+span sha256:52d4d941a393299c85ce340ca43c16b3a5449ebe0f8ae6008cf8006c2aaf5d52 32
+module value value.wasm sha256:d3ae213d876e350bc9c272eb698706bdaac9857b6d7a286620c3811a5fc2eab3 463 kind=2
+module meta meta.wasm sha256:b334b91ef2b3beba6a684ed36975556a3ac78dfdfec38dc5de7c6f8d768ac1a3 696 kind=0
+leaf value 0 "eve.list/LIST_HEAD_OFFSET"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.list/LIST_HEAD_OFFSET"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.list"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01LIST_HEAD_OFFSET"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

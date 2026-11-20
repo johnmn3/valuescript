@@ -1,0 +1,40 @@
+vs-record 1
+name eve.core/IEditableCollection--vs-t--as-transient
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:52e175adc626d680799d2854d8c0e5669e4519844f0465bee6fb8747f886de66 56
+order 4
+module value value.wasm sha256:03ae607213ccb119e16378da1f8ea5ca5e9354eebc1b68348f41145fe9750f70 431 kind=2
+module meta meta.wasm sha256:048a1d91ffa8620216172ee774933e2d3fd04152ab24804849c72e71096ddc51 435 kind=0
+module meta.1 meta.1.wasm sha256:eb1a83b93ec363b7bfd954df21b412d78467a4eaf2a487f223dd2233f313b78d 508 kind=0
+module meta.2 meta.2.wasm sha256:97b2e5d1e567170e60369befc4bf46464469279b4d17e92856affcfacce763c3 492 kind=0
+module meta.3 meta.3.wasm sha256:bf9872dd0f133545b32505c32e28f18360476b1bb40ba81f45062cf40d10ccab 643 kind=0
+leaf value 0 "eve.core/IEditableCollection--vs-t--as-transient"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.core/IEditableCollection--vs-t--as-transient"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.core/IEditableCollection--vs-t--as-transient"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-050234d7a2a6b5e1"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.core/IEditableCollection"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-as-transient"
+leaf meta.2 3 "eve.core/IEditableCollection--vs-t--as-transient"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.core/-as-transient"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.core"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-as-transient"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "list"
+leaf meta.3 11 "merge"
+leaf meta.3 12 "vs.core/prog-h-def-meta!"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

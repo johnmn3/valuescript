@@ -1,0 +1,53 @@
+vs-record 1
+name eve.array/bxor!
+source vendor/eve/src/eve/array.cljc
+span sha256:f3b6cb6ebf26cb0f6d254c465fd9ee43b16864b1028b3aed8d1394f5a8c3f1db 241
+module meta meta.wasm sha256:097ae9ee74d5e67a3061d697c08f094f7c913de8e88081e642bfa649272734ee 806 kind=0
+module fn fn.wasm sha256:973bd825645fcd445f2014de09c86929c6eff5e384f1fe6dfbf1b2dfd9af9e7e 1421 kind=1 arity=67
+leaf meta 0 "eve.array/bxor!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bxor!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Atomically bitwise-XOR value at index, returning the old value.\x0a   :int32 arrays only."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arr"
+leaf meta 12 "\x01idx"
+leaf meta 13 "\x01mask"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "eve.deftype-proto.serialize/TYPED_ARRAY_INT32"
+leaf fn 4 "vs.core/num-not-equals"
+leaf fn 5 "bxor!"
+leaf fn 6 " only supported on :int32 arrays"
+leaf fn 7 "str"
+leaf fn 8 "\x02:eve/illegal-argument"
+leaf fn 9 "zipmap"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "eve.core/ICounted--vs-t--count"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 ": index out of bounds: "
+leaf fn 16 " for length "
+leaf fn 17 "cons"
+leaf fn 18 "seq-rest"
+leaf fn 19 "vs.interop/java-str"
+leaf fn 20 "\x02:eve/index-out-of-bounds"
+leaf fn 21 "clo-867bf12041e6a436"
+leaf fn 22 "eve.array/IEveArray--vs-t--update-elem!"
+leaf fn 23 "vs.core/rt-ptab-call3"
+inline eve.array/-update-elem!
+inline eve.array/bounds-check!
+inline eve.array/require-int32!
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

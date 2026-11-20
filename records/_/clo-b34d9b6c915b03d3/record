@@ -1,0 +1,23 @@
+vs-record 1
+name clo-b34d9b6c915b03d3
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:f39a8021c605105c705252d921958f42197baaff38e164f085b833b53f310433 3195
+order 1010976
+module clo-b34d9b6c915b03d3 clo-b34d9b6c915b03d3.wasm sha256:3d6f04da58dbbb40127d0dd23a7b88520c0f27e828902b4fc7724fdba9fa71e4 1315 kind=1 cid=clo-b34d9b6c915b03d3 capc=0 argc=1 arity=65
+leaf clo-b34d9b6c915b03d3 0 "byte-array"
+leaf clo-b34d9b6c915b03d3 1 "eve.encoding/-cell"
+leaf clo-b34d9b6c915b03d3 2 "lookup-value"
+leaf clo-b34d9b6c915b03d3 3 "deref"
+leaf clo-b34d9b6c915b03d3 4 "eve.encoding/CELL_BYTES"
+leaf clo-b34d9b6c915b03d3 5 "mmap/reserve!"
+leaf clo-b34d9b6c915b03d3 6 "reset!"
+leaf clo-b34d9b6c915b03d3 7 "mmap/bytes!"
+leaf clo-b34d9b6c915b03d3 8 "vs.core/rt-lng-bits"
+leaf clo-b34d9b6c915b03d3 9 "vs.core/num-lt"
+leaf clo-b34d9b6c915b03d3 10 "vs.core/num-add"
+leaf clo-b34d9b6c915b03d3 11 "mmap/u8"
+leaf clo-b34d9b6c915b03d3 12 "vs.core/num-ubyte"
+leaf clo-b34d9b6c915b03d3 13 "aset"
+leaf clo-b34d9b6c915b03d3 14 "vs.core/num-inc"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

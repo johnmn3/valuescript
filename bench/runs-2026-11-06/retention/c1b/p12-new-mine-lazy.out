@@ -1,0 +1,4 @@
+SNAP split regions 62 live-bytes 11525684 live (0 0 0 9679 52442 262 6 1658 78 46 34 29 1731 46 34)
+SNAP after-new-mine-lazy regions 69 live-bytes 13799860 live (0 0 0 9689 85300 1235 6 1731 80 46 37 28 1731 46 34)
+SNAP next-form regions 69 live-bytes 13801972 live (0 0 0 9691 85301 1237 6 1734 80 46 37 28 1731 46 34)
+RESULT new-mine-lazy 50000

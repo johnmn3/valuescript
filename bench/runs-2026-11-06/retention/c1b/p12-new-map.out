@@ -1,0 +1,4 @@
+SNAP split regions 62 live-bytes 11554964 live (0 0 0 9694 52593 268 6 1689 78 46 33 30 1731 46 34)
+SNAP after-new-map regions 68 live-bytes 11648564 live (0 0 0 9699 52643 315 6 1823 82 46 34 31 1731 46 34)
+SNAP next-form regions 68 live-bytes 11650676 live (0 0 0 9701 52644 317 6 1826 82 46 34 31 1731 46 34)
+RESULT new-map 50000

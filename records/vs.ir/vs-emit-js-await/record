@@ -2,8 +2,9 @@ vs-record 1
 name vs.ir/vs-emit-js-await
 source src/vs/ir.vs
 span sha256:ee0a46d42f0be684e376a0a694ceb0ced26b2c4e8451411f330a28549e02c889 94
+order 34
 module fn fn.wasm sha256:d0227d83ef514322b5a7d92e2e8804084d0fc723b922bb0c7e0edaf6eac3f882 454 kind=1
 leaf fn 0 "expr"
 leaf fn 1 "vs.ir/vs-emit-ir-inner"
 layout none
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

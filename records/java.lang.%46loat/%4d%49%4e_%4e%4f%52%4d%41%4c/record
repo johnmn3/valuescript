@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Float/MIN_NORMAL
+source src/java/lang/Float.vs
+span sha256:91e42aa1e2f17b8b47b2155d0f9c5cb3554c6755c5ef0409c486f35bde16955f 39
+module value value.wasm sha256:8e8199ac413574ab719b11e1de4b317ecdec8738603b5b8ae070e908043b7dbd 516 kind=2
+leaf value 0 "java.lang.Float/MIN_NORMAL"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

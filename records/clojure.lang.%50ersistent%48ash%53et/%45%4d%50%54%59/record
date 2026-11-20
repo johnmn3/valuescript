@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.PersistentHashSet/EMPTY
+source src/clojure/lang/PersistentHashSet.vs
+span sha256:97664bed888c1d2acdb5f33feff66282403bc19cab5bcfd0a79fe8f8e800c33c 15
+module value value.wasm sha256:fe94b7499df5abc46a1c8daa760a272e71fe520989fb553ccdf7a3209673bdbb 518 kind=2
+leaf value 0 "clojure.lang.PersistentHashSet/EMPTY"
+leaf value 1 "vs.core/rt-setof-own"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

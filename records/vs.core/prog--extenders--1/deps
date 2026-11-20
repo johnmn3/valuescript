@@ -1,3 +1,5 @@
+js/kr.runtime_deref
+vs.core/-atom-or-volatile?
 vs.core/-c2-get3
 vs.core/prog--keys--1
 vs.core/prog--seq

@@ -1,0 +1,24 @@
+vs-record 1
+name eve.codec/TAG-CHAR
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:6f7313de6c46fdb804f30b95d447ca06a2efd238d6135551dcd3c73e024cf52f 64
+module value value.wasm sha256:e892710e0dc330edde30ef80d335e05fac55e9b15a89457d91481a7ad22b3b83 483 kind=2
+module meta meta.wasm sha256:adb07220b7c2fb0f9a030aa7ba3e4c5bc1552b1bc354d28720657b4c17f32bfd 707 kind=0
+leaf value 0 "eve.codec/TAG-CHAR"
+leaf value 1 "vs.core/num-ubyte"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.codec/TAG-CHAR"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01TAG-CHAR"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "\x02:private"
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

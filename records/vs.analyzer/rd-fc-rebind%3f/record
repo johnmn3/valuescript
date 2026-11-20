@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/rd-fc-rebind?
+source src/vs/analyzer.vs
+span sha256:70bb1014742b77d2a69a5806acd88d1afd4717e52bddd1779cd4bf8216390b78 788
+order 535
+module fn fn.wasm sha256:8ae4022905c5a288bb20e109ff2dc8906fa74c3c862a694d18654a6d5c266d3e 2339 kind=1
+leaf fn 0 "vs.analyzer/rd-count"
+leaf fn 1 "vs.analyzer/rd-fc-rebind-kids?"
+leaf fn 2 "less-than"
+leaf fn 3 "vs.analyzer/form-set?"
+leaf fn 4 "form-count"
+leaf fn 5 "values-equal"
+leaf fn 6 "js-nth"
+leaf fn 7 "as->"
+leaf fn 8 "quote"
+leaf fn 9 "vs.analyzer/f1-qname"
+leaf fn 10 "clojure.core/"
+leaf fn 11 "vs.analyzer/mx-macro-for-head"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

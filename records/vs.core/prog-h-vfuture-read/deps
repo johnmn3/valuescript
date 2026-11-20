@@ -1,4 +1,6 @@
 =
+js/kr.runtime_deref
+vs.core/-atom-or-volatile?
 vs.core/prog-h-future-execution-exception
 vs.core/prog-h-throwable
 vs.core/prog-h-vfuture-cell

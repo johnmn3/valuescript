@@ -1,0 +1,16 @@
+<
+=
+vs.core/file-range?
+vs.core/frame-slot-int
+vs.core/line-view-count
+vs.core/line-view?
+vs.core/num-long
+vs.core/prog--available-processors--0
+vs.core/prog--vector--1
+vs.core/prog-h-fold-k
+vs.core/prog-h-gen-kind
+vs.core/rt-nil?
+vs.core/rt-vcount
+vs.core/rt-vec?
+vs.core/split
+vs.macros/defn-core

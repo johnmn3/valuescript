@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Integer/SIZE
+source src/java/lang/Integer.vs
+span sha256:21d1c0acb82cde58ee85eaa74b3df5ca37cdb9751a2e7ba8dd9299f1c1831213 13
+module value value.wasm sha256:db40bed7e098c0a68d4945893cf0d68fa1d5a1144d39fddc9e9c7a9996dd3afb 460 kind=2
+leaf value 0 "java.lang.Integer/SIZE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

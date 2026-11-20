@@ -27,14 +27,13 @@ vs.jit-wasm/ir-type-key
 vs.jit-wasm/nbinds
 vs.jit-wasm/w5-ah-noreturn-callee?
 vs.jit-wasm/w5-binding-mt
-vs.jit-wasm/w5-bool-init-kind
-vs.jit-wasm/w5-boollocal-kind
 vs.jit-wasm/w5-boolmark
 vs.jit-wasm/w5-env-put
 vs.jit-wasm/w5-hold-loop-id
 vs.jit-wasm/w5-hold-scalar-node?
 vs.jit-wasm/w5-hold-slot?
 vs.jit-wasm/w5-holdmark
+vs.jit-wasm/w5-nilbool-kind
 vs.jit-wasm/w5-nummark-env
 vs.jit-wasm/w5-rung-type?
 vs.jit-wasm/w5-sc-base

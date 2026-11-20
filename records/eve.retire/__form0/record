@@ -1,0 +1,12 @@
+vs-record 1
+name eve.retire/__form0
+source vendor/eve/src/eve/retire.cljc
+span sha256:bd27dc97df2bcd96a665e701c2b200328ae727fae18bd071cf773e7983cab24b 1090
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:6b2f5ad23c72372b4950ecf3839b13308bbd030e812e8b1dc1d8f5e92ad6909b 533 kind=0
+leaf meta.1 0 "eve.retire"
+leaf meta.1 1 "ser eve.deftype-proto.serialize hu eve.hamt-util slab eve.slab-io"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

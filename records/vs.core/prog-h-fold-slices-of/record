@@ -1,0 +1,29 @@
+vs-record 1
+name vs.core/prog-h-fold-slices-of
+source src/vs/core.vs
+span sha256:a297cff3a48e93ef240e5e6bd2b23192a1810a5844757a18be5a2777658766af 825
+order 732
+module fn fn.wasm sha256:7ee32d6b730953d492d38e0fff89b245db3f8552566870a769d4accc872c5382 2315 kind=1
+leaf fn 0 "vs.core/file-range?"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/prog--available-processors--0"
+leaf fn 3 "vs.core/split"
+leaf fn 4 "vs.core/line-view?"
+leaf fn 5 "vs.core/rt-vec?"
+leaf fn 6 "vs.core/prog-h-gen-kind"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.core/line-view-count"
+leaf fn 9 "vs.core/rt-vcount"
+leaf fn 10 "vs.core/num-long"
+leaf fn 11 "less-than"
+leaf fn 12 "vs.core/prog-h-fold-floor"
+leaf fn 13 "lookup-value"
+leaf fn 14 "vs.core/rt-num"
+leaf fn 15 "vs.core/prog-h-div0"
+leaf fn 16 "vs.core/rt-trunc-div"
+leaf fn 17 "vs.core/prog-h-quot-finite"
+leaf fn 18 "vs.core/rt-nan?"
+leaf fn 19 "vs.core/prog--vector--1"
+inline vs.core/prog-h-fold-k
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

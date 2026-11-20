@@ -1,0 +1,45 @@
+vs-record 1
+name eve.atom/try-flush-retires!
+source vendor/eve/src/eve/atom.cljc
+span sha256:0f66ec905fe737aaaffc3c5b9c9b696a45de1e025fe1f128da75899a947c638f 445
+module meta meta.wasm sha256:dc402ac8318adbc471e76206027a87f68b1a34a6d02a414bf5e2914ab3df810d 1042 kind=0
+module fn fn.wasm sha256:ef5cc5e8b6e4bffb19cba0fd3a491e1b695b96102afab44f81ecb2108c00a4fa 1031 kind=1 arity=65
+leaf meta 0 "eve.atom/try-flush-retires!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01try-flush-retires!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The zero queue's flush, throttled: the 256-slot pin scan runs when the last one is FLUSH_INTERVAL_MS old or the\x0a   queue is past FLUSH_QUEUE_THRESHOLD. Only ever delays a free."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:keys"
+leaf meta 12 "\x02:as"
+leaf meta 13 "\x01retire-q"
+leaf meta 14 "\x01flush-ts"
+leaf meta 15 "\x01ds"
+leaf meta 16 "zipmap"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:retire-q"
+leaf fn 3 "get"
+leaf fn 4 "\x02:flush-ts"
+leaf fn 5 "System/currentTimeMillis"
+leaf fn 6 "deref"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "eve.atom/FLUSH_INTERVAL_MS"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-gt"
+leaf fn 11 "vs.core/char-count"
+leaf fn 12 "eve.atom/FLUSH_QUEUE_THRESHOLD"
+leaf fn 13 "reset!"
+leaf fn 14 "eve.atom/flush-zero-queue!"
+inline eve.process/now-ms
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

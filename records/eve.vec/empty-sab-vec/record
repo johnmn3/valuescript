@@ -1,0 +1,15 @@
+vs-record 1
+name eve.vec/empty-sab-vec
+source vendor/eve/src/eve/vec.cljc
+span sha256:08e2b60f5ec4ff4886f3243b286b17cb210b3b832b10963effb2f6acaa47d7eb 66
+module value value.wasm sha256:d53cee1c7333b7a96ff611be60cee7ac5afacc232b652e8c23f748e7eca63a3e 503 kind=2
+module meta meta.wasm sha256:88f2edb11fa667c659aa7c6a7f07f9510cd7ed78e28d3859e7d31c9b774a843a 486 kind=0
+leaf value 0 "eve.vec/empty-sab-vec"
+leaf value 1 "eve.vec/empty-vec"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.vec/empty-sab-vec"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

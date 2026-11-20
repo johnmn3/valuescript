@@ -1,0 +1,38 @@
+vs-record 1
+name eve.atom/sync!
+source vendor/eve/src/eve/atom.cljc
+span sha256:05e3295107d3e5f4b913877e0aa9addea554ab8b81356bfc05bc6d92586ffd38 533
+module meta meta.wasm sha256:20486b695fe934838b0aa5fa8d3aef42d3f048ad596667ab4802f00c060b2689 1139 kind=0
+module fn fn.wasm sha256:6d78a924a5c74e28a684936b4053e33946c5266d36da1c231da528fb4ef6713c 949 kind=1 arity=65
+leaf meta 0 "eve.atom/sync!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sync!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Force everything this atom's (or domain's) domain has written to\x0a   durable storage: when sync! returns, every commit so far survives a\x0a   system crash or power loss, not only a process crash. Commits on a\x0a   disk domain are already forced one by one as they publish\x0a   (persistent-atom-domain's :durable?, default true); sync! is the\x0a   explicit barrier for a domain opened :durable? false \xe2\x80\x94 the\x0a   group-commit shape, one force for many commits. Returns x."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "\x02:journal"
+leaf fn 4 "get"
+leaf fn 5 "\x02:pending"
+leaf fn 6 "deref"
+leaf fn 7 "vs.core/num-pos?"
+leaf fn 8 "reset!"
+leaf fn 9 "eve.atom/journal-flush!"
+leaf fn 10 "eve.atom/sync-domain!"
+leaf fn 11 "eve.atom/journal-anchor!"
+inline eve.atom/atom-domain-state
+inline eve.atom/journal-checkpoint!
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

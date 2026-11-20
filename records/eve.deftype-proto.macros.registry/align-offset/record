@@ -1,0 +1,28 @@
+vs-record 1
+name eve.deftype-proto.macros.registry/align-offset
+source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
+span sha256:b91c26b16e2e213d4744c3600d57a4842b31a0767cbf371dc66489c3b2a80340 133
+module meta meta.wasm sha256:c8adfb4ec84e7ffdbfb4b75721fe26c59ba2cfb65c9a140aac35a9648cf0e3a8 778 kind=0
+module fn fn.wasm sha256:71b9f5c5f3f0ba488de189d72506d32c2606c0869532ca49a5c6c2fe2135645c 543 kind=1 arity=66
+leaf meta 0 "eve.deftype-proto.macros.registry/align-offset"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.macros.registry"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01align-offset"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01offset"
+leaf meta 10 "\x01alignment"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-mod"
+leaf fn 1 "vs.core/num-zero?"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-add"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

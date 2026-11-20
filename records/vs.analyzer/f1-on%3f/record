@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/f1-on?
+source src/vs/analyzer.vs
+span sha256:2806352fedecccc7096d11de63ae1053029ece85c4c24230e408f72ed05dabbc 175
+order 234
+module fn fn.wasm sha256:28f6239328f26e0d6cb38c4ebd68331369d6ee61f8a604824229447e160cc46f 774 kind=1
+leaf fn 0 "vs.analyzer/f1-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_F1"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

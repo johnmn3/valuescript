@@ -1,0 +1,27 @@
+vs-record 1
+name eve.codec/small-int-cache
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:b38abe9691bebf01629e1b041c4d224c6bddda100912908a9880daaff7cafda5 261
+module value value.wasm sha256:09a06c74d377ed4dc8057e7b0538ad991267348bfc8d117927421c417370c2ae 603 kind=2
+module meta meta.wasm sha256:751a0e04ea337bd387e20ebda61743c6618bbecd045a9f6ee34291802aacdbf3 698 kind=0
+leaf value 0 "eve.codec/small-int-cache"
+leaf value 1 "clo-341f1d095ebfe962"
+leaf value 2 "range"
+leaf value 3 "map"
+leaf value 4 "object-array"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "eve.codec/small-int-cache"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01small-int-cache"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+inline eve.codec/put-i32-le!
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/import-table
 source src/vs/jit/wasm_builder.vs
 span sha256:cbf9ca1c21c2e2f652855dd508a40311f6c3de9dcfe5ef638e67d91467b55513 397
+order 121
 module fn fn.wasm sha256:d42504be5a1179d16252b4f371cd486f7a179ac499cc5bab990fd1f940fe2150 1551 kind=1
 leaf fn 0 "count"
 leaf fn 1 "values-equal"
@@ -13,4 +14,4 @@ inline vs.jit.wasm-builder/wasm-buffer-byte
 inline vs.jit.wasm-builder/wasm-buffer-name
 inline vs.jit.wasm-builder/wasm-buffer-uleb
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

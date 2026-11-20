@@ -1,0 +1,70 @@
+vs-record 1
+name eve.array/wait!
+source vendor/eve/src/eve/array.cljc
+span sha256:bc7391079d550e1eff5942b0f04ef382d0529728c756b3dde9cee1e74aa82f92 429
+module meta meta.wasm sha256:67082be8a99fd6e6b2665ed17421080a9c42a86bea205ede32d76388e65e61a9 922 kind=0
+module fn fn.wasm sha256:b4a7a39fca3fe75b1871a2aa52557032ad3d84605a9785984200137326d3d53c 394 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:8a62cf1e0f0bde1ff126ecf29fd747b5f616abd74595131de1d6170f9a297db2 2940 kind=1 arity=68
+leaf meta 0 "eve.array/wait!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wait!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Block until the value at index is not equal to `expected`, or until timeout.\x0a   Returns :ok, :not-equal, or :timed-out.\x0a   :int32 arrays only."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arr"
+leaf meta 12 "\x01idx"
+leaf meta 13 "\x01expected"
+leaf meta 14 "\x01timeout-ms"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-dbl-bits"
+leaf fn 1 "eve.array/wait!"
+leaf fn.1 0 "eve.array/IEveArray--vs-t--subtype"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/rt-ptab-call1"
+leaf fn.1 3 "eve.deftype-proto.serialize/TYPED_ARRAY_INT32"
+leaf fn.1 4 "vs.core/num-not-equals"
+leaf fn.1 5 "wait!"
+leaf fn.1 6 " only supported on :int32 arrays"
+leaf fn.1 7 "str"
+leaf fn.1 8 "\x02:eve/illegal-argument"
+leaf fn.1 9 "zipmap"
+leaf fn.1 10 "ex-info"
+leaf fn.1 11 "throw-error"
+leaf fn.1 12 "eve.core/ICounted--vs-t--count"
+leaf fn.1 13 "vs.core/num-ge"
+leaf fn.1 14 ": index out of bounds: "
+leaf fn.1 15 " for length "
+leaf fn.1 16 "cons"
+leaf fn.1 17 "seq-rest"
+leaf fn.1 18 "vs.interop/java-str"
+leaf fn.1 19 "\x02:eve/index-out-of-bounds"
+leaf fn.1 20 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn.1 21 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn.1 22 "eve.array/HEADER_SIZE"
+leaf fn.1 23 "vs.core/rt-lng-bits"
+leaf fn.1 24 "vs.core/num-mul"
+leaf fn.1 25 "vs.core/num-add"
+leaf fn.1 26 "number?"
+leaf fn.1 27 "eve.slab-io/domains"
+leaf fn.1 28 "deref"
+leaf fn.1 29 "mmap/i32"
+leaf fn.1 30 "nth"
+leaf fn.1 31 "eve.deftype-proto.alloc/-sio-mem-region"
+leaf fn.1 32 "eve.mem/IMemRegion--vs-t--wait-i32!"
+leaf fn.1 33 "vs.core/rt-ptab-fn"
+leaf fn.1 34 "apply"
+leaf fn.1 35 "vs.core/num-lt"
+inline eve.array/bounds-check!
+inline eve.array/element-region
+inline eve.array/require-int32!
+inline eve.mem/-wait-i32!
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

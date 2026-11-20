@@ -1,0 +1,4 @@
+SNAP split regions 62 live-bytes 11525684 live (0 0 0 9679 52442 262 6 1658 78 46 34 29 1731 46 34)
+SNAP after-new-parts regions 70 live-bytes 12274836 live (0 0 0 9684 59709 2098 6 1733 81 46 36 29 1731 46 34)
+SNAP next-form regions 70 live-bytes 11582164 live (0 0 0 9686 52472 291 6 1736 81 46 36 29 1731 46 34)
+RESULT new-parts [true false false clojure.lang.LazySeq 10000 true]

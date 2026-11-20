@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/f1-fn-purity
+source src/vs/analyzer.vs
+span sha256:2f7f32dcb86e3f69ba23f7d2f9e3e89efa446f029658249518951e895488e7bc 580
+order 259
+module fn fn.wasm sha256:7629e82e7d582f32f229e502d35bd25961453f173a60c0c36eeb1716fc3d21dc 2547 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "pure"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.macros/add-binding-locals"
+leaf fn 4 "vs.analyzer/f1-arg-purity"
+leaf fn 5 "vs.analyzer/f1-purity"
+leaf fn 6 "vs.macros/purity-join"
+leaf fn 7 "impure"
+leaf fn 8 "values-equal"
+leaf fn 9 "unknown"
+inline vs.analyzer/f1-join
+inline vs.analyzer/f1-kids-purity
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

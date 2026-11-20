@@ -2,8 +2,9 @@ vs-record 1
 name vs.compiler-utils/pair
 source src/vs/compiler_utils.vs
 span sha256:e99429ad9389d3bc8ffc6fb614c5352f191d61a4c02f7e64628650d2ba45900a 257
+order 28
 module fn fn.wasm sha256:1f91e1e834c5fd814e1d7eb6edd84fe7be3da6f1e6761b626272395daedefe59 350 kind=1
 leaf fn 0 "vs.core/rt-flist2"
 inline vs.compiler-utils/dsl-list2
 layout none
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

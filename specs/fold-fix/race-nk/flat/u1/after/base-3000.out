@@ -1,0 +1,286 @@
+U1PROBE flat? true n 3000
+OP 0 count
+  flat 3000
+  hamt 3000
+  SAME true
+OP 1 get2
+  flat [-974 1281 896 26]
+  hamt [-974 1281 896 26]
+  SAME true
+OP 2 get3-miss
+  flat :d
+  hamt :d
+  SAME true
+OP 3 get3-kw
+  flat :d
+  hamt :d
+  SAME true
+OP 4 get2-nil
+  flat nil
+  hamt nil
+  SAME true
+OP 5 contains?
+  flat [true false false]
+  hamt [true false false]
+  SAME true
+OP 6 find
+  flat [["tujjçoc wvvofj" [-974 1281 896 26]] nil]
+  hamt [["tujjçoc wvvofj" [-974 1281 896 26]] nil]
+  SAME true
+OP 7 find-entry?
+  flat ["tujjçoc wvvofj" [-974 1281 896 26] true true]
+  hamt ["tujjçoc wvvofj" [-974 1281 896 26] true true]
+  SAME true
+OP 8 seq-take2
+  flat (["tujjçoc wvvofj" [-974 1281 896 26]] ["mjqu-wcmrmdèkkji-Ö" [-944 -2743 840 22]])
+  hamt (["tujjçoc wvvofj" [-974 1281 896 26]] ["mjqu-wcmrmdèkkji-Ö" [-944 -2743 840 22]])
+  SAME true
+OP 9 seq-count
+  flat 3000
+  hamt 3000
+  SAME true
+OP 10 seq-all
+  flat [["tujjçoc wvvofj" [-974 1281 896 26]] ["mjqu-wcmrmdèkkji-Ö" [-944 -2743 840 22]] ["eet-ñdofeqs uuédc" [-956 -607 520 20 ...#104907:-138377998
+  hamt [["tujjçoc wvvofj" [-974 1281 896 26]] ["mjqu-wcmrmdèkkji-Ö" [-944 -2743 840 22]] ["eet-ñdofeqs uuédc" [-956 -607 520 20 ...#104907:-138377998
+  SAME true
+OP 11 first
+  flat ["tujjçoc wvvofj" [-974 1281 896 26]]
+  hamt ["tujjçoc wvvofj" [-974 1281 896 26]]
+  SAME true
+OP 12 first-entry
+  flat ["tujjçoc wvvofj" [-974 1281 896 26] true]
+  hamt ["tujjçoc wvvofj" [-974 1281 896 26] true]
+  SAME true
+OP 13 next
+  flat [2999 ["mjqu-wcmrmdèkkji-Ö" [-944 -2743 840 22]]]
+  hamt [2999 ["mjqu-wcmrmdèkkji-Ö" [-944 -2743 840 22]]]
+  SAME true
+OP 14 rest
+  flat [2999 ["mjqu-wcmrmdèkkji-Ö" [-944 -2743 840 22]]]
+  hamt [2999 ["mjqu-wcmrmdèkkji-Ö" [-944 -2743 840 22]]]
+  SAME true
+OP 15 keys
+  flat ["tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc" "ef" "vttpbeiñvmxqèéh" "byawc-qzÄmf" "zdjtpç" "fulwgtsdeypjÜ" ...#41457:-274005271
+  hamt ["tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc" "ef" "vttpbeiñvmxqèéh" "byawc-qzÄmf" "zdjtpç" "fulwgtsdeypjÜ" ...#41457:-274005271
+  SAME true
+OP 16 vals
+  flat [[-974 1281 896 26] [-944 -2743 840 22] [-956 -607 520 20] [-981 1259 970 11] [-990 -1345 967 21] [-976 -148 893 32] [-9 ...#57451:-1420123089
+  hamt [[-974 1281 896 26] [-944 -2743 840 22] [-956 -607 520 20] [-981 1259 970 11] [-990 -1345 967 21] [-976 -148 893 32] [-9 ...#57451:-1420123089
+  SAME true
+OP 17 keys-seq?
+  flat [true 3000]
+  hamt [true 3000]
+  SAME true
+OP 18 reduce3
+  flat 60000
+  hamt 60000
+  SAME true
+OP 19 reduce3-destr
+  flat ["tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc" "ef" "vttpbeiñvmxqèéh" "byawc-qzÄmf" "zdjtpç" "fulwgtsdeypjÜ" ...#41457:-274005271
+  hamt ["tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc" "ef" "vttpbeiñvmxqèéh" "byawc-qzÄmf" "zdjtpç" "fulwgtsdeypjÜ" ...#41457:-274005271
+  SAME true
+OP 20 reduce3-reduced
+  flat ["tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc"]
+  hamt ["tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc"]
+  SAME true
+OP 21 reduce2
+  flat ["tujjçoc wvvofj" [-974 1281 896 26]]
+  hamt ["tujjçoc wvvofj" [-974 1281 896 26]]
+  SAME true
+OP 22 reduce-kv
+  flat 60000
+  hamt 60000
+  SAME true
+OP 23 reduce-kv-order
+  flat ["tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc" "ef" "vttpbeiñvmxqèéh" "byawc-qzÄmf" "zdjtpç" "fulwgtsdeypjÜ" ...#41457:-274005271
+  hamt ["tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc" "ef" "vttpbeiñvmxqèéh" "byawc-qzÄmf" "zdjtpç" "fulwgtsdeypjÜ" ...#41457:-274005271
+  SAME true
+OP 24 reduce-kv-reduced
+  flat ["tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc"]
+  hamt ["tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc"]
+  SAME true
+OP 25 empty?
+  flat [false true]
+  hamt [false true]
+  SAME true
+OP 26 empty
+  flat [{} true 0]
+  hamt [{} true 0]
+  SAME true
+OP 27 meta
+  flat nil
+  hamt nil
+  SAME true
+OP 28 with-meta
+  flat [{:a 1} 3000 [-974 1281 896 26]]
+  hamt [{:a 1} 3000 [-974 1281 896 26]]
+  SAME true
+OP 29 =self
+  flat true
+  hamt true
+  SAME true
+OP 30 =hamt
+  flat [true true]
+  hamt [true true]
+  SAME true
+OP 31 =other
+  flat [false false false false]
+  hamt [false false false false]
+  SAME true
+OP 32 hash
+  flat -1650212783
+  hamt -1650212783
+  SAME true
+OP 33 pr-str
+  flat "{\"tujjçoc wvvofj\" [-974 1281 896 26], \"mjqu-wcmrmdèkkji-Ö\" [-944 -2743 840 22], \"eet-ñdofeqs uuédc\" [-956 -607 52 ...#107908:1567540352
+  hamt "{\"tujjçoc wvvofj\" [-974 1281 896 26], \"mjqu-wcmrmdèkkji-Ö\" [-944 -2743 840 22], \"eet-ñdofeqs uuédc\" [-956 -607 52 ...#107908:1567540352
+  SAME true
+OP 34 str
+  flat "{\"tujjçoc wvvofj\" [-974 1281 896 26], \"mjqu-wcmrmdèkkji-Ö\" [-944 -2743 840 22], \"eet-ñdofeqs uuédc\" [-956 -607 52 ...#107908:1567540352
+  hamt "{\"tujjçoc wvvofj\" [-974 1281 896 26], \"mjqu-wcmrmdèkkji-Ö\" [-944 -2743 840 22], \"eet-ñdofeqs uuédc\" [-956 -607 52 ...#107908:1567540352
+  SAME true
+OP 35 print-str
+  flat "{tujjçoc wvvofj [-974 1281 896 26], mjqu-wcmrmdèkkji-Ö [-944 -2743 840 22], eet-ñdofeqs uuédc [-956 -607 520 20], ef [- ...#95908:-1865955468
+  hamt "{tujjçoc wvvofj [-974 1281 896 26], mjqu-wcmrmdèkkji-Ö [-944 -2743 840 22], eet-ñdofeqs uuédc [-956 -607 520 20], ef [- ...#95908:-1865955468
+  SAME true
+OP 36 preds
+  flat [true true true true true true false false false false]
+  hamt [true true true true true true false false false false]
+  SAME true
+OP 37 ifn2
+  flat [-974 1281 896 26]
+  hamt [-974 1281 896 26]
+  SAME true
+OP 38 ifn3
+  flat [:d [-944 -2743 840 22]]
+  hamt [:d [-944 -2743 840 22]]
+  SAME true
+OP 39 destr-keys
+  flat [nil 3000]
+  hamt [nil 3000]
+  SAME true
+OP 40 destr-strs
+  flat [-974 1281 896 26]
+  hamt [-974 1281 896 26]
+  SAME true
+OP 41 assoc
+  flat [true 3001 [1 2 3 4] [-974 1281 896 26]]
+  hamt [true 3001 [1 2 3 4] [-974 1281 896 26]]
+  SAME true
+OP 42 assoc-existing
+  flat [3000 7 true]
+  hamt [3000 7 true]
+  SAME true
+OP 43 assoc-seq
+  flat ["tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc" "ef" "vttpbeiñvmxqèéh" "byawc-qzÄmf" "zdjtpç" "fulwgtsdeypjÜ" ...#41462:1627007050
+  hamt ["tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc" "ef" "vttpbeiñvmxqèéh" "byawc-qzÄmf" "zdjtpç" "fulwgtsdeypjÜ" ...#41462:1627007050
+  SAME true
+OP 44 dissoc
+  flat [true 2999 nil ["mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc" "ef" "vttpbeiñvmxqèéh" "byawc-qzÄmf" "zdjtpç" "fulwgtsdeypjÜ" " ...#41456:-1945508098
+  hamt [true 2999 nil ["mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc" "ef" "vttpbeiñvmxqèéh" "byawc-qzÄmf" "zdjtpç" "fulwgtsdeypjÜ" " ...#41456:-1945508098
+  SAME true
+OP 45 conj
+  flat [3001 [1]]
+  hamt [3001 [1]]
+  SAME true
+OP 46 merge
+  flat [3001 true 3001]
+  hamt [3001 true 3001]
+  SAME true
+OP 47 merge-with
+  flat [3000 52]
+  hamt [3000 52]
+  SAME true
+OP 48 into
+  flat [true 3001 3000]
+  hamt [true 3001 3000]
+  SAME true
+OP 49 update
+  flat [3000 4]
+  hamt [3000 4]
+  SAME true
+OP 50 update-in
+  flat [-973 1281 896 26]
+  hamt [-973 1281 896 26]
+  SAME true
+OP 51 assoc-in
+  flat [0 1281 896 26]
+  hamt [0 1281 896 26]
+  SAME true
+OP 52 get-in
+  flat [-974 :d]
+  hamt [-974 :d]
+  SAME true
+OP 53 transient
+  flat [3001 1 [-974 1281 896 26]]
+  hamt [3001 1 [-974 1281 896 26]]
+  SAME true
+OP 54 select-keys
+  flat {"tujjçoc wvvofj" [-974 1281 896 26]}
+  hamt {"tujjçoc wvvofj" [-974 1281 896 26]}
+  SAME true
+OP 55 sort-keys
+  flat ("a chm" "a f-mbuqbñto" "a ugènsip")
+  hamt ("a chm" "a f-mbuqbñto" "a ugènsip")
+  SAME true
+OP 56 mapv-entries
+  flat [["tujjçoc wvvofj" 26] ["mjqu-wcmrmdèkkji-Ö" 22] ["eet-ñdofeqs uuédc" 20] ["ef" 11] ["vttpbeiñvmxqèéh" 21] ["byawc-qzÄmf ...#56432:973320750
+  hamt [["tujjçoc wvvofj" 26] ["mjqu-wcmrmdèkkji-Ö" 22] ["eet-ñdofeqs uuédc" 20] ["ef" 11] ["vttpbeiñvmxqèéh" 21] ["byawc-qzÄmf ...#56432:973320750
+  SAME true
+OP 57 map-key
+  flat ["tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc" "ef" "vttpbeiñvmxqèéh" "byawc-qzÄmf" "zdjtpç" "fulwgtsdeypjÜ" ...#41457:-274005271
+  hamt ["tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc" "ef" "vttpbeiñvmxqèéh" "byawc-qzÄmf" "zdjtpç" "fulwgtsdeypjÜ" ...#41457:-274005271
+  SAME true
+OP 58 filter
+  flat 3000
+  hamt 3000
+  SAME true
+OP 59 vec
+  flat [["tujjçoc wvvofj" [-974 1281 896 26]] ["mjqu-wcmrmdèkkji-Ö" [-944 -2743 840 22]] ["eet-ñdofeqs uuédc" [-956 -607 520 20 ...#104907:-138377998
+  hamt [["tujjçoc wvvofj" [-974 1281 896 26]] ["mjqu-wcmrmdèkkji-Ö" [-944 -2743 840 22]] ["eet-ñdofeqs uuédc" [-956 -607 520 20 ...#104907:-138377998
+  SAME true
+OP 60 into-vec
+  flat [["tujjçoc wvvofj" [-974 1281 896 26]] ["mjqu-wcmrmdèkkji-Ö" [-944 -2743 840 22]] ["eet-ñdofeqs uuédc" [-956 -607 520 20 ...#104907:-138377998
+  hamt [["tujjçoc wvvofj" [-974 1281 896 26]] ["mjqu-wcmrmdèkkji-Ö" [-944 -2743 840 22]] ["eet-ñdofeqs uuédc" [-956 -607 520 20 ...#104907:-138377998
+  SAME true
+OP 61 zipmap
+  flat true
+  hamt true
+  SAME true
+OP 62 some
+  flat [-974 1281 896 26]
+  hamt [-974 1281 896 26]
+  SAME true
+OP 63 doseq
+  flat 60000
+  hamt 60000
+  SAME true
+OP 64 for
+  flat ["tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc" "ef" "vttpbeiñvmxqèéh" "byawc-qzÄmf" "zdjtpç" "fulwgtsdeypjÜ" ...#41457:-274005271
+  hamt ["tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc" "ef" "vttpbeiñvmxqèéh" "byawc-qzÄmf" "zdjtpç" "fulwgtsdeypjÜ" ...#41457:-274005271
+  SAME true
+OP 65 apply-concat
+  flat 6000
+  hamt 6000
+  SAME true
+OP 66 frequencies-keys
+  flat 3000
+  hamt 3000
+  SAME true
+OP 67 group-by
+  flat 21
+  hamt 21
+  SAME true
+OP 68 set-keys
+  flat 3000
+  hamt 3000
+  SAME true
+OP 69 map-of-maps
+  flat [true true -461042335]
+  hamt [true true -461042335]
+  SAME true
+OP 70 as-key
+  flat :miss
+  hamt 1
+  SAME false
+DONE 71

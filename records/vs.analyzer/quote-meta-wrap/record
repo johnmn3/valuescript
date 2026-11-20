@@ -1,25 +1,29 @@
 vs-record 1
 name vs.analyzer/quote-meta-wrap
 source src/vs/analyzer.vs
-span sha256:8f00b355532ebcb44e7554b886a4988ff8199717f8391cb00fd07fb8dbc49064 1509
-module fn fn.wasm sha256:110b100fa1505fdf78cf8d8b05a205c199bdfab91f13db30c85423ff1f64ae3f 2884 kind=1
-leaf fn 0 "vs.analyzer-scope/nsc-name"
-leaf fn 1 "vs.analyzer-scope/nsc-lang?"
-leaf fn 2 "vs.analyzer/reader-symbol-meta-form"
-leaf fn 3 "vs.analyzer/quote-meta-skip"
-leaf fn 4 "lookup-value"
-leaf fn 5 "deref"
-leaf fn 6 "reset!"
-leaf fn 7 "with-meta"
-leaf fn 8 "clojure.core"
-leaf fn 9 "vs.reader-host/sym"
-leaf fn 10 "quote"
-leaf fn 11 "vs.analyzer/reader-symbol"
-leaf fn 12 "vs.analyzer/accumulator-2"
-leaf fn 13 "vs.analyzer/make-list"
-leaf fn 14 "vs.analyzer/accumulator-3"
-leaf fn 15 "vs.analyzer/form-set?"
-leaf fn 16 "vs.analyzer/reader-form-meta-form"
+span sha256:9e677666f7f637c946fac440e2cbdf818a2e002d3f9d46d9a6002ac051ce0754 1499
+order 109
+module fn fn.wasm sha256:98d6e5d40499b4639e75b02837019db54fe014109159814cd8e5060cfc1ab76e 3924 kind=1
+leaf fn 0 "vs.analyzer/form-set?"
+leaf fn 1 "vs.analyzer-scope/nsc-name"
+leaf fn 2 "vs.analyzer-scope/nsc-lang?"
+leaf fn 3 "vs.analyzer/quote-meta-nested?"
+leaf fn 4 "vs.analyzer/quote-meta-build"
+leaf fn 5 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 6 "vs.analyzer/quote-meta-skip"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "reset!"
+leaf fn 10 "with-meta"
+leaf fn 11 "clojure.core"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "quote"
+leaf fn 14 "vs.analyzer/reader-symbol"
+leaf fn 15 "vs.analyzer/accumulator-2"
+leaf fn 16 "vs.analyzer/make-list"
+leaf fn 17 "vs.analyzer/accumulator-3"
+leaf fn 18 "vs.analyzer/reader-form-meta-form"
+inline vs.analyzer/quote-meta-coll?
 inline vs.analyzer/user-def-meta?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

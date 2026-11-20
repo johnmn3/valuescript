@@ -1,0 +1,31 @@
+vs-record 1
+name clo-a733b166967788e6
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:4eeea032a02b92ae73a08049d9c07fbc93091ec986c58e28a7c6f1404007de5a 153
+order 1011227
+module clo-a733b166967788e6 clo-a733b166967788e6.wasm sha256:e45144e9cca1b810ca980cd6b20f065884e339e15e1c08aadd10b0286ed57976 1631 kind=1 cid=clo-a733b166967788e6 capc=1 argc=2 arity=67
+leaf clo-a733b166967788e6 0 "vs.core/num-mul"
+leaf clo-a733b166967788e6 1 "eve.obj.impl/IEveObj--vs-t--obj-parts"
+leaf clo-a733b166967788e6 2 "lookup-value"
+leaf clo-a733b166967788e6 3 "vs.core/rt-ptab-call1"
+leaf clo-a733b166967788e6 4 "nth"
+leaf clo-a733b166967788e6 5 "\x02:layout"
+leaf clo-a733b166967788e6 6 "get"
+leaf clo-a733b166967788e6 7 "\x02:offset"
+leaf clo-a733b166967788e6 8 "vs.core/num-add"
+leaf clo-a733b166967788e6 9 "\x02:type"
+leaf clo-a733b166967788e6 10 "eve.obj.impl/read-field"
+leaf clo-a733b166967788e6 11 "identity"
+leaf clo-a733b166967788e6 12 "vs.core/rt-typed-kind"
+leaf clo-a733b166967788e6 13 "less-than"
+leaf clo-a733b166967788e6 14 "map?"
+leaf clo-a733b166967788e6 15 "\x02:vs-type"
+leaf clo-a733b166967788e6 16 "string?"
+leaf clo-a733b166967788e6 17 "vs.core/prog-h-struct?"
+leaf clo-a733b166967788e6 18 "vs.interop/class-name-of"
+leaf clo-a733b166967788e6 19 "hashCode"
+leaf clo-a733b166967788e6 20 "vs.interop/-own-method"
+leaf clo-a733b166967788e6 21 "hash"
+leaf clo-a733b166967788e6 22 "vs.core/num-uint"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

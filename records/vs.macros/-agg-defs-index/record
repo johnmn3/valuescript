@@ -1,0 +1,12 @@
+vs-record 1
+name vs.macros/-agg-defs-index
+source src/vs/macros.vs
+span sha256:6161fc1f67ee1f4bcb6a59cc2ef1d6a3fda8f385afbb0dd873daf38c993f5da5 200
+order 495
+module fn fn.wasm sha256:56fa6a6a6200450c11baa722907acb330a120bbf5b46a76d6686a6bd171273b5 1014 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-strict-eq"
+inline vs.macros/-val-eq
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

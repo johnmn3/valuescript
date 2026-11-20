@@ -1,0 +1,8 @@
+vs-record 1
+name vs.thread/mesh-active?*
+source src/vs/thread.vs
+span sha256:e314304938c8a3568820dd7748ec476030ab118581874f3f38e8ea755088d924 29
+order 1007624
+module fn fn.wasm sha256:10ade09323b05d09b202b22df21fd8a0fbb11fb5f9ce11d992c8e8eb99b39819 329 kind=1 arity=64
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

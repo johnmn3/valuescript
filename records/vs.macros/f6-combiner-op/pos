@@ -1,0 +1,43 @@
+== fn
+vs-pos 1 relative
+369 2 3 5 3 26 vs.macros/f6-sym-named?
+950 2 -22 13 -20 144
+1041 2 3 5 3 26 vs.macros/f6-sym-named?
+1332 2 -1 25 -1 75 vs.macros/-val-eq
+1341 2 -21 119 -21 140 vs.macros/-acc-push
+1392 2 -33 14 -29 21
+1604 2 -21 83 -21 90 vs.macros/-acc0
+1809 2 -33 14 -29 21
+1814 2 -34 20 -34 43
+1816 2 -62 16 -62 32 vs.macros/-f1-t
+1898 2 -34 20 -34 43
+1922 2 -23 14 -23 87
+2013 2 -41 17 -41 64 vs.macros/-vec4
+2087 2 -22 82 -22 89 vs.macros/-acc0
+2089 2 -41 17 -41 64 vs.macros/-vec4
+2223 2 -34 20 -34 43
+2304 2 -1 7 -1 24 vs.macros/sym-named?
+2313 2 5 5 5 28 vs.macros/f6-sym-named?
+2431 2 -20 104 -20 111
+2436 2 5 5 5 28 vs.macros/f6-sym-named?
+2475 2 -111 93 -111 105 vs.macros/-sym
+2491 2 5 5 5 28 vs.macros/f6-sym-named?
+2800 2 -20 112 -20 133 vs.macros/-acc-push
+2810 2 5 5 5 28 vs.macros/f6-sym-named?
+2894 2 -53 68 -53 90
+3195 2 5 5 5 28 vs.macros/f6-sym-named?
+3276 2 -1 7 -1 24 vs.macros/sym-named?
+3284 2 6 5 6 28 vs.macros/f6-sym-named?
+3302 2 -53 72 -53 85 vs.macros/-val-eq
+3332 2 6 5 6 28 vs.macros/f6-sym-named?
+3337 2 -53 56 -53 91
+3365 2 -53 72 -53 85 vs.macros/-val-eq
+3416 2 -53 56 -53 91
+3419 2 6 5 6 28 vs.macros/f6-sym-named?
+3421 2 -53 50 -53 92
+3446 2 6 5 6 28 vs.macros/f6-sym-named?
+4247 2 -1 7 -1 24 vs.macros/sym-named?
+4255 2 7 5 7 29 vs.macros/f6-sym-named?
+5218 2 -1 7 -1 24 vs.macros/sym-named?
+5234 2 -1 25 -1 75 vs.macros/-val-eq
+5235 0 0 0 0 0

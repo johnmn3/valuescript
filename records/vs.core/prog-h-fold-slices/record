@@ -1,0 +1,67 @@
+vs-record 1
+name vs.core/prog-h-fold-slices
+source src/vs/core.vs
+span sha256:e7120754943be420052b3dced572441657b72929bcf75515c08a6477da7e9202 3613
+order 726
+module fn fn.wasm sha256:7b3ce65774a33bc6727b45593d41dbf39ae8ee6483ae17005634e72f20429bcd 1468 kind=1
+module clo-28c8901af02825a9 clo-28c8901af02825a9.wasm sha256:0df7693a0a588f54ac3c700ef4714a021a75e0441ced57acca0d0b7e0f8b30e7 485 kind=1 cid=clo-28c8901af02825a9 capc=1 argc=1
+module clo-2cf8bce5e31ddba1 clo-2cf8bce5e31ddba1.wasm sha256:8291a7a0dd7e634c66f41edb2100fb296e132871e001468ed9de5b60033f1f0c 363 kind=1 cid=clo-2cf8bce5e31ddba1 capc=2 argc=0
+module clo-9b7790a347cb854f clo-9b7790a347cb854f.wasm sha256:b3552e30ba037d397b4e648a2e123711ce456e1b94960a4d48a45fd465a3ab45 730 kind=1 cid=clo-9b7790a347cb854f capc=0 argc=1
+module clo-1c15f8f47b70d389 clo-1c15f8f47b70d389.wasm sha256:968639aded4a03caf74b66cfba5332794e2137d863473c9efc12c7462acda976 2127 kind=1 cid=clo-1c15f8f47b70d389 capc=2 argc=1
+module clo-68b3ee99eca64bd8 clo-68b3ee99eca64bd8.wasm sha256:c1b527ce8c1ab96645bbbdcfd3f434a190e53d8f215919eb855c1916fcf9e4e8 391 kind=1 cid=clo-68b3ee99eca64bd8 capc=2 argc=1
+leaf fn 0 "clo-28c8901af02825a9"
+leaf fn 1 "identity"
+leaf fn 2 "vs.core/prog-h-fold-cache"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/deref"
+leaf fn 5 "vs.core/rt-nil?"
+leaf fn 6 "clo-1c15f8f47b70d389"
+leaf fn 7 "vs.core/prog--thread-pmap-chunks--2"
+leaf fn 8 "vs.core/rt-vcount"
+leaf fn 9 "vs.core/prog--nth--2"
+leaf fn 10 "values-equal"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/prog-h-reduced?"
+leaf fn 13 "vs.core/rt-call2"
+leaf clo-28c8901af02825a9 0 "clo-2cf8bce5e31ddba1"
+leaf clo-28c8901af02825a9 1 "clo-9b7790a347cb854f"
+leaf clo-28c8901af02825a9 2 "try-runtime"
+leaf clo-9b7790a347cb854f 0 "vs.core/rt-map?"
+leaf clo-9b7790a347cb854f 1 "\x02:data"
+leaf clo-9b7790a347cb854f 2 "vs.core/rt-nil"
+leaf clo-9b7790a347cb854f 3 "vs.core/-c2-get3"
+leaf clo-9b7790a347cb854f 4 "\x02:vs.fold/deopt"
+leaf clo-9b7790a347cb854f 5 "vs.core/prog-h-fold-deopt-mark"
+leaf clo-9b7790a347cb854f 6 "lookup-value"
+leaf clo-9b7790a347cb854f 7 "vs.core/rt-ident?"
+leaf clo-1c15f8f47b70d389 0 "vs.core/line-range?"
+leaf clo-1c15f8f47b70d389 1 "\x02:line-view"
+leaf clo-1c15f8f47b70d389 2 "vs.core/rt-struct-get"
+leaf clo-1c15f8f47b70d389 3 "vs.core/rt-addr"
+leaf clo-1c15f8f47b70d389 4 "vs.core/rt-vec?"
+leaf clo-1c15f8f47b70d389 5 "\x02:vector"
+leaf clo-1c15f8f47b70d389 6 "vs.core/prog-h-gen-kind"
+leaf clo-1c15f8f47b70d389 7 "values-equal"
+leaf clo-1c15f8f47b70d389 8 "\x02:range"
+leaf clo-1c15f8f47b70d389 9 "vs.core/rt-nil"
+leaf clo-1c15f8f47b70d389 10 "identity"
+leaf clo-1c15f8f47b70d389 11 "vs.core/rt-nil?"
+leaf clo-1c15f8f47b70d389 12 "vs.core/prog-h-fold-cache"
+leaf clo-1c15f8f47b70d389 13 "lookup-value"
+leaf clo-1c15f8f47b70d389 14 "vs.core/deref"
+leaf clo-1c15f8f47b70d389 15 "vs.core/rt-text?"
+leaf clo-1c15f8f47b70d389 16 "vs.core/rt-str-char-at"
+leaf clo-1c15f8f47b70d389 17 "clojure.lang.ILookup"
+leaf clo-1c15f8f47b70d389 18 "valAt"
+leaf clo-1c15f8f47b70d389 19 "vs.core/prog-h-iface-method"
+leaf clo-1c15f8f47b70d389 20 "vs.core/-c2-get3"
+leaf clo-1c15f8f47b70d389 21 "vs.core/rt-call2"
+leaf clo-1c15f8f47b70d389 22 "vs.core/prog--nth--2"
+leaf clo-1c15f8f47b70d389 23 "clo-68b3ee99eca64bd8"
+leaf clo-1c15f8f47b70d389 24 "vs.core/prog--swap!--2"
+leaf clo-68b3ee99eca64bd8 0 "vs.core/prog--nth--2"
+leaf clo-68b3ee99eca64bd8 1 "vs.core/prog--assoc--3"
+inline vs.core/prog--get--2
+inline vs.core/prog-h-fold-slice-key
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

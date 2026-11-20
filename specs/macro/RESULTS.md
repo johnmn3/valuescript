@@ -241,6 +241,7 @@ Open, in the order this session would take them:
 3. `VS_SESSION_PRELUDE=whole` is still a switch: the default filter drops the file's required libraries and their defs
    never reach the dump (handoff item 3). With the hang gone the filter's reason is gone too — measure the whole prelude
    as the default once item 2's E rows are zero.
+   **Closed 2026-11-18** (`95bc7a4e4`): the prelude is staged whole; IMPL-PLAN.md U9.
 4. The macro image's first link sits at 618 s against `byform-link`'s 694 s TWO-TIMES STOP; S1 (a) — landing the image
    beside the pair — removes the link from the user's first compile. A landing-procedure change: the operator's.
 5. A landing of these records and the land's SPEED-GATE (acceptance 4), then eve's `:vs` row.
@@ -360,3 +361,73 @@ Two defects measured on the way, neither a macro defect, neither fixed:
 first use of `defseqhandle` / `defmaphandle`, two macros eve defines inside a top-level `#?@(:bb … :glj … :clj
 [(defmacro …)])`, whose V rows print the names garbled (`#'vaeve.flat.chunk/defseqhandle`; a plain defmacro prints
 `#'cc4.main/m1`). Next: cut it to a probe like `sp1`. Then the wasmtime panic (U4), then U1.
+
+### U4 — the wasmtime panic, found and fixed (images 195af3e3 … 6b2f7ccc, ~2:30–3:45 PM ET)
+
+- The panic (`fault.is_none()` in `wasmtime::runtime::trap::from_runtime_box`) is wasmtime's report of an
+  out-of-bounds access in the shared memory. `VS_EMBED_NO_SIGNALS=1` (new, `1fddc470`: explicit bounds checks, the
+  `.cwasm` bypassed) turned it into a trap the trace names: `session → ses_unit → ses_defhead → the K1 load` of a
+  wild form pointer.
+- Bisected by cutting `chunk.cljc`: cut at 2712 completes (1,930 forms); cut at 4845 traps at form 1930. The
+  difference is the four top-level `#?(:bb/:glj/:jank/:cljs (do …))` blocks a ValueScript read skips. In small
+  libraries none of them trapped, alone or together: the defect needed the volume.
+- `ses_unit` now stops a request on an element no block can be with an `E … 6/7` row and dumps its neighbours as
+  `W` rows (`ae018817`, `6fd7023d`, `2592b26a`, `64688f09`). Read on eve: elements 1932–1935 of 1,966 were negated
+  name strings `defn` `bytes` `&` `ns` — at the same addresses on three images. A per-unroll row (`ffaa7d6d`, removed
+  again in `28715e5e`) showed no unroll put them there: they were the reader's own, one per skipped block.
+- Cause: the reader's EOF / skip sentinels are a fresh class-3 block per call that nothing held; freed on the way up
+  through the reader's frames and reused for a short string, their test (`skipp`) failed and the reader pushed them
+  as forms. Fix (`28715e5e`): `eofs` / `skips` hold their block once (RUN-KEPT), the rule `splw` follows.
+- **Correction banked**: the first fix tried — holding the session's form lists (`fba218fd`) — changed nothing (same
+  row, same address); it was reverted in `64688f09`.
+- **Result on dev25 (`6b2f7ccc`)**: eve `flat1` — no panic, no E row; request 5 completes (1,962 forms), then
+  `D 1`, `D 2`, `D 3`; rc 134 is the session's known `quit` trap after a complete dump.
+
+**The next boundary (acceptance 2), measured on dev25:** the LINKED program (`flat1.wasm`, the shipped builder over
+the shipped core, under the stock wasmtime CLI) traps before its first output: `memory fault at wasm address
+0x29600229 in linear memory of size 0x5f10000`, frames `_start → form268 → program/leg:host.var-or-fn-value → …`.
+The link reported 163 unresolved callees, 149 of them `eve.flat.chunk`'s own fns (`read-value` ×20, `emit-i32le`
+×14, `emit-framed!` ×10, `buf-u8` ×10, `row-handle` ×8, `utf8-bytes`, `scan!`, …), 8 `eve.encoding`, 6 `eve.core`:
+fns the session compiled that the dump or the shipped link does not resolve. Not yet cut down. Under U1 (option 1)
+`vs run` of a macro-bearing source runs in the session and does not take this path; `vs compile` does.
+
+## Session 5 (2026-11-18, ~8:50–11 PM ET) — the landings
+
+**Landed** (`byform-land`, nine files copied, `.unresolved-callees` CLEAN unchanged):
+- `39fe89e4f` — builder `b284ffc7590b8ec7`, core `a707bcafee156cbc`, from `57ed8c133`: the lane's U2–U5 work, the
+  closure mint in both worlds, `Class/forName` of array descriptors, Java collections as seqs (seq family), the host
+  legs' text arms, the session's wide call as `(apply S <vector>)`.
+- `c6d600c02` — builder `8be1be9933029d11`, from `c2c0e5ce3`: Java collections read as their items in the kernel's
+  `$pitems` (every item reader: `rt-items`, `psort`, …) and in core's lazy HOFs and `keys`/`vals`.
+
+**The core walk's coarse fallback — found by its path, after two wrong guesses (both banked as corrections):**
+- Receipt on every land since the spread: `E 1482 32040 33554433 0` (reason 2: an unknown reaches the mint's cid).
+- Wrong guess 1 (`d846315d1`, reverted in `05de7f68f`): the (function, param, constant) value set full. The doubled
+  set gave the same receipt, its origin not the full-set marker.
+- Wrong guess 2: `__vs-lit-intern` new in core code — it was already called at `backend.vs:557`.
+- The path (`05de7f68f`: `$lk_vunk` prints `O`/`P` lines on a reason-2 fallback): `pm_serve → pm_ask → pcall1 →
+  apply-value-1/2 → leg!not-callable → pthrow_cast → pstr1 → cv_prstr → clo-invoke1 → invoke/d1 → make-fn-value/1 →
+  fnval → clo0 → clo-new`. `make-fn-value/1` was an arm of `invoke.d1` because the only `"make-fn-value"` constant of
+  the corpus — `136ffc638`'s `d-emit-spread` — keyed its closure row (THE LINK's rule (3)). Fix `57ed8c133`: the text
+  cut from `"make-fn-value "` (a space never occurs in a name). Walk after: `E 6670 259824 0 0`.
+
+**The speed gate** at `57ed8c133`: first run new 9.77 s · previous 9.37 s · 1.04 → STOP. The probe's hot function
+is identical up to renumbering in the two probes; the one hot callee that differs (the `.charCodeAt` host
+dispatcher) shares its first 122 instructions — every identity arm — with the previous one. Re-run alone: 9.16 s ·
+9.98 s · 0.92 → PASS. At `c2c0e5ce3`: 9.28 s · 8.98 s · 1.03 → PASS.
+
+**Java collections, measured on the landed pairs** (an `ArrayList` [1 2], a `HashMap` {:a 1 :b 2}, each expression in
+its own try, `/home/user/w/probes/sv/jv.vs`): on `39fe89e4f` 22 of 38 expressions walked the shim's own map or threw;
+on `c6d600c02` the ArrayList reads right everywhere but `concat` and `clojure.string/join`; the HashMap's entries were
+plain `[k v]` (no Map$Entry since UP1 unit 12) — fixed in the library (`87e77571e`, AbstractMap `-entries` and
+MapEntry build `vs.core/rt-map-entry`; no landing). `concat`'s tail and `join` of any seqable: `core.vs` +
+`program_runtime.vs` f1004, committed for the next landing. `sq` (JVM `SQ ([:a 1] [:b 2]) 2 [1 2] (2 3) {:b 2, :a 1}
+3`) answers `SQ ([:a 1] [:b 2]) 2 [1 2] (2 3) {:a 1, :b 2} 3` — the map's print order is the JVM's hash order. `cn`:
+`CN true false true true :cnf` = JVM.
+
+**eve `flat1` on `39fe89e4f`** (session route, 1,341 s): `persistent map x407 (assoc! chain) 5749 us`, then NPE in
+form 5 — `eve.flat.chunk/scan`'s `(filter member? counts)` / `(map … shapes)` over HashMaps (the gap above).
+
+**Why compiled tools are slow (#6, read from the probe's code):** each `.charCodeAt` byte computes its index as an
+f64, boxes it (`call 2062`, an allocation), dispatches through the host-method leg by name, and unboxes the answer.
+An emitter rule for a string receiver with a numeric index (a direct kernel call on a raw i32) is the fix; not started.

@@ -1,0 +1,4 @@
+SNAP split regions 62 live-bytes 11529268 live (0 0 0 9679 52471 262 6 1661 78 46 34 29 1731 46 34)
+SNAP after-n-pa2-lazy-mapwalk regions 68 live-bytes 13803572 live (0 0 0 9687 85327 1238 6 1733 80 46 36 29 1731 46 34)
+SNAP next-form regions 68 live-bytes 13805684 live (0 0 0 9689 85328 1240 6 1736 80 46 36 29 1731 46 34)
+RESULT n-pa2-lazy-mapwalk 50000

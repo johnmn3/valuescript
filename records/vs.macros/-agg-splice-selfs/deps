@@ -1,0 +1,10 @@
+nil?
+reader-symbol-name
+reader-symbol?
+vs.form-runtime/isList
+vs.macros/-agg-head
+vs.macros/-fnth
+vs.macros/-val-eq
+vs.macros/-vec1
+vs.macros/-vec2
+vs.macros/defn-core

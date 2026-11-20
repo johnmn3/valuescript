@@ -1,0 +1,25 @@
+== fn
+vs-pos 1 relative
+341 2 -2 16 -2 33 vs.core/file-range?
+1007 2 7 3 13 43
+1009 2 8 34 8 61 vs.core/fr-materialise-lines
+1034 2 -4 5 -4 13 vs.core/prog--partition-all--2
+1055 2 7 3 13 43
+1056 2 9 13 9 30 vs.core/line-view?
+1722 2 9 9 11 65
+1724 2 -24 287 -24 306
+1728 2 9 9 11 65
+1729 2 11 15 11 29
+1818 2 -24 140 -24 155 vs.core/file-range?
+1825 2 11 38 11 60 vs.core/prog-h-gen-kind
+2284 2 11 35 11 63
+2297 2 -24 140 -24 155 vs.core/file-range?
+2298 2 9 9 11 65
+2379 2 9 5 13 42
+2381 2 12 30 12 38
+2388 2 12 7 12 44
+2398 2 9 5 13 42
+2399 2 13 7 13 41 vs.core/prog--partition-all--2
+2418 2 9 5 13 42
+2419 2 7 3 13 43
+2420 0 0 0 0 0

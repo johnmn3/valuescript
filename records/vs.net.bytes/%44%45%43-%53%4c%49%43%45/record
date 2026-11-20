@@ -1,0 +1,9 @@
+vs-record 1
+name vs.net.bytes/DEC-SLICE
+source src/vs/net/bytes.vs
+span sha256:0a0d65ba6697a9f5d09745e0ff2880ea0d65afc3764d59fff75a7176de07af5d 31
+module value value.wasm sha256:e7e6e85a15b3ffd59683070971e3aa2e9073bdbf42cae476354a2e9c2f8dd046 465 kind=2
+leaf value 0 "vs.net.bytes/DEC-SLICE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

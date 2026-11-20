@@ -1,0 +1,9 @@
+vs.form-runtime/isList
+vs.form-runtime/isVector
+vs.macros/-fnth
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/f6-range-proof
+vs.macros/f6-sym-named?
+vs.macros/f6-vector-proof

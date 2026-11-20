@@ -1,0 +1,157 @@
+{
+ "area": "TUP \u2014 the tuple: rows TUP (program_runtime.vs), TUPc (core.vs), DOOR, HINT, the 74 arm/promote sites of u2/tuple-census.tsv, U2.1 K6a's sstruct-tuple RED row, and whether a MapEntry can be a tuple. Read-only plan at HEAD 9fb32dd21 on claude/vs-1brc-o4c. Every line number below is a HEAD line I read. The census was taken at e202678a3; since then core.vs went from 20,133 to 19,056 lines and program_runtime.vs from 87,296 to 87,566 lines.",
+ "rows": [
+  {
+   "id": "CENSUS",
+   "files_forms": "vs/bench/runs-2026-11-06/u2/tuple-census.tsv (213 rows taken at e202678a3).",
+   "design": "I remapped all 74 arm/promote rows to HEAD by matching each row's form text (scratch script; every match was either unique or decided by context). The current lines are the ones cited in the rows below. Split: program_runtime.vs has 32 arm + 5 promote rows; eve.vs has 1 arm row (_seq_root_kind :4644, no edit \u2014 it is a kernel source, U2.2 does no kernel rebuild, and the K6 rig's seq_root_kind_tuple row is GREEN); core.vs has 27 arm + 9 promote rows. Of the 139 'none' rows, 5 are gone at HEAD (U2.1's U6 deleted vs-peek :1783/:1784, subvec-3 :1890, finite-rep? :2186 and finite-nonvec-coll? :2201). Four more have uncertain matches: vs-take and vs-drop are deleted, while vs-pop (now :1822) and print-seq-items (now :2486) survive. Three sites the census lacks are named in TUP-5 and TUPc-3.",
+   "test": "A re-grep at HEAD, written into the tsv before the freeze. Per brief \u00a72.4, a site found after the freeze is a named rule-22 miss.",
+   "validate_in": "static"
+  },
+  {
+   "id": "TUP-1 one tuple test + seqkind kind 4",
+   "files_forms": "program_runtime.vs: seqkind :23599-23605 (the kind-4 row goes after the knc-root tests :23602-23604; the census row was :23340); seqn :23606-23608; seqat :23609-23611. New: a private tupp, plus an export prog:vs.core/rt-tuple?, placed near sst_lidp :86044.",
+   "design": "tupp repeats sst_lidp's pre-checks (:86044-86049): x >= 65536, not k7_handlep, i32 at +0 is 0, tag at +256 is 26. Then it reads +257: 0x80|n is a uniform tuple. Test 0x80 first, because an n of 64 or more also sets 0x40; this caps n at 127. 0x40 is a typed tuple. 0 is a plain struct: struct_alloc writes 0 for LineRange and every deftype (sstruct.vs:245-254; sst_alloc :85700; sst_alloc_t :86031; before K6a it also stored 0). seqn for kind 4 is n, or kernel/shape_count of the shape for a typed tuple. seqat for kind 4 is mk_lng of the i64 at x+264+8i (PLAN \u00a72.B layout); a typed tuple reads through sst_read by field type. The same row serves core's prog-h-tuple? (U2.2-CHANGES \u00a70 item 5). With these three edits, 24 of the 32 port arm rows need no further code: wide_of :13542/:13597, coll_hash :13604, hc_kind :13317 (answers 0 by fall-through, so a tuple's hash is never memoised), lastof :19065, secondof :19074, pitems :19995/:19998, preduce :20060, papply :20089, pcat :20270, ptakedrop :21607, pseq :23198, eqv_m :23638/:23646/:23647, join f1004 :23954, f1080 :25275, f1123/f1124 :25463/:25467, psort :28256, f1301g/h :86094/:86100, redef_apply_rest :86952. Read and confirmed: a tuple child adds IDENT in _seq_tier1_bits (eve.vs:4326-4345), so eve_seal_eq never decides = over a nested tuple; it walks instead.",
+   "test": "door_tuple_test: = and hash against a vector, count, printing, destructuring, the hash of a map of tuples. scripts/dsl-port-gate program-runtime must print EMITTED with rt-tuple? among the exports. Pins that must stay green (flag-0 structs must still answer kind 0): line_range_seq_test, fixed_layout_struct_test, fixed_layout_deftype_test, struct_deftype_readers_test, deftype_equals_test.",
+   "validate_in": "probe-pair"
+  },
+  {
+   "id": "TUP-2 the t=5 arms",
+   "files_forms": "program_runtime.vs: sst_get :85706-85715, sst_put :85750-85774, sst_read :86038-86042. Imports :342-351 gain kernel/struct_get_i64 and kernel/struct_put_i64. Both are exported by the installed kernel 1a625b5a: each name appears once in kernel.wasm (grep -c).",
+   "design": "PLAN \u00a72.B.1: reads go through mk_lng; stores take a checked Long. What happens today with a code-5 field: sst_get falls through to pg_struct_get, which hits kernel struct_get's unreachable (sstruct.vs:264-270); sst_read's else arm answers a BOOL of the field's first byte (:86042); sst_put traps (:85774). The jit inline field read accepts codes 1 and 4 only (w5-field-code-ok?, jit_wasm.vs:5192-5193), so a code-5 field takes the rt-field row (:86054), and sst_read's new arm is enough: no emitter change.",
+   "test": "door_tuple_test: a ^long deftype field round trip; Long/MAX_VALUE, and inc overflow throws.",
+   "validate_in": "probe-pair"
+  },
+  {
+   "id": "TUP-3 flags operand (the sstruct-tuple RED row)",
+   "files_forms": "program_runtime.vs sst_alloc_t :86029-86035 changes from [shape w lay] to [shape w lay flags] and calls (kernel/struct_alloc (uzp shape) (uzp flags)). Its two callers change in the same edit: macros.vs -leg-slab-body :1973 (the call at :1982 goes from -list4 to -list5, passing 0) and core.vs line-range :16242 (the call at :16244, passing 0). Records affected: vs.macros/-leg-slab-body, vs.core/line-range, vs.core/line-range-of.",
+   "design": "PLAN \u00a72.B 'the constructor writes the flags' and B-1.5. The kernel half landed in U2.1 (sstruct.vs:245-254), and the port's import is already 2-arity (:346). The rig reads the defn by regex (wasm-threads/tests/kernel_direct_sstruct_tuple.py:128-133) and needs at least 4 params, so keep the defn name and the export string. Each call site's import type must match the export at link, so all three must change together.",
+   "test": "kernel_direct_sstruct_tuple.py code5_alloc_flags turns GREEN (today: rigs/k6a.log, and u2.1/build/rigs-kernel.summary.log '2 GREEN, 1 RED, 1 NOT-YET'). This check is static: it reads the source plus the installed kernel. Pins: fixed_layout_* and line_range_seq_test.",
+   "validate_in": "probe-pair"
+  },
+  {
+   "id": "TUP-4 per-arity uniform shape cells",
+   "files_forms": "program_runtime.vs gains a new private function: the shape id of '[L<n>' (n code-5 fields), registered through pg_shape_register :27018. The cell needs a home: a header-map.vs row (the retired offsets 500/564/572/632 at header-map.vs:83/:99/:101/:309), or a table owned by the port.",
+   "design": "PLAN.md:222: 'one set-once cell per uniform arity, written by CAS as SS_REG_SLOT is; no var read or registry probe per construction'. shape_register_q is already idempotent and safe under races (sstruct.vs:115-198). If the cache is instead a wasm global, it is per-thread, so rule 12 applies: it must be named ThreadUnsafe_ and meet the four clauses. F5p (pscr_promote) is the main consumer.",
+   "test": "door_tuple_test: a tuple made on a worker and read on main. pscr_agg_test.",
+   "validate_in": "probe-pair"
+  },
+  {
+   "id": "TUP-5 port census arms and promotes",
+   "files_forms": "program_runtime.vs arms: nclass :3565 (the vector arm at :3581); cnt :8845 (a tuple must answer before the refusal at :8862); cmp_class :19189 (:19202, class 6); pcompare :19319 (:19341-19352 uses kernel/vec_count and fnthr, which only work on a kernel VEC); leg_ifnp :24338 (:24341). Promotes: k7tokey :9891 (before the k7_collrootp test at :9924); kcanon :9981 (:9983, kind 4 takes the vector rebuild); passoc :21633 (:21636). Not in the census: kcanon_elt :9946-9969.",
+   "design": "These follow the census dispositions. One addition: kcanon_elt passes a tuple element through unchanged, so a vector key that holds a tuple seals over the struct's K6b body SHA and keys apart from [[1 2]]: (get {[[1 2]] :x} [t]) misses. Fix it by routing tupp to kcanon. No port edit needed for two promote rows: items_vec :18611 (its generic vjl loop already is the promotion) and accconj :17220 (its trap at :17234 stays; the promote belongs in core's conj, see TUPc-3).",
+   "test": "door_tuple_test: tuples as map keys and set members; compare and sort; (assoc t 0 x); calling (t 0); (count t).",
+   "validate_in": "probe-pair"
+  },
+  {
+   "id": "TUPc-1 prog-h-tuple?, pred-vec?, struct?",
+   "files_forms": "core.vs: a new prog-h-tuple?, declared in the :246 declare beside prog-h-struct?, with rt-tuple? added to the rt-* declares :271-317 (its first use is :430). prog-h-pred-vec? :5299-5304. prog-h-struct? :16117. rt-indexed? :16337 needs no edit.",
+   "design": "prog-h-tuple? is (rt-tuple? x): the one core reader of +257. pred-vec? gets a third test after rt-kvec?, rt-vecform? and rt-acc?. prog-h-struct? must answer false for a tuple, and that changes all 7 of its callers at once (:11755, :13348, :13357, :14687, :16119, :16236, :17930). It discharges str1, nth-unsupported? and vs-type, but prog-h-fieldable? :16119 also turns false, so (.-f t) takes the vector path, not the census's 'nil as today'. rt-indexed? is pred-uvec?, so it turns true the moment pred-vec? does; cnt, prog--nth--2 and -c2-nth2 must be armed in the same pair (\u00a70 item 5). The F1 arm-2 emission (macros.vs:3248) and ARM's arm (b) read a tuple through count and nth.",
+   "test": "door_tuple_test: vector?, sequential?, counted?, indexed?, associative?, class. Also fold_fusion_test and native_reduce_test.",
+   "validate_in": "probe-pair"
+  },
+  {
+   "id": "TUPc-2 core tuple arms",
+   "files_forms": "core.vs: vs-count :422 (:430); as-host-array :724 (:736); array-map-conj-rest :1777 (:1781); hash-map-conj-rest :1796 (:1800); vs-first :1861 (tb-26 arm :1890-1892, which also covers prog--first :4773's fallback); vs-pr-str :2517 (:2555-2557, which with struct? covers prog-h-str1 :11755); -c2-get3 :3188 (:3204); -c2-nth2 :3213 (:3214); -c2-nth3 :3222 (:3226); coll-merge-nonmap :4127 (:4163); prog-h-conj-seqv :4870 (:4892); prog--nth--2 :5027 (after the second VEC test :5042); prog--peek--1 :5221 (:5225); prog-h-lzchunked? :5892; prog--rseq--1 :6682 (:6683); prog--merge--2 :8477 (:8491); prog-h-state-conj-own? :9916 (:9925); prog-h-tr-conj :12757 (:12771, :12781); prog-h-map-conj-seq :13484 (:13489).",
+   "design": "Each arm goes after the existing kernel-VEC fast path, so vectors pay nothing; keep prog--nth--2's :5030 fast path first (the comment at :5028-5029 records it was measured at about 4 % of the 1BRC fold). Pair tests admit kind 4 and read rt-seqn/rt-seqat with the kind, not a literal 1; (rt-vcount x) becomes (rt-seqn x k). 21 forms carry the 23 edited rows; prog-h-str1, nth-unsupported?, prog--first and rt-indexed? need no edit.",
+   "test": "door_tuple_test: printing, (get t i), (t i), nth with and without not-found, peek, rseq, conj of a 2-tuple onto a map (persistent and transient), merge.",
+   "validate_in": "both"
+  },
+  {
+   "id": "TUPc-3 core promotes + found misses",
+   "files_forms": "core.vs: -c2-conj-vals :3807 (:3813); prog--pop--1 :5232 (:5236); prog-h-coll-pathn :8629 (:8630); prog-h-coll-subvec :8726 (:8727). Not in the census: prog-h-conj-seqv :4878 (the (rt-kroot? c) else-branch); prog--subvec--2 :8730.",
+   "design": "Promote with prog--vec--1, then use the vector op. pop with kind 4 calls rt-vpop on the promoted vector, and its empty-pop message must say 'vector'. pathn: pathk reads any non-list path as kind 1, so promote a tuple path first. Already served by generic loops, no edit: prog--vec--1 :8249/:8254, prog--with-meta--2 :9054, prog--transient--1 :12732, prog--replace--2 :12944. Misses: (conj t x) throws 'conj: not a collection' at :4878, and that is where the accconj promote row lands. prog--subvec--2 reads rt-vcount, which is kernel/vec_count (:25846-25853), so it reads a tuple's +257 flags byte as the count. rt-vcount (145 calls in core.vs) is not a census family; I sampled them and the rest are argument packs or are guarded by rt-vec? or type-byte 18.",
+   "test": "door_tuple_test: conj, assoc and subvec promote (subvec at 2 and 3 arities), pop, assoc-in through a tuple path, with-meta promotes.",
+   "validate_in": "both"
+  },
+  {
+   "id": "DOOR",
+   "files_forms": "program_runtime.vs: a new export prog:vs.core/rt-long?, beside the number-class rows f1110-f1113 :25430-25440 or rt_long_of :86077. A STRING_LEAF CID constant row. The port hard-codes STRING_LEAF_CID_LO -7523094288207667918 at 9 sites (e.g. :19131, :23738, :24014-24015); string.vs:28-33 calls that CID a placeholder.",
+   "design": "rt-long? is (box_bool (= (nkind x) 0)). ec_nkind (eve_core.vs:112-133) answers 0 for a raw scalar 1..65535, an INT32 box, a 'lng ' box, and an unmarked FLOAT64 that is integral and in long range. It answers 1 for a 'dbl ' box, for -0.0 and for a fractional unmarked FLOAT64. That is PLAN \u00a72.D's door with the integral check PLAN's wording leaves out. It is never int? (core.vs:5369; D-1.1). The CID row is read once per site by F4/F5 emitted code, never written in as a literal.",
+   "test": "door_tuple_test, and pscr_agg_test's 12.0 / BigInt / nil fixtures.",
+   "validate_in": "probe-pair"
+  },
+  {
+   "id": "HINT",
+   "files_forms": "analyzer.vs: native-field-hints :2636-2652 (today it reads ^:int32/^:float64/^:boolean/^:ref only); the typed-literal arm goes in lit-meta-wrap :1641-1650. macros.vs: -leg-coerce :1916; -leg-hint-code :1925 ('int64' \u2192 5); -leg-size :1961 (code 5 must give 8; today it falls to rt-extcid-core, 64, which disagrees with the kernel's ss_type_size(5) = 8 since K6a); -leg-align :1958 (code 5 already gives 7); -leg-slab-body :1973.",
+   "design": ":tag long becomes 'int64' and :tag double becomes 'float64'. The hint chooses the arm and the door test stays (Q2, D-1.2). The typed literal ^T [e\u2026] becomes a typed tuple (flags 0x40, its own shape '[qname|\u2026', registered without prog-h-type-note!, which races: core.vs:16133) only when every element already has its field's class; otherwise it stays today's (with-meta [..] {:tag T}). Count of existing users: 0 of 891 '(deftype' lines in test/vs and bench carry ^long/^double on the field line.",
+   "test": "door_tuple_test: the ^long field round trip; (nth ^Stats [1.5 2 3 4] 0) is 1.5 (B-2.1).",
+   "validate_in": "probe-pair"
+  },
+  {
+   "id": "FORCE",
+   "files_forms": "No mechanism is specified anywhere: brief :445 and :1181, PLAN :738 and :769, U2.2-CHANGES :61. Switches reach only the compiler guest: GUEST_SWITCHES (vs-wasm-leg:1557) lacks VS_TUPLE and VS_STAB_VEC today, and the cache-key switches line is now :2516. The compiler reads switches at compile time (analyzer.vs:3888, jit_wasm.vs:2176-2178).",
+   "design": "Proposed, to be frozen before the build: under force, the typed-literal arm treats every vector literal of at most 127 elements as uniform-hinted, and rt-long? checks each element at run time. The named test set is still to be written. Name candidates: test/vs/{vec_callable,vector_invoke,retire_vector,shape_vector,nth_vector,get_vector_index,slab_vec_builder,nth_errors}_test.vs. Whether that is the intended set is UNREAD. PLAN.md:203: if the forced rerun is red, VS_STAB_VEC=1 becomes the default before the freeze.",
+   "test": "The forced rerun of the vector deftest set.",
+   "validate_in": "probe-pair"
+  },
+  {
+   "id": "MAPENTRY (U2.1-RESULT \u00a75)",
+   "files_forms": "ment :19981-19990 and mentp :19991-19994 (a kernel VEC with +404 = 1). 7 port lines name them; core.vs has 13 rt-map-entry mentions (e.g. :5152, :8250, :8438, :14684).",
+   "design": "Feasible, but it is not in U2.2's frozen list. A 2-ref-field struct is 256 + 136 = 392 B, which rounds up to the 576-B class (alloc.vs:544-545); U2.1-RESULT \u00a75 measured a MapEntry at 1,155 B. That would take map-reduce-entries from 3,258 to about 2,679 B per entry (computed), still above the < 1,024 bar; the ~1 KB key vector is the larger term. It would need a third tuple kind (typed, REF fields, with a tally_store per ref as sst_put t=4 does at :85771), a flag that keeps mentp and class clojure.lang.MapEntry (core.vs:14684) apart from a [k v] tuple, and it turns the census 'none' rows :13523 and :19972 into arms. It is not on the 1BRC path. Recommendation: a later unit's row with this basis, not U2.2 (rule 22).",
+   "test": "Not applicable in U2.2.",
+   "validate_in": "static"
+  }
+ ],
+ "depends_on": [
+  "U2.1's kernel 1a625b5a has landed. It provides K6a (struct_alloc's flags operand, plus the struct_get_i64 and struct_put_i64 exports, checked by grep of kernel.wasm), the K6b pending seal (eve.vs:1486-1525) and K6d vec_from_slots.",
+  "LVp/LV share forms with this lane. In the port: seqkind, seqn, seqat, nclass, cmp_class, leg_ifnp, passoc, kcanon, cnt. In core.vs: prog-h-pred-vec?, -c2-get3, -c2-nth2, -c2-nth3, prog--nth--2, vs-count, as-host-array, the two *-conj-rest fns, -c2-conj-vals and coll-merge-nonmap (lineview-census.tsv names the same rows). Each shared form needs one owner, with the kinds fixed as 4 = tuple and 5 = line view.",
+  "ARM: arm (b)'s door is rt-indexed?, so a tuple enters arm (b) as soon as pred-vec? arms, and that arm must read it through count and nth.",
+  "Tooling \u00a71e: VS_TUPLE and VS_STAB_VEC must be added to GUEST_SWITCHES (vs-wasm-leg:1557); otherwise neither switch reaches the guest.",
+  "F5a decides where VS_STAB_VEC is read and where the promotion mode operand goes."
+ ],
+ "blocks": [
+  "F5p: pscr_promote's uniform-tuple arm needs struct_alloc with 0x80|nf and the per-arity shape cell. absorb! reads tuples by their layout.",
+  "F5a: the tier-1/tier-2 door uses rt-long?. F4 and F5 read the STRING_LEAF CID row.",
+  "The done bar: vanilla must be IDENTICAL under VS_TUPLE=auto, and its format phase destructures, prints and compares the promoted tuples. The VS_STAB_VEC default (PLAN.md:203) also depends on this lane.",
+  "door_tuple_test and the VS_TUPLE=force rerun.",
+  "The ledger lines: code 5, seqkind 4, +257 (U2.2-CHANGES:81)."
+ ],
+ "files_owned": [
+  "vs/src/vs/kernel/wasm/program_runtime.vs (the TUP and DOOR rows; shared forms with LVp)",
+  "vs/src/vs/core.vs (TUPc forms; shared forms with LV)",
+  "vs/src/vs/macros.vs (-leg-coerce :1916, -leg-hint-code :1925, -leg-size :1961, -leg-slab-body :1973)",
+  "vs/src/vs/analyzer.vs (native-field-hints :2636, lit-meta-wrap :1641)",
+  "vs/test/vs/door_tuple_test.vs (new)",
+  "vs/bench/runs-2026-11-06/u2/tuple-census.tsv (line remap plus 3 new rows)",
+  "vs/src/vs/kernel/wasm/header-map.vs (only if the shape cell takes a header cell)",
+  "records of the edited defs (vs.kernel.wasm.program-runtime, vs.core, vs.macros, vs.analyzer)"
+ ],
+ "risks": [
+  "The shared forms with LVp/LV are the largest risk. Two lanes editing seqkind, seqn, seqat and about 15 core dispatchers in different probe pairs (LV in pair 1, TUP in pair 2) will collide unless each shared form has one owner.",
+  "rt-struct-alloc-t changes arity from 3 to 4. sst_alloc_t :86029, macros :1982 and core :16244 must change in the same edit, or the link fails on a signature mismatch.",
+  "HINT must land with -leg-size(5) = 8 and with TUP-2's t=5 arms. Without them every ^long field is laid out at 64 B, and sst_get, sst_put and sst_read trap or misread.",
+  "Excluding tuples from prog-h-struct? changes 7 callers at once; prog-h-fieldable? :16119 is the one whose census answer changes.",
+  "Census misses: kcanon_elt :9946, prog--subvec--2 :8730 and prog-h-conj-seqv :4878. rt-vcount, which reads a tuple's +257 flags byte as a count, is not a census family.",
+  "Typed-tuple metadata: today `^T [..]` carries {:tag T} (analyzer.vs:1641-1650), but root_meta answers nil for a struct (program_runtime.vs:22856-22859).",
+  "Allocation on reads: seqat mints a box for each field it reads when the value is 4,096 or more inside a scope (cbox_i32 :18158-18187 memoises only outside every scope), and always above 2^53 (mk_lngm). A vector returns the stored element, so = / hash / compare over tuples allocate where vectors do not. Unmeasured.",
+  "k7tokey's promoted vector is keyed through pg_tkr. Whether later equal promotes are freed or kept is UNREAD.",
+  "rt-long? accepts an unmarked integral FLOAT64. The emitter's box-f64 makes that kind of box (program_runtime.vs:18192-18204), so the D-1.1 12.0 fixture must be a Double that carries the 'dbl ' mark.",
+  "U2.1 lesson: inside vs.core only core spellings resolve (rt-ident?, num-long, (rt-nil)). The MISC block bans the nil literal (core.vs:11727).",
+  "U2.1 lesson: declare prog-h-tuple? ahead of its first use at :430, and run u2/tools/preflight-mint.py (FORWARD-NEW and FORWARD-UNDECLARED).",
+  "U2.1 lesson: add no try. If one is needed, core.vs lowers it into lifted clo-* functions, which the transform.py HOOK_CALLERS audit then has to cover.",
+  "U2.1 lesson: the dev image is .work/dev/dev-image.wasm, built 2026-11-06 2:24 PM ET (redef link 5402ddae60e45ed8), older than U2.1's pair (installed 2026-11-07 3:30 AM ET). It does not serve U2.1's kernel or any new port row.",
+  "U2.1 lesson: renaming sst_alloc_t would leave rows in serving-names.txt and .unresolved-callees and would also break the rig's regex. Keep the name.",
+  "Price gap (rule 19): U2.2-CHANGES \u00a72 prices no port re-encode. u2.1/build/renc.log measured program_runtime at 157 s plus 444 s, about 601 s, on 2026-11-06 10:04-10:15 PM ET. The prices.tsv probe-pair row is 360 s, dated 2026-10-28, while the current link row is 498 s.",
+  "Cost on every call: each seqkind call on a non-root block (strings, boxes) now also pays the tuple test, and LV adds a view test. Unmeasured; order both tests after the existing ones."
+ ],
+ "unclear": [
+  "VS_TUPLE=force: neither its mechanism nor 'the whole vector deftest set' is defined (brief :445 and :1181; PLAN :738 and :769; U2.2-CHANGES :61).",
+  "Typed-tuple meta: PLAN.md:734 lists 'the per-shape meta constant'. U2.2-CHANGES :71 (TUPc) omits it, and census row :22802 says (meta tuple) is nil. Both cannot hold for a typed tuple.",
+  "int64 store: PLAN.md:190 says 'checked num-long' and PLAN.md:205 says 'the hint never coerces'. Clojure's ^long field cast truncates 1.5 to 1. Which one does sst_put's t=5 arm follow?",
+  "Where the per-arity shape cell lives. header-map.vs:8 says 'No lane picks a header cell.' A shape also needs n key names for shape_register (sstruct.vs:144-148).",
+  "What a tuple's +4 type word and +8 layout hold. The 0 that init_block_extcid writes (eve.vs:1173-1179) gives tw_of 0, which takes the miss path and answers 'vector' (macros.vs:2151-2167). A typed tuple must never stamp its deftype's layout, or rt-field (:86054) would read its fields by name.",
+  "How door_tuple_test makes uniform tuples: PLAN.md:79 schedules no tuple op and offers no user constructor.",
+  "'eve FORMAT.md' (U2.2-CHANGES:81) matches no file. Candidates: vs/docs/extcid-v3-format.md and eve/doc/unification/FORMAT-DECISIONS.md. Neither documents seqkind or +257 today.",
+  "vs/CLAUDE.md says to re-mirror the WAT so the port gate reads IDENTICAL. scripts/dsl-port-gate:4-6 says the mirrors were deleted (D10-39) and the gate now checks that the emitted WAT assembles with exports \u2287 declared.",
+  "U2.2-CHANGES \u00a72 step 4 names TUP, DOOR and HINT for probe pair 2, but not TUPc.",
+  "Stale line references in U2.2-CHANGES: seqkind :23340 is now :23599; rt-indexed? :17414 is now :16337; the cache line :2512 is now :2516.",
+  "core.vs:3207-3208 says the link aliases a bare nth to -c2-nth2, while the census names prog--nth--2. Which one does F1/ARM's arm (b) reach? UNREAD. Arm both.",
+  "The typed-literal class door for code 1 (int32) and code 3 (boolean) is undefined; PLAN.md:205 defines it only for Long and Double."
+ ],
+ "first_steps": [
+  "Re-grep u2/tuple-census.tsv at HEAD 9fb32dd21. Rewrite its line column and add the 3 missed sites. Then write the open decisions into U2.2-CHANGES before any edit (rule 22): the force mechanism and its named test set, typed-tuple meta, the shape cell's home, and int64 coercion.",
+  "Agree one owner per shared form with LVp/LV (kinds 4 and 5). Write TUP-1 through TUP-5 and DOOR. Then run the static checks: scripts/dsl-port-gate program-runtime and kernel_direct_sstruct_tuple.py.",
+  "Write TUPc and HINT using core spellings, declaring prog-h-tuple? before :430. Run preflight-mint.py over core.vs, macros.vs and analyzer.vs. Session-check only the forms that read rt-seqkind alone. Write door_tuple_test, then hand everything to probe pair 2."
+ ]
+}

@@ -6,6 +6,7 @@
 vs.core/lazy-seq-named
 vs.core/prog--repeat--1
 vs.core/prog-h-lzrange
+vs.core/prog-h-range-seq
 vs.core/rt-accnew
 vs.core/rt-accpush
 vs.core/rt-list0

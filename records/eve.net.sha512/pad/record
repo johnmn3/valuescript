@@ -1,0 +1,37 @@
+vs-record 1
+name eve.net.sha512/pad
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
+span sha256:20a0410ff1f0bebcff857eb3929583aca4fcc12aa456c37bbbb52c3c27381e8b 326
+module meta meta.wasm sha256:4b9b9f54eb01261a7b85b31a78cfe93880d0292d1991af277db3146d8c587813 692 kind=0
+module fn fn.wasm sha256:ec4f3fcb277fa5c96d20b81ed54c5c88b0878c4b3bf610b712e9737e08eabe7b 1214 kind=1 arity=65
+leaf meta 0 "eve.net.sha512/pad"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.sha512"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pad"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bs"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/char-count"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-mod"
+leaf fn 4 "vec"
+leaf fn 5 "conj"
+leaf fn 6 "repeat"
+leaf fn 7 "into"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "eve.net.u64/TWO32"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/num-quot"
+leaf fn 12 "eve.net.u64/be-bytes"
+inline eve.net.u64/from-int
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

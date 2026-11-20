@@ -1,0 +1,105 @@
+ANSWER 1 compile-us=34240 load-us=3084 -
+ANSWER 2 compile-us=948126 load-us=0 -
+ANSWER 3 compile-us=147943 load-us=7168 8 1145259090
+ANSWER 4 compile-us=130251 load-us=6773 5
+ANSWER 5 compile-us=299261 load-us=12737 0 lap
+ANSWER 6 compile-us=108582 load-us=4190 false
+ANSWER 7 compile-us=118552 load-us=4231 true
+ANSWER 8 compile-us=113268 load-us=4819 true
+ANSWER 9 compile-us=124241 load-us=4445 5
+ANSWER 10 compile-us=138345 load-us=4470 6true
+ANSWER 11 compile-us=130468 load-us=5029 #object[clojure.lang.Reduced 0x5d02840 {:status :ready, :val 3}]
+ANSWER 12 compile-us=145684 load-us=4623 truefalsefalse
+ANSWER 13 compile-us=222446 load-us=7858 3
+ANSWER 14 compile-us=276372 load-us=9108 8 2 true
+ANSWER 15 compile-us=107471 load-us=2906 gf
+ANSWER 16 compile-us=274080 load-us=12304 true 7 3
+ANSWER 17 compile-us=181596 load-us=7077 200
+ANSWER 18 compile-us=237627 load-us=9079 45 30
+ANSWER 19 compile-us=172878 load-us=7981 10
+ANSWER 20 compile-us=184114 load-us=9393 10
+ANSWER 21 compile-us=107330 load-us=2948 cn
+ANSWER 22 compile-us=189603 load-us=10942 [1 2 1 2 1]
+ANSWER 23 compile-us=167990 load-us=7723 45
+ANSWER 24 compile-us=283880 load-us=11266 6
+ANSWER 25 compile-us=231643 load-us=8262 6
+ANSWER 26 compile-us=310910 load-us=12274 3
+ANSWER 27 compile-us=176540 load-us=6614 1
+ANSWER 28 compile-us=171325 load-us=5899 7
+ANSWER 29 compile-us=209156 load-us=7401 clojure.lang.Reduced
+ANSWER 30 compile-us=134787 load-us=4983 false
+ANSWER 31 compile-us=176382 load-us=9267 3
+ANSWER 32 compile-us=171489 load-us=5928 1 19
+ANSWER 33 compile-us=188008 load-us=6370 truefalse
+ANSWER 34 compile-us=229499 load-us=7701 5
+ANSWER 35 compile-us=150436 load-us=7467 0
+ANSWER 36 compile-us=170381 load-us=6601 6
+ANSWER 37 compile-us=158023 load-us=6461 truefalse
+ANSWER 38 compile-us=681148 load-us=20569 3
+ANSWER 39 compile-us=237715 load-us=9538 6
+ANSWER 40 compile-us=173202 load-us=7576 7
+ANSWER 41 compile-us=125209 load-us=4942 2
+ANSWER 42 compile-us=575571 load-us=14273 3
+ANSWER 43 compile-us=172319 load-us=12620 2
+ANSWER 44 compile-us=164782 load-us=8347 2
+ANSWER 45 compile-us=133713 load-us=7230 true
+ANSWER 46 compile-us=430262 load-us=10451 5
+ANSWER 47 compile-us=292739 load-us=9569 5
+ANSWER 48 compile-us=204314 load-us=8044 2
+ANSWER 49 compile-us=202306 load-us=9455 false
+ANSWER 50 compile-us=186189 load-us=10221 3
+ANSWER 51 compile-us=163491 load-us=11143 2
+ANSWER 52 compile-us=150238 load-us=5396 truefalsefalsetrue
+ANSWER 53 compile-us=128171 load-us=8042 []
+ANSWER 54 compile-us=118169 load-us=9618 [1]
+ANSWER 55 compile-us=137215 load-us=11937 4
+ANSWER 56 compile-us=122944 load-us=6137 9
+ANSWER 57 compile-us=199554 load-us=9400 9
+ANSWER 58 compile-us=157881 load-us=11941 9
+ANSWER 59 compile-us=140235 load-us=6931 [2 3 4]
+ANSWER 60 compile-us=150257 load-us=7682 [2 3]
+ANSWER 61 compile-us=123302 load-us=9029 3
+ANSWER 62 compile-us=127756 load-us=7519 3
+ANSWER 63 compile-us=178622 load-us=13283 2
+ANSWER 64 compile-us=139659 load-us=8651 2
+ANSWER 65 compile-us=134596 load-us=8488 2
+ANSWER 66 compile-us=126804 load-us=4927 truefalsetrue
+ANSWER 67 compile-us=142002 load-us=4787 truefalse
+ANSWER 68 compile-us=161347 load-us=6033 10
+ANSWER 69 compile-us=199982 load-us=13003 1 45
+ANSWER 70 compile-us=329306 load-us=12319 1 32 8 284
+ANSWER 71 compile-us=150409 load-us=6181 20
+ANSWER 72 compile-us=168351 load-us=8423 3 5
+ANSWER 73 compile-us=209483 load-us=10616 40
+ANSWER 74 compile-us=279269 load-us=11317 6
+ANSWER 75 compile-us=47520 load-us=3445 -
+ANSWER 76 compile-us=2007404 load-us=55515 [[] 3 true 2]
+ANSWER 77 compile-us=296753 load-us=10550 [(1 2) (1 2)]
+ANSWER 78 compile-us=538439 load-us=2768897 [100000 0 6]
+ANSWER 79 compile-us=45324 load-us=11856128 [:AB-RANGE-OLD "us=11792886 B=368954016 r=0"]
+ANSWER 80 compile-us=47571 load-us=4018548 [:AB-RANGE-NEW "us=4010789 B=134270656 r=0"]
+ANSWER 81 compile-us=44032 load-us=11747947 [:AB-RANGE-OLD "us=11690859 B=368953120 r=0"]
+ANSWER 82 compile-us=42976 load-us=4095159 [:AB-RANGE-NEW "us=4089732 B=134270016 r=0"]
+ANSWER 83 compile-us=47986 load-us=7830205 [:AB-VEC-OLD "us=7824523 B=268531072 r=0"]
+ANSWER 84 compile-us=43465 load-us=7836304 [:AB-VEC-NEW "us=7831083 B=268530496 r=0"]
+ANSWER 85 compile-us=43447 load-us=7766949 [:AB-VEC-OLD "us=7761685 B=268530688 r=0"]
+ANSWER 86 compile-us=45175 load-us=7798241 [:AB-VEC-NEW "us=7793107 B=268530368 r=0"]
+ANSWER 87 compile-us=193396 load-us=22232553 [0 0 100000 100000]
+ANSWER 88 compile-us=43200 load-us=8830836 [:AB-PCELLS-OLD "us=8825266 B=339204064 r=0"]
+ANSWER 89 compile-us=53930 load-us=9428385 [:AB-PCELLS-NEW "us=9422710 B=339204768 r=0"]
+ANSWER 90 compile-us=44616 load-us=8808737 [:AB-PCELLS-OLD "us=8803830 B=339204064 r=0"]
+ANSWER 91 compile-us=47694 load-us=9503706 [:AB-PCELLS-NEW "us=9498359 B=339204768 r=0"]
+ANSWER 92 compile-us=45807 load-us=9098201 [:AB-CCELLS-OLD "us=9092644 B=262504320 r=0"]
+ANSWER 93 compile-us=42655 load-us=8292774 [:AB-CCELLS-NEW "us=8287194 B=236905024 r=0"]
+ANSWER 94 compile-us=42598 load-us=9294987 [:AB-CCELLS-OLD "us=9289866 B=262504320 r=0"]
+ANSWER 95 compile-us=50367 load-us=8220709 [:AB-CCELLS-NEW "us=8215184 B=236905024 r=0"]
+ANSWER 96 compile-us=50276 load-us=1278793 [:AB-ITER-OLD "us=1245475 B=62271936 r=10000"]
+ANSWER 97 compile-us=48835 load-us=417290 [:AB-ITER-NEW "us=411655 B=14063264 r=10000"]
+ANSWER 98 compile-us=43660 load-us=2515119 [:AB-COUNT-OLD "us=2482567 B=98465664 r=10000"]
+ANSWER 99 compile-us=47683 load-us=532363 [:AB-COUNT-NEW "us=525764 B=14238944 r=10000"]
+ANSWER 100 compile-us=54626 load-us=1380262 [:AB-CYCLE-OLD "us=1341062 B=73485024 r=10000"]
+ANSWER 101 compile-us=57988 load-us=662295 [:AB-CYCLE-NEW "us=657189 B=24521536 r=10000"]
+ANSWER 102 compile-us=46634 load-us=922181 [:AB-RING-OLD "us=916767 B=29955712 r=10000"]
+ANSWER 103 compile-us=52272 load-us=995696 [:AB-RING-NEW "us=989879 B=29955968 r=10000"]
+ANSWER 104 compile-us=44282 load-us=526182 [:AB-STOPFN-ONLY "us=520461 B=16802688 r=10000"]
+ses.sh: done (209 requests sent; rows in /home/user/atom.broker/vs/.work/core3/ab/rows, stderr in /home/user/atom.broker/vs/.work/core3/ab/err)

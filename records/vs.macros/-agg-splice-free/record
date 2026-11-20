@@ -1,0 +1,39 @@
+vs-record 1
+name vs.macros/-agg-splice-free
+source src/vs/macros.vs
+span sha256:2471e759c3c6bb71a34f4872a62d6f7036dfff2e1d36b6338ed3b54ab864bae5 2369
+order 509
+module fn fn.wasm sha256:8b1045448a7f063036e3f134072ff83e0c55fe80594a4c3441d545e41005fd20 18315 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 3 "indexOf"
+leaf fn 4 "__agg"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "vs.kernel-collections/reader_accum_new"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.form-runtime/makeVector"
+leaf fn 11 "vs.reader-host/isSet"
+leaf fn 12 "quote"
+leaf fn 13 "let"
+leaf fn 14 "let*"
+leaf fn 15 "vs.macros/-agg-splice-plain-let?"
+leaf fn 16 "vs.macros/-agg-splice-free"
+leaf fn 17 ""
+leaf fn 18 "vs.macros/-agg-vec-push"
+leaf fn 19 "vs.macros/-form-into"
+leaf fn 20 "values-equal"
+leaf fn 21 "vs.macros/-agg-special-head?"
+inline vs.macros/-acc0
+inline vs.macros/-agg-head
+inline vs.macros/-agg-in-strs?
+inline vs.macros/-coll-form?
+inline vs.macros/-make-vector
+inline vs.macros/-val-eq
+inline vs.macros/-vec1
+inline vs.macros/-vec2
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

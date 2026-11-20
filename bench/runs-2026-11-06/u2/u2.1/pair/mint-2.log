@@ -1,0 +1,13 @@
+MINT-RECORDS: builder /home/user/atom.broker/vs/src/vs/kernel/wasm/valuescript.wasm sha256 3261508d8582… · 1 file(s) · jobs 4 · mode serial
+SERIAL src/vs/core.vs: rc 0 · wall 175.9s · E rows 0
+RECORDS-WRITE: units 2525 · records changed 5 · diverged 0
+RECORDS-CHANGED vs.core/prog-h-derefable?
+RECORDS-CHANGED vs.core/prog-h-deref2
+RECORDS-CHANGED vs.core/prog-h-reduce-range
+RECORDS-CHANGED vs.core/prog-h-reduce-count
+RECORDS-CHANGED vs.core/prog-h-reduce-gen
+RECORDS-SKIPPED src/vs/core.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-STAMPS: 27165 stamps over 9343 definitions
+RECORDS-CHECK-KERNEL: 3318 kernel-port records · layout kernel · minter 3261508d85821993 3260 e91d30315ce9f4b9 58
+RECORDS-CHECK: definitions 9343 · stale 0 · doubled 0 · layout value 4414 collection 87 none 1611 · untagged 0 · unpriced 0 · minter ca2aa188bc68f25a 6025 (shown equivalent per file: 0ce8bb996ea7e2dc 2ca3f37beffe6dbc 3261508d85821993 3593378239516c4f 4ad65be39530a754 690665cd560eb724 6dfaae213161917f 7ef0932c706badf9 b0bb278c7f0c6ec0 c3b47e11c89b6c6a e91d30315ce9f4b9 ee761ffad561d490)
+MINT-RECORDS-SERIAL: wall 188.7s · tree at /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/rec · session wall-sum 175.9s

@@ -2,9 +2,10 @@ vs-record 1
 name vs.jit.wasm-builder/i32-trunc-f64-s
 source src/vs/jit/wasm_builder.vs
 span sha256:91c0e5044f714555b9a13421caf5c9f916dee8a43703616264458fbe9436d037 62
+order 73
 module fn fn.wasm sha256:342becca230df9d55bd5724c4df95c982aa7cd3225c54508a76cf642cbc6b059 418 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "\x02:ok"
 layout none
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

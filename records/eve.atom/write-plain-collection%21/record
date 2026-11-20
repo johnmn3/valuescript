@@ -1,0 +1,51 @@
+vs-record 1
+name eve.atom/write-plain-collection!
+source vendor/eve/src/eve/atom.cljc
+span sha256:c20974d8c7876ba35462418c5065d19e96304066194348f910332fe59529cea8 860
+module meta meta.wasm sha256:6f8a3bc3504f801996d86da8d15bed1fc8af34de3f7118707e1822c14ace4cff 989 kind=0
+module fn fn.wasm sha256:8506b46df0b0da41ecbbf2e8453b243010211f25445657f10c9f2ea8057f6deb 2388 kind=1 arity=66
+leaf meta 0 "eve.atom/write-plain-collection!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-plain-collection!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A plain collection as a slab value in sio: the host's direct writer when\x0a   one is registered (the JVM codec's HAMT/trie writers), else a builder.\x0a   Returns the header offset, or nil when v is no collection."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01v"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "eve.deftype-proto.serialize/coll-writers"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:map"
+leaf fn 5 "get"
+leaf fn 6 "set?"
+leaf fn 7 "\x02:set"
+leaf fn 8 "vector?"
+leaf fn 9 "\x02:vec"
+leaf fn 10 "list?"
+leaf fn 11 "seq?"
+leaf fn 12 "\x02:list"
+leaf fn 13 "eve.atom/scalar-leaf?"
+leaf fn 14 "eve.deftype-proto.serialize/builders"
+leaf fn 15 "vs.core/char-count"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "nth"
+leaf fn 18 "eve.deftype-proto.serialize/default-sio-fn"
+leaf fn 19 "vs.core/num-inc"
+leaf fn 20 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 21 "vs.core/rt-ptab-call1"
+inline eve.deftype-proto.data/-root-header-off
+inline eve.deftype-proto.serialize/convert-to-eve
+inline eve.deftype-proto.serialize/get-coll-writer
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

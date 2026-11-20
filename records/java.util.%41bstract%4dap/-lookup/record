@@ -1,0 +1,16 @@
+vs-record 1
+name java.util.AbstractMap/-lookup
+source src/java/util/AbstractMap.vs
+span sha256:e7d9b0127575438ed816e4be954ae8a483d8acef4556da191ed029807bac402a 240
+order 1006924
+module fn fn.wasm sha256:fdab7cfdb0de01e368670739f576525dfc2538c7c5c6fef001a60c3bb719aa44 874 kind=1 arity=66
+leaf fn 0 "map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "get"
+leaf fn 3 "string?"
+leaf fn 4 "containsKey"
+leaf fn 5 "vs.interop/invoke"
+leaf fn 6 "true?"
+leaf fn 7 "contains?"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

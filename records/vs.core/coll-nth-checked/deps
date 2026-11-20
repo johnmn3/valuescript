@@ -8,9 +8,13 @@ vs.core/coll-hex-byte
 vs.core/coll-nth-oob
 vs.core/coll-nth-total
 vs.core/consish?
+vs.core/line-view-nth
+vs.core/line-view-nth-d
+vs.core/line-view?
 vs.core/prog-h-throwable
 vs.core/rt-jstype
 vs.core/rt-nan?
 vs.core/rt-raw?
 vs.core/rt-str?
+vs.core/rt-trunc
 vs.macros/defn-core

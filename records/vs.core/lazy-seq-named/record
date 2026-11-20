@@ -1,13 +1,16 @@
 vs-record 1
 name vs.core/lazy-seq-named
 source src/vs/core.vs
-span sha256:484cb07d603c7574d724dcbc7883ed3ea80cab18d9c12622a4b20db77eb3eead 273
-module fn fn.wasm sha256:cdf80372af712d2f1e528c48fc5ef04bfc53dc865d0db20fb67dfa3075edd814 886 kind=1
+span sha256:a15470225d5c3d32d3def17a5d6976896626a7226a50c606f337b43b723e65ff 536
+order 68
+module fn fn.wasm sha256:d87cf1bae278356b943fd936d7392f05c4028d239bd64afe0493ad2e7e10d48e 1302 kind=1
 module clo-5eff6becdb55796b clo-5eff6becdb55796b.wasm sha256:911a1eadc8830c23df0f1df74d45713692abbef7039a95dc5a1264cb8066788e 349 kind=1 cid=clo-5eff6becdb55796b capc=1 argc=0
 leaf fn 0 "vs.core/frame-create"
-leaf fn 1 "vs.core/rt-atom-new"
-leaf fn 2 "identity"
-leaf fn 3 "clo-5eff6becdb55796b"
+leaf fn 1 "vs.core/rt-u1-lazy-off"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-atom-new"
+leaf fn 4 "identity"
+leaf fn 5 "clo-5eff6becdb55796b"
 leaf clo-5eff6becdb55796b 0 "vs.core/lazy-force"
 layout value
-minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

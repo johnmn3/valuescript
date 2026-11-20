@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/lit-hints-of
+source src/vs/analyzer.vs
+span sha256:6025956e797e357c53e9afd7322eab18f8c0347d82e4a07754dad44beecbd27f 255
+order 101
+module fn fn.wasm sha256:54d28fca9bd34441ed2020952de1836017cb1e018a9223b69be3196455a63ce3 764 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/lit-hint-of-code"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "vs.analyzer/make-vector"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

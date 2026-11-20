@@ -1,0 +1,18 @@
+vs-record 1
+name vs.core/prog-h-fold-k
+source src/vs/core.vs
+span sha256:2f3d7a34ddcb6a43927765c89787e258eca99b258a2ae2cd88785c826ba8582e 335
+order 717
+module fn fn.wasm sha256:83db245ec0f35cf90d91c5ceec92c1fe8525f021b68e4f9499f78125659bc6a3 1051 kind=1
+leaf fn 0 "vs.core/prog-h-fold-floor"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-num"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/prog-h-div0"
+leaf fn 5 "vs.core/rt-trunc-div"
+leaf fn 6 "vs.core/prog-h-quot-finite"
+leaf fn 7 "vs.core/rt-nan?"
+inline vs.core/prog--max--2
+inline vs.core/prog--quot--2
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

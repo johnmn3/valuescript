@@ -1,34 +1,11 @@
 == fn
 vs-pos 1 relative
 341 2 -8 14 -8 71 vs.jit-wasm/-w39-memo-get
-492 2 -534 11 -534 57 vs.jit-wasm/w5-sc-fi-store
-496 2 -8 14 -8 71 vs.jit-wasm/-w39-memo-get
-624 2 -272 27 -272 53
-629 2 -8 14 -8 71 vs.jit-wasm/-w39-memo-get
-698 2 -527 35 -527 52
-703 2 -8 14 -8 71 vs.jit-wasm/-w39-memo-get
-718 2 -272 54 -272 83
-724 2 -8 14 -8 71 vs.jit-wasm/-w39-memo-get
-749 2 -272 84 -272 113
-762 2 -8 14 -8 71 vs.jit-wasm/-w39-memo-get
-883 2 -268 12 -268 22
-899 2 -8 14 -8 71 vs.jit-wasm/-w39-memo-get
-1006 2 -517 11 -517 68
-1008 2 -8 14 -8 71 vs.jit-wasm/-w39-memo-get
-1047 2 -268 23 -268 126 or
-1072 2 -8 14 -8 71 vs.jit-wasm/-w39-memo-get
-1082 2 -268 58 -268 91
-1084 2 -8 14 -8 71 vs.jit-wasm/-w39-memo-get
 1164 2 2 3 3 82
 1166 2 3 9 3 17
-1206 2 -513 11 -513 47
-1211 2 3 9 3 17
 1303 2 3 5 3 81
 1305 2 3 18 3 78
 1317 2 3 47 3 77 vs.jit-wasm/-wext-param-env-compute
-1453 2 -262 12 -262 42
-1512 2 -257 11 -257 29
-1590 2 3 47 3 77 vs.jit-wasm/-wext-param-env-compute
 1641 2 3 18 3 78
 1648 2 3 5 3 81
 1652 0 0 0 0 0

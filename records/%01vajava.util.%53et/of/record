@@ -1,0 +1,10 @@
+vs-record 1
+name vajava.util.Set/of
+source src/java/util/Set.vs
+span sha256:edb6c3ab560719d53876e3272ffd0fde6732a9a315182235f3d0caee3f91f782 282
+order 1006912
+module fn fn.wasm sha256:0f8edc0a6d462f8be7179c3e095a00f23d7d804e5b3d111e1154aa1b1083b6a2 378 kind=1 arity=67
+leaf fn 0 "concat"
+leaf fn 1 "java.util.Set/-set-of"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

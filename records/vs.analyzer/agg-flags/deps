@@ -1,0 +1,10 @@
+=
+vs.analyzer/agg-prim-hint?
+vs.analyzer/agg-spine-meta?
+vs.analyzer/f1-meta-rebind?
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.analyzer/reader-symbol-meta-form
+vs.macros/defn-core
+vs.macros/or-core

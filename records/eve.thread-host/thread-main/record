@@ -1,0 +1,29 @@
+vs-record 1
+name eve.thread-host/thread-main
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:a31fc850dbea3815ffb74628a6c822c65f4d6e179ff3b64e2cc82578458d3959 445
+module meta meta.wasm sha256:9fae7b1ac0ddc46367c8a96e5b8c4d74e45b53ca989386a90bee29f82c9f3a1f 795 kind=0
+module fn fn.wasm sha256:ba64e0eff94dcdf941bf31bd0e555475b628109ed728a0b2fdff5c10236a1122 460 kind=1 arity=69
+leaf meta 0 "eve.thread-host/thread-main"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread-host"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01thread-main"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01entry"
+leaf meta 10 "\x01boot"
+leaf meta 11 "\x01starter"
+leaf meta 12 "\x01addr"
+leaf meta 13 "\x01frame"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-d73434eb1bdd4bb4"
+leaf fn 1 "with-bindings*"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

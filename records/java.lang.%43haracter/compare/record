@@ -1,0 +1,23 @@
+vs-record 1
+name java.lang.Character/compare
+source src/java/lang/Character.vs
+span sha256:0ff632d7e9c5eac45e82e222c32893abdda9a6ffd7632fe0eadd0e0c06365355 40
+order 1000371
+module fn fn.wasm sha256:2ddeb0172b9af68ba987fec28570ec9a23ae22c6d317420538ed7eb78a1a39f3 1903 kind=1 arity=66
+leaf fn 0 "char?"
+leaf fn 1 "int"
+leaf fn 2 "string?"
+leaf fn 3 "number?"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.NullPointerException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "class "
+leaf fn 11 "vs.interop/class-name-of"
+leaf fn 12 " cannot be cast to class java.lang.Character"
+leaf fn 13 "str"
+leaf fn 14 "java.lang.ClassCastException"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

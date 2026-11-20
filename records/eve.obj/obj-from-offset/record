@@ -1,0 +1,15 @@
+vs-record 1
+name eve.obj/obj-from-offset
+source vendor/eve/src/eve/obj.cljc
+span sha256:2d3153aae39197c5a19ab83fe224ae812763eeb3d60cf722649e2b8b3de27719 42
+module value value.wasm sha256:0a763cde545d11fdaa14cf5d177eceac1cf568832fcf51e2e2dfb40f5073f531 516 kind=2
+module meta meta.wasm sha256:8aab17d39283562b44639953e5c36e0d1b0c66316c1ad5d1ec147ba0d85fe62b 488 kind=0
+leaf value 0 "eve.obj/obj-from-offset"
+leaf value 1 "eve.obj.impl/obj-from-offset"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.obj/obj-from-offset"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

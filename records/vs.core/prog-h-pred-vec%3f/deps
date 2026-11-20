@@ -1,3 +1,5 @@
+vs.core/line-view?
+vs.core/prog-h-tuple?
 vs.core/rt-acc?
 vs.core/rt-kvec?
 vs.core/rt-seqview?

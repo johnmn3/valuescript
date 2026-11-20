@@ -1,0 +1,11 @@
+vs-record 1
+name eve.flat.source/__form0
+source vendor/eve/src/eve/flat/source.cljc
+span sha256:ee07f59b3d468608d072f62c1380051b125d8b05d1fb8ada7e4562dd19e4dbb6 530
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:41829c692057399fde8f78951b892e7e5e02da627025bd32efc845ad8bff2dfa 467 kind=0
+leaf meta.1 0 "eve.flat.source"
+leaf meta.1 1 ""
+leaf meta.1 2 "vs.core/prog-h-ns-load!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

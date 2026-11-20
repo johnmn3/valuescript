@@ -1,0 +1,12 @@
+vs-record 1
+name clo-1b0a8062d436bcc5
+source vendor/eve/src/eve/map.cljc
+span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
+order 1011150
+module clo-1b0a8062d436bcc5 clo-1b0a8062d436bcc5.wasm sha256:c43df70a340d4a80742415ea1e806baedfdd37c1515c80f692a9760b74276f1a 495 kind=1 cid=clo-1b0a8062d436bcc5 capc=1 argc=1 arity=66
+leaf clo-1b0a8062d436bcc5 0 "eve.core/IIndexed--vs-t--nth"
+leaf clo-1b0a8062d436bcc5 1 "lookup-value"
+leaf clo-1b0a8062d436bcc5 2 "vs.core/rt-ptab-fn"
+leaf clo-1b0a8062d436bcc5 3 "eve.core/assoc"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

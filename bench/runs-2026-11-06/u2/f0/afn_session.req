@@ -1,0 +1,12 @@
+(in-ns 'vs.core)
+
+(defn rt-afn-probe [] (make-arity-fn (list 0 (fn [] 0) 1 (fn [x] x) 2 (fn [x y] (+ x y)))))
+(let [a (rt-afn-probe)] (str (a) " " (a 7) " " (a 2 3)))
+
+(let [a (rt-afn-probe)] (str (fn? a) " " (class a)))
+
+(defn rt-afn-probe-time [n] (let [a (rt-afn-probe) t0 (System/nanoTime)] (loop [i 0 acc 0] (if (< i n) (recur (+ i 1) (a acc 1)) (str acc " ns/call=" (quot (- (System/nanoTime) t0) n))))))
+(rt-afn-probe-time 1000000)
+
+(defn rt-fnval-probe-time [n] (let [f (fn [x y] (+ x y)) t0 (System/nanoTime)] (loop [i 0 acc 0] (if (< i n) (recur (+ i 1) (f acc 1)) (str acc " ns/call=" (quot (- (System/nanoTime) t0) n))))))
+(rt-fnval-probe-time 1000000)

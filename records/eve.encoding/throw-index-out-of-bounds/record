@@ -1,0 +1,25 @@
+vs-record 1
+name eve.encoding/throw-index-out-of-bounds
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:12c9f9e2946582d42837599b21ac035783d12222ca7f3363c9e26cf661508680 92
+module meta meta.wasm sha256:497daafdf070313496818cd67ab8e4fefd3f349a369ed7508ac2bba4a11323ea 674 kind=0
+module fn fn.wasm sha256:3fcafdc2a150cf9438052c2dd95e5f909b36c9a3288ced6cf301a1620f439fb1 434 kind=1 arity=65
+leaf meta 0 "eve.encoding/throw-index-out-of-bounds"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01throw-index-out-of-bounds"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01msg"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:eve/index-out-of-bounds"
+leaf fn 1 "zipmap"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

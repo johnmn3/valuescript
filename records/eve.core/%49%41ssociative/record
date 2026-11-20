@@ -1,0 +1,45 @@
+vs-record 1
+name eve.core/IAssociative
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:68c0a415b3ea7d1c299fd0a2051bb0e9010c0c9b3e14ca9248bec9ab34140e6f 72
+module value value.wasm sha256:b9acb8d8e7ec6594c9201bc3dff14179dee39ce90795135be6d416f5365b03a4 409 kind=2
+module meta meta.wasm sha256:ce972315efb9a5dd2bcef2dfff3a7a2a89c91eb7d471ea19906fa394cd193f5b 408 kind=0
+module meta.1 meta.1.wasm sha256:3894cf507a835dce38d2fa1cdd6d72ae80856aa89995e104ad90bd9f0181a3ac 673 kind=0
+module meta.2 meta.2.wasm sha256:8b406c274263ba828a98c18da6c36ecd9fa15700168778ae5ad6dcff2f36391d 659 kind=0
+leaf value 0 "eve.core/IAssociative"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.core/IAssociative"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.core/IAssociative--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IAssociative--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.core/IAssociative--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.core"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IAssociative--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+inline eve.core/IAssociative--vs-fn
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,12 @@
+nil?
+not
+vs.macros/-f6-pure-fn?
+vs.macros/-val-eq
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/f6-combiner-op
+vs.macros/f6-lattice
+vs.macros/f6-reduced-scan
+vs.macros/f6-xf-bounds-ok
+vs.macros/or-core

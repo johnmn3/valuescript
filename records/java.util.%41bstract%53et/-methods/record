@@ -1,0 +1,57 @@
+vs-record 1
+name java.util.AbstractSet/-methods
+source src/java/util/AbstractSet.vs
+span sha256:67851be58e7f0219f1129dd6152bf3ec62ed42ee56cf75e8fb5d770dff31d2a2 1563
+module value value.wasm sha256:6046c7791b0878f17af419d5db84f387bebf98215a445dc178ef1109fa6047ab 1867 kind=2
+leaf value 0 "java.util.AbstractSet/-methods"
+leaf value 1 "size"
+leaf value 2 "clo-9edba304f110ed78"
+leaf value 3 "isEmpty"
+leaf value 4 "clo-7e3a03be0078246b"
+leaf value 5 "contains"
+leaf value 6 "clo-c8096cd8a6f4032b"
+leaf value 7 "add"
+leaf value 8 "clo-a79e95eb8ef95f9c"
+leaf value 9 "remove"
+leaf value 10 "clo-38132ec442416b2e"
+leaf value 11 "clear"
+leaf value 12 "clo-6d7ae25135118f48"
+leaf value 13 "addAll"
+leaf value 14 "clo-fb57caff356840e0"
+leaf value 15 "removeAll"
+leaf value 16 "clo-08d2c8882a2e2cb0"
+leaf value 17 "retainAll"
+leaf value 18 "clo-9090d7bb1e056873"
+leaf value 19 "removeIf"
+leaf value 20 "clo-8d01a18447cffcbb"
+leaf value 21 "containsAll"
+leaf value 22 "clo-3214e2b4db28ab4e"
+leaf value 23 "iterator"
+leaf value 24 "clo-ff2376976967c564"
+leaf value 25 "toArray"
+leaf value 26 "clo-1df29aa91382dd6b"
+leaf value 27 "clo-b83e2fe9080710fa"
+leaf value 28 "cons"
+leaf value 29 "make-arity-fn"
+leaf value 30 "forEach"
+leaf value 31 "clo-ef98d229be5b2e12"
+leaf value 32 "equals"
+leaf value 33 "clo-07139cdd6048bd91"
+leaf value 34 "hashCode"
+leaf value 35 "clo-dfbdda9060375f34"
+leaf value 36 "toString"
+leaf value 37 "clo-7e9040b04c5646bf"
+leaf value 38 "clone"
+leaf value 39 "clo-d9840bcd87c320e2"
+leaf value 40 "vs.core/rt-kvmap-own"
+leaf value 41 "vs.core/rt-def-set!"
+inline java.util.AbstractCollection/-fn1
+inline java.util.AbstractCollection/-items
+inline java.util.AbstractMap/-count
+inline java.util.AbstractSet/-elems
+inline java.util.AbstractSet/-has?
+inline java.util.AbstractSet/-st
+inline java.util.Iterator/-over
+inline vs.interop/new-object
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

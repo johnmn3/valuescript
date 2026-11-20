@@ -1,6 +1,6 @@
 +
 <
+js/kr.runtime_deref
 vs.core/prog-h-txn-at
-vs.core/rt-atom-peek
 vs.core/rt-seqat
 vs.macros/defn-core

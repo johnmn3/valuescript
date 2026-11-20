@@ -1,0 +1,12 @@
+clojure.core/apply
+clojure.core/concat
+clojure.core/list
+clojure.core/merge
+clojure.core/seq
+clojure.core/vector
+eve.core/caching-hash
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn

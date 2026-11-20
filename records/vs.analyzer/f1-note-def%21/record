@@ -1,0 +1,40 @@
+vs-record 1
+name vs.analyzer/f1-note-def!
+source src/vs/analyzer.vs
+span sha256:72bc360d392b9820b5ca1f0b60c30b2689cd3f3457b4ded0a05b973fbf8b1122 1741
+order 276
+module fn fn.wasm sha256:6abda4ec33d03715d53d7dc92b9bb47c547e8a29f52e7351778fac3cfd522cee 4666 kind=1
+leaf fn 0 "vs.analyzer/f1-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_F1"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "form-count"
+leaf fn 9 "js-nth"
+leaf fn 10 "vs.analyzer/f1-walk-q"
+leaf fn 11 "vs.analyzer/auto-walk-busy"
+leaf fn 12 "vs.analyzer-scope/nsc-name"
+leaf fn 13 "/"
+leaf fn 14 "str"
+leaf fn 15 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 16 "vs.analyzer/f1-meta-rebind?"
+leaf fn 17 "defn"
+leaf fn 18 "defn-"
+leaf fn 19 "unknown"
+leaf fn 20 "vs.analyzer/reader-accum-new"
+leaf fn 21 "vs.analyzer/make-vector"
+leaf fn 22 "vs.analyzer/f1-fn-purity"
+leaf fn 23 "vs.analyzer/f1-verdict!"
+leaf fn 24 "def"
+leaf fn 25 "fn"
+leaf fn 26 "vs.analyzer/f1-core-head?"
+leaf fn 27 "fn*"
+leaf fn 28 "vs.analyzer/f1-purity"
+inline vs.analyzer/f1-fn-literal?
+inline vs.analyzer/f1-locals0
+inline vs.analyzer/f1-on?
+layout value
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

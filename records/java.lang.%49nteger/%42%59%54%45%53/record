@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Integer/BYTES
+source src/java/lang/Integer.vs
+span sha256:0587d6e952eabb546a8d2ed5f6afdc2f301ea6685c3fd28653dcba9cc3fedc6b 13
+module value value.wasm sha256:eefa2e12c89f4cdd672a4557356a9aaeebdb82f41a1d5218d921406b8c8a9b30 461 kind=2
+leaf value 0 "java.lang.Integer/BYTES"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

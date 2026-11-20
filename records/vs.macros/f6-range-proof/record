@@ -1,0 +1,28 @@
+vs-record 1
+name vs.macros/f6-range-proof
+source src/vs/macros.vs
+span sha256:2f6274c4324e6240bf613b5f9bd2da5b5ca7400f1bc63b7d5f1611b864d18f7d 1239
+order 341
+module fn fn.wasm sha256:446e1e2ae6f9ca445c601389bfb0950185d2f20616efd4053e3d8a951d1c76fc 4343 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "range"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "clojure.core"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "vs.form-runtime/formCount"
+leaf fn 7 "vs.macros/f6-long-lit"
+leaf fn 8 "js/undefined"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.macros/-defined?"
+leaf fn 11 "greater-or-equal"
+leaf fn 12 "values-equal"
+leaf fn 13 "add"
+leaf fn 14 "less-or-equal"
+inline vs.macros/-f6-max
+inline vs.macros/-f6-quot
+inline vs.macros/-val-eq
+inline vs.macros/f6-abs
+inline vs.macros/f6-sym-named?
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

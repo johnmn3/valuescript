@@ -1,0 +1,24 @@
+vs-record 1
+name eve.deftype-proto.data/LL_NODE_NEXT_OFFSET_SIZE_BYTES
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:56a7bc60a4b4ed67987d535bd34ea055b69b0ee0d0aa30c2b4791949f1415a68 58
+module value value.wasm sha256:3e32eb180c55e1f38c6f197fe6a3877265df79d8d0b2d88d9131105df2a5d2b4 553 kind=2
+module meta meta.wasm sha256:dd582ea69fd30e149148646ea418805b22ac6e6ff0bf2d3de3b9389062ba760c 752 kind=0
+leaf value 0 "eve.deftype-proto.data/LL_NODE_NEXT_OFFSET_SIZE_BYTES"
+leaf value 1 "eve.deftype-proto.data/SIZE_OF_INT32"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/LL_NODE_NEXT_OFFSET_SIZE_BYTES"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01LL_NODE_NEXT_OFFSET_SIZE_BYTES"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

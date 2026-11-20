@@ -1,0 +1,12 @@
+vs-record 1
+name clo-102a6649c4d99985
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+order 19
+module clo-102a6649c4d99985 clo-102a6649c4d99985.wasm sha256:d62a2788534d81e3c30055f45422c68f4936073d9b911770ca08920057824e14 503 kind=1 cid=clo-102a6649c4d99985 capc=0 argc=1 arity=65
+leaf clo-102a6649c4d99985 0 "\x02:state"
+leaf clo-102a6649c4d99985 1 "get"
+leaf clo-102a6649c4d99985 2 "vec"
+leaf clo-102a6649c4d99985 3 "reset!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

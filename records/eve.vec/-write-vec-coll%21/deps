@@ -1,0 +1,12 @@
+clojure.core/merge
+eve.codec/encode-value
+eve.vec/assemble-vec!
+eve.vec/make-value-block!
+list
+mapv
+vec
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

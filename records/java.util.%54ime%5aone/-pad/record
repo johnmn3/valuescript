@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.TimeZone/-pad
+source src/java/util/TimeZone.vs
+span sha256:dedd4a36b8a69740fc955d73a860d354228b00b5e7c8ed469b9e9b962aed95e8 256
+order 1006695
+module fn fn.wasm sha256:2b3fa8e180a6242fd185ceee453d1b56b3b262960578c64b01a42668fc572fff 804 kind=1 arity=66
+leaf fn 0 "number-negative?"
+leaf fn 1 "str"
+leaf fn 2 "count"
+leaf fn 3 "0"
+leaf fn 4 "-"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

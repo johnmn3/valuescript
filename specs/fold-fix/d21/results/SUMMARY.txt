@@ -1,0 +1,73 @@
+D21 SUMMARY (vm Sat Nov 14 21:19:27 UTC 2026)
+== ctl0 (control, vs run)
+CTL0 hi
+CTL0 seq [1 3 5 7 9]
+CTL0-DONE
+ctl0 rc=0
+== probe1 (compiled, vs run)
+CASE vec-stateless-small [1 3 5 7 9]
+CASE range-stateless-small [1 3 5 7 9]
+CASE range-5000-eq true
+CASE vec-5000-eq true
+CASE vec-dedupe [1 2 3 1]
+CASE vec-distinct-eq true
+CASE range-distinct-inc-eq true
+CASE range-take3 [0 1 2]
+CASE range-take-while-eq true
+CASE vec-mapcat [1 1 2 2 3 3]
+CASE range-step-eq true
+CASE vec-20000-eq true
+CASE range-partition-eq true
+CASE vec-empty []
+CASE range-empty []
+CASE range-prefix-dedupe-eq true
+PROBE1-DONE
+probe1 rc=0
+== probe-session (embed session)
+CASE sanity: WRONG-ANSWER got '-' want '3'
+CASE vec-stateless-small: ERROR lookup-value
+CASE range-stateless-small: ERROR lookup-value
+CASE range-stateless-5000-eq: ERROR lookup-value
+CASE vec-stateless-5000-eq: ERROR lookup-value
+CASE vec-dedupe: ERROR dedupe
+CASE vec-distinct-eq: ERROR distinct
+CASE range-distinct-inc-eq: ERROR lookup-value
+CASE range-take3: ERROR take
+CASE range-take-while-eq: ERROR take-while
+CASE vec-empty: ERROR lookup-value
+CASE range-empty: ERROR lookup-value
+PROBE-DONE fails=12 of 12
+probe-session rc=0
+== probe2 (drill-down)
+FORM (in-ns 'vs.core)
+  -> ERROR vs.core/prog-h-in-ns
+FORM (prog-h-xf-recipe (comp (map inc) (filter odd?)))
+  -> ERROR Unable to resolve symbol: prog-h-xf-recipe in this context
+FORM (prog-h-gen-kind (range 10))
+  -> ERROR Unable to resolve symbol: prog-h-gen-kind in this context
+FORM (prog-h-gen-kind [1 2 3])
+  -> ERROR Unable to resolve symbol: prog-h-gen-kind in this context
+FORM (count (prog-h-fold-apply-chunks [1 2 3 4 5]))
+  -> ERROR Unable to resolve symbol: prog-h-fold-apply-chunks in this context
+FORM (prog-h-fold-apply-chunks [1 2 3 4 5])
+  -> ERROR Unable to resolve symbol: prog-h-fold-apply-chunks in this context
+FORM (count (prog-h-fold-apply-chunks (range 10)))
+  -> ERROR Unable to resolve symbol: prog-h-fold-apply-chunks in this context
+FORM (prog-h-fold-apply-chunks (range 10))
+  -> ERROR Unable to resolve symbol: prog-h-fold-apply-chunks in this context
+FORM (split [1 2 3 4 5] 2)
+  -> ERROR split
+FORM (split (range 10) 3)
+  -> ERROR split
+FORM (prog-h-fold-slices-of nil (range 10))
+  -> ERROR Unable to resolve symbol: prog-h-fold-slices-of in this context
+FORM (prog-h-fold-slices-of nil [1 2 3 4 5])
+  -> ERROR Unable to resolve symbol: prog-h-fold-slices-of in this context
+FORM (prog--available-processors--0)
+  -> ERROR Unable to resolve symbol: prog--available-processors--0 in this context
+FORM (prog--thread-pmap-chunks--2 (fn [c] (vec c)) [[1 2] [3 4]])
+  -> ERROR Unable to resolve symbol: prog--thread-pmap-chunks--2 in this context
+FORM (in-ns 'user)
+  -> ERROR vs.core/prog-h-in-ns
+PROBE2-DONE
+probe2 rc=0

@@ -1,0 +1,42 @@
+vs-record 1
+name eve.net.bytes/from-b64
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:35f8b51d569bd72877aa0dde4796b77f483354fc5d7f381f2b7b6b3547e6fb57 257
+module meta meta.wasm sha256:36f43698ff1e456662667eb552f53ca49667db88b9e2e3f6d16281eb558045eb 867 kind=0
+module fn fn.wasm sha256:08a93bef304c7dac2a8eddb86bfbf9fb9169b7df4dc67d9c6f66c47a93f997eb 1843 kind=1 arity=65
+leaf meta 0 "eve.net.bytes/from-b64"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bytes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01from-b64"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the bytes of base64 text (characters outside the alphabet \xe2\x80\x94 padding, line breaks \xe2\x80\x94 are skipped; the host's\x0a   eve.encoding plug when it has one, else from-b64-portable)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.encoding/b64->bytes"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.encoding/utf16-units"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "transient"
+leaf fn 5 "vs.core/num-shl"
+leaf fn 6 "conj!"
+leaf fn 7 "vs.core/num-shr"
+leaf fn 8 "vs.core/num-band"
+leaf fn 9 "persistent!"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "nth"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "eve.net.bytes/B64-OF-UNIT"
+leaf fn 14 "vs.core/num-neg?"
+leaf fn 15 "vs.core/num-inc"
+leaf fn 16 "vs.core/num-bor"
+inline eve.net.bytes/from-b64-portable
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

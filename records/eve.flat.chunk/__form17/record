@@ -1,0 +1,24 @@
+vs-record 1
+name eve.flat.chunk/__form17
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:8b341e60ea1e426f31dd18f0e6bb75e7357688b620d2f499963b16861502f3a0 318
+module meta meta.wasm sha256:59c3a3c766fc94539b4b09f19a2e568a8de6f4b4ea65b64649759949d438ada9 719 kind=0
+leaf meta 0 "eve.flat.chunk/plain-non-handle?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01plain-non-handle?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline vs.interop/class-of
+inline vs.interop/instance-of?
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

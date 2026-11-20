@@ -1,0 +1,25 @@
+vs-record 1
+name eve.vec/__form48
+source vendor/eve/src/eve/vec.cljc
+span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+order 25
+module meta meta.wasm sha256:0c58c3ca1e860d5a91276b89c9dcc16a544390d2c07b09daf007f61a2f29ca5b 642 kind=0
+leaf meta 0 "eve.vec/->transient-vec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01->transient-vec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/transient-scope
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.vec/->TransientEveVector
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

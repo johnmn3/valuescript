@@ -1,0 +1,54 @@
+vs-record 1
+name eve.atom/create-mmap-atom!
+source vendor/eve/src/eve/atom.cljc
+span sha256:5d45a4c5115f018530b6acec5c65f89d6481cf2b8d59251e79c112673df62b09 998
+module meta meta.wasm sha256:18d4587faa6b1886f187931e57b543e10711c5de1cf1408a661b0531a9fe7034 1198 kind=0
+module fn fn.wasm sha256:8485d92d94c8ae77a7a897a1e6c7980a72d6be4bcf08b64e95471194258df60b 1657 kind=1 arity=67
+leaf meta 0 "eve.atom/create-mmap-atom!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01create-mmap-atom!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Create the atom named kw-str in a domain, or open the one another process\x0a   created under that name first: claim a slot, write initial-val into it\x0a   while no other process can name it, then register the name\x0a   (register-name!). A process that lost frees its slot \xe2\x80\x94 the value retired as\x0a   any swap retires it \xe2\x80\x94 and opens the winner's, whose value it leaves alone.\x0a   Returns the MmapAtom."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01domain"
+leaf meta 12 "\x01kw-str"
+leaf meta 13 "\x01initial-val"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "\x02:root-r"
+leaf fn 4 "get"
+leaf fn 5 "identity"
+leaf fn 6 "clo-9d1b90d626175364"
+leaf fn 7 "eve.atom/with-domain-write"
+leaf fn 8 "some?"
+leaf fn 9 "constantly"
+leaf fn 10 "eve.atom/mmap-swap!"
+leaf fn 11 "eve.atom/register-name!"
+leaf fn 12 "=="
+leaf fn 13 "vs.core/rt-win-open"
+leaf fn 14 "vs.core/rt-win-q1"
+leaf fn 15 "vs.core/rt-win-q2"
+leaf fn 16 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
+leaf fn 17 "assoc"
+leaf fn 18 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 19 "eve.atom/MmapAtom--vs-shape"
+leaf fn 20 "\x02:vs-lay--1739884453"
+leaf fn 21 "vs.core/rt-struct-alloc-t"
+leaf fn 22 "vs.core/rt-dbl-bits"
+leaf fn 23 "vs.core/rt-struct-set-mut"
+inline eve.atom/-registry-cache
+inline eve.atom/MmapAtom--vs-new
+inline eve.atom/atom-domain-state
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

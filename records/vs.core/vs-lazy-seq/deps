@@ -1,2 +1,2 @@
-vs.core/host-lazy-seq
+vs.core/lazy-seq*
 vs.macros/defn-core

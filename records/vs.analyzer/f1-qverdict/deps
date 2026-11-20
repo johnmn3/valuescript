@@ -1,0 +1,9 @@
+=
+nil?
+string-starts-with?
+substring-from
+vs.analyzer/f1-core-verdict
+vs.analyzer/f1-string-pure?
+vs.analyzer/f1-verdict-of
+vs.macros/cond-core
+vs.macros/defn-core

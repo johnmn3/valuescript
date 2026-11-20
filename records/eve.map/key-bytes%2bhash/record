@@ -1,0 +1,36 @@
+vs-record 1
+name eve.map/key-bytes+hash
+source vendor/eve/src/eve/map.cljc
+span sha256:903a35ac448df3829bce9a978f2782939b60339ceb6e585fd59cb03eddbaba7c 365
+module meta meta.wasm sha256:fc91c9dd02ea4a8221468a602c68f39e4339fcf05cc57a96b691bd60521a72ce 780 kind=0
+module fn fn.wasm sha256:66041708bd54f3aa607fb69e72b179f8b86c1883584c1f42d5603c87c5ffef5a 792 kind=1 arity=65
+leaf meta 0 "eve.map/key-bytes+hash"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01key-bytes+hash"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The [kb kh] a HAMT lookup needs for k."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01k"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "keyword?"
+leaf fn 1 "eve.map/key-memo"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "get"
+leaf fn 5 "eve.codec/value->eve-bytes"
+leaf fn 6 "eve.hamt-util/portable-hash-bytes"
+leaf fn 7 "eve.map/KEY-MEMO-MAX"
+leaf fn 8 "eve.encoding/cache-put!"
+inline eve.encoding/cache-get
+inline eve.map/serialize-key-bytes
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

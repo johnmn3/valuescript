@@ -2,7 +2,7 @@
 """ExtCID v3, work A3 — the collections at the 64-byte stride (IMPL-PLAN.md §5 A3; R-A3.1, R-A3.4, R-A3.7, and the
 rule-25 defect sstruct.vs struct_set). Tooling, not product code: python `wasmtime` over kernel.wasm alone, through A5's
 loader (v3_layout.py). Every offset is a NAME: the ExtCID ones from extcid.vs (v3_layout's table), each collection's from
-its own module's globals, read here from hamt.vs / list.vs / atom.vs / lazy.vs / alloc.vs / eve.vs (invariant A).
+its own module's globals, read here from hamt.vs / list.vs / atom.vs / alloc.vs / eve.vs (invariant A).
 
   NODE    a 33-key map (int keys, int values, every one a box_i32 block): from the root, every bitmap node's child slots
           read at NODE_CHILDREN_OFF + i·EXTCID_CORE are v3 slots of the child they name (§2.1's slot column, A5's
@@ -26,15 +26,13 @@ its own module's globals, read here from hamt.vs / list.vs / atom.vs / lazy.vs /
           ATOM_EXTCID_OFF; atom_deref copies those 64 bytes; atom_cas on an equal expected slot commits and leaves the
           aux words ATOM_AUX0_OFF / ATOM_AUX1_OFF (fenced 0xA5) and every byte past the slot untouched; a stale expected
           slot loses.
-  LAZY    a chunk-data block (lazy_chunk_data_create): its class is LAZY_CHUNK_DATA_CLASS and holds 24 + 32·64 bytes;
-          lazy_chunk_data_set writes slot i at LAZY_CHUNK_DATA_OFF + i·EXTCID_CORE, a v3 slot of its box, and slot i+1's
-          fenced bytes stay.
+  (LAZY    retired with kernel/wasm/lazy.vs, c-speed U2.1 K6f, decision (f): its chunk-data block had no reader)
   STRUCT  sstruct.vs struct_set writes nothing outside the block it returns: a 2-field int struct (stride 16, a 272-B
           block in a 288-B class) set by struct_set leaves every byte of the slab past the slab header, the new block's
           page header and the new block itself as it was (the v2 copy ran 248 B past the body: 232 B into the next
           block), and the copy holds the source's fields with the one field replaced.
 
-usage: python3 -I vs/test/core-census/kernel_v3_hamt.py [NODE ROOT LIST ATOM LAZY STRUCT]   (default: all)
+usage: python3 -I vs/test/core-census/kernel_v3_hamt.py [NODE ROOT LIST ATOM STRUCT TRANSIENT]   (default: all)
        V3_KERNEL=<kernel.wasm> picks the kernel (default vs/src/vs/kernel/wasm/kernel.wasm). Prints `<ROW> PASS` or
        `<ROW> FAIL` per row and exits 0 only when every row run passed."""
 import ctypes, hashlib, importlib.util, os, re, struct, sys
@@ -58,7 +56,6 @@ def module_globals(fname):
 H = module_globals("hamt.vs")
 LS = module_globals("list.vs")
 AT = module_globals("atom.vs")
-LZ = module_globals("lazy.vs")
 AL = module_globals("alloc.vs")
 EV = module_globals("eve.vs")
 SS = module_globals("sstruct.vs")
@@ -292,23 +289,6 @@ def r_atom(k):
     if k.read(a + AT["ATOM_AUX0_OFF"], len(fence)) != fence: bad.append("the CAS wrote past the 64-B slot (aux words / slack)")
     return bad
 
-def r_lazy(k):
-    bad = []
-    d = k.f("lazy_chunk_data_create"); assert d > 0, d
-    want = LZ["LAZY_CHUNK_DATA_OFF"] + LZ["LAZY_CHUNK_WIDTH"] * L.EXTCID_CORE
-    cls_size = k.f("class_to_block_size", LZ["LAZY_CHUNK_DATA_CLASS"])
-    if asize(k, d) != cls_size or cls_size < want or k.f("size_to_class", want) != LZ["LAZY_CHUNK_DATA_CLASS"]:
-        bad.append(f"chunk-data block {asize(k, d)} B; class {LZ['LAZY_CHUNK_DATA_CLASS']} is {cls_size} B; it holds {want} B")
-    for i in range(LZ["LAZY_CHUNK_WIDTH"]):
-        s = d + LZ["LAZY_CHUNK_DATA_OFF"] + i * L.EXTCID_CORE
-        if i + 1 < LZ["LAZY_CHUNK_WIDTH"]: k.write(s + L.EXTCID_CORE, b"\xa5" * L.EXTCID_CORE)
-        b = box(k, i)
-        if k.f("lazy_chunk_data_set", d, i, b) != 0: bad.append(f"lazy_chunk_data_set {i}")
-        bad += slot_vs_value(k, s, b, f"chunk slot {i}")
-        if i + 1 < LZ["LAZY_CHUNK_WIDTH"] and k.read(s + L.EXTCID_CORE, L.EXTCID_CORE) != b"\xa5" * L.EXTCID_CORE:
-            bad.append(f"chunk slot {i}'s write reached slot {i + 1}")
-    return bad
-
 def r_struct(k):
     bad = []
     keys = [b"a", b"b"]; sig = b"a:1|b:1"
@@ -318,7 +298,7 @@ def r_struct(k):
     shape = k.f("shape_register", sg, len(sig), 2, ko, to); assert shape > 0, shape
     stride = k.f("shape_stride", shape)
     if stride != 16: bad.append(f"the a:int b:int shape's stride is {stride}, not 16")
-    s = k.f("struct_alloc", shape); assert s > 0, s
+    s = k.f("struct_alloc", shape, 0); assert s > 0, s   # [shape flags] since c-speed U2.1 K6a
     k.f("struct_put", s, 0, 11); k.f("struct_put", s, 1, 22)
     src = k.f("alloc_block", 3); k.st(src, 33)
     mem_end = k.mem.data_len()
@@ -383,7 +363,7 @@ def r_transient(k):
         if v <= 0 or u32(k, v + 16) != i * 10: bad.append(f"key {i} reads {v}")
     return bad
 
-ROWS = {"NODE": r_node, "ROOT": r_root, "LIST": r_list, "ATOM": r_atom, "LAZY": r_lazy, "STRUCT": r_struct, "TRANSIENT": r_transient}
+ROWS = {"NODE": r_node, "ROOT": r_root, "LIST": r_list, "ATOM": r_atom, "STRUCT": r_struct, "TRANSIENT": r_transient}
 
 def main(argv):
     names = [a.upper() for a in argv] or list(ROWS)

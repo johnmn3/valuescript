@@ -1,0 +1,26 @@
+door-bench N 500000 reps 3
+one each: [1 2 3 4] 2 2 2 2 2
+loop-only rep 1 377.60252 ns/op check 499999
+construct-vec[a b c d] rep 1 5271.966452 ns/op check 499999
+construct-StatsL(^:long) rep 1 6793.320086 ns/op check 499999
+construct-StatsI(^:int32) rep 1 4901.673808 ns/op check 499999
+read-loop-only rep 1 314.4547 ns/op check 1000000
+read-(nth v 1) rep 1 1214.60362 ns/op check 1000000
+read-(.-sum StatsL) rep 1 1067.122496 ns/op check 1000000
+read-(.-sum StatsI) rep 1 1089.268768 ns/op check 1000000
+loop-only rep 2 287.667052 ns/op check 499999
+construct-vec[a b c d] rep 2 5321.122236 ns/op check 499999
+construct-StatsL(^:long) rep 2 6897.926672 ns/op check 499999
+construct-StatsI(^:int32) rep 2 4781.714218 ns/op check 499999
+read-loop-only rep 2 313.004154 ns/op check 1000000
+read-(nth v 1) rep 2 1184.615658 ns/op check 1000000
+read-(.-sum StatsL) rep 2 986.463744 ns/op check 1000000
+read-(.-sum StatsI) rep 2 946.090858 ns/op check 1000000
+loop-only rep 3 285.56461 ns/op check 499999
+construct-vec[a b c d] rep 3 5255.547754 ns/op check 499999
+construct-StatsL(^:long) rep 3 6940.593324 ns/op check 499999
+construct-StatsI(^:int32) rep 3 4599.696862 ns/op check 499999
+read-loop-only rep 3 306.97194 ns/op check 1000000
+read-(nth v 1) rep 3 1184.917402 ns/op check 1000000
+read-(.-sum StatsL) rep 3 1060.282 ns/op check 1000000
+read-(.-sum StatsI) rep 3 1008.940704 ns/op check 1000000

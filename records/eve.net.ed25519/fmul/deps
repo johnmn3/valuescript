@@ -1,0 +1,17 @@
+clojure.core/merge
+eve.net.ed25519/car
+list
+mapv
+nth
+range
+vs.core/num-add
+vs.core/num-inc
+vs.core/num-le
+vs.core/num-lt
+vs.core/num-mul
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

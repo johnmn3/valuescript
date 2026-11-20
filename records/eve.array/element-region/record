@@ -1,0 +1,43 @@
+vs-record 1
+name eve.array/element-region
+source vendor/eve/src/eve/array.cljc
+span sha256:39b09675a1d7682d1454b578a6827104283043f14babb1e33e7bc1e69f4a7171 189
+module meta meta.wasm sha256:e8a623b25fe662604a53a4960415f147be83a05da4d4bdd74e71c8e03ec34ac2 828 kind=0
+module fn fn.wasm sha256:e1394d4e02125c51b9617631025d7e2786562f82c5f8685a019d6e6b42dfd90d 1490 kind=1 arity=66
+leaf meta 0 "eve.array/element-region"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01element-region"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[region byte-off] of an :int32 element of a slab-backed array."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arr"
+leaf meta 12 "\x01idx"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 4 "eve.array/HEADER_SIZE"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "number?"
+leaf fn 9 "eve.slab-io/domains"
+leaf fn 10 "deref"
+leaf fn 11 "mmap/i32"
+leaf fn 12 "nth"
+leaf fn 13 "eve.deftype-proto.alloc/-sio-mem-region"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.slab-io/mem-region
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

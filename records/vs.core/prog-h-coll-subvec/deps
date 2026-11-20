@@ -1,5 +1,9 @@
+vs.core/line-view-subvec
+vs.core/line-view?
 vs.core/prog--str--2
+vs.core/prog--vec--1
 vs.core/prog-h-throwable
+vs.core/prog-h-tuple?
 vs.core/rt-ident?
 vs.core/rt-jstype
 vs.core/rt-nil

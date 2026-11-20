@@ -1,6 +1,6 @@
+js/kr.runtime_deref
 vs.core/-c2-get3
 vs.core/prog-h-proto-key
-vs.core/rt-atom-peek
 vs.core/rt-nil
 vs.core/rt-nil?
 vs.core/rt-var-find

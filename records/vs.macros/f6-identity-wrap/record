@@ -1,0 +1,32 @@
+vs-record 1
+name vs.macros/f6-identity-wrap
+source src/vs/macros.vs
+span sha256:2fe4a565bb35764742888cd7ec0e316d7be39e70e73e6e5cc09be63aa0983da8 862
+order 362
+module fn fn.wasm sha256:3f7937a91d637cd0f2dda53add586fc0b878708b56df3fd1e1428edb4daa10c1 2559 kind=1
+leaf fn 0 "\x02:step"
+leaf fn 1 "\x02:combiner"
+leaf fn 2 "\x02:wrapper"
+leaf fn 3 "\x02:nf"
+leaf fn 4 "vs.kernel-collections/reader_accum_new"
+leaf fn 5 "vs.macros/-fnth"
+leaf fn 6 "get"
+leaf fn 7 "vs.macros/f6-identity-term"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/formCount"
+leaf fn 12 "vs.form-runtime/makeVector"
+leaf fn 13 "values-equal"
+leaf fn 14 "if"
+leaf fn 15 "vs.reader-host/sym"
+leaf fn 16 "and"
+leaf fn 17 "vs.form-runtime/makeList"
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-list4
+inline vs.macros/-make-list
+inline vs.macros/-make-vector
+inline vs.macros/-sym
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

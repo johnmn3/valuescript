@@ -1,0 +1,18 @@
+# door_bench.run.log (2026-11-05 23:53 ET, pair 6dfaae213161917f), N=500000, 3 reps: median ns/op; own = median - its loop-only median
+loop-only	reps 314 306 303	median 306
+construct-vec[a b c d]	reps 5323 5161 5080	median 5161	own 4855
+construct-StatsL(^:long)	reps 6949 7356 7638	median 7356	own 7050
+construct-StatsI(^:int32)	reps 4816 4574 4634	median 4634	own 4328
+read-loop-only	reps 307 308 288	median 307
+read-(nth v 1)	reps 1117 1194 1098	median 1117	own 810
+read-(.-sum StatsL)	reps 1066 1054 975	median 1054	own 747
+read-(.-sum StatsI)	reps 1046 1020 920	median 1020	own 713
+# static (wasm2wat --enable-all door_bench.wasm; python3 -I count_instrs.py): own-body instructions / calls, callees in order
+door-bench/StatsL--vs-new	instructions 54	calls 21	r.so lookup-value runtime.box-i32 vs.core/rt-struct-alloc-t runtime.box-i32 runtime.box-i32 vs.core/rt-dbl-bits vs.core/rt-struct-set-mut runtime.box-i32 runtime.box-i32 vs.core/rt-dbl-bits vs.core/rt-struct-set-mut runtime.box-i32 runtime.box-i32 vs.core/rt-dbl-bits vs.core/rt-struct-set-mut runtime.box-i32 runtime.box-i32 vs.core/rt-dbl-bits vs.core/rt-struct-set-mut r.sc
+door-bench/StatsI--vs-new	instructions 58	calls 25	r.so lookup-value runtime.box-i32 vs.core/rt-struct-alloc-t runtime.box-i32 runtime.box-i32 vs.core/rt-dbl-bits vs.core/num-uint/1 vs.core/rt-struct-set-mut runtime.box-i32 runtime.box-i32 vs.core/rt-dbl-bits vs.core/num-uint/1 vs.core/rt-struct-set-mut runtime.box-i32 runtime.box-i32 vs.core/rt-dbl-bits vs.core/num-uint/1 vs.core/rt-struct-set-mut runtime.box-i32 runtime.box-i32 vs.core/rt-dbl-bits vs.core/num-uint/1 vs.core/rt-struct-set-mut r.sc
+door-bench/mk-vec	instructions 13	calls 7	r.so k.vc k.vp k.vp k.vp k.vp r.sc
+door-bench/mk-statsl	instructions 54	calls 21	r.so lookup-value runtime.box-i32 vs.core/rt-struct-alloc-t runtime.box-i32 runtime.box-i32 vs.core/rt-dbl-bits vs.core/rt-struct-set-mut runtime.box-i32 runtime.box-i32 vs.core/rt-dbl-bits vs.core/rt-struct-set-mut runtime.box-i32 runtime.box-i32 vs.core/rt-dbl-bits vs.core/rt-struct-set-mut runtime.box-i32 runtime.box-i32 vs.core/rt-dbl-bits vs.core/rt-struct-set-mut r.sc
+door-bench/mk-statsi	instructions 58	calls 25	r.so lookup-value runtime.box-i32 vs.core/rt-struct-alloc-t runtime.box-i32 runtime.box-i32 vs.core/rt-dbl-bits vs.core/num-uint/1 vs.core/rt-struct-set-mut runtime.box-i32 runtime.box-i32 vs.core/rt-dbl-bits vs.core/num-uint/1 vs.core/rt-struct-set-mut runtime.box-i32 runtime.box-i32 vs.core/rt-dbl-bits vs.core/num-uint/1 vs.core/rt-struct-set-mut runtime.box-i32 runtime.box-i32 vs.core/rt-dbl-bits vs.core/num-uint/1 vs.core/rt-struct-set-mut r.sc
+door-bench/rd-vec	instructions 8	calls 4	r.so runtime.box-i32 vs.core/prog--nth--2 r.sc
+door-bench/rd-sum	instructions 95	calls 14	door-bench/rd-sum.1 r.so runtime.box-i32 vs.core/rt-slot-ref runtime.box-i32 runtime.box-i32 vs.core/rt-field2 runtime.box-i32 runtime.box-i32 vs.core/rt-field2 runtime.box-i32 runtime.box-i32 vs.core/rt-field2 r.sc
+door-bench/rd-sum.1	instructions 96	calls 18	r.so runtime.ks-load32 runtime.ks-load8 runtime.ks-load32 runtime.ks-load32 runtime.box-i32 runtime.ks-load32 vs.core/rt-slot-ref runtime.box-i32 runtime.box-i32 vs.core/rt-field2 runtime.box-i32 runtime.box-i32 vs.core/rt-field2 runtime.box-i32 runtime.box-i32 vs.core/rt-field2 r.sc

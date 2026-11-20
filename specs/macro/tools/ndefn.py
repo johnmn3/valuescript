@@ -8,17 +8,26 @@ def records(VS):
     R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R); return R
 
 def texts(VS, K, port, *want):
-    ctl = []; edit = []; it = iter(want); allm = False
+    ctl = []; edit = []; nc = []; it = iter(want); allm = False
     for w in it:
         if w == '--control': ctl.append(next(it))
+        elif w == '--nocontrol': nc.append(next(it)); edit.append(nc[-1])
         elif w == '--all': allm = True
         else: edit.append(w)
     new = open(VS + '/' + port, 'rb').read()
-    old = subprocess.run(['git', '-C', VS, 'show', 'HEAD:' + port], capture_output=True, check=True).stdout
+    # the base the edits are read against: HEAD, or NDEFN_BASE (a commit) when the edited port is already committed
+    base = os.environ.get('NDEFN_BASE', 'HEAD')
+    old = subprocess.run(['git', '-C', VS, 'show', base + ':' + port], capture_output=True, check=True).stdout
     sp = [tuple(map(int, l.split())) for l in open(K + '/defns')]
     names = [re.match(rb'\(wasm/defn-?\s+([^\s\[{]+)', new[a:b].lstrip()).group(1).decode() for a, b in sp]
     open(K + '/names', 'w').write('\n'.join(names) + '\n')
     first = lambda k: new[sp[k][0]:new.index(b'\n', sp[k][0])]   # a defn's opening line
+    def head_at(k):
+        # where the base has defn k: its opening line, else (its parameters changed) the line naming it — `(wasm/defn- <name> `
+        f = first(k)
+        if f in old: return old.index(f)
+        m = re.match(rb'(\s*\(wasm/defn-?\s+[^\s\[{]+\s)', f)
+        return old.find(m.group(1)) if m else -1
     jobs = []
     if allm:
         # every defn of the port: the index space moved (an import added, a defn removed), so no HEAD text can be a control
@@ -31,13 +40,16 @@ def texts(VS, K, port, *want):
         i = names.index(dn); a, b = sp[i]; t = new[a:b]; mode = 'control' if dn in ctl else 'edit'
         open('%s/t-%d-new.vs' % (K, i), 'wb').write(b'[' + t + b'\n]')
         if mode == 'edit':
-            if first(i) not in old: mode = 'new'
+            # --nocontrol: an edited defn whose base text no longer encodes under the new context (a callee's parameters
+            # changed); the other defns' controls show the index space held
+            if dn in nc: mode = 'nocontrol'
+            elif head_at(i) < 0: mode = 'new'
             else:
-                # HEAD's text of the defn: its opening line through the start of the next defn HEAD also has (the text
-                # between two defns is comments, which the reader drops); the port's last: through the module's close
-                oa = old.index(first(i)); j = i + 1
-                while j < len(sp) and first(j) not in old: j += 1
-                ob = old.index(first(j), oa) if j < len(sp) else old.index(b'\n     )', oa)
+                # the base's text of the defn: its opening line through the start of the next defn the base also has (the
+                # text between two defns is comments, which the reader drops); the port's last: through the module's close
+                oa = head_at(i); j = i + 1
+                while j < len(sp) and head_at(j) < 0: j += 1
+                ob = head_at(j) if j < len(sp) else old.index(b'\n     )', oa)
                 open('%s/t-%d-old.vs' % (K, i), 'wb').write(b'[' + old[oa:ob] + b'\n]')
         jobs.append('%d %s %s' % (i, dn, mode))
         print('defn', dn, 'index', i, 'of', len(sp), mode, '· new text', len(t), 'B')
@@ -55,7 +67,10 @@ def bodies(VS, K, ns):
         i, dn, mode = j.split(); i = int(i)
         tp = os.path.join(VS, 'records', R.esc(ns), R.esc(dn), 'k1.body')
         nb = kline('%s/enc-%d.out' % (K, i))
-        if mode == 'all':
+        if mode in ('all', 'nocontrol'):
+            if mode == 'nocontrol':
+                assert os.path.exists(tp), dn + ': --nocontrol names a defn the tree has no record of'
+                print('NOCONTROL %s: new body %d B' % (dn, len(nb) // 2))
             newb[dn] = nb; continue
         if mode == 'new':
             assert not os.path.exists(tp), dn + ' has a tree record but HEAD has no such defn'

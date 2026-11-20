@@ -3,7 +3,7 @@
 <
 =
 vs.core/prog-h-hof-bump
-vs.core/prog-h-hof-xfpush
+vs.core/prog-h-hof-xfstep
 vs.core/rt-acc-set
 vs.core/rt-call2
 vs.core/rt-map-assoc

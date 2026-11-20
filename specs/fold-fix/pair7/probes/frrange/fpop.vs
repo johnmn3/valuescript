@@ -1,0 +1,6 @@
+(ns fpop (:require [clojure.string :as str]))
+(def s (apply str (repeat 70000 "ab;1.0\n")))
+(def v (vs.core/rt-cs-split (str s "x") "\n" 1))
+(println "n" (count v))
+(println "pop" (count (vs.core/prog--pop--1 v)))
+(println "pop2" (count (pop v)))

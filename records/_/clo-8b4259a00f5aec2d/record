@@ -1,0 +1,10 @@
+vs-record 1
+name clo-8b4259a00f5aec2d
+source vendor/eve/src/eve/map.cljc
+span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
+order 1011139
+module clo-8b4259a00f5aec2d clo-8b4259a00f5aec2d.wasm sha256:5eb570fdce262ebfe9fbe47b929879ab6cda7be7d2d52872f493db37e51ac55f 410 kind=1 cid=clo-8b4259a00f5aec2d capc=0 argc=2 arity=66
+leaf clo-8b4259a00f5aec2d 0 "nth"
+leaf clo-8b4259a00f5aec2d 1 "eve.core/assoc"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

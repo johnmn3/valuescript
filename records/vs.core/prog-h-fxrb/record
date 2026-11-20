@@ -1,15 +1,17 @@
 vs-record 1
 name vs.core/prog-h-fxrb
 source src/vs/core.vs
-span sha256:3b7f87e69ab42f1338f1643db01a3df91029f2d3e8c746ae26100e4365972399 198
-module fn fn.wasm sha256:0ae27f114193dedb8568f9a5ba58e7217022435b82f40ca1dc94149ff573b50c 414 kind=1
-module clo-624bb71fa459a783 clo-624bb71fa459a783.wasm sha256:d1fd965a5f84cd468316115dc0f0010fe54a46cad2c26eeb6f6a7b8555d2b27a 561 kind=1 cid=clo-624bb71fa459a783 capc=1 argc=1
-leaf fn 0 "clo-624bb71fa459a783"
-leaf fn 1 "vs.core/rt-vfn"
-leaf clo-624bb71fa459a783 0 "vs.core/prog-h-rf-n"
-leaf clo-624bb71fa459a783 1 "values-equal"
-leaf clo-624bb71fa459a783 2 "vs.core/prog-h-rf-b"
-leaf clo-624bb71fa459a783 3 "vs.core/rt-accpush"
-leaf clo-624bb71fa459a783 4 "vs.core/prog-h-rf-a"
-layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+span sha256:bb7804838080f03b551a9a674238853f764fe34a0f6c0c33202e5e8c640308e2 103
+order 878
+module fn fn.wasm sha256:30cc59a25a380d9ecda536f02fa24fef017c22f8bb0d6a941c101d974c52bf0a 496 kind=1
+module clo-8c7490b8002ef34a clo-8c7490b8002ef34a.wasm sha256:44aeaf39ef2bdd74330a0041bcfddeed7dd8f90479d7cfd385de85454ce987c9 343 kind=1 cid=clo-8c7490b8002ef34a capc=0 argc=0
+module clo-d66975333d8dd411 clo-d66975333d8dd411.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-d66975333d8dd411 capc=0 argc=1
+module clo-307ad8705304238f clo-307ad8705304238f.wasm sha256:26493135401659af667df6b42e7af7bfbefa849911464dd03f9856a53742e509 354 kind=1 cid=clo-307ad8705304238f capc=1 argc=2
+leaf fn 0 "clo-8c7490b8002ef34a"
+leaf fn 1 "clo-d66975333d8dd411"
+leaf fn 2 "clo-307ad8705304238f"
+leaf fn 3 "vs.core/rt-afn"
+leaf clo-8c7490b8002ef34a 0 "vs.core/rt-nil"
+leaf clo-307ad8705304238f 0 "vs.core/rt-accpush"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

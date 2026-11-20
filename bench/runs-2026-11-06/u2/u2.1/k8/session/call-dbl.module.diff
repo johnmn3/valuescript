@@ -1,0 +1,86 @@
+169c169,171
+<           call 0
+---
+>           i64.extend_i32_u
+>           i64.const 32
+>           i64.shl
+171,173c173,175
+<           call 0
+<           i32.const 19409024
+<           call 11
+---
+>           i64.extend_i32_u
+>           i64.or
+>           f64.reinterpret_i64
+175,196c177,181
+<           i32.wrap_i64
+<           i64.extend_i32_s
+<           local.get 4
+<           i64.eq
+<           if (result i32)  ;; label = @4
+<             local.get 4
+<             i32.wrap_i64
+<             call 0
+<           else
+<             local.get 4
+<             i64.const 32
+<             i64.shr_s
+<             i32.wrap_i64
+<             call 0
+<             local.get 4
+<             i32.wrap_i64
+<             call 0
+<             i32.const 19409152
+<             call 11
+<           end
+<           i32.const 19552640
+<           call 11
+---
+>           f64.convert_i64_s
+>           f64.mul
+>           call 1
+>           i32.const 19549248
+>           call 10
+352c337,339
+<           call 0
+---
+>           i64.extend_i32_u
+>           i64.const 32
+>           i64.shl
+354,379c341,349
+<           call 0
+<           i32.const 19409024
+<           call 11
+<           local.get 2
+<           i32.wrap_i64
+<           i64.extend_i32_s
+<           local.get 2
+<           i64.eq
+<           if (result i32)  ;; label = @4
+<             local.get 2
+<             i32.wrap_i64
+<             call 0
+<           else
+<             local.get 2
+<             i64.const 32
+<             i64.shr_s
+<             i32.wrap_i64
+<             call 0
+<             local.get 2
+<             i32.wrap_i64
+<             call 0
+<             i32.const 19409152
+<             call 11
+<           end
+<           i32.const 19552640
+<           call 11
+---
+>           i64.extend_i32_u
+>           i64.or
+>           f64.reinterpret_i64
+>           local.get 2
+>           f64.convert_i64_s
+>           f64.mul
+>           call 1
+>           i32.const 19549248
+>           call 10

@@ -1,0 +1,13 @@
+vs-record 1
+name eve.map/EveHashMap-type-id
+source vendor/eve/src/eve/map.cljc
+span sha256:1a83282e3ace4111d05385e922d637a1fe0c814e84e0fd58e545acf4fbdd50b1 29
+module value value.wasm sha256:1802b6c5c0bf3df18d94161b6ddab787fb3b60f68a3dc9096d737e6ee306dbe7 465 kind=2
+module meta meta.wasm sha256:c8bb552bdf1c4048470165168359f68b40e99b1d22ea5abec3d27c02b549b3dc 491 kind=0
+leaf value 0 "eve.map/EveHashMap-type-id"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.map/EveHashMap-type-id"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

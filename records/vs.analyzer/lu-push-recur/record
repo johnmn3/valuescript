@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/lu-push-recur
 source src/vs/analyzer.vs
 span sha256:6c51cf39f29600e859da952c44dc12495baa05a45778f5dc4c8ebe28a8bda62f 864
-module fn fn.wasm sha256:99be4aad7dc7bb923163d81bac4e643f8aaf63963b61a861985392a1c09468be 2440 kind=1
+order 1200
+module fn fn.wasm sha256:a27f018050fe26cdfca4decfedc317ab8c7bd489d115ef301fcc0e001c7d5eb6 2520 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "js-length"
@@ -31,4 +32,4 @@ inline vs.analyzer/lu-mentions-any?
 inline vs.analyzer/lu-sym
 inline vs.analyzer/mx-next-n
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

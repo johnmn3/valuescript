@@ -1,0 +1,63 @@
+vs-record 1
+name eve.array/update-element!
+source vendor/eve/src/eve/array.cljc
+span sha256:223bdd5b6d4084bc03cd5b43ba0b7de99b13ddbfc3f99bb1484325c73151a1d3 1103
+module meta meta.wasm sha256:8684e786f4c2d3f049617ed5ae3876caed096fdb2714556eeea6dbb5f6fa239c 976 kind=0
+module fn fn.wasm sha256:dfee18d3c1cb006fce57fe54c0ec63dd883b90bbf81e9a81c210df399d59255b 13293 kind=1 arity=69
+leaf meta 0 "eve.array/update-element!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01update-element!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Atomically replace integer element n with (f old) by a CAS loop on the i32\x0a   word that holds it (a sub-word element is masked in place). Answers old."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01offset"
+leaf meta 13 "\x01n"
+leaf meta 14 "\x01subtype"
+leaf meta 15 "\x01f"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-int"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "java.lang.IllegalArgumentException"
+leaf fn 3 "No matching clause: "
+leaf fn 4 "str"
+leaf fn 5 "vs.core/prog-h-throwable"
+leaf fn 6 "throw-error"
+leaf fn 7 "vs.core/num-shl"
+leaf fn 8 "eve.array/HEADER_SIZE"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "=="
+leaf fn 13 "number?"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "mmap/i32"
+leaf fn 16 "vs.core/num-band"
+leaf fn 17 "vs.core/num-zero?"
+leaf fn 18 "mmap/load-i32"
+leaf fn 19 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 20 "vs.core/num-gt"
+leaf fn 21 "vs.core/num-sub"
+leaf fn 22 "vs.core/num-neg?"
+leaf fn 23 "vs.core/num-long"
+leaf fn 24 "vs.core/num-uint"
+leaf fn 25 "mmap/cas-i32!"
+leaf fn 26 "eve.deftype-proto.alloc/-sio-cas-i32!"
+leaf fn 27 "vs.core/num-ushr"
+leaf fn 28 "vs.core/num-bnot"
+leaf fn 29 "vs.core/num-bor"
+inline eve.array/elem-value
+inline eve.array/subtype->elem-size
+inline eve.slab-io/cas-i32!
+inline eve.slab-io/read-i32
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-d9840bcd87c320e2
+source src/java/util/AbstractSet.vs
+span sha256:67851be58e7f0219f1129dd6152bf3ec62ed42ee56cf75e8fb5d770dff31d2a2 1563
+order 19
+module clo-d9840bcd87c320e2 clo-d9840bcd87c320e2.wasm sha256:1aa4aa49e6bdaf47fe8d113c6d47a16f33a146aa85f4e1ba0766506929575cc0 564 kind=1 cid=clo-d9840bcd87c320e2 capc=0 argc=1 arity=65
+leaf clo-d9840bcd87c320e2 0 "\x02:vs-type"
+leaf clo-d9840bcd87c320e2 1 "get"
+leaf clo-d9840bcd87c320e2 2 "\x02:state"
+leaf clo-d9840bcd87c320e2 3 "deref"
+leaf clo-d9840bcd87c320e2 4 "atom"
+leaf clo-d9840bcd87c320e2 5 "vs.core/rt-kvmap-own"
+leaf clo-d9840bcd87c320e2 6 "assoc"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

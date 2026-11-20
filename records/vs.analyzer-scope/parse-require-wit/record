@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer-scope/parse-require-wit
 source src/vs/analyzer_scope.vs
 span sha256:f3e8864047069068a6ef2f6f4160da2fc0b65b978254a22a6617e46a4d55a59d 2224
+order 31
 module fn fn.wasm sha256:7c14ec90811e0e9fc9a849bb5dc0f6aacf18c12427d8a57cb9e80114538493c7 5015 kind=1
 leaf fn 0 "scope-form-count"
 leaf fn 1 "js-nth"
@@ -31,4 +32,4 @@ inline vs.analyzer-scope/-truthy-str?
 inline vs.analyzer-scope/ns-qual-name
 inline vs.analyzer-scope/sym-or-str
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

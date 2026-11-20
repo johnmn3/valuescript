@@ -34,10 +34,6 @@ vs/
   toolchain/                      the toolchain's programs: byform-link, byform-land, bake-cut, the records drivers, their fixtures
   scripts/                        the launcher, the gates, the independent checkers (scripts/the-link/)
   test/                           the .vs suite (test/vs/, test/src-editing/) and its fixtures
-  multi-bodied/                   the TeaVM :clj sister body, U REPL and cohost boot
-  eve/, vendor/cohost/            Eve and cohost, materialized from deps.edn by scripts/vendor.py (not committed)
-  docs/clojure-runtime/           the Clojure-runtime notes that go with multi-bodied/
-  VENDORED.md                     how Eve and cohost are vendored, and what VS carries on top
 ```
 
 ## The numbers
@@ -53,16 +49,9 @@ vs/
 
 ## Dependencies
 
-ValueScript builds against two sibling projects, Eve and cohost. Both are **vendored**: `deps.edn` declares each one's
-repository and pinned commit, and `python3 scripts/vendor.py` (also `npm install`'s postinstall) materializes them in the
-tree through cohost's vendoring, verified blob for blob against the pins. The vendored roots are derived and not
-committed. A fix to Eve or cohost is made upstream and the pin bumped; an edit inside a vendored root stops the resolve
-and names the file. [`VENDORED.md`](./VENDORED.md) has the details.
+ValueScript vendors Eve from its `deps.edn` declaration, and develops against one sibling repository:
 
 | | |
 |---|---|
-| `eve/` | [Eve](https://github.com/SeniorCareMarket/eve) — the slab, STM and host substrate VS builds on. From its working line (atom.broker `release/eve-0.9.3.2`), which carries VS's `:vs` and `:teavm` host seats |
-| `vendor/cohost/` | [cohost](https://github.com/johnmn3/cohost.cljc) — the multi-runtime host layer (stock Clojure on clj* hosts). `multi-bodied/route2-teavm/vendor/cohost` is a link to it |
-
-`multi-bodied/` (the TeaVM `:clj` sister body, the U REPL, the cohost boot) and `docs/clojure-runtime/` come from atom.broker
-at the source shown in `VENDORED.md`; their scripts find Eve and cohost at the paths above.
+| [SeniorCareMarket/eve](https://github.com/SeniorCareMarket/eve), vendored at `vendor/eve/` | Eve — the slab, STM and host substrate VS builds on, VS's internal system (not a dependency). Pin: `e6cddc906da3620b912287f30046ffb67058ac4e` (tag `v0.9.3.2`), declared in `deps.edn` under `:cohost/vendor`, with `vendor/eve/PIN` as the committed copy's per-file base. Fixes are made in place (VS-only ones in `#?(:vs …)`) and sent upstream with `python3 scripts/vendor.py contribute`; a bump is `:git/sha` + `python3 scripts/vendor.py sync`, which carries the fixes over (docs/build.md). `VS_EVE_ROOT` reads another Eve tree instead |
+| [johnmn3/cohost.cljc](https://github.com/johnmn3/cohost.cljc) | cohost — the multi-runtime host layer (stock Clojure on clj* hosts). Pin: `3300201819b8ee1d5b2e77ea2e41d30880dcffcf` |

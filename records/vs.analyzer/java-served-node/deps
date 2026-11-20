@@ -16,6 +16,7 @@ vs.analyzer/make-call-node
 vs.analyzer/make-if-node
 vs.analyzer/make-interop-node
 vs.analyzer/make-list
+vs.analyzer/make-literal-node
 vs.analyzer/make-var-node
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new

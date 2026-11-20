@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/f6-direct-head
+source src/vs/analyzer.vs
+span sha256:fa406e08c70ae1a6d7a780eb534e78404ffd9e530193dc14d81ff6160bebc48d 495
+order 364
+module fn fn.wasm sha256:ddf69fb89a2d8d06f4e7a8ad73b7e997cf4a2400c13d88be9ce653bbe3792e2d 1454 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "clojure.core"
+leaf fn 4 "values-equal"
+leaf fn 5 "cljs.core"
+leaf fn 6 "cohost.core"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "vs.analyzer/make-vector"
+inline vs.analyzer/f1-core-ns-name?
+layout value
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

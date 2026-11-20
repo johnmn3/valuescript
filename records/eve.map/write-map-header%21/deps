@@ -1,0 +1,17 @@
+clojure.core/list
+clojure.core/merge
+clojure.core/with-meta
+eve.host/long
+eve.map/EveHashMap-type-id
+eve.map/SABMAPROOT_CNT_OFFSET
+eve.map/SABMAPROOT_ROOT_OFF_OFFSET
+eve.slab-io/alloc!
+eve.slab-io/write-i32!
+eve.slab-io/write-u16!
+eve.slab-io/write-u8!
+vs.core/num-long
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

@@ -1,0 +1,13 @@
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+str
+vs.macros/-agg-defs-find
+vs.macros/-agg-in-strs?
+vs.macros/-agg-local?
+vs.macros/-agg-pure-roster
+vs.macros/-fnth
+vs.macros/-val-eq
+vs.macros/defn-core
+vs.macros/or-core

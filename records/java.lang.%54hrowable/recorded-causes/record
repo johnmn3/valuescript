@@ -1,0 +1,11 @@
+vs-record 1
+name java.lang.Throwable/recorded-causes
+source src/java/lang/Throwable.vs
+span sha256:73c50fb3cd9a512a0ca282b84f5d08c34af9f144ae6a13ede210bc61046208dc 31
+module value value.wasm sha256:3e9bd853015175b79764afa0924cb0c893b38ae59a7acef45681fb963aaab11d 531 kind=2
+leaf value 0 "java.lang.Throwable/recorded-causes"
+leaf value 1 "vs.core/rt-kvmap-own"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

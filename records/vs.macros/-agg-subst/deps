@@ -1,0 +1,14 @@
++
+<
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.form-runtime/isVector
+vs.macros/-acc-push
+vs.macros/-acc0
+vs.macros/-agg-feq?
+vs.macros/-agg-head
+vs.macros/-fnth
+vs.macros/-make-list
+vs.macros/-make-vector
+vs.macros/-val-eq
+vs.macros/defn-core

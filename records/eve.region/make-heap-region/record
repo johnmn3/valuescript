@@ -1,0 +1,37 @@
+vs-record 1
+name eve.region/make-heap-region
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:42964c4a10ded9f7b3dff78c21e4886b6faf9442c31e847b0255c0ba8415f943 429
+module meta meta.wasm sha256:3323faa711c9f44d760c30f9bc322961f7f149903b604c57da992dd1716ffa91 907 kind=0
+module fn fn.wasm sha256:ff182d2d910db381cf4a73a2b4dcdce8b9a13fe19a6289ca63b3b450469b4019 888 kind=1 arity=65
+leaf meta 0 "eve.region/make-heap-region"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.region"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01make-heap-region"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A region of size-bytes of this program's memory: a fresh window's address (its bytes as the slab regions held them:\x0a   a fresh claim is zeroed by the wasm memory's growth, a reused one is not)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01size-bytes"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "mmap/reserve!"
+leaf fn 1 "eve.region: no window of that size left in the slab"
+leaf fn 2 "\x02:size"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.core/rt-win-open"
+leaf fn 7 "vs.core/rt-win-q1"
+leaf fn 8 "vs.core/rt-win-q2"
+leaf fn 9 "eve.region/sizes"
+leaf fn 10 "lookup-value"
+leaf fn 11 "assoc"
+leaf fn 12 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

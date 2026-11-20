@@ -1,0 +1,22 @@
+vs-record 1
+name eve.atom/DEFAULT_ATOM_SLOT
+source vendor/eve/src/eve/atom.cljc
+span sha256:c751ee7eaa2ccd1caac6deac246cc09fab193a9f763ad2b61fd47b06222c0f27 33
+module value value.wasm sha256:46eeae75a95387a411e71e6bc713e7636c8c92d68f31e50d59b9ba2c5ce2c067 464 kind=2
+module meta meta.wasm sha256:a5f10afc63caa8390ed5b4610ae5368d8897a271408b0ad0ef19c8b98067b1fe 698 kind=0
+leaf value 0 "eve.atom/DEFAULT_ATOM_SLOT"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/DEFAULT_ATOM_SLOT"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01DEFAULT_ATOM_SLOT"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

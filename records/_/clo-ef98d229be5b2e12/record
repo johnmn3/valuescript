@@ -1,0 +1,20 @@
+vs-record 1
+name clo-ef98d229be5b2e12
+source src/java/util/AbstractSet.vs
+span sha256:67851be58e7f0219f1129dd6152bf3ec62ed42ee56cf75e8fb5d770dff31d2a2 1563
+order 15
+module clo-ef98d229be5b2e12 clo-ef98d229be5b2e12.wasm sha256:3b87dbe76a4912bddee41190801909417cc9c376694afaac3577fc5c1656c57b 958 kind=1 cid=clo-ef98d229be5b2e12 capc=0 argc=2 arity=66
+leaf clo-ef98d229be5b2e12 0 "first"
+leaf clo-ef98d229be5b2e12 1 "lookup-value"
+leaf clo-ef98d229be5b2e12 2 "\x02:state"
+leaf clo-ef98d229be5b2e12 3 "get"
+leaf clo-ef98d229be5b2e12 4 "deref"
+leaf clo-ef98d229be5b2e12 5 "java.util.AbstractMap/-entries"
+leaf clo-ef98d229be5b2e12 6 "mapv"
+leaf clo-ef98d229be5b2e12 7 "seq"
+leaf clo-ef98d229be5b2e12 8 "fn?"
+leaf clo-ef98d229be5b2e12 9 "accept"
+leaf clo-ef98d229be5b2e12 10 "vs.interop/invoke"
+leaf clo-ef98d229be5b2e12 11 "next"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

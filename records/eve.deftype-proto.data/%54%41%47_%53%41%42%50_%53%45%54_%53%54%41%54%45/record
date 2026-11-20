@@ -1,0 +1,23 @@
+vs-record 1
+name eve.deftype-proto.data/TAG_SABP_SET_STATE
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:6c5bbd85b97475b02536bb30ea5862d0e290f316ba1ff822b1ba802af64f5723 53
+module value value.wasm sha256:36866db76e1a7dbccc7acc1136596a619bf00e65b377385422082d1f28b591e2 501 kind=2
+module meta meta.wasm sha256:5209ba2efb133596142178889bf49f7e00a57313f0525a3984969dfd443f4d29 728 kind=0
+leaf value 0 "eve.deftype-proto.data/TAG_SABP_SET_STATE"
+leaf value 1 "eve/SabpSetStateV1"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/TAG_SABP_SET_STATE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01TAG_SABP_SET_STATE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

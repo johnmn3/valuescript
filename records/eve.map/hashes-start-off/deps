@@ -1,0 +1,15 @@
+clojure.core/list
+clojure.core/merge
+clojure.core/with-meta
+eve.hamt-util/popcount32
+eve.host/long
+eve.map/NODE_HEADER_SIZE
+vs.core/num-add
+vs.core/num-long
+vs.core/num-mul
+vs.core/num-ulong
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

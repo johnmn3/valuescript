@@ -1,0 +1,17 @@
+clojure.core/merge
+eve.flat.chunk/shaped-keys
+eve.flat.chunk/sort-by-key-bytes
+eve.flat.chunk/typed-index
+get
+keys
+list
+vs.core/prog-h-def-meta!
+vs.core/prog-h-dot-get
+vs.core/prog-h-fieldable?
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/expand-by-name
+vs.macros/when-core
+vs.macros/when-let-core

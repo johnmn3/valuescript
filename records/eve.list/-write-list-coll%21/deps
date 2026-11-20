@@ -1,0 +1,17 @@
+clojure.core/merge
+eve.codec/encode-value
+eve.deftype-proto.alloc/NIL_OFFSET
+eve.list/alloc-list-node!
+eve.list/write-list-header!
+list
+nth
+vec
+vs.core/char-count
+vs.core/num-dec
+vs.core/num-neg?
+vs.core/num-zero?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

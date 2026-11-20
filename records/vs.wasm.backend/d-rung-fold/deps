@@ -2,10 +2,12 @@
 =
 inc
 vs.compiler-utils/dsl-list2
+vs.compiler-utils/dsl-list3
 vs.jit-wasm/call-arg
 vs.jit-wasm/ir-call-argc
 vs.jit-wasm/w5-mul-k
 vs.jit-wasm/w5-mul-k-side
+vs.jit-wasm/w5-range-safe-env?
 vs.jit-wasm/w5-rung-mt
 vs.macros/and-core
 vs.macros/cond-core

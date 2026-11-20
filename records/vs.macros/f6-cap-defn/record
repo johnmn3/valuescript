@@ -1,0 +1,26 @@
+vs-record 1
+name vs.macros/f6-cap-defn
+source src/vs/macros.vs
+span sha256:241db671e656a62c26387b1c717bb18021bfbe4cff9e14ba9057ebd4f1c6862d 477
+order 368
+module fn fn.wasm sha256:b9902fc9934cd6aeb8fbdaa64c93a2c617d99e7fd91aeaad1d74a7cb9ddf76e2 1953 kind=1
+leaf fn 0 "def"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "__f6cap"
+leaf fn 3 "str"
+leaf fn 4 "deref"
+leaf fn 5 "clojure.core"
+leaf fn 6 "var"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/formCount"
+leaf fn 12 "vs.macros/-fnth"
+leaf fn 13 "vs.form-runtime/makeList"
+inline vs.macros/-core-sym
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-sym
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

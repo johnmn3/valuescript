@@ -1,0 +1,41 @@
+vs-record 1
+name eve.deftype-proto.data/slab-layout
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:6810ab8a120f899a5e853ad50ecbf29e8782c8880b2c422809373d47a6aad60d 878
+module meta meta.wasm sha256:0da7be5c2896a68b146a0567c95fd51cf476f939fb014587e5467144f1b61259 1053 kind=0
+module fn fn.wasm sha256:71fdf9db5a031178d392e105378d7802e279ca1b04d93d0cff77ca5bb9231356 1180 kind=1 arity=66
+leaf meta 0 "eve.deftype-proto.data/slab-layout"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01slab-layout"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Calculate layout for a slab with given block-size and capacity.\x0a   Returns {:total-bytes :bitmap-offset :bitmap-size :desc-offset :data-offset :total-blocks}.\x0a   Used for SAB/heap slabs where bitmap, descriptor columns and data share one buffer:\x0a   [header 64][bitmap][descriptor columns][data]."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01block-size"
+leaf meta 12 "\x01capacity-bytes"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-quot"
+leaf fn 1 "eve.deftype-proto.data/SLAB_HEADER_SIZE"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "eve.deftype-proto.data/BITMAP_ALIGNMENT"
+leaf fn 5 "vs.core/num-dec"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "\x02:total-bytes"
+leaf fn 8 "\x02:bitmap-offset"
+leaf fn 9 "\x02:bitmap-size"
+leaf fn 10 "\x02:desc-offset"
+leaf fn 11 "\x02:data-offset"
+leaf fn 12 "\x02:total-blocks"
+leaf fn 13 "vs.core/rt-kvmap-own"
+inline eve.deftype-proto.data/bitmap-byte-size
+inline eve.deftype-proto.data/desc-table-byte-size
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Long/neg-lo
+source src/java/lang/Long.vs
+span sha256:b2571dbb94988e07e4bbe59024a0160b1755e639ad7165366fdc1e07bf098283 14
+module value value.wasm sha256:f77070e1a1b3c7a46defab65702bc8dfd14ab8475658bd64f77ae591df827a1f 459 kind=2
+leaf value 0 "java.lang.Long/neg-lo"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

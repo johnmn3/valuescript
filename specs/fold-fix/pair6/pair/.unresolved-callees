@@ -1,0 +1,99 @@
+;; MD-2 landing 2026-10-19: the 41 lines the merge train deleted (b50735d) are restored. Measured: the builder this landing
+;; compiles from the merged corpus over the committed pair leaves exactly these 41 names to stubs (gen2: sites=391 names=60
+;; allowed=127 -> 41 UNRESOLVED), as EM8's own landing measured (CLEAN, sites=391 names=60); the train's sites=127
+;; names=19 was read over committed sidecars that were not the builder's own (check-artifact-freshness: SIDECARS
+;; SHA-MISMATCH, CORE NOT-DERIVED at 8e6eb848c).
+;; vs/.unresolved-callees - the DECLARED call sites the landed builder binds to a name-throwing stub (DIRECT/throw-<n>): a callee
+;; no module of the link defines. Gate 12 (scripts/check-unresolved-callees, via toolchain/unresolved.vs) reads
+;; this file: a name NOT listed fails the gate (a misspelling such as vs.cf.kv/-page, or a retired host primitive newly
+;; called), and a name listed that no site is bound to any more fails as STALE - the list only SHRINKS. MEASURED on the
+;; chain19's landed builder (sha256 31dbaa38..., source dc0ab76db): 381 sites, 60 names, 1 STALE line (vs.core/struct-get-arm,
+;; a TREE line, deleted by the chain18-fixed-point landing, 2026-10-14, ET; no TREE line remains). Before it, the integration tip
+;; f1f3ca7's builder (59fe77ec...): 391 sites, 61 names (post-silent-link, 2026-10-13, ET).
+;;
+;; This list is the TEMPLATE's (the shipped builder's, and a generation's). A PROGRAM link NAMES its own unresolved callee —
+;; the kernel prints a row `unresolved callee <leaf>, called in <caller>` on stderr and goes on (boot.vs lk_unres_row);
+;; the LAUNCHER's policy decides what the row costs (vs-wasm-leg link_err_policy: a warning by default, and under
+;; VS_UNRESOLVED=strict a refusal, exit 75, no module). Never named (boot.vs lk_host_leaf), two namespaces absent by
+;; design: js/<name> (the host's, provided by an embedder) and vs.interop/<name> (the Java runtime, composed only
+;; where the launcher sees a spelling that can call it; the lowering of a served method guards the call, so in a program
+;; without it the untaken branch's name is meant to be a stub — MEASURED: veil-edit 25 sites, host_interop_g10_test 2).
+;;
+;; LANDING COUPLING (vs/docs/build.md "Landing a new artifact"; vs/toolchain/README.md "Landing and the declared list"):
+;; this file is read against the COMMITTED builder, so gate 12 goes STALE the moment a landed builder carries a defn this
+;; list names as TREE (today vs.core/struct-get-arm), and FAILS on any NEW stub name a landed generation introduces (a
+;; corpus change that adds a call of a name nothing defines). The landing / integration commit that copies the eight files
+;; into src/vs/kernel/wasm/ edits THIS FILE IN THE SAME CHANGE: delete the lines the gate reads STALE, and add — with a
+;; class and a reason — only a name the new corpus legitimately leaves to a stub. Run `bash vs/scripts/check-unresolved-callees`
+;; on the landed tree before committing it; a landing that leaves gate 12 red is not landed.
+;;
+;; THE CLASSES (each name is first on its line; the rest of the line is a comment the gate does not read)
+;;   GAP        the emitter's per-form gap idiom: (emit-gap) in jit_wasm.vs is a call whose trap names the unsupported
+;;              shape (no defn exists by design: 106 functions carry one)
+;;   INTRINSIC  a name the emitter lowers IN PLACE (jit_wasm.vs w5-intrinsic-callee? / objmodel-arm-callee-p) - the site
+;;              left bound to a stub is the shape the lowering did not take
+;;   HOST       a retired JS-host primitive (the host-*, slab-struct-*, shape-registry and *-arm families of core.vs, the
+;;              JS map/object helpers of analyzer.vs): no .vs defn or def of the name exists in vs/src/vs (grep, verified
+;;              here); the vs-<name> wrapper that calls it trips by name if its arm runs. Not spellings: a wasm member
+;;              named vs-<name> often exists and is NOT what the call resolves (the link's qualified step has no alias).
+;;   TREE       defined in the corpus tree (a defn exists) but absent from the COMMITTED builder: it links on the chain
+;;              that carries that corpus change - delete the line when the gate reads it STALE
+;;
+;; c-speed U2.1 (2026-11-07): 10 STALE lines off (vs.core/host-chunk vs.core/host-chunk-cons vs.core/host-chunk-first vs.core/host-chunk-rest vs.core/host-chunked-seq? vs.core/host-doall vs.core/host-seq? vs.core/seq-from-iterable vs.core/vec-slice-arm vs.core/vector-peek-arm): their only call sites were in VSv1's families U6 deleted from core.vs; the U2.1 link read them STALE (0 UNRESOLVED).
+;; C1 (2026-11-09): vs.core/host-lazy-seq off — its one call site, vs-lazy-seq (core.vs), is the native carrier lazy-seq* now and the declare is deleted, so a builder carrying C1 binds no site to it (the line would read STALE there). Read against the pre-C1 builder this file is one name short (LANDING COUPLING above).
+vs.analyzer-scope/char-code-at-0             # INTRINSIC
+vs.analyzer/host-map-has                     # HOST
+vs.analyzer/map-set                          # HOST
+vs.analyzer/obj-keys                         # HOST
+vs.core/am-assoc-arm                         # HOST
+vs.core/am-dissoc-arm                        # HOST
+vs.core/am-seq-arm                           # HOST
+vs.core/assoc-fallback                       # HOST
+vs.core/assoc-slab-arm                       # HOST
+vs.core/clj-to-js                            # HOST
+vs.core/conj-slab-arm                        # INTRINSIC
+vs.core/cons-cell                            # HOST
+vs.core/cons-rest                            # HOST
+vs.core/def-type-array                       # HOST
+vs.core/def-type-nth                         # HOST
+vs.core/deftype-array-count                  # HOST
+vs.core/eve-hamt-empty                       # HOST
+vs.core/eve-hash-set-raw                     # HOST
+vs.core/eve-vector-raw                       # HOST
+vs.core/hm-dissoc-arm                        # HOST
+vs.core/host-defprotocol                     # HOST
+vs.core/host-deftype-get-field               # HOST
+vs.core/host-extend-type                     # HOST
+vs.core/host-instance                        # HOST
+vs.core/host-lazy-realize                    # HOST
+vs.core/host-slab-struct?                    # HOST
+vs.core/is-empty                             # HOST
+vs.core/js-array-seq-arm                     # HOST
+vs.core/js-to-clj                            # HOST
+vs.core/list-pop-arm                         # HOST
+vs.core/lookup-shape                         # HOST
+vs.core/lookup-shape-by-signature            # HOST
+vs.core/lookup-type-by-name                  # HOST
+vs.core/register-shape                       # HOST
+vs.core/satisfies                            # HOST
+vs.core/seq-chain                            # HOST
+vs.core/set-disj-arm                         # HOST
+vs.core/shape-registry-from-data             # HOST
+vs.core/shape-registry-to-map                # HOST
+vs.core/slab-struct-alloc                    # HOST
+vs.core/slab-struct-get                      # HOST
+vs.core/slab-struct-keys                     # HOST
+vs.core/slab-struct-literal                  # HOST
+vs.core/slab-struct-set                      # HOST
+vs.core/slab-struct-shape-id                 # HOST
+vs.core/vector-get-arm                       # INTRINSIC
+vs.jit-wasm/emit-gap                         # GAP
+;; (A)(ii), 2026-10-31 (U2.3's bake re-based off vs1, composed on claude/mm-act0-a; ruled 16:03 ET, signal 19055db7b): five
+;; names truly undefined with REACHED callers — dead JS-era branches inside live fns, which trap today. Each is a G3 defect
+;; to fix at its caller (a native .vs body, or the branch deleted); the reached callers are from
+;; docs/port-gap-closure/coordination/data/model-migration/a-link-probe-ii/callers-reach.txt.
+js/Array.from                                # HOST  G3 defect: caller vs.core/vs-seq
+js/Array.of                                  # HOST  G3 defect: callers vs.core/partition-take, -c2-vector2, vs-doall, two closures
+set-property                                 # HOST  G3 defect: caller vs.core/coll-tag
+vs.core/__vs-eveHashMapRawArr                # HOST  G3 defect: callers vs.core/vs-hash-map, -c2-hash-map4
+vs.reader-host/symMeta                       # HOST  G3 defect: callers vs.macros/readFusionFlags, purity-sym-meta

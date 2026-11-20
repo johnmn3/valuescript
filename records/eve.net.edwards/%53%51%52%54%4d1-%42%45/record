@@ -1,0 +1,27 @@
+vs-record 1
+name eve.net.edwards/SQRTM1-BE
+source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
+span sha256:72ce13912290a0c8773fb4107c010ffda2498893deacb674501e944c5ea75be2 63
+module value value.wasm sha256:654cddc17948b76ecfc4df13b86ee4836f705d9e31dd8e8211d01d2341991011 573 kind=2
+module meta meta.wasm sha256:713704b438adc674d180ad32f295ab320f4c615fe9f0bbcb2c37c35fb4221fd0 698 kind=0
+leaf value 0 "eve.net.edwards/SQRTM1-BE"
+leaf value 1 "eve.net.ed25519/SQRTM1"
+leaf value 2 "lookup-value"
+leaf value 3 "eve.net.ed25519/pack25519"
+leaf value 4 "rseq"
+leaf value 5 "vec"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "eve.net.edwards/SQRTM1-BE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.edwards"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01SQRTM1-BE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

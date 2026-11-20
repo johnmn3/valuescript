@@ -1,0 +1,18 @@
+vs-record 1
+name eve.flat-io/i32
+source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
+span sha256:f4edf15e5a789d6041240b439a129b8d194e9a5c77a7954b50ee595995084b73 2428
+order 1008777
+module fn fn.wasm sha256:026a6cc1a625ab907af8e0cda37e3facca5ca3044a7fe8994553f453089d5eef 4753 kind=1 arity=66
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-int"
+leaf fn 2 "aget"
+leaf fn 3 "vs.core/num-long"
+leaf fn 4 "vs.core/num-ulong"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "vs.core/num-shl"
+leaf fn 7 "vs.core/num-bor"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-uint"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -79,6 +79,7 @@
      ;; L14 C5 / C6: every slot this module writes carries the child's page CID and image (the kernel's one slot
      ;; writer)
      (wasm/import eve/slot_store_root [:i32 :i32] :- :none)
+     (wasm/import eve/slot_store_root_deferred [:i32 :i32] :- :none)   ;; Landing C (W2c Arm 1): a var root's slot, written pending
      ;; the two extcid.vs layout names this module reads (aegis/docs/extcid-v3/FORMAT.md §2.1): runtime.wasm is built
      ;; apart from kernel.vs, so it carries its own copy — equal to extcid.vs's, which scripts/check-extcid-consts
      ;; enforces (invariant A: never a second value)
@@ -2325,14 +2326,17 @@
      ;;                  alloc_block sentinel on allocation failure.
      ;;
      ;; Mint the 64-B slot for init_val_off in a staging block (eve.vs
-     ;; slot_store_root, the kernel's one slot writer), then atom_alloc
+     ;; slot_store_root_deferred, Landing C / W2c Arm 1: a var root is written
+     ;; pending — atom_alloc copies the pending slot into the fresh atom, and
+     ;; the seal is paid only at first compare / seal-fold / publish, resolved
+     ;; in atom.vs atom_cas_x), then atom_alloc
      ;; copies that slot into the fresh atom's current slot
      ;; (version_seq = 0, epoch = 0). Return the atom offset.
      (wasm/defn runtime_atom {:export true :return :i32} [init_val_off :- :i32]
        (wasm/let [slot :- :i32 (alloc/alloc_block 4)
                a    :- :i32 0]
          (wasm/when (wasm/< slot 0) (wasm/return slot))
-         (eve/slot_store_root slot init_val_off)   ;; the whole 64-B slot (page CID, INNER_OFFSET, VERSION 3, FLAGS, content image), never deferred (an atom CAS compares slots)
+         (eve/slot_store_root_deferred slot init_val_off)   ;; the whole 64-B slot (page CID, INNER_OFFSET, VERSION 3, FLAGS), SHA band pending — resolved at first compare (atom.vs atom_cas_x)
          (wasm/set! a (atom/atom_alloc slot))
          (wasm/when (wasm/< a 0) (wasm/return a))
          ;; Full-init the block (rule 12 — alloc_block hands back
@@ -2552,7 +2556,7 @@
        (wasm/let [slot :- :i32 (alloc/alloc_block 4)
                a    :- :i32 0]
          (wasm/when (wasm/< slot 0) (wasm/return slot))
-         (eve/slot_store_root slot init_val_off)   ;; the whole 64-B slot (page CID, INNER_OFFSET, VERSION 3, FLAGS, content image), never deferred (an atom CAS compares slots)
+         (eve/slot_store_root_deferred slot init_val_off)   ;; runtime_atom's pending mint (Landing C, W2c Arm 1): a volatile's root is a var root
          (wasm/set! a (atom/atom_alloc slot))
          (wasm/when (wasm/< a 0) (wasm/return a))
          (rt_volatile_cid a)
@@ -2578,10 +2582,16 @@
 
      ;; runtime_cas_BANG(atom_off, expected_val_off, new_val_off) → RAW 0/1 —
      ;; `compare-and-set!` at the VALUE level: commits iff the atom's current
-     ;; inner-offset is expected_val_off. The expected slot is re-minted from
+     ;; slot carries expected_val_off's IMAGE. The expected slot is re-minted from
      ;; expected_val_off exactly as runtime_atom / runtime_reset_BANG mint
-     ;; theirs (eve.vs slot_store_root, never deferred), so
-     ;; byte-equality of the 64 B ⇔ equality of the inner offsets. Two
+     ;; theirs (eve.vs slot_store_root, never deferred), and atom_cas (atom.vs)
+     ;; compares only the 32-B digest band, bytes 32..63 (_slot_image's image) —
+     ;; NOT the INNER_OFFSET. So the compare is by CONTENT where the value images
+     ;; by content (_slot_image tiers 1-3b: a sealed block's SHA, a scalar, a
+     ;; string — an equal-but-distinct expected value matches) and by IDENTITY
+     ;; only where it images by its offset (tier 4: a frame, a regex, a fn, an
+     ;; atom). (A linked program runs js/kr.runtime_cas_BANG as
+     ;; program_runtime.vs kcas, its u.f3 row, over the same atom_cas.) Two
      ;; class-4 staging slots, forgotten (Invariant A — the
      ;; runtime_reset_BANG posture). ONE attempt: the retry (re-deref,
      ;; re-apply the transform) is the caller's loop (core.vs swap!).

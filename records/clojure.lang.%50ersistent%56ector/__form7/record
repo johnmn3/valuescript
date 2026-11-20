@@ -1,0 +1,9 @@
+vs-record 1
+name clojure.lang.PersistentVector/__form7
+source src/clojure/lang/PersistentVector.vs
+span sha256:096ac4152eb23b9d151306e5f901014eed3fd4eec7d0bda0b3b4ec0bf3b1b751 38
+module meta meta.wasm sha256:631705a439a5f90fcb9469609f60bcc7398fff284f7110f73385beaaef5260f6 399 kind=0
+leaf meta 0 "clojure.lang.Counted"
+leaf meta 1 "clojure.lang.PersistentVector/interface!"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

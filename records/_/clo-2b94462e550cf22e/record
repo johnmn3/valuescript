@@ -1,0 +1,29 @@
+vs-record 1
+name clo-2b94462e550cf22e
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+order 7
+module clo-2b94462e550cf22e clo-2b94462e550cf22e.wasm sha256:73871330320fcba0a8ddbeba839d41cbf6cf8420f32ba881af67d2d90217740b 1346 kind=1 cid=clo-2b94462e550cf22e capc=0 argc=3 arity=67
+leaf clo-2b94462e550cf22e 0 "\x02:state"
+leaf clo-2b94462e550cf22e 1 "get"
+leaf clo-2b94462e550cf22e 2 "deref"
+leaf clo-2b94462e550cf22e 3 "vs.core/num-integer?"
+leaf clo-2b94462e550cf22e 4 "less-than"
+leaf clo-2b94462e550cf22e 5 "count"
+leaf clo-2b94462e550cf22e 6 "greater-than"
+leaf clo-2b94462e550cf22e 7 "Index: "
+leaf clo-2b94462e550cf22e 8 ", Size: "
+leaf clo-2b94462e550cf22e 9 "str"
+leaf clo-2b94462e550cf22e 10 "\x02:vs-type"
+leaf clo-2b94462e550cf22e 11 "java.lang.IndexOutOfBoundsException"
+leaf clo-2b94462e550cf22e 12 "\x02:message"
+leaf clo-2b94462e550cf22e 13 "\x02:cause"
+leaf clo-2b94462e550cf22e 14 "vs.core/rt-kvmap-own"
+leaf clo-2b94462e550cf22e 15 "throw-error"
+leaf clo-2b94462e550cf22e 16 "subvec"
+leaf clo-2b94462e550cf22e 17 "concat"
+leaf clo-2b94462e550cf22e 18 "vec"
+leaf clo-2b94462e550cf22e 19 "reset!"
+leaf clo-2b94462e550cf22e 20 "vs.core/rt-drop-own"
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

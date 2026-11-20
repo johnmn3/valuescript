@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/pscr_reserve
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:69b476f9221258fc84986b87bcd49e19091083779c7852593d495b6ef7b10eb6 805
+module kbody k1.body sha256:17182e31a612056342d4c252341093244ebb8c8fc419906f49d73ab4f1b61eec 108 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.ThreadUnsafePscr/reserve!"
+layout kernel
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

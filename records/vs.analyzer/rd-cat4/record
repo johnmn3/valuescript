@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/rd-cat4
+source src/vs/analyzer.vs
+span sha256:118f14d5bb31cb8deaf91b945214f23d0df3912978da16b71bd1684a95fc49bd 38
+order 432
+module fn fn.wasm sha256:dd1973c8e0acc7b0357e1582776f569ba8c8c74432e8d6aa9dc0a3a3c85007c0 340 kind=1
+leaf fn 0 "str"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

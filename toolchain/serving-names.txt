@@ -6,6 +6,9 @@
 # set; the U2.5-deleted mx-* names have no records here and are not admitted). toolchain/serving-table.py
 # admits a records def only if its name is listed here. Keep the list measured: a name that stops
 # being served comes off; a newly served name goes on with its measurement.
+# c-speed U2.1 (2026-11-07): 32 vs.core rows off — U2.1's U6 deleted their definitions from core.vs (VSv1's lazy /
+# eager families, concat-async-step, the vs-repeat / vs-repeatedly / vs-range arms; U2.1-CHANGES.md §1c U6): they have no
+# records member, so nothing serves them; preflight-mint found no .vs source naming one (u2/tools/preflight-mint.py).
 vs.analyzer-scope/git-prefix-ns?
 vs.analyzer-scope/string-literal?
 vs.analyzer/vs-body
@@ -49,8 +52,6 @@ vs.core/-c2-vector4
 vs.core/_atom-raw-deref
 vs.core/add-watch
 vs.core/async-to-array-step
-vs.core/concat-async-step
-vs.core/concat-lazy
 vs.core/deref
 vs.core/drop-async-step
 vs.core/drop-while-async-step
@@ -58,7 +59,6 @@ vs.core/filter-async-step
 vs.core/interleave-append-lazy
 vs.core/interleave-lazy-cursors
 vs.core/iter-seq
-vs.core/partition-lazy
 vs.core/prog--add-watch--3
 vs.core/prog--apply--2
 vs.core/prog--assoc--3
@@ -105,7 +105,6 @@ vs.core/prog--vreset!--2
 vs.core/remove-watch
 vs.core/reset!
 vs.core/set-broadcast-watch-fn
-vs.core/take-lazy
 vs.core/volatile!
 vs.core/vreset!
 vs.core/vs-apply
@@ -114,50 +113,22 @@ vs.core/vs-complement
 vs.core/vs-cons
 vs.core/vs-constantly
 vs.core/vs-contains?
-vs.core/vs-cycle--walk
 vs.core/vs-defprotocol
-vs.core/vs-distinct
-vs.core/vs-distinct-lazy
-vs.core/vs-drop
-vs.core/vs-drop-while
 vs.core/vs-empty?
 vs.core/vs-extend-type
-vs.core/vs-filter
-vs.core/vs-filter-lazy
-vs.core/vs-filterv
 vs.core/vs-frequencies
 vs.core/vs-get
 vs.core/vs-group-by
 vs.core/vs-identical?
 vs.core/vs-identity
 vs.core/vs-instance?
-vs.core/vs-interpose
-vs.core/vs-interpose-lazy
-vs.core/vs-into
-vs.core/vs-iterate_
-vs.core/vs-keep
-vs.core/vs-keep-lazy
 vs.core/vs-keys
 vs.core/vs-lazy-seq
-vs.core/vs-map-indexed
-vs.core/vs-map-indexed-lazy
-vs.core/vs-map-lazy
-vs.core/vs-map-multi
-vs.core/vs-mapv
 vs.core/vs-next
 vs.core/vs-nth
-vs.core/vs-peek
-vs.core/vs-range--bounded
-vs.core/vs-repeat--inf
-vs.core/vs-repeat--n
-vs.core/vs-repeatedly--inf
-vs.core/vs-repeatedly--n
 vs.core/vs-rest
 vs.core/vs-select-keys
 vs.core/vs-seq
-vs.core/vs-take
-vs.core/vs-take-while
-vs.core/vs-take-while-lazy
 vs.core/vs-vals
 vs.core/vs-vector
 vs.ir/anode-view-or-self

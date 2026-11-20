@@ -1,0 +1,23 @@
+vs-record 1
+name eve.map/HAMT_MAX_DEPTH
+source vendor/eve/src/eve/map.cljc
+span sha256:bc8d81742591045ab8394ff43c83468b7247732e675889c17798c133adf97fa5 41
+module value value.wasm sha256:b4627b15aa04eaf718e25bac7aed71995d87457b475764057a98f4997246a8c8 460 kind=2
+module meta meta.wasm sha256:890b89b15f5dc0d8bc840d66118447ba5217cbb93900362fddb30fe86819307a 715 kind=0
+leaf value 0 "eve.map/HAMT_MAX_DEPTH"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.map/HAMT_MAX_DEPTH"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01HAMT_MAX_DEPTH"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "\x02:const"
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

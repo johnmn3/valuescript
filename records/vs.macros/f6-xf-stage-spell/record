@@ -1,0 +1,39 @@
+vs-record 1
+name vs.macros/f6-xf-stage-spell
+source src/vs/macros.vs
+span sha256:ea3494f1988e98552030131e029022ad90369e5ca1d1c63406f15b886cc6da9b 1991
+order 370
+module fn fn.wasm sha256:0c1a135c63ae764bc509b34a1ef8be11c9381ebaad16f5b3f1b451087c746bc9 13731 kind=1
+leaf fn 0 "map"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.form-runtime/isList"
+leaf fn 7 "vs.form-runtime/formCount"
+leaf fn 8 "vs.macros/-fnth"
+leaf fn 9 "vs.form-runtime/makeList"
+leaf fn 10 "filter"
+leaf fn 11 "remove"
+leaf fn 12 "keep"
+leaf fn 13 "values-equal"
+leaf fn 14 "take"
+leaf fn 15 "drop"
+leaf fn 16 "mapcat"
+leaf fn 17 "take-while"
+leaf fn 18 "drop-while"
+leaf fn 19 "partition-all"
+leaf fn 20 "map-indexed"
+leaf fn 21 "take-nth"
+leaf fn 22 "interpose"
+leaf fn 23 "partition-by"
+leaf fn 24 "dedupe"
+leaf fn 25 "distinct"
+leaf fn 26 "keep-indexed"
+inline vs.macros/-list1
+inline vs.macros/-list2
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

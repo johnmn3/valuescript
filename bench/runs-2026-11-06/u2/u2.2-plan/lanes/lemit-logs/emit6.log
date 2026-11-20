@@ -1,0 +1,4 @@
+start 13:59:32 UTC load 15.75 27.29 38.59
+bench_mmap rc=0 wall=96.2s out_bytes=1416855 load 11.45 22.91 35.94
+vanilla_1brc rc=0 wall=32.5s out_bytes=1346692 load 11.85 21.77 35.08
+done 14:01:41 UTC

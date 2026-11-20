@@ -4,4 +4,5 @@ nil?
 vs.jit-wasm/ir-if-else
 vs.jit-wasm/ir-if-then
 vs.jit-wasm/w5-rung-mt
+vs.jit-wasm/w5-served-long-if?
 vs.macros/defn-core

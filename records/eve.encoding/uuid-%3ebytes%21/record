@@ -1,0 +1,38 @@
+vs-record 1
+name eve.encoding/uuid->bytes!
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:b5b0e579a908a14eb4d7b50c98a3462060a7fa04f559cb9170b75a646f46569c 211
+module meta meta.wasm sha256:d2f85f3c5527568bed0e7c076cf5018e72451c8b4d3fd3c4b3a5fd9ce4399275 680 kind=0
+module fn fn.wasm sha256:282bbca063b30848b5ac67cc092f1bc66a93fcd7a42d57cfd5cd1f5bf80f852c 2090 kind=1 arity=67
+leaf meta 0 "eve.encoding/uuid->bytes!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01uuid->bytes!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01u"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01off"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "str"
+leaf fn 1 "-"
+leaf fn 2 ""
+leaf fn 3 "vs.core/char-replace"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "nth"
+leaf fn 8 "vs.core/num-int"
+leaf fn 9 "vs.core/num-le"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "vs.core/num-inc"
+leaf fn 12 "vs.core/num-ubyte"
+leaf fn 13 "aset"
+inline eve.encoding/nibble
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

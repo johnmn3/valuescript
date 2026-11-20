@@ -1,0 +1,35 @@
+vs-record 1
+name java.math.BigDecimal/__form5
+source src/java/math/BigDecimal.vs
+span sha256:fb483ed18624b2c2c47cd668bc0dd686f87563cc0e04affae8783ebf5f1ae4ca 544
+module meta meta.wasm sha256:488980feb3336addab534ea7cbc88e538ab28d84eece2c7243272b0b5b3ae629 958 kind=0
+leaf meta 0 "java.math.BigDecimal"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Number"
+leaf meta 5 "java.lang.Comparable"
+leaf meta 6 "compareTo"
+leaf meta 7 "clo-72bf3f50ba2bfc01"
+leaf meta 8 "signum"
+leaf meta 9 "clo-1724da37f1209ffd"
+leaf meta 10 "min"
+leaf meta 11 "clo-6a0f8d1ed0473d9c"
+leaf meta 12 "max"
+leaf meta 13 "clo-b11b7aab2bb57f86"
+leaf meta 14 "equals"
+leaf meta 15 "clo-ace59c53e86c727e"
+leaf meta 16 "toString"
+leaf meta 17 "clo-45126cc8ce7ba615"
+leaf meta 18 "doubleValue"
+leaf meta 19 "clo-3c95e837898bfc2a"
+leaf meta 20 "floatValue"
+leaf meta 21 "vs.core/rt-kvmap-own"
+leaf meta 22 "zipmap"
+leaf meta 23 "vs.interop/register-class!"
+inline java.math.BigDecimal/compareTo
+inline java.math.BigDecimal/max*
+inline java.math.BigDecimal/min*
+inline java.math.BigDecimal/signum
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

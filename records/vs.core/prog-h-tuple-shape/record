@@ -1,0 +1,28 @@
+vs-record 1
+name vs.core/prog-h-tuple-shape
+source src/vs/core.vs
+span sha256:e2cb44a0f14f1249afdce67c91d5a57859ad7b1fdf651cf2cf93ef0925a8ee95 512
+order 2458
+module fn fn.wasm sha256:70ea069b4d15b568123ee9dd49a328c55002c43bf5a0be841bab6c0a25eabe0f 3557 kind=1
+leaf fn 0 "/"
+leaf fn 1 "vs.core/rt-text?"
+leaf fn 2 "vs.core/rt-num?"
+leaf fn 3 "vs.core/rt-str1"
+leaf fn 4 "vs.core/prog-h-str1"
+leaf fn 5 "vs.core/rt-scat"
+leaf fn 6 " vs-tuple-shape-"
+leaf fn 7 ""
+leaf fn 8 "vs.core/rt-scatn"
+leaf fn 9 "vs.core/rt-var-find"
+leaf fn 10 "vs.core/rt-nil?"
+leaf fn 11 "vs.core/rt-vec0"
+leaf fn 12 "f"
+leaf fn 13 "vs.core/rt-vconj"
+leaf fn 14 "c"
+leaf fn 15 "vs.tuple/n"
+leaf fn 16 "vs.core/prog-h-type-shape!"
+leaf fn 17 "vs.core/rt-var-set!"
+inline vs.core/prog--str--2
+inline vs.core/prog--str--3
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

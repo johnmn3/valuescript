@@ -10,7 +10,11 @@ vs.core/cons-rest
 vs.core/count-nonslab
 vs.core/hash-map-count
 vs.core/host-lazy-realize
+vs.core/line-view-count
+vs.core/line-view?
 vs.core/list-count
+vs.core/prog-h-tuple?
+vs.core/rt-seqn
 vs.core/set-count
 vs.core/vector-count
 vs.macros/defn-core

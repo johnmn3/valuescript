@@ -1,0 +1,15 @@
+vs-record 1
+name java.util.Random/-sqrt
+source src/java/util/Random.vs
+span sha256:8256e085b5ba59383650aa1bd64df4d74d8e51754c49768927d0fa28e08832ca 604
+order 1006790
+module fn fn.wasm sha256:f4f62812d4945866fef7277839bea2c9c89368668729fa3556e3fb06e6ad5065 3406 kind=1 arity=65
+leaf fn 0 "mod"
+leaf fn 1 "values-equal"
+leaf fn 2 "quot"
+leaf fn 3 "identity"
+leaf fn 4 "first"
+leaf fn 5 "second"
+leaf fn 6 "vs.core/rt-drop-own"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

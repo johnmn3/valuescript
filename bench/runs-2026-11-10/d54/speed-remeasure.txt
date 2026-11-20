@@ -1,0 +1,33 @@
+# speed-remeasure.txt — the receipt: toolchain/speed-gate's two probes from the D54 landing's link work, 7 alternating
+# rounds each, the gate's own command line (speed-gate:77), this box, 2026-11-10 01:40-01:42 AM ET.
+REMEASURE start 01:40:32 ET load 0.88 1.20 1.35
+round 1 new 7.337 s digest-ok=y load 1.05
+round 1 previous 7.535 s digest-ok=y load 1.12
+round 2 new 7.462 s digest-ok=y load 1.26
+round 2 previous 8.100 s digest-ok=y load 1.32
+round 3 new 7.151 s digest-ok=y load 2.45
+round 3 previous 7.962 s digest-ok=y load 2.50
+round 4 new 7.506 s digest-ok=y load 2.42
+round 4 previous 7.551 s digest-ok=y load 3.11
+round 5 new 7.445 s digest-ok=y load 3.09
+round 5 previous 7.530 s digest-ok=y load 3.00
+round 6 new 7.312 s digest-ok=y load 2.85
+round 6 previous 7.653 s digest-ok=y load 2.78
+round 7 new 7.463 s digest-ok=y load 2.66
+round 7 previous 8.013 s digest-ok=y load 2.61
+REMEASURE end 01:42:19 ET
+# summary (min / median / max):
+new n 7 min 7.151 median 7.445 max 7.506
+previous n 7 min 7.530 median 7.653 max 8.100
+ratio fastest 0.950 · medians 0.973
+
+# the gate's own three runs (byform-land, logs/land-speed-gate.log, 01:38-01:39 AM ET):
+compile by new (756da5f952c5649d): 3.32 s (speed-probe-30212e99588e2666.wasm)
+compile by previous (ef1da003b0a1aefe): 0.09 s (speed-probe-2311b04967bb0c1f.wasm)
+run 1 new: 7.86 s
+run 1 previous: 8.09 s
+run 2 new: 7.58 s
+run 2 previous: 7.57 s
+run 3 new: 7.62 s
+run 3 previous: 7.04 s
+SPEED-GATE: new 756da5f952c5649d 7.58 s · previous ef1da003b0a1aefe 7.04 s · ratio 1.08 (tolerance 1.034) -> STOP

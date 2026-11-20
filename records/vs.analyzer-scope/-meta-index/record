@@ -2,9 +2,10 @@ vs-record 1
 name vs.analyzer-scope/-meta-index
 source src/vs/analyzer_scope.vs
 span sha256:634f2ee5b9d0e815d6665197357b821025770e55cbc534ef968cec394960a7ac 182
+order 52
 module fn fn.wasm sha256:7e2b5ee55f52f364290746fd7fdc0f082c3bd70317b9d1c4212ec11e70b57c23 759 kind=1
 leaf fn 0 "scope-form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

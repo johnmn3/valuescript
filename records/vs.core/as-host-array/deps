@@ -2,4 +2,6 @@
 js/Array.isArray
 type-byte
 vs.core/cons-cell
+vs.core/line-view?
+vs.core/prog-h-tuple?
 vs.macros/defn-core

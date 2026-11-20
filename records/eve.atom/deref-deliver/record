@@ -1,0 +1,34 @@
+vs-record 1
+name eve.atom/deref-deliver
+source vendor/eve/src/eve/atom.cljc
+span sha256:182e05e01f469b945c2eb50d4c283616fa58c8ad473a122eb15c7eee9d403500 902
+module meta meta.wasm sha256:d8019bf4169864451bbc8dcf46df39ce89debf129ddb54db01f4f7d910be056e 1007 kind=0
+module fn fn.wasm sha256:2bdc1fffee792a131b35011d901ba1b58ad7dbd5470045cd9dda439385faec97 1037 kind=1 arity=64
+leaf meta 0 "eve.atom/deref-deliver"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01deref-deliver"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The delivery fn for flat-deref, or nil when eve.flat.freeze is not\x0a   on the classpath (deref then falls back to plain-deref \xe2\x80\x94 Eve\x0a   without flat behaves exactly as before). Reached the way\x0a   transfer-fn reaches eve.flat.transfer: requiring-resolve, never a\x0a   static require."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.atom/deref-deliver-hook"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "fn?"
+leaf fn 4 "\x02:eve.atom/none"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "clo-3312cf8cc27151ca"
+leaf fn 7 "clo-e05a8dec63968c1f"
+leaf fn 8 "try-runtime"
+leaf fn 9 "reset!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

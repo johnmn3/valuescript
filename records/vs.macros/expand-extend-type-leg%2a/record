@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/expand-extend-type-leg*
 source src/vs/macros.vs
 span sha256:ceab350cdabd84e65d7d77e0d06ca85156b61e5c5ca788c0eba2039f695900dc 2770
+order 238
 module fn fn.wasm sha256:7f11e593715bcc4d3f18fb7e35016bce3319000583e00757925839f5e88fc666 8137 kind=1
 leaf fn 0 "prog-h-type-key"
 leaf fn 1 "vs.core"
@@ -44,4 +45,4 @@ inline vs.macros/-sym
 inline vs.macros/-vec1
 inline vs.macros/-vec4
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

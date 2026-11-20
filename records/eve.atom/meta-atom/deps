@@ -1,0 +1,17 @@
+clojure.core/atom
+clojure.core/merge
+eve.atom/-atom-slot-idx
+eve.atom/META_ATOM_PREFIX
+eve.atom/MmapAtomDomain--vs-new
+eve.atom/atom-domain-state
+eve.atom/lookup-or-create-mmap-atom!
+eve.atom/registered-name
+ex-info
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.interop/java-str
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,9 +1,11 @@
 <
 vs.core/prog-h-fxseq
 vs.core/prog-h-hof-stages
-vs.core/prog-h-hof-xfprep
 vs.core/prog-h-lzxf
 vs.core/prog-h-lzxfpull
+vs.core/prog-h-xf-plain?
+vs.core/prog-h-xf-run
+vs.core/prog-h-xf-stepfn
 vs.core/rt-accnew
 vs.core/rt-accpush
 vs.core/rt-hof-len

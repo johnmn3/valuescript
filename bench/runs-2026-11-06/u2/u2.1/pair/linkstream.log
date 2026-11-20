@@ -1,0 +1,2 @@
+RECORDS-LINKSTREAM: 3318 kernel-port records left to the bake (src/vs/kernel/wasm/boot.vs, src/vs/kernel/wasm/closures.vs, src/vs/kernel/wasm/program_runtime.vs, src/vs/kernel/wasm/slab_io.vs, src/vs/kernel/wasm/vars.vs)
+RECORDS-LINKSTREAM: /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/stream · runs 13 · 6026 definitions · 6463 modules · all.rec 1849033 B

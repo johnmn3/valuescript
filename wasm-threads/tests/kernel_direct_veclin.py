@@ -53,7 +53,14 @@ allocated is exactly the unreachable garbage, by class.
        without init_vec_root_block and left the cell as the block's last tenant had it (-1 here), which retire.vs root_meta reads as a metadata pointer on the
        persistent vector `persistent!` makes of them. PASS/FAIL per builder: over 91f72aef the two transient builders read [-1, -1, -1, -1] and FAIL
 
-usage: kernel_direct_veclin.py [<kernel.wasm>] [t0 t1 g0 ...]   (default: the tree's kernel.wasm, every check)
+  from_slots  (U2.0 K6, c-speed unit 2; run ONLY when named, so the default run's exit code is unchanged; named alone, the exit is 0 only on its GREEN) vec.vs's
+       `vec_from_slots`, the vector built from n element slots in one call (PLAN.md §3 Unit 2 table: vec.vs). Prints `RESULT from_slots RED|GREEN|NOT-YET
+       <what>`: NOT-YET naming the export while kernel.wasm has none. While it is missing a CONTROL line shows the harness reading the vec_conj_off chain
+       of 413 and 10,000 as canonical (vec_check_canonical = 0). GREEN needs: count n, every element reads back, vec_check_canonical = 0, root SHA = the
+       chain's (the digest at +32, EXTCID_SHA_OFF; ROOT_SHA_OFF's 80 is EXTCID_SPEC_ID_OFF, zero in every vector). The signature (U2.1 K6d):
+       vec_from_slots(slots, n), n consecutive 64-B element slots as slot_store writes them (from_slots_call).
+
+usage: kernel_direct_veclin.py [<kernel.wasm>] [t0 t1 g0 ... from_slots]   (default: the tree's kernel.wasm, every check except from_slots)
 Prints PASS/FAIL per check and `KERNEL-VEC-LIN: n/m PASS`; exit 0 only when every check passes."""
 import ctypes, importlib.util, os, sys
 
@@ -364,8 +371,68 @@ def meta_cell(path):
               len(marks) >= 1 and set(marks) == {0}, f"{len(marks)} dirty landings, values {sorted(set(marks))}")
 
 
+EXTCID_SHA_OFF = 32        # a block's own digest (extcid.vs). from_slots reads it here: ROOT_SHA_OFF (80) is EXTCID_SPEC_ID_OFF, zero in every vector
+
+
+def own_sha(k, root): return ctypes.string_at(k.base() + root + EXTCID_SHA_OFF, 32)
+
+
+def from_slots_call(k, pool):
+    """the adapter -- vec_from_slots(slots, n) (vec.vs, U2.1 K6d): n element slots, EXTCID_CORE (64) B each, consecutive in slab
+    memory, each written by slot_store naming its element's block. Staged here in one class-15 block of a fresh coalescing page
+    (64 B a slot: 640,000 B at 10,000): slot_store's room check reads the page class at the slot's region base, which a bare
+    claimed region does not carry"""
+    n = len(pool)
+    page = k.f("alloc_coalesc_page", 0); assert page > 0, page
+    buf = k.f("coalesc_alloc_in_page", page, 64 * n); assert buf > 0, buf
+    for i, b in enumerate(pool): k.f("slot_store", buf + 64 * i, b)
+    return k.f("vec_from_slots", buf, n)
+
+
+def from_slots(path):
+    """RESULT from_slots: see the module docstring. GREEN: at 413 and 10,000 elements the built vector's count is n, every element
+    reads back through the trie, vec_check_canonical = 0, and its root digest (+32) equals the vec_conj_off chain's over the same
+    element blocks (both roots sealed: write_vec_root seals each)"""
+    k = kd.fresh(path)
+    try:
+        k.ex["vec_from_slots"]; have = True
+    except Exception:
+        have = False
+    rows, bad = [], []
+    for n in (413, 10000):
+        kc = kd.fresh(path)
+        pool = [kc.box(i) for i in range(n)]
+        v = kc.f("vec_create")
+        for b in pool: v = kc.f("vec_conj_off", v, b)
+        print(f"CONTROL from_slots-{n} vec_conj_off chain: vec_check_canonical={kc.f('vec_check_canonical', v)} count={kc.f('vec_count', v)} "
+              f"unreadable_from={read_back(kc, v, pool, n)} sha={own_sha(kc, v).hex()[:16]}", flush=True)
+        if not have: continue
+        try:
+            r = from_slots_call(kc, pool)
+        except Exception as e:
+            bad.append(f"{n}: vec_from_slots raised {(str(e).strip().splitlines() or [repr(e)])[-1][:160]}"); continue
+        if r <= 0:
+            bad.append(f"{n}: vec_from_slots answered {r}"); continue
+        cc, cnt, unread = kc.f("vec_check_canonical", r), kc.f("vec_count", r), read_back(kc, r, pool, n)
+        same = own_sha(kc, r) == own_sha(kc, v) and own_sha(kc, r) != bytes(32)
+        rows.append(f"{n}: count {cnt}, unreadable_from {unread}, vec_check_canonical {cc}, sha {own_sha(kc, r).hex()[:16]} == chain's {same}")
+        if cnt != n or unread is not None or cc != 0 or not same: bad.append(rows[-1])
+    if not have:
+        print("RESULT from_slots NOT-YET kernel.wasm does not export `vec_from_slots` (vec.vs has no vec_from_slots; PLAN.md §3 Unit 2 table: vec.vs)", flush=True)
+        return None
+    print("RESULT from_slots %s %s" % ("RED" if bad else "GREEN", "; ".join(bad or rows)), flush=True)
+    return not bad
+
+
+FROM_SLOTS = {}             # the from_slots verdict: None NOT-YET, True GREEN, False RED
+
+
 def run(path, only):
     want = lambda n: not only or n in only
+    if "from_slots" in only:
+        FROM_SLOTS["v"] = from_slots(path)
+        only = only - {"from_slots"}
+        if not only: return
     k = kd.fresh(path)
     r0, bad0, seen0, why0 = push_run(k, 0, N, stamps=(1, 32) + crossings)
     if want("t0"):
@@ -414,5 +481,6 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     path = args.pop(0) if args and args[0].endswith(".wasm") else os.path.join(KDIR, "kernel.wasm")
     run(path, set(args))
+    if set(args) == {"from_slots"}: sys.exit(0 if FROM_SLOTS.get("v") is True else 1)   # exit 0 only on its GREEN
     print(f"KERNEL-VEC-LIN: {counts[1]}/{counts[0]} PASS", flush=True)
     sys.exit(0 if counts[0] and counts[1] == counts[0] else 1)

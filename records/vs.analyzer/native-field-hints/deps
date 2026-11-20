@@ -1,7 +1,10 @@
 +
 <
+=
 form-count
 form-nth
+js-string?
+reader-symbol-name
 reader-symbol?
 vs.analyzer-scope/meta-get
 vs.analyzer/make-vector

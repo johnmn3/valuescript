@@ -1,0 +1,37 @@
+vs-record 1
+name eve.net.bytes/code-points
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:509789713c8fa7f5a624a9573f363d7d645bbdd4e4ab000ea4ba0f7f69bf6abc 549
+module meta meta.wasm sha256:b0b6f08f69f83167053cb6dc405d0edc3a025923dc969da762c0aba39ce5f474 812 kind=0
+module fn fn.wasm sha256:852c8f62bf57e5d81a2b7ce4fa0bac7f0c7e8b2528e6c88dbad07f6b62c36b38 1756 kind=1 arity=65
+leaf meta 0 "eve.net.bytes/code-points"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bytes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01code-points"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the Unicode code points of UTF-16 units (a surrogate pair is one code point; a lone surrogate stands as itself)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01us"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "transient"
+leaf fn 3 "persistent!"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "nth"
+leaf fn 6 "vs.core/num-inc"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/num-le"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "conj!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

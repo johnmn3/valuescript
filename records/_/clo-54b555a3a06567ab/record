@@ -1,0 +1,24 @@
+vs-record 1
+name clo-54b555a3a06567ab
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:89a82c447c37a0a25fbb79887a706380d242ae8468039bb2eafe9f619d1bb87a 644
+order 1010920
+module clo-54b555a3a06567ab clo-54b555a3a06567ab.wasm sha256:b4ec730521bbb615cf8a54bc072c6b3d27839682afe2356ec3afb134a448ba94 3502 kind=1 cid=clo-54b555a3a06567ab capc=1 argc=2 arity=67
+leaf clo-54b555a3a06567ab 0 "nth"
+leaf clo-54b555a3a06567ab 1 "eve.net.u64/POW2"
+leaf clo-54b555a3a06567ab 2 "lookup-value"
+leaf clo-54b555a3a06567ab 3 "vs.core/rt-lng-bits"
+leaf clo-54b555a3a06567ab 4 "vs.core/num-sub"
+leaf clo-54b555a3a06567ab 5 "vs.core/num-mod"
+leaf clo-54b555a3a06567ab 6 "vs.core/num-mul"
+leaf clo-54b555a3a06567ab 7 "vs.core/num-quot"
+leaf clo-54b555a3a06567ab 8 "vs.core/num-add"
+leaf clo-54b555a3a06567ab 9 "eve.net.u64/TWO32"
+leaf clo-54b555a3a06567ab 10 "vs.core/num-bxor"
+leaf clo-54b555a3a06567ab 11 "vs.core/num-band"
+leaf clo-54b555a3a06567ab 12 "eve.net.sha256/K"
+leaf clo-54b555a3a06567ab 13 "cons"
+leaf clo-54b555a3a06567ab 14 "seq-rest"
+leaf clo-54b555a3a06567ab 15 "eve.net.sha256/add"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,6 +1,9 @@
 =
 nil?
 not
+vs.core/flat-map->map
+vs.core/flat-map?
+vs.core/prog--conj
 vs.core/prog--cons
 vs.core/prog--merge--2
 vs.core/prog--str--2
@@ -30,3 +33,4 @@ vs.core/rt-set-assoc
 vs.core/rt-set?
 vs.core/rt-vconj
 vs.macros/defn-core
+vs.macros/or-core

@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/with-redefs-core
 source src/vs/macros.vs
 span sha256:eae3e2d26ab77ad0e11600378640cdfb759015db3eb44761da6f31968b5eb06a 494
+order 159
 module fn fn.wasm sha256:138b863e2687079206fe782ba5f76a5a40b1d993db9c2e0c8cd88a3ca4712bb8 3689 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
@@ -28,4 +29,4 @@ inline vs.macros/-make-list
 inline vs.macros/-sym
 inline vs.macros/-vec0
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

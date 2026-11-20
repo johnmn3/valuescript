@@ -1,0 +1,10 @@
+=
+bit-or
+vs.core/frame-create
+vs.core/frame-set-slot-int
+vs.core/frame-set-slot-offset
+vs.core/prog-h-gen-force
+vs.core/rt-addr
+vs.core/rt-atom-new
+vs.core/rt-u1-lazy-off
+vs.macros/defn-core

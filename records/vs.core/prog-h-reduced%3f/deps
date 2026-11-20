@@ -1,7 +1,3 @@
 =
-vs.core/-c2-get3
-vs.core/rt-count
-vs.core/rt-map?
-vs.core/rt-nil
-vs.core/rt-sorted?
+vs.core/lazy-tag
 vs.macros/defn-core

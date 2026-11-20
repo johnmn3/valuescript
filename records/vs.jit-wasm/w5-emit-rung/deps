@@ -7,6 +7,7 @@ vs.jit-wasm/ir-lit-int
 vs.jit-wasm/ir-type-key
 vs.jit-wasm/w5-charcode-dispatch-str?
 vs.jit-wasm/w5-emit-loop-at
+vs.jit-wasm/w5-emit-rung-boxed-long
 vs.jit-wasm/w5-emit-rung-call
 vs.jit-wasm/w5-emit-rung-charcode
 vs.jit-wasm/w5-emit-rung-let

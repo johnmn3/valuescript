@@ -1,0 +1,15 @@
+vs-record 1
+name eve.list/SabList-type-id
+source vendor/eve/src/eve/list.cljc
+span sha256:00479e269577ed5d0d09cfa16707ee5fffa281e300c8b123055e5860cc573216 37
+module value value.wasm sha256:10c49effa78a37cb2fc873dd6698923ba774ad929aabf5b3591d06042a3c0855 512 kind=2
+module meta meta.wasm sha256:e7a72cbe94c1bf4df634b1d37243250097e7873afa37b68efd5e41c2cc9c411c 489 kind=0
+leaf value 0 "eve.list/SabList-type-id"
+leaf value 1 "eve.list/EveList-type-id"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.list/SabList-type-id"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

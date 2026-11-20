@@ -1,0 +1,31 @@
+(ns lwalk-probe1)
+(defn p-explain-reduce [] (auto-explain (reduce + 0 (map inc (filter odd? [1 2 3])))))
+(defn p-explain-transduce [] (auto-explain (transduce (comp (map inc) (filter odd?)) + 0 [1 2 3])))
+(defn p-arrow [] (macroexpand-1 '(->> [1 2 3] (map inc) (filter odd?))))
+(defn p-held []
+  (let [s (sequence (map inc) [1 2 3])]
+    (reduce + 0 s)
+    [(realized? s) (identical? (first s) (first s)) (reduce + 0 s)]))
+(defn p-doseq-exp [] (macroexpand-1 '(doseq [x (map inc xs)] (prn x))))
+(defn p-chunk []
+  (with-out-str (reduce (fn [a x] (do (print "F" x " ") a)) 0 (map (fn [x] (do (print "g" x " ") x)) (range 40)))))
+(defn p-noinit [] [(reduce + []) (reduce + [7]) (reduce (fn [a b] (throw (ex-info "called" {}))) [7])])
+(defn p-into-fixtures []
+  [(transduce (partition-all 2) conj [1 2 3])
+   (into [] (partition-all 2) [1 2 3])
+   (reduce (fn [a x] (conj a x)) [] (partition-all 2 [1 2 3]))
+   (meta (into (with-meta [] {:m 1}) (map inc) [1]))
+   (into '(1) (map inc) [1 2])
+   (into (sorted-set) (map inc) [2 1])
+   (reduce + (filter odd? [2 4 5]))])
+(defn -main []
+  (prn :explain-reduce (p-explain-reduce))
+  (prn :explain-reduce-meta (meta (p-explain-reduce)))
+  (prn :explain-transduce (p-explain-transduce))
+  (prn :arrow (p-arrow))
+  (prn :held (p-held))
+  (prn :doseq-exp (p-doseq-exp))
+  (prn :chunk (p-chunk))
+  (prn :noinit (p-noinit))
+  (prn :into-fixtures (p-into-fixtures)))
+(-main)

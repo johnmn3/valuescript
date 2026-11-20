@@ -1,0 +1,798 @@
+(in-ns (quote vs.core))
+
+(declare -atom-or-volatile? -atom? -c2-get3 -volatile? char-code-at-0 coll-print-str-rest coll-print-str-symbol js-typeof lazy-cell lazy-cell? lazy-seq* lazy-seq? lazy-tag line-range-eol line-range-line line-range-of line-range-reduce line-range? print-lazy print-scalar prog--apply--2 prog--apply--3 prog--cat--1 prog--completing--1 prog--completing--2 prog--conj prog--conj!--2 prog--contains?--2 prog--ensure-reduced--1 prog--first prog--halt-when--1 prog--halt-when--2 prog--into--3 prog--map--1 prog--meta--1 prog--next prog--nth--3 prog--persistent!--1 prog--reduce--2 prog--reduce--3 prog--reduce-kv prog--reduced--1 prog--reduced?--1 prog--rem--2 prog--rest prog--seq prog--sequence--2 prog--string?--1 prog--transduce--3 prog--transduce--4 prog--transient--1 prog--unreduced--1 prog--with-meta--2 prog--zero? prog-h-arr-class prog-h-cat-step prog-h-class-name prog-h-conj-rf prog-h-delay-force prog-h-delay? prog-h-ea? prog-h-editable? prog-h-exc-isa? prog-h-fmt-hex32 prog-h-future-deref prog-h-fxpull prog-h-fxrb prog-h-fxseq prog-h-halt-rf prog-h-hof-bump prog-h-hof-stages prog-h-hof-xfb3 prog-h-hof-xfb4 prog-h-hof-xfcat prog-h-hof-xfdone prog-h-hof-xfprep prog-h-hof-xfstep prog-h-hof-xfstep-t prog-h-host-obj? prog-h-host-unseqable? prog-h-into-rf prog-h-kv-map? prog-h-lzchunk prog-h-lzclass prog-h-lzk prog-h-lzstep prog-h-lzxf prog-h-lzxfpull prog-h-pr-reduced prog-h-pred-seq? prog-h-pred-vec? prog-h-promise-val prog-h-promise? prog-h-reduce-map prog-h-reduced? prog-h-struct-call prog-h-struct? prog-h-throwable prog-h-transduce prog-h-txn-deref prog-h-typed-cname prog-h-vfuture? prog-h-xf-face prog-h-xf-run prog-h-xf-stepfn prog-h-xf-tuple rt-acc-set rt-accnew rt-accpush rt-accvec rt-addr rt-alloc-track-start rt-alloc-track-stop rt-arr-kind rt-array-map? rt-bool? rt-call0 rt-call1 rt-call2 rt-call3 rt-cell-first rt-cell-rest rt-cell? rt-ch-pr rt-char? rt-class-block-size rt-cons? rt-count rt-fn? rt-hof-at rt-hof-len rt-items rt-klist? rt-kstat-at rt-kstat-free rt-kw-str rt-kw? rt-lazy? rt-list0 rt-lix rt-map-assoc rt-map-entry rt-map-entry? rt-map-has? rt-map-keys rt-map-vals rt-map0 rt-map? rt-mnum-pr rt-mnum? rt-nano-time rt-nil rt-nil? rt-nkind rt-ns-text rt-ns? rt-num rt-num? rt-passoc rt-regex? rt-scat rt-seqat rt-seqkind rt-seqn rt-set? rt-sorted-set0 rt-sorted? rt-struct-get rt-sym? rt-transient? rt-truthy? rt-txn rt-typed-kind rt-var-find rt-var-get rt-var-text rt-var? rt-vec0 rt-vec? rt-vfn rt-xf-callable rt-xf-new rt-xf? rt-xnum-pr rt-xnum? ses-frame-create ses-rt-afn set-defer-seal! strict-equal? vs-json-escape-str vs-pr-str)
+
+(defn ses-frame-create [tk n] (let [b (lazy-cell nil nil)] (frame-set-slot-int b -6 tk) (frame-set-slot-int b -4 (bit-xor tk -1)) (frame-set-slot-int b -2 n) (frame-set-slot-offset b 0 nil) b))
+(str (frame-count (ses-frame-create 1145259090 1)) " " (lazy-tag (ses-frame-create 1145259090 1)))
+
+(defn ses-rt-afn [ar] (let [b (lazy-cell nil nil)] (frame-set-slot-int b -6 544106081) (frame-set-slot-int b -4 -544106082) (frame-set-slot-int b -2 1) (frame-set-slot-offset b 0 (rt-items ar)) b))
+(str (rt-call1 (ses-rt-afn [1 (fn [x] x)]) 5))
+
+(defn ses-bs [c] (if (= c 15) 0 (rt-class-block-size c)))
+(defn ses-lap [] (let [s (rt-alloc-track-stop)] (let [b (loop [c 0 a 0] (if (< c 15) (recur (+ c 1) (+ a (* (rt-kstat-at s c) (ses-bs c)))) a))] (rt-kstat-free s) (rt-alloc-track-start) b)))
+(defn ses-run [thunk] (let [_ (ses-lap) t0 (rt-num (rt-nano-time)) r (thunk) t1 (rt-num (rt-nano-time)) b (ses-lap)] (str "us=" (quot (- t1 t0) 1000) " B=" b " r=" r)))
+(str (ses-lap) " lap")
+
+(defn prog-h-reduced? [x] (= (lazy-tag x) 1145259090))
+(str (prog-h-reduced? 1))
+
+(defn prog--reduced--1 [x] (frame-set-slot-offset (ses-frame-create 1145259090 1) 0 x))
+(str (prog-h-reduced? (prog--reduced--1 5)))
+
+(defn prog--reduced?--1 [x] (prog-h-reduced? x))
+(str (prog--reduced?--1 (prog--reduced--1 5)))
+
+(defn prog--unreduced--1 [x] (if (prog-h-reduced? x) (frame-slot-offset x 0) x))
+(str (prog--unreduced--1 (prog--reduced--1 5)))
+
+(defn prog--ensure-reduced--1 [x] (if (prog-h-reduced? x) x (prog--reduced--1 x)))
+(str (prog--unreduced--1 (prog--ensure-reduced--1 6)) (prog-h-reduced? (prog--ensure-reduced--1 (prog--reduced--1 6))))
+
+(defn prog-h-pr-reduced [x]
+  (rt-scat (rt-scat (rt-scat "#object[clojure.lang.Reduced 0x" (prog-h-fmt-hex32 (rt-addr x)))
+                    (rt-scat " {:status :ready, :val " (vs-pr-str (frame-slot-offset x 0))))
+           "}]"))
+(str (prog-h-pr-reduced (prog--reduced--1 3)))
+
+(defn prog-h-kv-map? [c]
+  (if (rt-map? c) (if (rt-set? c) false (= (rt-typed-kind c) 0)) false))
+(str (prog-h-kv-map? {:a 1}) (prog-h-kv-map? #{1}) (prog-h-kv-map? [1]))
+
+(defn prog-h-reduce-map [f m seeded init]
+  (let [n (rt-count m)]
+    (if (< n 1)
+      (if seeded init (rt-call0 f))
+      (let [ks (rt-map-keys m)
+            vs (rt-map-vals m)]
+        (loop [hi 0 lo (if seeded 0 1) acc (if seeded init (rt-map-entry (rt-hof-at ks 0 0) (rt-hof-at vs 0 0)))]
+          (if (< (+ (* 4096 hi) lo) n)
+            (let [r (rt-call2 f acc (rt-map-entry (rt-hof-at ks hi lo) (rt-hof-at vs hi lo)))]
+              (if (prog-h-reduced? r)
+                (frame-slot-offset r 0)
+                (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
+            acc))))))
+(str (prog-h-reduce-map (fn [a e] (+ a (rt-seqat e 1 1))) {:a 1 :b 2} true 0))
+
+(defn prog--reduce--3 [f init c]
+  (if (rt-lazy? c)
+    ;; a delayed seq is walked one element at a time: it may be unbounded and a reduced value ends the walk
+    ;; a CHUNK cell (prog-h-lzchunk: k items left in its chunk) is read straight off its cells — the item @first, the
+    ;; next cell of the chunk @rest, the delayed rest after the last — not through seq / next / first per item
+    ;; (perf-1brc 2026-10-25: MEASURED 26 % of the vanilla 1BRC fold in seq + next over (map parse-line lines))
+    (loop [s (prog--seq c) acc init]
+      (if (rt-nil? s)
+        acc
+        (let [k (if (rt-cell? s) (prog-h-lzk s) 0)]
+          (if (< k 1)
+            (let [r (rt-call2 f acc (prog--first s))]
+              (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (prog--next s) r)))
+            (let [r (rt-call2 f acc (rt-cell-first s))]
+              (if (prog-h-reduced? r)
+                (frame-slot-offset r 0)
+                (recur (if (< k 2) (prog--seq (rt-cell-rest s)) (rt-cell-rest s)) r)))))))
+    ;; a LineRange (c-speed Unit 1): its lines in order, each made as it is reached (line-range-reduce)
+    (if (line-range? c)
+      (rt-call3 (rt-var-find " vs-line-range-reduce") f init c)
+      (if (prog-h-kv-map? c)
+        (prog-h-reduce-map f c true init)
+        (let [it (rt-lix (rt-items c))
+              n (rt-hof-len it)]
+          (loop [hi 0 lo 0 acc init]
+            (if (< (+ (* 4096 hi) lo) n)
+              (let [r (rt-call2 f acc (rt-hof-at it hi lo))]
+                (if (prog-h-reduced? r)
+                  (frame-slot-offset r 0)
+                  (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
+              acc)))))))
+(str (prog--reduce--3 (fn [a x] (+ a x)) 0 [1 2 3]))
+
+(defn prog--reduce--2 [f c]
+  (if (rt-lazy? c)
+    (let [s (prog--seq c)]
+      (if (rt-nil? s) (rt-call0 f) (prog--reduce--3 f (prog--first s) (prog--rest s))))
+    (if (prog-h-kv-map? c)
+      (prog-h-reduce-map f c false (rt-nil))
+      (let [it (rt-lix (rt-items (if (line-range? c) (prog-h-struct-call " vs-line-range-lines" c) c)))   ;; a LineRange: its lines (c-speed Unit 1)
+            n (rt-hof-len it)]
+        (if (< n 1)
+          (rt-call0 f)
+          (loop [hi 0 lo 1 acc (rt-hof-at it 0 0)]
+            (if (< (+ (* 4096 hi) lo) n)
+              (let [r (rt-call2 f acc (rt-hof-at it hi lo))]
+                (if (prog-h-reduced? r)
+                  (frame-slot-offset r 0)
+                  (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
+              acc)))))))
+(str (prog--reduce--2 (fn [a x] (+ a x)) [1 2 3]))
+
+(defn prog--reduce-kv [f init m]
+  (if (rt-nil? m)
+    init
+    (if (prog-h-pred-vec? m)
+      ;; a vector by index (U2.1 NR): (f acc i x), no seq cell a step
+      (let [it (rt-lix (rt-items m))
+            n (rt-hof-len it)]
+        (loop [hi 0 lo 0 acc init]
+          (if (< (+ (* 4096 hi) lo) n)
+            (let [r (rt-call3 f acc (+ (* 4096 hi) lo) (rt-hof-at it hi lo))]
+              (if (prog-h-reduced? r)
+                (frame-slot-offset r 0)
+                (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
+            acc)))
+      (if (prog-h-kv-map? m)
+        ;; a plain map by its key and value vectors (U2.1 NR, the brief's §2.2): (f acc k v), NO MapEntry made — before,
+        ;; each step read an entry pitems minted for the whole map, then its key and value back out of it (U2.0-RESULT §3
+        ;; Table C: map-reduce-kv 13,082 B allocated an entry)
+        (let [n (rt-count m)]
+          (if (< n 1)
+            init
+            (let [ks (rt-map-keys m)
+                  vs (rt-map-vals m)]
+              (loop [hi 0 lo 0 acc init]
+                (if (< (+ (* 4096 hi) lo) n)
+                  (let [r (rt-call3 f acc (rt-hof-at ks hi lo) (rt-hof-at vs hi lo))]
+                    (if (prog-h-reduced? r)
+                      (frame-slot-offset r 0)
+                      (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
+                  acc)))))
+        ;; a record or deftype instance, a seq of entries: the entries its seq walks (pitems leaves :vs-type out)
+        (loop [s (prog--seq m) acc init]
+          (if (rt-nil? s)
+            acc
+            (let [e (prog--first s)
+                  r (rt-call3 f acc (prog--nth--3 e 0 (rt-nil)) (prog--nth--3 e 1 (rt-nil)))]
+              (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (prog--next s) r)))))))))
+(str (prog--reduce-kv (fn [a k v] (+ a v)) 0 {:a 1 :b 2}))
+
+(defn print-scalar
+  "Print a non-Ref scalar: nil→\"nil\"; a keyword (its own value class, UP1
+   A1) its text `:ns/name`; a char (likewise its own class) as the reader reads
+   it, `\\a` / `\\newline`; number/boolean→`String(x)`; marker-string
+   symbols (first char code 1) print through `coll-print-str-symbol`; every
+   other string JSON-escapes, one that starts with `:` too — a string is
+   no keyword. A var (UP1 A5) prints `#'ns/name`, a namespace `#object[clojure.lang.Namespace 0x… \"name\"]`. A delayed lazy seq prints
+   through `print-lazy`; every other value (tagged JS-array reps, …) through
+   `coll-print-str-rest`."
+  [x]
+  (if (nil? x)
+    "nil"
+    (if (rt-kw? x)
+      (rt-kw-str x)
+      (if (rt-char? x)
+      (rt-ch-pr x)
+      (if (rt-var? x)
+      (rt-var-text x)
+      (if (rt-ns? x)
+      (rt-ns-text x)
+      ;; an exact number (UP1 A2) as Clojure's printer writes it: 1N, 1/2, 0.5M
+      (if (rt-xnum? x)
+      (rt-xnum-pr x)
+      ;; a program's Double as java.lang.Double prints it (1.0, 1.0E10, ##Inf), a Long past 2^53 by its digits
+      ;; (UP1 A2 slice 2 — program-runtime.wat $mnum_text)
+      (if (rt-mnum? x)
+      (rt-mnum-pr x)
+      (let [t (js-typeof x)]
+        (if (strict-equal? t "number")
+          (__vs-strConcat "" x)
+          (if (strict-equal? t "boolean")
+            (__vs-strConcat "" x)
+            (if (strict-equal? t "string")
+              (if (= (char-code-at-0 x) 1)
+                (coll-print-str-symbol x)
+                (vs-json-escape-str x))
+              ;; a delayed carrier / cell prints as the seq it is; a Reduced as Clojure prints one (U2.1 SP: the RDCD frame
+              ;; takes this fall-through, its type byte below 0 — before, the {:vs-type "clojure.lang.Reduced" …} map printed
+              ;; as a map, u2/rigs/k3.log)
+              (if (or (lazy-seq? x) (lazy-cell? x))
+                (print-lazy x)
+                (if (prog-h-reduced? x)
+                  (prog-h-pr-reduced x)
+                  (coll-print-str-rest x)))))))))))))))
+(str (print-scalar 1))
+
+(defn deref
+  "Read the current value of an atom or a volatile — both kernel ATOM
+   blocks, read by `runtime_deref` (the seqlocked 64-B slot's
+   inner-offset) — or force a delay (`prog-h-delay-force`), or call the
+   0-arg thunk a map carries under :vs-deref (a Java shim's Future — UP1
+   A6c's FutureTask / CompletableFuture: get's semantics), or read a VAR
+   (UP1 A5: `@#'x` is what a value read of x answers, program-runtime.wat
+   $var_get).
+   Anything else THROWS, as Clojure's deref throws a
+   ClassCastException: a THROWABLE of that class, vs.core's own raise (as coll-nth-oob).
+   Spelled `(js/Error. m)` it lowered to an ex-info that vs.core links no
+   row for, an uncatchable `RUN-TRIP form <k> ex-info` (MEASURED on the
+   chain-final builder and on BASE's: `(try (deref {:a 1}) (catch :default
+   e :threw))`)."
+  [atm]
+  (if (prog-h-vfuture? atm)
+    (prog-h-future-deref atm)
+    (if (-atom-or-volatile? atm)
+    (let [t (rt-txn)]                                 ;; a ref in the transaction in force reads its value there (UP1 C6)
+      (if (rt-nil? t) (js/kr.runtime_deref atm) (prog-h-txn-deref t atm)))
+    (if (rt-var? atm)
+      (rt-var-get atm)
+      (if (prog-h-delay? atm)
+        (prog-h-delay-force atm)
+        (if (prog-h-reduced? atm)
+          (frame-slot-offset atm 0)                   ;; @(reduced x) is x: the RDCD frame's slot 0 (U2.1 SP)
+          (if (prog-h-promise? atm)
+            (prog-h-promise-val atm (rt-nil))         ;; a promise (UP1 C6)
+            (let [f (if (rt-map? atm) (-c2-get3 atm :vs-deref (rt-nil)) (rt-nil))]
+              (if (rt-fn? f)
+                (rt-call0 f)
+                (if (rt-nil? atm)
+                  (throw (prog-h-throwable "java.lang.NullPointerException" (rt-nil)))   ;; Clojure's (deref nil) (UP1 D1)
+                  (throw (prog-h-throwable "java.lang.ClassCastException" "deref: not an atom or volatile"))))))))))))
+(str (deref (prog--reduced--1 7)))
+
+(defn prog-h-class-name [x]
+  (cond
+    (rt-nil? x) "nil"
+    (rt-char? x) "java.lang.Character"   ;; a char (UP1 A1) before the tests below, which read it as a set
+    (rt-bool? x) "java.lang.Boolean"
+    (rt-num? x) (let [k (rt-nkind x)]   ;; the number's class (UP1 A2: $nkind — 1.0 is a Double, 1 a Long)
+                  (cond (= k 1) "java.lang.Double" (= k 2) "clojure.lang.BigInt" (= k 3) "clojure.lang.Ratio"
+                        (= k 4) "java.math.BigDecimal" :else "java.lang.Long"))
+    (rt-kw? x) "clojure.lang.Keyword"
+    (rt-sym? x) "clojure.lang.Symbol"
+    (prog--string?--1 x) "java.lang.String"
+    (rt-cons? x) "clojure.lang.Cons"   ;; what cons makes onto a collection (UP1 finish)
+    (rt-klist? x) (if (= (rt-seqn x (rt-seqkind x)) 0) "clojure.lang.PersistentList$EmptyList" "clojure.lang.PersistentList")
+    (prog-h-reduced? x) "clojure.lang.Reduced"   ;; the RDCD frame (U2.1 SP): one typekey load, before the seq tests
+    (prog-h-lzclass x) (prog-h-lzclass x)   ;; a specialized seq class, carried by the value (UP1 seq-class unit)
+    (prog-h-pred-seq? x) "clojure.lang.LazySeq"
+    (rt-regex? x) "java.util.regex.Pattern"
+    (-atom? x) (if (prog-h-ea? x) "[Ljava.lang.Object;" "clojure.lang.Atom")   ;; an eventually-linear array is an Object array (L09 C11)
+    (-volatile? x) "clojure.lang.Volatile"
+    (if (rt-map? x) (rt-set? x) false) (if (rt-transient? x)
+                                         "clojure.lang.PersistentHashSet$TransientHashSet"
+                                         (if (rt-sorted? x) "clojure.lang.PersistentTreeSet" "clojure.lang.PersistentHashSet"))
+    (rt-map? x) (if (rt-sorted? x)
+                  "clojure.lang.PersistentTreeMap"
+                  (if (rt-transient? x)
+                    (if (rt-array-map? x) "clojure.lang.PersistentArrayMap$TransientArrayMap" "clojure.lang.PersistentHashMap$TransientHashMap")
+                    (if (rt-array-map? x) "clojure.lang.PersistentArrayMap" "clojure.lang.PersistentHashMap")))   ;; unit 11
+    (< 0 (rt-arr-kind x)) (prog-h-arr-class x)   ;; a Java array: "[I" "[Ljava.lang.Object;" … (UP1 finish unit 7)
+    (rt-map-entry? x) "clojure.lang.MapEntry"   ;; UP1 finish unit 12
+    (prog-h-pred-vec? x) "clojure.lang.PersistentVector"
+    (rt-fn? x) "clojure.lang.AFunction"
+    (prog-h-struct? x) (prog-h-typed-cname x)   ;; a fixed-layout deftype instance: its type's class, as a typed map's
+    :else "java.lang.Object"))
+(str (prog-h-class-name (prog--reduced--1 1)))
+
+(defn prog-h-host-unseqable? [x]
+  (if (prog-h-host-obj? x)
+    (let [t (-c2-get3 x :vs-type (rt-nil))]
+      (cond (prog-h-exc-isa? "java.lang.Throwable" t) true
+            (= t "java.util.UUID") true (= t "clojure.core.Promise") true (= t "clojure.core/Delay") true
+            (= t "clojure.lang.TaggedLiteral") true (= t "java.lang.Class") true
+            (= t "clojure.lang.ReaderConditional") true
+            :else false))
+    false))
+(str (prog-h-host-unseqable? {:a 1}))
+
+(defn line-range-reduce [f init lr]
+  (let [leaf (rt-struct-get lr 0)
+        hi (rt-struct-get lr 2)
+        lim (rt-struct-get lr 3)]
+    (loop [p (rt-struct-get lr 1) acc init]
+      (if (< p lim)
+        (let [le (line-range-eol leaf p hi)
+              r (rt-call2 f acc (line-range-line leaf p le hi))]
+          (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (+ le 1) r)))   ;; the RDCD test and its slot (U2.1 SP)
+        acc))))
+(str (line-range-reduce (fn [a l] (+ a 1)) 0 (line-range-of "a\nb\nc")))
+
+(defn prog-h-xf-run [d rf]
+  (let [sg (prog-h-hof-stages d)]
+    (rt-accpush (prog-h-hof-xfprep sg (rt-seqn sg 3)) rf)))
+(str (rt-hof-len (prog-h-xf-run (rt-xf-new 1 (fn [x] x)) nil)))
+
+(defn prog-h-hof-xfstep [r i0 acc x0]
+  (let [m (- (rt-hof-len r) 1)]
+  (loop [i i0 x x0]
+    (if (< (* 5 i) m)
+      (let [b (* 5 i)
+            kd (rt-seqat r 3 b)
+            a (rt-seqat r 3 (+ b 1))]
+        (if (< kd 4)
+          (if (< kd 2)
+            (recur (+ i 1) (rt-call1 a x))
+            (if (rt-truthy? (rt-call1 a x))
+              (if (< kd 3) (recur (+ i 1) x) acc)
+              (if (< kd 3) acc (recur (+ i 1) x))))
+          (if (< kd 6)
+            (let [lo (rt-seqat r 3 (+ b 3))
+                  hi (rt-seqat r 3 (+ b 4))]
+              ;; the count hi·4096 + lo is computed in each test, never bound or answered (a let-bound or
+              ;; answered number past 4095 is a box)
+              (if (< kd 5)
+                ;; 4 take: Clojure's — the item passes while the count is short of n, and the step that reaches n (or any
+                ;; step past it, which passes nothing) answers its result reduced
+                (if (>= (+ (* 4096 hi) lo) a)
+                  (prog--ensure-reduced--1 acc)
+                  (do (prog-h-hof-bump r b lo hi)
+                      (let [r2 (prog-h-hof-xfstep r (+ i 1) acc x)]
+                        (if (>= (+ (+ (* 4096 hi) lo) 1) a) (prog--ensure-reduced--1 r2) r2))))
+                (if (< (+ (* 4096 hi) lo) a)
+                  (do (prog-h-hof-bump r b lo hi) acc)
+                  (recur (+ i 1) x))))
+            (if (< kd 8)
+              (if (< kd 7)
+                (let [y (rt-call1 a x)]
+                  (if (rt-nil? y) acc (recur (+ i 1) y)))
+                (prog-h-hof-xfcat r (+ i 1) acc (rt-call1 a x)))
+              (if (< kd 9)
+                (if (rt-truthy? (rt-call1 a x)) (recur (+ i 1) x) (prog--reduced--1 acc))
+                (if (< kd 10)
+                  (if (rt-nil? (rt-seqat r 3 (+ b 2)))
+                    (if (rt-truthy? (rt-call1 a x))
+                      acc
+                      (do (rt-acc-set r (+ b 2) true) (recur (+ i 1) x)))
+                    (recur (+ i 1) x))
+                  (if (< kd 11)
+                    (recur (+ i 1) x)
+                    (if (< 11 kd)
+                      (if (< 12 kd)
+                        (if (< kd 16)
+                          ;; 13 take-nth · 14 interpose · 15 partition-by (UP1 B3 lane 2a)
+                          (prog-h-hof-xfb3 r i acc x)
+                          ;; 16 dedupe · 17 distinct · 18 keep-indexed
+                          (prog-h-hof-xfb4 r i acc x))
+                        ;; 12 map-indexed: (f i x), i the items this stage has seen
+                        (let [lo (rt-seqat r 3 (+ b 3))
+                              hi (rt-seqat r 3 (+ b 4))]
+                          (prog-h-hof-bump r b lo hi)
+                          (recur (+ i 1) (rt-call2 a (+ (* 4096 hi) lo) x))))
+                    (let [ch0 (rt-seqat r 3 (+ b 2))
+                          ch (if (rt-nil? ch0) (rt-acc-set r (+ b 2) (rt-accnew)) ch0)
+                          lo (rt-seqat r 3 (+ b 3))
+                          hi (rt-seqat r 3 (+ b 4))]
+                      (rt-accpush ch x)
+                      ;; an n of 0 never fills (Clojure's (= n (.size a))): every item in the one chunk completion flushes
+                      (if (if (< a 1) true (< (+ (+ (* 4096 hi) lo) 1) a))
+                        (do (prog-h-hof-bump r b lo hi) acc)
+                        (do (rt-acc-set r (+ b 2) (rt-nil))
+                            (rt-acc-set r (+ b 3) 0)
+                            (rt-acc-set r (+ b 4) 0)
+                            (recur (+ i 1) (rt-accvec ch)))))))))))))
+      (rt-call2 (rt-seqat r 3 m) acc x)))))
+(str (prog-h-hof-xfstep (rt-accpush (rt-accnew) (fn [a x] (+ a x))) 0 1 2))
+
+(defn prog-h-hof-xfcat [r i acc y]
+  (if (rt-lazy? y)
+    (loop [s (prog--seq y) a acc]
+      (if (rt-nil? s)
+        a
+        (let [a2 (prog-h-hof-xfstep r i a (prog--first s))]
+          (if (prog-h-reduced? a2) a2 (recur (prog--next s) a2)))))
+    (let [it (rt-lix (rt-items y))
+          m (rt-hof-len it)]
+      (loop [hi 0 lo 0 a acc]
+        (if (< (+ (* 4096 hi) lo) m)
+          (let [a2 (prog-h-hof-xfstep r i a (rt-hof-at it hi lo))]
+            (if (prog-h-reduced? a2) a2 (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) a2)))
+          a)))))
+(str (prog-h-hof-xfcat (rt-accpush (rt-accnew) (fn [a x] (+ a x))) 0 0 [1 2 3]))
+
+(defn prog-h-hof-xfdone [r acc0]
+  (let [m (- (rt-hof-len r) 1)]
+  (loop [i 0 acc acc0]
+    (if (< (* 5 i) m)
+      (let [b (* 5 i)
+            kd (rt-seqat r 3 b)
+            ch (if (if (= 11 kd) true (= 15 kd)) (rt-seqat r 3 (+ b 2)) (rt-nil))]
+        (if (rt-nil? ch)
+          (recur (+ i 1) acc)
+          (let [v (rt-accvec ch)]
+            (rt-acc-set r (+ b 2) (rt-nil))
+            (recur (+ i 1) (prog--unreduced--1 (prog-h-hof-xfstep r (+ i 1) acc v))))))
+      acc))))
+(str (prog-h-hof-xfdone (rt-accpush (rt-accnew) nil) 7))
+
+(defn prog-h-xf-tuple [more]
+  (let [t (rt-accnew)]
+    (loop [s (prog--seq more)]
+      (if (rt-nil? s) t (do (rt-accpush t (prog--first s)) (recur (prog--next s)))))))
+(str (rt-hof-len (prog-h-xf-tuple [1 2])))
+
+(defn prog-h-hof-xfstep-t [r i acc tup]
+  (if (< (* 5 i) (- (rt-hof-len r) 1))
+    (let [b (* 5 i)
+          kd (rt-seqat r 3 b)
+          a (rt-seqat r 3 (+ b 1))]
+      (cond
+        (= kd 1) (prog-h-hof-xfstep r (+ i 1) acc (prog--apply--2 a tup))
+        (= kd 2) (if (rt-truthy? (prog--apply--2 a tup)) (prog-h-hof-xfstep-t r (+ i 1) acc tup) acc)
+        (= kd 3) (if (rt-truthy? (prog--apply--2 a tup)) acc (prog-h-hof-xfstep-t r (+ i 1) acc tup))
+        (= kd 4) (let [lo (rt-seqat r 3 (+ b 3)) hi (rt-seqat r 3 (+ b 4))]
+                   (if (>= (+ (* 4096 hi) lo) a)
+                     (prog--ensure-reduced--1 acc)
+                     (do (prog-h-hof-bump r b lo hi)
+                         (let [r2 (prog-h-hof-xfstep-t r (+ i 1) acc tup)]
+                           (if (>= (+ (+ (* 4096 hi) lo) 1) a) (prog--ensure-reduced--1 r2) r2)))))
+        (= kd 5) (let [lo (rt-seqat r 3 (+ b 3)) hi (rt-seqat r 3 (+ b 4))]
+                   (if (< (+ (* 4096 hi) lo) a)
+                     (do (prog-h-hof-bump r b lo hi) acc)
+                     (prog-h-hof-xfstep-t r (+ i 1) acc tup)))
+        (= kd 6) (let [y (prog--apply--2 a tup)]
+                   (if (rt-nil? y) acc (prog-h-hof-xfstep r (+ i 1) acc y)))
+        (= kd 7) (prog-h-hof-xfcat r (+ i 1) acc (prog--apply--2 a tup))
+        (= kd 8) (if (rt-truthy? (prog--apply--2 a tup)) (prog-h-hof-xfstep-t r (+ i 1) acc tup) (prog--reduced--1 acc))
+        (= kd 9) (if (rt-nil? (rt-seqat r 3 (+ b 2)))
+                   (if (rt-truthy? (prog--apply--2 a tup))
+                     acc
+                     (do (rt-acc-set r (+ b 2) true) (prog-h-hof-xfstep-t r (+ i 1) acc tup)))
+                   (prog-h-hof-xfstep-t r (+ i 1) acc tup))
+        (= kd 12) (let [lo (rt-seqat r 3 (+ b 3)) hi (rt-seqat r 3 (+ b 4))]
+                    (prog-h-hof-bump r b lo hi)
+                    (prog-h-hof-xfstep r (+ i 1) acc (prog--apply--3 a (+ (* 4096 hi) lo) tup)))
+        :else (throw (prog-h-throwable "java.lang.UnsupportedOperationException"
+                                       "a multi-input step over a stateful transducer stage"))))
+    (prog--apply--3 (rt-seqat r 3 (- (rt-hof-len r) 1)) acc tup)))
+(str (prog-h-hof-xfstep-t (rt-accpush (rt-accnew) (fn [a x y] (+ a x y))) 0 0 (rt-accpush (rt-accpush (rt-accnew) 1) 2)))
+
+(defn prog-h-xf-stepfn [d rf]
+  (let [r (prog-h-xf-run d rf)]
+    ;; the step closure captures r alone (rf rides in its last slot); past two args the variadic arm, one fixed param
+    ;; (count -2): its rest is the tuple
+    (ses-rt-afn [0 (fn [] (rt-call0 rf))
+             1 (fn [acc] (rt-call1 rf (prog-h-hof-xfdone r acc)))
+             2 (fn [acc x] (prog-h-hof-xfstep r 0 acc x))
+             -2 (rt-vfn (fn [acc more] (prog-h-hof-xfstep-t r 0 acc (prog-h-xf-tuple more))) 1)])))
+(str (rt-call2 (prog-h-xf-stepfn (rt-xf-new 1 (fn [x] (+ x 1))) (fn [a x] (+ a x))) 0 1))
+
+(defn prog-h-xf-face [d]
+  (rt-xf-callable d (fn [rf] (prog-h-xf-stepfn d rf))))
+(str (rt-xf? (prog-h-xf-face (rt-xf-new 1 (fn [x] x)))))
+
+(defn prog-h-hof-xfb3 [r i acc x]
+  (let [b (* 5 i)
+        kd (rt-seqat r 3 b)
+        a (rt-seqat r 3 (+ b 1))]
+    (if (< kd 14)
+      (let [lo (rt-seqat r 3 (+ b 3))
+            hi (rt-seqat r 3 (+ b 4))]
+        (prog-h-hof-bump r b lo hi)
+        (if (prog--zero? (prog--rem--2 (+ (* 4096 hi) lo) a))
+          (prog-h-hof-xfstep r (+ i 1) acc x)
+          acc))
+      (if (< kd 15)
+        (if (rt-nil? (rt-seqat r 3 (+ b 2)))
+          (do (rt-acc-set r (+ b 2) true)
+              (prog-h-hof-xfstep r (+ i 1) acc x))
+          ;; Clojure's interpose: sep's step first; a reduced result from it ends the step without the item
+          (let [s2 (prog-h-hof-xfstep r (+ i 1) acc a)]
+            (if (prog-h-reduced? s2) s2 (prog-h-hof-xfstep r (+ i 1) s2 x))))
+        (let [run (rt-seqat r 3 (+ b 2))
+              v (rt-call1 a x)]
+          (if (rt-nil? run)
+            (do (rt-acc-set r (+ b 2) (rt-accpush (rt-accnew) x))
+                (rt-acc-set r (+ b 3) v)
+                acc)
+            (if (= v (rt-seqat r 3 (+ b 3)))
+              (do (rt-accpush run x)
+                  (rt-acc-set r (+ b 3) v)
+                  acc)
+              (do (rt-acc-set r (+ b 2) (rt-nil))
+                  (rt-acc-set r (+ b 3) v)
+                  ;; Clojure's partition-by: the input that met a reduced is dropped, else it opens the next run
+                  (let [ret (prog-h-hof-xfstep r (+ i 1) acc (rt-accvec run))]
+                    (if (prog-h-reduced? ret)
+                      ret
+                      (do (rt-acc-set r (+ b 2) (rt-accpush (rt-accnew) x))
+                          ret)))))))))))
+(str (prog-h-hof-xfb3 (prog-h-xf-run (rt-xf-new 13 1) (fn [a x] (+ a x))) 0 0 5))
+
+(defn prog-h-hof-xfb4 [r i acc x]
+  (let [b (* 5 i)
+        kd (rt-seqat r 3 b)
+        a (rt-seqat r 3 (+ b 1))]
+    (if (< kd 17)
+      (let [seen? (< 0 (rt-seqat r 3 (+ b 3)))   ;; a NUMBER: prep seeds 0 (no item yet), 1 once one passed -- the
+                                                 ;; number 0 read as a flag was truthy, so a leading nil was compared
+                                                 ;; against prev = nil and dropped (L06 C9: (into [] (dedupe) [nil nil 1]) is [nil 1])
+            prev (rt-seqat r 3 (+ b 2))]
+        (rt-acc-set r (+ b 2) x)
+        (rt-acc-set r (+ b 3) 1)
+        (if (if seen? (= prev x) false)
+          acc
+          (prog-h-hof-xfstep r (+ i 1) acc x)))
+      (if (< kd 18)
+        (let [seen0 (rt-seqat r 3 (+ b 2))
+              seen (if (rt-nil? seen0) (rt-map0) seen0)]
+          (if (rt-map-has? seen x)
+            acc
+            (do (rt-acc-set r (+ b 2) (rt-map-assoc seen x x))
+                (prog-h-hof-xfstep r (+ i 1) acc x))))
+        (let [lo (rt-seqat r 3 (+ b 3))
+              hi (rt-seqat r 3 (+ b 4))
+              y (rt-call2 a (+ (* 4096 hi) lo) x)]
+          (prog-h-hof-bump r b lo hi)
+          (if (rt-nil? y)
+            acc
+            (prog-h-hof-xfstep r (+ i 1) acc y)))))))
+(str (prog-h-hof-xfb4 (prog-h-xf-run (rt-xf-new 16 nil) (fn [a x] (+ a x))) 0 0 5))
+
+(defn prog-h-lzxfpull [r n x0 out want]
+  ;; the run's reducing fn pushes each output onto out — the buffer is the reduction's result (U2.1 SP: the stages call
+  ;; the next reducing fn, here prog--sequence--2's push; a reduced result is the run's end)
+  (loop [x x0]
+    (if (>= (rt-hof-len out) want)
+      x
+      (let [s (prog-h-lzstep x)]
+        (if (rt-nil? s)
+          (do (prog-h-hof-xfdone r out) false)
+          (if (prog-h-reduced? (prog-h-hof-xfstep r 0 out (rt-cell-first s)))
+            (do (prog-h-hof-xfdone r out) false)
+            (recur (rt-cell-rest s))))))))
+(let [o (rt-accnew)] (prog-h-lzxfpull (rt-accpush (rt-accnew) (fn [p y] (rt-accpush p y))) 0 [1 2] o 5) (str (rt-hof-len o)))
+
+(defn prog-h-lzxf [st j x]
+  (lazy-seq*
+    (fn []
+      (let [r (rt-hof-at st 0 0)
+            n (rt-hof-at st 0 1)
+            out (rt-hof-at st 0 2)
+            x2 (if (false? x) x (if (< n 0) (prog-h-fxpull r n x out (+ j 32)) (prog-h-lzxfpull r n x out (+ j 32))))
+            m (rt-hof-len out)
+            e (if (< (+ j 32) m) (+ j 32) m)]
+        (if (>= j e)
+          (rt-nil)
+          (let [o (rt-accnew)]
+            (loop [q j]
+              (if (< q e)
+                (do (rt-accpush o (rt-hof-at out (bit-shift-right q 12) (bit-and q 4095)))
+                    (recur (+ q 1)))
+                (prog-h-lzchunk o (- e j) (prog-h-lzxf st e x2))))))))))
+(str (rt-nil? (prog-h-lzxf (rt-accpush (rt-accpush (rt-accpush (rt-accnew) (rt-accnew)) 0) (rt-accnew)) 0 false)))
+
+(defn prog--sequence--2 [xf c]
+  (if (rt-xf? xf)
+    (let [n (rt-seqn (prog-h-hof-stages xf) 3)
+          r (prog-h-xf-run xf (fn [o y] (rt-accpush o y)))   ;; the run feeds a push onto the buffer (U2.1 SP)
+          out (rt-accnew)
+          x (prog-h-lzxfpull r n c out 1)]
+      (if (< (rt-hof-len out) 1) (rt-list0) (prog-h-lzxf (rt-accpush (rt-accpush (rt-accpush (rt-accnew) r) n) out) 0 x)))
+    (prog-h-fxseq xf c -1)))
+(str (rt-hof-len (rt-items (prog--sequence--2 (prog--map--1 (fn [x] (+ x 1))) [1 2 3]))))
+
+(defn prog-h-editable? [x]
+  (if (rt-vec? x)
+    true
+    (if (rt-map? x)
+      (if (rt-sorted? x) false (if (= (rt-typed-kind x) 0) (not (prog-h-host-obj? x)) false))
+      false)))
+(str (prog-h-editable? []) (prog-h-editable? (rt-list0)) (prog-h-editable? (rt-sorted-set0)) (prog-h-editable? {:a 1}))
+
+(defn prog-h-into-rf [tm]
+  (ses-rt-afn [1 (fn [t] (let [p (prog--persistent!--1 t)] (if (rt-nil? tm) p (prog--with-meta--2 p tm))))
+           2 (fn [t x] (prog--conj!--2 t x))]))
+(str (rt-call1 (prog-h-into-rf nil) (prog--transient--1 [])))
+
+(defn prog-h-conj-rf []
+  (ses-rt-afn [0 (fn [] (rt-vec0)) 1 (fn [r] r) 2 (fn [r x] (prog--conj r x))]))
+(str (rt-call2 (prog-h-conj-rf) [] 1))
+
+(defn prog--completing--2 [f cf]
+  (ses-rt-afn [0 (fn [] (rt-call0 f))
+           1 (if (rt-nil? cf) (fn [r] r) (fn [r] (rt-call1 cf r)))
+           2 (fn [r x] (rt-call2 f r x))]))
+(str (rt-call1 (prog--completing--2 (fn [a x] (+ a x)) nil) 4))
+
+(defn prog--completing--1 [f] (prog--completing--2 f (rt-nil)))
+(str (rt-call2 (prog--completing--1 (fn [a x] (+ a x))) 4 5))
+
+(defn prog-h-transduce [xf f init c]
+  (if (rt-xf? xf)
+    (let [r (prog-h-xf-run xf f)]
+      (rt-call1 f (prog-h-hof-xfdone r (prog--reduce--3 (fn [acc x] (prog-h-hof-xfstep r 0 acc x)) init c))))
+    (let [rf (rt-call1 xf f)]
+      (rt-call1 rf (prog--reduce--3 rf init c)))))
+(str (prog-h-transduce (prog--map--1 (fn [x] (+ x 1))) (prog--completing--1 (fn [a x] (+ a x))) 0 [1 2 3]))
+
+(defn prog--transduce--4 [xf f init c]
+  ;; init and c ride one vector so the try body's thunk captures three values (xf f ic): MEASURED in THE SESSION over the
+  ;; dev image 5402ddae60e45ed8, a closure made inside a try whose thunk captured the four parameters trapped `unreachable`
+  ;; (.work/core-lane/sp7: the same body outside the try answered 9, inside it trapped)
+  (let [prev (set-defer-seal! true)
+        ic [init c]]
+    (try
+      (prog-h-transduce xf f (rt-seqat ic 1 0) (rt-seqat ic 1 1))
+      (finally (set-defer-seal! prev)))))
+(str (prog--transduce--4 (prog--map--1 (fn [x] (+ x 1))) (prog--completing--1 (fn [a x] (+ a x))) 0 [1 2 3]))
+
+(defn prog--transduce--3 [xf f c] (prog--transduce--4 xf f (rt-call0 f) c))
+(str (prog--transduce--3 (prog--map--1 (fn [x] (+ x 1))) (prog-h-conj-rf) [1 2 3]))
+
+(defn prog--into--3 [to xf from]
+  ;; Clojure's into/3 (U2.1 SP, CTX :into; u2/reviews/completion-{1,2}.md): an IEditableCollection target is filled
+  ;; through its transient, (transduce xf rf (transient to) from), rf's completion its persistent! and the target's
+  ;; metadata back on it — INSIDE rf's 1-arity, so a stage whose completion answers without calling it (halt-when's
+  ;; payload) passes through untouched: (into [] (halt-when odd?) [2 4 3 6]) is 3 (pkt_c5_misc_test.vs:113); any other
+  ;; target (a list, a sorted collection, nil, a record) takes (transduce xf conj to from). Before: a descriptor's
+  ;; outputs were collected into a builder by an eager run of the stages and conj'd onto to one at a time, persistently
+  (if (prog-h-editable? to)
+    (prog--transduce--4 xf (prog-h-into-rf (prog--meta--1 to)) (prog--transient--1 to) from)
+    (prog--transduce--4 xf (prog-h-conj-rf) to from)))
+(str (prog--into--3 [] (prog--map--1 (fn [x] (+ x 1))) [1 2]))
+
+(defn prog-h-fxrb [out]
+  (ses-rt-afn [0 (fn [] (rt-nil)) 1 (fn [a] a) 2 (fn [a x] (rt-accpush out x) a)]))
+(str (rt-call1 (prog-h-fxrb (rt-accnew)) 3))
+
+(defn prog-h-cat-step [rf result input]
+  (prog--reduce--3 (fn [a x] (let [r (rt-call2 rf a x)] (if (prog-h-reduced? r) (prog--reduced--1 r) r))) result input))
+(str (prog-h-cat-step (fn [a x] (+ a x)) 0 [1 2 3]))
+
+(defn prog--cat--1 [rf]
+  (ses-rt-afn [0 (fn [] (rt-call0 rf)) 1 (fn [r] (rt-call1 rf r)) 2 (fn [r x] (prog-h-cat-step rf r x))]))
+(str (rt-call2 (prog--cat--1 (fn [a x] (+ a x))) 0 [1 2]))
+
+(defn prog-h-halt-rf [pv rf]
+  (let [h [(rt-seqat pv 1 0) (rt-seqat pv 1 1) rf]]   ;; [pred retf rf]: the step closure captures h alone
+    (ses-rt-afn [0 (fn [] (rt-call0 rf))
+             1 (fn [result]
+                 (if (if (rt-map? result) (prog--contains?--2 result :clojure.core/halt) false)
+                   (-c2-get3 result :clojure.core/halt (rt-nil))
+                   (rt-call1 rf result)))
+             2 (fn [result input]
+                 (if (rt-truthy? (rt-call1 (rt-seqat h 1 0) input))
+                   (prog--reduced--1 (rt-passoc (rt-map0) :clojure.core/halt
+                                                (let [retf (rt-seqat h 1 1)]
+                                                  (if (rt-nil? retf) input (rt-call2 retf (rt-call1 (rt-seqat h 1 2) result) input)))))
+                   (rt-call2 (rt-seqat h 1 2) result input)))])))
+(str (rt-call2 (prog-h-halt-rf [(fn [x] false) nil] (fn [a x] (+ a x))) 0 2))
+
+(defn prog--halt-when--2 [pred retf] (let [pv [pred retf]] (fn [rf] (prog-h-halt-rf pv rf))))
+(str (rt-call2 (rt-call1 (prog--halt-when--2 (fn [x] false) nil) (fn [a x] (+ a x))) 0 2))
+
+(defn prog--halt-when--1 [pred] (prog--halt-when--2 pred (rt-nil)))
+(str (rt-call2 (rt-call1 (prog--halt-when--1 (fn [x] false)) (fn [a x] (+ a x))) 0 2))
+
+(in-ns (quote user))
+
+(defn my-conj ([] []) ([a] a) ([a x] (conj a x)))
+(defn my+ ([] 0) ([a] a) ([a x] (+ a x)))
+(defn my-odd? [x] (odd? x))
+(defn my-inc [x] (+ x 1))
+(defn bump! [a] (swap! a (fn [n] (+ n 1))))
+(defn push! [a x] (swap! a (fn [v] (conj v x))))
+(defn sum& [& xs] (reduce (fn [a b] (+ a b)) 0 xs))
+(def sp-cnt (atom 0))
+(defn count-rf ([] []) ([a] (bump! sp-cnt) a) ([a x] (conj a x)))
+(defn hw [p] (vs.core/prog--halt-when--1 p))
+(defn hw2 [p r] (vs.core/prog--halt-when--2 p r))
+(defn red [x] (vs.core/prog--reduced--1 x))
+(defn red? [x] (vs.core/prog--reduced?--1 x))
+(defn unred [x] (vs.core/prog--unreduced--1 x))
+(defn td3 [xf f c] (vs.core/prog--transduce--3 xf f c))
+(defn into3 [t xf c] (vs.core/prog--into--3 t xf c))
+(defn rd2 [f c] (vs.core/prog--reduce--2 f c))
+(defn rd3 [f i c] (vs.core/prog--reduce--3 f i c))
+(defn catx [rf] (vs.core/prog--cat--1 rf))
+(defn afn [v] (vs.core/ses-rt-afn v))
+(defn rkv [f i m] (vs.core/prog--reduce-kv f i m))
+(defn a4-count [build] (let [a (atom 0) g (fn [x] (bump! a) x)] (build g) @a))
+(pr-str [(my-conj) (my+ 1 2) (my-odd? 3) (my-inc 1)])
+
+(pr-str [:F1 (td3 (partition-all 2) my-conj [1 2 3]) :F2 (td3 (hw my-odd?) my-conj [2 4 5 6]) :F3 (into3 [] (partition-all 2) [1 2 3])])
+
+(pr-str [:F4 (rd3 (fn [a x] (conj a x)) [] (partition-all 2 [1 2 3])) (vector? (first (rd3 (fn [a x] (conj a x)) [] (partition-all 2 [1 2 3])))) (seq? (first (rd3 (fn [a x] (conj a x)) [] (partition-all 2 [1 2 3])))) :F5 (rd2 my+ []) :F6 (rd2 (fn [a b] (throw (ex-info "called" {}))) [7])])
+
+(pr-str (let [called (atom 0)] [:F7 (rd2 (fn [a b] (bump! called) (+ a b)) (map my-inc [4])) @called]))
+
+(pr-str [:F8 (meta (into3 (with-meta [] {:m 1}) (map my-inc) [1])) (into3 (with-meta [] {:m 1}) (map my-inc) [1]) :F9 (into3 (quote (1)) (map my-inc) [1 2]) :F10 (into3 (sorted-set) (map my-inc) [2 1]) (sorted? (into3 (sorted-set) (map my-inc) [2 1]))])
+
+(pr-str [:H1 (into3 [] (hw my-odd?) [2 4 5 6]) :H2 (into3 (with-meta [] {:m 1}) (hw my-odd?) [1]) :H3 (into3 [] (hw2 my-odd? (fn [r i] [r i])) [2 4 5]) :H4 (into3 [] (hw my-odd?) [2 4 3 6])])
+
+(pr-str [:UP84 (((map sum&) my-conj) [] 1 2 3) (((map sum&) my-conj) [] 3)])
+
+(pr-str (let [step ((map my-inc) my-conj)] [:UP88 (step) (step [] 1) (step [2])]))
+
+(pr-str (let [step ((take 2) my-conj) a (step [] 1) b (step a 2) c (step (unred b) 3)] [:UP92 a (red? b) (unred b) (red? c) (unred c)]))
+
+(pr-str (do (reset! sp-cnt 0) (let [a (vs.core/prog--transduce--4 (map my-inc) count-rf [] [1 2 3]) n1 @sp-cnt _ (reset! sp-cnt 0) b (vs.core/prog--transduce--4 (take 1) count-rf [] [1 2 3]) n2 @sp-cnt _ (reset! sp-cnt 0) c (rd3 count-rf [] [1 2 3]) n3 @sp-cnt _ (reset! sp-cnt 0) d (vs.core/prog--transduce--4 (hw my-odd?) count-rf [] [2 3]) n4 @sp-cnt _ (reset! sp-cnt 0) e (vs.core/prog--transduce--4 (partition-all 2) count-rf [] [1 2 3]) n5 @sp-cnt] [:CNT a n1 b n2 c n3 d n4 e n5])))
+
+(pr-str (do (reset! sp-cnt 0) (let [xf (fn [rf] (afn [0 (fn [] (rf)) 1 (fn [r] (bump! sp-cnt) (rf r)) 2 (fn [r x] (rf r x))])) a (into3 [] xf [1 2 3]) n1 @sp-cnt _ (reset! sp-cnt 0) b (vs.core/prog--transduce--4 (comp (map my-inc) xf) my-conj [] [1 2 3]) n2 @sp-cnt _ (reset! sp-cnt 0) c (into3 [] (comp xf (take 1)) [1 2 3]) n3 @sp-cnt] [:CNTX a n1 b n2 c n3])))
+
+(pr-str [:PA-RUN (let [o (atom [])] [(run! (fn [p] (push! o p)) (partition-all 2 [1 2 3])) @o]) :HW-T (vs.core/prog--transduce--4 (hw my-odd?) my-conj [] [2 3 4]) :PA-T (vs.core/prog--transduce--4 (partition-all 2) my-conj [] [1 2 3])])
+
+(pr-str [:NOINIT (rd2 my+ (map my-inc [])) (rd2 (fn [a b] (throw (ex-info "called" {}))) (map my-inc [4])) (rd2 my+ (map my-inc [2 4]))])
+
+(pr-str [:RED (rd3 (fn [a x] (if (= x 3) (red a) (+ a x))) 0 [1 2 3 4]) (into3 [] (take 2) [1 2 3]) (let [o (atom 0)] [(run! (fn [x] (bump! o) (if (= x 2) (red x) nil)) [1 2 3]) @o]) (let [r (rd3 (fn [a x] (red (red x))) 0 [1 2])] [(red? r) (vs.core/deref r)]) (unred 5) (red? (vs.core/prog--ensure-reduced--1 5)) (vs.core/deref (vs.core/prog--ensure-reduced--1 (red 6))) (rd2 (fn [a x] (if (= x 2) (red a) (+ a x))) [1 2 3]) (rd2 (fn [a x] (red :stop)) (list 1 2 3)) (rd2 (fn [a x] (red a)) (range 5)) (vs.core/prog--transduce--4 (map my-inc) (vs.core/prog--completing--1 (fn [a x] (if (> x 2) (red a) (+ a x)))) 0 [1 2 3])])
+
+(pr-str [:PRED (coll? (red 1)) (ifn? (red 1)) (seqable? (red 1)) (fn? (red 1)) (map? (red 1)) (seq? (red 1)) (red? nil) (red? 5) (red? [1]) (red? (sorted-map 1 2)) (vs.core/deref (red 2)) (vs.core/prog-h-class-name (red 1))])
+
+(pr-str (pr-str (red 3)))
+
+(pr-str [:CAT (td3 catx my-conj [[1 2] [3]]) (into3 [] catx [[1 2] [3 4]]) (vs.core/prog--transduce--4 (comp (mapcat (fn [x] (range))) (take 3)) my-conj [] [1]) (vs.core/prog--transduce--4 catx (vs.core/prog--completing--1 (fn [a x] (if (= x 3) (red a) (conj a x)))) [] [[1 2] [3 4]])])
+
+(pr-str [:COMPL (vs.core/prog--transduce--4 (map my-inc) (vs.core/prog--completing--1 my+) 0 [1 2 3]) (vs.core/prog--transduce--4 (map my-inc) (vs.core/prog--completing--2 my+ my-inc) 0 [1 2 3]) ((vs.core/prog--completing--1 my+) 1 2) ((vs.core/prog--completing--1 my+) 7) ((vs.core/prog--completing--2 my+ my-inc))])
+
+(pr-str [:XF (vs.core/prog--transduce--4 (fn [rf] (afn [0 (fn [] (rf)) 1 (fn [r] (rf r)) 2 (fn [r x] (rf r (* 2 x)))])) my-conj [] [1 2 3]) (into3 [] (comp (partition-by my-odd?) (take 2)) [1 3 2 4 5]) (into3 [] (interpose 0) [1 2 3]) (into3 [] (dedupe) [1 1 2 2 1]) (into3 [] (distinct) [1 2 1 3]) (into3 [] (take-nth 2) [1 2 3 4 5]) (into3 [] (keep-indexed (fn [i x] (if (odd? i) x nil))) [:a :b :c :d])])
+
+(pr-str [:XF2 (into3 [] (comp (map my-inc) (take 2)) (range 10)) (into3 [] (comp (drop 2) (drop-while my-odd?) (map-indexed (fn [i x] [i x]))) [1 2 3 4 5 6]) (into3 [] (comp (take-while (fn [x] (< x 3))) (partition-all 2)) [1 2 3 4]) (into3 [] (partition-all 0) [1 2 3]) (vs.core/prog--transduce--4 (comp (partition-all 2) (take 1)) my-conj [] [1 2 3]) (into3 [] (partition-by my-odd?) [1 3 2 4 5]) (into3 [] (comp (take 1) (partition-all 2)) [1 2 3]) (into3 [] (comp (keep (fn [x] (if (odd? x) x nil))) (remove (fn [x] (= x 3)))) [1 2 3 4 5])])
+
+(pr-str [:INTO-MAP (into3 {} (map (fn [x] [x (* x x)])) [1 2 3]) (into3 #{} (map my-inc) [1 2 2]) (into3 nil (map my-inc) [1 2]) (meta (into3 (with-meta {:a 1} {:k 2}) (map (fn [x] [x x])) [5])) (into3 (sorted-map) (map (fn [x] [x x])) [3 1 2]) (into3 (subvec [1 2 3] 1) (map my-inc) [9])])
+
+(pr-str [:MULTI (((filter my-odd?) my-conj) [] 1) (((keep sum&) my-conj) [] 1 2) (((comp (map sum&) (filter my-odd?)) my-conj) [] 1 2) (((map sum&) my-conj) [] 1 2 3 4 5)])
+
+(pr-str [:RKV (rkv (fn [a k v] (conj a [k v])) [] {:a 1 :b 2}) (rkv (fn [a i x] (conj a [i x])) [] [:x :y]) (rkv (fn [a k v] (conj a k)) 0 nil) (rkv (fn [a k v] (if (= k :b) (red a) (conj a k))) [] (sorted-map :a 1 :b 2 :c 3)) (rkv (fn [a i x] (if (= i 1) (red :stop) a)) 0 [5 6 7]) (rkv (fn [a k v] (conj a [k v])) [] (sorted-map 2 :b 1 :a))])
+
+(pr-str [:MAP-NOT-REDUCED (rd3 (fn [a x] {:vs-type "clojure.lang.Reduced" :val 9}) 0 [1 2]) (red? {:vs-type "clojure.lang.Reduced" :val 1}) :IDENT (= (red 1) (red 1)) (let [r (red 1)] (= r r))])
+
+(defn sq [c] (vs.core/prog--seq c))
+(defn tk [n c] (vs.core/prog--take--2 n c))
+(defn seq2 [xf c] (vs.core/prog--sequence--2 xf c))
+(pr-str [(sq [1 2]) (tk 2 [1 2 3])])
+
+(pr-str [:SEQ (seq2 (comp (map my-inc) (take 2)) [1 2 3 4]) (seq2 (partition-all 2) [1 2 3]) (tk 3 (seq2 (map my-inc) (vs.core/prog--range--0))) (seq2 (take 2) [1 2 3]) (seq2 catx [[1 2] [3]]) (seq2 (map my-inc) []) (seq2 (comp (mapcat (fn [x] [x x])) (partition-all 3)) [1 2 3 4]) (into3 [] (map my-inc) (seq2 (map my-inc) [1 2 3]))])
+
+(pr-str [:NR-VEC (rd3 my+ 0 [1 2 3]) (= (rd3 my+ 0 [1 2 3]) (rd3 my+ 0 (sq [1 2 3])))])
+
+(pr-str [:NR-MAP (rd3 (fn [a e] (conj a e)) [] {:a 1 :b 2}) (= (rd3 (fn [a e] (conj a e)) [] {:a 1 :b 2}) (rd3 (fn [a e] (conj a e)) [] (sq {:a 1 :b 2}))) (rd3 (fn [a e] (conj a (vs.core/prog--map-entry?--1 e))) [] {:a 1 :b 2}) (rd2 (fn [a e] (conj (if (vs.core/prog--map-entry?--1 a) [a] a) e)) {:a 1 :b 2}) (rd2 my+ {}) (rd3 my+ 7 {})])
+
+(pr-str (let [m (into3 {} (map (fn [i] [i (+ i 100)])) (range 100))] [:NR-MAP100 (count m) (= (rd3 (fn [a e] (conj a e)) [] m) (rd3 (fn [a e] (conj a e)) [] (sq m))) (= (rkv (fn [a k v] (conj a [k v])) [] m) (rd3 (fn [a e] (conj a e)) [] (sq m)))]))
+
+(pr-str [:NR-LIST (rd3 my-conj [] (list 1 2 3)) (= (rd3 my-conj [] (list 1 2 3)) (rd3 my-conj [] (sq (list 1 2 3))))])
+
+(pr-str [:NR-STR (rd3 my-conj [] "aé€😀") (= (rd3 my-conj [] "aé€😀") (rd3 my-conj [] (sq "aé€😀"))) (rd2 (fn [a c] (str a c)) "ab")])
+
+(pr-str [:NR-RANGE (rd3 my+ 0 (range 10)) (rd2 my+ (range 10)) (rd3 my+ 0 (range 0 10 3)) (rd3 my+ 0 (range 10 0 -2)) (= (rd3 my-conj [] (range 5)) (rd3 my-conj [] (sq (range 5)))) (rd3 (fn [a x] (if (> x 4) (red a) (+ a x))) 0 (range))])
+
+(pr-str [:NR-SORTED (rd3 my-conj [] (sorted-set 3 1 2)) (rd3 (fn [a e] (conj a e)) [] (sorted-map 3 :c 1 :a)) (= (rd3 (fn [a e] (conj a e)) [] (sorted-map 3 :c 1 :a)) (rd3 (fn [a e] (conj a e)) [] (sq (sorted-map 3 :c 1 :a)))) :NR-SET (= (rd3 my-conj [] #{1 2 3}) (rd3 my-conj [] (sq #{1 2 3})))])
+
+(pr-str [:NR-LR (rd3 (fn [a l] (conj a l)) [] (vs.core/line-range-of "a
+b\r
+c")) (rd3 (fn [a l] (if (= l "b") (red a) (conj a l))) [] (vs.core/line-range-of "a
+b
+c")) (rd2 (fn [a l] (str a l)) (vs.core/line-range-of "x
+y"))])
+
+(pr-str [:NR-GEN (rd3 my+ 0 (tk 5 (vs.core/prog--iterate--2 my-inc 0))) (rd3 my-conj [] (tk 3 (vs.core/prog--repeat--1 :x))) (rd3 my-conj [] (tk 5 (vs.core/prog--cycle--1 [1 2]))) (rd3 my-conj [] (tk 2 (vs.core/prog--repeatedly--1 (fn [] 7)))) (rd3 (fn [a x] (if (> x 4) (red a) (+ a x))) 0 (vs.core/prog--iterate--2 my-inc 0)) (rd3 (fn [a x] (if (> (count a) 2) (red a) (conj a x))) [] (vs.core/prog--repeat--1 :y))])
+
+(pr-str [:RKV (rkv (fn [a k v] (conj a [k v])) [] {:a 1 :b 2}) (rkv (fn [a i x] (conj a [i x])) [] [:x :y]) (rkv (fn [a k v] (conj a k)) 0 nil) (rkv (fn [a k v] (if (= k :b) (red a) (conj a k))) [] (sorted-map :a 1 :b 2 :c 3)) (rkv (fn [a i x] (if (= i 1) (red :stop) a)) 0 [5 6 7]) (rkv (fn [a k v] (conj a [k v])) [] (sorted-map 2 :b 1 :a))])
+
+(pr-str [:REC (do (defrecord SpR [a b]) (rkv (fn [acc k v] (conj acc [k v])) [] (->SpR 1 2)))])
+
+(pr-str [:A4 (a4-count (fn [g] (seq2 (map g) (range 5)))) (a4-count (fn [g] (vs.core/prog--transduce--4 (take 3) my-conj [] (map g (vs.core/prog--iterate--2 my-inc 0))))) (a4-count (fn [g] (into3 [] (map g) (range 5)))) (a4-count (fn [g] (rd3 (fn [a x] (if (= x 2) (red a) a)) 0 (map g (vs.core/prog--iterate--2 my-inc 0)))))])
+
+(def cst (vs.core/prog--constantly--1 0))
+(def cst5 (vs.core/prog--constantly--1 5))
+(def v100k (vec (vs.core/prog--range--1 100000)))
+(defn sr [th] (vs.core/ses-run th))
+(pr-str [(count v100k) (cst 1 2)])
+
+(pr-str [:T-RANGE-1E5 (sr (fn [] (rd3 cst 0 (vs.core/prog--range--1 100000))))])
+
+(pr-str [:T-VEC-1E5 (sr (fn [] (rd3 cst 0 v100k)))])
+
+(pr-str [:T-RANGE-1E5-B (sr (fn [] (rd3 cst 0 (vs.core/prog--range--1 100000))))])
+
+(pr-str [:T-VEC-1E5-B (sr (fn [] (rd3 cst 0 v100k)))])
+
+(pr-str [:T-RANGE2-1E5 (sr (fn [] (rd2 cst (vs.core/prog--range--3 0 200000 2))))])
+
+(pr-str [:T-ITER-1E5 (sr (fn [] (vs.core/prog--transduce--4 (take 100000) cst 0 (vs.core/prog--iterate--2 cst5 0))))])
+
+(pr-str [:T-COUNTFROM-1E5 (sr (fn [] (vs.core/prog--transduce--4 (take 100000) cst 0 (vs.core/prog--range--0))))])
+
+(pr-str [:T-CYCLE-VEC-1E5 (sr (fn [] (vs.core/prog--transduce--4 (take 100000) cst 0 (vs.core/prog--cycle--1 [1 2 3]))))])
+
+(pr-str [:T-CYCLE-LAZY-1E5 (sr (fn [] (vs.core/prog--transduce--4 (take 100000) cst 0 (vs.core/prog--cycle--1 (vs.core/prog--map--2 cst5 [1 2 3])))))])
+
+(pr-str [:T-REPEAT-1E5 (sr (fn [] (vs.core/prog--transduce--4 (take 100000) cst 0 (vs.core/prog--repeat--1 7))))])
+
+(pr-str [:T-TAKE-CELLS-1E5 (sr (fn [] (rd3 cst 0 (tk 100000 (vs.core/prog--repeat--1 7)))))])
+
+(pr-str [:T-CHUNK-CELLS-1E5 (sr (fn [] (rd3 cst 0 (vs.core/prog--map--2 cst5 v100k))))])
+
+(pr-str [:T-MAPCAT-XF-1E4 (sr (fn [] (vs.core/prog--transduce--4 (mapcat (fn [i] [i i])) cst 0 (vs.core/prog--range--1 10000))))])
+
+(pr-str [:T-CAT-XF-1E4 (sr (fn [] (vs.core/prog--transduce--4 (vs.core/prog--comp--2 (map (fn [i] [i i])) catx) cst 0 (vs.core/prog--range--1 10000))))])
+
+(pr-str [:T-XF-1E4 (sr (fn [] (vs.core/prog--transduce--4 (vs.core/prog--comp--2 (filter my-odd?) (map my-inc)) cst 0 (vs.core/prog--range--1 10000))))])
+
+(pr-str [:T-USER-XF-1E4 (sr (fn [] (vs.core/prog--transduce--4 (vs.core/prog--comp--2 (filter my-odd?) (fn [rf] (afn [0 (fn [] (rf)) 1 (fn [a] (rf a)) 2 (fn [a x] (rf a (my-inc x)))]))) cst 0 (vs.core/prog--range--1 10000))))])

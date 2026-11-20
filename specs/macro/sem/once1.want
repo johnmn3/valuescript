@@ -1,0 +1,4 @@
+SEM {:a 42}
+SEM 42 true
+SEM {:a 42}
+EXIT 0

@@ -1,0 +1,19 @@
+cfast-1w                                 v1k=2ms v500k=12ms(n=3) m5=85ms(n=3)  marginal=16.2 ns/row
+cfast-4w                                 v1k=9ms v500k=12ms(n=3) m5=41ms(n=3)  marginal=6.4 ns/row
+bench_mmap-1w                            v1k=228ms v500k=16961ms(n=3) m5=170961ms(n=3)  marginal=34222.2 ns/row
+bench_mmap-4w                            v1k=195ms v500k=6859ms(n=3) m5=66384ms(n=3)  marginal=13227.8 ns/row
+bench_mmap_p-1w                          v1k=235ms v500k=250ms(n=3) m5=430ms(n=3)  marginal=40.0 ns/row
+bench_mmap_p-4w                          v1k=201ms v500k=185ms(n=3) m5=287ms(n=3)  marginal=22.7 ns/row
+bench_stream-1w                          v1k=206ms v500k=17054ms(n=3) m5=165963ms(n=3)  marginal=33090.9 ns/row
+bench_stream-4w                          v1k=208ms v500k=6726ms(n=3) m5=63727ms(n=3)  marginal=12666.9 ns/row
+# 5M failed (slab ceiling) or absent: substitute per-row figures at 500k -- (wall_500k - wall_1k)/499,000 and fold-ms/500,000
+vanilla-1w-v500k                         v1k=212ms(n=3) v500k=27275ms(n=3)  (500k-1k)/row=54234 ns  fold/row=52348 ns
+vanilla-1w-v500k-nostk                   v1k=212ms(n=3) v500k=26660ms(n=3)  (500k-1k)/row=53002 ns  fold/row=nan ns
+vanilla-1w-v500k-best                    v1k=212ms(n=3) v500k=20739ms(n=3)  (500k-1k)/row=41136 ns  fold/row=39214 ns
+vanilla-4w-v500k                         v1k=252ms(n=3) v500k=22173ms(n=3)  (500k-1k)/row=43930 ns  fold/row=42106 ns
+vanilla_fuseonly_1brc-1w-v500k           v1k=151ms(n=1) v500k=11326ms(n=3)  (500k-1k)/row=22395 ns  fold/row=20598 ns
+vanilla_fused_1brc-1w-v500k              v1k=156ms(n=1) v500k=10523ms(n=3)  (500k-1k)/row=20776 ns  fold/row=18832 ns
+vanilla_rung_1brc-1w-v500k               v1k=148ms(n=1) v500k=10672ms(n=3)  (500k-1k)/row=21090 ns  fold/row=19264 ns
+vanilla_inplace_1brc-1w-v500k            v1k=149ms(n=1) v500k=10388ms(n=3)  (500k-1k)/row=20519 ns  fold/row=18656 ns
+vanilla_f5_1brc_loop-1w-v500k            v1k=209ms(n=1) v500k=29718ms(n=3)  (500k-1k)/row=59136 ns  fold/row=57354 ns
+vanilla_f5_1brc_reduce-1w-v500k          v1k=215ms(n=1) v500k=31089ms(n=3)  (500k-1k)/row=61872 ns  fold/row=59890 ns

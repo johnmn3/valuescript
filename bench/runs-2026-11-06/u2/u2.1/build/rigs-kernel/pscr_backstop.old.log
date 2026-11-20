@@ -1,0 +1,9 @@
+kernel /home/user/atom.broker/vs/src/vs/kernel/wasm/kernel.wasm
+FAIL b1 tally_hold (U1_DERIVE clear, tl_hold_d) on a PSCR+FRGN run address traps  [premise True, got ret 0]
+FAIL b2 tally_hold (U1_DERIVE set, tl_hold_d_u0) on a PSCR+FRGN run address traps  [premise True, got ret 0]
+FAIL b3 tally_permanent on a PSCR+FRGN run address traps  [premise True, got ret 0]
+FAIL b4 eve_region_bind on a PSCR+FRGN run address traps  [premise True, got ret 0]
+PASS b5 control: an FRGN-only run (no PSCR) keeps answering 0, never traps  [hold-d0=0 perm-d0=0 bind-d0=0 hold-d1=0 perm-d1=0 bind-d1=0]
+PASS b6 control: an address past the memory's size answers without a region-base out-of-bounds trap  [tally_hold-d0=ret 0; tally_hold-d0-odd=ret 0; tally_permanent-d0=ret 0; tally_permanent-d0-odd=ret 0; eve_region_bind-d0=ret 0; eve_region_bind-d0-odd=ret 0; tally_hold-d1-odd=ret 0; tally_permanent-d1-odd=ret 0; eve_region_bind-d1-odd=ret ]
+NOT-YET globals_per_instance  [no thw_pscr* export, 0 'THW_PSCR' names in kernel.wasm; thread_word.vs appends no ThreadUnsafe_THW_PSCR_* global yet]
+KERNEL-PSCR-BACKSTOP: 2/7 PASS (1 NOT-YET)

@@ -84,6 +84,8 @@
 ;;   tally_commit [old new]    -> 1                                   tally_permanent [v]  -> 1
 ;;   tally_count [v]           -> -1 uncounted · 0 queued · k · 2147483647 permanent
 ;;   tally_flush []            -> blocks freed                        tally_stats [out]    -> 1 (14 i32 at out; entries 0)
+;;   tally_stats_arm [on]      -> 1 (on != 0: the observation-only counters tally_stats reads are counted; 0, the default:
+;;                                only UNHELD, OVF, UNKNOWN, LOSTFREE and the flush round's FREED are)
 ;;   tally_flush_gated []      -> blocks freed: one round, the epoch never moved (the write path's flush, the sweep row)
 ;;   tally_log_open []         -> 1                                   tally_log_close [won] -> blocks freed (lost)
 ;;   tally_atom_new [v]        -> atom (its slot holds v; the atom block is counted, its creator's hold)
@@ -102,14 +104,24 @@
 ;;   tally_side_get [y]        -> the row's value (0 none), kept | -1
 ;;   tally_retire [b]          -> 1 queued at zero (a dead block of the positional diff, uncounted) | 0 a holder counts it
 ;;   tally_log_census [out]    -> 1 (observation only: the open log's entries, classified, a 400-B record at out)
+;;   tally_knobs [out]         -> 1 (observation only: THE SWITCHES' modes and counters and THE SPIKE's U1_OFF mask, 11 i32 at
+;;                                out — below tally_stats)
 
 (ns vs.kernel.wasm.tally {:vs/lang true})
 
 (def body
   '[
      ;; ── header cells (header-map.vs rows, band 800..863) ──
+     ;; THE STATS ARM (1BRC Unit 1 T1 item 7, PLANS.md Area 3): 0 (the default) — HOLDS, DROPS, ZEROS, TAKEN, PUBLISHED,
+     ;; FORGOT, FLUSHES and tl_free_private's FREED are not counted (no control decision reads them; they were one atomic
+     ;; add each on the hot path, all on the 816..860 line); non-zero — counted. Three writers set it, each before the first
+     ;; stats read: a rig's tally_stats_arm 1 (kernel_direct_tally.py, kernel_direct_refused_hold.py), vs-mesh under
+     ;; VS_MESH_TALLY_STATS=1 (a host store before _start), and boot.vs's switch VS_TALLY_STATS=1 (set-only). UNHELD, OVF,
+     ;; UNKNOWN, LOSTFREE and the flush round's FREED are counted always
+     (wasm/global TALLY_STATS_ARM_OFF     800)
      (wasm/global TALLY_ZQ_BASE_OFF       804)   ;; the zero queue's region base (0 = not claimed yet)
      (wasm/global TALLY_ZQ_N_OFF          808)   ;; bits 0-30 entries; bit 31 the queue lock
+     (wasm/global TALLY_ZP_HEAD_OFF       812)   ;; D59: the pending-zero stack's head chunk (header-map row 812, the retired TALLY_TAB_LOCK cell — reused as row 800's freed cell was by TALLY_STATS_ARM_OFF): chains spliced here by tally_thread_release, popped whole by tl_zp_drain (0 = none)
      (wasm/global TALLY_CNT_HOLDS_OFF     816)   ;; increments (a take-back included)
      (wasm/global TALLY_CNT_DROPS_OFF     820)   ;; decrements
      (wasm/global TALLY_CNT_ZEROS_OFF     824)   ;; blocks queued at zero
@@ -122,6 +134,38 @@
      (wasm/global TALLY_CNT_PUBLISHED_OFF 852)   ;; blocks made counted
      (wasm/global TALLY_CNT_FORGOT_OFF    856)   ;; counted blocks freed by another path (their count forgotten)
      (wasm/global TALLY_CNT_FLUSHES_OFF   860)   ;; flush rounds
+     ;; THE SWITCHES (header-map.vs rows 896..975; 1BRC Unit 1, operator 2026-11-05 "try it both ways"): the counters on
+     ;; their own 64-B line, the modes on another (boot.vs enc-policy! writes them before any worker; read-only after)
+     (wasm/global TALLY_CNT_FLUSH_CALLS_OFF 896)  ;; advancing flush calls (tally_flush; the gated flush is not counted)
+     (wasm/global TALLY_CNT_FLUSH_EMPTY_OFF 900)  ;; of them, calls that freed nothing
+     (wasm/global TALLY_FLUSH_MODE_OFF      960)  ;; the toss flush: 0 strict (default) · 1 batched
+     (wasm/global TALLY_FLUSH_T_OFF         964)  ;; the batched mode's T (further zeros before a flush), default 1024
+     ;; THE SPIKE (1BRC Unit 1 leave-one-out; operator 2026-11-05 "spike out that plan" -> "measure each piece"): U1_OFF,
+     ;; a bitmask of the Unit 1 items switched OFF for the run. boot.vs enc-policy! writes it on every boot (0, then
+     ;; VS_U1_OFF=<names>) before the first top-level form and before any worker; nothing writes it after, so every
+     ;; instance reads the same mask for the whole run and no item changes mode while values made under the other mode
+     ;; are live. A set bit runs that item's pre-Unit-1 behaviour (git show 22f1b1c132^:<file>), a clear bit Unit 1's.
+     ;; THE READ, on a hot path, is one plain load of the mode line (960..975: written only by boot):
+     ;;   (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_<ITEM>))   ;; non-zero: OFF
+     ;; the same form TALLY_FLUSH_MODE_OFF (tl_toss_flush_due) and TALLY_STATS_ARM_OFF (tl_cnt) are read by. Not an instance
+     ;; global: a wasm global is per instance, and a worker instance's only per-instance hook is the mesh transform's
+     ;; adopt, which calls ks_sync alone and only when the link exports it (wasm-threads/transform.py vs_globals_adopt;
+     ;; bake.vs host-kernel-exports' note: links measured exporting none) — a mirror set on main would read 0 (every item
+     ;; ON) on a worker of an OFF run. A global-free module (program_runtime.vs, runtime.vs) loads literal 972.
+     (wasm/global U1_OFF                    972)  ;; header-map.vs row 972
+     (wasm/global U1_LAZY                     1)  ;; lazy carriers as LZST frames (Area 1 A: core.vs lazy-*, tl_edges, tl_freeable)
+     (wasm/global U1_FLUSHGATE                2)  ;; the toss flush's gate (Area 2 A)
+     (wasm/global U1_HANDOVER                 4)  ;; the close hands its hold to the parent's keep (Area 2 C + T2)
+     (wasm/global U1_LOGSTAGE                 8)  ;; log-chunk staging (Area 2 D)
+     ;; Area 3 T1 items 1-3, 4-narrowed, 6, 7 (VS_U1_OFF=derive). OFF runs 22f1b1c132^'s per-operation bodies, chosen by
+     ;; ONE plain load at each operation's entry (or, where the operation already loads the mask, a local): tally_hold ->
+     ;; tl_hold_d_u0 (per-field derivation, the allocator's free check always, the full tl_desc push filter: the walk mode
+     ;; TALLY_HOLD_U0, always-counted stats) · tl_drop_y -> tl_drop_y_u0 · tally_retire's tail · tally_count ·
+     ;; tl_keep_skip · tl_claim_private · the flush's two re-queues (tl_enqueue_u0: the stamp's own tl_desc) · the
+     ;; standalone armed counters (tl_cnt_ad: FLUSHES, FORGOT, atom_new's PUBLISHED, the private free's FREED) ·
+     ;; tally_log_close's entries and tally_scope_close's hold and drop (each on the mask its other switch already loads).
+     ;; Unit 1's other items' additions inside those bodies (the flush gate's ZPEND count) stay in both arms
+     (wasm/global U1_DERIVE                  16)
      ;; ── THE DESCRIPTOR (alloc.vs DESC_*: per-field COLUMNS, one layout on every class, in eve and vs alike) ──
      ;; A descriptor d (tl_desc's answer) is the address of the block's STATUS-column entry; tl_col(d, col) gives
      ;; any other field's address from it. The columns, in order on a bitmap-class page (all 4 B): STATUS, COUNT,
@@ -152,7 +196,9 @@
      (wasm/global TALLY_F_SIDE             64)   ;; bit 6: it has a side row (the SIDE column)
      (wasm/global TALLY_F_LEAF            128)   ;; bit 7: held as a leaf (its words are never read as edges)
      (wasm/global TALLY_F_TAKEN           256)   ;; bit 8: taken back while its entry was queued (the entry's epoch is old)
-     (wasm/global TALLY_F_ALL            4606)   ;; bits 1-8 and 12: every flag a free forgets (bit 0 is class 15's lock, never the tally's)
+     (wasm/global TALLY_F_PENDED         1024)   ;; bit 10 (D59): the block's one live zero entry is on the pending stack, not the queue — QUEUED stays set beside it; the entry is claimed by the drain whose atomic AND takes this bit
+     (wasm/global TALLY_F_RULEHELD        512)   ;; bit 9: a store under the uncounted store rule holds it (arm (C)'s record; tally_drop_ruled claims it)
+     (wasm/global TALLY_F_ALL            6142)   ;; bits 1-10 and 12: every flag a free forgets (bit 0 is class 15's lock, never the tally's)
      (wasm/global TALLY_F_TRANSIENT     4096)   ;; bit 12: a transient's own block (THE TRANSIENT OWNER PROTOCOL, below tally_count)
      (wasm/global TALLY_PERM        2147483647)
      (wasm/global TALLY_ZQ_CAP          131070)   ;; [off][epoch] entries in the 1-MB queue region
@@ -187,6 +233,11 @@
      (wasm/global TALLY_SPLICE_CID_HI :- :i64 6510615555426900570N)
      (wasm/global TALLY_HOLD                 1)
      (wasm/global TALLY_DROP                 2)
+     ;; THE SPIKE (U1_DERIVE OFF): a HOLD walk with 22f1b1c132^'s push filter — tl_push_ref / tl_push_leaf test
+     ;; (= mode TALLY_HOLD) for T1 item 4's tl_ref_shaped, so this mode takes their tl_is_block arm, the full tl_desc at
+     ;; the push; tl_edges tests only (= mode TALLY_DROP) besides, so it walks as HOLD does (an atom's value not pushed).
+     ;; Only tl_hold_d_u0 passes it
+     (wasm/global TALLY_HOLD_U0              3)
      ;; ── per-instance (per-thread) state ──
      (wasm/global ThreadUnsafe_TALLY_LOG   {:mut :i32} 0)   ;; the innermost open log's newest chunk (an attempt's or a scope's), 0 none
      (wasm/global ThreadUnsafe_TALLY_QUIET {:mut :i32} 0)   ;; > 0: the tally's own blocks are not logged
@@ -195,6 +246,14 @@
      (wasm/global ThreadUnsafe_TALLY_SDEPTH {:mut :i32} 0)  ;; the depth of ThreadUnsafe_TALLY_SCOPE (0: the run's)
      (wasm/global ThreadUnsafe_TALLY_PINS  {:mut :i32} 0)   ;; the writer pins this thread holds (tally_pin_enter / _leave)
      (wasm/global ThreadUnsafe_TALLY_REQ   {:mut :i32} 0)   ;; the children a flush round queued (tl_flush_round -> tl_flush_run; before: a 4-B cell allocated and freed per flush run)
+     ;; THE TOSS'S FLUSH GATE (1BRC Unit 1, PLANS.md Area 2 Option A): the zeros THIS thread parked (tl_drop_yd's 1 -> 0,
+     ;; tally_retire) since its last advancing flush — a raw count in an instance global, never a value, never memory, never
+     ;; read by another thread. tl_flush_run (advancing) rewrites it at its exit: 0 when the queue is empty then, 1 when
+     ;; entries remain (a pinned reader, the round cap, another thread's), so the next toss retries as every toss did.
+     ;; THE SPIKE: kept in both modes of U1_FLUSHGATE — with the gate OFF nothing reads it (tally_scope_toss never asks
+     ;; tl_toss_flush_due), so it decides nothing; gating its writes would cost each park a memory load to save a global add
+     (wasm/global ThreadUnsafe_TALLY_ZPEND {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TALLY_PEND {:mut :i32} 0)   ;; D59: this thread's pending-zero chain's newest chunk (the tally's own chunk form below): the zeros this thread's enqueues were refused, drained by tl_zp_drain at this thread's next flush and spliced to TALLY_ZP_HEAD_OFF by tally_thread_release — never a value, never read by another thread while it is this thread's
      (wasm/global ThreadUnsafe_TALLY_FLUSHING {:mut :i32} 0)   ;; D11: tl_flush_run's re-entry guard — set for the run's duration, cleared on every exit; a flush entered while it is set TRAPS (the D11 design's invariant: no flush is reachable from inside a swap, a drop, a HAMT op or a free, so a re-entry is a broken invariant announcing itself, never a state to serve)
      ;; U5.9 1′, THE SCOPE FRAME (D0-10, 2026-10-30; D7-32 G2, the inline keep): a materialized scope is a 20-B frame
      ;; [keep @+0][parent @+4][depth @+8][marker @+12][inline @+16] on this thread's frame stack — raw words only: no
@@ -207,8 +266,15 @@
      (wasm/global TALLY_FRAME_SEG_CLASS    14)              ;; a frame segment: one 10,240-B block, (10,240 - 16) / 20 = 511 frames (the 20-B U5.9 1′ frame with its inline keep word)
      (wasm/global TALLY_KEEP_INLINE       -1)              ;; D7-32: the frame keep word's INLINE sentinel — the scope keeps exactly one value, stored at frame +16 (no class-5 block until a second distinct value)
      ;; U5.9 4′, THE CHUNK STACK (the judges' six conditions, receipt 3 of the U5.9 lane): EMPTY worklist and flush-todo
-     ;; chunks, staged only by the code that drained them to n = 0, taken only by worklist / todo makers (never a log's),
-     ;; each taken one given back before the tally call that took it returns. One stage per chunk capacity (68: a
+     ;; chunks, staged only by the code that drained them to n = 0, taken by worklist / todo makers, each taken one given
+     ;; back before the tally call that took it returns. 1BRC Unit 1 (PLANS.md Area 2 Option D (1)): LOG chunks too — taken
+     ;; by tl_chunk (a log's chunk lives as long as its log, across calls, as its allocation did), given back ONLY by
+     ;; tally_log_close's read loop after the chunk's last entry and its older word were read and every entry's LOGGED
+     ;; taken (never on the WON splice, whose chunks become the enclosing log's). A given-back log chunk's n and entries are
+     ;; stale raw words, named by no value and read by nothing: the take writes all four header words before any read and
+     ;; reads entries only below the new n (rule 12's four conditions, the U5.9 4′ precedent). THE SPIKE: under VS_U1_OFF=logstage
+     ;; (U1_LOGSTAGE in U1_OFF, fixed for the run) no log chunk is taken or given — tl_chunk allocates, tally_log_close frees,
+     ;; the pre-Unit-1 contract ("never a log's") exactly — and the stages hold worklist / todo chunks only. One stage per chunk capacity (68: a
      ;; worklist's first, class 6; 28: a todo's first, class 5; 2556: a class-14 growth chunk), each a class-5 block
      ;; [n][entries × 31] of raw chunk offsets — this thread's own backing, named by no value, thrown away by
      ;; tally_thread_release. A take writes every header word (tl_chunk_first / tl_wchunk); nothing is zeroed
@@ -218,6 +284,7 @@
      (wasm/global TALLY_CSTK_CAP           31)              ;; (128 - 4) / 4 staged chunks per stage
      (wasm/global TALLY_TK_VEC_FORM 1986356000)   ;; 'vec ': a FORM block of slots (count @+16, slots @+24)
      (wasm/global TALLY_KEEP_FIRST_CLASS     5)   ;; L24 K3: a scope's FIRST keep block is 128 B ((128 - 24) / 4 = 26 slots — a form keeps its value); a full one chains a class-14 block. A keep block's capacity is its own word +20
+     (wasm/global TALLY_KEEP_FIRST_CAP      26)   ;; that first block's capacity word (+20); any other capacity is a CHAINED block, whose slot 0 is the block it replaced (tally_scope_close's detach never takes it)
      (wasm/global ThreadUnsafe_TALLY_TRACE {:mut :i32} 0)   ;; OBSERVATION ONLY: a caller's [cap][n][off…] buffer, 0 none
 
      ;; THE FREE TRACE (observation only, off by default: one global load a free). The rigs name exactly which blocks the
@@ -238,6 +305,28 @@
 
      (wasm/defn- tl_cnt {:return :none} [cell d]
        (wasm/drop (wasm/atomic-rmw-add :i32 cell d)))
+
+     ;; an ARMED counter (T1 item 7): counted only while TALLY_STATS_ARM_OFF is set. A plain load of a word only a setup
+     ;; writes (a rig's tally_stats_arm, a host before _start, boot's VS_TALLY_STATS): a racy read drops or adds one observation, never a count, flag, epoch or free decision
+     (wasm/defn- tl_cnt_a {:return :none} [cell d]
+       (wasm/when (wasm/i32-load (wasm/global-get TALLY_STATS_ARM_OFF) :memory data)
+         (wasm/drop (wasm/atomic-rmw-add :i32 cell d))))
+
+     ;; THE SPIKE (U1_DERIVE, header-map.vs 972): an armed counter at a site that is no switched operation's body (the
+     ;; flush round's FLUSHES, tl_forget's FORGOT, tally_atom_new's PUBLISHED, tl_free_private's FREED) — counted while
+     ;; armed, as tl_cnt_a, OR while derive is OFF (22f1b1c132^'s tl_cnt: always). ON (the default) pays one plain load of
+     ;; the boot-written mode line over tl_cnt_a; the switched bodies (tl_hold_one_d_u0, tl_drop_y_u0, tl_drop_yd_u0,
+     ;; tally_retire's OFF tail) call tl_cnt directly and their ON twins keep tl_cnt_a unchanged
+     (wasm/defn- tl_cnt_ad {:return :none} [cell d]
+       (wasm/when (wasm/bit-or (wasm/i32-load (wasm/global-get TALLY_STATS_ARM_OFF) :memory data)
+                               (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE)))
+         (wasm/drop (wasm/atomic-rmw-add :i32 cell d))))
+
+     ;; arm (on != 0) or disarm the observation-only counters (tl_cnt_a); a test-time act, before the first stats read.
+     ;; A program arms them without this export: boot.vs's switch VS_TALLY_STATS=1, or vs-mesh's VS_MESH_TALLY_STATS=1
+     (wasm/defn tally_stats_arm {:export true} [on]
+       (wasm/atomic-store :i32 (wasm/global-get TALLY_STATS_ARM_OFF) (wasm/select 1 0 (wasm/not= on 0)))
+       1)
 
      ;; a block the tally's own structures use: never noted by an open log
      (wasm/defn- tl_alloc [cls]
@@ -396,6 +485,49 @@
      (wasm/defn- tl_ccas_pg [d page n old new]
        (wasm/atomic-rmw-cas :i32 (tl_col_pg d page n (wasm/global-get TL_COL_COUNT)) old new))
 
+     ;; ── DERIVE ONCE (1BRC Unit 1 T1 items 1-2, PLANS.md Area 3): an operation on one block computes its descriptor d once
+     ;; (it already did) and now its page's column geometry once too — before, every tl_word / tl_count_word / tl_ccas /
+     ;; tl_set_flag / tl_take_flag paid tl_col → tl_page_of_desc and two header loads again (3 page derivations a counted
+     ;; hold, 4 a take-back). tl_dn(d) answers the geometry word n: the page's TOTAL_BLOCKS on a bitmap class, -1 on class
+     ;; 15. Its inputs never change while the page exists (above: descriptor i is block i's for the page's life;
+     ;; TOTAL_BLOCKS and CLASS_IDX are written only at mint, alloc.vs page_init / the class-15 mint), and every caller
+     ;; already holds d for the whole operation, so caching n opens no window d did not. The _n forms are the same atomic
+     ;; on the same address in the same order: a bitmap class's field is d + n * 4 * col (tl_col's own arithmetic, here
+     ;; with n in hand); class 15 (n -1) keeps tl_col, its own tl_col_pg arithmetic, unchanged ──
+     (wasm/defn- tl_dn_pg [page]
+       (wasm/when (wasm/= (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_CLASS_IDX)) :memory data)
+                          (wasm/global-get OVERFLOW_CLASS))
+         (wasm/return -1))
+       (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_TOTAL_BLOCKS)) :memory data))
+
+     (wasm/defn- tl_dn [d]
+       (tl_dn_pg (tl_page_of_desc d)))
+
+     (wasm/defn- tl_col_n [d n col]
+       (wasm/if (wasm/< n 0)
+         (tl_col d col)
+         (wasm/+ d (wasm/* (wasm/* n 4) col))))
+
+     (wasm/defn- tl_word_n [d n]
+       (wasm/atomic-load :i32 (tl_col_n d n (wasm/global-get TL_COL_FLAGS))))
+
+     (wasm/defn- tl_fcas_n [d n old new]
+       (wasm/atomic-rmw-cas :i32 (tl_col_n d n (wasm/global-get TL_COL_FLAGS)) old new))
+
+     (wasm/defn- tl_count_word_n [d n]
+       (wasm/atomic-load :i32 (tl_col_n d n (wasm/global-get TL_COL_COUNT))))
+
+     (wasm/defn- tl_ccas_n [d n old new]
+       (wasm/atomic-rmw-cas :i32 (tl_col_n d n (wasm/global-get TL_COL_COUNT)) old new))
+
+     ;; tl_set_flag / tl_take_flag with n in hand: the same answers (1 already set / 1 this call cleared it)
+     (wasm/defn- tl_set_flag_n [d n f]
+       (wasm/not= (wasm/bit-and (wasm/atomic-rmw-or :i32 (tl_col_n d n (wasm/global-get TL_COL_FLAGS)) f) f) 0))
+
+     (wasm/defn- tl_take_flag_n [d n f]
+       (wasm/when (wasm/zero? (wasm/bit-and (tl_word_n d n) f)) (wasm/return 0))
+       (wasm/not= (wasm/bit-and (wasm/atomic-rmw-and :i32 (tl_col_n d n (wasm/global-get TL_COL_FLAGS)) (wasm/bit-xor f -1)) f) 0))
+
      ;; what the tally treats as a block: one with a descriptor (tl_desc)
      (wasm/defn- tl_is_block [v]
        (wasm/not= (tl_desc v) 0))
@@ -460,15 +592,28 @@
      ;; a chunk of a log or a worklist. THE FIRST chunk (older 0) is small — a form's log and a value's edge list are
      ;; short — and the chain grows in class 14 (L24 K3; MEASURED before, kernel_scope_spike.py KS5: seven 10,240-B chunks
      ;; allocated and freed per scope open + toss, 71,940 B). Word +12 is the chunk's own capacity, read at every push
+     ;; 1BRC Unit 1 (PLANS.md Area 2 Option D (1)): an idle chunk of its capacity off the stage when one is staged (a log
+     ;; chunk a close gave back, or a drained worklist / todo chunk of the same class), else allocated; all four header
+     ;; words written either way before anything reads it (U5.9 4′ condition 5 — nothing is zeroed: entries are read only
+     ;; below n). MEASURED before (PLANS.md Area 2): one chunk alloc + free per materialized scope's log
+     ;; THE SPIKE (1BRC Unit 1 leave-one-out, operator 2026-11-05; header-map.vs U1_OFF 972): with U1_LOGSTAGE set in U1_OFF
+     ;; (VS_U1_OFF=logstage) no stage is asked and the chunk is allocated, 22f1b1c132^ tally.vs:471-480 exactly (tl_alloc
+     ;; cls, then the same four header words; cap is the same expression it stored at +12). Its cost ON: one plain load of
+     ;; the boot-written mode line per chunk made (a log's open, a log's growth) — tl_chunk makes only log chunks
+     ;; (tally_log_open / tl_log_note; worklists and todos come from tl_wchunk / tl_chunk_first, not switched)
      (wasm/defn- tl_chunk [older outer]
        (wasm/let [cls :- :i32 (wasm/if (wasm/zero? older) (wasm/global-get TALLY_CHUNK_FIRST_CLASS) (wasm/global-get TALLY_CHUNK_CLASS))
+               cap :- :i32 0
                c :- :i32 0]
-         (wasm/set! c (tl_alloc cls))
+         (wasm/set! cap (wasm/shr-u (wasm/- (class_to_block_size cls) 16) 2))
+         (wasm/when (wasm/zero? (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_LOGSTAGE)))
+           (wasm/set! c (tl_chunk_take cap)))
+         (wasm/when (wasm/zero? c) (wasm/set! c (tl_alloc cls)))
          (wasm/when (wasm/<= c 0) (wasm/unreachable))
          (wasm/i32-store c older :memory data)
          (wasm/i32-store (wasm/+ c 4) 0 :memory data)
          (wasm/i32-store (wasm/+ c 8) outer :memory data)
-         (wasm/i32-store (wasm/+ c 12) (wasm/shr-u (wasm/- (class_to_block_size cls) 16) 2) :memory data)
+         (wasm/i32-store (wasm/+ c 12) cap :memory data)
          c))
      ;; a worklist's FIRST chunk: one 288-B block (class 6) of 68 entries, its capacity @+12 (the spare word, 0 — the
      ;; class-14 capacity — in every other chunk). A hold's walk is a stack that pops as it pushes, so most walks never
@@ -504,8 +649,14 @@
          (wasm/i32-store s n :memory data)
          (wasm/i32-load (wasm/+ (wasm/+ s 4) (wasm/shl n 2)) :memory data)))
 
-     ;; give back a worklist / todo chunk its code drained to n = 0 (condition 1): staged, or freed when its stage is full.
-     ;; Never called with a log chunk or a chunk that still lists anything (a trap leaks a taken chunk; none is re-staged)
+     ;; give back a worklist / todo chunk its code drained to n = 0 (condition 1), or a LOG chunk its close has read through
+     ;; (1BRC Unit 1, PLANS.md Area 2 Option D (1): only from tally_log_close's read loop, after the chunk's last entry and
+     ;; its older word were read and each entry's LOGGED taken; never a WON splice's chunk, which the enclosing log keeps):
+     ;; staged, or freed when its stage is full. A given-back log chunk keeps its stale n and entries — raw words no value
+     ;; names and nothing reads: its next take (tl_chunk / tl_wchunk / tl_chunk_first) writes all four header words, older
+     ;; n outer cap (n = 0), before any entry is read, and entries are read only below n. Never called with a chunk a live
+     ;; log or worklist still links, nor with a log chunk the WON splice handed to the enclosing log (a trap leaks a taken
+     ;; chunk; none is re-staged)
      (wasm/defn- tl_chunk_give {:return :none} [c]
        (wasm/let [s :- :i32 0
                n :- :i32 0]
@@ -563,12 +714,39 @@
          (wasm/i32-store (wasm/+ c 4) (wasm/+ n 1) :memory data)
          c))
 
-     ;; a reference-shaped child: pushed when it can name a block (0 / a raw scalar / not a block are skipped)
-     (wasm/defn- tl_push_ref [wl x]
-       (wasm/if (tl_is_block x) (tl_push wl x) wl))
+     ;; a reference-shaped child: pushed when it can name a block (0 / a raw scalar / not a block are skipped). mode is the
+     ;; walk's (tl_edges): a DROP walk (the flush, tl_free_private, tl_lost_free) keeps the full tl_desc test at the push —
+     ;; their children are collected BEFORE the block's free and dropped AFTER it, so a raw word that is no block at the
+     ;; push but becomes a live one before the pop (another thread mints a page there, or a class-15 slot is allocated)
+     ;; would have its drop decrement an unrelated holder's block: a premature free. The HOLD walk (tally_hold) alone
+     ;; pushes after tl_ref_shaped's cheaper test (T1 item 4, narrowed): its pop runs tl_desc on every entry anyway
+     ;; (tl_hold_one: a word that names no block holds nothing), so a word the full test would have refused is refused
+     ;; there instead; one that became a live block in between is held — a leak, never a free
+     (wasm/defn- tl_push_ref [mode wl x]
+       (wasm/if (wasm/if (wasm/= mode (wasm/global-get TALLY_HOLD)) (tl_ref_shaped x) (tl_is_block x)) (tl_push wl x) wl))
 
-     (wasm/defn- tl_push_leaf [wl x]
-       (wasm/if (tl_is_block x) (tl_push wl (wasm/bit-or x (wasm/global-get TALLY_LEAF_FLAG))) wl))
+     (wasm/defn- tl_push_leaf [mode wl x]
+       (wasm/if (wasm/if (wasm/= mode (wasm/global-get TALLY_HOLD)) (tl_ref_shaped x) (tl_is_block x))
+         (tl_push wl (wasm/bit-or x (wasm/global-get TALLY_LEAF_FLAG)))
+         wl))
+
+     ;; the HOLD walk's push filter (T1 item 4, PLANS.md Area 3 amendment): tl_desc's first guards, exactly and in its
+     ;; order — at least HEADER_SIZE, 4-aligned, v <=u memory end - 32 — plus bit 31 clear (the worklist's LEAF flag: a
+     ;; word with it set would pop as the block at x & 0x7fffffff; tl_desc refuses it only through the memory bound, which
+     ;; a 2-GiB memory would no longer give) and the region's PAGE_MAGIC load. Everything past the magic (the foreign
+     ;; run, the owner word, the sub-page, class, version, block bounds) is left to the pop's tl_desc
+     (wasm/defn- tl_ref_shaped [v]
+       (wasm/let [mend :- :i32 0
+               region :- :i32 0]
+         (wasm/when (wasm/<u v (wasm/global-get HEADER_SIZE)) (wasm/return 0))
+         (wasm/when (wasm/bit-and v 3) (wasm/return 0))
+         (wasm/when (wasm/bit-and v (wasm/global-get TALLY_LEAF_FLAG)) (wasm/return 0))
+         (wasm/set! mend (wasm/shl (wasm/memory-size) 16))
+         (wasm/when (wasm/>u v (wasm/- mend 32)) (wasm/return 0))
+         (wasm/set! region (wasm/+ (wasm/global-get HEADER_SIZE)
+                                   (wasm/bit-and (wasm/- v (wasm/global-get HEADER_SIZE))
+                                                 (wasm/- 0 (wasm/global-get REGION_SIZE)))))
+         (wasm/= (wasm/i32-load region :memory data) (wasm/global-get PAGE_MAGIC))))
 
      ;; a VALUE FORM block whose slots the tally reads (program_runtime.vs mkblk, map_alloc, the 'list' makers): its typekey
      ;; @0 one of the value forms below, TALLY_FORM_MARK @+4 and the typekey's complement @+8 (two words a raw table does not
@@ -577,10 +755,14 @@
      ;; analyzer's IR nodes and frames carry the mark too but keep RAW words in their slots (slot indices, flags, the
      ;; negative self-slot ids), so they are leaves here and never freeable (leak over UAF): MEASURED, chain-p3e gen-1 —
      ;; reading an IR node's slots held a raw 0xfff10000 and the hold faulted in 2,662 of 2,687 compile windows
+     ;; 'RDCD' (c-speed U2.1 K3): a `reduced` — a one-slot FORM frame (core.vs prog--reduced--1: frame-create 1145259090 1,
+     ;; its slot 0 the value), so its one slot is an edge (tl_edges' FORM arm) and the frame is freeable (tl_freeable's
+     ;; tl_formp); unlisted, tl_rawformp walked it when held and tl_freeable refused it: the frame and its value never freed
      (wasm/defn- tl_value_form [lo]
        (wasm/bit-or
          (wasm/bit-or (wasm/bit-or (wasm/= lo 1818850164) (wasm/= lo 1835102240))            ;; 'list' 'map '
-                      (wasm/bit-or (wasm/= lo 1936028704) (wasm/= lo 1836217459)))           ;; 'set ' 'strm'
+                      (wasm/bit-or (wasm/bit-or (wasm/= lo 1936028704) (wasm/= lo 1836217459))   ;; 'set ' 'strm'
+                                   (wasm/= lo 1145259090)))                                  ;; 'RDCD'
          (wasm/bit-or
            (wasm/bit-or (wasm/bit-or (wasm/= lo 544502627) (wasm/= lo 544503906))            ;; 'cst ' 'bxt '
                         (wasm/bit-or (wasm/= lo 544106081) (wasm/= lo 544106082)))           ;; 'afn ' 'bfn '
@@ -630,7 +812,7 @@
        (wasm/bit-and (wasm/= (wasm/i64-load b :memory data) lo) (wasm/= (wasm/i64-load (wasm/+ b 8) :memory data) hi)))
 
      ;; THE TOSS'S GATE: a block a closing log may free is of a kind whose every reference the tally reads — a collection
-     ;; root or node, a FORM, a closure, a builder, a lazy seq, a cons, a sorted shape, a slab struct, a string, a number
+     ;; root or node, a FORM, a closure, a builder, a lazy seq, a lazy seq's state ('LZST': its one edge, slot 0, read), a cons, a sorted shape, a slab struct, a string, a number
      ;; box, a record's type box ('rtyp': its one reference, the meta @+24, is read — Unit D; MEASURED before on the Unit C
      ;; builder: one 64-B block a `(->R …)` instance stayed), a regex value ('rgxp': its source bytes inline, no reference — Unit E;
      ;; MEASURED before on the Unit D builder: one 64-B block a `re-pattern`, and a regex literal's evaluation). Never a raw table, an atom or a volatile (its creator's scope
@@ -650,7 +832,8 @@
                                  (wasm/bit-or (wasm/bit-or (wasm/= lo (wasm/global-get RT_TK_CLO)) (wasm/= lo (wasm/global-get RT_TK_VEC_FORM)))
                                               (wasm/bit-or (wasm/bit-or (wasm/= lo (wasm/global-get RT_TK_ACCB))
                                                                         (wasm/= lo (wasm/global-get RT_TK_LZSQ)))
-                                                           (wasm/= lo (wasm/global-get RT_TK_CONS)))))
+                                                           (wasm/bit-or (wasm/= lo (wasm/global-get RT_TK_CONS))
+                                                                        (wasm/= lo (wasm/global-get RT_TK_LZST))))))
            (wasm/return 1))
          (wasm/set! tag (rt_root_tag b))
          (wasm/when (wasm/bit-or (wasm/= tag (wasm/global-get RT_T_MAP))
@@ -694,8 +877,9 @@
            (wasm/return 1))
          (tl_freeable b)))
 
-     ;; ── the edges of block b, pushed on wl (answers the newest chunk). mode HOLD or DROP (an atom's value is DROP only) ──
-     (wasm/defn- tl_kv_edges [wl e n]
+     ;; ── the edges of block b, pushed on wl (answers the newest chunk). mode HOLD or DROP (an atom's value is DROP only;
+     ;; mode also picks the push filter, tl_push_ref) ──
+     (wasm/defn- tl_kv_edges [mode wl e n]
        (wasm/let [i :- :i32 0
                len :- :i32 0
                w :- :i32 wl]
@@ -706,25 +890,25 @@
              ;; a 64-B key or value is an edge only when it IS a slot (eve.vs _ser_is_ref, the seal's own test):
              ;; 64 bytes of raw key or value content are content, never an address to count
              (wasm/when (wasm/= len (wasm/global-get EXTCID_CORE))
-               (wasm/when (_ser_is_ref (wasm/+ e 4)) (wasm/set! w (tl_push_ref w (rt_slot_off (wasm/+ e 4))))))
+               (wasm/when (_ser_is_ref (wasm/+ e 4)) (wasm/set! w (tl_push_ref mode w (rt_slot_off (wasm/+ e 4))))))
              (wasm/set! e (wasm/+ e (wasm/+ 4 len)))
              (wasm/set! len (wasm/i32-load e :memory data))                             ;; vlen
              ;; a 64-B key or value is an edge only when it IS a slot (eve.vs _ser_is_ref, the seal's own test):
              ;; 64 bytes of raw key or value content are content, never an address to count
              (wasm/when (wasm/= len (wasm/global-get EXTCID_CORE))
-               (wasm/when (_ser_is_ref (wasm/+ e 4)) (wasm/set! w (tl_push_ref w (rt_slot_off (wasm/+ e 4))))))
+               (wasm/when (_ser_is_ref (wasm/+ e 4)) (wasm/set! w (tl_push_ref mode w (rt_slot_off (wasm/+ e 4))))))
              (wasm/set! e (wasm/+ e (wasm/+ 4 len)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br step)))
          w))
 
-     (wasm/defn- tl_slots [wl v from to]
+     (wasm/defn- tl_slots [mode wl v from to]
        (wasm/let [i :- :i32 from
                w :- :i32 wl]
          (wasm/block d
            (wasm/loop step
              (wasm/br-if d (wasm/>=u i to))
-             (wasm/set! w (tl_push_ref w (wasm/i32-load (wasm/+ v (wasm/+ (wasm/global-get RT_FORM_SLOTS_OFF) (wasm/shl i 2))) :memory data)))
+             (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ v (wasm/+ (wasm/global-get RT_FORM_SLOTS_OFF) (wasm/shl i 2))) :memory data)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br step)))
          w))
@@ -744,26 +928,26 @@
          ;; atoms and volatiles: the slot's hold of the current value is the commits' — released with the atom block
          (wasm/when (wasm/bit-or (wasm/= c64 (wasm/global-get RT_ATOM_CID_LO)) (wasm/= c64 (wasm/global-get RT_VOL_CID_LO)))
            (wasm/when (wasm/= mode (wasm/global-get TALLY_DROP))
-             (wasm/set! w (tl_push_ref w (rt_slot_off (wasm/+ b (wasm/global-get ATOM_EXTCID_OFF)))))
+             (wasm/set! w (tl_push_ref mode w (rt_slot_off (wasm/+ b (wasm/global-get ATOM_EXTCID_OFF)))))
              ;; the atom's meta map (watches, validator: program_runtime.vs kamset @ATOM_AUX0_OFF) is its state too
-             (wasm/set! w (tl_push_ref w (wasm/i32-load (wasm/+ b (wasm/global-get ATOM_AUX0_OFF)) :memory data))))
+             (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b (wasm/global-get ATOM_AUX0_OFF)) :memory data))))
            (wasm/return w))
          ;; runtime.wasm's reader shapes (Unit E): a CURSOR holds its input @+28, a SPLICE wrap its form @+16
          (wasm/when (tl_cid16 b (wasm/global-get TALLY_CURSOR_CID_LO) (wasm/global-get TALLY_CURSOR_CID_HI))
-           (wasm/return (tl_push_ref w (wasm/i32-load (wasm/+ b 28) :memory data))))
+           (wasm/return (tl_push_ref mode w (wasm/i32-load (wasm/+ b 28) :memory data))))
          (wasm/when (tl_cid16 b (wasm/global-get TALLY_SPLICE_CID_LO) (wasm/global-get TALLY_SPLICE_CID_HI))
-           (wasm/return (tl_push_ref w (wasm/i32-load (wasm/+ b 16) :memory data))))
+           (wasm/return (tl_push_ref mode w (wasm/i32-load (wasm/+ b 16) :memory data))))
          ;; the program-runtime shapes told by the i32 @+0
          (wasm/when (wasm/= lo (wasm/global-get RT_SCMP_TAG))
-           (wasm/set! w (tl_push_ref w (wasm/i32-load (wasm/+ b (wasm/global-get RT_SB_META_OFF)) :memory data)))
-           (wasm/set! w (tl_push_ref w (wasm/i32-load (wasm/+ b (wasm/global-get RT_SB_CMP_OFF)) :memory data)))
-           (wasm/return (tl_push_ref w (wasm/i32-load (wasm/+ b (wasm/global-get RT_SB_IDX_OFF)) :memory data))))
+           (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b (wasm/global-get RT_SB_META_OFF)) :memory data)))
+           (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b (wasm/global-get RT_SB_CMP_OFF)) :memory data)))
+           (wasm/return (tl_push_ref mode w (wasm/i32-load (wasm/+ b (wasm/global-get RT_SB_IDX_OFF)) :memory data))))
          (wasm/when (wasm/= lo (wasm/global-get RT_SIDX_TAG))
-           (wasm/set! w (tl_push_ref w (wasm/i32-load (wasm/+ b (wasm/global-get RT_SX_LEFT_OFF)) :memory data)))
-           (wasm/set! w (tl_push_ref w (wasm/i32-load (wasm/+ b (wasm/global-get RT_SX_RIGHT_OFF)) :memory data)))
-           (wasm/return (tl_push_ref w (wasm/i32-load (wasm/+ b (wasm/global-get RT_SX_KEY_OFF)) :memory data))))
+           (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b (wasm/global-get RT_SX_LEFT_OFF)) :memory data)))
+           (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b (wasm/global-get RT_SX_RIGHT_OFF)) :memory data)))
+           (wasm/return (tl_push_ref mode w (wasm/i32-load (wasm/+ b (wasm/global-get RT_SX_KEY_OFF)) :memory data))))
          (wasm/when (wasm/= lo (wasm/global-get TALLY_RTYP_TAG))
-           (wasm/return (tl_push_ref w (wasm/i32-load (wasm/+ b 24) :memory data))))
+           (wasm/return (tl_push_ref mode w (wasm/i32-load (wasm/+ b 24) :memory data))))
          ;; the source-location state 'LOCS' (program_runtime.vs $loc_build; census R14, D10-4 leak (1)): its field atoms
          ;; are its state — the table atom @+16 and the six @+32..+52 — each counted ONCE for the state (the creator's hold of
          ;; tally_atom_new, or $loc_lend's hold of an arm a cleared state keeps), so, as an atom's value, they are DROP-only
@@ -772,13 +956,13 @@
          ;; unknown leaf (tl_unknown_note) and one table atom, its HAMT and five more atoms stayed per $srcbegin
          (wasm/when (wasm/= lo (wasm/global-get TALLY_LOCS_TAG))
            (wasm/when (wasm/= mode (wasm/global-get TALLY_DROP))
-             (wasm/set! w (tl_push_ref w (wasm/i32-load (wasm/+ b 16) :memory data)))
-             (wasm/set! w (tl_push_ref w (wasm/i32-load (wasm/+ b 32) :memory data)))
-             (wasm/set! w (tl_push_ref w (wasm/i32-load (wasm/+ b 36) :memory data)))
-             (wasm/set! w (tl_push_ref w (wasm/i32-load (wasm/+ b 40) :memory data)))
-             (wasm/set! w (tl_push_ref w (wasm/i32-load (wasm/+ b 44) :memory data)))
-             (wasm/set! w (tl_push_ref w (wasm/i32-load (wasm/+ b 48) :memory data)))
-             (wasm/set! w (tl_push_ref w (wasm/i32-load (wasm/+ b 52) :memory data))))
+             (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b 16) :memory data)))
+             (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b 32) :memory data)))
+             (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b 36) :memory data)))
+             (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b 40) :memory data)))
+             (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b 44) :memory data)))
+             (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b 48) :memory data)))
+             (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b 52) :memory data))))
            (wasm/return w))
          (wasm/when (wasm/= lo (wasm/global-get RT_TK_CLO))
            (wasm/set! n (wasm/i32-load (wasm/+ b (wasm/global-get RT_CLO_CAPC_OFF)) :memory data))
@@ -786,40 +970,46 @@
            (wasm/block dn
              (wasm/loop st
                (wasm/br-if dn (wasm/>=u i n))
-               (wasm/set! w (tl_push_ref w (wasm/i32-load (wasm/+ b (wasm/+ (wasm/global-get RT_CLO_BYTES) (wasm/shl i 2))) :memory data)))
+               (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b (wasm/+ (wasm/global-get RT_CLO_BYTES) (wasm/shl i 2))) :memory data)))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br st)))
            (wasm/return w))
          (wasm/when (wasm/= lo (wasm/global-get RT_TK_VEC_FORM))
            (wasm/set! n (rt_form_n b lo))
            (wasm/when (wasm/< n 0) (tl_cnt (wasm/global-get TALLY_CNT_UNKNOWN_OFF) 1) (wasm/return w))
-           (wasm/return (tl_slots w b 0 n)))
+           (wasm/return (tl_slots mode w b 0 n)))
          (wasm/when (wasm/= lo (wasm/global-get RT_TK_ACCB))
            ;; the builder handle holds its data block; a NUMERIC builder's (kinds 1-8) slots are numbers: held as a leaf
            (wasm/set! kind (wasm/i32-load (wasm/+ b (wasm/global-get RT_ACCB_KIND_OFF)) :memory data))
            (wasm/set! n (wasm/i32-load (wasm/+ b (wasm/global-get RT_FORM_SLOTS_OFF)) :memory data))
            (wasm/return (wasm/if (wasm/bit-and (wasm/>=u kind 1) (wasm/<=u kind 8))
-                          (tl_push_leaf w n)
-                          (tl_push_ref w n))))
+                          (tl_push_leaf mode w n)
+                          (tl_push_ref mode w n))))
          (wasm/when (wasm/= lo (wasm/global-get RT_TK_LZSQ))
-           (wasm/set! w (tl_slots w b 0 1))
-           (wasm/return (tl_slots w b 2 3)))
+           (wasm/set! w (tl_slots mode w b 0 1))
+           (wasm/return (tl_slots mode w b 2 3)))
          (wasm/when (wasm/= lo (wasm/global-get RT_TK_CONS))
-           (wasm/return (tl_slots w b 0 2)))
+           (wasm/return (tl_slots mode w b 0 2)))
+         ;; a lazy seq's STATE 'LZST' (core.vs lazy-force; retire.vs RT_TK_LZST): slot 0, f or v, is its one edge; slots 1 and
+         ;; 2 (the tag, the claiming thread's id) are raw ints, never walked. This arm stands BEFORE the tl_formp /
+         ;; tl_rawformp tests below: frame-create marks the state FORM, so without it tl_rawformp would walk it and
+         ;; tl_freeable would refuse it — every state, and the f or v it holds, a silent leak (never an unknown leaf)
+         (wasm/when (wasm/= lo (wasm/global-get RT_TK_LZST))
+           (wasm/return (tl_slots mode w b 0 1)))
          ;; kernel collection roots (CID @+0 and the matching tag @+256: every root is >= 288 B)
          (wasm/set! tag (rt_root_tag b))
          (wasm/when (wasm/= tag (wasm/global-get RT_T_MAP))
-           (wasm/set! w (tl_push_ref w (rt_slot_off (wasm/+ b (wasm/global-get RT_ROOT_CHILD_OFF)))))
+           (wasm/set! w (tl_push_ref mode w (rt_slot_off (wasm/+ b (wasm/global-get RT_ROOT_CHILD_OFF)))))
            (wasm/when (wasm/= lo (wasm/global-get RT_CID_MAP))
-             (wasm/set! w (tl_push_ref w (wasm/i32-load (wasm/+ b (wasm/global-get ROOT_META_OFF)) :memory data))))
+             (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b (wasm/global-get ROOT_META_OFF)) :memory data))))
            (wasm/return w))
          (wasm/when (wasm/= tag (wasm/global-get RT_T_VEC))
-           (wasm/set! w (tl_push_ref w (rt_slot_off (wasm/+ b (wasm/global-get RT_VEC_TAIL_OFF)))))
-           (wasm/set! w (tl_push_ref w (rt_slot_off (wasm/+ b (wasm/global-get VEC_TRIE_OFF)))))
-           (wasm/return (tl_push_ref w (wasm/i32-load (wasm/+ b (wasm/global-get VEC_META_OFF)) :memory data))))
+           (wasm/set! w (tl_push_ref mode w (rt_slot_off (wasm/+ b (wasm/global-get RT_VEC_TAIL_OFF)))))
+           (wasm/set! w (tl_push_ref mode w (rt_slot_off (wasm/+ b (wasm/global-get VEC_TRIE_OFF)))))
+           (wasm/return (tl_push_ref mode w (wasm/i32-load (wasm/+ b (wasm/global-get VEC_META_OFF)) :memory data))))
          (wasm/when (wasm/= tag (wasm/global-get RT_T_LIST))
-           (wasm/set! w (tl_push_ref w (rt_slot_off (wasm/+ b (wasm/global-get RT_LIST_HEAD_OFF)))))
-           (wasm/return (tl_push_ref w (wasm/i32-load (wasm/+ b (wasm/global-get LIST_META_OFF)) :memory data))))
+           (wasm/set! w (tl_push_ref mode w (rt_slot_off (wasm/+ b (wasm/global-get RT_LIST_HEAD_OFF)))))
+           (wasm/return (tl_push_ref mode w (wasm/i32-load (wasm/+ b (wasm/global-get LIST_META_OFF)) :memory data))))
          ;; kernel collection nodes (told by the node CID @+0)
          (wasm/when (wasm/= c64 (wasm/global-get HAMT_NODE_CID_LO))
            (wasm/set! tag (rt_tag b))
@@ -829,12 +1019,12 @@
              (wasm/block cd
                (wasm/loop cl
                  (wasm/br-if cd (wasm/>=u i cc))
-                 (wasm/set! w (tl_push_ref w (rt_child_off b i)))
+                 (wasm/set! w (tl_push_ref mode w (rt_child_off b i)))
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br cl)))
-             (wasm/return (tl_kv_edges w (rt_node_kv_base b cc dc) dc)))
+             (wasm/return (tl_kv_edges mode w (rt_node_kv_base b cc dc) dc)))
            (wasm/when (wasm/= tag (wasm/global-get RT_MAP_NODE_COLLISION))
-             (wasm/return (tl_kv_edges w (wasm/+ b (wasm/global-get RT_MAP_COLL_ENTRIES_OFF)) (rt_coll_count b))))
+             (wasm/return (tl_kv_edges mode w (wasm/+ b (wasm/global-get RT_MAP_COLL_ENTRIES_OFF)) (rt_coll_count b))))
            (tl_cnt (wasm/global-get TALLY_CNT_UNKNOWN_OFF) 1)
            (wasm/return w))
          (wasm/when (wasm/= c64 (wasm/global-get VEC_NODE_CID_LO))
@@ -842,17 +1032,17 @@
            (wasm/block vd
              (wasm/loop vl
                (wasm/br-if vd (wasm/>=u i n))
-               (wasm/set! w (tl_push_ref w (rt_slot_off (wasm/+ b (wasm/+ (wasm/global-get RT_VEC_NODE_CHILDREN_OFF)
+               (wasm/set! w (tl_push_ref mode w (rt_slot_off (wasm/+ b (wasm/+ (wasm/global-get RT_VEC_NODE_CHILDREN_OFF)
                                                                         (wasm/* i (wasm/global-get EXTCID_CORE)))))))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br vl)))
            (wasm/return w))
          (wasm/when (wasm/= c64 (wasm/global-get LIST_NODE_CID_LO))
-           (wasm/set! w (tl_push_ref w (rt_slot_off (wasm/+ b (wasm/global-get RT_LNODE_NEXT_OFF)))))
+           (wasm/set! w (tl_push_ref mode w (rt_slot_off (wasm/+ b (wasm/global-get RT_LNODE_NEXT_OFF)))))
            (wasm/set! vlen (wasm/i32-load (wasm/+ b (wasm/global-get RT_LNODE_VLEN_OFF)) :memory data))
            ;; the element: the node's value slot names its block (list.vs: every element by reference, vlen EXTCID_CORE)
            (wasm/when (wasm/= vlen (wasm/global-get EXTCID_CORE))
-             (wasm/return (tl_push_ref w (rt_slot_off (wasm/+ b (wasm/global-get LNODE_HEADER_SIZE))))))
+             (wasm/return (tl_push_ref mode w (rt_slot_off (wasm/+ b (wasm/global-get LNODE_HEADER_SIZE))))))
            (wasm/return w))
          ;; a slab struct: CID word 0, self-offset @+16, tag 0x1A @+256 (sstruct.vs); its REF fields (type 4) by shape
          (wasm/when (wasm/bit-and (wasm/= lo 0) (wasm/= (wasm/i32-load (wasm/+ b 16) :memory data) b))
@@ -863,7 +1053,7 @@
                (wasm/loop sl
                  (wasm/br-if sd (wasm/>=u i n))
                  (wasm/when (wasm/= (shape_field_type sh i) 4)
-                   (wasm/set! w (tl_push_ref w (wasm/i32-load (wasm/+ b (wasm/+ 272 (shape_field_off sh i))) :memory data))))
+                   (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b (wasm/+ 272 (shape_field_off sh i))) :memory data))))
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br sl)))
              (wasm/return w)))
@@ -874,21 +1064,22 @@
          ;; a 4-aligned length inside the slab would pass tl_push_ref's block test and a DROP walk would decrement a
          ;; stranger (l24-d1, 2026-10-27: the LOST free of a record now drops what the record holds, tl_lost_free)
          (wasm/when (wasm/= kind 1)
-           (wasm/return (tl_slots (tl_slots w b 0 1) b 2 (wasm/i32-load (wasm/+ b 16) :memory data))))
+           (wasm/return (tl_slots mode (tl_slots mode w b 0 1) b 2 (wasm/i32-load (wasm/+ b 16) :memory data))))
          (wasm/when (wasm/= kind 2)
-           (wasm/return (tl_slots w b 0 (wasm/i32-load (wasm/+ b 16) :memory data))))
+           (wasm/return (tl_slots mode w b 0 (wasm/i32-load (wasm/+ b 16) :memory data))))
          (wasm/when kind (wasm/return w))
          ;; any other FORM block: its slots
          (wasm/when (tl_formp b lo)
-           (wasm/return (tl_slots w b 0 (wasm/i32-load (wasm/+ b 16) :memory data))))
+           (wasm/return (tl_slots mode w b 0 (wasm/i32-load (wasm/+ b 16) :memory data))))
          ;; L24: a RAW frame (an IR node, an analyzer frame: the FORM mark and the typekey's complement, any typekey) is
          ;; walked when held — a reference in its slots is held with it — and stays unfreeable (tl_freeable: leak over
          ;; UAF). Its raw words (slot indices, flags, negative ids) are skipped by tl_push_ref's block test (tl_desc's range,
-         ;; alignment and page checks). MEASURED before (.work/l24/chain5-fp1, the corpus compiled by the scoped pair): a
+         ;; alignment and page checks; in the HOLD walk, tl_ref_shaped's first guards at the push and tl_desc at the
+         ;; pop). MEASURED before (.work/l24/chain5-fp1, the corpus compiled by the scoped pair): a
          ;; value form a kernel row stored into an IR node (mkthunk's 'list', the desugar rows' children) was freed at its
          ;; scope's close under the kept root, and the reused block closed a cycle — every compile exhausted the stack
          (wasm/when (tl_rawformp b lo)
-           (wasm/return (tl_slots w b 0 (wasm/i32-load (wasm/+ b 16) :memory data))))
+           (wasm/return (tl_slots mode w b 0 (wasm/i32-load (wasm/+ b 16) :memory data))))
          (wasm/when (wasm/zero? (rt_leaf_scalar b))
            (tl_unknown_note b))
          w))
@@ -938,38 +1129,146 @@
              (wasm/br l)))
          -1))
 
-     ;; queue x (an offset, bit 31 the leaf flag); 0 when it could not be queued (a counted leak — the caller takes the
-     ;; block's QUEUED flag back, so a later zero queues it again)
+     ;; queue x (an offset, bit 31 the leaf flag); a put the queue refuses is PENDED by the enqueues below (D59,
+     ;; THE PENDING-ZERO STACK): the block keeps QUEUED, gains PENDED, and its entry waits on the pending chain
+     ;; for the next flush's drain — the caller takes QUEUED back only when a pend itself is refused (no chunk
+     ;; could be made: the allocator's own refusal), the one counted leak that remains
      ;; THE PARK EPOCH (above): a block's EPOCH column := ep, on EVERY class (the column layout closes class 15
      ;; too — in row form its @24 word was BIRTH_HI and could not be stamped); no-descriptor blocks untouched
      (wasm/defn- tl_park_d [b]
        (tl_desc b))
-     (wasm/defn- tl_park_stamp {:return :none} [b ep]
-       (wasm/let [d :- :i32 (tl_park_d b)]
-         (wasm/when d (wasm/atomic-store :i32 (tl_col d (wasm/global-get TL_COL_EPOCH)) ep))))
+     ;; the stamp takes the block's descriptor d and its geometry n (tl_dn) from the caller — T1 item 2: every enqueuer
+     ;; (tl_drop_yd, the flush's re-queue, tally_retire) holds both; before, the enqueue re-derived the descriptor (a
+     ;; second tl_desc of the block the caller had just changed) and its page
+     (wasm/defn- tl_park_stamp_d {:return :none} [d n ep]
+       (wasm/when d (wasm/atomic-store :i32 (tl_col_n d n (wasm/global-get TL_COL_EPOCH)) ep)))
      ;; 1 when an entry stamped ep is stale for b: a block whose park stamp names another epoch
      (wasm/defn- tl_park_stale [b ep]
        (wasm/let [d :- :i32 (tl_park_d b)]
          (wasm/when (wasm/zero? d) (wasm/return 0))
          (wasm/not= (wasm/atomic-load :i32 (tl_col d (wasm/global-get TL_COL_EPOCH))) ep)))
-     (wasm/defn- tl_enqueue [x]
+     ;; x's descriptor dd (0: none, no stamp) and its geometry dn (tl_dn) come from the caller (T1 item 2). The stamp is
+     ;; written while the queue lock is held, exactly where the old tl_enqueue's tl_park_stamp wrote it
+     ;; the queue put, shared by the enqueue and the pending drain: 1 when x is queued at epoch ep, 0 when the
+     ;; queue refuses (its base unclaimable, the lock spun out, or the queue full) — a refusal here counts
+     ;; nothing and stamps nothing; answering it is the caller's (the enqueue pends, the drain keeps the entry)
+     (wasm/defn- tl_zq_put_d [x dd dn ep]
        (wasm/let [base :- :i32 (tl_zq_base)
                n :- :i32 0
-               e :- :i32 0
-               ep :- :i32 0]
-         (wasm/when (wasm/< base 0) (tl_cnt (wasm/global-get TALLY_CNT_OVF_OFF) 1) (wasm/return 0))
+               e :- :i32 0]
+         (wasm/when (wasm/< base 0) (wasm/return 0))
          (wasm/set! n (tl_zq_lock (wasm/global-get TALLY_SPIN)))
-         (wasm/when (wasm/< n 0) (tl_cnt (wasm/global-get TALLY_CNT_OVF_OFF) 1) (wasm/return 0))
+         (wasm/when (wasm/< n 0) (wasm/return 0))
          (wasm/when (wasm/>=u n (wasm/global-get TALLY_ZQ_CAP))
            (wasm/atomic-store :i32 (wasm/global-get TALLY_ZQ_N_OFF) n)
-           (tl_cnt (wasm/global-get TALLY_CNT_OVF_OFF) 1)
            (wasm/return 0))
          (wasm/set! e (wasm/+ base (wasm/shl n 3)))
-         (wasm/set! ep (retire_epoch_current))
          (wasm/i32-store e x :memory data)
          (wasm/i32-store (wasm/+ e 4) ep :memory data)
-         (tl_park_stamp (wasm/bit-and x (wasm/global-get TALLY_LOW31)) ep)   ;; THE PARK EPOCH: stamp and entry agree
+         (tl_park_stamp_d dd dn ep)   ;; THE PARK EPOCH: stamp and entry agree
          (wasm/atomic-store :i32 (wasm/global-get TALLY_ZQ_N_OFF) (wasm/+ n 1))
+         1))
+     (wasm/defn- tl_enqueue_d [x dd dn]
+       (wasm/if (wasm/= (tl_zq_put_d x dd dn (retire_epoch_current)) 0)
+         1
+         (tl_zp_pend_d x dd dn)))
+     ;; THE SPIKE, U1_DERIVE OFF (T1 item 2 reverted): 22f1b1c132^ tally.vs:955-957 and 963-981 verbatim — the enqueue
+     ;; re-derives x's descriptor for its park stamp (tl_park_d) and the stamp's page (tl_col). Called only by the OFF
+     ;; bodies (tl_drop_y_u0, tl_drop_yd_u0, tally_retire's OFF tail) and the flush's OFF re-queues
+     (wasm/defn- tl_park_stamp_u0 {:return :none} [b ep]
+       (wasm/let [d :- :i32 (tl_park_d b)]
+         (wasm/when d (wasm/atomic-store :i32 (tl_col d (wasm/global-get TL_COL_EPOCH)) ep))))
+     (wasm/defn- tl_zq_put_u0 [x ep]
+       (wasm/let [base :- :i32 (tl_zq_base)
+               n :- :i32 0
+               e :- :i32 0]
+         (wasm/when (wasm/< base 0) (wasm/return 0))
+         (wasm/set! n (tl_zq_lock (wasm/global-get TALLY_SPIN)))
+         (wasm/when (wasm/< n 0) (wasm/return 0))
+         (wasm/when (wasm/>=u n (wasm/global-get TALLY_ZQ_CAP))
+           (wasm/atomic-store :i32 (wasm/global-get TALLY_ZQ_N_OFF) n)
+           (wasm/return 0))
+         (wasm/set! e (wasm/+ base (wasm/shl n 3)))
+         (wasm/i32-store e x :memory data)
+         (wasm/i32-store (wasm/+ e 4) ep :memory data)
+         (tl_park_stamp_u0 (wasm/bit-and x (wasm/global-get TALLY_LOW31)) ep)   ;; THE PARK EPOCH: stamp and entry agree
+         (wasm/atomic-store :i32 (wasm/global-get TALLY_ZQ_N_OFF) (wasm/+ n 1))
+         1))
+     (wasm/defn- tl_enqueue_u0 [x]
+       (wasm/if (wasm/= (tl_zq_put_u0 x (retire_epoch_current)) 0)
+         1
+         (tl_zp_pend_u0 x)))
+
+     ;; ── D59: THE PENDING-ZERO STACK ──
+     ;; A zero the queue refuses is pended, not leaked. The entry is ONE word (x, as a queue entry's first word)
+     ;; in a chunk of the tally's own chunk form ([older][n][outer][cap][entries…]), on a chain whose newest
+     ;; chunk is this thread's ThreadUnsafe_TALLY_PEND. The block's park stamp is written at its zero, in its
+     ;; EPOCH column, exactly as a queue put writes it — while PENDED nothing else writes that column, so the
+     ;; column is the entry's epoch of record and no second word is carried. QUEUED (the caller's, set before
+     ;; the enqueue) STAYS set and PENDED joins it: the block has ONE live entry, on the chain. State lives in
+     ;; the tally's own structures and the block's own descriptor — no journal, no scan (the drain walks its
+     ;; own chain's entries, as every worklist consumer in this file walks its own), no header counter (the
+     ;; chain's n is a chunk's own word, as a worklist's is), no arena. The chain is drained by tl_zp_drain
+     ;; inside this thread's next tl_flush_run; tally_thread_release splices what is left onto the shared
+     ;; stack at TALLY_ZP_HEAD_OFF, which any thread's drain pops whole — a chain changes owners only through
+     ;; that one CAS or that one xchg, so exactly one drain walks a chain at a time.
+     ;; a chunk for the pending chain, or 0: tl_wchunk's form without its trap — a staged chunk of the capacity
+     ;; or a fresh tl_alloc. The slots are NOT zeroed (rule 12: scratch is fully overwritten by each use
+     ;; before any read, never zeroed): a pending chunk is read by its slots only up to its count word, and
+     ;; tl_zp_push writes slot n before it raises that count, so no stale word is ever read.
+     (wasm/defn- tl_zp_chunk [older]
+       (wasm/let [cls :- :i32 (wasm/if (wasm/zero? older) (wasm/global-get TALLY_CHUNK_FIRST_CLASS) (wasm/global-get TALLY_CHUNK_CLASS))
+               cap :- :i32 0
+               c :- :i32 0
+               i :- :i32 0]
+         (wasm/set! cap (wasm/shr-u (wasm/- (class_to_block_size cls) 16) 2))
+         (wasm/set! c (tl_chunk_take cap))
+         (wasm/when (wasm/zero? c) (wasm/set! c (tl_alloc cls)))
+         (wasm/when (wasm/<= c 0) (wasm/return 0))
+         (wasm/i32-store c older :memory data)
+         (wasm/i32-store (wasm/+ c 4) 0 :memory data)
+         (wasm/i32-store (wasm/+ c 8) 0 :memory data)
+         (wasm/i32-store (wasm/+ c 12) cap :memory data)
+         c))
+     ;; push x on this thread's pending chain; 0 only when no chunk could be made (the allocator's own refusal:
+     ;; tl_alloc answered <= 0). Single-threaded by construction — the chain is this instance's until release
+     (wasm/defn- tl_zp_push [x]
+       (wasm/let [c :- :i32 (wasm/global-get ThreadUnsafe_TALLY_PEND)
+               n :- :i32 0]
+         (wasm/when (wasm/not= c 0)
+           (wasm/set! n (wasm/i32-load (wasm/+ c 4) :memory data))
+           (wasm/when (wasm/>=u n (wasm/i32-load (wasm/+ c 12) :memory data))
+             (wasm/set! c 0)))
+         (wasm/when (wasm/zero? c)
+           (wasm/set! c (tl_zp_chunk (wasm/global-get ThreadUnsafe_TALLY_PEND)))
+           (wasm/when (wasm/zero? c) (wasm/return 0))
+           (wasm/global-set ThreadUnsafe_TALLY_PEND c)
+           (wasm/set! n 0))
+         (wasm/i32-store (wasm/+ (wasm/+ c 16) (wasm/shl n 2)) x :memory data)
+         (wasm/i32-store (wasm/+ c 4) (wasm/+ n 1) :memory data)
+         1))
+     ;; pend x's zero (D59): stamp first (the zero's own epoch), PENDED on, then the entry — a drain can only
+     ;; ever see an entry whose stamp and claim bit are already written. 1 pended; 0 only when x has no
+     ;; descriptor to claim (no enqueue caller reaches it: every one holds d) or no chunk could be made — both
+     ;; counted here, as the refusal they replace was
+     (wasm/defn- tl_zp_pend_d [x dd dn]
+       (wasm/when (wasm/zero? dd) (tl_cnt (wasm/global-get TALLY_CNT_OVF_OFF) 1) (wasm/return 0))
+       (tl_park_stamp_d dd dn (retire_epoch_current))
+       (wasm/drop (tl_set_flag_n dd dn (wasm/global-get TALLY_F_PENDED)))
+       (wasm/when (wasm/zero? (tl_zp_push x))
+         (wasm/drop (tl_take_flag_n dd dn (wasm/global-get TALLY_F_PENDED)))
+         (tl_cnt (wasm/global-get TALLY_CNT_OVF_OFF) 1)
+         (wasm/return 0))
+       1)
+     (wasm/defn- tl_zp_pend_u0 [x]
+       (wasm/let [d :- :i32 (tl_park_d (wasm/bit-and x (wasm/global-get TALLY_LOW31)))]
+         (wasm/when (wasm/zero? d) (tl_cnt (wasm/global-get TALLY_CNT_OVF_OFF) 1) (wasm/return 0))
+         (tl_park_stamp_u0 (wasm/bit-and x (wasm/global-get TALLY_LOW31)) (retire_epoch_current))
+         (wasm/drop (tl_set_flag d (wasm/global-get TALLY_F_PENDED)))
+         (wasm/when (wasm/zero? (tl_zp_push x))
+           (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_PENDED)))
+           (tl_cnt (wasm/global-get TALLY_CNT_OVF_OFF) 1)
+           (wasm/return 0))
          1))
 
      ;; ── hold / drop ──
@@ -983,7 +1282,87 @@
        (tl_hold_one_d b (tl_desc b) leaf))
      ;; the same, with b's descriptor d in hand (tally_hold computes it once: before, the block's descriptor was derived
      ;; twice per hold — tl_is_block's and this one's — and the answer never differed)
+     ;; T1 (1BRC Unit 1): the page geometry n is derived once here (tl_dn), not once per field (items 1-2)
      (wasm/defn- tl_hold_one_d [b d leaf]
+       (wasm/let [t :- :i32 0
+               c :- :i32 0
+               nt :- :i32 0
+               k :- :i32 0
+               n :- :i32 0]
+         (wasm/when (wasm/zero? d) (wasm/return 0))
+         (wasm/set! n (tl_dn d))
+         (wasm/block done
+           (wasm/loop again
+             (wasm/set! t (tl_word_n d n))
+             (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_PUB))
+               (wasm/set! c (tl_count_word_n d n))
+               (wasm/when (wasm/= c (wasm/global-get TALLY_CPERM)) (wasm/return 0))
+               ;; claimed by a flush: the block is being freed, so a hold of it is a dangling reference in the caller
+               (wasm/when (wasm/= c (wasm/global-get TALLY_CDEAD))
+                 (tl_cnt (wasm/global-get TALLY_CNT_UNHELD_OFF) 1)
+                 (wasm/return -1))
+               ;; a parked 0 is TAKEN BACK to 1. While its entry is still queued, TAKEN goes on FIRST — a flush that then
+               ;; sees the block at 0 (dropped again) sees TAKEN, and re-queues that entry at the epoch then
+               (wasm/when (wasm/zero? c)
+                 (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_QUEUED))
+                   (wasm/drop (tl_set_flag_n d n (wasm/global-get TALLY_F_TAKEN)))))
+               (wasm/br-if again (wasm/not= (tl_ccas_n d n c (tl_inc c)) c))
+               (wasm/when (wasm/zero? c) (tl_cnt_a (wasm/global-get TALLY_CNT_TAKEN_OFF) 1))
+               (tl_cnt_a (wasm/global-get TALLY_CNT_HOLDS_OFF) 1)
+               (wasm/return 0))
+             ;; uncounted: a hold of a block the allocator calls free (or a foreign free has queued: PENDING) is a dangling
+             ;; reference in the caller — refused, counted.
+             ;; T1 item 6 (PLANS.md Area 3): asked only when t lacks LOGGED. LOGGED is set by tl_log_note right after
+             ;; alloc_block hands the block out and cleared by tl_forget, which every free runs BEFORE its dispatch
+             ;; (alloc.vs free_block_off; a foreign free resets the descriptor before it publishes PENDING), so a t read with
+             ;; LOGGED set is a block allocated and not freed since. The fcas below compares the WHOLE flags word: a free
+             ;; that clears LOGGED after this read fails it, and the retry reads t without LOGGED and asks the allocator. (A
+             ;; free and a re-allocation the same log notes again in between give back the same word — that ABA was already
+             ;; open between the allocator's answer and the fcas; it is marginally wider now — the free-to-realloc gap, which the
+             ;; allocator's answer used to refuse — with the same failure kind: both need a caller already holding a dangling
+             ;; reference.) tally_log_close frees on the same
+             ;; implication
+             (wasm/when (wasm/zero? (wasm/bit-and t (wasm/global-get TALLY_F_LOGGED)))
+               (wasm/when (wasm/= (alloc_kstat_block_free b) 1)
+                 (tl_cnt (wasm/global-get TALLY_CNT_UNHELD_OFF) 1)
+                 (wasm/return -1)))
+             ;; PUBLISH: whoever's CAS takes PUB holds the edges; its count follows. THE LOG'S HOLD: a block an open log
+             ;; notes was kept by that log; from its first holder on, the log holds it as a count — 2, the holder's and the
+             ;; log's — which the noting log's close drops (tally_log_close)
+             (wasm/set! nt (wasm/bit-or t (wasm/global-get TALLY_F_PUB)))
+             (wasm/when leaf (wasm/set! nt (wasm/bit-or nt (wasm/global-get TALLY_F_LEAF))))
+             (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_LOGGED))
+               (wasm/set! nt (wasm/bit-or nt (wasm/global-get TALLY_F_LOGHELD))))
+             (wasm/br-if again (wasm/not= (tl_fcas_n d n t nt) t))
+             ;; D58 MOVE 1 (E7): the publish arm decides on the COUNT word, the same word the flush claims with --
+             ;; CAS 0 -> k (k = 2 when the LOGGED/log-hold case applies, else 1: the two values the rmw-add this
+             ;; replaces could produce from a legitimate uncounted 0). No pre-check anywhere: this CAS and the
+             ;; flush's claim CAS (0 -> CDEAD) serialize on one word; exactly one wins.
+             (wasm/set! k (wasm/if (wasm/bit-and t (wasm/global-get TALLY_F_LOGGED)) 2 1))
+             (wasm/set! c (tl_ccas_n d n 0 k))
+             (wasm/when (wasm/not= c 0)
+               (wasm/when (wasm/= c (wasm/global-get TALLY_CDEAD))
+                 ;; claimed by a flush: undo this call's flags-CAS -- only while the count still reads CDEAD
+                 ;; (S4's re-verify) and only if the flags word still equals the word this call installed --
+                 ;; then answer REFUSED, the counted arm's contract.
+                 (wasm/when (wasm/= (tl_count_word_n d n) (wasm/global-get TALLY_CDEAD))
+                   (wasm/drop (tl_fcas_n d n nt t)))
+                 (tl_cnt_a (wasm/global-get TALLY_CNT_UNHELD_OFF) 1)
+                 (wasm/return -1)))
+             ;; (a non-CDEAD nonzero c is a counted-arm take-back 0 -> 1 that landed after this call set PUB: the
+             ;; count transition out of 0 DID happen and that holder relies on the publisher walking the edges, so
+             ;; the publish stands and proceeds as published below -- it is not refused.)
+             (tl_cnt_a (wasm/global-get TALLY_CNT_PUBLISHED_OFF) 1)
+             (wasm/return 1)))
+         0))
+
+     ;; THE SPIKE, U1_DERIVE OFF: 22f1b1c132^ tally.vs:990-1035 verbatim — the hold of one block with a page derivation
+     ;; per field access (tl_word / tl_count_word / tl_set_flag / tl_ccas / tl_fcas / tl_col: items 1-2 reverted), the
+     ;; allocator's free check asked of EVERY uncounted block (item 6 reverted: LOGGED skips nothing) and HOLDS / TAKEN /
+     ;; PUBLISHED counted always (tl_cnt: item 7 reverted). Reached only from tl_hold_d_u0
+     (wasm/defn- tl_hold_one_u0 [b leaf]
+       (tl_hold_one_d_u0 b (tl_desc b) leaf))
+     (wasm/defn- tl_hold_one_d_u0 [b d leaf]
        (wasm/let [t :- :i32 0
                c :- :i32 0
                nt :- :i32 0]
@@ -994,12 +1373,9 @@
              (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_PUB))
                (wasm/set! c (tl_count_word d))
                (wasm/when (wasm/= c (wasm/global-get TALLY_CPERM)) (wasm/return 0))
-               ;; claimed by a flush: the block is being freed, so a hold of it is a dangling reference in the caller
                (wasm/when (wasm/= c (wasm/global-get TALLY_CDEAD))
                  (tl_cnt (wasm/global-get TALLY_CNT_UNHELD_OFF) 1)
                  (wasm/return -1))
-               ;; a parked 0 is TAKEN BACK to 1. While its entry is still queued, TAKEN goes on FIRST — a flush that then
-               ;; sees the block at 0 (dropped again) sees TAKEN, and re-queues that entry at the epoch then
                (wasm/when (wasm/zero? c)
                  (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_QUEUED))
                    (wasm/drop (tl_set_flag d (wasm/global-get TALLY_F_TAKEN)))))
@@ -1007,14 +1383,9 @@
                (wasm/when (wasm/zero? c) (tl_cnt (wasm/global-get TALLY_CNT_TAKEN_OFF) 1))
                (tl_cnt (wasm/global-get TALLY_CNT_HOLDS_OFF) 1)
                (wasm/return 0))
-             ;; uncounted: a hold of a block the allocator calls free (or a foreign free has queued: PENDING) is a dangling
-             ;; reference in the caller — refused, counted
              (wasm/when (wasm/= (alloc_kstat_block_free b) 1)
                (tl_cnt (wasm/global-get TALLY_CNT_UNHELD_OFF) 1)
                (wasm/return -1))
-             ;; PUBLISH: whoever's CAS takes PUB holds the edges; its count follows. THE LOG'S HOLD: a block an open log
-             ;; notes was kept by that log; from its first holder on, the log holds it as a count — 2, the holder's and the
-             ;; log's — which the noting log's close drops (tally_log_close)
              (wasm/set! nt (wasm/bit-or t (wasm/global-get TALLY_F_PUB)))
              (wasm/when leaf (wasm/set! nt (wasm/bit-or nt (wasm/global-get TALLY_F_LEAF))))
              (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_LOGGED))
@@ -1035,20 +1406,69 @@
      ;; refusal is answered, and a recording caller records nothing for it — a leak at worst, never a use-after-free
      ;; (rule 12). MEASURED before (vs/wasm-threads/tests/kernel_direct_refused_hold.py, shipped kernel 04b40e25,
      ;; 2026-10-31 11:55 AM ET): 0/5 — each recording caller freed the live block later handed out at the refused address
+     ;; THE SPIKE (header-map.vs U1_OFF 972): U1_DERIVE set -> tl_hold_d_u0, 22f1b1c132^'s hold; clear (the default) ->
+     ;; Unit 1's tl_hold_d, unchanged. ON pays one plain load of the boot-written mode line per hold (the walk's per-edge
+     ;; holds inside tl_hold_d read nothing). tally_scope_close's handover arm picks between the two itself, on the mask
+     ;; it already loaded. Fixed for the run (boot.vs enc-policy!, before the first form and any worker): every hold of
+     ;; the run takes one arm; both write the same flags and counts the same way, so neither leaves a state the other
+     ;; could not read
      (wasm/defn tally_hold {:export true} [v]
+       (wasm/let [d :- :i32 (tl_desc v)]
+         (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
+           (tl_hold_d_u0 v d)
+           (tl_hold_d v d))))
+     ;; THE SPIKE, U1_DERIVE OFF: 22f1b1c132^ tally.vs:1046-1084's tally_hold body from its d on, verbatim but for the walk
+     ;; mode TALLY_HOLD_U0 (the push filter is tl_desc's, item 4 reverted) and the _u0 one-block holds
+     (wasm/defn- tl_hold_d_u0 [v d]
        (wasm/let [wl :- :i32 0
                x :- :i32 0
                b :- :i32 0
                n :- :i32 0
                old :- :i32 0
-               h :- :i32 0
-               d :- :i32 (tl_desc v)]
-         (wasm/when (wasm/zero? d) (wasm/return 0))
+               h :- :i32 0]
+         ;; no block: a per-thread scratch address traps (c-speed U2.1 K5, eve.vs _pscr_backstop); any other word holds nothing
+         (wasm/when (wasm/zero? d) (_pscr_backstop v) (wasm/return 0))
+         (wasm/set! h (tl_hold_one_d_u0 v d 0))
+         (wasm/when (wasm/< h 0) (wasm/return 0))   ;; refused: nothing held, reported
+         (wasm/when (wasm/zero? h) (wasm/return 1))
+         (wasm/set! wl (tl_edges v 0 (wasm/global-get TALLY_HOLD_U0)))
+         (wasm/when (wasm/zero? wl) (wasm/return 1))
+         (wasm/block done
+           (wasm/loop step
+             (wasm/set! n (wasm/i32-load (wasm/+ wl 4) :memory data))
+             (wasm/when (wasm/= n 0)
+               (wasm/set! old (wasm/i32-load wl :memory data))
+               (wasm/br-if done (wasm/= old 0))
+               (tl_chunk_give wl)   ;; U5.9 4′: drained to n = 0 here
+               (wasm/set! wl old)
+               (wasm/br step))
+             (wasm/set! n (wasm/- n 1))
+             (wasm/i32-store (wasm/+ wl 4) n :memory data)
+             (wasm/set! x (wasm/i32-load (wasm/+ (wasm/+ wl 16) (wasm/shl n 2)) :memory data))
+             (wasm/set! b (wasm/bit-and x (wasm/global-get TALLY_LOW31)))
+             (wasm/when (wasm/= (tl_hold_one_u0 b (wasm/bit-and x (wasm/global-get TALLY_LEAF_FLAG))) 1)   ;; not a refused edge's
+               (wasm/when (wasm/zero? (wasm/bit-and x (wasm/global-get TALLY_LEAF_FLAG)))
+                 (wasm/set! wl (tl_edges b wl (wasm/global-get TALLY_HOLD_U0)))))
+             (wasm/br step)))
+         (tl_chunk_give wl)   ;; U5.9 4′: the last chunk, drained
+         1))
+     ;; tally_hold with v's descriptor d in hand (0: no block). T1 item 5: tally_scope_close derived it once for its skip
+     ;; test, its hold and its drop (before: three tl_desc of the same block)
+     (wasm/defn- tl_hold_d [v d]
+       (wasm/let [wl :- :i32 0
+               x :- :i32 0
+               b :- :i32 0
+               n :- :i32 0
+               old :- :i32 0
+               h :- :i32 0]
+         ;; no block: a per-thread scratch address traps (c-speed U2.1 K5, eve.vs _pscr_backstop); any other word holds nothing
+         (wasm/when (wasm/zero? d) (_pscr_backstop v) (wasm/return 0))
          (wasm/set! h (tl_hold_one_d v d 0))
          (wasm/when (wasm/< h 0) (wasm/return 0))   ;; refused: nothing held, reported
          (wasm/when (wasm/zero? h) (wasm/return 1))
          ;; the worklist starts empty (tl_push makes its chunk): a block with no edge — a fresh keep block, a leaf — costs
-         ;; no allocation. MEASURED before (L24 R6, fuel samples of the port gate's window): 2 of 12 in this chunk's alloc/free
+         ;; no allocation (T1 item 4's filter, tl_ref_shaped, can push a raw in-page word of a FORM slot that the pop's
+         ;; tl_desc then refuses: such a block costs one chunk and holds nothing more). MEASURED before (L24 R6, fuel samples of the port gate's window): 2 of 12 in this chunk's alloc/free
          (wasm/set! wl (tl_edges v 0 (wasm/global-get TALLY_HOLD)))
          (wasm/when (wasm/zero? wl) (wasm/return 1))
          (wasm/block done
@@ -1076,7 +1496,21 @@
      ;; after the zero) — an entry still queued from an earlier parking serves instead (the take-back set TAKEN, so the
      ;; flush re-queues it at a later epoch). NOT descended. Answers 2 when it parked the block, 1 for any other drop, 0
      ;; for a drop of a hold never taken
+     ;; THE SPIKE (header-map.vs U1_OFF 972): U1_DERIVE set -> tl_drop_y_u0, 22f1b1c132^'s drop, whole; clear (the
+     ;; default) -> Unit 1's body below, unchanged. ON pays one plain load of the boot-written mode line per drop, before
+     ;; anything else (the mask is fixed for the run: boot.vs enc-policy!, before the first form and any worker)
      (wasm/defn- tl_drop_y [x]
+       (wasm/when (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
+         (wasm/return (tl_drop_y_u0 x)))
+       (wasm/let [d :- :i32 (tl_desc (wasm/bit-and x (wasm/global-get TALLY_LOW31)))]
+         (wasm/when (wasm/zero? d) (wasm/return 0))
+         (tl_drop_yd x d (tl_dn d))))
+     ;; THE SPIKE, U1_DERIVE OFF: 22f1b1c132^ tally.vs:1087-1116 verbatim — a page derivation per field access (items 1-2
+     ;; reverted), the enqueue's own tl_desc for its park stamp (tl_enqueue_u0: item 2 reverted), DROPS and ZEROS counted
+     ;; always (item 7 reverted) — plus Area 2 A's ZPEND count exactly where tl_drop_yd keeps it (the flush gate is its
+     ;; own switch, U1_FLUSHGATE; it reads ZPEND in either derive mode). Called by tl_drop_y (OFF) and tally_log_close's
+     ;; OFF entries (whose own load already chose the mode)
+     (wasm/defn- tl_drop_y_u0 [x]
        (wasm/let [b :- :i32 (wasm/bit-and x (wasm/global-get TALLY_LOW31))
                d :- :i32 0
                c :- :i32 0]
@@ -1089,7 +1523,6 @@
            (wasm/loop again
              (wasm/set! c (tl_count_word d))
              (wasm/when (wasm/= c (wasm/global-get TALLY_CPERM)) (wasm/return 1))
-             ;; already parked (a second drop of one hold), or claimed by a flush
              (wasm/when (wasm/zero? c)
                (tl_cnt (wasm/global-get TALLY_CNT_UNHELD_OFF) 1)
                (wasm/return 0))
@@ -1100,10 +1533,68 @@
          (tl_cnt (wasm/global-get TALLY_CNT_DROPS_OFF) 1)
          (wasm/when (wasm/not= c 1) (wasm/return 1))
          (tl_cnt (wasm/global-get TALLY_CNT_ZEROS_OFF) 1)
+         (wasm/global-set ThreadUnsafe_TALLY_ZPEND (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_ZPEND) 1))   ;; the toss's gate (Area 2 A)
          (wasm/when (wasm/zero? (tl_set_flag d (wasm/global-get TALLY_F_QUEUED)))
-           (wasm/when (wasm/zero? (tl_enqueue x))
-             ;; not queued (a counted leak): QUEUED goes back, so its next zero queues it
+           (wasm/when (wasm/zero? (tl_enqueue_u0 x))
              (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_QUEUED)))))
+         2))
+     ;; the same with x's descriptor d (non-zero) in hand: tl_drop_y_u0 from its d on. Its one caller is
+     ;; tally_scope_close's handover arm under U1_DERIVE OFF — the close derived d once for its skip, hold and drop (T1
+     ;; item 5, the HANDOVER's share, U1_HANDOVER), so derive OFF reverts only what is derive's: the per-field page
+     ;; derivations, the enqueue's second tl_desc and the always-counted DROPS / ZEROS. A separate body, not a call from
+     ;; tl_drop_y_u0, so the OFF drop pays no call 22f1b1c132^'s did not
+     (wasm/defn- tl_drop_yd_u0 [x d]
+       (wasm/let [c :- :i32 0]
+         (wasm/when (wasm/zero? (wasm/bit-and (tl_word d) (wasm/global-get TALLY_F_PUB)))   ;; a hold never taken
+           (tl_cnt (wasm/global-get TALLY_CNT_UNHELD_OFF) 1)
+           (wasm/return 0))
+         (wasm/block done
+           (wasm/loop again
+             (wasm/set! c (tl_count_word d))
+             (wasm/when (wasm/= c (wasm/global-get TALLY_CPERM)) (wasm/return 1))
+             (wasm/when (wasm/zero? c)
+               (tl_cnt (wasm/global-get TALLY_CNT_UNHELD_OFF) 1)
+               (wasm/return 0))
+             (wasm/when (wasm/= c (wasm/global-get TALLY_CDEAD))
+               (tl_cnt (wasm/global-get TALLY_CNT_UNHELD_OFF) 1)
+               (wasm/return 0))
+             (wasm/br-if again (wasm/not= (tl_ccas d c (wasm/- c 1)) c))))
+         (tl_cnt (wasm/global-get TALLY_CNT_DROPS_OFF) 1)
+         (wasm/when (wasm/not= c 1) (wasm/return 1))
+         (tl_cnt (wasm/global-get TALLY_CNT_ZEROS_OFF) 1)
+         (wasm/global-set ThreadUnsafe_TALLY_ZPEND (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_ZPEND) 1))   ;; the toss's gate (Area 2 A)
+         (wasm/when (wasm/zero? (tl_set_flag d (wasm/global-get TALLY_F_QUEUED)))
+           (wasm/when (wasm/zero? (tl_enqueue_u0 x))
+             (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_QUEUED)))))
+         2))
+     ;; the drop with x's descriptor d (non-zero) and its geometry n (tl_dn) in hand — T1 items 1-2: one page derivation
+     ;; a drop, where each field access and the enqueue's park stamp (a second tl_desc of the same block) paid their own
+     (wasm/defn- tl_drop_yd [x d n]
+       (wasm/let [c :- :i32 0]
+         (wasm/when (wasm/zero? (wasm/bit-and (tl_word_n d n) (wasm/global-get TALLY_F_PUB)))   ;; a hold never taken
+           (tl_cnt (wasm/global-get TALLY_CNT_UNHELD_OFF) 1)
+           (wasm/return 0))
+         (wasm/block done
+           (wasm/loop again
+             (wasm/set! c (tl_count_word_n d n))
+             (wasm/when (wasm/= c (wasm/global-get TALLY_CPERM)) (wasm/return 1))
+             ;; already parked (a second drop of one hold), or claimed by a flush
+             (wasm/when (wasm/zero? c)
+               (tl_cnt (wasm/global-get TALLY_CNT_UNHELD_OFF) 1)
+               (wasm/return 0))
+             (wasm/when (wasm/= c (wasm/global-get TALLY_CDEAD))
+               (tl_cnt (wasm/global-get TALLY_CNT_UNHELD_OFF) 1)
+               (wasm/return 0))
+             (wasm/br-if again (wasm/not= (tl_ccas_n d n c (wasm/- c 1)) c))))
+         (tl_cnt_a (wasm/global-get TALLY_CNT_DROPS_OFF) 1)
+         (wasm/when (wasm/not= c 1) (wasm/return 1))
+         (tl_cnt_a (wasm/global-get TALLY_CNT_ZEROS_OFF) 1)
+         ;; THE TOSS'S FLUSH GATE: one more zero this thread parked since its last advancing flush (a global, no memory)
+         (wasm/global-set ThreadUnsafe_TALLY_ZPEND (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_ZPEND) 1))
+         (wasm/when (wasm/zero? (tl_set_flag_n d n (wasm/global-get TALLY_F_QUEUED)))
+           (wasm/when (wasm/zero? (tl_enqueue_d x d n))
+             ;; not queued and not pended (no pend chunk could be made — a counted leak): QUEUED goes back, so its next zero queues it
+             (wasm/drop (tl_take_flag_n d n (wasm/global-get TALLY_F_QUEUED)))))
          2))
 
      ;; a dead block the positional diff names (retire.vs rt_emit, mode 0): parked at zero as a LEAF (the diff names each
@@ -1124,13 +1615,29 @@
                                                                    (wasm/bit-or (wasm/global-get TALLY_F_QUEUED)
                                                                                 (wasm/global-get TALLY_F_LEAF)))))
                           t))))
-         (tl_cnt (wasm/global-get TALLY_CNT_ZEROS_OFF) 1)
-         (wasm/when (wasm/zero? (tl_enqueue (wasm/bit-or b (wasm/global-get TALLY_LEAF_FLAG))))
+         ;; THE SPIKE (header-map.vs U1_OFF 972): the retire's prefix above is the same text in 22f1b1c132^ and Unit 1, so
+         ;; the choice is made here, once, on the parking path only (an early return reads nothing). U1_DERIVE set:
+         ;; 22f1b1c132^ tally.vs:1135-1137 — ZEROS always counted, the enqueue re-deriving the descriptor for its stamp
+         ;; (tl_enqueue_u0) — plus Area 2 A's ZPEND count as Unit 1 keeps it; clear (the default): Unit 1's tail, unchanged
+         (wasm/when (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
+           (tl_cnt (wasm/global-get TALLY_CNT_ZEROS_OFF) 1)
+           (wasm/global-set ThreadUnsafe_TALLY_ZPEND (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_ZPEND) 1))   ;; the toss's gate
+           (wasm/when (wasm/zero? (tl_enqueue_u0 (wasm/bit-or b (wasm/global-get TALLY_LEAF_FLAG))))
+             (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_QUEUED))))
+           (wasm/return 1))
+         (tl_cnt_a (wasm/global-get TALLY_CNT_ZEROS_OFF) 1)
+         (wasm/global-set ThreadUnsafe_TALLY_ZPEND (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_ZPEND) 1))   ;; the toss's gate
+         (wasm/when (wasm/zero? (tl_enqueue_d (wasm/bit-or b (wasm/global-get TALLY_LEAF_FLAG)) d (tl_dn d)))
            (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_QUEUED))))
          1))
 
      (wasm/defn tally_drop {:export true} [v]
        (wasm/if (wasm/zero? (tl_drop_y v)) 0 1))
+     (wasm/defn tally_drop_ruled {:export true} [v]
+            (wasm/let [d :- :i32 (tl_desc v)]
+              (wasm/when (wasm/zero? d) (wasm/return 0))
+              (wasm/when (wasm/zero? (tl_take_flag d (wasm/global-get TALLY_F_RULEHELD))) (wasm/return 0))
+              (tally_drop v)))
 
      ;; a won write: the new value gains the slot's hold, then the old one loses it (counts apply only after the CAS won)
      (wasm/defn tally_commit {:export true} [old new]
@@ -1173,7 +1680,7 @@
            ;; now: an uncounted, unlogged container's store holds what it names, logged or not — the same
            ;; never-given-back hold this arm already took, extended to the case whose custody is the weakest.
            (wasm/when (wasm/not= old new)
-             (wasm/drop (tally_hold new)))
+             (wasm/when (tally_hold new) (wasm/drop (tl_set_flag (tl_desc new) (wasm/global-get TALLY_F_RULEHELD)))))
            (wasm/return 0))
          (wasm/drop (tally_hold c))
          (wasm/drop (tally_drop c))
@@ -1184,11 +1691,12 @@
        1)
 
      ;; v is held forever (a table's or a cache's block): counted first (its edges held), then its count all ones —
-     ;; never freed here. A v the hold refused (the allocator calls it free) is left as it is
+     ;; never freed here. A v the hold refused (the allocator calls it free) is left as it is. No block: a per-thread
+     ;; scratch address traps (c-speed U2.1 K5, eve.vs _pscr_backstop) — a table or cache never holds scratch
      (wasm/defn tally_permanent {:export true} [v]
        (wasm/let [d :- :i32 0
                c :- :i32 0]
-         (wasm/when (wasm/zero? (tl_is_block v)) (wasm/return 0))
+         (wasm/when (wasm/zero? (tl_is_block v)) (_pscr_backstop v) (wasm/return 0))
          (wasm/drop (tally_hold v))
          (wasm/set! d (tl_desc v))
          (wasm/when (wasm/zero? (wasm/bit-and (tl_word d) (wasm/global-get TALLY_F_PUB))) (wasm/return 1))
@@ -1203,10 +1711,19 @@
      ;; -1 uncounted · 0 parked (or claimed by a flush) · k holders · TALLY_PERM (permanent, and a count past 2^31 - 1)
      (wasm/defn tally_count {:export true} [v]
        (wasm/let [d :- :i32 (tl_desc v)
+               n :- :i32 0
                c :- :i32 0]
          (wasm/when (wasm/zero? d) (wasm/return -1))
-         (wasm/when (wasm/zero? (wasm/bit-and (tl_word d) (wasm/global-get TALLY_F_PUB))) (wasm/return -1))
-         (wasm/set! c (tl_count_word d))
+         ;; THE SPIKE, U1_DERIVE set (header-map.vs U1_OFF 972): 22f1b1c132^ tally.vs:1221-1224, a page derivation per
+         ;; read; clear (the default): Unit 1's below, one plain load added
+         (wasm/when (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
+           (wasm/when (wasm/zero? (wasm/bit-and (tl_word d) (wasm/global-get TALLY_F_PUB))) (wasm/return -1))
+           (wasm/set! c (tl_count_word d))
+           (wasm/when (wasm/= c (wasm/global-get TALLY_CDEAD)) (wasm/return 0))
+           (wasm/return (wasm/if (wasm/< c 0) (wasm/global-get TALLY_PERM) c)))
+         (wasm/set! n (tl_dn d))   ;; T1: the page geometry once for both reads
+         (wasm/when (wasm/zero? (wasm/bit-and (tl_word_n d n) (wasm/global-get TALLY_F_PUB))) (wasm/return -1))
+         (wasm/set! c (tl_count_word_n d n))
          (wasm/when (wasm/= c (wasm/global-get TALLY_CDEAD)) (wasm/return 0))
          (wasm/if (wasm/< c 0) (wasm/global-get TALLY_PERM) c)))
 
@@ -1229,7 +1746,8 @@
      ;;   tally_transient_clear b  persistent!'s half: TRANSIENT off (the caller has guarded b)
      ;;   tally_transient_p b      1 when b's FLAGS say TRANSIENT, whoever owns it
      ;;   tally_refuse_transient v THE PUBLISH REFUSAL: a store that publishes v (an atom's slot — atom.vs atom_cas — or a
-     ;;                            var's root — vars.vs vr_store) traps when v is TRANSIENT
+     ;;                            var's root — vars.vs vr_store) traps when v is TRANSIENT and another thread's
+     ;;                            (TRANSFIX: the owner may publish its own transient)
      ;;   tally_linear_guard r     the LINEAR conj's guard (vec.vs vec_conj_lin_0, no TRANSIENT: its root is sealed every push):
      ;;                            a root another thread allocated traps; one on a shared owner-0 page passes (no one to
      ;;                            attribute it to — as the retired claim-on-first-write stamp let an unclaimed 0 pass)
@@ -1256,8 +1774,12 @@
          1))
      (wasm/defn tally_transient_p {:export true} [b]
        (tl_has b (wasm/global-get TALLY_F_TRANSIENT)))
+     ;; TRANSFIX (box 2026-11-15, John: "Clojure allows a transient in a def"): the owner thread may publish its own
+     ;; transient (a def / an atom slot holding it); a transient another thread owns still traps. Owner-only mutation
+     ;; (tally_transient_guard) and persistent!'s clear are unchanged.
      (wasm/defn tally_refuse_transient {:export true} [v]
-       (wasm/when (tl_has v (wasm/global-get TALLY_F_TRANSIENT)) (wasm/unreachable))
+       (wasm/when (tl_has v (wasm/global-get TALLY_F_TRANSIENT))
+         (wasm/when (wasm/zero? (tl_owner_is_me v)) (wasm/unreachable)))
        1)
      (wasm/defn tally_linear_guard [r]
        (wasm/let [ow :- :i32 (read_page_owner (page_of r))]
@@ -1369,14 +1891,22 @@
                                                                    -1)))
                      (wasm/when (wasm/zero? (tl_count_word_pg d pg tn))
                        (wasm/when (wasm/zero? (tl_set_flag d (wasm/global-get TALLY_F_QUEUED)))
-                         (wasm/when (wasm/zero? (tl_enqueue x))
+                         ;; T1 item 2: d and the page in hand. THE SPIKE: U1_DERIVE set -> 22f1b1c132^ tally.vs:1385's
+                         ;; tl_enqueue (re-deriving d for the stamp); one plain load on this re-queue path only
+                         (wasm/when (wasm/zero? (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
+                                                         (tl_enqueue_u0 x)
+                                                         (tl_enqueue_d x d (tl_dn_pg pg))))
                            (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_QUEUED))))))
                      (wasm/br got))
                    ;; taken back and dropped again since this entry's stamp: queued again at the epoch now (the block
                    ;; keeps QUEUED: it keeps one entry)
                    (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_TAKEN))
                      (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_TAKEN)))
-                     (wasm/when (wasm/zero? (tl_enqueue x))
+                     ;; T1 item 2: d and the page in hand. THE SPIKE: U1_DERIVE set -> 22f1b1c132^ tally.vs:1392's
+                     ;; tl_enqueue; one plain load on this re-queue path only
+                     (wasm/when (wasm/zero? (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
+                                                     (tl_enqueue_u0 x)
+                                                     (tl_enqueue_d x d (tl_dn_pg pg))))
                        (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_QUEUED))))
                      (wasm/br got))
                    ;; THE STILL-ZERO CHECK, one CAS of the count: 0 -> TALLY_CDEAD claims it (a hold racing in is refused);
@@ -1399,7 +1929,11 @@
              ;; value's slot, was freed by a drop's flush
              (wasm/when ok
                (wasm/when (wasm/zero? (tl_flushable b))
-                 (wasm/atomic-store :i32 (tl_col_pg d pg tn (wasm/global-get TL_COL_COUNT)) 0)
+                 ;; D58 MOVE 2 (E8): the not-flushable reset is a CAS CDEAD -> 0, never a plain store (a store
+                 ;; could erase a racing hold's count). Failure means the count is no longer this round's to
+                 ;; reset -- an invariant break: trap, do not overwrite.
+                 (wasm/when (wasm/not= (tl_ccas_pg d pg tn (wasm/global-get TALLY_CDEAD) 0) (wasm/global-get TALLY_CDEAD))
+                   (wasm/unreachable))
                  (wasm/set! ok 0)))
              (wasm/when ok
                ;; the children are read before the free (after it the block may be handed out again)
@@ -1429,8 +1963,8 @@
                (tl_chunk_give wl))   ;; U5.9 4′: the last chunk, drained — 0 gives nothing
              (wasm/br fstep)))
          (tl_chunk_give todo)   ;; U5.9 4′: the last todo chunk, drained
-         (tl_cnt (wasm/global-get TALLY_CNT_FREED_OFF) freed)
-         (tl_cnt (wasm/global-get TALLY_CNT_FLUSHES_OFF) 1)
+         (tl_cnt (wasm/global-get TALLY_CNT_FREED_OFF) freed)   ;; the round's FREED: counted always (the rigs gate on it)
+         (tl_cnt_ad (wasm/global-get TALLY_CNT_FLUSHES_OFF) 1)   ;; T1 item 7 (THE SPIKE: always counted under U1_DERIVE OFF)
          freed))
 
      ;; a child's drop inside the flush: 1 when it reached 0 (parked)
@@ -1442,9 +1976,166 @@
      ;; flush, the sweep row): one round of what is already two epochs behind the oldest pinned reader — it never moves the
      ;; epoch, so a won CAS advances it exactly once (the key ring's contract: enc.vs's pool serves only epochs within 64 of
      ;; its draw — MEASURED with the advancing flush on every write, kernel_direct_key_ring.py: the pool never drained);
-     ;; what it does not reach yet, a later write's flush or the next toss does
+     ;; what it does not reach yet, a later write's flush or the next toss does. 1BRC Unit 1 (PLANS.md Area 2 Option A):
+     ;; a scope's toss calls tally_flush only when tl_toss_flush_due says so; tally_flush itself, the gated flush, r.cf and
+     ;; every explicit drain are unchanged — every safety check (still-zero CAS, 2-epoch margin, TAKEN, park epoch) is
+     ;; inside tl_flush_round, whenever it runs
      (wasm/defn tally_flush {:export true} [] (tl_flush_run 1))
+
+     ;; THE TOSS'S FLUSH GATE (1BRC Unit 1, PLANS.md Area 2 Option A; the operator, 2026-11-05, "try it both ways"): does
+     ;; the materialized toss of depth d run the advancing flush? The mode is TALLY_FLUSH_MODE_OFF (header-map.vs 960;
+     ;; boot.vs writes it from VS_TALLY_FLUSH before any worker, read-only after: a plain load).
+     ;;   always — d 1 (the thread's unit: the depth-1 rigs, kernel_direct_tally.py, rely on it), and QUEUE PRESSURE (the
+     ;;     shared queue at TALLY_ZQ_CAP / 2 or more, read masked as tl_flush_run reads it), in both modes;
+     ;;   0 STRICT (the default, a fresh slab's word) — any zero THIS thread parked since its last advancing flush
+     ;;     (ThreadUnsafe_TALLY_ZPEND: this toss's own — its log close's LOG'S HOLD drops, its keep blocks' private frees,
+     ;;     its inline drop — and the r.ls / kcas / store drops before it, or entries a pinned reader left). Every zero this
+     ;;     thread parks is flushed at its next materialized toss, as when every toss flushed (L24, memory-model.md
+     ;;     180-183 and 210, unchanged); what is skipped is a flush with nothing of this thread's to serve. This is a
+     ;;     SUPERSET of the plan's "this toss parked a block" trigger: that one alone let r.ls- and kcas-parked zeros wait
+     ;;     for an unrelated toss's park (on a lazy chain, up to the CAP/2 pressure), which is the batched relaxation;
+     ;;   1 BATCHED (VS_TALLY_FLUSH=batched; opt-in, for measurement — operator question 1, PLANS.md) — counted-then-
+     ;;     dropped blocks wait for the unit's toss, the pressure, or T = TALLY_FLUSH_T_OFF (964; boot's default 1024, a
+     ;;     word 0 read as 1) zeros this thread parked since its last advancing flush.
+     ;; Skipping frees nothing early: a queued block stays queued (the state the gated write flush leaves between writes)
+     ;; and a hold that takes it back is the designed TAKEN path. Thread-safe: one shared atomic load, one plain load of a
+     ;; boot-written cell, one instance global; another thread's flush serves the shared queue as before
+     (wasm/defn- tl_toss_flush_due [d]
+       (wasm/let [zp :- :i32 (wasm/global-get ThreadUnsafe_TALLY_ZPEND)
+               t :- :i32 0]
+         (wasm/when (wasm/= d 1) (wasm/return 1))
+         (wasm/when (wasm/not= zp 0)
+           (wasm/when (wasm/zero? (wasm/i32-load (wasm/global-get TALLY_FLUSH_MODE_OFF) :memory data)) (wasm/return 1))
+           (wasm/set! t (wasm/i32-load (wasm/global-get TALLY_FLUSH_T_OFF) :memory data))
+           (wasm/when (wasm/>=u zp (wasm/select t 1 (wasm/> t 0))) (wasm/return 1)))
+         (wasm/>=u (wasm/bit-and (wasm/atomic-load :i32 (wasm/global-get TALLY_ZQ_N_OFF)) (wasm/global-get TALLY_LOW31))
+                   (wasm/shr-u (wasm/global-get TALLY_ZQ_CAP) 1))))
      (wasm/defn tally_flush_gated {:export true} [] (tl_flush_run 0))
+
+     ;; D59: drain the pending stack into the queue — the shared stack (popped whole by one xchg: exactly one
+     ;; drain walks it) with this thread's own chain linked behind it, entry by entry. Per entry the PENDED bit
+     ;; is the CLAIM: one atomic AND takes it, and the returned word says whether this entry was the block's
+     ;; live one — a copy whose claim finds the bit clear (a block freed since its pend: tl_forget took the
+     ;; bit; a block re-pended since: the newer pend's entry holds it) is dropped untouched. A claimed entry at
+     ;; zero is put on the queue AT ITS PARK EPOCH (its EPOCH column, read before the claim: while PENDED
+     ;; nothing else writes it) — judged by its zero, never by its drain; a TAKEN one is put at the epoch now
+     ;; (the round's own TAKEN rule: judged by its last zero). A claimed entry whose block is held again runs
+     ;; the round's taken-back arm verbatim (QUEUED and TAKEN go, then a zero that landed meanwhile is parked
+     ;; by the re-check). A put that refuses re-stamps the entry at the epoch it attempted, re-arms PENDED and
+     ;; leaves it on a leftover list; leftovers are pushed on the DRAINING thread's own chain (ownership moves
+     ;; with the drain) — a leftover push the allocator refuses is the counted leak again, the one refusal a
+     ;; pend keeps. Runs only inside tl_flush_run (the re-entry guard already set): it calls the put, never
+     ;; the enqueue, so a drain cannot pend into itself. Chunks are given back drained; their slots are not zeroed (rule 12: every read of a chunk's slots is bounded by its count word).
+     (wasm/defn- tl_zp_drain {:return :none} []
+       (wasm/let [chain :- :i32 0
+               own :- :i32 0
+               c :- :i32 0
+               nx :- :i32 0
+               n :- :i32 0
+               i :- :i32 0
+               x :- :i32 0
+               b :- :i32 0
+               d :- :i32 0
+               dn :- :i32 0
+               t :- :i32 0
+               cnt :- :i32 0
+               ep :- :i32 0
+               left :- :i32 0
+               lx :- :i32 0]
+         (wasm/set! chain (wasm/atomic-rmw-xchg :i32 (wasm/global-get TALLY_ZP_HEAD_OFF) 0))
+         (wasm/set! own (wasm/global-get ThreadUnsafe_TALLY_PEND))
+         (wasm/global-set ThreadUnsafe_TALLY_PEND 0)
+         (wasm/when (wasm/zero? chain) (wasm/set! chain own) (wasm/set! own 0))
+         (wasm/when (wasm/not= own 0)
+           (wasm/set! c chain)
+           (wasm/block td
+             (wasm/loop tl
+               (wasm/set! nx (wasm/i32-load c :memory data))
+               (wasm/br-if td (wasm/zero? nx))
+               (wasm/set! c nx)
+               (wasm/br tl)))
+           (wasm/i32-store c own :memory data))
+         (wasm/block cd
+           (wasm/loop cl
+             (wasm/br-if cd (wasm/zero? chain))
+             (wasm/set! c chain)
+             (wasm/set! chain (wasm/i32-load c :memory data))
+             (wasm/set! n (wasm/i32-load (wasm/+ c 4) :memory data))
+             (wasm/set! i 0)
+             (wasm/block ed
+               (wasm/loop el
+                 (wasm/br-if ed (wasm/>=u i n))
+                 (wasm/set! x (wasm/i32-load (wasm/+ (wasm/+ c 16) (wasm/shl i 2)) :memory data))
+                 (wasm/when (wasm/not= x 0)
+                   (wasm/set! b (wasm/bit-and x (wasm/global-get TALLY_LOW31)))
+                   (wasm/set! d (tl_desc b))
+                   (wasm/when (wasm/not= d 0)
+                     (wasm/set! dn (tl_dn d))
+                     (wasm/set! t (wasm/atomic-rmw-and :i32 (tl_col_n d dn (wasm/global-get TL_COL_FLAGS))
+                                                        (wasm/bit-xor (wasm/global-get TALLY_F_PENDED) -1)))
+                     (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_PENDED))
+                       ;; the claim is taken: the stamp and the flags are read AFTER it (a free and a
+                       ;; re-pend that raced the claim restamped and re-armed before they pushed, so the
+                       ;; column read now names the live zero; a claim that raced the free itself finds
+                       ;; QUEUED clear in the fresh word and drops the entry)
+                       (wasm/set! t (tl_word_n d dn))
+                       (wasm/set! ep (wasm/atomic-load :i32 (tl_col_n d dn (wasm/global-get TL_COL_EPOCH))))
+                       (wasm/set! cnt (tl_count_word_n d dn))
+                       (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_QUEUED))
+                       (wasm/if (wasm/not= cnt 0)
+                         ;; taken back and held: QUEUED and TAKEN go with the entry, then a zero that came
+                         ;; meanwhile is parked here (its drop saw QUEUED and queued nothing)
+                         (wasm/block hb
+                           (wasm/drop (wasm/atomic-rmw-and :i32 (tl_col_n d dn (wasm/global-get TL_COL_FLAGS))
+                                                           (wasm/bit-xor (wasm/bit-or (wasm/global-get TALLY_F_QUEUED)
+                                                                                      (wasm/global-get TALLY_F_TAKEN)) -1)))
+                           (wasm/when (wasm/zero? (tl_count_word_n d dn))
+                             (wasm/set! ep (retire_epoch_current))
+                             (wasm/when (wasm/zero? (tl_set_flag_n d dn (wasm/global-get TALLY_F_QUEUED)))
+                               (wasm/when (wasm/zero? (tl_zq_put_d x d dn ep))
+                                 (tl_park_stamp_d d dn ep)
+                                 (wasm/drop (tl_set_flag_n d dn (wasm/global-get TALLY_F_PENDED)))
+                                 (wasm/set! left (tl_push left x))))))
+                         ;; still at zero: TAKEN judges it by its last zero (the epoch now); a plain park
+                         ;; keeps the epoch of its zero (ep, read above)
+                         (wasm/block zb
+                           (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_TAKEN))
+                             (wasm/drop (tl_take_flag_n d dn (wasm/global-get TALLY_F_TAKEN)))
+                             (wasm/set! ep (retire_epoch_current)))
+                           (wasm/when (wasm/zero? (tl_zq_put_d x d dn ep))
+                             (tl_park_stamp_d d dn ep)
+                             (wasm/drop (tl_set_flag_n d dn (wasm/global-get TALLY_F_PENDED)))
+                             (wasm/set! left (tl_push left x)))))))))
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br el)))
+             (tl_chunk_give c)
+             (wasm/br cl)))
+         ;; the leftovers, re-stamped and re-pended above, go on this thread's own chain
+         (wasm/block ld
+           (wasm/loop ll
+             (wasm/br-if ld (wasm/zero? left))
+             (wasm/set! n (wasm/i32-load (wasm/+ left 4) :memory data))
+             ;; TALLYFIX 2026-11-15: pop while the leftover chunk HOLDS entries (n != 0). The guard read (= n 0),
+             ;; so a non-empty chunk never popped and an empty one went to n = -1: `ll` spun forever on any
+             ;; leftover. Leftovers appear once the zero queue is full (TALLY_ZQ_CAP 131070 words = 65535
+             ;; [off][epoch] entries): a scope close releasing > 65535 values (split-lines past 65536 lines).
+             (wasm/when (wasm/not= n 0)
+               (wasm/set! n (wasm/- n 1))
+               (wasm/i32-store (wasm/+ left 4) n :memory data)
+               (wasm/set! lx (wasm/i32-load (wasm/+ (wasm/+ left 16) (wasm/shl n 2)) :memory data))
+               (wasm/when (wasm/zero? (tl_zp_push lx))
+                 ;; no chunk could be made even for the leftover: its PENDED goes back and the leak is
+                 ;; counted, exactly the refusal the pend replaced — reachable only when the allocator
+                 ;; itself cannot hand out one chunk during a flush
+                 (wasm/set! d (tl_desc (wasm/bit-and lx (wasm/global-get TALLY_LOW31))))
+                 (wasm/when (wasm/not= d 0)
+                   (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_PENDED)))
+                   (tl_cnt (wasm/global-get TALLY_CNT_OVF_OFF) 1))))
+             (wasm/when (wasm/zero? n)
+               (wasm/set! c (wasm/i32-load left :memory data))
+               (tl_chunk_give left)
+               (wasm/set! left c))
+             (wasm/br ll)))))
 
      (wasm/defn- tl_flush_run [advance]
        (wasm/let [ms :- :i32 0
@@ -1455,7 +2146,15 @@
          ;; alloc, a round's worklist and the epoch moves — 7 of 12 fuel samples of the port gate's window were the flush
          (wasm/when (wasm/global-get ThreadUnsafe_TALLY_FLUSHING) (wasm/unreachable))
          (wasm/global-set ThreadUnsafe_TALLY_FLUSHING 1)
+         ;; THE SWITCHES' flush counters (advancing calls only: the toss's flush, the one the gate decides): one atomic add
+         ;; per call, two when it frees nothing — on the counters' own line, never the TALLY_CNT_* line every hold writes
+         (wasm/when advance (tl_cnt (wasm/global-get TALLY_CNT_FLUSH_CALLS_OFF) 1))
+         ;; D59: the pending stack drains into the queue before the queue is read — a queue that reads empty
+         ;; with a chain behind it is not empty, and a drain that serves everything leaves nothing behind
+         (tl_zp_drain)
          (wasm/when (wasm/zero? (wasm/bit-and (wasm/atomic-load :i32 (wasm/global-get TALLY_ZQ_N_OFF)) (wasm/global-get TALLY_LOW31)))
+           (wasm/when advance (tl_cnt (wasm/global-get TALLY_CNT_FLUSH_EMPTY_OFF) 1))
+           (wasm/when advance (wasm/global-set ThreadUnsafe_TALLY_ZPEND (wasm/not= (wasm/global-get ThreadUnsafe_TALLY_PEND) 0)))   ;; the toss's gate: 1 when the drain left leftovers on this thread's chain
            (wasm/drop (retire_set_last_swept (retire_min_safe_epoch)))
            (wasm/global-set ThreadUnsafe_TALLY_FLUSHING 0)
            (wasm/return 0))
@@ -1471,6 +2170,7 @@
          (wasm/block done
            (wasm/loop round
              (wasm/global-set ThreadUnsafe_TALLY_REQ 0)
+             (tl_zp_drain)   ;; D59: the children the last round pended (its drops under a full queue) drain before this round's partition reads the queue
              (wasm/set! ms (retire_min_safe_epoch))
              (wasm/drop (retire_set_last_swept ms))
              (wasm/set! freed (wasm/+ freed (tl_flush_round ms)))
@@ -1484,6 +2184,17 @@
              (wasm/drop (retire_epoch_inc))
              (wasm/drop (retire_epoch_inc))
              (wasm/br round)))
+         (wasm/when (wasm/bit-and advance (wasm/zero? freed)) (tl_cnt (wasm/global-get TALLY_CNT_FLUSH_EMPTY_OFF) 1))
+         ;; THE TOSS'S FLUSH GATE (tl_toss_flush_due): an advancing flush served every zero this thread parked before it
+         ;; (and the children its rounds parked: their own count is overwritten here). Entries still queued — a pinned
+         ;; reader's margin, the round cap, a TAKEN re-queue, another thread's — leave 1 pending, so the next toss flushes
+         ;; again exactly as every toss did. The gated flush (advance 0) serves only what is already 2 behind: it leaves the
+         ;; count as it is
+         (wasm/when advance
+           (wasm/global-set ThreadUnsafe_TALLY_ZPEND
+                            (wasm/bit-or (wasm/not= (wasm/bit-and (wasm/atomic-load :i32 (wasm/global-get TALLY_ZQ_N_OFF)) (wasm/global-get TALLY_LOW31)) 0)
+                                         (wasm/bit-or (wasm/not= (wasm/atomic-load :i32 (wasm/global-get TALLY_ZP_HEAD_OFF)) 0)
+                                                      (wasm/not= (wasm/global-get ThreadUnsafe_TALLY_PEND) 0)))))
          (wasm/global-set ThreadUnsafe_TALLY_FLUSHING 0)
          freed))
 
@@ -1523,7 +2234,7 @@
          (wasm/when c15
            (tl_side_forget off))
          (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_PUB))
-           (tl_cnt (wasm/global-get TALLY_CNT_FORGOT_OFF) 1))))
+           (tl_cnt_ad (wasm/global-get TALLY_CNT_FORGOT_OFF) 1))))   ;; T1 item 7 (THE SPIKE: always counted under U1_DERIVE OFF)
 
      ;; ── the allocation log: per write attempt and per scope, per thread; logs nest (a chunk's word +8 names the log
      ;; that encloses it). A scope's log is that scope's state: it opens when the scope materializes, and the scope's toss closes it ──
@@ -1607,11 +2318,16 @@
        (wasm/let [lg :- :i32 (wasm/global-get ThreadUnsafe_TALLY_LOG)
                outer :- :i32 0
                d :- :i32 0
+               dn :- :i32 0
                n :- :i32 0
                i :- :i32 0
                b :- :i32 0
                older :- :i32 0
                last :- :i32 0
+               t :- :i32 0
+               lso :- :i32 0
+               ldo :- :i32 0
+               lx :- :i32 0
                freed :- :i32 0]
          (wasm/when (wasm/zero? lg) (wasm/return 0))
          (wasm/set! outer (wasm/i32-load (wasm/+ lg 8) :memory data))
@@ -1630,6 +2346,25 @@
            (wasm/i32-store (wasm/+ lg 8) (wasm/i32-load (wasm/+ outer 8) :memory data) :memory data)
            (wasm/global-set ThreadUnsafe_TALLY_LOG lg)
            (wasm/return 0))
+         ;; THE SPIKE (1BRC Unit 1 leave-one-out, operator 2026-11-05; header-map.vs U1_OFF 972): lso is 1 when U1_LOGSTAGE
+         ;; is set in U1_OFF (VS_U1_OFF=logstage) — Area 2 D OFF: each entry's LOGGED and LOGHELD taken by two separate
+         ;; take-flags with the free judgement between them, and each read-through chunk freed (22f1b1c132^ tally.vs:
+         ;; 1651-1676) — 0 (the default) for Unit 1's single CAS and chunk staging below, unchanged. ONE plain load of the
+         ;; boot-written mode line per read-through close (the WON splice above reads nothing), then a local per entry. The
+         ;; mask is fixed for the run (boot.vs enc-policy! writes it before the first top-level form and before any worker;
+         ;; nothing writes it after), so a log opened in one mode (tl_chunk's take or allocation) is closed in the same
+         ;; mode, on every thread: no mode word is needed in the log record. Neither arm leaves a state the other could
+         ;; not serve anyway — a staged chunk is a live allocated block of the class its cap names, and a chunk freed here
+         ;; was never staged — so the guarantee is the fixed mask, not the record
+         ;; THE SPIKE, U1_DERIVE: ldo is 1 when it is set (VS_U1_OFF=derive), from the SAME load (lso's), so the close
+         ;; still reads the mode line once; lx is "either OFF", the one local test each entry pays — the cost the logstage
+         ;; arm alone paid before. Under ldo every entry runs with a page derivation per field access (tl_take_flag /
+         ;; tl_word / tl_fcas: items 1-2 reverted) and the LOG'S HOLD drop through tl_drop_y_u0 (its own tl_desc, the
+         ;; enqueue's own, DROPS / ZEROS always counted), in Area 2 D's shape when D is ON and 22f1b1c132^'s when it is OFF
+         (wasm/set! ldo (wasm/i32-load (wasm/global-get U1_OFF) :memory data))
+         (wasm/set! lso (wasm/not= (wasm/bit-and ldo (wasm/global-get U1_LOGSTAGE)) 0))
+         (wasm/set! ldo (wasm/not= (wasm/bit-and ldo (wasm/global-get U1_DERIVE)) 0))
+         (wasm/set! lx (wasm/bit-or lso ldo))
          (wasm/block done
            (wasm/loop chunk
              (wasm/br-if done (wasm/= lg 0))
@@ -1640,20 +2375,106 @@
                  (wasm/br-if ed (wasm/>=u i n))
                  (wasm/set! b (wasm/i32-load (wasm/+ (wasm/+ lg 16) (wasm/shl i 2)) :memory data))
                  (wasm/set! d (tl_desc b))
+                 ;; THE SPIKE, logstage OFF: 22f1b1c132^ tally.vs:1661-1670's entry body — the same atomics on the same
+                 ;; flags/count words in the same order (an atomic load + AND for LOGGED; a load for PUB; the free; a load +
+                 ;; AND for LOGHELD; the drop). Its address forms are the _n ones with dn (DERIVE ONCE's tl_take_flag_n /
+                 ;; tl_word_n / tl_drop_yd: the same address tl_take_flag / tl_word / tl_drop_y compute), so this arm
+                 ;; removes only Area 2 D's own change and leaves the page derivation to U1_DERIVE (no share counted twice);
+                 ;; the entry's `continue` (i + 1, br el) skips Unit 1's arm below
+                 (wasm/when (wasm/bit-and lx (wasm/not= d 0))
+                   (wasm/if ldo
+                     (wasm/if lso
+                       ;; derive OFF, logstage OFF: 22f1b1c132^ tally.vs:1661-1670 verbatim (its tl_drop_y is
+                       ;; tl_drop_y_u0 here: the body tl_drop_y itself would choose under this mask, without the reload)
+                       (wasm/when (tl_take_flag d (wasm/global-get TALLY_F_LOGGED))
+                         (wasm/when (wasm/zero? won)
+                           (wasm/when (wasm/zero? (wasm/bit-and (tl_word d) (wasm/global-get TALLY_F_PUB)))
+                             (wasm/when (tl_freeable b)
+                               (wasm/when (wasm/= (tl_lost_free b) 1)
+                                 (tl_trace_note b)
+                                 (wasm/set! freed (wasm/+ freed 1))))))
+                         (wasm/when (tl_take_flag d (wasm/global-get TALLY_F_LOGHELD)) (wasm/drop (tl_drop_y_u0 b))))
+                       ;; derive OFF, logstage ON: Area 2 D (2)'s one CAS below, with tl_word / tl_fcas (a page derivation
+                       ;; each) for tl_word_n / tl_fcas_n — the same atomics on the same words in the same order
+                       (wasm/do
+                         (wasm/block taken0
+                           (wasm/loop again0
+                             (wasm/set! t (tl_word d))
+                             (wasm/when (wasm/zero? (wasm/bit-and t (wasm/global-get TALLY_F_LOGGED)))
+                               (wasm/set! t 0)
+                               (wasm/br taken0))
+                             (wasm/br-if taken0
+                               (wasm/= (tl_fcas d t
+                                                (wasm/bit-and t (wasm/bit-xor (wasm/bit-or (wasm/global-get TALLY_F_LOGGED)
+                                                                                            (wasm/global-get TALLY_F_LOGHELD))
+                                                                              -1)))
+                                       t))
+                             (wasm/br again0)))
+                         (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_LOGGED))
+                           (wasm/when (wasm/zero? won)
+                             (wasm/when (wasm/zero? (wasm/bit-and (tl_word d) (wasm/global-get TALLY_F_PUB)))
+                               (wasm/when (tl_freeable b)
+                                 (wasm/when (wasm/= (tl_lost_free b) 1)
+                                   (tl_trace_note b)
+                                   (wasm/set! freed (wasm/+ freed 1))))))
+                           (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_LOGHELD)) (wasm/drop (tl_drop_y_u0 b))))))
+                     ;; derive ON, logstage OFF: the logstage step's arm, unchanged
+                     (wasm/do
+                       (wasm/set! dn (tl_dn d))
+                       (wasm/when (tl_take_flag_n d dn (wasm/global-get TALLY_F_LOGGED))
+                         (wasm/when (wasm/zero? won)
+                           (wasm/when (wasm/zero? (wasm/bit-and (tl_word_n d dn) (wasm/global-get TALLY_F_PUB)))
+                             (wasm/when (tl_freeable b)
+                               (wasm/when (wasm/= (tl_lost_free b) 1)
+                                 (tl_trace_note b)
+                                 (wasm/set! freed (wasm/+ freed 1))))))
+                         ;; THE LOG'S HOLD goes with the log (a block freed just now has no LOGHELD: its word was taken)
+                         (wasm/when (tl_take_flag_n d dn (wasm/global-get TALLY_F_LOGHELD)) (wasm/drop (tl_drop_yd b d dn))))))
+                   (wasm/set! i (wasm/+ i 1))
+                   (wasm/br el))
                  (wasm/when (wasm/not= d 0)
-                   (wasm/when (tl_take_flag d (wasm/global-get TALLY_F_LOGGED))
+                   ;; T1 items 1-2: the entry's page geometry once (the loop paid a page derivation for each of its up to
+                   ;; five field accesses, and the LOG'S HOLD drop a second tl_desc of the same block)
+                   (wasm/set! dn (tl_dn d))
+                   ;; 1BRC Unit 1 (PLANS.md Area 2 Option D (2)): LOGGED and LOGHELD taken in ONE CAS of the flags word that
+                   ;; REQUIRES LOGGED (t: the word it replaced; 0 when LOGGED was clear — then nothing is cleared and nothing
+                   ;; dropped, as before). Whoever clears LOGGED owns LOGHELD with it, so a LOGHELD another log's close or
+                   ;; publish set on a block freed, reused and logged again is never taken here (a plain AND of both bits
+                   ;; could drop a count that is another log's). The whole word is compared: a concurrent change (a publish,
+                   ;; class 15's lock bit) fails it and the loop reads again. LOGHELD is set only in the publish fcas with
+                   ;; PUB, so a t with LOGHELD never reaches the free below, and PUB is still read after the take as before
+                   (wasm/block taken
+                     (wasm/loop again
+                       (wasm/set! t (tl_word_n d dn))
+                       (wasm/when (wasm/zero? (wasm/bit-and t (wasm/global-get TALLY_F_LOGGED)))
+                         (wasm/set! t 0)
+                         (wasm/br taken))
+                       (wasm/br-if taken
+                         (wasm/= (tl_fcas_n d dn t
+                                            (wasm/bit-and t (wasm/bit-xor (wasm/bit-or (wasm/global-get TALLY_F_LOGGED)
+                                                                                        (wasm/global-get TALLY_F_LOGHELD))
+                                                                          -1)))
+                                 t))
+                       (wasm/br again)))
+                   (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_LOGGED))
                      (wasm/when (wasm/zero? won)
-                       (wasm/when (wasm/zero? (wasm/bit-and (tl_word d) (wasm/global-get TALLY_F_PUB)))
+                       (wasm/when (wasm/zero? (wasm/bit-and (tl_word_n d dn) (wasm/global-get TALLY_F_PUB)))
                          (wasm/when (tl_freeable b)
                            (wasm/when (wasm/= (tl_lost_free b) 1)
                              (tl_trace_note b)
                              (wasm/set! freed (wasm/+ freed 1))))))
-                     ;; THE LOG'S HOLD goes with the log (a block freed just now has no LOGHELD: its word was taken)
-                     (wasm/when (tl_take_flag d (wasm/global-get TALLY_F_LOGHELD)) (wasm/drop (tl_drop_y b)))))
+                     ;; THE LOG'S HOLD goes with the log (taken in the CAS above; a block with it is PUB, never freed here)
+                     (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_LOGHELD)) (wasm/drop (tl_drop_yd b d dn)))))
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br el)))
              (wasm/set! older (wasm/i32-load lg :memory data))
-             (wasm/drop (free_block_off lg))
+             ;; Option D (1): the chunk is read through (every entry below n, its older word): staged for the next log or
+             ;; worklist of its capacity (tl_chunk_give: freed when the stage is full). The WON splice above gives nothing.
+             ;; THE SPIKE, logstage OFF (lso): freed, 22f1b1c132^ tally.vs:1674 `(wasm/drop (free_block_off lg))` — no log
+             ;; chunk ever reaches a stage, as tl_chunk_give's pre-Unit-1 contract required
+             (wasm/if lso
+               (wasm/drop (free_block_off lg))
+               (tl_chunk_give lg))
              (wasm/set! lg older)
              (wasm/br chunk)))
          (wasm/global-set ThreadUnsafe_TALLY_LOG outer)
@@ -1699,7 +2520,7 @@
            (wasm/when (wasm/not= d 0)
              (wasm/drop (tl_set_flag d (wasm/global-get TALLY_F_PUB)))
              (wasm/drop (wasm/atomic-rmw-add :i32 (tl_col d (wasm/global-get TL_COL_COUNT)) 1))))
-         (tl_cnt (wasm/global-get TALLY_CNT_PUBLISHED_OFF) 1)
+         (tl_cnt_ad (wasm/global-get TALLY_CNT_PUBLISHED_OFF) 1)   ;; T1 item 7: an armed counter (THE SPIKE: always counted under U1_DERIVE OFF)
          a))
 
      (wasm/defn tally_atom_value {:export true} [a]
@@ -1717,24 +2538,34 @@
      (wasm/defn tally_atom_cas {:export true} [a old new]
        (wasm/let [e :- :i32 0
                n :- :i32 0
+               d :- :i32 0
+               dw :- :i32 0
                r :- :i32 0]
          (wasm/when (tl_is_block new)
            (wasm/when (wasm/not= (alloc_page_label new) (alloc_page_label a))
              (wasm/return -2)))
          (wasm/set! e (tl_extcid old))
          (wasm/set! n (tl_extcid new))
+         (wasm/set! d (tl_alloc (size_to_class (wasm/global-get EXTCID_CORE))))   ;; D57 E6: the displaced slot's staging
+         (wasm/when (wasm/< d 0) (wasm/unreachable))
          ;; the new value is held BEFORE the CAS publishes it: a writer on another thread that replaces it at once then drops
          ;; a counted value (a drop of one never held would be lost, and the late hold a leak). A won CAS lets the old value
          ;; go, a lost one the new
          (wasm/when (wasm/not= old new) (wasm/drop (tally_hold new)))
-         (wasm/set! r (atom_cas a e n))
+         (wasm/set! r (atom_cas_x a e n d))
+         (wasm/when r (wasm/set! dw (wasm/i32-load (wasm/+ d 16) :memory data)))   ;; the DISPLACED block (E1's report)
          (wasm/drop (free_block_off e))
          (wasm/drop (free_block_off n))
+         (wasm/drop (free_block_off d))
          (wasm/when r (wasm/drop (retire_epoch_inc)))
+         ;; D57 E6: on a win release the DISPLACED block, never `old`. The old == new arm too: it took no hold for
+         ;; `new`, and a win against a content-equal stranger transfers the slot's hold from the stranger -- exactly
+         ;; one drop of the displaced word, and only when it differs from old.
          (wasm/when (wasm/not= old new)
-           (wasm/if r (wasm/drop (tally_drop old)) (wasm/drop (tally_drop new))))
+           (wasm/if r (wasm/drop (tally_drop dw)) (wasm/drop (tally_drop new))))
+         (wasm/when (wasm/= old new)
+           (wasm/when r (wasm/when (wasm/not= dw old) (wasm/drop (tally_drop dw)))))
          r))
-
      ;; the atom's current value as tally_atom_value answers it, read as ONE word under the atom's seqlock (atom.vs
      ;; atom_deref's protocol over the slot's INNER_OFFSET alone): no 64-B staging block allocated and freed per read — a
      ;; registry's every lookup reads it. The caller pins. A writer wedged holding WIP past ATOM_DEREF_RETRY_CAP traps
@@ -1964,7 +2795,27 @@
                s :- :i32 0
                n :- :i32 0
                k :- :i32 0
-               nx :- :i32 0]
+               nx :- :i32 0
+               tail :- :i32 0
+               head :- :i32 0]
+         ;; D59: this thread's pending chain is spliced onto the shared stack before anything is thrown
+         ;; away — the chain's tail is linked to the old head, then one CAS publishes the chain; a lost CAS
+         ;; re-reads the head and re-links. The next flush on any thread drains it (tl_zp_drain). This is
+         ;; the tally's one teardown funnel: a chain changes owners here or in a drain, nowhere else
+         (wasm/when (wasm/not= (wasm/global-get ThreadUnsafe_TALLY_PEND) 0)
+           (wasm/set! tail (wasm/global-get ThreadUnsafe_TALLY_PEND))
+           (wasm/block wd
+             (wasm/loop wl
+               (wasm/br-if wd (wasm/zero? (wasm/i32-load tail :memory data)))
+               (wasm/set! tail (wasm/i32-load tail :memory data))
+               (wasm/br wl)))
+           (wasm/block xd
+             (wasm/loop xl
+               (wasm/set! head (wasm/atomic-load :i32 (wasm/global-get TALLY_ZP_HEAD_OFF)))
+               (wasm/i32-store tail head :memory data)
+               (wasm/br-if xd (wasm/= (wasm/atomic-rmw-cas :i32 (wasm/global-get TALLY_ZP_HEAD_OFF) head (wasm/global-get ThreadUnsafe_TALLY_PEND)) head))
+               (wasm/br xl)))
+           (wasm/global-set ThreadUnsafe_TALLY_PEND 0))
          ;; the stages: each staged chunk, then the stage
          (wasm/set! k 0)
          (wasm/block sd
@@ -2056,13 +2907,100 @@
        (wasm/when (tl_keep_skip v) (wasm/return v))
        (tl_scope_mat_cur)
        (tl_keep_in (wasm/global-get ThreadUnsafe_TALLY_SCOPE) v))
+     ;; D58 MOVE 3 (E9): the strict keep -- 1 kept / 0 REFUSED, the refusal threaded out instead of swallowed.
+     ;; The dedupe arms (skip / inline value already v / newest slot already v / the run scope's KEPT bit) answer
+     ;; 1 WITHOUT a new hold, justified by the pairing invariant (a recorded slot owns exactly one count unit
+     ;; from its recording hold until it is unrecorded at scope close, so count >= 1 stands and the flush's
+     ;; claim CAS cannot fire). As defence in depth each dedupe arm validates the count word once and TRAPS on
+     ;; 0 or CDEAD -- a pairing break announces itself instead of silently serving an unprotected value.
+     (wasm/defn- tl_keep_validate [v]
+       (wasm/let [d :- :i32 (tl_desc v)
+               c :- :i32 0]
+         (wasm/when (wasm/not= d 0)
+           (wasm/set! c (tl_count_word d))
+           (wasm/when (wasm/bit-or (wasm/zero? c) (wasm/= c (wasm/global-get TALLY_CDEAD)))
+             (wasm/unreachable)))
+         1))
+     (wasm/defn- tl_keep_run_strict [v]
+       (wasm/let [d :- :i32 (tl_desc v)]
+         (wasm/when (wasm/zero? d) (wasm/return 1))
+         (wasm/when (wasm/= (tl_count_word d) (wasm/global-get TALLY_CPERM)) (wasm/return 1))
+         (wasm/when (wasm/= (alloc_kstat_block_free v) 1) (wasm/return 0))   ;; dangling: nothing kept
+         (wasm/when (tl_set_flag d (wasm/global-get TALLY_F_KEPT))
+           (wasm/drop (tl_keep_validate v))
+           (wasm/return 1))
+         (wasm/if (wasm/zero? (tally_hold v))
+           (wasm/do (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_KEPT))) 0)
+           1)))
+     (wasm/defn- tl_keep_in_strict [s v]
+       (wasm/let [f :- :i32 0
+               n :- :i32 0
+               nf :- :i32 0]
+         (wasm/when (wasm/zero? s) (wasm/return (tl_keep_run_strict v)))
+         (wasm/when (tl_keep_skip v) (wasm/return 1))
+         (wasm/set! f (wasm/i32-load s :memory data))
+         (wasm/when (wasm/zero? f)
+           (wasm/return (wasm/if (wasm/zero? (tally_hold v))
+                          0
+                          (wasm/do (wasm/i32-store s (wasm/global-get TALLY_KEEP_INLINE) :memory data)
+                                   (wasm/i32-store (wasm/+ s 16) v :memory data)
+                                   1))))
+         (wasm/when (wasm/= f (wasm/global-get TALLY_KEEP_INLINE))
+           (wasm/if (wasm/= (wasm/i32-load (wasm/+ s 16) :memory data) v)
+             (wasm/do (wasm/drop (tl_keep_validate v)) (wasm/return 1))
+             (wasm/do
+               (wasm/when (wasm/zero? (tally_hold v)) (wasm/return 0))
+               (wasm/set! nf (tl_keep_block 0))
+               (wasm/drop (tally_hold nf))
+               (wasm/i32-store (wasm/+ nf 16) 1 :memory data)
+               (wasm/i32-store (wasm/+ (wasm/+ nf 24) 0) (wasm/i32-load (wasm/+ s 16) :memory data) :memory data)
+               (wasm/i32-store (wasm/+ (wasm/+ nf 24) 4) v :memory data)
+               (wasm/i32-store (wasm/+ nf 16) 2 :memory data)
+               (wasm/i32-store s nf :memory data)
+               (wasm/i32-store (wasm/+ s 16) 0 :memory data)
+               (wasm/return 1))))
+         (wasm/set! n (wasm/i32-load (wasm/+ f 16) :memory data))
+         (wasm/when (wasm/> n 0)
+           (wasm/when (wasm/= (wasm/i32-load (wasm/+ (wasm/+ f 24) (wasm/shl (wasm/- n 1) 2)) :memory data) v)
+             (wasm/drop (tl_keep_validate v))
+             (wasm/return 1)))
+         (wasm/when (wasm/zero? (tally_hold v)) (wasm/return 0))
+         (wasm/when (wasm/>=u n (wasm/i32-load (wasm/+ f 20) :memory data))
+           (wasm/set! nf (tl_keep_block f))
+           (wasm/drop (tally_hold nf))
+           (wasm/drop (tally_drop f))
+           (wasm/i32-store s nf :memory data)
+           (wasm/set! f nf)
+           (wasm/set! n 1))
+         (wasm/i32-store (wasm/+ (wasm/+ f 24) (wasm/shl n 2)) v :memory data)
+         (wasm/i32-store (wasm/+ f 16) (wasm/+ n 1) :memory data)
+         1))
+     (wasm/defn tally_scope_keep_strict {:export true} [v]
+       (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_DEPTH)) (wasm/return (tl_keep_run_strict v)))
+       (wasm/when (tl_keep_skip v) (wasm/return 1))
+       (tl_scope_mat_cur)
+       (tl_keep_in_strict (wasm/global-get ThreadUnsafe_TALLY_SCOPE) v))
+     ;; the handout, strict (E9/E11): inside the writer's pin the pin keeps it (1, nothing recorded); outside,
+     ;; the strict keep's answer.
+     (wasm/defn tally_handout_strict {:export true} [v]
+       (wasm/if (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_PINS))
+         (tally_scope_keep_strict v)
+         1))
 
      ;; a value no scope need keep: no block, or a PERMANENT one (its count all ones: a table's, a cache's, an interned
      ;; literal — never freed). MEASURED (L24 R6): 46,684,738 of 47,283,856 keeps of a block in one window were of these
      (wasm/defn- tl_keep_skip [v]
        (wasm/let [d :- :i32 (tl_desc v)]   ;; once: tl_is_block is this same descriptor's existence
          (wasm/when (wasm/zero? d) (wasm/return 1))
-         (wasm/= (tl_count_word d) (wasm/global-get TALLY_CPERM))))
+         ;; THE SPIKE, U1_DERIVE set (header-map.vs U1_OFF 972): 22f1b1c132^ tally.vs:2083, the count read with its own
+         ;; page derivation; clear (the default): Unit 1's, one plain load added
+         (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
+           (wasm/= (tl_count_word d) (wasm/global-get TALLY_CPERM))
+           (tl_keep_skip_dn d (tl_dn d)))))
+     ;; the same with the block's descriptor d (non-zero) and its geometry n in hand (T1 item 5: the close path derives
+     ;; them once, tally_scope_close)
+     (wasm/defn- tl_keep_skip_dn [d n]
+       (wasm/= (tl_count_word_n d n) (wasm/global-get TALLY_CPERM)))
 
      ;; THE RUN'S SCOPE: no scope open on the thread is the run itself (a compile, a program's top level, a REPL's), which
      ;; never tosses. It keeps a block by HOLDING it once — the run-kept bit says it already has — and never lets go, so a
@@ -2137,6 +3075,57 @@
          (wasm/i32-store (wasm/+ f 16) (wasm/+ n 1) :memory data)
          v))
 
+     ;; THE HANDOVER (1BRC Unit 1, PLANS.md Area 2 Option C merged with tally T2): scope s keeps v with the CALLER'S hold —
+     ;; tl_keep_in's body with no tally_hold of v. The caller (tally_scope_close) already holds v once and has already
+     ;; asked tl_keep_skip. Answers 1 when that hold is now recorded (v's slot owns it: the inline word, a promoted block's
+     ;; slot 1, an appended slot), 0 when the caller must drop it: s 0 (the run's scope, which keeps by its own hold or its
+     ;; KEPT bit — tl_keep_run), the inline value already v, the newest slot already v. There is no refusal arm: v is held,
+     ;; so tl_keep_in's two refused-hold tests have no counterpart here, and every branch either records v or answers 0.
+     ;; The new keep block's own hold (tally_hold nf, the thread's) stays as in tl_keep_in: a fresh quiet block is never
+     ;; refused (not CDEAD, not free); were it ever refused, v stays recorded in it — a leak, never a free of v under the
+     ;; form that returns it (rule 12: leak over use-after-free). Counts: today's close is +1 (its hold), +1 (the keep's),
+     ;; -1 (its drop); this is +1 recorded — the same at every quiescent point and never lower at any instant
+     (wasm/defn- tl_keep_in_owned [s v]
+       (wasm/let [f :- :i32 0
+               n :- :i32 0
+               nf :- :i32 0]
+         (wasm/when (wasm/zero? s)
+           (wasm/drop (tl_keep_run v))
+           (wasm/return 0))
+         (wasm/set! f (wasm/i32-load s :memory data))
+         (wasm/when (wasm/zero? f)
+           ;; D7-32: the scope's first keep, inline — v's hold is the caller's
+           (wasm/i32-store s (wasm/global-get TALLY_KEEP_INLINE) :memory data)
+           (wasm/i32-store (wasm/+ s 16) v :memory data)
+           (wasm/return 1))
+         (wasm/when (wasm/= f (wasm/global-get TALLY_KEEP_INLINE))
+           (wasm/when (wasm/= (wasm/i32-load (wasm/+ s 16) :memory data) v) (wasm/return 0))
+           ;; a SECOND distinct value: promote, the inline value carried into slot 0 exactly once, v into slot 1
+           (wasm/set! nf (tl_keep_block 0))
+           (wasm/drop (tally_hold nf))              ;; the thread's hold of the new block (its slots not yet written: none held)
+           (wasm/i32-store (wasm/+ nf 16) 1 :memory data)
+           (wasm/i32-store (wasm/+ nf 24) (wasm/i32-load (wasm/+ s 16) :memory data) :memory data)
+           (wasm/i32-store (wasm/+ nf 28) v :memory data)
+           (wasm/i32-store (wasm/+ nf 16) 2 :memory data)
+           (wasm/i32-store s nf :memory data)
+           (wasm/i32-store (wasm/+ s 16) 0 :memory data)
+           (wasm/return 1))
+         ;; a keep BLOCK: dedupe against the newest, then append / chain a full block, as tl_keep_in
+         (wasm/set! n (wasm/i32-load (wasm/+ f 16) :memory data))
+         (wasm/when (wasm/> n 0)
+           (wasm/when (wasm/= (wasm/i32-load (wasm/+ (wasm/+ f 24) (wasm/shl (wasm/- n 1) 2)) :memory data) v)
+             (wasm/return 0)))
+         (wasm/when (wasm/>=u n (wasm/i32-load (wasm/+ f 20) :memory data))
+           (wasm/set! nf (tl_keep_block f))
+           (wasm/drop (tally_hold nf))
+           (wasm/drop (tally_drop f))
+           (wasm/i32-store s nf :memory data)
+           (wasm/set! f nf)
+           (wasm/set! n 1))
+         (wasm/i32-store (wasm/+ (wasm/+ f 24) (wasm/shl n 2)) v :memory data)
+         (wasm/i32-store (wasm/+ f 16) (wasm/+ n 1) :memory data)
+         1))
+
      ;; L24 K7 (2026-10-24): scope s's keep slot j holds v, replacing what it held (v held, the old dropped) — A LOOP'S
      ;; CARRY: the emitter opens a carry scope around a loop whose locals carry slab offsets and keeps each carried value
      ;; at its own slot, replaced at every recur; the carry scope's toss — the loop's value leaf, or a throw's pop
@@ -2202,7 +3191,7 @@
      ;; leaked. L24 R6, THE LAZY SCOPE: the handle is the scope's depth d. The scopes at d and above close — the open depth is d-1
      ;; again; the materialized ones among them (the innermost materialized scopes whose depth is d or more) have their logs
      ;; closed LOST down to the lowest one's marker, and each is freed (tl_free_private: its record, the values
-     ;; it kept dropped), then the flush. A toss of scopes that never materialized is two global writes. A depth not open
+     ;; it kept dropped), then the flush when tl_toss_flush_due says so (1BRC Unit 1). A toss of scopes that never materialized is two global writes. A depth not open
      ;; (a caller's error, a second toss) pops nothing
      (wasm/defn tally_scope_toss {:export true} [d]
        (wasm/let [low :- :i32 0
@@ -2245,7 +3234,19 @@
            (tl_frame_pop_to low)
            (wasm/global-set ThreadUnsafe_TALLY_SCOPE p)
            (wasm/global-set ThreadUnsafe_TALLY_SDEPTH (wasm/if (wasm/zero? p) 0 (tl_scope_depth p)))
-           (wasm/set! freed (tally_flush)))
+           ;; THE TOSS'S FLUSH GATE (1BRC Unit 1, PLANS.md Area 2 Option A): the flush when tl_toss_flush_due says so (the
+           ;; default, strict: whenever this thread has a zero waiting); otherwise its zeros stay queued for a later one.
+           ;; THE SPIKE: with U1_FLUSHGATE set in U1_OFF (VS_U1_OFF=flushgate) the gate is never asked and every
+           ;; materialized toss flushes, the pre-Unit-1 toss exactly (22f1b1c132^ tally.vs:2266 `(wasm/set! freed
+           ;; (tally_flush))`). The read is one plain load of the boot-written mode line (header-map.vs 972) per
+           ;; materialized toss; the wasm/if evaluates tl_toss_flush_due only on the ON arm, so OFF pays no gate. The
+           ;; mask is fixed for the run (boot.vs enc-policy!, before the first form and any worker), so a toss never
+           ;; changes mode while zeros queued under the other mode wait: either mode leaves only queued blocks behind,
+           ;; and the next advancing flush (or another thread's) serves them through tl_flush_round's checks unchanged
+           (wasm/when (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_FLUSHGATE))
+                               1
+                               (tl_toss_flush_due d))
+             (wasm/set! freed (tally_flush))))
          (wasm/global-set ThreadUnsafe_TALLY_DEPTH (wasm/- d 1))
          freed))
 
@@ -2264,7 +3265,7 @@
            (wasm/return 0))
          (wasm/set! wl (tl_edges b 0 (wasm/global-get TALLY_DROP)))
          (wasm/drop (free_block_off b))
-         (tl_cnt (wasm/global-get TALLY_CNT_FREED_OFF) 1)
+         (tl_cnt_ad (wasm/global-get TALLY_CNT_FREED_OFF) 1)   ;; T1 item 7: the private free's FREED is an armed counter (THE SPIKE: always counted under U1_DERIVE OFF)
          (wasm/block done
            (wasm/loop step
              (wasm/br-if done (wasm/zero? wl))
@@ -2281,9 +3282,15 @@
          1))
 
      ;; d's block held once, never queued: claimed (1 -> TALLY_CDEAD) — 1 when claimed
+     ;; THE SPIKE, U1_DERIVE set (header-map.vs U1_OFF 972): 22f1b1c132^ tally.vs:2302-2304, a page derivation per access;
+     ;; clear (the default): Unit 1's below, one plain load added before its let (so OFF never pays tl_dn)
      (wasm/defn- tl_claim_private [d]
-       (wasm/when (wasm/not= (wasm/bit-and (tl_word d) (wasm/global-get TALLY_F_QUEUED)) 0) (wasm/return 0))
-       (wasm/= (tl_ccas d 1 (wasm/global-get TALLY_CDEAD)) 1))
+       (wasm/when (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
+         (wasm/when (wasm/not= (wasm/bit-and (tl_word d) (wasm/global-get TALLY_F_QUEUED)) 0) (wasm/return 0))
+         (wasm/return (wasm/= (tl_ccas d 1 (wasm/global-get TALLY_CDEAD)) 1)))
+       (wasm/let [n :- :i32 (tl_dn d)]   ;; T1: the page geometry once for both accesses
+         (wasm/when (wasm/not= (wasm/bit-and (tl_word_n d n) (wasm/global-get TALLY_F_QUEUED)) 0) (wasm/return 0))
+         (wasm/= (tl_ccas_n d n 1 (wasm/global-get TALLY_CDEAD)) 1)))
 
      ;; THE CLOSE (L24 K1): the form's value v is kept into s's PARENT scope (the deref: "the return from that form is like
      ;; derefing that form"), then s is tossed — what the form allocated and no holder took is freed, v stays. Answers v.
@@ -2293,15 +3300,107 @@
      ;; the toss (its log's close leaves a held block alone), kept by the scope open after it (the parent, materialized
      ;; then if it must keep v), and the hold given back — the same counts as keeping first. A value no scope need keep
      ;; (a scalar, a permanent block) costs the toss alone
+     ;; 1BRC Unit 1, THE HANDOVER (PLANS.md Area 2 Option C merged with tally T2, and T1 item 5's close-path derive-once):
+     ;;   - v's descriptor and geometry are derived ONCE (tl_desc, tl_dn) for the skip test, the hold and the final drop:
+     ;;     before, tl_keep_skip ran three times (here, tally_scope_keep, tl_keep_in) and tl_desc four;
+     ;;   - DETACH (T2): when the closing scope is the innermost MATERIALIZED one (SDEPTH = d and the frame at
+     ;;     ThreadUnsafe_TALLY_SCOPE has depth d) and that frame itself keeps v — its inline word is v, or its keep block's
+     ;;     newest slot is v (never slot 0 of a CHAINED block: that is the block it replaced) — the slot is cleared (the
+     ;;     inline word 0 / the block's n one lower) BEFORE the toss's log close and its keep-block free, and its count IS
+     ;;     the close's hold: no new hold. The toss then never reaches v through the frame (no double drop); an older slot
+     ;;     still naming v drops its own count as before;
+     ;;   - otherwise the hold as before; REFUSED (h 0): today's path exactly — the toss, then tally_scope_keep, which tries
+     ;;     the hold again, and no drop (kernel_direct_refused_hold.py h3: unheld +2, unchanged);
+     ;;   - after the toss: depth 0 — tl_keep_run (it keeps by its own hold or the KEPT bit) and the hold dropped, as
+     ;;     before; else the open scope materialized and tl_keep_in_owned records v WITH this hold, or answers 0 (already
+     ;;     kept) and the hold is dropped.
+     ;; Counts: the same as before at the close's end on every path, and never lower at any instant, so no other thread's
+     ;; still-zero CAS can newly succeed. Frames, keep blocks and depths are this thread's (ThreadUnsafe_*); every count
+     ;; change is the same atomic as before
+     ;; THE SPIKE (1BRC Unit 1 leave-one-out, operator 2026-11-05; header-map.vs U1_OFF 972): with U1_HANDOVER set in
+     ;; U1_OFF (VS_U1_OFF=handover) the close runs the pre-Unit-1 body, verbatim from 22f1b1c132^ tally.vs:2314-2323:
+     ;; tl_keep_skip, a separate hold of v, the toss, tally_scope_keep (which holds v again for the parent's keep), the
+     ;; drop of the close's hold — no detach, no tl_keep_in_owned, no close-path _d. ON (the bit clear, the default) runs
+     ;; Unit 1's body below unchanged; its only added cost is this one plain load of the boot-written mode line (vd's
+     ;; tl_desc moved from the let's initializer to the first statement after the test: the same one call). The mask is
+     ;; fixed for the run (boot.vs enc-policy! writes it before the first top-level form and before any worker; nothing
+     ;; writes it after), so every close of the run, on every thread, takes one arm. Neither arm leaves a state the other
+     ;; could not read anyway: both end with v recorded once in the open scope's inline word or keep block (tl_keep_in /
+     ;; tl_keep_in_owned write the same D7-32 layout; tl_keep_block, unchanged by Unit 1, writes TALLY_KEEP_FIRST_CAP into
+     ;; every first block), and both end with the same counts
      (wasm/defn tally_scope_close {:export true} [d v]
-       (wasm/let [h :- :i32 0]
-         (wasm/when (tl_keep_skip v)
+       (wasm/let [h :- :i32 0
+               vd :- :i32 0
+               vn :- :i32 0
+               s :- :i32 0
+               f :- :i32 0
+               n :- :i32 0
+               m :- :i32 0]
+         ;; the U1_OFF mask, ONE plain load per close: the handover's test here and U1_DERIVE's two choices below (the
+         ;; hold, tl_hold_d or tl_hold_d_u0; the drop, tl_drop_yd or tl_drop_yd_u0) read this local, not the line again
+         (wasm/set! m (wasm/i32-load (wasm/global-get U1_OFF) :memory data))
+         (wasm/when (wasm/bit-and m (wasm/global-get U1_HANDOVER))
+           ;; OFF: 22f1b1c132^'s tally_scope_close body, as it was
+           (wasm/when (tl_keep_skip v)
+             (wasm/drop (tally_scope_toss d))
+             (wasm/return v))
+           (wasm/set! h (tally_hold v))   ;; 0 when refused (THE REFUSED HOLD): no hold to give back below
+           (wasm/drop (tally_scope_toss d))
+           (wasm/drop (tally_scope_keep v))
+           (wasm/when h (wasm/drop (tally_drop v)))
+           (wasm/return v))
+         (wasm/set! vd (tl_desc v))
+         (wasm/when (wasm/zero? vd)
            (wasm/drop (tally_scope_toss d))
            (wasm/return v))
-         (wasm/set! h (tally_hold v))   ;; 0 when refused (THE REFUSED HOLD): no hold to give back below
+         (wasm/set! vn (tl_dn vd))
+         (wasm/when (tl_keep_skip_dn vd vn)
+           (wasm/drop (tally_scope_toss d))
+           (wasm/return v))
+         ;; DETACH (T2), before tl_close_to and before the keep block's free (both inside the toss)
+         (wasm/set! s (wasm/global-get ThreadUnsafe_TALLY_SCOPE))
+         (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>= d 1) (wasm/not= s 0))
+                                  (wasm/bit-and (wasm/= (wasm/global-get ThreadUnsafe_TALLY_SDEPTH) d)
+                                                (wasm/= (tl_scope_depth s) d)))
+           (wasm/set! f (wasm/i32-load s :memory data))
+           (wasm/if (wasm/= f (wasm/global-get TALLY_KEEP_INLINE))
+             (wasm/when (wasm/= (wasm/i32-load (wasm/+ s 16) :memory data) v)
+               (wasm/i32-store s 0 :memory data)
+               (wasm/i32-store (wasm/+ s 16) 0 :memory data)
+               (wasm/set! h 1))
+             (wasm/when (wasm/not= f 0)
+               (wasm/set! n (wasm/i32-load (wasm/+ f 16) :memory data))
+               (wasm/when (wasm/>u n 0)
+                 (wasm/when (wasm/= (wasm/i32-load (wasm/+ (wasm/+ f 24) (wasm/shl (wasm/- n 1) 2)) :memory data) v)
+                   (wasm/when (wasm/bit-or (wasm/>u n 1)
+                                           (wasm/= (wasm/i32-load (wasm/+ f 20) :memory data) (wasm/global-get TALLY_KEEP_FIRST_CAP)))
+                     (wasm/i32-store (wasm/+ f 16) (wasm/- n 1) :memory data)
+                     (wasm/set! h 1)))))))
+         ;; THE SPIKE, U1_DERIVE (m): set -> 22f1b1c132^'s hold body on the close's one descriptor (tl_hold_d_u0: per-field
+         ;; derivation, the free check always, the full push filter, always-counted stats); clear -> Unit 1's tl_hold_d.
+         ;; The shared vd is T1 item 5's, the handover's share, so it stays in both
+         (wasm/when (wasm/zero? h)
+           (wasm/set! h (wasm/if (wasm/bit-and m (wasm/global-get U1_DERIVE))
+                          (tl_hold_d_u0 v vd)
+                          (tl_hold_d v vd))))   ;; 0 when refused (THE REFUSED HOLD)
+         (wasm/when (wasm/zero? h)
+           ;; THE REFUSED HOLD: today's path — the toss, the keep's own (refused again) hold attempt, no drop
+           (wasm/drop (tally_scope_toss d))
+           (wasm/drop (tally_scope_keep v))
+           (wasm/return v))
          (wasm/drop (tally_scope_toss d))
-         (wasm/drop (tally_scope_keep v))
-         (wasm/when h (wasm/drop (tally_drop v)))
+         (wasm/if (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_DEPTH))
+           ;; THE SPIKE, U1_DERIVE (m): set -> tl_drop_yd_u0 (22f1b1c132^'s drop on the close's one descriptor); clear ->
+           ;; Unit 1's tl_drop_yd, unchanged
+           (wasm/do (wasm/drop (tl_keep_run v))
+                    (wasm/drop (wasm/if (wasm/bit-and m (wasm/global-get U1_DERIVE))
+                                 (tl_drop_yd_u0 v vd)
+                                 (tl_drop_yd v vd vn))))
+           (wasm/do (tl_scope_mat_cur)
+                    (wasm/when (wasm/zero? (tl_keep_in_owned (wasm/global-get ThreadUnsafe_TALLY_SCOPE) v))
+                      (wasm/drop (wasm/if (wasm/bit-and m (wasm/global-get U1_DERIVE))
+                                   (tl_drop_yd_u0 v vd)
+                                   (tl_drop_yd v vd vn))))))
          v))
 
      ;; a deref: pinned only until the value is kept by the open scope (one operation, never the scope's life)
@@ -2486,7 +3585,9 @@
 
      ;; fourteen i32 at out: holds · drops · zeros · taken back · freed · overflow · unheld · lost-attempt frees ·
      ;; unknown kinds · made counted · forgotten · flush rounds · table entries (0: there is no count table — every count
-     ;; is on its block's descriptor) · queue entries
+     ;; is on its block's descriptor) · queue entries. T1 item 7: holds, drops, zeros, taken back, made counted, forgotten,
+     ;; flush rounds and the private free's share of freed advance only while tally_stats_arm armed them (0 otherwise);
+     ;; overflow, unheld, lost-attempt frees, unknown kinds and the flush round's freed always do
      (wasm/defn tally_stats {:export true} [out]
        (wasm/let [i :- :i32 0]
          (wasm/block d
@@ -2499,6 +3600,27 @@
          (wasm/i32-store (wasm/+ out 48) 0 :memory data)
          (wasm/i32-store (wasm/+ out 52) (wasm/bit-and (wasm/atomic-load :i32 (wasm/global-get TALLY_ZQ_N_OFF)) (wasm/global-get TALLY_LOW31)) :memory data)
          1))
+
+     ;; THE SWITCHES' readout (1BRC Unit 1; header-map.vs rows 896..975) — OBSERVATION ONLY, eleven i32 at out, every one
+     ;; written: the flush mode (0 strict · 1 batched) · T · the EEK mode (0 draw · 1 skip while the keystream is off) ·
+     ;; advancing flush calls · of them, calls that freed nothing · eek_issue calls · eek_pool_fill calls · ring-wrap
+     ;; (ACTIVE/DRAINING) branch entries · of them, returns with no key · key draws skipped · THE SPIKE's U1_OFF mask
+     ;; (lazy 1 · flushgate 2 · handover 4 · logstage 8 · derive 16; a set bit: that item OFF for the run). Its one
+     ;; caller, program_runtime.vs rk_tally, writes it at +56 of a class-5 (128-B) block: 56 + 44 = 100 B fits. A separate export, not more
+     ;; words of tally_stats: boot.vs's U row and the kernel rigs give tally_stats a 64-B (16-word) record
+     (wasm/defn tally_knobs {:export true} [out]
+       (wasm/i32-store out (wasm/atomic-load :i32 (wasm/global-get TALLY_FLUSH_MODE_OFF)) :memory data)
+       (wasm/i32-store (wasm/+ out 4) (wasm/atomic-load :i32 (wasm/global-get TALLY_FLUSH_T_OFF)) :memory data)
+       (wasm/i32-store (wasm/+ out 8) (wasm/atomic-load :i32 968) :memory data)     ;; EEK_MODE_OFF (program_runtime.vs's)
+       (wasm/i32-store (wasm/+ out 12) (wasm/atomic-load :i32 (wasm/global-get TALLY_CNT_FLUSH_CALLS_OFF)) :memory data)
+       (wasm/i32-store (wasm/+ out 16) (wasm/atomic-load :i32 (wasm/global-get TALLY_CNT_FLUSH_EMPTY_OFF)) :memory data)
+       (wasm/i32-store (wasm/+ out 20) (wasm/atomic-load :i32 904) :memory data)    ;; EEK_CNT_ISSUE_OFF
+       (wasm/i32-store (wasm/+ out 24) (wasm/atomic-load :i32 908) :memory data)    ;; EEK_CNT_FILL_OFF (enc.vs's)
+       (wasm/i32-store (wasm/+ out 28) (wasm/atomic-load :i32 912) :memory data)    ;; EEK_CNT_RING_BUSY_OFF
+       (wasm/i32-store (wasm/+ out 32) (wasm/atomic-load :i32 916) :memory data)    ;; EEK_CNT_NOKEY_OFF
+       (wasm/i32-store (wasm/+ out 36) (wasm/atomic-load :i32 920) :memory data)    ;; EEK_CNT_SKIPPED_OFF
+       (wasm/i32-store (wasm/+ out 40) (wasm/atomic-load :i32 (wasm/global-get U1_OFF)) :memory data)
+       1)
 
      ;; THE LOG CENSUS — OBSERVATION ONLY (the session's `census` rows): the innermost open log's entries whose logged bit is
      ;; still set, classified as its close will see them — out @0 entries, @4 counted (a holder took it: it stays), @8

@@ -1,0 +1,32 @@
+vs-record 1
+name java.lang.Boolean/__form14
+source src/java/lang/Boolean.vs
+span sha256:a16ac0f05ad0963f5c1f8dbf141cc1b350f26899d930a08652ceeae1c5a618df 485
+module meta meta.wasm sha256:559c986ecfdc0a2a2c97864718e77e5e6f0fd88f339bc2a5d445ab24caec1c03 904 kind=0
+leaf meta 0 "java.lang.Boolean"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Object"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.io.Serializable"
+leaf meta 5 "java.lang.Comparable"
+leaf meta 6 "\x02:ctor"
+leaf meta 7 "clo-09fc3c4b5da954fa"
+leaf meta 8 "\x02:methods"
+leaf meta 9 "booleanValue"
+leaf meta 10 "clo-3ef319f67bfac53d"
+leaf meta 11 "compareTo"
+leaf meta 12 "clo-24e33ad5f3eea151"
+leaf meta 13 "equals"
+leaf meta 14 "clo-20e472608c65fb36"
+leaf meta 15 "hashCode"
+leaf meta 16 "clo-3a83a7de1bd9ec37"
+leaf meta 17 "toString"
+leaf meta 18 "clo-ef97fe2fc758632a"
+leaf meta 19 "vs.core/rt-kvmap-own"
+leaf meta 20 "vs.interop/register-class!"
+inline java.lang.Boolean/compare-booleans
+inline java.lang.Boolean/hashCode
+inline java.lang.Boolean/parseBoolean
+inline java.lang.Boolean/toString
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

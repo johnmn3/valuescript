@@ -2,8 +2,9 @@ vs-record 1
 name vs.compiler-utils/vec-form?
 source src/vs/compiler_utils.vs
 span sha256:84cb2d2e2c75ad5567b16be5073aea96b13d565db284acaff859990cdc75e70e 186
+order 17
 module fn fn.wasm sha256:ecfb6778610a9940145fd9c46e9d19de8100c934e0c6a68b8549d35daca3ccb3 574 kind=1
 leaf fn 0 "vector?"
 leaf fn 1 "vs.form-runtime/isVector"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

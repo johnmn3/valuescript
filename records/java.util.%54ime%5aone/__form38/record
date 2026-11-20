@@ -1,0 +1,55 @@
+vs-record 1
+name java.util.TimeZone/__form38
+source src/java/util/TimeZone.vs
+span sha256:13f1154a5cd518adfa7c8768f71f9147b114c4d89b4dda07b6dd9d7170865f44 2206
+module meta meta.wasm sha256:0bdb5e93077fde1af1086257c25206616f42b115f98b9d7ba262aaefc5b89897 1581 kind=0
+leaf meta 0 "java.util.TimeZone"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "java.io.Serializable"
+leaf meta 6 "java.lang.Cloneable"
+leaf meta 7 "getID"
+leaf meta 8 "clo-cb6470df1ef74b21"
+leaf meta 9 "getRawOffset"
+leaf meta 10 "clo-8de0cbc107876cea"
+leaf meta 11 "getDSTSavings"
+leaf meta 12 "clo-d4c5f3e82332274f"
+leaf meta 13 "useDaylightTime"
+leaf meta 14 "clo-c291528c489b4c4b"
+leaf meta 15 "observesDaylightTime"
+leaf meta 16 "getOffset"
+leaf meta 17 "clo-a1ba054184837c08"
+leaf meta 18 "clo-5af472d927974ddb"
+leaf meta 19 "cons"
+leaf meta 20 "make-arity-fn"
+leaf meta 21 "inDaylightTime"
+leaf meta 22 "clo-b79257c2f0adbf50"
+leaf meta 23 "hasSameRules"
+leaf meta 24 "clo-6c64497efa30116e"
+leaf meta 25 "getDisplayName"
+leaf meta 26 "clo-1c9aa7b1eafa7109"
+leaf meta 27 "clo-77db58c728ef0084"
+leaf meta 28 "clo-93c16c6bb8687965"
+leaf meta 29 "clo-06d181834e59acfa"
+leaf meta 30 "toZoneId"
+leaf meta 31 "clo-c59d8ec286b67738"
+leaf meta 32 "clone"
+leaf meta 33 "clo-3ef319f67bfac53d"
+leaf meta 34 "equals"
+leaf meta 35 "clo-ace59c53e86c727e"
+leaf meta 36 "hashCode"
+leaf meta 37 "clo-32017cebf4082429"
+leaf meta 38 "toString"
+leaf meta 39 "clo-b263ec96787b6e19"
+leaf meta 40 "vs.core/rt-kvmap-own"
+leaf meta 41 "zipmap"
+leaf meta 42 "vs.interop/register-class!"
+inline java.util.TimeZone/-days-from-civil
+inline java.util.TimeZone/-info
+inline java.util.TimeZone/-name
+inline java.util.TimeZone/-offset-at
+inline vs.interop/throw!
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

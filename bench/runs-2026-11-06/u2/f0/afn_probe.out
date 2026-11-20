@@ -1,0 +1,5 @@
+ANSWERS multi 0 7 5 as-a-value 0 7 5 fn? true
+ROW local-fn-value n=1000000 result=1000000 ns/call=1644
+ROW multi-arity-defn n=1000000 result=1000000 ns/call=1638
+ROW plus n=1000000 result=1000000 ns/call=1423
+DONE

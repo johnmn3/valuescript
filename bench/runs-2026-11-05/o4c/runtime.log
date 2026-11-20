@@ -1,0 +1,2 @@
+KERNEL-MODULE runtime: K1 (KERNEL_KEYSTREAM=1: the cut's input, lowered to the ks.vs shims)
+KERNEL-MODULE runtime: wrote src/vs/kernel/wasm/runtime.wasm (16263 B)

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.macros/-f1-t
+source src/vs/macros.vs
+span sha256:279f00742ab94b406d6ee2302cafe22500f29977e4c5e130c9241affddbb11e4 48
+order 296
+module fn fn.wasm sha256:e601658c31f14e0a8256ed15671e711dddaf66b0dc4e39b0a4f3b6f66f26405f 399 kind=1
+leaf fn 0 "__f"
+leaf fn 1 "str"
+leaf fn 2 "vs.reader-host/sym"
+inline vs.macros/-sym
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

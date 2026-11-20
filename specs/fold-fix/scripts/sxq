@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# sxq <file.vs | -e 'forms'> — send one request file to the serving session (SX_SPOOL), print its rows
+SP=${SX_SPOOL:-/home/user/build/impl/spool}
+n=$(ls "$SP" 2>/dev/null | grep -c '^req-[0-9]*\.vs$')
+if [ "$1" = "-e" ]; then printf '%s\n' "$2" > "$SP/req-$n.vs"; else cp "$1" "$SP/req-$n.vs"; fi
+: > "$SP/req-$n.vs.ready"
+timeout ${SXQ_WAIT:-16} bash -c "while [ ! -f '$SP/done-$n' ]; do sleep 0.2; done" || echo "SXQ: still running (out-$n.txt will hold the rows)"
+cat "$SP/out-$n.txt" 2>/dev/null | cut -c1-${SXQ_COLS:-400}

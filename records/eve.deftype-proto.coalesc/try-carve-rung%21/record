@@ -1,0 +1,77 @@
+vs-record 1
+name eve.deftype-proto.coalesc/try-carve-rung!
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:13e8e45307ce85508b40d5d272d7c85f74e2eff4cd00763f7666bd37222ab884 3120
+module meta meta.wasm sha256:90769403aca25990dbd2b802c2e45ec359057578fda819173980d60a43b99a5f 1276 kind=0
+module fn fn.wasm sha256:ad6f5e7626acbf8aee96c637c56f8fb00f5101568c7aa81c53e650de37eaf2d9 115097 kind=1 arity=70
+leaf meta 0 "eve.deftype-proto.coalesc/try-carve-rung!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01try-carve-rung!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Descriptor i is a candidate variable block: lock it, verify it is\x0a   still FREE, unflagged, and big enough, and carve exactly size as a\x0a   rung block \xe2\x80\x94 whole on an exact fit, by a split that must complete\x0a   on a remainder >= 32; a remainder in 1..31 or a split that cannot\x0a   complete is not a carve. Returns the data offset, or nil to keep\x0a   scanning; a lock we took is always released."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01region"
+leaf meta 12 "\x01dt-off"
+leaf meta 13 "\x01max-desc"
+leaf meta 14 "\x01i"
+leaf meta 15 "\x01size"
+leaf meta 16 "\x01field"
+leaf meta 17 "\x02:private"
+leaf meta 18 "zipmap"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.coalesc/DESC_STATUS"
+leaf fn 1 "lookup-value"
+leaf fn 2 "=="
+leaf fn 3 "eve.deftype-proto.coalesc/DESC_DATA_LENGTH"
+leaf fn 4 "eve.deftype-proto.coalesc/DESC_LOCK_OWNER"
+leaf fn 5 "eve.deftype-proto.coalesc/DESC_RESERVED"
+leaf fn 6 "eve.deftype-proto.coalesc/DESC_RESERVED2"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
+leaf fn 11 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
+leaf fn 12 "number?"
+leaf fn 13 "mmap/load-i32"
+leaf fn 14 "mmap/i32"
+leaf fn 15 "eve.mem/-load-i32"
+leaf fn 16 "eve.deftype-proto.coalesc/STATUS_FREE"
+leaf fn 17 "eve.deftype-proto.coalesc/RUNG_FIELD_MASK"
+leaf fn 18 "vs.core/num-long"
+leaf fn 19 "vs.core/num-band"
+leaf fn 20 "eve.deftype-proto.coalesc/RUNG_FIELD_SHIFT"
+leaf fn 21 "vs.core/num-shr"
+leaf fn 22 "vs.core/num-ulong"
+leaf fn 23 "vs.core/num-zero?"
+leaf fn 24 "vs.core/num-ge"
+leaf fn 25 "eve.deftype-proto.coalesc/LOCK_SENTINEL"
+leaf fn 26 "vs.core/num-bor"
+leaf fn 27 "vs.core/num-uint"
+leaf fn 28 "mmap/cas-i32!"
+leaf fn 29 "eve.mem/-cas-i32!"
+leaf fn 30 "vs.core/num-sub"
+leaf fn 31 "eve.deftype-proto.coalesc/mark-rung-allocated!"
+leaf fn 32 "eve.deftype-proto.coalesc/LOCK_CLEAR"
+leaf fn 33 "vs.core/rt-drop-own"
+leaf fn 34 "vs.core/num-inc"
+leaf fn 35 "vs.core/num-mod"
+leaf fn 36 "eve.deftype-proto.coalesc/STATUS_ZEROED_UNUSED"
+leaf fn 37 "vs.core/num-not-equals"
+leaf fn 38 "mmap/store-i32!"
+leaf fn 39 "mmap/i32!"
+leaf fn 40 "eve.mem/-store-i32!"
+inline eve.deftype-proto.coalesc/desc-load
+inline eve.deftype-proto.coalesc/desc-rung-field
+inline eve.deftype-proto.coalesc/desc-store!
+inline eve.deftype-proto.coalesc/find-zeroed-slot
+inline eve.deftype-proto.coalesc/try-lock!
+inline eve.deftype-proto.coalesc/unlock!
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

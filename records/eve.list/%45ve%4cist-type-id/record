@@ -1,0 +1,13 @@
+vs-record 1
+name eve.list/EveList-type-id
+source vendor/eve/src/eve/list.cljc
+span sha256:424bcb4c89dfac9057e780b02d0b041709a6f555447d721c032f4cd8c0148c9d 26
+module value value.wasm sha256:6b6e2ac000da72072ad0056730269ec0265582c9c8972e699bce16a4897d055c 462 kind=2
+module meta meta.wasm sha256:8b80f1df2f2302e2081dcaa2ee6657eda0e2bdb9682749643749db4c1128f23d 489 kind=0
+leaf value 0 "eve.list/EveList-type-id"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.list/EveList-type-id"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

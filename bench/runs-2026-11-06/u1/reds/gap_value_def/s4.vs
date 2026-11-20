@@ -1,0 +1,6 @@
+(defn g9 [] (neg? 5))
+(println "g" (pr-str (g9)))
+(defn h [x] (neg? x))
+(println "h" (pr-str (h 5)))
+(defn k [x] (< x 3))
+(println "k" (pr-str (k 5)))

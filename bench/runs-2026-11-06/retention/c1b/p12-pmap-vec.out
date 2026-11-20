@@ -1,0 +1,4 @@
+SNAP split regions 57 live-bytes 10671676 live (0 0 0 9308 50744 179 6 620 23 41 20 7 1722 34 40)
+SNAP after-pmap-vec regions 93 live-bytes 39514748 live (0 0 0 9320 50767 204 6 50678 26 40 22 7 1722 34 40)
+SNAP next-form regions 93 live-bytes 39516988 live (0 0 0 9322 50768 207 6 50681 26 40 22 7 1722 34 40)
+RESULT pmap-vec 50000

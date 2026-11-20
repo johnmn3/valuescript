@@ -1,0 +1,11 @@
+vs-record 1
+name eve.flat.chunk/-hoff
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:02fcdc64670d9a9b3b87d01b71ee3c1d410d933485f894d344aa7541221b5e05 48
+order 1009231
+module fn fn.wasm sha256:eb627136a43c6044d2099750fd393b6fed2ab71deee159365f4aa153d816e742 419 kind=1 arity=65
+leaf fn 0 "eve.flat.chunk/IHandlePos--vs-t--hoff"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,51 @@
+vs-record 1
+name eve.crypto/hmac-sha256
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:47cf7904bd46842b8b388b11f9e11e2a1481d600884e3be5c7e5b1ad9c0f78ae 551
+module meta meta.wasm sha256:6498a80d9ef10e807b8e3fca43c5bccad70ebbadf810101fcd394dcfdd64bf6a 984 kind=0
+module fn fn.wasm sha256:ab7d3534bbbc50220d0e83f8be0a2c3ad5189732b59debf0e628101530372627 3087 kind=1 arity=66
+leaf meta 0 "eve.crypto/hmac-sha256"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hmac-sha256"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "RFC 2104 over this adapter's sha256 (the kernel's): a key past the 64-byte block hashed first, then\x0a   H((K \xe2\x8a\x95 opad) \xe2\x80\x96 H((K \xe2\x8a\x95 ipad) \xe2\x80\x96 msg)) \xe2\x80\x94 MEASURED 2026-10-26, the portable HMAC (eve.net.sha256 in cljc) was 95 ms of a\x0a   chat post's client (HKDF's subkeys)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01key"
+leaf meta 12 "\x01msg"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/num-gt"
+leaf fn 3 "vector?"
+leaf fn 4 "count"
+leaf fn 5 "number-zero?"
+leaf fn 6 ""
+leaf fn 7 "vs.net.bytes/-table"
+leaf fn 8 "vs.core/rt-strleaf"
+leaf fn 9 "nth"
+leaf fn 10 "vs.core/rt-strput"
+leaf fn 11 "vs.core/rt-strleaf-done"
+leaf fn 12 "vs.core/rt-crypto-sha256"
+leaf fn 13 "vs.net.bytes/len"
+leaf fn 14 "transient"
+leaf fn 15 "vs.net.bytes/at"
+leaf fn 16 "conj!"
+leaf fn 17 "persistent!"
+leaf fn 18 "identity"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 "repeat"
+leaf fn 21 "into"
+leaf fn 22 "clo-2678fb1a5476c2aa"
+leaf fn 23 "mapv"
+leaf fn 24 "clo-5ebd9c4f828f43f0"
+inline eve.crypto/sha256
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/ses-load-now?
 source src/vs/analyzer.vs
-span sha256:e3af767301109942265e444373ad85432ed78eba48180140ee5533253331afee 956
-module fn fn.wasm sha256:7d61a1f9049700806cddef6bf12212292933baeb96605487ba76a574437d9862 3199 kind=1
+span sha256:414ff1b0aa64319b81e762034dd06c0c6ca82b51075a4519334deb868d0ae4eb 2316
+order 1095
+module fn fn.wasm sha256:f4cd2fd204ccea59d0ab57f1dac2f9654f4b09cdda46aece096c127da1bf6847 3608 kind=1
 leaf fn 0 "vs.analyzer/ses-saw-defmacro"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -16,5 +17,8 @@ leaf fn 9 "defmacro"
 leaf fn 10 "def"
 leaf fn 11 "fn"
 leaf fn 12 "fn*"
+leaf fn 13 "defonce"
+leaf fn 14 "ns"
+leaf fn 15 "in-ns"
 layout value
-minter a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

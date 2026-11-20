@@ -1,0 +1,26 @@
+vs-record 1
+name vs.macros/-agg-defn-parts
+source src/vs/macros.vs
+span sha256:8d172f09533198181b3d3aba381feb449e0fd7cd19b17e964f8398178878336b 1536
+order 430
+module fn fn.wasm sha256:196969fd77d6b55223f74e6950ea56da390a0f1a4a525848117fc0f1b9da4a51 6888 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "defn"
+leaf fn 4 "vs.macros/-strict-eq"
+leaf fn 5 "defn-"
+leaf fn 6 "less-than"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.kernel-collections/reader_accum_new"
+leaf fn 10 "vs.kernel-collections/reader_accum_push"
+leaf fn 11 "vs.form-runtime/makeVector"
+leaf fn 12 "def"
+leaf fn 13 "fn"
+leaf fn 14 "fn*"
+inline vs.macros/-agg-head
+inline vs.macros/-val-eq
+inline vs.macros/-vec3
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

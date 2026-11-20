@@ -1,0 +1,59 @@
+SIZE 1000
+ROW inline-baseline n=1000 ns_per_call=5 allocB_per_call=69.21 classes(allocs/frees)=c3[32B]=7/5 c4[64B]=4/4 c5[128B]=7/6 c7[576B]=4/6 c10[1600B]=0/1
+VEC inline-baseline n=1000 [0 0 0 7 4 7 0 4 0 0 0 0 0 0 0 0 0 0 0 5 4 6 0 6 0 0 1 0 0 0 0 0 65536 0]
+ROW plus-as-value n=1000 ns_per_call=1013 allocB_per_call=33.08 classes(allocs/frees)=c3[32B]=916/914 c4[64B]=7/6 c5[128B]=8/8 c7[576B]=4/6 c10[1600B]=0/1
+VEC plus-as-value n=1000 [0 0 0 916 7 8 0 4 0 0 0 0 0 0 0 0 0 0 0 914 6 8 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW loop-fnval(even-only,n/2 calls) n=1000 ns_per_call=532 allocB_per_call=17.88 classes(allocs/frees)=c3[32B]=443/441 c4[64B]=6/6 c5[128B]=8/8 c7[576B]=4/6 c10[1600B]=0/1
+VEC loop-fnval(even-only,n/2 calls) n=1000 [0 0 0 443 6 8 0 4 0 0 0 0 0 0 0 0 0 0 0 441 6 8 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW local-fn n=1000 ns_per_call=1137 allocB_per_call=32.83 classes(allocs/frees)=c3[32B]=916/914 c4[64B]=5/5 c5[128B]=7/7 c7[576B]=4/6 c10[1600B]=0/1
+VEC local-fn n=1000 [0 0 0 916 5 7 0 4 0 0 0 0 0 0 0 0 0 0 0 914 5 7 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW capturing-fn n=1000 ns_per_call=1548 allocB_per_call=61.95 classes(allocs/frees)=c3[32B]=1826/1824 c4[64B]=5/5 c5[128B]=7/7 c7[576B]=4/6 c10[1600B]=0/1
+VEC capturing-fn n=1000 [0 0 0 1826 5 7 0 4 0 0 0 0 0 0 0 0 0 0 0 1824 5 7 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW defn-direct n=1000 ns_per_call=3 allocB_per_call=3.52 classes(allocs/frees)=c3[32B]=6/5 c4[64B]=4/4 c5[128B]=6/6 c7[576B]=4/6 c10[1600B]=0/1
+VEC defn-direct n=1000 [0 0 0 6 4 6 0 4 0 0 0 0 0 0 0 0 0 0 0 5 4 6 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW defn-as-value n=1000 ns_per_call=1124 allocB_per_call=48.28 classes(allocs/frees)=c3[32B]=921/918 c4[64B]=11/10 c5[128B]=14/14 c7[576B]=5/7 c10[1600B]=0/1 c12[3200B]=1/1 c14[10240B]=1/1
+VEC defn-as-value n=1000 [0 0 0 921 11 14 0 5 0 0 0 0 1 0 1 0 0 0 0 918 10 14 0 7 0 0 1 0 1 0 1 0 0 0]
+ROW apply-f-args n=1000 ns_per_call=3371 allocB_per_call=1184.83 classes(allocs/frees)=c3[32B]=916/914 c4[64B]=5/5 c5[128B]=7/7 c7[576B]=2004/2006 c10[1600B]=0/1
+VEC apply-f-args n=1000 [0 0 0 916 5 7 0 2004 0 0 0 0 0 0 0 0 0 0 0 914 5 7 0 2006 0 0 1 0 0 0 0 0 0 0]
+ROW afn-multi-arity n=1000 ns_per_call=7968 allocB_per_call=3569.66 classes(allocs/frees)=c3[32B]=916/914 c4[64B]=7/7 c5[128B]=5017/5017 c7[576B]=5013/5015 c10[1600B]=0/1 c14[10240B]=1/0
+VEC afn-multi-arity n=1000 [0 0 0 916 7 5017 0 5013 0 0 0 0 0 0 1 0 0 0 0 914 7 5017 0 5015 0 0 1 0 0 0 0 0 0 0]
+SIZE 1000
+ROW inline-baseline n=1000 ns_per_call=3 allocB_per_call=3.64 classes(allocs/frees)=c3[32B]=6/5 c4[64B]=4/4 c5[128B]=7/6 c7[576B]=4/6 c10[1600B]=0/1
+VEC inline-baseline n=1000 [0 0 0 6 4 7 0 4 0 0 0 0 0 0 0 0 0 0 0 5 4 6 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW plus-as-value n=1000 ns_per_call=994 allocB_per_call=33.02 classes(allocs/frees)=c3[32B]=916/914 c4[64B]=6/6 c5[128B]=8/8 c7[576B]=4/6 c10[1600B]=0/1
+VEC plus-as-value n=1000 [0 0 0 916 6 8 0 4 0 0 0 0 0 0 0 0 0 0 0 914 6 8 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW loop-fnval(even-only,n/2 calls) n=1000 ns_per_call=486 allocB_per_call=17.88 classes(allocs/frees)=c3[32B]=443/441 c4[64B]=6/6 c5[128B]=8/8 c7[576B]=4/6 c10[1600B]=0/1
+VEC loop-fnval(even-only,n/2 calls) n=1000 [0 0 0 443 6 8 0 4 0 0 0 0 0 0 0 0 0 0 0 441 6 8 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW local-fn n=1000 ns_per_call=1169 allocB_per_call=32.83 classes(allocs/frees)=c3[32B]=916/914 c4[64B]=5/5 c5[128B]=7/7 c7[576B]=4/6 c10[1600B]=0/1
+VEC local-fn n=1000 [0 0 0 916 5 7 0 4 0 0 0 0 0 0 0 0 0 0 0 914 5 7 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW capturing-fn n=1000 ns_per_call=1625 allocB_per_call=61.95 classes(allocs/frees)=c3[32B]=1826/1824 c4[64B]=5/5 c5[128B]=7/7 c7[576B]=4/6 c10[1600B]=0/1
+VEC capturing-fn n=1000 [0 0 0 1826 5 7 0 4 0 0 0 0 0 0 0 0 0 0 0 1824 5 7 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW defn-direct n=1000 ns_per_call=13 allocB_per_call=3.55 classes(allocs/frees)=c3[32B]=7/5 c4[64B]=4/4 c5[128B]=6/6 c7[576B]=4/6 c10[1600B]=0/1
+VEC defn-direct n=1000 [0 0 0 7 4 6 0 4 0 0 0 0 0 0 0 0 0 0 0 5 4 6 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW defn-as-value n=1000 ns_per_call=1118 allocB_per_call=33.66 classes(allocs/frees)=c3[32B]=920/918 c4[64B]=8/8 c5[128B]=11/11 c7[576B]=4/6 c10[1600B]=0/1
+VEC defn-as-value n=1000 [0 0 0 920 8 11 0 4 0 0 0 0 0 0 0 0 0 0 0 918 8 11 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW apply-f-args n=1000 ns_per_call=3253 allocB_per_call=1184.83 classes(allocs/frees)=c3[32B]=916/914 c4[64B]=5/5 c5[128B]=7/7 c7[576B]=2004/2006 c10[1600B]=0/1
+VEC apply-f-args n=1000 [0 0 0 916 5 7 0 2004 0 0 0 0 0 0 0 0 0 0 0 914 5 7 0 2006 0 0 1 0 0 0 0 0 0 0]
+ROW afn-multi-arity n=1000 ns_per_call=7931 allocB_per_call=3569.66 classes(allocs/frees)=c3[32B]=916/914 c4[64B]=7/7 c5[128B]=5017/5017 c7[576B]=5013/5015 c10[1600B]=0/1 c14[10240B]=1/0
+VEC afn-multi-arity n=1000 [0 0 0 916 7 5017 0 5013 0 0 0 0 0 0 1 0 0 0 0 914 7 5017 0 5015 0 0 1 0 0 0 0 0 0 0]
+SIZE 1000000
+ROW inline-baseline n=1000000 ns_per_call=1 allocB_per_call=0.06 classes(allocs/frees)=c3[32B]=8/6 c4[64B]=4/4 c5[128B]=7/6 c7[576B]=4/6 c10[1600B]=0/1
+VEC inline-baseline n=1000000 [0 0 0 8 4 7 0 4 0 0 0 0 0 0 0 0 0 0 0 6 4 6 0 6 0 0 1 0 0 0 0 0 65536 0]
+ROW plus-as-value n=1000000 ns_per_call=1640 allocB_per_call=95.73 classes(allocs/frees)=c3[32B]=2991725/2991723 c4[64B]=6/6 c5[128B]=8/8 c7[576B]=4/6 c10[1600B]=0/1
+VEC plus-as-value n=1000000 [0 0 0 2991725 6 8 0 4 0 0 0 0 0 0 0 0 0 0 0 2991723 6 8 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW loop-fnval(even-only,n/2 calls) n=1000000 ns_per_call=824 allocB_per_call=47.87 classes(allocs/frees)=c3[32B]=1495847/1495845 c4[64B]=6/6 c5[128B]=8/8 c7[576B]=4/6 c10[1600B]=0/1
+VEC loop-fnval(even-only,n/2 calls) n=1000000 [0 0 0 1495847 6 8 0 4 0 0 0 0 0 0 0 0 0 0 0 1495845 6 8 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW local-fn n=1000000 ns_per_call=1749 allocB_per_call=95.73 classes(allocs/frees)=c3[32B]=2991725/2991723 c4[64B]=5/5 c5[128B]=7/7 c7[576B]=4/6 c10[1600B]=0/1
+VEC local-fn n=1000000 [0 0 0 2991725 5 7 0 4 0 0 0 0 0 0 0 0 0 0 0 2991723 5 7 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW capturing-fn n=1000000 ns_per_call=2268 allocB_per_call=127.73 classes(allocs/frees)=c3[32B]=3991635/3991633 c4[64B]=5/5 c5[128B]=7/7 c7[576B]=4/6 c10[1600B]=0/1
+VEC capturing-fn n=1000000 [0 0 0 3991635 5 7 0 4 0 0 0 0 0 0 0 0 0 0 0 3991633 5 7 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW defn-direct n=1000000 ns_per_call=1 allocB_per_call=0.0 classes(allocs/frees)=c3[32B]=8/6 c4[64B]=4/4 c5[128B]=6/6 c7[576B]=4/6 c10[1600B]=0/1
+VEC defn-direct n=1000000 [0 0 0 8 4 6 0 4 0 0 0 0 0 0 0 0 0 0 0 6 4 6 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW defn-as-value n=1000000 ns_per_call=1754 allocB_per_call=95.73 classes(allocs/frees)=c3[32B]=2991729/2991727 c4[64B]=8/8 c5[128B]=11/11 c7[576B]=4/6 c10[1600B]=0/1
+VEC defn-as-value n=1000000 [0 0 0 2991729 8 11 0 4 0 0 0 0 0 0 0 0 0 0 0 2991727 8 11 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW apply-f-args n=1000000 ns_per_call=4080 allocB_per_call=1247.73 classes(allocs/frees)=c3[32B]=2991725/2991723 c4[64B]=5/5 c5[128B]=7/7 c7[576B]=2000004/2000006 c10[1600B]=0/1
+VEC apply-f-args n=1000000 [0 0 0 2991725 5 7 0 2000004 0 0 0 0 0 0 0 0 0 0 0 2991723 5 7 0 2000006 0 0 1 0 0 0 0 0 0 0]
+ROW afn-multi-arity n=1000000 ns_per_call=8271 allocB_per_call=3615.75 classes(allocs/frees)=c3[32B]=2991725/2991723 c4[64B]=7/7 c5[128B]=5000017/5000017 c7[576B]=5000013/5000015 c10[1600B]=0/1 c14[10240B]=1/0
+VEC afn-multi-arity n=1000000 [0 0 0 2991725 7 5000017 0 5000013 0 0 0 0 0 0 1 0 0 0 0 2991723 7 5000017 0 5000015 0 0 1 0 0 0 0 0 0 0]
+DONE
+rc=0

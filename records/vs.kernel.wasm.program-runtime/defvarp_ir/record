@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/defvarp_ir
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:4b0ac645fe5ce5c818f9c342d70f6698072e80c016f7107705f1fa4a5c2667fb 1926
-module kbody k1.body sha256:a442fb42c186075867748ae9cabb1847aaa86b5137adbb026f156e29c6058fca 320 mode=k1
+module kbody k1.body sha256:fdc9d6d89c0f220fc7116056f254caece5de806cf9ce01f60ac8c011616a6f53 320 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

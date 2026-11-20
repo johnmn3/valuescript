@@ -3,8 +3,8 @@ vs-pos 1 relative
 369 2 2 11 2 23
 380 2 2 3 10 59
 382 2 3 29 3 59
-391 2 3 26 3 62
-425 2 -7 7 -7 49 vs.macros/-val-eq
+391 2 -5 17 -5 29 vs.macros/-sym
+425 2 3 15 3 63 vs.macros/-val-eq
 822 2 2 3 10 59
 824 2 4 9 4 25 vs.macros/-cmp-inline?
 1641 2 4 5 10 58

@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.Integer/TYPE
+source src/java/lang/Integer.vs
+span sha256:944d0f5ccf5bd3eb1b30eada8e85e6e2d61073d6605ad08702288db58d3bd4b4 30
+module value value.wasm sha256:d60937462235a21cf01b6137f156fa8a11a5e352934aa8ff7e4ef8011c6729ee 561 kind=2
+leaf value 0 "java.lang.Integer/TYPE"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "java.lang.Class"
+leaf value 3 "\x02:name"
+leaf value 4 "int"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "vs.core/rt-def-set!"
+inline vs.interop/class-for
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

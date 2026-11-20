@@ -1,0 +1,25 @@
+land: the by-form artifact as valuescript.* (14434650 B, sha c7c5b7c6a2bb6772)
+land: source tree at 2cde1262fc0b96653d4f61589691bc1ef6d3f18a + members
+land: wrote valuescript.manifest.json: 14434650 B sha c7c5b7c6a2bb6772 method=by-form kept=0 orphans=0 dropped=0 members=6026 imports={'wasi_snapshot_preview1': 21}
+land: CORE-MODULES: 17319 functions · template roots 8206 · whole names: 344 rows kept + 697 lib functions they and the roots reach, 869468 B of code · drop lib 1986 rx 18 · rx reached by 26 named functions · leaves 3394
+land: the core's walk E 6820 264942 0 0 (no coarse fallback)
+land: core wrote valuescript-core.manifest.json: 3100789 B sha 147f513f96f2600d builder c7c5b7c6a2bb6772 functions=7003 rows=4062 code=2623883 data=454024 imports={'wasi_snapshot_preview1': 21}
+land: SYMTAB-VERIFY: valuescript.wasm c7c5b7c6a2bb6772 · 8971 rows · flags none -> OK
+land: SYMTAB-VERIFY: valuescript-core.wasm 147f513f96f2600d · 4062 rows · flags none -> OK
+land: SPEED-GATE: new c7c5b7c6a2bb6772 6.94 s · previous 6dfaae213161917f 6.93 s · ratio 1.00 (tolerance 1.034) -> PASS
+BYFORM-LAND DONE: nine files in /home/user/u1b-work/linkwork/land
+17441 valuescript-core.manifest.json
+186427 valuescript-core.modules
+135897 valuescript-core.names
+189060 valuescript-core.symtab
+189008 valuescript-core.vimg
+3100789 valuescript-core.wasm
+206714 valuescript.manifest.json
+437761 valuescript.names
+462244 valuescript.symtab
+462192 valuescript.vimg
+14434650 valuescript.wasm
+land: PRIME image valuescript.wasm -> /root/.cache/vs-session/images/c7c5b7c6a2bb6772cc5a31120e5ee70ca0237109093463f5f447e16c7d3ff6e4-45.0.1-83166ba31-x86_64.cwasm (13.9 s)
+land: PRIME image valuescript-core.wasm -> /root/.cache/vs-session/images/147f513f96f2600d14c9c61ae01b08d9e5a492fc42f21b1bc422ba405bcee81f-45.0.1-83166ba31-x86_64.cwasm (1.1 s)
+land: PRIME tool attach-sourcemap -> /root/.cache/vs-tools/attach-sourcemap-715663075e2e738d.wasm (31.7 s)
+land: PRIME image attach-sourcemap-715663075e2e738d.wasm -> /root/.cache/vs-session/images/95a0bdc152637f096c9f765aee3ff72689c9bf20b42af2b6ffa430502596105a-45.0.1-83166ba31-x86_64.cwasm

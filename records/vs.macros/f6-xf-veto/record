@@ -1,0 +1,9 @@
+vs-record 1
+name vs.macros/f6-xf-veto
+source src/vs/macros.vs
+span sha256:a974b3e42b3d99b933017a106daa49d82a25c2c1e87358951c90aa83f0b769c8 64
+order 346
+module fn fn.wasm sha256:4d8a9232736de38bec15a457fa7705020425f44a3987747efc57362d2b9a4ff1 515 kind=1
+leaf fn 0 "vs.macros/f6-stage-veto"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

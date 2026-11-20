@@ -1,0 +1,16 @@
+==
+clojure.core/merge
+eve.deftype-proto.coalesc/DESC_LOCK_OWNER
+eve.deftype-proto.coalesc/LOCK_SENTINEL
+eve.deftype-proto.coalesc/desc-cas!
+eve.deftype-proto.coalesc/desc-load
+list
+vs.core/num-band
+vs.core/num-bor
+vs.core/num-zero?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/defn-core

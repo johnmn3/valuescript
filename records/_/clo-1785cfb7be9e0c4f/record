@@ -1,0 +1,16 @@
+vs-record 1
+name clo-1785cfb7be9e0c4f
+source vendor/eve/src/eve/net/u64.cljc
+span sha256:ebf5342f6010f7b47567af5aa7119cd6450289d9e794a4a85dd1cf47305199dd 158
+order 1010889
+module clo-1785cfb7be9e0c4f clo-1785cfb7be9e0c4f.wasm sha256:e17f9e8f10e537cd1a8153f9e780a68395f29e761d9f88f64767c3c63056a249 527 kind=1 cid=clo-1785cfb7be9e0c4f capc=1 argc=1 arity=66
+leaf clo-1785cfb7be9e0c4f 0 "0123456789abcdef"
+leaf clo-1785cfb7be9e0c4f 1 "eve.net.u64/POW2"
+leaf clo-1785cfb7be9e0c4f 2 "lookup-value"
+leaf clo-1785cfb7be9e0c4f 3 "vs.core/num-sub"
+leaf clo-1785cfb7be9e0c4f 4 "vs.core/num-mul"
+leaf clo-1785cfb7be9e0c4f 5 "nth"
+leaf clo-1785cfb7be9e0c4f 6 "vs.core/num-quot"
+leaf clo-1785cfb7be9e0c4f 7 "vs.core/num-mod"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

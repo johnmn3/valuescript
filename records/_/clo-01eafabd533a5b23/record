@@ -1,0 +1,15 @@
+vs-record 1
+name clo-01eafabd533a5b23
+source vendor/eve/src/eve/retire.cljc
+span sha256:061dd4e3a5d8c8c3a325248cb3ee5b9daadaf95588a6574e66854356995b17d0 955
+order 1011201
+module clo-01eafabd533a5b23 clo-01eafabd533a5b23.wasm sha256:55221840a3b4e1e395d1158840ed7efa68e871148131685f5d71c28720348fa8 870 kind=1 cid=clo-01eafabd533a5b23 capc=4 argc=1 arity=69
+leaf clo-01eafabd533a5b23 0 "\x02:vblock"
+leaf clo-01eafabd533a5b23 1 "\x02:vec"
+leaf clo-01eafabd533a5b23 2 "vs.core/rt-lng-bits"
+leaf clo-01eafabd533a5b23 3 "vs.core/num-sub"
+leaf clo-01eafabd533a5b23 4 "vs.core/num-mul"
+leaf clo-01eafabd533a5b23 5 "vs.core/num-add"
+leaf clo-01eafabd533a5b23 6 "vs.core/num-zero?"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

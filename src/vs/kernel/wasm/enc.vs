@@ -34,6 +34,8 @@
   '[
      (wasm/global ENC_BASE_OFF        64)
      (wasm/global ENC_ROOT_OFF       512)
+     ;; THE SWITCHES (1BRC Unit 1, header-map.vs): eek_pool_fill's call counter (atomic add; read by tally.vs tally_knobs)
+     (wasm/global EEK_CNT_FILL_OFF   908)
      (wasm/global ENC_MAGIC_VAL       1162756946)   ;; 0x454E4352 'ENCR'
      (wasm/global ENC_MAGIC            0)
      (wasm/global ENC_VERSION          4)
@@ -453,6 +455,7 @@
        (wasm/let [p :- :i32 (eek_pool_word root_off)
                w :- :i64 0
                b :- :i32 0]
+         (wasm/drop (wasm/atomic-rmw-add :i32 (wasm/global-get EEK_CNT_FILL_OFF) 1))   ;; THE SWITCHES: one per batch drawn
          (wasm/i32-store (wasm/+ blk (wasm/global-get ENC_EEK_BATCH_EPOCH)) epoch :memory data)
          (wasm/i32-store (wasm/+ blk (wasm/global-get ENC_EEK_BATCH_DONE)) 0 :memory data)
          (wasm/when (wasm/not= errno 0)

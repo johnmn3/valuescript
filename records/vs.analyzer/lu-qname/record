@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/lu-qname
 source src/vs/analyzer.vs
 span sha256:4afd78f22c3aeeb4d51b76d2ce67055a053a2930e6852f1836d7f12321cd7b2f 418
-module fn fn.wasm sha256:cf24c32f39813df532a584f0464da81fc8d36be1a1b2e42209dafd0312263925 1565 kind=1
+order 1170
+module fn fn.wasm sha256:443d09b3ecf3884e79fbf3e8e8871acf595318207bace437afa493b1ab688f11 1565 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-lookup"
 leaf fn 1 "vs.analyzer-scope/nsc-resolve-refer"
 leaf fn 2 "vs.analyzer-scope/nsc-name"
@@ -11,4 +12,4 @@ leaf fn 4 "str"
 leaf fn 5 "vs.analyzer-scope/nsc-resolve-alias"
 inline vs.analyzer/local-head?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

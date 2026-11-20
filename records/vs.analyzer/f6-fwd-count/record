@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/f6-fwd-count
+source src/vs/analyzer.vs
+span sha256:c8249093e122e8af071fb7e34336f7c3ca013bd2aa16b3eff60ebcf666769d6a 322
+order 591
+module fn fn.wasm sha256:1d9c9e3abf4da1a30ce15c162724e6e3f2a67eda1eb4bc036c78fecfcebda89c 1108 kind=1
+leaf fn 0 "vs.analyzer/f6-fwd-table"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "values-equal"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

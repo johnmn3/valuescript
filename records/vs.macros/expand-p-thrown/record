@@ -2,10 +2,11 @@ vs-record 1
 name vs.macros/expand-p-thrown
 source src/vs/macros.vs
 span sha256:d27faee99028aa5203ffc02e6bc85a36a0cee111f6085ba9aee2e0e9c8ba0ead 72
+order 382
 module fn fn.wasm sha256:83d5707e2a2529e1eaf5614de61820586ee0ba5e1906fb67f0dbfb577c35a0ef 421 kind=1
 leaf fn 0 "default"
 leaf fn 1 "vs.reader-host/keyword"
 leaf fn 2 "vs.macros/m08-thrown-body"
 inline vs.macros/-kw
 layout none
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

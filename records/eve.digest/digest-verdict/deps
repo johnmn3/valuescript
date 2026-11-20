@@ -1,0 +1,12 @@
+clojure.core/merge
+eve.digest/root-digest
+list
+nil?
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

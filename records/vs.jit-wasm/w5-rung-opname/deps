@@ -3,5 +3,10 @@
 count
 not
 subs
+vs.jit-wasm/w5-f3d?
+vs.jit-wasm/w5-f3h?
+vs.jit-wasm/w5-f5?
+vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core
+vs.macros/or-core

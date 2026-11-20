@@ -2,6 +2,7 @@ vs-record 1
 name vs.compiler-utils/form-range-from
 source src/vs/compiler_utils.vs
 span sha256:935165456f9e3cb0ff52d637e4613396d05f24575a44605d7d37aa3989e91466 191
+order 19
 module fn fn.wasm sha256:ba12a947f4b04cedfbeff482f7b1c03bffe69afdd0da9f8a7dbd8dec7128c64f 692 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"
@@ -10,4 +11,4 @@ inline vs.compiler-utils/acc
 inline vs.compiler-utils/acc+
 inline vs.compiler-utils/acc-list
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

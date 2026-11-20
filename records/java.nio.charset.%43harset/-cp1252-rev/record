@@ -1,0 +1,13 @@
+vs-record 1
+name java.nio.charset.Charset/-cp1252-rev
+source src/java/nio/charset/Charset.vs
+span sha256:820ee533757f3ae63a3040a08245973a35fd018e3b9e890465306cfe72a8aafd 119
+module value value.wasm sha256:1ad4e0389dcd08f5d6274e18bb186421b5e352f640b0807092c6689869e275e8 642 kind=2
+leaf value 0 "java.nio.charset.Charset/-cp1252-rev"
+leaf value 1 "clo-becf2acd9d317636"
+leaf value 2 "vs.core/rt-kvmap-own"
+leaf value 3 "range"
+leaf value 4 "reduce"
+leaf value 5 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Character/whitespace-ranges
+source src/java/lang/Character.vs
+span sha256:cf7362f59359cdf0358fc4dd003896682fe3ab73621af603c25c7f7dfe35bd26 98
+module value value.wasm sha256:100bee5750db38cafac72c020199c5fa8b4d86558cf7e212c40393f74ad8857d 593 kind=2
+leaf value 0 "java.lang.Character/whitespace-ranges"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

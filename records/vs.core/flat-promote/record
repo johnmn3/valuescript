@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/flat-promote
+source src/vs/core.vs
+span sha256:6f57d6fb55d3524f2d5edb9d0304cafc89bb129bfc12afb54a82e39bcc65cf63 62
+order 2572
+module fn fn.wasm sha256:44f4cb984b6559c310f44fb5a5560fac490724b3ae4f9e2eebfe9edb1c7bdd0b 1175 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/prog-h-tuple?"
+leaf fn 2 " vs-flat-map?"
+leaf fn 3 "vs.core/rt-var-find"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-call1"
+leaf fn 6 "vs.core/rt-truthy?"
+leaf fn 7 "vs.core/flat-map->map"
+inline vs.core/flat-map?
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,27 @@
+vs-record 1
+name clo-97c63bc9e1daa62a
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:28671490df8c0d16a610d289f7a690c6ace8198e0766b85b48765ff5a4eaaf27 1436
+order 1011079
+module clo-97c63bc9e1daa62a clo-97c63bc9e1daa62a.wasm sha256:c2fbdcb5282e0d371c74102ab5e95cf63e47b0285d6eb912c8a2dbe5d125791a 1385 kind=1 cid=clo-97c63bc9e1daa62a capc=2 argc=1 arity=67
+leaf clo-97c63bc9e1daa62a 0 "vs.core/prog-h-vs-type"
+leaf clo-97c63bc9e1daa62a 1 "eve.flat.chunk/TypedVal"
+leaf clo-97c63bc9e1daa62a 2 "lookup-value"
+leaf clo-97c63bc9e1daa62a 3 "vs.core/prog-h-type-key"
+leaf clo-97c63bc9e1daa62a 4 "vs.core/num-equals"
+leaf clo-97c63bc9e1daa62a 5 "\x02:vs-lay--1536169871"
+leaf clo-97c63bc9e1daa62a 6 "vs.core/rt-slot-ref"
+leaf clo-97c63bc9e1daa62a 7 "\x02:tkey"
+leaf clo-97c63bc9e1daa62a 8 "vs.core/rt-field"
+leaf clo-97c63bc9e1daa62a 9 "\x02:fp"
+leaf clo-97c63bc9e1daa62a 10 "vs.core/prog-h-fieldable?"
+leaf clo-97c63bc9e1daa62a 11 "\x02:fields"
+leaf clo-97c63bc9e1daa62a 12 "vs.core/prog-h-dot-get"
+leaf clo-97c63bc9e1daa62a 13 "fields"
+leaf clo-97c63bc9e1daa62a 14 "assoc"
+leaf clo-97c63bc9e1daa62a 15 "eve.flat.chunk/TypedVal--vs-shape"
+leaf clo-97c63bc9e1daa62a 16 "vs.core/rt-struct-alloc-t"
+leaf clo-97c63bc9e1daa62a 17 "vs.core/rt-dbl-bits"
+leaf clo-97c63bc9e1daa62a 18 "vs.core/rt-struct-set-mut"
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

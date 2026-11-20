@@ -540,6 +540,10 @@
      (wasm/global ThreadUnsafe_ALLOC_KSTAT_DRAINS {:mut :i32} 0)
      (wasm/global ThreadUnsafe_ALLOC_KSTAT_DRAINS_SKIPPED {:mut :i32} 0)
 
+     ;; O1(c), b1 2026-11-05: every call site tests the same W7DBG_EN cell before it calls, so an unarmed trace costs
+     ;; the site one i32 load and no call; the test inside stays, so an unguarded future caller is still safe. Every
+     ;; site's arguments are locals, global-gets and arithmetic (no side effect is skipped when unarmed) except fl_pop's,
+     ;; whose bitmap_mark_plain is hoisted out of the guard.
      (wasm/defn- w7dbg_trace {:return :none} [off size site]
        (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data)
          (wasm/let [seq :- :i32 (wasm/atomic-rmw-add :i32 (wasm/global-get W7DBG_SEQ) 1)
@@ -783,7 +787,7 @@
            (wasm/when (wasm/= (wasm/memory-grow (wasm/- needed_pages cur_pages))
                         -1)
              (wasm/return -1)))
-         (w7dbg_trace offset (wasm/global-get REGION_SIZE) 5)
+         (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace offset (wasm/global-get REGION_SIZE) 5))
          offset))
 
      ;; claim_regions(k) — k CONSECUTIVE regions in ONE atomic add of k (perf-1brc-stream, 2026-10-25): the run a
@@ -809,7 +813,7 @@
            (wasm/when (wasm/= (wasm/memory-grow (wasm/- needed_pages cur_pages))
                         -1)
              (wasm/return -1)))
-         (w7dbg_trace offset (wasm/* k (wasm/global-get REGION_SIZE)) 5)
+         (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace offset (wasm/* k (wasm/global-get REGION_SIZE)) 5))
          offset))
 
      ;; ============================================================
@@ -1524,7 +1528,7 @@
                                               (wasm/* block_idx block_size))))
                    (wasm/global-set ThreadUnsafe_ALLOC_ST_ATOMIC
                      (wasm/+ (wasm/global-get ThreadUnsafe_ALLOC_ST_ATOMIC) 1))
-                   (w7dbg_trace res block_size 1)
+                   (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace res block_size 1))
                    (wasm/return res))
                  ;; Lost the race — reload the word and retry.
                  (wasm/br claim)))
@@ -2193,9 +2197,9 @@
                (wasm/i32-store cur_addr wi :memory data)
                (wasm/global-set ThreadUnsafe_ALLOC_ST_PLAIN
                  (wasm/+ (wasm/global-get ThreadUnsafe_ALLOC_ST_PLAIN) 1))
-               (w7dbg_trace (wasm/+ page (wasm/+ data_off
+               (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace (wasm/+ page (wasm/+ data_off
                                               (wasm/* block_idx block_size)))
-                            block_size 1)
+                            block_size 1))
                (wasm/return (wasm/+ page (wasm/+ data_off
                                               (wasm/* block_idx block_size)))))
              (wasm/set! seen (wasm/+ seen 1))
@@ -2237,7 +2241,7 @@
          (wasm/set! prev (wasm/atomic-rmw-and :i32 word_addr (wasm/bit-xor mask -1)))
          (wasm/when (wasm/zero? (wasm/bit-and prev mask))
            ;; Bit was already clear — double-free.
-           (w7dbg_trace block_off block_size 7)
+           (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace block_off block_size 7))
            (wasm/return 0))
          ;; Next-fit: send the page's cursor to the freed word (clears
          ;; FULL; see bitmap_alloc). Header state, out of band.
@@ -2248,7 +2252,7 @@
          ;; free_on_owned_page pushes, the atomic paths do not.
          (wasm/global-set ThreadUnsafe_ALLOC_ST_ATOMIC
            (wasm/+ (wasm/global-get ThreadUnsafe_ALLOC_ST_ATOMIC) 1))
-         (w7dbg_trace block_off block_size 3)
+         (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace block_off block_size 3))
          1))
 
      (wasm/defn read_page_owner [page]
@@ -2358,7 +2362,7 @@
              (wasm/i32-store slot_off
                           (wasm/bit-or entry_off (wasm/global-get RQ_ENTRY_READY))
                           :memory data)
-             (w7dbg_trace entry_off 0 6)
+             (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace entry_off 0 6))
              (wasm/return 1)))
          0))
 
@@ -2716,7 +2720,11 @@
          (wasm/when (wasm/zero? off) (wasm/return 0))
          (wasm/global-set ThreadUnsafe_ALLOC_ST_PLAIN
            (wasm/+ (wasm/global-get ThreadUnsafe_ALLOC_ST_PLAIN) 1))
-         (w7dbg_trace off (bitmap_mark_plain off) 1)
+         ;; O1(c), b1 2026-11-05: the re-mark is the side effect and runs first, armed or not; only the trace of its
+         ;; answer is guarded, so an unarmed pop pays one i32 load for the trace and no call.
+         (wasm/let [bs :- :i32 (bitmap_mark_plain off)]
+           (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data)
+             (w7dbg_trace off bs 1)))
          off))
 
      ;; bitmap_mark_plain [off] -> block size: set the bitmap bit of the block at off on its page (a plain owner op — the
@@ -2728,9 +2736,10 @@
                block_size :- :i32 0
                block_idx :- :i32 0
                word_addr :- :i32 0]
-         (wasm/set! bm_off (read_bm_off page))
-         (wasm/set! data_off (read_data_off page))
-         (wasm/set! block_size (read_block_size page))
+         ;; O1(d), b1 2026-11-05: the readers' loads written inline, not three calls.
+         (wasm/set! bm_off (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_BM_OFF)) :memory data))
+         (wasm/set! data_off (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_DATA_OFF)) :memory data))
+         (wasm/set! block_size (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_BLOCK_SIZE)) :memory data))
          (wasm/set! block_idx
            (wasm/div-u (wasm/- off (wasm/+ page data_off)) block_size))
          (wasm/set! word_addr
@@ -3180,7 +3189,7 @@
                                    (wasm/global-get DESC_STATUS)
                                    (wasm/global-get STATUS_ALLOCATED))
                        (unlock_desc dt_abs max_desc i)
-                       (w7dbg_trace (wasm/+ (wasm/+ page data_off) off) size_a 2)
+                       (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace (wasm/+ (wasm/+ page data_off) off) size_a 2))
                        ;; THE TALLY's allocation log (tally.vs tl_log_note), as alloc_block's: this is the funnel's one
                        ;; success return — a class-15 block handed out while a log is open is noted there, so a big
                        ;; temporary of a unit goes at its toss (the failure returns answer 0)
@@ -3325,18 +3334,18 @@
                status :- :i32 0]
          (wasm/set! idx (find_desc_by_data_off dt_abs max_desc inner_off))
          (wasm/when (wasm/< idx 0)
-           (w7dbg_trace block_off 0 8)
+           (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace block_off 0 8))
            (wasm/return 0))
          (wasm/when (wasm/zero? (spin_desc_lock dt_abs max_desc idx 400))
-           (w7dbg_trace block_off 0 8)
+           (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace block_off 0 8))
            (wasm/return 0))
          (wasm/set! status (desc_load dt_abs max_desc idx (wasm/global-get DESC_STATUS)))
          (wasm/when (wasm/not= status (wasm/global-get STATUS_ALLOCATED))
            (unlock_desc dt_abs max_desc idx)
-           (w7dbg_trace block_off 0 8)
+           (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace block_off 0 8))
            (wasm/return 0))
          (wasm/set! cap0 (desc_load dt_abs max_desc idx (wasm/global-get DESC_BLOCK_CAPACITY)))
-         (w7dbg_trace block_off cap0 4)
+         (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace block_off cap0 4))
          ;; Mark FREE + coalesce (releases our lock internally).
          (desc_store dt_abs max_desc idx (wasm/global-get DESC_DATA_LENGTH) 0)
          (desc_store dt_abs max_desc idx (wasm/global-get DESC_STATUS)
@@ -3372,9 +3381,13 @@
          ;; its descriptor away. The block's own descriptor, nothing else (the descriptor-table spike)
          (tl_forget off)
          (wasm/set! rc (free_block_off_dispatch off))
-         (wasm/when (wasm/= rc 1)
-           (wasm/when (wasm/>=u off (wasm/global-get HEADER_SIZE))
-             (track_free_bump (read_class_idx (page_of off)))))
+         ;; O1(a), b1 2026-11-05: the tracking bump's page_of + read_class_idx only feed track_free_bump, which does
+         ;; nothing unless tracking is armed (ThreadUnsafe_ALLOC_TRACK_ON, default 0): test the flag first, so an
+         ;; unarmed free pays one global read for tracking and no lookup. Armed, the reads and the bump are as before.
+         (wasm/when (wasm/global-get ThreadUnsafe_ALLOC_TRACK_ON)
+           (wasm/when (wasm/= rc 1)
+             (wasm/when (wasm/>=u off (wasm/global-get HEADER_SIZE))
+               (track_free_bump (read_class_idx (page_of off))))))
          rc))
 
      (wasm/defn- free_block_off_dispatch [off]
@@ -3409,15 +3422,20 @@
        ;; bitmap free into a division by a block size of 0 (MEASURED on the landed builder: rt-kstat-free-as of the literal
        ;; "s"'s block, `wasm trap: integer divide by zero`), or would set a bit and a descriptor inside the static region.
        ;; tally.vs tl_desc refuses the same blocks by the same test, so no count, queue or flush ever names one.
-       (wasm/when (wasm/not= (wasm/i32-load (wasm/+ (page_of off) (wasm/global-get PHV2_MAGIC)) :memory data)
-                             (wasm/global-get PAGE_MAGIC))
-         (wasm/return 0))
+       ;; O1(b), b1 2026-11-05: page_of runs once per free — the page the magic test reads is the page the dispatch
+       ;; uses (same call, same off). cls, my and owner are read after the magic test, in the order they were before.
        (wasm/let [page :- :i32 (page_of off)
-               cls  :- :i32 (read_class_idx page)
-               my :- :i32 (alloc_current_thread_id)
-               owner :- :i32 (wasm/atomic-load :i32
-                                 (wasm/+ page (wasm/global-get PHV2_OWNER)))
+               cls  :- :i32 0
+               my :- :i32 0
+               owner :- :i32 0
                rq :- :i32 0]
+         (wasm/when (wasm/not= (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_MAGIC)) :memory data)
+                               (wasm/global-get PAGE_MAGIC))
+           (wasm/return 0))
+         (wasm/set! cls (read_class_idx page))
+         (wasm/set! my (alloc_current_thread_id))
+         (wasm/set! owner (wasm/atomic-load :i32
+                            (wasm/+ page (wasm/global-get PHV2_OWNER))))
          (wasm/when (wasm/= cls (wasm/global-get OVERFLOW_CLASS))
            (wasm/when (wasm/bit-and (wasm/= owner my) (wasm/not= my 0))
              (wasm/global-set ThreadUnsafe_ALLOC_C15_CURSOR 0)
@@ -3437,7 +3455,7 @@
            (wasm/return (coalesc_free_in_page page off)))
          ;; Bitmap classes.
          (wasm/when (wasm/bit-and (wasm/= owner my) (wasm/not= my 0))
-           (wasm/return (free_on_owned_page page off)))
+           (wasm/return (free_on_owned_page page off cls)))
          ;; A page with NO return queue (a pre-layout image page, L00's rule,
          ;; or the page an id-less instance minted) takes the atomic clear,
          ;; whoever frees: nobody drains anything for it.
@@ -3725,10 +3743,12 @@
      ;; with plain loads/stores (no atomics) and points NEXT_FIT at
      ;; the freed word. Only sound when the caller owns the page and
      ;; the page has a return queue (no other thread clears its bits).
+     ;; O1(d), b1 2026-11-05: the three header reads are the readers' loads written inline (read_bm_off, read_data_off,
+     ;; read_block_size: the same address, the same order), not three calls.
      (wasm/defn- bitmap_free_in_page_plain [page block_off]
-       (wasm/let [bm_off :- :i32 (read_bm_off page)
-               data_off :- :i32 (read_data_off page)
-               block_size :- :i32 (read_block_size page)
+       (wasm/let [bm_off :- :i32 (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_BM_OFF)) :memory data)
+               data_off :- :i32 (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_DATA_OFF)) :memory data)
+               block_size :- :i32 (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_BLOCK_SIZE)) :memory data)
                abs_bm :- :i32 (wasm/+ page bm_off)
                block_idx :- :i32 0
                word_idx :- :i32 0
@@ -3745,7 +3765,7 @@
          (wasm/set! w (wasm/i32-load word_addr :memory data))
          (wasm/when (wasm/zero? (wasm/bit-and w mask))
            ;; Bit was already clear — double-free.
-           (w7dbg_trace block_off block_size 7)
+           (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace block_off block_size 7))
            (wasm/return 0))
          (wasm/i32-store word_addr (wasm/bit-and w (wasm/bit-xor mask -1))
                       :memory data)
@@ -3753,7 +3773,7 @@
          ;; FULL; see bitmap_alloc). Header state, out of band.
          (wasm/i32-store (wasm/+ page (wasm/global-get PHV2_NEXT_FIT))
                       word_idx :memory data)
-         (w7dbg_trace block_off block_size 3)
+         (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace block_off block_size 3))
          1))
 
      ;; free_on_owned_page(page, block_off) -> 1 | 0: the free-side
@@ -3762,9 +3782,10 @@
      ;; class's out-of-band free list (VSv1). The list is a side
      ;; structure — the freed block's bytes are never touched
      ;; (rule 12). An atomic-only page has no list: just clear.
-     (wasm/defn- free_on_owned_page [page block_off]
-       (wasm/let [cls :- :i32 (read_class_idx page)
-               rc :- :i32 0]
+     ;; O1(b), b1 2026-11-05: cls is the class free_block_off_dispatch (the single caller) read from this page in the
+     ;; same call, for the same off, after the page passed the magic test — not re-read here.
+     (wasm/defn- free_on_owned_page [page block_off cls]
+       (wasm/let [rc :- :i32 0]
          (wasm/when (page_no_queue page)
            (wasm/return (bitmap_free_in_page page block_off)))
          (wasm/set! rc (bitmap_free_in_page_plain page block_off))
@@ -3879,7 +3900,7 @@
          (wasm/when (wasm/< (wasm/- w (wasm/i32-load (wasm/+ rq (wasm/global-get RQ2_READ_CURSOR)) :memory data)) 0)
            (wasm/set! w (wasm/i32-load (wasm/+ rq (wasm/global-get RQ2_READ_CURSOR)) :memory data)))
          (rq_set_read rq w)
-         (w7dbg_trace page count 9)
+         (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace page count 9))
          (wasm/when (wasm/> count 0)
            (wasm/global-set ThreadUnsafe_ALLOC_KSTAT_DRAINS
              (wasm/+ (wasm/global-get ThreadUnsafe_ALLOC_KSTAT_DRAINS) 1))
@@ -3946,7 +3967,7 @@
              (wasm/br lp)))
          ;; Publish the read cursor (owner-only plain store).
          (rq_set_read rq_abs read)
-         (w7dbg_trace page count 9)
+         (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace page count 9))
          (wasm/when (wasm/> count 0)
            (wasm/global-set ThreadUnsafe_ALLOC_KSTAT_DRAINS
              (wasm/+ (wasm/global-get ThreadUnsafe_ALLOC_KSTAT_DRAINS) 1))

@@ -1,0 +1,27 @@
+vs-record 1
+name vs.net.bytes/from-b64
+source src/vs/net/bytes.vs
+span sha256:9ee45e946725cc1eadd22497211cdfff89565b8637f4b4e9a6c1be894a8c6c84 1233
+order 1009056
+module fn fn.wasm sha256:a95bcc5bd2d0ea4798044d899f1794211b400ea4c370d9c61419d640b6028d82 2111 kind=1 arity=65
+leaf fn 0 ""
+leaf fn 1 "vs.net.bytes/len"
+leaf fn 2 "number-zero?"
+leaf fn 3 "vs.net.bytes/DEC-SLICE"
+leaf fn 4 "lookup-value"
+leaf fn 5 "min"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.core/rt-ssub"
+leaf fn 8 "vs.net.bytes/kernel-tail"
+leaf fn 9 "vs.core/rt-b64-decode"
+leaf fn 10 "some?"
+leaf fn 11 "vs.net.bytes/ENC-SLICE"
+leaf fn 12 "conj"
+leaf fn 13 "vs.core/rt-supersede"
+leaf fn 14 "vector?"
+leaf fn 15 "vec"
+leaf fn 16 "count"
+leaf fn 17 "vs.net.bytes/join-range"
+leaf fn 18 "vs.net.bytes/decode-chars"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

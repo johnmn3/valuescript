@@ -1,0 +1,30 @@
+vs-record 1
+name eve.encoding/double->long-bits
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:d5c44cea5e4bf6a0a9028dea9e6af44f0c7e23fe79c0e90c5449eedfe8ab2de9 76
+module meta meta.wasm sha256:e556b8de5d81788d0e029106739397904f08480bf7108807669cd8a3f9728dc6 656 kind=0
+module fn fn.wasm sha256:a67f424c07ce3240d0f1aebdef151ea36a3a7473a4be2bd16bb29f5b0a6aff5b 602 kind=1 arity=65
+leaf meta 0 "eve.encoding/double->long-bits"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01double->long-bits"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01d"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.encoding/-cell"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "eve.encoding/CELL_BYTES"
+leaf fn 4 "mmap/reserve!"
+leaf fn 5 "reset!"
+leaf fn 6 "mmap/f64!"
+leaf fn 7 "mmap/i64"
+inline eve.encoding/cell
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

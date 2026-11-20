@@ -1,0 +1,19 @@
+vs-record 1
+name vs.macros/-agg-assoc-val
+source src/vs/macros.vs
+span sha256:115c9c26e9068e3fb6282ed86d35c8b0fbd70d4785cb6697374d369156578fe1 457
+order 439
+module fn fn.wasm sha256:6e1e950ee7c3ca77e251aefb55ed4fd72ee3705ec773b91f689f202eb45a58ce 3052 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "assoc!"
+leaf fn 5 "assoc"
+leaf fn 6 "vs.macros/-strict-eq"
+leaf fn 7 "__agg_k"
+inline vs.macros/-agg-head
+inline vs.macros/-agg-sym-is?
+inline vs.macros/-val-eq
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

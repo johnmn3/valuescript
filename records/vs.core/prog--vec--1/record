@@ -1,35 +1,37 @@
 vs-record 1
 name vs.core/prog--vec--1
 source src/vs/core.vs
-span sha256:ce51e70a1e738dde9891e3524564edb53110eae2e1985a9dbd8c1a8c70db5690 754
-module fn fn.wasm sha256:8792142b253bbfd14642deca4ddb83e83296bfd44444bded0857223ac79c2250 2357 kind=1
-leaf fn 0 "vs.core/rt-nil?"
-leaf fn 1 "vs.core/rt-vec0"
-leaf fn 2 "vs.core/rt-vec?"
-leaf fn 3 "vs.core/rt-map-entry?"
-leaf fn 4 "vs.core/rt-seqat"
-leaf fn 5 "vs.core/rt-vconj"
+span sha256:6edc31ebbf9054c9cf4b17acf5b48113999068164f632d6e882cd78acec1249f 829
+order 1103
+module fn fn.wasm sha256:7f730f7f237cca5cc707f28c49651710324dd1fe4d7fee7f83716144ffec2c93 2390 kind=1
+leaf fn 0 "clojure.lang.Seqable"
+leaf fn 1 "seq"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-map?"
+leaf fn 5 "\x02:vs-type"
 leaf fn 6 "vs.core/rt-nil"
-leaf fn 7 "vs.core/rt-root-with-meta"
-leaf fn 8 "vs.core/-atom?"
-leaf fn 9 "vs.core/rt-lazy?"
-leaf fn 10 "vs.core/rt-seqkind"
-leaf fn 11 "vs.core/rt-text?"
-leaf fn 12 "vs.core/rt-map?"
-leaf fn 13 "vs.core/rt-items"
-leaf fn 14 "vs.core/prog-h-ea?"
-leaf fn 15 "vs.core/prog-h-ea-snapshot"
-leaf fn 16 "java.lang.IllegalArgumentException"
-leaf fn 17 "Don't know how to create ISeq from: "
-leaf fn 18 "vs.core/prog-h-class-name"
-leaf fn 19 "vs.core/rt-scat"
-leaf fn 20 "vs.core/prog-h-throwable"
-leaf fn 21 "throw-error"
+leaf fn 7 "vs.core/-c2-get3"
+leaf fn 8 " vs-jview"
+leaf fn 9 "vs.core/rt-var-find"
+leaf fn 10 "vs.core/rt-call1"
+leaf fn 11 "vs.core/line-view?"
+leaf fn 12 "vs.core/line-view-vec"
+leaf fn 13 "vs.core/rt-vec0"
+leaf fn 14 "vs.core/rt-vec?"
+leaf fn 15 "vs.core/rt-map-entry?"
+leaf fn 16 "vs.core/rt-seqat"
+leaf fn 17 "vs.core/rt-vconj"
+leaf fn 18 "vs.core/rt-root-with-meta"
+leaf fn 19 "vs.core/-atom?"
+leaf fn 20 "vs.core/prog-h-lzitems"
+leaf fn 21 "vs.core/rt-items"
 leaf fn 22 "vs.core/rt-lix"
-leaf fn 23 "values-equal"
-leaf fn 24 "vs.core/rt-accvec"
-leaf fn 25 "vs.core/rt-seqn"
-leaf fn 26 "vs.core/rt-vconj-lin"
-inline vs.core/prog-h-lzitems
+leaf fn 23 "vs.core/rt-seqkind"
+leaf fn 24 "values-equal"
+leaf fn 25 "vs.core/rt-accvec"
+leaf fn 26 "vs.core/rt-seqn"
+leaf fn 27 "vs.core/rt-vconj-lin"
+inline vs.core/prog-h-jview
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,23 @@
+vs-record 1
+name java.lang.String/lower-case*
+source src/java/lang/String.vs
+span sha256:087e08e82a08985d4f9ae4561f434d096e9c2c5df1c1c816e4275a297ba8cec7 248
+order 1007508
+module fn fn.wasm sha256:db6b6f12de435a6cfa5bd7c04cf53b49438838ac4545203ed73fb60aaa299b2c 1851 kind=1 arity=65
+leaf fn 0 "java.lang.String/units"
+leaf fn 1 "count"
+leaf fn 2 "values-equal"
+leaf fn 3 "clojure.string/lower-case"
+leaf fn 4 "str"
+leaf fn 5 "lookup-value"
+leaf fn 6 "clo-31321aab8da203aa"
+leaf fn 7 "nth"
+leaf fn 8 "greater-or-equal"
+leaf fn 9 "less-or-equal"
+leaf fn 10 "less-than"
+leaf fn 11 "conj"
+leaf fn 12 "vs.core/rt-supersede"
+leaf fn 13 "map"
+leaf fn 14 "apply"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,13 @@
++
+<
+=
+nil?
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.form-runtime/isVector
+vs.macros/-agg-head-any
+vs.macros/-fnth
+vs.macros/-val-eq
+vs.macros/-vec2
+vs.macros/and-core
+vs.macros/defn-core

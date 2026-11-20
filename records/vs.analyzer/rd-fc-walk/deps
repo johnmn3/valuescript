@@ -1,0 +1,13 @@
++
+=
+deref
+form-count
+form-list?
+form-vector?
+nil?
+reset!
+vs.analyzer/rd-em-opaque?
+vs.analyzer/rd-fc-map-kids
+vs.analyzer/rd-fc-site
+vs.macros/cond-core
+vs.macros/defn-core

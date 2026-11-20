@@ -1,0 +1,59 @@
+vs-record 1
+name eve.map/copy-node-patch-child!
+source vendor/eve/src/eve/map.cljc
+span sha256:f95bc66d99774bc62c650306cb232f097ecf75cc5b44a16aad659f997857d6f3 414
+module meta meta.wasm sha256:4ab0ac0871b389a14af126709b67a74c1578435e46e2ec44075cc56f85e68ba6 950 kind=0
+module fn fn.wasm sha256:101279dba9bf763199f55fbdc947b3189eba62d6aaf288f9476f09fd29b305a6 8102 kind=1 arity=70
+leaf meta 0 "eve.map/copy-node-patch-child!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01copy-node-patch-child!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Bulk-copy a bitmap node and patch one child pointer. Returns new offset."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01src-off"
+leaf meta 13 "\x01data-bm"
+leaf meta 14 "\x01node-bm"
+leaf meta 15 "\x01child-idx"
+leaf meta 16 "\x01new-child-off"
+leaf meta 17 "\x02:private"
+leaf meta 18 "zipmap"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.map/NODE_HEADER_SIZE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-ulong"
+leaf fn 7 "eve.map/node-kv-total-size"
+leaf fn 8 "number?"
+leaf fn 9 "eve.slab-io/domains"
+leaf fn 10 "deref"
+leaf fn 11 "mmap/i32"
+leaf fn 12 "nth"
+leaf fn 13 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 15 "vs.core/num-band"
+leaf fn 16 "vs.core/num-ushr"
+leaf fn 17 "mmap/copy!"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-copy-block!"
+leaf fn 19 "vs.core/num-zero?"
+leaf fn 20 "mmap/store-i32!"
+leaf fn 21 "mmap/i32!"
+leaf fn 22 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 23 "vs.core/num-long"
+leaf fn 24 "vs.core/num-uint"
+inline eve.map/node-byte-size
+inline eve.slab-io/alloc!
+inline eve.slab-io/copy-block!
+inline eve.slab-io/write-i32!
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

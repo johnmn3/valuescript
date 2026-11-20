@@ -1,0 +1,50 @@
+vs-record 1
+name vs.core/file-slices
+source src/vs/core.vs
+span sha256:025914d2937e3360de9c75012fabbb067e9683eba2dcfaf6004df129c1fe0109 1762
+order 2584
+module fn fn.wasm sha256:5f68c51668d1a828f9ae5ec0bd6696d58db84ce54fb0459e870f2480d215450f 796 kind=1
+module clo-4f87cff023ab34c0 clo-4f87cff023ab34c0.wasm sha256:9bbd9739b05d973a18d629ca60cb35112a66ec2049c5e2c1f5a91c3bf744ed63 3414 kind=1 cid=clo-4f87cff023ab34c0 capc=4 argc=0
+module clo-aa10acbb30ad6691 clo-aa10acbb30ad6691.wasm sha256:847da22d77f3c82165644757dee0afa8be7573356a5629619172851bf0cc14ea 341 kind=1 cid=clo-aa10acbb30ad6691 capc=1 argc=0
+leaf fn 0 "vs.core/rt-struct-get"
+leaf fn 1 "vs.core/prog--nth--2"
+leaf fn 2 "identity"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/rt-vec0"
+leaf fn 5 "vs.core/rt-vconj-lin"
+leaf fn 6 "vs.core/fr-open-stamped"
+leaf fn 7 "clo-4f87cff023ab34c0"
+leaf fn 8 "clo-aa10acbb30ad6691"
+leaf fn 9 "try-runtime"
+leaf clo-4f87cff023ab34c0 0 "vs.core/rt-struct-get"
+leaf clo-4f87cff023ab34c0 1 "wasi/path-read"
+leaf clo-4f87cff023ab34c0 2 "vs.core/rt-num?"
+leaf clo-4f87cff023ab34c0 3 "vs.core/rt-nil"
+leaf clo-4f87cff023ab34c0 4 "vs.core/fr-throw!"
+leaf clo-4f87cff023ab34c0 5 "vs.core/rt-strlen"
+leaf clo-4f87cff023ab34c0 6 "vs.core/fr-tail-of-text"
+leaf clo-4f87cff023ab34c0 7 "vs.core/rt-num"
+leaf clo-4f87cff023ab34c0 8 "vs.core/rt-nan?"
+leaf clo-4f87cff023ab34c0 9 "values-equal"
+leaf clo-4f87cff023ab34c0 10 "vs.core/prog-h-div0"
+leaf clo-4f87cff023ab34c0 11 "vs.core/rt-trunc-div"
+leaf clo-4f87cff023ab34c0 12 "vs.core/prog-h-quot-finite"
+leaf clo-4f87cff023ab34c0 13 "vs.core/rt-vec0"
+leaf clo-4f87cff023ab34c0 14 "\x0a"
+leaf clo-4f87cff023ab34c0 15 "vs.core/rt-str-find"
+leaf clo-4f87cff023ab34c0 16 "vs.core/rt-nil?"
+leaf clo-4f87cff023ab34c0 17 "vs.core/rt-vconj"
+leaf clo-4f87cff023ab34c0 18 "vs.core/rt-vcount"
+leaf clo-4f87cff023ab34c0 19 "vs.core/prog--nth--2"
+leaf clo-4f87cff023ab34c0 20 "vs.core/rt-vconj-lin"
+leaf clo-4f87cff023ab34c0 21 "vs.core/file-stamp-of-fd"
+leaf clo-aa10acbb30ad6691 0 "wasi/close"
+inline vs.core/file-range-size
+inline vs.core/fr-restamp!
+inline vs.core/prog--max--2
+inline vs.core/prog--min--2
+inline vs.core/prog--quot--2
+inline vs.core/prog--vector--1
+inline vs.core/prog--vector--3
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

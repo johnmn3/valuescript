@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Random/-uniquifier
+source src/java/util/Random.vs
+span sha256:d7b934d2f3bf295c05ae1b4061744b4cc6cecf5a12e57340df487e9494dce512 41
+module value value.wasm sha256:9350acc9a14c133996524840a3831b8e6d18c02c1073a3c2970f50e06c7bfdc2 532 kind=2
+leaf value 0 "java.util.Random/-uniquifier"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,66 @@
+vs-record 1
+name vs.jit-wasm/w5-why-impure
+source src/vs/jit_wasm.vs
+span sha256:2ac583aaee77c6bc259eaaa2510e03953b19e975ede5620a9bdecc0162f296a7 1641
+order 684
+module fn fn.wasm sha256:95bed88c61b9629948e0d5febe5979a3975dc6038615dcfd397aa6d0e16538b7 6590 kind=1
+module clo-9312569f7ccc32dc clo-9312569f7ccc32dc.wasm sha256:a09a2fbd7b191212a3bf8b67cd644be6ef711e5d9ab57ce1d5204c7a2d9e70ff 463 kind=1 cid=clo-9312569f7ccc32dc capc=1 argc=1
+module clo-160455f38b6880ba clo-160455f38b6880ba.wasm sha256:16789d14e511ea3a660adbbc5e44be097bde9314aa798d1622e6a5f444d13957 357 kind=1 cid=clo-160455f38b6880ba capc=1 argc=1
+module clo-5fb0e0e3e1b6d0d6 clo-5fb0e0e3e1b6d0d6.wasm sha256:6319c1fa36d7d4757125b0014de6565a901880bb85ad21ac0428b2f40a5ea641 462 kind=1 cid=clo-5fb0e0e3e1b6d0d6 capc=1 argc=1
+module clo-14ca029b227d4cb8 clo-14ca029b227d4cb8.wasm sha256:114bfb85e8a17a02a081a0cb6f00d84ea559097051b79060ce38bbc19b60e0ef 439 kind=1 cid=clo-14ca029b227d4cb8 capc=1 argc=1
+leaf fn 0 "values-equal"
+leaf fn 1 "test"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w5-why-impure"
+leaf fn 4 "then"
+leaf fn 5 "else"
+leaf fn 6 "clo-9312569f7ccc32dc"
+leaf fn 7 "forms"
+leaf fn 8 "vs.jit-wasm/ir-count"
+leaf fn 9 "clo-160455f38b6880ba"
+leaf fn 10 "vs.jit-wasm/-ir-node-block?"
+leaf fn 11 "args"
+leaf fn 12 "vs.jit-wasm/-ir-slab-get"
+leaf fn 13 "vs.jit-wasm/w5-sc-pure?"
+leaf fn 14 "vs.jit-wasm/w5-sc-numeric-call?"
+leaf fn 15 "vs.jit-wasm/w5-rung-mt"
+leaf fn 16 "vs.jit-wasm/w5-rung-test?"
+leaf fn 17 "clo-5fb0e0e3e1b6d0d6"
+leaf fn 18 "vs.jit-wasm/uni-callee-name"
+leaf fn 19 "vs.jit-wasm/w5-rung-opname"
+leaf fn 20 "greater-or-equal"
+leaf fn 21 "less-or-equal"
+leaf fn 22 "boxed-arm:"
+leaf fn 23 "str"
+leaf fn 24 "call:"
+leaf fn 25 "vs.jit-wasm/w5-sc-elide?"
+leaf fn 26 "clo-14ca029b227d4cb8"
+leaf fn 27 "bindings"
+leaf fn 28 "body"
+leaf fn 29 "vs.jit-wasm/w5-let-env"
+leaf fn 30 "vs.jit-wasm/w5-loop-mts"
+leaf fn 31 "vs.jit-wasm/w5-loop-env"
+leaf fn 32 "node-key:"
+leaf clo-9312569f7ccc32dc 0 "forms"
+leaf clo-9312569f7ccc32dc 1 "vs.jit-wasm/ir-get"
+leaf clo-160455f38b6880ba 0 "vs.jit-wasm/w5-recur-arg"
+leaf clo-5fb0e0e3e1b6d0d6 0 "args"
+leaf clo-5fb0e0e3e1b6d0d6 1 "vs.jit-wasm/ir-get"
+leaf clo-14ca029b227d4cb8 0 "bindings"
+leaf clo-14ca029b227d4cb8 1 "vs.jit-wasm/ir-get"
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/nbinds
+inline vs.jit-wasm/recur-argc
+inline vs.jit-wasm/w5-rung-op
+inline vs.jit-wasm/w5-sc-rung-call?
+inline vs.jit-wasm/w5-why-impure-n
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

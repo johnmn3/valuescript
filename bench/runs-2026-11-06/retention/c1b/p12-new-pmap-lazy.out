@@ -1,0 +1,4 @@
+SNAP split regions 62 live-bytes 11538740 live (0 0 0 9685 52517 262 6 1672 78 46 34 29 1731 46 34)
+SNAP after-new-pmap-lazy regions 69 live-bytes 15311636 live (0 0 0 9696 107265 1873 6 1772 80 46 36 29 1731 46 34)
+SNAP next-form regions 69 live-bytes 15314260 live (0 0 0 9698 107266 1875 6 1775 80 46 35 30 1731 46 34)
+RESULT new-pmap-lazy 50000

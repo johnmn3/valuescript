@@ -2,9 +2,10 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-uleb5-ph
 source src/vs/jit/wasm_builder.vs
 span sha256:51f7d3215707373321d50b360adf08518101ddf534e391ac9bb25a57d76fda92 195
+order 45
 module fn fn.wasm sha256:b8eab34ae2212df5848b6c4a5fdfc6a183897e7c1ae8ba77aea28b6b79f927d6 477 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "\x02:ok"
 layout none
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -414,10 +414,6 @@
    ;; carrier (core.vs), which the generated vocabulary leaves out as an internal name — its thunk is the
    ;; interpreted fn, run once when the seq is first read (OUTPUT-CONTROL.md §11)
    "lazy-seq*" (fn [thunk] (lazy-seq* thunk))
-   ;; `delay`'s and `time`'s expansions, `(delay* (fn* [] body))` / `(time* (fn* [] body))` (macros.vs), the same
-   ;; shape and the same omission. MEASURED without: cohost.shim's run-time load stopped with "Unable to resolve
-   ;; symbol: delay*"
-   "delay*" (fn [thunk] (delay* thunk)) "time*" (fn [thunk] (time* thunk))
    "clojure.core/println" r-println "clojure.core/require" r-require
    ;; no JVM: every system property is absent (editors probe java.version — Calva's interrupt
    ;; does, vs/repl/REPL-DECISIONS.md E13); the environment is the host's
@@ -474,14 +470,7 @@
   [forms]
   (loop [i 0 nm (ev/current-ns)]
     (when (< i (count forms))
-      ;; only a form's head and its second element are read here: the whole form as data would resolve its
-      ;; auto-resolved keywords before the file's `ns` form has run (MEASURED: a library naming ::alias/k after its
-      ;; own (:require [… :as alias]) stopped at this pass with "Invalid token")
-      (let [f (nth forms i)
-            v (if (and (vs.analyzer/mx-seq-form? f) (> (vs.compiler-utils/form-count f) 1))
-                (list (ev/form-val (vs.compiler-utils/form-nth f 0)) (ev/form-val (vs.compiler-utils/form-nth f 1)))
-                nil)
-            h (head-name v)]
+      (let [v (ev/form-val (nth forms i)) h (head-name v)]
         (cond
           (and (= h "ns") (symbol? (second v))) (recur (inc i) (str (second v)))
           (and h (contains? -def-heads h) (symbol? (second v)))
@@ -546,6 +535,27 @@
 
 ;; ── evaluating ──────────────────────────────────────────────────────────────────────────────────────────────
 
+(defn- unported-what
+  "the form name in the analyzer's not-handled refusal, else nil. Two wordings: analyzer.vs vs-unported-throw's
+   `vs-analyze: unsupported form <name> (the analyzer has no rule for this form yet)` and the older `vs-analyze: unported
+   form <name>`. MEASURED (D72, pair c0ed2a39 and 756da5f9): reading only the older wording, `(let [a])` printed the raw
+   refusal, `Syntax error compiling: vs-analyze: unsupported form let (the analyzer has no rule for this form yet)`."
+  [s]
+  (when (string? s)
+    (let [p "vs-analyze: unsupported form " sfx " (the analyzer has no rule for this form yet)" p0 "vs-analyze: unported form "
+          w (cond (and (str/starts-with? s p) (str/ends-with? s sfx)) (subs s (count p) (- (count s) (count sfx)))
+                  (str/starts-with? s p0) (subs s (count p0))
+                  :else nil)]
+      (when (and (string? w) (seq w) (not (str/includes? w " "))) w))))
+
+(defn- refusal-text
+  "a refusal of the form named `what`: a special form's own head is malformed input; any other head is a symbol the
+   analyzer could not resolve"
+  [what]
+  (if (contains? #{"let" "fn" "if" "def" "loop" "do" "quote" "try" "letfn" "recur" "throw" "var" "set!" "new"} what)
+    (str "Syntax error compiling: malformed " what " form")
+    (str "Syntax error compiling: Unable to resolve symbol: " what " in this context")))
+
 (defn- err-text
   "the printed form of a caught failure: a trip (a name) or a thrown value"
   [stage r]
@@ -553,14 +563,13 @@
         frames (ev/frames)
         tr (if (seq frames) (apply str (map (fn [f] (str "\n    at " f)) frames)) "")]
     (if (vs.core/rt-trip? r)
-      (let [v (str v) p "vs-analyze: unported form "]
-        (if (and (= stage :analyze) (str/starts-with? v p) (not (str/includes? (subs v (count p)) " ")))
-          (let [what (subs v (count p))]
-            (if (contains? #{"let" "fn" "if" "def" "loop" "do" "quote" "try" "letfn" "recur" "throw" "var" "set!" "new"} what)
-              (str "Syntax error compiling: malformed " what " form")
-              (str "Syntax error compiling: Unable to resolve symbol: " what " in this context")))
+      (let [v (str v) what (when (= stage :analyze) (unported-what v))]
+        (if what
+          (refusal-text what)
           (str (if (= stage :analyze) "Syntax error compiling: " "Execution error: ") v tr)))
-      (let [msg (ex-message v) data (ex-data v)]
+      (let [msg (ex-message v) data (ex-data v) what (when (= stage :analyze) (unported-what msg))]
+        (if what
+          (refusal-text what)
         (str (if (= stage :analyze) "Syntax error compiling: " "Execution error: ")
              (if (string? msg) msg (printed v))
              ;; ex-data through the bounded printer: `(ex-info "x" {:s (range)})` must not hang the error path. The
@@ -573,7 +582,7 @@
                       (not (and (= stage :analyze) (= data {:type :reader-exception}))))
                (str "\n" (printed data))
                "")
-             tr)))))
+             tr))))))
 
 (defn- caught? [r] (or (vs.core/rt-thrown? r) (vs.core/rt-trip? r)))
 
@@ -616,20 +625,11 @@
     (swap! ev/ctx assoc :*e e)
     (if (and (vs.core/rt-thrown? r) (ev/output-limit-abort? e)) (assoc res :abort true) res)))
 
-(defn- form-val
-  "the reader form f as data, its auto-resolved keywords (::k, ::alias/k) resolved first against THE SESSION's
-   namespace — the analyzer's own rule (vs.analyzer/auto-kw-normalize over this namespace's context). ev/form-val
-   alone resolves them against the program's namespace table, which holds no alias a session's require made:
-   MEASURED, `(require '[clojure.string :as s])` then `::s/x`, and a required library whose body names `::io/file`
-   after `[cohost.io :as io]`, each stopped with \"Invalid token\"; cohost.shim did not load."
-  [f]
-  (ev/form-val (vs.analyzer/auto-kw-normalize f (nsc-for (ev/current-ns)))))
-
 (defn eval-form
   "one reader form -> a result map"
   [f]
   (ev/reset-frames!)
-  (let [v (form-val f)
+  (let [v (ev/form-val f)
         h (head-name v)
         res (cond
               (= h "ns")
@@ -770,7 +770,7 @@
   "one reader form in the current namespace -> its value, evaluated as eval-form evaluates one (the REPL's `ns`; the
    compiler's analyzer, then the evaluator), a failure raised"
   [f]
-  (let [v (form-val f)]
+  (let [v (ev/form-val f)]
     (if (= (head-name v) "ns")
       (let [r (vs.core/rt-try-any (fn [] (eval-ns-form! f v)))]
         (if (caught? r) (raise! :eval r) nil))

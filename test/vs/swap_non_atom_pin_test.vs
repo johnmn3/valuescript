@@ -30,3 +30,27 @@
           _ (try (swap! nil inc) (catch Throwable e nil))
           after (cons-loop-us)]
       (is (< after (* 5 (max before 1))) (str "before " before " us, after " after " us")))))
+
+;; D64 (2026-11-10): the same leaked pin on the four entries the 2026-11-07 fix did not reach. Each raised its error
+;; inside the writer's pin with nothing to release it. MEASURED on pair 756da5f9 (landing/d56/pinleak/pl.vs, one process
+;; per case, a 20k-cons loop before / after the caught error): a statement (swap! nil conj 1) 99 ms -> 13.4 s;
+;; (add-watch nil ...) 90 ms -> 12.8 s; (set-validator! {} nil) 100 ms -> 12.4 s; (aget (array 1 2 3) nil) 108 ms ->
+;; 13.2 s; value-position (swap! nil inc) unchanged (0.99x). The fix checks the operand (or casts the index) before the
+;; pin: prog-h-state-commit-loop-w!, prog-h-atom-meta-swap!, prog-h-ea-aget, prog-h-ea-nth.
+(def an-array (array 1 2 3))
+(deftest a-raise-on-the-other-pinned-entries-leaves-allocation-alone
+  (testing "each still raises Clojure's error"
+    (is (thrown? Throwable (do (swap! nil conj 1) nil)))
+    (is (thrown? Throwable (add-watch nil :k (fn [k r o n] n))))
+    (is (thrown? Throwable (set-validator! {} nil)))
+    (is (thrown? Throwable (aget an-array nil)))
+    (is (thrown? Throwable (nth an-array 1e10))))
+  (testing "and none of them leaves a pin behind"
+    (let [before (cons-loop-us)
+          _ (try (do (swap! nil conj 1) nil) (catch Throwable e nil))
+          _ (try (add-watch nil :k (fn [k r o n] n)) (catch Throwable e nil))
+          _ (try (set-validator! {} nil) (catch Throwable e nil))
+          _ (try (aget an-array nil) (catch Throwable e nil))
+          _ (try (nth an-array 1e10) (catch Throwable e nil))
+          after (cons-loop-us)]
+      (is (< after (* 5 (max before 1))) (str "before " before " us, after " after " us")))))

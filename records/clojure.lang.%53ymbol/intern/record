@@ -1,0 +1,16 @@
+vs-record 1
+name clojure.lang.Symbol/intern
+source src/clojure/lang/Symbol.vs
+span sha256:3d41160253c8bb004812af0defcdbfcd0dd62a49058787f5feeb0b3b1561b694 143
+order 1007379
+module fn fn.wasm sha256:11a5c17f4b74863975d1eec9e1607d7d230a58a3c26cf61f89d6eb85dc8d1dfa 930 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:9757a9ce68c17357e97f0ef86cd1e26d21164ab9ce88e8fa30fd3eac78e2fb83 339 kind=1 arity=66
+leaf fn 0 "/"
+leaf fn 1 "clojure.string/index-of"
+leaf fn 2 "values-equal"
+leaf fn 3 "subs"
+leaf fn 4 "nth"
+leaf fn 5 "symbol"
+leaf fn.1 0 "symbol"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

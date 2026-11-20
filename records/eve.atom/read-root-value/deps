@@ -1,0 +1,16 @@
+==
+clojure.core/merge
+eve.atom/live-ptr?
+eve.deftype-proto.alloc/read-header-tag
+eve.deftype-proto.alloc/scalar-block->value
+eve.deftype-proto.serialize/SCALAR_BLOCK_TYPE_ID
+eve.deftype-proto.serialize/get-header-constructor
+ex-info
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/expand-by-name
+vs.macros/when-core

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-35f3672a880ed855
+source vendor/eve/src/eve/set.cljc
+span sha256:269389eebcd28651ee59eb2190ca6e064c346d4451db684ba7cc87d38d31b885 1297
+order 1011324
+module clo-35f3672a880ed855 clo-35f3672a880ed855.wasm sha256:44db8e8dd7154fb7b13d12377afe21a02f236c7029049c10e8c9ad1b1da6cd1a 386 kind=1 cid=clo-35f3672a880ed855 capc=0 argc=1 arity=65
+leaf clo-35f3672a880ed855 0 "nth"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

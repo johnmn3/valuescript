@@ -1,0 +1,13 @@
++
+-
+<
+=
+>=
+vs.core/line-range-eol
+vs.core/line-view-offs-done?
+vs.core/rt-nil?
+vs.core/rt-seqat
+vs.core/rt-vconj
+vs.core/rt-vcount
+vs.core/rt-vec0
+vs.macros/defn-core

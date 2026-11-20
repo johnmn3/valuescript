@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/mx-defmacro-arities
 source src/vs/analyzer.vs
 span sha256:0e887c765bf9a97480b54d385477deec2fb9cb72bc947156d88867cbb5acfbce 524
-module fn fn.wasm sha256:09c94fb82b1e035065cf5f553b95e1b344073babda48065e6a6602d3bb13aff3 1571 kind=1
+order 1092
+module fn fn.wasm sha256:a73bcb21103eb114d0589353e0faf1a31633c774ca299ef4dbb6aae999eab5a8 1616 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
@@ -13,4 +14,4 @@ leaf fn 6 "vs.analyzer/reader-accum-push"
 leaf fn 7 "vs.analyzer/make-list"
 inline vs.analyzer/mx-args2
 layout value
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

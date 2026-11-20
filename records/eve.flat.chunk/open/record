@@ -1,0 +1,64 @@
+vs-record 1
+name eve.flat.chunk/open
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c36ed42d205f076b5d6c55a706cd4a27ef30bf084b0980fbc5417d467c58b7c1 226
+module meta meta.wasm sha256:1e4656952ae749597e16bbfac7fdd7b06c9c82c981b089c0cf2566119eae25f1 894 kind=0
+module value value.wasm sha256:311424d078d53b8a2a7d62b72479972ebf0ee31ad9c48c90bd975227c32b08ef 393 kind=2
+module meta.1 meta.1.wasm sha256:21a773700cd1a1fd0401434a4bcf3300c34d1182e318f122c88db58b8f9d0118 612 kind=0
+module value.1 value.1.wasm sha256:311424d078d53b8a2a7d62b72479972ebf0ee31ad9c48c90bd975227c32b08ef 393 kind=2
+module meta.2 meta.2.wasm sha256:21a773700cd1a1fd0401434a4bcf3300c34d1182e318f122c88db58b8f9d0118 612 kind=0
+module fn fn.wasm sha256:2fff2137f90ae0eba4721305b61b936abff18b2acdbb7ae64d7e100eda2e2b0f 490 kind=1 arity=65
+leaf meta 0 "eve.flat.chunk/open"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01open"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The handle reading the packed chunk in bs \xe2\x80\x94 the trusted door of\x0a   FORMAT-V1 \xc2\xa710: the header is checked, the nodes are not."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.flat.chunk/open"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.flat.chunk/open"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat.chunk"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01open"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.flat.chunk/open"
+leaf value.1 1 "vs.core/rt-def-set!"
+leaf meta.2 0 "eve.flat.chunk/open"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.flat.chunk"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01open"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:declared"
+leaf meta.2 9 "zipmap"
+leaf meta.2 10 "merge"
+leaf meta.2 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.chunk/header-ctx"
+leaf fn 1 "\x02:vs-lay--1363630886"
+leaf fn 2 "\x02:root"
+leaf fn 3 "vs.core/rt-field"
+leaf fn 4 "eve.flat.chunk/read-value"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

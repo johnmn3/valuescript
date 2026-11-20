@@ -1,3 +1,0 @@
-<component name="DependencyValidationManager">
-  <scope name="classlib-emu" pattern="file[teavm-classlib]:src/main/java/*" />
-</component>

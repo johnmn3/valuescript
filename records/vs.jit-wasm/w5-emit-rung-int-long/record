@@ -1,0 +1,28 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-rung-int-long
+source src/vs/jit_wasm.vs
+span sha256:8eb701545e6ebbf3c65c945cbc2566f761cf6baf1034f0919fbf583162f87dd7 1240
+order 467
+module fn fn.wasm sha256:2f87d0745c39fb60a7c792a9d156a2ab4f01858db9b1cc38aa309240067b7ae6 2100 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-emit-rung"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 5 "vs.jit-wasm/numbox-scratch"
+leaf fn 6 "vs.jit-wasm/-wcoff"
+leaf fn 7 "vs.jit-wasm/emit-gap"
+leaf fn 8 "vs.jit.wasm-builder/local-set"
+leaf fn 9 "vs.jit.wasm-builder/local-get"
+leaf fn 10 "vs.jit.wasm-builder/if-result"
+leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 12 "vs.jit-wasm/w5-emit-box-local"
+leaf fn 13 "vs.jit-wasm/wu-fi-d2"
+leaf fn 14 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-end"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-op
+inline vs.jit-wasm/w5-rung-s
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

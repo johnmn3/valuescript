@@ -1,0 +1,11 @@
+<
+vs.core/deferred-text?
+vs.core/line-range
+vs.core/line-range-leaf?
+vs.core/line-range-lim
+vs.core/materialise-text!
+vs.core/prog-h-line-chunks
+vs.core/prog-h-lzcount
+vs.core/rt-nil
+vs.core/rt-strlen
+vs.macros/defn-core

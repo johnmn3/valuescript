@@ -1,0 +1,9 @@
++
+<
+vs.core/frame-slot-offset
+vs.core/line-range-eol
+vs.core/line-range-line
+vs.core/prog-h-reduced?
+vs.core/rt-call2
+vs.core/rt-struct-get
+vs.macros/defn-core

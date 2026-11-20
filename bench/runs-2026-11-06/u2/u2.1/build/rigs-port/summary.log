@@ -1,0 +1,35 @@
+22:07:50 ET port rigs · kernel 1a625b5a39bc7401 · program-runtime (K1 emit of the edited port) 8bcdffd44aa545cb
+22:09:35 ET kernel_direct_tally rc=0 TALLY: 27/27 PASS
+RESULT T1 zero-copy promotion               PASS  N=1000 adopter holds the scope's own blocks True; blocks the adoption allocated 2 (the result reache
+RESULT T2 toss reclaims leftovers           PASS  leftover blocks 1917, still allocated after the toss 0; result whole after churn True; the toss free
+RESULT T3 foreign value refused             PASS  raised: swap!: value allocated in atom domain 4 (foreign); the atom is in domain 0 (runtime); atom u
+RESULT T4 the use-after-free classes        PASS  ML-1a cached box intact True | ML-1b table-held insert intact True (control: an insert the rig never
+RESULT T5 cross-atom share                  PASS  M's count once b stored it 2; both wrote inside it (a's view intact True); after a dropped its copy 
+RESULT T6 cross-thread reader pin           PASS  held value whole while pinned True; freed after the unpin True (378 blocks)
+RESULT T7 deref held across the source's write PASS  held value whole until the toss True; freed at the toss True (257 blocks)
+RESULT T8 atoms a scope creates             PASS  19 dropped atoms: 0 of 760 blocks still allocated after the toss; the adopted atom's value whole Tru
+RESULT T9 counts on an unshared atom        PASS  200 writes into a 10,000-entry map: blocks the diff names 1053, the tally freed them all write by wr
+RESULT G1 move between atoms                PASS  scope holds x: b's value whole after the scope / flush and a churn True; taken back 0; after b drops
+RESULT G2 move inside one atom              PASS  moved value whole True; the move's tally work: 7 blocks made counted, 83 increments, 96 decrements (
+RESULT G6 page labels, not owners           PASS  200 three-entry atoms (each written once): 5 pages, 2.38 MiB; allocator-id switches in tally.vs: 0; 
+RESULT G7 lost CAS frees its log            PASS  the attempt's own 2 blocks all freed True (by its log close 0, the rest by the drop of its held cand
+RESULT S-T2 scope toss reclaims leftovers   PASS  leftover blocks 1960, still allocated after the toss 0; the toss freed 1960; the adopted result whol
+RESULT S-T3 foreign store refused           PASS  raised: swap!: value allocated in atom domain 4 (foreign); the atom is in domain 0 (runtime); the at
+RESULT S-T8 atoms a scope creates           PASS  19 dropped atoms: 0 of 760 blocks still allocated after the toss; the adopted atom whole True; unhel
+RESULT S-T4 the five UAF classes            PASS  ML-1a True | ML-1b True | ML-9 True | ML-10 True | ML-11 True | unheld 0
+RESULT S-G1 let / swap! / swap!             PASS  x whole in b after the scope's toss True; after b drops it 0 of 66 blocks still allocated
+RESULT S-G3 one scope, two adopters         PASS  after b dropped its adopted value 0 of 66 blocks never freed; a's value whole True
+RESULT S-G4 adopted, dropped before the toss PASS  0 of 66 blocks never freed
+RESULT S-G5 long-lived outer scope          PASS  blocks freed while the outer scope was open 13200; queued then 0; freed at its toss 13
+RESULT S-G8 deref kept by the scope         PASS  held value whole after the source's write and a churn True; freed at the toss True (257 blocks)
+RESULT I-1 build intermediates freed at the toss PASS  a 100-entry map built in a scope: 1564 blocks allocated over the scope's life, 1556 freed -> 8 
+RESULT S-STORE in-place store (tally_store) PASS  uncounted unlogged container answers 0, uncounted logged one 1; the replaced value freed True, the s
+RESULT S-STALE cross-thread supersede, then the toss PASS  x's 39 blocks freed by thread 1's write 0; x whole on thread 0 after it True; freed once ea
+RESULT S-UNWIND attempt log left open       PASS  the abandoned attempt's 78 blocks freed at the inner toss, the outer's kept value untouched True; th
+RESULT T10 a reduced frame and what it holds PASS  tally_reads of the three frames (1, 1, 1) (1: a value form); counts while kept (outer, nested outer
+22:09:36 ET k1_first_push_rig rc=0 K1-RIG: 4/4 PASS
+RESULT A-no-log-first-push-U4             PASS  count(x1)=1 count(x2)=1 count(d)=-1 ruleheld(x1)=1 ruleheld(x2)=1 freed-after-ruled-drop=True/True
+RESULT B-log-open-first-push-K6           PASS  scope=1 count(x1)=1 count(x2)=1 count(d)=1 ruleheld(x1)=0 | after close+flush: d-freed=True x1 count=-1 freed=True x2 count=-1 freed=True
+RESULT C-held-before-first-push-CNT       PASS  count(d) before push=2 count(x1)=1 | after drop(h)+close+flush: x1 count=-1 freed=True
+RESULT D-log-open-growth-K6-again         PASS  counts after push=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1] | after close+flush=[-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+22:09:42 ET boxcache rc=0 BOXCACHE-UNIT: 6/7 PASS

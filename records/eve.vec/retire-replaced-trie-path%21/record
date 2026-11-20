@@ -1,0 +1,57 @@
+vs-record 1
+name eve.vec/retire-replaced-trie-path!
+source vendor/eve/src/eve/vec.cljc
+span sha256:d738c927ae45df3f67b59f11003141f972cf9ecadd18ead7c3ed2df7a3e1addd 1364
+module meta meta.wasm sha256:b05ddbe848d7736cfa89aac656c051df7d60b15a55e95404abe5dc33d5405d03 1242 kind=0
+module fn fn.wasm sha256:09a30cee03e1e8ee63ffe5656b7e5acd77796798acee5ad2e2447da5898e330d 387 kind=1 arity=69
+module fn.1 fn.1.wasm sha256:b7e41714c1f34116a18ac44012fd0e9f00ccc7e75516280fad37272cab6dc58d 4985 kind=1 arity=70
+leaf meta 0 "eve.vec/retire-replaced-trie-path!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01retire-replaced-trie-path!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "After an atom swap that replaced old-root with new-root, retire the old\x0a   path nodes that are no longer referenced by the new trie.\x0a\x0a   Walks both tries following the index bits for the modified index. At each\x0a   level where old-node != new-node, the old node is freed.\x0a\x0a   Only retires trie internal/leaf nodes \xe2\x80\x94 shared subtrees and value blocks\x0a   are untouched."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01old-root"
+leaf meta 13 "\x01new-root"
+leaf meta 14 "\x01shift-val"
+leaf meta 15 "\x01idx"
+leaf meta 16 "\x01mode"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:free"
+leaf fn 1 "eve.vec/retire-replaced-trie-path!"
+leaf fn.1 0 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/num-not-equals"
+leaf fn.1 3 "number?"
+leaf fn.1 4 "eve.slab-io/domains"
+leaf fn.1 5 "deref"
+leaf fn.1 6 "vs.core/rt-lng-bits"
+leaf fn.1 7 "vs.core/num-add"
+leaf fn.1 8 "mmap/i32"
+leaf fn.1 9 "nth"
+leaf fn.1 10 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn.1 11 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn.1 12 "vs.core/num-pos?"
+leaf fn.1 13 "vs.core/num-ushr"
+leaf fn.1 14 "eve.vec/MASK"
+leaf fn.1 15 "vs.core/num-band"
+leaf fn.1 16 "vs.core/num-long"
+leaf fn.1 17 "vs.core/num-mul"
+leaf fn.1 18 "eve.deftype-proto.alloc/node-i32"
+leaf fn.1 19 "=="
+leaf fn.1 20 "eve.vec/SHIFT_STEP"
+leaf fn.1 21 "vs.core/num-sub"
+leaf fn.1 22 "vs.core/num-ge"
+inline eve.slab-io/free!
+inline eve.vec/node-get
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

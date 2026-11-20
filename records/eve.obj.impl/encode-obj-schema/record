@@ -1,0 +1,52 @@
+vs-record 1
+name eve.obj.impl/encode-obj-schema
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:69a43e6c06276280bded5dd019bdab16fabdf5802faacff9291adb7639c49317 757
+module meta meta.wasm sha256:9131910b1bf8b270aefff6ea75f8f7c206a871bdfde01949f18a6b24dab31ede 843 kind=0
+module fn fn.wasm sha256:c016bc54fa850800089b49d8a061bee33d14e0b4dc6907d88a1dfeda3c4df79b 1865 kind=1 arity=65
+leaf meta 0 "eve.obj.impl/encode-obj-schema"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj.impl"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01encode-obj-schema"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The schema bytes of field-map, padded so 4 + their length is a multiple of 8."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01field-map"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-9c85c8f02d28a55c"
+leaf fn 1 "mapv"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "lookup-value"
+leaf fn 4 "clo-b63cd2f73a859bca"
+leaf fn 5 "map"
+leaf fn 6 "reduce"
+leaf fn 7 "vs.core/num-mod"
+leaf fn 8 "vs.core/num-zero?"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "byte-array"
+leaf fn 11 "vs.core/char-count"
+leaf fn 12 "vs.core/num-ubyte"
+leaf fn 13 "aset"
+leaf fn 14 "seq"
+leaf fn 15 "first"
+leaf fn 16 "nth"
+leaf fn 17 "alength"
+leaf fn 18 "vs.core/num-inc"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.core/num-lt"
+leaf fn 21 "aget"
+leaf fn 22 "vs.core/rt-drop-own"
+leaf fn 23 "next"
+inline eve.encoding/arraycopy
+inline eve.encoding/make-bytes
+inline eve.obj.impl/align-offset
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

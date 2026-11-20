@@ -27,3 +27,7 @@ vs-pos 1 relative
 1104 2 7 54 7 90
 1118 2 7 5 7 91
 1125 0 0 0 0 0
+== clo-5f80135cbfb7796c
+vs-pos 1 relative
+549 2 5 68 5 104 vs.core/prog-h-var-check
+558 0 0 0 0 0

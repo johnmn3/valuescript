@@ -1,0 +1,15 @@
+vs-record 1
+name eve.atom/SharedAtom
+source vendor/eve/src/eve/atom.cljc
+span sha256:de7bd341a74dbb90751d5e9b27fa9a4fcd080c61bd97e169c4c384713f3a1e7e 25
+module value value.wasm sha256:752a88fe022e10cbb153a69353b085d502f918ce59ba489162512df76b805eae 500 kind=2
+module meta meta.wasm sha256:fdb11a89ea5facf550c42624bc196627c3d4be0ef1d0223e88f452eabfe4a1cb 484 kind=0
+leaf value 0 "eve.atom/SharedAtom"
+leaf value 1 "eve.atom/MmapAtom"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/SharedAtom"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

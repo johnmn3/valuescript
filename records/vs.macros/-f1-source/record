@@ -1,0 +1,25 @@
+vs-record 1
+name vs.macros/-f1-source
+source src/vs/macros.vs
+span sha256:c0316366bbd06adcf28bb487e9bf4d38e20b8e5497af5454b2a0c79de72b0841 386
+order 329
+module fn fn.wasm sha256:e091d5f68b0b7e60a906170a0d9fd7f9c45acf163ccc76e4d8349063f7da6105 2917 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "split-lines"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "str"
+leaf fn 7 "clojure.string"
+leaf fn 8 "line-range-of"
+leaf fn 9 "vs.core"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.kernel-collections/reader_accum_new"
+leaf fn 12 "vs.kernel-collections/reader_accum_push"
+leaf fn 13 "vs.form-runtime/isVector"
+leaf fn 14 "vs.form-runtime/makeList"
+inline vs.macros/-list2
+inline vs.macros/-val-eq
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

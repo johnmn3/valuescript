@@ -1,0 +1,27 @@
+vs-record 1
+name java.lang.String/compareToIgnoreCase*
+source src/java/lang/String.vs
+span sha256:b69a8cba2eba94e66c10ee1f1a5feea412ac22d9a083f03f33f0dd103a9b2986 77
+order 1007515
+module fn fn.wasm sha256:387c462ef694b5ded0c2a7d0a71d6af2ed1446fc990d6585389a19521c412a23 1823 kind=1 arity=66
+leaf fn 0 "string?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "java.lang.NullPointerException"
+leaf fn 3 "\x02:message"
+leaf fn 4 "Cannot read field \"value\" because \"anotherString\" is null"
+leaf fn 5 "\x02:cause"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "throw-error"
+leaf fn 8 "class "
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 " cannot be cast to class java.lang.String"
+leaf fn 11 "str"
+leaf fn 12 "java.lang.ClassCastException"
+leaf fn 13 "java.lang.String/fold-case"
+leaf fn 14 "make-fn-value"
+leaf fn 15 "java.lang.String/units"
+leaf fn 16 "count"
+leaf fn 17 "values-equal"
+leaf fn 18 "nth"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

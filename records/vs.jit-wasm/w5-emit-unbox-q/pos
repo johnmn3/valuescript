@@ -1,24 +1,24 @@
 == fn
 vs-pos 1 relative
-325 2 2 3 2 39
-336 0 0 0 0 0
-337 2 -14 56 -14 78 vs.jit-wasm/ir-interop-target
-355 0 0 0 0 0
-356 2 -12 18 -12 49
-365 0 0 0 0 0
+325 2 -11 18 -7 85
+336 2 -14 56 -14 78 vs.jit-wasm/ir-interop-target
+337 2 2 40 2 84
+355 2 -14 56 -14 78 vs.jit-wasm/ir-interop-target
+356 2 2 85 2 118
+365 2 -14 56 -14 78 vs.jit-wasm/ir-interop-target
 366 2 3 3 3 42
-380 0 0 0 0 0
+380 2 -14 56 -14 78 vs.jit-wasm/ir-interop-target
 381 2 4 3 4 39
-392 0 0 0 0 0
+392 2 -14 56 -14 78 vs.jit-wasm/ir-interop-target
 393 2 4 40 4 55 vs.jit-wasm/w5-op
-407 0 0 0 0 0
-408 2 5 3 5 44
-417 0 0 0 0 0
+407 2 -14 56 -14 78 vs.jit-wasm/ir-interop-target
+408 2 -35 10 -35 28 vs.jit-wasm/ir-local-slot
+417 2 -14 56 -14 78 vs.jit-wasm/ir-interop-target
 418 2 6 3 6 39
-429 0 0 0 0 0
+429 2 -14 56 -14 78 vs.jit-wasm/ir-interop-target
 430 2 6 40 6 78
-447 0 0 0 0 0
+447 2 -14 56 -14 78 vs.jit-wasm/ir-interop-target
 448 2 6 79 6 94 vs.jit-wasm/w5-op
-462 0 0 0 0 0
+462 2 -14 56 -14 78 vs.jit-wasm/ir-interop-target
 463 2 -18 7 -18 40
 472 0 0 0 0 0

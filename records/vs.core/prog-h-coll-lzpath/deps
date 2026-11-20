@@ -1,3 +1,5 @@
+vs.core/prog--vec--1
+vs.core/prog-h-tuple?
 vs.core/rt-items
 vs.core/rt-lazy?
 vs.macros/defn-core

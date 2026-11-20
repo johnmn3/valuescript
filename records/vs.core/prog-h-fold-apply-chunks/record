@@ -1,0 +1,28 @@
+vs-record 1
+name vs.core/prog-h-fold-apply-chunks
+source src/vs/core.vs
+span sha256:7de414620cfc57e93b103a12e9eb445b19439f0e2bbc2491ef61c191104b00b5 635
+order 3036
+module fn fn.wasm sha256:f675e613469796015bb81047e45115837a896c368a0c4211af8846714caa2141 2694 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/prog-h-tuple?"
+leaf fn 2 " vs-file-range?"
+leaf fn 3 "vs.core/rt-var-find"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-call1"
+leaf fn 6 "vs.core/rt-truthy?"
+leaf fn 7 "vs.core/fr-materialise-text"
+leaf fn 8 "\x0a"
+leaf fn 9 "vs.core/rt-cs-split"
+leaf fn 10 "vs.core/prog--partition-all--3"
+leaf fn 11 " vs-line-view?"
+leaf fn 12 "vs.core/rt-vec?"
+leaf fn 13 "vs.core/rt-nil"
+leaf fn 14 "vs.core/prog-h-fold-slices-of"
+inline vs.core/file-range?
+inline vs.core/fr-materialise-lines
+inline vs.core/line-view?
+inline vs.core/prog--partition-all--2
+inline vs.core/prog-h-gen-kind
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

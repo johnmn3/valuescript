@@ -1,0 +1,8 @@
+vs-record 1
+name vs.jit-wasm/w5-rung-undemote-key
+source src/vs/jit_wasm.vs
+span sha256:cfae9db280ffdbf96741f8b8b6e0c0f84abd52f28d36ce9f5847b8b19c2f6462 36
+order 248
+module fn fn.wasm sha256:20b1a4c17c93d41bee3e2babd5e048bafe116c75da1c12dcd164beb370968c12 316 kind=1
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

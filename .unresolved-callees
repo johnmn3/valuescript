@@ -39,6 +39,8 @@
 ;;   TREE       defined in the corpus tree (a defn exists) but absent from the COMMITTED builder: it links on the chain
 ;;              that carries that corpus change - delete the line when the gate reads it STALE
 ;;
+;; c-speed U2.1 (2026-11-07): 10 STALE lines off (vs.core/host-chunk vs.core/host-chunk-cons vs.core/host-chunk-first vs.core/host-chunk-rest vs.core/host-chunked-seq? vs.core/host-doall vs.core/host-seq? vs.core/seq-from-iterable vs.core/vec-slice-arm vs.core/vector-peek-arm): their only call sites were in VSv1's families U6 deleted from core.vs; the U2.1 link read them STALE (0 UNRESOLVED).
+;; C1 (2026-11-09): vs.core/host-lazy-seq off — its one call site, vs-lazy-seq (core.vs), is the native carrier lazy-seq* now and the declare is deleted, so a builder carrying C1 binds no site to it (the line would read STALE there). Read against the pre-C1 builder this file is one name short (LANDING COUPLING above).
 vs.analyzer-scope/char-code-at-0             # INTRINSIC
 vs.analyzer/host-map-has                     # HOST
 vs.analyzer/map-set                          # HOST
@@ -58,33 +60,21 @@ vs.core/deftype-array-count                  # HOST
 vs.core/eve-hamt-empty                       # HOST
 vs.core/eve-hash-set-raw                     # HOST
 vs.core/eve-vector-raw                       # HOST
-vs.core/hm-dissoc-arm                        # HOST
-vs.core/host-chunk                           # HOST
-vs.core/host-chunk-cons                      # HOST
-vs.core/host-chunk-first                     # HOST
-vs.core/host-chunk-rest                      # HOST
-vs.core/host-chunked-seq?                    # HOST
 vs.core/host-defprotocol                     # HOST
 vs.core/host-deftype-get-field               # HOST
-vs.core/host-doall                           # HOST
 vs.core/host-extend-type                     # HOST
 vs.core/host-instance                        # HOST
 vs.core/host-lazy-realize                    # HOST
-vs.core/host-lazy-seq                        # HOST
-vs.core/host-seq?                            # HOST
 vs.core/host-slab-struct?                    # HOST
 vs.core/is-empty                             # HOST
 vs.core/js-array-seq-arm                     # HOST
 vs.core/js-to-clj                            # HOST
-vs.core/list-pop-arm                         # HOST
 vs.core/lookup-shape                         # HOST
 vs.core/lookup-shape-by-signature            # HOST
 vs.core/lookup-type-by-name                  # HOST
 vs.core/register-shape                       # HOST
 vs.core/satisfies                            # HOST
 vs.core/seq-chain                            # HOST
-vs.core/seq-from-iterable                    # HOST
-vs.core/set-disj-arm                         # HOST
 vs.core/shape-registry-from-data             # HOST
 vs.core/shape-registry-to-map                # HOST
 vs.core/slab-struct-alloc                    # HOST
@@ -93,10 +83,7 @@ vs.core/slab-struct-keys                     # HOST
 vs.core/slab-struct-literal                  # HOST
 vs.core/slab-struct-set                      # HOST
 vs.core/slab-struct-shape-id                 # HOST
-vs.core/strict-equal?                        # INTRINSIC
-vs.core/vec-slice-arm                        # HOST
 vs.core/vector-get-arm                       # INTRINSIC
-vs.core/vector-peek-arm                      # HOST
 vs.jit-wasm/emit-gap                         # GAP
 ;; (A)(ii), 2026-10-31 (U2.3's bake re-based off vs1, composed on claude/mm-act0-a; ruled 16:03 ET, signal 19055db7b): five
 ;; names truly undefined with REACHED callers — dead JS-era branches inside live fns, which trap today. Each is a G3 defect

@@ -1,0 +1,9 @@
+vs-record 1
+name clojure.lang.PersistentVector/EMPTY
+source src/clojure/lang/PersistentVector.vs
+span sha256:8dfce6c8f6717ae5ef90089f9a1f2f48422823e4c1e6db06578ed375653e4218 14
+module value value.wasm sha256:faca8d938c3c4bbf78736d923eadecee31b13e641809b6737f1fd6dc3f462a2d 471 kind=2
+leaf value 0 "clojure.lang.PersistentVector/EMPTY"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,27 @@
+vs-record 1
+name clo-3772708691bff8b8
+source vendor/eve/src/eve/digest.cljc
+span sha256:0681cd1fa3cfb24d4a0fcc92d41e1a5675a48fa90cae7bf15ff5b1e45cee2b84 855
+order 1011104
+module clo-3772708691bff8b8 clo-3772708691bff8b8.wasm sha256:525632bdcc6e28975908db391ed56d48571a1c72e962196ad0472e45f8c4541f 2547 kind=1 cid=clo-3772708691bff8b8 capc=3 argc=0 arity=67
+leaf clo-3772708691bff8b8 0 "range"
+leaf clo-3772708691bff8b8 1 "seq"
+leaf clo-3772708691bff8b8 2 "first"
+leaf clo-3772708691bff8b8 3 "eve.digest/F_DIGEST"
+leaf clo-3772708691bff8b8 4 "lookup-value"
+leaf clo-3772708691bff8b8 5 "vs.core/num-mul"
+leaf clo-3772708691bff8b8 6 "vs.core/num-add"
+leaf clo-3772708691bff8b8 7 "nth"
+leaf clo-3772708691bff8b8 8 "number?"
+leaf clo-3772708691bff8b8 9 "vs.core/rt-lng-bits"
+leaf clo-3772708691bff8b8 10 "mmap/i32"
+leaf clo-3772708691bff8b8 11 "vs.core/num-band"
+leaf clo-3772708691bff8b8 12 "vs.core/num-zero?"
+leaf clo-3772708691bff8b8 13 "vs.core/num-uint"
+leaf clo-3772708691bff8b8 14 "mmap/store-i32!"
+leaf clo-3772708691bff8b8 15 "mmap/i32!"
+leaf clo-3772708691bff8b8 16 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf clo-3772708691bff8b8 17 "next"
+leaf clo-3772708691bff8b8 18 "vs.core/num-ushr"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

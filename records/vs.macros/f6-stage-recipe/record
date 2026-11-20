@@ -1,0 +1,28 @@
+vs-record 1
+name vs.macros/f6-stage-recipe
+source src/vs/macros.vs
+span sha256:97c47a90ecf8adbfcb9067f8e19d3a2a956d8f993580a07f40d21e075bedde11 921
+order 349
+module fn fn.wasm sha256:8b3cc432cd4911b2e81f1f478d6f8456237aafba41a526f6e4de57650269b0af 9354 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "map"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "clojure.core"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "stateless"
+leaf fn 7 "filter"
+leaf fn 8 "remove"
+leaf fn 9 "keep"
+leaf fn 10 "mapcat"
+leaf fn 11 "dedupe"
+leaf fn 12 "split-merge"
+leaf fn 13 "distinct"
+leaf fn 14 "comp"
+leaf fn 15 "vs.form-runtime/formCount"
+leaf fn 16 "vs.macros/f6-stage-recipe"
+leaf fn 17 "sequential"
+inline vs.macros/-val-eq
+inline vs.macros/f6-sym-named?
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

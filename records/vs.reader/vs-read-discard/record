@@ -2,10 +2,11 @@ vs-record 1
 name vs.reader/vs-read-discard
 source src/vs/reader.vs
 span sha256:caf57a5b682dcb28833bb856d1e2c077a5e67c159f383c79c4362ec6e655f7ee 195
-module fn fn.wasm sha256:b278eb3ca12e8ef213e130baf335824b9e112b3e1a14afc53f8d88601b59d94f 680 kind=1
+order 15
+module fn fn.wasm sha256:3375d343c96230667c44d787d7fd277df2a5a48cb9e391fff6af4a7a98d77d4c 670 kind=1
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/vs-read-form"
 leaf fn 2 "vs.reader/skip-sentinel?"
 leaf fn 3 "vs.reader/skip-sentinel"
 layout value
-minter 6235484725410fbe12e78ee476acb51aa05f2a902ff58b20d8c43482ba8643d3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

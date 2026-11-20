@@ -1,0 +1,9 @@
++
+<
+=
+deref
+form-count
+form-nth
+nil?
+vs.analyzer/f1-verdicts
+vs.macros/defn-core

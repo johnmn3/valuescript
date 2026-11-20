@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Character/MIN_RADIX
+source src/java/lang/Character.vs
+span sha256:10e0b26c326e8b7026a94f1489626329888e938334a4e5e3d7ed250f6d41b16c 17
+module value value.wasm sha256:7a7e2b6a901d82927c4da068cd2994ebfe56489b672cd44f49d8df1f6f2eed09 467 kind=2
+leaf value 0 "java.lang.Character/MIN_RADIX"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

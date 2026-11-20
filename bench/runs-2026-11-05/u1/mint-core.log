@@ -1,0 +1,14 @@
+MINT-RECORDS: builder /home/user/wt-1brc/vs/src/vs/kernel/wasm/valuescript.wasm sha256 7ef0932c706b… · 1 file(s) · jobs 4 · mode serial
+SERIAL src/vs/core.vs: rc 0 · wall 284.8s · E rows 0
+RECORDS-WRITE: units 2578 · records changed 6 · diverged 0
+RECORDS-CHANGED vs.core/lazy-seq*
+RECORDS-CHANGED vs.core/lazy-seq-named
+RECORDS-CHANGED vs.core/lazy-force
+RECORDS-CHANGED vs.core/lazy-run
+RECORDS-CHANGED vs.core/lazy-realized?
+RECORDS-CHANGED vs.core/prog--realized?--1
+RECORDS-SKIPPED src/vs/core.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-STAMPS: 26590 stamps over 9255 definitions
+RECORDS-CHECK-KERNEL: 3306 kernel-port records · layout kernel · minter 7ef0932c706badf9 3248 e91d30315ce9f4b9 58
+RECORDS-CHECK: definitions 9255 · stale 0 · doubled 0 · layout value 4330 collection 94 none 1619 · untagged 0 · unpriced 0 · minter ca2aa188bc68f25a 5949 (shown equivalent per file: 0ce8bb996ea7e2dc 2ca3f37beffe6dbc 3593378239516c4f 4ad65be39530a754 690665cd560eb724 7ef0932c706badf9 c3b47e11c89b6c6a e91d30315ce9f4b9 ee761ffad561d490)
+MINT-RECORDS-SERIAL: wall 301.5s · tree at /home/user/u1-work/rec · session wall-sum 284.8s

@@ -1,29 +1,31 @@
 vs-record 1
 name vs.core/prog-h-coll-merge-with
 source src/vs/core.vs
-span sha256:f896daf6a4f970a936bc2e86027b4e9f8c735d8b07fa52d2d8508494086759ff 831
-module fn fn.wasm sha256:40390d5054f114e03a4d2b8af8038a90e3da798fea6ba0fb7892e3ca2a78128b 1841 kind=1
-leaf fn 0 "vs.core/rt-nil?"
-leaf fn 1 "vs.core/rt-map?"
-leaf fn 2 "vs.core/rt-items"
-leaf fn 3 "vs.core/rt-seqn"
-leaf fn 4 "vs.core/rt-nil"
-leaf fn 5 "vs.core/rt-zipmap"
-leaf fn 6 "vs.core/rt-seqat"
-leaf fn 7 "vs.core/rt-coll-map-has?"
-leaf fn 8 "vs.core/-c2-get3"
-leaf fn 9 "vs.core/rt-call2"
-leaf fn 10 "vs.core/rt-passoc"
-leaf fn 11 "vs.core/rt-str?"
-leaf fn 12 "vs.core/rt-seqkind"
-leaf fn 13 "values-equal"
-leaf fn 14 "java.lang.ClassCastException"
-leaf fn 15 "merge-with: not a map entry in: "
-leaf fn 16 "vs.core/rt-jstype"
-leaf fn 17 "vs.core/prog--str--2"
-leaf fn 18 "vs.core/prog-h-throwable"
-leaf fn 19 "throw-error"
-leaf fn 20 "java.lang.IllegalArgumentException"
-leaf fn 21 "Don't know how to create ISeq from: "
+span sha256:7d32c90cd9904cb4db0c11dc1d624b902b4801fe69a7147747a1e00e19a153b7 993
+order 1136
+module fn fn.wasm sha256:8b4bffda968ed8f6a1b9b02370d6fc2207b8e3f96531bced5b272db5a5d2c92b 2067 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "vs.core/flat-promote"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-items"
+leaf fn 4 "vs.core/rt-seqn"
+leaf fn 5 "vs.core/rt-nil"
+leaf fn 6 "vs.core/rt-zipmap"
+leaf fn 7 "vs.core/rt-seqat"
+leaf fn 8 "vs.core/rt-coll-map-has?"
+leaf fn 9 "vs.core/-c2-get3"
+leaf fn 10 "vs.core/rt-call2"
+leaf fn 11 "vs.core/rt-passoc"
+leaf fn 12 "vs.core/rt-str?"
+leaf fn 13 "vs.core/rt-seqkind"
+leaf fn 14 "values-equal"
+leaf fn 15 "java.lang.ClassCastException"
+leaf fn 16 "merge-with: not a map entry in: "
+leaf fn 17 "vs.core/rt-jstype"
+leaf fn 18 "vs.core/prog--str--2"
+leaf fn 19 "vs.core/prog-h-throwable"
+leaf fn 20 "throw-error"
+leaf fn 21 "java.lang.IllegalArgumentException"
+leaf fn 22 "Don't know how to create ISeq from: "
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

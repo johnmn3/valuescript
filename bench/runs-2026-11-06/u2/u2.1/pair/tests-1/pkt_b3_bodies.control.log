@@ -1,0 +1,2 @@
+  WALLED(compile rc 75: X 2 0 1681 macroexpand: the macro java.lang.Double/def-nan is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this compile ) vs/pkt_b3_bodies_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1

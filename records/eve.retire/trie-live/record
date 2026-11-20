@@ -1,0 +1,35 @@
+vs-record 1
+name eve.retire/trie-live
+source vendor/eve/src/eve/retire.cljc
+span sha256:cfd5aba7b1042ade721ec2da807032b51d920079207cc5afe03eeeadaac38691 278
+module meta meta.wasm sha256:c90745eb6ea894473b6150c9cffdb605ead33c5b8f0c2db8739856fd91232002 886 kind=0
+module fn fn.wasm sha256:c599c9afb08c501dc2fd95bcc5c54ca534f8c2a3a916af1b5dd17b49bbafdc19 1376 kind=1 arity=67
+leaf meta 0 "eve.retire/trie-live"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.retire"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01trie-live"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "How many slots of a trie node at shift sh covering elements from base hold live entries, of toff in the trie."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01toff"
+leaf meta 12 "\x01base"
+leaf meta 13 "\x01sh"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/num-dec"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-quot"
+leaf fn 5 "vs.core/num-le"
+leaf fn 6 "vs.core/num-shl"
+leaf fn 7 "vs.core/num-min"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

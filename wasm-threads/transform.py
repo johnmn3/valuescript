@@ -49,6 +49,7 @@ SLOT_SIZE = 16
 QCAP = 1024               # handles queued per worker
 QENT = 8
 TCB_PAD = 16384           # slack between max data end and the TCB
+SNAP_SPARE = 64           # snapshot slots past the module's own mutable globals: the transform's own ($vs_tid, ...)
 
 T_NW, T_SHUT, T_RR, T_IMG, T_CUR, T_IMGN = 0, 4, 8, 12, 16, 24
 CTRL = 64
@@ -127,7 +128,11 @@ HOOK_CALLERS = {
     # each caller below calls its hook in its OWN body (inlined_hooks() reads the caller's wasm body, and a (fn ...) inside the
     # caller is a lifted clo-* function, not that body): a hook called only from a lambda must not be named here (L06 round 3, B1)
     'vs.core/prog-h-future-spawn': ['vs.core/prog-h-par-dispatch', 'vs.core/prog-h-lzpmap-fill'],   # the =>> pipeline and pmap's window (L06 M1)
-    'vs.core/prog-h-future-join': ['vs.core/prog-h-par-dispatch'],
+    # prog-h-future-join: NO caller named (c-speed U2.1 PD, 2026-11-07): prog-h-par-dispatch joins every future of a batch
+    # before rethrowing the first exception, each join inside a try, and core.vs's try lowers its body into lifted clo-*
+    # functions — the join is called only from those (MEASURED on pair 61a516ab: callers of the hook are clo-eb4996dc… and
+    # clo-c8d0c4ec…), so by the rule above par-dispatch may not be named; the rewire by name still reaches the hook
+    'vs.core/prog-h-future-join': [],
     'vs.core/prog-h-worker?': ['vs.core/prog--thread-pmap-chunks--2', 'vs.core/prog--thread-pmap--2'],
     # rewired by name (below) though not a PRIM_HOOK: the pool size the engine's slices, pmap's lookahead window and
     # thread-warm-pool! read -- listed so check-mesh-hooks and the harness par-hooks check see it inlined (L06, N4)
@@ -176,8 +181,13 @@ def inlined_hooks(wat, names_path, spans):
     return out
 
 
-def tcb_size(n_image):
-    return IMAGE + 4 * n_image
+def snap_offset(n_image):
+    """THE BOOT SNAPSHOT's globals area: after the image, 8-aligned, one 8-byte slot per mutable global."""
+    return (IMAGE + 4 * n_image + 7) & ~7
+
+
+def tcb_size(n_image, n_snap=0):
+    return snap_offset(n_image) + 8 * n_snap if n_snap else IMAGE + 4 * n_image
 
 
 def max_data_end(wasm_path):
@@ -196,14 +206,14 @@ def max_data_end(wasm_path):
     return best
 
 
-def place_tcb(wasm_path, n_image):
+def place_tcb(wasm_path, n_image, n_snap=0):
     """Returns (tcb_base, bump_target, max_end, size).
 
     tcb_base is 16-aligned at max(HEADER_SIZE, max_end) + TCB_PAD, so no active data segment can reach it.
     bump_target is one past the highest 1MB region the TCB touches; vs_thread_init raises REGION_CTR to at least
     that, fencing the TCB off from the allocator."""
     e = max_data_end(wasm_path)
-    size = tcb_size(n_image)
+    size = tcb_size(n_image, n_snap)
     base = (max(e, HEADER_SIZE) + TCB_PAD + 15) & ~15
     idx_hi = max(0, (base + size - 1 - HEADER_SIZE) // REGION_SIZE)
     target = idx_hi + 1
@@ -260,10 +270,77 @@ def is_stub(wat, fidx, spans=None):
     return code_lines(b) in (['unreachable)'], ['unreachable', ')'])
 
 
-def image_globals(wat, spans):
+def _uleb(data, i):
+    r = s = 0
+    while True:
+        b = data[i]
+        i += 1
+        r |= (b & 0x7F) << s
+        s += 7
+        if not b & 0x80:
+            return r, i
+
+
+def global_names_from_wasm(path):
+    """{global index: name} from the module's name section (the global-names subsection, id 7) — the kernel's
+    name channel (filewindow-2 B7: indices resolved from the kernel's name section or the link map; the .names
+    sidecar carries function names only, by design, L05). {} when the module carries no name section."""
+    try:
+        with open(path, 'rb') as f:
+            data = f.read()
+    except OSError:
+        return {}
+    if data[:4] != b'\0asm':
+        return {}
+    i = 8
+    while i < len(data):
+        sid = data[i]
+        i += 1
+        size, i = _uleb(data, i)
+        body, nxt = data[i:i + size], i + size
+        if sid == 0:
+            nlen, j = _uleb(body, 0)
+            if body[j:j + nlen] == b'name':
+                k = j + nlen
+                while k < len(body):
+                    sub = body[k]
+                    k += 1
+                    sz, k = _uleb(body, k)
+                    if sub == 7:  # global names: a name map (index, name)*
+                        out, cnt, p = {}, *_uleb(body, k)
+                        for _ in range(cnt):
+                            idx, p = _uleb(body, p)
+                            ln, p = _uleb(body, p)
+                            out[idx] = body[p:p + ln].decode('utf-8', 'replace')
+                            p += ln
+                        return out
+                    k += sz
+        i = nxt
+    return {}
+
+
+def global_names_from_wat(wat):
+    """{global index: name} from names carried on the WAT's global declarations, in either order
+    (`(global $name ...)` or `(global (;i;) $name ...)`); an unnamed declaration takes its ordinal index."""
+    out = {}
+    for ordinal, m in enumerate(re.finditer(
+            r'^  \(global (?:\(;(\d+);\) )?(\$[^\s()]+)?', wat, re.M)):
+        idx = int(m.group(1)) if m.group(1) is not None else ordinal
+        if m.group(2):
+            out[idx] = m.group(2)[1:]
+    return out
+
+
+def image_globals(wat, spans, names=None):
     """The relocated-leaf globals: mutable i32 globals whose every `global.set` is inside `_start`. Returns
-    (sorted list of global indices, start func index, mixed). A mutable global `_start` sets AND another function sets
-    is per-thread state seeded by init, not an image member (reported in `mixed`)."""
+    (sorted list of global indices, start func index, mixed, excluded). A mutable global `_start` sets AND another function sets
+    is per-thread state seeded by init, not an image member (reported in `mixed`).
+
+    B7 (filewindow-2, BLOCKING): a `ThreadUnsafe_` global is per-instance state by definition and must never be
+    adopted from main's image — if a tier-2 inline ever puts its only set inside `_start`, index-only selection
+    would adopt it and every worker would share main's copy. Names come from `names` (the caller resolves them
+    from the module's name section) merged over any names the WAT itself carries; a `ThreadUnsafe_`-named global
+    that would enter the image is EXCLUDED instead and reported in `excluded`."""
     m = re.search(r'\(export "_start" \(func (\d+)\)\)', wat)
     if not m:
         print('FATAL: no _start export', file=sys.stderr)
@@ -274,9 +351,10 @@ def image_globals(wat, spans):
         for g in re.findall(r'global\.set (\d+)', wat[s:e]):
             sets.setdefault(int(g), set()).add(fi)
     types = {}
-    for mm in re.finditer(r'^  \(global \(;(\d+);\) (\(mut )?(\w+)\)?', wat, re.M):
+    for mm in re.finditer(r'^  \(global \(;(\d+);\) (?:\$[^\s()]+ )?(\(mut )?(\w+)\)?', wat, re.M):
         types[int(mm.group(1))] = (bool(mm.group(2)), mm.group(3))
-    img, mixed = [], []
+    names = {**global_names_from_wat(wat), **(names or {})}
+    img, mixed, excluded = [], [], []
     for g, fs in sets.items():
         if start not in fs:
             continue
@@ -289,8 +367,11 @@ def image_globals(wat, spans):
                   f'mutable i32 globals only; refusing a module whose workers would run with a wrong copy',
                   file=sys.stderr)
             sys.exit(2)
+        if names.get(g, '').startswith('ThreadUnsafe_'):
+            excluded.append(g)
+            continue
         img.append(g)
-    return sorted(img), start, sorted(mixed)
+    return sorted(img), start, sorted(mixed), sorted(excluded)
 
 
 def orig_nparams(wat, fidx):
@@ -1009,6 +1090,72 @@ def resolve_release(wat, names_path, spans):
     return None, None
 
 
+def boot_split(wat, names_path, area, cap):
+    """THE BOOT SNAPSHOT (race-nk, 2026-11-17; probe specs/fold-fix/race-nk/snap/snapgen.py). A linked `_start` is a
+    prologue, a try_table whose body is the leaf relocations and the core forms, then `call run-begin`, the program's own
+    forms and at-exit, and the handler. Two exports over the same prologue and handler split it at that call: `vs_boot`
+    (everything before run-begin, then every mutable global stored at `area`, 8 bytes a slot) and `vs_run` (run-begin
+    onward); `vs_restore` loads the globals back. `_start` is untouched. A host that maps a post-boot memory image over a
+    fresh instance, calls vs_thread_init, vs_restore and vs_run, runs the program without its boot. MEASURED on the
+    probe: hello 25-45 -> 5-7 ms; vanilla_stream v500k output = cfast's at 1 and 4 workers; the boot reads no
+    argument, but it DOES read the environment (boot.vs enc-policy! / switch-env!: VS_SLAB_ENCRYPT, VS_EVE_DOORBELL,
+    VS_CACHE_PATH and THE SWITCHES — CORRECTED 2026-11-16 8:20 PM ET: the probe's marker-string test saw none because
+    none was set), so a host keys its image by that environment and takes none under encryption (term/hosts/c/mesh.c,
+    THE BOOT SNAPSHOT); two boots differ only by the kernel's page-CID salt (boot.vs: 32 bytes of random_get) and the
+    CIDs salted with it, so a snapshot carries its run's salt.
+    Returns (wat, sidecar entry); a _start of any other shape is left as it is (entry None)."""
+    rb = None
+    for l in open(names_path):
+        a = l.rstrip('\n').split('\t')
+        if len(a) == 2 and a[0].isdigit() and a[1] == 'vs.core/prog--vs--run-begin--0':
+            rb = int(a[0]); break
+    m = re.search(r'\(export "_start" \(func (\d+)\)\)', wat)
+    if rb is None or not m:
+        print('boot snapshot: no run-begin or no _start export — not split', file=sys.stderr)
+        return wat, None
+    si = int(m.group(1))
+    L = wat.split('\n')
+    s = next((i for i, l in enumerate(L) if l.startswith(f'  (func (;{si};) ')), None)
+    if s is None:
+        return wat, None
+    e = next(i for i in range(s + 1, len(L)) if L[i].startswith('  ('))
+    body = L[s:e]
+    sp = [i for i, l in enumerate(body) if l == f'        call {rb}']
+    cat = [i for i, l in enumerate(body) if l.strip().startswith('(catch ')]
+    if len(sp) != 1 or len(cat) != 1 or not body[1].strip().startswith('(local'):
+        print(f'boot snapshot: _start is not the linked shape (run-begin calls {len(sp)}) — not split', file=sys.stderr)
+        return wat, None
+    sp, cat = sp[0], cat[0]
+    # the run-begin call itself goes into vs_boot when its result is dropped (the linked shape): run-begin is
+    # rt-hold-reset (every region hold count written 0, kernel eve_hold_reset) and the mesh rows' no-op hold/take of nil —
+    # it reads no argument, no environment and no clock, and nothing runs between it and the snapshot, so the image holds
+    # the zeros a restored run would write. MEASURED (race-nk 2026-11-16, perf over 25 m5 repeat runs): run-begin was 11%
+    # of the program's wasm time on every run.
+    cut = sp + 2 if sp + 1 < len(body) and body[sp + 1].strip() == 'drop' else sp
+    tend = next((i for i in range(sp, len(body)) if body[i] == '      end'), None)
+    if tend is None:
+        return wat, None
+    gl = [(m.group(1), m.group(2)) for m in re.finditer(r'^  \(global (\(;\d+;\)|\$\S+) \(mut (i32|i64|f32|f64)\)', wat, re.M)]
+    if len(gl) > cap:
+        print(f'boot snapshot: {len(gl)} mutable globals past the {cap} slots reserved — not split', file=sys.stderr)
+        return wat, None
+    ref = lambda g: g[2:-2] if g.startswith('(;') else g
+    sv, ld = [], []
+    for k, (g, ty) in enumerate(gl):
+        a = area + 8 * k
+        sv.append(f'    ({ty}.store (i32.const {a}) (global.get {ref(g)}))')
+        ld.append(f'    (global.set {ref(g)} ({ty}.load (i32.const {a})))')
+    fn = (['  (func $vs_snap_save', *sv, '  )', '  (func $vs_snap_load', *ld, '  )',
+           '  (func $vs_restore (export "vs_restore") (call $vs_snap_load))',
+           '  (func $vs_boot (export "vs_boot")', body[1], *body[2:cut],
+           '        call $vs_snap_save', '        return', *body[tend:]] +
+          ['  (func $vs_run (export "vs_run")', body[1], *body[2:cat + 1], *body[cut:]])
+    last = max(i for i, l in enumerate(L) if l.strip())
+    L = L[:last] + [L[last].rstrip()[:-1]] + fn + [')']
+    print(f'boot snapshot: _start {si} split {"after" if cut > sp else "at"} run-begin ({rb}); {len(gl)} mutable globals at {area}', file=sys.stderr)
+    return '\n'.join(L), {'globals': len(gl), 'area': area, 'exports': ['vs_boot', 'vs_run', 'vs_restore']}
+
+
 def main():
     wasm_path, names_path, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
     workdir = os.path.dirname(os.path.abspath(out_path))
@@ -1020,13 +1167,18 @@ def main():
         wat = f.read()
     spans = func_spans(wat)
 
-    img, start_idx, mixed = image_globals(wat, spans)
+    img, start_idx, mixed, excluded = image_globals(wat, spans, global_names_from_wasm(wasm_path))
     if mixed:
         print(f'note: {len(mixed)} global(s) set by _start AND by other functions are per-thread state, not image '
               f'members: {mixed[:12]}', file=sys.stderr)
+    if excluded:
+        print(f'B7: excluded {len(excluded)} ThreadUnsafe_ global(s) from the globals image (per-instance state, '
+              f'never adopted): {excluded[:12]}', file=sys.stderr)
+    assert not (set(excluded) & set(img)), 'B7: a ThreadUnsafe_ global entered the globals image'
     print(f'globals image: {len(img)} relocated-leaf globals (set only by _start, func {start_idx})', file=sys.stderr)
 
-    tcb_base, bump_target, max_end, size = place_tcb(wasm_path, len(img))
+    n_snap = len(re.findall(r'^  \(global (?:\(;\d+;\)|\$\S+) \(mut ', wat, re.M)) + SNAP_SPARE
+    tcb_base, bump_target, max_end, size = place_tcb(wasm_path, len(img), n_snap)
     print(f'max active data end: {max_end}; TCB_BASE={tcb_base} (+{tcb_base - max_end}); TCB_SIZE={size}; '
           f'REGION_CTR bump target={bump_target}', file=sys.stderr)
 
@@ -1261,9 +1413,25 @@ def main():
     spans = func_spans(wat)
     real_setters = check_setter_exports(wat, spans)
 
+    wat, snap = boot_split(wat, names_path, tcb_base + snap_offset(len(img)), n_snap)
+
     with open(wat_path, 'w') as f:
         f.write(wat)
-    subprocess.run(['wat2wasm', '--enable-threads', '--enable-exceptions', wat_path, '-o', out_path], check=True)
+    # wabt's wat2wasm (the pinned 1.0.39) first; when it is absent or aborts — the npm package's Emscripten build aborts
+    # on a whole program's WAT (`RuntimeError: Aborted()` at 15 MB, MEASURED 2026-11-06 on a 100,000-row pmap program;
+    # toolchain/dsl-backend-parity names the same limit past ~140 nested folded if/else) — the wasmtime package's own
+    # assembler (`wasmtime.wat2wasm`, the engine's `wat` crate: 0.2 s on that WAT) assembles it. The bytes may encode
+    # differently (LEB widths); the module is the same, and vs-mesh only instantiates it. Named on stderr when it runs.
+    try:
+        subprocess.run(['wat2wasm', '--enable-threads', '--enable-exceptions', wat_path, '-o', out_path], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except (subprocess.CalledProcessError, FileNotFoundError) as e:
+        import wasmtime
+        with open(wat_path, 'r') as f:
+            binary = wasmtime.wat2wasm(f.read())
+        with open(out_path, 'wb') as f:
+            f.write(binary)
+        print(f'transform: wabt wat2wasm unavailable or aborted ({type(e).__name__}); assembled by wasmtime.wat2wasm', file=sys.stderr)
     os.unlink(wat_path)
 
     sidecar = {'tcb_base': tcb_base,
@@ -1276,7 +1444,10 @@ def main():
                'setters': real_setters,
                'queue_capacity': QCAP,
                'max_workers': MAX_WORKERS,
-               'ks_sync': ks_idx is not None}
+               'ks_sync': ks_idx is not None,
+               'snap': snap,
+               'header_size': HEADER_SIZE,
+               'region_size': REGION_SIZE}
     with open(out_path + '.tcb.json', 'w') as f:
         json.dump(sidecar, f)
     print(f'ok: {out_path} (sidecar: {out_path}.tcb.json)')

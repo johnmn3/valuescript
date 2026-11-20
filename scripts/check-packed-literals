@@ -1,0 +1,1217 @@
+#!/usr/bin/env python3
+"""check-packed-literals — O8.3, the packed-literal check: every name the kernel ports build from integers names
+something that exists.
+
+WHY. A kernel port (vs/src/vs/kernel/wasm/*.vs) holds no string literal: a name it compares, interns, looks up, emits
+or reads from the environment is minted from i64 words and a length, from byte arguments, or from stores into a block.
+Nothing reads those integers back as text, so a wrong word is a name nothing defines: the compare is always false, the
+lookup always misses, and nothing fails. It happened twice on 2026-11-09 (docs/clojure-runtime/MASTER-PLAN.md §8):
+  D1  F2's scalar-replacement pass (program_runtime.vs sr_scan) matches callee names that decode to "hti", "log" and
+      "rt-supersude" (words 0x697468, 0x676f6c, 0x72657075732d7472 + 0x65647573) instead of nth, get and rt-supersede,
+      so the pass never fires — open on 2f8d89e1;
+  D2  pscr_promote_core read the environment variable "VS_STAB_VE" (mklit 0x5f424154535f5356 0x4556, length 10), not
+      the VS_STAB_VEC the launcher forwards — live on 057101cd, fixed by 2f8d89e1.
+check-keep-list decodes boot.vs's link keys and checks eleven of them; this applies its method to every port and every
+idiom the ports use, and judges each decoded literal against what the tree defines.
+
+THE IDIOMS (each decoded at every site; found by reading the ports, 2026-11-10):
+  word packers  i64 words + a byte length, little-endian: mklit (<=16 B), sr_name / bw_name (F2's callee tests),
+                dfs_eq, ksw_is16, str_is8, tag_is, cb_sym, pparse_word, slab_full, mks (<=24 B), lk_bytes16 (boot.vs);
+                fixed 8-byte words: fmark / ec_fmark (layout marks), lk_fdie (a diagnostic word, NUL-padded), ec_tq
+                (eve_core.vs: 8-byte windows at offsets, reassembled per test and held to the test's length);
+  byte packers  lit1 ... lit7, one byte per argument;
+  scat chains   the constant pieces of a `scat` chain: a chain of constants only is ONE literal (a name or message
+                longer than one mklit), a chain with a computed part leaves PIECES (judged as pieces, below);
+  store keys    (wasm/set! V (lk_alloc L n)) then i64/i32/i16/i8 stores into V — check-keep-list's decoder, every defn
+                of every port — judged by what reads V next: st_find / st_pfind / lk_legfi (a name looked up), o_bytes
+                (a name emitted as an export); a printable run with any other reader is a label (data); a run with
+                non-printable bytes is wasm, not text, and is skipped;
+  staging       constant i64 stores at (wasm/+ B K), read back as (READER ... (wasm/+ B K) n): enc_env_eq reads an env
+                name, env_val_eq / env_tok_eq an env value (boot.vs enc-policy! / switch-env! / u1_bit);
+  stores        a constant i64/i32/i16/i8 store whose comment quotes the bytes it writes (`;; "RUN-"`): its comment;
+  fragments     (wasm/= (pg_string_byte_at S k) B) and (wasm/= (LOAD S :offset 24+k) C): prefix tests on a leaf's
+                bytes, assembled per line: their comment;
+  tags          i32 constants compared with a 4-byte load whose bytes are printable — listed one line per distinct
+                constant, not judged by name: a block header tag ('list', 'keyw', 'NLOC', written by a constructor) and
+                a text word compared with a string's first bytes ('unit', 'lazy', read little-endian) look alike without
+                types; a single-quoted 4-byte comment on the compare that is one edit or less from a reading (big- or
+                little-endian) of a constant compared on that line must equal one ('IRDo' beside NDO is prose).
+
+THE VERDICT, by the literal's class — decided by what consumes it, never by what it looks like:
+  env      getenv's argument; an enc_env_eq name: an env var a launcher or host passes to the guest by name —
+           vs/scripts/vs-wasm-leg (GUEST_SWITCHES, every `--env NAME=`), vs/hosts/eve-mmap/vs-eve-host.c ("NAME=..."),
+           term/hosts/wasmtime/vs-mesh (os.environ["NAME"] = ...) — or a row of INHERITED_ENV below;
+  callee   a name called, tested as a callee or looked up by the link (mkcallv, intern_leaf, sr_name, bw_name,
+           ksw_is16, str_is8, cb_sym, lk_bytes16, vars/vr-find-str, a store key read by st_find / st_pfind / lk_legfi):
+           a core var (core_vars.vs core-var-table), a core.vs member or program row (prog--<name>[--<n>]), a special
+           form (jit_wasm.vs w5-special-form-consts, decoded), a kernel export (a public (wasm/defn ...) of a port, or
+           its {:export "..."} wire: prog:<name>, prog:<ns>/<name>[/<n>], leg:<name> ...), a def of the named
+           namespace in the corpus; `js/...` and `.method` names: spelled by the corpus;
+  symbol   a symbol the kernel builds or tests by name (dfs_eq, mksym2): a callee, a corpus defmacro, or a head the
+           compiler tests by name — macros.vs's (-val-eq name "X") and its built-in macro table, analyzer.vs /
+           analyzer_scope.vs's (= ... "X");
+  export   a name the link emits as an export (o_bytes): a kernel export;
+  keyword  kw_of_text's ":name": a keyword the corpus spells;
+  mark     fmark / ec_fmark's 8-byte layout mark: one some port writes (an i64-store of the same constant);
+  text     every other consumer: a symbol-like text (no space, not a number) must be spelled by the corpus — a symbol,
+           keyword, field (.-f), method (.m) or string literal of vs/src/vs/**/*.vs outside the kernel ports — or
+           resolve as a callee; anything else (a message, a printed form) is data, and the JVM / Clojure class names
+           in it (java..., clojure....) must be spelled by the corpus;
+  piece    a constant piece of a scat chain with a computed part: its class names as in text, and a namespace prefix
+           ("vs.core/") must name a namespace (a corpus ns form or a wire's namespace);
+  data     declared by its consumer (tag_is, pparse_word, slab_full, mks, lk_fdie, env values, link labels): not a name;
+  fragment a prefix test or a commented store: judged by its comment.
+A text starting with a control byte (\\x01msl, \\x01ilf) is a kernel-internal marker: data. ALLOW below rescues a
+listed text (literal data that is not a name, or a name no source of the tree defines — each row says which). Every
+class fails on structure — LENGTH (a length past the words), TAIL (a nonzero byte of the words past the length: the
+text was cut), PAD (a NUL inside a name), OVERLAP / GAP (windows or stores that disagree or leave a hole), a follower
+whose length is not the key's — and on a comment that disagrees with the bytes: a comment on the literal's line that
+quotes text ("..." or '...'), or whose first word is within two edits of the decoded text without being it, is a claim.
+
+CATCHES (runs of this script, 2026-11-10; older trees read through `git archive <commit>` into a scratch directory):
+  2f8d89e1 (HEAD)  FAIL: D1 — sr_name "hti", "log" (program_runtime.vs:16383) and "rt-supersude" (:16421); two more
+                   not in §8 when found: nclass's tuple arm spells "clojure.lang.PersissentVector" (:3603; its own
+                   comment and the line-view and vector arms spell PersistentVector; the name reaches the
+                   ClassCastException and bit-operation messages; since ce232740, 2026-11-08), and the juxt fn object's
+                   tag, built and tested as 'bxt ' (mkblk 544503906), carries the comment 'jxt ' (:23643).
+  057101cd, 700551a1, 3401aa66, 6a2265c9 (356f07ac's parent)
+                   FAIL: D2 — getenv "VS_STAB_VE" (program_runtime.vs:88913, pscr_promote_core), with D1 and the two
+                   above. Those commits' other defects (the F5 lowering's surface, arity and keyword-identity bugs, the
+                   C-9 and F6 captures by symbol) are in macros.vs, not in a kernel port: O8.2's and O8.4's to catch.
+
+  vs/scripts/check-packed-literals [--root <vs dir>] [-q|--fails-only] [--no-stale] [--self-test]
+    --root        the vs/ directory to read (default: this script's ..): its src/vs/kernel/wasm/*.vs are judged against
+                  its own corpus, launcher and hosts, so a tree extracted from a commit is judged by that commit
+    --fails-only  print only FAIL lines and the RESULT line (the hook's mode)
+    --no-stale    do not fail an ALLOW / INHERITED_ENV row no literal uses (for reading a tree other than this one's)
+    --self-test   plant one defect per idiom into the live sources (in memory; nothing is written) and require each
+                  planted line to read FAIL, and D1's three words corrected to read ok
+  Exit 0: every literal resolves · 1: a literal FAILs (each printed `PACKED FAIL …`) · 2: usage, or a universe source
+  is unreadable (REFUSED). Plain check: no baseline, no count to lower. About five seconds on this tree.
+"""
+import os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+M64 = (1 << 64) - 1
+
+# ── ALLOW: literal data that is not a name, and names no source of the tree defines ─────────────────────────────────
+# One row per decoded text; the comment says what it is and why no universe holds it. A row no literal uses any more
+# reads STALE and fails (the list only shrinks).
+ALLOW = {
+    # reader syntax and prefixes
+    '&': "dfs_eq (dfs_arm_lift): the rest-parameter marker of a params vector — reader syntax, not a var",
+    'js/process.env.': "str_prefix (var_or_fnval): the prefix of a `js/process.env.NAME` read; NAME goes to getenv",
+    # js/ globals the kernel answers by value
+    'js/Number.MAX_SAFE_INTEGER': "var_or_fnval: a js/ global the kernel answers by value (2^53 - 1); no corpus code reads it",
+    'js/Number.MIN_SAFE_INTEGER': "var_or_fnval: a js/ global the kernel answers by value (-(2^53 - 1)); no corpus code reads it",
+    # JVM names the kernel answers that no corpus file spells
+    'clojure.lang.IPersistentVector': "eve_core.vs ec_instance_of: the JVM interface (instance? answers for a vector)",
+    # keys and keywords only the kernel writes
+    ':host-exception': "kw_of_text (host_exc): the :type of the ex-info the kernel raises for a host exception; read by user code",
+    'paramCount': "irfnmeta's field name (program_runtime.vs lit-paramcount, stored at +32); the corpus reads the shape "
+                  "by slot (jit_wasm.vs:2195 names it only in a comment)",
+    'restParam': "irfnmeta's field name (program_runtime.vs lit-restparam, stored at +48); read by slot, as paramCount",
+    'unknown.vs': "unknownvs: the source-file name of a form with no file (a file name, not a name)",
+    # hooks a PROGRAM defines: the link looks them up in the program, the corpus defines none
+    'vs/at-exit': "lk_atexit st_pfind: the program's at-exit hook (L04 MF1), defined by a program, never the corpus",
+    'vs/form-end': "lk_formend st_pfind: the program's form-end hook (L04 MF1)",
+    'vs/run-begin': "lk_runbegin st_pfind: the program's run-begin hook (L04 MF1 round 2b)",
+}
+
+# Kernel switches no launcher forwards by name: the guest reads them only from an INHERITED environment — vs-mesh
+# builds every instance's WASI with inherit_env() (term/hosts/wasmtime/vs-mesh), and a plain `wasmtime --env` caller
+# passes them itself. Each row names its reader. (Under `vs run` they never reach the guest: vs-wasm-leg passes only
+# GUEST_SWITCHES and its own --env pairs.)
+INHERITED_ENV = {
+    'VS_SLAB_ENCRYPT': "boot.vs enc-policy! (L14 C7: 0 forces off, 1 forces on)",
+    'VS_TALLY_FLUSH': "boot.vs switch-env! (THE SWITCHES, 1BRC Unit 1: =batched)",
+    'VS_TALLY_FLUSH_T': "boot.vs switch-env! (THE SWITCHES: the batched mode's threshold)",
+    'VS_EEK': "boot.vs switch-env! (THE SWITCHES: =skip-when-ks-off)",
+    'VS_TALLY_STATS': "boot.vs switch-env! (T1 item 7: =1 arms the tally's counters)",
+    'VS_U1_OFF': "boot.vs switch-env! (THE SPIKE: Unit 1's leave-one-out mask)",
+}
+
+CORE_NS = ('vs.core', 'clojure.core', 'cljs.core')
+
+# ── the reader ────────────────────────────────────────────────────────────────────────────────────────────────────────
+TOK = re.compile(r'''(?P<ws>[\s,]+)|(?P<cmt>;[^\n]*)|(?P<str>"(?:\\.|[^"\\])*")'''
+                 r'''|(?P<chr>\\(?:newline|space|tab|formfeed|backspace|return|u[0-9a-fA-F]{4}|.))'''
+                 r'''|(?P<open>\#\{|\#\(|[(\[{])|(?P<close>[)\]}])|(?P<atom>[^\s,()\[\]{}";]+)''', re.S)
+
+
+class N:
+    __slots__ = ('kind', 'text', 'kids', 'line', 'end', 'up', 'hd')
+
+    def __init__(self, kind, text, kids, line, up):
+        self.kind, self.text, self.kids, self.line, self.end, self.up, self.hd = kind, text, kids, line, line, up, None
+
+    def head(self):
+        return self.hd
+
+
+def read(src):
+    """-> (root, {line: comment text}, {line: True when the line holds code}, {head: [list nodes]})"""
+    root = N('R', None, [], 1, None)
+    stack = [root]
+    line = 1
+    comments, code, byhead = {}, {}, {}
+    for m in TOK.finditer(src):
+        g = m.lastgroup
+        t = m.group(g)
+        if g == 'ws':
+            line += t.count('\n')
+            continue
+        if g == 'cmt':
+            comments.setdefault(line, t)
+            continue
+        code[line] = True
+        top = stack[-1]
+        if g == 'open':
+            n = N(t, None, [], line, top)
+            top.kids.append(n)
+            stack.append(n)
+            continue
+        if g == 'close':
+            if len(stack) > 1:
+                stack.pop().end = line
+            continue
+        n = N('A' if g == 'atom' else ('S' if g == 'str' else 'C'), t, None, line, top)
+        if g == 'atom' and top.kind == '(' and not top.kids:
+            top.hd = t
+            byhead.setdefault(t, []).append(top)
+        top.kids.append(n)
+        line += t.count('\n')
+        n.end = line
+    return root, comments, code, byhead
+
+
+def ival(n):
+    """the integer a node denotes: a numeric atom, or (wasm/i64-const "...") / (wasm/i32-const ...); else None"""
+    if n is None:
+        return None
+    t = None
+    if n.kind == 'A':
+        t = n.text
+    elif n.kind == '(' and n.hd in ('wasm/i64-const', 'wasm/i32-const') and len(n.kids) == 2:
+        t = n.kids[1].text.strip('"') if n.kids[1].kind in ('A', 'S') else None
+    if t is None or not re.fullmatch(r'-?(?:0x[0-9a-fA-F]+|\d+)', t):
+        return None
+    return int(t, 0)
+
+
+def defn_of(n):
+    while n is not None:
+        if n.kind == '(' and n.hd in ('wasm/defn', 'wasm/defn-', 'defn', 'defn-') and len(n.kids) > 1:
+            return n.kids[1].text
+        n = n.up
+    return '?'
+
+
+def le(words):
+    return b''.join((w & M64).to_bytes(8, 'little') for w in words)
+
+
+def show(b):
+    if isinstance(b, str):
+        b = b.encode('latin1', 'replace')
+    return '"%s"' % ''.join(chr(c) if 0x20 <= c < 0x7f and c not in (0x22, 0x5c) else
+                            ('\\' + chr(c) if c in (0x22, 0x5c) else '\\x%02x' % c) for c in b)
+
+
+# ── the universes, read from the tree ─────────────────────────────────────────────────────────────────────────────────
+class Refused(Exception):
+    pass
+
+
+def slurp(p):
+    try:
+        with open(p, encoding='utf-8', errors='replace') as f:
+            return f.read()
+    except OSError as e:
+        raise Refused('%s: %s' % (p, e.strerror))
+
+
+def unescape(s):
+    return re.sub(r'\\(u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|.)',
+                  lambda m: chr(int(m.group(1)[1:], 16)) if m.group(1)[0] in 'ux' and len(m.group(1)) > 1
+                  else {'n': '\n', 't': '\t', 'r': '\r', '0': '\0'}.get(m.group(1), m.group(1)), s)
+
+
+WORD = re.compile(r"[A-Za-z_$*+!?<>=&%-][\w$*+!?<>=&%.\-/']*")
+
+
+class U:
+    pass
+
+
+def universes(vsroot, kfiles):
+    u = U()
+    src = os.path.join(vsroot, 'src', 'vs')
+    # env: the launcher and the hosts
+    u.env = {}
+    leg = slurp(os.path.join(vsroot, 'scripts', 'vs-wasm-leg'))
+    m = re.search(r'^GUEST_SWITCHES=\(([^)]*)\)', leg, re.M)
+    if not m:
+        raise Refused('vs-wasm-leg: no GUEST_SWITCHES=( ... ) array')
+    for nm in m.group(1).split():
+        u.env[nm] = 'vs-wasm-leg GUEST_SWITCHES'
+    for nm in re.findall(r'--env "?([A-Za-z_][A-Za-z0-9_]*)=', leg):
+        u.env.setdefault(nm, 'vs-wasm-leg --env')
+    for rel, pat, label in (('hosts/eve-mmap/vs-eve-host.c', r'"([A-Z_][A-Z0-9_]*)=%', 'vs-eve-host.c sets it'),
+                            ('term/hosts/wasmtime/vs-mesh', r'os\.environ\["([A-Z_][A-Z0-9_]*)"\]\s*=(?!=)', 'vs-mesh sets it')):
+        p = os.path.join(vsroot, rel)
+        if os.path.exists(p):
+            for nm in re.findall(pat, slurp(p)):
+                u.env.setdefault(nm, label)
+    for nm, why in INHERITED_ENV.items():
+        u.env.setdefault(nm, 'INHERITED_ENV: ' + why)
+    # core: the roster, core.vs members and program rows
+    cv = slurp(os.path.join(src, 'core_vars.vs'))
+    i = cv.find('(def core-var-table')
+    if i < 0:
+        raise Refused('core_vars.vs: no (def core-var-table ...)')
+    j = cv.index('])', i)
+    u.core = {}
+    for r in re.findall(r'^\s*"((?:[^"\\]|\\.)*)"\s*$', cv[i:j], re.M):
+        u.core[r] = 'core var (core_vars.vs core-var-table)'
+    core = slurp(os.path.join(src, 'core.vs'))
+    for nm in re.findall(r'^\((?:defn-?|def|defmacro|defonce)\s+(?:\^\S+\s+)*([^\s\[\(\)]+)', core, re.M):
+        if nm.startswith('prog--'):
+            base = re.sub(r'--(?:\d+|&)$', '', nm[6:])
+            u.core.setdefault(base, 'core.vs program row %s' % nm)
+        else:
+            u.core.setdefault(nm, 'core.vs member')
+    for nm in re.findall(r'\bprog--([^\s()\[\]{}"]+?)--(?:\d+|&)(?![\w-])', core):
+        u.core.setdefault(nm, 'core.vs program row prog--%s--<n>' % nm)
+    # special forms: jit_wasm.vs w5-special-form-consts, decoded (len pat0 mask0 pat1 mask1 pat2 mask2 per form)
+    u.special, u.special_lits = set(), []
+    jw = slurp(os.path.join(src, 'jit_wasm.vs'))
+    k = jw.find('(defn w5-special-form-consts')
+    if k < 0:
+        raise Refused('jit_wasm.vs: no (defn w5-special-form-consts ...)')
+    vec_start = jw.index('[', jw.index(']', k) + 1)
+    vec_end = jw.index(']', vec_start)
+    base_line = jw.count('\n', 0, vec_start) + 1
+    flat = []
+    for ln_off, ln in enumerate(jw[vec_start + 1:vec_end].split('\n')):
+        code_part, _, cmt = ln.partition(';;')
+        for x in re.findall(r'-?\d+', code_part):
+            flat.append((base_line + ln_off, int(x), cmt.strip()))
+    if len(flat) % 7 or not flat:
+        raise Refused('jit_wasm.vs w5-special-form-consts: %d numbers, not rows of 7' % len(flat))
+    for g in range(0, len(flat), 7):
+        grp = flat[g:g + 7]
+        b = b''.join((grp[q][1] & 0xffffffff).to_bytes(4, 'little') for q in (1, 3, 5))[:grp[0][1]]
+        nm = b.decode('latin1')
+        u.special.add(nm)
+        u.special_lits.append(('jit_wasm.vs', grp[0][0], nm, grp[0][2]))
+    an = slurp(os.path.join(src, 'analyzer.vs'))
+    m = re.search(r'\(defn head-never-shadowed\? \[n\](.*?)\n\(', an, re.S)
+    if m:
+        u.special.update(re.findall(r'\(= n "([^"]+)"\)', m.group(1)))
+    # the heads the compiler tests by name: macros.vs (-val-eq name "X") and its built-in macro table, the analyzers' (= .. "X")
+    u.forms = set()
+    mac = slurp(os.path.join(src, 'macros.vs'))
+    u.forms.update(re.findall(r'\(-val-eq name "([^"]+)"\)', mac))
+    fi = mac.find('(-form-into')
+    if fi >= 0:
+        st = mac.rfind('\n(', 0, fi)
+        en = mac.find('\n(', fi)
+        u.forms.update(re.findall(r'"([^"\s]+)"', mac[st:en]))
+    for rel in ('analyzer.vs', 'analyzer_scope.vs'):
+        p = os.path.join(src, rel)
+        if os.path.exists(p):
+            u.forms.update(re.findall(r'\(=\s+(?:[^()"\s]+|\([^()"]*\))\s+"([^"\s]+)"\)', slurp(p)))
+    # kernel exports: public (wasm/defn NAME ...) and {:export "wire"} of every port
+    u.kexp, u.wires, u.wire_ns = {}, {}, set()
+    DEFN = re.compile(r'\(wasm/defn(-?)[ \t]+([^\s\[\]\{\}\(\)]+)[ \t\r\n]*(\{[^}]*\})?')
+    for f, text in kfiles:
+        for m in DEFN.finditer(text):
+            if m.group(1) == '-':
+                continue
+            opts = m.group(3) or ''
+            if re.search(r':export\s+false\b', opts):
+                continue
+            sm = re.search(r':export\s+"([^"]*)"', opts)
+            wire = sm.group(1) if sm else m.group(2)
+            u.kexp.setdefault(wire, '%s (wasm/defn %s)' % (f, m.group(2)))
+            if sm:
+                u.kexp.setdefault(m.group(2), '%s (wasm/defn %s, wire %s)' % (f, m.group(2), wire))
+            pm = re.fullmatch(r'([a-z]+):(.+)', wire)
+            if not pm:
+                continue
+            parts = pm.group(2).split('/')
+            if len(parts) > 1 and parts[-1].isdigit():
+                parts = parts[:-1]
+            label = 'kernel export %s (%s)' % (wire, f)
+            if pm.group(1) != 'prog' or len(parts) == 1:
+                u.wires.setdefault('/'.join(parts), label)
+            else:
+                ns, nm = parts[0], '/'.join(parts[1:])
+                u.wire_ns.add(ns)
+                u.wires.setdefault(ns + '/' + nm, label)
+                if ns in CORE_NS:
+                    u.wires.setdefault(nm, label)
+    # the corpus: every .vs under src/vs outside the kernel ports (and outside fixture copies of the tree)
+    u.tokens, u.keywords, u.defs, u.macros, u.namespaces = set(), set(), set(), set(), set(CORE_NS) | {'js'}
+    kdir = os.path.abspath(os.path.join(src, 'kernel', 'wasm'))
+    nfiles = 0
+    for dp, dns, fns in os.walk(src):
+        dns[:] = sorted(d for d in dns if d != 'fixtures')
+        if os.path.abspath(dp).startswith(kdir):
+            continue
+        for fn in sorted(fns):
+            if not fn.endswith('.vs'):
+                continue
+            text = slurp(os.path.join(dp, fn))
+            nfiles += 1
+            mns = re.search(r'^\(ns\s+(?:\^\S+\s+|\^\{[^}]*\}\s+)*([^\s()\[\]{}]+)', text, re.M)
+            ns = mns.group(1) if mns else None
+            if ns:
+                u.namespaces.add(ns)
+            for m in re.finditer(r'^\((def[a-z-]*)\s+(?:\^\S+\s+|\^\{[^}]*\}\s+)*([^\s\[\(\)\{\}"]+)', text, re.M):
+                if ns:
+                    u.defs.add(ns + '/' + m.group(2))
+                if m.group(1) == 'defmacro':
+                    u.macros.add(m.group(2))
+            for m in TOK.finditer(text):
+                g = m.lastgroup
+                if g == 'atom':
+                    t = m.group(g).lstrip("'`~@^#")
+                    if t.startswith(':'):
+                        kw = t.lstrip(':')
+                        u.keywords.add(kw)
+                        u.tokens.add(kw)
+                        if '/' in kw:
+                            u.keywords.add(kw.split('/', 1)[1])
+                        continue
+                    u.tokens.add(t)
+                    if t.startswith('.-'):
+                        u.tokens.add(t[2:])
+                    elif t.startswith('.'):
+                        u.tokens.add(t[1:])
+                    if '/' in t[1:]:
+                        u.tokens.update(t.split('/', 1))
+                elif g == 'str':
+                    s = unescape(m.group(g)[1:-1])
+                    u.tokens.add(s)
+                    for w in WORD.findall(s):
+                        u.tokens.add(w.rstrip('.'))
+                        for seg in re.split(r'[./]', w):
+                            if seg:
+                                u.tokens.add(seg)
+    if nfiles < 10:
+        raise Refused('the corpus under %s has %d .vs files: not a vs/ tree' % (src, nfiles))
+    u.ncorpus = nfiles
+    u.namespaces |= u.wire_ns
+    return u
+
+
+# ── one decoded literal ───────────────────────────────────────────────────────────────────────────────────────────────
+class Lit:
+    __slots__ = ('file', 'line', 'end', 'idiom', 'cls', 'text', 'issues', 'defn', 'consumer', 'ok', 'why')
+
+    def __init__(self, file, line, end, idiom, cls, text, issues, defn, consumer):
+        self.file, self.line, self.end, self.idiom, self.cls = file, line, end, idiom, cls
+        self.text, self.issues, self.defn, self.consumer = text, list(issues), defn, consumer
+        self.ok, self.why = True, ''
+
+
+# word packers: name -> (word argument positions, length argument position | 'w8' fixed 8 | 'nul8' NUL-padded 8, class)
+WORD_PACKERS = {
+    'sr_name': ((1, 2), 3, 'callee'), 'bw_name': ((1, 2), 3, 'callee'), 'dfs_eq': ((1, 2), 3, 'symbol'),
+    'ksw_is16': ((1, 2), 3, 'callee'), 'str_is8': ((1,), 2, 'callee'), 'cb_sym': ((0,), 1, 'callee'),
+    'tag_is': ((2,), 1, 'data'), 'pparse_word': ((3,), 4, 'data'), 'slab_full': ((0, 1), 2, 'data'),
+    'mks': ((0, 1, 2), 3, 'data'), 'lk_bytes16': ((2, 3), 4, 'callee'),
+    'fmark': ((1,), 'w8', 'mark'), 'ec_fmark': ((1,), 'w8', 'mark'), 'lk_fdie': ((2,), 'nul8', 'data'),
+}
+BYTE_PACKERS = {'lit%d' % k: k for k in range(1, 8)}
+# what consumes a mklit / litN / constant scat chain: its class (any other consumer: text)
+CONSUMERS = {'getenv': 'env', 'mkcallv': 'callee', 'intern_leaf': 'callee', 'kw_of_text': 'keyword',
+             'mksym2': 'symbol', 'vars/vr-find-str': 'callee'}
+
+
+def decode_words(ws, n, fixed=None):
+    """-> (bytes, issues)"""
+    raw = le(ws)
+    if fixed == 'w8':
+        return raw[:8], []
+    if fixed == 'nul8':
+        return raw[:8].rstrip(b'\x00'), []
+    if n < 0 or n > len(raw):
+        return raw[:max(n, 0)], ['LENGTH %d past the %d bytes of the words' % (n, len(raw))]
+    text, tail = raw[:n], raw[n:]
+    if any(tail):
+        return text, ['TAIL: the words spell %s, cut to %d byte(s) by the length' % (show((text + tail).rstrip(b'\x00')), n)]
+    return text, []
+
+
+NAMEISH = re.compile(r"[A-Za-z_*+!?<>=$&%.\-/][A-Za-z0-9_*+!?<>=$&%.\-/:#']*")
+CLASSNAME = re.compile(r'\b(?:java|javax|clojure)\.[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)+')
+MARKER = ('\x01', '\x02', '\x03', '\x04')
+
+
+def numberish(t):
+    return re.fullmatch(r'[-+]?(?:\d[\d.]*(?:[eE][-+]?\d+)?|\.\d+|Inf|NaN|Infinity)', t) is not None
+
+
+def resolve_callee(t, u):
+    """-> label or None"""
+    if t in u.core:
+        return u.core[t]
+    if t in u.special:
+        return 'special form (jit_wasm.vs w5-special-form-consts)'
+    if t in u.wires:
+        return u.wires[t]
+    if t in u.kexp:
+        return 'kernel export ' + u.kexp[t]
+    m = re.fullmatch(r'([^/]+)/(.+)', t)
+    if m:
+        ns, nm = m.group(1), m.group(2)
+        if ns in CORE_NS:
+            r = resolve_callee(nm, u)
+            return r + ' (as %s/%s)' % (ns, nm) if r else None
+        if ns == 'js':
+            return 'spelled by the corpus (js/ interop)' if t in u.tokens else None
+        if t in u.defs:
+            return 'a def of %s in the corpus' % ns
+        return None
+    if t.startswith('.') and len(t) > 1:
+        return 'spelled by the corpus (interop method)' if (t in u.tokens or t[1:] in u.tokens) else None
+    return None
+
+
+def bad_classes(t, u):
+    return [c for c in CLASSNAME.findall(t) if c not in u.tokens and c not in ALLOW]
+
+
+def judge(L, u):
+    t = L.text
+    bad = list(L.issues)
+    if L.cls in ('env', 'callee', 'symbol', 'export', 'keyword') and '\x00' in t:
+        bad.append('PAD: a NUL inside the length of a name')
+    if bad:
+        L.ok, L.why = False, '; '.join(bad)
+        return
+    cls = L.cls
+    if cls == 'fragment':
+        L.why = 'judged by its comment (%s)' % L.consumer
+        return
+    if t in ALLOW:
+        L.why = 'ALLOW: ' + ALLOW[t]
+        return
+    if t.startswith(MARKER) and cls not in ('env', 'export'):
+        L.why = 'data: a marker (control-byte prefix: a kernel-internal key)'
+        return
+    if cls == 'env':
+        if t in u.env:
+            L.why = 'env var: ' + u.env[t]
+        else:
+            L.ok, L.why = False, 'no launcher or host passes an env var of this name (vs-wasm-leg GUEST_SWITCHES / --env, vs-eve-host.c, vs-mesh, INHERITED_ENV)'
+    elif cls in ('callee', 'symbol'):
+        r = resolve_callee(t, u)
+        if r is None and cls == 'symbol':
+            r = 'a corpus defmacro' if t in u.macros else ('a head the compiler tests by name (macros.vs / analyzer)' if t in u.forms else None)
+        if r:
+            L.why = r
+        else:
+            L.ok, L.why = False, 'names nothing: no core var, core.vs member or program row, special form, kernel export or corpus def'
+    elif cls == 'export':
+        if t in u.kexp:
+            L.why = 'kernel export ' + u.kexp[t]
+        else:
+            L.ok, L.why = False, 'not an export of any kernel port (a public wasm/defn or an {:export ...} wire)'
+    elif cls == 'keyword':
+        kw = t[1:] if t.startswith(':') else t
+        if kw in u.keywords:
+            L.why = 'a keyword the corpus spells'
+        else:
+            L.ok, L.why = False, 'no corpus file spells the keyword :%s' % kw
+    elif cls == 'mark':
+        L.why = 'a layout mark, judged with the stores (below)'
+    elif cls == 'piece':
+        bc = bad_classes(t, u)
+        nsp = re.fullmatch(r'([A-Za-z][\w.\-]*)/', t)
+        if bc:
+            L.ok, L.why = False, 'names the class %s, which no corpus file spells' % ', '.join(bc)
+        elif nsp and nsp.group(1) not in u.namespaces:
+            L.ok, L.why = False, 'a namespace prefix %s/ that no corpus ns form or export wire names' % nsp.group(1)
+        else:
+            L.why = 'a piece of a built text (%s)' % L.consumer
+    elif cls == 'data':
+        bc = bad_classes(t, u)
+        if bc:
+            L.ok, L.why = False, 'names the class %s, which no corpus file spells' % ', '.join(bc)
+        else:
+            L.why = 'data (%s)' % L.consumer
+    else:  # text
+        if NAMEISH.fullmatch(t) and not numberish(t):
+            r = resolve_callee(t, u)
+            if t in u.tokens or t.lstrip(':') in u.keywords:
+                L.why = 'spelled by the corpus'
+            elif r:
+                L.why = r
+            else:
+                L.ok, L.why = False, 'a name no corpus file spells and nothing defines'
+        else:
+            bc = bad_classes(t, u)
+            if bc:
+                L.ok, L.why = False, 'names the class %s, which no corpus file spells' % ', '.join(bc)
+            else:
+                L.why = 'data (a message or printed form)'
+
+
+# ── comment claims ────────────────────────────────────────────────────────────────────────────────────────────────────
+def edits(a, b, cap=3):
+    if abs(len(a) - len(b)) > cap:
+        return cap + 1
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i] + [0] * len(b)
+        for j, cb in enumerate(b, 1):
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb))
+        prev = cur
+    return prev[-1]
+
+
+def claims(cmt):
+    """-> (quoted claims, first word or None) of one comment"""
+    body = cmt.lstrip(';').strip()
+    quoted = [unescape(q) for q in re.findall(r'"((?:[^"\\]|\\.)*)"', body)]
+    quoted += re.findall(r"(?:^|[\s(])'([^'\s]{1,8}|[^']{4})'(?=$|[\s,;:)])", body)
+    m = re.match(r'[`]?([^\s`"\']+)', body)
+    word = m.group(1).rstrip(',;:=') if m else None
+    return quoted, word
+
+
+def norm(t):
+    return t.lstrip(''.join(MARKER))
+
+
+def agree(lits, comments, code):
+    """a comment on a literal's line that claims its text must agree with the bytes"""
+    by_line = {}
+    for L in lits:
+        for ln in range(L.line, L.end + 1):
+            by_line.setdefault(ln, []).append(L)
+    for ln, group in by_line.items():
+        c = comments.get(ln)
+        if not c or not code.get(ln):
+            continue
+        quoted, word = claims(c)
+        texts = [x for L in group for x in (L.text, norm(L.text)) if x]
+        if quoted:
+            for q in quoted:
+                if any(q == t or q in t or t in q for t in texts):
+                    continue
+                # a quote no literal of the line holds: the literal it nearly is disagrees with it (a fragment too —
+                # a commented store or prefix test is judged by its comment and nothing else)
+                for L in group:
+                    if L.ok and len(norm(L.text)) >= 2 and edits(q, norm(L.text)) <= 2:
+                        L.ok, L.why = False, 'its comment says %s, the bytes say %s' % (show(q), show(L.text))
+            continue
+        if word and len(word) >= 3 and not any(word == t or word in t or t in word for t in texts):
+            for L in group:
+                if L.ok and L.cls != 'fragment' and len(norm(L.text)) >= 3 and edits(word, norm(L.text)) <= 2:
+                    L.ok, L.why = False, 'its comment says %s, the bytes say %s' % (show(word), show(L.text))
+
+
+# ── the decoders ──────────────────────────────────────────────────────────────────────────────────────────────────────
+def lit_node(n):
+    """a mklit / litN call with constant arguments -> (bytes, issues), else None"""
+    h = n.hd if n.kind == '(' else None
+    if h == 'mklit':
+        v = [ival(x) for x in n.kids[1:]]
+        if len(v) != 3 or None in v:
+            return None
+        return decode_words(v[:2], v[2])
+    if h in BYTE_PACKERS:
+        a = [ival(x) for x in n.kids[1:]]
+        if None in a or len(a) != BYTE_PACKERS[h]:
+            return None
+        return bytes(x & 255 for x in a), []
+    return None
+
+
+def consumer_of(n):
+    p = n.up
+    while p is not None and p.kind == '(' and p.hd == 'scat':
+        p = p.up
+    return (p.hd if p is not None and p.kind == '(' else None) or '?'
+
+
+def scat_chains(fname, byhead, done):
+    out = []
+    for n in byhead.get('scat', ()):
+        if n.up is not None and n.up.kind == '(' and n.up.hd == 'scat':
+            continue
+        leaves, st = [], [n]
+        while st:
+            x = st.pop()
+            if x.kind == '(' and x.hd == 'scat':
+                st.extend(reversed(x.kids[1:]))
+            else:
+                leaves.append(x)
+        decoded = [(x, lit_node(x)) for x in leaves]
+        whole = all(d is not None for _, d in decoded)
+        cons = consumer_of(n)
+        cls = CONSUMERS.get(cons, 'text') if whole else 'piece'
+        run = []
+
+        def close():
+            if run:
+                out.append(Lit(fname, run[0][0].line, run[-1][0].end, 'mklit' if len(run) == 1 and whole else 'scat', cls,
+                               b''.join(r[1][0] for r in run).decode('latin1'), [i for r in run for i in r[1][1]],
+                               defn_of(n), cons))
+                run.clear()
+        for x, d in decoded:
+            if d is None:
+                close()
+                continue
+            done.add(id(x))
+            run.append((x, d))
+        close()
+    return out
+
+
+def packers(fname, byhead, done):
+    out = []
+    for h in ('mklit',) + tuple(BYTE_PACKERS):
+        for n in byhead.get(h, ()):
+            if id(n) in done:
+                continue
+            d = lit_node(n)
+            if d is None:
+                continue
+            cons = consumer_of(n)
+            out.append(Lit(fname, n.line, n.end, h, CONSUMERS.get(cons, 'text'), d[0].decode('latin1'), d[1], defn_of(n), cons))
+    for h, (wpos, lpos, cls) in WORD_PACKERS.items():
+        for n in byhead.get(h, ()):
+            a = n.kids[1:]
+            ws = [ival(a[i]) if i < len(a) else None for i in wpos]
+            if isinstance(lpos, str):
+                b, issues = decode_words(ws, 8, lpos) if None not in ws else (None, None)
+            else:
+                ln_ = ival(a[lpos]) if lpos < len(a) else None
+                b, issues = decode_words(ws, ln_) if None not in ws and ln_ is not None else (None, None)
+            if b is None:
+                continue
+            out.append(Lit(fname, n.line, n.end, h, cls, b.decode('latin1'), issues, defn_of(n), h))
+    # ec_tq: 8-byte windows at offsets of one subject on one line, reassembled
+    ecq = {}
+    for n in byhead.get('ec_tq', ()):
+        if len(n.kids) == 4 and ival(n.kids[2]) is not None and ival(n.kids[3]) is not None:
+            ecq.setdefault((n.line, n.kids[1].text), []).append((ival(n.kids[2]), ival(n.kids[3]), n))
+    for (line, subj), parts in sorted(ecq.items()):
+        buf, issues = {}, []
+        for off, w, n in parts:
+            for q, c in enumerate((w & M64).to_bytes(8, 'little')):
+                if buf.get(off + q, c) != c:
+                    issues.append('OVERLAP: the windows disagree at byte %d (%s vs %s)' % (off + q, show(bytes([buf[off + q]])), show(bytes([c]))))
+                buf[off + q] = c
+        span = max(buf) + 1
+        gaps = [q for q in range(span) if q not in buf]
+        if gaps:
+            issues.append('GAP: no window covers byte(s) %s' % gaps)
+        p, want = parts[0][2], None
+        while p is not None and want is None:
+            if p.kind == '(' and p.hd == 'wasm/when' and len(p.kids) > 1 and p.kids[1].kind == '(' \
+                    and p.kids[1].hd == 'wasm/=' and len(p.kids[1].kids) == 3:
+                want = ival(p.kids[1].kids[2])
+            p = p.up
+        if want is not None and want != span:
+            issues.append('LENGTH: the windows cover %d bytes, the test wants %d' % (span, want))
+        out.append(Lit(fname, line, line, 'ec_tq', 'text', bytes(buf.get(q, 0x3f) for q in range(span)).decode('latin1'),
+                       issues, defn_of(parts[0][2]), 'ec_tq'))
+    return out
+
+
+STORE_RE = re.compile(r'^\s*\((wasm/i64-store|wasm/i32-store16|wasm/i32-store8|wasm/i32-store) ([A-Za-z_]+) (.*?)(?: :offset (\d+))?\)\s*(?:;;.*)?$')
+ALLOC_RE = re.compile(r'^\s*\(wasm/set! ([A-Za-z_]+) \(lk_alloc [A-Za-z_]+ (\d+)\)\)')
+WIDTH = {'wasm/i64-store': 8, 'wasm/i32-store': 4, 'wasm/i32-store16': 2, 'wasm/i32-store8': 1}
+
+
+def store_keys(fname, lines):
+    """check-keep-list's decoder over every defn: (wasm/set! V (lk_alloc L n)) then constant stores into V"""
+    out = []
+    cur = None
+    for i, ln in enumerate(lines):
+        m = re.match(r'^\s*\(wasm/defn-? ([^\s\[\]{}()]+)', ln)
+        if m:
+            cur = m.group(1)
+        m = ALLOC_RE.match(ln)
+        if not m:
+            continue
+        var, n = m.group(1), int(m.group(2))
+        buf, j = {}, i + 1
+        while j < len(lines):
+            s = STORE_RE.match(lines[j])
+            if not s or s.group(2) != var:
+                break
+            if s.group(1) == 'wasm/i64-store':
+                mm = re.fullmatch(r'\s*\(wasm/i64-const "(-?(?:0x[0-9a-fA-F]+|\d+))"\)\s*|\s*(-?\d+)\s*', s.group(3))
+            else:
+                mm = re.fullmatch(r'\s*(-?(?:0x[0-9a-fA-F]+|\d+))\s*()', s.group(3))
+            if not mm:
+                break
+            w = WIDTH[s.group(1)]
+            off = int(s.group(4) or 0)
+            for q, c in enumerate((int(mm.group(1) or mm.group(2), 0) & ((1 << (8 * w)) - 1)).to_bytes(w, 'little')):
+                buf[off + q] = c
+            j += 1
+        if not buf:
+            continue
+        raw = bytes(buf.get(q, 0) for q in range(max(buf) + 1))
+        body = raw.rstrip(b'\x00')
+        if not body or not all(0x20 <= c < 0x7f for c in body):
+            continue                       # wasm bytes (a type, an export entry …), not text
+        nxt = ' '.join(lines[j:j + 2])
+        kind, flen = None, None
+        for pat, k in ((r'\(st_p?find L %s (\d+)[ )]', 'find'), (r'\(lk_legfi L %s (\d+)\)', 'find'), (r'\(o_bytes L %s (\d+)\)', 'emit')):
+            mf = re.search(pat % re.escape(var), nxt)
+            if mf:
+                kind, flen = k, int(mf.group(1))
+                break
+        if kind is None:
+            if len(body) >= 3:
+                out.append(Lit(fname, i + 1, j, 'store-key', 'data', body.decode('latin1'), [], cur or '?', 'a label'))
+            continue
+        issues = []
+        key = raw
+        # a key shorter than its last store is zero-extended by it: lk_alloc rounds blocks up to 8 bytes
+        if flen < len(raw) and not any(raw[flen:]):
+            key = raw[:flen]
+        if flen != len(key):
+            issues.append('the %s length %d is not the key\'s %d bytes' % (kind, flen, len(key)))
+        if len(key) > (n + 7) // 8 * 8:
+            issues.append('the key\'s %d bytes overrun its lk_alloc %d' % (len(key), n))
+        out.append(Lit(fname, i + 1, j, 'store-key', 'callee' if kind == 'find' else 'export', key.decode('latin1'),
+                       issues, cur or '?', kind))
+    return out
+
+
+READERS = {'enc_env_eq': 'env', 'env_val_eq': 'data', 'env_tok_eq': 'data'}
+
+
+def staging(fname, byhead):
+    """constant i64 stores at (wasm/+ B K), read back as (READER ... (wasm/+ B K) n)"""
+    if not any(byhead.get(r) for r in READERS):
+        return []
+    blocks = {}
+    for n in byhead.get('wasm/i64-store', ()):
+        if len(n.kids) < 3:
+            continue
+        a, v = n.kids[1], ival(n.kids[2])
+        if v is None or a.kind != '(' or a.hd != 'wasm/+' or len(a.kids) != 3 or a.kids[1].kind != 'A':
+            continue
+        k = ival(a.kids[2])
+        if k is None:
+            continue
+        blk = blocks.setdefault(a.kids[1].text, {})
+        for q, c in enumerate((v & M64).to_bytes(8, 'little')):
+            blk.setdefault(k + q, set()).add(c)
+    out = []
+    for r in READERS:
+        for n in byhead.get(r, ()):
+            args = n.kids[1:]
+            for xi, x in enumerate(args):
+                if not (x.kind == '(' and x.hd == 'wasm/+' and len(x.kids) == 3 and x.kids[1].kind == 'A' and x.kids[1].text in blocks):
+                    continue
+                k = ival(x.kids[2])
+                ln_ = ival(args[xi + 1]) if xi + 1 < len(args) else None
+                if k is None or ln_ is None:
+                    continue
+                blk, issues, b = blocks[x.kids[1].text], [], []
+                for q in range(k, k + ln_):
+                    cs = blk.get(q)
+                    if not cs:
+                        issues.append('GAP: no store writes byte %d' % q)
+                        b.append(0x3f)
+                    else:
+                        if len(cs) > 1:
+                            issues.append('OVERLAP: two stores write byte %d' % q)
+                        b.append(min(cs))
+                out.append(Lit(fname, n.line, n.end, 'staging', READERS[r], bytes(b).decode('latin1'), issues, defn_of(n), r))
+    return out
+
+
+def commented_stores(fname, byhead, comments, written8):
+    """a constant store whose comment quotes the bytes it writes; every i64-stored constant is recorded (marks)"""
+    out = []
+    for h, w in WIDTH.items():
+        for n in byhead.get(h, ()):
+            if len(n.kids) < 3:
+                continue
+            v = ival(n.kids[2])
+            if v is None:
+                continue
+            if w == 8:
+                written8.setdefault(v & M64, (fname, n.line))
+            c = comments.get(n.end)
+            if not c or '"' not in c:
+                continue
+            b = (v & ((1 << (8 * w)) - 1)).to_bytes(w, 'little').rstrip(b'\x00')
+            if b and all(0x20 <= x < 0x7f for x in b):
+                out.append(Lit(fname, n.end, n.end, 'store', 'fragment', b.decode('latin1'), [], defn_of(n), 'a store'))
+    return out
+
+
+LOADS = {'wasm/i32-load': 4, 'wasm/i32-load16-u': 2, 'wasm/i32-load8-u': 1, 'wasm/i64-load': 8}
+
+
+def fragments(fname, byhead):
+    """(wasm/= (pg_string_byte_at S k) B) and (wasm/= (LOAD S :offset 24+k) C), assembled per line and subject"""
+    acc = {}
+    for h in ('wasm/=', 'wasm/not='):
+        for n in byhead.get(h, ()):
+            if len(n.kids) != 3:
+                continue
+            x, cst = n.kids[1], ival(n.kids[2])
+            if cst is None or x.kind != '(':
+                continue
+            if x.hd == 'pg_string_byte_at' and len(x.kids) == 3:
+                k = ival(x.kids[2])
+                if k is None or not 0 <= cst < 256:
+                    continue
+                subj, off, w = x.kids[1].text, k, 1
+            elif x.hd in LOADS and len(x.kids) == 4 and x.kids[2].text == ':offset':
+                k = ival(x.kids[3])
+                if k is None or not 24 <= k <= 88:
+                    continue
+                subj, off, w = x.kids[1].text, k - 24, LOADS[x.hd]
+            else:
+                continue
+            b = (cst & ((1 << (8 * w)) - 1)).to_bytes(w, 'little')
+            # text: printable bytes, a marker byte (0x01-0x04) only where a leaf's text starts; a compare with 0 is not text
+            if not any(0x20 <= c < 0x7f for c in b) and not (off == 0 and 1 <= b[0] <= 4):
+                continue
+            if not all(0x20 <= c < 0x7f or (off + q == 0 and 1 <= c <= 4) or (c == 0 and q > 0 and not any(b[q:]))
+                       for q, c in enumerate(b)):
+                continue
+            acc.setdefault((n.line, subj), []).append((off, b.rstrip(b'\x00'), n))
+    out = []
+
+    def emit(line, buf, n):
+        span = max(buf) + 1
+        t = ''.join(chr(buf[q]) if q in buf else '?' for q in range(span))
+        out.append(Lit(fname, line, line, 'fragment', 'fragment', t, [], defn_of(n), 'a prefix test'))
+    for (line, subj), parts in sorted(acc.items()):
+        buf = {}
+        for off, b, n in parts:
+            # two tests of one byte on a line are alternatives ((bit-or (= b 118) (= b 119)): 'v' 'w'), not one text
+            if any(buf.get(off + q, c) != c for q, c in enumerate(b)):
+                emit(line, buf, n)
+                buf = {}
+            for q, c in enumerate(b):
+                buf[off + q] = c
+        if buf:
+            emit(line, buf, parts[-1][2])
+    return out
+
+
+def be4(v):
+    b = (v & 0xffffffff).to_bytes(4, 'big')
+    return b.decode('latin1') if all(0x20 <= c < 0x7f for c in b) else None
+
+
+def collect_tags(fname, byhead, comments, tagc):
+    """constants compared with a 4-byte load (or a local set from one), and every integer used as an argument"""
+    hdr = {}
+    for n in byhead.get('wasm/set!', ()):
+        if len(n.kids) == 3 and n.kids[2].kind == '(' and n.kids[2].hd == 'wasm/i32-load':
+            v = n.kids[2]
+            if len(v.kids) == 2 or (len(v.kids) == 4 and ival(v.kids[3]) == 0):
+                hdr.setdefault(defn_of(n), set()).add(n.kids[1].text)
+    cmp_nodes = set()
+    for h in ('wasm/=', 'wasm/not='):
+        for n in byhead.get(h, ()):
+            if len(n.kids) != 3:
+                continue
+            x, v = n.kids[1], ival(n.kids[2])
+            if v is None or n.kids[2].kind != 'A' or abs(v) < 0x1000000:
+                continue
+            cmp_nodes.add(id(n.kids[2]))
+            hdrload = (x.kind == '(' and x.hd == 'wasm/i32-load' and (len(x.kids) == 2 or (len(x.kids) == 4 and ival(x.kids[3]) == 0))) \
+                or (x.kind == 'A' and x.text in hdr.get(defn_of(n), ()))
+            if hdrload and be4(v):
+                tagc['cmp'].setdefault(v & 0xffffffff, []).append((fname, n.line, comments.get(n.line, '')))
+    for h, nodes in byhead.items():
+        if h in ('wasm/=', 'wasm/not='):
+            continue
+        for n in nodes:
+            for k in n.kids[1:]:
+                if k.kind == 'A' and id(k) not in cmp_nodes:
+                    v = ival(k)
+                    if v is not None and abs(v) >= 0x1000000:
+                        tagc['written'].setdefault(v & 0xffffffff, (fname, k.line))
+
+
+# ── the run ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+def scan_port(fname, text, u):
+    """-> (judged literals, {'cmp': compared tags, 'written': integer arguments}, {i64-stored constant: site})"""
+    root, comments, code, byhead = read(text)
+    done, written8, tagc = set(), {}, {'cmp': {}, 'written': {}}
+    mine = scat_chains(fname, byhead, done)
+    mine += packers(fname, byhead, done)
+    mine += store_keys(fname, text.split('\n'))
+    mine += staging(fname, byhead)
+    mine += commented_stores(fname, byhead, comments, written8)
+    mine += fragments(fname, byhead)
+    collect_tags(fname, byhead, comments, tagc)
+    for L in mine:
+        judge(L, u)
+    agree(mine, comments, code)
+    return mine, tagc, written8
+
+
+def clone(L):
+    c = Lit(L.file, L.line, L.end, L.idiom, L.cls, L.text, L.issues, L.defn, L.consumer)
+    c.ok, c.why = L.ok, L.why
+    return c
+
+
+def check(vsroot, overrides=None, quiet=False, emit=True, stale_fails=True, state=None):
+    """-> (failing literals, all literals, failing tag/stale lines). state: a dict the self-test passes to reuse the
+    universes and every port it does not plant (scan results are cloned, never mutated)"""
+    kdir = os.path.join(vsroot, 'src', 'vs', 'kernel', 'wasm')
+    if not os.path.isdir(kdir):
+        raise Refused('%s: no kernel ports directory' % kdir)
+    overrides = overrides or {}
+    kfiles = [(f, overrides.get(f) or slurp(os.path.join(kdir, f))) for f in sorted(os.listdir(kdir)) if f.endswith('.vs')]
+    state = state if state is not None else {}
+    u = state.get('u') or universes(vsroot, kfiles)
+    cache = state.get('parts', {})
+    parts = {f: (cache[f] if f in cache and f not in overrides else scan_port(f, text, u)) for f, text in kfiles}
+    if not overrides:
+        state['u'], state['parts'] = u, parts
+    lits, tagc, written8 = [], {'cmp': {}, 'written': {}}, {}
+    for f, _ in kfiles:
+        mine, tc, w8 = parts[f]
+        lits += [clone(L) for L in mine]
+        for v, sites in tc['cmp'].items():
+            tagc['cmp'].setdefault(v, []).extend(sites)
+        for v, site in tc['written'].items():
+            tagc['written'].setdefault(v, site)
+        for v, site in w8.items():
+            written8.setdefault(v, site)
+    # marks: some port stores the same 8 bytes
+    for L in lits:
+        if L.cls == 'mark' and L.ok:
+            v = int.from_bytes(L.text.encode('latin1')[:8].ljust(8, b'\x00'), 'little')
+            w = written8.get(v)
+            if w:
+                L.why = 'a layout mark some port writes (%s:%d)' % w
+            else:
+                L.ok, L.why = False, 'a mark no port writes: no i64-store of these 8 bytes'
+    # the special-form table: its comments are claims
+    for f, line, nm, cmt in u.special_lits:
+        L = Lit(f, line, line, 'special-form', 'symbol', nm, [], 'w5-special-form-consts', 'jit_wasm.vs')
+        q, _ = claims(';;' + cmt) if cmt else ([], None)
+        if q and q[0] != nm:
+            L.ok, L.why = False, 'its comment says %s, the words say %s' % (show(q[0]), show(nm))
+        else:
+            L.why = 'the special-form table (jit_wasm.vs), agrees with its comment'
+        lits.append(L)
+    # tags: a single-quoted 4-byte comment on the compare's line is a claim when it is one edit or less from a reading
+    # (big- or little-endian) of a constant compared on that line; equal to one, it agrees; else it is prose ('IRDo')
+    on_line = {}
+    for v, sites in tagc['cmp'].items():
+        for f, ln, c in sites:
+            on_line.setdefault((f, ln), set()).add(v)
+
+    def readings(x):
+        return (be4(x), (x & 0xffffffff).to_bytes(4, 'little').decode('latin1'))
+    tag_lines, tag_fail = [], 0
+    for v in sorted(tagc['cmp'], key=lambda x: be4(x)):
+        sites = tagc['cmp'][v]
+        bt, lt = readings(v)
+        w = tagc['written'].get(v)
+        bad = []
+        for f, ln, c in sites:
+            for q in re.findall(r"'([^']{4})'", c or ''):
+                every = [r for x in on_line[(f, ln)] for r in readings(x)]
+                if q in every or min(edits(q, r) for r in every) > 1:
+                    continue
+                if min(edits(q, r) for r in (bt, lt)) <= 1:
+                    bad.append("%s:%d says '%s'" % (f, ln, q))
+        ok = not bad
+        tag_fail += 0 if ok else 1
+        if w:
+            what = "block tag '%s', written at %s:%d" % (bt, w[0], w[1])
+        else:
+            what = "no port passes it as an argument: a text word, little-endian %s" % show(lt)
+        tag_lines.append((ok, "%-4s tag 0x%08x '%s' compared at %d site(s), first %s:%d — %s%s" % (
+            'ok' if ok else 'FAIL', v, bt, len(sites), sites[0][0], sites[0][1], what,
+            ('; its comment disagrees: ' + '; '.join(bad)) if bad else '')))
+    # stale rows
+    texts = {L.text for L in lits}
+    stale = [('ALLOW', k) for k in ALLOW if k not in texts]
+    used_env = {L.text for L in lits if L.cls == 'env'}
+    stale += [('INHERITED_ENV', k) for k in INHERITED_ENV if k not in used_env and u.env.get(k, '').startswith('INHERITED')]
+    nstale = len(stale) if stale_fails else 0
+    fails = [L for L in lits if not L.ok]
+    if emit:
+        lits.sort(key=lambda L: (L.file, L.line))
+        for L in lits:
+            if not (quiet and L.ok):
+                print('PACKED %-4s %s:%d %s [%s] %s %s — %s' % ('ok' if L.ok else 'FAIL', L.file, L.line, L.idiom, L.defn,
+                                                               L.cls, show(L.text), L.why))
+        for ok, s in tag_lines:
+            if not (quiet and ok):
+                print('PACKED ' + s)
+        for lst, k in stale:
+            if stale_fails or not quiet:
+                print('PACKED %s %s row %s is STALE: no literal uses it (the list only shrinks)' % ('FAIL' if stale_fails else 'note', lst, show(k)))
+        by = {}
+        for L in fails:
+            by[L.cls] = by.get(L.cls, 0) + 1
+        bad = len(fails) + tag_fail + nstale
+        nk = sum(1 for L in lits if L.idiom != 'special-form')
+        print('PACKED-LITERALS RESULT: %s · %d literal(s) decoded (%d at %d kernel port(s), %d special forms in jit_wasm.vs): %d ok, %d FAIL%s · %d tag constant(s) listed, %d with a disagreeing comment · ALLOW %d row(s), INHERITED_ENV %d, %d stale · universes: env %d, core %d, special %d, compiler heads %d, exports %d, corpus %d files / %d tokens' % (
+            'FAIL' if bad else 'PASS', len(lits), nk, len({L.file for L in lits if L.idiom != 'special-form'}),
+            len(lits) - nk, len(lits) - len(fails), len(fails),
+            (' (' + ', '.join('%s %d' % kv for kv in sorted(by.items())) + ')') if by else '', len(tag_lines), tag_fail,
+            len(ALLOW), len(INHERITED_ENV), len(stale), len(u.env), len(u.core), len(u.special), len(u.forms), len(u.kexp),
+            u.ncorpus, len(u.tokens)))
+    return fails, lits, tag_lines, stale if stale_fails else []
+
+
+# ── the self-test: one planted defect per idiom, in memory ────────────────────────────────────────────────────────────
+# (label, port, exact old text | None (located below), new text, 'FAIL' | 'ok', the decoded text the plant must read so)
+PLANTS = [
+    ("D2 replanted: getenv of \"VS_STAB_VE\" (mklit 0x4556, length 10)", 'program_runtime.vs',
+     '(getenv (mklit (wasm/i64-const "0x5f424154535f5356") (wasm/i64-const "0x434556") 11))',
+     '(getenv (mklit (wasm/i64-const "0x5f424154535f5356") (wasm/i64-const "0x4556") 10))', 'FAIL', 'VS_STAB_VE'),
+    ("D1 corrected: sr_name nth (0x68746e)", 'program_runtime.vs', '(wasm/i64-const "0x697468") 0 3)',
+     '(wasm/i64-const "0x68746e") 0 3)', 'ok', 'nth'),
+    ("D1 corrected: sr_name get (0x746567)", 'program_runtime.vs', '(wasm/i64-const "0x676f6c") 0 3)',
+     '(wasm/i64-const "0x746567") 0 3)', 'ok', 'get'),
+    ("D1 corrected: sr_name rt-supersede (0x65646573)", 'program_runtime.vs', '(wasm/i64-const "0x65647573") 12)',
+     '(wasm/i64-const "0x65646573") 12)', 'ok', 'rt-supersede'),
+    ("sr_name: count misspelt comnt", 'program_runtime.vs', '(sr_name nm (wasm/i64-const "0x746e756f63") 0 5)',
+     '(sr_name nm (wasm/i64-const "0x746e6d6f63") 0 5)', 'FAIL', 'comnt'),
+    ("mkcallv: identity misspelt identitx (its comment dropped)", 'program_runtime.vs',
+     '(wasm/i32-store p (mkcallv (mklit (wasm/i64-const "0x797469746e656469") 0 8) l))))   ;; "identity"',
+     '(wasm/i32-store p (mkcallv (mklit (wasm/i64-const "0x787469746e656469") 0 8) l))))', 'FAIL', 'identitx'),
+    ("kw_of_text: :message misspelt :messafe", 'program_runtime.vs', None, None, 'FAIL', ':messafe'),
+    ("scat chain: the kvecp arm's PersistentVector misspelt PersistentVectro", 'program_runtime.vs',
+     '(mklit (wasm/i64-const "0x56746e6574736973") (wasm/i64-const "0x726f746365") 13))))   ;; clojure.lang.PersistentVector\n',
+     '(mklit (wasm/i64-const "0x56746e6574736973") (wasm/i64-const "0x6f72746365") 13))))\n', 'FAIL', 'clojure.lang.PersistentVectro'),
+    ("lk_bytes16: seq-rest misspelt teq-rest", 'boot.vs', '(wasm/i64-const "0x747365722d716573") 0 8)',
+     '(wasm/i64-const "0x747365722d716574") 0 8)', 'FAIL', 'teq-rest'),
+    ("store key: the rq_drain keep-list root misspelt rq_drein", 'boot.vs',
+     '(wasm/i64-store x (wasm/i64-const "0x6e696172645f7172"))', '(wasm/i64-store x (wasm/i64-const "0x6e696572645f7172"))', 'FAIL', 'rq_drein'),
+    ("staging: VS_EEK misspelt VS_EEJ (env name and its store's comment)", 'boot.vs',
+     '(wasm/i64-const "0x00004b45455f5356"))   ;; "VS_EEK"', '(wasm/i64-const "0x00004a45455f5356"))   ;; "VS_EEK"', 'FAIL', 'VS_EEJ'),
+    ("comment: lit-selfslot's comment says selfSlit", 'program_runtime.vs', ';; "selfSlot"', ';; "selfSlit"', 'FAIL', 'selfSlot'),
+    ("ec_tq: java.lang.String's second window misspelt Strinh", 'eve_core.vs', '(ec_tq c 8 (wasm/i64-const "0x676e697274532e67"))',
+     '(ec_tq c 8 (wasm/i64-const "0x686e697274532e67"))', 'FAIL', 'java.lang.Strinh'),
+    ("dfs_eq: defmacro misspelt defmacor", 'program_runtime.vs', None, None, 'FAIL', 'defmacor'),
+    ("fmark: the BIGF mark misspelt (no store writes it)", 'program_runtime.vs', '(fmark x (wasm/i64-const "0x2067696232415055"))',
+     '(fmark x (wasm/i64-const "0x2067696332415055"))', 'FAIL', 'UPA2cig '),
+    ("tag: the 'mfn ' compare's comment misspelt 'mfm '", 'program_runtime.vs', "(mfn_calln f o)))   ;; 'mfn '",
+     "(mfn_calln f o)))   ;; 'mfm '", 'FAIL', "'mfm '"),
+    ("TAIL: the VS_STAB_VEC words cut to 10 bytes by the length", 'program_runtime.vs',
+     '(getenv (mklit (wasm/i64-const "0x5f424154535f5356") (wasm/i64-const "0x434556") 11))',
+     '(getenv (mklit (wasm/i64-const "0x5f424154535f5356") (wasm/i64-const "0x434556") 10))', 'FAIL', 'VS_STAB_VE'),
+]
+BATCH_B = ('TAIL',)   # plants at a site another plant already changes run in their own batch
+
+
+def plant_text(t, label, old, new):
+    """-> (planted text, the 1-based line it changed) or None when the pattern is absent"""
+    if old is None and label.startswith('kw_of_text'):
+        for m in re.finditer(r'\(kw_of_text \(mklit ((?:\(wasm/i64-const "[^"]+"\))|\d+) ', t):
+            w0 = int(re.sub(r'\(wasm/i64-const "([^"]+)"\)', r'\1', m.group(1)), 0)
+            if le([w0])[:8] == b':message':
+                return (t[:m.start(1)] + '(wasm/i64-const "0x%x")' % int.from_bytes(b':messafe', 'little') + t[m.end(1):],
+                        t.count('\n', 0, m.start()) + 1)
+        return None
+    if old is None and label.startswith('dfs_eq'):
+        m = re.search(r'^.*\(dfs_eq .*\(wasm/i64-const "0x6f7263616d666564"\).*$', t, re.M)
+        if not m:
+            return None
+        return (t[:m.start()] + m.group(0).replace('0x6f7263616d666564', '0x726f63616d666564', 1) + t[m.end():],
+                t.count('\n', 0, m.start()) + 1)
+    i = t.find(old)
+    if i < 0:
+        return None
+    return t[:i] + new + t[i + len(old):], t.count('\n', 0, i) + old[:len(old) - len(old.lstrip())].count('\n') + 1
+
+
+def self_test(vsroot):
+    kdir = os.path.join(vsroot, 'src', 'vs', 'kernel', 'wasm')
+    texts = {f: slurp(os.path.join(kdir, f)) for f in os.listdir(kdir) if f.endswith('.vs')}
+    state = {}
+    base_fails, _, _, _ = check(vsroot, emit=False, stale_fails=False, state=state)
+    res = [('the live sources read FAIL on D1 (sr_name "hti", "log", "rt-supersude")', 'FAIL x%d' % len(base_fails),
+            {'hti', 'log', 'rt-supersude'} <= {L.text for L in base_fails})]
+    for batch in ([p for p in PLANTS if not p[0].startswith(BATCH_B)], [p for p in PLANTS if p[0].startswith(BATCH_B)]):
+        planted, where = {}, []
+        for label, f, old, new, want, text in batch:
+            got = plant_text(planted.get(f, texts[f]), label, old, new)
+            if got is None:
+                res.append((label, 'pattern absent', False))
+                continue
+            planted[f] = got[0]
+            where.append((label, f, got[1], want, text))
+        if not where:
+            continue
+        _, lits, tag_lines, _ = check(vsroot, overrides=planted, emit=False, stale_fails=False, state=state)
+        for label, f, line, want, text in where:
+            if text.startswith("'"):
+                hit = [ok for ok, s in tag_lines if ('%s:%d says %s' % (f, line, text)) in s]
+                st = 'FAIL' if hit and not any(hit) else ('ok' if hit else 'not decoded')
+                res.append((label, st, st == want))
+                continue
+            near = [L for L in lits if L.file == f and L.line <= line <= L.end and text in L.text]
+            hit = near or [L for L in lits if L.file == f and text in L.text and want == 'FAIL']
+            if not hit:
+                res.append((label + ' (line %d)' % line, 'not decoded', False))
+                continue
+            st = 'ok' if all(L.ok for L in hit) else 'FAIL'
+            res.append((label + ' (line %d)' % line, st, st == want))
+    bad = sum(1 for r in res if not r[2])
+    for label, st, ok in res:
+        print('  plant %-100s -> %s%s' % (label, st, '' if ok else '   <-- NOT AS EXPECTED'))
+    if bad:
+        print('check-packed-literals --self-test: FAIL (%d of %d did not read as planted)' % (bad, len(res)))
+        return 1
+    print('check-packed-literals --self-test: PASS (%d checks: the live sources read FAIL on D1, every planted defect '
+          'reads FAIL, D1 corrected reads ok)' % len(res))
+    return 0
+
+
+def main(argv):
+    root = os.path.normpath(os.path.join(HERE, '..'))
+    quiet = selftest = False
+    stale_fails = True
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == '--root' and i + 1 < len(argv):
+            root = argv[i + 1]
+            i += 2
+            continue
+        if a in ('-q', '--fails-only'):
+            quiet = True
+        elif a == '--no-stale':
+            stale_fails = False
+        elif a == '--self-test':
+            selftest = True
+        else:
+            print('usage: check-packed-literals [--root <vs dir>] [-q|--fails-only] [--no-stale] [--self-test]', file=sys.stderr)
+            return 2
+        i += 1
+    try:
+        if selftest:
+            return self_test(root)
+        fails, _, tag_lines, stale = check(root, quiet=quiet, stale_fails=stale_fails)
+    except Refused as e:
+        print('check-packed-literals: REFUSED — %s' % e)
+        return 2
+    return 1 if (fails or stale or not all(ok for ok, _ in tag_lines)) else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

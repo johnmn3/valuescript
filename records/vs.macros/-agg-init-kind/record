@@ -1,0 +1,20 @@
+vs-record 1
+name vs.macros/-agg-init-kind
+source src/vs/macros.vs
+span sha256:d45755cc700a3b8c740b3dbda18e23c43995ebef0d1fe48ddf924676c9ec1eac 326
+order 432
+module fn fn.wasm sha256:cbda4c29bd8067a023551baaac240caf370f4b49665ad044cc53041e8075b36e 1919 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "transient"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "vs.macros/-agg-empty-map-init?"
+leaf fn 7 "p1"
+leaf fn 8 "bad"
+leaf fn 9 "p2"
+inline vs.macros/-agg-head
+inline vs.macros/-val-eq
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

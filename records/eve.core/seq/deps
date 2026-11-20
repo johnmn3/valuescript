@@ -1,0 +1,12 @@
+clojure.core/merge
+clojure.core/seq?
+eve.core/-seq
+eve.core/host-seq
+list
+nil?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of
+vs.macros/defn-core
+vs.macros/or-core

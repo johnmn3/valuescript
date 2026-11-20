@@ -1,0 +1,41 @@
+vs-record 1
+name eve.core/contains?
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:766af0eed6a7bc761085ee5b547d38172f54ab42b7678137e00bc791c7b8d8f2 81
+module meta meta.wasm sha256:92b2ee017784c108b23d7702dbeade89c17b0d1986cdabe851cbf44d91fced24 648 kind=0
+module value value.wasm sha256:fe87ffe6c4183f4209b7ffc673bf64fbed0a31f0e2a5725737f2c1bb5b0d7bdb 392 kind=2
+module meta.1 meta.1.wasm sha256:04860fd9567fffff809e8d5238c3d88ab015aa85f5eaf6dc6ad48bacb8a051c6 607 kind=0
+module fn fn.wasm sha256:b983762e625b5b1a2ee07a882f983802a64b9cdad9b34a5419367c9176339aed 617 kind=1 arity=66
+leaf meta 0 "eve.core/contains?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01contains?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "\x01k"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.core/contains?"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.core/contains?"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01contains?"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:eve.core/absent"
+leaf fn 1 "eve.core/-lookup"
+leaf fn 2 "identical?"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

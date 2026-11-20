@@ -1,5 +1,6 @@
 == fn
 vs-pos 1 relative
 321 2 -16 55 -16 74 vs.wasm.encode/od-put-uleb
-325 2 2 87 2 116
+323 0 0 0 0 0
+325 2 -16 28 -16 53 vs.wasm.encode/od-leaf
 336 0 0 0 0 0

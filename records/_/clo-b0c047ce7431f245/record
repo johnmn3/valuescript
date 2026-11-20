@@ -1,0 +1,9 @@
+vs-record 1
+name clo-b0c047ce7431f245
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:42eac3e22bcc19817042235c692d8f57b511140083c7a16934d56e85646e0fe0 574
+order 1011025
+module clo-b0c047ce7431f245 clo-b0c047ce7431f245.wasm sha256:4e0c201740c2bcd8040973b6df991ea5cc0394709d0007899dfe507a8b040dd9 356 kind=1 cid=clo-b0c047ce7431f245 capc=0 argc=1 arity=65
+leaf clo-b0c047ce7431f245 0 "vs.core/num-band"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

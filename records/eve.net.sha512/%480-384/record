@@ -1,0 +1,23 @@
+vs-record 1
+name eve.net.sha512/H0-384
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
+span sha256:c16a6b65c9bccae9e7f391eba685c748e3f925ef578b4eaed81be94b69718187 339
+module value value.wasm sha256:5d3ecbfa7f0b3872247620e01cbc2de14615b394cd2afd397da0b70d1566988e 742 kind=2
+module meta meta.wasm sha256:d363bb486c306ccc732d546efe21ba45bbb89513703fe82b601d9c118768b883 690 kind=0
+leaf value 0 "eve.net.sha512/H0-384"
+leaf value 1 "vs.core/rt-lng-bits"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.net.sha512/H0-384"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.sha512"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01H0-384"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

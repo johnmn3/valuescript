@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Double/MIN_NORMAL
+source src/java/lang/Double.vs
+span sha256:8e916933f0fd466ac5c4853a3432d553948d76c5f2d491eb44ab4ef6e734599f 57
+module value value.wasm sha256:993d0c485ea07dde2b674cb43bdc5024c294056b8814ca99a213b648a724ac0e 541 kind=2
+leaf value 0 "java.lang.Double/MIN_NORMAL"
+leaf value 1 "vs.core/rt-dbl"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

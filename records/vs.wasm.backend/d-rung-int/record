@@ -1,56 +1,12 @@
 vs-record 1
 name vs.wasm.backend/d-rung-int
 source src/vs/wasm/backend.vs
-span sha256:59c4b69d2fc65264a1ff3f42d148fd5fd4133b4f712379c673d7e67eb502f01f 1867
-module fn fn.wasm sha256:d1058a89c9452794049ea1666bde8116e6bbb310219df56803e9e314453d2c56 2621 kind=1
-leaf fn 0 "vs.wasm.backend/d-emit-rung"
-leaf fn 1 "values-equal"
-leaf fn 2 "\x01wasm\x00i64-extend-i32-s"
-leaf fn 3 "\x01wasm\x00i32-wrap-i64"
-leaf fn 4 "vs.compiler-utils/dsl-list2"
-leaf fn 5 "vs.compiler-utils/form-nth"
-leaf fn 6 "vs.jit-wasm/numbox-scratch"
-leaf fn 7 "l"
-leaf fn 8 "str"
-leaf fn 9 "vs.reader-host/sym"
-leaf fn 10 "vs.jit-wasm/-wcoff"
-leaf fn 11 "vs.wasm.backend/gap-mode"
-leaf fn 12 "lookup-value"
-leaf fn 13 "deref"
-leaf fn 14 "vs.wasm.backend/gap-why-mode"
-leaf fn 15 "VS_UNI_FRAME"
-leaf fn 16 "System/getenv"
-leaf fn 17 "why"
-leaf fn 18 "reset!"
-leaf fn 19 "UNI-GAP"
-leaf fn 20 "w5-emit-rung-int: the callee leaf"
-leaf fn 21 "println"
-leaf fn 22 "vs.jit-wasm/emit-gap"
-leaf fn 23 "\x02:dsl-gap"
-leaf fn 24 "vs.core/rt-kvmap-own"
-leaf fn 25 "throw-error"
-leaf fn 26 "\x01wasm\x00do"
-leaf fn 27 "\x01wasm\x00set-all!"
-leaf fn 28 "vs.compiler-utils/vec-form"
-leaf fn 29 "vs.compiler-utils/dsl-list4"
-leaf fn 30 "\x01wasm\x00if"
-leaf fn 31 "\x02:-"
-leaf fn 32 "\x02:i64"
-leaf fn 33 "\x01wasm\x00bit-and"
-leaf fn 34 "\x01wasm\x00="
-leaf fn 35 "vs.compiler-utils/dsl-list3"
-leaf fn 36 "\x01wasm\x00*"
-leaf fn 37 "\x01wasm\x00drop"
-leaf fn 38 "vs.wasm.backend/d-box-local"
-leaf fn 39 "vs.jit-wasm/wu-fi-d2"
-leaf fn 40 "vs.compiler-utils/form-conj"
-leaf fn 41 "vs.wasm.backend/callee"
-leaf fn 42 "vs.compiler-utils/dsl-list*"
-leaf fn 43 "\x01wasm\x00unreachable"
-leaf fn 44 "vs.compiler-utils/dsl-list1"
-leaf fn 45 "vs.compiler-utils/dsl-list6"
-inline vs.wasm.backend/dcall-form
-inline vs.wasm.backend/gap!
-inline vs.wasm.backend/rung-s
+span sha256:91eb75854570942b7f225f57e5db6e89cb40357d3091ff6ae32341aaf952a35a 335
+order 84
+module fn fn.wasm sha256:8815ef4035f7f34b1022c7ecaff0ea13d48e6203f87598f771c3cb54916e91ef 796 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/w5-rung-mt"
+leaf fn 2 "vs.wasm.backend/d-rung-long-door"
+leaf fn 3 "vs.wasm.backend/d-rung-int-long"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,eb7cddae7f9d371a003a3e6f7464f610d9aa6702648e95e90bfcc6aba5e62396,91ddfe810d26557ccb3a8f792e8a6fb433b2df40f2a0455edb4010cf4ca79274
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

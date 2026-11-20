@@ -1,0 +1,12 @@
+vs-record 1
+name clo-2f19aee2486a9c62
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+order 36
+module clo-2f19aee2486a9c62 clo-2f19aee2486a9c62.wasm sha256:b95d12fd2fe06efdaa07c48e989489724312cdd6fa0080b8249a07d80eff055b 511 kind=1 cid=clo-2f19aee2486a9c62 capc=0 argc=1 arity=65
+leaf clo-2f19aee2486a9c62 0 "\x02:state"
+leaf clo-2f19aee2486a9c62 1 "get"
+leaf clo-2f19aee2486a9c62 2 "deref"
+leaf clo-2f19aee2486a9c62 3 "java.util.AbstractCollection/-list-hash"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

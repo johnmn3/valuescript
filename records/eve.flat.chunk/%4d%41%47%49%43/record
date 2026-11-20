@@ -1,0 +1,32 @@
+vs-record 1
+name eve.flat.chunk/MAGIC
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:de0eb00c14407d75a922deee9f5f6cb7920bd46313c108c75c6f3e067dc23cd2 240
+module value value.wasm sha256:9e2718b3eb9e582a6aa2271ecb5bd29c838286928c9c6baf28352350d06fcb8e 634 kind=2
+module meta meta.wasm sha256:4e63d2e8752213575b1fa0b6b6f461f538985755df2cdf7f1ec437bd06c76842 825 kind=0
+leaf value 0 "eve.flat.chunk/MAGIC"
+leaf value 1 "eve.flat-io/buf"
+leaf value 2 "wU8"
+leaf value 3 "vs.interop/invoke"
+leaf value 4 "wRaw"
+leaf value 5 "eve.flat-io/ba-copy-of"
+leaf value 6 "eve.flat-io/chunk-bytes"
+leaf value 7 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.chunk/MAGIC"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01MAGIC"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "Eve's two magic bytes, EE DB, as a host byte array (made through the\x0a   writer, so no host spells them)."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline eve.flat-io/buf-chunk
+inline eve.flat-io/buf-u8
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

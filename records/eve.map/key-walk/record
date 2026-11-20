@@ -1,0 +1,29 @@
+vs-record 1
+name eve.map/key-walk
+source vendor/eve/src/eve/map.cljc
+span sha256:d874236d06e1d6ddec673bae1c6f11c7c92c622b39f79b00dadc68ed773c2bbf 168
+module meta meta.wasm sha256:344d480ea3c65158d648004b1d7b397965bdd7d9fac7540c4d9bb34ef1ba7042 778 kind=0
+module fn fn.wasm sha256:88d925242335d3d71e197e0110ef1249ce1bcdc4b5614628944b9b3ea2885ac2 446 kind=1 arity=65
+leaf meta 0 "eve.map/key-walk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01key-walk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The walk of a one-key write of k: its hash path."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01k"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.codec/value->eve-bytes"
+leaf fn 1 "identity"
+leaf fn 2 "clo-436a8a78b249c599"
+inline eve.map/serialize-key-bytes
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

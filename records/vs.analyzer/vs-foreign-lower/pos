@@ -1,60 +1,17 @@
 == fn
 vs-pos 1 relative
 356 2 3 5 3 19
-427 2 -2 56 -2 108
-439 2 3 5 3 19
 469 2 2 3 6 13 cond
 471 2 3 20 3 50
 482 2 2 3 6 13 cond
 483 2 4 5 4 21
 599 2 2 3 6 13 cond
-601 2 -5 90 -5 108
-605 2 -5 75 -5 89
-689 2 -5 55 -5 109
-730 2 0 24 0 57 vs.analyzer/vs-foreign-lower-items
-732 2 -2 21 -1 75
-735 2 0 24 0 57 vs.analyzer/vs-foreign-lower-items
-766 2 0 13 0 58
-772 2 -4 40 -4 73 vs.analyzer/vs-foreign-lower-items
-774 2 -2 10 -1 76
-783 2 -4 40 -4 73 vs.analyzer/vs-foreign-lower-items
-785 2 0 24 0 57 vs.analyzer/vs-foreign-lower-items
-787 2 -5 40 -5 110
-796 2 0 24 0 57 vs.analyzer/vs-foreign-lower-items
-839 2 -5 55 -5 109
+601 2 4 35 4 68 vs.analyzer/vs-foreign-lower-items
 870 2 4 22 4 69
 877 2 2 3 6 13 cond
 878 2 5 5 5 18
-880 2 -2 41 -2 109
-882 2 5 5 5 18
-901 2 -1 41 -1 74 vs.analyzer/vs-foreign-lower-items
-910 2 5 5 5 18
-924 2 -3 7 -3 101 or
-926 2 5 5 5 18
-940 2 -9 16 -9 25
-952 2 5 5 5 18
-965 2 -10 16 -10 83 and
-990 2 5 5 5 18
 994 2 2 3 6 13 cond
 996 2 5 31 5 64 vs.analyzer/vs-foreign-lower-items
-1019 2 -7 7 -7 16
-1029 2 5 31 5 64 vs.analyzer/vs-foreign-lower-items
-1084 2 -11 15 -11 22
-1117 2 -10 84 -10 106
-1119 2 -82 86 -82 119 vs.analyzer/vs-compile-error!
-1122 2 -10 84 -10 106
-1123 2 -11 15 -11 22
-1125 2 -12 11 -12 25
-1127 2 -11 11 -11 42
-1130 2 -12 11 -12 25
-1131 2 -10 12 -10 111
-1234 2 -7 17 -7 62
-1242 2 -11 15 -11 22
-1250 2 -12 3 0 60
-1252 2 -11 15 -11 22
-1253 2 -7 7 -7 16
-1263 2 -11 15 -11 22
 1265 2 5 19 5 65 vs.analyzer/reader-map
-1267 2 -10 16 -10 83 and
 1276 2 2 3 6 13 cond
 1282 0 0 0 0 0

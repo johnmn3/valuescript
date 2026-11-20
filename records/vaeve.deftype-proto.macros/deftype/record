@@ -1,0 +1,52 @@
+vs-record 1
+name vaeve.deftype-proto.macros/deftype
+source vendor/eve/src/eve/deftype_proto/macros.cljc
+span sha256:a7073d48d08e118c1ebacf17266666f7d35734925b61f02624aae6245de7c422 13906
+module meta meta.wasm sha256:3d412d3bebd0f56f68491c6e57b1a3cd0a005eb903606c6b37ba5024ec580b54 556 kind=0
+module meta.1 meta.1.wasm sha256:146d87fe8dea0f90854a86e0c0a4c154fc6a05913356c74cc52ce6a6f2ae0410 2464 kind=0
+module meta.2 meta.2.wasm sha256:3d412d3bebd0f56f68491c6e57b1a3cd0a005eb903606c6b37ba5024ec580b54 556 kind=0
+module meta.3 meta.3.wasm sha256:43a222fa8e9b4c51c2148f1ee67b079d387a4df3f740a137c03ca3ed718855c5 464 kind=0
+leaf meta 0 "\x01vaeve.deftype-proto.macros/deftype"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "cons"
+leaf meta 4 "make-arity-fn"
+leaf meta.1 0 "eve.deftype-proto.macros/deftype"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.deftype-proto.macros"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01deftype"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01type-name"
+leaf meta.1 10 "\x01fields"
+leaf meta.1 11 "\x01&"
+leaf meta.1 12 "\x01body"
+leaf meta.1 13 "list"
+leaf meta.1 14 "\x02:doc"
+leaf meta.1 15 "Define a unified CLJC Eve type.\x0a\x0a   Fields support type hints: ^:int32, ^:uint32, ^:float32, ^:float64.\x0a   Protocol implementations use CLJ-style names (clojure.lang.Counted, count),\x0a   which the host's eve.types realizes (ClojureScript's protocols there,\x0a   ClojureCLR's, basilisp's, clojerl's, ...).\x0a\x0a   Both platforms store [sio__ offset__] \xe2\x80\x94 ISlabIO context + slab offset.\x0a   Field reads emit ISlabIO protocol calls on both platforms.\x0a\x0a   Type-id resolution (in priority order):\x0a     1. (def TypeName-type-id ...) in same namespace (convention lookup)\x0a     2. Derived from the type's namespace-qualified name, as an\x0a        eve-deftype's (eve.deftype.registry/type-id-of), the same in every\x0a        process (for user types)\x0a\x0a   The expansion also emits the flat wiring eve-deftype's types have\x0a   (plan \xc2\xa74, slices M1+M2; the forms are built by the shared\x0a   eve.deftype-proto.emission helpers both macros consume, M3): the\x0a   generated <TypeName>? predicate, the\x0a   sister descriptor registration (eve.flat.sister/register-sister!),\x0a   the IFreezeThaw freeze/thaw methods, and \xe2\x80\x94 where the host\x0a   realizes one and the body is sister-eligible (see\x0a   sister-eligible?) \xe2\x80\x94 the generated flat sister class itself, from\x0a   the shared eve.types/flat-type generator eve-deftype's expansion\x0a   calls. The descriptor's fields come from this macro's own\x0a   registry layout; ^:cached fields are not among them (they are\x0a   not written to the slab) \xe2\x80\x94 on the sister they ride as instance\x0a   fields, rebuilt by their :derive fn from the packed source\x0a   where one is declared (plan \xc2\xa73(b)(i)), else nil."
+leaf meta.1 16 "zipmap"
+leaf meta.1 17 "merge"
+leaf meta.1 18 "\x02:macro"
+leaf meta.1 19 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "\x01vaeve.deftype-proto.macros/deftype"
+leaf meta.2 1 "make-fn-value"
+leaf meta.2 2 "make-variadic-fn"
+leaf meta.2 3 "cons"
+leaf meta.2 4 "make-arity-fn"
+leaf meta.3 0 "eve.deftype-proto.macros/deftype"
+leaf meta.3 1 "vs.core/rt-var-of"
+inline eve.deftype-proto.emission/flat-forms
+inline eve.deftype-proto.emission/freeze-thaw-forms
+inline eve.deftype-proto.emission/pred-form
+inline eve.deftype-proto.macros.registry/register-type!
+inline eve.deftype-proto.vocab/parse-protocol-impls
+inline eve.deftype.registry/name-hash-of
+inline eve.deftype.registry/qualified-type-key
+inline eve.deftype.registry/registration-form
+inline eve.types/existing-def
+inline eve.types/slab-type
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

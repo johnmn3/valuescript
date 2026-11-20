@@ -1,0 +1,44 @@
+vs-record 1
+name eve.slab-io/sync-record!
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:8535f8a35134459f058e94468d08ced2ee0da0c64ae9fcf844a81c696d447de0 391
+module meta meta.wasm sha256:a010ffdd36ec604a4b4c545a5ccf94c9e1e6c04a2bc85b820df76158771f3cb6 825 kind=0
+module fn fn.wasm sha256:c98251c1424d9efc8a8c8c5623cf2d986ef334565ca7d42dad125cca07f8b556 3417 kind=1 arity=66
+leaf meta 0 "eve.slab-io/sync-record!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sync-record!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the record h from ctx's regions, data offsets and block sizes"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01h"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-var?"
+leaf fn 1 "regions"
+leaf fn 2 "vs.core/prog-h-var-field-miss!"
+leaf fn 3 "\x02:regions"
+leaf fn 4 "get"
+leaf fn 5 "data-offsets"
+leaf fn 6 "\x02:data-offsets"
+leaf fn 7 "block-sizes"
+leaf fn 8 "\x02:block-sizes"
+leaf fn 9 "alength"
+leaf fn 10 "vs.core/num-min"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "aget"
+leaf fn 14 "vs.core/num-mul"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "mmap/i32!"
+leaf fn 17 "vs.core/num-inc"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

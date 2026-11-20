@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/f1-step-pure?
+source src/vs/analyzer.vs
+span sha256:40553f26102b5d904945227b0cb87a6fe1f489fc370e31b18e6fb9598de8d93e 152
+order 287
+module fn fn.wasm sha256:3504c4e7e1e367abb7942d8f25ec7c7652fae46d0eb3d4cc1fccca4e5aaf7e56 985 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "fn"
+leaf fn 3 "vs.analyzer/f1-core-head?"
+leaf fn 4 "fn*"
+leaf fn 5 "vs.analyzer/f1-purity"
+leaf fn 6 "pure"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.analyzer/f1-arg-purity"
+inline vs.analyzer/f1-fn-literal?
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

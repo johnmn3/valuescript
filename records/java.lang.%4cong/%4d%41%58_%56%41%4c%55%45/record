@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Long/MAX_VALUE
+source src/java/lang/Long.vs
+span sha256:f930d3b42b2b2d17c6623611b9305d57b6a242dc152cb001c6c68af2a7e73c19 51
+module value value.wasm sha256:edcbf781c2efd8a83db317fbf20da9a55d74ffdce1a7cea9bfa418dde42a780e 499 kind=2
+leaf value 0 "java.lang.Long/MAX_VALUE"
+leaf value 1 "vs.core/rt-lng-bits"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

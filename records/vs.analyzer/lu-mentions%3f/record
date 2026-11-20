@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/lu-mentions?
 source src/vs/analyzer.vs
 span sha256:83b8ff971f6c46b635bb0e6f8a26646332a7eb31f2b3ff92c2022e8acabf0710 243
-module fn fn.wasm sha256:25e2b84593ffc41cb74ee03d78704b14eb29ba1f13cdc696fc44c7864e9036c9 1767 kind=1
+order 1163
+module fn fn.wasm sha256:c6c11a74b4bf8f7d477fb90c3155a28a33cc1e5b079a6b3e24897910a440ebb7 1767 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.analyzer/form-set?"
 leaf fn 2 "form-count"
@@ -11,4 +12,4 @@ leaf fn 4 "vs.analyzer/lu-mentions?"
 inline vs.analyzer/lu-coll?
 inline vs.analyzer/lu-x?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

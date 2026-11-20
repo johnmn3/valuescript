@@ -1,8 +1,9 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung
 source src/vs/jit_wasm.vs
-span sha256:0d6c7544164c8c9316bc276d3643194965c8412cf8776eb7d58f2abe95a6a3e9 1379
-module fn fn.wasm sha256:0739112b744609d1eae35b53108be86a28b0563c52914f633f1b815b8b54d935 2760 kind=1
+span sha256:41d805474d19d7f2434181e4ffa2ce6d4f7e4219a4a69a3907e846a60e3c3c03 1621
+order 506
+module fn fn.wasm sha256:8ae009269eb9cb74f4d6c534175f3f0f9e6221506d7a46401ff602464f7ea5da 3353 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "values-equal"
 leaf fn 2 "value"
@@ -26,16 +27,25 @@ leaf fn 19 "vs.jit-wasm/w6-valtype"
 leaf fn 20 "vs.jit.wasm-builder/if-result"
 leaf fn 21 "then"
 leaf fn 22 "vs.jit-wasm/w5-emit-rung"
-leaf fn 23 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 24 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 25 "vs.jit-wasm/w5-emit-rung-let"
-leaf fn 26 "vs.jit-wasm/w5-emit-loop-at"
-leaf fn 27 "vs.jit-wasm/emit-gap"
+leaf fn 23 "vs.core/rt-long-of"
+leaf fn 24 "vs.jit-wasm/wasm-intern-str"
+leaf fn 25 "vs.jit-wasm/emit-gap"
+leaf fn 26 "vs.jit-wasm/w6-mt-host"
+leaf fn 27 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 28 "vs.jit-wasm/wu-fi-d1"
+leaf fn 29 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 30 "vs.jit.wasm-builder/local-set"
+leaf fn 31 "vs.jit-wasm/w5-emit-lng-of"
+leaf fn 32 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 33 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 34 "vs.jit-wasm/w5-emit-rung-let"
+leaf fn 35 "vs.jit-wasm/w5-emit-loop-at"
 inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-test
 inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/ir-lit-int
+inline vs.jit-wasm/w5-emit-rung-boxed-long
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-local-index
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,eb7cddae7f9d371a003a3e6f7464f610d9aa6702648e95e90bfcc6aba5e62396,91ddfe810d26557ccb3a8f792e8a6fb433b2df40f2a0455edb4010cf4ca79274
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

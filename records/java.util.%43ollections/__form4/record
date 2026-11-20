@@ -1,0 +1,50 @@
+vs-record 1
+name java.util.Collections/__form4
+source src/java/util/Collections.vs
+span sha256:85985b87731100cc9e2b009f508516e5591304a241bd278db15b27c8718c86dd 737
+module meta meta.wasm sha256:14232811665ce449848f51f3ee255ced68c966eb2a281fbbdc6154eccceac441 1325 kind=0
+leaf meta 0 "java.util.Collections$UnmodifiableList"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Object"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.List"
+leaf meta 5 "java.util.RandomAccess"
+leaf meta 6 "java.util.SequencedCollection"
+leaf meta 7 "java.util.Collection"
+leaf meta 8 "java.lang.Iterable"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "java.util.Collections/-reads"
+leaf meta 11 "lookup-value"
+leaf meta 12 "get"
+leaf meta 13 "indexOf"
+leaf meta 14 "lastIndexOf"
+leaf meta 15 "subList"
+leaf meta 16 "getFirst"
+leaf meta 17 "getLast"
+leaf meta 18 "concat"
+leaf meta 19 "java.util.Collections/-through"
+leaf meta 20 "add"
+leaf meta 21 "addAll"
+leaf meta 22 "remove"
+leaf meta 23 "removeAll"
+leaf meta 24 "retainAll"
+leaf meta 25 "removeIf"
+leaf meta 26 "replaceAll"
+leaf meta 27 "set"
+leaf meta 28 "sort"
+leaf meta 29 "clear"
+leaf meta 30 "addFirst"
+leaf meta 31 "addLast"
+leaf meta 32 "removeFirst"
+leaf meta 33 "removeLast"
+leaf meta 34 "java.util.Collections/-refuse"
+leaf meta 35 "iterator"
+leaf meta 36 "clo-2513f37b569771ce"
+leaf meta 37 "listIterator"
+leaf meta 38 "vs.core/rt-kvmap-own"
+leaf meta 39 "merge"
+leaf meta 40 "vs.interop/register-class!"
+inline java.util.AbstractCollection/-items
+inline java.util.Iterator/-over
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

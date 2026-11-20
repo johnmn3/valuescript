@@ -1,0 +1,41 @@
+vs-record 1
+name vs.macros/-agg-merge-extract
+source src/vs/macros.vs
+span sha256:808030806bf1f9c58a55684ab70739b6a4ef5d08c1f0f3430f3f2761c823586c 4125
+order 448
+module fn fn.wasm sha256:a28d7a299b09b367385fef30bf21953702b6721dccad7224f62533065b5e4f6b 11815 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "values-equal"
+leaf fn 3 "merge-shape"
+leaf fn 4 "vs.reader-host/keyword"
+leaf fn 5 "vs.form-runtime/isList"
+leaf fn 6 "reduce-kv"
+leaf fn 7 "vs.macros/-strict-eq"
+leaf fn 8 "fn"
+leaf fn 9 "fn*"
+leaf fn 10 "vs.form-runtime/isVector"
+leaf fn 11 "__agg_k"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "vs.macros/-agg-subst"
+leaf fn 14 "__agg_v"
+leaf fn 15 "vs.macros/-agg-get-split"
+leaf fn 16 "assoc"
+leaf fn 17 "vs.kernel-collections/reader_accum_new"
+leaf fn 18 "vs.kernel-collections/reader_accum_push"
+leaf fn 19 "vs.form-runtime/makeVector"
+leaf fn 20 "entry"
+leaf fn 21 "vs.macros/-agg-extract"
+inline vs.macros/-acc-push
+inline vs.macros/-acc1
+inline vs.macros/-acc2
+inline vs.macros/-agg-head
+inline vs.macros/-agg-ksym
+inline vs.macros/-agg-sym-is?
+inline vs.macros/-agg-vsym
+inline vs.macros/-kw
+inline vs.macros/-make-vector
+inline vs.macros/-val-eq
+inline vs.macros/-vec3
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

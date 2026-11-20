@@ -1,19 +1,25 @@
 vs-record 1
 name vs.analyzer/native-field-hints
 source src/vs/analyzer.vs
-span sha256:592f3f0dd9a88a49b24e9c7fbd2fea9b818680c7ddeea51cfc3deca35be27c80 858
-module fn fn.wasm sha256:276064534357bfe06813fc69cc816f49b82178f7fccfc8bb80d25882f24ce30e 1878 kind=1
+span sha256:f17e2800c446da55530c0dd19e1c7e77d1c6cefe3f031e8b427a5287100bde2d 1798
+order 163
+module fn fn.wasm sha256:25a7d188ada99f33cdf7c723af08c07387fba3e958794feb73526af3f66bcfa2 2537 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/reader-symbol-meta"
-leaf fn 4 "int32"
+leaf fn 4 "tag"
 leaf fn 5 "vs.analyzer-scope/meta-get"
-leaf fn 6 "float64"
-leaf fn 7 "boolean"
-leaf fn 8 "ref"
-leaf fn 9 ""
-leaf fn 10 "vs.analyzer/reader-accum-push"
-leaf fn 11 "vs.analyzer/make-vector"
+leaf fn 6 "long"
+leaf fn 7 "values-equal"
+leaf fn 8 "int64"
+leaf fn 9 "double"
+leaf fn 10 "float64"
+leaf fn 11 "int32"
+leaf fn 12 "boolean"
+leaf fn 13 "ref"
+leaf fn 14 ""
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "vs.analyzer/make-vector"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

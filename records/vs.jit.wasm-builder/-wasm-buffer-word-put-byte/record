@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/-wasm-buffer-word-put-byte
 source src/vs/jit/wasm_builder.vs
 span sha256:7912d9ced622561711d48145147984448cdef4a203299ffda3b977ffcfae9f21 150
+order 16
 module fn fn.wasm sha256:db88bd7475e785b2f9c1888ff5664739ab35e78f7e20cd10fd1ba5261557173e 594 kind=1
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

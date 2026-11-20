@@ -1,0 +1,9 @@
+SIZES [4 8 16 32 64 128 288 576 832 1088 1600 2112 3200 4224 10240 0]
+SNAP start regions 49 c15-bytes 570384 c15-retired 0 live-bytes 2089360 live (0 0 0 8602 1471 188 6 618 21 41 23 6 109 34 16)
+SNAP slurp regions 50 c15-bytes 1256320 c15-retired 0 live-bytes 2801184 live (0 0 0 8603 1486 205 6 657 20 42 23 6 109 34 16)
+SNAP split regions 57 c15-bytes 1256320 c15-retired 0 live-bytes 11383936 live (0 0 0 9310 50782 208 6 662 20 42 24 6 1723 34 39)
+SNAP fold regions 176 c15-bytes 1256320 c15-retired 0 live-bytes 41670528 live (0 0 0 10090 50788 217 6 52930 23 60 65 10 1725 34 44)
+stations 407 rows 50000
+TALLY {:eek-mode 0, :counters [0 0 0 0 900778 0 406 555567 199 0 0 0 0 0], :eek-pool-fill 12332, :eek-issue 100677, :u1-off 0, :flush-empty 91, :eek-no-key 0, :flush-mode 0, :flush-calls 200910, :flush-t 1024, :eek-ring-busy 1573, :eek-skipped 0}
+EPOCH [0 0 0 0 0 0 2752628 0 119 0]
+SNAP end regions 176 c15-bytes 1256320 c15-retired 0 live-bytes 41670656 live (0 0 0 10090 50790 217 6 52930 23 60 65 10 1725 34 44)

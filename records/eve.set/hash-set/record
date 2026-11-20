@@ -1,0 +1,37 @@
+vs-record 1
+name eve.set/hash-set
+source vendor/eve/src/eve/set.cljc
+span sha256:795ed24275fa3a0232ccb15af1e8031fd0f5d9e90ebb37a0a41e51290638acef 1063
+order 1010071
+module fn fn.wasm sha256:5732de35fae6f88cbdeae3c8ce5da38abbb7f85533933841bf6a82087618babf 1596 kind=1 arity=65 rest=1
+leaf fn 0 "seq"
+leaf fn 1 "eve.deftype-proto.alloc/ISlabIO"
+leaf fn 2 "lookup-value"
+leaf fn 3 "first"
+leaf fn 4 "satisfies?"
+leaf fn 5 "rest"
+leaf fn 6 "eve.deftype-proto.data/*domain-sio*"
+leaf fn 7 "Eve data must be constructed inside a swap! (or an explicit Eve domain context)"
+leaf fn 8 "\x02:eve.alloc/error"
+leaf fn 9 "\x02:no-domain-context"
+leaf fn 10 "zipmap"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "identity"
+leaf fn 14 "nth"
+leaf fn 15 "eve.core/conj"
+leaf fn 16 "make-fn-value"
+leaf fn 17 "\x01vaeve.core/conj"
+leaf fn 18 "make-variadic-fn"
+leaf fn 19 "cons"
+leaf fn 20 "make-arity-fn"
+leaf fn 21 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 22 "eve.set/write-set-header!"
+leaf fn 23 "eve.set/EveHashSet--vs-shape"
+leaf fn 24 "\x02:vs-lay-1936406032"
+leaf fn 25 "vs.core/rt-struct-alloc-t"
+leaf fn 26 "vs.core/rt-dbl-bits"
+leaf fn 27 "vs.core/rt-struct-set-mut"
+leaf fn 28 "reduce"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

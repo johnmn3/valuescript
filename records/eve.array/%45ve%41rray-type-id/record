@@ -1,0 +1,22 @@
+vs-record 1
+name eve.array/EveArray-type-id
+source vendor/eve/src/eve/array.cljc
+span sha256:ef95308f63cb118a7998014db08130ae4d3544f0b3e9ccb198e023fad20cb4ec 35
+module value value.wasm sha256:f0e8d63d86f9e4ecf1e1cf30ffacfc4d45ac4bc68252ea9f031c356022230f55 464 kind=2
+module meta meta.wasm sha256:f6a0a1431c576d76d676171c24fa4bb5a139624e171b25ff3ce0b13f832f5b06 698 kind=0
+leaf value 0 "eve.array/EveArray-type-id"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.array/EveArray-type-id"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01EveArray-type-id"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,22 @@
+vs-record 1
+name eve.array/HEADER_SIZE
+source vendor/eve/src/eve/array.cljc
+span sha256:a7b29fb0ea6513f0c5b5860d92b0592413a6ce6c598aeba24a7df237956f1282 27
+module value value.wasm sha256:7681eb1c2b59c298a5475923fb45bfbaefba19ddeef4d0f50d1c41423fb48524 459 kind=2
+module meta meta.wasm sha256:8f3514208f1de0aca19fe73bca8cbd051ebd97440894ec91a11e04f57e5032d9 688 kind=0
+leaf value 0 "eve.array/HEADER_SIZE"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.array/HEADER_SIZE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01HEADER_SIZE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

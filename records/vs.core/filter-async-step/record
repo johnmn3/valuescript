@@ -2,28 +2,30 @@ vs-record 1
 name vs.core/filter-async-step
 source src/vs/core.vs
 span sha256:f22964197fcf8fd10788d776f7f9de310fc1ae1b90585e80ab981c8d043c69f9 468
+order 263
 module fn fn.wasm sha256:57f93cae262d5f7f7c3fec415714b2dd4a3c183e4781b50a0f598f03a35ea611 472 kind=1
-module clo-926659a6384ec622 clo-926659a6384ec622.wasm sha256:09749661ccc059a311276c243243cf3ce3feb41798280bc2c7932b4cb04121ef 1913 kind=1 cid=clo-926659a6384ec622 capc=1 argc=1
+module clo-926659a6384ec622 clo-926659a6384ec622.wasm sha256:410614b781c5727fc2be87e4b3f8b2e9d95a4e4cccca15a2a0e9833667c94508 2943 kind=1 cid=clo-926659a6384ec622 capc=1 argc=1
 leaf fn 0 "vs.core/async-iter-next"
 leaf fn 1 "clo-926659a6384ec622"
 leaf fn 2 "vs.core/prog-h-vfuture-then"
 leaf clo-926659a6384ec622 0 "\x02:done"
 leaf clo-926659a6384ec622 1 "vs.core/rt-nil"
 leaf clo-926659a6384ec622 2 "vs.core/-c2-get3"
-leaf clo-926659a6384ec622 3 "vs.core/strict-equal?"
-leaf clo-926659a6384ec622 4 "vs.core/rt-atom-peek"
-leaf clo-926659a6384ec622 5 "\x02:d"
-leaf clo-926659a6384ec622 6 "vs.core/rt-passoc"
-leaf clo-926659a6384ec622 7 "vs.core/rt-atom-write!"
-leaf clo-926659a6384ec622 8 "vs.core/rt-map0"
-leaf clo-926659a6384ec622 9 "\x02:value"
-leaf clo-926659a6384ec622 10 "\x02:p"
+leaf clo-926659a6384ec622 3 "vs.core/rt-ident?"
+leaf clo-926659a6384ec622 4 "\x02:d"
+leaf clo-926659a6384ec622 5 "vs.core/async-st-put!"
+leaf clo-926659a6384ec622 6 "vs.core/rt-map0"
+leaf clo-926659a6384ec622 7 "vs.core/rt-passoc"
+leaf clo-926659a6384ec622 8 "\x02:value"
+leaf clo-926659a6384ec622 9 "\x02:p"
+leaf clo-926659a6384ec622 10 "vs.core/async-st-get"
 leaf clo-926659a6384ec622 11 "vs.core/rt-call1"
-leaf clo-926659a6384ec622 12 ""
-leaf clo-926659a6384ec622 13 "vs.core/async-iter-yield"
-leaf clo-926659a6384ec622 14 "vs.core/filter-async-step"
+leaf clo-926659a6384ec622 12 "vs.core/strict-equal?"
+leaf clo-926659a6384ec622 13 ""
+leaf clo-926659a6384ec622 14 "vs.core/async-iter-yield"
+leaf clo-926659a6384ec622 15 "vs.core/filter-async-step"
 inline vs.core/async-iter-end
-inline vs.core/async-st-get
 inline vs.core/js-falsy?
+inline vs.core/strict-equal?
 layout value
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

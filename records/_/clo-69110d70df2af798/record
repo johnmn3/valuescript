@@ -1,0 +1,33 @@
+vs-record 1
+name clo-69110d70df2af798
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+order 44
+module clo-69110d70df2af798 clo-69110d70df2af798.wasm sha256:fc59aa7927db3604623b2b8667c34d0ab02c42bba1ae969dde3bb8cc76236bb9 2066 kind=1 cid=clo-69110d70df2af798 capc=1 argc=1 arity=66
+leaf clo-69110d70df2af798 0 "\x02:state"
+leaf clo-69110d70df2af798 1 "get"
+leaf clo-69110d70df2af798 2 "deref"
+leaf clo-69110d70df2af798 3 "count"
+leaf clo-69110d70df2af798 4 "nth"
+leaf clo-69110d70df2af798 5 "vs.interop/class-name-of"
+leaf clo-69110d70df2af798 6 "#"
+leaf clo-69110d70df2af798 7 "equals"
+leaf clo-69110d70df2af798 8 "str"
+leaf clo-69110d70df2af798 9 "vs.interop/-methods"
+leaf clo-69110d70df2af798 10 "lookup-value"
+leaf clo-69110d70df2af798 11 "contains?"
+leaf clo-69110d70df2af798 12 "vs.interop/find-method*"
+leaf clo-69110d70df2af798 13 "vs.core/rt-win-open"
+leaf clo-69110d70df2af798 14 "vs.core/rt-win-q1"
+leaf clo-69110d70df2af798 15 "vs.core/rt-win-q2"
+leaf clo-69110d70df2af798 16 "assoc"
+leaf clo-69110d70df2af798 17 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-69110d70df2af798 18 "values-equal"
+leaf clo-69110d70df2af798 19 "true?"
+leaf clo-69110d70df2af798 20 "subvec"
+leaf clo-69110d70df2af798 21 "concat"
+leaf clo-69110d70df2af798 22 "vec"
+leaf clo-69110d70df2af798 23 "reset!"
+leaf clo-69110d70df2af798 24 "vs.core/rt-drop-own"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

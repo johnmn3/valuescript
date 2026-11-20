@@ -1,0 +1,18 @@
+vs-record 1
+name clojure.lang.PersistentHashSet/__form6
+source src/clojure/lang/PersistentHashSet.vs
+span sha256:81f4208495ee2dc4a2504bf6dca90c1021aeee5b75d6666c11cc086168ae7d70 227
+module meta meta.wasm sha256:ab50668fdf7eb125dcbb86aec94bb773885a7ae551841ed4b95554a9dfc03ad3 629 kind=0
+leaf meta 0 "clojure.lang.APersistentSet"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "clojure.lang.AFn"
+leaf meta 4 "clojure.lang.IPersistentSet"
+leaf meta 5 "java.util.Collection"
+leaf meta 6 "java.util.Set"
+leaf meta 7 "java.io.Serializable"
+leaf meta 8 "clojure.lang.IHashEq"
+leaf meta 9 "zipmap"
+leaf meta 10 "vs.interop/register-class!"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

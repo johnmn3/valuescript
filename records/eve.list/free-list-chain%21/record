@@ -1,0 +1,27 @@
+vs-record 1
+name eve.list/free-list-chain!
+source vendor/eve/src/eve/list.cljc
+span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
+order 1010200
+module fn fn.wasm sha256:32bf13003e14948b3884ab5970b5ca34c4c0445a95993d34e62e56f58ff5a1a6 3155 kind=1 arity=66
+leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-not-equals"
+leaf fn 3 "eve.list/NODE_NEXT_OFFSET"
+leaf fn 4 "number?"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-band"
+leaf fn 7 "vs.core/num-ushr"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "mmap/i32"
+leaf fn 11 "vs.core/num-zero?"
+leaf fn 12 "mmap/load-i32"
+leaf fn 13 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 14 "eve.slab-io/domains"
+leaf fn 15 "deref"
+leaf fn 16 "nth"
+leaf fn 17 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-free!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

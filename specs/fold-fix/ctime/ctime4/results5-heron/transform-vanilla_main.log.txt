@@ -1,0 +1,28 @@
+globals image: 987 relocated-leaf globals (set only by _start, func 9445)
+max active data end: 16949612; TCB_BASE=16966000 (+16388); TCB_SIZE=1577900; REGION_CTR bump target=18
+invoke dispatcher: 2671
+worker-exit release: alloc_release_thread_pages = func 152 (via module export)
+worker task unit: mark 3057 release 3058
+worker task result: unit-end-hold 3060 take 3061
+the spawn hold: rt-mesh-hold 3074
+the leg scope: open 3067 close 3068
+note: vs.core/prog-h-future-cancelled-throw absent or a stub: a raw join of a cancelled slot answers nil (the corpus helper arrives with the chain)
+thread-future legs []: none ends with the closure dispatcher (the core row serves them)
+vs.thread/thread-worker-loop not in names; skipping rewire
+rewired vs.core/prog-h-future-spawn (func 8947)
+rewired vs.core/prog-h-future-join (func 8948)
+rewired vs.core/prog-h-worker? (func 8949)
+rewired vs.core/prog--available-processors--0 (func 8950)
+rewired vs.core/prog-h-mesh-active? (func 8951)
+rewired vs.core/prog-h-mesh-init-active? (func 8952)
+rewired vs.core/prog-h-mesh-spawn (func 8953)
+rewired vs.core/prog-h-vfuture-slot-poll (func 8955)
+rewired vs.core/prog-h-vfuture-slot-await (func 8956)
+rewired vs.core/prog-h-vfuture-slot-claim (func 8957)
+rewired vs.core/prog-h-vfuture-slot-result (func 8958)
+rewired vs.core/prog-h-vfuture-slot-resolve (func 8959) -- note: no call site and no table entry in this program (unused here, or inlined into every caller, which a rewire cannot reach)
+rewired vs.core/prog-h-vfuture-slot-cancel (func 8960) -- note: no call site and no table entry in this program (unused here, or inlined into every caller, which a rewire cannot reach)
+rewired vs.core/prog-h-signal-new (func 8961) -- note: no call site and no table entry in this program (unused here, or inlined into every caller, which a rewire cannot reach)
+rewired vs.core/prog-h-mesh-yield (func 8954) -- note: no call site and no table entry in this program (unused here, or inlined into every caller, which a rewire cannot reach)
+thread-id setter exports present: ['vec_set_current_thread_id', 'vec_transient_set_current_thread_id', 'sarr_set_current_thread_id', 'alloc_set_current_thread_id']; real: ['vec_set_current_thread_id', 'vec_transient_set_current_thread_id', 'sarr_set_current_thread_id', 'alloc_set_current_thread_id']
+ok: /root/ctime5-work/vanilla_main.threads.wasm (sidecar: /root/ctime5-work/vanilla_main.threads.wasm.tcb.json)

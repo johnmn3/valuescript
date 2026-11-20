@@ -1,0 +1,11 @@
+vs-record 1
+name java.lang.Character/toString
+source src/java/lang/Character.vs
+span sha256:1ef7be2db94b93dc05a1862a4204d6b4354fa39d0e6b6fcb9cfebe633bebca55 59
+order 1006985
+module fn fn.wasm sha256:2648901a769763ae738f0cac2328a5d930ee469209d283864b1a4803598f99a1 457 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "char"
+leaf fn 2 "str"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

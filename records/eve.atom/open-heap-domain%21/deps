@@ -1,0 +1,15 @@
+clojure.core/merge
+eve.atom/READER_MAP_BYTES
+eve.atom/ROOT_BYTES
+eve.atom/init-domain-root!
+eve.atom/make-domain-state
+eve.atom/mmap-claim-slot!
+eve.atom/write-heartbeat!
+eve.deftype-proto.alloc/heap-domain-sio!
+eve.region/make-heap-region
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

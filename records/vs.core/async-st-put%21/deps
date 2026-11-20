@@ -1,4 +1,4 @@
-vs.core/rt-atom-peek
+js/kr.runtime_deref
 vs.core/rt-atom-write!
 vs.core/rt-passoc
 vs.macros/defn-core

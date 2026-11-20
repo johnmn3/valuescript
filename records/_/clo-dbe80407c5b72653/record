@@ -1,0 +1,23 @@
+vs-record 1
+name clo-dbe80407c5b72653
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+order 28
+module clo-dbe80407c5b72653 clo-dbe80407c5b72653.wasm sha256:bde9ad472548dd2fbb21abb47209844b24a03d0e23301a750c4009f5c81c0a48 869 kind=1 cid=clo-dbe80407c5b72653 capc=0 argc=1 arity=65
+leaf clo-dbe80407c5b72653 0 "\x02:state"
+leaf clo-dbe80407c5b72653 1 "get"
+leaf clo-dbe80407c5b72653 2 "deref"
+leaf clo-dbe80407c5b72653 3 "empty?"
+leaf clo-dbe80407c5b72653 4 "\x02:vs-type"
+leaf clo-dbe80407c5b72653 5 "java.util.NoSuchElementException"
+leaf clo-dbe80407c5b72653 6 "\x02:message"
+leaf clo-dbe80407c5b72653 7 "\x02:cause"
+leaf clo-dbe80407c5b72653 8 "vs.core/rt-kvmap-own"
+leaf clo-dbe80407c5b72653 9 "throw-error"
+leaf clo-dbe80407c5b72653 10 "first"
+leaf clo-dbe80407c5b72653 11 "rest"
+leaf clo-dbe80407c5b72653 12 "vec"
+leaf clo-dbe80407c5b72653 13 "reset!"
+leaf clo-dbe80407c5b72653 14 "vs.core/rt-drop-own"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

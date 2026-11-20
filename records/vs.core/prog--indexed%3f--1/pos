@@ -1,4 +1,8 @@
 == fn
 vs-pos 1 relative
-339 2 1 29 1 50 vs.core/prog-h-pred-uvec?
-839 0 0 0 0 0
+339 2 0 116 0 129
+433 2 0 82 0 102
+440 2 -3 7 -3 28 vs.core/prog-h-pred-uvec?
+1108 2 2 62 2 83 vs.core/prog-h-pred-uvec?
+1136 2 0 82 0 102
+1137 0 0 0 0 0

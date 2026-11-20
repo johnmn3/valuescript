@@ -1,0 +1,28 @@
+vs-record 1
+name java.util.ArrayList/__form1
+source src/java/util/ArrayList.vs
+span sha256:a41ad960ff036eb53ad026fd98f045facc3650a7711a2af38cb14fe3465eaebe 608
+module meta meta.wasm sha256:7588c7f394be75c0cc87d6e1a2e9f41fc766e4e4ed6c35782dfa16f8e4a2bc6e 889 kind=0
+leaf meta 0 "java.util.ArrayList"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.AbstractList"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.List"
+leaf meta 5 "java.util.RandomAccess"
+leaf meta 6 "java.lang.Cloneable"
+leaf meta 7 "java.io.Serializable"
+leaf meta 8 "java.util.SequencedCollection"
+leaf meta 9 "java.util.Collection"
+leaf meta 10 "java.lang.Iterable"
+leaf meta 11 "\x02:ctor"
+leaf meta 12 "clo-81edc014dac6e69c"
+leaf meta 13 "clo-b6e7e6e0021b7b7d"
+leaf meta 14 "cons"
+leaf meta 15 "make-arity-fn"
+leaf meta 16 "vs.core/rt-kvmap-own"
+leaf meta 17 "vs.interop/register-class!"
+inline java.util.AbstractList/-from
+inline java.util.AbstractList/-new
+inline vs.interop/throw!
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

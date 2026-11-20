@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/rd-reads-arity?
+source src/vs/analyzer.vs
+span sha256:05856e1413ba001fc432b3483e6384fa2c2ca9c3e44b0656c29b1808654f73af 160
+order 483
+module fn fn.wasm sha256:a35e015a2aa1367531131827b4e8f5b16b506e488ce2a64980094ff46a11beb3 1094 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/rd-binds"
+leaf fn 2 "values-equal"
+leaf fn 3 "form-count"
+leaf fn 4 "vs.analyzer/rd-reads?"
+inline vs.analyzer/rd-reads-kids?
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

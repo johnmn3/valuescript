@@ -2,6 +2,7 @@ vs-record 1
 name vs.ir/vs-emit-try
 source src/vs/ir.vs
 span sha256:6a0788a369a1d44e8b6ebfad4757a4ed7bb407e136b8654b006e32697a4b4004 277
+order 50
 module fn fn.wasm sha256:3d0a0899b96b44191305a72663e7b25d82142783a46ac23c2cc76b49e7dd136b 701 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.ir/vs-emit-ir-inner"
@@ -9,4 +10,4 @@ leaf fn 2 "catches"
 leaf fn 3 "vs.ir/vs-emit-catches"
 leaf fn 4 "finally"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

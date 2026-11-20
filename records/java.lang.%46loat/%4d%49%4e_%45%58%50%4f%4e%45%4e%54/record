@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Float/MIN_EXPONENT
+source src/java/lang/Float.vs
+span sha256:70546eb1154688ae2cddff06a65a9bc8c562d1b18405fbee6c2478f8b8b2d138 23
+module value value.wasm sha256:f97303f2dead22bfe9c8b259b294cdf6a4105533071086c45f73360a7eb5b5ad 467 kind=2
+leaf value 0 "java.lang.Float/MIN_EXPONENT"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

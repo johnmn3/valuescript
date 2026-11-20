@@ -1,0 +1,8 @@
+vs-record 1
+name clo-1951c2bb1c8b5d35
+source vendor/eve/src/eve/set.cljc
+span sha256:2b56e126afa8f4e60328650ad777d7073a5a56c58208f17d7e61b4c8081927a1 3947
+order 1011175
+module clo-1951c2bb1c8b5d35 clo-1951c2bb1c8b5d35.wasm sha256:df576c0023071fe3d8759eb6c02cbd63c3bf199dae16c10a90858c0f38d1b3d8 325 kind=1 cid=clo-1951c2bb1c8b5d35 capc=0 argc=1 arity=65
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

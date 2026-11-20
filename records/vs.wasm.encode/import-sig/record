@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/import-sig
 source src/vs/wasm/encode.vs
 span sha256:b8428ab59f870c8aa64dbd18db492e972cc0e2ac6333e3faaae0f69844ca92fb 221
+order 148
 module fn fn.wasm sha256:3c7eae1818e63c22ddf52831356752996540831a18c67754737480b5149c8502 1506 kind=1
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.form-runtime/formNth"
@@ -19,4 +20,4 @@ inline vs.wasm.encode/fnth
 inline vs.wasm.encode/kwv
 inline vs.wasm.encode/vec-of
 layout value
-minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -143,7 +143,6 @@
                 ;; the runtime's atom: its mint and its commit (program-runtime katom / kcas — the swap every `swap!` takes)
                 (wasm/import program/katom [:i32])
                 (wasm/import program/kcas [:i32 :i32 :i32])
-                (wasm/import program/kreset [:i32 :i32])
                 (wasm/import closures/clo0 [:i32])
                 (wasm/import program/leg!buf [:i32])  ;; $alloc_sized + 8: the identity cache's block
                 ;; THE PER-THREAD BINDING STACK (kernel bnd.vs, L05 C7): a reader answers this thread's newest binding of a name
@@ -211,7 +210,8 @@
                 ;; atom. -> the Var with bit 31 CLEAR when this call made it (v is its ROOT now), the existing Var with bit 31
                 ;; SET when the name was there (v is not stored). The caller has pinned (the map this builds on is read under
                 ;; the pin, kwrite's write window). A lost swap leaves its Var to the tally with the 2-vector it rode in (the
-                ;; lost value is released into the open scope by kcas) and retries from the fresh value with a fresh Var.
+                ;; lost value is released into the open scope by kcas; the lost Var's atom, kept by the scope katom made it
+                ;; in, releases v when it is freed) and retries from the fresh value with a fresh Var.
                 (wasm/defn- vr_intern [k v]
                   (wasm/let [a 0
                              r 0
@@ -251,10 +251,18 @@
                                   (wasm/when (wasm/< n 0) (wasm/unreachable))
                                   ;; kcas answers its cached INT32 0 / 1 box (payload @+16)
                                   (wasm/br-if won (wasm/i32-load (program/kcas a r n) :offset 16))
-                                  ;; lost: the key's hold this Var took is given back (the caller's still), and the lost Var's atom
-                                  ;; gives back its slot's hold of v (kcas's lost-candidate release); the atom block is its scope's
+                                  ;; lost: the key's hold this Var took is given back (the caller's still: a Var block is a leaf to
+                                  ;; the tally, so nothing else returns it). v is NOT released here: the lost Var's atom is kept
+                                  ;; only by the scope katom made it in, and the atom's free releases its slot's hold of v (tally.vs
+                                  ;; tl_edges, the atom arm: "released with the atom block"). D54 (2026-11-10): a second release
+                                  ;; here dropped v once more than it was held — every lost registry CAS (two threads making ANY
+                                  ;; two vars at once) under-counted the loser's value, which vr_store then installed as the
+                                  ;; Var's root and the flush freed under it. MEASURED on pair ef1da003 (scratchpad
+                                  ;; landing/d54/stress/vi.vs: 16 tasks × 600 distinct rt-var-set! of strings, read back): 4
+                                  ;; workers 4/4 corrupt (crashes; 1,185/9,600 wrong values; unheld up to 71,482), 1 worker clean;
+                                  ;; with this call removed, 5/5 clean, unheld 0. At depth 0 (the run's scope, which never
+                                  ;; tosses) the lost atom and v stay kept for the run — a leak, never a free (rule 12)
                                   (wasm/drop (kernel/tally_release k 0))
-                                  (wasm/drop (kernel/tally_release v 0))
                                   (wasm/br again)))
                     ;; the Var and its atom live for the run
                     (wasm/drop (kernel/tally_permanent b))
@@ -335,14 +343,12 @@
                       (wasm/return prev))
                     ;; THE ROOT WRITE IS A RESET OF THE VAR'S ATOM: the runtime's commit (program/kcas), retried on the atom's
                     ;; fresh value until it wins — the swap every `reset!` takes; no CAS word of the Var's own
-                    ;; THE RESET READS THE ATOM'S OWN SLOT (2026-11-17): program/kreset derefs the slot the atom holds and
-                    ;; swaps against that copy. The loop this replaces rebuilt the expected slot from the root's word
-                    ;; (program/kcas a prev val), which never matches once the root was appended to IN PLACE — the
-                    ;; unresolved-name ledger's two VECs (program-runtime $vjl: pending digests) — so a second $unrarm in one
-                    ;; process retried forever. MEASURED: `session lazy macros` over a three-line file with one defmacro
-                    ;; ran the image to 32,753 of 32,768 pages inside this loop (two class-4 slots an attempt) and trapped
-                    ;; in the tally's log chunk; every user macro's session compile died there.
-                    (wasm/drop (program/kreset a val))
+                    (wasm/block done
+                                (wasm/loop again
+                                  (wasm/set! prev (vr_aval a))
+                                  ;; kcas answers its cached INT32 0 / 1 box (payload @+16)
+                                  (wasm/br-if done (wasm/i32-load (program/kcas a prev val) :offset 16))
+                                  (wasm/br again)))
                     (wasm/when (wasm/>= e 0) (wasm/drop (kernel/retire_end_read e)))
                     val))
                 ;; THE ATOM'S VALUE NOW (the var's deref): atom.vs atom_deref's seqlock — the version word read, a WIP bit

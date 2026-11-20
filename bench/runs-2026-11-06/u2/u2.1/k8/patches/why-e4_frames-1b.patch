@@ -1,0 +1,16 @@
+--- a/vs/src/vs/kernel/wasm/boot.vs
++++ b/vs/src/vs/kernel/wasm/boot.vs
+@@ -668,6 +668,13 @@
+          (wasm/when (wasm/bit-and (wasm/not= why -1)
+                       (wasm/bit-and (wasm/i32-load stg :offset 4016) (wasm/not= (def_fn_name nd) 0)))
+            (wasm/set! mb (program/wbnew)) (wasm/drop (kernel/tally_hold mb))
++           ;; the def's nameId into the record's 'WBUF' slot 49 `_selfNameOff` (+24 + 4·49), as runtime_abi.vs def-module-for
++           ;; stamps it for arm (3): jit_wasm.vs uni-self-name-off reads it — VS_RUNG=why's frame name (w5-why-def-set!) and the
++           ;; by-name self capture of w5-emit-mkclo, uni-map, uni-reduce, arrmap and their backend twins. Before, this arm framed
++           ;; every fn def with slot 49 at 0: every why line read `fn/<arity>` (MEASURED, U2.1 K8: u2.1/k8/a_loop_why_dev.log).
++           ;; The leaf is held as program-runtime $wb_put holds a block it stores into the record (the store rule at construction)
++           (wasm/i32-store mb (def_fn_name nd) :offset 220)
++           (wasm/drop (kernel/tally_hold (def_fn_name nd)))
+            (wasm/set! why
+              (wasm/block gappedF :- :i32
+                (wasm/try-table :- :i32 [[:catch gap gappedF]]

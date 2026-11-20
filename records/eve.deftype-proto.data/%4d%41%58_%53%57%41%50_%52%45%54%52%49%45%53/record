@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.data/MAX_SWAP_RETRIES
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:6092cb6fefe39d04a0c1e37fbefe36df418198c17c85f09a49e06e865543913d 35
+module value value.wasm sha256:02daab0fd2df73d8380c4c4a699e5024750d696fe9251bdb6d3ed787655c22fd 478 kind=2
+module meta meta.wasm sha256:a6266db0cc7e3f312c6de3b1e423e9726041b0ce7160e8578757f2fb60d38ad2 724 kind=0
+leaf value 0 "eve.deftype-proto.data/MAX_SWAP_RETRIES"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/MAX_SWAP_RETRIES"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01MAX_SWAP_RETRIES"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

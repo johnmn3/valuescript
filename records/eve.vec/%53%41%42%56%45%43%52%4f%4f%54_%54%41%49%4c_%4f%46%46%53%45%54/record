@@ -1,0 +1,22 @@
+vs-record 1
+name eve.vec/SABVECROOT_TAIL_OFFSET
+source vendor/eve/src/eve/vec.cljc
+span sha256:1bfaf7c11329ca1a83432cd9a49b9dcc97c8599713be9f8bb6bd3fceb2468b1e 39
+module value value.wasm sha256:f28ca72a83b4e8c0583abed8d671342d7fb7ecf2eefa4ff726db3c75eafa96b5 468 kind=2
+module meta meta.wasm sha256:8998afcafad9a1689782800c50f50262b4b6d59357410faadc622b0560910dbb 706 kind=0
+leaf value 0 "eve.vec/SABVECROOT_TAIL_OFFSET"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.vec/SABVECROOT_TAIL_OFFSET"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01SABVECROOT_TAIL_OFFSET"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

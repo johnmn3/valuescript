@@ -1,0 +1,18 @@
+vs-record 1
+name java.util.Arrays/-writable!
+source src/java/util/Arrays.vs
+span sha256:1d909e648a216beeb5cfe3ef3af5b17faa7884cc32cc5216475b02a213cee2d6 293
+order 1007092
+module fn fn.wasm sha256:9bb22ca29abc46f4ded6d069a80c0567491d533ab144dd13b8ddd5c83781dcec 1040 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.core/rt-acc?"
+leaf fn 7 "true?"
+leaf fn 8 "java.lang.UnsupportedOperationException"
+leaf fn 9 "a ValueScript vector is immutable: make the array with int-array / long-array / double-array / make-array"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

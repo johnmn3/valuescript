@@ -1,0 +1,32 @@
+vs-record 1
+name vs.macros/-agg-poison-head?
+source src/vs/macros.vs
+span sha256:5f9f71a9ba67f4d512fe65d6df7780019ef8a60a281c81521c4fb6a2458eb614 697
+order 480
+module fn fn.wasm sha256:cd64d9a3f6bcba2cf6becfbe13472e6fd6a2c075cd0a9d979ed9fedbb0043705 9414 kind=1
+leaf fn 0 "with-redefs"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "with-redefs-fn"
+leaf fn 3 "binding"
+leaf fn 4 "with-bindings"
+leaf fn 5 "ns"
+leaf fn 6 "in-ns"
+leaf fn 7 "refer"
+leaf fn 8 "require"
+leaf fn 9 "use"
+leaf fn 10 "import"
+leaf fn 11 "alter-var-root"
+leaf fn 12 "alter-meta!"
+leaf fn 13 "intern"
+leaf fn 14 "create-ns"
+leaf fn 15 "ns-unmap"
+leaf fn 16 "set!"
+leaf fn 17 "def"
+leaf fn 18 "defn"
+leaf fn 19 "defn-"
+leaf fn 20 "defmacro"
+leaf fn 21 "defonce"
+leaf fn 22 "declare"
+inline vs.macros/-val-eq
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

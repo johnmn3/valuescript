@@ -556,8 +556,12 @@ is handed out again only once no reader pinned on an epoch that could see it.
 
 **The work unit.** `pmap-sync` (and `thread-pmap-sync`, the same engine) applies `f` to the ELEMENTS of its collection,
 one future per contiguous slice of `min(n, 4·max(1, W))` slices (`W` = `available-processors`; VSv1's "4× as many chunks
-as workers so stragglers don't block"), joined in input order into a vector; the 3-arity's combiner is accepted and
-ignored (it rides the outer reduce the caller writes). An already-chunked input — the `(partition-all 1024 …)` that
+as workers so stragglers don't block"), joined in input order into a vector. **The 3-arity's combiner is a contract,
+not an input to this engine:** `pmap-sync`'s own body accepts it and does not use it — the combiner binds where a
+fold engages the fold engine (below): a `reduce` written over `pmap-sync`'s result, a `fold` call, or a classified
+fold site supplies its combiner to the engine's ordered combine, and a standalone `pmap-sync` call's result is the
+same vector whatever combiner was passed. (This re-pins the U2.1 text, which said the combiner "rides the outer
+reduce the caller writes": it does, and the engine is where it lands when the outer form is a fold.) An already-chunked input — the `(partition-all 1024 …)` that
 `=>>` / `=>` and `auto-par>>` emit — is not re-chunked: its chunks are the elements, so a two-chunk pipeline is two
 futures and a one-chunk pipeline takes the serial branch once. `pmap`'s work unit is one 1024-chunk (`m-auto-par-chunk-size`).
 The dispatch predicate is a two-arm form: fewer than two units, or a worker thread (a nested dispatch would wait on its
@@ -613,5 +617,33 @@ dispatch decision is the quoted form's metadata: `:vs/dispatch` ∈ `#{:parallel
 and `:vs/warning`, a string naming the serial fallback the expander can see — a multi-collection `pmap`, a seed under
 the cost gate, a stateful transducer with no split-merge recipe — or nil.
 
-**`par-xf-apply`** answers exactly `(sequence xf coll)` (empty → `'()`), dispatching per chunk only when every stage of
-`xf` is a stateless descriptor; a stateful stage or a fn transducer runs in one sequential pass.
+**`fold` and the fold engine.** `fold` is the parallel fold over a splittable source, with Eve's three arities:
+`(fold reducef coll)`, `(fold combinef reducef coll)`, `(fold n combinef reducef coll)` — `n` elements per slice,
+or the measured chunk size `K = max(117, ⌈N/W⌉)` (the floor is Eve's ten-times rule, measured: a slice's work is at
+least ten times its dispatch's swap and carry cost; U2.2-CHANGES §4). A splittable source — a vector by `subvec`, a
+`Long` range arithmetically, a line view by line-aligned subviews (`split`) — answers its slices; any other source
+answers one slice, itself. The slices run as units through the same dispatch as `pmap-sync`; **W = 1 is the engine,
+not a fallback**: one slice over the whole source, with the same discipline — each slice is reduced by `reducef`
+from `(combinef)`, never from the caller's INIT; INIT (for `fold`, `(combinef)`) is applied once, as the ordered
+combine's first value; the combine walks the partials in slice order, so a slice that threw is rethrown (every
+earlier slice completed, so the serial fold reaches that exception first), and a `reduced` partial stops the
+combine there, discarding every later slice's result and exception. A slice that cannot keep the fused answer's
+grouping (an integral `Double`, a key past 8,191 B, a table cap overflow, an overflow in a per-key `+`) deopts:
+every partial is discarded and the original form reruns as written — `VS_F6=0` runs that original form from the
+start, so the switch and the deopt target are the same artifact. Over an unsplittable source the engine's one slice
+makes the answer `(combinef (combinef) (reduce reducef (combinef) coll))`, the sequential fallback's own shape.
+Classified fold sites (a per-key aggregate merge, an associative reducer under the range-lattice proof, a
+`^{:combiner f}` hint with its purity proof) engage this same engine from the expansion; a site whose stages can
+stop early (`take`, `take-while`, `halt-when`, or a reducing fn not proven `reduced`-free) never engages it and
+runs the serial fused arm instead — the one exemption is `=>>`'s per-chunk `take`, a documented site recipe, not
+a fold.
+
+**The recipe column.** Every transducer descriptor kind carries its split recipe as data: **stateless** (`map`,
+`filter`, `remove`, `keep`, `mapcat` — a stage record is minted per slice and never shared), **split-merge**
+(`dedupe`, `distinct` — per slice, then one sequential merger over the concatenation), **sequential** (everything
+else). A transducer's recipe is its worst stage's; a fn transducer is one stage and reads sequential.
+
+**`par-xf-apply`** answers exactly `(sequence xf coll)` (empty → `'()`), dispatching on the recipe column:
+stateless stages dispatch per slice through the fold engine's chunking; a split-merge transducer runs its
+stateless prefix per slice and the remaining stages as one sequential pass over the concatenation; a sequential
+transducer (a stateful stage, or a fn transducer) runs in one sequential pass.

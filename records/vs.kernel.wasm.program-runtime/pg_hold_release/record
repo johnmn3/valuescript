@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pg_hold_release
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:28da0cc2eb7ece165ed22b2e8ccd54ca1a8aa8a2c7f2a8f9650511390df82404 72
-module kbody k1.body sha256:7579be65ddc05772b8be0b14411d33cba02249c35b5371de2905498df73e52aa 9 mode=k1
+module kbody k1.body sha256:4fb4839d9ca113553fe966d7b44ef37eae690895800262b66f583b10957f67d8 9 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:r.l"
 layout kernel
-minter a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

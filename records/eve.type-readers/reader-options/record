@@ -1,0 +1,32 @@
+vs-record 1
+name eve.type-readers/reader-options
+source vendor/eve/src/eve/type_readers.cljc
+span sha256:ee17b66cde1523d2f9ad2b3901ed5ddea4e092084ab3013a89d3c262acfd170e 836
+module meta meta.wasm sha256:c6465bdad237db3acea0b38dd60d594e8faa99b1f0f402e1267025c3612b1ddb 781 kind=0
+module fn fn.wasm sha256:1576a307f05dd85698636ef2cb117baddec8003b0b2199b1b45c17ebfa1bd949 502 kind=1 arity=65
+leaf meta 0 "eve.type-readers/reader-options"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.type-readers"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01reader-options"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Eve registrations, then the caller's dynamic and explicit readers."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01opts"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype.registry/data-readers"
+leaf fn 1 "*data-readers*"
+leaf fn 2 "hash-map"
+leaf fn 3 "vs.core/rt-dyn"
+leaf fn 4 "\x02:readers"
+leaf fn 5 "get"
+leaf fn 6 "merge"
+leaf fn 7 "assoc"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

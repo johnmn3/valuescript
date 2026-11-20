@@ -1,0 +1,45 @@
+vs-record 1
+name vs.wasm.backend/d-box-rung
+source src/vs/wasm/backend.vs
+span sha256:6a8e8b25a9eb98f2ae3b93bdc0ac8197a16e16e495e31561a97b9a1629b8b22c 612
+order 111
+module fn fn.wasm sha256:d1afe5caa94e39733b0e9120d9567645210d1d8eae1b722732e731fc04427aac 1912 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/num-double"
+leaf fn 2 "vs.jit-wasm/wasm-intern-str"
+leaf fn 3 "vs.wasm.backend/gap-mode"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "vs.wasm.backend/gap-why-mode"
+leaf fn 7 "VS_UNI_FRAME"
+leaf fn 8 "System/getenv"
+leaf fn 9 "why"
+leaf fn 10 "reset!"
+leaf fn 11 "UNI-GAP"
+leaf fn 12 "w5-emit-box-rung: the num-double leaf"
+leaf fn 13 "println"
+leaf fn 14 "vs.jit-wasm/emit-gap"
+leaf fn 15 "\x02:dsl-gap"
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.jit-wasm/wh-fi-box-f64"
+leaf fn 19 "vs.compiler-utils/dsl-list1"
+leaf fn 20 "vs.wasm.backend/callee"
+leaf fn 21 "vs.compiler-utils/dsl-list*"
+leaf fn 22 "vs.jit-wasm/wu-fi-d1"
+leaf fn 23 "vs.compiler-utils/form-conj"
+leaf fn 24 "vs.compiler-utils/form-nth"
+leaf fn 25 "vs.jit-wasm/numbox-scratch"
+leaf fn 26 "l"
+leaf fn 27 "str"
+leaf fn 28 "vs.reader-host/sym"
+leaf fn 29 "\x01wasm\x00do"
+leaf fn 30 "\x01wasm\x00set!"
+leaf fn 31 "vs.compiler-utils/dsl-list3"
+leaf fn 32 "vs.wasm.backend/d-box-local"
+inline vs.wasm.backend/call-fi
+inline vs.wasm.backend/dcall-form
+inline vs.wasm.backend/gap!
+inline vs.wasm.backend/rung-s
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

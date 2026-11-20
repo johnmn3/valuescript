@@ -1,0 +1,35 @@
+vs-record 1
+name java.nio.charset.Charset/-historical
+source src/java/nio/charset/Charset.vs
+span sha256:caea81cf5f42867d2adbbf8db04faf013d59737462773e95788f7ba16238018a 320
+module value value.wasm sha256:91f9b0025828abc6491e36f4485839af386a715672844434d660e7499b7a33c8 955 kind=2
+leaf value 0 "java.nio.charset.Charset/-historical"
+leaf value 1 "UTF-8"
+leaf value 2 "US-ASCII"
+leaf value 3 "ISO-8859-1"
+leaf value 4 "windows-1252"
+leaf value 5 "UTF-16"
+leaf value 6 "UTF-16BE"
+leaf value 7 "UTF-16LE"
+leaf value 8 "UTF-32"
+leaf value 9 "UTF-32BE"
+leaf value 10 "UTF-32LE"
+leaf value 11 "Shift_JIS"
+leaf value 12 "EUC-JP"
+leaf value 13 "ISO-2022-JP"
+leaf value 14 "UTF8"
+leaf value 15 "ASCII"
+leaf value 16 "ISO8859_1"
+leaf value 17 "Cp1252"
+leaf value 18 "UnicodeBigUnmarked"
+leaf value 19 "UnicodeLittleUnmarked"
+leaf value 20 "UTF_32"
+leaf value 21 "UTF_32BE"
+leaf value 22 "UTF_32LE"
+leaf value 23 "SJIS"
+leaf value 24 "EUC_JP"
+leaf value 25 "ISO2022JP"
+leaf value 26 "zipmap"
+leaf value 27 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

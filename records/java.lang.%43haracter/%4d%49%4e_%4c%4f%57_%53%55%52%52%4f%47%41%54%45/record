@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Character/MIN_LOW_SURROGATE
+source src/java/lang/Character.vs
+span sha256:d2399b1cbe6b4f5f2e52791a5143cee1a8557e03d1eb343620e57c9d40d14152 36
+module value value.wasm sha256:fe15ec93333a59a0aee19fb895883f9f75e2939fbd6d70b25da5b5f2cecb0272 491 kind=2
+leaf value 0 "java.lang.Character/MIN_LOW_SURROGATE"
+leaf value 1 "char"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

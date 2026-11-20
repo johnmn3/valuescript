@@ -1,0 +1,23 @@
+vs-record 1
+name vs.macros/agg-walk-form
+source src/vs/macros.vs
+span sha256:e74e053777f4892867768192c42e7b097d9dfd33f95ae2e9568eda6d2a0c592a 597
+order 529
+module fn fn.wasm sha256:53d76f7dab319a11bd0b584c65a36a984897b867e67910a55e485b0d3075f9b4 3888 kind=1
+leaf fn 0 "vs.kernel-collections/reader_accum_new"
+leaf fn 1 "vs.form-runtime/isVector"
+leaf fn 2 "vs.form-runtime/isList"
+leaf fn 3 "vs.form-runtime/formCount"
+leaf fn 4 "vs.macros/-fnth"
+leaf fn 5 "vs.kernel-collections/reader_accum_push"
+leaf fn 6 "vs.form-runtime/makeVector"
+leaf fn 7 "vs.macros/-agg-st7"
+leaf fn 8 "vs.macros/-form-conj"
+leaf fn 9 "vs.macros/-agg-walk"
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-acc1
+inline vs.macros/-make-vector
+inline vs.macros/-vec4
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

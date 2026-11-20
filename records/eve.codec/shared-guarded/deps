@@ -1,0 +1,16 @@
+clojure.core/hash-map
+clojure.core/merge
+eve.deftype-proto.serialize/*shared-write*
+eve.deftype-proto.serialize/shared-domain?
+list
+not
+pop-thread-bindings
+push-thread-bindings
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/binding-core
+vs.macros/defn-core

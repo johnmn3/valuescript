@@ -1,0 +1,54 @@
+out of memory: no memory left in the slab, building a runtime block. A compiled program frees only what an atom's write replaces (vs/docs/architecture.md, Memory).
+Error: failed to run main module `vanilla_f5_1brc_reduce.wasm`
+
+Caused by:
+    0: failed to invoke command default
+    1: error while executing at wasm backtrace:
+    0:  0x37859 - <unknown>!<wasm function 3106>
+    1:  0x37873 - <unknown>!<wasm function 3107>
+    2:  0x23ac4 - <unknown>!<wasm function 1402>
+    3:  0x2b9f1 - <unknown>!<wasm function 2030>
+    4:  0x2ba8f - <unknown>!<wasm function 2032>
+    5:  0x2bb04 - <unknown>!<wasm function 2033>
+    6:  0x2bbe0 - <unknown>!<wasm function 2037>
+    7:  0x2eacd - <unknown>!<wasm function 2255>
+    8:  0x347c2 - <unknown>!<wasm function 2646>
+    9:  0xa7b96 - <unknown>!<wasm function 5285>
+   10:  0xa8aaa - <unknown>!<wasm function 5288>
+   11: 0x10427f - <unknown>!<wasm function 8913>
+   12:  0x386f3 - <unknown>!<wasm function 3259>
+   13:  0x2d2b2 - <unknown>!<wasm function 2181>
+   14:  0x36bf4 - <unknown>!<wasm function 2998>
+   15:  0x7482c - <unknown>!<wasm function 4238>
+   16:  0x73d25 - <unknown>!<wasm function 4236>
+   17:  0x7253a - <unknown>!<wasm function 4224>
+   18: 0x10400a - <unknown>!<wasm function 8828>
+   19:  0x386f3 - <unknown>!<wasm function 3259>
+    2: wasm trap: wasm `unreachable` instruction executed
+
+Stack backtrace:
+   0: wasmtime_internal_core::error::backtrace::capture
+   1: wasmtime_internal_core::error::error::Error::new
+   2: wasmtime::runtime::trap::from_runtime_box
+   3: wasmtime::runtime::vm::traphandlers::catch_traps
+   4: wasmtime::runtime::func::Func::call_unchecked_raw
+   5: wasmtime::runtime::func::Func::call_impl_do_call
+   6: <alloc::boxed::Box<F,A> as core::ops::function::FnOnce<Args>>::call_once
+   7: wasmtime_internal_fiber::unix::fiber_start
+   8: wasmtime_internal_fiber::stackswitch::x86_64::wasmtime_fiber_start
+   9: wasmtime_internal_fiber::Fiber<Resume,Yield,Return>::resume
+  10: wasmtime::runtime::fiber::resume_fiber
+  11: <wasmtime::runtime::fiber::FiberFuture as core::future::future::Future>::poll
+  12: wasmtime_cli::commands::run::RunCommand::load_main_module::{{closure}}
+  13: wasmtime_cli::commands::run::RunCommand::instantiate_and_run::{{closure}}
+  14: wasmtime_cli::commands::run::RunCommand::execute::{{closure}}
+  15: tokio::runtime::context::runtime::enter_runtime
+  16: tokio::runtime::runtime::Runtime::block_on
+  17: wasmtime_cli::commands::run::RunCommand::execute
+  18: wasmtime::main
+  19: std::sys::backtrace::__rust_begin_short_backtrace
+  20: std::rt::lang_start::{{closure}}
+  21: std::rt::lang_start_internal
+  22: main
+
+rc=134 wall_ms=28939 maxrss_kb=2082092

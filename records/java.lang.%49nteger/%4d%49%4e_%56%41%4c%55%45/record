@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Integer/MIN_VALUE
+source src/java/lang/Integer.vs
+span sha256:7190d82d153ae392ee2a2657a3f58abd5779292fb5dc35791489d9ac25dec40d 27
+module value value.wasm sha256:a5a876039ab3a822d2af5ee41bace1ffa2c333b93d930b6ba4114918ec68694c 469 kind=2
+leaf value 0 "java.lang.Integer/MIN_VALUE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

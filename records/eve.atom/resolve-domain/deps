@@ -1,0 +1,12 @@
+clojure.core/merge
+eve.atom/*global-persistent-atom-domain*
+eve.atom/persistent-atom-domain
+get
+list
+string?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/or-core

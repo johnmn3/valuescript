@@ -1,0 +1,18 @@
+== clo-e9d238fcc87e8e7b
+vs-pos 1 relative
+453 2 196 9 196 83 eve.deftype-proto.emission/pred-form
+457 0 0 0 0 0
+463 2 148 40 155 93
+476 0 0 0 0 0
+1027 2 47 19 47 49 eve.deftype.registry/name-hash-of
+1032 0 0 0 0 0
+1151 2 186 31 186 56
+1156 0 0 0 0 0
+1163 2 146 33 146 84
+1168 0 0 0 0 0
+== clo-522e71791b39834a
+vs-pos 1 relative
+519 2 122 39 122 55
+524 0 0 0 0 0
+601 2 207 15 207 44 when
+622 0 0 0 0 0

@@ -1,0 +1,23 @@
+vs-record 1
+name vs.jit-wasm/w5-served-long-if?
+source src/vs/jit_wasm.vs
+span sha256:ca8fe0ec9b5b213e5c267bc2a57a7e6b6a71e15fc6d694f1819c371a94f3c400 326
+order 324
+module fn fn.wasm sha256:80abbeea4d42208c03a6b9b932dbd5d60882482226b7e582e8a4e55f9fce39b3 1353 kind=1
+leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 4 "reset!"
+leaf fn 5 "values-equal"
+leaf fn 6 "then"
+leaf fn 7 "vs.jit-wasm/ir-get"
+leaf fn 8 "else"
+leaf fn 9 "vs.jit-wasm/uni-callee-name"
+leaf fn 10 "vs.interop/invoke"
+leaf fn 11 "vs.jit-wasm/w5-rung-mt"
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/w5-f3h?
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

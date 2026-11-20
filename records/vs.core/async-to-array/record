@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/async-to-array
 source src/vs/core.vs
 span sha256:017dbdfbdf3f97c38a6399d06068ccbcd38b7186572b66dbd9b0146a3f193591 232
+order 278
 module fn fn.wasm sha256:e695cef5d457afd97c942b2496c0aa00ecdb94340ed22708e5a2e52cd366f60b 938 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
@@ -17,4 +18,4 @@ leaf fn 10 "vs.core/async-to-array-step"
 leaf fn 11 "vs.core/prog-h-future-deref"
 inline vs.core/async-iter-source
 layout value
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

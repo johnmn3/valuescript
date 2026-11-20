@@ -1,0 +1,43 @@
+vs-record 1
+name eve.net.portable-crypto/ed25519-mul-add
+source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
+span sha256:f7fb454276157ba97af59560632ca065f377083c1d6fc3145d01329c95629728 83
+module meta meta.wasm sha256:fdffce46c781a086d6dfba7385ad100315dd4f182888fa4b560e792cd7ca8feb 804 kind=0
+module fn fn.wasm sha256:aff4f0e5904d2d244234e768439b80c617080613b7956074940035b101d10d6b 1387 kind=1 arity=68
+leaf meta 0 "eve.net.portable-crypto/ed25519-mul-add"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.portable-crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ed25519-mul-add"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the encoding of [a]P + [b]Q"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01p"
+leaf meta 13 "\x01b"
+leaf meta 14 "\x01q"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.ed25519/unpack"
+leaf fn 1 "vec"
+leaf fn 2 "eve.net.ed25519/scalarmult"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "lookup-value"
+leaf fn 6 "mapv"
+leaf fn 7 "eve.net.ed25519/fmul"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "eve.net.ed25519/D2"
+leaf fn 10 "eve.net.ed25519/inv"
+leaf fn 11 "eve.net.ed25519/pack25519"
+leaf fn 12 "vs.core/num-mod"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "assoc"
+inline eve.net.ed25519/mul-add
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

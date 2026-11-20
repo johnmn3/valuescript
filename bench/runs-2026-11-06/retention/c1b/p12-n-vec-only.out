@@ -1,0 +1,4 @@
+SNAP split regions 62 live-bytes 11529268 live (0 0 0 9679 52471 262 6 1661 78 46 34 29 1731 46 34)
+SNAP after-n-vec-only regions 62 live-bytes 11581364 live (0 0 0 9685 52504 289 6 1733 80 46 36 29 1731 46 34)
+SNAP next-form regions 62 live-bytes 11583604 live (0 0 0 9687 52505 292 6 1736 80 46 36 29 1731 46 34)
+RESULT n-vec-only 5

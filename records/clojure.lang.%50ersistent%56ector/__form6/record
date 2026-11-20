@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.PersistentVector/__form6
+source src/clojure/lang/PersistentVector.vs
+span sha256:ff22c85429b8a07ab5b93b8a1252199ad827f727efe2b9169b891bdd45b112b8 74
+module meta meta.wasm sha256:1592207663ad7f59a57659b8f31683fe4291a3f28457aac461535645d4addd54 443 kind=0
+leaf meta 0 "clojure.lang.IPersistentCollection"
+leaf meta 1 "clojure.lang.Seqable"
+leaf meta 2 "clojure.lang.PersistentVector/interface!"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

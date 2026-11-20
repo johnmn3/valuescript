@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/rd-tpl-0
+source src/vs/analyzer.vs
+span sha256:e7be77aaa5937e4f3896d222e412411b3924b4976a98dd10fcc05d1b2b26659f 610
+order 405
+module value value.wasm sha256:e60395c41ea13b9108b5db4f521ecb0c57e3fa31df65126412e5a5c4aa6a6c5e 913 kind=2
+leaf value 0 "(def __row-pool (atom [])) (defn __row-zero [a0 n0] (let [a (long a0) n (long n0)] (loop [i 0] (if (< i n) (do (mmap/i32! (unchecked-add a (bit-shift-left i 5)) 0) (recur (unchecked-inc i))) nil)))) (defn __row-window [kb bs] (let [s (bit-shift-left 1 kb) ents (+ 128 (* 32 s)) names (+ ents (* 2 s)) data (+ names (+ (* 32 s) 64)) w (mmap/reserve! (+ data (+ bs 65536)))] (mmap/i64! w (dec s)) (mmap/i64! (+ w 8) 0) (mmap/i64! (+ w 16) 0) (mmap/i64! (+ w 24) (dec (quot s 2))) (mmap/i64! (+ w 32) (- (* 32 s) 8)) (mmap/i64! (+ w 40) ents) (mmap/i64! (+ w 48) names) (mmap/i64! (+ w 56) data) "
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

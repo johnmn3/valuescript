@@ -1,0 +1,27 @@
+vs-record 1
+name eve.flat.sister/register-flat-rep-hook!
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:ec44cbf72780bf11674c781e022ed8a8cd501c1fcf298c8158eba0d36b2cc72e 480
+module meta meta.wasm sha256:836e79daa40047d72af9de5846da9843e2c8987bf2370c76a4277c6a52c77cbc 1141 kind=0
+module fn fn.wasm sha256:5e4421898550de02b0bfd7ca698fefb245d43583a7e9bea539674a0c0bccb93a 396 kind=1 arity=65
+leaf meta 0 "eve.flat.sister/register-flat-rep-hook!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-flat-rep-hook!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Register the rep hook for flat values that are neither sisters\x0a   nor slab instances \xe2\x80\x94 eve.flat.freeze's FrozenValue, a\x0a   slab-resident flat handle: the chunk writer consults it\x0a   through this converter, and the hook answers the value's\x0a   CONTENT rep (the rep of the handle the frozen value wraps),\x0a   so packing a value that contains a frozen subtree packs the\x0a   subtree's content, not the frozen wrapper."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.sister/flat-rep-hook"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

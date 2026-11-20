@@ -1,0 +1,13 @@
+vs-record 1
+name eve.deftype.registry/type-id-base
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:bf63662e800ee5e30709ffbe6167c5a55f5e6915d37854cf288700cdaf8c4b59 23
+module value value.wasm sha256:ca1d45f5912869c993aa200cb91f9ab6322924bb565c290a3023d6cddbcef3c3 472 kind=2
+module meta meta.wasm sha256:52eb2f9cfdd93076aa97a35c8b211d823fbd6377fe7ec3c406eeb076d7f560f1 498 kind=0
+leaf value 0 "eve.deftype.registry/type-id-base"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype.registry/type-id-base"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

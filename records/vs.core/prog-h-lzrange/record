@@ -1,16 +1,16 @@
 vs-record 1
 name vs.core/prog-h-lzrange
 source src/vs/core.vs
-span sha256:3bbaf73338d441fc5442e2d6405fa6f7a266125b4551f1b149e85565f6b5212c 326
-module fn fn.wasm sha256:12253b693a57f3302a5be637be634bb07661bb5a5ff8d51a2346e044518d5312 1481 kind=1
+span sha256:535ada2a58e8e7d8ef13354bf8b905682f8c4936d2ede96823d0bc276ad93228 352
+order 1112
+module fn fn.wasm sha256:868e20d10495c7edb59a72076c7285e7ed5c18d45060de5623af32663cf24e1f 1702 kind=1
 module clo-efbafaa6b44cb1df clo-efbafaa6b44cb1df.wasm sha256:ed52e0ce7004148e9d6a7297a91ad36d21bfb293ec4a5e0a55e534a20a2e9f16 359 kind=1 cid=clo-efbafaa6b44cb1df capc=4 argc=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "identity"
 leaf fn 2 "clo-efbafaa6b44cb1df"
-leaf fn 3 "clojure.lang.LongRange"
-leaf fn 4 "vs.core/lazy-seq-named"
-leaf fn 5 "vs.core/frame-create"
+leaf fn 3 "vs.core/prog-h-range-seq"
+leaf fn 4 "vs.core/frame-create"
 leaf clo-efbafaa6b44cb1df 0 "vs.core/prog-h-lzrange"
 inline vs.core/prog-h-lzc
 layout value
-minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

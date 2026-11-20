@@ -2,9 +2,10 @@ vs-record 1
 name vs.ir/-ir-hex32
 source src/vs/ir.vs
 span sha256:ce47ed8ee9950dd417a2049554503cf8515e0f62b2fc11ea31032fda4a7cc5a5 180
+order 105
 module fn fn.wasm sha256:0b98288d9e4bad2404e6b2926f24d213d7ad37b0aa6569633ab9929fb4ee58a1 549 kind=1
 leaf fn 0 ""
 leaf fn 1 "vs.ir/-ir-hex-digit"
 leaf fn 2 "str"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

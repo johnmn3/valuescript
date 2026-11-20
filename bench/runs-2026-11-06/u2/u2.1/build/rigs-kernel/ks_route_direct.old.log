@@ -1,0 +1,22 @@
+KS-ROUTE-DIRECT kernel /home/user/atom.broker/vs/src/vs/kernel/wasm/kernel.wasm sha256 66390dd728ff6593 · no vars module
+PASS OPS the kernel exports ks_atomic_store64 / ks_atomic_add32
+PASS OPS add32 OFF answers the old value; memory holds the sum  [(15,)]
+PASS OPS store64 OFF: memory holds the i64; ks_atomic_load64 reads it
+PASS OPS ks_enable over the populated slab
+PASS OPS add32 ON answers the old plaintext 15 and adds in the plaintext domain (20); memory is ciphertext  [(15, 20, '0x6ef036e8')]
+PASS OPS store64 ON: ks_atomic_load64 and the lowered ks_load64 both read it; memory is ciphertext  [0xdc4b26b86a05b3f0]
+PASS OPS cas64 ON over a store64'd word swaps in the plaintext domain
+PASS OPS ks_disable
+PASS OPS off again: memory holds the plaintext 20 and the i64  [(20, '0xfedcba987654321')]
+PASS E-FLIP ec_first (take 2 (cons 5 (7))) OFF
+PASS E-FLIP ks_enable over the populated slab
+PASS E-FLIP ec_first of the same LAZY after the flip  [5]
+PASS E-BORN header cell 0 = 0 before the enable: an empty slab  [0]
+PASS E-BORN ks_enable over the empty slab
+PASS E-BORN ec_first of a LAZY made and forced ON  [5]
+PASS E-BORN ec_first again (the published cell)  [5]
+PASS E-OFF ks_enable
+PASS E-OFF ec_first forced ON
+PASS E-OFF ks_disable over the populated slab
+PASS E-OFF ec_first of the same LAZY after the disable  [5]
+KS-ROUTE-DIRECT: 20 passed, 0 failed (kernel.wasm)

@@ -1,0 +1,27 @@
+vs-record 1
+name vs.macros/-agg-combine
+source src/vs/macros.vs
+span sha256:2a28db4df853f298fe584e013b352caa2b664b80f1184be3c48dd6ff91b7dc43 421
+order 462
+module fn fn.wasm sha256:0e04c92df25ebd695e4afda83c15ca8ccbd8665b606c13d4a099d4fc2cd0f174 3203 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "min"
+leaf fn 3 "+"
+leaf fn 4 "max"
+leaf fn 5 "unchecked-add"
+leaf fn 6 "bit-or"
+leaf fn 7 "bit-and"
+leaf fn 8 "clojure.core"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.kernel-collections/reader_accum_new"
+leaf fn 11 "vs.kernel-collections/reader_accum_push"
+leaf fn 12 "vs.form-runtime/isVector"
+leaf fn 13 "vs.form-runtime/isList"
+leaf fn 14 "vs.form-runtime/formCount"
+leaf fn 15 "vs.form-runtime/makeList"
+inline vs.macros/-core-sym
+inline vs.macros/-list3
+inline vs.macros/-val-eq
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

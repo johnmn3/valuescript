@@ -1,0 +1,38 @@
+vs-record 1
+name eve.list/read-node-next
+source vendor/eve/src/eve/list.cljc
+span sha256:bf0cddf0cd11bd46d2aa4ddc6ab40197f89f082744b77e44539f776da90bdb5c 130
+module meta meta.wasm sha256:004ab12df1f0e793ac8fdbddf6fdda2370014a7d107b4652582f8b87caedaca3 761 kind=0
+module fn fn.wasm sha256:6097c832699c19a4e1e40cf3f2cdd1fa33b875ce7db1d585274cc033a5b31645 2368 kind=1 arity=66
+leaf meta 0 "eve.list/read-node-next"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.list"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-node-next"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Read the next pointer from a list node."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01node-off"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.list/NODE_NEXT_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "number?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-zero?"
+leaf fn 9 "mmap/load-i32"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 11 "vs.core/num-ushr"
+inline eve.slab-io/read-i32
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

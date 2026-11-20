@@ -2,6 +2,7 @@
  *
  *   vs-embed [--winch] [--cwasm <file>] --dir <host>::<guest> <image.wasm> <argv…>   run an image, serve the loader
  *   vs-embed bench [--winch]                                                         the engine microbench (ABI §8)
+ *   vs-embed mesh <module.threads.wasm> [--workers N] [-- args…]                     the worker mesh (mesh.c)
  *   vs-embed --repl --exec-load abi --dir <h>::/ <dev image> session exec lazy print session.vs
  *                    the plain REPL over THE SESSION (repl_loop below; model-migration U2.4)
  *   vs-embed --cli [--cwasm <file>] --dir <h>::<g> [--dir …] [--env N=V …] [-W <flag> …] <image.wasm> <argv…>
@@ -61,10 +62,7 @@
 
 #define WASM_STACK (64u << 20)            /* the CLI's -W max-wasm-stack=67108864 */
 #define THREAD_STACK (512u << 20)         /* wasm runs on the host thread's stack: it must hold WASM_STACK */
-/* MAXREC was 4096. MEASURED 2026-11-17: the session compile of the cohost boot program (the Java libraries, cohost and
- * the REPL engine in one prelude) loaded its 4,096th record 25 minutes in and then stood still — no row named the
- * limit — until the caller's two-hour bound. 65,536 records: 1 MB of instance slots a thread. */
-#define MAXREC 65536
+#define MAXREC 16384   /* a session's records: eve's vendored closure installed (6,180) and a program's own (EVE-IN-LANDING-PLAN E4); the session's inclusion bitset (boot.vs ses_exec, 2,048 B) holds 16,384 */
 #define MAXTHR 16
 #define MAXARG 16
 
@@ -160,6 +158,9 @@ static void make_engine(int winch, int exceptions) {
   wasmtime_config_async_stack_size_set(c, 2 * (size_t)WASM_STACK);
   if (no_signals()) wasmtime_config_signals_based_traps_set(c, false);
   if (winch) wasmtime_config_strategy_set(c, WASMTIME_STRATEGY_WINCH);
+  /* VS_MESH_PROFILER=perfmap (as vs/term/hosts/wasmtime/vs-mesh): /tmp/perf-<pid>.map names the JIT frames for perf */
+  if (getenv("VS_MESH_PROFILER") && !strcmp(getenv("VS_MESH_PROFILER"), "perfmap"))
+    wasmtime_config_profiler_set(c, WASMTIME_PROFILING_STRATEGY_PERFMAP);
   engine = wasm_engine_new_with_config(c);
 }
 static uint8_t *read_file(const char *path, size_t *n) {
@@ -691,7 +692,7 @@ static void load_on(thr_t *th, wasmtime_context_t *cx, wasmtime_caller_t *caller
    * 2))` ran its thunk record clo-22052bd8662c72e2 at load — `L 21 0 23 … 0:ran-trapped thrown Wasm exception … text=P`
    * (the ex-info map's bytes read as a string) — where d21.rec names record 23 kind 1. Only the parameter count is read
    * when no stream names the record (the window: kind -1). A kernel record is held, never run (U4.4b item 4). */
-  if (recs[ri].nparams == 0 && recs[ri].kind != 1 && th->tid == 0 && !recs[ri].kernel) {
+  if (recs[ri].nparams == 0 && recs[ri].kind != 1 && recs[ri].kind != 5 && th->tid == 0 && !recs[ri].kernel) {
     wasmtime_func_t f;
     get_entry(cx, &th->inst[ri], &f);
     wasmtime_val_t res[1];
@@ -958,7 +959,8 @@ static char *serve_frame(wasmtime_context_t *cx, wasmtime_caller_t *caller, char
     last_form_ran = 0;
     for (int pass = 0; pass < 2; pass++)
       for (int j = 0; j < cnt; j++) {
-        if ((kinds[j] == 1) != (pass == 0) && kinds[j] >= 0) continue;
+        /* kind 5 (EVE-IN-LANDING-PLAN E4): a fn definition whose last param is a packed rest — a fn definition here */
+        if ((kinds[j] == 1 || kinds[j] == 5) != (pass == 0) && kinds[j] >= 0) continue;
         if (kinds[j] < 0 && pass == 0) continue;
         char *w = NULL;
         int ri = rec_compile(ks[j], &w);
@@ -1321,13 +1323,6 @@ static void *session_main(void *arg) {
   if (err) {
     if (!wasmtime_error_exit_status(err, &code)) { char *m = msg_of(err, NULL); fprintf(stderr, "vs-embed: image: %s\n", m); code = 1; }
   } else if (trap) {
-    if (getenv("VS_EMBED_TRAP_TRACE")) {       /* the whole trap message: wasmtime's backtrace under the one line */
-      wasm_byte_vec_t full = {0};
-      wasm_trap_message(trap, &full);
-      fprintf(stderr, "vs-embed: trap trace:\n%.*s\n", (int)full.size, full.data ? full.data : "");
-      if (full.data) wasm_byte_vec_delete(&full);
-      if (shm) fprintf(stderr, "vs-embed: memory at the trap: %llu pages\n", (unsigned long long)wasmtime_sharedmemory_size(shm));
-    }
     char *m = msg_of(NULL, trap);
     fprintf(stderr, "vs-embed: image trapped: %s\n", m);
     /* VS_EMBED_TRAP_TRACE=1: the trap's frames, innermost first — `T <depth> <func index> <module offset>` — read
@@ -1336,8 +1331,16 @@ static void *session_main(void *arg) {
     if (tt && tt[0] == '1') {
       wasm_frame_vec_t fr;
       wasm_trap_trace(trap, &fr);
-      for (size_t i = 0; i < fr.size && i < 64; i++)
-        fprintf(stderr, "vs-embed: T %zu %u %zu\n", i, wasm_frame_func_index(fr.data[i]), wasm_frame_module_offset(fr.data[i]));
+      /* … each with the names wasmtime holds for it, `<module name> <func name>` (`-` for none): a session's frames
+         are in the record modules it loaded, whose own name sections name them where the image's .names cannot
+         (EVE-IN-LANDING-PLAN E1: a session fault was located only by its last V row before) */
+      for (size_t i = 0; i < fr.size && i < 64; i++) {
+        const wasm_name_t *mn = wasmtime_frame_module_name(fr.data[i]), *fn = wasmtime_frame_func_name(fr.data[i]);
+        fprintf(stderr, "vs-embed: T %zu %u %zu %.*s %.*s\n", i, wasm_frame_func_index(fr.data[i]),
+                wasm_frame_module_offset(fr.data[i]),
+                mn && mn->size ? (int)mn->size : 1, mn && mn->size ? mn->data : "-",
+                fn && fn->size ? (int)fn->size : 1, fn && fn->size ? fn->data : "-");
+      }
       wasm_frame_vec_delete(&fr);
       /* … and the memory's state at the trap: `M <pages> <region counter>` — the size in 64 KiB pages and the
          allocator's region counter (alloc.vs REGION_CTR_OFF, the word at 0: regions claimed, 1 MB each, refused past
@@ -1821,8 +1824,13 @@ static int run_image(int argc, char **argv, const char *dir, const char *cwasm) 
 
 static const char *symtab_path;
 int bench_main_with(wasm_engine_t *engine);   /* bench.c: the engine microbench */
+int mesh_main_with(wasm_engine_t *engine, int argc, char **argv);   /* mesh.c: `vs-embed mesh`, the worker mesh */
 
 int main(int argc, char **argv) {
+  if (argc > 1 && !strcmp(argv[1], "mesh")) {   /* the worker mesh (mesh.c): its own argument shape after the verb */
+    make_engine(0, 1);
+    return mesh_main_with(engine, argc - 1, argv + 1);
+  }
   int winch = 0, i = 1;
   const char *dir = NULL, *cwasm = NULL;
   int bench = argc > 1 && !strcmp(argv[1], "bench");

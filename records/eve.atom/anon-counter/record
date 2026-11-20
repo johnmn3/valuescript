@@ -1,0 +1,23 @@
+vs-record 1
+name eve.atom/anon-counter
+source vendor/eve/src/eve/atom.cljc
+span sha256:c993fde6d53eceb9550fec2d76c6448904207a64c697c0750437d6946a7aab09 52
+module value value.wasm sha256:e446385e1ff824f12db9bbca568210f5e28dbb0653d08576d70a2360cee38203 473 kind=2
+module meta meta.wasm sha256:559d31985231d7a32f38074542716ed7ff38678439657c5d9f4eda203b0cccca 690 kind=0
+leaf value 0 "eve.atom/anon-counter"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/anon-counter"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01anon-counter"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

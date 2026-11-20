@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/lit-typed-fields
+source src/vs/analyzer.vs
+span sha256:b5d6f45e5ec80e1546a5c31670119d6e3dc7bcd528afdaabe73e6d9b27c703cb 1954
+order 99
+module fn fn.wasm sha256:5f4306759db5b760bbf148f4eda2857cf714e232b66e3d50349c01124009f18d 2147 kind=1
+leaf fn 0 "vs.analyzer/leg-fields"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "vs.analyzer/lit-hints-of"
+leaf fn 10 "vs.macros/-leg-layout"
+layout value
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

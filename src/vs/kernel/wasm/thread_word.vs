@@ -85,4 +85,57 @@
        (wasm/if (wasm/= k 0) (wasm/global-set ThreadUnsafe_THW_MEMO_BDM t)
          (wasm/if (wasm/= k 1) (wasm/global-set ThreadUnsafe_THW_MEMO_DBL t)
            (wasm/if (wasm/= k 2) (wasm/global-set ThreadUnsafe_THW_MEMO_LNG t) (wasm/global-set ThreadUnsafe_THW_MEMO_FNV t)))))
+
+     ;; THE PERSISTENT SCRATCH'S PER-THREAD STATE (c-speed U2.1 K6e; PLAN.md §2.A "Per-thread state",
+     ;; vs/bench/runs-2026-11-05/cspeed/PLAN.md:85-183): the vs.ThreadUnsafePscr rows' words — the head run (its first
+     ;; 64 KiB holds the out-of-band chain of up to 32 (base, size) runs: no run carries a link word), the current run,
+     ;; its bump TOP and END, the current FRAME (the table `open!` made last; every row traps unless handed this one),
+     ;; and the two counters `stats` answers (regions claimed, the peak of TOP − the run's base). Appended LAST — after
+     ;; every global and function above — so no existing global or function index moves. Rule 12's four clauses: (a)
+     ;; ThreadUnsafe_ globals of this instance, one instance per thread (rule 11), never published; (b) each is an
+     ;; address or a number, and the runs they name hold no value — no address in a run becomes a value word (the K5
+     ;; backstops trap one that would: eve.vs _pscr_backstop); (c) each starts at 0 (no run, no frame, nothing claimed)
+     ;; with the instance and is written before it is read; (d) the tally, the epoch and the free lists never learn of
+     ;; them — runs are kept for the instance's life, as the memo tables are, and `close!` restores TOP.
+     (wasm/global ThreadUnsafe_THW_PSCR_HEAD {:mut :i32} 0)      ;; the head run's base, 0 = no run claimed on this thread
+     (wasm/global ThreadUnsafe_THW_PSCR_RUN {:mut :i32} 0)       ;; the run the bump allocates from, 0 = none
+     (wasm/global ThreadUnsafe_THW_PSCR_TOP {:mut :i32} 0)       ;; its bump pointer
+     (wasm/global ThreadUnsafe_THW_PSCR_END {:mut :i32} 0)       ;; its end (the first byte past the run)
+     (wasm/global ThreadUnsafe_THW_PSCR_FRAME {:mut :i32} 0)     ;; the current frame's table, 0 = no frame open
+     (wasm/global ThreadUnsafe_THW_PSCR_REGIONS {:mut :i32} 0)   ;; stats: regions claimed on this thread
+     (wasm/global ThreadUnsafe_THW_PSCR_PEAK {:mut :i32} 0)      ;; stats: the peak of TOP − the run's base, in bytes
+     (wasm/global ThreadUnsafe_THW_PSCR_WINROWS {:mut :i32} 0)   ;; stats: rows landed through add-row-w! on this thread (Landing C, W3 C8) — appended last, as every word here
+
+     (wasm/defn thw_pscr_head {:export true} []
+       (wasm/global-get ThreadUnsafe_THW_PSCR_HEAD))
+     (wasm/defn thw_pscr_head_set {:export true :return :none} [b]
+       (wasm/global-set ThreadUnsafe_THW_PSCR_HEAD b))
+     (wasm/defn thw_pscr_run {:export true} []
+       (wasm/global-get ThreadUnsafe_THW_PSCR_RUN))
+     (wasm/defn thw_pscr_run_set {:export true :return :none} [b]
+       (wasm/global-set ThreadUnsafe_THW_PSCR_RUN b))
+     (wasm/defn thw_pscr_top {:export true} []
+       (wasm/global-get ThreadUnsafe_THW_PSCR_TOP))
+     (wasm/defn thw_pscr_top_set {:export true :return :none} [p]
+       (wasm/global-set ThreadUnsafe_THW_PSCR_TOP p))
+     (wasm/defn thw_pscr_end {:export true} []
+       (wasm/global-get ThreadUnsafe_THW_PSCR_END))
+     (wasm/defn thw_pscr_end_set {:export true :return :none} [p]
+       (wasm/global-set ThreadUnsafe_THW_PSCR_END p))
+     (wasm/defn thw_pscr_frame {:export true} []
+       (wasm/global-get ThreadUnsafe_THW_PSCR_FRAME))
+     (wasm/defn thw_pscr_frame_set {:export true :return :none} [t]
+       (wasm/global-set ThreadUnsafe_THW_PSCR_FRAME t))
+     (wasm/defn thw_pscr_regions {:export true} []
+       (wasm/global-get ThreadUnsafe_THW_PSCR_REGIONS))
+     (wasm/defn thw_pscr_regions_set {:export true :return :none} [n]
+       (wasm/global-set ThreadUnsafe_THW_PSCR_REGIONS n))
+     (wasm/defn thw_pscr_peak {:export true} []
+       (wasm/global-get ThreadUnsafe_THW_PSCR_PEAK))
+     (wasm/defn thw_pscr_peak_set {:export true :return :none} [n]
+       (wasm/global-set ThreadUnsafe_THW_PSCR_PEAK n))
+     (wasm/defn thw_pscr_winrows {:export true} []
+       (wasm/global-get ThreadUnsafe_THW_PSCR_WINROWS))
+     (wasm/defn thw_pscr_winrows_set {:export true :return :none} [n]
+       (wasm/global-set ThreadUnsafe_THW_PSCR_WINROWS n))
    ])

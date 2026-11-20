@@ -1,0 +1,16 @@
+vs-record 1
+name eve.deftype.registry/claimed
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:72517537501201bfc439eae9e76345782022e852adcbe3a874a8a93abdd5a863 27
+module value value.wasm sha256:c79388a66d2fbe1256abd603761a5d2298f6324a639a050c66a498edc6f8cd27 626 kind=2
+module meta meta.wasm sha256:f6b8bb59ce352551432fc8ad50f87fea079a51c1ddfd69ff5da12e667103ad69 493 kind=0
+leaf value 0 "eve.deftype.registry/claimed"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-a06c1fcad04d8cd3"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype.registry/claimed"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

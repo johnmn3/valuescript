@@ -1,0 +1,7 @@
+deref
+form-nth
+nil?
+vs.analyzer/f1-step-kind
+vs.analyzer/f1-step-pure?
+vs.analyzer/f6-walk-ns
+vs.macros/defn-core

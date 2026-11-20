@@ -1,0 +1,40 @@
+vs-record 1
+name eve.net.ed25519/padd
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:50a332fc3b9696236b03b530c07bef2c5cf7277fdee0e92b3000905f853e5b71 399
+module meta meta.wasm sha256:44e2cfad0091bb3d3f8b91e0ca92acf7241154e1a5e54ec573fcf1e2028d6540 903 kind=0
+module fn fn.wasm sha256:8a22f55020123c9f024cef5923084131dfac1d3e3660ef663cf5fb3b44b68cf0 822 kind=1 arity=66
+leaf meta 0 "eve.net.ed25519/padd"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01padd"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "P + Q \xe2\x80\x94 the complete a = \xe2\x88\x921 formula (add-2008-hwcd-3), doubling included"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p0"
+leaf meta 12 "\x01p1"
+leaf meta 13 "\x01p2"
+leaf meta 14 "\x01p3"
+leaf meta 15 "\x01q0"
+leaf meta 16 "\x01q1"
+leaf meta 17 "\x01q2"
+leaf meta 18 "\x01q3"
+leaf meta 19 "list"
+leaf meta 20 "zipmap"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "lookup-value"
+leaf fn 3 "mapv"
+leaf fn 4 "eve.net.ed25519/fmul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "eve.net.ed25519/D2"
+inline eve.net.ed25519/fadd
+inline eve.net.ed25519/fsub
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,27 @@
+vs-record 1
+name clo-ddd9871f1f22c78f
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:6008f8bcba7c6393f97a64196b185fb3c15013ca25c2e77741f3d225a282e488 758
+order 1011297
+module clo-ddd9871f1f22c78f clo-ddd9871f1f22c78f.wasm sha256:42d11bcb065ffaa4ad9212a912c5a5e7c0035eab818e35fed20f5467b29340e1 1357 kind=1 cid=clo-ddd9871f1f22c78f capc=1 argc=1 arity=66
+leaf clo-ddd9871f1f22c78f 0 "java.lang.Throwable"
+leaf clo-ddd9871f1f22c78f 1 "vs.core/prog-h-catch?"
+leaf clo-ddd9871f1f22c78f 2 "pr-str"
+leaf clo-ddd9871f1f22c78f 3 "eve.encoding/-cell"
+leaf clo-ddd9871f1f22c78f 4 "lookup-value"
+leaf clo-ddd9871f1f22c78f 5 "deref"
+leaf clo-ddd9871f1f22c78f 6 "eve.encoding/CELL_BYTES"
+leaf clo-ddd9871f1f22c78f 7 "mmap/reserve!"
+leaf clo-ddd9871f1f22c78f 8 "reset!"
+leaf clo-ddd9871f1f22c78f 9 "mmap/bytes!"
+leaf clo-ddd9871f1f22c78f 10 "byte-array"
+leaf clo-ddd9871f1f22c78f 11 "vs.core/rt-lng-bits"
+leaf clo-ddd9871f1f22c78f 12 "vs.core/num-lt"
+leaf clo-ddd9871f1f22c78f 13 "vs.core/num-add"
+leaf clo-ddd9871f1f22c78f 14 "mmap/u8"
+leaf clo-ddd9871f1f22c78f 15 "vs.core/num-ubyte"
+leaf clo-ddd9871f1f22c78f 16 "aset"
+leaf clo-ddd9871f1f22c78f 17 "vs.core/num-inc"
+leaf clo-ddd9871f1f22c78f 18 "throw-error"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

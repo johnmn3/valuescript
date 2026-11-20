@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype.registry/primitive-types
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:f856601051f2c4db06f63e6831289f0b94fb2a76a670ae506ea3c136d0a30eda 87
+module value value.wasm sha256:c390814fd9496a02bec39b187735d0cf06a11e8b06bae0c65e589da95ee17046 626 kind=2
+module meta meta.wasm sha256:b59a3e071e552ff7204e0276902ed292c0ab06a62b6700d0d15318f8503e9a13 501 kind=0
+leaf value 0 "eve.deftype.registry/primitive-types"
+leaf value 1 "\x02:int8"
+leaf value 2 "\x02:uint8"
+leaf value 3 "\x02:int16"
+leaf value 4 "\x02:uint16"
+leaf value 5 "\x02:int32"
+leaf value 6 "\x02:uint32"
+leaf value 7 "\x02:float32"
+leaf value 8 "\x02:float64"
+leaf value 9 "set"
+leaf value 10 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype.registry/primitive-types"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

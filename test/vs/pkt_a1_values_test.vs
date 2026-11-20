@@ -129,7 +129,14 @@
   (is (= 2 (count {\a 1 "a" 2})))
   (is (= 1 (get {\a 1} \a)))
   (is (nil? (get {\a 1} "a")))
-  (is (= 120 (hash \x)))
+  ;; a char hashes as a char — eve's CHAR leaf, not the one-char string's. Clojure's hash VALUE (Character.hashCode,
+  ;; (hash \x) 120) is not kept: Merkle Phase 2's ruled clean break, Q6 "no Murmur value preserved"
+  ;; (docs/port-gap-closure/coordination/reports/merkle-phase2-report-2026-10-25.md: "(hash \a) is the fold of the CHAR
+  ;; leaf (-1221631978), not the code point 97", proved three ways there). This row pinned 120 from 2026-10-22, before
+  ;; the break (D68: -1202782450 on pairs c0ed2a39 and 756da5f9)
+  (is (= -1221631978 (hash \a)))
+  (is (not= (hash \x) (hash "x")))
+  (is (= (hash \x) (hash (first "x"))))
   (is (neg? (compare \a \b)))
   (is (= [\a \b \c] (sort [\c \a \b])))
   (is (= :x (case \b \a :y \b :x :z)))
@@ -174,8 +181,11 @@
   (is (.startsWith "-ab" \-))
   (is (.endsWith "ab-" \-))
   (is (= 1 (.indexOf "aéb" \é)))
-  (testing "a byte index pairs with the byte view, a char index with the char view"
-    (is (= 2 (.indexOf "é-b" "-")))
+  (testing "a char index pairs with the char view (D69: the 2-arg dot forms count chars, as Clojure)"
+    ;; this block pinned 2 — the host leg's BYTE index — until D69 routed a string receiver's 2-arg
+    ;; .indexOf / .lastIndexOf to vs.core's char helpers (prog-h-jindex-of / prog-h-jlast-index-of)
+    (is (= 1 (.indexOf "é-b" "-")))
+    (is (= 1 (.lastIndexOf "é-b" "-")))
     (is (= "-b" (.substring "é-b" (.indexOf "é-b" "-"))))
     (is (= "-b" (subs "é-b" (cs/index-of "é-b" "-"))))))
 

@@ -8,7 +8,7 @@ vs-pos 1 relative
 779 2 5 3 20 65
 781 2 8 13 8 57
 794 2 5 3 20 65
-796 2 -177 64 -177 93
+796 2 9 14 9 113
 811 2 5 3 20 65
 813 2 10 14 20 38
 828 2 10 45 10 124
@@ -62,29 +62,29 @@ vs-pos 1 relative
 2341 0 0 0 0 0
 == clo-60834d496ee833d2
 vs-pos 1 relative
-362 2 18 86 18 111 vs.wasm.backend/d-host-operand
-387 2 19 70 19 95 vs.wasm.backend/d-host-operand
-392 2 16 103 16 128 vs.wasm.backend/d-host-operand
-399 2 16 77 16 102 vs.wasm.backend/d-host-operand
-404 0 0 0 0 0
-438 2 16 41 16 62
-525 2 14 58 14 83 vs.wasm.backend/d-host-operand
-547 2 18 35 19 97
-556 2 18 57 18 112
-558 2 14 58 14 83 vs.wasm.backend/d-host-operand
-578 2 16 41 16 62
-579 0 0 0 0 0
+334 2 18 57 18 112
+344 2 19 70 19 95 vs.wasm.backend/d-host-operand
+346 2 18 86 18 111 vs.wasm.backend/d-host-operand
+356 2 19 70 19 95 vs.wasm.backend/d-host-operand
+357 2 18 57 18 112
+362 2 16 103 16 128 vs.wasm.backend/d-host-operand
+367 2 16 77 16 102 vs.wasm.backend/d-host-operand
+374 2 18 57 18 112
+448 2 16 63 16 129
+466 2 16 41 16 62
+518 2 16 63 16 129
+519 2 18 57 18 112
+525 2 13 74 13 99 vs.wasm.backend/d-host-operand
+547 2 14 58 14 83 vs.wasm.backend/d-host-operand
+558 2 18 57 18 112
+583 0 0 0 0 0
 == clo-f349f361b2145168
 vs-pos 1 relative
-346 2 18 35 19 97
-362 2 14 58 14 83 vs.wasm.backend/d-host-operand
-366 2 18 35 19 97
-380 2 16 41 16 62
-400 2 17 110 17 136
-482 2 16 41 16 62
-484 2 13 74 13 99 vs.wasm.backend/d-host-operand
-723 2 16 41 16 62
-807 2 18 35 19 97
-909 0 0 0 0 0
-925 2 16 63 16 129
-929 0 0 0 0 0
+351 2 16 41 16 62
+380 0 0 0 0 0
+382 2 17 83 17 109
+389 0 0 0 0 0
+400 2 18 35 19 97
+727 0 0 0 0 0
+943 2 19 41 19 96
+1370 0 0 0 0 0

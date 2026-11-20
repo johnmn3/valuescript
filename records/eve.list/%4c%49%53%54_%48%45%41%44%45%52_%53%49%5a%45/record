@@ -1,0 +1,22 @@
+vs-record 1
+name eve.list/LIST_HEADER_SIZE
+source vendor/eve/src/eve/list.cljc
+span sha256:15ad8b277d76f39707ef2a4c3d7ce049c6e7d1b18a029bb4bbb5521a3c08baa5 33
+module value value.wasm sha256:76e20117dff384aab6bb54eb35fbc9c8741e588416b3a99007bc51d3655e76f0 463 kind=2
+module meta meta.wasm sha256:4d8acf552417ac917a2641135049b4829a941cc2dc88be2ac2fee9c723bebd6d 696 kind=0
+leaf value 0 "eve.list/LIST_HEADER_SIZE"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.list/LIST_HEADER_SIZE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.list"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01LIST_HEADER_SIZE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

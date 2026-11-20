@@ -1,0 +1,17 @@
+clojure.core/list
+clojure.core/merge
+clojure.core/with-meta
+eve.deftype-proto.coalesc/DESC_LOCK_OWNER
+eve.deftype-proto.coalesc/RUNG_FIELD_MASK
+eve.deftype-proto.coalesc/RUNG_FIELD_SHIFT
+eve.deftype-proto.coalesc/desc-load
+eve.host/long
+vs.core/num-band
+vs.core/num-long
+vs.core/num-shr
+vs.core/num-ulong
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

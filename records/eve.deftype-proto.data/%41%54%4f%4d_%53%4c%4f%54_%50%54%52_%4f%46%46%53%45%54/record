@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.data/ATOM_SLOT_PTR_OFFSET
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:825131cebaeff644440bd608634cd26c77c4e9aa03699c25d8c1af1b9c7f54d4 36
+module value value.wasm sha256:61ef069e44234832066f7a646d91e14870cdbb8e7c67486666ce43b187da6656 481 kind=2
+module meta meta.wasm sha256:3580836db9dff98c3acac89d397f2c63bfcd6de2c6dc7a10d92db9bc90a09e50 732 kind=0
+leaf value 0 "eve.deftype-proto.data/ATOM_SLOT_PTR_OFFSET"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/ATOM_SLOT_PTR_OFFSET"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ATOM_SLOT_PTR_OFFSET"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

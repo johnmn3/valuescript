@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/extend-protocol-core
 source src/vs/macros.vs
 span sha256:95531cbacee4d37eac70cd727b05d6d5819f75d7e0f822edf3a2e3325e79129c 1235
+order 191
 module fn fn.wasm sha256:5deae91ada55d39e62ae3dbbb1be2f4bbaa1c1fd1a677026ad983b0c16548e51 4970 kind=1
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "extend-protocol requires a protocol name"
@@ -34,4 +35,4 @@ inline vs.macros/-vec2
 inline vs.macros/-vec3
 inline vs.macros/arr-push
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

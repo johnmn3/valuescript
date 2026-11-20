@@ -1,0 +1,8 @@
+=
+vs.core/frame-slot-int
+vs.core/frame-slot-offset
+vs.core/num-long
+vs.core/prog-h-gen-kind
+vs.core/rt-vcount
+vs.core/rt-vec?
+vs.macros/defn-core

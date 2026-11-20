@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog-h-edn-dispatch
 source src/vs/core.vs
 span sha256:0688ae18b1000b6263b74c74dbf55ea565a9a47a7f34d05d4825c2d7c83199f4 1535
-module fn fn.wasm sha256:b1267e18880a6dc65b7d1308ef0ecbb55ef7327ac574668a16fc614c20917d2b 3427 kind=1
+order 2361
+module fn fn.wasm sha256:63487c5ea5242df13e7f4ad1d0949c3cefa2dd0c7dc1d9d0ebe403641e55fbd8 3834 kind=1
 leaf fn 0 "vs.core/rt-vec-in?"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "values-equal"
@@ -31,15 +32,20 @@ leaf fn 24 "vs.core/rt-dbl-bits"
 leaf fn 25 "-Inf"
 leaf fn 26 "NaN"
 leaf fn 27 "Unknown symbolic value: ##"
-leaf fn 28 "vs.core/prog-h-str1"
-leaf fn 29 "vs.core/rt-scat"
-leaf fn 30 "less-or-equal"
-leaf fn 31 "vs.core/prog-h-edn-tagged"
-leaf fn 32 "No dispatch macro for: "
-leaf fn 33 "vs.core/rt-char-of-code"
+leaf fn 28 "vs.core/rt-text?"
+leaf fn 29 "vs.core/rt-num?"
+leaf fn 30 "vs.core/rt-str1"
+leaf fn 31 "vs.core/deferred-text?"
+leaf fn 32 "vs.core/materialise-text!"
+leaf fn 33 "vs.core/prog-h-str1"
+leaf fn 34 "vs.core/rt-scat"
+leaf fn 35 "less-or-equal"
+leaf fn 36 "vs.core/prog-h-edn-tagged"
+leaf fn 37 "No dispatch macro for: "
+leaf fn 38 "vs.core/rt-char-of-code"
 inline vs.core/prog--str--1
 inline vs.core/prog--vector--3
 inline vs.core/prog-h-edn-at
 inline vs.core/prog-h-edn-err
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

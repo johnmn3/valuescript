@@ -1,0 +1,45 @@
+vs-record 1
+name vaeve.deftype-proto.macros/host-deftype
+source vendor/eve/src/eve/deftype_proto/macros.cljc
+span sha256:2274459287e68d5d6204d50073110af5542bc20d25f98bebe41aa006156854fb 1485
+module meta meta.wasm sha256:8886f86d2dcd1754a4515d758e1ca509f85d3c05aa13323048ab9a0fb156cf3b 561 kind=0
+module meta.1 meta.1.wasm sha256:cf5b239c1533ef21e2301ca6c5d89206dc3b8ce9ff3e6e684c63fa9c4d66c6f2 2019 kind=0
+module meta.2 meta.2.wasm sha256:8886f86d2dcd1754a4515d758e1ca509f85d3c05aa13323048ab9a0fb156cf3b 561 kind=0
+module meta.3 meta.3.wasm sha256:37b5af611568b42b3547d4df40830f34bccd92b623c423cb73af1791bc855d19 472 kind=0
+leaf meta 0 "\x01vaeve.deftype-proto.macros/host-deftype"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "cons"
+leaf meta 4 "make-arity-fn"
+leaf meta.1 0 "eve.deftype-proto.macros/host-deftype"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.deftype-proto.macros"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01host-deftype"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01type-name"
+leaf meta.1 10 "\x01fields"
+leaf meta.1 11 "\x01&"
+leaf meta.1 12 "\x01body"
+leaf meta.1 13 "list"
+leaf meta.1 14 "\x02:doc"
+leaf meta.1 15 "A plain (not slab-backed) type, written with the CLJ/JVM API \xe2\x80\x94\x0a   the standard for core types across all CLJC Eve (John, Nov 14\x0a   2026): clojure.lang.* protocol heads and method names, the CLJ\x0a   field spellings (^:volatile-mutable, ^:unsynchronized-mutable).\x0a   Per-host name realization stays in the host's eve.types adapter\x0a   and eve.deftype-proto.vocab, where it already lives; this macro\x0a   adds no name language of its own.\x0a\x0a   The type's print implementation \xe2\x80\x94 an IPrintWithWriter section in\x0a   the body (the print spelling Eve's type bodies carry), or the\x0a   type-io declaration's :print \xe2\x80\x94 is realized as the type's\x0a   print-method by the host's adapter (plan \xc2\xa76, G3 \xe2\x80\x94 the R0\x0a   extension; a verbatim realization cannot derive it, which is\x0a   what stopped Lane B's print-carrying callers).\x0a\x0a   An options map may precede the protocol impls \xe2\x80\x94 the type-io\x0a   declaration ({:tag :read :print}, eve.deftype-proto.type-io): a\x0a   tagged reader is registered for the type, and a field-map printer\x0a   is generated unless the body supplies IPrintWithWriter. This is\x0a   the same machinery eve.deftype's macros consume (plan \xc2\xa78, R0)."
+leaf meta.1 16 "zipmap"
+leaf meta.1 17 "merge"
+leaf meta.1 18 "\x02:macro"
+leaf meta.1 19 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "\x01vaeve.deftype-proto.macros/host-deftype"
+leaf meta.2 1 "make-fn-value"
+leaf meta.2 2 "make-variadic-fn"
+leaf meta.2 3 "cons"
+leaf meta.2 4 "make-arity-fn"
+leaf meta.3 0 "eve.deftype-proto.macros/host-deftype"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+inline eve.deftype-proto.vocab/parse-protocol-impls
+inline eve.deftype.registry/registration-form
+inline eve.types/host-type
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

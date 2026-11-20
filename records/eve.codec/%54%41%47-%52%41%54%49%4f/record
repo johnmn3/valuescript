@@ -1,0 +1,24 @@
+vs-record 1
+name eve.codec/TAG-RATIO
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:aba390070c9e2faced1f172cb167f4774af9a4ebb2b4b6985e679bb10a54406f 64
+module value value.wasm sha256:3472a2e389059b7b7730f47fffd4f5f58e328b55b9dc8bcde1c211dd8bb9bf58 484 kind=2
+module meta meta.wasm sha256:4c47ebd862eae3ac9b457aadb68c449e3dba314def54aedd8cbe86a59b04ac1e 709 kind=0
+leaf value 0 "eve.codec/TAG-RATIO"
+leaf value 1 "vs.core/num-ubyte"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.codec/TAG-RATIO"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01TAG-RATIO"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "\x02:private"
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

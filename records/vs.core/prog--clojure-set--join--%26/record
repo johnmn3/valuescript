@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog--clojure-set--join--&
 source src/vs/core.vs
 span sha256:7ecadea55d21df547f89e73703a7bf2ab179bc4e00848e66317ac233b2859a83 1487
-module fn fn.wasm sha256:33d9d7c9588b37ae072a62a07321f4a1daefd7f22ae8d7d5db68bf37d617500a 4831 kind=1
+order 2322
+module fn fn.wasm sha256:d8f901725eb899b8b5521bb7eb9a893e2feaaa58f355d2cee02d577a8ec74dfc 3988 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog--nth--3"
 leaf fn 2 "vs.core/rt-nil?"
@@ -16,38 +17,30 @@ leaf fn 9 "vs.core/rt-seqn"
 leaf fn 10 "less-or-equal"
 leaf fn 11 "vs.core/prog--seq"
 leaf fn 12 "vs.core/rt-setof"
-leaf fn 13 "vs.core/rt-map0"
-leaf fn 14 "vs.core/prog--first"
-leaf fn 15 "vs.core/prog--next"
-leaf fn 16 "vs.core/rt-set?"
-leaf fn 17 "java.lang.ClassCastException"
-leaf fn 18 "class "
-leaf fn 19 "vs.core/prog-h-class-name"
-leaf fn 20 "vs.core/rt-scat"
-leaf fn 21 " cannot be cast to class clojure.lang.Associative"
-leaf fn 22 "vs.core/prog-h-throwable"
-leaf fn 23 "throw-error"
-leaf fn 24 "vs.core/rt-passoc"
-leaf fn 25 "identity"
-leaf fn 26 "vs.core/rt-map-vals"
-leaf fn 27 "vs.core/rt-map-keys"
-leaf fn 28 "vs.core/rt-hof-len"
-leaf fn 29 "vs.core/rt-hof-at"
-leaf fn 30 "vs.core/prog--conj"
-leaf fn 31 "vs.core/prog-h-cset-filter"
-leaf fn 32 "vs.core/prog--clojure-set--index"
-leaf fn 33 "vs.core/prog-h-coll-select-keys"
-leaf fn 34 "vs.core/rt-meta-carry"
-leaf fn 35 "vs.core/prog--clojure-set--rename-keys"
-leaf fn 36 "vs.core/rt-text?"
-leaf fn 37 "vs.core/rt-str-char-at"
-leaf fn 38 "vs.core/-c2-get3"
-leaf fn 39 "vs.core/prog--merge--2"
-inline vs.core/prog--clojure-set--map-invert
+leaf fn 13 "vs.core/prog--clojure-set--map-invert"
+leaf fn 14 "vs.core/rt-map-vals"
+leaf fn 15 "vs.core/prog--first"
+leaf fn 16 "vs.core/rt-map-keys"
+leaf fn 17 "vs.core/prog--into"
+leaf fn 18 "vs.core/prog-h-cset-filter"
+leaf fn 19 "vs.core/prog--clojure-set--index"
+leaf fn 20 "vs.core/flat-promote"
+leaf fn 21 "vs.core/prog-h-coll-select-keys"
+leaf fn 22 "vs.core/rt-meta-carry"
+leaf fn 23 "vs.core/prog--clojure-set--rename-keys"
+leaf fn 24 "vs.core/rt-text?"
+leaf fn 25 "vs.core/rt-str-char-at"
+leaf fn 26 "clojure.lang.ILookup"
+leaf fn 27 "valAt"
+leaf fn 28 "vs.core/prog-h-iface-method"
+leaf fn 29 "vs.core/-c2-get3"
+leaf fn 30 "vs.core/rt-call3"
+leaf fn 31 "vs.core/prog--next"
+leaf fn 32 "vs.core/prog--merge--2"
+leaf fn 33 "vs.core/prog--conj"
 inline vs.core/prog--get--3
 inline vs.core/prog--hash-set--0
-inline vs.core/prog--into
 inline vs.core/prog--select-keys--2
 inline vs.core/prog-h-cset-count
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

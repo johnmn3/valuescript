@@ -2,9 +2,10 @@ vs-record 1
 name vs.jit.wasm-builder/f64-convert-i32-u
 source src/vs/jit/wasm_builder.vs
 span sha256:79b5d60676837c20362bbc58fc64ded40748436bae87baefb6edc0dd9118d447 64
+order 72
 module fn fn.wasm sha256:f2af777a3604e10ed677cbe558a5f147fbef6b0706501198e39b57065246c9af 418 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "\x02:ok"
 layout none
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

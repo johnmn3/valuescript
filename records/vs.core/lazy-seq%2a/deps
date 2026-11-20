@@ -1,6 +1,8 @@
+=
 vs.core/frame-create
 vs.core/frame-set-slot-int
 vs.core/frame-set-slot-offset
 vs.core/lazy-force
 vs.core/rt-atom-new
+vs.core/rt-u1-lazy-off
 vs.macros/defn-core

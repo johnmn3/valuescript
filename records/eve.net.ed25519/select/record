@@ -1,0 +1,32 @@
+vs-record 1
+name eve.net.ed25519/select
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:be9b39dbb763b4c6d323a1d3ffce536aa3fcd64ffc56779961a72cf1bd72d8ab 136
+module meta meta.wasm sha256:717e08e4a00cd7a9719ace21f2177ac55a345bf9d1ae9de0cb11bde99966f99e 786 kind=0
+module fn fn.wasm sha256:620b2ccbf377dbc1dcbe69690f20b9d0f01a158ed1472899ab890cecb85ce778 588 kind=1 arity=67
+module clo-aaca977e81f01512 clo-aaca977e81f01512.wasm sha256:1eff80cdb5e81f6bb95ddff9f3066a91d81a18bf961a97776213b37617df217f 566 kind=1 cid=clo-aaca977e81f01512 capc=1 argc=2 arity=67
+leaf meta 0 "eve.net.ed25519/select"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01select"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "x where b is 0, y where b is 1 \xe2\x80\x94 limb by limb, arithmetic"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01y"
+leaf meta 13 "\x01b"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-aaca977e81f01512"
+leaf fn 1 "mapv"
+leaf clo-aaca977e81f01512 0 "vs.core/num-sub"
+leaf clo-aaca977e81f01512 1 "vs.core/num-mul"
+leaf clo-aaca977e81f01512 2 "vs.core/num-add"
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

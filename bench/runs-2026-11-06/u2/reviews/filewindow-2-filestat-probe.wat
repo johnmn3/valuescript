@@ -1,0 +1,11 @@
+(module
+ (import "wasi_snapshot_preview1" "path_open" (func $po (param i32 i32 i32 i32 i32 i64 i64 i32 i32) (result i32)))
+ (import "wasi_snapshot_preview1" "fd_filestat_get" (func $fs (param i32 i32) (result i32)))
+ (import "wasi_snapshot_preview1" "fd_write" (func $fw (param i32 i32 i32 i32) (result i32)))
+ (memory (export "memory") 1)
+ (data (i32.const 0) "f.txt")
+ (func (export "_start")
+  (drop (call $po (i32.const 3) (i32.const 0) (i32.const 0) (i32.const 5) (i32.const 0) (i64.const 0x200006) (i64.const 0) (i32.const 0) (i32.const 16)))
+  (i32.store (i32.const 200) (call $fs (i32.load (i32.const 16)) (i32.const 128)))
+  (i32.store (i32.const 300) (i32.const 128)) (i32.store (i32.const 304) (i32.const 64))
+  (drop (call $fw (i32.const 1) (i32.const 300) (i32.const 1) (i32.const 400)))))

@@ -1,0 +1,69 @@
+vs-record 1
+name eve.flat.sister/read-primitive
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:be6181f6685d368176d43431f6187be74d467a41b9250fcd94b2b6e6e0e86480 854
+module meta meta.wasm sha256:64853e8f3ac4c4023b509595bff34c1ae020a95b8fd489fbde41af19af5c4bc6 937 kind=0
+module fn fn.wasm sha256:c378485cdf165bc3b2c3d03aec0a0329c6b86c8d1a7940280f0b6089de7d9411 17542 kind=1 arity=67
+leaf meta 0 "eve.flat.sister/read-primitive"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-primitive"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A primitive field's value, read as the persistent kind's own field\x0a   read of it answers (eve.deftype-proto/jvm-read-fn-for-type, at runtime)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01f"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:offset"
+leaf fn 1 "get"
+leaf fn 2 "\x02:type-hint"
+leaf fn 3 "int8"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "number?"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "mmap/i32"
+leaf fn 10 "mmap/u8"
+leaf fn 11 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 12 "vs.core/num-gt"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "uint8"
+leaf fn 15 "int16"
+leaf fn 16 "mmap/u16"
+leaf fn 17 "eve.deftype-proto.alloc/-sio-read-u16"
+leaf fn 18 "uint16"
+leaf fn 19 "int32"
+leaf fn 20 "vs.core/num-band"
+leaf fn 21 "vs.core/num-zero?"
+leaf fn 22 "mmap/load-i32"
+leaf fn 23 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 24 "uint32"
+leaf fn 25 "float32"
+leaf fn 26 "byte-array"
+leaf fn 27 "vs.core/num-ubyte"
+leaf fn 28 "aset"
+leaf fn 29 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 30 "eve.flat-io/chunk"
+leaf fn 31 "eve.flat-io/f32"
+leaf fn 32 "float"
+leaf fn 33 "float64"
+leaf fn 34 "vs.core/num-inc"
+leaf fn 35 "eve.flat-io/f64"
+leaf fn 36 "vs.core/num-ushr"
+inline eve.flat.sister/read-f32
+inline eve.flat.sister/read-f64
+inline eve.slab-io/read-i32
+inline eve.slab-io/read-u16
+inline eve.slab-io/read-u8
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

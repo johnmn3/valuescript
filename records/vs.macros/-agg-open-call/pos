@@ -1,0 +1,25 @@
+== fn
+vs-pos 1 relative
+349 2 2 77 2 96 vs.macros/-agg-pscr
+368 2 2 70 2 97 vs.macros/-acc1
+386 2 -244 41 -244 55 vs.macros/-acc-push
+388 2 3 70 3 86
+401 2 -244 41 -244 55 vs.macros/-acc-push
+403 2 -112 5 -112 24 vs.macros/-vec3
+414 2 2 48 5 87 vs.macros/-acc-push
+416 2 4 67 4 118
+434 2 4 59 5 86 vs.macros/-list3
+436 2 5 67 5 83
+449 2 4 59 5 86 vs.macros/-list3
+648 2 -91 33 -91 52 vs.macros/-val-eq
+660 2 4 59 5 86 vs.macros/-list3
+881 2 2 48 5 87 vs.macros/-acc-push
+894 2 2 37 6 50 vs.macros/-acc-push
+909 2 2 26 7 54 vs.macros/-acc-push
+911 2 7 37 7 53
+924 2 2 26 7 54 vs.macros/-acc-push
+937 2 2 15 8 43 vs.macros/-acc-push
+939 2 8 26 8 42
+952 2 2 15 8 43 vs.macros/-acc-push
+965 2 2 3 8 44 vs.macros/-make-list
+1359 0 0 0 0 0

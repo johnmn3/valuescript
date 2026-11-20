@@ -134,7 +134,74 @@
          (wasm/when (wasm/< n 0) (wasm/return n))
          (tally_reg_settle n (wasm/atomic-rmw-cas :i32 (wasm/global-get STRING_INTERN_ROOT) 0 n))))
 
+     ;; BOOTINTERN (box 2026-11-16): the boot batch (module docstring of specs/fold-fix/pair11/apply_bootintern.py).
+     ;; SI_STATE 0 this thread never tried · 1 a batch is open · 2 no batch for the rest of the run
+     (wasm/global ThreadUnsafe_SI_STATE {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_SI_BATCH {:mut :i32} 0)   ;; the open batch's transient root (0: none)
+     (wasm/global ThreadUnsafe_SI_BASE {:mut :i32} 0)    ;; the table root it was opened over (the close CAS's old)
      (wasm/defn string_intern [src_off len]
+       (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_SI_STATE)) (wasm/drop (string_intern_batch_open)))
+       (wasm/when (wasm/global-get ThreadUnsafe_SI_BATCH) (wasm/return (string_intern_b src_off len)))
+       (string_intern_p src_off len))
+     ;; one try per thread per run, on the main thread (alloc id 1: _start's own stamp; a mesh worker's is 2..N+1)
+     (wasm/defn- string_intern_batch_open []
+       (wasm/let [a :- :i32 0
+               root :- :i32 0
+               t :- :i32 0]
+         (wasm/global-set ThreadUnsafe_SI_STATE 2)
+         (wasm/when (wasm/not= (alloc_current_thread_id) 1) (wasm/return 0))
+         (wasm/set! a (string_intern_atom))
+         (wasm/when (wasm/<= a 0) (wasm/return 0))
+         (wasm/set! root (tally_atom_now a))
+         (wasm/when (wasm/<= root 0) (wasm/return 0))
+         (wasm/drop (tally_quiet_begin))
+         (wasm/set! t (hm_transient root))
+         (wasm/drop (tally_quiet_end))
+         (wasm/when (wasm/<= t 0) (wasm/return 0))
+         (wasm/global-set ThreadUnsafe_SI_BASE root)
+         (wasm/global-set ThreadUnsafe_SI_BATCH t)
+         (wasm/global-set ThreadUnsafe_SI_STATE 1)
+         1))
+     ;; string_intern_batch_close() -> 1 closed and published · 0 none open. Idempotent; after it this thread never
+     ;; opens another (eve_hold_reset: a run's start, before its first form)
+     (wasm/defn string_intern_batch_close {:export true} []
+       (wasm/let [t :- :i32 (wasm/global-get ThreadUnsafe_SI_BATCH)
+               c :- :i32 0]
+         (wasm/global-set ThreadUnsafe_SI_STATE 2)
+         (wasm/when (wasm/zero? t) (wasm/return 0))
+         (wasm/global-set ThreadUnsafe_SI_BATCH 0)
+         (wasm/drop (tally_quiet_begin))
+         (wasm/drop (hm_persistent t 1))
+         (wasm/drop (tally_quiet_end))
+         (wasm/set! c (tally_atom_cas (string_intern_atom) (wasm/global-get ThreadUnsafe_SI_BASE) t))
+         (wasm/when (wasm/not= c 1) (wasm/unreachable))
+         1))
+     ;; a batch intern: string_intern_p's lookup and miss over the transient, the leaf made once and kept for the run
+     (wasm/defn- string_intern_b [src_off len]
+       (wasm/let [ws :- :i32 (alloc_block 3)
+               t :- :i32 (wasm/global-get ThreadUnsafe_SI_BATCH)
+               leaf :- :i32 0
+               r :- :i32 0]
+         (wasm/when (wasm/< ws 0) (wasm/return ws))
+         (xxh3_128 src_off len ws)
+         (wasm/if (hm_get t ws src_off len (wasm/+ ws 20))
+           (wasm/set! leaf (wasm/i32-load (wasm/i32-load (wasm/+ ws 20) :memory data) :memory data))
+           (wasm/do
+             (wasm/set! leaf (string_create src_off len))
+             (wasm/when (wasm/< leaf 0)
+               (wasm/drop (free_block_off ws))
+               (wasm/return leaf))
+             (wasm/i32-store (wasm/+ ws 16) leaf :memory data)
+             (wasm/drop (tally_quiet_begin))
+             (wasm/set! r (hm_assoc_mut t ws src_off len (wasm/+ ws 16) 4 (wasm/+ ws 28)))
+             (wasm/drop (tally_quiet_end))
+             (wasm/when (wasm/< r 0)
+               (wasm/drop (free_block_off ws))
+               (wasm/return r))))
+         (wasm/drop (free_block_off ws))
+         (wasm/drop (tally_permanent leaf))
+         leaf))
+     (wasm/defn- string_intern_p [src_off len]
        ;; One 32-B class-3 work block, carved as:
        ;;   +0  hash_off (16 B xxh3_128 out) · +16 val_buf (4 B leaf)
        ;;   +20 get_out (8 B hm_get out) · +28 added (4 B hm_assoc flag).

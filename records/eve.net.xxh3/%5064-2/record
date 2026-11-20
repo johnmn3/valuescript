@@ -1,0 +1,14 @@
+vs-record 1
+name eve.net.xxh3/P64-2
+source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
+span sha256:499448f55282897fc29ed46e3f33c2f24055fce695ccf4c61c0c924a646b7f73 34
+module value value.wasm sha256:12a17d48948c451cd137683fbcac0b73da9c60cc4c745d10ec5e836fdc9cae61 507 kind=2
+module meta meta.wasm sha256:f26370aba96e48de2edeb4a7f9ed03e295edb0e69821a76900f895373d3f87d2 483 kind=0
+leaf value 0 "eve.net.xxh3/P64-2"
+leaf value 1 "vs.core/rt-lng-bits"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.net.xxh3/P64-2"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

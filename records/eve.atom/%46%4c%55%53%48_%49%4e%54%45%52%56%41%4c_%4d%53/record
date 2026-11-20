@@ -1,0 +1,22 @@
+vs-record 1
+name eve.atom/FLUSH_INTERVAL_MS
+source vendor/eve/src/eve/atom.cljc
+span sha256:965892b86b07b935c52b25b3b1fb5711e179d8dc4a07c3ee286bf841f08007f2 34
+module value value.wasm sha256:64ce8f18ecd465d1890ea43737780c106400dc889b2a5c62ebb65fb9621a74e9 464 kind=2
+module meta meta.wasm sha256:8afc21e187a4c8a754accd2f0d365d31cd70cb24b70589f4119d922bbde43c05 698 kind=0
+leaf value 0 "eve.atom/FLUSH_INTERVAL_MS"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/FLUSH_INTERVAL_MS"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01FLUSH_INTERVAL_MS"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

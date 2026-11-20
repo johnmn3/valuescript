@@ -654,7 +654,7 @@ def t_uaf_classes(S):
     shape = K["shape_register"](sb, len(sig), 2, kt, tt)
     sc = Scope(D, frame)
     def mk_struct(i):
-        st = K["struct_alloc"](shape)
+        st = K["struct_alloc"](shape, 0)   # [shape flags] since c-speed U2.1 K6a
         K["struct_put"](st, 0, S.fresh_box(10 * i)); K["struct_put"](st, 1, S.fresh_box(10 * i + 1))
         return st
     for i in range(1, 6):

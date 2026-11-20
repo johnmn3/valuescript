@@ -35,7 +35,7 @@ Vars, `&env`, syntax-quote, macros that define and name each other: "these core 
 | # | acceptance | status |
 |---|---|---|
 | 1 | `probes/s1.vs` prints `S1 1 3 5 3` under plain `bin/vs run` | [M] PASS with the image named by env on `013a4daf`; the launcher's automatic image pick was last verified on an older image — unit U8 |
-| 2 | `probes/flat1.vs` (requires `eve.flat.chunk`) compiles and runs to `equal? true` | [M] **NOT MET**: 19 E rows + a wasmtime panic on `b3a0f9db` — units U2, U3, U4 |
+| 2 | `probes/flat1.vs` (requires `eve.flat.chunk`) compiles and runs to `equal? true` | [M] **NOT MET**, moved: on dev25 (`6b2f7ccc`, tree `28715e5e`) the session compiles eve with 0 E rows and no panic (U2, U3, U4 fixed — RESULTS.md session 4); the LINKED program traps before its first output (163 unresolved callees, 149 of them eve.flat.chunk's own) |
 | 3 | eve's `:vs` row flips (atom.broker `release/eve-0.9.3.2`, `test/eve/flat/host_suite.cljc` `no-suite :vs`; `bb test:vs`) | not started — unit U11 |
 | 4 | no regression: the shipped pair's land SPEED-GATE passes; `vs test` suites touching the compile route stay green | not started (needs a landing: the operator's word) — unit U10 |
 | S | the semantic probes `sem/*.vs` equal JVM Clojure 1.12.0 | [M] **7 of 12** on `013a4daf` — units U1 (4 probes), U5 (1 probe) |
@@ -592,6 +592,11 @@ compile: a landing-procedure change — the operator's.
 switch. [M, session 2] with the filter, `flat1` links with the file's own requires missing from the dump
 (`RUN-TRIP … eve.flat.chunk/pack`). Make the whole prelude the default once U3 reads zero E rows; measure the
 compile time both ways.
+**DONE 2026-11-18 (`95bc7a4e4`; EVE-IN-LANDING-PLAN §4 session 3, D13).** U3's condition held — eve's whole closure,
+staged whole, loads `#'eve.host/defcore` with 0 E rows on the probe image `aefb473f0a82b7cc` and the landed pair
+`625e97625ced596e` — and the filter's defect re-derived on both pairs with a two-form library (`unresolved callees: 3`,
+`RUN-TRIP form 1 lz.lib/plus1`; whole: `D13 42 L7 2` = JVM). `session_prelude_filter` is deleted; `VS_SESSION_PRELUDE`
+is no longer read. Compile time both ways: §4 session 3.
 
 ### U10 — a landing and its SPEED-GATE (acceptance 4) — the operator's word
 

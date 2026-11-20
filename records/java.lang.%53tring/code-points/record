@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.String/code-points
+source src/java/lang/String.vs
+span sha256:6f1b58a0ce679c4eddc51e60fab004b5bd7e68078515289722ba36852ed81f52 509
+order 1007485
+module fn fn.wasm sha256:3513fcc4631e3d20aae88b0eb6686189215a809897b18a4cc37d6169ab929db8 1534 kind=1 arity=65
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "less-or-equal"
+leaf fn 4 "less-than"
+leaf fn 5 "conj"
+leaf fn 6 "vs.core/rt-supersede"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

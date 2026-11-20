@@ -1,1 +1,0 @@
-package org.teavm.classlib.java.lang; public class TExceptionInInitializerError extends java.lang.Error { public TExceptionInInitializerError(){} public TExceptionInInitializerError(String s){super(s);} }

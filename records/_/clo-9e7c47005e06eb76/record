@@ -1,0 +1,25 @@
+vs-record 1
+name clo-9e7c47005e06eb76
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:a691f5cab511af977e7afee811a3023b19d186ae21444bda770f85d962bb95b6 705
+order 1010917
+module clo-9e7c47005e06eb76 clo-9e7c47005e06eb76.wasm sha256:1c355aa49a81162908aec2b56cd5e17ad9d8e311a1aa6c93fd9c3dbb19854db5 4301 kind=1 cid=clo-9e7c47005e06eb76 capc=4 argc=3 arity=71
+leaf clo-9e7c47005e06eb76 0 "vec"
+leaf clo-9e7c47005e06eb76 1 "vs.core/num-equals"
+leaf clo-9e7c47005e06eb76 2 "eve.net.bignum/from-bytes-be"
+leaf clo-9e7c47005e06eb76 3 "vs.core/char-count"
+leaf clo-9e7c47005e06eb76 4 "vs.core/rt-lng-bits"
+leaf clo-9e7c47005e06eb76 5 "vs.core/num-dec"
+leaf clo-9e7c47005e06eb76 6 "nth"
+leaf clo-9e7c47005e06eb76 7 "vs.core/num-lt"
+leaf clo-9e7c47005e06eb76 8 "vs.core/num-gt"
+leaf clo-9e7c47005e06eb76 9 "vs.core/num-neg?"
+leaf clo-9e7c47005e06eb76 10 "eve.net.bignum/divmod"
+leaf clo-9e7c47005e06eb76 11 "second"
+leaf clo-9e7c47005e06eb76 12 "eve.net.bignum/modpow-limbs"
+leaf clo-9e7c47005e06eb76 13 "eve.net.bignum/to-bytes-be"
+leaf clo-9e7c47005e06eb76 14 "eve.net.bignum/mont-ctx"
+leaf clo-9e7c47005e06eb76 15 "\x02:n"
+leaf clo-9e7c47005e06eb76 16 "get"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

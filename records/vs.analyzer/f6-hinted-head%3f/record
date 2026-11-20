@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/f6-hinted-head?
+source src/vs/analyzer.vs
+span sha256:3de59ab2c2f68dee203224f4c6fbb9608cc408cf18b8212d42f485db1042dcaa 169
+order 350
+module fn fn.wasm sha256:64d0bfac366f577f778b79ad5000cfedff6c9669d99e4461d632206dd3d3a098 1081 kind=1
+leaf fn 0 "reduce"
+leaf fn 1 "values-equal"
+leaf fn 2 "clojure.core"
+leaf fn 3 "cljs.core"
+leaf fn 4 "cohost.core"
+inline vs.analyzer/f1-core-ns-name?
+layout value
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

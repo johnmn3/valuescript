@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/agg-quoted-head?
+source src/vs/analyzer.vs
+span sha256:e892ce079b3de804d2a974353c6b039c520d8bae1b6a423e3a4785acb2b15064 321
+order 344
+module fn fn.wasm sha256:9c38c91335e925ae66f3c0a5cab3c62ab206355de81c8df188f9b63133f052de 1324 kind=1
+leaf fn 0 "quote"
+leaf fn 1 "values-equal"
+leaf fn 2 "comment"
+leaf fn 3 "clojure.core"
+leaf fn 4 "syntax-quote"
+layout value
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

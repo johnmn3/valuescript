@@ -1,0 +1,22 @@
+vs-record 1
+name eve.vec/MASK
+source vendor/eve/src/eve/vec.cljc
+span sha256:d8de2a18f955a1419cbc23cc134c681a56ea7d7670035884a260ffbcfd6100a4 23
+module value value.wasm sha256:42a0a18eecfa8841311f1f1dc5dfa6fc10549d06a5a21e47f6e2d5c2b658e580 450 kind=2
+module meta meta.wasm sha256:edd4fb867635ee5ab371ccd07503b5297e8615e6b135fde42b71b6472422283e 670 kind=0
+leaf value 0 "eve.vec/MASK"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.vec/MASK"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01MASK"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

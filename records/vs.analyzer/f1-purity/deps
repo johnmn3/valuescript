@@ -1,0 +1,14 @@
+=
+form-count
+form-list?
+form-map?
+form-nth
+form-vector?
+reader-keyword?
+reader-symbol?
+vs.analyzer/f1-call-purity
+vs.analyzer/f1-kids-purity
+vs.analyzer/form-set?
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

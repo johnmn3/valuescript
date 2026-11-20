@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-321 2 -54 44 -54 66 vs.core/sequential-type?
-325 2 -16 24 -16 35
-336 2 -54 44 -54 66 vs.core/sequential-type?
+321 2 -16 69 -16 81
+325 2 -15 69 -15 81
+336 2 -16 69 -16 81
 340 0 0 0 0 0

@@ -1,0 +1,13 @@
+ANSWER 1 compile-us=34142 load-us=3085 -
+ANSWER 2 compile-us=23313 load-us=0 -
+ANSWER 3 compile-us=107434 load-us=6669 -
+ANSWER 4 compile-us=112354 load-us=6926 E:vs.core/strict-equal?
+ANSWER 5 compile-us=162652 load-us=8640 E:vs.core/strict-equal?
+ANSWER 6 compile-us=148040 load-us=4305 E:vs.core/frame-create
+ANSWER 7 compile-us=42313 load-us=2733 -
+ANSWER 8 compile-us=135824 load-us=7803 E:vs.core/strict-equal?
+ANSWER 9 compile-us=84314 load-us=4829 E:vs.core/strict-equal?
+ANSWER 10 compile-us=29910 load-us=1265 E:vs.core/strict-equal?
+ANSWER 11 compile-us=64077 load-us=3027 [6 6]
+ANSWER 12 compile-us=101162 load-us=5412 E:vs.core/strict-equal?
+ses.sh: done (25 requests sent; rows in /home/user/atom.broker/vs/.work/core-lane/lim-t2/rows, stderr in /home/user/atom.broker/vs/.work/core-lane/lim-t2/err)

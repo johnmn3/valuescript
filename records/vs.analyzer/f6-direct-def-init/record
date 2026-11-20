@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/f6-direct-def-init
+source src/vs/analyzer.vs
+span sha256:3bf6ebc3892368b2970f608a66a81d469b5d830df2d501f756fa84443c5bf681 305
+order 372
+module fn fn.wasm sha256:484769a9aff07c6fbd72fd3155b6a7d5c5b90d1d557d7d97d54fab54c1026530 1453 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "def"
+leaf fn 4 "values-equal"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

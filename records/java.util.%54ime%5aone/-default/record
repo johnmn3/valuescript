@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.TimeZone/-default
+source src/java/util/TimeZone.vs
+span sha256:14e66dff07a722b653b6ec8a7e9667234ef3507bbdcf4c87b431e584af6e838c 25
+module value value.wasm sha256:30953560fe6ee77f8f3485c00d58096b97db91776bb25b6d81c3e4d44c365bb4 493 kind=2
+leaf value 0 "java.util.TimeZone/-default"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

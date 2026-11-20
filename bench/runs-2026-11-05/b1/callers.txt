@@ -1,0 +1,39 @@
+== 1130:kernel:tally_scope_close
+   4.78%  3803:program/leg:r.sc < 8724:vs.core/lazy-force < 8712:clo-7cd0002bffcf147e < 16609:ROW/clo-0
+   4.57%  3803:program/leg:r.sc < 17012:vanilla-1brc/add-row < 17062:ROW/fnv-2 < 4589:closures/clo-invoke2
+   3.55%  3803:program/leg:r.sc < 17009:vanilla-1brc/parse-line < 17065:ROW/fnv-1 < 4588:closures/clo-invoke1
+   3.32%  3803:program/leg:r.sc < 9774:vs.core/prog-h-lzhofix < 9777:clo-2bc784744846d073 < 16693:ROW/clo-0
+== 543:kernel:seal_block
+   8.00%  554:kernel:vec_seal_pending < 657:kernel:_slot_image < 562:kernel:_ser_deferred < 563:kernel:_ser_slot
+   4.84%  554:kernel:vec_seal_pending < 657:kernel:_slot_image < 653:kernel:slot_store_root < 2880:?
+   2.14%  793:kernel:list_first < 792:kernel:list_put < 3735:? < 3378:?
+   0.12%  766:kernel:vec_seal_lin_root < 769:kernel:vec_conj_lin_0 < 768:kernel:vec_conj_lin < 3743:?
+== 2881:program/kcas
+   8.48%  8724:vs.core/lazy-force < 8712:clo-7cd0002bffcf147e < 16609:ROW/clo-0 < 4587:closures/clo-invoke0
+   7.86%  8728:vs.core/lazy-cas! < 8726:vs.core/lazy-run < 8724:vs.core/lazy-force < 8712:clo-7cd0002bffcf147e
+   0.01%  1736:? < 1740:? < 1737:vars/vr-set < 1727:?
+   0.00%  1736:? < 1740:? < 1737:vars/vr-set < 3391:program/leg:def.set
+== 1084:kernel:tally_flush
+   3.19%  1127:kernel:tally_scope_toss < 1130:kernel:tally_scope_close < 3803:program/leg:r.sc < 8724:vs.core/lazy-force
+   2.70%  1127:kernel:tally_scope_toss < 1130:kernel:tally_scope_close < 3803:program/leg:r.sc < 17012:vanilla-1brc/add-row
+   1.75%  1127:kernel:tally_scope_toss < 1130:kernel:tally_scope_close < 3803:program/leg:r.sc < 11445:vs.core/prog--vs-core--char-subs--3
+   1.27%  1127:kernel:tally_scope_toss < 1130:kernel:tally_scope_close < 3803:program/leg:r.sc < 17009:vanilla-1brc/parse-line
+== 2871:?
+   2.30%  2881:program/kcas < 8724:vs.core/lazy-force < 8712:clo-7cd0002bffcf147e < 16609:ROW/clo-0
+   2.24%  2881:program/kcas < 8728:vs.core/lazy-cas! < 8726:vs.core/lazy-run < 8724:vs.core/lazy-force
+   0.00%  2881:program/kcas < 1736:? < 1740:? < 1737:vars/vr-set
+== 3803:program/leg:r.sc
+   4.82%  8724:vs.core/lazy-force < 8712:clo-7cd0002bffcf147e < 16609:ROW/clo-0 < 4587:closures/clo-invoke0
+   4.58%  17012:vanilla-1brc/add-row < 17062:ROW/fnv-2 < 4589:closures/clo-invoke2 < 3004:?
+   3.55%  17009:vanilla-1brc/parse-line < 17065:ROW/fnv-1 < 4588:closures/clo-invoke1 < 3405:program/leg:utility.apply-value-1
+   3.36%  9774:vs.core/prog-h-lzhofix < 9777:clo-2bc784744846d073 < 16693:ROW/clo-0 < 4587:closures/clo-invoke0
+== 1067:kernel:tally_hold
+   2.07%  1123:kernel:tl_keep_in < 1120:kernel:tally_scope_keep < 1130:kernel:tally_scope_close < 3803:program/leg:r.sc
+   0.87%  2881:program/kcas < 8724:vs.core/lazy-force < 8712:clo-7cd0002bffcf147e < 16609:ROW/clo-0
+   0.68%  2881:program/kcas < 8728:vs.core/lazy-cas! < 8726:vs.core/lazy-run < 8724:vs.core/lazy-force
+   0.63%  2861:program/katom < 3674:program/prog:vs.core/rt-atom-new < 8710:vs.core/lazy-seq* < 9774:vs.core/prog-h-lzhofix
+== 426:kernel:free_block_off
+   3.48%  1082:kernel:tl_flush_round < 1086:kernel:tl_flush_run < 1084:kernel:tally_flush < 1127:kernel:tally_scope_toss
+   3.33%  1091:kernel:alloc_domain_of_id < 1118:kernel:tl_close_to < 1127:kernel:tally_scope_toss < 1130:kernel:tally_scope_close
+   1.35%  562:kernel:_ser_deferred < 563:kernel:_ser_slot < 555:kernel:_vec_leaf_hash < 543:kernel:seal_block
+   0.98%  1128:kernel:tl_free_private < 1127:kernel:tally_scope_toss < 1130:kernel:tally_scope_close < 3803:program/leg:r.sc

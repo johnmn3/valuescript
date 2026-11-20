@@ -1,0 +1,11 @@
+vs-record 1
+name vs.interop/register-io!
+source src/vs/interop.vs
+span sha256:5cb1a4b835d387e6656f5baa2b141195610dcfa0de88cd19a61c2f1e2c0768c4 74
+order 1006681
+module fn fn.wasm sha256:8e288bc106aec45f703695445210e860a9ff702bf4dfd960eefd12f9487175fb 408 kind=1 arity=66
+leaf fn 0 "vs.interop/-io"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

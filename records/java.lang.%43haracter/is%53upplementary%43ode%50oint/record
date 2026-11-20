@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Character/isSupplementaryCodePoint
+source src/java/lang/Character.vs
+span sha256:998c3e088daa7e7f7bda22f9a9fa6f382ea341c1348dd48277a71745c480a72f 69
+order 1006967
+module fn fn.wasm sha256:a9cf3d9b160cfd7e33414e3f03e526ef38a0b190608ad530b70bda1dcef0bb37 482 kind=1 arity=65
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "less-or-equal"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

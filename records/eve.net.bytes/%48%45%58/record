@@ -1,0 +1,23 @@
+vs-record 1
+name eve.net.bytes/HEX
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:20ee2866fbd1a1b686859bbc99d6642988e49d95e1cd7d16d3b3364a2522e570 38
+module value value.wasm sha256:fef69a71bafc0787a6de472fe6849606ae9f3ce130fd05f88b8b9e19230907c9 475 kind=2
+module meta meta.wasm sha256:38b5ba31e86bf5a16173c835a0b441de57914f37b709d11b261e91b90e4040f9 682 kind=0
+leaf value 0 "eve.net.bytes/HEX"
+leaf value 1 "0123456789abcdef"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.net.bytes/HEX"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bytes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01HEX"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

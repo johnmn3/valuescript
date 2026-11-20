@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Random/-mult-hi
+source src/java/util/Random.vs
+span sha256:5cac869a52f03ec9bbe94b9c083dbaa378728efab7fd77fedcef56b1d8ca83d2 19
+module value value.wasm sha256:8880dee67746c6d2b28c2b37a297cee6d88d5d0be9af27d8ac50b4bdd4d17827 464 kind=2
+leaf value 0 "java.util.Random/-mult-hi"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

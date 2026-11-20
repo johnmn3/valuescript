@@ -1,0 +1,9 @@
+vs.core/async-iter-source
+vs.core/prog-h-aiter
+vs.core/prog-h-async-next
+vs.core/prog-h-async-step
+vs.core/prog-h-vfuture-done
+vs.core/rt-call0
+vs.core/rt-nil?
+vs.core/rt-seqat
+vs.macros/defn-core

@@ -1,17 +1,22 @@
 vs-record 1
 name vs.core/prog--extenders--1
 source src/vs/core.vs
-span sha256:a9192c24d38fe5b5f6c368382e603ac7ca2369f5932ef909c799551a9055be1f 129
-module fn fn.wasm sha256:42451b5f6660ba9746a4f9c9b448a50076a507495ec0a8aed1000a72b6898fa8 628 kind=1
-leaf fn 0 "vs.core/rt-atom-peek"
-leaf fn 1 " vs-extenders"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/-c2-get3"
-leaf fn 4 "vs.core/rt-map?"
-leaf fn 5 "vs.core/rt-map0"
-leaf fn 6 "vs.core/prog-h-kv"
-leaf fn 7 "vs.core/prog--seq"
+span sha256:74ce3e186be5ad3f56c6e10b4e512ec3b696bdf798302b6d2be45fec5d1c846a 181
+order 2893
+module fn fn.wasm sha256:20301502140dd8e24b2650bf9885fdffd9220a47d38f5be6005167e4d1668816 901 kind=1
+leaf fn 0 "vs.core/-atom?"
+leaf fn 1 "vs.core/-volatile?"
+leaf fn 2 "js/kr.runtime_deref"
+leaf fn 3 "vs.core/rt-atom-peek"
+leaf fn 4 " vs-extenders"
+leaf fn 5 "vs.core/rt-nil"
+leaf fn 6 "vs.core/-c2-get3"
+leaf fn 7 "vs.core/rt-map?"
+leaf fn 8 "vs.core/rt-map0"
+leaf fn 9 "vs.core/prog-h-kv"
+leaf fn 10 "vs.core/prog--seq"
+inline vs.core/-atom-or-volatile?
 inline vs.core/prog--keys--1
 inline vs.core/prog-h-map-or0
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

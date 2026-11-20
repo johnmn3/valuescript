@@ -1,0 +1,26 @@
+vs-record 1
+name eve.net.ed25519/X0-SIGN
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:77a10ccc659ce47f7ac719a3ab130a17b673e02b28294e72b0fbfe1d731c7822 290
+module value value.wasm sha256:e611559bdc3c02116dceba3d0614dd8ea550d96badefa75ce280385486a1075a 604 kind=2
+module meta meta.wasm sha256:fc23ddc191360b0565adc4ceeb6486d0ce25a7b505aa29a62be4360c79011656 694 kind=0
+leaf value 0 "eve.net.ed25519/X0-SIGN"
+leaf value 1 "repeat"
+leaf value 2 "concat"
+leaf value 3 "into"
+leaf value 4 "vs.core/rt-setof-own"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "eve.net.ed25519/X0-SIGN"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01X0-SIGN"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

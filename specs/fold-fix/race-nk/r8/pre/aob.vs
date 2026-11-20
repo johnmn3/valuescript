@@ -1,0 +1,8 @@
+(ns aob)
+(def m (persistent! (assoc! (transient {}) :a 1 :b)))
+(def n (persistent! (assoc! (transient {}) :a 1 :b nil)))
+(def l {:a 1 :b nil})
+(println "M" m "count" (count m) "get-b" (get m :b :miss) "contains-b" (contains? m :b) "keys" (keys m) "vals" (vals m))
+(println "N" n "=l" (= n l) "M=N" (= m n) "M=L" (= m l) "L=M" (= l m) "hashM" (hash m) "hashL" (hash l) "hashN" (hash n))
+(println "VB" (nil? (get m :b)) (= nil (get m :b)) (identical? nil (get m :b)) (map nil? (vals m)))
+(println "S" (set? #{}) (map? #{}) (= #{} {}) (count #{}) (hash #{}) (hash (hash-set)) (hash (set [])) (hash (disj #{1} 1)) (hash {}) (pr-str #{}) (pr-str (hash-set)))

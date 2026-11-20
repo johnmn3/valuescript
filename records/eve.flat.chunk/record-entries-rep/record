@@ -1,0 +1,37 @@
+vs-record 1
+name eve.flat.chunk/record-entries-rep
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:da4d6a9955ae458b570f7cbe442edaa74bf9dee7e31aa19c15def87aae7ed047 213
+module meta meta.wasm sha256:c11a5c44f8ea3178415e0e0cd90c3b16cee0c82cd47258a5f9909957d61c4a7e 866 kind=0
+module fn fn.wasm sha256:40c7080a252f402ea1e435b49920b72317d2971381b588d5d534ebe2da3cbaef 716 kind=1 arity=67
+leaf meta 0 "eve.flat.chunk/record-entries-rep"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01record-entries-rep"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The rep of a typed value: a TypedVal over its entries' reps."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01tkey"
+leaf meta 12 "\x01fp"
+leaf meta 13 "\x01entries"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-d7cb130bac0d71ea"
+leaf fn 1 "array-map"
+leaf fn 2 "reduce"
+leaf fn 3 "eve.flat.chunk/TypedVal--vs-shape"
+leaf fn 4 "lookup-value"
+leaf fn 5 "\x02:vs-lay--1536169871"
+leaf fn 6 "vs.core/rt-struct-alloc-t"
+leaf fn 7 "vs.core/rt-dbl-bits"
+leaf fn 8 "vs.core/rt-struct-set-mut"
+inline eve.flat.chunk/TypedVal--vs-new
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

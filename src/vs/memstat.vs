@@ -14,7 +14,9 @@
      free extent, the retired extent);
    - the retire machinery (retire.vs): the epoch counters (rt-kstat-epoch: retired, freed, swept, stale, overflow …)
      and the hold ledger (rt-kstat-ledger: entries in use, segments, holds and releases, degraded);
-   - this instance's allocator counters (rt-kstat-alloc: regions claimed, pages adopted and released, drains …).
+   - this instance's allocator counters (rt-kstat-alloc: regions claimed, pages adopted and released, drains …);
+   - THE TALLY's counters and the boot-armed switches with their counters and THE SPIKE's U1_OFF mask
+     (rt-kstat-tally: `tally`).
    What these banks should do is eve's model (vs/docs/memory-model.md): a committed write reclaims what it superseded
    by VSv1's exact walk, epoch-gated — the epoch counters show whether it does.
 
@@ -84,6 +86,23 @@
    c15-lock atomic plain]"
   []
   (receipt vs.core/rt-kstat-alloc 12))
+
+(defn tally
+  "THE TALLY's receipt and THE SWITCHES (1BRC Unit 1, bench/runs-2026-11-05/b1/PLANS.md; rt-kstat-tally): a map of
+   THE TALLY's counters [holds drops zeros taken freed overflow unheld lost-attempt-frees unknown-kinds made-counted
+   forgotten flush-rounds 0 queue-entries] (:counters), the modes armed at boot (:flush-mode 0 strict · 1 batched,
+   from VS_TALLY_FLUSH; :flush-t, VS_TALLY_FLUSH_T; :eek-mode 0 draw · 1 skip while the keystream is off, from VS_EEK)
+   and their counters (:flush-calls advancing flushes, :flush-empty of them freeing nothing, :eek-issue,
+   :eek-pool-fill, :eek-ring-busy, :eek-no-key, :eek-skipped), and THE SPIKE's mask (:u1-off, from VS_U1_OFF: the Unit 1
+   items switched off for the run — lazy 1 · flushgate 2 · handover 4 · logstage 8 · derive 16; 0, every item on, is the
+   default). Observation only; not part of `snapshot`, so its output is unchanged"
+  []
+  (let [v (receipt vs.core/rt-kstat-tally 25)]
+    {:counters (subvec v 0 14)
+     :flush-mode (nth v 14) :flush-t (nth v 15) :eek-mode (nth v 16)
+     :flush-calls (nth v 17) :flush-empty (nth v 18)
+     :eek-issue (nth v 19) :eek-pool-fill (nth v 20) :eek-ring-busy (nth v 21) :eek-no-key (nth v 22)
+     :eek-skipped (nth v 23) :u1-off (nth v 24)}))
 
 (defn snapshot
   "every bank now: {:pages :regions-claimed :last-region-slot :classes :c15 :epoch :ledger :allocator}"

@@ -1,0 +1,63 @@
+vs-record 1
+name eve.map/scan-node-value-sab-ptrs
+source vendor/eve/src/eve/map.cljc
+span sha256:f4cc4ae0d09b1db9908a6746eb8b1d339b06503eb453c58a38ebb98b1af30928 2131
+module meta meta.wasm sha256:1a0fe77375092451070f2db6a0de7cae0fa2e8badf4bc94c98f74c224f36623b 1023 kind=0
+module fn fn.wasm sha256:6bf41d08160bb05ea8b4cc23cedaa372da9dfddc1aa33e9097c94724daf5223e 31372 kind=1 arity=66
+leaf meta 0 "eve.map/scan-node-value-sab-ptrs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01scan-node-value-sab-ptrs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Scan a HAMT bitmap node's inline values for SAB pointer tags (0x10-0x13, 0x1C, and an eve-deftype's type-id,\x0a   0x40-0xEC). Returns a vector of [tag nested-offset key-bytes] for each nested Eve collection."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01node-off"
+leaf meta 13 "\x02:tag"
+leaf meta 14 "\x01long"
+leaf meta 15 "zipmap"
+leaf meta 16 "with-meta"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "number?"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/u8"
+leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 6 "eve.map/NODE_TYPE_BITMAP"
+leaf fn 7 "lookup-value"
+leaf fn 8 "=="
+leaf fn 9 "vs.core/num-band"
+leaf fn 10 "vs.core/num-zero?"
+leaf fn 11 "mmap/load-i32"
+leaf fn 12 "mmap/i32"
+leaf fn 13 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 14 "vs.core/num-long"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-ulong"
+leaf fn 17 "eve.map/NODE_HEADER_SIZE"
+leaf fn 18 "transient"
+leaf fn 19 "vs.core/num-ge"
+leaf fn 20 "persistent!"
+leaf fn 21 "vs.core/num-le"
+leaf fn 22 "byte-array"
+leaf fn 23 "vs.core/num-lt"
+leaf fn 24 "vs.core/num-ubyte"
+leaf fn 25 "aset"
+leaf fn 26 "vs.core/num-inc"
+leaf fn 27 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 28 "identity"
+leaf fn 29 "conj!"
+inline eve.hamt-util/popcount32
+inline eve.map/kv-data-start-off
+inline eve.slab-io/read-bytes
+inline eve.slab-io/read-i32
+inline eve.slab-io/read-u8
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

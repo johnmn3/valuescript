@@ -1,0 +1,2 @@
+RECORDS-LINKSTREAM: 3298 kernel-port records left to the bake (src/vs/kernel/wasm/boot.vs, src/vs/kernel/wasm/closures.vs, src/vs/kernel/wasm/program_runtime.vs, src/vs/kernel/wasm/slab_io.vs, src/vs/kernel/wasm/vars.vs)
+RECORDS-LINKSTREAM: /home/user/o4c-work/stream · runs 13 · 5949 definitions · 6389 modules · all.rec 1831643 B

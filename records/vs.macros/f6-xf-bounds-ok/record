@@ -1,0 +1,19 @@
+vs-record 1
+name vs.macros/f6-xf-bounds-ok
+source src/vs/macros.vs
+span sha256:9fb93f5e3fb64ccc7b2d93525c2286a9f12a84ee611f36551cb2165a8c1eb602 464
+order 347
+module fn fn.wasm sha256:17c5aac2212df84a2e3bd0a7fced2fbf17fc21393483acec5f5b5df30cbb538e 3916 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "filter"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "clojure.core"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "remove"
+leaf fn 7 "comp"
+leaf fn 8 "vs.form-runtime/formCount"
+leaf fn 9 "vs.macros/f6-xf-bounds-ok"
+inline vs.macros/f6-sym-named?
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

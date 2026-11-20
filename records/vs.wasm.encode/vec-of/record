@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/vec-of
 source src/vs/wasm/encode.vs
 span sha256:27283f34750c81d6d05cd2ccca2dd10c0cf27308f1adf6fde10322f871d38ca7 159
+order 133
 module fn fn.wasm sha256:909ca5891831c9391bc209f02924c851172c1f4825b484eb911b21000ba9aaa8 632 kind=1
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.form-runtime/formNth"
@@ -9,4 +10,4 @@ leaf fn 2 "conj"
 leaf fn 3 "vs.core/rt-supersede"
 inline vs.wasm.encode/fnth
 layout value
-minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

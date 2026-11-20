@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""check-member-arity — refuse a compiler member the pair cannot call directly.
+
+A defn in a compiler namespace (`(ns … {:vs/lang true})`, the code the builder image itself runs) is called by the
+builder's own direct-call frame, which carries at most SEVEN parameters: a def of eight or more is re-framed as six plus a
+rest (exactly eight only when it mints a closure — program_runtime.vs wide_def), and every call packs its trailing arguments through a by-name `cons` (program_runtime.vs wide_def / va_call);
+inside the builder that `cons` reaches vs-seq → strict-equal?, a declared intrinsic with no body, bound by THE LINK to a
+throw stub (MEASURED 2026-11-09: pair 3, `(reduce 1 2 3)` → `X 2 0 1425 vs.core/strict-equal?`, rc 75 — the U2.2 pair-3
+wall; the L-AGG defns -agg-row [11], agg-emit-site [10], -agg-loop [9], -agg-try-site [9], -agg-extract-3 [8]). A rest
+arm alone is reported, not refused: ~100 rest-arm members (the expand-* family) work on main's builder today.
+
+  vs/scripts/check-member-arity [<vs/src/vs dir>]   -> MEMBER-ARITY lines, a RESULT line; exit 1 on any offender.
+
+Plain check (rule: no baseline). It is retired when the variadic landing (one dynamic entry over the argument stack)
+removes the frame's limit — delete it in that landing's commit.
+"""
+import os, re, sys
+
+LIMIT = 8   # wide_def (program_runtime.vs): a def of 8+ params is re-framed, EXCEPT exactly eight with no closure; nine always
+
+def forms(src):
+    """top-level forms as (line, text) — a small reader for parens, strings, comments, char literals"""
+    out = []; i = 0; n = len(src); line = 1; depth = 0; start = None; sline = 0
+    while i < n:
+        c = src[i]
+        if c == '\n': line += 1; i += 1; continue
+        if c == ';':
+            while i < n and src[i] != '\n': i += 1
+            continue
+        if c == '"':
+            i += 1
+            while i < n and src[i] != '"':
+                if src[i] == '\\': i += 1
+                elif src[i] == '\n': line += 1
+                i += 1
+            i += 1; continue
+        if c == '\\' and i + 1 < n:
+            i += 2
+            while i < n and not src[i].isspace() and src[i] not in '()[]{}': i += 1
+            continue
+        if c in '([{':
+            if depth == 0: start = i; sline = line
+            depth += 1
+        elif c in ')]}':
+            depth -= 1
+            if depth == 0 and start is not None: out.append((sline, src[start:i + 1])); start = None
+        i += 1
+    return out
+
+def params(vec):
+    """parameter symbols of one [..] vector (destructuring forms count as one each)"""
+    toks = []; depth = 0; cur = ''
+    for c in vec[1:-1] + ' ':
+        if c in '([{': depth += 1
+        elif c in ')]}': depth -= 1
+        if depth == 0 and c.isspace():
+            if cur: toks.append(cur); cur = ''
+        else: cur += c
+    return toks
+
+def arities(form):
+    """[(n_fixed, has_rest)] for a defn/defn- form; [] if not one"""
+    m = re.match(r'\(\s*(defn-?)\s+(\S+)', form)
+    if not m: return None, []
+    name = m.group(2)
+    res = []
+    # every parameter vector that starts an arity: the first [ at top level of the defn, or the first [ of each ( ... ) arm
+    depth = 0; i = 0; n = len(form); seen_name = False; expect = False
+    while i < n:
+        c = form[i]
+        if c == '"':
+            i += 1
+            while i < n and form[i] != '"':
+                if form[i] == '\\': i += 1
+                i += 1
+            i += 1; continue
+        if c == '(':
+            depth += 1; expect = (depth == 2)
+        elif c == ')': depth -= 1
+        elif c == '[' and (depth == 1 or (depth == 2 and expect)):
+            j = i; d = 0
+            while j < n:
+                if form[j] == '[': d += 1
+                elif form[j] == ']':
+                    d -= 1
+                    if d == 0: break
+                j += 1
+            ps = params(form[i:j + 1])
+            if '&' in ps: res.append((ps.index('&'), True))
+            else: res.append((len(ps), False))
+            expect = False
+            if depth == 1: break
+            i = j
+        elif depth == 2 and expect and not c.isspace() and c not in '([{': expect = False
+        i += 1
+    return name, res
+
+def main():
+    root = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'vs')
+    bad = 0; files = 0; rests = 0; eights = 0
+    for dp, _, fns in os.walk(root):
+        for f in sorted(fns):
+            if not f.endswith('.vs'): continue
+            p = os.path.join(dp, f)
+            src = open(p, encoding='utf-8', errors='replace').read()
+            head = src[:4000]
+            if not re.search(r'\(ns\s+\S+[^)]*:vs/lang\s+true', head, re.S): continue
+            files += 1
+            for line, form in forms(src):
+                name, ars = arities(form)
+                if not name: continue
+                for nf, rest in ars:
+                    if nf > LIMIT:
+                        bad += 1
+                        print(f"MEMBER-ARITY {os.path.relpath(p, root)}:{line} {name} {nf} fixed params (limit {LIMIT})")
+                    elif nf == LIMIT:
+                        eights += 1   # exactly eight is unpacked only while the def mints no closure (wide_def's exception); reported
+                        print(f"MEMBER-ARITY-8 {os.path.relpath(p, root)}:{line} {name} 8 fixed params (unpacked only closure-less)")
+                    elif rest:
+                        rests += 1   # a rest arm in a member is not refused: ~100 such members (the expand-* family) work
+                                     # on main's builder today; compiler-members.md's "variadic defn called with arguments
+                                     # trips" is narrower than "has a rest arm" — MEASURED 2026-11-09, not a license
+    print(f"MEMBER-ARITY RESULT: {'FAIL' if bad else 'PASS'} · {bad} offender(s) past {LIMIT} fixed params · {eights} exactly-eight (informational) · {rests} rest-arm member(s) (informational) · {files} compiler-namespace file(s)")
+    sys.exit(1 if bad else 0)
+
+main()

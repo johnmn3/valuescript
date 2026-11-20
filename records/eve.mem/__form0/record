@@ -1,0 +1,14 @@
+vs-record 1
+name eve.mem/__form0
+source vendor/eve/src/eve/mem.cljc
+span sha256:cfcfb3a78abfc29b948bf190b1c0fecef5e433b5ab1cf50dab6f987e2549dca2 1998
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:afc5c6c734b662ce6d7bee3831a20536376eb5a0fb3b177895cf37c8e29d9286 1583 kind=0
+leaf meta.1 0 "eve.mem"
+leaf meta.1 1 "d eve.deftype-proto.data enc eve.encoding p eve.platform"
+leaf meta.1 2 "alength locking long-array class byte-array unchecked-long objects into-array persistent! transient double bytes const-bytes object-array unchecked-byte assoc! conj! aget aset int-array unchecked-int unsigned-bit-shift-right const-objects unchecked-inc-int long"
+leaf meta.1 3 "aget eve.host/aget aset eve.host/aset alength eve.host/alength byte-array eve.host/byte-array int-array eve.host/int-array long-array eve.host/long-array object-array eve.host/object-array into-array eve.host/into-array unchecked-byte eve.host/unchecked-byte unchecked-int eve.host/unchecked-int unchecked-long eve.host/unchecked-long unchecked-inc-int eve.host/unchecked-inc-int unsigned-bit-shift-right eve.host/unsigned-bit-shift-right long eve.host/long double eve.host/double class eve.host/class locking eve.host/locking transient eve.host/transient persistent! eve.host/persistent! conj! eve.host/conj! assoc! eve.host/assoc! bytes eve.host/bytes objects eve.host/objects const-bytes eve.host/const-bytes const-objects eve.host/const-objects extend-default eve.host/extend-default"
+leaf meta.1 4 ""
+leaf meta.1 5 "vs.core/prog-h-ns-load!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

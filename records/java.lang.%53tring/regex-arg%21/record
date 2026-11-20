@@ -1,0 +1,16 @@
+vs-record 1
+name java.lang.String/regex-arg!
+source src/java/lang/String.vs
+span sha256:8f7c3e8f9e6ce744268d1f23d7c194202a24bba7218f8fc6736b79d0b80e8449 119
+order 1007518
+module fn fn.wasm sha256:c75cf2e34c4ede4d1c05dd4f146b62960153d7d2d8b0319ba85792a446662213 717 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "Cannot invoke \"String.length()\" because \"regex\" is null"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "re-pattern"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

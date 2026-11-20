@@ -1,0 +1,44 @@
+vs-record 1
+name java.lang.Throwable/__form8
+source src/java/lang/Throwable.vs
+span sha256:85a9c64ca7a9cadd8a53ff5b5cfa80098a9097fd0d92ef3f3fdf5bd970415855 830
+module meta meta.wasm sha256:6f3233e9d5e76a8e141a19c7a2bc4e3306587cd1d7a3e5e374fbff5fcf5beb9d 1269 kind=0
+leaf meta 0 "java.lang.Throwable"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "java.io.Serializable"
+leaf meta 6 "getMessage"
+leaf meta 7 "clo-2a7b3ac48c35466e"
+leaf meta 8 "getLocalizedMessage"
+leaf meta 9 "clo-e6cb8851961dfffa"
+leaf meta 10 "getCause"
+leaf meta 11 "clo-29c551c950498a4c"
+leaf meta 12 "initCause"
+leaf meta 13 "clo-5b0beeadbd4a1d82"
+leaf meta 14 "toString"
+leaf meta 15 "clo-be689fb0695537c6"
+leaf meta 16 "getStackTrace"
+leaf meta 17 "clo-4913d43c79ab562f"
+leaf meta 18 "setStackTrace"
+leaf meta 19 "clo-6baba6b882358aef"
+leaf meta 20 "fillInStackTrace"
+leaf meta 21 "clo-3ef319f67bfac53d"
+leaf meta 22 "printStackTrace"
+leaf meta 23 "clo-fbc315dde97e9c86"
+leaf meta 24 "cons"
+leaf meta 25 "make-arity-fn"
+leaf meta 26 "getSuppressed"
+leaf meta 27 "clo-b8d4530aacdb7952"
+leaf meta 28 "addSuppressed"
+leaf meta 29 "clo-2cc1fd51e5402b1a"
+leaf meta 30 "vs.core/rt-kvmap-own"
+leaf meta 31 "zipmap"
+leaf meta 32 "vs.interop/register-class!"
+inline java.lang.Throwable/-to-string
+inline java.lang.Throwable/cause
+inline java.lang.Throwable/init-cause
+inline java.lang.Throwable/message
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

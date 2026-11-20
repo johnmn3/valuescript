@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog-h-vfuture-await-one
 source src/vs/core.vs
 span sha256:20332dea9d1ec81accce1fb695745e1d32f68894f34e8d0e248052fa2a12c2a7 679
-module fn fn.wasm sha256:04e2725eea9177aa3757a57ba308d9d22bc65a18b6a790ee5bc953e1b394099b 2077 kind=1
+order 2379
+module fn fn.wasm sha256:c87bf4eb5f6c7c3680d7113f18903c146b73c18ca72bce9d6c71029a9de0529f 2030 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -12,24 +13,21 @@ leaf fn 5 "java.util.concurrent.FutureTask"
 leaf fn 6 "values-equal"
 leaf fn 7 "\x02:slot"
 leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "\x02:cell"
-leaf fn 10 "vs.core/rt-atom-peek"
-leaf fn 11 "vs.core/rt-seqat"
-leaf fn 12 "\x02:thunk"
-leaf fn 13 "vs.core/prog-h-vfuture-force"
-leaf fn 14 "vs.core/rt-num?"
-leaf fn 15 "vs.core/rt-trunc"
-leaf fn 16 "java.lang.ClassCastException"
-leaf fn 17 "deref: ms must be a number"
-leaf fn 18 "vs.core/prog-h-throwable"
-leaf fn 19 "throw-error"
-leaf fn 20 "vs.core/prog-h-vfuture-slot-await"
-leaf fn 21 "vs.core/prog-h-future-done?"
+leaf fn 9 "vs.core/prog-h-vfuture-status"
+leaf fn 10 "\x02:thunk"
+leaf fn 11 "vs.core/prog-h-vfuture-force"
+leaf fn 12 "vs.core/rt-num?"
+leaf fn 13 "vs.core/rt-trunc"
+leaf fn 14 "java.lang.ClassCastException"
+leaf fn 15 "deref: ms must be a number"
+leaf fn 16 "vs.core/prog-h-throwable"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.core/prog-h-vfuture-slot-await"
+leaf fn 19 "vs.core/prog-h-future-done?"
 inline vs.core/prog-h-await-timeout-ms
 inline vs.core/prog-h-slot-settled?
 inline vs.core/prog-h-vfuture-slot
-inline vs.core/prog-h-vfuture-status
 inline vs.core/prog-h-vfuture-thunk
 inline vs.core/prog-h-vfuture?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

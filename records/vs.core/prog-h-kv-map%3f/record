@@ -1,0 +1,12 @@
+vs-record 1
+name vs.core/prog-h-kv-map?
+source src/vs/core.vs
+span sha256:7b0b1a806765e8aab4da55e98b21058b4ba755e70a709cfb772e3e25fb511f14 97
+order 780
+module fn fn.wasm sha256:9750d180ce76da53c88e417ee77b6f97ca11d30d2bce9fd0dfe1189e456a5e95 624 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "vs.core/rt-set?"
+leaf fn 2 "vs.core/rt-typed-kind"
+leaf fn 3 "values-equal"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

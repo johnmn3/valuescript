@@ -1,0 +1,21 @@
+== CTIME round 4 (CTIME5 run-check, vs-mesh route) ==
+host: grok-bot-vm-524857728 cores: 8 load: 2.09 1.28 1.05 2/930 795982
+Python 3.13.5
+wasmtime 45.0.1 (83166ba31 2026-06-05)
+builder: fff078ba (want fff078ba)
+core: 6f665968 (want 6f665968)
+vanilla_main.wasm sha256=94d345c093155ae07a4dd05d6fe61e9d297bcd4d7e5609aebb7a8a022ecacbfd (want 94d345c093155ae07a4dd05d6fe61e9d297bcd4d7e5609aebb7a8a022ecacbfd)
+a11.wasm sha256=2a316781d9a0c42d9bdcd1549664ae16747afc089cd9e4ec62965d11641f87dc (want 2a316781d9a0c42d9bdcd1549664ae16747afc089cd9e4ec62965d11641f87dc)
+transform vanilla_main rc=0 threads=1483950
+transform a11 rc=0 threads=1490373
+mesh rc: vanilla=0 a11=0
+mesh vanilla out bytes: 77
+mesh a11 out bytes: 77
+RUN-CHECK PASS: a11 output == vanilla output on the fixture (vs-mesh route)
+== CTIME round 4 done ==
+transform vanilla_main rc=0 threads=1483950
+transform a11 rc=0 threads=1490373
+mesh rc: vanilla=0 a11=0
+mesh vanilla out bytes: 77
+mesh a11 out bytes: 77
+RUN-CHECK PASS: a11 output == vanilla output on the fixture (vs-mesh route)

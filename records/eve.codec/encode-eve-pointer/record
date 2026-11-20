@@ -1,0 +1,44 @@
+vs-record 1
+name eve.codec/encode-eve-pointer
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:0a753d1f8f5e3dda7c1c55c7c6ecebf89bfd7d0e9f1c4a8c19104718e33f1894 489
+module meta meta.wasm sha256:6bd59a0c1e5157f446002b6eb0914954d19807e30d227e62342810cb4a098bc8 830 kind=0
+module fn fn.wasm sha256:e03fe416b6a94c906437de20948b08f828e7fa740f10294805fd20ab232ff012 1540 kind=1 arity=65
+leaf meta 0 "eve.codec/encode-eve-pointer"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01encode-eve-pointer"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Encode a slab-backed Eve instance as its 7-byte pointer: the tag from\x0a   -sab-tag, the offset from -direct-serialize."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01eve-inst"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/IDirectSerialize--vs-t--direct-serialize"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "eve.deftype-proto.data/ISabStorable--vs-t--sab-tag"
+leaf fn 4 "eve.deftype-proto.serialize/sab-tag->fast-tag*"
+leaf fn 5 "deref"
+leaf fn 6 "get"
+leaf fn 7 "encode-eve-pointer: no pointer tag registered for -sab-tag"
+leaf fn 8 "\x02:sab-tag"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "byte-array"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "vs.core/num-ubyte"
+leaf fn 15 "aset"
+leaf fn 16 "vs.core/rt-lng-bits"
+inline eve.codec/encode-sab-pointer
+inline eve.deftype-proto.data/-direct-serialize
+inline eve.deftype-proto.data/-sab-tag
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

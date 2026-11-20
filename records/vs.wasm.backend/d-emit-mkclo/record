@@ -1,8 +1,9 @@
 vs-record 1
 name vs.wasm.backend/d-emit-mkclo
 source src/vs/wasm/backend.vs
-span sha256:a25dbbccf60d4c5bc967cc7374861da335ff3df4c043275c39338f810d9bacce 3203
-module fn fn.wasm sha256:d12cd67924c96d59299b69f14a2067a46c02e540215faf138a085cd839ebdd1d 2509 kind=1
+span sha256:bbd737737c8dbda424243be42074bec94827936ab13d33406657dadcd9d8753b 4098
+order 147
+module fn fn.wasm sha256:45d25504c0bc36cc27347de4f108ed0ff018e7f11effc49007d1a045a6f752f8 2652 kind=1
 module clo-52949ab13bced101 clo-52949ab13bced101.wasm sha256:9f1eecc1fd0b6a61ae3af508a3d46a9838da5c3f1f37127a6b99b8ff0a4cdcf7 1911 kind=1 cid=clo-52949ab13bced101 capc=4 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "identity"
@@ -32,16 +33,22 @@ leaf fn 24 "vs.jit-wasm/w5-getvar-fi"
 leaf fn 25 "greater-or-equal"
 leaf fn 26 "vs.wasm.backend/__vs-session-exec?"
 leaf fn 27 "true?"
-leaf fn 28 "\x01wasm\x00i32-load"
-leaf fn 29 "vs.compiler-utils/dsl-list1"
-leaf fn 30 "vs.wasm.backend/callee"
-leaf fn 31 "vs.compiler-utils/dsl-list*"
-leaf fn 32 "\x02:offset"
-leaf fn 33 "vs.compiler-utils/dsl-list4"
-leaf fn 34 "vs.jit-wasm/mkclo-fi"
-leaf fn 35 "vs.compiler-utils/form-concat"
-leaf fn 36 "vs.wasm.backend/host-type"
-leaf fn 37 "vs.compiler-utils/pair"
+leaf fn 28 "\x01wasm\x00if"
+leaf fn 29 "\x02:-"
+leaf fn 30 "\x02:i32"
+leaf fn 31 "\x01wasm\x00<u"
+leaf fn 32 "vs.compiler-utils/dsl-list3"
+leaf fn 33 "\x01wasm\x00i32-load"
+leaf fn 34 "vs.compiler-utils/dsl-list1"
+leaf fn 35 "vs.wasm.backend/callee"
+leaf fn 36 "vs.compiler-utils/dsl-list*"
+leaf fn 37 "\x02:offset"
+leaf fn 38 "vs.compiler-utils/dsl-list4"
+leaf fn 39 "vs.compiler-utils/dsl-list6"
+leaf fn 40 "vs.jit-wasm/mkclo-fi"
+leaf fn 41 "vs.compiler-utils/form-concat"
+leaf fn 42 "vs.wasm.backend/host-type"
+leaf fn 43 "vs.compiler-utils/pair"
 leaf clo-52949ab13bced101 0 "vs.jit-wasm/closed-at"
 leaf clo-52949ab13bced101 1 "vs.jit-wasm/uni-self-name-off"
 leaf clo-52949ab13bced101 2 "vs.jit-wasm/uni-self-slot"
@@ -74,4 +81,4 @@ inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 layout value
-minter c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,eb7cddae7f9d371a003a3e6f7464f610d9aa6702648e95e90bfcc6aba5e62396,91ddfe810d26557ccb3a8f792e8a6fb433b2df40f2a0455edb4010cf4ca79274
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

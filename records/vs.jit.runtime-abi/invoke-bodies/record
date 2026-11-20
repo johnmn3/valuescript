@@ -1,12 +1,13 @@
 vs-record 1
 name vs.jit.runtime-abi/invoke-bodies
 source src/vs/jit/runtime_abi.vs
-span sha256:38ff044fbed64342e861f18a597299a00940b860e5a0c3492136d42cc32836a6 2772
-module fn fn.wasm sha256:f73bedae99338625a7dca5bf1cbdf3bbd46e1d3cb3437d302d1d04e2b9948089 2012 kind=1
+span sha256:e3ae4383cee4975f238c7446aa7e91092741f41ab75e36629e0b1754b9e3abd9 2784
+order 98
+module fn fn.wasm sha256:54fe233ccb6295ddd100798f228a38a0f0544e3b6f1398dabb7fa858bc2b68e2 2336 kind=1
 leaf fn 0 "less-or-equal"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 2 "values-equal"
-leaf fn 3 "greater-than"
+leaf fn 1 "values-equal"
+leaf fn 2 "greater-than"
+leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 4 "vs.jit.runtime-abi/invoke-packed-body"
 leaf fn 5 "vs.jit-wasm/-vnth"
 leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-patch-byte"
@@ -14,4 +15,4 @@ leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-length"
 leaf fn 8 "vs.jit.wasm-builder/patch-uleb5"
 leaf fn 9 "\x02:ok"
 layout value
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

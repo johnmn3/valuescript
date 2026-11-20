@@ -1,0 +1,22 @@
+vs-record 1
+name eve.digest/F_BACKPTR
+source vendor/eve/src/eve/digest.cljc
+span sha256:35404b0f5e0a2b73c34fe31b900a44fc7383a98d1e3fedb4437d30fa67c37e91 25
+module value value.wasm sha256:f1388f97b1172e45cb5a0e48395bdd97b9dd1d7e113f112067e64d3be90eb4ef 458 kind=2
+module meta meta.wasm sha256:232cec90934b9893e457647c5393cebb480d1e9e2af37f9c09b3f100aa50d3a0 686 kind=0
+leaf value 0 "eve.digest/F_BACKPTR"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.digest/F_BACKPTR"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.digest"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01F_BACKPTR"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

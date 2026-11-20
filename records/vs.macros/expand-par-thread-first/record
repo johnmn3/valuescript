@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/expand-par-thread-first
 source src/vs/macros.vs
 span sha256:6b4989c750939401dd7d8376847f25d88c49b2aa0f3df6b043be402ffac20736 99
+order 266
 module fn fn.wasm sha256:960befcafdba70561a58a5fbe90b40d8f451e13f24a94fdcb03b7223f5e60a8b 680 kind=1
 leaf fn 0 "vs.macros/transducify-thread"
 leaf fn 1 "vs.form-runtime/formCount"
@@ -10,4 +11,4 @@ leaf fn 3 "vs.macros/thread-last-head?"
 leaf fn 4 "vs.macros/path-step"
 inline vs.macros/fused-thread-first
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

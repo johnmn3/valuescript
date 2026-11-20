@@ -1,0 +1,15 @@
+2026-11-07 03:46:58 ET BEGIN U2.1 done bar · pair 61a516abcfb768a3 · load 1.15 1.13 1.12 · 4 cpu
+2026-11-07 03:47:45 ET RUN xf_bench2 rc=0 wall_ms=47124 maxrss_kb=788756 rows=16 done=1
+2026-11-07 03:49:09 ET RUN xf_bench3 rc=0 wall_ms=83870 maxrss_kb=926364 rows=32 done=1
+2026-11-07 03:51:45 ET RUN xf_bench rc=0 wall_ms=155325 maxrss_kb=2039060 rows=42 done=1
+2026-11-07 03:51:52 ET COMPILE fnval_lap rc=0 wall_ms=6841 size=1294054
+2026-11-07 03:52:10 ET RUN fnval_lap rc=0 wall_ms=18055 maxrss_kb=130180 rows=57 done=1
+2026-11-07 03:52:16 ET COMPILE fnval_nested_lap rc=0 wall_ms=6092 size=1276189
+2026-11-07 03:52:29 ET RUN fnval_nested_lap rc=0 wall_ms=13364 maxrss_kb=125352 rows=24 done=1
+2026-11-07 03:52:34 ET COMPILE vanilla_1brc rc=0 wall_ms=4487 size=1346744
+2026-11-07 03:52:47 ET ROW vanilla-1w-v500k run1 rc=0 wall_ms=12816 maxrss_kb=278840 check=IDENTICAL nul=0 | MAIN rows 500000 slurp-ms 47 split-ms 1008 fold-ms 10844 format-ms 340 
+2026-11-07 03:52:59 ET ROW vanilla-1w-v500k run2 rc=0 wall_ms=12210 maxrss_kb=194596 check=IDENTICAL nul=0 | MAIN rows 500000 slurp-ms 54 split-ms 1008 fold-ms 10731 format-ms 345 
+2026-11-07 03:53:11 ET ROW vanilla-1w-v500k run3 rc=0 wall_ms=11978 maxrss_kb=194740 check=IDENTICAL nul=0 | MAIN rows 500000 slurp-ms 52 split-ms 987 fold-ms 10512 format-ms 334 
+2026-11-07 03:55:09 ET ROW vanilla-1w-m5 run1 rc=0 wall_ms=118490 maxrss_kb=1549424 check=IDENTICAL nul=0 | MAIN rows 5000000 slurp-ms 494 split-ms 10243 fold-ms 104889 format-ms 2750 
+2026-11-07 03:55:09 ET static: prog-h-rf-n 0 · deleted names prog-h-xf-transduce=0 prog-h-rf-reduce=0 prog-h-hof-xfrun=0 prog-h-hof-xfitems=0 prog-h-hof-xflazy=0 vs-isReduced=0 vs-map-lazy=0 vs-filter-lazy=0 map-transducer=0 filter-transducer=0 take-transducer=0 drop-transducer=0 make-async-iterator=8 print-lazy=5 print-seq-items=3 
+2026-11-07 03:55:09 ET DONE U2.1 done bar

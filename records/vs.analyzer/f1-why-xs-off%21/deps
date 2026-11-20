@@ -1,0 +1,13 @@
+=
+>
+form-count
+form-list?
+form-nth
+not
+reader-symbol-name
+reader-symbol?
+vs.analyzer/f1-core-head?
+vs.analyzer/f1-why-off!
+vs.analyzer/f1-why-step-off!
+vs.analyzer/f1-why?
+vs.macros/defn-core

@@ -4,16 +4,16 @@ vs-pos 1 relative
 375 2 6 3 12 37
 377 2 7 21 7 37
 466 2 -4 39 -4 67 vs.wasm.backend/d-emit-as
-468 2 7 38 7 56
+468 2 -3 11 -3 50 and
 477 2 -4 39 -4 67 vs.wasm.backend/d-emit-as
 478 2 7 57 7 78
 485 2 -4 39 -4 67 vs.wasm.backend/d-emit-as
 486 2 7 5 12 36 vs.wasm.backend/call-fi
-488 2 -1 23 -1 51 vs.wasm.backend/d-emit-as
-503 2 -66 43 -66 68 vs.wasm.backend/f64-toint32-form
+488 2 8 28 12 34
+503 2 8 59 8 98
 510 2 8 87 8 97 vs.wasm.backend/slab-end
-955 2 -66 43 -66 68 vs.wasm.backend/f64-toint32-form
-962 2 -1 23 -1 51 vs.wasm.backend/d-emit-as
+955 2 8 59 8 98
+962 2 8 28 12 34
 966 2 10 21 12 33
 981 2 10 52 10 119
 986 2 10 74 10 107
@@ -22,7 +22,7 @@ vs-pos 1 relative
 1017 2 11 31 11 58 vs.wasm.backend/unbox-f64-inline-form
 1047 2 11 27 11 59
 1049 2 10 21 12 33
-1058 2 -1 23 -1 51 vs.wasm.backend/d-emit-as
+1058 2 8 28 12 34
 1065 2 8 14 12 35
 1072 2 7 5 12 36 vs.wasm.backend/call-fi
 1094 0 0 0 0 0

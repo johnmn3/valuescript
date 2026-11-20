@@ -1,0 +1,17 @@
+==
+clojure.core/merge
+eve.retire/NIL
+eve.retire/deftype-children
+eve.retire/varr-children
+eve.retire/vec-header-children
+eve.slab-io/read-i32
+eve.slab-io/read-u8
+list
+vs.core/num-equals
+vs.core/num-int
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/case-core
+vs.macros/defn-core

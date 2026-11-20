@@ -1,0 +1,17 @@
+=
+nil?
+not
+reader-symbol?
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.macros/-agg-def-fold-p1?
+vs.macros/-agg-defs-find
+vs.macros/-agg-flags-has?
+vs.macros/-agg-pmap-head?
+vs.macros/-agg-resolve-qname
+vs.macros/-agg-stage-pure?
+vs.macros/-fnth
+vs.macros/-kw
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

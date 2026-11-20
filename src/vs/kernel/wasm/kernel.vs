@@ -28,7 +28,6 @@
             [vs.kernel.wasm.list    :as ll]
             [vs.kernel.wasm.string  :as st]
             [vs.kernel.wasm.serial  :as ser]
-            [vs.kernel.wasm.lazy    :as lz]
             [vs.kernel.wasm.field_bn254 :as fld]
             [vs.kernel.wasm.poseidon2 :as p2]
             [vs.kernel.wasm.merkle  :as mk]
@@ -107,7 +106,8 @@
       ll/body
       st/body
       ser/body
-      lz/body
+      ;; (lazy.vs, the kernel's chunked-seq carrier, is retired: c-speed U2.1 K6f, decision (f) — no module imported its
+      ;; chunk blocks, and the program's lazy seqs are core.vs's frames)
       fld/body
       ;; poseidon2.vs + merkle.vs — the aegis commitment machinery over the field (KW1-KW3,
       ;; docs/vs-crypto-libs/kernel-wasm-crypto-plan.md): split out of field_bn254.vs, same flat namespace.

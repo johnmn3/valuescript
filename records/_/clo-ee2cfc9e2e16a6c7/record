@@ -1,0 +1,10 @@
+vs-record 1
+name clo-ee2cfc9e2e16a6c7
+source vendor/eve/src/eve/set.cljc
+span sha256:b28481d69c170ef220b4abae56e9540ff454ebde3313e07ef85996cde8494e9c 1198
+order 1011193
+module clo-ee2cfc9e2e16a6c7 clo-ee2cfc9e2e16a6c7.wasm sha256:f7d692447ce12aa5663ff3aab23feef78f9aa46febe4e0285f67d2733c39af9d 418 kind=1 cid=clo-ee2cfc9e2e16a6c7 capc=0 argc=1 arity=65
+leaf clo-ee2cfc9e2e16a6c7 0 "eve.codec/value->eve-bytes"
+leaf clo-ee2cfc9e2e16a6c7 1 "eve.hamt-util/portable-hash-bytes"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

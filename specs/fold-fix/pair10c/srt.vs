@@ -1,0 +1,8 @@
+(ns srt (:require [clojure.string :as str]))
+(def a (subs "xPorto" 1))
+(def b (str/join "" ["Porto" " Alegre"]))
+(def ls (str/split-lines "Porto Alegre;1\nPorto;2\nPort;3"))
+(def ks (mapv #(first (str/split % #";")) ls))
+(println "LIT" (compare "Porto" "Porto Alegre") (compare "Porto Alegre" "Porto") (compare "ab" "abc") (compare "abc" "abd"))
+(println "DYN" (compare a b) (compare b a) (sort [b a]) (sort ks))
+(println "SORTBY" (sort-by first (map vector ks [1 2 3])))

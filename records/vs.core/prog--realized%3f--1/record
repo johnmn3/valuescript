@@ -1,36 +1,47 @@
 vs-record 1
 name vs.core/prog--realized?--1
 source src/vs/core.vs
-span sha256:bac00254811fde51b55f66c01c9ea7f1b422e8fdf31cefdd62a0c808c67264e7 604
-module fn fn.wasm sha256:5f0c224c36d934257155c8ac7a3d112b9c1a13bd0ec85f57ff6d87194df2f4b8 2517 kind=1
-leaf fn 0 "vs.core/rt-map?"
-leaf fn 1 "vs.core/rt-sorted?"
-leaf fn 2 "\x02:vs-type"
-leaf fn 3 "vs.core/rt-nil"
-leaf fn 4 "vs.core/-c2-get3"
-leaf fn 5 "java.util.concurrent.FutureTask"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.core/prog-h-future-done?"
-leaf fn 8 "clojure.core/Delay"
-leaf fn 9 "\x02:cell"
-leaf fn 10 "vs.core/rt-atom-peek"
-leaf fn 11 "vs.core/rt-seqat"
-leaf fn 12 "vs.core/-atom?"
-leaf fn 13 "kind"
-leaf fn 14 "vs.core/rt-atom-meta-get"
-leaf fn 15 "future"
-leaf fn 16 "vs.core/rt-lazy?"
-leaf fn 17 "vs.core/rt-cell?"
-leaf fn 18 "vs.core/rt-epoch-pin"
-leaf fn 19 "vs.core/rt-epoch-unpin"
-leaf fn 20 "vs.core/prog-h-promise?"
-leaf fn 21 "vs.core/prog-h-promise-cell"
-leaf fn 22 "java.lang.ClassCastException"
-leaf fn 23 "realized?: not a delay, a future or a lazy seq"
-leaf fn 24 "vs.core/prog-h-throwable"
-leaf fn 25 "throw-error"
+span sha256:0231a9cea38f33b56bf54161dda4fc5d102123d074cdf7d54a050a32eb8ee255 949
+order 1497
+module fn fn.wasm sha256:4a774c64bb37705eddcc72133db9ad0247886caae59a27653acd95606db5e135 3803 kind=1
+leaf fn 0 "clojure.lang.IPending"
+leaf fn 1 "isRealized"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-map?"
+leaf fn 5 "vs.core/rt-sorted?"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "vs.core/-c2-get3"
+leaf fn 9 "java.util.concurrent.FutureTask"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.core/prog-h-future-done?"
+leaf fn 12 "clojure.core/Delay"
+leaf fn 13 "\x02:cell"
+leaf fn 14 "vs.core/-atom?"
+leaf fn 15 "vs.core/-volatile?"
+leaf fn 16 "js/kr.runtime_deref"
+leaf fn 17 "vs.core/rt-atom-peek"
+leaf fn 18 "vs.core/rt-seqat"
+leaf fn 19 "kind"
+leaf fn 20 "vs.core/rt-atom-meta-get"
+leaf fn 21 "future"
+leaf fn 22 "vs.core/rt-lazy?"
+leaf fn 23 "vs.core/rt-cell?"
+leaf fn 24 "vs.core/rt-epoch-pin"
+leaf fn 25 "vs.core/rt-epoch-unpin"
+leaf fn 26 "vs.core/prog-h-promise?"
+leaf fn 27 "vs.core/prog-h-promise-cell"
+leaf fn 28 "java.lang.ClassCastException"
+leaf fn 29 "realized?: not a delay, a future or a lazy seq"
+leaf fn 30 "vs.core/prog-h-throwable"
+leaf fn 31 "throw-error"
+leaf fn 32 "vs.core/rt-call1"
+leaf fn 33 "vs.core/rt-truthy?"
+inline vs.core/-atom-or-volatile?
 inline vs.core/lazy-realized?
 inline vs.core/prog-h-delay?
+inline vs.core/prog-h-gen-kind
 inline vs.core/prog-h-vfuture?
 layout value
-minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

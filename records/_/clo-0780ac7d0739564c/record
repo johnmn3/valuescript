@@ -1,0 +1,14 @@
+vs-record 1
+name clo-0780ac7d0739564c
+source src/java/util/Collections.vs
+span sha256:b3ccc7e27d98f4567b481bc24fde540a5bd5e5bacf01f3bf72598ab9eb5f0f49 135
+order 1011270
+module clo-0780ac7d0739564c clo-0780ac7d0739564c.wasm sha256:40a481aa76922377c24c9396313c39c06f5f2f76d968f450038c9b136a3e953e 502 kind=1 cid=clo-0780ac7d0739564c capc=0 argc=2 arity=66
+leaf clo-0780ac7d0739564c 0 "\x02:vs-type"
+leaf clo-0780ac7d0739564c 1 "java.lang.UnsupportedOperationException"
+leaf clo-0780ac7d0739564c 2 "\x02:message"
+leaf clo-0780ac7d0739564c 3 "\x02:cause"
+leaf clo-0780ac7d0739564c 4 "vs.core/rt-kvmap-own"
+leaf clo-0780ac7d0739564c 5 "throw-error"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

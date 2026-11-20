@@ -1,0 +1,11 @@
+# door microbench, 3 runs (runs/door-{1,2,3}.{out,err}; 2026-11-06 00:26:58-00:28:34 ET; pair 6dfaae213161917f; binary /home/user/b1work/u0m/door_bench.wasm compiled by build.sh)
+# per case: the median of each run's 3 reps, then the median of the 3 run medians (ns/op, N=500,000); own = median - loop-only median (construct: loop-only; read: read-loop-only)
+loop-only                    run-medians 288 323 311  median 311 ns/op
+construct-vec[a b c d]       run-medians 5272 5427 5226  median 5272 ns/op  own 4961
+construct-StatsL(^:long)     run-medians 6898 6982 6878  median 6898 ns/op  own 6587
+construct-StatsI(^:int32)    run-medians 4782 4876 4860  median 4860 ns/op  own 4549
+read-loop-only               run-medians 313 311 314  median 313 ns/op
+read-(nth v 1)               run-medians 1185 1216 1213  median 1213 ns/op  own 900
+read-(.-sum StatsL)          run-medians 1060 1082 1070  median 1070 ns/op  own 757
+read-(.-sum StatsI)          run-medians 1009 1077 1050  median 1050 ns/op  own 737
+# wall per run: 31810 / 32101 / 31545 ms (runs/door-{1,2,3}.err)

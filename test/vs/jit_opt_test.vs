@@ -3,7 +3,7 @@
    Covers loop/recur, dotimes, nested loops, let-in-loop,
    when-in-loop, and cross-referencing recur bindings.
 
-   Run: node bin/valuescript.js test/vs/jit_opt_test.vs"
+   Run: vs test test/vs/jit_opt_test.vs"
   (:require [clojure.test :refer [deftest is testing]]))
 
 ;; ============================================================================

@@ -1,0 +1,37 @@
+vs-record 1
+name eve.core/__form67
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:08cf17a7eac2df276a76ad2d5c3b1fe135426566edf4f785cc283f8e3f1975b3 135
+module meta meta.wasm sha256:43e518f565dcd682e76cc8ed95e1172cf73c0fb211e5587f39fb39d3d862a632 447 kind=0
+module meta.1 meta.1.wasm sha256:6703e5df297456a5f3eb6987681181c59b420a8903ea4cc0d772ab53b7e73f5e 703 kind=0
+module meta.2 meta.2.wasm sha256:38f839fceb3975175f6049334d4ecc9466636ce57efe382da87cc86c16f3015a 709 kind=0
+leaf meta 0 "eve.core/ITransientCollection"
+leaf meta 1 "lookup-value"
+leaf meta 2 "default"
+leaf meta 3 "vs.core/prog-h-proto-type!"
+leaf meta.1 0 "default"
+leaf meta.1 1 "identity"
+leaf meta.1 2 "clo-6218dc2d87b7ec57"
+leaf meta.1 3 "vs.core/rt-win-open"
+leaf meta.1 4 "vs.core/rt-win-q1"
+leaf meta.1 5 "vs.core/rt-win-q2"
+leaf meta.1 6 "eve.core/ITransientCollection"
+leaf meta.1 7 "lookup-value"
+leaf meta.1 8 "clo-931a35697145fe19"
+leaf meta.1 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.1 10 "-conj!"
+leaf meta.1 11 "vs.core/prog-h-ptab-put!"
+leaf meta.2 0 "default"
+leaf meta.2 1 "identity"
+leaf meta.2 2 "clo-026402f91f3a97b0"
+leaf meta.2 3 "vs.core/rt-win-open"
+leaf meta.2 4 "vs.core/rt-win-q1"
+leaf meta.2 5 "vs.core/rt-win-q2"
+leaf meta.2 6 "eve.core/ITransientCollection"
+leaf meta.2 7 "lookup-value"
+leaf meta.2 8 "clo-585201b96f61bec1"
+leaf meta.2 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.2 10 "-persistent!"
+leaf meta.2 11 "vs.core/prog-h-ptab-put!"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

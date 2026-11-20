@@ -1,0 +1,2 @@
+RUN-TRIP form 37 throw {:vs-type "clojure.lang.ArityException", :message "Wrong number of args (1) passed to a fn"}
+rc=1 wall_ms=764 maxrss_kb=107816

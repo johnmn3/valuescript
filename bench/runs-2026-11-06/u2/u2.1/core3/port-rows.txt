@@ -1,0 +1,132 @@
+;; c-speed U2.1 NR, lane CORE-3 — the program_runtime.vs rows the rest of NR needs, written for the lane that owns
+;; program_runtime.vs (this lane edits core.vs only). Each block is the exact row text (the defn- helpers named are the
+;; port's own: $str_flat :19129, $utf8_width :19141, $ch_intern :22027, $pg_list_head :26800, $pg_list_next :26811,
+;; kernel/list_node_ref (imported :426), $re_pat / $re_subject / $re_compile / $re_setup / $re_run / $re_answer /
+;; $re_boundary / $re_release :84812-84900, $leaf_of_buf :23988, $accnew / $accpush, $uzp, $cbox_i32), then the core.vs
+;; text that calls it — NOT in core.vs today: a core row calling a name the port does not export is an unresolved callee.
+;; Every index crosses as two halves hi·4096 + lo (the rt-hof-at convention): each half is a table box, so no INT32 box
+;; is minted a call past byte 4,095 (K8's argument box, u2.1/k8.md §0).
+
+;; ── 1. THE STRING CURSOR (the brief's §2.2 "string by characters"; replaces pitems' $str_chars builder on the reduce path)
+     ;; the string's bytes in ONE leaf: a STRING_LEAF itself; a rope copied out once ($str_flat copies a rope on every
+     ;; call, so the cursor below flattens first and every read after is O(1))
+     (wasm/defn rt_str_leaf {:export "prog:vs.core/rt-str-leaf"} [s]
+       (wasm/let [n 0 b 0 r 0]
+         (wasm/when (wasm/= (wasm/i64-load s) (wasm/i64-const "-7523094288207667918")) (wasm/return s))   ;; STRING_LEAF_CID_LO
+         (wasm/set! n (kernel/string_length s))
+         (wasm/set! b (str_flat s))
+         (wasm/set! r (leaf_of_buf b n))
+         (free_sized b (wasm/+ n 1))
+         r))
+     ;; the canonical char of the character at byte hi·4096 + lo of a LEAF, as $str_chars cuts it ($utf8_width: a
+     ;; well-formed sequence of 1-4 bytes, else one stray byte; $ch_intern: interned, no block an element); nil past the end
+     (wasm/defn rt_str_char_b {:export "prog:vs.core/rt-str-char-b"} [s hi lo]
+       (wasm/let [n 0 i 0]
+         (wasm/set! n (kernel/string_length s))
+         (wasm/set! i (wasm/+ (wasm/shl (uzp hi) 12) (uzp lo)))
+         (wasm/when (wasm/>=u i n) (wasm/return 0))
+         (ch_intern (wasm/+ (wasm/+ s 24) i) (utf8_width (wasm/+ s 24) n i))))
+     ;; that character's byte width (1-4, a table box); 0 past the end
+     (wasm/defn rt_str_cw_b {:export "prog:vs.core/rt-str-cw-b"} [s hi lo]
+       (wasm/let [n 0 i 0]
+         (wasm/set! n (kernel/string_length s))
+         (wasm/set! i (wasm/+ (wasm/shl (uzp hi) 12) (uzp lo)))
+         (wasm/when (wasm/>=u i n) (wasm/return (cbox_i32 0)))
+         (cbox_i32 (utf8_width (wasm/+ s 24) n i))))
+
+;; core.vs, beside prog-h-reduce-map (and the two arms below in prog--reduce--3 / --2's non-lazy arm, before the
+;; prog-h-kv-map? test: `(if (rt-text? c) (prog-h-reduce-str f init c true) …)` / `(if (rt-text? c) (prog-h-reduce-str f
+;; (rt-nil) c false) …)`):
+;; a string by its CHARACTERS, as (seq s) yields them (c-speed U2.1 NR, the brief's §2.2): a byte cursor over its one leaf,
+;; each character interned where it lies (rt-str-char-b), the next one's byte by its width (rt-str-cw-b) — no character
+;; builder (pitems' $str_chars), no block an element
+(defn prog-h-reduce-str [f init s seeded]
+  (let [t (rt-str-leaf s)
+        n (rt-strlen t)]
+    (if (< n 1)
+      (if seeded init (rt-call0 f))
+      (loop [b (if seeded 0 (rt-str-cw-b t 0 0)) acc (if seeded init (rt-str-char-b t 0 0))]
+        (if (< b n)
+          (let [r (rt-call2 f acc (rt-str-char-b t (bit-shift-right b 12) (bit-and b 4095)))]
+            (if (prog-h-reduced? r)
+              (frame-slot-offset r 0)
+              (recur (+ b (rt-str-cw-b t (bit-shift-right b 12) (bit-and b 4095))) r)))
+          acc)))))
+
+;; ── 2. A KERNEL LIST BY ITS NODES (the brief's §2.2 "list by its nodes"; replaces $lix's copy on the reduce path)
+     ;; the head node of a kernel list (nil when it is empty) · a node's element, the block its value slot names ($lix's
+     ;; read) · the node after it (nil past the last). A node is a block of the list the caller holds: read, never stored
+     (wasm/defn rt_lnode_head {:export "prog:vs.core/rt-lnode-head"} [l] (pg_list_head l))
+     (wasm/defn rt_lnode_val {:export "prog:vs.core/rt-lnode-val"} [nd] (kernel/list_node_ref nd))
+     (wasm/defn rt_lnode_next {:export "prog:vs.core/rt-lnode-next"} [nd] (pg_list_next nd))
+
+;; core.vs (arm in prog--reduce--3 / --2's non-lazy arm: `(if (rt-klist? c) (prog-h-reduce-list f init c true) …)`):
+(defn prog-h-reduce-list [f init l seeded]
+  (let [h (rt-lnode-head l)]
+    (if (rt-nil? h)
+      (if seeded init (rt-call0 f))
+      (loop [nd (if seeded h (rt-lnode-next h)) acc (if seeded init (rt-lnode-val h))]
+        (if (rt-nil? nd)
+          acc
+          (let [r (rt-call2 f acc (rt-lnode-val nd))]
+            (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (rt-lnode-next nd) r))))))))
+
+;; ── 3. re-seq AS A CURSOR OVER re_run (decision (n); replaces the eager rt_re_seq builder)
+     ;; up to 32 of re's matches in s, searched from byte phi·4096 + plo — rt_re_seq's walk (the next search from a match's
+     ;; end, one character on past an empty match) — with X's Matcher.last (+64) and oldLast (+112) set to the previous
+     ;; chunk's last match end lhi·4096 + llo before the first search (rt_re_find_m carries the matcher's last the same way),
+     ;; so a \G or \b{g} reads across a chunk boundary as within one; answered as a builder of the matches, then TWO items: the
+     ;; next search's byte and the last match's end, each as a number (nil when the search reached the subject's end); nil
+     ;; when no match is left. One compile and one setup a chunk, released before the answer
+     (wasm/defn rt_re_seq_from {:export "prog:vs.core/rt-re-seq-from"} [re s phi plo lhi llo]
+       (wasm/let [ps 0 x 0 h 0 pos 0 a 0 e 0 len 0 k 0]
+         (re_pat re)
+         (re_subject s)
+         (wasm/set! ps (re_compile re 0))
+         (wasm/set! x (re_setup ps s))
+         (wasm/set! len (wasm/i32-load x :offset 16))
+         (wasm/set! pos (wasm/+ (wasm/shl (uzp phi) 12) (uzp plo)))
+         (wasm/set! e (wasm/+ (wasm/shl (uzp lhi) 12) (uzp llo)))
+         (wasm/i32-store x e :offset 64)
+         (wasm/i32-store x e :offset 112)
+         (wasm/set! h (accnew))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= k 32))
+             (wasm/br-if d (wasm/> pos len))
+             (wasm/br-if d (wasm/zero? (re_run x pos 0)))
+             (wasm/drop (accpush h (re_answer x)))
+             (wasm/set! k (wasm/+ k 1))
+             (wasm/set! a (wasm/i32-load (wasm/i32-load x :offset 32)))
+             (wasm/set! e (wasm/i32-load (wasm/i32-load x :offset 32) :offset 4))
+             (wasm/set! pos e)
+             (wasm/when (wasm/= e a)
+               (wasm/set! pos (wasm/+ pos 1))
+               (wasm/block cd
+                 (wasm/loop cl
+                   (wasm/br-if cd (re_boundary x pos))
+                   (wasm/set! pos (wasm/+ pos 1))
+                   (wasm/br cl))))
+             (wasm/br l)))
+         (re_release ps x)
+         (wasm/when (wasm/zero? k) (wasm/return 0))
+         (wasm/drop (accpush h (wasm/if (wasm/bit-or (wasm/< k 32) (wasm/> pos len)) 0 (cbox_i32 pos))))
+         (wasm/drop (accpush h (cbox_i32 e)))
+         h))
+
+;; core.vs (prog--re-seq--2 today: `(rt-re-seq re s)`, the eager builder): Clojure's re-seq realises its first match at the
+;; call and the rest lazily; here a chunk of up to 32 matches a realisation, handed out as PLAIN cells (no chunk count:
+;; (chunked-seq? (re-seq …)) stays false, as Clojure's Cons is not chunked); a held re-seq is a cache like any lazy seq
+(defn prog-h-re-chunk [re s pos last]
+  (let [b (rt-re-seq-from re s (bit-shift-right pos 12) (bit-and pos 4095) (bit-shift-right last 12) (bit-and last 4095))]
+    (if (rt-nil? b)
+      (rt-nil)
+      (let [n (- (rt-hof-len b) 2)
+            nx (rt-hof-at b 0 n)
+            le (rt-hof-at b 0 (+ n 1))
+            v [re s nx le]   ;; one capture for the thunk below
+            t (if (rt-nil? nx) (rt-nil) (lazy-seq* (fn [] (prog-h-re-chunk-v v))))]
+        (loop [j (- n 1) tail t]
+          (if (< j 0) tail (recur (- j 1) (lazy-cell (rt-hof-at b 0 j) tail))))))))
+(defn prog-h-re-chunk-v [v] (prog-h-re-chunk (rt-seqat v 1 0) (rt-seqat v 1 1) (rt-seqat v 1 2) (rt-seqat v 1 3)))
+(defn prog--re-seq--2 [re s] (prog-h-re-chunk re s 0 0))

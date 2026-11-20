@@ -1,0 +1,19 @@
+vs-record 1
+name vs.macros/-agg-extract-ops
+source src/vs/macros.vs
+span sha256:404996a58986d96dd8ea0c6c8cb3b860d8e7ff36c771723119ec908141cb82f5 230
+order 441
+module fn fn.wasm sha256:306fadde060217ac81d07c546a4fc3c4cad8149d2d95ea7214470a34f4469404 1353 kind=1
+leaf fn 0 "vs.kernel-collections/reader_accum_new"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-agg-combiner"
+leaf fn 3 "vs.kernel-collections/reader_accum_push"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "vs.form-runtime/isList"
+leaf fn 6 "vs.form-runtime/formCount"
+leaf fn 7 "vs.form-runtime/makeVector"
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-make-vector
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

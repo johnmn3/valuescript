@@ -1,0 +1,30 @@
+vs-record 1
+name java.util.Arrays/setAll
+source src/java/util/Arrays.vs
+span sha256:2ad064f5a8da8e8477a85166b9c0e12cfac9605c4f6479563fa297b556ea5992 161
+order 1007102
+module fn fn.wasm sha256:d6d351439da66fa57d88daefcf60683b352c71a0e234bfaa65b62fc319584af7 1527 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.core/rt-acc?"
+leaf fn 7 "true?"
+leaf fn 8 "java.lang.UnsupportedOperationException"
+leaf fn 9 "a ValueScript vector is immutable: make the array with int-array / long-array / double-array / make-array"
+leaf fn 10 "clo-6423ad932a46d69f"
+leaf fn 11 "count"
+leaf fn 12 "range"
+leaf fn 13 "map"
+leaf fn 14 "vector"
+leaf fn 15 "lookup-value"
+leaf fn 16 "map-indexed"
+leaf fn 17 "seq"
+leaf fn 18 "first"
+leaf fn 19 "second"
+leaf fn 20 "aset"
+leaf fn 21 "next"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

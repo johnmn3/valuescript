@@ -1,0 +1,54 @@
+vs-record 1
+name eve.array/sub!
+source vendor/eve/src/eve/array.cljc
+span sha256:17d8a3b81af1bd6f9c680b3a91ad7370ad2335bef31fb9959b9ae1312561951f 237
+module meta meta.wasm sha256:03e2ed5d2e4b8a6f0deebd5a164d6baa3f939f61e2795551966efb3be6e57ffc 807 kind=0
+module fn fn.wasm sha256:1c4e9934adfa6abf2541309c879e223a511f49ff8da8278b142001c9e7c027a3 1638 kind=1 arity=67
+leaf meta 0 "eve.array/sub!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sub!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Atomically subtract from value at index, returning the old value.\x0a   Integer types only."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arr"
+leaf meta 12 "\x01idx"
+leaf meta 13 "\x01delta"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "vs.core/num-int"
+leaf fn 4 "vs.core/num-le"
+leaf fn 5 "vs.core/num-not-equals"
+leaf fn 6 "sub!"
+leaf fn 7 " requires an integer-typed array (not supported on :float32/:float64)"
+leaf fn 8 "str"
+leaf fn 9 "\x02:eve/illegal-argument"
+leaf fn 10 "zipmap"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "eve.core/ICounted--vs-t--count"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.core/num-ge"
+leaf fn 16 ": index out of bounds: "
+leaf fn 17 " for length "
+leaf fn 18 "cons"
+leaf fn 19 "seq-rest"
+leaf fn 20 "vs.interop/java-str"
+leaf fn 21 "\x02:eve/index-out-of-bounds"
+leaf fn 22 "clo-f6b4558377d36a0e"
+leaf fn 23 "eve.array/IEveArray--vs-t--update-elem!"
+leaf fn 24 "vs.core/rt-ptab-call3"
+inline eve.array/-update-elem!
+inline eve.array/bounds-check!
+inline eve.array/require-atomic!
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

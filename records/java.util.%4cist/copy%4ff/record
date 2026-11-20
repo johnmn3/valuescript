@@ -1,0 +1,38 @@
+vs-record 1
+name java.util.List/copyOf
+source src/java/util/List.vs
+span sha256:3c3af01a1c4b12bbbed981d2086353644e3d9b3078f8a06f60aa93ae08b37e55 179
+order 1006939
+module fn fn.wasm sha256:a99874c90a10be37d5a4fe9fb57aa9c376c513a3778dea5272cea1aa59a66c3b 2883 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+leaf fn 6 "map?"
+leaf fn 7 "get"
+leaf fn 8 "string?"
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 "#"
+leaf fn 11 "toArray"
+leaf fn 12 "str"
+leaf fn 13 "vs.interop/-methods"
+leaf fn 14 "lookup-value"
+leaf fn 15 "deref"
+leaf fn 16 "contains?"
+leaf fn 17 "vs.interop/find-method*"
+leaf fn 18 "vs.core/rt-win-open"
+leaf fn 19 "vs.core/rt-win-q1"
+leaf fn 20 "vs.core/rt-win-q2"
+leaf fn 21 "assoc"
+leaf fn 22 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 23 "vs.interop/invoke"
+leaf fn 24 "vec"
+leaf fn 25 "entrySet"
+leaf fn 26 "vector?"
+leaf fn 27 "seq"
+leaf fn 28 "first"
+leaf fn 29 "next"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

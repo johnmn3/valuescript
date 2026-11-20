@@ -2,22 +2,35 @@ vs-record 1
 name vs.core/prog-h-future-failed
 source src/vs/core.vs
 span sha256:b8f8c87c0acbd8039fcd2e89e1876ecfa061f888ad3551866f8bb3fc1f8e5a11 427
-module fn fn.wasm sha256:07912d5d585c6de4a1d6bdc5ca779979f671f2f78ce6d0b900e59f5ad0fdc751 775 kind=1
+order 2165
+module fn fn.wasm sha256:1b75cbb35319adfba77224029c7c830ae054958378633c4ae37ceafc68f7eb68 1328 kind=1
 module clo-8e848403f841c772 clo-8e848403f841c772.wasm sha256:27e77b0822b231a68f5a4a07e204847bed1fd29c5e3b98219ae312995e98aa45 342 kind=1 cid=clo-8e848403f841c772 capc=1 argc=0
 leaf fn 0 "java.util.concurrent.ExecutionException"
-leaf fn 1 "vs.core/prog-h-exc-tostring"
-leaf fn 2 "vs.core/prog-h-throwable"
-leaf fn 3 "\x02:cause"
-leaf fn 4 "vs.core/rt-passoc"
-leaf fn 5 "identity"
-leaf fn 6 "clo-8e848403f841c772"
-leaf fn 7 "vs.core/rt-try0"
-leaf fn 8 "vs.core/rt-map0"
-leaf fn 9 "\x02:vs-type"
-leaf fn 10 "clojure.core/Delay"
-leaf fn 11 "\x02:cell"
-leaf fn 12 "vs.core/rt-volatile-new"
-leaf fn 13 "\x02:vs-future"
+leaf fn 1 "vs.core/prog-h-throwable?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/-c2-get3"
+leaf fn 5 "\x02:message"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 ": "
+leaf fn 8 "vs.core/rt-scat"
+leaf fn 9 "vs.core/prog-h-str1"
+leaf fn 10 "clojure.lang.ExceptionInfo"
+leaf fn 11 "values-equal"
+leaf fn 12 " "
+leaf fn 13 "\x02:data"
+leaf fn 14 "vs.core/prog-h-throwable"
+leaf fn 15 "\x02:cause"
+leaf fn 16 "vs.core/rt-passoc"
+leaf fn 17 "identity"
+leaf fn 18 "clo-8e848403f841c772"
+leaf fn 19 "vs.core/rt-try0"
+leaf fn 20 "vs.core/rt-map0"
+leaf fn 21 "clojure.core/Delay"
+leaf fn 22 "\x02:cell"
+leaf fn 23 "vs.core/rt-volatile-new"
+leaf fn 24 "\x02:vs-future"
 leaf clo-8e848403f841c772 0 "throw-error"
-layout none
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+inline vs.core/prog-h-exc-tostring
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

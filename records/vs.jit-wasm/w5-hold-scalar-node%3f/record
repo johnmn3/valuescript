@@ -1,21 +1,30 @@
 vs-record 1
 name vs.jit-wasm/w5-hold-scalar-node?
 source src/vs/jit_wasm.vs
-span sha256:c752d2d15bac2f919c15605c9d5f84510bf0edff893af4b29ad2a531c198209a 465
-module fn fn.wasm sha256:9a462071534e5227cefb6a4e02184c8ca7cdb5941d9622ab37b52ea5d0538ac0 1941 kind=1
+span sha256:f91cdb0903f5f704587804e5f1939fb9f83f5c16a156bb129aefb355adb3a7fc 539
+order 1140
+module fn fn.wasm sha256:ba0916f035c39f30a81ad02e928696110c7f72dcd39564f9e575855de7d78992 2609 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
 leaf fn 2 "greater-or-equal"
-leaf fn 3 "args"
-leaf fn 4 "vs.jit-wasm/ir-get"
-leaf fn 5 "vs.jit-wasm/ir-count"
-leaf fn 6 "vs.jit-wasm/-u5-core-name"
-leaf fn 7 "+"
-leaf fn 8 "*"
-leaf fn 9 "vs.jit-wasm/w5-num-node?"
-leaf fn 10 "vs.jit-wasm/w5-nilbool-node?"
+leaf fn 3 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.jit-wasm/w5-rung-mt"
+leaf fn 9 "args"
+leaf fn 10 "vs.jit-wasm/ir-get"
+leaf fn 11 "vs.jit-wasm/ir-count"
+leaf fn 12 "vs.jit-wasm/-u5-core-name"
+leaf fn 13 "+"
+leaf fn 14 "*"
+leaf fn 15 "vs.jit-wasm/w5-num-node?"
+leaf fn 16 "vs.jit-wasm/w5-nilbool-node?"
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-type-key
+inline vs.jit-wasm/w5-f3b?
+inline vs.jit-wasm/w5-rung-type?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,eb7cddae7f9d371a003a3e6f7464f610d9aa6702648e95e90bfcc6aba5e62396,91ddfe810d26557ccb3a8f792e8a6fb433b2df40f2a0455edb4010cf4ca79274
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

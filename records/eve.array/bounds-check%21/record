@@ -1,0 +1,41 @@
+vs-record 1
+name eve.array/bounds-check!
+source vendor/eve/src/eve/array.cljc
+span sha256:f2d4edbb821306be2c3c8cc5fe654f4e9f4d401e84a0475a8618e84be9669f7b 213
+module meta meta.wasm sha256:b5656ecd24c086c80ebd861bc77e146fc0ca376515b1d15a1a285bbf50dd283b 740 kind=0
+module fn fn.wasm sha256:2824ab18a2da460b13c4a0febfaa1b555d6c00bc39e0a53c7ab3b7a0cda3d045 913 kind=1 arity=67
+leaf meta 0 "eve.array/bounds-check!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bounds-check!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01arr"
+leaf meta 10 "\x01idx"
+leaf meta 11 "\x01op"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.core/ICounted--vs-t--count"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 ": index out of bounds: "
+leaf fn 6 " for length "
+leaf fn 7 "cons"
+leaf fn 8 "seq-rest"
+leaf fn 9 "vs.interop/java-str"
+leaf fn 10 "\x02:eve/index-out-of-bounds"
+leaf fn 11 "zipmap"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+inline eve.core/count
+inline eve.encoding/index-out-of-bounds
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

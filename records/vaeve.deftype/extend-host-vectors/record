@@ -1,0 +1,41 @@
+vs-record 1
+name vaeve.deftype/extend-host-vectors
+source vendor/eve/src/eve/deftype.cljc
+span sha256:fe53fde8af31b53658c7eea8e6768db0c5cfa4cc62d82c45dc5ad3ae2c187c63 286
+module meta meta.wasm sha256:6a27fbc4a07630ec0b92124bab7254dd210f62fe7b1d494079f5e34023831abc 555 kind=0
+module meta.1 meta.1.wasm sha256:0f228c72910622c248e06301b2a0fca149dafd31eeb2776b4126f21172a8c2b3 1031 kind=0
+module meta.2 meta.2.wasm sha256:6a27fbc4a07630ec0b92124bab7254dd210f62fe7b1d494079f5e34023831abc 555 kind=0
+module meta.3 meta.3.wasm sha256:6d7ddb2a22fe8967fe318d30bc9e9d2e68799a9e994e3463f024a3c568fb5f07 466 kind=0
+leaf meta 0 "\x01vaeve.deftype/extend-host-vectors"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "cons"
+leaf meta 4 "make-arity-fn"
+leaf meta.1 0 "eve.deftype/extend-host-vectors"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.deftype"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01extend-host-vectors"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01proto"
+leaf meta.1 10 "\x01&"
+leaf meta.1 11 "\x01impls"
+leaf meta.1 12 "list"
+leaf meta.1 13 "\x02:doc"
+leaf meta.1 14 "Extend proto to the host's own vectors (its persistent vector and, where\x0a   it is a type of its own, its subvec), each with the given method bodies:\x0a   (extend-host-vectors P (-m [v] ...))."
+leaf meta.1 15 "zipmap"
+leaf meta.1 16 "merge"
+leaf meta.1 17 "\x02:macro"
+leaf meta.1 18 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "\x01vaeve.deftype/extend-host-vectors"
+leaf meta.2 1 "make-fn-value"
+leaf meta.2 2 "make-variadic-fn"
+leaf meta.2 3 "cons"
+leaf meta.2 4 "make-arity-fn"
+leaf meta.3 0 "eve.deftype/extend-host-vectors"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

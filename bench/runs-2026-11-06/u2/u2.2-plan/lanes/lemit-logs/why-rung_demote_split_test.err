@@ -1,0 +1,48 @@
+SCOPE-OPEN fn/1 loop first-impure=call:vs.core/rt-dbl-bits
+SCOPE-OPEN fn/1 loop first-impure=call:vs.core/rt-dbl-bits
+SCOPE-OPEN fn/1 loop first-impure=call:vs.core/num-add
+SCOPE-OPEN fn/1 loop first-impure=call:vs.core/char-subs
+SCOPE-OPEN fn/1 loop first-impure=call:vs.core/rt-dbl-bits
+SCOPE-OPEN fn/1 loop first-impure=call:vs.core/rt-dbl-bits
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/rt-dbl-bits
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/rt-dbl-bits
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/rt-dbl-bits
+SCOPE-OPEN fn/1 loop first-impure=call:vs.core/rt-dbl-bits
+SCOPE-OPEN fn/1 loop first-impure=call:vs.core/rt-dbl-bits
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/num-add
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/char-subs
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/num-add
+SCOPE-OPEN fn/1 loop first-impure=call:vs.core/char-subs
+SCOPE-OPEN fn/1 loop first-impure=call:vs.core/num-add
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/rt-dbl-bits
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/rt-dbl-bits
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/rt-dbl-bits
+SCOPE-OPEN fn/1 loop first-impure=call:vs.core/rt-dbl-bits
+SCOPE-OPEN fn/1 loop first-impure=call:vs.core/rt-dbl-bits
+V 0 690 1409
+V 1 690 1409
+V 2 723 1409
+V 3 891 1409
+V 4 941 1409
+V 5 965 1409
+V 6 850 1409
+V 7 409 1409
+V 8 2473 1409
+V 9 2469 1409
+V 10 2083 1409
+V 11 1913 1409
+V 12 2331 1409
+V 13 2835 1409
+V 14 1695 1409
+V 15 1695 1409
+V 16 2238 1441
+V 17 2453 1441
+V 18 2459 1457
+V 19 2446 1457
+S 0 0 0 0
+E 755 16511 0 0
+Z 6037 2392779 2986 9023
+I 730 1403 1466 13869
+B 908 1239 77 25959
+L 1289829 132 5 95
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-def-var!)

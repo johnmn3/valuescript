@@ -1,0 +1,16 @@
+clojure.core/merge
+eve.deftype-proto.data/compare-bytes
+eve.flat.chunk/key-bytes
+eve.flat.chunk/utf8-bytes
+first
+list
+mapv
+pr-str
+second
+sort-by
+vs.core/prog-h-catch?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

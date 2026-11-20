@@ -1,0 +1,27 @@
+vs-record 1
+name eve.net.edwards/BY-BE
+source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
+span sha256:685952ebf9d1872f981a0f91f6ec453605d479cb017fd1e382fc187222cc4320 55
+module value value.wasm sha256:3aadf4a034ad4f50ae08394bd7310446af72fe2b3482e8372b7896091ee15a61 565 kind=2
+module meta meta.wasm sha256:a7f8be13ecf3c7cf804907e5a61f61bbae410cbcdd1dfdbc001fb467dd1dce3f 690 kind=0
+leaf value 0 "eve.net.edwards/BY-BE"
+leaf value 1 "eve.net.ed25519/BY"
+leaf value 2 "lookup-value"
+leaf value 3 "eve.net.ed25519/pack25519"
+leaf value 4 "rseq"
+leaf value 5 "vec"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "eve.net.edwards/BY-BE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.edwards"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01BY-BE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

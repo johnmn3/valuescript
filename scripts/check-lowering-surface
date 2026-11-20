@@ -1,0 +1,2559 @@
+#!/usr/bin/env python3
+"""check-lowering-surface — O8.2: every runtime row a compiler lowering can EMIT exists, at the arity it is emitted at.
+
+WHAT IT CHECKS. The lowerings (vs/src/vs/macros.vs, analyzer.vs) write generated code as forms: a symbol is minted by the
+reader's constructor — (vs.reader-host/sym "open!" "vs.ThreadUnsafePscr"), or a one-line helper over it such as macros.vs
+-agg-pscr — and a call is a list headed by it: (-list3 h a b), (-make-list (-acc-push … (-acc1 h) …)), the analyzer's
+(make-list (accumulator-2 h x)); the analyzer also writes IR calls, (make-call-node (make-var-node … "vs.core/rt-scat")
+(form-vec <acc>)). For every vs.ThreadUnsafePscr/* and vs.core/* name such code can emit, the check derives the counts it
+is emitted at (a list of n+1 elements headed by the name is a call of n arguments; the name anywhere else is a value)
+and resolves the name as THE LINK resolves a program leaf (boot.vs $st_resolve), from the sources:
+  (0)  a kernel port row (wasm/defn N {:export "prog:<ns>/<name>"} [params]) taking exactly n params, or its arity row
+       prog:<ns>/<name>/<n> (every .vs directly under vs/src/vs/kernel/wasm; `:- :f64` annotations are not params; a
+       wasm/defn- is no export);
+  (0b) a retired row's core.vs body prog--<S'> / prog--<S'>--<n> (S' = S with '/' -> '--', '.' -> '-'); its spread row
+       prog--<S'>--& is taken as serving any count (the declared arity set it is checked against is not read);
+  (2)  for vs.core/*, core.vs's own member: a defn with an arity taking n (fixed, or a rest arm at or below n), or a def /
+       defmacro (a value: any count).
+FAIL: a name with no row and no member (NO EXPORT); a count no row or member takes (ARITY); a lowering helper called with
+a count none of its arities take while it carries such a name, at any depth of its arguments (BUILDER: the lowering throws
+and the compile falls back with no trace — the class 356f07ac fixed).
+
+WHY "CAN EMIT" NEEDS A READING, NOT A GREP. HEAD's macros.vs still holds emitters of unexported names (the F5 tier-2 machine:
+ld64, st64!, probe, hash-key, reserve!/3, commit!/3; the P2 merge: promote, deopt) that cannot run: tier is always the
+literal 1, and -agg-admit answers :p2-unwired for every P2 site. So the check runs the two files abstractly. Values are
+sets of constants (strings, numbers, nil, booleans, keywords by name), the target symbols, and the shapes of the forms and
+accumulators being built; every helper is interpreted from its own defn (the builders too — no builder list is hard-coded)
+over a model of the primitives beneath them (reader_accum_new/push, makeList/makeVector, formCount/formNth,
+isList/isVector, the symbol and keyword constructors, js/Object.is, Number.isFinite …). Calls are context-sensitive; a
+budget joins the contexts of an expensive defn and of a recursion by WIDENING, which keeps what did not change (the tier
+inside -agg-row's changing rg tuple) and sends what grows to TOP; a let over 2-4 constants is read once per constant;
+nil? / keyword? / truthiness tests narrow their operand per branch. Keyword IDENTITY is never decided (reader-host keywords
+are fresh objects, so (-val-eq k (-kw "p1")) may go either way); a test by name (-kw-is?, a string compare) is.
+Accumulators are MUTABLE (analyzer stmt-swap-form drops a push's answer and reads the accumulator it holds): each carries
+its allocation, and a count is believed only if no push on that allocation went past it and it never escaped into code
+the reading cannot follow — otherwise it is "n or more". Entry points: every defn another corpus file names, every public
+defn its own file never calls, every defn used as a value. A minting site (file, line, column) no entry reaches is DEAD:
+it is printed with what it would emit (its defn read as an entry point) and does not fail the check — it fails the moment
+a change makes it reachable.
+
+WHAT IT CATCHES (measured with --rev; each run 3-4 s):
+  700551a1 (= 3401aa66's parent for macros.vs, the F5 lowering before it was wired): FAIL, 4 names — open! emitted with 4
+    arguments against pscr_open's 5 params; probe-and-update!, promote and the deopt sentinel exported by nothing.
+  6a2265c9 (356f07ac's parent): FAIL, 5 — those four, plus BUILDER on the P2 merge's (-list3 reduce …) of four items
+    (absorb!, deopt); the tier-2 (-list4 st64! …) of five reads DEAD with its BUILDER line.
+  356f07ac FAIL (4) · 3401aa66 PASS · 057101cd PASS · HEAD 2f8d89e1 PASS, the eight dead names above printed SURFACE-DEAD.
+
+WHAT IT DOES NOT READ (each printed or counted; none can fail the check):
+  - a symbol whose namespace is not a constant (analyzer `(vs.reader-host/sym nm qns)`), a name with no constant part,
+    and the rest of a name past its constant prefix (`(str "rt-ptab-call" ar)`: some name must start with the prefix —
+    else that FAILs — and the candidates are printed);
+  - the count of a call built from an accumulator grown by a loop or another form (checked as "n or more"), and the
+    arity of a use that flowed where the reading cannot follow (into a host call, a map): its existence is checked;
+  - THE LINK's GROUND rows and aliases ($st_resolve steps 1 and 3: the template's rows, built from records), names
+    written by syntax-quote templates, and the wasm backend's own direct calls (jit_wasm.vs w5-emit-dcall);
+  - clojure.core/* (-core-sym): core functions, not runtime rows (O8.4's call-arity lint reads those calls);
+  - packed / byte-built name literals inside the kernel ports (D1's F2 match names): O8.3's check.
+
+  vs/scripts/check-lowering-surface [<vs/src/vs dir>]   the tree on disk (default: this script's ../src/vs)
+  vs/scripts/check-lowering-surface --rev <commit>       a committed tree, read with git cat-file (no checkout, no write)
+  vs/scripts/check-lowering-surface --self-test          planted fixtures: each defect class FAILs; dead and grown-in-place
+                                                         sites, budgets and keyword identity behave as above (no wasm)
+  options: --quiet (failures, dead defects and the result line) · --verbose (timings, interpreter counts)
+
+Prints `SURFACE ok|FAIL <ns>/<name> · emitted call/<n>[+] [value] at <file>:<lines> · declared: <rows / members>` per live
+name (vs.ThreadUnsafePscr first), `SURFACE-DEAD …` per dead name, `SURFACE-DYN` / `SURFACE-UNREAD` notes, and
+`LOWERING-SURFACE RESULT: PASS|FAIL · …`. Exit 0 PASS · 1 FAIL (each failing name printed) · 2 usage, a missing input file,
+an unreadable revision or a form the reader cannot parse. A plain check: no baseline, no allowlist.
+"""
+import bisect, os, re, subprocess, sys, threading, time
+
+TARGETS = ('vs.ThreadUnsafePscr', 'vs.core')
+EMITTERS = ('macros.vs', 'analyzer.vs')
+SETCAP = 12          # atoms in one abstract value before it widens
+CTX_LIMIT = 8        # distinct argument contexts of an expensive defn before its arguments are joined
+EXPENSIVE = 120      # body nodes from which a defn counts as expensive
+WIDEN_LIMIT = 24     # re-widenings of one defn's joined context before its arguments go to TOP (a backstop: widen ends)
+REC_DEPTH = 16       # nested recursive calls of one defn before its arguments go to TOP
+LOOP_ITERS = 6       # fixpoint rounds of a loop (or a self-recurring defn) before its changing bindings go to TOP
+SPLIT_MAX = 4        # a let binding over 2..SPLIT_MAX constants is evaluated once per constant …
+SPLIT_BUDGET = 16    # … while the product of the splits along the path stays within this
+COLL_MAX = 64        # elements tracked in one form / accumulator
+
+# ── the reader ─────────────────────────────────────────────────────────────────────────────────────────────────────
+class ReadError(Exception):
+    pass
+
+class Node:
+    __slots__ = ('k', 'v', 'line', 'col')
+    def __init__(self, k, v, line, col=0):
+        self.k, self.v, self.line, self.col = k, v, line, col
+
+class Sym:
+    __slots__ = ('ns', 'name', 'full')
+
+class Kw:
+    __slots__ = ('name',)
+    def __init__(self, name):
+        self.name = name
+
+class Opaque:              # char and regex literals
+    __slots__ = ('t',)
+    def __init__(self, t):
+        self.t = t
+
+_SYMS = {}
+def sym(t):
+    s = _SYMS.get(t)
+    if s is None:
+        s = Sym()
+        s.full = t
+        i = t.find('/')
+        if 0 < i < len(t) - 1:
+            s.ns, s.name = t[:i], t[i + 1:]
+        elif len(t) > 2 and t.endswith('//'):
+            s.ns, s.name = t[:-2], '/'
+        else:
+            s.ns, s.name = None, t
+        _SYMS[t] = s
+    return s
+
+TOKRE = re.compile(r'''([\s,]+|;[^\n]*)|("(?:[^"\\]|\\.)*")|(\\(?:newline|space|tab|return|backspace|formfeed|u[0-9a-fA-F]{4}|o[0-7]{1,3}|.))|(\#\{|\#\(|\#_|\#'|\#\?@?\(|[()\[\]{}]|~@|[`'~@^])|(\#"(?:[^"\\]|\\.)*")|([^\s,;"()\[\]{}`~^@]+)''', re.S)
+NUMRE = re.compile(r'[+-]?\.?[0-9]')
+OPENERS = {'(': ('list', ')'), '[': ('vec', ']'), '{': ('map', '}'), '#{': ('set', '}'), '#(': ('fnlit', ')'),
+           '#?(': ('list', ')'), '#?@(': ('list', ')')}
+PREFIXES = {"'": 'quote', '`': 'syntax-quote', '~': 'unquote', '~@': 'unquote-splicing', '@': 'deref', "#'": 'var'}
+STR_ESC = {'n': '\n', 't': '\t', 'r': '\r', 'b': '\b', 'f': '\f', '"': '"', '\\': '\\'}
+SKIP = object()
+
+def unescape(s):
+    if '\\' not in s:
+        return s
+    out, i, n = [], 0, len(s)
+    while i < n:
+        c = s[i]
+        if c == '\\' and i + 1 < n:
+            d = s[i + 1]
+            if d == 'u' and i + 6 <= n:
+                try:
+                    out.append(chr(int(s[i + 2:i + 6], 16)))
+                    i += 6
+                    continue
+                except ValueError:
+                    pass
+            out.append(STR_ESC.get(d, d))
+            i += 2
+        else:
+            out.append(c)
+            i += 1
+    return ''.join(out)
+
+def number(t):
+    u = t[:-1] if t[-1] in 'NM' else t
+    for f in (lambda x: int(x, 0), lambda x: int(x, 10), float):
+        try:
+            return f(u)
+        except ValueError:
+            pass
+    if '/' in u:
+        a, _, b = u.partition('/')
+        try:
+            return int(a) / int(b)
+        except (ValueError, ZeroDivisionError):
+            pass
+    return None
+
+def read(src, what):
+    """the top-level forms of a source text (Node / Sym / Kw / str / int / float / bool / None / Opaque)"""
+    nls = [m.start() for m in re.finditer('\n', src)]
+    toks = [(m.lastindex, m.group(m.lastindex), m.start()) for m in TOKRE.finditer(src) if m.lastindex != 1]
+    n = len(toks)
+    pos = [0]
+
+    def line(p):
+        return bisect.bisect_left(nls, p) + 1
+
+    def col(p):
+        i = bisect.bisect_left(nls, p)
+        return p - (nls[i - 1] + 1 if i > 0 else 0)
+
+    def form():
+        i = pos[0]
+        if i >= n:
+            raise ReadError('%s: unexpected end of input' % what)
+        g, t, p = toks[i]
+        pos[0] = i + 1
+        if g == 4:
+            o = OPENERS.get(t)
+            if o is not None:
+                kind, close = o
+                items, ln, cn = [], line(p), col(p)
+                while True:
+                    j = pos[0]
+                    if j >= n:
+                        raise ReadError('%s: %s opened at line %d is never closed' % (what, t, ln))
+                    if toks[j][0] == 4 and toks[j][1] == close:
+                        pos[0] = j + 1
+                        break
+                    x = form()
+                    if x is not SKIP:
+                        items.append(x)
+                return Node(kind, items, ln, cn)
+            if t in ')]}':
+                raise ReadError('%s: unexpected %s at line %d' % (what, t, line(p)))
+            if t == '^':
+                form()
+                x = form()
+                while x is SKIP:
+                    x = form()
+                return x
+            if t == '#_':
+                form()
+                return SKIP
+            x = form()
+            while x is SKIP:
+                x = form()
+            return Node('list', [sym(PREFIXES[t]), x], line(p), col(p))
+        if g == 2:
+            return unescape(t[1:-1])
+        if g == 3 or g == 5:
+            return Opaque(t)
+        if t == 'nil':
+            return None
+        if t == 'true':
+            return True
+        if t == 'false':
+            return False
+        if t[0] == ':':
+            return Kw(t.lstrip(':'))
+        if t[0] == '#' and len(t) > 1:          # a tagged literal (#js …): the form it tags
+            x = form()
+            while x is SKIP:
+                x = form()
+            return x
+        if NUMRE.match(t):
+            v = number(t)
+            if v is not None:
+                return v
+        return sym(t)
+
+    out = []
+    while pos[0] < n:
+        x = form()
+        if x is not SKIP:
+            out.append(x)
+    return out
+
+def is_list(x, head=None):
+    return type(x) is Node and x.k == 'list' and x.v and (head is None or (type(x.v[0]) is Sym and x.v[0].full == head))
+
+def is_vec(x):
+    return type(x) is Node and x.k == 'vec'
+
+def pattern_syms(p, out):
+    """every symbol a binding pattern binds (destructuring: all symbols inside it)"""
+    if type(p) is Sym:
+        if p.full != '&':
+            out.append(p.name)
+    elif type(p) is Node:
+        for x in p.v:
+            pattern_syms(x, out)
+    return out
+
+# ── the corpus: files, defns, the surface ──────────────────────────────────────────────────────────────────────────
+class Arity:
+    __slots__ = ('fixed', 'rest', 'body', 'idx', 'recur')
+
+class Defn:
+    __slots__ = ('name', 'fi', 'arities', 'private', 'line', 'key', 'size', 'symhelper', 'kind', 'expensive')
+    def pick(self, n):
+        for a in self.arities:
+            if a.rest is None and len(a.fixed) == n:
+                return a
+        best = None
+        for a in self.arities:
+            if a.rest is not None and len(a.fixed) <= n and (best is None or len(a.fixed) > len(best.fixed)):
+                best = a
+        return best
+    def arity_text(self):
+        return ' '.join('[%d%s]' % (len(a.fixed), '+' if a.rest is not None else '') for a in self.arities)
+
+class FileInfo:
+    __slots__ = ('path', 'ns', 'defns', 'defs', 'defvals', 'forms', 'deflines')
+
+def node_count(forms):
+    n, stack = 0, list(forms)
+    while stack:
+        x = stack.pop()
+        n += 1
+        if type(x) is Node:
+            stack.extend(x.v)
+    return n
+
+def has_own_recur(forms):
+    """a `recur` that targets the defn itself (not inside a loop / fn of its own)"""
+    stack = list(forms)
+    while stack:
+        x = stack.pop()
+        if type(x) is Node:
+            if x.k == 'fnlit':
+                continue
+            if x.k == 'list' and x.v and type(x.v[0]) is Sym:
+                h = x.v[0].full
+                if h == 'recur':
+                    return True
+                if h in ('loop', 'fn', 'fn*', 'letfn', 'quote', 'reify', 'deftype', 'defrecord', 'extend-type',
+                         'extend-protocol'):
+                    if h == 'loop' and len(x.v) > 1 and is_vec(x.v[1]):
+                        stack.extend(x.v[1].v)        # its inits are in the defn's own scope
+                    continue
+            stack.extend(x.v)
+    return False
+
+def parse_params(vec):
+    fixed, rest, items, j = [], None, vec.v, 0
+    while j < len(items):
+        p = items[j]
+        if type(p) is Sym and p.full == '&':
+            rest = items[j + 1] if j + 1 < len(items) else sym('_')
+            break
+        fixed.append(p)
+        j += 1
+    return fixed, rest
+
+def make_defn(node, fi, kind):
+    d = Defn()
+    d.name, d.fi, d.kind, d.line = node.v[1].name, fi, kind, node.line
+    d.private = kind == 'defn-'
+    d.key = (fi.ns or fi.path) + '/' + d.name
+    rest = node.v[2:]
+    if rest and type(rest[0]) is str:
+        rest = rest[1:]
+    if rest and type(rest[0]) is Node and rest[0].k == 'map':
+        rest = rest[1:]
+    specs = []
+    if rest and is_vec(rest[0]):
+        specs.append((rest[0], rest[1:]))
+    else:
+        for a in rest:
+            if type(a) is Node and a.k == 'list' and a.v and is_vec(a.v[0]):
+                specs.append((a.v[0], a.v[1:]))
+    d.arities = []
+    for i, (pv, body) in enumerate(specs):
+        a = Arity()
+        a.fixed, a.rest = parse_params(pv)
+        a.body, a.idx, a.recur = body, i, has_own_recur(body)
+        d.arities.append(a)
+    d.size = sum(node_count(a.body) for a in d.arities)
+    d.expensive = d.size >= EXPENSIVE
+    d.symhelper = None
+    if len(d.arities) == 1 and len(d.arities[0].body) == 1 and d.arities[0].rest is None:
+        b = d.arities[0].body[0]
+        pnames = [p.name for p in d.arities[0].fixed if type(p) is Sym]
+        if is_list(b, 'vs.reader-host/sym') and len(b.v) == 3 and type(b.v[1]) is Sym and b.v[1].name in pnames \
+                and type(b.v[2]) is str:
+            d.symhelper = b.v[2]
+    return d
+
+def load(path, text):
+    fi = FileInfo()
+    fi.path, fi.ns, fi.defns, fi.defs, fi.defvals, fi.deflines = path, None, {}, {}, {}, {}
+    fi.forms = read(text, path)
+
+    def walk(fs):
+        for x in fs:
+            if not is_list(x) or type(x.v[0]) is not Sym:
+                continue
+            h = x.v[0].full
+            if h == 'ns' and len(x.v) > 1 and type(x.v[1]) is Sym and fi.ns is None:
+                fi.ns = x.v[1].full
+            elif h == 'do':
+                walk(x.v[1:])
+            elif h in ('defn', 'defn-', 'defmacro') and len(x.v) > 2 and type(x.v[1]) is Sym:
+                d = make_defn(x, fi, h)
+                fi.defns[d.name] = d
+            elif h in ('def', 'defonce') and len(x.v) > 1 and type(x.v[1]) is Sym:
+                fi.defs[x.v[1].name] = x.v[-1] if len(x.v) > 2 else None
+                fi.deflines[x.v[1].name] = x.line
+    walk(fi.forms)
+    for d in fi.defns.values():
+        d.key = (fi.ns or fi.path) + '/' + d.name
+    return fi
+
+ROWRE = re.compile(r'\(wasm/defn(-?)\s+([^\s\[\]{}()"]+)')
+
+def kernel_rows(path, text, rows):
+    """`(wasm/defn NAME {:export "prog:KEY"} [params])` rows of one kernel port -> rows[KEY] += (path, line, NAME, params)"""
+    nls = None
+    for m in ROWRE.finditer(text):
+        if m.group(1) == '-':
+            continue
+        export, params, state, depth, prev = None, None, 'start', 0, None
+        for t in TOKRE.finditer(text, m.end()):
+            g = t.lastindex
+            if g == 1:
+                continue
+            tok = t.group(g)
+            if state == 'start':
+                if tok == '{':
+                    state, depth = 'meta', 1
+                    continue
+                if tok == '[':
+                    state, params = 'params', []
+                    continue
+                break
+            if state == 'meta':
+                if tok in ('{', '[', '(', '#{'):
+                    depth += 1
+                elif tok in ('}', ']', ')'):
+                    depth -= 1
+                    if depth == 0:
+                        state = 'start'
+                        continue
+                if prev == ':export':
+                    export = tok
+                prev = tok
+                continue
+            if tok == ']':
+                break
+            params.append(tok)
+        if params is None or export is None or not export.startswith('"prog:'):
+            continue
+        names, skip = [], False
+        for p in params:
+            if skip:
+                skip = False
+                continue
+            if p == ':-':
+                skip = True
+                continue
+            if p.startswith(':'):
+                continue
+            names.append(p)
+        if nls is None:
+            nls = [x.start() for x in re.finditer('\n', text)]
+        rows.setdefault(export[6:-1], []).append((path, bisect.bisect_left(nls, m.start()) + 1, m.group(2), names))
+
+class Provider:
+    __slots__ = ('label', 'exact', 'rest_min', 'any', 'where')
+    def __init__(self, label, exact, rest_min, any_, where):
+        self.label, self.exact, self.rest_min, self.any, self.where = label, exact, rest_min, any_, where
+    def takes(self, n):
+        return self.any or n in self.exact or (self.rest_min is not None and n >= self.rest_min)
+    def takes_ge(self, k):
+        return self.any or self.rest_min is not None or any(e >= k for e in self.exact)
+
+class Surface:
+    def __init__(self, rows, core):
+        self.rows, self.core = rows, core
+        self.arity_rows = {}
+        for k, lst in rows.items():
+            m = re.match(r'^(.+/.+)/(\d+)$', k)
+            if m:
+                self.arity_rows.setdefault(m.group(1), []).append((int(m.group(2)), k, lst))
+        self.retired = {}
+        if core is not None:
+            for nm in core.defns:
+                if nm.startswith('prog--'):
+                    self.retired[nm] = core.defns[nm]
+        self._cache = {}
+
+    def providers(self, ns, name):
+        key = (ns, name)
+        r = self._cache.get(key)
+        if r is not None:
+            return r
+        S, out = ns + '/' + name, []
+        for (p, ln, fn, params) in self.rows.get(S, []):
+            out.append(Provider('prog:%s [%s]' % (S, ' '.join(params)), {len(params)}, None, False, '%s:%d' % (p, ln)))
+        for (n, k, lst) in self.arity_rows.get(S, []):
+            for (p, ln, fn, params) in lst:
+                out.append(Provider('prog:%s [%s]' % (k, ' '.join(params)), {n}, None, False, '%s:%d' % (p, ln)))
+        core = self.core
+        if core is not None:
+            m = 'prog--' + S.replace('/', '--').replace('.', '-')
+            d = core.defns.get(m)
+            if d is not None:
+                out.append(self._member(d, 'retired-row body '))
+            for nm, d in self.retired.items():
+                if nm.startswith(m + '--'):
+                    tail = nm[len(m) + 2:]
+                    if tail == '&':
+                        out.append(Provider('retired spread row %s (any count)' % nm, set(), None, True,
+                                            '%s:%d' % (core.path, d.line)))
+                    elif tail.isdigit():
+                        out.append(Provider('retired arity row %s' % nm, {int(tail)}, None, False,
+                                            '%s:%d' % (core.path, d.line)))
+            if ns == 'vs.core':
+                d = core.defns.get(name)
+                if d is not None:
+                    out.append(self._member(d, 'core member '))
+                elif name in core.defs:
+                    out.append(Provider('core def vs.core/%s (a value)' % name, set(), None, True,
+                                        '%s:%d' % (core.path, core.deflines.get(name, 0))))
+        self._cache[key] = out
+        return out
+
+    def _member(self, d, what):
+        exact, rest_min = set(), None
+        for a in d.arities:
+            if a.rest is None:
+                exact.add(len(a.fixed))
+            else:
+                rest_min = len(a.fixed) if rest_min is None else min(rest_min, len(a.fixed))
+        if d.kind == 'defmacro':
+            return Provider('core macro %s' % d.name, set(), None, True, '%s:%d' % (d.fi.path, d.line))
+        return Provider('%s%s/%s %s' % (what, d.fi.ns, d.name, d.arity_text()), exact, rest_min, False,
+                        '%s:%d' % (d.fi.path, d.line))
+
+    def names_with_prefix(self, ns, prefix):
+        pre = ns + '/' + prefix
+        out = sorted(set(k.split('/')[1] for k in self.rows if k.startswith(pre) and k.count('/') >= 1))
+        if ns == 'vs.core' and self.core is not None:
+            out = sorted(set(out) | set(n for n in self.core.defns if n.startswith(prefix)))
+        return out
+
+# ── abstract values ────────────────────────────────────────────────────────────────────────────────────────────────
+class _Top:
+    __slots__ = ()
+    def __repr__(self):
+        return 'TOP'
+
+TOP = _Top()
+BOT = frozenset()
+NIL_A, UNDEF_A, TRUE_A, FALSE_A = ('nil',), ('undef',), ('b', True), ('b', False)
+KW_ANY, STR_ANY, SYM_ANY = ('kw', None), ('s', None), ('sym*',)
+VNIL, VUNDEF, VTRUE, VFALSE = frozenset([NIL_A]), frozenset([UNDEF_A]), frozenset([TRUE_A]), frozenset([FALSE_A])
+VBOOL = VTRUE | VFALSE
+VFALSY = frozenset([NIL_A, UNDEF_A, FALSE_A])
+COLLK = frozenset(('acc', 'list', 'vec'))
+TARGETK = frozenset(('sym', 'dsym', 'var', 'dvar'))
+SCALARK = frozenset(('nil', 'undef', 'b', 'n', 's', 'sp'))
+REC = None                    # the running interpreter (records what widening loses)
+
+def isbot(v):
+    return v is not TOP and not v
+
+def lost(v):
+    if REC is not None and v is not TOP and v:
+        REC.escape(v, 0)
+
+def join(a, b):
+    if a is TOP:
+        lost(b)
+        return TOP
+    if b is TOP:
+        lost(a)
+        return TOP
+    if not a:
+        return b
+    if not b or a is b or a == b:
+        return a
+    return norm(a | b)
+
+def merge_coll(a, b):
+    ia, ib = a[1], b[1]
+    if ia == ib:
+        return (a[0], ia, a[2] or b[2], a[3] | b[3])
+    n = min(len(ia), len(ib))
+    for extra in (ia[n:], ib[n:]):
+        for v in extra:
+            lost(v)
+    return (a[0], tuple(join(ia[j], ib[j]) for j in range(n)), a[2] or b[2] or len(ia) != len(ib), a[3] | b[3])
+
+def norm(s):
+    ncoll, kw_any, str_any = 0, False, False
+    for x in s:
+        k = x[0]
+        if k in COLLK:
+            ncoll += 1
+        elif x == KW_ANY:
+            kw_any = True
+        elif x == STR_ANY:
+            str_any = True
+    if ncoll > 1 or kw_any or str_any:
+        out, colls = set(), {}
+        for x in s:
+            k = x[0]
+            if k in COLLK:
+                c = colls.get(k)
+                colls[k] = x if c is None else merge_coll(c, x)
+            elif kw_any and k == 'kw':
+                continue
+            elif str_any and k in ('s', 'sp'):
+                continue
+            else:
+                out.add(x)
+        if kw_any:
+            out.add(KW_ANY)
+        if str_any:
+            out.add(STR_ANY)
+        out.update(colls.values())
+        s = out
+    if len(s) > SETCAP:
+        kinds = set(x[0] for x in s)
+        if kinds <= {'kw'}:
+            return frozenset([KW_ANY])
+        if kinds <= {'s', 'sp'}:
+            return frozenset([STR_ANY])
+        tg = frozenset(x for x in s if x[0] in TARGETK)
+        if tg and len(tg) < len(s):
+            lost(frozenset(x for x in s if x[0] in COLLK))
+            return tg | frozenset([SYM_ANY]) if all(x[0] in TARGETK or x[0] in ('sym*',) for x in s) else TOP
+        lost(frozenset(s))
+        return TOP
+    return frozenset(s)
+
+def widen(old, new):
+    """the widening of old by new: what did not change stays, a collection widens element by element, any other
+    growth goes to TOP — so a value passed unchanged inside a changing tuple (macros.vs -agg-row's rg, whose tier is
+    the constant 1 while its other elements vary) keeps its value, and every chain of widenings ends"""
+    if old is TOP or new is TOP:
+        lost(new if old is TOP else old)
+        return TOP
+    j = join(old, new)
+    if j == old:
+        return old
+    if j is TOP:
+        return TOP
+    oc = {}
+    for a in old:
+        if a[0] in COLLK:
+            oc[a[0]] = a
+    out = set()
+    for a in j:
+        if a in old:
+            out.add(a)
+        elif a[0] in COLLK and a[0] in oc:
+            o = oc[a[0]]
+            n = min(len(o[1]), len(a[1]))
+            out.add((a[0], tuple(widen(o[1][i], a[1][i]) for i in range(n)), a[2] or len(a[1]) != len(o[1]),
+                     a[3] | o[3]))
+        else:
+            lost(j)
+            return TOP
+    return frozenset(out)
+
+def mkset(atoms):
+    s = frozenset(atoms)
+    return norm(s) if len(s) > 1 else s
+
+NOAID = frozenset()
+
+def mkcoll(kind, items, open_, aids=NOAID):
+    """a form or accumulator: (kind, items, open, aids) — aids name the allocations it may be (accumulators are
+    MUTABLE: reader_accum_push grows the object in place, and code such as analyzer stmt-swap-form discards the push's
+    answer and reads the accumulator it already holds; a closed count is believed only if no push on one of its
+    allocations went past it and none escaped where the reading cannot follow — Interp.settle)"""
+    items = tuple(items)
+    if len(items) > COLL_MAX:
+        for v in items[COLL_MAX:]:
+            lost(v)
+        items, open_ = items[:COLL_MAX], True
+    return frozenset([(kind, items, open_, aids)])
+
+def truth(v):
+    if v is TOP:
+        return '?'
+    if not v:
+        return 'B'
+    t = f = False
+    for a in v:
+        if a[0] in ('nil', 'undef') or a == FALSE_A:
+            f = True
+        else:
+            t = True
+    return '?' if (t and f) else ('T' if t else 'F')
+
+def keep_truthy(v):
+    if v is TOP:
+        return TOP
+    return frozenset(a for a in v if not (a[0] in ('nil', 'undef') or a == FALSE_A))
+
+def keep_falsy(v):
+    if v is TOP:
+        return VFALSY
+    return frozenset(a for a in v if a[0] in ('nil', 'undef') or a == FALSE_A)
+
+def bool_of(results):
+    """a set of True/False/None (unknown) answers -> an abstract boolean"""
+    if None in results or (True in results and False in results):
+        return VBOOL
+    if True in results:
+        return VTRUE
+    if False in results:
+        return VFALSE
+    return BOT
+
+def ident(a, b):
+    """js/Object.is on two atoms: True / False / None (not decidable)"""
+    ta, tb = a[0], b[0]
+    if ta in ('nil', 'undef') or tb in ('nil', 'undef'):
+        if ta in ('nil', 'undef') and tb in ('nil', 'undef'):
+            return ta == tb
+        return False if (ta in SCALARK or tb in SCALARK or ta in ('kw',) or tb in ('kw',)) else None
+    if ta == 'n' and tb == 'n':
+        x, y = a[1], b[1]
+        if x != x and y != y:
+            return True
+        return x == y
+    if ta == 'b' and tb == 'b':
+        return a[1] == b[1]
+    if ta == 's' and tb == 's':
+        if a[1] is None or b[1] is None:
+            return None
+        return a[1] == b[1]
+    if ta in ('s', 'sp') and tb in ('s', 'sp'):
+        pa = a[1] if ta == 'sp' else a[1]
+        pb = b[1] if tb == 'sp' else b[1]
+        if pa is None or pb is None:
+            return None
+        return None if (pa.startswith(pb) or pb.startswith(pa)) else False
+    if ta == 'kw' and tb == 'kw':
+        if a[1] is not None and b[1] is not None and a[1] != b[1]:
+            return False
+        return None                       # two keywords of one name: identity is not known (fresh objects)
+    if ta in ('n', 'b', 's', 'sp') and tb in ('n', 'b', 's', 'sp'):
+        return False
+    if (ta in ('n', 'b') and tb in ('kw', 'acc', 'list', 'vec')) or (tb in ('n', 'b') and ta in ('kw', 'acc', 'list', 'vec')):
+        return False
+    if (ta in ('s', 'sp') and tb == 'kw') or (tb in ('s', 'sp') and ta == 'kw'):
+        return False
+    return None
+
+def pairwise(a, b, fn):
+    if a is TOP or b is TOP:
+        return VBOOL
+    if not a or not b:
+        return BOT
+    res = set()
+    for x in a:
+        for y in b:
+            res.add(fn(x, y))
+            if None in res or len(res) > 1:
+                return VBOOL
+    return bool_of(res)
+
+def nums(v):
+    """the numbers of a value, or None when it holds anything else"""
+    if v is TOP or not v:
+        return None
+    out = []
+    for a in v:
+        if a[0] != 'n':
+            return None
+        out.append(a[1])
+    return out
+
+def const_strs(v):
+    if v is TOP or not v:
+        return None
+    out = []
+    for a in v:
+        if a[0] == 's' and a[1] is not None:
+            out.append(a[1])
+        elif a[0] == 'n':
+            x = a[1]
+            out.append(str(int(x)) if isinstance(x, float) and x == int(x) else str(x))
+        elif a[0] == 'kw' and a[1] is not None:
+            out.append(':' + a[1])
+        elif a[0] == 'nil':
+            out.append('')
+        else:
+            return None
+    return out
+
+# ── the interpreter ────────────────────────────────────────────────────────────────────────────────────────────────
+class Frame:
+    __slots__ = ('fi', 'defn', 'recur', 'site', 'split', 'ctx')
+    def __init__(self, fi, defn, site, split, ctx=-1):
+        self.fi, self.defn, self.recur, self.site, self.split, self.ctx = fi, defn, [], site, split, ctx
+
+class Rec:
+    __slots__ = ('calls', 'opens', 'unknown', 'ref', 'value', 'esc', 'builder', 'prefix', 'dyn_ns')
+    def __init__(self):
+        self.calls, self.opens, self.builder = set(), set(), set()
+        self.unknown = self.ref = self.value = self.esc = self.dyn_ns = False
+        self.prefix = None
+
+class Interp:
+    def __init__(self, files, force=False):
+        self.files = files                      # ns -> FileInfo
+        self.force = force
+        self.memo, self.active, self.nctx, self.summ, self.nwiden = {}, set(), {}, {}, {}
+        self.adepth, self.rsumm, self.maxdepth = {}, {}, 0
+        self.maxlen, self.escaped, self.ctxids = {}, set(), {}
+        self.recs = {}                          # (path, line, ns, name) -> Rec
+        self.rooted, self.pending = set(), []
+        self.dyn_ns_sites = set()
+        self.evals = 0
+        self._lits = {}
+
+    # records
+    def rec(self, site, ns, name):
+        k = (site[0], site[1], site[2], ns, name)
+        r = self.recs.get(k)
+        if r is None:
+            r = self.recs[k] = Rec()
+        return r
+
+    def rec_atom(self, a, role, arity=None):
+        t = a[0]
+        if t == 'sym' or t == 'var':
+            r = self.rec(a[3], a[1], a[2])
+        elif t == 'dsym' or t == 'dvar':
+            r = self.rec(a[3], a[1], '*' + a[2])
+            r.prefix = a[2]
+        else:
+            return
+        if role == 'call':
+            r.calls.add(arity)
+        elif role == 'open':
+            r.opens.add(arity)
+        elif role == 'unknown':
+            r.unknown = True
+        elif role == 'ref':
+            r.ref = True
+        elif role == 'value':
+            r.value = True
+        elif role == 'esc':
+            r.esc = True
+
+    def escape(self, v, depth):
+        if v is TOP or not v or depth > 4:
+            return
+        for a in v:
+            t = a[0]
+            if t in TARGETK:
+                self.rec_atom(a, 'esc')
+            elif t == 'acc':
+                self.escaped |= a[3]
+                for x in a[1]:
+                    self.escape(x, depth + 1)
+
+    def grown(self, aids, n):
+        for aid in aids:
+            if self.maxlen.get(aid, 0) < n:
+                self.maxlen[aid] = n
+
+    def settle(self):
+        """after the reading: a closed count whose accumulator may have grown past it in place, or escaped, is a
+        lower bound"""
+        for r in self.recs.values():
+            closed = set()
+            for c in r.calls:
+                if type(c) is tuple:
+                    n, aids, length = c
+                    if any(aid in self.escaped or self.maxlen.get(aid, 0) > length for aid in aids):
+                        r.opens.add(n)
+                    else:
+                        closed.add(n)
+                else:
+                    closed.add(c)
+            r.calls = closed
+
+    def note_form(self, a):
+        """a list or vector form was built: its head names a call, its other elements are values"""
+        kind, items, open_, aids = a
+        if not items:
+            return
+        start = 0
+        if kind == 'list':
+            h = items[0]
+            if h is not TOP:
+                for x in h:
+                    if x[0] in TARGETK:
+                        if open_:
+                            self.rec_atom(x, 'open', len(items) - 1)
+                        else:
+                            self.rec_atom(x, 'call', (len(items) - 1, aids, len(items)))
+            start = 1
+        for v in items[start:]:
+            if v is not TOP:
+                for x in v:
+                    if x[0] in TARGETK:
+                        self.rec_atom(x, 'value')
+
+    # resolution
+    def resolve_defn(self, s, fi):
+        if s.ns is None or s.ns == fi.ns:
+            return fi.defns.get(s.name)
+        f2 = self.files.get(s.ns)
+        if f2 is not None:
+            return f2.defns.get(s.name)
+        return None
+
+    def global_val(self, s, fi):
+        f2 = fi if (s.ns is None or s.ns == fi.ns) else self.files.get(s.ns)
+        if f2 is None or s.name not in f2.defs:
+            return None
+        v = f2.defvals.get(s.name)
+        if v is None:
+            f2.defvals[s.name] = TOP          # a def that reads itself while being read
+            init = f2.defs[s.name]
+            v = TOP if init is None else self.ev(init, {}, Frame(f2, None, (f2.path, 0), 1))
+            if isbot(v):
+                v = TOP
+            f2.defvals[s.name] = v
+        return v
+
+    def queue_root(self, d):
+        if d.key not in self.rooted:
+            self.rooted.add(d.key)
+            self.pending.append(d)
+
+    def run(self, roots):
+        global REC
+        REC = self
+        for d in roots:
+            self.queue_root(d)
+        while self.pending:
+            d = self.pending.pop()
+            seen = set()
+            for a in d.arities:
+                n = len(a.fixed)
+                if n in seen:
+                    continue
+                seen.add(n)
+                fr = Frame(d.fi, None, (d.fi.path, d.line, 0), 1)
+                self.call(d, (TOP,) * n, (d.fi.path, d.line, 0), fr)
+        self.settle()
+
+    # evaluation
+    def lit(self, a):
+        v = self._lits.get(a)
+        if v is None:
+            v = self._lits[a] = frozenset([a])
+        return v
+
+    def ev(self, f, env, fr):
+        self.evals += 1
+        t = type(f)
+        if t is Node:
+            k = f.k
+            if k == 'list':
+                return self.ev_list(f, env, fr)
+            if k == 'vec':
+                vals = []
+                for x in f.v:
+                    v = self.ev(x, env, fr)
+                    if isbot(v):
+                        return BOT
+                    vals.append(v)
+                return mkcoll('acc', vals, False, frozenset([('l', fr.fi.path, f.line, f.col, fr.ctx)]))
+            if k == 'fnlit':
+                e2 = dict(env)
+                for p in ('%', '%1', '%2', '%3', '%4', '%&'):
+                    e2[p] = TOP
+                self.ev(Node('list', f.v, f.line, f.col), e2, self.fn_frame(fr))
+                return TOP
+            for x in f.v:
+                self.escape(self.ev(x, env, fr), 0)
+            return TOP
+        if t is Sym:
+            return self.ev_sym(f, env, fr)
+        if t is str:
+            return self.lit(('s', f))
+        if t is bool:
+            return VTRUE if f else VFALSE
+        if t is int or t is float:
+            return self.lit(('n', f))
+        if f is None:
+            return VNIL
+        if t is Kw:
+            return self.lit(('kw', f.name))
+        return TOP
+
+    def ev_sym(self, s, env, fr):
+        if s.ns is None:
+            v = env.get(s.name)
+            if v is not None:
+                return v
+        elif s.ns == 'js':
+            return VUNDEF if s.name == 'undefined' else TOP
+        d = self.resolve_defn(s, fr.fi)
+        if d is not None:
+            self.queue_root(d)                 # a defn used as a value: any caller, any arguments
+            return TOP
+        g = self.global_val(s, fr.fi)
+        if g is not None:
+            return g
+        return TOP
+
+    def ev_body(self, forms, env, fr):
+        res = VNIL
+        for x in forms:
+            res = self.ev(x, env, fr)
+            if isbot(res):
+                return BOT
+        return res
+
+    def fn_frame(self, fr):
+        f2 = Frame(fr.fi, fr.defn, fr.site, fr.split, fr.ctx)
+        f2.recur = [[]]
+        return f2
+
+    def ev_list(self, f, env, fr):
+        v = f.v
+        if not v:
+            return TOP
+        h = v[0]
+        if type(h) is Sym:
+            hn = h.name
+            if h.ns is None:
+                if hn in env:
+                    return self.unknown_call(f, env, fr)
+                sp = SPECIAL.get(hn)
+                if sp is not None:
+                    return sp(self, f, env, fr)
+            elif h.ns == 'clojure.core' and hn in SPECIAL:
+                return SPECIAL[hn](self, f, env, fr)
+            d = self.resolve_defn(h, fr.fi)
+            if d is not None:
+                if d.kind == 'defmacro':
+                    self.queue_root(d)
+                    return self.unknown_call(f, env, fr)
+                args = []
+                for a in v[1:]:
+                    x = self.ev(a, env, fr)
+                    if isbot(x):
+                        return BOT
+                    args.append(x)
+                return self.call(d, tuple(args), (fr.fi.path, f.line, f.col), fr)
+            p = PRIM.get(h.full)
+            if p is None and h.ns == 'clojure.core':
+                p = PRIM.get(hn)
+            if p is not None:
+                args = []
+                for a in v[1:]:
+                    x = self.ev(a, env, fr)
+                    if isbot(x):
+                        return BOT
+                    args.append(x)
+                return p(self, args, f, fr)
+            if h.ns is None and hn.startswith('.-') and len(hn) > 2 and len(v) == 2:
+                x = self.ev(v[1], env, fr)
+                if isbot(x):
+                    return BOT
+                return self.field(hn[2:], x)
+        return self.unknown_call(f, env, fr)
+
+    def unknown_call(self, f, env, fr):
+        v = f.v
+        if type(v[0]) is not Sym:
+            self.escape(self.ev(v[0], env, fr), 0)
+        e = env
+        for a in v[1:]:
+            x = self.ev(a, e, fr)
+            self.escape(x, 0)
+            if is_vec(a) and a.v:
+                names = []
+                for j in range(0, len(a.v), 2):
+                    pattern_syms(a.v[j], names)
+                if names:
+                    e = dict(e)
+                    for nm in names:
+                        e[nm] = TOP
+        return TOP
+
+    def field(self, name, x):
+        if x is TOP:
+            return TOP
+        if name == 'name':
+            out = set()
+            for a in x:
+                if a[0] == 'kw':
+                    out.add(('s', a[1]))
+                else:
+                    return TOP
+            return mkset(out)
+        if name == 'length':
+            out = set()
+            for a in x:
+                if a[0] in COLLK and not a[2]:
+                    out.add(('n', len(a[1])))
+                else:
+                    return TOP
+            return mkset(out)
+        return TOP
+
+    def call(self, d, args, site, fr):
+        ar = d.pick(len(args))
+        if ar is None:
+            # a lowering helper called with a count none of its arities take: it throws; nothing is emitted
+            for x in args:
+                self._builder_err(x, d, len(args), 0)
+            return BOT
+        dk = (d.key, ar.idx)
+        # a symbol helper's answer carries its caller's site: one context per call site
+        key = (dk, args, site) if d.symhelper is not None else (dk, args)
+        r = self.memo.get(key)
+        if r is not None:
+            return r
+        if key in self.active:
+            return TOP
+        depth = self.adepth.get(dk, 0)
+        if depth > 0:
+            # a recursive call (direct or through other defns): widen against the contexts of this defn already
+            # running — a value passed unchanged down the recursion (macros.vs -agg-row's tier) survives the join; a
+            # counter or a growing form joins up to TOP, so the recursion ends
+            s = self.rsumm[dk]
+            new = tuple(widen(a, b) for a, b in zip(s, args)) if len(s) == len(args) else (TOP,) * len(args)
+            if depth >= REC_DEPTH:
+                for x in new:
+                    lost(x)
+                new = (TOP,) * len(args)
+            self.rsumm[dk] = new
+            args = new
+            key = (dk, args, key[2]) if len(key) == 3 else (dk, args)
+            r = self.memo.get(key)
+            if r is not None:
+                return r
+            if key in self.active:
+                return TOP
+        else:
+            self.rsumm[dk] = args
+        if d.expensive and depth == 0 and d.symhelper is None:   # a symbol helper is keyed by its call site, never joined
+            n = self.nctx.get(dk, 0)
+            if n >= CTX_LIMIT:
+                s = self.summ.get(dk)
+                new = args if s is None else tuple(widen(a, b) for a, b in zip(s, args))
+                if s is None or new != s:
+                    w = self.nwiden.get(dk, 0) + 1
+                    self.nwiden[dk] = w
+                    if w > WIDEN_LIMIT:
+                        for x in new:
+                            lost(x)
+                        new = (TOP,) * len(args)
+                    self.summ[dk] = new
+                args = new
+                key = (dk, args)
+                r = self.memo.get(key)
+                if r is not None:
+                    return r
+                if key in self.active:
+                    return TOP
+            else:
+                self.nctx[dk] = n + 1
+        self.active.add(key)
+        self.adepth[dk] = depth + 1
+        self.maxdepth = max(self.maxdepth, len(self.active))
+        try:
+            res = self.ev_arity(d, ar, args, site, fr, self.ctxids.setdefault(key, len(self.ctxids)))
+        finally:
+            self.active.discard(key)
+            self.adepth[dk] = depth
+        self.memo[key] = res
+        return res
+
+    def _builder_err(self, x, d, n, depth):
+        if x is TOP or not x or depth > 4:
+            return
+        for a in x:
+            if a[0] in TARGETK:
+                t = a[0]
+                r = self.rec(a[3], a[1], a[2] if t in ('sym', 'var') else '*' + a[2])
+                r.builder.add('%s called with %d argument%s (takes %s)' % (d.name, n, '' if n == 1 else 's',
+                                                                             d.arity_text()))
+            elif a[0] in COLLK:
+                for y in a[1]:
+                    self._builder_err(y, d, n, depth + 1)
+
+    def ev_arity(self, d, ar, args, site, cfr, ctx):
+        fr = Frame(d.fi, d, site, 1, ctx)
+        nf = len(ar.fixed)
+        pats, vals = list(ar.fixed), list(args[:nf])
+        if ar.rest is not None:
+            pats.append(ar.rest)
+            vals.append(mkcoll('acc', args[nf:], False, frozenset([('r', d.key, fr.ctx)])))
+        if ar.recur:
+            return self.fix(pats, vals, ar.body, {}, fr)
+        return self.ev_body(ar.body, bind(None, {}, pats, vals), fr)
+
+    def fix(self, pats, vals, body, env, fr):
+        cur = list(vals)
+        for it in range(LOOP_ITERS + 1):
+            if it == LOOP_ITERS:
+                for x in cur:
+                    lost(x)
+                cur = [TOP] * len(cur)
+            coll = []
+            fr.recur.append(coll)
+            res = self.ev_body(body, bind(None, env, pats, cur), fr)
+            fr.recur.pop()
+            if it == LOOP_ITERS:
+                return res
+            new, changed = list(cur), False
+            for vs in coll:
+                if len(vs) != len(new):
+                    continue
+                for j, x in enumerate(vs):
+                    nv = join(new[j], x)
+                    if nv != new[j]:
+                        new[j], changed = nv, True
+            if not changed:
+                return res
+            if it >= 1:
+                new = [widen(cur[j], new[j]) for j in range(len(new))]
+            cur = new
+        return TOP
+
+def bind(_, env, pats, vals):
+    e = dict(env)
+    for p, v in zip(pats, vals):
+        if type(p) is Sym:
+            e[p.name] = v
+        else:
+            lost(v)
+            for nm in pattern_syms(p, []):
+                e[nm] = TOP
+    return e
+
+# ── special forms ──────────────────────────────────────────────────────────────────────────────────────────────────
+def refine(I, env, test, want):
+    t = type(test)
+    if t is Sym:
+        if test.ns is None and test.name in env:
+            e = dict(env)
+            e[test.name] = keep_truthy(env[test.name]) if want else keep_falsy(env[test.name])
+            return e
+        return env
+    if t is not Node or test.k != 'list' or len(test.v) < 2 or type(test.v[0]) is not Sym:
+        return env
+    h = test.v[0]
+    if h.ns not in (None, 'clojure.core') or h.name in env:
+        return env
+    hn = h.name
+    if hn == 'not' and len(test.v) == 2:
+        return refine(I, env, test.v[1], not want)
+    if hn == 'and' and want:
+        for a in test.v[1:]:
+            env = refine(I, env, a, True)
+        return env
+    if hn == 'or' and not want:
+        for a in test.v[1:]:
+            env = refine(I, env, a, False)
+        return env
+    if len(test.v) != 2:
+        return env
+    a = test.v[1]
+    if type(a) is not Sym or a.ns is not None or a.name not in env:
+        return env
+    v = env[a.name]
+    if hn == 'nil?' or hn == 'some?':
+        isnil = (hn == 'nil?') == want
+        if v is TOP:
+            nv = frozenset([NIL_A, UNDEF_A]) if isnil else TOP
+        else:
+            nv = frozenset(x for x in v if (x[0] in ('nil', 'undef')) == isnil)
+    elif hn in ('reader-keyword?', 'keyword?'):
+        if v is TOP:
+            nv = frozenset([KW_ANY]) if want else TOP
+        else:
+            nv = frozenset(x for x in v if (x[0] == 'kw') == want)
+    elif hn in ('reader-symbol?', 'symbol?'):
+        if v is TOP:
+            nv = frozenset([SYM_ANY]) if want else TOP
+        else:
+            nv = frozenset(x for x in v if (x[0] in TARGETK or x[0] == 'sym*') == want)
+    else:
+        return env
+    e = dict(env)
+    e[a.name] = nv
+    return e
+
+def sp_if(I, f, env, fr, negate=False, when=False):
+    v = f.v
+    if len(v) < 3:
+        return VNIL
+    tv = I.ev(v[1], env, fr)
+    tr = truth(tv)
+    if tr == 'B':
+        return BOT
+    if I.force:
+        tr = '?'
+    if negate and tr in 'TF':
+        tr = 'F' if tr == 'T' else 'T'
+    res = BOT
+    if tr in 'T?':
+        e = refine(I, env, v[1], not negate)
+        res = join(res, I.ev_body(v[2:], e, fr) if when else I.ev(v[2], e, fr))
+    if tr in 'F?':
+        e = refine(I, env, v[1], negate)
+        if when:
+            res = join(res, VNIL)
+        else:
+            res = join(res, I.ev(v[3], e, fr) if len(v) > 3 else VNIL)
+    return res
+
+def sp_cond(I, f, env, fr):
+    cl, res, i, fell = f.v[1:], BOT, 0, True
+    while i + 1 < len(cl):
+        test, expr = cl[i], cl[i + 1]
+        if type(test) is Kw or test is True:
+            tr = 'T'
+        else:
+            tv = I.ev(test, env, fr)
+            tr = truth(tv)
+            if tr == 'B':
+                fell = False
+                break
+            if I.force:
+                tr = '?'
+        if tr in 'T?':
+            res = join(res, I.ev(expr, refine(I, env, test, True), fr))
+        if tr == 'T':
+            fell = False
+            break
+        env = refine(I, env, test, False)
+        i += 2
+    return join(res, VNIL) if fell else res
+
+def sp_and(I, f, env, fr):
+    args = f.v[1:]
+    if not args:
+        return VTRUE
+    falsy = BOT
+    for i, a in enumerate(args):
+        x = I.ev(a, env, fr)
+        if isbot(x):
+            return falsy
+        if i == len(args) - 1:
+            return join(falsy, x)
+        tr = '?' if I.force else truth(x)
+        if tr == 'F':
+            return join(falsy, keep_falsy(x))
+        if tr == '?':
+            falsy = join(falsy, keep_falsy(x))
+        env = refine(I, env, a, True)
+    return falsy
+
+def sp_or(I, f, env, fr):
+    args = f.v[1:]
+    if not args:
+        return VNIL
+    truthy = BOT
+    for i, a in enumerate(args):
+        x = I.ev(a, env, fr)
+        if isbot(x):
+            return truthy
+        if i == len(args) - 1:
+            return join(truthy, x)
+        tr = '?' if I.force else truth(x)
+        if tr == 'T':
+            return join(truthy, keep_truthy(x))
+        if tr == '?':
+            truthy = join(truthy, keep_truthy(x))
+        env = refine(I, env, a, False)
+    return truthy
+
+def sp_do(I, f, env, fr):
+    return I.ev_body(f.v[1:], env, fr)
+
+def splittable(v):
+    if v is TOP or not (2 <= len(v) <= SPLIT_MAX):
+        return False
+    for a in v:
+        if a[0] not in ('nil', 'undef', 'b', 'n', 's', 'kw') or a[1:] == (None,):
+            return False
+    return True
+
+def let_from(I, bs, i, body, env, fr):
+    while i + 1 < len(bs):
+        p, init = bs[i], bs[i + 1]
+        v = I.ev(init, env, fr)
+        if isbot(v):
+            return BOT
+        if type(p) is Sym and not I.force and splittable(v) and fr.split * len(v) <= SPLIT_BUDGET:
+            res, saved = BOT, fr.split
+            fr.split = saved * len(v)
+            for a in v:
+                e = dict(env)
+                e[p.name] = frozenset([a])
+                res = join(res, let_from(I, bs, i + 2, body, e, fr))
+            fr.split = saved
+            return res
+        env = bind(None, env, [p], [v])
+        i += 2
+    return I.ev_body(body, env, fr)
+
+def sp_let(I, f, env, fr):
+    if len(f.v) < 2 or not is_vec(f.v[1]):
+        return I.unknown_call(f, env, fr)
+    return let_from(I, f.v[1].v, 0, f.v[2:], env, fr)
+
+def sp_loop(I, f, env, fr):
+    if len(f.v) < 2 or not is_vec(f.v[1]):
+        return I.unknown_call(f, env, fr)
+    bs, pats, vals, e = f.v[1].v, [], [], env
+    for j in range(0, len(bs) - 1, 2):
+        x = I.ev(bs[j + 1], e, fr)
+        if isbot(x):
+            return BOT
+        pats.append(bs[j])
+        vals.append(x)
+        e = bind(None, e, [bs[j]], [x])
+    return I.fix(pats, vals, f.v[2:], env, fr)
+
+def sp_recur(I, f, env, fr):
+    vals = []
+    for a in f.v[1:]:
+        x = I.ev(a, env, fr)
+        if isbot(x):
+            return BOT
+        vals.append(x)
+    if fr.recur:
+        fr.recur[-1].append(tuple(vals))
+    return BOT
+
+def visit_fn(I, items, env, fr):
+    e = dict(env)
+    if items and type(items[0]) is Sym:
+        e[items[0].name] = TOP
+        items = items[1:]
+    if items and is_vec(items[0]):
+        specs = [(items[0], items[1:])]
+    else:
+        specs = [(a.v[0], a.v[1:]) for a in items if is_list(a) and is_vec(a.v[0])]
+    for pv, body in specs:
+        e2 = dict(e)
+        for nm in pattern_syms(pv, []):
+            e2[nm] = TOP
+        I.ev_body(body, e2, I.fn_frame(fr))
+    return TOP
+
+def sp_fn(I, f, env, fr):
+    return visit_fn(I, f.v[1:], env, fr)
+
+def sp_letfn(I, f, env, fr):
+    if len(f.v) < 2 or not is_vec(f.v[1]):
+        return I.unknown_call(f, env, fr)
+    e = dict(env)
+    for spec in f.v[1].v:
+        if is_list(spec) and type(spec.v[0]) is Sym:
+            e[spec.v[0].name] = TOP
+    for spec in f.v[1].v:
+        if is_list(spec):
+            visit_fn(I, spec.v, e, fr)
+    return I.ev_body(f.v[2:], e, fr)
+
+def sp_bind_if(I, f, env, fr, when=False, some=False):
+    v = f.v
+    if len(v) < 3 or not is_vec(v[1]) or len(v[1].v) != 2:
+        return I.unknown_call(f, env, fr)
+    p, init = v[1].v
+    x = I.ev(init, env, fr)
+    if isbot(x):
+        return BOT
+    if some:
+        tr = '?' if (x is TOP or I.force) else ('F' if all(a[0] in ('nil', 'undef') for a in x) else
+                                              ('T' if not any(a[0] in ('nil', 'undef') for a in x) else '?'))
+        tx = TOP if x is TOP else frozenset(a for a in x if a[0] not in ('nil', 'undef'))
+    else:
+        tr = '?' if I.force else truth(x)
+        tx = keep_truthy(x)
+    res = BOT
+    if tr in 'T?':
+        e = bind(None, env, [p], [tx])
+        res = join(res, I.ev_body(v[2:], e, fr) if when else I.ev(v[2], e, fr))
+    if tr in 'F?':
+        res = join(res, VNIL if (when or len(v) < 4) else I.ev(v[3], env, fr))
+    return res
+
+def sp_seqbind(I, f, env, fr, result):
+    v = f.v
+    if len(v) < 2 or not is_vec(v[1]):
+        return I.unknown_call(f, env, fr)
+    bs, e, j = v[1].v, env, 0
+    while j + 1 < len(bs):
+        p, x = bs[j], bs[j + 1]
+        if type(p) is Kw:
+            if p.name == 'let' and is_vec(x):
+                for k in range(0, len(x.v) - 1, 2):
+                    e = bind(None, e, [x.v[k]], [I.ev(x.v[k + 1], e, fr)])
+            else:
+                I.ev(x, e, fr)
+        else:
+            I.escape(I.ev(x, e, fr), 0)
+            e = bind(None, e, [p], [TOP])
+        j += 2
+    I.ev_body(v[2:], e, fr)
+    return result
+
+def sp_case(I, f, env, fr):
+    v = f.v
+    if len(v) < 2:
+        return VNIL
+    x = I.ev(v[1], env, fr)
+    if isbot(x):
+        return BOT
+    cl, res = v[2:], BOT
+    for j in range(1, len(cl), 2):
+        res = join(res, I.ev(cl[j], env, fr))
+    if len(cl) % 2 == 1:
+        res = join(res, I.ev(cl[-1], env, fr))
+    return res
+
+def sp_try(I, f, env, fr):
+    body, res, handlers = [], BOT, []
+    for x in f.v[1:]:
+        if is_list(x, 'catch') or is_list(x, 'finally'):
+            handlers.append(x)
+        else:
+            body.append(x)
+    res = I.ev_body(body, env, fr)
+    for h in handlers:
+        if h.v[0].full == 'catch':
+            e = dict(env)
+            if len(h.v) > 2 and type(h.v[2]) is Sym:
+                e[h.v[2].name] = TOP
+            res = join(res, I.ev_body(h.v[3:], e, fr))
+        else:
+            I.ev_body(h.v[1:], env, fr)
+    return res
+
+def sp_throw(I, f, env, fr):
+    for a in f.v[1:]:
+        I.escape(I.ev(a, env, fr), 0)
+    return BOT
+
+def sp_quote(I, f, env, fr):
+    if len(f.v) < 2:
+        return VNIL
+    return datum(I, f.v[1], (fr.fi.path, f.line, f.col))
+
+def datum(I, x, site):
+    t = type(x)
+    if t is Sym:
+        if x.ns in TARGETS:
+            a = ('sym', x.ns, x.name, site)
+            I.rec_atom(a, 'ref')
+            return frozenset([a])
+        return frozenset([SYM_ANY])
+    if t is Node:
+        if x.k in ('list', 'vec'):
+            items = tuple(datum(I, y, site) for y in x.v)
+            v = mkcoll(x.k, items, False)
+            for a in v:
+                I.note_form(a)
+            return v
+        return TOP
+    return I.ev(x, {}, None) if t in (str, int, float, bool, Kw) or x is None else TOP
+
+def sp_thread(I, f, env, fr, last):
+    v = f.v
+    if len(v) < 2:
+        return VNIL
+    x = v[1]
+    for step in v[2:]:
+        if is_list(step):
+            x = Node('list', list(step.v) + [x] if last else [step.v[0], x] + list(step.v[1:]), step.line, step.col)
+        else:
+            x = Node('list', [step, x], f.line, f.col)
+    return I.ev(x, env, fr)
+
+def sp_var(I, f, env, fr):
+    if len(f.v) > 1 and type(f.v[1]) is Sym:
+        d = I.resolve_defn(f.v[1], fr.fi)
+        if d is not None:
+            I.queue_root(d)
+    return TOP
+
+def sp_visit(I, f, env, fr):
+    I.ev_body(f.v[1:], env, fr)
+    return TOP
+
+def sp_nil(I, f, env, fr):
+    return VNIL
+
+def sp_syntax_quote(I, f, env, fr):
+    # the template is data; only its unquoted parts run
+    stack = list(f.v[1:])
+    while stack:
+        x = stack.pop()
+        if is_list(x, 'unquote') or is_list(x, 'unquote-splicing'):
+            for y in x.v[1:]:
+                I.escape(I.ev(y, env, fr), 0)
+        elif type(x) is Node:
+            stack.extend(x.v)
+    return TOP
+
+def sp_set(I, f, env, fr):
+    res = TOP
+    for a in f.v[1:]:
+        res = I.ev(a, env, fr)
+        I.escape(res, 0)
+    return TOP
+
+def sp_binding(I, f, env, fr):
+    if len(f.v) < 2 or not is_vec(f.v[1]):
+        return I.unknown_call(f, env, fr)
+    bs = f.v[1].v
+    for j in range(1, len(bs), 2):
+        I.escape(I.ev(bs[j], env, fr), 0)
+    return I.ev_body(f.v[2:], env, fr)
+
+def sp_while(I, f, env, fr):
+    if len(f.v) > 1:
+        I.ev(f.v[1], env, fr)
+        I.ev_body(f.v[2:], env, fr)
+    return VNIL
+
+SPECIAL = {
+    'if': sp_if, 'if-not': lambda I, f, e, r: sp_if(I, f, e, r, negate=True),
+    'when': lambda I, f, e, r: sp_if(I, f, e, r, when=True),
+    'when-not': lambda I, f, e, r: sp_if(I, f, e, r, negate=True, when=True),
+    'cond': sp_cond, 'and': sp_and, 'or': sp_or, 'do': sp_do, 'let': sp_let, 'let*': sp_let, 'loop': sp_loop,
+    'loop*': sp_loop, 'recur': sp_recur, 'fn': sp_fn, 'fn*': sp_fn, 'letfn': sp_letfn,
+    'if-let': sp_bind_if, 'when-let': lambda I, f, e, r: sp_bind_if(I, f, e, r, when=True),
+    'if-some': lambda I, f, e, r: sp_bind_if(I, f, e, r, some=True),
+    'when-some': lambda I, f, e, r: sp_bind_if(I, f, e, r, when=True, some=True),
+    'doseq': lambda I, f, e, r: sp_seqbind(I, f, e, r, VNIL), 'dotimes': lambda I, f, e, r: sp_seqbind(I, f, e, r, VNIL),
+    'for': lambda I, f, e, r: sp_seqbind(I, f, e, r, TOP), 'case': sp_case, 'try': sp_try, 'throw': sp_throw,
+    'quote': sp_quote, '->': lambda I, f, e, r: sp_thread(I, f, e, r, False),
+    '->>': lambda I, f, e, r: sp_thread(I, f, e, r, True), 'var': sp_var, 'no-fuse': sp_do,
+    'lazy-seq': sp_visit, 'delay': sp_visit, 'comment': sp_nil, 'declare': sp_nil, 'ns': sp_nil,
+    'syntax-quote': sp_syntax_quote, 'set!': sp_set, 'binding': sp_binding, 'while': sp_while,
+}
+
+# ── primitives: the reader / form-runtime / host operations under the helpers ─────────────────────────────────────
+def coll_atoms(v):
+    """the collection atoms of a value; an unknown value is an accumulator nothing is known of"""
+    if v is TOP:
+        return [('acc', (), True, NOAID)]
+    out = [a for a in v if a[0] in COLLK]
+    return out if out else [('acc', (), True, NOAID)]
+
+def p_acc_new(I, args, f, fr):
+    return mkcoll('acc', (), False, frozenset([('a', fr.fi.path, f.line, f.col, fr.ctx)]))
+
+def p_acc_push(I, args, f, fr):
+    if len(args) != 2:
+        return TOP
+    a, x = args
+    out = set()
+    for c in coll_atoms(a):
+        if c[2] or len(c[1]) >= COLL_MAX:
+            I.escape(x, 0)
+            I.grown(c[3], COLL_MAX + 1)
+            out.add(('acc', c[1], True, c[3]))
+        else:
+            I.grown(c[3], len(c[1]) + 1)
+            out.add(('acc', c[1] + (x,), False, c[3]))
+    return mkset(out)
+
+def p_concat(I, args, f, fr):
+    if len(args) != 2:
+        return TOP
+    out = set()
+    for a in coll_atoms(args[0]):
+        for b in coll_atoms(args[1]):
+            if a[2]:
+                I.escape(frozenset([b]), 0)
+                out.add(('acc', a[1], True, a[3] | b[3]))
+            else:
+                items = a[1] + b[1]
+                out.add(('acc', items[:COLL_MAX], b[2] or len(items) > COLL_MAX, a[3] | b[3]))
+    return mkset(out)
+
+def p_make(kind):
+    def p(I, args, f, fr):
+        if len(args) < 1:
+            return TOP
+        out = set()
+        for c in coll_atoms(args[0]):
+            a = (kind, c[1], c[2], c[3])
+            I.note_form(a)
+            out.add(a)
+        return mkset(out)
+    return p
+
+def p_count(I, args, f, fr):
+    if len(args) != 1 or args[0] is TOP:
+        return TOP
+    out = set()
+    for a in args[0]:
+        if a[0] in COLLK and not a[2]:
+            out.add(('n', len(a[1])))
+        elif a[0] == 'nil':
+            out.add(('n', 0))
+        else:
+            return TOP
+    return mkset(out)
+
+def p_nth(I, args, f, fr):
+    if len(args) < 2:
+        return TOP
+    c, i = args[0], args[1]
+    dflt = args[2] if len(args) > 2 else VUNDEF
+    if c is TOP:
+        return TOP
+    idx = nums(i)
+    res = BOT
+    for a in c:
+        if a[0] not in COLLK:
+            return TOP
+        items, open_ = a[1], a[2]
+        if idx is None:
+            for x in items:
+                res = join(res, x)
+            if open_:
+                return TOP
+            res = join(res, dflt)
+            continue
+        for k in idx:
+            if not isinstance(k, int) and not (isinstance(k, float) and k == int(k)):
+                return TOP
+            k = int(k)
+            if 0 <= k < len(items):
+                res = join(res, items[k])
+            elif open_:
+                return TOP
+            else:
+                res = join(res, dflt)
+    return res
+
+def p_is(kind):
+    def p(I, args, f, fr):
+        if len(args) != 1:
+            return VBOOL
+        x = args[0]
+        if x is TOP:
+            return VBOOL
+        return bool_of(set((a[0] == kind) if a[0] in COLLK or a[0] in SCALARK or a[0] in ('kw', 'sym*') or
+                           a[0] in TARGETK else None for a in x))
+    return p
+
+def p_type(kinds):
+    def p(I, args, f, fr):
+        if len(args) != 1 or args[0] is TOP:
+            return VBOOL
+        return bool_of(set(a[0] in kinds for a in args[0]))
+    return p
+
+def p_nilp(I, args, f, fr):
+    if len(args) != 1 or args[0] is TOP:
+        return VBOOL
+    return bool_of(set(a[0] in ('nil', 'undef') for a in args[0]))
+
+def p_somep(I, args, f, fr):
+    v = p_nilp(I, args, f, fr)
+    return VBOOL if v == VBOOL else (VFALSE if v == VTRUE else VTRUE)
+
+def p_not(I, args, f, fr):
+    if len(args) != 1:
+        return VBOOL
+    tr = truth(args[0])
+    return VFALSE if tr == 'T' else (VTRUE if tr == 'F' else VBOOL)
+
+def p_ident(I, args, f, fr):
+    if len(args) != 2:
+        return VBOOL
+    return pairwise(args[0], args[1], ident)
+
+def p_neq(I, args, f, fr):
+    v = p_ident(I, args, f, fr)
+    return VBOOL if v == VBOOL else (VFALSE if v == VTRUE else VTRUE)
+
+def p_cmp(op):
+    def p(I, args, f, fr):
+        if len(args) < 2:
+            return VBOOL
+        xs = [nums(a) for a in args]
+        if any(x is None for x in xs) or len(args) != 2:
+            return VBOOL
+        res = set()
+        for a in xs[0]:
+            for b in xs[1]:
+                try:
+                    res.add(bool(op(a, b)))
+                except TypeError:
+                    return VBOOL
+        return bool_of(res)
+    return p
+
+def p_arith(op, unit=None):
+    def p(I, args, f, fr):
+        xs = [nums(a) for a in args]
+        if not args or any(x is None for x in xs) or any(len(x) > 4 for x in xs):
+            return TOP
+        acc = set(xs[0]) if len(args) > 1 or unit is None else set(op(unit, v) for v in xs[0])
+        for x in xs[1:]:
+            acc = set(op(a, b) for a in acc for b in x)
+            if len(acc) > SETCAP:
+                return TOP
+        return mkset(('n', v) for v in acc)
+    return p
+
+def p_inc(d):
+    def p(I, args, f, fr):
+        x = nums(args[0]) if len(args) == 1 else None
+        if x is None:
+            return TOP
+        return mkset(('n', v + d) for v in x)
+    return p
+
+def p_str(I, args, f, fr):
+    parts = [const_strs(a) for a in args]
+    if all(p is not None and len(p) == 1 for p in parts):
+        return I.lit(('s', ''.join(p[0] for p in parts)))
+    if parts and parts[0] is not None and len(parts[0]) == 1 and parts[0][0]:
+        return frozenset([('sp', parts[0][0])])
+    return frozenset([STR_ANY])
+
+def p_isnan(I, args, f, fr):
+    if len(args) != 1 or args[0] is TOP:
+        return VBOOL
+    return bool_of(set((a[0] == 'n' and a[1] != a[1]) for a in args[0]))
+
+def p_isfinite(I, args, f, fr):
+    if len(args) != 1 or args[0] is TOP:
+        return VBOOL
+    return bool_of(set((a[0] == 'n' and a[1] == a[1] and a[1] not in (float('inf'), float('-inf'))) for a in args[0]))
+
+def p_abs(I, args, f, fr):
+    x = nums(args[0]) if len(args) == 1 else None
+    return TOP if x is None else mkset(('n', abs(v)) for v in x)
+
+def site_of(I, fr, f):
+    if fr is not None and fr.defn is not None and fr.defn.symhelper is not None:
+        return fr.site
+    return (fr.fi.path if fr is not None else '?', f.line, f.col)
+
+def mint_syms(I, names, nss, site):
+    """the symbols ns/name over two abstract string values"""
+    out = set()
+    ns_atoms = [STR_ANY] if nss is TOP else list(nss)
+    name_atoms = [STR_ANY] if names is TOP else list(names)
+    for na in ns_atoms:
+        if na[0] in ('nil', 'undef'):
+            out.add(SYM_ANY)
+            continue
+        if na[0] != 's' or na[1] is None:
+            I.dyn_ns_sites.add(site)
+            out.add(SYM_ANY)
+            continue
+        if na[1] not in TARGETS:
+            out.add(SYM_ANY)
+            continue
+        for nm in name_atoms:
+            if nm[0] in ('nil', 'undef'):
+                continue                      # (sym nil ns) — a guarded-out answer (analyzer core-value-fn's nil)
+            if nm[0] == 's' and nm[1] is not None:
+                a = ('sym', na[1], nm[1], site)
+            elif nm[0] == 'sp':
+                a = ('dsym', na[1], nm[1], site)
+            else:
+                a = ('dsym', na[1], '', site)
+            I.rec_atom(a, 'ref')
+            out.add(a)
+    return mkset(out)
+
+def split_qualified(I, v, site, kind):
+    """a string 'ns/name' -> the target symbol (kind 'sym') or IR var (kind 'var') it names"""
+    if v is TOP:
+        return TOP
+    out, other = set(), False
+    for a in v:
+        if a[0] in ('s', 'sp') and a[1]:
+            ns, _, name = a[1].partition('/')
+            if ns in TARGETS and _:
+                if a[0] == 's':
+                    x = (kind, ns, name, site)
+                else:
+                    x = ('d' + kind, ns, name, site)
+                I.rec_atom(x, 'ref')
+                out.add(x)
+                continue
+        other = True
+    if not out:
+        return TOP if kind == 'var' else frozenset([SYM_ANY])
+    return mkset(out | ({SYM_ANY} if other and kind == 'sym' else set()))
+
+def p_sym(I, args, f, fr):
+    site = site_of(I, fr, f)
+    if len(args) == 2:
+        return mint_syms(I, args[0], args[1], site)
+    if len(args) == 1:
+        return split_qualified(I, args[0], site, 'sym')
+    return frozenset([SYM_ANY])
+
+def p_symbol(I, args, f, fr):              # clojure.core/symbol: (symbol ns name) or (symbol "ns/name")
+    site = site_of(I, fr, f)
+    if len(args) == 2:
+        return mint_syms(I, args[1], args[0], site)
+    if len(args) == 1:
+        return split_qualified(I, args[0], site, 'sym')
+    return frozenset([SYM_ANY])
+
+def p_keyword(I, args, f, fr):
+    if not args or args[0] is TOP:
+        return frozenset([KW_ANY])
+    out = set()
+    for a in args[0]:
+        if a[0] == 's' and a[1] is not None:
+            out.add(('kw', a[1]))
+        elif a[0] == 'kw':
+            out.add(a)
+        else:
+            out.add(KW_ANY)
+    return mkset(out)
+
+def p_sym_name(I, args, f, fr):
+    if len(args) != 1 or args[0] is TOP:
+        return TOP
+    out = set()
+    for a in args[0]:
+        if a[0] in ('sym', 'var'):
+            out.add(('s', a[2]))
+        elif a[0] == 'kw' and a[1] is not None:
+            out.add(('s', a[1]))
+        else:
+            out.add(STR_ANY)
+    return mkset(out)
+
+def p_sym_ns(I, args, f, fr):
+    if len(args) != 1 or args[0] is TOP:
+        return TOP
+    out = set()
+    for a in args[0]:
+        if a[0] in TARGETK:
+            out.add(('s', a[1]))
+        else:
+            return TOP
+    return mkset(out)
+
+def p_var_node(I, args, f, fr):
+    if len(args) < 2:
+        return TOP
+    return split_qualified(I, args[1], (fr.fi.path, f.line, f.col), 'var')
+
+def p_call_node(I, args, f, fr):
+    if len(args) < 2:
+        return TOP
+    fv, av = args[0], args[1]
+    for x in args[1:]:
+        I.escape(x, 0)
+    if fv is TOP:
+        return TOP
+    for a in fv:
+        if a[0] not in ('var', 'dvar'):
+            continue
+        if av is TOP:
+            I.rec_atom(a, 'unknown')
+            continue
+        for c in coll_atoms(av):
+            if c[2]:
+                I.rec_atom(a, 'open', len(c[1]))
+            else:
+                I.rec_atom(a, 'call', (len(c[1]), c[3], len(c[1])))
+    return TOP
+
+def p_escape_top(I, args, f, fr):
+    for x in args:
+        I.escape(x, 0)
+    return TOP
+
+PRIM = {
+    'vs.kernel-collections/reader_accum_new': p_acc_new, 'reader-accum-new': p_acc_new,
+    'vs.kernel-collections/reader_accum_push': p_acc_push, 'reader-accum-push': p_acc_push,
+    '__vs-jsConcat': p_concat,
+    'vs.form-runtime/makeList': p_make('list'), 'make-list': p_make('list'),
+    'vs.form-runtime/makeVector': p_make('vec'), 'make-vector': p_make('vec'), 'make-form-vector': p_make('vec'),
+    'vs.analyzer-scope/form-vec-from-acc': p_make('vec'),
+    'vs.form-runtime/formCount': p_count, 'form-count': p_count, 'count': p_count,
+    'vs.form-runtime/formNth': p_nth, 'form-nth': p_nth, 'nth': p_nth,
+    'vs.form-runtime/isList': p_is('list'), 'vs.form-runtime/isVector': p_is('vec'),
+    'vs.reader-host/sym': p_sym, 'reader-symbol': p_sym, 'symbol': p_symbol,
+    'vs.reader-host/keyword': p_keyword, 'reader-keyword': p_keyword, 'keyword': p_keyword,
+    'reader-keyword?': p_type(('kw',)), 'keyword?': p_type(('kw',)),
+    'reader-symbol?': p_type(('sym', 'dsym', 'sym*')), 'symbol?': p_type(('sym', 'dsym', 'sym*')),
+    'string?': p_type(('s', 'sp')), 'number?': p_type(('n',)),
+    'reader-symbol-name': p_sym_name, 'name': p_sym_name, 'reader-symbol-ns': p_sym_ns, 'namespace': p_sym_ns,
+    'make-var-node': p_var_node, 'make-call-node': p_call_node,
+    'nil?': p_nilp, 'some?': p_somep, 'not': p_not, 'identical?': p_ident, 'js/Object.is': p_ident,
+    '=': p_ident, '==': p_ident, 'not=': p_neq,
+    '<': p_cmp(lambda a, b: a < b), '>': p_cmp(lambda a, b: a > b), '<=': p_cmp(lambda a, b: a <= b),
+    '>=': p_cmp(lambda a, b: a >= b),
+    '+': p_arith(lambda a, b: a + b, 0), '-': p_arith(lambda a, b: a - b, 0), '*': p_arith(lambda a, b: a * b, 1),
+    'inc': p_inc(1), 'dec': p_inc(-1), 'str': p_str,
+    'js/Number.isNaN': p_isnan, 'js/Number.isFinite': p_isfinite, 'js/Math.abs': p_abs,
+}
+
+# ── the corpus as a tree: a directory, or a commit read with git cat-file ─────────────────────────────────────────
+class DirTree:
+    def __init__(self, root):
+        self.root = root
+        self.what = root
+    def corpus(self):
+        out = []
+        for dp, dns, fns in os.walk(self.root):
+            dns.sort()
+            for fn in sorted(fns):
+                if fn.endswith('.vs'):
+                    out.append(os.path.relpath(os.path.join(dp, fn), self.root))
+        return out
+    def read(self, rel):
+        with open(os.path.join(self.root, rel), encoding='utf-8', errors='replace') as fh:
+            return fh.read()
+
+class GitTree:
+    def __init__(self, repo, rev):
+        self.repo, self.rev = repo, rev
+        top = subprocess.run(['git', '-C', repo, 'rev-parse', '--show-toplevel'], capture_output=True, text=True)
+        if top.returncode != 0:
+            raise ReadError('not a git repository: %s' % repo)
+        self.top = top.stdout.strip()
+        src = os.path.realpath(os.path.join(repo, '..', 'src', 'vs'))
+        self.prefix = os.path.relpath(src, os.path.realpath(self.top)).replace(os.sep, '/') + '/'
+        full = subprocess.run(['git', '-C', self.top, 'rev-parse', '--verify', rev + '^{commit}'], capture_output=True,
+                              text=True)
+        if full.returncode != 0:
+            raise ReadError('no such commit: %s' % rev)
+        self.sha = full.stdout.strip()
+        self.what = rev if self.sha.startswith(rev) else '%s (%s)' % (rev, self.sha[:13])
+        ls = subprocess.run(['git', '-C', self.top, 'ls-tree', '-r', '--name-only', self.sha, self.prefix],
+                            capture_output=True, text=True)
+        self.paths = [p[len(self.prefix):] for p in ls.stdout.split('\n') if p.endswith('.vs')]
+        self._cache = {}
+    def corpus(self):
+        return list(self.paths)
+    def read_many(self, rels):
+        need = [r for r in rels if r not in self._cache]
+        if need:
+            inp = ''.join('%s:%s%s\n' % (self.sha, self.prefix, r) for r in need).encode()
+            out = subprocess.run(['git', '-C', self.top, 'cat-file', '--batch'], input=inp, capture_output=True).stdout
+            i = 0
+            for r in need:
+                nl = out.index(b'\n', i)
+                hdr = out[i:nl].split()
+                if len(hdr) < 3 or hdr[1] != b'blob':
+                    raise ReadError('cannot read %s at %s' % (r, self.rev))
+                size = int(hdr[2])
+                self._cache[r] = out[nl + 1:nl + 1 + size].decode('utf-8', 'replace')
+                i = nl + 1 + size + 1
+        return [self._cache[r] for r in rels]
+    def read(self, rel):
+        return self.read_many([rel])[0]
+
+# ── the check ──────────────────────────────────────────────────────────────────────────────────────────────────────
+def own_refs(fi):
+    """name -> the set of top-level defn names (or '<top>') whose bodies mention it, comments and quotes excluded"""
+    refs = {}
+    for x in fi.forms:
+        owner = '<top>'
+        if is_list(x) and type(x.v[0]) is Sym and x.v[0].full in ('declare', 'ns', 'comment'):
+            continue
+        if is_list(x) and type(x.v[0]) is Sym and x.v[0].full in ('defn', 'defn-', 'defmacro', 'def', 'defonce') \
+                and len(x.v) > 1 and type(x.v[1]) is Sym:
+            owner = x.v[1].name
+            stack = list(x.v[2:])
+        else:
+            stack = [x]
+        while stack:
+            y = stack.pop()
+            if type(y) is Sym:
+                if y.ns is None or y.ns == fi.ns:
+                    refs.setdefault(y.name, set()).add(owner)
+            elif type(y) is Node:
+                if y.k == 'list' and y.v and type(y.v[0]) is Sym and y.v[0].full in ('comment', 'quote'):
+                    continue
+                stack.extend(y.v)
+    return refs
+
+def syntactic_sites(fi, symhelpers):
+    """every place in the source that mints a target name with its namespace written out: (path, line, col, ns, defn)"""
+    out = set()
+    for d in fi.defns.values():
+        if d.symhelper is not None:
+            continue
+        stack = [x for a in d.arities for x in a.body]
+        while stack:
+            y = stack.pop()
+            if type(y) is not Node:
+                continue
+            if y.k == 'list' and y.v and type(y.v[0]) is Sym:
+                h = y.v[0]
+                if h.full in ('vs.reader-host/sym', 'reader-symbol', 'symbol') and len(y.v) == 3 and \
+                        type(y.v[2 if h.full != 'symbol' else 1]) is str and y.v[2 if h.full != 'symbol' else 1] in TARGETS:
+                    out.add((fi.path, y.line, y.col, y.v[2 if h.full != 'symbol' else 1], d.name))
+                elif h.ns is None and h.name in symhelpers and symhelpers[h.name] in TARGETS:
+                    out.add((fi.path, y.line, y.col, symhelpers[h.name], d.name))
+                elif h.full == 'make-var-node' and len(y.v) >= 3 and type(y.v[2]) is str and \
+                        y.v[2].partition('/')[0] in TARGETS:
+                    out.add((fi.path, y.line, y.col, y.v[2].partition('/')[0], d.name))
+                elif h.full == 'quote' and len(y.v) == 2 and type(y.v[1]) is Sym and y.v[1].ns in TARGETS:
+                    out.add((fi.path, y.line, y.col, y.v[1].ns, d.name))
+                    continue
+            stack.extend(y.v)
+    return out
+
+def summarize(recs, keys):
+    """(ns, name) -> {'calls','opens','unknown','roles','sites','builder','prefix'} over the given record keys"""
+    out = {}
+    for k in keys:
+        r = recs[k]
+        path, line, col, ns, name = k
+        e = out.get((ns, name))
+        if e is None:
+            e = out[(ns, name)] = {'calls': set(), 'opens': set(), 'unknown': False, 'roles': set(), 'sites': set(),
+                                   'builder': set(), 'prefix': r.prefix}
+        e['calls'] |= r.calls
+        e['opens'] |= r.opens
+        e['unknown'] |= r.unknown
+        e['builder'] |= r.builder
+        e['sites'].add((path, line))
+        if r.calls:
+            e['roles'].add('call')
+        if r.value:
+            e['roles'].add('value')
+        if r.esc and not r.calls and not r.value and not r.opens:
+            e['roles'].add('use-unread')
+    return out
+
+def verdict(surface, ns, name, e):
+    """-> (failures, notes, provider text)"""
+    fails, notes = [], []
+    if name.startswith('*'):
+        prefix = name[1:]
+        if not prefix:
+            notes.append('a name with no constant part: not checked')
+            return fails, notes, ''
+        cands = surface.names_with_prefix(ns, prefix)
+        if not cands:
+            fails.append('DYNAMIC NAME %s<…> MATCHES NOTHING' % prefix)
+        else:
+            notes.append('dynamic name %s<…>: %d candidate(s) %s%s' % (prefix, len(cands), ' '.join(cands[:6]),
+                                                                       ' …' if len(cands) > 6 else ''))
+        return fails, notes, ''
+    provs = surface.providers(ns, name)
+    ptext = '; '.join('%s (%s)' % (p.label, p.where) for p in provs) if provs else 'no row, no member'
+    for b in sorted(e['builder']):
+        fails.append('BUILDER: ' + b)
+    if not provs:
+        fails.append('NO EXPORT')
+        return fails, notes, ptext
+    for n in sorted(e['calls']):
+        if not any(p.takes(n) for p in provs):
+            fails.append('ARITY: emitted with %d argument%s, nothing takes %d' % (n, '' if n == 1 else 's', n))
+    for k in sorted(e['opens']):
+        if not any(p.takes_ge(k) for p in provs):
+            fails.append('ARITY: emitted with %d or more arguments, nothing takes that many' % k)
+        else:
+            notes.append('open call: %d or more arguments (the count past %d is not read)' % (k, k))
+    if e['unknown']:
+        notes.append('an IR call whose argument list is not read')
+    return fails, notes, ptext
+
+def fmt_sites(sites, limit=8):
+    by = {}
+    for p, l in sorted(sites):
+        by.setdefault(p, []).append(l)
+    parts = []
+    for p, ls in by.items():
+        shown = ','.join(str(l) for l in ls[:limit])
+        parts.append('%s:%s%s' % (os.path.basename(p), shown, ' (+%d)' % (len(ls) - limit) if len(ls) > limit else ''))
+    return ' '.join(parts)
+
+def fmt_emitted(e):
+    parts = ['call/%d' % n for n in sorted(e['calls'])] + ['call/%d+' % k for k in sorted(e['opens'])]
+    if e['unknown']:
+        parts.append('call/?')
+    if 'value' in e['roles']:
+        parts.append('value')
+    if 'use-unread' in e['roles'] and not parts:
+        parts.append('use unread')
+    return ' '.join(parts) if parts else 'minted'
+
+def analyze(tree, out, quiet=False, verbose=False):
+    t0 = time.time()
+    corpus = tree.corpus()
+    emit_paths = [p for p in EMITTERS if p in corpus]
+    if len(emit_paths) != len(EMITTERS):
+        print('check-lowering-surface: missing emitter file(s) under %s: %s' % (
+            tree.what, ' '.join(p for p in EMITTERS if p not in corpus)), file=sys.stderr)
+        return 2
+    kpaths = [p for p in corpus if p.startswith('kernel/wasm/') and p.count('/') == 2]
+    others = [p for p in corpus if not p.startswith('kernel/') and p not in EMITTERS and p != 'core.vs']
+    if 'core.vs' not in corpus or not kpaths:
+        print('check-lowering-surface: core.vs or kernel/wasm/*.vs missing under %s' % tree.what, file=sys.stderr)
+        return 2
+    want = emit_paths + ['core.vs'] + kpaths + others
+    texts = dict(zip(want, tree.read_many(want))) if hasattr(tree, 'read_many') else {p: tree.read(p) for p in want}
+    t1 = time.time()
+    files = {}
+    for p in emit_paths:
+        fi = load(p, texts[p])
+        if fi.ns is None:
+            print('check-lowering-surface: %s has no ns form' % p, file=sys.stderr)
+            return 2
+        files[fi.ns] = fi
+    core = load('core.vs', texts['core.vs'])
+    rows = {}
+    for p in kpaths:
+        kernel_rows(p, texts[p], rows)
+    surface = Surface(rows, core)
+    # the corpus's other files: which emitter defns they name
+    other_toks = set()
+    for p in others + emit_paths:
+        for m in TOKRE.finditer(texts[p]):
+            if m.lastindex == 6:
+                other_toks.add((p, m.group(6)))
+    t2 = time.time()
+    roots = []
+    for fi in files.values():
+        refs = own_refs(fi)
+        named_elsewhere = set()
+        for (p, tok) in other_toks:
+            if p == fi.path:
+                continue
+            ns, _, nm = tok.partition('/')
+            if _ and ns == fi.ns:
+                named_elsewhere.add(nm)
+            elif not _:
+                named_elsewhere.add('\0' + tok)
+        for d in fi.defns.values():
+            callers = refs.get(d.name, set()) - {d.name}
+            if d.name in named_elsewhere or (not d.private and ('\0' + d.name) in named_elsewhere) or \
+                    (not d.private and not callers):
+                roots.append(d)
+    I = Interp(files)
+    I.run(roots)
+    t3 = time.time()
+    # dead sites: minted in the source, never reached
+    symhelpers = {}
+    for fi in files.values():
+        for d in fi.defns.values():
+            if d.symhelper is not None:
+                symhelpers[d.name] = d.symhelper
+    sites = set()
+    for fi in files.values():
+        sites |= syntactic_sites(fi, symhelpers)
+    live_at = set(k[:4] for k in I.recs)            # (path, line, col, ns): one minting call each
+    dead_sites = sorted(s for s in sites if s[:4] not in live_at)
+    dead_keys = set(s[:4] for s in dead_sites)
+    # what the dead sites would emit: their defns read as entry points (any arguments); a site still unread (a dead
+    # branch inside its own defn) is read once more with every branch taken
+    by_path = {fi.path: fi for fi in files.values()}
+    D = Interp(files)
+    D.run([by_path[s[0]].defns[s[4]] for s in dead_sites])
+    got = set(k[:4] for k in D.recs if k[:4] in dead_keys)
+    rest = [s for s in dead_sites if s[:4] not in got]
+    F = Interp(files, force=True)
+    if rest:
+        F.run([by_path[s[0]].defns[s[4]] for s in rest])
+    t4 = time.time()
+    live = summarize(I.recs, list(I.recs))
+    dead_recs = dict((k, r) for k, r in D.recs.items() if k[:4] in dead_keys)
+    for k, r in F.recs.items():
+        if k[:4] in dead_keys and k[:4] not in got:
+            dead_recs[k] = r
+    dead = summarize(dead_recs, list(dead_recs))
+    covered = set(k[:4] for k in dead_recs)
+    unread_dead = [s for s in dead_sites if s[:4] not in covered]
+
+    order = sorted(live, key=lambda k: (TARGETS.index(k[0]) if k[0] in TARGETS else 9, k[1].startswith('*'), k[1]))
+    nfail, nopen, ndyn, counts = 0, 0, 0, {'pscr': 0, 'rt': 0, 'other': 0}
+    for (ns, name) in order:
+        e = live[(ns, name)]
+        fails, notes, ptext = verdict(surface, ns, name, e)
+        q = '%s/%s' % (ns, name if not name.startswith('*') else name[1:] + '<…>')
+        cls = 'pscr' if ns == 'vs.ThreadUnsafePscr' else ('rt' if name.startswith('rt-') else 'other')
+        counts[cls] += 1
+        if name.startswith('*'):
+            ndyn += 1
+            tag = 'SURFACE-DYN' if not fails else 'SURFACE FAIL'
+            if fails:
+                nfail += 1
+            if fails or not quiet:
+                print('%s %s · %s · minted at %s' % (tag, q, '; '.join(fails + notes), fmt_sites(e['sites'])), file=out)
+            continue
+        if fails:
+            nfail += 1
+            print('SURFACE FAIL %s · emitted %s at %s · %s · declared: %s' % (q, fmt_emitted(e), fmt_sites(e['sites']),
+                                                                             '; '.join(fails), ptext), file=out)
+        elif not quiet:
+            print('SURFACE ok   %s · emitted %s at %s · declared: %s%s' % (
+                q, fmt_emitted(e), fmt_sites(e['sites']), ptext, (' · ' + '; '.join(notes)) if notes else ''), file=out)
+        if notes and any(n.startswith('open call') for n in notes):
+            nopen += 1
+    ndead_bad, ndead_ok = 0, 0
+    for (ns, name) in sorted(dead, key=lambda k: (TARGETS.index(k[0]) if k[0] in TARGETS else 9, k[1])):
+        e = dead[(ns, name)]
+        fails, notes, ptext = verdict(surface, ns, name, e)
+        q = '%s/%s' % (ns, name if not name.startswith('*') else name[1:] + '<…>')
+        if fails:
+            ndead_bad += 1
+            print('SURFACE-DEAD %s · would emit %s at %s · %s · declared: %s · (no lowering entry reaches these sites; '
+                  'they fail the check once one does)' % (q, fmt_emitted(e), fmt_sites(e['sites']), '; '.join(fails),
+                                                          ptext), file=out)
+        else:
+            ndead_ok += 1
+            if not quiet:
+                print('SURFACE-DEAD %s · would emit %s at %s · ok · declared: %s' % (
+                    q, fmt_emitted(e), fmt_sites(e['sites']), ptext), file=out)
+    if unread_dead and not quiet:
+        print('SURFACE-UNREAD %d dead site(s) the every-branch reading did not reach: %s' % (
+            len(unread_dead), fmt_sites(set((s[0], s[1]) for s in unread_dead))), file=out)
+    if I.dyn_ns_sites and not quiet:
+        print('SURFACE-UNREAD %d live site(s) mint a symbol whose namespace is not a constant (not checked): %s' % (
+            len(I.dyn_ns_sites), fmt_sites(set(x[:2] for x in I.dyn_ns_sites))), file=out)
+    unread_uses = sum(1 for k, r in I.recs.items() if r.esc and not r.calls and not r.value and not r.opens and
+                      not k[4].startswith('*'))
+    if verbose:
+        print('timing: read %.2fs · parse %.2fs · live reading %.2fs (%d evaluations, %d contexts, call depth %d) · dead '
+              'reading %.2fs (%d evaluations)' % (t1 - t0, t2 - t1, t3 - t2, I.evals, len(I.memo), I.maxdepth, t4 - t3,
+                                                  D.evals + F.evals), file=out)
+        print('roots: %d entry defn(s) of %d; rows: %d prog: keys; core: %d defns' % (
+            len(roots), sum(len(f.defns) for f in files.values()), len(rows), len(core.defns)), file=out)
+    print('LOWERING-SURFACE RESULT: %s · %d failing name(s) · %d live name(s) checked (vs.ThreadUnsafePscr %d, vs.core/rt-* %d, '
+          'other vs.core %d; %d dynamic) over %d live site(s) · %d dead name(s) with a defect, %d dead name(s) ok over %d '
+          'dead site(s) (informational) · %d open-arity call(s), %d use(s) whose arity is not read · tree %s' % (
+              'FAIL' if nfail else 'PASS', nfail, len(live), counts['pscr'], counts['rt'], counts['other'], ndyn,
+              len(set(x[:3] for x in live_at)), ndead_bad, ndead_ok, len(dead_sites), nopen, unread_uses, tree.what), file=out)
+    return 1 if nfail else 0
+
+# ── self-test ──────────────────────────────────────────────────────────────────────────────────────────────────────
+class MemTree:
+    def __init__(self, files):
+        self.files, self.what = files, '<self-test>'
+    def corpus(self):
+        return sorted(self.files)
+    def read(self, rel):
+        return self.files[rel]
+
+ST_KERNEL = '''
+(wasm/module
+  (wasm/defn pscr_open {:export "prog:vs.ThreadUnsafePscr/open!"} [nfv shapev flagsv slo shi] 0)
+  (wasm/defn pscr_close {:export "prog:vs.ThreadUnsafePscr/close!"} [tab] 0)
+  (wasm/defn pscr_box {:export "prog:vs.ThreadUnsafePscr/box"} [v :- :f64] 0)
+  (wasm/defn- pscr_hidden {:export "prog:vs.ThreadUnsafePscr/hidden"} [t] 0)
+  (wasm/defn f1 {:export "prog:vs.core/rt-int32?"} [x] 0))
+'''
+ST_CORE = '''(ns vs.core)
+(defn rt-indexed? [x] x)
+(defn prog-h-two ([a] a) ([a b] b))
+(defn prog--vs-ThreadUnsafePscr--legacy--2 [a b] a)
+'''
+ST_MACROS = '''(ns vs.macros)
+(defn- -acc1 [a] (vs.kernel-collections/reader_accum_push (vs.kernel-collections/reader_accum_new) a))
+(defn- -acc2 [a b] (vs.kernel-collections/reader_accum_push (-acc1 a) b))
+(defn- -acc3 [a b c] (vs.kernel-collections/reader_accum_push (-acc2 a b) c))
+(defn- -make-list [items] (vs.form-runtime/makeList items))
+(defn- -make-vector [items] (vs.form-runtime/makeVector items))
+(defn- -list1 [a] (-make-list (-acc1 a)))
+(defn- -list2 [a b] (-make-list (-acc2 a b)))
+(defn- -list3 [a b c] (-make-list (-acc3 a b c)))
+(defn- -vec2 [a b] (-make-vector (-acc2 a b)))
+(defn- -fnth [f i] (if (< i (vs.form-runtime/formCount f)) (vs.form-runtime/formNth f i) js/undefined))
+(defn- -kw [n] (vs.reader-host/keyword n nil))
+(defn- -kw-is? [x nm] (if (reader-keyword? x) (= (.-name x) nm) false))
+(defn- -p [nm] (vs.reader-host/sym nm "vs.ThreadUnsafePscr"))
+(defn- -kind [x] (if x "p1" "p2"))
+(defn- -admit [kind x] (cond (reader-keyword? x) x (not (= kind "p1")) (-kw "unwired") :else x))
+(defn- -recognise [x]
+  (let [kind (-kind x)
+        y (-admit kind x)]
+    (if (reader-keyword? y) (-vec2 nil y) (-vec2 (-kw kind) y))))
+(defn- -dead-tier [t] (-list2 (-p "dead-tier!") t))
+(defn- -dead-merge [t] (-list2 (-p "dead-merge!") t))
+(defn- -row [rg t] (let [tier (-fnth rg 1)] (if (= tier 2) (-dead-tier t) (-list2 (-p "close!") t))))
+(defn- -site [kind t] (if (-kw-is? kind "p1") (-row (-vec2 t 1) t) (-dead-merge t)))
+(defn lower [x t]
+  (let [v (-recognise x)
+        kind (-fnth v 0)]
+    (if (nil? kind) t (-site kind t))))
+(defn ok-calls [t]
+  (-make-list (vs.kernel-collections/reader_accum_push (vs.kernel-collections/reader_accum_push
+    (vs.kernel-collections/reader_accum_push (vs.kernel-collections/reader_accum_push
+      (vs.kernel-collections/reader_accum_push (-acc1 (-p "open!")) t) t) t) t) t))
+  (-list2 (-p "box") t)
+  (-list2 (vs.reader-host/sym "rt-int32?" "vs.core") t)
+  (-list2 (vs.reader-host/sym "rt-indexed?" "vs.core") t)
+  (-list3 (vs.reader-host/sym "prog-h-two" "vs.core") t t)
+  (-list3 (-p "legacy") t t))
+'''
+ST_ANALYZER = '''(ns vs.analyzer)
+(defn accumulator-2 [a b] (reader-accum-push (reader-accum-push (reader-accum-new) a) b))
+(defn emit-ok [x] (make-call-node (make-var-node (__vs-internId "vs.core/rt-int32?") "vs.core/rt-int32?")
+                                  (form-vec (reader-accum-push (reader-accum-new) x))))
+(defn form-vec [acc] (vs.analyzer-scope/form-vec-from-acc acc))
+'''
+ST_PLANTS = [
+    ('no export: a call of a name no row exports', '(-list2 (-p "probe-and-update!") t)',
+     'vs.ThreadUnsafePscr/probe-and-update!', 'NO EXPORT'),
+    ('arity: open! with four arguments against a five-parameter row',
+     '(-make-list (vs.kernel-collections/reader_accum_push (vs.kernel-collections/reader_accum_push '
+     '(vs.kernel-collections/reader_accum_push (vs.kernel-collections/reader_accum_push (-acc1 (-p "open!")) t) t) t) t))',
+     'vs.ThreadUnsafePscr/open!', 'ARITY'),
+    ('value: the deopt sentinel, exported by nothing', '(-list3 (vs.reader-host/sym "identical?" "clojure.core") t (-p "deopt"))',
+     'vs.ThreadUnsafePscr/deopt', 'NO EXPORT'),
+    ('a private row is no export', '(-list2 (-p "hidden") t)', 'vs.ThreadUnsafePscr/hidden', 'NO EXPORT'),
+    ('a core member at an arity it lacks', '(-list1 (vs.reader-host/sym "rt-indexed?" "vs.core"))',
+     'vs.core/rt-indexed?', 'ARITY'),
+    ('builder: -list2 called with three elements', '(-list2 (-p "close!") t t)', 'vs.ThreadUnsafePscr/close!', 'BUILDER'),
+    ('analyzer IR call node at a wrong arity',
+     '(make-call-node (make-var-node (__vs-internId "vs.core/rt-int32?") "vs.core/rt-int32?") '
+     '(form-vec (reader-accum-push (reader-accum-push (reader-accum-new) t) t)))', 'vs.core/rt-int32?', 'ARITY'),
+    ('a constant-built name that does not exist', '(-list2 (vs.reader-host/sym (str "rt-" "nope") "vs.core") t)',
+     'vs.core/rt-nope', 'NO EXPORT'),
+]
+
+def self_test():
+    import io
+    base = {'kernel/wasm/program_runtime.vs': ST_KERNEL, 'core.vs': ST_CORE, 'macros.vs': ST_MACROS,
+            'analyzer.vs': ST_ANALYZER}
+    ok = True
+
+    def run(files):
+        buf = io.StringIO()
+        rc = analyze(MemTree(files), buf)
+        return rc, buf.getvalue()
+
+    rc, text = run(base)
+    clean = rc == 0 and 'SURFACE-DEAD vs.ThreadUnsafePscr/dead-tier!' in text and \
+        'SURFACE-DEAD vs.ThreadUnsafePscr/dead-merge!' in text and 'SURFACE ok   vs.ThreadUnsafePscr/legacy' in text \
+        and 'SURFACE ok   vs.core/prog-h-two' in text and 'SURFACE ok   vs.ThreadUnsafePscr/box' in text
+    print('self-test %s the clean fixture passes; its tier-2 and merge sites read DEAD' % ('ok  ' if clean else 'FAIL'))
+    if not clean:
+        ok = False
+        print(text)
+    for what, code, name, cls in ST_PLANTS:
+        files = dict(base)
+        if code.startswith('(make-call-node'):
+            files['analyzer.vs'] = base['analyzer.vs'] + '\n(defn plant [t] %s)\n' % code
+        else:
+            files['macros.vs'] = base['macros.vs'] + '\n(defn plant [t] %s)\n' % code
+        rc, text = run(files)
+        hit = [l for l in text.split('\n') if l.startswith('SURFACE FAIL %s ' % name) and cls in l]
+        good = rc == 1 and len(hit) == 1
+        print('self-test %s %s' % ('ok  ' if good else 'FAIL', what))
+        if not good:
+            ok = False
+            print(text)
+    # the dead tier-2 site fails once a lowering entry reaches it
+    files = dict(base)
+    files['macros.vs'] = base['macros.vs'].replace('(-row (-vec2 t 1) t)', '(-row (-vec2 t (if x 1 2)) t)').replace(
+        '(defn- -site [kind t]', '(defn- -site [kind t x]').replace('(-site kind t)', '(-site kind t x)')
+    rc, text = run(files)
+    good = rc == 1 and any(l.startswith('SURFACE FAIL vs.ThreadUnsafePscr/dead-tier! ') for l in text.split('\n'))
+    print('self-test %s a dead site wired by a change (tier 2 reachable) fails' % ('ok  ' if good else 'FAIL'))
+    if not good:
+        ok = False
+        print(text)
+    # an accumulator grown in place (its push's answer dropped) is not believed at the count it was built with
+    files = dict(base)
+    files['analyzer.vs'] = base['analyzer.vs'] + '''
+(defn grow [form n]
+  (let [acc (accumulator-2 (vs.reader-host/sym "two" "vs.ThreadUnsafePscr") form)]
+    (loop [i 1] (if (< i n) (do (reader-accum-push acc (form-nth form i)) (recur (+ i 1))) (make-list acc)))))
+'''
+    files['kernel/wasm/program_runtime.vs'] = ST_KERNEL.replace('(wasm/defn f1 ', '(wasm/defn t2 {:export "prog:vs.ThreadUnsafePscr/two"} [a b c] 0)\n  (wasm/defn f1 ')
+    rc, text = run(files)
+    good = rc == 0 and any(l.startswith('SURFACE ok   vs.ThreadUnsafePscr/two ') and 'call/1+' in l for l in text.split('\n'))
+    print('self-test %s a push whose answer is dropped makes the count a lower bound (no false ARITY)' % (
+        'ok  ' if good else 'FAIL'))
+    if not good:
+        ok = False
+        print(text)
+    # a recursion carrying the tier inside a changing tuple keeps it: the tier-2 site stays dead
+    files = dict(base)
+    files['macros.vs'] = base['macros.vs'].replace(
+        '(defn- -row [rg t] (let [tier (-fnth rg 1)]',
+        '(defn- -row [rg t] (if (-fnth rg 0) (-row (-vec2 (-list2 (-p "close!") (-fnth rg 0)) (-fnth rg 1)) t) '
+        '(-row0 rg t)))\n(defn- -row0 [rg t] (let [tier (-fnth rg 1)]')
+    rc, text = run(files)
+    good = rc == 0 and 'SURFACE-DEAD vs.ThreadUnsafePscr/dead-tier!' in text
+    print('self-test %s a constant passed down a recursion inside a changing tuple still prunes' % ('ok  ' if good else 'FAIL'))
+    if not good:
+        ok = False
+        print(text)
+    # an expensive consumer over its context budget (macros.vs -agg-row at 356f07ac): its third call joins the summary
+    # context, whose tuple differs from the last in everything but the tier — the tier survives, the tier-2 site stays dead
+    global EXPENSIVE, CTX_LIMIT
+    files = dict(base)
+    files['macros.vs'] = base['macros.vs'] + '''
+(defn- -row2 [rg t] (let [tier (-fnth rg 1) w (-fnth rg 0)]
+  (if (= tier 2) (-list2 (-p "tier2!") t) (-list3 (-p "close!") t w))))
+(defn lowerb [t] (do (-row2 (-vec2 "a" 1) t) (-row2 (-vec2 "b" 1) t) (-row2 (-vec2 "c" 1) t)))
+'''
+    files['kernel/wasm/program_runtime.vs'] = ST_KERNEL.replace('(wasm/defn f1 ', '(wasm/defn c2 {:export "prog:vs.ThreadUnsafePscr/close!"} [t w] 0)\n  (wasm/defn f1 ')
+    sizes = dict((d.name, d.size) for d in load('macros.vs', files['macros.vs']).defns.values())
+    saved = (EXPENSIVE, CTX_LIMIT)
+    EXPENSIVE, CTX_LIMIT = sizes['-row2'], 1
+    try:
+        setup = all(sizes[h] < EXPENSIVE for h in ('-vec2', '-list2', '-list3', '-fnth', '-p', '-acc2', '-acc3'))
+        rc, text = run(files)
+    finally:
+        EXPENSIVE, CTX_LIMIT = saved
+    good = setup and rc == 0 and 'SURFACE-DEAD vs.ThreadUnsafePscr/tier2!' in text
+    print('self-test %s an expensive consumer over its context budget keeps the constant inside its tuple' % (
+        'ok  ' if good else 'FAIL'))
+    if not good:
+        ok = False
+        print(sizes, text)
+    # keyword identity decides nothing: a kind test by -val-eq-style identity keeps both arms live
+    files = dict(base)
+    files['macros.vs'] = base['macros.vs'].replace('(if (-kw-is? kind "p1")', '(if (identical? kind (-kw "p1"))')
+    rc, text = run(files)
+    good = rc == 1 and any(l.startswith('SURFACE FAIL vs.ThreadUnsafePscr/dead-merge! ') for l in text.split('\n'))
+    print('self-test %s an identity compare of two keywords prunes neither arm' % ('ok  ' if good else 'FAIL'))
+    if not good:
+        ok = False
+        print(text)
+    print('LOWERING-SURFACE SELF-TEST: %s' % ('PASS' if ok else 'FAIL'))
+    return 0 if ok else 1
+
+# ── main ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+def main(argv, result):
+    here = os.path.dirname(os.path.abspath(__file__))
+    args, quiet, verbose, rev, root = list(argv), False, False, None, None
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == '--quiet':
+            quiet = True
+        elif a == '--verbose':
+            verbose = True
+        elif a == '--self-test':
+            result.append(self_test())
+            return
+        elif a == '--rev':
+            if i + 1 >= len(args):
+                print('usage: check-lowering-surface [<vs/src/vs dir> | --rev <commit>] [--quiet] [--verbose] | --self-test',
+                      file=sys.stderr)
+                result.append(2)
+                return
+            rev = args[i + 1]
+            i += 1
+        elif a.startswith('-'):
+            print('usage: check-lowering-surface [<vs/src/vs dir> | --rev <commit>] [--quiet] [--verbose] | --self-test',
+                  file=sys.stderr)
+            result.append(2)
+            return
+        else:
+            root = a
+        i += 1
+    try:
+        if rev is not None:
+            tree = GitTree(here, rev)
+        else:
+            root = root or os.path.join(here, '..', 'src', 'vs')
+            if not os.path.isdir(root):
+                print('check-lowering-surface: no such directory %s' % root, file=sys.stderr)
+                result.append(2)
+                return
+            tree = DirTree(os.path.normpath(root))
+        result.append(analyze(tree, sys.stdout, quiet, verbose))
+    except ReadError as ex:
+        print('check-lowering-surface: %s' % ex, file=sys.stderr)
+        result.append(2)
+
+if __name__ == '__main__':
+    sys.setrecursionlimit(200000)
+    threading.stack_size(256 * 1024 * 1024)   # the reading recurses through nested forms and calls (depth measured <= 41 contexts)
+    result = []
+    th = threading.Thread(target=main, args=(sys.argv[1:], result))
+    th.start()
+    th.join()
+    sys.exit(result[0] if result else 2)

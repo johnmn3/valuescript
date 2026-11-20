@@ -1,0 +1,43 @@
+vs-record 1
+name eve.deftype-proto.alloc/view-i32
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:48c6012e92c79c4b9b50ead5f5d517cbadc90ffa3d20863ecdd9a94f3e75c6fa 283
+module meta meta.wasm sha256:31c494bc3587137c0baa5b27d78b76fc42b13d82169d4a772b57209c0b21ae62 869 kind=0
+module fn fn.wasm sha256:9184cc14217b42e00d7787fb1b3faddeb3a7df7ee7365b7a3051863fae5a8525 4516 kind=1 arity=66
+leaf meta 0 "eve.deftype-proto.alloc/view-i32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01view-i32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The little-endian i32 at field-off of a node view."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01view"
+leaf meta 12 "\x01field-off"
+leaf meta 13 "\x02:tag"
+leaf meta 14 "\x01long"
+leaf meta 15 "zipmap"
+leaf meta 16 "with-meta"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "nth"
+leaf fn 2 "vs.core/num-long"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/rt-ptab-call2"
+leaf fn 7 "vs.core/num-int"
+leaf fn 8 "aget"
+leaf fn 9 "vs.core/num-uadd-int"
+leaf fn 10 "vs.core/num-bor"
+leaf fn 11 "vs.core/num-uint"
+leaf fn 12 "vs.core/num-ulong"
+inline eve.deftype-proto.alloc/bytes-i32
+inline eve.mem/-plain-load-i32
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.core/prog-h-xf-kind-recipe
+source src/vs/core.vs
+span sha256:6b1437105b8b87b9e1100050f6f3c9d2a1e90f475b6f93211ac9a7256c8a234e 873
+order 827
+module fn fn.wasm sha256:b21553cd77338b0207aad89993180c7d287f6138f0bd030e37f7d0dabec78866 1091 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "\x02:stateless"
+leaf fn 2 "\x02:split-merge"
+leaf fn 3 "\x02:sequential"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

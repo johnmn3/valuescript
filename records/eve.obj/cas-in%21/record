@@ -1,0 +1,38 @@
+vs-record 1
+name eve.obj/cas-in!
+source vendor/eve/src/eve/obj.cljc
+span sha256:3e4758be8dd16dab69d50f9d1f63aeba04857050c4c7b24fd62ebca0f7856178 95
+module meta meta.wasm sha256:2f9b3742b08f4b795a8907a6a0dd9590e6761f62cf3f0d551119e5f0598161bb 717 kind=0
+module fn fn.wasm sha256:84c02c21691759aadec7ca1a4e66e54d83b7eca6dd4b05c07d5ccea4643de10e 774 kind=1 arity=68
+leaf meta 0 "eve.obj/cas-in!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cas-in!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01arr"
+leaf meta 10 "\x01idx"
+leaf meta 11 "\x01k"
+leaf meta 12 "\x01expected"
+leaf meta 13 "\x01new-val"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-ptab-call1"
+leaf fn 4 "get"
+leaf fn 5 "Unknown field: "
+leaf fn 6 "str"
+leaf fn 7 "\x02:eve/illegal-argument"
+leaf fn 8 "zipmap"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "eve.array/cas!"
+inline eve.obj/column!
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

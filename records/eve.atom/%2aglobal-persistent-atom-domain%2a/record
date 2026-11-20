@@ -1,0 +1,24 @@
+vs-record 1
+name eve.atom/*global-persistent-atom-domain*
+source vendor/eve/src/eve/atom.cljc
+span sha256:17ec36a8c0dc5c265bc8dab67c03f5f5f2910d0b89c40b03fe80cc9b961adcfc 129
+module value value.wasm sha256:4c74ba0cb58dc0362464133b4dda2d6cd66ba9d493c8d9705be65c68d213e30d 492 kind=2
+module meta meta.wasm sha256:ee6145f0acc786b40ce85f8860c94eca3cb715c6237cc87b891f908363d9bc35 832 kind=0
+leaf value 0 "eve.atom/*global-persistent-atom-domain*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/*global-persistent-atom-domain*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*global-persistent-atom-domain*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:dynamic"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "The default persistent atom domain; ./eve/ is opened lazily when unset."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

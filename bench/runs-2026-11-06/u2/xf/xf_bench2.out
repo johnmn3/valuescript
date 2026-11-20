@@ -1,0 +1,19 @@
+SIZE 100000
+ROW loop-fnval n=100000 result=2500000000 ms=66 alloc=4802080 freed=4673504 kept=128576 pages=785
+ROW reduce-range n=100000 result=4999950000 ms=418 alloc=24238144 freed=14126272 kept=10111872 pages=1057
+ROW reduce-eager-vec n=100000 result=2500000000 ms=306 alloc=50911808 freed=47835072 kept=3076736 pages=1345
+ROW count-sequence n=100000 result=50000 ms=818 alloc=50580032 freed=42593248 kept=7986784 pages=1409
+ROW count-lazy n=100000 result=50000 ms=599 alloc=35249472 freed=22832864 kept=12416608 pages=1505
+ROW transduce-fn n=100000 result=2500000000 ms=790 alloc=212525600 freed=202328768 kept=10196832 pages=1553
+ROW into-transient n=100000 result=50000 ms=552 alloc=58859040 freed=48662048 kept=10196992 pages=1665
+ROW transduce-user-xf n=100000 result=2500000000 ms=8754 alloc=909597248 freed=903999072 kept=5598176 pages=1745
+SIZE 1000000
+ROW loop-fnval n=1000000 result=250000000000 ms=734 alloc=47870944 freed=47873536 kept=-2592 pages=1745
+ROW reduce-range n=1000000 result=499999500000 ms=3928 alloc=242753696 freed=137426304 kept=105327392 pages=4065
+ROW reduce-eager-vec n=1000000 result=250000000000 ms=2374 alloc=571726272 freed=523802720 kept=47923552 pages=7297
+ROW count-sequence n=1000000 result=500000 ms=8283 alloc=511890368 freed=427358048 kept=84532320 pages=8897
+ROW count-lazy n=1000000 result=500000 ms=5848 alloc=357561984 freed=226311200 kept=131250784 pages=10577
+ROW transduce-fn n=1000000 result=250000000000 ms=7520 alloc=2130425600 freed=2024828768 kept=105596832 pages=11585
+ROW into-transient n=1000000 result=500000 ms=4595 alloc=624310016 freed=502778720 kept=121531296 pages=13073
+ROW transduce-user-xf n=1000000 result=250000000000 ms=66576 alloc=9105897248 freed=8990499072 kept=115398176 pages=14481
+DONE

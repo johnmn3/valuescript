@@ -1,0 +1,31 @@
+vs-record 1
+name eve.net.bignum/bit-length
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:f636b6438fce527fe3602b3c647d51d8ad5524a46f612220de882f7687b5eceb 177
+module meta meta.wasm sha256:26794016dc106d5d729aa8a6ced77fb270f9509743131f59285083bc99b2d4d7 646 kind=0
+module fn fn.wasm sha256:a268994fff9e59bbfd0ba1e10c6c5d926ae75881530919c3b4ef291bb4f7be66 1332 kind=1 arity=65
+leaf meta 0 "eve.net.bignum/bit-length"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bignum"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bit-length"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "empty?"
+leaf fn 1 "peek"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-dec"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-zero?"
+leaf fn 7 "vs.core/num-quot"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "vs.core/num-add"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

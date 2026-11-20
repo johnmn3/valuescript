@@ -1,0 +1,25 @@
+vs-record 1
+name eve.tally/placed-write-counter
+source vendor/eve/src/eve/tally.cljc
+span sha256:30783584b271d7b6d446bb37e0eca1200a3f01aae3c6f5c7b7dd5c084c099b76 49
+module value value.wasm sha256:adb4e623669ac48cb205468a1bbafca440b08db58528322bd9b4f79db0050ce5 614 kind=2
+module meta meta.wasm sha256:ad736a297a09ce5f5ff32783c7bc88934694c6f098997d150ec42754fedecd22 708 kind=0
+leaf value 0 "eve.tally/placed-write-counter"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-f6f23472118fe008"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.tally/placed-write-counter"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01placed-write-counter"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

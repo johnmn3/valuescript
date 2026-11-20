@@ -1,0 +1,2 @@
+{:eek-mode 1, :counters [13727455 31872766 9064649 0 12069359 0 812 5542446 211 13104490 3005522 6469139 0 0], :eek-pool-fill 0, :eek-issue 1000985, :u1-off 0, :flush-empty 138, :eek-no-key 0, :flush-mode 0, :flush-calls 2001979, :flush-t 1024, :eek-ring-busy 0, :eek-skipped 1000985}
+rc=0 wall_ms=30966 maxrss_kb=895060

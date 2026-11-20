@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/rd-fc-fn
+source src/vs/analyzer.vs
+span sha256:f2f676a2936035a7efe728256ea0b30ae7901097c4c32318c1ee52219ee5cb4b 764
+order 533
+module fn fn.wasm sha256:bd17c2b7173fb7a8494905a46ad9a3b36302ce9ed21818fa98287f2c3b7fdbfa 2210 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "less-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "fn"
+leaf fn 4 "values-equal"
+leaf fn 5 "fn*"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "do"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "vs.analyzer/accumulator-2"
+leaf fn 12 "vs.analyzer/make-vector"
+inline vs.analyzer/f6-direct-sym
+layout value
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

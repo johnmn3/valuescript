@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/vs-synth-unsupported-stub
 source src/vs/analyzer.vs
 span sha256:a627f51dbc404ea36b16321aa2db65be741d7fd80fe6cb026cb31835ddfbe29d 651
-module fn fn.wasm sha256:b49ab43a823170203ff6622d40c312ba185448567534d6e51b5f0390745dab80 1076 kind=1
+order 718
+module fn fn.wasm sha256:a6ce35cb4a1eb8c8b0912e388b0412dec749f050fa28fa768267fec99fb80fef 1085 kind=1
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -21,4 +22,4 @@ leaf fn 14 "js/Error."
 leaf fn 15 "vs.analyzer/accumulator-2"
 leaf fn 16 "vs.analyzer/accumulator-4"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

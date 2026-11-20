@@ -1,0 +1,39 @@
+--- a/vs/src/vs/kernel/wasm/program_runtime.vs
++++ b/vs/src/vs/kernel/wasm/program_runtime.vs
+@@ -22404,9 +22404,35 @@
+      (wasm/defn f940a {:export "prog:vs.core/rt-afn"} [ar]
+        (f940 ar))
+      (wasm/defn- afn_pick [b n]
+-       (wasm/let [it 0 k 0 m 0 i 0 c 0 v 0]
++       (wasm/let [it 0 k 0 m 0 i 0 c 0 v 0 nd 0]
+          (wasm/set! it (wasm/i32-load b :offset 24))
+          (wasm/set! k (seqkind it))
++         ;; K8 (c-speed U2.1): a kernel LIST of arms — $sv_alam's `(cons <count> (cons <fn> …))`, the lowering of a LOCAL
++         ;; multi-arity fn — is walked by its nodes, once, as $lix walks one: $seqat of a list is runtime_nth from the head
++         ;; (runtime.vs rt_list_nth, a list_rest a step), so picking the arm at index j cost j steps of one 128-B and one 576-B
++         ;; block. MEASURED (U2.1 K8, u2.1/k8/b_probe.out): 1, 5 and 11 of each a call for the arm picked 1st, 2nd and 3rd;
++         ;; 7,141 ns and 3,552 B a call (u2/k8/fnval_lap.out) where an 'afn ' over a VECTOR of arms (rt-afn's rows, a session
++         ;; defn's $lr_publish) reads them by $fnthr and allocates nothing (u2.1/k8/session/ses-afn.rows). The pick's rule is
++         ;; the indexed walk's below, node for element
++         (wasm/when (wasm/= k 2)
++           (wasm/set! m (kernel/cnt it))
++           (wasm/set! nd (pg_list_head it))
++           (wasm/block ld
++             (wasm/loop ll
++               (wasm/br-if ld (wasm/>= (wasm/+ i 1) m))
++               (wasm/when (wasm/<= nd 0) (wasm/unreachable))
++               (wasm/set! c (uzp (kernel/list_node_ref nd)))
++               (wasm/set! nd (pg_list_next nd))
++               (wasm/when (wasm/<= nd 0) (wasm/unreachable))
++               (wasm/when (wasm/= c n)
++                 (wasm/return (kernel/list_node_ref nd)))
++               (wasm/when (wasm/bit-and (wasm/< c 0) (wasm/<= (wasm/- -1 c) n))
++                 (wasm/set! v (kernel/list_node_ref nd)))
++               (wasm/set! nd (pg_list_next nd))
++               (wasm/set! i (wasm/+ i 2))
++               (wasm/br ll)))
++           (wasm/when (wasm/zero? v) (wasm/drop (arity_throw n)))
++           (wasm/return v))
+          (wasm/set! m (wasm/if k (seqn it k) 0))
+          (wasm/block d
+            (wasm/loop l

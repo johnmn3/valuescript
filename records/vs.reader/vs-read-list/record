@@ -2,10 +2,11 @@ vs-record 1
 name vs.reader/vs-read-list
 source src/vs/reader.vs
 span sha256:ba2eb494b0883ccdb4d58e47f57f562c57fd70ffedceae3998384cb2511d1897 100
+order 7
 module fn fn.wasm sha256:eb016c90cfc4b7023a0a093878a3876b87378011af12d7cc63a063e22eb8b77e 533 kind=1
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 ")"
 leaf fn 2 "vs.reader/vs-read-until"
 leaf fn 3 "vs.reader/make-list"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,6b17a632f77a9664b5b3817ca208e91916ebfcc5472e8dff2ecdf4ac1656009d,ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246,6235484725410fbe12e78ee476acb51aa05f2a902ff58b20d8c43482ba8643d3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

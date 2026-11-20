@@ -1,0 +1,14 @@
+*
++
+<
+=
+bit-and
+bit-shift-right
+vs.core/frame-slot-int
+vs.core/frame-slot-offset
+vs.core/num-long
+vs.core/prog-h-reduced?
+vs.core/rt-call0
+vs.core/rt-call2
+vs.core/rt-hof-at
+vs.macros/defn-core

@@ -1,0 +1,51 @@
+out of memory: no memory left in the slab, building a map. A compiled program frees only what an atom's write replaces (vs/docs/architecture.md, Memory).
+vs-mesh: crash: main trapped: error while executing at wasm backtrace:
+    0:  0x374d5 - <unknown>!<wasm function 3106>
+    1:  0x37515 - <unknown>!<wasm function 3109>
+    2:  0x2c18a - <unknown>!<wasm function 2072>
+    3:  0x2f74a - <unknown>!<wasm function 2307>
+    4:  0x359fb - <unknown>!<wasm function 2880>
+    5:  0x35ab5 - <unknown>!<wasm function 2881>
+    6:  0x35c29 - <unknown>!<wasm function 2887>
+    7:  0x3632a - <unknown>!<wasm function 2917>
+    8:  0x2d019 - <unknown>!<wasm function 2179>
+    9:  0x3210f - <unknown>!<wasm function 2500>
+   10:  0x31fc9 - <unknown>!<wasm function 2499>
+   11:  0x34493 - <unknown>!<wasm function 2650>
+   12:  0xab5af - <unknown>!<wasm function 5533>
+   13: 0x101dc6 - <unknown>!<wasm function 8944>
+   14:  0x3836f - <unknown>!<wasm function 3259>
+   15:  0x2d063 - <unknown>!<wasm function 2181>
+   16:  0x36870 - <unknown>!<wasm function 2998>
+   17:  0x74135 - <unknown>!<wasm function 4238>
+   18:  0x73630 - <unknown>!<wasm function 4236>
+   19:  0x71e49 - <unknown>!<wasm function 4224>
+
+Caused by:
+    wasm trap: wasm `unreachable` instruction executed
+out of memory: no memory left in the slab, building a vector. A compiled program frees only what an atom's write replaces (vs/docs/architecture.md, Memory).
+vs-mesh: crash: worker 1 trapped: error while executing at wasm backtrace:
+    0:  0x374d5 - <unknown>!<wasm function 3106>
+    1:  0x37504 - <unknown>!<wasm function 3108>
+    2:  0x298a4 - <unknown>!<wasm function 1818>
+    3:  0x2c8bc - <unknown>!<wasm function 2127>
+    4: 0x102ac4 - <unknown>!<wasm function 9146>
+    5: 0x1043b5 - <unknown>!<wasm function 9202>
+    6:  0x383af - <unknown>!<wasm function 3260>
+    7:  0x33268 - <unknown>!<wasm function 2580>
+    8:  0x2d08a - <unknown>!<wasm function 2182>
+    9:  0x345c5 - <unknown>!<wasm function 2663>
+   10:  0xa400a - <unknown>!<wasm function 5280>
+   11:  0xa4ffb - <unknown>!<wasm function 5283>
+   12: 0x101c60 - <unknown>!<wasm function 8912>
+   13:  0x3836f - <unknown>!<wasm function 3259>
+   14:  0x2d063 - <unknown>!<wasm function 2181>
+   15:  0x36870 - <unknown>!<wasm function 2998>
+   16:  0x74135 - <unknown>!<wasm function 4238>
+   17:  0x73630 - <unknown>!<wasm function 4236>
+   18:  0x71e49 - <unknown>!<wasm function 4224>
+   19: 0x101a2d - <unknown>!<wasm function 8828>
+
+Caused by:
+    wasm trap: wasm `unreachable` instruction executed
+rc=134 wall_ms=19402 maxrss_kb=2087584

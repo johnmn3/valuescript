@@ -1,0 +1,17 @@
++ cd /home/john/atom.broker
++ git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'
++ git ls-remote origin claude/vs-1brc-o4c-lwalk
+452bfc100eb36b9391a0d6be21094986b634736a	refs/heads/claude/vs-1brc-o4c-lwalk
++ git worktree list
++ head -10
+/home/john/atom.broker                      58bf614902 [main]
+/home/john/ab-flagship3                     37f17b1be7 (detached HEAD)
+/home/john/ab-land-final                    303d5c6d75 [lane-m/eve-glj-land-final]
+/home/john/workspace/wt/eve-0931-flagship4  303d5c6d75 (detached HEAD)
++ git worktree add /home/john/lwalk-wt origin/claude/vs-1brc-o4c-lwalk
++ tail -2
+error: unable to write file docs/port-gap-closure/coordination/data/model-migration/act3-b4-132207fd/valuescript.wasm.sha256
+fatal: cannot create directory at 'docs/port-gap-closure/coordination/data/model-migration/act3-cut-c2f4fd18': No space left on device
++ cd /home/john/lwalk-wt
+/home/john/status-lwalk.sh: line 9: cd: /home/john/lwalk-wt: No such file or directory
++ exit 1

@@ -1,0 +1,24 @@
+vs-record 1
+name vs.jit-wasm/w5-rung-intfold?
+source src/vs/jit_wasm.vs
+span sha256:91b536bf9fa50bfe2dd677816689dea58d5cb3044040e925b88e6fa69c010868 312
+order 331
+module fn fn.wasm sha256:3d218a5e7b913e8c06b1d878c0d09262ec4eb482f040023d5cd82750c5217364 1447 kind=1
+leaf fn 0 "VS_F5"
+leaf fn 1 "System/getenv"
+leaf fn 2 "0"
+leaf fn 3 "values-equal"
+leaf fn 4 "args"
+leaf fn 5 "vs.jit-wasm/ir-get"
+leaf fn 6 "vs.jit-wasm/ir-count"
+leaf fn 7 "vs.jit-wasm/-u5-core-name"
+leaf fn 8 "int?"
+leaf fn 9 "slot"
+leaf fn 10 "vs.jit-wasm/w5-guard-param?"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/call-core-name
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-local-slot
+inline vs.jit-wasm/w5-f5?
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

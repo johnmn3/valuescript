@@ -1,0 +1,9 @@
+=
+form-list?
+vs.analyzer/f1-qname
+vs.analyzer/f6-direct-sym
+vs.analyzer/rd-em-has?
+vs.analyzer/rd-em-shadow?
+vs.analyzer/rd-em-walk
+vs.analyzer/rd-trace!
+vs.macros/defn-core

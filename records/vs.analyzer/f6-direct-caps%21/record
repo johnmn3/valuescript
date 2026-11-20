@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/f6-direct-caps!
+source src/vs/analyzer.vs
+span sha256:436fd48c3ecefe388535ab68d9ab8f2e4c6af7c45f9f9c7898d1211c137159e5 472
+order 400
+module fn fn.wasm sha256:a1f83ea7fff684d55ea542e92c6f1e2a708271921f5ab3f8a6f45105bcd1f6fe 1878 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "__f6cap"
+leaf fn 3 "str"
+leaf fn 4 "deref"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.macros/f6-cap-defn"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/make-vector"
+leaf fn 10 "reset!"
+inline vs.analyzer/f6-direct-bound?
+inline vs.analyzer/f6-direct-pushv
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

@@ -1,0 +1,16 @@
++
+<
+=
+deref
+form-count
+form-nth
+nil?
+reset!
+vs.analyzer/accumulator-3
+vs.analyzer/f6-fwd-table
+vs.analyzer/make-list
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.macros/and-core
+vs.macros/defn-core

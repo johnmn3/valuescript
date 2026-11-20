@@ -1,31 +1,7 @@
 == fn
 vs-pos 1 relative
-387 2 -43 22 -43 44 vs.analyzer/accumulator-3
-391 2 -16 89 -16 111 vs.analyzer/accumulator-2
-433 2 -11 48 -10 98
-438 2 -16 89 -16 111 vs.analyzer/accumulator-2
-458 2 -25 40 -25 54
-483 2 -16 89 -16 111 vs.analyzer/accumulator-2
-518 2 -38 15 -38 35
-530 2 -12 35 -12 93 vs.analyzer/accumulator-3
-535 2 -64 7 -63 34 vs.analyzer/accumulator-2
-542 2 -38 15 -38 35
-543 2 -18 44 -15 143 vs.analyzer/accumulator-4
-555 2 -21 46 -19 104
-560 2 -16 89 -16 111 vs.analyzer/accumulator-2
-609 2 -22 33 -22 54
-621 2 -21 33 -19 105
-626 2 -42 16 -42 60
-633 2 -16 89 -16 111 vs.analyzer/accumulator-2
-634 2 -14 33 -12 94
-639 2 -11 33 -10 99 vs.analyzer/accumulator-1
-646 2 -16 89 -16 111 vs.analyzer/accumulator-2
-668 2 -24 20 -24 34
-684 2 -23 9 -23 19
-691 2 -24 20 -24 34
-710 2 -25 40 -25 54
-715 2 -24 20 -24 34
+391 2 -5 27 -5 67 vs.analyzer/java-lowering?
+668 2 2 3 2 70 and
 754 2 2 28 2 69
-763 2 -24 20 -24 34
-767 2 -43 22 -43 44 vs.analyzer/accumulator-3
-771 0 0 0 0 0
+763 2 2 3 2 70 and
+767 0 0 0 0 0

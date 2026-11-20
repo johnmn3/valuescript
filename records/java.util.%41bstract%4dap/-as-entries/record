@@ -1,0 +1,29 @@
+vs-record 1
+name java.util.AbstractMap/-as-entries
+source src/java/util/AbstractMap.vs
+span sha256:5134d3255d08b9ddcf1ad0e4df017519bcb64e7d389c35cf810790332e0566c9 320
+order 1006921
+module fn fn.wasm sha256:dc02a0df8ed5232b4ed3f4b236d95b8de053bc7795903a99535aca8f2cfce399 1780 kind=1 arity=65
+leaf fn 0 "map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "get"
+leaf fn 3 "string?"
+leaf fn 4 "vs.interop/class-name-of"
+leaf fn 5 "#"
+leaf fn 6 "entrySet"
+leaf fn 7 "str"
+leaf fn 8 "vs.interop/-methods"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "contains?"
+leaf fn 12 "vs.interop/find-method*"
+leaf fn 13 "vs.core/rt-win-open"
+leaf fn 14 "vs.core/rt-win-q1"
+leaf fn 15 "vs.core/rt-win-q2"
+leaf fn 16 "assoc"
+leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 18 "vs.interop/invoke"
+leaf fn 19 "vec"
+leaf fn 20 "seq"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

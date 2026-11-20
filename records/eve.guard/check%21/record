@@ -1,0 +1,33 @@
+vs-record 1
+name eve.guard/check!
+source vendor/eve/src/eve/guard.clj
+span sha256:fb58daa2feffade9f6a10dcf30781193f11f9b1de7fe970fb68d2f5612864379 206
+module meta meta.wasm sha256:7d8526cc5762c9cd6feb7015305cfdf4e94f27b73129dfd8af19d7590710bfce 628 kind=0
+module fn fn.wasm sha256:3f803b244b8a269a60594943bb5334866603e8ceafe94929b89ec6f245ad1a56 1451 kind=1 arity=65
+leaf meta 0 "eve.guard/check!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.guard"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01check!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:vs-lay--536323654"
+leaf fn 1 "vs.core/rt-slot-ref"
+leaf fn 2 "\x02:open?"
+leaf fn 3 "vs.core/rt-field"
+leaf fn 4 "deref"
+leaf fn 5 "\x02:parent"
+leaf fn 6 "eve.guard: lazy eve value used after its guard extent closed (materialize it inside the extent)"
+leaf fn 7 "\x02:eve.guard/closed"
+leaf fn 8 "zipmap"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+inline eve.guard/valid?
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

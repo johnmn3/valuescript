@@ -8,6 +8,8 @@ vs.core/js-typeof
 vs.core/lazy-cell?
 vs.core/lazy-seq?
 vs.core/print-lazy
+vs.core/prog-h-pr-reduced
+vs.core/prog-h-reduced?
 vs.core/rt-ch-pr
 vs.core/rt-char?
 vs.core/rt-kw-str

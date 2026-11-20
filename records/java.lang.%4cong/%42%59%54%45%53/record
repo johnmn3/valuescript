@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Long/BYTES
+source src/java/lang/Long.vs
+span sha256:c5916d118bfb0a4d4cf0e746852db2e857336e7422d30dfd06b39c59b613b122 13
+module value value.wasm sha256:d095d138b9c67ab343ab91d19280648ca2767addc15eeabd321f0e7fb5135b90 458 kind=2
+leaf value 0 "java.lang.Long/BYTES"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

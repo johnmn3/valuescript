@@ -1,0 +1,8 @@
+vs-record 1
+name java.lang.Long/sum
+source src/java/lang/Long.vs
+span sha256:aaf7b42df3d9acca57e905bfb6a7a1c0536c7d01107a62a46aae88ffc2d7fd6a 24
+order 1007224
+module fn fn.wasm sha256:18eee0acf8a44d80bd6928d6edbd2f52ae7403ddae734e8548517c195d8c7867 427 kind=1 arity=66
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

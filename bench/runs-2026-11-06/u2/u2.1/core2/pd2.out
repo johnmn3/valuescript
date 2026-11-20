@@ -1,0 +1,8 @@
+ANSWER 1 compile-us=39427 load-us=3736 -
+ANSWER 2 compile-us=102485 load-us=3858 -
+ANSWER 3 compile-us=155529 load-us=8833 -
+ANSWER 4 compile-us=143805 load-us=7177 double
+ANSWER 5 compile-us=200048 load-us=10938 loaded
+ANSWER 6 compile-us=153562 load-us=12079 unit-0 [0 2 4 6]
+ANSWER 7 compile-us=197444 load-us=14335 unit-0 100
+ses.sh: done (15 requests sent; rows in /home/user/atom.broker/vs/.work/core2/pd2/rows, stderr in /home/user/atom.broker/vs/.work/core2/pd2/err)

@@ -4,14 +4,13 @@
 >
 vs.core/prog--available-processors--0
 vs.core/prog--mapcat--2
-vs.core/prog--mapv
 vs.core/prog--max--2
-vs.core/prog--partition-all--2
 vs.core/prog--quot--2
-vs.core/prog--take--2
 vs.core/prog-h-lzpmap
 vs.core/prog-h-par-stat!
+vs.core/prog-h-pmap-chunks
+vs.core/prog-h-pmap-count
+vs.core/prog-h-pmap-run
 vs.core/prog-h-worker?
-vs.core/rt-count
 vs.core/rt-vec0
 vs.macros/defn-core

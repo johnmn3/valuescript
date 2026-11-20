@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/csig
 source src/vs/wasm/encode.vs
 span sha256:ef74067387c03ad31bb4b451559435fee4902c43e893b340fe62d4e3e2920ee6 206
+order 156
 module fn fn.wasm sha256:c62a0c47565c222dea196f41cf9bbb6f75070b13b2a4df22f76c730151b954c7 1109 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "count"
@@ -10,4 +11,4 @@ leaf fn 3 "vs.wasm.encode/import-sig"
 leaf fn 4 "vs.wasm.encode/defn-sig"
 inline vs.wasm.encode/vidx
 layout value
-minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

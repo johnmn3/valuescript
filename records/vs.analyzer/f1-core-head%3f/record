@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/f1-core-head?
+source src/vs/analyzer.vs
+span sha256:033b62646df043f4f9ab081263dad174543bd2f0a33f771b836a5bbbd72c6da1 794
+order 246
+module fn fn.wasm sha256:eed9586d10034a1528f97c13697d5ae08d16efdcd6a10993d0a8f2eda2a13146 2942 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 4 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 5 "vs.analyzer-scope/nsc-core-referred?"
+leaf fn 6 "cohost.core/"
+leaf fn 7 "clojure.core/"
+leaf fn 8 "str"
+leaf fn 9 "cljs.core/"
+leaf fn 10 "cohost.string/"
+leaf fn 11 "clojure.string/"
+leaf fn 12 "vs.analyzer/mx-macro-for-head"
+leaf fn 13 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 14 "clojure.core"
+leaf fn 15 "cljs.core"
+leaf fn 16 "cohost.core"
+inline vs.analyzer/f1-core-ns?
+inline vs.analyzer/f1-core-qnorm
+inline vs.analyzer/f1-local?
+layout value
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

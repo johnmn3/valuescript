@@ -1,0 +1,2 @@
+cfast: wall_ms=1 workers=1 rows=1000
+rc=0 wall_ms=2 maxrss_kb=12948

@@ -1,0 +1,30 @@
+vs-record 1
+name eve.digest/ensure-block!
+source vendor/eve/src/eve/digest.cljc
+span sha256:5a5454ebd469c0859be4250146c2fe19e4c1ad92db4407f6a5b520b5afa8ec60 1172
+module meta meta.wasm sha256:c4685206497771b34c41adc8281e710b3aed29c51e4bf417f8657779179ac63e 1194 kind=0
+module fn fn.wasm sha256:3119d12fe87f5c055c824a65fafef9c9f006d35a4f7fe83d0c2bacf5855f9a80 700 kind=1 arity=66
+leaf meta 0 "eve.digest/ensure-block!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.digest"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ensure-block!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The root header hdr's cache block, allocating and stamping one on first\x0a   use: the block's magic + back-pointer are written BEFORE the one CAS\x0a   that publishes the pointer, and a racing stamp's loser frees its own\x0a   (never-published) block and takes the winner's. nil when the header has\x0a   no descriptor row, or the stamp cannot be made (the cache then simply\x0a   does not exist for this root \xe2\x80\x94 callers compute as before)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01hdr"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.digest/cache-block"
+leaf fn 1 "clo-18d89039cd3681ef"
+leaf fn 2 "eve.thread-host/attempt"
+leaf fn 3 "nth"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

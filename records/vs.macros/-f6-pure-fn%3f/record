@@ -1,0 +1,26 @@
+vs-record 1
+name vs.macros/-f6-pure-fn?
+source src/vs/macros.vs
+span sha256:c759bdb66cb95e40656df0eec080001d97a6d1e35af4849e0506bfe8e4867323 707
+order 337
+module fn fn.wasm sha256:8924aa9fb3a4ec7adcb9450304f8cb08f9bcbd7c9760b8b5cd73317acb3e9921 14586 kind=1
+leaf fn 0 "inc"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "clojure.core"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "dec"
+leaf fn 5 "+"
+leaf fn 6 "*"
+leaf fn 7 "-"
+leaf fn 8 "min"
+leaf fn 9 "max"
+leaf fn 10 "identity"
+leaf fn 11 "odd?"
+leaf fn 12 "even?"
+leaf fn 13 "pos?"
+leaf fn 14 "neg?"
+leaf fn 15 "zero?"
+leaf fn 16 "conj"
+inline vs.macros/f6-sym-named?
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

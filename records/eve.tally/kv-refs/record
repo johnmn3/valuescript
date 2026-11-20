@@ -1,0 +1,44 @@
+vs-record 1
+name eve.tally/kv-refs
+source vendor/eve/src/eve/tally.cljc
+span sha256:ff3fe093794758bc7dfc58ad6cd9b44a484abb27e39124d4f18ba19c65dc897c 449
+module meta meta.wasm sha256:98c4e4a7cd756dbd184427f27f95c05cf5e785db3d13587eb8ed118d8ea45cef 913 kind=0
+module fn fn.wasm sha256:5fef4a395a330fdf014104adb7151e7bbb4f7a8a112e1fd10a7170f1cdca814b 4951 kind=1 arity=69
+leaf meta 0 "eve.tally/kv-refs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01kv-refs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "acc with the slab pointers among the n key/value pairs from pos of block off ([klen][key][vlen][value] each)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01pos"
+leaf meta 14 "\x01n"
+leaf meta 15 "\x01acc"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "vs.core/num-zero?"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 9 "eve.tally/value-ref"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "conj"
+leaf fn 12 "vs.core/num-ge"
+leaf fn 13 "vs.core/num-ushr"
+inline eve.slab-io/read-i32
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

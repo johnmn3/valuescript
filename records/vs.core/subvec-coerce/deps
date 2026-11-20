@@ -1,9 +1,0 @@
-=
-alength
-js/Math.trunc
-js/Number.isFinite
-nil?
-vs.core/js-typeof
-vs.core/strict-equal?
-vs.core/to-number-decimal
-vs.macros/defn-core

@@ -1,0 +1,39 @@
+== fn
+vs-pos 1 relative
+365 2 2 13 2 29
+378 2 2 3 12 25
+380 2 -54 41 -54 52 vs.macros/-sym
+389 2 2 3 12 25
+391 2 -66 75 -66 87 vs.macros/-sym
+407 2 2 3 12 25
+409 2 -15 45 -15 58 vs.macros/-sym
+425 2 2 3 12 25
+427 2 -12 7 -8 30
+443 2 2 3 12 25
+445 2 7 13 7 26 vs.macros/-sym
+461 2 7 5 12 24 vs.macros/-list4
+463 2 7 33 7 56
+478 2 7 27 7 57 vs.macros/-sym
+493 2 7 5 12 24 vs.macros/-list4
+495 2 8 49 8 60 vs.macros/-acc1
+511 2 8 38 8 75 vs.macros/-acc-push
+513 2 8 61 8 74 vs.macros/-sym
+529 2 8 38 8 75 vs.macros/-acc-push
+542 2 8 27 8 78 vs.macros/-acc-push
+555 2 8 13 8 79 vs.macros/-make-vector
+949 2 7 5 12 24 vs.macros/-list4
+951 2 9 21 9 32 vs.macros/-sym
+967 2 9 13 12 23 vs.macros/-list4
+969 2 10 29 10 71
+987 2 10 21 10 74 vs.macros/-list2
+1408 2 9 13 12 23 vs.macros/-list4
+1410 2 11 29 11 40 vs.macros/-sym
+1426 2 11 21 11 93 vs.macros/-list4
+1428 2 11 49 11 70 vs.macros/-core-sym
+1445 2 -10 24 -10 35 vs.macros/-list2
+1447 2 -53 41 -53 72 vs.macros/-sym
+1463 2 -10 24 -10 35 vs.macros/-list2
+1884 2 11 21 11 93 vs.macros/-list4
+2325 2 9 13 12 23 vs.macros/-list4
+2766 2 7 5 12 24 vs.macros/-list4
+3205 0 0 0 0 0

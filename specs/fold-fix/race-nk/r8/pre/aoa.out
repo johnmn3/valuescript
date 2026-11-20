@@ -1,0 +1,5 @@
+A1 [:threw "No value supplied for key: :b"]
+A2 [:threw "No value supplied for key: :d"]
+A3 :threw [:ran]
+B1 true true true
+B2 {:a 1, :b nil} false

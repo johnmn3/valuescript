@@ -7,7 +7,7 @@ vs.core/prog-h-fmt-lead
 vs.core/prog-h-fmt-magnitude
 vs.core/prog-h-fmt-trail
 vs.core/rt-scat
-vs.core/rt-ssub
+vs.core/rt-ssub-r
 vs.core/rt-str-byte?
 vs.core/rt-str1
 vs.macros/defn-core

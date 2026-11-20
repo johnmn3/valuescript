@@ -1,0 +1,46 @@
+24
+VS_ROW_TRACE F6-A off: F1's site is not one map step over (partition-all N SRC)
+VS_ROW_TRACE text def text: deferred
+VS_ROW_TRACE lines def lines: the file-range of text
+VS_ROW_TRACE U4b: the fold's value is the record vanilla-1brc/Stats (4 fields, the tuple's columns in declaration order; factory ->Stats)
+VS_ROW_TRACE VSF: stats is a flat def (the ROW site answers a flat map; its readers are cursor sites or force it)
+VS_ROW_TRACE site: stats takes the streamed row fold over lines (22 helper forms)
+VS_ROW_TRACE EAGERMAP: a whole-realizing consumer's lazy map reads as mapv
+VS_ROW_TRACE VSF: stats read by cursor sites, no force
+VS_ROW_TRACE VSF: stats read by cursor sites, no force
+VS_ROW_TRACE F6-A off: F1's site is not one map step over (partition-all N SRC)
+24
+24
+172894
+V 0 409 1521
+V 1 5245 1521
+V 2 754 1537
+V 3 698 1537
+V 4 806 1537
+V 5 736 1537
+V 6 1167 1537
+V 7 1207 1537
+V 8 1297 1553
+V 9 12494 1569
+V 10 869 1569
+V 11 1572 1569
+V 12 1346 1569
+V 13 686 1569
+V 14 806 1569
+V 15 686 1569
+V 16 698 1569
+V 17 686 1569
+V 18 131936 1873
+V 19 686 1873
+V 20 4337 1889
+V 21 378 1889
+V 22 368 1889
+V 23 3027 1889
+S 0 0 0 0
+E 8259 311282 0 0
+Z 14875 14117904 4045 18920
+I 972 8858 8987 161134
+B 971 1670 66 42289
+L 2043525 195 5 309
+L 0 0 0 4
+N 1 4

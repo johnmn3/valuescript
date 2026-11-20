@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/encode-body
 source src/vs/wasm/encode.vs
 span sha256:a9d611209ddf7694f14fb11449a55e17671c1c83495a4c7ff813fd6a4598c55d 873
+order 167
 module fn fn.wasm sha256:901a5e93f93569c87bd13071b38bd6efced6e3aa81691acb663b77a158aa5b94 1586 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buf-new"
 leaf fn 1 "vs.wasm.encode/od-ensure-bytes!"
@@ -31,4 +32,4 @@ inline vs.wasm.encode/od-leaf
 inline vs.wasm.encode/od-put8
 inline vs.wasm.encode/strv
 layout value
-minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

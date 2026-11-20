@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/code-begin
 source src/vs/jit/wasm_builder.vs
 span sha256:4776cdcc5e9e77ebeb0b2ccb56af2890d3891f9ba30c8214cb7ec8cb9ca83ba2 970
+order 111
 module fn fn.wasm sha256:a55e82a70d25e6295918d645d5e0eccbc2f26efb9490499fa6c021d95ee14676 1383 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
@@ -11,4 +12,4 @@ inline vs.jit.wasm-builder/wasm-buffer-fixed5
 inline vs.jit.wasm-builder/wasm-buffer-length
 inline vs.jit.wasm-builder/wasm-buffer-uleb
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

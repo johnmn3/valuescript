@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/vs-analyze-list
 source src/vs/analyzer.vs
 span sha256:6dc064d7cbf1adc9886e028d7c9453c3a8dc66fb3e58ebfebb924fc518b510f0 4133
-module fn fn.wasm sha256:6b9487966b756511d935edf55c9cfbc599d0d0c1698a2b64c8e2277463915746 10413 kind=1
+order 227
+module fn fn.wasm sha256:edf1b74db060aff2d6d3ed2b922f6ba7258fd92589d523c5304d04d80f9ff9c0 10413 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
@@ -50,4 +51,4 @@ inline vs.analyzer/special-form-name?
 inline vs.analyzer/threading-dots?
 inline vs.analyzer/vs-syntax-quote
 layout value collection
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

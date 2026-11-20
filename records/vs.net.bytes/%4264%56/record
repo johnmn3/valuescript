@@ -1,0 +1,14 @@
+vs-record 1
+name vs.net.bytes/B64V
+source src/vs/net/bytes.vs
+span sha256:7e897c4a4a0c171ec5ff81007507522c2f0c08901b6024e969d25e3a79b0a44c 108
+module value value.wasm sha256:3d603a881ef749e1d12cd12522f517847aab906411825d16dddfb15bf5ba8faf 647 kind=2
+leaf value 0 "vs.net.bytes/B64V"
+leaf value 1 "clo-7a6a025b1d7dc8f9"
+leaf value 2 "range"
+leaf value 3 "map"
+leaf value 4 "zipmap"
+leaf value 5 "merge"
+leaf value 6 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

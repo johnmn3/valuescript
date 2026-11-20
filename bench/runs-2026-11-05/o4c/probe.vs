@@ -1,0 +1,11 @@
+(ns probe (:require [vs.memstat :as m]))
+(defn- live-blocks [] (reduce + (:live (:classes (m/snapshot)))))
+(defn- store-loop [n] (let [a (make-array 1)] (loop [i 0] (if (< i n) (do (aset a 0 (+ 5000 i)) (recur (inc i))) (aget a 0)))))
+(defn- local-loop [n] (loop [i 0 v 5000] (if (< i n) (recur (inc i) (+ 5000 i)) v)))
+(let [b (live-blocks) r (local-loop 100000)] (println "local" r (- (live-blocks) b)))
+(let [b (live-blocks) r (store-loop 100000)] (println "store" r (- (live-blocks) b)))
+(let [b (live-blocks) r (store-loop 1000000)] (println "store1M" r (- (live-blocks) b)))
+(let [a (make-array 1) c (make-array 1)]
+  (let [box (vector 5001 5002 5003)] (aset a 0 box) (aset c 0 box) (aset a 0 5004))
+  (store-loop 100000)
+  (println "hazard" (aget c 0)))

@@ -1,0 +1,22 @@
+vs-record 1
+name vs.macros/-agg-stage-pure?
+source src/vs/macros.vs
+span sha256:914cda9bbfc902262ab2a27fca780ec738a1af588d35f7a29144ac72a0c9a081 736
+order 492
+module fn fn.wasm sha256:960e5b1ee6a1f4c13a423ec15cdfaadbc9bd9280e5d35e27db8bd009f6c2b543 5400 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 3 "str"
+leaf fn 4 "identity"
+leaf fn 5 "clojure.core"
+leaf fn 6 "cljs.core"
+leaf fn 7 "/"
+leaf fn 8 "vs.macros/-agg-pure-roster"
+leaf fn 9 "pure"
+inline vs.macros/-agg-defs-find
+inline vs.macros/-agg-in-strs?
+inline vs.macros/-agg-local?
+inline vs.macros/-val-eq
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

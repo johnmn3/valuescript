@@ -6,6 +6,8 @@ vs-pos 1 relative
 376 2 9 5 11 135 cond
 378 2 6 21 6 37 vs.wasm.encode/number-form?
 1035 2 6 16 6 61 and
+1037 2 -6 3 -1 58
+1119 2 6 16 6 61 and
 1121 2 6 43 6 59 vs.wasm.encode/number-form?
 1778 2 6 38 6 60
 1859 2 6 16 6 61 and

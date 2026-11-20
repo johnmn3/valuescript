@@ -50,7 +50,6 @@ WASMTIME = ["wasmtime", "run", "-W", "threads=y", "-W", "shared-memory=y", "-W",
 OUT = os.path.join(VS, "src/vs/repl/vocab.vs")
 ARGLISTS = os.path.join(HERE, "arglists.tsv")
 EXPAND = 5
-REST_MAX = 7
 # char-escape-string / char-name-string are clojure.core's maps (UP1 A1), values with no arglists
 KEPT_VALUES = {"System/currentTimeMillis", "sleep", "uuid", "vswap!", "char-escape-string", "char-name-string"}
 # VS's own arities where they differ from Clojure's: `bytes` builds a byte string from any number of parts (bytes and
@@ -90,30 +89,18 @@ ANALYZER_EMITTED = {
     "rt-setof-own": [["v"]], "rt-kvmap-own": [["v"]], "rt-scat": [["a", "b"]], "rt-dyn": [["nm", "root"]],
     "rt-var-of": [["nm"]], "rt-var-of-as": [["nm", "routed"]], "rt-var-of-root": [["nm", "root"]],
     "rt-var-set!": [["nm", "v"]], "rt-var?": [["x"]], "rt-regex?": [["x"]],
-    "prog-h-throwable": [["cls", "msg"]], "prog-h-defonce": [["v", "f"]], "prog-h-defmulti": [["v", "nm", "d", "dflt", "h"]],
+    # L21 A2 (analyzer.vs, THE SUPERSESSION): a loop local's recur argument `(conj acc i)` is `(vs.core/rt-supersede
+    # acc (conj acc i))`, the kernel row `prog:vs.core/rt-supersede` [old new] -> new (program_runtime.vs
+    # rk_supersede). MEASURED without it (D72, pairs c0ed2a39 and 756da5f9): `(loop [i 0 acc []] (if (< i 3) (recur (inc
+    # i) (conj acc i)) acc))` in the REPL answered `Unable to resolve symbol: vs.core/rt-supersede in this context`.
+    "rt-supersede": [["old", "new"]],
+    "prog-h-throwable":[["cls", "msg"]], "prog-h-defonce": [["v", "f"]], "prog-h-defmulti": [["v", "nm", "d", "dflt", "h"]],
     "prog-h-def-meta!": [["v", "m"]], "prog-h-def-var!": [["v"]], "prog-h-def-unbound": [["v"]],
     "prog-h-type-object": [["qname"]], "prog-h-vs-type": [["x"]], "prog-h-jindex-of": [["s", "x", "from"]],
     "prog-h-jlast-index-of": [["s", "x", "from"]], "prog-h-var-field-miss!": [["v", "mname"]],
     "prog-h-field-get": [["inst", "k"]], "prog-h-field-set!": [["inst", "k", "nm", "v"]], "prog-h-raw-get": [["inst", "k"]],
     "prog-h-fieldable?": [["x"]], "prog-h-field-cell": [["v"]], "prog-h-cell-get": [["c"]], "prog-h-cell-put!": [["c", "v"]],
     "prog-h-io!": [["msg"]], "prog-h-clojure-version": [[]], "prog-h-loaded-libs": [[]], "prog-h-local-var": [[]],
-    # cohost on the VS kernel (2026-11-17): the rest of the same set difference on this tree — the rows a deftype /
-    # defrecord / defprotocol / extend expansion and a record's field read emit (macros.vs expand-deftype*, the
-    # protocol tables), `ns` / `use`'s loads and the typed-struct rows. MEASURED without them: the in-program REPL's
-    # `(require 'cohost.io)` stopped with `Unable to resolve symbol: vs.core/prog-h-type-def!` (a defrecord), a map
-    # dissoc with `vs.core/rt-drop-own`. Arities are core.vs's defns and program_runtime.vs's `prog:vs.core/` exports.
-    "core-proto-extend!": [["p", "tk", "mname", "f"]], "prog-h-in-ns": [["nm"]], "prog-h-lift-install!": [[]],
-    "prog-h-ns-load!": [["nm", "aliases", "excl", "refers", "onlys"]], "prog-h-ns-load-libs!": [["names"]],
-    "prog-h-pp-formatter": [["fmt"]], "prog-h-pp-formatter-out": [["fmt"]], "prog-h-pr-install!": [[]],
-    "prog-h-proto-find": [["t", "x"]], "prog-h-proto-type!": [["p", "tk", "inline"]],
-    "prog-h-ptab-put!": [["p", "mn", "tk", "f"]], "prog-h-ptab-reg!": [["p", "mn", "tab"]],
-    "prog-h-rec-ext": [["r", "m", "e"]], "prog-h-rec-extmap": [["r"]], "prog-h-set-prop!": [["o", "k", "v"]],
-    "prog-h-sr-nokv": [["k"]], "prog-h-type-def!": [["qname"]], "prog-h-type-key": [["t"]],
-    "prog-h-type-shape!": [["qname", "names", "types"]], "prog-h-use!": [["cur", "target", "onlys", "excludes"]],
-    "rt-drop-own": [["v"]], "rt-field": [["x", "lid", "ak", "kw"]], "rt-field2": [["x", "l1", "a1", "l2", "a2", "kw"]],
-    "rt-ns-cur": [["s"]], "rt-ns-of": [["s"]], "rt-ptab-fn": [["tab", "x"]], "rt-stream-std": [["k"]],
-    "rt-struct-alloc-t": [["shape", "w", "lay"]], "rt-struct-set-mut": [["s", "i", "v"]],
-    "rt-supersede": [["old", "new"]], "rt-typed-t": [["m", "k", "w"]],
     "num-even?": [["x"]], "num-odd?": [["x"]], "num-zero?": [["x"]], "num-pos?": [["x"]], "num-neg?": [["x"]],
     "num-float?": [["x"]], "num-integer?": [["x"]], "num-nat-int?": [["x"]], "num-neg-int?": [["x"]],
     "num-pos-int?": [["x"]], "num-rational?": [["x"]],
@@ -122,6 +109,11 @@ ANALYZER_EMITTED = {
     # `(vs.core/rt-lng-bits hi lo)` (analyzer.vs num-literal-node). MEASURED without them (the A2 builder,
     # 8a7d041cb9650b2f): `(< 5 1e9)` in the REPL answered `Unable to resolve symbol: vs.core/rt-dbl-bits`.
     "rt-dbl-bits": [["hi", "lo"]], "rt-lng-bits": [["hi", "lo"]],
+    # The vanilla speed unit (2026-11-10, analyzer.vs subs-call-name): a user namespace's `subs` called with 2 or 3
+    # operands is `(vs.core/rt-text-subs2 s b)` / `(vs.core/rt-text-subs3 s b e)`, the rows char-subs's own bodies call.
+    # MEASURED without them (pair 756da5f9, the REPL engine compiled from this tree and given the node the route makes):
+    # `(vs.core/rt-text-subs2 "héllo" 2)` answered `Unable to resolve symbol: vs.core/rt-text-subs2 in this context`.
+    "rt-text-subs2": [["s", "start"]], "rt-text-subs3": [["s", "start", "end"]],
     # Gap 3 (host interop): `(.m x ...)` of a served m on a symbol receiver is
     # `(if (vs.core/rt-map? x) ...)` (analyzer.vs java-served-node). MEASURED without it:
     # `(.toLowerCase "ABC")` in the REPL answered `Unable to resolve symbol: vs.core/rt-map?`.
@@ -352,13 +344,7 @@ def wrapper(name, arglists):
     rest_at = None
     if var:
         r = min(var)
-        # A REST ARM OF EIGHT OR MORE FIXED PARAMS DOES NOT DISPATCH BY VALUE (MEASURED 2026-11-17, builder a15d9644:
-        # `(apply (get {k (fn ([a] 1) ([a0 … a7 & more] …))} k) (range 14))` throws "Wrong number of args (14) passed to
-        # a fn"; seven fixed params answer) — and the REPL calls these wrappers by value past three args, so `(swap! a
-        # assoc :a 1 … :f 6)`, 14 args into swap!'s ten-fixed rest arm, threw exactly that. The rest arm is held to at
-        # most REST_MAX fixed params; a fixed arity of the function's own above that keeps its arm (and then the rest
-        # arm sits above it, as before).
-        top = max([min(r + EXPAND, REST_MAX - 1)] + fixed)
+        top = max([r + EXPAND] + fixed)
         arities = sorted(set(fixed) | set(range(r, top + 1)))
         rest_at = top + 1
     arms = []

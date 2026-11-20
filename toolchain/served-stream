@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""served-stream — THE SERVED STREAM's bookkeeping for scripts/vs-wasm-leg (specs/eve-surface/EVE-IN-LANDING-PLAN.md
+§4, the carrier): a closed set of library sources compiled ONCE into a record stream, which a program that requires
+them links as run 0 instead of compiling them in front of itself. Tooling, Python 3 standard library only.
+
+A stream directory holds
+  p.rec, m<k>.wasm     the session's dump of the sources (THE PAIR's stream: toolchain/records.py parse_prec)
+  files.sha256         every source the stream was compiled from, `sha256sum` lines, paths relative to the tree root,
+                       in composition order (the staleness check: `sha256sum -c`)
+  namespaces           the namespaces those sources define, one a line (what a require chain stops at)
+  macros               the defs the stream marks `:macro` (`<ns>/<name>` a line): a program that calls one cannot be
+                       served by a link — its expansion needs the macro's fn in the running compiler
+  forms                the stream's form count (a program's forms are numbered after it)
+
+  served-stream manifest <stream dir> <tree root> <pre.map>   write files.sha256, namespaces, macros, forms from the
+                                                              dump and the composed prelude's piece map
+  served-stream join <out.rec> <stream dir> <p.rec>...        the link's stream: the served stream's p.rec, then each
+                                                              program run's, its forms numbered after the runs before
+  served-stream records <records root> <stream dir> <tree root>
+                                                              the stream from eve's VENDORED RECORDS (records.py
+                                                              evestream: toolchain/eve-closure.txt's sources, nothing
+                                                              compiled), then files.sha256, namespaces and eve.vsrb
+                                                              (the same records as THE SESSION's install bundle)
+  served-stream calls-macro <stream dir> <file>...            rc 0 when a file's code calls a served macro through an
+                                                              alias or a refer of its namespace (the files named on
+                                                              stdout), rc 1 when none does
+"""
+import hashlib
+import importlib.util
+import os
+import re
+import sys
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def records():
+    spec = importlib.util.spec_from_file_location('records', os.path.join(HERE, 'records.py'))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def strip_noise(src):
+    """src with strings blanked, comments and character literals dropped (as scripts/cljs-ns reads a form)"""
+    out, i, n = [], 0, len(src)
+    while i < n:
+        c = src[i]
+        if c == ';':
+            while i < n and src[i] != '\n':
+                i += 1
+        elif c == '"':
+            j = i + 1
+            while j < n and src[j] != '"':
+                j += 2 if src[j] == '\\' else 1
+            out.append('""')
+            i = j + 1
+        elif c == '\\' and i + 1 < n:
+            i += 2
+            while i < n and src[i] not in ' \t\r\n,()[]{}";':
+                i += 1
+            out.append(' ')
+        else:
+            out.append(c)
+            i += 1
+    return ''.join(out)
+
+
+def ns_names(text):
+    """every namespace a source's top-level (ns …) forms name"""
+    return re.findall(r'(?m)^\(ns\s+(?:\^(?:\{[^}]*\}|\S+)\s+)*([A-Za-z0-9_.*+!?<>=$-]+)', strip_noise(text))
+
+
+def cmd_manifest(sdir, root, premap):
+    R = records()
+    labels = []
+    for line in open(premap, encoding='utf-8'):
+        lab = line.rstrip('\n').split('\t', 1)[1]
+        if lab != '<prelude>' and lab not in labels:
+            labels.append(lab)
+    nss = []
+    with open(os.path.join(sdir, 'files.sha256'), 'w', encoding='utf-8') as f:
+        for lab in labels:
+            p = lab if os.path.isabs(lab) else os.path.join(root, lab)
+            b = open(p, 'rb').read()
+            f.write(f'{hashlib.sha256(b).hexdigest()}  {os.path.relpath(p, root)}\n')
+            for n in ns_names(b.decode('utf-8', 'replace')):
+                if n not in nss:
+                    nss.append(n)
+    open(os.path.join(sdir, 'namespaces'), 'w', encoding='utf-8').write(''.join(n + '\n' for n in nss))
+    recs, _ = R.parse_prec(open(os.path.join(sdir, 'p.rec'), 'rb').read())
+    # a def the stream marks :macro: a record of its unit carries the keyword leaf `:macro` beside the def's name
+    # (vs.core/prog-h-def-meta!'s map; a canonical keyword leaf is its marked text, \x02:macro)
+    by_form = {}
+    for r in recs:
+        by_form.setdefault(r['form'], []).append(r)
+    macros = []
+    for form in sorted(by_form):
+        rs = by_form[form]
+        if not any(lb in (b'\x02:macro', b':macro') for r in rs for _, lb in r['leaves']):
+            continue
+        for r in rs:
+            if r['kind'] in (1, 2, 3, 4) and '/' in r['name'] and not r['name'].startswith('clo-') and r['name'] not in macros:
+                macros.append(r['name'])
+    open(os.path.join(sdir, 'macros'), 'w', encoding='utf-8').write(''.join(m + '\n' for m in macros))
+    nforms = max((r['form'] for r in recs), default=-1) + 1
+    open(os.path.join(sdir, 'forms'), 'w').write(f'{nforms}\n')
+    print(f'SERVED-STREAM: {sdir} · files {len(labels)} · namespaces {len(nss)} · macros {len(macros)} · '
+          f'records {len(recs)} · forms {nforms}')
+    return 0
+
+
+def cmd_records(rroot, sdir, root):
+    R = records()
+    R.cmd_evestream(rroot, sdir)
+    nss = []
+    with open(os.path.join(sdir, 'files.sha256'), 'w', encoding='utf-8') as f:
+        for src in R.EVE_ORDER:
+            b = open(os.path.join(root, src), 'rb').read()
+            f.write(f'{hashlib.sha256(b).hexdigest()}  {src}\n')
+            for n in ns_names(b.decode('utf-8', 'replace')):
+                if n not in nss:
+                    nss.append(n)
+    open(os.path.join(sdir, 'namespaces'), 'w', encoding='utf-8').write(''.join(n + '\n' for n in nss))
+    # THE SHAPES: a stub `(defn <name> [p1 … & r] nil)` for each of eve's single-arity REST defs (its record's rest=1),
+    # under its own `(ns …)`, composed FIRST in a served program's prelude (scripts/vs-wasm-leg) — the compile analyzes
+    # them, so the program's calls of those fns pack their rest as eve's own compiled callers do ($va_call), and the
+    # join drops their forms (`shapes.forms`), so eve's records alone define the names. A variadic def is never a
+    # template, so no stub body is inlined. MEASURED before (at.vs, the windowed compile over the served stream):
+    # `(ea/atom 0)` passed 0 as eve.atom/atom's rest — `count not supported on this type: number`
+    names = [l.rstrip('\n') for l in open(os.path.join(sdir, 'names'), encoding='latin1') if l.strip()]
+    by_ns = {}; nforms = 0
+    for n in names:
+        if '/' not in n[1:] or n.startswith('\x01'): continue
+        d = R.def_dir(rroot, n)
+        if not os.path.exists(os.path.join(d, 'record')): continue
+        r = R.read_record(d)
+        m = next((m for m in r['mods'] if m.get('rest') and m.get('arity')), None)
+        if m is None: continue
+        ns, nm = n.split('/', 1)
+        by_ns.setdefault(ns, []).append((nm, m['arity'] - 64))
+    with open(os.path.join(sdir, 'shapes.vs'), 'w', encoding='utf-8') as f:
+        for ns, defs in by_ns.items():
+            f.write(f'(ns {ns})\n'); nforms += 1
+            for nm, c in defs:
+                ps = ' '.join(f'p{i}' for i in range(1, c)) + (' ' if c > 1 else '') + '& r'
+                f.write(f'(defn {nm} [{ps}] nil)\n'); nforms += 1
+    open(os.path.join(sdir, 'shapes.forms'), 'w').write(f'{nforms}\n')
+    # THE SESSION's input for a program that expands an eve macro: the same records as an install bundle (records.py
+    # bundle, the stream's load order kept), `inst`-ed first under THE MACROS POSTURE, which runs them (boot.vs inst)
+    names = [l.rstrip('\n') for l in open(os.path.join(sdir, 'names'), encoding='latin1') if l.strip()]
+    R.cmd_bundle(rroot, os.path.join(sdir, 'eve.vsrb'), names, keep_order=True, keep_drophc=True)
+    print(f'SERVED-STREAM: {sdir} · from records · files {len(R.EVE_ORDER)} · namespaces {len(nss)}')
+    return 0
+
+
+def drop_forms(R, prec, nstub):
+    """the records of a program run's FIRST nstub forms — THE SHAPES' stubs — left out of its p.rec, and its modules
+    renumbered (record k <-> m<k>.wasm beside it), in place"""
+    d = os.path.dirname(prec)
+    recs, clos = R.parse_prec(open(prec, 'rb').read())
+    keep = [i for i, r in enumerate(recs) if r['form'] >= nstub]
+    if len(keep) == len(recs): return
+    for j, i in enumerate(keep):
+        os.replace(os.path.join(d, f'm{i}.wasm'), os.path.join(d, f'm{j}.wasm.k'))
+    for f in os.listdir(d):
+        if f.startswith('m') and f.endswith('.wasm'): os.remove(os.path.join(d, f))
+    for j in range(len(keep)): os.replace(os.path.join(d, f'm{j}.wasm.k'), os.path.join(d, f'm{j}.wasm'))
+    b = bytearray()
+    for i in keep:
+        r = recs[i]; nm = r['name'].encode('latin1')
+        b += R.enc_u(1) + R.enc_u(r['form']) + R.enc_u(r['kind']) + R.enc_u(len(nm)) + nm + R.enc_u(len(r['leaves']))
+        for a, lb in r['leaves']: b += R.enc_u(a) + R.enc_u(len(lb)) + lb
+        b += R.enc_u(r['modlen'])
+    b += R.enc_u(2) + R.enc_u(len(clos))
+    for cid, a, c in clos:
+        x = cid.encode('latin1'); b += R.enc_u(len(x)) + x + R.enc_u(a) + R.enc_u(c)
+    b += R.enc_u(0)
+    open(prec, 'wb').write(b)
+
+
+def cmd_join(out, sdir, precs, nstub=0):
+    R = records()
+    base = int(open(os.path.join(sdir, 'forms')).read())
+    allrec = bytearray(open(os.path.join(sdir, 'p.rec'), 'rb').read())
+    if nstub and precs: drop_forms(R, precs[0], nstub)
+    for p in precs:
+        recs, clos = R.parse_prec(open(p, 'rb').read())
+        b = bytearray()
+        mx = -1
+        for r in recs:
+            nm = r['name'].encode('latin1')
+            mx = max(mx, r['form'])
+            b += R.enc_u(1) + R.enc_u(base + r['form']) + R.enc_u(r['kind']) + R.enc_u(len(nm)) + nm + R.enc_u(len(r['leaves']))
+            for a, lb in r['leaves']:
+                b += R.enc_u(a) + R.enc_u(len(lb)) + lb
+            b += R.enc_u(r['modlen'])
+        b += R.enc_u(2) + R.enc_u(len(clos))
+        for cid, a, c in clos:
+            x = cid.encode('latin1')
+            b += R.enc_u(len(x)) + x + R.enc_u(a) + R.enc_u(c)
+        b += R.enc_u(0)
+        allrec += b
+        base += mx + 1
+    open(out, 'wb').write(allrec)
+    return 0
+
+
+def cmd_calls_macro(sdir, files):
+    macros = {}
+    for line in open(os.path.join(sdir, 'macros'), encoding='utf-8'):
+        ns, _, nm = line.rstrip('\n').partition('/')
+        if nm:
+            macros.setdefault(ns, set()).add(nm)
+    hit = []
+    for f in files:
+        try:
+            code = strip_noise(open(f, encoding='utf-8', errors='replace').read())
+        except OSError:
+            continue
+        for ns, names in macros.items():
+            if not re.search(r'(?<![A-Za-z0-9_.*+!?<>=$-])' + re.escape(ns) + r'(?![A-Za-z0-9_.*+!?<>=$-])', code):
+                continue
+            heads = {ns}
+            for m in re.finditer(r'\[\s*' + re.escape(ns) + r'(?=[\s\]])', code):
+                j, depth = m.end(), 1                      # the spec's options, to its own closing bracket
+                while j < len(code) and depth:
+                    depth += {'[': 1, ']': -1}.get(code[j], 0)
+                    j += 1
+                opts = code[m.end():j - 1]
+                a = re.search(r':as\s+([A-Za-z0-9_.*+!?<>=$-]+)', opts)
+                if a:
+                    heads.add(a.group(1))
+                if re.search(r':refer\s+:all', opts):
+                    heads.add('')
+                rf = re.search(r':refer\s+\[([^\]]*)\]', opts)
+                if rf and names & set(rf.group(1).split()):
+                    heads.add('')
+            for h in heads:
+                for nm in names:
+                    pat = r'\(\s*' + (re.escape(h) + '/' if h else '') + re.escape(nm) + r'(?![A-Za-z0-9_.*+!?<>=$/-])'
+                    if re.search(pat, code):
+                        if f not in hit:
+                            hit.append(f)
+    for f in hit:
+        print(f)
+    return 0 if hit else 1
+
+
+def main(argv):
+    if len(argv) >= 5 and argv[1] == 'manifest':
+        return cmd_manifest(argv[2], argv[3], argv[4])
+    if len(argv) >= 5 and argv[1] == 'records':
+        return cmd_records(argv[2], argv[3], argv[4])
+    if len(argv) >= 4 and argv[1] == 'join':
+        a = argv[4:]; nstub = 0
+        if a and a[0].startswith('--drop-forms='): nstub = int(a[0].split('=', 1)[1]); a = a[1:]
+        return cmd_join(argv[2], argv[3], a, nstub)
+    if len(argv) >= 3 and argv[1] == 'calls-macro':
+        return cmd_calls_macro(argv[2], argv[3:])
+    sys.stderr.write(__doc__)
+    return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

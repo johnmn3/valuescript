@@ -1,0 +1,8 @@
+clojure.core/merge
+eve.deftype.macros/extend-host-vectors*
+eve.deftype/extend-host-vectors
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn

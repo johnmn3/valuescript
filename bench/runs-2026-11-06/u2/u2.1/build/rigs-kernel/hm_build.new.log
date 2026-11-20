@@ -1,0 +1,3 @@
+RESULT build_413 GREEN count 413 (want 413); first unreadable key None
+RESULT build_10000 GREEN count 10000 (want 10000); first unreadable key None
+RESULT canonical GREEN hm_check_canonical = 0 at 413 and 10,000; the root SHA (+32) equal to the generic chain's at both

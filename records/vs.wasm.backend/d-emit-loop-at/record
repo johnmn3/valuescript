@@ -1,12 +1,13 @@
 vs-record 1
 name vs.wasm.backend/d-emit-loop-at
 source src/vs/wasm/backend.vs
-span sha256:a568a55a9b997691e1d4ece13cee809df207bc56fed0c6729f8996dca38677ae 3016
-module fn fn.wasm sha256:c37c446724516696b165b31d6b914bb1811cae68282c8d6cf77572735acc0fc8 5061 kind=1
+span sha256:637546ccf46c414cc5776067b1c57bb970c208516dfcfbc3643a2f64594a3731 3096
+order 164
+module fn fn.wasm sha256:4b75d00ae46e7a472081f5cbb8ed7fbf42df21578f49f0d9d6406e6b0894d581 5068 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/nbinds"
 leaf fn 2 "vs.jit-wasm/w5-loop-mts"
-leaf fn 3 "vs.jit-wasm/w5-loop-env"
+leaf fn 3 "vs.jit-wasm/w5-rng-loop-env"
 leaf fn 4 "vs.jit-wasm/w5-loop-slots"
 leaf fn 5 "vs.jit-wasm/w5-tail-result-mt"
 leaf fn 6 "values-equal"
@@ -48,7 +49,7 @@ leaf fn 41 "identity"
 leaf fn 42 "vs.jit-wasm/w5-sc-open-env"
 leaf fn 43 "vs.jit-wasm/w5-cx-env"
 leaf fn 44 "vs.jit-wasm/w5-cx-marks"
-leaf fn 45 "vs.jit-wasm/w5-sc-open?"
+leaf fn 45 "vs.jit-wasm/w5-sc-open-loop?"
 leaf fn 46 "vs.jit-wasm/w5-sc-loop-env"
 leaf fn 47 "L"
 leaf fn 48 "vs.compiler-utils/fresh-label"
@@ -67,4 +68,4 @@ inline vs.wasm.backend/d-sc-open
 inline vs.wasm.backend/loop-form
 inline vs.wasm.backend/lsym
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,eb7cddae7f9d371a003a3e6f7464f610d9aa6702648e95e90bfcc6aba5e62396,91ddfe810d26557ccb3a8f792e8a6fb433b2df40f2a0455edb4010cf4ca79274
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

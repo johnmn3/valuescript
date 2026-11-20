@@ -1,0 +1,6 @@
+transform vanilla_main rc=0 threads=1483950
+transform a11 rc=0 threads=1490373
+mesh rc: vanilla=0 a11=0
+mesh vanilla out bytes: 77
+mesh a11 out bytes: 77
+RUN-CHECK PASS: a11 output == vanilla output on the fixture (vs-mesh route)

@@ -1,0 +1,13 @@
+(ns k8ovf)
+
+(defn ovf [f n] (loop [i 9223372036854775800 acc 0] (if (< acc n) (recur (inc i) (f acc (inc i))) acc)))
+(str (try (ovf (fn [a x] (inc a)) 100) (catch Exception e "caught")))
+
+(defn ovf-small [f n] (loop [i 9223372036854775800 acc 0] (if (< acc n) (recur (+ i 1) (f (bit-and i 63) (* i 2))) acc)))
+(str (try (ovf-small (fn [a x] (inc a)) 100) (catch Exception e "caught")))
+
+(defn unchk [f n] (loop [i 9223372036854775800 acc 0] (if (< acc n) (recur (unchecked-inc i) (f acc (unchecked-add i 100))) acc)))
+(str (unchk (fn [a x] (if (neg? x) (inc a) (+ a 2))) 20))
+
+(defn divz [f n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (f acc (quot 10 (- 3 i)))) acc)))
+(str (try (divz + 5) (catch Exception e "caught-div")))

@@ -1,0 +1,15 @@
+4
+4
+4
+2309
+V 0 409 1473
+V 1 860 1473
+V 2 691 1473
+V 3 349 1473
+S 0 0 0 0
+E 741 15414 0 0
+Z 6269 2510301 3072 9341
+I 804 1477 1567 14043
+B 910 1508 77 38286
+L 1288507 18 5 25
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-tuple-shape)

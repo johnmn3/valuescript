@@ -1,0 +1,22 @@
+vs-record 1
+name eve.list/NODE_VDATA_OFFSET
+source vendor/eve/src/eve/list.cljc
+span sha256:8bdf8b4a908566702d64671d207adf5124562ca5a33c8f76cd29f7805472cc85 33
+module value value.wasm sha256:184e1903ff0126245d27829ae202800b03bb0625e6deb21162c4e12164578dcb 464 kind=2
+module meta meta.wasm sha256:33c7b62e22114d349dc99c9b4dfbca5f9e59a5dc334b550321c5abe6bf9599e6 698 kind=0
+leaf value 0 "eve.list/NODE_VDATA_OFFSET"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.list/NODE_VDATA_OFFSET"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.list"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01NODE_VDATA_OFFSET"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

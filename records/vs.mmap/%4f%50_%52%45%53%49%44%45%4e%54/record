@@ -1,0 +1,9 @@
+vs-record 1
+name vs.mmap/OP_RESIDENT
+source src/vs/mmap.vs
+span sha256:906b9a32736990dde72778a1c9cf614c71d53b6296e9327f6072978a1c70d75b 29
+module value value.wasm sha256:38d7077bb80fb91d375c0aa9783d4f3928b2a6ec6ad92ad25efd61058d7c9c91 457 kind=2
+leaf value 0 "vs.mmap/OP_RESIDENT"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

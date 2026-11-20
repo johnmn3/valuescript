@@ -1,0 +1,28 @@
+(in-ns (quote vs.core))
+
+(declare rt-call0 rt-call1 rt-call2 lazy-tag frame-count rt-vec0)
+
+(defn sp-a1 [] (fn [a x] (+ a x)))
+(rt-call2 (sp-a1) 1 2)
+
+(defn sp-a2 [] (fn ([a] a) ([a x] (+ a x))))
+(rt-call2 (sp-a2) 1 2)
+
+(defn sp-a4 [f] [(rt-call0 f) (rt-call1 f 1) (rt-call2 f 1 2)])
+(sp-a4 (fn ([] 0) ([a] a) ([a x] (+ a x))))
+
+(defn sp-a5 [x] (frame-set-slot-offset (frame-create 1145259090 1) 0 x))
+(let [r (sp-a5 [1 2])] [(lazy-tag r) (frame-slot-offset r 0) (frame-count r)])
+
+(in-ns (quote user))
+
+(defn sp-a3 [] (fn ([] 0) ([a] a) ([a x] (+ a x))))
+(pr-str [((sp-a3)) ((sp-a3) 1) ((sp-a3) 1 2)])
+
+(pr-str (vs.core/sp-a4 (fn ([] 0) ([a] a) ([a x] (+ a x)))))
+
+(pr-str (vs.core/sp-a4 (sp-a3)))
+
+(pr-str [(reduce + [1 2 3]) (reduce (fn [a x] (+ a x)) 0 [1 2 3])])
+
+(pr-str (transduce (map inc) (fn ([] []) ([a] a) ([a x] (conj a x))) [1 2 3]))

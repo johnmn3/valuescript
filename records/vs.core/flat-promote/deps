@@ -1,0 +1,3 @@
+vs.core/flat-map->map
+vs.core/flat-map?
+vs.macros/defn-core

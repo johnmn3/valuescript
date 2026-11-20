@@ -1,0 +1,22 @@
+vs-record 1
+name eve.retire/NIL
+source vendor/eve/src/eve/retire.cljc
+span sha256:e834867c1fd090edb55f589a85d1cb87eb8fe2fecf40f37afec7492f6591afbf 20
+module value value.wasm sha256:edb1ea2adfd41a0f8b746bf9464c2dca67f0ad51f82b4155ec3953a37c98511f 452 kind=2
+module meta meta.wasm sha256:468358eef288fc11256dcbde43675cda0d81e92145a46d864c54e3993dee76fc 674 kind=0
+leaf value 0 "eve.retire/NIL"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.retire/NIL"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.retire"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01NIL"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

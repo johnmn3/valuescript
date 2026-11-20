@@ -1,0 +1,46 @@
+vs-record 1
+name vs.macros/-f1-body
+source src/vs/macros.vs
+span sha256:e2508496f63dc6672524fadb255e0c0fa3876fdfd8cf15ee3b6a30025dc25c41 1423
+order 320
+module fn fn.wasm sha256:6b3cadd94a011636c2095557238ae0d53b0cbecf6664c10c1349f7a91be751e8 10956 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.macros/-f1-expand"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.form-runtime/isList"
+leaf fn 7 "vs.form-runtime/makeVector"
+leaf fn 8 "vs.macros/-f1-apply"
+leaf fn 9 "recur"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "y"
+leaf fn 13 "__f"
+leaf fn 14 "_"
+leaf fn 15 "str"
+leaf fn 16 "map"
+leaf fn 17 "vs.macros/-strict-eq"
+leaf fn 18 "let"
+leaf fn 19 "vs.macros/-f1-body"
+leaf fn 20 "filter"
+leaf fn 21 "if"
+leaf fn 22 "remove"
+leaf fn 23 "nil?"
+leaf fn 24 "clojure.core"
+leaf fn 25 "a"
+leaf fn 26 "reduced?"
+leaf fn 27 "unreduced"
+inline vs.macros/-core-sym
+inline vs.macros/-f1-t
+inline vs.macros/-f1-tj
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+inline vs.macros/-vec1
+inline vs.macros/-vec2
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

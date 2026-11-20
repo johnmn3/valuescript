@@ -1,0 +1,7 @@
+=
+form-count
+form-map?
+reader-symbol?
+vs.analyzer-scope/meta-get
+vs.macros/and-core
+vs.macros/defn-core

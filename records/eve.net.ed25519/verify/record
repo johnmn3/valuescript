@@ -1,0 +1,71 @@
+vs-record 1
+name eve.net.ed25519/verify
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:07caebfbaecd4d27906a27132a815773810cc183f9e7b40523a61dac9a3eec35 538
+module meta meta.wasm sha256:fe78ac272143b696df8cda7c12e060b74a6d36cd11a8d3e82c31ab9fe0712799 909 kind=0
+module fn fn.wasm sha256:0cc9789407e91410677ece731129860117e7aa522b97bfa8899c17cee3e0069a 4162 kind=1 arity=67
+leaf meta 0 "eve.net.ed25519/verify"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01verify"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "is sig a valid signature of the message under the 32-byte public key (RFC 8032 \xc2\xa75.1.7, cofactorless) \xe2\x80\x94 false for\x0a   a key that is not 32 bytes or a signature that is not 64"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01pub"
+leaf meta 12 "\x01msg"
+leaf meta 13 "\x01sig"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "eve.net.ed25519/unpack25519"
+leaf fn 3 "eve.net.ed25519/pack25519"
+leaf fn 4 "nth"
+leaf fn 5 "vs.core/num-mod"
+leaf fn 6 "assoc"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "subvec"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "eve.net.ed25519/L"
+leaf fn 11 "lookup-value"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.core/num-gt"
+leaf fn 14 "vs.core/num-dec"
+leaf fn 15 "eve.net.ed25519/X0-SIGN"
+leaf fn 16 "contains?"
+leaf fn 17 "eve.net.ed25519/SMALL-ORDER"
+leaf fn 18 "eve.net.ed25519/fmul"
+leaf fn 19 "eve.net.ed25519/gf1"
+leaf fn 20 "vs.core/num-sub"
+leaf fn 21 "mapv"
+leaf fn 22 "eve.net.ed25519/D"
+leaf fn 23 "vs.core/num-add"
+leaf fn 24 "eve.net.ed25519/pow2523"
+leaf fn 25 "eve.net.ed25519/SQRTM1"
+leaf fn 26 "vs.core/num-quot"
+leaf fn 27 "eve.net.ed25519/gf0"
+leaf fn 28 "into"
+leaf fn 29 "eve.net.sha512/H0"
+leaf fn 30 "eve.net.sha512/digest"
+leaf fn 31 "eve.net.ed25519/mod-l"
+leaf fn 32 "eve.net.ed25519/scalarmult"
+leaf fn 33 "eve.net.ed25519/BX"
+leaf fn 34 "eve.net.ed25519/BY"
+leaf fn 35 "eve.net.ed25519/D2"
+leaf fn 36 "eve.net.ed25519/inv"
+leaf fn 37 "vs.core/num-mul"
+leaf fn 38 "boolean"
+inline eve.net.ed25519/pack
+inline eve.net.ed25519/padd
+inline eve.net.ed25519/scalarbase
+inline eve.net.ed25519/unpack-neg
+inline eve.net.ed25519/well-formed?
+inline eve.net.sha512/sha512
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

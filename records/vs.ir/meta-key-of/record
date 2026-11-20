@@ -2,8 +2,9 @@ vs-record 1
 name vs.ir/meta-key-of
 source src/vs/ir.vs
 span sha256:12cef5f9b4fd2dfb50bd6b0eb9741b80c0cd2ab9b3ec546a57c0fef07a0141db 45
+order 24
 module fn fn.wasm sha256:978f9d1e69f0167f30e2025e4c371aa8c369619174b11ab9a69ae97d9108606b 360 kind=1
 leaf fn 0 "k"
 leaf fn 1 "vs.ir/__vs-metaKey"
 layout none
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

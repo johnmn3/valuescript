@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/vs-synth-result-canon-fn
 source src/vs/analyzer.vs
 span sha256:f116f2e0ad60bf33593aa4c3ff038a6b3d49f6ec4ad38c040e122791754779ac 5901
-module fn fn.wasm sha256:2f1a96a12fb0d4eea551bf0b8e521e065899401899c2a3daab80de7515df38a1 3673 kind=1
+order 668
+module fn fn.wasm sha256:f284359637e64d735fd59a5e77e9db4a8eaa8b56652b3620b0c43389d24cf44c 3969 kind=1
 module clo-bbb6c1a312d75ef7 clo-bbb6c1a312d75ef7.wasm sha256:642d9dbf96e8ee6255fee27e8893ec923e75d540b02c960315f86581e71c518f 407 kind=1 cid=clo-bbb6c1a312d75ef7 capc=2 argc=1
 module clo-34a2e6f83f927c50 clo-34a2e6f83f927c50.wasm sha256:8dca43ced3991aa65fa3a8345adad2b9b38775a7e63f9a9a2303ce7299a991d5 695 kind=1 cid=clo-34a2e6f83f927c50 capc=3 argc=1
 module clo-65c685ec8705ff27 clo-65c685ec8705ff27.wasm sha256:e45ed7971922cf5673e760c3bd3ac7ec02dcd312adf83300abef1d47f292b49a 945 kind=1 cid=clo-65c685ec8705ff27 capc=3 argc=1
@@ -81,4 +82,4 @@ leaf clo-65c685ec8705ff27 10 "nth"
 leaf clo-65c685ec8705ff27 11 "vs.analyzer/accumulator-4"
 inline vs.analyzer/vs-kw
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

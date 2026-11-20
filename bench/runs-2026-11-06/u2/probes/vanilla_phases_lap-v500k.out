@@ -1,0 +1,8 @@
+PHASE slurp ms=49 alloc=78112 freed=75904 pages=897
+PHASE split ms=847 alloc=323362272 freed=239674272 pages=2337
+PHASE fold ms=9654 alloc=1730324784 freed=1693725904 pages=3217
+PHASE format ms=50 alloc=8115492 freed=8008736 pages=3217
+stations=407
+10346
+PHASE print ms=0 alloc=290016 freed=293824 pages=3217
+DONE

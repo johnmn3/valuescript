@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/f1-locals0
+source src/vs/analyzer.vs
+span sha256:25030ab04ea21cdd55a85d758acf6bf898e6cb4d426c4c8dc7fa95900d80f9d5 53
+order 239
+module fn fn.wasm sha256:398ece590e1999eda5ec9088ff026ba98a23338eeb72a583dfdf67c1ae3e9e0c 390 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "vs.analyzer/make-vector"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

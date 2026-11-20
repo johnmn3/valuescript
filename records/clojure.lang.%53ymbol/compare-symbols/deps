@@ -1,0 +1,10 @@
+=
+clojure.core/compare
+name
+namespace
+nil?
+not=
+some?
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

@@ -1,0 +1,31 @@
+== fn
+vs-pos 1 relative
+381 2 2 7 2 25
+512 2 2 3 10 11
+514 2 3 14 3 34
+537 2 -18 58 -18 75 vs.macros/-val-eq
+539 2 4 14 4 36
+562 2 -18 58 -18 75 vs.macros/-val-eq
+564 2 5 16 5 35 vs.macros/-val-eq
+871 2 5 11 7 56 and
+957 2 5 40 5 49
+1014 2 5 36 5 78 or
+1103 2 5 50 5 77 vs.macros/-val-eq
+1410 2 5 36 5 78 or
+1411 2 5 11 7 56 and
+1497 2 6 21 6 44 vs.macros/-agg-local?
+1519 2 -18 30 -18 57 vs.macros/-val-eq
+2034 2 6 21 6 44 vs.macros/-agg-local?
+2035 2 6 16 6 45
+2116 2 5 11 7 56 and
+2202 2 6 51 6 80 vs.macros/-agg-in-strs?
+2417 2 -34 22 -34 34
+2619 2 6 51 6 80 vs.macros/-agg-in-strs?
+2740 2 6 46 6 81
+2821 2 5 11 7 56 and
+2907 2 7 21 7 54 vs.macros/-agg-defs-name?
+3659 2 7 16 7 55
+3740 2 5 11 7 56 and
+3836 2 5 7 9 15
+3848 2 2 3 10 11
+3854 0 0 0 0 0

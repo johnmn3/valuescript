@@ -1,0 +1,5 @@
+vs.jit-wasm/w5-emit-box-rung
+vs.jit-wasm/w5-emit-rung
+vs.jit-wasm/w5-rung-mt
+vs.jit-wasm/w6-mt-host
+vs.macros/defn-core

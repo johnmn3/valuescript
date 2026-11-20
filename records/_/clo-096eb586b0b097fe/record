@@ -1,0 +1,8 @@
+vs-record 1
+name clo-096eb586b0b097fe
+source vendor/eve/src/eve/read_region.cljc
+span sha256:d2065445efeb4d69736bfe269e685c3861f24ee3dd3a004d5ed42a6b53949a54 493
+order 1011271
+module clo-096eb586b0b097fe clo-096eb586b0b097fe.wasm sha256:ef32a2c5f9ac8e624f7ecb5e56ea3a33502d8cd0c66c01e5731b4edb2e33c34f 355 kind=1 cid=clo-096eb586b0b097fe capc=2 argc=0 arity=66
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

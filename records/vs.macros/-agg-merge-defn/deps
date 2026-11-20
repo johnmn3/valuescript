@@ -1,0 +1,12 @@
+str
+vs.macros/-acc1
+vs.macros/-agg-open-call
+vs.macros/-agg-pscr
+vs.macros/-core-sym
+vs.macros/-list2
+vs.macros/-list3
+vs.macros/-list4
+vs.macros/-make-vector
+vs.macros/-sym
+vs.macros/-vec2
+vs.macros/defn-core

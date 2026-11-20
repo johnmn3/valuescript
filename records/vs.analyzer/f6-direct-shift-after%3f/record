@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/f6-direct-shift-after?
+source src/vs/analyzer.vs
+span sha256:9f927e8faa2966aa919650ca6c10b679a0aacd96f63a787a92f9f66b11b4053a 662
+order 374
+module fn fn.wasm sha256:8c4c70c6436ca2e18406613770ec494e5cbdf8a9f26a9a18da179e2822a09c14 1632 kind=1
+leaf fn 0 "vs.analyzer/agg-census"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x02:def"
+layout value
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

@@ -1,0 +1,4 @@
+;; tostr-probe.repl — does VS's str honor a defrecord's Object toString (as the JVM's does)? / is /home/user.
+(defrecord TS [state] Object (toString [_] (apply str @state)))
+(def t (->TS (atom ["a" "b"])))
+(println "TS1 str" (pr-str (str t)) "str2" (pr-str (str "<" t ">")) ".toString" (pr-str (.toString t)) "pr" (pr-str t))

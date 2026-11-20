@@ -1,0 +1,27 @@
+vs-record 1
+name vs.macros/-agg-extract-2
+source src/vs/macros.vs
+span sha256:9086f8710d7203157f766d1de307b967bca2c8999abeeeec2cec89f4ea017f4c 646
+order 446
+module fn fn.wasm sha256:8c63951cd5c0b272d6c4807309d490b093dc1551deca7f0bcaefd4e876688a7c 2093 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.macros/-agg-assoc-val"
+leaf fn 2 "vs.macros/-agg-value-fields"
+leaf fn 3 "step-shape"
+leaf fn 4 "vs.reader-host/keyword"
+leaf fn 5 "upd-shape"
+leaf fn 6 "vs.form-runtime/formCount"
+leaf fn 7 "values-equal"
+leaf fn 8 "greater-than"
+leaf fn 9 "vs.macros/-agg-extract-ops"
+leaf fn 10 "combiner-shape"
+leaf fn 11 "vs.kernel-collections/reader_accum_new"
+leaf fn 12 "vs.kernel-collections/reader_accum_push"
+leaf fn 13 "vs.form-runtime/isVector"
+leaf fn 14 "vs.form-runtime/isList"
+leaf fn 15 "vs.form-runtime/makeVector"
+leaf fn 16 "vs.macros/-agg-extract-3"
+inline vs.macros/-kw
+inline vs.macros/-vec3
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

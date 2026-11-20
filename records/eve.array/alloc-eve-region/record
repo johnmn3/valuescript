@@ -1,0 +1,64 @@
+vs-record 1
+name eve.array/alloc-eve-region
+source vendor/eve/src/eve/array.cljc
+span sha256:812bc0917ccbfd658707464773ee8eea05b94b10872e15bc6060ae62dccc00d9 669
+module meta meta.wasm sha256:edf2dc68e3554873566203308a9b714faf3fbef44bf9260f98c272d9520752cb 1043 kind=0
+module fn fn.wasm sha256:d8c956920cdff63d64d0a1eea6ec068645960e0b34f63462fa4b49dc66dc7610 7912 kind=1 arity=67
+leaf meta 0 "eve.array/alloc-eve-region"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01alloc-eve-region"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Allocate a slab block for n elements of the given subtype.\x0a   Writes the 8-byte header [type-id:u8][subtype:u8][pad:u16][count:i32].\x0a   Data starts at offset 8 (no alignment padding \xe2\x80\x94 DataView handles unaligned).\x0a   Returns the slab-qualified offset."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01subtype"
+leaf meta 13 "\x01n"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-int"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "java.lang.IllegalArgumentException"
+leaf fn 3 "No matching clause: "
+leaf fn 4 "str"
+leaf fn 5 "vs.core/prog-h-throwable"
+leaf fn 6 "throw-error"
+leaf fn 7 "vs.core/num-shl"
+leaf fn 8 "eve.array/HEADER_SIZE"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "number?"
+leaf fn 13 "eve.slab-io/domains"
+leaf fn 14 "deref"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "mmap/i32"
+leaf fn 17 "nth"
+leaf fn 18 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 19 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 20 "eve.array/EveArray-type-id"
+leaf fn 21 "vs.core/num-band"
+leaf fn 22 "vs.core/num-ushr"
+leaf fn 23 "mmap/u8!"
+leaf fn 24 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 25 "mmap/u16!"
+leaf fn 26 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 27 "vs.core/num-zero?"
+leaf fn 28 "mmap/store-i32!"
+leaf fn 29 "mmap/i32!"
+leaf fn 30 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 31 "vs.core/num-uint"
+inline eve.array/subtype->elem-shift
+inline eve.slab-io/alloc!
+inline eve.slab-io/write-i32!
+inline eve.slab-io/write-u16!
+inline eve.slab-io/write-u8!
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

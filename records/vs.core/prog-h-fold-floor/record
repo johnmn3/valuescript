@@ -1,0 +1,8 @@
+vs-record 1
+name vs.core/prog-h-fold-floor
+source src/vs/core.vs
+span sha256:a8db44a07aa3d6c663ee8d845f6a952ac3fb780a3d984355c79161945c54d948 27
+order 714
+module value value.wasm sha256:c65b5d6f299a36637aea0ddd8472c4e4c355510e8151b81cf771173e2bdf8d2a 316 kind=2
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

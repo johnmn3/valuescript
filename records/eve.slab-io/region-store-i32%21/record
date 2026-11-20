@@ -1,0 +1,32 @@
+vs-record 1
+name eve.slab-io/region-store-i32!
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:bafd4616db83c8586709cf9244fa603cda847a7742792ac77071dcf36608508e 224
+module meta meta.wasm sha256:3f3026fe2d536fac1e85769b2c2896ac158b1fb50b0f1c99504d76108f0c5034 688 kind=0
+module fn fn.wasm sha256:c4a62d0d770616fd7c80c1eca695550ccd58ec71f320889b707676be85ce873d 1270 kind=1 arity=67
+leaf meta 0 "eve.slab-io/region-store-i32!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01region-store-i32!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x01v"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "eve.mem/-store-i32!"
+leaf fn 4 "vs.core/num-band"
+leaf fn 5 "vs.core/num-zero?"
+leaf fn 6 "vs.core/num-uint"
+leaf fn 7 "mmap/store-i32!"
+leaf fn 8 "mmap/i32!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

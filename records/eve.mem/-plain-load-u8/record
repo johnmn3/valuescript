@@ -1,0 +1,36 @@
+vs-record 1
+name eve.mem/-plain-load-u8
+source vendor/eve/src/eve/mem.cljc
+span sha256:9709b9fa939ee4c35f36f0002a29d4a83fe31ec771405b305c4bda77bd2466eb 307
+order 1008391
+module fn fn.wasm sha256:9851190382dd0fc2f00325b1206b08c2ebb2bc6b3df5e48925f2df54a1ee6a5f 423 kind=1 arity=66
+module clo-f4e0c75d3c93d292 clo-f4e0c75d3c93d292.wasm sha256:dd78befe1c2f03a370a1e937400da8b100e5d652d82a22dd41e363086d47edf5 820 kind=1 cid=clo-f4e0c75d3c93d292 capc=0 argc=2 arity=66
+module clo-84a6590e468c0b01 clo-84a6590e468c0b01.wasm sha256:30e76bb301984ecda8a7f4b6a592ecc99588023bff1fcb9bd094a5071958f372 384 kind=1 cid=clo-84a6590e468c0b01 capc=2 argc=1 arity=67
+module clo-ceb574d2d94cb221 clo-ceb574d2d94cb221.wasm sha256:a1e6b3ef9ff1503f5c6f25013fbc4cf5f47df1896d55014f7b337010d29e4341 477 kind=1 cid=clo-ceb574d2d94cb221 capc=0 argc=2 arity=66
+module clo-518f8f5005bab6b1 clo-518f8f5005bab6b1.wasm sha256:855d37c0199341b413c263b5c28e0ba20bc09b473110d0455acdad8b4468e283 383 kind=1 cid=clo-518f8f5005bab6b1 capc=2 argc=1 arity=67
+leaf fn 0 "eve.mem/IPlainLoad--vs-t--plain-load-u8"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call2"
+leaf clo-f4e0c75d3c93d292 0 "eve.mem/IMemRegion--vs-t--read-bytes"
+leaf clo-f4e0c75d3c93d292 1 "lookup-value"
+leaf clo-f4e0c75d3c93d292 2 "vs.core/rt-ptab-call3"
+leaf clo-f4e0c75d3c93d292 3 "aget"
+leaf clo-f4e0c75d3c93d292 4 "vs.core/num-band"
+leaf clo-f4e0c75d3c93d292 5 "vs.core/num-shl"
+leaf clo-f4e0c75d3c93d292 6 "vs.core/num-bor"
+leaf clo-f4e0c75d3c93d292 7 "vs.core/rt-lng-bits"
+leaf clo-f4e0c75d3c93d292 8 "vs.core/num-ge"
+leaf clo-f4e0c75d3c93d292 9 "vs.core/num-sub"
+leaf clo-84a6590e468c0b01 0 "-plain-load-i32"
+leaf clo-84a6590e468c0b01 1 "get"
+leaf clo-84a6590e468c0b01 2 "assoc"
+leaf clo-ceb574d2d94cb221 0 "eve.mem/IMemRegion--vs-t--read-bytes"
+leaf clo-ceb574d2d94cb221 1 "lookup-value"
+leaf clo-ceb574d2d94cb221 2 "vs.core/rt-ptab-call3"
+leaf clo-ceb574d2d94cb221 3 "aget"
+leaf clo-ceb574d2d94cb221 4 "vs.core/num-band"
+leaf clo-518f8f5005bab6b1 0 "-plain-load-u8"
+leaf clo-518f8f5005bab6b1 1 "get"
+leaf clo-518f8f5005bab6b1 2 "assoc"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

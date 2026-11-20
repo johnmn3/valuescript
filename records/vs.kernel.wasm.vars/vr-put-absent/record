@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.vars/vr-put-absent
 source src/vs/kernel/wasm/vars.vs
 span sha256:3a6716a6d243c10b0f44203a63441676e882e02aa45fded7de7e67db781a891e 76
-module kbody k1.body sha256:74f9ce64407063519e01cc4bd8a8934f1b54344a2c65af4862cbde9a685f1d28 10 mode=k1
+module kbody k1.body sha256:7eb5e9465d71eb91ad4d1ae5fc9970e976e85dcf1805690512639b71cbfb2d88 10 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 36f8b8e6c59e192372757470655855aeed9432798daf7681817df6ad22eb9c24
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

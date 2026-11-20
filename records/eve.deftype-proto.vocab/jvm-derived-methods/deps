@@ -1,0 +1,17 @@
+clojure.core/list
+clojure.core/merge
+clojure.core/with-meta
+concat
+contains?
+list
+not
+some
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core
+vs.macros/when-not-core

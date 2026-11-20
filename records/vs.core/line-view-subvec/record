@@ -1,0 +1,37 @@
+vs-record 1
+name vs.core/line-view-subvec
+source src/vs/core.vs
+span sha256:8c80f22ad5ba5102c73300f9292e335aa49f0c993b5a239d9d5a383b8b0b7b60 799
+order 2623
+module fn fn.wasm sha256:7bce317393f454a4bc5cca34881ebfd72978c8d756dd85f96a6c9403e2526331 2952 kind=1
+leaf fn 0 "vs.core/line-view-entry"
+leaf fn 1 "vs.core/line-view-count"
+leaf fn 2 "less-than"
+leaf fn 3 "vs.core/rt-text?"
+leaf fn 4 "vs.core/rt-num?"
+leaf fn 5 "vs.core/rt-str1"
+leaf fn 6 "vs.core/deferred-text?"
+leaf fn 7 "vs.core/materialise-text!"
+leaf fn 8 "vs.core/prog-h-str1"
+leaf fn 9 "subvec: index out of bounds: "
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 "vs.core/rt-map0"
+leaf fn 12 "\x02:vs-type"
+leaf fn 13 "java.lang.IndexOutOfBoundsException"
+leaf fn 14 "vs.core/rt-passoc"
+leaf fn 15 "\x02:message"
+leaf fn 16 "throw-error"
+leaf fn 17 "values-equal"
+leaf fn 18 "vs.core/rt-struct-get"
+leaf fn 19 "vs.core/rt-seqat"
+leaf fn 20 "vs.core/line-view-start"
+leaf fn 21 "vs.core/line-view-bundle"
+leaf fn 22 "vs.core/rt-struct-alloc-t"
+leaf fn 23 "vs.core/rt-struct-set-mut"
+leaf fn 24 "vs.core/line-view-sub-entry!"
+inline vs.core/line-view
+inline vs.core/prog--str--1
+inline vs.core/prog--str--2
+inline vs.core/prog-h-throwable
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

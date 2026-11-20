@@ -1,0 +1,11 @@
+vs-record 1
+name java.lang.Number/floor-num
+source src/java/lang/Number.vs
+span sha256:054400c2524962051af5dbd7b2840b342376c562df6b5a12b4a3c552c6ec66e8 128
+order 1007002
+module fn fn.wasm sha256:93597c81784c5439200c03e5c9ac6453bc294e9b54b43d6eb6e5494441325f9f 657 kind=1 arity=65
+leaf fn 0 "quot"
+leaf fn 1 "less-than"
+leaf fn 2 "values-not-equal"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

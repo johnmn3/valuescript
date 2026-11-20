@@ -5,7 +5,8 @@
 vs.core/prog--rem--2
 vs.core/prog--zero?
 vs.core/prog-h-hof-bump
-vs.core/prog-h-hof-xfpush
+vs.core/prog-h-hof-xfstep
+vs.core/prog-h-reduced?
 vs.core/rt-acc-set
 vs.core/rt-accnew
 vs.core/rt-accpush

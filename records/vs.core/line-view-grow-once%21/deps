@@ -1,0 +1,6 @@
+js/kr.runtime_deref
+vs.core/lazy-cas!
+vs.core/line-view-offs-done?
+vs.core/line-view-offs-grow
+vs.core/rt-seqat
+vs.macros/defn-core

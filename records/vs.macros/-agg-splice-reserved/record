@@ -1,0 +1,32 @@
+vs-record 1
+name vs.macros/-agg-splice-reserved
+source src/vs/macros.vs
+span sha256:b9f58faf0dfb8cd2fddb5d4b95fa0727c53744143f42a5af6cbd630a7dd459e7 528
+order 496
+module fn fn.wasm sha256:d928042a9ef8b0a15cd14dadc3bab05322d3edb276d21f1de635ef1c737f74a5 1722 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.kernel-collections/reader_accum_new"
+leaf fn 2 "let"
+leaf fn 3 "if"
+leaf fn 4 "do"
+leaf fn 5 "recur"
+leaf fn 6 "no-fuse"
+leaf fn 7 "persistent!"
+leaf fn 8 "reduce"
+leaf fn 9 "transient"
+leaf fn 10 "map"
+leaf fn 11 "filter"
+leaf fn 12 "remove"
+leaf fn 13 "keep"
+leaf fn 14 "vs.macros/-fnth"
+leaf fn 15 "vs.kernel-collections/reader_accum_push"
+leaf fn 16 ""
+leaf fn 17 "vs.form-runtime/isVector"
+leaf fn 18 "vs.form-runtime/isList"
+leaf fn 19 "vs.form-runtime/makeVector"
+inline vs.macros/-acc-into
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-make-vector
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

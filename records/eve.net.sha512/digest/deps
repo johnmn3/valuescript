@@ -1,0 +1,17 @@
+clojure.core/merge
+eve.net.sha512/block-words
+eve.net.sha512/compress
+eve.net.sha512/pad
+eve.net.sha512/schedule
+eve.net.u64/be-bytes
+eve.net.u64/steps
+list
+mapcat
+reduce
+vec
+vs.core/char-count
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

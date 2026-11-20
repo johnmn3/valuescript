@@ -1,0 +1,9 @@
+vs-record 1
+name vs.core/prog-h-i32?
+source src/vs/core.vs
+span sha256:c0d411e7d8468e9083559fff792318b1904c36b9a005eaa628f0668e8f4bfa6c 69
+order 1105
+module fn fn.wasm sha256:bf6fdcc3d04a035f1429f8bf016b6a858cf61351b6a7f6c05ef2b8f081eed521 417 kind=1
+leaf fn 0 "greater-or-equal"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

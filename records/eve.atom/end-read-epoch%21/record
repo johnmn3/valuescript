@@ -1,0 +1,33 @@
+vs-record 1
+name eve.atom/end-read-epoch!
+source vendor/eve/src/eve/atom.cljc
+span sha256:563f18601a422e497addf32de117fe27862b09291db5f3f340357020abb21e4f 82
+module meta meta.wasm sha256:b9fbef8f00ce4a276807fd3d4e987dc8db66e6e966687fffc0ce377378b1d5eb 669 kind=0
+module fn fn.wasm sha256:ee484a075badd7cc94e6000f8ce3bd1e22178f59ceaf58e7afbc06a909818b27 840 kind=1 arity=66
+leaf meta 0 "eve.atom/end-read-epoch!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01end-read-epoch!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "\x01slot-idx"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:root-r"
+leaf fn 1 "get"
+leaf fn 2 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf fn 3 "lookup-value"
+leaf fn 4 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 5 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 9 "vs.core/rt-ptab-call3"
+inline eve.atom/mmap-unpin-epoch!
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

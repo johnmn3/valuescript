@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit.runtime-abi/invoke-func-section
 source src/vs/jit/runtime_abi.vs
 span sha256:ba103bfefe91639331cad0e776a7eb3b058b5919c32f697bb776645f71838d05 117
+order 95
 module fn fn.wasm sha256:d930377a1505194cdcf33c39cf421b943b2e0081720cc665c258f14ec4f05325 492 kind=1
 leaf fn 0 "vs.jit.wasm-builder/func-section-many"
 layout value
-minter 0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2 cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

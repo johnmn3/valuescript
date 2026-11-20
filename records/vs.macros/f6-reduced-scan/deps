@@ -1,0 +1,13 @@
++
+<
+form-map?
+reader-symbol?
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.form-runtime/isVector
+vs.macros/-fnth
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/f6-sym-named?
+vs.macros/or-core
+vs.reader-host/isSet

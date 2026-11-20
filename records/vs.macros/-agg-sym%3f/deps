@@ -1,0 +1,4 @@
+nil?
+reader-symbol-ns
+reader-symbol?
+vs.macros/defn-core

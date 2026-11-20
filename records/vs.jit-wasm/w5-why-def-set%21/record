@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-why-def-set!
+source src/vs/jit_wasm.vs
+span sha256:b857d3c924ffd37dac67d382d8595ed9c3140ded924f9e76fa791ee58d2e8bd4 216
+order 242
+module fn fn.wasm sha256:2a04141e731b0cb739d87509bdd1da4b04d529a1f50127d568cb13b44854fd47 522 kind=1
+leaf fn 0 "vs.jit-wasm/uni-self-name-off"
+leaf fn 1 "vs.jit-wasm/w5-why-def"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.jit-wasm/-u5-strget"
+leaf fn 4 "reset!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

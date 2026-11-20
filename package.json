@@ -4,14 +4,13 @@
   "type": "module",
   "description": "ValueScript \u2014 Clojure s-expressions executed through the hostless wasm artifact (src/vs/kernel/wasm/valuescript.wasm); every `vs` verb routes through scripts/vs-wasm-leg",
   "scripts": {
-    "test": "node bin/valuescript.js test",
+    "test": "bin/vs test",
     "postinstall": "python3 scripts/vendor.py",
-    "vendor": "python3 scripts/vendor.py",
-    "vendor:eve": "python3 scripts/vendor.py"
+    "vendor": "python3 scripts/vendor.py"
   },
   "bin": {
-    "vs": "bin/valuescript.js",
-    "valuescript": "bin/valuescript.js"
+    "vs": "bin/vs",
+    "valuescript": "bin/vs"
   },
   "files": [
     "src/vs/",

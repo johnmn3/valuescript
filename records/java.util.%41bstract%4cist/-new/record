@@ -1,0 +1,14 @@
+vs-record 1
+name java.util.AbstractList/-new
+source src/java/util/AbstractList.vs
+span sha256:da10a35dda84cc997eb09c3e21f7c15f65ab4f177d30d62317c9c3a94d70bf1a 119
+order 1007173
+module fn fn.wasm sha256:fafcaecf40f1d3e7aab5bfd45c0dba20f300157897f548b15b702d2b1ddaa7d6 439 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "vec"
+leaf fn 2 "atom"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "assoc"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

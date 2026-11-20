@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/rd-fc-row-body
+source src/vs/analyzer.vs
+span sha256:27b67653b7507df36b346422470fae8b894882eaa48cc5e53b2c635c2648fb78 265
+order 543
+module fn fn.wasm sha256:79703310830e99044dcfd60dc1f15d5b7d54ff08c3397f9a5c254d8f8bce11c7 852 kind=1
+leaf fn 0 "vs.analyzer/rd-fc-rebind?"
+leaf fn 1 "vs.analyzer/rd-fc-loads"
+leaf fn 2 "vs.analyzer/rd-count"
+leaf fn 3 "(vs.core/flat-map-row-g i__fc g__fc)"
+leaf fn 4 "vs.reader/read-string-all"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/accumulator-2"
+leaf fn 7 "vs.analyzer/make-vector"
+inline vs.analyzer/rd-fc-read
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

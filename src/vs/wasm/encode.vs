@@ -48,7 +48,7 @@
 ;; ══ REGION types ═════════════════════════════════════════════════════════════════════════════════════════════════
 
 (defn- vt-byte "a value type keyword as its type byte" [t]
-  (cond (= t :i32) 0x7f (= t :f64) 0x7c (= t :i64) 0x7e (= t :f32) 0x7d :else (refuse! (str "value type " t))))
+  (cond (= t :i32) 0x7f (= t :f64) 0x7c (= t :i64) 0x7e (= t :f32) 0x7d (= t :v128) 0x7b :else (refuse! (str "value type " t))))
 
 (defn- bt-byte "a block type: a value type's byte, or 0x40 for none" [t] (if (nil? t) 0x40 (vt-byte t)))
 
@@ -136,7 +136,7 @@
          (or (= h 'wasm/br) (= h 'wasm/br-if) (= h 'wasm/br-table) (= h 'wasm/return) (= h 'wasm/unreachable)
              (= h 'wasm/set!) (= h 'wasm/set-all!) (= h 'wasm/drop) (= h 'wasm/nop) (= h 'wasm/throw)
              (= h 'wasm/i32-store) (= h 'wasm/i64-store) (= h 'wasm/f32-store) (= h 'wasm/f64-store)
-             (= h 'wasm/i32-store8) (= h 'wasm/i32-store16) (= h 'wasm/atomic-store)))))
+             (= h 'wasm/i32-store8) (= h 'wasm/i32-store16) (= h 'wasm/atomic-store) (= h 'wasm/v128-store)))))
 
 (defn- typed? "the form carries a `:- T` annotation after its `skip` leading args" [form skip]
   (= (cu/form-nth-or form (+ 1 skip) nil) :-))
@@ -244,7 +244,7 @@
 ;; the operand's type, the result's, the opcode (a 0xfc-prefixed one as 0xfc00 + its index)
 (defn- unary-in [h]
   (cond (or (= h 'wasm/f64-convert-i32) (= h 'wasm/i64-extend-i32-s) (= h 'wasm/i64-extend-i32-u)
-            (= h 'wasm/f64-convert-i32-u)) :i32
+            (= h 'wasm/f64-convert-i32-u) (= h 'wasm/i32-ctz)) :i32
         (or (= h 'wasm/i32-wrap-i64) (= h 'wasm/f64-convert-i64) (= h 'wasm/f64-reinterpret-i64)
             (= h 'wasm/i64-ctz) (= h 'wasm/i64-popcnt) (= h 'wasm/i64-clz) (= h 'wasm/f64-convert-i64-u)) :i64
         (or (= h 'wasm/i32-trunc-f64-s) (= h 'wasm/i32-trunc-sat-f64-s) (= h 'wasm/i64-trunc-sat-f64-s) (= h 'wasm/f64-trunc)
@@ -272,11 +272,33 @@
         (= h 'wasm/i64-extend-i32-s) 0xac (= h 'wasm/i64-extend-i32-u) 0xad     ;; THE UNBOXED RUNG (jit_wasm.vs): the long conversions
         (= h 'wasm/f64-convert-i64) 0xb9 (= h 'wasm/f64-reinterpret-i64) 0xbf
         (= h 'wasm/i64-ctz) 0x7a (= h 'wasm/i64-popcnt) 0x7b (= h 'wasm/i64-clz) 0x79   ;; the bit counts (jit_wasm.vs, E4)
+        (= h 'wasm/i32-ctz) 0x68   ;; W9 Phase F: the scan16 twins' mask position (i32.ctz; 0x67 is clz — round-trip caught it)
         ;; U4.4-S2, the kernel's (vs.wasm.types numeric-unary-ops; transpile.vs parse-i64-trunc-f64 is i64.trunc_f64_s)
         (= h 'wasm/f64-convert-i32-u) 0xb8 (= h 'wasm/f64-convert-i64-u) 0xba (= h 'wasm/f64-nearest) 0x9e
         (= h 'wasm/f32-demote-f64) 0xb6 (= h 'wasm/f64-promote-f32) 0xbb (= h 'wasm/i64-reinterpret-f64) 0xbd
         (= h 'wasm/i64-trunc-f64) 0xb0 (= h 'wasm/i64-trunc-f64-u) 0xb1
         :else 0x9f))                                       ;; f64-sqrt
+
+;; the SIMD family (prefix 0xfd; W9 Phase F). The sub-opcodes are the §4.0 probe's measured
+;; bytes (wabt 1.0.39 objdump of the assembled forms; LANDING-F probes/PROBE-40.md) — two of
+;; the design's from-memory values were wrong (v128.or is 80 not 81; i8x16.bitmask is 100
+;; not 96), which is why the probe ran first.
+(defn- simd-in [h]
+  (cond (= h 'wasm/i8x16-splat) :i32
+        (= h 'wasm/i8x16-bitmask) :v128
+        :else nil))
+(defn- simd-out [h]
+  (cond (= h 'wasm/i8x16-splat) :v128
+        (= h 'wasm/i8x16-bitmask) :i32
+        :else nil))
+(defn- simd-subop [h]
+  (cond (= h 'wasm/i8x16-splat) 15
+        (= h 'wasm/i8x16-bitmask) 100
+        :else 0))
+(defn- simd-binop-subop [h]
+  (cond (= h 'wasm/i8x16-eq) 35
+        (= h 'wasm/v128-or) 80
+        :else 0))
 
 (defn- float-binop [h]                                  ;; vs.wasm.types/numeric-binary-ops at f64
   (cond (= h 'wasm/f64-max) 0xa5 (= h 'wasm/f64-min) 0xa4 :else 0))
@@ -374,6 +396,10 @@
 
 (defn- b! [st x] (wb/wasm-buffer-byte (st-mb st) x))
 (defn- uleb! [st n] (wb/wasm-buffer-uleb (st-mb st) n))
+;; a PREFIXED opcode: the prefix byte, then the sub-opcode as a uleb (one byte for every
+;; sub-opcode in use — all are < 128). The one emitter for the 0xfc rows (the saturating
+;; truncations, held in the tables as 0xfc00 + index) and the 0xfd SIMD family.
+(defn- pfx! [st pfx sub] (b! st pfx) (uleb! st sub))
 
 (defn- label-depth "the br depth of label lbl: its distance from the end of the enclosing labels, innermost 0" [labels lbl]
   (let [top (- (cu/form-count labels) 1)]
@@ -706,11 +732,44 @@
           (enc! st (cu/form-nth form 2) (mem-type op) labels)
           (b! st op) (uleb! st (mem-align-of form 2 op)) (uleb! st (mem-offset form 2))
           nil)
+        ;; ── the SIMD family (prefix 0xfd; W9 Phase F). v128.load / v128.store are memarg
+        ;;    forms like load / store (align 0; a mem-opt :align N overrides, log2 as
+        ;;    elsewhere). No ks_ row exists for a v128 access: under K1 the arms refuse
+        ;;    rather than emit an unkeyed plain row.
+        (= h 'wasm/v128-load)
+        (if (st-ks? st)
+          (refuse! "encode: wasm/v128-load has no keystream row (K1)")
+          (do (enc! st (cu/form-nth form 1) :i32 labels)
+              (pfx! st 0xfd 0) (uleb! st (if (nil? (mem-opt form 1 :align)) 4 (mem-align-of form 1 0))) (uleb! st (mem-offset form 1))
+              :v128))
+        (= h 'wasm/v128-store)
+        (if (st-ks? st)
+          (refuse! "encode: wasm/v128-store has no keystream row (K1)")
+          (do (enc! st (cu/form-nth form 1) :i32 labels)
+              (enc! st (cu/form-nth form 2) :v128 labels)
+              (pfx! st 0xfd 11) (uleb! st (if (nil? (mem-opt form 2 :align)) 4 (mem-align-of form 2 0))) (uleb! st (mem-offset form 2))
+              nil))
+        ;; (wasm/v128-const b0 … b15): the 16 immediate bytes verbatim after the sub-opcode.
+        (= h 'wasm/v128-const)
+        (if (= (cu/form-count form) 17)
+          (do (pfx! st 0xfd 12)
+              (loop [i 1] (when (< i 17) (b! st (cu/form-nth form i)) (recur (inc i))))
+              :v128)
+          (refuse! "encode: wasm/v128-const takes exactly 16 byte operands"))
+        (not (nil? (simd-in h)))
+        (do (enc! st (cu/form-nth form 1) (simd-in h) labels)
+            (pfx! st 0xfd (simd-subop h))
+            (simd-out h))
+        (> (simd-binop-subop h) 0)
+        (do (enc! st (cu/form-nth form 1) :v128 labels)
+            (enc! st (cu/form-nth form 2) :v128 labels)
+            (pfx! st 0xfd (simd-binop-subop h))
+            :v128)
         (= h 'wasm/memory-size) (do (b! st 0x3f) (b! st 0x00) :i32)
         (not (nil? (unary-in h)))
         (let [op (unary-opcode h)]
           (enc! st (cu/form-nth form 1) (unary-in h) labels)
-          (if (> op 0xff) (do (b! st 0xfc) (b! st (bit-and op 0xff))) (b! st op))
+          (if (> op 0xff) (pfx! st (bit-shift-right op 8) (bit-and op 0xff)) (b! st op))
           (unary-out h))
         (> (float-binop h) 0)
         (do (enc! st (cu/form-nth form 1) :f64 labels) (enc! st (cu/form-nth form 2) :f64 labels) (b! st (float-binop h)) :f64)
@@ -923,16 +982,34 @@
       (recur (inc k)))))
 
 (defn- invoke-packed-body!
-  "invoke.d1's body for a fn of four to eight params (Lane F, D0-32: the image's one convention for them — program-runtime
-   $calln's 'pak ' block applied through clo-invoke1, boot.vs $lk_rowfill's packed entry): a0 a 'pak ' block of exactly
-   arity args — its typekey @+0 (spelled (n|1) xor 1, as wb/i32-const-int spells an aligned constant), its count @+16 —
-   calls $entry with the args RAW from +24; anything else `unreachable`. The UNI frame's twin of vs.jit.runtime-abi/
-   invoke-packed-body (claude/mm-a3-fnval-packed @ bedf48493), byte for byte: that lane's tree has no encode.vs entries
-   (its UNI encoder refused every exec module, so its session modules took the byte frames), and once this encoder frames
-   them the packed entry must be written here too (Act 3 Lane E, 2026-10-31). 33 + 5 x arity bytes (<= 73: one size byte)"
+  "invoke.d1's body for a fn of four to eight params. Two callers reach it, told apart by the CLO block's capture count
+   (blk @+16, read first: blk is always the row's own 'clo ' block — clo-invoke1 found the row through it):
+   - THE SESSION'S CLOSURE of arity - 1 captures called with ONE argument (EVE-IN-LANDING-PLAN D6): its captures (+24 +
+     4i) first, then a0 — Lane E's capture entry (invoke-bodies! below) at an arity past 3. MEASURED before
+     (specs/eve-surface/probes/d6.vs; the dev image of 0bf7afd15f8981c7): every entry of a lifted closure whose captures
+     + params pass 3 was `unreachable` but this packed one, so `(reduce (fn [acc x] (+ acc x a b)) 0 xs)` — two captures,
+     two params — trapped the image; eve's type macros stopped THE SESSION there (and S2's, by the same trace shape);
+   - Lane F's PACKED call (D0-32: the image's one convention for a 4-8-param fn — program-runtime $calln's 'pak ' block
+     applied through clo-invoke1, boot.vs $lk_rowfill's packed entry): a0 a 'pak ' block of exactly arity args — its
+     typekey @+0 (spelled (n|1) xor 1, as wb/i32-const-int spells an aligned constant), its count @+16 — calls $entry
+     with the args RAW from +24;
+   anything else `unreachable`. The UNI frame's twin of vs.jit.runtime-abi/invoke-packed-body, byte for byte.
+   44 + 10 x arity bytes (<= 124: one size byte). Named limit: a closure WITH captures called with four or more
+   arguments (a pack shorter than its arity) is still `unreachable`"
   [mb efi arity]
-  (wb/wasm-buffer-byte mb (+ 33 (* 5 arity)))
+  (wb/wasm-buffer-byte mb (+ 44 (* 10 arity)))
   (wb/wasm-buffer-bytes mb [0x00                                 ;; no locals
+                            0x20 0x01 0x28 0x02 0x10 0x41])      ;; local.get 1 (blk) · i32.load @+16 (capc) · i32.const
+  (wb/wasm-buffer-byte mb (- arity 1))
+  (wb/wasm-buffer-bytes mb [0x46 0x04 0x7f])                     ;; i32.eq · if (result i32)
+  (loop [i 0]
+    (when (< i (- arity 1))
+      (wb/wasm-buffer-bytes mb [0x20 0x01 0x28 0x02])            ;; local.get 1 · i32.load capture i @+24+4i
+      (wb/wasm-buffer-byte mb (+ 24 (* 4 i)))
+      (recur (inc i))))
+  (wb/wasm-buffer-bytes mb [0x20 0x02 0x10])                     ;; local.get 2 (a0) · call $entry
+  (wb/wasm-buffer-byte mb efi)
+  (wb/wasm-buffer-bytes mb [0x05                                 ;; else: the packed call
                             0x20 0x02 0x28 0x02 0x00             ;; local.get 2 · i32.load @+0
                             0x41 0xf1 0xc2 0xad 0x83 0x02        ;; i32.const 543908209
                             0x41 0x01 0x73 0x46                  ;; i32.const 1 · i32.xor ('pak ') · i32.eq
@@ -946,21 +1023,22 @@
       (recur (inc j))))
   (wb/wasm-buffer-byte mb 0x10)                                  ;; call $entry
   (wb/wasm-buffer-byte mb efi)
-  (wb/wasm-buffer-bytes mb [0x05 0x00 0x0b 0x0b])                ;; else · unreachable · end · end
+  (wb/wasm-buffer-bytes mb [0x05 0x00 0x0b 0x0b 0x0b])           ;; else · unreachable · end · end (outer if) · end
   :ok)
 
 (defn- invoke-bodies!
-  "the four entries' bodies after $entry's (wuni-code-end has closed it): at arity <= 3, invoke.d<k>(cid, blk, a0 … ak-1)
-   for k <= arity serves a CLO block of c = arity - k captures (THE SESSION'S CLOSURES, Act 3 U2.4 Lane E; backend.vs
-   invoke-defns) — `local.get 1 · i32.load 16` (its capture count), `i32.const c · i32.ne` when c > 0, `if · unreachable ·
-   end`; its captures `local.get 1 · i32.load 24+4i` (i < c); the args `local.get 2 … k+1`; `call efi`; at arity 4 … 8
-   invoke.d1 is the PACKED entry (invoke-packed-body!); every other entry `unreachable`; then the code section's count
-   (positions 1: 1 -> 5) and size (positions 0) re-patched. A capture body's size is 13 + 5c + 2k, + 3 when c > 0 (at
-   most 31: one byte)"
+  "the four entries' bodies after $entry's (wuni-code-end has closed it): invoke.d<k>(cid, blk, a0 … ak-1) for k <= arity
+   serves a CLO block of c = arity - k captures (THE SESSION'S CLOSURES, Act 3 U2.4 Lane E; backend.vs invoke-defns) —
+   `local.get 1 · i32.load 16` (its capture count), `i32.const c · i32.ne` when c > 0, `if · unreachable · end`; its
+   captures `local.get 1 · i32.load 24+4i` (i < c); the args `local.get 2 … k+1`; `call efi` — at EVERY arity the row
+   has (<= 8; EVE-IN-LANDING-PLAN D6: at 4 … 8 the entries were `unreachable`, so a closure of two captures and two
+   params could not be called); at arity 4 … 8 invoke.d1 serves the closure of arity - 1 captures AND the PACKED call
+   (invoke-packed-body!); an entry past the arity `unreachable`; then the code section's count (positions 1: 1 -> 5) and
+   size (positions 0) re-patched. A capture body's size is 13 + 5c + 2k, + 3 when c > 0 (at most 56: one byte)"
   [mb positions efi arity]
   (loop [k 0]
     (when (<= k 3)
-      (if (and (<= arity 3) (<= k arity))
+      (if (and (<= k arity) (not (and (= k 1) (> arity 3))))
         (let [c (- arity k)]
           (wb/wasm-buffer-byte mb (+ 13 (+ (if (> c 0) 3 0) (+ (* 5 c) (* 2 k)))))
           (wb/wasm-buffer-byte mb 0)                                                                     ;; no locals
@@ -1279,7 +1357,7 @@
 (defn- shim? [s] (let [ks (ks-shims)] (loop [i 0] (if (< i (count ks)) (if (= (nth (nth ks i) 0) s) true (recur (inc i))) false))))
 
 ;; ── bytes ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-(defn- vt [t0] (let [t (kwv t0)] (cond (= t :i32) 0x7f (= t :i64) 0x7e (= t :f32) 0x7d (= t :f64) 0x7c :else (throw (str "kernel-onedefn: value type " t)))))
+(defn- vt [t0] (let [t (kwv t0)] (cond (= t :i32) 0x7f (= t :i64) 0x7e (= t :f32) 0x7d (= t :f64) 0x7c (= t :v128) 0x7b :else (throw (str "kernel-onedefn: value type " t)))))
 (defn- bcat "the byte strings of core vector parts, one after another, in one leaf" [parts]
   (let [n (count parts)
         tot (loop [i 0 t 0] (if (< i n) (recur (inc i) (+ t (count (nth parts i)))) t))

@@ -1,0 +1,19 @@
+vs-record 1
+name clo-341f1d095ebfe962
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:b38abe9691bebf01629e1b041c4d224c6bddda100912908a9880daaff7cafda5 261
+order 2
+module clo-341f1d095ebfe962 clo-341f1d095ebfe962.wasm sha256:93ec3d9a0cf8e6228d908fc95adf3ce0db533fa564dc7c9a8ec5605bc3835efe 2584 kind=1 cid=clo-341f1d095ebfe962 capc=0 argc=1 arity=65
+leaf clo-341f1d095ebfe962 0 "byte-array"
+leaf clo-341f1d095ebfe962 1 "eve.codec/MAGIC-0"
+leaf clo-341f1d095ebfe962 2 "lookup-value"
+leaf clo-341f1d095ebfe962 3 "aset"
+leaf clo-341f1d095ebfe962 4 "eve.codec/MAGIC-1"
+leaf clo-341f1d095ebfe962 5 "eve.codec/TAG-INT32"
+leaf clo-341f1d095ebfe962 6 "vs.core/rt-lng-bits"
+leaf clo-341f1d095ebfe962 7 "vs.core/num-sub"
+leaf clo-341f1d095ebfe962 8 "vs.core/num-ubyte"
+leaf clo-341f1d095ebfe962 9 "vs.core/num-add"
+leaf clo-341f1d095ebfe962 10 "vs.core/num-long"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

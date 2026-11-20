@@ -1,0 +1,2 @@
+RUN-TRIP form 33 throw {:vs-type "java.lang.StringIndexOutOfBoundsException", :message "begin 17, end 13, length 20"}
+rc=1 wall_ms=153 maxrss_kb=45292

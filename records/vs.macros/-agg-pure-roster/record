@@ -1,0 +1,38 @@
+vs-record 1
+name vs.macros/-agg-pure-roster
+source src/vs/macros.vs
+span sha256:c2c7d315defac3bb7226dbc4038b6d6d148bf5c3dfdb67fd6bb20d67a6f8e0f7 776
+order 491
+module fn fn.wasm sha256:85820b4468cbbd383e55b990baee1a9360a27ce14df5a2d22b39ddf4c792318e 1423 kind=1
+leaf fn 0 "vs.kernel-collections/reader_accum_new"
+leaf fn 1 "inc"
+leaf fn 2 "dec"
+leaf fn 3 "identity"
+leaf fn 4 "str"
+leaf fn 5 "keyword"
+leaf fn 6 "name"
+leaf fn 7 "count"
+leaf fn 8 "first"
+leaf fn 9 "second"
+leaf fn 10 "rest"
+leaf fn 11 "not"
+leaf fn 12 "long"
+leaf fn 13 "int"
+leaf fn 14 "char"
+leaf fn 15 "boolean"
+leaf fn 16 "pos?"
+leaf fn 17 "neg?"
+leaf fn 18 "zero?"
+leaf fn 19 "odd?"
+leaf fn 20 "even?"
+leaf fn 21 "vs.form-runtime/formCount"
+leaf fn 22 "vs.macros/-fnth"
+leaf fn 23 "vs.kernel-collections/reader_accum_push"
+leaf fn 24 "vs.form-runtime/isVector"
+leaf fn 25 "vs.form-runtime/isList"
+leaf fn 26 "vs.form-runtime/makeVector"
+inline vs.macros/-acc-into
+inline vs.macros/-acc0
+inline vs.macros/-make-vector
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

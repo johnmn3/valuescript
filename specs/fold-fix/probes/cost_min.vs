@@ -1,0 +1,42 @@
+(ns cost-min (:require [clojure.string :as str]))
+(def args (filter #(not= "--" %) *command-line-args*))
+(def file (first args))
+(defn parse-tenths [s]
+  (let [neg (= (first s) \-)
+        s (if neg (subs s 1) s)
+        dot (str/index-of s ".")
+        v (+ (* 10 (parse-long (subs s 0 dot))) (parse-long (subs s (inc dot))))]
+    (if neg (- v) v)))
+(defn parse-line [line]
+  (let [i (str/index-of line ";")]
+    [(subs line 0 i) (parse-tenths (subs line (inc i)))]))
+(defn add-row [acc [name t]]
+  (if-let [s (get acc name)]
+    (assoc! acc name [(min t (nth s 0)) (+ (nth s 1) t) (max t (nth s 2)) (inc (nth s 3))])
+    (assoc! acc name [t t t 1])))
+(defn fold-chunk [lines]
+  (persistent! (reduce add-row (transient {}) (map parse-line lines))))
+(defn ms [t0] (quot (- (System/nanoTime) t0) 1000000))
+(def text (wasi/path-read file))
+(def nbytes (count text))
+(def t3 (System/nanoTime))
+(def lines (str/split-lines text))
+(println "COST split-lines: ms" (ms t3) "n" (count lines))
+(def t4 (System/nanoTime))
+(def r2 (fold-chunk (first (partition-all 250000 lines))))
+(println "COST fold-chunk over the vector's first partition (250000 lines): ms" (ms t4) "stations" (count r2))
+(def t7 (System/nanoTime))
+(def n-pl (loop [i 0 acc 0] (if (< i 250000) (recur (inc i) (+ acc (nth (parse-line (nth lines i)) 1))) acc)))
+(println "COST parse-line x 250000 over the vector: ms" (ms t7) "sum" n-pl)
+(def t8 (System/nanoTime))
+(def n-sub (loop [i 0 acc 0] (if (< i 250000) (recur (inc i) (+ acc (count (subs (nth lines i) 1)))) acc)))
+(println "COST subs x 250000: ms" (ms t8) n-sub)
+(def t9 (System/nanoTime))
+(def n-vec (loop [i 0 acc 0] (if (< i 250000) (recur (inc i) (+ acc (count [i (nth lines i)]))) acc)))
+(println "COST a 2-vector x 250000: ms" (ms t9) n-vec)
+(def t10 (System/nanoTime))
+(def n-pl (loop [i 0 acc 0] (if (< i 250000) (recur (inc i) (+ acc (parse-long "12345"))) acc)))
+(println "COST parse-long x 250000: ms" (ms t10) n-pl)
+(def t11 (System/nanoTime))
+(def n-io (loop [i 0 acc 0] (if (< i 250000) (recur (inc i) (+ acc (str/index-of (nth lines i) ";"))) acc)))
+(println "COST index-of x 250000: ms" (ms t11) n-io)

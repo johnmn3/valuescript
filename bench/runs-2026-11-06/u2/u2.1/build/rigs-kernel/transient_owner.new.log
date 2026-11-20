@@ -1,0 +1,22 @@
+PASS m1 (i): the owner's 200 assoc! into its transient each answer t; count 250; t TRANSIENT; the source P untouched (count 50)  [count 250, TRANSIENT 1, P 50]
+PASS m1 (i): the root child (a node the transient's writes made) is TRANSIENT and its FLAGS low 16 bits are 0 (no edit id)  [child 10555024 TRANSIENT 1 flags 0x0]
+PASS m2 (ii): another thread's assoc! / persistent! / root take on a live transient each TRAP; the transient is unchanged  [    wasm trap: wasm `unreachable` instruction executed /     wasm trap: wasm `unreachable` instruction executed /     wasm trap: wasm `unreachable` instruction executed; count 250]
+PASS m3 (iii): publishing a live transient TRAPS -- an atom made with it (atom_alloc_root, atom_alloc) and a CAS installing it  [    wasm trap: wasm `unreachable` instruction executed /     wasm trap: wasm `unreachable` instruction executed /     wasm trap: wasm `unreachable` instruction executed; atom holds P: True]
+PASS m4 (iv): persistent! clears TRANSIENT on the root and its nodes; the CAS then installs it; the other thread reads it  [root 0 child 0 won 1 B count 250]
+PASS m5: assoc! on a persisted transient TRAPS (the guard: no longer TRANSIENT)  [    wasm trap: wasm `unreachable` instruction executed]
+PASS m6: dissoc!'s re-seal (hm_persistent done 0) keeps the root TRANSIENT and clears its nodes; a later assoc! works (count 71)  [root 1 child 0 count 71]
+PASS m7: a transient of a live transient TRAPS (two transients of one thread never reach each other's nodes)  [    wasm trap: wasm `unreachable` instruction executed]
+PASS m8: a freed transient root's block, handed out again, is not TRANSIENT (tl_forget clears bit 12)  [before 1, reused True after 1 allocations]
+PASS v1 (i): the owner's 40 conj! (tail, then the single-level spill) each answer t; the pad @+269 reads 0; t TRANSIENT  [pads {0} count 40]
+PASS v2 (ii): another thread's conj! / unmark (unguarded before) / persistent! on a live transient vector each TRAP; t unchanged  [    wasm trap: wasm `unreachable` instruction executed /     wasm trap: wasm `unreachable` instruction executed /     wasm trap: wasm `unreachable` instruction executed]
+PASS v3 (iii): an atom made with a live transient vector TRAPS  [    wasm trap: wasm `unreachable` instruction executed]
+PASS v4 (iv): persistent! clears TRANSIENT and retags T_VEC; the atom then takes it; every element reads back  [TRANSIENT 0 tag 0x12 publish trapped False read back True]
+PASS v5: conj! on a persisted transient vector TRAPS  [    wasm trap: wasm `unreachable` instruction executed]
+PASS l1: the owner's 2,100 linear pushes answer the same root; the pad @+269 reads 0 (no stamp); count 2,100  [pads {0} count 2100]
+PASS l2: another thread's linear conj onto the owner's root TRAPS; the count is unchanged  [    wasm trap: wasm `unreachable` instruction executed]
+PASS l3 BOUND: a root on a shared owner-0 page (an id-0 instance made it) passes another thread's guard (no one to attribute it to)  [trapped False ]
+PASS w1: each instance reads back the allocator id its host published (main 1, worker 2: mesh.mjs `id + 1`)
+PASS w2: two OS threads (ids 1, 2), each building its own transient from one shared map (2,000 assoc! each), persistent! and publish into its own atom -- no trap, both counts 2,050 read by both  [errors [None, None]]
+PASS w3: while the owner writes its live transient (1,000 assoc!), the other thread's write TRAPS and every owner write lands (count 1,050)  [owner writes 1000, other (True, '    wasm trap: wasm `unreachable` instruction executed'), count 1050]
+PASS w4 BOUND: two instances with no allocator id (0) are one identity -- the second's write to the first's transient does not trap
+KERNEL-TRANSIENT-OWNER: 21/21 PASS (kernel kernel.wasm)

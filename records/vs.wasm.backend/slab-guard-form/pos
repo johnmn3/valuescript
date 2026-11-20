@@ -2,40 +2,41 @@
 vs-pos 1 relative
 327 2 5 3 5 78
 342 2 5 34 5 73
-349 2 5 62 5 72 vs.wasm.backend/slab-end
-366 2 -72 9 -72 95 and
-393 2 -87 58 -87 105
-421 2 -88 42 -88 111
-472 2 -89 64 -89 132
-473 2 -87 58 -87 105
-475 2 -72 9 -72 95 and
-486 2 -96 13 -96 97 and
-495 2 -72 9 -72 95 and
-497 2 -89 36 -88 112
-499 2 -87 36 -87 108
-502 2 -89 36 -88 112
-503 2 -72 9 -72 95 and
-531 2 -86 9 -86 108 and
-536 2 -72 9 -72 95 and
-561 2 -92 96 -92 106 vs.wasm.backend/slab-end
-563 2 -115 62 -115 134
-565 2 -97 11 -96 98 or
-573 2 -92 96 -92 106 vs.wasm.backend/slab-end
-574 2 -72 9 -72 95 and
-579 2 -95 11 -95 54 or
-584 2 -72 9 -72 95 and
-604 2 -80 9 -80 97 and
-609 2 -72 9 -72 95 and
-668 2 5 62 5 72 vs.wasm.backend/slab-end
-674 2 -77 35 -77 55
-676 2 -75 60 -75 121
-686 2 -77 35 -77 55
-687 2 5 62 5 72 vs.wasm.backend/slab-end
-692 2 -75 35 -75 55
-697 2 -74 9 -74 96 and
-717 2 -73 11 -73 62 vs.wasm.backend/d-emit-stringlit-pred
-722 2 -77 60 -77 98
-743 2 5 62 5 72 vs.wasm.backend/slab-end
+349 2 -65 11 -65 86 vs.wasm.backend/d-emit-typekey-pred
+354 2 -88 42 -88 111
+366 2 -65 11 -65 86 vs.wasm.backend/d-emit-typekey-pred
+393 2 -89 36 -88 112
+403 2 -87 36 -87 108
+421 2 -87 58 -87 105
+426 2 -92 96 -92 106 vs.wasm.backend/slab-end
+446 2 -97 11 -96 98 or
+451 2 -95 11 -95 54 or
+458 2 -92 96 -92 106 vs.wasm.backend/slab-end
+473 2 -87 36 -87 108
+474 2 -89 36 -88 112
+475 2 -65 11 -65 86 vs.wasm.backend/d-emit-typekey-pred
+477 2 -73 11 -73 62 vs.wasm.backend/d-emit-stringlit-pred
+486 2 -77 60 -77 98
+497 2 -77 35 -77 55
+499 2 -80 9 -80 97 and
+502 2 -77 35 -77 55
+537 2 -74 9 -74 96 and
+541 2 -77 35 -77 55
+542 2 -73 11 -73 62 vs.wasm.backend/d-emit-stringlit-pred
+549 2 -84 14 -84 24
+579 2 -86 9 -86 108 and
+591 2 -84 14 -84 24
+635 2 -86 14 -86 24
+645 2 -84 14 -84 24
+662 2 -65 11 -65 86 vs.wasm.backend/d-emit-typekey-pred
+676 2 -89 64 -89 132
+678 2 -115 62 -115 134
+685 2 -65 11 -65 86 vs.wasm.backend/d-emit-typekey-pred
+753 2 -82 47 -82 90 or
+760 2 -65 11 -65 86 vs.wasm.backend/d-emit-typekey-pred
+777 2 -82 9 -82 91 and
+786 2 -65 11 -65 86 vs.wasm.backend/d-emit-typekey-pred
 794 2 5 34 5 73
 801 2 5 3 5 78
-812 0 0 0 0 0
+812 2 -75 60 -75 121
+816 0 0 0 0 0

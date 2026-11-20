@@ -1,0 +1,13 @@
++
+<
+=
+>
+form-count
+form-nth
+form-vector?
+nil?
+vs.analyzer/f1-join
+vs.analyzer/f1-kids-purity
+vs.analyzer/f1-purity
+vs.macros/add-binding-locals
+vs.macros/defn-core

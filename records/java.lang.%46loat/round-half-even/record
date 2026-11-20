@@ -1,0 +1,13 @@
+vs-record 1
+name java.lang.Float/round-half-even
+source src/java/lang/Float.vs
+span sha256:e0d66d04a4cf73b5c8dad85f310e1b034bd0a605209c93f3e216e184f1fefb8c 252
+order 1007073
+module fn fn.wasm sha256:4bf2e97708935d8369b0997357c75e660a0b71b73545a51dd316cd70db6beac3 1067 kind=1 arity=65
+leaf fn 0 "quot"
+leaf fn 1 "less-than"
+leaf fn 2 "values-not-equal"
+leaf fn 3 "rem"
+leaf fn 4 "values-equal"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

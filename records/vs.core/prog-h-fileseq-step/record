@@ -1,21 +1,22 @@
 vs-record 1
 name vs.core/prog-h-fileseq-step
 source src/vs/core.vs
-span sha256:f7f46dee212511384fb399b5d0f0b3865b3b81204c0b80732438be0638967b28 239
-module fn fn.wasm sha256:c11d92c4b08e95d679cf0cd25ebe361d22d8a9800e07871045c9ad5a1a9bdfbd 859 kind=1
-module clo-29809480f2fcc4b4 clo-29809480f2fcc4b4.wasm sha256:2141de09aab80e2c4be507d41377e7eee7d6ef936c682ad5009d9eb25ce06e5e 470 kind=1 cid=clo-29809480f2fcc4b4 capc=2 argc=0
-leaf fn 0 "vs.core/rt-nil?"
-leaf fn 1 "vs.core/rt-nil"
-leaf fn 2 "vs.core/prog--first"
-leaf fn 3 "identity"
-leaf fn 4 "clo-29809480f2fcc4b4"
-leaf fn 5 "vs.core/lazy-seq*"
-leaf fn 6 "vs.core/frame-create"
-leaf clo-29809480f2fcc4b4 0 "vs.core/prog-h-fileseq-children"
-leaf clo-29809480f2fcc4b4 1 "vs.core/prog--rest"
-leaf clo-29809480f2fcc4b4 2 "vs.core/prog-h-lzcat2"
-leaf clo-29809480f2fcc4b4 3 "vs.core/prog-h-fileseq-step"
+span sha256:96341cd33098a44b87278cdfe3323bf294198d588792761cbaf41afde54fea4c 261
+order 2989
+module fn fn.wasm sha256:43ee7d7176f44817be3a240376d6ece5a4788215368997c6e762e454687e43f4 894 kind=1
+module clo-49733a9e48aa9dc2 clo-49733a9e48aa9dc2.wasm sha256:ba021c2c83a2411e8e695dd9c871fbcc32e9fb1730def73b9e68724f1c83bb67 462 kind=1 cid=clo-49733a9e48aa9dc2 capc=2 argc=0
+leaf fn 0 "vs.core/prog--seq"
+leaf fn 1 "identity"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/prog--first"
+leaf fn 5 "clo-49733a9e48aa9dc2"
+leaf fn 6 "vs.core/lazy-seq*"
+leaf fn 7 "vs.core/frame-create"
+leaf clo-49733a9e48aa9dc2 0 "vs.core/prog-h-fileseq-children"
+leaf clo-49733a9e48aa9dc2 1 "vs.core/prog--rest"
+leaf clo-49733a9e48aa9dc2 2 "vs.core/prog--concat--2"
+leaf clo-49733a9e48aa9dc2 3 "vs.core/prog-h-fileseq-step"
 inline vs.core/lazy-cell
-inline vs.core/prog--concat--2
 layout value
-minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

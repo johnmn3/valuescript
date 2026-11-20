@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/vs-classify-wit-sig
 source src/vs/analyzer.vs
 span sha256:4688378441d86014232cd45ec0f0d5667832b56fa320d0cde6f637a28c5d46a2 7412
-module fn fn.wasm sha256:2ae17d12fd89c14978244abd0390928a8780723b00e779cbd8c77e61139de22a 15560 kind=1
+order 649
+module fn fn.wasm sha256:3948e60f93132355e74557617c475a0e3bc373984fcb5bd80d6816d710c24db8 15560 kind=1
 module clo-6dbb2043df79e266 clo-6dbb2043df79e266.wasm sha256:f98b91a1a82ecb0f6a9188fd83347292dda6c61cac59912fdd2906437455df11 1081 kind=1 cid=clo-6dbb2043df79e266 capc=0 argc=1
 module clo-c0ed40b5fbfa8c81 clo-c0ed40b5fbfa8c81.wasm sha256:b2a1e82c57fb748f0f62866780803d068b912b7468bb28138d60ff080238328b 367 kind=1 cid=clo-c0ed40b5fbfa8c81 capc=0 argc=1
 module clo-0b527051210df9a9 clo-0b527051210df9a9.wasm sha256:5fe8c0d7a87bb5b9069443d8e8030fc943675e2694cbc97303c677c2e6892f8a 367 kind=1 cid=clo-0b527051210df9a9 capc=0 argc=1
@@ -155,4 +156,4 @@ inline vs.analyzer/vs-is-wit-string
 inline vs.analyzer/vs-type-defs-by-name
 inline vs.analyzer/vs-wit-sig-unsupported
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

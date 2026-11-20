@@ -1,9 +1,9 @@
 +
 -
 <
+js/kr.runtime_deref
 vs.core/prog-h-ea-skip-hi
 vs.core/prog-h-ea-skip-lo
-vs.core/rt-atom-peek
 vs.core/rt-atom-write!
 vs.core/rt-nil
 vs.macros/defn-core

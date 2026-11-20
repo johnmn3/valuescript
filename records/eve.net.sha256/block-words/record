@@ -1,0 +1,29 @@
+vs-record 1
+name eve.net.sha256/block-words
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:e3e0f1b6d804941ab432be2aeec13bad55f9a9b303543260ef58d9dc9960f431 282
+module meta meta.wasm sha256:5a07de845e7c2c52946a427c5ce3fed45df5eb1ed9b598b76c2236626b73e37f 844 kind=0
+module fn fn.wasm sha256:d0a114fe4e0efd1936b445b9f4a96426d60b9b1c3558d0f1e478922731dca9ad 421 kind=1 arity=66
+leaf meta 0 "eve.net.sha256/block-words"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.sha256"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01block-words"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the 16 big-endian words of the 64-byte block at offset o of the padded message"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01m"
+leaf meta 12 "\x01o"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-a352628ffee57b54"
+leaf fn 1 "range"
+leaf fn 2 "mapv"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

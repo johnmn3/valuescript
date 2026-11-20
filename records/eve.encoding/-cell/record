@@ -1,0 +1,23 @@
+vs-record 1
+name eve.encoding/-cell
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:dd7eb4c744779b9b321f26625b92f3f857ec4ecc12ae2befd2aed23c175cb36b 32
+module value value.wasm sha256:633024130b6b5f130804e158653a85f65f434a3fe7792590e2d468a4199dd937 484 kind=2
+module meta meta.wasm sha256:c6671ea30e0389f9e08ea59904f33c38974ebde5a15c8a7f6220c434b711f9ec 684 kind=0
+leaf value 0 "eve.encoding/-cell"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.encoding/-cell"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-cell"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

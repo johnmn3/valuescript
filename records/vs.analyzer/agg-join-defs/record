@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/agg-join-defs
+source src/vs/analyzer.vs
+span sha256:48fb97aa38cc93b1cb85238754a38776578153c1e514f302a76f3a2a7fc212d9 307
+order 340
+module fn fn.wasm sha256:3920591292395c48b76ab53d0ea4eb58bffee6cf960865355fad93df34f177d1 978 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/make-vector"
+inline vs.analyzer/f1-acc-from
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

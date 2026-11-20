@@ -1,8 +1,9 @@
 vs-record 1
 name vs.jit.runtime-abi/wmulti-module-for
 source src/vs/jit/runtime_abi.vs
-span sha256:8df52c5bbf61d4e99e0a89e9adf87e5b14f196b92168786492335a7fe10090b6 6299
-module fn fn.wasm sha256:57889b4fda36f7756c117695bd85eda0c5cb1e7ad8658050a8e32c432d6f6297 8873 kind=1
+span sha256:7279bc30ca9dea7df6ac066b1dc899fe2a99557c7716f4bd00273df7415ee18f 6335
+order 169
+module fn fn.wasm sha256:4751f6dd956304a5c8aafca236833604b3e1afb323acc9ebfb32af467eaa7da9 8800 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/emit-gap"
@@ -45,11 +46,9 @@ leaf fn 38 "vs.jit.runtime-abi/wmulti-local-bytes"
 leaf fn 39 "vs.jit-wasm/wext-sc-local-bytes"
 leaf fn 40 "vs.jit-wasm/wuni-code-begin"
 leaf fn 41 "vs.jit.runtime-abi/arity-count"
-leaf fn 42 "cons"
-leaf fn 43 "seq-rest"
-leaf fn 44 "vs.jit.runtime-abi/wmulti-emit-arm"
-leaf fn 45 "vs.jit-wasm/wuni-code-end"
-leaf fn 46 "\x02:emitted"
+leaf fn 42 "vs.jit.runtime-abi/wmulti-emit-arm"
+leaf fn 43 "vs.jit-wasm/wuni-code-end"
+leaf fn 44 "\x02:emitted"
 inline vs.jit.runtime-abi/arity-count
 inline vs.jit.runtime-abi/arity-nth
 inline vs.jit.runtime-abi/frame-hold-legs
@@ -91,4 +90,4 @@ inline vs.jit.runtime-abi/wu-r1
 inline vs.jit.runtime-abi/wu-tr
 inline vs.jit.runtime-abi/wuni-arity-typeidx
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,25 @@
+vs-record 1
+name eve.set/set-kinds
+source vendor/eve/src/eve/set.cljc
+span sha256:84bfb4b4439ade3854bae048565b86b3911579aac16b62387ba38f9ccf5da87c 41
+module value value.wasm sha256:12489af75e3e6b0d07c0e0399d5e96eaa49bb1dd53b72effb862ed543b8a7580 601 kind=2
+module meta meta.wasm sha256:28a14b8f54cbdc98c585f8d849ec81e4654e2b0b6d380c2046c865d1cf9d93b7 682 kind=0
+leaf value 0 "eve.set/set-kinds"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-3aa1a7bb4aa5b3bc"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.set/set-kinds"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01set-kinds"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

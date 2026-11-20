@@ -1,0 +1,16 @@
+vs-record 1
+name vs.macros/-agg-barrier-value-ok?
+source src/vs/macros.vs
+span sha256:879ddc332f593673e0f3bb34b8cd2bd0b7eedd4e01a69e4255d7ca20084831ef 430
+order 518
+module fn fn.wasm sha256:fef32c4f258736a6792b9217f467983209e53e0e9234f92d44f11fd2af116c2a 2156 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "str"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "vs.macros/-agg-pure-roster"
+leaf fn 5 "vs.macros/-agg-defn-parts"
+inline vs.macros/-agg-defs-find
+inline vs.macros/-agg-in-strs?
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,9 @@
+kernel /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/krb/kernel.wasm
+PASS b1 tally_hold (U1_DERIVE clear, tl_hold_d) on a PSCR+FRGN run address traps  [premise True, got trap TrapCode.UNREACHABLE]
+PASS b2 tally_hold (U1_DERIVE set, tl_hold_d_u0) on a PSCR+FRGN run address traps  [premise True, got trap TrapCode.UNREACHABLE]
+PASS b3 tally_permanent on a PSCR+FRGN run address traps  [premise True, got trap TrapCode.UNREACHABLE]
+PASS b4 eve_region_bind on a PSCR+FRGN run address traps  [premise True, got trap TrapCode.UNREACHABLE]
+PASS b5 control: an FRGN-only run (no PSCR) keeps answering 0, never traps  [hold-d0=0 perm-d0=0 bind-d0=0 hold-d1=0 perm-d1=0 bind-d1=0]
+PASS b6 control: an address past the memory's size answers without a region-base out-of-bounds trap  [tally_hold-d0=ret 0; tally_hold-d0-odd=ret 0; tally_permanent-d0=ret 0; tally_permanent-d0-odd=ret 0; eve_region_bind-d0=ret 0; eve_region_bind-d0-odd=ret 0; tally_hold-d1-odd=ret 0; tally_permanent-d1-odd=ret 0; eve_region_bind-d1-odd=ret ]
+PASS globals_per_instance each mesh instance reads its own ThreadUnsafe_THW_PSCR_* globals  [thw_pscr_head start 0/0, after a write via instance 1: 12345/0]
+KERNEL-PSCR-BACKSTOP: 7/7 PASS (0 NOT-YET)

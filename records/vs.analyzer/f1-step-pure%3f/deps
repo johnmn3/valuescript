@@ -1,0 +1,5 @@
+=
+vs.analyzer/f1-arg-purity
+vs.analyzer/f1-fn-literal?
+vs.analyzer/f1-purity
+vs.macros/defn-core

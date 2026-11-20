@@ -1,0 +1,59 @@
+(println "REPL: cohost.boot loaded; boot! fn?" (fn? cohost.boot/boot!) "rewrite?" (fn? cohost.rewrite/rewrite) "shim publics" (count (ns-publics 'cohost.shim)))
+(defn forms-of [path]
+  (let [out (atom [])]
+    (cohost.adapter/read-forms (slurp path) (fn [f] (swap! out conj f)))
+    @out))
+(defn shim-refs [x acc]
+  (cond
+    (symbol? x) (if (= "cohost.shim" (namespace x)) (conj acc (name x)) acc)
+    (or (seq? x) (vector? x) (set? x)) (reduce (fn [a y] (shim-refs y a)) acc x)
+    (map? x) (reduce (fn [a [k v]] (shim-refs v (shim-refs k a))) acc x)
+    :else acc))
+(defn census [path from to]
+  (let [fs (forms-of path)
+        ctx (cohost.boot/make-ctx)
+        ls (cohost.policy/lists :vs (some? (cohost.adapter/chunks)))
+        known (:shim-names ctx)
+        gaps (atom #{})]
+    (println "CENSUS:" path "forms" from "-" (dec (min to (count fs))) "of" (count fs) "| shim names known:" (count known))
+    (doseq [i (range from (min to (count fs)))]
+      (let [form (nth fs i)
+            d (cohost.policy/decide form :vs ls)
+            refs (if (= :eval (:action d)) (shim-refs (cohost.rewrite/rewrite ctx form) #{}) #{})
+            ;; the codemod's hooks intern a dispatcher (dot$m), an instance test (is$C) or a cast (cast$C) the moment a
+            ;; form first needs one, so the shim's publics are read AFTER the rewrite: a name not there is a real gap
+            known (into known (cohost.adapter/ns-public-names 'cohost.shim))
+            missing (remove known refs)]
+        (swap! gaps into missing)
+        (println "CENSUS: form" i (:action d) (or (:name d) "-") (if (seq missing) (str "MISSING " (pr-str (sort missing))) ""))))
+    (println "CENSUS: gaps" (count @gaps) (pr-str (sort @gaps)))
+    @gaps))
+;; VS DEFECT (ledgered 11-07): a core fn VALUE of a name the template core does not carry (alter-meta!, a lib member)
+;; serves one arity in compiled code, so the adapter's default `(apply alter-meta! h f args)` throws past two args; the
+;; host's adapter row is a direct two-arity call (cohost patch 0009) — installed here too, so the boot runs on this module
+(swap! (var-get (var cohost.adapter/installed)) assoc :alter-var-meta! (fn [h f & args] (alter-meta! h (fn [m] (apply f m args)))))
+;; cohost patches 0017 / 0018 on this module (the boot runs on the prebuilt REPL module; a recorded boot must take the
+;; names 0018 takes): the VS host's :host-data? answers true, and the :vs policy override takes the numeric predicates
+;; and the seq verbs from the host — the same sets as src/cohost/policy.cljc and hosts/vs.vs on the vs-host branch
+(swap! (var-get (var cohost.adapter/installed)) assoc :host-data? (fn [_] true))
+(alter-var-root (var cohost.policy/host-overrides)
+  (fn [m] (assoc-in m [:vs :host] (set (quote [odd? even? zero? pos? neg? integer? number? seq first rest next cons count nth])))))
+;; cohost patch 0015 (interned-var as one lookup, not the whole ns-interns map: 79 ms a call MEASURED, probe-boot-cost2.log) —
+;; installed here too, so the boot runs on this module without a rebuild
+(swap! (var-get (var cohost.adapter/installed)) assoc :interned-var
+  (fn [ns-sym sym] (when (find-ns ns-sym) (let [v (ns-resolve ns-sym sym)] (when (and v (var? v) (= (str ns-sym) (str (:ns (meta v))))) v)))))
+;; the host's :special names (let loop fn — VS's own, no stock var) referred from the core into the bare boot ns before
+;; the stock forms are read, so a stock macro's syntax-quote resolves `fn to clojure.core/fn (cohost patch 0010 does this
+;; in boot-setup!; installed here too for this module)
+(let [inst (var-get (var cohost.adapter/installed)) orig (:ensure-bare-ns! @inst)]
+  (swap! inst assoc :ensure-bare-ns!
+         (fn [ns-sym] (let [r (orig ns-sym)] (cohost.adapter/with-ns ns-sym (fn [] (refer 'clojure.core :only '[let loop fn]))) r))))
+(defn boot-root [root]
+  (let [r (cohost.boot/boot! {:root root})]
+    (println "BOOT:" root (pr-str (select-keys r [:ok :replaced :host :native :skipped :error])))
+    (doseq [e (:entries r)] (when (= :error (:status e)) (println "BOOT: error" (pr-str e))))
+    (println "BOOT: rewrite-misses" (pr-str (:rewrite-misses r)))
+    r))
+(defn stock [form] (cohost.adapter/with-ns 'cohost.core (fn [] (eval form))))
+(defn check [label form] (println "CHECK:" label "=>" (pr-str (stock form))))
+(println "REPL: lib ready")

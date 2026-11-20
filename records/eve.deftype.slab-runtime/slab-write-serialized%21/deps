@@ -1,0 +1,15 @@
+clojure.core/alength
+clojure.core/merge
+eve.codec/encode-value
+eve.host/alength
+eve.slab-io/alloc!
+eve.slab-io/write-bytes!
+eve.slab-io/write-i32!
+list
+nil?
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

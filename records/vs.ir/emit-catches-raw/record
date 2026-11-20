@@ -2,6 +2,7 @@ vs-record 1
 name vs.ir/emit-catches-raw
 source src/vs/ir.vs
 span sha256:98a43a699f29b76a355cb5bb2a138c96e1a8df2accb09941517042f328e5fe2b 430
+order 89
 module fn fn.wasm sha256:302131a33670fd14a7b16a1bafcac8899793a338883b14af8610045c190aa0d0 1138 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.ir/reader-accum-new"
@@ -11,4 +12,4 @@ leaf fn 4 "vs.ir/reader-accum-push"
 leaf fn 5 "vs.reader/form-list-of"
 inline vs.ir/ir-refs-vec
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

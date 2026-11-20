@@ -1,0 +1,16 @@
+clojure.core/list
+clojure.core/merge
+clojure.core/with-meta
+deref
+eve.flat.chunk/batch-parts
+eve.flat.chunk/col-at
+eve.flat.chunk/shape-index
+get
+nth
+vs.core/num-neg?
+vs.core/prog-h-def-meta!
+vs.core/rt-field
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

@@ -1,0 +1,40 @@
+vanilla_main rc=0 wall=8s leash=420s vrows=23 gaps=0 peak=1553 out=1463300 loglines=34
+  firstV: V 0 409 1489
+  lastV:  V 22 2291 1553
+  receipt: 
+a1 rc=0 wall=8s leash=300s vrows=24 gaps=0 peak=1569 out=1469723 loglines=35
+  firstV: V 0 409 1489
+  lastV:  V 23 2291 1569
+  receipt: 
+a11 rc=0 wall=83s leash=600s vrows=428 gaps=0 peak=2721 out=3502774 loglines=439
+  firstV: V 0 47 1569
+  lastV:  V 429 2308 2721
+  receipt: 
+a2 rc=75 wall=80s leash=600s vrows=422 gaps=0 peak=2705 out=MISSING loglines=424
+  firstV: V 0 47 1569
+  lastV:  V 423 1346 2705
+  receipt: 
+a8 rc=0 wall=86s leash=600s vrows=429 gaps=0 peak=2721 out=3509264 loglines=440
+  firstV: V 0 47 1569
+  lastV:  V 430 2308 2721
+  receipt: 
+a9 rc=0 wall=8s leash=600s vrows=25 gaps=0 peak=1569 out=1477229 loglines=36
+  firstV: V 0 409 1489
+  lastV:  V 24 2291 1569
+  receipt: 
+a5 rc=75 wall=6s leash=300s vrows=17 gaps=0 peak=1553 out=MISSING loglines=19
+  firstV: V 0 409 1489
+  lastV:  V 16 686 1553
+  receipt: 
+a6 rc=0 wall=13s leash=600s vrows=79 gaps=0 peak=1649 out=2611407 loglines=90
+  firstV: V 0 47 1505
+  lastV:  V 79 1326 1649
+  receipt: 
+a3 rc=0 wall=85s leash=600s vrows=429 gaps=0 peak=2721 out=3496602 loglines=440
+  firstV: V 0 47 1569
+  lastV:  V 430 370 2721
+  receipt: 
+hand_vanilla3 rc=0 wall=86s leash=900s vrows=433 gaps=0 peak=2737 out=3510461 loglines=444
+  firstV: V 0 47 1569
+  lastV:  V 434 2396 2737
+  receipt: 

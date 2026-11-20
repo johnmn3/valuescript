@@ -1,0 +1,41 @@
+vs-record 1
+name vs.macros/-agg-walk
+source src/vs/macros.vs
+span sha256:9f2e701cef91d85372f7cdfd65e29c9ccb1bccfe1c19b353043bdbf1c595498b 3558
+order 528
+module fn fn.wasm sha256:6d3438f5ba0d89b92a1a69656d98786d96d02224aeaba99df40046a7faa2f70b 15363 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.form-runtime/formCount"
+leaf fn 3 "clojure.core"
+leaf fn 4 "vs.macros/-strict-eq"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.macros/-agg-skip-head?"
+leaf fn 7 "vs.macros/-agg-st7"
+leaf fn 8 "vs.kernel-collections/reader_accum_new"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.form-runtime/isVector"
+leaf fn 11 "vs.form-runtime/makeVector"
+leaf fn 12 "persistent!"
+leaf fn 13 "reduce"
+leaf fn 14 "vs.macros/-agg-core-ok?"
+leaf fn 15 "vs.macros/-agg-try-site"
+leaf fn 16 "go"
+leaf fn 17 "vs.macros/-kw-is?"
+leaf fn 18 "vs.macros/-agg-poison-head?"
+leaf fn 19 "vs.macros/-agg-form-locals"
+leaf fn 20 "vs.macros/-agg-walk"
+leaf fn 21 "vs.form-runtime/makeList"
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-agg-head-any
+inline vs.macros/-agg-head-core-ok?
+inline vs.macros/-agg-in-strs?
+inline vs.macros/-agg-st-set6
+inline vs.macros/-make-list
+inline vs.macros/-make-vector
+inline vs.macros/-val-eq
+inline vs.macros/-vec2
+inline vs.macros/-vec3
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

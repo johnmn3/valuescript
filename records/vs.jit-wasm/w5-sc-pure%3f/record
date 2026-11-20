@@ -1,8 +1,9 @@
 vs-record 1
 name vs.jit-wasm/w5-sc-pure?
 source src/vs/jit_wasm.vs
-span sha256:91d7149ca064461c38e9bc8434494fa3bc9b5ee4db0df13500db08f276691891 1258
-module fn fn.wasm sha256:7b61ce8b397dc50245831915d699d0f63407edd260b616f14b30ca5647031631 4384 kind=1
+span sha256:e46cdf7285780a59f4bb563a213627cdbc2eb49a6eeabfec6e74bf015a297e31 1328
+order 680
+module fn fn.wasm sha256:043afa7d25c453ea246544387bd062f53fbf870b3074f8a0241e7ddef769d93b 3830 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "test"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -11,20 +12,16 @@ leaf fn 4 "then"
 leaf fn 5 "else"
 leaf fn 6 "forms"
 leaf fn 7 "vs.jit-wasm/ir-count"
-leaf fn 8 "vs.jit-wasm/uni-callee-name"
-leaf fn 9 "vs.jit-wasm/w5-rung-opname"
-leaf fn 10 "greater-than"
-leaf fn 11 "less-than"
-leaf fn 12 "greater-or-equal"
-leaf fn 13 "less-or-equal"
-leaf fn 14 "vs.jit-wasm/w5-ah-numeric-callee?"
-leaf fn 15 "vs.jit-wasm/w5-rung-mt"
-leaf fn 16 "vs.jit-wasm/w5-rung-test?"
-leaf fn 17 "args"
-leaf fn 18 "vs.jit-wasm/w5-sc-elide?"
-leaf fn 19 "vs.jit-wasm/-ir-node-block?"
-leaf fn 20 "vs.jit-wasm/-ir-slab-get"
-leaf fn 21 "vs.jit-wasm/w5-recur-arg"
+leaf fn 8 "vs.jit-wasm/w5-sc-numeric-call?"
+leaf fn 9 "vs.jit-wasm/w5-rung-mt"
+leaf fn 10 "vs.jit-wasm/w5-rung-test?"
+leaf fn 11 "args"
+leaf fn 12 "identity"
+leaf fn 13 "vs.jit-wasm/w5-sc-mem-pure?"
+leaf fn 14 "vs.jit-wasm/w5-sc-elide?"
+leaf fn 15 "vs.jit-wasm/-ir-node-block?"
+leaf fn 16 "vs.jit-wasm/-ir-slab-get"
+leaf fn 17 "vs.jit-wasm/w5-recur-arg"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
@@ -33,7 +30,6 @@ inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-test
 inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/recur-argc
-inline vs.jit-wasm/w5-sc-numeric-call?
 inline vs.jit-wasm/w5-sc-rung-call?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,eb7cddae7f9d371a003a3e6f7464f610d9aa6702648e95e90bfcc6aba5e62396,91ddfe810d26557ccb3a8f792e8a6fb433b2df40f2a0455edb4010cf4ca79274
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

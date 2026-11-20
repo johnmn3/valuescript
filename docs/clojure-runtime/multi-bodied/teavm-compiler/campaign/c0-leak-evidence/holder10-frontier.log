@@ -1,7 +1,0 @@
-FRONTIER START 23:26 ET load=2.85 3.50 3.44 5/472 23839
-loop-chunk 48MB rep1 exit=0 ROW loop-chunk 475.0 value 500000500000
-loop-chunk 48MB rep2 exit=0 ROW loop-chunk 200.8 value 500000500000
-loop-chunk 48MB rep3 exit=0 ROW loop-chunk 149.0 value 500000500000
-loop-chunk 48MB census run exit=0 ROW loop-chunk 170.0 value 500000500000
-loop-chunk 48MB census: NO SNAPSHOT
-FRONTIER DONE 23:26 ET

@@ -1,0 +1,38 @@
+vs-record 1
+name eve.net.bignum/from-int
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:16e558c22ddb85a0c0b96062968a87b31012aeb7a7f70bc4d73b8a59c46eda30 149
+module meta meta.wasm sha256:c79c87fb9684fd6ca07a930d37057a74e1d31f2415500c86b5753cad2c63f103 729 kind=0
+module fn fn.wasm sha256:e7baf19548156c4dfd4fa46a0d97907216cfcc3cde4a0a9b3a303c9b7e6c5e7f 1747 kind=1 arity=65
+leaf meta 0 "eve.net.bignum/from-int"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bignum"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01from-int"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a non-negative integer below 2^53"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01n"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-zero?"
+leaf fn 1 "eve.net.bignum/BASE"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-quot"
+leaf fn 4 "vs.core/num-mod"
+leaf fn 5 "conj"
+leaf fn 6 "vs.core/rt-supersede"
+leaf fn 7 "vector?"
+leaf fn 8 "into"
+leaf fn 9 "vec"
+leaf fn 10 "seq"
+leaf fn 11 "peek"
+leaf fn 12 "pop"
+inline eve.net.bignum/norm
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

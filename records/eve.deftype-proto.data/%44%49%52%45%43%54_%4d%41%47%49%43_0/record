@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.data/DIRECT_MAGIC_0
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:047f4b8109417695606f84f2999c8c1c38db6aaa05000010e57932a203d44c08 33
+module value value.wasm sha256:3850a0c67af869c7814eb844d68556e31c556bf56ad153c8ffb3aef00e801dd7 476 kind=2
+module meta meta.wasm sha256:179422974e08e792fc85c30bd287fc4848df5447fae84f2c5c046d8c6e38a74b 720 kind=0
+leaf value 0 "eve.deftype-proto.data/DIRECT_MAGIC_0"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/DIRECT_MAGIC_0"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01DIRECT_MAGIC_0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

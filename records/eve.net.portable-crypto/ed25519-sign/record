@@ -1,0 +1,26 @@
+vs-record 1
+name eve.net.portable-crypto/ed25519-sign
+source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
+span sha256:5aa54c8eb5dfe7f9fa0c9b3181701a2dcdf1775707be1f4a4810e229e2e60b8f 137
+module meta meta.wasm sha256:0e2c87f844102feefd7ac537099b6a86d9b655acd129deb335043f4445711d1c 827 kind=0
+module fn fn.wasm sha256:a13675c4b7cedaab271c6c325e4d4d15830e4f50f93fc468741ee67b6b74f0bd 353 kind=1 arity=66
+leaf meta 0 "eve.net.portable-crypto/ed25519-sign"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.portable-crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ed25519-sign"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the 64-byte signature of the message under a 32-byte secret seed (RFC 8032 \xc2\xa75.1.6)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01seed"
+leaf meta 12 "\x01msg"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.ed25519/sign"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

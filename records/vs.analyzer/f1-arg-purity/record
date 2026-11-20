@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/f1-arg-purity
+source src/vs/analyzer.vs
+span sha256:3b5d32ba6af5c1d2715b3b87887f7f512f852cac8e6bbaeabf0a176161d4a978 671
+order 272
+module fn fn.wasm sha256:b3a5f827b5ea3e259a89e4418fecfdd7cef5808f7ddaacf0bea34050c2a87320 3401 kind=1
+leaf fn 0 "pure"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "values-equal"
+leaf fn 4 "--vs-redef/"
+leaf fn 5 "str"
+leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 7 "unknown"
+leaf fn 8 "vs.analyzer/f1-qname"
+leaf fn 9 "vs.analyzer/f1-qverdict"
+leaf fn 10 "fn"
+leaf fn 11 "vs.analyzer/f1-core-head?"
+leaf fn 12 "fn*"
+leaf fn 13 "vs.analyzer/f1-purity"
+leaf fn 14 "vs.analyzer/form-set?"
+leaf fn 15 "vs.analyzer/f1-fn-builder?"
+leaf fn 16 "vs.analyzer/f1-arg-purity"
+leaf fn 17 "vs.macros/purity-join"
+leaf fn 18 "impure"
+inline vs.analyzer/f1-fn-literal?
+inline vs.analyzer/f1-kids-purity
+inline vs.analyzer/f1-local?
+layout value
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

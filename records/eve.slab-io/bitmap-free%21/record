@@ -1,0 +1,40 @@
+vs-record 1
+name eve.slab-io/bitmap-free!
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:fe9223637fa9d853282be21dbfd8700cc3ce64ce258b9a48dbccfa7ea908a2f3 481
+module meta meta.wasm sha256:eaca691e209cac2932db3588ee406a2cd35f137a320ea7555dfddc86910a921c 799 kind=0
+module fn fn.wasm sha256:b2d44ec87f966d3ab97c5787ce61c003d444696c5d04e94c00f428d5dcb43c6f 2118 kind=1 arity=67
+leaf meta 0 "eve.slab-io/bitmap-free!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bitmap-free!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "bit cleared 1 -> 0: true, or false when it was clear already."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01r"
+leaf meta 12 "\x01bm-off"
+leaf meta 13 "\x01bit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "eve.mem/imr-bitmap-free!"
+leaf fn 5 "vs.core/num-ushr"
+leaf fn 6 "vs.core/num-band"
+leaf fn 7 "vs.core/num-shl"
+leaf fn 8 "mmap/load-i32"
+leaf fn 9 "vs.core/num-bnot"
+leaf fn 10 "vs.core/num-uint"
+leaf fn 11 "mmap/cas-i32!"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.core/num-zero?"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

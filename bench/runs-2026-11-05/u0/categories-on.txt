@@ -1,0 +1,9 @@
+ 38.14%  tally (tl_*, tally_*)
+ 16.80%  allocator / pages / bitmap / free
+ 16.10%  other
+ 12.90%  sha256 (block seal / canonical hash)
+  8.25%  program + vs.core
+  5.48%  collections (vec/hamt/slot)
+  2.30%  keystream (eek pool, ks_*)
+  0.03%  debug trace (w7dbg)
+other top: [('2025:?', 4.3), ('2881:?', 1.48), ('105:kernel:fl_push', 0.56), ('524:kernel:rt_root_tag', 0.39), ('3194:?', 0.32), ('2898:?', 0.32), ('362:kernel:_seq_tier1_bits', 0.32), ('2049:?', 0.28), ('2048:?', 0.25), ('1479:?', 0.25), ('2390:?', 0.23), ('182:kernel:extcid_digest_equal', 0.23)]

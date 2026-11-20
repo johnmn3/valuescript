@@ -1,0 +1,10 @@
+vs-record 1
+name clo-fec431428bf7e677
+source src/vs/net/bytes.vs
+span sha256:53214e7d58d268f2f2ed4e7d164d5763668556fc9e10d9865d8393aa74d4399e 267
+order 1010945
+module clo-fec431428bf7e677 clo-fec431428bf7e677.wasm sha256:88349d8606038dc6b471d2e2ce81ed33a07e7f60b01b9093472e48ec58728879 693 kind=1 cid=clo-fec431428bf7e677 capc=2 argc=1 arity=67
+leaf clo-fec431428bf7e677 0 "vs.net.bytes/at"
+leaf clo-fec431428bf7e677 1 "vs.core/rt-byte"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,6 @@
+vs.compiler-utils/pair
+vs.jit-wasm/w5-rung-mt
+vs.macros/defn-core
+vs.wasm.backend/d-box-rung
+vs.wasm.backend/d-emit-rung
+vs.wasm.backend/host-type

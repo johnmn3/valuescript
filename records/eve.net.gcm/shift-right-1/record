@@ -1,0 +1,28 @@
+vs-record 1
+name eve.net.gcm/shift-right-1
+source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
+span sha256:b2aae630c5fd1fe1a94ea02c4ec7c52f15c78841cc6a2c9bac37c39351a30f18 197
+module meta meta.wasm sha256:c286f64e8f73ea8508a020d22772b4488225b79932ebf21f45cfd34701c177b7 816 kind=0
+module fn fn.wasm sha256:4ba79a8a8afccdf1a543a396504a5df7f9a25bda1f45009c6142e2f6930bb85c 433 kind=1 arity=65
+leaf meta 0 "eve.net.gcm/shift-right-1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.gcm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01shift-right-1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a 16-byte block as a 128-bit big-endian value, shifted right one bit"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-5dc323e05d146288"
+leaf fn 1 "range"
+leaf fn 2 "mapv"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

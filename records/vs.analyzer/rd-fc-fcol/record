@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/rd-fc-fcol
+source src/vs/analyzer.vs
+span sha256:d9fef53bf6749eb98d523e07eec538b49468fb9728fa29811a28bd53d27fb98b 1017
+order 539
+module fn fn.wasm sha256:35e8c7b172a9759b973d04e95fa557764420b6a53a484fb9d8d0341460cda11e 3960 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.reader/keyword-ns"
+leaf fn 4 "name"
+leaf fn 5 ".-"
+leaf fn 6 "vs.analyzer/f1-qname"
+leaf fn 7 "clojure.core/get"
+inline vs.analyzer/f6-direct-is-sym?
+inline vs.analyzer/rd-fc-qh
+layout value
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

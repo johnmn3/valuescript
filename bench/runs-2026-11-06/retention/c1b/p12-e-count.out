@@ -1,0 +1,4 @@
+SNAP split regions 62 live-bytes 11538708 live (0 0 0 9686 52516 262 6 1672 78 46 34 29 1731 46 34)
+SNAP after-e-count regions 68 live-bytes 12346996 live (0 0 0 9691 63496 611 6 1769 80 46 36 29 1731 46 34)
+SNAP next-form regions 68 live-bytes 12349620 live (0 0 0 9693 63497 613 6 1772 80 46 35 30 1731 46 34)
+RESULT e-count 50000

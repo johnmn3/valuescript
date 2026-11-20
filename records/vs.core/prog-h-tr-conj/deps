@@ -19,5 +19,5 @@ vs.core/rt-seqkind
 vs.core/rt-seqn
 vs.core/rt-set?
 vs.core/rt-transient-assoc
-vs.core/rt-vcount
 vs.macros/defn-core
+vs.macros/or-core

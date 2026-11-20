@@ -1,0 +1,21 @@
+(in-ns (quote vs.core))
+
+(in-ns (quote vs.core))
+(declare rt-unit-begin rt-unit-end rt-unit-end-hold rt-take rt-call2 rt-nano-time rt-num)
+(str "decl")
+
+(in-ns (quote vs.core))
+(defn k7-plain [f init n] (loop [i 0 acc init] (if (< i n) (recur (+ i 1) (rt-call2 f acc i)) acc)))
+(str (k7-plain (fn [a x] (+ a x)) 0 100))
+
+(in-ns (quote vs.core))
+(defn k7-sc [f init n c] (loop [i 0 acc init] (if (< i n) (let [lim (if (< (+ i c) n) (+ i c) n) m (rt-unit-begin) r (loop [j i a acc] (if (< j lim) (recur (+ j 1) (rt-call2 f a j)) a))] (rt-unit-end-hold m r) (recur lim (rt-take r))) acc)))
+(defn k7-tc [n c] (let [t0 (rt-num (rt-nano-time)) r (k7-sc (fn [a x] (+ a x)) 0 n c) t1 (rt-num (rt-nano-time))] (str r " " (quot (- t1 t0) 1000) "us")))
+(str (k7-tc 1000 32))
+
+(in-ns (quote vs.core))
+(defn k7-tp [n] (let [t0 (rt-num (rt-nano-time)) r (k7-plain (fn [a x] (+ a x)) 0 n) t1 (rt-num (rt-nano-time))] (str r " " (quot (- t1 t0) 1000) "us")))
+(str (k7-tp 1000))
+
+(in-ns (quote vs.core))
+(str "c32 " (k7-tc 100000 32) " c256 " (k7-tc 100000 256) " c1024 " (k7-tc 100000 1024) " c4096 " (k7-tc 100000 4096) " c32768 " (k7-tc 100000 32768) " plain " (k7-tp 100000))

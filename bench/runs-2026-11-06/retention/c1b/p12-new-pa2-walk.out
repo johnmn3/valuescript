@@ -1,0 +1,4 @@
+SNAP split regions 62 live-bytes 11525684 live (0 0 0 9679 52442 262 6 1658 78 46 34 29 1731 46 34)
+SNAP after-new-pa2-walk regions 68 live-bytes 13799348 live (0 0 0 9687 85298 1233 6 1730 80 46 36 29 1731 46 34)
+SNAP next-form regions 68 live-bytes 13801460 live (0 0 0 9689 85299 1235 6 1733 80 46 36 29 1731 46 34)
+RESULT new-pa2-walk 50000

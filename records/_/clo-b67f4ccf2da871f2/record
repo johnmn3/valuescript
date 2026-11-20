@@ -1,0 +1,9 @@
+vs-record 1
+name clo-b67f4ccf2da871f2
+source src/clojure/lang/Util.vs
+span sha256:0f9cbc828b2bb24bb90edde0cadbc2aac59533bb9ac6dbfdde89bcd86dafb889 111
+order 1
+module clo-b67f4ccf2da871f2 clo-b67f4ccf2da871f2.wasm sha256:c787fb435344bbf2919dd5a9ed4b65bf32b0daf9350719c18cf46db0e97c1fc4 456 kind=1 cid=clo-b67f4ccf2da871f2 capc=0 argc=1 arity=65
+leaf clo-b67f4ccf2da871f2 0 "clojure.lang.Util/java-hash"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

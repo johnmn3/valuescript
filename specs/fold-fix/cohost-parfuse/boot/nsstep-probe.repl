@@ -1,0 +1,15 @@
+;; nsstep-probe.repl — cohost.boot/ns!'s steps one at a time on the booted core ("Don't know how to create ISeq from:
+;; clojure.lang.Keyword" in every ns form cohost's loader evaluates). Private fns are reached through var-get (the session
+;; does not call a Var as a fn: "#'cohost.boot/ns! cannot be called as a function")
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/cp-lib.repl")
+(def r (boot-root "/wt/cohost-main/resources/cohost/clojure-1.12.0" {}))
+(defn step [label thunk] (try (println "STEP" label "=>" (pr-str (thunk))) (catch Throwable e (println "STEP" label "THREW" (ex-message e)))))
+(defn src [s] (cohost.boot/eval-str s {:session? false}))
+(step "ns exclude" (fn [] (src "(ns bq5 (:refer-clojure :exclude [replace]))")))
+(step "ns import" (fn [] (src "(ns bq6 (:import (java.util.regex Pattern Matcher)))")))
+(step "ns require set" (fn [] (src "(ns bq7 (:require [clojure.set :as s]))")))
+(step "require form set" (fn [] (src "(require '[clojure.set :as s2])")))
+(step "refer-core! {}" (fn [] ((var-get #'cohost.boot/refer-core!) 'bq1 {})))
+(step "import! Matcher" (fn [] ((var-get #'cohost.boot/import!) 'bq1 '((java.util.regex Pattern Matcher)))))
+(step "require! str" (fn [] ((var-get #'cohost.boot/require!) 'bq1 '([clojure.string :as str]) false)))
+(println "STAGE nsstep done")

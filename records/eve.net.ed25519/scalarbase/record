@@ -1,0 +1,30 @@
+vs-record 1
+name eve.net.ed25519/scalarbase
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:7c32254662e9dd65715141e76f480736f62f2f423870d9545f26b3b374247158 68
+module meta meta.wasm sha256:94e71c217834e618dffbf0809747da6d57aca9c9ba663a2333aeb448d7c819bf 706 kind=0
+module fn fn.wasm sha256:7993abbb573e9e64c3af4cb8370b23eff3263e0297aae5d890f3504fc37b0327 518 kind=1 arity=65
+leaf meta 0 "eve.net.ed25519/scalarbase"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01scalarbase"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[s]B"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.ed25519/BX"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.net.ed25519/BY"
+leaf fn 3 "eve.net.ed25519/gf1"
+leaf fn 4 "eve.net.ed25519/fmul"
+leaf fn 5 "eve.net.ed25519/scalarmult"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

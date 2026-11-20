@@ -1,0 +1,22 @@
+vs-record 1
+name eve.digest/FLAG_HASH
+source vendor/eve/src/eve/digest.cljc
+span sha256:9964111a196f21de23c5da9281c52a078fff6543b7b6b2c327b860012163c975 25
+module value value.wasm sha256:270daaae9a49ea5c9f05273c8aa4bd3f61d31ceb42540c4f6149e03220c63605 458 kind=2
+module meta meta.wasm sha256:55b1a8149e579570e32d73116a97e6849515b22062cdfa4bfd98a6dd4c142ee5 686 kind=0
+leaf value 0 "eve.digest/FLAG_HASH"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.digest/FLAG_HASH"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.digest"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01FLAG_HASH"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

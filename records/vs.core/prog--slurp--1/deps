@@ -1,0 +1,10 @@
+=
+vs.core/deferred-text-of
+vs.core/prog--str--1
+vs.core/prog--str--2
+vs.core/prog--str--4
+vs.core/prog-h-throwable
+vs.core/rt-nil?
+vs.core/rt-num?
+vs.macros/defn-core
+wasi/path-read

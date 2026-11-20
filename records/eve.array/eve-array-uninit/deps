@@ -1,0 +1,11 @@
+clojure.core/merge
+eve.array/alloc-eve-region
+eve.array/default-sio
+eve.array/make-eve-array-instance
+eve.array/type-kw->subtype
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

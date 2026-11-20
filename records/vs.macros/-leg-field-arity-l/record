@@ -1,8 +1,9 @@
 vs-record 1
 name vs.macros/-leg-field-arity-l
 source src/vs/macros.vs
-span sha256:3d996166d0a2edc38f6e5e9160f3488dd2779f113db6588b8c59446b1e70d54f 1450
-module fn fn.wasm sha256:961a0a9464b5f4c175b69c0f518a6a1c634113b51cc88976bd71b67c199dbc5a 5818 kind=1
+span sha256:b80b3f02cf1b15a102db84a07ad9fbd91a22aa29341d3bca224b5fcba4aad7fc 1972
+order 199
+module fn fn.wasm sha256:46d64f0d083cf8b1600787713045427c361d5a85b95060032fa76e20e43cc58e 5728 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/-tail-of"
 leaf fn 2 "vs.form-runtime/formCount"
@@ -21,16 +22,13 @@ leaf fn 14 "vs.reader-host/keyword"
 leaf fn 15 "vs.form-runtime/isList"
 leaf fn 16 "vs.form-runtime/makeList"
 leaf fn 17 "rt-field"
-leaf fn 18 "get"
-leaf fn 19 "clojure.core"
-leaf fn 20 "let"
-leaf fn 21 "vs.form-runtime/makeVector"
+leaf fn 18 "let"
+leaf fn 19 "vs.form-runtime/makeVector"
 inline vs.macros/-acc-into
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-acc2
 inline vs.macros/-acc5
-inline vs.macros/-core-sym
 inline vs.macros/-kw
 inline vs.macros/-leg-in?
 inline vs.macros/-list2
@@ -39,4 +37,4 @@ inline vs.macros/-make-list
 inline vs.macros/-make-vector
 inline vs.macros/-sym
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

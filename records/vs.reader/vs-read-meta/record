@@ -2,6 +2,7 @@ vs-record 1
 name vs.reader/vs-read-meta
 source src/vs/reader.vs
 span sha256:ccc67c9e0f548c29fc135b9bcdbf20d20fbcdb2e78098eb3fbbc2dcc3d8d41f0 384
+order 32
 module fn fn.wasm sha256:4d50ec6b5bbd558bf180a33761f53700d2fd3140398e7d0b876a5cd192f689db 998 kind=1
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/vs-skip-whitespace"
@@ -12,4 +13,4 @@ leaf fn 5 "vs.reader/meta-kw-true"
 leaf fn 6 "vs.reader/meta-tag"
 leaf fn 7 "vs.reader/__vs-attachMeta"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,6b17a632f77a9664b5b3817ca208e91916ebfcc5472e8dff2ecdf4ac1656009d,ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246,6235484725410fbe12e78ee476acb51aa05f2a902ff58b20d8c43482ba8643d3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

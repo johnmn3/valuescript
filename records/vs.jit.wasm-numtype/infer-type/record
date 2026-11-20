@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.wasm-numtype/infer-type
 source src/vs/jit/wasm_numtype.vs
 span sha256:0da693fd12400ff0a30eb7e673442c36fcdee1813bee7bd35f4608f0ce248876 373
+order 29
 module fn fn.wasm sha256:be18b963aa3d9e3a46ae055d1fecc2fc7e2dcd00bf5b0f847ba4750c7afa4483 1151 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:literal"
@@ -20,4 +21,4 @@ leaf fn 13 "\x02:unknown"
 inline vs.jit.wasm-numtype/localref-sym
 inline vs.jit.wasm-numtype/node-tag
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

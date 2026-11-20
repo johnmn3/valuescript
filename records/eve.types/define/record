@@ -1,0 +1,44 @@
+vs-record 1
+name eve.types/define
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:b017051c46b0e789156a3ce2b9280916d84ea6f85b223602c18845ab1e092278 83
+module meta meta.wasm sha256:c6601620c8efddea06b65e4ec5b80fce18dd932e80e6412254945438782cae9f 738 kind=0
+module fn fn.wasm sha256:6636cdb59a89da016674aa9c498c6908d71582f15e0353071736578c25edabde 556 kind=1 arity=67
+module clo-d2a15395fbc5e4d8 clo-d2a15395fbc5e4d8.wasm sha256:dfc301eb47cb8429f62ef000ba6e9be63151ce68b0abc50675493882953eb457 454 kind=1 cid=clo-d2a15395fbc5e4d8 capc=0 argc=1 arity=65
+module clo-4b18c80483d3a6ae clo-4b18c80483d3a6ae.wasm sha256:44379e1377a41ae1bbd2076351ea05b0efcc9dd8ca4d56e49a3c7294615fefdb 890 kind=1 cid=clo-4b18c80483d3a6ae capc=0 argc=1 arity=65
+module clo-9cf5391103baf3c8 clo-9cf5391103baf3c8.wasm sha256:c24be733b2366bfdf21c0c1884c489c0d1a72f138c9b8d7be4bbacae762ac0f8 474 kind=1 cid=clo-9cf5391103baf3c8 capc=1 argc=1 arity=66
+leaf meta 0 "eve.types/define"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.types"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01define"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01type-name"
+leaf meta 10 "\x01fields"
+leaf meta 11 "\x01forms"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01deftype"
+leaf fn 1 "list"
+leaf fn 2 "concat"
+leaf fn 3 "seq"
+leaf clo-d2a15395fbc5e4d8 0 "\x02:name"
+leaf clo-d2a15395fbc5e4d8 1 "get"
+leaf clo-4b18c80483d3a6ae 0 "\x01IPrintWithWriter"
+leaf clo-4b18c80483d3a6ae 1 "\x02:protocol"
+leaf clo-4b18c80483d3a6ae 2 "get"
+leaf clo-4b18c80483d3a6ae 3 "symbol?"
+leaf clo-4b18c80483d3a6ae 4 "cljs.core"
+leaf clo-4b18c80483d3a6ae 5 "namespace"
+leaf clo-4b18c80483d3a6ae 6 "vs.core/num-equals"
+leaf clo-4b18c80483d3a6ae 7 "name"
+leaf clo-4b18c80483d3a6ae 8 "symbol"
+leaf clo-9cf5391103baf3c8 0 "identical?"
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,9 +1,3 @@
-+
-<
 =
-vs.core/prog-h-hof-stages
-vs.core/rt-seqat
-vs.core/rt-seqn
-vs.core/rt-xf-kind
-vs.core/rt-xf?
+vs.core/prog-h-xf-recipe
 vs.macros/defn-core

@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/-leg-arities-onto
 source src/vs/macros.vs
 span sha256:1833627384b565038c6fff337746f54117028dc81842b306cb7c82c70388f559 164
+order 202
 module fn fn.wasm sha256:dffcaea02bed44d71db9f2906ff43af998318a8569b8493def5946b04857b2ff 1411 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/isVector"
@@ -15,4 +16,4 @@ inline vs.macros/-acc-onto
 inline vs.macros/-acc-push
 inline vs.macros/-make-list
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

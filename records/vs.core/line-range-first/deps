@@ -1,0 +1,6 @@
+<
+vs.core/line-range-eol
+vs.core/line-range-line
+vs.core/rt-nil
+vs.core/rt-struct-get
+vs.macros/defn-core

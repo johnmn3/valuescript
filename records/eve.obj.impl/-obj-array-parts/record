@@ -1,0 +1,11 @@
+vs-record 1
+name eve.obj.impl/-obj-array-parts
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:af80d1fd7576d272ae514db027cc72205453dfede9f3a9f26641d671af63d98d 77
+order 1010455
+module fn fn.wasm sha256:441de7b250b7f3ff7e36709ca0ab14c07105720adbefac652fa0c4b7309596b5 430 kind=1 arity=65
+leaf fn 0 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

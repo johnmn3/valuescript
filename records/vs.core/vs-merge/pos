@@ -14,7 +14,7 @@ vs-pos 1 relative
 741 2 16 22 16 35 vs.core/map-arg?
 1036 2 16 17 17 56 and
 1122 2 17 44 17 52
-1128 2 -68 17 -68 35 vs.core/all-map-or-nil?
+1128 2 17 22 17 55 vs.core/all-map-or-nil?
 1913 2 16 17 17 56 and
 1997 2 16 13 37 40
 1999 2 18 15 36 70

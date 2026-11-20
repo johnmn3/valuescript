@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/emit-wat-do
 source src/vs/jit_wasm.vs
 span sha256:c50d4cd73c782d442d6d6fc8b06474cd1dce3f6886cc247af163e5e5010444c3 85
+order 707
 module fn fn.wasm sha256:af9855cd2a87f6b6ffaf7c57c1eedf25c569dbc87f7606b0d0321936b552404e 976 kind=1
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
@@ -12,4 +13,4 @@ leaf fn 5 "vs.jit-wasm/w5-emit-do-value"
 leaf fn 6 "\x02:emitted"
 inline vs.jit-wasm/w5-env-empty
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,eb7cddae7f9d371a003a3e6f7464f610d9aa6702648e95e90bfcc6aba5e62396,91ddfe810d26557ccb3a8f792e8a6fb433b2df40f2a0455edb4010cf4ca79274
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

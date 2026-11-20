@@ -1,0 +1,6 @@
+vs.core/prog--string?--1
+vs.core/prog-h-class-name
+vs.core/prog-h-throwable
+vs.core/rt-scat
+vs.core/rt-strlen
+vs.macros/defn-core

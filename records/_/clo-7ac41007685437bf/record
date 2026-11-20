@@ -1,0 +1,9 @@
+vs-record 1
+name clo-7ac41007685437bf
+source src/java/util/AbstractMap.vs
+span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
+order 24
+module clo-7ac41007685437bf clo-7ac41007685437bf.wasm sha256:8a11f936114f383ec02584d42edb246471a711a94ee556ed9886fec95cccc4c4 487 kind=1 cid=clo-7ac41007685437bf capc=0 argc=2 arity=66
+leaf clo-7ac41007685437bf 0 "java.util.AbstractMap/-equals"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

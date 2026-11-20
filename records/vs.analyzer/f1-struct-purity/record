@@ -1,0 +1,35 @@
+vs-record 1
+name vs.analyzer/f1-struct-purity
+source src/vs/analyzer.vs
+span sha256:cc6d575ef69d461eca2d1d000a350e17a8d908b2bd57029d0384061a7d2c120c 728
+order 261
+module fn fn.wasm sha256:ebdb56e52ed46b44af4785bea0cf68684a009530882115c031679b84e82b7489 3604 kind=1
+leaf fn 0 "quote"
+leaf fn 1 "values-equal"
+leaf fn 2 "comment"
+leaf fn 3 "pure"
+leaf fn 4 "let"
+leaf fn 5 "let*"
+leaf fn 6 "loop"
+leaf fn 7 "loop*"
+leaf fn 8 "when-let"
+leaf fn 9 "if-let"
+leaf fn 10 "when-some"
+leaf fn 11 "if-some"
+leaf fn 12 "when-first"
+leaf fn 13 "vs.analyzer/f1-let-purity"
+leaf fn 14 "fn"
+leaf fn 15 "fn*"
+leaf fn 16 "form-count"
+leaf fn 17 "js-nth"
+leaf fn 18 "vs.macros/add-binding-locals"
+leaf fn 19 "vs.analyzer/f1-fn-purity"
+leaf fn 20 "catch"
+leaf fn 21 "vs.analyzer/f1-arg-purity"
+leaf fn 22 "vs.analyzer/f1-purity"
+leaf fn 23 "vs.macros/purity-join"
+leaf fn 24 "impure"
+leaf fn 25 "unknown"
+inline vs.analyzer/f1-kids-purity
+layout value
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

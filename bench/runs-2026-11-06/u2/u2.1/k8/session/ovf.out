@@ -1,0 +1,13 @@
+# session/ovf.req, before (the dev image as it is) and after (session/ab.sh's emitter.req first), 2026-11-06 09:48 PM ET
+== before
+R 1 0 0 21848 2 0 -
+R 3 2 21776896 21872 6 4 caught
+R 5 8 21776896 21896 7 6 caught
+R 7 14 21874592 21912 4 8 20
+R 9 18 82466560 21932 5 11 caught-div
+== after
+R 15 29 0 21964 2 8 -
+R 17 31 21958368 21988 6 12 caught
+R 19 37 21958368 22012 7 14 caught
+R 21 43 21857824 22028 4 16 20
+R 23 47 99484544 22048 5 19 caught-div

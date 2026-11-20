@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.String/control-or-space?
+source src/java/lang/String.vs
+span sha256:2240f4a6c0dc8468490f71022159d42827c605c2e1a4772fd4a416268467f0b2 38
+order 1007510
+module fn fn.wasm sha256:a01f8fad254a280d51eb5f584dc15cf5a6ba202389e62c1ad4a7e18aff9b3782 348 kind=1 arity=65
+leaf fn 0 "less-or-equal"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

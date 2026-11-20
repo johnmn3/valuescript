@@ -1,0 +1,43 @@
+vs-record 1
+name eve.mem/imr-bitmap-alloc-cas!
+source vendor/eve/src/eve/mem.cljc
+span sha256:1d6bb5ea6a24e0c41d8d12beca1991649be7631fc24a92fd49e24f189a554d05 678
+module meta meta.wasm sha256:218eda96c25348ea748c8cf75de60bb167c2fb2d23a1ff875cc16140c319f1ca 911 kind=0
+module fn fn.wasm sha256:ffdba24c6bb5f054cbd1f55ff2192175fae070cb9014282f20c0ce5423848070 2172 kind=1 arity=67
+leaf meta 0 "eve.mem/imr-bitmap-alloc-cas!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.mem"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01imr-bitmap-alloc-cas!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Atomically set bit-idx in the bitmap from 0\xe2\x86\x921 (mark block allocated).\x0a   Returns true on success, false if bit was already set (lost CAS race)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01region"
+leaf meta 12 "\x01bm-byte-offset"
+leaf meta 13 "\x01bit-idx"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-mul"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/rt-ptab-call2"
+leaf fn 6 "vs.core/num-band"
+leaf fn 7 "vs.core/num-zero?"
+leaf fn 8 "vs.core/num-bor"
+leaf fn 9 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 10 "vs.core/rt-ptab-fn"
+leaf fn 11 "apply"
+leaf fn 12 "=="
+leaf fn 13 "vs.core/num-ushr"
+leaf fn 14 "vs.core/num-shl"
+inline eve.mem/-cas-i32!
+inline eve.mem/-load-i32
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

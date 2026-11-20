@@ -1,0 +1,24 @@
+vs-record 1
+name eve.flat.chunk/SEARCH-MIN
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:37fa96bff6480a4dae538c1af522d40a0a643a4261f991d579f3f81acc23eee9 169
+module value value.wasm sha256:98fd30ff060b6b77dd029d8a5e910a7c09689ad889c54a7932464ae502aa83f0 463 kind=2
+module meta meta.wasm sha256:dc853e007dce0014506440ee975aa1d116b875ebc4ed1521d19b92082ff8dae9 865 kind=0
+leaf value 0 "eve.flat.chunk/SEARCH-MIN"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.chunk/SEARCH-MIN"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01SEARCH-MIN"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "From this many keys a lookup is a binary search; below it a walk (= on a\x0a   few decoded keys costs less than one search's key bytes)."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,48 @@
+vs-record 1
+name eve.flat.chunk/write-map-node!
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:094e708e9fdd5fa1a404751582a6594b99ef11d35f380c8a627206a7b868e105 241
+module meta meta.wasm sha256:a697aa7b47cf911d59f47ef23e7a77c159fac6872f070dcf025620a9112aed21 856 kind=0
+module fn fn.wasm sha256:755d37be879a2ccf978a056172f0dacc7eafd74a85324f17200cac8ab81a6673 1331 kind=1 arity=68
+leaf meta 0 "eve.flat.chunk/write-map-node!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-map-node!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01w"
+leaf meta 10 "\x01cx"
+leaf meta 11 "\x01shape-idx"
+leaf meta 12 "\x01fields"
+leaf meta 13 "\x02:tag"
+leaf meta 14 "\x01long"
+leaf meta 15 "zipmap"
+leaf meta 16 "with-meta"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "identity"
+leaf fn 1 "\x02:shape-list"
+leaf fn 2 "get"
+leaf fn 3 "nth"
+leaf fn 4 "\x02:ks"
+leaf fn 5 "clo-c81346d986a10cfa"
+leaf fn 6 "mapv"
+leaf fn 7 "clo-b76c2dfce9e44d66"
+leaf fn 8 "wPos"
+leaf fn 9 "vs.interop/invoke"
+leaf fn 10 "wU8"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "seq"
+leaf fn 13 "first"
+leaf fn 14 "vs.core/num-long"
+leaf fn 15 "wOff"
+leaf fn 16 "next"
+leaf fn 17 "vs.core/num-ulong"
+inline eve.flat.chunk/write-offsets-node!
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

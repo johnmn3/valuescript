@@ -1,0 +1,25 @@
+vs-record 1
+name eve.atom/MEM-BUDGET-DESKTOP
+source vendor/eve/src/eve/atom.cljc
+span sha256:803a2251bdd4366e16d428f59660a42d19f6a9b972d895024e0c889b979dad97 416
+module value value.wasm sha256:343787641f457e6227b0e542419cf8032656009b750350191f5a493f9904f3a6 986 kind=2
+module meta meta.wasm sha256:9794240bfa69ff427628588c7c855ceb7b9f928f80efd32ab237b03c81ead39b 1053 kind=0
+leaf value 0 "eve.atom/MEM-BUDGET-DESKTOP"
+leaf value 1 "vs.core/rt-lng-bits"
+leaf value 2 "vs.core/num-mul"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/MEM-BUDGET-DESKTOP"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01MEM-BUDGET-DESKTOP"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The desktop per-domain in-mem budget default: 2 GB. A developer-settable\x0a   DEFAULT for a domain's :mem-budget \xe2\x80\x94 pass it (or your own byte count) to\x0a   persistent-atom-domain / atom-domain; nothing applies it for you, and it\x0a   is a parameter, not a ceiling compiled into the allocator: growth past\x0a   it is refused with a named error, never the host's hard OOM."
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

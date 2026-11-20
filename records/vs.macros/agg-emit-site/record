@@ -1,0 +1,49 @@
+vs-record 1
+name vs.macros/agg-emit-site
+source src/vs/macros.vs
+span sha256:4cdc0b294c906711bcd602840d422fbf10660450d45ab588b888f86d066ad48a 3028
+order 472
+module fn fn.wasm sha256:8f17af8636fec5301970ef6cd62b985d1557d17ddb8ffc0f615c19a9f3f46357 12309 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "__aggcap"
+leaf fn 2 "str"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "if"
+leaf fn 5 "vs.macros/-agg-var-check"
+leaf fn 6 "vs.form-runtime/formCount"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "p1"
+leaf fn 13 "vs.macros/-kw-is?"
+leaf fn 14 "tab"
+leaf fn 15 "__agg"
+leaf fn 16 "no-fuse"
+leaf fn 17 "let"
+leaf fn 18 "vs.macros/-agg-open-call"
+leaf fn 19 "vs.form-runtime/makeVector"
+leaf fn 20 "nil?"
+leaf fn 21 "clojure.core"
+leaf fn 22 "try"
+leaf fn 23 "vs.macros/-agg-loop"
+leaf fn 24 "finally"
+leaf fn 25 "close!"
+leaf fn 26 "vs.ThreadUnsafePscr"
+leaf fn 27 "chunks"
+leaf fn 28 "r"
+leaf fn 29 "__aggmerge"
+leaf fn 30 "reduce"
+leaf fn 31 "identical?"
+leaf fn 32 "deopt"
+inline vs.macros/-agg-pscr
+inline vs.macros/-agg-t
+inline vs.macros/-core-sym
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-vec2
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

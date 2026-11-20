@@ -1,0 +1,13 @@
+vs-record 1
+name vs.wasm.encode/pfx!
+source src/vs/wasm/encode.vs
+span sha256:cdb751736b51fb4bc47ff26241c9a812cad1f5bd6e5326e47690cb8b444a9f9d 52
+order 56
+module fn fn.wasm sha256:f08f3f9032ebcccc4f29db480217d4cc113bd08a184efb1aec6b916e1df35805 475 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-uleb"
+inline vs.wasm.encode/b!
+inline vs.wasm.encode/uleb!
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

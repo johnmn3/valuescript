@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.AbstractCollection/-compare-with
+source src/java/util/AbstractCollection.vs
+span sha256:3e93ee3a22f65540dbc9dde618f0d5979b2cce05c01c5d5a5b34ab7b88aa43c0 337
+order 1006895
+module fn fn.wasm sha256:9e105fcddba27c31d58dc5ea12cba3b248116b96df41a3499a022caa9c611824 982 kind=1 arity=67
+leaf fn 0 "compare"
+leaf fn 1 "fn?"
+leaf fn 2 "true?"
+leaf fn 3 "false?"
+leaf fn 4 "vs.interop/invoke"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

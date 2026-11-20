@@ -14,8 +14,6 @@ vs-pos 1 relative
 1486 2 7 9 10 27 when
 1497 2 7 15 7 37
 1499 2 7 20 7 36 vs.jit-wasm/-vcount
-1817 2 -6 3 0 15
-1829 2 7 20 7 36 vs.jit-wasm/-vcount
 2005 2 7 15 7 37
 2036 2 7 9 10 27 when
 2038 2 8 11 8 79

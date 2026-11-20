@@ -1,0 +1,44 @@
+vs-record 1
+name eve.vec/EveVector-type-id--build
+source vendor/eve/src/eve/vec.cljc
+span sha256:2f5af7fb5e4bcb4ecd0a7b401366235680ccff3d2ba5faf09ce0a7ee1795344a 377
+order 1009754
+module fn fn.wasm sha256:3965211dcfcb7d5d10a5923907614734e7202f09e7d418046bb13e2ac15deb39 4204 kind=1 arity=66
+leaf fn 0 "eve.core/conj"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "\x01vaeve.core/conj"
+leaf fn 3 "make-variadic-fn"
+leaf fn 4 "cons"
+leaf fn 5 "make-arity-fn"
+leaf fn 6 "eve.vec/NODE_SIZE"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "number?"
+leaf fn 10 "eve.slab-io/domains"
+leaf fn 11 "deref"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "mmap/i32"
+leaf fn 15 "nth"
+leaf fn 16 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 17 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 20 "vs.core/num-band"
+leaf fn 21 "vs.core/num-ushr"
+leaf fn 22 "vs.core/num-zero?"
+leaf fn 23 "vs.core/num-uint"
+leaf fn 24 "mmap/store-i32!"
+leaf fn 25 "mmap/i32!"
+leaf fn 26 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 27 "vs.core/num-inc"
+leaf fn 28 "eve.vec/SHIFT_STEP"
+leaf fn 29 "eve.vec/write-vec-header!"
+leaf fn 30 "eve.vec/EveVector--vs-shape"
+leaf fn 31 "\x02:vs-lay--163166450"
+leaf fn 32 "vs.core/rt-struct-alloc-t"
+leaf fn 33 "vs.core/rt-dbl-bits"
+leaf fn 34 "vs.core/rt-struct-set-mut"
+leaf fn 35 "reduce"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

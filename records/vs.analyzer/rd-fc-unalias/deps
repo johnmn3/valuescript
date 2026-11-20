@@ -1,0 +1,14 @@
+=
+form-count
+form-list?
+form-nth
+form-vector?
+reader-symbol-name
+vs.analyzer/accumulator-2
+vs.analyzer/f6-direct-is-sym?
+vs.analyzer/f6-row-hn
+vs.analyzer/make-vector
+vs.analyzer/rd-count
+vs.analyzer/rd-fc-plain?
+vs.macros/defn-core
+vs.macros/or-core

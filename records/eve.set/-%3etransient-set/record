@@ -1,0 +1,56 @@
+vs-record 1
+name eve.set/->transient-set
+source vendor/eve/src/eve/set.cljc
+span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
+order 1005512
+module value value.wasm sha256:8a1776d3a143b7763ba402435f0f0653f24ab36c127fbd0ed528620a92117b18 397 kind=2
+module meta meta.wasm sha256:d59e678c330844d3ebc9767c7829431a3f16f6084e2d5dd05f25e02251093307 620 kind=0
+module fn fn.wasm sha256:00a33de095a108e2eddbc97a101bb9e9bed2e1f0d3ee549b82f76286c3f8a704 1958 kind=1 arity=65
+leaf value 0 "eve.set/->transient-set"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.set/->transient-set"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01->transient-set"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "eve.deftype-proto.data/*domain-sio*"
+leaf fn 4 "some?"
+leaf fn 5 "vs.core/prog-h-vs-type"
+leaf fn 6 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf fn 7 "vs.core/prog-h-type-key"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "eve.deftype-proto.alloc/sio-root"
+leaf fn 10 "identical?"
+leaf fn 11 "vs.core/rt-setof-own"
+leaf fn 12 "atom"
+leaf fn 13 "eve.deftype-proto.alloc/LoggingSlabIO--vs-shape"
+leaf fn 14 "\x02:vs-lay--1679067756"
+leaf fn 15 "vs.core/rt-struct-alloc-t"
+leaf fn 16 "vs.core/rt-dbl-bits"
+leaf fn 17 "vs.core/rt-struct-set-mut"
+leaf fn 18 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 19 "eve.set/EveHashSet--vs-shape"
+leaf fn 20 "\x02:vs-lay-1936406032"
+leaf fn 21 "eve.core/ICounted--vs-t--count"
+leaf fn 22 "vs.core/num-zero?"
+leaf fn 23 "transient"
+leaf fn 24 "\x02:vs-type"
+leaf fn 25 "eve.set/TransientEveHashSet"
+leaf fn 26 "\x02:s"
+leaf fn 27 "vs.core/prog-h-field-cell"
+leaf fn 28 "\x02:sio"
+leaf fn 29 "\x02:pending"
+leaf fn 30 "vs.core/rt-kvmap-own"
+leaf fn 31 "vs.core/rt-typed-t"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

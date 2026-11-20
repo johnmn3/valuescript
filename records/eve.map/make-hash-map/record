@@ -1,0 +1,33 @@
+vs-record 1
+name eve.map/make-hash-map
+source vendor/eve/src/eve/map.cljc
+span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
+order 1005311
+module value value.wasm sha256:0990f42bd0bc95debc7a01246028f561db49247f8dff0a38faf79bca19b8301b 395 kind=2
+module meta meta.wasm sha256:ff094e94b52f71f6d32e8b48d65b1ea5d577e22cd9b172efe96e2d1740a11208 616 kind=0
+module fn fn.wasm sha256:bfc7bdfbeb21e3e192e88050c798008f8c6f3728eaeb6b3f6c29f93ccd88c44d 1598 kind=1 arity=67
+leaf value 0 "eve.map/make-hash-map"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.map/make-hash-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01make-hash-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "eve.map/write-map-header!"
+leaf fn 2 "eve.map/EveHashMap--vs-shape"
+leaf fn 3 "lookup-value"
+leaf fn 4 "\x02:vs-lay-184380227"
+leaf fn 5 "vs.core/rt-struct-alloc-t"
+leaf fn 6 "vs.core/rt-dbl-bits"
+leaf fn 7 "vs.core/rt-struct-set-mut"
+leaf fn 8 "vs.core/num-long"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

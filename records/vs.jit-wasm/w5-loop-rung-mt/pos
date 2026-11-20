@@ -1,27 +1,27 @@
 == fn
 vs-pos 1 relative
-323 2 -2 44 -2 58 vs.jit-wasm/ir-body
-325 2 -1 9 -1 62 and
 327 2 2 28 2 42 vs.jit-wasm/ir-body
-341 2 2 43 2 88
-345 2 2 65 2 87
-356 2 2 43 2 88
-363 2 2 11 2 89
-370 2 2 3 3 33
-372 2 3 9 3 26 vs.jit-wasm/w5-rung-type?
-398 2 -5 9 -5 26
-411 2 -3 55 -3 117
-469 2 3 9 3 26 vs.jit-wasm/w5-rung-type?
-490 2 0 15 0 74
-492 2 -3 35 -3 53 vs.jit-wasm/forms-count
-493 2 3 9 3 26 vs.jit-wasm/w5-rung-type?
-500 2 -3 59 -3 66
-502 2 -3 70 -3 116
-510 2 3 9 3 26 vs.jit-wasm/w5-rung-type?
-516 2 -2 27 -2 81
-521 2 -4 46 -4 85
-528 2 -4 86 -4 125
-540 2 -4 46 -4 85
-541 2 3 9 3 26 vs.jit-wasm/w5-rung-type?
-570 2 3 5 3 32
-580 0 0 0 0 0
+341 2 2 43 2 69
+352 2 2 11 2 70
+359 2 2 3 3 33
+361 2 3 9 3 26 vs.jit-wasm/w5-rung-type?
+377 2 0 15 0 74
+387 2 -2 44 -2 58 vs.jit-wasm/ir-body
+391 2 -4 9 -4 26
+398 2 -2 44 -2 58 vs.jit-wasm/ir-body
+405 2 -2 59 -2 80
+442 2 -4 103 -4 120 vs.jit-wasm/ir-if-else
+447 2 -4 63 -4 80 vs.jit-wasm/ir-if-then
+454 2 -2 59 -2 80
+457 2 -2 44 -2 58 vs.jit-wasm/ir-body
+458 2 0 15 0 74
+459 2 3 9 3 26 vs.jit-wasm/w5-rung-type?
+479 2 0 46 0 73
+482 2 3 9 3 26 vs.jit-wasm/w5-rung-type?
+505 2 -1 9 -1 62 and
+510 2 -3 70 -3 116
+517 2 -3 59 -3 66
+522 2 -3 70 -3 116
+530 2 3 9 3 26 vs.jit-wasm/w5-rung-type?
+559 2 3 5 3 32
+569 0 0 0 0 0

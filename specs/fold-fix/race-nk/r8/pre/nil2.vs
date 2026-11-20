@@ -1,0 +1,7 @@
+(ns nil2)
+(def g (get {} :q))
+(println "N1" (= (assoc {} :x g) {:x nil}) (= (assoc {} :x (get {} :q)) {:x nil}) (= {:x g} {:x nil}) (= [g] [nil]) (= (list g) (list nil)))
+(println "N2" (= (conj #{} g) #{nil}) (= (hash-map :x g) {:x nil}) (= (zipmap [:x] [g]) {:x nil}) (= (into {} [[:x g]]) {:x nil}))
+(println "N3" (= (update {:x 1} :x (fn [_] nil)) {:x nil}) (= (assoc {:x 1} :x (first [])) {:x nil}) (= (merge {:x 1} {:x nil}) {:x nil}))
+(println "S1" (hash {1 1}) (hash #{1}))
+(println "S2" (hash {:a :a}) (hash #{:a}))

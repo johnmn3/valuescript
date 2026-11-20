@@ -1,0 +1,10 @@
+clojure.core/merge
+eve.set/SABSETROOT_CNT_OFFSET
+eve.set/SABSETROOT_ROOT_OFF_OFFSET
+eve.slab-io/read-i32
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

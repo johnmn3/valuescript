@@ -1,0 +1,42 @@
+(ns fold-cost (:require [clojure.string :as str]))
+(def args (filter #(not= "--" %) *command-line-args*))
+(def file (first args))
+(defn parse-tenths [s]
+  (let [neg (= (first s) \-)
+        s (if neg (subs s 1) s)
+        dot (str/index-of s ".")
+        v (+ (* 10 (parse-long (subs s 0 dot))) (parse-long (subs s (inc dot))))]
+    (if neg (- v) v)))
+(defn parse-line [line]
+  (let [i (str/index-of line ";")]
+    [(subs line 0 i) (parse-tenths (subs line (inc i)))]))
+(defn add-row [acc [name t]]
+  (if-let [s (get acc name)]
+    (assoc! acc name [(min t (nth s 0)) (+ (nth s 1) t) (max t (nth s 2)) (inc (nth s 3))])
+    (assoc! acc name [t t t 1])))
+(defn fold-chunk [lines]
+  (persistent! (reduce add-row (transient {}) (map parse-line lines))))
+(defn ms [t0] (quot (- (System/nanoTime) t0) 1000000))
+(def text (wasi/path-read file))
+(def nbytes (count text))
+(def t1 (System/nanoTime))
+(def chunks (vs.core/prog-h-fold-line-chunks text 250000))
+(println "COST chunker: chunks" (count chunks) "ms" (ms t1))
+(def t2 (System/nanoTime))
+(def r1 (fold-chunk (nth chunks 0)))
+(println "COST fold-chunk over LineRange chunk 0 (250000 lines): ms" (ms t2) "stations" (count r1))
+(def t5 (System/nanoTime))
+(def n-eol (loop [p 0 k 0] (if (< k 250000) (recur (inc (vs.core/line-range-eol text p nbytes)) (inc k)) k)))
+(println "COST line-range-eol x" n-eol "ms" (ms t5))
+(def t6 (System/nanoTime))
+(def n-line (loop [p 0 k 0 acc 0] (if (< k 250000) (let [e (vs.core/line-range-eol text p nbytes)] (recur (inc e) (inc k) (+ acc (count (vs.core/line-range-line text p e nbytes))))) acc)))
+(println "COST eol + line-range-line x 250000: ms" (ms t6) "chars" n-line)
+(def t3 (System/nanoTime))
+(def lines (str/split-lines text))
+(println "COST split-lines: ms" (ms t3) "n" (count lines))
+(def t4 (System/nanoTime))
+(def r2 (fold-chunk (first (partition-all 250000 lines))))
+(println "COST fold-chunk over the vector's first partition (250000 lines): ms" (ms t4) "stations" (count r2) "equal" (= r1 r2))
+(def t7 (System/nanoTime))
+(def n-pl (loop [i 0 acc 0] (if (< i 250000) (recur (inc i) (+ acc (nth (parse-line (nth lines i)) 1))) acc)))
+(println "COST parse-line x 250000 over the vector: ms" (ms t7) "sum" n-pl)

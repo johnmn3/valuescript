@@ -1,0 +1,45 @@
+vs-record 1
+name clo-8ca3101e791a3269
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:b48047a5863b5a39e3e97d5ddc622298936ff0573b399da6a54baf85009e703f 357
+order 1010507
+module clo-8ca3101e791a3269 clo-8ca3101e791a3269.wasm sha256:b850633bca8798d411ef14850d45daa8cd269f82eedb71e73e4c3203ed011cea 2751 kind=1 cid=clo-8ca3101e791a3269 capc=0 argc=1 arity=65
+leaf clo-8ca3101e791a3269 0 "vs.core/prog-h-vs-type"
+leaf clo-8ca3101e791a3269 1 "map?"
+leaf clo-8ca3101e791a3269 2 "map"
+leaf clo-8ca3101e791a3269 3 "string?"
+leaf clo-8ca3101e791a3269 4 "string"
+leaf clo-8ca3101e791a3269 5 "number?"
+leaf clo-8ca3101e791a3269 6 "number"
+leaf clo-8ca3101e791a3269 7 "boolean?"
+leaf clo-8ca3101e791a3269 8 "boolean"
+leaf clo-8ca3101e791a3269 9 "nil"
+leaf clo-8ca3101e791a3269 10 "fn?"
+leaf clo-8ca3101e791a3269 11 "function"
+leaf clo-8ca3101e791a3269 12 "keyword?"
+leaf clo-8ca3101e791a3269 13 "keyword"
+leaf clo-8ca3101e791a3269 14 "vector?"
+leaf clo-8ca3101e791a3269 15 "vector"
+leaf clo-8ca3101e791a3269 16 "symbol?"
+leaf clo-8ca3101e791a3269 17 "symbol"
+leaf clo-8ca3101e791a3269 18 "set?"
+leaf clo-8ca3101e791a3269 19 "set"
+leaf clo-8ca3101e791a3269 20 "list?"
+leaf clo-8ca3101e791a3269 21 "list"
+leaf clo-8ca3101e791a3269 22 "seq?"
+leaf clo-8ca3101e791a3269 23 "seq"
+leaf clo-8ca3101e791a3269 24 "vs.core/rt-regex?"
+leaf clo-8ca3101e791a3269 25 "regexp"
+leaf clo-8ca3101e791a3269 26 "object"
+leaf clo-8ca3101e791a3269 27 "eve.obj.impl/IEveObj"
+leaf clo-8ca3101e791a3269 28 "lookup-value"
+leaf clo-8ca3101e791a3269 29 "deref"
+leaf clo-8ca3101e791a3269 30 "vals"
+leaf clo-8ca3101e791a3269 31 "first"
+leaf clo-8ca3101e791a3269 32 "contains?"
+leaf clo-8ca3101e791a3269 33 "vs.core/prog-h-proto-find"
+leaf clo-8ca3101e791a3269 34 "some?"
+leaf clo-8ca3101e791a3269 35 "default"
+leaf clo-8ca3101e791a3269 36 "rest"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

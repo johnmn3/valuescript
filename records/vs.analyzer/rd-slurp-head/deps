@@ -1,0 +1,5 @@
+deref
+reset!
+vs.analyzer/rd-slurp-arm
+vs.macros/defn-core
+vs.reader-host/sym

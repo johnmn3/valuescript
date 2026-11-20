@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.coalesc/LOCK_SENTINEL
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:744795c339330cd261fcbeca61add14a57784f1aef64ca025192372e503e91c5 29
+module value value.wasm sha256:f104fa584f98d97d7cfa5d3ac9d0b8baebc1ac9aa1461c05c1373cfa83e3d2aa 477 kind=2
+module meta meta.wasm sha256:a72163d96b8213797179118ad04a3a511fcc7df17e0de9dad57f9f6044fcc27f 724 kind=0
+leaf value 0 "eve.deftype-proto.coalesc/LOCK_SENTINEL"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.coalesc/LOCK_SENTINEL"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01LOCK_SENTINEL"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

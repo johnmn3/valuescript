@@ -1,0 +1,56 @@
+vs-record 1
+name eve.set/collect-hamt-offsets
+source vendor/eve/src/eve/set.cljc
+span sha256:6b176fcc5da4520b1b5e863a35b41221217d0c30492ec5301f22c4d38f54c0b4 565
+module meta meta.wasm sha256:f637955572d9311729f39f98a711a98ca29c904dfceac3fe48a1e5e700b48379 810 kind=0
+module fn fn.wasm sha256:de0a9becfcbfa6a7ad8a4622fef66acf99b2644a689a35a70dd62cb23aa382b0 8402 kind=1 arity=67
+leaf meta 0 "eve.set/collect-hamt-offsets"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01collect-hamt-offsets"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Recursively collect all slab offsets in a HAMT node tree."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01slab-off"
+leaf meta 13 "\x01result"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-not-equals"
+leaf fn 3 "deref"
+leaf fn 4 "conj!"
+leaf fn 5 "vreset!"
+leaf fn 6 "number?"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "mmap/u8"
+leaf fn 11 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 12 "eve.set/NODE_TYPE_BITMAP"
+leaf fn 13 "=="
+leaf fn 14 "vs.core/num-band"
+leaf fn 15 "vs.core/num-zero?"
+leaf fn 16 "mmap/load-i32"
+leaf fn 17 "mmap/i32"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 19 "vs.core/num-long"
+leaf fn 20 "vs.core/num-sub"
+leaf fn 21 "vs.core/num-ulong"
+leaf fn 22 "vs.core/num-lt"
+leaf fn 23 "eve.set/NODE_HEADER_SIZE"
+leaf fn 24 "eve.set/collect-hamt-offsets"
+leaf fn 25 "vs.core/num-inc"
+leaf fn 26 "vs.core/num-ushr"
+inline eve.hamt-util/popcount32
+inline eve.slab-io/read-i32
+inline eve.slab-io/read-u8
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

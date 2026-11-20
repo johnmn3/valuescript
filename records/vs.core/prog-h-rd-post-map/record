@@ -2,19 +2,15 @@ vs-record 1
 name vs.core/prog-h-rd-post-map
 source src/vs/core.vs
 span sha256:202af579b4300df5d5ea5a02aed3a49e4ba251963b6928db81903d1d891869b3 238
-module fn fn.wasm sha256:d38a84d2560617fc2908fb09aade0dedac9123c9a4e25795e7f99116fad7f777 2999 kind=1
+order 2834
+module fn fn.wasm sha256:f4a6608daf3b0a04ea614e7a4153595f6b8c5b775ea58783a5ac59e0afcc5c06 732 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/prog--first"
 leaf fn 4 "vs.core/prog--next"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.core/vector-nth2"
-leaf fn 7 "js-array?"
-leaf fn 8 "vs.core/coll-nth-total"
-leaf fn 9 "vs.core/lazy-nth"
-leaf fn 10 "vs.core/prog-h-rd-post"
-leaf fn 11 "vs.core/rt-passoc"
-inline vs.core/-c2-nth2
-layout value collection
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+leaf fn 5 "vs.core/-c2-nth2"
+leaf fn 6 "vs.core/prog-h-rd-post"
+leaf fn 7 "vs.core/rt-passoc"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

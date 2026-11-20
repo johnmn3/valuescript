@@ -1,9 +1,3 @@
-=
-vs.core/prog-h-cat-step
-vs.core/prog-h-rf-a
-vs.core/prog-h-rf-b
-vs.core/prog-h-rf-n
-vs.core/rt-call0
-vs.core/rt-call1
-vs.core/rt-vfn
+vs.core/prog-h-xf-stepfn
+vs.core/rt-xf-new
 vs.macros/defn-core

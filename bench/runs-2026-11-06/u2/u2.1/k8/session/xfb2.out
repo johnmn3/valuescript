@@ -1,0 +1,11 @@
+# session/xfb2.req (bench/xf/xf_bench2.vs v-loop-fnval, its own form) before / after session/ab.sh's emitter.req, 2026-11-06 09:53 PM ET
+== before
+R 1 0 0 21848 2 0 -
+R 3 2 21782944 21860 3 1 32
+R 5 5 21821152 21876 4 2 25
+R 7 9 22309472 21888 3 4 v-loop-fnval [:c3 1495834 1495830 :c4 1000018 :c5 500012 :ms 6089 :r 250000000000]
+== after
+R 15 29 0 21964 2 8 -
+R 17 31 21992608 21976 3 9 32
+R 19 34 21837472 21992 4 10 25
+R 21 38 22544224 22004 3 12 v-loop-fnval [:c3 997870 997866 :c4 14 :c5 10 :ms 702 :r 250000000000]

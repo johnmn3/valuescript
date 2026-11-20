@@ -1,0 +1,30 @@
+vs-record 1
+name eve.obj.impl/align-offset
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:f7e71e001b85d1d78e81fedda474e6958e46db1fcc46dabad127c3f98139bcb8 196
+module meta meta.wasm sha256:fd7ffc2d67ad5e9ef3e14d82292ea8954549efed675f8d10e86b2f002a85c3c4 821 kind=0
+module fn fn.wasm sha256:71b9f5c5f3f0ba488de189d72506d32c2606c0869532ca49a5c6c2fe2135645c 543 kind=1 arity=66
+leaf meta 0 "eve.obj.impl/align-offset"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj.impl"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01align-offset"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Align offset to the given alignment boundary"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01offset"
+leaf meta 12 "\x01alignment"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-mod"
+leaf fn 1 "vs.core/num-zero?"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-add"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

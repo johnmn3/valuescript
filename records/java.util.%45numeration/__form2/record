@@ -1,0 +1,23 @@
+vs-record 1
+name java.util.Enumeration/__form2
+source src/java/util/Enumeration.vs
+span sha256:5a7a47542cc20146a755544a628bf0470e59b5027477ba539398c50901b71e9e 617
+module meta meta.wasm sha256:a57c77137697c16f5b738651e0413265618de232614eaf4473583ca63599f8ca 737 kind=0
+leaf meta 0 "java.util.Enumeration"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "hasMoreElements"
+leaf meta 6 "clo-2aa7194f1a4f903a"
+leaf meta 7 "nextElement"
+leaf meta 8 "clo-bb78969a3de19bd5"
+leaf meta 9 "asIterator"
+leaf meta 10 "clo-839deb1347e6927b"
+leaf meta 11 "vs.core/rt-kvmap-own"
+leaf meta 12 "zipmap"
+leaf meta 13 "vs.interop/register-class!"
+inline java.util.Iterator/-over
+inline vs.interop/throw!
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

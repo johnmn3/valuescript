@@ -1,0 +1,24 @@
+vs-record 1
+name eve.deftype-proto.coalesc/DEFAULT_DATA_SIZE
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:b9f3a8cc88d4c0703655f2b74a5b1c742521e13d0e08d88ed7ff5102f510d9f4 62
+module value value.wasm sha256:6cc3242b1f24a1e519bd33d562ddc769d4ff453729d1ee9aa7dc42a9335715fd 1292 kind=2
+module meta meta.wasm sha256:6e830196b12e88cfdaa654183d8274a5118894b122a89bc1f8062963cfb0d877 732 kind=0
+leaf value 0 "eve.deftype-proto.coalesc/DEFAULT_DATA_SIZE"
+leaf value 1 "vs.core/rt-lng-bits"
+leaf value 2 "vs.core/num-mul"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.coalesc/DEFAULT_DATA_SIZE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01DEFAULT_DATA_SIZE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

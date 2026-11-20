@@ -1,0 +1,17 @@
+clojure.core/merge
+eve.deftype-proto.macros.registry/derived-ids
+eve.deftype.registry/type-id-of
+ex-info
+get
+list
+str
+swap!
+update
+vs.core/num-not-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core

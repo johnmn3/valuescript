@@ -49,9 +49,10 @@
     (is (= '(1) (ints [1])))
     (is (= '(1) (longs [1])))
     (is (= '(1) (shorts [1]))))
-  (testing "the elements are coerced, not copied"
+  (testing "the elements are coerced, not copied — a BigInt element through the checked cast door (UP1 C3 row 3)"
     (is (= '(1 2) (ints [1.9 2])))
-    (is (= '(5) (longs [(bigint 5)]))))
+    (is (= '(5) (longs [(bigint 5)])))
+    (is (= '(5) (ints [(bigint 5)]))))
   (testing "c4102: chars, and nil in is nil out"
     (is (= \a (first (chars [\a]))))
     (is (= nil (ints nil)))))
@@ -59,22 +60,27 @@
 (deftest file-seq-walk
   (testing "c3700: the walk reaches the tree's files, the root among them"
     (is (= true (boolean (some (fn [p] (s/ends-with? p "README.md")) (file-seq "."))))))
-  (testing "a path that is not a directory walks as itself alone"
+  (testing "the walk never lists `.` or `..` (fs_readdir does; File.listFiles never): before, the root re-entered itself as ./. for ever (UP1 C3 row 1)"
+    (is (not-any? (fn [p] (s/ends-with? p "/.")) (take 64 (file-seq ".")))))
+  (testing "a path that is not a directory walks as itself alone (the step reads the SEQ of its pending paths, not the concat carrier)"
     (is (= '("no-such-dir-up1") (file-seq "no-such-dir-up1")))))
 
 (deftest range-bigint-class
   (testing "c4156: a bigint bound that fits a long takes the LongRange path"
     (is (= clojure.lang.LongRange (class (range 0 (bigint 5)))))
-    (is (= '(0 1 2 3 4) (range 0 (bigint 5)))))
+    (is (= '(0 1 2 3 4) (range 0 (bigint 5))))
+    (is (= '(-5 -4 -3 -2 -1) (range (bigint -5) 0))))   ;; a negative bound: the sign byte dropped, not a [1,0) leaf (UP1 C3 row 2)
   (testing "a bound past a long keeps the generic lazy range"
     (is (= 3 (count (take 3 (range 0 (bigint "99999999999999999999999"))))))))
 
 (deftest format-bigint
   (testing "c6010: %x of BigInt is signed-magnitude, as the JDK's BigInteger reads it"
+    ;; the third value is spelled as a literal: (dec -9223372036854775808) throws ArithmeticException "integer
+    ;; overflow" in Clojure 1.12 and in VS alike (the auto-promoting dec is dec', not dec)
     (is (= ["-400000000000000000" "400000000000000000" "-8000000000000001"]
            [(format "%x" -1180591620717411303424N)
             (format "%x" 1180591620717411303424N)
-            (format "%x" (dec -9223372036854775808))])))
+            (format "%x" -9223372036854775809N)])))
   (testing "the other integral conversions read a bigint too"
     (is (= "42" (format "%d" (bigint 42))))
     (is (= "10" (format "%o" (bigint 8))))
@@ -89,11 +95,16 @@
       (is (= [] (step)))
       (is (= [2] (step [] 1)))
       (is (= [2] (step [2])))))
-  (testing "stage state rides the step fn: filter keeps, take stops"
-    (is (= [1 3] (((filter odd?) conj) [] 1 2 3 4)))
+  (testing "stage state rides the step fn: filter's step has the rf's arities only (Clojure 1.12 throws too), take stops"
+    ;; a transducer's step fn is 0/1/2-ary; four inputs at once is an ArityException, as on the JVM
+    ;; (clojure.core/filter/fn--…: "Wrong number of args (5)"); a message-only divergence stays (VS counts the inputs, 4)
+    (is (thrown? clojure.lang.ArityException (((filter odd?) conj) [] 1 2 3 4)))
+    (is (= [3] (((filter odd?) conj) [] 3)))
+    (is (= [] (((filter odd?) conj) [] 2)))
     (let [step ((take 2) conj)]
       (is (= [1] (step [] 1)))
-      (is (= [1 2] (step [1] 2)))
+      ;; the step that reaches the limit answers (reduced [1 2]) in Clojure and VS alike — read through unreduced
+      (is (= [1 2] (unreduced (step [1] 2))))
       (is (= [1 2] (unreduced (step [1 2] 3))))))
   (testing "the descriptor still runs as a descriptor"
     (is (= [2 3 4] (sequence (map inc) [1 2 3])))
@@ -109,6 +120,10 @@
 
 (deftest extends-inline-record
   (testing "c5799: a type that implements a protocol inline in its defrecord extends it"
+    ;; the record's key is THIS ns's ("up1-value-model-test/R6m"), so the class symbol names this ns; c5799's own
+    ;; `'user.R6m` holds in a ns-less program. A symbol's key is read through its text (the symbol arm before the
+    ;; string arm in prog-h-type-key, UP1 C3 row 6); the type symbol itself names the same key
     (defprotocol P6m (p6m [x]))
     (defrecord R6m [] P6m (p6m [x] 1))
-    (is (= true (extends? P6m 'user.R6m)))))
+    (is (= true (extends? P6m 'up1-value-model-test.R6m)))
+    (is (= true (extends? P6m R6m)))))

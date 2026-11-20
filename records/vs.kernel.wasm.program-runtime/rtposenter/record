@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rtposenter
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:7bd90427f11dd5d392410f7c182283d652f06ffff47021a51dd632eae2ca8141 324
-module kbody k1.body sha256:c34dac474f62dd3b06331067dbdfff7fa80848a342a87e79a5a841974f2439e7 37 mode=k1
+module kbody k1.body sha256:1b07db05c1e8756ca5521ccd3a5ba4f26e71b0f885c6ec662e5ef6c8dec25909 37 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.jit-wasm/rt-pos-enter"
 layout kernel
-minter a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

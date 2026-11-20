@@ -1,0 +1,24 @@
+ 6.04% 2677:program/prog:vs.core/rt-acc-set > 2678:? > 775:kernel:tally_store > 770:kernel:tally_hold
+ 5.26% 2677:program/prog:vs.core/rt-acc-set > 2678:? > 829:kernel:tally_release > 830:kernel:tl_keep_rel
+ 1.83% 2677:program/prog:vs.core/rt-acc-set > 2678:? > 829:kernel:tally_release > 773:kernel:tally_drop
+ 1.11% 2677:program/prog:vs.core/rt-acc-set > 2678:? > 829:kernel:tally_release > 740:kernel:tl_is_logged
+ 1.02% 2677:program/prog:vs.core/rt-acc-set > 2678:? > 829:kernel:tally_release > 739:kernel:tl_counted
+ 0.78% 2677:program/prog:vs.core/rt-acc-set > 2678:? > 775:kernel:tally_store > 739:kernel:tl_counted
+ 0.72% 2677:program/prog:vs.core/rt-acc-set > 1995:?
+ 0.51% 2677:program/prog:vs.core/rt-acc-set > 2678:? > 775:kernel:tally_store > 773:kernel:tally_drop
+ 0.42% 2677:program/prog:vs.core/rt-acc-set
+ 0.33% 2677:program/prog:vs.core/rt-acc-set > 2678:? > 829:kernel:tally_release
+ 0.30% 2677:program/prog:vs.core/rt-acc-set > 1995:? > 611:kernel:ks_load32 > 608:kernel:ks_on
+ 0.18% 2677:program/prog:vs.core/rt-acc-set > 611:kernel:ks_load32
+ 0.18% 2677:program/prog:vs.core/rt-acc-set > 617:kernel:ks_store32
+ 0.15% 2677:program/prog:vs.core/rt-acc-set > 1373:program/uzp > 611:kernel:ks_load32 > 608:kernel:ks_on
+ 0.15% 2677:program/prog:vs.core/rt-acc-set > 2678:? > 829:kernel:tally_release > 730:kernel:tl_side_desc
+ 0.12% 2677:program/prog:vs.core/rt-acc-set > 2678:? > 775:kernel:tally_store
+ 0.12% 2677:program/prog:vs.core/rt-acc-set > 1995:? > 611:kernel:ks_load32
+ 0.12% 2677:program/prog:vs.core/rt-acc-set > 1996:? > 611:kernel:ks_load32 > 608:kernel:ks_on
+ 0.09% 2677:program/prog:vs.core/rt-acc-set > 1373:program/uzp > 611:kernel:ks_load32
+ 0.06% 2677:program/prog:vs.core/rt-acc-set > 611:kernel:ks_load32 > 608:kernel:ks_on
+ 0.06% 2677:program/prog:vs.core/rt-acc-set > 617:kernel:ks_store32 > 608:kernel:ks_on
+ 0.06% 2677:program/prog:vs.core/rt-acc-set > 1373:program/uzp
+ 0.03% 2677:program/prog:vs.core/rt-acc-set > 2678:?
+ 0.03% 2677:program/prog:vs.core/rt-acc-set > 1996:?

@@ -1,0 +1,9 @@
+preflight: bytes layer EQUAL
+KERNEL_KEYSTREAM=1 · kernel.wasm sha 1a625b5a39bc7401
+TEMPLATE: built from records by this link — 1796388 B sha 87d31208e5376edc in 35s
+stream: 6463 modules, 6463 non-empty
+link round 1: pairlink L 14184455 11412 5 7891 · drop 0 · verify rc=0
+byform VALID: 14184455 B sha 61a516abcfb768a3
+unresolved callees rc=1: UNRESOLVED-CALLEES: sites=1203 names=54 allowed=1203 stale=10 -> 0 UNRESOLVED, 10 STALE
+arm check rc=0: ARM-CHECK: sites=14547 names=59 arms=562 unserved=8 -> CLEAN
+BYFORM-LINK DONE

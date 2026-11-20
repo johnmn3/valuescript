@@ -156,6 +156,16 @@ def churn(D, n=3000):
 PERM = 2147483647
 
 
+def struct_alloc(K, shape, flags=0):
+    """sstruct.vs struct_alloc: [shape flags] since c-speed U2.1 K6a (the constructor writes the flags byte @+257),
+    [shape] before it — whichever the kernel under test exports"""
+    try:
+        return K["struct_alloc"](shape, flags)
+    except Exception as e:
+        if "parameters provided" not in str(e): raise
+        return K["struct_alloc"](shape)
+
+
 def hold_cached(S):
     """THE BOX CACHE'S HOLD (a Phase 3 census row). leg:runtime.box-i32 (program_runtime.vs cbox_i32) stores every box it
     mints into its cache ($bcache below 4096, $bdm past it) and hands the cached one out again — the cache is a HOLDER,
@@ -184,6 +194,9 @@ def world(args, nthreads=2):
     ctypes.c_int32.from_address(S.W.base + S.trace).value = S.trace_cap
     ctypes.c_int32.from_address(S.W.base + S.trace + 4).value = 0
     for t in S.t: t.K["tally_trace"](S.trace)
+    # THE STATS ARM (tally.vs tally_stats_arm, 1BRC Unit 1 T1 item 7): holds, drops, zeros, taken, published, forgot,
+    # flushes and the private free's freed are counted only when armed; armed here, before any check's first D.stats()
+    S.t[0].K["tally_stats_arm"](1)
     return S
 
 
@@ -305,7 +318,7 @@ def t4_uaf_classes(args):
     shape = K["shape_register"](sb, len(sig), 2, kt, tt); K["tally_permanent"](shape); m11 = D.mark()
     sc = Scope(D)
     def mk_struct(i):
-        st = K["struct_alloc"](shape)
+        st = struct_alloc(K, shape)
         K["struct_put"](st, 0, D.fresh(10 * i)); K["struct_put"](st, 1, D.fresh(10 * i + 1))
         return st
     for i in range(1, 6):
@@ -687,7 +700,7 @@ def s4_uaf_classes(args):
     task = KScope(D); tb = set()
     for i in range(1, 6):
         def mk(i=i):
-            st = K["struct_alloc"](shape); K["struct_put"](st, 0, D.fresh(10 * i)); K["struct_put"](st, 1, D.fresh(10 * i + 1)); return st
+            st = struct_alloc(K, shape); K["struct_put"](st, 0, D.fresh(10 * i)); K["struct_put"](st, 1, D.fresh(10 * i + 1)); return st
         tb |= S.reach(task.build(mk))
     tb.discard(shape)
     task.toss(); fr = D.freed(m11)
@@ -902,11 +915,49 @@ def s_unwind(args):
            % (len(jb), r1, r2))
 
 
+# ═══ c-speed U2.1 K3 — `reduced` as a typekey row (brief §3 K3; u2/U2.1-CHANGES.md §1a K3) ═════════════════════════════
+
+RDCD, FORM_MARK = 1145259090, 1297239878        # 'RDCD' LE (core.vs prog--reduced--1's frame-create typekey); 'FORM' (tally.vs TALLY_FORM_MARK)
+
+
+def t10_reduced(args):
+    """T10: a `reduced` is a one-slot RDCD FORM frame — 'RDCD' @0, the FORM mark @+4, the typekey's complement @+8, count 1
+    @+16, slot 0 (the value) @+24: program_runtime.vs $fcre's words, as core.vs prog--reduced--1 makes it. Built in a scope:
+    a frame holding a 20-entry map, and a reduced of a reduced of a fresh box. The tally reads the frame's slot
+    (tally_reads 1: 'RDCD' is a value form, tally.vs tl_value_form), so the scope's keep holds each frame and, through slot
+    0, what it holds; nothing is freed while the scope is open (a churn reuses freed slots); the toss frees each frame and
+    then its value, every block. RED before K3: 'RDCD' was unlisted — tl_rawformp walked the slot when held and
+    tl_freeable refused the frame, so the frame and everything it held were never freed"""
+    S = world(args); D = TD(S); K = D.K
+    def rdcd(x):
+        f = K["alloc_block"](3)                                   # 32 B: the 28-B frame; the words $fcre writes, each one
+        for o, v in ((0, RDCD), (4, FORM_MARK), (8, ~RDCD), (16, 1), (24, x)): st32(S, f + o, v)
+        return f
+    sc = KScope(D)
+    m0 = D.mark()
+    f1 = sc.build(lambda: rdcd(build_map(S, 20, 300)))
+    x1 = S.ld(f1 + 24); xb = S.reach(x1)
+    f2 = sc.build(lambda: rdcd(rdcd(D.fresh(77))))
+    f2i = S.ld(f2 + 24); bx = S.ld(f2i + 24)
+    every = xb | {f1, f2, f2i, bx}
+    reads = (K["tally_reads"](f1), K["tally_reads"](f2), K["tally_reads"](f2i))
+    counts = (D.count(f1), D.count(f2), D.count(f2i), D.count(bx))
+    churn(D)
+    during = (map_whole(S, x1, 20, 300) and S.ld(bx + 16) == 77 and S.ld(f2i) == RDCD
+              and not any(b in D.freed(m0) for b in every))
+    m1 = D.mark(); sc.toss(); fr = D.freed(m1)
+    left = [b for b in every if b not in fr]
+    st = D.stats()
+    ok = reads == (1, 1, 1) and during and not left and st["unheld"] == 0 and K["tally_scope_current"]() == 0
+    result("T10 a reduced frame and what it holds", ok, "tally_reads of the three frames %s (1: a value form); counts while kept (outer, nested outer, nested inner, box) %s; whole while the scope was open %s; after the toss %d of %d blocks still allocated %s; unheld %d"
+           % (reads, counts, during, len(left), len(every), [(b, D.count(b), S.ld(b)) for b in left[:4]], st["unheld"]))
+
+
 TESTS = [t1_zero_copy, t2_toss_reclaims, t3_foreign, t4_uaf_classes, t5_share, t6_reader, t7_deref_held, t8_scope_atoms,
          t9_exact, g1_move_between_atoms, g2_move_inside_one_atom, g6_page_labels, g7_lost_cas,
          s2_toss_reclaims, s3_foreign, s8_scope_atoms, s4_uaf_classes, s_g1_let_swap_swap, s_g3_two_adopters,
          s_g4_adopted_then_dropped, s_g5_outer_scope, s_g8_deref_kept, i1_intermediates, s_store, s_stale_xthread,
-         s_unwind]
+         s_unwind, t10_reduced]
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

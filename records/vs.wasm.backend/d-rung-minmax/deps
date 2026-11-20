@@ -1,0 +1,9 @@
+=
+vs.compiler-utils/dsl-list2
+vs.compiler-utils/dsl-list3
+vs.compiler-utils/dsl-list4
+vs.compiler-utils/vec-form
+vs.jit-wasm/call-arg
+vs.macros/defn-core
+vs.wasm.backend/d-emit-rung
+vs.wasm.backend/rung-s

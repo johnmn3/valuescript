@@ -1,0 +1,25 @@
+vs-record 1
+name eve.map/key-memo
+source vendor/eve/src/eve/map.cljc
+span sha256:27b59667eefbf2d5a40c47a2ba832bdb45530b862effa2b6e91e8158b9b7691e 40
+module value value.wasm sha256:1db1a9e673b6eafc49d3cd9b76e2f461cc9a54e9357d7a73ff31cf0dce0f6437 512 kind=2
+module meta meta.wasm sha256:2e6efab91bd1a86318a5af5dca07cd144e36fe1c102bac2b1d7df8212eee5702 680 kind=0
+leaf value 0 "eve.map/key-memo"
+leaf value 1 "vs.core/rt-kvmap-own"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.map/key-memo"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01key-memo"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+inline eve.encoding/new-cache
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

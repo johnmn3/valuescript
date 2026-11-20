@@ -1,0 +1,30 @@
+vs-record 1
+name java.lang.Double/exact-decimal
+source src/java/lang/Double.vs
+span sha256:4a4235ad9c4eca6db23b9ed2ecbc2e81b61b2c08bb3b8415baa0189993e4277f 681
+order 1007037
+module fn fn.wasm sha256:72edcfeba7c5005e5636b0f276b6d3c1bac0b12e5f10751b2ed811e43ac3f38e 10018 kind=1 arity=65
+leaf fn 0 "values-equal"
+leaf fn 1 "0"
+leaf fn 2 "empty?"
+leaf fn 3 "quot"
+leaf fn 4 "less-than"
+leaf fn 5 "values-not-equal"
+leaf fn 6 "conj"
+leaf fn 7 "vs.core/rt-supersede"
+leaf fn 8 "rem"
+leaf fn 9 "repeat"
+leaf fn 10 "vec"
+leaf fn 11 "into"
+leaf fn 12 "count"
+leaf fn 13 "nth"
+leaf fn 14 "identity"
+leaf fn 15 "java.lang.Double/limbs-trim"
+leaf fn 16 "first"
+leaf fn 17 "str"
+leaf fn 18 "lookup-value"
+leaf fn 19 "apply"
+leaf fn 20 "assoc"
+leaf fn 21 "cons"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

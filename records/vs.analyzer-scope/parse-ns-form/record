@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer-scope/parse-ns-form
 source src/vs/analyzer_scope.vs
 span sha256:818c4254c8727da4f195aa03cd0d2684193345578a3b23aa8f1a5d1e17658b8a 2353
+order 2
 module fn fn.wasm sha256:5f7db6d787acac66bbd1002c22af686f147530f9d150216d42f8263d2d1b6f3b 5479 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "in-ns"
@@ -30,4 +31,4 @@ leaf fn 23 "vs.analyzer-scope/parse-use"
 leaf fn 24 "refer-clojure"
 leaf fn 25 "vs.analyzer-scope/parse-refer-clojure"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,27 @@
+vs-record 1
+name eve.types/rename-fields
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:a6db289e393c21963628249c39efb41f1ce720805a13cfe8a03d89fadc353f1f 212
+module meta meta.wasm sha256:f2a7ada56f295bce9599ce6eae9d972b7f32d29db0de5e07459335efb23706f5 875 kind=0
+module fn fn.wasm sha256:2ccb86bf3a2da39cad76e955ec692aaa546d8c93b209ad6295b8198f04d0482f 366 kind=1 arity=67
+leaf meta 0 "eve.types/rename-fields"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.types"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rename-fields"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An eve-deftype's fields and body with the field names the JVM reserves renamed (__hash), as on the JVM and\x0a   babashka: [fields body]."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01_env"
+leaf meta 12 "\x01fields"
+leaf meta 13 "\x01body"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.sio/eve-renames"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

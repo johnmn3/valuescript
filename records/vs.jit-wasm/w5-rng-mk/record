@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-mk
+source src/vs/jit_wasm.vs
+span sha256:375d524353b8771c7c51be9115807abf8a3284111d483dc93765e75d0ae1ed14 108
+order 402
+module fn fn.wasm sha256:9eacb20e20fae6557d7531154a70c5d881dac1002be82ac2253dc1fd2e3438c5 792 kind=1
+leaf fn 0 "less-or-equal"
+leaf fn 1 "greater-or-equal"
+inline vs.jit-wasm/w5-rng-cap
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

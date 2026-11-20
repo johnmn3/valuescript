@@ -3,7 +3,7 @@
 vs.core/prog--long--1
 vs.core/prog-h-fmt-digits-le?
 vs.core/rt-nkind
-vs.core/rt-ssub
+vs.core/rt-ssub-r
 vs.core/rt-str-byte?
 vs.core/rt-str1
 vs.core/rt-strlen

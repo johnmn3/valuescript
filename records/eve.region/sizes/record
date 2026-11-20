@@ -1,0 +1,24 @@
+vs-record 1
+name eve.region/sizes
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:7c9222ecda00eb879ab50cae73a87e02fb099adaa4ecd145309b056f7a98e02a 31
+module value value.wasm sha256:03e9bcf9fe761cfce3ed87d20f28e54e817a988635b918bc4ee74471dce4c01b 512 kind=2
+module meta meta.wasm sha256:fdf26539541e43020f7b9a4128641a0a740b58f181fdaf1a809159f06649d4ef 680 kind=0
+leaf value 0 "eve.region/sizes"
+leaf value 1 "vs.core/rt-kvmap-own"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.region/sizes"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.region"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sizes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

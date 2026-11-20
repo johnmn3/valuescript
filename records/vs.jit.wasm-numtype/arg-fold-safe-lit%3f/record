@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.wasm-numtype/arg-fold-safe-lit?
 source src/vs/jit/wasm_numtype.vs
 span sha256:6bced0a07bc33fc05ceee688e88d05bcccee006b9bb05a44594710c614b6a35b 103
+order 35
 module fn fn.wasm sha256:88295d7afd6955894b62370bf998721a5da35ca43ae12c5150dcb658f406ffd2 1237 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:literal"
@@ -13,4 +14,4 @@ inline vs.jit.wasm-numtype/fold-safe-int?
 inline vs.jit.wasm-numtype/lit-value
 inline vs.jit.wasm-numtype/literal-int-node?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

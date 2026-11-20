@@ -1,0 +1,12 @@
+vs-record 1
+name java.lang.String/last-index-of-units
+source src/java/lang/String.vs
+span sha256:b8c76cd9d9e9644ff4e992b179925916a0df2cbf8426c9bac45a65ed9413215f 349
+order 1007495
+module fn fn.wasm sha256:483775f5b33446ddfa27286ec108adec61faa32b0b0ba7e5c7237aa2a3468c81 1246 kind=1 arity=67
+leaf fn 0 "count"
+leaf fn 1 "values-equal"
+leaf fn 2 "nth"
+leaf fn 3 "values-not-equal"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -3,11 +3,11 @@ vs-pos 1 relative
 354 2 2 11 2 23 vs.wasm.encode/fidx
 411 2 -1 46 -1 53
 469 2 2 11 2 23 vs.wasm.encode/fidx
-669 2 -5 90 -5 92
+669 2 -5 52 -5 63
 682 2 2 11 2 23 vs.wasm.encode/fidx
 683 2 -1 29 -1 37
 695 2 2 11 2 23 vs.wasm.encode/fidx
-708 2 -5 52 -5 63
+708 2 -1 25 -1 60
 722 2 2 11 2 23 vs.wasm.encode/fidx
 724 2 2 3 2 67
 726 2 2 29 2 37

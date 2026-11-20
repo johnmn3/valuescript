@@ -1,0 +1,22 @@
+vs-record 1
+name eve.tally/F_LEAF
+source vendor/eve/src/eve/tally.cljc
+span sha256:38a29d16450173ff042c21bebe1715bc1cd12915eeb8a8e12e6ca1c4c1909aa0 24
+module value value.wasm sha256:acff6856be94ddfe5ce7b8a692603f17bd6404beb932426a5f58debc4fb82ba9 455 kind=2
+module meta meta.wasm sha256:a79342f7e27cbdcf15ea982a8797f66a8cea665e9e947178661899c5edd03390 678 kind=0
+leaf value 0 "eve.tally/F_LEAF"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.tally/F_LEAF"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01F_LEAF"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

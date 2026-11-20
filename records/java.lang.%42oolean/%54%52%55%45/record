@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Boolean/TRUE
+source src/java/lang/Boolean.vs
+span sha256:013f083c61074b679e5779039842b670cd534cd5b4f0d043ef7b52c3330fbbb3 15
+module value value.wasm sha256:7b1992f2820e2383b613a8e72e12fecfc1ca778359626879fa471cf221973229 474 kind=2
+leaf value 0 "java.lang.Boolean/TRUE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,45 @@
+vs-record 1
+name eve.flat.chunk/pack-all
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:391b5a2d723d3fbd9f8861bda041038d605d755ccc41d41cb058bd2e93f86b3c 2039
+module meta meta.wasm sha256:cc7890dc61adac1c0415885363e688aec3a28a57193f3d8ba1b7597c8c38e21d 1585 kind=0
+module fn fn.wasm sha256:896401b9b045ba351956a2e87f2e5fa630fe80e47c958bc21bec4586fd6cd984 1769 kind=1 arity=65
+leaf meta 0 "eve.flat.chunk/pack-all"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pack-all"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Values packed into chunks of at most 65,535 bytes: a vector of chunk\x0a   byte arrays, each chunk's root the vector of its values. A chunk\x0a   seals when the next value would pass the target; one oversize value\x0a   makes one wide chunk (FORMAT-V1 \xc2\xa72, C1.3). The seal test is exact \xe2\x80\x94\x0a   a candidate prefix is encoded in full and its length measured \xe2\x80\x94\x0a   but the longest fitting prefix is found by binary search over\x0a   prefix lengths, so a chunk costs O(log n) full encodes, not one\x0a   full encode per row against a chunk-sized accumulator. Encoded\x0a   length is not strictly non-decreasing in prefix length (a vector\x0a   of maps switches representation as it grows), so the search can in\x0a   principle stop a row or two short of the longest fitting prefix;\x0a   every emitted chunk is a prefix that was itself measured fitting\x0a   (or the lone oversize row), so the size cap always holds."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01values"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "empty?"
+leaf fn 2 "eve.flat.chunk/to-rep"
+leaf fn 3 "eve.flat.chunk/scan"
+leaf fn 4 "eve.flat.chunk/build-chunk"
+leaf fn 5 "identity"
+leaf fn 6 "make-fn-value"
+leaf fn 7 "mapv"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "clo-6f8cf575803a3c80"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "=="
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "vs.core/num-quot"
+leaf fn 16 "vs.core/num-dec"
+leaf fn 17 "subvec"
+leaf fn 18 "conj"
+leaf fn 19 "vs.core/rt-supersede"
+inline eve.flat.chunk/pack-rep
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -34,7 +34,7 @@ member namespace runs the member. Each case below is a one-form defn in a member
 | `rest`, `cons`, `concat`, `into`, `mapv`, `map`, `apply`, `empty?`, `subvec`, `seq?` | **trips** | works |
 | `assoc`, `zipmap`, `symbol`, `namespace`, `keyword?`, `string?`, `quot`, `integer?`, `NaN?`, `gensym` | **trips** | works |
 | `try` (any `try`, even one that throws nothing: `try-runtime`), `ex-info` | **trips** | works |
-| a variadic defn called with arguments (`vs.core/strict-equal?`); the 0-argument call works | **trips** | works |
+| a name declared with no body anywhere in the corpus — THE LINK binds every by-name site to the name-throwing stub DIRECT/throw-2 (the former example: `vs.core/strict-equal?`, core.vs `declare` only until 2026-11-09 — MEASURED on pair 2f21adcad000bcca: a program's `(undefined? 1)` → `RUN-TRIP form 0 vs.core/strict-equal?`, the builder's packed `cons` → vs-seq → `X 2 0 1425 vs.core/strict-equal?` rc 75. Since 2026-11-09 it has a 2-arity body calling the ground row `rt-ident?`, which binds from a member, so it is no longer in this row: on the candidate builder `bfbf1d2b221250a6` a program's `(strict-equal? 1 1)` and a member's `(keyword-identical? :a :a)` both answer) | **trips** | **trips** |
 | `number?` of a number, `swap!`, `conj` onto a list | **crashes** (wasm trap) | works |
 | `str` of a symbol | keeps the symbol's 0x01 tag | the name |
 | `vector?` of a vector form (`vs.form-runtime/makeVector`, `cu/vec-form`) | false | true |

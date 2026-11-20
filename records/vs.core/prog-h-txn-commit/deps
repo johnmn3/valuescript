@@ -1,12 +1,12 @@
 +
 <
+js/kr.runtime_deref
 vs.core/prog-h-agent-dispatch
 vs.core/prog-h-ref-validate
 vs.core/prog-h-state-notify
 vs.core/rt-accnew
 vs.core/rt-accpush
 vs.core/rt-atom-mark!
-vs.core/rt-atom-peek
 vs.core/rt-atom-write!
 vs.core/rt-nil
 vs.core/rt-seqat

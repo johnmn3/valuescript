@@ -1,0 +1,43 @@
+vs-record 1
+name clo-2fef0fd828437c5e
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:46c51f92dfda129e11a020e45211d9fbcdd212ccb9ad1c7ce189e3c21e09c56b 109
+order 1011032
+module clo-2fef0fd828437c5e clo-2fef0fd828437c5e.wasm sha256:1a54bc63cd761056ffb0c32ef25461ff1eb4d9e468cd8671a6a5160e96b70d0b 5357 kind=1 cid=clo-2fef0fd828437c5e capc=2 argc=1 arity=67
+leaf clo-2fef0fd828437c5e 0 "vs.core/rt-lng-bits"
+leaf clo-2fef0fd828437c5e 1 "\x02:vs-lay--1363630886"
+leaf clo-2fef0fd828437c5e 2 "vs.core/rt-slot-ref"
+leaf clo-2fef0fd828437c5e 3 "\x02:plans"
+leaf clo-2fef0fd828437c5e 4 "vs.core/rt-field"
+leaf clo-2fef0fd828437c5e 5 "deref"
+leaf clo-2fef0fd828437c5e 6 "get"
+leaf clo-2fef0fd828437c5e 7 "eve.flat.chunk/batch-parts*"
+leaf clo-2fef0fd828437c5e 8 "vs.core/rt-win-open"
+leaf clo-2fef0fd828437c5e 9 "vs.core/rt-win-q1"
+leaf clo-2fef0fd828437c5e 10 "vs.core/rt-win-q2"
+leaf clo-2fef0fd828437c5e 11 "assoc"
+leaf clo-2fef0fd828437c5e 12 "lookup-value"
+leaf clo-2fef0fd828437c5e 13 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-2fef0fd828437c5e 14 "\x02:shapes"
+leaf clo-2fef0fd828437c5e 15 "\x02:shape"
+leaf clo-2fef0fd828437c5e 16 "nth"
+leaf clo-2fef0fd828437c5e 17 "\x02:t"
+leaf clo-2fef0fd828437c5e 18 "\x02:types"
+leaf clo-2fef0fd828437c5e 19 "\x02:key"
+leaf clo-2fef0fd828437c5e 20 "\x02:fp"
+leaf clo-2fef0fd828437c5e 21 "eve.flat.chunk/type-registry"
+leaf clo-2fef0fd828437c5e 22 "eve.flat.chunk/fp-key"
+leaf clo-2fef0fd828437c5e 23 "eve.flat.chunk/batch-field-cols"
+leaf clo-2fef0fd828437c5e 24 "eve.flat.chunk/RowSource--vs-shape"
+leaf clo-2fef0fd828437c5e 25 "\x02:vs-lay--1724047067"
+leaf clo-2fef0fd828437c5e 26 "vs.core/rt-struct-alloc-t"
+leaf clo-2fef0fd828437c5e 27 "vs.core/rt-dbl-bits"
+leaf clo-2fef0fd828437c5e 28 "vs.core/rt-struct-set-mut"
+leaf clo-2fef0fd828437c5e 29 "eve.flat.chunk/->FlatRow"
+leaf clo-2fef0fd828437c5e 30 "eve.flat.chunk/flat-handle?"
+leaf clo-2fef0fd828437c5e 31 "eve.flat.chunk/IFlatHandle--vs-t--rep"
+leaf clo-2fef0fd828437c5e 32 "vs.core/rt-ptab-call1"
+leaf clo-2fef0fd828437c5e 33 "eve.flat.chunk/to-rep"
+leaf clo-2fef0fd828437c5e 34 "vs.core/num-long"
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

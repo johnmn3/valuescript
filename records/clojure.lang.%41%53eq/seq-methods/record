@@ -1,0 +1,50 @@
+vs-record 1
+name clojure.lang.ASeq/seq-methods
+source src/clojure/lang/ASeq.vs
+span sha256:e99d2d9d103903fcc0e57e2731af20ac8965b2703ec59b24b2b9ecdc95cec8a7 964
+module value value.wasm sha256:b1172b503d0d6d803215c7810d5aa4df6f4286fadc50457fa59a95fbcc4619c3 1820 kind=2
+leaf value 0 "clojure.lang.ASeq/seq-methods"
+leaf value 1 "first"
+leaf value 2 "clo-a299c067a92d28be"
+leaf value 3 "next"
+leaf value 4 "clo-b1b1a7f0be009840"
+leaf value 5 "more"
+leaf value 6 "clo-2bf7b6c1afc3630f"
+leaf value 7 "seq"
+leaf value 8 "clo-bfbbd75d247f2d35"
+leaf value 9 "cons"
+leaf value 10 "clo-d6dab586191d18cc"
+leaf value 11 "count"
+leaf value 12 "clo-6a9ba5a7b15c916b"
+leaf value 13 "size"
+leaf value 14 "isEmpty"
+leaf value 15 "clo-552e10b92317d1c9"
+leaf value 16 "get"
+leaf value 17 "clo-cf5b4ba62b664ceb"
+leaf value 18 "contains"
+leaf value 19 "clo-60a377fef0d40138"
+leaf value 20 "indexOf"
+leaf value 21 "clo-abbf35013bb2eec6"
+leaf value 22 "iterator"
+leaf value 23 "clo-c93493d1eae1b7b7"
+leaf value 24 "toArray"
+leaf value 25 "clo-487730d5b4f48efc"
+leaf value 26 "peek"
+leaf value 27 "pop"
+leaf value 28 "empty"
+leaf value 29 "clo-019f6e97ddcc703b"
+leaf value 30 "meta"
+leaf value 31 "clo-addf9f793bec966c"
+leaf value 32 "withMeta"
+leaf value 33 "clo-f366c9b3a6db627c"
+leaf value 34 "equiv"
+leaf value 35 "clo-ace59c53e86c727e"
+leaf value 36 "equals"
+leaf value 37 "toString"
+leaf value 38 "clo-bf27847651b6eed7"
+leaf value 39 "vs.core/rt-kvmap-own"
+leaf value 40 "vs.core/rt-def-set!"
+inline clojure.lang.ASeq/nth-seq
+inline clojure.lang.SeqIterator/iterator-of
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

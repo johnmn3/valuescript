@@ -1,7 +1,8 @@
 >=
 vs.core/prog-h-hof-xfdone
-vs.core/prog-h-hof-xfpush
+vs.core/prog-h-hof-xfstep
 vs.core/prog-h-lzstep
+vs.core/prog-h-reduced?
 vs.core/rt-cell-first
 vs.core/rt-cell-rest
 vs.core/rt-hof-len

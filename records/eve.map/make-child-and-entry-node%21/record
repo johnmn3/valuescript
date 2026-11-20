@@ -1,0 +1,64 @@
+vs-record 1
+name eve.map/make-child-and-entry-node!
+source vendor/eve/src/eve/map.cljc
+span sha256:555f091c0c4f17ee80a101db4f51fbf2acf1b558aaa1ef37e2ccb61eaf36c84a 675
+module meta meta.wasm sha256:52dc93568947962b9d92580a210a048c5366a6fb59a04490487752d4b31559c9 936 kind=0
+module fn fn.wasm sha256:1fadade766c14039b192935b520d46da0361b8b5d6f8e0fb1b1459a843390373 10477 kind=1 arity=71
+leaf meta 0 "eve.map/make-child-and-entry-node!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01make-child-and-entry-node!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Create bitmap node with 1 data entry and 1 child."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01data-bm"
+leaf meta 13 "\x01node-bm"
+leaf meta 14 "\x01child-off"
+leaf meta 15 "\x01kh"
+leaf meta 16 "\x01kb"
+leaf meta 17 "\x01vb"
+leaf meta 18 "\x02:private"
+leaf meta 19 "zipmap"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "alength"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "eve.map/NODE_HEADER_SIZE"
+leaf fn 3 "lookup-value"
+leaf fn 4 "number?"
+leaf fn 5 "eve.slab-io/domains"
+leaf fn 6 "deref"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "mmap/i32"
+leaf fn 9 "nth"
+leaf fn 10 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 11 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 12 "eve.map/NODE_TYPE_BITMAP"
+leaf fn 13 "vs.core/num-band"
+leaf fn 14 "vs.core/num-ushr"
+leaf fn 15 "vs.core/num-mul"
+leaf fn 16 "mmap/u8!"
+leaf fn 17 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "mmap/u16!"
+leaf fn 20 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 21 "vs.core/num-zero?"
+leaf fn 22 "mmap/store-i32!"
+leaf fn 23 "mmap/i32!"
+leaf fn 24 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 25 "eve.map/write-kv!"
+leaf fn 26 "vs.core/num-uint"
+inline eve.map/calc-kv-size
+inline eve.map/kv-total-cache
+inline eve.slab-io/alloc!
+inline eve.slab-io/write-i32!
+inline eve.slab-io/write-u16!
+inline eve.slab-io/write-u8!
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

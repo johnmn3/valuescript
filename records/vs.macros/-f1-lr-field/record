@@ -1,0 +1,22 @@
+vs-record 1
+name vs.macros/-f1-lr-field
+source src/vs/macros.vs
+span sha256:c9e8036479c4982f78f8687f4d294fb0ff816c586a1bdfd556f118f3911d4926 149
+order 324
+module fn fn.wasm sha256:7f4f53f5457416506e5129812d9df3a7eeb17e486bf550caf334035b5cbbea30 1108 kind=1
+leaf fn 0 "rt-field"
+leaf fn 1 "vs.core"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "vs.reader-host/keyword"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/formCount"
+leaf fn 10 "vs.form-runtime/makeList"
+inline vs.macros/-acc5
+inline vs.macros/-kw
+inline vs.macros/-make-list
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

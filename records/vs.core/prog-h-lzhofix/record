@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzhofix
 source src/vs/core.vs
 span sha256:ecde50c26faf012afb7e12685e5516b8a9b8fa9aa6f75d8e8ab2b220040eb810 1034
+order 677
 module fn fn.wasm sha256:e5c470daa308d27e71f5020764399df4c373e8557d9a0df6987a0b641fe0a5df 3343 kind=1
 module clo-8f2c2e4ad131d23b clo-8f2c2e4ad131d23b.wasm sha256:3954335c810eba8bbb3caab7d67d63c36b2f9bda9882b9f8a64604aca72d422e 355 kind=1 cid=clo-8f2c2e4ad131d23b capc=2 argc=0
 module clo-2bc784744846d073 clo-2bc784744846d073.wasm sha256:49fd9331f52631ff3319f1cc8050357dc1911d56b6db583c7d057339d996a03b 434 kind=1 cid=clo-2bc784744846d073 capc=2 argc=0
@@ -28,4 +29,4 @@ inline vs.core/prog-h-lzchunk
 inline vs.core/prog-h-lzemit?
 inline vs.core/prog-h-lzval
 layout value
-minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

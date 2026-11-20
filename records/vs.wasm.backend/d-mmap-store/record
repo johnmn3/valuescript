@@ -1,8 +1,9 @@
 vs-record 1
 name vs.wasm.backend/d-mmap-store
 source src/vs/wasm/backend.vs
-span sha256:2f52ae30eee93ddaa91718ab6700b03e47d765238f0df277ba7b82d6bae35592 1424
-module fn fn.wasm sha256:892af59504575d798e176f97966d58f5a00b52cdccca5aa593296becb19b4f53 4781 kind=1
+span sha256:7ffd497ed9c5663d4c3e3285b4a34614423852385d8b014c710cdfdb326d4d87 2417
+order 97
+module fn fn.wasm sha256:e0b346e5217de5b11dd731494f5abb77f052c970ebe793b4d1bf806feb3735f0 5589 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-op"
 leaf fn 1 "greater-or-equal"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"
@@ -32,41 +33,45 @@ leaf fn 25 "l"
 leaf fn 26 "str"
 leaf fn 27 "vs.reader-host/sym"
 leaf fn 28 "vs.jit-wasm/-wcoff"
-leaf fn 29 "vs.wasm.backend/gap-mode"
-leaf fn 30 "deref"
-leaf fn 31 "vs.wasm.backend/gap-why-mode"
-leaf fn 32 "VS_UNI_FRAME"
-leaf fn 33 "System/getenv"
-leaf fn 34 "why"
-leaf fn 35 "reset!"
-leaf fn 36 "UNI-GAP"
-leaf fn 37 "w5-emit-mmap-store: the callee leaf"
-leaf fn 38 "println"
-leaf fn 39 "vs.jit-wasm/emit-gap"
-leaf fn 40 "\x02:dsl-gap"
-leaf fn 41 "vs.core/rt-kvmap-own"
-leaf fn 42 "throw-error"
-leaf fn 43 "\x01wasm\x00set!"
-leaf fn 44 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 45 "vs.compiler-utils/pair-form"
-leaf fn 46 "\x01wasm\x00if"
-leaf fn 47 "\x02:-"
-leaf fn 48 "\x02:none"
-leaf fn 49 "vs.wasm.backend/d-mmap-addr-test"
-leaf fn 50 "\x01wasm\x00<u"
-leaf fn 51 "less-than"
-leaf fn 52 "\x01wasm\x00bit-xor"
-leaf fn 53 "\x01wasm\x00i32-load"
-leaf fn 54 "\x02:offset"
-leaf fn 55 "vs.compiler-utils/dsl-list6"
-leaf fn 56 "\x01wasm\x00drop"
-leaf fn 57 "vs.compiler-utils/dsl-list1"
-leaf fn 58 "vs.wasm.backend/d-mmap-vals-boxed"
-leaf fn 59 "vs.compiler-utils/form-concat"
-leaf fn 60 "vs.jit-wasm/wu-fi-d2"
-leaf fn 61 "vs.compiler-utils/form-conj"
-leaf fn 62 "vs.wasm.backend/callee"
-leaf fn 63 "vs.compiler-utils/dsl-list*"
+leaf fn 29 "vs.jit-wasm/w5-store-spill?"
+leaf fn 30 "vs.jit-wasm/numbox-scratch"
+leaf fn 31 "vs.wasm.backend/gap-mode"
+leaf fn 32 "deref"
+leaf fn 33 "vs.wasm.backend/gap-why-mode"
+leaf fn 34 "VS_UNI_FRAME"
+leaf fn 35 "System/getenv"
+leaf fn 36 "why"
+leaf fn 37 "reset!"
+leaf fn 38 "UNI-GAP"
+leaf fn 39 "w5-emit-mmap-store: the callee leaf"
+leaf fn 40 "println"
+leaf fn 41 "vs.jit-wasm/emit-gap"
+leaf fn 42 "\x02:dsl-gap"
+leaf fn 43 "vs.core/rt-kvmap-own"
+leaf fn 44 "throw-error"
+leaf fn 45 "\x01wasm\x00set!"
+leaf fn 46 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 47 "vs.compiler-utils/pair-form"
+leaf fn 48 "\x01wasm\x00if"
+leaf fn 49 "\x02:-"
+leaf fn 50 "\x02:none"
+leaf fn 51 "vs.wasm.backend/d-mmap-addr-test"
+leaf fn 52 "\x01wasm\x00<u"
+leaf fn 53 "less-than"
+leaf fn 54 "\x01wasm\x00bit-xor"
+leaf fn 55 "\x01wasm\x00i32-load"
+leaf fn 56 "\x02:offset"
+leaf fn 57 "vs.compiler-utils/dsl-list6"
+leaf fn 58 "\x01wasm\x00drop"
+leaf fn 59 "vs.compiler-utils/dsl-list1"
+leaf fn 60 "vs.wasm.backend/d-box-local"
+leaf fn 61 "vs.wasm.backend/d-mmap-vals-boxed"
+leaf fn 62 "vs.compiler-utils/form-concat"
+leaf fn 63 "vs.jit-wasm/wu-fi-d2"
+leaf fn 64 "vs.compiler-utils/form-conj"
+leaf fn 65 "vs.wasm.backend/callee"
+leaf fn 66 "vs.compiler-utils/dsl-list*"
+leaf fn 67 "vs.compiler-utils/dsl-list5"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-mmap-addr
 inline vs.wasm.backend/d-mmap-store-op
@@ -74,5 +79,6 @@ inline vs.wasm.backend/d-mmap-vals-raw
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
+inline vs.wasm.backend/rung-s
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,eb7cddae7f9d371a003a3e6f7464f610d9aa6702648e95e90bfcc6aba5e62396,91ddfe810d26557ccb3a8f792e8a6fb433b2df40f2a0455edb4010cf4ca79274
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

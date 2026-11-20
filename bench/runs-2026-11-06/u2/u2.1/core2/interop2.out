@@ -1,0 +1,41 @@
+ANSWER 1 compile-us=37377 load-us=3084 -
+ANSWER 2 compile-us=786229 load-us=3263 -
+ANSWER 3 compile-us=164725 load-us=9449 1145259090
+ANSWER 4 compile-us=148924 load-us=6664 false
+ANSWER 5 compile-us=143060 load-us=6723 true
+ANSWER 6 compile-us=141023 load-us=7196 3
+ANSWER 7 compile-us=39550 load-us=3026 -
+ANSWER 8 compile-us=121060 load-us=3876 E:vs.interop/class-name-of
+ANSWER 9 compile-us=105068 load-us=6301 registry
+ANSWER 10 compile-us=105103 load-us=6717 -chains
+ANSWER 11 compile-us=103671 load-us=6801 -methods
+ANSWER 12 compile-us=102318 load-us=6175 -object-ids
+ANSWER 13 compile-us=52793 load-us=3697 builtin-text
+ANSWER 14 compile-us=168701 load-us=5649 -class-name
+ANSWER 15 compile-us=184590 load-us=6112 -read-builtin
+ANSWER 16 compile-us=99042 load-us=6386 -builtin
+ANSWER 17 compile-us=153268 load-us=5348 builtin
+ANSWER 18 compile-us=154105 load-us=5544 class-info
+ANSWER 19 compile-us=140064 load-us=5518 class-for
+ANSWER 20 compile-us=144029 load-us=5796 class?*
+ANSWER 21 compile-us=152711 load-us=6191 type-key->class-name
+ANSWER 22 compile-us=147083 load-us=5445 -typed-host?
+ANSWER 23 compile-us=261105 load-us=9002 class-name-of
+ANSWER 24 compile-us=172049 load-us=6484 class-of
+ANSWER 25 compile-us=159493 load-us=6111 direct-supers
+ANSWER 26 compile-us=167934 load-us=6058 linearize*
+ANSWER 27 compile-us=152895 load-us=5721 linearize
+ANSWER 28 compile-us=150864 load-us=5895 supers-of
+ANSWER 29 compile-us=158263 load-us=5944 subclass?
+ANSWER 30 compile-us=154447 load-us=5572 instance-of?
+ANSWER 31 compile-us=65551 load-us=15521 class-name-of reduced "clojure.lang.Reduced"
+ANSWER 32 compile-us=71454 load-us=24287 E:vs.core/is-empty
+ANSWER 33 compile-us=71408 load-us=4190 E:vs.core/is-empty
+ANSWER 34 compile-us=69722 load-us=4467 E:vs.core/is-empty
+ANSWER 35 compile-us=67428 load-us=5698 E:vs.core/is-empty
+ANSWER 36 compile-us=63966 load-us=3732 E:clojure.string/split-lines
+ANSWER 37 compile-us=77046 load-us=6812 class-of name "clojure.lang.Reduced"
+ANSWER 38 compile-us=123788 load-us=5326 E:vs.core/is-empty
+ANSWER 39 compile-us=61932 load-us=4047 E:clojure.string/split-lines
+ANSWER 40 compile-us=122906 load-us=5935 controls ["java.lang.Long" "clojure.lang.PersistentVector" "clojure.lang.PersistentArrayMap" nil "java.lang.String" "clojure.lang.Keyword" "clojure.lang.Atom" "java.lang.Double"]
+ses.sh: done (81 requests sent; rows in /home/user/atom.broker/vs/.work/core2/interop2/rows, stderr in /home/user/atom.broker/vs/.work/core2/interop2/err)

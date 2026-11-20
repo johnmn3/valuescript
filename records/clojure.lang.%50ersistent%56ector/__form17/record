@@ -1,0 +1,11 @@
+vs-record 1
+name clojure.lang.PersistentVector/__form17
+source src/clojure/lang/PersistentVector.vs
+span sha256:ba43aec593ea2eb1d7daae40d719268a8859ad9ecef8dd89d185612bba89bcfb 86
+module meta meta.wasm sha256:73ae59a4fc640250ee1d7c9fdf541bed8149bee9c52d2469d36b4be452cc7e47 462 kind=0
+leaf meta 0 "clojure.lang.IFn"
+leaf meta 1 "java.util.concurrent.Callable"
+leaf meta 2 "java.lang.Runnable"
+leaf meta 3 "clojure.lang.PersistentVector/interface!"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

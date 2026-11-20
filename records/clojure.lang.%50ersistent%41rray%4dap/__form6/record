@@ -1,0 +1,9 @@
+vs-record 1
+name clojure.lang.PersistentArrayMap/__form6
+source src/clojure/lang/PersistentArrayMap.vs
+span sha256:572bf2d4a182fa3e4fd02188046555036c8eb64656f3585c054466629fd84037 46
+module meta meta.wasm sha256:8c42aaa160e545157b62c4cc5c43dc0c495ca0e9daab28aebf1b7dd265350cbc 404 kind=0
+leaf meta 0 "clojure.lang.IMapIterable"
+leaf meta 1 "clojure.lang.PersistentVector/interface!"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

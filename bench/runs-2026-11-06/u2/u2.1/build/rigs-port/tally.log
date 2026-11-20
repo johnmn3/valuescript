@@ -1,0 +1,55 @@
+RESULT T1 zero-copy promotion               PASS  N=1000 adopter holds the scope's own blocks True; blocks the adoption allocated 2 (the result reaches 1304); whole after the toss True; the result's count after the toss 1 | N=10000 adopter holds the scope's own blocks True; blocks the adoption allocated 2 (the result reaches 12316); whole after the toss True; the result's count after the toss 1 | N=30000 adopter holds the scope's own blocks True; blocks the adoption allocated 2 (the result reaches 39082); whole after the toss True; the result's count after the toss 1
+  (t1_zero_copy: 9.1s)
+RESULT T2 toss reclaims leftovers           PASS  leftover blocks 1917, still allocated after the toss 0; result whole after churn True; the toss freed 1894; unheld drops 0
+  (t2_toss_reclaims: 1.5s)
+RESULT T3 foreign value refused             PASS  raised: swap!: value allocated in atom domain 4 (foreign); the atom is in domain 0 (runtime); atom unchanged True; the foreign root's page label 4, the atom's 0
+  (t3_foreign: 0.8s)
+RESULT T4 the use-after-free classes        PASS  ML-1a cached box intact True | ML-1b table-held insert intact True (control: an insert the rig never held kept by the kernel's intern True) | ML-9 form local whole True | ML-10 120 scopes, map whole True | ML-11 5 structs + ref fields reclaimed, shape intact True (structs 5, blocks 18, not freed 0: []; shape freed False) | unheld drops 0
+  (t4_uaf_classes: 3.2s)
+RESULT T5 cross-atom share                  PASS  M's count once b stored it 2; both wrote inside it (a's view intact True); after a dropped its copy b's map whole with b's write True; after b dropped it 0 of 143 blocks still allocated; incs 0 decs 186 over the drops; unheld 0
+  (t5_share: 0.9s)
+RESULT T6 cross-thread reader pin           PASS  held value whole while pinned True; freed after the unpin True (378 blocks)
+  (t6_reader: 0.9s)
+RESULT T7 deref held across the source's write PASS  held value whole until the toss True; freed at the toss True (257 blocks)
+  (t7_deref_held: 1.0s)
+RESULT T8 atoms a scope creates             PASS  19 dropped atoms: 0 of 760 blocks still allocated after the toss; the adopted atom's value whole True; unheld 0
+  (t8_scope_atoms: 1.0s)
+RESULT T9 counts on an unshared atom        PASS  200 writes into a 10,000-entry map: blocks the diff names 1053, the tally freed them all write by write True; cost 70.4 incs + 80.9 decs a write (plus 5.3 blocks made counted); count-table entries after 0; queue 0; the map whole True
+  (t9_exact: 61.7s)
+RESULT G1 move between atoms                PASS  scope holds x: b's value whole after the scope / flush and a churn True; taken back 0; after b drops it 0 of 66 blocks still allocated | deferred release, one pin: b's value whole after the scope / flush and a churn True; taken back 0; after b drops it 0 of 66 blocks still allocated | two threads: b's value whole after the scope / flush and a churn True; taken back 0; after b drops it 0 of 66 blocks still allocated | x is a's whole value: b's value whole after the scope / flush and a churn True; taken back 1; after b drops it 0 of 66 blocks still allocated
+  (g1_move_between_atoms: 3.7s)
+RESULT G2 move inside one atom              PASS  moved value whole True; the move's tally work: 7 blocks made counted, 83 increments, 96 decrements (the orphan rule read 2,761 blocks of the new value for this write, gaps-results-2026-10-20)
+  (g2_move_inside_one_atom: 1.1s)
+RESULT G6 page labels, not owners           PASS  200 three-entry atoms (each written once): 5 pages, 2.38 MiB; allocator-id switches in tally.vs: 0; the thread's id unchanged True
+  (g6_page_labels: 1.1s)
+RESULT G7 lost CAS frees its log            PASS  the attempt's own 2 blocks all freed True (by its log close 0, the rest by the drop of its held candidate at the flush); a's live value (66 blocks) whole True; the winner's value whole True
+  (g7_lost_cas: 0.8s)
+RESULT S-T2 scope toss reclaims leftovers   PASS  leftover blocks 1960, still allocated after the toss 0; the toss freed 1960; the adopted result whole True; unheld 0; scope stack empty True
+  (s2_toss_reclaims: 1.6s)
+RESULT S-T3 foreign store refused           PASS  raised: swap!: value allocated in atom domain 4 (foreign); the atom is in domain 0 (runtime); the atom unchanged True
+  (s3_foreign: 0.8s)
+RESULT S-T8 atoms a scope creates           PASS  19 dropped atoms: 0 of 760 blocks still allocated after the toss; the adopted atom whole True; unheld 0
+  (s8_scope_atoms: 0.9s)
+RESULT S-T4 the five UAF classes            PASS  ML-1a True | ML-1b True | ML-9 True | ML-10 True | ML-11 True | unheld 0
+  (s4_uaf_classes: 3.2s)
+RESULT S-G1 let / swap! / swap!             PASS  x whole in b after the scope's toss True; after b drops it 0 of 66 blocks still allocated
+  (s_g1_let_swap_swap: 0.9s)
+RESULT S-G3 one scope, two adopters         PASS  after b dropped its adopted value 0 of 66 blocks never freed; a's value whole True
+  (s_g3_two_adopters: 0.8s)
+RESULT S-G4 adopted, dropped before the toss PASS  0 of 66 blocks never freed
+  (s_g4_adopted_then_dropped: 0.8s)
+RESULT S-G5 long-lived outer scope          PASS  blocks freed while the outer scope was open 13200; queued then 0; freed at its toss 13
+  (s_g5_outer_scope: 1.8s)
+RESULT S-G8 deref kept by the scope         PASS  held value whole after the source's write and a churn True; freed at the toss True (257 blocks)
+  (s_g8_deref_kept: 1.2s)
+RESULT I-1 build intermediates freed at the toss PASS  a 100-entry map built in a scope: 1564 blocks allocated over the scope's life, 1556 freed -> 8 left (0 new bitmap leaves); the value reached 133; the toss's log close freed 244 (no holder took them), its flush 133 | a 2000-entry map built in a scope: 34334 blocks allocated over the scope's life, 34324 freed -> 10 left (0 new bitmap leaves); the value reached 2695; the toss's log close freed 6466 (no holder took them), its flush 2695 | a 2000-entry map built in a scope: 34324 blocks allocated over the scope's life, 34324 freed -> 0 left (0 new bitmap leaves); the value reached 2695; the toss's log close freed 6466 (no holder took them), its flush 2695 | a 2000-entry map built in a scope: 34324 blocks allocated over the scope's life, 34324 freed -> 0 left (0 new bitmap leaves); the value reached 2695; the toss's log close freed 6466 (no holder took them), its flush 2695 | a 2000-entry map built in a scope: 34324 blocks allocated over the scope's life, 34324 freed -> 0 left (0 new bitmap leaves); the value reached 2695; the toss's log close freed 6466 (no holder took them), its flush 2695 | a 2000-entry map built in a scope: 34324 blocks allocated over the scope's life, 34324 freed -> 0 left (0 new bitmap leaves); the value reached 2695; the toss's log close freed 6466 (no holder took them), its flush 2695 | a 2000-entry map built in a scope: 34324 blocks allocated over the scope's life, 34324 freed -> 0 left (0 new bitmap leaves); the value reached 2695; the toss's log close freed 6466 (no holder took them), its flush 2695
+  (i1_intermediates: 2.7s)
+RESULT S-STORE in-place store (tally_store) PASS  uncounted unlogged container answers 0, uncounted logged one 1; the replaced value freed True, the stored one whole after the toss True; freed with its container True; unheld 0
+  (s_store: 0.9s)
+RESULT S-STALE cross-thread supersede, then the toss PASS  x's 39 blocks freed by thread 1's write 0; x whole on thread 0 after it True; freed once each by thread 0's toss True; unheld 0
+  (s_stale_xthread: 0.8s)
+RESULT S-UNWIND attempt log left open       PASS  the abandoned attempt's 78 blocks freed at the inner toss, the outer's kept value untouched True; the outer's later temporary and kept value freed at its toss True
+  (s_unwind: 0.8s)
+RESULT T10 a reduced frame and what it holds PASS  tally_reads of the three frames (1, 1, 1) (1: a value form); counts while kept (outer, nested outer, nested inner, box) (2, 2, 2, 2); whole while the scope was open True; after the toss 0 of 29 blocks still allocated []; unheld 0
+  (t10_reduced: 0.8s)
+TALLY: 27/27 PASS

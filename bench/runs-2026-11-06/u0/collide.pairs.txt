@@ -1,0 +1,5 @@
+pair	first	second	length	bench hash	start slot	candidates tried	path
+A	Collide cpqj	Collide ukwn	len=12	hk=0x14fd48ae	slot=2222	tried=126911	same first word, different last (masked) word: len 12, the rk <= 8 masked compare
+B	Bxgjdmaj Hub	Bxrhswvs Hub	len=12	hk=0x9ab72ff0	slot=4080	tried=20300	different first word, same last word: len 12, the rk > 8 word-mismatch path
+C	Smsdkej	Smdhduw	len=7	hk=0xd844d390	slot=912	tried=127343	one word: len 7, the masked compare at cpk 0
+D	Sixteen Sqinjefp	Sixteen Sqflmrgq	len=16	hk=0x06823ea8	slot=3752	tried=109905	len 16, differing in the second word: the last word is exactly 8 bytes (rk = 8, shift 0)

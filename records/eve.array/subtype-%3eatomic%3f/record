@@ -1,0 +1,27 @@
+vs-record 1
+name eve.array/subtype->atomic?
+source vendor/eve/src/eve/array.cljc
+span sha256:a9828a89ae9cef6fb7ea21149c44eb6d537c882b3fb03e16cd78dc9b092e2cbb 164
+module meta meta.wasm sha256:347f42bd01627a626825553c83e7a5519200c9561e39c4b7ea7d6c74bd0bf5e7 786 kind=0
+module fn fn.wasm sha256:3c4d38cbc680eb1ce692d1ff3554038a72988a6b6364b77d05b6f5415fb001c7 528 kind=1 arity=65
+leaf meta 0 "eve.array/subtype->atomic?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01subtype->atomic?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True if the subtype supports Atomics (integer types only, not Uint8ClampedArray)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01code"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-int"
+leaf fn 1 "vs.core/num-le"
+leaf fn 2 "vs.core/num-not-equals"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,6 @@
+vs.core/flat-map-equiv
+vs.core/flat-map-items
+vs.core/flat-map-n
+vs.core/flat-map?
+vs.core/rt-var-set!
+vs.macros/defn-core

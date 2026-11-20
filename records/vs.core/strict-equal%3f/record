@@ -1,0 +1,9 @@
+vs-record 1
+name vs.core/strict-equal?
+source src/vs/core.vs
+span sha256:3896afd6aea54ae3af9f545f8a78db841bcd642fe10a14cc9417ab26ea95aa44 827
+order 178
+module fn fn.wasm sha256:5e4e66e11076542b710a967d5a0d4263d24f4b7c3bf9c661e5cab8f47d14a99f 1378 kind=1
+leaf fn 0 "vs.core/rt-ident?"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,28 @@
+vs-record 1
+name eve.vec/build-vec
+source vendor/eve/src/eve/vec.cljc
+span sha256:2fdfe2e16b553c9c0cf9c6bfcae0db16cf4475c6f0d4ac5c2aa70ab8893fe161 274
+module meta meta.wasm sha256:012f0f80cdefdcfdd683ea4d9a4056d1d580af3b3ccb8aee34c6cec4a8a2ac75 887 kind=0
+module fn fn.wasm sha256:d91b02243412a886b56df659b6c49460cc2bf6a09b6ec94faf04ec8631156cfc 402 kind=1 arity=66
+leaf meta 0 "eve.vec/build-vec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01build-vec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An EveVector whose elements are the EXISTING value blocks\x0a   elem-offs (i32 offsets in sio's domain), shared, not copied: only\x0a   the trie, tail and header blocks are written."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01elem-offs"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "eve.vec/assemble-vec!"
+leaf fn 2 "eve.vec/vec-from-header"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

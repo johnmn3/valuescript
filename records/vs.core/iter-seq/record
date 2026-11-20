@@ -1,19 +1,21 @@
 vs-record 1
 name vs.core/iter-seq
 source src/vs/core.vs
-span sha256:b27d31ec6caf2de2d9944eadd4a4ee9350df35a9135ad9a780c9cfebc26bb560 463
-module fn fn.wasm sha256:eae4e013f18524c898950d7a176c0120d16d9f11d3ebb1cee3d1c0df96962373 429 kind=1
-module clo-041c03847a0bac01 clo-041c03847a0bac01.wasm sha256:57de4fd6d155cca306d03ab1cf17eafb2b4b2e696555523c212538e5c77cc7f8 650 kind=1 cid=clo-041c03847a0bac01 capc=1 argc=0
-leaf fn 0 "clo-041c03847a0bac01"
+span sha256:22bca00736988f79d82ed730f0f747aef5c9f7f8f8711ee27084818b005b1f4b 463
+order 102
+module fn fn.wasm sha256:99b8112853880280b505d92c48c71efc99ba67db6adac56aa01b3d5313233bf4 429 kind=1
+module clo-d841b25712c7415c clo-d841b25712c7415c.wasm sha256:18d108373a247fb5e2211aa3dc3cf93163217f7e1760b15c55f3db3f840f8fca 879 kind=1 cid=clo-d841b25712c7415c capc=1 argc=0
+leaf fn 0 "clo-d841b25712c7415c"
 leaf fn 1 "vs.core/vs-lazy-seq"
-leaf clo-041c03847a0bac01 0 "\x02:next"
-leaf clo-041c03847a0bac01 1 "vs.core/rt-nil"
-leaf clo-041c03847a0bac01 2 "vs.core/-c2-get3"
-leaf clo-041c03847a0bac01 3 "vs.core/rt-call0"
-leaf clo-041c03847a0bac01 4 "\x02:done"
-leaf clo-041c03847a0bac01 5 "vs.core/js-truthy"
-leaf clo-041c03847a0bac01 6 "\x02:value"
-leaf clo-041c03847a0bac01 7 "vs.core/iter-seq"
-leaf clo-041c03847a0bac01 8 "vs.core/cons-cell"
+leaf clo-d841b25712c7415c 0 "\x02:next"
+leaf clo-d841b25712c7415c 1 "vs.core/rt-nil"
+leaf clo-d841b25712c7415c 2 "vs.core/-c2-get3"
+leaf clo-d841b25712c7415c 3 "vs.core/rt-call0"
+leaf clo-d841b25712c7415c 4 "\x02:done"
+leaf clo-d841b25712c7415c 5 "vs.core/js-truthy"
+leaf clo-d841b25712c7415c 6 "\x02:value"
+leaf clo-d841b25712c7415c 7 "vs.core/iter-seq"
+leaf clo-d841b25712c7415c 8 "vs.core/frame-create"
+inline vs.core/lazy-cell
 layout value
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/f6u-transient-init?
+source src/vs/analyzer.vs
+span sha256:071407fe88f0dabe432f7f50c765773f88ae8513c01f8dd040f06fe4e2a17e7e 488
+order 308
+module fn fn.wasm sha256:f696126cf2811ffaad35372b7fbfec42adc179046c99d997f6e0f821813f9055 1434 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "transient"
+leaf fn 4 "vs.analyzer/f1-core-head?"
+layout value
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

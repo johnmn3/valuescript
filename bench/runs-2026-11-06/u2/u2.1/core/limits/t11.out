@@ -1,0 +1,3 @@
+ANSWER 1 compile-us=42661 load-us=3505 -
+ANSWER 2 compile-us=283786 load-us=20175 [1 1 0]
+ses.sh: done (5 requests sent; rows in /home/user/atom.broker/vs/.work/core-lane/lim-t11/rows, stderr in /home/user/atom.broker/vs/.work/core-lane/lim-t11/err)

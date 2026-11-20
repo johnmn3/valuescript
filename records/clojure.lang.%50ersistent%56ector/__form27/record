@@ -1,0 +1,9 @@
+vs-record 1
+name clojure.lang.PersistentVector/__form27
+source src/clojure/lang/PersistentVector.vs
+span sha256:bf8325f5bfd0328e08114159fed73f0ea0e8e93144e7bf3bdd87da3d780c378f 40
+module meta meta.wasm sha256:bb20755e6e774f5428758a3c9296e316d5de75f4298179dd7b8b250aefe17a15 401 kind=0
+leaf meta 0 "java.util.RandomAccess"
+leaf meta 1 "clojure.lang.PersistentVector/interface!"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

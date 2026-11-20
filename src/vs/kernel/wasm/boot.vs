@@ -189,6 +189,7 @@
      (wasm/import compiler/vs.jit-wasm/intern-closure-cid [:i32])
      (wasm/import program/clolift [:i32 :i32])
      (wasm/import program/leg!sintern [:i32 :i32])   ;; pairlink: a record's name / leaf bytes -> this process's leaf (never the keyword mark: UP1 A1)
+     (wasm/import program/leg!intern [:i32 :i32])   ;; THE INSTALL under THE MACROS POSTURE: a marked keyword / char leaf -> its canonical block (ses_install)
      ;; f1's per-def pass over one form's IR roots just before that form emits (the IR
      ;; transforms: wide / rest-param reframing, the defmulti rename; its mark calls re-set
      ;; the def-index's marks to the same values). The whole-file $premark is uncalled
@@ -199,6 +200,8 @@
      (wasm/import program/leg:fn-fi [:i32 :i32])   ;; THE SESSION: does the image define a name (a member, at an arity) — ses_imgp (U2.2, D4-71 (iii)); program-runtime exports fn_fi as leg:fn-fi only
      (wasm/import program/defsetwrap [:i32 :i32])   ;; THE SESSION'S VALUE DEF (D9-58): `(vs.core/rt-def-set! "<name>" init)`
      (wasm/import program/rowarity [:i32 :i32])   ;; THE ARMS (D9-48): a session fn record's arity, from its def node
+     (wasm/import program/rowarity_get [:i32])   ;; … read back by `dump` (its A rows), so a record minted from THE SESSION carries it
+     (wasm/import program/rowarity_put [:i32 :i32])   ;; … and named again for a record `inst` installs (the bundle's tag 10)
      (wasm/import program/defvarp [:i32])   ;; THE LINK's per-var opt-out (D9-16): is a def's meta ^:dynamic / ^:redef ($def_routed)
      (wasm/import program/defshape [:i32])   ;; D10-59: … and its shape, 1 plain / 2 a packed rest last ($def_routed)
      (wasm/import program/rowname [:i32 :i32])   ;; THE SESSION: record k is the fn definition named by a leaf (producer 8)   ;; THE SESSION: the next unit stamp of the def marks, once per request
@@ -669,6 +672,13 @@
          (wasm/when (wasm/bit-and (wasm/not= why -1)
                       (wasm/bit-and (wasm/i32-load stg :offset 4016) (wasm/not= (def_fn_name nd) 0)))
            (wasm/set! mb (program/wbnew)) (wasm/drop (kernel/tally_hold mb))
+           ;; the def's nameId into the record's 'WBUF' slot 49 `_selfNameOff` (+24 + 4·49), as runtime_abi.vs def-module-for
+           ;; stamps it for arm (3): jit_wasm.vs uni-self-name-off reads it — VS_RUNG=why's frame name (w5-why-def-set!) and the
+           ;; by-name self capture of w5-emit-mkclo, uni-map, uni-reduce, arrmap and their backend twins. Before, this arm framed
+           ;; every fn def with slot 49 at 0: every why line read `fn/<arity>` (MEASURED, U2.1 K8: u2.1/k8/a_loop_why_dev.log).
+           ;; The leaf is held as program-runtime $wb_put holds a block it stores into the record (the store rule at construction)
+           (wasm/i32-store mb (def_fn_name nd) :offset 220)
+           (wasm/drop (kernel/tally_hold (def_fn_name nd)))
            (wasm/set! why
              (wasm/block gappedF :- :i32
                (wasm/try-table :- :i32 [[:catch gap gappedF]]
@@ -2069,11 +2079,14 @@
                  (wasm/when (wasm/bit-and (wasm/>= fi 0) (wasm/< fi nT))
                    (wasm/i32-store e (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 620) (wasm/shl fi 2)))
                      :offset 8))
-                 ;; `:redef` (U2.3, ABI §3): the u.d0-8 leg rows name the members ($lk_dredef, made after $lk_dpatch) — a
-                 ;; loaded record's call-direct import (name LAST) binds there, never to the name-first u.f<n> (D0-32: u.d4-8
-                 ;; too, which kept the template's u.f4-6 binding or none)
-                 (wasm/when (wasm/bit-and (lk_redef L)
-                              (wasm/bit-and (wasm/= (wasm/i32-load8-u r :offset 6) 5) (wasm/= (wasm/i32-load16-u r :offset 4) 4)))
+                 ;; EVERY pair link (U2.3's `:redef` and, since 2026-11-09, `:direct` too; ABI §3): the u.d0-8 leg rows name the
+                 ;; members ($lk_dredef, made after $lk_dpatch) — a loaded record's call-direct import (name LAST) binds there,
+                 ;; never to the name-first u.f<n> (D0-32: u.d4-8 too, which kept the template's u.f4-6 binding or none).
+                 ;; MEASURED 2026-11-09 (wf_49aa75d6-51d): behind (lk_redef L) the shipped `:direct` pair's rows named
+                 ;; leg:utility.call-by-name-<n> (u.f<n>'s function: fi 4619 control pair, 4727 finisher pair 3), so every
+                 ;; loaded direct call threw its first ARGUMENT — a defmacro's def record its own name — and no user macro was
+                 ;; ever callable in THE SESSION. No member (a template without the legs: -1) leaves the row as it is
+                 (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load8-u r :offset 6) 5) (wasm/= (wasm/i32-load16-u r :offset 4) 4))
                    (wasm/set! k (wasm/i32-load (st_kp L r)))
                    (wasm/when (wasm/= (wasm/bit-and k 16777215) 6565493)   ;; "u.d"
                      (wasm/set! k (wasm/- (wasm/shr-u k 24) 48))
@@ -2267,7 +2280,7 @@
      ;; append a function (type, body bytes, label bytes) -> its linked funcidx
      (wasm/defn- lk_addf {:raw-memory true} [L t p n lab labl]
        (wasm/let [a 0]
-         (wasm/when (wasm/>=u (wasm/i32-load L :offset 60) 32768) (die 112))   ;; THE HOIST's twins (S3): up to 2x the bodies
+         (wasm/when (wasm/>=u (wasm/i32-load L :offset 60) 131072) (die 112))   ;; THE HOIST's twins (S3): up to 2x the bodies (cap: $link's newF)
          (wasm/set! a (wasm/+ (wasm/i32-load L :offset 64) (wasm/* (wasm/i32-load L :offset 60) 20)))
          (wasm/i32-store a t)
          (wasm/i32-store a p :offset 4)
@@ -2554,7 +2567,31 @@
      ;;    on, $lk_fwrite) its globals through L+120 and its memory accesses to memory L+116 as well; under THE HOIST
      ;;    (the block's mode, $lk_prog's bodies only) a plain body's entry test (mode 1) or its keyed twin (mode 2) ──
      (wasm/defn- lk_rewrite {:raw-memory true} [L s e fmap tmap]
-       (wasm/let [kc 0 kcc 0 o 0 p 0 n 0 op 0 x 0 q 0 sub 0 o0 0 rt 0 md 0]
+       (wasm/let [kc 0 kcc 0 o 0 p 0 n 0 op 0 x 0 q 0 sub 0 o0 0 rt 0 md 0 sg 0 sz 0 sb 0]
+         ;; THE SITE TABLE GROWS HERE, before the body's bytes are written at the arena's bump (o0, below, is claimed only
+         ;; after): a call site is at least two bytes, so the body adds at most (e - s) / 2 sites; when that could pass the
+         ;; table's capacity (the word before L+800) the table doubles until it holds them, into a fresh arena block, up
+         ;; to 4,194,304 sites (128 MB) — a program under 262,144 sites keeps the table $lk_dinit made. MEASURED before
+         ;; (EVE-IN-LANDING-PLAN D14, the landed pair 625e97625ced596e): eve's whole closure linked as ONE program
+         ;; (specs/eve-surface/probes/at.vs, 11,024 records over 3,588 forms) passed 262,144 sites and stopped `die 83`;
+         ;; a table 4x from the start linked it (rc 0, 24,103,184 B, 145 s) and the program ran. Growing inside $lk_dsite
+         ;; instead trapped (`out of bounds memory access` reading a leaf at 0x20050090, builder b6b70638623b24fa): its
+         ;; block was taken at the bump this function was writing the body into
+         ;; … only where the table exists: a rewrite before $lk_dinit (a compile's own module, the session's) has none, and
+         ;; reading its header there trapped (`memory fault at wasm address 0xfffffff8`, builder 7d6f601c249ec6a9: the speed
+         ;; gate's probe did not compile)
+         (wasm/when (wasm/i32-load L :offset 800)
+           (wasm/set! sg (wasm/+ (wasm/i32-load L :offset 804) (wasm/shr-u (wasm/- e s) 1)))
+           (wasm/set! sz (wasm/i32-load (wasm/- (wasm/i32-load L :offset 800) 8)))
+           (wasm/when (wasm/>u sg sz)
+             (wasm/loop gl
+               (wasm/set! sz (wasm/shl sz 1))
+               (wasm/br-if gl (wasm/>u sg sz)))
+             (wasm/when (wasm/>u sz 4194304) (die 83))
+             (wasm/set! sb (wasm/+ (lk_alloc L (wasm/+ (wasm/shl sz 5) 8)) 8))
+             (wasm/memory-copy sb (wasm/i32-load L :offset 800) (wasm/shl (wasm/i32-load L :offset 804) 5))
+             (wasm/i32-store (wasm/- sb 8) sz)
+             (wasm/i32-store L sb :offset 800)))
          (wasm/set! o0 (wasm/bit-and (wasm/+ (wasm/i32-load L) 7) -8))
          (wasm/set! o o0)
          (wasm/when (wasm/zero? (wasm/i32-load L :offset 0x70)) (wasm/set! md (lk_ksg L 64)))
@@ -3135,7 +3172,8 @@
        (wasm/let [m 0 p 0 b 0]
          (wasm/set! m (wasm/i32-load L :offset 1016))
          (wasm/when (wasm/zero? m) (wasm/return))   ;; a link whose L made no map (a dedupe scratch): no def is routed
-         ;; D10-59: a BYTE per def (0 · 1 routed · 2 routed, its last param a packed rest), written whole
+         ;; D10-59: a BYTE per def (0 · 1 routed · 2 routed, its last param a packed rest · 3 NOT routed, its last param a
+         ;; packed rest — a single-arity variadic defn, record kind 5: EVE-IN-LANDING-PLAN E4), written whole
          (wasm/i32-store8 (wasm/+ m i) r)))
      ;; def i's opt-out bit (0 when the link made no map, and 0 for any i outside [0, L+352's count) — a bit past the count
      ;; was never written (rule 12), and a caller may ask for a MEMBER: $lk_dredef's guard runs (lk_defvar L i) for i = -1
@@ -3146,7 +3184,7 @@
          (wasm/when (wasm/bit-or (wasm/< i 0) (wasm/>= i (wasm/i32-load L :offset 352))) (wasm/return 0))
          (wasm/set! m (wasm/i32-load L :offset 1016))
          (wasm/when (wasm/zero? m) (wasm/return 0))
-         (wasm/not= (wasm/i32-load8-u (wasm/+ m i)) 0)))
+         (wasm/bit-and (wasm/not= (wasm/i32-load8-u (wasm/+ m i)) 0) (wasm/not= (wasm/i32-load8-u (wasm/+ m i)) 3))))
      ;; D10-59: is def i routed AND its last param a packed rest (its byte 2)? The same bounds as $lk_defvar
      (wasm/defn- lk_defshape {:raw-memory true} [L i]
        (wasm/let [m 0]
@@ -3154,9 +3192,9 @@
          (wasm/set! m (wasm/i32-load L :offset 1016))
          (wasm/when (wasm/zero? m) (wasm/return 0))
          (wasm/= (wasm/i32-load8-u (wasm/+ m i)) 2)))
-     ;; the Var-routed adapters' cache (L+1012), which $lk_dinit makes for a `:redef` link only: an opted def in any other
-     ;; link makes it at its first routed site — so a program with no opted def makes none (its link unchanged). Its empty
-     ;; word is the cache's own "not made yet" (0), as $lk_dinit's
+     ;; the Var-routed adapters' cache (L+1012), which $lk_dinit makes for every pair link (before 2026-11-09 a `:redef`
+     ;; link's only): an opted def in a `program` link makes it at its first routed site — so a program with no opted def
+     ;; makes none (its link unchanged). Its empty word is the cache's own "not made yet" (0), as $lk_dinit's
      (wasm/defn- lk_dvcache {:return :none :raw-memory true} [L]
        (wasm/when (wasm/zero? (wasm/i32-load L :offset 1012))
          (wasm/i32-store L (lk_alloc L 32840) :offset 1012)
@@ -4424,7 +4462,10 @@
        (wasm/let [cr 0 nc 0 i 0 e 0]
          ;; 131,072 patches x 32 (P2.6: 65,536 overflowed, exit 83, at gen2's link — gen1's windows framed by the
          ;; ghost-lite per-form arm, the whole prefix's templates inlined in every window: ~78,400 direct-call sites)
-         (wasm/i32-store L (lk_alloc L 8388608) :offset 800)   ;; 262,144 sites x 32 (U5.1 S3: a twin repeats its body's sites)
+         ;; 262,144 sites x 32 to start (U5.1 S3: a twin repeats its body's sites), its capacity in the word before it — $lk_rewrite
+         ;; grows the table before a body's rewrite when the body could fill it (EVE-IN-LANDING-PLAN D14)
+         (wasm/i32-store L (wasm/+ (lk_alloc L 8388616) 8) :offset 800)
+         (wasm/i32-store (wasm/- (wasm/i32-load L :offset 800) 8) 262144)
          (wasm/i32-store L (lk_alloc L 32768) :offset 808)   ;; a flag per K-list entry
          (wasm/memory-fill (wasm/i32-load L :offset 808) 0 32768)
          (wasm/i32-store L (lk_alloc L 262144) :offset 812)   ;; 8,192 rows x 32
@@ -4443,14 +4484,16 @@
          (wasm/when (wasm/i32-load stg :offset 4112)
            (wasm/i32-store L (lk_alloc L 32768) :offset 648)
            (wasm/memory-fill (wasm/i32-load L :offset 648) 0 32768))
-         ;; … and a `:redef` link's Var-routed adapters ($lk_dredef): one per stream def (8,192, L+348's cap) and the nine
+         ;; … and the Var-routed adapters' cache ($lk_dredef) of EVERY pair link (stg+4040; never a DELTA. Before 2026-11-09 a
+         ;; `:redef` link's only, stg+4168 — so a `:direct` pair made no u.d<n> member, ABI §3): one per stream def (8,192,
+         ;; L+348's cap) and the nine
          ;; u.d<n> members (n = 0 … 8) after them at +32768, at L+1012 — a word of its own (L+648 is THE DELTA's cache AND a
          ;; pair link's re-point counter, $lk_repoint: MEASURED, the FP-CUT probe B, a cache kept there was shifted a byte per
          ;; kept-old member); then, at +32804, the nine members' region-base placeholders (producer 5: $lk_dredef,
          ;; $lk_region). Nine, not four (D0-32): a loaded record's u.d4–u.d8 import is (a0 … an-1, name) like u.d0–u.d3's, and
          ;; with no member it kept the template's binding — the name-first u.f4–u.f6 (the name read from a0: MEASURED on the
          ;; dev image d5b8d09f, `(str "a" "b" "c" "d")` threw `text=a`) or none at 7 and 8 (`LEG!u.d7`, `LEG!u.d8`)
-         (wasm/when (wasm/bit-and (wasm/zero? (wasm/i32-load stg :offset 4112)) (wasm/not= (wasm/i32-load stg :offset 4168) 0))
+         (wasm/when (wasm/bit-and (wasm/zero? (wasm/i32-load stg :offset 4112)) (wasm/not= (wasm/i32-load stg :offset 4040) 0))
            (wasm/i32-store L (lk_alloc L 32840) :offset 1012)
            (wasm/memory-fill (wasm/i32-load L :offset 1012) 0 32840))
          ;; every recorded closure's row, keyed by its cid's text, in the stream's order (the records of one cid share it)
@@ -4540,7 +4583,9 @@
                    (wasm/i32-store8 p0 35)   ;; a relocated leaf: global.get
                    (wasm/set! o (put_u o g)))
                  (wasm/set! o (put_s o (wasm/if (wasm/i32-load L :offset 624) (lk_orig L kc) kc)))))   ;; a DELTA: the session's address
-             (wasm/when (wasm/>=u (wasm/i32-load L :offset 804) 262144) (die 83))
+             ;; the table's capacity ($lk_dinit's header word): $lk_rewrite grew it before this body if the body could fill it
+             (wasm/when (wasm/i32-load L :offset 800)
+               (wasm/when (wasm/>=u (wasm/i32-load L :offset 804) (wasm/i32-load (wasm/- (wasm/i32-load L :offset 800) 8))) (die 83)))
              (wasm/set! a (wasm/+ (wasm/i32-load L :offset 800) (wasm/shl (wasm/i32-load L :offset 804) 5)))
              (wasm/i32-store a (wasm/i32-load L :offset 60))   ;; the body's index: $lk_prog appends it next
              (wasm/i32-store a p0 :offset 4)
@@ -4933,6 +4978,19 @@
          (wasm/when (lk_fleaf k) (wasm/return (lk_fres L k n)))   ;; a foreign name: its adapter (THE FOREIGN MODULES); its
          ;; spread site (seven args or more) above, "S &N" — $lk_dspread binds S's adapter at N
          (wasm/set! c (lk_disp_name L k n))
+         ;; (EVE-IN-LANDING-PLAN E4) A plain rest def is NOT shaped here: a compiled caller packs its rest itself ($va_call)
+         ;; and still calls the plain name at its full count, so the link cannot tell its site from an uninformed one —
+         ;; MEASURED (landing e85fc396a, at0.vs): shaping every call of a kind-5 def packed eve's own calls twice (`nth:
+         ;; index out of bounds: 1` in eve.atom/open-heap-domain!). Callers are informed instead: `inst` registers a rest
+         ;; def's va:+name (program-runtime rowarity_put), and eve programs compile in THE SESSION.
+         ;; … and a split defn's REST ARM (0x01"va"+N, $lk_restdef) at a count no fixed arm of N takes: the shaping
+         ;; adapter too (a program link; $lk_restdef answers -1 when N has a fixed arm at n, which (1) below binds)
+         (wasm/when (wasm/zero? (wasm/i32-load L :offset 676))
+           (wasm/set! e (lk_restdef L k n))
+           (wasm/when (wasm/>= e 0)
+             (wasm/i32-store L 1 :offset 852)
+             (wasm/return (lk_dadapt L 3 n e)))
+           (wasm/set! e 0))
          (wasm/when (wasm/zero? c)
            (wasm/block dd
              (wasm/loop dl
@@ -4968,6 +5026,19 @@
            (wasm/return (lk_dadapt L 3 n e)))
          (wasm/i32-store L 1 :offset 852)
          (wasm/when (wasm/zero? c) (wasm/set! c (lk_canon L k)))
+         ;; A VALUE DEF CALLED (EVE-IN-LANDING-PLAN E4): in a PROGRAM link a leaf the program defines as a value def and as
+         ;; no fn — a var holding a value, Clojure's `(def slot nil)` then `(if slot (slot x) …)` — is called as Clojure calls
+         ;; a var, through what it holds at run time: the Var route's member ($lk_dredef at i < 0: `v = redef-var(name);
+         ;; v ? apply-value-n(v, a…) : dispatch-<n>(a…)`, one per n, the name the site's last arg), so a slot set to a fn
+         ;; is called and a nil one is Clojure's error; a template without the route's legs, the by-name dispatcher. Never
+         ;; an unresolved callee. MEASURED before (at.vs over eve's records): eve.encoding's codec slots bytes->b64 /
+         ;; b64->bytes / bytes->hex / hex->bytes, `(def … nil)` in eve's VS adapter, linked as 8 unresolved callees
+         (wasm/when (wasm/bit-and (wasm/zero? (wasm/i32-load L :offset 676))
+                      (wasm/bit-and (lk_progdef L k) (wasm/zero? (lk_progfn L k 1))))
+           (lk_dvcache L)
+           (wasm/set! e (lk_dredef L -1 n))
+           (wasm/when (wasm/>= e 0) (wasm/return e))
+           (wasm/return (lk_dadapt L 1 n -1)))
          ;; F18b: resolved nowhere, no `arm` row (S, n) for the dispatcher, and the name's declared arity set excludes n — a
          ;; core name called at an arity Clojure does not have: the arity error. A declared count nothing serves keeps its trip
          (wasm/when (wasm/zero? (st_disp_known L n k))
@@ -7321,7 +7392,7 @@
                      (wasm/* (wasm/- ent (wasm/+ (wasm/i32-load L :offset 36) (wasm/i32-load L :offset 40)))
                        20))))
                (wasm/if def
-                 (lk_defadd L def ent (wasm/i32-load8-u (lk_tptr L t) :offset 1) (wasm/select store 0 (wasm/<=u store 2)))   ;; D9-16 / D10-59: store 1 / 2, the opt-out and its shape
+                 (lk_defadd L def ent (wasm/i32-load8-u (lk_tptr L t) :offset 1) (wasm/select store 0 (wasm/<=u store 3)))   ;; D9-16 / D10-59: store 1 / 2, the opt-out and its shape; 3 a plain rest def (E4)
                  (wasm/when (wasm/zero? (wasm/i32-load8-u (lk_tptr L t) :offset 1))   ;; 0 params
                    ;; in a PAIR link (L+676) a value def whose init calls a host wall (a LEG! stub) is not stored —
                    ;; running it would throw at _start; the value the boot tier installs for that name stands. Counted
@@ -7331,7 +7402,7 @@
                      (wasm/i32-store L (wasm/+ (wasm/i32-load L :offset 672) 1) :offset 672)
                      (wasm/set! i (wasm/+ i 1))
                      (wasm/br l))
-                   (wasm/when (wasm/>=u (wasm/i32-load L :offset 72) 8192) (die 118))
+                   (wasm/when (wasm/>=u (wasm/i32-load L :offset 72) 32768) (die 118))   ;; cap: $link's entries table
                    (wasm/i32-store
                      (wasm/+ (wasm/i32-load L :offset 68) (wasm/shl (wasm/i32-load L :offset 72) 4)) ent)
                    (wasm/i32-store
@@ -7540,6 +7611,7 @@
              ;; THE LINK's per-var opt-out, carried by the record so a PAIR link routes it too — D10-19 F1) · 2 a value def · 0
              ;; · 4 (D10-59) a routed fn def whose last param is a packed rest (store 2, $def_routed's shape)
              (o_u L (wasm/cond (wasm/bit-and (wasm/not= def 0) (wasm/= store 1)) 3 (wasm/bit-and (wasm/not= def 0) (wasm/= store 2)) 4
+                      (wasm/bit-and (wasm/not= def 0) (wasm/= store 3)) 5   ;; E4: a plain rest def, installed as kind 5
                       def 1 store 2 :else 0))
              (wasm/if name
                (wasm/do
@@ -7819,7 +7891,8 @@
                      (wasm/set! rl (lk_rewrite L bp (wasm/+ bp bl) (wasm/i32-load stg :offset 4108)
                                      (wasm/+ (wasm/i32-load stg :offset 4108) 16384)))
                      (wasm/set! cp (put_u cp rl))
-                     (wasm/memory-copy cp sb rl)
+                     ;; the body from where $lk_rewrite wrote it (L+88) — sb unless it grew the site table first (D14)
+                     (wasm/memory-copy cp (wasm/i32-load L :offset 88) rl)
                      (wasm/set! cp (wasm/+ cp rl))
                      (wasm/set! j (wasm/+ j 1))
                      (wasm/br bl2)))))
@@ -8064,11 +8137,14 @@
              ;; the drops; anything else is added as today
              ;; kind 3 (D10-19 F1): a routed fn def — its def word the name, its store word 1 ($lk_defadd's opt-out bit)
              ;; kind 4 (D10-59): the same, its store word 2 (a packed rest last)
-             (wasm/if (pl_dup stg form mb (wasm/if (wasm/bit-or (wasm/= kind 1) (wasm/bit-or (wasm/= kind 3) (wasm/= kind 4))) name 0)
-                        (wasm/cond (wasm/= kind 2) name (wasm/= kind 3) 1 (wasm/= kind 4) 2 :else 0) rs0)
+             ;; kind 5 (EVE-IN-LANDING-PLAN E4): a fn def NOT routed whose last param is a packed rest — a single-arity
+             ;; variadic defn its callers were compiled without (eve served from its records): store 3, so $lk_dres
+             ;; packs every direct call of it ($lk_shape kind 3)
+             (wasm/if (pl_dup stg form mb (wasm/if (wasm/bit-or (wasm/bit-or (wasm/= kind 1) (wasm/= kind 5)) (wasm/bit-or (wasm/= kind 3) (wasm/= kind 4))) name 0)
+                        (wasm/cond (wasm/= kind 2) name (wasm/= kind 3) 1 (wasm/= kind 4) 2 (wasm/= kind 5) 3 :else 0) rs0)
                (wasm/set! ndrop (wasm/+ ndrop 1))
-               (rec_add stg form mb (wasm/if (wasm/bit-or (wasm/= kind 1) (wasm/bit-or (wasm/= kind 3) (wasm/= kind 4))) name 0)
-                 (wasm/cond (wasm/= kind 2) name (wasm/= kind 3) 1 (wasm/= kind 4) 2 :else 0)))
+               (rec_add stg form mb (wasm/if (wasm/bit-or (wasm/bit-or (wasm/= kind 1) (wasm/= kind 5)) (wasm/bit-or (wasm/= kind 3) (wasm/= kind 4))) name 0)
+                 (wasm/cond (wasm/= kind 2) name (wasm/= kind 3) 1 (wasm/= kind 4) 2 (wasm/= kind 5) 3 :else 0)))
              (wasm/set! k (wasm/+ k 1))
              (wasm/set! rk (wasm/+ rk 1))
              (wasm/br rl)))
@@ -8168,7 +8244,9 @@
      ;; candidates (f · k · x · j, 16 B) · X+60 their count · X+64 slot leafeq · X+68 clo-new · X+72 clo-cid · X+76 var.value ·
      ;; X+80 … X+92 invoke.d0 … d3 · X+168 … X+200 the call-by-name dispatchers at arity 0 … 8 (-1: none) · X+204 the links'
      ;; hash ($lk_linkslot) · X+208 / X+212 the links by source ($lk_srcslot) · X+216 the value set's count · X+220 the possible
-     ;; values' count · X+224 every value possible. A relocated leaf's
+     ;; values' count · X+224 every value possible · X+232 the current unknown's origin ((f << 5) | j: the function whose
+     ;; parameter j starts the unknown — a root's, a table entry's, or the caller f of $lk_aicall's site), what reason 2's
+     ;; context prints · X+236 / X+240 … $lk_vunk's path (its depth; (f << 5) | j per level, 190 at most). A relocated leaf's
      ;; global is a value only for the mint, keyed 0xC0000000 | G (a cid the mint receives is a leaf address or a row number,
      ;; never negative).
      (wasm/defn- lk_chain {:raw-memory true} [L f]
@@ -8279,17 +8357,24 @@
              (lk_dirty L (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 104) (wasm/shl k 2)) :offset 80))
              (wasm/set! k (wasm/+ k 1))
              (wasm/br l)))))
-     (wasm/defn- lk_mintoff {:return :none :raw-memory true} [L]
+     ;; WHY THE RULE WENT OFF (2026-11-17, the macro lane's landing: `E 1482 32040 1 0` named no cause): the first
+     ;; caller's reason and context are kept in X+12 (spare) as (why << 24) | (ctx & 0xFFFFFF) — why 1 an unknown text
+     ;; (ctx its key's low bits), 2 the mint's cid unknown, 3 a chain called with no args (ctx the calling function), 4 a
+     ;; chain's cid of an untrusted kind (ctx the calling function); reason 2's ctx is X+232, the unknown's origin
+     ;; (function << 5 | parameter) — and the E receipt's third field prints X+0 | X+12,
+     ;; nonzero exactly when the rule is off, as before
+     (wasm/defn- lk_mintoff {:return :none :raw-memory true} [L why ctx]
        (wasm/let [x 0]
          (wasm/set! x (wasm/i32-load L :offset 104))
          (wasm/when (wasm/i32-load x) (wasm/return))
          (wasm/i32-store x 1)
+         (wasm/i32-store x (wasm/bit-or (wasm/shl why 24) (wasm/bit-and ctx 16777215)) :offset 12)
          (lk_chains_dirty L)))
      ;; a text the chains may see: added to the minted texts (its hash; an unknown text turns the rule off)
      (wasm/defn- lk_mttext {:return :none :raw-memory true} [L key]
        (wasm/let [h 0 a 0]
          (wasm/set! h (lk_keyhash L key))
-         (wasm/when (wasm/zero? h) (wasm/return (lk_mintoff L)))
+         (wasm/when (wasm/zero? h) (wasm/return (lk_mintoff L 1 key)))
          (wasm/set! a (lk_mtslot L h))
          (wasm/when (wasm/= (wasm/i32-load a) h) (wasm/return))
          (wasm/i32-store a h)
@@ -8659,7 +8744,9 @@
                (wasm/block wd
                  (wasm/loop wl
                    (wasm/br-if wd (wasm/zero? w))
-                   (wasm/when (wasm/bit-and w 1) (lk_vunk L f j))
+                   (wasm/when (wasm/bit-and w 1)
+                     (wasm/i32-store (wasm/i32-load L :offset 104) (wasm/bit-or (wasm/shl f 5) j) :offset 232)
+                     (lk_vunk L f j))
                    (wasm/set! w (wasm/shr-u w 1))
                    (wasm/set! j (wasm/+ j 1))
                    (wasm/br wl)))
@@ -8728,7 +8815,7 @@
                  (wasm/i32-store a (wasm/- o nb) :offset 8)))
              (wasm/set! i j)
              (wasm/br l0)))
-         (print_x4 stg 69 narms saved (wasm/i32-load xb) (wasm/i32-load xb :offset 36))))
+         (print_x4 stg 69 narms saved (wasm/bit-or (wasm/i32-load xb) (wasm/i32-load xb :offset 12)) (wasm/i32-load xb :offset 36))))
      ;; the arm whose `if` is at $p: `local.get k` at $h3, its key at $h2 (`i32.const` or `global.get`), its compare at $h1
      ;; (`i32.eq`, or `call leafeq`), contiguous — -> $h3, where $lk_elide cuts from; else 0 (the arm is kept whole)
      (wasm/defn- lk_armstart {:raw-memory true} [L h3 h2 h1 p k]
@@ -9814,7 +9901,8 @@
          (wasm/i32-load
            (wasm/+ (wasm/i32-load L :offset 64) (wasm/* (wasm/- i (wasm/i32-load L :offset 40)) 20)) :offset 8)))
      ;; the set of (function, param, constant) triples — 2^20 slots of i64 keys (f · k · C), 0 empty (f is never 0 here); its
-     ;; count at X+216. Past 3/4 full a triple is not added: the parameter is made unknown instead ($lk_vadd) — sound, and the
+     ;; count at X+216. Past 3/4 full a triple is not added: the parameter is made unknown instead ($lk_vadd) — sound, but an
+     ;; unknown reaching the mint's cid turns THE MINT RULE off (reason 2, its origin then 0xFFFFFF: the set was full). The
      ;; probe never meets a full table (MEASURED: a generation's 4 MB template, the old pair's closures and the new, filled 2^17 and
      ;; its smoke's walk never ended)
      (wasm/defn- lk_vkey {:return :i64 :raw-memory true} [f k c]
@@ -9882,6 +9970,7 @@
          (wasm/set! a (lk_vslot L key))
          (wasm/when (wasm/= (wasm/i64-load a) key) (wasm/return))
          (wasm/when (wasm/>=u (wasm/i32-load (wasm/i32-load L :offset 104) :offset 216) 786432)
+           (wasm/i32-store (wasm/i32-load L :offset 104) 16777215 :offset 232)   ;; the origin: the set is full
            (wasm/return (lk_vunk L g j)))
          (wasm/i32-store (wasm/i32-load L :offset 104)
            (wasm/+ (wasm/i32-load (wasm/i32-load L :offset 104) :offset 216) 1) :offset 216)
@@ -9898,17 +9987,36 @@
              (lk_vadd L (wasm/i32-load l :offset 8) (wasm/i32-load l :offset 12) c)
              (wasm/set! i (lk_linknext L i))
              (wasm/br ll)))))
-     ;; (g, j) is unknown — and every (h, i) it forwards to
+     ;; (g, j) is unknown — and every (h, i) it forwards to. Its path (the recursion's (h << 5) | i from the origin down,
+     ;; X+240 …, depth at X+236, 190 deep at most) is printed when it first reaches the mint's cid: `P <function> <param> <depth> 0`
+     ;; lines on stderr after the origin, so a coarse fallback (reason 2) names every forward between the origin and the mint
      (wasm/defn- lk_vunk {:return :none :raw-memory true} [L g j]
-       (wasm/let [a 0 i 0 l 0]
+       (wasm/let [a 0 i 0 l 0 x 0 dp 0 k 0]
          (wasm/when (wasm/>=u j 32) (wasm/return))
          (wasm/set! a (wasm/+ (wasm/i32-load L :offset 908) (wasm/shl g 2)))
          (wasm/when (wasm/bit-and (wasm/i32-load a) (wasm/shl 1 j)) (wasm/return))
          (wasm/i32-store a (wasm/bit-or (wasm/i32-load a) (wasm/shl 1 j)))
          (lk_dirty L g)
-         (wasm/when (wasm/bit-and (wasm/= g (wasm/i32-load (wasm/i32-load L :offset 104) :offset 68))   ;; the mint's cid unknown: the rule is off
+         (wasm/set! x (wasm/i32-load L :offset 104))
+         (wasm/set! dp (wasm/i32-load x :offset 236))
+         (wasm/when (wasm/<u dp 190)
+           (wasm/i32-store (wasm/+ x (wasm/shl dp 2)) (wasm/bit-or (wasm/shl g 5) j) :offset 240))
+         (wasm/i32-store x (wasm/+ dp 1) :offset 236)
+         (wasm/when (wasm/bit-and (wasm/= g (wasm/i32-load x :offset 68))   ;; the mint's cid unknown: the rule is off
                       (wasm/zero? j))
-           (lk_mintoff L))
+           (wasm/when (wasm/zero? (wasm/i32-load x))   ;; the rule's first cause (X+0, as $lk_mintoff reads it)
+             (print_x4 (wasm/+ L 700) 79 (wasm/shr-u (wasm/i32-load x :offset 232) 5)
+               (wasm/bit-and (wasm/i32-load x :offset 232) 31) dp 0)   ;; `O <origin f> <j> <depth> 0`
+             (wasm/block pd
+               (wasm/loop pl
+                 (wasm/br-if pd (wasm/>u k dp))
+                 (wasm/br-if pd (wasm/>=u k 190))
+                 (print_x4 (wasm/+ L 700) 80
+                   (wasm/shr-u (wasm/i32-load (wasm/+ x (wasm/shl k 2)) :offset 240) 5)
+                   (wasm/bit-and (wasm/i32-load (wasm/+ x (wasm/shl k 2)) :offset 240) 31) k 0)
+                 (wasm/set! k (wasm/+ k 1))
+                 (wasm/br pl))))
+           (lk_mintoff L 2 (wasm/i32-load x :offset 232)))
          (wasm/set! i (lk_linkfirst L g j))   ;; its links, in order
          (wasm/block d
            (wasm/loop ll
@@ -9916,7 +10024,8 @@
              (wasm/set! l (wasm/+ (wasm/i32-load L :offset 924) (wasm/shl (wasm/- i 1) 4)))
              (lk_vunk L (wasm/i32-load l :offset 8) (wasm/i32-load l :offset 12))
              (wasm/set! i (lk_linknext L i))
-             (wasm/br ll)))))
+             (wasm/br ll)))
+         (wasm/i32-store x dp :offset 236)))
      ;; (f, k) forwards to (g, j): a recorded link — the links (L+924, 65,536 x 16 B, count L+928) indexed by a hash of the
      ;; four (X+204: 2^17 slots, each a link's index + 1, 0 empty; a linear scan was quadratic in the promoted candidates)
      (wasm/defn- lk_linkslot {:raw-memory true} [L f k g j]
@@ -10002,7 +10111,7 @@
          ;; param or `clo-cid`'s result — anything else, or a chain taken as a value, turns the rule off
          (wasm/when (lk_chain L x)
            (wasm/if (wasm/< np 1)
-             (lk_mintoff L)
+             (lk_mintoff L 3 f)
              (wasm/do
                (wasm/set! s (wasm/- sp np))
                (wasm/set! t (wasm/if (wasm/>= s 0) (wasm/i32-load (wasm/+ tg (wasm/shl s 2))) 0))
@@ -10011,11 +10120,12 @@
                (wasm/when (wasm/zero?
                             (wasm/bit-or (wasm/bit-or (wasm/= t 1) (wasm/= t 7))
                               (wasm/bit-or (wasm/= t 4) (wasm/bit-and (wasm/= t 2) (lk_islink L f v x 0)))))
-                 (lk_mintoff L)))))
+                 (lk_mintoff L 4 f)))))
          (wasm/set! tr (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 904) (wasm/shl x 2))))
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/zero? tr))
+             (wasm/i32-store (wasm/i32-load L :offset 104) (wasm/bit-or (wasm/shl f 5) j) :offset 232)
              (wasm/when (wasm/bit-and tr 1)
                (wasm/if (wasm/< np 0)   ;; ref.func: unknown callers
                  (lk_vunk L x j)
@@ -10541,6 +10651,7 @@
          (wasm/i32-store (wasm/i32-load L :offset 104) 0 :offset 216)
          (wasm/i32-store (wasm/i32-load L :offset 104) 0 :offset 220)
          (wasm/i32-store (wasm/i32-load L :offset 104) 0 :offset 224)
+         (wasm/i32-store (wasm/i32-load L :offset 104) 0 :offset 236)   ;; $lk_vunk's path depth
          (wasm/memory-fill (wasm/i32-load L :offset 920) 0 1048576)
          (wasm/i32-store L 0 :offset 928)
          (wasm/i32-store L 0 :offset 940)
@@ -10628,6 +10739,7 @@
                                 (wasm/bit-and (wasm/i32-load (wasm/i32-load L :offset 104) :offset 32)
                                   (wasm/bit-or (lk_msrc L f j)
                                     (wasm/bit-and (wasm/zero? j) (wasm/>= (lk_disp L f) 0))))))
+                   (wasm/i32-store (wasm/i32-load L :offset 104) (wasm/bit-or (wasm/shl f 5) j) :offset 232)
                    (lk_vunk L f j))
                  (wasm/set! w (wasm/shr-u w 1))
                  (wasm/set! j (wasm/+ j 1))
@@ -11912,7 +12024,8 @@
      ;; def i's site, n 0 … 8 (apply-value-n is the value's call; past 3 the PACKED call below — D9-16; before, -1 past 3) —
      ;; (a0 … an-1, name) -> `v = redef-var(name); v ? apply-value-n(v, a…) : <def i's body>(a…)`; called for a `:redef`
      ;; link's sites and, in any link, an opted def's (^:dynamic / ^:redef, $lk_defvar). $i < 0: the u.d<n> MEMBER a
-     ;; loaded record's call-direct import binds to (ABI §3), n 0 … 8 — the fallback the pair's name-first dispatcher
+     ;; loaded record's call-direct import binds to (ABI §3), n 0 … 8, made in EVERY pair link ($link; since 2026-11-09 the
+     ;; `:direct` pair too, which hosts THE SESSION's loaded records) — the fallback the pair's name-first dispatcher
      ;; (dispatch-<n>; at 7 and 8, where the pair has none, throw-<n>, $lk_dadapt). Past 3 the member's Var route is the
      ;; PACKED one (D0-32, the image's one convention for a 4-8-param fn, program-runtime $calln): `v = redef-var(name); v ?
      ;; apply-value-1(v, redef-pack(n, a…, 0…)) : …` — a session fn of four to eight params is reached through its row's
@@ -11965,9 +12078,15 @@
                          (wasm/bit-and (wasm/bit-and (wasm/>= rv 0) (wasm/>= w 0)) (wasm/bit-or (wasm/<=u n 3) (wasm/>= pk 0)))))
          ;; D9-16: a stream def's site with no Var route (no redef-pack leg past 3) keeps `:direct` — its caller reports it
          (wasm/when (wasm/bit-and (wasm/>= i 0) (wasm/zero? vr)) (wasm/return -1))
-         ;; the member in a PAIR link (stg+4040): its by-name route's `fn-fi` leg (program-runtime, producers 5 and 7); no
-         ;; leg (an older template): the member is as before
-         (wasm/when (wasm/bit-and (wasm/< i 0) (wasm/not= (wasm/i32-load (wasm/i32-load L :offset 628) :offset 4040) 0))
+         ;; the member in a `:redef` PAIR link (stg+4040 and $lk_redef): its by-name route's `fn-fi` leg (program-runtime,
+         ;; producers 5 and 7); no leg (an older template): the member is as before. The route applies its hit through THE
+         ;; DENSE REGION ($lk_region: table 0 slot T + f for every function of the output, ~25k slots), which a `:direct` pair
+         ;; does not carry (operator, 2026-11-09: gratuitous in every shipped image) — so since 2026-11-09, when every pair
+         ;; link makes the nine members, a `:direct` pair's member takes no `fn-fi` leg and records no placeholder
+         ;; ($lk_region reads none and sizes no region): its order is the Var route, the canonical name, then the pair's
+         ;; name-first dispatcher (dispatch-<n>; throw-<n> at 7 and 8, $lk_dadapt)
+         (wasm/when (wasm/bit-and (wasm/bit-and (wasm/< i 0) (lk_redef L))
+                      (wasm/not= (wasm/i32-load (wasm/i32-load L :offset 628) :offset 4040) 0))
            (wasm/i32-store k 1714253414)   ;; "fn-f"
            (wasm/i32-store8 k 105 :offset 4)   ;; "i"
            (wasm/set! ff (lk_legfi L k 5)))
@@ -12768,8 +12887,8 @@
          (wasm/i32-store L (lk_alloc L 65536) :offset 24)
          (wasm/i32-store L 0 :offset 428)   ;; arm compare: i32.eq ($lk_armb)
          (wasm/i32-store L (lk_alloc L 32768) :offset 56)   ;; newT: 4096 x 8
-         (wasm/i32-store L (lk_alloc L 655360) :offset 64)   ;; newF: 32768 x 20 (U5.1 S3: a keyed twin per body with memory-0 accesses; the builder links ~9,000 bodies over the core)
-         (wasm/i32-store L (lk_alloc L 131072) :offset 68)   ;; entries: 8192 x [funcidx, form, store, -]
+         (wasm/i32-store L (lk_alloc L 2621440) :offset 64)   ;; newF: 131072 x 20 (EVE-IN-LANDING-PLAN E4: eve's closure in the corpus — 22,758 bodies, up to 45,516 with the hoist's twins — stopped the builder link `pairlink rc=112` at 32768) (U5.1 S3: a keyed twin per body with memory-0 accesses; the builder links ~9,000 bodies over the core)
+         (wasm/i32-store L (lk_alloc L 524288) :offset 68)   ;; entries: 32768 x [funcidx, form, store, -] (E4: eve's closure doubles the corpus's forms)
          (wasm/i32-store L (lk_alloc L 16384) :offset 96)   ;; stubs: 1024 x 16
          (wasm/i32-store L (lk_alloc L 1024) :offset 100)   ;; the leg-name buffer
          (wasm/i32-store L (lk_alloc L 131072) :offset 304)   ;; leaf constants (the K-list): 32768 x 4
@@ -12834,9 +12953,12 @@
          ;; §5.3a: every direct-call site resolved now that every def is known — `call F`, or an adapter's (the
          ;; rest packers above serve the shaping ones) — and each patched body compacted
          (lk_dpatch L)
-         ;; `:redef` (U2.3): the nine u.d<n> members a loaded record's call-direct imports bind to ($st_succ's leg rows),
-         ;; made here, before $lk_region sizes the dense region from their placeholders (D0-32: n 4 … 8 too)
-         (wasm/when (lk_redef L)
+         ;; EVERY pair link (U2.3's `:redef` and, since 2026-11-09, `:direct` too — the shipped pair hosts THE SESSION's loaded
+         ;; records, compile_session's `--exec-load abi`): the nine u.d<n> members a loaded record's call-direct imports bind
+         ;; to ($st_succ's leg rows), made here, before $lk_region sizes the dense region from their placeholders (D0-32:
+         ;; n 4 … 8 too). Nine functions; a `:redef` link's members alone ask `fn-fi` and record a placeholder ($lk_dredef),
+         ;; so THE DENSE REGION stays a `:redef` link's (operator, 2026-11-09: ~25k slots in every shipped image, gratuitous)
+         (wasm/when (wasm/bit-and (wasm/zero? (wasm/i32-load stg :offset 4112)) (wasm/not= (wasm/i32-load stg :offset 4040) 0))
            (wasm/drop (lk_dredef L -1 0))
            (wasm/drop (lk_dredef L -1 1))
            (wasm/drop (lk_dredef L -1 2))
@@ -13714,12 +13836,116 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          (wasm/= (wasm/i32-load8-u (wasm/+ e n)) 61)))
+     ;; ── THE SWITCHES (1BRC Unit 1, bench/runs-2026-11-05/b1/PLANS.md; operator 2026-11-05: "try it both ways and let me
+     ;; know the tradeoffs") — runtime-armed, so one kernel build measures every combination. enc-policy!'s environ walk
+     ;; arms them (one environ read per boot), boot-init's only caller, before any worker exists:
+     ;;   VS_TALLY_FLUSH=batched        -> TALLY_FLUSH_MODE_OFF (960) 1; unset ALSO 1 (batched is the default since the
+     ;;                                    W2b landing, 2026-11-13); anything else set, 0 (strict, the opt-out)
+     ;;   VS_TALLY_FLUSH_T=<1..65535>   -> TALLY_FLUSH_T_OFF (964); unset, 0 or not a decimal: 1024; past 65535: 65535
+     ;;   VS_EEK=skip-when-ks-off       -> EEK_MODE_OFF (968) 1; unset ALSO 1 (skip is the default since the W2b
+     ;;                                    landing, 2026-11-13); anything else set, 0 (draw as before, the opt-out)
+     ;;   VS_TALLY_STATS=1              -> TALLY_STATS_ARM_OFF (800) 1; anything else, or unset, leaves the cell (set-only:
+     ;;                                    the tally's observation-only counters, tally.vs tally_stats_arm's word)
+     ;;   VS_U1_OFF=<item>[,<item>…]    -> U1_OFF (972), THE SPIKE's leave-one-out mask (operator 2026-11-05: "spike out that
+     ;;                                    plan" -> "measure each piece"): each comma-separated token that is EXACTLY one of
+     ;;                                    lazy (bit 1) · flushgate (2) · handover (4) · logstage (8) · derive (16) sets its
+     ;;                                    bit, and a set bit runs that Unit 1 item's pre-Unit-1 behaviour (22f1b1c132^);
+     ;;                                    an unknown or empty token, any spacing or case difference, sets nothing; unset: 0,
+     ;;                                    every item ON (the default, Unit 1 as written). Reset to 0 on every boot.
+     ;; and the seven counters (896..920) start at 0. Every cell is written on every boot, so no run reads a mode or a count
+     ;; an image or an earlier run left. Nothing is printed: a program's stdout and stderr stay byte-identical.
+     ;; T's default, 1024: the batched mode exists to amortise the flush's fixed per-call work (PLANS.md Area 2: the
+     ;; non-round part of tl_flush_run, 1.18% of the profiled run, and the +2 epoch moves per round that push EEK pool
+     ;; batches out of their 64-epoch window) over many zeros. 1024 makes that fixed work ~1/1024 per zero; it holds back at
+     ;; most ~1024 parked blocks (128 KB at the ≤ 128-B classes the 1BRC intermediates fill); and it sits far under the
+     ;; strict trigger's queue pressure, TALLY_ZQ_CAP/2 = 65,535 entries, so pressure never decides for it.
+     ;; 1 when the n bytes at v equal the n bytes at lit and v's next byte is the value's NUL
+     (wasm/defn- env_val_eq [v lit n]
+       (wasm/let [i 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ v i)) (wasm/i32-load8-u (wasm/+ lit i)))
+               (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/zero? (wasm/i32-load8-u (wasm/+ v n)))))
+     ;; the NUL-terminated decimal at v, capped at 65535; 0 when empty or when a byte is not a digit
+     (wasm/defn- env_dec [v]
+       (wasm/let [i 0 c 0 n 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/set! c (wasm/i32-load8-u (wasm/+ v i)))
+             (wasm/br-if d (wasm/zero? c))
+             (wasm/when (wasm/>u (wasm/- c 48) 9) (wasm/return 0))
+             (wasm/set! n (wasm/+ (wasm/* n 10) (wasm/- c 48)))
+             (wasm/when (wasm/>u n 65535) (wasm/set! n 65535))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         n))
+     ;; 1 when the n bytes at v are exactly the ln bytes at lit (a token of a list value: no terminator is read)
+     (wasm/defn- env_tok_eq [v n lit ln]
+       (wasm/let [i 0]
+         (wasm/when (wasm/not= n ln) (wasm/return 0))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ v i)) (wasm/i32-load8-u (wasm/+ lit i)))
+               (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         1))
+     ;; the U1_OFF bit of the n-byte token at v: the item whose staged name (stg+2176..2221, enc-policy!) it equals
+     ;; exactly, 0 for any other token
+     (wasm/defn- u1_bit [v n stg]
+       (wasm/if (env_tok_eq v n (wasm/+ stg 2176) 4) 1                     ;; lazy
+         (wasm/if (env_tok_eq v n (wasm/+ stg 2184) 9) 2                   ;; flushgate
+           (wasm/if (env_tok_eq v n (wasm/+ stg 2200) 8) 4                 ;; handover
+             (wasm/if (env_tok_eq v n (wasm/+ stg 2208) 8) 8               ;; logstage
+               (wasm/if (env_tok_eq v n (wasm/+ stg 2216) 6) 16 0))))))    ;; derive
+     ;; the U1_OFF mask of the NUL-terminated value at v: the bits of its comma-separated tokens, or'd
+     (wasm/defn- u1_mask [v stg]
+       (wasm/let [s 0 i 0 c 0 m 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/set! c (wasm/i32-load8-u (wasm/+ v i)))
+             (wasm/when (wasm/bit-or (wasm/zero? c) (wasm/= c 44))          ;; NUL or ',' ends a token
+               (wasm/set! m (wasm/bit-or m (u1_bit (wasm/+ v s) (wasm/- i s) stg)))
+               (wasm/br-if d (wasm/zero? c))
+               (wasm/set! s (wasm/+ i 1)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         m))
+     ;; one environ entry e against the five switch names (staged at stg+2096: "VS_TALLY_FLUSH_T", then "VS_EEK",
+     ;; "batched", "skip-when-ks-off", at stg+2144 "VS_TALLY_STATS", at stg+2160 "VS_U1_OFF"); a match writes its header cell
+     (wasm/defn- switch-env! {:return :none} [e stg]
+       (wasm/let [t 0]
+         (wasm/when (enc_env_eq e (wasm/+ stg 2096) 14)                       ;; VS_TALLY_FLUSH=
+           (wasm/i32-store 960 (env_val_eq (wasm/+ e 15) (wasm/+ stg 2120) 7)))  ;; "batched" -> 1, else 0
+         (wasm/when (enc_env_eq e (wasm/+ stg 2096) 16)                       ;; VS_TALLY_FLUSH_T=
+           (wasm/set! t (env_dec (wasm/+ e 17)))
+           (wasm/i32-store 964 (wasm/select t 1024 (wasm/> t 0))))
+         (wasm/when (enc_env_eq e (wasm/+ stg 2112) 6)                        ;; VS_EEK=
+           (wasm/i32-store 968 (env_val_eq (wasm/+ e 7) (wasm/+ stg 2128) 16)))  ;; "skip-when-ks-off" -> 1, else 0
+         ;; VS_TALLY_STATS=1 -> TALLY_STATS_ARM_OFF (800) 1 (tally.vs; T1 item 7). It only ever SETS the cell: any other
+         ;; value, or unset, leaves it as it is, so an arm a host wrote before _start (vs-mesh under VS_MESH_TALLY_STATS=1)
+         ;; or a rig's tally_stats_arm survives the boot. The arm is observation only (no decision reads it), the one
+         ;; switch not reset per boot (header-map.vs row 800)
+         (wasm/when (enc_env_eq e (wasm/+ stg 2144) 14)                       ;; VS_TALLY_STATS=
+           (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load8-u (wasm/+ e 15)) 49)
+                                    (wasm/zero? (wasm/i32-load8-u (wasm/+ e 16))))  ;; exactly "1"
+             (wasm/i32-store 800 1)))
+         ;; VS_U1_OFF=<items> -> U1_OFF (972), the mask u1_mask reads (a later entry of the same name replaces it)
+         (wasm/when (enc_env_eq e (wasm/+ stg 2160) 9)                        ;; VS_U1_OFF=
+           (wasm/i32-store 972 (u1_mask (wasm/+ e 10) stg)))))
      (wasm/defn- enc-policy! {:return :none} []
-       (wasm/let [stg 0 cnt 0 sz 0 i 0 e 0 sw 0 door 0 cachep 0 root 0 st 0 r 0]
+       (wasm/let [stg 0 cnt 0 sz 0 i 0 e 0 sw 0 door 0 cachep 0 root 0 st 0 r 0 ptrs 0 strs 0 big 0 need 0 pg 0]
          (wasm/set! sw -1)
          (wasm/set! stg (alloc_or_die 8192))
          ;; staging layout: +0 environ count · +4 environ byte size · +16 pointer array (≤ 2032 B) ·
-         ;; +2048/+2064/+2080 the three names · +3072 the fresh GAK · +3104 the read-back GAK ·
+         ;; +2048/+2064/+2080 the three names · +2096..+2223 THE SWITCHES' names and values (switch-env!; +2160..+2223
+         ;; VS_U1_OFF and its five item names, u1_bit) ·
+         ;; +3072 the fresh GAK · +3104 the read-back GAK ·
          ;; +4112 the environ strings (≤ 4080 B)
          (wasm/i64-store (wasm/+ stg 2048) (wasm/i64-const "0x5f42414c535f5356"))   ;; "VS_SLAB_"
          (wasm/i64-store (wasm/+ stg 2056) (wasm/i64-const "0x0054505952434e45"))   ;; "ENCRYPT"
@@ -13727,15 +13953,65 @@
          (wasm/i64-store (wasm/+ stg 2072) (wasm/i64-const "0x004c4c4542524f4f"))   ;; "OORBELL"
          (wasm/i64-store (wasm/+ stg 2080) (wasm/i64-const "0x45484341435f5356"))   ;; "VS_CACHE"
          (wasm/i64-store (wasm/+ stg 2088) (wasm/i64-const "0x000000485441505f"))   ;; "_PATH"
+         ;; THE SWITCHES (above switch-env!): their names and values, then every cell at its default before the walk
+         (wasm/i64-store (wasm/+ stg 2096) (wasm/i64-const "0x594c4c41545f5356"))   ;; "VS_TALLY"
+         (wasm/i64-store (wasm/+ stg 2104) (wasm/i64-const "0x545f4853554c465f"))   ;; "_FLUSH_T"
+         (wasm/i64-store (wasm/+ stg 2112) (wasm/i64-const "0x00004b45455f5356"))   ;; "VS_EEK"
+         (wasm/i64-store (wasm/+ stg 2120) (wasm/i64-const "0x0064656863746162"))   ;; "batched"
+         (wasm/i64-store (wasm/+ stg 2128) (wasm/i64-const "0x6568772d70696b73"))   ;; "skip-whe"
+         (wasm/i64-store (wasm/+ stg 2136) (wasm/i64-const "0x66666f2d736b2d6e"))   ;; "n-ks-off"
+         (wasm/i64-store (wasm/+ stg 2144) (wasm/i64-const "0x594c4c41545f5356"))   ;; "VS_TALLY"
+         (wasm/i64-store (wasm/+ stg 2152) (wasm/i64-const "0x000053544154535f"))   ;; "_STATS"
+         (wasm/i64-store (wasm/+ stg 2160) (wasm/i64-const "0x464f5f31555f5356"))   ;; "VS_U1_OF"
+         (wasm/i64-store (wasm/+ stg 2168) (wasm/i64-const "0x0000000000000046"))   ;; "F"
+         (wasm/i64-store (wasm/+ stg 2176) (wasm/i64-const "0x00000000797a616c"))   ;; "lazy"      (bit 1)
+         (wasm/i64-store (wasm/+ stg 2184) (wasm/i64-const "0x7461676873756c66"))   ;; "flushgat"
+         (wasm/i64-store (wasm/+ stg 2192) (wasm/i64-const "0x0000000000000065"))   ;; "e"         (bit 2)
+         (wasm/i64-store (wasm/+ stg 2200) (wasm/i64-const "0x7265766f646e6168"))   ;; "handover"  (bit 4)
+         (wasm/i64-store (wasm/+ stg 2208) (wasm/i64-const "0x6567617473676f6c"))   ;; "logstage"  (bit 8)
+         (wasm/i64-store (wasm/+ stg 2216) (wasm/i64-const "0x0000657669726564"))   ;; "derive"    (bit 16)
+         ;; U1_OFF (972): 0, every Unit 1 item ON, on every boot — an image's or an adopted slab's mask is never read.
+         ;; Nothing before this point of boot-init reaches a gated item: salt! allocates nothing, and the one allocation
+         ;; above (the staging block) runs with no scope materialized and no log open (tally.vs tl_log_note returns at
+         ;; ThreadUnsafe_TALLY_LOG = 0), no carrier, no hold; the mask is final before enc-policy! returns, before the
+         ;; first top-level form and before any worker exists (header-map.vs row 972)
+         (wasm/i32-store 972 0)
+         (wasm/i32-store 960 1)       ;; TALLY_FLUSH_MODE_OFF: batched (W2b default, 2026-11-13 — measured −4…−6% alone,
+                                      ;; −38% with EEK-off, on the W2b table; VS_TALLY_FLUSH=<anything but "batched"> opts back to strict)
+         (wasm/i32-store 964 1024)    ;; TALLY_FLUSH_T_OFF
+         (wasm/i32-store 968 1)       ;; EEK_MODE_OFF: skip-when-ks-off (W2b default, 2026-11-13 — the large term, −29…−30%;
+                                      ;; VS_EEK=<anything but "skip-when-ks-off"> opts back to draw-as-before. The operator's
+                                      ;; keystream semantics question rides with this default, named in W2b's report §6 item 3)
+         (wasm/i32-store 896 0)       ;; TALLY_CNT_FLUSH_CALLS_OFF
+         (wasm/i32-store 900 0)       ;; TALLY_CNT_FLUSH_EMPTY_OFF
+         (wasm/i32-store 904 0)       ;; EEK_CNT_ISSUE_OFF
+         (wasm/i32-store 908 0)       ;; EEK_CNT_FILL_OFF
+         (wasm/i32-store 912 0)       ;; EEK_CNT_RING_BUSY_OFF
+         (wasm/i32-store 916 0)       ;; EEK_CNT_NOKEY_OFF
+         (wasm/i32-store 920 0)       ;; EEK_CNT_SKIPPED_OFF
          (wasm/when (wasm/zero? (wasi_snapshot_preview1/environ_sizes_get stg (wasm/+ stg 4)))
            (wasm/set! cnt (wasm/i32-load stg))
            (wasm/set! sz (wasm/i32-load (wasm/+ stg 4)))
-           (wasm/when (wasm/bit-and (wasm/<=u (wasm/* cnt 4) 2032) (wasm/<=u sz 4080))
-             (wasm/when (wasm/zero? (wasi_snapshot_preview1/environ_get (wasm/+ stg 16) (wasm/+ stg 4112)))
+           ;; ENVBIG (race-nk R6): the pointer array and the strings in the staging block when they fit its areas,
+           ;; else in a block of their own size (freed after the walk); a walk is never skipped for size
+           (wasm/set! ptrs (wasm/+ stg 16))
+           (wasm/set! strs (wasm/+ stg 4112))
+           (wasm/when (wasm/zero? (wasm/bit-and (wasm/<=u (wasm/* cnt 4) 2032) (wasm/<=u sz 4080)))
+             (wasm/set! need (wasm/+ (wasm/+ (wasm/* cnt 4) sz) 8))
+             (wasm/if (wasm/<=u need 10240)
+               (wasm/set! big (alloc_or_die need))
+               (wasm/do (wasm/set! pg (kernel/alloc_coalesc_page 0))   ;; kb_alloc's path: a region, then its block
+                        (wasm/when (wasm/< pg 0) (die 70))
+                        (wasm/set! big (kernel/coalesc_alloc_in_page pg need))))
+             (wasm/when (wasm/< big 0) (die 70))
+             (wasm/set! ptrs big)
+             (wasm/set! strs (wasm/+ big (wasm/* cnt 4))))
+           (wasm/do
+             (wasm/when (wasm/zero? (wasi_snapshot_preview1/environ_get ptrs strs))
                (wasm/block sd
                  (wasm/loop sl
                    (wasm/br-if sd (wasm/>=u i cnt))
-                   (wasm/set! e (wasm/i32-load (wasm/+ (wasm/+ stg 16) (wasm/* i 4))))
+                   (wasm/set! e (wasm/i32-load (wasm/+ ptrs (wasm/* i 4))))
                    (wasm/when (enc_env_eq e (wasm/+ stg 2048) 15)
                      (wasm/set! sw (wasm/if (wasm/= (wasm/i32-load8-u (wasm/+ e 16)) 48) 0
                                      (wasm/if (wasm/= (wasm/i32-load8-u (wasm/+ e 16)) 49) 1 sw))))
@@ -13743,8 +14019,10 @@
                      (wasm/set! door 1))
                    (wasm/when (enc_env_eq e (wasm/+ stg 2080) 13)
                      (wasm/set! cachep 1))
+                   (switch-env! e stg)
                    (wasm/set! i (wasm/+ i 1))
-                   (wasm/br sl))))))
+                   (wasm/br sl))))
+             (wasm/when big (wasm/drop (kernel/free_block_off big)))))
          (wasm/when (wasm/< sw 0)
            (wasm/set! sw (wasm/if (wasm/bit-and door cachep) 1 0)))
          (wasm/when (wasm/= sw 1)
@@ -14508,7 +14786,8 @@
      (wasm/defn- ses_unit {:return :none} [stg ss id src name load]
        (wasm/let [acc 0 why 0 pnf 0 pfi 0 pf 0 pct 0 pnode 0 pir 0 prn 0 prj 0 nd 0 len 0 prc 0 m0 0 nerr 0 dcl 0 r0 0
                   t0 :- :i64 0 t1 :- :i64 0 t2 :- :i64 0 tr :- :i64 0 pg0 0 pg1 0 pg2 0
-                  nsp 0 sb 0 ck 0 ce 0 hd 0 rec0 0 deps 0 nerr0 0 k 0 inl 0 ii 0 un 0 nu 0 ldn 0]
+                  nsp 0 sb 0 ck 0 ce 0 hd 0 rec0 0 deps 0 nerr0 0 k 0 inl 0 ii 0 un 0 nu 0 ldn 0
+                  udo 0 sl 0 sj 0 sk 0]
          (wasm/set! tr (ses_now ss))
          (wasm/drop (program/srcbegin name 0 src 0))
          (wasm/set! why
@@ -14541,6 +14820,24 @@
              (wasm/set! t0 (ses_now ss))
              (wasm/set! pg0 (wasm/memory-size))
              (wasm/set! pf (program/fnth acc pfi))
+             ;; A FORM, OR THE REQUEST STOPS NAMED (the macro lane U4, 2026-11-17): an element no block can be — negative,
+             ;; or past the memory's end — is an E row and the request's forms end there: `E <id> <form> 6 <element> <forms>
+             ;; <unrolls> -`; for a NEGATIVE element (a reader value crossing negated, program_runtime $sbox: a sentinel or
+             ;; a splice marker) `E <id> <form> 7 <its block> <the block's word @0> <its word @16> -` — the CID's first word
+             ;; tells which (a splice marker's is 0x5B5B5B5B = 1532713819, its form @16); a string leaf's text is the row's text. MEASURED before (image 0531c38e,
+             ;; VS_EMBED_NO_SIGNALS=1): eve.flat.chunk's whole prelude trapped "out of bounds memory access" in ses_defhead's
+             ;; first load of the form after the last one compiled (frames session → ses_unit → ses_defhead → the K1 load);
+             ;; without the knob, wasmtime's own assertion `fault.is_none()`, a panic that names nothing. On 195af3e3 the
+             ;; first form of this row: `E 5 1932 6 4193744768 1966 23` — element 1932 of 1,966 is −101222528; on 4005f69a the
+             ;; second: `E 5 1932 7 101222528 2610732338 4` — a 4-byte STRING_LEAF (its CID word 0x9B9C9D32), negated
+             (wasm/when (wasm/bit-or (wasm/< pf 0) (wasm/>=u pf (wasm/shl (wasm/memory-size) 16)))
+               (ses_wdump ss id acc pfi pnf)
+               (wasm/if (wasm/bit-and (wasm/< pf 0) (wasm/<u (wasm/+ (wasm/- 0 pf) 20) (wasm/shl (wasm/memory-size) 16)))
+                 (ses_row ss 69 id pfi 7 (wasm/- 0 pf) (wasm/i32-load (wasm/- 0 pf)) (wasm/i32-load (wasm/- 0 pf) :offset 16)
+                   (wasm/if (wasm/= (wasm/i32-load (wasm/- 0 pf)) -1684234958)   ;; STRING_LEAF's CID word: the text itself
+                     (wasm/- 0 pf) 0))
+                 (ses_row ss 69 id pfi 6 pf pnf nu 0))
+               (wasm/br fd))
              ;; THE TOP-LEVEL FORM (Clojure's Compiler.eval; analyzer.vs ses-top-forms, where the rule and its measurement
              ;; are): before a form's stage 2 the analyzer is asked for the forms that take its place — a top-level `do`'s
              ;; own forms, a macro call's one expansion — and they are spliced into the request's forms, so each is compiled
@@ -14559,10 +14856,29 @@
                      -1)))
                (wasm/when (wasm/bit-and (wasm/= why -1) (wasm/not= un acc))
                  (wasm/set! nu (wasm/+ nu 1))
+                 ;; THE DEF-INDEX COUNTS A FORM ONCE (the macro lane, 2026-11-17): its first pass marks a name seen (rs:) and,
+                 ;; seen again, DEFINED TWICE (rp:) — which lifts the def's body under a private name and leaves earlier
+                 ;; direct calls of the name bound to nothing. It walked every reader form already, descending into a `do`;
+                 ;; so a `do`'s unroll indexes nothing again, and a macro's unroll indexes only the forms its expansion put in
+                 ;; (new text). MEASURED before (image 6b2f7ccc): defindex ran over the whole list after each of eve's 23
+                 ;; unrolls, every eve.flat.chunk def became `hb<name>#<site>`, and the linked flat1 named 163 unresolved
+                 ;; callees (buf-u8, read-value …) and trapped out of bounds; cut: `(declare f) (defn g [] (f 1 2))
+                 ;; (do (defn- f [a b] …))` — RUN-TRIP dc.lib/f, where JVM Clojure runs it
+                 (wasm/set! udo (ses_do_form_p pf))
+                 (wasm/set! sk (wasm/- (program/uzp1 (program/fc un)) pnf))   ;; forms inserted, less the one replaced
                  (wasm/set! acc un)
                  (wasm/set! pnf (program/uzp1 (program/fc acc)))
                  (wasm/set! nsp -1)
-                 (wasm/drop (program/defindex acc))
+                 (wasm/when (wasm/zero? udo)
+                   (wasm/set! sl (program/accnew))
+                   (wasm/set! sj pfi)
+                   (wasm/block sd
+                     (wasm/loop slp
+                       (wasm/br-if sd (wasm/bit-or (wasm/> sj (wasm/+ pfi sk)) (wasm/>= sj pnf)))
+                       (wasm/set! sl (program/accpush sl (program/fnth acc sj)))
+                       (wasm/set! sj (wasm/+ sj 1))
+                       (wasm/br slp)))
+                   (wasm/drop (program/defindex sl)))
                  (wasm/br fl)))
              ;; THE MACROS POSTURE is a compile (U2.4 K1): a declare compiles as the compile compiles it, a nil var's record —
              ;; MEASURED before: macros_by_name_test's `(declare m9-declared-a)` read back a fn by name, `(nil? #object[fn])`
@@ -14657,9 +14973,9 @@
              ;; fn call). The stream a dump writes carries such a constant as the marked leaf THE LINK takes ($pair_dump).
              (wasm/set! ldn 0)
              (wasm/when (wasm/i32-load ss :offset 1500)
+               ;; the request's last form included (THE MACRO LOAD below: a load request runs nothing at its end)
                (wasm/when (wasm/i32-load ss :offset 1504)
-                 (wasm/when (wasm/< (wasm/+ pfi 1) pnf)
-                   (wasm/set! ldn (ses_truthy (compiler/vs.analyzer/ses-load-now? pf))))))
+                 (wasm/set! ldn (ses_truthy (compiler/vs.analyzer/ses-load-now? pf)))))
              (wasm/when ldn (ses_exm stg ss 1))
              (wasm/when ck (ses_deps pir deps))
              ;; THE TEMPLATE EDGE: the templates this form's roots inline, named by THE INLINER as it inlines them
@@ -14743,7 +15059,15 @@
                             (wasm/if (wasm/i32-load ss :offset 1504)
                               ldn
                               (ses_defmacro_p pf))
-                            (wasm/< (wasm/+ pfi 1) pnf))
+                            ;; … with a form after it — or, under THE MACROS POSTURE, the request's LAST form too: an
+                            ;; `eval` request's own ses_exec runs its last form at the request's end, but a compile's
+                            ;; `load` runs nothing then, so a defmacro ending a file was never loaded and a LATER request's
+                            ;; expansion of it stopped `macroexpand: the macro <ns>/<m> is not loaded`. MEASURED before
+                            ;; (builder 8bbdcdae0bea3ea7's macro image, EVE-IN-LANDING-PLAN §4 E3): (ns ra.lib) (defmacro
+                            ;; twice …) (defmacro plus1 …) loaded, then a request using rl/twice answered and rl/plus1
+                            ;; stopped so; eve's closure loaded a file per request stopped at eve.host/field (the last
+                            ;; defmacro of eve/host.vs) and eve.deftype-proto.macros/register-eve-type!
+                            (wasm/bit-or (wasm/i32-load ss :offset 1504) (wasm/< (wasm/+ pfi 1) pnf)))
                  (wasm/i32-store ss prc :offset 1412)
                  (wasm/if (wasm/i32-load ss :offset 1504)
                    (wasm/do
@@ -15071,21 +15395,25 @@
      ;; so every installed caller, which reaches it through the slot (a direct call, a fn value by name, the def's own
      ;; recursion), calls the newest one; a slot whose name lost that arity holds the arity error (tag 7). Record $i is
      ;; SUPERSEDED when a later record defines its name in another form (a redefinition the session has not installed yet)
-     (wasm/defn- ses_sup [stg i]
-       (wasm/let [r 0 n 0 j 0 d 0 e 0]
+     ;; (THE NAME INDEX: the later records of $i's name are its whole-name candidates)
+     (wasm/defn- ses_sup [stg ss i]
+       (wasm/let [r 0 X 0 j 0 d 0 e 0 h 0 c 0]
          (wasm/set! r (wasm/i32-load stg :offset 4024))
-         (wasm/set! n (wasm/i32-load r))
          (wasm/set! e (wasm/+ r (wasm/+ 16 (wasm/shl i 4))))
          (wasm/set! d (wasm/i32-load e :offset 8))
          (wasm/when (wasm/<=u d 65535) (wasm/return 0))
-         (wasm/set! j (wasm/+ i 1))
+         (wasm/set! X (six_sync stg ss))
+         (wasm/set! h (six_hash (wasm/+ d 24) (wasm/i32-load d :offset 16)))
+         (wasm/set! c (six_first X h))
          (wasm/block dd
            (wasm/loop dl
-             (wasm/br-if dd (wasm/>=u j n))
-             (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl j 4)))) (wasm/i32-load e))
-                          (wasm/>u (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl j 4))) :offset 8) 65535))
-               (wasm/when (lk_leq (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl j 4))) :offset 8) d) (wasm/return 1)))
-             (wasm/set! j (wasm/+ j 1))
+             (wasm/set! c (six_seek X c h 0))
+             (wasm/br-if dd (wasm/zero? c))
+             (wasm/set! j (six_rec X c))
+             (wasm/when (wasm/>u j i)
+               (wasm/when (wasm/not= (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl j 4)))) (wasm/i32-load e))
+                 (wasm/when (lk_leq (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl j 4))) :offset 8) d) (wasm/return 1))))
+             (wasm/set! c (six_succ X c))
              (wasm/br dl)))
          0))
      ;; record $i's arity: its module's `$entry` parameters (a flattened record), 0 when unread
@@ -15096,39 +15424,50 @@
          (wasm/set! a (ses_arity ss (wasm/+ mb 24) (wasm/i32-load mb :offset 16)))
          (wasm/select a 0 (wasm/>= a 0))))
      ;; the installed record (not $i) defining record $i's name at arity $a -> its index + 1, else 0
+     ;; (THE NAME INDEX: $i's whole-name candidates; the least that answers, as the walk in table order found it)
      (wasm/defn- ses_qof [stg ss i a]
-       (wasm/let [r 0 n 0 q 0 d 0]
+       (wasm/let [r 0 X 0 q 0 d 0 h 0 c 0 best 0]
          (wasm/set! r (wasm/i32-load stg :offset 4024))
-         (wasm/set! n (wasm/i32-load r))
          (wasm/set! d (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
+         (wasm/when (wasm/<=u d 65535) (wasm/return 0))
+         (wasm/set! X (six_sync stg ss))
+         (wasm/set! h (six_hash (wasm/+ d 24) (wasm/i32-load d :offset 16)))
+         (wasm/set! c (six_first X h))
          (wasm/block qd
            (wasm/loop ql
-             (wasm/br-if qd (wasm/>=u q n))
+             (wasm/set! c (six_seek X c h 0))
+             (wasm/br-if qd (wasm/zero? c))
+             (wasm/set! q (six_rec X c))
              (wasm/when (wasm/bit-and (wasm/not= q i) (lk_bget (wasm/i32-load ss :offset 1456) q))
                (wasm/when (wasm/bit-and
                             (wasm/= (wasm/shr-u (wasm/i32-load (wasm/+ (wasm/i32-load ss :offset 1460) (wasm/shl q 2))) 24) a)
                             (lk_leq (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl q 4))) :offset 8) d))
-                 (wasm/return (wasm/+ q 1))))
-             (wasm/set! q (wasm/+ q 1))
+                 (wasm/when (wasm/bit-or (wasm/zero? best) (wasm/<u q (wasm/- best 1))) (wasm/set! best (wasm/+ q 1)))))
+             (wasm/set! c (six_succ X c))
              (wasm/br ql)))
-         0))
+         best))
      ;; did installed record $q's arity go: the stream (include bits $incb) redefines its name, at no arity of its own?
+     ;; (THE NAME INDEX: $q's whole-name candidates)
      (wasm/defn- ses_lost [stg ss incb q]
-       (wasm/let [r 0 n 0 i 0 d 0 nm 0 hit 0 aq 0]
+       (wasm/let [r 0 X 0 i 0 d 0 nm 0 hit 0 aq 0 h 0 c 0]
          (wasm/set! r (wasm/i32-load stg :offset 4024))
-         (wasm/set! n (wasm/i32-load r))
          (wasm/set! nm (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl q 4))) :offset 8))
+         (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
          (wasm/set! aq (wasm/shr-u (wasm/i32-load (wasm/+ (wasm/i32-load ss :offset 1460) (wasm/shl q 2))) 24))
+         (wasm/set! X (six_sync stg ss))
+         (wasm/set! h (six_hash (wasm/+ nm 24) (wasm/i32-load nm :offset 16)))
+         (wasm/set! c (six_first X h))
          (wasm/block dd
            (wasm/loop dl
-             (wasm/br-if dd (wasm/>=u i n))
+             (wasm/set! c (six_seek X c h 0))
+             (wasm/br-if dd (wasm/zero? c))
+             (wasm/set! i (six_rec X c))
              (wasm/when (wasm/bit-and (wasm/not= i q) (lk_bget incb i))
                (wasm/set! d (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
-               (wasm/when (wasm/>u d 65535)
-                 (wasm/when (lk_leq d nm)
-                   (wasm/when (wasm/= (ses_rarity stg ss i) aq) (wasm/return 0))
-                   (wasm/set! hit 1))))
-             (wasm/set! i (wasm/+ i 1))
+               (wasm/when (lk_leq d nm)
+                 (wasm/when (wasm/= (ses_rarity stg ss i) aq) (wasm/return 0))
+                 (wasm/set! hit 1)))
+             (wasm/set! c (six_succ X c))
              (wasm/br dl)))
          hit))
      ;; a request takes in every pending redefinition of a name the session installed — its installed callers reach it
@@ -15146,7 +15485,7 @@
              (wasm/set! d (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
              (wasm/when (wasm/bit-and (wasm/>u d 65535)
                           (wasm/bit-and (wasm/zero? (lk_bget (wasm/i32-load ss :offset 1456) i)) (wasm/zero? (lk_bget incb i))))
-               (wasm/when (wasm/zero? (ses_sup stg i))
+               (wasm/when (wasm/zero? (ses_sup stg ss i))
                  (wasm/when (wasm/bit-or (ses_instp stg ss d) (ses_imgp d)) (lk_bset incb i))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br dl)))
@@ -15177,37 +15516,47 @@
              (wasm/set! n (wasm/+ n 1))
              (wasm/br nl)))
          0))
-     ;; does an installed record define name $d?
+     ;; does an installed record define name $d? (THE NAME INDEX: $d's whole-name candidates)
      (wasm/defn- ses_instp [stg ss d]
-       (wasm/let [r 0 q 0]
+       (wasm/let [r 0 q 0 X 0 h 0 c 0]
          (wasm/when (wasm/<=u d 65535) (wasm/return 0))
          (wasm/set! r (wasm/i32-load stg :offset 4024))
+         (wasm/when (wasm/zero? r) (wasm/return 0))
+         (wasm/set! X (six_sync stg ss))
+         (wasm/set! h (six_hash (wasm/+ d 24) (wasm/i32-load d :offset 16)))
+         (wasm/set! c (six_first X h))
          (wasm/block qd
            (wasm/loop ql
-             (wasm/br-if qd (wasm/>=u q (wasm/i32-load r)))
+             (wasm/set! c (six_seek X c h 0))
+             (wasm/br-if qd (wasm/zero? c))
+             (wasm/set! q (six_rec X c))
              (wasm/when (lk_bget (wasm/i32-load ss :offset 1456) q)
                (wasm/when (lk_leq (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl q 4))) :offset 8) d) (wasm/return 1)))
-             (wasm/set! q (wasm/+ q 1))
+             (wasm/set! c (six_succ X c))
              (wasm/br ql)))
          0))
      ;; leaf $v, met in an included record: every pending fn definition it names joins the request (its include bit) — a
      ;; record, or (`lazy`) a pending root, framed now and its new record included. $exact: a lifted closure's cid names its
      ;; def by the same text only, installed or not (its row belongs to the delta that links the record minting it); a call
      ;; site's name also by the name after a namespace's `/` (ses_nmatch)
+     ;; (THE NAME INDEX: the records are $v's candidates — exact: its whole name; else every key ses_nmatch can answer by:
+     ;; a record named $v, one whose tail is $v, one named $v's tail, the `prog--` body of $v or of its tail — each tested
+     ;; by the walk's own predicate, six_inc)
      (wasm/defn- ses_inc {:return :none} [stg ss v exact]
-       (wasm/let [r 0 i 0 d 0 t 0 e 0]
+       (wasm/let [r 0 i 0 d 0 t 0 e 0 X 0 p 0 n 0 tv 0]
          (wasm/set! r (wasm/i32-load stg :offset 4024))
-         (wasm/block dd
-           (wasm/loop dl
-             (wasm/br-if dd (wasm/>=u i (wasm/if r (wasm/i32-load r) 0)))
-             (wasm/set! d (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
-             (wasm/when (wasm/bit-and (wasm/not= d 0)
-                          (wasm/bit-and (wasm/bit-or exact (wasm/zero? (lk_bget (wasm/i32-load ss :offset 1456) i)))
-                            (wasm/zero? (lk_bget (wasm/i32-load ss :offset 1464) i))))
-               (wasm/when (wasm/if exact (lk_leq d v) (ses_nmatch d v))
-                 (wasm/when (wasm/zero? (ses_sup stg i)) (lk_bset (wasm/i32-load ss :offset 1464) i))))
-             (wasm/set! i (wasm/+ i 1))
-             (wasm/br dl)))
+         (wasm/when (wasm/bit-and (wasm/not= r 0) (wasm/>u v 65535))
+           (wasm/set! X (six_sync stg ss))
+           (wasm/set! p (wasm/+ v 24))
+           (wasm/set! n (wasm/i32-load v :offset 16))
+           (six_inc stg ss X (six_hash p n) 0 v exact)
+           (wasm/when (wasm/zero? exact)
+             (six_inc stg ss X (six_hash p n) 1 v exact)
+             (six_inc stg ss X (six_mhash p n) 2 v exact)
+             (wasm/set! tv (ses_tail v))
+             (wasm/when tv
+               (six_inc stg ss X (six_hash (wasm/+ p tv) (wasm/- n tv)) 0 v exact)
+               (six_inc stg ss X (six_mhash (wasm/+ p tv) (wasm/- n tv)) 2 v exact))))
          (wasm/set! t (wasm/i32-load stg :offset 4144))
          (wasm/when (wasm/bit-and (wasm/not= t 0) (wasm/not= (wasm/i32-load stg :offset 4140) 0))
            (wasm/set! i 0)
@@ -15727,7 +16076,15 @@
                    (wasm/br-if pk (wasm/>=u li nleaf))
                    (wasm/set! ll (lk_rdu lv lp))
                    (wasm/set! lp (wasm/i32-load lv :offset 88))
-                   (wasm/set! lf (kernel/string_intern lp ll))
+                   ;; under THE MACROS POSTURE the installed records are RUN (the `inst` op, ses_exec), so a keyword or char
+                   ;; literal's marked leaf (0x02 / 0x04, jit_wasm.vs -w1istr) is the canonical block a linked `_start` makes of
+                   ;; it (leg!intern) — the record's code needs the value; `dump` writes the block back as the same marked leaf
+                   ;; ($lk_note's 'kwlf' / 'chlf'). Every other leaf (a name, a string, 0x03's escaped string) as it stands
+                   (wasm/set! lf 0)
+                   (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load ss :offset 1504) 0) (wasm/>u ll 1))
+                     (wasm/when (wasm/bit-or (wasm/= (wasm/i32-load8-u lp) 2) (wasm/= (wasm/i32-load8-u lp) 4))
+                       (wasm/set! lf (program/leg!intern lp ll))))
+                   (wasm/when (wasm/zero? lf) (wasm/set! lf (kernel/string_intern lp ll)))
                    (wasm/set! nlv (wasm/+ nlv 1))
                    (wasm/set! ns (lk_rdu lv (wasm/+ lp ll)))
                    (wasm/set! lp (wasm/i32-load lv :offset 88))
@@ -15747,8 +16104,8 @@
                    (wasm/br pl)))
                (wasm/i32-store stg (ses_nrec stg) :offset 4000)   ;; record k <-> m<k>.wasm
                (ses_wmod stg mb)
-               (rec_add stg (wasm/+ form0 form) mb (wasm/if (wasm/bit-or (wasm/= kind 1) (wasm/= kind 3)) nm 0)
-                 (wasm/if (wasm/= kind 2) nm (wasm/= kind 3)))   ;; kind 3: a routed fn def (D10-19 F1)
+               (rec_add stg (wasm/+ form0 form) mb (wasm/if (wasm/bit-or (wasm/bit-or (wasm/= kind 1) (wasm/= kind 5)) (wasm/= kind 3)) nm 0)
+                 (wasm/cond (wasm/= kind 2) nm (wasm/= kind 3) 1 (wasm/= kind 5) 3 :else 0))   ;; kind 3: a routed fn def (D10-19 F1); 5: a plain rest def (E4)
                (wasm/set! nrec (wasm/+ nrec 1))
                (wasm/br L))
              ;; tag 2: a lifted closure's row
@@ -15803,6 +16160,14 @@
                (wasm/drop (vars/vr-set dk (runtime/runtime_box_i32 (wasm/+ (ses_gen dk) 1))))
                (wasm/set! nent (wasm/+ nent 1))
                (wasm/br L))
+             ;; tag 10: the record just installed is a fn definition's arm of this count (+ 64), as THE SESSION that compiled
+             ;; it named it (program-runtime $rowarity; the `dump` A row) — so its publication joins the arms and wraps a rest
+             ;; arm ($lr_publish) as a compiled one does
+             (wasm/when (wasm/= t 10)
+               (wasm/set! k (lk_rdu lv p))
+               (wasm/set! p (wasm/i32-load lv :offset 88))
+               (wasm/drop (program/rowarity_put (wasm/- (ses_nrec stg) 1) k))
+               (wasm/br L))
              ;; tag 9: the entry just installed is a TEMPLATE (THE TEMPLATE INPUT, ses_tmpl): " st <name>" set, so the
              ;; cache hit that answers its source also stores its template
              (wasm/when (wasm/= t 9)
@@ -15841,6 +16206,7 @@
          (wasm/i32-store ss 0 :offset 1424)
          (wasm/i32-store ss 0 :offset 1488)   ;; `census` (ses_lcen), set below
          (wasm/i32-store ss 0 :offset 1428)   ;; `print` (U2.4 K2: the R row's text is the answer's pr-str), set below
+         (wasm/i32-store ss 0 :offset 1508)   ;; THE NAME INDEX: none until the session's first name question (six_sync)
          ;; THE SESSION-STATE ATOM's handle: none until the first publish (ses_pub). ss is an unzeroed block (rule 12): a
          ;; stale word here was read as the atom by the first request's checkout — MEASURED on probe P6 (builder
          ;; 3757e831f9e04dcc): every session start faulted in atom_deref (func 3021 <- ses_stnow 4143 <- ses_ckout 4145 <-
@@ -16027,7 +16393,16 @@
                    (wasm/when (wasi_snapshot_preview1/fd_filestat_get fd (wasm/+ stg 128)) (die 72))
                    (wasm/set! p (ses_src stg ss fd (wasm/i32-wrap-i64 (wasm/i64-load (wasm/+ stg 160)))))
                    (wasm/drop (wasi_snapshot_preview1/fd_close fd))
-                   (ses_install stg ss id p)))
+                   (wasm/set! r (ses_nrec stg))
+                   (ses_install stg ss id p)
+                   ;; THE MACROS POSTURE RUNS WHAT IT INSTALLS (EVE-IN-LANDING-PLAN E4): a bundle of a library's records (eve's,
+                   ;; vendored) is loaded into the running image as a macro's load is — its forms run in the bundle's order, the
+                   ;; fn definitions they reach held (ses_exec's lazy install) — so its defmacros publish their Vars and every
+                   ;; later request expands them with nothing of the library compiled
+                   (wasm/when (wasm/i32-load ss :offset 1504)
+                     (ses_exm stg ss 1)
+                     (ses_exec stg ss id r)
+                     (ses_exm stg ss 0))))
                (ses_pub stg ss)
                (wasm/br L))
              ;; "stat": forms · errors · records · pages · modules — after, in the units posture, a U row: the scopes'
@@ -16045,6 +16420,16 @@
              ;; "dump": the record stream, then the session ends (the dump's arena is grown past the slab's frontier)
              (wasm/when (wasm/= op 1886221668)
                (pair_dump stg (wasm/i32-load ss :offset 1424))
+               ;; THE ARMS (EVE-IN-LANDING-PLAN E4): `A <id> <k> <count + 64>` for every record whose arity THE SESSION named
+               ;; (program-runtime $rowarity), after the stream — records.py writes it on the record, the bundle carries it
+               (wasm/set! i 0)
+               (wasm/block ad
+                 (wasm/loop al
+                   (wasm/br-if ad (wasm/>=u i (ses_nrec stg)))
+                   (wasm/set! r (program/rowarity_get i))
+                   (wasm/when r (ses_row ss 65 id i r 0 0 0 0))
+                   (wasm/set! i (wasm/+ i 1))
+                   (wasm/br al)))
                ;; the transients' persistent!: no write reaches either table after the dump (tx_own refuses it)
                (tx_freeze (wasm/i32-load stg :offset 4024))
                (tx_freeze (wasm/i32-load stg :offset 4144))
@@ -16646,4 +17031,204 @@
          ;; a builder handle; $vcount reads a kernel T_VEC only)
          (print_dec stg (program/uzp1 (program/fc acc)))
          (wasi_snapshot_preview1/proc_exit 0)))
+     ;; THE NEIGHBOURS OF A BAD FORM (the macro lane U4 diagnostic, 2026-11-17; ses_unit's E 6 / E 7 row): elements i-3
+     ;; … the last of the request's forms, a row each, `W <id> <j> <element> <word @0> <word @16> 0 <text>` — the text a string
+     ;; leaf's own, or a list's head when that is a string leaf (a symbol); words 0 for an element no block can be.
+     ;; MEASURED before: eve.flat.chunk's prelude element 1932 of 1,966 is a negated 4-byte string `defn`, at the same
+     ;; address on three images (4005f69a, the next two) — deterministic, not a reused slot (holding the list changed nothing)
+     (wasm/defn- ses_wdump {:return :none} [ss id acc i n]
+       (wasm/let [j 0 e 0 b 0 w0 0 w16 0 tx 0 h 0]
+         (wasm/set! j (wasm/- i 3))
+         (wasm/when (wasm/< j 0) (wasm/set! j 0))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= j n))
+             (wasm/set! e (program/fnth acc j))
+             (wasm/set! b (wasm/if (wasm/< e 0) (wasm/- 0 e) e))
+             (wasm/set! w0 0)
+             (wasm/set! w16 0)
+             (wasm/set! tx 0)
+             (wasm/when (wasm/bit-and (wasm/>u b 65535) (wasm/<u (wasm/+ b 28) (wasm/shl (wasm/memory-size) 16)))
+               (wasm/set! w0 (wasm/i32-load b))
+               (wasm/set! w16 (wasm/i32-load b :offset 16))
+               (wasm/when (wasm/= w0 -1684234958) (wasm/set! tx b))   ;; STRING_LEAF's CID word
+               (wasm/when (wasm/bit-and (wasm/= w0 1818850164) (wasm/> w16 0))   ;; 'list': its head
+                 (wasm/set! h (wasm/i32-load b :offset 24))
+                 (wasm/when (wasm/bit-and (wasm/>u h 65535) (wasm/<u (wasm/+ h 24) (wasm/shl (wasm/memory-size) 16)))
+                   (wasm/when (kernel/string_is_string h) (wasm/set! tx h)))))
+             (ses_row ss 87 id j e w0 w16 0 tx)
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br l)))))
+     ;; a reader form that is `(do …)` — its head the symbol `do`, bare or clojure.core's / cljs.core's (analyzer.vs
+     ;; ses-top-forms' rule) — 1, else 0
+     (wasm/defn- ses_do_form_p [pf]
+       (wasm/let [h 0 nm 0]
+         (wasm/when (wasm/<=u pf 65535) (wasm/return 0))
+         (wasm/when (wasm/>=u (wasm/+ pf 28) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load pf) 1818850164) (wasm/return 0))   ;; 'list'
+         (wasm/when (wasm/< (wasm/i32-load pf :offset 16) 1) (wasm/return 0))
+         (wasm/set! h (wasm/i32-load pf :offset 24))
+         (wasm/when (wasm/<=u h 65535) (wasm/return 0))
+         (wasm/when (wasm/zero? (kernel/string_is_string h)) (wasm/return 0))
+         (wasm/when (wasm/not= (sbyte h 0) 1) (wasm/return 0))   ;; a symbol
+         (wasm/set! nm (runtime/runtime_sym_name h))
+         (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+         (wasm/when (wasm/not= (kernel/string_length nm) 2) (wasm/return 0))
+         (wasm/bit-and (wasm/= (sbyte nm 0) 100) (wasm/= (sbyte nm 1) 111))))   ;; "do"
+     ;; ── THE NAME INDEX (EVE-IN-LANDING-PLAN, the eve-macro route, 2026-11-19) ─────────────────────────────────────────
+     ;; THE SESSION's name tests — ses_inc's (a request's leaf against every record), ses_sup's, ses_instp's, ses_qof's and
+     ;; ses_lost's — each walked the whole records table (stg+4024) per question, so a request over a session holding eve's
+     ;; installed records (11,408) paid the table's length per leaf, and the lazy install asks for every leaf of every record
+     ;; it reaches. MEASURED before (atm.vs, at.vs plus one defmacro, on the landed pair's macro image: 2,281 s): `inst`'s
+     ;; lazy-install fixed point ~300 s before eve's first record loaded; the program's 14 forms ~1,400 s, of which their
+     ;; compiles (the T rows) 100 s — the rest the fixed point of each form's run (one stretch of 480 s, after the `rows`
+     ;; form's K row). The index answers a name's few candidate records; each candidate is then tested by the walk's own
+     ;; predicate, so every answer is the walk's. Keys, a record's name text hashed (FNV-1a): kind 0 the whole name, 1 its
+     ;; tail after the last `/`, 2 (a `vs.core/prog--` name) the text after that prefix and the text before a final
+     ;; `--&` / `--<digits>` (ses_pm's rule). The index follows the table it was built from (X+0) and its count (X+4): a
+     ;; question first adds the records appended since (rec_add only appends; a new table rebuilds it). Two blocks, made at
+     ;; the session's first question and written by it alone: X (ss+1508) — +0 table · +4 records indexed · +8 entries ·
+     ;; +12 the entry block · from +16 32,768 bucket heads (entry + 1; 0 none) — and the entry block, 8 B an entry: +0 the
+     ;; hash · +4 record | kind << 14 | next entry + 1 << 16. Every bucket is written when the index is (re)built, every
+     ;; entry when it is put (rule 12: the builder initialises what it reads).
+     (wasm/defn- six_h [h b]
+       (wasm/* (wasm/bit-xor h b) 16777619))
+     (wasm/defn- six_hash [p n]
+       (wasm/let [h 0 i 0]
+         (wasm/set! h -2128831035)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/set! h (six_h h (wasm/i32-load8-u (wasm/+ p i))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         h))
+     ;; the hash of [$p, $p+$n) as ses_pm spells it after `vs.core/prog--`: '/' -> "--", '.' -> '-'
+     (wasm/defn- six_mhash [p n]
+       (wasm/let [h 0 i 0 c 0]
+         (wasm/set! h -2128831035)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/set! c (wasm/i32-load8-u (wasm/+ p i)))
+             (wasm/if (wasm/= c 47)
+               (wasm/set! h (six_h (six_h h 45) 45))
+               (wasm/set! h (six_h h (wasm/select 45 c (wasm/= c 46)))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         h))
+     (wasm/defn- six_put {:return :none} [X h k i]
+       (wasm/let [n 0 e 0 b 0]
+         (wasm/set! n (wasm/i32-load X :offset 8))
+         (wasm/when (wasm/>=u n 65535) (die 123))
+         (wasm/set! e (wasm/+ (wasm/i32-load X :offset 12) (wasm/shl n 3)))
+         (wasm/set! b (wasm/+ (wasm/+ X 16) (wasm/shl (wasm/bit-and h 32767) 2)))
+         (wasm/i32-store e h)
+         (wasm/i32-store e (wasm/bit-or (wasm/bit-or i (wasm/shl k 14)) (wasm/shl (wasm/i32-load b) 16)) :offset 4)
+         (wasm/i32-store b (wasm/+ n 1))
+         (wasm/i32-store X (wasm/+ n 1) :offset 8)))
+     ;; record $i's keys, its name leaf $d
+     (wasm/defn- six_keys {:return :none} [X d i]
+       (wasm/let [p 0 n 0 t 0 j 0 c 0 k 0]
+         (wasm/set! p (wasm/+ d 24))
+         (wasm/set! n (wasm/i32-load d :offset 16))
+         (six_put X (six_hash p n) 0 i)
+         (wasm/set! t (ses_tail d))
+         (wasm/when t (six_put X (six_hash (wasm/+ p t) (wasm/- n t)) 1 i))
+         (wasm/when (wasm/>u n 14)
+           (wasm/when (wasm/bit-and (wasm/= (wasm/i64-load p) (wasm/i64-const "0x2f65726f632e7376"))   ;; "vs.core/"
+                        (wasm/bit-and (wasm/= (wasm/i32-load p :offset 8) 1735357040)   ;; "prog"
+                          (wasm/= (wasm/i32-load16-u p :offset 12) 11565)))   ;; "--"
+             (wasm/set! p (wasm/+ p 14))
+             (wasm/set! n (wasm/- n 14))
+             (six_put X (six_hash p n) 2 i)
+             ;; the text before a final "--" + digits, or "--&"
+             (wasm/set! j n)
+             (wasm/block dd
+               (wasm/loop dl
+                 (wasm/br-if dd (wasm/zero? j))
+                 (wasm/set! c (wasm/i32-load8-u (wasm/+ p (wasm/- j 1))))
+                 (wasm/br-if dd (wasm/bit-or (wasm/<u c 48) (wasm/>u c 57)))
+                 (wasm/set! j (wasm/- j 1))
+                 (wasm/br dl)))
+             (wasm/set! k -1)
+             (wasm/if (wasm/<u j n)
+               (wasm/set! k (wasm/- j 2))
+               (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ p (wasm/- n 1))) 38)   ;; "&"
+                 (wasm/set! k (wasm/- n 3))))
+             (wasm/when (wasm/>= k 0)
+               (wasm/when (wasm/= (wasm/i32-load16-u (wasm/+ p k)) 11565)   ;; "--"
+                 (six_put X (six_hash p k) 2 i)))))))
+     ;; the index of the session's records, its new ones added -> X, or 0 when there is no records table
+     (wasm/defn- six_sync [stg ss]
+       (wasm/let [r 0 X 0 pg 0 b 0 n 0 i 0 d 0]
+         (wasm/set! r (wasm/i32-load stg :offset 4024))
+         (wasm/when (wasm/zero? r) (wasm/return 0))
+         (wasm/set! X (wasm/i32-load ss :offset 1508))
+         (wasm/when (wasm/zero? X)
+           (wasm/set! pg (kernel/alloc_coalesc_page 0))
+           (wasm/when (wasm/< pg 0) (die 70))
+           (wasm/set! X (kernel/coalesc_alloc_in_page pg 131088))
+           (wasm/when (wasm/< X 0) (die 70))
+           (wasm/set! pg (kernel/alloc_coalesc_page 0))
+           (wasm/when (wasm/< pg 0) (die 70))
+           (wasm/set! b (kernel/coalesc_alloc_in_page pg 524280))
+           (wasm/when (wasm/< b 0) (die 70))
+           (wasm/i32-store X 0)
+           (wasm/i32-store X b :offset 12)
+           (wasm/i32-store ss X :offset 1508))
+         (wasm/when (wasm/not= (wasm/i32-load X) r)
+           (wasm/i32-store X r)
+           (wasm/i32-store X 0 :offset 4)
+           (wasm/i32-store X 0 :offset 8)
+           (wasm/memory-fill (wasm/+ X 16) 0 131072))
+         (wasm/set! n (wasm/i32-load r))
+         (wasm/set! i (wasm/i32-load X :offset 4))
+         (wasm/block dd
+           (wasm/loop dl
+             (wasm/br-if dd (wasm/>=u i n))
+             (wasm/set! d (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
+             (wasm/when (wasm/>u d 65535) (six_keys X d i))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br dl)))
+         (wasm/i32-store X n :offset 4)
+         X))
+     ;; the walk of a bucket: the first entry of hash $h's bucket (entry + 1; 0 none) · from entry $c, the first (it or
+     ;; a later one) of hash $h and kind $k · entry $c's record · the entry after $c
+     (wasm/defn- six_first [X h]
+       (wasm/i32-load (wasm/+ (wasm/+ X 16) (wasm/shl (wasm/bit-and h 32767) 2))))
+     (wasm/defn- six_seek [X c h k]
+       (wasm/let [e 0 w 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/zero? c))
+             (wasm/set! e (wasm/+ (wasm/i32-load X :offset 12) (wasm/shl (wasm/- c 1) 3)))
+             (wasm/set! w (wasm/i32-load e :offset 4))
+             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) h) (wasm/= (wasm/bit-and (wasm/shr-u w 14) 3) k))
+               (wasm/return c))
+             (wasm/set! c (wasm/shr-u w 16))
+             (wasm/br l)))
+         0))
+     (wasm/defn- six_rec [X c]
+       (wasm/bit-and (wasm/i32-load (wasm/+ (wasm/i32-load X :offset 12) (wasm/shl (wasm/- c 1) 3)) :offset 4) 16383))
+     (wasm/defn- six_succ [X c]
+       (wasm/shr-u (wasm/i32-load (wasm/+ (wasm/i32-load X :offset 12) (wasm/shl (wasm/- c 1) 3)) :offset 4) 16))
+     ;; ses_inc's walk for one key (hash $h, kind $k): every candidate record the walk's own test admits joins the request
+     (wasm/defn- six_inc {:return :none} [stg ss X h k v exact]
+       (wasm/let [r 0 c 0 i 0 d 0]
+         (wasm/set! r (wasm/i32-load stg :offset 4024))
+         (wasm/set! c (six_first X h))
+         (wasm/block dd
+           (wasm/loop dl
+             (wasm/set! c (six_seek X c h k))
+             (wasm/br-if dd (wasm/zero? c))
+             (wasm/set! i (six_rec X c))
+             (wasm/set! d (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
+             (wasm/when (wasm/bit-and (wasm/not= d 0)
+                          (wasm/bit-and (wasm/bit-or exact (wasm/zero? (lk_bget (wasm/i32-load ss :offset 1456) i)))
+                            (wasm/zero? (lk_bget (wasm/i32-load ss :offset 1464) i))))
+               (wasm/when (wasm/if exact (lk_leq d v) (ses_nmatch d v))
+                 (wasm/when (wasm/zero? (ses_sup stg ss i)) (lk_bset (wasm/i32-load ss :offset 1464) i))))
+             (wasm/set! c (six_succ X c))
+             (wasm/br dl)))))
      ))

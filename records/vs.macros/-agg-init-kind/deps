@@ -1,0 +1,9 @@
+=
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.macros/-agg-empty-map-init?
+vs.macros/-agg-head
+vs.macros/-fnth
+vs.macros/-val-eq
+vs.macros/and-core
+vs.macros/defn-core

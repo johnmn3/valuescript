@@ -2,8 +2,9 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-put-byte
 source src/vs/jit/wasm_builder.vs
 span sha256:ca78fe6157c9cc68becc1d9ac38adb67b85a7d7b9673cbdfa7e1f6d759a84c6d 94
+order 32
 module fn fn.wasm sha256:d33524a2fff392f891a615c940f402c5ef62810fe8902df8ba7a72b69eb1a936 497 kind=1
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.jit.wasm-builder/-wasm-buffer-slab-byte"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

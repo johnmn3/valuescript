@@ -1,0 +1,19 @@
+== fn
+vs-pos 1 relative
+345 2 2 35 2 51
+356 2 2 14 2 52 vs.macros/-agg-defs-find
+523 2 -12 32 -12 60
+548 2 2 14 2 52 vs.macros/-agg-defs-find
+612 2 -5 19 -5 41 vs.macros/-val-eq
+617 2 2 14 2 52 vs.macros/-agg-defs-find
+651 2 -5 42 -5 61 vs.macros/-val-eq
+653 2 -43 22 -43 50
+661 2 2 14 2 52 vs.macros/-agg-defs-find
+667 2 -40 34 -40 58
+672 2 2 14 2 52 vs.macros/-agg-defs-find
+797 2 -26 22 -22 30
+799 2 2 14 2 52 vs.macros/-agg-defs-find
+961 2 -39 26 -27 31
+1014 2 2 8 2 53
+1016 2 2 3 2 54
+1097 0 0 0 0 0

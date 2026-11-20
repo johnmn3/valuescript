@@ -1,0 +1,25 @@
+vs-record 1
+name java.util.Iterator/__form3
+source src/java/util/Iterator.vs
+span sha256:a9b995227c5dfd72af2880c01b9023e789be0aba9903439c64b8e02c027f7839 914
+module meta meta.wasm sha256:2fbda6e8f82e34c833700e3d13b5b12804b22b5cdbec501ec6f02e12f693d467 801 kind=0
+leaf meta 0 "java.util.Iterator"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "hasNext"
+leaf meta 6 "clo-2aa7194f1a4f903a"
+leaf meta 7 "next"
+leaf meta 8 "clo-b98df5824fd2119e"
+leaf meta 9 "remove"
+leaf meta 10 "clo-bd30f19c0b5cc645"
+leaf meta 11 "forEachRemaining"
+leaf meta 12 "clo-c75c2bb2f8d53d9b"
+leaf meta 13 "vs.core/rt-kvmap-own"
+leaf meta 14 "zipmap"
+leaf meta 15 "vs.interop/register-class!"
+inline java.util.Iterator/-next
+inline vs.interop/throw!
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-592ff962042ef338
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:32406941a9e3dd886781ec35bd99cd778e553b7d2cb4b5a1836df0d05ea11856 1291
+order 1011300
+module clo-592ff962042ef338 clo-592ff962042ef338.wasm sha256:be6d7bcb30d98204f3e5527c753563577ae344cddbce50d770c5f128bbcf82b9 361 kind=1 cid=clo-592ff962042ef338 capc=2 argc=1 arity=67
+leaf clo-592ff962042ef338 0 "eve.flat.chunk/write-node!"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

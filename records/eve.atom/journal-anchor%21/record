@@ -1,0 +1,33 @@
+vs-record 1
+name eve.atom/journal-anchor!
+source vendor/eve/src/eve/atom.cljc
+span sha256:f387dfb87337d176b22a3cb7c2aa3a251356f1a43adb9965e397617dbc23c947 1236
+module meta meta.wasm sha256:616d09f1601ac37d11f99eee4d73e70a62d78d749fdbbb1d7eb1a2f53ead97cf 1434 kind=0
+module fn fn.wasm sha256:db867b56eca4d9c0ba7ea3e16f07feba72d96c7389ea482fa21b1e9c216a01ad 671 kind=1 arity=65
+leaf meta 0 "eve.atom/journal-anchor!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01journal-anchor!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Checkpoint's tail \xe2\x80\x94 RECOVERY FLOOR FIX (a) (decision,\x0a  2026-10-27): checkpoint truncation never empties the journal. The\x0a  newest valid record \xe2\x80\x94 the checkpoint epoch's own \xe2\x80\x94 is rewritten as\x0a  the journal's sole record (the anchor); everything older goes.\x0a  Recovery's rule is then uniform: whenever a valid record exists,\x0a  install from the journal, never from the landed root \xe2\x80\x94 a root that\x0a  landed ahead of an emptied journal was exactly phase 2's\x0a  undefended floor. Also advances the retention floor (fix (b)) to\x0a  the anchor's epoch: monotone, at checkpoint, under the journal\x0a  lock, and nowhere else. A journal with no valid record (a fresh\x0a  domain) is left empty."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01journal"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:file"
+leaf fn 1 "get"
+leaf fn 2 "clo-b6cc5a126017b783"
+leaf fn 3 "eve.journal-file: journal domains are not supported on this host"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "ex-info"
+leaf fn 6 "throw-error"
+inline eve.journal-file/with-journal-lock
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

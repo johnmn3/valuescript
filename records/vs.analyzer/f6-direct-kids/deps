@@ -1,0 +1,12 @@
++
+<
+form-count
+form-list?
+form-nth
+nil?
+vs.analyzer/f1-form-locals
+vs.analyzer/f6-direct-cx
+vs.analyzer/f6-direct-walk
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.macros/defn-core

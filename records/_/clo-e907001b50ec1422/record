@@ -1,0 +1,12 @@
+vs-record 1
+name clo-e907001b50ec1422
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:5521adc743d7c62569601e859c6be714b6c4fbd9b65d071d11fd1e8067b166c1 234
+order 1011038
+module clo-e907001b50ec1422 clo-e907001b50ec1422.wasm sha256:eb3e50363fe272fcbaa3dc264e642446e173255d8b3f7cd635161593711e6187 410 kind=1 cid=clo-e907001b50ec1422 capc=4 argc=1 arity=69
+leaf clo-e907001b50ec1422 0 "\x02:ks"
+leaf clo-e907001b50ec1422 1 "get"
+leaf clo-e907001b50ec1422 2 "nth"
+leaf clo-e907001b50ec1422 3 "eve.flat.chunk/col-at"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

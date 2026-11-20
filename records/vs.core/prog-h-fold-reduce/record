@@ -1,0 +1,21 @@
+vs-record 1
+name vs.core/prog-h-fold-reduce
+source src/vs/core.vs
+span sha256:6dd319ef1a0058c1cf90dac9523724202f1df5e12d8ddd386a058a74e03cc912 1340
+order 719
+module fn fn.wasm sha256:227c21ebb48c19d908bf635cef953b845acbbd3ef8f06e8a28355a27e7b40265 1983 kind=1
+leaf fn 0 "vs.core/prog-h-gen-kind"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/num-long"
+leaf fn 3 "vs.core/rt-call2"
+leaf fn 4 "vs.core/prog-h-reduced?"
+leaf fn 5 "vs.core/rt-lazy?"
+leaf fn 6 "vs.core/prog-h-kv-map?"
+leaf fn 7 "vs.core/line-range?"
+leaf fn 8 "vs.core/prog--reduce--3"
+leaf fn 9 "vs.core/rt-items"
+leaf fn 10 "vs.core/rt-lix"
+leaf fn 11 "vs.core/rt-hof-len"
+leaf fn 12 "vs.core/rt-hof-at"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/rd-text-def?
+source src/vs/analyzer.vs
+span sha256:a7b60794795e6355be7453c4397e22fe2ed5c423c87a9ddb9ff363f272614ed9 792
+order 493
+module fn fn.wasm sha256:2e0743ab04465add123df3f1535d217f92641f8d49f3a3055f8910c814dde8cf 3671 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "def"
+leaf fn 4 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 5 "vs.analyzer/f1-meta-rebind?"
+leaf fn 6 "slurp"
+leaf fn 7 "vs.analyzer/java-lowering?"
+leaf fn 8 "vs.analyzer/scope-local"
+leaf fn 9 "vs.analyzer-scope/nsc-resolve"
+leaf fn 10 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 11 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 12 "clojure.core"
+leaf fn 13 "cljs.core"
+leaf fn 14 "cohost.core"
+inline vs.analyzer/f1-core-ns?
+inline vs.analyzer/rd-def-head?
+layout value
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

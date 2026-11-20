@@ -1,0 +1,33 @@
+run 11 rc=0 ovf=13 unheld=0  load=3.95 08:06:25 ET
+run 12 rc=0 ovf=17 unheld=0  load=4.90 08:06:59 ET
+run 13 rc=0 ovf=6 unheld=0  load=4.42 08:07:24 ET
+run 14 rc=0 ovf=13 unheld=0  load=4.16 08:07:49 ET
+run 15 rc=0 ovf=6 unheld=0  load=4.01 08:08:13 ET
+run 16 rc=134  load=3.78 08:08:22 ET
+vs-mesh: D54DUMP block=25307856 rawarg=0x01822ad0 site=f821
+vs-mesh: D54BLK 99999999 99999999 cccccccc cccccccc 01822ad0 00030000 00000081 00000000 3021072c 2bb0459c 4c09467c 6ca05b06 037186b3 e269fd68 5f6482c4 149d810e 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+vs-mesh: D54ASCII b'\x99\x99\x99\x99\x99\x99\x99\x99\xcc\xcc\xcc\xcc\xcc\xcc\xcc\xcc\xd0*\x82\x01\x00\x00\x03\x00\x81\x00\x00\x00\x00\x00\x00\x00,\x07!0\x9cE\xb0+|F\tL\x06[\xa0l\xb3\x86q\x03h\xfdi\xe2\xc4\x82d_\x0e\x81\x9d\x14\x00\x00\x00\x
+vs-mesh: crash: worker 4 trapped: error while executing at wasm backtrace:
+    wasm trap: wasm `unreachable` instruction executed
+    0 f821    k:tl_drop_yd
+    1 f818    k:tl_drop_y
+    2 f885    k:tl_free_private
+    3 f884    k:tally_scope_toss
+    4 f887    k:tally_scope_close
+    5 f3040   program/leg:r.sc
+    6 f6291   vs.core/prog-h-state-swap-loop!
+    7 f7983   vs.core/prog-h-type-note!
+    8 f8006   vs.core/prog-h-type-shape!
+    9 f7969   vs.core/prog-h-tuple-shape
+   10 f9209   vanilla-1brc/fold-chunk
+   11 f9273   ROW/fnv-1
+   12 f3360   closures/clo-invoke1
+   13 f2647   program/leg:utility.apply-value-1
+   14 f2228   ?
+   15 f2730   program/prog:vs.core/rt-call1
+   16 f5197   clo-3ac6f2be29bcbad3
+   17 f8929   ROW/clo-0
+   18 f3359   closures/clo-invoke0
+   19 f2645   program/leg:utility.apply-value-0
+
+[exited with code 0]

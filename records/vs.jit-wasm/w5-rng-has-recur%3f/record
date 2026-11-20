@@ -1,0 +1,21 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-has-recur?
+source src/vs/jit_wasm.vs
+span sha256:70462a6373da72263728786dd4a546eb59e1f6d2e7f36b66491ab797ef7276d1 412
+order 440
+module fn fn.wasm sha256:cbdf1d43cc057cc2af74158314b5ceda679f662e672a9c64a05b0cb580407a2b 1418 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "then"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w5-rng-has-recur?"
+leaf fn 4 "else"
+leaf fn 5 "forms"
+leaf fn 6 "vs.jit-wasm/ir-count"
+leaf fn 7 "body"
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-then
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

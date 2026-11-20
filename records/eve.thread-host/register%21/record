@@ -1,0 +1,35 @@
+vs-record 1
+name eve.thread-host/register!
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:8f822613a8526f8ecbec083527c03346ff3b15c66918a620bc6a37153da8a3a1 105
+module meta meta.wasm sha256:08672d98f105d6db784301ed5021ade2e145b6702dd7f5b13e3e9e02454d0f20 732 kind=0
+module fn fn.wasm sha256:0bb3266b5c7f849e5645b4458f44eb7f62bd0c148dd6206170dfed3e03174d6a 648 kind=1 arity=66
+leaf meta 0 "eve.thread-host/register!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread-host"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01addr"
+leaf meta 10 "\x01starter"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "eve.thread-host/registry"
+leaf fn 4 "lookup-value"
+leaf fn 5 "assoc"
+leaf fn 6 "\x02:queue"
+leaf fn 7 "atom"
+leaf fn 8 "\x02:starter"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "vs.core/prog-h-state-swap-stmt4"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

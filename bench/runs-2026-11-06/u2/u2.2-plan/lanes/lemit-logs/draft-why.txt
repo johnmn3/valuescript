@@ -1,0 +1,69 @@
+;; ══ L-EMIT WHY — implementation draft (DEC EMIT-6 route (b)) ══
+;; Drafted locally 2026-11-07; insertion via `vs src!` (file-scoped) happens in the
+;; J residency under slot.u22-lemit, followed by u2/tools/preflight-mint.py and a
+;; serial lineage mint of the changed files only (jit_wasm.vs, jit/runtime_abi.vs;
+;; records vs.jit-wasm + vs.jit.runtime-abi). wasm/backend.vs takes NO WHY edit:
+;; it has no VS_RUNG=why consumer (its own channel is UNI-GAP, backend.vs:73-97).
+;;
+;; Mechanism (measured basis in L-EMIT-STATUS, EMIT-6 section): the why atom
+;; w5-why-def is set from the def node where the def node is in hand — def-module-for's
+;; prologue (runtime_abi.vs), which today only stamps 'WBUF' slot 49 under a
+;; (.-_wbSlab mb) gate that does not fire on the program-compile leg. The atom set is
+;; unconditional (gated on VS_RUNG=why only); the slot-49 stamp keeps its gates (the
+;; self-capture arms read the slot, not the atom). Framing is sequential per root and
+;; the routed frame's wuni-param-env prints after the prologue, so the atom holds the
+;; def being framed at every print site (:3795/:3951/:3957) and in w5-why-cur
+;; (SCOPE-OPEN, :9926). wuni-param-env's own w5-why-def-set! (slot-49 read, :12717)
+;; stays as the fallback for arms that bypass def-module-for but stamp the slot
+;; (boot arm (1b), link posture).
+;;
+;; ── Edit 1 — jit_wasm.vs, insert AFTER w5-why-def-set! (:2201-2203 at HEAD) ──
+(defn w5-why-def-set-id! [nid]                          ;; VS_RUNG=why: the def's nameId in hand (DEC EMIT-6 route (b)):
+  (reset! w5-why-def (if (and nid (> nid 0)) (-u5-strget nid) nil)))   ;; def-module-for sets the why atom from the IRDef's
+                                                        ;; nameId — the name's canonical STRING_LEAF offset, the same value
+                                                        ;; uni-self-name-off reads from 'WBUF' slot 49 when a stamp landed.
+                                                        ;; The slot is stamped only under the link posture (boot arm (1b))
+                                                        ;; and def-module-for's _wbSlab gate; on the vs-wasm-leg program
+                                                        ;; compiles neither fires (MEASURED on pair 61a516ab: 33/33 why
+                                                        ;; lines `fn/<arity>`, L-EMIT EMIT-6 bank), so the atom is set here,
+                                                        ;; where the def node is in hand, not read off the buffer.
+;;
+;; ── Edit 2 — jit_wasm.vs, chain-extension declare list (:70 segment, the line
+;;    carrying `uni-self-name-off`): append `w5-why-def-set-id!` to that name list
+;;    (cross-ns caller: vs.jit.runtime-abi/def-module-for; preflight FORWARD-NEW
+;;    verifies at the J residency — if the list is exports-only and the defn's own
+;;    presence suffices, this edit is dropped there and the drop is banked). ──
+;;
+;; ── Edit 3 — vs/src/vs/jit/runtime_abi.vs, def-module-for prologue (:152-158 at HEAD).
+;;    REPLACE:
+;;      (defn def-module-for [mb node]
+;;        (when (if (.-_wbSlab mb) (> (frame-count mb) 49) false)
+;;          (let [nid (vs.jit-wasm/def-name-id node)]
+;;            (when (if (nil? nid) false (> nid 0))
+;;              (frame-set-slot-offset mb 49 nid))))
+;;    WITH:
+(defn def-module-for [mb node]
+  ;; The def's nameId — the name's canonical STRING_LEAF offset — goes into 'WBUF' slot 49 `_selfNameOff` for
+  ;; jit_wasm.vs's uni-self-name-off (the self-capture arms of w5-emit-mkclo / uni-map / uni-reduce / arrmap),
+  ;; when the record has that slot; and, under VS_RUNG=why, into jit_wasm's w5-why-def atom directly
+  ;; (w5-why-def-set-id!): the why lines' frame name (DEC EMIT-6 route (b) — the slot stamp alone left every
+  ;; program-compile why line `fn/<arity>`, MEASURED on pair 61a516ab, L-EMIT EMIT-6 bank).
+  (let [nid (vs.jit-wasm/def-name-id node)]
+    (when (if (nil? nid) false (> nid 0))
+      (when (if (.-_wbSlab mb) (> (frame-count mb) 49) false)
+        (frame-set-slot-offset mb 49 nid))
+      (when (vs.jit-wasm/w5-rung-why?) (vs.jit-wasm/w5-why-def-set-id! nid))))
+  ;; … rest of def-module-for unchanged …
+;;
+;; ── Residency verification list (J, under slot) ──
+;; 1. vs src! insertions (file-scoped) + save; `vs src` read-back of both defs.
+;; 2. python3 u2/tools/preflight-mint.py (in vs/bench/runs-2026-11-06/u2/tools/) —
+;;    FORWARD-UNDECLARED / FORWARD-NEW clean for w5-why-def-set-id!.
+;; 3. Serial lineage mint of jit_wasm.vs + jit/runtime_abi.vs only.
+;; 4. Hand the minted records to the coordinator: pair-1 assembly + the gate read —
+;;    VS_RUNG=why compile of vanilla_1brc.vs prints `fold-chunk__line-fold1/2`
+;;    (not `fn/2`); bench_mmap prints `scan-rows/…`; rung_demote_split_test.vs
+;;    why-compile prints no RUNG-OFF (with L-PORTPASS's uq_root landed).
+;; 5. Residue rule: any frame still `fn/<arity>` on that read is named in
+;;    L-EMIT-REPORT with its framing arm; boot.vs arms are kernel work (owner:
+;;    coordinator/landing), not U2.2 scope.

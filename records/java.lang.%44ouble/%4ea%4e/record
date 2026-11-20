@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Double/NaN
+source src/java/lang/Double.vs
+span sha256:df37d6d3d714710cb0bc81e0bccd4e91f424089541ab67b760d89db179ece077 49
+module value value.wasm sha256:2486f2babe7f9498cf30a9a8c2961b755eb06cb5c0d997cd7837af73f0eb26e7 534 kind=2
+leaf value 0 "java.lang.Double/NaN"
+leaf value 1 "vs.core/rt-dbl"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

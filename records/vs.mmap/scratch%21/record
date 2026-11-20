@@ -1,0 +1,20 @@
+vs-record 1
+name vs.mmap/scratch!
+source src/vs/mmap.vs
+span sha256:a786d7d46765e1ae8a70994fbcc2fd3d4298818e9917652650346be63a30c545 58
+order 1008466
+module fn fn.wasm sha256:1015d79cbdc6afcfc558ef35648e2be51a85c862b86fb3f0f20465f918055609 1244 kind=1 arity=65
+leaf fn 0 "vs.mmap/WASM_PAGE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "quot"
+leaf fn 3 "mmap/reserve!"
+leaf fn 4 "vs.mmap: no room for a window"
+leaf fn 5 "\x02:bytes"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "identity"
+leaf fn 10 "\x02:addr"
+leaf fn 11 "\x02:len"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

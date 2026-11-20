@@ -1,0 +1,45 @@
+vs-record 1
+name eve.array/flat-eve-array
+source vendor/eve/src/eve/array.cljc
+span sha256:5a92f1a613a6e8387fc11c4fdb93471b90ee836f617d003613b302b13286a89b 1176
+module meta meta.wasm sha256:d7921e9ce2f47d8624a7a05178b41050284a8d5bd34a5ab2f04b1c22fd55981c 1170 kind=0
+module fn fn.wasm sha256:6c15b39417cf0abaefc1218b2ac8a677dfc374903c13e0886a3326a4883f0b1f 1483 kind=1 arity=67
+leaf meta 0 "eve.array/flat-eve-array"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-eve-array"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The flat variant of a typed array built with no domain bound\x0a   (John, Nov 14 2026): a packed flat chunk holding the array's\x0a   elements as a flat vector \xe2\x80\x94 the array's value in flat form.\x0a   Reads with nth/count/seq like the array; swapped into an atom\x0a   it embeds by reference. eve.flat.chunk is resolved lazily:\x0a   this namespace sits below it in the load order."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01type-kw"
+leaf meta 12 "\x01size-or-coll"
+leaf meta 13 "\x01init-val"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/num-int"
+leaf fn 2 "some?"
+leaf fn 3 "\x02:float32"
+leaf fn 4 "\x02:float64"
+leaf fn 5 "set"
+leaf fn 6 "vs.core/rt-dbl-bits"
+leaf fn 7 "repeat"
+leaf fn 8 "vec"
+leaf fn 9 "clo-80bb41fbbb900859"
+leaf fn 10 "clo-15c2f24c54ef70c8"
+leaf fn 11 "try-runtime"
+leaf fn 12 "eve-array: the flat path is unavailable on this host"
+leaf fn 13 "\x02:eve.alloc/error"
+leaf fn 14 "\x02:no-flat-path"
+leaf fn 15 "zipmap"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.PersistentHashMap/EMPTY
+source src/clojure/lang/PersistentHashMap.vs
+span sha256:919177b221cf13a97532822c011745113e45f993a94d46100e693187b47d4721 14
+module value value.wasm sha256:1e381760afe0ae527e6f957aa896d4a37e45f49dc9cadff703710dfbe63bbeb2 518 kind=2
+leaf value 0 "clojure.lang.PersistentHashMap/EMPTY"
+leaf value 1 "vs.core/rt-kvmap-own"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

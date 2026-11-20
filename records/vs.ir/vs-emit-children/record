@@ -2,6 +2,7 @@ vs-record 1
 name vs.ir/vs-emit-children
 source src/vs/ir.vs
 span sha256:73f63e661e512e136ed7593f2cac8b7bd59899d401f42f71a748c8b43e1f69e5 90
+order 8
 module fn fn.wasm sha256:e6a1262105532de8789a0c27002817a26cd4a6e66e0abe6629fc5e08dcfe800b 803 kind=1
 module clo-77877814decb7f00 clo-77877814decb7f00.wasm sha256:53e2728acc8ea313a153815dfa9c6b46cc035305c0cfeffdab1f6798427564d2 353 kind=1 cid=clo-77877814decb7f00 capc=0 argc=1
 leaf fn 0 "clo-77877814decb7f00"
@@ -13,4 +14,4 @@ leaf fn 5 "vs.ir/ir-refs-vec"
 leaf clo-77877814decb7f00 0 "vs.ir/vs-emit-ir-inner"
 inline vs.ir/map-form
 layout value
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

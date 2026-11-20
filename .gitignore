@@ -8,6 +8,9 @@ build/
 # `build/` rule above would otherwise mask it (same pairing the parent
 # repo's .gitignore carries).
 !/src/vs/build/
+# … and a record directory named `build` (a definition named build: eve.hamt-batch/build) — records/ is a tree of
+# definitions, never build output. MEASURED: release/vs checked out fresh read 2 stale records against its missing dir
+!/records/**/build/
 # Eve mmap atom domain files (created by tests/runtime)
 *.slab[0-6]
 *.slab[0-5].bm
@@ -33,6 +36,6 @@ k7-ref/
 __pycache__/
 .gen-row
 
-# Vendored deps (deps.edn declarations, materialized by scripts/vendor.py)
+# Vendored deps (deps.edn declarations, materialized by scripts/vendor_eve.py)
 /eve/
 /vendor/cohost/

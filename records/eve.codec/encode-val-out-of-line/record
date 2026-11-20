@@ -1,0 +1,46 @@
+vs-record 1
+name eve.codec/encode-val-out-of-line
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:41a541aab31dd3dd3aed3647e88fd5ffc1ae657b5dc437f9c364496ea99e11d1 618
+module meta meta.wasm sha256:1aed47cfb971a807b668b59509a843a32da8191e9b11455dbc37f8c09ff55825 1023 kind=0
+module fn fn.wasm sha256:b3934883e5ca8c8221641a80cbe95c5700039d18a647fd1c6ebc2116953e0196 2789 kind=1 arity=66
+leaf meta 0 "eve.codec/encode-val-out-of-line"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01encode-val-out-of-line"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "encode-val, a value whose bytes pass VALUE_INLINE_MAX written to a block of\x0a   its own: [0xEE 0xDB 0x19][block:i32LE][len:u32LE] (FORMAT-DECISIONS.md \xc2\xa710).\x0a   Not yet what encode-val writes: that switch lands with the retire walk's\x0a   data-value arm, which frees a superseded block (EM2)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01v"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.codec/value+sio->eve-bytes"
+leaf fn 1 "alength"
+leaf fn 2 "eve.deftype-proto.serialize/VALUE_INLINE_MAX"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/num-le"
+leaf fn 5 "eve.deftype-proto.serialize/FAST_TAG_VALUE_BLOCK"
+leaf fn 6 "vs.core/num-ubyte"
+leaf fn 7 "byte-array"
+leaf fn 8 "eve.codec/MAGIC-0"
+leaf fn 9 "aset"
+leaf fn 10 "eve.codec/MAGIC-1"
+leaf fn 11 "eve.deftype-proto.serialize/value-block-io"
+leaf fn 12 "deref"
+leaf fn 13 "\x02:write"
+leaf fn 14 "get"
+leaf fn 15 "vs.core/num-long"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-add"
+inline eve.codec/put-i32-le!
+inline eve.codec/tagged
+inline eve.deftype-proto.serialize/write-value-block!
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

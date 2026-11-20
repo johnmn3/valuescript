@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-agent-fail
 source src/vs/core.vs
 span sha256:9e90ec08aef2a67e41eb42e764a1181514e672c84b079c5e38931be4be15b689 257
+order 1591
 module fn fn.wasm sha256:8776e0fdbf1d1c060608f6c450a24e1bf7f80366c8c023f08b7d31363ee93f25 844 kind=1
 module clo-29264876e45d4c86 clo-29264876e45d4c86.wasm sha256:123d10dc8b20cf90f81c66e57b71ae9cab3efc65dfe242aedfbc105a2c207067 351 kind=1 cid=clo-29264876e45d4c86 capc=3 argc=0
 leaf fn 0 "vs.core/prog-h-pr-install!"
@@ -18,4 +19,4 @@ leaf fn 10 "error"
 leaf fn 11 "vs.core/prog-h-atom-meta-assoc!"
 leaf clo-29264876e45d4c86 0 "vs.core/rt-call2"
 layout value
-minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,26 +2,23 @@ vs-record 1
 name vs.jit-wasm/w5-let-env
 source src/vs/jit_wasm.vs
 span sha256:2a4c75ac2efb89be29e10a435f51a9e9eb3e3e5223e30559100eed2f5de5da0a 395
-module fn fn.wasm sha256:4e273f012a5b623f2e1dde77b2d56d67b7db2d121b16121c020626bda13b1d0d 2131 kind=1
+order 279
+module fn fn.wasm sha256:14ec6f9d71d9179d5043afa4c30dc453a7b7e6b83d946b7de8c8c463435860b1 1483 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
 leaf fn 3 "slot"
 leaf fn 4 "vs.jit-wasm/w5-init-mt"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.jit-wasm/w5-env-get"
-leaf fn 7 "vs.jit-wasm/w6-mt-host-f64"
-leaf fn 8 "vs.jit-wasm/w5-rung-type?"
-leaf fn 9 "vs.jit-wasm/w6-mt-host"
-leaf fn 10 "vs.jit-wasm/w5-env-put"
-leaf fn 11 "vs.jit-wasm/-wcnm"
-leaf fn 12 "ir-type-key"
-leaf fn 13 "get-type-name"
+leaf fn 5 "vs.jit-wasm/w5-demote-type"
+leaf fn 6 "vs.jit-wasm/w5-env-put"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.jit-wasm/-wcnm"
+leaf fn 9 "ir-type-key"
+leaf fn 10 "get-type-name"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-bind-slot
 inline vs.jit-wasm/nbinds
-inline vs.jit-wasm/w5-demote-type
 inline vs.jit-wasm/w5-typekey-call?
 inline vs.jit-wasm/w5-typekey-marker
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,eb7cddae7f9d371a003a3e6f7464f610d9aa6702648e95e90bfcc6aba5e62396,91ddfe810d26557ccb3a8f792e8a6fb433b2df40f2a0455edb4010cf4ca79274
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

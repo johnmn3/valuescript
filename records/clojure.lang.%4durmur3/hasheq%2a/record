@@ -1,0 +1,48 @@
+vs-record 1
+name clojure.lang.Murmur3/hasheq*
+source src/clojure/lang/Murmur3.vs
+span sha256:597ce12abfc4b5c0e05ac2d8320ab53d8b4abc06d31145238e8c2817eed3cf84 805
+order 1000522
+module fn fn.wasm sha256:70bf428b768069fbdf395a92dd1112d8d97117ca0ddb600ce2e37d19caf1dcd7 4122 kind=1 arity=65
+leaf fn 0 "string?"
+leaf fn 1 "java.lang.Object/string-hash"
+leaf fn 2 "clojure.lang.Murmur3/hashInt"
+leaf fn 3 "number?"
+leaf fn 4 "vs.core/num-integer?"
+leaf fn 5 "vs.core/num-float?"
+leaf fn 6 "clojure.lang.Murmur3/hashLong"
+leaf fn 7 "class "
+leaf fn 8 "vs.interop/class-name-of"
+leaf fn 9 " cannot be cast to class "
+leaf fn 10 "java.lang.Number"
+leaf fn 11 "str"
+leaf fn 12 "\x02:vs-type"
+leaf fn 13 "java.lang.ClassCastException"
+leaf fn 14 "\x02:message"
+leaf fn 15 "\x02:cause"
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "throw-error"
+leaf fn 18 "java.lang.Double/double-limbs"
+leaf fn 19 "nth"
+leaf fn 20 "boolean?"
+leaf fn 21 "keyword?"
+leaf fn 22 "namespace"
+leaf fn 23 "name"
+leaf fn 24 "clojure.lang.Murmur3/hashUnencodedChars"
+leaf fn 25 "symbol?"
+leaf fn 26 "map?"
+leaf fn 27 "get"
+leaf fn 28 "some?"
+leaf fn 29 "hashCode"
+leaf fn 30 "vs.interop/invoke"
+leaf fn 31 "vec"
+leaf fn 32 "lookup-value"
+leaf fn 33 "map"
+leaf fn 34 "clojure.lang.Murmur3/hashUnordered"
+leaf fn 35 "set?"
+leaf fn 36 "vector?"
+leaf fn 37 "seq?"
+leaf fn 38 "list?"
+leaf fn 39 "clojure.lang.Murmur3/hashOrdered"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,74 @@
+vs-record 1
+name eve.hamt-util/mix16b
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:83a9f88d38867ff587fe4fc3d7d52cb58ea2be0b234f0bd70869a105bde6fc3e 243
+module meta meta.wasm sha256:77d72aa97d385db5d4a4abfc5112a3357667511024644c2a1070fa37035afa0b 851 kind=0
+module fn fn.wasm sha256:8e9c0410e96be47d082cbc3eb6e96d4bb18d8aa7485151de971f1bab92ef69ab 20217 kind=1 arity=67
+module clo-5b490bf25cb44703 clo-5b490bf25cb44703.wasm sha256:43e3f7e9efc4be34c8eb0a33682ea5c6b37da57e4390f1c938afc83a4449ea76 718 kind=1 cid=clo-5b490bf25cb44703 capc=3 argc=2 arity=69
+module clo-d641d5011d519624 clo-d641d5011d519624.wasm sha256:c19b95338b1a84fa08e9d9538a57445aad77ab6ccd8a667492d5d9432a7a603e 536 kind=1 cid=clo-d641d5011d519624 capc=0 argc=1 arity=65
+module clo-d4682e3854f163f5 clo-d4682e3854f163f5.wasm sha256:6ad649c834b6fd9e6f1faf174cf3b2ae1cb34f5f47622da1923155d0d8ac97b7 465 kind=1 cid=clo-d4682e3854f163f5 capc=0 argc=1 arity=65
+module clo-5df2d15449af71af clo-5df2d15449af71af.wasm sha256:ea02344bacfb951ddb4b64fe095a5944ec3166f3f8d17a69968e3a9a9c586554 813 kind=1 cid=clo-5df2d15449af71af capc=2 argc=1 arity=67
+module clo-8552f95c9523d6df clo-8552f95c9523d6df.wasm sha256:4af9c9d402c91c889abf36dbb072cde2f3114043ad42f200e467767523686870 512 kind=1 cid=clo-8552f95c9523d6df capc=0 argc=1 arity=65
+leaf meta 0 "eve.hamt-util/mix16b"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mix16b"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "(input[off..off+16] XOR secret[sec-off..sec-off+16]) folded via mul128."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01buf"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01sec-off"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "aget"
+leaf fn 3 "vs.core/num-band"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "identity"
+leaf fn 6 "eve.hamt-util/xxh3-secret"
+leaf fn 7 "lookup-value"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/num-bxor"
+leaf fn 10 "vs.core/num-ushr"
+leaf fn 11 "eve.hamt-util/mul128"
+leaf fn 12 "vs.core/num-long"
+leaf clo-5b490bf25cb44703 0 "vs.core/num-add"
+leaf clo-5b490bf25cb44703 1 "lookup-value"
+leaf clo-5b490bf25cb44703 2 "vs.core/num-mul"
+leaf clo-5b490bf25cb44703 3 "update"
+leaf clo-d641d5011d519624 0 "\x01eve.core\x00IPrintWithWriter"
+leaf clo-d641d5011d519624 1 "\x02:protocol"
+leaf clo-d641d5011d519624 2 "get"
+leaf clo-d641d5011d519624 3 "vs.core/num-equals"
+leaf clo-d4682e3854f163f5 0 "\x02:methods"
+leaf clo-d4682e3854f163f5 1 "get"
+leaf clo-d4682e3854f163f5 2 "empty?"
+leaf clo-5df2d15449af71af 0 "seq?"
+leaf clo-5df2d15449af71af 1 "seq-to-map-for-destructuring"
+leaf clo-5df2d15449af71af 2 "\x02:name"
+leaf clo-5df2d15449af71af 3 "get"
+leaf clo-5df2d15449af71af 4 "\x02:args"
+leaf clo-5df2d15449af71af 5 "\x02:body"
+leaf clo-5df2d15449af71af 6 "eve.deftype-proto.vocab/transform-method-body"
+leaf clo-5df2d15449af71af 7 "\x01do"
+leaf clo-5df2d15449af71af 8 "cons"
+leaf clo-5df2d15449af71af 9 "list"
+leaf clo-8552f95c9523d6df 0 "\x02:name"
+leaf clo-8552f95c9523d6df 1 "get"
+leaf clo-8552f95c9523d6df 2 "\x01equiv"
+leaf clo-8552f95c9523d6df 3 "vs.core/num-equals"
+inline eve.hamt-util/mul128-fold64
+inline eve.hamt-util/read-u64le
+inline eve.hamt-util/s64
+inline eve.hamt-util/xor64
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

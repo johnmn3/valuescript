@@ -2,10 +2,11 @@ vs-record 1
 name vs.core/prog-h-atom-meta-assoc!
 source src/vs/core.vs
 span sha256:ff508c937384c67d86f465b05c2b9cfd030080a4b6191785b72cfa3648be3d36 108
+order 1445
 module fn fn.wasm sha256:eb04a696fc10d8139970b655ae3589a5b3fab17816d2f8e098c1ea6df2c7547e 434 kind=1
 module clo-ee0630cd52d234cd clo-ee0630cd52d234cd.wasm sha256:32985d5aab1d41e43857c1961afdd9f4629ce7b6f8fb9d83a0c2d10bfbff5c26 352 kind=1 cid=clo-ee0630cd52d234cd capc=0 argc=3
 leaf fn 0 "clo-ee0630cd52d234cd"
 leaf fn 1 "vs.core/prog-h-atom-meta-swap!"
 leaf clo-ee0630cd52d234cd 0 "vs.core/rt-passoc"
 layout none
-minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

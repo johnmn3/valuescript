@@ -1,0 +1,25 @@
+vs-record 1
+name eve.process/identity-hash
+source vendor/eve/adapters/process/vs/src/eve/process.vs
+span sha256:4cd37d52769bc663d358b87b54cdcc1d5b7f70749b93b8425e5c24b3d992470e 455
+module meta meta.wasm sha256:f2ddd7edb7381e36329b6a5c6502cd30d99511508e65b9c8fc59cdb568511c05 852 kind=0
+module fn fn.wasm sha256:815c6839712b2da7e108f2722351e0dc3aa8b28e7068d504b839e222101d1596 346 kind=1 arity=65
+leaf meta 0 "eve.process/identity-hash"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.process"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01identity-hash"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An object's identity hash: equal for one object, whatever its own equality or hash \xe2\x80\x94 what eve's reference table\x0a   keys by (FORMAT-DECISIONS.md \xc2\xa79)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-addr"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

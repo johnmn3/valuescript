@@ -1,0 +1,73 @@
+vs-record 1
+name eve.flat.chunk/IHandlePos--vs-t--hctx
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:02fcdc64670d9a9b3b87d01b71ee3c1d410d933485f894d344aa7541221b5e05 48
+order 4
+module value value.wasm sha256:2f7b80b384bbe9f19e343b0cf15072a3e4cc04aea0a7241faa865fb1ca359b70 420 kind=2
+module meta meta.wasm sha256:609bfa975ee82426a8c03269b424c432926e50f1c92c19961954e8ee5a1a5a85 424 kind=0
+module meta.1 meta.1.wasm sha256:44b61f9c0ee14afc98fb318f1a395911252a8c4f088b08160c70c2b0351aad95 497 kind=0
+module meta.2 meta.2.wasm sha256:4f5d712cdb6351a63dfc6286a6d4ff15d44960c43fb7d46fa1b7d45410a36804 470 kind=0
+module meta.3 meta.3.wasm sha256:6d0d9af246b1cb37ea2b0baeaabf09f2aebab6919ccace06c554df5a1d5d69b8 639 kind=0
+module value.1 value.1.wasm sha256:b58ec313ff179e38777e876e14743dab0e6f13a1ab0dd0bb0432fd7bfae5a921 420 kind=2 fname=eve.flat.chunk%2f%49%48andle%50os--vs-t--hoff
+module meta.4 meta.4.wasm sha256:e69e4fbc0819bb464d8cc26cd31979c2a085b161bdc2a028c398843076beb7db 424 kind=0
+module meta.5 meta.5.wasm sha256:cfd32876e8f83c31356d97b3aa490da40e9592c74a24c66ef23b82c9398f2e89 497 kind=0
+module meta.6 meta.6.wasm sha256:0d0bbbee583740d310c49baa71fa8db27e816220ad0de382d7b0f5bb5c471715 470 kind=0
+module meta.7 meta.7.wasm sha256:2214176cb117582c34abf2af888e0b97a0ee3a2f6a702f30ecb924b573054219 639 kind=0
+leaf value 0 "eve.flat.chunk/IHandlePos--vs-t--hctx"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.chunk/IHandlePos--vs-t--hctx"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.flat.chunk/IHandlePos--vs-t--hctx"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-67dc746b2b73fa0d"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.flat.chunk/IHandlePos"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-hctx"
+leaf meta.2 3 "eve.flat.chunk/IHandlePos--vs-t--hctx"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.flat.chunk/-hctx"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.flat.chunk"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-hctx"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "list"
+leaf meta.3 11 "merge"
+leaf meta.3 12 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.flat.chunk/IHandlePos--vs-t--hoff"
+leaf value.1 1 "object-array"
+leaf value.1 2 "vs.core/rt-def-set!"
+leaf meta.4 0 "eve.flat.chunk/IHandlePos--vs-t--hoff"
+leaf meta.4 1 "vs.core/rt-var-of"
+leaf meta.4 2 "vs.core/prog-h-def-var!"
+leaf meta.5 0 "eve.flat.chunk/IHandlePos--vs-t--hoff"
+leaf meta.5 1 "lookup-value"
+leaf meta.5 2 "clo-66c1f810bff10261"
+leaf meta.5 3 "aset"
+leaf meta.6 0 "eve.flat.chunk/IHandlePos"
+leaf meta.6 1 "lookup-value"
+leaf meta.6 2 "-hoff"
+leaf meta.6 3 "eve.flat.chunk/IHandlePos--vs-t--hoff"
+leaf meta.6 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.7 0 "eve.flat.chunk/-hoff"
+leaf meta.7 1 "vs.core/rt-var-of-fn"
+leaf meta.7 2 "\x02:ns"
+leaf meta.7 3 "eve.flat.chunk"
+leaf meta.7 4 "vs.core/rt-ns-of"
+leaf meta.7 5 "\x02:name"
+leaf meta.7 6 "\x01-hoff"
+leaf meta.7 7 "vs.core/rt-kvmap-own"
+leaf meta.7 8 "\x02:arglists"
+leaf meta.7 9 "\x01this"
+leaf meta.7 10 "list"
+leaf meta.7 11 "merge"
+leaf meta.7 12 "vs.core/prog-h-def-meta!"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

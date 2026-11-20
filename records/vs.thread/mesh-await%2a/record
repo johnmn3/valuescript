@@ -1,0 +1,8 @@
+vs-record 1
+name vs.thread/mesh-await*
+source src/vs/thread.vs
+span sha256:9959ff1187e05003e9a0b7455a2a913b0fc240a1a6e39b61240c106321de1f2d 31
+order 1007627
+module fn fn.wasm sha256:ae04a7095f6d679d520dc401beb146f0b963cbd4321874b8ad24794a702c01c9 315 kind=1 arity=66
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

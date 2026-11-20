@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Double/POSITIVE_INFINITY
+source src/java/lang/Double.vs
+span sha256:7f76a34dfed2395b51806570c70868b27e78d69c378c18aeb41db2cb2b534bac 46
+module value value.wasm sha256:23cf6c52f7bf40787c77f63244da0fa6a79f846baee6c782abe0805eb4251ddf 548 kind=2
+leaf value 0 "java.lang.Double/POSITIVE_INFINITY"
+leaf value 1 "vs.core/rt-dbl"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

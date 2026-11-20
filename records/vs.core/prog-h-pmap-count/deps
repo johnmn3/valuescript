@@ -1,0 +1,10 @@
++
+<
+vs.core/line-view-count
+vs.core/line-view?
+vs.core/prog--next
+vs.core/prog--seq
+vs.core/rt-nil?
+vs.core/rt-vcount
+vs.core/rt-vec?
+vs.macros/defn-core

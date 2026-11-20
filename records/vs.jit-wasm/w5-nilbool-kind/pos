@@ -1,52 +1,51 @@
 == fn
 vs-pos 1 relative
-341 2 2 13 2 41 vs.jit-wasm/w5-boollocal-kind
-492 2 -10 12 -10 25 vs.jit-wasm/nbinds
-506 2 2 13 2 41 vs.jit-wasm/w5-boollocal-kind
-926 2 -3 20 -3 42
+341 2 -113 65 -113 81
+523 2 2 13 2 41 vs.jit-wasm/w5-boollocal-kind
+531 2 -113 55 -113 82
+541 2 2 13 2 41 vs.jit-wasm/w5-boollocal-kind
+926 2 2 3 19 25
 928 2 3 9 3 18
-962 2 -5 20 -4 64
+962 2 3 5 19 24
 967 2 5 11 5 34
-1056 2 -6 20 -6 47 vs.jit-wasm/w5-binding-mt
+1056 2 5 7 19 23
 1058 2 6 13 6 35 vs.jit-wasm/w5-nil-literal?
 1318 2 6 9 6 40
-1326 2 -6 20 -6 47 vs.jit-wasm/w5-binding-mt
+1326 2 5 7 19 23
 1329 2 7 18 7 36
-1377 2 -7 47 -7 65 vs.jit-wasm/bind-init
-1379 2 -2 24 -2 50 and
-1481 2 -7 20 -7 41 vs.jit-wasm/ir-bind-slot
+1377 2 7 9 19 22
+1379 2 9 13 9 30
+1481 2 8 11 19 21 cond
 1483 2 10 21 10 39 vs.jit-wasm/forms-count
 1653 2 10 13 11 77
 1655 2 11 19 11 26
-1689 2 11 15 11 76
+1689 2 -1 54 -1 97
 1691 2 11 60 11 67
-1725 2 11 44 11 68 vs.jit-wasm/forms-nth
+1725 2 -10 20 -10 47 vs.jit-wasm/forms-nth
 1785 2 11 27 11 73
-1794 2 11 15 11 76
-1800 2 -7 20 -7 41 vs.jit-wasm/ir-bind-slot
+1794 2 -1 54 -1 97
+1800 2 8 11 19 21 cond
 1801 2 12 13 12 30
-1900 2 -7 20 -7 41 vs.jit-wasm/ir-bind-slot
+1900 2 8 11 19 21 cond
 1902 2 13 30 13 44 vs.jit-wasm/ir-body
 1916 2 13 45 13 75
 1927 2 13 13 13 76
-1934 2 -7 20 -7 41 vs.jit-wasm/ir-bind-slot
-1935 2 -4 36 -4 62 vs.jit-wasm/w5-boollocal-kind
-1939 2 -4 26 -4 33
-1948 2 -4 36 -4 62 vs.jit-wasm/w5-boollocal-kind
-2037 2 -7 20 -7 41 vs.jit-wasm/ir-bind-slot
-2039 2 -113 24 -113 49
-2053 2 -1 30 -1 53 vs.jit-wasm/w5-typekey-call?
-2062 2 -1 70 -1 94 vs.jit-wasm/w5-typekey-marker
+1934 2 8 11 19 21 cond
+1935 2 14 13 14 30
+2037 2 8 11 19 21 cond
+2039 2 15 40 15 57 vs.jit-wasm/ir-if-then
+2053 2 15 23 15 62
+2062 2 15 13 18 35
 2064 2 16 23 16 40 vs.jit-wasm/ir-if-else
-2078 2 -1 70 -1 94 vs.jit-wasm/w5-typekey-marker
+2078 2 15 13 18 35
 2080 2 17 27 17 37
 2217 2 17 23 17 66
 2224 2 17 40 17 65
 2235 2 17 23 17 66
-2236 2 -1 70 -1 94 vs.jit-wasm/w5-typekey-marker
+2236 2 15 13 18 35
 2238 2 18 19 18 28
 2329 2 18 15 18 34
-2339 2 -7 20 -7 41 vs.jit-wasm/ir-bind-slot
-2347 2 -6 20 -6 47 vs.jit-wasm/w5-binding-mt
-2348 2 -5 20 -4 64
+2339 2 8 11 19 21 cond
+2347 2 5 7 19 23
+2348 2 3 5 19 24
 2349 0 0 0 0 0

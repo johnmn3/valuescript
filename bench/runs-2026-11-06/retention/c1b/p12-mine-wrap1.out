@@ -1,0 +1,4 @@
+SNAP split regions 57 live-bytes 10671708 live (0 0 0 9307 50745 179 6 620 23 41 20 7 1722 34 40)
+SNAP after-mine-wrap1 regions 93 live-bytes 16467644 live (0 0 0 9320 50770 202 6 10673 25 41 23 7 1722 35 39)
+SNAP next-form regions 93 live-bytes 16469884 live (0 0 0 9322 50771 205 6 10676 25 41 23 7 1722 35 39)
+RESULT mine-wrap1 50000

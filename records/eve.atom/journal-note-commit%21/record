@@ -1,0 +1,47 @@
+vs-record 1
+name eve.atom/journal-note-commit!
+source vendor/eve/src/eve/atom.cljc
+span sha256:735ec89e3995b9ad657bc9c5fa163bb155e9709bea6e930d434eb25f625f7469 1295
+module meta meta.wasm sha256:2a53977067590d01a06d83be28e8c3a42f06b8b1cc20108152df1888b788a703 1605 kind=0
+module fn fn.wasm sha256:dd78dcbb974cc00c74043c3df57d986c6c314b7a9e55d550bef252a11c85effc 476 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:54b15a48391d3afe0e7e952e165917d1810c68515782b4dde4a90a011ce80f1a 1469 kind=1 arity=66
+leaf meta 0 "eve.atom/journal-note-commit!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01journal-note-commit!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A journal domain's commit published: J1 (limit 1) flushes now \xe2\x80\x94 the\x0a   journal force is the commit point. offsets, when the caller hands\x0a   them, is the publishing attempt's full touched set (its logged\x0a   allocations and descriptor touches, its drop's writes included):\x0a   the flush sweeps exactly those inside the journal lock before it\x0a   appends, so a record recovery can accept was written only after\x0a   every page it references was forced. J10 counts the epoch toward\x0a   the batch; the batch's flush is one whole-domain sweep + one record\x0a   + one force (its record names blocks other processes wrote too).\x0a   With :journal-window-ms set, a commit also flushes when the\x0a   window has elapsed since the last flush (checked on the commit\x0a   path \xe2\x80\x94 no timer thread; the count batch remains the backstop)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ds"
+leaf meta 12 "\x01offsets"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.atom/journal-note-commit!"
+leaf fn.1 0 "\x02:journal"
+leaf fn.1 1 "get"
+leaf fn.1 2 "seq?"
+leaf fn.1 3 "seq-to-map-for-destructuring"
+leaf fn.1 4 "\x02:limit"
+leaf fn.1 5 "\x02:pending"
+leaf fn.1 6 "\x02:window-ms"
+leaf fn.1 7 "\x02:last-flush"
+leaf fn.1 8 "vs.core/num-le"
+leaf fn.1 9 "eve.atom/journal-flush!"
+leaf fn.1 10 "vs.core/num-inc"
+leaf fn.1 11 "lookup-value"
+leaf fn.1 12 "swap!"
+leaf fn.1 13 "vs.core/num-ge"
+leaf fn.1 14 "System/currentTimeMillis"
+leaf fn.1 15 "deref"
+leaf fn.1 16 "vs.core/num-sub"
+leaf fn.1 17 "reset!"
+inline eve.atom/now-ms
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

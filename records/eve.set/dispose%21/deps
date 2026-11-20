@@ -1,0 +1,16 @@
+clojure.core/merge
+eve.deftype-proto.alloc/NIL_OFFSET
+eve.deftype-proto.data/-eve-sio
+eve.deftype-proto.data/-root-header-off
+eve.set/SABSETROOT_ROOT_OFF_OFFSET
+eve.set/free-hamt-node!
+eve.slab-io/free!
+eve.slab-io/read-i32
+list
+vs.core/num-not-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-core

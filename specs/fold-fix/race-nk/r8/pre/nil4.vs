@@ -1,0 +1,7 @@
+(ns nil4)
+(def l {:a 1 :b nil})
+(def m (persistent! (assoc! (transient {}) :a 1 :b)))
+(def m2 (persistent! (assoc! (transient {}) :a 1 :b)))
+(println "A" (= (persistent! (assoc! (transient {}) :x (get {} :q))) {:x nil}))
+(println "B" (= m m2) "C" (= m (assoc {:a 1} :b nil)) "D" (= (assoc m :c 1) {:a 1 :b nil :c 1}) "E" (= (into {} m) l) "F" (= (persistent! (transient m)) l))
+(println "G" (= (persistent! (assoc! (transient {:a 1}) :b (get {} :q))) l) "H" (= (persistent! (assoc! (assoc! (transient {}) :a 1) :b nil)) l))

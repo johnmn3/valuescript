@@ -1,0 +1,22 @@
+vs-record 1
+name eve.tally/CPERM
+source vendor/eve/src/eve/tally.cljc
+span sha256:efd9604dda7b3078502511cc10ebae6f1dd30e2e1a239bd259efca7f84a124ec 22
+module value value.wasm sha256:73fd4437083568a3a77a079a8090dccce6fcc825d5302cfe1e7badc0b1c46e55 453 kind=2
+module meta meta.wasm sha256:f64ee71f49470c79603f229b615cc4ceaf079b824237bb4ae3f7d2fbc5599c65 676 kind=0
+leaf value 0 "eve.tally/CPERM"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.tally/CPERM"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01CPERM"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

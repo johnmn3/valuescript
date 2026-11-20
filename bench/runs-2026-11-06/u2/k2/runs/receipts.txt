@@ -1,0 +1,15 @@
+# K2 (c-speed U2.0 product 5) — receipts, pair 3261508d85821993 (vs/src/vs/kernel/wasm/valuescript.wasm), wasmtime 45.0.1,
+# wabt 1.0.39, this 4-CPU box, 2026-11-06 7:38-7:42 PM ET, at df703b60a on claude/vs-1brc-o4c. Commands from vs/.
+# Each row: the command, its rc, its wall in ms, its output file here.
+bash scripts/vs-wasm-leg --cli compile bench/runs-2026-11-06/u2/k2/pstore_unit_release_test.vs -o <scratch>/pstore_unit_release_test.wasm   rc 0   6709 ms   pstore_unit_release_test.compile.log (50 forms V-validated, linked)
+bash scripts/vs-wasm-leg --cli run bench/runs-2026-11-06/u2/k2/t3_top.vs                  rc 0   1845 ms   t3_top.out                 5.0
+bash scripts/vs-wasm-leg --cli run bench/runs-2026-11-06/u2/k2/t3_in_unit.vs              rc 0   1842 ms   t3_in_unit.out             5.0
+bash scripts/vs-wasm-leg --cli run bench/runs-2026-11-06/u2/k2/t3_nested_unit.vs          rc 0   1808 ms   t3_nested_unit.out         5.0
+bash scripts/vs-wasm-leg --cli run bench/runs-2026-11-06/u2/k2/main_reader.vs             rc 0   2511 ms   main_reader.out            true true true true
+bash scripts/vs-wasm-leg --cli run bench/runs-2026-11-06/u2/k2/second_caller_stream.vs    rc 0   2792 ms   second_caller_stream.out   true true true
+bash scripts/vs-wasm-leg --cli run bench/runs-2026-11-06/u2/k2/probe_today.vs             rc 0  10626 ms   probe_today.out            strings +99,989 / vectors +399,998 over their controls
+bash scripts/vs-wasm-leg --cli compile bench/runs-2026-11-06/u2/k2/mesh_reader.vs -o <scratch>/m.wasm                                     rc 0
+python3 wasm-threads/transform.py <scratch>/m.wasm <scratch>/m.names <scratch>/m.threads.wasm                                             rc 0   mesh_reader.transform.log (alloc_set_current_thread_id wired)
+python3 term/hosts/wasmtime/vs-mesh <scratch>/m.threads.wasm --workers 3   (3 runs)                 rc 0 0 0   816 / 308 / 311 ms   mesh_reader.{1,2,3}.out   [true true true] :w true, 3 of 3
+# 7:48 PM ET: pstore_unit_release_test.vs header comment lines 8-10 reworded after the compile above (the tag's writer named rt-acc-sized; the measured deltas cited); no form changed, the 50 compiled forms are the file's forms.
+# 7:46 PM ET: mesh_reader.vs header comment's scripts/check-scaling line numbers corrected (31-32, 39) after the three mesh runs; comment only, no form changed.

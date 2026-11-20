@@ -1,0 +1,26 @@
+vs-record 1
+name eve.deftype-proto.serialize/ref-realm
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:dd42e51038ecba476725a71dd83136e79f6f1aba6798ee27d5644a08520ec210 113
+module meta meta.wasm sha256:7abcf0df989801adec43f0ee78a1d354172c8cf98c2317cd61203b60a38d4386 771 kind=0
+module fn fn.wasm sha256:aa669bb51e79078905d6037595365a01a11cbe50a2ea28a0a859d255cf00d2f2 394 kind=1 arity=64
+leaf meta 0 "eve.deftype-proto.serialize/ref-realm"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ref-realm"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "This process's realm: the u32 every reference it writes carries."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "list"
+leaf meta 12 "zipmap"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/ref-table"
+leaf fn 1 "\x02:realm"
+leaf fn 2 "get"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

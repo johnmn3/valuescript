@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.Random/-bits->double
+source src/java/util/Random.vs
+span sha256:c2f52c048be719c3d7e3b4adaf1453a607926bf343f5ea78d5a1dff1300d4239 249
+order 1006785
+module fn fn.wasm sha256:9b095efa27b777d203323861aab4fbc8574717c49ef907d812d6fdbe5dedce58 1050 kind=1 arity=66
+leaf fn 0 "quot"
+leaf fn 1 "mod"
+leaf fn 2 "java.util.Random/-p32"
+leaf fn 3 "lookup-value"
+leaf fn 4 "values-equal"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/rd-hook?
+source src/vs/analyzer.vs
+span sha256:fb11b6189157e99ed68281701971d88ffcbfba1359c27d58b33dcb809c9cf00f 645
+order 569
+module fn fn.wasm sha256:cabbec434c088fe4e78f2c4d14a9d1488308353b626a4496b219c8b4adec292d 2089 kind=1
+leaf fn 0 "vs.analyzer/form-set?"
+leaf fn 1 "vs.analyzer-scope/sc-parent"
+leaf fn 2 "vs.analyzer/opt-allow-unresolved"
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 "vs."
+leaf fn 5 "vs.analyzer/rd-busy"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "vs.analyzer/rd-rewrite"
+leaf fn 9 "vs.analyzer/rd-forms"
+leaf fn 10 "conj"
+leaf fn 11 "reset!"
+leaf fn 12 "vs.analyzer/rd-pending"
+layout value
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

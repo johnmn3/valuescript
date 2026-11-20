@@ -1,0 +1,14 @@
+clojure.core/merge
+conj
+eve.slab-io/read-i32
+eve.tally/live?
+list
+vs.core/num-add
+vs.core/num-ge
+vs.core/num-inc
+vs.core/num-mul
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

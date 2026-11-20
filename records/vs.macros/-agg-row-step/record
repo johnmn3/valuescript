@@ -1,0 +1,35 @@
+vs-record 1
+name vs.macros/-agg-row-step
+source src/vs/macros.vs
+span sha256:65687afd9c76f4e2938bd3618af28d405755e2199b9776df66e2f2bfb66df619 565
+order 464
+module fn fn.wasm sha256:be17d7dfc4bc01fd2c86586535f2d01ceb1870558695bc8e43c3499851adea7f 3412 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "k"
+leaf fn 2 "__agg"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "v"
+leaf fn 6 "o"
+leaf fn 7 "vs.macros/-strict-eq"
+leaf fn 8 "vs.macros/-agg-machine-inline"
+leaf fn 9 "let"
+leaf fn 10 "vs.kernel-collections/reader_accum_new"
+leaf fn 11 "vs.kernel-collections/reader_accum_push"
+leaf fn 12 "vs.form-runtime/isVector"
+leaf fn 13 "vs.form-runtime/isList"
+leaf fn 14 "vs.form-runtime/formCount"
+leaf fn 15 "vs.form-runtime/makeList"
+leaf fn 16 "vs.form-runtime/makeVector"
+leaf fn 17 "if"
+leaf fn 18 "="
+leaf fn 19 "clojure.core"
+inline vs.macros/-agg-t
+inline vs.macros/-core-sym
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+inline vs.macros/-vec2
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

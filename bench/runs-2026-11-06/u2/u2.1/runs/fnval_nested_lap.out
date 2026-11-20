@@ -1,0 +1,51 @@
+SIZE 10000
+ROW nest-base n=10000 ns_per_call=1 allocB_per_call=6.91 classes(allocs/frees)=c3[32B]=6/5 c4[64B]=4/4 c5[128B]=7/6 c7[576B]=4/6 c10[1600B]=0/1
+VEC nest-base n=10000 [0 0 0 6 4 7 0 4 0 0 0 0 0 0 0 0 0 0 0 5 4 6 0 6 0 0 1 0 0 0 0 0 65536 0]
+ROW plus-as-value/A-small-result n=10000 ns_per_call=237 allocB_per_call=0.49 classes(allocs/frees)=c3[32B]=6/5 c4[64B]=4/4 c5[128B]=17/17 c7[576B]=4/6 c10[1600B]=0/1
+VEC plus-as-value/A-small-result n=10000 [0 0 0 6 4 17 0 4 0 0 0 0 0 0 0 0 0 0 0 5 4 17 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW plus-as-value/C-i64-result n=10000 ns_per_call=1608 allocB_per_call=103.04 classes(allocs/frees)=c3[32B]=30006/30004 c4[64B]=4/4 c5[128B]=17/17 c7[576B]=4/6 c10[1600B]=0/1
+VEC plus-as-value/C-i64-result n=10000 [0 0 0 30006 4 17 0 4 0 0 0 0 0 0 0 0 0 0 0 30004 4 17 0 6 0 0 1 0 0 0 0 0 65536 0]
+ROW local-fn/A-small-result n=10000 ns_per_call=182 allocB_per_call=0.49 classes(allocs/frees)=c3[32B]=6/5 c4[64B]=4/4 c5[128B]=17/17 c7[576B]=4/6 c10[1600B]=0/1
+VEC local-fn/A-small-result n=10000 [0 0 0 6 4 17 0 4 0 0 0 0 0 0 0 0 0 0 0 5 4 17 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW local-fn/C-i64-result n=10000 ns_per_call=1742 allocB_per_call=96.49 classes(allocs/frees)=c3[32B]=30006/30004 c4[64B]=4/4 c5[128B]=17/17 c7[576B]=4/6 c10[1600B]=0/1
+VEC local-fn/C-i64-result n=10000 [0 0 0 30006 4 17 0 4 0 0 0 0 0 0 0 0 0 0 0 30004 4 17 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW capturing-fn/A-small-result n=10000 ns_per_call=238 allocB_per_call=0.49 classes(allocs/frees)=c3[32B]=6/5 c4[64B]=4/4 c5[128B]=17/17 c7[576B]=4/6 c10[1600B]=0/1
+VEC capturing-fn/A-small-result n=10000 [0 0 0 6 4 17 0 4 0 0 0 0 0 0 0 0 0 0 0 5 4 17 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW capturing-fn/C-i64-result n=10000 ns_per_call=2215 allocB_per_call=128.49 classes(allocs/frees)=c3[32B]=40006/40004 c4[64B]=4/4 c5[128B]=17/17 c7[576B]=4/6 c10[1600B]=0/1
+VEC capturing-fn/C-i64-result n=10000 [0 0 0 40006 4 17 0 4 0 0 0 0 0 0 0 0 0 0 0 40004 4 17 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW defn-as-value/A-small-result n=10000 ns_per_call=185 allocB_per_call=0.49 classes(allocs/frees)=c3[32B]=6/5 c4[64B]=4/4 c5[128B]=17/17 c7[576B]=4/6 c10[1600B]=0/1
+VEC defn-as-value/A-small-result n=10000 [0 0 0 6 4 17 0 4 0 0 0 0 0 0 0 0 0 0 0 5 4 17 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW defn-as-value/C-i64-result n=10000 ns_per_call=1825 allocB_per_call=96.49 classes(allocs/frees)=c3[32B]=30006/30004 c4[64B]=4/4 c5[128B]=17/17 c7[576B]=4/6 c10[1600B]=0/1
+VEC defn-as-value/C-i64-result n=10000 [0 0 0 30006 4 17 0 4 0 0 0 0 0 0 0 0 0 0 0 30004 4 17 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW multi-arity-defn-as-value/A-small-result n=10000 ns_per_call=200 allocB_per_call=0.49 classes(allocs/frees)=c3[32B]=6/5 c4[64B]=4/4 c5[128B]=17/17 c7[576B]=4/6 c10[1600B]=0/1
+VEC multi-arity-defn-as-value/A-small-result n=10000 [0 0 0 6 4 17 0 4 0 0 0 0 0 0 0 0 0 0 0 5 4 17 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW multi-arity-defn-as-value/C-i64-result n=10000 ns_per_call=1704 allocB_per_call=96.49 classes(allocs/frees)=c3[32B]=30006/30004 c4[64B]=4/4 c5[128B]=17/17 c7[576B]=4/6 c10[1600B]=0/1
+VEC multi-arity-defn-as-value/C-i64-result n=10000 [0 0 0 30006 4 17 0 4 0 0 0 0 0 0 0 0 0 0 0 30004 4 17 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW apply-local-fn/A n=10000 ns_per_call=2076 allocB_per_call=1152.49 classes(allocs/frees)=c3[32B]=6/5 c4[64B]=5/5 c5[128B]=17/17 c7[576B]=20004/20006 c10[1600B]=0/1
+VEC apply-local-fn/A n=10000 [0 0 0 6 5 17 0 20004 0 0 0 0 0 0 0 0 0 0 0 5 5 17 0 20006 0 0 1 0 0 0 0 0 0 0]
+SIZE 1000000
+ROW nest-base n=1000000 ns_per_call=1 allocB_per_call=0.0 classes(allocs/frees)=c3[32B]=6/5 c4[64B]=4/4 c5[128B]=7/6 c7[576B]=4/6 c10[1600B]=0/1
+VEC nest-base n=1000000 [0 0 0 6 4 7 0 4 0 0 0 0 0 0 0 0 0 0 0 5 4 6 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW plus-as-value/A-small-result n=1000000 ns_per_call=236 allocB_per_call=0.13 classes(allocs/frees)=c3[32B]=6/5 c4[64B]=4/4 c5[128B]=1007/1007 c7[576B]=4/6 c10[1600B]=0/1
+VEC plus-as-value/A-small-result n=1000000 [0 0 0 6 4 1007 0 4 0 0 0 0 0 0 0 0 0 0 0 5 4 1007 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW plus-as-value/C-i64-result n=1000000 ns_per_call=1674 allocB_per_call=96.13 classes(allocs/frees)=c3[32B]=3000006/3000004 c4[64B]=4/4 c5[128B]=1007/1007 c7[576B]=4/6 c10[1600B]=0/1
+VEC plus-as-value/C-i64-result n=1000000 [0 0 0 3000006 4 1007 0 4 0 0 0 0 0 0 0 0 0 0 0 3000004 4 1007 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW local-fn/A-small-result n=1000000 ns_per_call=183 allocB_per_call=0.13 classes(allocs/frees)=c3[32B]=6/5 c4[64B]=4/4 c5[128B]=1007/1007 c7[576B]=4/6 c10[1600B]=0/1
+VEC local-fn/A-small-result n=1000000 [0 0 0 6 4 1007 0 4 0 0 0 0 0 0 0 0 0 0 0 5 4 1007 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW local-fn/C-i64-result n=1000000 ns_per_call=1856 allocB_per_call=96.13 classes(allocs/frees)=c3[32B]=3000006/3000004 c4[64B]=4/4 c5[128B]=1007/1007 c7[576B]=4/6 c10[1600B]=0/1
+VEC local-fn/C-i64-result n=1000000 [0 0 0 3000006 4 1007 0 4 0 0 0 0 0 0 0 0 0 0 0 3000004 4 1007 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW capturing-fn/A-small-result n=1000000 ns_per_call=249 allocB_per_call=0.13 classes(allocs/frees)=c3[32B]=6/5 c4[64B]=4/4 c5[128B]=1007/1007 c7[576B]=4/6 c10[1600B]=0/1
+VEC capturing-fn/A-small-result n=1000000 [0 0 0 6 4 1007 0 4 0 0 0 0 0 0 0 0 0 0 0 5 4 1007 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW capturing-fn/C-i64-result n=1000000 ns_per_call=2365 allocB_per_call=128.13 classes(allocs/frees)=c3[32B]=4000006/4000004 c4[64B]=4/4 c5[128B]=1007/1007 c7[576B]=4/6 c10[1600B]=0/1
+VEC capturing-fn/C-i64-result n=1000000 [0 0 0 4000006 4 1007 0 4 0 0 0 0 0 0 0 0 0 0 0 4000004 4 1007 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW defn-as-value/A-small-result n=1000000 ns_per_call=184 allocB_per_call=0.13 classes(allocs/frees)=c3[32B]=6/5 c4[64B]=4/4 c5[128B]=1007/1007 c7[576B]=4/6 c10[1600B]=0/1
+VEC defn-as-value/A-small-result n=1000000 [0 0 0 6 4 1007 0 4 0 0 0 0 0 0 0 0 0 0 0 5 4 1007 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW defn-as-value/C-i64-result n=1000000 ns_per_call=1797 allocB_per_call=96.13 classes(allocs/frees)=c3[32B]=3000006/3000004 c4[64B]=4/4 c5[128B]=1007/1007 c7[576B]=4/6 c10[1600B]=0/1
+VEC defn-as-value/C-i64-result n=1000000 [0 0 0 3000006 4 1007 0 4 0 0 0 0 0 0 0 0 0 0 0 3000004 4 1007 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW multi-arity-defn-as-value/A-small-result n=1000000 ns_per_call=188 allocB_per_call=0.13 classes(allocs/frees)=c3[32B]=6/5 c4[64B]=4/4 c5[128B]=1007/1007 c7[576B]=4/6 c10[1600B]=0/1
+VEC multi-arity-defn-as-value/A-small-result n=1000000 [0 0 0 6 4 1007 0 4 0 0 0 0 0 0 0 0 0 0 0 5 4 1007 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW multi-arity-defn-as-value/C-i64-result n=1000000 ns_per_call=1778 allocB_per_call=96.13 classes(allocs/frees)=c3[32B]=3000006/3000004 c4[64B]=4/4 c5[128B]=1007/1007 c7[576B]=4/6 c10[1600B]=0/1
+VEC multi-arity-defn-as-value/C-i64-result n=1000000 [0 0 0 3000006 4 1007 0 4 0 0 0 0 0 0 0 0 0 0 0 3000004 4 1007 0 6 0 0 1 0 0 0 0 0 0 0]
+ROW apply-local-fn/A n=1000000 ns_per_call=2152 allocB_per_call=1152.13 classes(allocs/frees)=c3[32B]=6/5 c4[64B]=5/5 c5[128B]=1007/1007 c7[576B]=2000004/2000006 c10[1600B]=0/1
+VEC apply-local-fn/A n=1000000 [0 0 0 6 5 1007 0 2000004 0 0 0 0 0 0 0 0 0 0 0 5 5 1007 0 2000006 0 0 1 0 0 0 0 0 0 0]
+DONE

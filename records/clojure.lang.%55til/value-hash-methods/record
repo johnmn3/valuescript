@@ -1,0 +1,14 @@
+vs-record 1
+name clojure.lang.Util/value-hash-methods
+source src/clojure/lang/Util.vs
+span sha256:0f9cbc828b2bb24bb90edde0cadbc2aac59533bb9ac6dbfdde89bcd86dafb889 111
+module value value.wasm sha256:b27cf2b9ad7cec920f4fb03bf61524579cc98c492d3602c655212126c6edca42 677 kind=2
+leaf value 0 "clojure.lang.Util/value-hash-methods"
+leaf value 1 "hashCode"
+leaf value 2 "clo-b67f4ccf2da871f2"
+leaf value 3 "hasheq"
+leaf value 4 "clo-22e77d2e6e017a03"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

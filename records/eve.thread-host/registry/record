@@ -1,0 +1,24 @@
+vs-record 1
+name eve.thread-host/registry
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:33c4c6821e8eb4b40e4ffa0636eda457220f6dcb9c3e19908f689959959fdd2b 34
+module value value.wasm sha256:30ae7af31e1181ffa57bef4df75ea1157125a4f4b7570e7df183386ff5ec0522 520 kind=2
+module meta meta.wasm sha256:bbc3a37f4edd57f84b2992cf530b58ae3942ec889cd455b3adf10248600f8a12 696 kind=0
+leaf value 0 "eve.thread-host/registry"
+leaf value 1 "vs.core/rt-kvmap-own"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread-host/registry"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread-host"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01registry"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/mx-defmacro-expansion
 source src/vs/analyzer.vs
 span sha256:620bcf9ecb3f0da1e28b48e80a2ae054827c66d7399f72a666a14e9746734dd4 1177
-module fn fn.wasm sha256:ff85d8f94e0173903a16fc011de1d5c3633b2fc2a1953c1d5d051d3509ae5756 3404 kind=1
+order 1103
+module fn fn.wasm sha256:6dedbf8ae1401c43dba8b90620316be75795455459b917ee6d2012b5725eecbb 3542 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "less-than"
@@ -28,4 +29,4 @@ inline vs.analyzer/mx-acc-onto
 inline vs.analyzer/mx-list-from
 inline vs.analyzer/mx-string?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

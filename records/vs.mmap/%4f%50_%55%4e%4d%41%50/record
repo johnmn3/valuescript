@@ -1,0 +1,9 @@
+vs-record 1
+name vs.mmap/OP_UNMAP
+source src/vs/mmap.vs
+span sha256:85483cfbc15311215f92b3159c902b49712d402fa294741f1457851f894a6fcf 26
+module value value.wasm sha256:d652740d5efd7e1159cf8fcd70cbea484be54482186b245b5b5569224f0eb1f0 454 kind=2
+leaf value 0 "vs.mmap/OP_UNMAP"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

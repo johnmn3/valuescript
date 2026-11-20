@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer-scope/java-lang-a?
 source src/vs/analyzer_scope.vs
 span sha256:bdc9c04707e7ce0fc19082421d95650cc678811a75e72cfea646e9c7e6988bd7 671
+order 40
 module fn fn.wasm sha256:b7a5564fa98989af5f8fe22264b421f292ffdbe4945ce6b7a061385eab995663 3869 kind=1
 leaf fn 0 "Appendable"
 leaf fn 1 "values-equal"
@@ -37,4 +38,4 @@ leaf fn 30 "Readable"
 leaf fn 31 "Record"
 leaf fn 32 "Runnable"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

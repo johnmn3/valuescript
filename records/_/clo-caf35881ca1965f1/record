@@ -1,0 +1,10 @@
+vs-record 1
+name clo-caf35881ca1965f1
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:903ebe330df2f0c3b02c107e7e9a4ce0d5e64e4acd2810c92a66a95b616e3864 436
+order 1010880
+module clo-caf35881ca1965f1 clo-caf35881ca1965f1.wasm sha256:508375eb8e5890ac794bf90dce4f813c479b248233628c50de5afacb7dbfaf8a 495 kind=1 cid=clo-caf35881ca1965f1 capc=0 argc=1 arity=65
+leaf clo-caf35881ca1965f1 0 "vs.core/num-ge"
+leaf clo-caf35881ca1965f1 1 "vs.core/num-le"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

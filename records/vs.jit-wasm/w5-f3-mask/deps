@@ -1,0 +1,6 @@
+<
+deref
+reset!
+vs.jit-wasm/w5-f3-mask-memo
+vs.jit-wasm/w5-f3-read-mask
+vs.macros/defn-core

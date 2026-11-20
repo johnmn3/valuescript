@@ -1,4 +1,5 @@
 vs.core/prog-h-async-iterable?
 vs.core/prog-h-filter-async-wasm
+vs.core/prog-h-jview
 vs.core/prog-h-lzhof
 vs.macros/defn-core

@@ -1,0 +1,30 @@
+vs-record 1
+name eve.net.portable-crypto/aes256-gcm-open
+source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
+span sha256:cb54b5f7d5cf5be262bd390130c177e651ce8db606be44ca4480eccc5a7c7fdf 175
+module meta meta.wasm sha256:41fbb54e28116a571878e168b0c80f9c2bfc479398311c4c28154c6efc6e3d9a 871 kind=0
+module fn fn.wasm sha256:408c0528e8779cf98e6613edd77dc609cc36202282e53d451129283f1c13acb2 406 kind=1 arity=68
+leaf meta 0 "eve.net.portable-crypto/aes256-gcm-open"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.portable-crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01aes256-gcm-open"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the plaintext of AES-256-GCM ciphertext \xe2\x80\x96 tag, or nil when the tag does not verify"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01key"
+leaf meta 12 "\x01iv"
+leaf meta 13 "\x01aad"
+leaf meta 14 "\x01sealed"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.aes/aes256-ctr"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "eve.net.gcm/open"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,23 @@
+Provenance: Eve = atom.broker release/eve-0.9.3.2 @ b78243104cfc (fetch only). Vendored e31a0798 is an ancestor; four flat files differ (chunk +2448/-326, freeze, sister, container); contract.cljc is identical. VS = work tree 3adb762a. Nothing built or run. I read nothing from atom.broker before the corrected pointer.
+
+(a) A flat object is an EVS1 chunk: a 32-byte header (contract.cljc:84-110), a 40-byte [hasheq][SHA-256] slot, symbol/shape/type tables, then nodes, children first. Target 64 KiB, u16 offsets (chunk.cljc:1244-1310) [read].
+`pack` writes into a growable host byte array (`Buf`, :194), then walks the chunk for its hasheq, re-emits it and takes ONE SHA-256 of the whole value (build-chunk; handle-digest :1925) [read].
+On Eve's hosts it skips the slab allocator: with no atom bound, construction takes the flat path (FLAT.md:89). It trades per-block seals for one whole-value hash, not zero hashing. FLAT.md:213 says "computed lazily"; the code hashes at pack. In an atom, freeze splits chunks into allocator blocks (FLAT.md:124). VS has no "outside the atom" (REPORT-phase1 [cited]).
+
+(b) Runs in VS today? Not found.
+- No `:vs` branch in src/eve/flat at either pin [measured: git grep].
+- VS reads .cljc as `:clj` (semantics.md:84-87), so chunk.cljc takes JVM branches: definterface, proxy over APersistentMap (:2373), java.util.HashMap [read].
+- Validation STATUS: definterface and proxy unresolved on VS; core seq/get/= don't reach deftype interfaces [cited].
+- hosts.edn:85: deftype expansion still waits on VS. The all-hosts commit 091ca26a9 omits VS [read].
+- No EVS1/eve.flat in kernel/core/analyzer/macros, or on any of 8 branches outside vendor/ [measured: grep].
+- A VS byte-array is n value slots (core.vs:9638-9647) [read].
+
+(c) Cost 1: the fold's table is already flat, 32-byte slots in an mmap window (analyzer.vs:6697-6698) [read]; only the map conversion costs. Flat `stats` would need:
+- a new kernel value kind;
+- arms in eight core functions (seq, entry nth, get, vals, count, =, hash, print) plus one writer row;
+- an equality ruling: Eve hashes flat bytes, VS hashes sealed blocks (REPORT-phase1 Q1 [cited]). Without it, = and hash against an equal HAMT break or fall back to walks.
+Ceiling: the 2.65 ms bulk build [cited, brief].
+
+Cost 2: no help. Eve's flat-map seq still makes a MapEntry per entry (chunk.cljc:2414); VS entries are vectors (core.vs:6296); lazy-seq cells are blocks either way [read]. The kernel already defers sealing ("seal when first needed") for vectors and structs only (eve.vs:1290-1303, 1433-1448, 1491-1549) [read]. Whether seq's entries use it: not measured.
+
+(d) Not a near-term lever: flat code can't run on VS (deftype/proxy/definterface) and doesn't touch cost 2. [Inference, unmeasured] Extending deferred sealing to map nodes and entries, plus rt-row-map, is the closer path.

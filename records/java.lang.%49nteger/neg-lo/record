@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Integer/neg-lo
+source src/java/lang/Integer.vs
+span sha256:0f01ca7668130d3d9c3ff69b2d26cdc10aa8083f37f68729c4d3a45260edcf56 23
+module value value.wasm sha256:f9e2b84678b3fce7943a7abea25280aca49deee0a35e8f180b33131efc71d324 514 kind=2
+leaf value 0 "java.lang.Integer/neg-lo"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

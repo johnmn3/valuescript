@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.PersistentList/__form3
+source src/clojure/lang/PersistentList.vs
+span sha256:2e7ec009be8e907d8d7c095e50128628334bc2da233e804fc46320cbab18b9f8 74
+module meta meta.wasm sha256:339da56988a40e0064dcf59a517a8d765b5fb2bf828c6cec26bbb324bfb85d97 440 kind=0
+leaf meta 0 "clojure.lang.ISeq"
+leaf meta 1 "clojure.lang.IPersistentCollection"
+leaf meta 2 "clojure.lang.PersistentVector/interface!"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

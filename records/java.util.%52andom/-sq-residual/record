@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.Random/-sq-residual
+source src/java/util/Random.vs
+span sha256:20e8800b33e122e66bcbac695a9adf2ad741d085805d9db947ec99fe7293437b 234
+order 1006789
+module fn fn.wasm sha256:9829341ff96a0d1d14aa165d9ab712be8f3ed18ae488bc052e5aca3e047db2ea 959 kind=1 arity=66
+leaf fn 0 "first"
+leaf fn 1 "second"
+leaf fn 2 "vs.core/rt-drop-own"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

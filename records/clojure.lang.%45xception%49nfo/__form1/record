@@ -1,0 +1,24 @@
+vs-record 1
+name clojure.lang.ExceptionInfo/__form1
+source src/clojure/lang/ExceptionInfo.vs
+span sha256:4a156c8f8521ae5cd48a81a02c9f8bee60bfe5c08530e6357dd01decf41fb8bb 402
+module meta meta.wasm sha256:6671301a1dc7a7f51e5faf378008fe622a9ca2c9a9b7aa5a753719764ea40e88 851 kind=0
+leaf meta 0 "clojure.lang.ExceptionInfo"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.RuntimeException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "clojure.lang.IExceptionInfo"
+leaf meta 5 "\x02:ctor"
+leaf meta 6 "clo-a182d48061ef8d78"
+leaf meta 7 "clo-bc8a46716ae4805c"
+leaf meta 8 "cons"
+leaf meta 9 "make-arity-fn"
+leaf meta 10 "\x02:methods"
+leaf meta 11 "getData"
+leaf meta 12 "clo-d6e4c18c57a2c8f2"
+leaf meta 13 "toString"
+leaf meta 14 "clo-8663299245886f6f"
+leaf meta 15 "vs.core/rt-kvmap-own"
+leaf meta 16 "vs.interop/register-class!"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,9 +2,10 @@ vs-record 1
 name vs.jit.wasm-builder/-wasm-buffer-set-new
 source src/vs/jit/wasm_builder.vs
 span sha256:53cb33286c6ec7af9ba664395503fadf0836e034828cf8d02dd36ae05aefc798 120
+order 29
 module fn fn.wasm sha256:e614490c114f2a3c1e449f8177be042c3817fca3875772428d6db1c83ae6cdc3 590 kind=1
 leaf fn 0 "vs.jit.wasm-builder/-WBST-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit.wasm-builder/frame-create"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

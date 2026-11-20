@@ -1,5 +1,7 @@
 == fn
 vs-pos 1 relative
-346 2 -6 7 -6 46
-482 2 2 3 2 44
-494 0 0 0 0 0
+341 2 2 18 2 31
+477 2 2 3 2 44 vs.core/strict-equal?
+479 2 -10 5 -10 36
+616 2 2 3 2 44 vs.core/strict-equal?
+1523 0 0 0 0 0

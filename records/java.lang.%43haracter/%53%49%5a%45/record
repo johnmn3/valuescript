@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Character/SIZE
+source src/java/lang/Character.vs
+span sha256:f805b5b4f205d3def593852044f36e66a2a02f29969637f2bc686ff6153d9a09 13
+module value value.wasm sha256:c74752f68a4b3155a2ec1d5f7272cb92a57072447adfdc62122bd33a58d5bcf0 462 kind=2
+leaf value 0 "java.lang.Character/SIZE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

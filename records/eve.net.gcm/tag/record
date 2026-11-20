@@ -1,0 +1,52 @@
+vs-record 1
+name eve.net.gcm/tag
+source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
+span sha256:0a68b9a70ef35c285b2020301eda531e91699809597d63ee9c79da2a0a29ecbc 182
+module meta meta.wasm sha256:2297f8a0d56930bd4c2f1443dae07d461ec469b7c1dfc482aa7ef900b29689b1 775 kind=0
+module fn fn.wasm sha256:b83eb4013bb563626dcc7a854358606d359dad162ce616afc7438006ce6b7cb4 6130 kind=1 arity=70
+leaf meta 0 "eve.net.gcm/tag"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.gcm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tag"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ctr"
+leaf meta 10 "\x01key"
+leaf meta 11 "\x01j0"
+leaf meta 12 "\x01h"
+leaf meta 13 "\x01aad"
+leaf meta 14 "\x01ct"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/char-count"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-mod"
+leaf fn 3 "vec"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "repeat"
+leaf fn 6 "into"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "eve.net.gcm/u64-be"
+leaf fn 9 "eve.net.gcm/ZERO-BLOCK"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "subvec"
+leaf fn 13 "vs.core/num-bxor"
+leaf fn 14 "mapv"
+leaf fn 15 "vs.core/num-quot"
+leaf fn 16 "nth"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "vs.core/num-odd?"
+leaf fn 19 "eve.net.gcm/shift-right-1"
+leaf fn 20 "eve.net.gcm/R-BLOCK"
+leaf fn 21 "vs.core/num-inc"
+inline eve.net.gcm/ghash
+inline eve.net.gcm/pad16
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,24 @@
+vs-record 1
+name eve.net.gcm/ZERO-BLOCK
+source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
+span sha256:04d5b5fbff6d63d4cbc33e199d1571aac1263f0690d309a0c8ef53e1ca37d7fd 46
+module value value.wasm sha256:527ba413e922224332a1d131f7f3b424511ccc32906640c9f3b031b5aebf6690 493 kind=2
+module meta meta.wasm sha256:e6d4547e1259f23a0ea091e5c85c57ebe65aaba06f3bf15d3ff9e0f42c31ea03 692 kind=0
+leaf value 0 "eve.net.gcm/ZERO-BLOCK"
+leaf value 1 "repeat"
+leaf value 2 "vec"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.net.gcm/ZERO-BLOCK"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.gcm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ZERO-BLOCK"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,30 @@
+vs-record 1
+name eve.deftype-proto.macros.registry/field-alignment
+source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
+span sha256:43980d64dcf8f903730b39634dba1f4ec335491f1271dfcc16d358b0eee63a82 180
+module meta meta.wasm sha256:c68ed00f15ce293c8b200f9057859631cf8547c9ce86614072a502c05ecaf690 700 kind=0
+module fn fn.wasm sha256:ae11c7bbe0423612d98536b4ee5931248bff178759023020830a38ee8d5bd8b3 1246 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.macros.registry/field-alignment"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.macros.registry"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01field-alignment"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01type-kw"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:int8"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "\x02:uint8"
+leaf fn 3 "\x02:int16"
+leaf fn 4 "\x02:uint16"
+leaf fn 5 "\x02:int32"
+leaf fn 6 "\x02:uint32"
+leaf fn 7 "\x02:float32"
+leaf fn 8 "\x02:float64"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

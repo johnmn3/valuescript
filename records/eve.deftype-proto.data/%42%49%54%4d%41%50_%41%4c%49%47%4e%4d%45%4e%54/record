@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.data/BITMAP_ALIGNMENT
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:1d86be8cd8ba49abd90cdb5f7eb82f874fc9d504561222afbd4faed2b42f63fa 33
+module value value.wasm sha256:637d32e50614dbf7450f23b67c494f56698c70966b5138da55d35fae4c6aa628 477 kind=2
+module meta meta.wasm sha256:6aabc08bde064058fe39d83c9c6e49e12e18d1f7c174851ff9bc415557a28254 724 kind=0
+leaf value 0 "eve.deftype-proto.data/BITMAP_ALIGNMENT"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/BITMAP_ALIGNMENT"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01BITMAP_ALIGNMENT"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

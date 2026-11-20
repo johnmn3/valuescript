@@ -1,18 +1,36 @@
 vs-record 1
 name vs.core/-c2-get3
 source src/vs/core.vs
-span sha256:d029df94c2df17b4115645f4b49a9cd4cae80eaadfbd55965e5e7d28b69427b1 1364
-module fn fn.wasm sha256:f2f8f6177a8f7a12a841161b534aa3d8d816448dbac559bee43c2bdedc28dff2 3402 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/rt-text?"
-leaf fn 2 "vs.core/rt-hm-get3"
-leaf fn 3 "vs.core/prog-h-ident-key?"
-leaf fn 4 "vs.core/__vs-amContains"
-leaf fn 5 "vs.core/__vs-amGetArm"
-leaf fn 6 "vs.core/hash-map-get-arm"
-leaf fn 7 "vs.core/vector-get-arm"
-leaf fn 8 "vs.core/__vs-setGetArm"
-leaf fn 9 "vs.core/struct-get-arm"
-leaf fn 10 "vs.core/coll-get-rest"
+span sha256:94271b6fba894f05d569d247c9e93cba23536edd750c4b8765a4f49a97ebb3a0 2171
+order 189
+module fn fn.wasm sha256:0771f6fb23c25a08048250f6f2e8c5aa2d46780aecc92184e0962149b042d718 4483 kind=1
+leaf fn 0 "vs.core/line-view?"
+leaf fn 1 "vs.core/line-view-get"
+leaf fn 2 "vs.core/prog-h-tuple?"
+leaf fn 3 "vs.core/rt-num?"
+leaf fn 4 "vs.core/rt-trunc"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "vs.core/rt-seqn"
+leaf fn 7 "less-than"
+leaf fn 8 "vs.core/rt-seqat"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.core/rt-text?"
+leaf fn 11 "vs.core/rt-hm-get3"
+leaf fn 12 "vs.core/prog-h-ident-key?"
+leaf fn 13 "vs.core/__vs-amContains"
+leaf fn 14 "vs.core/__vs-amGetArm"
+leaf fn 15 "vs.core/hash-map-get-arm"
+leaf fn 16 "vs.core/vector-get-arm"
+leaf fn 17 "vs.core/__vs-setGetArm"
+leaf fn 18 "vs.core/flat-map?"
+leaf fn 19 "vs.core/flat-map-get"
+leaf fn 20 "clojure.lang.ILookup"
+leaf fn 21 "valAt"
+leaf fn 22 "vs.core/prog-h-iface-method"
+leaf fn 23 "vs.core/rt-nil?"
+leaf fn 24 "vs.core/struct-get-arm"
+leaf fn 25 "vs.core/rt-call3"
+leaf fn 26 "vs.core/coll-get-rest"
+inline vs.core/tuple-get
 layout value collection
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

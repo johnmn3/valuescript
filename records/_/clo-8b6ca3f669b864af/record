@@ -1,0 +1,14 @@
+vs-record 1
+name clo-8b6ca3f669b864af
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
+order 1010904
+module clo-8b6ca3f669b864af clo-8b6ca3f669b864af.wasm sha256:4a393e4c816cc1391f55248807c0687a9bae96380b8b2d8ba14306bb70e81c5d 464 kind=1 cid=clo-8b6ca3f669b864af capc=1 argc=2 arity=67
+leaf clo-8b6ca3f669b864af 0 "nth"
+leaf clo-8b6ca3f669b864af 1 "eve.net.ed25519/L"
+leaf clo-8b6ca3f669b864af 2 "lookup-value"
+leaf clo-8b6ca3f669b864af 3 "vs.core/num-mul"
+leaf clo-8b6ca3f669b864af 4 "vs.core/num-sub"
+leaf clo-8b6ca3f669b864af 5 "assoc"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Integer/pos-lo
+source src/java/lang/Integer.vs
+span sha256:aa103caa88e5e12f85a10dbe856012d77b226af9364cfe5bbb842a640e9f5f97 23
+module value value.wasm sha256:663808659e8ea875b72c438534eb3eb9133141d0a17d4bc6f66935ee31cdbbb2 466 kind=2
+leaf value 0 "java.lang.Integer/pos-lo"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

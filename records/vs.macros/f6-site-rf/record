@@ -1,0 +1,19 @@
+vs-record 1
+name vs.macros/f6-site-rf
+source src/vs/macros.vs
+span sha256:d0bc7cd67373cd2005ae0cd06fedebfac429931189f4459d10eea22a3b0bf745 900
+order 366
+module fn fn.wasm sha256:f94b8f676107bc287ca28197cd6663e143b02d9ac1a28ca1d7db5720db8d4f01 4707 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "greater-than"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "reduce"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "clojure.core"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "values-equal"
+leaf fn 9 "persistent!"
+inline vs.macros/f6-sym-named?
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

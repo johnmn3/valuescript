@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.UUID/-hex-digits
+source src/java/util/UUID.vs
+span sha256:0c26855021c8e4b30b72465e7d82d3681c9450dcb9c0e2d21fffd9c0bbc6be95 36
+module value value.wasm sha256:7bf94154e731453bb475922f1c15223dcc36a349550feb94d51027e901e80d90 484 kind=2
+leaf value 0 "java.util.UUID/-hex-digits"
+leaf value 1 "0123456789abcdef"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

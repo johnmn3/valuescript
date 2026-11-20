@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.RT/booleanCast
+source src/clojure/lang/RT.vs
+span sha256:6dcdcbb0a90217aa369a6189b1885ff4418309b0c3e8eea6bc38a2722cd3f8cb 52
+order 1007417
+module fn fn.wasm sha256:02aa591cddda70333ec7b049619e25ae9c27c3fe77a2549b4f2bc121f1cdb71e 442 kind=1 arity=65
+leaf fn 0 "boolean?"
+leaf fn 1 "some?"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

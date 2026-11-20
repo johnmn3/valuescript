@@ -1,0 +1,15 @@
+vs-record 1
+name eve.vec/SabVecRoot-type-id
+source vendor/eve/src/eve/vec.cljc
+span sha256:3d0676e093d226ea2c293b963cff20185cbaad0cb4bbb79e39eaab2ef093ef56 42
+module value value.wasm sha256:e624fe5346c2b1aeed17f184f5ccc584e8c31e18200e9c606c9634a1f02aa32f 515 kind=2
+module meta meta.wasm sha256:d027330838ae52cf8a6baddcde602bb3c8df47a0c8c51f2ce33c2da4fe89ef61 491 kind=0
+leaf value 0 "eve.vec/SabVecRoot-type-id"
+leaf value 1 "eve.vec/EveVector-type-id"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.vec/SabVecRoot-type-id"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

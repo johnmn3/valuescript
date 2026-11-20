@@ -1,0 +1,40 @@
+vs-record 1
+name eve.map/collect-all-tree-sab-ptrs
+source vendor/eve/src/eve/map.cljc
+span sha256:f1d196470416543425bae40fe4223b0fa6e2cf5a1ae631eedf631efca016bdb2 897
+module meta meta.wasm sha256:1a3cd59d14e07e1848442fdfa358808bd9e1a893e63481f65d9348d5439e2875 938 kind=0
+module fn fn.wasm sha256:2efa3e6e0ab2ac79b9596a9b8bf9f843dd16f181ffc5390d5a38313fb403a258 1417 kind=1 arity=66
+leaf meta 0 "eve.map/collect-all-tree-sab-ptrs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01collect-all-tree-sab-ptrs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Walk entire HAMT tree and collect all SAB pointer offsets from inline values.\x0a   Returns a set of nested-offset values."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01root-off"
+leaf meta 13 "\x02:tag"
+leaf meta 14 "\x01long"
+leaf meta 15 "zipmap"
+leaf meta 16 "with-meta"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "identity"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "eve.map/NIL_OFFSET"
+leaf fn 3 "lookup-value"
+leaf fn 4 "=="
+leaf fn 5 "vs.core/rt-setof-own"
+leaf fn 6 "transient"
+leaf fn 7 "volatile!"
+leaf fn 8 "clo-fa87353f21570b50"
+leaf fn 9 "deref"
+leaf fn 10 "persistent!"
+leaf fn 11 "vs.core/num-long"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

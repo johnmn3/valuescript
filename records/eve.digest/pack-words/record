@@ -1,0 +1,28 @@
+vs-record 1
+name eve.digest/pack-words
+source vendor/eve/src/eve/digest.cljc
+span sha256:81d90dd56504c45fe41dcc32f54987a4136587a6bd7ba0c3601297aec4899fce 772
+module meta meta.wasm sha256:5e1ae8d96949e38ca3ed1213d0f452a587af0a5a84055280f6af9ca0f3d513da 1181 kind=0
+module fn fn.wasm sha256:9dfbd400578a6d59b002292ede1967311f7cad0cef1849b4c5c321e9975bfe24 419 kind=1 arity=65
+leaf meta 0 "eve.digest/pack-words"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.digest"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pack-words"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "32 digest bytes (unsigned, in order) as 8 i32 words, little-endian.\x0a   Each word is wrapped to a signed i32 (eve.int32/i32): the computed\x0a   digest and the latched read-back must be the SAME values \xe2\x80\x94 a word\x0a   left as an unsigned long never equals its i32 read-back, and a\x0a   digest served from the block would then differ from the digest\x0a   computed in the process that stamped it (the persist probe caught\x0a   exactly that, 2026-10-25)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-82bb2127ee2f9014"
+leaf fn 1 "range"
+leaf fn 2 "mapv"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

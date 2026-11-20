@@ -1,0 +1,25 @@
+vs-record 1
+name eve.deftype-proto.serialize/stored-piece-fn
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:cd5a40f35d6a1c14e9003682e0b5cc1d7bfca1d064c185473d6c50aaa4165c77 46
+module value value.wasm sha256:e76c6b962f20ec2df581a3ae6264281277ee049b5b7a5a1bc6e989d2f89f610d 641 kind=2
+module meta meta.wasm sha256:c61942f53414bce3886f0c6d3e11cfd959e18edcc8251f17ddc67c9de67f0cdd 734 kind=0
+leaf value 0 "eve.deftype-proto.serialize/stored-piece-fn"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-413984bb1c0f2815"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.serialize/stored-piece-fn"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01stored-piece-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

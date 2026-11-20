@@ -2,6 +2,7 @@ vs-record 1
 name vs.reader/inst-literal
 source src/vs/reader.vs
 span sha256:16f7eeb0cf7337d36bef22975f27bf37d044f158dcccf01a92d8ff22dcf52e2f 344
+order 105
 module fn fn.wasm sha256:77ce07b48ea80a5a62137ea56cc3b8a9557d462cc0f43076d6f895bbcf66cf2a 1157 kind=1
 leaf fn 0 "vs.reader/reader-accum-new"
 leaf fn 1 "vs-type"
@@ -15,4 +16,4 @@ leaf fn 8 "vs.core/rt-int-token"
 leaf fn 9 "vs.reader/__vs-makeMap"
 inline vs.reader/inst-long
 layout value
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=6b17a632f77a9664b5b3817ca208e91916ebfcc5472e8dff2ecdf4ac1656009d,ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246,6235484725410fbe12e78ee476acb51aa05f2a902ff58b20d8c43482ba8643d3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

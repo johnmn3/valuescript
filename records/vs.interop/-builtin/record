@@ -1,0 +1,10 @@
+vs-record 1
+name vs.interop/-builtin
+source src/vs/interop.vs
+span sha256:340e51b0221a3bf66dec5c2b61aa13599051a3d97d728cd6f60fabafb2317f46 25
+module value value.wasm sha256:55146cb5f3a601cb0956c160ff3466af903e81e27bb55103f4a7904a5d6b6cd5 485 kind=2
+leaf value 0 "vs.interop/-builtin"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

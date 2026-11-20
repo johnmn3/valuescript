@@ -148,34 +148,6 @@ SPEC_ID bands, 32 zero bytes, before its SHA; v3 hashes the SHA alone). The gold
 once, and are never re-minted again. The *rules* those tests check (two processes agree; three build orders agree; the diff reads ≤ depth+1 nodes) are unchanged
 and must still hold (§2.8).
 
-**A struct** — a fixed-layout deftype instance, one block of `sstruct.vs` (tag `T_SSTRUCT` 0x1A) — has an image of its
-own (lane M struct-defect, 2026-11-16), because its payload names its shape by a slab address and holds alignment gaps
-no builder writes. The image is the type's identity and the fields, and nothing a slab places:
-
-```
-digest(shape)  = SHA-256( [T_SSHAPE 0x1D] ‖ signature )      signature = "<ns>/<Type>|<field>:<code>|…", the registry's key
-image(struct)  = [T_SSTRUCT 0x1A] ‖ digest(shape) ‖ field_0 ‖ field_1 ‖ …        the fields in declaration order:
-                 int32 (code 1) 4 B LE · float64 (2) 8 B IEEE-754 LE · boolean (3) 1 B, 0 | 1 · ref (4) the child's 32-B image
-digest(struct) = SHA-256( image(struct) )
-```
-
-`digest(shape)` is in the shape record's own SHA field from its registration (`sstruct.vs ss_shape_seal`). A struct's
-digest is made ON DEMAND and once: `struct_alloc` leaves the SHA field zero (pending), the first reader of the digest
-— a parent's `slot_store`, a key's `tkr`, a deferred slot's fold — seals the block (`eve.vs _struct_seal_pending`) and
-publishes the digest with its first eight bytes last, by one atomic store, and a field write into a sealed struct
-traps. So a struct no holder ever images is never hashed. Its seal-equality bits are its children's, plus DBL for a
-float64 field holding ±0.0 or a NaN and IDENT for a ref field naming no block (the nil sentinel images as 32 zero
-bytes, the NIL block as its CID); a struct adds no bit of its own. It has NO WIRE FORM yet (`eve_block_image` answers
--1: the block also names its layout and its type's word by process-local values): `vs.tier/write-pages`,
-`vs.merkle/block-pages` and `vs.net.walk` refuse it by name.
-
-**The second declared move.** Before that change nothing sealed a struct: its SHA field stayed zero, a parent's slot
-carried 32 zero bytes and IDENT for it, and so no digest above a struct said anything about the struct — `[(P. 1 2)]`
-and `[(P. 1 3)]` sealed alike (MEASURED at valuescript e62199fce:
-docs/vs-flat-analysis/spikes/struct-defect). Every digest above a struct moved once, at that change, from a value
-that did not determine the content to one that does; no digest of a value that holds no struct moved (the direct
-kernel tests give the same verdict lines on the kernel before and after).
-
 ### 2.7 Retired by v3
 
 Names added to `.vs-retired-surfaces` in the commit that deletes them (never brought back):
@@ -206,10 +178,26 @@ rows the newer surfaces add:
 **The rule.** A change that moves a digest for any reason but §2.6's one re-mint is a defect, and a new surface that
 carries a value adds its `-EQ` row in the change that adds the surface.
 
-**Structs** (§2.6's struct image, 2026-11-16 — the one declared move since the re-mint). The struct surface's rows:
-`kernel_struct_seal.py` (13 rows: the shape's digest, pending, the seal, equal fields, every field kind, float64,
-reference fields, deferred slots and a nested seal, parents, the key, `eve_val_eq`, `struct_set`, the write guard),
-`kernel_flags_ks.py` STRUCT (the same with the keystream off and on), `program_struct_value.py` (`=`, `hash` and the
-map key through the program runtime, the hash the same in a second kernel instance) and `struct_value_test.vs` (the
-language's own). M1, M2, M4 and M7 hold for a value holding a struct from that change on; M6 does not apply while a
-struct has no wire form.
+## 3. U2.2 ledger entries — slab struct layout, seqkind, the persistent scratch (2026-11-07)
+
+*Home (PLAN §8.2 LV-7, settled by lookup + scope check, L-TOOL): U2.2-CHANGES §1e names "eve FORMAT.md", which
+matches no file. The candidates were `eve/doc/unification/FORMAT-DECISIONS.md` and this file. FORMAT-DECISIONS.md
+is the authority for **Eve's on-disk file format** (the coop `.slab`/`.root` files, flat-collection tags, eve-deftype
+type ids); it records no sstruct field codes, no seqkind kinds and no VS slab block layout, so its scope does not
+cover slab struct layout. The entries below are VS slab-format facts, so they live here, in the VS block format's
+normative ledger.*
+
+- **sstruct field code 5 = a 64-bit integer (i64) field**: size 8, align 7 (`-leg-size(5)` = 8 is part of the
+  contract; the typed-literal door refuses field codes 1 (int32) and 3 (boolean) in U2.2, code 5 is the widening
+  arm). The int64 store is checked (`num-long` semantics: throws on out-of-range and on fractional values).
+- **seqkind kind 4 = tuple; kind 5 = line view** — fixed for every consumer (`seqkind`, `seqn`, `seqat`, `cnt`,
+  `pitems`, `eqv_m`, `coll_hash`, `hc_kind`, `wide_of`, `kcanon`→promote). The tuple test is the one row both
+  `seqkind` and `prog-h-tuple?` call.
+- **The tuple body is a struct block layout from +256**: tag 26 at +256, **flags byte at +257** — `0x80|n` uniform
+  (test 0x80 first, n ≤ 127), `0x40` typed, `0` a plain struct. The tuple test reads +257.
+- **The persistent-scratch run header** (F5's `vs.ThreadUnsafePscr` runs, rule 12's per-thread scratch in eve
+  shape): `'FRGN'` at +0 (1313296966), the run count at +4, `'PSCR'` at +8 (1380143952). A run not in exactly
+  this shape is not a run the backstop and the tally agree on.
+- **The line-view typekey is a slab struct, not a frame**: the view is a struct of the type-byte 26 genus with its
+  own shape (LV-0 decided, `vs/bench/runs-2026-11-06/u2/u2.2-plan/LV0-DECISION.md`); the census's typekey-frame
+  assumption (type-byte −1) is superseded. seqkind kind 5 stands.
