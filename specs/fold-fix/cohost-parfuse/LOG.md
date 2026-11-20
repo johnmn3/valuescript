@@ -782,3 +782,37 @@ program_runtime splw) is in no landed pair yet.
   at 99% CPU, 2 GB RSS, before I stopped it (1:58 AM ET). Plain vanilla's warm call (the same route) took 67 s. Open:
   whether that load runs cohost's fold unfused (U1 not arming in the session's load) or over the wrong input (the
   session's argv), measured by the session's rows / a VS_ROW_TRACE run of the session compile.
+
+## 2026-11-20 — adopted on claude/pensive-einstein-3n121g (the cohost-on-VS line); the handoff's open issues
+
+Tree: this lane merged into the cohost-on-VS line (3ea9404a0e); records, corpus, kernel and pair taken from the lane.
+Pair after three records-only landings here: builder 0dd582b0254116e8, core 2046fe62c5658ddd (speed gates 1.01, 1.00).
+cohost: claude/pensive-einstein-3n121g (45b2b36 + the comment trim + the alter-meta! row restored).
+
+- **Issue 1, the compile stall — cause and fix.** `ses-load-now?` ran every value def's init at compile time, so
+  `(def stats (reduce …))` ran the fold in the session. Now a def loads at compile time when its init is a literal, a
+  cell / collection constructor, or its namespace has defined a macro (analyzer.vs, landed 426737fe). MEASURED after:
+  the emitted file's 952 forms load in ~4 min (prelude 3,382 forms ~18 min), no stop at `stats`.
+- **Three more blockers on the way, each fixed:** the reader mapped `#vs/dialect "vs"` to clj (the held-back arm,
+  restored, landed 0dd582b0) — cohost.io's :clj arms were read; compile_session did not hand back `<stem>.names`
+  (vs mesh's thread transform refused the program); a stale vs-embed with no `mesh` subcommand on this box.
+- **One form of cohost_vanilla8.vs does not emit under the session compile:** stock defonce's expansion of
+  `*loaded-libs*` — `(let [v (def …)] (if (.hasRoot v) nil (do (def … (ref (sorted-set))))))` — `E 1 767 4 …
+  vs.jit-wasm/emit-gap`. NOT FIXED. Measured with a copy that spells that one form `(clojure.core/defonce …)`:
+  cohost_vanilla8b.vs, sha f6033890d4ccd152 (the emitter should write it so, or the emitter gap be closed).
+- **THE RESULT: correct, NOT fused.** cohost_vanilla8b.vs through cp6/mesh-run.sh (vs mesh, cold, VS_MESH_FOLD=0),
+  warm call (compile + first run) 1,278 s, hash 9259dd6c5f124c92 = cfast's:
+  v500k 1 worker: 1,047,695 / 1,018,133 / 1,079,657 ms — best 1,018,133, median 1,047,695 (N=3), load 1.07–1.15,
+  fold-ms 1,014,077–1,075,793, every hash equal;
+  v500k 4 workers: 980,152 and 1,084,152 ms (N=2, load 1.00–1.15) before the job's two-hour bound; m5 not run.
+  Plain vanilla's bar on CP7 is 38 ms: the cohost program's fold is ~27,000x slower. `MAIN rows 500000 slurp-ms 135
+  split-ms 1050 fold-ms 1043525 format-ms 998`; no F1-OFF / RUNG line surfaces through vs mesh's compile. Why U1
+  does not arm for this program is not diagnosed.
+- **Issue 2:** alter-meta! and alter-var-root as VALUES past three args now reach their any-count rows (core.vs kinds
+  25 / 26, landed 0dd582b0): `(let [f alter-meta!] (f v assoc :c 3))` answers. The row is back in
+  hosts/vs_core_fns.vs. The boot's error count with it restored: not re-measured (boot5.wasm not rebuilt).
+- **Issue 3:** lane history trimmed from the four cohost comments.
+- **Issue 4:** re-matches, re-matcher + re-find / re-groups, replace-first (string, regex with $1, fn) — VS 0dd582b0
+  and JVM Clojure 1.12.0 print the same vector (/home/user/work/pf/rx/rx.clj).
+- **Issue 5:** not fixed. Compiler files take the file mint (VS_DECOMMISSIONED_FLOW=1), as all three landings here did.
+- **Issue 6:** reader_cond_vs_feature_test passes on 0dd582b0; struct_value_test still fails 1 of 119 — OPEN.
