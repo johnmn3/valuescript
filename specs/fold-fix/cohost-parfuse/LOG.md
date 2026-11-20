@@ -965,3 +965,11 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   `(catch Throwable e …)` does not catch (the record script's try let it through; eval-str answered nil, 775 events,
   one module). Fix on cohost's side: shim -resetMeta keeps no metadata on a :vs namespace (a run-time alter-var-root
   could not reach it: the boot's dispatchers hold the fn). boot15 building with it (3:43 PM ET).
+
+### 4:01–4:10 PM ET — boot15: the shim fix works; the namespace-metadata write is the loader's too
+- boot15 (cohost c23f617: shim -resetMeta keeps no metadata on a :vs namespace): `(eval-str "(ns zz-probe)")` loads, and
+  `(cohost.shim/-resetMeta (find-ns 'user) {:a 1})` answers. The vanilla program still stops with "reset-meta!: not a
+  reference": its `(:require [clojure.string :as str])` boots stock string.clj, whose ns form carries :doc / :author,
+  and cohost.boot ns! writes them with `(host/try-all (fn [] (alter-meta! (the-ns …) merge ns-meta)))` — VS's
+  alter-meta! refuses the namespace and throws a bare string the try-all does not catch. Fix (cohost boot.cljc ns!):
+  :vs writes no namespace metadata. boot16 building (4:10 PM ET).
