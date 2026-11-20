@@ -1,19 +1,21 @@
 == fn
 vs-pos 1 relative
-341 2 2 7 2 27 vs.jit-wasm/w5-rung-frame?
-446 2 4 7 4 104 and
+341 2 -75 7 -75 16
+355 2 2 7 2 27 vs.jit-wasm/w5-rung-frame?
+446 2 2 3 5 11
 448 2 3 14 3 31 vs.jit-wasm/w5-rung-op
 617 2 3 5 4 105
 619 2 4 12 4 22
 632 2 4 7 4 104 and
 718 2 4 23 4 33
 731 2 4 7 4 104 and
-817 2 4 37 4 56 vs.jit-wasm/ir-call-argc
+817 2 -78 21 -78 30
+831 2 4 37 4 56 vs.jit-wasm/ir-call-argc
 987 2 4 34 4 59
 998 2 4 7 4 104 and
 1084 2 4 75 4 92 vs.jit-wasm/call-arg
 1141 2 4 63 4 97
 1150 2 4 60 4 103
 1162 2 4 7 4 104 and
-1174 2 4 7 4 104 and
+1174 2 2 3 5 11
 1180 0 0 0 0 0

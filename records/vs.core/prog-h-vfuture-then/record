@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-vfuture-then
 source src/vs/core.vs
 span sha256:bb63293714d707d53a910a944d6a31a3621a59be810b01e07c56aca6568c83ac 264
-order 214
+order 21
 module fn fn.wasm sha256:66adf28cca6c9564e7ba4c0c606c75470f4f2ffb5fa1f9a7a7fcfa6ea0fd949f 425 kind=1
 module clo-0a342a94fd9cab2b clo-0a342a94fd9cab2b.wasm sha256:9a57323edbe93c4546ba9f8566bddf18d09a734b55646862b5b13462636c45be 519 kind=1 cid=clo-0a342a94fd9cab2b capc=2 argc=0
 leaf fn 0 "clo-0a342a94fd9cab2b"
@@ -11,4 +11,4 @@ leaf clo-0a342a94fd9cab2b 0 "vs.core/prog-h-future-deref"
 leaf clo-0a342a94fd9cab2b 1 "vs.core/rt-call1"
 leaf clo-0a342a94fd9cab2b 2 "vs.core/prog-h-vfuture?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-set--select
 source src/vs/core.vs
 span sha256:99e8afd65001c3c7219d32eb70f4304e0c46a5f37f98461b0315caacdae2e3e7 231
-order 2316
+order 914
 module fn fn.wasm sha256:44ddc071aaec6239f32529c5e2c3ce459068c1667688694ba53e7fd458bd76fe 1549 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
@@ -27,4 +27,4 @@ leaf fn 19 "throw-error"
 leaf fn 20 "vs.core/rt-call2"
 inline vs.core/prog--disj--2
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

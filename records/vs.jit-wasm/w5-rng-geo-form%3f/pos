@@ -2,38 +2,35 @@
 vs-pos 1 relative
 341 2 2 11 2 26
 389 2 2 8 2 38
-406 2 2 3 6 54 and
-492 2 -4 7 0 13 vs.jit-wasm/w5-rung-op
+406 2 -3 9 -1 27
+492 2 -13 33 -13 56 vs.jit-wasm/w5-rung-op
 661 2 2 39 2 59
-672 2 2 3 6 54 and
-674 2 -22 87 -22 105
-756 2 2 3 6 54 and
+672 2 -3 9 -1 27
 758 2 2 63 2 79 vs.jit-wasm/ir-call-argc
 928 2 2 60 2 82
-939 2 2 3 6 54 and
-941 2 -4 11 -4 19
-1023 2 2 3 6 54 and
-1025 2 -24 99 -24 117 vs.jit-wasm/call-arg
-1082 2 -25 21 -25 38 vs.jit-wasm/w5-rung-op
-1098 2 -24 99 -24 117 vs.jit-wasm/call-arg
-1155 2 -25 21 -25 38 vs.jit-wasm/w5-rung-op
-1167 2 -24 99 -24 117 vs.jit-wasm/call-arg
-1224 2 -25 21 -25 38 vs.jit-wasm/w5-rung-op
-1231 2 -24 99 -24 117 vs.jit-wasm/call-arg
-1288 2 -25 21 -25 38 vs.jit-wasm/w5-rung-op
+939 2 -3 9 -1 27
+941 2 -12 33 -12 56 and
+1025 2 3 33 3 47 vs.jit-wasm/call-arg
+1082 2 3 20 3 48
+1098 2 3 33 3 47 vs.jit-wasm/call-arg
+1155 2 3 20 3 48
+1167 2 3 33 3 47 vs.jit-wasm/call-arg
+1224 2 3 20 3 48
+1231 2 3 33 3 47 vs.jit-wasm/call-arg
+1288 2 3 20 3 48
 1293 2 3 17 3 60
 1310 2 3 12 4 52 and
 1396 2 3 79 3 93 vs.jit-wasm/call-arg
 1453 2 3 64 3 94 vs.jit-wasm/ir-local-slot
 1469 2 3 61 3 100
 1478 2 3 12 4 52 and
-1480 2 -16 21 -16 49 or
-1564 2 -3 37 -3 57 vs.jit-wasm/call-arg
+1564 2 4 32 4 46 vs.jit-wasm/call-arg
 1621 2 4 20 4 47 vs.jit-wasm/w5-rng-lit
-2131 2 -14 27 -10 43 cond
-2142 2 -16 21 -16 49 or
-2146 2 3 12 4 52 and
+2131 2 4 17 4 51
+2142 2 3 12 4 52 and
 2150 2 3 8 6 53 or
+2152 2 3 12 4 52 and
+2234 2 3 8 6 53 or
 2239 2 5 33 5 47 vs.jit-wasm/call-arg
 2296 2 5 20 5 48
 2312 2 5 33 5 47 vs.jit-wasm/call-arg
@@ -48,12 +45,11 @@ vs-pos 1 relative
 2667 2 5 64 5 94 vs.jit-wasm/ir-local-slot
 2683 2 5 61 5 100
 2692 2 5 12 6 52 and
-2694 2 -24 33 -24 64
-2776 2 5 12 6 52 and
-2778 2 -24 65 -24 92 vs.jit-wasm/call-arg
+2778 2 6 32 6 46 vs.jit-wasm/call-arg
 2835 2 6 20 6 47 vs.jit-wasm/w5-rng-lit
 3345 2 6 17 6 51
 3356 2 5 12 6 52 and
 3364 2 3 8 6 53 or
-3365 2 2 3 6 54 and
+3365 2 -12 33 -12 56 and
+3369 2 -3 9 -1 27
 3377 0 0 0 0 0

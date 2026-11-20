@@ -3,7 +3,7 @@ name vs.jit-wasm/wclo-apply-module-for
 source src/vs/jit_wasm.vs
 span sha256:6697d14b743ec3dc30398e1c8f22586097f3c493f18880aa1862e2978a43a64d 2672
 order 178
-module fn fn.wasm sha256:64412dd7bc6e15584e152c4476fc2e8f60b5e5b75b376c7ec5ed380256cba8d5 6937 kind=1
+module fn fn.wasm sha256:18f0429fff21bc6e80e3a5c411cc36c0f6922c1aeafd94a925a0c4eaf42f13d5 6914 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "args"
@@ -54,4 +54,4 @@ inline vs.jit-wasm/wclo-ho-ptypes
 inline vs.jit-wasm/wclo-param-env
 inline vs.jit-wasm/wclo-uniform-functypes
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

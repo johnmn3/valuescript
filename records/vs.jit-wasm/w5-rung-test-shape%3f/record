@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-rung-test-shape?
 source src/vs/jit_wasm.vs
 span sha256:8dcaabc2096ecf7634e4c7376ce105af250bfe02b28796e999ce1c680394a7ff 1175
 order 335
-module fn fn.wasm sha256:9ed7c3c4d56249f169b5e22bd20b76143c6070ac70166bdb09c4297df3da84c3 3290 kind=1
+module fn fn.wasm sha256:d0fc5cff4457ec07fcf23d8a4639c754232e94824ada624252f511e82aef5e94 3290 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -21,4 +21,4 @@ inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-rung-op
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--ref-min-history--2
 source src/vs/core.vs
 span sha256:7aca1d104f9cabc32ebd13ceb7fc3d87f1461c0fbe0bbbc67cfdac1dc965a159 66
-order 1580
+order 573
 module fn fn.wasm sha256:facbc98c0b687443ea294782d1ea30f87144ffa39776367bf1981adca0959b21 835 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
@@ -15,4 +15,4 @@ leaf fn 7 "min"
 leaf fn 8 "vs.core/prog-h-atom-meta-assoc!"
 inline vs.core/prog-h-ref-hist!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

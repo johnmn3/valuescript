@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-tree-walk
 source src/vs/core.vs
 span sha256:10b84321d1767a309a03a078b037caa38b618b3adc4f0d436493e8cfa790879a 291
-order 2039
+order 823
 module fn fn.wasm sha256:a63d37580847db47ebd97d1056d73520fa786aba85f5c8708d1e841603743de6 417 kind=1
 module clo-2e95d62c4c7b6027 clo-2e95d62c4c7b6027.wasm sha256:febac82668aa07c461348a403b95c3390a563d941ecb797ef84ecc17e4a56a06 890 kind=1 cid=clo-2e95d62c4c7b6027 capc=3 argc=0
 module clo-1d4647c78601e86f clo-1d4647c78601e86f.wasm sha256:a07be81da764ec812edb15962c6234629a4ea2244b0775e5c2ddcbccd3254f4a 359 kind=1 cid=clo-1d4647c78601e86f capc=2 argc=1
@@ -19,4 +19,4 @@ leaf clo-1d4647c78601e86f 0 "vs.core/prog-h-tree-walk"
 inline vs.core/lazy-cell
 inline vs.core/prog--mapcat--2
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

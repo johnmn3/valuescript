@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-emit-typed-node
 source src/vs/jit_wasm.vs
 span sha256:3ac60731903cf7a11f4ebc8d4696388ed62a517f7275718621c8341a69571a00 10354
 order 532
-module fn fn.wasm sha256:bf0009c0c32451413b4c78f857448939801c1fbdf2a07fcf33e0e8f854670665 7061 kind=1
+module fn fn.wasm sha256:2f6d429891a588db9a3e1a87f67f74d449221f79e6fc0035b3503a52fdafabc9 7157 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/host-abi"
 leaf fn 2 "vs.jit-wasm/w6-string-literal?"
@@ -66,4 +66,4 @@ inline vs.jit-wasm/w5-getvar-fi
 inline vs.jit-wasm/w5-rung-type?
 inline vs.jit-wasm/w5-uni-env?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

@@ -24,6 +24,7 @@ vs-pos 1 relative
 1140 2 7 90 7 107 vs.jit-wasm/call-arg
 1197 2 7 71 7 108 vs.jit-wasm/w5-field-code-ok?
 1898 2 7 11 8 84 and
+1900 2 0 7 0 25 vs.jit-wasm/w5-lit-i32?
 1984 2 8 32 8 49 vs.jit-wasm/call-arg
 2041 2 8 19 8 50
 2057 2 8 32 8 49 vs.jit-wasm/call-arg
@@ -33,10 +34,11 @@ vs-pos 1 relative
 2190 2 8 32 8 49 vs.jit-wasm/call-arg
 2247 2 8 19 8 50
 2252 2 8 16 8 62
-2269 2 7 11 8 84 and
+2269 2 0 7 0 25 vs.jit-wasm/w5-lit-i32?
 2355 2 8 67 8 80
 2364 2 8 63 8 83
-2375 2 7 11 8 84 and
+2375 2 0 7 0 25 vs.jit-wasm/w5-lit-i32?
+2383 2 7 11 8 84 and
 2391 2 5 7 13 21 cond
 2392 2 9 9 9 35
 2486 2 5 7 13 21 cond
@@ -78,13 +80,9 @@ vs-pos 1 relative
 5280 2 12 19 12 50
 5285 2 12 16 12 62
 5302 2 10 11 12 84 and
-5304 2 0 7 0 25 vs.jit-wasm/w5-lit-i32?
 5388 2 12 67 12 80
 5397 2 12 63 12 83
-5408 2 0 7 0 25 vs.jit-wasm/w5-lit-i32?
-5412 2 10 11 12 84 and
+5408 2 10 11 12 84 and
 5432 2 5 7 13 21 cond
-5433 2 0 7 0 25 vs.jit-wasm/w5-lit-i32?
-5437 2 5 7 13 21 cond
 5439 2 2 3 13 23
 5440 0 0 0 0 0

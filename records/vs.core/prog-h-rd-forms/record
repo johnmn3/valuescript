@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-rd-forms
 source src/vs/core.vs
 span sha256:a3e597390a5532713d764882aa36e959ac12b6b78e9536075f2b479fac14bff6 229
-order 2825
+order 1162
 module fn fn.wasm sha256:b02a6731a65cc93c0ea3259542bb33fe283e656278400bedb8555ac0cf67fa24 528 kind=1
 module clo-4249c6c3aa76cde6 clo-4249c6c3aa76cde6.wasm sha256:0bc0f45b49e0c04dd7ac4b4b250ebf76b106f7c239f84f2acfed9f718f2554a0 374 kind=1 cid=clo-4249c6c3aa76cde6 capc=1 argc=0
 module clo-6ce51bc2ec384b92 clo-6ce51bc2ec384b92.wasm sha256:9f95328a8bd54d48869a2c315d887844441a2f1a33a7bd0576cff746e197c270 375 kind=1 cid=clo-6ce51bc2ec384b92 capc=0 argc=0
@@ -14,4 +14,4 @@ leaf fn 4 "vs.core/prog--try-runtime"
 leaf clo-4249c6c3aa76cde6 0 "vs.reader/read-string-all"
 leaf clo-6ce51bc2ec384b92 0 "vs.reader/set-read-mode!"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

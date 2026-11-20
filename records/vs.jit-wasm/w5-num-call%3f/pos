@@ -4,7 +4,7 @@ vs-pos 1 relative
 350 2 2 3 6 58
 352 2 2 39 2 58 vs.jit-wasm/ir-call-argc
 522 2 2 3 6 58
-524 2 -16 67 -16 85
+524 2 3 14 3 25
 537 2 3 9 3 41 and
 623 2 3 26 3 40 vs.jit-wasm/w5-arith?
 845 2 3 9 3 41 and
@@ -19,6 +19,8 @@ vs-pos 1 relative
 1243 2 5 26 5 42 vs.jit-wasm/w5-bitwise?
 1881 2 5 9 5 43 and
 1885 2 3 5 6 57 or
+1887 2 5 9 5 43 and
+1969 2 3 5 6 57 or
 1974 2 6 14 6 24
 1987 2 6 9 6 56 and
 2073 2 6 29 6 41

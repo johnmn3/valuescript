@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-rng-narrow-one
 source src/vs/jit_wasm.vs
 span sha256:c85adaafc77edb8cf89c9146318322c9bf6afe07baf972281cfbda20254fddd6 779
 order 430
-module fn fn.wasm sha256:cc4f12c4c3f97506382a0cfbd77f4017b5ecb40586ef2855fcbdecb192bc7669 6490 kind=1
+module fn fn.wasm sha256:beeed06faca5b17aa30ded7cdc4e09f8c4150846018109d2e30c2210a3af8e95 6490 kind=1
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "vs.jit-wasm/w5-env-get"
 leaf fn 2 "values-equal"
@@ -15,4 +15,4 @@ inline vs.jit-wasm/w5-rng-max
 inline vs.jit-wasm/w5-rng-min
 inline vs.jit-wasm/w5-rng-mk
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

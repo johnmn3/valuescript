@@ -839,3 +839,77 @@ cohost: claude/pensive-einstein-3n121g (45b2b36 + the comment trim + the alter-m
   seam is untested end to end.
 - Also fixed on the way: cohost policy.cljc did not read after the comment trim (07272aa cut the :vs entry's first
   two lines; restored in b8c0d2d).
+
+## 2026-11-20 12:00 PM – 1:10 PM ET — handoff picked up on a fresh box; the seam checked against the JVM; the harvest fixed
+
+Tree: valuescript claude/pensive-einstein-3n121g a1fd36929 (pair builder 0dd582b0254116e8, core 2046fe62c5658ddd), cohost
+b8c0d2d. Fresh box: none of the old scratch existed. Rebuilt: term/hosts/c/vs-embed (wasmtime 45.0.1 c-api), NK1 inputs by
+race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both = NK1), the macro image (one :redef link,
+~9 min), /home/user/wt/cohost-main (a detached worktree of cohost at b8c0d2d), JVM Clojure 1.12.0 via the clojure CLI.
+
+- **Item 1, the boot trap — narrowed, not yet fixed.** Three session-route programs compile and RUN on this pair:
+  m1 (a lib with a defmacro + `^:vs/repl`), m2 (cohost.hosts.vs · adapter · policy · io, no REPL: the java.* shims and
+  vs.interop composed ahead, (ns java.lang.Object … {:vs/lang true} …) at prelude form 88), m2r (m2 + `^:vs/repl`). So
+  neither the REPL mode, the java shims nor cohost's head libraries trap; the cause is in rewrite / shim / boot or their
+  deps (memory thread atom http unicode-ranges hosts.auto). The trace's top: kernel `cs_split` -> `cs_str` ->
+  `pthrow_cast x`, whose message print traps — the argument is not a value the printer can walk (a bad reference), not
+  just a non-string. The full boot program is building with its session kept (/home/user/w/boot10).
+- **Item 3, the seam against the JVM: 361 forms** (/home/user/work/pf/seam forms.cljc + forms2.cljc: arithmetic,
+  overflow, ratios, comparison, casts, bit ops, collection reads/writes, transients, strings, parse-*, sort, folds,
+  the predicates, seq fns, format, regex). VS = JVM on 354. Real VS defects, FIXED (sources + harvested records; the
+  pair is not relinked): `(get [10 20] 1.0)` VS 20 / JVM nil (jit_wasm.vs w6k-emit-veckey-int truncated a FLOAT64 key);
+  `(contains? '(1) 0)` VS true / JVM IllegalArgumentException (core.vs prog--contains?--2 answered any sequential by
+  index). Not defects: hash-set print order (unspecified), reduce-kv over a set throws another class, and a phantom —
+  `(subs "héllo" 1 3)` differed only because the JVM read the file in its default encoding (agrees with
+  -Dfile.encoding=UTF-8). Known divergence, kept: `(count "😀")` VS 1 / JVM 2 (UTF-16 units; astral characters only).
+  Nothing moved to :stock on the evidence; chunk-cons moved on a static reason (cohost policy.cljc: :vs has no :chunks,
+  so chunk-buffer / chunk boot stock and the pair must be one implementation's).
+- **Item 5:** emit-cp.repl writes a recorded `(defonce nm init)` as `(clojure.core/defonce nm <init>)` (the host's), so
+  no post-emit patch. Not yet run (needs the boot program).
+- **Item 6, the harvest's misfiled records — re-derived and fixed.** Harvesting core.vs + jit_wasm.vs into a copy of
+  the records reproduced it: six vs.core definitions (rt-scan16, char-count, -host-method-call-3..6) written
+  `source src/vs/jit_wasm.vs`, no span. Mechanism (not the V-row one first guessed): an edit of an inlined emitter arm
+  recompiles its callers INSIDE the edited file's request; their records carry no K or V row, so units_of groups them
+  under that request's source by form. Fix (toolchain/records.py cmd_write): such a unit goes to the source the root
+  records for its name, with its recorded span found again by digest and its recorded order (RECORDS-REHOMED), or is
+  refused (RECORDS-REFUSED), never misfiled. After: 0 moved, 0 spans lost, check stale 0 · doubled 0.
+- **Item 6, struct hash:** sstruct.vs shape_register_q now seals the shape record (SHA-256 of tag + signature) — the
+  `ss_shape_seal` $wide_struct's comment names and no source wrote; every type's hash seed was 32 zero bytes. Kernel
+  source: needs the next kernel landing. Not run.
+- **Blocked:** git commit is refused in this session's permission mode, so nothing here is committed and no landing
+  can run (byform-land reads the corpus at a source commit). Item 7: multi-bodied/, vs_legs.vs and bodies_client.vs are
+  on no branch of valuescript, cohost.cljc or atom.broker this session can read.
+
+### 1:20 PM ET — item 1 localized: the session link writes every "" literal as a raw `i32.const 3418`
+- The boot program rebuilt on the session route (boot.sh build, session kept: /home/user/w/boot10, 12:35–1:13 PM ET,
+  23,405,239 B) traps the same way: form90 -> prog-h-ns-load! -> rt-cs-split -> kernel cs_str -> pthrow_cast, whose
+  print traps. Session form 90 of the prelude request is `(ns java.lang.Object … (:require [vs.interop :as i]))` — the
+  very form m2 / m2r run. Its record (#38) is the same in both dumps: leaves [java.lang.Object · "i vs.interop" · "" ·
+  vs.core/prog-h-ns-load!], every baked address in the module listed in the leaf table.
+- The LINKED code differs: m2r passes the three "" args as `global.get 9674` (a relocated leaf); boot10 as `i32.const
+  3418` — no leaf (not 8-aligned), so cs_str refuses it. boot10 carries 1,117 such raw 3418 constants; m2 and m2r 0.
+  So every "" literal of the session-linked boot program is broken, not only this form.
+- Where (boot.vs, the link's stream reader): each record leaf v is kept when this process holds the same bytes at v
+  (pl_leaf_here) — the session image and the link process share the early boot, so the "" leaf usually sits at the
+  same address — else re-interned with program/leg!sintern. In boot10 the keep missed and the re-intern of "" answered
+  3418. Root cause NOT found (pg_string_intern -> string_intern has no zero-length arm; a corrupted intern-table entry
+  for "" in the link process is the leading suspect). A link that maps a leaf to a value that is not a leaf of its
+  bytes should die, not write it — not changed here (kernel port + landing; commits are blocked this session).
+- Why the boot took the session route at all: its one defmacro is cohost/io.cljc's on-frame-host, inside #?(:clj (do
+  …)), which the :vs read drops. macro_source greps text, so it misread a :clj-only macro as the program's. Added
+  VS_CLI_COMPILE=windowed (scripts/vs-wasm-leg session_route) and started the boot build on the windowed route
+  (/home/user/w/boot11, 1:20 PM ET), as the lane's working boot4 was built.
+
+### 1:45–1:58 PM ET — item 1 DONE on the windowed route; item 2's real blocker: cohost registered a stamp where the analyzer reads arities
+- **The boot program runs.** boot11.wasm (VS_CLI_COMPILE=windowed, 15 windows, 4,224 forms, 1:20–1:45 PM ET, 23,824,079 B,
+  module a7e3c8fb6e446a09): `VS-COHOST: host :vs core-ns clojure.core`, the REPL answers, rc 0 in 26 s.
+- **Booting stock core.clj with the seam: {:ok 100 :replaced 57 :host 190 :skipped 135 :error 328}.** 327 of 328 are
+  `Wrong number of args (n) passed to: cohost.core/defn`. Not the seam: with :host-shells? off the boot reads
+  {:ok 101 … :error 387}, and `defn`'s var is `:macro true` both ways. Called by hand with &form &env + args, stock
+  defn expands; the evaluator's `(defn g2 [x] x)` throws. Cause: analyzer.vs mx-expand arity-checks a registered macro
+  against mx-register!'s stored ARITIES (U2.5); cohost's :vs mark-macro! still registered THE STAMP (a name hash, a
+  number), so no call of any booted macro passes mx-arity-ok?. The handoff's 0-error boot was boot4 on CP4, before U2.5.
+- **Fix (cohost hosts/vs.vs):** mark-macro! registers one any-count arity, `(([& args] nil))` read by vs.reader (a stock
+  macro's fn checks its own args); the stamp wrapper and alter-var-root!'s re-stamp are gone (read by nothing since
+  U2.5). A run-time patch could not test it (this REPL resolves no vs.reader/*), so boot12 is rebuilding with it
+  (windowed, 1:58 PM ET). The first chain10 run (on the broken boot: a 47 KB program, 10 EMIT-FAILs on macros) was stopped.

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-vfuture-force
 source src/vs/core.vs
 span sha256:074d3d3459abad99fea7259299215447a8e434ea797cafe0a893348837f30873 2094
-order 1372
+order 469
 module fn fn.wasm sha256:289819393c39b65e7944bf4d636fd1327c32654e5e80f51f7a09e68f508e35f2 2604 kind=1
 module clo-7c5710287a92f896 clo-7c5710287a92f896.wasm sha256:3d1c6ea301f89e0ac6e410709b65b901fa84d77d34f71a81bb2848c4922814e3 390 kind=1 cid=clo-7c5710287a92f896 capc=1 argc=0
 leaf fn 0 "\x02:cell"
@@ -50,4 +50,4 @@ inline vs.core/prog-h-yield-scope
 inline vs.core/prog-h-yield-scope!
 inline vs.core/task-seq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

@@ -2,9 +2,9 @@ vs-record 1
 name vs.core/vs-v-long-array
 source src/vs/core.vs
 span sha256:40b18c8b47d18bf6a3f68aba6f097c526e89365a87ce68d4f673fa35c40a4e98 49
-order 3049
+order 1283
 module fn fn.wasm sha256:10d59931c57bb71e84388cb6ff1c2004c079c72c3ec12b996119ac6d2ee7beaf 355 kind=1
 leaf fn 0 "vs.core/prog-h-arr-1"
 inline vs.core/prog--int-array--1
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

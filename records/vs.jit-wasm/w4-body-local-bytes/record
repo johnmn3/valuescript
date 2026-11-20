@@ -3,11 +3,11 @@ name vs.jit-wasm/w4-body-local-bytes
 source src/vs/jit_wasm.vs
 span sha256:64ca999b5c570cc1361afbbdc8d4f34ed52c653b85de788b028f578d87376ee2 390
 order 158
-module fn fn.wasm sha256:2fdf510472abfe1a147ef0eebccc223ccc6e0852e89915f760601ca51e28466d 1029 kind=1
+module fn fn.wasm sha256:564656efcbdd11d376b7dd2196b527596d99a54f811d72e45f73ac52b1b8eb27 1046 kind=1
 leaf fn 0 "vs.jit-wasm/-vcount"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/-vnth"
 leaf fn 3 "vs.jit-wasm/w5-pairs-get"
 leaf fn 4 "vs.jit-wasm/-vconj"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

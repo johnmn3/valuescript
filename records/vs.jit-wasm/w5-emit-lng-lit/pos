@@ -4,17 +4,17 @@ vs-pos 1 relative
 329 2 2 53 2 70 vs.jit-wasm/call-arg
 386 2 2 41 2 71 vs.jit-wasm/ir-lit-int
 402 2 2 3 2 72
-409 2 -2 73 -2 88 vs.jit-wasm/w5-op
+409 0 0 0 0 0
 410 2 2 73 2 88 vs.jit-wasm/w5-op
-424 2 -2 73 -2 88 vs.jit-wasm/w5-op
+424 0 0 0 0 0
 454 2 3 24 3 39 vs.jit-wasm/w5-op
-468 2 -2 73 -2 88 vs.jit-wasm/w5-op
+468 0 0 0 0 0
 469 2 4 3 4 72
-471 2 4 53 4 70 vs.jit-wasm/call-arg
+471 2 -4 3 -4 72 vs.jit-wasm/call-arg
 528 2 4 41 4 71 vs.jit-wasm/ir-lit-int
 544 2 4 3 4 72
-551 2 -2 73 -2 88 vs.jit-wasm/w5-op
+551 2 -4 53 -4 70 vs.jit-wasm/call-arg
 552 2 4 73 4 88 vs.jit-wasm/w5-op
-566 2 -2 73 -2 88 vs.jit-wasm/w5-op
-567 2 5 3 5 18 vs.jit-wasm/w5-op
+566 0 0 0 0 0
+567 2 -16 57 -16 72 vs.jit-wasm/w5-op
 581 0 0 0 0 0

@@ -153,6 +153,18 @@
              (wasm/br nxt)))
          (wasm/when (wasm/rem-u off 8) (wasm/set! off (wasm/+ off (wasm/- 8 (wasm/rem-u off 8)))))
          (wasm/i32-store (wasm/+ rec (wasm/global-get SS_REC_STRIDE)) off :memory data)
+         ;; THE SHAPE SEAL (ss_shape_seal): the record's digest is SHA-256 of its tag byte and its signature, written into
+         ;; its SHA field before the swap publishes it — the same bytes in every process for one type, apart for two types
+         ;; of one field list (the signature leads with the qualified name). program_runtime.vs $wide_struct seeds a
+         ;; struct's hash with these bytes. MEASURED before (struct_value_test, 2026-11-20): init_block_extcid's SHA field
+         ;; was never written, every shape's seed 32 zero bytes, and (hash (P. 1 2)) = (hash (P2. 1 2)). sha256's own
+         ;; state under its lock, as eve.vs _val_canon_sha: nothing allocated.
+         (sha_workspace_lock)
+         (sha256_stream_init (wasm/global-get SHA_PAD_BASE))
+         (sha256_stream_update (wasm/global-get SHA_PAD_BASE) (wasm/+ rec 256) 1)
+         (sha256_stream_update (wasm/global-get SHA_PAD_BASE) sig_off sig_len)
+         (sha256_stream_final (wasm/global-get SHA_PAD_BASE) (wasm/+ rec (wasm/global-get EXTCID_SHA_OFF)))
+         (sha_workspace_unlock)
          ;; register: registry[sig] = rec (value = 4 bytes holding rec), one swap of the registry's atom
          (wasm/set! a (ss_registry))
          (wasm/when (wasm/< a 0) (wasm/return a))

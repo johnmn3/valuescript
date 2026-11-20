@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 341 2 2 24 2 46
-355 2 -4 3 -3 66 vs.jit-wasm/-u5-strget
+355 2 2 12 2 47 vs.jit-wasm/-u5-strget
 511 2 2 3 3 60
 513 2 3 9 3 18
 650 2 3 5 3 59

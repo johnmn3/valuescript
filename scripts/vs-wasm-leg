@@ -2582,6 +2582,12 @@ macro_source() {
   return 1
 }
 session_route() {
+  # VS_CLI_COMPILE=windowed: the windowed compile whatever macro_source reads. macro_source greps a `(defmacro` FORM with
+  # no reader-conditional arms in view, so a defmacro inside an arm the file's read drops still sends the source here.
+  # MEASURED (2026-11-20, the cohost boot program): its one defmacro is cohost/io.cljc's on-frame-host, inside
+  # #?(:clj (do …)) — read as :vs (VS_HOST_ROOTS) the program defines no macro, yet it took THE SESSION, whose link
+  # wrote every "" literal as a raw `i32.const 3418` (1,117 sites; m2 / m2r, the same libraries' head, 0) and trapped at start.
+  [ "${VS_CLI_COMPILE:-}" = windowed ] && return 1
   [ "${VS_CLI_HOST:-}" = embed ] && [ "${VS_CLI_COMPILE:-}" = session ] && return 0
   [ -n "${VS_EVE_STREAM_SESSION:-}" ] && [ -n "${VS_EVE_STREAM_USE:-}" ] && return 0   # an eve macro expanded (eve_stream_decide)
   macro_source "$1"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--subseq--3
 source src/vs/core.vs
 span sha256:bed93c32ca9d0bb40e97d5604488da389ba4898f24346a3fd870e7c3a216b0b0 218
-order 2954
+order 1234
 module fn fn.wasm sha256:dbd33d3097ccb441139a6122508ee8ccfe008101d88d7d4d15b65e94d9f34799 1671 kind=1
 module clo-b0a0c72591bcde53 clo-b0a0c72591bcde53.wasm sha256:b9a22338f0862437721b6f14f008175d70cf92b576c9f7464095ee5426bdcbb4 569 kind=1 cid=clo-b0a0c72591bcde53 capc=3 argc=1
 leaf fn 0 "vs.core/rt-call2"
@@ -37,4 +37,4 @@ inline vs.core/prog-h-sc-head
 inline vs.core/prog-h-sc-in?
 inline vs.core/prog-h-sc-up?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

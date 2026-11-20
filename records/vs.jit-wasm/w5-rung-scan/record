@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-rung-scan
 source src/vs/jit_wasm.vs
 span sha256:3844dde41ab44958c74c4530aa0d583a3e0024d392dd98115bcc701bd87a9724 652
 order 339
-module fn fn.wasm sha256:7069126160dd3c61c369686b89788855737a24b9f646b03dc60325688167ff51 2595 kind=1
+module fn fn.wasm sha256:0ea62d6ca1a9de28cf1839678430a1db52fcbc487ff559d319a8863363db7be9 2595 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -20,4 +20,4 @@ inline vs.jit-wasm/ir-set-bang-target
 inline vs.jit-wasm/w5-rung-num-op?
 inline vs.jit-wasm/w5-rung-op
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

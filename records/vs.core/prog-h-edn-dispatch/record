@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-dispatch
 source src/vs/core.vs
 span sha256:0688ae18b1000b6263b74c74dbf55ea565a9a47a7f34d05d4825c2d7c83199f4 1535
-order 2361
+order 944
 module fn fn.wasm sha256:847a41b48e622651d956abd0f5e6d4b0fe0222f6c493b8a04a6c7e6fd6b8ba03 3834 kind=1
 leaf fn 0 "vs.core/rt-vec-in?"
 leaf fn 1 "vs.core/rt-seqat"
@@ -48,4 +48,4 @@ inline vs.core/prog--vector--3
 inline vs.core/prog-h-edn-at
 inline vs.core/prog-h-edn-err
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

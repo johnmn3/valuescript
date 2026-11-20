@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pmap-count
 source src/vs/core.vs
 span sha256:77b0e214e8172dc9538f88d1c56770746c84c4dbcdd2723cae5a7e0d133a9dd9 327
-order 700
+order 156
 module fn fn.wasm sha256:d01f2dc68a26f1632194931b0e84eebabc35e30f339550e8eb61ff9b31566366 1125 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/line-view-count"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.core/prog--seq"
 leaf fn 5 "vs.core/rt-nil?"
 leaf fn 6 "vs.core/prog--next"
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-emit-test-node
 source src/vs/jit_wasm.vs
 span sha256:032a770ab2061eaf19e4dc9f73e68b73210c28f3b8567c1f87a68550d0ea2806 2752
 order 623
-module fn fn.wasm sha256:8b52f32426d99752da7b1ab33f45809acdc62de90519f869ec398780a71e94e4 2744 kind=1
+module fn fn.wasm sha256:f3eba320c6d9e3465ba0d2b91b3b1d381beb6dae58a7868041e0af4607fd909a 2744 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-test?"
 leaf fn 1 "vs.jit-wasm/w5-emit-rung-test"
 leaf fn 2 "\x02:ok"
@@ -32,4 +32,4 @@ inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-eq-test-name-off
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

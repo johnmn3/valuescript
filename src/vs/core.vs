@@ -223,7 +223,7 @@
 (declare prog--vector--1 prog--vector--2 prog--volatile!--1 prog--vreset!--2 prog--with-bindings*--2 prog-h-agent-dispatch)
 (declare prog-h-aget-nil prog-h-aioobe prog-h-any-cell? prog-h-arr-1 prog-h-arr-class prog-h-arr-coerce)
 (declare prog-h-arr-from prog-h-arr-sized prog-h-bind-depth prog-h-bit-arity prog-h-cast-error prog-h-catch?)
-(declare prog-h-class-name prog-h-coll-empty prog-h-coll-jsobj-odd prog-h-coll-map? prog-h-coll-select-keys prog-h-coll-sorted-map)
+(declare prog-h-class-name prog-h-pred-int? prog-h-pred-seq? prog-h-coll-empty prog-h-coll-jsobj-odd prog-h-coll-map? prog-h-coll-select-keys prog-h-coll-sorted-map)
 (declare prog-h-coll-sorted-odd prog-h-coll-sorted-set prog-h-conj-rf prog-h-core-macro? prog-h-cpr prog-h-cpr-coll?)
 (declare prog-h-def-var! prog-h-delay-force prog-h-delay? prog-h-demunge-ns prog-h-div0 prog-h-doc-chunk)
 (declare prog-h-doc-chunks prog-h-doc-meta prog-h-dup-key prog-h-ea-aget prog-h-ea-alength prog-h-ea-aset)
@@ -5547,10 +5547,19 @@
       (let [sk (rt-seqkind c)]
         (if (= sk 0)
           (if (flat-map? c) (flat-map-contains? c k) false)   ;; RACE-NK FLAT U1: a flat map by key
-          (if (rt-raw? k)
-            false
-            (let [i (rt-int k)]
-              (if (< i 0) false (let [n (rt-seqn c sk)] (if (< i n) true false))))))))))
+          ;; a seq (a list, a seq view, a lazy seq, a line range) is no Associative: Clojure 1.12's RT.contains throws
+          ;; IllegalArgumentException "contains? not supported on type: …"; an indexed one answers an INTEGER key in
+          ;; range (APersistentVector.containsKey: Util.isInteger, so 1.0 is false). MEASURED before (the cohost :vs
+          ;; seam check, 2026-11-20, against JVM Clojure 1.12.0): (contains? '(1) 0) true, the JVM's a throw
+          (if (prog-h-pred-seq? c)
+            (throw (prog-h-throwable "java.lang.IllegalArgumentException"
+                                     (prog--str--2 "contains? not supported on type: " (prog-h-class-name c))))
+            (if (rt-raw? k)
+              false
+              (if (if (rt-float? k) false (prog-h-pred-int? k))   ;; a Double is no isInteger, integral or not
+                (let [i (rt-int k)]
+                  (if (< i 0) false (let [n (rt-seqn c sk)] (if (< i n) true false))))
+                false))))))))
      (rt-truthy? (rt-call2 jm-- c k)))))
 ;; the collection classes: a VECTOR is a kernel VEC, a 'vec ' FORM or a plain (non-SEQ) builder; a SEQ is a kernel
 ;; LIST, a SEQ-view builder or core.vs's delayed carrier / cell (L-LAZYSEQ). The rows `seq?` `list?` `vector?`

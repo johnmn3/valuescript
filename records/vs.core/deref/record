@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/deref
 source src/vs/core.vs
 span sha256:79beefa69ded373db4a9090adade05d018265ea2c091a944ef3a440194bc5e1a 1913
-order 46
+order 5
 module fn fn.wasm sha256:fadcb74e2f622c51ba8aa20e933500f71bb8747eb91800b8bc0deba2339cf83e 2051 kind=1
 leaf fn 0 "vs.core/prog-h-vfuture?"
 leaf fn 1 "vs.core/prog-h-future-deref"
@@ -30,4 +30,4 @@ leaf fn 22 "throw-error"
 leaf fn 23 "java.lang.ClassCastException"
 leaf fn 24 "deref: not an atom or volatile"
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

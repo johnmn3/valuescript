@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/deferred-text
 source src/vs/core.vs
 span sha256:e75e4b4b4a270901531c0bc13c5021b32b569f9df080086b4b97f1023eb31c38 291
-order 2532
+order 1019
 module fn fn.wasm sha256:7824d4f17c5c9aef7ad9e634eafafb40f20783f516722c6e80dc768616393917 567 kind=1
 leaf fn 0 "vs.core/deferred-text-shape"
 leaf fn 1 " vs-deferred-text-word"
@@ -11,4 +11,4 @@ leaf fn 3 " vs-deferred-text-lay"
 leaf fn 4 "vs.core/rt-struct-alloc-t"
 leaf fn 5 "vs.core/rt-struct-set-mut"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

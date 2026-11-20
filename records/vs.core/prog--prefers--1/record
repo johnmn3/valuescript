@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--prefers--1
 source src/vs/core.vs
 span sha256:ae722847b093de2ee5d2da019b4c894e53a7b36e4e18448ffbf07a92dd2e3ae3 82
-order 2816
+order 1154
 module fn fn.wasm sha256:5efb74d89d9dfa2e9c43f5e08572508f40f58192dfa9d4869d27cb816c41c719 753 kind=1
 leaf fn 0 "vs.core/rt-mfn?"
 leaf fn 1 "java.lang.ClassCastException"
@@ -18,4 +18,4 @@ leaf fn 10 "vs.core/prog--nth--2"
 inline vs.core/prog-h-mfn-check
 inline vs.core/prog-h-mm-st
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

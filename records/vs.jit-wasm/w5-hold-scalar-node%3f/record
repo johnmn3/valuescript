@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-hold-scalar-node?
 source src/vs/jit_wasm.vs
 span sha256:f91cdb0903f5f704587804e5f1939fb9f83f5c16a156bb129aefb355adb3a7fc 539
 order 1140
-module fn fn.wasm sha256:ba0916f035c39f30a81ad02e928696110c7f72dcd39564f9e575855de7d78992 2609 kind=1
+module fn fn.wasm sha256:3830f79ce0e523763d8a5aab45a0f226163b28fe58e089d56fc49526efff7ac6 2609 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
 leaf fn 2 "greater-or-equal"
@@ -27,4 +27,4 @@ inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w5-f3b?
 inline vs.jit-wasm/w5-rung-type?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

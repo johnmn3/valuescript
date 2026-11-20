@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-agent-send
 source src/vs/core.vs
 span sha256:e09983d7f9fdbaac8c2f29777edc7652cd54dcdaf08a5d5fa45d08e727036142 574
-order 1595
+order 580
 module fn fn.wasm sha256:057792abe8ac2129c50d62766bdc8c3096e7e53f8c5f2c412157d00cb343d908 1481 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
@@ -26,4 +26,4 @@ leaf fn 18 "vs.core/rt-accpush"
 leaf fn 19 "vs.core/rt-seqat"
 inline vs.core/prog-h-agent-cast
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

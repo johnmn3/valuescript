@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pp-doc
 source src/vs/core.vs
 span sha256:1da175d949b1ca90bb415e1f1936f877600a5408e994d6a5a3665dc171be6225 531
-order 2721
+order 1107
 module fn fn.wasm sha256:1439246d50a2b188ffb8e02d042bbdc18e455489e297890e3e8e6f213b0e6dfc 2798 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-nil?"
@@ -34,4 +34,4 @@ inline vs.core/prog-h-cpr-leaf
 inline vs.core/prog-h-cpr-meta
 inline vs.core/prog-h-pp-block
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

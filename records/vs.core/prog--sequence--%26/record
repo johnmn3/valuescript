@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--sequence--&
 source src/vs/core.vs
 span sha256:810dfb562dd7497e0c79329d4b26471f376e27215b3136d74d686d7dc1e322d6 339
-order 884
+order 285
 module fn fn.wasm sha256:a588ed19bd4e77d9a9a754b1e13442b3a75711a378e0c73b9b82dae69cdc5707 1552 kind=1
 module clo-8ad9206a6a0bdb65 clo-8ad9206a6a0bdb65.wasm sha256:1dc58c42559d11b66023e6f3210cb824472d30c9d136a3d78efbfc18280802cf 511 kind=1 cid=clo-8ad9206a6a0bdb65 capc=1 argc=1
 module clo-cecdca0173cc8845 clo-cecdca0173cc8845.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-cecdca0173cc8845 capc=0 argc=1
@@ -38,4 +38,4 @@ inline vs.core/prog-h-fxseq
 inline vs.core/prog-h-hof-stages
 inline vs.core/prog-h-xf-stepfn
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

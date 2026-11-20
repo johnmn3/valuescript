@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--remove
 source src/vs/core.vs
 span sha256:966ca83ff055e721c0658257e9d46c871e6c9db1838815091155a699a15aaf78 63
-order 687
+order 143
 module fn fn.wasm sha256:96c08874bf7cd94c429d820ce398f61f236f86ed9c7b3e2637e5fb4558c496f0 1100 kind=1
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "seq"
@@ -18,4 +18,4 @@ leaf fn 10 "vs.core/rt-call1"
 leaf fn 11 "vs.core/prog-h-lzhof"
 inline vs.core/prog-h-jview
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

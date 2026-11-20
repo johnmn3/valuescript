@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--run!--2
 source src/vs/core.vs
 span sha256:f20b064677a22dec5520d186d52978abca5084e5473f5a3769d9834535a9394c 102
-order 2635
+order 1056
 module fn fn.wasm sha256:bc698d4227574583ba5881ec8f92d3a967370950c6a71f2a3754abdb7c6ef5d7 450 kind=1
 module clo-7bc1edb72cf0b2a6 clo-7bc1edb72cf0b2a6.wasm sha256:bb53d31d71d22aa8e3434f63c0309ab639b4b4b275756d36c3f60c3bc7cea683 349 kind=1 cid=clo-7bc1edb72cf0b2a6 capc=1 argc=2
 leaf fn 0 "clo-7bc1edb72cf0b2a6"
@@ -10,4 +10,4 @@ leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/prog--reduce--3"
 leaf clo-7bc1edb72cf0b2a6 0 "vs.core/rt-call1"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

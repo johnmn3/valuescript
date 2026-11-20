@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--destructure--1
 source src/vs/core.vs
 span sha256:43a3a310eac99ee499838542c8fa87b52653228ae485da7a2c5c90329afcc8e9 408
-order 2682
+order 1087
 module fn fn.wasm sha256:650fb7b091913df4fc0a85f996e36849a67668c984bad451af5b56b54e327d04 1042 kind=1
 leaf fn 0 "vs.core/rt-count"
 leaf fn 1 "vs.core/rt-nil"
@@ -11,4 +11,4 @@ leaf fn 3 "vs.core/rt-sym?"
 leaf fn 4 "vs.core/rt-vec0"
 leaf fn 5 "vs.core/prog-h-ds-pb"
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

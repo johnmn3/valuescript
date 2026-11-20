@@ -1,10 +1,8 @@
 == fn
 vs-pos 1 relative
-341 2 -2 15 -2 32 vs.jit-wasm/w5-fold-safe-int-lit?
-743 2 2 7 2 66 and
-745 2 -3 5 -1 13
+341 2 2 12 2 38 vs.jit-wasm/w5-fold-safe-int-lit?
+743 2 -21 65 -21 72
 829 2 2 39 2 65 vs.jit-wasm/w5-fold-safe-int-lit?
-1231 2 -3 5 -1 13
-1235 2 2 7 2 66 and
+1231 2 -21 65 -21 72
 1315 2 2 3 2 77
 1325 0 0 0 0 0

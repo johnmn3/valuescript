@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lztk
 source src/vs/core.vs
 span sha256:c6f2ac412488b63fafc686854d4b79725923b91733695f2c17f0bd38f27dfcbe 243
-order 374
+order 105
 module fn fn.wasm sha256:ff5c227f9ae722addbf3037a4194b520ed825146e8070043aee30d014dcd6637 429 kind=1
 module clo-a5184f4a247f55d4 clo-a5184f4a247f55d4.wasm sha256:1f9f045577374d0449cdc423e8d1fbb18d432bcef84bcb71f7902c8a65896826 972 kind=1 cid=clo-a5184f4a247f55d4 capc=2 argc=0
 leaf fn 0 "clo-a5184f4a247f55d4"
@@ -16,4 +16,4 @@ leaf clo-a5184f4a247f55d4 5 "vs.core/prog-h-lztk"
 leaf clo-a5184f4a247f55d4 6 "vs.core/frame-create"
 inline vs.core/lazy-cell
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

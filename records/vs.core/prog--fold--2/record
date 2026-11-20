@@ -2,10 +2,10 @@ vs-record 1
 name vs.core/prog--fold--2
 source src/vs/core.vs
 span sha256:d79dd4904081e1c313970cdf5a5188a13c6c6f36773bebd8730a659e545df5a0 74
-order 737
+order 187
 module fn fn.wasm sha256:7ee4b0fbc595129e203882c9c761b76d30090830ff56263022fa03d2eef99455 380 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog--fold--4"
 inline vs.core/prog--fold--3
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

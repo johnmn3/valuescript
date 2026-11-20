@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--seq
 source src/vs/core.vs
 span sha256:b234b6538d4473397ba3364570e02c72c546d49536e5409b59b6f58c0ff01015 1440
-order 356
+order 88
 module fn fn.wasm sha256:838acbe18ef6fc86dbae6c407e1ba6fdb1245afc3e2f4f8c3917b8dfb63720ac 4154 kind=1
 module clo-30153f5c3875bda3 clo-30153f5c3875bda3.wasm sha256:7088d347ca617e554c716fbd67ce08394c6180d56f84c8572e864a7082549b69 894 kind=1 cid=clo-30153f5c3875bda3 capc=3 argc=0
 module clo-59a7a552c373aec3 clo-59a7a552c373aec3.wasm sha256:0c4494a465b372a4d0e94b30aab2af2e1328d011d1a78e0dded0d1164ce077a3 356 kind=1 cid=clo-59a7a552c373aec3 capc=2 argc=0
@@ -66,4 +66,4 @@ inline vs.core/prog-h-jview
 inline vs.core/prog-h-map-seq-class
 inline vs.core/prog-h-seq-plain
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

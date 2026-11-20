@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pp-write
 source src/vs/core.vs
 span sha256:83c4904a3941fa11a682f1303351cd227cae09d0dd4a059bf1953f1d950fd7a7 899
-order 2732
+order 1115
 module fn fn.wasm sha256:ae1a59bdfd87b907a92fff6dc3233910756a320ae9a63a849b33650ee031ccc9 1861 kind=1
 module clo-af7865788720a42f clo-af7865788720a42f.wasm sha256:fdac2a4f79c1830c323d9a7606ac55de4da6673970ad58b028550fd91bb30f53 721 kind=1 cid=clo-af7865788720a42f capc=3 argc=0
 leaf fn 0 "vs.core/rt-map0"
@@ -41,4 +41,4 @@ leaf clo-af7865788720a42f 6 "vs.core/prog-h-pr-join"
 inline vs.core/prog--pr-str--1
 inline vs.core/prog-h-pp-opt
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

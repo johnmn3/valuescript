@@ -2,9 +2,14 @@
 =
 vs.core/flat-map-contains?
 vs.core/flat-map?
+vs.core/prog--str--2
+vs.core/prog-h-class-name
 vs.core/prog-h-iface-method
+vs.core/prog-h-pred-int?
+vs.core/prog-h-pred-seq?
 vs.core/prog-h-throwable
 vs.core/rt-call2
+vs.core/rt-float?
 vs.core/rt-int
 vs.core/rt-map-has?
 vs.core/rt-map?

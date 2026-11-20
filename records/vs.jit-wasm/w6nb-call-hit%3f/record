@@ -3,7 +3,7 @@ name vs.jit-wasm/w6nb-call-hit?
 source src/vs/jit_wasm.vs
 span sha256:b0d561084a419a87b94068cf37d20fb39ae916a4766f6624a1fec8617f0f56e2 566
 order 1085
-module fn fn.wasm sha256:59939641ac0bfbc3d0a2369c9b6b716c983a819aea06517e91bf674859388945 2457 kind=1
+module fn fn.wasm sha256:7fe0a00dde7fbb91f6b3527355031b99120854321e24b8217bc3c6b42592e896 2457 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "values-equal"
@@ -24,4 +24,4 @@ inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w5-rung-op
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

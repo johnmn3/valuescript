@@ -3,7 +3,7 @@ name vs.jit-wasm/w6-value-mt
 source src/vs/jit_wasm.vs
 span sha256:f9cafc896e9e98aca338a5731e7d0578df0abecc3a006f9f272c9abb40243bae 664
 order 875
-module fn fn.wasm sha256:89d9fa05babfe1133e05b31e9a7afcf3cc62177f6fa1242513279dcf6099ebcc 2133 kind=1
+module fn fn.wasm sha256:66654be940c20457206e5528d2b3c265ef8212b124058866b8690e82354b5e65 2133 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "body"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -25,4 +25,4 @@ inline vs.jit-wasm/ir-try-body
 inline vs.jit-wasm/try-catches
 inline vs.jit-wasm/w6-tail-throw-expr
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

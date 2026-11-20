@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--make-array--2
 source src/vs/core.vs
 span sha256:18f08bcc983c4f1be697778bd8036f7805d34ae8622a88b64dd00fbca3ee042e 135
-order 1209
+order 396
 module fn fn.wasm sha256:f9bdad7d85267fd31ab6231f9b016c4083ceed827907b83683c6598a5b6d078c 604 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-vec0"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.core/prog-h-type-kind"
 leaf fn 5 "vs.core/prog-h-arr-sized"
 inline vs.core/prog--vector--2
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

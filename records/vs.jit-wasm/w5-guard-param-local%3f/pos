@@ -3,9 +3,10 @@ vs-pos 1 relative
 327 2 2 11 2 26
 375 2 2 8 2 38
 392 2 2 3 2 88 and
-478 2 -17 7 -16 95 vs.jit-wasm/ir-local-slot
+478 2 2 43 2 60 vs.jit-wasm/ir-local-slot
 492 2 2 39 2 63
 503 2 2 3 2 88 and
 589 2 2 67 2 84 vs.jit-wasm/ir-local-slot
-603 2 2 3 2 88 and
+603 2 2 64 2 87
+612 2 2 3 2 88 and
 620 0 0 0 0 0

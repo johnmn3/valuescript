@@ -85,9 +85,16 @@
         (seq? f) (with-meta (apply list (map drop-setmacro f)) (meta f))
         (vector? f) (with-meta (mapv drop-setmacro f) (meta f))
         :else f))
+;; A DEFONCE IS THE HOST'S. Stock defonce expands to (let [v (def nm)] (when-not (.hasRoot v) (def nm init))) — a Var's
+;; .hasRoot through the shim, which VS's emitter refuses (MEASURED 2026-11-20, cohost_vanilla8.vs: *loaded-libs*'s form
+;; `E 1 767 4 … vs.jit-wasm/emit-gap`; chain9.sh patched the emitted text by hand). The AOT program defines each name once,
+;; in order, so the host's own defonce over the expanded, rewritten init means what stock's does here.
+(defn defonce-form? [f] (and (seq? f) (= 3 (count f)) (contains? #{'defonce 'clojure.core/defonce 'cohost.core/defonce} (first f))))
 (defn form-src [f q]
   (cond
     (setmacro-name f) nil
+    (defonce-form? f)
+    (pr-m (q (list 'clojure.core/defonce (second f) (drop-setmacro (cohost.rewrite/rewrite rw-ctx (mx-all (nth f 2)))))))
     (and (seq? f) (= 'def (first f)) (contains? setmacro-names (bare (second f))) (seq? (nth f 2 nil)) (fn-head? (first (nth f 2))))
     (let [m (to-defmacro f)] (when m (pr-m (q m))))
     :else (pr-m (q (drop-setmacro (strip-inline-arities (cohost.rewrite/rewrite rw-ctx (mx-all f))))))))
