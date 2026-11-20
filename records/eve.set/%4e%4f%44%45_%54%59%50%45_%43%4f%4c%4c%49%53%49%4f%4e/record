@@ -1,0 +1,22 @@
+vs-record 1
+name eve.set/NODE_TYPE_COLLISION
+source vendor/eve/src/eve/set.cljc
+span sha256:bb8f006ea0ae9c136b0f99cdcf0dcaf62363afc7514a3f4e888d56cb5781f0f3 35
+module value value.wasm sha256:150afd4be75833a9db7d4247c62184b86f2da39f568874ddfafafeef2076d0c2 465 kind=2
+module meta meta.wasm sha256:b8ccbf30761fe5360555c7b15690dbe0a4f5b33219e89c8e405c38ddaaf6bfb4 700 kind=0
+leaf value 0 "eve.set/NODE_TYPE_COLLISION"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.set/NODE_TYPE_COLLISION"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01NODE_TYPE_COLLISION"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

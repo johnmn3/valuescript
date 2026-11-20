@@ -3,19 +3,26 @@ name vs.core/prog-h-lzxf
 source src/vs/core.vs
 span sha256:9435a7c5d8584134a0c22922181a83bf0506393f68587cc1a1f9e0e4d4479d5e 668
 module fn fn.wasm sha256:d7f4807b5f9a2538d3ab3e655a2dd17f51b71e4590d48c7104bd6347ee49efb9 431 kind=1
-module clo-070c880c51cc6dd2 clo-070c880c51cc6dd2.wasm sha256:dee11a323522c9a58cd9b114eaff59253aba18ebdc7e9cf96332ff9d7d8c359d 2029 kind=1 cid=clo-070c880c51cc6dd2 capc=3 argc=0
+module clo-070c880c51cc6dd2 clo-070c880c51cc6dd2.wasm sha256:ac2b57cae7d8d436b171c4d19e9be18085a7cb7fad6a2c136704b63ee1ed3c5d 2479 kind=1 cid=clo-070c880c51cc6dd2 capc=3 argc=0
 leaf fn 0 "clo-070c880c51cc6dd2"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-070c880c51cc6dd2 0 "vs.core/rt-hof-at"
 leaf clo-070c880c51cc6dd2 1 "false?"
 leaf clo-070c880c51cc6dd2 2 "vs.core/prog-h-fxpull"
-leaf clo-070c880c51cc6dd2 3 "vs.core/prog-h-lzxfpull"
-leaf clo-070c880c51cc6dd2 4 "vs.core/rt-hof-len"
-leaf clo-070c880c51cc6dd2 5 "vs.core/rt-nil"
-leaf clo-070c880c51cc6dd2 6 "vs.core/rt-accnew"
-leaf clo-070c880c51cc6dd2 7 "vs.core/rt-accpush"
-leaf clo-070c880c51cc6dd2 8 "vs.core/prog-h-lzxf"
-leaf clo-070c880c51cc6dd2 9 "vs.core/frame-create"
+leaf clo-070c880c51cc6dd2 3 "vs.core/rt-hof-len"
+leaf clo-070c880c51cc6dd2 4 "vs.core/prog-h-lzstep"
+leaf clo-070c880c51cc6dd2 5 "vs.core/rt-nil?"
+leaf clo-070c880c51cc6dd2 6 "vs.core/prog-h-hof-xfdone"
+leaf clo-070c880c51cc6dd2 7 "vs.core/rt-cell-first"
+leaf clo-070c880c51cc6dd2 8 "vs.core/prog-h-hof-xfpush"
+leaf clo-070c880c51cc6dd2 9 "vs.core/rt-cell-rest"
+leaf clo-070c880c51cc6dd2 10 "identity"
+leaf clo-070c880c51cc6dd2 11 "vs.core/rt-nil"
+leaf clo-070c880c51cc6dd2 12 "vs.core/rt-accnew"
+leaf clo-070c880c51cc6dd2 13 "vs.core/rt-accpush"
+leaf clo-070c880c51cc6dd2 14 "vs.core/prog-h-lzxf"
+leaf clo-070c880c51cc6dd2 15 "vs.core/frame-create"
 inline vs.core/prog-h-lzchunk
+inline vs.core/prog-h-lzxfpull
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

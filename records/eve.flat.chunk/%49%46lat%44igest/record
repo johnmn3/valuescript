@@ -1,0 +1,45 @@
+vs-record 1
+name eve.flat.chunk/IFlatDigest
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:1bd6736410b8c7db3ff6c64838306061b66fffd012a5dcf1f59d3e6e33a2bb4d 39
+module value value.wasm sha256:939a3e35c95f55140c41f4858a1c54c126b386cfc0f4e0fb0281952564afef85 414 kind=2
+module meta meta.wasm sha256:73ab0bba1a46c2ef6b443d19daca59cade8c70bdd6624068a2ed701246352dcf 413 kind=0
+module meta.1 meta.1.wasm sha256:0fed4de3e4f615da05ab8a59ab399c2835b77bcfea10ee1f8d4ee31ba16dc34a 683 kind=0
+module meta.2 meta.2.wasm sha256:26483c0c75bfb5041deb496aceb6f6496d8c59e0bcab987db3de17ac1e5ac640 669 kind=0
+leaf value 0 "eve.flat.chunk/IFlatDigest"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.chunk/IFlatDigest"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.flat.chunk/IFlatDigest--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat.chunk"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IFlatDigest--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.flat.chunk/IFlatDigest--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.flat.chunk"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IFlatDigest--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+inline eve.flat.chunk/IFlatDigest--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

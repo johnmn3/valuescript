@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-call-cursor
 source src/vs/jit_wasm.vs
 span sha256:e36a3ef0a34703da0dccdf7562e7a907a6b82443b44d3b1aa81e85087ea52f47 8365
-module fn fn.wasm sha256:c0d7f6c4ec64731bcb4b2fbe7ac41cb98f765c739ec3810ff3b046bbfdef8d8c 12029 kind=1
+module fn fn.wasm sha256:6038eba3d6db146e56b040648ec6936b9d238a99ae7bc4cc795f15bbb1e5de85 11981 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -44,4 +44,4 @@ inline vs.jit-wasm/str-idem-arg?
 inline vs.jit-wasm/w5-cursor-fi
 inline vs.jit-wasm/w5-uni-unbox-i32
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

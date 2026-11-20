@@ -1,0 +1,76 @@
+vs-record 1
+name eve.array/read-element
+source vendor/eve/src/eve/array.cljc
+span sha256:2755ddb3072c24734cfbc1698b5dbd5621b4cb51b26fb2afa90213eee3fac522 845
+module meta meta.wasm sha256:a2f84395555f6341342b6606302f9598a3e3b15487044c756afe775c95faec91 857 kind=0
+module fn fn.wasm sha256:303c5594ef6b6c2257121ed1ac3ced9417401ac2605cfd9e9c019dd8b3153a17 19809 kind=1 arity=68
+leaf meta 0 "eve.array/read-element"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-element"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Read element n from an EveArray block through ISlabIO."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01offset"
+leaf meta 13 "\x01n"
+leaf meta 14 "\x01subtype"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-int"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "java.lang.IllegalArgumentException"
+leaf fn 3 "No matching clause: "
+leaf fn 4 "str"
+leaf fn 5 "vs.core/prog-h-throwable"
+leaf fn 6 "throw-error"
+leaf fn 7 "vs.core/num-shl"
+leaf fn 8 "eve.array/HEADER_SIZE"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "number?"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "mmap/i32"
+leaf fn 15 "vs.core/num-band"
+leaf fn 16 "mmap/u8"
+leaf fn 17 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 18 "vs.core/num-gt"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 "mmap/u16"
+leaf fn 21 "eve.deftype-proto.alloc/-sio-read-u16"
+leaf fn 22 "vs.core/num-zero?"
+leaf fn 23 "mmap/load-i32"
+leaf fn 24 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 25 "vs.core/num-neg?"
+leaf fn 26 "byte-array"
+leaf fn 27 "vs.core/num-ubyte"
+leaf fn 28 "aset"
+leaf fn 29 "vs.core/num-inc"
+leaf fn 30 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 31 "eve.encoding/-cell"
+leaf fn 32 "deref"
+leaf fn 33 "eve.encoding/CELL_BYTES"
+leaf fn 34 "mmap/reserve!"
+leaf fn 35 "reset!"
+leaf fn 36 "aget"
+leaf fn 37 "mmap/u8!"
+leaf fn 38 "mmap/f32"
+leaf fn 39 "mmap/f64"
+leaf fn 40 "vs.core/num-ushr"
+inline eve.array/subtype->elem-shift
+inline eve.encoding/read-f32-le
+inline eve.encoding/read-f64-le
+inline eve.slab-io/read-bytes
+inline eve.slab-io/read-i32
+inline eve.slab-io/read-u16
+inline eve.slab-io/read-u8
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

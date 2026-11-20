@@ -1,0 +1,75 @@
+vs-record 1
+name eve.set/free-hamt-node!
+source vendor/eve/src/eve/set.cljc
+span sha256:50b928b9ea67fa4fb1b6479ab0d3c7251cf54e629bf27f5a66daa18239fdbb74 722
+module meta meta.wasm sha256:ea6b08d7aa7feb0af8544dc3eb1b755fc63ada0e8beaa1a737e62d2f349bbecb 831 kind=0
+module value value.wasm sha256:536160c78cfcb784f70b900d738164773a8454ca02b76f3888b1b2a7bb92a3b4 397 kind=2
+module meta.1 meta.1.wasm sha256:68ac5bfb22fd4981267565f1bfed471333b217461481bc49a2c3e07514e4267a 620 kind=0
+module fn fn.wasm sha256:cb75ac27d1b6dd0b1d0dd80c596fa17ce5ef535733dc4bf447647d51ae31593c 8519 kind=1 arity=66
+leaf meta 0 "eve.set/free-hamt-node!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01free-hamt-node!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Recursively free a HAMT node and all its children via ISlabIO."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01slab-off"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.set/free-hamt-node!"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.set/free-hamt-node!"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.set"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01free-hamt-node!"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-not-equals"
+leaf fn 3 "number?"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "mmap/i32"
+leaf fn 8 "vs.core/num-band"
+leaf fn 9 "mmap/u8"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 11 "vs.core/num-int"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.core/num-zero?"
+leaf fn 14 "mmap/load-i32"
+leaf fn 15 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 16 "vs.core/num-long"
+leaf fn 17 "vs.core/num-ushr"
+leaf fn 18 "vs.core/num-sub"
+leaf fn 19 "vs.core/num-ulong"
+leaf fn 20 "vs.core/num-lt"
+leaf fn 21 "eve.set/NODE_HEADER_SIZE"
+leaf fn 22 "eve.set/free-hamt-node!"
+leaf fn 23 "vs.core/num-inc"
+leaf fn 24 "eve.slab-io/domains"
+leaf fn 25 "deref"
+leaf fn 26 "nth"
+leaf fn 27 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 28 "eve.deftype-proto.alloc/-sio-free!"
+inline eve.hamt-util/popcount32
+inline eve.slab-io/free!
+inline eve.slab-io/read-i32
+inline eve.slab-io/read-u8
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

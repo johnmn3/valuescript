@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-sc-pure?
 source src/vs/jit_wasm.vs
-span sha256:e46cdf7285780a59f4bb563a213627cdbc2eb49a6eeabfec6e74bf015a297e31 1328
-module fn fn.wasm sha256:a86ae2a65802a82f29ba1a4363878ba425596f53149981d4151245e8d1b70506 3783 kind=1
+span sha256:91d7149ca064461c38e9bc8434494fa3bc9b5ee4db0df13500db08f276691891 1258
+module fn fn.wasm sha256:7b61ce8b397dc50245831915d699d0f63407edd260b616f14b30ca5647031631 4384 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "test"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -11,16 +11,20 @@ leaf fn 4 "then"
 leaf fn 5 "else"
 leaf fn 6 "forms"
 leaf fn 7 "vs.jit-wasm/ir-count"
-leaf fn 8 "vs.jit-wasm/w5-sc-numeric-call?"
-leaf fn 9 "vs.jit-wasm/w5-rung-mt"
-leaf fn 10 "vs.jit-wasm/w5-rung-test?"
-leaf fn 11 "args"
-leaf fn 12 "identity"
-leaf fn 13 "vs.jit-wasm/w5-sc-mem-pure?"
-leaf fn 14 "vs.jit-wasm/w5-sc-elide?"
-leaf fn 15 "vs.jit-wasm/-ir-node-block?"
-leaf fn 16 "vs.jit-wasm/-ir-slab-get"
-leaf fn 17 "vs.jit-wasm/w5-recur-arg"
+leaf fn 8 "vs.jit-wasm/uni-callee-name"
+leaf fn 9 "vs.jit-wasm/w5-rung-opname"
+leaf fn 10 "greater-than"
+leaf fn 11 "less-than"
+leaf fn 12 "greater-or-equal"
+leaf fn 13 "less-or-equal"
+leaf fn 14 "vs.jit-wasm/w5-ah-numeric-callee?"
+leaf fn 15 "vs.jit-wasm/w5-rung-mt"
+leaf fn 16 "vs.jit-wasm/w5-rung-test?"
+leaf fn 17 "args"
+leaf fn 18 "vs.jit-wasm/w5-sc-elide?"
+leaf fn 19 "vs.jit-wasm/-ir-node-block?"
+leaf fn 20 "vs.jit-wasm/-ir-slab-get"
+leaf fn 21 "vs.jit-wasm/w5-recur-arg"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
@@ -29,6 +33,7 @@ inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-test
 inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/recur-argc
+inline vs.jit-wasm/w5-sc-numeric-call?
 inline vs.jit-wasm/w5-sc-rung-call?
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

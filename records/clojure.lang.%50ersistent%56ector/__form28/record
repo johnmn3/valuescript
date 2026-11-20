@@ -1,0 +1,14 @@
+vs-record 1
+name clojure.lang.PersistentVector/__form28
+source src/clojure/lang/PersistentVector.vs
+span sha256:fa074876cd33172dd1e449f69080751e7e2ddd783977ff04b1b2081345f45570 99
+module meta meta.wasm sha256:44f92a1d3bfd5e5a4257919e26278dd174d45b249840c86f563f8257153aa42b 494 kind=0
+leaf meta 0 "clojure.lang.AFn"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.Object"
+leaf meta 4 "clojure.lang.IFn"
+leaf meta 5 "zipmap"
+leaf meta 6 "vs.interop/register-class!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,49 @@
+vs-record 1
+name eve.hamt-util/portable-hash-bytes
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:99dcfc72c83fc8e52cdc2c5fd6f4a4ce80b787a5c8de0fe062a1ed73b0bbd2d3 2858
+module meta meta.wasm sha256:2d3eac475f85bb84e45bb46d368937aa28ea98b42ec436af1b677857f04e4c6e 919 kind=0
+module fn fn.wasm sha256:1ead9874c3d2430a69ac32b9b1c1bcba617e78c2af58e150fa13c5066fdb61e6 6091 kind=1 arity=65
+leaf meta 0 "eve.hamt-util/portable-hash-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01portable-hash-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Murmur3_x86_32 hash (seed=0) of byte array.\x0a   Returns int32, identical on every host. Primitive-hinted (2026-11-05, jvm-heap-grade\x0a   step 3): boxed, this was ~175-215 ns over 6 key bytes on the JVM."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01buf"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "alength"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-band"
+leaf fn 3 "vs.core/num-ushr"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "aget"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-shl"
+leaf fn 10 "vs.core/num-bor"
+leaf fn 11 "vs.core/num-uint"
+leaf fn 12 "vs.core/num-umul-int"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "vs.core/num-bxor"
+leaf fn 15 "vs.core/num-inc"
+leaf fn 16 "vs.core/num-int"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "identity"
+leaf fn 19 "vs.core/num-pos?"
+inline eve.hamt-util/ubyte
+inline eve.int32/i32
+inline eve.int32/imul
+inline eve.int32/rotl
+inline eve.int32/ushr
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

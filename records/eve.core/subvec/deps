@@ -1,0 +1,17 @@
+clojure.core/merge
+clojure.core/subvec
+eve.core/Subvec--vs-new
+eve.core/count
+list
+vector?
+vs.core/num-gt
+vs.core/num-lt
+vs.core/num-neg?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of
+vs.interop/construct
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core

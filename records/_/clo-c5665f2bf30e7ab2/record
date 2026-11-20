@@ -1,0 +1,9 @@
+vs-record 1
+name clo-c5665f2bf30e7ab2
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:75f6a9cd4e045febe746357281e1aa4007d6739e05dfc9fd5ef2591c1870a7cf 690
+order 1011061
+module clo-c5665f2bf30e7ab2 clo-c5665f2bf30e7ab2.wasm sha256:a5c75969e2d80e7192fa5630e1fb4cac0d38c885bbb184c762c480c19588e857 340 kind=1 cid=clo-c5665f2bf30e7ab2 capc=2 argc=1 arity=67
+leaf clo-c5665f2bf30e7ab2 0 "assoc"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

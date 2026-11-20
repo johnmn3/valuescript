@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-cpr-items
 source src/vs/core.vs
 span sha256:97c7754e45c97bf2acb40b9b010a71e5e35f41913be76006edc51c0b98f7910f 566
-module fn fn.wasm sha256:5e3d54d75d147e61d664d090895e33ee4dd06e8ffffda5895f9b2dc0b3ec70ed 1216 kind=1
+module fn fn.wasm sha256:e27f4b365ebfa602d12df87a444cc28a4ed487c6d4fb61ade28bc6404ce91bd9 3469 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 ""
 leaf fn 2 "vs.core/rt-nil?"
@@ -11,9 +11,14 @@ leaf fn 4 "greater-or-equal"
 leaf fn 5 "vs.core/rt-scat"
 leaf fn 6 "..."
 leaf fn 7 "vs.core/prog--first"
-leaf fn 8 "vs.core/-c2-nth2"
-leaf fn 9 "vs.core/prog-h-cpr"
-leaf fn 10 " "
-leaf fn 11 "vs.core/prog--next"
-layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.core/vector-nth2"
+leaf fn 10 "js-array?"
+leaf fn 11 "vs.core/coll-nth-total"
+leaf fn 12 "vs.core/lazy-nth"
+leaf fn 13 "vs.core/prog-h-cpr"
+leaf fn 14 " "
+leaf fn 15 "vs.core/prog--next"
+inline vs.core/-c2-nth2
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

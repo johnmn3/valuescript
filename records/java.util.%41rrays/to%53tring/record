@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.Arrays/toString
+source src/java/util/Arrays.vs
+span sha256:175f5b53847c62fcc8883b4112ad5f7ae10edae8bc2c981324d17844492d9209 143
+order 1007101
+module fn fn.wasm sha256:fa4ad261c89ab709ffcb2ada0c0953bf684717f9973dfcfb2b3a44c3182ae359 642 kind=1 arity=65
+leaf fn 0 "null"
+leaf fn 1 "["
+leaf fn 2 ", "
+leaf fn 3 "java.util.AbstractCollection/-java-str"
+leaf fn 4 "make-fn-value"
+leaf fn 5 "map"
+leaf fn 6 "clojure.string/join"
+leaf fn 7 "]"
+leaf fn 8 "str"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

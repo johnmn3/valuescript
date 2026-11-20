@@ -1,0 +1,34 @@
+vs-record 1
+name eve.flat.sister/record-descriptor?
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:525a4ab7f134f1257d28c250bf8e18e384150ef3c588ee41216ff2ba45a0c782 443
+module meta meta.wasm sha256:33667ad11f3162ef377112619649daca17462668ddd2f33cbe203fd4974091ca 1023 kind=0
+module fn fn.wasm sha256:9fc6fa4f935a9833e12157a67dc8d14c73b01d70a0d82fd816d3f3b285cf8bb4 613 kind=1 arity=65
+leaf meta 0 "eve.flat.sister/record-descriptor?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01record-descriptor?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A descriptor for an eve.record type: defrecord's expansion adds\x0a      the two hidden fields record-extmap__ / record-meta__ to every\x0a      record type's slab fields, and they ride the descriptor. The\x0a      collection types' descriptors never carry them."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01desc"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-setof-own"
+leaf fn 1 "\x02:keyword"
+leaf fn 2 "map"
+leaf fn 3 "\x02:fields"
+leaf fn 4 "get"
+leaf fn 5 "into"
+leaf fn 6 "\x02:record-extmap__"
+leaf fn 7 "contains?"
+leaf fn 8 "\x02:record-meta__"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

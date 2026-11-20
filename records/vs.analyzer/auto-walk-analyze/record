@@ -6,6 +6,7 @@ module fn fn.wasm sha256:a74211884101f0c52e2ebe238f53b598b9421b2724a2924d312b939
 leaf fn 0 "vs.analyzer/auto-walk-busy"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
+<<<<<<< HEAD
 leaf fn 3 "vs.analyzer/f5-mode"
 leaf fn 4 "deref"
 leaf fn 5 "values-equal"
@@ -31,3 +32,9 @@ inline vs.analyzer/f1-on?
 inline vs.analyzer/f5-on?
 layout value
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+leaf fn 3 "vs.macros/auto-walk-form"
+leaf fn 4 "vs.analyzer/vs-analyze"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

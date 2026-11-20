@@ -1,0 +1,12 @@
+vs-record 1
+name eve.set/__form65
+source vendor/eve/src/eve/set.cljc
+span sha256:37fbfc57f6206b5bcae351e74a9c63fb0bddbf14e2d11bde8b31266dbfbba0e3 388
+order 6
+module meta meta.wasm sha256:be79377128adb0a07197b7c5740a10661d998f1ce71eaa1ddb8cbc921a7dd958 446 kind=0
+leaf meta 0 "\x02:set"
+leaf meta 1 "eve.set/-write-set-coll!"
+leaf meta 2 "make-fn-value"
+leaf meta 3 "eve.deftype-proto.serialize/register-coll-writer!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

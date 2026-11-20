@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-future-cancelled?
 source src/vs/core.vs
 span sha256:bfe108f2212e138d93233231048113d022a23cfd8a1164af5cbb6dfad9ce4db0 229
-module fn fn.wasm sha256:7dee1c69e81ef9cf31e9d8e80258475272a3c383e21324038fab6abae4286e34 1026 kind=1
+module fn fn.wasm sha256:26f1b28dbe20335eb36cdbaae206a44e8e063345d12842d134fa677c8f8f7d2e 1073 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -12,9 +12,12 @@ leaf fn 5 "java.util.concurrent.FutureTask"
 leaf fn 6 "values-equal"
 leaf fn 7 "\x02:slot"
 leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/prog-h-vfuture-status"
-leaf fn 10 "vs.core/prog-h-vfuture-slot-poll"
+leaf fn 9 "\x02:cell"
+leaf fn 10 "vs.core/rt-atom-peek"
+leaf fn 11 "vs.core/rt-seqat"
+leaf fn 12 "vs.core/prog-h-vfuture-slot-poll"
 inline vs.core/prog-h-vfuture-slot
+inline vs.core/prog-h-vfuture-status
 inline vs.core/prog-h-vfuture?
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,34 @@
+vs-record 1
+name eve.atom/atom-name
+source vendor/eve/src/eve/atom.cljc
+span sha256:7def299143050a4caff7a3dcbf8a1c3fcf612394526d3150288f370ed222f4dd 118
+module meta meta.wasm sha256:f8eacb89628cd31b433fb0be917dc7a4ebb0af22d632efdc8c0eb634b9a7e8be 692 kind=0
+module fn fn.wasm sha256:823cd04ce7638ab99f0fd97efaf976c1d99f651d9f3f649bd11db1058c5d2c13 670 kind=1 arity=65
+leaf meta 0 "eve.atom/atom-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01atom-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01id"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "namespace"
+leaf fn 1 "/"
+leaf fn 2 "name"
+leaf fn 3 "cons"
+leaf fn 4 "seq-rest"
+leaf fn 5 "vs.interop/java-str"
+leaf fn 6 "__anon__/"
+leaf fn 7 "eve.atom/anon-counter"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "swap!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

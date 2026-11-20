@@ -1,0 +1,9 @@
+vs-record 1
+name clo-051228324dc6d121
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:fea92458042cccfd5fbe77fe9ab9b09ebdc6538d27a70205ecd5fe32c50f4b37 3521
+order 1010989
+module clo-051228324dc6d121 clo-051228324dc6d121.wasm sha256:e42a4bf35f82186c53db0454df3ddf5614903164f2ccf246c5d07397dcaebde7 361 kind=1 cid=clo-051228324dc6d121 capc=2 argc=0 arity=66
+leaf clo-051228324dc6d121 0 "eve.flat.chunk/handle-digest"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

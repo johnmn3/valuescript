@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pp-coll
 source src/vs/core.vs
 span sha256:77bcacbc7d225bd3062fcc426e4ad6fc0ade2586b95072c78a410a6a22abb222 849
-module fn fn.wasm sha256:d6c08fd32d66c380b4898972e0b15f668c702d1aeb9a6bc775f01ba9faf151b8 5311 kind=1
+module fn fn.wasm sha256:a43699ccccf99a3f96a16ed1f7c9d7e96f560f4e61855fdeedc3baf6ca4d1a94 5017 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-int"
@@ -32,19 +32,17 @@ leaf fn 25 "vs.core/prog-h-pp-map-entries"
 leaf fn 26 "{"
 leaf fn 27 ", "
 leaf fn 28 "#:"
-leaf fn 29 "vs.core/line-view?"
-leaf fn 30 "vs.core/prog-h-tuple?"
-leaf fn 31 "vs.core/rt-kvec?"
-leaf fn 32 "vs.core/rt-vecform?"
-leaf fn 33 "vs.core/rt-acc?"
-leaf fn 34 "vs.core/rt-seqview?"
-leaf fn 35 "["
-leaf fn 36 "]"
-leaf fn 37 "("
-leaf fn 38 ")"
+leaf fn 29 "vs.core/rt-kvec?"
+leaf fn 30 "vs.core/rt-vecform?"
+leaf fn 31 "vs.core/rt-acc?"
+leaf fn 32 "vs.core/rt-seqview?"
+leaf fn 33 "["
+leaf fn 34 "]"
+leaf fn 35 "("
+leaf fn 36 ")"
 inline vs.core/prog-h-pp-block
 inline vs.core/prog-h-pp-deep?
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-rec-fields
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-7f0fb5c38c148f3d
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:95846320a8c3d2fa0b499a06228e10e9e6025f7a765fdb0e547109b9cc2e7347 1223
+order 1010848
+module clo-7f0fb5c38c148f3d clo-7f0fb5c38c148f3d.wasm sha256:ce06b62b4d646beeabedea07f3919e2d2601590af10ac375f2ec437809f242f2 386 kind=1 cid=clo-7f0fb5c38c148f3d capc=1 argc=1 arity=66
+leaf clo-7f0fb5c38c148f3d 0 "eve.deftype-proto.vocab/flat-rewrite-set!-forms"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

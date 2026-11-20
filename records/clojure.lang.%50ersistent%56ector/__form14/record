@@ -1,0 +1,14 @@
+vs-record 1
+name clojure.lang.PersistentVector/__form14
+source src/clojure/lang/PersistentVector.vs
+span sha256:002b4e7e71d5b722e853c6c31803d159a229730703452db39a179b470611049e 227
+module meta meta.wasm sha256:4cad4dcc9db2214fcf18143bb18e47e6ce2121496386a91c85972151ca3ae96e 578 kind=0
+leaf meta 0 "clojure.lang.IPersistentVector"
+leaf meta 1 "clojure.lang.Associative"
+leaf meta 2 "clojure.lang.Sequential"
+leaf meta 3 "clojure.lang.IPersistentStack"
+leaf meta 4 "clojure.lang.Reversible"
+leaf meta 5 "clojure.lang.Indexed"
+leaf meta 6 "clojure.lang.PersistentVector/interface!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

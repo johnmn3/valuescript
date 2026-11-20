@@ -1,0 +1,6 @@
+R12 records + kernel: boot / program_runtime / vars re-encoded, the universe minted, eve's closure re-minted, kernel and runtime rebuilt over the main merge
+
+r12/r12-build.sh, minter = main's builder dcebe2d3; the receipts are in /home/user/w/runs/r12/driver.log and the race-nk LOG.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018hBD7n4GLwfRUU3PxpYtdd

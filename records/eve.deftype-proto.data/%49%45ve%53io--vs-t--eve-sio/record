@@ -1,0 +1,40 @@
+vs-record 1
+name eve.deftype-proto.data/IEveSio--vs-t--eve-sio
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:1fef8481871623f941a73134e2e4542e19a173a347cf2f1c1b4cd7c5ecf6cab1 223
+order 4
+module value value.wasm sha256:28a626fedd7abef39f3a06e7288ed0d5645c17c4cfd9be3dab6d01d03744d5a4 428 kind=2
+module meta meta.wasm sha256:5959d9847c43d65d40d50d2c925776957d73ca4eced0de57b2fa2fa3c06d097a 432 kind=0
+module meta.1 meta.1.wasm sha256:86b3a53915a6bc85c3ec4ec2dada23b8a95e93d870fc59343ff86281383a86a8 505 kind=0
+module meta.2 meta.2.wasm sha256:9f7bca368035aed4a8ed47674369c761201d6cc83ac6dca0f0f46f7096fd0a11 486 kind=0
+module meta.3 meta.3.wasm sha256:78f44cd610100bf55d4eb222f31c3db67bf4578426d043ae2094c5cf7067ff7a 661 kind=0
+leaf value 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-57872ffeba92ef17"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.deftype-proto.data/IEveSio"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-eve-sio"
+leaf meta.2 3 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.deftype-proto.data/-eve-sio"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.deftype-proto.data"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-eve-sio"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "list"
+leaf meta.3 11 "merge"
+leaf meta.3 12 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

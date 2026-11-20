@@ -1,0 +1,14 @@
+vs-record 1
+name eve.deftype.slab-runtime/__form0
+source vendor/eve/src/eve/deftype/slab_runtime.cljc
+span sha256:49ce18ce974e7374d3e186f0df52cc593ce53786a21cdb1d6032f4d0c587a520 805
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:6e823938aceb481686cd2978ed4aab96acd055c6d000dfeb61497e76b16a039a 630 kind=0
+leaf meta.1 0 "eve.deftype.slab-runtime"
+leaf meta.1 1 "slab eve.slab-io alloc eve.deftype-proto.alloc codec eve.codec tally eve.tally"
+leaf meta.1 2 "bytes alength"
+leaf meta.1 3 "alength eve.host/alength bytes eve.host/bytes"
+leaf meta.1 4 ""
+leaf meta.1 5 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

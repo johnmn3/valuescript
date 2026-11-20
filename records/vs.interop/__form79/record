@@ -1,0 +1,8 @@
+vs-record 1
+name vs.interop/__form79
+source src/vs/interop.vs
+span sha256:aafb3a8b5242055accbb278d3f753a17525c84f3bb15c3a46f1d3f7e670eeab9 28
+module meta meta.wasm sha256:f41c8173842d7053bba69e492e08bd7dcfe2c88ee93dca18febd2a63bcd4bfc2 355 kind=0
+leaf meta 0 "vs.core/prog-h-pr-install!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

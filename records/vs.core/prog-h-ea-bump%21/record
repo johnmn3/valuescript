@@ -1,10 +1,10 @@
 vs-record 1
 name vs.core/prog-h-ea-bump!
 source src/vs/core.vs
-span sha256:6d4091761017c35fdc736a2a785ba623beb648604e81e324b7bfdc8a4ad1a76a 143
-module fn fn.wasm sha256:9c5bf890faefa7116d1c95998ee3a3095b885d05190370fc0594b6587cd33416 605 kind=1
-leaf fn 0 "js/kr.runtime_deref"
+span sha256:40bd243d106b44fa828b7f4d0917bb2a2ba701bdb8573c871fd4247d43234e16 136
+module fn fn.wasm sha256:f26b0b865cc98edd0bf57d0e46dd608862082db8102318daa1e1b422e069328e 606 kind=1
+leaf fn 0 "vs.core/rt-atom-peek"
 leaf fn 1 "js/kr.runtime_cas_BANG"
 leaf fn 2 "values-equal"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

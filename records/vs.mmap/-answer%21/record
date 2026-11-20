@@ -1,0 +1,11 @@
+vs-record 1
+name vs.mmap/-answer!
+source src/vs/mmap.vs
+span sha256:9909ba5bf155b8b48896f4360a5622fd29f7014cc6665628214d0950a52bef44 188
+order 1005212
+module fn fn.wasm sha256:b2a3ccdd84b0df9e5c093a7bdd0a694495868cc4d62bef921610fe5779c394fa 655 kind=1 arity=66
+leaf fn 0 "clo-bd6f7f9daaf5a7bf"
+leaf fn 1 "clo-4b3825c340a18ac2"
+leaf fn 2 "try-runtime"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

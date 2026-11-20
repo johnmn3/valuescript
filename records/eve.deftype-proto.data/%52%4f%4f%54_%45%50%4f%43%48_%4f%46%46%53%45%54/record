@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.data/ROOT_EPOCH_OFFSET
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:8d51c8d9671d8ef667d6f8e2a13fec0f657be88e249a7880d98ec320d5addb46 33
+module value value.wasm sha256:4631e75ae568f99af1d655e4e06e512a7f8ad6045cb0944b6746e029bb4266d1 478 kind=2
+module meta meta.wasm sha256:e7f18563682c6b508c6ccfc15c3c4ba8bea2a03fddb687b9f112e2147c6efa5e 726 kind=0
+leaf value 0 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ROOT_EPOCH_OFFSET"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

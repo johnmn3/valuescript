@@ -1,0 +1,9 @@
+vs-record 1
+name vs.mmap/OP_EXTEND
+source src/vs/mmap.vs
+span sha256:8328388ee6b98ec2823696c2af72b7216e5f25e08bdd1ca817527d93cec1cba8 27
+module value value.wasm sha256:fe2ced33a169df4ea76090bd993d0d123635a67393a7672e7d14ccd1a5ea2b36 455 kind=2
+leaf value 0 "vs.mmap/OP_EXTEND"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

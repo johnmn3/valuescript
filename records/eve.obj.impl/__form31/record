@@ -1,0 +1,12 @@
+vs-record 1
+name eve.obj.impl/__form31
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:e7d1b7f6c9dfa7129d8890b3574e49e02efbadaf6435df11a20bd9fb2db602b1 139
+module meta meta.wasm sha256:ced3b9e756114cbe06db52b678c53507de7914dfa2dd8f67fac865e052237874 532 kind=0
+leaf meta 0 "eve.deftype-proto.serialize/EVE_OBJ_SLAB_TYPE_ID"
+leaf meta 1 "lookup-value"
+leaf meta 2 "clo-5b517240238764dd"
+leaf meta 3 "eve.deftype-proto.serialize/register-type-constructor!"
+inline eve.obj.impl/obj-from-offset
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,20 +1,14 @@
 == fn
 vs-pos 1 relative
-325 2 2 10 2 22
+325 2 0 31 0 51
 334 2 2 7 2 39
-354 2 -11 8 0 71
-372 2 -12 8 -12 41 vs.jit-wasm/str-idem-arg?
-409 2 -13 23 -13 40 vs.jit-wasm/call-arg
-421 2 -12 8 -12 41 vs.jit-wasm/str-idem-arg?
-424 2 -11 8 0 71
-425 2 2 7 2 39
 426 2 2 3 4 44
-428 2 3 5 3 18
+428 2 -4 73 -4 89 vs.jit-wasm/ir-lit-kind
 437 2 2 3 4 44
 438 2 4 5 4 43
-466 2 -18 1 0 73 defn
-471 2 4 5 4 43
-522 2 4 16 4 29 vs.jit-wasm/uni-neq-off
+491 2 -2 28 -2 37
+516 2 4 5 4 43
+522 2 -3 70 -3 92 vs.jit-wasm/uni-neq-off
 534 2 4 5 4 43
 535 2 4 30 4 42 vs.jit-wasm/uni-eq-off
 547 2 4 5 4 43

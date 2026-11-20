@@ -1,0 +1,15 @@
+==
+clojure.core/merge
+eve.slab-io/read-i32
+eve.slab-io/read-u8
+eve.tally/tag-kind
+list
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core

@@ -1,0 +1,28 @@
+vs-record 1
+name eve.platform/int32
+source vendor/eve/src/eve/platform.cljc
+span sha256:18be98aad9e6cd0ad03fd5a8c026c158769a3a65d4e66aeb6a8fc86337c660ba 263
+module meta meta.wasm sha256:fb82348f4b30f4c8d60c7772a6f46b2609d60e30d420cc579f1ffe32edb462da 847 kind=0
+module fn fn.wasm sha256:86e30b3466295b8c768c2ca8668fd0288bb6517737f107a76a5d341719cf5bc7 765 kind=1 arity=65
+leaf meta 0 "eve.platform/int32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.platform"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01int32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "x's low 32 bits as a signed integer (two's complement), on every host\x0a   (JavaScript's bit-and already answers int32; the others' answers the\x0a   unsigned word)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/num-band"
+leaf fn 3 "vs.core/num-gt"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

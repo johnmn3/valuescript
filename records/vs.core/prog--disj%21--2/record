@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--disj!--2
 source src/vs/core.vs
 span sha256:ec614b30620098990b3461e450057dfa4a559fdf9f5f32bda3fc2396a9ed1ed7 138
-module fn fn.wasm sha256:8ca4f80fc3c4356bb31786df32adc052e8e7ce5fbfa969acaebc8b4f083d6028 1298 kind=1
+module fn fn.wasm sha256:03d141b03750b189c69515e548a33e8728743e8acff95085e5f9161113f54cd6 1511 kind=1
 leaf fn 0 "vs.core/rt-transient?"
 leaf fn 1 "vs.core/rt-transient-dissoc"
 leaf fn 2 "vs.core/rt-persisted?"
@@ -10,17 +10,25 @@ leaf fn 3 "java.lang.IllegalAccessError"
 leaf fn 4 "Transient used after persistent! call"
 leaf fn 5 "vs.core/prog-h-throwable"
 leaf fn 6 "throw-error"
-leaf fn 7 "vs.core/rt-nil?"
-leaf fn 8 "vs.core/rt-nil"
-leaf fn 9 "vs.core/rt-map?"
-leaf fn 10 "vs.core/rt-set?"
-leaf fn 11 "vs.core/rt-coll-map-dissoc"
-leaf fn 12 "vs.core/rt-set-flag"
-leaf fn 13 "java.lang.ClassCastException"
-leaf fn 14 "disj: not a set: "
-leaf fn 15 "vs.core/rt-jstype"
-leaf fn 16 "vs.core/prog--str--2"
+leaf fn 7 "clojure.lang.IPersistentSet"
+leaf fn 8 "disjoin"
+leaf fn 9 "vs.core/prog-h-iface-method"
+leaf fn 10 "vs.core/rt-nil?"
+leaf fn 11 "vs.core/rt-nil"
+leaf fn 12 "vs.core/rt-map?"
+leaf fn 13 "vs.core/rt-set?"
+leaf fn 14 "vs.core/rt-coll-map-dissoc"
+leaf fn 15 "vs.core/rt-set-flag"
+leaf fn 16 "java.lang.ClassCastException"
+leaf fn 17 "disj: not a set: "
+leaf fn 18 "vs.core/rt-jstype"
+leaf fn 19 "vs.core/prog--str--2"
+leaf fn 20 "vs.core/rt-call2"
 inline vs.core/prog--disj--2
 inline vs.core/prog-h-tr-done
 layout value
+<<<<<<< HEAD
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

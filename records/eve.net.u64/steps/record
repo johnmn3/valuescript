@@ -1,0 +1,30 @@
+vs-record 1
+name eve.net.u64/steps
+source vendor/eve/src/eve/net/u64.cljc
+span sha256:46313d8ab30d7f3e05e9be468516b874252064086d72463ead71c5a19c253aec 424
+module meta meta.wasm sha256:2f45bca5a8eef799b2f45dab8c26a926135e8a289f87ae0dd5659a041cf6df35 1047 kind=0
+module fn fn.wasm sha256:d1094410e1d46c01305d85167d583cf88e74715a7c202bdb747f356aa26655a0 471 kind=1 arity=67
+leaf meta 0 "eve.net.u64/steps"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.u64"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01steps"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "from, from+step, \xe2\x80\xa6 below to, as a seq \xe2\x80\x94 what (range from to step) answers, without it: clojerl 0.9's reduce over a\x0a   stepped range whose span is shorter than its step yields nothing ((reduce conj [] (range 160 161 32)) is [] there,\x0a   [160] elsewhere), and every map, mapv and reduce over one goes through that reduce"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01from"
+leaf meta 12 "\x01to"
+leaf meta 13 "\x01step"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-73051797f9c9019c"
+leaf fn 1 "clo-3a1efe12ebbd5d77"
+leaf fn 2 "iterate"
+leaf fn 3 "take-while"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Long/SIZE
+source src/java/lang/Long.vs
+span sha256:34bfd200b6064e450ae537919a1d27d79f5b5f01a25fd75ef377e6061cd433e1 13
+module value value.wasm sha256:77480060b61c4e75b93897ffcd8da4aa215adce4de7993fb672a194f29e56446 458 kind=2
+leaf value 0 "java.lang.Long/SIZE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,48 @@
+vs-record 1
+name clo-bbd6c85842ee6fb0
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:561e4c6af9793ac40397d37550bd3ecc67ec07cb0d5e7b9d46aa2d79c11fe6c3 3401
+order 1011316
+module clo-bbd6c85842ee6fb0 clo-bbd6c85842ee6fb0.wasm sha256:b2d7145371005579a6da9f26ac173ca26da1520e6b00e0b8c4e801b9306a310f 4577 kind=1 cid=clo-bbd6c85842ee6fb0 capc=2 argc=0 arity=66
+leaf clo-bbd6c85842ee6fb0 0 "vs.core/rt-lng-bits"
+leaf clo-bbd6c85842ee6fb0 1 "seq"
+leaf clo-bbd6c85842ee6fb0 2 "chunked-seq?"
+leaf clo-bbd6c85842ee6fb0 3 "chunk-first"
+leaf clo-bbd6c85842ee6fb0 4 "vs.core/char-count"
+leaf clo-bbd6c85842ee6fb0 5 "chunk-buffer"
+leaf clo-bbd6c85842ee6fb0 6 "vs.core/num-lt"
+leaf clo-bbd6c85842ee6fb0 7 "nth"
+leaf clo-bbd6c85842ee6fb0 8 "seq?"
+leaf clo-bbd6c85842ee6fb0 9 "seq-to-map-for-destructuring"
+leaf clo-bbd6c85842ee6fb0 10 "\x02:name"
+leaf clo-bbd6c85842ee6fb0 11 "get"
+leaf clo-bbd6c85842ee6fb0 12 "\x02:args"
+leaf clo-bbd6c85842ee6fb0 13 "eve.deftype-proto.proto-map/cljs->jvm"
+leaf clo-bbd6c85842ee6fb0 14 "lookup-value"
+leaf clo-bbd6c85842ee6fb0 15 "get-in"
+leaf clo-bbd6c85842ee6fb0 16 "vector?"
+leaf clo-bbd6c85842ee6fb0 17 "map?"
+leaf clo-bbd6c85842ee6fb0 18 "No JVM method for "
+leaf clo-bbd6c85842ee6fb0 19 "/"
+leaf clo-bbd6c85842ee6fb0 20 " with "
+leaf clo-bbd6c85842ee6fb0 21 " args"
+leaf clo-bbd6c85842ee6fb0 22 "str"
+leaf clo-bbd6c85842ee6fb0 23 "\x02:protocol"
+leaf clo-bbd6c85842ee6fb0 24 "\x02:method"
+leaf clo-bbd6c85842ee6fb0 25 "vs.core/rt-kvmap-own"
+leaf clo-bbd6c85842ee6fb0 26 "ex-info"
+leaf clo-bbd6c85842ee6fb0 27 "throw-error"
+leaf clo-bbd6c85842ee6fb0 28 "\x02:iface"
+leaf clo-bbd6c85842ee6fb0 29 "\x02:methods"
+leaf clo-bbd6c85842ee6fb0 30 "assoc"
+leaf clo-bbd6c85842ee6fb0 31 "chunk-append"
+leaf clo-bbd6c85842ee6fb0 32 "vs.core/num-add"
+leaf clo-bbd6c85842ee6fb0 33 "chunk"
+leaf clo-bbd6c85842ee6fb0 34 "chunk-rest"
+leaf clo-bbd6c85842ee6fb0 35 "clo-d8eaf77d854788b8"
+leaf clo-bbd6c85842ee6fb0 36 "chunk-cons"
+leaf clo-bbd6c85842ee6fb0 37 "first"
+leaf clo-bbd6c85842ee6fb0 38 "rest"
+leaf clo-bbd6c85842ee6fb0 39 "cons"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

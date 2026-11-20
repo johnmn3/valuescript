@@ -1,18 +1,28 @@
 vs-record 1
 name vs.core/prog--seqable?--1
 source src/vs/core.vs
+<<<<<<< HEAD
 span sha256:3b6cc411bba062d95eeb31dfcc4be4c48e3def5b483191f3cde2a4757d19f86b 230
 module fn fn.wasm sha256:cf5029c3df3ef1477a0d93d6c14cca5021afceb740643208245c089d590e4a8c 2085 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-str?"
 leaf fn 2 "vs.core/line-view?"
 leaf fn 3 "vs.core/prog-h-tuple?"
+=======
+span sha256:e14948ccf0a26266c006182573ca46c73c1dcbba163860f9a0e3e92e5980c9a5 285
+module fn fn.wasm sha256:55381811035436b849b12f1ae49ab42224cc6029062651c4b6c04b89af2eeb53 1948 kind=1
+leaf fn 0 "clojure.lang.Seqable"
+leaf fn 1 "vs.core/prog-h-implements?"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-str?"
+>>>>>>> origin/main
 leaf fn 4 "vs.core/rt-kvec?"
 leaf fn 5 "vs.core/rt-vecform?"
 leaf fn 6 "vs.core/rt-acc?"
 leaf fn 7 "vs.core/rt-seqview?"
 leaf fn 8 "vs.core/rt-klist?"
 leaf fn 9 "vs.core/rt-lazy?"
+<<<<<<< HEAD
 leaf fn 10 "vs.core/line-range?"
 leaf fn 11 "vs.core/rt-map?"
 leaf fn 12 "vs.core/prog-h-host-unseqable?"
@@ -21,3 +31,11 @@ inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-vec?
 layout value
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+leaf fn 10 "vs.core/rt-map?"
+leaf fn 11 "vs.core/prog-h-host-unseqable?"
+inline vs.core/prog-h-pred-seq?
+inline vs.core/prog-h-pred-vec?
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

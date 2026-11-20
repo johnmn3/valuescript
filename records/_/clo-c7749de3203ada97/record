@@ -1,0 +1,11 @@
+vs-record 1
+name clo-c7749de3203ada97
+source vendor/eve/src/eve/map.cljc
+span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
+order 1011133
+module clo-c7749de3203ada97 clo-c7749de3203ada97.wasm sha256:2a2d343e81b00f147b680279fae4bf7459722451c847001ca856a47119236fe5 352 kind=1 cid=clo-c7749de3203ada97 capc=1 argc=1 arity=66
+module clo-c7749de3203ada97.1 clo-c7749de3203ada97.1.wasm sha256:2a2d343e81b00f147b680279fae4bf7459722451c847001ca856a47119236fe5 352 kind=1 cid=clo-c7749de3203ada97 capc=1 argc=1 arity=66
+leaf clo-c7749de3203ada97 0 "eve.core/conj"
+leaf clo-c7749de3203ada97.1 0 "eve.core/conj"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,36 @@
+vs-record 1
+name eve.process/create-exclusive!
+source vendor/eve/adapters/process/vs/src/eve/process.vs
+span sha256:83c8beeadf405f124fd4a214799749baba44b70875151fc4d9143598113557bf 542
+module meta meta.wasm sha256:e960fc6e50abb6d11119557aca37fbc55eadbec1ea7662e67947a644fe6323c1 929 kind=0
+module fn fn.wasm sha256:2c3f6be6ef3ef5a9b92a8e4f70743cd0a91576953a6b1a4b8f6a80cd2dd8927d 817 kind=1 arity=65
+leaf meta 0 "eve.process/create-exclusive!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.process"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01create-exclusive!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Create the file at path, empty, if no file is there \xe2\x80\x94 one atomic step\x0a   against every other process (wasi/path-write's create-exclusive mode):\x0a   true for the process that created it, false when it already existed."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01path"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 ""
+leaf fn 1 "wasi/path-write"
+leaf fn 2 "vs.core/num-zero?"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "eve.process/create-exclusive!: WASI errno "
+leaf fn 5 " creating "
+leaf fn 6 "str"
+leaf fn 7 "\x02:path"
+leaf fn 8 "\x02:errno"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

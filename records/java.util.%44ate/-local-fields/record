@@ -1,0 +1,35 @@
+vs-record 1
+name java.util.Date/-local-fields
+source src/java/util/Date.vs
+span sha256:3e79ef58503c9c24107145af6fe6bfafd30a8af348af4b93697c8e0efabe52a3 171
+order 1006730
+module fn fn.wasm sha256:ef535a93d37818a978563aa0a38c57e7ac531b79df4825b2f11ce9b0d49bd329 2114 kind=1 arity=65
+leaf fn 0 "\x02:millis"
+leaf fn 1 "get"
+leaf fn 2 "java.util.TimeZone/-default"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "TZ"
+leaf fn 6 "System/getenv"
+leaf fn 7 "string?"
+leaf fn 8 "java.util.TimeZone/-zones"
+leaf fn 9 "contains?"
+leaf fn 10 "java.util.TimeZone/-aliases"
+leaf fn 11 "UTC"
+leaf fn 12 "\x02:id"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "\x02:vs-type"
+leaf fn 15 "java.util.TimeZone"
+leaf fn 16 "assoc"
+leaf fn 17 "reset!"
+leaf fn 18 "java.util.TimeZone/-fixed"
+leaf fn 19 "java.util.TimeZone/-custom-offset"
+leaf fn 20 "GMT"
+leaf fn 21 "\x02:raw"
+leaf fn 22 "\x02:dst"
+leaf fn 23 "\x02:rule"
+leaf fn 24 "\x02:names"
+leaf fn 25 "java.util.TimeZone/-in-dst?"
+leaf fn 26 "java.util.TimeZone/-fields"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

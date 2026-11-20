@@ -1,0 +1,16 @@
+vs-record 1
+name clo-07bf1e1e0f6c4486
+source vendor/eve/src/eve/set.cljc
+span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
+order 1011176
+module clo-07bf1e1e0f6c4486 clo-07bf1e1e0f6c4486.wasm sha256:b7fd3a80939025fcb4ed95cdd33e3dcd59f14b6b3d37b24f2e673fff6f855aab 556 kind=1 cid=clo-07bf1e1e0f6c4486 capc=0 argc=3 arity=67
+leaf clo-07bf1e1e0f6c4486 0 "\x01eve.set\x00TransientEveHashSet"
+leaf clo-07bf1e1e0f6c4486 1 "eve.type-readers/ITypeFields--vs-t--type-fields"
+leaf clo-07bf1e1e0f6c4486 2 "lookup-value"
+leaf clo-07bf1e1e0f6c4486 3 "vs.core/rt-ptab-call1"
+leaf clo-07bf1e1e0f6c4486 4 "\x02:s"
+leaf clo-07bf1e1e0f6c4486 5 "\x02:sio"
+leaf clo-07bf1e1e0f6c4486 6 "\x02:pending"
+leaf clo-07bf1e1e0f6c4486 7 "eve.type-readers/write-tagged!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

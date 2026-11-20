@@ -1,0 +1,66 @@
+vs-record 1
+name eve.net.bignum/modinv-limbs
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:a6547f01f2e140243a4837ddc388efa040ed4fd8b381c844ff678dbdb5d27542 471
+module meta meta.wasm sha256:a30e41a45d82375da15ffcdf395c9ea21cffbdb56f670962ae568087b96c8e75 795 kind=0
+module fn fn.wasm sha256:a773acbfb9b94bfb47b71b0c67538f2584865dea86444f81fa818e5290fe1fb6 5715 kind=1 arity=66
+leaf meta 0 "eve.net.bignum/modinv-limbs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bignum"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01modinv-limbs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a^-1 mod n, or nil: n odd (HAC 14.64), or n even with a odd (one division)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01n"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq"
+leaf fn 1 "nth"
+leaf fn 2 "vs.core/num-odd?"
+leaf fn 3 "eve.net.bignum/modinv-odd"
+leaf fn 4 "empty?"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "repeat"
+leaf fn 8 "vec"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "transient"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "vs.core/num-inc"
+leaf fn 13 "eve.net.bignum/BASE"
+leaf fn 14 "lookup-value"
+leaf fn 15 "vs.core/num-quot"
+leaf fn 16 "vs.core/num-mod"
+leaf fn 17 "assoc!"
+leaf fn 18 "persistent!"
+leaf fn 19 "vector?"
+leaf fn 20 "into"
+leaf fn 21 "peek"
+leaf fn 22 "vs.core/num-zero?"
+leaf fn 23 "pop"
+leaf fn 24 "identity"
+leaf fn 25 "vs.core/rt-lng-bits"
+leaf fn 26 "vs.core/num-sub"
+leaf fn 27 "vs.core/num-neg?"
+leaf fn 28 "conj!"
+leaf fn 29 "bignum/sub: a < b"
+leaf fn 30 "vs.core/rt-kvmap-own"
+leaf fn 31 "ex-info"
+leaf fn 32 "throw-error"
+leaf fn 33 "eve.net.bignum/divmod"
+leaf fn 34 "vs.core/num-gt"
+leaf fn 35 "vs.core/num-dec"
+leaf fn 36 "second"
+inline eve.net.bignum/mod-limbs
+inline eve.net.bignum/mul
+inline eve.net.bignum/odd?*
+inline eve.net.bignum/sub
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

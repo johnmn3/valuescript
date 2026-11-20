@@ -1,0 +1,13 @@
+vs-record 1
+name clo-e1300e82bdc9cb36
+source vendor/eve/src/eve/hamt_batch.cljc
+span sha256:ac53c5e991cfae8637ab43051d35cdf7d75321da4142acc647768b582ba31636 713
+order 1006580
+module clo-e1300e82bdc9cb36 clo-e1300e82bdc9cb36.wasm sha256:cb08d317a00e53abc50a02f5252b2662f6abfa58976e424a45f4cc4f3da55ca2 723 kind=1 cid=clo-e1300e82bdc9cb36 capc=0 argc=2 arity=66
+leaf clo-e1300e82bdc9cb36 0 "clo-2336abd66c161e19"
+leaf clo-e1300e82bdc9cb36 1 "keep-indexed"
+leaf clo-e1300e82bdc9cb36 2 "first"
+leaf clo-e1300e82bdc9cb36 3 "assoc"
+leaf clo-e1300e82bdc9cb36 4 "conj"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

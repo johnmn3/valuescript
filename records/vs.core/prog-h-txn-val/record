@@ -1,12 +1,12 @@
 vs-record 1
 name vs.core/prog-h-txn-val
 source src/vs/core.vs
-span sha256:7d7fc4684134820aee61220ad17b16d70676261a559f60addf5f6dd99011ca15 150
-module fn fn.wasm sha256:bb01e166cc943d9ef89e416e92e804c9054cad6150ab6988de5f44a82e192a18 783 kind=1
+span sha256:44f461e84e04f8771e13640370ab18aaafe230c783d58a59e1e6267e387139df 143
+module fn fn.wasm sha256:e821ddd5c442cc326c1c466d4b79ee9fecc536f5c2f2b60fe5c8458fbfb970e0 784 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-seqn"
 leaf fn 2 "vs.core/rt-ident?"
-leaf fn 3 "js/kr.runtime_deref"
+leaf fn 3 "vs.core/rt-atom-peek"
 inline vs.core/prog-h-txn-at
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

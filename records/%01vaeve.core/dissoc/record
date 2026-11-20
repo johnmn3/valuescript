@@ -1,0 +1,37 @@
+vs-record 1
+name vaeve.core/dissoc
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:f1cba6c1bcc643e5e5c61f364bd7c14abba9ff01f66dd73125440c6f5719bccc 374
+order 1004754
+module fn fn.wasm sha256:7d8416b6461240b6acc58b53389a2c7d9f678378398d685cc3c0fd943c194d5c 636 kind=1 arity=67
+module clo-0d8d7c70ca5811b4 clo-0d8d7c70ca5811b4.wasm sha256:fe7f1d527a5a72e5d254acf7bc8422e884437a0287e9740a88eedde1eac182b9 1400 kind=1 cid=clo-0d8d7c70ca5811b4 capc=0 argc=1 arity=65
+leaf fn 0 "eve.core/-dissoc"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "eve.core/IMap--vs-t--dissoc"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/rt-ptab-call2"
+leaf fn 5 "reduce"
+leaf clo-0d8d7c70ca5811b4 0 "seq?"
+leaf clo-0d8d7c70ca5811b4 1 "first"
+leaf clo-0d8d7c70ca5811b4 2 "\x01let"
+leaf clo-0d8d7c70ca5811b4 3 "\x01let*"
+leaf clo-0d8d7c70ca5811b4 4 "\x01loop"
+leaf clo-0d8d7c70ca5811b4 5 "\x01loop*"
+leaf clo-0d8d7c70ca5811b4 6 "\x01binding"
+leaf clo-0d8d7c70ca5811b4 7 "set"
+leaf clo-0d8d7c70ca5811b4 8 "contains?"
+leaf clo-0d8d7c70ca5811b4 9 "second"
+leaf clo-0d8d7c70ca5811b4 10 "vector?"
+leaf clo-0d8d7c70ca5811b4 11 "eve.types/bind-names"
+leaf clo-0d8d7c70ca5811b4 12 "make-fn-value"
+leaf clo-0d8d7c70ca5811b4 13 "take-nth"
+leaf clo-0d8d7c70ca5811b4 14 "mapcat"
+leaf clo-0d8d7c70ca5811b4 15 "\x01fn"
+leaf clo-0d8d7c70ca5811b4 16 "\x01fn*"
+leaf clo-0d8d7c70ca5811b4 17 "clo-19a3406962dc2fa3"
+leaf clo-0d8d7c70ca5811b4 18 "rest"
+leaf clo-0d8d7c70ca5811b4 19 "\x01letfn"
+leaf clo-0d8d7c70ca5811b4 20 "vs.core/num-equals"
+leaf clo-0d8d7c70ca5811b4 21 "clo-07726216712495f9"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,12 @@
+clojure.core/merge
+clojure.core/nth
+eve.net.u64/hex
+eve.net.xxh3/xxh3-128-words
+list
+str
+vec
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

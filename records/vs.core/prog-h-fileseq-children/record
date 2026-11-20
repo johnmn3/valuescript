@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-fileseq-children
 source src/vs/core.vs
-span sha256:b4bf315d6c4c0236568e53946a5d2579423b4769ff77224d71ab919afcd2a0f3 863
-module fn fn.wasm sha256:204371c8bd801272658ec3bba658b7e53ea9720c7da4c3123578a4ce7807d411 2149 kind=1
+span sha256:10c485c24581ee07892af4963f924fd7bd9139a6bf766ffe62b776b599ab1764 787
+module fn fn.wasm sha256:2113cdced253a5b3de77822dd63295427d579b83cfbb21a4ae2f9d2d8888007e 2003 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "wasi/path-readdir"
 leaf fn 2 "vs.core/rt-num?"
@@ -10,15 +10,13 @@ leaf fn 3 "vs.core/rt-strlen"
 leaf fn 4 "vs.core/rt-blob-off"
 leaf fn 5 "mmap/i32"
 leaf fn 6 "vs.core/rt-ssub"
-leaf fn 7 "."
-leaf fn 8 "values-equal"
-leaf fn 9 ".."
-leaf fn 10 "vs.core/rt-str-byte?"
-leaf fn 11 "vs.core/rt-scat"
-leaf fn 12 "/"
-leaf fn 13 "vs.core/rt-accpush"
-leaf fn 14 "mmap/i64"
-leaf fn 15 "greater-or-equal"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.core/rt-str-byte?"
+leaf fn 9 "vs.core/rt-scat"
+leaf fn 10 "/"
+leaf fn 11 "vs.core/rt-accpush"
+leaf fn 12 "mmap/i64"
+leaf fn 13 "greater-or-equal"
 inline vs.core/prog-h-fileseq-join
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

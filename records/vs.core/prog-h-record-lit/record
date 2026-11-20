@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-record-lit
 source src/vs/core.vs
 span sha256:92296f70505761e38e0b7e94b8fcb8f0e42b6eaffc6706e70c2ad8be1f346960 600
-module fn fn.wasm sha256:6e64ebffe1ac0d789c54a86f6ba47e5b98c9885524f1e00bce99fc57f05c1fb6 1194 kind=1
+module fn fn.wasm sha256:d6befbabd1a2df161aa1f9f8a9e159ea18ad78e3c63dc2bff6f7c9422122ba44 1372 kind=1
 leaf fn 0 "vs.core/prog-h-rec-key-of"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-map0"
@@ -15,14 +15,16 @@ leaf fn 8 " vs-record "
 leaf fn 9 "vs.core/rt-scat"
 leaf fn 10 "vs.core/rt-var-find"
 leaf fn 11 "vs.core/prog-h-rd-post"
-leaf fn 12 "vs.core/prog-h-pred-uvec?"
-leaf fn 13 "vs.core/prog-h-record-from-vec"
-leaf fn 14 "vs.core/rt-map?"
-leaf fn 15 "vs.core/prog-h-record-from-map"
-leaf fn 16 "Unreadable constructor form starting with \"#"
-leaf fn 17 "\""
-leaf fn 18 "java.lang.RuntimeException"
+leaf fn 12 "clojure.lang.IPersistentVector"
+leaf fn 13 "vs.core/prog-h-implements?"
+leaf fn 14 "vs.core/prog-h-pred-uvec?"
+leaf fn 15 "vs.core/prog-h-record-from-vec"
+leaf fn 16 "vs.core/rt-map?"
+leaf fn 17 "vs.core/prog-h-record-from-map"
+leaf fn 18 "Unreadable constructor form starting with \"#"
+leaf fn 19 "\""
+leaf fn 20 "java.lang.RuntimeException"
 inline vs.core/prog--vector?--1
 inline vs.core/prog-h-throwable
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

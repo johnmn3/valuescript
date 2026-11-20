@@ -2,7 +2,7 @@ vs-record 1
 name vs.reader/vs-number-whole
 source src/vs/reader.vs
 span sha256:ae7e54670355a41a8ce5415f60e5ea78ed403d4e71cc8ad21f9acd74ea48437c 710
-module fn fn.wasm sha256:f5d67865d26c758e4abd1d582b5c41c225cc656f619984af07b56e4c93a13350 2075 kind=1
+module fn fn.wasm sha256:7a6b04c62d6c705be2dc9e03e553b6778f5017b4df1b29aa4c8ffe2ba49a8556 2075 kind=1
 leaf fn 0 "vs.reader/cursor-peek-byte"
 leaf fn 1 "vs.reader/vs-number-end?"
 leaf fn 2 "values-equal"
@@ -17,4 +17,4 @@ leaf fn 10 "str"
 leaf fn 11 "vs.core/prog-h-throwable"
 leaf fn 12 "throw-error"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

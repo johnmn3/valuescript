@@ -1,0 +1,40 @@
+vs-record 1
+name eve.array/subtype->type-kw
+source vendor/eve/src/eve/array.cljc
+span sha256:3fd20fc5b1386ffa15d90a56cb546d7423b4b93e7195d277c4245cfc4eadfdac 232
+module meta meta.wasm sha256:b0ce8261b9cb98bb7ec7680454a417ec2992c9fd6b8a266a3ea3b06319c9663d 750 kind=0
+module fn fn.wasm sha256:6f436bd6a41cbffe03a7200bf077b3e443d51d7c611cbcada167e5797478bb95 1528 kind=1 arity=65
+leaf meta 0 "eve.array/subtype->type-kw"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01subtype->type-kw"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Subtype code \xe2\x86\x92 type keyword (for printing)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01code"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-int"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "\x02:uint8"
+leaf fn 3 "\x02:int8"
+leaf fn 4 "\x02:uint8-clamped"
+leaf fn 5 "\x02:int16"
+leaf fn 6 "\x02:uint16"
+leaf fn 7 "\x02:int32"
+leaf fn 8 "\x02:uint32"
+leaf fn 9 "\x02:float32"
+leaf fn 10 "\x02:float64"
+leaf fn 11 "java.lang.IllegalArgumentException"
+leaf fn 12 "No matching clause: "
+leaf fn 13 "str"
+leaf fn 14 "vs.core/prog-h-throwable"
+leaf fn 15 "throw-error"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

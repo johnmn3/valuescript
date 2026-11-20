@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/with-local-vars-core
 source src/vs/macros.vs
 span sha256:619502f7a8527cdc73221e3b196adcfdbd7021c9938a2b9fa7fcab5de63a3177 832
-module fn fn.wasm sha256:d8f6f97b9d632ae855695cecf7acc938697425069c3c93afd236d40f6f43a981 5596 kind=1
+module fn fn.wasm sha256:3f3c008d7eb38409cebb55d8122db2e60b2a2f7e067b68612659104633a288f5 5568 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.macros/-even?"
@@ -42,4 +42,4 @@ inline vs.macros/-throw-err
 inline vs.macros/-val-eq
 inline vs.macros/-vec0
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,10 @@
+clojure.core/merge
+eve.int32/i32
+eve.int32/imul
+list
+vs.core/num-bxor
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

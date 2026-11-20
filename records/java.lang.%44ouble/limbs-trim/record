@@ -1,0 +1,13 @@
+vs-record 1
+name java.lang.Double/limbs-trim
+source src/java/lang/Double.vs
+span sha256:df18139500f476db5a68ac3d305fd62e7b07efdc51cee8c5289ce7d9625d3f93 82
+order 1007030
+module fn fn.wasm sha256:05708598d9fc3cd2ddf40869ed430b23a7f0904f01a6d55b992dcd21a55259e8 639 kind=1 arity=65
+leaf fn 0 "count"
+leaf fn 1 "greater-than"
+leaf fn 2 "peek"
+leaf fn 3 "values-equal"
+leaf fn 4 "pop"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

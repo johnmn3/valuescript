@@ -1,0 +1,25 @@
+vs-record 1
+name eve.atom/HOLD_JOINING
+source vendor/eve/src/eve/atom.cljc
+span sha256:f209cc2b293ee41c11764a964ce922fbe1ff867b35828f3b2ee6899d0b8b7559 46
+module value value.wasm sha256:fdc6338361109ab7cba25deecf1acfb8f9d339c94259e07fde727dcd5201b645 548 kind=2
+module meta meta.wasm sha256:f2a1f915dc0cce5a161f7a24cdf8cf0203a42ef1c59b4a223d17fcbe03c2178d 688 kind=0
+leaf value 0 "eve.atom/HOLD_JOINING"
+leaf value 1 "eve.deftype-proto.data/MAX_WORKERS"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/num-inc"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/HOLD_JOINING"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01HOLD_JOINING"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,21 +2,10 @@ vs-record 1
 name vs.core/prog-h-type-shape!
 source src/vs/core.vs
 span sha256:23fa5c406c0c1f4d33b24a9084743887c7882a4ef1905bbe3e7d7f2e90be1a7e 202
-module fn fn.wasm sha256:c4eacb6466417e801961c419d13ba475cdc89469ce1276db01c4344367b7ca59 1230 kind=1
-leaf fn 0 "vs.core/rt-count"
-leaf fn 1 "|"
-leaf fn 2 "vs.core/rt-scat"
-leaf fn 3 "vs.core/-c2-nth2"
-leaf fn 4 ":"
-leaf fn 5 "vs.core/rt-text?"
-leaf fn 6 "vs.core/rt-num?"
-leaf fn 7 "vs.core/rt-str1"
-leaf fn 8 "vs.core/deferred-text?"
-leaf fn 9 "vs.core/materialise-text!"
-leaf fn 10 "vs.core/prog-h-str1"
-leaf fn 11 "vs.core/rt-shape-register"
-leaf fn 12 "vs.core/prog-h-type-note!"
-leaf fn 13 "vs.core/prog-h-struct-install!"
-inline vs.core/prog-h-shape-sig
-layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+module fn fn.wasm sha256:2da1046a9c691cc7fad84e4c6946893ee28911b4f8527c3d610db99c3f70f390 487 kind=1
+leaf fn 0 "vs.core/prog-h-shape-sig"
+leaf fn 1 "vs.core/rt-shape-register"
+leaf fn 2 "vs.core/prog-h-type-note!"
+leaf fn 3 "vs.core/prog-h-struct-install!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

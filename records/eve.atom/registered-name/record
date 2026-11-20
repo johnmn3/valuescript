@@ -1,0 +1,36 @@
+vs-record 1
+name eve.atom/registered-name
+source vendor/eve/src/eve/atom.cljc
+span sha256:219ff805a445bb640c0104702e2092a61173ed2dc4c88e263c9bc9d3bb1052f9 294
+module meta meta.wasm sha256:4c3ad44652c8f6111e48e6150fd650412594d83de6348beefe9fa2f0410da1e1 812 kind=0
+module fn fn.wasm sha256:008d0ba224270d42af08fd6629b479781c7ad1e82cc94e0a9f1b7fc41d4bfe1e 834 kind=1 arity=65
+leaf meta 0 "eve.atom/registered-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01registered-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The name eve atom a is registered under in its domain's registry, or nil\x0a   (the domain itself, slot 0, has none)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "identity"
+leaf fn 4 "vs.core/num-zero?"
+leaf fn 5 "clo-4715310918b7a978"
+leaf fn 6 "eve.atom/IEveAtom--vs-t--domain-state"
+leaf fn 7 "eve.atom/plain-deref"
+leaf fn 8 "some"
+inline eve.atom/-atom-slot-idx
+inline eve.atom/atom-domain-state
+inline eve.atom/read-registry
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

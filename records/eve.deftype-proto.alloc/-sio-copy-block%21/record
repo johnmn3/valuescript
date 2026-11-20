@@ -1,0 +1,12 @@
+vs-record 1
+name eve.deftype-proto.alloc/-sio-copy-block!
+source vendor/eve/src/eve/obj.cljc
+span sha256:ee1fa9a72130e7cb030c5439f0c9e0f5b5f296eaaec0a17b5aaa8691b055c49b 30
+order 18
+module fn fn.wasm sha256:a008f9f7d77a4536268974b8ed34cb3ce7548e85dac2755be108cc57ccd0fbad 758 kind=1 arity=70
+leaf fn 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-copy-block!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-fn"
+leaf fn 3 "apply"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

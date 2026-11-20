@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Float/POSITIVE_INFINITY
+source src/java/lang/Float.vs
+span sha256:f484dce874db33f26f9e9a5c8ac9d8073df70333e5d0227aee7f004ba8a7ee20 29
+module value value.wasm sha256:6a198008c3394ceee91b9d8719bc0ede7be8b412078eeb1ce4c1322da944b999 523 kind=2
+leaf value 0 "java.lang.Float/POSITIVE_INFINITY"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

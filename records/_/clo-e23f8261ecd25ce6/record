@@ -1,0 +1,12 @@
+vs-record 1
+name clo-e23f8261ecd25ce6
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+order 2
+module clo-e23f8261ecd25ce6 clo-e23f8261ecd25ce6.wasm sha256:645771298408dac38cfc81e46eb06039f5ca3370bb89be5768fe8a51ee991cc0 477 kind=1 cid=clo-e23f8261ecd25ce6 capc=0 argc=1 arity=65
+leaf clo-e23f8261ecd25ce6 0 "\x02:state"
+leaf clo-e23f8261ecd25ce6 1 "get"
+leaf clo-e23f8261ecd25ce6 2 "deref"
+leaf clo-e23f8261ecd25ce6 3 "count"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

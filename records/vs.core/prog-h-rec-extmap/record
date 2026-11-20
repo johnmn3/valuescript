@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-rec-extmap
 source src/vs/core.vs
 span sha256:e627c50dd52d03b802b6ffb865f4d4f98fffa9b5ef1963bae17331bb15ad70d4 420
-module fn fn.wasm sha256:b9c881058981e96bfc6b51fab7f001ecf9a0cc9ca3a5bc4121aa1f5cd52cb63d 3088 kind=1
+module fn fn.wasm sha256:72d7565e44daeb6fcacb31609e0fa99d98cc9303bdeefdad34107cd1b99f4af9 5005 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "vs.core/rt-nil"
@@ -20,11 +20,14 @@ leaf fn 13 "vs.core/prog--seq"
 leaf fn 14 "vs.core/rt-map0"
 leaf fn 15 "values-equal"
 leaf fn 16 "vs.core/prog--first"
-leaf fn 17 "vs.core/-c2-nth2"
-leaf fn 18 "vs.core/rt-vec-in?"
-leaf fn 19 "vs.core/prog--next"
-leaf fn 20 "vs.core/rt-passoc"
-inline vs.core/prog-h-rec-field?
+leaf fn 17 "vs.core/vector-nth2"
+leaf fn 18 "js-array?"
+leaf fn 19 "vs.core/coll-nth-total"
+leaf fn 20 "vs.core/lazy-nth"
+leaf fn 21 "vs.core/prog-h-rec-field?"
+leaf fn 22 "vs.core/prog--next"
+leaf fn 23 "vs.core/rt-passoc"
+inline vs.core/-c2-nth2
 inline vs.core/prog-h-rec-fields
-layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

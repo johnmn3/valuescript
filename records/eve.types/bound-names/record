@@ -1,0 +1,38 @@
+vs-record 1
+name eve.types/bound-names
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:da3aa04a40a3409d63669fdaf41e2d9b8650644d2eb64a157e506099d9fa4c33 1194
+module meta meta.wasm sha256:7411e95178ad14ee73a469ab0e7fccefaecafbfda5a0df446563f61f6a2e15b7 943 kind=0
+module fn fn.wasm sha256:a5f99cd42caeb89f0362aa3db19a4433adb83097aba694234d303617b455e438 619 kind=1 arity=65
+module clo-091866dc34a97348 clo-091866dc34a97348.wasm sha256:d36db8d0ac2572370991135870c7ce54758c41cbf915c69f76f1373a2d0a5d9e 538 kind=1 cid=clo-091866dc34a97348 capc=2 argc=1 arity=67
+module clo-663ba6f1ff3cfed9 clo-663ba6f1ff3cfed9.wasm sha256:79f031f4ddfcc639684f9d0a1dbe9e82525211a93883059d9756dae41c4ccdc3 470 kind=1 cid=clo-663ba6f1ff3cfed9 capc=0 argc=1 arity=65
+leaf meta 0 "eve.types/bound-names"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.types"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bound-names"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Every symbol a form binds anywhere (fn and method params, let / loop / letfn bindings, destructuring), as names \xe2\x80\x94\x0a   written in the forms VS's macro evaluator runs (no volatile, no clojure.string)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01form"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-0d8d7c70ca5811b4"
+leaf fn 1 "coll?"
+leaf fn 2 "lookup-value"
+leaf fn 3 "seq"
+leaf fn 4 "tree-seq"
+leaf fn 5 "mapcat"
+leaf fn 6 "set"
+leaf clo-091866dc34a97348 0 "first"
+leaf clo-091866dc34a97348 1 "eve.types/rewrite-body"
+leaf clo-663ba6f1ff3cfed9 0 "\x02:cljs-proto-override"
+leaf clo-663ba6f1ff3cfed9 1 "dissoc"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,9 @@
+vs-record 1
+name clojure.lang.PersistentVector/__form12
+source src/clojure/lang/PersistentVector.vs
+span sha256:92c5bb47a90175a664c3f0a9a5669855af0c0a02d2fb83b57b8c3adc11bddc0d 41
+module meta meta.wasm sha256:e7bd9bec02b366ae6d489a77b84d3a9d73074a2df9f80a3329e24d5c5e6b6839 402 kind=0
+leaf meta 0 "clojure.lang.Reversible"
+leaf meta 1 "clojure.lang.PersistentVector/interface!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

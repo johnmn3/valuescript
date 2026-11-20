@@ -1,0 +1,17 @@
+clojure.core/merge
+eve.flat-io/u16
+eve.flat-io/u32
+eve.flat.chunk/bytes-range
+eve.flat.chunk/off-at
+eve.flat.chunk/width-of
+list
+vs.core/num-add
+vs.core/num-inc
+vs.core/num-mul
+vs.core/prog-h-def-meta!
+vs.core/rt-field
+vs.core/rt-field2
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

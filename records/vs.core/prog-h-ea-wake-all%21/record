@@ -1,15 +1,15 @@
 vs-record 1
 name vs.core/prog-h-ea-wake-all!
 source src/vs/core.vs
-span sha256:c74593642f54e6c8682f04ba4c6e3402c7eaede082ed99734edc890bfaf2ad63 455
-module fn fn.wasm sha256:62db6e40d50850af638810a87ab67a3b3d69ed2a0a9e9cadda528b824369c2ca 1438 kind=1
+span sha256:4385cf61656de9e002edf870c7c0405cbf39f12bebab3d11231ae78ba87d80bc 448
+module fn fn.wasm sha256:4a05c6794901b36e391e4b89cbdcbb23b1890c591d41ee07f2b5adf24c88c2aa 1439 kind=1
 leaf fn 0 " vs-arr-parked"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-vec0"
 leaf fn 4 "vs.core/rt-atom-new"
 leaf fn 5 "vs.core/rt-var-put-absent!"
-leaf fn 6 "js/kr.runtime_deref"
+leaf fn 6 "vs.core/rt-atom-peek"
 leaf fn 7 "vs.core/rt-vcount"
 leaf fn 8 "values-equal"
 leaf fn 9 "vs.core/rt-nil"
@@ -23,4 +23,4 @@ leaf fn 16 "vs.core/prog-h-ea-relin!"
 inline vs.core/prog-h-ea-parked
 inline vs.core/prog-h-ea-wake1
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

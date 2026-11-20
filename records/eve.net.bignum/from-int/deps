@@ -1,0 +1,14 @@
+clojure.core/merge
+conj
+eve.net.bignum/BASE
+eve.net.bignum/norm
+list
+vs.core/num-mod
+vs.core/num-quot
+vs.core/num-zero?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-supersede
+vs.core/rt-var-of-fn
+vs.macros/defn-core

@@ -2,26 +2,13 @@ vs-record 1
 name vs.core/prog--disj!--&
 source src/vs/core.vs
 span sha256:55d83c31245ba9bc20004ec3f3e25819ea843b4aefca0ad045982cbf6e55bab1 142
-module fn fn.wasm sha256:121c9e32b985d460cb94e710b2dff1aaae77ce0553832ef42717d53aa6b6aafe 1542 kind=1
+module fn fn.wasm sha256:7324ba611df6a954fcd8aa17f759caab1641f7d9c0a6489366b29ff6094d73ba 599 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"
-leaf fn 2 "vs.core/rt-transient?"
-leaf fn 3 "vs.core/rt-transient-dissoc"
-leaf fn 4 "vs.core/rt-persisted?"
-leaf fn 5 "java.lang.IllegalAccessError"
-leaf fn 6 "Transient used after persistent! call"
-leaf fn 7 "vs.core/prog-h-throwable"
-leaf fn 8 "throw-error"
-leaf fn 9 "vs.core/rt-nil?"
-leaf fn 10 "vs.core/rt-nil"
-leaf fn 11 "vs.core/rt-map?"
-leaf fn 12 "vs.core/rt-set?"
-leaf fn 13 "vs.core/rt-coll-map-dissoc"
-leaf fn 14 "vs.core/rt-set-flag"
-leaf fn 15 "java.lang.ClassCastException"
-leaf fn 16 "disj: not a set: "
-leaf fn 17 "vs.core/rt-jstype"
-leaf fn 18 "vs.core/prog--str--2"
-inline vs.core/prog--disj!--2
+leaf fn 2 "vs.core/prog--disj!--2"
 layout value
+<<<<<<< HEAD
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

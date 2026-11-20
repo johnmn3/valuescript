@@ -6,6 +6,7 @@
 =
 >
 inc
+not
 vs.jit-wasm/-vnth
 vs.jit.wasm-builder/wasm-buffer-byte
 vs.jit.wasm-builder/wasm-buffer-length

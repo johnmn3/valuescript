@@ -1,0 +1,62 @@
+vs-record 1
+name eve.map/edit
+source vendor/eve/src/eve/map.cljc
+span sha256:6b0b7ef47ad38dd12352e04ec20735f7e0d6eb37f1763ea00cdea3f02fa96f5c 725
+module meta meta.wasm sha256:fce6c0747b48a30cc28ce774d7ac66e9e571fef7f99cb0dc5f131e2d2f588037 1224 kind=0
+module fn fn.wasm sha256:09defa0ca28f4e53861761d3bcf1189c887621fbef9c5e47a03cc91116463f1a 412 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:4c196ec0ae7a019c0f54533515bb458838165c7d434880b00a565e4902d6f7b7 3609 kind=1 arity=68
+leaf meta 0 "eve.map/edit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01edit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "(f m), m read through sio (a transient's allocation log), and the blocks of\x0a   m it superseded that sio made freed \xe2\x80\x94 by (walk m m'), the full walk unless\x0a   given one \xe2\x80\x94 the walk between two versions only the transient holds, never\x0a   a block of the map it began from (the operator's\x0a   ruling of 2026-10-21 ET). A value an op replaces that is a collection\x0a   stays: a value read out of the transient may be in use."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01m"
+leaf meta 13 "\x01f"
+leaf meta 14 "\x01walk"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.map/collect-retire-diff-offsets"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.map/edit"
+leaf fn.1 0 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/rt-ptab-call1"
+leaf fn.1 3 "=="
+leaf fn.1 4 "vs.core/prog-h-vs-type"
+leaf fn.1 5 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf fn.1 6 "vs.core/prog-h-type-key"
+leaf fn.1 7 "vs.core/num-equals"
+leaf fn.1 8 "\x02:vs-lay--1679067756"
+leaf fn.1 9 "vs.core/rt-slot-ref"
+leaf fn.1 10 "\x02:keep"
+leaf fn.1 11 "vs.core/rt-field"
+leaf fn.1 12 "deref"
+leaf fn.1 13 "\x02:log"
+leaf fn.1 14 "seq"
+leaf fn.1 15 "first"
+leaf fn.1 16 "vs.core/num-long"
+leaf fn.1 17 "vs.core/rt-lng-bits"
+leaf fn.1 18 "vs.core/num-band"
+leaf fn.1 19 "contains?"
+leaf fn.1 20 "number?"
+leaf fn.1 21 "eve.slab-io/domains"
+leaf fn.1 22 "vs.core/num-add"
+leaf fn.1 23 "mmap/i32"
+leaf fn.1 24 "nth"
+leaf fn.1 25 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn.1 26 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn.1 27 "next"
+inline eve.deftype-proto.alloc/free-owned!
+inline eve.deftype-proto.data/-root-header-off
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

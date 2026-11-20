@@ -1,0 +1,20 @@
+vs-record 1
+name clojure.lang.Murmur3/hashUnencodedChars
+source src/clojure/lang/Murmur3.vs
+span sha256:bb159660ce761f538cb7b8e6e6dcf0bd604c929901dfb0f879704ba9253af3ab 502
+order 1000530
+module fn fn.wasm sha256:3ee2d95483f3e5b4513cdc7d89a37a25bc737d260523874e0cad4e7a334479c6 2382 kind=1 arity=65
+leaf fn 0 "string?"
+leaf fn 1 "toString"
+leaf fn 2 "vs.interop/invoke"
+leaf fn 3 "str"
+leaf fn 4 "clojure.lang.Murmur3/char-units"
+leaf fn 5 "count"
+leaf fn 6 "nth"
+leaf fn 7 "clojure.lang.Murmur3/C1"
+leaf fn 8 "lookup-value"
+leaf fn 9 "clojure.lang.Murmur3/C2"
+leaf fn 10 "rem"
+leaf fn 11 "values-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

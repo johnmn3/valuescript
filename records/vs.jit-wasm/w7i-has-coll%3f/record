@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-has-coll?
 source src/vs/jit_wasm.vs
 span sha256:e352b90d5493c0e6e2f997d3a71cab1d1693838020c41c09731694ed3db26ce2 1147
-module fn fn.wasm sha256:6f0774eae280252b8b5602bf0218a3e6b3a69448196792cc6ad3ee8a667a2ee2 2296 kind=1
+module fn fn.wasm sha256:82b469d08fa21e771554bb40bc4c91f95e720b2ea65ceee1c94cbe5f32f2cc6f 2356 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w7i-node-ref-count"
 leaf fn 2 "vs.jit-wasm/w7i-node-ref"
@@ -12,4 +12,4 @@ leaf fn 5 "vs.jit-wasm/w7i-seq-ref-count"
 leaf fn 6 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 7 "vs.jit-wasm/ir-count"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

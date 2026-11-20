@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.NoSuchElementException/__form1
+source src/java/util/NoSuchElementException.vs
+span sha256:07ba758ea3c518e87e1cf6c9148acc31050dbbd6a92a1bfd81e6b10eb6eb10cc 112
+module meta meta.wasm sha256:4177a159eefad8a40a88851f4a09f81780a89ca79258fed4e1b9b5e92d09220c 494 kind=0
+leaf meta 0 "java.util.NoSuchElementException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.RuntimeException"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

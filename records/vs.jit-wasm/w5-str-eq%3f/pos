@@ -6,8 +6,9 @@ vs-pos 1 relative
 443 2 2 3 6 39
 445 2 4 14 4 30 vs.jit-wasm/w2-str-lit?
 835 2 4 10 4 48 or
+837 2 -4 5 -4 31 vs.jit-wasm/w1-emit-interned
 924 2 4 31 4 47 vs.jit-wasm/w2-str-lit?
-1314 2 4 10 4 48 or
+1314 2 -4 5 -4 31 vs.jit-wasm/w1-emit-interned
 1315 2 4 5 6 38 and
 1401 2 5 10 5 37 vs.jit-wasm/w5-str-operand-ok?
 1904 2 4 5 6 38 and

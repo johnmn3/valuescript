@@ -1,0 +1,22 @@
+vs-record 1
+name java.lang.Object/__form5
+source src/java/lang/Object.vs
+span sha256:8bc526abc56824aca9094c5b007d1d7628bb79fb01c99c46cfc8331b7c8b53a1 746
+module meta meta.wasm sha256:71afce9e7bf4c9485b12f8b49207d9b490c065553e845a09045aad0aedc38837 712 kind=0
+leaf meta 0 "java.lang.Object"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:ctor"
+leaf meta 4 "clo-3b0846d6a4742527"
+leaf meta 5 "\x02:methods"
+leaf meta 6 "hashCode"
+leaf meta 7 "clo-99ccdf4f5f251c91"
+leaf meta 8 "toString"
+leaf meta 9 "clo-5b4c7d04d0c169d7"
+leaf meta 10 "vs.core/rt-kvmap-own"
+leaf meta 11 "vs.interop/register-class!"
+inline java.lang.Object/hex
+inline java.lang.Object/object?*
+inline vs.interop/new-object
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

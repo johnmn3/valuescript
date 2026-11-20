@@ -1,0 +1,42 @@
+vs-record 1
+name eve.flat.sister/read-f32
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:662f3c761686a4e54b8eb06077ef191cdf1633e4e1230252605231f831867463 226
+module meta meta.wasm sha256:7623e3d6f23ac43d5262b16bce28a4e98e4b46af989b8f42113cf0a4e73736cd 741 kind=0
+module fn fn.wasm sha256:585586d136bd79d353c44d64abbe644c946faeb9a6ff6e3eb3e904b5e749c914 2559 kind=1 arity=67
+leaf meta 0 "eve.flat.sister/read-f32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-f32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sio"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x01o"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "byte-array"
+leaf fn 7 "mmap/u8"
+leaf fn 8 "vs.core/num-ubyte"
+leaf fn 9 "aset"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 12 "eve.flat-io/chunk"
+leaf fn 13 "eve.flat-io/f32"
+leaf fn 14 "float"
+leaf fn 15 "vs.core/num-ushr"
+inline eve.slab-io/read-bytes
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

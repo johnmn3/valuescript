@@ -1,0 +1,15 @@
+vs-record 1
+name clo-e05a8dec63968c1f
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:176ab13a71c9f601601b46785c805b21e0273e0adc71ffde2a7493f4a4c6fd99 1771
+order 1011014
+module clo-e05a8dec63968c1f clo-e05a8dec63968c1f.wasm sha256:2787158c0a9e2adc4214328de9791a8682673ff5c91b8c3884d455735cd4edba 510 kind=1 cid=clo-e05a8dec63968c1f capc=0 argc=1 arity=65
+module clo-e05a8dec63968c1f.1 clo-e05a8dec63968c1f.1.wasm sha256:2787158c0a9e2adc4214328de9791a8682673ff5c91b8c3884d455735cd4edba 510 kind=1 cid=clo-e05a8dec63968c1f capc=0 argc=1 arity=65
+leaf clo-e05a8dec63968c1f 0 "java.lang.Throwable"
+leaf clo-e05a8dec63968c1f 1 "vs.core/prog-h-catch?"
+leaf clo-e05a8dec63968c1f 2 "throw-error"
+leaf clo-e05a8dec63968c1f.1 0 "java.lang.Throwable"
+leaf clo-e05a8dec63968c1f.1 1 "vs.core/prog-h-catch?"
+leaf clo-e05a8dec63968c1f.1 2 "throw-error"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

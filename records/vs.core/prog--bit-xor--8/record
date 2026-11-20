@@ -5,4 +5,8 @@ span sha256:097523c7b23d55f2c9c008390e2295ca6d23e7faa7e548a49a3e8364071796d5 190
 module fn fn.wasm sha256:e5af67db2f2aa55e0c1bbd4d2862611ed53b740670ff4ac3623a5fbb8458ed19 418 kind=1
 leaf fn 0 "vs.core/prog--bit-xor--2"
 layout none
+<<<<<<< HEAD
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

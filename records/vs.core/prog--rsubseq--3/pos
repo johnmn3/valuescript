@@ -2,7 +2,11 @@
 vs-pos 1 relative
 376 2 2 7 2 27 vs.core/prog-h-sc-up?
 480 2 2 3 4 80
+<<<<<<< HEAD
 482 2 3 26 3 64
+=======
+482 2 0 9 0 20
+>>>>>>> origin/main
 496 2 3 5 3 84 vs.core/prog--take-while--2
 498 2 3 65 3 83
 507 2 3 5 3 84 vs.core/prog--take-while--2
@@ -12,3 +16,17 @@ vs-pos 1 relative
 886 2 4 5 4 79 vs.core/prog-h-sc-head
 1237 2 2 3 4 80
 1238 0 0 0 0 0
+<<<<<<< HEAD
+=======
+== clo-b0a0c72591bcde53
+vs-pos 1 relative
+325 2 4 37 4 55
+364 2 4 21 4 66 vs.core/prog-h-sc-from
+369 2 0 9 0 20
+389 2 3 65 3 83
+394 2 4 37 4 55
+425 2 3 5 3 84 vs.core/prog--take-while--2
+429 2 2 7 2 27 vs.core/prog-h-sc-up?
+433 2 4 37 4 55
+472 0 0 0 0 0
+>>>>>>> origin/main

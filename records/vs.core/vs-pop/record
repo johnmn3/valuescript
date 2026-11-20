@@ -1,11 +1,8 @@
 vs-record 1
 name vs.core/vs-pop
 source src/vs/core.vs
-span sha256:93ff152f8d9d60f5bde3246280b3c2bd286e4da55278327a992ca4bff3b5b7a8 279
-module fn fn.wasm sha256:85432b30ace967a56902bb97e041e1a515cfab71a14053e1263461f05c1e81be 808 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/vector-pop-arm"
-leaf fn 2 "vs.core/list-pop-arm"
-leaf fn 3 "vs.core/coll-pop-rest"
-layout value collection
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+span sha256:86eab5100dad0689a631a1a5321418c363efa14a67cbd33b64d19365979a875b 156
+module fn fn.wasm sha256:ec872fcae958cefc9e2e44240cbe47fe4e389a5ae9354bb7448cdd96f52843df 351 kind=1
+leaf fn 0 "vs.core/prog--pop--1"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

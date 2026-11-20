@@ -1,0 +1,48 @@
+vs-record 1
+name eve.flat.chunk/write-symtab!
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:ce3234e9d12db84591c08ab67a3e24058c77a1609743b287819e4ed6ac6f4f8d 700
+module meta meta.wasm sha256:237fe95046bce596ec2a9b3f5bc86d0aea6ad5edc3a7632b0b0cce63a2aa0e69 750 kind=0
+module fn fn.wasm sha256:cea52524c5cc8c43be308e87aba3819142f262390554b6cebc6acf91684316bd 2197 kind=1 arity=67
+leaf meta 0 "eve.flat.chunk/write-symtab!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-symtab!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01w"
+leaf meta 10 "\x01cx"
+leaf meta 11 "\x01width"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:syms"
+leaf fn 1 "get"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "wPos"
+leaf fn 4 "vs.interop/invoke"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "wOff"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "wSeek"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "nth"
+leaf fn 14 "eve.flat.chunk/scalar-body"
+leaf fn 15 "alength"
+leaf fn 16 "vs.core/num-ulong"
+leaf fn 17 "wBytes"
+inline eve.flat-io/buf-bytes
+inline eve.flat-io/buf-off
+inline eve.flat-io/buf-pos
+inline eve.flat-io/buf-seek
+inline eve.flat.chunk/byte-len
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

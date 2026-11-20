@@ -1,0 +1,13 @@
+clojure.core/merge
+eve.codec/TAG-BIGINT
+eve.codec/put-twos!
+eve.codec/tagged
+eve.encoding/integer->twos
+list
+vs.core/char-count
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

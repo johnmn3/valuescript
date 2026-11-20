@@ -1,0 +1,31 @@
+vs-record 1
+name eve.flat.sister/deregister!
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:b70d89e3d5b76293a54fed38ec4b3b4acad70b6bb474acf5d5b6bf027f7c0afa 334
+module meta meta.wasm sha256:d84cd8409a04fcc19dd2e6ce7a12476cc713a24be6b4d086c69c7f987faccbfc 966 kind=0
+module fn fn.wasm sha256:5f0fbd3173c87e3cd38d17926acd8e754efcbc178154e844e21e5eb6167cd4bf 539 kind=1 arity=65
+leaf meta 0 "eve.flat.sister/deregister!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01deregister!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Remove a type's sister registration (the descriptor only; the packed\x0a   reader's factory table is keyed by fingerprint and is left \xe2\x80\x94 a chunk\x0a   written by the type still reads by it). Used by tests that prove the\x0a   conversion runs on the registration."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01type-key"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "eve.flat.sister/descriptors"
+leaf fn 4 "lookup-value"
+leaf fn 5 "dissoc"
+leaf fn 6 "vs.core/prog-h-state-swap-stmt3"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

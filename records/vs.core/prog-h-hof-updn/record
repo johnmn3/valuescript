@@ -1,30 +1,30 @@
 vs-record 1
 name vs.core/prog-h-hof-updn
 source src/vs/core.vs
-span sha256:c94712c3741381e2af20de5ef0ce000653132c36f3ac8a431d8dfff7378f1f69 921
-module fn fn.wasm sha256:80d7ed195e6427d0f50c1980e048f94071a28deea890229df2a7105738e249d0 1236 kind=1
-module clo-df04a611ad01995f clo-df04a611ad01995f.wasm sha256:730261f614a654d1f0378948a46a37e3e5b5a0aa907427c1372c95e3585470b3 882 kind=1 cid=clo-df04a611ad01995f capc=2 argc=1
+span sha256:7fe4fe39ea93d24d0b49fb9f962410aa861b357295649b65b6100375f59c84a9 1049
+module fn fn.wasm sha256:20f95d7b57c2857e1f99ca1ea0d4643caf36c225fd47e8a77dc85393bd5b8a58 1249 kind=1
+module clo-b926b0f4fcc2c797 clo-b926b0f4fcc2c797.wasm sha256:730261f614a654d1f0378948a46a37e3e5b5a0aa907427c1372c95e3585470b3 882 kind=1 cid=clo-b926b0f4fcc2c797 capc=2 argc=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-hof-at"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/-c2-get3"
-leaf fn 4 "vs.core/rt-seq-from"
-leaf fn 5 "vs.core/prog-h-hof-apply"
-leaf fn 6 "vs.core/rt-passoc"
-leaf fn 7 "identity"
-leaf fn 8 "clo-df04a611ad01995f"
+leaf fn 2 "identity"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/-c2-get3"
+leaf fn 5 "vs.core/rt-seq-from"
+leaf fn 6 "vs.core/prog-h-hof-apply"
+leaf fn 7 "vs.core/prog--assoc--3"
+leaf fn 8 "clo-b926b0f4fcc2c797"
 leaf fn 9 "vs.core/rt-vfn"
 leaf fn 10 "vs.core/prog--update-in--3"
 leaf fn 11 "vs.core/prog-h-state-swapn"
 leaf fn 12 "vs.core/prog-h-trampoline"
-leaf clo-df04a611ad01995f 0 "vs.core/rt-accnew"
-leaf clo-df04a611ad01995f 1 "vs.core/rt-nil?"
-leaf clo-df04a611ad01995f 2 "vs.core/rt-items"
-leaf clo-df04a611ad01995f 3 "vs.core/rt-lix"
-leaf clo-df04a611ad01995f 4 "vs.core/rt-hof-len"
-leaf clo-df04a611ad01995f 5 "vs.core/rt-hof-at"
-leaf clo-df04a611ad01995f 6 "vs.core/rt-accpush"
-leaf clo-df04a611ad01995f 7 "vs.core/prog-h-hof-applyv"
+leaf clo-b926b0f4fcc2c797 0 "vs.core/rt-accnew"
+leaf clo-b926b0f4fcc2c797 1 "vs.core/rt-nil?"
+leaf clo-b926b0f4fcc2c797 2 "vs.core/rt-items"
+leaf clo-b926b0f4fcc2c797 3 "vs.core/rt-lix"
+leaf clo-b926b0f4fcc2c797 4 "vs.core/rt-hof-len"
+leaf clo-b926b0f4fcc2c797 5 "vs.core/rt-hof-at"
+leaf clo-b926b0f4fcc2c797 6 "vs.core/rt-accpush"
+leaf clo-b926b0f4fcc2c797 7 "vs.core/prog-h-hof-applyv"
 inline vs.core/prog-h-hof-cat
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

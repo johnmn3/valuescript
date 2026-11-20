@@ -1,0 +1,13 @@
+clojure.core/merge
+eve.deftype-proto.macros/host-deftype
+eve.deftype-proto.type-io/reader-form
+eve.deftype-proto.type-io/type-io-spec
+eve.deftype-proto.vocab/parse-protocol-impls
+eve.deftype.registry/registration-form
+eve.types/host-type
+get
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn

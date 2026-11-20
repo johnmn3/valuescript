@@ -1,0 +1,35 @@
+vs-record 1
+name clo-5264a1b55c283931
+source vendor/eve/src/eve/atom.cljc
+span sha256:d591a9b2ca2ad177b9e08fb69ee7e66744b9a59d5a6fbd793c383e46f73e75e6 2426
+order 1006511
+module clo-5264a1b55c283931 clo-5264a1b55c283931.wasm sha256:20a6cd339e2989c935800a50b461339c04aa73f48a6ab2a4eb09dbe22ba393f8 3307 kind=1 cid=clo-5264a1b55c283931 capc=2 argc=0 arity=66
+leaf clo-5264a1b55c283931 0 "vs.core/rt-lng-bits"
+leaf clo-5264a1b55c283931 1 "eve.deftype-proto.data/MAX_WORKERS"
+leaf clo-5264a1b55c283931 2 "lookup-value"
+leaf clo-5264a1b55c283931 3 "vs.core/num-ge"
+leaf clo-5264a1b55c283931 4 "eve.deftype-proto.data/OFFSET_WS_STATUS"
+leaf clo-5264a1b55c283931 5 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf clo-5264a1b55c283931 6 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf clo-5264a1b55c283931 7 "vs.core/num-mul"
+leaf clo-5264a1b55c283931 8 "vs.core/num-add"
+leaf clo-5264a1b55c283931 9 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf clo-5264a1b55c283931 10 "vs.core/rt-ptab-call2"
+leaf clo-5264a1b55c283931 11 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf clo-5264a1b55c283931 12 "eve.deftype-proto.data/WORKER_STATUS_ACTIVE"
+leaf clo-5264a1b55c283931 13 "=="
+leaf clo-5264a1b55c283931 14 "vs.core/num-zero?"
+leaf clo-5264a1b55c283931 15 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf clo-5264a1b55c283931 16 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+leaf clo-5264a1b55c283931 17 "vs.core/num-neg?"
+leaf clo-5264a1b55c283931 18 "System/currentTimeMillis"
+leaf clo-5264a1b55c283931 19 "vs.core/num-sub"
+leaf clo-5264a1b55c283931 20 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf clo-5264a1b55c283931 21 "vs.core/num-gt"
+leaf clo-5264a1b55c283931 22 "vs.core/num-inc"
+leaf clo-5264a1b55c283931 23 "vs.core/num-min"
+leaf clo-5264a1b55c283931 24 "\x02:floor"
+leaf clo-5264a1b55c283931 25 "get"
+leaf clo-5264a1b55c283931 26 "deref"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

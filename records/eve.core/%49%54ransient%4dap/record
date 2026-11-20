@@ -1,0 +1,45 @@
+vs-record 1
+name eve.core/ITransientMap
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:c4d3ed11f23b1650d08ea1b04dc63eb09dc77ceba11fa73885648d1300cc2d56 50
+module value value.wasm sha256:19fd80a52272677b8233d283d9f575748976ffcc69ad6a97eb479ecc9979605d 410 kind=2
+module meta meta.wasm sha256:dd6878cb121e0162d2b0074dbfb415e98c98ebfb0435a3b3ca32fba8520fd2cd 409 kind=0
+module meta.1 meta.1.wasm sha256:c3a3dfbe377a192b689b0afe3445ed6f4bbc5c95b5acaf2253b8ad114a8ca9bd 675 kind=0
+module meta.2 meta.2.wasm sha256:1c54f048dcd7871c3202ad5d7975d91cf58689f2fe39151338726da2dbae9e99 661 kind=0
+leaf value 0 "eve.core/ITransientMap"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.core/ITransientMap"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.core/ITransientMap--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01ITransientMap--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.core/ITransientMap--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.core"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01ITransientMap--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+inline eve.core/ITransientMap--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,10 +2,10 @@ vs-record 1
 name vs.core/prog-h-trim-ws
 source src/vs/core.vs
 span sha256:25ecc2e669542301278e37811586451a59c4565c6941a6648eac5fd16f8c4455 251
-module fn fn.wasm sha256:e062b22e0cca4f537cd6c8644f58f98fde981f6bb94f8bc18d9688b495393fe9 2175 kind=1
+module fn fn.wasm sha256:1642c8fef04f2fca2e30d84bc6081f0a2af34cf1e714bbd66ed6da3319f8ce0a 2171 kind=1
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/rt-str-byte?"
 leaf fn 2 "vs.core/rt-ssub"
 inline vs.core/prog-h-ws-byte?
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

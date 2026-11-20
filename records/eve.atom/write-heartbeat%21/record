@@ -1,0 +1,45 @@
+vs-record 1
+name eve.atom/write-heartbeat!
+source vendor/eve/src/eve/atom.cljc
+span sha256:2f3b0bb940d029887a8fd2c61172f372d8f831c6997bdc58a2271ae232f19eed 607
+module meta meta.wasm sha256:3b629e917b4492197e9a1b7ecfdd6770b236f6dac21b990fc1012ede65011f87 999 kind=0
+module fn fn.wasm sha256:4775c9c4aeee210b1e11e44b6d5b0fea73f585f32a199d9550cadff1e6a326e2 1239 kind=1 arity=66
+leaf meta 0 "eve.atom/write-heartbeat!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-heartbeat!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Write the clock as a 64-bit millisecond timestamp in two i32 words.\x0a   hi is the quotient by 2^32 (on CLJS `(unsigned-bit-shift-right now 32)` is\x0a   `now >>> 0`: hi was lo and a Node slot never went stale \xe2\x80\x94 round 2, N3)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01root-r"
+leaf meta 12 "\x01slot-idx"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "System/currentTimeMillis"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-quot"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf fn 6 "lookup-value"
+leaf fn 7 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 8 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.core/num-uint"
+leaf fn 11 "vs.core/num-long"
+leaf fn 12 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 13 "vs.core/rt-ptab-call3"
+leaf fn 14 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+inline eve.atom/worker-slot-offset
+inline eve.int32/i32
+inline eve.mem/-store-i32!
+inline eve.process/now-ms
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

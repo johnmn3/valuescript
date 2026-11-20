@@ -1,0 +1,21 @@
+vs-record 1
+name eve.process/stop-timer!
+source vendor/eve/adapters/process/vs/src/eve/process.vs
+span sha256:81d991d3241de19e4ee9e1edba0ca34b69f68b626b8d183ecd047b15cb41747e 26
+module meta meta.wasm sha256:d1c2bc0c508ed99e3d83ce116cca68befac46bd0fc97f3338bc4eaf3b84f9b5b 642 kind=0
+module fn fn.wasm sha256:4dc6ca38298c21e4bf2fe9dfc176a140009795723e42307866839dbfbd2e92ee 329 kind=1 arity=65
+leaf meta 0 "eve.process/stop-timer!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.process"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01stop-timer!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,17 @@
+vs-record 1
+name clo-41b3ed7dd0e4ad0d
+source src/java/util/AbstractMap.vs
+span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
+order 2
+module clo-41b3ed7dd0e4ad0d clo-41b3ed7dd0e4ad0d.wasm sha256:0ad95ec48358ef31f1087fc9f97dc025357eedafb18148fb9e3d1def2ee3bcd9 669 kind=1 cid=clo-41b3ed7dd0e4ad0d capc=0 argc=1 arity=65
+leaf clo-41b3ed7dd0e4ad0d 0 "\x02:state"
+leaf clo-41b3ed7dd0e4ad0d 1 "get"
+leaf clo-41b3ed7dd0e4ad0d 2 "deref"
+leaf clo-41b3ed7dd0e4ad0d 3 "\x02:sorted"
+leaf clo-41b3ed7dd0e4ad0d 4 "true?"
+leaf clo-41b3ed7dd0e4ad0d 5 "\x02:es"
+leaf clo-41b3ed7dd0e4ad0d 6 "count"
+leaf clo-41b3ed7dd0e4ad0d 7 "\x02:m"
+leaf clo-41b3ed7dd0e4ad0d 8 "values-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

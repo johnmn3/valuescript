@@ -2,28 +2,21 @@ vs-record 1
 name vs.core/prog-h-sq-symbol
 source src/vs/core.vs
 span sha256:a39cfaa4a487b7e98444e8d07a45d22b42b1a310dc9ee7d72085c119f9f8173e 706
-module fn fn.wasm sha256:f28b0b6d985d89d2dccecdd123502b76ddb1423c0f33efe0d2be70aac55e4502 2270 kind=1
+module fn fn.wasm sha256:c6029c0475e5c13f7d6f00b6c44d5f6340c4ed7db033f920b462412a249fb9cc 1892 kind=1
 leaf fn 0 "vs.core/prog--namespace--1"
 leaf fn 1 "vs.core/prog--name--1"
 leaf fn 2 "vs.core/rt-strlen"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/rt-str-byte?"
-leaf fn 5 "vs.core/rt-atom-peek"
+leaf fn 5 "vs.core/prog-h-sq-gensym"
 leaf fn 6 "vs.core/rt-nil"
-leaf fn 7 "vs.core/-c2-get3"
-leaf fn 8 "vs.core/rt-ssub"
-leaf fn 9 "__"
-leaf fn 10 "vs.core/rt-scat"
-leaf fn 11 "vs.core/rt-gensym-next"
-leaf fn 12 "vs.core/prog-h-str1"
-leaf fn 13 "__auto__"
-leaf fn 14 "vs.core/rt-mksym2"
-leaf fn 15 "vs.core/rt-passoc"
-leaf fn 16 "vs.core/rt-atom-write!"
-leaf fn 17 "vs.core/prog-h-sq-resolve"
-leaf fn 18 "."
-leaf fn 19 "vs.core/prog-h-default-imports"
-leaf fn 20 "\x02:name"
-inline vs.core/prog-h-sq-gensym
+leaf fn 7 "vs.core/rt-ssub"
+leaf fn 8 "vs.core/rt-mksym2"
+leaf fn 9 "vs.core/prog-h-sq-resolve"
+leaf fn 10 "."
+leaf fn 11 "vs.core/rt-scat"
+leaf fn 12 "vs.core/prog-h-default-imports"
+leaf fn 13 "vs.core/-c2-get3"
+leaf fn 14 "\x02:name"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-emit-typed-node
 source src/vs/wasm/backend.vs
-span sha256:36228406ff9220f4e765b9f6051b02e4c8f1a75a5984df47df54ce9c3048379c 2890
-module fn fn.wasm sha256:0f28b6299ff89379391f8af2b58c63e54137d89bc7538341cfc9c250c5c2e993 9947 kind=1
+span sha256:bf1489e24bfe30717cbd47e4cd3064f66d0aad790793a46526d531e5fa19a3fb 2763
+module fn fn.wasm sha256:7bbe40a4d480c871f400d94c74cbfab392e3aece1e9d788e760640df8120df0b 9690 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/host-abi"
@@ -52,39 +52,34 @@ leaf fn 45 "vs.jit-wasm/w5-mmap-load?"
 leaf fn 46 "vs.wasm.backend/d-mmap-load"
 leaf fn 47 "vs.jit-wasm/w5-field?"
 leaf fn 48 "vs.wasm.backend/d-emit-field"
-leaf fn 49 "vs.jit-wasm/w5-rung-boxed?"
-leaf fn 50 "vs.jit-wasm/w5-rung-mt"
-leaf fn 51 "vs.wasm.backend/d-emit-rung"
-leaf fn 52 "vs.wasm.backend/d-box-rung"
-leaf fn 53 "vs.wasm.backend/d-emit-call-ah"
-leaf fn 54 "vs.wasm.backend/d-emit-if-value"
-leaf fn 55 "vs.wasm.backend/d-emit-do-value"
-leaf fn 56 "vs.wasm.backend/d-emit-let-value"
-leaf fn 57 "vs.wasm.backend/d-emit-loop-at"
-leaf fn 58 "vs.jit-wasm/mkclo-fi"
-leaf fn 59 "greater-or-equal"
-leaf fn 60 "vs.wasm.backend/d-emit-mkclo"
-leaf fn 61 "vs.jit-wasm/w5-uni-env?"
-leaf fn 62 "vs.wasm.backend/d-emit-vector"
-leaf fn 63 "w5-emit-vector: a non-uni env"
-leaf fn 64 "vs.wasm.backend/d-emit-map"
-leaf fn 65 "w5-emit-map: a non-uni env"
-leaf fn 66 "vs.wasm.backend/d-emit-set"
-leaf fn 67 "w5-emit-set: a non-uni env"
-leaf fn 68 "vs.wasm.backend/d-emit-symref"
-leaf fn 69 "vs.wasm.backend/d-emit-set-bang"
-leaf fn 70 "w5-emit-typed: var (the current frame gaps)"
-leaf fn 71 "w5-emit-typed: quote (the current frame gaps)"
-leaf fn 72 "vs.wasm.backend/d-w6-emit-interop"
-leaf fn 73 "vs.wasm.backend/d-w6-emit-new"
-leaf fn 74 "\x01wasm\x00unreachable"
-leaf fn 75 "w5-emit-typed: type "
-leaf fn 76 " (the current frame gaps)"
+leaf fn 49 "vs.wasm.backend/d-emit-call-ah"
+leaf fn 50 "vs.wasm.backend/d-emit-if-value"
+leaf fn 51 "vs.wasm.backend/d-emit-do-value"
+leaf fn 52 "vs.wasm.backend/d-emit-let-value"
+leaf fn 53 "vs.wasm.backend/d-emit-loop-at"
+leaf fn 54 "vs.jit-wasm/mkclo-fi"
+leaf fn 55 "greater-or-equal"
+leaf fn 56 "vs.wasm.backend/d-emit-mkclo"
+leaf fn 57 "vs.jit-wasm/w5-uni-env?"
+leaf fn 58 "vs.wasm.backend/d-emit-vector"
+leaf fn 59 "w5-emit-vector: a non-uni env"
+leaf fn 60 "vs.wasm.backend/d-emit-map"
+leaf fn 61 "w5-emit-map: a non-uni env"
+leaf fn 62 "vs.wasm.backend/d-emit-set"
+leaf fn 63 "w5-emit-set: a non-uni env"
+leaf fn 64 "vs.wasm.backend/d-emit-symref"
+leaf fn 65 "vs.wasm.backend/d-emit-set-bang"
+leaf fn 66 "w5-emit-typed: var (the current frame gaps)"
+leaf fn 67 "w5-emit-typed: quote (the current frame gaps)"
+leaf fn 68 "vs.wasm.backend/d-w6-emit-interop"
+leaf fn 69 "vs.wasm.backend/d-w6-emit-new"
+leaf fn 70 "\x01wasm\x00unreachable"
+leaf fn 71 "w5-emit-typed: type "
+leaf fn 72 " (the current frame gaps)"
 inline vs.wasm.backend/canon-box-form
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-loop-value
-inline vs.wasm.backend/d-rung-boxed
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

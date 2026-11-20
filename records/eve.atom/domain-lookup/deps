@@ -1,0 +1,16 @@
+clojure.core/merge
+deref
+eve.atom/-registry-cache
+eve.atom/MmapAtom--vs-new
+eve.atom/atom-domain-state
+get
+list
+name
+namespace
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.interop/java-str
+vs.macros/defn-core
+vs.macros/expand-by-name

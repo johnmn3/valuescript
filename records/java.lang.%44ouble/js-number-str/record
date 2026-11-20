@@ -1,0 +1,31 @@
+vs-record 1
+name java.lang.Double/js-number-str
+source src/java/lang/Double.vs
+span sha256:52ca9046899a90c65f0f4a9e4b4ae421f002339bbaf1fc6bfdc0dad185b992b8 853
+order 1007038
+module fn fn.wasm sha256:9a28273d86291bcb3c14c3ceca6ece219399be89270856afa0c2717c4a990a32 4478 kind=1 arity=65
+leaf fn 0 "less-than"
+leaf fn 1 "str"
+leaf fn 2 "e"
+leaf fn 3 "clojure.string/index-of"
+leaf fn 4 "E"
+leaf fn 5 "subs"
+leaf fn 6 "+"
+leaf fn 7 "clojure.string/starts-with?"
+leaf fn 8 "parse-long"
+leaf fn 9 "."
+leaf fn 10 "count"
+leaf fn 11 "0"
+leaf fn 12 "values-equal"
+leaf fn 13 "greater-than"
+leaf fn 14 "clojure.string/ends-with?"
+leaf fn 15 "nth"
+leaf fn 16 "-"
+leaf fn 17 ""
+leaf fn 18 "less-or-equal"
+leaf fn 19 "lookup-value"
+leaf fn 20 "repeat"
+leaf fn 21 "apply"
+leaf fn 22 "0."
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

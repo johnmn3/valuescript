@@ -1,0 +1,38 @@
+vs-record 1
+name eve.deftype-proto.alloc/node-region
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:7c83b23e23ca45d5332ad907da20acd880ce78b0e8d292f4af7341c2c8eeb49a 244
+module meta meta.wasm sha256:e53b7c7b3d2b6c10e10c5afec612201131d2406350fae497180b20becb9a728b 854 kind=0
+module fn fn.wasm sha256:b5d01c78964fbe2b4d9ddc16778179005d7e2faeb743075442609854addba828 1231 kind=1 arity=66
+leaf meta 0 "eve.deftype-proto.alloc/node-region"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01node-region"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The IMemRegion holding the block at slab-off in ctx's domain."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01slab-off"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "\x02:vs-lay--613944556"
+leaf fn 2 "vs.core/rt-slot-ref"
+leaf fn 3 "\x02:regions"
+leaf fn 4 "vs.core/rt-field"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.core/num-ushr"
+leaf fn 9 "vs.core/num-int"
+leaf fn 10 "aget"
+leaf fn 11 "vs.core/num-long"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

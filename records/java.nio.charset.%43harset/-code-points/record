@@ -1,0 +1,12 @@
+vs-record 1
+name java.nio.charset.Charset/-code-points
+source src/java/nio/charset/Charset.vs
+span sha256:401337f326514d587e636f4b25f4da4eff52bcb759a4bd38baaaf1eb2a7fc62c 94
+order 1007449
+module fn fn.wasm sha256:d13a6b972453326387a8c3a5f53ad54bcdecf17730245fd680ef1ea13756938a 381 kind=1 arity=65
+leaf fn 0 "int"
+leaf fn 1 "lookup-value"
+leaf fn 2 "seq"
+leaf fn 3 "mapv"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

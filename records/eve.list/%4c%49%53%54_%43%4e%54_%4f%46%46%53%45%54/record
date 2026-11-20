@@ -1,0 +1,22 @@
+vs-record 1
+name eve.list/LIST_CNT_OFFSET
+source vendor/eve/src/eve/list.cljc
+span sha256:8769ad377f09a508c32e454efc378844c4b956ef3524c222ce72eda59b317cb9 31
+module value value.wasm sha256:0e398a92b5321c387c9a5172719cd07687e038a9b920291355743549e246cb39 462 kind=2
+module meta meta.wasm sha256:265032fbd5e70357edfaafa481d9e7ea1eaa2c5b8bd8b72fa08f1afab831a110 694 kind=0
+leaf value 0 "eve.list/LIST_CNT_OFFSET"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.list/LIST_CNT_OFFSET"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.list"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01LIST_CNT_OFFSET"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

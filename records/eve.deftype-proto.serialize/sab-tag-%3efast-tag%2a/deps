@@ -1,0 +1,11 @@
+atom
+eve.deftype-proto.serialize/FAST_TAG_EVE_ARRAY
+eve.deftype-proto.serialize/FAST_TAG_SAB_LIST
+eve.deftype-proto.serialize/FAST_TAG_SAB_MAP
+eve.deftype-proto.serialize/FAST_TAG_SAB_SET
+eve.deftype-proto.serialize/FAST_TAG_SAB_VEC
+vs.core/prog-h-def-var!
+vs.core/prog-h-defonce
+vs.core/rt-kvmap-own
+vs.core/rt-var-of
+vs.macros/expand-defonce

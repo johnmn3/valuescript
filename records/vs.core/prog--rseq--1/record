@@ -1,6 +1,7 @@
 vs-record 1
 name vs.core/prog--rseq--1
 source src/vs/core.vs
+<<<<<<< HEAD
 span sha256:1207ce6f193729e1e6b0e8532cc6ebf6a2047d2fad4792d6d09b5b8fc0c6cc59 379
 module fn fn.wasm sha256:e481a1bbb5bd99a3b649ef3e868d1bbaabba8582b0ed397cdeb83f4a742d08b4 1311 kind=1
 module clo-f38c56e84553d771 clo-f38c56e84553d771.wasm sha256:66a79846b32f85b9d2de0e9929b3ce38bbb10b5b84e7e7bc9cc2465ac98d7afb 942 kind=1 cid=clo-f38c56e84553d771 capc=1 argc=0
@@ -9,6 +10,16 @@ leaf fn 1 "vs.core/line-view-vec"
 leaf fn 2 "vs.core/prog--rseq--1"
 leaf fn 3 "vs.core/rt-vec?"
 leaf fn 4 "vs.core/prog-h-tuple?"
+=======
+span sha256:25ac96612e518d036d88b15a535504d905166e8b821b67e81044f05f71a5fc1c 511
+module fn fn.wasm sha256:0661faa54cca07b079c47181d28c23af589c2371d93b3ace9ab6b02209933d23 1235 kind=1
+module clo-f38c56e84553d771 clo-f38c56e84553d771.wasm sha256:66a79846b32f85b9d2de0e9929b3ce38bbb10b5b84e7e7bc9cc2465ac98d7afb 942 kind=1 cid=clo-f38c56e84553d771 capc=1 argc=0
+leaf fn 0 "clojure.lang.Reversible"
+leaf fn 1 "rseq"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-vec?"
+>>>>>>> origin/main
 leaf fn 5 "vs.core/rt-sorted?"
 leaf fn 6 "vs.core/rt-count"
 leaf fn 7 "values-equal"
@@ -20,6 +31,10 @@ leaf fn 12 "java.lang.ClassCastException"
 leaf fn 13 "rseq: not a vector or a sorted collection"
 leaf fn 14 "vs.core/prog-h-throwable"
 leaf fn 15 "throw-error"
+<<<<<<< HEAD
+=======
+leaf fn 16 "vs.core/rt-call1"
+>>>>>>> origin/main
 leaf clo-f38c56e84553d771 0 "vs.core/rt-items"
 leaf clo-f38c56e84553d771 1 "vs.core/rt-lix"
 leaf clo-f38c56e84553d771 2 "vs.core/rt-seqkind"
@@ -32,4 +47,8 @@ leaf clo-f38c56e84553d771 8 "vs.core/rt-seqat"
 leaf clo-f38c56e84553d771 9 "vs.core/rt-accpush"
 inline vs.core/prog-h-reversed
 layout value
+<<<<<<< HEAD
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

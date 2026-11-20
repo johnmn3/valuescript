@@ -1,0 +1,78 @@
+vs-record 1
+name java.util.AbstractMap/-methods
+source src/java/util/AbstractMap.vs
+span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
+module value value.wasm sha256:837d0487788ac066657e0c26b2f7a72cf393cd5c87234f80b5b5a5b0dbc9192d 2437 kind=2
+leaf value 0 "java.util.AbstractMap/-methods"
+leaf value 1 "size"
+leaf value 2 "clo-24a3c0f64b39f142"
+leaf value 3 "isEmpty"
+leaf value 4 "clo-41b3ed7dd0e4ad0d"
+leaf value 5 "get"
+leaf value 6 "clo-dccb7447f09d81d3"
+leaf value 7 "getOrDefault"
+leaf value 8 "clo-89aec6e620e2f0e8"
+leaf value 9 "containsKey"
+leaf value 10 "clo-71d58e42547116d1"
+leaf value 11 "containsValue"
+leaf value 12 "clo-6f7f506f45c87b30"
+leaf value 13 "put"
+leaf value 14 "clo-dc35df06178b923c"
+leaf value 15 "putAll"
+leaf value 16 "clo-b1b9ed981e1c9645"
+leaf value 17 "putIfAbsent"
+leaf value 18 "clo-fa23c08f92c1a3d2"
+leaf value 19 "remove"
+leaf value 20 "clo-206fefd4b76cb4fc"
+leaf value 21 "clo-795a7947cb442534"
+leaf value 22 "cons"
+leaf value 23 "make-arity-fn"
+leaf value 24 "replace"
+leaf value 25 "clo-ea6fa114744f765a"
+leaf value 26 "clo-545f9d501b03deaa"
+leaf value 27 "clear"
+leaf value 28 "clo-d3d07a0190a1dcf0"
+leaf value 29 "keySet"
+leaf value 30 "clo-2b23ffaec2294c88"
+leaf value 31 "values"
+leaf value 32 "clo-127df2b20ec1b6e7"
+leaf value 33 "entrySet"
+leaf value 34 "clo-9451ad8fc1cf1ff1"
+leaf value 35 "forEach"
+leaf value 36 "clo-76555fd5b8b23e31"
+leaf value 37 "compute"
+leaf value 38 "clo-5accf5d4e155836c"
+leaf value 39 "computeIfAbsent"
+leaf value 40 "clo-8fdbbb102bf27d98"
+leaf value 41 "computeIfPresent"
+leaf value 42 "clo-09153188b9414b8b"
+leaf value 43 "merge"
+leaf value 44 "clo-fe6dff1516445f07"
+leaf value 45 "replaceAll"
+leaf value 46 "clo-b46099ef5feb8925"
+leaf value 47 "equals"
+leaf value 48 "clo-7ac41007685437bf"
+leaf value 49 "hashCode"
+leaf value 50 "clo-9d93d290517d897b"
+leaf value 51 "toString"
+leaf value 52 "clo-9c3fa5b696611e30"
+leaf value 53 "clone"
+leaf value 54 "clo-14ea664087f98a98"
+leaf value 55 "vs.core/rt-kvmap-own"
+leaf value 56 "vs.core/rt-def-set!"
+inline java.util.AbstractCollection/-fn2
+inline java.util.AbstractCollection/-java-equals
+inline java.util.AbstractMap/-as-entries
+inline java.util.AbstractMap/-compute!
+inline java.util.AbstractMap/-compute-if-absent!
+inline java.util.AbstractMap/-compute-if-present!
+inline java.util.AbstractMap/-count
+inline java.util.AbstractMap/-find
+inline java.util.AbstractMap/-get
+inline java.util.AbstractMap/-merge!
+inline java.util.AbstractMap/-st
+inline java.util.AbstractMap/-update!
+inline vs.interop/new-object
+inline vs.interop/throw!
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

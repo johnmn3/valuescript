@@ -1,0 +1,16 @@
+vs-record 1
+name eve.deftype.registry/registry
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:9bb116b3892892f04e0c28bc0f94811ec9c3b36d6d6f104b86e71caf2eb7a84b 28
+module value value.wasm sha256:c89c8213ea4dc5619afc01906c89c52b7ebb6acffea507a2f16c2360af38d77b 627 kind=2
+module meta meta.wasm sha256:45611ca8860e47614a97b3d129f7a0f9e40145783fe8321b39b339c3a2ad5c8c 494 kind=0
+leaf value 0 "eve.deftype.registry/registry"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-a06c1fcad04d8cd3"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype.registry/registry"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

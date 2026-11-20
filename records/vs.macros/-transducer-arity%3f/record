@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-transducer-arity?
 source src/vs/macros.vs
 span sha256:d8e24b25a272f0e07776adbc66ff34f9a20d4e51858d17a3a6fc372358a861ee 805
-module fn fn.wasm sha256:94145ecb5aea0a8e2db811de8a3225788b098295b4e514faa3298752a6b96af6 3658 kind=1
+module fn fn.wasm sha256:680b9085f24260c26798b66c0b0c5b8743fc4a9f93c70a1d31f9cee1c3945127 3658 kind=1
 leaf fn 0 "dedupe"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "distinct"
@@ -11,4 +11,4 @@ leaf fn 4 "partition-all"
 leaf fn 5 "halt-when"
 inline vs.macros/-val-eq
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

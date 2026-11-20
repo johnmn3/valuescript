@@ -1,6 +1,7 @@
 vs-record 1
 name vs.core/prog--seq
 source src/vs/core.vs
+<<<<<<< HEAD
 span sha256:b234b6538d4473397ba3364570e02c72c546d49536e5409b59b6f58c0ff01015 1440
 module fn fn.wasm sha256:dc1952f2d8b2db4a18633ccbdb1c2a2c0a4916087f922080d7a5a2861e022237 3880 kind=1
 module clo-30153f5c3875bda3 clo-30153f5c3875bda3.wasm sha256:7088d347ca617e554c716fbd67ce08394c6180d56f84c8572e864a7082549b69 894 kind=1 cid=clo-30153f5c3875bda3 capc=3 argc=0
@@ -41,6 +42,47 @@ leaf fn 32 "vs.core/lazy-seq-named"
 leaf fn 33 "vs.core/prog-h-struct?"
 leaf fn 34 "vs.core/flat-map?"
 leaf fn 35 "clo-59a7a552c373aec3"
+=======
+span sha256:a836bccd4129da16da9770b1864ea53251e11299cf1eb63873a78fe366ae88b8 1088
+module fn fn.wasm sha256:df23eb447021ae4f5baa2538b519651a3bd82f4aba24611774c4deb804a33c3f 3547 kind=1
+module clo-30153f5c3875bda3 clo-30153f5c3875bda3.wasm sha256:7088d347ca617e554c716fbd67ce08394c6180d56f84c8572e864a7082549b69 894 kind=1 cid=clo-30153f5c3875bda3 capc=3 argc=0
+leaf fn 0 "clojure.lang.Seqable"
+leaf fn 1 "seq"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-map?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "vs.core/rt-nil"
+leaf fn 7 "vs.core/-c2-get3"
+leaf fn 8 " vs-jview"
+leaf fn 9 "vs.core/rt-var-find"
+leaf fn 10 "vs.core/rt-call1"
+leaf fn 11 "vs.core/rt-lazy?"
+leaf fn 12 "vs.core/rt-lzv"
+leaf fn 13 "identity"
+leaf fn 14 "vs.core/rt-cell?"
+leaf fn 15 "vs.core/rt-typed-kind"
+leaf fn 16 "vs.core/prog-h-lzitems"
+leaf fn 17 "vs.core/rt-seqkind"
+leaf fn 18 "values-equal"
+leaf fn 19 "java.lang.IllegalArgumentException"
+leaf fn 20 "Don't know how to create ISeq from: "
+leaf fn 21 "vs.core/prog-h-typed-cname"
+leaf fn 22 "vs.core/prog-h-class-name"
+leaf fn 23 "vs.core/rt-scat"
+leaf fn 24 "vs.core/prog-h-throwable"
+leaf fn 25 "throw-error"
+leaf fn 26 "vs.core/rt-seqn"
+leaf fn 27 "clo-30153f5c3875bda3"
+leaf fn 28 "vs.core/rt-set?"
+leaf fn 29 "clojure.lang.APersistentMap$KeySeq"
+leaf fn 30 "vs.core/rt-sorted?"
+leaf fn 31 "clojure.lang.PersistentTreeMap$Seq"
+leaf fn 32 "vs.core/rt-array-map?"
+leaf fn 33 "clojure.lang.PersistentArrayMap$Seq"
+leaf fn 34 "clojure.lang.PersistentHashMap$NodeSeq"
+leaf fn 35 "vs.core/lazy-seq-named"
+>>>>>>> origin/main
 leaf fn 36 "vs.core/prog-h-lzchunked?"
 leaf fn 37 "vs.core/rt-lix"
 leaf fn 38 "clojure.lang.PersistentVector$ChunkedSeq"
@@ -62,4 +104,8 @@ inline vs.core/prog-h-jview
 inline vs.core/prog-h-map-seq-class
 inline vs.core/prog-h-seq-plain
 layout value
+<<<<<<< HEAD
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

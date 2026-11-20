@@ -6,7 +6,7 @@ vs-pos 1 relative
 469 2 2 53 2 101 vs.macros/-val-eq
 776 2 2 12 2 102 and
 780 2 2 7 2 103
-941 2 2 3 7 97
+941 2 -8 11 -8 22 vs.macros/-sym
 968 2 4 15 4 39 vs.macros/tmp-sym
 999 2 4 5 7 96
 1001 2 5 15 5 27 vs.macros/-sym
@@ -25,5 +25,5 @@ vs-pos 1 relative
 2355 2 7 11 7 93 vs.macros/-make-list
 2749 2 6 9 7 94 vs.macros/-list3
 3179 2 5 7 7 95 vs.macros/-list3
-3609 2 2 3 7 97
+3609 2 -8 11 -8 22 vs.macros/-sym
 3610 0 0 0 0 0

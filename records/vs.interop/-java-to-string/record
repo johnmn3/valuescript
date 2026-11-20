@@ -1,0 +1,43 @@
+vs-record 1
+name vs.interop/-java-to-string
+source src/vs/interop.vs
+span sha256:719b966302cd27f18a06d6e279bceecc9ae38f184a7967103a10d76cebbfb7b9 845
+order 1000221
+module fn fn.wasm sha256:52c520506ede8b1cac272b8c9221b986b6d9e552332e35870190a35e5eb01572 3425 kind=1 arity=65
+module clo-88f4e1a3dbfb5c72 clo-88f4e1a3dbfb5c72.wasm sha256:828e76e82f30a03118d5ec209969b2f00675905a0a386432d6e673ac251407b1 884 kind=1 cid=clo-88f4e1a3dbfb5c72 capc=0 argc=2 arity=66
+leaf fn 0 "vs.interop/class-name-of"
+leaf fn 1 "string?"
+leaf fn 2 "number?"
+leaf fn 3 "boolean?"
+leaf fn 4 "keyword?"
+leaf fn 5 "symbol?"
+leaf fn 6 "str"
+leaf fn 7 "map?"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "get"
+leaf fn 10 "clojure.lang.ExceptionInfo"
+leaf fn 11 "values-equal"
+leaf fn 12 "vector?"
+leaf fn 13 "set?"
+leaf fn 14 "seq?"
+leaf fn 15 "java.lang.Throwable"
+leaf fn 16 "vs.interop/linearize"
+leaf fn 17 "empty?"
+leaf fn 18 "first"
+leaf fn 19 "rest"
+leaf fn 20 "\x02:message"
+leaf fn 21 ""
+leaf fn 22 ": "
+leaf fn 23 " "
+leaf fn 24 "\x02:data"
+leaf fn 25 "pr-str"
+leaf fn 26 "@"
+leaf fn 27 "vs.interop/-java-hash"
+leaf fn 28 "number-negative?"
+leaf fn 29 "quot"
+leaf fn 30 "0123456789abcdef"
+leaf fn 31 "subs"
+leaf clo-88f4e1a3dbfb5c72 0 "quot"
+leaf clo-88f4e1a3dbfb5c72 1 "rem"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

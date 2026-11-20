@@ -1,0 +1,32 @@
+vs-record 1
+name eve.flat.sister/thaw-instance
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:64757f79debbde3a690e936f8e4ec4f97cc8b9d1b0bcc27cf64b2473f7bab496 248
+module meta meta.wasm sha256:5e8d83ab9dbbd02c5fb2c5dd3c6f3e4ecc673c627ae5831e4712285a8685b2d3 818 kind=0
+module fn fn.wasm sha256:f2346b63e78d5af7b48eba9d6bfba1f3900b86685350e49a4b2bdcb150ffa2ce 653 kind=1 arity=65
+leaf meta 0 "eve.flat.sister/thaw-instance"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01thaw-instance"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The generated -thaw body: a flat value's persistent form\x0a   through eve.flat.freeze's registered materializer."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.sister/thaw-hook"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "thaw: eve.flat.freeze is not loaded"
+leaf fn 4 "\x02:value"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "ex-info"
+leaf fn 7 "throw-error"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

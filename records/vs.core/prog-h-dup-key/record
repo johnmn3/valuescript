@@ -2,16 +2,30 @@ vs-record 1
 name vs.core/prog-h-dup-key
 source src/vs/core.vs
 span sha256:01df0d2ad13138bcafa9cc48340da0373af5a124d432e46a4a181e10ca24ca7f 135
-module fn fn.wasm sha256:dc4262daba32a599724efdf1e10a8cbe332cbf7ac9d491a45da4689869be15fb 557 kind=1
+module fn fn.wasm sha256:20ef07439a7500a7759ecf8a8439ee6a1b2b1955b6e9ee9b5fd94ce9d24aeeb6 1454 kind=1
 leaf fn 0 "Duplicate key: "
-leaf fn 1 "vs.core/prog-h-str1"
-leaf fn 2 "vs.core/rt-scat"
-leaf fn 3 "vs.core/rt-map0"
-leaf fn 4 "\x02:vs-type"
-leaf fn 5 "java.lang.IllegalArgumentException"
-leaf fn 6 "vs.core/rt-passoc"
-leaf fn 7 "\x02:message"
-leaf fn 8 "throw-error"
+leaf fn 1 "vs.core/rt-map?"
+leaf fn 2 "vs.core/prog-h-uuid?"
+leaf fn 3 "\x02:uuid"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 "vs.core/-c2-get3"
+leaf fn 6 "vs.core/prog-h-str-object"
+leaf fn 7 "vs.core/rt-nil?"
+leaf fn 8 "vs.core/prog-h-hier-class?"
+leaf fn 9 "class "
+leaf fn 10 "\x02:name"
+leaf fn 11 "vs.core/rt-str1"
+leaf fn 12 "vs.core/rt-scat"
+leaf fn 13 "vs.core/prog-h-struct?"
+leaf fn 14 " vs-struct-print"
+leaf fn 15 "vs.core/prog-h-struct-call"
+leaf fn 16 "vs.core/rt-map0"
+leaf fn 17 "\x02:vs-type"
+leaf fn 18 "java.lang.IllegalArgumentException"
+leaf fn 19 "vs.core/rt-passoc"
+leaf fn 20 "\x02:message"
+leaf fn 21 "throw-error"
+inline vs.core/prog-h-str1
 inline vs.core/prog-h-throwable
-layout none
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

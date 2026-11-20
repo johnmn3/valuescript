@@ -2,8 +2,26 @@ vs-record 1
 name vs.core/wasm-memory-write-s32
 source src/vs/core.vs
 span sha256:7eb6c916436f80e67a27d6df0ec0631d19e7324e77ff1fa907fdc4d8521c189f 88
-module fn fn.wasm sha256:4113d12aa978fa94f97c1fe5bcde6fc55c68223da42e8ec358239935f4bf90c5 488 kind=1
-leaf fn 0 "vs.core/wasm-mem-base"
-leaf fn 1 "mmap/i32!"
+module fn fn.wasm sha256:e271f83004260968cf1ddacdcd29dccfc8dfc8da344880fc9942811cea2ad90d 1340 kind=1
+leaf fn 0 "vs.core/rt-nil?"
+leaf fn 1 "vs.core/wasm-mem-scratch-base"
+leaf fn 2 "vs.core/rt-num?"
+leaf fn 3 "vs.core/rt-map?"
+leaf fn 4 "\x02:addr"
+leaf fn 5 "vs.core/prog--contains?--2"
+leaf fn 6 "vs.core/rt-nil"
+leaf fn 7 "vs.core/-c2-get3"
+leaf fn 8 "vs.core/prog-h-pr-join"
+leaf fn 9 "wasm-memory op: bad mem operand "
+leaf fn 10 "vs.core/prog-h-str1"
+leaf fn 11 "vs.core/rt-scat"
+leaf fn 12 "vs.core/rt-map0"
+leaf fn 13 "\x02:vs-type"
+leaf fn 14 "java.lang.IllegalArgumentException"
+leaf fn 15 "vs.core/rt-passoc"
+leaf fn 16 "\x02:message"
+leaf fn 17 "throw-error"
+leaf fn 18 "mmap/i32!"
+inline vs.core/wasm-mem-base
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

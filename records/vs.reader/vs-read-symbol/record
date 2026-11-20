@@ -2,7 +2,7 @@ vs-record 1
 name vs.reader/vs-read-symbol
 source src/vs/reader.vs
 span sha256:47c09e41ab14c3009d3a39d25ca52e2e02185764469e6881ff5b508638300062 623
-module fn fn.wasm sha256:9e457455e137e4915bcc8a0b02010894833c3076a9f4c05c31396d2a8416c1e1 3228 kind=1
+module fn fn.wasm sha256:80734b364ea10e896a36124e4e3143ef1a53020d4b6184991c85450c3ff7e819 3228 kind=1
 leaf fn 0 "vs.reader/cursor-pos"
 leaf fn 1 "vs.reader/rc-mode"
 leaf fn 2 "lookup-value"
@@ -40,4 +40,4 @@ leaf fn 33 "vs.reader/reader-symbol"
 inline vs.reader/vs-read-token
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

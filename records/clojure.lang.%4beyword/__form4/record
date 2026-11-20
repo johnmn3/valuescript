@@ -1,0 +1,38 @@
+vs-record 1
+name clojure.lang.Keyword/__form4
+source src/clojure/lang/Keyword.vs
+span sha256:c850a916ff54472e231869acb58ba0ad83fbf8ed63c1a83d993321c42a073fc1 773
+module meta meta.wasm sha256:56978c1c80a427efc330b546b358353106f2622a5c54ded0ae32391aa574304f 1156 kind=0
+leaf meta 0 "clojure.lang.Keyword"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "clojure.lang.IFn"
+leaf meta 6 "java.lang.Comparable"
+leaf meta 7 "clojure.lang.Named"
+leaf meta 8 "java.io.Serializable"
+leaf meta 9 "clojure.lang.IHashEq"
+leaf meta 10 "sym"
+leaf meta 11 "clo-26cc6c67fd00d1b4"
+leaf meta 12 "getName"
+leaf meta 13 "clo-5e4919c3cafae6ce"
+leaf meta 14 "getNamespace"
+leaf meta 15 "clo-87a662ebbf2db627"
+leaf meta 16 "toString"
+leaf meta 17 "clo-45126cc8ce7ba615"
+leaf meta 18 "compareTo"
+leaf meta 19 "clo-9d7c3d56bd0de50d"
+leaf meta 20 "invoke"
+leaf meta 21 "clo-737fcc6d3ade7124"
+leaf meta 22 "clo-71216309e8345858"
+leaf meta 23 "cons"
+leaf meta 24 "make-arity-fn"
+leaf meta 25 "equals"
+leaf meta 26 "clo-ace59c53e86c727e"
+leaf meta 27 "vs.core/rt-kvmap-own"
+leaf meta 28 "zipmap"
+leaf meta 29 "vs.interop/register-class!"
+inline clojure.lang.Symbol/compare-symbols
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

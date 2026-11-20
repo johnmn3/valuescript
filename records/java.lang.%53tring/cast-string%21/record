@@ -1,0 +1,18 @@
+vs-record 1
+name java.lang.String/cast-string!
+source src/java/lang/String.vs
+span sha256:d775da085e61f40a8a1f973069d4ad45961f7702613cf4e53bd134dab9212b03 160
+order 1007481
+module fn fn.wasm sha256:a78873c8e8b6089fc247545d5936169a7db7142655454919c3765c0fc639c45a 605 kind=1 arity=65
+leaf fn 0 "class "
+leaf fn 1 "vs.interop/class-name-of"
+leaf fn 2 " cannot be cast to class java.lang.String"
+leaf fn 3 "str"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.ClassCastException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

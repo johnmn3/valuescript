@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/assemble
 source src/vs/wasm/encode.vs
 span sha256:031ea33888696d60ff6f0205dddd91e0a2125e1787ec4aca6e81e673d788944a 788
-module fn fn.wasm sha256:9611a27871f47ba60eb653ad8546bd5a187c17dc886cdce93077ba18821c8167 3615 kind=1
+module fn fn.wasm sha256:15439f89f03f0eb91750d174cba4b13c6c748cd08b0b7336a3cba15b30d2b3b2 3475 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.wasm.encode/od-byte-state"
 leaf fn 2 "lookup-value"
@@ -27,4 +27,4 @@ inline vs.wasm.encode/column
 inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/vidx
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

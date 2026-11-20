@@ -1,11 +1,39 @@
 == fn
 vs-pos 1 relative
-341 2 -14 21 -14 72
+341 2 2 9 2 23
 430 0 0 0 0 0
-432 2 -25 34 -25 55
+432 2 2 24 2 56 vs.jit.wasm-builder/-wasm-buffer-slab-patch
+506 2 -21 17 -21 32
+526 2 -11 9 -11 42
+538 2 -22 17 -22 37
+546 2 -19 19 -13 24
+558 2 -22 17 -22 37
+560 2 -20 21 -20 36
+565 2 -22 17 -22 37
+571 2 -21 17 -21 32
+572 2 -10 9 -10 42
+645 2 -23 11 -23 42
+647 2 -20 17 -12 21
+649 2 -23 11 -23 42
+663 2 -24 76 -24 126
+683 2 -24 16 -24 41 vs.jit.wasm-builder/-wasm-buffer-absent?
+707 2 -24 76 -24 126
+708 2 -23 11 -23 42
 719 2 2 24 2 56 vs.jit.wasm-builder/-wasm-buffer-slab-patch
-721 2 -20 24 -20 31
-793 2 2 24 2 56 vs.jit.wasm-builder/-wasm-buffer-slab-patch
+741 2 -24 50 -24 74 vs.jit.wasm-builder/-wasm-buffer-set-new
+775 2 -22 7 -10 43
+780 2 -24 50 -24 74 vs.jit.wasm-builder/-wasm-buffer-set-new
+788 2 2 24 2 56 vs.jit.wasm-builder/-wasm-buffer-slab-patch
+802 2 -25 12 -25 56
+807 2 -24 42 -24 129
+810 2 2 24 2 56 vs.jit.wasm-builder/-wasm-buffer-slab-patch
+812 2 -24 16 -24 41 vs.jit.wasm-builder/-wasm-buffer-absent?
+816 2 -24 12 -24 133
+818 2 2 24 2 56 vs.jit.wasm-builder/-wasm-buffer-slab-patch
+852 2 -25 3 -9 9
+857 2 2 24 2 56 vs.jit.wasm-builder/-wasm-buffer-slab-patch
+962 2 -51 28 -51 64 vs.jit.wasm-builder/-wasm-buffer-map-new
+964 2 2 24 2 56 vs.jit.wasm-builder/-wasm-buffer-slab-patch
 1202 0 0 0 0 0
-1205 2 -19 55 -19 62
+1205 2 2 3 2 57 when
 1209 0 0 0 0 0

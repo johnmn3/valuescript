@@ -1,0 +1,25 @@
+vs-record 1
+name clo-40ef2117acdfa5eb
+source vendor/eve/src/eve/set.cljc
+span sha256:b28481d69c170ef220b4abae56e9540ff454ebde3313e07ef85996cde8494e9c 1198
+order 1011181
+module clo-40ef2117acdfa5eb clo-40ef2117acdfa5eb.wasm sha256:87f967d97e52784d3ff5fb85f510ad20a76d0da14c5dd14302e7e0f91903e185 1771 kind=1 cid=clo-40ef2117acdfa5eb capc=1 argc=2 arity=67
+leaf clo-40ef2117acdfa5eb 0 "nth"
+leaf clo-40ef2117acdfa5eb 1 "eve.set/hamt-conj"
+leaf clo-40ef2117acdfa5eb 2 "transient"
+leaf clo-40ef2117acdfa5eb 3 "volatile!"
+leaf clo-40ef2117acdfa5eb 4 "eve.set/collect-hamt-diff-offsets"
+leaf clo-40ef2117acdfa5eb 5 "deref"
+leaf clo-40ef2117acdfa5eb 6 "persistent!"
+leaf clo-40ef2117acdfa5eb 7 "seq"
+leaf clo-40ef2117acdfa5eb 8 "first"
+leaf clo-40ef2117acdfa5eb 9 "number?"
+leaf clo-40ef2117acdfa5eb 10 "eve.slab-io/domains"
+leaf clo-40ef2117acdfa5eb 11 "lookup-value"
+leaf clo-40ef2117acdfa5eb 12 "vs.core/num-add"
+leaf clo-40ef2117acdfa5eb 13 "mmap/i32"
+leaf clo-40ef2117acdfa5eb 14 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-40ef2117acdfa5eb 15 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-40ef2117acdfa5eb 16 "next"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

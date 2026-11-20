@@ -1,0 +1,40 @@
+vs-record 1
+name eve.atom/check-worker-liveness
+source vendor/eve/src/eve/atom.cljc
+span sha256:b42f4feca815e6cd28fae00e3953e7adff89bc7b8a87888f066520a49f637de9 93
+module meta meta.wasm sha256:9167650c1333721a860208f8346d531ca314b830578aa1d21a32178b539ba3e4 681 kind=0
+module fn fn.wasm sha256:5493823fec3ec8d06adf17b76327eb116458be9ca13f6ad065f0a9d6b30cb733 1643 kind=1 arity=66
+leaf meta 0 "eve.atom/check-worker-liveness"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01check-worker-liveness"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "\x01slot-idx"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:root-r"
+leaf fn 1 "get"
+leaf fn 2 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf fn 3 "lookup-value"
+leaf fn 4 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 5 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 9 "vs.core/rt-ptab-call2"
+leaf fn 10 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+leaf fn 11 "vs.core/num-neg?"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "System/currentTimeMillis"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf fn 16 "vs.core/num-gt"
+inline eve.atom/heartbeat-stale?
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

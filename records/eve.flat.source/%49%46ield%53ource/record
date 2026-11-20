@@ -1,0 +1,45 @@
+vs-record 1
+name eve.flat.source/IFieldSource
+source vendor/eve/src/eve/flat/source.cljc
+span sha256:160e296de1676c87d712c1c003a04981ae60901ec15d70e1321adfca8f36cfa5 453
+module value value.wasm sha256:043491913dbe7a6e03e2a8dbb3439b06df06363c6e5d7e1ff0c288e4c6ae5fcf 416 kind=2
+module meta meta.wasm sha256:6af30b8ca5bae8cc1c22abba1be75e7deef5aaf7f473d2d91f2c265be1473ae2 415 kind=0
+module meta.1 meta.1.wasm sha256:8462f5c8919cee44b64f133106985858bbbc6875925636d63aa6272628102eac 687 kind=0
+module meta.2 meta.2.wasm sha256:6c7b5bee26482b21ec4ea61fafa3fabb538abfab6909eaddd0acb3dcd778097f 673 kind=0
+leaf value 0 "eve.flat.source/IFieldSource"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.source/IFieldSource"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.flat.source/IFieldSource--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat.source"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IFieldSource--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.flat.source/IFieldSource--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.flat.source"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IFieldSource--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+inline eve.flat.source/IFieldSource--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

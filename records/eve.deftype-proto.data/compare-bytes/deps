@@ -1,0 +1,16 @@
+==
+clojure.core/aget
+clojure.core/alength
+clojure.core/merge
+eve.host/aget
+eve.host/alength
+list
+vs.core/num-band
+vs.core/num-inc
+vs.core/num-lt
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

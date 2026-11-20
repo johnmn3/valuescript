@@ -1,0 +1,18 @@
+vs-record 1
+name clojure.lang.LazySeq/__form2
+source src/clojure/lang/LazySeq.vs
+span sha256:21115ae5d5c92afe733e6cc098dbd9bc74d939a955916bf480de8d9d6a1379c2 199
+module meta meta.wasm sha256:008b7915b4f1bcaf2a87085ace56e61dc501ee7ca414d23fe7c9a0c52239d0af 617 kind=0
+leaf meta 0 "clojure.lang.LazySeq"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "clojure.lang.Obj"
+leaf meta 4 "clojure.lang.ISeq"
+leaf meta 5 "clojure.lang.Sequential"
+leaf meta 6 "java.util.List"
+leaf meta 7 "clojure.lang.IPending"
+leaf meta 8 "clojure.lang.IHashEq"
+leaf meta 9 "zipmap"
+leaf meta 10 "vs.interop/register-class!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

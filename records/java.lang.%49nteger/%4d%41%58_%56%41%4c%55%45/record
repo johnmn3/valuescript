@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Integer/MAX_VALUE
+source src/java/lang/Integer.vs
+span sha256:05c269ed01af8de8acee19900d92c26f1aa310298048d0deaaad18e210c793e1 26
+module value value.wasm sha256:75893e0713194101ea4fc349bf0fa88c30fbac75c0314708a4e94513eb08df06 469 kind=2
+leaf value 0 "java.lang.Integer/MAX_VALUE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

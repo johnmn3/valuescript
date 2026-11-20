@@ -1,0 +1,39 @@
+vs-record 1
+name eve.flat.sister/register-descriptor!
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:d5479b77efa78671ce5e092aea5cf7af7606964ff540f30bf422cfec4450a2c7 532
+module meta meta.wasm sha256:5376b3c61a96dbe68ce637254cf80a663218d9fe2bb7e510e15a45a072943124 979 kind=0
+module fn fn.wasm sha256:0916dab4e0012198817c04c9145962909e173037ee92d01a396774e2aa5a5b9b 1019 kind=1 arity=65
+leaf meta 0 "eve.flat.sister/register-descriptor!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-descriptor!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Register a sister descriptor: held here, and \xe2\x80\x94 on a host with the\x0a   packed reader \xe2\x80\x94 its factory registered with eve.flat.chunk under\x0a   [type key, fingerprint], so the type's typed nodes and batch rows\x0a   read as its sister. Answers the descriptor."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01desc"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "eve.flat.sister/descriptors"
+leaf fn 4 "lookup-value"
+leaf fn 5 "assoc"
+leaf fn 6 "\x02:type-key"
+leaf fn 7 "get"
+leaf fn 8 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 9 "eve.flat.sister/converter-registered"
+leaf fn 10 "deref"
+leaf fn 11 "\x02:factory"
+leaf fn 12 "\x01register-type!"
+leaf fn 13 "eve.flat.sister/chunk-var"
+leaf fn 14 "\x02:fingerprint"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,12 @@
+vs-record 1
+name eve.net.portable-crypto/__form0
+source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
+span sha256:68775850c562ef0dd28744c6d89afeac3d86d30b347b42e76dffa9e9fbbd8560 888
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:a21f35824c25665d83765b2eb75f75808352b6b0b89ce9f4edc9e0b0aadff6ca 627 kind=0
+leaf meta.1 0 "eve.net.portable-crypto"
+leaf meta.1 1 "bn eve.net.bignum sha512 eve.net.sha512 sha eve.net.sha256 aes eve.net.aes gcm eve.net.gcm xxh3 eve.net.xxh3 ed eve.net.ed25519 ell2 eve.net.ell2"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

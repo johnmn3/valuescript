@@ -1,0 +1,37 @@
+vs-record 1
+name eve.net.ed25519/scalarmult-packed
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:3094719aa7176c681690f861653415cbfe8597662007169d2970246a5a739de1 156
+module meta meta.wasm sha256:cc20217f2a7e549e36df052f4d735a76f343292e23747c23799923957671b29e 798 kind=0
+module fn fn.wasm sha256:35ab0b09ec2d1b43bd285e784957527d7f92ff075ca998be6577d675f6c36285 846 kind=1 arity=66
+leaf meta 0 "eve.net.ed25519/scalarmult-packed"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01scalarmult-packed"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the encoding of [s]P for P an encoding, or nil when P is no point"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "\x01p"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.ed25519/unpack"
+leaf fn 1 "vec"
+leaf fn 2 "eve.net.ed25519/scalarmult"
+leaf fn 3 "nth"
+leaf fn 4 "eve.net.ed25519/inv"
+leaf fn 5 "eve.net.ed25519/fmul"
+leaf fn 6 "eve.net.ed25519/pack25519"
+leaf fn 7 "vs.core/num-mod"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "assoc"
+inline eve.net.ed25519/pack
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

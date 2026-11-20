@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/purity-defn
 source src/vs/macros.vs
 span sha256:59a114d9ee4f9f59355d286b0277e66f0a86f221f3cd9818e382459f57279314 458
-module fn fn.wasm sha256:a9de7b5e87f3fa5ad08bf5ea37d9d392c45a184017266bc6af30a8f16243bacb 2211 kind=1
+module fn fn.wasm sha256:de12c61b996e13d3a40f468fda03f398d50adc9ff5c1fe656cbfe6b20cbd2fd5 1941 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "less-than"
 leaf fn 2 "vs.macros/-fnth"
@@ -16,4 +16,4 @@ leaf fn 9 "vs.macros/-strict-eq"
 leaf fn 10 "unknown"
 inline vs.macros/purity-join-children
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

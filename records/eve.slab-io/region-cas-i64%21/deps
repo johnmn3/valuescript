@@ -1,0 +1,11 @@
+clojure.core/merge
+eve.mem/-cas-i64!
+list
+mmap/cas-i64!
+number?
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

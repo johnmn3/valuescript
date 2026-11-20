@@ -1,0 +1,11 @@
+vs-record 1
+name eve.flat.source/-source-bytes
+source vendor/eve/src/eve/flat/source.cljc
+span sha256:160e296de1676c87d712c1c003a04981ae60901ec15d70e1321adfca8f36cfa5 453
+order 1008756
+module fn fn.wasm sha256:d70d246ebfb621e7c705970815238f22772e99fc9d4022337bbcb68fc8a3de08 430 kind=1 arity=65
+leaf fn 0 "eve.flat.source/IFieldSource--vs-t--source-bytes"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

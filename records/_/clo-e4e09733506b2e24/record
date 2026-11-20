@@ -1,0 +1,26 @@
+vs-record 1
+name clo-e4e09733506b2e24
+source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
+span sha256:4d7c7ea0ab167f4f898c29b432494cc986cca82c008132f9bdf402583ea39cec 315
+order 1010922
+module clo-e4e09733506b2e24 clo-e4e09733506b2e24.wasm sha256:af347253c73e345ad0208a3f1b43b0abee38e83103804c9ea45f137ef11c97c7 2045 kind=1 cid=clo-e4e09733506b2e24 capc=3 argc=2 arity=69
+leaf clo-e4e09733506b2e24 0 "vs.core/rt-lng-bits"
+leaf clo-e4e09733506b2e24 1 "vs.core/num-mul"
+leaf clo-e4e09733506b2e24 2 "vs.core/num-add"
+leaf clo-e4e09733506b2e24 3 "eve.net.u64/from-le"
+leaf clo-e4e09733506b2e24 4 "eve.net.xxh3/SECRET"
+leaf clo-e4e09733506b2e24 5 "lookup-value"
+leaf clo-e4e09733506b2e24 6 "nth"
+leaf clo-e4e09733506b2e24 7 "vs.core/num-bxor"
+leaf clo-e4e09733506b2e24 8 "eve.net.u64/TWO32"
+leaf clo-e4e09733506b2e24 9 "vs.core/num-mod"
+leaf clo-e4e09733506b2e24 10 "identity"
+leaf clo-e4e09733506b2e24 11 "eve.net.u64/add"
+leaf clo-e4e09733506b2e24 12 "make-fn-value"
+leaf clo-e4e09733506b2e24 13 "update"
+leaf clo-e4e09733506b2e24 14 "second"
+leaf clo-e4e09733506b2e24 15 "first"
+leaf clo-e4e09733506b2e24 16 "eve.net.u64/mul"
+leaf clo-e4e09733506b2e24 17 "vs.core/rt-drop-own"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

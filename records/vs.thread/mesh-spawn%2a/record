@@ -1,0 +1,16 @@
+vs-record 1
+name vs.thread/mesh-spawn*
+source src/vs/thread.vs
+span sha256:ef4d5d250daad27cea9b5718b6a0f914a84e55774b9b0eb9a9536fca30319d35 222
+order 1007615
+module fn fn.wasm sha256:8d58a87603665edbff594ad5a2a0933be7115ac44a188b8bd0575f7a9d2a9a7e 574 kind=1 arity=65
+leaf fn 0 "vs.core/rt-unit-begin"
+leaf fn 1 "vs.core/rt-nil"
+leaf fn 2 "vs.core/rt-take"
+leaf fn 3 "vs.core/rt-unit-end-hold"
+leaf fn 4 "java.lang.IllegalStateException"
+leaf fn 5 "mesh-spawn: no worker mesh on this leg"
+leaf fn 6 "vs.core/prog-h-throwable"
+leaf fn 7 "throw-error"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

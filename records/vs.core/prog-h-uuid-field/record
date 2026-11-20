@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-uuid-field
 source src/vs/core.vs
 span sha256:ed952bf4a9611989e1b99bbcc76019be1ee0f25c4bf258111992bae4adc9901c 586
-module fn fn.wasm sha256:0e4dfff544e1f18624f124a249bb334c6a7b29e92a740d0ef67883b241a688b7 1799 kind=1
+module fn fn.wasm sha256:0e6f48381087df09286344a659010b337f5c7aee958810fe09f81d3a9883484f 1800 kind=1
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/rt-str-byte?"
 leaf fn 2 "vs.core/rt-ssub"
@@ -17,4 +17,4 @@ leaf fn 10 "vs.core/prog-h-fmt-rep"
 leaf fn 11 "vs.core/rt-scat"
 leaf fn 12 "vs.core/prog-h-fmt-lower"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

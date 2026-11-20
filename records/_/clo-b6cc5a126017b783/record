@@ -1,0 +1,21 @@
+vs-record 1
+name clo-b6cc5a126017b783
+source vendor/eve/src/eve/atom.cljc
+span sha256:f387dfb87337d176b22a3cb7c2aa3a251356f1a43adb9965e397617dbc23c947 1236
+order 1011230
+module clo-b6cc5a126017b783 clo-b6cc5a126017b783.wasm sha256:313bc59f0f5662116196290670aad193a181039a43d3fa293164684b6168508c 1036 kind=1 cid=clo-b6cc5a126017b783 capc=1 argc=0 arity=65
+leaf clo-b6cc5a126017b783 0 "\x02:file"
+leaf clo-b6cc5a126017b783 1 "get"
+leaf clo-b6cc5a126017b783 2 "eve.journal-file: journal domains are not supported on this host"
+leaf clo-b6cc5a126017b783 3 "vs.core/rt-kvmap-own"
+leaf clo-b6cc5a126017b783 4 "ex-info"
+leaf clo-b6cc5a126017b783 5 "throw-error"
+leaf clo-b6cc5a126017b783 6 "seq?"
+leaf clo-b6cc5a126017b783 7 "seq-to-map-for-destructuring"
+leaf clo-b6cc5a126017b783 8 "\x02:newest"
+leaf clo-b6cc5a126017b783 9 "\x02:epoch"
+leaf clo-b6cc5a126017b783 10 "\x02:table"
+leaf clo-b6cc5a126017b783 11 "\x02:floor"
+leaf clo-b6cc5a126017b783 12 "reset!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-exc-tostring
 source src/vs/core.vs
 span sha256:c1054e6e6c8c2df1a9717820edf24547e0710c8bba347458134f3e6a573ea5c7 357
-module fn fn.wasm sha256:f02b9095907fda65997b4c22cba5f0c90f55512342c1e495f66fc10c7966da7e 928 kind=1
+module fn fn.wasm sha256:e76960d1f09924f984e428b7a382683b3606fd75fe74d834e5c7bed2cd092a44 2980 kind=1
 leaf fn 0 "vs.core/prog-h-throwable?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
@@ -11,10 +11,21 @@ leaf fn 4 "\x02:message"
 leaf fn 5 "vs.core/rt-nil?"
 leaf fn 6 ": "
 leaf fn 7 "vs.core/rt-scat"
-leaf fn 8 "vs.core/prog-h-str1"
-leaf fn 9 "clojure.lang.ExceptionInfo"
-leaf fn 10 "values-equal"
-leaf fn 11 " "
-leaf fn 12 "\x02:data"
+leaf fn 8 "vs.core/rt-map?"
+leaf fn 9 "vs.core/prog-h-uuid?"
+leaf fn 10 "\x02:uuid"
+leaf fn 11 "vs.core/prog-h-str-object"
+leaf fn 12 "vs.core/prog-h-hier-class?"
+leaf fn 13 "class "
+leaf fn 14 "\x02:name"
+leaf fn 15 "vs.core/rt-str1"
+leaf fn 16 "vs.core/prog-h-struct?"
+leaf fn 17 " vs-struct-print"
+leaf fn 18 "vs.core/prog-h-struct-call"
+leaf fn 19 "clojure.lang.ExceptionInfo"
+leaf fn 20 "values-equal"
+leaf fn 21 " "
+leaf fn 22 "\x02:data"
+inline vs.core/prog-h-str1
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

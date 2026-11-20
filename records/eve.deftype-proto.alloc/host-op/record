@@ -1,0 +1,43 @@
+vs-record 1
+name eve.deftype-proto.alloc/host-op
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:6661600435d9da6c08eb594bcfc46b7bde0bee729b08a4209637a4129d561396 38
+module meta meta.wasm sha256:3d314259a4a8eb91a6142e657be2c929073c5843b6bf40425b53904d4bfd6fef 717 kind=0
+module value value.wasm sha256:fa61bbc69fb07ed7542211b1ca5ad256304f41d0fb81f129741ad9fc132785f0 405 kind=2
+module meta.1 meta.1.wasm sha256:6cc5b0982be49c18a948bb8b22289284125c043e5ff2b465c812b3f4a8eef0da 636 kind=0
+module fn fn.wasm sha256:0ba9a8aeafcb2c180878b1cc8373d517b5e2ea0338e1f1169b4056ffbd34ae36 510 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.alloc/host-op"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-op"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.deftype-proto.alloc/host-op"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.deftype-proto.alloc/host-op"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.deftype-proto.alloc"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01host-op"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.alloc/host-slab"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

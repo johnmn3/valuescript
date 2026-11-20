@@ -1,0 +1,10 @@
++
+<
+=
+>
+>=
+clojure.core/compare
+count
+nth
+vs.macros/cond-core
+vs.macros/defn-core

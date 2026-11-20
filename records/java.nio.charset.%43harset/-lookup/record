@@ -1,0 +1,29 @@
+vs-record 1
+name java.nio.charset.Charset/-lookup
+source src/java/nio/charset/Charset.vs
+span sha256:9c2395c9727c8bda5824e468230f1255098165e4dfa8dcacc2e03298ae8ec549 322
+order 1007445
+module fn fn.wasm sha256:06f0f4fce00560f84c6b4e982323b1001dbd145f7f252dcfb3cbb9ecbd918246 2914 kind=1 arity=65
+leaf fn 0 "string?"
+leaf fn 1 "count"
+leaf fn 2 "greater-than"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/rt-map?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "get"
+leaf fn 7 "charCodeAt"
+leaf fn 8 "vs.interop/invoke"
+leaf fn 9 "greater-or-equal"
+leaf fn 10 "less-or-equal"
+leaf fn 11 "java.nio.charset.Charset/-by-alias"
+leaf fn 12 "lookup-value"
+leaf fn 13 "clojure.string/lower-case"
+leaf fn 14 "str"
+leaf fn 15 "java.nio.charset.IllegalCharsetNameException"
+leaf fn 16 "\x02:message"
+leaf fn 17 "\x02:cause"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "throw-error"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

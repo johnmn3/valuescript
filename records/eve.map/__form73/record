@@ -1,0 +1,11 @@
+vs-record 1
+name eve.map/__form73
+source vendor/eve/src/eve/map.cljc
+span sha256:1eef46e2bb8711c3d84174e9bd4d60ca7b158479af48c8f4cf1f1b57e9eeedb9 250
+module meta meta.wasm sha256:677bc2136504b957f6a044c8f523458dbf8f0a504e56ecd55dd8d652c9157b62 427 kind=0
+leaf meta 0 "clo-f9a1a9ec50bd8ab3"
+leaf meta 1 "eve.codec/set-direct-map-encoder!"
+inline eve.codec/encode-fresh-pointer
+inline eve.deftype-proto.alloc/current-sio
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

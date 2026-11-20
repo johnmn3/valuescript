@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b76c2dfce9e44d66
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:094e708e9fdd5fa1a404751582a6594b99ef11d35f380c8a627206a7b868e105 241
+order 1010969
+module clo-b76c2dfce9e44d66 clo-b76c2dfce9e44d66.wasm sha256:d2324699060bb87e04a19cc076cc9a382925af26b75b8f435c8045fb5c7f71c8 365 kind=1 cid=clo-b76c2dfce9e44d66 capc=2 argc=0 arity=66
+leaf clo-b76c2dfce9e44d66 0 "wVarint"
+leaf clo-b76c2dfce9e44d66 1 "vs.interop/invoke"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

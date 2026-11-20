@@ -6,7 +6,7 @@
   "scripts": {
     "test": "bin/vs test",
     "postinstall": "python3 scripts/vendor.py",
-    "vendor:eve": "python3 scripts/vendor.py"
+    "vendor": "python3 scripts/vendor.py"
   },
   "bin": {
     "vs": "bin/vs",

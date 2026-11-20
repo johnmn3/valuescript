@@ -1,0 +1,11 @@
+vs-record 1
+name eve.core/-chunked-rest
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:943d31e525b42509b305b880b1ccc71e0a93dc2acbc4512ca4fcc75994eae59b 72
+order 1008147
+module fn fn.wasm sha256:2ab46fb37698ad24c8ff1eeb618eede71c5cc06c256bf50cc6e9ee84dbc6557c 422 kind=1 arity=65
+leaf fn 0 "eve.core/IChunkedSeq--vs-t--chunked-rest"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

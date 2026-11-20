@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.Double/TYPE
+source src/java/lang/Double.vs
+span sha256:c9392154292436ab5ecd2c39f3c751ffef71f1ae60750dd7ce161c5b434956cf 33
+module value value.wasm sha256:50c92932cd7670d14fa3d8cab6112db76df27a30cc6ea71738262f419168961e 563 kind=2
+leaf value 0 "java.lang.Double/TYPE"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "java.lang.Class"
+leaf value 3 "\x02:name"
+leaf value 4 "double"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "vs.core/rt-def-set!"
+inline vs.interop/class-for
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

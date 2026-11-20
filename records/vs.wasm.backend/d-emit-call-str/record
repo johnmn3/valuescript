@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-str
 source src/vs/wasm/backend.vs
 span sha256:673fa7a325d9c0bd556a3893318b7a36d94f0f751cbd24ef36077745a9ca5b01 4039
-module fn fn.wasm sha256:3b4539b7f8408b7ccb17fb6c561e09cad71c67acd889f8ceab62b0053ec0560a 11392 kind=1
+module fn fn.wasm sha256:ec597cfebc0a8d07e3370a028d2b174f2312d7d2f8dcb502f3af9290bee2d530 11273 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "values-equal"
 leaf fn 2 "reader-symbol-name"
@@ -63,4 +63,4 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/ld32
 inline vs.wasm.backend/slab-guard-form
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

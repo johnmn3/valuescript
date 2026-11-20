@@ -1,0 +1,12 @@
+vs-record 1
+name eve.guard/__form0
+source vendor/eve/src/eve/guard.clj
+span sha256:cb9370e95995adef029a8d54acda36afbb822ee1caa47ed3437b8444aed35d39 1677
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:5eadb257e502a8005ad411886d64ef313b586157ef6ac1ac3dac0d686f9537b2 491 kind=0
+leaf meta.1 0 "eve.guard"
+leaf meta.1 1 "d eve.deftype-proto.data"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

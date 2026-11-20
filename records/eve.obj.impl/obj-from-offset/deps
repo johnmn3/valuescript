@@ -1,0 +1,13 @@
+clojure.core/merge
+eve.obj.impl/->Obj
+eve.obj.impl/create-schema
+eve.obj.impl/decode-obj-schema
+eve.slab-io/read-bytes
+eve.slab-io/read-u16
+list
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

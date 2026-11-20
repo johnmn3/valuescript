@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-repl-print-doc
 source src/vs/core.vs
 span sha256:7d9d8deb1deb04999269764bec49a7671f9fe7ba791550847876fb22420e3d8e 1221
-module fn fn.wasm sha256:03d62ccf730727bd41b3988573463bbb54a8a9a95a61ac7c438facccff5cca34 2600 kind=1
+module fn fn.wasm sha256:e514dcf5bfd682a55d4ae9485bbcffc908667ea132b36e004c5ffa7b9ba0fef9 5248 kind=1
 module clo-af9c2a380f46db84 clo-af9c2a380f46db84.wasm sha256:f27fddd5ca46c784cb20948bb0e31a72564e6ab5561415993a31218f863cb5d3 449 kind=1 cid=clo-af9c2a380f46db84 capc=0 argc=1
 leaf fn 0 "\x02:ns"
 leaf fn 1 "vs.core/rt-nil"
@@ -29,20 +29,29 @@ leaf fn 21 "vs.core/prog-h-throwable"
 leaf fn 22 "throw-error"
 leaf fn 23 "vs.core/rt-ns-name"
 leaf fn 24 "vs.core/rt-mksym2"
-leaf fn 25 "vs.core/prog-h-str1"
-leaf fn 26 "clo-af9c2a380f46db84"
-leaf fn 27 "vs.core/prog--run!--2"
-leaf fn 28 "vs.core/prog-h-pr-join"
-leaf fn 29 "\x02:special-form"
-leaf fn 30 "vs.core/rt-truthy?"
-leaf fn 31 "Special Form"
-leaf fn 32 "  "
-leaf fn 33 "\x02:url"
-leaf fn 34 "vs.core/prog--contains?--2"
-leaf fn 35 "\x0a  Please see http://clojure.org/"
-leaf fn 36 "\x0a  Please see http://clojure.org/special_forms#"
-leaf fn 37 "\x02:macro"
-leaf fn 38 "Macro"
+leaf fn 25 "vs.core/rt-map?"
+leaf fn 26 "vs.core/prog-h-uuid?"
+leaf fn 27 "\x02:uuid"
+leaf fn 28 "vs.core/prog-h-str-object"
+leaf fn 29 "vs.core/prog-h-hier-class?"
+leaf fn 30 "class "
+leaf fn 31 "vs.core/rt-str1"
+leaf fn 32 "vs.core/prog-h-struct?"
+leaf fn 33 " vs-struct-print"
+leaf fn 34 "vs.core/prog-h-struct-call"
+leaf fn 35 "clo-af9c2a380f46db84"
+leaf fn 36 "vs.core/prog--run!--2"
+leaf fn 37 "vs.core/prog-h-pr-join"
+leaf fn 38 "\x02:special-form"
+leaf fn 39 "vs.core/rt-truthy?"
+leaf fn 40 "Special Form"
+leaf fn 41 "  "
+leaf fn 42 "\x02:url"
+leaf fn 43 "vs.core/prog--contains?--2"
+leaf fn 44 "\x0a  Please see http://clojure.org/"
+leaf fn 45 "\x0a  Please see http://clojure.org/special_forms#"
+leaf fn 46 "\x02:macro"
+leaf fn 47 "Macro"
 leaf clo-af9c2a380f46db84 0 "  "
 leaf clo-af9c2a380f46db84 1 "vs.core/prog-h-pr-join"
 leaf clo-af9c2a380f46db84 2 "\x0a"
@@ -51,5 +60,6 @@ leaf clo-af9c2a380f46db84 4 "vs.core/rt-write"
 inline vs.core/prog--ns-name--1
 inline vs.core/prog--prn-str--1
 inline vs.core/prog-h-println
+inline vs.core/prog-h-str1
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

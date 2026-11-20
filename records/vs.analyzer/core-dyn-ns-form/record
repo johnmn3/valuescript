@@ -1,14 +1,23 @@
 vs-record 1
 name vs.analyzer/core-dyn-ns-form
 source src/vs/analyzer.vs
-span sha256:4853a3ff425f1da0dc5ee587e08350f43308b07632f979df1d351f16e8fe1fa9 202
-module fn fn.wasm sha256:4ffadd83189d7f21bc3c135662d22192c46e56c4e54354f5834b6289e206c2df 693 kind=1
+span sha256:c489902fb776146c2a38c998a6737c6992ff2a6733ba0f3c7519e647902a40b9 205
+module fn fn.wasm sha256:046feb3774adbe5d2b55e106f373d4f1393409581ebdda72b4e7b751b50f4a31 512 kind=1
 leaf fn 0 "rt-ns-cur"
 leaf fn 1 "vs.core"
 leaf fn 2 "vs.reader-host/sym"
+<<<<<<< HEAD
 leaf fn 3 "vs.analyzer-scope/nsc-name"
 leaf fn 4 "user"
 leaf fn 5 "vs.analyzer/accumulator-2"
 leaf fn 6 "vs.analyzer/make-list"
 layout value
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+leaf fn 3 "prog-h-load-ns"
+leaf fn 4 "vs.analyzer/accumulator-1"
+leaf fn 5 "vs.analyzer/make-list"
+leaf fn 6 "vs.analyzer/accumulator-2"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

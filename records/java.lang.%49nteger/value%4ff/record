@@ -1,0 +1,36 @@
+vs-record 1
+name java.lang.Integer/valueOf
+source src/java/lang/Integer.vs
+span sha256:8495199549382e44e53a20196a804f1ce731592e928bb1d4f102f0cae542653d 141
+order 1007236
+module fn fn.wasm sha256:636f8f28b4a625cd505a9dad20ef1f4e9ab699e15203244efe33cbf907f6e13c 1808 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:4d6d51ee6a7cbea367192ada1cda68c5a83f5432f5985cbb26e34ee4e67e7bb4 359 kind=1 arity=66
+leaf fn 0 "number?"
+leaf fn 1 "java.lang.Integer/pos-lo"
+leaf fn 2 "lookup-value"
+leaf fn 3 "java.lang.Integer/neg-lo"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.NumberFormatException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "Cannot parse null string: null"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "string?"
+leaf fn 12 "class "
+leaf fn 13 "vs.interop/class-name-of"
+leaf fn 14 " cannot be cast to class "
+leaf fn 15 "java.lang.String"
+leaf fn 16 "str"
+leaf fn 17 "java.lang.ClassCastException"
+leaf fn 18 "radix "
+leaf fn 19 " less than Character.MIN_RADIX"
+leaf fn 20 " greater than Character.MAX_RADIX"
+leaf fn 21 "java.lang.Number/parse-integral"
+leaf fn 22 "values-equal"
+leaf fn 23 "For input string: \""
+leaf fn 24 "\""
+leaf fn 25 "\" under radix "
+leaf fn.1 0 "java.lang.Integer/parseInt"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

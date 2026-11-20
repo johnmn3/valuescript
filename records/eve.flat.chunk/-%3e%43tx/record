@@ -1,0 +1,12 @@
+vs-record 1
+name eve.flat.chunk/->Ctx
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:e5851c5787e4c11093e702e342a6299aa9dae553892bccff815dc5abd5958b9a 264
+order 1009137
+module fn fn.wasm sha256:670ddca9d6984475f9eadf084544a3a9bb030610eff61bf8233bed036f92bea0 555 kind=1 arity=71 rest=1
+leaf fn 0 "nth"
+leaf fn 1 "cons"
+leaf fn 2 "seq-rest"
+leaf fn 3 "eve.flat.chunk/Ctx--vs-new"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

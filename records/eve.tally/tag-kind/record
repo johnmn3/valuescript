@@ -1,0 +1,36 @@
+vs-record 1
+name eve.tally/tag-kind
+source vendor/eve/src/eve/tally.cljc
+span sha256:31fe3b68c95d4d501af65f16f658245aab1f450e0e39e1f76fc3d0a536636f41 411
+module meta meta.wasm sha256:a46f7d7a31613ed2146ca6b8da90f3382d8d23581e359a5427ddf3aa51981842 831 kind=0
+module fn fn.wasm sha256:9ab8071687225dba7703f439e0d6e4769da7ffa13f9b029e1b2aad3a5d9bf31e 1463 kind=1 arity=65
+leaf meta 0 "eve.tally/tag-kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tag-kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The kind of the block a slab pointer with this tag names, or nil for a tag that names no block."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01tag"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "=="
+leaf fn 1 "\x02:map"
+leaf fn 2 "\x02:set"
+leaf fn 3 "\x02:vec"
+leaf fn 4 "\x02:list"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/num-le"
+leaf fn 7 "\x02:leaf"
+leaf fn 8 "\x02:varray"
+leaf fn 9 "\x02:frozen"
+leaf fn 10 "\x02:deftype"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

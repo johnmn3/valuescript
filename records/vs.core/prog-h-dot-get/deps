@@ -1,0 +1,5 @@
+vs.core/-c2-get3
+vs.core/prog-h-struct?
+vs.core/rt-nil
+vs.core/struct-get-arm
+vs.macros/defn-core

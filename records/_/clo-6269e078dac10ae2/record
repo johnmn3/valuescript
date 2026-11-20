@@ -1,0 +1,11 @@
+vs-record 1
+name clo-6269e078dac10ae2
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:4d543bcc6ec1f2405c59207b6c49bdd5849e96a868db85760fd4b90468cfee61 3159
+order 1011294
+module clo-6269e078dac10ae2 clo-6269e078dac10ae2.wasm sha256:a93fcd52b95097cfe023542914ec3f31972876eba4887c95f25662379e03516f 357 kind=1 cid=clo-6269e078dac10ae2 capc=1 argc=0 arity=65
+module clo-6269e078dac10ae2.1 clo-6269e078dac10ae2.1.wasm sha256:a93fcd52b95097cfe023542914ec3f31972876eba4887c95f25662379e03516f 357 kind=1 cid=clo-6269e078dac10ae2 capc=1 argc=0 arity=65
+leaf clo-6269e078dac10ae2 0 "eve.codec/value->eve-bytes"
+leaf clo-6269e078dac10ae2.1 0 "eve.codec/value->eve-bytes"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,45 @@
+vs-record 1
+name java.lang.Number/decode-integral!
+source src/java/lang/Number.vs
+span sha256:d5bf47aeb0349491b6c4a561b534995e457c767087dad19dc67277a95e39fda5 1630
+order 1007006
+module fn fn.wasm sha256:aa95567a11f1be4bebe7751657cf870443803f6106a0dce6e8c4f013d998e2f4 4056 kind=1 arity=69
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "Cannot invoke \"String.isEmpty()\" because \"nm\" is null"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "string?"
+leaf fn 8 "class "
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 " cannot be cast to class "
+leaf fn 11 "java.lang.String"
+leaf fn 12 "str"
+leaf fn 13 "java.lang.ClassCastException"
+leaf fn 14 "count"
+leaf fn 15 "values-equal"
+leaf fn 16 "java.lang.NumberFormatException"
+leaf fn 17 "Zero length string"
+leaf fn 18 "subs"
+leaf fn 19 "-"
+leaf fn 20 "+"
+leaf fn 21 "0x"
+leaf fn 22 "clojure.string/starts-with?"
+leaf fn 23 "0X"
+leaf fn 24 "#"
+leaf fn 25 "0"
+leaf fn 26 "greater-than"
+leaf fn 27 "nth"
+leaf fn 28 "Sign character in wrong position"
+leaf fn 29 "java.lang.Number/parse-integral"
+leaf fn 30 "Cannot parse null string: null"
+leaf fn 31 "radix "
+leaf fn 32 " less than Character.MIN_RADIX"
+leaf fn 33 " greater than Character.MAX_RADIX"
+leaf fn 34 "For input string: \""
+leaf fn 35 "\""
+leaf fn 36 "\" under radix "
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

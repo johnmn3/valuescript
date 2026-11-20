@@ -1,0 +1,18 @@
+vs-record 1
+name vs.mmap/resident-regions
+source src/vs/mmap.vs
+span sha256:304bc20e85c3a4d17c34bb68ee0b38655490bf955f7c292f2125bc235aae344f 252
+order 1008462
+module fn fn.wasm sha256:8c24b34d60ca384cde03615fd2c1364bfd10eec39ec7a996b53cc3ebab37c7bb 579 kind=1 arity=65
+leaf fn 0 "vs.mmap/resident-bitmap"
+leaf fn 1 "identity"
+leaf fn 2 "\x02:count"
+leaf fn 3 "get"
+leaf fn 4 "\x02:resident"
+leaf fn 5 "clo-4ef8ffcbdf6987b3"
+leaf fn 6 "range"
+leaf fn 7 "filter"
+leaf fn 8 "set"
+leaf fn 9 "vs.core/rt-kvmap-own"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,9 @@ vs-pos 1 relative
 378 2 2 13 2 38 vs.macros/tmp-sym
 409 2 2 3 8 18
 411 2 2 41 2 66 vs.macros/tmp-sym
+429 2 -316 7 -316 32 vs.macros/-val-eq
+431 2 -288 72 -288 86
+435 2 -316 7 -316 32 vs.macros/-val-eq
 442 2 2 3 8 18
 444 2 3 13 3 24
 457 2 2 3 8 18
@@ -10,30 +13,140 @@ vs-pos 1 relative
 472 2 2 3 8 18
 474 2 4 13 4 25 vs.macros/-sym
 490 2 4 5 8 17 vs.macros/-list3
-493 2 -4 25 -4 32 vs.macros/-vec0
-506 2 -4 11 -4 24 vs.macros/-vec4
+493 2 -288 72 -288 86
+506 2 4 26 4 86 vs.macros/-vec4
 508 2 4 59 4 80 vs.macros/-core-sym
 525 2 4 51 4 85 vs.macros/-list2
-972 2 -4 11 -4 24 vs.macros/-vec4
+527 2 -155 5 -155 33 vs.macros/-val-eq
+554 2 -288 40 -288 87
+576 2 -169 5 -169 29 vs.macros/-val-eq
+590 2 -288 40 -288 87
+622 2 -155 5 -155 33 vs.macros/-val-eq
+635 2 -288 40 -288 87
+668 2 -155 5 -155 33 vs.macros/-val-eq
+823 2 -155 50 -155 80 vs.macros/-val-eq
+831 2 -155 5 -155 33 vs.macros/-val-eq
+947 2 -72 5 -72 27 vs.macros/-val-eq
+954 2 -155 5 -155 33 vs.macros/-val-eq
+972 2 4 26 4 86 vs.macros/-vec4
+1019 2 -72 5 -72 27 vs.macros/-val-eq
+1087 2 -155 50 -155 80 vs.macros/-val-eq
+1114 2 -72 5 -72 27 vs.macros/-val-eq
+1136 2 4 26 4 86 vs.macros/-vec4
+1145 2 -204 3 -187 86
+1155 2 4 26 4 86 vs.macros/-vec4
+1241 2 -71 5 -71 29 vs.macros/-val-eq
+1244 2 -154 5 -154 28 vs.macros/-val-eq
+1288 2 -71 5 -71 29 vs.macros/-val-eq
+1296 2 -154 5 -154 28 vs.macros/-val-eq
+1313 2 -91 5 -91 25 vs.macros/-val-eq
+1387 2 -154 5 -154 28 vs.macros/-val-eq
+1426 2 4 26 4 86 vs.macros/-vec4
 1437 2 4 5 8 17 vs.macros/-list3
 1440 2 5 15 5 28 vs.macros/-sym
 1456 2 5 7 8 16 vs.macros/-list3
-1459 2 -3 46 -3 59 vs.macros/-sym
-1472 2 5 29 5 58 vs.macros/-vec4
+1459 2 -93 5 -93 27 vs.macros/-val-eq
+1472 2 -169 5 -169 29 vs.macros/-val-eq
+1474 2 -287 7 -287 30 vs.macros/-val-eq
+1510 2 -169 5 -169 29 vs.macros/-val-eq
+1521 2 -154 50 -154 71 vs.macros/-val-eq
+1647 2 -186 6 -186 109
+1657 2 -154 50 -154 71 vs.macros/-val-eq
+1663 2 -70 5 -70 34 vs.macros/-val-eq
+1676 2 -287 7 -287 30 vs.macros/-val-eq
+1682 2 -70 5 -70 34 vs.macros/-val-eq
+1718 2 -154 50 -154 71 vs.macros/-val-eq
+1790 2 -287 7 -287 30 vs.macros/-val-eq
+1798 2 -154 50 -154 71 vs.macros/-val-eq
+1932 2 -169 5 -169 29 vs.macros/-val-eq
 1939 2 5 7 8 16 vs.macros/-list3
 1942 2 6 17 6 28 vs.macros/-sym
 1958 2 6 9 8 15 vs.macros/-list4
-1960 2 6 37 6 47 vs.macros/-sym
+1960 2 -4 11 -4 24 vs.macros/-sym
 1976 2 6 29 6 54 vs.macros/-list3
+1978 2 -153 5 -153 25 vs.macros/-val-eq
+1985 2 -69 5 -69 29 vs.macros/-val-eq
+2003 2 6 29 6 54 vs.macros/-list3
+2068 2 -70 5 -70 34 vs.macros/-val-eq
+2081 2 6 29 6 54 vs.macros/-list3
+2156 2 -247 68 -247 82
+2196 2 -69 5 -69 29 vs.macros/-val-eq
+2209 2 -247 68 -247 82
+2211 2 6 29 6 54 vs.macros/-list3
+2225 2 -89 5 -89 26 vs.macros/-val-eq
+2234 2 6 29 6 54 vs.macros/-list3
+2302 2 -68 5 -68 25 vs.macros/-val-eq
+2317 2 -153 50 -153 82 vs.macros/-val-eq
+2339 2 -68 5 -68 25 vs.macros/-val-eq
+2406 2 6 29 6 54 vs.macros/-list3
 2432 2 6 9 8 15 vs.macros/-list4
-2434 2 -3 39 -3 65 vs.macros/-sym
+2434 2 7 19 7 33 vs.macros/-sym
 2450 2 7 11 7 72 vs.macros/-list3
 2452 2 7 42 7 54 vs.macros/-sym
-2468 2 7 34 7 59 vs.macros/-list2
+2468 2 -4 3 -3 98 vs.macros/-list2
+2623 2 -153 50 -153 82 vs.macros/-val-eq
+2633 2 -4 3 -3 98 vs.macros/-list2
+2708 2 -411 7 -411 45 vs.macros/-val-eq
+2717 2 -4 3 -3 98 vs.macros/-list2
+2750 2 -88 5 -88 27 vs.macros/-val-eq
+2803 2 -152 5 -152 33 vs.macros/-val-eq
+2807 2 -88 5 -88 27 vs.macros/-val-eq
+2890 2 -328 5 -221 20 vs.macros/-val-eq
+2897 2 -88 5 -88 27 vs.macros/-val-eq
+2903 2 -4 3 -3 98 vs.macros/-list2
 2915 2 7 11 7 72 vs.macros/-list3
 2917 2 7 60 7 71
-2930 2 7 11 7 72 vs.macros/-list3
+2919 2 -203 3 -190 28
+2923 2 7 60 7 71
+2930 2 -153 5 -153 25 vs.macros/-val-eq
+2932 2 7 11 7 72 vs.macros/-list3
+3009 2 -328 5 -221 20 vs.macros/-val-eq
+3015 2 -152 5 -152 33 vs.macros/-val-eq
+3065 2 7 11 7 72 vs.macros/-list3
+3195 2 -152 50 -152 71 vs.macros/-val-eq
+3199 2 7 11 7 72 vs.macros/-list3
+3216 2 -324 64 -324 78 vs.macros/-val-eq
+3256 2 -152 50 -152 71 vs.macros/-val-eq
+3262 2 -324 64 -324 78 vs.macros/-val-eq
+3374 2 7 11 7 72 vs.macros/-list3
 3386 2 6 9 8 15 vs.macros/-list4
+3462 2 -296 40 -296 80
+3464 2 6 9 8 15 vs.macros/-list4
+3505 2 -324 64 -324 78 vs.macros/-val-eq
+3518 2 6 9 8 15 vs.macros/-list4
+3621 2 -191 6 -190 27
+3634 2 6 9 8 15 vs.macros/-list4
+3651 2 -86 5 -86 26 vs.macros/-val-eq
+3702 2 -151 5 -151 27 vs.macros/-val-eq
+3715 2 -86 5 -86 26 vs.macros/-val-eq
+3847 2 -286 40 -286 66
+3849 2 -86 5 -86 26 vs.macros/-val-eq
+3865 2 6 9 8 15 vs.macros/-list4
 3877 2 5 7 8 16 vs.macros/-list3
+3920 2 -151 5 -151 27 vs.macros/-val-eq
+3945 2 -65 5 -65 31 vs.macros/-val-eq
+3964 2 -286 40 -286 66
+3970 2 -65 5 -65 31 vs.macros/-val-eq
+4021 2 -151 5 -151 27 vs.macros/-val-eq
+4042 2 5 7 8 16 vs.macros/-list3
+4127 2 -161 5 -161 26 vs.macros/-val-eq
+4134 2 5 7 8 16 vs.macros/-list3
+4150 2 -64 5 -64 31 vs.macros/-val-eq
+4153 2 5 7 8 16 vs.macros/-list3
 4363 2 4 5 8 17 vs.macros/-list3
+4431 2 -241 99 -241 113
+4434 2 -64 5 -64 31 vs.macros/-val-eq
+4436 2 -241 99 -241 113
+4445 2 -151 50 -151 74 vs.macros/-val-eq
+4507 2 4 5 8 17 vs.macros/-list3
+4537 2 -296 56 -296 67
+4539 2 4 5 8 17 vs.macros/-list3
+4593 2 -63 5 -63 37 vs.macros/-val-eq
+4606 2 4 5 8 17 vs.macros/-list3
+4674 2 -150 5 -150 34 vs.macros/-val-eq
+4687 2 4 5 8 17 vs.macros/-list3
+4710 2 -62 5 -62 24 vs.macros/-val-eq
+4720 2 -84 5 -84 28 vs.macros/-val-eq
+4787 2 -62 5 -62 24 vs.macros/-val-eq
+4821 2 4 5 8 17 vs.macros/-list3
 4849 0 0 0 0 0

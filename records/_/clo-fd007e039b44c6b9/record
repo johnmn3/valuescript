@@ -1,0 +1,10 @@
+vs-record 1
+name clo-fd007e039b44c6b9
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:28671490df8c0d16a610d289f7a690c6ace8198e0766b85b48765ff5a4eaaf27 1436
+order 1011069
+module clo-fd007e039b44c6b9 clo-fd007e039b44c6b9.wasm sha256:0ba16c092a074c92a09ef2cbbc1e4b797c233ada932e484989bf4e4b9e1ec124 371 kind=1 cid=clo-fd007e039b44c6b9 capc=2 argc=1 arity=67
+leaf clo-fd007e039b44c6b9 0 "eve.flat.chunk/to-rep"
+leaf clo-fd007e039b44c6b9 1 "assoc"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

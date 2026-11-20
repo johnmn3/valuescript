@@ -1,0 +1,9 @@
+vs-record 1
+name clojure.lang.LazySeq/__form1
+source src/clojure/lang/LazySeq.vs
+span sha256:b1d2e713bebdb7ac73d4d3daa6b1a74c15f0c9adbc1fd79d9501e9cdbd4d7d9f 42
+module meta meta.wasm sha256:f3155e2f41c7a7dacd3837889f25d6ff1f7cd82d4b960b06e754fa686d5bf6b9 400 kind=0
+leaf meta 0 "clojure.lang.IPending"
+leaf meta 1 "clojure.lang.PersistentVector/interface!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

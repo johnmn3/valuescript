@@ -1,0 +1,13 @@
+vs-record 1
+name clo-3fbc3d1fdb5f7581
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:2cac26dbef0f630ddadce221a228fe499b77c89334d5fe2acd85903ce46f5d19 4133
+order 1010833
+module clo-3fbc3d1fdb5f7581 clo-3fbc3d1fdb5f7581.wasm sha256:5a5f28cf7d7413fdbb8e4f5dc475549fd1c65095360b847ea08b94d86f2e750c 428 kind=1 cid=clo-3fbc3d1fdb5f7581 capc=0 argc=0 arity=64
+leaf clo-3fbc3d1fdb5f7581 0 "\x01applyTo"
+leaf clo-3fbc3d1fdb5f7581 1 "\x01this"
+leaf clo-3fbc3d1fdb5f7581 2 "\x01args"
+leaf clo-3fbc3d1fdb5f7581 3 "\x01clojure.lang.AFn\x00applyToHelper"
+leaf clo-3fbc3d1fdb5f7581 4 "list"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

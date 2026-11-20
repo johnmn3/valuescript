@@ -1,0 +1,21 @@
+vs-record 1
+name clo-6bf3a104fd21e3c0
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:ded6e5f40f6b12aea20fd75a685bb3e1dc993e47552fd6e1dcb9a580bbcaef6f 2096
+order 1010959
+module clo-6bf3a104fd21e3c0 clo-6bf3a104fd21e3c0.wasm sha256:1c57de780a20fcd799143646c145210d32137be6e4df327622f41fc11ac8bb6d 1296 kind=1 cid=clo-6bf3a104fd21e3c0 capc=0 argc=1 arity=65
+leaf clo-6bf3a104fd21e3c0 0 "java.lang/Double"
+leaf clo-6bf3a104fd21e3c0 1 "vs.core/prog-h-type-object"
+leaf clo-6bf3a104fd21e3c0 2 "map?"
+leaf clo-6bf3a104fd21e3c0 3 "\x02:vs-type"
+leaf clo-6bf3a104fd21e3c0 4 "get"
+leaf clo-6bf3a104fd21e3c0 5 "java.lang.Class"
+leaf clo-6bf3a104fd21e3c0 6 "values-equal"
+leaf clo-6bf3a104fd21e3c0 7 "\x02:name"
+leaf clo-6bf3a104fd21e3c0 8 "vs.interop/class-name-of"
+leaf clo-6bf3a104fd21e3c0 9 "vs.interop/linearize"
+leaf clo-6bf3a104fd21e3c0 10 "empty?"
+leaf clo-6bf3a104fd21e3c0 11 "first"
+leaf clo-6bf3a104fd21e3c0 12 "rest"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

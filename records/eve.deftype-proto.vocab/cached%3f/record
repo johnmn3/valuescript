@@ -1,0 +1,33 @@
+vs-record 1
+name eve.deftype-proto.vocab/cached?
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:ce4c0557d4b6f85c9615f455069ca27c29550f3d9c4d62104a2ecc7b4879a2c5 395
+module meta meta.wasm sha256:58c8c1d99b61e7650753132c846bf3110acf2dd4edbe10e21927923c1958c81e 975 kind=0
+module fn fn.wasm sha256:1c6f56f0b214ac782f6af9f0790ef5e7f9b4dea0a2f1b3d67689c77acc4fbf82 786 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.vocab/cached?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.vocab"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cached?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An immutable field in eve memory, read when the instance is reached and\x0a   kept on it (so (field x f) reads it on every host). A ^:Type reference is read\x0a   when a method reads it instead: a node linked to nodes of its own type\x0a   would read the whole structure."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:host"
+leaf fn 1 "\x02:type-class"
+leaf fn 2 "get"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "\x02:immutable"
+leaf fn 5 "\x02:mutability"
+leaf fn 6 "\x02:eve-type"
+leaf fn 7 "vs.core/num-not-equals"
+inline eve.deftype-proto.vocab/host-local?
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

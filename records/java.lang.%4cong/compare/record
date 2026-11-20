@@ -1,0 +1,8 @@
+vs-record 1
+name java.lang.Long/compare
+source src/java/lang/Long.vs
+span sha256:54f3427f89929495552d94e1b90fec2ad7cac5c075eaee08968b172a72ec6d6c 40
+order 1000455
+module fn fn.wasm sha256:b0a62167f41d090f9dd513e4831aed5def6dc9eacfd3f6dc7d92366ad829428d 598 kind=1 arity=66
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

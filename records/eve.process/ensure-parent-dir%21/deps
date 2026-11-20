@@ -1,0 +1,17 @@
+clojure.core/merge
+clojure.string/join
+clojure.string/split
+drop-last
+filter
+first
+list
+rest
+seq
+str
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-core
+wasi/path-create-directory

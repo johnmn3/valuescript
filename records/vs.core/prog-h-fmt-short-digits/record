@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-short-digits
 source src/vs/core.vs
 span sha256:f6b853989e13a35111d07ca6b249073a93c889843c4c97a65e47f878b16bb409 716
-module fn fn.wasm sha256:02aa9ffa6612dbe636fc24c4fb184204bcdd6f2a44dba9bacd57219cb1e133dd 2574 kind=1
+module fn fn.wasm sha256:41146086216760e9803b6681e5844c574b73f8b3dc5dc5ba7ea50ba61799f7cc 2574 kind=1
 leaf fn 0 "vs.core/rt-str1"
 leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 "e"
@@ -23,4 +23,4 @@ leaf fn 16 "vs.core/rt-scat"
 inline vs.core/prog-h-fmt-e-at
 inline vs.core/prog-h-fmt-strip0
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

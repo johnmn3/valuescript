@@ -1,0 +1,40 @@
+vs-record 1
+name eve.list/read-list-header
+source vendor/eve/src/eve/list.cljc
+span sha256:a1df1f3ab2a185cd2bd4f69fe15a0aabcf6b19b281f0b594b171a026cb30d550 198
+module meta meta.wasm sha256:b4984ebf0ffd8d31a117ec20a1f936d1f356391f9cfa0ed444d57275e8745237 783 kind=0
+module fn fn.wasm sha256:87a75afbc35e5a5c950b26538f5a9ab728798ef001a1eda22d5f025140770119 4024 kind=1 arity=66
+leaf meta 0 "eve.list/read-list-header"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.list"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-list-header"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Read cnt and head-off from header. Returns [cnt head-off]."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01hdr-off"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.list/LIST_CNT_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "number?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-zero?"
+leaf fn 9 "mmap/load-i32"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 11 "identity"
+leaf fn 12 "eve.list/LIST_HEAD_OFFSET"
+leaf fn 13 "vs.core/num-ushr"
+inline eve.slab-io/read-i32
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

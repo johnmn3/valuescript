@@ -1,0 +1,79 @@
+vs-record 1
+name eve.deftype-proto.coalesc/try-coalesc-alloc!
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:4452d3342cd0002b653760bff533912e96d9f8740083871e43ce285c444541dc 5726
+module meta meta.wasm sha256:3078e1b91b0a117842757853566a708d8b9df88f7a28c7804f8ce21b7e4ab127 1506 kind=0
+module fn fn.wasm sha256:40be8de5475a9434e8d923c083e79b542c834a7c817f5353bb143e2d0f66a5ae 49924 kind=1 arity=66
+leaf meta 0 "eve.deftype-proto.coalesc/try-coalesc-alloc!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01try-coalesc-alloc!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Allocate a contiguous block of at least size-bytes from the coalescing region.\x0a   Returns the byte offset relative to data region start (= block_idx for class 6),\x0a   or nil on OOM (coalesc-alloc! throws instead).\x0a\x0a   Algorithm:\x0a   1. Round size to 8-byte alignment (every block starts 8-aligned, so a\x0a      :float64 array's data \xe2\x80\x94 8 bytes into its block \xe2\x80\x94 can be viewed by a\x0a      Float64Array; 4-byte rounding put it 4 bytes off after any block of an\x0a      odd number of words, and the CLJS view then overlapped the header's count)\x0a   2. Scan descriptors from cursor for FREE with capacity >= size\x0a   3. CAS-lock candidate\x0a   4. If capacity > size + 32: split remainder into new ZEROED slot\x0a   5. Mark ALLOCATED, return data_offset"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01region"
+leaf meta 12 "\x01size-bytes"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-long"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "vs.core/num-quot"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "eve.deftype-proto.data/SLAB_HDR_BITMAP_OFFSET"
+leaf fn 5 "lookup-value"
+leaf fn 6 "number?"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-zero?"
+leaf fn 9 "mmap/load-i32"
+leaf fn 10 "mmap/i32"
+leaf fn 11 "eve.mem/-load-i32"
+leaf fn 12 "eve.deftype-proto.data/SLAB_HDR_TOTAL_BLOCKS"
+leaf fn 13 "eve.deftype-proto.data/SLAB_HDR_ALLOC_CURSOR"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 "eve.deftype-proto.coalesc/DESC_STATUS"
+leaf fn 16 "=="
+leaf fn 17 "eve.deftype-proto.coalesc/DESC_DATA_LENGTH"
+leaf fn 18 "eve.deftype-proto.coalesc/DESC_LOCK_OWNER"
+leaf fn 19 "eve.deftype-proto.coalesc/DESC_RESERVED"
+leaf fn 20 "eve.deftype-proto.coalesc/DESC_RESERVED2"
+leaf fn 21 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
+leaf fn 22 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
+leaf fn 23 "eve.deftype-proto.coalesc/STATUS_FREE"
+leaf fn 24 "eve.deftype-proto.coalesc/RUNG_FIELD_MASK"
+leaf fn 25 "eve.deftype-proto.coalesc/RUNG_FIELD_SHIFT"
+leaf fn 26 "vs.core/num-shr"
+leaf fn 27 "vs.core/num-ulong"
+leaf fn 28 "eve.deftype-proto.coalesc/LOCK_SENTINEL"
+leaf fn 29 "vs.core/num-bor"
+leaf fn 30 "vs.core/num-uint"
+leaf fn 31 "mmap/cas-i32!"
+leaf fn 32 "eve.mem/-cas-i32!"
+leaf fn 33 "vs.core/num-sub"
+leaf fn 34 "vs.core/num-inc"
+leaf fn 35 "vs.core/num-mod"
+leaf fn 36 "eve.deftype-proto.coalesc/STATUS_ZEROED_UNUSED"
+leaf fn 37 "vs.core/num-not-equals"
+leaf fn 38 "mmap/store-i32!"
+leaf fn 39 "mmap/i32!"
+leaf fn 40 "eve.mem/-store-i32!"
+leaf fn 41 "eve.deftype-proto.coalesc/LOCK_CLEAR"
+leaf fn 42 "vs.core/rt-drop-own"
+leaf fn 43 "eve.deftype-proto.coalesc/STATUS_ALLOCATED"
+inline eve.deftype-proto.coalesc/desc-load
+inline eve.deftype-proto.coalesc/desc-rung-field
+inline eve.deftype-proto.coalesc/desc-store!
+inline eve.deftype-proto.coalesc/desc-table-offset
+inline eve.deftype-proto.coalesc/find-zeroed-slot
+inline eve.deftype-proto.coalesc/max-descs
+inline eve.deftype-proto.coalesc/try-lock!
+inline eve.deftype-proto.coalesc/unlock!
+inline eve.slab-io/region-load-i32
+inline eve.slab-io/region-store-i32!
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

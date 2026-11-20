@@ -1,0 +1,24 @@
+vs-record 1
+name eve.atom/MEM-BUDGET-WORKERD
+source vendor/eve/src/eve/atom.cljc
+span sha256:be474bedd2c2a5149c32554f61c14383e7abce6cc80a84dd9ef21b69870d56ff 203
+module value value.wasm sha256:73592d29fb354e3120d8abb6b76e494d7be4153a3b91779d9fb3c5e3a73959f3 504 kind=2
+module meta meta.wasm sha256:539791d29b833bd3b11b76147d13cda3a1f7a7aadc017176501a9eccebc0da3d 844 kind=0
+leaf value 0 "eve.atom/MEM-BUDGET-WORKERD"
+leaf value 1 "vs.core/num-mul"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/MEM-BUDGET-WORKERD"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01MEM-BUDGET-WORKERD"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The Cloudflare workerd per-domain in-mem budget default: 48 MB (the\x0a   platform's ~64 MB envelope leaves the runtime its share). See\x0a   MEM-BUDGET-DESKTOP."
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

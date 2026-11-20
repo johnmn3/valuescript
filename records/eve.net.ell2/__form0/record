@@ -1,0 +1,12 @@
+vs-record 1
+name eve.net.ell2/__form0
+source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
+span sha256:3ea5887174d38a043169a84228c126b53aa8bf8e529f1c4a077e48b4c99a4f1e 1284
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:a5481e0db982132f870684a4b9a2ad0bbd2f9ef01e6f59c0a5f60d642dc7eb41 506 kind=0
+leaf meta.1 0 "eve.net.ell2"
+leaf meta.1 1 "bn eve.net.bignum ed eve.net.ed25519"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

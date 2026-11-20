@@ -1,0 +1,14 @@
+vs-record 1
+name clo-a349f0a8288d7016
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+order 6
+module clo-a349f0a8288d7016 clo-a349f0a8288d7016.wasm sha256:12c0a500305f1e0ec8f1179cf3c6babd0a270dc76bfe28b8f4f0a6d06d7963e8 573 kind=1 cid=clo-a349f0a8288d7016 capc=0 argc=2 arity=66
+leaf clo-a349f0a8288d7016 0 "\x02:state"
+leaf clo-a349f0a8288d7016 1 "get"
+leaf clo-a349f0a8288d7016 2 "deref"
+leaf clo-a349f0a8288d7016 3 "conj"
+leaf clo-a349f0a8288d7016 4 "vec"
+leaf clo-a349f0a8288d7016 5 "reset!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

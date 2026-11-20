@@ -1,0 +1,27 @@
+vs-record 1
+name eve.mem/add-i32!
+source vendor/eve/src/eve/mem.cljc
+span sha256:236c96a14aa1af3f1175e793fc1e48dbdbd5c78485777c5417b3e75ddbd457e1 79
+module meta meta.wasm sha256:d02c2f86600a1616a177d19e7ef734a4d20c33bbb0eeaef071420c6f96bd93c7 671 kind=0
+module fn fn.wasm sha256:5f3124961d3525e35d1aff569bb7e30fb2d29c65d398a99683bc1c58acf89b0c 420 kind=1 arity=67
+leaf meta 0 "eve.mem/add-i32!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.mem"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01add-i32!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01byte-off"
+leaf meta 11 "\x01delta"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.mem/IMemRegion--vs-t--add-i32!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call3"
+inline eve.mem/-add-i32!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Float/SIZE
+source src/java/lang/Float.vs
+span sha256:21d1c0acb82cde58ee85eaa74b3df5ca37cdb9751a2e7ba8dd9299f1c1831213 13
+module value value.wasm sha256:8b624dbdd8c4e5afd7f812d302aba3c8b313171fab9598ca2da88a2060d7b3dd 458 kind=2
+leaf value 0 "java.lang.Float/SIZE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

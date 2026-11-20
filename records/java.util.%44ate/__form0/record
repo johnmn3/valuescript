@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.Date/__form0
+source src/java/util/Date.vs
+span sha256:105ff66c948afaf3132f87f25ab5c0198c063268635beb9135277c6be6a40ad0 706
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:ec35ec8ffd22c684ca4d8fc1794491330dd495adc2965474ec93c99cb85af849 517 kind=0
+leaf meta.1 0 "java.util.Date"
+leaf meta.1 1 "i vs.interop arm System tz java.util.TimeZone"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

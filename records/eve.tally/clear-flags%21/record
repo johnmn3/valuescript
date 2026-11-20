@@ -1,0 +1,41 @@
+vs-record 1
+name eve.tally/clear-flags!
+source vendor/eve/src/eve/tally.cljc
+span sha256:8991e0716f62ccc8d4f7ff3a44186b7ea9f9c346fb717c9225748468cd8cdc37 204
+module meta meta.wasm sha256:0a33a1f7657041e134d2056f51e96a182e311ebcae5efbeb520668b953afa2e9 813 kind=0
+module fn fn.wasm sha256:69fe5877a69b0fafa05312cc50a2b0e16453b051a2a5aac6f0b2ecaabd2e2b6d 2272 kind=1 arity=66
+leaf meta 0 "eve.tally/clear-flags!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01clear-flags!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "fs cleared on the row's flags, every other bit kept."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01row"
+leaf meta 12 "\x01fs"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "number?"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/num-band"
+leaf fn 4 "vs.core/num-zero?"
+leaf fn 5 "mmap/load-i32"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "eve.mem/-load-i32"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.core/num-uint"
+leaf fn 10 "mmap/cas-i32!"
+leaf fn 11 "eve.mem/-cas-i32!"
+leaf fn 12 "=="
+inline eve.tally/fcas
+inline eve.tally/flags
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

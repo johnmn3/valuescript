@@ -4,6 +4,10 @@ vs-pos 1 relative
 610 2 2 7 2 36
 745 2 2 3 2 82
 747 2 2 56 2 76
+<<<<<<< HEAD
 761 2 2 37 2 77 vs.analyzer/scope-local
+=======
+761 2 -4 63 -4 78 vs.analyzer/scope-local
+>>>>>>> origin/main
 1032 2 2 3 2 82
 1038 0 0 0 0 0

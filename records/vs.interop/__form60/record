@@ -1,0 +1,10 @@
+vs-record 1
+name vs.interop/__form60
+source src/vs/interop.vs
+span sha256:2607840b140391eb2c3d142812a32e76cb4b8d5aa2383ccfe277befbef1487f4 103
+module meta meta.wasm sha256:47f80e447d4dec6461545ea75503c38f4cd54b38a7775b2eec1c6fb9c191367b 445 kind=0
+leaf meta 0 " vs-jequiv"
+leaf meta 1 "clo-f606730a0f5d5b5e"
+leaf meta 2 "vs.core/rt-var-set!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,6 +1,10 @@
 == fn
 vs-pos 1 relative
+<<<<<<< HEAD
 352 2 0 22 0 46
+=======
+352 2 2 19 2 31
+>>>>>>> origin/main
 489 2 2 15 2 54
 496 2 2 36 2 53 vs.analyzer/wit-types
 531 2 2 15 2 54

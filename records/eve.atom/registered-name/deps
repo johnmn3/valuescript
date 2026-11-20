@@ -1,0 +1,17 @@
+==
+clojure.core/merge
+clojure.core/nth
+eve.atom/-atom-slot-idx
+eve.atom/atom-domain-state
+eve.atom/read-registry
+list
+not
+some
+vs.core/num-zero?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-core
+vs.macros/when-not-core

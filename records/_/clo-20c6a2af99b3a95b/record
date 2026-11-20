@@ -1,0 +1,10 @@
+vs-record 1
+name clo-20c6a2af99b3a95b
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:f39a8021c605105c705252d921958f42197baaff38e164f085b833b53f310433 3195
+order 1010966
+module clo-20c6a2af99b3a95b clo-20c6a2af99b3a95b.wasm sha256:7617300e030a24ce49d1382895cf0a328b3d368f8feb27fccd88691164d8ab6a 399 kind=1 cid=clo-20c6a2af99b3a95b capc=0 argc=1 arity=65
+leaf clo-20c6a2af99b3a95b 0 "alength"
+leaf clo-20c6a2af99b3a95b 1 "vs.core/num-ulong"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

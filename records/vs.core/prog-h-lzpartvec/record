@@ -1,19 +1,16 @@
 vs-record 1
 name vs.core/prog-h-lzpartvec
 source src/vs/core.vs
-span sha256:8948620a2547b5d3508ebbd568c50f7022985fa94b320ed958ee699d270fe7ea 263
-module fn fn.wasm sha256:8f26b4894c0411c31a41bfd167b04723bd1eb020bb8ab84db1f9a9ce38f579f5 433 kind=1
-module clo-14c8e3f85a7e31c4 clo-14c8e3f85a7e31c4.wasm sha256:1c50765e1f18c67f47c038e8c708c46c8e8de1750eb65eb1ad4681e605452df5 1071 kind=1 cid=clo-14c8e3f85a7e31c4 capc=4 argc=0
-module clo-55a2cabe153ac2a2 clo-55a2cabe153ac2a2.wasm sha256:b4500c7e1e6c8b95144275b33d08a7d7ba9cb53bd7173f779b238d299877853c 359 kind=1 cid=clo-55a2cabe153ac2a2 capc=3 argc=0
-leaf fn 0 "clo-14c8e3f85a7e31c4"
+span sha256:af6dddf613d2904139aa41d7433faba1ccb074ac4c4fcb2b4ab6d0009de55a8c 221
+module fn fn.wasm sha256:8753222e01dc89c40a6ab897d668067f13b677a3a055d529fa09470068732320 433 kind=1
+module clo-9867e077950953ea clo-9867e077950953ea.wasm sha256:6c76b22b1a84b4a77c981f54b20b5f1011ab7b03604a0faaca8c63ac353f8aac 1104 kind=1 cid=clo-9867e077950953ea capc=4 argc=0
+leaf fn 0 "clo-9867e077950953ea"
 leaf fn 1 "vs.core/lazy-seq*"
-leaf clo-14c8e3f85a7e31c4 0 "identity"
-leaf clo-14c8e3f85a7e31c4 1 "clo-55a2cabe153ac2a2"
-leaf clo-14c8e3f85a7e31c4 2 "vs.core/lazy-seq-gen-w"
-leaf clo-14c8e3f85a7e31c4 3 "vs.core/prog-h-lzpartvec"
-leaf clo-14c8e3f85a7e31c4 4 "vs.core/frame-create"
-leaf clo-14c8e3f85a7e31c4 5 "vs.core/rt-nil"
-leaf clo-55a2cabe153ac2a2 0 "vs.core/prog-h-lzpvcells"
+leaf clo-9867e077950953ea 0 "vs.core/rt-vslice"
+leaf clo-9867e077950953ea 1 "vs.core/rt-seq-from"
+leaf clo-9867e077950953ea 2 "vs.core/prog-h-lzpartvec"
+leaf clo-9867e077950953ea 3 "vs.core/frame-create"
+leaf clo-9867e077950953ea 4 "vs.core/rt-nil"
 inline vs.core/lazy-cell
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

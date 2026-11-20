@@ -1,0 +1,23 @@
+vs-record 1
+name vs.interop/-class-name
+source src/vs/interop.vs
+span sha256:bc38df83ad0cce9da8a7feae0e450bd4bff69dbce0c3dee043fe645edbd03ad0 507
+order 1000209
+module fn fn.wasm sha256:a4a5eb0789c9e4f736f989f35dce0f780b6a4b39b468c9bbea0d05138b7e403f 1283 kind=1 arity=65
+leaf fn 0 "L."
+leaf fn 1 "clojure.string/starts-with?"
+leaf fn 2 "clojure.lang."
+leaf fn 3 "subs"
+leaf fn 4 "str"
+leaf fn 5 "J."
+leaf fn 6 "java.lang."
+leaf fn 7 "U."
+leaf fn 8 "java.util."
+leaf fn 9 "C."
+leaf fn 10 "java.util.concurrent."
+leaf fn 11 "R."
+leaf fn 12 "java.util.regex."
+leaf fn 13 "I."
+leaf fn 14 "java.io."
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

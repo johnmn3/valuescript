@@ -1,0 +1,17 @@
+vs-record 1
+name java.nio.charset.Charset/-utf8-decode-part
+source src/java/nio/charset/Charset.vs
+span sha256:7f41accbe2f083d5b66283e1dc89a24cf2b79f4ae83cf637aa1c4b1801e5ba5b 783
+order 1007453
+module fn fn.wasm sha256:3d58cf6e9dea2745ab7a98acb8b617d9ab85b3c61ff4bace585f78aaf99bd725 1196 kind=1 arity=67
+leaf fn 0 "count"
+leaf fn 1 "str"
+leaf fn 2 "lookup-value"
+leaf fn 3 "subs"
+leaf fn 4 "conj"
+leaf fn 5 "apply"
+leaf fn 6 "java.nio.charset.Charset/utf8-unit"
+leaf fn 7 "values-equal"
+leaf fn 8 "\xef\xbf\xbd"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

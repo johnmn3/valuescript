@@ -1,0 +1,24 @@
+vs-record 1
+name eve.region/lustre-region?
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:d4c6adef8fba4dd7a717764fb316c04ebeabe6d3500765d4e40e5e933fdd21fd 129
+module meta meta.wasm sha256:0fad3acc759a3b5efe089306e36308961b563fa84f4aba0cb6eeecc467718683 789 kind=0
+module fn fn.wasm sha256:31ebb19959fa2bfb650fe21b840335142458f3bbc685a818eab379b5a06cb373 329 kind=1 arity=65
+leaf meta 0 "eve.region/lustre-region?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.region"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lustre-region?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "true for a region whose atomics are fcntl byte-range locks (a Lustre mount): never here."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01_r"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

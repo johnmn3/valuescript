@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-apply-eager
 source src/vs/core.vs
 span sha256:3fedf6c2d3f6e94697ad31d402ff50e932185693ea2adb822589cdf6be9fed31 744
-module fn fn.wasm sha256:1df5fac6d1c90d383c5134507cbebdcfac201aaf605be9365e3e20799c3c98de 2842 kind=1
+module fn fn.wasm sha256:390bab3f81b2daebdc9e665d00cbe8d191aef0e903a7f247b2f2cafd1ca6f79c 2838 kind=1
 leaf fn 0 "vs.core/rt-items"
 leaf fn 1 "vs.core/rt-lix"
 leaf fn 2 "vs.core/rt-hof-len"
@@ -29,4 +29,4 @@ inline vs.core/prog-h-hof-bytes?
 inline vs.core/prog-h-hof-pushn
 inline vs.core/prog-h-hof-spread?
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

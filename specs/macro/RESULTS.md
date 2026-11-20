@@ -241,6 +241,7 @@ Open, in the order this session would take them:
 3. `VS_SESSION_PRELUDE=whole` is still a switch: the default filter drops the file's required libraries and their defs
    never reach the dump (handoff item 3). With the hang gone the filter's reason is gone too — measure the whole prelude
    as the default once item 2's E rows are zero.
+   **Closed 2026-11-18** (`95bc7a4e4`): the prelude is staged whole; IMPL-PLAN.md U9.
 4. The macro image's first link sits at 618 s against `byform-link`'s 694 s TWO-TIMES STOP; S1 (a) — landing the image
    beside the pair — removes the link from the user's first compile. A landing-procedure change: the operator's.
 5. A landing of these records and the land's SPEED-GATE (acceptance 4), then eve's `:vs` row.
@@ -389,3 +390,44 @@ The link reported 163 unresolved callees, 149 of them `eve.flat.chunk`'s own fns
 ×14, `emit-framed!` ×10, `buf-u8` ×10, `row-handle` ×8, `utf8-bytes`, `scan!`, …), 8 `eve.encoding`, 6 `eve.core`:
 fns the session compiled that the dump or the shipped link does not resolve. Not yet cut down. Under U1 (option 1)
 `vs run` of a macro-bearing source runs in the session and does not take this path; `vs compile` does.
+
+## Session 5 (2026-11-18, ~8:50–11 PM ET) — the landings
+
+**Landed** (`byform-land`, nine files copied, `.unresolved-callees` CLEAN unchanged):
+- `39fe89e4f` — builder `b284ffc7590b8ec7`, core `a707bcafee156cbc`, from `57ed8c133`: the lane's U2–U5 work, the
+  closure mint in both worlds, `Class/forName` of array descriptors, Java collections as seqs (seq family), the host
+  legs' text arms, the session's wide call as `(apply S <vector>)`.
+- `c6d600c02` — builder `8be1be9933029d11`, from `c2c0e5ce3`: Java collections read as their items in the kernel's
+  `$pitems` (every item reader: `rt-items`, `psort`, …) and in core's lazy HOFs and `keys`/`vals`.
+
+**The core walk's coarse fallback — found by its path, after two wrong guesses (both banked as corrections):**
+- Receipt on every land since the spread: `E 1482 32040 33554433 0` (reason 2: an unknown reaches the mint's cid).
+- Wrong guess 1 (`d846315d1`, reverted in `05de7f68f`): the (function, param, constant) value set full. The doubled
+  set gave the same receipt, its origin not the full-set marker.
+- Wrong guess 2: `__vs-lit-intern` new in core code — it was already called at `backend.vs:557`.
+- The path (`05de7f68f`: `$lk_vunk` prints `O`/`P` lines on a reason-2 fallback): `pm_serve → pm_ask → pcall1 →
+  apply-value-1/2 → leg!not-callable → pthrow_cast → pstr1 → cv_prstr → clo-invoke1 → invoke/d1 → make-fn-value/1 →
+  fnval → clo0 → clo-new`. `make-fn-value/1` was an arm of `invoke.d1` because the only `"make-fn-value"` constant of
+  the corpus — `136ffc638`'s `d-emit-spread` — keyed its closure row (THE LINK's rule (3)). Fix `57ed8c133`: the text
+  cut from `"make-fn-value "` (a space never occurs in a name). Walk after: `E 6670 259824 0 0`.
+
+**The speed gate** at `57ed8c133`: first run new 9.77 s · previous 9.37 s · 1.04 → STOP. The probe's hot function
+is identical up to renumbering in the two probes; the one hot callee that differs (the `.charCodeAt` host
+dispatcher) shares its first 122 instructions — every identity arm — with the previous one. Re-run alone: 9.16 s ·
+9.98 s · 0.92 → PASS. At `c2c0e5ce3`: 9.28 s · 8.98 s · 1.03 → PASS.
+
+**Java collections, measured on the landed pairs** (an `ArrayList` [1 2], a `HashMap` {:a 1 :b 2}, each expression in
+its own try, `/home/user/w/probes/sv/jv.vs`): on `39fe89e4f` 22 of 38 expressions walked the shim's own map or threw;
+on `c6d600c02` the ArrayList reads right everywhere but `concat` and `clojure.string/join`; the HashMap's entries were
+plain `[k v]` (no Map$Entry since UP1 unit 12) — fixed in the library (`87e77571e`, AbstractMap `-entries` and
+MapEntry build `vs.core/rt-map-entry`; no landing). `concat`'s tail and `join` of any seqable: `core.vs` +
+`program_runtime.vs` f1004, committed for the next landing. `sq` (JVM `SQ ([:a 1] [:b 2]) 2 [1 2] (2 3) {:b 2, :a 1}
+3`) answers `SQ ([:a 1] [:b 2]) 2 [1 2] (2 3) {:a 1, :b 2} 3` — the map's print order is the JVM's hash order. `cn`:
+`CN true false true true :cnf` = JVM.
+
+**eve `flat1` on `39fe89e4f`** (session route, 1,341 s): `persistent map x407 (assoc! chain) 5749 us`, then NPE in
+form 5 — `eve.flat.chunk/scan`'s `(filter member? counts)` / `(map … shapes)` over HashMaps (the gap above).
+
+**Why compiled tools are slow (#6, read from the probe's code):** each `.charCodeAt` byte computes its index as an
+f64, boxes it (`call 2062`, an allocation), dispatches through the host-method leg by name, and unboxes the answer.
+An emitter rule for a string receiver with a numeric index (a direct kernel call on a raw i32) is the fix; not started.

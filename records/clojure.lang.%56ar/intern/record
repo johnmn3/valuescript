@@ -1,0 +1,11 @@
+vs-record 1
+name clojure.lang.Var/intern
+source src/clojure/lang/Var.vs
+span sha256:fbaae7165a925b1a41ad15620ae18fca7a1588d8c49e0ac5eb2da65332386b9b 183
+order 1007135
+module fn fn.wasm sha256:d60ef630a7fbb21f7f8ece5447b9b598f700747adf7ea16840866966d79d7147 359 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:f3f6d897b53840fb85928322f3bff158ae09db1415d283c75eb3221a63ede4e2 361 kind=1 arity=67
+leaf fn 0 "vs.core/prog-h-var-intern2"
+leaf fn.1 0 "vs.core/prog-h-var-intern3"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,34 @@
+vs-record 1
+name eve.deftype.registry/field-size
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:933ff76d153a5ac3e9ff51da9d689b0bf678352d7bf1a65e939a3277b06c8179 360
+module meta meta.wasm sha256:4b365545d4072fe063622b632ca5adbb077be123ea9640df9080af96c81d5bca 757 kind=0
+module fn fn.wasm sha256:9b805e3361a8343eff97a82f49a0797e1e5a6b912ed5a763b979a98af623674a 1358 kind=1 arity=65
+leaf meta 0 "eve.deftype.registry/field-size"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype.registry"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01field-size"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Returns the byte size for a field type."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01type-kw"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:int8"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "\x02:uint8"
+leaf fn 3 "\x02:int16"
+leaf fn 4 "\x02:uint16"
+leaf fn 5 "\x02:int32"
+leaf fn 6 "\x02:uint32"
+leaf fn 7 "\x02:float32"
+leaf fn 8 "\x02:float64"
+leaf fn 9 "\x02:serialized"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

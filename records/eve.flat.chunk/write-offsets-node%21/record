@@ -1,0 +1,41 @@
+vs-record 1
+name eve.flat.chunk/write-offsets-node!
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:84ee5e60adbc3e0e5ec5843ece30c47bc3f3b6c560094a2f0512c0f612fa36af 324
+module meta meta.wasm sha256:f4ca2f602fcb40af92c6c916dd99155d784d724b192e3fb2c9be93529598a7e0 965 kind=0
+module fn fn.wasm sha256:400d880815fa57753da38f1fe6fb4b2e973c33edfa5d9f90a04a88ae425c2557 1564 kind=1 arity=68
+leaf meta 0 "eve.flat.chunk/write-offsets-node!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-offsets-node!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Tag, head bytes written by head!, then n width-offsets of children\x0a   (already written by child-offsets, a vector of their offsets)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01w"
+leaf meta 12 "\x01tag"
+leaf meta 13 "\x01head!"
+leaf meta 14 "\x01child-offsets"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "wPos"
+leaf fn 2 "vs.interop/invoke"
+leaf fn 3 "wU8"
+leaf fn 4 "seq"
+leaf fn 5 "first"
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "wOff"
+leaf fn 8 "next"
+leaf fn 9 "vs.core/num-ulong"
+inline eve.flat-io/buf-off
+inline eve.flat-io/buf-pos
+inline eve.flat-io/buf-u8
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

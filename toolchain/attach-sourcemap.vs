@@ -14,7 +14,10 @@
 
    <source> names the compiled file in `sources` (its position marks' file); a mark in the prelude in front of it reads
    through <map> (lines `<first line>\\t<label>`: the prelude's pieces, the launcher's), else as the prelude's own name.
-   --content embeds <path>'s text as the compiled file's `sourcesContent` (`vs compile --sourcemap`). --file is the
+   --form-base <n>: the windows' form records are labelled form<n + k> — the served stream's run 0 (eve's records) is
+   not among the windows, and THE LINK numbered the program's forms after its <n> (toolchain/served-stream join).
+   MEASURED before (at.vs, served): every form label matched the stream's own form<k> or none — a wrong function's
+   offsets (an aset of nil: `unreachable`) after a 992 s backward search. --content embeds <path>'s text as the compiled file's `sourcesContent` (`vs compile --sourcemap`). --file is the
    map's `file` (none without it: the module's bytes never depend on the name it is written under). Default out: the linked module, rewritten. A module that already carries a
    `sourceMappingURL` section is refused (exit 1, nothing written). --wait: the windows' records and modules are read
    first — they are whole before THE LINK starts — then the tool waits on its stdin for `go` (the link has written
@@ -134,7 +137,7 @@
             (recur))
           (when (= (aget st 1) f) (subs b (aget st 2) (aget st 3))))))))
 
-(defn attach [lpath npath source out file content pmap windows wait?]
+(defn attach [lpath npath source out file content pmap windows wait? fbase]
   (let [_ (b/init-bytes!)
         ;; every record of every window, with its module: [window-dir k form kind name] — the windows are whole before
         ;; THE LINK starts, so with --wait this part runs beside it
@@ -168,7 +171,7 @@
         _ (loop [r (dec R) f (dec nf)]
             (when (>= r 0)
               (let [rec (nth recs r)
-                    lab (if (or (= (nth rec 3) 1) (= (nth rec 3) 3) (= (nth rec 3) 4)) (nth rec 4) (str "form" (nth rec 2)))
+                    lab (if (or (= (nth rec 3) 1) (= (nth rec 3) 3) (= (nth rec 3) 4)) (nth rec 4) (str "form" (+ fbase (nth rec 2))))
                     md (aget mods r)
                     ndef (if (and md (nth md 1)) (:ndef (nth md 1)) 1)
                     g (loop [g f] (cond (< g 0) -1 (= (name-of g) lab) g :else (recur (dec g))))]
@@ -188,7 +191,7 @@
                 (if (>= r R)
                   [k srcs macros funcs]
                   (let [md (aget mods r) f0 (aget first-f r) rec (nth recs r)
-                        lab (if (or (= (nth rec 3) 1) (= (nth rec 3) 3) (= (nth rec 3) 4)) (nth rec 4) (str "form" (nth rec 2)))]
+                        lab (if (or (= (nth rec 3) 1) (= (nth rec 3) 3) (= (nth rec 3) 4)) (nth rec 4) (str "form" (+ fbase (nth rec 2))))]
                     (if (or (nil? md) (< f0 0) (nil? (nth md 2)))
                       (recur (inc r) k srcs macros
                              (if (>= f0 0) (add-funcs funcs f0 (aget nfun r) lab) funcs))
@@ -256,7 +259,7 @@
 
 (let [args (vec *command-line-args*)
       opt (fn [flag] (loop [i 0] (cond (>= i (dec (count args))) nil (= (nth args i) flag) (nth args (inc i)) :else (recur (inc i)))))
-      flags #{"-o" "--file" "--content" "--prelude-map"}
+      flags #{"-o" "--file" "--content" "--prelude-map" "--form-base"}
       pos (loop [i 0 out []] (cond (>= i (count args)) out
                                    (contains? flags (nth args i)) (recur (+ i 2) out)
                                    (= (nth args i) "--wait") (recur (inc i) out)
@@ -264,4 +267,5 @@
   (if (< (count pos) 3)
     (refuse "usage: attach-sourcemap <linked.wasm> <names> <source> [-o <out.wasm>] [--file <name>] [--content <path>] [--prelude-map <map>] [--wait] <window-dir>…")
     (attach (nth pos 0) (nth pos 1) (nth pos 2) (opt "-o") (opt "--file") (opt "--content") (opt "--prelude-map")
-            (subvec pos 3) (some (fn [a] (= a "--wait")) args))))
+            (subvec pos 3) (some (fn [a] (= a "--wait")) args)
+            (let [b (opt "--form-base")] (if b (parse-long b) 0)))))

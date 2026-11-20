@@ -1,0 +1,7 @@
+clojure.core/merge
+eve.net.ell2/J
+eve.net.ell2/fneg
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

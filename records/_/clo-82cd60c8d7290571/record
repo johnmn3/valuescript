@@ -1,0 +1,28 @@
+vs-record 1
+name clo-82cd60c8d7290571
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:561e4c6af9793ac40397d37550bd3ecc67ec07cb0d5e7b9d46aa2d79c11fe6c3 3401
+order 1011326
+module clo-82cd60c8d7290571 clo-82cd60c8d7290571.wasm sha256:71dc5bb3b63a3723ef24b58a1366028a70731150cef3bdb9d93e01d5334dc983 2292 kind=1 cid=clo-82cd60c8d7290571 capc=1 argc=0 arity=65
+leaf clo-82cd60c8d7290571 0 "vs.core/rt-lng-bits"
+leaf clo-82cd60c8d7290571 1 "seq"
+leaf clo-82cd60c8d7290571 2 "chunked-seq?"
+leaf clo-82cd60c8d7290571 3 "chunk-first"
+leaf clo-82cd60c8d7290571 4 "vs.core/char-count"
+leaf clo-82cd60c8d7290571 5 "chunk-buffer"
+leaf clo-82cd60c8d7290571 6 "vs.core/num-lt"
+leaf clo-82cd60c8d7290571 7 "nth"
+leaf clo-82cd60c8d7290571 8 "\x02:name"
+leaf clo-82cd60c8d7290571 9 "get"
+leaf clo-82cd60c8d7290571 10 "\x02:args"
+leaf clo-82cd60c8d7290571 11 "chunk-append"
+leaf clo-82cd60c8d7290571 12 "vs.core/num-add"
+leaf clo-82cd60c8d7290571 13 "chunk"
+leaf clo-82cd60c8d7290571 14 "chunk-rest"
+leaf clo-82cd60c8d7290571 15 "clo-ab8e047b0576bf71"
+leaf clo-82cd60c8d7290571 16 "chunk-cons"
+leaf clo-82cd60c8d7290571 17 "first"
+leaf clo-82cd60c8d7290571 18 "rest"
+leaf clo-82cd60c8d7290571 19 "cons"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

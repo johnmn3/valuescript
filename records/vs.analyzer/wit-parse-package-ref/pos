@@ -11,7 +11,11 @@ vs-pos 1 relative
 628 2 6 7 12 40 cond
 630 2 7 21 7 45 vs.analyzer/wit-parse-result
 663 2 6 7 12 40 cond
+<<<<<<< HEAD
 664 2 -16 15 -16 51
+=======
+664 2 -11 42 -11 59 vs.analyzer/wit-parse-pos
+>>>>>>> origin/main
 678 2 8 9 8 38 and
 764 2 8 28 8 37
 778 2 8 9 8 38 and
@@ -19,10 +23,19 @@ vs-pos 1 relative
 864 2 -16 11 -1 119 vs.analyzer/wit-parse-result
 897 2 6 7 12 40 cond
 898 2 9 14 9 27
+<<<<<<< HEAD
 912 2 -20 27 -20 45
 998 2 -22 30 -22 50 vs.analyzer/wit-keyword?
 1324 2 -20 27 -20 45
 1408 2 -37 18 -37 82 or
+=======
+912 2 9 9 9 45 and
+914 2 -4 63 -4 72
+998 2 9 28 9 44 vs.analyzer/wit-keyword?
+1324 2 -4 63 -4 72
+1328 2 9 9 9 45 and
+1408 2 6 7 12 40 cond
+>>>>>>> origin/main
 1410 2 9 46 9 70 vs.analyzer/wit-parse-result
 1443 2 -37 18 -37 82 or
 1444 2 -22 14 -22 51 vs.analyzer/wit-token-text
@@ -48,6 +61,7 @@ vs-pos 1 relative
 2022 2 11 28 11 62 or
 2023 2 -9 60 -9 104
 2027 2 11 9 11 63 and
+<<<<<<< HEAD
 2107 2 -37 18 -37 82 or
 2109 2 11 71 11 80
 2121 2 -37 18 -37 82 or
@@ -56,5 +70,14 @@ vs-pos 1 relative
 2166 2 12 15 12 39 vs.analyzer/wit-parse-result
 2199 2 -37 18 -37 82 or
 2202 2 6 7 12 40 cond
+=======
+2107 2 6 7 12 40 cond
+2109 2 -10 17 -10 32
+2121 2 6 7 12 40 cond
+2123 2 -2 33 -1 116
+2134 2 6 7 12 40 cond
+2166 2 -12 33 -11 116 vs.analyzer/wit-parse-result
+2199 2 6 7 12 40 cond
+>>>>>>> origin/main
 2204 2 2 3 12 42
 2205 0 0 0 0 0

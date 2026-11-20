@@ -1,0 +1,33 @@
+vs-record 1
+name eve.thread-host/pop-queue!
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:676c5fa0674aea32606cd69d3e533ca8403d6fdc0af6412c0aaf5ba6a1f04d85 309
+module meta meta.wasm sha256:7cca57c24c6f94664d443555350b79b758cc904164648d438eda8297352528a9 912 kind=0
+module fn fn.wasm sha256:fab60694baf3c245f3e8da03efbe7ecc8619c1ce061e0445e401d1a5de32efa5 584 kind=1 arity=65
+leaf meta 0 "eve.thread-host/pop-queue!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread-host"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pop-queue!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The head of queue-atom, or nil. The owner is the only consumer and senders only append, so the head a\x0a   swap! retry sees is the head the committed swap removes."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01q"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "atom"
+leaf fn 1 "identity"
+leaf fn 2 "vs.core/rt-win-open"
+leaf fn 3 "vs.core/rt-win-q1"
+leaf fn 4 "vs.core/rt-win-q2"
+leaf fn 5 "clo-2d932b7595bd93eb"
+leaf fn 6 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 7 "deref"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

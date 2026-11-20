@@ -4,19 +4,22 @@ vs-pos 1 relative
 350 2 2 3 2 59
 352 2 2 34 2 42
 489 2 2 30 2 58
-496 2 2 46 2 57 vs.jit-wasm/-vnth
-1105 2 -21 9 -21 42
-1120 2 -16 11 -1 63
-1139 2 -46 17 -46 35 vs.jit-wasm/ir-type-key
-1144 2 -16 11 -1 63
-1179 2 -19 15 -19 30 vs.jit-wasm/-ir-args
-1181 2 -23 7 -23 41
-1188 2 -19 15 -19 30 vs.jit-wasm/-ir-args
-1189 2 -16 11 -1 63
-1190 2 2 46 2 57 vs.jit-wasm/-vnth
-1195 2 -37 19 -37 76
-1207 2 2 46 2 57 vs.jit-wasm/-vnth
-1215 2 -18 9 -1 64
-1239 2 2 46 2 57 vs.jit-wasm/-vnth
+496 2 -31 51 -31 73 vs.jit-wasm/ir-interop-kind
+508 2 -27 27 -27 84
+510 2 -31 51 -31 73 vs.jit-wasm/ir-interop-kind
+556 2 2 46 2 57 vs.jit-wasm/-vnth
+740 2 -33 23 -33 46 vs.jit-wasm/w7i-is-el?
+780 2 -27 46 -27 83 vs.jit-wasm/w9e-wu-map-obj
+792 2 -33 23 -33 46 vs.jit-wasm/w7i-is-el?
+833 2 2 46 2 57 vs.jit-wasm/-vnth
+861 2 -4 31 -4 39
+886 2 2 46 2 57 vs.jit-wasm/-vnth
+1027 2 -18 22 -18 35 vs.jit-wasm/w9e-none?
+1034 2 2 46 2 57 vs.jit-wasm/-vnth
+1179 2 -12 24 -12 42
+1181 2 2 46 2 57 vs.jit-wasm/-vnth
+1241 2 -6 27 -6 40
+1264 2 -18 45 -18 57 vs.jit-wasm/ir-count
+1329 2 2 46 2 57 vs.jit-wasm/-vnth
 1354 2 2 30 2 58
 1355 0 0 0 0 0

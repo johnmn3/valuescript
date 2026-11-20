@@ -1,6 +1,7 @@
 vs-record 1
 name vs.core/prog--pop--1
 source src/vs/core.vs
+<<<<<<< HEAD
 span sha256:9003a9c4a50ff6403649dce71f085fdcdaa8926f692f436bd2af973d450fb18c 1560
 module fn fn.wasm sha256:844a86ccc92bf92e10c89781e511b7363c9e33c68d2acd7805198f6bad365e10 2565 kind=1
 leaf fn 0 "vs.core/line-view?"
@@ -36,3 +37,41 @@ leaf fn 29 "vs.core/rt-klist?"
 inline vs.core/prog-h-not-stack
 layout value
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+span sha256:a6b67d2791413fd16dde3c19c8f83773b825da1c8e55c1b2067b3684d1fe7ee8 1672
+module fn fn.wasm sha256:2e6736a754d0a6e3d8710c22a55818bffc90fbe887001ce14b6142b567565a51 2497 kind=1
+leaf fn 0 "clojure.lang.IPersistentStack"
+leaf fn 1 "pop"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-lazy?"
+leaf fn 5 "vs.core/rt-cons?"
+leaf fn 6 "vs.core/rt-raw?"
+leaf fn 7 "vs.core/rt-seqview?"
+leaf fn 8 "java.lang.ClassCastException"
+leaf fn 9 "class "
+leaf fn 10 "vs.core/prog-h-class-name"
+leaf fn 11 "vs.core/rt-scat"
+leaf fn 12 " cannot be cast to class clojure.lang.IPersistentStack"
+leaf fn 13 "vs.core/prog-h-throwable"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.core/rt-nil"
+leaf fn 16 "vs.core/rt-seqkind"
+leaf fn 17 "values-equal"
+leaf fn 18 "pop: not a stack: "
+leaf fn 19 "vs.core/rt-jstype"
+leaf fn 20 "vs.core/prog--str--2"
+leaf fn 21 "vs.core/rt-seqn"
+leaf fn 22 "java.lang.IllegalStateException"
+leaf fn 23 "Can't pop empty vector"
+leaf fn 24 "Can't pop empty list"
+leaf fn 25 "vs.core/rt-list0"
+leaf fn 26 "vs.core/rt-meta-carry"
+leaf fn 27 "vs.core/rt-seq-from"
+leaf fn 28 "vs.core/rt-vpop"
+leaf fn 29 "vs.core/rt-klist?"
+leaf fn 30 "vs.core/rt-call1"
+inline vs.core/prog-h-not-stack
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

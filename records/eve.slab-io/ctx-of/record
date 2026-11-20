@@ -1,0 +1,29 @@
+vs-record 1
+name eve.slab-io/ctx-of
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:2c16e2f083140daed5cb21fc27033743d533b2f52d58f012b1a342dd51a2a369 61
+module meta meta.wasm sha256:cac4a99f01c6387e9bf7e3ddd35390fb071cf4754ef1aa5fe34962bbcc7ec1da 691 kind=0
+module fn fn.wasm sha256:854dfca284b491c64a335b1b3692a2a34f438f8305b77813db1c0581d071c1e8 748 kind=1 arity=65
+leaf meta 0 "eve.slab-io/ctx-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ctx-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.slab-io/domains"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "nth"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

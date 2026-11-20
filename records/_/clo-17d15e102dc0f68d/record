@@ -1,0 +1,11 @@
+vs-record 1
+name clo-17d15e102dc0f68d
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+order 42
+module clo-17d15e102dc0f68d clo-17d15e102dc0f68d.wasm sha256:87baa6626d61946a96e312f89d39cc6aa6484ad76ca11bc3bfb5ccd78d2e204f 622 kind=1 cid=clo-17d15e102dc0f68d capc=1 argc=1 arity=66
+leaf clo-17d15e102dc0f68d 0 "fn?"
+leaf clo-17d15e102dc0f68d 1 "apply"
+leaf clo-17d15e102dc0f68d 2 "vs.interop/invoke"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,30 @@
+vs-record 1
+name java.util.AbstractList/-remove-at!
+source src/java/util/AbstractList.vs
+span sha256:1cd530e6424caf9d855c5bed14724872ecb26c9e69429701df32488d18aa80cd 136
+order 1007171
+module fn fn.wasm sha256:6b84517e0411faed227157d35f635af03518c594ce62d9c98124d29fad8b9a52 1294 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/num-integer?"
+leaf fn 4 "less-than"
+leaf fn 5 "count"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "Index "
+leaf fn 8 " out of bounds for length "
+leaf fn 9 "str"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "java.lang.IndexOutOfBoundsException"
+leaf fn 12 "\x02:message"
+leaf fn 13 "\x02:cause"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "throw-error"
+leaf fn 16 "subvec"
+leaf fn 17 "concat"
+leaf fn 18 "vec"
+leaf fn 19 "reset!"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "nth"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

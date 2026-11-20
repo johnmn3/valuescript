@@ -1,0 +1,9 @@
+vs-record 1
+name java.math.BigDecimal/compareTo
+source src/java/math/BigDecimal.vs
+span sha256:94f3acf360f29b099bd727e74fcb665414fd4e7dd781aa4280e55ff2dc4fba14 42
+order 1007268
+module fn fn.wasm sha256:ba9331ce349e6186fbe0e119c9314b09997d3bf4e0bab1fb30cce33a339a31b2 340 kind=1 arity=66
+leaf fn 0 "compare"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

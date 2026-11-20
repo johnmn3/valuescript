@@ -1,0 +1,12 @@
+vs-record 1
+name eve.array/__form59
+source vendor/eve/src/eve/array.cljc
+span sha256:3bffb685cf7002f3aaa813f19c28fce2989a207a4f0f73912972062710bb3da4 82
+module meta meta.wasm sha256:6580f7ab505ce701f37ded8948cb4d3d1b22b6848a4cb61e3d1d79f3a9aaf071 526 kind=0
+leaf meta 0 "eve.deftype-proto.serialize/FAST_TAG_EVE_ARRAY"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.array/eve-array-from-sab-pointer"
+leaf meta 3 "make-fn-value"
+leaf meta 4 "eve.deftype-proto.serialize/register-type-constructor!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

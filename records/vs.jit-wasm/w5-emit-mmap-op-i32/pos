@@ -2,7 +2,7 @@
 vs-pos 1 relative
 325 2 3 5 3 14
 418 2 2 3 6 58 cond
-420 2 3 19 3 34 vs.jit-wasm/w5-op
+420 2 -25 5 -25 46 vs.jit-wasm/w5-op
 434 2 3 15 3 77
 435 2 3 35 3 50 vs.jit-wasm/w5-op
 448 2 3 15 3 77
@@ -17,9 +17,9 @@ vs-pos 1 relative
 590 2 5 5 5 14
 683 2 2 3 6 58 cond
 685 2 5 19 5 34 vs.jit-wasm/w5-op
-698 2 5 15 5 61
+698 2 -26 5 -26 66 vs.jit-wasm/w5-emit-rung-field-read
 699 2 5 35 5 47 vs.jit-wasm/w5-op
-712 2 5 15 5 61
+712 2 -26 5 -26 66 vs.jit-wasm/w5-emit-rung-field-read
 713 2 5 48 5 60 vs.jit-wasm/w5-op
 726 2 2 3 6 58 cond
 727 2 6 15 6 30 vs.jit-wasm/w5-op

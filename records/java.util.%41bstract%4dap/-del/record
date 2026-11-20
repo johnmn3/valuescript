@@ -1,0 +1,77 @@
+vs-record 1
+name java.util.AbstractMap/-del
+source src/java/util/AbstractMap.vs
+span sha256:4656dbc275d4f23ccbf95d3769729496ccadf37d6298f46c87d0e27c0bfd93ef 361
+order 1000210
+module fn fn.wasm sha256:8277f83afe3cd286f7e07b566cbd7124448a8b4232bebacd842e4cc331e53820 2723 kind=1 arity=66
+module clo-889fd891c48fcc67 clo-889fd891c48fcc67.wasm sha256:2c7a3074b6dcbabca3cead0f2dec83f5d59364e435ddbc9a74d99313ce64bfe7 1296 kind=1 cid=clo-889fd891c48fcc67 capc=0 argc=1 arity=65
+module clo-5440b1f599d3c6e6 clo-5440b1f599d3c6e6.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-5440b1f599d3c6e6 capc=0 argc=2 arity=66
+module clo-aee03eed9b0557d9 clo-aee03eed9b0557d9.wasm sha256:448768ca545444e10d601a08479cbd5290adadd261fc5079252f5508d7c05ab6 450 kind=1 cid=clo-aee03eed9b0557d9 capc=0 argc=1 arity=65
+module clo-d3ea1438c0ddbdc3 clo-d3ea1438c0ddbdc3.wasm sha256:258423b585bf01fe3e1e93c7d2d5edd1d09048f9637885374bff72a27b137c19 455 kind=1 cid=clo-d3ea1438c0ddbdc3 capc=0 argc=1 arity=65
+module clo-626b13be1e8031e4 clo-626b13be1e8031e4.wasm sha256:ec28218102d42d3e44c5f1f9e583b5236fcd4eacf36fe7c93581e0c9f64013b4 439 kind=1 cid=clo-626b13be1e8031e4 capc=0 argc=1 arity=65
+module clo-378285155d0a63b6 clo-378285155d0a63b6.wasm sha256:dabbcc07c41b8d81aaa63f6be41af5cbbd879de9e159620d86dee0381921cc29 437 kind=1 cid=clo-378285155d0a63b6 capc=0 argc=1 arity=65
+module clo-6c842d67371234f6 clo-6c842d67371234f6.wasm sha256:ff7ee525e3bf63ed1d30f66e89db9d086ba751989630be92bc16adfb2cf0795a 524 kind=1 cid=clo-6c842d67371234f6 capc=3 argc=0 arity=67
+module clo-d6c550c202344f05 clo-d6c550c202344f05.wasm sha256:e23e5380af6bbe0ae1416f5e5c66d0e25d3cb32566108b06790f5a0c82489188 1002 kind=1 cid=clo-d6c550c202344f05 capc=1 argc=1 arity=66
+module clo-0e0b72a90fafc72b clo-0e0b72a90fafc72b.wasm sha256:dc7ba3776f155ca635bf98d50ec6c2a3ab56eca0b2f98c18e1298de29f3b7da2 470 kind=1 cid=clo-0e0b72a90fafc72b capc=1 argc=1 arity=66
+leaf fn 0 "\x02:sorted"
+leaf fn 1 "get"
+leaf fn 2 "true?"
+leaf fn 3 "\x02:es"
+leaf fn 4 "\x02:cmp"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.NullPointerException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "count"
+leaf fn 12 "quot"
+leaf fn 13 "nth"
+leaf fn 14 "first"
+leaf fn 15 "compare"
+leaf fn 16 "fn?"
+leaf fn 17 "false?"
+leaf fn 18 "vs.interop/invoke"
+leaf fn 19 "second"
+leaf fn 20 "subvec"
+leaf fn 21 "concat"
+leaf fn 22 "vec"
+leaf fn 23 "assoc"
+leaf fn 24 "\x02:m"
+leaf fn 25 "contains?"
+leaf fn 26 "dissoc"
+leaf fn 27 "\x02:ks"
+leaf fn 28 "clo-0e0b72a90fafc72b"
+leaf fn 29 "remove"
+leaf clo-889fd891c48fcc67 0 "vs.core/prog-h-vs-type"
+leaf clo-889fd891c48fcc67 1 "string?"
+leaf clo-889fd891c48fcc67 2 "/"
+leaf clo-889fd891c48fcc67 3 "clojure.string/includes?"
+leaf clo-889fd891c48fcc67 4 "vs.core/rt-typed-kind"
+leaf clo-889fd891c48fcc67 5 "less-than"
+leaf clo-889fd891c48fcc67 6 "vs.core/prog-h-struct?"
+leaf clo-889fd891c48fcc67 7 "vs.core/prog-h-type-object"
+leaf clo-889fd891c48fcc67 8 "vs.interop/class-name-of"
+leaf clo-889fd891c48fcc67 9 "\x02:vs-type"
+leaf clo-889fd891c48fcc67 10 "java.lang.Class"
+leaf clo-889fd891c48fcc67 11 "\x02:name"
+leaf clo-889fd891c48fcc67 12 "vs.core/rt-kvmap-own"
+leaf clo-5440b1f599d3c6e6 0 "values-equal"
+leaf clo-aee03eed9b0557d9 0 "vs.interop/-java-hash"
+leaf clo-d3ea1438c0ddbdc3 0 "vs.interop/-java-to-string"
+leaf clo-626b13be1e8031e4 0 "ex-message"
+leaf clo-378285155d0a63b6 0 "ex-cause"
+leaf clo-6c842d67371234f6 0 "apply"
+leaf clo-d6c550c202344f05 0 "clojure.lang.ArityException"
+leaf clo-d6c550c202344f05 1 "\x02:vs-type"
+leaf clo-d6c550c202344f05 2 "get"
+leaf clo-d6c550c202344f05 3 "values-equal"
+leaf clo-d6c550c202344f05 4 "ex-message"
+leaf clo-d6c550c202344f05 5 "Wrong number of args ("
+leaf clo-d6c550c202344f05 6 "> 20"
+leaf clo-d6c550c202344f05 7 ") passed to a fn"
+leaf clo-d6c550c202344f05 8 "str"
+leaf clo-d6c550c202344f05 9 "throw-error"
+leaf clo-0e0b72a90fafc72b 0 "values-equal"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

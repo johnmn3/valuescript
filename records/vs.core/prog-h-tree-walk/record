@@ -3,26 +3,19 @@ name vs.core/prog-h-tree-walk
 source src/vs/core.vs
 span sha256:10b84321d1767a309a03a078b037caa38b618b3adc4f0d436493e8cfa790879a 291
 module fn fn.wasm sha256:a63d37580847db47ebd97d1056d73520fa786aba85f5c8708d1e841603743de6 417 kind=1
-module clo-2e95d62c4c7b6027 clo-2e95d62c4c7b6027.wasm sha256:9aefa265de817616d418bf96e5f860a784eb03a108fbae6e320cde44619d510b 1377 kind=1 cid=clo-2e95d62c4c7b6027 capc=3 argc=0
+module clo-2e95d62c4c7b6027 clo-2e95d62c4c7b6027.wasm sha256:febac82668aa07c461348a403b95c3390a563d941ecb797ef84ecc17e4a56a06 890 kind=1 cid=clo-2e95d62c4c7b6027 capc=3 argc=0
 module clo-1d4647c78601e86f clo-1d4647c78601e86f.wasm sha256:a07be81da764ec812edb15962c6234629a4ea2244b0775e5c2ddcbccd3254f4a 359 kind=1 cid=clo-1d4647c78601e86f capc=2 argc=1
 leaf fn 0 "clo-2e95d62c4c7b6027"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-2e95d62c4c7b6027 0 "vs.core/rt-call1"
 leaf clo-2e95d62c4c7b6027 1 "vs.core/rt-truthy?"
 leaf clo-2e95d62c4c7b6027 2 "clo-1d4647c78601e86f"
-leaf clo-2e95d62c4c7b6027 3 "vs.core/rt-map?"
-leaf clo-2e95d62c4c7b6027 4 "vs.core/rt-sorted?"
-leaf clo-2e95d62c4c7b6027 5 "\x02:vs-type"
-leaf clo-2e95d62c4c7b6027 6 "vs.core/rt-nil"
-leaf clo-2e95d62c4c7b6027 7 "vs.core/-c2-get3"
-leaf clo-2e95d62c4c7b6027 8 "vs.thread/AsyncIterable"
-leaf clo-2e95d62c4c7b6027 9 "values-equal"
-leaf clo-2e95d62c4c7b6027 10 "vs.core/prog-h-map-async-wasm"
-leaf clo-2e95d62c4c7b6027 11 "vs.core/prog-h-lzhof"
-leaf clo-2e95d62c4c7b6027 12 "vs.core/prog-h-lzapplycat"
-leaf clo-2e95d62c4c7b6027 13 "vs.core/frame-create"
+leaf clo-2e95d62c4c7b6027 3 "vs.core/prog--map"
+leaf clo-2e95d62c4c7b6027 4 "vs.core/prog-h-lzapplycat"
+leaf clo-2e95d62c4c7b6027 5 "vs.core/rt-nil"
+leaf clo-2e95d62c4c7b6027 6 "vs.core/frame-create"
 leaf clo-1d4647c78601e86f 0 "vs.core/prog-h-tree-walk"
 inline vs.core/lazy-cell
 inline vs.core/prog--mapcat--2
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

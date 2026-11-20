@@ -1,14 +1,11 @@
 vs-record 1
 name vs.core/prog-h-struct-print
 source src/vs/core.vs
-span sha256:98a8755c4ec8d0f9188b12eb05b7ed0ab3ee573c29436d0078cbdc2f711df449 305
-module fn fn.wasm sha256:3df74867a5fda87f611624a33638cb5ce012802423d3e7304c6cd4e0eb6a802c 777 kind=1
-leaf fn 0 "vs.core/line-range?"
-leaf fn 1 "vs.core/prog--seq"
-leaf fn 2 "vs.core/rt-nil?"
-leaf fn 3 "()"
-leaf fn 4 "vs.core/vs-pr-str"
-leaf fn 5 "vs.core/prog-h-struct-map"
-leaf fn 6 "#object[struct]"
+span sha256:94e2f00111373b46859357de41e9c3fb31146cb78c7c04f96e5921dc2a082e38 113
+module fn fn.wasm sha256:9c08205e5a7e89942dfa793ca0784a65a61421ba92d5aba9f299f557447bba1a 523 kind=1
+leaf fn 0 "vs.core/prog-h-struct-map"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "#object[struct]"
+leaf fn 3 "vs.core/vs-pr-str"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,11 +1,11 @@
 vs-record 1
 name vs.core/prog-h-fmt-bigint
 source src/vs/core.vs
-span sha256:43b98297919e48674a4869294a6bdd195bc9a277ad77668b878364dea09cf59a 612
-module fn fn.wasm sha256:bc1de25c9ab1846cd9710c7937dbbbcc54e3c010de784e29e8feadf92be3f3a5 1875 kind=1
+span sha256:cd901fcd111fdde6d07d61a63e9206984bf0849db38d03e5c881555170bfa867 610
+module fn fn.wasm sha256:f7d3cceaf47d64159c3631fec85e4691bd3578b511e7df3019d7a4faf692b47a 1873 kind=1
 leaf fn 0 "vs.core/rt-str1"
 leaf fn 1 "vs.core/rt-str-byte?"
-leaf fn 2 "vs.core/rt-ssub-r"
+leaf fn 2 "vs.core/rt-ssub"
 leaf fn 3 "values-equal"
 leaf fn 4 "vs.core/prog--bit-and--2"
 leaf fn 5 "vs.core/prog-h-fmt-big-radix"
@@ -21,4 +21,4 @@ leaf fn 14 "vs.core/prog-h-fmt-trail"
 leaf fn 15 "vs.core/prog-h-fmt-justify"
 inline vs.core/prog-h-fmt-has?
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

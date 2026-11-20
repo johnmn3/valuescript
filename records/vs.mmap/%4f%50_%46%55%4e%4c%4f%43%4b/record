@@ -1,0 +1,9 @@
+vs-record 1
+name vs.mmap/OP_FUNLOCK
+source src/vs/mmap.vs
+span sha256:252f43dceb1b8f2068119fd363c0a4aecb8cf7c790d6f574315ee149d5732f63 29
+module value value.wasm sha256:35e2bbccbbe0116d93c5afe4c9a9792597ffa36b707703c96934c4dfb3fd5d3c 456 kind=2
+leaf value 0 "vs.mmap/OP_FUNLOCK"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

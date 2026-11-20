@@ -1,0 +1,11 @@
+vs-record 1
+name vs.interop/__form66
+source src/vs/interop.vs
+span sha256:70e7125f037d45c9e9a4228a2ffe949325afe255e072cc3f2860f20da2a698c3 102
+module meta meta.wasm sha256:825a3458adf0431e8ca17bed2204b06f08d5fe4d17d5334f8002d591870ee830 430 kind=0
+leaf meta 0 " vs-jmap?"
+leaf meta 1 "clo-e5a2efa681a5003d"
+leaf meta 2 "vs.core/rt-var-set!"
+inline vs.interop/subclass?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

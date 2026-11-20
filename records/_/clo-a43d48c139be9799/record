@@ -1,0 +1,13 @@
+vs-record 1
+name clo-a43d48c139be9799
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:2cac26dbef0f630ddadce221a228fe499b77c89334d5fe2acd85903ce46f5d19 4133
+order 1010825
+module clo-a43d48c139be9799 clo-a43d48c139be9799.wasm sha256:a8b12bb856e0a48592e4a44721d392bffd5e183c30b8286a57389de04ef0a9d3 414 kind=1 cid=clo-a43d48c139be9799 capc=0 argc=0 arity=64
+leaf clo-a43d48c139be9799 0 "\x01chunkedNext"
+leaf clo-a43d48c139be9799 1 "\x01this"
+leaf clo-a43d48c139be9799 2 "\x01.seq"
+leaf clo-a43d48c139be9799 3 "\x01.chunkedMore"
+leaf clo-a43d48c139be9799 4 "list"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

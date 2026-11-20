@@ -1,0 +1,31 @@
+vs-record 1
+name eve.deftype-proto.data/desc-table-byte-size
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:9ba65c3172961c7eee1bdf141d71c1d3b3068a00e0e4798ab97f10d68bfb443e 403
+module meta meta.wasm sha256:15c67c6ff511f8d232bef693401a06a08a551364cdde8b5559fe42077b4e5634 988 kind=0
+module fn fn.wasm sha256:fd44b1d15ed9955671b88004a6801e42509a32247d78f1ae6e5c172251f78a9a 850 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.data/desc-table-byte-size"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01desc-table-byte-size"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The descriptor columns' bytes for n blocks in ONE buffer (a heap/SAB slab carries the COUNT, FLAGS\x0a   and POINTER columns between its bitmap and its data): 12 bytes a block, padded to 16 bytes (the\x0a   data region after it stays 16-aligned)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01total-blocks"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-mul"
+leaf fn 2 "eve.deftype-proto.data/BITMAP_ALIGNMENT"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/num-dec"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-quot"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

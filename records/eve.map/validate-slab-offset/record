@@ -1,0 +1,45 @@
+vs-record 1
+name eve.map/validate-slab-offset
+source vendor/eve/src/eve/map.cljc
+span sha256:83b0c7b1fa3315e7c82712ee2c69a14ed633d8d03f4a97fdfbd4ba65de0a41eb 555
+module meta meta.wasm sha256:77bafc2222db454f7e5da85f4f68ce0dabcf55fccd2250f5cce5031f26fd2908 828 kind=0
+module fn fn.wasm sha256:ad6a315fc86b52daa799d2faefa5319ec80776e3daf66f2de091ad27873a4ae2 2145 kind=1 arity=65
+leaf meta 0 "eve.map/validate-slab-offset"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01validate-slab-offset"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Check if a slab-qualified offset looks valid. Returns nil if valid."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01slab-off"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.map/NIL_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-not-equals"
+leaf fn 3 "vs.core/num-long"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 7 "vs.core/num-ushr"
+leaf fn 8 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.core/num-gt"
+leaf fn 11 "invalid class-idx="
+leaf fn 12 " (expected 0-5)"
+leaf fn 13 "cons"
+leaf fn 14 "seq-rest"
+leaf fn 15 "vs.interop/java-str"
+leaf fn 16 "negative block-idx="
+leaf fn 17 "suspiciously large block-idx="
+inline eve.deftype-proto.alloc/decode-block-idx
+inline eve.deftype-proto.alloc/decode-class-idx
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

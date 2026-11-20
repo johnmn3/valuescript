@@ -1,0 +1,51 @@
+vs-record 1
+name java.util.Enumeration/-over
+source src/java/util/Enumeration.vs
+span sha256:e4a9325bf2e76d90d86906f2d54b77f31ddd1e8dfdbd600ba571887ae164d7c2 96
+order 1007287
+module fn fn.wasm sha256:7f2cd0825a73b2973a7e531d2bcd79d32c685f60d54e2ee10ced09d4d791e411 487 kind=1 arity=65
+module clo-2aa7194f1a4f903a clo-2aa7194f1a4f903a.wasm sha256:42413501ba64164f2d1ede9d4d87a14d31c181a66d5cc055b9cb961ec732d638 417 kind=1 cid=clo-2aa7194f1a4f903a capc=0 argc=1 arity=65
+module clo-bb78969a3de19bd5 clo-bb78969a3de19bd5.wasm sha256:3b1291143f8793a2eec8d66b290386e8a8f077bb7c67d44638e9865483f92ae9 774 kind=1 cid=clo-bb78969a3de19bd5 capc=0 argc=1 arity=65
+module clo-839deb1347e6927b clo-839deb1347e6927b.wasm sha256:7119abe42ea2e11fc05360fd3e5b932bd72ad73744d8899bade2971748d93205 606 kind=1 cid=clo-839deb1347e6927b capc=0 argc=1 arity=65
+leaf fn 0 "\x02:items"
+leaf fn 1 "vec"
+leaf fn 2 "\x02:pos"
+leaf fn 3 "atom"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.util.Enumeration"
+leaf fn 7 "assoc"
+leaf clo-2aa7194f1a4f903a 0 "\x02:pos"
+leaf clo-2aa7194f1a4f903a 1 "get"
+leaf clo-2aa7194f1a4f903a 2 "deref"
+leaf clo-2aa7194f1a4f903a 3 "\x02:items"
+leaf clo-2aa7194f1a4f903a 4 "count"
+leaf clo-2aa7194f1a4f903a 5 "less-than"
+leaf clo-bb78969a3de19bd5 0 "\x02:pos"
+leaf clo-bb78969a3de19bd5 1 "get"
+leaf clo-bb78969a3de19bd5 2 "deref"
+leaf clo-bb78969a3de19bd5 3 "\x02:items"
+leaf clo-bb78969a3de19bd5 4 "count"
+leaf clo-bb78969a3de19bd5 5 "reset!"
+leaf clo-bb78969a3de19bd5 6 "nth"
+leaf clo-bb78969a3de19bd5 7 "\x02:vs-type"
+leaf clo-bb78969a3de19bd5 8 "java.util.NoSuchElementException"
+leaf clo-bb78969a3de19bd5 9 "\x02:message"
+leaf clo-bb78969a3de19bd5 10 "\x02:cause"
+leaf clo-bb78969a3de19bd5 11 "vs.core/rt-kvmap-own"
+leaf clo-bb78969a3de19bd5 12 "throw-error"
+leaf clo-839deb1347e6927b 0 "\x02:items"
+leaf clo-839deb1347e6927b 1 "get"
+leaf clo-839deb1347e6927b 2 "\x02:pos"
+leaf clo-839deb1347e6927b 3 "deref"
+leaf clo-839deb1347e6927b 4 "subvec"
+leaf clo-839deb1347e6927b 5 "vec"
+leaf clo-839deb1347e6927b 6 "atom"
+leaf clo-839deb1347e6927b 7 "\x02:last"
+leaf clo-839deb1347e6927b 8 "\x02:remove"
+leaf clo-839deb1347e6927b 9 "vs.core/rt-kvmap-own"
+leaf clo-839deb1347e6927b 10 "\x02:vs-type"
+leaf clo-839deb1347e6927b 11 "java.util.Iterator"
+leaf clo-839deb1347e6927b 12 "assoc"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

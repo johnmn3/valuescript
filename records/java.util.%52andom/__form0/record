@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.Random/__form0
+source src/java/util/Random.vs
+span sha256:5a1f4b8b0db4d47e3b052399934eab8969859792164f7cebc210d97410f8a8bb 1692
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:37ecfdbe185f49fb294ff325a1f0f6c986d79e97b9f08fd4ef03f0f5953e0403 497 kind=0
+leaf meta.1 0 "java.util.Random"
+leaf meta.1 1 "i vs.interop arm System"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

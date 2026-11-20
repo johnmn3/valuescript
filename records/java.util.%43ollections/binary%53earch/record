@@ -1,0 +1,40 @@
+vs-record 1
+name java.util.Collections/binarySearch
+source src/java/util/Collections.vs
+span sha256:c4f69bd9a3c05ce6d4fa8f3aacecbfa0bff1be8aa6f19b0f5b2a95fb5502620c 457
+order 1007356
+module fn fn.wasm sha256:76af2cc68f2d27513e596729777d64c03ea26b60e59df4c3406889c10159002b 385 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:eb737d6a049f2e385997721fd2ec02dd3a0d90ad6660bb4bfaf3d644b214df1f 3263 kind=1 arity=67
+leaf fn 0 "java.util.Collections/binarySearch"
+leaf fn.1 0 "map?"
+leaf fn.1 1 "\x02:vs-type"
+leaf fn.1 2 "get"
+leaf fn.1 3 "string?"
+leaf fn.1 4 "vs.interop/class-name-of"
+leaf fn.1 5 "#"
+leaf fn.1 6 "toArray"
+leaf fn.1 7 "str"
+leaf fn.1 8 "vs.interop/-methods"
+leaf fn.1 9 "lookup-value"
+leaf fn.1 10 "deref"
+leaf fn.1 11 "contains?"
+leaf fn.1 12 "vs.interop/find-method*"
+leaf fn.1 13 "vs.core/rt-win-open"
+leaf fn.1 14 "vs.core/rt-win-q1"
+leaf fn.1 15 "vs.core/rt-win-q2"
+leaf fn.1 16 "assoc"
+leaf fn.1 17 "vs.core/prog-h-state-swap-stmt4"
+leaf fn.1 18 "vs.interop/invoke"
+leaf fn.1 19 "vec"
+leaf fn.1 20 "entrySet"
+leaf fn.1 21 "vector?"
+leaf fn.1 22 "seq"
+leaf fn.1 23 "count"
+leaf fn.1 24 "quot"
+leaf fn.1 25 "nth"
+leaf fn.1 26 "compare"
+leaf fn.1 27 "fn?"
+leaf fn.1 28 "true?"
+leaf fn.1 29 "false?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,22 @@
+vs-record 1
+name java.util.TimeZone/-offset-at
+source src/java/util/TimeZone.vs
+span sha256:223fce0e8a1ecb0452ad9c26d6601a77040439c7be36f1e2505f54c9d1bd2cb1 198
+order 1006700
+module fn fn.wasm sha256:3451ebf87d25678aca425a7c2af6bb1d782adc7b3a7b52c85f429409989e267a 1354 kind=1 arity=66
+leaf fn 0 "string?"
+leaf fn 1 "\x02:id"
+leaf fn 2 "get"
+leaf fn 3 "java.util.TimeZone/-zones"
+leaf fn 4 "lookup-value"
+leaf fn 5 "java.util.TimeZone/-fixed"
+leaf fn 6 "java.util.TimeZone/-custom-offset"
+leaf fn 7 "GMT"
+leaf fn 8 "\x02:raw"
+leaf fn 9 "\x02:dst"
+leaf fn 10 "\x02:rule"
+leaf fn 11 "\x02:names"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "java.util.TimeZone/-in-dst?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

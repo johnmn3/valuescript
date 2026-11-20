@@ -1,0 +1,10 @@
+clojure.core/byte-array
+clojure.core/merge
+eve.codec/MAGIC-0
+eve.codec/MAGIC-1
+eve.codec/TAG-TRUE
+eve.host/const-bytes
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

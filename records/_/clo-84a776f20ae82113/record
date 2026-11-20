@@ -1,0 +1,9 @@
+vs-record 1
+name clo-84a776f20ae82113
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+order 1011038
+module clo-84a776f20ae82113 clo-84a776f20ae82113.wasm sha256:ab9b6937952bb5f162c784ec895d839a69f1c83d0789ed6e748e3f9310a80c34 643 kind=1 cid=clo-84a776f20ae82113 capc=1 argc=1 arity=66
+leaf clo-84a776f20ae82113 0 "vs.core/num-equals"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

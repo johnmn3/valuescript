@@ -1,19 +1,60 @@
 == fn
 vs-pos 1 relative
-349 2 2 12 2 25 vs.jit-wasm/nbinds
-586 2 -8 39 -8 76
+349 2 -4 35 -4 49 vs.jit-wasm/ir-body
+365 2 -12 20 -12 42
+375 2 -27 46 -27 81
+377 2 -27 25 -27 45 vs.jit-wasm/w5-hold-slot?
+387 2 -27 46 -27 81
+388 2 -12 20 -12 42
+420 2 -9 21 -7 52 vs.jit-wasm/w5-nummark-env
+422 2 2 12 2 25 vs.jit-wasm/nbinds
+434 2 -11 20 -10 64
+441 2 2 12 2 25 vs.jit-wasm/nbinds
+460 2 -24 45 -24 61
+465 2 2 12 2 25 vs.jit-wasm/nbinds
+586 2 2 3 3 95
 588 2 3 5 3 94
 593 2 3 18 3 27 vs.jit-wasm/-vempty
+630 2 -24 11 -24 62
+645 2 3 18 3 27 vs.jit-wasm/-vempty
+670 2 -3 11 -3 40
+694 2 3 18 3 27 vs.jit-wasm/-vempty
+752 2 -4 17 -4 52 vs.jit-wasm/w5-emit-typed
+776 2 3 18 3 27 vs.jit-wasm/-vempty
+780 2 -29 20 -29 41 vs.jit-wasm/ir-bind-slot
+785 2 3 18 3 27 vs.jit-wasm/-vempty
+789 2 -29 47 -29 65 vs.jit-wasm/bind-init
+793 2 -28 20 -28 47 vs.jit-wasm/w5-binding-mt
+795 2 -27 20 -27 82 and
+802 2 -12 11 -5 52
+803 2 3 18 3 27 vs.jit-wasm/-vempty
+823 2 -32 48 -32 74
+828 2 3 18 3 27 vs.jit-wasm/-vempty
+996 2 -4 9 -1 13
+1062 2 -29 9 -5 53
+1064 2 -30 11 -30 19
+1069 2 3 18 3 27 vs.jit-wasm/-vempty
 1080 2 3 5 3 94
 1101 2 3 33 3 41
 1107 2 3 29 3 93
 1109 2 3 49 3 56
 1121 2 3 67 3 88 vs.jit-wasm/ir-bind-slot
+1135 2 -32 20 -32 97
+1145 2 3 67 3 88 vs.jit-wasm/ir-bind-slot
+1168 2 -30 7 -1 14
+1178 2 3 67 3 88 vs.jit-wasm/ir-bind-slot
 1195 2 3 57 3 89 vs.jit-wasm/-vconj
-1336 2 -24 19 -24 38 vs.jit-wasm/w5-emit-hold
-1340 2 3 57 3 89 vs.jit-wasm/-vconj
-2124 2 -11 20 -11 42
-2135 2 3 57 3 89 vs.jit-wasm/-vconj
+1197 2 -32 13 -32 102
+1201 2 -33 12 -33 29 vs.jit-wasm/w5-sc-depth
+1202 2 -31 5 -1 15
+1225 2 -34 12 -34 37
+1237 2 -35 12 -35 25 vs.jit-wasm/nbinds
+1249 2 -34 12 -34 37
+1250 2 -31 5 -1 15
+1254 2 -31 27 -31 36 vs.jit-wasm/-vempty
+1256 2 3 57 3 89 vs.jit-wasm/-vconj
+1292 2 -35 3 -1 16
+1297 2 3 57 3 89 vs.jit-wasm/-vconj
 2136 2 3 29 3 93
 2170 2 3 5 3 94
 2171 0 0 0 0 0

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/if-type
 source src/vs/wasm/encode.vs
 span sha256:50ae456f93b6262b2982ec3176d96cd6b44032e2d5fc0dae588d6875945b4c04 801
-module fn fn.wasm sha256:a240f5e5623a0a67ba2d586d2b8e1eb9283e59b62f61ee9eb8943b463cbb4f7b 5843 kind=1
+module fn fn.wasm sha256:8d2a790a6838a52001282f2c0624468eb8d228cb8025200d897d5541146481cd 5843 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "symbol?"
 leaf fn 2 "vs.compiler-utils/dsl-form?"
@@ -28,4 +28,4 @@ inline vs.wasm.encode/number-form?
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/widen
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

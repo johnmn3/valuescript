@@ -1,0 +1,29 @@
+vs-record 1
+name eve.types/existing-def
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:d6fba108fd91b139466cefc49baec3960584fde7bea18f11f7378d1ccc07620c 155
+module meta meta.wasm sha256:d20c1bac8e38f92563808fcdae2d4a75824cf1ecf3bea96a97ac21b3264e3339 791 kind=0
+module fn fn.wasm sha256:0c38f375412ebc70e5db92f86c9753c02056ffc9068cfa0e71e948b973b16102 520 kind=1 arity=66
+leaf meta 0 "eve.types/existing-def"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.types"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01existing-def"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "{:value v} when the namespace being compiled already defines sym, else nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01_env"
+leaf meta 12 "\x01sym"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "resolve"
+leaf fn 1 "\x02:value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-kvmap-own"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

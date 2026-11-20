@@ -2,28 +2,31 @@ vs-record 1
 name vs.wasm.backend/d-emit-test-node
 source src/vs/wasm/backend.vs
 span sha256:b457b6801b562c8d8680aa99c6f579e6435985ce802a444930d9268078336fc9 927
-module fn fn.wasm sha256:b8bbd3fbfe2b85fcde746ee5f4d2aa28a51be152caba0d552ebbcdcf1ea177bb 2425 kind=1
+module fn fn.wasm sha256:1ad604d9110f83a5813fd6c77be7ebd08973e3cc34ce7aee2fdd0d687e9f3833 2545 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-rung-test?"
-leaf fn 2 "vs.wasm.backend/d-rung-test"
-leaf fn 3 "vs.jit-wasm/w5-heapclass-test-fusible?"
-leaf fn 4 "vs.wasm.backend/d-emit-heapclass-pred-x"
-leaf fn 5 "vs.compiler-utils/pair-form"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.jit-wasm/call-core-name"
-leaf fn 8 "="
-leaf fn 9 "not="
-leaf fn 10 "vs.jit-wasm/host-abi"
-leaf fn 11 "vs.jit-wasm/host-call-abi"
-leaf fn 12 "vs.jit-wasm/uni-flag"
-leaf fn 13 "vs.jit-wasm/w5-typename-eq?"
-leaf fn 14 "vs.wasm.backend/d-emit-typename-eq"
-leaf fn 15 "vs.jit-wasm/w5-eq-test-fusible?"
-leaf fn 16 "vs.jit-wasm/-wcnm"
-leaf fn 17 "strict-equal?"
-leaf fn 18 "vs.jit-wasm/w5-eq-test-name-off"
-leaf fn 19 "vs.wasm.backend/d-emit-eq-typekey"
-leaf fn 20 "vs.wasm.backend/d-emit-test-generic"
+leaf fn 2 "vs.jit-wasm/w5-rung-op"
+leaf fn 3 "vs.wasm.backend/d-rung-cmp"
+leaf fn 4 "vs.wasm.backend/d-rung-pred"
+leaf fn 5 "vs.jit-wasm/w5-heapclass-test-fusible?"
+leaf fn 6 "vs.wasm.backend/d-emit-heapclass-pred-x"
+leaf fn 7 "vs.compiler-utils/pair-form"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.jit-wasm/call-core-name"
+leaf fn 10 "="
+leaf fn 11 "not="
+leaf fn 12 "vs.jit-wasm/host-abi"
+leaf fn 13 "vs.jit-wasm/host-call-abi"
+leaf fn 14 "vs.jit-wasm/uni-flag"
+leaf fn 15 "vs.jit-wasm/w5-typename-eq?"
+leaf fn 16 "vs.wasm.backend/d-emit-typename-eq"
+leaf fn 17 "vs.jit-wasm/w5-eq-test-fusible?"
+leaf fn 18 "vs.jit-wasm/-wcnm"
+leaf fn 19 "strict-equal?"
+leaf fn 20 "vs.jit-wasm/w5-eq-test-name-off"
+leaf fn 21 "vs.wasm.backend/d-emit-eq-typekey"
+leaf fn 22 "vs.wasm.backend/d-emit-test-generic"
 inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-rung-test
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

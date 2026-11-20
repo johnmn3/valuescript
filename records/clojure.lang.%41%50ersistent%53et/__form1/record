@@ -1,0 +1,43 @@
+vs-record 1
+name clojure.lang.APersistentSet/__form1
+source src/clojure/lang/APersistentSet.vs
+span sha256:522fc317423f7a0669b0b81305de91259657d35d435da9f2d82f84335ad39294 870
+module meta meta.wasm sha256:2926f72661989104723e3539cf6e4ac5fe616a2a656609b516a4ca53ee275fde 1212 kind=0
+leaf meta 0 "clojure.lang.APersistentSet"
+leaf meta 1 "\x02:methods"
+leaf meta 2 "count"
+leaf meta 3 "clo-6a9ba5a7b15c916b"
+leaf meta 4 "size"
+leaf meta 5 "isEmpty"
+leaf meta 6 "clo-bc9acbadd368b8f4"
+leaf meta 7 "contains"
+leaf meta 8 "clo-714cebfe5d4f41fc"
+leaf meta 9 "get"
+leaf meta 10 "clo-a5641b572f9c0120"
+leaf meta 11 "disjoin"
+leaf meta 12 "clo-a4859a296d5f10d7"
+leaf meta 13 "cons"
+leaf meta 14 "clo-2abc345e15135687"
+leaf meta 15 "seq"
+leaf meta 16 "clo-bfbbd75d247f2d35"
+leaf meta 17 "empty"
+leaf meta 18 "clo-327e5f3a62b07311"
+leaf meta 19 "iterator"
+leaf meta 20 "clo-c93493d1eae1b7b7"
+leaf meta 21 "toArray"
+leaf meta 22 "clo-487730d5b4f48efc"
+leaf meta 23 "meta"
+leaf meta 24 "clo-addf9f793bec966c"
+leaf meta 25 "withMeta"
+leaf meta 26 "clo-f366c9b3a6db627c"
+leaf meta 27 "equiv"
+leaf meta 28 "clo-ace59c53e86c727e"
+leaf meta 29 "equals"
+leaf meta 30 "toString"
+leaf meta 31 "clo-bf27847651b6eed7"
+leaf meta 32 "vs.core/rt-kvmap-own"
+leaf meta 33 "zipmap"
+leaf meta 34 "vs.interop/register-class!"
+inline clojure.lang.SeqIterator/iterator-of
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

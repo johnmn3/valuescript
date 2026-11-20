@@ -1,0 +1,15 @@
+vs-record 1
+name eve.flat.chunk/TypedVal
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:5506761282da26ae1c2043cc43d5707c24e53c15245513b4e7921943b6c8c401 35
+module value value.wasm sha256:7080563fe8da80400cefcfcc02bddc0b0555fcc360545a79848b8cb35948550c 415 kind=2
+module meta meta.wasm sha256:465656fa6cb698f7de2547b81cfa247ba15d209488fae63897f3479f0659f144 410 kind=0
+leaf value 0 "eve.flat.chunk/TypedVal"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.chunk/TypedVal"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline eve.flat.chunk/TypedVal--vs-new
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

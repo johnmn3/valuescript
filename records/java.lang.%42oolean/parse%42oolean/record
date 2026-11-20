@@ -1,0 +1,12 @@
+vs-record 1
+name java.lang.Boolean/parseBoolean
+source src/java/lang/Boolean.vs
+span sha256:4942ca62672c973b31b9eae43e72a47863e7f802821566a51e9c4e832e70573d 173
+order 1007253
+module fn fn.wasm sha256:a94812ce73c6b313330ad7db3a51fe72af1b33af6403909ffc61ee97c6a23ef3 501 kind=1 arity=65
+leaf fn 0 "string?"
+leaf fn 1 "clojure.string/lower-case"
+leaf fn 2 "true"
+leaf fn 3 "values-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

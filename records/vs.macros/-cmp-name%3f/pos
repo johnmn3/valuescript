@@ -1,15 +1,15 @@
 == fn
 vs-pos 1 relative
 339 2 3 5 3 23 vs.macros/-val-eq
-726 2 2 3 6 17 cond
+726 2 -41 5 -37 71
 733 2 3 33 3 52 vs.macros/-val-eq
-1120 2 2 3 6 17 cond
-1127 2 2 3 6 17 vs.macros/-val-eq
-1514 2 2 3 6 17 cond
+1120 2 -41 5 -37 71
+1127 2 -32 27 -32 42 vs.macros/-val-eq
+1514 2 -41 5 -37 71
 1521 2 4 33 4 52 vs.macros/-val-eq
-1908 2 2 3 6 17 cond
+1908 2 -41 5 -37 71
 1915 2 5 5 5 23 vs.macros/-val-eq
-2302 2 2 3 6 17 cond
+2302 2 -41 5 -37 71
 2309 2 5 33 5 54 vs.macros/-val-eq
-2696 2 2 3 6 17 cond
+2696 2 -41 5 -37 71
 2713 0 0 0 0 0

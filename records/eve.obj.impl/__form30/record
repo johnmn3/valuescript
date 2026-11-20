@@ -1,0 +1,15 @@
+vs-record 1
+name eve.obj.impl/__form30
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:b48047a5863b5a39e3e97d5ddc622298936ff0573b399da6a54baf85009e703f 357
+module meta meta.wasm sha256:2c966710d8b9d48fe3103f0311d49f28b78d7c552fba5f4e25fa9c210e818c55 483 kind=0
+leaf meta 0 "clo-8ca3101e791a3269"
+leaf meta 1 "clo-dfcb3ff7b5317e77"
+leaf meta 2 "eve.deftype-proto.serialize/register-builder!"
+inline eve.obj.impl/-obj-parts
+inline eve.obj.impl/IEveObj--vs-sat?
+inline eve.slab-io/alloc!
+inline eve.slab-io/read-bytes
+inline eve.slab-io/write-bytes!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

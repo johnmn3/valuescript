@@ -1,0 +1,33 @@
+vs-record 1
+name eve.flat.sister/freeze-instance
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:44d0919ca9122493b3546365fb8e757dfd9332eb51e80d00def98b06c42da7a2 266
+module meta meta.wasm sha256:d3f9164150a982df4f7b8080f8655b409dc4bc31f9e915999546fdd84f8c2b75 845 kind=0
+module fn fn.wasm sha256:9832f9578283cfc32263184e5ad94351d23c636009b6cc11212527c44777eb7d 659 kind=1 arity=66
+leaf meta 0 "eve.flat.sister/freeze-instance"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01freeze-instance"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The generated -freeze body: freeze any Eve value into\x0a   sio's domain through eve.flat.freeze's registered writer."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01x"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.sister/freeze-hook"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "freeze: eve.flat.freeze is not loaded"
+leaf fn 4 "\x02:value"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "ex-info"
+leaf fn 7 "throw-error"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

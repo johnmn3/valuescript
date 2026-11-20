@@ -1,5 +1,6 @@
 == fn
 vs-pos 1 relative
+<<<<<<< HEAD
 348 2 -6 15 -6 30
 445 2 -2 31 -2 56 vs.analyzer/accumulator-2
 447 2 -8 49 -8 74 vs.analyzer/accumulator-2
@@ -11,6 +12,21 @@ vs-pos 1 relative
 947 2 3 5 3 46 vs.analyzer/wit-parse-result
 974 2 2 3 9 42
 975 2 -7 49 -7 76 vs.analyzer/accumulator-2
+=======
+348 2 2 7 2 37 vs.analyzer/wit-at?
+447 2 -11 24 -11 35
+482 2 -10 24 -10 35
+494 2 -7 15 -7 30
+655 2 -7 31 -7 82 vs.analyzer/wit-parse-result
+662 2 -1 31 -1 55 vs.analyzer/accumulator-2
+802 2 -7 31 -7 82 vs.analyzer/wit-parse-result
+858 2 2 7 2 37 vs.analyzer/wit-at?
+938 2 2 3 9 42
+940 2 3 23 3 41
+947 2 3 5 3 46 vs.analyzer/wit-parse-result
+974 2 2 3 9 42
+975 2 4 14 4 57
+>>>>>>> origin/main
 988 2 4 5 9 41
 990 2 -14 22 -14 44 vs.analyzer/wit-parse-node
 1025 2 5 7 9 40

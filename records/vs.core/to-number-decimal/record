@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/to-number-decimal
 source src/vs/core.vs
 span sha256:40a6ef5b21a1d3738586efee6741a3ef1985f57808e69e99460d92dc0937f71a 3962
-module fn fn.wasm sha256:80d23e89df07ce3588f00c571b204fc11375e961b95fee0b97f0136c256af314 7180 kind=1
+module fn fn.wasm sha256:19308834662a9ea7a1ce534b33e8c933616a6cd0ef80fc1c0ca05dc5e9612479 7315 kind=1
 leaf fn 0 "alength"
 leaf fn 1 "less-than"
 leaf fn 2 "vs.core/rt-str-byte-at"
@@ -20,4 +20,4 @@ leaf fn 13 "js/Math.trunc"
 inline vs.core/to-number-digit?
 inline vs.core/to-number-whitespace?
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

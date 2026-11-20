@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-default-imports
 source src/vs/core.vs
 span sha256:41923c0f2b93cf157c1bf763a72da68d2a31ea743602682c6bc25381c5f070c1 2256
-module fn fn.wasm sha256:70f6f41f86fbcb0b4d8abbf2a19d4776abbf4523d679951216eb0cd9e781fe9d 3009 kind=1
+module fn fn.wasm sha256:b8e69b5e90dcea428ad9ecc330e5982d03935beed57d23038e5f9bd4aa7de022 2992 kind=1
 leaf fn 0 " vs-default-imports"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -27,4 +27,4 @@ leaf fn 20 "vs.core/rt-kvmap-own"
 leaf fn 21 "vs.core/rt-passoc"
 leaf fn 22 "vs.core/rt-var-set!"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

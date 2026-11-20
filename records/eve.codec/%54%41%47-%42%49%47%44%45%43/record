@@ -1,0 +1,24 @@
+vs-record 1
+name eve.codec/TAG-BIGDEC
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:e6ba651b2b05efe357f262ee1cd5d22e1d1c8e097e2e2d14efe6162d0641c611 64
+module value value.wasm sha256:d6f90d04ded6e33b4586ab4d27022d8f276db660afba7c338dbef20aeac65274 485 kind=2
+module meta meta.wasm sha256:f385635105dff9995c0c04cef1b90458b18cb5c043c76cd0180b84a888d91dd2 711 kind=0
+leaf value 0 "eve.codec/TAG-BIGDEC"
+leaf value 1 "vs.core/num-ubyte"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.codec/TAG-BIGDEC"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01TAG-BIGDEC"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "\x02:private"
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,11 +1,11 @@
 vs-record 1
 name vs.core/prog-h-memo-call
 source src/vs/core.vs
-span sha256:58e847a0ad097dae8f9945f97e0d47c0569cdca32116bf9444f73b6e89c15100 303
-module fn fn.wasm sha256:c98c8b7fec4f9c4d208684e71f9bfe6779516e40fee59bdc8f866d17651ee0a6 2049 kind=1
+span sha256:3c75c6abdc5a430f48da9a5fed846e8658b074ceeab89dbb728d9ee3cfcada82 314
+module fn fn.wasm sha256:56d442c7720d2d97e9bdd16bdef4609f670e14f4cbaf3cd694e08b7fb0005e04 1235 kind=1
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-accvec"
-leaf fn 2 "js/kr.runtime_deref"
+leaf fn 2 "vs.core/rt-atom-peek"
 leaf fn 3 "vs.core/rt-map-has?"
 leaf fn 4 "vs.core/rt-nil"
 leaf fn 5 "vs.core/-c2-get3"
@@ -15,18 +15,8 @@ leaf fn 8 "vs.core/rt-lazy?"
 leaf fn 9 "vs.core/prog--cons"
 leaf fn 10 "vs.core/prog-h-hof-lzapply"
 leaf fn 11 "vs.core/prog-h-hof-apply-eager"
-leaf fn 12 "vs.core/prog--assoc--3"
-leaf fn 13 "make-fn-value"
-leaf fn 14 "vs.core/rt-known-swap-fn?"
-leaf fn 15 "vs.core/rt-clo-name"
-leaf fn 16 "vs.core/rt-raw?"
-leaf fn 17 "vs.core/rt-str?"
-leaf fn 18 "update"
-leaf fn 19 "values-equal"
-leaf fn 20 "update-in"
-leaf fn 21 "vs.core/prog-h-state-commit-loop!"
-leaf fn 22 "vs.core/prog-h-state-swap-loop!"
+leaf fn 12 "vs.core/rt-passoc"
+leaf fn 13 "vs.core/rt-atom-write!"
 inline vs.core/prog--apply--2
-inline vs.core/prog--swap!--4
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

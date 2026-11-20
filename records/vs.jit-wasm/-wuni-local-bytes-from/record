@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/-wuni-local-bytes-from
 source src/vs/jit_wasm.vs
-span sha256:209f6184428b1ff0423cff0afe08096d8a60a5c5c06d58e6a20d8ad2275aa34e 2626
-module fn fn.wasm sha256:8af255302eb0c16e5a905cafdb8442256b188ac9025fa8a1c49a8b159f4dd52f 14453 kind=1
+span sha256:b2e43bf4bbe915829d739d03c737107341277ce3887167717628070c4b8b982c 2284
+module fn fn.wasm sha256:234fd6727637f9240ca6701664210cb59d84ab52d97933ddba08f99d2b9870b0 13225 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -19,10 +19,9 @@ leaf fn 12 "vs.jit-wasm/-acc-append"
 leaf fn 13 "vs.jit-wasm/frame-create"
 leaf fn 14 "conj"
 leaf fn 15 "vs.jit-wasm/scanread-scratch-count"
-leaf fn 16 "vs.jit-wasm/w5-body-scan16?"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/param-count
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

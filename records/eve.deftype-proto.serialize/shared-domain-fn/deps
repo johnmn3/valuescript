@@ -1,0 +1,9 @@
+atom
+clojure.core/merge
+eve.deftype-proto.serialize/never-shared
+vs.core/prog-h-def-meta!
+vs.core/prog-h-defonce
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of
+vs.macros/expand-defonce

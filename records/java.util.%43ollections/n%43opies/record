@@ -1,0 +1,18 @@
+vs-record 1
+name java.util.Collections/nCopies
+source src/java/util/Collections.vs
+span sha256:21035f90e57032adc7c4ece89510c8c66d85a3b02a5312af6713affc001b07df 131
+order 1007338
+module fn fn.wasm sha256:1264e341af99efe6b72b524d2efb70f708fbff998a8e62b08224dcbce88fdb18 608 kind=1 arity=66
+leaf fn 0 "List length = "
+leaf fn 1 "str"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.lang.IllegalArgumentException"
+leaf fn 4 "\x02:message"
+leaf fn 5 "\x02:cause"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "throw-error"
+leaf fn 8 "repeat"
+leaf fn 9 "vec"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

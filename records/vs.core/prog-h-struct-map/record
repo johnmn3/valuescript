@@ -2,26 +2,36 @@ vs-record 1
 name vs.core/prog-h-struct-map
 source src/vs/core.vs
 span sha256:33724252605c0ececeedfaec6ded1a1937e9a3e2c6e6fc4f067a1d55271dde69 385
-module fn fn.wasm sha256:0d41575940b75b7eecd61828f9fadef690542a7f73b870f55240659147471957 1536 kind=1
-leaf fn 0 "vs.core/prog-h-struct-entry"
-leaf fn 1 "vs.core/rt-nil?"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/-c2-nth2"
-leaf fn 4 "vs.core/rt-count"
-leaf fn 5 "vs.core/rt-map0"
-leaf fn 6 "\x02:vs-type"
-leaf fn 7 "vs.core/rt-passoc"
-leaf fn 8 "vs.core/rt-kw?"
-leaf fn 9 "vs.core/rt-sym?"
-leaf fn 10 "vs.core/prog--namespace--1"
-leaf fn 11 "vs.core/prog--name--1"
-leaf fn 12 "vs.core/prog--keyword--2"
-leaf fn 13 "vs.core/rt-str?"
-leaf fn 14 ":"
-leaf fn 15 "vs.core/rt-scat"
-leaf fn 16 "vs.core/rt-kw-of"
-leaf fn 17 "vs.core/rt-struct-get"
-leaf fn 18 "vs.core/rt-typed"
+module fn fn.wasm sha256:607816e22d8d07b405008f28eaf155bf9d28b873fc324bcd78f7850a5e442690 5211 kind=1
+leaf fn 0 " vs-struct-types"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/rt-atom-peek"
+leaf fn 5 "vs.core/rt-struct-shape"
+leaf fn 6 "vs.core/-c2-get3"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.core/vector-nth2"
+leaf fn 9 "js-array?"
+leaf fn 10 "vs.core/coll-nth-total"
+leaf fn 11 "vs.core/lazy-nth"
+leaf fn 12 "vs.core/rt-count"
+leaf fn 13 "vs.core/rt-map0"
+leaf fn 14 "\x02:vs-type"
+leaf fn 15 "vs.core/rt-passoc"
+leaf fn 16 "vs.core/rt-kw?"
+leaf fn 17 "vs.core/rt-sym?"
+leaf fn 18 "vs.core/prog--namespace--1"
+leaf fn 19 "vs.core/prog--name--1"
+leaf fn 20 "vs.core/prog--keyword--2"
+leaf fn 21 "vs.core/rt-str?"
+leaf fn 22 ":"
+leaf fn 23 "vs.core/rt-scat"
+leaf fn 24 "vs.core/rt-kw-of"
+leaf fn 25 "vs.core/rt-struct-get"
+leaf fn 26 "vs.core/rt-typed"
+inline vs.core/-c2-nth2
 inline vs.core/prog--keyword--1
-layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+inline vs.core/prog-h-struct-entry
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

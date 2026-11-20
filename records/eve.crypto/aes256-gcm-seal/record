@@ -1,0 +1,31 @@
+vs-record 1
+name eve.crypto/aes256-gcm-seal
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:08c25106465e8ea933dbd4e4812f71f00c540d7319a0463d51920dd8265480c7 97
+module meta meta.wasm sha256:a3b85fc7c1d8bbad70b3044786af895eadf63f441dd648c73a0acc6d867d3982 779 kind=0
+module fn fn.wasm sha256:20b1e931c0f5d0b139dee23e65b92a0a6b6bb0557caae5587f704991cf89b0c4 406 kind=1 arity=68
+leaf meta 0 "eve.crypto/aes256-gcm-seal"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01aes256-gcm-seal"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "AES-256-GCM (portable)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01key"
+leaf meta 12 "\x01iv"
+leaf meta 13 "\x01aad"
+leaf meta 14 "\x01pt"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.aes/aes256-ctr"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "eve.net.gcm/seal"
+inline eve.net.portable-crypto/aes256-gcm-seal
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.TimeZone/-days-from-civil
+source src/java/util/TimeZone.vs
+span sha256:56593b8222a11bc2bb23a01c2070dc4d14d4558bc9890b7d541ca47a3fd231a2 390
+order 1006686
+module fn fn.wasm sha256:d6a967f20a3b279742272e87b69e44a978ea915e8da2f1634a79bcfaeb015c1d 1646 kind=1 arity=67
+leaf fn 0 "quot"
+leaf fn 1 "values-equal"
+leaf fn 2 "number-negative?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

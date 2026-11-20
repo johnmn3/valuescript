@@ -1,0 +1,31 @@
+vs-record 1
+name eve.deftype-proto.serialize/read-value-block
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:34b93dfe3a794f89d87eae6141434e4c9e22f3ca04017b8ffb70e98bd9ea707e 137
+module meta meta.wasm sha256:59cb3d83e395845d29837f87ed6b7cd8e52a1d7825b4d3319d6345c8935a90d2 828 kind=0
+module fn fn.wasm sha256:290291d27ab20fe184dec545578d45db7c4ba436fc8bb8789a40f385ad1b60ab 469 kind=1 arity=67
+leaf meta 0 "eve.deftype-proto.serialize/read-value-block"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-value-block"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The EVE bytes an out-of-line value's block holds."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01block"
+leaf meta 13 "\x01len"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/value-block-io"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:read"
+leaf fn 4 "get"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

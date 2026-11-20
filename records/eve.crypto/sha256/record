@@ -1,0 +1,42 @@
+vs-record 1
+name eve.crypto/sha256
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:65a6d61ca61c22817c45ebdbb4e1506221ed012e46271f0cd2dffa3938b20f39 92
+module meta meta.wasm sha256:1b77fabca8a25cecee0f77992c5d5f1916700bcc0a9b47c0511d3c48cc4b3e82 703 kind=0
+module fn fn.wasm sha256:170d9ca0bc983c2460ec17afbdb9624352dc07b9a0bf2e0852ee18462aa58a61 1315 kind=1 arity=65
+leaf meta 0 "eve.crypto/sha256"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sha256"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the 32-byte digest"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vector?"
+leaf fn 1 "vec"
+leaf fn 2 "count"
+leaf fn 3 "number-zero?"
+leaf fn 4 ""
+leaf fn 5 "vs.net.bytes/-table"
+leaf fn 6 "vs.core/rt-strleaf"
+leaf fn 7 "nth"
+leaf fn 8 "vs.core/rt-strput"
+leaf fn 9 "vs.core/rt-strleaf-done"
+leaf fn 10 "vs.core/rt-crypto-sha256"
+leaf fn 11 "vs.net.bytes/len"
+leaf fn 12 "transient"
+leaf fn 13 "vs.net.bytes/at"
+leaf fn 14 "conj!"
+leaf fn 15 "persistent!"
+inline vs.net.bytes/ints
+inline vs.net.bytes/of-ints
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

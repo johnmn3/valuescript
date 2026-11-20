@@ -1,0 +1,12 @@
+clojure.core/merge
+eve.hamt-util/add64
+eve.hamt-util/mix16b
+eve.hamt-util/read-u64le
+eve.hamt-util/xor64
+list
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

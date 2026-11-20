@@ -1,0 +1,44 @@
+vs-record 1
+name java.lang.Float/parseFloat
+source src/java/lang/Float.vs
+span sha256:2bede3d2cd60cf08059d88c00935d49c8daa9f27463966425e74922be7a1b152 141
+order 1007071
+module fn fn.wasm sha256:acaca6ce276cdfe75f7cb33eecd985fe7054eedd1aa24ff95fdcd73909d37fb9 3022 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "Cannot invoke \"String.trim()\" because \"in\" is null"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "string?"
+leaf fn 8 "class "
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 " cannot be cast to class "
+leaf fn 11 "java.lang.String"
+leaf fn 12 "str"
+leaf fn 13 "java.lang.ClassCastException"
+leaf fn 14 "parse-double"
+leaf fn 15 "int"
+leaf fn 16 "lookup-value"
+leaf fn 17 "mapv"
+leaf fn 18 "count"
+leaf fn 19 "less-than"
+leaf fn 20 "nth"
+leaf fn 21 "less-or-equal"
+leaf fn 22 "greater-than"
+leaf fn 23 "values-equal"
+leaf fn 24 "char"
+leaf fn 25 "subvec"
+leaf fn 26 "map"
+leaf fn 27 "apply"
+leaf fn 28 ""
+leaf fn 29 "java.lang.NumberFormatException"
+leaf fn 30 "empty String"
+leaf fn 31 "java.lang.Double/parse-hex"
+leaf fn 32 "For input string: \""
+leaf fn 33 "\""
+leaf fn 34 "vs.core/rt-dbl"
+leaf fn 35 "java.lang.Float/round-float"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

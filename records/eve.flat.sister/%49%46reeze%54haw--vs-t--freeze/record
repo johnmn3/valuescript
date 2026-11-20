@@ -1,0 +1,74 @@
+vs-record 1
+name eve.flat.sister/IFreezeThaw--vs-t--freeze
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:59d6d5f06dc78c8307ea532c69c88aed19d9eadfb729ac3fefed023b5e2773a5 519
+order 4
+module value value.wasm sha256:02a54591c842da93b61fa9ce018751f18bf404d750be0839d5a10b5f03847a90 424 kind=2
+module meta meta.wasm sha256:915e5fced7078b7528bbf1a927d026b5a744c7d0d80cb969e2405a666f36ba63 428 kind=0
+module meta.1 meta.1.wasm sha256:3e7cd40411db92e3b8ea1c00cd0f1e8db7ce292b78229a87af7273638376fe1d 501 kind=0
+module meta.2 meta.2.wasm sha256:5c56f9cb5e896b476069648be13e50be20f0de694ca0d58f8fd06e7b18e5b34d 478 kind=0
+module meta.3 meta.3.wasm sha256:e636564f2a27d1914176e08cd6f8af57531685280f128313af269aa5b23f3d45 664 kind=0
+module value.1 value.1.wasm sha256:8bee904e971c988cd4234ecd950fddb2f5404ac1f731302189521287cfe23cff 422 kind=2 fname=eve.flat.sister%2f%49%46reeze%54haw--vs-t--thaw
+module meta.4 meta.4.wasm sha256:44ce70338c3ed8eaf0409feb44d24df5101cf5f74ae740a8fa5e10da3a0139bb 426 kind=0
+module meta.5 meta.5.wasm sha256:d828649a5bec5410ab5d5eb24be26a38f2323b66867f62c0dc09a30ed3358da2 499 kind=0
+module meta.6 meta.6.wasm sha256:03c9c19fd7aa87209754c45ebda7c45c232368f5191c10e28ba0230d231cff17 474 kind=0
+module meta.7 meta.7.wasm sha256:9db0e6f841b496d37b2e368bebe867c83efd189c2a90abd3d1495787e115f24a 641 kind=0
+leaf value 0 "eve.flat.sister/IFreezeThaw--vs-t--freeze"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.sister/IFreezeThaw--vs-t--freeze"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.flat.sister/IFreezeThaw--vs-t--freeze"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-92ffc2ceeff8f9d9"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.flat.sister/IFreezeThaw"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-freeze"
+leaf meta.2 3 "eve.flat.sister/IFreezeThaw--vs-t--freeze"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.flat.sister/-freeze"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.flat.sister"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-freeze"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "\x01a1__"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.flat.sister/IFreezeThaw--vs-t--thaw"
+leaf value.1 1 "object-array"
+leaf value.1 2 "vs.core/rt-def-set!"
+leaf meta.4 0 "eve.flat.sister/IFreezeThaw--vs-t--thaw"
+leaf meta.4 1 "vs.core/rt-var-of"
+leaf meta.4 2 "vs.core/prog-h-def-var!"
+leaf meta.5 0 "eve.flat.sister/IFreezeThaw--vs-t--thaw"
+leaf meta.5 1 "lookup-value"
+leaf meta.5 2 "clo-99323f18f0109426"
+leaf meta.5 3 "aset"
+leaf meta.6 0 "eve.flat.sister/IFreezeThaw"
+leaf meta.6 1 "lookup-value"
+leaf meta.6 2 "-thaw"
+leaf meta.6 3 "eve.flat.sister/IFreezeThaw--vs-t--thaw"
+leaf meta.6 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.7 0 "eve.flat.sister/-thaw"
+leaf meta.7 1 "vs.core/rt-var-of-fn"
+leaf meta.7 2 "\x02:ns"
+leaf meta.7 3 "eve.flat.sister"
+leaf meta.7 4 "vs.core/rt-ns-of"
+leaf meta.7 5 "\x02:name"
+leaf meta.7 6 "\x01-thaw"
+leaf meta.7 7 "vs.core/rt-kvmap-own"
+leaf meta.7 8 "\x02:arglists"
+leaf meta.7 9 "\x01this"
+leaf meta.7 10 "list"
+leaf meta.7 11 "merge"
+leaf meta.7 12 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

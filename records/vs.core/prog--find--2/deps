@@ -5,8 +5,10 @@ vs.core/flat-map-find
 vs.core/flat-map?
 vs.core/prog--str--2
 vs.core/prog-h-class-name
+vs.core/prog-h-iface-method
 vs.core/prog-h-pred-vec?
 vs.core/prog-h-throwable
+vs.core/rt-call2
 vs.core/rt-coll-map-has?
 vs.core/rt-idx
 vs.core/rt-map-entry

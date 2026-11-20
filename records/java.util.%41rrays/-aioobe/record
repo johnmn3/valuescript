@@ -1,0 +1,16 @@
+vs-record 1
+name java.util.Arrays/-aioobe
+source src/java/util/Arrays.vs
+span sha256:952abc83609848a93e3dee2bc9e0bddb8e5f3a58ceeab8226a415c5fe9efe082 109
+order 1007088
+module fn fn.wasm sha256:8e9a17da3555eaff9f0ff0057dfc223dc66328c201c904d9c8ad19eae85125ae 554 kind=1 arity=65
+leaf fn 0 "Array index out of range: "
+leaf fn 1 "str"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.lang.ArrayIndexOutOfBoundsException"
+leaf fn 4 "\x02:message"
+leaf fn 5 "\x02:cause"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "throw-error"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

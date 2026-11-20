@@ -1,0 +1,10 @@
+vs-record 1
+name vavs.interop/invoke
+source src/vs/interop.vs
+span sha256:2cc99bd2e484b39618ae1e91476fdad0e41b4d56082b893dbe5d48aa6b0040f7 432
+order 1006661
+module fn fn.wasm sha256:b97c2da3d6439dfea196e136e3b89015fb58209dcdbadb415c889d807446cbc5 414 kind=1 arity=72
+leaf fn 0 "into"
+leaf fn 1 "vs.interop/invoke*"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

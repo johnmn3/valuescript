@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.Float/TYPE
+source src/java/lang/Float.vs
+span sha256:faecf585c9f4d43b91c97693149b8fe22dc0a7e5391a8b9dd1f41ee65ef5f6bf 32
+module value value.wasm sha256:955bdc8e6f6ccfa0585a7efd29acb372aec15f3306652b216e14567c3ef990d1 561 kind=2
+leaf value 0 "java.lang.Float/TYPE"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "java.lang.Class"
+leaf value 3 "\x02:name"
+leaf value 4 "float"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "vs.core/rt-def-set!"
+inline vs.interop/class-for
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

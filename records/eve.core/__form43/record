@@ -1,0 +1,27 @@
+vs-record 1
+name eve.core/__form43
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:8e0cd8641e4c7a4da93129196ed7f497e8b4d28701b3d143b2be83715f04b879 359
+module meta meta.wasm sha256:95f03bdee0742932aa8d84cde02c284d20438e2164967014c2be31a5c999bafc 435 kind=0
+module meta.1 meta.1.wasm sha256:4f35dcb3020b3bda1a4319820a7c7e1f46e69faf6e5044564b216e8b52425fb1 794 kind=0
+leaf meta 0 "eve.core/IIndexed"
+leaf meta 1 "lookup-value"
+leaf meta 2 "default"
+leaf meta 3 "vs.core/prog-h-proto-type!"
+leaf meta.1 0 "default"
+leaf meta.1 1 "identity"
+leaf meta.1 2 "clo-90d627f0a7730181"
+leaf meta.1 3 "clo-407cb2f4333c4767"
+leaf meta.1 4 "cons"
+leaf meta.1 5 "make-arity-fn"
+leaf meta.1 6 "vs.core/rt-win-open"
+leaf meta.1 7 "vs.core/rt-win-q1"
+leaf meta.1 8 "vs.core/rt-win-q2"
+leaf meta.1 9 "eve.core/IIndexed"
+leaf meta.1 10 "lookup-value"
+leaf meta.1 11 "clo-084c2a116e93d22d"
+leaf meta.1 12 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.1 13 "-nth"
+leaf meta.1 14 "vs.core/prog-h-ptab-put!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

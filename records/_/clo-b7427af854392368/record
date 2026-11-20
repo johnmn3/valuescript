@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b7427af854392368
+source vendor/eve/src/eve/map.cljc
+span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
+order 1011124
+module clo-b7427af854392368 clo-b7427af854392368.wasm sha256:3b621908e8983c647cb54eb6e0d37ef1469b066f2523c63304d1a79dfac9d640 408 kind=1 cid=clo-b7427af854392368 capc=1 argc=3 arity=68
+leaf clo-b7427af854392368 0 "vs.core/rt-kvmap-own"
+leaf clo-b7427af854392368 1 "first"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,19 @@
+vs-record 1
+name clo-1fe9a31d24671b85
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+order 27
+module clo-1fe9a31d24671b85 clo-1fe9a31d24671b85.wasm sha256:90da487b2eaba4bcebad3e394e70168c773c6a558c3203b3ee7b43301a65e9f4 762 kind=1 cid=clo-1fe9a31d24671b85 capc=0 argc=1 arity=65
+leaf clo-1fe9a31d24671b85 0 "\x02:state"
+leaf clo-1fe9a31d24671b85 1 "get"
+leaf clo-1fe9a31d24671b85 2 "deref"
+leaf clo-1fe9a31d24671b85 3 "empty?"
+leaf clo-1fe9a31d24671b85 4 "\x02:vs-type"
+leaf clo-1fe9a31d24671b85 5 "java.util.NoSuchElementException"
+leaf clo-1fe9a31d24671b85 6 "\x02:message"
+leaf clo-1fe9a31d24671b85 7 "\x02:cause"
+leaf clo-1fe9a31d24671b85 8 "vs.core/rt-kvmap-own"
+leaf clo-1fe9a31d24671b85 9 "throw-error"
+leaf clo-1fe9a31d24671b85 10 "peek"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-cpr-coll?
 source src/vs/core.vs
 span sha256:b99de3a5ba1b7487be6fc2fa130e388a843fed5cd2104022045fb58a813f7c06 223
-module fn fn.wasm sha256:217f2cee0f3da42ca6040c56f13dbf6d4622a28b81be6f3a6e3f05d0c219d16d 2725 kind=1
+module fn fn.wasm sha256:de4e4fc3e5503e6623572baadeafab1e52824dc5e532bc410957fe91be592bcc 2459 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
@@ -16,17 +16,14 @@ leaf fn 9 "vs.core/rt-kw?"
 leaf fn 10 " vs-record "
 leaf fn 11 "vs.core/rt-scat"
 leaf fn 12 "vs.core/rt-var-find"
-leaf fn 13 "vs.core/line-view?"
-leaf fn 14 "vs.core/prog-h-tuple?"
-leaf fn 15 "vs.core/rt-kvec?"
-leaf fn 16 "vs.core/rt-vecform?"
-leaf fn 17 "vs.core/rt-acc?"
-leaf fn 18 "vs.core/rt-seqview?"
-leaf fn 19 "vs.core/rt-klist?"
-leaf fn 20 "vs.core/rt-lazy?"
-leaf fn 21 "vs.core/line-range?"
+leaf fn 13 "vs.core/rt-kvec?"
+leaf fn 14 "vs.core/rt-vecform?"
+leaf fn 15 "vs.core/rt-acc?"
+leaf fn 16 "vs.core/rt-seqview?"
+leaf fn 17 "vs.core/rt-klist?"
+leaf fn 18 "vs.core/rt-lazy?"
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-rec-fields
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

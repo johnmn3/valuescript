@@ -1,0 +1,14 @@
+clojure.core/merge
+eve.net.gcm/ZERO-BLOCK
+eve.net.gcm/gf-mul
+eve.net.gcm/xor-bytes
+list
+subvec
+vs.core/char-count
+vs.core/num-add
+vs.core/num-ge
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

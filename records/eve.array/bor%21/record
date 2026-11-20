@@ -1,0 +1,53 @@
+vs-record 1
+name eve.array/bor!
+source vendor/eve/src/eve/array.cljc
+span sha256:3080186f2003b53b832ba2e4a237286847f962840ef83196738710be6ae76dd5 236
+module meta meta.wasm sha256:cb266f8cb2be51f6a9cf30701776ada8f6e554e676fff561813f91cbebbbd48a 803 kind=0
+module fn fn.wasm sha256:61e35693a9f52ca16a99d3104af95ca677c3cc409745cf574aabda3a5e291765 1420 kind=1 arity=67
+leaf meta 0 "eve.array/bor!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bor!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Atomically bitwise-OR value at index, returning the old value.\x0a   :int32 arrays only."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arr"
+leaf meta 12 "\x01idx"
+leaf meta 13 "\x01mask"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "eve.deftype-proto.serialize/TYPED_ARRAY_INT32"
+leaf fn 4 "vs.core/num-not-equals"
+leaf fn 5 "bor!"
+leaf fn 6 " only supported on :int32 arrays"
+leaf fn 7 "str"
+leaf fn 8 "\x02:eve/illegal-argument"
+leaf fn 9 "zipmap"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "eve.core/ICounted--vs-t--count"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 ": index out of bounds: "
+leaf fn 16 " for length "
+leaf fn 17 "cons"
+leaf fn 18 "seq-rest"
+leaf fn 19 "vs.interop/java-str"
+leaf fn 20 "\x02:eve/index-out-of-bounds"
+leaf fn 21 "clo-6278e2906f513df7"
+leaf fn 22 "eve.array/IEveArray--vs-t--update-elem!"
+leaf fn 23 "vs.core/rt-ptab-call3"
+inline eve.array/-update-elem!
+inline eve.array/bounds-check!
+inline eve.array/require-int32!
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

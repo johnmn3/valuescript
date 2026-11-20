@@ -1,0 +1,21 @@
+vs-record 1
+name java.util.AbstractList/-check-add-index
+source src/java/util/AbstractList.vs
+span sha256:3a7755edb765691622fe2c4f0342022ef515835eafdadab11cedd978efb66b70 198
+order 1007165
+module fn fn.wasm sha256:2e76441d4d703ea5188b266e4e3324087a47bee9b10f77d517613e6f052510c9 1001 kind=1 arity=66
+leaf fn 0 "vs.core/num-integer?"
+leaf fn 1 "less-than"
+leaf fn 2 "count"
+leaf fn 3 "greater-than"
+leaf fn 4 "Index: "
+leaf fn 5 ", Size: "
+leaf fn 6 "str"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.IndexOutOfBoundsException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

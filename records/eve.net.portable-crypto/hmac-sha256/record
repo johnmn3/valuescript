@@ -1,0 +1,36 @@
+vs-record 1
+name eve.net.portable-crypto/hmac-sha256
+source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
+span sha256:913068137cb8bc7e27dc973cd9c9ac5d6dc3d1251499b25136d64dc6c7eff412 298
+module meta meta.wasm sha256:5c4e714af0ea48a86911ed690a6873e20da3e47b2608e587a122583350a3ec20 762 kind=0
+module fn fn.wasm sha256:dc6ee7223a3c102b58ebb8d8caaa6ece4a1050a6a66a2f44afb17e809538b4ec 779 kind=1 arity=66
+leaf meta 0 "eve.net.portable-crypto/hmac-sha256"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.portable-crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hmac-sha256"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "RFC 2104 over SHA-256"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01key"
+leaf meta 12 "\x01msg"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/num-gt"
+leaf fn 3 "eve.net.sha256/sha256"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "repeat"
+leaf fn 6 "into"
+leaf fn 7 "clo-2678fb1a5476c2aa"
+leaf fn 8 "mapv"
+leaf fn 9 "clo-5ebd9c4f828f43f0"
+inline eve.net.portable-crypto/sha256
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

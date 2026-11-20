@@ -1,0 +1,11 @@
+vs-record 1
+name vs.mmap/round-up
+source src/vs/mmap.vs
+span sha256:217412e2553d0548ba7c199486233b68e5b5666775a71f8b54270974470336c9 73
+order 1008445
+module fn fn.wasm sha256:cebb41d01131abfdeffe73dcf532815ed5b00e9124b50b18640cd749348bd1ee 620 kind=1 arity=65
+leaf fn 0 "vs.mmap/WASM_PAGE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "quot"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

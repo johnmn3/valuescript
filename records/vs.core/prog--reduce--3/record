@@ -1,6 +1,7 @@
 vs-record 1
 name vs.core/prog--reduce--3
 source src/vs/core.vs
+<<<<<<< HEAD
 span sha256:f0efebbd2cc7b2f06c343d74340eac88a53a6d323289362e792993d86fbfe1a0 2276
 module fn fn.wasm sha256:71215b91f21382d2de69a7041eee74854c183836f0a181c4d0d1ce5bf235e598 3705 kind=1
 leaf fn 0 "vs.core/rt-map?"
@@ -40,3 +41,36 @@ inline vs.core/prog-h-jview
 inline vs.core/prog-h-lzk
 layout value
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+span sha256:5e2f591ce16a2e3ebd13cbb7e9dcd6d34a53ebd2f02e58b29e6929e8fa6a6a46 1422
+module fn fn.wasm sha256:2d0f322e58595fee9660e129a14423212acbd80912a6fd645518c4d2ca9642c5 2613 kind=1
+leaf fn 0 "clojure.lang.Seqable"
+leaf fn 1 "seq"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-map?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "vs.core/rt-nil"
+leaf fn 7 "vs.core/-c2-get3"
+leaf fn 8 " vs-jview"
+leaf fn 9 "vs.core/rt-var-find"
+leaf fn 10 "vs.core/rt-call1"
+leaf fn 11 "vs.core/rt-lazy?"
+leaf fn 12 "vs.core/prog--seq"
+leaf fn 13 "vs.core/rt-cell?"
+leaf fn 14 "vs.core/prog--first"
+leaf fn 15 "vs.core/rt-call2"
+leaf fn 16 "vs.core/prog-h-reduced?"
+leaf fn 17 "\x02:val"
+leaf fn 18 "vs.core/prog--next"
+leaf fn 19 "vs.core/rt-cell-first"
+leaf fn 20 "vs.core/rt-cell-rest"
+leaf fn 21 "vs.core/rt-items"
+leaf fn 22 "vs.core/rt-lix"
+leaf fn 23 "vs.core/rt-hof-len"
+leaf fn 24 "vs.core/rt-hof-at"
+inline vs.core/prog-h-jview
+inline vs.core/prog-h-lzk
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

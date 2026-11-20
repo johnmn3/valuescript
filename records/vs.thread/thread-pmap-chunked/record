@@ -1,0 +1,10 @@
+vs-record 1
+name vs.thread/thread-pmap-chunked
+source src/vs/thread.vs
+span sha256:ebc6ddf39421a396696a3183e7546a1205a05644c7aac808bfc4410a3974b212 257
+order 1007604
+module fn fn.wasm sha256:4ef6cbfcd812516568f8bf6ebe5a9a4f44cb0b883a75c90ba3e864650375c3c5 374 kind=1 arity=67
+leaf fn 0 "vs.core/prog--thread-pmap--2"
+leaf fn 1 "vec"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,31 @@
+vs-record 1
+name eve.flat.chunk/in-place-key?
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:5fe08496385e191ad34edbe69ca3e7603624bd65ccfa10b58c98baa4f250c855 473
+module meta meta.wasm sha256:19fdc925a329de3f2d6c770a7fe9bba58e06289c5f26dc41a3db995451739d44 1116 kind=0
+module fn fn.wasm sha256:fc46d2bdb9bdb08c0bc31ff1d354616b0bad36bc5ae429a3858f83c44ff7ffec 900 kind=1 arity=65
+leaf meta 0 "eve.flat.chunk/in-place-key?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01in-place-key?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Is k's = the equality of its key bytes, so a search in key-byte order\x0a   finds exactly the key = would? A string, keyword, symbol, integer (an\x0a   integer's bytes are by magnitude: (= 5 5N) is one key), boolean or\x0a   character. Not a float (0.0 = -0.0 and NaN != NaN where their bytes say\x0a   otherwise) and not nil (a node stores nil as 0x00, a key as no bytes)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01k"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "string?"
+leaf fn 1 "keyword?"
+leaf fn 2 "symbol?"
+leaf fn 3 "vs.core/num-integer?"
+leaf fn 4 "boolean?"
+leaf fn 5 "char?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

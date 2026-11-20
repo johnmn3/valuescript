@@ -1,0 +1,14 @@
+vs-record 1
+name clo-6f5f7eb8338327e8
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:561e4c6af9793ac40397d37550bd3ecc67ec07cb0d5e7b9d46aa2d79c11fe6c3 3401
+order 1010839
+module clo-6f5f7eb8338327e8 clo-6f5f7eb8338327e8.wasm sha256:9688938e7b957088f1efbfb797eabf2248dbec1649f39871a8c3c1544d545f18 436 kind=1 cid=clo-6f5f7eb8338327e8 capc=0 argc=1 arity=65
+leaf clo-6f5f7eb8338327e8 0 "\x01Object"
+leaf clo-6f5f7eb8338327e8 1 "\x01java.lang.Object"
+leaf clo-6f5f7eb8338327e8 2 "set"
+leaf clo-6f5f7eb8338327e8 3 "\x02:protocol"
+leaf clo-6f5f7eb8338327e8 4 "get"
+leaf clo-6f5f7eb8338327e8 5 "contains?"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
