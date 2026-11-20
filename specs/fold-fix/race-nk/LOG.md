@@ -1506,3 +1506,20 @@ Cold (VS_MESH_FOLD=0), best of 7, load1 ~1.0 — p21 / R11 / cfast ms: v500k 1w 
 10.1 (medians 45.3 / 44.2) · m5 1w 126.9 / 139.1 / 91.2 (minfold 103 / 115, medians 153.8 / 157.2) · m5 4w 75.5 / 75.2 /
 31.9. Repeat (fold store on): every cell 28–31 ms on both (cfast 10–11 v500k, 88 / 32 m5). Pair 21's gain shows only at m5
 1w (best −9 %, min fold −10 %; medians ~−2 %); the vehicle's −19.5 % fold does not appear here.
+
+## 2026-11-21 12:55 AM ET — PAIR R12 LANDED on main @ a0b1b4a8dc + the race lineage: builder ee83717d, core 72eb6f74
+Merges: main c292c78d96 (0b3110d5f6: 23 core.vs hunks — main's deftype interface wrappers outside the race's flat-map /
+line-view / tuple arms, prog-h-jdt? excludes the race's struct blocks; program_runtime, interop, the launcher, records.py,
+prices both sides) then main a0b1b4a8dc (49899f0492: records only). Records (r12/, minter main's a5e9a058): boot /
+program_runtime / vars re-encoded; the universe minted with its old records dropped; kernel + runtime rebuilt FIRST (the
+template needs the race kernel's exports); a :redef macro image (VS_DECOMMISSIONED_FLOW=1, reason in r12/); eve's closure
+minted FRESH (the first eve-mint kept main's previous minter 8bbdcdae by cutoff on 155 records, void once it diverged —
+65 min lost, owned: the closure's records should have been dropped as the universe's were); records.py: the race line
+fold's 328/332/336 in both layout families; .unresolved-callees: the union's 8 STALE lines removed (found by pre-flight
+on the macro image's link). RECORDS-CHECK 15,007 · stale 0 · doubled 0 · unpriced 0.
+Link ee83717d VALID (UNRESOLVED-CALLEES CLEAN 1,098 · ARM-CHECK CLEAN); land: the core's walk E 7655 296682 0 0;
+SYMTAB OK; SPEED-GATE 6.75 s vs main's a5e9a058 10.15 s (0.67) PASS.
+After-set (r12/r12-after.sh): fin_u15, assoc_odd and main's d11_d12_test pass; probes = R9D's (hs P7 now prints the
+string unquoted inside the vector — main's D12, Clojure's println); VSFDIAG false / true; 1BRC every hash = cfast.
+Cold best of 3, ms (R12 / cfast): v500k 1w 38.3 / 9.5 · v500k 4w 38.4 / 12.4 · m5 1w 149.9 / 80.9 · m5 4w 81.0 / 26.3
+(n=3, medians wide; the pair 21 / R11 table of 9:00 PM ET was best of 7). Not re-run here: eve's conformance on VS.
