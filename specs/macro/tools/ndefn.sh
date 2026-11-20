@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# ndefn.sh <port-module> <ns> (<defn>... [--control <defn>]... | --all) — onedefn.sh for several defns of one kernel port in one
+# ndefn.sh <port-module> <ns> (<defn>... [--control <defn>]... [--nocontrol <defn>]... | --all) — onedefn.sh for several defns of one kernel port in one
 # pass, a NEW defn among them allowed when it is appended after the port's last defn (no function index before it moves).
 # Each named defn is re-encoded K1 by the installed pair's kernel-encode against the port's NEW context. THE CONTROL, per
 # edited defn: its HEAD text re-encoded against the same new context must equal the tree's k1.body — which also shows the
-# index space did not move under it; `--control <defn>` does the same for a defn that was not edited (pick a few, the
+# index space did not move under it; `--control <defn>` does the same for a defn that was not edited (pick a few, the `--nocontrol <defn>`: an edited defn whose base text no longer encodes (a callee's parameters changed) — encoded, no control; NDEFN_BASE=<commit> reads the base from a commit other than HEAD.
 # port's last among them). Then the port's records are written into a scratch root (every other defn's body taken from
 # the tree) and the records that differ beyond their `minter` line are listed: expect the named defns, `module-form`,
 # and ONLY-ONE-SIDE for a new defn. Copy those directories into records/<ns>/, then `records.py check` must read
