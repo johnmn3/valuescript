@@ -36,13 +36,34 @@ matmul.js / brainfuck.js) is the fallback if no historical copy surfaces.
   (npm-link era) and an external bddicken/languages checkout; the bench
   programs themselves are plain `.clj` run through the VS CLI.
 
+## Findings
+
+- **F1 — kostya slab substrate retired (measured).** json.js/primes.js slab
+  modes import `src/vs/core_surface_boot_artifact.mjs` +
+  `core_host_boot_artifact.mjs` (JS-host Eve HAMT surface). Those modules
+  were retired in atom.broker `ba91dce910ea` (2026-10-03, "retire the
+  JS-host modules") and do not exist in present-day VS (no `.mjs` under
+  `src/vs/`). Not a bench bug and not worked around: the restored files
+  load the substrate lazily; slab mode exits 1 printing this blocker.
+  Provenance: valuescript @5e76f093be tree census + atom.broker API
+  history for both files (last live at bb18e8e35088, 2026-09-11).
+- **F2 — VS matmul scaling (measured, local box).** plb2 matmul.vs:
+  n=100 correct in 51.50s (compile-dominated); n=500 did not finish in
+  240s (rc=124) while vanilla JS does 500 in 2.85s. Compile-vs-run split
+  not yet isolated; full-size (1500) runs are venue-owed regardless.
+
 ## Per-bench state
 
-(Updated as benches move. Miniature-first: correctness + timing at reduced
-size locally; full standard sizes are venue-owed where they exceed the
-10-second local rule.)
+Full numbers: `bench/RESULTS-2026-11-20.md`. All numbers are this loaded
+local box (1.5 shared CPUs, load 4–16), compile+run wall for VS.
 
-- languages/hello_world — FIRST RUN IN FLIGHT (cold compile on this box is
-  slow: an earlier attempt was still compiling at 19.6 s wall / 0.42 s user
-  before being stopped; measuring one clean cold run + one warm run).
-- All other benches — NOT YET RUN.
+- languages/hello_world — RUNNING (cold 11m33.9s wall / warm 10.28s, rc=0).
+- languages/fibonacci, loops, levenshtein — RUNNER IN FLIGHT.
+- plb2/nqueen — RUNNING, correct vs JS at 8 (92) and 12 (14200).
+- plb2/matmul — RUNNING at 100 (correct vs JS); 500 NOT COMPLETED (F2).
+- plb2/sudoku, bedcov, auto_bench — RUNNER IN FLIGHT.
+- kostya/base64, brainfuck, matmul(500,1500), primes heap, json typed,
+  json heap — RUNNING, all self-/cross-verified (see RESULTS).
+- kostya/json slab, primes slab — BLOCKED (F1).
+- jolt suite — census pending (scope added 2026-11-20).
+- geomean harness — pending (scope added 2026-11-20).
