@@ -17,7 +17,15 @@
     iv))
 
 (defn iit-sort-copy [a]
-  (.sort a (fn [x y] (- (aget x ST) (aget y ST))))
+  ;; PORT (bench/language-suites-port, 2026-11-20): spring used JS
+  ;; Array.prototype.sort via (.sort a cmp) — present-day VS has no .sort
+  ;; method on arrays (measured: RUN-TRIP "No matching method sort found
+  ;; taking 1 args for class [Ljava.lang.Object;"). Same comparator, core
+  ;; sort over a vector of the elements, written back in place.
+  (let [s (sort (fn [x y] (- (aget x ST) (aget y ST)))
+                (into [] (map (fn [i] (aget a i)) (range (alength a)))))]
+    (dotimes [i (alength a)]
+      (aset a i (nth s i))))
   (let [n (alength a)
         b (make-array n)]
     (dotimes [i n]
