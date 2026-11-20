@@ -100,5 +100,8 @@ local box (1.5 shared CPUs, load 4–16), compile+run wall for VS.
   cohost agreement-gated shape); first full sitting runs on J.
 - Drivers ported: plb2/run.sh, languages/{run,compare,setup}.sh.
 - J sitting: bench/geomean/j-sitting.sh (full sizes + geomean sitting),
-  filed via the job agent 2026-11-20; results collected from
-  ~/bench-sitting-J/ on J when the job lands.
+  filed via the job agent 2026-11-20 — job
+  `20261120T070821-jobagent-language-suites-port-vs-bench-full`, routed to
+  venue j, submitted 02:08 ET (sha256 read-back verified in ~/j-queue on
+  J). Results land in ~/bench-sitting-J/ on J; the lane collects and
+  banks them, labelled box=j.
