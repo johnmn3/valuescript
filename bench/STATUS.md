@@ -51,6 +51,27 @@ matmul.js / brainfuck.js) is the fallback if no historical copy surfaces.
   n=100 correct in 51.50s (compile-dominated); n=500 did not finish in
   240s (rc=124) while vanilla JS does 500 in 2.85s. Compile-vs-run split
   not yet isolated; full-size (1500) runs are venue-owed regardless.
+- **F3 — VS DEFECT (measured, reproduced at miniature): nested `#()`
+  anonymous-fn literals break.** `#( ... #(* % %) ... )` throws
+  `clojure.lang.ArityException "Wrong number of args (0) passed to a fn"`.
+  Repro at the pin (valuescript @5e76f093be + lane, wasmtime 45.0.1):
+  auto_bench.vs bench 2 dies with this throw (bench 1, no nesting, runs;
+  benches 3–4 nest too, bench 5 doesn't but is unreachable). Miniature
+  repro: bench-2 pipelines wrapped in `#(...)` with nested `#(* % %)`
+  fail at n=100 in ALL THREE modes (plain ->> included — not a
+  transducer issue); the same pipelines un-nested pass (1540), and with
+  the inner fn spelled `(fn [x] (* x x))` pass (1540). Discriminator =
+  the nested `#()` literal itself. NOT worked around in bench code:
+  auto_bench is left as written and carries this finding.
+- **F4 — bedcov splitmix32 rode JS int32 coercions (bench bug, fixed).**
+  The spring body's `(+ a 0x9e3779b9)` / `unchecked-multiply-int` relied
+  on JS-host `| 0` / Math.imul wrapping; under VS 64-bit long semantics
+  the stream diverged (coverage 235219 vs JS 245283 at n=1000, measured).
+  Fixed in the bench: values kept as unsigned 32-bit longs (mask after
+  add/multiply). VS core `sort` was separately verified correct AND
+  stable at the pin (miniature), so the .sort→core-sort port stands;
+  the RNG port's value check (expect 245283 at n=1000) is J-owed (local
+  re-run timed out under load, rc=124 — inconclusive, not a failure).
 
 ## Per-bench state
 
@@ -58,12 +79,26 @@ Full numbers: `bench/RESULTS-2026-11-20.md`. All numbers are this loaded
 local box (1.5 shared CPUs, load 4–16), compile+run wall for VS.
 
 - languages/hello_world — RUNNING (cold 11m33.9s wall / warm 10.28s, rc=0).
-- languages/fibonacci, loops, levenshtein — RUNNER IN FLIGHT.
+- languages/fibonacci, loops, levenshtein — local runs INCONCLUSIVE
+  (240s timeouts under load 10–17, compile starved — not bench verdicts);
+  settled by the J sitting (filed 2026-11-20).
 - plb2/nqueen — RUNNING, correct vs JS at 8 (92) and 12 (14200).
 - plb2/matmul — RUNNING at 100 (correct vs JS); 500 NOT COMPLETED (F2).
-- plb2/sudoku, bedcov, auto_bench — RUNNER IN FLIGHT.
+- plb2/sudoku — RUNNING, PORTED (.join→str/join): output md5 identical to
+  the JS reference at n=1 (b8917893…, 40 lines, rc=0).
+- plb2/bedcov — PORTED (.sort→core sort; splitmix32 int32 discipline F4):
+  runs rc=0; value check J-owed (see F4).
+- plb2/auto_bench — PARTIAL: bench 1 RUNNING (all 3 modes agree,
+  2500000000); benches 2–4 BLOCKED by VS defect F3; bench 5 unreachable.
 - kostya/base64, brainfuck, matmul(500,1500), primes heap, json typed,
   json heap — RUNNING, all self-/cross-verified (see RESULTS).
 - kostya/json slab, primes slab — BLOCKED (F1).
-- jolt suite — census pending (scope added 2026-11-20).
-- geomean harness — pending (scope added 2026-11-20).
+- jolt suite — IMPORTED (61 benches @ jolt f4e82fc8, -main entry port);
+  hello RUNNING (rc=0); fib local run inconclusive (load timeout);
+  the full set is settled by the J sitting.
+- geomean harness — BUILT (bench/geomean/: registry + sitting + report,
+  cohost agreement-gated shape); first full sitting runs on J.
+- Drivers ported: plb2/run.sh, languages/{run,compare,setup}.sh.
+- J sitting: bench/geomean/j-sitting.sh (full sizes + geomean sitting),
+  filed via the job agent 2026-11-20; results collected from
+  ~/bench-sitting-J/ on J when the job lands.

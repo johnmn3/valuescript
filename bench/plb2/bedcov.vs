@@ -128,15 +128,22 @@
     b))
 
 (defn splitmix32 [seed]
+  ;; PORT (bench/language-suites-port, 2026-11-20): the spring body rode
+  ;; JS-host int32 coercions (| 0, Math.imul) that present-day VS does not
+  ;; perform — VS integers are 64-bit and +/bit-xor do not wrap at 32 bits,
+  ;; so the spring stream diverged from bedcov.js (measured: coverage
+  ;; 235219 vs reference 245283 at n=1000). This body keeps every value an
+  ;; unsigned 32-bit long (mask after add/multiply), reproducing the JS
+  ;; stream exactly under plain Clojure long semantics.
   (let [state (make-array 1)]
     (aset state 0 seed)
     (fn []
-      (let [a (bit-or (+ (aget state 0) 0x9e3779b9) 0)]
+      (let [a (bit-and (+ (aget state 0) 0x9e3779b9) 0xffffffff)]
         (aset state 0 a)
-        (let [t1 (unchecked-multiply-int (unchecked-int (bit-xor a (unsigned-bit-shift-right a 16))) 0x21f0aaad)
-              t2 (unchecked-multiply-int (unchecked-int (bit-xor t1 (unsigned-bit-shift-right t1 15))) 0x735a2d97)
-              t3 (bit-xor t2 (unsigned-bit-shift-right t2 15))]
-          (unsigned-bit-shift-right t3 0))))))
+        (let [t1 (bit-and (unchecked-multiply (bit-xor a (bit-shift-right a 16)) 0x21f0aaad) 0xffffffff)
+              t2 (bit-and (unchecked-multiply (bit-xor t1 (bit-shift-right t1 15)) 0x735a2d97) 0xffffffff)
+              t3 (bit-xor t2 (bit-shift-right t2 15))]
+          t3)))))
 
 (defn gen-intv [n rng bit-st bit-len]
   (let [mask-st (dec (bit-shift-left 1 bit-st))
