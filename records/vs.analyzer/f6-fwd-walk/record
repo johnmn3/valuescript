@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/f6-fwd-walk
 source src/vs/analyzer.vs
 span sha256:ab1e56281ef749bde9e6256e4aa5dbe8a4fe01a53605f4f8257de268eb0d7690 2032
-order 593
-module fn fn.wasm sha256:e0b10cd098ecc0160a100bf535e9626fc1c07feb0cc93c68ce68e9c78052a39e 5726 kind=1
+order 597
+module fn fn.wasm sha256:8a17cc56df35312650311f02b3e5dfff1e7a464edf275d9b77b9250761fbd322 5738 kind=1
 leaf fn 0 "vs.analyzer/f1-qname"
 leaf fn 1 "/"
 leaf fn 2 "str"
@@ -27,4 +27,4 @@ leaf fn 19 "vs.analyzer/form-set?"
 inline vs.analyzer/f1-emit-names-ok?
 inline vs.analyzer/f1-local?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

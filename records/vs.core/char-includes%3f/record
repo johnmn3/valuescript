@@ -1,11 +1,10 @@
 vs-record 1
 name vs.core/char-includes?
-source src/vs/core.vs
-span sha256:f00cbaa903b20f62c31ab2da860a3e403e01f563e6c4d8d97d5ef09b80a5ad2a 113
-order 2299
+source src/vs/analyzer.vs
+order 1000616
 module fn fn.wasm sha256:18f3bc119ca6f31bdc55a563294be7828e80800b1fc2f454d83c6a52098e53b0 533 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-str-find"
 leaf fn 2 "vs.core/rt-nil?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

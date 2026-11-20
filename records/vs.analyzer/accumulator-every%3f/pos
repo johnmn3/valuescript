@@ -1,24 +1,16 @@
 == fn
 vs-pos 1 relative
-372 2 -60 14 -60 44
-374 0 0 0 0 0
-376 2 -59 14 -56 41
-388 2 -61 3 -38 83
-398 2 -59 14 -56 41
-404 2 -55 5 -38 82
-429 2 -59 14 -56 41
-436 2 2 11 2 32 vs.analyzer/accumulator-count
+376 2 2 11 2 32 vs.analyzer/accumulator-count
 605 2 2 3 6 16
-607 2 -49 66 -49 84 vs.analyzer/wit-parse-node
+607 2 3 5 6 15
 618 2 4 11 4 18
 624 2 4 7 6 14
-626 2 -3 5 0 14
+626 2 5 13 5 31
 628 2 5 16 5 30
-709 2 -3 5 0 14
-791 2 -38 15 -38 78 vs.analyzer/wit-error
+709 2 5 13 5 31
+791 2 5 9 5 54
 793 2 5 39 5 46
-799 2 -57 36 -57 54 vs.analyzer/wit-parse-node
-810 2 -38 15 -38 78 vs.analyzer/wit-error
+799 2 5 9 5 54
 820 2 4 7 6 14
-830 2 -49 66 -49 84 vs.analyzer/wit-parse-node
+830 2 3 5 6 15
 831 0 0 0 0 0

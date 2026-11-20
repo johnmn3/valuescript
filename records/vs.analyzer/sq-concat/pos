@@ -6,11 +6,10 @@ vs-pos 1 relative
 388 2 3 29 3 89 vs.analyzer/accumulator-1
 406 2 3 16 3 144 vs.analyzer/mx-acc-onto
 408 2 3 101 3 125
-423 2 3 90 3 126
+423 2 -1 62 -1 146 vs.analyzer/accumulator-2
 430 2 3 16 3 144 vs.analyzer/mx-acc-onto
-432 2 3 129 3 143
+432 2 -5 7 0 11
 518 2 3 16 3 144 vs.analyzer/mx-acc-onto
-520 2 -6 5 0 12
 687 2 3 5 3 145
 694 2 2 14 3 146 vs.analyzer/accumulator-2
 721 2 2 3 3 147

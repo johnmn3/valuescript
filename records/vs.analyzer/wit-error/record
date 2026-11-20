@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-error
 source src/vs/analyzer.vs
 span sha256:3dcc057cf5b96ec8d3af9e9c0f6046bd40d47b0084c1def7963c3e2c2fd0fbfb 138
-order 881
+order 885
 module fn fn.wasm sha256:7884e889c177c4b7ddd5b4e5c471dda4486c265caced03225c9ecf9860713a9c 563 kind=1
 leaf fn 0 "WIT parse error at "
 leaf fn 1 ":"
@@ -14,4 +14,4 @@ inline vs.analyzer/vs-compile-error!
 inline vs.analyzer/wit-token-col
 inline vs.analyzer/wit-token-line
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

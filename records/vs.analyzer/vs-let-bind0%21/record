@@ -3,7 +3,7 @@ name vs.analyzer/vs-let-bind0!
 source src/vs/analyzer.vs
 span sha256:ce3f3084a51776e6c1d53f662a8dfe89a4ba745d9ca9fb64076c62c331094543 2682
 order 39
-module fn fn.wasm sha256:ac8e054023f607999acf66823282b9862f189ed44e78ac6faaf6376647efbbe6 1764 kind=1
+module fn fn.wasm sha256:eee37768b6bd277857ecff151f77be5d50e674cd5263fcd0c664be676671a2d0 1764 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/vs-child-opts"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.analyzer/scope-bind"
 leaf fn 5 "vs.analyzer/reader-accum-push"
 leaf fn 6 "vs.analyzer/expand-destructure"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

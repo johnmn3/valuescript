@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-seqpos?
 source src/vs/analyzer.vs
 span sha256:fdefe0ae45984d84ac7aca0e1babc3677b59b9b7cfca4e32394d9d7f98e288f4 859
-order 392
+order 396
 module fn fn.wasm sha256:02abbd3c4f3cb3e28c47b19c01336eb82a81c9f68f372d77e5db28dfa08cc1ba 3552 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/f6-walk-ns"
@@ -19,4 +19,4 @@ leaf fn 11 "vs.analyzer/f6-direct-seqpos?"
 inline vs.analyzer/f6-direct-is-sym?
 inline vs.analyzer/f6-direct-seqpos-kids?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

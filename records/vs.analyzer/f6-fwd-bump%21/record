@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/f6-fwd-bump!
 source src/vs/analyzer.vs
 span sha256:3abed2e62d3b44e4bf7ee0d5cbaafb375d6ea03d28680ffe15751236a7b99790 875
-order 588
-module fn fn.wasm sha256:a377f48988828d9f034c00d49700dd107e68523b781cdcb5597da3c29e2f0216 1919 kind=1
+order 592
+module fn fn.wasm sha256:baf69deafb6c7be56ceea8863a9c5f6d44b93c3956637e46dcdafaec0aa32018 1978 kind=1
 leaf fn 0 "vs.analyzer/f6-fwd-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -17,4 +17,4 @@ leaf fn 9 "vs.analyzer/reader-accum-push"
 leaf fn 10 "vs.analyzer/make-list"
 leaf fn 11 "reset!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

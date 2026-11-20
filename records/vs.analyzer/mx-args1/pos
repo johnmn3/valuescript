@@ -1,5 +1,6 @@
 == fn
 vs-pos 1 relative
+321 2 -5 81 -5 126
 325 2 1 31 1 48 vs.analyzer/accumulator-1
 341 2 1 20 1 49
 348 0 0 0 0 0

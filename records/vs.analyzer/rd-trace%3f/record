@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-trace?
 source src/vs/analyzer.vs
 span sha256:4459c119a4fe880470b1ad2fca8b41773fb8a2f57aa2eae1a7f5aec2dcb232da 191
-order 436
+order 440
 module fn fn.wasm sha256:48c959f7667504c9f4ed0917ddf246cc4f3245a205fdee0887eabe39958b0ee8 692 kind=1
 leaf fn 0 "vs.analyzer/rd-trace-mode"
 leaf fn 1 "lookup-value"
@@ -13,4 +13,4 @@ leaf fn 5 "System/getenv"
 leaf fn 6 "1"
 leaf fn 7 "reset!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

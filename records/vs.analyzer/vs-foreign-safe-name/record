@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-foreign-safe-name
 source src/vs/analyzer.vs
 span sha256:a2a03a5633e86a47d571c3244ce10e139e543a204a7c34f126976f75fb465180 467
-order 736
-module fn fn.wasm sha256:dc8e00dee3f11d97f40a3ca554d8c3f0a162b94b9b1d81cd6b40b52132eed453 2380 kind=1
+order 740
+module fn fn.wasm sha256:faf8c6b2cc2b48d75fc24fc6dbf07611749bfc5321a3e7b44604bc54e53afda5 2380 kind=1
 leaf fn 0 "vs.reader/make-reader"
 leaf fn 1 ""
 leaf fn 2 "vs.reader/cursor-peek-byte"
@@ -15,4 +15,4 @@ leaf fn 7 "_"
 leaf fn 8 "str"
 inline vs.analyzer/wm-cursor
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

@@ -2,9 +2,9 @@ vs-record 1
 name vs.analyzer/f6-direct-l3
 source src/vs/analyzer.vs
 span sha256:e491ad7c1db63903f3a7cff7b4ca638de9b316829b2efa8cb854ad40f03a5e46 61
-order 353
+order 357
 module fn fn.wasm sha256:10f27f67cce5ad25cede011871d69d8454d7eae22dc7a7dfb7c78098a0510c5f 391 kind=1
 leaf fn 0 "vs.analyzer/accumulator-3"
 leaf fn 1 "vs.analyzer/make-list"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

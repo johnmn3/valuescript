@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-lay-place
 source src/vs/analyzer.vs
 span sha256:8c2c9b1f2fd6656308c936fe547fb8ddda8bec76737777198215a47a288d7193 829
-order 796
-module fn fn.wasm sha256:4e34860b93acd7bc5d7dde2d956cdcce8af8ecf1c0cf30edc8b434c95a4bfe64 2749 kind=1
+order 800
+module fn fn.wasm sha256:2a87974197a1d0a2c8ffcc047068abc7abf798cd446b8ad70fd6afb0ac0ee822 2749 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
@@ -20,4 +20,4 @@ leaf fn 12 "vs.reader/reader-error!"
 leaf fn 13 "vs.analyzer/accumulator-2"
 inline vs.analyzer/vs-compile-error!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

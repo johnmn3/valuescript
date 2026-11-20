@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/f6-fwd-note-form!
 source src/vs/analyzer.vs
 span sha256:bfa86d8688a88dd31a060069e868b52d4baa7e5a06acda1aa5e3b9fee73b9299 1905
-order 594
-module fn fn.wasm sha256:c52f9aa740c3add00f4d8e6825ed78de79e9f8c3bb2d277824ee8146dddbac0e 4571 kind=1
+order 598
+module fn fn.wasm sha256:aa409371c19c98038ab27fbaac7427825953aa4b7713c0b3bfa9195b6213b154 4571 kind=1
 leaf fn 0 "vs.analyzer/f6-fwd-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -42,4 +42,4 @@ inline vs.analyzer/f1-locals0
 inline vs.analyzer/f6-fwd-forms-put!
 inline vs.analyzer/f6-fwd-on?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/expand-with-shape
 source src/vs/analyzer.vs
 span sha256:b06dad404c2727caa394e75b77949c77d7dff2a4013ef85e684db92c31c099fa 1295
-order 804
-module fn fn.wasm sha256:fe1216c2588580e0ce8a87780239b0189c716d71326cb17d8ddfab4d16bd9b97 1494 kind=1
+order 808
+module fn fn.wasm sha256:96a128594f5fcd074ef8697e58b39eb1850c325107061c3f28b132d6e0950b9f 1540 kind=1
 leaf fn 0 "vs.analyzer/arity-shape-param-names"
 leaf fn 1 "vs.analyzer/arity-shape-fixed-count"
 leaf fn 2 "vs.analyzer/arity-shape-rest-param"
@@ -18,4 +18,4 @@ leaf fn 10 "vs.analyzer/make-list"
 leaf fn 11 "vs.analyzer/arity-shape-body"
 leaf fn 12 "vs.analyzer/vs-expand-template"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

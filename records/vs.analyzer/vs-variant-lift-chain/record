@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-variant-lift-chain
 source src/vs/analyzer.vs
 span sha256:f27ab20388ef1ba412bd81d7d10873c701dba3fa4874a32f2bf6e41e4d88be05 1463
-order 671
-module fn fn.wasm sha256:3919b3d652a041f8444caac20c186f0f91b61d1f10e54842096999862badf00a 2146 kind=1
+order 675
+module fn fn.wasm sha256:dab1b6fdd277a4abcff2fe02590f383b075bbcd6e88dcec7cce4af091f7ec881 2146 kind=1
 leaf fn 0 "vs.analyzer/wit-cases"
 leaf fn 1 "form-count"
 leaf fn 2 "throw"
@@ -33,4 +33,4 @@ leaf fn 25 "if"
 leaf fn 26 "="
 inline vs.analyzer/vs-kw
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

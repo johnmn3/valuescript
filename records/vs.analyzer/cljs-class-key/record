@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-class-key
 source src/vs/analyzer.vs
 span sha256:1baec9b760006fc1b3b0daf0a737ee637c296c5724a7b6816f0dc0b80227530b 421
-order 988
+order 992
 module fn fn.wasm sha256:63fc223b54f6686d6442d6e1ba20da43162e6644a196af105bf698418862177e 1535 kind=1
 leaf fn 0 "vs.analyzer/cljs-dialect"
 leaf fn 1 "lookup-value"
@@ -21,4 +21,4 @@ leaf fn 13 "str"
 leaf fn 14 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/cljs-lowering?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

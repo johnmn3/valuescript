@@ -1,55 +1,58 @@
 vs-record 1
 name vs.analyzer/f6-fwd-discharge!
 source src/vs/analyzer.vs
-span sha256:365161c6ec76dd1360c82e81ee9b515c16dfeac75cafdc3fab584dc773dcba87 4379
-order 591
-module fn fn.wasm sha256:3b9f929c1241771318f0cba559dac60b428567bea1beb5c780303cb0b88143a3 16077 kind=1
-module clo-a99134523117f14b clo-a99134523117f14b.wasm sha256:5f674523bcf3f89add50d66d0661151df701936d0570bdd6ae7f2af4ad8514e8 839 kind=1 cid=clo-a99134523117f14b capc=1 argc=1
+span sha256:c3ce37b95fed8154621a94a07bd1e3ac61d79c5c57250c25d2dc8fffded69b8a 4379
+order 595
+module fn fn.wasm sha256:118015f9392b743047b0362374e77bcbd87f6b0c22df7be6e644e9c500b92424 17193 kind=1
+module clo-e2307ac8f8c4bfa2 clo-e2307ac8f8c4bfa2.wasm sha256:5f674523bcf3f89add50d66d0661151df701936d0570bdd6ae7f2af4ad8514e8 839 kind=1 cid=clo-e2307ac8f8c4bfa2 capc=1 argc=1
 leaf fn 0 "vs.analyzer/f6-fwd-unit"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/f6-fwd-table"
 leaf fn 4 "form-count"
 leaf fn 5 "js-nth"
-leaf fn 6 "identity"
-leaf fn 7 "def"
-leaf fn 8 "values-equal"
-leaf fn 9 "defn"
-leaf fn 10 "rebind"
-leaf fn 11 "fold"
-leaf fn 12 "greater-than"
-leaf fn 13 "read"
-leaf fn 14 "vs.analyzer/f6-fwd-verdicts"
-leaf fn 15 "vs.analyzer/reader-accum-new"
-leaf fn 16 "vs.analyzer/reader-accum-push"
-leaf fn 17 "vs.analyzer/make-list"
-leaf fn 18 "reset!"
-leaf fn 19 "vs.analyzer/f6-fwd-mode"
-leaf fn 20 "VS_F6_FWD"
-leaf fn 21 "System/getenv"
-leaf fn 22 "0"
-leaf fn 23 "why"
-leaf fn 24 "F6-FWD"
-leaf fn 25 "println"
-leaf fn 26 "vs.analyzer/f6-fwd-unprove!"
-leaf fn 27 "vs.analyzer/f6-fwd-forms"
-leaf fn 28 "clo-a99134523117f14b"
+leaf fn 6 "def"
+leaf fn 7 "values-equal"
+leaf fn 8 "defn"
+leaf fn 9 "rebind"
+leaf fn 10 "fold"
+leaf fn 11 "greater-than"
+leaf fn 12 "read"
+leaf fn 13 "vs.analyzer/f6-fwd-verdicts"
+leaf fn 14 "vs.analyzer/reader-accum-new"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "vs.analyzer/make-list"
+leaf fn 17 "reset!"
+leaf fn 18 "vs.analyzer/f6-fwd-mode"
+leaf fn 19 "VS_F6_FWD"
+leaf fn 20 "System/getenv"
+leaf fn 21 "0"
+leaf fn 22 "why"
+leaf fn 23 "F6-FWD"
+leaf fn 24 "println"
+leaf fn 25 "vs.analyzer/f6-fwd-unprove!"
+leaf fn 26 "vs.analyzer/f6-fwd-forms"
+leaf fn 27 "identity"
+leaf fn 28 "clo-e2307ac8f8c4bfa2"
 leaf fn 29 "split-lines"
 leaf fn 30 "/"
 leaf fn 31 "str"
 leaf fn 32 "vs.analyzer/f6-fwd-count-sym"
 leaf fn 33 "slurp"
 leaf fn 34 "clojure.core"
-leaf fn 35 "vs.analyzer/f6-fwd-chains"
-leaf fn 36 "vs.analyzer/accumulator-2"
-leaf fn 37 "vs.analyzer/make-vector"
-leaf clo-a99134523117f14b 0 "form-count"
-leaf clo-a99134523117f14b 1 "js-nth"
-leaf clo-a99134523117f14b 2 "values-equal"
+leaf fn 35 "cljs.core"
+leaf fn 36 "cohost.core"
+leaf fn 37 "vs.analyzer/f6-fwd-chains"
+leaf fn 38 "vs.analyzer/accumulator-2"
+leaf fn 39 "vs.analyzer/make-vector"
+leaf clo-e2307ac8f8c4bfa2 0 "form-count"
+leaf clo-e2307ac8f8c4bfa2 1 "js-nth"
+leaf clo-e2307ac8f8c4bfa2 2 "values-equal"
 inline vs.analyzer/f1-acc-from
+inline vs.analyzer/f1-core-ns-name?
 inline vs.analyzer/f6-fwd-count
 inline vs.analyzer/f6-fwd-forms-get
 inline vs.analyzer/f6-fwd-head-name?
 inline vs.analyzer/f6-fwd-read
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-analyze
 source src/vs/analyzer.vs
 span sha256:8118bed16624fab11260a1293a6f72613cd104630cae2a52b6defefc8470a427 1644
-order 598
-module fn fn.wasm sha256:112cb3e2945b9401ec41c2e2ada677947a7e1b551dc3abc1c1f5fde7adc45c58 7328 kind=1
+order 602
+module fn fn.wasm sha256:ab2e603bbdbf1457079efce96d39ef663e7733cfc0b2d3c4f7a97e41fe45520b 7328 kind=1
 leaf fn 0 "vs.analyzer/lit-meta-wrap"
 leaf fn 1 "vs.analyzer/vs-analyze-literal"
 leaf fn 2 "vs.analyzer/vs-analyze"
@@ -37,4 +37,4 @@ inline vs.analyzer/vs-analyze-set
 inline vs.analyzer/vs-unported-throw
 inline vs.analyzer/vs-with-loc
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

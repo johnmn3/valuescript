@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-wit-export-name
 source src/vs/analyzer.vs
 span sha256:f90af2963826cfcbc21c03c0a5afaa153bb70e1d74840aead7857df8f21187b5 555
-order 764
-module fn fn.wasm sha256:f3f93e80ff6cdf8f887646231c84e7bfdb212f33924fc4f93f914859fd2f0912 3880 kind=1
+order 768
+module fn fn.wasm sha256:9d52098147a08efa6bdd5efdcf11f1154082ab3f0fead5d874028aaefb485aca 3880 kind=1
 leaf fn 0 "@"
 leaf fn 1 "identity"
 leaf fn 2 "subs"
@@ -18,4 +18,4 @@ leaf fn 10 "values-equal"
 inline vs.analyzer/vs-str-index
 inline vs.analyzer/wm-export-of
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

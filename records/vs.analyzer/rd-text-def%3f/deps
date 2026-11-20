@@ -9,6 +9,7 @@ reader-symbol-ns
 reader-symbol?
 vs.analyzer-scope/nsc-defs-has?
 vs.analyzer-scope/nsc-resolve
+vs.analyzer/f1-core-ns?
 vs.analyzer/java-lowering?
 vs.analyzer/rd-def-head?
 vs.analyzer/scope-local

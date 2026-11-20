@@ -2,12 +2,12 @@ vs-record 1
 name vs.analyzer/cljs-var-name
 source src/vs/analyzer.vs
 span sha256:b0b4935f4f7e0988c3564b415be149855b568bc63f174879023537f1d0b2beac 323
-order 1010
-module fn fn.wasm sha256:d68a6eb61c4a89cd484cd9f1d3cada42c2c3545743cc2e87fae955e0e00efade 900 kind=1
+order 1014
+module fn fn.wasm sha256:864da2ad1bd9bcff9462b2b50042dbb4352ff5d3f242e793465c8855ed5ed6aa 900 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
 leaf fn 2 "/"
 leaf fn 3 "str"
 leaf fn 4 "vs.analyzer-scope/nsc-resolve-alias"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

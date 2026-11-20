@@ -2,12 +2,12 @@ vs-record 1
 name vs.analyzer/agg-macro-heads-into
 source src/vs/analyzer.vs
 span sha256:9a1f9b3f8547942e71ad5024a3cfd94fa679d221a454f83362d256a211fb5f46 808
-order 332
-module fn fn.wasm sha256:b86b3caa60ed2b0778857096c0c67bfc3374d33dbdad9b4a6f967dc0d59905e0 1853 kind=1
+order 336
+module fn fn.wasm sha256:f23eb0579970b6e4e408add10cbd6b46f6feed241364acd590bc5807501150ae 1864 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/mx-macro-for-head"
 leaf fn 3 "vs.analyzer/reader-accum-push"
 leaf fn 4 "vs.analyzer/agg-macro-heads-into"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

@@ -1,10 +1,9 @@
 vs-record 1
 name vs.core/num-rational?
-source src/vs/core.vs
-span sha256:c46895fde9532c21d0aa80b6f21593f3121c215ebf63ff495fa9abdc8fa792f7 80
-order 454
+source src/vs/analyzer.vs
+order 1000822
 module fn fn.wasm sha256:6b7057380279c456d18d25f16ecf289337a5a93bf97c18cb4fff8074bb1d09e9 518 kind=1
 leaf fn 0 "vs.core/rt-nkind"
 leaf fn 1 "values-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

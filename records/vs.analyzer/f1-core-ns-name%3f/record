@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/f1-core-ns-name?
+source src/vs/analyzer.vs
+span sha256:fa8f903c66a41fc7c3c30669a726dde05e938bbb243626321fb508c13c48e507 91
+order 242
+module fn fn.wasm sha256:b7543ebce48806ddb7f9af073712daeaa58d24e7dfb13ec64c76519d241d6a1d 595 kind=1
+leaf fn 0 "clojure.core"
+leaf fn 1 "values-equal"
+leaf fn 2 "cljs.core"
+leaf fn 3 "cohost.core"
+layout value
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

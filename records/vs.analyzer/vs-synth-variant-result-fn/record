@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-synth-variant-result-fn
 source src/vs/analyzer.vs
 span sha256:9e85cb50f076aadddf6313813770a850aac5460079656f13e71434e530e6114d 2745
-order 668
-module fn fn.wasm sha256:572cd7d42e23712704e8bfb0f45b52d6212dc4872eee8dd732fe2b3cc057f845 2907 kind=1
+order 672
+module fn fn.wasm sha256:68ae20785afe8f4d561759907147fad831981388547034749a4f3df002017030 3021 kind=1
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -49,4 +49,4 @@ leaf fn 41 "="
 leaf fn 42 "defn"
 inline vs.analyzer/vs-kw
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/java-static-name
 source src/vs/analyzer.vs
 span sha256:b0ab91396d6854119b9df1bd28cedbad0dfa8c76cf816bde1bdae9604212368a 483
-order 929
-module fn fn.wasm sha256:6682dcd04d7609e7941ee8c00ef6f1b8f566f5b2c7c32cd8453aeeed88fa504e 1745 kind=1
+order 933
+module fn fn.wasm sha256:2b8c2e62630eb88c683bc4ef054ebb4c537668861bc28875a4ce7a0df4f143ba 1745 kind=1
 leaf fn 0 "/"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
 leaf fn 2 "vs."
@@ -17,4 +17,4 @@ leaf fn 9 "forName"
 leaf fn 10 "vs.interop/for-name"
 inline vs.analyzer/java-lowering?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-def-loads-now!
 source src/vs/analyzer.vs
 span sha256:d3b8507b6d80be1c8f4cda22db9db663e8b5d8e72612d82b234134a6425b6c38 281
-order 1083
+order 1087
 module fn fn.wasm sha256:ef2286001934660aa923eb71cc998e1ae0493d7e336cd8dca72ea345da4e8cb6 1124 kind=1
 leaf fn 0 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 1 "vs.analyzer/meta-form-macro?"
@@ -15,4 +15,4 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "reset!"
 inline vs.analyzer/mx-var-flag?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

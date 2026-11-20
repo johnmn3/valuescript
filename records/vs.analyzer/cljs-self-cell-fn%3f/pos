@@ -1,8 +1,10 @@
 == fn
 vs-pos 1 relative
-348 2 -2 5 0 57 cond
+348 2 2 11 2 28
 434 2 2 8 2 31
 447 2 2 3 5 34 and
+449 2 1 1 5 35 defn
+531 2 2 3 5 34 and
 533 2 3 24 3 41
 568 2 3 8 3 42
 584 2 3 24 3 41
@@ -14,10 +16,6 @@ vs-pos 1 relative
 716 2 2 3 5 34 and
 802 2 4 8 4 32
 811 2 2 3 5 34 and
-897 2 2 3 5 34 vs.analyzer/cljs-scope-in-fn?
-920 2 -11 9 -11 28
-1072 2 -8 9 -5 17
-1206 2 -11 9 -11 28
-1207 2 2 3 5 34 vs.analyzer/cljs-scope-in-fn?
+897 2 5 8 5 33 vs.analyzer/cljs-scope-in-fn?
 1208 2 2 3 5 34 and
 1220 0 0 0 0 0

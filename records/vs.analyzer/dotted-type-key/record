@@ -3,7 +3,7 @@ name vs.analyzer/dotted-type-key
 source src/vs/analyzer.vs
 span sha256:1a960c02dafab8e4a91b584f023fd487fae2e991e455bd315411aa7da59e3bb9 413
 order 171
-module fn fn.wasm sha256:58204a1a7b89c7c4f17223c5513bda2efd42fc436b48e47982a85e8e587bd72c 1257 kind=1
+module fn fn.wasm sha256:1d16b8ba08d727cc931a6b28982baad16e8eb74b987e55992e14a02fb3bd3c4e 1257 kind=1
 leaf fn 0 "subs"
 leaf fn 1 "."
 leaf fn 2 "values-equal"
@@ -14,4 +14,4 @@ leaf fn 6 "vs.analyzer/underscores-to-dashes"
 leaf fn 7 "/"
 leaf fn 8 "str"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

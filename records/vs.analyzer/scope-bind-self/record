@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/scope-bind-self
 source src/vs/analyzer.vs
 span sha256:d53d3be21154b80fd2bf2ecf68e79f354410e50647edfdc4f455d286166c18d5 98
-order 692
+order 696
 module fn fn.wasm sha256:9e57e29a58174fb53aac3f3f249d736573afb889ecf5b00a104c0eedac42018a 385 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-bind-self!"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
