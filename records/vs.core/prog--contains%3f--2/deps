@@ -1,11 +1,8 @@
 <
 =
-<<<<<<< HEAD
 vs.core/flat-map-contains?
 vs.core/flat-map?
-=======
 vs.core/prog-h-iface-method
->>>>>>> origin/main
 vs.core/prog-h-throwable
 vs.core/rt-call2
 vs.core/rt-int

@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/col-parts
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:14def652460674a0151332b38d2bbfc748d87e1328befab329472c5a9e10c61b 187
-module meta meta.wasm sha256:bda49b3524884f716a7c22cd3ed9ef4760a42567aacd2a17cda9def26d2c0946 816 kind=0
-module fn fn.wasm sha256:8a90e706a671bbdfc5c3c38273bf067c214633d45e95f58a8eb31a661cc4d522 1542 kind=1 arity=66
+module meta meta.wasm sha256:0108ae05eed86b8d6acf4cac7f4b116e9307725f2bc1702916b604559070d48d 943 kind=0
+module fn fn.wasm sha256:8d9865827cfbd5495066bf4fe5dce1ed270ae354dcfa7b32670bf84306a519e5 1881 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/col-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,14 +16,18 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "COL (0x23): [n varint][column]. The parsed column."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x02:private"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Ctx"
 leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01off"
+leaf meta 17 "\x01long"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "\x02:vs-lay--1075100881"
+leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
 leaf fn 3 "\x02:b"
 leaf fn 4 "vs.core/rt-field"
@@ -34,4 +38,4 @@ leaf fn 8 "\x02:wide?"
 leaf fn 9 "eve.flat.chunk/parse-column"
 leaf fn 10 "vs.core/num-long"
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

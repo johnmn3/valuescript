@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-spread
 source src/vs/wasm/backend.vs
 span sha256:c11442219c23a3aff97069e0daf9da29d21306118bb6129edaca0f580cb88c9e 2867
+order 268
 module fn fn.wasm sha256:47ab7ae97ad916f87f9d90c4612abe1f918eb79074ba35bf81fd2ef5d481fbce 3198 kind=1
 leaf fn 0 "vs.jit-wasm/w5-spread-off"
 leaf fn 1 "vs.compiler-utils/dsl-list0"
@@ -45,4 +46,4 @@ inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

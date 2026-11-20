@@ -3,7 +3,7 @@ name eve.thread-host/receive!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:ae93c1a613c86ca72d0196ebab65d192c613eb5de55a02478c1892fb601f1b07 1242
 module meta meta.wasm sha256:7d126d78591ecd0b06f10a2c8172721c378052aa136ea106dc63017fc5b901cc 645 kind=0
-module fn fn.wasm sha256:91e26f28c2f4f7a7d0232123d6e26a7f9b5554c0da4e49949af86f907319f381 7284 kind=1 arity=65
+module fn fn.wasm sha256:006d6141197ad4e05dd9c8a37b7c02d4bf9d508ec59a1fa2cf2b2f3b52e21006 7284 kind=1 arity=65
 leaf meta 0 "eve.thread-host/receive!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -64,4 +64,4 @@ inline eve.thread-host/mesh?
 inline eve.thread-host/now-ms
 inline eve.thread-host/self
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

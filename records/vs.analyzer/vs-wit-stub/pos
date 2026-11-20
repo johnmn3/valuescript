@@ -5,17 +5,6 @@ vs-pos 1 relative
 432 2 -12 40 -12 110
 467 2 3 42 3 65
 479 2 4 55 4 80
-<<<<<<< HEAD
-491 2 5 67 5 81
-526 2 -4 5 -4 19
-542 2 5 67 5 81
-577 2 -4 5 -4 19
-580 2 5 42 6 119
-604 2 7 54 7 72
-611 2 7 42 7 73 vs.analyzer/reader-map
-622 2 -2 31 -2 64 vs.analyzer/vs-foreign-lower-items
-629 2 -2 19 -2 65 vs.analyzer/reader-map
-=======
 491 2 -15 5 -7 59 cond
 526 2 5 47 5 82
 542 2 -15 5 -7 59 cond
@@ -25,7 +14,6 @@ vs-pos 1 relative
 611 2 7 42 7 73 vs.analyzer/reader-map
 622 2 4 40 7 74
 629 2 4 29 7 75
->>>>>>> origin/main
 636 2 3 27 7 76
 643 2 3 16 7 77
 650 2 2 14 7 78

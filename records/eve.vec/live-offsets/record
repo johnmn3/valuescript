@@ -3,7 +3,7 @@ name eve.vec/live-offsets
 source vendor/eve/src/eve/vec.cljc
 span sha256:61075d0f2c7c60c443c872fee23ae312044dfb7dcd16169bc0c4f5a6ecd071eb 615
 module meta meta.wasm sha256:e8da009cc9a6e0433b347f418ec9cb96de6c2eab135617eafaa5c797d9e4ec16 866 kind=0
-module fn fn.wasm sha256:9e14be0f355a04e50a23db38dfe0dd97a09db1c269a9cb4197bfa4a875d274f7 1517 kind=1 arity=66
+module fn fn.wasm sha256:277ada48e76576aa0cf64264b050d4715354e0fe3966ba0d132fbcf6adf6a5f9 1631 kind=1 arity=66
 leaf meta 0 "eve.vec/live-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,11 +35,10 @@ leaf fn 10 "conj!"
 leaf fn 11 "vreset!"
 leaf fn 12 "vs.core/rt-lng-bits"
 leaf fn 13 "vs.core/num-lt"
-leaf fn 14 "vs.core/num-long"
-leaf fn 15 "vs.core/num-mul"
-leaf fn 16 "eve.deftype-proto.alloc/node-i32"
-leaf fn 17 "vs.core/num-inc"
-leaf fn 18 "persistent!"
+leaf fn 14 "vs.core/num-mul"
+leaf fn 15 "eve.deftype-proto.alloc/node-i32"
+leaf fn 16 "vs.core/num-inc"
+leaf fn 17 "persistent!"
 inline eve.vec/node-get
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,14 +1,8 @@
 vs-record 1
 name vs.core/prog--compare--2
 source src/vs/core.vs
-<<<<<<< HEAD
-span sha256:989e55ac1c6217bbc51cfdf302fce3fb7b5a8441f08360c16d6895e4df184949 46
-module fn fn.wasm sha256:c78fd02a246f596b9ab06e933bc7f63e9e6ef3b8268ddd761ace51b651ad4a7c 351 kind=1
-leaf fn 0 "vs.core/rt-compare"
-layout none
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
 span sha256:a0eeaecb6d335eeaff927d7b22f0a9efbc35aabf1f375aeccd8878f3b6f11e62 269
+order 1134
 module fn fn.wasm sha256:64d06ef69f5406e6945401e9854a93d9972b3b854ccde412f10cf87972bfd021 584 kind=1
 leaf fn 0 "java.lang.Comparable"
 leaf fn 1 "compareTo"
@@ -17,5 +11,4 @@ leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/rt-compare"
 leaf fn 5 "vs.core/rt-call2"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-fn-call-method
 source src/vs/wasm/backend.vs
 span sha256:76c438fab8e355623a6996678950f95458aeb42d0c641d4c1897016546be2ebd 809
+order 172
 module fn fn.wasm sha256:28a9b18ea8ce8edb081f71c94906dd1656d593892bc6aacdaffb831db2b22259 1371 kind=1
 module clo-6308c691209d60c7 clo-6308c691209d60c7.wasm sha256:eeb190c2bf4af80a34b1d8985ef7a100f99bf5d9bd235ef3c897ea6de8c1e5eb 505 kind=1 cid=clo-6308c691209d60c7 capc=3 argc=1
 leaf fn 0 "vs.jit-wasm/interop-argc"
@@ -30,4 +31,4 @@ inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

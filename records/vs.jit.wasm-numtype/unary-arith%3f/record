@@ -2,9 +2,10 @@ vs-record 1
 name vs.jit.wasm-numtype/unary-arith?
 source src/vs/jit/wasm_numtype.vs
 span sha256:d1c065bbb8edb910f7493cd943add12e83f482d68bd4a1f3c9b6c11bcab371b4 55
+order 26
 module fn fn.wasm sha256:77c6f3aa81dcd891a1e5087d43189ed4cea466fc1db2736ffd7534f93f30c726 467 kind=1
 leaf fn 0 "\x02:inc"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x02:dec"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

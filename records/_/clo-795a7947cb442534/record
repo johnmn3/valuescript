@@ -3,7 +3,7 @@ name clo-795a7947cb442534
 source src/java/util/AbstractMap.vs
 span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
 order 11
-module clo-795a7947cb442534 clo-795a7947cb442534.wasm sha256:40dcea9caff3729adaf97e21a160766f0c854ad9725922bf0735600e4bf96e59 3871 kind=1 cid=clo-795a7947cb442534 capc=0 argc=3 arity=67
+module clo-795a7947cb442534 clo-795a7947cb442534.wasm sha256:8452fc86f73cab5defa9687221568d4bf32b1898e42776bd6e13846348a5bb9b 3867 kind=1 cid=clo-795a7947cb442534 capc=0 argc=3 arity=67
 leaf clo-795a7947cb442534 0 "\x02:state"
 leaf clo-795a7947cb442534 1 "get"
 leaf clo-795a7947cb442534 2 "deref"
@@ -43,4 +43,4 @@ leaf clo-795a7947cb442534 35 "vs.core/prog-h-state-swap-stmt4"
 leaf clo-795a7947cb442534 36 "values-equal"
 leaf clo-795a7947cb442534 37 "java.util.AbstractMap/-remove!"
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

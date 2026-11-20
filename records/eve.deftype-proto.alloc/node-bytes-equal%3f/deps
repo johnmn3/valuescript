@@ -1,7 +1,9 @@
 ==
 clojure.core/aget
 clojure.core/alength
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.deftype-proto.alloc/JvmSlabCtx
 eve.deftype-proto.alloc/node-at
 eve.deftype-proto.alloc/node-ctx*
@@ -10,7 +12,6 @@ eve.host/aget
 eve.host/alength
 eve.host/long
 eve.slab-io/bytes-equal-at?
-list
 nil?
 vs.core/num-add
 vs.core/num-equals

@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w2-emit-val
 source src/vs/jit_wasm.vs
 span sha256:d29054ce55ae93e5333a079df845fd858ec87d4a00568ff22a983b32d6929071 856
+order 135
 module fn fn.wasm sha256:cc0cf34aebe73de81a923de2049e49e296c31a6c986c298dae0d4472986b0852 1634 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/emit-ir-node"
@@ -15,4 +16,4 @@ leaf fn 8 "\x02:ok"
 inline vs.jit-wasm/expr-machine-type
 inline vs.jit-wasm/w2-str-lit?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

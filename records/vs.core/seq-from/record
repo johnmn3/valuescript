@@ -2,9 +2,10 @@ vs-record 1
 name vs.core/seq-from
 source src/vs/core.vs
 span sha256:f7562ef1ddf434dd00b6129799a1db448f91492fb182946c5f164ebf15b8b17d 138
+order 184
 module fn fn.wasm sha256:827a21c41ada80f377e980e763f2a56e7cdeea8d8407af81aeb9229e1b80eb6a 610 kind=1
 leaf fn 0 "vs.core/vs-count"
 leaf fn 1 "vs.core/-c2-nth2"
 leaf fn 2 "vs.core/cons-cell"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

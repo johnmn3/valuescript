@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-mt-host
 source src/vs/jit_wasm.vs
 span sha256:2446e20c316a28a2a4df098eab9884bf2b0547a34902b442d90090f4d8d9c80c 25
+order 723
 module fn fn.wasm sha256:d7b1f6895c2dd14af2b89064dc248c625ea2ddfafee45140c980ab7c16628019 316 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

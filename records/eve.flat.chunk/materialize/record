@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/materialize
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:8294eb540e31d195e8f66ddb8f8ed9a4cb4879489de450ba10391933e09d284c 1803
-module meta meta.wasm sha256:bf79c1f998a0ad9f397bc987cf33647310d5923cc0eb56a10789e33638742f59 951 kind=0
+module meta meta.wasm sha256:5a32a7b42607186ecddda08f410a8185b0b0562975f96612afc6d5be0ffb2aae 1078 kind=0
 module value value.wasm sha256:7183b468acd86415fd54aa05d38659a3b5344e13c12ddc07d09e5951a4b4ef5f 400 kind=2
 module meta.1 meta.1.wasm sha256:695d97cfdea7d2f4f6ff6a32499a27709040d91218807fdc02e14124fd79cf7c 626 kind=0
-module fn fn.wasm sha256:e1c0e185b95eca6eee5b18d5c119c47400d33f585a94fb0b7a3481c4a58536b6 10393 kind=1 arity=66
+module fn fn.wasm sha256:ef865e0c4e2489dc43f6eee4449e7a23440435f3b129085a6ad752f1f072d1d8 13638 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/materialize"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,12 +18,16 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The plain value of the node at off \xe2\x80\x94 the one whole-value decode\x0a   walk, on every host (before the trunk merge it was :clj-only and\x0a   ClojureScript ran its own decode-all copy)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x02:private"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Ctx"
 leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01off"
+leaf meta 17 "\x01long"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/materialize"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/materialize"
@@ -40,13 +44,13 @@ leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "identity"
 leaf fn 1 "vs.core/num-long"
-leaf fn 2 "\x02:vs-lay--1075100881"
+leaf fn 2 "\x02:vs-lay--1363630886"
 leaf fn 3 "vs.core/rt-slot-ref"
 leaf fn 4 "\x02:b"
 leaf fn 5 "vs.core/rt-field"
-leaf fn 6 "vs.core/num-int"
-leaf fn 7 "aget"
-leaf fn 8 "vs.core/num-band"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-int"
+leaf fn 8 "aget"
 leaf fn 9 "vs.core/num-ulong"
 leaf fn 10 "=="
 leaf fn 11 "clo-488f8e8adb1f958e"
@@ -77,7 +81,7 @@ leaf fn 35 "range"
 leaf fn 36 "mapv"
 leaf fn 37 "list"
 leaf fn 38 "apply"
-leaf fn 39 "clo-f7f64bf375d16a03"
+leaf fn 39 "clo-c58a2d1847ecc783"
 leaf fn 40 "clo-03d071074605c2ab"
 leaf fn 41 "clo-efad3a51ff929149"
 leaf fn 42 "map"
@@ -113,4 +117,4 @@ inline eve.flat.chunk/tag-at
 inline eve.flat.chunk/width-of
 inline vs.interop/instance-of?
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

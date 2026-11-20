@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-interleave
 source src/vs/core.vs
 span sha256:a1a3b7db5c199403d7b2d0e470243055704a449c340730adf7fadc669c75e559 594
+order 1160
 module fn fn.wasm sha256:af8fe9c73ddec05ad33efc255376d21180f74143d9632315e88433ae50c3ca57 427 kind=1
 module clo-d8650ae39e6a0c70 clo-d8650ae39e6a0c70.wasm sha256:28a3d57c20b0dff9bde2e3e9fae24e45d79b4f34657060431e0441ccb608f478 1453 kind=1 cid=clo-d8650ae39e6a0c70 capc=1 argc=0
 leaf fn 0 "clo-d8650ae39e6a0c70"
@@ -20,4 +21,4 @@ leaf clo-d8650ae39e6a0c70 10 "vs.core/frame-create"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-interleave-rests
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

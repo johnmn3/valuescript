@@ -3,7 +3,7 @@ name eve.retire/hamt-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:6fcac58a9eebb8bbc6302b347dec906d291d0d021d7356c0f32e0d5648cdb5d1 1996
 module meta meta.wasm sha256:a400e16007ab78dcda1882adf26ad2f4922060e7444d83814da4ee4a8f6f4e82 1005 kind=0
-module fn fn.wasm sha256:92293bb7b990b038e89028630e5c74ee8f963541c9feabfa70d07d225eab8ef3 31899 kind=1 arity=67
+module fn fn.wasm sha256:d64a42f710cf692f3c259596026d006ef6f1407543061688fdb50dd69853aeeb 38741 kind=1 arity=67
 leaf meta 0 "eve.retire/hamt-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,29 +27,29 @@ leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/i32"
-leaf fn 5 "vs.core/num-band"
-leaf fn 6 "mmap/u8"
-leaf fn 7 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 8 "=="
-leaf fn 9 "vs.core/num-zero?"
-leaf fn 10 "mmap/load-i32"
+leaf fn 4 "mmap/u8"
+leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 6 "=="
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-zero?"
+leaf fn 9 "mmap/load-i32"
+leaf fn 10 "mmap/i32"
 leaf fn 11 "eve.deftype-proto.alloc/-sio-read-i32"
 leaf fn 12 "vs.core/num-long"
-leaf fn 13 "vs.core/num-ushr"
-leaf fn 14 "vs.core/num-sub"
-leaf fn 15 "vs.core/num-ulong"
-leaf fn 16 "vs.core/num-dec"
-leaf fn 17 "vs.core/num-inc"
-leaf fn 18 "eve.retire/NIL"
-leaf fn 19 "lookup-value"
-leaf fn 20 "identity"
-leaf fn 21 "\x02:map-node"
-leaf fn 22 "\x02:set-node"
-leaf fn 23 "conj"
-leaf fn 24 "vs.core/num-shr"
-leaf fn 25 "vs.core/num-le"
-leaf fn 26 "\x02:val"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "vs.core/num-ulong"
+leaf fn 15 "vs.core/num-dec"
+leaf fn 16 "vs.core/num-inc"
+leaf fn 17 "eve.retire/NIL"
+leaf fn 18 "lookup-value"
+leaf fn 19 "identity"
+leaf fn 20 "\x02:map-node"
+leaf fn 21 "\x02:set-node"
+leaf fn 22 "conj"
+leaf fn 23 "vs.core/num-shr"
+leaf fn 24 "vs.core/num-le"
+leaf fn 25 "\x02:val"
+leaf fn 26 "vs.core/num-ushr"
 inline eve.hamt-util/popcount32
 inline eve.retire/bit-pos
 inline eve.retire/inline-pointer
@@ -57,4 +57,4 @@ inline eve.retire/u32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

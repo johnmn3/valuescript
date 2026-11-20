@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-as-boxed
 source src/vs/wasm/backend.vs
 span sha256:f0183cd6464bf77b3f113a1d6a04d89023204b9ea99dca50961a55c0540d6d09 637
+order 40
 module fn fn.wasm sha256:2109f1b5d87810efc5c6fa3a6cca368d3c0c89fcac8a98262b41d084c8e97f11 1365 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.wasm.backend/d-emit-typed"
@@ -22,4 +23,4 @@ leaf fn 15 "vs.wasm.backend/d-coerce"
 inline vs.wasm.backend/canon-box-form
 inline vs.wasm.backend/cx-mb
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

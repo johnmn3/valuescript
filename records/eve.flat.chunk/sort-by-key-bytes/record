@@ -3,7 +3,7 @@ name eve.flat.chunk/sort-by-key-bytes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:6008f8bcba7c6393f97a64196b185fb3c15013ca25c2e77741f3d225a282e488 758
 module meta meta.wasm sha256:b31346ba174cdd08ad5b94dcf9c01b78736c4a8dd2937657ad49ddc5947dc43e 1215 kind=0
-module fn fn.wasm sha256:efc930de46685d8a210dd0896609e815d770d58ddc7c4c2be5f24da4997f02a6 564 kind=1 arity=65
+module fn fn.wasm sha256:12f5b1f0e2037dbaee9cba4c6d75de1ee4d0cbafd07ea1fb5610a398151a98dc 555 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/sort-by-key-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,8 +27,7 @@ leaf fn 2 "first"
 leaf fn 3 "eve.deftype-proto.data/compare-bytes"
 leaf fn 4 "make-fn-value"
 leaf fn 5 "clo-e5b1dcb35db965ac"
-leaf fn 6 "map"
+leaf fn 6 "mapv"
 leaf fn 7 "sort-by"
-leaf fn 8 "mapv"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

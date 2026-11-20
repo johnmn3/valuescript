@@ -1,5 +1,7 @@
 ==
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.flat.chunk/batch-parts
 eve.flat.chunk/col-parts
 eve.flat.chunk/seq-parts
@@ -7,7 +9,6 @@ eve.flat.chunk/tag-at
 ex-info
 first
 get
-list
 vs.core/num-long
 vs.core/num-ulong
 vs.core/prog-h-def-meta!

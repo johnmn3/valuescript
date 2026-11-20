@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-ah-cand?
 source src/vs/jit_wasm.vs
 span sha256:2d6a76d5bb2b5b6b2041d5637d13cda98cfce88147a2f7d30a826e2db5e2fd9d 132
+order 1153
 module fn fn.wasm sha256:4d7951dda824a036c3cd5bee9e5429057bff9de4d230d1e98685b066bc46a170 737 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -9,4 +10,4 @@ leaf fn 2 "vs.jit-wasm/w5-ah-cand-kind?"
 leaf fn 3 "vs.jit-wasm/w5-hold-scalar-node?"
 inline vs.jit-wasm/call-arg
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

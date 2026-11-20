@@ -2,7 +2,7 @@ vs-record 1
 name java.util.HashMap/-ctor
 source src/java/util/HashMap.vs
 span sha256:98336bb12e09830580b299c73b81f369216d4668f1b17016aaa535dd54ace436 498
-order 1007160
+order 1007165
 module fn fn.wasm sha256:c4a4dc8a7aca034f7b97c8715068fc7a533cc1e6d25045527583e8a273799a33 581 kind=1 arity=65
 leaf fn 0 "clo-798d2dc6c18c3837"
 leaf fn 1 "clo-6753c943ba6e9316"
@@ -11,4 +11,4 @@ leaf fn 3 "clo-ffb9589399aa8ae3"
 leaf fn 4 "cons"
 leaf fn 5 "make-arity-fn"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

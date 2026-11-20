@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_arelease
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:1505967df76ab592799217d0053f2b96cf5ea36a9e35000843ada98793bef5c5 128
-module kbody k1.body sha256:c0b18992f2964341614711e8ac4137ea392b26904461904c1c5addacb2b02895 8 mode=k1
+module kbody k1.body sha256:a59c36a86d92451064b8ca2936591a8a5ab3b4621ed21aec6b3630d50af08504 8 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-alloc-release-pages"
 layout kernel
-minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

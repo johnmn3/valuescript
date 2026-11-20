@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/redef_apply
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:d3eb4bfdee54a179ceb5eff401f69b5c455732802e5e5f196bc9062622f059df 68
-module kbody k1.body sha256:706860306b547560982b499d53b1e24594e67e998170b4ba900483d13de9aadc 9 mode=k1
+module kbody k1.body sha256:7e21d28b1cc7a0ef23211aba7269e6f733a6b3ab8de8ccac2fe06fb028fce44d 9 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:redef-apply"
 layout kernel
-minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

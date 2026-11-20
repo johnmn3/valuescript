@@ -1,25 +1,15 @@
 vs-record 1
 name vs.core/prog--seq?--1
 source src/vs/core.vs
-<<<<<<< HEAD
-span sha256:d0d64853e86125b427c8de9aab2f0e0b61f8a1e36ed3561f5e0f096472a77745 45
-module fn fn.wasm sha256:75ab4a140b9a0167ec51d7fd2879193d6df434c14042c14aa8a14f1b649a974e 718 kind=1
-leaf fn 0 "vs.core/rt-klist?"
-leaf fn 1 "vs.core/rt-seqview?"
-leaf fn 2 "vs.core/rt-lazy?"
-leaf fn 3 "vs.core/line-range?"
-inline vs.core/prog-h-pred-seq?
-layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
 span sha256:27beff3fb1897de703eb335dc93a4d6e401bef0b0f21708791d3ec2942cb92dc 105
-module fn fn.wasm sha256:e4852f2f73f79bafc0939effc505cfe1e909cb1544527ee00d88c14cc7f8b640 842 kind=1
+order 426
+module fn fn.wasm sha256:07ece90ef3f15969560287c86f8511d02fa29307562ead89b6d9f4d82fb70de0 869 kind=1
 leaf fn 0 "clojure.lang.ISeq"
 leaf fn 1 "vs.core/prog-h-implements?"
 leaf fn 2 "vs.core/rt-klist?"
 leaf fn 3 "vs.core/rt-seqview?"
 leaf fn 4 "vs.core/rt-lazy?"
+leaf fn 5 "vs.core/line-range?"
 inline vs.core/prog-h-pred-seq?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

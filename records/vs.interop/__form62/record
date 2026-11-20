@@ -1,0 +1,11 @@
+vs-record 1
+name vs.interop/__form62
+source src/vs/interop.vs
+span sha256:aab82f8f23ec0da450cbe64b9dc613a6c02aa264340531e93a5e9bd60e580a5f 211
+module meta meta.wasm sha256:7c5968ed19d0712e8bb171b86e339e566237e374543984c13c9ed67fe78f30b0 472 kind=0
+leaf meta 0 " vs-jhash"
+leaf meta 1 "clo-140617a1705e62f5"
+leaf meta 2 "vs.core/rt-var-set!"
+inline vs.interop/-iface-method
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

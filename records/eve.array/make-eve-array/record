@@ -3,7 +3,7 @@ name eve.array/make-eve-array
 source vendor/eve/src/eve/array.cljc
 span sha256:2d1bfab7434f1a3d4f62f16126173beee730fc600d9d4f0331bc696370b9c496 271
 module meta meta.wasm sha256:4a124afe1cdbfb86a573f3b3772609c985de09659a6df7332e16c72005a4f899 768 kind=0
-module fn fn.wasm sha256:5d5fd5b6c1fb8bc765cde9d39de8c4b1bd2c5292c994b5dbcedcb2c51249d04f 7432 kind=1 arity=68
+module fn fn.wasm sha256:7be0b3e0aa4b03f2bb931646fee173137ecfaa3561c5722b69e9b25ed04de160 7432 kind=1 arity=68
 leaf meta 0 "eve.array/make-eve-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -81,4 +81,4 @@ leaf fn 55 "vs.core/rt-typed-t"
 inline eve.array/make-eve-array-instance
 inline eve.array/type-kw->subtype
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

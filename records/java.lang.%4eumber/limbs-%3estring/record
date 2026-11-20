@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Number/limbs->string
 source src/java/lang/Number.vs
 span sha256:7bb82b2d0c71e708819b770d56ea6ec84efd72ebfcee2ebce98925a0ffcf2f31 549
-order 1007001
+order 1007006
 module fn fn.wasm sha256:3e4ecd789e3d5dbdd0c01bb8f0ba3fbdb6a0481b6d8bb6dbea2eba9d8cf274f3 1218 kind=1 arity=67
 leaf fn 0 "list"
 leaf fn 1 "quot"
@@ -15,4 +15,4 @@ leaf fn 7 "values-equal"
 leaf fn 8 "str"
 leaf fn 9 "apply"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

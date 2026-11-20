@@ -1,9 +1,5 @@
 == fn
 vs-pos 1 relative
 327 2 1 50 1 82 vs.core/prog-h-hier-get
-<<<<<<< HEAD
-365 2 0 28 0 86 vs.core/prog-h-not-empty
-=======
-365 2 -15 9 -15 124 vs.core/prog-h-not-empty
->>>>>>> origin/main
+365 2 1 32 1 83 vs.core/prog-h-not-empty
 571 0 0 0 0 0

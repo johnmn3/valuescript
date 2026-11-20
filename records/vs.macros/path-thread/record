@@ -2,9 +2,10 @@ vs-record 1
 name vs.macros/path-thread
 source src/vs/macros.vs
 span sha256:c78d4f9edca5e6dbb5bcabb57668f89eaece67395fe73092b0cb1e5ce20658fc 205
+order 256
 module fn fn.wasm sha256:60ef7bb29918414dc480e1e7681a108207aa1a478f2cd9cea24cdc5c8eba2ecc 593 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/path-step"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

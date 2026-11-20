@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Random/-pow2
 source src/java/util/Random.vs
 span sha256:72ad7d072420d452781fcd29836e17315405951616185fa03583d415d3aa8fc4 170
-order 1006780
-module fn fn.wasm sha256:0433237bf901954e4668cbf10a5367efd4af31256e1e979bc0946e81ed5ec00a 902 kind=1 arity=65
+order 1006784
+module fn fn.wasm sha256:7961000c8022c82cfca5bec746f60466cb2975473143bd845f752674cc41ee8e 906 kind=1 arity=65
 leaf fn 0 "values-equal"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

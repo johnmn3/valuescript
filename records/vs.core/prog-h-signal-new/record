@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-signal-new
 source src/vs/core.vs
 span sha256:954ff7be0f577bde3013d2549c2036904e7eba9f0fc7f63954050f8d755a068f 30
+order 3066
 module fn fn.wasm sha256:46db061944bec82bec8b437bce5abff0568e3461d0d8be5d221773384874fa89 315 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

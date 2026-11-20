@@ -3,7 +3,7 @@ name eve.map/collect-key-path-diff-offsets
 source vendor/eve/src/eve/map.cljc
 span sha256:b0079f4f4d7a7b9c569cc95a81c17e86f8e2520170b69995bd94de1a66473f9a 1480
 module meta meta.wasm sha256:5b8c73877773db96fe9f145c11fac99a4df7bd9109af9419df6b97c1c2b4b6c4 1241 kind=0
-module fn fn.wasm sha256:9300926ea90189427956c8f3e0720b2f137a55cd6891ef1173ebb46304206112 1212 kind=1 arity=67
+module fn fn.wasm sha256:0eb011a47e564b8c7be49677ed4dd6137798337bb1bd525f745e76456549e800 1212 kind=1 arity=67
 leaf meta 0 "eve.map/collect-key-path-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,7 +28,7 @@ leaf fn 2 "vs.core/rt-ptab-call1"
 leaf fn 3 "identity"
 leaf fn 4 "eve.hamt-util/portable-hash-bytes"
 leaf fn 5 "clo-79712aab62802aee"
-leaf fn 6 "clo-2ab82008e49e32a1"
+leaf fn 6 "clo-746deae16866d9a5"
 leaf fn 7 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
 leaf fn 8 "eve.map/NIL_OFFSET"
 leaf fn 9 "=="
@@ -39,4 +39,4 @@ leaf fn 13 "vs.core/rt-supersede"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

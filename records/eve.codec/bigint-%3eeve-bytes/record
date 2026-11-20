@@ -3,7 +3,7 @@ name eve.codec/bigint->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:488d1bfe5eaaceed0db500f656649da2870f4a7d7841a013dd202ab26507d4c0 224
 module meta meta.wasm sha256:054dbeca2c4407685a9b4cf4449edb680d85d635d2ef4a00b24e8e582f43785b 828 kind=0
-module fn fn.wasm sha256:756459087866daf94e1862e47b6506a261e5d215e9d3df54c2b6b87562a39d7e 1420 kind=1 arity=65
+module fn fn.wasm sha256:b3b863ae66ca05038cb3748b53ba06e1049ab56011624a85c523d713e405972b 1882 kind=1 arity=65
 leaf meta 0 "eve.codec/bigint->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,25 +25,24 @@ leaf fn 0 "vs.core/num-bigint"
 leaf fn 1 "list"
 leaf fn 2 "vs.core/num-mod"
 leaf fn 3 "vs.core/num-long"
-leaf fn 4 "vs.core/num-sub"
-leaf fn 5 "vs.core/num-quot"
-leaf fn 6 "vs.core/num-zero?"
-leaf fn 7 "vs.core/num-lt"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/num-quot"
+leaf fn 7 "vs.core/num-zero?"
 leaf fn 8 "vs.core/num-equals"
-leaf fn 9 "vs.core/num-ge"
-leaf fn 10 "cons"
-leaf fn 11 "vec"
-leaf fn 12 "eve.codec/TAG-BIGINT"
-leaf fn 13 "lookup-value"
-leaf fn 14 "vs.core/char-count"
-leaf fn 15 "vs.core/num-add"
-leaf fn 16 "byte-array"
-leaf fn 17 "eve.codec/MAGIC-0"
-leaf fn 18 "vs.core/num-ubyte"
-leaf fn 19 "aset"
-leaf fn 20 "eve.codec/MAGIC-1"
-leaf fn 21 "eve.codec/put-twos!"
+leaf fn 9 "cons"
+leaf fn 10 "vec"
+leaf fn 11 "eve.codec/TAG-BIGINT"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.core/char-count"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "byte-array"
+leaf fn 16 "eve.codec/MAGIC-0"
+leaf fn 17 "vs.core/num-ubyte"
+leaf fn 18 "aset"
+leaf fn 19 "eve.codec/MAGIC-1"
+leaf fn 20 "eve.codec/put-twos!"
 inline eve.codec/tagged
 inline eve.encoding/integer->twos
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

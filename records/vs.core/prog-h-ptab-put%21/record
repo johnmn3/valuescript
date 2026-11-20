@@ -2,29 +2,26 @@ vs-record 1
 name vs.core/prog-h-ptab-put!
 source src/vs/core.vs
 span sha256:3ba761f04b4a7b35e4123a76b192cb20fa394a7790e0f4911fc679e6f8febbb8 968
-module fn fn.wasm sha256:34a37c0e29fbcae80f3af77386a148b17314b239fb0517220b0c6b70fad92d82 1476 kind=1
+order 2875
+module fn fn.wasm sha256:7e27d98ab7f193f92469d08a498e80e770f433ef58d095c11eaeee9fa52502a9 1290 kind=1
 module clo-c0b038e2e6bedadd clo-c0b038e2e6bedadd.wasm sha256:4d2cca594919c0f84ba483ef94e81ed31931356975535171827bc4713b7ed6f7 556 kind=1 cid=clo-c0b038e2e6bedadd capc=3 argc=1
 module clo-ee8e925511d2ae8e clo-ee8e925511d2ae8e.wasm sha256:6d49346cd100e0ef2a43dca7de42cfd09f37fda3db633cdbeb74a91620de4241 358 kind=1 cid=clo-ee8e925511d2ae8e capc=0 argc=2
-leaf fn 0 "vs.core/rt-atom-peek"
-leaf fn 1 " vs-tabs"
+leaf fn 0 "vs.core/prog-h-ptab-of"
+leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/-c2-get3"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 " m:"
-leaf fn 6 "vs.core/rt-scat"
-leaf fn 7 "vs.core/rt-ptab-put!"
-leaf fn 8 " vs-dot-methods"
-leaf fn 9 "vs.core/rt-var-find"
-leaf fn 10 "vs.core/rt-map0"
-leaf fn 11 "vs.core/rt-passoc"
-leaf fn 12 "vs.core/rt-atom-new"
-leaf fn 13 "vs.core/rt-var-set!"
-leaf fn 14 "clo-c0b038e2e6bedadd"
-leaf fn 15 "vs.core/rt-known-swap-fn?"
-leaf fn 16 "vs.core/prog-h-state-commit-loop!"
-leaf fn 17 "vs.core/prog-h-state-swap-loop!"
-leaf fn 18 " vs-dot-method"
-leaf fn 19 "clo-ee8e925511d2ae8e"
+leaf fn 3 "vs.core/rt-ptab-put!"
+leaf fn 4 " vs-dot-methods"
+leaf fn 5 "vs.core/rt-var-find"
+leaf fn 6 "vs.core/rt-map0"
+leaf fn 7 "vs.core/rt-passoc"
+leaf fn 8 "vs.core/rt-atom-new"
+leaf fn 9 "vs.core/rt-var-set!"
+leaf fn 10 "clo-c0b038e2e6bedadd"
+leaf fn 11 "vs.core/rt-known-swap-fn?"
+leaf fn 12 "vs.core/prog-h-state-commit-loop!"
+leaf fn 13 "vs.core/prog-h-state-swap-loop!"
+leaf fn 14 " vs-dot-method"
+leaf fn 15 "clo-ee8e925511d2ae8e"
 leaf clo-c0b038e2e6bedadd 0 "vs.core/rt-nil"
 leaf clo-c0b038e2e6bedadd 1 "vs.core/-c2-get3"
 leaf clo-c0b038e2e6bedadd 2 "vs.core/rt-map?"
@@ -33,6 +30,5 @@ leaf clo-c0b038e2e6bedadd 4 "vs.core/rt-passoc"
 leaf clo-ee8e925511d2ae8e 0 "vs.core/prog-h-dot-method"
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-map-or0
-inline vs.core/prog-h-ptab-of
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

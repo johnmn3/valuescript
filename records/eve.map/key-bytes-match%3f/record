@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/key-bytes-match?
 source vendor/eve/src/eve/map.cljc
 span sha256:986da03c6ad1622393f8ecf369d2fb87b1ee56ab2cae3ba23a5bc3977895c041 258
-module meta meta.wasm sha256:beb15f59ad0c8531bc54a39fea50c635fda56a2c564fdef485337aea9e5a106a 841 kind=0
-module fn fn.wasm sha256:ec1e5bc8d5141aef19f51271c215f59e8a8d68ee2aabe36340aa7c39e13ee94b 1480 kind=1 arity=68
+module meta meta.wasm sha256:c18b18fc090cf946ec4aac1c73d0a91b06e153ab5fefc443199889d58e4a1ec1 958 kind=0
+module fn fn.wasm sha256:cc6cd6c457a3cd5a69db50991972b45f0dc9fa9d362ef883c2527d1d215b71a4 2132 kind=1 arity=68
 leaf meta 0 "eve.map/key-bytes-match?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,13 +17,16 @@ leaf meta 9 "Check if key bytes at pos match kb."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01node-off"
-leaf meta 13 "\x01pos"
-leaf meta 14 "\x01kb"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 13 "\x02:tag"
+leaf meta 14 "\x01long"
+leaf meta 15 "zipmap"
+leaf meta 16 "with-meta"
+leaf meta 17 "\x01pos"
+leaf meta 18 "\x01kb"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "eve.deftype-proto.alloc/node-i32"
 leaf fn 2 "alength"
@@ -33,4 +36,4 @@ leaf fn 5 "eve.deftype-proto.alloc/node-bytes-equal?"
 leaf fn 6 "vs.core/num-long"
 inline eve.map/bytes-length
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

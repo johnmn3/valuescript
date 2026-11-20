@@ -2,7 +2,7 @@ vs-record 1
 name clo-2286533a5e114186
 source vendor/eve/src/eve/atom.cljc
 span sha256:0b35bcbcf24ca5a6f97cacdd0eeb9383a7cc63c6dd7f57917e3ca2a76dfc3f0c 728
-order 1011238
+order 1011251
 module clo-2286533a5e114186 clo-2286533a5e114186.wasm sha256:790ca58702036daee4fb2cb2b08391c8ed5dc8059177bfcf6cac0cfa2c7c5568 4224 kind=1 cid=clo-2286533a5e114186 capc=1 argc=0 arity=65
 leaf clo-2286533a5e114186 0 "nth"
 leaf clo-2286533a5e114186 1 "eve.deftype-proto.data/ATOM_SLOT_PTR_OFFSET"
@@ -65,4 +65,4 @@ leaf clo-2286533a5e114186 57 "eve.deftype-proto.alloc/refresh-jvm-slab-regions!"
 leaf clo-2286533a5e114186 58 "eve.atom/read-root-value"
 leaf clo-2286533a5e114186 59 "apply"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

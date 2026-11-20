@@ -13,7 +13,7 @@ vs-pos 1 relative
 885 2 8 7 12 16
 887 2 9 9 9 33 vs.jit.wasm-numtype/emit-as
 1211 2 8 7 12 16
-1212 2 -3 25 -3 61
+1212 2 10 21 10 33
 1225 2 10 9 10 43 vs.jit.wasm-numtype/emit-as
 1551 2 8 7 12 16
 2323 2 5 5 50 22 cond

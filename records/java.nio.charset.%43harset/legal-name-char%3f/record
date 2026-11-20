@@ -2,10 +2,10 @@ vs-record 1
 name java.nio.charset.Charset/legal-name-char?
 source src/java/nio/charset/Charset.vs
 span sha256:2585260b3e08b13ef812cb0326fa10f47855fbd307208585070a26115787dacd 196
-order 1007443
-module fn fn.wasm sha256:b426f7e3fab9e3a67512e00e4494fe474c9cc14d3bb28a732949876c19725de5 1584 kind=1 arity=66
+order 1007451
+module fn fn.wasm sha256:d6ae1e0b86c9d57e7238cb6f449ed57d2e34029bc71aeca891b5c8618b8d94da 1584 kind=1 arity=66
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-or-equal"
 leaf fn 2 "values-equal"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

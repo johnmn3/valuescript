@@ -2,10 +2,10 @@ vs-record 1
 name clo-78bf5b20ffae6e6d
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:6474e2e3559d219c3f46ee23f6317e26c8094b135784ece1a27601f497b73651 310
-order 1010909
+order 1010921
 module clo-78bf5b20ffae6e6d clo-78bf5b20ffae6e6d.wasm sha256:9f266d32d8e875dd7cac1703877fb97d4fab893bee4d8e732a1fab105ebf115f 427 kind=1 cid=clo-78bf5b20ffae6e6d capc=1 argc=2 arity=67
 leaf clo-78bf5b20ffae6e6d 0 "eve.net.sha256/block-words"
 leaf clo-78bf5b20ffae6e6d 1 "eve.net.sha256/schedule"
 leaf clo-78bf5b20ffae6e6d 2 "eve.net.sha256/compress"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

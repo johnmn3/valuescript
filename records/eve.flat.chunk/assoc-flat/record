@@ -5,7 +5,7 @@ span sha256:28671490df8c0d16a610d289f7a690c6ace8198e0766b85b48765ff5a4eaaf27 143
 module meta meta.wasm sha256:29512052e23e8f2fdfb2957d88983636b2134bd7fb044c0143692d69e267847b 678 kind=0
 module value value.wasm sha256:ce8b00b5045d78aee9b30927c166d3bb732c8858f34a98a5cd4ecf9e2ff7988f 399 kind=2
 module meta.1 meta.1.wasm sha256:efc698012c406a2f695fc52158ce638b3a95bd5596a9f8331f958b25c6927457 624 kind=0
-module fn fn.wasm sha256:d2ed68bb6e974d80ec671f8818e5eeddaef7d8371efdea95684d7d897a475dcc 17965 kind=1 arity=67
+module fn fn.wasm sha256:dc4672e2d0de1d39e7d557378bb165154e9e2b1d9626332603b5f93986d608cf 20780 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/assoc-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,13 +40,13 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 leaf fn 3 "eve.flat.chunk/IHandlePos--vs-t--hoff"
 leaf fn 4 "vs.core/num-long"
-leaf fn 5 "\x02:vs-lay--1075100881"
+leaf fn 5 "\x02:vs-lay--1363630886"
 leaf fn 6 "vs.core/rt-slot-ref"
 leaf fn 7 "\x02:b"
 leaf fn 8 "vs.core/rt-field"
-leaf fn 9 "vs.core/num-int"
-leaf fn 10 "aget"
-leaf fn 11 "vs.core/num-band"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-int"
+leaf fn 11 "aget"
 leaf fn 12 "vs.core/num-ulong"
 leaf fn 13 "eve.flat.chunk/to-rep"
 leaf fn 14 "identity"
@@ -102,24 +102,22 @@ leaf fn 63 "get"
 leaf fn 64 "vs.core/char-count"
 leaf fn 65 "eve.flat.chunk/SEARCH-MIN"
 leaf fn 66 "vs.core/num-lt"
-leaf fn 67 "vs.core/rt-lng-bits"
-leaf fn 68 "vs.core/num-integer?"
-leaf fn 69 "char?"
-leaf fn 70 "vs.core/num-equals"
-leaf fn 71 "\x02:codes"
-leaf fn 72 "eve.codec/value->eve-bytes"
-leaf fn 73 "vs.core/num-dec"
-leaf fn 74 "vs.core/num-gt"
-leaf fn 75 "vs.core/num-add"
-leaf fn 76 "vs.core/num-quot"
-leaf fn 77 "eve.flat.chunk/sym-cmp"
-leaf fn 78 "vs.core/num-neg?"
-leaf fn 79 "vs.core/num-pos?"
-leaf fn 80 "eve.flat.chunk/appendable?"
-leaf fn 81 "clo-c57a65a220500e11"
-leaf fn 82 "eve.flat.chunk/append-attempt"
-leaf fn 83 "clo-ddd740b27b9e30f7"
-leaf fn 84 "clo-fd007e039b44c6b9"
+leaf fn 67 "vs.core/num-integer?"
+leaf fn 68 "char?"
+leaf fn 69 "vs.core/num-equals"
+leaf fn 70 "\x02:codes"
+leaf fn 71 "eve.codec/value->eve-bytes"
+leaf fn 72 "vs.core/num-dec"
+leaf fn 73 "vs.core/num-add"
+leaf fn 74 "vs.core/num-quot"
+leaf fn 75 "eve.flat.chunk/sym-cmp"
+leaf fn 76 "vs.core/num-neg?"
+leaf fn 77 "vs.core/num-pos?"
+leaf fn 78 "eve.flat.chunk/appendable?"
+leaf fn 79 "clo-2655eb092e57de85"
+leaf fn 80 "eve.flat.chunk/append-attempt"
+leaf fn 81 "clo-ddd740b27b9e30f7"
+leaf fn 82 "clo-fd007e039b44c6b9"
 inline eve.flat.chunk/IRecordInfo--vs-sat?
 inline eve.flat.chunk/IRowHandle--vs-sat?
 inline eve.flat.chunk/handle-ctx
@@ -129,4 +127,4 @@ inline eve.flat.chunk/repack
 inline eve.flat.chunk/shape-index
 inline eve.flat.chunk/tag-at
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

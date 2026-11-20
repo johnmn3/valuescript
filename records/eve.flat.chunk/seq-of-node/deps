@@ -1,7 +1,8 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.flat.chunk/elem-at
 eve.flat.chunk/elem-count
-list
 map
 range
 seq

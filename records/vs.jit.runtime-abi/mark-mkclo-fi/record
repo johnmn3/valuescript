@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit.runtime-abi/mark-mkclo-fi
 source src/vs/jit/runtime_abi.vs
 span sha256:7e09e8cee3e4f1ac799d34af6a116a31d8c194166654673c34dc7efa9158e313 102
+order 9
 module fn fn.wasm sha256:cd63cc9433624200469ad8cccaa9e38bb2e2b7f5ec2df9a0dc89e2ecd29b12e7 617 kind=1
 leaf fn 0 "_wbSlab"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

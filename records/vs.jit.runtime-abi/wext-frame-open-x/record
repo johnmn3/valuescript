@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/wext-frame-open-x
 source src/vs/jit/runtime_abi.vs
 span sha256:2e33dcddd9d8b6084ed7a3b7777b8fa728a9526bbbfa9c997887ef64c0ff94c1 3921
+order 100
 module fn fn.wasm sha256:86ee1f49bc4e5c97589508d5a7edd490895041657efd89fa5dd10ad34aa66907 3451 kind=1
 leaf fn 0 "vs.jit-wasm/mark-host-abi"
 leaf fn 1 "vs.jit-wasm/mark-host-call-abi"
@@ -51,4 +52,4 @@ inline vs.jit.runtime-abi/wh-n0
 inline vs.jit.runtime-abi/wh-n1
 inline vs.jit.runtime-abi/wh-n2
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

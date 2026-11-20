@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-set-bang
 source src/vs/wasm/backend.vs
 span sha256:b5f85d66f300e4cfa76d0ebea144027e57c7e1d173501b752d4173ff32f3fb07 1334
+order 158
 module fn fn.wasm sha256:9c6445ef2926f43f04663dbbfb311e28b9ffdee04f86194bd28a87820ab77b28 3984 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "values-equal"
@@ -54,4 +55,4 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

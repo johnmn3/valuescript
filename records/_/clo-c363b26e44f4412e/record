@@ -2,8 +2,8 @@ vs-record 1
 name clo-c363b26e44f4412e
 source vendor/eve/src/eve/list.cljc
 span sha256:61799815771d1b6e1816f2efd739d4cb043d80a7e55fff7aad8159d81ecb82fb 704
-order 1011183
-module clo-c363b26e44f4412e clo-c363b26e44f4412e.wasm sha256:40f66c9d1f91434d002089f0ce4bc76ebb5f3e9be34d24adf6ea110e08e27d5c 6147 kind=1 cid=clo-c363b26e44f4412e capc=3 argc=0 arity=67
+order 1011196
+module clo-c363b26e44f4412e clo-c363b26e44f4412e.wasm sha256:79cc0dbf55fa84b63f4532d556e9a0304ac22d3a917a8ed46eba5334e3625d92 6183 kind=1 cid=clo-c363b26e44f4412e capc=3 argc=0 arity=67
 leaf clo-c363b26e44f4412e 0 "eve.list/NODE_VLEN_OFFSET"
 leaf clo-c363b26e44f4412e 1 "lookup-value"
 leaf clo-c363b26e44f4412e 2 "number?"
@@ -30,4 +30,4 @@ leaf clo-c363b26e44f4412e 22 "eve.list/list-seq"
 leaf clo-c363b26e44f4412e 23 "cons"
 leaf clo-c363b26e44f4412e 24 "vs.core/num-ushr"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

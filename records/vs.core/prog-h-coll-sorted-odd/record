@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-coll-sorted-odd
 source src/vs/core.vs
 span sha256:dd336081758905d7c8e7ce41120a2a2737074c36386efc78f33d0c955c627029 52
+order 1049
 module fn fn.wasm sha256:d6e554c8d6b2b6f0efd96f559af6c1404ce8869837839ebe59ae2ab90c0d8014 483 kind=1
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "No value supplied for key: "
@@ -10,4 +11,4 @@ leaf fn 3 "vs.core/prog-h-throwable"
 leaf fn 4 "throw-error"
 inline vs.core/prog-h-sr-nokv
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

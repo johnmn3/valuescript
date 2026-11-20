@@ -1,9 +1,10 @@
 ==
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.flat-io/u32
 eve.flat.chunk/col-at
 get
-list
 vs.core/num-add
 vs.core/num-dec
 vs.core/num-gt

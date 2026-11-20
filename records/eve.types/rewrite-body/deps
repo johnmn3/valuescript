@@ -22,12 +22,13 @@ symbol
 symbol?
 vector?
 vs.core/char-count
-vs.core/char-subs
 vs.core/num-equals
 vs.core/num-gt
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-text-subs2
+vs.core/rt-text-subs3
 vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core

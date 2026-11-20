@@ -2,7 +2,8 @@ vs-record 1
 name vs.reader/rc-mode
 source src/vs/reader.vs
 span sha256:30e7b12c441699e8a86c6d832542ca8f853f561d703f30dcba6e4dd9897c1a3e 24
+order 18
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
 leaf value 0 "atom"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

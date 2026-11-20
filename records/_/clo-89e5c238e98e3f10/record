@@ -1,0 +1,11 @@
+vs-record 1
+name clo-89e5c238e98e3f10
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:a2991d5139437e46b6d694753fc37a8904bfa1b80547f001069118dba7e08090 913
+order 1011018
+module clo-89e5c238e98e3f10 clo-89e5c238e98e3f10.wasm sha256:ef4ce19d5944cd73d0111d3cc5f19b58854e0f944f53977951698d0ff092841f 510 kind=1 cid=clo-89e5c238e98e3f10 capc=0 argc=1 arity=65
+leaf clo-89e5c238e98e3f10 0 "java.lang.Throwable"
+leaf clo-89e5c238e98e3f10 1 "vs.core/prog-h-catch?"
+leaf clo-89e5c238e98e3f10 2 "throw-error"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

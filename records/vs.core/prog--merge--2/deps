@@ -1,14 +1,11 @@
 +
 <
 =
-<<<<<<< HEAD
 vs.core/flat-promote
-=======
 vs.core/prog--conj
 vs.core/prog--first
 vs.core/prog--next
 vs.core/prog--seq
->>>>>>> origin/main
 vs.core/prog--str--2
 vs.core/prog-h-jdt?
 vs.core/prog-h-rec-plain

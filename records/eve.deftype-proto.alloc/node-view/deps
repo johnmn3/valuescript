@@ -1,11 +1,12 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.deftype-proto.alloc/JvmSlabCtx
 eve.deftype-proto.alloc/node-at
 eve.deftype-proto.alloc/node-ctx*
 eve.deftype-proto.alloc/node-heap-bytes
 eve.deftype-proto.alloc/node-region
 eve.host/long
-list
 vs.core/num-equals
 vs.core/num-long
 vs.core/prog-h-def-meta!

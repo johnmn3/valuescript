@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Character/digit-value
 source src/java/lang/Character.vs
 span sha256:23ad8b428c7e15ab22ec22836e4890d1e1d5a41962345a7ec4dd3ae103965292 592
-order 1006944
-module fn fn.wasm sha256:eb372ece8799fa5b503e6e14fefb4772546f5165262e975e2bc10f5bc8a046fc 2734 kind=1 arity=66
+order 1006949
+module fn fn.wasm sha256:79122ed72c0c14c131b89a2cd762087d3434a9a512c7bada30cfdf805664437e 2786 kind=1 arity=66
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-or-equal"
 leaf fn 2 "java.lang.Character/digit-zeros"
@@ -14,4 +14,4 @@ leaf fn 6 "nth"
 leaf fn 7 "identity"
 leaf fn 8 "less-than"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,7 +2,8 @@ vs-record 1
 name vs.ir/vs-emit-sym-ref
 source src/vs/ir.vs
 span sha256:fb46a477dfa83a6fb9f12c4671ec1012d22b9d8aee33006b05aad9a8d5614ce8 74
+order 2
 module fn fn.wasm sha256:31b3960e73c7e9f4fb9653923aa3692277940c7b48305c1c77e38113fc12f973 484 kind=1
 leaf fn 0 "id"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

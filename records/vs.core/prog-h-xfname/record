@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-xfname
 source src/vs/core.vs
 span sha256:3fbfaa11bbf3b1445e2656d06d7130aa3be324986d2d66746152c929b318f7d4 463
+order 889
 module fn fn.wasm sha256:4228a7eaa81758a49c76882cfbf0b7526a3dd2fb030d91ff20328518cf36eea3 1748 kind=1
 leaf fn 0 "filter"
 leaf fn 1 "values-equal"
@@ -19,4 +20,4 @@ leaf fn 12 "dedupe"
 leaf fn 13 "distinct"
 leaf fn 14 "keep-indexed"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -4,13 +4,13 @@ vs-pos 1 relative
 419 2 2 3 21 103
 421 2 3 16 3 33
 507 2 2 3 21 103
-509 2 -32 9 -32 33
+509 2 4 16 4 45
 521 2 2 3 21 103
-523 2 -9 21 -9 56
+523 2 5 16 5 45
 535 2 2 3 21 103
 537 2 6 40 6 54
 631 2 6 36 6 72
-645 2 6 16 6 86
+645 2 -14 11 -11 62 and
 657 2 2 3 21 103
 659 2 7 20 7 34
 753 2 7 16 7 39
@@ -26,7 +26,7 @@ vs-pos 1 relative
 1032 2 10 46 12 104
 1033 2 12 65 12 82
 1068 2 12 48 12 103 vs.analyzer/accumulator-4
-1070 2 12 85 12 102
+1070 2 -31 9 -31 51
 1105 2 12 48 12 103 vs.analyzer/accumulator-4
 1150 2 10 46 12 104
 1151 2 10 33 12 105
@@ -38,89 +38,45 @@ vs-pos 1 relative
 1213 2 14 59 14 114
 1220 2 13 44 16 143 vs.analyzer/accumulator-4
 1222 2 15 74 15 88
-<<<<<<< HEAD
 1316 2 15 70 15 153
 1318 2 15 104 15 124 vs.analyzer/rd-slurp-head
-1464 2 15 89 15 127 vs.analyzer/accumulator-2
-1491 2 15 70 15 153
-1492 2 15 128 15 152 vs.analyzer/accumulator-3
-1526 2 15 70 15 153
-1527 2 -9 25 -9 39
-1534 2 13 44 16 143 vs.analyzer/accumulator-4
-1536 2 16 74 16 88
-1630 2 16 70 16 141
-1632 2 16 89 16 113 vs.analyzer/accumulator-2
-1657 2 16 70 16 141
-1658 2 16 114 16 140 vs.analyzer/accumulator-3
-1692 2 16 70 16 141
-1693 2 16 59 16 142
-1700 2 13 44 16 143 vs.analyzer/accumulator-4
-1745 2 -7 53 -7 95
-1752 2 9 18 16 145 vs.analyzer/accumulator-3
-1788 2 9 7 16 146
-1795 2 8 5 21 102
-1796 2 17 37 17 51
-1890 2 17 33 19 94
-1892 2 -9 40 -9 47
-1927 2 18 35 18 75 vs.analyzer/accumulator-2
-1954 2 17 33 19 94
-1955 2 19 57 19 74
-1990 2 19 35 19 93 vs.analyzer/accumulator-3
-1992 2 -46 32 -46 45 vs.analyzer/num-name
-2027 2 19 35 19 93 vs.analyzer/accumulator-3
-2063 2 17 33 19 94
-2064 2 17 18 21 100 vs.analyzer/__vs-jsConcat
-2066 2 20 89 20 115
-2078 2 20 74 20 116 vs.analyzer/accumulator-1
-2096 2 20 59 21 97 vs.analyzer/__vs-jsConcat
-2098 2 21 74 21 96 vs.analyzer/form-slice
-2501 2 20 59 21 97 vs.analyzer/__vs-jsConcat
-3008 2 20 48 21 98
-3015 2 20 33 21 99 vs.analyzer/accumulator-1
-3033 2 17 18 21 100 vs.analyzer/__vs-jsConcat
-3540 2 17 7 21 101
-3547 2 8 5 21 102
-3548 0 0 0 0 0
-=======
-1316 2 15 70 15 137
-1318 2 15 89 15 111 vs.analyzer/accumulator-2
-1343 2 15 70 15 137
-1344 2 15 112 15 136 vs.analyzer/accumulator-3
-1378 2 15 70 15 137
-1379 2 15 59 15 138
-1386 2 13 44 16 143 vs.analyzer/accumulator-4
-1388 2 16 74 16 88
-1482 2 16 70 16 141
-1484 2 16 89 16 113 vs.analyzer/accumulator-2
-1509 2 16 70 16 141
-1510 2 16 114 16 140 vs.analyzer/accumulator-3
-1544 2 16 70 16 141
-1545 2 16 59 16 142
-1552 2 13 44 16 143 vs.analyzer/accumulator-4
-1597 2 13 33 16 144
-1604 2 -12 22 -12 44 vs.analyzer/accumulator-3
-1640 2 9 7 16 146
-1647 2 8 5 21 102
-1648 2 17 37 17 51
-1742 2 17 33 19 94
-1744 2 18 57 18 74
-1779 2 -33 7 -32 34 vs.analyzer/accumulator-2
-1806 2 17 33 19 94
-1807 2 19 57 19 74
-1842 2 19 35 19 93 vs.analyzer/accumulator-3
-1844 2 19 75 19 92
-1879 2 19 35 19 93 vs.analyzer/accumulator-3
-1915 2 17 33 19 94
-1916 2 17 18 21 100 vs.analyzer/__vs-jsConcat
-1918 2 20 89 20 115
-1930 2 20 74 20 116 vs.analyzer/accumulator-1
-1948 2 20 59 21 97 vs.analyzer/__vs-jsConcat
-1950 2 21 74 21 96 vs.analyzer/form-slice
-2353 2 20 59 21 97 vs.analyzer/__vs-jsConcat
-2860 2 20 48 21 98
-2867 2 20 33 21 99 vs.analyzer/accumulator-1
-2885 2 17 18 21 100 vs.analyzer/__vs-jsConcat
-3392 2 17 7 21 101
-3399 2 8 5 21 102
-3400 0 0 0 0 0
->>>>>>> origin/main
+1467 2 15 89 15 127 vs.analyzer/accumulator-2
+1494 2 15 70 15 153
+1495 2 15 128 15 152 vs.analyzer/accumulator-3
+1529 2 15 70 15 153
+1530 2 15 59 15 154
+1537 2 13 44 16 143 vs.analyzer/accumulator-4
+1539 2 16 74 16 88
+1633 2 16 70 16 141
+1635 2 16 89 16 113 vs.analyzer/accumulator-2
+1660 2 16 70 16 141
+1661 2 16 114 16 140 vs.analyzer/accumulator-3
+1695 2 16 70 16 141
+1696 2 16 59 16 142
+1703 2 13 44 16 143 vs.analyzer/accumulator-4
+1748 2 13 33 16 144
+1755 2 9 18 16 145 vs.analyzer/accumulator-3
+1791 2 9 7 16 146
+1798 2 8 5 21 102
+1799 2 17 37 17 51
+1893 2 17 33 19 94
+1895 2 18 57 18 74
+1930 2 18 35 18 75 vs.analyzer/accumulator-2
+1957 2 17 33 19 94
+1958 2 -9 25 -9 39
+1993 2 19 35 19 93 vs.analyzer/accumulator-3
+1995 2 -9 21 -9 56
+2030 2 19 35 19 93 vs.analyzer/accumulator-3
+2066 2 17 33 19 94
+2067 2 17 18 21 100 vs.analyzer/__vs-jsConcat
+2069 2 20 89 20 115
+2081 2 20 74 20 116 vs.analyzer/accumulator-1
+2099 2 20 59 21 97 vs.analyzer/__vs-jsConcat
+2101 2 21 74 21 96 vs.analyzer/form-slice
+2504 2 20 59 21 97 vs.analyzer/__vs-jsConcat
+3011 2 20 48 21 98
+3018 2 20 33 21 99 vs.analyzer/accumulator-1
+3036 2 17 18 21 100 vs.analyzer/__vs-jsConcat
+3543 2 17 7 21 101
+3550 2 8 5 21 102
+3551 0 0 0 0 0

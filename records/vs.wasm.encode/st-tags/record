@@ -2,8 +2,9 @@ vs-record 1
 name vs.wasm.encode/st-tags
 source src/vs/wasm/encode.vs
 span sha256:a65f4341fd67688978422e6e557dc51e3fd8b85e27b9ec1e378b2597355f5e21 130
+order 14
 module fn fn.wasm sha256:9f2a4cee70e796c49c4eddd634168ead24bf4a67b468abc02a1854c0f1186649 401 kind=1
 leaf fn 0 "vs.compiler-utils/dsl-list0"
 leaf fn 1 "vs.compiler-utils/form-nth-or"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

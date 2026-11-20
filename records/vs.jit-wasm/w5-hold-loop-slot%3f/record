@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-hold-loop-slot?
 source src/vs/jit_wasm.vs
 span sha256:12f96d09565c55b701a9122cc328d7998759a8ea1a94c66190d6e278434e9306 126
+order 1144
 module fn fn.wasm sha256:f2510d653c8898dae91e49da33e64c799946d0221e46f1eef6d33dd5c75e259d 2486 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"
@@ -12,4 +13,4 @@ leaf fn 5 "nth"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-hold-mt?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,14 +2,11 @@ vs-record 1
 name vs.core/prog--send--&
 source src/vs/core.vs
 span sha256:3a21cb9874038c70de9994194d9259653551269af3cbfee8353d17162193c734 108
+order 1601
 module fn fn.wasm sha256:b8c6ef560236e2901d1c4fca4a878458117f4a7973e47605c40b1dab10502e25 466 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/rt-vslice"
 leaf fn 3 "vs.core/prog-h-agent-send"
 layout none
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

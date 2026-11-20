@@ -1,4 +1,6 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 coll?
 eve.flat-io/buf-pos
 eve.flat-io/buf-u8
@@ -8,7 +10,6 @@ eve.flat.chunk/write-column!
 eve.flat.chunk/write-node!
 eve.flat.chunk/write-offsets-node!
 every?
-list
 mapv
 nil?
 not

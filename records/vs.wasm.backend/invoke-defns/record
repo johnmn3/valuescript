@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/invoke-defns
 source src/vs/wasm/backend.vs
 span sha256:e62434becd46d51a277981e7d26fcf9735f37d7d964a3226a9db3f350be9558a 4105
+order 24
 module fn fn.wasm sha256:7170e4c17982b1a9d035d9cb16bf024ab51f8adfe0979acb87b0861d462b3c0f 3482 kind=1
 leaf fn 0 "less-or-equal"
 leaf fn 1 "vs.wasm.backend/__vs-session-exec?"
@@ -48,4 +49,4 @@ inline vs.wasm.backend/invoke-export
 inline vs.wasm.backend/invoke-sym
 inline vs.wasm.backend/lsym
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

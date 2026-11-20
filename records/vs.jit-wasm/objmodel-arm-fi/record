@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/objmodel-arm-fi
 source src/vs/jit_wasm.vs
 span sha256:4bf6b3df18d7d0169fb557bd80040920c6613e6e2addb8b04438bc2e9ee2749a 99
+order 102
 module fn fn.wasm sha256:44dbf9175e741eb6a2080617a8d6b7fd5fbae39bb57159e780ed593c3386e5a4 600 kind=1
 leaf fn 0 "_objmodelArmFi"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

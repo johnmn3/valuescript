@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/row-entries
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5521adc743d7c62569601e859c6be714b6c4fbd9b65d071d11fd1e8067b166c1 234
-module meta meta.wasm sha256:937aade85fb9f5fd97bd9fccd2594634e8c2de0f6a3929b655350feaa8063eb7 748 kind=0
+module meta meta.wasm sha256:66f8a75624efc9b1cbe3fa3d9320cf2206b19650ffdb9bd5580424070d54d6a1 915 kind=0
 module value value.wasm sha256:1396dd119138747cecf82e5993e12b8001461fdd1a0d259e79db77b606f986bd 400 kind=2
 module meta.1 meta.1.wasm sha256:389c81e73862217c6102b7e44b6dc3f3ac4ccd12822b08724f2fa38e94a1149b 626 kind=0
-module fn fn.wasm sha256:864b21d40f5eb6ee6d8735ef55e105b0dd99a8bef42e1c73bfaf18fe7ae38e93 2493 kind=1 arity=67
+module fn fn.wasm sha256:5ca4fd0c7e60880376c3f74d0ac46c86a3183afc80182675bcc7159d0ad28731 2741 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/row-entries"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,13 +16,17 @@ leaf meta 6 "\x01row-entries"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01ctx"
-leaf meta 10 "\x01boff"
-leaf meta 11 "\x01row"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 10 "\x02:tag"
+leaf meta 11 "\x01Ctx"
+leaf meta 12 "zipmap"
+leaf meta 13 "with-meta"
+leaf meta 14 "\x01boff"
+leaf meta 15 "\x01long"
+leaf meta 16 "\x01row"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/row-entries"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/row-entries"
@@ -39,7 +43,7 @@ leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "identity"
 leaf fn 1 "vs.core/num-long"
-leaf fn 2 "\x02:vs-lay--1075100881"
+leaf fn 2 "\x02:vs-lay--1363630886"
 leaf fn 3 "vs.core/rt-slot-ref"
 leaf fn 4 "\x02:plans"
 leaf fn 5 "vs.core/rt-field"
@@ -64,4 +68,4 @@ leaf fn 23 "range"
 leaf fn 24 "mapv"
 inline eve.flat.chunk/batch-parts
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/grown-buf
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:3ab644d8e080abbc98bcf171d4370cd368e0703c34c34c7c4ec2c82047b0fc59 258
-module meta meta.wasm sha256:e81ee354e56dc98f76b2749921c4fe2fbfecde2f485c6f8ec8e0db17d06cd752 862 kind=0
-module fn fn.wasm sha256:1de9c61dd3411ca785966f14ec9e49738dcf4ed74d9c0134061ca95af5481aff 1024 kind=1 arity=65
+module meta meta.wasm sha256:573d8a6cdf23986723f22eb7e3250bf1883d7c4ea7706e7320e033807dc170f0 938 kind=0
+module fn fn.wasm sha256:2d8b1e43d2eac4bb44c3f5ab6f58945398821d1b81e93baf54d35dbe77d8866d 1024 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/grown-buf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,12 +16,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "A writer over a copy of ctx's bytes, positioned at the old length.\x0a   Appends go here; the old array is untouched."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ctx"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x02:vs-lay--1075100881"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Ctx"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x02:private"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:vs-lay--1363630886"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:vs-lay-910311519"
 leaf fn 3 "\x02:bs"
@@ -36,4 +39,4 @@ leaf fn 11 "vs.interop/invoke"
 inline eve.flat-io/buf-bytes
 inline eve.flat.chunk/byte-len
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

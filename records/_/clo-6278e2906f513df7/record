@@ -2,8 +2,8 @@ vs-record 1
 name clo-6278e2906f513df7
 source vendor/eve/src/eve/array.cljc
 span sha256:3080186f2003b53b832ba2e4a237286847f962840ef83196738710be6ae76dd5 236
-order 1011199
+order 1011212
 module clo-6278e2906f513df7 clo-6278e2906f513df7.wasm sha256:d09de5c15b95f734ad92bc89902579f810a83ecfe49dfae0df9dd73aa385d076 352 kind=1 cid=clo-6278e2906f513df7 capc=1 argc=1 arity=66
 leaf clo-6278e2906f513df7 0 "vs.core/num-bor"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

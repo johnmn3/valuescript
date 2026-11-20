@@ -1,13 +1,14 @@
 ==
 clojure.core/aget
 clojure.core/alength
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.encoding/bytes=
 eve.host/aget
 eve.host/alength
 eve.host/long
 eve.mem/-read-bytes
-list
 nil?
 nth
 vs.core/num-add

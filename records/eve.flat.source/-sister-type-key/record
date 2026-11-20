@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.source/-sister-type-key
 source vendor/eve/src/eve/flat/source.cljc
 span sha256:54efdb97e6c0864a4f13c718c60c8faeec213adf96eb5530c73ab7e5b88c4e50 234
-order 1008762
+order 1008773
 module fn fn.wasm sha256:b2451fa5446f2f97c6755678c1912ed1efcfcaa33e51a80ec9e9fdf658898078 428 kind=1 arity=65
 leaf fn 0 "eve.flat.source/ISister--vs-t--sister-type-key"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

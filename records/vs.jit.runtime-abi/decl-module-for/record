@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/decl-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:86bc14d8a463d6bcab1032ad59438c4219beb0c44ecea51b82be4cc6983b2fba 1236
+order 60
 module fn fn.wasm sha256:ef0768dfeabc7093abe99af0d82bdd7bbe27ef72b9707e7144972abbd3f1ae5c 1350 kind=1
 leaf fn 0 "vs.jit.wasm-builder/header"
 leaf fn 1 "vs.jit.wasm-builder/type-section-many"
@@ -24,4 +25,4 @@ inline vs.jit.runtime-abi/def-functypes
 inline vs.jit.runtime-abi/def-name-bytes
 inline vs.jit.runtime-abi/def-store-bytes
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

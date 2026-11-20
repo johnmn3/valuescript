@@ -2,8 +2,9 @@ vs-record 1
 name vs.jit-wasm/ir-self-slot
 source src/vs/jit_wasm.vs
 span sha256:072d84faba0faf6deb9df55fbb8e403a9b7c4ced3445ad47257059fc66a6db92 81
+order 99
 module fn fn.wasm sha256:f4d3a52e2c3f86e3440302cf462acee6ffe2f718b6c9e7211ebe60ecf9bc9fb0 532 kind=1
 leaf fn 0 "selfSlot"
 leaf fn 1 "vs.jit-wasm/ir-get"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

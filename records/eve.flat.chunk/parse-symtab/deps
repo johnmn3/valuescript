@@ -1,7 +1,8 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.flat.chunk/off-at
 eve.flat.chunk/scalar-at
-list
 mapv
 range
 vs.core/num-add

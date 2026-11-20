@@ -31,8 +31,6 @@ vs-pos 1 relative
 2357 2 12 33 12 67 vs.macros/-vec2
 2359 2 12 53 12 66 vs.macros/-vec2
 2778 2 12 33 12 67 vs.macros/-vec2
-3006 2 -49 99 -49 140 vs.macros/-acc-push
-3188 2 12 33 12 67 vs.macros/-vec2
 3199 2 12 68 12 88 vs.macros/arr-push
 3210 2 12 21 12 89
 3217 2 12 9 12 90 vs.macros/-make-list

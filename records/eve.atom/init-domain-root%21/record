@@ -3,7 +3,7 @@ name eve.atom/init-domain-root!
 source vendor/eve/src/eve/atom.cljc
 span sha256:1df7cba82a56afa55e5b95d5f2f3a551eb7a02800162e0dd2da7661c779b84dd 1490
 module meta meta.wasm sha256:f156329b968e260fe8752befc16f59762d5e4124ab8cfeb428f5042dba2658c0 1025 kind=0
-module fn fn.wasm sha256:eb795e0c2a6bd7e85e97178e97830926e9b0947157bdb64b646d3fdad181edff 2568 kind=1 arity=65
+module fn fn.wasm sha256:77a56e9e444a770d9be6a78197d3959064aa4d954fd4ca9d845517d05cf0e99b 2570 kind=1 arity=65
 leaf meta 0 "eve.atom/init-domain-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,4 +52,4 @@ leaf fn 28 "eve.deftype-proto.data/ROOT_MAGIC_V2"
 inline eve.deftype-proto.data/atom-slot-offset
 inline eve.mem/-store-i32!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

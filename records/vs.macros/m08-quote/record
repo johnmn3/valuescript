@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/m08-quote
 source src/vs/macros.vs
 span sha256:496644c253240555deb350b8e17b9edf235214dc2153b452ad950ee99428c761 48
+order 375
 module fn fn.wasm sha256:a925fbd4b2c836a160d9de0bc1a4de8f0519786588dc097ccc729fb49543e631 1006 kind=1
 leaf fn 0 "quote"
 leaf fn 1 "vs.reader-host/sym"
@@ -15,4 +16,4 @@ leaf fn 8 "vs.form-runtime/makeList"
 inline vs.macros/-list2
 inline vs.macros/-sym
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

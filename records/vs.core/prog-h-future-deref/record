@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog-h-future-deref
 source src/vs/core.vs
 span sha256:8e4038e3aba2ae3a1a95a69cc0fe5dfa0c8718614b732a5699510a483ff694d0 795
-module fn fn.wasm sha256:6876964c184bf98594951d0e4b7994d351249a8a1a118b0d4124b85bb63bf652 2837 kind=1
+order 1377
+module fn fn.wasm sha256:eeebf2a8a2b53f4ff6ecbbf5925f08d537de747bf4c9fc27b962c7ddc20d1467 1843 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -12,28 +13,18 @@ leaf fn 5 "java.util.concurrent.FutureTask"
 leaf fn 6 "values-equal"
 leaf fn 7 "\x02:slot"
 leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "\x02:cell"
-leaf fn 10 "vs.core/rt-atom-peek"
-leaf fn 11 "vs.core/rt-seqat"
-leaf fn 12 "java.util.concurrent.ExecutionException"
-leaf fn 13 "vs.core/prog-h-exc-tostring"
-leaf fn 14 "vs.core/prog-h-throwable"
-leaf fn 15 "\x02:cause"
-leaf fn 16 "vs.core/rt-passoc"
-leaf fn 17 "throw-error"
-leaf fn 18 "java.util.concurrent.CancellationException"
-leaf fn 19 "future was cancelled"
-leaf fn 20 "java.lang.IllegalStateException"
-leaf fn 21 "deref: the future is still pending"
-leaf fn 22 "deref: reentrant deref of a future being forced on this thread"
-leaf fn 23 "vs.core/prog-h-vfuture-force"
-leaf fn 24 "vs.core/prog-h-vfuture-deref-slot"
-leaf fn 25 "vs.core/prog-h-future-failed?"
-leaf fn 26 "vs.core/prog-h-delay-force"
-leaf fn 27 "js/kr.runtime_deref"
-inline vs.core/prog-h-vfuture-read
+leaf fn 9 "vs.core/prog-h-vfuture-status"
+leaf fn 10 "vs.core/prog-h-vfuture-read"
+leaf fn 11 "java.lang.IllegalStateException"
+leaf fn 12 "deref: reentrant deref of a future being forced on this thread"
+leaf fn 13 "vs.core/prog-h-throwable"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.core/prog-h-vfuture-force"
+leaf fn 16 "vs.core/prog-h-vfuture-deref-slot"
+leaf fn 17 "vs.core/prog-h-future-failed?"
+leaf fn 18 "vs.core/prog-h-delay-force"
+leaf fn 19 "js/kr.runtime_deref"
 inline vs.core/prog-h-vfuture-slot
-inline vs.core/prog-h-vfuture-status
 inline vs.core/prog-h-vfuture?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,8 +2,9 @@ vs-record 1
 name vs.ir/vs-emit-throw
 source src/vs/ir.vs
 span sha256:5a109fe76448a99022c4dc823d588f4e831fcd7dac7db6c12a82db73164b13fa 88
+order 32
 module fn fn.wasm sha256:aed93138e3c12edd48528d6db06e1d6931d597cf9346581b191865b00b658afd 454 kind=1
 leaf fn 0 "expr"
 leaf fn 1 "vs.ir/vs-emit-ir-inner"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

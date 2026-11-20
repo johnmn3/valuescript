@@ -1,40 +1,9 @@
 vs-record 1
 name vs.core/prog--empty?--1
 source src/vs/core.vs
-<<<<<<< HEAD
 span sha256:36dc847143fae757d394b22d95189f7999ddcdcfdf8ddc87b728f7d1b9ffef5f 734
-module fn fn.wasm sha256:3b4f87985266db58dd533b88fa52c2a280bbe1d4ee67ed8dcbdc1f6d38dfbd0f 2368 kind=1
-leaf fn 0 "vs.core/rt-map?"
-leaf fn 1 "\x02:vs-type"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/-c2-get3"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 " vs-jview"
-leaf fn 6 "vs.core/rt-var-find"
-leaf fn 7 "vs.core/rt-call1"
-leaf fn 8 "vs.core/rt-lazy?"
-leaf fn 9 "vs.core/prog--seq"
-leaf fn 10 "vs.core/rt-raw?"
-leaf fn 11 "vs.core/rt-str?"
-leaf fn 12 "vs.core/rt-strlen"
-leaf fn 13 "values-equal"
-leaf fn 14 "vs.core/rt-count"
-leaf fn 15 "vs.core/rt-seqkind"
-leaf fn 16 "vs.core/flat-map?"
-leaf fn 17 "vs.core/flat-map-n"
-leaf fn 18 "java.lang.IllegalArgumentException"
-leaf fn 19 "Don't know how to create ISeq from: "
-leaf fn 20 "vs.core/rt-jstype"
-leaf fn 21 "vs.core/prog--str--2"
-leaf fn 22 "vs.core/prog-h-throwable"
-leaf fn 23 "throw-error"
-leaf fn 24 "vs.core/rt-seqn"
-inline vs.core/prog-h-jview
-layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-span sha256:59dc80ccac8e275a47258005a4587ad08cb547404c7f7a1ce1b06dfe6adb7ac4 597
-module fn fn.wasm sha256:4ae4fec91f26aee68a4e01b14337b532dd8ea9b4aed294b8449c4d19cba27285 2453 kind=1
+order 415
+module fn fn.wasm sha256:1682820d20be2fca5cfe007157022daf111101b32a3629ab75992a181296bcc0 2642 kind=1
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "seq"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -54,14 +23,15 @@ leaf fn 15 "vs.core/rt-strlen"
 leaf fn 16 "values-equal"
 leaf fn 17 "vs.core/rt-count"
 leaf fn 18 "vs.core/rt-seqkind"
-leaf fn 19 "java.lang.IllegalArgumentException"
-leaf fn 20 "Don't know how to create ISeq from: "
-leaf fn 21 "vs.core/rt-jstype"
-leaf fn 22 "vs.core/prog--str--2"
-leaf fn 23 "vs.core/prog-h-throwable"
-leaf fn 24 "throw-error"
-leaf fn 25 "vs.core/rt-seqn"
+leaf fn 19 "vs.core/flat-map?"
+leaf fn 20 "vs.core/flat-map-n"
+leaf fn 21 "java.lang.IllegalArgumentException"
+leaf fn 22 "Don't know how to create ISeq from: "
+leaf fn 23 "vs.core/rt-jstype"
+leaf fn 24 "vs.core/prog--str--2"
+leaf fn 25 "vs.core/prog-h-throwable"
+leaf fn 26 "throw-error"
+leaf fn 27 "vs.core/rt-seqn"
 inline vs.core/prog-h-jview
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

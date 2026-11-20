@@ -1,12 +1,15 @@
 vs-record 1
 name vs.core/prog-h-hof-stages
 source src/vs/core.vs
-span sha256:6bb5126c57e8d37b238ba882f62c2a60959e080ed44c825e8828a7a7193ea2cf 106
-module fn fn.wasm sha256:e48625b7f1f0da44368502edc8489d932b803b6898a4152e8811ff0a131e5a95 547 kind=1
-leaf fn 0 "vs.core/rt-xf-kind"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-xf-arg"
-leaf fn 3 "vs.core/rt-accnew"
-leaf fn 4 "vs.core/rt-accpush"
+span sha256:efe55416658ee2a90bec708bac0e5ee4142e42656b61ffcfa440553e5964b017 176
+order 820
+module fn fn.wasm sha256:c1f4ee68066aa8ea7331c455f2b733da9b150ef99760f306a41b87aef5236ea5 698 kind=1
+leaf fn 0 "vs.core/rt-xf?"
+leaf fn 1 "vs.core/rt-xf-kind"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-xf-arg"
+leaf fn 4 "vs.core/rt-accnew"
+leaf fn 5 "vs.core/rt-accpush"
+leaf fn 6 "vs.core/rt-xf-new"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-54695f268248e10e
+source vendor/eve/src/eve/vec.cljc
+span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
+order 1011319
+module clo-54695f268248e10e clo-54695f268248e10e.wasm sha256:63f0ca7fbdc92a536643cb703c8470117d246b334917cf59f68e3247b207e67b 483 kind=1 cid=clo-54695f268248e10e capc=2 argc=0 arity=66
+leaf clo-54695f268248e10e 0 "nth"
+leaf clo-54695f268248e10e 1 "eve.vec/nth-impl"
+leaf clo-54695f268248e10e 2 "vs.core/num-inc"
+leaf clo-54695f268248e10e 3 "clo-baf818ef7d6ea155"
+leaf clo-54695f268248e10e 4 "cons"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -3,7 +3,7 @@ name eve.codec/encode-val-out-of-line
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:41a541aab31dd3dd3aed3647e88fd5ffc1ae657b5dc437f9c364496ea99e11d1 618
 module meta meta.wasm sha256:1aed47cfb971a807b668b59509a843a32da8191e9b11455dbc37f8c09ff55825 1023 kind=0
-module fn fn.wasm sha256:5cd39e919bd62ef47a96717a3a116aa5bce1e9b32fdd2021e3786c21c2b56912 1633 kind=1 arity=66
+module fn fn.wasm sha256:b3934883e5ca8c8221641a80cbe95c5700039d18a647fd1c6ebc2116953e0196 2789 kind=1 arity=66
 leaf meta 0 "eve.codec/encode-val-out-of-line"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,9 +39,8 @@ leaf fn 14 "get"
 leaf fn 15 "vs.core/num-long"
 leaf fn 16 "vs.core/rt-lng-bits"
 leaf fn 17 "vs.core/num-add"
-leaf fn 18 "vs.core/num-ushr"
 inline eve.codec/put-i32-le!
 inline eve.codec/tagged
 inline eve.deftype-proto.serialize/write-value-block!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/purity-join
 source src/vs/macros.vs
 span sha256:25470a1d5fc1073c33479d267fd21372be0cee79b9e13fcae7617c5457bab08c 166
+order 415
 module fn fn.wasm sha256:2d5c981fdc61a01d1bac266a3a8c5e07cc7eadf59545f5e94cd6f2cd27eec663 1944 kind=1
 leaf fn 0 "impure"
 leaf fn 1 "vs.macros/-strict-eq"
@@ -9,4 +10,4 @@ leaf fn 2 "unknown"
 leaf fn 3 "pure"
 inline vs.macros/-val-eq
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

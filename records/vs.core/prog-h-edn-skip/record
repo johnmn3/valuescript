@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-skip
 source src/vs/core.vs
 span sha256:c3324860aca8f8f47cfbbef8cf3a0f05e0cf325427e9380441fd90784f778013 147
+order 2344
 module fn fn.wasm sha256:2ce9d7ce71bc1053bc26fc929fb121f9fae4df9f0e0b71b67cc6fadd06742765 844 kind=1
 leaf fn 0 "vs.core/rt-vec-in?"
 leaf fn 1 "vs.core/rt-seqat"
@@ -9,4 +10,4 @@ leaf fn 2 "values-equal"
 leaf fn 3 "vs.core/prog-h-edn-is?"
 inline vs.core/prog-h-edn-at
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

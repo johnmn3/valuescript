@@ -2,8 +2,8 @@ vs-record 1
 name eve.guard/->LazyMap
 source vendor/eve/src/eve/guard.clj
 span sha256:c4f46977ab5d2b59fe8b7122b35ad5bafe924c3545f41ef90163e4c0fad28344 1664
-order 1007916
-module fn fn.wasm sha256:ebe74cf5d2808a32edbf25d054340f4ea09da0375e39129ba4c472dfcf32cc22 560 kind=1 arity=66
+order 1007927
+module fn fn.wasm sha256:d9900eae611e14fe8246894f87261c555559d3588a01aa0395c484e68d29bf39 564 kind=1 arity=66
 module clo-51b9fe68fdcbcc93 clo-51b9fe68fdcbcc93.wasm sha256:699f847a80fc622ee50eceb0e7615ad7fa2bd4507bc59d3c1672d1cb9fc3941d 1762 kind=1 cid=clo-51b9fe68fdcbcc93 capc=0 argc=1 arity=65
 module clo-6b33364cd64376c7 clo-6b33364cd64376c7.wasm sha256:c0b50c8386187b17e2742fa371a0c3bbcda5b7afc5673005a84ef77f423c8906 376 kind=1 cid=clo-6b33364cd64376c7 capc=2 argc=1 arity=67
 module clo-713ba1b975e234f7 clo-713ba1b975e234f7.wasm sha256:e9c0017a0939f1c7eb93c00caf30ab7fbece38c230efa104e12e85c6b93f8737 1803 kind=1 cid=clo-713ba1b975e234f7 capc=0 argc=1 arity=65
@@ -29,7 +29,7 @@ module clo-9e2aadef1111119a clo-9e2aadef1111119a.wasm sha256:519e32d04e36e85d790
 module clo-7e7486cfc55ffc44 clo-7e7486cfc55ffc44.wasm sha256:f774f87468918a1e120a2c8c082a76ce5569a20ae753b783393553fd7a97437e 1732 kind=1 cid=clo-7e7486cfc55ffc44 capc=0 argc=1 arity=65
 module clo-bec4fe9ac048b72c clo-bec4fe9ac048b72c.wasm sha256:b2bffdba2119e2222003dbfa68975b6254faa8fd3d909bb08f70c3a46951764d 421 kind=1 cid=clo-bec4fe9ac048b72c capc=0 argc=1 arity=65
 module clo-ee957000c51ca9a8 clo-ee957000c51ca9a8.wasm sha256:2dd0ae192247f054025c8a09d45411da233b387e9dfa591e72699b0a72250010 1659 kind=1 cid=clo-ee957000c51ca9a8 capc=0 argc=3 arity=67
-module clo-cacd0ff140452c1e clo-cacd0ff140452c1e.wasm sha256:bbefe27cb5283932dab8b3768b682067b48c161a69ff8780b117e60cea240886 2309 kind=1 cid=clo-cacd0ff140452c1e capc=0 argc=1 arity=65
+module clo-cacd0ff140452c1e clo-cacd0ff140452c1e.wasm sha256:240b31840fa2a83eb76e0346de3ff770984860e0d1eab5e9146247d2daa660c0 2309 kind=1 cid=clo-cacd0ff140452c1e capc=0 argc=1 arity=65
 module clo-acd0868c33c33c99 clo-acd0868c33c33c99.wasm sha256:b3da340edc361b781cf8bdb56fa4f270444b47e9e42a50854445256abb84337f 1562 kind=1 cid=clo-acd0868c33c33c99 capc=0 argc=1 arity=65
 module clo-938d3bb3f45fe55a clo-938d3bb3f45fe55a.wasm sha256:c9deef4b0d7cd486d2936ed4c261a4619bbe967d77b20d5239a8129920409020 363 kind=1 cid=clo-938d3bb3f45fe55a capc=0 argc=2 arity=66
 module clo-52ecbdda1dc7bab2 clo-52ecbdda1dc7bab2.wasm sha256:25692bdebf8a46c2a9cb25ed68445e5b70516d490e1ee9118c70967d1cb92ac5 1560 kind=1 cid=clo-52ecbdda1dc7bab2 capc=0 argc=1 arity=65
@@ -435,4 +435,4 @@ leaf clo-cab1b1951b792165 14 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf clo-cab1b1951b792165 15 "lookup-value"
 leaf clo-cab1b1951b792165 16 "vs.core/rt-ptab-call1"
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

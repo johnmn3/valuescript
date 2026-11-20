@@ -3,7 +3,7 @@ name eve.net.ed25519/fmul
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:fe64ce742826a98d84397f9d616497ad70a51124863b4526fcb54e914aaa5dba 421
 module meta meta.wasm sha256:57fa545126dcdf05095cb9b8cf46803056428eb70b90dff70613c8bafb4c08b1 808 kind=0
-module fn fn.wasm sha256:f6472edc7c67f568cbf236051cd9681450438dfb9b3e014ae0ed9d57ef38e9d5 1275 kind=1 arity=66
+module fn fn.wasm sha256:586eb7a01493001e02b083d56751050df444097dc8d5cd9051417d0872e728c0 1275 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/fmul"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +21,7 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-29821e3e52b83d5c"
+leaf fn 0 "clo-0adfc44e3485af7c"
 leaf fn 1 "range"
 leaf fn 2 "mapv"
 leaf fn 3 "vs.core/rt-lng-bits"
@@ -36,4 +36,4 @@ leaf fn 11 "vs.core/num-mul"
 leaf fn 12 "assoc"
 inline eve.net.ed25519/car
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

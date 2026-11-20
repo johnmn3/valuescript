@@ -1,8 +1,9 @@
 vs-record 1
 name vs.wasm.backend/d-emit-tail-node
 source src/vs/wasm/backend.vs
-span sha256:cb8f8f7d2a3bb263dfcdb0e5a1d2136a9ee6058a7afa9bc991c5adb4b2c95347 3317
-module fn fn.wasm sha256:58c224ad3c71e6ac8f448bec0c6ee3aaad480c6eff8de8826a1402d8a215cdf4 6432 kind=1
+span sha256:e6271980372eb7f69c21791e2d1475ae83fb429306a890d605dcd11aa671bb4b 3346
+order 186
+module fn fn.wasm sha256:3822d2d1b040547a7bb30c5f383906d69a340b1936cf307a9d59e56f168af804 6347 kind=1
 module clo-fab6dda282d9433d clo-fab6dda282d9433d.wasm sha256:31ef152cd6f47dd51ba763cd80ec42df65941e8d1c29edb773d991b731fbf56a 395 kind=1 cid=clo-fab6dda282d9433d capc=3 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "values-equal"
@@ -56,23 +57,22 @@ leaf fn 48 "vs.jit-wasm/w5-binding-mt"
 leaf fn 49 "vs.jit-wasm/w5-hold-slot?"
 leaf fn 50 "vs.jit-wasm/w5-hold-scalar-node?"
 leaf fn 51 "vs.jit-wasm/w5-env-put"
-leaf fn 52 "vs.jit-wasm/w5-bool-init-kind"
-leaf fn 53 "vs.jit-wasm/w5-boollocal-kind"
-leaf fn 54 "greater-than"
-leaf fn 55 "vs.jit-wasm/w5-boolmark"
-leaf fn 56 "vs.jit-wasm/w5-nummark-env"
-leaf fn 57 "vs.jit-wasm/w5-holdmark"
-leaf fn 58 "vs.jit-wasm/w5-typekey-call?"
-leaf fn 59 "vs.jit-wasm/w5-typekey-marker"
-leaf fn 60 "vs.jit-wasm/windex"
-leaf fn 61 "vs.compiler-utils/form-count"
-leaf fn 62 "vs.jit-wasm/w5-ah-noreturn-callee?"
-leaf fn 63 "\x01wasm\x00drop"
-leaf fn 64 "vs.wasm.backend/d-emit-typed-node"
-leaf fn 65 "vs.wasm.backend/d-ah-hook"
-leaf fn 66 "vs.wasm.backend/rt-pos-link"
-leaf fn 67 "vs.compiler-utils/dsl-list2"
-leaf fn 68 "\x01wasm\x00unreachable"
+leaf fn 52 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 53 "greater-than"
+leaf fn 54 "vs.jit-wasm/w5-boolmark"
+leaf fn 55 "vs.jit-wasm/w5-nummark-env"
+leaf fn 56 "vs.jit-wasm/w5-holdmark"
+leaf fn 57 "vs.jit-wasm/w5-typekey-call?"
+leaf fn 58 "vs.jit-wasm/w5-typekey-marker"
+leaf fn 59 "vs.jit-wasm/windex"
+leaf fn 60 "vs.compiler-utils/form-count"
+leaf fn 61 "vs.jit-wasm/w5-ah-noreturn-callee?"
+leaf fn 62 "\x01wasm\x00drop"
+leaf fn 63 "vs.wasm.backend/d-emit-typed-node"
+leaf fn 64 "vs.wasm.backend/d-ah-hook"
+leaf fn 65 "vs.wasm.backend/rt-pos-link"
+leaf fn 66 "vs.compiler-utils/dsl-list2"
+leaf fn 67 "\x01wasm\x00unreachable"
 leaf clo-fab6dda282d9433d 0 "vs.jit-wasm/forms-nth"
 leaf clo-fab6dda282d9433d 1 "vs.wasm.backend/d-emit-stmt"
 inline vs.wasm.backend/cx-mb
@@ -83,4 +83,4 @@ inline vs.wasm.backend/d-sc-open
 inline vs.wasm.backend/d-tail-release
 inline vs.wasm.backend/lsym
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

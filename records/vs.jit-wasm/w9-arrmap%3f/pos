@@ -3,6 +3,10 @@ vs-pos 1 relative
 341 2 2 11 2 29
 355 2 2 3 34 14
 357 2 3 12 3 27 vs.jit-wasm/ir-type-key
+621 2 -13 63 -13 84
+626 2 3 12 3 27 vs.jit-wasm/ir-type-key
+781 2 -13 51 -13 85 vs.jit-wasm/-u5-strget
+783 2 3 12 3 27 vs.jit-wasm/ir-type-key
 853 2 3 9 3 39
 950 2 3 5 34 13
 952 2 4 16 4 25 vs.jit-wasm/-wsrn

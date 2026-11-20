@@ -3,7 +3,7 @@ name eve.net.ed25519/verify
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:07caebfbaecd4d27906a27132a815773810cc183f9e7b40523a61dac9a3eec35 538
 module meta meta.wasm sha256:fe78ac272143b696df8cda7c12e060b74a6d36cd11a8d3e82c31ab9fe0712799 909 kind=0
-module fn fn.wasm sha256:be6d1ca361813eaf9666ba3ff604a0a7a84b1ab1a169b0993ace2db92d3f660b 4162 kind=1 arity=67
+module fn fn.wasm sha256:0cc9789407e91410677ece731129860117e7aa522b97bfa8899c17cee3e0069a 4162 kind=1 arity=67
 leaf meta 0 "eve.net.ed25519/verify"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,12 +24,12 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "vs.core/char-count"
-leaf fn 2 "vs.core/num-equals"
-leaf fn 3 "eve.net.ed25519/unpack25519"
-leaf fn 4 "eve.net.ed25519/pack25519"
-leaf fn 5 "nth"
-leaf fn 6 "vs.core/num-mod"
-leaf fn 7 "assoc"
+leaf fn 2 "eve.net.ed25519/unpack25519"
+leaf fn 3 "eve.net.ed25519/pack25519"
+leaf fn 4 "nth"
+leaf fn 5 "vs.core/num-mod"
+leaf fn 6 "assoc"
+leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "subvec"
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "eve.net.ed25519/L"
@@ -68,4 +68,4 @@ inline eve.net.ed25519/unpack-neg
 inline eve.net.ed25519/well-formed?
 inline eve.net.sha512/sha512
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,9 +2,10 @@ vs-record 1
 name vs.wasm.encode/b!
 source src/vs/wasm/encode.vs
 span sha256:71657ddaef96fb2aba638d054e574463e4a9fc5ca3171e7bc663d091c5f52104 52
+order 54
 module fn fn.wasm sha256:cd1abdfd31fd0696200fc0c9c1e78fd55a2746bd1f5b587f51eb779e5a80de9b 416 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.wasm.encode/st-mb
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,11 +2,12 @@ vs-record 1
 name clo-8bda8ccd4608391a
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f7bcc4d218f59ef83f4896ff573312a24b8079f8a669351d9b81096820954ee7 1134
-order 1011296
-module clo-8bda8ccd4608391a clo-8bda8ccd4608391a.wasm sha256:4996f448940b79abe229269dab3d224bd3e022e784131a4be01e26fde363495f 428 kind=1 cid=clo-8bda8ccd4608391a capc=2 argc=0 arity=66
+order 1011309
+module clo-8bda8ccd4608391a clo-8bda8ccd4608391a.wasm sha256:64d7cda4645a3571696906fed8597a8556a4d34ab6c785ef25250fc3625fe714 638 kind=1 cid=clo-8bda8ccd4608391a capc=2 argc=0 arity=66
 leaf clo-8bda8ccd4608391a 0 "vs.core/char-count"
-leaf clo-8bda8ccd4608391a 1 "vs.core/num-dec"
-leaf clo-8bda8ccd4608391a 2 "wVarint"
-leaf clo-8bda8ccd4608391a 3 "vs.interop/invoke"
-layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+leaf clo-8bda8ccd4608391a 1 "vs.core/rt-lng-bits"
+leaf clo-8bda8ccd4608391a 2 "vs.core/num-dec"
+leaf clo-8bda8ccd4608391a 3 "wVarint"
+leaf clo-8bda8ccd4608391a 4 "vs.interop/invoke"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

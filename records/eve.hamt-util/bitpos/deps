@@ -1,7 +1,8 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.hamt-util/mask-hash
 eve.host/long
-list
 vs.core/num-long
 vs.core/num-shl
 vs.core/num-ulong

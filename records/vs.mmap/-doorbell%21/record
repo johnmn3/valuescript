@@ -2,7 +2,7 @@ vs-record 1
 name vs.mmap/-doorbell!
 source src/vs/mmap.vs
 span sha256:61619f451fc2c983308be9a406578495be9148a21af719ffed191c57eabe8f79 423
-order 1008438
+order 1008449
 module fn fn.wasm sha256:d83be093f175710d7ce11b4dd75377868946d226e70e900b18132b8eb558da54 1140 kind=1 arity=64
 leaf fn 0 "VS_EVE_DOORBELL"
 leaf fn 1 "System/getenv"
@@ -16,4 +16,4 @@ leaf fn 8 "values-not-equal"
 leaf fn 9 "vs.mmap: the doorbell is not served (version word is not 1)"
 leaf fn 10 "\x02:doorbell"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

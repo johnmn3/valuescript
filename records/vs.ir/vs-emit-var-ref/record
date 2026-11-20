@@ -2,7 +2,8 @@ vs-record 1
 name vs.ir/vs-emit-var-ref
 source src/vs/ir.vs
 span sha256:3bc245b1750900236bf3d27c94e11c8ecbf4dad7c33149bdff58d1a10fac31a5 71
+order 4
 module fn fn.wasm sha256:5df36fc6a204b4672046f19a493a68c25750466903e680689095fee497a452de 484 kind=1
 leaf fn 0 "id"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

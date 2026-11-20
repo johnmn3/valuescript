@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-unbox-q
 source src/vs/jit_wasm.vs
 span sha256:e6525640d3afab73168e5259979463bab3da5357b44e1b0ad612db1bc68ffeb1 425
+order 519
 module fn fn.wasm sha256:1fb10bc608e8487e61b67d6cb652e6f2f721c7f31d8a5b7aff5210d4002b240d 737 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-const-int"
@@ -13,4 +14,4 @@ leaf fn 6 "vs.jit.wasm-builder/i32-load"
 leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-end"
 inline vs.jit-wasm/w5-op
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

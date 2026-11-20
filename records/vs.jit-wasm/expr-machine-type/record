@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/expr-machine-type
 source src/vs/jit_wasm.vs
 span sha256:3451feb061dad9ebcb14401c7e10f769e2fe2907caa220aa18c58511d2036f45 66
+order 12
 module fn fn.wasm sha256:3bfb5f4a8b62724921b9dcc4968ad687c18ad122a44936b147ce5c564b0a3d5a 356 kind=1
 leaf fn 0 "vs.jit-wasm/w13-expr-mt"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

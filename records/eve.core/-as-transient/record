@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/-as-transient
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:52e175adc626d680799d2854d8c0e5669e4519844f0465bee6fb8747f886de66 56
-order 1008118
+order 1008129
 module fn fn.wasm sha256:ac2a82611ee71ddfe6dff059875b84bd6250a5eee5bc9075f9db0adef66be3a7 430 kind=1 arity=65
 leaf fn 0 "eve.core/IEditableCollection--vs-t--as-transient"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

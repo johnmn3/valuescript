@@ -1,8 +1,9 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.flat-io/buf
 eve.flat-io/buf-bytes
 eve.flat.chunk/byte-len
-list
 vs.core/prog-h-def-meta!
 vs.core/rt-field
 vs.core/rt-field2

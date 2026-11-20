@@ -2,6 +2,7 @@ vs-record 1
 name vs.ir/vs-emit-bindings
 source src/vs/ir.vs
 span sha256:543aa252214cdfc70289917e8776488d6be4759c8b14652afac1c67b556d86a8 195
+order 13
 module fn fn.wasm sha256:fbe9184d762b95405aea37344b846cf392abf5cdb45a14f100ce174e69c567dd 1097 kind=1
 module clo-6f4a52eed405e83c clo-6f4a52eed405e83c.wasm sha256:c4666fe4d43719bca5b8ec81a0c538bebc4f4bce68c40b49a30641c9d277b8b7 467 kind=1 cid=clo-6f4a52eed405e83c capc=0 argc=1
 module clo-a039e6a45d360cc9 clo-a039e6a45d360cc9.wasm sha256:04d04a631d5569b113d5a82934c495ab9c0628540dd5344d508178334346e92f 354 kind=1 cid=clo-a039e6a45d360cc9 capc=0 argc=1
@@ -18,4 +19,4 @@ leaf clo-a039e6a45d360cc9 0 "vs.ir/emit-binding-init"
 inline vs.ir/anode-view-or-self
 inline vs.ir/map-form
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,36 +2,38 @@ vs-record 1
 name eve.atom/persistent-atom-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:8a81565721cf644e5bd2c948216d53422b8c4b05f88de228a246602fbe69edde 2995
-module meta meta.wasm sha256:76198a70dc0257307729b73b331332b87917a4a8d52d7337c7d4fb93731cb798 2628 kind=0
-module fn fn.wasm sha256:432c9fb88a4695f729b5d0e4f734ea8ea620eca0bb00c995f1176b0ce45231f8 3468 kind=1 arity=66 rest=1
+module meta meta.wasm sha256:e3027f904340d609cd7ab0fee3c7877d3bef41af3bd2f0eb94ff2c8615265c4a 2684 kind=0
+module fn fn.wasm sha256:5cdaac463f76c63d0e20b5fb3b6efe7153c370cbd9d8b9ace8b16c3d41e12b69 3472 kind=1 arity=66 rest=1
 leaf meta 0 "eve.atom/persistent-atom-domain"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01persistent-atom-domain"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Open or create the mmap domain at base-path (joins when its files exist).\x0a   Cached by path: the same path returns the same domain until\x0a   close-atom-domain!. Returns an MmapAtomDomain. The process whose exclusive\x0a   create of the .root file succeeds creates the domain; every other joins \xe2\x80\x94\x0a   never a check of the file's existence then a create, which two processes\x0a   opening a fresh domain together both pass (each initialised the domain\x0a   over the other's writes).\x0a\x0a   Durability is the default shape of a disk domain: unless the opener\x0a   says otherwise, the domain is JOURNALED \xe2\x80\x94 commits append a record to\x0a   <base>.journal and the journal force is the commit point; the .root\x0a   file is a checkpoint (cleanup-sweep journal verdict, 2026-11-07: the\x0a   disk tier is journaled by design). The named opt-outs: :journal? false\x0a   keeps durable commits without the journal file (the pre-CAS sweep +\x0a   root-range force per commit carry durability alone); :durable? false\x0a   is the non-durable comms form \xe2\x80\x94 no journal, no forces, sync! is the\x0a   caller's explicit barrier. :mem-budget (bytes) caps the domain's total\x0a   region growth \xe2\x80\x94 refused growth names the budget, never the host's\x0a   out-of-memory; the MEM-BUDGET-* constants are the per-target defaults.\x0a   :segment-bytes (a power of two) sets the region mapping window \xe2\x80\x94\x0a   presentation, not format: it is stored nowhere in the domain's\x0a   files, and processes may join the same domain with different\x0a   windows."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01base-path"
-leaf meta 12 "\x01&"
-leaf meta 13 "\x02:keys"
-leaf meta 14 "\x02:or"
-leaf meta 15 "\x01capacities"
-leaf meta 16 "\x01lustre?"
-leaf meta 17 "\x01durable?"
-leaf meta 18 "\x01journal?"
-leaf meta 19 "\x01journal-batch"
-leaf meta 20 "\x01journal-window-ms"
-leaf meta 21 "\x01coalesc-descriptors"
-leaf meta 22 "\x01mem-budget"
-leaf meta 23 "\x01segment-bytes"
-leaf meta 24 "zipmap"
-leaf meta 25 "list"
-leaf meta 26 "merge"
-leaf meta 27 "vs.core/prog-h-def-meta!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-of-fnv"
+leaf meta 4 "\x02:ns"
+leaf meta 5 "eve.atom"
+leaf meta 6 "vs.core/rt-ns-of"
+leaf meta 7 "\x02:name"
+leaf meta 8 "\x01persistent-atom-domain"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "Open or create the mmap domain at base-path (joins when its files exist).\x0a   Cached by path: the same path returns the same domain until\x0a   close-atom-domain!. Returns an MmapAtomDomain. The process whose exclusive\x0a   create of the .root file succeeds creates the domain; every other joins \xe2\x80\x94\x0a   never a check of the file's existence then a create, which two processes\x0a   opening a fresh domain together both pass (each initialised the domain\x0a   over the other's writes).\x0a\x0a   Durability is the default shape of a disk domain: unless the opener\x0a   says otherwise, the domain is JOURNALED \xe2\x80\x94 commits append a record to\x0a   <base>.journal and the journal force is the commit point; the .root\x0a   file is a checkpoint (cleanup-sweep journal verdict, 2026-11-07: the\x0a   disk tier is journaled by design). The named opt-outs: :journal? false\x0a   keeps durable commits without the journal file (the pre-CAS sweep +\x0a   root-range force per commit carry durability alone); :durable? false\x0a   is the non-durable comms form \xe2\x80\x94 no journal, no forces, sync! is the\x0a   caller's explicit barrier. :mem-budget (bytes) caps the domain's total\x0a   region growth \xe2\x80\x94 refused growth names the budget, never the host's\x0a   out-of-memory; the MEM-BUDGET-* constants are the per-target defaults.\x0a   :segment-bytes (a power of two) sets the region mapping window \xe2\x80\x94\x0a   presentation, not format: it is stored nowhere in the domain's\x0a   files, and processes may join the same domain with different\x0a   windows."
+leaf meta 12 "\x02:arglists"
+leaf meta 13 "\x01base-path"
+leaf meta 14 "\x01&"
+leaf meta 15 "\x02:keys"
+leaf meta 16 "\x02:or"
+leaf meta 17 "\x01capacities"
+leaf meta 18 "\x01lustre?"
+leaf meta 19 "\x01durable?"
+leaf meta 20 "\x01journal?"
+leaf meta 21 "\x01journal-batch"
+leaf meta 22 "\x01journal-window-ms"
+leaf meta 23 "\x01coalesc-descriptors"
+leaf meta 24 "\x01mem-budget"
+leaf meta 25 "\x01segment-bytes"
+leaf meta 26 "zipmap"
+leaf meta 27 "list"
+leaf meta 28 "merge"
+leaf meta 29 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "seq?"
@@ -92,4 +94,4 @@ inline eve.atom/MmapAtomDomain--vs-new
 inline eve.process/create-exclusive!
 inline eve.process/ensure-parent-dir!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

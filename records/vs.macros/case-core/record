@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/case-core
 source src/vs/macros.vs
 span sha256:8fdb960f4c9cd7af373bbeb755d9f685a891185cbebefcd734e5a40f8e07b780 359
+order 118
 module fn fn.wasm sha256:da2d12fc67a7e1eb5a95b8252267f639bcefbaf2ffa95990faa0b9de315411e1 2068 kind=1
 leaf fn 0 "case__"
 leaf fn 1 "str"
@@ -24,4 +25,4 @@ inline vs.macros/-sym
 inline vs.macros/-vec2
 inline vs.macros/tmp-sym
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

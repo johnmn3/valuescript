@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/-u37-ref-other
 source src/vs/jit_wasm.vs
 span sha256:fa47954716240595444677e7c2f31fed9421493dd6201800d7f4b128d2bd9f7a 596
+order 999
 module fn fn.wasm sha256:6e22bc8dfb9794908adb4407f14e0ac7e07a4004c014338ddbe8afff263b2e63 1273 kind=1
 leaf fn 0 "number?"
 leaf fn 1 "vs.jit-wasm/-cid-byte"
@@ -12,4 +13,4 @@ leaf fn 5 "values-equal"
 inline vs.jit-wasm/-cid-i32
 inline vs.jit-wasm/-cid-leaf?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

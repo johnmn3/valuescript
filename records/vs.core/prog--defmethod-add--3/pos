@@ -11,7 +11,3 @@ vs-pos 1 relative
 1137 2 4 12 4 92
 1154 2 2 3 4 94
 1162 0 0 0 0 0
-== clo-cb104adc4e10fb03
-vs-pos 1 relative
-321 2 3 9 3 84 vs.core/prog--swap!--4
-325 0 0 0 0 0

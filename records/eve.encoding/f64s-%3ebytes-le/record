@@ -3,7 +3,7 @@ name eve.encoding/f64s->bytes-le
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:af3308cd18e245e5cf458fd128b67fbc621c3548e756158f416172025db80563 153
 module meta meta.wasm sha256:609d84181419dd4c6bfa99d5c4731fcef6f42e19fd0b13b4b44c8afa6f1fe06b 651 kind=0
-module fn fn.wasm sha256:f90749ec299c0025ff9cd788a4c9819c41ea189f4b0687ae009fa62931ef27db 1943 kind=1 arity=65
+module fn fn.wasm sha256:6abe474f2e4599a55aba92a485d61679a9ff3c5b1939248db1d1a211bb605042 2117 kind=1 arity=65
 leaf meta 0 "eve.encoding/f64s->bytes-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn 18 "vs.core/rt-drop-own"
 inline eve.encoding/arraycopy
 inline eve.encoding/f64-le-bytes
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

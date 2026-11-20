@@ -2,24 +2,26 @@ vs-record 1
 name eve.net.sha256/add
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:2dbe13e7534fe361bcb0dedc2ba5a1a4110d40e3cb56b37196efd7e3233b0020 42
-module meta meta.wasm sha256:2eae3362e88752759111628785db3f9947e2f6f4279e0c6fb6c04ad9d6a18866 710 kind=0
+module meta meta.wasm sha256:f851b7acd025b9a720312b036da3f2ab5914ea92e905a60cbb929e3f020583af 766 kind=0
 module fn fn.wasm sha256:e815fc64b04599ddefe716bbf95ac02605131ff9171057b1bfca58653486f755 446 kind=1 arity=65 rest=1
 leaf meta 0 "eve.net.sha256/add"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.sha256"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01add"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01&"
-leaf meta 10 "\x01xs"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-of-fnv"
+leaf meta 4 "\x02:ns"
+leaf meta 5 "eve.net.sha256"
+leaf meta 6 "vs.core/rt-ns-of"
+leaf meta 7 "\x02:name"
+leaf meta 8 "\x01add"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01xs"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-add"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reduce"
@@ -27,4 +29,4 @@ leaf fn 3 "eve.net.u64/TWO32"
 leaf fn 4 "vs.core/num-mod"
 inline eve.net.u64/u32
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,6 +1,8 @@
 ==
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 eve.deftype-proto.data/compare-bytes
 eve.flat-io/chunk
 eve.flat-io/key-cmp
@@ -19,7 +21,6 @@ eve.flat.chunk/sym-cmp
 eve.flat.chunk/tag-at
 eve.flat.chunk/width-of
 get
-list
 not
 string?
 vs.core/num-add

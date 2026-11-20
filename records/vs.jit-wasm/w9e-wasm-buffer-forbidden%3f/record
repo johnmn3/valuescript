@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/w9e-wasm-buffer-forbidden?
 source src/vs/jit_wasm.vs
 span sha256:5a9aab2bdb6b459ad243ce06f2e7a4080c4866152eb724d5ff70865447cf5216 448
+order 1066
 module fn fn.wasm sha256:b810a1e761251a9921358c4c376bd3029dda793a6f768965740b615cbdee16df 1719 kind=1
 leaf fn 0 "values-equal"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

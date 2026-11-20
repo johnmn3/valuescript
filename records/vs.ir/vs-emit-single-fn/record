@@ -2,6 +2,7 @@ vs-record 1
 name vs.ir/vs-emit-single-fn
 source src/vs/ir.vs
 span sha256:d9d1cbd40a2fb53b4c0c1aff267834e773121d8d415d0cf4567e981838ed7c0a 211
+order 20
 module fn fn.wasm sha256:2a0eb6055b9832b3cdd691617698bb53182e80105d1a9f6f05792a9f1c0c684e 461 kind=1
 leaf fn 0 "vs.ir/__vs-irFnParams"
 leaf fn 1 "body"
@@ -9,4 +10,4 @@ leaf fn 2 "vs.ir/vs-emit-ir-inner"
 leaf fn 3 "vs.ir/ir-fn-meta"
 leaf fn 4 "vs.ir/__vs-irFnCreate"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,7 +2,7 @@ vs-record 1
 name vs.mmap/unmap!
 source src/vs/mmap.vs
 span sha256:4eb24c59a85c8683b8bdf4100d56685d1440f5d40daa82adbcb2b00202e026d2 96
-order 1008450
+order 1008461
 module fn fn.wasm sha256:9e7f44a8e82c769e77795a634cefc8a1455f0c256fd75d0abe18955ae0e5af1e 1038 kind=1 arity=65
 leaf fn 0 "\x02:path"
 leaf fn 1 "get"
@@ -21,4 +21,4 @@ leaf fn 13 "vs.core/rt-kvmap-own"
 leaf fn 14 "ex-info"
 leaf fn 15 "throw-error"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

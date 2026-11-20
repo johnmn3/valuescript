@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/unbox-int-form
 source src/vs/wasm/backend.vs
 span sha256:4396bad4d24dc723f8c8a934ca68dc99a804beb0e030187e906d9360f29df5ac 1006
+order 32
 module fn fn.wasm sha256:83e03a26a9d82914917640c954b2234d60032c2d0f12baa9e83a35134136ce56 1768 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
@@ -37,4 +38,4 @@ inline vs.wasm.backend/f64-toint32-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

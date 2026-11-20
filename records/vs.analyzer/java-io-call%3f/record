@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/java-io-call?
 source src/vs/analyzer.vs
 span sha256:5a5402356418d1088b24ae68dccb53512ddf90966dedbe6f5020a1e0bb64b8a0 983
-module fn fn.wasm sha256:f57749c3ff33c35d57d84f1a5a14a4726c362956657299e5d21f53e3efe33606 3742 kind=1
+order 942
+module fn fn.wasm sha256:9b2f2152d0e25d6a15de833cfe246dd09f7ced3445429017cccba17caf832266 3742 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs."
 leaf fn 2 "vs.analyzer/cljs-lowering?"
@@ -25,8 +26,4 @@ leaf fn 18 "vs.analyzer/string-form?"
 inline vs.analyzer/java-lowering?
 inline vs.analyzer/scope-local
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

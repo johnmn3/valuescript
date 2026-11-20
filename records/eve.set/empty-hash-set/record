@@ -2,9 +2,9 @@ vs-record 1
 name eve.set/empty-hash-set
 source vendor/eve/src/eve/set.cljc
 span sha256:795ed24275fa3a0232ccb15af1e8031fd0f5d9e90ebb37a0a41e51290638acef 1063
-order 1010057
+order 1010069
 module fn fn.wasm sha256:aef7eff0fd56b4a1ddc6e5bb3c8c95bd5fbbfd0fb771342535692d136c05f1d2 711 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:ab701ba4a0de054cdd300cc227033297bdf3459337ef1c0a7526c342cf1bf2b3 651 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:da963c996ccda41cce43b884301bad75ccc51499cb07d2d31922310a91d957fe 655 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "Eve data must be constructed inside a swap! (or an explicit Eve domain context)"
@@ -23,4 +23,4 @@ leaf fn.1 5 "vs.core/rt-struct-alloc-t"
 leaf fn.1 6 "vs.core/rt-dbl-bits"
 leaf fn.1 7 "vs.core/rt-struct-set-mut"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

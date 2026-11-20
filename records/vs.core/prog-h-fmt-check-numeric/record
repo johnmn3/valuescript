@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-check-numeric
 source src/vs/core.vs
 span sha256:d144ee6bf2ce8744cdac539eae8ecad9ae33d5942d276f988a3af52997b7de9f 347
+order 2196
 module fn fn.wasm sha256:14bc457f2054c5679963c27771764f7ebb99b67ef62668818fb8235471941efe 1991 kind=1
 leaf fn 0 "vs.core/prog--bit-and--2"
 leaf fn 1 "values-equal"
@@ -22,4 +23,4 @@ inline vs.core/prog-h-fmt-bad-flags
 inline vs.core/prog-h-fmt-has?
 inline vs.core/prog-h-fmt-missing-width
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

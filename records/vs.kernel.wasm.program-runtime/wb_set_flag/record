@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/wb_set_flag
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e54a9d28be28ca35b9122ac3fe299398bd9a5aa40051a8e2ba1b40f602b9564d 109
-module kbody k1.body sha256:57a57a9c119da4165cbc8a1a35fe71c38be26d50606f86a223cddffd615b1915 25 mode=k1
+module kbody k1.body sha256:91964c33cbd3202e7eed478aab338417939c1274160cecbce4b3af0367a465e6 25 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

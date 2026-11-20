@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-agg-try-site
 source src/vs/macros.vs
 span sha256:5ce30087668fd6f961cbd04448ceff42606f51b3694512cca7b8f080a2ddb6f6 10161
-module fn fn.wasm sha256:e2e28471d760da6cd3e10ee7f75b7e9eb1319f32932b802d53e6a7bdac197d66 20501 kind=1
+order 527
+module fn fn.wasm sha256:3a4a4e62d535db8ef636919007926a7cc845f62024211a869e1bf8c1d3b47105 20465 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "values-equal"
@@ -59,4 +60,4 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec2
 inline vs.macros/-vec3
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,18 +1,5 @@
 == fn
 vs-pos 1 relative
-<<<<<<< HEAD
-341 2 -1 36 -1 93
-343 2 2 45 2 62 vs.core/prog--meta--1
-1248 2 2 25 2 78 vs.core/prog-h-hof-apply
-1250 2 2 63 2 72
-1268 2 2 25 2 78 vs.core/prog-h-hof-apply
-1467 2 0 98 0 105
-1555 2 0 60 0 111 vs.core/prog-h-hof-apply
-1566 2 0 98 0 105
-1577 2 2 25 2 78 vs.core/prog-h-hof-apply
-1596 2 -1 36 -1 93
-1603 0 0 0 0 0
-=======
 341 2 2 3 2 79
 343 2 2 45 2 62
 352 2 2 25 2 78 vs.core/prog-h-hof-apply
@@ -20,4 +7,3 @@ vs-pos 1 relative
 372 2 2 25 2 78 vs.core/prog-h-hof-apply
 700 2 2 3 2 79
 707 0 0 0 0 0
->>>>>>> origin/main

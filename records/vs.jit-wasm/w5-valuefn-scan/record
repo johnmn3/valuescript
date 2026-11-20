@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-valuefn-scan
 source src/vs/jit_wasm.vs
 span sha256:a30b113295d38079562abe18315bc284142d65cf72e75a5484c9ead7cf077c0c 2074
+order 264
 module fn fn.wasm sha256:4ea7f4b43a64fb25189422093483cd2f05acd0efc6825e4a4239c679ad620713 4001 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/uni-map-kind"
@@ -25,4 +26,4 @@ inline vs.jit-wasm/interop-arg
 inline vs.jit-wasm/interop-argc
 inline vs.jit-wasm/ir-interop-target
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

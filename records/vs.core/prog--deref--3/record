@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog--deref--3
 source src/vs/core.vs
 span sha256:bb8d182aaf42e63c6d012cf6dc7ae782b583b5363863351f7a9360cdb8c7de5b 337
+order 1641
 module fn fn.wasm sha256:3b1b2161e1ca7e4a98f9f69c946a75d8317bbf068b977d1cdabedeceb220b0b7 1508 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
@@ -20,8 +21,4 @@ leaf fn 13 "vs.core/deref"
 inline vs.core/prog-h-promise?
 inline vs.core/prog-h-vfuture?
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

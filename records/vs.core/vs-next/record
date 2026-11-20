@@ -2,8 +2,9 @@ vs-record 1
 name vs.core/vs-next
 source src/vs/core.vs
 span sha256:18f792793f7d6081551c047e560e1fdb2227c62fae99b02819f9974aedca7bae 398
+order 99
 module fn fn.wasm sha256:20ef1612433ba3b6c298045d7f0352add35889a3a41b05f1d446b453968c8824 539 kind=1
 leaf fn 0 "vs.core/vs-seq"
 leaf fn 1 "vs.core/cons-rest"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

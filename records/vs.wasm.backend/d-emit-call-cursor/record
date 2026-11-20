@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-cursor
 source src/vs/wasm/backend.vs
 span sha256:f9ba6c18d51cb355a3ceb22233ff2748d7c196ec131f663fd80de62c7c3aa41b 3245
+order 229
 module fn fn.wasm sha256:646df057ea0183fe31eb47982bea530ca677b1e76d9b82f00355b08bc8a26292 8847 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "values-equal"
@@ -58,4 +59,4 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/ld32
 inline vs.wasm.backend/slab-guard-form
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

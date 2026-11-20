@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-unbind-root!
 source src/vs/core.vs
 span sha256:d2106369dc1772496fda21d266387d7ea4309c99d833ad8e96e259bb9e17baa9 79
+order 1686
 module fn fn.wasm sha256:f711a26ca5710072158e60f85bf6e97dfb36e91208cca532ae5ff5f67ad629aa 480 kind=1
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "clojure.lang.Var$Unbound"
@@ -11,4 +12,4 @@ leaf fn 4 "vs.core/rt-var-root!"
 leaf fn 5 "vs.core/rt-nil"
 inline vs.core/prog-h-unbound
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

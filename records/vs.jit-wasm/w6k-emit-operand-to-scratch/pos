@@ -2,7 +2,7 @@
 vs-pos 1 relative
 339 2 2 3 2 40 vs.jit-wasm/w6-emit-host-operand
 356 0 0 0 0 0
-357 2 -4 37 -4 53 vs.jit-wasm/w6k-scratch
+357 2 3 3 3 54
 359 2 3 37 3 53 vs.jit-wasm/w6k-scratch
-402 2 -4 37 -4 53 vs.jit-wasm/w6k-scratch
+402 2 3 3 3 54
 456 0 0 0 0 0

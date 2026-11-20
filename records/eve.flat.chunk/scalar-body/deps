@@ -1,5 +1,7 @@
 ==
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.encoding/make-bytes
 eve.flat-io/buf
 eve.flat-io/buf-bytes
@@ -16,7 +18,6 @@ eve.flat.chunk/bytes-range
 eve.flat.chunk/flat-bytes-of-plain
 eve.flat.chunk/host-bytes?
 ex-info
-list
 nil?
 vs.core/num-gt
 vs.core/prog-h-def-meta!

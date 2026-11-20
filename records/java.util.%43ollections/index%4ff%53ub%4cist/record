@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Collections/indexOfSubList
 source src/java/util/Collections.vs
 span sha256:981a819f2eae999c92bba01d838b771c30612c495f0dfc70a4844a14602a8573 200
-order 1007359
-module fn fn.wasm sha256:b0e8b513c6350c5d5698a5c2111d6ec6b82c40950cb6e9edc961dc87459d6329 4063 kind=1 arity=66
+order 1007367
+module fn fn.wasm sha256:c98d23fed04b6f06140b51a568c0a39b8560d871fff1e250b6b6b8baac4c5a49 4063 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -34,4 +34,4 @@ leaf fn 26 "range"
 leaf fn 27 "filter"
 leaf fn 28 "first"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

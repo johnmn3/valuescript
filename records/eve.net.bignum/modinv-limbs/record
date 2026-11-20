@@ -3,7 +3,7 @@ name eve.net.bignum/modinv-limbs
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:a6547f01f2e140243a4837ddc388efa040ed4fd8b381c844ff678dbdb5d27542 471
 module meta meta.wasm sha256:a30e41a45d82375da15ffcdf395c9ea21cffbdb56f670962ae568087b96c8e75 795 kind=0
-module fn fn.wasm sha256:a773acbfb9b94bfb47b71b0c67538f2584865dea86444f81fa818e5290fe1fb6 5715 kind=1 arity=66
+module fn fn.wasm sha256:2c7c6d0e73b9875f76f08dcfb48f20fba8e7e080da019ccc542f229bdf677acb 6503 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/modinv-limbs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,10 +27,10 @@ leaf fn 2 "vs.core/num-odd?"
 leaf fn 3 "eve.net.bignum/modinv-odd"
 leaf fn 4 "empty?"
 leaf fn 5 "vs.core/char-count"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "repeat"
-leaf fn 8 "vec"
-leaf fn 9 "vs.core/num-lt"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "repeat"
+leaf fn 9 "vec"
 leaf fn 10 "transient"
 leaf fn 11 "vs.core/num-mul"
 leaf fn 12 "vs.core/num-inc"
@@ -46,21 +46,21 @@ leaf fn 21 "peek"
 leaf fn 22 "vs.core/num-zero?"
 leaf fn 23 "pop"
 leaf fn 24 "identity"
-leaf fn 25 "vs.core/rt-lng-bits"
-leaf fn 26 "vs.core/num-sub"
-leaf fn 27 "vs.core/num-neg?"
-leaf fn 28 "conj!"
-leaf fn 29 "bignum/sub: a < b"
-leaf fn 30 "vs.core/rt-kvmap-own"
-leaf fn 31 "ex-info"
-leaf fn 32 "throw-error"
-leaf fn 33 "eve.net.bignum/divmod"
-leaf fn 34 "vs.core/num-gt"
-leaf fn 35 "vs.core/num-dec"
+leaf fn 25 "vs.core/num-sub"
+leaf fn 26 "vs.core/num-neg?"
+leaf fn 27 "conj!"
+leaf fn 28 "bignum/sub: a < b"
+leaf fn 29 "vs.core/rt-kvmap-own"
+leaf fn 30 "ex-info"
+leaf fn 31 "throw-error"
+leaf fn 32 "eve.net.bignum/divmod"
+leaf fn 33 "vs.core/num-dec"
+leaf fn 34 "vs.core/num-lt"
+leaf fn 35 "vs.core/num-gt"
 leaf fn 36 "second"
 inline eve.net.bignum/mod-limbs
 inline eve.net.bignum/mul
 inline eve.net.bignum/odd?*
 inline eve.net.bignum/sub
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

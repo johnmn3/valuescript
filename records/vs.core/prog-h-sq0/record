@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog-h-sq0
 source src/vs/core.vs
 span sha256:4ec4bbdcd3a7d0f618967c2c79d23f8c3869a3bafb91d9eedeaa17aeabc5a49e 1020
-module fn fn.wasm sha256:f0e07461437963b32a04f00bbb4bb42243edb7e2d4131cc9400647611c295923 6237 kind=1
+order 2862
+module fn fn.wasm sha256:504d9a5f1fcb66cff0066d7071f908889c7e66989a00b3874d2e0ec41968752c 6505 kind=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "quote"
@@ -46,19 +47,22 @@ leaf fn 39 "apply"
 leaf fn 40 "hash-set"
 leaf fn 41 "seq"
 leaf fn 42 "vs.core/prog-h-sq-items"
-leaf fn 43 "vs.core/prog-h-sq-flat"
-leaf fn 44 "hash-map"
-leaf fn 45 "clojure.lang.IPersistentVector"
-leaf fn 46 "vs.core/prog-h-implements?"
-leaf fn 47 "vs.core/prog-h-pred-uvec?"
-leaf fn 48 "vector"
-leaf fn 49 "clojure.lang.ISeq"
-leaf fn 50 "vs.core/rt-seqview?"
-leaf fn 51 "vs.core/rt-lazy?"
-leaf fn 52 "vs.core/prog--seq"
-leaf fn 53 "list"
-leaf fn 54 "vs.core/rt-num?"
-leaf fn 55 "vs.core/rt-char?"
+leaf fn 43 "vs.core/prog--seq"
+leaf fn 44 "vs.core/rt-accvec"
+leaf fn 45 "vs.core/-c2-nth2"
+leaf fn 46 "vs.core/prog--next"
+leaf fn 47 "hash-map"
+leaf fn 48 "clojure.lang.IPersistentVector"
+leaf fn 49 "vs.core/prog-h-implements?"
+leaf fn 50 "vs.core/prog-h-pred-uvec?"
+leaf fn 51 "vector"
+leaf fn 52 "clojure.lang.ISeq"
+leaf fn 53 "vs.core/rt-seqview?"
+leaf fn 54 "vs.core/rt-lazy?"
+leaf fn 55 "vs.core/line-range?"
+leaf fn 56 "list"
+leaf fn 57 "vs.core/rt-num?"
+leaf fn 58 "vs.core/rt-char?"
 inline vs.core/prog--number?--1
 inline vs.core/prog--seq?--1
 inline vs.core/prog--vector?--1
@@ -69,6 +73,7 @@ inline vs.core/prog-h-rd-head?
 inline vs.core/prog-h-rec-fields
 inline vs.core/prog-h-sq-apply
 inline vs.core/prog-h-sq-c
+inline vs.core/prog-h-sq-flat
 inline vs.core/prog-h-throwable
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

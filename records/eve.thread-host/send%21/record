@@ -3,7 +3,7 @@ name eve.thread-host/send!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:ae79b1170d9828f204ff5c54f12a520550c2127946dfe7fb769c5af95e978712 179
 module meta meta.wasm sha256:90b7dc3e33a35549b60978058a027fca4d9180b261a78d8343776010c2ce281d 659 kind=0
-module fn fn.wasm sha256:eb0c0e81f4a6cc3812188654a3f6b2bb5ca96cbb036ad9ff5a8417df28da5c47 1126 kind=1 arity=66
+module fn fn.wasm sha256:111a185669d7906581b1d2e6de108fa8475f4f97d966ccb5404c7ae9ac22578f 1322 kind=1 arity=66
 leaf meta 0 "eve.thread-host/send!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,11 +29,12 @@ leaf fn 7 "\x02:queue"
 leaf fn 8 "conj"
 leaf fn 9 "vs.core/prog-h-state-swap-stmt3"
 leaf fn 10 "eve.thread-host/window"
-leaf fn 11 "vs.core/num-mul"
-leaf fn 12 "vs.core/num-add"
-leaf fn 13 "mmap/add-i32!"
-leaf fn 14 "mmap/notify!"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-mul"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "mmap/add-i32!"
+leaf fn 15 "mmap/notify!"
 inline eve.thread-host/futex-of
 inline eve.thread-host/mailbox-of
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

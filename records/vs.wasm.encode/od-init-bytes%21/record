@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/od-init-bytes!
 source src/vs/wasm/encode.vs
 span sha256:905000784c069402b0e05d585e2f170312e052c646d48318056df4e74b5fbe9c 260
+order 113
 module fn fn.wasm sha256:eb4f42b4f4c4578e435bbea358c8ab9776e908f550d90da7b0fe922410a146d9 968 kind=1
 leaf fn 0 "vs.wasm.encode/__vs-rt-strleaf"
 leaf fn 1 "vs.core/rt-byte"
@@ -14,4 +15,4 @@ leaf fn 7 "vs.core/rt-supersede"
 leaf fn 8 "identity"
 leaf fn 9 "reset!"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

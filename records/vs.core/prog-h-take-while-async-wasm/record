@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-take-while-async-wasm
 source src/vs/core.vs
 span sha256:d35d3fc4eec0cb41d624dbb935522f3059717eb9db629d6e3a4b410da27f7201 386
+order 236
 module fn fn.wasm sha256:5c7731d07666ad2fcb08b7d8a80a4a1b02cbb0a880ddf11b8a9eb92d5ac082c1 512 kind=1
 module clo-0b92d174d5144b9a clo-0b92d174d5144b9a.wasm sha256:e42963aedebeafb0d8b8ecefac46c66df12d2a578f37546a9c305c2db1a1f57d 963 kind=1 cid=clo-0b92d174d5144b9a capc=2 argc=0
 leaf fn 0 "clo-0b92d174d5144b9a"
@@ -27,4 +28,4 @@ inline vs.core/prog-h-aiter-end
 inline vs.core/prog-h-async-step
 inline vs.core/prog-h-vfuture-done
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

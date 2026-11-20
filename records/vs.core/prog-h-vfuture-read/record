@@ -1,25 +1,30 @@
 vs-record 1
 name vs.core/prog-h-vfuture-read
 source src/vs/core.vs
-span sha256:67676e60c176f3c21022a86bdf12a2cf83cdd2673d3da0cd759a9b7b521bebe7 441
-module fn fn.wasm sha256:1314e6d7cc4c12ecfa8cc8dcc94c2127523c963dd3165a21ad63e365831557fe 1137 kind=1
+span sha256:18b37a3ecccc827dd98f8e8b0eda35d7cba5a28da49b8ec69ce39c11b6be438b 505
+order 1374
+module fn fn.wasm sha256:4fe6f572add320ab30cc729ca753767d897153dc50a92adefb934ca105818cac 1414 kind=1
 leaf fn 0 "\x02:cell"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
-leaf fn 3 "vs.core/rt-atom-peek"
-leaf fn 4 "vs.core/rt-seqat"
-leaf fn 5 "values-equal"
-leaf fn 6 "java.util.concurrent.ExecutionException"
-leaf fn 7 "vs.core/prog-h-exc-tostring"
-leaf fn 8 "vs.core/prog-h-throwable"
-leaf fn 9 "\x02:cause"
-leaf fn 10 "vs.core/rt-passoc"
-leaf fn 11 "throw-error"
-leaf fn 12 "java.util.concurrent.CancellationException"
-leaf fn 13 "future was cancelled"
-leaf fn 14 "java.lang.IllegalStateException"
-leaf fn 15 "deref: the future is still pending"
+leaf fn 3 "vs.core/-atom?"
+leaf fn 4 "vs.core/-volatile?"
+leaf fn 5 "js/kr.runtime_deref"
+leaf fn 6 "vs.core/rt-atom-peek"
+leaf fn 7 "vs.core/rt-seqat"
+leaf fn 8 "values-equal"
+leaf fn 9 "java.util.concurrent.ExecutionException"
+leaf fn 10 "vs.core/prog-h-exc-tostring"
+leaf fn 11 "vs.core/prog-h-throwable"
+leaf fn 12 "\x02:cause"
+leaf fn 13 "vs.core/rt-passoc"
+leaf fn 14 "throw-error"
+leaf fn 15 "java.util.concurrent.CancellationException"
+leaf fn 16 "future was cancelled"
+leaf fn 17 "java.lang.IllegalStateException"
+leaf fn 18 "deref: the future is still pending"
+inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-future-execution-exception
 inline vs.core/prog-h-vfuture-cell
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

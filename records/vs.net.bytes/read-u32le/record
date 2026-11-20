@@ -2,8 +2,8 @@ vs-record 1
 name vs.net.bytes/read-u32le
 source src/vs/net/bytes.vs
 span sha256:4da5ffc81f7f590b0d6ed0fd159c50ed10b845ef3b78b8491974fad8b3c855f5 164
-order 1009033
+order 1009045
 module fn fn.wasm sha256:db7165b585a1d86f399340801a95ca133af25f06d9b76975e3193cb4ecbc9fcb 805 kind=1 arity=66
 leaf fn 0 "vs.net.bytes/at"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

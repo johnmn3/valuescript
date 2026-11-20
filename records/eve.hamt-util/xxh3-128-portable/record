@@ -3,7 +3,7 @@ name eve.hamt-util/xxh3-128-portable
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:9faccf8c3fc877808d00a1e89d1d2441f87993b4c715f35d2f75fa3fd96ec64e 663
 module meta meta.wasm sha256:0dbf67835cd5766a4c1a1e91c9187e0161d19cda75465f6cb72be48fa5749470 952 kind=0
-module fn fn.wasm sha256:209208afad123a1a7d89cb0f0c10bb3a57b0e6fd376c9a73a6a0cc200d50b4a4 4817 kind=1 arity=65
+module fn fn.wasm sha256:10a4ad5fcb5a81f365ae158f02a091a9095fe7686caed8d2d468dc6ecaf5dde1 5700 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/xxh3-128-portable"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,10 +41,10 @@ leaf fn 16 "eve.hamt-util/prime64-5"
 leaf fn 17 "eve.hamt-util/prime32-1"
 leaf fn 18 "vs.core/num-dec"
 leaf fn 19 "vs.core/num-quot"
-leaf fn 20 "vs.core/num-lt"
-leaf fn 21 "vs.core/num-inc"
-leaf fn 22 "vs.core/num-mul"
-leaf fn 23 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/num-lt"
+leaf fn 22 "vs.core/num-inc"
+leaf fn 23 "vs.core/num-mul"
 leaf fn 24 "vs.core/num-add"
 leaf fn 25 "eve.hamt-util/accumulate-512"
 leaf fn 26 "eve.hamt-util/scramble-acc"
@@ -67,4 +67,4 @@ inline eve.hamt-util/byte-len
 inline eve.hamt-util/digest->bytes
 inline eve.hamt-util/xxh3-long
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

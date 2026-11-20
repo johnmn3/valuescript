@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-local-var
 source src/vs/core.vs
 span sha256:8372f1868048a2f661e8843ad03331f0f8bc1ff4ed521aae1842956b91fe13af 193
+order 1667
 module fn fn.wasm sha256:ecaf3d3ca35afa28833080dcbcbe5ce32d6ccd0813f29eec0cbb2bf201a843a3 495 kind=1
 leaf fn 0 " lv"
 leaf fn 1 "vs.core/rt-gensym-next"
@@ -10,4 +11,4 @@ leaf fn 3 "vs.core/rt-scat"
 leaf fn 4 "vs.core/rt-var-named"
 leaf fn 5 "vs.core/rt-var-flags-swap!"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

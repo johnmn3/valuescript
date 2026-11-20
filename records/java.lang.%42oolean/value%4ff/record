@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Boolean/valueOf
 source src/java/lang/Boolean.vs
 span sha256:a0ba1e1ed7d0023c034c7b278ff948d2810bd16782c5d7519205589c35537815 99
-order 1007254
+order 1007261
 module fn fn.wasm sha256:a7d282bfa6907264a50a5c3918cb764ab9ef30ec77b46578d12c34a0d9cb37d0 609 kind=1 arity=65
 leaf fn 0 "boolean?"
 leaf fn 1 "string?"
@@ -10,4 +10,4 @@ leaf fn 2 "clojure.string/lower-case"
 leaf fn 3 "true"
 leaf fn 4 "values-equal"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

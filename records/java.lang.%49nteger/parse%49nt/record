@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Integer/parseInt
 source src/java/lang/Integer.vs
 span sha256:37557509a7c0d3f2d27ae9452d761ea524e0883b61d83936199f0e034ed980e3 253
-order 1007234
+order 1007241
 module fn fn.wasm sha256:5159d411d8b5a1222e46bef167cc28d478a2beab7b4f4d9dd3e493f8da57a614 1703 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:8c9690a4263db2ca1b45b46d08a837758ef3542d142cacdd3acd28ece3ee6e4a 1755 kind=1 arity=66
 leaf fn 0 "java.lang.Integer/pos-lo"
@@ -56,4 +56,4 @@ leaf fn.1 22 "For input string: \""
 leaf fn.1 23 "\""
 leaf fn.1 24 "\" under radix "
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

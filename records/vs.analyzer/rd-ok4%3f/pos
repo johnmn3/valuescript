@@ -1,25 +1,30 @@
 == fn
 vs-pos 1 relative
-339 2 2 7 2 25 vs.analyzer/rd-name-ok?
+339 2 -27 43 -27 75
+430 2 2 7 2 25 vs.analyzer/rd-name-ok?
+432 2 -27 39 -27 115
+436 2 2 7 2 25 vs.analyzer/rd-name-ok?
+535 2 -21 21 -21 55 vs.analyzer/f6-row-call?
+683 2 -24 17 -24 68
+760 2 -21 21 -21 55 vs.analyzer/f6-row-call?
+766 2 2 7 2 25 vs.analyzer/rd-name-ok?
 848 2 2 3 2 111
 850 2 2 30 2 48 vs.analyzer/rd-name-ok?
-1359 2 -3 11 -3 61
+948 2 -27 13 -27 122
+1039 2 -26 11 -14 25
+1046 2 -29 7 -13 18
+1057 2 -27 9 -13 17
+1277 2 -26 11 -14 25
+1278 2 2 30 2 48 vs.analyzer/rd-name-ok?
+1359 2 2 26 2 104
 1361 2 2 53 2 71 vs.analyzer/rd-name-ok?
 1870 2 2 49 2 97
 1872 2 2 72 2 90 vs.analyzer/rd-name-ok?
-1989 2 -20 19 -16 27
-2002 2 2 72 2 90 vs.analyzer/rd-name-ok?
-2007 2 -73 11 -73 25
-2019 2 2 72 2 90 vs.analyzer/rd-name-ok?
-2068 2 -27 13 -27 122
-2079 2 2 72 2 90 vs.analyzer/rd-name-ok?
-2216 2 -22 19 -22 71
-2218 2 -22 15 -14 23
-2222 2 -22 19 -22 71
-2293 2 2 72 2 90 vs.analyzer/rd-name-ok?
-2294 2 -26 20 -26 35
-2298 2 2 72 2 90 vs.analyzer/rd-name-ok?
+2068 2 -73 3 -36 11
+2218 2 -73 7 -73 53
+2222 2 -73 3 -36 11
+2299 2 2 72 2 90 vs.analyzer/rd-name-ok?
 2301 2 2 49 2 97
-2307 2 -3 11 -3 61
+2307 2 2 26 2 104
 2313 2 2 3 2 111
 2319 0 0 0 0 0

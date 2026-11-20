@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/read-utf8
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:be21d23d06a921adf10f1beba2967ddad092efad8bcbb5222c1646ea52278dc2 78
-module meta meta.wasm sha256:d03d80b5b1c0710f401fc8405230bc6ece353542a4afd6622fee2130f293d36d 731 kind=0
-module fn fn.wasm sha256:0746a95bb8d39f7f718273188aec9d1a1785bc217a1f5ff4c703ef3ad685ee91 1868 kind=1 arity=67
+module meta meta.wasm sha256:344ac5744e1330036e52cfabf9bacf68d31b9fb30f94435aca23c685a893d38d 900 kind=0
+module fn fn.wasm sha256:fa410d0a1a46c5b520a2f7fd44f8635c4b80fbad6418a5a2a21599e972c1dfe3 2264 kind=1 arity=67
 leaf meta 0 "eve.codec/read-utf8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,13 +14,17 @@ leaf meta 6 "\x01read-utf8"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01b"
-leaf meta 10 "\x01off"
-leaf meta 11 "\x01len"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 10 "\x02:tag"
+leaf meta 11 "\x01bytes"
+leaf meta 12 "zipmap"
+leaf meta 13 "with-meta"
+leaf meta 14 "\x01off"
+leaf meta 15 "\x01long"
+leaf meta 16 "\x01len"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.encoding/-cell"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -35,7 +39,6 @@ leaf fn 10 "mmap/u8!"
 leaf fn 11 "vs.core/num-inc"
 leaf fn 12 "mmap/bytes"
 leaf fn 13 "vs.core/num-long"
-leaf fn 14 "vs.core/num-lt"
 inline eve.encoding/utf8-string
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mkclo
 source src/vs/jit_wasm.vs
 span sha256:2b0d35fef60784107a9629b3289f999782c8fe3960a71ccd5e0c3ebeb0436897 2256
+order 530
 module fn fn.wasm sha256:92d0bba03ecfa3ae274193e30cbf3fbc8dc94cdb7a4619f014f8a7a27eaadd47 2024 kind=1
 leaf fn 0 "vs.jit-wasm/closed-count"
 leaf fn 1 "vs.jit-wasm/intern-closure-cid"
@@ -23,4 +24,4 @@ leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 17 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/w5-rung-type?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

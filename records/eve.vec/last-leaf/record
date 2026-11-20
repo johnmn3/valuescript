@@ -3,7 +3,7 @@ name eve.vec/last-leaf
 source vendor/eve/src/eve/vec.cljc
 span sha256:8c5146f44e20fcd58cf3b506b49b4f09569edab916f69f0f4ac2fc8112be92e2 414
 module meta meta.wasm sha256:53b8da4df71e0120eb2cfac5eb289ab3d7dbc4ce87b773ed782baf2582832d6d 935 kind=0
-module fn fn.wasm sha256:065deca8a8390883497950075735d07917301796f400690478491e907a81754e 1465 kind=1 arity=68
+module fn fn.wasm sha256:b82537f94d30804bcf29c532e2b3f8fa2fb798e592e04ff215ff06600c84609e 2273 kind=1 arity=68
 leaf meta 0 "eve.vec/last-leaf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,18 +25,19 @@ leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-zero?"
-leaf fn 1 "vs.core/num-dec"
-leaf fn 2 "vs.core/num-ushr"
-leaf fn 3 "eve.vec/MASK"
-leaf fn 4 "lookup-value"
-leaf fn 5 "vs.core/num-band"
-leaf fn 6 "vs.core/num-long"
-leaf fn 7 "vs.core/num-mul"
-leaf fn 8 "eve.deftype-proto.alloc/node-i32"
-leaf fn 9 "eve.vec/SHIFT_STEP"
-leaf fn 10 "vs.core/num-sub"
-leaf fn 11 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 12 "vs.core/num-pos?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-dec"
+leaf fn 3 "vs.core/num-ushr"
+leaf fn 4 "eve.vec/MASK"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/num-band"
+leaf fn 7 "vs.core/num-long"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "eve.deftype-proto.alloc/node-i32"
+leaf fn 10 "eve.vec/SHIFT_STEP"
+leaf fn 11 "vs.core/num-sub"
+leaf fn 12 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 13 "vs.core/num-pos?"
 inline eve.vec/node-get
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

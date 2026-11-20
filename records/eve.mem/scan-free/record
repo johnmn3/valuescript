@@ -3,7 +3,7 @@ name eve.mem/scan-free
 source vendor/eve/src/eve/mem.cljc
 span sha256:d2f7ec939b23dc5d12fd759d6c8f49aa8669dbde52c5dd35c85252d6d1159263 1245
 module meta meta.wasm sha256:8023885c29dd661774638917930ed799b0f58b7a8e1d2b54eb0c6cff2db8b2dc 905 kind=0
-module fn fn.wasm sha256:7a29237be3754e166f612754608a1d5c886b1701a7d00c65ab531319ee935e28 2821 kind=1 arity=67
+module fn fn.wasm sha256:dbd0477650ae468b24a05038cbc5e9611bc5d829e436916dbda3f9bded2f097f 2734 kind=1 arity=67
 leaf meta 0 "eve.mem/scan-free"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,13 +26,13 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.core/num-bxor"
-leaf fn 3 "vs.core/num-shl"
-leaf fn 4 "vs.core/num-band"
-leaf fn 5 "vs.core/num-zero?"
-leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "vs.core/num-ushr"
-leaf fn 8 "vs.core/num-ge"
-leaf fn 9 "vs.core/num-pos?"
+leaf fn 3 "vs.core/num-band"
+leaf fn 4 "vs.core/num-zero?"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "vs.core/num-ushr"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/num-pos?"
+leaf fn 9 "vs.core/num-shl"
 leaf fn 10 "vs.core/num-lt"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

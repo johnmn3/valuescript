@@ -2,8 +2,9 @@ vs-record 1
 name vs.jit-wasm/arity-typeidx
 source src/vs/jit_wasm.vs
 span sha256:b011fe88e3eb34395b210c1d981cc400582891bf48c25b9956e7c951915465de 103
+order 88
 module fn fn.wasm sha256:c650ad9fddc4dfce8186374953606be299e7a952ee4fd116c6f36713ea5c392f 399 kind=1
 leaf fn 0 "_arityType"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

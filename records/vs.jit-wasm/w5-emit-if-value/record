@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-if-value
 source src/vs/jit_wasm.vs
 span sha256:a2201543cdc1428735ab9704eb142104900f3c10490b6551a41c64d583914c13 1005
+order 625
 module fn fn.wasm sha256:5f2ea727b425079d91b5416671d51e2817d2f95ad5f64da0a704bde86be2ac84 1716 kind=1
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
 leaf fn 1 "test"
@@ -26,4 +27,4 @@ inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-emit-test
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

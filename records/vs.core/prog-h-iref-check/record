@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-iref-check
 source src/vs/core.vs
 span sha256:9d8a698549cae64efa0ad3074a8cb1eae62172d306fb366538fa48465bebbaac 243
+order 1457
 module fn fn.wasm sha256:b6bc6b00ff849f280e51ebe950acb240d1b84fea7642b2efb0819ae16d22283d 658 kind=1
 leaf fn 0 "vs.core/-volatile?"
 leaf fn 1 "java.lang.ClassCastException"
@@ -12,4 +13,4 @@ leaf fn 5 " cannot be cast to class clojure.lang.IRef"
 leaf fn 6 "vs.core/prog-h-throwable"
 leaf fn 7 "throw-error"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

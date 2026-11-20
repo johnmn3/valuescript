@@ -2,8 +2,9 @@ vs-record 1
 name vs.jit-wasm/w5-sc-raw-mt?
 source src/vs/jit_wasm.vs
 span sha256:5d660fbe8c341365f8c28d0e8ef9669fd70a2d5e70d09501806ff8d30f80b399 77
+order 695
 module fn fn.wasm sha256:411491d354fc508366cd3139979ede88782b3db15e10895e210f5427677e0292 655 kind=1
 leaf fn 0 "values-equal"
 inline vs.jit-wasm/w5-rung-type?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

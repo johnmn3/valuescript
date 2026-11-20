@@ -1,9 +1,10 @@
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 eve.flat.chunk/off-at
 eve.flat.chunk/seq-parts
 eve.flat.chunk/width-of
-list
 mapv
 range
 vs.core/num-add

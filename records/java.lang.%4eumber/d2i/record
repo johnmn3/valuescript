@@ -2,10 +2,10 @@ vs-record 1
 name java.lang.Number/d2i
 source src/java/lang/Number.vs
 span sha256:4119410e2cf0340b37e11b9409accd85d433e5f6468ee39a792e27d433e02397 215
-order 1007010
+order 1007015
 module fn fn.wasm sha256:088d3021dfb660627fea5b78d081edc56e4901ac401fd309976333d3549b9463 704 kind=1 arity=67
 leaf fn 0 "number?"
 leaf fn 1 "NaN?"
 leaf fn 2 "quot"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

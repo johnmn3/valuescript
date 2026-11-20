@@ -3,7 +3,7 @@ name eve.flat.chunk/scalar-at
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1102e0b11446d5ef143abcd1f987a13d673199c27be9630e91f3d1a5529093f1 483
 module meta meta.wasm sha256:693981882c7d6fbdb54cb9bcda6f3e76877ba5e5071d54c0bc9002a62dcb3bee 813 kind=0
-module fn fn.wasm sha256:61f4992b569fa71d1687713fb688db66f91c740f022af48b63392b4610e54b3d 3630 kind=1 arity=66
+module fn fn.wasm sha256:c573ba011aff2de5e32704bebbae99b0ab17779d1f8889012834e0a65f00892d 4681 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/scalar-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,27 +26,26 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-int"
 leaf fn 2 "aget"
 leaf fn 3 "vs.core/num-long"
-leaf fn 4 "vs.core/num-band"
-leaf fn 5 "vs.core/num-ulong"
-leaf fn 6 "=="
-leaf fn 7 "vs.core/num-inc"
-leaf fn 8 "eve.flat-io/varint"
-leaf fn 9 "nth"
-leaf fn 10 "eve.flat-io/chunk-bytes"
-leaf fn 11 "vs.core/num-add"
-leaf fn 12 "vs.core/num-sub"
-leaf fn 13 "byte-array"
-leaf fn 14 "vs.core/num-lt"
-leaf fn 15 "aset"
-leaf fn 16 "vs.core/rt-drop-own"
-leaf fn 17 "eve.flat.chunk/scalar-len"
-leaf fn 18 "eve.flat.chunk/MAGIC"
-leaf fn 19 "lookup-value"
-leaf fn 20 "eve.codec/eve-bytes->value"
+leaf fn 4 "vs.core/num-ulong"
+leaf fn 5 "=="
+leaf fn 6 "vs.core/num-inc"
+leaf fn 7 "eve.flat-io/varint"
+leaf fn 8 "nth"
+leaf fn 9 "eve.flat-io/chunk-bytes"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.core/num-sub"
+leaf fn 12 "byte-array"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "aset"
+leaf fn 15 "vs.core/rt-drop-own"
+leaf fn 16 "eve.flat.chunk/scalar-len"
+leaf fn 17 "eve.flat.chunk/MAGIC"
+leaf fn 18 "lookup-value"
+leaf fn 19 "eve.codec/eve-bytes->value"
 inline eve.codec/decode
 inline eve.encoding/arraycopy
 inline eve.encoding/make-bytes
 inline eve.flat-io/u8
 inline eve.flat.chunk/bytes-range
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

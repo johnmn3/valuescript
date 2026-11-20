@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/mx-dl-fold
 source src/vs/analyzer.vs
 span sha256:59156447997aad74d528a84c95bbb0f0f06dfa08c51ad5f7458cff372957d895 1278
-module fn fn.wasm sha256:67cafef13973bed6d23f9169a3ea910ff0aa42f7b67119777b54d087c20ca218 8966 kind=1
+order 1105
+module fn fn.wasm sha256:b1897ac7da2b623402c2ffc19a443aa7e879277da8e66d5bf765b4c39ac7c386 8966 kind=1
 leaf fn 0 "vs.analyzer/mx-dl-param?"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.analyzer/reader-accum-push"
@@ -32,8 +33,4 @@ inline vs.analyzer/mx-dl-items
 inline vs.analyzer/mx-sym-named?
 inline vs.analyzer/reader-map
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

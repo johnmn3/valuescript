@@ -3,7 +3,7 @@ name eve.net.bignum/modinv-odd
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:d3e77b14b17d5011d2528ae4a09074255747e570f86815d328e851c1dc282d19 594
 module meta meta.wasm sha256:0e868bce24709ef355f0127a86f8d4047ed528b5002c267952a5e6f5a5a40aa2 777 kind=0
-module fn fn.wasm sha256:b3de6f833a49d0a61031adde25451dd68e66b6aa2b76dbe4c6196dfa706be094 17027 kind=1 arity=66
+module fn fn.wasm sha256:244179e9d413994821cfa53db630f84120e60694aa040683994a0bc987edf6e6 17242 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/modinv-odd"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,19 +22,19 @@ leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/char-count"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "vs.core/num-gt"
-leaf fn 3 "vs.core/num-dec"
-leaf fn 4 "vs.core/num-neg?"
-leaf fn 5 "nth"
-leaf fn 6 "eve.net.bignum/divmod"
-leaf fn 7 "second"
-leaf fn 8 "empty?"
-leaf fn 9 "vs.core/num-equals"
-leaf fn 10 "seq"
-leaf fn 11 "vs.core/num-odd?"
-leaf fn 12 "transient"
-leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-dec"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "vs.core/num-neg?"
+leaf fn 7 "eve.net.bignum/divmod"
+leaf fn 8 "second"
+leaf fn 9 "empty?"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "seq"
+leaf fn 12 "vs.core/num-odd?"
+leaf fn 13 "transient"
 leaf fn 14 "vs.core/num-sub"
 leaf fn 15 "vs.core/num-inc"
 leaf fn 16 "eve.net.bignum/BASE"
@@ -54,14 +54,13 @@ leaf fn 29 "vs.core/num-zero?"
 leaf fn 30 "pop"
 leaf fn 31 "eve.net.bignum/sub-mod"
 leaf fn 32 "eve.net.bignum/shr1"
-leaf fn 33 "vs.core/num-max"
-leaf fn 34 "vs.core/num-quot"
-leaf fn 35 "vs.core/num-mod"
-leaf fn 36 "vs.core/num-pos?"
+leaf fn 33 "vs.core/num-quot"
+leaf fn 34 "vs.core/num-mod"
+leaf fn 35 "vs.core/num-pos?"
 inline eve.net.bignum/cmp
 inline eve.net.bignum/half-mod
 inline eve.net.bignum/mod-limbs
 inline eve.net.bignum/odd?*
 inline eve.net.bignum/sub
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

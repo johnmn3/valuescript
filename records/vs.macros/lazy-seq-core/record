@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/lazy-seq-core
 source src/vs/macros.vs
 span sha256:fb902ca4153b5778f39a526a4c15d2df21d0991dc0ae8de65c8fb674c87b1994 121
+order 88
 module fn fn.wasm sha256:86a611664747eeda5033e1d4e21f0716d64b2fc753404923e3f16ce12f89c103 2250 kind=1
 leaf fn 0 "lazy-seq*"
 leaf fn 1 "vs.reader-host/sym"
@@ -21,4 +22,4 @@ inline vs.macros/-sym
 inline vs.macros/-vec0
 inline vs.macros/-vec2
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

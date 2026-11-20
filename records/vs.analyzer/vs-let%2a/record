@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-let*
 source src/vs/analyzer.vs
 span sha256:9a6a6edba0b122dbf32589cd89b868fa9b07ee34c3cc2205bfdf3da88a46ad14 356
-order 17
+order 46
 module fn fn.wasm sha256:d818e1aec38c07b8fdac7f8d90beb8e3ea4f9da9bb3f19e39b2586624b2f2ac0 1606 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
@@ -20,4 +20,4 @@ leaf fn 12 "vs.analyzer/ns-op-throw"
 inline vs.analyzer/let*-bad-binding
 inline vs.analyzer/vs-let
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

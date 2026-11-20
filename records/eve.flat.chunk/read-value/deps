@@ -1,6 +1,8 @@
 ==
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 eve.flat-io/varint
 eve.flat.chunk/->FlatBatch
 eve.flat.chunk/->FlatColVec
@@ -22,7 +24,6 @@ eve.flat.chunk/tag-at
 eve.flat.chunk/width-of
 ex-info
 get
-list
 nth
 vs.core/num-add
 vs.core/num-inc

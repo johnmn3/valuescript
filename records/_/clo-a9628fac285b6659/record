@@ -2,9 +2,9 @@ vs-record 1
 name clo-a9628fac285b6659
 source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
 span sha256:90f12e5890cebd8138039f0c4855472aad6e26a2c964ce9e3e09e752787f67b8 1576
-order 1010896
+order 1010908
 module clo-a9628fac285b6659 clo-a9628fac285b6659.wasm sha256:42c6cc3967d086f205c07c4b5547194703131263c44bfd616ba8d15037fbfc59 388 kind=1 cid=clo-a9628fac285b6659 capc=1 argc=1 arity=66
 leaf clo-a9628fac285b6659 0 "vec"
 leaf clo-a9628fac285b6659 1 "rseq"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

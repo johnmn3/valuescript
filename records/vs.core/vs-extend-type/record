@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/vs-extend-type
 source src/vs/core.vs
 span sha256:8ff31edbbf38950cfe5255ccbced6c4086fd8c747c576fa0bbc6350dd2752d33 328
+order 162
 module fn fn.wasm sha256:4e1f12559bb117dfd19d139dd3a3670cf3054063ae7f6e590c0e4f66c6f8eb4c 359 kind=1
 leaf fn 0 "vs.core/host-extend-type"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

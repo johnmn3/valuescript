@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/amap
 source vendor/eve/src/eve/array.cljc
 span sha256:ebca56a5250bd232825c39b6d1201635b152499f7f072cca35be66629bece316 371
-module meta meta.wasm sha256:41b1bde5e3ac48546708c644a5a7bb0dfa2f53916dcb962d8ce664d77ff8ddb4 841 kind=0
+module meta meta.wasm sha256:8f58167d016dd3e9e5084b6ee5ac2492825cd3918a026cbce9c74089c48537f9 922 kind=0
 module fn fn.wasm sha256:53a3dddde83c44ba30314c9efae9bef2155a79baee270a97d4770f6285e9d9c2 2945 kind=1 arity=66
 leaf meta 0 "eve.array/amap"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,14 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Map f over array indices, returning a new array of the same type.\x0a   f is (fn [idx current-val] ...) and must return a value of the right type."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01arr"
-leaf meta 12 "\x01f"
-leaf meta 13 "list"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01EveArray"
 leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01f"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ICounted--vs-t--count"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
@@ -63,4 +66,4 @@ inline eve.array/aset!
 inline eve.array/subtype->type-kw
 inline eve.core/count
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

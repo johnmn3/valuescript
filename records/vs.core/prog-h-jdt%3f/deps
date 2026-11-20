@@ -1,5 +1,9 @@
 <
+vs.core/flat-map?
+vs.core/line-range?
+vs.core/line-view?
 vs.core/prog-h-struct?
+vs.core/prog-h-tuple?
 vs.core/rt-map?
 vs.core/rt-typed-kind
 vs.macros/defn-core

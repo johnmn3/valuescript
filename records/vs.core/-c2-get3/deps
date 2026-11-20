@@ -10,12 +10,9 @@ vs.core/hash-map-get-arm
 vs.core/line-view-get
 vs.core/line-view?
 vs.core/prog-h-ident-key?
-<<<<<<< HEAD
-vs.core/prog-h-tuple?
-=======
 vs.core/prog-h-iface-method
+vs.core/prog-h-tuple?
 vs.core/rt-call3
->>>>>>> origin/main
 vs.core/rt-hm-get3
 vs.core/rt-nil?
 vs.core/rt-text?

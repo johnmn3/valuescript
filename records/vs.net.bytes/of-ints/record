@@ -2,7 +2,7 @@ vs-record 1
 name vs.net.bytes/of-ints
 source src/vs/net/bytes.vs
 span sha256:05bcca7802723d1434950495de87af315b7ce26f882d62bb98567c99c13cb672 439
-order 1009029
+order 1009041
 module fn fn.wasm sha256:1be997e9fb6b3442101f7edb9598159e038e039e88f155e37aa4e5992017a2d3 998 kind=1 arity=65
 leaf fn 0 "vector?"
 leaf fn 1 "vec"
@@ -15,4 +15,4 @@ leaf fn 7 "nth"
 leaf fn 8 "vs.core/rt-strput"
 leaf fn 9 "vs.core/rt-strleaf-done"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

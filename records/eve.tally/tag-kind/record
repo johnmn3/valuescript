@@ -3,7 +3,7 @@ name eve.tally/tag-kind
 source vendor/eve/src/eve/tally.cljc
 span sha256:31fe3b68c95d4d501af65f16f658245aab1f450e0e39e1f76fc3d0a536636f41 411
 module meta meta.wasm sha256:a46f7d7a31613ed2146ca6b8da90f3382d8d23581e359a5427ddf3aa51981842 831 kind=0
-module fn fn.wasm sha256:9ab8071687225dba7703f439e0d6e4769da7ffa13f9b029e1b2aad3a5d9bf31e 1463 kind=1 arity=65
+module fn fn.wasm sha256:21d5180f39e1655e622fcb5133f5b4aa7f3fea09d7ddd820cfbfa68ceac38000 1463 kind=1 arity=65
 leaf meta 0 "eve.tally/tag-kind"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ leaf fn 8 "\x02:varray"
 leaf fn 9 "\x02:frozen"
 leaf fn 10 "\x02:deftype"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-f1-body
 source src/vs/macros.vs
 span sha256:e2508496f63dc6672524fadb255e0c0fa3876fdfd8cf15ee3b6a30025dc25c41 1423
-module fn fn.wasm sha256:3ed2b59f37d72c78a5e743d7fbdfda5fa73f48131d4da51d9bff299b29f3ee5a 10961 kind=1
+order 320
+module fn fn.wasm sha256:6b3cadd94a011636c2095557238ae0d53b0cbecf6664c10c1349f7a91be751e8 10956 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.macros/-f1-expand"
@@ -42,4 +43,4 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec1
 inline vs.macros/-vec2
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,16 +2,16 @@ vs-record 1
 name eve.flat.chunk/->FlatRow
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c03b62774792a67aacb4f0c769e9ac890cd8c76009f56f53ca7200b955458473 211
-order 1009352
+order 1009364
 module fn fn.wasm sha256:5993c110b4e69322859639f152ff8b95d4ef41e8658bf8e170c81c1e0ebbbd2b 592 kind=1 arity=70
 module clo-700357fba448baf0 clo-700357fba448baf0.wasm sha256:dcf706420d2358d3cd27e85526291056cb2af793efddeaa54580bc47ec921175 462 kind=1 cid=clo-700357fba448baf0 capc=0 argc=2 arity=66
 module clo-e1d5437fad2e2f99 clo-e1d5437fad2e2f99.wasm sha256:cecf3b2824b69d9a5df42cc359aeef5d6caad0101578c88ba768b141aec3cb93 581 kind=1 cid=clo-e1d5437fad2e2f99 capc=0 argc=1 arity=65
 module clo-e083104e1317d733 clo-e083104e1317d733.wasm sha256:8fd3d51fd6dafdddd468e23c7d24cbdd31c86408e243bccf3bd778288c9b74b9 1093 kind=1 cid=clo-e083104e1317d733 capc=0 argc=1 arity=65
 module clo-2b48ac617e6fc7c5 clo-2b48ac617e6fc7c5.wasm sha256:180fdada80b941db172d55e4afb2a1329b28892f843f5acfbfa00bef821e152c 719 kind=1 cid=clo-2b48ac617e6fc7c5 capc=0 argc=2 arity=66
-module clo-849eafab3b72eba8 clo-849eafab3b72eba8.wasm sha256:fe2e1cf9274aaf80f0ce8430061d7fc6ff57600688cee58556e3b47de2059a81 876 kind=1 cid=clo-849eafab3b72eba8 capc=0 argc=1 arity=65
+module clo-849eafab3b72eba8 clo-849eafab3b72eba8.wasm sha256:711404dd07bff778b9161cbcc3af6db8432924f61abf76f738e2c5a22fa66ad1 880 kind=1 cid=clo-849eafab3b72eba8 capc=0 argc=1 arity=65
 module clo-eaab149efa5be0c8 clo-eaab149efa5be0c8.wasm sha256:1de0ba34f86e4d845c6a801369dbeeba4d8f84167f268d08cc0daa27138b575a 920 kind=1 cid=clo-eaab149efa5be0c8 capc=0 argc=1 arity=65
 module clo-997b77c4f9f2216c clo-997b77c4f9f2216c.wasm sha256:0f26c694c165269537aa8c45786dca8e0e5cc068085797a1b24f6cf67989c77b 454 kind=1 cid=clo-997b77c4f9f2216c capc=0 argc=1 arity=65
-module clo-4fe54bf20b1c6f29 clo-4fe54bf20b1c6f29.wasm sha256:7e288728863a158e82a69945b0dc8c059bff33a0c0d3d11780c7734974d8994f 6702 kind=1 cid=clo-4fe54bf20b1c6f29 capc=0 argc=3 arity=67
+module clo-4fe54bf20b1c6f29 clo-4fe54bf20b1c6f29.wasm sha256:933df84f7900a1b3e6513348eecafabe629f46c3f53f832d929f80b19da235af 8392 kind=1 cid=clo-4fe54bf20b1c6f29 capc=0 argc=3 arity=67
 module clo-d0045655eddd4ead clo-d0045655eddd4ead.wasm sha256:8d5e070efe3e77d46a355861f44b8fa8c4630cb6f57fdbbbe8d2e38550bea514 482 kind=1 cid=clo-d0045655eddd4ead capc=0 argc=1 arity=65
 module clo-54698cc867862ce6 clo-54698cc867862ce6.wasm sha256:e5907b989b7675b6f2278d8a130efb3cda81be3016626587903b0fdc6f3e3b3c 360 kind=1 cid=clo-54698cc867862ce6 capc=0 argc=3 arity=67
 module clo-64f73ff90f8e77d9 clo-64f73ff90f8e77d9.wasm sha256:59027704497592017ffe8105e33ff9749a083572944fab2f8427063617966b95 359 kind=1 cid=clo-64f73ff90f8e77d9 capc=0 argc=2 arity=66
@@ -115,27 +115,27 @@ leaf clo-4fe54bf20b1c6f29 1 "vs.core/prog-h-raw-get"
 leaf clo-4fe54bf20b1c6f29 2 "\x02:off"
 leaf clo-4fe54bf20b1c6f29 3 "\x02:row"
 leaf clo-4fe54bf20b1c6f29 4 "vs.core/num-long"
-leaf clo-4fe54bf20b1c6f29 5 "\x02:vs-lay--1075100881"
+leaf clo-4fe54bf20b1c6f29 5 "\x02:vs-lay--1363630886"
 leaf clo-4fe54bf20b1c6f29 6 "vs.core/rt-slot-ref"
 leaf clo-4fe54bf20b1c6f29 7 "\x02:plans"
 leaf clo-4fe54bf20b1c6f29 8 "vs.core/rt-field"
 leaf clo-4fe54bf20b1c6f29 9 "deref"
-leaf clo-4fe54bf20b1c6f29 10 "get"
-leaf clo-4fe54bf20b1c6f29 11 "eve.flat.chunk/batch-parts*"
-leaf clo-4fe54bf20b1c6f29 12 "vs.core/rt-win-open"
-leaf clo-4fe54bf20b1c6f29 13 "vs.core/rt-win-q1"
-leaf clo-4fe54bf20b1c6f29 14 "vs.core/rt-win-q2"
-leaf clo-4fe54bf20b1c6f29 15 "assoc"
-leaf clo-4fe54bf20b1c6f29 16 "lookup-value"
-leaf clo-4fe54bf20b1c6f29 17 "vs.core/prog-h-state-swap-stmt4"
-leaf clo-4fe54bf20b1c6f29 18 "\x02:shapes"
-leaf clo-4fe54bf20b1c6f29 19 "\x02:shape"
-leaf clo-4fe54bf20b1c6f29 20 "nth"
-leaf clo-4fe54bf20b1c6f29 21 "\x02:ks"
-leaf clo-4fe54bf20b1c6f29 22 "vs.core/char-count"
-leaf clo-4fe54bf20b1c6f29 23 "eve.flat.chunk/SEARCH-MIN"
-leaf clo-4fe54bf20b1c6f29 24 "vs.core/num-lt"
-leaf clo-4fe54bf20b1c6f29 25 "vs.core/rt-lng-bits"
+leaf clo-4fe54bf20b1c6f29 10 "vs.core/rt-lng-bits"
+leaf clo-4fe54bf20b1c6f29 11 "get"
+leaf clo-4fe54bf20b1c6f29 12 "eve.flat.chunk/batch-parts*"
+leaf clo-4fe54bf20b1c6f29 13 "vs.core/rt-win-open"
+leaf clo-4fe54bf20b1c6f29 14 "vs.core/rt-win-q1"
+leaf clo-4fe54bf20b1c6f29 15 "vs.core/rt-win-q2"
+leaf clo-4fe54bf20b1c6f29 16 "assoc"
+leaf clo-4fe54bf20b1c6f29 17 "lookup-value"
+leaf clo-4fe54bf20b1c6f29 18 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-4fe54bf20b1c6f29 19 "\x02:shapes"
+leaf clo-4fe54bf20b1c6f29 20 "\x02:shape"
+leaf clo-4fe54bf20b1c6f29 21 "nth"
+leaf clo-4fe54bf20b1c6f29 22 "\x02:ks"
+leaf clo-4fe54bf20b1c6f29 23 "vs.core/char-count"
+leaf clo-4fe54bf20b1c6f29 24 "eve.flat.chunk/SEARCH-MIN"
+leaf clo-4fe54bf20b1c6f29 25 "vs.core/num-lt"
 leaf clo-4fe54bf20b1c6f29 26 "string?"
 leaf clo-4fe54bf20b1c6f29 27 "keyword?"
 leaf clo-4fe54bf20b1c6f29 28 "symbol?"
@@ -148,15 +148,14 @@ leaf clo-4fe54bf20b1c6f29 34 "vs.core/num-inc"
 leaf clo-4fe54bf20b1c6f29 35 "\x02:codes"
 leaf clo-4fe54bf20b1c6f29 36 "eve.codec/value->eve-bytes"
 leaf clo-4fe54bf20b1c6f29 37 "vs.core/num-dec"
-leaf clo-4fe54bf20b1c6f29 38 "vs.core/num-gt"
-leaf clo-4fe54bf20b1c6f29 39 "vs.core/num-add"
-leaf clo-4fe54bf20b1c6f29 40 "vs.core/num-quot"
-leaf clo-4fe54bf20b1c6f29 41 "eve.flat.chunk/sym-cmp"
-leaf clo-4fe54bf20b1c6f29 42 "vs.core/num-neg?"
-leaf clo-4fe54bf20b1c6f29 43 "vs.core/num-pos?"
-leaf clo-4fe54bf20b1c6f29 44 "vs.core/num-ulong"
-leaf clo-4fe54bf20b1c6f29 45 "\x02:cols"
-leaf clo-4fe54bf20b1c6f29 46 "eve.flat.chunk/col-at"
+leaf clo-4fe54bf20b1c6f29 38 "vs.core/num-add"
+leaf clo-4fe54bf20b1c6f29 39 "vs.core/num-quot"
+leaf clo-4fe54bf20b1c6f29 40 "eve.flat.chunk/sym-cmp"
+leaf clo-4fe54bf20b1c6f29 41 "vs.core/num-neg?"
+leaf clo-4fe54bf20b1c6f29 42 "vs.core/num-pos?"
+leaf clo-4fe54bf20b1c6f29 43 "vs.core/num-ulong"
+leaf clo-4fe54bf20b1c6f29 44 "\x02:cols"
+leaf clo-4fe54bf20b1c6f29 45 "eve.flat.chunk/col-at"
 leaf clo-d0045655eddd4ead 0 "\x02:ctx"
 leaf clo-d0045655eddd4ead 1 "vs.core/prog-h-raw-get"
 leaf clo-d0045655eddd4ead 2 "\x02:off"
@@ -275,4 +274,4 @@ leaf clo-f410dba8e3e22413 4 "vs.core/rt-ptab-call1"
 leaf clo-f410dba8e3e22413 5 "map"
 leaf clo-f410dba8e3e22413 6 "into"
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

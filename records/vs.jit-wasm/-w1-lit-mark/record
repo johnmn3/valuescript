@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/-w1-lit-mark
 source src/vs/jit_wasm.vs
 span sha256:8b1ba5e27802daa2a6573462a0015f683587a829b6927140f903a949e4866138 682
+order 1026
 module fn fn.wasm sha256:e900481ae9623a9bae6a9e195bce4c1e23b3212d7385a7191329f7ed5a839865 1087 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x03\x02"
@@ -11,4 +12,4 @@ leaf fn 4 "count"
 leaf fn 5 "vs.core/rt-str-byte?"
 leaf fn 6 "\x03\x03"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

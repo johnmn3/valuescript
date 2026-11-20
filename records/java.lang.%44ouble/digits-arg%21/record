@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Double/digits-arg!
 source src/java/lang/Double.vs
 span sha256:8caac0c19636232ea6f6af084da9948d1bb1273e9f92ed648302c4fef49eb9a7 317
-order 1007037
+order 1007042
 module fn fn.wasm sha256:f204dfee50cdac991ea86fa469b71ffbf26ddfae044551445703dc5db4d16f6a 1385 kind=1 arity=68
 leaf fn 0 "number?"
 leaf fn 1 "class "
@@ -24,4 +24,4 @@ leaf fn 16 "() argument must be between "
 leaf fn 17 " and "
 leaf fn 18 "js.RangeError"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

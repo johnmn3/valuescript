@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/binding-core
 source src/vs/macros.vs
 span sha256:905b5624d59a793815c1a03a14c69e0472f7ec7ca50e23a8ac6114351983dec7 1204
+order 157
 module fn fn.wasm sha256:5ac9960c283bf55622e03c5ff5d44a4ed8a1b62826477b6fd64cc9b2d439ba70 5156 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/formCount"
@@ -38,4 +39,4 @@ inline vs.macros/-sym
 inline vs.macros/-throw-err
 inline vs.macros/-vec0
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

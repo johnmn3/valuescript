@@ -3,7 +3,7 @@ name eve.net.bignum/modpow-limbs
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:29aa9bfb2719abb123fe99d0b753391453c0aa177652b20dd29836b3cced1e03 466
 module meta meta.wasm sha256:fcea71d0ec2ed9bf0c10c22a9a47163b237371c9cacc2288889147e0d0ffca89 790 kind=0
-module fn fn.wasm sha256:f88a10ad82277126fb3ea300ed86e004f43b3a983c043463e157e4fb3d785c2c 5071 kind=1 arity=67
+module fn fn.wasm sha256:d722f6b83cd1ec4549aa3bfc6a50c04168410770c31da04a19632c870b980075 7990 kind=1 arity=67
 leaf meta 0 "eve.net.bignum/modpow-limbs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,10 +27,10 @@ leaf fn 1 "get"
 leaf fn 2 "eve.net.bignum/redc"
 leaf fn 3 "empty?"
 leaf fn 4 "vs.core/char-count"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 "repeat"
-leaf fn 7 "vec"
-leaf fn 8 "vs.core/num-lt"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "repeat"
+leaf fn 8 "vec"
 leaf fn 9 "nth"
 leaf fn 10 "transient"
 leaf fn 11 "vs.core/num-mul"
@@ -48,11 +48,11 @@ leaf fn 22 "peek"
 leaf fn 23 "vs.core/num-zero?"
 leaf fn 24 "pop"
 leaf fn 25 "vs.core/num-dec"
-leaf fn 26 "vs.core/rt-lng-bits"
-leaf fn 27 "vs.core/num-neg?"
+leaf fn 26 "vs.core/num-neg?"
+leaf fn 27 "vs.core/num-lt"
 leaf fn 28 "vs.core/num-equals"
 inline eve.net.bignum/bit-at
 inline eve.net.bignum/bit-length
 inline eve.net.bignum/mont-mul
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

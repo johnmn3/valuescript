@@ -3,7 +3,7 @@ name eve.slab-io/domain
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:4736d1c6ed8a6019ede20d70a62fd4a4bbe172c6ac2bf8af06dfa09cf77d2d24 269
 module meta meta.wasm sha256:eb61f6676d50079cd81fb990d1ae602dac063bf987bb4196869e68fdaa6fb228 743 kind=0
-module fn fn.wasm sha256:7dd08598f7098f966a34e745fea0a07b83001c373ce1f3ea675bb3f383b256ca 2784 kind=1 arity=65
+module fn fn.wasm sha256:21341e971899c65cd13d86da90724f4b3a444415180a4a4517433a28affb131a 3274 kind=1 arity=65
 leaf meta 0 "eve.slab-io/domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,4 +60,4 @@ leaf fn 36 "vs.core/num-inc"
 inline eve.slab-io/claim-record!
 inline eve.slab-io/sync-record!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

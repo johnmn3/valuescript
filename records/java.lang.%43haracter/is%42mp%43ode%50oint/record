@@ -2,9 +2,9 @@ vs-record 1
 name java.lang.Character/isBmpCodePoint
 source src/java/lang/Character.vs
 span sha256:a7c593b321ac8e8a7fd34c32f44ab3155fc3b141f2074602adfc5d0e98654427 52
-order 1006963
+order 1006968
 module fn fn.wasm sha256:00e1c3d3dc0913af5d6eb46a560654115f1de69ad3cb6786a0906c6d662515c8 475 kind=1 arity=65
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-than"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

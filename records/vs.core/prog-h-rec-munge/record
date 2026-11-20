@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-rec-munge
 source src/vs/core.vs
 span sha256:0dcc30b5feaaeaf6a55e7de4045f2b24d0f738fe0b97df1178ee9f448663f3e8 289
+order 1871
 module fn fn.wasm sha256:3cf1fee8cfaa65fca596ecaacc23939a685bf144e3a62359129865326166c531 1200 kind=1
 leaf fn 0 ""
 leaf fn 1 "vs.core/rt-strlen-gt?"
@@ -12,4 +13,4 @@ leaf fn 5 "_"
 leaf fn 6 "values-equal"
 leaf fn 7 "vs.core/rt-ssub-r"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzdistinct
 source src/vs/core.vs
 span sha256:b5483a12cc5dedd134cd411acb46e5f3b9aef59269c8030998ebe1cedf2d7c18 364
+order 1011
 module fn fn.wasm sha256:224a88996feadc59c3be9b7213ac66064a1ef57c4072d0723030bd0801ae35be 415 kind=1
 module clo-b72b0808f1e0a499 clo-b72b0808f1e0a499.wasm sha256:b0dbed8dc9e1f41cc5b0cb98ce2ee9f28c560c1b9028b439bc12efdbaeb3e15e 1060 kind=1 cid=clo-b72b0808f1e0a499 capc=2 argc=0
 leaf fn 0 "clo-b72b0808f1e0a499"
@@ -17,4 +18,4 @@ leaf clo-b72b0808f1e0a499 7 "vs.core/prog-h-lzdistinct"
 leaf clo-b72b0808f1e0a499 8 "vs.core/frame-create"
 inline vs.core/lazy-cell
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

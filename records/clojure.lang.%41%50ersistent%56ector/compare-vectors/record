@@ -2,7 +2,7 @@ vs-record 1
 name clojure.lang.APersistentVector/compare-vectors
 source src/clojure/lang/APersistentVector.vs
 span sha256:9f773d4588803a24d70f884668052aca726d71024dbc2c560e605a7e6fb507d0 400
-order 1006849
+order 1006853
 module fn fn.wasm sha256:6272fa0edd470da7c274d59a0a459109752a49a647570437a2dc28db4c54fd1d 848 kind=1 arity=66
 module clo-bc9acbadd368b8f4 clo-bc9acbadd368b8f4.wasm sha256:2217f2fb70798e86a3d42987bda60c97ec64602a4c1bcb4e6e2d587c4de136b6 362 kind=1 cid=clo-bc9acbadd368b8f4 capc=0 argc=1 arity=65
 module clo-d9b1bb2797eaa2e6 clo-d9b1bb2797eaa2e6.wasm sha256:af272520b80c7faf4757c8bc980b7fa6c2f529449f5060e0b5bc60d2f68d3531 958 kind=1 cid=clo-d9b1bb2797eaa2e6 capc=0 argc=2 arity=66
@@ -100,4 +100,4 @@ leaf clo-156a77b5a21f8873 11 "\x02:cause"
 leaf clo-156a77b5a21f8873 12 "vs.core/rt-kvmap-own"
 leaf clo-156a77b5a21f8873 13 "throw-error"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

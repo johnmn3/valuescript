@@ -1,9 +1,14 @@
 vs-record 1
 name vs.core/prog-h-state-take
 source src/vs/core.vs
-span sha256:f68420dbd5b7526ef5fa1a29acb6c1510de47a0fd53a14ac2bb8865ddef0ab62 93
-module fn fn.wasm sha256:7f621bb819ca3495b2d7b07fa02c93c26d31fa9bb725752db266d58d069bc21d 393 kind=1
-leaf fn 0 "vs.core/rt-atom-peek"
-leaf fn 1 "vs.core/rt-atom-mark!"
-layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+span sha256:2f031cfb3ebd402a38e9ae69c134759bb2b4bb09a57ff0c9c9a2ca9c888c596f 145
+order 1428
+module fn fn.wasm sha256:aaa35821b07cc476f9c0403c5b8a8b2695b2830ae8d516ade1bf27ad56a02280 668 kind=1
+leaf fn 0 "vs.core/-atom?"
+leaf fn 1 "vs.core/-volatile?"
+leaf fn 2 "js/kr.runtime_deref"
+leaf fn 3 "vs.core/rt-atom-peek"
+leaf fn 4 "vs.core/rt-atom-mark!"
+inline vs.core/-atom-or-volatile?
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

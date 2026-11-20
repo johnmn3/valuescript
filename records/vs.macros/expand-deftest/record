@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/expand-deftest
 source src/vs/macros.vs
 span sha256:e7281a08ca952d5f90a38cf1513297ac86d13d54938d60fa268ad52e6774d2e0 60
+order 378
 module fn fn.wasm sha256:99743fbb9256c0827738309370ce3222e95fb37474b9f00319ddb08e10eba28b 355 kind=1
 leaf fn 0 "vs.macros/deftest-core"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

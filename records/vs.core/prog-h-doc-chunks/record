@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-doc-chunks
 source src/vs/core.vs
 span sha256:31e6ed9345d8fa31b05bdc64dd914511be56a092afd95d08ac973e041633cbe4 30
+order 2798
 module fn fn.wasm sha256:9100d9bdcf9902854e36ed283d5d50d0a8304f4f42f00f6be04d2da10987b331 315 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

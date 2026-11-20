@@ -2,10 +2,11 @@ vs-record 1
 name vs.wasm.encode/limbs-zero?
 source src/vs/wasm/encode.vs
 span sha256:e46a7b6afca63ceca4aaa83c9f677cfab8af8f552da68cb5a2da9f3fe6906880 61
+order 62
 module fn fn.wasm sha256:b3dff61e910c0223705e22034a89a8a66264a52145973e0189d5fa825b1234ca 425 kind=1
 module clo-8e573a85bee06f34 clo-8e573a85bee06f34.wasm sha256:61a154abca0e9f7a1f04e4581054500882ba54b73e3483e1e3ceee0a85c9a69b 347 kind=1 cid=clo-8e573a85bee06f34 capc=0 argc=1
 leaf fn 0 "clo-8e573a85bee06f34"
 leaf fn 1 "vs.compiler-utils/form-every?"
 leaf clo-8e573a85bee06f34 0 "values-equal"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

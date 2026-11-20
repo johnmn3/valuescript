@@ -1,5 +1,7 @@
 clojure.core/aget
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.deftype-proto.alloc/-sio-read-u8
 eve.deftype-proto.alloc/JvmSlabCtx
 eve.deftype-proto.alloc/node-at
@@ -9,7 +11,6 @@ eve.deftype-proto.alloc/node-region
 eve.host/aget
 eve.host/long
 eve.mem/-plain-load-u8
-list
 nil?
 vs.core/num-band
 vs.core/num-equals

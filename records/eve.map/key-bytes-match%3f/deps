@@ -1,10 +1,11 @@
 ==
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.deftype-proto.alloc/node-bytes-equal?
 eve.deftype-proto.alloc/node-i32
 eve.host/long
 eve.map/bytes-length
-list
 vs.core/num-add
 vs.core/num-long
 vs.core/prog-h-def-meta!

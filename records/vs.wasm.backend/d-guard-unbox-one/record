@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-guard-unbox-one
 source src/vs/wasm/backend.vs
 span sha256:00d520b03edfcf94ecb1e0cae0972e212292d3b143135eafd0dcacde25881908 504
+order 128
 module fn fn.wasm sha256:f262c38fbc36f82ec3630bc48fc0b1d2fcc2235023352d930fcdb97377f877f2 1229 kind=1
 leaf fn 0 "l"
 leaf fn 1 "str"
@@ -26,4 +27,4 @@ leaf fn 19 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

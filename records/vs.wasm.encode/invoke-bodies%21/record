@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/invoke-bodies!
 source src/vs/wasm/encode.vs
 span sha256:d77c9fac3e774ccc696c760bdb7c02a4fbe392ccd72f43bd363d56e3bcb59a03 2924
+order 88
 module fn fn.wasm sha256:bf366060e00336a64c6f43a811c35bfcf3eba67d8e28f897565fe8602c9f6cde 2327 kind=1
 leaf fn 0 "less-or-equal"
 leaf fn 1 "values-equal"
@@ -13,4 +14,4 @@ leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-patch-byte"
 leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-length"
 leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-patch5"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

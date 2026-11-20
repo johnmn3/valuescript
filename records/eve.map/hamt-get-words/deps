@@ -1,5 +1,7 @@
 ==
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.deftype-proto.alloc/node-bytes
 eve.deftype-proto.alloc/node-bytes-equal?
 eve.deftype-proto.alloc/node-i32
@@ -17,7 +19,6 @@ eve.map/deserialize-value-bytes
 eve.map/hashes-start-off
 eve.map/kv-data-start-off
 eve.map/kv-pos
-list
 not
 nth
 vs.core/num-add

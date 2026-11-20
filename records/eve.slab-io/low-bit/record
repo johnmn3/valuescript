@@ -3,7 +3,7 @@ name eve.slab-io/low-bit
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:72520c19f59247ef7909b0e34f8284554ace45848462053985fbbd59a19a474d 494
 module meta meta.wasm sha256:7c35c30b7819f7efcacf1e126cce3db92750497d8a69a25bbcf961846cac4d2a 798 kind=0
-module fn fn.wasm sha256:2ce7609845cc67838e38c624e39310122898091da90472fb1578853627cc97ef 2350 kind=1 arity=65
+module fn fn.wasm sha256:ed34a8bb9cfe9b46896f744d07fed2901923360cf9fc5a1092384c1eac2e7607 2494 kind=1 arity=65
 leaf meta 0 "eve.slab-io/low-bit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 3 "vs.core/num-band"
 leaf fn 4 "vs.core/num-zero?"
 leaf fn 5 "vs.core/num-ushr"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

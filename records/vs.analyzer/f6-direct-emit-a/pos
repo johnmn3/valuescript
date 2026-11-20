@@ -11,64 +11,64 @@ vs-pos 1 relative
 524 2 6 13 6 31
 559 2 2 3 34 46
 561 2 7 11 7 34 vs.analyzer/f6-direct-sym
-577 2 2 3 34 46
-579 2 8 11 8 34 vs.analyzer/f6-direct-sym
-595 2 2 3 34 46
-597 2 9 12 9 36 vs.analyzer/f6-direct-sym
-613 2 2 3 34 46
-615 2 10 17 10 38 vs.analyzer/f6-direct-sym
-631 2 2 3 34 46
-633 2 11 16 11 36 vs.analyzer/f6-direct-sym
-649 2 2 3 34 46
-651 2 12 15 12 29 vs.analyzer/f6-lines-on?
-1002 2 12 11 12 62
-1004 2 12 30 12 57
-1015 2 12 11 12 62
-1021 2 2 3 34 46
-1023 2 13 19 13 27
-1160 2 13 15 13 83
-1167 2 13 54 13 81
-1178 2 13 34 13 82
-1185 2 13 15 13 83
-1186 2 2 3 34 46
-1188 2 14 5 34 45
-1272 2 16 18 16 45
-1285 2 16 7 27 86
-1287 2 17 39 17 64
-1300 2 17 26 17 65
-1307 2 17 9 17 69
-1316 2 16 7 27 86
-1324 2 19 36 26 73
-1330 2 20 75 20 96 vs.analyzer/f6-direct-ident
-1498 2 20 54 26 72 vs.analyzer/f6-direct-l4
-1500 2 21 89 21 108 vs.analyzer/f6-direct-ident
-1668 2 21 68 25 86 vs.analyzer/f6-direct-l4
-1670 2 22 103 22 124 vs.analyzer/f6-direct-ident
-1838 2 22 82 24 100 vs.analyzer/f6-direct-l4
-1840 2 23 110 23 152 vs.analyzer/f6-direct-core
-1857 2 23 96 23 157 vs.analyzer/f6-direct-l3
-1879 2 22 82 24 100 vs.analyzer/f6-direct-l4
-1905 2 21 68 25 86 vs.analyzer/f6-direct-l4
-1931 2 20 54 26 72 vs.analyzer/f6-direct-l4
-1957 2 19 36 26 73
-1964 2 19 23 26 74
-1971 2 18 9 27 85 vs.analyzer/f6-direct-l3
-1973 2 27 47 27 78 vs.analyzer/f6-direct-engine
-2284 2 27 23 27 84 vs.analyzer/f6-direct-l4
-2308 2 18 9 27 85 vs.analyzer/f6-direct-l3
-2330 2 14 5 34 45
-2331 2 29 18 29 43
-2344 2 29 7 34 44
-2346 2 31 36 31 65
-2361 2 31 23 31 66
-2368 2 30 9 34 43 vs.analyzer/f6-direct-l3
-2370 2 32 58 32 97 vs.analyzer/f6-direct-core
-2387 2 -35 40 -35 57 vs.analyzer/f6-direct-l2
-2407 2 32 23 34 42 vs.analyzer/f6-direct-l4
-2409 2 -52 46 -52 99
-2444 2 33 60 33 97 vs.analyzer/f6-direct-l3
-2466 2 33 37 33 103 vs.analyzer/f6-direct-engine
-2779 2 32 23 34 42 vs.analyzer/f6-direct-l4
-2803 2 30 9 34 43 vs.analyzer/f6-direct-l3
-2825 2 14 5 34 45
-2826 0 0 0 0 0
+578 2 2 3 34 46
+580 2 8 11 8 34 vs.analyzer/f6-direct-sym
+597 2 2 3 34 46
+599 2 9 12 9 36 vs.analyzer/f6-direct-sym
+616 2 2 3 34 46
+618 2 10 17 10 38 vs.analyzer/f6-direct-sym
+634 2 2 3 34 46
+636 2 11 16 11 36 vs.analyzer/f6-direct-sym
+652 2 2 3 34 46
+654 2 12 15 12 29 vs.analyzer/f6-lines-on?
+1008 2 12 11 12 62
+1010 2 12 30 12 57
+1022 2 12 11 12 62
+1028 2 2 3 34 46
+1030 2 13 19 13 27
+1167 2 13 15 13 83
+1174 2 13 54 13 81
+1186 2 13 34 13 82
+1194 2 13 15 13 83
+1195 2 2 3 34 46
+1197 2 14 5 34 45
+1281 2 16 18 16 45
+1295 2 16 7 27 86
+1297 2 17 39 17 64
+1310 2 17 26 17 65
+1317 2 17 9 17 69
+1327 2 16 7 27 86
+1335 2 19 36 26 73
+1341 2 20 75 20 96 vs.analyzer/f6-direct-ident
+1510 2 20 54 26 72 vs.analyzer/f6-direct-l4
+1512 2 21 89 21 108 vs.analyzer/f6-direct-ident
+1681 2 21 68 25 86 vs.analyzer/f6-direct-l4
+1683 2 22 103 22 124 vs.analyzer/f6-direct-ident
+1852 2 22 82 24 100 vs.analyzer/f6-direct-l4
+1854 2 23 110 23 152 vs.analyzer/f6-direct-core
+1872 2 23 96 23 157 vs.analyzer/f6-direct-l3
+1894 2 22 82 24 100 vs.analyzer/f6-direct-l4
+1920 2 21 68 25 86 vs.analyzer/f6-direct-l4
+1946 2 20 54 26 72 vs.analyzer/f6-direct-l4
+1972 2 19 36 26 73
+1979 2 19 23 26 74
+1986 2 18 9 27 85 vs.analyzer/f6-direct-l3
+1988 2 27 47 27 78 vs.analyzer/f6-direct-engine
+2300 2 27 23 27 84 vs.analyzer/f6-direct-l4
+2324 2 18 9 27 85 vs.analyzer/f6-direct-l3
+2346 2 14 5 34 45
+2347 2 29 18 29 43
+2361 2 29 7 34 44
+2363 2 31 36 31 65
+2378 2 31 23 31 66
+2385 2 30 9 34 43 vs.analyzer/f6-direct-l3
+2387 2 32 58 32 97 vs.analyzer/f6-direct-core
+2405 2 32 44 32 100 vs.analyzer/f6-direct-l2
+2425 2 32 23 34 42 vs.analyzer/f6-direct-l4
+2427 2 33 74 33 92
+2462 2 33 60 33 97 vs.analyzer/f6-direct-l3
+2484 2 33 37 33 103 vs.analyzer/f6-direct-engine
+2798 2 32 23 34 42 vs.analyzer/f6-direct-l4
+2822 2 30 9 34 43 vs.analyzer/f6-direct-l3
+2844 2 14 5 34 45
+2845 0 0 0 0 0

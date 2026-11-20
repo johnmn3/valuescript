@@ -6,4 +6,4 @@ order 2
 module clo-b1b1a7f0be009840 clo-b1b1a7f0be009840.wasm sha256:232d9b028727568c3b9d3c5d9740d8e9b996f182883f8d7121370c7fecda1d10 433 kind=1 cid=clo-b1b1a7f0be009840 capc=0 argc=1 arity=65
 leaf clo-b1b1a7f0be009840 0 "next"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-arith
 source src/vs/jit_wasm.vs
 span sha256:587e489f169e5705594a5b92f40f039e98a056cf542e0513d368451e6c27a1db 356
+order 559
 module fn fn.wasm sha256:553f5b8e2464fb2c3f95fb92e95a1edee8abfed521d70acc8340021e5429e228 1050 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "+"
@@ -13,4 +14,4 @@ leaf fn 6 "vs.jit.wasm-builder/f64-add"
 leaf fn 7 "vs.jit.wasm-builder/f64-sub"
 leaf fn 8 "vs.jit.wasm-builder/f64-mul"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-charcode0
 source src/vs/wasm/backend.vs
 span sha256:347574f49e744a4496bba38e41dbaf92d0b7785bed2af63aa19ac5d766a6cbb3 1206
+order 207
 module fn fn.wasm sha256:98c1a196dbe23369d4beddf8289cc125350df86d9ad61891788558d0eac5bf8d 2717 kind=1
 leaf fn 0 "vs.wasm.backend/d-host-operand-c"
 leaf fn 1 "vs.compiler-utils/dsl-list1"
@@ -41,4 +42,4 @@ inline vs.wasm.backend/d-eq-emit-bad?
 inline vs.wasm.backend/d-eq-emit-word-eq
 inline vs.wasm.backend/d-host-operand
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

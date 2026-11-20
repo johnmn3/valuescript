@@ -3,7 +3,7 @@ name eve.deftype.macros/eve-deftype*
 source vendor/eve/src/eve/deftype/macros.cljc
 span sha256:df4acb4a0c01b0a9a8cf299c0636f1dfc84df916f5fd4e2178a6869735e20d0e 9511
 module meta meta.wasm sha256:ef0e78b0d21b08cdc908b22b1d080e3ea7cff539f22581247fccdc51602561ea 2173 kind=0
-module fn fn.wasm sha256:98c532bb0a951efe9216fd52bf78b0897a497fed11c1a553063f90004a70be6d 8508 kind=1 arity=68
+module fn fn.wasm sha256:343e64250e6c2d8540a0cc808a9c593fcf4fcfef1484969b976ea00ee376c26b 8508 kind=1 arity=68
 leaf meta 0 "eve.deftype.macros/eve-deftype*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -181,4 +181,4 @@ inline eve.deftype.registry/registration-form
 inline eve.types/eve-type
 inline eve.types/rename-fields
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

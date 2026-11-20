@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/wu-W0
 source src/vs/jit/runtime_abi.vs
 span sha256:c2f17d2c88f4fccc1561bb624cf7b10c1309555ecc7f80f649385216e2204325 27
+order 128
 module fn fn.wasm sha256:29dbc16e47a45475bdfc9877bf428e892af96936e6d5daac710244dd6fd4b83c 334 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

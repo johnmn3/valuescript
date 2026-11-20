@@ -1,5 +1,7 @@
 ==
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.deftype-proto.alloc/node-view
 eve.deftype-proto.alloc/parts-bytes
 eve.deftype-proto.alloc/parts-bytes-equal?
@@ -19,7 +21,6 @@ eve.map/hamt-get-words
 eve.map/hashes-start-off
 eve.map/kv-data-start-off
 eve.map/kv-pos-parts
-list
 nil?
 not
 nth

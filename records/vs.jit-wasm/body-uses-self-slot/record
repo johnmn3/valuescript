@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/body-uses-self-slot
 source src/vs/jit_wasm.vs
 span sha256:834cde91034028ea89252941e525a8c41d77189203f6f9c3b8e85b7bea9c094a 130
+order 918
 module fn fn.wasm sha256:54e4a1a497cdbfa626eb6df9277cb801e9fabcf99d1074a9fe0e5722f8f34269 951 kind=1
 leaf fn 0 "meta"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -11,4 +12,4 @@ leaf fn 4 "body"
 leaf fn 5 "vs.jit-wasm/w7i-refs-slot?"
 inline vs.jit-wasm/w7i-self-slot
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

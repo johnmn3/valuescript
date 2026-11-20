@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/invoke-exports!
 source src/vs/wasm/encode.vs
 span sha256:f6cf7b9507fd4fa3590a0e70eb67481d7e02e38b2ddac065eff4e4185f9e31fa 1468
+order 86
 module fn fn.wasm sha256:d0aeafdb3af6fc4e283d6d4bfeaf61ffc459f6ed757db4d87cafadf0032c5e26 1418 kind=1
 leaf fn 0 "vs.wasm.backend/gap-mode"
 leaf fn 1 "lookup-value"
@@ -20,4 +21,4 @@ leaf fn 13 "throw-error"
 leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.wasm.encode/refuse!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

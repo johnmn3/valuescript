@@ -1,8 +1,9 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.deftype-proto.alloc/bytes-i32
 eve.host/long
 eve.mem/-plain-load-i32
-list
 nil?
 vs.core/num-add
 vs.core/num-long

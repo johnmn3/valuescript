@@ -3,7 +3,7 @@ name eve.net.bignum/cmp
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:0a6167e6ac511f1688f884ef220742997d61c647d023c820fdc22bda5079cf8d 301
 module meta meta.wasm sha256:55938760ed2039b9e4eac1229a7708f8187475ffce9cae946cda6917cbcaa97d 715 kind=0
-module fn fn.wasm sha256:ef2f007b05f2f8621c8c467830058c03536baaa1fa2e45ba4389cf6a92d356dc 1071 kind=1 arity=66
+module fn fn.wasm sha256:91716e417ff3ce44cd53d24ff51c5e06a0b2b403310d41bc2845a0b9d50fec54 1148 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,10 +22,10 @@ leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/char-count"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "vs.core/num-gt"
-leaf fn 3 "vs.core/num-dec"
-leaf fn 4 "vs.core/num-neg?"
-leaf fn 5 "nth"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-dec"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-gt"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

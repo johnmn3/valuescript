@@ -1,8 +1,9 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.codec/read-u32-le
 eve.codec/read-u8
 eve.encoding/twos->integer
-list
 mapv
 range
 vs.core/num-add

@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog--ns-unalias--2
 source src/vs/core.vs
 span sha256:1a76f8a5be2193537c842ac041ba2fc67741a83579336257ce796bedae5e34c6 143
+order 1770
 module fn fn.wasm sha256:f0d00d766dea4d48c8993bcc51638a9b171ae7132c853bb9a2db11b24191de5c 532 kind=1
 module clo-f117a806f8a4192b clo-f117a806f8a4192b.wasm sha256:5582f26d48ea8b00b4c7ac640f4e2a86c4c6a8cde9254f23c27a3ec6d05474fc 354 kind=1 cid=clo-f117a806f8a4192b capc=1 argc=1
 leaf fn 0 "vs.core/prog--the-ns--1"
@@ -13,8 +14,4 @@ leaf fn 5 "vs.core/rt-nil"
 leaf clo-f117a806f8a4192b 0 "vs.core/rt-map-dissoc"
 inline vs.core/prog-h-ns-of
 layout none
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rdr_msg_oddmap
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:02b3510ba3799f3de7c5347cb0bed337f9618cd578ad1dff56f861abac4864f9 341
-module kbody k1.body sha256:d7d2891031b2acb37457803d0e8102c87a817837e04a3fc837c4f107e06cc2a0 88 mode=k1
+module kbody k1.body sha256:3ac7dfd3ad0e1d286fcc3f5c0ec962b1fde5b7b8d4296851a738652a18e23659 88 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

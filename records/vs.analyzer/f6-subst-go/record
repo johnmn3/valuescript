@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/f6-subst-go
 source src/vs/analyzer.vs
 span sha256:5b450c4cd9d3f0baa7463d0d8565d16a9876faed6b0022133d1319e5d68c4654 644
-module fn fn.wasm sha256:74b85d910fa080ae721598c0b3ac6b42b110c6d4b588c54b2e9da6ecd8820e1b 1523 kind=1
+order 344
+module fn fn.wasm sha256:6bc37ea065a02e9459ece9d20605d4c44f9ee86fa071f1f157d5f913678cab14 1519 kind=1
 leaf fn 0 "deref"
 leaf fn 1 "identical?"
 leaf fn 2 "reset!"
@@ -14,4 +15,4 @@ leaf fn 7 "vs.analyzer/reader-accum-push"
 leaf fn 8 "vs.analyzer/make-list"
 leaf fn 9 "vs.analyzer/make-vector"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

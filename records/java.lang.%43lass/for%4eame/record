@@ -2,9 +2,9 @@ vs-record 1
 name java.lang.Class/forName
 source src/java/lang/Class.vs
 span sha256:17fc5705b994fc7134cb90574d78506e688ec74368b30e4b05275ea77e2fff96 398
-order 1007179
-module fn fn.wasm sha256:8ccd7ef9e033385d9eb3d2cfa5af05bfd3ce7779fa5aabcbd3a461e475ae218e 1839 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:a185d685e9a2e3e86712fdd05a5c512d257ad6b7d34f5be5f8ec6c71934a31a0 1839 kind=1 arity=67
+order 1007184
+module fn fn.wasm sha256:18fa19b3120f0db85f3e3f323cf55d1b345aa270e9c52d571252a27aa4649a03 1969 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:f78e35de9b3e39cb6c013a170895fd68687b785fdc2684a4a357813fa0cf4c78 1969 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -24,10 +24,11 @@ leaf fn 15 "merge"
 leaf fn 16 "some?"
 leaf fn 17 "java.lang.Class/interface-names"
 leaf fn 18 "contains?"
-leaf fn 19 "java.lang.Class"
-leaf fn 20 "\x02:name"
-leaf fn 21 "str"
-leaf fn 22 "java.lang.ClassNotFoundException"
+leaf fn 19 "vs.interop/array-descriptor?"
+leaf fn 20 "java.lang.Class"
+leaf fn 21 "\x02:name"
+leaf fn 22 "str"
+leaf fn 23 "java.lang.ClassNotFoundException"
 leaf fn.1 0 "\x02:vs-type"
 leaf fn.1 1 "java.lang.NullPointerException"
 leaf fn.1 2 "\x02:message"
@@ -47,9 +48,10 @@ leaf fn.1 15 "merge"
 leaf fn.1 16 "some?"
 leaf fn.1 17 "java.lang.Class/interface-names"
 leaf fn.1 18 "contains?"
-leaf fn.1 19 "java.lang.Class"
-leaf fn.1 20 "\x02:name"
-leaf fn.1 21 "str"
-leaf fn.1 22 "java.lang.ClassNotFoundException"
+leaf fn.1 19 "vs.interop/array-descriptor?"
+leaf fn.1 20 "java.lang.Class"
+leaf fn.1 21 "\x02:name"
+leaf fn.1 22 "str"
+leaf fn.1 23 "java.lang.ClassNotFoundException"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

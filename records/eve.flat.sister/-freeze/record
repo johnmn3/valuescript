@@ -2,9 +2,9 @@ vs-record 1
 name eve.flat.sister/-freeze
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:59d6d5f06dc78c8307ea532c69c88aed19d9eadfb729ac3fefed023b5e2773a5 519
-order 1009454
+order 1009466
 module fn fn.wasm sha256:f5715116a040710fc72c8e700dd29e219b3989f34de6ae6852585220a61d7f56 425 kind=1 arity=66
-module clo-99323f18f0109426 clo-99323f18f0109426.wasm sha256:0adbde39906b5d81145c652e76057340d83a41c4554fdbb33ca897808f6bc180 5241 kind=1 cid=clo-99323f18f0109426 capc=0 argc=1 arity=65
+module clo-99323f18f0109426 clo-99323f18f0109426.wasm sha256:9465c26628dc0af397391ab7835f2d9640bd266d30fb2ecd38f53bbd1a37ac2b 5443 kind=1 cid=clo-99323f18f0109426 capc=0 argc=1 arity=65
 leaf fn 0 "eve.flat.sister/IFreezeThaw--vs-t--freeze"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call2"
@@ -52,27 +52,30 @@ leaf clo-99323f18f0109426 40 "\x02:vs-type"
 leaf clo-99323f18f0109426 41 "lastIndexOf"
 leaf clo-99323f18f0109426 42 "/"
 leaf clo-99323f18f0109426 43 "vs.interop/invoke"
-leaf clo-99323f18f0109426 44 "vs.core/num-lt"
-leaf clo-99323f18f0109426 45 "vs.core/char-subs"
-leaf clo-99323f18f0109426 46 "."
-leaf clo-99323f18f0109426 47 "vs.core/num-add"
-leaf clo-99323f18f0109426 48 "str"
-leaf clo-99323f18f0109426 49 "clojure.lang.PersistentArrayMap"
-leaf clo-99323f18f0109426 50 "java.lang.String"
-leaf clo-99323f18f0109426 51 "java.lang.Boolean"
-leaf clo-99323f18f0109426 52 "vs.core/num-integer?"
-leaf clo-99323f18f0109426 53 "java.lang.Long"
-leaf clo-99323f18f0109426 54 "java.lang.Double"
-leaf clo-99323f18f0109426 55 "clojure.lang.Keyword"
-leaf clo-99323f18f0109426 56 "clojure.lang.Symbol"
-leaf clo-99323f18f0109426 57 "clojure.lang.PersistentVector"
-leaf clo-99323f18f0109426 58 "clojure.lang.PersistentHashSet"
-leaf clo-99323f18f0109426 59 "clojure.lang.PersistentList"
-leaf clo-99323f18f0109426 60 "clojure.lang.LazySeq"
-leaf clo-99323f18f0109426 61 "clojure.lang.AFunction"
-leaf clo-99323f18f0109426 62 "java.lang.Object"
-leaf clo-99323f18f0109426 63 "vs.core/prog-h-throwable"
-leaf clo-99323f18f0109426 64 "throw-error"
+leaf clo-99323f18f0109426 44 "vs.core/prog--string?--1"
+leaf clo-99323f18f0109426 45 "vs.core/prog-h-jlast-index-of"
+leaf clo-99323f18f0109426 46 "vs.core/num-lt"
+leaf clo-99323f18f0109426 47 "vs.core/rt-text-subs3"
+leaf clo-99323f18f0109426 48 "."
+leaf clo-99323f18f0109426 49 "vs.core/num-add"
+leaf clo-99323f18f0109426 50 "vs.core/rt-text-subs2"
+leaf clo-99323f18f0109426 51 "str"
+leaf clo-99323f18f0109426 52 "clojure.lang.PersistentArrayMap"
+leaf clo-99323f18f0109426 53 "java.lang.String"
+leaf clo-99323f18f0109426 54 "java.lang.Boolean"
+leaf clo-99323f18f0109426 55 "vs.core/num-integer?"
+leaf clo-99323f18f0109426 56 "java.lang.Long"
+leaf clo-99323f18f0109426 57 "java.lang.Double"
+leaf clo-99323f18f0109426 58 "clojure.lang.Keyword"
+leaf clo-99323f18f0109426 59 "clojure.lang.Symbol"
+leaf clo-99323f18f0109426 60 "clojure.lang.PersistentVector"
+leaf clo-99323f18f0109426 61 "clojure.lang.PersistentHashSet"
+leaf clo-99323f18f0109426 62 "clojure.lang.PersistentList"
+leaf clo-99323f18f0109426 63 "clojure.lang.LazySeq"
+leaf clo-99323f18f0109426 64 "clojure.lang.AFunction"
+leaf clo-99323f18f0109426 65 "java.lang.Object"
+leaf clo-99323f18f0109426 66 "vs.core/prog-h-throwable"
+leaf clo-99323f18f0109426 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

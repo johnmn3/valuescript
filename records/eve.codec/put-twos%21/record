@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/put-twos!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:7b1ef3fbce18d69b352fb3b680e3755960c6e9b40347c2ef7ee3860d014e4308 221
-module meta meta.wasm sha256:d4ace32f39034863e33bef85a9130e33ce90fc7a32ce7152a94f592f358b363a 844 kind=0
-module fn fn.wasm sha256:5a07f687a2647806594c643824750d5699fa9b35fe1dc24efe8fcb0375d114aa 1553 kind=1 arity=67
+module meta meta.wasm sha256:e6f51e05117d1d0531031ca31c0531296bc9f0df4d4194e3831775cfa8a26475 922 kind=0
+module fn fn.wasm sha256:89151eb7c4b67069a6957e6c91f8b72a179afa2bec8ca3729d33603649588697 2944 kind=1 arity=67
 leaf meta 0 "eve.codec/put-twos!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,22 +16,24 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Write [len:u32LE][bs] (bs 0..255 each) into b at pos; the position after."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01b"
-leaf meta 12 "\x01pos"
-leaf meta 13 "\x01bs"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01pos"
+leaf meta 17 "\x01bs"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/char-count"
-leaf fn 1 "vs.core/num-long"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-ubyte"
-leaf fn 4 "aset"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 "vs.core/num-ushr"
-leaf fn 7 "clo-8132d254e78d164b"
-leaf fn 8 "reduce"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-ubyte"
+leaf fn 3 "aset"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "clo-8132d254e78d164b"
+leaf fn 6 "reduce"
+leaf fn 7 "vs.core/num-long"
 inline eve.codec/put-i32-le!
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

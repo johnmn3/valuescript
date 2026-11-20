@@ -1,8 +1,9 @@
 vs-record 1
 name vs.macros/-explain-meta
 source src/vs/macros.vs
-span sha256:f358d88e31d4140ae8edaf1adc36779417ab1373b8d5caf7373c8929a40fd116 1249
-module fn fn.wasm sha256:ee68237e90ca2d1a63f03b75fefea4b08f5c49026074f3c4ceef3b9d10a96af8 7694 kind=1
+span sha256:92040bb4073ff830e71e743dd4dad29517973a10ec3d1be079618869487c31f5 571
+order 171
+module fn fn.wasm sha256:875dbdb2567435829ee0c83dc1cafe729a22c8afa9f99182e1daabfd1dbedcce 4287 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-last-segment"
@@ -19,24 +20,9 @@ leaf fn 12 "parallel"
 leaf fn 13 "pmap-sync"
 leaf fn 14 "=>>"
 leaf fn 15 "=>"
-leaf fn 16 "auto-par>>"
-leaf fn 17 "vs.macros/-gate-fires?"
-leaf fn 18 "sequential"
-leaf fn 19 "seed smaller than auto-par-min-size: fused sequentially"
-leaf fn 20 "vs.macros/-tail-of"
-leaf fn 21 "vs.macros/-auto-par-refusal"
-leaf fn 22 "stateful transducer "
-leaf fn 23 " has no split-merge recipe: fused sequentially"
-leaf fn 24 "str"
-leaf fn 25 "vs.macros/transducify-auto-par"
-leaf fn 26 "vs.macros/path-thread"
-leaf fn 27 "chunk__sm"
-leaf fn 28 "vs.macros/-form-has-sym?"
-leaf fn 29 "split-merge"
-leaf fn 30 "chunk__par"
-leaf fn 31 "unknown"
+leaf fn 16 "unknown"
 inline vs.macros/-form-head-name
 inline vs.macros/-val-eq
 inline vs.macros/-vec2
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

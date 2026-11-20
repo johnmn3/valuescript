@@ -3,7 +3,7 @@ name eve.array/fill-elements!
 source vendor/eve/src/eve/array.cljc
 span sha256:640ec59a1d2136ffca12f378babe601d9fb8bb072384ccaf0adf9748a3d07fba 516
 module meta meta.wasm sha256:6c67f5f1b13639faaf9309122774e1fad568d96d5e3f07533dc3f6e1b47b5d27 922 kind=0
-module fn fn.wasm sha256:ff10440664b3d9e6d751ac11161a035e93ffc8f52bde280c253da033cbe31c53 7474 kind=1 arity=69
+module fn fn.wasm sha256:5ac2d7ed771835af1fd8e1189f3376f76de7064773213502cec4bc888a3f064a 7500 kind=1 arity=69
 leaf meta 0 "eve.array/fill-elements!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,12 +44,12 @@ leaf fn 15 "vs.core/num-add"
 leaf fn 16 "number?"
 leaf fn 17 "vs.core/rt-lng-bits"
 leaf fn 18 "mmap/i32"
-leaf fn 19 "vs.core/num-band"
-leaf fn 20 "mmap/copy!"
-leaf fn 21 "eve.deftype-proto.alloc/-sio-copy-block!"
-leaf fn 22 "vs.core/num-pos?"
+leaf fn 19 "mmap/copy!"
+leaf fn 20 "eve.deftype-proto.alloc/-sio-copy-block!"
+leaf fn 21 "vs.core/num-pos?"
+leaf fn 22 "vs.core/num-band"
 leaf fn 23 "vs.core/num-ushr"
 inline eve.array/subtype->elem-size
 inline eve.slab-io/copy-block!
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

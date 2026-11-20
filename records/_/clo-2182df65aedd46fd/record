@@ -2,8 +2,8 @@ vs-record 1
 name clo-2182df65aedd46fd
 source vendor/eve/src/eve/map.cljc
 span sha256:0c784fe69af5e52c19f23c61d61b641958a61f186a085a293450ad1598f0431d 1270
-order 1011148
-module clo-2182df65aedd46fd clo-2182df65aedd46fd.wasm sha256:1a4bc1e95c453306f5cc52e0bd7fb7a2cabe0fda8a7d1d43a024202683976b90 1711 kind=1 cid=clo-2182df65aedd46fd capc=1 argc=2 arity=67
+order 1011161
+module clo-2182df65aedd46fd clo-2182df65aedd46fd.wasm sha256:82e2c5a43e762e5a6268d57a12e312914c7297bb86c2671a7754462bb0a51b79 1869 kind=1 cid=clo-2182df65aedd46fd capc=1 argc=2 arity=67
 leaf clo-2182df65aedd46fd 0 "nth"
 leaf clo-2182df65aedd46fd 1 "eve.map/hamt-assoc"
 leaf clo-2182df65aedd46fd 2 "eve.map/collect-tree-diff-offsets"
@@ -13,10 +13,11 @@ leaf clo-2182df65aedd46fd 5 "number?"
 leaf clo-2182df65aedd46fd 6 "eve.slab-io/domains"
 leaf clo-2182df65aedd46fd 7 "lookup-value"
 leaf clo-2182df65aedd46fd 8 "deref"
-leaf clo-2182df65aedd46fd 9 "vs.core/num-add"
-leaf clo-2182df65aedd46fd 10 "mmap/i32"
-leaf clo-2182df65aedd46fd 11 "eve.deftype-proto.alloc/ctx-free!"
-leaf clo-2182df65aedd46fd 12 "eve.deftype-proto.alloc/-sio-free!"
-leaf clo-2182df65aedd46fd 13 "next"
+leaf clo-2182df65aedd46fd 9 "vs.core/rt-lng-bits"
+leaf clo-2182df65aedd46fd 10 "vs.core/num-add"
+leaf clo-2182df65aedd46fd 11 "mmap/i32"
+leaf clo-2182df65aedd46fd 12 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-2182df65aedd46fd 13 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-2182df65aedd46fd 14 "next"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

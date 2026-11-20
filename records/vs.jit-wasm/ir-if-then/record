@@ -2,8 +2,9 @@ vs-record 1
 name vs.jit-wasm/ir-if-then
 source src/vs/jit_wasm.vs
 span sha256:540ead9c934068d7b1119a83d2cdf9484b29c9afbd3133ac6b343a503a94b11a 45
+order 8
 module fn fn.wasm sha256:ef0e94c9a11a9b526e3a4a9af749dc79590325ae2705fe62faf88c10ca30aed2 361 kind=1
 leaf fn 0 "then"
 leaf fn 1 "vs.jit-wasm/ir-get"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,8 +1,9 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.array/aget
 eve.array/aset!
 eve.core/count
-list
 vs.core/num-inc
 vs.core/num-lt
 vs.core/prog-h-def-meta!

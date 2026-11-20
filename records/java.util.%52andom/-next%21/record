@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Random/-next!
 source src/java/util/Random.vs
 span sha256:239f78ef80d9bf5829d5633de7dc81b2347b8c9f77d877b0711c0afd583d0454 377
-order 1006775
-module fn fn.wasm sha256:c2657065b7cb4351981e7c6301a3ddd1c35e84ab6e063dc5d1a3fd4aab46d11c 1802 kind=1 arity=66
+order 1006779
+module fn fn.wasm sha256:be479f7a24cfb0240182c51cec8a6f1857e79cea22414aae7508630396e607ad 1818 kind=1 arity=66
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -24,4 +24,4 @@ leaf fn 16 "vs.core/prog-h-state-swap-stmt2"
 leaf fn 17 "values-equal"
 leaf fn 18 "java.util.Random/-p32"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

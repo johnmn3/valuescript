@@ -3,9 +3,9 @@ name java.lang.Double/longBitsToDouble
 source src/java/lang/Double.vs
 span sha256:fb46e1afc9d68a2c05963df8be949e98adccf2f19b44eaac77816b49425204e4 648
 order 1004698
-module fn fn.wasm sha256:ed2557690ca700324916857f3f16f118508b6281ef8d030347fd7987a293f9fa 4698 kind=1 arity=65
+module fn fn.wasm sha256:38b236230648a1065914a423126e09de997e6e7c722a3493a58970ec231fb9ad 4702 kind=1 arity=65
 module clo-0661ab2b53685cf5 clo-0661ab2b53685cf5.wasm sha256:42c7dc145e5594f4a0e8df91165c3b57ef7c3d336d4ba3af144f771bdbbfdcb5 734 kind=1 cid=clo-0661ab2b53685cf5 capc=3 argc=1 arity=68
-module clo-9437760ca6c9b0ea clo-9437760ca6c9b0ea.wasm sha256:c5b187b08d0184458dab709790095b6289e7663dc984d6a13a4588b4a1a7d802 947 kind=1 cid=clo-9437760ca6c9b0ea capc=2 argc=1 arity=67
+module clo-9437760ca6c9b0ea clo-9437760ca6c9b0ea.wasm sha256:6b84856416cefc0ade079c96440b42957a9a6a55f9933506dffa72e99344c481 1323 kind=1 cid=clo-9437760ca6c9b0ea capc=2 argc=1 arity=67
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -46,4 +46,4 @@ leaf clo-9437760ca6c9b0ea 2 "vs.core/rt-lng-bits"
 leaf clo-9437760ca6c9b0ea 3 "aget"
 leaf clo-9437760ca6c9b0ea 4 "vs.core/num-band"
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

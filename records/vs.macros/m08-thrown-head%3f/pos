@@ -30,7 +30,7 @@ vs-pos 1 relative
 899 2 -4 37 -4 66 vs.macros/m08-pr-str
 904 2 5 8 5 63 vs.macros/-val-eq
 911 2 -5 45 -5 74 vs.macros/m08-pr-str
-913 2 -5 15 -5 27 vs.macros/-sym
+913 2 -68 34 -68 61
 920 2 -5 45 -5 74 vs.macros/m08-pr-str
 921 2 5 8 5 63 vs.macros/-val-eq
 927 2 -4 15 -4 27 vs.macros/-sym

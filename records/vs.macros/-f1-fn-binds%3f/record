@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-f1-fn-binds?
 source src/vs/macros.vs
 span sha256:02c7b36e29eee2220a2814aa09156b6de9ea3b7b3aa0d08d3533adea299943a2 667
-module fn fn.wasm sha256:b4bf0ee6d2f1e781e464842f58899efac0105e65f09755f9a93a79665d3ab834 1825 kind=1
+order 316
+module fn fn.wasm sha256:c9f33574ca8d345b1b78737a488cab83b0304ca71c9b0982912c1f88f70b5a28 1825 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.form-runtime/isVector"
@@ -12,4 +13,4 @@ leaf fn 5 "greater-than"
 leaf fn 6 "vs.macros/-strict-eq"
 inline vs.macros/-val-eq
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

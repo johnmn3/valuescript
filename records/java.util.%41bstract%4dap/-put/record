@@ -2,8 +2,8 @@ vs-record 1
 name java.util.AbstractMap/-put
 source src/java/util/AbstractMap.vs
 span sha256:aba664dc53a101ca8b62aa597004472cb9bbda36c180b88b07989cb75240649d 432
-order 1006912
-module fn fn.wasm sha256:5b26165015cec027959b452700b798b34d042a43d7b75709f8e6a6179d1c2baf 2478 kind=1 arity=67
+order 1006917
+module fn fn.wasm sha256:6340be8e2db86bbab2498042140eb1e0a9125e8e1321ab083fd8dea0fcf24f0c 2474 kind=1 arity=67
 leaf fn 0 "\x02:sorted"
 leaf fn 1 "get"
 leaf fn 2 "true?"
@@ -33,4 +33,4 @@ leaf fn 25 "contains?"
 leaf fn 26 "\x02:ks"
 leaf fn 27 "conj"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

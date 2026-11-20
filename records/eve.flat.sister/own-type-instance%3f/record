@@ -3,9 +3,9 @@ name eve.flat.sister/own-type-instance?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:3de258549b9af27bc3182d03c5c526c8e7505d5a3e0d795ed8f92908be90ac46 719
 module meta meta.wasm sha256:a9881193c1483c1efa685966d08b9b42a17a8f56a5f2f5a4afa8c014a5d2aa1f 922 kind=0
-module fn fn.wasm sha256:83c29380000713eb8e8b7aff6cf7719726f34ebf6d951db79bc160d96be2a53f 5252 kind=1 arity=65
+module fn fn.wasm sha256:223196268ea16c8750ed14862743eee665db43723b2e2b87c5dbac3510ebe8b0 5252 kind=1 arity=65
 module clo-32df52cf4c341931 clo-32df52cf4c341931.wasm sha256:163eec64ba175d085451e156428e097f38d372fbc24952a47b53893f7e00ff9a 548 kind=1 cid=clo-32df52cf4c341931 capc=1 argc=1 arity=66
-module clo-4c4a69cae09af966 clo-4c4a69cae09af966.wasm sha256:f5753cfd9f9f2553c9bfe135cdef6b19a01bd50cb75b1c90c9b35989d4a74e53 6636 kind=1 cid=clo-4c4a69cae09af966 capc=2 argc=1 arity=67
+module clo-4c4a69cae09af966 clo-4c4a69cae09af966.wasm sha256:4eea61a38857462c2197dc07df4fe98cdf2db401b78b02160059e3e624f96536 6648 kind=1 cid=clo-4c4a69cae09af966 capc=2 argc=1 arity=67
 leaf meta 0 "eve.flat.sister/own-type-instance?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -117,4 +117,4 @@ inline eve.flat.sister/plain-value?
 inline eve.flat.sister/record-descriptor?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

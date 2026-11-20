@@ -2,9 +2,10 @@ vs-record 1
 name vs.jit-wasm/w8-body
 source src/vs/jit_wasm.vs
 span sha256:9b2d82f35eb1a4ff248ed3a1276716ab6bea67133ee842b1ada341ad8605aeb1 76
+order 1093
 module fn fn.wasm sha256:277cccf289e2fdc947be3801bd18fdd87fc895dd4c8326fd09cbfc82ca221e43 394 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w8-walk"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

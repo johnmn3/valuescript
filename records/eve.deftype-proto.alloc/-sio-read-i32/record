@@ -21,4 +21,4 @@ leaf fn.3 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-u16"
 leaf fn.3 1 "lookup-value"
 leaf fn.3 2 "vs.core/rt-ptab-call3"
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

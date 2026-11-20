@@ -2,8 +2,8 @@ vs-record 1
 name java.util.AbstractMap/-compute-if-absent!
 source src/java/util/AbstractMap.vs
 span sha256:8a7b42974080173e0d0ca82cc10f05664c07ca049ec18e92fb9f8be5f5bededf 195
-order 1006922
-module fn fn.wasm sha256:9d64dac445016c35171483fef3366917862897e78ca1b53ff799e1bf2e2e450e 2807 kind=1 arity=67
+order 1006927
+module fn fn.wasm sha256:60820a61db381dcf74d575e81a39756f183c78a4826fd2696da80da1ffc78ee0 2803 kind=1 arity=67
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -31,4 +31,4 @@ leaf fn 23 "contains?"
 leaf fn 24 "apply"
 leaf fn 25 "java.util.AbstractMap/-put!"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

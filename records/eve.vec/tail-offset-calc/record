@@ -3,7 +3,7 @@ name eve.vec/tail-offset-calc
 source vendor/eve/src/eve/vec.cljc
 span sha256:102cc07292c9586ac7f969d5b16b29175efe1aa617077211dff455e6598bb12b 141
 module meta meta.wasm sha256:35d366bfebe4f1cedf140fc73960b921572dbaa7321e8117376ded46ac07ebf0 705 kind=0
-module fn fn.wasm sha256:9288a3a0dbf183bdec016fb12be45d2234bcfa37648acdff714009ceb0436e1f 825 kind=1 arity=65
+module fn fn.wasm sha256:743fc5dfcf422e7f723e2ddee61f56c55422fea1007af5e64f703537a6670564 953 kind=1 arity=65
 leaf meta 0 "eve.vec/tail-offset-calc"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,9 +22,10 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.vec/NODE_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "vs.core/num-dec"
-leaf fn 4 "eve.vec/SHIFT_STEP"
-leaf fn 5 "vs.core/num-ushr"
-leaf fn 6 "vs.core/num-shl"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-dec"
+leaf fn 5 "eve.vec/SHIFT_STEP"
+leaf fn 6 "vs.core/num-ushr"
+leaf fn 7 "vs.core/num-shl"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

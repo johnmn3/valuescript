@@ -1,8 +1,8 @@
 vs-record 1
 name java.lang.Class/__form9
 source src/java/lang/Class.vs
-span sha256:26b82d12d810aa6614b4ecf2bdd9355addfefd7c62df78a02bf0c3945a4b41cb 1714
-module meta meta.wasm sha256:8836d5933e65f5aa7cfbc491bd8ab07b2b57ea0d493e25e17576de6bb4be9657 1559 kind=0
+span sha256:56f07846e3ba3cc3028bf94f206349b1f6068574ec2215d32cc9795aaa40f0b9 1831
+module meta meta.wasm sha256:f13334c822303f21b9b17ba51e9b6624241e36b3dd6cb97df0eccfb981210f30 1585 kind=0
 leaf meta 0 "java.lang.Class"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -29,32 +29,34 @@ leaf meta 22 "clo-5fbd44b656610ada"
 leaf meta 23 "isInterface"
 leaf meta 24 "clo-6b725c16f7f05db1"
 leaf meta 25 "isArray"
-leaf meta 26 "clo-e96a4f9622b37fa4"
+leaf meta 26 "clo-9fcb99895254ed8b"
 leaf meta 27 "isPrimitive"
-leaf meta 28 "isEnum"
-leaf meta 29 "isAnnotation"
-leaf meta 30 "isRecord"
-leaf meta 31 "getComponentType"
-leaf meta 32 "clo-fbc315dde97e9c86"
-leaf meta 33 "cast"
-leaf meta 34 "clo-669bda1da7c4a4d7"
-leaf meta 35 "desiredAssertionStatus"
-leaf meta 36 "toString"
-leaf meta 37 "clo-7bd96c7edade5b5f"
-leaf meta 38 "hashCode"
-leaf meta 39 "clo-ccc597d227ae3e8e"
-leaf meta 40 "equals"
-leaf meta 41 "clo-ace59c53e86c727e"
-leaf meta 42 "vs.core/rt-kvmap-own"
-leaf meta 43 "zipmap"
-leaf meta 44 "vs.interop/register-class!"
+leaf meta 28 "clo-e96a4f9622b37fa4"
+leaf meta 29 "isEnum"
+leaf meta 30 "isAnnotation"
+leaf meta 31 "isRecord"
+leaf meta 32 "getComponentType"
+leaf meta 33 "clo-972834c7f8bcecf0"
+leaf meta 34 "cast"
+leaf meta 35 "clo-669bda1da7c4a4d7"
+leaf meta 36 "desiredAssertionStatus"
+leaf meta 37 "toString"
+leaf meta 38 "clo-7bd96c7edade5b5f"
+leaf meta 39 "hashCode"
+leaf meta 40 "clo-ccc597d227ae3e8e"
+leaf meta 41 "equals"
+leaf meta 42 "clo-ace59c53e86c727e"
+leaf meta 43 "vs.core/rt-kvmap-own"
+leaf meta 44 "zipmap"
+leaf meta 45 "vs.interop/register-class!"
 inline java.lang.Class/cast!
 inline java.lang.Class/class-name
 inline java.lang.Class/interface?
 inline java.lang.Class/simple-name
 inline java.lang.Class/superclass
+inline vs.interop/class-for
 inline vs.interop/class-info
 inline vs.interop/instance-of?
 inline vs.interop/subclass?
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

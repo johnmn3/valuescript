@@ -2,14 +2,11 @@ vs-record 1
 name vs.analyzer/value-call?
 source src/vs/analyzer.vs
 span sha256:e7ef8f41294655c04d7facc673997295846e4642a2702db51eb9d9e3e4f1615b 223
+order 111
 module fn fn.wasm sha256:65958fe94fa1ce791597e7c2bf9fbb8e9b2ac8116b8b2a6d9f76814498067594 834 kind=1
 leaf fn 0 "vs.analyzer/scope-local"
 leaf fn 1 "--vs-value/"
 leaf fn 2 "str"
 leaf fn 3 "vs.analyzer-scope/nsc-defs-has?"
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

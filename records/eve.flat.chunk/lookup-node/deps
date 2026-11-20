@@ -1,6 +1,8 @@
 ==
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 eve.flat.chunk/elem-at
 eve.flat.chunk/kmap-index
 eve.flat.chunk/kmap-parts
@@ -10,7 +12,6 @@ eve.flat.chunk/read-value
 eve.flat.chunk/shape-index
 eve.flat.chunk/tag-at
 eve.flat.chunk/width-of
-list
 nth
 vs.core/num-add
 vs.core/num-long

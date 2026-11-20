@@ -1,12 +1,13 @@
 clojure.core/alength
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.hamt-util/ubyte
 eve.host/alength
 eve.int32/i32
 eve.int32/imul
 eve.int32/rotl
 eve.int32/ushr
-list
 vs.core/num-add
 vs.core/num-band
 vs.core/num-bor

@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/corename-fi
 source src/vs/jit_wasm.vs
 span sha256:fc906669d643f5b11b2e26cf65a04c42f8cda5590783741dc596108bddf7796a 89
+order 103
 module fn fn.wasm sha256:eb68d3d289d617fcccdaf5979191b63faddc550608610b99bb265886b161c849 597 kind=1
 leaf fn 0 "_coreNameFi"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

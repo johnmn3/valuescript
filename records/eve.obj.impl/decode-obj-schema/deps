@@ -1,12 +1,13 @@
 clojure.core/aget
 clojure.core/assoc
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.encoding/utf8-string
 eve.host/aget
 eve.host/long
 eve.obj.impl/obj-code->type-kw
 keyword
-list
 vs.core/num-add
 vs.core/num-band
 vs.core/num-inc

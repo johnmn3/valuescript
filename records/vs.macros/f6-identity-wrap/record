@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/f6-identity-wrap
 source src/vs/macros.vs
 span sha256:2fe4a565bb35764742888cd7ec0e316d7be39e70e73e6e5cc09be63aa0983da8 862
-module fn fn.wasm sha256:7b583b4d279d2b9c393aade0ecb737f13832321ce4106540024a46f266cfe38d 2576 kind=1
+order 362
+module fn fn.wasm sha256:3f7937a91d637cd0f2dda53add586fc0b878708b56df3fd1e1428edb4daa10c1 2559 kind=1
 leaf fn 0 "\x02:step"
 leaf fn 1 "\x02:combiner"
 leaf fn 2 "\x02:wrapper"
@@ -28,4 +29,4 @@ inline vs.macros/-make-list
 inline vs.macros/-make-vector
 inline vs.macros/-sym
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

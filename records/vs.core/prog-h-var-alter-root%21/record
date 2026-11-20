@@ -2,8 +2,9 @@ vs-record 1
 name vs.core/prog-h-var-alter-root!
 source src/vs/core.vs
 span sha256:02f2386a251d41d7601a48ff156a83c5342ed15a17d9bd8eed19112bc1f85962 79
+order 1687
 module fn fn.wasm sha256:498a812ff85df5af2ba0081bf46af500a11e34e0761d583e1dcd34e099a931f2 387 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-var-swap!"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

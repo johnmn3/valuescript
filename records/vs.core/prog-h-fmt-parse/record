@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-parse
 source src/vs/core.vs
 span sha256:bf68c0368eb32c1e9a464d74bdf38b02390c6ded223b3063dc2448ccc88d4b6f 469
+order 2199
 module fn fn.wasm sha256:4ba20e4065b3fc2b9c7a677bd5bc3690b513cd01b90bd7a17f9b3d64544b6128 1037 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-strlen"
@@ -14,4 +15,4 @@ leaf fn 7 "vs.core/rt-seqat"
 inline vs.core/prog-h-fmt-mk
 inline vs.core/prog-h-fmt-sp
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

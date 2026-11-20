@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.wasm-numtype/i32-max
 source src/vs/jit/wasm_numtype.vs
 span sha256:e4a7b8e21b223aa110697042006bda6c8064bacca16739461d0a7070005ccd1e 28
+order 2
 module fn fn.wasm sha256:be77a39571e0078e8d409df69afc1858eda7f7fc0a99816c64a7553319db34e9 319 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -3,7 +3,7 @@ name eve.flat.chunk/row-digest-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:22c9313cf51c7f45321f6d7827dec4df45ba0dee0e33c152558d690662383efa 183
 module meta meta.wasm sha256:3c264ed8cb2160732dbe8860d2bf8ef76677920210ee0a8ac1ae5b5e2ee7c40e 711 kind=0
-module fn fn.wasm sha256:b212681647564498db7e8b027320abed95bcd875c456132e5dc3ef8958fa4133 455 kind=1 arity=65
+module fn fn.wasm sha256:7e3d887e44949a45ed5e294c3228cc0667a7d7674ae1139e31edd2cdef7c3d04 455 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/row-digest-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-eae4258e5608b41e"
-leaf fn 1 "clo-e05a8dec63968c1f"
+leaf fn 1 "clo-95941770cb37dd83"
 leaf fn 2 "try-runtime"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

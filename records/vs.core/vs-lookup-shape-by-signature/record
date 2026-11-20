@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/vs-lookup-shape-by-signature
 source src/vs/core.vs
 span sha256:e54d73bdca318817218d2f8b020cb3faa1d43023df87004d9bb477c016dd9be8 159
+order 144
 module fn fn.wasm sha256:a2b184c675400fac12c7abadad1b536647c1a2cdad3c29023e54303bbbf39293 366 kind=1
 leaf fn 0 "vs.core/lookup-shape-by-signature"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,7 +2,7 @@ vs-record 1
 name clojure.lang.Murmur3/int32
 source src/clojure/lang/Murmur3.vs
 span sha256:f9b6b9d023bfb1b2ead7b85a2fe85c60ceffe8ce10a411a57e53540e3424739f 29
-order 1007278
+order 1007285
 module fn fn.wasm sha256:cb0d4bc49f54b6a03e4ab71feabae762b928ee9460e5ab35c2085ae6cacada05 392 kind=1 arity=65
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

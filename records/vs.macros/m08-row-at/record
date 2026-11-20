@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/m08-row-at
 source src/vs/macros.vs
 span sha256:884238b59464d12e6cf34379c9956348d48572cdaa2811178e134e701403a06f 230
+order 396
 module fn fn.wasm sha256:d873230fb58dacae6a7f23c95bb4d4c8577b11650bcaa3e1779d91ce9a16b0ea 1478 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
@@ -15,4 +16,4 @@ leaf fn 8 "vs.macros/-form-conj"
 inline vs.macros/-vec0
 inline vs.macros/arr-push
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

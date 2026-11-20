@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/wmulti-local-bytes
 source src/vs/jit/runtime_abi.vs
 span sha256:a00d07d568cb36e0b41fdbb7ae9d787782564418551eb6908cfc2dd633e271e1 2286
+order 165
 module fn fn.wasm sha256:8466361f67af417e1330ad3514a22b3b6a88d670585544532d1322d858c846bb 2639 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -24,4 +25,4 @@ inline vs.jit.runtime-abi/arity-nth
 inline vs.jit.runtime-abi/ir-body
 inline vs.jit.runtime-abi/wmulti-vec-set
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

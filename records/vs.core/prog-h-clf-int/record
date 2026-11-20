@@ -2,40 +2,27 @@ vs-record 1
 name vs.core/prog-h-clf-int
 source src/vs/core.vs
 span sha256:1c30412679b70341376940aa0188cedffde5d5d69c64df6b13dfd0e3f29ea547 784
-module fn fn.wasm sha256:f3e6880313faea39f9a6fecb010cf9e29be3d9114825a2516c6ea8a67cd65665 3258 kind=1
+order 2757
+module fn fn.wasm sha256:94d41fba9ee101190c207c5fa3c88d09614d537fa7e38bf263ed47a719d37e11 2363 kind=1
 leaf fn 0 "vs.core/rt-num"
 leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-map?"
-leaf fn 3 "vs.core/prog-h-uuid?"
-leaf fn 4 "\x02:uuid"
-leaf fn 5 "vs.core/rt-nil"
-leaf fn 6 "vs.core/-c2-get3"
-leaf fn 7 "vs.core/prog-h-str-object"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/prog-h-hier-class?"
-leaf fn 10 "class "
-leaf fn 11 "\x02:name"
-leaf fn 12 "vs.core/rt-str1"
-leaf fn 13 "vs.core/rt-scat"
-leaf fn 14 "vs.core/prog-h-struct?"
-leaf fn 15 " vs-struct-print"
-leaf fn 16 "vs.core/prog-h-struct-call"
-leaf fn 17 ""
-leaf fn 18 "vs.core/prog-h-div0"
-leaf fn 19 "vs.core/rt-trunc-div"
-leaf fn 20 "vs.core/prog-h-quot-finite"
-leaf fn 21 "vs.core/rt-int"
-leaf fn 22 "0123456789abcdefghijklmnopqrstuvwxyz"
-leaf fn 23 "vs.core/rt-ssub"
-leaf fn 24 "identity"
-leaf fn 25 "vs.core/rt-strlen"
-leaf fn 26 "-"
-leaf fn 27 "+"
+leaf fn 2 "vs.core/prog-h-str1"
+leaf fn 3 ""
+leaf fn 4 "vs.core/prog-h-div0"
+leaf fn 5 "vs.core/rt-trunc-div"
+leaf fn 6 "vs.core/prog-h-quot-finite"
+leaf fn 7 "vs.core/rt-int"
+leaf fn 8 "0123456789abcdefghijklmnopqrstuvwxyz"
+leaf fn 9 "vs.core/rt-ssub"
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 "identity"
+leaf fn 12 "vs.core/rt-strlen"
+leaf fn 13 "-"
+leaf fn 14 "+"
 inline vs.core/prog-----1
 inline vs.core/prog--neg?
 inline vs.core/prog--quot--2
 inline vs.core/prog--rem--2
 inline vs.core/prog--zero?
-inline vs.core/prog-h-str1
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

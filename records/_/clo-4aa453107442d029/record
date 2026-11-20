@@ -2,8 +2,8 @@ vs-record 1
 name clo-4aa453107442d029
 source vendor/eve/src/eve/vec.cljc
 span sha256:48f92387f85aca2b74da58b7ad4e583d72faf9d4151949f1b4f148353de27848 317
-order 1011104
-module clo-4aa453107442d029 clo-4aa453107442d029.wasm sha256:a88d74aec9142b52f6e75378ddd402d9972e6680936393b7dc7f5a8bd61f3d8f 4099 kind=1 cid=clo-4aa453107442d029 capc=1 argc=1 arity=66
+order 1011117
+module clo-4aa453107442d029 clo-4aa453107442d029.wasm sha256:daca5184075bcfb85e603baa6f352b32efc687cd0f929d8c16d14917606a8112 4232 kind=1 cid=clo-4aa453107442d029 capc=1 argc=1 arity=66
 leaf clo-4aa453107442d029 0 "eve.codec/value+sio->eve-bytes"
 leaf clo-4aa453107442d029 1 "alength"
 leaf clo-4aa453107442d029 2 "vs.core/num-add"
@@ -11,11 +11,11 @@ leaf clo-4aa453107442d029 3 "number?"
 leaf clo-4aa453107442d029 4 "eve.slab-io/domains"
 leaf clo-4aa453107442d029 5 "lookup-value"
 leaf clo-4aa453107442d029 6 "deref"
-leaf clo-4aa453107442d029 7 "mmap/i32"
-leaf clo-4aa453107442d029 8 "nth"
-leaf clo-4aa453107442d029 9 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf clo-4aa453107442d029 10 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf clo-4aa453107442d029 11 "vs.core/rt-lng-bits"
+leaf clo-4aa453107442d029 7 "vs.core/rt-lng-bits"
+leaf clo-4aa453107442d029 8 "mmap/i32"
+leaf clo-4aa453107442d029 9 "nth"
+leaf clo-4aa453107442d029 10 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf clo-4aa453107442d029 11 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf clo-4aa453107442d029 12 "vs.core/num-band"
 leaf clo-4aa453107442d029 13 "vs.core/num-ushr"
 leaf clo-4aa453107442d029 14 "vs.core/num-mul"
@@ -31,4 +31,4 @@ leaf clo-4aa453107442d029 23 "mmap/u8!"
 leaf clo-4aa453107442d029 24 "vs.core/num-inc"
 leaf clo-4aa453107442d029 25 "eve.deftype-proto.alloc/-sio-write-bytes!"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -3,7 +3,7 @@ name eve.mem/imr-bitmap-find-free-bulk
 source vendor/eve/src/eve/mem.cljc
 span sha256:2739fb43a7d0957a53ab010a80c72388d86dbc7d15414ec162a5570821dd2d64 1178
 module meta meta.wasm sha256:08315556ee74e74b1fa0cbb5c4b9384f241733d20e1bfd5efb0e9cc0d018d597 1259 kind=0
-module fn fn.wasm sha256:785c87d37a909e7dd774fe61973cfb3323ecaa28ea49058cbf9f570aed129fef 4029 kind=1 arity=68
+module fn fn.wasm sha256:7efe83a00935f7daa02fdefde3b3676a25a40691c35ad83aa1c21a8fe2e8bd93 4024 kind=1 arity=68
 leaf meta 0 "eve.mem/imr-bitmap-find-free-bulk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,13 +41,13 @@ leaf fn 14 "clo-aa3806c50dc91330"
 leaf fn 15 "vs.core/rt-lng-bits"
 leaf fn 16 "vs.core/num-ge"
 leaf fn 17 "vs.core/num-bxor"
-leaf fn 18 "vs.core/num-shl"
-leaf fn 19 "vs.core/num-band"
-leaf fn 20 "vs.core/num-zero?"
+leaf fn 18 "vs.core/num-band"
+leaf fn 19 "vs.core/num-zero?"
+leaf fn 20 "vs.core/num-lt"
 leaf fn 21 "vs.core/num-inc"
-leaf fn 22 "vs.core/num-lt"
+leaf fn 22 "vs.core/num-shl"
 inline eve.mem/-read-bytes
 inline eve.mem/bitmap-bits-in-region
 inline eve.mem/scan-free
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

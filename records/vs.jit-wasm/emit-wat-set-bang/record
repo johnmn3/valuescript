@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/emit-wat-set-bang
 source src/vs/jit_wasm.vs
 span sha256:747f97c85fd07730f8a094d1652b7c849db633804704cf2fadd4098125c12832 51
+order 151
 module fn fn.wasm sha256:c79877e09500ff2faed8bdb56b63758125336c479afb361b5bd865dc8a53f248 349 kind=1
 leaf fn 0 "vs.jit-wasm/emit-gap"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

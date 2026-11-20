@@ -2,7 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-emit-loop-value
 source src/vs/wasm/backend.vs
 span sha256:d87b97c60fc549cab0c3b2793f9eae8fc5ecc95cfc3e33994857981b9b9aa4b0 136
+order 163
 module fn fn.wasm sha256:fd6d9ed27b05be93bd10c765fb8b8435b7f7ba5a149b3df6dcbdcf7c3321774b 369 kind=1
 leaf fn 0 "vs.wasm.backend/d-emit-loop-at"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

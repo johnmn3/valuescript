@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/bytes-length
 source vendor/eve/src/eve/set.cljc
 span sha256:bc1ce1b6947f7a93ced1ed0907fa4774d5d8d8bcac7d85fe67bcb676a4ef0e67 47
-module meta meta.wasm sha256:c1acf17806e80d3b49d9e8a63e4ab17d027d1a67a5e4f42dcad67fe547033319 696 kind=0
+module meta meta.wasm sha256:c8fdf5c9982cf2a75ed7d8133f6b6a8a9a2d140eaf3dc3a8a1cf9b2a56139e62 776 kind=0
 module fn fn.wasm sha256:76b2c3522cf55ec8cb01ad0a6ef25fcfe0a39ededa63de981595edc1e19aa04a 338 kind=1 arity=65
 leaf meta 0 "eve.set/bytes-length"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -14,11 +14,14 @@ leaf meta 6 "\x01bytes-length"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01ba"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "\x02:tag"
+leaf meta 11 "\x01bytes"
+leaf meta 12 "zipmap"
+leaf meta 13 "with-meta"
+leaf meta 14 "\x02:private"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

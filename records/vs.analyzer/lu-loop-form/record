@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/lu-loop-form
 source src/vs/analyzer.vs
 span sha256:ff0ae2bc35d5ab3211fb8c9b835deae97194fc9aca9553afa04d59fd29e1962a 1575
-module fn fn.wasm sha256:4b524ccf68c6854ed1b27aa07dfd6809a75ed42ca11747c535fb0dbda39d32c3 3866 kind=1
+order 1204
+module fn fn.wasm sha256:08aac72bb6e922d7e0c0c30933e3bc86a55156ea0bb9b20757599de712dc1d6a 3771 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/lu-has-recur?"
@@ -20,8 +21,4 @@ inline vs.analyzer/lu-body-has-recur?
 inline vs.analyzer/lu-max
 inline vs.analyzer/lu-x?
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

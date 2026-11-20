@@ -1,6 +1,7 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.flat-io/u8
-list
 vs.core/num-long
 vs.core/num-ulong
 vs.core/prog-h-def-meta!

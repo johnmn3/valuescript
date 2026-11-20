@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/task-arm-exit!
 source src/vs/core.vs
 span sha256:fea607c100d778c60f61d75a7259ed520c229e7203efa505e58ff249dd07d219 144
+order 1330
 module fn fn.wasm sha256:017b54cc8fdad97f9a14b8f05b8799ddd4b7de6aba470b1ef11dd81817b54637 596 kind=1
 module clo-e8f1b75c783af960 clo-e8f1b75c783af960.wasm sha256:41c2c450a4f0472f30bbe80a693beaaf127ef6130f54279acc9b202d8f499a6f 371 kind=1 cid=clo-e8f1b75c783af960 capc=0 argc=0
 leaf fn 0 " vs-at-exit"
@@ -13,4 +14,4 @@ leaf fn 5 "vs.core/rt-nil"
 leaf clo-e8f1b75c783af960 0 "vs.core/rt-nil"
 leaf clo-e8f1b75c783af960 1 "vs.core/task-loop!"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

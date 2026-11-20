@@ -2,10 +2,11 @@ vs-record 1
 name vs.macros/expand-path-thread-first
 source src/vs/macros.vs
 span sha256:dff28afb8cb3cf6ad8fe243746a646ed1a2d7e9a7bcf0f7efef874e5daae69f8 71
+order 257
 module fn fn.wasm sha256:4a91efacd6f0f0e82bdf37062bcdd5fe169c102b78ad1ae6e1e990f4432ca657 595 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/path-step"
 inline vs.macros/path-thread
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

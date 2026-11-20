@@ -2,7 +2,7 @@ vs-record 1
 name clo-e99257d1d1bde836
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:2cac26dbef0f630ddadce221a228fe499b77c89334d5fe2acd85903ce46f5d19 4133
-order 1010830
+order 1010842
 module clo-e99257d1d1bde836 clo-e99257d1d1bde836.wasm sha256:57b5653366c487ed295dc79a30e6f4ec9dea0b237202574110ce66f2545613b4 528 kind=1 cid=clo-e99257d1d1bde836 capc=1 argc=0 arity=65
 leaf clo-e99257d1d1bde836 0 "\x01entryAt"
 leaf clo-e99257d1d1bde836 1 "\x01this"
@@ -15,4 +15,4 @@ leaf clo-e99257d1d1bde836 7 "\x01when-not"
 leaf clo-e99257d1d1bde836 8 "\x01identical?"
 leaf clo-e99257d1d1bde836 9 "\x01clojure.lang.MapEntry\x00create"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

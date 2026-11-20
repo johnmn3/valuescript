@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/call-imps
 source src/vs/wasm/encode.vs
 span sha256:86762d9d3832165b1166c259287f2780f28c7d478aee7d9b432a0824a171336b 563
+order 173
 module fn fn.wasm sha256:b8a43c21bdde7e74783268edb4cb23ec51e03c7f4b9aa7545ca61d5807aec492 1867 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "count"
@@ -24,4 +25,4 @@ inline vs.wasm.encode/qual
 inline vs.wasm.encode/strv
 inline vs.wasm.encode/vidx
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

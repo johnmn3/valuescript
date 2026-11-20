@@ -2,13 +2,10 @@ vs-record 1
 name vs.analyzer/vs-get-wit-parser
 source src/vs/analyzer.vs
 span sha256:22e74b021d700ca8fa54fbcb51d1aaf84c5f53886afb6653467bf297d47c7af4 69
+order 679
 module fn fn.wasm sha256:ea0c13fbd3e453164af0b9b1045d76300c2b7e8146d13f10b16e7922d81d9533 384 kind=1
 module clo-2821994940550333 clo-2821994940550333.wasm sha256:b5a0f725ec1b4fda58acf3ecab2fa71d99f89833c93696a72c97af46bfbd24c6 357 kind=1 cid=clo-2821994940550333 capc=0 argc=2
 leaf fn 0 "clo-2821994940550333"
 leaf clo-2821994940550333 0 "vs.analyzer/vs-wit-parse"
 layout none
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

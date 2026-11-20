@@ -1,8 +1,10 @@
 ==
 clojure.core/first
+clojure.core/list
 clojure.core/merge
 clojure.core/next
 clojure.core/seq
+clojure.core/with-meta
 eve.flat-io/buf
 eve.flat-io/buf-chunk
 eve.flat-io/buf-patch-u32
@@ -21,7 +23,6 @@ eve.flat.chunk/write-shapetab!
 eve.flat.chunk/write-symtab!
 eve.flat.chunk/write-typetab!
 get
-list
 seq
 vs.core/char-count
 vs.core/num-add

@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-demote-slots-of
 source src/vs/jit_wasm.vs
 span sha256:8a8d346153abfc2806e240ddb9ff556933f315824924e1f4689bb9fd72f75500 391
+order 555
 module fn fn.wasm sha256:800edf11509596a6006e4c3cb3337dcf9a5891a7c1fbb415afd852429fd7a391 7323 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"
@@ -23,4 +24,4 @@ inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-rung-type?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

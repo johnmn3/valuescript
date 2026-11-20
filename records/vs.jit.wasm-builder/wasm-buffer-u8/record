@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-u8
 source src/vs/jit/wasm_builder.vs
 span sha256:8ab5093db24b7b1e2dfbde390775a5f8fc252ad06bcd4f1643628fd7d8478cd3 52
+order 36
 module fn fn.wasm sha256:0e25b4d7ae0ca721e959f149e233b201d0995d3ce96eb0f02c95d9112e185f65 371 kind=1
 leaf fn 0 "vs.jit.wasm-builder/-wasm-buffer-slab-u8"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

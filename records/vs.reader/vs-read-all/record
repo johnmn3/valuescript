@@ -2,6 +2,7 @@ vs-record 1
 name vs.reader/vs-read-all
 source src/vs/reader.vs
 span sha256:1dbac872b4a492735ac2c45fb412305ee182c3e068e39ede80df9b26553d5872 542
+order 4
 module fn fn.wasm sha256:2bd50160f2112d39e37d15e58063dce032e18789f12f4f647dc4ba24cfb320dd 1068 kind=1
 leaf fn 0 "vs.reader/reader-accum-new"
 leaf fn 1 "vs.reader/vs-read-form"
@@ -13,4 +14,4 @@ leaf fn 6 "form-count"
 leaf fn 7 "js-nth"
 leaf fn 8 "vs.reader/reader-accum-push"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

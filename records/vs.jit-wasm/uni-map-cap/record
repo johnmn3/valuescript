@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/uni-map-cap
 source src/vs/jit_wasm.vs
 span sha256:a03450e5472ecef4b088b759d85e8cde146d0bfac96dd51c13d6bdfc4ce83ae9 85
+order 1058
 module fn fn.wasm sha256:dfe450b569b57f8f5bd3f50f11919f616d0afb193ff1103cd328bf2e70ce4970 1474 kind=1
 leaf fn 0 "vs.jit-wasm/w9e-wu-map"
 leaf fn 1 "values-equal"
@@ -12,4 +13,4 @@ leaf fn 5 "vs.jit-wasm/emit-gap"
 leaf fn 6 "nth"
 inline vs.jit-wasm/-vnth
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

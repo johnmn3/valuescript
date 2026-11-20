@@ -2,23 +2,24 @@ vs-record 1
 name clo-bd7061a1ae7da6a9
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:a691f5cab511af977e7afee811a3023b19d186ae21444bda770f85d962bb95b6 705
-order 1010906
-module clo-bd7061a1ae7da6a9 clo-bd7061a1ae7da6a9.wasm sha256:dc166e0959cf1ba64ce121e031f8c6e8f765bf2b8d0ce8343303967fdb83c8f6 6856 kind=1 cid=clo-bd7061a1ae7da6a9 capc=4 argc=3 arity=71
+order 1010918
+module clo-bd7061a1ae7da6a9 clo-bd7061a1ae7da6a9.wasm sha256:7d2042df0c9e78e92049465b7064f4ec6e61affe169daa5d6ce84f5172db4f77 7489 kind=1 cid=clo-bd7061a1ae7da6a9 capc=4 argc=3 arity=71
 leaf clo-bd7061a1ae7da6a9 0 "vec"
 leaf clo-bd7061a1ae7da6a9 1 "vs.core/num-equals"
 leaf clo-bd7061a1ae7da6a9 2 "eve.net.bignum/from-bytes-be"
 leaf clo-bd7061a1ae7da6a9 3 "vs.core/char-count"
-leaf clo-bd7061a1ae7da6a9 4 "vs.core/num-lt"
-leaf clo-bd7061a1ae7da6a9 5 "vs.core/num-gt"
-leaf clo-bd7061a1ae7da6a9 6 "vs.core/num-dec"
-leaf clo-bd7061a1ae7da6a9 7 "vs.core/num-neg?"
-leaf clo-bd7061a1ae7da6a9 8 "nth"
-leaf clo-bd7061a1ae7da6a9 9 "eve.net.bignum/divmod"
-leaf clo-bd7061a1ae7da6a9 10 "second"
-leaf clo-bd7061a1ae7da6a9 11 "eve.net.bignum/modmul-limbs"
-leaf clo-bd7061a1ae7da6a9 12 "eve.net.bignum/to-bytes-be"
-leaf clo-bd7061a1ae7da6a9 13 "eve.net.bignum/mont-ctx"
-leaf clo-bd7061a1ae7da6a9 14 "\x02:n"
-leaf clo-bd7061a1ae7da6a9 15 "get"
+leaf clo-bd7061a1ae7da6a9 4 "vs.core/rt-lng-bits"
+leaf clo-bd7061a1ae7da6a9 5 "vs.core/num-dec"
+leaf clo-bd7061a1ae7da6a9 6 "nth"
+leaf clo-bd7061a1ae7da6a9 7 "vs.core/num-lt"
+leaf clo-bd7061a1ae7da6a9 8 "vs.core/num-gt"
+leaf clo-bd7061a1ae7da6a9 9 "vs.core/num-neg?"
+leaf clo-bd7061a1ae7da6a9 10 "eve.net.bignum/divmod"
+leaf clo-bd7061a1ae7da6a9 11 "second"
+leaf clo-bd7061a1ae7da6a9 12 "eve.net.bignum/modmul-limbs"
+leaf clo-bd7061a1ae7da6a9 13 "eve.net.bignum/to-bytes-be"
+leaf clo-bd7061a1ae7da6a9 14 "eve.net.bignum/mont-ctx"
+leaf clo-bd7061a1ae7da6a9 15 "\x02:n"
+leaf clo-bd7061a1ae7da6a9 16 "get"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

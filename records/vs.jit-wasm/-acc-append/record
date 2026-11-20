@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/-acc-append
 source src/vs/jit_wasm.vs
 span sha256:b2cfe75843be4b27718517d8c69cbcfba7e346c9f33a5df9b2a97ee1ecf99b16 344
+order 190
 module fn fn.wasm sha256:cdb71f5099583fcd958c311697b0657b785656ddb2e8853ebcf80e403cdeb6b2 2737 kind=1
 leaf fn 0 "vs.jit-wasm/-ACC-VEC-TK"
 leaf fn 1 "lookup-value"
@@ -13,4 +14,4 @@ leaf fn 6 "identity"
 inline vs.jit-wasm/-acc-cap-for
 inline vs.jit-wasm/-acc-data-copy
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

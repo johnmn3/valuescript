@@ -2,9 +2,10 @@ vs-record 1
 name vs.wasm.encode/float-binop
 source src/vs/wasm/encode.vs
 span sha256:b4f55b1406368e9281dd53c17b4348fceacc65b21fe91b029fbd14668d1f6c75 166
+order 44
 module fn fn.wasm sha256:365a0e6b8d1231719997089c5be3a34cf3963ffc041fef17cd8ca3bea9cca179 571 kind=1
 leaf fn 0 "\x01wasm\x00f64-max"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x01wasm\x00f64-min"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

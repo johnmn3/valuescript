@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-valsym-scan
 source src/vs/jit_wasm.vs
 span sha256:3d3c9a0855ad8ccdd42114b74ca7598eecd76383d418b548f791cead78b59ea3 3867
+order 262
 module fn fn.wasm sha256:a5df88313c7be1c7597c25719ee9720e1768ecbad8c06f065892ed9152817f39 7254 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "bindings"
@@ -47,4 +48,4 @@ inline vs.jit-wasm/recur-argc
 inline vs.jit-wasm/set-item
 inline vs.jit-wasm/vec-item
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -5,17 +5,17 @@ vs-pos 1 relative
 371 2 7 20 7 30
 405 2 7 14 7 31 vs.wasm.backend/lsym
 479 2 6 3 28 57
-481 2 7 41 7 51
+481 2 -17 44 -17 54
 515 2 7 35 7 52 vs.wasm.backend/lsym
 589 2 6 3 28 57
 591 2 7 62 7 72
 625 2 7 56 7 73 vs.wasm.backend/lsym
 699 2 6 3 28 57
-701 2 -18 20 -18 30
-735 2 -16 30 -16 46 vs.wasm.backend/lsym
+701 2 7 85 7 95
+735 2 7 79 7 96 vs.wasm.backend/lsym
 809 2 6 3 28 57
 811 2 8 20 8 30
-845 2 -18 35 -18 52 vs.wasm.backend/lsym
+845 2 8 14 8 31 vs.wasm.backend/lsym
 919 2 6 3 28 57
 921 2 8 37 8 47
 955 2 6 3 28 57
@@ -25,7 +25,7 @@ vs-pos 1 relative
 1027 2 6 3 28 57
 1029 2 9 14 28 45
 1044 2 9 45 9 101
-1049 2 -16 5 -1 68 vs.wasm.backend/d-emit-nsctx-abs
+1049 2 9 68 9 98 vs.wasm.backend/d-emit-nsctx-abs
 1177 2 9 45 9 101
 1188 2 10 12 27 30
 1193 2 11 18 11 129
@@ -33,10 +33,10 @@ vs-pos 1 relative
 1205 2 11 77 11 107 vs.wasm.backend/d-emit-nsctx-abs
 1333 2 11 48 11 128
 1347 2 11 18 11 129
-1354 2 -12 77 -12 97
-1361 2 -3 334 -3 361
-1397 2 -4 112 -4 179 vs.wasm.backend/d-host-operand
-1416 2 -12 77 -12 97
+1354 2 12 18 12 93
+1361 2 12 67 12 87
+1397 2 12 48 12 92 vs.wasm.backend/d-host-operand
+1416 2 12 18 12 93
 1423 2 13 18 13 50
 1441 2 14 18 24 196
 1456 2 14 50 14 81

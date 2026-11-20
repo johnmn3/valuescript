@@ -2,9 +2,9 @@ vs-record 1
 name eve.map/jvm-eve-hash-map-from-offset
 source vendor/eve/src/eve/map.cljc
 span sha256:a67cbafc8e38b1269a7000a5ed898b94bc8eb84b52293e82b9f3a9cc8eb81079 681
-order 1009936
-module fn fn.wasm sha256:f6af1d14160832e10a774be82c36d7192ef24ce9a3b31b8636a6908b9bd41277 984 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:1f65762e08b269abeb26ea7cc43adfdf4791e2a0f31c99cb719f207552dd29e8 984 kind=1 arity=67
+order 1009948
+module fn fn.wasm sha256:2874085880ec15487b6b1d607b6237ad9e25ab06927781c71c53b57a09e909e7 1187 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:afa31b4918dccc1998a7f86398992ed793c473b27fccde20c63db0fcb4653c39 1187 kind=1 arity=67
 leaf fn 0 "eve.map/EveHashMap--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-184380227"
@@ -22,4 +22,4 @@ leaf fn.1 5 "vs.core/rt-lng-bits"
 leaf fn.1 6 "vs.core/rt-struct-set-mut"
 leaf fn.1 7 "vs.core/num-long"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

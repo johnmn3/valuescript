@@ -1,0 +1,27 @@
+vs-record 1
+name clo-77583aa775e11a70
+source vendor/eve/src/eve/set.cljc
+span sha256:2b56e126afa8f4e60328650ad777d7073a5a56c58208f17d7e61b4c8081927a1 3947
+order 1011173
+module clo-77583aa775e11a70 clo-77583aa775e11a70.wasm sha256:c9f6fdcad1822f0f7a0be36fc9f4ac522df7a5012200ab5c9e2ced9192b40ffc 4528 kind=1 cid=clo-77583aa775e11a70 capc=2 argc=2 arity=68
+leaf clo-77583aa775e11a70 0 "alength"
+leaf clo-77583aa775e11a70 1 "number?"
+leaf clo-77583aa775e11a70 2 "vs.core/rt-lng-bits"
+leaf clo-77583aa775e11a70 3 "vs.core/num-mul"
+leaf clo-77583aa775e11a70 4 "vs.core/num-add"
+leaf clo-77583aa775e11a70 5 "vs.core/num-band"
+leaf clo-77583aa775e11a70 6 "vs.core/num-zero?"
+leaf clo-77583aa775e11a70 7 "vs.core/num-uint"
+leaf clo-77583aa775e11a70 8 "mmap/store-i32!"
+leaf clo-77583aa775e11a70 9 "mmap/i32!"
+leaf clo-77583aa775e11a70 10 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf clo-77583aa775e11a70 11 "vs.core/num-pos?"
+leaf clo-77583aa775e11a70 12 "vs.core/num-lt"
+leaf clo-77583aa775e11a70 13 "aget"
+leaf clo-77583aa775e11a70 14 "mmap/u8!"
+leaf clo-77583aa775e11a70 15 "vs.core/num-inc"
+leaf clo-77583aa775e11a70 16 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf clo-77583aa775e11a70 17 "vs.core/num-ushr"
+leaf clo-77583aa775e11a70 18 "mmap/i32"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

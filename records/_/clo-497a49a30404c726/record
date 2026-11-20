@@ -2,7 +2,7 @@ vs-record 1
 name clo-497a49a30404c726
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:949b04b022c7d760b2814ab267c0b8c6630ab6b122a848c3d0a769a7163a3053 315
-order 1011216
+order 1011229
 module clo-497a49a30404c726 clo-497a49a30404c726.wasm sha256:489223187bfa9874165277cd8e9713cdb08bf8747a87ceca012dc5a650469037 785 kind=1 cid=clo-497a49a30404c726 capc=1 argc=1 arity=66
 leaf clo-497a49a30404c726 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
 leaf clo-497a49a30404c726 1 "lookup-value"
@@ -16,4 +16,4 @@ leaf clo-497a49a30404c726 8 "\x02:type"
 leaf clo-497a49a30404c726 9 "eve.obj.impl/read-field"
 leaf clo-497a49a30404c726 10 "identity"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

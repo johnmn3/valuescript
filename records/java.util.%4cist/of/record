@@ -2,7 +2,7 @@ vs-record 1
 name java.util.List/of
 source src/java/util/List.vs
 span sha256:367f3a2b5d7892ff855198cb02aba11cdc59b69d086425a50494610c63ed634d 326
-order 1006931
+order 1006936
 module fn fn.wasm sha256:a6e43568a818baf3e65aaff770aec6460f2ca7ded2babd78206b1c7bc0ddfad3 321 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:70627069545d20a61cb323629e8bfebb1fb88153a9bfaa0418dc6fe6828aa9aa 1740 kind=1 arity=65
 leaf fn.1 0 "map?"
@@ -21,4 +21,4 @@ leaf fn.1 12 "throw-error"
 leaf fn.1 13 "next"
 leaf fn.1 14 "vec"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

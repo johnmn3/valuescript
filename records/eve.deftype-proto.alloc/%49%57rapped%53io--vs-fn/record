@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/IWrappedSio--vs-fn
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:87458ef030d4572d09704b813646bee9aa834d3b9ab73ac919ed672ebb9a22d5 171
-order 1008622
-module fn fn.wasm sha256:840f8683df69ab1e508251938bb31a29cce3c23670341c4e94d3efad0f4a5fd4 5222 kind=1 arity=66
+order 1008633
+module fn fn.wasm sha256:3d2e6420decc7ad0cda4f1ed28c1e0e0454b6994655c74fb9e58b68df380f59e 5424 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.alloc/IWrappedSio"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -47,27 +47,30 @@ leaf fn 39 "\x02:vs-type"
 leaf fn 40 "lastIndexOf"
 leaf fn 41 "/"
 leaf fn 42 "vs.interop/invoke"
-leaf fn 43 "vs.core/num-lt"
-leaf fn 44 "vs.core/char-subs"
-leaf fn 45 "."
-leaf fn 46 "vs.core/num-add"
-leaf fn 47 "str"
-leaf fn 48 "clojure.lang.PersistentArrayMap"
-leaf fn 49 "java.lang.String"
-leaf fn 50 "java.lang.Boolean"
-leaf fn 51 "vs.core/num-integer?"
-leaf fn 52 "java.lang.Long"
-leaf fn 53 "java.lang.Double"
-leaf fn 54 "clojure.lang.Keyword"
-leaf fn 55 "clojure.lang.Symbol"
-leaf fn 56 "clojure.lang.PersistentVector"
-leaf fn 57 "clojure.lang.PersistentHashSet"
-leaf fn 58 "clojure.lang.PersistentList"
-leaf fn 59 "clojure.lang.LazySeq"
-leaf fn 60 "clojure.lang.AFunction"
-leaf fn 61 "java.lang.Object"
-leaf fn 62 "vs.core/prog-h-throwable"
-leaf fn 63 "throw-error"
+leaf fn 43 "vs.core/prog--string?--1"
+leaf fn 44 "vs.core/prog-h-jlast-index-of"
+leaf fn 45 "vs.core/num-lt"
+leaf fn 46 "vs.core/rt-text-subs3"
+leaf fn 47 "."
+leaf fn 48 "vs.core/num-add"
+leaf fn 49 "vs.core/rt-text-subs2"
+leaf fn 50 "str"
+leaf fn 51 "clojure.lang.PersistentArrayMap"
+leaf fn 52 "java.lang.String"
+leaf fn 53 "java.lang.Boolean"
+leaf fn 54 "vs.core/num-integer?"
+leaf fn 55 "java.lang.Long"
+leaf fn 56 "java.lang.Double"
+leaf fn 57 "clojure.lang.Keyword"
+leaf fn 58 "clojure.lang.Symbol"
+leaf fn 59 "clojure.lang.PersistentVector"
+leaf fn 60 "clojure.lang.PersistentHashSet"
+leaf fn 61 "clojure.lang.PersistentList"
+leaf fn 62 "clojure.lang.LazySeq"
+leaf fn 63 "clojure.lang.AFunction"
+leaf fn 64 "java.lang.Object"
+leaf fn 65 "vs.core/prog-h-throwable"
+leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

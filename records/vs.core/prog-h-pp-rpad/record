@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-pp-rpad
 source src/vs/core.vs
 span sha256:9b6cf9b5c0d3ac11d12320937c8cedd143444684c810a770fc33df0c69abea69 80
+order 2739
 module fn fn.wasm sha256:9d087752ba139be91b4339c227298ddde65fcc3204c7752921c6a9cfd7d3e26c 545 kind=1
 leaf fn 0 "count"
 leaf fn 1 ""
@@ -10,4 +11,4 @@ leaf fn 3 "vs.core/rt-scat"
 inline vs.core/prog-h-pp-spaces
 inline vs.core/prog-h-pp-w
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

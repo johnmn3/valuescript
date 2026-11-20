@@ -2,6 +2,7 @@ vs-record 1
 name vs.reader/vs-read-token
 source src/vs/reader.vs
 span sha256:fe1db93b2deab3255f357b9e504074a55316106b2fdaf1733f566d5b96c44b73 502
+order 38
 module fn fn.wasm sha256:f57f1ff440a9894b328ba3a15129ac4069a77367610fdfc9eeb25335e0c5b005 1534 kind=1
 leaf fn 0 "vs.reader/cursor-pos"
 leaf fn 1 "vs.reader/rc-mode"
@@ -18,4 +19,4 @@ leaf fn 11 "str"
 leaf fn 12 "vs.reader/reader-error!"
 leaf fn 13 "vs.reader/cursor-slice"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,4 +1,6 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.flat-io/buf-chunk
 eve.flat-io/buf-patch-u32
 eve.flat-io/buf-pos
@@ -10,7 +12,6 @@ eve.flat.chunk/->Ctx
 eve.flat.chunk/CHUNK-TARGET
 eve.flat.chunk/read-value
 ex-info
-list
 not
 vs.core/num-add
 vs.core/num-band

@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog--aset-byte--3
 source src/vs/core.vs
 span sha256:04578407f2b6f42bd082e8c0ea425fad71cd5bae73dd6f7a8bce1dab7bdbf051 68
+order 2928
 module fn fn.wasm sha256:e944079af6d18e75e9f181717e2814ce6f57b86f8c7d303deeb9c3d4e1656247 1126 kind=1
 leaf fn 0 "vs.core/num-byte"
 leaf fn 1 "vs.core/rt-acc?"
@@ -21,8 +22,4 @@ leaf fn 14 "vs.core/prog-h-throwable"
 leaf fn 15 "throw-error"
 inline vs.core/prog--aset--3
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

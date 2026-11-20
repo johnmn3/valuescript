@@ -4,5 +4,5 @@ vs-pos 1 relative
 336 2 2 3 4 32
 338 2 3 11 3 30
 347 2 2 3 4 32
-349 2 4 5 4 31 vs.core/prog-h-coll-subvec
-829 0 0 0 0 0
+349 2 -5 7 -5 88 vs.core/prog-h-coll-subvec
+832 0 0 0 0 0

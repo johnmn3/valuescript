@@ -2,9 +2,10 @@ vs-record 1
 name vs.jit-wasm/w5-rung-undemote?
 source src/vs/jit_wasm.vs
 span sha256:af3b02506994c988e7febf38c40ba511fb84619f3132f82cdcdfac1a1bba4926 113
+order 249
 module fn fn.wasm sha256:ac15172ffc332c0cad708bbb09afe9fad3a2e99b044518e7c4927ab792113efd 497 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "values-equal"
 inline vs.jit-wasm/w5-rung-undemote-key
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

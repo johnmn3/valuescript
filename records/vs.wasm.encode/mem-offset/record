@@ -2,8 +2,9 @@ vs-record 1
 name vs.wasm.encode/mem-offset
 source src/vs/wasm/encode.vs
 span sha256:f89780a7b5f3a79552c9bad4151ceb44f14d6911469fb132bf0b8de53f264835 145
+order 50
 module fn fn.wasm sha256:1e032abc08f9275e046ea9d87999e25cac810068a07c50c781735b008a0bff53 538 kind=1
 leaf fn 0 "\x02:offset"
 leaf fn 1 "vs.wasm.encode/mem-opt"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

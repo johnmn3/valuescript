@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/row-lookup
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9889de0b865e99241926c895598462149effc2c2c68d3b1aa00da48e8c6d9e15 206
-module meta meta.wasm sha256:9c48775d90c46d9e9db840e80960ec4b68fff61c8d4a455a664f5083069bc861 779 kind=0
+module meta meta.wasm sha256:1cdc8ab82f2954d14d86aa1c5a02d2a24c57431928ee335568b235b428a0b763 855 kind=0
 module value value.wasm sha256:92d5937c2c6a2287dba68dcca4c351ea86fc5f91b52bbbcfc0afe834c6ecd59f 399 kind=2
 module meta.1 meta.1.wasm sha256:dc2a2c4112b3c6a70e3e61b16226d2f83fa7fcc8bad12dcc510cc4a9574c26cd 624 kind=0
-module fn fn.wasm sha256:d4e128bcceeca4fa64a68fc3ac8abb8f6ccb0967a82b34ad479e1d65585bbc31 6927 kind=1 arity=69
+module fn fn.wasm sha256:4e88bfef04451e0ad194cc6f8d2c49a41d5bc44c489db43379cc357074caa44f 8360 kind=1 arity=69
 leaf meta 0 "eve.flat.chunk/row-lookup"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,15 +16,18 @@ leaf meta 6 "\x01row-lookup"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01ctx"
-leaf meta 10 "\x01boff"
-leaf meta 11 "\x01row"
-leaf meta 12 "\x01k"
-leaf meta 13 "\x01nf"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 10 "\x02:tag"
+leaf meta 11 "\x01Ctx"
+leaf meta 12 "zipmap"
+leaf meta 13 "with-meta"
+leaf meta 14 "\x01boff"
+leaf meta 15 "\x01row"
+leaf meta 16 "\x01k"
+leaf meta 17 "\x01nf"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/row-lookup"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/row-lookup"
@@ -40,7 +43,7 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "\x02:vs-lay--1075100881"
+leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
 leaf fn 3 "\x02:plans"
 leaf fn 4 "vs.core/rt-field"
@@ -72,17 +75,16 @@ leaf fn 29 "vs.core/num-inc"
 leaf fn 30 "\x02:codes"
 leaf fn 31 "eve.codec/value->eve-bytes"
 leaf fn 32 "vs.core/num-dec"
-leaf fn 33 "vs.core/num-gt"
-leaf fn 34 "vs.core/num-add"
-leaf fn 35 "vs.core/num-quot"
-leaf fn 36 "eve.flat.chunk/sym-cmp"
-leaf fn 37 "vs.core/num-neg?"
-leaf fn 38 "vs.core/num-pos?"
-leaf fn 39 "vs.core/num-ulong"
-leaf fn 40 "\x02:cols"
-leaf fn 41 "eve.flat.chunk/col-at"
-leaf fn 42 "vs.core/num-long"
+leaf fn 33 "vs.core/num-add"
+leaf fn 34 "vs.core/num-quot"
+leaf fn 35 "eve.flat.chunk/sym-cmp"
+leaf fn 36 "vs.core/num-neg?"
+leaf fn 37 "vs.core/num-pos?"
+leaf fn 38 "vs.core/num-ulong"
+leaf fn 39 "\x02:cols"
+leaf fn 40 "eve.flat.chunk/col-at"
+leaf fn 41 "vs.core/num-long"
 inline eve.flat.chunk/batch-parts
 inline eve.flat.chunk/shape-index
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

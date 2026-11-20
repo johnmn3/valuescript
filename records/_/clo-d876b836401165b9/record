@@ -2,7 +2,7 @@ vs-record 1
 name clo-d876b836401165b9
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:ff8c1a1372d950370dde9ad4cfff4ae7e0687b15b3348834cd483f8bae2b97f1 1311
-order 1010805
+order 1010817
 module clo-d876b836401165b9 clo-d876b836401165b9.wasm sha256:70488461ae804087ecd0f79e504b07a0ca6fabe02230e47f7a9fe44840fe7c4c 904 kind=1 cid=clo-d876b836401165b9 capc=0 argc=1 arity=65
 leaf clo-d876b836401165b9 0 "seq?"
 leaf clo-d876b836401165b9 1 "seq-to-map-for-destructuring"
@@ -15,4 +15,4 @@ leaf clo-d876b836401165b9 7 "\x01clojure.lang.IPersistentCollection"
 leaf clo-d876b836401165b9 8 "clo-928d478a34c424a1"
 leaf clo-d876b836401165b9 9 "some"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/hash-map-from-header
 source vendor/eve/src/eve/map.cljc
 span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
-order 1006530
-module fn fn.wasm sha256:e8ff202c1b8be3e35b49640d59f6a7801c61633a8ee0c547eb68998c22aebd29 1109 kind=1 arity=66
+order 1006527
+module fn fn.wasm sha256:c39b6464bc0ccbcbee3ea5f1fb55c000fab3d6a1acc77158400746581fe1aef6 1312 kind=1 arity=66
 leaf fn 0 "eve.map/EveHashMap--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-184380227"
@@ -13,4 +13,4 @@ leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/rt-struct-set-mut"
 leaf fn 7 "vs.core/num-long"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

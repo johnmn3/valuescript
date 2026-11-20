@@ -3,7 +3,7 @@ name eve.slab-io/read-i32
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:81e9e3705ae4fb18b3f5ce9528b929e890880223c6379b28d31b7d700dd18def 183
 module meta meta.wasm sha256:63341c61e0559fd48563daed7135f24dcb246eebbbf931b46b9a3a780297310c 670 kind=0
-module fn fn.wasm sha256:5ade92a509b47b72acbceaac14d0cf5811400a61833b3a5cc9a45b70e85fb7b2 2373 kind=1 arity=67
+module fn fn.wasm sha256:0e514a79bad902856de29ff09c654aec7d1cc022f15daf2d4f92a044815925ec 2473 kind=1 arity=67
 leaf meta 0 "eve.slab-io/read-i32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,12 +23,12 @@ leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/i32"
-leaf fn 5 "vs.core/num-band"
-leaf fn 6 "vs.core/num-zero?"
-leaf fn 7 "mmap/load-i32"
+leaf fn 4 "vs.core/num-band"
+leaf fn 5 "vs.core/num-zero?"
+leaf fn 6 "mmap/load-i32"
+leaf fn 7 "mmap/i32"
 leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
 leaf fn 9 "vs.core/num-ushr"
 inline eve.slab-io/addr
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

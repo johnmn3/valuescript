@@ -2,11 +2,8 @@ vs-record 1
 name vs.core/prog--boolean--1
 source src/vs/core.vs
 span sha256:45a1cbc3fa5916685414090b5e4a968a2f2ad1ef641b788b8d72195fb0a8d4cf 42
+order 644
 module fn fn.wasm sha256:35bc3c04ea81dec5d7b2bc8f1d7f2537b4095e9a4aa832333dd9981977f7c8df 349 kind=1
 leaf fn 0 "vs.core/rt-truthy?"
 layout none
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

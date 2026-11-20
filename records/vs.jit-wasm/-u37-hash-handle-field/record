@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/-u37-hash-handle-field
 source src/vs/jit_wasm.vs
 span sha256:bc37f16afc7b6876a73581c1377bd9b9cf76bbc797a9a24c9c5dea03ee8cd5e8 444
+order 1002
 module fn fn.wasm sha256:cb7deb8b07854b71d5284997382dfb483fe5b1996bb91b6d760250a5f0699318 1366 kind=1
 leaf fn 0 "vs.jit-wasm/ir-node-field"
 leaf fn 1 "values-equal"
@@ -9,4 +10,4 @@ leaf fn 2 "vs.jit-wasm/-cid-byte"
 inline vs.jit-wasm/-ir-slab-type-key
 inline vs.jit-wasm/-u37-off?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

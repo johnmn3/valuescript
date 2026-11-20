@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-ns-load!
 source src/vs/core.vs
 span sha256:1ffda7e63c2acffe86629619dfeff5836bacb6e9e7d1381cd27a5328231210d2 2126
+order 1744
 module fn fn.wasm sha256:263c64021483a36559fd67204cd5ebe60bfe2fd13c16a3b1e40a50679231e379 2032 kind=1
 module clo-d80bef2eb5a9a0a3 clo-d80bef2eb5a9a0a3.wasm sha256:3836308ecd4866213d33c650e499b9f31e97629d249bb6a9eaca3abe8a7b6535 699 kind=1 cid=clo-d80bef2eb5a9a0a3 capc=2 argc=1
 module clo-db48d6159a1a75ac clo-db48d6159a1a75ac.wasm sha256:0e88df4faac3c751a356ca6a3704dca15b3496e90d7aecbb3e1e203b75cbee71 732 kind=1 cid=clo-db48d6159a1a75ac capc=2 argc=1
@@ -56,4 +57,4 @@ leaf clo-77d5fdab5fd1935d 1 "vs.core/prog--contains?--2"
 leaf clo-77d5fdab5fd1935d 2 "vs.core/rt-passoc"
 inline vs.core/prog-h-core-map
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

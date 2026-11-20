@@ -3,7 +3,7 @@ name eve.flat.sister/construct-flat
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:b84b5c2fdbf65cce932d44c47799d632a500025bb93361c90677093299a8a799 2061
 module meta meta.wasm sha256:e7b5cb3e6aab95bf284942e31d39e6d36a40944d62cbf567b1d237e87686d4f0 1286 kind=0
-module fn fn.wasm sha256:994c22594d1f96b321bc9b882af846484c6f13bcc368cd59ffbc404776cb3e2f 1317 kind=1 arity=66
+module fn fn.wasm sha256:f29657f14da7b473aa488bcf8fa6b263c4807815c59b78c16cc11c33d1f33865 1317 kind=1 arity=66
 leaf meta 0 "eve.flat.sister/construct-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ leaf fn 21 "construct-flat: the type has no flat sister registered"
 leaf fn 22 "\x02:no-sister"
 inline eve.flat.sister/descriptor
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

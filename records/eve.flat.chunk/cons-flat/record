@@ -5,7 +5,7 @@ span sha256:4d543bcc6ec1f2405c59207b6c49bdd5849e96a868db85760fd4b90468cfee61 315
 module meta meta.wasm sha256:c59cfc3532f47b3fb2d71f8032c833b84d2c4d1086a6a3f264feb1b8d4792f09 660 kind=0
 module value value.wasm sha256:c1ff17452eb10df08d5d32ea6607ba9265579fe98bc15addd4209dcd37a84db6 398 kind=2
 module meta.1 meta.1.wasm sha256:069fd410fb75fee91b3ad937e883b4e825dbe96da359eb48b5181d13b3324fb9 622 kind=0
-module fn fn.wasm sha256:b5e036f4fbeeddeb873cd72ea700949c3b29a14e524321f9c75e3946baf9d0f0 4023 kind=1 arity=66
+module fn fn.wasm sha256:8e8f5dd958ba5ad685ddbe0a90626e50ab8250806f510fc7923d07cf2230b870 5281 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/cons-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,13 +40,13 @@ leaf fn 2 "vs.core/rt-ptab-call1"
 leaf fn 3 "identity"
 leaf fn 4 "eve.flat.chunk/IHandlePos--vs-t--hoff"
 leaf fn 5 "vs.core/num-long"
-leaf fn 6 "\x02:vs-lay--1075100881"
+leaf fn 6 "\x02:vs-lay--1363630886"
 leaf fn 7 "vs.core/rt-slot-ref"
 leaf fn 8 "\x02:b"
 leaf fn 9 "vs.core/rt-field"
-leaf fn 10 "vs.core/num-int"
-leaf fn 11 "aget"
-leaf fn 12 "vs.core/num-band"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-int"
+leaf fn 12 "aget"
 leaf fn 13 "vs.core/num-ulong"
 leaf fn 14 "eve.flat.chunk/to-rep"
 leaf fn 15 "=="
@@ -70,7 +70,7 @@ leaf fn 32 "clo-5ce095e6be0a273f"
 leaf fn 33 "eve.flat.chunk/set-elements"
 leaf fn 34 "some"
 leaf fn 35 "boolean"
-leaf fn 36 "clo-36149ba542eb564f"
+leaf fn 36 "clo-7c2ceacc6537c7dd"
 leaf fn 37 "clo-540e9b90c793d392"
 inline eve.flat.chunk/handle-ctx
 inline eve.flat.chunk/handle-off
@@ -78,4 +78,4 @@ inline eve.flat.chunk/repack
 inline eve.flat.chunk/set-parts
 inline eve.flat.chunk/tag-at
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

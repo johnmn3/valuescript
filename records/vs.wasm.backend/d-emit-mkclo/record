@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-mkclo
 source src/vs/wasm/backend.vs
 span sha256:bbd737737c8dbda424243be42074bec94827936ab13d33406657dadcd9d8753b 4098
+order 147
 module fn fn.wasm sha256:45d25504c0bc36cc27347de4f108ed0ff018e7f11effc49007d1a045a6f752f8 2652 kind=1
 module clo-52949ab13bced101 clo-52949ab13bced101.wasm sha256:9f1eecc1fd0b6a61ae3af508a3d46a9838da5c3f1f37127a6b99b8ff0a4cdcf7 1911 kind=1 cid=clo-52949ab13bced101 capc=4 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
@@ -80,4 +81,4 @@ inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

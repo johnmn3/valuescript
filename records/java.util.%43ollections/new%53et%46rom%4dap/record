@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Collections/newSetFromMap
 source src/java/util/Collections.vs
 span sha256:cc344d197adb047981167cc66818e19a3c95a8bae9b8568cbeea08f2341bf95a 58
-order 1007365
+order 1007373
 module fn fn.wasm sha256:e4f679ce8bef955e09273301da0e5e07c50724c6d3f29c74cc6f3b4c4267923e 374 kind=1 arity=65
 module clo-a182d48061ef8d78 clo-a182d48061ef8d78.wasm sha256:3b64357444fe3a7244346d48de0fccf070415a8b7680fabed6421de92019ab06 340 kind=1 cid=clo-a182d48061ef8d78 capc=0 argc=2 arity=66
 module clo-bc8a46716ae4805c clo-bc8a46716ae4805c.wasm sha256:fc219a54fd2dbd22fc782adc26bcae49011cb7145f2fef802a301dc899864cae 342 kind=1 cid=clo-bc8a46716ae4805c capc=0 argc=3 arity=67
@@ -22,4 +22,4 @@ leaf clo-8663299245886f6f 4 "\x02:data"
 leaf clo-8663299245886f6f 5 "pr-str"
 leaf clo-8663299245886f6f 6 "str"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

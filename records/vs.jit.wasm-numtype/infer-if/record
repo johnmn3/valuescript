@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.wasm-numtype/infer-if
 source src/vs/jit/wasm_numtype.vs
 span sha256:4caf6f8d2f1784fe8f5a21063630ca1a4dd08b58c6975089d1c22795a3109d20 109
+order 30
 module fn fn.wasm sha256:2d5e2ae99538551db769272e66de077e0727510aa5134084710f7671c338f340 2000 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:literal"
@@ -23,4 +24,4 @@ inline vs.jit.wasm-numtype/if-then
 inline vs.jit.wasm-numtype/infer-type
 inline vs.jit.wasm-numtype/join2
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

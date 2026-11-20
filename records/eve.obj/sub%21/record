@@ -3,7 +3,7 @@ name eve.obj/sub!
 source vendor/eve/src/eve/obj.cljc
 span sha256:fa68f740c6019089f859543c9421b34d471ad54e8c7b44e72857c7233a9c9658 170
 module meta meta.wasm sha256:0653c1c9130e26661f30206ee84e26e0cc54c74d04ec9ca5eef6a6c801f037ba 775 kind=0
-module fn fn.wasm sha256:7f3dd47d149a4e46ba8d56b0f310c7dcf08d340d1ba3c80de308f0542d486851 3037 kind=1 arity=67
+module fn fn.wasm sha256:90e8413402646fa68f6f753e1b21edb11ba1fd86b62a71daeda463efa5bfcdb5 3272 kind=1 arity=67
 leaf meta 0 "eve.obj/sub!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -65,4 +65,4 @@ leaf fn 39 "eve.deftype-proto.alloc/-sio-cas-i32!"
 leaf fn 40 "=="
 inline eve.obj/update-i32-field!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

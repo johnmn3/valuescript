@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/ty-i32
 source src/vs/jit/wasm_builder.vs
 span sha256:bfe77e96a5a981dd84e14841f0400a427b8e5b1563a43753464568bf52be19b7 21
+order 37
 module fn fn.wasm sha256:d8c8486cb408484628760c13b267ecc5c6926a3a84e2105e343a680565f6b911 316 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

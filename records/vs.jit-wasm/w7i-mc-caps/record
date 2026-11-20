@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-mc-caps
 source src/vs/jit_wasm.vs
 span sha256:24dfb490ada4b8c7b312c0bb4b0aaca04bdcec3c63b0e441e20d21e8defb21f4 34
+order 935
 module fn fn.wasm sha256:55ea545d8b89857697a840fcb63eb229e5bd129f99eb6995f1773c5f25dd6b05 1291 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"
@@ -11,4 +12,4 @@ leaf fn 4 "vs.jit-wasm/emit-gap"
 leaf fn 5 "nth"
 inline vs.jit-wasm/-vnth
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

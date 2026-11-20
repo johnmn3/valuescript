@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/EveArray?
 source vendor/eve/src/eve/array.cljc
 span sha256:696f4ee99d996bbe44d27ae6a9ebb18c5a3051fb130161595789c8f9ea541209 4764
-order 1010332
+order 1010344
 module fn fn.wasm sha256:f44011f07c0d79041db4903b0e76b1f85217876abfae169ffb4f0197583f49a4 3007 kind=1 arity=65
 leaf fn 0 "eve.array/EveArray"
 leaf fn 1 "vs.core/prog-h-vs-type"
@@ -46,4 +46,4 @@ leaf fn 38 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
 leaf fn 39 "vs.core/rt-ptab-call1"
 leaf fn 40 "vs.core/num-equals"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

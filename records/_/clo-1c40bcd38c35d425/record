@@ -2,8 +2,8 @@ vs-record 1
 name clo-1c40bcd38c35d425
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:c7433a33d921a9a441e9a2f7ed903e3e902e6757f0e463c436b713eb4473037d 901
-order 1011221
-module clo-1c40bcd38c35d425 clo-1c40bcd38c35d425.wasm sha256:c114355424c7488b2d2a632d0b3a3c93e529ea0c7562f9cd9873fe6fbda17f54 565 kind=1 cid=clo-1c40bcd38c35d425 capc=1 argc=1 arity=66
+order 1011234
+module clo-1c40bcd38c35d425 clo-1c40bcd38c35d425.wasm sha256:4ec66ebb192b03753314eff8f4fd94a89fdeb81d32471bcb09a78e2dc7c386b5 569 kind=1 cid=clo-1c40bcd38c35d425 capc=1 argc=1 arity=66
 leaf clo-1c40bcd38c35d425 0 "eve.obj.impl/ObjArrayRow--vs-shape"
 leaf clo-1c40bcd38c35d425 1 "lookup-value"
 leaf clo-1c40bcd38c35d425 2 "\x02:vs-lay--1333778344"
@@ -11,4 +11,4 @@ leaf clo-1c40bcd38c35d425 3 "vs.core/rt-struct-alloc-t"
 leaf clo-1c40bcd38c35d425 4 "vs.core/rt-dbl-bits"
 leaf clo-1c40bcd38c35d425 5 "vs.core/rt-struct-set-mut"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

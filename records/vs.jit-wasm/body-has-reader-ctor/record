@@ -2,10 +2,11 @@ vs-record 1
 name vs.jit-wasm/body-has-reader-ctor
 source src/vs/jit_wasm.vs
 span sha256:8770bbc199dd026018f712f838f4a05cefbfdd5485d6f0b3a7beab4e825b7de7 53
+order 1103
 module fn fn.wasm sha256:0db5d4ab55fbaa239ee8062ce3de1daa312dd0ebc64c660669717fb67615fc8b 398 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w8-walk"
 inline vs.jit-wasm/w8-body
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

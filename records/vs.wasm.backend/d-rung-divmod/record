@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-divmod
 source src/vs/wasm/backend.vs
 span sha256:8c34319a32b51cce9cde581b9260fb4fd59bcfed067245ba222d6769a3165427 2142
+order 108
 module fn fn.wasm sha256:e7272190161ec8e37ffb7cd694d15492e5c61133c4e195f03032cc06d86f50d1 2837 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
@@ -57,4 +58,4 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/rung-s
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/if-let-core
 source src/vs/macros.vs
 span sha256:ade8746b2ade3f305f474602fd0c697e2315af7e3f11ce038b6f77673f21603f 644
+order 99
 module fn fn.wasm sha256:e0fb25f786ced14fcb889281e0319f9f304ab32be075a249b4e009a1cafb02a6 4106 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/formCount"
@@ -31,4 +32,4 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec2
 inline vs.macros/tmp-sym
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

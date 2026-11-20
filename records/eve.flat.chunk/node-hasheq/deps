@@ -1,7 +1,8 @@
 ==
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.flat.chunk/node-hasheq*
-list
 some?
 vs.core/num-long
 vs.core/num-ulong

@@ -2,8 +2,9 @@ vs-record 1
 name vs.ir/vs-emit-vector
 source src/vs/ir.vs
 span sha256:c5b63c8e6a4f8093987d18b10d1b87771ae99bb6ca5abd470596b25bb3d3728d 91
+order 37
 module fn fn.wasm sha256:c9d7f649afd41ad417135a1b05848b5ccc9c1df6748785105af452f5a6fd36f3 519 kind=1
 leaf fn 0 "items"
 leaf fn 1 "vs.ir/vs-emit-children"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

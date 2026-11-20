@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-stmt
 source src/vs/wasm/backend.vs
 span sha256:543ec96b0fa491972356ff392c721cdae24107eeceac542c36174b576945025f 1010
+order 131
 module fn fn.wasm sha256:91123d469404b0a0828d0681ab01f1c646e540c75b2419cce38a5075ab7a1595 1780 kind=1
 module clo-ebfd656133fd7001 clo-ebfd656133fd7001.wasm sha256:31ef152cd6f47dd51ba763cd80ec42df65941e8d1c29edb773d991b731fbf56a 395 kind=1 cid=clo-ebfd656133fd7001 capc=3 argc=1
 leaf fn 0 "values-equal"
@@ -26,4 +27,4 @@ leaf fn 18 "vs.compiler-utils/dsl-list2"
 leaf clo-ebfd656133fd7001 0 "vs.jit-wasm/forms-nth"
 leaf clo-ebfd656133fd7001 1 "vs.wasm.backend/d-emit-stmt"
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

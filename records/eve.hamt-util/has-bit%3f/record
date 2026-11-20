@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/has-bit?
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:7f9c46ae6b041ff0740ccc69138c6a2c9ba442be55b4310df576495ac2205f1e 131
-module meta meta.wasm sha256:edd9d0496e0cd328a6cb4ac723a4cd7112250d4c0f51d6de03bb3d3e9ba27953 765 kind=0
-module fn fn.wasm sha256:266b00d3a2de909b410d2f7c5079b21ad96fb4e38d16423dc28f83bf2f5f6ad5 758 kind=1 arity=66
+module meta meta.wasm sha256:ac40026f85c42472ce2feaae15b283b0d42454c11e2453be95cf5f7655244bd3 882 kind=0
+module fn fn.wasm sha256:1660f3f8fff631b30dc333eecec48b62749da556d3595f5bf1b7cdface41a44a 946 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/has-bit?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,13 +16,14 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Test whether a specific bit is set in a bitmap."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bitmap"
-leaf meta 12 "\x01bit"
-leaf meta 13 "list"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01long"
 leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01bit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-long"
-leaf fn 1 "vs.core/num-band"
-leaf fn 2 "vs.core/num-zero?"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

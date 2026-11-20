@@ -2,9 +2,10 @@ vs-record 1
 name vs.reader/vs-read-quote
 source src/vs/reader.vs
 span sha256:8e01c4e105d100144071470582f8af5f13add4fed77b0a46765b6b12f8a9d710 113
+order 27
 module fn fn.wasm sha256:ef7fccbe98be48201085bac307e63ba46f88880f51a92500e52f029674a38398 530 kind=1
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "quote"
 leaf fn 2 "vs.reader/vs-read-form"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

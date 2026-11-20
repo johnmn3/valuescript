@@ -1,18 +1,23 @@
 vs-record 1
 name vs.core/prog-h-coll-subvec
 source src/vs/core.vs
-span sha256:89dde35360660fbd5fdd1b0426d9872e59f60e4bd99138fdede3948a9decd350 254
-module fn fn.wasm sha256:96e619b1a020934ea5cb623d2384b7ec17a0af0196f5369df592cf7c166d9f88 827 kind=1
-leaf fn 0 "vs.core/rt-vec?"
-leaf fn 1 "vs.core/rt-vslice"
-leaf fn 2 "vs.core/rt-ident?"
-leaf fn 3 "vs.core/rt-nil"
-leaf fn 4 "vs.core/rt-root-with-meta"
-leaf fn 5 "java.lang.ClassCastException"
-leaf fn 6 "subvec: not a vector: "
-leaf fn 7 "vs.core/rt-jstype"
-leaf fn 8 "vs.core/prog--str--2"
-leaf fn 9 "vs.core/prog-h-throwable"
-leaf fn 10 "throw-error"
+span sha256:aae29e9cea737b914f473fc0e90e73f70794e2e410f058c3cec2a3a76f2a6339 379
+order 1204
+module fn fn.wasm sha256:8cf8d3bb2ce1f0e5d1861231f05ed094153f3dedc216ec5c37ba01a51945dae9 1138 kind=1
+leaf fn 0 "vs.core/line-view?"
+leaf fn 1 "vs.core/line-view-subvec"
+leaf fn 2 "vs.core/prog-h-tuple?"
+leaf fn 3 "vs.core/prog--vec--1"
+leaf fn 4 "vs.core/rt-vslice"
+leaf fn 5 "vs.core/rt-vec?"
+leaf fn 6 "vs.core/rt-ident?"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "vs.core/rt-root-with-meta"
+leaf fn 9 "java.lang.ClassCastException"
+leaf fn 10 "subvec: not a vector: "
+leaf fn 11 "vs.core/rt-jstype"
+leaf fn 12 "vs.core/prog--str--2"
+leaf fn 13 "vs.core/prog-h-throwable"
+leaf fn 14 "throw-error"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

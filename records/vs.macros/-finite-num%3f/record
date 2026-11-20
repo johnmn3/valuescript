@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-finite-num?
 source src/vs/macros.vs
 span sha256:edde738cf71addee2ae75937a1c5e5625bf5b54943c8344e13edcf490e6f3893 47
+order 55
 module fn fn.wasm sha256:dcb96c03879d17826a97498d816c09a1f085b2913f503d44fc823a30fb9d33b2 349 kind=1
 leaf fn 0 "js/Number.isFinite"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

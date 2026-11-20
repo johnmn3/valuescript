@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/materialize-row
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:984a9eb0594a79e6bdcd55ad3f506d0dcfaa3ef8d291c73686d55bc6154b7a12 160
-module meta meta.wasm sha256:069fb533006ad9b482324aac8e259adb3d88e762b7d57161658d70a32b462f93 756 kind=0
+module meta meta.wasm sha256:d19117cda980485c90bc27ebb6deeb1e1e93788c06099cef6f3f02d8a7298b20 923 kind=0
 module value value.wasm sha256:16636c8367c0e1c6c86fee49d52207c7c7cc514a937cd11d571b7f85fc9b3f38 404 kind=2
 module meta.1 meta.1.wasm sha256:e3b0b9cbca38bd7a4b8eac10d454c35cef083cc81aeb3391190d483b2a306657 634 kind=0
-module fn fn.wasm sha256:892248fef45fd6bca991cd4a3414512b2bf94578bfbf0fc0a2451bff31567cb4 1019 kind=1 arity=67
+module fn fn.wasm sha256:53a0bd72ecd43f37a32f04e226c1d6787226ff1e76b18494c96f7c721d9aec61 1401 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/materialize-row"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,13 +16,17 @@ leaf meta 6 "\x01materialize-row"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01ctx"
-leaf meta 10 "\x01boff"
-leaf meta 11 "\x01row"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 10 "\x02:tag"
+leaf meta 11 "\x01Ctx"
+leaf meta 12 "zipmap"
+leaf meta 13 "with-meta"
+leaf meta 14 "\x01boff"
+leaf meta 15 "\x01long"
+leaf meta 16 "\x01row"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/materialize-row"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/materialize-row"
@@ -45,4 +49,4 @@ leaf fn 4 "eve.flat.chunk/row-entries"
 leaf fn 5 "into"
 leaf fn 6 "vs.core/num-long"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

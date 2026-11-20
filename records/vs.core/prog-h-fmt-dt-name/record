@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-dt-name
 source src/vs/core.vs
 span sha256:0124f0a3777802d8c99dacfd85b6d406beeb4580c75efa663170190c468ce3ae 591
+order 2268
 module fn fn.wasm sha256:3abb8f6cc1062de87e7fc39b2db61e28795af03ebb78c98458b82ea545c5173c 1233 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 ""
@@ -44,4 +45,4 @@ leaf fn 37 "Nov"
 leaf fn 38 "Dec"
 leaf fn 39 "vs.core/rt-seqat"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

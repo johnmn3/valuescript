@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/parts-bytes-equal?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:9169adcccde4946477aa1a49539ce3e5d944786703b9bc834280bc08d7968905 1263
-module meta meta.wasm sha256:5a7304636261d820f96e4c43a56fbdcc70662b1f17f441107c6cb2c08c6a1fc7 1012 kind=0
-module fn fn.wasm sha256:e90f50f7516f37674f855e44c8552613b9dee6856787c311d191d3b8b16e2493 2287 kind=1 arity=68
+module meta meta.wasm sha256:05b4fbc1f255f4ca5bc11b3e857afbc322ac33b0d8204ce41fe02415baa49eb5 1141 kind=0
+module fn fn.wasm sha256:2cdeda89944204065d793c767887f346d2063a019e502535b208201dbc9aaee7 7539 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.alloc/parts-bytes-equal?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,12 +18,16 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01arr"
 leaf meta 12 "\x01region"
 leaf meta 13 "\x01abs-off"
-leaf meta 14 "\x01b"
-leaf meta 15 "list"
+leaf meta 14 "\x02:tag"
+leaf meta 15 "\x01long"
 leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/num-long"
+leaf meta 17 "with-meta"
+leaf meta 18 "\x01b"
+leaf meta 19 "\x01bytes"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "alength"
 leaf fn 2 "vs.core/num-sub"
 leaf fn 3 "vs.core/num-lt"
@@ -31,20 +35,18 @@ leaf fn 4 "vs.core/num-add"
 leaf fn 5 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
 leaf fn 6 "lookup-value"
 leaf fn 7 "vs.core/rt-ptab-call2"
-leaf fn 8 "vs.core/num-int"
-leaf fn 9 "aget"
-leaf fn 10 "vs.core/num-band"
+leaf fn 8 "vs.core/num-long"
+leaf fn 9 "vs.core/num-int"
+leaf fn 10 "aget"
 leaf fn 11 "vs.core/num-uadd-int"
-leaf fn 12 "vs.core/num-shl"
-leaf fn 13 "vs.core/num-bor"
-leaf fn 14 "vs.core/num-uint"
-leaf fn 15 "vs.core/num-ulong"
-leaf fn 16 "=="
-leaf fn 17 "eve.mem/IPlainLoad--vs-t--plain-load-u8"
-leaf fn 18 "vs.core/num-inc"
-leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-bor"
+leaf fn 13 "vs.core/num-uint"
+leaf fn 14 "vs.core/num-ulong"
+leaf fn 15 "=="
+leaf fn 16 "eve.mem/IPlainLoad--vs-t--plain-load-u8"
+leaf fn 17 "vs.core/num-inc"
 inline eve.deftype-proto.alloc/bytes-i32
 inline eve.mem/-plain-load-i32
 inline eve.mem/-plain-load-u8
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

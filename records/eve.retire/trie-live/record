@@ -3,7 +3,7 @@ name eve.retire/trie-live
 source vendor/eve/src/eve/retire.cljc
 span sha256:cfd5aba7b1042ade721ec2da807032b51d920079207cc5afe03eeeadaac38691 278
 module meta meta.wasm sha256:c90745eb6ea894473b6150c9cffdb605ead33c5b8f0c2db8739856fd91232002 886 kind=0
-module fn fn.wasm sha256:77400b335dc04c5907d4e95b921878241caa55eb9c6f4cddf0ff415639cfd5be 1160 kind=1 arity=67
+module fn fn.wasm sha256:c599c9afb08c501dc2fd95bcc5c54ca534f8c2a3a916af1b5dd17b49bbafdc19 1376 kind=1 arity=67
 leaf meta 0 "eve.retire/trie-live"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,8 +28,8 @@ leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/num-dec"
 leaf fn 3 "vs.core/num-add"
 leaf fn 4 "vs.core/num-quot"
-leaf fn 5 "vs.core/num-min"
-leaf fn 6 "vs.core/num-le"
-leaf fn 7 "vs.core/num-shl"
+leaf fn 5 "vs.core/num-le"
+leaf fn 6 "vs.core/num-shl"
+leaf fn 7 "vs.core/num-min"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

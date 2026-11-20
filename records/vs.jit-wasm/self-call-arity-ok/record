@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/self-call-arity-ok
 source src/vs/jit_wasm.vs
 span sha256:3d2ea80dafd8b46f1de3a14ea5b22355f487f65673e261378ae2ad8a2b1c1bac 249
+order 1061
 module fn fn.wasm sha256:f98c93e35a4ac96b3f9a34cf3c621044f7c6cbb6ae7267aecfae5ff5dc6a5434 2008 kind=1
 leaf fn 0 "meta"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -16,4 +17,4 @@ inline vs.jit-wasm/ir-count
 inline vs.jit-wasm/w7i-self-slot
 inline vs.jit-wasm/w9e-none?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

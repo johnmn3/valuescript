@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzdedupe
 source src/vs/core.vs
 span sha256:e9a036f885e8d41751ea552b8fb619a118da8a356f29f7f8f64ad94cd6b67382 354
+order 1014
 module fn fn.wasm sha256:a25fa8d487b513d726c9b99a700b51948cdfaaeddcc2ed7b4be88122c7d1ac9d 431 kind=1
 module clo-4feb821a98634468 clo-4feb821a98634468.wasm sha256:67ba3fa11f25ceed8e96b20c78f7abf55877a507be39801de925cb5560ae09ae 1125 kind=1 cid=clo-4feb821a98634468 capc=3 argc=0
 leaf fn 0 "clo-4feb821a98634468"
@@ -16,4 +17,4 @@ leaf clo-4feb821a98634468 6 "vs.core/prog-h-lzdedupe"
 leaf clo-4feb821a98634468 7 "vs.core/frame-create"
 inline vs.core/lazy-cell
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.reader/vs-dec-fits-long?
 source src/vs/reader.vs
 span sha256:ae56e5466c3607bc14e212fbcf5d044ceaccf3d1eb3d8c77d3f5c98f2ea1d647 511
+order 53
 module fn fn.wasm sha256:e82c9ad24cd1e7a107b8dd79c47e9d0b662aaef6f2c9aa5a88d9da16b3d84897 1081 kind=1
 leaf fn 0 "count"
 leaf fn 1 "9223372036854775808"
@@ -9,4 +10,4 @@ leaf fn 2 "9223372036854775807"
 leaf fn 3 "subs"
 leaf fn 4 "vs.reader/vs-parse-radix"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

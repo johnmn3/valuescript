@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/from-byte-array
 source vendor/eve/src/eve/array.cljc
 span sha256:81d577ed1a2ff887077e981d8ba1a7a3b887910bd71d01d818c7c5d62ccde33a 283
-module meta meta.wasm sha256:5ddf4fcbe0a0a67973a680e4b0015e8cd64e80dfeb647749dda14e7caa2ad7fb 776 kind=0
+module meta meta.wasm sha256:9ff6ba016ffd12165f51da65bf811fa8f443aced55776f57d565d60911119bc6 855 kind=0
 module fn fn.wasm sha256:f80d3e166a72bf4fd3a81ec4590c46b91bc2a884e2e6d81cf06687141f5e6e0b 1969 kind=1 arity=65
 leaf meta 0 "eve.array/from-byte-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,13 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "An eve :uint8 array of the host byte array's bytes (as from-double-array)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01arr"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "alength"
@@ -48,4 +51,4 @@ leaf fn 24 "mapv"
 leaf fn 25 "eve.array/flat-eve-array"
 inline eve.array/from-element-bytes
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

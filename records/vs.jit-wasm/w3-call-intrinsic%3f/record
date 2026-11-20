@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w3-call-intrinsic?
 source src/vs/jit_wasm.vs
 span sha256:448f439d4fcbedff88d88d32593bff9e1ea2279ef092f09d5e250ed620ed9f2a 212
+order 142
 module fn fn.wasm sha256:17093a53583f321c5116e150a3c07583cd55db637c8429c3a692abc58dfaef43 1126 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "zero?"
@@ -11,4 +12,4 @@ leaf fn 4 "="
 leaf fn 5 "not="
 leaf fn 6 "vs.jit-wasm/w3-call-w5-intrinsic?"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

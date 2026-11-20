@@ -2,7 +2,7 @@ vs-record 1
 name clojure.lang.RT/intCast
 source src/clojure/lang/RT.vs
 span sha256:2f906d2c8a3873e34cf053df1e508aaf64c71273409a301c20b42edc8962e958 534
-order 1007410
+order 1007418
 module fn fn.wasm sha256:12c9c6ef44f0faf575028b22853338ff30bdb7a515e75de43d2b682ececd2402 1284 kind=1 arity=65
 module clo-bc9acbadd368b8f4 clo-bc9acbadd368b8f4.wasm sha256:2217f2fb70798e86a3d42987bda60c97ec64602a4c1bcb4e6e2d587c4de136b6 362 kind=1 cid=clo-bc9acbadd368b8f4 capc=0 argc=1 arity=65
 module clo-a5641b572f9c0120 clo-a5641b572f9c0120.wasm sha256:bd36a6f9041b5ca71c0fbdccc2043c7b0615f23c41fa3baa33dbb855fe1564b9 336 kind=1 cid=clo-a5641b572f9c0120 capc=0 argc=2 arity=66
@@ -70,4 +70,4 @@ leaf clo-a4859a296d5f10d7 0 "disj"
 leaf clo-2abc345e15135687.1 0 "conj"
 leaf clo-327e5f3a62b07311.1 0 "empty"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

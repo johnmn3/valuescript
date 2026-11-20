@@ -21,18 +21,10 @@ vs-pos 1 relative
 871 2 7 11 8 66
 873 2 8 45 8 58 vs.wasm.backend/ld32
 1015 2 8 22 8 59 vs.wasm.backend/slab-guard-form
-1227 2 -69 13 -69 29
-1230 2 8 22 8 59 vs.wasm.backend/slab-guard-form
-1277 2 -70 13 -70 37
-1283 2 8 22 8 59 vs.wasm.backend/slab-guard-form
-1382 2 -71 13 -71 40
-1389 2 8 22 8 59 vs.wasm.backend/slab-guard-form
-1522 2 -73 13 -73 32
+1522 2 8 13 8 65
 1534 2 5 7 40 49 cond
 1535 2 9 14 9 24
 1550 2 -11 59 -11 72 vs.wasm.backend/ld32
-1552 2 -72 13 -72 32
-1640 2 -11 59 -11 72 vs.wasm.backend/ld32
 1642 2 10 15 10 49
 1656 2 10 11 13 47 or
 1751 2 11 13 11 49

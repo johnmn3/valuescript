@@ -2,7 +2,7 @@ vs-record 1
 name vs.thread/thread-future
 source src/vs/thread.vs
 span sha256:4ae2cbea8ae405f51d366b324f0bb715d4e4117ef395fc869477efaf6338721c 945
-order 1007588
+order 1007599
 module fn fn.wasm sha256:043606790ea6b4f45f3684e40b5f3a50aeda588bb50475e71b9c31b2fa51f5a5 1673 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:deea3d5fd0e2262998fe1307e4c25501cae6df315aa7385ca03efa24070732b9 449 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:f652c248bbb91fcbb05d079417324b11a3d9e654e690317e933ac991fb7a6f91 451 kind=1 arity=67
@@ -34,4 +34,4 @@ leaf fn.1 1 "vs.thread/thread-future"
 leaf fn.2 0 "clo-2f5af183ff01a7f5"
 leaf fn.2 1 "vs.thread/thread-future"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

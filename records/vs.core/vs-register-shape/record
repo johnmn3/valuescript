@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/vs-register-shape
 source src/vs/core.vs
 span sha256:37d1e1ab88a36e0750903eecd62d63ae2942f380826fc8d64b040b5466e65008 143
+order 142
 module fn fn.wasm sha256:4cf450bdd9243b12e383a1a60866812f6787ea3885e5c7c17178eafd1622622e 355 kind=1
 leaf fn 0 "vs.core/register-shape"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-agg-consts
 source src/vs/macros.vs
 span sha256:c583d4968f110c90077b2401bcf941fb9ff76c275c72859400a8e5955436e6d8 711
-module fn fn.wasm sha256:a19f5d4ec64cdd0de500295451d37b3c3a16f2014a4245aa8067e71515ff08f7 1451 kind=1
+order 457
+module fn fn.wasm sha256:d4be59f2564159701a51ec3edfd8e30a8c52dd4d0e22e4eabe1ac4ccdfabcdd2 1451 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -15,4 +16,4 @@ inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

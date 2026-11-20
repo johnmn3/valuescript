@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-map-plain-kind
 source src/vs/jit_wasm.vs
 span sha256:faf9f8ce8a45bdeea40b1f80aa2d98db01d4609e181e4ba6412f1b0c4fec2406 964
+order 1116
 module fn fn.wasm sha256:62b3ddff940bc017eeb5defaa42ab9b71cdd9d1ddd9df3806cd2065b7c0cc9ba 5070 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -24,4 +25,4 @@ inline vs.jit-wasm/ir-count
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9-el?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

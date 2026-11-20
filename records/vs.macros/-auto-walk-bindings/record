@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/-auto-walk-bindings
 source src/vs/macros.vs
 span sha256:4b4b3f8c67df980eb50781c030662fd80c9f0b6f06c57c7cf5464d25674b4904 438
+order 283
 module fn fn.wasm sha256:099cd34099dd6f130d01042544b2eef35bcd852180180f8a479478e70a5a114a 1280 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
@@ -15,4 +16,4 @@ inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

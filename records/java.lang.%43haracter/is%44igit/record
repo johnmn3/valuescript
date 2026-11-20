@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Character/isDigit
 source src/java/lang/Character.vs
 span sha256:a5e3a50b5a0fda6587c93a36346d1a99e93608789eeb4614e5caf2a4c2930ea9 37
-order 1006953
-module fn fn.wasm sha256:49554d2ef5f0e2ac401d0971b08cb410239652ab5ec64ceadc702f17e37a4cf3 2160 kind=1 arity=65
+order 1006958
+module fn fn.wasm sha256:90f6418426be6f4d6467f2c49be5bd29f0a46db301c57c310d5789e5c3874839 2208 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"
 leaf fn 2 "string?"
@@ -27,4 +27,4 @@ leaf fn 19 "count"
 leaf fn 20 "values-equal"
 leaf fn 21 "nth"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

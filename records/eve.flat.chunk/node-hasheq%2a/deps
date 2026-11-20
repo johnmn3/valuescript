@@ -1,6 +1,8 @@
 ==
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 eve.flat.chunk/batch-parts
 eve.flat.chunk/elem-at
 eve.flat.chunk/kmap-parts
@@ -17,7 +19,6 @@ eve.flat.chunk/width-of
 eve.platform/hash-ordered
 eve.platform/hash-unordered
 get
-list
 map
 nth
 range

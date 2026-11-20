@@ -1,10 +1,6 @@
 == fn
 vs-pos 1 relative
 335 2 1 39 1 59 vs.core/prog-h-state-bsnap
-759 2 -1 16 -1 23
-821 2 1 39 1 59 vs.core/prog-h-state-bsnap
-831 2 -2 11 -2 34
+831 2 -2 7 0 11
 840 2 1 39 1 59 vs.core/prog-h-state-bsnap
-879 2 -4 11 -4 26
-889 2 1 39 1 59 vs.core/prog-h-state-bsnap
 926 0 0 0 0 0

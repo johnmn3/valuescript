@@ -1,7 +1,8 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 deref
 eve.flat.chunk/handle-ctx
-list
 vs.core/num-ulong
 vs.core/prog-h-def-meta!
 vs.core/rt-field

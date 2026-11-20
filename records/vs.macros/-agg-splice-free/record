@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-agg-splice-free
 source src/vs/macros.vs
 span sha256:2471e759c3c6bb71a34f4872a62d6f7036dfff2e1d36b6338ed3b54ab864bae5 2369
-module fn fn.wasm sha256:e432077223f98dbb4a093bd1de44d23a6dc9aceec2225e8dd01170c6552a6826 18808 kind=1
+order 509
+module fn fn.wasm sha256:8b1045448a7f063036e3f134072ff83e0c55fe80594a4c3441d545e41005fd20 18315 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -35,4 +36,4 @@ inline vs.macros/-vec1
 inline vs.macros/-vec2
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

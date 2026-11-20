@@ -1,9 +1,10 @@
 ==
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.hamt-util/bitpos
 eve.hamt-util/has-bit?
 eve.host/long
-list
 not
 vs.core/num-long
 vs.core/num-neg?

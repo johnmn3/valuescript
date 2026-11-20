@@ -1,6 +1,8 @@
 ==
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 contains?
 eve.flat.chunk/elem-at
 eve.flat.chunk/elem-count
@@ -15,7 +17,6 @@ eve.flat.chunk/tag-at
 every?
 first
 get
-list
 map?
 next
 nil?

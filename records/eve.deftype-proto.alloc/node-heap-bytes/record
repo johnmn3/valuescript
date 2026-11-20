@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/node-heap-bytes
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:dbfb34214a45426ac8542517830431ddc48a0d8ff9f130838014f529a713a3f0 289
-module meta meta.wasm sha256:19c1ea08e521c847c6b052a58c4ba3d064109d5f1b50ae3cedb1a7747d74333f 875 kind=0
-module fn fn.wasm sha256:a85cb60adfbcc187d16991bdb00195911d33446d20914968129e2f5fe9695015 1338 kind=1 arity=66
+module meta meta.wasm sha256:523c5d3112b907cc57b4a7e8eeeafb1d922f4d070cc8a9a1e97ab3e3647a5165 1009 kind=0
+module fn fn.wasm sha256:b61ca65352f5052b6c51c04f0c4c3cd62c7dd0c357d2f29a66a2363180c1cb78 1510 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/node-heap-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,26 +16,29 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The heap byte array holding the block at slab-off in ctx's domain, or nil."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01slab-off"
-leaf meta 13 "\x02:private"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01JvmSlabCtx"
 leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01slab-off"
+leaf meta 17 "\x01long"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-band"
-leaf fn 2 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 3 "lookup-value"
-leaf fn 4 "vs.core/num-ushr"
-leaf fn 5 "\x02:vs-lay--613944556"
-leaf fn 6 "vs.core/rt-slot-ref"
-leaf fn 7 "\x02:regions"
-leaf fn 8 "vs.core/rt-field"
-leaf fn 9 "vs.core/num-int"
-leaf fn 10 "aget"
-leaf fn 11 "eve.mem/IHeapBytes--vs-t--heap-bytes"
-leaf fn 12 "vs.core/rt-ptab-call1"
-leaf fn 13 "vs.core/num-long"
+leaf fn 1 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-ushr"
+leaf fn 4 "\x02:vs-lay--1267614709"
+leaf fn 5 "vs.core/rt-slot-ref"
+leaf fn 6 "\x02:regions"
+leaf fn 7 "vs.core/rt-field"
+leaf fn 8 "vs.core/num-int"
+leaf fn 9 "aget"
+leaf fn 10 "eve.mem/IHeapBytes--vs-t--heap-bytes"
+leaf fn 11 "vs.core/rt-ptab-call1"
+leaf fn 12 "vs.core/num-long"
 inline eve.mem/-heap-bytes
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

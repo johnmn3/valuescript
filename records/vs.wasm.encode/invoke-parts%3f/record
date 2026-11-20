@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/invoke-parts?
 source src/vs/wasm/encode.vs
 span sha256:97ec39c3ebad8aaf62dac28dcf66be0509aa47fb5d7c61cb3121d2e9b70c4db4 686
+order 85
 module fn fn.wasm sha256:c4abc596271dbaa88a8f28c4c500f219357132cd1d0ef4e747eabb253a68a620 3046 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "pr-str"
@@ -33,4 +34,4 @@ inline vs.wasm.encode/head?
 inline vs.wasm.encode/invoke-name
 inline vs.wasm.encode/refuse!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

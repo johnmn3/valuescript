@@ -2,6 +2,7 @@ vs-record 1
 name vs.reader/vs-read-string-token
 source src/vs/reader.vs
 span sha256:49f622b7b10a686e1b796c989ca112856140e476bb2645dbdd134c822aab934c 1683
+order 65
 module fn fn.wasm sha256:a18835312b58d63efb2b424be801b8385f77998a2547ddc2255e7b80c4649220 4806 kind=1
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 ""
@@ -26,4 +27,4 @@ leaf fn 19 "vs.core/rt-char-of-code"
 leaf fn 20 "char"
 inline vs.reader/vs-read-octal-escape
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

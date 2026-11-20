@@ -1,5 +1,6 @@
+clojure.core/list
 clojure.core/merge
-list
+clojure.core/with-meta
 vs.core/num-ulong
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/wclo-emit-fn-body
 source src/vs/jit_wasm.vs
 span sha256:99569d2f1a170cc0087930d2575aaa70a31f95b468d5b5db86226151a47a9c31 184
+order 166
 module fn fn.wasm sha256:70858650a1ab2fd9c7f128dbee6b66b50d9908d0c73bbad1ad839ff99682fe11 505 kind=1
 leaf fn 0 "vs.jit.wasm-builder/func-body-begin"
 leaf fn 1 "body"
@@ -10,4 +11,4 @@ leaf fn 3 "vs.jit-wasm/w5-emit-as"
 leaf fn 4 "vs.jit.wasm-builder/func-body-end"
 inline vs.jit-wasm/ir-body
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

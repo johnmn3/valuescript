@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-map-seq-class
 source src/vs/core.vs
 span sha256:103b60043d5b1b814ea9b390a5ffc5ca22c6dae34c3d2651a3827add0b742bfa 282
+order 354
 module fn fn.wasm sha256:da9933f4a320d2c4390f5dd7079f3b5b2c05ced66be347a02ec704d34082709a 836 kind=1
 leaf fn 0 "vs.core/rt-set?"
 leaf fn 1 "clojure.lang.APersistentMap$KeySeq"
@@ -11,4 +12,4 @@ leaf fn 4 "vs.core/rt-array-map?"
 leaf fn 5 "clojure.lang.PersistentArrayMap$Seq"
 leaf fn 6 "clojure.lang.PersistentHashMap$NodeSeq"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

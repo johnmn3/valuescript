@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-error-tag-bit
 source src/vs/jit_wasm.vs
 span sha256:2ea252b1eaeb1dd36a23055b85241ff9ace7f950be507e4030a1a21f28c82f2e 38
+order 712
 module fn fn.wasm sha256:eff870c2a5ff0ed3c5a77bc2dd1b6de3fb810064ade873a700929bde776c3cdc 319 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

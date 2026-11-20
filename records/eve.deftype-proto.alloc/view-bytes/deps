@@ -1,7 +1,8 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.host/long
 eve.mem/-read-bytes
-list
 nth
 vs.core/num-add
 vs.core/num-long

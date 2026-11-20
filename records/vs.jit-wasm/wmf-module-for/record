@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/wmf-module-for
 source src/vs/jit_wasm.vs
 span sha256:0ad49c09de02f66fb866a53bcfee06f500e9fc4a8521e4c55eee374bad791641 1143
+order 164
 module fn fn.wasm sha256:0484a5ce455248655c4619b597670a3b8b9aaccba80ec311cca679320e2c9274 1948 kind=1
 leaf fn 0 "vs.jit-wasm/wmf-all-native?"
 leaf fn 1 "vs.jit-wasm/emit-gap"
@@ -30,4 +31,4 @@ inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w4-param-env
 inline vs.jit-wasm/wmf-typeidxs
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

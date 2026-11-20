@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/dots-form
 source src/vs/analyzer.vs
 span sha256:8229a4f9db28a7c0704e150240c31503ecdce9369435af4061e205af1c5bb529 1137
-module fn fn.wasm sha256:83ae187356673a079060f77d6c7993996c1e36f125c8fe532e1c7a6e17f23348 5032 kind=1
+order 955
+module fn fn.wasm sha256:4de129d4b209776c6e8f3e9190ccefa7f083f866b138a59f644330f84d3bc0ca 5032 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer-scope/sc-lookup"
@@ -27,8 +28,4 @@ inline vs.analyzer/form-slice
 inline vs.analyzer/java-class-symbol
 inline vs.analyzer/scope-local
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

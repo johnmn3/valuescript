@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/interop-target-is-runtime
 source src/vs/jit_wasm.vs
 span sha256:10cca428b9a920bcfe74ed62d63415dfb2306ca27ea7e242734d06af288fc5f0 83
+order 924
 module fn fn.wasm sha256:a212f6b410c4d87468cf7216f94cb8e83638444982a04d4436f0ddda04e16696 424 kind=1
 leaf fn 0 "target"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -9,4 +10,4 @@ leaf fn 2 "vs.jit-wasm/-wsrn"
 leaf fn 3 "js/$"
 leaf fn 4 "values-equal"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

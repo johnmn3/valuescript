@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/call-callee-slot
 source src/vs/jit_wasm.vs
 span sha256:45302e5ff24bf0570a2b998fbd99f75a58547ba4e00653d929b461d72cbdf49a 266
+order 95
 module fn fn.wasm sha256:a4d6323bc183b07d3ffcd572d0ad0295f61ca2e4f904dff3d827ec6887a367cc 635 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -10,4 +11,4 @@ leaf fn 3 "slot"
 leaf fn 4 "_slotRemap"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -3,7 +3,7 @@ name eve.atom/register-name!
 source vendor/eve/src/eve/atom.cljc
 span sha256:67a5d58df0006d60d2c0cf1604122f84f5c30b51e92a8cc6bd034d35263cb5c0 770
 module meta meta.wasm sha256:9244b46ef36e4973b14997cdbbb75c972cd2e1b844efc1578c46614c8daa1f76 1081 kind=0
-module fn fn.wasm sha256:2d3b94580046424121099b0a8577a2b43379e1b3040c5b92c5d0e223849f8dc9 688 kind=1 arity=67
+module fn fn.wasm sha256:4cf0dc5539060fddba919885c79c984492bafdba8c1181a43d259b51603a396b 688 kind=1 arity=67
 leaf meta 0 "eve.atom/register-name!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,8 +25,8 @@ leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "volatile!"
 leaf fn 1 "identity"
-leaf fn 2 "clo-74e44208da5af8cf"
+leaf fn 2 "clo-57f0852a4280651b"
 leaf fn 3 "eve.atom/mmap-swap!"
 leaf fn 4 "deref"
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

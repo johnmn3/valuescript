@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-ns-db
 source src/vs/core.vs
 span sha256:a25d260fea3fddc706dfd568cf4e6a769e17c981b7f03ce019d7588e1415d3fd 62
+order 1696
 module fn fn.wasm sha256:6e3728d1f4821c63ae4943f8d81ea6b6c9ed39a9f398f5c54960b908993c221c 713 kind=1
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "nss"
@@ -17,4 +18,4 @@ leaf fn 10 "vs.core/rt-var-put-absent!"
 leaf fn 11 "js/kr.runtime_deref"
 inline vs.core/prog-h-ns-place
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

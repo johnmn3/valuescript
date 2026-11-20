@@ -2,18 +2,19 @@ vs-record 1
 name vs.core/prog-h-shape-sig
 source src/vs/core.vs
 span sha256:eaa8c6c5b94217d5c8bb9b56e63348e8a789c56b7040c696716ea697c26606d6 259
-module fn fn.wasm sha256:9aa7715a98db63c23f231e3c480444133e04d8d76d00d878d6f10f9766f5d6f2 3220 kind=1
+order 2464
+module fn fn.wasm sha256:b02ab2927034b572d9c7423d8a05232814b68d0668be64db9098a38afa44f642 1104 kind=1
 leaf fn 0 "vs.core/rt-count"
 leaf fn 1 "|"
 leaf fn 2 "vs.core/rt-scat"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.core/vector-nth2"
-leaf fn 5 "js-array?"
-leaf fn 6 "vs.core/coll-nth-total"
-leaf fn 7 "vs.core/lazy-nth"
-leaf fn 8 ":"
-leaf fn 9 "vs.core/prog-h-str1"
-inline vs.core/-c2-nth2
+leaf fn 3 "vs.core/-c2-nth2"
+leaf fn 4 ":"
+leaf fn 5 "vs.core/rt-text?"
+leaf fn 6 "vs.core/rt-num?"
+leaf fn 7 "vs.core/rt-str1"
+leaf fn 8 "vs.core/deferred-text?"
+leaf fn 9 "vs.core/materialise-text!"
+leaf fn 10 "vs.core/prog-h-str1"
 inline vs.core/prog--str--1
-layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

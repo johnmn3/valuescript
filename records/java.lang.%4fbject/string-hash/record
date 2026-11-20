@@ -1,21 +1,68 @@
 vs-record 1
 name java.lang.Object/string-hash
-source src/java/lang/Object.vs
-span sha256:7a9e370aedd3613f3d81fe5cc359dfea3716eeede7ee30b06137434fcf166ca5 419
-order 1000524
-module fn fn.wasm sha256:d22f3f35ad98f94b15c65de71c9da156dd38cd674b70f2e086fce1525c355d08 588 kind=1 arity=65
-module clo-e0c74cf1e3484a2e clo-e0c74cf1e3484a2e.wasm sha256:06e6a446659d13ab00a5683c0f09989791fe17f79979be0264d0dc45b6ea985c 699 kind=1 cid=clo-e0c74cf1e3484a2e capc=0 argc=2 arity=66
-module clo-e2bc6e0087056c14 clo-e2bc6e0087056c14.wasm sha256:e835b38eb38c2502394877c2135e66ff3b54a2eecac79224e9329a017db7d721 557 kind=1 cid=clo-e2bc6e0087056c14 capc=0 argc=2 arity=66
-module clo-ffbaf1993787f427 clo-ffbaf1993787f427.wasm sha256:46a5fe5b20c30f6584e75824bfc78ac317612bb9a63fd8e26e02801f0bddf60b 670 kind=1 cid=clo-ffbaf1993787f427 capc=0 argc=2 arity=66
-leaf fn 0 "clo-88f4e1a3dbfb5c72"
-leaf fn 1 "int"
-leaf fn 2 "lookup-value"
-leaf fn 3 "map"
-leaf fn 4 "reduce"
-leaf clo-e0c74cf1e3484a2e 0 "first"
-leaf clo-e0c74cf1e3484a2e 1 "clojure.lang.Util/java-hash"
-leaf clo-e0c74cf1e3484a2e 2 "second"
-leaf clo-e2bc6e0087056c14 0 "clojure.lang.Util/java-hash"
-leaf clo-ffbaf1993787f427 0 "clojure.lang.Util/java-hash"
-layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+source src/clojure/lang/Util.vs
+span sha256:0f9cbc828b2bb24bb90edde0cadbc2aac59533bb9ac6dbfdde89bcd86dafb889 111
+order 5
+module fn fn.wasm sha256:1ec07752087d37d9fc74b127a029c6cb07fe62c31b370c31f65a2b45796c8cef 5009 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:050495e9227c58764608aee5c6a51c004cc50ebe7a2cb3101c83b32585e1f341 5179 kind=1 arity=65 fname=clojure.lang.%4durmur3%2fchar-units
+leaf fn 0 "vs.core/line-range?"
+leaf fn 1 "clo-42d1563ac0e6aa2e"
+leaf fn 2 "\x02:vs-lay-1981831716"
+leaf fn 3 "vs.core/rt-slot-ref"
+leaf fn 4 "\x02:leaf"
+leaf fn 5 "vs.core/rt-field"
+leaf fn 6 "\x02:hi"
+leaf fn 7 "\x02:lim"
+leaf fn 8 "vs.core/rt-addr"
+leaf fn 9 "long"
+leaf fn 10 "\x02:lo"
+leaf fn 11 "vs.core/rt-scan16"
+leaf fn 12 "mmap/u8"
+leaf fn 13 "values-equal"
+leaf fn 14 "vs.core/bw-view"
+leaf fn 15 "int"
+leaf fn 16 "reduced?"
+leaf fn 17 "unreduced"
+leaf fn 18 "vs.core/rt-indexed?"
+leaf fn 19 "count"
+leaf fn 20 "nth"
+leaf fn 21 "quot"
+leaf fn 22 "rem"
+leaf fn 23 "vs.core/rt-range-parts"
+leaf fn 24 "less-than"
+leaf fn 25 "greater-than"
+leaf fn 26 "seq"
+leaf fn 27 "first"
+leaf fn 28 "next"
+leaf fn.1 0 "vs.core/line-range?"
+leaf fn.1 1 "clo-4859c25fac32e5e1"
+leaf fn.1 2 "\x02:vs-lay-1981831716"
+leaf fn.1 3 "vs.core/rt-slot-ref"
+leaf fn.1 4 "\x02:leaf"
+leaf fn.1 5 "vs.core/rt-field"
+leaf fn.1 6 "\x02:hi"
+leaf fn.1 7 "\x02:lim"
+leaf fn.1 8 "vs.core/rt-addr"
+leaf fn.1 9 "long"
+leaf fn.1 10 "\x02:lo"
+leaf fn.1 11 "vs.core/rt-scan16"
+leaf fn.1 12 "mmap/u8"
+leaf fn.1 13 "values-equal"
+leaf fn.1 14 "vs.core/bw-view"
+leaf fn.1 15 "int"
+leaf fn.1 16 "reduced?"
+leaf fn.1 17 "unreduced"
+leaf fn.1 18 "vs.core/rt-indexed?"
+leaf fn.1 19 "count"
+leaf fn.1 20 "nth"
+leaf fn.1 21 "quot"
+leaf fn.1 22 "conj"
+leaf fn.1 23 "rem"
+leaf fn.1 24 "vs.core/rt-range-parts"
+leaf fn.1 25 "less-than"
+leaf fn.1 26 "greater-than"
+leaf fn.1 27 "seq"
+leaf fn.1 28 "first"
+leaf fn.1 29 "next"
+layout value collection
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

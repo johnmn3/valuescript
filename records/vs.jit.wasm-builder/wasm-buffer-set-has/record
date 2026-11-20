@@ -2,8 +2,9 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-set-has
 source src/vs/jit/wasm_builder.vs
 span sha256:9fc451000015fba47e0920ad0c02822ce190b64a7f2769a8f767f08b33f78b97 234
+order 30
 module fn fn.wasm sha256:86c3ee32f72ffbe42cfdf8c8455d2478601bd3e267f777ac1c94fdcac787838f 1024 kind=1
 leaf fn 0 "values-equal"
 inline vs.jit.wasm-builder/-wasm-buffer-absent?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

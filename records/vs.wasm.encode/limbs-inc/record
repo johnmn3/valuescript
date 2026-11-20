@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/limbs-inc
 source src/vs/wasm/encode.vs
 span sha256:06e2b8213ff8f264e9b523e995b6c519dd7ae380d10221cc37753bb69139b7ae 340
+order 66
 module fn fn.wasm sha256:ab2a26680a3bbaaf53e3e1cfbdb2b5deeb1ed69381752763551eab01f39f42b0 967 kind=1
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.compiler-utils/dsl-list0"
@@ -10,4 +11,4 @@ leaf fn 3 "vs.compiler-utils/dsl-list1"
 leaf fn 4 "vs.compiler-utils/form-concat"
 leaf fn 5 "vs.compiler-utils/form-nth"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

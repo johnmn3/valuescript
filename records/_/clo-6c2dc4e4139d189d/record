@@ -2,8 +2,8 @@ vs-record 1
 name clo-6c2dc4e4139d189d
 source vendor/eve/src/eve/map.cljc
 span sha256:8d5d762aa6cc945e9ddd34f51c110c328a2bba6a40cdcf3807a7bd99329bd354 1537
-order 1011145
-module clo-6c2dc4e4139d189d clo-6c2dc4e4139d189d.wasm sha256:129793bd6babcbbc644a99a0605329aa6fa15a3ab68d0dff019faa80f37a9315 2391 kind=1 cid=clo-6c2dc4e4139d189d capc=2 argc=1 arity=67
+order 1011158
+module clo-6c2dc4e4139d189d clo-6c2dc4e4139d189d.wasm sha256:8a9b4be41dbfc67b6fab2a67383c2404df113c8475a9774a0f90ab2ccd38b9e6 2403 kind=1 cid=clo-6c2dc4e4139d189d capc=2 argc=1 arity=67
 leaf clo-6c2dc4e4139d189d 0 "eve.map/NODE_HEADER_SIZE"
 leaf clo-6c2dc4e4139d189d 1 "lookup-value"
 leaf clo-6c2dc4e4139d189d 2 "vs.core/num-mul"
@@ -17,4 +17,4 @@ leaf clo-6c2dc4e4139d189d 9 "mmap/load-i32"
 leaf clo-6c2dc4e4139d189d 10 "eve.deftype-proto.alloc/-sio-read-i32"
 leaf clo-6c2dc4e4139d189d 11 "vs.core/num-ushr"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

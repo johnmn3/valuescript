@@ -2,8 +2,8 @@ vs-record 1
 name clojure.lang.Murmur3/hashLong
 source src/clojure/lang/Murmur3.vs
 span sha256:68efe80ecd12b39b40652fad3835360e12d254e98bb5b050fcf92ca4a5fba3fb 221
-order 1000529
-module fn fn.wasm sha256:5f4e3691c8f6c40812211a676a9e5b5a98f8bbfef870ff1068d05934db51ac9c 2980 kind=1 arity=65
+order 1000528
+module fn fn.wasm sha256:5c0b72772d9204737e943e39aafbdbaf126b3b81d48467da2314a626e01e81e9 2984 kind=1 arity=65
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-litkind"
 leaf fn 2 "vs.core/rt-litbits-lo"
@@ -17,4 +17,4 @@ leaf fn 9 "nth"
 leaf fn 10 "clojure.lang.Murmur3/C1"
 leaf fn 11 "clojure.lang.Murmur3/C2"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

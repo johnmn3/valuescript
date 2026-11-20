@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/line-view-entry
 source src/vs/core.vs
 span sha256:8d43498febfa89944b97f131640bec77a3aae8e433d4545abfda710d453b34a7 507
+order 2603
 module fn fn.wasm sha256:8b57c6ff4da5a2a244bba68d1840e14f037498277d968a067f03b17bc63632fb 927 kind=1
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 " vs-line-view-caches"
@@ -14,4 +15,4 @@ leaf fn 7 "vs.core/rt-atom-new"
 leaf fn 8 "vs.core/rt-vconj"
 leaf fn 9 "vs.core/lazy-cas!"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

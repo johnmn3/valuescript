@@ -1,11 +1,12 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.flat.chunk/->FlatRow
 eve.flat.chunk/->RowSource
 eve.flat.chunk/batch-field-cols
 eve.flat.chunk/batch-parts
 eve.flat.chunk/sister-factory
 get
-list
 nth
 vs.core/num-long
 vs.core/prog-h-def-meta!

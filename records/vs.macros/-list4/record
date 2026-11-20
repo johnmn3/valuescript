@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/-list4
 source src/vs/macros.vs
 span sha256:6a042a60f4d3962afb7ba11012d496e7a2e541ca906a69712a5d9169245cfee4 53
+order 25
 module fn fn.wasm sha256:f30b0740f8370b9112deca7d74353ada8b8d827abb5ea231bd324e7195c4c8e4 971 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"
@@ -13,4 +14,4 @@ leaf fn 6 "vs.form-runtime/makeList"
 inline vs.macros/-acc4
 inline vs.macros/-make-list
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

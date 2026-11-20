@@ -2,9 +2,10 @@ vs-record 1
 name vs.macros/-in-arr?
 source src/vs/macros.vs
 span sha256:31bd9fc88bc789c5187a8d5051b84403bd3c5bf92926d11e9f5d8dd7e9008f2d 181
+order 56
 module fn fn.wasm sha256:c697ebb11dc62aca07cc39565487c41df229d99c8af856435597eec150c0345f 650 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-strict-eq"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

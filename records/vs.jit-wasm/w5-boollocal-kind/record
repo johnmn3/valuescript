@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-boollocal-kind
 source src/vs/jit_wasm.vs
 span sha256:cfff63e23e560b7c5f0d6bfd8dd909b7f93395a78e51be498bdce6b7fd361459 210
+order 379
 module fn fn.wasm sha256:c0f1fc70d1c93576fa668c470c675b5b9cc1bb0e3118490e7255bb067c6a429e 983 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "slot"
@@ -11,4 +12,4 @@ leaf fn 4 "vs.jit-wasm/w5-env-get"
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-boolmark-kind
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

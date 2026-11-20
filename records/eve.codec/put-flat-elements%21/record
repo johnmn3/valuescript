@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/put-flat-elements!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:9fd4e593271377e83ec1cc8bc70ee6b2652a53c10fb0173babe57cdee2df7098 367
-module meta meta.wasm sha256:583c67dad075327a5aaaad55ee82063db00dcd5c930dc92b9b8ee0d0b05acad6 910 kind=0
+module meta meta.wasm sha256:1f60492360e1574d8c0c52155c4e7dfd298d96bde321ffd9b85b136b0655f74b 988 kind=0
 module fn fn.wasm sha256:a65523b24570543bc83fde7a50c2da25130b2598f319f1a428258170b1b3dcc3 590 kind=1 arity=67
 leaf meta 0 "eve.codec/put-flat-elements!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,14 +16,17 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Write each encoded element of es into b from pos, led by its length\x0a   ([len:i32LE][bytes]); the position after the last."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01b"
-leaf meta 12 "\x01pos"
-leaf meta 13 "\x01es"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01pos"
+leaf meta 17 "\x01es"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-84de4440181f480a"
 leaf fn 1 "reduce"
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

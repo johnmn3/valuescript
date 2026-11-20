@@ -2,11 +2,8 @@ vs-record 1
 name vs.compiler-utils/acc-list
 source src/vs/compiler_utils.vs
 span sha256:d2f0f185bfd440ff401475a62922e6f8c00fbaf3103f60628c8cfa691b48b5cd 92
+order 3
 module fn fn.wasm sha256:09919ec416bb6b9c8627f5dc8d6fb1a6414581b4880f9e406f036d0d43909840 355 kind=1
 leaf fn 0 "vs.form-runtime/makeList"
 layout none
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

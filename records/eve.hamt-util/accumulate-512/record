@@ -3,7 +3,7 @@ name eve.hamt-util/accumulate-512
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:618989b3a9f67fad03b7d5056dbe55ef86f626c8fa88fa36108cb725700cbb32 505
 module meta meta.wasm sha256:821e7d41657f18a7a7c6e42bec933c973230685b4066dec6a263978f9c55eb94 773 kind=0
-module fn fn.wasm sha256:76bd76de2086188e448f284e2808debe20fc73b76ccca165568bd7a2ac2693ba 10410 kind=1 arity=68
+module fn fn.wasm sha256:e1a92e5058651453e2dc68050980bebfdba2ebf7987e6531192b4c9f42c4044c 14166 kind=1 arity=68
 leaf meta 0 "eve.hamt-util/accumulate-512"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,4 +49,4 @@ inline eve.hamt-util/read-u64le
 inline eve.hamt-util/s64
 inline eve.hamt-util/xor64
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

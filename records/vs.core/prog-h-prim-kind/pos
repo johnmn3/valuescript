@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-345 2 -2 39 -2 47
+345 2 -26 15 -26 58 vs.core/prog-h-rec-field?
 439 2 2 3 3 77 cond
 445 2 2 25 2 39
 539 2 2 3 3 77 cond

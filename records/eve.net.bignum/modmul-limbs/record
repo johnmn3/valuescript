@@ -3,7 +3,7 @@ name eve.net.bignum/modmul-limbs
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:e9ad2aead669673a5140f0ab91ce83d5b9e250ebdaa36e97f8671e6bd9acd563 120
 module meta meta.wasm sha256:e61fd5491dc01744c4af60748059126f1bcdf4e98dd71e07327617a7f254bae8 781 kind=0
-module fn fn.wasm sha256:ccc142b97a1856e6e17c8dc2687f5d4d9fb62f44cce548a3040bfd795b184b3e 2934 kind=1 arity=67
+module fn fn.wasm sha256:0ea55ffc23cfe06d755822d2624e7fab8efb67a839c5a8290a90d15aea2fc599 4619 kind=1 arity=67
 leaf meta 0 "eve.net.bignum/modmul-limbs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,10 +24,10 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "empty?"
 leaf fn 1 "vs.core/char-count"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "repeat"
-leaf fn 4 "vec"
-leaf fn 5 "vs.core/num-lt"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "repeat"
+leaf fn 5 "vec"
 leaf fn 6 "nth"
 leaf fn 7 "transient"
 leaf fn 8 "vs.core/num-mul"
@@ -49,4 +49,4 @@ leaf fn 23 "\x02:r2"
 leaf fn 24 "get"
 inline eve.net.bignum/mont-mul
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/wretclo-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:202ef5b1e37b85d30be9de326f2d7f9934afe6f0c80f9a53c23d162545a97162 2151
+order 170
 module fn fn.wasm sha256:0e3bbe9a571d809595a669641773752454b5d8edfdedcba2716687d78bb0f466 2372 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -31,4 +32,4 @@ leaf fn 24 "\x02:emitted"
 inline vs.jit.runtime-abi/ir-body
 inline vs.jit.runtime-abi/param-count
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

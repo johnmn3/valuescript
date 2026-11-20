@@ -1,9 +1,10 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.flat-io/u16
 eve.flat-io/u32
 eve.flat.chunk/body-cmp
 eve.flat.chunk/off-at
-list
 vs.core/num-add
 vs.core/num-inc
 vs.core/num-long

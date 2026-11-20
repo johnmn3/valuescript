@@ -1,6 +1,7 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.host/long
-list
 not
 vs.core/num-band
 vs.core/num-long

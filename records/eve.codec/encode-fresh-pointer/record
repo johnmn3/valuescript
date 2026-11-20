@@ -3,7 +3,7 @@ name eve.codec/encode-fresh-pointer
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:e8b2abc5257380106ac15bc900ea8fc5e8a5e6b1e5388297237929cfabd89561 272
 module meta meta.wasm sha256:1099ae5cace73dacbae182397155afe4505b0f0334e300254e39e0a5ff366ed2 913 kind=0
-module fn fn.wasm sha256:7e8caeab1e267548c772443e2214a2a10648e5bafeedce4491eb24d01f5faa6e 1276 kind=1 arity=65
+module fn fn.wasm sha256:0e19bcfff48b46ce1cd15b7334c65bb37225a9100430a9641851810c4797e31e 1540 kind=1 arity=65
 leaf meta 0 "eve.codec/encode-fresh-pointer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,8 +36,7 @@ leaf fn 12 "byte-array"
 leaf fn 13 "vs.core/num-long"
 leaf fn 14 "vs.core/num-ubyte"
 leaf fn 15 "aset"
-leaf fn 16 "vs.core/num-band"
-leaf fn 17 "vs.core/num-ushr"
+leaf fn 16 "vs.core/rt-lng-bits"
 inline eve.codec/encode-eve-pointer
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-bigint-hash
 source src/vs/core.vs
 span sha256:a436213bfffe21bb1da66adf6ca6325d037025cf7219a8aac46d3047af59b99f 360
+order 2214
 module fn fn.wasm sha256:f9498bf8bc01692dd355a59fba0a31c4f2b2866d685d23a90188d1a1ac81c5fd 1502 kind=1
 leaf fn 0 "vs.core/rt-str1"
 leaf fn 1 "vs.core/rt-str-byte?"
@@ -22,4 +23,4 @@ leaf fn 15 "vs.core/prog-h-fmt-mag-hash"
 inline vs.core/prog-h-fmt-biginteger-hash
 inline vs.core/prog-h-fmt-long-hash
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
