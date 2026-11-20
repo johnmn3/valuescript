@@ -1679,8 +1679,9 @@
 
 ;; a QUOTED collection read with metadata keeps it, unevaluated, as Clojure's quote keeps the reader's: '^{:a 1} [7]
 ;; is [7] carrying {:a 1} — (clojure.core/with-meta (quote <datum>) (quote <meta form>)), the inner quote taking the
-;; datum bare (quote-meta-skip, lit-meta-skip's flag). A quoted SYMBOL's own metadata is not given: the reader keys a
-;; symbol's by its text (program-runtime.wat $atm, table 456), so every symbol of that name in the read would carry it.
+;; datum bare (quote-meta-skip, lit-meta-skip's flag). The reader keys a symbol's metadata by its occurrence (the symbol
+;; block's offset, program-runtime $atm table 456), so a quote of the same name elsewhere carries none: MEASURED on the
+;; landed pair 2026-11-19, (meta (quote ^:foo a)) {:foo true} and a later (meta (quote a)) nil.
 (def quote-meta-skip (atom false))
 ;; D11 (specs/eve-surface/EVE-IN-LANDING-PLAN.md): metadata BELOW a quoted datum's top is kept too, as Clojure's quote
 ;; keeps every reader metadata at any depth — '[^:int32 a] is [a] whose a carries {:int32 true}. MEASURED before:
@@ -1723,9 +1724,8 @@
   (if (and (quote-meta-coll? datum) (user-def-meta? ns) (quote-meta-nested? datum))
     (quote-meta-build datum)
   (if (and (reader-symbol? datum) (user-def-meta? ns) (not (nil? (reader-symbol-meta-form datum))))
-    ;; a quoted SYMBOL read with metadata keeps it too (UP1 finish unit 10): the reader's table keys a symbol's metadata
-    ;; by its text, so a quote of the same name elsewhere in the read carries it as well — the one place a quoted
-    ;; symbol's metadata differs from Clojure's. MEASURED before (570ba338): (meta (quote ^:foo bar)) nil (c2985 c6150)
+    ;; a quoted SYMBOL read with metadata keeps it too (UP1 finish unit 10), the occurrence's own (the reader's table
+    ;; keys it by the symbol block, above). MEASURED before (570ba338): (meta (quote ^:foo bar)) nil (c2985 c6150)
     (if @quote-meta-skip
       (do (reset! quote-meta-skip false) nil)
       (do (reset! quote-meta-skip true)
