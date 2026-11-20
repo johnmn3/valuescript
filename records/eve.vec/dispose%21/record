@@ -3,7 +3,7 @@ name eve.vec/dispose!
 source vendor/eve/src/eve/vec.cljc
 span sha256:e05c7dba7a602a0c7a89f1c7a36209dca76abf7ac5a9039efde0e158e0266efb 372
 module meta meta.wasm sha256:021d83cb068762469c68d442df0973d3e305ec56fdcaaa9c35315774ace82bb2 901 kind=0
-module fn fn.wasm sha256:d3bda6d34ef0b96799a6c84cb46e2fb203e82f2406786b5a86e50657962a77cc 2254 kind=1 arity=65
+module fn fn.wasm sha256:a5b49a9dd06713920c6ed151bf2f9c72b1500b72251f626ed0effe5058370152 2368 kind=1 arity=65
 leaf meta 0 "eve.vec/dispose!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,23 +37,22 @@ leaf fn 13 "conj!"
 leaf fn 14 "vreset!"
 leaf fn 15 "vs.core/rt-lng-bits"
 leaf fn 16 "vs.core/num-lt"
-leaf fn 17 "vs.core/num-long"
-leaf fn 18 "vs.core/num-mul"
-leaf fn 19 "eve.deftype-proto.alloc/node-i32"
-leaf fn 20 "vs.core/num-inc"
-leaf fn 21 "persistent!"
-leaf fn 22 "seq"
-leaf fn 23 "first"
-leaf fn 24 "number?"
-leaf fn 25 "eve.slab-io/domains"
-leaf fn 26 "vs.core/num-add"
-leaf fn 27 "mmap/i32"
-leaf fn 28 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 29 "eve.deftype-proto.alloc/-sio-free!"
-leaf fn 30 "next"
+leaf fn 17 "vs.core/num-mul"
+leaf fn 18 "eve.deftype-proto.alloc/node-i32"
+leaf fn 19 "vs.core/num-inc"
+leaf fn 20 "persistent!"
+leaf fn 21 "seq"
+leaf fn 22 "first"
+leaf fn 23 "number?"
+leaf fn 24 "eve.slab-io/domains"
+leaf fn 25 "vs.core/num-add"
+leaf fn 26 "mmap/i32"
+leaf fn 27 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 28 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 29 "next"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/free!
 inline eve.vec/live-offsets
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

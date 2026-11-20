@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/EveArray--vs-new
 source vendor/eve/src/eve/array.cljc
 span sha256:696f4ee99d996bbe44d27ae6a9ebb18c5a3051fb130161595789c8f9ea541209 4764
-order 1010239
+order 1010251
 module fn fn.wasm sha256:c682eca2271e7c149d7e85f2c5f5c34901dffaf6dc8447627916781b2dec30e3 624 kind=1 arity=70
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.array/EveArray"
@@ -16,4 +16,4 @@ leaf fn 8 "vs.core/prog-h-field-cell"
 leaf fn 9 "vs.core/rt-kvmap-own"
 leaf fn 10 "vs.core/rt-typed-t"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

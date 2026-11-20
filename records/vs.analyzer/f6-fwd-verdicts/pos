@@ -1,4 +1,6 @@
 == value
 vs-pos 1 relative
-339 2 1 22 1 32
+335 2 -67 7 -67 43
+339 2 -56 45 -56 90 vs.analyzer/agg-join-defs
+343 2 -67 7 -67 43
 350 0 0 0 0 0

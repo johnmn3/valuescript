@@ -1,12 +1,14 @@
 vs-record 1
 name vs.core/prog-h-derefable?
 source src/vs/core.vs
-span sha256:d75b27fe5ee4271df692c91a179671c3cbe049b96d6cba655620d17d68d08364 191
-module fn fn.wasm sha256:fd5d19dff2ca3beaabb7ae7c89b70f52205059ab38850964d0eeb670da625c19 855 kind=1
+span sha256:0def370e9e4a7edc89de1de75243c06de22a56dbd1ecf1649b72e4d3b8698a18 312
+order 47
+module fn fn.wasm sha256:f1d6ab33767cf9515025d7cb9a910ad008226408ce6f7b80190a36b3db1149cc 978 kind=1
 leaf fn 0 "vs.core/prog-h-vfuture?"
 leaf fn 1 "vs.core/-atom-or-volatile?"
 leaf fn 2 "vs.core/rt-var?"
 leaf fn 3 "vs.core/prog-h-delay?"
-leaf fn 4 "vs.core/prog-h-promise?"
+leaf fn 4 "vs.core/prog-h-reduced?"
+leaf fn 5 "vs.core/prog-h-promise?"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

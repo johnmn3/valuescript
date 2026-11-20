@@ -1,8 +1,9 @@
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 eve.flat.chunk/elem-at
 eve.flat.chunk/set-parts
-list
 mapv
 range
 vs.core/num-long

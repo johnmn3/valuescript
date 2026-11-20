@@ -1,9 +1,5 @@
 == fn
 vs-pos 1 relative
-<<<<<<< HEAD
-391 2 2 30 2 51 vs.analyzer/vs-str-index
-644 2 2 27 2 54
-=======
 391 2 -4 58 -4 66 vs.analyzer/vs-str-index
 400 2 -5 49 -5 74 and
 403 2 -7 7 -2 13
@@ -32,7 +28,6 @@ vs-pos 1 relative
 642 2 -7 11 -7 18
 643 2 -7 7 -2 13
 644 2 -4 76 -4 84
->>>>>>> origin/main
 648 2 2 23 2 71
 653 2 2 58 2 70
 667 2 2 23 2 71

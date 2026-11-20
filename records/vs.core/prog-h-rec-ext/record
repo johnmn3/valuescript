@@ -2,33 +2,32 @@ vs-record 1
 name vs.core/prog-h-rec-ext
 source src/vs/core.vs
 span sha256:de74d224dd9452b08b166aa8778c7a42fbf5fcc6aa6d9c841b4898087c1a4cb2 301
-module fn fn.wasm sha256:6d6878aa54994b872c35e8a288ef33d60ec0828adbae83ccc6def933f3d177d4 3856 kind=1
+order 2894
+module fn fn.wasm sha256:f6524088c2edb915ccf9b89d37a97b8c89a556bbfdc34ae2c99063e3cb522e3f 1780 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/prog--seq"
 leaf fn 2 "vs.core/prog--first"
 leaf fn 3 "vs.core/prog--next"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/vector-nth2"
-leaf fn 6 "js-array?"
-leaf fn 7 "vs.core/coll-nth-total"
-leaf fn 8 "vs.core/lazy-nth"
-leaf fn 9 "clojure.lang.Associative"
-leaf fn 10 "assoc"
-leaf fn 11 "vs.core/prog-h-iface-method"
-leaf fn 12 "vs.core/rt-map?"
-leaf fn 13 "vs.core/rt-set?"
-leaf fn 14 "java.lang.ClassCastException"
-leaf fn 15 "class "
-leaf fn 16 "vs.core/prog-h-class-name"
-leaf fn 17 "vs.core/rt-scat"
-leaf fn 18 " cannot be cast to class clojure.lang.Associative"
-leaf fn 19 "vs.core/prog-h-throwable"
-leaf fn 20 "throw-error"
-leaf fn 21 "vs.core/rt-passoc"
-leaf fn 22 "vs.core/rt-call3"
-leaf fn 23 "identity"
-leaf fn 24 "vs.core/prog--with-meta--2"
-inline vs.core/-c2-nth2
+leaf fn 4 "vs.core/-c2-nth2"
+leaf fn 5 "clojure.lang.Associative"
+leaf fn 6 "assoc"
+leaf fn 7 "vs.core/prog-h-iface-method"
+leaf fn 8 "vs.core/line-view?"
+leaf fn 9 "vs.core/line-view-vec"
+leaf fn 10 "vs.core/rt-passoc"
+leaf fn 11 "vs.core/rt-map?"
+leaf fn 12 "vs.core/rt-set?"
+leaf fn 13 "java.lang.ClassCastException"
+leaf fn 14 "class "
+leaf fn 15 "vs.core/prog-h-class-name"
+leaf fn 16 "vs.core/rt-scat"
+leaf fn 17 " cannot be cast to class clojure.lang.Associative"
+leaf fn 18 "vs.core/prog-h-throwable"
+leaf fn 19 "throw-error"
+leaf fn 20 "vs.core/flat-promote"
+leaf fn 21 "vs.core/rt-call3"
+leaf fn 22 "identity"
+leaf fn 23 "vs.core/prog--with-meta--2"
 inline vs.core/prog--assoc--3
-layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

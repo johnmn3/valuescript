@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog-h-rd-post
 source src/vs/core.vs
 span sha256:abbf8a2b91090d1db12786db4bc534ef17fa7cd1593258fea376741486602920 937
-module fn fn.wasm sha256:f1ed6f0d12e94475eed5d6c0e23f037094187e4cd4c02a4d27fdd034b3b77e5f 6321 kind=1
+order 2836
+module fn fn.wasm sha256:face40f4031b6f443803c815f05d21f329f8bed42bce561d6c8e40cd1d92c16e 6554 kind=1
 leaf fn 0 "vs.core/rt-klist?"
 leaf fn 1 "vs.core/prog--first"
 leaf fn 2 "vs.core/rt-sym?"
@@ -55,13 +56,15 @@ leaf fn 48 "vs.core/rt-vec0"
 leaf fn 49 "vs.core/rt-setof"
 leaf fn 50 "vs.core/prog--conj"
 leaf fn 51 "identity"
-leaf fn 52 "vs.core/prog-h-rd-post-map"
+leaf fn 52 "vs.core/-c2-nth2"
+leaf fn 53 "vs.core/rt-passoc"
 inline vs.core/prog--vector?--1
 inline vs.core/prog-h-host-obj?
 inline vs.core/prog-h-rd-head?
 inline vs.core/prog-h-rd-keep-meta
+inline vs.core/prog-h-rd-post-map
 inline vs.core/prog-h-rd-post-seq
 inline vs.core/prog-h-rd-post-set
 inline vs.core/prog-h-rec-fields
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

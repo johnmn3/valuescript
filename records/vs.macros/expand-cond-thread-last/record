@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/expand-cond-thread-last
 source src/vs/macros.vs
 span sha256:d81b23786087f55b7334d037d0c1f5cd35d111dbf9499682c2d5d432b8407cae 82
+order 81
 module fn fn.wasm sha256:174954807cf1be82e83ef279bb3c1c9a0b060ab9ea4add23ef89e0905f0d567b 378 kind=1
 leaf fn 0 "vs.macros/cond-thread-chain"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

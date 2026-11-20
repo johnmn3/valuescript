@@ -3,7 +3,7 @@ name eve.digest/root-digest
 source vendor/eve/src/eve/digest.cljc
 span sha256:79bc32f7405d54c8d33f17c7886c7dfc51475d8bd9d6a4aef36652e1f4218d42 758
 module meta meta.wasm sha256:d4fd768f046cb7b2d22bd4528c14280e822716d81520e512e510e30f596190c1 1017 kind=0
-module fn fn.wasm sha256:27765fae921786e3940c243ce543ac390545a1517452e353b0a6b4c045ed7c62 6315 kind=1 arity=67
+module fn fn.wasm sha256:885f10f0d3f3dd77c97779ee19683e0b37bdc1c719e69634c522da4c97fde215 6315 kind=1 arity=67
 leaf meta 0 "eve.digest/root-digest"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ leaf fn 25 "=="
 inline eve.digest/latch!
 inline eve.digest/latched?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

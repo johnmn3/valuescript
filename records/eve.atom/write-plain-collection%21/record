@@ -3,7 +3,7 @@ name eve.atom/write-plain-collection!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c20974d8c7876ba35462418c5065d19e96304066194348f910332fe59529cea8 860
 module meta meta.wasm sha256:6f8a3bc3504f801996d86da8d15bed1fc8af34de3f7118707e1822c14ace4cff 989 kind=0
-module fn fn.wasm sha256:1f30ebeda7122efb52ff2b6b91ffedb7c16d67c8c5de9af2efb5d4e20d834219 2440 kind=1 arity=66
+module fn fn.wasm sha256:8506b46df0b0da41ecbbf2e8453b243010211f25445657f10c9f2ea8057f6deb 2388 kind=1 arity=66
 leaf meta 0 "eve.atom/write-plain-collection!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,14 +39,13 @@ leaf fn 13 "eve.atom/scalar-leaf?"
 leaf fn 14 "eve.deftype-proto.serialize/builders"
 leaf fn 15 "vs.core/char-count"
 leaf fn 16 "vs.core/rt-lng-bits"
-leaf fn 17 "vs.core/num-lt"
-leaf fn 18 "nth"
-leaf fn 19 "eve.deftype-proto.serialize/default-sio-fn"
-leaf fn 20 "vs.core/num-inc"
-leaf fn 21 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 22 "vs.core/rt-ptab-call1"
+leaf fn 17 "nth"
+leaf fn 18 "eve.deftype-proto.serialize/default-sio-fn"
+leaf fn 19 "vs.core/num-inc"
+leaf fn 20 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 21 "vs.core/rt-ptab-call1"
 inline eve.deftype-proto.data/-root-header-off
 inline eve.deftype-proto.serialize/convert-to-eve
 inline eve.deftype-proto.serialize/get-coll-writer
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

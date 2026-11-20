@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/enc!
 source src/vs/wasm/encode.vs
 span sha256:c5f41ca83fbe2d3e788b6be467323eb953907ad365ceb9bb2c2f88f2cc81eabc 686
+order 79
 module fn fn.wasm sha256:7e72a59b1e70a31a138944ecbbc84fd88788ca69e439a4760744c21c2779ed0f 634 kind=1
 leaf fn 0 "vs.compiler-utils/dsl-form?"
 leaf fn 1 "vs.compiler-utils/form-nth"
@@ -10,4 +11,4 @@ leaf fn 3 "vs.wasm.encode/enc-form!"
 leaf fn 4 "vs.jit-wasm/rt-pos-leave"
 inline vs.wasm.encode/st-mb
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

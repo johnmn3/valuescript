@@ -1,36 +1,25 @@
 vs-record 1
 name vs.core/prog--associative?--1
 source src/vs/core.vs
-<<<<<<< HEAD
-span sha256:ea82efb590c2022862f898298e1a57083e9cdd897a3fd74b4cbb89868f06a20a 141
-module fn fn.wasm sha256:7dbdd2ecbd2f36d6c0f9cdb9b749f431f0d2de464286747de6abc1749da0df9f 1834 kind=1
-leaf fn 0 "vs.core/line-view?"
-leaf fn 1 "vs.core/prog-h-tuple?"
-=======
-span sha256:f5f0cdce654fdde957302dba9cc5e9319ac4c1e23593298295d9ef6a3407a0f6 200
-module fn fn.wasm sha256:65f11e0daa2a7e070ecc68296afc863997d9ebb93abc8916a076e7792938c301 1726 kind=1
+span sha256:977bca141b9cb8ec8c2d93d86b9c06b9ce21690374fa1a0771d9611d12e9b320 208
+order 435
+module fn fn.wasm sha256:61ffeb66b485ebe7def8a3a7db1c1c4398670fa6795c146adc8ae0bb65dceaf6 1992 kind=1
 leaf fn 0 "clojure.lang.Associative"
 leaf fn 1 "vs.core/prog-h-implements?"
->>>>>>> origin/main
-leaf fn 2 "vs.core/rt-kvec?"
-leaf fn 3 "vs.core/rt-vecform?"
-leaf fn 4 "vs.core/rt-acc?"
-leaf fn 5 "vs.core/rt-seqview?"
-leaf fn 6 "vs.core/rt-arr-kind"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/rt-map?"
-leaf fn 9 "vs.core/rt-set?"
-leaf fn 10 "vs.core/rt-typed-kind"
-leaf fn 11 "vs.core/prog-h-host-obj?"
-<<<<<<< HEAD
-leaf fn 12 "vs.core/flat-map?"
+leaf fn 2 "vs.core/line-view?"
+leaf fn 3 "vs.core/prog-h-tuple?"
+leaf fn 4 "vs.core/rt-kvec?"
+leaf fn 5 "vs.core/rt-vecform?"
+leaf fn 6 "vs.core/rt-acc?"
+leaf fn 7 "vs.core/rt-seqview?"
+leaf fn 8 "vs.core/rt-arr-kind"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.core/rt-map?"
+leaf fn 11 "vs.core/rt-set?"
+leaf fn 12 "vs.core/rt-typed-kind"
+leaf fn 13 "vs.core/prog-h-host-obj?"
+leaf fn 14 "vs.core/flat-map?"
 inline vs.core/prog-h-coll-map?
 inline vs.core/prog-h-pred-uvec?
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-inline vs.core/prog-h-coll-map?
-inline vs.core/prog-h-pred-uvec?
-layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

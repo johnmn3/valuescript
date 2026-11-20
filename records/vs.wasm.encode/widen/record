@@ -2,7 +2,8 @@ vs-record 1
 name vs.wasm.encode/widen
 source src/vs/wasm/encode.vs
 span sha256:6b874d870713fbe080d490dc606ccc0d9705ca98e74c23f798bf00665adc9ef7 152
+order 4
 module fn fn.wasm sha256:2f33d031714dae37c3a26907f10809a505ce7a23afefe1044323e0c7c90b8e83 737 kind=1
 leaf fn 0 "values-equal"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

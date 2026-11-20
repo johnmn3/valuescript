@@ -2,8 +2,8 @@ vs-record 1
 name clo-18d89039cd3681ef
 source vendor/eve/src/eve/digest.cljc
 span sha256:5a5454ebd469c0859be4250146c2fe19e4c1ad92db4407f6a5b520b5afa8ec60 1172
-order 1011085
-module clo-18d89039cd3681ef clo-18d89039cd3681ef.wasm sha256:85edaa2f67491fc6baebda126e587d35243599b94555de5687cb8eab68a5bcb4 13706 kind=1 cid=clo-18d89039cd3681ef capc=2 argc=0 arity=66
+order 1011098
+module clo-18d89039cd3681ef clo-18d89039cd3681ef.wasm sha256:82cd98fb54a4cf95548920010ab32935f1fcc1d45cfe9a2595c8407424a73383 14150 kind=1 cid=clo-18d89039cd3681ef capc=2 argc=0 arity=66
 leaf clo-18d89039cd3681ef 0 "eve.deftype-proto.alloc/sio-root"
 leaf clo-18d89039cd3681ef 1 "vs.core/prog-h-vs-type"
 leaf clo-18d89039cd3681ef 2 "eve.deftype-proto.alloc/JvmSlabCtx"
@@ -60,11 +60,11 @@ leaf clo-18d89039cd3681ef 52 "mmap/load-i32"
 leaf clo-18d89039cd3681ef 53 "eve.mem/-load-i32"
 leaf clo-18d89039cd3681ef 54 "eve.digest/valid-block?"
 leaf clo-18d89039cd3681ef 55 "eve.digest/CACHE_SIZE"
-leaf clo-18d89039cd3681ef 56 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf clo-18d89039cd3681ef 57 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf clo-18d89039cd3681ef 58 "eve.digest/F_MAGIC"
-leaf clo-18d89039cd3681ef 59 "eve.digest/MAGIC"
-leaf clo-18d89039cd3681ef 60 "vs.core/rt-lng-bits"
+leaf clo-18d89039cd3681ef 56 "vs.core/rt-lng-bits"
+leaf clo-18d89039cd3681ef 57 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf clo-18d89039cd3681ef 58 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf clo-18d89039cd3681ef 59 "eve.digest/F_MAGIC"
+leaf clo-18d89039cd3681ef 60 "eve.digest/MAGIC"
 leaf clo-18d89039cd3681ef 61 "vs.core/num-ushr"
 leaf clo-18d89039cd3681ef 62 "vs.core/num-mul"
 leaf clo-18d89039cd3681ef 63 "vs.core/num-uint"
@@ -81,4 +81,4 @@ leaf clo-18d89039cd3681ef 73 "vs.core/rt-drop-own"
 leaf clo-18d89039cd3681ef 74 "eve.deftype-proto.alloc/ctx-free!"
 leaf clo-18d89039cd3681ef 75 "eve.deftype-proto.alloc/-sio-free!"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

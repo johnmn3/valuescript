@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/onedefn
 source src/vs/wasm/encode.vs
 span sha256:a17c522f0f44366dc2adf6706c7866c483f38eff693950b41ea1876ca5aacc60 2345
+order 178
 module fn fn.wasm sha256:87f14f0484224ed9b7697f6421b064803246b3b69d5e166a23ef42d6091c4a7c 7871 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.compiler-utils/dsl-form?"
@@ -61,4 +62,4 @@ inline vs.wasm.encode/shim-names
 inline vs.wasm.encode/shim-sigs
 inline vs.wasm.encode/strv
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

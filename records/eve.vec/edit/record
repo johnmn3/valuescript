@@ -3,7 +3,7 @@ name eve.vec/edit
 source vendor/eve/src/eve/vec.cljc
 span sha256:bee35ae859f6769d22405ab460b753cf72a3ec4b4ba7be6bfc65cca80924740e 503
 module meta meta.wasm sha256:b5da78818f03c9f74dd79d32416cfc4d6c0ed943e7cc611b9b1d1a8fae83394a 996 kind=0
-module fn fn.wasm sha256:dcda66ec6b0cf57bab3ad0d5994d6e5d10ad00d829c48e9c066eb016202848d4 3650 kind=1 arity=67
+module fn fn.wasm sha256:aafa5404ca3ae451025b8a80ba1a06a02d1a7b65c5cc0cf61eda08822838f6db 4159 kind=1 arity=67
 leaf meta 0 "eve.vec/edit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,17 +42,16 @@ leaf fn 15 "seq"
 leaf fn 16 "first"
 leaf fn 17 "vs.core/num-long"
 leaf fn 18 "vs.core/rt-lng-bits"
-leaf fn 19 "vs.core/num-band"
-leaf fn 20 "contains?"
-leaf fn 21 "number?"
-leaf fn 22 "eve.slab-io/domains"
-leaf fn 23 "vs.core/num-add"
-leaf fn 24 "mmap/i32"
-leaf fn 25 "nth"
-leaf fn 26 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 27 "eve.deftype-proto.alloc/-sio-free!"
-leaf fn 28 "next"
+leaf fn 19 "contains?"
+leaf fn 20 "number?"
+leaf fn 21 "eve.slab-io/domains"
+leaf fn 22 "vs.core/num-add"
+leaf fn 23 "mmap/i32"
+leaf fn 24 "nth"
+leaf fn 25 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 26 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 27 "next"
 inline eve.deftype-proto.alloc/free-owned!
 inline eve.deftype-proto.data/-root-header-off
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

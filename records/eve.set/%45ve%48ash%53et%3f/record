@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/EveHashSet?
 source vendor/eve/src/eve/set.cljc
 span sha256:ae25a4c7e4407539801eba87ab5d100563527e19660165aa80c98f1ef94ff100 4569
-order 1010046
+order 1010058
 module fn fn.wasm sha256:2cf6b23be21d4d0fff2207738005c1e15cba602f6be5da6ecd466275f015c15f 3007 kind=1 arity=65
 leaf fn 0 "eve.set/EveHashSet"
 leaf fn 1 "vs.core/prog-h-vs-type"
@@ -46,4 +46,4 @@ leaf fn 38 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
 leaf fn 39 "vs.core/rt-ptab-call1"
 leaf fn 40 "vs.core/num-equals"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

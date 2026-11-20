@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-analyze-list-tail
 source src/vs/analyzer.vs
 span sha256:5c1c711c5527b2c9186f22802a32051b1d42190cc6dfd404d36f9b38ec468bdd 766
-order 62
+order 196
 module fn fn.wasm sha256:5ae94929175dcf3947bd4ca5d80c44ed0f61fc26fcd566fdefbe817839f311e8 2502 kind=1
 leaf fn 0 "--vs-redef/"
 leaf fn 1 "str"
@@ -28,4 +28,4 @@ leaf fn 20 "vs.analyzer/mark-redef-vars!"
 leaf fn 21 "vs.analyzer/vs-analyze-list-tail2"
 inline vs.analyzer/redef-call-form
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

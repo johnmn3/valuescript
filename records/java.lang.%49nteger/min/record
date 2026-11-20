@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Integer/min
 source src/java/lang/Integer.vs
 span sha256:ada90566f879b67ed82a7f7e1785587dc39f4f064c496906b3e4e1651fdc6aec 34
-order 1007250
+order 1007257
 module fn fn.wasm sha256:3671c56935beb62961ae30abed6b1f04098479dc5a90efa80a1cf9eb6c41edf6 402 kind=1 arity=66
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,10 +2,11 @@ vs-record 1
 name vs.jit-wasm/w5-guard-has?
 source src/vs/jit_wasm.vs
 span sha256:7e5ad720171c3853b22e9d2dc4c8cd8afca91fff9473917dcda6f2e7b4b32874 96
+order 305
 module fn fn.wasm sha256:e693e5a2d06804b5b86cb36dc9cd4d07c37153dae6afb6205c3895c3df277a6d 853 kind=1
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-than"
 leaf fn 2 "values-equal"
 inline vs.jit-wasm/w5-guard-bit
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

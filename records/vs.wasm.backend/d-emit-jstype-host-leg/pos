@@ -1,11 +1,9 @@
 == fn
 vs-pos 1 relative
-337 2 -110 25 -110 39
-339 0 0 0 0 0
 341 2 4 51 4 71
 377 2 4 32 4 76 vs.wasm.backend/d-host-operand
 396 2 4 18 4 77
-403 2 -110 40 -110 61
+403 2 4 3 4 109 vs.wasm.backend/dcall-form
 405 2 4 78 4 94
 414 2 4 3 4 109 vs.wasm.backend/dcall-form
 416 2 4 95 4 108

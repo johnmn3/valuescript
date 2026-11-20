@@ -2,7 +2,7 @@ vs-record 1
 name clo-eb80082369675a20
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:d8576d8d222888fe8f3a9418754749e7a39e021d5997cf210a106ab6abc98791 1540
-order 1011213
+order 1011226
 module clo-eb80082369675a20 clo-eb80082369675a20.wasm sha256:a4412fce86c47f7563708dfb21269395c736cee6bfeb452224fe5a77813bbb5f 812 kind=1 cid=clo-eb80082369675a20 capc=1 argc=1 arity=66
 leaf clo-eb80082369675a20 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
 leaf clo-eb80082369675a20 1 "lookup-value"
@@ -17,4 +17,4 @@ leaf clo-eb80082369675a20 9 "eve.obj.impl/read-field"
 leaf clo-eb80082369675a20 10 "vs.core/rt-kvmap-own"
 leaf clo-eb80082369675a20 11 "first"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

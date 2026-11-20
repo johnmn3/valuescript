@@ -1,7 +1,8 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.deftype-proto.coalesc/RUNG_CHUNK
 eve.host/long
-list
 vs.core/num-ge
 vs.core/num-le
 vs.core/num-long

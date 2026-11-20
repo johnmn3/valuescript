@@ -2,9 +2,10 @@ vs-record 1
 name vs.wasm.encode/mem-align-of
 source src/vs/wasm/encode.vs
 span sha256:f2bd9fd2fe1ee06111431089987c83b8d55e3ec4c1b2014dcd23291c7bd8c2fd 294
+order 51
 module fn fn.wasm sha256:882c33fe6ca38393baa59f165025417ab246554332c9809bb33e5b317e3835c5 712 kind=1
 leaf fn 0 "\x02:align"
 leaf fn 1 "vs.wasm.encode/mem-opt"
 leaf fn 2 "vs.wasm.encode/mem-align"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

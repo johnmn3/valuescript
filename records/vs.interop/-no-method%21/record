@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-no-method!
 source src/vs/interop.vs
 span sha256:72a0a5e04acb21467f938ff5465541986c7d5455ab623dad3c5c4eda78dc70d3 315
-order 1006659
+order 1006663
 module fn fn.wasm sha256:1ebd98fb9d542dbe0666c7c8129538074b5d044ea5559b6cee1d919729343d89 822 kind=1 arity=67
 leaf fn 0 "count"
 leaf fn 1 "values-equal"
@@ -19,4 +19,4 @@ leaf fn 11 "No matching method "
 leaf fn 12 " found taking "
 leaf fn 13 " args for class "
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

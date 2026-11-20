@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/fp-cell
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:437198efc7429e4916a081da72ca632dbfc60336e2eec9bbbc5deb0e68779544 2150
-order 1009073
-module fn fn.wasm sha256:7f27aec85e3b22090574643fc6e7d74aa9fa0dfd334887e671975795eebcbeb1 351 kind=1 arity=65
+order 1009085
+module fn fn.wasm sha256:3bcc23de73c18dd03f3a3fe17a6106a7c4bc960b337c1bdc14e074357a4a292f 343 kind=1 arity=65
 leaf fn 0 "vs.core/num-long"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

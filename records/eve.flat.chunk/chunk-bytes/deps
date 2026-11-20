@@ -1,9 +1,10 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.flat.chunk/-chunk-bytes
 eve.flat.chunk/flat-handle?
 eve.flat.chunk/host-bytes?
 ex-info
-list
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

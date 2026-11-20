@@ -60,7 +60,7 @@ vs.macros/and-core
 vs.macros/cond-core
 vs.macros/cond-thread-chain
 vs.macros/defn-core
-vs.macros/expand-auto-par-thread-last
+vs.macros/expand-auto-thread-last
 vs.macros/expand-for
 vs.macros/lazy-seq-core
 vs.macros/or-core

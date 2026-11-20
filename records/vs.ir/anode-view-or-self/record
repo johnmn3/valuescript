@@ -2,8 +2,9 @@ vs-record 1
 name vs.ir/anode-view-or-self
 source src/vs/ir.vs
 span sha256:5c9ec06f94f71f4d724b2351fc28a90bec96460f3440a91e107bfb947a9fcfb3 72
+order 10
 module fn fn.wasm sha256:c4666fe4d43719bca5b8ec81a0c538bebc4f4bce68c40b49a30641c9d277b8b7 467 kind=1
 leaf fn 0 "vs.ir/js-number?"
 leaf fn 1 "vs.ir/__vs-anodeViewOf"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

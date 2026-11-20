@@ -2,9 +2,9 @@ vs-record 1
 name eve.list/jvm-write-list!
 source vendor/eve/src/eve/list.cljc
 span sha256:de730dc5088c873ca46c7d2b5c0739f011ccd8f2bb515ebb068c51dc7249e48d 576
-order 1010201
+order 1010213
 module fn fn.wasm sha256:0cea322f3c6a1991ff6e922da8580af1bd5401aebdc02ea75562554413c8d801 374 kind=1 arity=67
 leaf fn 0 "\x02:list"
 leaf fn 1 "eve.codec/write-collection!"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

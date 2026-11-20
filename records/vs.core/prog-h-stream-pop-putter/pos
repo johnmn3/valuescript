@@ -5,7 +5,7 @@ vs-pos 1 relative
 365 2 3 9 3 36 vs.core/prog-h-stream-closed?
 474 2 3 5 7 97
 479 2 5 14 5 28
-488 2 -5 12 -5 38 vs.core/prog-h-stream-takers
+488 2 5 11 5 31
 579 2 5 7 7 96
 584 2 7 36 7 62 vs.core/prog-h-stream-takers
 606 2 7 9 7 95 vs.core/prog-h-stream-state

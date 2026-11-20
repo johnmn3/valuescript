@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/anode-tk-call
 source src/vs/jit_wasm.vs
 span sha256:1e2f5b2e0a4ed551778e8195532e6acb710eea25209ae18b17884831b40a2069 66
+order 807
 module fn fn.wasm sha256:06456a7db927d93eeb1f37cf3f29fc027ee1bf6e3c4fc00650945ce7e8dd40de 333 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

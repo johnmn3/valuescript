@@ -3,9 +3,9 @@ name eve.tally/shamt-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:727222f655bb9a49f56fb48f86a100b9797384b5251b63d53fe5fac3f1043f93 221
 module meta meta.wasm sha256:340479442a93b7c4bd82186be18e0f2b0e201016d9cc333a3d9767a5a7728edb 826 kind=0
-module fn fn.wasm sha256:ae1e17e31ab52fc92d77566ed25dfdf6957897d398b9b4c93fb7b16558f3c591 7601 kind=1 arity=66
+module fn fn.wasm sha256:e47ee41d2a201065ca46c2afced7dec497891b2fceb779aec1147dcd3a605384 9236 kind=1 arity=66
 module clo-c87fe40e7fef5183 clo-c87fe40e7fef5183.wasm sha256:e710747abfe1365ee7148539538a37c7e6c3bdc52d78ad1d1ed0e842179427bb 423 kind=1 cid=clo-c87fe40e7fef5183 capc=0 argc=1 arity=65
-module clo-1d24ece4f65729db clo-1d24ece4f65729db.wasm sha256:8e30f4c042977e6ba4bbf1b4112cb6ea3147dd520f866e5c5b4eaa387a9619ec 696 kind=1 cid=clo-1d24ece4f65729db capc=4 argc=1 arity=69
+module clo-8e41a167d8ac6151 clo-8e41a167d8ac6151.wasm sha256:8e30f4c042977e6ba4bbf1b4112cb6ea3147dd520f866e5c5b4eaa387a9619ec 696 kind=1 cid=clo-8e41a167d8ac6151 capc=4 argc=1 arity=69
 module clo-ecad3d64d9981f81 clo-ecad3d64d9981f81.wasm sha256:e710747abfe1365ee7148539538a37c7e6c3bdc52d78ad1d1ed0e842179427bb 423 kind=1 cid=clo-ecad3d64d9981f81 capc=0 argc=1 arity=65
 leaf meta 0 "eve.tally/shamt-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,35 +29,35 @@ leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/i32"
-leaf fn 5 "vs.core/num-band"
-leaf fn 6 "mmap/u8"
-leaf fn 7 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 8 "=="
-leaf fn 9 "vs.core/num-zero?"
-leaf fn 10 "mmap/load-i32"
+leaf fn 4 "mmap/u8"
+leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 6 "=="
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-zero?"
+leaf fn 9 "mmap/load-i32"
+leaf fn 10 "mmap/i32"
 leaf fn 11 "eve.deftype-proto.alloc/-sio-read-i32"
 leaf fn 12 "vs.core/num-long"
-leaf fn 13 "vs.core/num-ushr"
-leaf fn 14 "vs.core/num-sub"
-leaf fn 15 "vs.core/num-ulong"
-leaf fn 16 "vs.core/num-ge"
-leaf fn 17 "vs.core/num-inc"
-leaf fn 18 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 19 "lookup-value"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "vs.core/num-ulong"
+leaf fn 15 "vs.core/num-ge"
+leaf fn 16 "vs.core/num-inc"
+leaf fn 17 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 18 "lookup-value"
+leaf fn 19 "vs.core/num-ushr"
 leaf fn 20 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
 leaf fn 21 "vs.core/num-lt"
 leaf fn 22 "\x02:shamt"
 leaf fn 23 "conj"
 leaf clo-c87fe40e7fef5183 0 "\x02:vval"
-leaf clo-1d24ece4f65729db 0 "\x02:vnode"
-leaf clo-1d24ece4f65729db 1 "vs.core/num-sub"
-leaf clo-1d24ece4f65729db 2 "vs.core/num-mul"
-leaf clo-1d24ece4f65729db 3 "vs.core/num-add"
+leaf clo-8e41a167d8ac6151 0 "\x02:vnode"
+leaf clo-8e41a167d8ac6151 1 "vs.core/num-sub"
+leaf clo-8e41a167d8ac6151 2 "vs.core/num-mul"
+leaf clo-8e41a167d8ac6151 3 "vs.core/num-add"
 leaf clo-ecad3d64d9981f81 0 "\x02:vval"
 inline eve.hamt-util/popcount32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 inline eve.tally/children
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

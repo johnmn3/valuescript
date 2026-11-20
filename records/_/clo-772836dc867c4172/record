@@ -2,10 +2,10 @@ vs-record 1
 name clo-772836dc867c4172
 source vendor/eve/src/eve/set.cljc
 span sha256:1d1a98906a5eeb5b67b73a1bcec934b028d52a9f640c230c8a49935fe5c4a2fc 507
-order 1011166
+order 1011179
 module clo-772836dc867c4172 clo-772836dc867c4172.wasm sha256:1c1e4267800c31508246aa882f9645ee6ab6658d050874e7adf6565be86b39cf 441 kind=1 cid=clo-772836dc867c4172 capc=2 argc=1 arity=67
 leaf clo-772836dc867c4172 0 "eve.codec/value->eve-bytes"
 leaf clo-772836dc867c4172 1 "eve.hamt-util/portable-hash-bytes"
 leaf clo-772836dc867c4172 2 "eve.set/hamt-find"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

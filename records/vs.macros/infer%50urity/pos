@@ -1,34 +1,45 @@
 == fn
 vs-pos 1 relative
-345 2 2 25 2 39 vs.macros/-truthy?
-589 2 -474 5 -474 27 vs.macros/-nil-or-bool?
-682 2 2 25 2 39 vs.macros/-truthy?
-689 2 -353 5 -353 47 vs.macros/-val-eq
-783 2 2 25 2 39 vs.macros/-truthy?
+345 2 -35 31 -15 56 vs.macros/-truthy?
+489 2 -56 15 -56 57 vs.macros/purity-join-children
+684 2 -84 11 -84 49 vs.macros/-val-eq
+688 2 -56 15 -56 57 vs.macros/purity-join-children
+804 2 -35 31 -15 56 vs.macros/-truthy?
 805 2 2 20 2 74 and
-891 2 -55 19 -55 54 vs.macros/-js-get
+891 2 2 50 2 72 vs.macros/-js-get
 1050 2 2 40 2 73 vs.macros/-truthy?
+1196 2 -43 88 -43 117 vs.macros/-val-eq
+1211 2 -43 31 -41 97 or
+1492 2 -65 5 -15 69
+1496 2 -43 31 -41 97 or
+1511 2 2 40 2 73 vs.macros/-truthy?
 1512 2 2 20 2 74 and
 1596 2 2 16 4 34
-1598 2 -59 15 -59 39
-1735 2 3 18 3 40 vs.macros/-js-get
-1742 2 -60 37 -60 67
-1756 2 3 18 3 40 vs.macros/-js-get
+1598 2 -51 19 -15 62
+1610 2 -42 35 -42 65 vs.macros/-val-eq
+1612 2 -51 19 -15 62
+1742 2 -67 3 -15 70
+1756 2 -51 19 -15 62
 1757 2 2 16 4 34
-1758 2 -47 23 -15 60 vs.macros/-empty-locals
-1767 2 -9 19 -9 41 vs.macros/-js-get
-1966 2 -5 18 -5 40
-1975 2 -9 19 -9 41 vs.macros/-js-get
-2040 2 -7 7 -2 49
-2046 2 -22 41 -15 51
-2113 2 -9 19 -9 41 vs.macros/-js-get
+1758 2 4 18 4 33 vs.macros/-empty-locals
+1767 2 -84 11 -84 49 vs.macros/-val-eq
+1955 2 4 18 4 33 vs.macros/-empty-locals
+1977 2 -4 15 -4 28 vs.macros/-truthy?
+2005 2 -4 11 -2 47
+2040 2 -7 11 -7 46 vs.macros/-truthy?
+2046 2 -4 11 -2 47
+2147 2 -4 15 -4 28 vs.macros/-truthy?
+2148 2 4 18 4 33 vs.macros/-empty-locals
 2159 2 2 16 4 34
 2160 2 2 3 6 38
-2162 2 5 19 5 33 vs.macros/-truthy?
-2406 2 -60 15 -60 36
-2620 2 5 19 5 33 vs.macros/-truthy?
+2162 2 -42 66 -42 94 vs.macros/-val-eq
+2219 2 5 19 5 33 vs.macros/-truthy?
+2401 2 -41 35 -41 66 vs.macros/-val-eq
+2405 2 5 19 5 33 vs.macros/-truthy?
 2702 2 -55 15 -15 64
 2704 2 5 34 5 55 vs.macros/-js-get
+2824 2 -41 67 -41 96 vs.macros/-val-eq
+2829 2 5 34 5 55 vs.macros/-js-get
 2863 2 -55 15 -15 64
 2869 2 2 3 6 38
 2871 2 6 5 6 37

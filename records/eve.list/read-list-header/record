@@ -3,7 +3,7 @@ name eve.list/read-list-header
 source vendor/eve/src/eve/list.cljc
 span sha256:a1df1f3ab2a185cd2bd4f69fe15a0aabcf6b19b281f0b594b171a026cb30d550 198
 module meta meta.wasm sha256:b4984ebf0ffd8d31a117ec20a1f936d1f356391f9cfa0ed444d57275e8745237 783 kind=0
-module fn fn.wasm sha256:87a75afbc35e5a5c950b26538f5a9ab728798ef001a1eda22d5f025140770119 4024 kind=1 arity=66
+module fn fn.wasm sha256:5d063e001f8839bf36ebf45cfc96dfff92eb46595d39527abdc61789886b7ba1 4048 kind=1 arity=66
 leaf meta 0 "eve.list/read-list-header"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ leaf fn 12 "eve.list/LIST_HEAD_OFFSET"
 leaf fn 13 "vs.core/num-ushr"
 inline eve.slab-io/read-i32
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

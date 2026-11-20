@@ -3,7 +3,7 @@ name eve.set/hamt-find
 source vendor/eve/src/eve/set.cljc
 span sha256:81649412b9f207867a49273498bd831bb4e55b862cc9be31e474ea3aa0d812be 1373
 module meta meta.wasm sha256:43f1ed8efb285fffe0a9f63d6afffb3fa2d528548d8b91e76bc897ef7970ec0d 766 kind=0
-module fn fn.wasm sha256:323ce1456006ddc41172d9cd64185b6237ff34315982420bfbc3d2b414935d3d 30180 kind=1 arity=69
+module fn fn.wasm sha256:03011c7cef79a625fea8d4b09cca7a1ccd7598f9827f4d22ed7159295d4b41b3 36256 kind=1 arity=69
 leaf meta 0 "eve.set/hamt-find"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,7 +55,6 @@ leaf fn 28 "eve.deftype-proto.alloc/-sio-read-bytes"
 leaf fn 29 "vs.core/num-not-equals"
 leaf fn 30 "boolean"
 leaf fn 31 "eve.set/COLLISION_HEADER_SIZE"
-leaf fn 32 "vs.core/num-neg?"
 inline eve.hamt-util/get-index
 inline eve.hamt-util/has-bit?
 inline eve.hamt-util/node-bit
@@ -65,4 +64,4 @@ inline eve.set/values-start-off
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

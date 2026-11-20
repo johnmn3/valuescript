@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog--memoize--1
 source src/vs/core.vs
 span sha256:6a97cc16b5c71bd9b75a0bafc557704a4c16c5e0ac8d327895ffeaa0e3ec0e91 126
+order 1506
 module fn fn.wasm sha256:15ba2ded1360fef697edf33c268eba07b32d9d5c877399b4e623faa866f15f8f 492 kind=1
 module clo-f64cf4b740ea4212 clo-f64cf4b740ea4212.wasm sha256:b80c7ee034449cc5833b60581670ecea70567d7793f96f79b60b01739ea9e6e6 359 kind=1 cid=clo-f64cf4b740ea4212 capc=2 argc=1
 leaf fn 0 "vs.core/rt-map0"
@@ -11,8 +12,4 @@ leaf fn 3 "clo-f64cf4b740ea4212"
 leaf fn 4 "vs.core/rt-vfn"
 leaf clo-f64cf4b740ea4212 0 "vs.core/prog-h-memo-call"
 layout none
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

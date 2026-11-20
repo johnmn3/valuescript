@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-f1-map-subst
 source src/vs/macros.vs
 span sha256:c9b5f94859f24e83a0bc4e12a34be50016cdb2c6a6c288a9d48a258a9604c237 273
-module fn fn.wasm sha256:cd5cdcc87ab58447b923f88395ffeeb7ed147a6c9021974127ebc848be4fede7 1656 kind=1
+order 314
+module fn fn.wasm sha256:b4640bb527b7d7545bbf4093a157f2dca5545515659149d7318fd73c58766888 1639 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
 leaf fn 2 "vs.macros/-fnth"
@@ -17,4 +18,4 @@ inline vs.macros/-acc0
 inline vs.macros/-make-list
 inline vs.macros/-make-vector
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

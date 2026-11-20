@@ -3,7 +3,7 @@ name eve.list/collect-retire-diff-offsets
 source vendor/eve/src/eve/list.cljc
 span sha256:4074968de5410fa11bc52a53bfc05f2cef67a3d4010957471ed6b19115ff9c2b 1696
 module meta meta.wasm sha256:82380af919dc2e100ee23d84d93c11bb8826d22be60955032e2ea1265ebd75e7 1372 kind=0
-module fn fn.wasm sha256:076e73c40452a768f16c829bd3c8a0b4b8086f313be4cd7c83c9a0c6c43ec4d5 6642 kind=1 arity=66
+module fn fn.wasm sha256:03da1291e0d37de33c645540ad9a087b69adf8b1aa645b326748ad17b2873805 6642 kind=1 arity=66
 leaf meta 0 "eve.list/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ inline eve.deftype-proto.data/-root-header-off
 inline eve.list/read-list-header
 inline eve.list/read-node-next
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

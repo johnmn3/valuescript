@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/wu-fi-mapprop
 source src/vs/jit_wasm.vs
 span sha256:a1b9ec7cac3e586b9f2cab59e0e47d3e34ca5c35c7d0547ac1f9d26f88217b84 26
+order 774
 module fn fn.wasm sha256:e4f9668a65fa1316613f85bb1e1817f7f5bac17cec69de380e4a4e81eafeb6fc 315 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

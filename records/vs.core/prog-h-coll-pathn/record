@@ -2,10 +2,11 @@ vs-record 1
 name vs.core/prog-h-coll-pathn
 source src/vs/core.vs
 span sha256:434107c025e9b3f90619a7b7d59ff63e4e7513a7924e183b5edfd0cc6fae04b7 149
+order 1187
 module fn fn.wasm sha256:d1abfc6bcf05a8429ae25962c5e0cf257610f3ec02cd1e0234232fb14eb01d06 795 kind=1
 leaf fn 0 "vs.core/rt-seqkind"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-seqn"
 leaf fn 3 "vs.core/rt-trap"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

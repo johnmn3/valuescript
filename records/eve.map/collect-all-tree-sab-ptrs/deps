@@ -2,6 +2,7 @@
 clojure.core/conj!
 clojure.core/deref
 clojure.core/first
+clojure.core/list
 clojure.core/merge
 clojure.core/next
 clojure.core/nth
@@ -10,6 +11,7 @@ clojure.core/seq
 clojure.core/transient
 clojure.core/volatile!
 clojure.core/vreset!
+clojure.core/with-meta
 deref
 eve.hamt-util/popcount32
 eve.host/conj!
@@ -24,7 +26,6 @@ eve.map/NODE_TYPE_BITMAP
 eve.map/scan-node-value-sab-ptrs
 eve.slab-io/read-i32
 eve.slab-io/read-u8
-list
 vs.core/num-add
 vs.core/num-inc
 vs.core/num-long

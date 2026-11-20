@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/assert*
 source src/vs/core.vs
 span sha256:a32681518d63e2e61ce886112dd3206bd208aef767b6c3a300a9b40555a03ffc 189
+order 2994
 module fn fn.wasm sha256:94948bf9f3a6e34c62ce976989bffc785df2d3c04423f2329a624ccf0c3fcf11 1249 kind=1
 leaf fn 0 "*assert*"
 leaf fn 1 "vs.core/rt-dyn"
@@ -21,8 +22,4 @@ leaf fn 14 "vs.core/rt-nil"
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

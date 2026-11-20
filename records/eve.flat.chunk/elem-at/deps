@@ -1,6 +1,8 @@
 ==
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 eve.flat.chunk/col-at
 eve.flat.chunk/col-parts
 eve.flat.chunk/off-at
@@ -9,7 +11,6 @@ eve.flat.chunk/seq-parts
 eve.flat.chunk/tag-at
 eve.flat.chunk/width-of
 ex-info
-list
 vs.core/num-add
 vs.core/num-long
 vs.core/num-mul

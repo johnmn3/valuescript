@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-sc-close-all
 source src/vs/jit_wasm.vs
 span sha256:12e1807d127a4b751f55a0c7619eff29e2e8a73141ab0587b02ac676a90cee04 624
+order 697
 module fn fn.wasm sha256:e8a3de882a239c9d5d2df30b90e3075de57a37a9eb6de7aa2b5ed7956c29f42a 2235 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-env-get"
@@ -18,4 +19,4 @@ inline vs.jit-wasm/w5-sc-base
 inline vs.jit-wasm/w5-sc-raw-mt?
 inline vs.jit-wasm/w5-sc-raw-park
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

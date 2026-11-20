@@ -16,4 +16,4 @@ vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn
 vs.macros/defn-core
-vs.macros/expand-auto-par-thread-last
+vs.macros/expand-auto-thread-last

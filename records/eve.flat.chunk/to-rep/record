@@ -5,7 +5,7 @@ span sha256:05eabceeb380ad25413c369a26f9dcb4033edc10094e0b1da174843a1328fb48 761
 module meta meta.wasm sha256:7533f3c01970ee35a2b0ea6dbabae6e6e13048d2550d8319994f63bbfce05041 739 kind=0
 module value value.wasm sha256:0c32dab5d315f6b21dca53ec34efb57db1f1c3942910cdd5215faf3114b59534 395 kind=2
 module meta.1 meta.1.wasm sha256:704ed3939458c83766c6ed77b27b0541abe3807973cf84fcdb94e246cfda2c88 616 kind=0
-module fn fn.wasm sha256:65dd9399c69cd56488cf0fdf0fef671e9fad69094bf55e329da51305c35cb37b 4004 kind=1 arity=65
+module fn fn.wasm sha256:fcd4d1255dc7354f50ba432a9d2749388289d7f042b01cd61dae6370974651b8 4012 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/to-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -87,4 +87,4 @@ inline eve.flat.chunk/MetaVal--vs-new
 inline eve.flat.chunk/host-bytes?
 inline vs.interop/instance-of?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

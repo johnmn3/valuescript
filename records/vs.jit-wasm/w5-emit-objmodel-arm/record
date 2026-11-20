@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-objmodel-arm
 source src/vs/jit_wasm.vs
 span sha256:b187b1d16190a4457a331f9e4e8df1ec5d21495be1c3a80488c0b0d9a9e07350 11244
+order 840
 module fn fn.wasm sha256:0020337916a62fd14a69c5327574fe61cfbb39f6dd7f6d4392ed789073a51261 5873 kind=1
 leaf fn 0 "conj-slab-arm"
 leaf fn 1 "values-equal"
@@ -56,4 +57,4 @@ inline vs.jit-wasm/wu-fi-d2
 inline vs.jit-wasm/wu-fi-d3
 inline vs.jit-wasm/wu-fi-tr
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

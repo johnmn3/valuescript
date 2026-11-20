@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-check
 source src/vs/core.vs
 span sha256:aeb3ff1731c9211539ec3602415c94a3efb9c414aac820fcdeda9bbe7a39cf54 2131
+order 2197
 module fn fn.wasm sha256:549a9b4155f300de9d99b13e62a9c8e69e8445de8032e9a5dfa64e983fca877e 5694 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog--bit-and--2"
@@ -45,4 +46,4 @@ inline vs.core/prog-h-fmt-missing-width
 inline vs.core/prog-h-fmt-sp
 inline vs.core/prog-h-fmt-unknown
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

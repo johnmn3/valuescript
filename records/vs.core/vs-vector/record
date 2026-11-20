@@ -2,9 +2,10 @@ vs-record 1
 name vs.core/vs-vector
 source src/vs/core.vs
 span sha256:f7c2f1cec687344a78ba313e5238ead3b0aa75d8f9cfdad2ad2f3563619cc509 347
+order 13
 module fn fn.wasm sha256:c6461fade6ec8f0c98d532dabda0657d3b64b0d2a92efb40b9c8be033266ec49 1001 kind=1
 leaf fn 0 "vs.core/eve-vector-raw"
 leaf fn 1 "vs.core/conj-slab-arm"
 leaf fn 2 "vs.core/coll-vector-nonstorable"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

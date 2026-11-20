@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/set-disj-deep-one
 source src/vs/core.vs
 span sha256:40950180242c9b37d10de760a6bd7fabeb6ebc9aa1b398a17d53dddc3345e4ad 328
+order 16
 module fn fn.wasm sha256:65e198ae3ecc56408f873fb11f840626d06134dcb90ee3a7ba81f28952b9abb4 1280 kind=1
 leaf fn 0 "vs.core/__vs-setSeqArm"
 leaf fn 1 "alength"
@@ -12,4 +13,4 @@ leaf fn 5 "vs.core/rt-accpush"
 leaf fn 6 "vs.core/eve-hash-set-raw"
 leaf fn 7 "vs.core/conj-slab-arm"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

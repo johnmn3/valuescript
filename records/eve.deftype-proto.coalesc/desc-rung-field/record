@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.coalesc/desc-rung-field
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:0bac0adf2c47557e9dedb1b476cd6f63f4040aa269f7a71174217e630f787922 474
-module meta meta.wasm sha256:d883ec22bcc76a74f46b00f13b7fe9c753e62ce9f4a196aef926f3e8a781034b 1107 kind=0
+module meta meta.wasm sha256:16469cd87516362c2f9e3c48b650498c7bf22b8a9d0e6a62a2a326405e00bb6a 1184 kind=0
 module fn fn.wasm sha256:8f0176d56056ec0d36a0051e9adabc061f2112204391e3106946bbb129e815c0 4734 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.coalesc/desc-rung-field"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,11 +19,14 @@ leaf meta 11 "\x01region"
 leaf meta 12 "\x01dt-off"
 leaf meta 13 "\x01max-desc"
 leaf meta 14 "\x01idx"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 15 "\x02:tag"
+leaf meta 16 "\x01long"
+leaf meta 17 "zipmap"
+leaf meta 18 "with-meta"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.coalesc/DESC_LOCK_OWNER"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.deftype-proto.coalesc/DESC_STATUS"
@@ -49,4 +52,4 @@ leaf fn 21 "vs.core/num-ulong"
 leaf fn 22 "vs.core/num-zero?"
 inline eve.deftype-proto.coalesc/desc-load
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

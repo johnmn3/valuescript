@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/def-functypes
 source src/vs/jit/runtime_abi.vs
 span sha256:91ee94150e3b8076dfd58b2d0f22fc6399b0d339cba548caa07257920bb397e3 109
+order 58
 module fn fn.wasm sha256:c6fd876bc3525eee56da522dd0c3a4ccdfa545c30b09089fe74d2f5b873441b2 373 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

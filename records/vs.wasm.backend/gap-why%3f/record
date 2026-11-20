@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/gap-why?
 source src/vs/wasm/backend.vs
 span sha256:6b0d80c4944e614a18d493e5d5f9ec7f7d1e43d966c08b3381924aa1811120ba 190
+order 3
 module fn fn.wasm sha256:5df657420f8d99462e05ee8061588341c9bd8e6c3826328f3f54972c51f70381 697 kind=1
 leaf fn 0 "vs.wasm.backend/gap-why-mode"
 leaf fn 1 "lookup-value"
@@ -12,4 +13,4 @@ leaf fn 5 "System/getenv"
 leaf fn 6 "why"
 leaf fn 7 "reset!"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

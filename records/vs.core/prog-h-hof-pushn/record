@@ -2,8 +2,9 @@ vs-record 1
 name vs.core/prog-h-hof-pushn
 source src/vs/core.vs
 span sha256:407d11f940b88facfd75e7020a94b65385afb87290fe1bb0203fe9dbc948ed0e 217
+order 906
 module fn fn.wasm sha256:fe618100b202d3d8cf8ce2a60caeff9c9d25c20149e321477a9ec9ec9833ddd6 613 kind=1
 leaf fn 0 "vs.core/rt-hof-at"
 leaf fn 1 "vs.core/rt-accpush"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

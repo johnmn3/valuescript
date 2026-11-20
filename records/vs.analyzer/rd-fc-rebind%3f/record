@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/rd-fc-rebind?
 source src/vs/analyzer.vs
 span sha256:70bb1014742b77d2a69a5806acd88d1afd4717e52bddd1779cd4bf8216390b78 788
+order 531
 module fn fn.wasm sha256:8ae4022905c5a288bb20e109ff2dc8906fa74c3c862a694d18654a6d5c266d3e 2339 kind=1
 leaf fn 0 "vs.analyzer/rd-count"
 leaf fn 1 "vs.analyzer/rd-fc-rebind-kids?"
@@ -16,4 +17,4 @@ leaf fn 9 "vs.analyzer/f1-qname"
 leaf fn 10 "clojure.core/"
 leaf fn 11 "vs.analyzer/mx-macro-for-head"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

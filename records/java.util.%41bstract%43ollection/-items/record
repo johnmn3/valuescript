@@ -2,9 +2,9 @@ vs-record 1
 name java.util.AbstractCollection/-items
 source src/java/util/AbstractCollection.vs
 span sha256:8475a6b1a99617a4e8ebe59d06432ae5edce4dc0fede4a302097995e1c578b28 432
-order 1006893
-module fn fn.wasm sha256:96eb6f4af4dda52005d0d696a9dde15aed34a2ad69555c1f61c0d404167e4a08 2226 kind=1 arity=65
-module clo-dfe18ab48c3febed clo-dfe18ab48c3febed.wasm sha256:b8695b962e33e8da59005c116d27577be0ca4370a2453e68eb31d150ba5c09f9 3226 kind=1 cid=clo-dfe18ab48c3febed capc=0 argc=1 arity=65
+order 1006898
+module fn fn.wasm sha256:c03cf372ac4471602a40cd0957d2bccbc352ce033700c0001bddec2b09ffd9f6 2226 kind=1 arity=65
+module clo-dfe18ab48c3febed clo-dfe18ab48c3febed.wasm sha256:1be4300dca08b4ce4ce05bfe55eb0e8548264b717dc6230b0b1345617969038c 3226 kind=1 cid=clo-dfe18ab48c3febed capc=0 argc=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -52,4 +52,4 @@ leaf clo-dfe18ab48c3febed 20 "vec"
 leaf clo-dfe18ab48c3febed 21 "vector?"
 leaf clo-dfe18ab48c3febed 22 "seq"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,50 +1,9 @@
 vs-record 1
 name vs.core/prog--with-meta--2
 source src/vs/core.vs
-<<<<<<< HEAD
-span sha256:6ee7d7b3e81bed2e8edcbeeb2476e827a6a825ae2bbe610dd803827b75a07199 1576
-module fn fn.wasm sha256:4bf7ae7dc469e203d3d43a12803328628d793fee81e925906e6af4041b977b10 5048 kind=1
-module clo-148e03ad05ea9add clo-148e03ad05ea9add.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-148e03ad05ea9add capc=1 argc=0
-leaf fn 0 "vs.core/rt-kroot?"
-leaf fn 1 "vs.core/rt-transient?"
-leaf fn 2 "vs.core/rt-map-entry?"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "java.lang.NullPointerException"
-leaf fn 5 "vs.core/rt-nil"
-leaf fn 6 "vs.core/prog-h-throwable"
-leaf fn 7 "throw-error"
-leaf fn 8 "java.lang.ClassCastException"
-leaf fn 9 "class "
-leaf fn 10 "vs.core/prog-h-class-name"
-leaf fn 11 "vs.core/rt-scat"
-leaf fn 12 " cannot be cast to class clojure.lang.IObj"
-leaf fn 13 "vs.core/rt-root-with-meta"
-leaf fn 14 "vs.core/rt-sym?"
-leaf fn 15 "vs.core/prog--meta--1"
-leaf fn 16 "vs.core/rt-ident?"
-leaf fn 17 "vs.core/rt-sym-copy"
-leaf fn 18 "vs.core/rt-side-put!"
-leaf fn 19 "vs.core/rt-fn?"
-leaf fn 20 "vs.core/rt-mfn?"
-leaf fn 21 "vs.core/rt-fn-copy"
-leaf fn 22 "vs.core/rt-klist?"
-leaf fn 23 "vs.core/rt-seqview?"
-leaf fn 24 "vs.core/rt-lazy?"
-leaf fn 25 "vs.core/line-range?"
-leaf fn 26 "vs.core/prog--seq"
-leaf fn 27 "identity"
-leaf fn 28 "clo-148e03ad05ea9add"
-leaf fn 29 "vs.core/lazy-seq*"
-leaf fn 30 "vs.core/rt-accnew"
-leaf fn 31 "vs.core/rt-acc-cat"
-leaf fn 32 "vs.core/rt-seq-from-raw"
-leaf fn 33 "vs.core/rt-seq-from"
-leaf fn 34 "vs.core/rt-cons-mark!"
-leaf fn 35 "vs.core/line-view?"
-leaf fn 36 "vs.core/prog-h-tuple?"
-=======
-span sha256:9ac73933a4f530d94699b41b58b62773593b4034b9de9c9bb07d6cc924e8c2e8 1641
-module fn fn.wasm sha256:321c52dccfabf9c0738bf91955b38ab558646e3994463f905215911017aa13e9 4806 kind=1
+span sha256:d24f1606d2af343bd52a0e22b79be8dffe6f8837f462993e955426a3c6d241ff 1791
+order 1274
+module fn fn.wasm sha256:9843195552906ec7df2bcf11a166cf0a59c2130994a5603d2691edc7dc074150 5256 kind=1
 module clo-fbb94212e0b4d4c0 clo-fbb94212e0b4d4c0.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-fbb94212e0b4d4c0 capc=1 argc=0
 leaf fn 0 "clojure.lang.IObj"
 leaf fn 1 "withMeta"
@@ -74,27 +33,26 @@ leaf fn 24 "vs.core/rt-fn-copy"
 leaf fn 25 "vs.core/rt-klist?"
 leaf fn 26 "vs.core/rt-seqview?"
 leaf fn 27 "vs.core/rt-lazy?"
-leaf fn 28 "vs.core/prog--seq"
-leaf fn 29 "identity"
-leaf fn 30 "clo-fbb94212e0b4d4c0"
-leaf fn 31 "vs.core/lazy-seq*"
-leaf fn 32 "vs.core/rt-accnew"
-leaf fn 33 "vs.core/rt-acc-cat"
-leaf fn 34 "vs.core/rt-seq-from-raw"
-leaf fn 35 "vs.core/rt-seq-from"
-leaf fn 36 "vs.core/rt-cons-mark!"
->>>>>>> origin/main
-leaf fn 37 "vs.core/rt-kvec?"
-leaf fn 38 "vs.core/rt-vecform?"
-leaf fn 39 "vs.core/rt-acc?"
-leaf fn 40 "vs.core/prog--vec--1"
-<<<<<<< HEAD
-leaf fn 41 "vs.core/flat-map?"
-leaf fn 42 "vs.core/flat-map->map"
-leaf fn 43 "vs.core/prog--with-meta--2"
-=======
-leaf fn 41 "vs.core/rt-call2"
->>>>>>> origin/main
+leaf fn 28 "vs.core/line-range?"
+leaf fn 29 "vs.core/prog--seq"
+leaf fn 30 "identity"
+leaf fn 31 "clo-fbb94212e0b4d4c0"
+leaf fn 32 "vs.core/lazy-seq*"
+leaf fn 33 "vs.core/rt-accnew"
+leaf fn 34 "vs.core/rt-acc-cat"
+leaf fn 35 "vs.core/rt-seq-from-raw"
+leaf fn 36 "vs.core/rt-seq-from"
+leaf fn 37 "vs.core/rt-cons-mark!"
+leaf fn 38 "vs.core/line-view?"
+leaf fn 39 "vs.core/prog-h-tuple?"
+leaf fn 40 "vs.core/rt-kvec?"
+leaf fn 41 "vs.core/rt-vecform?"
+leaf fn 42 "vs.core/rt-acc?"
+leaf fn 43 "vs.core/prog--vec--1"
+leaf fn 44 "vs.core/flat-map?"
+leaf fn 45 "vs.core/flat-map->map"
+leaf fn 46 "vs.core/prog--with-meta--2"
+leaf fn 47 "vs.core/rt-call2"
 inline vs.core/prog-h-meta-cce
 inline vs.core/prog-h-meta-list
 inline vs.core/prog-h-meta-same?
@@ -102,8 +60,4 @@ inline vs.core/prog-h-meta-side
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-vec?
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

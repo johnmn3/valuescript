@@ -1,14 +1,15 @@
 ==
 clojure.core/aget
 clojure.core/alength
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.deftype-proto.alloc/bytes-i32
 eve.host/aget
 eve.host/alength
 eve.host/long
 eve.mem/-plain-load-i32
 eve.mem/-plain-load-u8
-list
 nil?
 vs.core/num-add
 vs.core/num-band

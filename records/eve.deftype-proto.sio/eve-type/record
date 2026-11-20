@@ -3,7 +3,7 @@ name eve.deftype-proto.sio/eve-type
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:e8bfb4b0126e655790e61f978bdcda02ce15955439c781aeded3add10e0ff0be 6788
 module meta meta.wasm sha256:3bbaf35e7861b47a34df53fbcde8595076c40ab12303a3565d6813df2a850b1c 1440 kind=0
-module fn fn.wasm sha256:50b2c9febae608b2204032762df0e66869bc0f8ce309816399458fe552e94ae6 6479 kind=1 arity=66
+module fn fn.wasm sha256:386386d8891ec47f8d00ee716b33837c65b8060d0cb7cace7f491907dec9c2a8 6479 kind=1 arity=66
 module clo-1051368fd94bde7f clo-1051368fd94bde7f.wasm sha256:db3bba53cf0fa870f4003adf4ed0288db5bcc5385201771befdaf7a3c7410b22 1029 kind=1 cid=clo-1051368fd94bde7f capc=0 argc=1 arity=65
 module clo-01f6703d2501a692 clo-01f6703d2501a692.wasm sha256:6f189b9a31cdcf8b71e8fd21d6372be2f3cf134ee16540a1e69ddbe4081a8e61 1212 kind=1 cid=clo-01f6703d2501a692 capc=0 argc=1 arity=65
 module clo-9e23204a3001c41c clo-9e23204a3001c41c.wasm sha256:4ee7f373218e1810e5674a1ff6aaf563c0d011a519b2b9406e0352580e85cd94 498 kind=1 cid=clo-9e23204a3001c41c capc=1 argc=1 arity=66
@@ -152,8 +152,8 @@ leaf fn 104 "clo-f1df9736a83fcbb2"
 leaf fn 105 "map-indexed"
 leaf fn 106 "__from-header"
 leaf fn 107 "symbol"
-leaf fn 108 "\x01sio__69__auto__"
-leaf fn 109 "\x01header-off__70__auto__"
+leaf fn 108 "\x01sio__71__auto__"
+leaf fn 109 "\x01header-off__72__auto__"
 leaf fn 110 "\x01eve.deftype-proto.serialize\x00register-deftype-constructor!"
 leaf fn 111 "-offset"
 leaf fn 112 "\x01inst"
@@ -185,4 +185,4 @@ leaf clo-9e23204a3001c41c 1 "meta"
 leaf clo-9e23204a3001c41c 2 "with-meta"
 inline eve.deftype-proto/parse-protocol-impls
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

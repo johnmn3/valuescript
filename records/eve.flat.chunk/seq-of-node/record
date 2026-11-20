@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/seq-of-node
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:6d8c1db9b293823590d772d44172200607b55ef7218e1780aaa661dca630bae5 488
-module meta meta.wasm sha256:bf1829c7cc987c1286c26b338b9b324cb1c569221faffaa69af668162fe8f02f 1124 kind=0
-module fn fn.wasm sha256:a63f6281fbde5f8afc391ad2ffd8d3862e7e167a387a2bae11f6d5da49472a8b 3177 kind=1 arity=66
+module meta meta.wasm sha256:da6a5039a18f8c09e774d09619bf4fb9112d31b075f0c707e4ff7c1e904eb137 1251 kind=0
+module fn fn.wasm sha256:a53055b2026b3eec505143bbb550e0734685410d92be0da259087f9ead68d752 3850 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/seq-of-node"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,21 +16,25 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "A lazy seq of read-value over the sequential node at off, or nil\x0a   when the node is empty. The outer seq matters on ClojureScript:\x0a   cljs.core/seq returns an ISeqable's -seq verbatim, so a raw\x0a   (map ...) \xe2\x80\x94 an empty LazySeq object, not nil \xe2\x80\x94 would walk one\x0a   phantom nil through map/reduce. (On the JVM, LazySeq.seq()\x0a   normalizes this itself.)"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x02:private"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Ctx"
 leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01off"
+leaf meta 17 "\x01long"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "identity"
 leaf fn 1 "vs.core/num-long"
-leaf fn 2 "\x02:vs-lay--1075100881"
+leaf fn 2 "\x02:vs-lay--1363630886"
 leaf fn 3 "vs.core/rt-slot-ref"
 leaf fn 4 "\x02:b"
 leaf fn 5 "vs.core/rt-field"
-leaf fn 6 "vs.core/num-int"
-leaf fn 7 "aget"
-leaf fn 8 "vs.core/num-band"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-int"
+leaf fn 8 "aget"
 leaf fn 9 "vs.core/num-ulong"
 leaf fn 10 "=="
 leaf fn 11 "vs.core/num-inc"
@@ -62,4 +66,4 @@ leaf fn 36 "map"
 leaf fn 37 "seq"
 inline eve.flat.chunk/elem-count
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

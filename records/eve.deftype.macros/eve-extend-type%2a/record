@@ -3,7 +3,7 @@ name eve.deftype.macros/eve-extend-type*
 source vendor/eve/src/eve/deftype/macros.cljc
 span sha256:f32f88d9da5a5e4f2b5cb3d9d4e0cead6c8747678c86fcc88eaad715c4b2b621 1028
 module meta meta.wasm sha256:2557e9638bab2b27bf1ede7d8cc4a7d377b2b371a862269a156b2dfb0cf32d0b 1048 kind=0
-module fn fn.wasm sha256:60f148bcba4509da064207b4c978252c50559fc9916d1522e79af7a04a11a906 2575 kind=1 arity=67
+module fn fn.wasm sha256:2945ccd7f0354628a8f18ef61257ee07373fe166f0c2f6d780fc07d366672358 2575 kind=1 arity=67
 module clo-27a444b9eebe8b50 clo-27a444b9eebe8b50.wasm sha256:dfc301eb47cb8429f62ef000ba6e9be63151ce68b0abc50675493882953eb457 454 kind=1 cid=clo-27a444b9eebe8b50 capc=0 argc=1 arity=65
 leaf meta 0 "eve.deftype.macros/eve-extend-type*"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -66,4 +66,4 @@ inline eve.deftype-proto/parse-protocol-impls
 inline eve.deftype.registry/lookup-type
 inline eve.types/extend-eve-type
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

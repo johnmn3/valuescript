@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-map-conj-seq
 source src/vs/core.vs
-span sha256:4d4f3b836d985dfa951fc62e4146cdb0b2bf3acbd13ef12675b30ac28b3f6a27 474
-module fn fn.wasm sha256:e477d925b7b915bf8a0ed74ece49b2fdf005e29caa3ec9fd4b5e3778adc8746e 1196 kind=1
+span sha256:d2848f710a0b9cf176f341b69c6524b6af48a152f6df979d2d86fda63ba7349a 539
+order 2160
+module fn fn.wasm sha256:2089317d6af516835d57c123973843873074a1817e2d60fa3d441e98e08a63d2 1306 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--first"
@@ -20,4 +21,4 @@ leaf fn 13 " cannot be cast to class java.util.Map$Entry"
 leaf fn 14 "vs.core/prog-h-throwable"
 leaf fn 15 "throw-error"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

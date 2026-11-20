@@ -3,32 +3,6 @@ vs-pos 1 relative
 327 2 2 3 4 99
 342 2 2 34 2 77
 349 2 2 60 2 76 vs.wasm.backend/int-form
-376 2 -12 33 -12 77
-386 2 -10 9 -10 72 and
-404 2 -13 74 -13 94
-416 2 -13 9 -13 26
-428 2 -13 74 -13 94
-429 2 -27 35 -27 62
-456 2 -10 9 -10 72 and
-457 2 -12 33 -12 77
-458 2 2 60 2 76 vs.wasm.backend/int-form
-544 2 -16 10 -16 34
-587 2 -11 27 -11 52
-592 2 -11 9 -11 26
-599 2 -16 10 -16 34
-615 2 2 60 2 76 vs.wasm.backend/int-form
-618 2 -12 9 -12 26
-625 2 -12 27 -12 78 vs.wasm.backend/lsym
-630 2 2 60 2 76 vs.wasm.backend/int-form
-657 2 -25 35 -25 64 vs.wasm.backend/d-rung-count
-670 2 2 60 2 76 vs.wasm.backend/int-form
-700 2 -13 64 -13 95 vs.wasm.backend/int-form
-725 2 2 60 2 76 vs.wasm.backend/int-form
-731 2 -15 14 -15 35
-736 2 -13 27 -13 96
-743 2 -5 9 -5 26
-746 2 -15 14 -15 35
-759 2 2 60 2 76 vs.wasm.backend/int-form
 770 2 2 34 2 77
 777 2 3 17 3 57
 791 2 4 17 4 98

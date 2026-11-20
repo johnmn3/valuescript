@@ -3,7 +3,7 @@ name eve.net.portable-crypto/hmac-sha256
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:913068137cb8bc7e27dc973cd9c9ac5d6dc3d1251499b25136d64dc6c7eff412 298
 module meta meta.wasm sha256:5c4e714af0ea48a86911ed690a6873e20da3e47b2608e587a122583350a3ec20 762 kind=0
-module fn fn.wasm sha256:dc6ee7223a3c102b58ebb8d8caaa6ece4a1050a6a66a2f44afb17e809538b4ec 779 kind=1 arity=66
+module fn fn.wasm sha256:4796126dc5967981f3d93b26faecf6072dc68331c3adfe56daa316747fbf39cf 997 kind=1 arity=66
 leaf meta 0 "eve.net.portable-crypto/hmac-sha256"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,8 +23,8 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "vs.core/char-count"
-leaf fn 2 "vs.core/num-gt"
-leaf fn 3 "eve.net.sha256/sha256"
+leaf fn 2 "eve.net.sha256/sha256"
+leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-sub"
 leaf fn 5 "repeat"
 leaf fn 6 "into"
@@ -33,4 +33,4 @@ leaf fn 8 "mapv"
 leaf fn 9 "clo-5ebd9c4f828f43f0"
 inline eve.net.portable-crypto/sha256
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

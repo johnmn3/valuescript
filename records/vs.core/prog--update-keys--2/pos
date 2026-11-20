@@ -4,8 +4,4 @@ vs-pos 1 relative
 372 2 2 86 2 95
 379 2 2 21 2 98
 388 2 2 3 2 101 vs.core/prog-h-keep-meta
-390 2 -9 9 -9 39 vs.core/prog-h-worker-handle?
-399 2 2 3 2 101 vs.core/prog-h-keep-meta
-401 2 -18 3 -6 89
-490 2 2 3 2 101 vs.core/prog-h-keep-meta
 507 0 0 0 0 0

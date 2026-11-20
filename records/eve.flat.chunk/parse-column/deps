@@ -1,5 +1,7 @@
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 eve.flat-io/i64
 eve.flat-io/u32
 eve.flat-io/u8
@@ -7,7 +9,6 @@ eve.flat-io/varint
 eve.flat.chunk/off-at
 ex-info
 get
-list
 vs.core/num-add
 vs.core/num-band
 vs.core/num-bnot

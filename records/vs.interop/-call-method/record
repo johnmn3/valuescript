@@ -3,7 +3,7 @@ name vs.interop/-call-method
 source src/vs/interop.vs
 span sha256:cbab9157f9e8d07a36009f0513c63992d88d963a78147f2d4606896f3c57c62e 684
 order 1000206
-module fn fn.wasm sha256:65c9efb3c6ab39975b3100abb515967eb35c0e88cb86e5aca7b95a40106ef233 1811 kind=1 arity=70
+module fn fn.wasm sha256:5860cc0c270f7dd5a480ca6c82645573e12f59cb78221fcc83dbac9e5753186d 1811 kind=1 arity=70
 leaf fn 0 "count"
 leaf fn 1 "identity"
 leaf fn 2 "vs.interop/-arity-ok"
@@ -34,4 +34,4 @@ leaf fn 26 "No matching method "
 leaf fn 27 " found taking "
 leaf fn 28 " args for class "
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

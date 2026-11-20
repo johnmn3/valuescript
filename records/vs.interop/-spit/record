@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-spit
 source src/vs/interop.vs
 span sha256:15a94ea94ad20ff3faf14d54b6703b8819525f5692f1e8ab757b6bc3d9008d72 386
-order 1006680
+order 1006684
 module fn fn.wasm sha256:2c093f7ff2cfaf5d8a71a45f2d0341a913fa7522ad477805092afdfce5f5e722 367 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:6966d6f66315a56cb853ac18ac5ff0c401dc9fb5b16625e93f5fe0f3c80428c2 902 kind=1 arity=67
 leaf fn 0 "vs.interop/-spit"
@@ -23,4 +23,4 @@ leaf fn.1 13 "\x02:cause"
 leaf fn.1 14 "vs.core/rt-kvmap-own"
 leaf fn.1 15 "throw-error"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

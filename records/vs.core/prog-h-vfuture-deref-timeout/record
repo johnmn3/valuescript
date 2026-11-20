@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog-h-vfuture-deref-timeout
 source src/vs/core.vs
 span sha256:22baf8c6a9eb48877bb797e0e09d81519e9f1e805ce3f2ea9aaff5c399036729 1451
-module fn fn.wasm sha256:0474b1ad09230eb9ccd8e2807d33ae426478dc4112d60c9b8b7febb4c44bff1b 4385 kind=1
+order 1379
+module fn fn.wasm sha256:f9a912e203714fd36ef89d175fca38e0896838d64b7dbff592cf56de875d03e5 2978 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -12,39 +13,28 @@ leaf fn 5 "java.util.concurrent.FutureTask"
 leaf fn 6 "values-equal"
 leaf fn 7 "\x02:slot"
 leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "\x02:cell"
-leaf fn 10 "vs.core/rt-atom-peek"
-leaf fn 11 "vs.core/rt-seqat"
-leaf fn 12 "java.util.concurrent.ExecutionException"
-leaf fn 13 "vs.core/prog-h-exc-tostring"
-leaf fn 14 "vs.core/prog-h-throwable"
-leaf fn 15 "\x02:cause"
-leaf fn 16 "vs.core/rt-passoc"
-leaf fn 17 "throw-error"
-leaf fn 18 "java.util.concurrent.CancellationException"
-leaf fn 19 "future was cancelled"
-leaf fn 20 "java.lang.IllegalStateException"
-leaf fn 21 "deref: the future is still pending"
-leaf fn 22 "\x02:thunk"
-leaf fn 23 "vs.core/rt-nano-time"
-leaf fn 24 "vs.core/rt-num"
-leaf fn 25 "vs.core/prog-h-vfuture-force"
-leaf fn 26 "vs.core/prog-h-vfuture-slot-poll"
-leaf fn 27 "vs.core/prog-h-vfuture-deref-slot"
-leaf fn 28 "vs.core/rt-num?"
-leaf fn 29 "vs.core/rt-trunc"
-leaf fn 30 "java.lang.ClassCastException"
-leaf fn 31 "deref: ms must be a number"
-leaf fn 32 "vs.core/prog-h-vfuture-slot-await"
-leaf fn 33 "vs.core/prog-h-promise?"
-leaf fn 34 "vs.core/prog-h-promise-val"
-leaf fn 35 "vs.core/prog-h-future-deref"
+leaf fn 9 "vs.core/prog-h-vfuture-status"
+leaf fn 10 "vs.core/prog-h-vfuture-read"
+leaf fn 11 "\x02:thunk"
+leaf fn 12 "vs.core/rt-nano-time"
+leaf fn 13 "vs.core/rt-num"
+leaf fn 14 "vs.core/prog-h-vfuture-force"
+leaf fn 15 "vs.core/prog-h-vfuture-slot-poll"
+leaf fn 16 "vs.core/prog-h-vfuture-deref-slot"
+leaf fn 17 "vs.core/rt-num?"
+leaf fn 18 "vs.core/rt-trunc"
+leaf fn 19 "java.lang.ClassCastException"
+leaf fn 20 "deref: ms must be a number"
+leaf fn 21 "vs.core/prog-h-throwable"
+leaf fn 22 "throw-error"
+leaf fn 23 "vs.core/prog-h-vfuture-slot-await"
+leaf fn 24 "vs.core/prog-h-promise?"
+leaf fn 25 "vs.core/prog-h-promise-val"
+leaf fn 26 "vs.core/prog-h-future-deref"
 inline vs.core/prog-h-await-timeout-ms
 inline vs.core/prog-h-slot-settled?
-inline vs.core/prog-h-vfuture-read
 inline vs.core/prog-h-vfuture-slot
-inline vs.core/prog-h-vfuture-status
 inline vs.core/prog-h-vfuture-thunk
 inline vs.core/prog-h-vfuture?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

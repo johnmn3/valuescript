@@ -3,7 +3,7 @@ name eve.atom/mmap-swap!
 source vendor/eve/src/eve/atom.cljc
 span sha256:5bf6fdf5bd27743ed1b3aad7867163184d001d75421f3ccd9ccc0b2a8dda77df 1321
 module meta meta.wasm sha256:b47b244a5bbc7e28a7a3d3244e2b48f049c17a53a943ad0fb961709228fd2f51 1133 kind=0
-module fn fn.wasm sha256:4adc992572e2f056c4c1713d1e7b3178e98db27d8ea4a9e823d4a07553bbcabc 3358 kind=1 arity=68
+module fn fn.wasm sha256:5ca6820c86f707a800b57a312402af0022733635f508be79236ae66d49da7d0c 3551 kind=1 arity=68
 leaf meta 0 "eve.atom/mmap-swap!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,19 +50,18 @@ leaf fn 22 "vs.core/num-not-equals"
 leaf fn 23 "eve.atom/notify-watchers!"
 leaf fn 24 "\x02:retry"
 leaf fn 25 "vs.core/num-sub"
-leaf fn 26 "vs.core/num-min"
-leaf fn 27 "vs.core/num-shl"
-leaf fn 28 "eve.atom/BACKOFF_CAP_MS"
-leaf fn 29 "rand-int"
-leaf fn 30 "vs.core/num-inc"
-leaf fn 31 "Thread/sleep"
-leaf fn 32 "java.lang.IllegalArgumentException"
-leaf fn 33 "No matching clause: "
-leaf fn 34 "cons"
-leaf fn 35 "seq-rest"
-leaf fn 36 "vs.interop/java-str"
-leaf fn 37 "vs.core/prog-h-throwable"
+leaf fn 26 "eve.atom/BACKOFF_CAP_MS"
+leaf fn 27 "vs.core/num-min"
+leaf fn 28 "rand-int"
+leaf fn 29 "vs.core/num-inc"
+leaf fn 30 "Thread/sleep"
+leaf fn 31 "java.lang.IllegalArgumentException"
+leaf fn 32 "No matching clause: "
+leaf fn 33 "cons"
+leaf fn 34 "seq-rest"
+leaf fn 35 "vs.interop/java-str"
+leaf fn 36 "vs.core/prog-h-throwable"
 inline eve.atom/cas-backoff!
 inline eve.deftype-proto.data/atom-slot-offset
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

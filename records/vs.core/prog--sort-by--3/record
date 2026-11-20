@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog--sort-by--3
 source src/vs/core.vs
 span sha256:d1b74ddd6b83445448f64a739f2397dabb28f1cd230d3ac9d1baeca074555213 98
+order 2007
 module fn fn.wasm sha256:ee3e43dcf43bac5bfdd862cb259cf25271917d8935960bf85580a83e6f3d3b34 451 kind=1
 module clo-c665972a22f05503 clo-c665972a22f05503.wasm sha256:0e1ed77cb2b5d36ad39e1a09be9b43f68a6843463dfd14c492066b477b79611b 350 kind=1 cid=clo-c665972a22f05503 capc=3 argc=0
 leaf fn 0 "clo-c665972a22f05503"
@@ -9,8 +10,4 @@ leaf fn 1 "clojure.lang.ArraySeq"
 leaf fn 2 "vs.core/lazy-seq-named"
 leaf clo-c665972a22f05503 0 "vs.core/rt-sort"
 layout none
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

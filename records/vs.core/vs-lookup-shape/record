@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/vs-lookup-shape
 source src/vs/core.vs
 span sha256:b89d39a6dca56ae5ce3ed5079238e96b57b99e71755e770cdd1fca78e0fe0127 97
+order 143
 module fn fn.wasm sha256:4d6fc14ec02db8bbc1daa1c75773fc64af203afa4a95b8ceaec1514c297fc14a 351 kind=1
 leaf fn 0 "vs.core/lookup-shape"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

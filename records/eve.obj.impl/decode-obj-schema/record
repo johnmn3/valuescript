@@ -2,9 +2,9 @@ vs-record 1
 name eve.obj.impl/decode-obj-schema
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:b0cb6ab4a2d455113ff98022c71f736e340c971bde7baeb7f2caca4a29550546 452
-module meta meta.wasm sha256:f5e41f1800eaccea00484aa6868c1e4f5f9fe03ea89bac80a12e34989d3f7c93 800 kind=0
+module meta meta.wasm sha256:dbd25ec95ae21874f10c7a1232f96f3a2e0d603028e0853459fcb8e80b746e3f 878 kind=0
 module fn fn.wasm sha256:7b09984efc77aa1adbc60746c008d9adbcc7c7ca0aaadfabd91abac04e261dd8 2979 kind=1 arity=65
-module clo-9c5185d05fd20cc8 clo-9c5185d05fd20cc8.wasm sha256:97e5e24b66e284ee562f856fd7c3ae06bc1171ea5f9b59ff4d032be425477c8b 523 kind=1 cid=clo-9c5185d05fd20cc8 capc=1 argc=1 arity=66
+module clo-9c5185d05fd20cc8 clo-9c5185d05fd20cc8.wasm sha256:a1d00acad42a6eb80954505fa7ed3346367a2eea3c5364977daffe3874e4e1b5 728 kind=1 cid=clo-9c5185d05fd20cc8 capc=1 argc=1 arity=66
 leaf meta 0 "eve.obj.impl/decode-obj-schema"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,14 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The field map the schema bytes bs encode."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x02:private"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-9c5185d05fd20cc8"
 leaf fn 1 "vs.core/rt-kvmap-own"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -59,8 +62,8 @@ leaf fn 33 "throw-error"
 leaf fn 34 "assoc"
 leaf clo-9c5185d05fd20cc8 0 "aget"
 leaf clo-9c5185d05fd20cc8 1 "vs.core/num-long"
-leaf clo-9c5185d05fd20cc8 2 "vs.core/num-band"
+leaf clo-9c5185d05fd20cc8 2 "vs.core/rt-lng-bits"
 inline eve.encoding/utf8-string
 inline eve.obj.impl/obj-code->type-kw
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

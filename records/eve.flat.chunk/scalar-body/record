@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/scalar-body
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a211a8f33e416604e7b52c6fb513dcb707401a5c3ed3ce95ba90d5e10df5c74b 1160
-module meta meta.wasm sha256:9c0e29658c755ff3a2ee44cc17aa47094c14712dca8fe2b541d8d0de557d00f9 1096 kind=0
-module fn fn.wasm sha256:153a139203e477b8e1d0037b8fe38500641803cbe492b77f8b51dd07b3c434c3 6225 kind=1 arity=65
+module meta meta.wasm sha256:6f43433e13bd798561cddaec8721c589afad237877372f8b9b09c74be8152ed2 1175 kind=0
+module fn fn.wasm sha256:4b00d4b75938a930e3a4dc001e8982d8ebb5e1a309bc49d6cb27712dd31fa628 8303 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/scalar-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,13 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "x's Eve bytes without the magic prefix; nil is the single byte 0x00,\x0a   a host byte array the 0x28 node of \xc2\xa73. A reference (tag 0x15) is\x0a   refused. The bytes are the host codec's flat element\x0a   (flat-bytes-of-plain: value->eve-bytes, or on ClojureScript the JS\x0a   codec's serialize-flat-element \xe2\x80\x94 the same bytes on every host), so\x0a   scalar identity is Eve's existing cross-host contract."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "byte-array"
 leaf fn 1 "[B"
 leaf fn 2 "vs.interop/for-name"
@@ -53,21 +56,20 @@ leaf fn 29 "vs.core/num-gt"
 leaf fn 30 "vs.core/num-int"
 leaf fn 31 "aget"
 leaf fn 32 "vs.core/num-long"
-leaf fn 33 "vs.core/num-band"
-leaf fn 34 "=="
-leaf fn 35 "flat chunk: a value held by reference cannot be packed"
-leaf fn 36 "\x02:type"
-leaf fn 37 "\x02:eve.flat.chunk/unwritable"
-leaf fn 38 "\x02:value"
-leaf fn 39 "vs.core/rt-kvmap-own"
-leaf fn 40 "ex-info"
-leaf fn 41 "throw-error"
-leaf fn 42 "vs.core/num-sub"
-leaf fn 43 "vs.core/num-lt"
-leaf fn 44 "vs.core/num-add"
-leaf fn 45 "aset"
-leaf fn 46 "vs.core/num-inc"
-leaf fn 47 "vs.core/rt-drop-own"
+leaf fn 33 "=="
+leaf fn 34 "flat chunk: a value held by reference cannot be packed"
+leaf fn 35 "\x02:type"
+leaf fn 36 "\x02:eve.flat.chunk/unwritable"
+leaf fn 37 "\x02:value"
+leaf fn 38 "vs.core/rt-kvmap-own"
+leaf fn 39 "ex-info"
+leaf fn 40 "throw-error"
+leaf fn 41 "vs.core/num-sub"
+leaf fn 42 "vs.core/num-lt"
+leaf fn 43 "vs.core/num-add"
+leaf fn 44 "aset"
+leaf fn 45 "vs.core/num-inc"
+leaf fn 46 "vs.core/rt-drop-own"
 inline eve.encoding/make-bytes
 inline eve.flat-io/buf-bytes
 inline eve.flat-io/buf-chunk
@@ -80,4 +82,4 @@ inline eve.flat.chunk/bytes-range
 inline eve.flat.chunk/flat-bytes-of-plain
 inline eve.flat.chunk/host-bytes?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

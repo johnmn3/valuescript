@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-str-run
 source src/vs/jit_wasm.vs
 span sha256:f937d4ac7ed33aa929c19dccb714162bd1b12755dd94070b7ebac4599dbedf4e 229
+order 784
 module fn fn.wasm sha256:9c42fd55f9284b3e3c76e7c3d7ec6b3daf41fb63547888a2d69219ca622597e8 595 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -9,4 +10,4 @@ leaf fn 2 "vs.jit-wasm/w6-emit-host-operand-c"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w6-emit-host-operand
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

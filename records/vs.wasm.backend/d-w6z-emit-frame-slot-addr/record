@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-w6z-emit-frame-slot-addr
 source src/vs/wasm/backend.vs
 span sha256:15a39acf5f89ef919fa77e465c8067ada3f3ad97e7dff2dd59f4cf7451548665 760
+order 258
 module fn fn.wasm sha256:043fedbc0109af3c4a44e66aa50de910dd513dd227ea1d07e9d0b9328abd0789 1621 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
@@ -22,4 +23,4 @@ leaf fn 15 "\x01wasm\x00+"
 leaf fn 16 "\x01wasm\x00shl"
 inline vs.wasm.backend/d-w6-emit-host-operand-unboxed
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

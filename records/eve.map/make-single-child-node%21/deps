@@ -1,4 +1,6 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.host/long
 eve.map/NODE_HEADER_SIZE
 eve.map/NODE_TYPE_BITMAP
@@ -6,7 +8,6 @@ eve.slab-io/alloc!
 eve.slab-io/write-i32!
 eve.slab-io/write-u16!
 eve.slab-io/write-u8!
-list
 vs.core/num-add
 vs.core/num-long
 vs.core/prog-h-def-meta!

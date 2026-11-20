@@ -3,7 +3,7 @@ name clo-b1b9ed981e1c9645
 source src/java/util/AbstractMap.vs
 span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
 order 8
-module clo-b1b9ed981e1c9645 clo-b1b9ed981e1c9645.wasm sha256:6b8c7ff325bf6ff1d3ddd8f7cc64445cae642d130a7a79f5ece5b21644746965 2444 kind=1 cid=clo-b1b9ed981e1c9645 capc=0 argc=2 arity=66
+module clo-b1b9ed981e1c9645 clo-b1b9ed981e1c9645.wasm sha256:12211b9af39eb131f627ddac07a1be26ef5eee98260015cddf8a137835f15f40 2444 kind=1 cid=clo-b1b9ed981e1c9645 capc=0 argc=2 arity=66
 leaf clo-b1b9ed981e1c9645 0 "map?"
 leaf clo-b1b9ed981e1c9645 1 "\x02:vs-type"
 leaf clo-b1b9ed981e1c9645 2 "get"
@@ -35,4 +35,4 @@ leaf clo-b1b9ed981e1c9645 27 "second"
 leaf clo-b1b9ed981e1c9645 28 "java.util.AbstractMap/-put!"
 leaf clo-b1b9ed981e1c9645 29 "next"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

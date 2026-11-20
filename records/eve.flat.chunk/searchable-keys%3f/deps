@@ -1,7 +1,9 @@
 ==
 assoc
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 deref
 eve.flat-io/u8
 eve.flat.chunk/col-parts
@@ -11,7 +13,6 @@ eve.flat.chunk/tag-at
 eve.flat.chunk/width-of
 get
 identical?
-list
 nil?
 not
 vs.core/num-add

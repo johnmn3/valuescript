@@ -1,20 +1,22 @@
 vs-record 1
 name vs.jit-wasm/-wuni-param-env-build
 source src/vs/jit_wasm.vs
-span sha256:fcc2dfaf18a3741c97faf97ebf8a831cf01177b84b0a0d2dfc964a2ade0bcb2e 1148
-module fn fn.wasm sha256:b855aa7926d40575d066e53e590772613982e4260093fe5679b3258c4345ae4d 1045 kind=1
+span sha256:6ed669180251c03d90e1454f17158518a847c759cb59de55ef09f729ec79f71b 1265
+order 853
+module fn fn.wasm sha256:790387d9f0a1077baabe8867e66ebcc7159efef4e1a716a5e493ad4aa1e0d946 1084 kind=1
 leaf fn 0 "vs.jit-wasm/whost-param-env"
-leaf fn 1 "vs.jit-wasm/w5-env-put"
-leaf fn 2 "vs.jit-wasm/body-uses-self-slot"
-leaf fn 3 "selfSlot"
-leaf fn 4 "vs.jit-wasm/ir-get"
-leaf fn 5 "body"
-leaf fn 6 "vs.jit-wasm/w5-demote-env"
-leaf fn 7 "vs.jit-wasm/w5-guard-install"
+leaf fn 1 "vs.jit-wasm/w5-rng-door-env"
+leaf fn 2 "vs.jit-wasm/w5-env-put"
+leaf fn 3 "vs.jit-wasm/body-uses-self-slot"
+leaf fn 4 "selfSlot"
+leaf fn 5 "vs.jit-wasm/ir-get"
+leaf fn 6 "body"
+leaf fn 7 "vs.jit-wasm/w5-demote-env"
+leaf fn 8 "vs.jit-wasm/w5-guard-install"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/ir-self-slot
 inline vs.jit-wasm/w5-rung-env
 inline vs.jit-wasm/w5-uni-sentinel
 inline vs.jit-wasm/w6-mt-host
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

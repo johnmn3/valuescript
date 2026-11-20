@@ -23,6 +23,6 @@ vs-pos 1 relative
 898 2 8 9 11 27
 920 2 7 7 11 28 when
 934 2 6 5 11 29
-935 2 5 3 12 49
+935 2 -13 9 -13 19
 936 2 12 5 12 48 vs.wasm.encode/fall-through-type
 1357 0 0 0 0 0

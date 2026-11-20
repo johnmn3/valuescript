@@ -2,10 +2,10 @@ vs-record 1
 name clo-8b73388c185cb022
 source vendor/eve/src/eve/array.cljc
 span sha256:e6afd189eaac880f7bc04960fd8bc2e46142ad84db40b1b787b2f45e43878714 187
-order 1011204
+order 1011217
 module clo-8b73388c185cb022 clo-8b73388c185cb022.wasm sha256:a7358991f23a3a9054e0d93aee9008cfe784e2775f309fb8bfeeac7713b74b05 421 kind=1 cid=clo-8b73388c185cb022 capc=1 argc=1 arity=66
 leaf clo-8b73388c185cb022 0 "eve.array/IEveArray--vs-t--aget"
 leaf clo-8b73388c185cb022 1 "lookup-value"
 leaf clo-8b73388c185cb022 2 "vs.core/rt-ptab-call2"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -3,7 +3,7 @@ name eve.vec/pop-tail
 source vendor/eve/src/eve/vec.cljc
 span sha256:87ae657c1b0b60aaa8bbdf290d6afb20103c36c50fb773e3f6a1f440b7e83f6f 1132
 module meta meta.wasm sha256:7daa4e576bc3bef0e264e78e1b67dc9fc5cbe86f9c1fe075eb1a5a23d679eb75 1252 kind=0
-module fn fn.wasm sha256:dd455ddf64c9f62c7df8b2940f9ee09b681869a578fc941ac324b24f3e860bee 8952 kind=1 arity=68
+module fn fn.wasm sha256:833dfe4f0727eafbaed8ed66eece227e6ffcbc11ecbb393a3e052557a2084659 10506 kind=1 arity=68
 leaf meta 0 "eve.vec/pop-tail"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,8 +24,8 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/num-sub"
-leaf fn 1 "vs.core/num-ushr"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "eve.vec/MASK"
 leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/num-band"
@@ -47,7 +47,7 @@ leaf fn 19 "mmap/i32"
 leaf fn 20 "nth"
 leaf fn 21 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 22 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 23 "vs.core/rt-lng-bits"
+leaf fn 23 "vs.core/num-ushr"
 leaf fn 24 "mmap/copy!"
 leaf fn 25 "eve.deftype-proto.alloc/-sio-copy-block!"
 leaf fn 26 "vs.core/num-uint"
@@ -58,4 +58,4 @@ inline eve.vec/clone-node!
 inline eve.vec/node-get
 inline eve.vec/node-set!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

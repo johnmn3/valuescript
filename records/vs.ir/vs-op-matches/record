@@ -2,8 +2,9 @@ vs-record 1
 name vs.ir/vs-op-matches
 source src/vs/ir.vs
 span sha256:548b76dbbacd548071817ab8c0094d5da3cbdd611e2110787cadf4fdde17668c 57
+order 5
 module fn fn.wasm sha256:7b1aa9e72ac60aabbd7d54791778c8695871c88d5e4df8ad677aaf5631d9abde 357 kind=1
 leaf fn 0 "op"
 leaf fn 1 "values-equal"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

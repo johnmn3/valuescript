@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/expand-cljs-type-leg
 source src/vs/macros.vs
 span sha256:e35416f05489bacce882a0c5a14bc7766b3aea6377cb7c89c2f5669d4107ce2c 199
+order 573
 module fn fn.wasm sha256:8ebdd47352e0e810438286e98e2fe312fed0569a9e08e60e6e40d94dc20d614a 1159 kind=1
 leaf fn 0 "register-type!"
 leaf fn 1 "vs.cljs"
@@ -19,4 +20,4 @@ leaf fn 12 "vs.form-runtime/makeList"
 inline vs.macros/-leg-field-impls*
 inline vs.macros/-list3
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

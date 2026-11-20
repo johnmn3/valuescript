@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/-digest
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1bd6736410b8c7db3ff6c64838306061b66fffd012a5dcf1f59d3e6e33a2bb4d 39
-order 1009225
+order 1009237
 module fn fn.wasm sha256:adcd813f7915ca4536c0f9ce79e1d2e489b4e1fd866f0a773cfa5869a7dbd2ef 422 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/IFlatDigest--vs-t--digest"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

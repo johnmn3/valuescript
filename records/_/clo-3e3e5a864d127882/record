@@ -2,8 +2,8 @@ vs-record 1
 name clo-3e3e5a864d127882
 source vendor/eve/src/eve/array.cljc
 span sha256:2439cd6ca3efed4c860b0857548ac8c6887a24c65a39868fc39671dfceb46b97 241
-order 1011198
+order 1011211
 module clo-3e3e5a864d127882 clo-3e3e5a864d127882.wasm sha256:acfa0bd68414a18da5b2de18698bc32b4f59cd16ba0b9e780692106f13ff89ff 353 kind=1 cid=clo-3e3e5a864d127882 capc=1 argc=1 arity=66
 leaf clo-3e3e5a864d127882 0 "vs.core/num-band"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

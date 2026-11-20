@@ -1,7 +1,9 @@
 ==
 apply
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 eve.flat-io/varint
 eve.flat.chunk/batch-parts
 eve.flat.chunk/child-offsets-of

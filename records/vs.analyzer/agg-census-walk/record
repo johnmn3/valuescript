@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/agg-census-walk
 source src/vs/analyzer.vs
 span sha256:2416341f0bd76128d2e0435df47aa965ce84359b5f19dfebd0a92bf0979ddd6d 2590
-module fn fn.wasm sha256:b26073bee2cc585cd17a913b4997d2fc483cc7c3f05c16c1746f4f07decea932 7745 kind=1
+order 328
+module fn fn.wasm sha256:a65df539a5c8cb32c9e38984a141bfcf360ac91912eb11d94ce7fb540e9b111c 7518 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 ""
@@ -39,4 +40,4 @@ leaf fn 32 "vs.analyzer/form-set?"
 inline vs.analyzer/agg-census-def-like?
 inline vs.analyzer/agg-vec-append
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

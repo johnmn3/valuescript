@@ -1,8 +1,9 @@
 vs-record 1
 name vs.macros/-leg-slab-body
 source src/vs/macros.vs
-span sha256:19a09662a44e5e7adbee8840414d9b73577db59628c674dbf8f287201338f858 685
-module fn fn.wasm sha256:06d959472ebadca01be59ed3b5e8c81165b90bb17673f90d0004ece78348d1a4 3157 kind=1
+span sha256:51b027227e3d8b33780215c155865d92a56efc45a1b01738ac473eeb2c78a6a5 1078
+order 217
+module fn fn.wasm sha256:9490c482713badc6219f1922a696715ebd193adb2d32e956be54b43905c27d21 3165 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "s__"
 leaf fn 2 "vs.reader-host/sym"
@@ -24,10 +25,11 @@ inline vs.macros/-acc-into
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-acc2
+inline vs.macros/-acc5
 inline vs.macros/-list4
 inline vs.macros/-make-list
 inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/-vec2
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

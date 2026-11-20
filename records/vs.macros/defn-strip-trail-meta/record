@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/defn-strip-trail-meta
 source src/vs/macros.vs
 span sha256:01567c2c4c0e9cc41ca7161593ac0a90a4b01373253f87d3da0f271c08982ac2 248
+order 143
 module fn fn.wasm sha256:2a65f01cb0aaaf5f79cab39bc2410f006d54b46c4a87cfaea3bddda6e7167418 1525 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "greater-than"
@@ -15,4 +16,4 @@ inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

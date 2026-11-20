@@ -2,7 +2,7 @@ vs-record 1
 name eve.map/bytes-length
 source vendor/eve/src/eve/map.cljc
 span sha256:cc1e30b00154c39206eafdad574989bde621f62fc99c52b5194679b7b548c4aa 77
-module meta meta.wasm sha256:98941b836a6e82d02d884f4f209ff192bcf2492ea55e33ae5e70db2250d37249 761 kind=0
+module meta meta.wasm sha256:19b9a2d548814bc732df6829c4818ca4d6f35f81bd13cc90db2d19ea1fccad19 839 kind=0
 module fn fn.wasm sha256:76b2c3522cf55ec8cb01ad0a6ef25fcfe0a39ededa63de981595edc1e19aa04a 338 kind=1 arity=65
 leaf meta 0 "eve.map/bytes-length"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,14 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Get byte array length."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ba"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x02:private"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

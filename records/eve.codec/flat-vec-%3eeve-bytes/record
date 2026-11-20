@@ -3,7 +3,7 @@ name eve.codec/flat-vec->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:ff15c3a5d24982b1579bb25c02a32c0fa6a61c2fd6d32960adb64c63706b5608 717
 module meta meta.wasm sha256:ad97f7ca9853ebfd689cf5a657d37d82aa22248b337965e50fc70c262164a95f 876 kind=0
-module fn fn.wasm sha256:c73b1fd00a6bfe5a90aa74d6f4dda2369795e3571845919e99e3c3caea76f105 1295 kind=1 arity=65
+module fn fn.wasm sha256:a0b0c09a5ab9600a0899d7c45dedf3778aca8b025d9504cc1be172032e41abf8 1752 kind=1 arity=65
 leaf meta 0 "eve.codec/flat-vec->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,11 +35,9 @@ leaf fn 10 "eve.codec/MAGIC-0"
 leaf fn 11 "aset"
 leaf fn 12 "eve.codec/MAGIC-1"
 leaf fn 13 "eve.codec/TAG-FLAT-VEC"
-leaf fn 14 "vs.core/num-long"
-leaf fn 15 "vs.core/rt-lng-bits"
-leaf fn 16 "vs.core/num-ubyte"
-leaf fn 17 "vs.core/num-ushr"
-leaf fn 18 "eve.codec/put-flat-elements!"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-ubyte"
+leaf fn 16 "eve.codec/put-flat-elements!"
 inline eve.codec/put-i32-le!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

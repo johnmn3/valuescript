@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/expand-testing
 source src/vs/macros.vs
 span sha256:2a3dc468e7ab81fbb88030f5a1505d0324a6bce5cae0027eab795c539db1bf8f 60
+order 380
 module fn fn.wasm sha256:8812fe3f645b1a0ff0a7ef0711625a513052f798eb4eb0882634cc7ac2961930 355 kind=1
 leaf fn 0 "vs.macros/testing-core"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

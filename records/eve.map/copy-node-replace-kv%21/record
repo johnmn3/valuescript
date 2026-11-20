@@ -3,7 +3,7 @@ name eve.map/copy-node-replace-kv!
 source vendor/eve/src/eve/map.cljc
 span sha256:b3fd77ee57298de80c792aeb3ae4584b541511e493b420ae081329fefbebeb54 2380
 module meta meta.wasm sha256:c7d7e4a234e1f39b9b9fb5ce57621da454236f8c26e20a1fbc56bdb86215f505 947 kind=0
-module fn fn.wasm sha256:43ae00b0624d47a35ebe8c58e9a4b1d44112f5dffb92c6d700a26cf5f112c3e8 31869 kind=1 arity=72
+module fn fn.wasm sha256:7b1780447bc52d174fcdcae06cae2609616648e77a52c329949267fa18eeae4e 43230 kind=1 arity=72
 leaf meta 0 "eve.map/copy-node-replace-kv!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,23 +34,23 @@ leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-sub"
 leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "vs.core/num-ushr"
-leaf fn 7 "vs.core/num-band"
-leaf fn 8 "vs.core/num-ulong"
-leaf fn 9 "=="
-leaf fn 10 "vs.core/num-long"
-leaf fn 11 "eve.deftype-proto.alloc/node-i32"
-leaf fn 12 "vs.core/num-inc"
-leaf fn 13 "nth"
-leaf fn 14 "alength"
-leaf fn 15 "eve.map/node-kv-total-size"
-leaf fn 16 "vs.core/num-zero?"
-leaf fn 17 "number?"
-leaf fn 18 "eve.slab-io/domains"
-leaf fn 19 "deref"
-leaf fn 20 "mmap/i32"
-leaf fn 21 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 22 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 6 "vs.core/num-ulong"
+leaf fn 7 "=="
+leaf fn 8 "vs.core/num-long"
+leaf fn 9 "eve.deftype-proto.alloc/node-i32"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "nth"
+leaf fn 12 "alength"
+leaf fn 13 "eve.map/node-kv-total-size"
+leaf fn 14 "vs.core/num-zero?"
+leaf fn 15 "number?"
+leaf fn 16 "eve.slab-io/domains"
+leaf fn 17 "deref"
+leaf fn 18 "mmap/i32"
+leaf fn 19 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 20 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 21 "vs.core/num-band"
+leaf fn 22 "vs.core/num-ushr"
 leaf fn 23 "mmap/copy!"
 leaf fn 24 "eve.deftype-proto.alloc/-sio-copy-block!"
 leaf fn 25 "vs.core/num-uint"
@@ -82,4 +82,4 @@ inline eve.slab-io/write-bytes!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

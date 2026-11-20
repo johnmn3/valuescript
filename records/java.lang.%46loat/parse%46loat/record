@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Float/parseFloat
 source src/java/lang/Float.vs
 span sha256:2bede3d2cd60cf08059d88c00935d49c8daa9f27463966425e74922be7a1b152 141
-order 1007071
-module fn fn.wasm sha256:acaca6ce276cdfe75f7cb33eecd985fe7054eedd1aa24ff95fdcd73909d37fb9 3022 kind=1 arity=65
+order 1007076
+module fn fn.wasm sha256:f99fb71e206bf76d9fad913a8274bccc15db6dbd62722ed73789947661c49ad4 3026 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -41,4 +41,4 @@ leaf fn 33 "\""
 leaf fn 34 "vs.core/rt-dbl"
 leaf fn 35 "java.lang.Float/round-float"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

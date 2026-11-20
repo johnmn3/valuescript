@@ -1,12 +1,13 @@
 ==
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.flat.chunk/SEARCH-MIN
 eve.flat.chunk/in-place-key?
 eve.flat.chunk/key-bytes
 eve.flat.chunk/key-equiv
 eve.flat.chunk/sym-cmp
 get
-list
 not
 nth
 string?

@@ -1,10 +1,12 @@
 clojure.core/conj!
 clojure.core/deref
+clojure.core/list
 clojure.core/merge
 clojure.core/persistent!
 clojure.core/transient
 clojure.core/volatile!
 clojure.core/vreset!
+clojure.core/with-meta
 deref
 eve.encoding/map-entry
 eve.host/conj!
@@ -14,7 +16,6 @@ eve.host/transient
 eve.host/volatile!
 eve.host/vswap!
 eve.map/hamt-kv-reduce
-list
 seq
 vs.core/num-long
 vs.core/prog-h-def-meta!

@@ -1,42 +1,9 @@
 vs-record 1
 name vs.core/prog--count--1
 source src/vs/core.vs
-<<<<<<< HEAD
-span sha256:f3bf8050fb0da1079aca934ebfe57751c3dd40edbb5f608071d377ee6f59fbdb 343
-module fn fn.wasm sha256:33d78a94195c538c7e211e390d84c0eb32f3ba55cab8e10e311fe503c326d253 4216 kind=1
-leaf fn 0 "vs.core/rt-map?"
-leaf fn 1 "\x02:vs-type"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/-c2-get3"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 " vs-jview"
-leaf fn 6 "vs.core/rt-var-find"
-leaf fn 7 "vs.core/rt-call1"
-leaf fn 8 "vs.core/-atom?"
-leaf fn 9 "kind"
-leaf fn 10 "vs.core/rt-atom-meta-get"
-leaf fn 11 "array"
-leaf fn 12 "values-equal"
-leaf fn 13 "n"
-leaf fn 14 "vs.core/prog-h-tuple?"
-leaf fn 15 " vs-deferred-text?"
-leaf fn 16 "vs.core/rt-truthy?"
-leaf fn 17 "vs.core/materialise-text!"
-leaf fn 18 "vs.core/prog--count--1"
-leaf fn 19 " vs-file-range?"
-leaf fn 20 " vs-file-range-count"
-leaf fn 21 " vs-line-range?"
-leaf fn 22 " vs-line-range-count"
-leaf fn 23 " vs-line-view?"
-leaf fn 24 "vs.core/line-view-count"
-leaf fn 25 "count"
-inline vs.core/deferred-text?
-inline vs.core/file-range?
-inline vs.core/line-range?
-inline vs.core/line-view?
-=======
-span sha256:0941efb19a033951d00aad86883f56b768069aafd81091895ddf3354ec57324b 219
-module fn fn.wasm sha256:cd93f4788f6b17023ddb829616b8b0639dab65fdc4f4af1f36ae4227188419ac 1941 kind=1
+span sha256:a0e5bdd51a4f02a8e92871b1b5e928913064c49afa8ae34c1eea0f19dc3290c8 456
+order 3033
+module fn fn.wasm sha256:7137aa62c807715d10a831d0b02538a0edcaa60a0b1a1fc3f287e3fbad89c139 5042 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-typed-kind"
 leaf fn 2 "less-than"
@@ -61,16 +28,25 @@ leaf fn 20 "vs.core/rt-atom-meta-get"
 leaf fn 21 "array"
 leaf fn 22 "values-equal"
 leaf fn 23 "n"
->>>>>>> origin/main
+leaf fn 24 "vs.core/prog-h-tuple?"
+leaf fn 25 " vs-deferred-text?"
+leaf fn 26 "vs.core/rt-truthy?"
+leaf fn 27 "vs.core/materialise-text!"
+leaf fn 28 "vs.core/prog--count--1"
+leaf fn 29 " vs-file-range?"
+leaf fn 30 " vs-file-range-count"
+leaf fn 31 " vs-line-range?"
+leaf fn 32 " vs-line-range-count"
+leaf fn 33 " vs-line-view?"
+leaf fn 34 "vs.core/line-view-count"
+inline vs.core/deferred-text?
+inline vs.core/file-range?
+inline vs.core/line-range?
+inline vs.core/line-view?
 inline vs.core/prog-h-ea-alength
 inline vs.core/prog-h-ea?
 inline vs.core/prog-h-iface-method
 inline vs.core/prog-h-jview
-<<<<<<< HEAD
 inline vs.core/prog-h-struct-call
 layout value collection
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

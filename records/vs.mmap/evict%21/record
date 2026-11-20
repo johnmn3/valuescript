@@ -2,7 +2,7 @@ vs-record 1
 name vs.mmap/evict!
 source src/vs/mmap.vs
 span sha256:a640fcd93eb91ecd86732fdd285e7d3399d9cf0227a74da2c7e76a3ffee75d70 404
-order 1008458
+order 1008469
 module fn fn.wasm sha256:d721ff19275742f6ba152ef39bce26d8cb78a844efcdcab982baa116b20c0661 999 kind=1 arity=66
 leaf fn 0 "vs.mmap/OP_EVICT"
 leaf fn 1 "lookup-value"
@@ -19,4 +19,4 @@ leaf fn 11 "vs.core/rt-kvmap-own"
 leaf fn 12 "ex-info"
 leaf fn 13 "throw-error"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

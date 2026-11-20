@@ -3,7 +3,7 @@ name eve.obj.impl/write-obj-block!
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:e7a25ccbc16f9513134d1611222d8392337fde04ed8c0a63d48c1484bd235c5d 767
 module meta meta.wasm sha256:da8ad01e893071ab0bc273b0f95572d37830a4be39160cbd86e97f1a2fbc5198 897 kind=0
-module fn fn.wasm sha256:7a6411a250e49baef15303d61ec26d2a81df197a7f90b9d5adb94bb564281d10 7065 kind=1 arity=67
+module fn fn.wasm sha256:50749bad9d41fbe0e5a2dbc12291f47211ff63c0a4fbde741ce9d6c12059e57d 7258 kind=1 arity=67
 leaf meta 0 "eve.obj.impl/write-obj-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,12 +40,12 @@ leaf fn 14 "number?"
 leaf fn 15 "eve.slab-io/domains"
 leaf fn 16 "lookup-value"
 leaf fn 17 "deref"
-leaf fn 18 "mmap/i32"
-leaf fn 19 "nth"
-leaf fn 20 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 21 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 22 "eve.deftype-proto.serialize/EVE_OBJ_SLAB_TYPE_ID"
-leaf fn 23 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "mmap/i32"
+leaf fn 20 "nth"
+leaf fn 21 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 22 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 23 "eve.deftype-proto.serialize/EVE_OBJ_SLAB_TYPE_ID"
 leaf fn 24 "vs.core/num-band"
 leaf fn 25 "vs.core/num-ushr"
 leaf fn 26 "vs.core/num-mul"
@@ -69,4 +69,4 @@ inline eve.slab-io/write-bytes!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

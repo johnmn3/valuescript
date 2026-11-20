@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/wu-fi-d0
 source src/vs/jit_wasm.vs
 span sha256:cf9332b6afe90c9bd5f09e9070da4ae0e83e74cefe466936e82cbc978b7f82e3 20
+order 763
 module fn fn.wasm sha256:8e028c14cafcffd89d826eaa867786753745a6d9263f22b9e612d55dc1806f7f 315 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

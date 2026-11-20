@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-stream-lines
 source src/vs/core.vs
 span sha256:8f3c3f379b29c55850ce5a369abb6530962a72903c24325c39aa271d8c6bd368 157
+order 1539
 module fn fn.wasm sha256:93dff6c8b8bd3a8305ff1293ba18caf6a0ffa2d1462243492515a9447765e53c 598 kind=1
 module clo-7335fe71326f96fd clo-7335fe71326f96fd.wasm sha256:70b43f4eeab895c710430748bcc9a61b8f49d0f09e1aaf4a14de664f22e2d665 358 kind=1 cid=clo-7335fe71326f96fd capc=1 argc=0
 leaf fn 0 "vs.core/prog-h-read-line"
@@ -11,4 +12,4 @@ leaf fn 3 "vs.core/lazy-seq*"
 leaf fn 4 "vs.core/prog--cons"
 leaf clo-7335fe71326f96fd 0 "vs.core/prog-h-stream-lines"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

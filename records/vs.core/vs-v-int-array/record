@@ -2,8 +2,9 @@ vs-record 1
 name vs.core/vs-v-int-array
 source src/vs/core.vs
 span sha256:8cd4943d39284c6e309253d25265f242b4ce0f003680bd0a6ac55a8643a58c01 48
+order 3048
 module fn fn.wasm sha256:10d59931c57bb71e84388cb6ff1c2004c079c72c3ec12b996119ac6d2ee7beaf 355 kind=1
 leaf fn 0 "vs.core/prog-h-arr-1"
 inline vs.core/prog--int-array--1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

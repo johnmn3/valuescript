@@ -1,7 +1,8 @@
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 eve.platform/hash-unordered
-list
 map
 vs.core/num-ulong
 vs.core/prog-h-def-meta!

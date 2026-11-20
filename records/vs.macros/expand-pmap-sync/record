@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/expand-pmap-sync
 source src/vs/macros.vs
 span sha256:1d9cfb690f1c8e2c8154655da20bdd82775f26bc0190bdd385768959b500c810 343
+order 248
 module fn fn.wasm sha256:ceeaf8c1b73e099466e964d59b7ec1d55f33e8d0b9390aa36dfe0fba43a07167 2992 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 ""
@@ -26,4 +27,4 @@ inline vs.macros/-sym
 inline vs.macros/-throw-err
 inline vs.macros/-truthy?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

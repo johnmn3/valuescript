@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/interop-argc
 source src/vs/jit_wasm.vs
 span sha256:9730d3c03c3d2fae1cc3c9867f94d3ed80bdf83ace788922d848ea5cd0070e51 81
+order 34
 module fn fn.wasm sha256:2709777a5bbc6d7b02fa387b7e7fa0066d22eb7bb656a95685b1a4a6d85b1523 691 kind=1
 leaf fn 0 "vs.jit-wasm/-ir-node-block?"
 leaf fn 1 "args"
@@ -9,4 +10,4 @@ leaf fn 2 "vs.jit-wasm/-ir-slab-get"
 leaf fn 3 "vs.jit-wasm/ir-count"
 inline vs.jit-wasm/-ir-args
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

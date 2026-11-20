@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-has-root?
 source src/vs/core.vs
 span sha256:7e1d3a0632e67c36278d1e2518f2ccba456b098461180c8d9b696421efb29adc 265
+order 1672
 module fn fn.wasm sha256:db0df944c4eb069a1337120b0696b159d8a035640bad581d4651a66f57aa8392 1392 kind=1
 leaf fn 0 "vs.core/rt-var-row?"
 leaf fn 1 "vs.core/rt-var-root"
@@ -21,4 +22,4 @@ leaf fn 14 "vs.core/rt-var-flags"
 leaf fn 15 "vs.core/prog--bit-and--2"
 inline vs.core/prog-h-unbound?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

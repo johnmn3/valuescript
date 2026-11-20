@@ -2,14 +2,11 @@ vs-record 1
 name vs.core/prog--comparator--1
 source src/vs/core.vs
 span sha256:cffbc271f841e72a6e607be6e4369ac87d77086e0ba7e1c9f5f05c079f32bf87 129
+order 2637
 module fn fn.wasm sha256:160540ced5948553e2f7f1f7513af4b9078b344e6d4aaebca9b1e01a8451c3b0 386 kind=1
 module clo-15bdae3ac7987f19 clo-15bdae3ac7987f19.wasm sha256:aa9b2f8a456c77285c8bc39e88e8a42e1b451eef746c503e4b9433046b967bef 571 kind=1 cid=clo-15bdae3ac7987f19 capc=1 argc=2
 leaf fn 0 "clo-15bdae3ac7987f19"
 leaf clo-15bdae3ac7987f19 0 "vs.core/rt-call2"
 leaf clo-15bdae3ac7987f19 1 "vs.core/rt-truthy?"
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

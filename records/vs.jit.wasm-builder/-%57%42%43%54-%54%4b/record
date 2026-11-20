@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/-WBCT-TK
 source src/vs/jit/wasm_builder.vs
 span sha256:b00c5f34203a4a53bf73e7a02aab1879dab4be8f10aa6efd2029356406e76c88 25
+order 4
 module value value.wasm sha256:c31ba7057b24a4d3be95074442779602c3be10819c7745c19e21585678e6b1e9 319 kind=2
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

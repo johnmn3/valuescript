@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-top
 source src/vs/analyzer.vs
 span sha256:bd2d57ec2b0cc5259a5541bbdea7c9543df5bf68791d4787e6d26b20b75b50e5 877
+order 573
 module fn fn.wasm sha256:f4e7626ebfd39db7a9774bd663b7f2a4a084dc536baa486b40f7da8fbba67dc7 1281 kind=1
 leaf fn 0 "vs.macros/f6-on?"
 leaf fn 1 "vs.analyzer/reader-accum-new"
@@ -19,4 +20,4 @@ leaf fn 12 "str"
 leaf fn 13 "vs.analyzer/accumulator-6"
 leaf fn 14 "vs.analyzer/f6-direct-walk"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

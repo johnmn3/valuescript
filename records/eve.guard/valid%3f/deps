@@ -1,6 +1,7 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 deref
-list
 nil?
 not
 vs.core/prog-h-def-meta!

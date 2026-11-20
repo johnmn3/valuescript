@@ -2,13 +2,10 @@ vs-record 1
 name vs.core/map-count
 source src/vs/core.vs
 span sha256:f39e4ae80499cdcaea8cd80abdb76ec55029719a2c08d3eb3c80ed2cd994069d 120
+order 130
 module fn fn.wasm sha256:fa25447cc2cc994e765c139e8ef004c56831474336ed050e8f75b4111b413539 747 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/__vs-amCount"
 leaf fn 2 "vs.core/hash-map-count"
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

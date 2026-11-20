@@ -2,8 +2,8 @@ vs-record 1
 name java.nio.charset.cjk/eucjp-decode
 source src/java/nio/charset/cjk.vs
 span sha256:302c3c485aad46f07b1124ae41688cb73bdd08839dcbd500719813ffb406696f 1030
-order 1007440
-module fn fn.wasm sha256:a49bad19e83fa31352cdf8ac986919ace1ce67a5cb71d194f94df5d7f7ab9569 4429 kind=1 arity=66
+order 1007448
+module fn fn.wasm sha256:9b420b64d4714f13fb62b95a410101eade825cc6ccecb781cf45023213a4d51e 4429 kind=1 arity=66
 leaf fn 0 "count"
 leaf fn 1 "java.nio.charset.cjk/from-code-points"
 leaf fn 2 "vs.core/rt-map?"
@@ -20,4 +20,4 @@ leaf fn 12 "greater-than"
 leaf fn 13 "zipmap"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

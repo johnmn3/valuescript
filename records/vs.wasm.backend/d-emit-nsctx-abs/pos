@@ -9,7 +9,7 @@ vs-pos 1 relative
 414 2 4 22 4 134 vs.wasm.backend/dcall-form
 416 2 4 120 4 133
 423 2 4 22 4 134 vs.wasm.backend/dcall-form
-438 2 -5 11 -5 21 vs.wasm.backend/w6k-s
-449 2 -3 42 -3 70
+438 2 -3 11 -1 94
+449 2 4 22 4 134 vs.wasm.backend/dcall-form
 458 2 4 3 5 25
 469 0 0 0 0 0

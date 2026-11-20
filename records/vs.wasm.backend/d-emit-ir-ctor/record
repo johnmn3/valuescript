@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-ir-ctor
 source src/vs/wasm/backend.vs
 span sha256:94aea8d9cbc8c96015f2b95f6338425f61c544b22d311e2ef4b4055d84731925 2701
+order 280
 module fn fn.wasm sha256:93e7ea0b40b2c47b960d28e14a6167a36f5b1ab287a4372553ec5872374c1b08 8184 kind=1
 module clo-94235c47c59115af clo-94235c47c59115af.wasm sha256:a61c71560fda7de353a9ea07895965ec3ec71eeb43a54ec144f9fecbd3d34af3 419 kind=1 cid=clo-94235c47c59115af capc=1 argc=1
 module clo-6ae909aa307c1691 clo-6ae909aa307c1691.wasm sha256:b6a8d8ca4fafb43d10a49229faba79adcb3369dbd6c6638ca0253bb19fd35bfc 423 kind=1 cid=clo-6ae909aa307c1691 capc=3 argc=1
@@ -85,4 +86,4 @@ inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/int-form
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/anode-tk-jsawait
 source src/vs/jit_wasm.vs
 span sha256:053226901ffbf31e48cd37cc5e5f663beac5a0a261768176e8468a6a47782aa4 69
+order 802
 module fn fn.wasm sha256:6081dc74bb89228b4a8c5e0f8ea139935b13aa94c03c5a7732db1816ed3a95ae 333 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

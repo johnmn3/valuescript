@@ -4,7 +4,6 @@ eve.flat.chunk/key-bytes
 eve.flat.chunk/utf8-bytes
 first
 list
-map
 mapv
 pr-str
 second

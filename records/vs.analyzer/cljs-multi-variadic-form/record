@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/cljs-multi-variadic-form
 source src/vs/analyzer.vs
 span sha256:515132cc0779be58a166a4303035018efa4d90ab27279ce8e278605e3e816ded 2946
-module fn fn.wasm sha256:c4924aa0e5362c1f8d71d9ee0713a80c69ff05d7bd224896b7b6d9c36e362ff3 4542 kind=1
+order 1029
+module fn fn.wasm sha256:06b1d7a524e224ef3e618cd6a515d174e643d8d94900d1aea4911007148977ac 4554 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "args--vs-ar"
 leaf fn 2 "vs.analyzer/reader-symbol"
@@ -38,8 +39,4 @@ inline vs.analyzer/cljs-core-sym
 inline vs.analyzer/cljs-required-count
 inline vs.analyzer/form-slice
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

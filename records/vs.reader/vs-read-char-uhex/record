@@ -2,6 +2,7 @@ vs-record 1
 name vs.reader/vs-read-char-uhex
 source src/vs/reader.vs
 span sha256:912b5f89371908881ca272a26923499899383f96a616594f2fdb856b8d5ac529 348
+order 79
 module fn fn.wasm sha256:dc2039150e833f62c1afc246881abd23e35f3d3acdc85aa9e0ec1e47839bfd18 970 kind=1
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-pos"
@@ -11,4 +12,4 @@ leaf fn 4 "vs.reader/vs-parse-radix"
 leaf fn 5 "vs.core/rt-char-of-code"
 inline vs.reader/vs-advance-n
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

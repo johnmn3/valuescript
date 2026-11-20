@@ -1,4 +1,6 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.deftype-proto.alloc/-sio-read-i32
 eve.deftype-proto.alloc/JvmSlabCtx
 eve.deftype-proto.alloc/bytes-i32
@@ -8,7 +10,6 @@ eve.deftype-proto.alloc/node-heap-bytes
 eve.deftype-proto.alloc/node-region
 eve.host/long
 eve.mem/-plain-load-i32
-list
 nil?
 vs.core/num-equals
 vs.core/num-long

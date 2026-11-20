@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/-wasm-buffer-slab-chunk
 source src/vs/jit/wasm_builder.vs
 span sha256:8c0e0ef28e022440bb20de8208c8cc0e5e298271cd96a310f378a4f0831982b5 2754
+order 17
 module fn fn.wasm sha256:3586e8a6cf6a56ca550af7b67e06b3a7dd9d8142ba93ca055a54df13eeeb27be 3847 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit.wasm-builder/-WBCT-TK"
@@ -12,4 +13,4 @@ leaf fn 5 "vs.core/rt-wb-chunk-free"
 inline vs.jit.wasm-builder/-wasm-buffer-absent?
 inline vs.jit.wasm-builder/-wasm-buffer-zero-slots
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

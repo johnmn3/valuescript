@@ -1,7 +1,9 @@
 clojure.core/first
+clojure.core/list
 clojure.core/merge
 clojure.core/next
 clojure.core/seq
+clojure.core/with-meta
 eve.flat-io/buf-off
 eve.flat-io/buf-pos
 eve.flat-io/buf-u8
@@ -12,7 +14,6 @@ eve.flat.chunk/columnable-map-rows?
 eve.flat.chunk/write-column!
 eve.flat.chunk/write-node!
 get
-list
 mapv
 not
 nth

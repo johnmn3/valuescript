@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/EveVector?
 source vendor/eve/src/eve/vec.cljc
 span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
-order 1009677
+order 1009689
 module fn fn.wasm sha256:5adcef79c345cfa1636783d2d9163b0931c30ccd216db685693ef035ec810d73 3006 kind=1 arity=65
 leaf fn 0 "eve.vec/EveVector"
 leaf fn 1 "vs.core/prog-h-vs-type"
@@ -46,4 +46,4 @@ leaf fn 38 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
 leaf fn 39 "vs.core/rt-ptab-call1"
 leaf fn 40 "vs.core/num-equals"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

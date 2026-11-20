@@ -2,7 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-host-operand
 source src/vs/wasm/backend.vs
 span sha256:763459e74d0dbe4760cba157603bfa048f3988cf4b0f640e84b5564a760692a0 129
+order 43
 module fn fn.wasm sha256:f7ace3b8079c13c497f352fe91b226f4171d0bec3b7eee82646248fd892ae6b4 385 kind=1
 leaf fn 0 "vs.wasm.backend/d-host-operand-c"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

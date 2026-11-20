@@ -3,7 +3,7 @@ name eve.vec/conj!-owned
 source vendor/eve/src/eve/vec.cljc
 span sha256:53f8af6600ba04509913b76768b4aa3c6196cf5973b07defb061b76b4a6db39e 924
 module meta meta.wasm sha256:6e8b1fd442e9bbabd6bd61baffc10d57bd68b75fd1cd355f465601c5d6060b10 1145 kind=0
-module fn fn.wasm sha256:9587e339312ea3a2ec9ea7ed0f70b01d3d7cc727b77e104b0a19669980166a2c 13298 kind=1 arity=67
+module fn fn.wasm sha256:1ca50321f600b6cebbadcbdba77c497689fe41505d6cdb55a7f399d1534b827e 14963 kind=1 arity=67
 leaf meta 0 "eve.vec/conj!-owned"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,16 +43,16 @@ leaf fn 16 "vs.core/rt-field"
 leaf fn 17 "deref"
 leaf fn 18 "vs.core/num-long"
 leaf fn 19 "vs.core/rt-lng-bits"
-leaf fn 20 "vs.core/num-band"
-leaf fn 21 "contains?"
-leaf fn 22 "eve.codec/value+sio->eve-bytes"
-leaf fn 23 "alength"
-leaf fn 24 "vs.core/num-add"
-leaf fn 25 "number?"
-leaf fn 26 "eve.slab-io/domains"
-leaf fn 27 "mmap/i32"
-leaf fn 28 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 29 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 20 "contains?"
+leaf fn 21 "eve.codec/value+sio->eve-bytes"
+leaf fn 22 "alength"
+leaf fn 23 "vs.core/num-add"
+leaf fn 24 "number?"
+leaf fn 25 "eve.slab-io/domains"
+leaf fn 26 "mmap/i32"
+leaf fn 27 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 28 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 29 "vs.core/num-band"
 leaf fn 30 "vs.core/num-ushr"
 leaf fn 31 "vs.core/num-mul"
 leaf fn 32 "vs.core/num-zero?"
@@ -85,4 +85,4 @@ inline eve.vec/make-value-block!
 inline eve.vec/node-set!
 inline eve.vec/serialize-element-bytes
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/-vcount
 source src/vs/jit_wasm.vs
 span sha256:dc20409f8a185ee18b6485265e2af6d300f506654dac77b1a632ae0467fb2b44 63
+order 197
 module fn fn.wasm sha256:b1e4f92274b3253e9f044c70e36b579d3560673bd3a768b2ea370f43e5687266 899 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"
@@ -10,4 +11,4 @@ leaf fn 3 "count"
 inline vs.jit-wasm/-acc-handle?
 inline vs.jit-wasm/-acc-len
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

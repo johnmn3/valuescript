@@ -2,7 +2,7 @@ vs-record 1
 name vs.net.bytes/to-b64
 source src/vs/net/bytes.vs
 span sha256:85144c7cfd8ebb230a607f5915e401616c36a52761d2dd300688ed32f9e7c855 562
-order 1009041
+order 1009053
 module fn fn.wasm sha256:470978590431f70729b1b920d0eec86092550144720f4749d0a943e21e8ff790 942 kind=1 arity=65
 leaf fn 0 "vs.net.bytes/len"
 leaf fn 1 "identity"
@@ -19,4 +19,4 @@ leaf fn 11 "vec"
 leaf fn 12 "count"
 leaf fn 13 "vs.net.bytes/join-range"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

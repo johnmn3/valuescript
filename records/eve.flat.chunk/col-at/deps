@@ -1,4 +1,6 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.flat-io/f32
 eve.flat-io/f64
 eve.flat-io/i32
@@ -16,7 +18,6 @@ eve.flat.chunk/read-value
 eve.flat.chunk/row-handle
 ex-info
 get
-list
 not
 nth
 vs.core/num-add

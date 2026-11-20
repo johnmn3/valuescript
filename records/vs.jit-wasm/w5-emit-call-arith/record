@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-call-arith
 source src/vs/jit_wasm.vs
 span sha256:0d2662c3868d22d64dfe429117adefe571d0b81ee4010842a0320fb4d5f9132c 12540
+order 616
 module fn fn.wasm sha256:56b06355b5ecd069326a5eb1b21bb45388fe54b6668f4b7fb741f054474e8699 14088 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -75,4 +76,4 @@ inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-emit-bitwise
 inline vs.jit-wasm/w5-unbox-f64-inline
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

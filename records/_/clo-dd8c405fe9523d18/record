@@ -2,7 +2,7 @@ vs-record 1
 name clo-dd8c405fe9523d18
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:32406941a9e3dd886781ec35bd99cd778e553b7d2cb4b5a1836df0d05ea11856 1291
-order 1011286
+order 1011299
 module clo-dd8c405fe9523d18 clo-dd8c405fe9523d18.wasm sha256:1cb1366a370a1748933acdb8a6f27cf4e47002db8a2eac6f1907e5bdb2b11eaf 783 kind=1 cid=clo-dd8c405fe9523d18 capc=1 argc=1 arity=66
 leaf clo-dd8c405fe9523d18 0 "vs.core/prog-h-vs-type"
 leaf clo-dd8c405fe9523d18 1 "eve.flat.chunk/TypedVal"
@@ -15,4 +15,4 @@ leaf clo-dd8c405fe9523d18 7 "vs.core/prog-h-dot-get"
 leaf clo-dd8c405fe9523d18 8 "fields"
 leaf clo-dd8c405fe9523d18 9 "get"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

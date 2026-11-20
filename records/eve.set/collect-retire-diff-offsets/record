@@ -3,7 +3,7 @@ name eve.set/collect-retire-diff-offsets
 source vendor/eve/src/eve/set.cljc
 span sha256:89dcd93bbae9b7ee6cdb1a0df309ab6602618c3c21f794982a210ab75cf3a5c9 834
 module meta meta.wasm sha256:82812b528640163b5d17b18c891b50f83c89922b3a0d2e6ee4baf78cd5c19b83 881 kind=0
-module fn fn.wasm sha256:fe311a7ee350129a77ca1db456afb71a9a7213d2dbad5e794c93c84eb31a778f 2597 kind=1 arity=66
+module fn fn.wasm sha256:f18c0233aa18e46b8074c78751a5296af0ef98d799a51cf7547e042ae8544bf1 2597 kind=1 arity=66
 module clo-bbb66f902bd1a5ff clo-bbb66f902bd1a5ff.wasm sha256:638869479ad9b7eaa185071dd82687a996c65d08e6935655f56364b98862732c 3451 kind=1 cid=clo-bbb66f902bd1a5ff capc=0 argc=4 arity=68
 leaf meta 0 "eve.set/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -81,4 +81,4 @@ inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/read-i32
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

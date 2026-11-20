@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-get
 source src/vs/core.vs
 span sha256:236053de31cad58ba3f6a92c13608f655d5c3f6ca62867eac5a4385c85de85a1 55
+order 2264
 module fn fn.wasm sha256:17f226606b7f971bf1dde3e1bab85bfa8cada06c8e26a0df6e4bcee6677a3a64 575 kind=1
 leaf fn 0 " vs-invoke"
 leaf fn 1 "vs.core/rt-var-find"
@@ -12,4 +13,4 @@ leaf fn 5 "vs.core/rt-vconj"
 leaf fn 6 "vs.core/rt-call3"
 inline vs.core/prog-h-fmt-call
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

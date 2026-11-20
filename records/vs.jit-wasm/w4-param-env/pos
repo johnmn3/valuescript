@@ -7,7 +7,7 @@ vs-pos 1 relative
 529 2 3 5 6 12
 550 2 4 11 4 18
 583 2 4 7 6 11
-585 2 -8 3 -4 16
+585 2 -8 11 -8 29 vs.jit-wasm/param-count
 597 2 5 24 5 64
 599 2 5 38 5 57 vs.jit-wasm/param-slot
 669 2 5 24 5 64

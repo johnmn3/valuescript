@@ -3,7 +3,7 @@ name eve.flat.sister/read-nested
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:7d391d767e6c4a2bb0a2e2c245f232ee8810e53058f3d21e723814306244d16e 931
 module meta meta.wasm sha256:48b7784d92505fc72bbd0bc024bd26502d9f540ed9113fcb9f7c3fa1c949de41 996 kind=0
-module fn fn.wasm sha256:6bd7a89868081e921b936df0a365d0e1f597c18c44ae14c85fb3bceb52f0a74d 7222 kind=1 arity=67
+module fn fn.wasm sha256:03369ce78c0208b77edec045a88b88234e2f55716ad86d4f71f28ddc4bfd3504 7234 kind=1 arity=67
 leaf meta 0 "eve.flat.sister/read-nested"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ leaf fn 27 "throw-error"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

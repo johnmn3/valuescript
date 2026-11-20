@@ -20,8 +20,6 @@ vs-pos 1 relative
 1432 2 23 21 23 38 vs.core/map-has
 2198 2 23 17 27 46
 2200 2 24 33 24 50 vs.core/map-get
-2307 2 -3 3 -3 64
-3372 2 24 33 24 50 vs.core/map-get
 3373 2 24 51 24 68 vs.core/map-get
 4546 2 24 23 24 69
 4633 2 24 19 26 48

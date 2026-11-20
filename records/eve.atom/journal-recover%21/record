@@ -3,7 +3,7 @@ name eve.atom/journal-recover!
 source vendor/eve/src/eve/atom.cljc
 span sha256:e98188417c6b45cab696f677448e43444a2a029815a2668c51d422efbe5d35e0 2963
 module meta meta.wasm sha256:b4eeec4a9861ae7e19b28092a7514b33c3279afa78f7351a345f2f0780f70aa1 1607 kind=0
-module fn fn.wasm sha256:7e9e7e974f5194f7ba93bb7abccd564ccb5e402971922f17739f42a904ef407a 858 kind=1 arity=67
+module fn fn.wasm sha256:88b65fe28b9bf027bb30be68aea0e25dba2e61ce82c46c4f6a17b3ba972bf883 858 kind=1 arity=67
 leaf meta 0 "eve.atom/journal-recover!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,11 +25,11 @@ leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:file"
 leaf fn 1 "get"
-leaf fn 2 "clo-5944b9f776adf7c9"
+leaf fn 2 "clo-4d403f7969d845dd"
 leaf fn 3 "eve.journal-file: journal domains are not supported on this host"
 leaf fn 4 "vs.core/rt-kvmap-own"
 leaf fn 5 "ex-info"
 leaf fn 6 "throw-error"
 inline eve.journal-file/with-journal-lock
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

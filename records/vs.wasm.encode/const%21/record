@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/const!
 source src/vs/wasm/encode.vs
 span sha256:75c4ef0782e6f9c791dea835fd4a098f07b1099f5f98355bfb618cf849f08d38 263
+order 70
 module fn fn.wasm sha256:3e3a3a6cf6548d25e19b2bb2b841c961d71807a644ad505f1c1234353ddb11d2 1500 kind=1
 leaf fn 0 "\x02:i32"
 leaf fn 1 "values-equal"
@@ -29,4 +30,4 @@ inline vs.wasm.encode/b!
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/st-mb
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

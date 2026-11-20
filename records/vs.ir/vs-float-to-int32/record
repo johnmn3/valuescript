@@ -2,7 +2,8 @@ vs-record 1
 name vs.ir/vs-float-to-int32
 source src/vs/ir.vs
 span sha256:798c139bc31e044685116359a53959ebd969a0ba03e0200c8577c4646227991b 48
+order 67
 module fn fn.wasm sha256:1f848161d9ce00e1586b61f55d3968b070f7a66050c31dbbf7f8eea4f7d1095a 352 kind=1
 leaf fn 0 "vs.ir/__vs-floatToI32"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

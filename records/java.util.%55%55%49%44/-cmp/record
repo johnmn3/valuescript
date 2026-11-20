@@ -2,7 +2,7 @@ vs-record 1
 name java.util.UUID/-cmp
 source src/java/util/UUID.vs
 span sha256:336e4113feee0bcecb7eec91274b8a585368c8e8df4710c845e1d92bc573335b 53
-order 1006814
+order 1006818
 module fn fn.wasm sha256:3bd602b36d493b7780409c1a82363400e979674a41d7c8c001eff4b9ceadaece 473 kind=1 arity=66
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,8 +2,9 @@ vs-record 1
 name vs.jit-wasm/set-item
 source src/vs/jit_wasm.vs
 span sha256:5b896d40b77f8a712448495c4ce60d597bcd3e462fd7fb644485c7f4ee0d8e6e 57
+order 72
 module fn fn.wasm sha256:42db24604da0676b8b676a5ebe6aa211c956c9ac3d6acf44011c08823d0f06d4 463 kind=1
 leaf fn 0 "items"
 leaf fn 1 "vs.jit-wasm/ir-get"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

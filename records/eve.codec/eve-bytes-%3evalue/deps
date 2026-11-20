@@ -3,10 +3,12 @@ clojure.core/aget
 clojure.core/alength
 clojure.core/assoc!
 clojure.core/conj!
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
 clojure.core/persistent!
 clojure.core/transient
+clojure.core/with-meta
 eve.codec/frozen-ctor
 eve.codec/read-f64-le
 eve.codec/read-i32-le
@@ -34,7 +36,6 @@ eve.host/transient
 ex-info
 first
 keyword
-list
 symbol
 vs.core/num-add
 vs.core/num-band

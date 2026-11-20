@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/ra-ss
 source src/vs/jit/runtime_abi.vs
 span sha256:324db12a57d8b0593b8fa1452ed740074801f2aa1b3eed45dceaaf48d4d42658 27
+order 88
 module fn fn.wasm sha256:3e7c8e7476dfbd34c34cfc1e89283a48181fde5039539bf8477b7d00b0887f0c 335 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

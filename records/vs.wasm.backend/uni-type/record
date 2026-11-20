@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/uni-type
 source src/vs/wasm/backend.vs
 span sha256:c39e6f5fea12c52401b26c19080a28e612f2d61a0a2766c353f19204f7c09161 513
+order 16
 module fn fn.wasm sha256:f2a386ce36859ddfd628a5bc12b1f46175277bd4c524328d58d777270e19f2e8 922 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.compiler-utils/dsl-list0"
@@ -12,4 +13,4 @@ leaf fn 5 "vs.compiler-utils/form-repeat"
 leaf fn 6 "vs.compiler-utils/vec-form"
 leaf fn 7 "vs.compiler-utils/dsl-list2"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

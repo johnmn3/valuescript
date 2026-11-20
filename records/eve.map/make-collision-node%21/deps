@@ -1,5 +1,7 @@
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 eve.host/long
 eve.map/COLLISION_HEADER_SIZE
 eve.map/NODE_TYPE_COLLISION
@@ -9,7 +11,6 @@ eve.slab-io/alloc!
 eve.slab-io/write-i32!
 eve.slab-io/write-u16!
 eve.slab-io/write-u8!
-list
 reduce
 vs.core/char-count
 vs.core/num-add

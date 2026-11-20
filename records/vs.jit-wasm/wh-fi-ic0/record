@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/wh-fi-ic0
 source src/vs/jit_wasm.vs
 span sha256:0d59213d8f94c0ad4758bb42011d9e8ca9e6c74fd16e5261877fe22208c24977 21
+order 727
 module fn fn.wasm sha256:f4424376e16de41b67b416b1b2567355dab0f99c1f3c78a352ed766bef397efe 315 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

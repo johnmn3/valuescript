@@ -2,11 +2,11 @@ vs-record 1
 name java.lang.Character/toChars
 source src/java/lang/Character.vs
 span sha256:4b09fcf6c84159ff1c9aa2d9db002d230409848c2b84def4ad768e6ce5ace68a 296
-order 1006984
+order 1006989
 module fn fn.wasm sha256:1703d774d04ef918c1867cca719cb643464dc9f2d20f7ade95970c50ef7cc031 774 kind=1 arity=65
 leaf fn 0 "char"
 leaf fn 1 "quot"
 leaf fn 2 "rem"
 leaf fn 3 "char-array"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

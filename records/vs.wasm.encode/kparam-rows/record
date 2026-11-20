@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/kparam-rows
 source src/vs/wasm/encode.vs
 span sha256:454dabf3e3e1d89d83ff0ce9db16f668ecba21888a4a6161e5726014acbc12ba 336
+order 98
 module fn fn.wasm sha256:9fd31943f6edb36e953a6ce28bb5675f74f3ae129c496a883157c70c865074c7 864 kind=1
 module clo-572ad76c377350b7 clo-572ad76c377350b7.wasm sha256:c741e7c470432770301363cda668ea7fcb5555ee6c37881e107b7fd43b87896f 575 kind=1 cid=clo-572ad76c377350b7 capc=1 argc=1
 module clo-9a8cd6f798144138 clo-9a8cd6f798144138.wasm sha256:4c557092de92a45f67032c30d59973c29c307276750f91e41fbe2a283ca0f785 371 kind=1 cid=clo-9a8cd6f798144138 capc=0 argc=1
@@ -19,4 +20,4 @@ leaf clo-572ad76c377350b7 1 "vs.compiler-utils/dsl-list2"
 leaf clo-9a8cd6f798144138 0 "\x02:i32"
 leaf clo-9a8cd6f798144138 1 "vs.compiler-utils/dsl-list2"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

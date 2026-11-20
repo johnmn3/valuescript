@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/task-micro
 source src/vs/core.vs
 span sha256:41f36d1268360142a90832713c74f17aa798882f3663cb861ba6b0c28b6a23c6 142
+order 1332
 module fn fn.wasm sha256:6eab7e68bbe82e265d100db18b0306fa8fe782ba0ae2f51c2826817c9fa37e16 581 kind=1
 leaf fn 0 " vs-task-micro"
 leaf fn 1 "vs.core/rt-var-find"
@@ -10,4 +11,4 @@ leaf fn 3 "vs.core/rt-vec0"
 leaf fn 4 "vs.core/rt-atom-new"
 leaf fn 5 "vs.core/rt-var-put-absent!"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

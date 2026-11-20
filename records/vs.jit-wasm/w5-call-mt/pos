@@ -3,16 +3,16 @@ vs-pos 1 relative
 341 2 2 12 2 33 vs.jit-wasm/call-self-slot
 357 2 -15 96 -15 108
 424 2 -24 65 -24 85 vs.jit-wasm/ir-local-slot
-425 2 -155 33 -155 51 vs.jit-wasm/forms-count
+425 2 -37 7 -37 115 and
 430 2 -36 7 -36 48 and
 432 2 -16 7 -15 95 and
 442 2 -36 7 -36 48 and
-443 2 -155 33 -155 51 vs.jit-wasm/forms-count
+443 2 -37 7 -37 115 and
 504 2 -24 7 -24 48 and
 520 2 -8 81 -8 101
 550 2 -24 49 -24 86
 553 2 -8 81 -8 101
-564 2 -155 33 -155 51 vs.jit-wasm/forms-count
+564 2 -37 7 -37 115 and
 570 2 2 3 13 45
 572 2 3 9 3 17
 606 2 3 5 13 44

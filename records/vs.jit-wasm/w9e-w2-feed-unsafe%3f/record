@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-w2-feed-unsafe?
 source src/vs/jit_wasm.vs
 span sha256:942bc7efadd37f14c47b7784ccb3573daa11e88854038c1993148374bb3fcf2a 855
+order 1080
 module fn fn.wasm sha256:e1bf7de639b1cff4a6c33638c4382ad59c387e0c504d502cf0cf6e2d6bee471b 6123 kind=1
 leaf fn 0 "vs.jit-wasm/w9e-w2-op-tail"
 leaf fn 1 "vs.jit-wasm/-ir-node-block?"
@@ -24,4 +25,4 @@ inline vs.jit-wasm/w9e-w2-args-of
 inline vs.jit-wasm/w9e-w2-int-lit?
 inline vs.jit-wasm/w9e-w2-local?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

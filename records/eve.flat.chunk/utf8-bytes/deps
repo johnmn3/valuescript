@@ -1,6 +1,7 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.encoding/utf8-bytes
-list
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

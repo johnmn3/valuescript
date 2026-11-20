@@ -3,7 +3,7 @@ name eve.net.sha256/sha256
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:6474e2e3559d219c3f46ee23f6317e26c8094b135784ece1a27601f497b73651 310
 module meta meta.wasm sha256:fa952750cdeaae105c46ada41d38457a550e20357727680bd7e71b8f3abb3fdc 747 kind=0
-module fn fn.wasm sha256:1a8ed4d10ee0572e0811385a1cd4b58dfc311a2f25bbebe5306eb2917ba45af2 957 kind=1 arity=65
+module fn fn.wasm sha256:dc36a86b57456748b027f4e70e5d8df733f7fa09f0e536abe4e4031f8599c57c 2422 kind=1 arity=65
 leaf meta 0 "eve.net.sha256/sha256"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,14 +21,14 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/char-count"
-leaf fn 1 "vs.core/num-mul"
-leaf fn 2 "vs.core/num-sub"
-leaf fn 3 "vs.core/num-mod"
-leaf fn 4 "vec"
-leaf fn 5 "conj"
-leaf fn 6 "repeat"
-leaf fn 7 "into"
-leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/num-mod"
+leaf fn 5 "vec"
+leaf fn 6 "conj"
+leaf fn 7 "repeat"
+leaf fn 8 "into"
 leaf fn 9 "vs.core/num-quot"
 leaf fn 10 "identity"
 leaf fn 11 "clo-78bf5b20ffae6e6d"
@@ -39,5 +39,5 @@ leaf fn 15 "reduce"
 leaf fn 16 "clo-960c51d6984cb4ec"
 leaf fn 17 "mapcat"
 inline eve.net.sha256/pad
-layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

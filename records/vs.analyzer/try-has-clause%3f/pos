@@ -6,10 +6,8 @@ vs-pos 1 relative
 477 2 3 9 3 32
 479 2 3 5 5 13
 481 2 4 25 4 42
-562 2 -6 69 -6 89 vs.analyzer/try-op
-1141 2 -6 54 -6 135 vs.analyzer/accumulator-4
-1230 2 -6 69 -6 89 vs.analyzer/try-op
-1446 2 -6 109 -6 130
+562 2 4 17 4 43 vs.analyzer/try-op
+1446 2 4 11 4 44
 1581 2 4 7 4 66
 1583 2 4 52 4 59
 1589 2 4 7 4 66

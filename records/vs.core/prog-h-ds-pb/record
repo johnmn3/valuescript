@@ -2,40 +2,30 @@ vs-record 1
 name vs.core/prog-h-ds-pb
 source src/vs/core.vs
 span sha256:1dd8f19a4506154368c905e17fbaa0f3e7bfb6d9fae30162dcadf4dc5281d0d3 354
-module fn fn.wasm sha256:27c0ff60297b3218a81e4db1dfeee45951930246a81f43d5c652ee6849b06342 2541 kind=1
+order 2681
+module fn fn.wasm sha256:c2313c91f18f45162c8afc69f47e69443376cea6131cf31911ec15793a3f187e 1906 kind=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/rt-vconj"
-leaf fn 2 "vs.core/rt-kvec?"
-leaf fn 3 "vs.core/rt-vecform?"
-leaf fn 4 "vs.core/rt-acc?"
-leaf fn 5 "vs.core/rt-seqview?"
-leaf fn 6 "vs.core/prog-h-ds-pvec"
-leaf fn 7 "vs.core/rt-map?"
-leaf fn 8 "vs.core/rt-set?"
-leaf fn 9 "vs.core/prog-h-ds-pmap"
-leaf fn 10 "Unsupported binding form: "
-leaf fn 11 "vs.core/prog-h-uuid?"
-leaf fn 12 "\x02:uuid"
-leaf fn 13 "vs.core/rt-nil"
-leaf fn 14 "vs.core/-c2-get3"
-leaf fn 15 "vs.core/prog-h-str-object"
-leaf fn 16 "vs.core/rt-nil?"
-leaf fn 17 "vs.core/prog-h-hier-class?"
-leaf fn 18 "class "
-leaf fn 19 "\x02:name"
-leaf fn 20 "vs.core/rt-str1"
-leaf fn 21 "vs.core/rt-scat"
-leaf fn 22 "vs.core/prog-h-struct?"
-leaf fn 23 " vs-struct-print"
-leaf fn 24 "vs.core/prog-h-struct-call"
-leaf fn 25 "vs.core/rt-map0"
-leaf fn 26 "\x02:vs-type"
-leaf fn 27 "java.lang.Exception"
-leaf fn 28 "vs.core/rt-passoc"
-leaf fn 29 "\x02:message"
-leaf fn 30 "throw-error"
+leaf fn 2 "vs.core/line-view?"
+leaf fn 3 "vs.core/prog-h-tuple?"
+leaf fn 4 "vs.core/rt-kvec?"
+leaf fn 5 "vs.core/rt-vecform?"
+leaf fn 6 "vs.core/rt-acc?"
+leaf fn 7 "vs.core/rt-seqview?"
+leaf fn 8 "vs.core/prog-h-ds-pvec"
+leaf fn 9 "vs.core/rt-map?"
+leaf fn 10 "vs.core/rt-set?"
+leaf fn 11 "vs.core/prog-h-ds-pmap"
+leaf fn 12 "Unsupported binding form: "
+leaf fn 13 "vs.core/prog-h-str1"
+leaf fn 14 "vs.core/rt-scat"
+leaf fn 15 "vs.core/rt-map0"
+leaf fn 16 "\x02:vs-type"
+leaf fn 17 "java.lang.Exception"
+leaf fn 18 "vs.core/rt-passoc"
+leaf fn 19 "\x02:message"
+leaf fn 20 "throw-error"
 inline vs.core/prog-h-pred-vec?
-inline vs.core/prog-h-str1
 inline vs.core/prog-h-throwable
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

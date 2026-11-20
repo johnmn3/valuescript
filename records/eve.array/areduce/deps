@@ -1,8 +1,9 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 deref
 eve.array/aget
 eve.core/count
-list
 reduced?
 vs.core/num-inc
 vs.core/num-lt

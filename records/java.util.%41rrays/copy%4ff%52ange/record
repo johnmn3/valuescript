@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Arrays/copyOfRange
 source src/java/util/Arrays.vs
 span sha256:06d27e60c950bae0c794651c3196a59f094212d631b78be2bc7991dcf4cd489e 491
-order 1007100
-module fn fn.wasm sha256:75bb67149699826b6d7cb59aeca75bae77b1cbd42b4568a069a944b6ea886c84 1900 kind=1 arity=67
+order 1007105
+module fn fn.wasm sha256:714088985c5433c1c787b3e6a0c69c6df3745c761c120f8a8377bb98620139e4 1896 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -22,7 +22,7 @@ leaf fn 14 " > "
 leaf fn 15 "java.lang.IllegalArgumentException"
 leaf fn 16 "java.util.Arrays/-default-of"
 leaf fn 17 "make-array"
-leaf fn 18 "clo-872c98be022caf45"
+leaf fn 18 "clo-4346e6e9fefe0816"
 leaf fn 19 "range"
 leaf fn 20 "map"
 leaf fn 21 "vector"
@@ -35,4 +35,4 @@ leaf fn 27 "aset"
 leaf fn 28 "next"
 leaf fn 29 "vs.core/rt-drop-own"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

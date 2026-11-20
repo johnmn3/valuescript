@@ -4,14 +4,3 @@ vs-pos 1 relative
 383 2 3 5 10 69
 393 2 2 3 10 70
 400 0 0 0 0 0
-<<<<<<< HEAD
-== clo-a3ce3c0b1576e514
-vs-pos 1 relative
-349 2 3 5 10 69
-356 0 0 0 0 0
-1485 2 2 3 10 70 vs.core/async-iter-end
-1553 0 0 0 0 0
-1554 2 2 24 2 44
-1786 0 0 0 0 0
-=======
->>>>>>> origin/main

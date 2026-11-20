@@ -1,9 +1,10 @@
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 eve.flat-io/varint
 eve.flat.chunk/off-at
 eve.flat.chunk/width-of
-list
 vs.core/num-add
 vs.core/num-inc
 vs.core/num-long

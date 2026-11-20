@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-integral
 source src/vs/core.vs
 span sha256:d55af2618aa76bcc33c793d642cec232a5a59dcdb6478dd66c57897f0614fb3f 795
+order 2231
 module fn fn.wasm sha256:b29976acd1d8410289a09a3c70bc687a3accb6482fe293ab8038ea0c879a174b 4491 kind=1
 leaf fn 0 "less-than"
 leaf fn 1 "values-equal"
@@ -35,4 +36,4 @@ inline vs.core/prog-h-fmt-rep
 inline vs.core/prog-h-fmt-trail
 inline vs.core/prog-h-fmt-upper
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

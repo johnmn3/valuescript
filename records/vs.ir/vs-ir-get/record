@@ -2,9 +2,10 @@ vs-record 1
 name vs.ir/vs-ir-get
 source src/vs/ir.vs
 span sha256:f62d396a40c84388241391c26035516cf37eac294bf8cf5f6e53168e59454d53 163
+order 61
 module fn fn.wasm sha256:0e6956b385d20041470c918fa262f109c066d976f2730eb98c248a3a165a1c5e 713 kind=1
 leaf fn 0 "vs.ir/host-type-of"
 leaf fn 1 "vs.ir/__vs-irTdFind"
 leaf fn 2 "vs.ir/type-def-get"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

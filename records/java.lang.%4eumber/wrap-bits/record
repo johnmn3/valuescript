@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Number/wrap-bits
 source src/java/lang/Number.vs
 span sha256:0fcefe6bf7c9e049efb51afddc58e2b48d10b8bf5589c298a35f0b1a0080728c 320
-order 1007008
-module fn fn.wasm sha256:2c7d675ac42973c71df343fd93308e811bb59c92c191b220f112a6d64a823ff4 2429 kind=1 arity=66
+order 1007013
+module fn fn.wasm sha256:7dc31c758fe3878e4c5efdc909dd792426a004ad7aa75fb1ec4a0f24e7dae053 2429 kind=1 arity=66
 leaf fn 0 "values-equal"
 leaf fn 1 "java.lang.Number/two32"
 leaf fn 2 "lookup-value"
@@ -15,4 +15,4 @@ leaf fn 7 "less-than"
 leaf fn 8 "values-not-equal"
 leaf fn 9 "nth"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

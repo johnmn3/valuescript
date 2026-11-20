@@ -3,7 +3,7 @@ name eve.atom/swap-attempt!
 source vendor/eve/src/eve/atom.cljc
 span sha256:cc23c8cb0daca447d9ef2f75fb693a7f2204e94bde62e9cbf41c1f9bd799651c 9309
 module meta meta.wasm sha256:c3da5230880ae190d6a9bc54a7d984e44f0d09fe7197245a9671e65f04a35d97 1920 kind=0
-module fn fn.wasm sha256:763158977e3bd4440e4e884f7c15f997e71983262eca47483ef8dd9b1fa903d0 4832 kind=1 arity=70
+module fn fn.wasm sha256:462181554410364c7e921902f6392b6d72c3276e510dbf4ff20def5a9bef0221 4832 kind=1 arity=70
 leaf meta 0 "eve.atom/swap-attempt!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -97,10 +97,10 @@ leaf fn 61 "hash-map"
 leaf fn 62 "push-thread-bindings"
 leaf fn 63 "conj"
 leaf fn 64 "identity"
-leaf fn 65 "clo-d17a825eb594b996"
+leaf fn 65 "clo-96edd8dbfa57dfae"
 leaf fn 66 "clo-162e40408396c845"
 leaf fn 67 "try-runtime"
 inline eve.atom/refresh-slabs!
 inline eve.mem/-load-i32
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

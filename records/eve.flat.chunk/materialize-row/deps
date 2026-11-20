@@ -1,10 +1,11 @@
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 eve.flat.chunk/flat-handle?
 eve.flat.chunk/row-entries
 eve.flat.chunk/unpack
 into
-list
 map
 vs.core/num-long
 vs.core/prog-h-def-meta!

@@ -3,7 +3,7 @@ name eve.net.ed25519/padd
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:50a332fc3b9696236b03b530c07bef2c5cf7277fdee0e92b3000905f853e5b71 399
 module meta meta.wasm sha256:44e2cfad0091bb3d3f8b91e0ca92acf7241154e1a5e54ec573fcf1e2028d6540 903 kind=0
-module fn fn.wasm sha256:340c2fd5749bbcd25b8f99efd08f44856320d058da4f6eb743ab2613cb39bbcd 822 kind=1 arity=66
+module fn fn.wasm sha256:8a22f55020123c9f024cef5923084131dfac1d3e3660ef663cf5fb3b44b68cf0 822 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/padd"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ leaf fn 6 "eve.net.ed25519/D2"
 inline eve.net.ed25519/fadd
 inline eve.net.ed25519/fsub
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

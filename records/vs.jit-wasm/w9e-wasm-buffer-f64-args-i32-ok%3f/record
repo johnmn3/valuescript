@@ -2,8 +2,9 @@ vs-record 1
 name vs.jit-wasm/w9e-wasm-buffer-f64-args-i32-ok?
 source src/vs/jit_wasm.vs
 span sha256:f35ea41d2398ce1ae1e1f21712ecbf455ec5873c5bb1a40859a1d6138c3b71e8 199
+order 1071
 module fn fn.wasm sha256:34b95b9b52984e05846e1293af60e86fcbc1e9fd8bcc51c11b61a8c67040e969 787 kind=1
 leaf fn 0 "vs.jit-wasm/w9e-wasm-buffer-f64-arg-i32-ok?"
 leaf fn 1 "vs.jit-wasm/w9e-wasm-buffer-f64-args-i32-ok?"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

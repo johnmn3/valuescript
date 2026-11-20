@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog--reverse--1
 source src/vs/core.vs
 span sha256:6a79897baa9724012d9c4c2727535bffb4f166629f919f39ca83a16a23a02b66 47
+order 806
 module fn fn.wasm sha256:66a79846b32f85b9d2de0e9929b3ce38bbb10b5b84e7e7bc9cc2465ac98d7afb 942 kind=1
 leaf fn 0 "vs.core/rt-items"
 leaf fn 1 "vs.core/rt-lix"
@@ -15,8 +16,4 @@ leaf fn 8 "vs.core/rt-seqat"
 leaf fn 9 "vs.core/rt-accpush"
 inline vs.core/prog-h-reversed
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

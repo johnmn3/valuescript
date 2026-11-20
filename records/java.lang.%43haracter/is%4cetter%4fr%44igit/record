@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Character/isLetterOrDigit
 source src/java/lang/Character.vs
 span sha256:6f3f8b44ff33ef82d6146d6895b645a643c492319959aeb717da6cfff8830af8 77
-order 1006954
-module fn fn.wasm sha256:0eb60c224b2be00a9ab41d0244b51c7a6d9379868393875c2b249389a910badf 2689 kind=1 arity=65
+order 1006959
+module fn fn.wasm sha256:ce7e2b2c60508a029bb7b4a5b662922fde653f867e825c477c833adc9c81cdba 2737 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"
 leaf fn 2 "string?"
@@ -28,4 +28,4 @@ leaf fn 20 "less-or-equal"
 leaf fn 21 "java.lang.Character/digit-zeros"
 leaf fn 22 "values-equal"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,9 +1,10 @@
 clojure.core/aset
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.codec/put-i32-le!
 eve.host/aset
 eve.host/unchecked-byte
-list
 reduce
 vs.core/char-count
 vs.core/num-add

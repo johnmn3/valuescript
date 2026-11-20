@@ -2,8 +2,9 @@ vs-record 1
 name vs.ir/vs-find-type-def
 source src/vs/ir.vs
 span sha256:43e065a3aec124bea92886c5dc8064c3abd614e170eba213d07bd062ee380d78 111
+order 60
 module fn fn.wasm sha256:e23b843f16cdb32c82a96b613e3285f49e2faace0750c3feede9f1e874b73ce1 475 kind=1
 leaf fn 0 "vs.ir/__vs-irTdFind"
 leaf fn 1 "vs.ir/__vs-lookupType"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

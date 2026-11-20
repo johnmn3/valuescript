@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/expand-some-thread-last
 source src/vs/macros.vs
 span sha256:1b6a3a10db80a26183d15f078e18e4a6a0c3c5a171977ab3286ce95d40ed0287 71
+order 77
 module fn fn.wasm sha256:6e3c56fac814e1dbd58160cc209149ced548895793a38266bcb8c48773054209 371 kind=1
 leaf fn 0 "vs.macros/some-chain"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

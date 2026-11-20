@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-node-idx
 source src/vs/wasm/backend.vs
 span sha256:9d6f40b4529845d9db065340981d2b373f4f1480adc2adfaa11d86ddebd4ba80 1894
+order 217
 module fn fn.wasm sha256:b23386ac96b370f488de10d3e80e61ec5e6c4bafc0b13db9eb58685ed0eb5b81 8465 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "values-equal"
@@ -53,4 +54,4 @@ inline vs.wasm.backend/elem-addr-form
 inline vs.wasm.backend/ld32
 inline vs.wasm.backend/slab-guard-form
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

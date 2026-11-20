@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog-h-lzpmap-fill
 source src/vs/core.vs
-span sha256:3669c136e7c26496794425b58ea554769ca31c78bb5322f3a1a66228962d4f04 370
-module fn fn.wasm sha256:bcd76671b126799607cf0f1656611b7d388fd070507183ef546e9396db8e6757 1018 kind=1
-module clo-57198e089fd9aeb8 clo-57198e089fd9aeb8.wasm sha256:4bffcc93913275d3f2c61642fd42c0611fb3e8d7172ba3846e80ce865571bbb6 1126 kind=1 cid=clo-57198e089fd9aeb8 capc=2 argc=0
+span sha256:e57bf6c6db2b194b05713c7cc5b2d29c6d70cc9f5c532746a2be7fabddde0a4e 375
+order 704
+module fn fn.wasm sha256:71aa3c1d58b09d722c34ae8b6d086ade809a92b591d9264819cda30b2749e1f9 1018 kind=1
+module clo-3ac6f2be29bcbad3 clo-3ac6f2be29bcbad3.wasm sha256:e045cfe4ff521e6621511c4c3355037f2d88b61248ec5dcb9fd705363304dae2 640 kind=1 cid=clo-3ac6f2be29bcbad3 capc=2 argc=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-vcount"
@@ -13,23 +14,15 @@ leaf fn 5 "vs.core/prog--first"
 leaf fn 6 "identity"
 leaf fn 7 "vs.core/prog--next"
 leaf fn 8 "vs.core/prog-h-par-stat!"
-leaf fn 9 "clo-57198e089fd9aeb8"
+leaf fn 9 "clo-3ac6f2be29bcbad3"
 leaf fn 10 "vs.core/prog-h-convey"
 leaf fn 11 "vs.core/prog-h-future-spawn"
 leaf fn 12 "vs.core/rt-vconj"
-leaf clo-57198e089fd9aeb8 0 "clojure.lang.Seqable"
-leaf clo-57198e089fd9aeb8 1 "seq"
-leaf clo-57198e089fd9aeb8 2 "vs.core/prog-h-iface-method"
-leaf clo-57198e089fd9aeb8 3 "vs.core/rt-nil?"
-leaf clo-57198e089fd9aeb8 4 "vs.core/rt-map?"
-leaf clo-57198e089fd9aeb8 5 "\x02:vs-type"
-leaf clo-57198e089fd9aeb8 6 "vs.core/rt-nil"
-leaf clo-57198e089fd9aeb8 7 "vs.core/-c2-get3"
-leaf clo-57198e089fd9aeb8 8 " vs-jview"
-leaf clo-57198e089fd9aeb8 9 "vs.core/rt-var-find"
-leaf clo-57198e089fd9aeb8 10 "vs.core/rt-call1"
-leaf clo-57198e089fd9aeb8 11 "vs.core/prog-h-hof-each"
-leaf clo-57198e089fd9aeb8 12 "vs.core/rt-accvec"
-inline vs.core/prog--mapv
+leaf clo-3ac6f2be29bcbad3 0 "vs.core/rt-vcount"
+leaf clo-3ac6f2be29bcbad3 1 "vs.core/rt-vec0"
+leaf clo-3ac6f2be29bcbad3 2 "vs.core/rt-seqat"
+leaf clo-3ac6f2be29bcbad3 3 "vs.core/rt-call1"
+leaf clo-3ac6f2be29bcbad3 4 "vs.core/rt-vconj-lin"
+inline vs.core/prog-h-pmap-run
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

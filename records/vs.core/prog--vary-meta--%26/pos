@@ -5,20 +5,10 @@ vs-pos 1 relative
 360 2 3 5 3 115
 362 2 3 43 3 59
 379 2 3 27 3 114 vs.core/prog--apply--3
-<<<<<<< HEAD
-381 2 3 60 3 77 vs.core/prog--meta--1
-1286 2 3 27 3 114 vs.core/prog--apply--3
-1288 2 3 99 3 112
-1297 2 3 78 3 113 vs.core/prog--subvec--3
-1803 2 3 27 3 114 vs.core/prog--apply--3
-2131 2 3 5 3 115
-2138 0 0 0 0 0
-=======
 381 2 3 60 3 77
 390 2 3 27 3 114 vs.core/prog--apply--3
 392 2 3 99 3 112
 401 2 3 78 3 113 vs.core/prog--subvec--3
-688 2 3 27 3 114 vs.core/prog--apply--3
-1016 2 3 5 3 115
-1023 0 0 0 0 0
->>>>>>> origin/main
+910 2 3 27 3 114 vs.core/prog--apply--3
+1238 2 3 5 3 115
+1245 0 0 0 0 0

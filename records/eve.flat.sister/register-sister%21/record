@@ -4,7 +4,7 @@ source vendor/eve/src/eve/flat/sister.cljc
 span sha256:06e7b39e48dafb3ab3733dd21131fc3f35d3e126d5f565b19033239cd89a33ec 1291
 module meta meta.wasm sha256:f8b5ecbeb85d766a46bfd7f747e158e2e02e8645504d64a1637b27c5fa75c3be 1692 kind=0
 module fn fn.wasm sha256:ca7ea981b87b302a449ae19756fe5017156a626f66d5b066beafd3d109d6e6c9 385 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:96cf012dc8456d080be7c3deb67df76ddf7e9ada3e9a324955c123926aa57e8b 1642 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:f0ed6310d4a81fe13f3c74a72c17dc9b39ccb4351f66614da15dc53b20fca825 1642 kind=1 arity=68
 leaf meta 0 "eve.flat.sister/register-sister!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,4 +55,4 @@ leaf fn.1 24 "\x01register-type!"
 leaf fn.1 25 "eve.flat.sister/chunk-var"
 inline eve.flat.sister/register-descriptor!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

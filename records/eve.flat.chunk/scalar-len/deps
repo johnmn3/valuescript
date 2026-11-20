@@ -1,10 +1,11 @@
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 eve.flat-io/u32
 eve.flat-io/u8
 eve.flat-io/varint
 ex-info
-list
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-inc

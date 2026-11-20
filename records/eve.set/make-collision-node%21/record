@@ -3,7 +3,7 @@ name eve.set/make-collision-node!
 source vendor/eve/src/eve/set.cljc
 span sha256:93f7b31888efc91da8033970b8f775dbcc8cd3677c8174c540263a7411cd9971 576
 module meta meta.wasm sha256:c6ec63bcf007104f639067730fdf529353fca9c3a2d97a6974846117f7c045b6 754 kind=0
-module fn fn.wasm sha256:042ab5e38e2eeb0f01349028889b8ac277366a88961b8ece2e2cd8e3fc23bba1 6834 kind=1 arity=67
+module fn fn.wasm sha256:ec129efc8ca6447a62c8254b1283b28ffabd30c186dfd1d6005837493e581ff2 7685 kind=1 arity=67
 leaf meta 0 "eve.set/make-collision-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,13 +30,13 @@ leaf fn 5 "vs.core/num-add"
 leaf fn 6 "number?"
 leaf fn 7 "eve.slab-io/domains"
 leaf fn 8 "deref"
-leaf fn 9 "mmap/i32"
-leaf fn 10 "nth"
-leaf fn 11 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 12 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 13 "identity"
-leaf fn 14 "eve.set/NODE_TYPE_COLLISION"
-leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "mmap/i32"
+leaf fn 11 "nth"
+leaf fn 12 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 13 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 14 "identity"
+leaf fn 15 "eve.set/NODE_TYPE_COLLISION"
 leaf fn 16 "vs.core/num-band"
 leaf fn 17 "vs.core/num-ushr"
 leaf fn 18 "vs.core/num-mul"
@@ -45,14 +45,14 @@ leaf fn 20 "eve.deftype-proto.alloc/-sio-write-u8!"
 leaf fn 21 "mmap/u16!"
 leaf fn 22 "eve.deftype-proto.alloc/-sio-write-u16!"
 leaf fn 23 "vs.core/num-zero?"
-leaf fn 24 "vs.core/num-uint"
-leaf fn 25 "mmap/store-i32!"
-leaf fn 26 "mmap/i32!"
-leaf fn 27 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 28 "clo-6f67e109c27cd7f7"
+leaf fn 24 "mmap/store-i32!"
+leaf fn 25 "mmap/i32!"
+leaf fn 26 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 27 "clo-6f67e109c27cd7f7"
+leaf fn 28 "vs.core/num-uint"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

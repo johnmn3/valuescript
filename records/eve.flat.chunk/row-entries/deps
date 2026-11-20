@@ -1,9 +1,10 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 deref
 eve.flat.chunk/batch-parts
 eve.flat.chunk/col-at
 get
-list
 mapv
 nth
 range

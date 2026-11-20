@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzpush
 source src/vs/core.vs
 span sha256:6565f39feb94e6f757d07918cba87f44e6e6938b7c80a04fbe967977c7b0f67c 140
+order 675
 module fn fn.wasm sha256:0f07f948e97a72dd1f3de56ae128dafc7ba74bb9a65254de13f80ccf036f725e 1245 kind=1
 leaf fn 0 "vs.core/rt-call1"
 leaf fn 1 "vs.core/rt-call2"
@@ -13,4 +14,4 @@ inline vs.core/prog-h-lzcall
 inline vs.core/prog-h-lzemit?
 inline vs.core/prog-h-lzval
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

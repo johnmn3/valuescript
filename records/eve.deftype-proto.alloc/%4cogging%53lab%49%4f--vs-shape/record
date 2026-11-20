@@ -21,7 +21,7 @@ module meta.13 meta.13.wasm sha256:22e1a035e68013e2acb1cb96aa71427940d6804231b4b
 module meta.14 meta.14.wasm sha256:f70db56a2e699ec7d3a2fa548621c778f0ffb2d25c5925c883eb2ee101151246 790 kind=0
 module meta.15 meta.15.wasm sha256:0ffde2a30128ba580e4242a4aeb0a6180d4dff358943ffc0470f113d6c965a4c 782 kind=0
 module meta.16 meta.16.wasm sha256:92add22a7426669b965dabb67491881386708de6e582f422554978269362bd3a 522 kind=0
-module meta.17 meta.17.wasm sha256:509e9edb9d246b14042807cb0112ea8619868ade690c99f7f95f4a965e77db9e 801 kind=0
+module meta.17 meta.17.wasm sha256:a61077264e2f4f80451f3a886e9a54053fc007a980d1ad4c1755ef6800307dc0 801 kind=0
 module meta.18 meta.18.wasm sha256:139c264b4450c085d0483dd28c81ff24245fb05983d0c1306afa912df20630d3 520 kind=0
 module meta.19 meta.19.wasm sha256:68fb2091072c77bb4a1929e05bb8acd6fecbfbe968c9a5b8a4ccacab178e65de 785 kind=0
 leaf value 0 "eve.deftype-proto.alloc/LoggingSlabIO--vs-shape"
@@ -234,7 +234,7 @@ leaf meta.17 0 "eve.deftype-proto.alloc/LoggingSlabIO"
 leaf meta.17 1 "lookup-value"
 leaf meta.17 2 "vs.core/prog-h-type-key"
 leaf meta.17 3 "identity"
-leaf meta.17 4 "clo-6c39763e47d8b31f"
+leaf meta.17 4 "clo-f19c6b319e476e33"
 leaf meta.17 5 "vs.core/rt-win-open"
 leaf meta.17 6 "vs.core/rt-win-q1"
 leaf meta.17 7 "vs.core/rt-win-q2"
@@ -262,4 +262,4 @@ leaf meta.19 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.19 11 "-sio-mem-region"
 leaf meta.19 12 "vs.core/prog-h-ptab-put!"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

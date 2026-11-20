@@ -2,10 +2,11 @@ vs-record 1
 name vs.jit-wasm/objmodel-emit-veckey-int-off
 source src/vs/jit_wasm.vs
 span sha256:16a844c12a37ec057a961613f59e4d366fe66e686ebacd0e54127616ec79cf4a 196
+order 835
 module fn fn.wasm sha256:08bddcad22f964cbf2cc886f8e68a47a7ead5d8636a44ada57fef55eb7952490 443 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6k-emit-veckey-int"
 inline vs.jit-wasm/call-arg
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

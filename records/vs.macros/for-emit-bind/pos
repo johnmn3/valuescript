@@ -107,8 +107,6 @@ vs-pos 1 relative
 15304 2 31 13 31 24 vs.macros/-sym
 15320 2 31 5 35 47
 15322 2 31 28 31 37 vs.macros/-vec1
-15341 2 -5 110 -5 117
-15777 2 31 28 31 37 vs.macros/-vec1
 15784 2 32 15 32 32 vs.macros/-sym
 15800 2 33 17 33 30 vs.macros/-sym
 15816 2 33 31 33 42 vs.macros/-vec2

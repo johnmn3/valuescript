@@ -3,7 +3,7 @@ name eve.obj/update-i32-field!
 source vendor/eve/src/eve/obj.cljc
 span sha256:398e8e9eb0c3ef2774782516359da872dcfc596793cfdac2ca45c832f28c3aa0 701
 module meta meta.wasm sha256:111c5aea7257a0bdb77957d43f90389b42a4ce42a0ccdcb2684b46b84647cd5d 947 kind=0
-module fn fn.wasm sha256:801a8845565b960a87287b6509a8fe7c1358e554c94ddc2963559392df6000fc 2902 kind=1 arity=69
+module fn fn.wasm sha256:e0d9baadfe03af03d2077e903f787bc9ee4c628669bd36e79567231959deafa1 3137 kind=1 arity=69
 leaf meta 0 "eve.obj/update-i32-field!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -67,4 +67,4 @@ inline eve.obj/field-info
 inline eve.slab-io/cas-i32!
 inline eve.slab-io/read-i32
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

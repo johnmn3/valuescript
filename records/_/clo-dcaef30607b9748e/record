@@ -1,0 +1,10 @@
+vs-record 1
+name clo-dcaef30607b9748e
+source vendor/eve/src/eve/map.cljc
+span sha256:cf1b3eb721eb2c6e9a3424ea09bb8521de000392713719d3cc183924bd78663a 5505
+order 1011124
+module clo-dcaef30607b9748e clo-dcaef30607b9748e.wasm sha256:945410ffe133f3bbc038c280c5fb8e0febade1187f4630e63db965aacb36dba5 417 kind=1 cid=clo-dcaef30607b9748e capc=2 argc=2 arity=68
+leaf clo-dcaef30607b9748e 0 "nth"
+leaf clo-dcaef30607b9748e 1 "eve.map/write-kv!"
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

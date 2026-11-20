@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Object/object?*
 source src/java/lang/Object.vs
 span sha256:bcf0f675415b990c0f4c5770672e310573fca1ee1e8883ae49462289702a7b77 74
-order 1006873
+order 1006878
 module fn fn.wasm sha256:e69c774ea07d3eb57f52b427e03fcfd53ae3ef887e025c1b0aa1ce7cc75229d0 506 kind=1 arity=65
 module clo-3b0846d6a4742527 clo-3b0846d6a4742527.wasm sha256:6448549fba3de3d90c28025d9d806070a050df4afc78a669ca32940fd99ffdad 513 kind=1 cid=clo-3b0846d6a4742527 capc=0 argc=0 arity=64
 module clo-99ccdf4f5f251c91 clo-99ccdf4f5f251c91.wasm sha256:583a8bb5932dec43158fb3f9d21e55c6457acf3daad3bb9bed9edfb8067c62ec 711 kind=1 cid=clo-99ccdf4f5f251c91 capc=0 argc=1 arity=65
@@ -47,4 +47,4 @@ leaf clo-5b4c7d04d0c169d7 14 "apply"
 leaf clo-5b4c7d04d0c169d7 15 "toString"
 leaf clo-5b4c7d04d0c169d7 16 "vs.interop/object-method"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

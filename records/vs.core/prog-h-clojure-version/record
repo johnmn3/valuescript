@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-clojure-version
 source src/vs/core.vs
 span sha256:b133d884435ad0d6300fd9c1d5f1106c41a1e114adff9ad2e02907f18d7bb7b5 88
+order 2372
 module fn fn.wasm sha256:263f2eda527fc509eb7efcfee15d5c88b279ed440135078f2c842245fdae15e8 473 kind=1
 leaf fn 0 "\x02:major"
 leaf fn 1 "\x02:minor"
@@ -10,4 +11,4 @@ leaf fn 3 "\x02:qualifier"
 leaf fn 4 "vs.core/rt-nil"
 leaf fn 5 "vs.core/rt-kvmap-own"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

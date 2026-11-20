@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/uni-reduce-init
 source src/vs/jit_wasm.vs
 span sha256:8b3cf27d64cd74285ba687555c9d27e50f44a248a908f106980adb4f4ade0e7d 56
+order 21
 module fn fn.wasm sha256:93939a04f53839b86fdd7552cfaeae0d84d28ff30e47e21f978a26f81495fce4 386 kind=1
 leaf fn 0 "vs.jit-wasm/-ir-args"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

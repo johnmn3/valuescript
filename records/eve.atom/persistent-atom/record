@@ -2,25 +2,27 @@ vs-record 1
 name eve.atom/persistent-atom
 source vendor/eve/src/eve/atom.cljc
 span sha256:0deaae8b4969de6b97f756bd0167a0d238106dbfc635a57a101ae947c9f46d8d 431
-module meta meta.wasm sha256:7b2fb67758aa90a8740be9cdc84e16738e41802a48bb35f63980707711eb0d88 926 kind=0
-module fn fn.wasm sha256:9f643332fd8b8a3b6b1790cef87a42cfe61f9c944b662712a9b101dc4eae3c23 3104 kind=1 arity=65 rest=1
+module meta meta.wasm sha256:2bf7d5e694da05582d532964ca4604f8ad3da4d9ce4397000fea63290bf03d00 982 kind=0
+module fn fn.wasm sha256:bd482b9d2b65b864e88ce76c3e86fb1834679b9dde3284143d18b68d90346e67 3112 kind=1 arity=65 rest=1
 leaf meta 0 "eve.atom/persistent-atom"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01persistent-atom"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Create or look up a named persistent atom in an mmap domain.\x0a     (persistent-atom ::counter 0)\x0a     (persistent-atom {:id ::counter :persistent \"./my-db\"} 0)\x0a     (persistent-atom 0)\x0a   Returns an MmapAtom."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01&"
-leaf meta 12 "\x01args"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-of-fnv"
+leaf meta 4 "\x02:ns"
+leaf meta 5 "eve.atom"
+leaf meta 6 "vs.core/rt-ns-of"
+leaf meta 7 "\x02:name"
+leaf meta 8 "\x01persistent-atom"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "Create or look up a named persistent atom in an mmap domain.\x0a     (persistent-atom ::counter 0)\x0a     (persistent-atom {:id ::counter :persistent \"./my-db\"} 0)\x0a     (persistent-atom 0)\x0a   Returns an MmapAtom."
+leaf meta 12 "\x02:arglists"
+leaf meta 13 "\x01&"
+leaf meta 14 "\x01args"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/char-count"
 leaf fn 1 "=="
 leaf fn 2 "\x02:value"
@@ -72,4 +74,4 @@ inline eve.atom/lookup-or-create-mmap-atom!
 inline eve.atom/parse-persistent-atom-args
 inline eve.atom/resolve-domain
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-coll-abs-scratch
 source src/vs/jit_wasm.vs
 span sha256:b0d3f27dcee10787cf44de2df150fd0fa6667615e4a0f21f426afad47edb441b 737
+order 893
 module fn fn.wasm sha256:a5174c2777ead9c1c3643c235778fdb18be0c4c291870b0c83e374b63776320b 1187 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit.wasm-builder/local-get"
@@ -18,4 +19,4 @@ leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-end"
 inline vs.jit-wasm/w6k-emit-handle-p
 inline vs.jit-wasm/w6k-scratch
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

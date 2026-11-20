@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog-h-record-from-vec
 source src/vs/core.vs
 span sha256:4e21b4c29a8420daf407767f6329249006ca110552fc08659690332b2e1245c4 516
-module fn fn.wasm sha256:7183da5e7570b5dda73ff8ada10eb08e0c8a01d7e1ce4f3d7a6d26ff20e3e77e 1964 kind=1
+order 2847
+module fn fn.wasm sha256:6e56a4e0dde159041137773d46ffa49e33a7bdd4d10819603196a6ea815c6ea5 1069 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-map0"
@@ -13,24 +14,10 @@ leaf fn 6 "vs.core/rt-typed"
 leaf fn 7 "Unexpected number of constructor arguments to class "
 leaf fn 8 "vs.core/rt-scat"
 leaf fn 9 ": got "
-leaf fn 10 "vs.core/rt-map?"
-leaf fn 11 "vs.core/prog-h-uuid?"
-leaf fn 12 "\x02:uuid"
-leaf fn 13 "vs.core/rt-nil"
-leaf fn 14 "vs.core/-c2-get3"
-leaf fn 15 "vs.core/prog-h-str-object"
-leaf fn 16 "vs.core/rt-nil?"
-leaf fn 17 "vs.core/prog-h-hier-class?"
-leaf fn 18 "class "
-leaf fn 19 "\x02:name"
-leaf fn 20 "vs.core/rt-str1"
-leaf fn 21 "vs.core/prog-h-struct?"
-leaf fn 22 " vs-struct-print"
-leaf fn 23 "vs.core/prog-h-struct-call"
-leaf fn 24 "java.lang.RuntimeException"
-leaf fn 25 "\x02:message"
-leaf fn 26 "throw-error"
-inline vs.core/prog-h-str1
+leaf fn 10 "vs.core/prog-h-str1"
+leaf fn 11 "java.lang.RuntimeException"
+leaf fn 12 "\x02:message"
+leaf fn 13 "throw-error"
 inline vs.core/prog-h-throwable
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

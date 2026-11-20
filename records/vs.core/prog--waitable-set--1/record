@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog--waitable-set--1
 source src/vs/core.vs
 span sha256:da53e74f7c44b2c397f51965b103b6a8af1e2d36ecb8ba357338ff11043cdabe 338
+order 2391
 module fn fn.wasm sha256:2e0a9384cff3c1dff2d7ad049c6d4ae7bb05bc3daf642b44eb18cdb4f24f864c 1418 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-lazy?"
@@ -24,8 +25,4 @@ leaf fn 17 "throw-error"
 inline vs.core/prog-h-throwable
 inline vs.core/prog-h-ws-collection?
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

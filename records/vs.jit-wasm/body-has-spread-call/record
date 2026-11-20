@@ -2,10 +2,11 @@ vs-record 1
 name vs.jit-wasm/body-has-spread-call
 source src/vs/jit_wasm.vs
 span sha256:8e39f5e3d9acbb8777aa014ed2c4752d7b3e121a698ac9b9313ea85eed12ee56 53
+order 1108
 module fn fn.wasm sha256:835a4e622943a4c3a4a43004a60db8dd4f8e364f9951b9505c6d0a1c7b988b29 398 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w8-walk"
 inline vs.jit-wasm/w8-body
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

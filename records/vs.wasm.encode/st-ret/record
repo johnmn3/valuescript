@@ -2,7 +2,8 @@ vs-record 1
 name vs.wasm.encode/st-ret
 source src/vs/wasm/encode.vs
 span sha256:97ce87374ef230371acf81bcbe2b856fa22ba61519addac228e1511283616b66 122
+order 13
 module fn fn.wasm sha256:6e0448b7c30ce6f7ea6a9654269d64f7c9b89fd3e8b461b3b7da5f6c9ae39dd3 382 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth-or"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

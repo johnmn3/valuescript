@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/-js-obj?
 source src/vs/macros.vs
 span sha256:9e720688ee601ef9f30ffb3ec2c6a67c5616bfeeef9d114c56df68e924bb3131 256
+order 54
 module fn fn.wasm sha256:764ba128e87adec783a2e390f101133e89812a84d49984b3a38ddb989738e61d 1322 kind=1
 leaf fn 0 "vs.macros/-defined?"
 leaf fn 1 "fn?"
@@ -11,4 +12,4 @@ inline vs.macros/-js-fn?
 inline vs.macros/-nil-or-bool?
 inline vs.macros/-num?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

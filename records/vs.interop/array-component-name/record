@@ -1,0 +1,30 @@
+vs-record 1
+name vs.interop/array-component-name
+source src/vs/interop.vs
+span sha256:350895b665a57a9b053f42b1a7ba866771ba0fc9e698ab9710635f87a5447bdc 522
+order 1006644
+module fn fn.wasm sha256:e5f9aa23eb9f88ef67dbf6997a3bde7bc34b1061d4957d56d5cf67d491067fae 1641 kind=1 arity=65
+leaf fn 0 "vs.interop/array-descriptor?"
+leaf fn 1 "subs"
+leaf fn 2 "B"
+leaf fn 3 "values-equal"
+leaf fn 4 "byte"
+leaf fn 5 "S"
+leaf fn 6 "short"
+leaf fn 7 "I"
+leaf fn 8 "int"
+leaf fn 9 "J"
+leaf fn 10 "long"
+leaf fn 11 "F"
+leaf fn 12 "float"
+leaf fn 13 "D"
+leaf fn 14 "double"
+leaf fn 15 "C"
+leaf fn 16 "char"
+leaf fn 17 "Z"
+leaf fn 18 "boolean"
+leaf fn 19 "["
+leaf fn 20 "clojure.string/starts-with?"
+leaf fn 21 "count"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

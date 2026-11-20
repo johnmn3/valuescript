@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-loop-slots
 source src/vs/jit_wasm.vs
 span sha256:59856ac6303903fe6de32761e9caf16b418171865e55f65fe50f2edd7361547b 148
+order 701
 module fn fn.wasm sha256:f74c708467cb2f6b41ec3dd12e5269f6f499aee43deec03db0dd78945db5cbcf 2350 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -20,4 +21,4 @@ inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/ir-bind-slot
 inline vs.jit-wasm/nbinds
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

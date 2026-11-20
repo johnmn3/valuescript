@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog--create-struct--&
 source src/vs/core.vs
 span sha256:98666f17e08240dcb78852c3ac42ec4d6cb4b53a04196349903e6fcaa06069ab 142
+order 2662
 module fn fn.wasm sha256:62f585208fd5e946f893c76711fcab55699fa4e5808004e102ff6c8072c17a6a 482 kind=1
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:vs-type"
@@ -10,8 +11,4 @@ leaf fn 3 "vs.core/rt-passoc"
 leaf fn 4 "\x02:keys"
 leaf fn 5 "vs.core/prog--vec--1"
 layout none
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

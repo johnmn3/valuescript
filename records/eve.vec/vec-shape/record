@@ -3,7 +3,7 @@ name eve.vec/vec-shape
 source vendor/eve/src/eve/vec.cljc
 span sha256:6db8d24425e420d9eb89aed6201ec431d6ee82a8fcade1c57f99930dc10384aa 495
 module meta meta.wasm sha256:529f6f75523fd21d3800e6d6fddf5ad27ca62e02b9e9debe63da4cc68a8e3efe 867 kind=0
-module fn fn.wasm sha256:bf55ff5e3011e6b52da5de15b3409241ffa4a93d320e8bf2d112085c9c934ce6 9298 kind=1 arity=66
+module fn fn.wasm sha256:799c4ff9e3d82f4d28be78927f8c516a6e86ef3c0e569bb86dc2bc45e644ba67 9358 kind=1 arity=66
 leaf meta 0 "eve.vec/vec-shape"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn 21 "vs.core/num-shl"
 inline eve.slab-io/read-i32
 inline eve.vec/tail-offset-calc
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

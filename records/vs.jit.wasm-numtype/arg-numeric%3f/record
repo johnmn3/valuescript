@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.wasm-numtype/arg-numeric?
 source src/vs/jit/wasm_numtype.vs
 span sha256:588e9343b8e81e65f7bf2e49dd63eee61e15ef905e96ded9811a27024d57413e 68
+order 34
 module fn fn.wasm sha256:8ef28725ea31e89ef7414a710ea7966447c46b8db72b80152aa6ad6184b5fcd0 1398 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:literal"
@@ -23,4 +24,4 @@ leaf fn 16 "\x02:mixed"
 inline vs.jit.wasm-numtype/infer-type
 inline vs.jit.wasm-numtype/numeric-type?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

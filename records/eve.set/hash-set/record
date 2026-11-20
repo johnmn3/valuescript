@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/hash-set
 source vendor/eve/src/eve/set.cljc
 span sha256:795ed24275fa3a0232ccb15af1e8031fd0f5d9e90ebb37a0a41e51290638acef 1063
-order 1010059
-module fn fn.wasm sha256:9356b00e5f341f7f8b7b484a3669ade626738e6f0f21a34c29b0f7fca064d346 1592 kind=1 arity=65 rest=1
+order 1010071
+module fn fn.wasm sha256:5732de35fae6f88cbdeae3c8ce5da38abbb7f85533933841bf6a82087618babf 1596 kind=1 arity=65 rest=1
 leaf fn 0 "seq"
 leaf fn 1 "eve.deftype-proto.alloc/ISlabIO"
 leaf fn 2 "lookup-value"
@@ -34,4 +34,4 @@ leaf fn 26 "vs.core/rt-dbl-bits"
 leaf fn 27 "vs.core/rt-struct-set-mut"
 leaf fn 28 "reduce"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

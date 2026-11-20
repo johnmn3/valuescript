@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/ftype
 source src/vs/wasm/encode.vs
 span sha256:fc9de9c9f4074ef6d4dad5be00dd5e83d4efb73b444149b54e986fb11b34c3da 2381
+order 53
 module fn fn.wasm sha256:d33a0cfe3d2560e3e626e6b7f70e91b16fd09f0fac33df67a9659487b093f378 14044 kind=1
 leaf fn 0 "symbol?"
 leaf fn 1 "vs.wasm.encode/local-type"
@@ -93,4 +94,4 @@ inline vs.wasm.encode/typed-type
 inline vs.wasm.encode/typed?
 inline vs.wasm.encode/widen
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

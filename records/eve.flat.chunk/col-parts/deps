@@ -1,8 +1,9 @@
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 eve.flat-io/varint
 eve.flat.chunk/parse-column
-list
 vs.core/num-inc
 vs.core/num-long
 vs.core/prog-h-def-meta!

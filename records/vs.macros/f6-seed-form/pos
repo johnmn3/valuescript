@@ -1,37 +1,42 @@
 == fn
 vs-pos 1 relative
-361 2 2 9 2 27 vs.macros/-val-eq
-748 2 2 3 10 19 cond
-755 2 -1 21 -1 58 vs.macros/-val-eq
-1142 2 2 3 10 19 cond
-1149 2 7 9 7 27 vs.macros/-val-eq
-1358 2 -66 7 -66 53 and
-1370 2 7 9 7 27 vs.macros/-val-eq
-1536 2 2 3 10 19 cond
-1538 2 7 36 7 46 vs.macros/-sym
-1554 2 7 28 7 93 vs.macros/-list3
-1556 2 7 55 7 65 vs.macros/-sym
-1572 2 7 47 7 80 vs.macros/-list3
-1574 2 7 66 7 77
-1581 2 7 47 7 80 vs.macros/-list3
-2013 2 7 28 7 93 vs.macros/-list3
-2015 2 7 81 7 92
-2022 2 7 28 7 93 vs.macros/-list3
-2452 2 2 3 10 19 cond
-2453 2 8 9 8 27 vs.macros/-val-eq
-2840 2 2 3 10 19 cond
-2842 2 8 36 8 46 vs.macros/-sym
-2858 2 8 28 8 93 vs.macros/-list3
-2860 2 8 55 8 65 vs.macros/-sym
-2876 2 8 47 8 80 vs.macros/-list3
-2878 2 8 68 8 79
-2885 2 8 47 8 80 vs.macros/-list3
-3317 2 8 28 8 93 vs.macros/-list3
-3319 2 8 81 8 92
-3326 2 8 28 8 93 vs.macros/-list3
-3756 2 2 3 10 19 cond
-3757 2 9 9 9 28 vs.macros/-val-eq
-4144 2 2 3 10 19 cond
-4146 2 9 29 9 36 vs.macros/-vec0
-4547 2 2 3 10 19 cond
-4557 0 0 0 0 0
+361 2 -11 16 -11 29 vs.macros/-val-eq
+463 2 -22 13 -22 41 vs.macros/f6-sym-named?
+518 2 -11 16 -11 29 vs.macros/-val-eq
+750 2 2 3 10 19 cond
+757 2 3 9 3 27 vs.macros/-val-eq
+1146 2 2 3 10 19 cond
+1153 2 7 9 7 27 vs.macros/-val-eq
+1511 2 -22 42 -22 66 vs.macros/f6-sym-named?
+1523 2 7 9 7 27 vs.macros/-val-eq
+1540 2 -27 13 -27 38 vs.macros/f6-sym-named?
+1542 2 7 36 7 46 vs.macros/-sym
+1558 2 7 28 7 93 vs.macros/-list3
+1560 2 7 55 7 65 vs.macros/-sym
+1576 2 7 47 7 80 vs.macros/-list3
+1578 2 7 66 7 77
+1586 2 7 47 7 80 vs.macros/-list3
+2018 2 7 28 7 93 vs.macros/-list3
+2020 2 -13 7 -10 13
+2028 2 7 28 7 93 vs.macros/-list3
+2329 2 -21 13 -21 37 vs.macros/f6-sym-named?
+2334 2 7 28 7 93 vs.macros/-list3
+2458 2 -27 13 -27 38 vs.macros/f6-sym-named?
+2459 2 -15 3 -9 9 vs.macros/-val-eq
+2846 2 -27 13 -27 38 vs.macros/f6-sym-named?
+2848 2 8 36 8 46 vs.macros/-sym
+2864 2 8 28 8 93 vs.macros/-list3
+2866 2 8 55 8 65 vs.macros/-sym
+2882 2 -20 25 -20 44 vs.macros/-list3
+2884 2 8 68 8 79
+2892 2 -20 25 -20 44 vs.macros/-list3
+3324 2 8 28 8 93 vs.macros/-list3
+3326 2 8 81 8 92
+3334 2 8 28 8 93 vs.macros/-list3
+3764 2 -27 13 -27 38 vs.macros/f6-sym-named?
+3765 2 9 9 9 28 vs.macros/-val-eq
+4152 2 -27 13 -27 38 vs.macros/f6-sym-named?
+4154 2 9 29 9 36 vs.macros/-vec0
+4555 2 -27 13 -27 38 vs.macros/f6-sym-named?
+4563 2 2 3 10 19 cond
+4565 0 0 0 0 0

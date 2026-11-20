@@ -2,8 +2,8 @@ vs-record 1
 name clo-5f696c3cbcd7d739
 source vendor/eve/src/eve/atom.cljc
 span sha256:6232fd8c337062582df3a833b07f593266c5d28036d4a0d41ce39e3e967416d3 1568
-order 1011246
-module clo-5f696c3cbcd7d739 clo-5f696c3cbcd7d739.wasm sha256:f56045fc67e689b97297736004da846e7ee43847e10fe11710542dca39e72a9e 7974 kind=1 cid=clo-5f696c3cbcd7d739 capc=4 argc=0 arity=68
+order 1011259
+module clo-5f696c3cbcd7d739 clo-5f696c3cbcd7d739.wasm sha256:63662fecbe57ed2ed7f5b5d0a0acd7c266b7c2739fc695df9692b86e614cc362 7926 kind=1 cid=clo-5f696c3cbcd7d739 capc=4 argc=0 arity=68
 leaf clo-5f696c3cbcd7d739 0 "eve.deftype-proto.data/ATOM_SLOT_PTR_OFFSET"
 leaf clo-5f696c3cbcd7d739 1 "lookup-value"
 leaf clo-5f696c3cbcd7d739 2 "eve.deftype-proto.data/ATOM_TABLE_START"
@@ -70,14 +70,12 @@ leaf clo-5f696c3cbcd7d739 62 "distinct"
 leaf clo-5f696c3cbcd7d739 63 "sort"
 leaf clo-5f696c3cbcd7d739 64 "clo-bbf05bf1d439879c"
 leaf clo-5f696c3cbcd7d739 65 "vs.core/rt-lng-bits"
-leaf clo-5f696c3cbcd7d739 66 "vs.core/num-uint"
-leaf clo-5f696c3cbcd7d739 67 "vs.core/num-long"
-leaf clo-5f696c3cbcd7d739 68 "reduce"
-leaf clo-5f696c3cbcd7d739 69 "\x02:ptr"
-leaf clo-5f696c3cbcd7d739 70 "\x02:name-hash"
-leaf clo-5f696c3cbcd7d739 71 "\x02:blocks"
-leaf clo-5f696c3cbcd7d739 72 "vs.core/char-count"
-leaf clo-5f696c3cbcd7d739 73 "\x02:digest"
-leaf clo-5f696c3cbcd7d739 74 "vs.core/rt-kvmap-own"
+leaf clo-5f696c3cbcd7d739 66 "reduce"
+leaf clo-5f696c3cbcd7d739 67 "\x02:ptr"
+leaf clo-5f696c3cbcd7d739 68 "\x02:name-hash"
+leaf clo-5f696c3cbcd7d739 69 "\x02:blocks"
+leaf clo-5f696c3cbcd7d739 70 "vs.core/char-count"
+leaf clo-5f696c3cbcd7d739 71 "\x02:digest"
+leaf clo-5f696c3cbcd7d739 72 "vs.core/rt-kvmap-own"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

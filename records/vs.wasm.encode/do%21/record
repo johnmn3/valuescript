@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/do!
 source src/vs/wasm/encode.vs
 span sha256:f12da813107db7054aaebdde5ab2a84749a1691fa568d19b2d180968903b1a7f 469
+order 72
 module fn fn.wasm sha256:930b7a9bb5363669e8d4a53ae0d803b66207d8027a9e04750cfb0c46d2e07694 1559 kind=1
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.compiler-utils/form-nth"
@@ -15,4 +16,4 @@ leaf fn 8 "vs.wasm.encode/ftype"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/fall-through-type
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

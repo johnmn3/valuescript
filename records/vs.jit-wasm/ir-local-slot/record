@@ -2,8 +2,9 @@ vs-record 1
 name vs.jit-wasm/ir-local-slot
 source src/vs/jit_wasm.vs
 span sha256:504d8a2ffaffd3b8305fc9258366fb6272587c66d7ad6af2c543573d298af425 48
+order 65
 module fn fn.wasm sha256:7a66d73b3cae828a72089c9e22be6a8a06216d0edad2e700eff5fcc9d09f86ec 361 kind=1
 leaf fn 0 "slot"
 leaf fn 1 "vs.jit-wasm/ir-get"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

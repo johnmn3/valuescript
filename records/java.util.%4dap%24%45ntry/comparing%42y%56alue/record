@@ -2,10 +2,10 @@ vs-record 1
 name java.util.Map$Entry/comparingByValue
 source src/java/util/Map$Entry.vs
 span sha256:66cf04758cea49bd093403da017fae643853a7648e448e9dbac0b684264effd5 229
-order 1006937
+order 1006942
 module fn fn.wasm sha256:0492f1bd437968a904c76cf88eb9fb1de8f506459efdd540e91018c4d04524d3 384 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:bb825237a20e73b561cc53bafb21ee5748d363bc985be4a9a4a6fb54553d7e0c 386 kind=1 arity=65
 leaf fn 0 "clo-e1b350f4610c9c33"
 leaf fn.1 0 "clo-0c9fd4265184ae6d"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

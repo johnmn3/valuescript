@@ -3,11 +3,8 @@ vs.core/line-view?
 vs.core/prog--vec--1
 vs.core/prog-h-cat
 vs.core/prog-h-conj-seqv
-<<<<<<< HEAD
-vs.core/prog-h-tuple?
-=======
 vs.core/prog-h-iface-method
->>>>>>> origin/main
+vs.core/prog-h-tuple?
 vs.core/rt-acclist
 vs.core/rt-accnew
 vs.core/rt-accpush

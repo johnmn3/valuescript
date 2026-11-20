@@ -1,8 +1,9 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.codec/read-i64-le
 eve.encoding/long-bits->double
 eve.host/long
-list
 vs.core/num-long
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

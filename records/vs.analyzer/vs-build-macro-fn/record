@@ -2,39 +2,36 @@ vs-record 1
 name vs.analyzer/vs-build-macro-fn
 source src/vs/analyzer.vs
 span sha256:fae4f8a64b12479a5af4dcc4ad59c361836f568e614436ea164f3d9aa0fa2cd9 2586
-module fn fn.wasm sha256:38558d61a392ab1173cd1a0e06862f0f90646418ea83111b8eb7ea1a254a3e32 2965 kind=1
-module clo-0eb5a0cacc998e53 clo-0eb5a0cacc998e53.wasm sha256:0f64c67410773701af2d133ff6954aa24483f509243cece101fe2747db52adda 1831 kind=1 cid=clo-0eb5a0cacc998e53 capc=1 argc=1
+order 808
+module fn fn.wasm sha256:ecbc78422c14a96c54e60fbfb476cda969264660f0d2e7f3b135684764bbd314 2970 kind=1
+module clo-b2f9e7da45cdc311 clo-b2f9e7da45cdc311.wasm sha256:67d830549bb517f9deff2cfa069c1c47ebc52ea7357f3dffe093438a783bc45a 1832 kind=1 cid=clo-b2f9e7da45cdc311 capc=1 argc=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"
-leaf fn 2 "form-count"
-leaf fn 3 "greater-than"
-leaf fn 4 "vs.analyzer/reader-accum-new"
-leaf fn 5 "identity"
+leaf fn 2 "identity"
+leaf fn 3 "form-count"
+leaf fn 4 "greater-than"
+leaf fn 5 "vs.analyzer/reader-accum-new"
 leaf fn 6 "vs.analyzer/form-slice"
 leaf fn 7 "vs.analyzer/single-arity-shape"
 leaf fn 8 "vs.analyzer/accumulator-push"
-leaf fn 9 "clo-0eb5a0cacc998e53"
+leaf fn 9 "clo-b2f9e7da45cdc311"
 leaf fn 10 "make-variadic-fn"
 leaf fn 11 "values-equal"
 leaf fn 12 "vs.analyzer/vs-build-single-arity"
 leaf fn 13 "\x02:expander"
 leaf fn 14 "get"
-leaf clo-0eb5a0cacc998e53 0 "count"
-leaf clo-0eb5a0cacc998e53 1 "vs.analyzer/reader-accum-new"
-leaf clo-0eb5a0cacc998e53 2 "nth"
-leaf clo-0eb5a0cacc998e53 3 "vs.analyzer/accumulator-push"
-leaf clo-0eb5a0cacc998e53 4 "vs.analyzer/form-slice"
-leaf clo-0eb5a0cacc998e53 5 "js-length"
-leaf clo-0eb5a0cacc998e53 6 "js-nth"
-leaf clo-0eb5a0cacc998e53 7 "vs.analyzer/arity-shape-rest-param"
-leaf clo-0eb5a0cacc998e53 8 "vs.analyzer/arity-shape-fixed-count"
-leaf clo-0eb5a0cacc998e53 9 "greater-or-equal"
-leaf clo-0eb5a0cacc998e53 10 "values-equal"
-leaf clo-0eb5a0cacc998e53 11 "vs.analyzer/expand-with-shape"
+leaf clo-b2f9e7da45cdc311 0 "count"
+leaf clo-b2f9e7da45cdc311 1 "vs.analyzer/reader-accum-new"
+leaf clo-b2f9e7da45cdc311 2 "nth"
+leaf clo-b2f9e7da45cdc311 3 "vs.analyzer/accumulator-push"
+leaf clo-b2f9e7da45cdc311 4 "vs.analyzer/form-slice"
+leaf clo-b2f9e7da45cdc311 5 "js-length"
+leaf clo-b2f9e7da45cdc311 6 "js-nth"
+leaf clo-b2f9e7da45cdc311 7 "vs.analyzer/arity-shape-rest-param"
+leaf clo-b2f9e7da45cdc311 8 "vs.analyzer/arity-shape-fixed-count"
+leaf clo-b2f9e7da45cdc311 9 "greater-or-equal"
+leaf clo-b2f9e7da45cdc311 10 "values-equal"
+leaf clo-b2f9e7da45cdc311 11 "vs.analyzer/expand-with-shape"
 inline vs.analyzer/accumulator-from-args
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

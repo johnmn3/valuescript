@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/->Buf
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:c06ad9890f2c5accb2a4ff237ff8482adcdd2f6eb1e16c32035facf1038a2c76 5563
-order 1008779
+order 1008790
 module fn fn.wasm sha256:1eaf72209749cb341a81152be9e2d4ab7404d92d0a1939c2d654d0c736116307 529 kind=1 arity=67
 module clo-b97b6d4a8b210453 clo-b97b6d4a8b210453.wasm sha256:2134a8b2a56f67097aa11afb3c2e1dc80c3783f068385998d6726b7788516f53 403 kind=1 cid=clo-b97b6d4a8b210453 capc=0 argc=1 arity=65
 module clo-5a2801b0300af829 clo-5a2801b0300af829.wasm sha256:e53b17e08771566999c158af813a3ad62faeaba241d83dd9ec37462f21270417 403 kind=1 cid=clo-5a2801b0300af829 capc=0 argc=1 arity=65
@@ -12,7 +12,7 @@ module clo-8521142a4186f259 clo-8521142a4186f259.wasm sha256:99fab01fd4bc5335141
 module clo-f1533e66f5caa951 clo-f1533e66f5caa951.wasm sha256:ea9fa4bac29a074c2c678c9a73dcd69c393ea612cc67d7f50feebf5db6714570 394 kind=1 cid=clo-f1533e66f5caa951 capc=0 argc=2 arity=66
 module clo-8eaa738da1e544ed clo-8eaa738da1e544ed.wasm sha256:1c525b260b7a56b922f5dc9a271faca39302051cd297996044cd88d103f4565f 394 kind=1 cid=clo-8eaa738da1e544ed capc=0 argc=2 arity=66
 module clo-4a2c0c1a41fa49d6 clo-4a2c0c1a41fa49d6.wasm sha256:b04376539bbe3f58900a7ba2b5bbf7423df31648d2de8758c7faefd85ecbcfe3 1472 kind=1 cid=clo-4a2c0c1a41fa49d6 capc=0 argc=2 arity=66
-module clo-567a4a56144cfd97 clo-567a4a56144cfd97.wasm sha256:cc9a170fdcd1fc7ef1ad1d410fdc9e428b486f949920baab6f3246a8fbcacd52 894 kind=1 cid=clo-567a4a56144cfd97 capc=0 argc=2 arity=66
+module clo-567a4a56144cfd97 clo-567a4a56144cfd97.wasm sha256:f80519503d1b868cce0b42f23d8eca81dc0b25ef09b1dcf55735dd4eb19f734a 890 kind=1 cid=clo-567a4a56144cfd97 capc=0 argc=2 arity=66
 module clo-202f556516c36317 clo-202f556516c36317.wasm sha256:152a62efd2ee639666daa28c4f6cb047df5df489e12cad1d095977d7074378ad 1736 kind=1 cid=clo-202f556516c36317 capc=0 argc=4 arity=68
 module clo-75bb07f3a33cdd57 clo-75bb07f3a33cdd57.wasm sha256:ebe09375362b939056be6b30bc4041120d80d5daa31dc5c3e6bf750fed583237 542 kind=1 cid=clo-75bb07f3a33cdd57 capc=0 argc=2 arity=66
 module clo-d22aa0613e2c9ac5 clo-d22aa0613e2c9ac5.wasm sha256:afb984e1f4242410666cb04e2c8a14fdd85e9fdc7770ba59ba5ece817ac24f92 638 kind=1 cid=clo-d22aa0613e2c9ac5 capc=0 argc=3 arity=67
@@ -73,9 +73,9 @@ leaf clo-4a2c0c1a41fa49d6 17 "vs.core/rt-lng-bits"
 leaf clo-4a2c0c1a41fa49d6 18 "eve.flat-io/buf-i64"
 leaf clo-567a4a56144cfd97 0 "vs.core/rt-lng-bits"
 leaf clo-567a4a56144cfd97 1 "eve.flat-io/buf-u8"
-leaf clo-567a4a56144cfd97 2 "vs.core/num-band"
-leaf clo-567a4a56144cfd97 3 "vs.core/num-bor"
-leaf clo-567a4a56144cfd97 4 "vs.core/num-lt"
+leaf clo-567a4a56144cfd97 2 "vs.core/num-lt"
+leaf clo-567a4a56144cfd97 3 "vs.core/num-band"
+leaf clo-567a4a56144cfd97 4 "vs.core/num-bor"
 leaf clo-567a4a56144cfd97 5 "vs.core/num-ushr"
 leaf clo-202f556516c36317 0 "\x02:b"
 leaf clo-202f556516c36317 1 "vs.core/prog-h-raw-get"
@@ -108,4 +108,4 @@ leaf clo-d22aa0613e2c9ac5 5 "aset"
 leaf clo-d22aa0613e2c9ac5 6 "vs.core/num-add"
 leaf clo-d22aa0613e2c9ac5 7 "vs.core/num-shr"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

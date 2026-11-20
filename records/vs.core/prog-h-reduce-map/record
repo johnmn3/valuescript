@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-reduce-map
 source src/vs/core.vs
 span sha256:4366adaca041e880ec2021bf19d9b9f99b563d966942863e40a7d2890e67fa94 613
+order 781
 module fn fn.wasm sha256:4a8087758002b187876bf406dcfddc6efbcada5a7a4683b3ded8bd9d14866520 1443 kind=1
 leaf fn 0 "vs.core/rt-count"
 leaf fn 1 "vs.core/rt-call0"
@@ -12,4 +13,4 @@ leaf fn 5 "vs.core/rt-map-entry"
 leaf fn 6 "vs.core/rt-call2"
 leaf fn 7 "vs.core/prog-h-reduced?"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

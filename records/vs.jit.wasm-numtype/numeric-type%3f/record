@@ -2,10 +2,11 @@ vs-record 1
 name vs.jit.wasm-numtype/numeric-type?
 source src/vs/jit/wasm_numtype.vs
 span sha256:6eea236dc96a11fd555edcd7ec6b2ab8295f6294444601f1d4b0a699d52ad79c 77
+order 20
 module fn fn.wasm sha256:885473b01d3fa7b64b4b4a585ba57f7dd5a0661b27adbe52a93882d12ffc4fea 586 kind=1
 leaf fn 0 "\x02:int32"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x02:float64"
 leaf fn 3 "\x02:mixed"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -3,7 +3,7 @@ name eve.atom/update-heartbeat!
 source vendor/eve/src/eve/atom.cljc
 span sha256:f9b4e6deaba66231a4428de243e53925c761f5ab7984bc0a3e45b6e6a49d971a 83
 module meta meta.wasm sha256:598fdea6529551cfc3dc4d311203c4143010e2b79cb0f8c829395b031f8ef176 673 kind=0
-module fn fn.wasm sha256:ca9d8049aae0d4933d24d439e0451ec3e875d6d47e233fd297c6dc50f820e109 1282 kind=1 arity=66
+module fn fn.wasm sha256:0a4c578c91a8fffe52b289f088c9dda29c3f93e654a01917143c3fe9c515c6f4 2096 kind=1 arity=66
 leaf meta 0 "eve.atom/update-heartbeat!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ leaf fn 15 "vs.core/rt-ptab-call3"
 leaf fn 16 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
 inline eve.atom/write-heartbeat!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

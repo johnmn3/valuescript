@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mmap-addr
 source src/vs/jit_wasm.vs
 span sha256:add5a4162d221837b30b62b3863574a4f626c2e2a8884197ba8f475d76fdade8 394
+order 481
 module fn fn.wasm sha256:be287ac793903590eb83359502eb0eb1d8f9632be39af12217bd7a5b7ab679e7 668 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-const-int"
@@ -11,4 +12,4 @@ leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-else"
 leaf fn 5 "vs.jit.wasm-builder/i32-load"
 leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-end"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Double/digit-inc
 source src/java/lang/Double.vs
 span sha256:49fddb98f040c99f5099b43ae17dee3b4f9a39187bcf836afb1b1d013025f38c 294
-order 1007033
+order 1007038
 module fn fn.wasm sha256:848905bf7948d4a41eddb6d995c4916da1064e764288864585d27edfe54e89d0 886 kind=1 arity=65
 leaf fn 0 "count"
 leaf fn 1 "cons"
@@ -10,4 +10,4 @@ leaf fn 2 "vec"
 leaf fn 3 "nth"
 leaf fn 4 "assoc"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

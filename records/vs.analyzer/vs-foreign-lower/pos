@@ -16,14 +16,6 @@ vs-pos 1 relative
 562 2 4 5 4 21
 599 2 2 3 6 13 cond
 601 2 4 35 4 68 vs.analyzer/vs-foreign-lower-items
-<<<<<<< HEAD
-870 2 4 22 4 69
-877 2 2 3 6 13 cond
-878 2 5 5 5 18
-994 2 2 3 6 13 cond
-996 2 5 31 5 64 vs.analyzer/vs-foreign-lower-items
-1265 2 5 19 5 65 vs.analyzer/reader-map
-=======
 640 2 -10 16 -10 83 and
 645 2 4 35 4 68 vs.analyzer/vs-foreign-lower-items
 674 2 -9 16 -9 25
@@ -66,6 +58,5 @@ vs-pos 1 relative
 1102 2 -7 7 -7 16
 1110 2 5 31 5 64 vs.analyzer/vs-foreign-lower-items
 1265 2 -10 16 -10 83 and
->>>>>>> origin/main
 1276 2 2 3 6 13 cond
 1282 0 0 0 0 0

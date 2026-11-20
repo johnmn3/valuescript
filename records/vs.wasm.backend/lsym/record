@@ -2,9 +2,10 @@ vs-record 1
 name vs.wasm.backend/lsym
 source src/vs/wasm/backend.vs
 span sha256:396df147881e26d285d0e0cfbd95dc63fd7d95d6f2e43dd455f6d54e4cb39d52 89
+order 10
 module fn fn.wasm sha256:33df55fc63b98f9515912fea1e213638e01bdd585a5bf97ae14023f2ad2d56e0 389 kind=1
 leaf fn 0 "l"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

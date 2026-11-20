@@ -2,7 +2,8 @@ vs-record 1
 name vs.ir/ir-refs-vec
 source src/vs/ir.vs
 span sha256:75068430fb8ddf846ff83c873795e1199bfb283ee4463e2b77e59cf6ca928ae5 57
+order 87
 module fn fn.wasm sha256:c5d5de567064d4334aaef65b87f34e8a5ad2fdbc25ce8c8e012afd4087917762 353 kind=1
 leaf fn 0 "vs.reader/form-list-of"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

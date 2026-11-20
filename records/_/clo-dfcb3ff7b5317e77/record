@@ -2,8 +2,8 @@ vs-record 1
 name clo-dfcb3ff7b5317e77
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:b48047a5863b5a39e3e97d5ddc622298936ff0573b399da6a54baf85009e703f 357
-order 1010496
-module clo-dfcb3ff7b5317e77 clo-dfcb3ff7b5317e77.wasm sha256:82ef124a2f293c84e86abf642b8fcee1930ed6d9c37922cd2ad37dda7a779db8 5411 kind=1 cid=clo-dfcb3ff7b5317e77 capc=0 argc=2 arity=66
+order 1010508
+module clo-dfcb3ff7b5317e77 clo-dfcb3ff7b5317e77.wasm sha256:b58a739d642deeaeeb61e64cac41925acd320407aeeffc5432fcd672402d74c8 5544 kind=1 cid=clo-dfcb3ff7b5317e77 capc=0 argc=2 arity=66
 leaf clo-dfcb3ff7b5317e77 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
 leaf clo-dfcb3ff7b5317e77 1 "lookup-value"
 leaf clo-dfcb3ff7b5317e77 2 "vs.core/rt-ptab-call1"
@@ -14,11 +14,11 @@ leaf clo-dfcb3ff7b5317e77 6 "vs.core/num-add"
 leaf clo-dfcb3ff7b5317e77 7 "number?"
 leaf clo-dfcb3ff7b5317e77 8 "eve.slab-io/domains"
 leaf clo-dfcb3ff7b5317e77 9 "deref"
-leaf clo-dfcb3ff7b5317e77 10 "mmap/i32"
-leaf clo-dfcb3ff7b5317e77 11 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf clo-dfcb3ff7b5317e77 12 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf clo-dfcb3ff7b5317e77 13 "identity"
-leaf clo-dfcb3ff7b5317e77 14 "vs.core/rt-lng-bits"
+leaf clo-dfcb3ff7b5317e77 10 "vs.core/rt-lng-bits"
+leaf clo-dfcb3ff7b5317e77 11 "mmap/i32"
+leaf clo-dfcb3ff7b5317e77 12 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf clo-dfcb3ff7b5317e77 13 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf clo-dfcb3ff7b5317e77 14 "identity"
 leaf clo-dfcb3ff7b5317e77 15 "vs.core/num-band"
 leaf clo-dfcb3ff7b5317e77 16 "vs.core/num-ushr"
 leaf clo-dfcb3ff7b5317e77 17 "vs.core/num-mul"
@@ -51,4 +51,4 @@ leaf clo-dfcb3ff7b5317e77 43 "clo-e4ede269f6e92b71"
 leaf clo-dfcb3ff7b5317e77 44 "vs.core/prog-h-state-swap-stmt2"
 leaf clo-dfcb3ff7b5317e77 45 "vs.core/prog-h-ptab-put!"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

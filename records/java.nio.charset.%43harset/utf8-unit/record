@@ -2,8 +2,8 @@ vs-record 1
 name java.nio.charset.Charset/utf8-unit
 source src/java/nio/charset/Charset.vs
 span sha256:a4f114caad1069d286af16b18c52ac8ac82c863770344697859917bc5a08030d 2399
-order 1007452
-module fn fn.wasm sha256:d9b60d84c8a35ad8e38905feee323d651a31365e9cb7072400f3232744fb5196 11443 kind=1 arity=68
+order 1007460
+module fn fn.wasm sha256:e50f0b911858baa891fda3cd131c4de9faa9a7748d94bd80ec41ddc73a684198 11539 kind=1 arity=68
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -17,4 +17,4 @@ leaf fn 9 "less-than"
 leaf fn 10 "values-not-equal"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

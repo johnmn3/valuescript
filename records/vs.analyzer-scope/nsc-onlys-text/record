@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer-scope/nsc-onlys-text
 source src/vs/analyzer_scope.vs
 span sha256:900afa17916add22eb97b6d13e88959d6fff0a846ba7ea0f7b874dd6aa25eb06 583
-module fn fn.wasm sha256:a4bab877230d999bb43de307177cd1a0edc822567d5542c92f56021d7e039a06 1860 kind=1
+order 108
+module fn fn.wasm sha256:b2d0e3e7cdfbdd6f20fed848244fe5d22245c27b4d14f27cd125d85fc3041bff 1860 kind=1
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
 leaf fn 1 "nsc: not an NsContext (no NSCTX)"
 leaf fn 2 "ex-info"
@@ -16,8 +17,4 @@ leaf fn 9 " "
 leaf fn 10 "str"
 inline vs.analyzer-scope/-nx
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

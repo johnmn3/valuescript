@@ -2,9 +2,10 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-patch5
 source src/vs/jit/wasm_builder.vs
 span sha256:8b1bbf13a70685594fc936452bdffd6a213148bc2fe279f183decc92ba517887 490
+order 44
 module fn fn.wasm sha256:391bbb70f312f7bc7fdf5a93a6146ad84855cbfe8903d5b73bf38c39cca75fbd 1184 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-patch-byte"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "\x02:ok"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

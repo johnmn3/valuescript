@@ -3,7 +3,7 @@ name eve.set/read-set-header
 source vendor/eve/src/eve/set.cljc
 span sha256:7a447b3c70d22ab94b7d6b4022c42db629b210e875bdb4032587eafc5ba0d630 157
 module meta meta.wasm sha256:871e0d50494f32f04341f6cf30f9e246ce4eeb083216fad76f5cac3b58cd36ed 669 kind=0
-module fn fn.wasm sha256:6eb11393775e80aa7107b526789ddca932d39c888b895d0db2f273bb8963c673 4038 kind=1 arity=66
+module fn fn.wasm sha256:6552b570d6e50bc42d4667b0cc902b908cf3e97592bc86cf8dcc48b793363183 4062 kind=1 arity=66
 leaf meta 0 "eve.set/read-set-header"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 12 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
 leaf fn 13 "vs.core/num-ushr"
 inline eve.slab-io/read-i32
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

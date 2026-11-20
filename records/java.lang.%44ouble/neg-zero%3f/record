@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Double/neg-zero?
 source src/java/lang/Double.vs
 span sha256:fd14f3d254d44ba5b8c0be2970ad8fe3f169f527836900eb2fc6a11ffd32cf7b 82
-order 1007017
+order 1007022
 module fn fn.wasm sha256:98c09ad2249f00a79eb8ad2b919c29647bebead357e05db98d5d45a0ec6b0ef3 582 kind=1 arity=65
 leaf fn 0 "values-equal"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

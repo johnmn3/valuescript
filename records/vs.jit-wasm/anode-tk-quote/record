@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/anode-tk-quote
 source src/vs/jit_wasm.vs
 span sha256:9fef728790b6970e1b700abfc7004ae2414b82ba629bc5420fdbdd7326c651c3 67
+order 801
 module fn fn.wasm sha256:78b6cb200786ac3f97f1f0dbe7ee6be496cfbf17eedea1fc816a0108e5267d8a 333 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

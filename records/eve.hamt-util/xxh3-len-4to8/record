@@ -3,7 +3,7 @@ name eve.hamt-util/xxh3-len-4to8
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:f866835db4353a4614d978e4a336bcf0b0caaa776a931aa924482d1bc848b71c 501
 module meta meta.wasm sha256:0bd417759612a142f50ecff7debf2693856e10e5cb7c96f603ec3d3780e5349a 731 kind=0
-module fn fn.wasm sha256:2614f3f3d792dc7ca566518370b4cacb088d4153aefe25258b7c6c37f2880d76 19363 kind=1 arity=66
+module fn fn.wasm sha256:fdf9d395a87033644546799bac5b6cd8290538177f4cce8f7d29e6fb350fd4c2 16019 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xxh3-len-4to8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,8 +23,8 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "aget"
 leaf fn 2 "vs.core/num-band"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-sub"
 leaf fn 6 "eve.hamt-util/xxh3-secret"
 leaf fn 7 "lookup-value"
@@ -51,4 +51,4 @@ inline eve.hamt-util/shl64
 inline eve.hamt-util/shr64
 inline eve.hamt-util/xor64
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

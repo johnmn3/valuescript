@@ -2,15 +2,15 @@ vs-record 1
 name java.nio.charset.cjk/eucjp-encode
 source src/java/nio/charset/cjk.vs
 span sha256:245728552e1ec05ebb198e194f3014aad8137478afaf72c2a01dde4e446e60d3 398
-order 1007439
-module fn fn.wasm sha256:1ff098654f5a8ecb7415a566f171fe77be3b3602dcfc77a5de0a703593acd846 505 kind=1 arity=65
+order 1007447
+module fn fn.wasm sha256:a18035cb5548f2cae622ddfc20ee0dee2acb667a4b765b4dc118136c52d7d114 505 kind=1 arity=65
 leaf fn 0 "bytes"
 leaf fn 1 "lookup-value"
-leaf fn 2 "clo-61093d857afee259"
+leaf fn 2 "clo-83dca7addb34c63d"
 leaf fn 3 "int"
 leaf fn 4 "seq"
 leaf fn 5 "mapv"
 leaf fn 6 "map"
 leaf fn 7 "apply"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

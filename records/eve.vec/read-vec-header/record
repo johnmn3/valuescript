@@ -3,7 +3,7 @@ name eve.vec/read-vec-header
 source vendor/eve/src/eve/vec.cljc
 span sha256:3f04c8aeb22b99682c3ebcbe3d8e3ee25fbd7ce10d36223fe5ace9bc482c1c9b 329
 module meta meta.wasm sha256:efa28d694a0db357177f37b57697cb348d0c3a6ae31e74f82118f61524b14e50 669 kind=0
-module fn fn.wasm sha256:b4705f9c71e36522c8156437a4fa4c05b57515e1912113ec249f7fdfbf3bd27c 8941 kind=1 arity=66
+module fn fn.wasm sha256:533308e19ecb01f6b9045797a76f2e41d479d4d6312ede68423ad87278dcf6b7 9001 kind=1 arity=66
 leaf meta 0 "eve.vec/read-vec-header"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ leaf fn 15 "eve.vec/SABVECROOT_TAIL_LEN_OFFSET"
 leaf fn 16 "vs.core/num-ushr"
 inline eve.slab-io/read-i32
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

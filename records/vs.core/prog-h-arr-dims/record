@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-arr-dims
 source src/vs/core.vs
 span sha256:e723918500398c56e0ba5a47934b55cbbe00f7201ddb04ada9884173457e8b56 332
+order 1210
 module fn fn.wasm sha256:87956350f27a6b4226c9cc0600e094edcaade9849bec7912f574545f0a935507 982 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "values-equal"
@@ -12,8 +13,4 @@ leaf fn 5 "vs.core/rt-seqn"
 leaf fn 6 "vs.core/prog-h-arr-dims"
 leaf fn 7 "vs.core/rt-acc-set"
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

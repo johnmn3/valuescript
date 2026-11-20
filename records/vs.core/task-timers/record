@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/task-timers
 source src/vs/core.vs
 span sha256:a62d23268753e9da3e3285750626693b889396ee2e0c9d71570a4c7d96601183 145
+order 1333
 module fn fn.wasm sha256:0ff37b1ad723aacec9b69ff5ec2f63b317533f1a0e00b858bc56cc13a27bcddf 582 kind=1
 leaf fn 0 " vs-task-timers"
 leaf fn 1 "vs.core/rt-var-find"
@@ -10,4 +11,4 @@ leaf fn 3 "vs.core/rt-vec0"
 leaf fn 4 "vs.core/rt-atom-new"
 leaf fn 5 "vs.core/rt-var-put-absent!"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

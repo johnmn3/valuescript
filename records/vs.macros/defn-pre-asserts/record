@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/defn-pre-asserts
 source src/vs/macros.vs
 span sha256:3a9c0216ef0355a6dfd643049ffb5a97ca35b6019a1fe9a52cc8f2dfdb316faa 410
+order 137
 module fn fn.wasm sha256:c4857d342135bf360f7721104b2cf0d09aed11ca746a03b1ea793001fdb42d37 1474 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
@@ -16,4 +17,4 @@ leaf fn 9 "vs.macros/assert-each"
 leaf fn 10 "vs.macros/-form-into"
 inline vs.macros/-vec0
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

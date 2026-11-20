@@ -2,14 +2,14 @@ vs-record 1
 name java.lang.Double/equals?
 source src/java/lang/Double.vs
 span sha256:9ad32b55f876830dc51ea4a2109f4d0c1652aba843cdb7a7d3e40827a7905079 201
-order 1007052
+order 1007057
 module fn fn.wasm sha256:716254045a5fe358fb5c1ddd3e65ced7ba79ecca50db2d0f81c7c98fb432a9cc 655 kind=1 arity=66
-module clo-131f18eb6638b7c6 clo-131f18eb6638b7c6.wasm sha256:129bf83bf52d715fcc03ac939dbfd16ddc27d93776eddd1d4bef1620ff897814 3264 kind=1 cid=clo-131f18eb6638b7c6 capc=0 argc=1 arity=65
+module clo-131f18eb6638b7c6 clo-131f18eb6638b7c6.wasm sha256:f4ffa3eccc7adc6c26868eafec40a0e553b04400fad00fce9d11e1e3cdbb1d8b 3268 kind=1 cid=clo-131f18eb6638b7c6 capc=0 argc=1 arity=65
 module clo-0d651003f59ebce0 clo-0d651003f59ebce0.wasm sha256:8feeb5f9f6813661ca929474fc8d2c1bc64e405548d684da38b5cf5b4e2e7913 345 kind=1 cid=clo-0d651003f59ebce0 capc=0 argc=1 arity=65
 module clo-c716c95d51f98818 clo-c716c95d51f98818.wasm sha256:0c171964ce79c203ce05553059290aebb48682edadd12747c4d0830ca04e5d15 770 kind=1 cid=clo-c716c95d51f98818 capc=0 argc=1 arity=65
 module clo-83ca798f9f1cf268 clo-83ca798f9f1cf268.wasm sha256:6d9d90804044837add595fe779e2de46ffd6b84f43972154a1e02e594bccc4ea 670 kind=1 cid=clo-83ca798f9f1cf268 capc=0 argc=1 arity=65
-module clo-3d209e23667eae6d clo-3d209e23667eae6d.wasm sha256:237011c199bdc7388e69e11be1718f39b8b34ddde90aba5da3a792e9004e3ed2 2758 kind=1 cid=clo-3d209e23667eae6d capc=0 argc=1 arity=65
-module clo-cee437ec3df28845 clo-cee437ec3df28845.wasm sha256:374fb4fc6f04b5ea04bfb2a2195c222cf608d6503eae342a113c43b689870734 2758 kind=1 cid=clo-cee437ec3df28845 capc=0 argc=1 arity=65
+module clo-3d209e23667eae6d clo-3d209e23667eae6d.wasm sha256:e886a2935526add0be953dd584ec4a4717e2759b547bf82064419ad59a95da72 2758 kind=1 cid=clo-3d209e23667eae6d capc=0 argc=1 arity=65
+module clo-cee437ec3df28845 clo-cee437ec3df28845.wasm sha256:f00e186a42b9a9554f4976c68ca14c362d5a3348325c7f3d53e53295c0f2b8da 2758 kind=1 cid=clo-cee437ec3df28845 capc=0 argc=1 arity=65
 module clo-78d39091435bbd03 clo-78d39091435bbd03.wasm sha256:a1f60951f2fc3aa247020687099270a0ea17723feb965701c7624a85bf09cbfc 335 kind=1 cid=clo-78d39091435bbd03 capc=0 argc=1 arity=65
 module clo-06681e27ffeb05d0 clo-06681e27ffeb05d0.wasm sha256:69010516a53bdfc5448af504faac8eb0ec33a68dc1e95972ec1017a96a57dead 555 kind=1 cid=clo-06681e27ffeb05d0 capc=0 argc=1 arity=65
 module clo-c4f56c5ce61d185f clo-c4f56c5ce61d185f.wasm sha256:9a44a51587a47075b4a52768f036815e50466a0b43b50677efe8460bda60686f 867 kind=1 cid=clo-c4f56c5ce61d185f capc=0 argc=2 arity=66
@@ -145,4 +145,4 @@ leaf clo-217783048f75d5a3 19 "java.lang.Double/js-number-str"
 leaf clo-217783048f75d5a3 20 "first"
 leaf clo-217783048f75d5a3 21 "java.lang.Double/toPrecision"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

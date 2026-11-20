@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/skip-kv-at
 source vendor/eve/src/eve/map.cljc
 span sha256:7f53b716d5916f295792c8770a8809681455dc6c9064cf44594a862c28483864 284
-module meta meta.wasm sha256:27ae3554db3a20f64f1fc76d32a2b0e82d446e725bc4b1aa2785a9652940115e 838 kind=0
-module fn fn.wasm sha256:5f1c0e910f52f7fd214c1397425f9af0e9af76effc4be47aebb5048bbdc32507 1061 kind=1 arity=67
+module meta meta.wasm sha256:ac9c72f440fd4ebd99ff1a22b6ef6618fe5c9ebe22ec8aa7277245ca150f0234 955 kind=0
+module fn fn.wasm sha256:26525cedb45271da08bb07dba9da41466569d33c256eddbe0339afd7f23a6bf1 1509 kind=1 arity=67
 leaf meta 0 "eve.map/skip-kv-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,15 +17,18 @@ leaf meta 9 "Skip a KV pair at pos within node, returning offset after it."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01node-off"
-leaf meta 13 "\x01pos"
-leaf meta 14 "\x02:private"
+leaf meta 13 "\x02:tag"
+leaf meta 14 "\x01long"
 leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 16 "with-meta"
+leaf meta 17 "\x01pos"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "eve.deftype-proto.alloc/node-i32"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.core/num-long"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

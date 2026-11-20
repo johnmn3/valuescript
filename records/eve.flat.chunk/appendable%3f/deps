@@ -1,11 +1,12 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 contains?
 eve.flat.chunk/rep-has-map?
 eve.flat.chunk/rep-symbols
 eve.flat.chunk/writer-cx-of
 every?
 get
-list
 not
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

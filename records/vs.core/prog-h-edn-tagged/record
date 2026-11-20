@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog-h-edn-tagged
 source src/vs/core.vs
 span sha256:b895505e7fcf9ccd9be79991e2826339c1da2d082bed76e8f6fc3b517ab67a20 1188
-module fn fn.wasm sha256:300d65cd210d753e0ec53856772ec6afdeb911bb7c98985267f0f712bd1b3bfb 3945 kind=1
+order 2358
+module fn fn.wasm sha256:0ca5368bb90a4a9c68a783d8f49c92dc2f34fed6a3f33a6b9d153d8dc36f722f 4330 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-edn-read"
 leaf fn 2 "vs.core/prog--nth--3"
@@ -47,10 +48,14 @@ leaf fn 40 "vs.core/prog-h-throwable"
 leaf fn 41 "#uuid data not a string"
 leaf fn 42 "\x02:default"
 leaf fn 43 "No reader function for tag "
-leaf fn 44 "vs.core/prog-h-str1"
-leaf fn 45 "vs.core/rt-call2"
-leaf fn 46 "vs.core/rt-vec0"
-leaf fn 47 "vs.core/rt-vconj-lin"
+leaf fn 44 "vs.core/rt-num?"
+leaf fn 45 "vs.core/rt-str1"
+leaf fn 46 "vs.core/deferred-text?"
+leaf fn 47 "vs.core/materialise-text!"
+leaf fn 48 "vs.core/prog-h-str1"
+leaf fn 49 "vs.core/rt-call2"
+leaf fn 50 "vs.core/rt-vec0"
+leaf fn 51 "vs.core/rt-vconj-lin"
 inline vs.core/prog--get--3
 inline vs.core/prog--str--1
 inline vs.core/prog--vector--3
@@ -58,4 +63,4 @@ inline vs.core/prog-h-edn-err
 inline vs.core/prog-h-misc-read1
 inline vs.core/prog-h-uuid-read
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

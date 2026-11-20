@@ -3,9 +3,6 @@ vs-pos 1 relative
 366 2 2 3 2 117
 374 2 2 57 2 69 vs.analyzer-scope/-nsmod-new
 397 2 2 44 2 90 vs.analyzer-scope/-nsmod-mid!
-<<<<<<< HEAD
-813 2 2 91 2 116 vs.analyzer-scope/-git-pin
-=======
 686 2 -4 63 -4 94 vs.analyzer-scope/-nsmod-head!
 698 2 2 44 2 90 vs.analyzer-scope/-nsmod-mid!
 813 2 -4 50 -4 114 vs.analyzer-scope/-nsmod-tail
@@ -14,6 +11,5 @@ vs-pos 1 relative
 950 2 2 91 2 116 vs.analyzer-scope/-git-pin
 1042 2 -5 32 -4 115 vs.analyzer-scope/-list-append-off
 1094 2 2 91 2 116 vs.analyzer-scope/-git-pin
->>>>>>> origin/main
 1253 2 2 3 2 117
 1307 0 0 0 0 0

@@ -4,17 +4,17 @@ vs-pos 1 relative
 343 2 -7 30 -7 44 vs.jit-wasm/ir-body
 353 2 -14 13 -14 35 vs.jit-wasm/w5-nil-literal?
 366 2 -7 30 -7 44 vs.jit-wasm/ir-body
-371 2 -9 44 -9 68 vs.jit-wasm/forms-nth
+371 2 -30 20 -30 47 vs.jit-wasm/forms-nth
 396 2 -2 15 -2 34
 421 2 -7 30 -7 44 vs.jit-wasm/ir-body
 432 2 -7 45 -7 75
 437 2 -7 30 -7 44 vs.jit-wasm/ir-body
 445 2 2 7 2 29 vs.jit-wasm/w5-rung-type?
 453 2 -10 21 -10 39 vs.jit-wasm/forms-count
-457 2 -22 24 -22 50 and
+457 2 -11 13 -11 30
 464 2 -10 21 -10 39 vs.jit-wasm/forms-count
-471 2 -21 70 -21 94 vs.jit-wasm/w5-typekey-marker
-522 2 -24 36 -24 62 vs.jit-wasm/w5-boollocal-kind
+471 2 -5 13 -2 35
+522 2 -6 13 -6 30
 523 2 -10 21 -10 39 vs.jit-wasm/forms-count
 524 2 2 7 2 29 vs.jit-wasm/w5-rung-type?
 525 2 2 3 4 43

@@ -3,7 +3,7 @@ name eve.vec/clone-node!
 source vendor/eve/src/eve/vec.cljc
 span sha256:4aeace03772967125c78f8f77fb1f2ef6f6c24208c283a0d8aba81a9dee856ef 182
 module meta meta.wasm sha256:e52afdcef0643614fc74c4b5f6649d80f2db70ad35d90e90ae2f014b3faac7b7 719 kind=0
-module fn fn.wasm sha256:ddc011ccb1ef3c3165396ca153cfbcd6ebe7cb8d1550b6533c55fd1118ee976c 2913 kind=1 arity=66
+module fn fn.wasm sha256:16d952baa527daec474fdcaf673ea60578c0a1c3355e5ac58b8a2fb06a7fe174 3145 kind=1 arity=66
 leaf meta 0 "eve.vec/clone-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,12 +26,12 @@ leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "number?"
 leaf fn 4 "eve.slab-io/domains"
 leaf fn 5 "deref"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "mmap/i32"
-leaf fn 8 "nth"
-leaf fn 9 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 10 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "mmap/i32"
+leaf fn 9 "nth"
+leaf fn 10 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 11 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 12 "vs.core/num-band"
 leaf fn 13 "vs.core/num-ushr"
 leaf fn 14 "mmap/copy!"
@@ -39,4 +39,4 @@ leaf fn 15 "eve.deftype-proto.alloc/-sio-copy-block!"
 inline eve.slab-io/alloc!
 inline eve.slab-io/copy-block!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

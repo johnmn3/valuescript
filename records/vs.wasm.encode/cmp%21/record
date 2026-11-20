@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/cmp!
 source src/vs/wasm/encode.vs
 span sha256:1e5f372a415b554fc53f923a357075688cffcce03100e18ff00114adc248ad97 546
+order 74
 module fn fn.wasm sha256:9e6b25a3b1f7d81f3807815a5b105b3742f7e1dab75239c82825bd34f3ffab73 4101 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "symbol?"
@@ -33,4 +34,4 @@ inline vs.wasm.encode/op!
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/widen
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

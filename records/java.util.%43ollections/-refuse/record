@@ -2,10 +2,10 @@ vs-record 1
 name java.util.Collections/-refuse
 source src/java/util/Collections.vs
 span sha256:b3ccc7e27d98f4567b481bc24fde540a5bd5e5bacf01f3bf72598ab9eb5f0f49 135
-order 1007298
+order 1007306
 module fn fn.wasm sha256:a4013d7543adf33e30ddb4b8aceafdd841bb78d645523f1ed332e77626e3b20c 461 kind=1 arity=65
-module clo-2513f37b569771ce clo-2513f37b569771ce.wasm sha256:5da9f2a2c1f8d9b22a30ed4ce2ad6d9e598b4965a27629881ee749f8d24b9cbe 2431 kind=1 cid=clo-2513f37b569771ce capc=0 argc=1 arity=65
-module clo-2513f37b569771ce.1 clo-2513f37b569771ce.1.wasm sha256:5da9f2a2c1f8d9b22a30ed4ce2ad6d9e598b4965a27629881ee749f8d24b9cbe 2431 kind=1 cid=clo-2513f37b569771ce capc=0 argc=1 arity=65
+module clo-2513f37b569771ce clo-2513f37b569771ce.wasm sha256:8ac027712a1293bf673db6d56918ea89a2831deb08052ef23c25e2739eaa5d4c 2431 kind=1 cid=clo-2513f37b569771ce capc=0 argc=1 arity=65
+module clo-2513f37b569771ce.1 clo-2513f37b569771ce.1.wasm sha256:8ac027712a1293bf673db6d56918ea89a2831deb08052ef23c25e2739eaa5d4c 2431 kind=1 cid=clo-2513f37b569771ce capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "clo-6b597d8d6c4d9eca"
 leaf fn 2 "map"
@@ -73,4 +73,4 @@ leaf clo-2513f37b569771ce.1 28 "\x02:remove"
 leaf clo-2513f37b569771ce.1 29 "vs.core/rt-kvmap-own"
 leaf clo-2513f37b569771ce.1 30 "java.util.Iterator"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-ns-create!
 source src/vs/core.vs
 span sha256:8e617d40ccb1cc694e53f1e3c289887c32cf43d8dc28d509234d6dd1cb439959 270
+order 1727
 module fn fn.wasm sha256:5238021de00675b999dbca20dc5d363b8b4343faeed8cf0fb7baf413ac3a4cef 820 kind=1
 module clo-4136aa03db4c3776 clo-4136aa03db4c3776.wasm sha256:4db682cbbdfd1fe2ae3ea971aff3824230afbfb36b97f12221309c1e5b91f7f1 1047 kind=1 cid=clo-4136aa03db4c3776 capc=1 argc=1
 module clo-8922efcb6ede3c8d clo-8922efcb6ede3c8d.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-8922efcb6ede3c8d capc=0 argc=1
@@ -35,4 +36,4 @@ leaf clo-4136aa03db4c3776 12 "vs.core/rt-vconj"
 inline vs.core/prog-h-ns-db-swap!
 inline vs.core/prog-h-ns-db-with
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

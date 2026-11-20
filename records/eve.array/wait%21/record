@@ -4,7 +4,7 @@ source vendor/eve/src/eve/array.cljc
 span sha256:bc7391079d550e1eff5942b0f04ef382d0529728c756b3dde9cee1e74aa82f92 429
 module meta meta.wasm sha256:67082be8a99fd6e6b2665ed17421080a9c42a86bea205ede32d76388e65e61a9 922 kind=0
 module fn fn.wasm sha256:b4a7a39fca3fe75b1871a2aa52557032ad3d84605a9785984200137326d3d53c 394 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:a0fa7c50330ae7e709c217c7db0e10395e8953900eb755b00045911153967b15 2744 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:8a62cf1e0f0bde1ff126ecf29fd747b5f616abd74595131de1d6170f9a297db2 2940 kind=1 arity=68
 leaf meta 0 "eve.array/wait!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,21 +49,22 @@ leaf fn.1 19 "\x02:eve/index-out-of-bounds"
 leaf fn.1 20 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn.1 21 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
 leaf fn.1 22 "eve.array/HEADER_SIZE"
-leaf fn.1 23 "vs.core/num-mul"
-leaf fn.1 24 "vs.core/num-add"
-leaf fn.1 25 "number?"
-leaf fn.1 26 "eve.slab-io/domains"
-leaf fn.1 27 "deref"
-leaf fn.1 28 "mmap/i32"
-leaf fn.1 29 "nth"
-leaf fn.1 30 "eve.deftype-proto.alloc/-sio-mem-region"
-leaf fn.1 31 "eve.mem/IMemRegion--vs-t--wait-i32!"
-leaf fn.1 32 "vs.core/rt-ptab-fn"
-leaf fn.1 33 "apply"
-leaf fn.1 34 "vs.core/num-lt"
+leaf fn.1 23 "vs.core/rt-lng-bits"
+leaf fn.1 24 "vs.core/num-mul"
+leaf fn.1 25 "vs.core/num-add"
+leaf fn.1 26 "number?"
+leaf fn.1 27 "eve.slab-io/domains"
+leaf fn.1 28 "deref"
+leaf fn.1 29 "mmap/i32"
+leaf fn.1 30 "nth"
+leaf fn.1 31 "eve.deftype-proto.alloc/-sio-mem-region"
+leaf fn.1 32 "eve.mem/IMemRegion--vs-t--wait-i32!"
+leaf fn.1 33 "vs.core/rt-ptab-fn"
+leaf fn.1 34 "apply"
+leaf fn.1 35 "vs.core/num-lt"
 inline eve.array/bounds-check!
 inline eve.array/element-region
 inline eve.array/require-int32!
 inline eve.mem/-wait-i32!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

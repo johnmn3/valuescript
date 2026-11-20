@@ -3,7 +3,7 @@ name eve.retire/bit-pos
 source vendor/eve/src/eve/retire.cljc
 span sha256:8fcdc044e2da69f0659c1690c89cc33a6f2974dd667fd1f3600393830ba84f9c 93
 module meta meta.wasm sha256:3e763633e324a93f3cdd0f4d2259ca61fa2960d7847665964ef67421a6c55b51 775 kind=0
-module fn fn.wasm sha256:19802bb43e4c09d0cb4b6b8159ae38d8702ab6a5dec7c44c0441e8e7d4b86dff 1405 kind=1 arity=65
+module fn fn.wasm sha256:460fe1fb2648e0df7045dcb38b4fe8800d76a024836701ac09fb9d912ecc8040 1872 kind=1 arity=65
 leaf meta 0 "eve.retire/bit-pos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,10 +26,8 @@ leaf fn 1 "vs.core/num-dec"
 leaf fn 2 "vs.core/num-sub"
 leaf fn 3 "vs.core/num-add"
 leaf fn 4 "vs.core/num-mul"
-leaf fn 5 "vs.core/num-ushr"
-leaf fn 6 "vs.core/num-band"
-leaf fn 7 "vs.core/num-ulong"
-leaf fn 8 "vs.core/num-long"
+leaf fn 5 "vs.core/num-ulong"
+leaf fn 6 "vs.core/num-long"
 inline eve.hamt-util/popcount32
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

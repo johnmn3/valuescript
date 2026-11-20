@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w4-fixed-native?
 source src/vs/jit_wasm.vs
 span sha256:97c3bcbb0c5fd94f5f6eb5cbd6ee6b7bf29e31589525ea203cfe7602bcf59054 774
+order 153
 module fn fn.wasm sha256:8056400eda3df356a81772c4b623e6852fd018f4860d7ce97085de6c76100bf6 1558 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -15,4 +16,4 @@ leaf fn 8 "vs.jit-wasm/w4-params-dense?"
 inline vs.jit-wasm/ir-params-nil?
 inline vs.jit-wasm/ir-variadic?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

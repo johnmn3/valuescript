@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--clojure-string--split-lines
 source src/vs/core.vs
-<<<<<<< HEAD
 span sha256:04053e1666225cabd3060ef911dd7e2454ea41dba05c72497becc069d18d960e 148
+order 1821
 module fn fn.wasm sha256:c200569bb6cbffc8dc6cbeef86d6a7efca5ec8ae247f6a6d905b1fdf54fe733f 639 kind=1
 leaf fn 0 "vs.core/deferred-text?"
 leaf fn 1 "vs.core/deferred-text-range"
@@ -10,12 +10,4 @@ leaf fn 2 "vs.core/file-range?"
 leaf fn 3 "\x0a"
 leaf fn 4 "vs.core/rt-cs-split"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-span sha256:c4188de281e5207f98d2b9ef7aa46c591860f323c759a538688e98458bd68954 67
-module fn fn.wasm sha256:194737170d95b79269b8d2734b6fe289b4af69d59b1ee6c1b63c6bc07431e954 363 kind=1
-leaf fn 0 "\x0a"
-leaf fn 1 "vs.core/rt-cs-split"
-layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

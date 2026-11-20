@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/uni-predcall-fi
 source src/vs/jit_wasm.vs
 span sha256:6a37fb113d166dc477b6a3100c8cdb019d4230521cb56d678c70fbee75e477a0 81
+order 113
 module fn fn.wasm sha256:b0225e519f93e125a1a065e52a5470548e1ea8c9dd4e14aaa55fa4ec0f4a6a9f 591 kind=1
 leaf fn 0 "_pcFi"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

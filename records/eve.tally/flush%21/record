@@ -3,8 +3,8 @@ name eve.tally/flush!
 source vendor/eve/src/eve/tally.cljc
 span sha256:59b2570406f2d56ff1b23d18b4b30360e02e1999527d3c500deb04feb869b583 4577
 module meta meta.wasm sha256:5d5fe7b3a6787a1b76b42a5b8626a65ef05ca315964045b5d78aaf10bb5c60bf 2757 kind=0
-module fn fn.wasm sha256:a8ef4596d561271e86921bf258767c140d447595907516e0c992232f3edb2e43 2639 kind=1 arity=68
-module clo-5ff9c46becac3e04 clo-5ff9c46becac3e04.wasm sha256:ed768a7015e6c18866a2a18a7e774d4c6de48dfc7f8ab3a54ffe1e58a864bad1 614 kind=1 cid=clo-5ff9c46becac3e04 capc=0 argc=1 arity=65
+module fn fn.wasm sha256:4d8ae79c63338fb519f8894fb39761361fbb863bcc6f39d50be704196a29976c 2823 kind=1 arity=68
+module clo-5ff9c46becac3e04 clo-5ff9c46becac3e04.wasm sha256:95033bb2f08266bce225a7f2ff4763535f7a2f8ec5482008d489914b9a792151 793 kind=1 cid=clo-5ff9c46becac3e04 capc=0 argc=1 arity=65
 leaf meta 0 "eve.tally/flush!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,25 +33,25 @@ leaf fn 5 "get"
 leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "compare-and-set!"
 leaf fn 8 "vs.core/char-count"
-leaf fn 9 "nth"
-leaf fn 10 "vs.core/num-inc"
-leaf fn 11 "subvec"
-leaf fn 12 "volatile!"
-leaf fn 13 "clo-350cfcecfc6cb885"
-leaf fn 14 "clo-8482510ea3988717"
-leaf fn 15 "reduce"
-leaf fn 16 "vs.core/rt-win-open"
-leaf fn 17 "vs.core/rt-win-q1"
-leaf fn 18 "vs.core/rt-win-q2"
-leaf fn 19 "clo-5be235f2d74f4abd"
-leaf fn 20 "vs.core/prog-h-state-swap-stmt2"
-leaf fn 21 "vs.core/num-pos?"
-leaf fn 22 "vs.core/num-add"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "nth"
+leaf fn 11 "vs.core/num-inc"
+leaf fn 12 "subvec"
+leaf fn 13 "volatile!"
+leaf fn 14 "clo-350cfcecfc6cb885"
+leaf fn 15 "clo-8d4ca4194387c83b"
+leaf fn 16 "reduce"
+leaf fn 17 "vs.core/rt-win-open"
+leaf fn 18 "vs.core/rt-win-q1"
+leaf fn 19 "vs.core/rt-win-q2"
+leaf fn 20 "clo-5be235f2d74f4abd"
+leaf fn 21 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 22 "vs.core/num-pos?"
+leaf fn 23 "vs.core/num-add"
 leaf clo-5ff9c46becac3e04 0 "vs.core/num-long"
 leaf clo-5ff9c46becac3e04 1 "vs.core/rt-lng-bits"
-leaf clo-5ff9c46becac3e04 2 "vs.core/num-band"
-leaf clo-5ff9c46becac3e04 3 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf clo-5ff9c46becac3e04 4 "lookup-value"
-leaf clo-5ff9c46becac3e04 5 "vs.core/num-ushr"
+leaf clo-5ff9c46becac3e04 2 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf clo-5ff9c46becac3e04 3 "lookup-value"
+leaf clo-5ff9c46becac3e04 4 "vs.core/num-ushr"
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

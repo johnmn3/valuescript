@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/width-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:7e49c5fecde91fd3c5ea6a887f37571d94286a21970e7dd1a990c52968b37cba 56
-module meta meta.wasm sha256:1b5790d921bc5ee085211af12ce6ac37199e10ae4e30a8a9066dbab05bd60f4f 703 kind=0
-module fn fn.wasm sha256:b8baba527af7242343f40d84b1bde3bb7818a038671f5c853f6a43c579242529 717 kind=1 arity=65
+module meta meta.wasm sha256:17dde6d21e4f92ce10a66be127b9757ce933a99b2507d272abadd649d4b7b4fa 832 kind=0
+module fn fn.wasm sha256:76c63ec5515c761961b17a747d11f1cd9f899aa721a45b8af761b6d6d3fea061 717 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/width-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,15 +14,19 @@ leaf meta 6 "\x01width-of"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01ctx"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x02:vs-lay--1075100881"
+leaf meta 10 "\x02:tag"
+leaf meta 11 "\x01Ctx"
+leaf meta 12 "zipmap"
+leaf meta 13 "with-meta"
+leaf meta 14 "\x01long"
+leaf meta 15 "\x02:private"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:vs-lay--1363630886"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:wide?"
 leaf fn 3 "vs.core/rt-field"
 leaf fn 4 "vs.core/num-ulong"
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

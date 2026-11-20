@@ -2,7 +2,8 @@ vs-record 1
 name vs.reader/vs-digit-chars
 source src/vs/reader.vs
 span sha256:16128726692b88dc3152e936fbda1d406dcb0a295d25c88c79781fa64bd83b33 33
+order 33
 module value value.wasm sha256:d69fd2e7f41579ba30e1c56e7027defa4b07ebbe841c885bc69fedb8d4d2e102 329 kind=2
 leaf value 0 "0123456789"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

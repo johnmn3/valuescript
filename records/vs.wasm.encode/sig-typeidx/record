@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/sig-typeidx
 source src/vs/wasm/encode.vs
 span sha256:fb8d8fd52dd87d5406fcd4824eadb0db589b8982d1da0f24e35ba1cf3e9ea56e 627
+order 80
 module fn fn.wasm sha256:8d5ae31599ca4b374fae8b5f8882a458e19aab6adb8fe5f950435c29e222f5f4 2440 kind=1
 module clo-7ec81934e8a114fd clo-7ec81934e8a114fd.wasm sha256:243c23d5ad2261029c1eb09222616fb52017fe10bb3fcf8985489a43f54c3bbd 356 kind=1 cid=clo-7ec81934e8a114fd capc=0 argc=1
 leaf fn 0 "\x02:i32"
@@ -33,4 +34,4 @@ leaf clo-7ec81934e8a114fd 0 "\x02:i32"
 leaf clo-7ec81934e8a114fd 1 "values-equal"
 inline vs.wasm.encode/refuse!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

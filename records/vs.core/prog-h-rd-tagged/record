@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-rd-tagged
 source src/vs/core.vs
 span sha256:d7590a724796c848b43db662933929f249ece3e1d534c72ff935c54d58266d4b 503
+order 2843
 module fn fn.wasm sha256:2d72df3d04f3b11ad19f72ef6480a994b22cc6743e3d91cf127054d7f59e5032 2091 kind=1
 leaf fn 0 "vs.core/prog--symbol--1"
 leaf fn 1 "*data-readers*"
@@ -36,4 +37,4 @@ leaf fn 29 "vs.core/rt-call1"
 inline vs.core/prog-h-throwable
 inline vs.core/prog-h-uuid-read
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

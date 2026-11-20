@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/decls
 source src/vs/wasm/encode.vs
 span sha256:f5d887a4fbec9c1d2bfa90d50a47774d5ac15b8ac3374e974687d1c1aed23ecc 403
+order 163
 module fn fn.wasm sha256:4ab05dfee8e801e433ec8e05a2dabe70fa641858400ef49e3b7ad0e70837371e 1694 kind=1
 leaf fn 0 "\x01wasm\x00type"
 leaf fn 1 "vs.wasm.encode/items-of"
@@ -23,4 +24,4 @@ inline vs.wasm.encode/fnth
 inline vs.wasm.encode/kwv
 inline vs.wasm.encode/vec-of
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

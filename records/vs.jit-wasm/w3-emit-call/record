@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w3-emit-call
 source src/vs/jit_wasm.vs
 span sha256:117a06cd4427059bc6a36eafef21c0cdd940562413af0e72aa95ee9338db6c1d 1459
+order 143
 module fn fn.wasm sha256:5a25654fcb88a3c01936d46d655f9e07d5f4b79d6ff286887d8574190b450e60 1954 kind=1
 leaf fn 0 "vs.jit-wasm/-u5-core-name"
 leaf fn 1 "args"
@@ -21,4 +22,4 @@ leaf fn 14 "vs.jit-wasm/emit-gap"
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

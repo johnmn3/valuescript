@@ -3,7 +3,7 @@ name eve.obj/add!
 source vendor/eve/src/eve/obj.cljc
 span sha256:d51fc9b000db0086b36ea29673fc94c39ec311313cef3d7cdce36f4f52547713 165
 module meta meta.wasm sha256:f5221912116e99fe00ea80651ddbe71361c991074ca914011498d13d960c7670 770 kind=0
-module fn fn.wasm sha256:dd8a7acea065a4a8a3d2dbebba28cc4fdf48d9fb0b355fb5593e75d878222128 3037 kind=1 arity=67
+module fn fn.wasm sha256:e71f4f439d230f1e95b6e7814d1cc0a74e1237f42d9e40c1c4260ea14b52e8d2 3272 kind=1 arity=67
 leaf meta 0 "eve.obj/add!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -65,4 +65,4 @@ leaf fn 39 "eve.deftype-proto.alloc/-sio-cas-i32!"
 leaf fn 40 "=="
 inline eve.obj/update-i32-field!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

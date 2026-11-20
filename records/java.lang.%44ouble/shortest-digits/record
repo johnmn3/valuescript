@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Double/shortest-digits
 source src/java/lang/Double.vs
 span sha256:9320d8425a4ab703b3ca6aff60c90e2f097995b382a191bab924d98601ffa3d6 1100
-order 1007022
-module fn fn.wasm sha256:f030b64af4d27dd95156d54f364858054d184a409b3b81467b507d3d2174076b 2629 kind=1 arity=65
+order 1007027
+module fn fn.wasm sha256:c75acc5aea724b872da482d421101b85f0ec9b22d9eeddf60346112e5698f177 2633 kind=1 arity=65
 leaf fn 0 "str"
 leaf fn 1 "e"
 leaf fn 2 "clojure.string/index-of"
@@ -20,4 +20,4 @@ leaf fn 12 "values-equal"
 leaf fn 13 "greater-than"
 leaf fn 14 "clojure.string/ends-with?"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

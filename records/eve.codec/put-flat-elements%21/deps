@@ -1,9 +1,10 @@
 clojure.core/alength
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.codec/put-i32-le!
 eve.encoding/arraycopy
 eve.host/alength
-list
 reduce
 vs.core/num-add
 vs.core/prog-h-def-meta!

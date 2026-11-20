@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog-h-transduce
 source src/vs/core.vs
 span sha256:65d83a4430ac51f2007d25bf5e6eef63ee37cc401f860e77158d88d7dc792cea 432
-module fn fn.wasm sha256:f003dd4bbe6807a7c1b3c33741d6d1cdb2f1a90510cd7697dc2c20afa3b0dd2e 824 kind=1
+order 2105
+module fn fn.wasm sha256:596e8dbfac111be968dda13f61bfe77ab6c84d372bf4365f39b81d878e6a5107 828 kind=1
 module clo-845ee381ccfee5cd clo-845ee381ccfee5cd.wasm sha256:607c271e75d8f952ba1093bd318e01fee29aaba7d7c93414f8b16baf4fb997e4 364 kind=1 cid=clo-845ee381ccfee5cd capc=1 argc=2
 leaf fn 0 "vs.core/rt-xf?"
 leaf fn 1 "vs.core/prog-h-xf-run"
@@ -15,4 +16,4 @@ leaf fn 7 "vs.core/prog-h-hof-xfdone"
 leaf fn 8 "vs.core/rt-call1"
 leaf clo-845ee381ccfee5cd 0 "vs.core/prog-h-hof-xfstep"
 layout value
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

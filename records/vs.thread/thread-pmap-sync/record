@@ -2,82 +2,10 @@ vs-record 1
 name vs.thread/thread-pmap-sync
 source src/vs/thread.vs
 span sha256:18c330e70ca248d3bfae7f69438284a688a13098411795fd63c41e2a01ff1ed8 151
-order 1004730
-module fn fn.wasm sha256:e13163e6077679ce74dd7a97a94b6a916e4424e91d798ae33641b2ce6c015083 491 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:29d421a267058a2e90743249f06a56d71fcb4bcabcc9f191259faa4461ebe09a 526 kind=1 arity=67
-module clo-8a0cbafa41f4f1cf clo-8a0cbafa41f4f1cf.wasm sha256:fc196e3d00e94ed01c3a87a43001ffb1e27ec0375591725fb41bc9e49100f246 565 kind=1 cid=clo-8a0cbafa41f4f1cf capc=1 argc=1 arity=66
-module clo-2f2605ae6980754d clo-2f2605ae6980754d.wasm sha256:a0203ae5daeaef0693eb4f942cb7c6af040c9b2ee4cc6bebd48815e97926956b 541 kind=1 cid=clo-2f2605ae6980754d capc=0 argc=1 arity=65
-module clo-1f8732030ffd9fdf clo-1f8732030ffd9fdf.wasm sha256:e1fb775892291c125158c61bd51d45a152b473f8d4ac9b62bd0e580cc4f5356e 749 kind=1 cid=clo-1f8732030ffd9fdf capc=0 argc=1 arity=65
-module clo-f8b2fc5a6b7a9f56 clo-f8b2fc5a6b7a9f56.wasm sha256:9d348616cba0c074b27f4605eac9ebd9ce5718d8d99f030c78d5b5d601ddcf3a 505 kind=1 cid=clo-f8b2fc5a6b7a9f56 capc=1 argc=1 arity=66
-module clo-495c83fe34104923 clo-495c83fe34104923.wasm sha256:a48741c69e4c27c50799815fe0b54f4fd7899f7b9296a34e6a637b2153c3b627 1988 kind=1 cid=clo-495c83fe34104923 capc=0 argc=1 arity=65
-module clo-efb111fe82618072 clo-efb111fe82618072.wasm sha256:c2c8ed1f3ad3301210ed530633259cfa6a9caa2689b400f58db0bdd416a0f318 531 kind=1 cid=clo-efb111fe82618072 capc=1 argc=1 arity=66
-module clo-86e3b7ac61cb1177 clo-86e3b7ac61cb1177.wasm sha256:00195b0828c74853155b94174f19f92d1eb52e0e51a1c634209ceb6f95a4c3f0 494 kind=1 cid=clo-86e3b7ac61cb1177 capc=0 argc=1 arity=65
-module clo-c2b895e174e9e119 clo-c2b895e174e9e119.wasm sha256:03d35f0dd7fb61e15cab6a9cff3aadb24e90e2ef46f53891dfd05e99f204101b 665 kind=1 cid=clo-c2b895e174e9e119 capc=0 argc=1 arity=65
-module clo-6fd6b9f63025c4c4 clo-6fd6b9f63025c4c4.wasm sha256:63148c0261eb2e6876260619ae0d2ce32bfa88afb4be60697ee85ecf10c12320 856 kind=1 cid=clo-6fd6b9f63025c4c4 capc=0 argc=1 arity=65
+order 1007596
+module fn fn.wasm sha256:a8e4be0e8fbc5c41014a207e66cd4e730888c66cb6e320ced37150e5c3530869 366 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:bc8a57196f3307d43b11c634974d69e21285d8fd988cc3c09028795c760d77c9 366 kind=1 arity=67
 leaf fn 0 "vs.core/prog--thread-pmap-sync--2"
 leaf fn.1 0 "vs.core/prog--thread-pmap-sync--2"
-leaf clo-8a0cbafa41f4f1cf 0 "clo-efb111fe82618072"
-leaf clo-8a0cbafa41f4f1cf 1 "some"
-leaf clo-2f2605ae6980754d 0 "\x02:methods"
-leaf clo-2f2605ae6980754d 1 "clo-86e3b7ac61cb1177"
-leaf clo-2f2605ae6980754d 2 "update"
-leaf clo-1f8732030ffd9fdf 0 "seq?"
-leaf clo-1f8732030ffd9fdf 1 "seq-to-map-for-destructuring"
-leaf clo-1f8732030ffd9fdf 2 "\x02:protocol"
-leaf clo-1f8732030ffd9fdf 3 "get"
-leaf clo-1f8732030ffd9fdf 4 "\x02:methods"
-leaf clo-1f8732030ffd9fdf 5 "clo-c2b895e174e9e119"
-leaf clo-1f8732030ffd9fdf 6 "map"
-leaf clo-1f8732030ffd9fdf 7 "cons"
-leaf clo-f8b2fc5a6b7a9f56 0 "\x01get"
-leaf clo-f8b2fc5a6b7a9f56 1 "name"
-leaf clo-f8b2fc5a6b7a9f56 2 "keyword"
-leaf clo-f8b2fc5a6b7a9f56 3 "list"
-leaf clo-495c83fe34104923 0 "\x02:protocol"
-leaf clo-495c83fe34104923 1 "get"
-leaf clo-495c83fe34104923 2 "str"
-leaf clo-495c83fe34104923 3 "Object"
-leaf clo-495c83fe34104923 4 "vs.core/num-equals"
-leaf clo-495c83fe34104923 5 "clojure.lang."
-leaf clo-495c83fe34104923 6 "vs.core/char-starts-with?"
-leaf clo-495c83fe34104923 7 "java."
-leaf clo-495c83fe34104923 8 "clo-6fd6b9f63025c4c4"
-leaf clo-495c83fe34104923 9 "eve.deftype-proto.vocab/cljs-translate-protocol"
-leaf clo-495c83fe34104923 10 "keep"
-leaf clo-495c83fe34104923 11 "symbol?"
-leaf clo-495c83fe34104923 12 "eve.deftype-proto.proto-map/cljs->jvm"
-leaf clo-495c83fe34104923 13 "lookup-value"
-leaf clo-495c83fe34104923 14 "cljs.core"
-leaf clo-495c83fe34104923 15 "namespace"
-leaf clo-495c83fe34104923 16 "name"
-leaf clo-495c83fe34104923 17 "symbol"
-leaf clo-495c83fe34104923 18 "contains?"
-leaf clo-495c83fe34104923 19 "eve.types/eve-core-protocols"
-leaf clo-495c83fe34104923 20 "eve.core"
-leaf clo-495c83fe34104923 21 "assoc"
-leaf clo-efb111fe82618072 0 "\x02:protocol"
-leaf clo-efb111fe82618072 1 "get"
-leaf clo-efb111fe82618072 2 "vs.core/num-equals"
-leaf clo-86e3b7ac61cb1177 0 "eve.types/rewrite-method"
-leaf clo-86e3b7ac61cb1177 1 "make-fn-value"
-leaf clo-86e3b7ac61cb1177 2 "mapv"
-leaf clo-c2b895e174e9e119 0 "seq?"
-leaf clo-c2b895e174e9e119 1 "seq-to-map-for-destructuring"
-leaf clo-c2b895e174e9e119 2 "\x02:name"
-leaf clo-c2b895e174e9e119 3 "get"
-leaf clo-c2b895e174e9e119 4 "\x02:args"
-leaf clo-c2b895e174e9e119 5 "\x02:body"
-leaf clo-c2b895e174e9e119 6 "list*"
-leaf clo-6fd6b9f63025c4c4 0 "seq?"
-leaf clo-6fd6b9f63025c4c4 1 "seq-to-map-for-destructuring"
-leaf clo-6fd6b9f63025c4c4 2 "\x02:protocol"
-leaf clo-6fd6b9f63025c4c4 3 "get"
-leaf clo-6fd6b9f63025c4c4 4 "eve.types/eve-core-protocols"
-leaf clo-6fd6b9f63025c4c4 5 "lookup-value"
-leaf clo-6fd6b9f63025c4c4 6 "contains?"
-leaf clo-6fd6b9f63025c4c4 7 "eve.core"
-leaf clo-6fd6b9f63025c4c4 8 "name"
-leaf clo-6fd6b9f63025c4c4 9 "symbol"
-leaf clo-6fd6b9f63025c4c4 10 "assoc"
-layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+layout none
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

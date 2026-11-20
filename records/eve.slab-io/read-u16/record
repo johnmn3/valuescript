@@ -3,7 +3,7 @@ name eve.slab-io/read-u16
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:e9cc335ded08b2e054e6a1bc9aa963a55a0d6f210a0cd40dd0c9c53a47dccfbe 118
 module meta meta.wasm sha256:5bad218f6782c27f4df79cff8d8140b6b8de5508c75502835ab7f0af35d0dfdc 670 kind=0
-module fn fn.wasm sha256:2fca46360fb37bd229f370009c541cfbfd7e8531bacc342ffc2cf97b9e8da6b8 1945 kind=1 arity=67
+module fn fn.wasm sha256:ff0a903ade15c2b83dc56b267171973c2c368d0a2dca9567fd5081c475de3c6a 2045 kind=1 arity=67
 leaf meta 0 "eve.slab-io/read-u16"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,11 +23,11 @@ leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/i32"
-leaf fn 5 "vs.core/num-band"
-leaf fn 6 "mmap/u16"
-leaf fn 7 "eve.deftype-proto.alloc/-sio-read-u16"
-leaf fn 8 "vs.core/num-ushr"
+leaf fn 4 "mmap/u16"
+leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u16"
+leaf fn 6 "vs.core/num-band"
+leaf fn 7 "vs.core/num-ushr"
+leaf fn 8 "mmap/i32"
 inline eve.slab-io/addr
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

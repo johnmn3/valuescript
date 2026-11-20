@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/vs-slab-struct-get
 source src/vs/core.vs
 span sha256:e9983a5234af5ceab66d340e3254f7eed5737e35657729b3f35f97ffdeccf2f4 122
+order 147
 module fn fn.wasm sha256:7f18525d30efcbd769797765c345550fc3ebc8fafc3af1496e3202cbc52ead55 356 kind=1
 leaf fn 0 "vs.core/slab-struct-get"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

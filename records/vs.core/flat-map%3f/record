@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/flat-map?
 source src/vs/core.vs
 span sha256:731cea41a3469b9c9ee6b1c878ccdbd14295b61614b502927b4ed7287a560574 157
+order 2538
 module fn fn.wasm sha256:c7bc037bd454ea11da3518a6e5f87f12876d9fd34c001d8533a86ef2b8102b40 1056 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/prog-h-tuple?"
@@ -12,4 +13,4 @@ leaf fn 5 "vs.core/rt-call1"
 leaf fn 6 "vs.core/rt-truthy?"
 inline vs.core/prog-h-struct?
 layout value collection
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

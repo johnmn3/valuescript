@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog-h-fmt-upper
 source src/vs/core.vs
 span sha256:2b0ae8098a90ca24dad6e8818e56af1c62bd2d697fb61e70cce40583e86d34ea 57
+order 2202
 module fn fn.wasm sha256:c52a5e7391abe4d592d42feeaf4b036d22719fe558c84aae202246df88b1bd49 356 kind=1
 leaf fn 0 "clojure.string/upper-case"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

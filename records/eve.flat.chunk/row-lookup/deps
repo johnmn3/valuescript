@@ -1,10 +1,11 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 deref
 eve.flat.chunk/batch-parts
 eve.flat.chunk/col-at
 eve.flat.chunk/shape-index
 get
-list
 nth
 vs.core/num-neg?
 vs.core/prog-h-def-meta!

@@ -2,15 +2,15 @@ vs-record 1
 name clo-869fa709daa0d7b3
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f39a8021c605105c705252d921958f42197baaff38e164f085b833b53f310433 3195
-order 1010962
-module clo-869fa709daa0d7b3 clo-869fa709daa0d7b3.wasm sha256:161cde3fab8db80d12b7baf7c449a3e347f7345fd31833564736364b2def2779 1418 kind=1 cid=clo-869fa709daa0d7b3 capc=3 argc=2 arity=69
+order 1010974
+module clo-869fa709daa0d7b3 clo-869fa709daa0d7b3.wasm sha256:545b5f928c1d1a1ea574bf00a596e0ba2cf46ae8343a7facc44497bc07a491f8 1449 kind=1 cid=clo-869fa709daa0d7b3 capc=3 argc=2 arity=69
 leaf clo-869fa709daa0d7b3 0 "vs.core/rt-lng-bits"
 leaf clo-869fa709daa0d7b3 1 "vs.core/num-mul"
 leaf clo-869fa709daa0d7b3 2 "vs.core/num-add"
 leaf clo-869fa709daa0d7b3 3 "vs.core/num-lt"
 leaf clo-869fa709daa0d7b3 4 "nth"
 leaf clo-869fa709daa0d7b3 5 "some?"
-leaf clo-869fa709daa0d7b3 6 "vs.core/num-shl"
-leaf clo-869fa709daa0d7b3 7 "vs.core/num-bor"
+leaf clo-869fa709daa0d7b3 6 "vs.core/num-bor"
+leaf clo-869fa709daa0d7b3 7 "vs.core/num-shl"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

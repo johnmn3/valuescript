@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-defprotocol
 source src/vs/analyzer.vs
 span sha256:144073e48dfd4e441602875e74957567b75560d909cb0c960c7f3a5c7e791bce 500
-order 55
+order 160
 module fn fn.wasm sha256:1854271dbe9e267ee8a13e97a09a8809918c37a300ea62a8b0c2e4afa4a11a38 809 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
@@ -11,4 +11,4 @@ leaf fn 3 "str"
 leaf fn 4 "vs.macros/expand-defprotocol-leg"
 leaf fn 5 "vs.analyzer/vs-analyze"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

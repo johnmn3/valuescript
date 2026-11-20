@@ -2,6 +2,7 @@ vs-record 1
 name vs.reader/tag-reader
 source src/vs/reader.vs
 span sha256:678b68c375b20706e175200832b8ca1bca5613468457df08ce041cb5fd256952 35
+order 106
 module fn fn.wasm sha256:cf7d32434685e94424565f14cfcec40f474fd8c59d6ae0a36df35461a3f1ac89 329 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

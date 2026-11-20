@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/mem-import?
 source src/vs/wasm/encode.vs
 span sha256:01a470aa64f5c176936bcd7afe7bb1755783f3bbea1f1f5eee58517c7fa6076e 47
+order 132
 module fn fn.wasm sha256:4fbb65877ff8762943b60dc5b6a09f6f2a073c4010c9087c4ca254f107156ef2 919 kind=1
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.form-runtime/formNth"
@@ -12,4 +13,4 @@ leaf fn 5 "values-equal"
 leaf fn 6 "greater-or-equal"
 inline vs.wasm.encode/fidx
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

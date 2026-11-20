@@ -1,7 +1,8 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.flat.chunk/header-ctx
 eve.flat.chunk/read-value
-list
 vs.core/prog-h-def-meta!
 vs.core/rt-field
 vs.core/rt-kvmap-own

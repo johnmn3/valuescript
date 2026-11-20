@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-val-ref?
 source src/vs/jit_wasm.vs
 span sha256:e0c26dbad0c16752399a40f60361438cbf0588b7a7924fdcc734b1c51a9b4f27 1379
+order 914
 module fn fn.wasm sha256:2e50d94e44775d0d8c90dad423b72a035e9642cf24eba9e098d11040f8a11f8e 2577 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "slot"
@@ -15,4 +16,4 @@ leaf fn 8 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 9 "vs.jit-wasm/ir-count"
 inline vs.jit-wasm/w7i-self-local?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/name!
 source src/vs/wasm/encode.vs
 span sha256:afe0f1160fe63a885c587a39bcece50bc127be49ceab5801496c99ba27765f2e 1188
+order 5
 module fn fn.wasm sha256:c8dd2bbfb7d42b79595624998a48490e8107aa39ad6c9e8408ad414a166ccbb5 2009 kind=1
 leaf fn 0 "count"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-uleb"
@@ -27,4 +28,4 @@ leaf fn 20 "throw-error"
 leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.wasm.encode/refuse!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,9 +2,10 @@ vs-record 1
 name vs.jit-wasm/-ir-args
 source src/vs/jit_wasm.vs
 span sha256:dec3d0b8a65408fe6e6cdc3975b1568d2ea1606588a5e765635f714dcda958b7 72
+order 33
 module fn fn.wasm sha256:4fb542530f4aeb214e1c2dbaf6493aa8b2f7ee81c55901bf7f8a56e6b97d95fe 508 kind=1
 leaf fn 0 "vs.jit-wasm/-ir-node-block?"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/-ir-slab-get"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

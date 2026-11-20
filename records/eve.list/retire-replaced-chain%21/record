@@ -2,9 +2,9 @@ vs-record 1
 name eve.list/retire-replaced-chain!
 source vendor/eve/src/eve/list.cljc
 span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
-order 1010190
+order 1010202
 module fn fn.wasm sha256:1895abe6ac3e8dc377a4e2f8cc6398ec61f7e6045e120582c1af107445fc4a00 380 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:18cc8201ac339620c2276a8abcb7ce621b9c3d7890333c45f8ab8a553d7834f8 3614 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:d25216cbdade6018986f18e1ba399edce89dcbce93613f9978bb9d49a93474b5 3747 kind=1 arity=68
 leaf fn 0 "\x02:free"
 leaf fn 1 "eve.list/retire-replaced-chain!"
 leaf fn.1 0 "eve.deftype-proto.alloc/NIL_OFFSET"
@@ -27,4 +27,4 @@ leaf fn.1 16 "nth"
 leaf fn.1 17 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn.1 18 "eve.deftype-proto.alloc/-sio-free!"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

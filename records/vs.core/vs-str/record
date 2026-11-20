@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/vs-str
 source src/vs/core.vs
 span sha256:1fddb18e9398d9c5c889ac837c964c5963ff8401c3222f1a4aa834525655d03c 799
+order 122
 module fn fn.wasm sha256:cc0d0e4b13509303408f4e2e65b877ed04c71ce819764c5938f233627ad4a9c1 940 kind=1
 leaf fn 0 ""
 leaf fn 1 "alength"
@@ -9,4 +10,4 @@ leaf fn 2 "aget"
 leaf fn 3 "vs.core/vs-pr-str"
 leaf fn 4 "vs.core/__vs-strConcat"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

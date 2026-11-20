@@ -1,5 +1,7 @@
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 coll?
 compare
 eve.deftype-proto.data/compare-bytes
@@ -28,7 +30,6 @@ eve.flat.chunk/write-offsets-node!
 every?
 first
 get
-list
 map?
 mapv
 nil?

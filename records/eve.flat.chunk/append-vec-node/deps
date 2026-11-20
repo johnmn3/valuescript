@@ -1,7 +1,8 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.flat-io/buf-varint
 eve.flat.chunk/write-offsets-node!
-list
 vs.core/char-count
 vs.core/num-ulong
 vs.core/prog-h-def-meta!

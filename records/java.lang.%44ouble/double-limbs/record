@@ -3,7 +3,7 @@ name java.lang.Double/double-limbs
 source src/java/lang/Double.vs
 span sha256:d6cf5d9d7ec17b36fa8bc0e15f8af1e2159a2223a3917c5290a97bf5a8dcf0d9 808
 order 1000379
-module fn fn.wasm sha256:7bead75cc900c49df159f1c67f5eb42d7547b4324472584d22ff6da7063c0b5e 3600 kind=1 arity=65
+module fn fn.wasm sha256:d1036cb08d92ba6568c205e65066dc3193f4c08d13ed8d361cd127da63cf4f3b 3584 kind=1 arity=65
 leaf fn 0 "NaN?"
 leaf fn 1 "less-than"
 leaf fn 2 "values-equal"
@@ -15,4 +15,4 @@ leaf fn 7 "quot"
 leaf fn 8 "values-not-equal"
 leaf fn 9 "java.lang.Number/two31"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/wclo-capture-module-for
 source src/vs/jit_wasm.vs
 span sha256:b8aeb367571090472131d9af069673e0a4987548101a6bb96e0daa0205b42e17 2372
+order 173
 module fn fn.wasm sha256:1b9714ad07cbf8fd915e6dd96830386776addde9e5b28cd8b20d0de7bb8bbf6a 4750 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -46,4 +47,4 @@ inline vs.jit-wasm/wclo-dense-env
 inline vs.jit-wasm/wclo-emit-fn-body
 inline vs.jit-wasm/wclo-uniform-functypes
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

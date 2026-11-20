@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-ah-hook
 source src/vs/wasm/backend.vs
 span sha256:a9e9f9fa8b206bf3de9b589b8145441632bd4d9041fd0a3974622f2d4813b248 646
+order 178
 module fn fn.wasm sha256:276f4c715323898fc5f8f1a99c46459202dbc4b8589aabc936172eee031a56df 1316 kind=1
 leaf fn 0 "vs.compiler-utils/pair-mt"
 leaf fn 1 "vs.jit-wasm/w5-hold-mt?"
@@ -24,4 +25,4 @@ inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/lsym
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,8 +2,9 @@ vs-record 1
 name vs.macros/-even?
 source src/vs/macros.vs
 span sha256:d5a3f9c6ba4f83c90505051bee458d0b55aba3a302965be5fc519f6dd6ab063a 71
+order 5
 module fn fn.wasm sha256:77cbca86fe894b295c05120e29ec262bcf57966b6b4908e55f70aa04b4fef97a 563 kind=1
 leaf fn 0 "js/Math.trunc"
 leaf fn 1 "js/Object.is"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

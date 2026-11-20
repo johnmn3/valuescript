@@ -15,4 +15,4 @@ leaf fn 7 "\x02:ks"
 leaf fn 8 "zipmap"
 leaf fn 9 "identity"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

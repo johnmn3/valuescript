@@ -1,12 +1,21 @@
 vs-record 1
 name vs.core/prog-h-hof-xfcat
 source src/vs/core.vs
-span sha256:a51b0aa217f0ab98bc6d59651a30410b1907282b76e080d6b522ebe64c63388c 325
-module fn fn.wasm sha256:1531c5c77372ea4baa2f477047a9eb09cee8baf4005241851cc0495bc4fca1b3 807 kind=1
-leaf fn 0 "vs.core/rt-items"
-leaf fn 1 "vs.core/rt-lix"
-leaf fn 2 "vs.core/rt-hof-len"
-leaf fn 3 "vs.core/rt-hof-at"
-leaf fn 4 "vs.core/prog-h-hof-xfpush"
+span sha256:2a5f5a3f7fbd44b1196cd0f27f507019e1c86e3a4e3e3425517c5e29eaa9c92d 587
+order 836
+module fn fn.wasm sha256:73f1c48bc75580d0311dc6668698d6275340331834c066fbeb81b2b2c93c0359 2176 kind=1
+leaf fn 0 "vs.core/rt-seqkind"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/prog--seq"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/prog--first"
+leaf fn 5 "vs.core/prog-h-hof-xfstep"
+leaf fn 6 "vs.core/prog--next"
+leaf fn 7 "vs.core/rt-items"
+leaf fn 8 "vs.core/rt-lix"
+leaf fn 9 "vs.core/rt-hof-len"
+leaf fn 10 "vs.core/rt-hof-at"
+inline vs.core/prog-h-lzchunked?
+inline vs.core/prog-h-reduced?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

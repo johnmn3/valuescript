@@ -3,7 +3,7 @@ name eve.tally/store!
 source vendor/eve/src/eve/tally.cljc
 span sha256:6eac006c6038ab1b58d941c29ffaffe9c9f4ec54d46773401f743b7ac4bc2c17 637
 module meta meta.wasm sha256:afd0b912ff65dae3b0472463f714736b21a10325201f188f56665716b2ccda13 1081 kind=0
-module fn fn.wasm sha256:b2733022c7cd64c50cc77ca69a5bcaee612920115844536a0efdad4345cbd93e 9733 kind=1 arity=69
+module fn fn.wasm sha256:3749935e1d89ca7149678fe3ffd33fdabacbaf9c95b081416bd4d9101412368a 9958 kind=1 arity=69
 leaf meta 0 "eve.tally/store!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -90,16 +90,16 @@ leaf fn 62 "eve.tally/F_PUB"
 leaf fn 63 "eve.tally/F_LEAF"
 leaf fn 64 "eve.tally/hold!"
 leaf fn 65 "eve.tally/parker"
-leaf fn 66 "vs.core/num-long"
-leaf fn 67 "vs.core/rt-lng-bits"
-leaf fn 68 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 69 "vs.core/num-ushr"
-leaf fn 70 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 71 "vs.core/num-lt"
-leaf fn 72 "eve.tally/drop-one!"
+leaf fn 66 "vs.core/rt-lng-bits"
+leaf fn 67 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 68 "vs.core/num-ushr"
+leaf fn 69 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 70 "vs.core/num-lt"
+leaf fn 71 "eve.tally/drop-one!"
+leaf fn 72 "vs.core/num-long"
 inline eve.deftype-proto.alloc/desc-of
 inline eve.tally/drop!
 inline eve.tally/flags
 inline eve.tally/note-touch!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

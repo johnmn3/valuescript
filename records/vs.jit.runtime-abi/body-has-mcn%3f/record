@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit.runtime-abi/body-has-mcn?
 source src/vs/jit/runtime_abi.vs
 span sha256:070ed761122dcf834022a0049478c11154b0c0805ae4c126d741d3f377971a81 59
+order 172
 module fn fn.wasm sha256:528182be0f89d42a8b5ce6e6dd9e221efa16ebd480037006d6b92d97f47af314 361 kind=1
 leaf fn 0 "vs.jit-wasm/-body-has-mcn-slab"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

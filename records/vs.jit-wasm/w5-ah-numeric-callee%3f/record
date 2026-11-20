@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-ah-numeric-callee?
 source src/vs/jit_wasm.vs
 span sha256:1b255abe13dd7fe281d461b375eac42d6a84a299d1fb7f9d1d9ce9545c1a9f56 165
+order 1152
 module fn fn.wasm sha256:ffcf18238c96a7c8380223881c1f00c3b6634a7fcb9a290c01aa4df82ea6eab5 2161 kind=1
 leaf fn 0 "vs.jit-wasm/-u5-core-name"
 leaf fn 1 "+"
@@ -27,4 +28,4 @@ inline vs.jit-wasm/w5-arith?
 inline vs.jit-wasm/w5-bitwise?
 inline vs.jit-wasm/w5-compare?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

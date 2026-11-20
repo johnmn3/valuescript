@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Object/hex
 source src/java/lang/Object.vs
 span sha256:1796493ec34efe6b124dda42dd5b716c00d512015fabcfca3191fb02f55235a7 228
-order 1006872
+order 1006877
 module fn fn.wasm sha256:75b660d7736c47059f588fd9d711841fecdff39e6d096aa71753c8df854aff56 828 kind=1 arity=65
 leaf fn 0 "list"
 leaf fn 1 "quot"
@@ -14,4 +14,4 @@ leaf fn 6 "str"
 leaf fn 7 "lookup-value"
 leaf fn 8 "apply"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

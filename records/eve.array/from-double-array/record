@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/from-double-array
 source vendor/eve/src/eve/array.cljc
 span sha256:f55f4632f241955f1e7fb1bac1b6ae20e679a9c0e6bfc1a96bafc6347d2d350a 372
-module meta meta.wasm sha256:f7f6d5e38794c6c78f6823bdaf660f201a06f765d4864e87dee0e667947ad05b 841 kind=0
-module fn fn.wasm sha256:26a992920e77c93d9ec6daf402cbba2afe10f14102afd45cf5b94bdffbb6e974 3428 kind=1 arity=65
+module meta meta.wasm sha256:872b82c7995defe3ad0b84f4e3ede34d45f34792ad537bb6470dd1f99730c22c 922 kind=0
+module fn fn.wasm sha256:0f154859617f6396c2df3bf3c70b58dd91817147e633438361dead98b7f25f2a 3602 kind=1 arity=65
 leaf meta 0 "eve.array/from-double-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,13 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "An eve :float64 array of the host double array's elements: a slab copy\x0a   in the running domain when one is bound, else the flat form."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01arr"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01doubles"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "alength"
@@ -60,4 +63,4 @@ leaf fn 36 "eve.array/flat-eve-array"
 inline eve.array/from-element-bytes
 inline eve.encoding/f64s->bytes-le
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

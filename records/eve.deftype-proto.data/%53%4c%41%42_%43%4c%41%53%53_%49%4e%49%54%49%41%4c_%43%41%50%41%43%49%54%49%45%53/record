@@ -2,10 +2,10 @@ vs-record 1
 name eve.deftype-proto.data/SLAB_CLASS_INITIAL_CAPACITIES
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:349242775c26476e93f5d6ab1d32a6478db2a2475ccdba9de5429fff2dd916fd 338
-module value value.wasm sha256:42ef695cdcfa6f0ba0cc907a48276ba026962c6d65646793761568ed0f935888 606 kind=2
+module value value.wasm sha256:53485e9552ad36ba1455bcb7414223afb4b1c22a14b3af3b777d6a3cdfe9c93c 791 kind=2
 module meta meta.wasm sha256:921df595a681ee4da38f0e1b81b90f7a8650aacae3d96b9a29522906cc6bd436 752 kind=0
 leaf value 0 "eve.deftype-proto.data/SLAB_CLASS_INITIAL_CAPACITIES"
-leaf value 1 "vs.core/num-mul"
+leaf value 1 "vs.core/rt-lng-bits"
 leaf value 2 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.data/SLAB_CLASS_INITIAL_CAPACITIES"
 leaf meta 1 "vs.core/rt-var-of"
@@ -20,4 +20,4 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

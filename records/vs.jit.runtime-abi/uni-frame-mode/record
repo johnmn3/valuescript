@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit.runtime-abi/uni-frame-mode
 source src/vs/jit/runtime_abi.vs
 span sha256:573ff762c7e76596c6f63289a25d2e2fccd62766d0cbdc33893a04c385df056f 29
+order 159
 module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
 leaf value 0 "atom"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

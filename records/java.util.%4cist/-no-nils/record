@@ -2,7 +2,7 @@ vs-record 1
 name java.util.List/-no-nils
 source src/java/util/List.vs
 span sha256:4322708583aab9d374851614bfbe7b5ad9807652467b1fc2d2454d61aee6218c 112
-order 1006930
+order 1006935
 module fn fn.wasm sha256:d6600ec0a8339b22723b56f19843ef625ca338db3393b744a85ca6e9f5778ce7 845 kind=1 arity=65
 leaf fn 0 "seq"
 leaf fn 1 "first"
@@ -15,4 +15,4 @@ leaf fn 7 "throw-error"
 leaf fn 8 "next"
 leaf fn 9 "vec"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

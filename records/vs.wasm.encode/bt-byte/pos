@@ -2,10 +2,10 @@
 vs-pos 1 relative
 341 2 1 78 1 86
 478 2 1 74 1 104
-486 2 1 92 1 103 vs.wasm.encode/vt-byte
+486 2 -1 73 -1 84 vs.wasm.encode/vt-byte
 588 2 -1 41 -1 51
-682 2 1 92 1 103 vs.wasm.encode/vt-byte
+682 2 -1 73 -1 84 vs.wasm.encode/vt-byte
 792 2 -1 25 -1 35
-886 2 1 92 1 103 vs.wasm.encode/vt-byte
+886 2 -1 73 -1 84 vs.wasm.encode/vt-byte
 1283 2 1 74 1 104
 1284 0 0 0 0 0

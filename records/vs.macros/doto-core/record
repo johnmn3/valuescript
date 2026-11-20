@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/doto-core
 source src/vs/macros.vs
 span sha256:edcf4cd20444e49526eae3b02bbbfec33e76803cfb731c793b41e207e122ceae 528
+order 147
 module fn fn.wasm sha256:ae401282954f9f9d116390858c660005255a03bb26a1b23cfb4cf5a7086a7974 3780 kind=1
 leaf fn 0 "doto__"
 leaf fn 1 "str"
@@ -27,4 +28,4 @@ inline vs.macros/arr-push
 inline vs.macros/form-tail
 inline vs.macros/tmp-sym
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

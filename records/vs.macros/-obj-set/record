@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-obj-set
 source src/vs/macros.vs
 span sha256:ce7bb8a26c1de7c87f5b0c475615480531d5bcfacfdce30d3479a7ac1ec2e7bf 44
+order 1
 module fn fn.wasm sha256:43cea6f1af17a4e621f48ca1d7ec6a2fe16fda8ee3616852411a26e97200a135 342 kind=1
 leaf fn 0 "aset"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

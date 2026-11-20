@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-unknown
 source src/vs/core.vs
 span sha256:f40bd681928a43c77c602aa1be8ee1d27936c946210b5d03b5067fb1cb639579 159
+order 2182
 module fn fn.wasm sha256:f4e1e2b7cf15fd24e27a0e8387ccb29f1f132967629b81476fa17e42abca5b18 553 kind=1
 leaf fn 0 "Conversion = '"
 leaf fn 1 "vs.core/rt-scat"
@@ -14,4 +15,4 @@ leaf fn 7 "vs.core/rt-passoc"
 leaf fn 8 "throw-error"
 inline vs.core/prog-h-fmt-ex
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

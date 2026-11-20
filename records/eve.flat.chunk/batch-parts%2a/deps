@@ -1,12 +1,13 @@
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/with-meta
 delay*
 eve.flat-io/varint
 eve.flat.chunk/off-at
 eve.flat.chunk/parse-column
 eve.flat.chunk/width-of
 get
-list
 mapv
 nth
 range

@@ -2,18 +2,18 @@ vs-record 1
 name eve.flat-io/varint-v
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:f4edf15e5a789d6041240b439a129b8d194e9a5c77a7954b50ee595995084b73 2428
-order 1008768
-module fn fn.wasm sha256:9b9962b56dfd291e672f0de14c49dfcf74558163369b74d3b5597154cd027f65 1977 kind=1 arity=66
+order 1008779
+module fn fn.wasm sha256:ad91b3a8e42d65f406171ee85fdbde28ad2197781cd2f6ddf1eea0b49be68dbd 2600 kind=1 arity=66
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-int"
 leaf fn 2 "aget"
 leaf fn 3 "vs.core/num-long"
-leaf fn 4 "vs.core/num-band"
-leaf fn 5 "vs.core/num-ulong"
-leaf fn 6 "vs.core/num-lt"
-leaf fn 7 "vs.core/num-shl"
-leaf fn 8 "vs.core/num-bor"
-leaf fn 9 "vs.core/num-inc"
-leaf fn 10 "vs.core/num-add"
+leaf fn 4 "vs.core/num-ulong"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-shl"
+leaf fn 7 "vs.core/num-bor"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.core/num-band"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

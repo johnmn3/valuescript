@@ -8,11 +8,8 @@ vs.core/prog--first
 vs.core/prog--next
 vs.core/prog--nth--3
 vs.core/prog--seq
-<<<<<<< HEAD
-vs.core/prog-h-kv-map?
-=======
 vs.core/prog-h-iface-method
->>>>>>> origin/main
+vs.core/prog-h-kv-map?
 vs.core/prog-h-pred-vec?
 vs.core/prog-h-reduced?
 vs.core/rt-call3

@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Arrays/-index-check
 source src/java/util/Arrays.vs
 span sha256:9456238ab95091781726f4ba54849a9e91f3d5451535f4e378321c923559c4e6 256
-order 1007114
+order 1007119
 module fn fn.wasm sha256:cb5a85f0696d0b30f4e4c9cdcf963211fb1999de957841d71e18e79495477185 805 kind=1 arity=66
 module clo-97ce7304949c93d2 clo-97ce7304949c93d2.wasm sha256:bc118f4be1bdcb14ff342b257f603622c87b8cedefdd7e52118e2efbd4af32ad 364 kind=1 cid=clo-97ce7304949c93d2 capc=0 argc=1 arity=65
 module clo-75142ed5b1f9b62f clo-75142ed5b1f9b62f.wasm sha256:d2c28fb66690218010936500aedb9759503be914ee77b222e1afd3843dd4e0cb 390 kind=1 cid=clo-75142ed5b1f9b62f capc=0 argc=1 arity=65
@@ -15,7 +15,7 @@ module clo-68490f2a344afe25 clo-68490f2a344afe25.wasm sha256:f6ce8859777765e5357
 module clo-636800ed95001c3b clo-636800ed95001c3b.wasm sha256:f21d358fc341b48ace0aa3d11cdd64bd38de8333a647d6a9dfb58f951c968321 584 kind=1 cid=clo-636800ed95001c3b capc=0 argc=1 arity=65
 module clo-835bf284768d901d clo-835bf284768d901d.wasm sha256:b137d8ca9a7756d26a6c046a0560a64233fb4650beddf550adf0c0df4d7e105b 753 kind=1 cid=clo-835bf284768d901d capc=0 argc=2 arity=66
 module clo-fb211dae72091a4a clo-fb211dae72091a4a.wasm sha256:2dcf6d7658536b5d29ca50d8a0be1a89dc2cd33b975588d3a96548890b6b23ce 1517 kind=1 cid=clo-fb211dae72091a4a capc=0 argc=2 arity=66
-module clo-7839c96a9bb441b4 clo-7839c96a9bb441b4.wasm sha256:f3054b0c7e7337f2c5d0375b1aab1ede90615a1fed3206b9bc7118496062bcc8 2273 kind=1 cid=clo-7839c96a9bb441b4 capc=0 argc=2 arity=66
+module clo-7839c96a9bb441b4 clo-7839c96a9bb441b4.wasm sha256:def675f47db623271505101d3f27ba267c0b98b99d73db2ae6bbda976abca12c 2273 kind=1 cid=clo-7839c96a9bb441b4 capc=0 argc=2 arity=66
 module clo-1e6666e3a99fc60a clo-1e6666e3a99fc60a.wasm sha256:284798832ab70047bb8e11eec8d74f3b0c8aa2a5d56ca2b1602d6def17e6bce6 411 kind=1 cid=clo-1e6666e3a99fc60a capc=0 argc=1 arity=65
 module clo-94b2a586fb1f0f08 clo-94b2a586fb1f0f08.wasm sha256:d442229e5b4175e333ec626087e4a0d093227ae32484d53b5643e3817882fbe9 413 kind=1 cid=clo-94b2a586fb1f0f08 capc=0 argc=1 arity=65
 module clo-096c62d223a62846 clo-096c62d223a62846.wasm sha256:40a481aa76922377c24c9396313c39c06f5f2f76d968f450038c9b136a3e953e 502 kind=1 cid=clo-096c62d223a62846 capc=0 argc=2 arity=66
@@ -215,4 +215,4 @@ leaf clo-f56d65a66d05d003 3 "\x02:cause"
 leaf clo-f56d65a66d05d003 4 "vs.core/rt-kvmap-own"
 leaf clo-f56d65a66d05d003 5 "throw-error"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

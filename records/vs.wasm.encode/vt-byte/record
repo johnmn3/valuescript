@@ -1,26 +1,28 @@
 vs-record 1
 name vs.wasm.encode/vt-byte
 source src/vs/wasm/encode.vs
-span sha256:9b6097083be237687450db882804efdff331a8ab7cfc0976683ac4ec9d8f5f1e 170
-module fn fn.wasm sha256:1cef1d7cb2a37a6fc3def3338248f3f574368e549819ff7b99e98c2a0f0e8d85 1286 kind=1
+span sha256:605090beabcb7c2c6af082efcf7bcfc8420803d399525d50dc2e6e1f36013070 187
+order 2
+module fn fn.wasm sha256:c66b72a9a3af5bd66a0e61462b972d0d49e3ec82dc4afa23c38c150f74d82832 1395 kind=1
 leaf fn 0 "\x02:i32"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x02:f64"
 leaf fn 3 "\x02:i64"
 leaf fn 4 "\x02:f32"
-leaf fn 5 "value type "
-leaf fn 6 "str"
-leaf fn 7 "vs.wasm.backend/gap-mode"
-leaf fn 8 "lookup-value"
-leaf fn 9 "deref"
-leaf fn 10 "vs.wasm.backend/gap-why?"
-leaf fn 11 "UNI-GAP vs.wasm.encode:"
-leaf fn 12 "println"
-leaf fn 13 "vs.jit-wasm/emit-gap"
-leaf fn 14 "\x02:encode"
-leaf fn 15 "vs.wasm.encode: "
-leaf fn 16 "vs.core/rt-kvmap-own"
-leaf fn 17 "throw-error"
+leaf fn 5 "\x02:v128"
+leaf fn 6 "value type "
+leaf fn 7 "str"
+leaf fn 8 "vs.wasm.backend/gap-mode"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "vs.wasm.backend/gap-why?"
+leaf fn 12 "UNI-GAP vs.wasm.encode:"
+leaf fn 13 "println"
+leaf fn 14 "vs.jit-wasm/emit-gap"
+leaf fn 15 "\x02:encode"
+leaf fn 16 "vs.wasm.encode: "
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "throw-error"
 inline vs.wasm.encode/refuse!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

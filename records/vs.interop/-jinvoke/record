@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-jinvoke
 source src/vs/interop.vs
 span sha256:39eb4dba4db8aa3ee1be136b3a831be93e0fb8fb2192c7759ad09392dc25cd93 246
-order 1006668
+order 1006672
 module fn fn.wasm sha256:5742d5d6f69d3a930a13a3b49bce59d0197727e3f63de722ecb1b17b87f470bd 1374 kind=1 arity=66
 module clo-9853e4671fa19356 clo-9853e4671fa19356.wasm sha256:5fdd597aa363a3897f4741a0114808e7e28a7e972778ddfd1204ee9352718e79 356 kind=1 cid=clo-9853e4671fa19356 capc=0 argc=2 arity=66
 module clo-7446dcbed08fd12c clo-7446dcbed08fd12c.wasm sha256:812fb4b9a321661e762365b4193681a1261aecc1cde875bb166f53a29dd0db18 360 kind=1 cid=clo-7446dcbed08fd12c capc=0 argc=3 arity=67
@@ -58,4 +58,4 @@ leaf clo-2038f3ac7f43acb6 11 "conj"
 leaf clo-2038f3ac7f43acb6 12 "vs.core/rt-supersede"
 leaf clo-2038f3ac7f43acb6 13 "vec"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

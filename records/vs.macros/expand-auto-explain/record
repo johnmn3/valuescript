@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/expand-auto-explain
 source src/vs/macros.vs
 span sha256:f93eb3acc0bc2138edf42e2ac15bc5fa42e18a83e84f8911b5b72f2b7ccab214 722
+order 172
 module fn fn.wasm sha256:eb0f036bad1bfaba33010dedb83e5831f4f836f8f6e02cda8949ce2f6683dc8a 3746 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"
@@ -36,4 +37,4 @@ inline vs.macros/-sym
 inline vs.macros/-truthy?
 inline vs.macros/-vec4
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

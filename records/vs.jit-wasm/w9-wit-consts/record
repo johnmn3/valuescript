@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-wit-consts
 source src/vs/jit_wasm.vs
 span sha256:eb760d01a150eed5050ee901a8f611415f48cefdebe30a1503db657561893484 767
+order 590
 module fn fn.wasm sha256:a4710246b45e7a660e51a4f9b4fb6b07e40424c35832d51f73a547780904b543 603 kind=1
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

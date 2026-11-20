@@ -3,25 +3,27 @@ name eve.set/__form56
 source vendor/eve/src/eve/set.cljc
 span sha256:795ed24275fa3a0232ccb15af1e8031fd0f5d9e90ebb37a0a41e51290638acef 1063
 order 3
-module meta meta.wasm sha256:82645523f97e412c74c75c27848c0ca0f0e02c5030e830d517424d36263f73af 849 kind=0
+module meta meta.wasm sha256:6ca6cca0ba68f87e8ce2fc45f13db611264d0da2668a2de5f03e60ba49a2f01b 908 kind=0
 leaf meta 0 "eve.set/hash-set"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.set"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01hash-set"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Create an Eve hash set from values.\x0a   If first arg satisfies ISlabIO, uses it as sio.\x0a   Otherwise uses platform default sio and all args as values."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01&"
-leaf meta 12 "\x01args"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-of-fnv"
+leaf meta 4 "\x02:ns"
+leaf meta 5 "eve.set"
+leaf meta 6 "vs.core/rt-ns-of"
+leaf meta 7 "\x02:name"
+leaf meta 8 "\x01hash-set"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "Create an Eve hash set from values.\x0a   If first arg satisfies ISlabIO, uses it as sio.\x0a   Otherwise uses platform default sio and all args as values."
+leaf meta 12 "\x02:arglists"
+leaf meta 13 "\x01&"
+leaf meta 14 "\x01args"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline eve.set/default-sio
 inline eve.set/empty-hash-set
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

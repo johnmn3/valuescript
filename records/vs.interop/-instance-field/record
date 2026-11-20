@@ -2,8 +2,8 @@ vs-record 1
 name vs.interop/-instance-field
 source src/vs/interop.vs
 span sha256:94141e51817775e9d87eae5ec6569a0521e32dd0b29719c530947ded5bf6aedf 305
-order 1006660
-module fn fn.wasm sha256:69eee82db615f7dd72059ec7f881ed461383718a2bdd11e3fb718348b8ae3448 821 kind=1 arity=66
+order 1006664
+module fn fn.wasm sha256:a501d8ae80a1cdf998788d209ab810c56a1783e9281d5fce03383e85a6a87165 821 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "get"
 leaf fn 2 "string?"
@@ -16,4 +16,4 @@ leaf fn 8 "_"
 leaf fn 9 "-"
 leaf fn 10 "clojure.string/replace"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

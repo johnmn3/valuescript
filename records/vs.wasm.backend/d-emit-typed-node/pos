@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
-348 2 1 1 40 82 vs.wasm.backend/cx-mb
+348 2 4 12 4 22 vs.wasm.backend/cx-mb
 361 2 4 3 40 81
-363 2 4 26 4 47
+363 2 5 5 40 80 cond
 411 2 4 3 40 81
 413 2 6 7 6 24
 512 2 5 5 40 80 cond
@@ -28,7 +28,7 @@ vs-pos 1 relative
 1213 2 9 55 9 94
 1220 2 9 36 9 130 vs.wasm.backend/canon-box-form
 1222 2 9 99 9 124
-1311 2 -17 5 -17 35
+1311 2 9 95 9 129
 1319 2 9 36 9 130 vs.wasm.backend/canon-box-form
 1493 2 9 27 9 141
 1512 2 6 25 10 58 cond

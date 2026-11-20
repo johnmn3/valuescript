@@ -2,9 +2,10 @@ vs-record 1
 name vs.jit.wasm-builder/i32-sub
 source src/vs/jit/wasm_builder.vs
 span sha256:c9e62b98ee0bda80182db1b4262c48a3a06566e2fcc71bf7dcaacc4f7aee594d 55
+order 51
 module fn fn.wasm sha256:f7575ed7961c91c458131336b1169935d028d4e295150cbe657908a5820df9bf 418 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "\x02:ok"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

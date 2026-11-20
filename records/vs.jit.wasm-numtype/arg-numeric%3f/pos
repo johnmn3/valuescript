@@ -1,23 +1,19 @@
 == fn
 vs-pos 1 relative
 327 2 1 46 1 67 vs.jit.wasm-numtype/infer-type
+364 2 -75 7 -75 18
+382 2 -8 11 -8 23
+434 2 -75 7 -75 18
+435 2 1 46 1 67 vs.jit.wasm-numtype/infer-type
 448 2 -8 3 -2 16
-465 2 -38 22 -38 36 vs.jit.wasm-numtype/if-else
-542 2 1 46 1 67 vs.jit.wasm-numtype/infer-type
-544 2 -32 3 -23 42
-566 2 1 46 1 67 vs.jit.wasm-numtype/infer-type
-771 2 -29 7 -23 40
-782 2 1 46 1 67 vs.jit.wasm-numtype/infer-type
-879 2 -29 11 -29 18
+465 2 1 46 1 67 vs.jit.wasm-numtype/infer-type
+470 2 -38 22 -38 36 vs.jit.wasm-numtype/if-else
+541 2 1 46 1 67 vs.jit.wasm-numtype/infer-type
+879 2 -121 9 -121 19
 890 2 1 46 1 67 vs.jit.wasm-numtype/infer-type
 901 2 1 31 1 68 vs.jit.wasm-numtype/numeric-type?
-903 2 -28 20 -28 33
-917 2 1 31 1 68 vs.jit.wasm-numtype/numeric-type?
-929 2 -75 7 -75 18
-933 2 -8 11 -8 23
-940 2 -75 7 -75 18
-942 2 1 31 1 68 vs.jit.wasm-numtype/numeric-type?
-1006 2 -27 20 -27 46
-1022 2 -23 21 -23 36 vs.jit.wasm-numtype/let-body
-1124 2 1 31 1 68 vs.jit.wasm-numtype/numeric-type?
+903 2 -38 10 -38 41 vs.jit.wasm-numtype/infer-type
+919 2 -27 20 -27 46
+1006 2 -26 20 -26 32
+1020 2 -27 20 -27 46
 1125 0 0 0 0 0

@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/expand-condp
 source src/vs/macros.vs
 span sha256:aadce200dd025970e3ca52349b49dd2062e88a8e221e78a32210be929a12caad 72
+order 110
 module fn fn.wasm sha256:02396fc90feebed5a946709458468447b9d4b4f76811aaa79bfa8eb5724c099d 355 kind=1
 leaf fn 0 "vs.macros/condp-core"
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

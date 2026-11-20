@@ -1,8 +1,9 @@
 clojure.core/aset
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.host/aset
 eve.host/unchecked-byte
-list
 vs.core/num-int
 vs.core/num-ubyte
 vs.core/prog-h-def-meta!

@@ -1,9 +1,0 @@
-vs-record 1
-name clo-b2793a6f16ff05a9
-source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
-span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
-order 1010891
-module clo-b2793a6f16ff05a9 clo-b2793a6f16ff05a9.wasm sha256:39b0502b946679ee8abf3f3b86172b163e6f5d6c11e2d456ed68b17b608decb1 354 kind=1 cid=clo-b2793a6f16ff05a9 capc=0 argc=1 arity=65
-leaf clo-b2793a6f16ff05a9 0 "vs.core/num-sub"
-layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

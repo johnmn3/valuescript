@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/put-i64-le!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:1cbbb3996a04c5391790d2236a6c194665ccee24692aca5b227aa82493ee5456 577
-module meta meta.wasm sha256:6b21a69c8205a0bfe40b97b6e5d2d07f7608dae65cc008fbac8c1ac4d800e7d1 733 kind=0
-module fn fn.wasm sha256:e99ad5997a3d7d19216405b6e66ebdb654f207d3c0007d16fd050e3554495404 1996 kind=1 arity=67
+module meta meta.wasm sha256:89f76b5bcda9d69e63ddab27551978e19084c61af782ad264fb8fdc9cf740a0e 902 kind=0
+module fn fn.wasm sha256:f3962dfe5629b334b8425b9ec5e04505694a13f69a1bcb5281f9fa0ccf325d6b 4218 kind=1 arity=67
 leaf meta 0 "eve.codec/put-i64-le!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,18 +14,21 @@ leaf meta 6 "\x01put-i64-le!"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01b"
-leaf meta 10 "\x01off"
-leaf meta 11 "\x01v"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 10 "\x02:tag"
+leaf meta 11 "\x01bytes"
+leaf meta 12 "zipmap"
+leaf meta 13 "with-meta"
+leaf meta 14 "\x01off"
+leaf meta 15 "\x01long"
+leaf meta 16 "\x01v"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-ubyte"
 leaf fn 2 "aset"
 leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-ushr"
-leaf fn 5 "vs.core/num-long"
+leaf fn 4 "vs.core/num-long"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

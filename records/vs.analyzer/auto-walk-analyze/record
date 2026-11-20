@@ -1,13 +1,34 @@
 vs-record 1
 name vs.analyzer/auto-walk-analyze
 source src/vs/analyzer.vs
-span sha256:306322a5a9b39b9aebcf14a1255d3552466a301a330ffe4ba109bfa305dac9ef 200
-order 66
-module fn fn.wasm sha256:5ef31ed7dc96a8c6c8b7d21d652180db66ed7113623d1dd5f2b5dabb0106a0c7 510 kind=1
+span sha256:cbbe43281384f743be16be5dc6444f161d084e2ede5d2fc62a52d6ab0909e972 1031
+order 597
+module fn fn.wasm sha256:a74211884101f0c52e2ebe238f53b598b9421b2724a2924d312b9392d0f18cc7 2570 kind=1
 leaf fn 0 "vs.analyzer/auto-walk-busy"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
-leaf fn 3 "vs.macros/auto-walk-form"
-leaf fn 4 "vs.analyzer/vs-analyze"
-layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc
+leaf fn 3 "vs.analyzer/f5-mode"
+leaf fn 4 "deref"
+leaf fn 5 "values-equal"
+leaf fn 6 "VS_F5"
+leaf fn 7 "System/getenv"
+leaf fn 8 "0"
+leaf fn 9 "vs.analyzer/agg-has?"
+leaf fn 10 "vs.analyzer/f1-mode"
+leaf fn 11 "VS_F1"
+leaf fn 12 "vs.analyzer/f1-premark-redefs!"
+leaf fn 13 "vs.analyzer/f1-top-name"
+leaf fn 14 "vs.analyzer/f1-walk-q"
+leaf fn 15 "vs.analyzer-scope/nsc-name"
+leaf fn 16 "/"
+leaf fn 17 "str"
+leaf fn 18 "vs.analyzer/agg-walk-top"
+leaf fn 19 "vs.analyzer/f1-has?"
+leaf fn 20 "vs.analyzer/f1-walk-top"
+leaf fn 21 "vs.analyzer/auto-walk-has?"
+leaf fn 22 "vs.macros/auto-walk-form"
+leaf fn 23 "vs.analyzer/vs-analyze"
+inline vs.analyzer/f1-on?
+inline vs.analyzer/f5-on?
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

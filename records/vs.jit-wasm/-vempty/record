@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit-wasm/-vempty
 source src/vs/jit_wasm.vs
 span sha256:dbdb8df9a2dea9e62bf54ff921f3572138c26ef57e46c9df5b2f95dd3a15bf59 30
+order 195
 module fn fn.wasm sha256:ff3deda11b13af9fde09792a61368ad1f1c325ce337f629ecc51176821b22d8a 916 kind=1
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
@@ -10,4 +11,4 @@ leaf fn 3 "vs.jit-wasm/frame-create"
 leaf fn 4 "vs.jit-wasm/-ACCB-TK"
 inline vs.jit-wasm/-acc-empty
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

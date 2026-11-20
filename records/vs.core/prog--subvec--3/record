@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog--subvec--3
 source src/vs/core.vs
 span sha256:e02b0eab1a803bda29f71c84aae87f9728c1a2d8c79e8e613be521de9609de0e 123
+order 1206
 module fn fn.wasm sha256:6786dd63128ea19ef6f382d460246840a62401d9bcfbba73f5cc147573662ef8 1183 kind=1
 leaf fn 0 "vs.core/prog-h-int-cast"
 leaf fn 1 "vs.core/line-view?"
@@ -21,8 +22,4 @@ leaf fn 14 "vs.core/prog-h-throwable"
 leaf fn 15 "throw-error"
 inline vs.core/prog-h-coll-subvec
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

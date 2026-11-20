@@ -2,12 +2,9 @@ vs-record 1
 name vs.analyzer/vs-prim-size
 source src/vs/analyzer.vs
 span sha256:7462f14dedd356c627244d84c26a640c936bf5aaad0936594541fef4226794fc 62
+order 604
 module fn fn.wasm sha256:93387eb459dc0d5c209825f5b2b4cee1fdae85e0d85183997ade285493c6f8f2 444 kind=1
 leaf fn 0 "f64"
 leaf fn 1 "values-equal"
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

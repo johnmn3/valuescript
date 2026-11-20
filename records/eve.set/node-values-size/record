@@ -3,7 +3,7 @@ name eve.set/node-values-size
 source vendor/eve/src/eve/set.cljc
 span sha256:e54736af44f0f567a27e8302171df28e2dd9154592e1d6d6894316841d9ecb77 257
 module meta meta.wasm sha256:f0e3f64ca28f52dcb675da44bd507ca40a44f3c4513d4484be1073cdb4f7a857 774 kind=0
-module fn fn.wasm sha256:7f52c136c461b4cef819a4946cb50eaaa4e268388e793e47c0c7148407aaac45 4644 kind=1 arity=68
+module fn fn.wasm sha256:a2f56e1f0ab103e0f9c0355b70ec402a87cad8caa1318d04cc2b235856d3a7a4 5686 kind=1 arity=68
 leaf meta 0 "eve.set/node-values-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,21 +26,21 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.core/num-mul"
-leaf fn 4 "vs.core/num-ushr"
-leaf fn 5 "vs.core/num-band"
-leaf fn 6 "vs.core/num-ulong"
-leaf fn 7 "eve.set/NODE_HEADER_SIZE"
-leaf fn 8 "lookup-value"
-leaf fn 9 "vs.core/num-ge"
-leaf fn 10 "vs.core/num-inc"
-leaf fn 11 "number?"
-leaf fn 12 "mmap/i32"
-leaf fn 13 "vs.core/num-zero?"
-leaf fn 14 "mmap/load-i32"
-leaf fn 15 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 16 "vs.core/num-long"
+leaf fn 4 "vs.core/num-ulong"
+leaf fn 5 "eve.set/NODE_HEADER_SIZE"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "number?"
+leaf fn 10 "mmap/i32"
+leaf fn 11 "vs.core/num-band"
+leaf fn 12 "vs.core/num-zero?"
+leaf fn 13 "mmap/load-i32"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 15 "vs.core/num-long"
+leaf fn 16 "vs.core/num-ushr"
 inline eve.hamt-util/popcount32
 inline eve.set/skip-value-at
 inline eve.set/values-start-off
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

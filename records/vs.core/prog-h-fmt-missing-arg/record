@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-missing-arg
 source src/vs/core.vs
 span sha256:bc0091a2c91bda19a5d63a56a9390a789bbf8331bd29f182eade9a13750b305b 199
+order 2188
 module fn fn.wasm sha256:3185b349817cc5ef83741de0db0cba1dc219112036ca3ddc040a8b1e39e53c5e 560 kind=1
 leaf fn 0 "Format specifier '"
 leaf fn 1 "vs.core/rt-scat"
@@ -14,4 +15,4 @@ leaf fn 7 "vs.core/rt-passoc"
 leaf fn 8 "throw-error"
 inline vs.core/prog-h-fmt-ex
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

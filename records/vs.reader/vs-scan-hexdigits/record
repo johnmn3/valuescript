@@ -2,6 +2,7 @@ vs-record 1
 name vs.reader/vs-scan-hexdigits
 source src/vs/reader.vs
 span sha256:09c8ec2b92eb0e37d9f43edee7414d06e27a4c024be1c2d9ebe429ad8e1d6db9 372
+order 40
 module fn fn.wasm sha256:2a8b1d286dcb58e50805ba78165973a6c69c1b417db661da16d06d1538d68e29 1533 kind=1
 leaf fn 0 "vs.reader/cursor-pos"
 leaf fn 1 "vs.reader/cursor-peek-byte"
@@ -10,4 +11,4 @@ leaf fn 3 "less-or-equal"
 leaf fn 4 "vs.reader/cursor-advance-byte"
 leaf fn 5 "vs.reader/cursor-slice"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
