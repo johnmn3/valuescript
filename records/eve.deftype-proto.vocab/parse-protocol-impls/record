@@ -1,0 +1,40 @@
+vs-record 1
+name eve.deftype-proto.vocab/parse-protocol-impls
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:6fc3a4f86ed31f11f70cb9e72e4a7e712ccbf63d3b52d246e366e6a81663b68e 893
+module meta meta.wasm sha256:47945038c57a2a2fc1b5e43dc0334e6c56b6649c1b97a92325d3906af896edb5 818 kind=0
+module fn fn.wasm sha256:1761afbec470ef08757c07060b6b4dcc99e3413a442d49282ec9945a9efa2fdb 1588 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.vocab/parse-protocol-impls"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.vocab"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01parse-protocol-impls"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Parse body into [{:protocol sym :methods [{:name sym :args vec :body list}]}]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01body"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "empty?"
+leaf fn 1 "conj"
+leaf fn 2 "first"
+leaf fn 3 "symbol?"
+leaf fn 4 "list?"
+leaf fn 5 "rest"
+leaf fn 6 "\x02:protocol"
+leaf fn 7 "\x02:methods"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "seq?"
+leaf fn 10 "lookup-value"
+leaf fn 11 "\x02:name"
+leaf fn 12 "\x02:args"
+leaf fn 13 "second"
+leaf fn 14 "\x02:body"
+leaf fn 15 "update"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,22 @@
+vs-record 1
+name clo-cf5b4ba62b664ceb
+source src/clojure/lang/ASeq.vs
+span sha256:e99d2d9d103903fcc0e57e2731af20ac8965b2703ec59b24b2b9ecdc95cec8a7 964
+order 14
+module clo-cf5b4ba62b664ceb clo-cf5b4ba62b664ceb.wasm sha256:879e6d9e28480ee187c0359761cf333b598b002873f699f4b60709f0cc4007ee 1079 kind=1 cid=clo-cf5b4ba62b664ceb capc=0 argc=2 arity=66
+leaf clo-cf5b4ba62b664ceb 0 "count"
+leaf clo-cf5b4ba62b664ceb 1 "vs.core/num-integer?"
+leaf clo-cf5b4ba62b664ceb 2 "greater-or-equal"
+leaf clo-cf5b4ba62b664ceb 3 "less-than"
+leaf clo-cf5b4ba62b664ceb 4 "nth"
+leaf clo-cf5b4ba62b664ceb 5 "Index "
+leaf clo-cf5b4ba62b664ceb 6 " out of bounds for length "
+leaf clo-cf5b4ba62b664ceb 7 "str"
+leaf clo-cf5b4ba62b664ceb 8 "\x02:vs-type"
+leaf clo-cf5b4ba62b664ceb 9 "java.lang.IndexOutOfBoundsException"
+leaf clo-cf5b4ba62b664ceb 10 "\x02:message"
+leaf clo-cf5b4ba62b664ceb 11 "\x02:cause"
+leaf clo-cf5b4ba62b664ceb 12 "vs.core/rt-kvmap-own"
+leaf clo-cf5b4ba62b664ceb 13 "throw-error"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

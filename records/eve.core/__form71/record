@@ -1,0 +1,24 @@
+vs-record 1
+name eve.core/__form71
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:98ca6276fa9bb89d0e6a23597524040852d20ef2a7112323d1c0883fc055bcce 70
+module meta meta.wasm sha256:91af2d6ecb589e642bee2cc79834a29cac83ec46dfb727deea6a3a58cf1efe53 440 kind=0
+module meta.1 meta.1.wasm sha256:5fcd7aa3909b0d39ed18365d7a03e5ea9be363fb107b1bd94951b3e5f7370814 699 kind=0
+leaf meta 0 "eve.core/ITransientSet"
+leaf meta 1 "lookup-value"
+leaf meta 2 "default"
+leaf meta 3 "vs.core/prog-h-proto-type!"
+leaf meta.1 0 "default"
+leaf meta.1 1 "identity"
+leaf meta.1 2 "clo-81c778675bc2e7b3"
+leaf meta.1 3 "vs.core/rt-win-open"
+leaf meta.1 4 "vs.core/rt-win-q1"
+leaf meta.1 5 "vs.core/rt-win-q2"
+leaf meta.1 6 "eve.core/ITransientSet"
+leaf meta.1 7 "lookup-value"
+leaf meta.1 8 "clo-ea39c5145ce5b823"
+leaf meta.1 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.1 10 "-disjoin!"
+leaf meta.1 11 "vs.core/prog-h-ptab-put!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

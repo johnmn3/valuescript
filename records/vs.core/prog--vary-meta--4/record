@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog--vary-meta--4
 source src/vs/core.vs
 span sha256:8dbcaa8da0aaaf8a90d30887203a5b078d7f5bd314599d64aa3a5720ad7300e1 93
-module fn fn.wasm sha256:73ed07df2b1d0911b8af4065ead8de3154c32992818d4a0e7f0c1f842e43150f 1719 kind=1
+<<<<<<< HEAD
+module fn fn.wasm sha256:86760546b9abcea340b7dfa2f04314b62766743b341754cadd10d76b68fb1737 1605 kind=1
 leaf fn 0 "vs.core/rt-kroot?"
 leaf fn 1 "vs.core/rt-root-meta"
 leaf fn 2 "vs.core/rt-var?"
@@ -12,15 +13,22 @@ leaf fn 5 "meta"
 leaf fn 6 "vs.core/rt-atom-meta-get"
 leaf fn 7 "vs.core/rt-sym?"
 leaf fn 8 "vs.core/rt-fn?"
-leaf fn 9 "vs.core/rt-ns?"
-leaf fn 10 "vs.core/rt-klist?"
-leaf fn 11 "vs.core/rt-seqview?"
-leaf fn 12 "vs.core/rt-lazy?"
-leaf fn 13 "vs.core/line-range?"
-leaf fn 14 "vs.core/rt-side-get"
-leaf fn 15 "vs.core/rt-nil"
-leaf fn 16 "vs.core/rt-call3"
-leaf fn 17 "vs.core/prog--with-meta--2"
+leaf fn 9 "vs.core/rt-klist?"
+leaf fn 10 "vs.core/rt-seqview?"
+leaf fn 11 "vs.core/rt-lazy?"
+leaf fn 12 "vs.core/line-range?"
+leaf fn 13 "vs.core/rt-side-get"
+leaf fn 14 "vs.core/rt-nil"
+leaf fn 15 "vs.core/rt-call3"
+leaf fn 16 "vs.core/prog--with-meta--2"
 inline vs.core/prog--meta--1
 layout value
-minter 6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f cutoff=e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+module fn fn.wasm sha256:597bb16e8852d1e57cff260fc9e6552922f065e943e3aac031994214f72c2b00 422 kind=1
+leaf fn 0 "vs.core/prog--meta--1"
+leaf fn 1 "vs.core/rt-call3"
+leaf fn 2 "vs.core/prog--with-meta--2"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

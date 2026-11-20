@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/purity-infer2
 source src/vs/macros.vs
 span sha256:2de602bfe08bd32d24b187c4da61cd94b7ce9abc28900a151d157bf345527429 3419
-module fn fn.wasm sha256:84fe6eeeede8aad6d525dd505a1b56b3d6e0dd9486dbecb4d141390156d33255 14906 kind=1
+module fn fn.wasm sha256:b7baa125658df0266b2dbfbd870c9b5cb2f37baabbfcdd1519e5118be9ee0efc 14889 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 "pure"
 leaf fn 2 "vs.form-runtime/isNumberForm"
@@ -48,4 +48,4 @@ inline vs.macros/-nil-or-bool?
 inline vs.macros/-val-eq
 inline vs.macros/purity-join-children
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6b1f181abbe7b849eaf99a9a2897fd14f5aff51e489bc0183d666dc36cc209ac
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

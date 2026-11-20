@@ -2,35 +2,37 @@ vs-record 1
 name vs.core/prog-h-isa?
 source src/vs/core.vs
 span sha256:702c5f8ccdbc008fcfa3deb95d74c74ef3e17d8356f02736dca84e260e2774ea 673
-module fn fn.wasm sha256:0f1fb414ebd9441935abd6fcb6f6d1e3aea8d20930d1f6185727a0accd6a31de 4636 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/rt-map?"
-leaf fn 2 "vs.core/rt-sorted?"
-leaf fn 3 "\x02:vs-type"
-leaf fn 4 "vs.core/rt-nil"
-leaf fn 5 "vs.core/-c2-get3"
-leaf fn 6 "java.lang.Class"
-leaf fn 7 "\x02:name"
-leaf fn 8 "java.lang.Object"
-leaf fn 9 " vs-catch-isa"
-leaf fn 10 "vs.core/rt-var-find"
-leaf fn 11 "vs.core/rt-nil?"
-leaf fn 12 "vs.core/rt-call2"
-leaf fn 13 "\x02:ancestors"
-leaf fn 14 "vs.core/prog--contains?--2"
-leaf fn 15 "vs.core/line-view?"
-leaf fn 16 "vs.core/prog-h-tuple?"
-leaf fn 17 "vs.core/rt-kvec?"
-leaf fn 18 "vs.core/rt-vecform?"
-leaf fn 19 "vs.core/rt-acc?"
-leaf fn 20 "vs.core/rt-seqview?"
-leaf fn 21 "vs.core/rt-cell?"
-leaf fn 22 "vs.core/rt-items"
-leaf fn 23 "vs.core/rt-lix"
-leaf fn 24 "vs.core/rt-seqkind"
-leaf fn 25 "vs.core/rt-seqn"
-leaf fn 26 "vs.core/prog--nth--2"
-leaf fn 27 "vs.core/prog-h-isa?"
+module fn fn.wasm sha256:7621d4e05b1dd3d5dae7ccb9b5a3c03d1887e2227c0736b268b63503263b1c4a 4549 kind=1
+leaf fn 0 "clojure.lang.IPersistentCollection"
+leaf fn 1 "equiv"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.core/rt-call2"
+leaf fn 6 "vs.core/rt-truthy?"
+leaf fn 7 "vs.core/rt-map?"
+leaf fn 8 "vs.core/rt-sorted?"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "vs.core/rt-nil"
+leaf fn 11 "vs.core/-c2-get3"
+leaf fn 12 "java.lang.Class"
+leaf fn 13 "\x02:name"
+leaf fn 14 "java.lang.Object"
+leaf fn 15 " vs-catch-isa"
+leaf fn 16 "vs.core/rt-var-find"
+leaf fn 17 "\x02:ancestors"
+leaf fn 18 "vs.core/prog--contains?--2"
+leaf fn 19 "vs.core/rt-kvec?"
+leaf fn 20 "vs.core/rt-vecform?"
+leaf fn 21 "vs.core/rt-acc?"
+leaf fn 22 "vs.core/rt-seqview?"
+leaf fn 23 "vs.core/rt-cell?"
+leaf fn 24 "vs.core/rt-items"
+leaf fn 25 "vs.core/rt-lix"
+leaf fn 26 "vs.core/rt-seqkind"
+leaf fn 27 "vs.core/rt-seqn"
+leaf fn 28 "vs.core/prog--nth--2"
+leaf fn 29 "vs.core/prog-h-isa?"
 inline vs.core/prog--=
 inline vs.core/prog-h-coll-count
 inline vs.core/prog-h-hier-assignable?
@@ -38,4 +40,4 @@ inline vs.core/prog-h-hier-class?
 inline vs.core/prog-h-hier-has?
 inline vs.core/prog-h-pred-vec?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

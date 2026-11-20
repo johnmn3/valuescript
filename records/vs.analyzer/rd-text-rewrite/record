@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-text-rewrite
 source src/vs/analyzer.vs
 span sha256:f75f5f4b78f9902ea3722425d17366efd4f4b21143c8324bc70336f6aab4a6a0 519
-module fn fn.wasm sha256:bacbdb2fd516c8b8474963452495ef6755ce53396ba12b20d844c9a39494b19d 3071 kind=1
+module fn fn.wasm sha256:d33c9a3d19a9b38b4d17382bf394bf295a8da329b32af905a2e217264dba84e6 3149 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 2 "fn"
@@ -33,13 +33,16 @@ leaf fn 26 "1"
 leaf fn 27 "reset!"
 leaf fn 28 "VS_ROW_TRACE "
 leaf fn 29 "println"
-leaf fn 30 "text"
-leaf fn 31 "vs.analyzer-scope/nsc-name"
-leaf fn 32 "vs.analyzer/rd-record!"
-leaf fn 33 "vs.analyzer/rd-slurp-arm"
-leaf fn 34 ": deferred"
+leaf fn 30 "vs.analyzer-scope/nsc-name"
+leaf fn 31 "text"
+leaf fn 32 "vs.analyzer/accumulator-3"
+leaf fn 33 "vs.analyzer/make-vector"
+leaf fn 34 "vs.analyzer/rd-record-e!"
+leaf fn 35 "vs.analyzer/rd-slurp-arm"
+leaf fn 36 ": deferred"
 inline vs.analyzer/rd-binders-ok?
 inline vs.analyzer/rd-earlier-reads?
+inline vs.analyzer/rd-record!
 inline vs.analyzer/rd-trace!
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b

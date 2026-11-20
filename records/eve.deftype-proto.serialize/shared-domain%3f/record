@@ -1,0 +1,29 @@
+vs-record 1
+name eve.deftype-proto.serialize/shared-domain?
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:6b4ca4a79dccfd4470642e71a3cbdaf681f80f8303fc1f7eb46c6d47d6858958 140
+module meta meta.wasm sha256:ed2867ec6483e596bb8e16e3348f568e7a2f0425ae9bda9fdaad08a22cf58ddb 788 kind=0
+module fn fn.wasm sha256:83453a3e9105655a788b304dcb070e2d52741094c9f342d4b6f52c8581c69b7f 568 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.serialize/shared-domain?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01shared-domain?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True when sio writes a domain another process reads."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "some?"
+leaf fn 1 "eve.deftype-proto.serialize/shared-domain-fn"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "boolean"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

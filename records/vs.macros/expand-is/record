@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/expand-is
 source src/vs/macros.vs
 span sha256:8e5c72b0cf9441e8e80828bc5ee01ab2256fc6171e543c9e084af651b9c9eed0 688
-module fn fn.wasm sha256:b1f4f4147a7456cdf2b87e90394b052864d8ca720e15118a63d11f183185dfaf 3434 kind=1
+module fn fn.wasm sha256:bc535a13d1c5922645e74e49e18bc8cbc92b8dca4565978e606108f13f34ea37 3434 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "greater-or-equal"
@@ -26,4 +26,4 @@ inline vs.macros/-val-eq
 inline vs.macros/m08-thrown-msg-head?
 inline vs.macros/m08-thrown-operands
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6b1f181abbe7b849eaf99a9a2897fd14f5aff51e489bc0183d666dc36cc209ac
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

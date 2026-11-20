@@ -1,0 +1,22 @@
+vs-record 1
+name eve.tally/F_PUB
+source vendor/eve/src/eve/tally.cljc
+span sha256:797465f988760ee72856ffe5372a1ab23392d23c76b99a482e1edc5e44843dc6 21
+module value value.wasm sha256:6f5aee79c9bb2e868880804b3e77291e38b3b0c6ec8b8c46504f889f7917bb14 453 kind=2
+module meta meta.wasm sha256:a6de48888597f1d2f56d6e66dfd29f25284c788842e18fe13d1b0b434fb500d1 676 kind=0
+leaf value 0 "eve.tally/F_PUB"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.tally/F_PUB"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01F_PUB"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

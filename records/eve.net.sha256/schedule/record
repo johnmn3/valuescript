@@ -1,0 +1,43 @@
+vs-record 1
+name eve.net.sha256/schedule
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:388aafa63f199fdf08020eb1a56063fe53fa1e42eeacc2cb34df154c1fe5315c 330
+module meta meta.wasm sha256:a13a808e8f11a935edc11cc1ba7f3faa1fd6f23ca7ab9129bc4f998f29b97387 703 kind=0
+module fn fn.wasm sha256:d4833803fb4ed7640b4036faf70ffb984feec52cb217ab34ec97a8fa9d979ee8 3867 kind=1 arity=65
+leaf meta 0 "eve.net.sha256/schedule"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.sha256"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01schedule"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01w16"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/char-count"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "eve.net.u64/POW2"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/num-mod"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-quot"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "eve.net.u64/TWO32"
+leaf fn 12 "vs.core/num-bxor"
+leaf fn 13 "cons"
+leaf fn 14 "seq-rest"
+leaf fn 15 "eve.net.sha256/add"
+leaf fn 16 "conj"
+inline eve.net.sha256/rotr
+inline eve.net.sha256/shr
+inline eve.net.sha256/xor3
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

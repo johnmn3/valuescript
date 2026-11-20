@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/wfr-module-for
 source src/vs/jit_wasm.vs
-span sha256:77e067b2d107bccd807f2bbb6522bb0bac1cc23e86b4d5d49f3d5f797d76b1fe 2380
-module fn fn.wasm sha256:2d0399317792d5ad36ea85b1e017502d89c42053e7cf1104db79f06c4073d511 3304 kind=1
+span sha256:cadc71c86156b26a0a82ba0991c4018793eabe57ea8d603dbc587e19e3e730bf 2355
+module fn fn.wasm sha256:915c7df836bfd6e807e56a0866b889288404b687ed311221655b9b1cc66845c2 3295 kind=1
 leaf fn 0 "vs.jit-wasm/w4-fixed-native?"
 leaf fn 1 "vs.jit-wasm/contains-recur"
 leaf fn 2 "body"
@@ -18,29 +18,28 @@ leaf fn 11 "vs.jit-wasm/ir-count"
 leaf fn 12 "vs.jit-wasm/body-uses-self-slot"
 leaf fn 13 "slot"
 leaf fn 14 "vs.jit-wasm/w5-env-put"
-leaf fn 15 "vs.jit-wasm/w5-rng-door-env"
-leaf fn 16 "vs.jit-wasm/w5-value-mt"
-leaf fn 17 "selfSlot"
-leaf fn 18 "vs.jit-wasm/-vconj"
-leaf fn 19 "vs.jit.wasm-builder/header"
-leaf fn 20 "vs.jit.wasm-builder/type-section-many"
-leaf fn 21 "vs.jit.wasm-builder/func-section-many"
-leaf fn 22 "vs.jit.wasm-builder/table-section"
-leaf fn 23 "vs.jit.wasm-builder/export-func-at"
-leaf fn 24 "vs.jit.wasm-builder/elem-section"
-leaf fn 25 "vs.jit.wasm-builder/code-section-begin"
-leaf fn 26 "vs.jit.wasm-builder/func-body-begin"
-leaf fn 27 "vs.jit-wasm/w5-emit-as"
-leaf fn 28 "vs.jit.wasm-builder/func-body-end"
-leaf fn 29 "vs.jit.wasm-builder/local-get"
-leaf fn 30 "vs.jit.wasm-builder/i32-const"
-leaf fn 31 "vs.jit.wasm-builder/wasm-buffer-call-indirect"
-leaf fn 32 "vs.jit.wasm-builder/code-section-end"
-leaf fn 33 "\x02:emitted"
+leaf fn 15 "vs.jit-wasm/w5-value-mt"
+leaf fn 16 "selfSlot"
+leaf fn 17 "vs.jit-wasm/-vconj"
+leaf fn 18 "vs.jit.wasm-builder/header"
+leaf fn 19 "vs.jit.wasm-builder/type-section-many"
+leaf fn 20 "vs.jit.wasm-builder/func-section-many"
+leaf fn 21 "vs.jit.wasm-builder/table-section"
+leaf fn 22 "vs.jit.wasm-builder/export-func-at"
+leaf fn 23 "vs.jit.wasm-builder/elem-section"
+leaf fn 24 "vs.jit.wasm-builder/code-section-begin"
+leaf fn 25 "vs.jit.wasm-builder/func-body-begin"
+leaf fn 26 "vs.jit-wasm/w5-emit-as"
+leaf fn 27 "vs.jit.wasm-builder/func-body-end"
+leaf fn 28 "vs.jit.wasm-builder/local-get"
+leaf fn 29 "vs.jit.wasm-builder/i32-const"
+leaf fn 30 "vs.jit.wasm-builder/wasm-buffer-call-indirect"
+leaf fn 31 "vs.jit.wasm-builder/code-section-end"
+leaf fn 32 "\x02:emitted"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/ir-self-slot
 inline vs.jit-wasm/param-count
 inline vs.jit-wasm/w4-param-env
 inline vs.jit-wasm/w4-scalar-native?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

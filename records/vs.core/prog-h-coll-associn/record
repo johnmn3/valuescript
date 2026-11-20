@@ -1,17 +1,15 @@
 vs-record 1
 name vs.core/prog-h-coll-associn
 source src/vs/core.vs
-span sha256:e5655f9e08902eeda247d3ed6e8523997df9222ee9280fa8f59f01bbf69971af 407
-module fn fn.wasm sha256:b05d128e30cf0b5c43f43dd1b890f8122d63782de99e50cbb7bc3bd670ea3c09 1081 kind=1
-leaf fn 0 "vs.core/rt-map?"
-leaf fn 1 "vs.core/flat-promote"
-leaf fn 2 "vs.core/rt-seqat"
-leaf fn 3 "vs.core/rt-passoc"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 "vs.core/rt-nil"
-leaf fn 6 "vs.core/-c2-get3"
-leaf fn 7 "vs.core/prog-h-coll-associn"
+span sha256:c014a9235cd9279e204475209033bc1c8bbd4df72bb268a13b5c66b507c3e229 299
+module fn fn.wasm sha256:057874607cb659bb39499f866631fdf9280d12fa499ae028b859df39eab0b57d 934 kind=1
+leaf fn 0 "vs.core/rt-seqat"
+leaf fn 1 "vs.core/rt-passoc"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/-c2-get3"
+leaf fn 5 "vs.core/prog-h-coll-associn"
 inline vs.core/prog-h-coll-pathk
 inline vs.core/prog-h-coll-pathlast?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

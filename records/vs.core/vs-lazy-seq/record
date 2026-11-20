@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/vs-lazy-seq
 source src/vs/core.vs
-span sha256:caa3de7392cc4a773c91e38907be51971c4f7c2a0b9386a2dcb22c934098766e 46
-module fn fn.wasm sha256:d033860029ba80755c583192e5a39581da94189c733212751990eb9e389c39a4 348 kind=1
-leaf fn 0 "vs.core/lazy-seq*"
+span sha256:75081909f5aa268908c9eeb0e5d0aa76027e20e89887db9e3159d9eb08770a4d 50
+module fn fn.wasm sha256:ed56d284ede77f21b373994d5846c95683bdb11d44d54a97e8aca5576c53fa1a 352 kind=1
+leaf fn 0 "vs.core/host-lazy-seq"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

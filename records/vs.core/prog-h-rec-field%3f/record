@@ -2,9 +2,13 @@ vs-record 1
 name vs.core/prog-h-rec-field?
 source src/vs/core.vs
 span sha256:fe36ffc7c84fbbce60c310a12c681dc51e448edba56c038c16b7993f8bbf509a 127
-module fn fn.wasm sha256:6660c53b9a34fa027db2a72c94357822bb53ebfae0889581e35664abc20e1310 728 kind=1
+module fn fn.wasm sha256:e02399b112cf1058188e1ce5385f3534772bcdaa7a45b3922d32be03b10acc0d 2022 kind=1
 leaf fn 0 "vs.core/rt-vec-in?"
-leaf fn 1 "vs.core/-c2-nth2"
-leaf fn 2 "values-equal"
-layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/vector-nth2"
+leaf fn 3 "js-array?"
+leaf fn 4 "vs.core/coll-nth-total"
+leaf fn 5 "vs.core/lazy-nth"
+inline vs.core/-c2-nth2
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,17 @@
+vs-record 1
+name clo-65be0a687cb85823
+source vendor/eve/src/eve/array.cljc
+span sha256:1643600646a7d9f2f933bf8591047da8527854c3c7652c3233049d319c529e94 106
+order 1010498
+module clo-65be0a687cb85823 clo-65be0a687cb85823.wasm sha256:9c15af060ed35015c9becccbaf0489437afd35318cfcc0d09dc32e760f74fee7 1048 kind=1 cid=clo-65be0a687cb85823 capc=0 argc=2 arity=66
+leaf clo-65be0a687cb85823 0 "number?"
+leaf clo-65be0a687cb85823 1 "eve.slab-io/domains"
+leaf clo-65be0a687cb85823 2 "lookup-value"
+leaf clo-65be0a687cb85823 3 "deref"
+leaf clo-65be0a687cb85823 4 "vs.core/num-add"
+leaf clo-65be0a687cb85823 5 "mmap/i32"
+leaf clo-65be0a687cb85823 6 "nth"
+leaf clo-65be0a687cb85823 7 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-65be0a687cb85823 8 "eve.deftype-proto.alloc/-sio-free!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

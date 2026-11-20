@@ -1,0 +1,8 @@
+vs-record 1
+name clo-cd9a09f753797692
+source src/clojure/lang/AFn.vs
+span sha256:dce3b43aa5990957d92e0d94e98c8f961a72f464a5f7455928b165a6ecf50c78 381
+order 1
+module clo-cd9a09f753797692 clo-cd9a09f753797692.wasm sha256:1f97bef9f5ac9fcf65b5404c30028bfbfe4527d1e3863a815ccfa2106573ca42 449 kind=1 cid=clo-cd9a09f753797692 capc=0 argc=1 arity=65
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

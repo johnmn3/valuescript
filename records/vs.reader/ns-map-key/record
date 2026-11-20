@@ -2,7 +2,7 @@ vs-record 1
 name vs.reader/ns-map-key
 source src/vs/reader.vs
 span sha256:98e0fca99549a290e3d259e3dc4b59437e527f1cf050d97a1927578ef9eaa18c 425
-module fn fn.wasm sha256:f910c7c5b00f01c5bf057b06b0623b1ae28bf469894722dbeddd30f07dd6a73d 1884 kind=1
+module fn fn.wasm sha256:6f50b127111ec5ff625d72a7426a2159339cfebaa8420b48ef6eee5c0984621d 1884 kind=1
 leaf fn 0 "vs.core/rt-kw-text"
 leaf fn 1 "vs.core/prog--namespace--1"
 leaf fn 2 "name"
@@ -11,4 +11,4 @@ leaf fn 4 "values-equal"
 leaf fn 5 "vs.reader/reader-symbol"
 inline vs.reader/keyword-ns
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=1a796d99619a16753bd688570ddaa1fe92f807ce23225e6a039b78f59a9fda22
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

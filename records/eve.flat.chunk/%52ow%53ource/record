@@ -1,0 +1,15 @@
+vs-record 1
+name eve.flat.chunk/RowSource
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:2eac9048a132869e1b916e105ea314f81ff1566ab49ba4499d404f87f56ff2e6 260
+module value value.wasm sha256:a885d4a938380a8f7ed6443a9b50b19118a30b017780809ae6ea79a502b18744 416 kind=2
+module meta meta.wasm sha256:8736b4aeb8838c8cb749bcc01b26f363dfa2af8079b3c9379ec02fc897bb7611 411 kind=0
+leaf value 0 "eve.flat.chunk/RowSource"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.chunk/RowSource"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline eve.flat.chunk/RowSource--vs-new
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

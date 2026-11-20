@@ -1,0 +1,16 @@
+vs-record 1
+name java.util.TimeZone/-day-names
+source src/java/util/TimeZone.vs
+span sha256:5b5ea00dc0d6b5b19e5b743e068f1e2da50b39fecf0e8695fc07350a06b5f997 89
+module value value.wasm sha256:e39128a8d2a27d2f867c2c1c71bdec9a1891768238e1aa09839d996c5642ab5d 585 kind=2
+leaf value 0 "java.util.TimeZone/-day-names"
+leaf value 1 "Sunday"
+leaf value 2 "Monday"
+leaf value 3 "Tuesday"
+leaf value 4 "Wednesday"
+leaf value 5 "Thursday"
+leaf value 6 "Friday"
+leaf value 7 "Saturday"
+leaf value 8 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

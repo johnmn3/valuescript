@@ -1,0 +1,15 @@
+vs-record 1
+name java.util.Arrays/-default-of
+source src/java/util/Arrays.vs
+span sha256:df9d3cc81bc85f94dc44df7526102f136249badc6a452fa15608cbc9c87ec231 367
+order 1007098
+module fn fn.wasm sha256:7204c619c31231941edf8e6d2db474383b4113d37796174c533443dcd641af74 789 kind=1 arity=65
+leaf fn 0 "clo-52be763d21f751e9"
+leaf fn 1 "filter"
+leaf fn 2 "empty?"
+leaf fn 3 "number?"
+leaf fn 4 "lookup-value"
+leaf fn 5 "every?"
+leaf fn 6 "boolean?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

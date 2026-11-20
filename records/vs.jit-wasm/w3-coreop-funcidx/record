@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w3-coreop-funcidx
 source src/vs/jit_wasm.vs
 span sha256:f7c83e2a8dd85da797174358550d920d14ee815f29cc403195af977f85bccb49 343
-module fn fn.wasm sha256:20126da2ca36646a1c277dcf5af6555ab2157f259d44e300dcff0d9bb6e7c299 1773 kind=1
+module fn fn.wasm sha256:a266b7c86f664993ea9d10465e5b605ef090d8f5546893dba717e1e5a05d0ee1 1773 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "count"
 leaf fn 2 "first"
@@ -12,4 +12,4 @@ leaf fn 5 "conj"
 leaf fn 6 "assoc"
 leaf fn 7 "seq"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

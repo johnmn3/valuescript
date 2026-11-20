@@ -1,0 +1,17 @@
+vs-record 1
+name clo-a486891a9f76fa84
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:90b8423165206547f87d3e6e1c76034f832ed9f7a0c7e3e9b84b1fa9d80a793d 922
+order 1010814
+module clo-a486891a9f76fa84 clo-a486891a9f76fa84.wasm sha256:347a3184117c74d41530306de5f3f6c68346a0c1f32aaeaafcf541649beefc9d 546 kind=1 cid=clo-a486891a9f76fa84 capc=0 argc=1 arity=65
+leaf clo-a486891a9f76fa84 0 "nth"
+leaf clo-a486891a9f76fa84 1 "\x02:protocol"
+leaf clo-a486891a9f76fa84 2 "\x02:methods"
+leaf clo-a486891a9f76fa84 3 "mapcat"
+leaf clo-a486891a9f76fa84 4 "vec"
+leaf clo-a486891a9f76fa84 5 "\x02:marker?"
+leaf clo-a486891a9f76fa84 6 "some"
+leaf clo-a486891a9f76fa84 7 "boolean"
+leaf clo-a486891a9f76fa84 8 "vs.core/rt-kvmap-own"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

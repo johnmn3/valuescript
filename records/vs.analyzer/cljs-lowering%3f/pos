@@ -3,7 +3,16 @@ vs-pos 1 relative
 391 2 2 8 2 28
 410 2 2 3 2 95 and
 496 2 2 55 2 86
+<<<<<<< HEAD
 505 2 2 34 2 93
 512 2 2 29 2 94
+=======
+505 2 -36 72 -36 147 vs.analyzer/accumulator-1
+512 2 2 29 2 94
+520 2 -37 72 -37 91 vs.analyzer/form-slice
+522 2 -38 72 -38 93
+524 2 -37 72 -37 91 vs.analyzer/form-slice
+533 2 2 29 2 94
+>>>>>>> origin/main
 593 2 2 3 2 95 and
 597 0 0 0 0 0

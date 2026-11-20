@@ -2,13 +2,11 @@
 vs-pos 1 relative
 385 2 2 7 2 33
 474 2 2 3 22 12
-476 2 3 13 3 30 vs.macros/-agg-head-any
-567 2 -72 30 -72 73
-576 2 3 13 3 30 vs.macros/-agg-head-any
+476 2 -8 11 -6 56 vs.macros/-agg-head-any
 801 2 3 5 14 23
 803 2 4 13 4 42
 812 2 3 5 14 23
-814 2 5 16 5 36 vs.macros/-val-eq
+814 2 -11 3 -3 11 vs.macros/-val-eq
 1121 2 5 11 5 45 and
 1207 2 5 37 5 44
 1220 2 5 11 5 45 and

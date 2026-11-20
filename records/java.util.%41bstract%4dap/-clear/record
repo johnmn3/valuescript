@@ -1,0 +1,18 @@
+vs-record 1
+name java.util.AbstractMap/-clear
+source src/java/util/AbstractMap.vs
+span sha256:3735942901f9daf6e13d17b85b50303f39b85097e6019cbfde5489d07f5079ce 72
+order 1000191
+module fn fn.wasm sha256:b682dd342f6b3d48f6c601b3ed675f3d2a359a4264ff706b6253a036facc5b24 737 kind=1 arity=65
+leaf fn 0 "\x02:sorted"
+leaf fn 1 "get"
+leaf fn 2 "true?"
+leaf fn 3 "\x02:cmp"
+leaf fn 4 "\x02:es"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "\x02:m"
+leaf fn 7 "\x02:ks"
+leaf fn 8 "zipmap"
+leaf fn 9 "identity"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

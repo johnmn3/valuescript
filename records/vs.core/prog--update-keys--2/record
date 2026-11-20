@@ -2,13 +2,21 @@ vs-record 1
 name vs.core/prog--update-keys--2
 source src/vs/core.vs
 span sha256:9a62e0f7255037ea9fcf20baf5f83f7e5d36ca4a88508e07f0bba432e600b7bf 134
-module fn fn.wasm sha256:eeb09c9c7679757d3480a0526bae410fc5c2482576e8c18821e655441f874b60 482 kind=1
+module fn fn.wasm sha256:f76912c52759cab39ddef365e7d04e12effd4ba173c7ebbbb0161e36389f1b3b 640 kind=1
 module clo-79edd35d7ae8d8e3 clo-79edd35d7ae8d8e3.wasm sha256:4866042ca2c1283019c530cda0a4d7f7245d3d5484f1240e94ddc646226161c8 380 kind=1 cid=clo-79edd35d7ae8d8e3 capc=1 argc=3
 leaf fn 0 "clo-79edd35d7ae8d8e3"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "vs.core/prog--reduce-kv"
-leaf fn 3 "vs.core/prog-h-keep-meta"
+leaf fn 3 "vs.core/prog--meta--1"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/prog--with-meta--2"
 leaf clo-79edd35d7ae8d8e3 0 "vs.core/rt-call1"
 leaf clo-79edd35d7ae8d8e3 1 "vs.core/rt-passoc"
+<<<<<<< HEAD
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+inline vs.core/prog-h-keep-meta
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

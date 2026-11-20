@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/expand-cljs-reify-leg
 source src/vs/macros.vs
 span sha256:53b6d744d55702ad33732104ee9b86f0d12624ffa51c18e6bdafdf57980e7deb 1453
-module fn fn.wasm sha256:5ebd0a05b2adfb3302ecfc11934ee0535429ecc0fb15bbf13cf71226fa6f8830 7682 kind=1
+module fn fn.wasm sha256:59ce3e29424f3306770f0092686ad467633e8c351b32a75f415c375a3d1dccb0 7560 kind=1
 leaf fn 0 "reify__o"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -44,4 +44,4 @@ inline vs.macros/-sym
 inline vs.macros/-vec0
 inline vs.macros/-vec2
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6b1f181abbe7b849eaf99a9a2897fd14f5aff51e489bc0183d666dc36cc209ac
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

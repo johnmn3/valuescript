@@ -1,0 +1,9 @@
+clojure.core/merge
+eve.net.ed25519/D
+eve.net.ed25519/pack25519
+rseq
+vec
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

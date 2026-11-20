@@ -1,0 +1,29 @@
+vs-record 1
+name java.lang.Throwable/init-cause
+source src/java/lang/Throwable.vs
+span sha256:22a1933da79f20bb497573142691159853d1d786ea932c829ce43910f31edbe6 516
+order 1006763
+module fn fn.wasm sha256:544e51043f1e52799d8b12d7963107b040816d7915594b5fd39f9505db09edf8 1408 kind=1 arity=66
+leaf fn 0 "\x02:cause"
+leaf fn 1 "get"
+leaf fn 2 "java.lang.Throwable/recorded-causes"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "some?"
+leaf fn 6 "java.lang.IllegalStateException"
+leaf fn 7 "Can't overwrite cause with "
+leaf fn 8 "a null"
+leaf fn 9 "toString"
+leaf fn 10 "vs.interop/invoke"
+leaf fn 11 "str"
+leaf fn 12 "vs.interop/throw!"
+leaf fn 13 "values-equal"
+leaf fn 14 "java.lang.IllegalArgumentException"
+leaf fn 15 "Self-causation not permitted"
+leaf fn 16 "vs.core/rt-win-open"
+leaf fn 17 "vs.core/rt-win-q1"
+leaf fn 18 "vs.core/rt-win-q2"
+leaf fn 19 "assoc"
+leaf fn 20 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

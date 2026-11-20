@@ -1,0 +1,34 @@
+vs-record 1
+name clo-8fdbbb102bf27d98
+source src/java/util/AbstractMap.vs
+span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
+order 20
+module clo-8fdbbb102bf27d98 clo-8fdbbb102bf27d98.wasm sha256:b797f9604ec06015ffe66cf7b9b952fa96718d3d2762099c1c0842907983ac2e 2966 kind=1 cid=clo-8fdbbb102bf27d98 capc=0 argc=3 arity=67
+leaf clo-8fdbbb102bf27d98 0 "\x02:state"
+leaf clo-8fdbbb102bf27d98 1 "get"
+leaf clo-8fdbbb102bf27d98 2 "deref"
+leaf clo-8fdbbb102bf27d98 3 "\x02:sorted"
+leaf clo-8fdbbb102bf27d98 4 "true?"
+leaf clo-8fdbbb102bf27d98 5 "\x02:es"
+leaf clo-8fdbbb102bf27d98 6 "\x02:cmp"
+leaf clo-8fdbbb102bf27d98 7 "\x02:vs-type"
+leaf clo-8fdbbb102bf27d98 8 "java.lang.NullPointerException"
+leaf clo-8fdbbb102bf27d98 9 "\x02:message"
+leaf clo-8fdbbb102bf27d98 10 "\x02:cause"
+leaf clo-8fdbbb102bf27d98 11 "vs.core/rt-kvmap-own"
+leaf clo-8fdbbb102bf27d98 12 "throw-error"
+leaf clo-8fdbbb102bf27d98 13 "count"
+leaf clo-8fdbbb102bf27d98 14 "quot"
+leaf clo-8fdbbb102bf27d98 15 "nth"
+leaf clo-8fdbbb102bf27d98 16 "first"
+leaf clo-8fdbbb102bf27d98 17 "compare"
+leaf clo-8fdbbb102bf27d98 18 "fn?"
+leaf clo-8fdbbb102bf27d98 19 "false?"
+leaf clo-8fdbbb102bf27d98 20 "vs.interop/invoke"
+leaf clo-8fdbbb102bf27d98 21 "second"
+leaf clo-8fdbbb102bf27d98 22 "\x02:m"
+leaf clo-8fdbbb102bf27d98 23 "contains?"
+leaf clo-8fdbbb102bf27d98 24 "apply"
+leaf clo-8fdbbb102bf27d98 25 "java.util.AbstractMap/-put!"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

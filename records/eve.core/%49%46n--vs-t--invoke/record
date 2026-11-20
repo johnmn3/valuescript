@@ -1,0 +1,48 @@
+vs-record 1
+name eve.core/IFn--vs-t--invoke
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:e2a52e8ccbc6810d7113a5b2173654126cca8e4e04487b168fbaf8cbd7089ade 55
+order 4
+module value value.wasm sha256:f032a9214649abcfa5123d000147134fe93de7192bb70cf197b81a01f8055a49 409 kind=2
+module meta meta.wasm sha256:3bf5123a7879294257277d5f83469791fb1b4525ed6905bb83f77d2e2f1e97fa 413 kind=0
+module meta.1 meta.1.wasm sha256:2f09940a015a919b8a6212cd125e80d1015c45a153f1b293b07837c4466659cf 675 kind=0
+module meta.2 meta.2.wasm sha256:dab0980d8b54b3fa94447778187277691f6af43857e3c007db675842faaaa2c5 448 kind=0
+module meta.3 meta.3.wasm sha256:cddaaa7276c0107ea57b0518b70cf3d00f422141c4bb94a71906a05721acce75 756 kind=0
+leaf value 0 "eve.core/IFn--vs-t--invoke"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.core/IFn--vs-t--invoke"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.core/IFn--vs-t--invoke"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-be81fdbcdf3a8768"
+leaf meta.1 3 "clo-a1b267df5c5d82ac"
+leaf meta.1 4 "clo-044d7fbf20b66758"
+leaf meta.1 5 "clo-c82d4556ffe966e8"
+leaf meta.1 6 "cons"
+leaf meta.1 7 "make-arity-fn"
+leaf meta.1 8 "aset"
+leaf meta.2 0 "eve.core/IFn"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-invoke"
+leaf meta.2 3 "eve.core/IFn--vs-t--invoke"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.core/-invoke"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.core"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-invoke"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "\x01a1__"
+leaf meta.3 11 "\x01a2__"
+leaf meta.3 12 "\x01a3__"
+leaf meta.3 13 "list"
+leaf meta.3 14 "merge"
+leaf meta.3 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

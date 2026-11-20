@@ -1,0 +1,37 @@
+vs-record 1
+name eve.net.u64/mul128
+source vendor/eve/src/eve/net/u64.cljc
+span sha256:968c4a8d9531351d994938104f70fd26b297c0a387617c2b217d112233187aa6 477
+module meta meta.wasm sha256:71607699ff7875488bc52a87cd80b7dcf8e65ae2bf30030069e5eb4667b8a893 827 kind=0
+module fn fn.wasm sha256:d0337e5ce049f395e82877c9a381d25321550e6b4ae34fb3b494b0284440d3a4 1611 kind=1 arity=66
+leaf meta 0 "eve.net.u64/mul128"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.u64"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mul128"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the full 128-bit product of a and b as [hi64 lo64] \xe2\x80\x94 xxh3's mul64to128"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ah"
+leaf meta 12 "\x01al"
+leaf meta 13 "\x01bh"
+leaf meta 14 "\x01bl"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "eve.net.u64/TWO16"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-quot"
+leaf fn 4 "vs.core/num-mod"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "eve.net.u64/TWO32"
+inline eve.net.u64/mul32
+inline eve.net.u64/u32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

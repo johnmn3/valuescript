@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-txn-commit
 source src/vs/core.vs
-span sha256:3dec79d9bf22011448c9b4af88f25243b9bedf9e79a1bb50ce314df18d82d043 729
-module fn fn.wasm sha256:2effeb2c1ba50b0b24840d9398603387bee74bdf6cdd2e1fa29129141e84f04e 1999 kind=1
+span sha256:024f2838f25a6ed1f09c607b840c1e2843501f54e4e06419ca9033506b26154f 722
+module fn fn.wasm sha256:6defb25de16fcf6b39273eee4455cd4e8d46f388e563e861bc921d2e5f96edfe 1989 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-seqn"
 leaf fn 2 "vs.core/rt-accnew"
@@ -15,7 +15,7 @@ leaf fn 8 "java.lang.IllegalStateException"
 leaf fn 9 "Invalid reference state"
 leaf fn 10 "vs.core/prog-h-throwable"
 leaf fn 11 "throw-error"
-leaf fn 12 "js/kr.runtime_deref"
+leaf fn 12 "vs.core/rt-atom-peek"
 leaf fn 13 "vs.core/rt-accpush"
 leaf fn 14 "vs.core/rt-atom-write!"
 leaf fn 15 "vs.core/rt-atom-mark!"
@@ -29,4 +29,4 @@ leaf fn 22 "vs.core/prog-h-agent-dispatch"
 inline vs.core/prog-h-ref-validate
 inline vs.core/prog-h-state-notify
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

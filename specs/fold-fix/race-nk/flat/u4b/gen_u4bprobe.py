@@ -76,7 +76,7 @@ prelude = (f'(def __row-tk "{TK}") (def __row-mk ->Stats) ' if MODE == 'rec'
            else '(def __row-tk nil) (def __row-mk (fn [a b c d] [a b c d])) ')
 m = re.search(r'\(defn rd-row-prelude \[rt\]\n  \(if \(nil\? rt\)\n    "((?:[^"\\]|\\.)*)"', an)
 assert m and m.group(1) == '(def __row-tk nil) (def __row-mk (fn [a b c d] [a b c d])) ', 'rd-row-prelude drifted from the probe'
-helper = prelude + cljstr('rd-tpl-vsf') + ''.join(cljstr(f'rd-tpl-{i}') for i in range(23))
+helper = prelude + cljstr('rd-tpl-vsf') + cljstr('rd-tpl-vsf2') + ''.join(cljstr(f'rd-tpl-{i}') for i in range(23))
 hf = forms(helper)
 
 # ── core's FlatMap forms, as edited here, as program defns x-<name> ───────────────────────────────────────────────────

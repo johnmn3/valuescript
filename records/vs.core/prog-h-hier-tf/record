@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hier-tf
 source src/vs/core.vs
 span sha256:cf54374cb8c0784c22f9181468c329320079d75d56d0702a06f969459aa7d209 450
-module fn fn.wasm sha256:ac7087b9510ee2d3d7f6a2566017935b123f79d7899a990a70e1f34587b91174 1498 kind=1
+module fn fn.wasm sha256:556747ce3cf9ada87403744bae4fc8ff6843698e3b7f9add8798004109e80c47 1531 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/-c2-get3"
 leaf fn 2 "vs.core/prog-h-hier-set"
@@ -13,9 +13,9 @@ leaf fn 6 "vs.core/rt-nil?"
 leaf fn 7 "vs.core/prog--first"
 leaf fn 8 "vs.core/prog--rest"
 leaf fn 9 "vs.core/prog-h-hier-union"
-leaf fn 10 "vs.core/line-view?"
-leaf fn 11 "vs.core/line-view-vec"
-leaf fn 12 "vs.core/rt-passoc"
+leaf fn 10 "clojure.lang.Associative"
+leaf fn 11 "assoc"
+leaf fn 12 "vs.core/prog-h-iface-method"
 leaf fn 13 "vs.core/rt-map?"
 leaf fn 14 "vs.core/rt-set?"
 leaf fn 15 "java.lang.ClassCastException"
@@ -25,7 +25,8 @@ leaf fn 18 "vs.core/rt-scat"
 leaf fn 19 " cannot be cast to class clojure.lang.Associative"
 leaf fn 20 "vs.core/prog-h-throwable"
 leaf fn 21 "throw-error"
-leaf fn 22 "vs.core/flat-promote"
+leaf fn 22 "vs.core/rt-passoc"
+leaf fn 23 "vs.core/rt-call3"
 inline vs.core/prog--assoc--3
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

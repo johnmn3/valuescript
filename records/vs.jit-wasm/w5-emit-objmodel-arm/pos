@@ -21,19 +21,19 @@ vs-pos 1 relative
 764 2 2 3 169 34 cond
 765 2 12 5 12 32
 865 2 2 3 169 34 cond
-867 2 13 9 13 45 vs.jit-wasm/objmodel-emit-coll-abs
+867 2 -62 5 -62 45 vs.jit-wasm/objmodel-emit-coll-abs
 935 2 13 5 27 22
-936 2 14 9 14 45
+936 2 -20 5 -20 48
 949 2 13 5 27 22
-950 2 15 9 15 42
+950 2 -16 5 -16 57
 959 2 13 5 27 22
-960 2 16 9 16 47
+960 2 -10 5 -10 46
 969 2 13 5 27 22
-970 2 -37 5 -37 43 vs.jit-wasm/objmodel-emit-coll-abs
+970 2 -8 5 -8 45 vs.jit-wasm/objmodel-emit-coll-abs
 1038 2 13 5 27 22
 1039 2 19 9 19 44 vs.jit-wasm/objmodel-emit-key-off
 1116 2 13 5 27 22
-1117 2 -4 5 -4 45
+1117 2 -65 72 -65 82
 1128 2 13 5 27 22
 1129 2 21 9 21 50
 1138 2 13 5 27 22

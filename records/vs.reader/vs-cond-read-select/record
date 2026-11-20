@@ -2,7 +2,7 @@ vs-record 1
 name vs.reader/vs-cond-read-select
 source src/vs/reader.vs
 span sha256:027c6aab4b11ac54fbe9be840e49c2d915f79c4fbe9c5b29a7645a124c226589 1294
-module fn fn.wasm sha256:0b6bbf25ff057ddace1560882dcbfd99e75b9aa420ffb225bc729f65989898c2 3076 kind=1
+module fn fn.wasm sha256:1e5de37ebd8e2c4ffc8601240a36d48480655fc07e98f19dfdffb6365bb2a526 3076 kind=1
 leaf fn 0 "vs.reader/rc-suppress"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -25,4 +25,4 @@ leaf fn 18 "name"
 leaf fn 19 "vs.reader/rc-feature?"
 leaf fn 20 "reset!"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=1a796d99619a16753bd688570ddaa1fe92f807ce23225e6a039b78f59a9fda22
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

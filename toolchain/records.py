@@ -186,14 +186,23 @@ def calls_to(module, names):
 # be priced by family). A C3 change to a family re-emits exactly the records tagged with it (`family`).
 # Provenance lines say how a record was produced, not what it links: `record_digest` — the digest a `built/` stamp
 # and a seal name — leaves them out, so adding or changing one moves no dependent's stamp.
-# 8 and 12 (c-speed Unit 1, 2026-11-06): the LONG box's two class words, which F3f's long door compares before it reads
-# the i64 payload at 24 (jit_wasm.vs w5-emit-lng-of: @8 = 843141205, @12 = 543649388; vs.wasm.backend's twin) — words of
-# the value representation's header, so the value family. MEASURED: the first universe re-mint on the Unit 1 pair
-# b0bb278c7f0c6ec0 read vs.core/prog--rand-nth--1 `layout value other=8,12` (stale 1 · unpriced 1) and refused the tree
-# (vs/bench/runs-2026-11-06/u1/relink/mint-universe.log).
-LAYOUT_VALUE = (0, 4, 8, 12, 16, 24, 28)
-LAYOUT_COLLECTION = (256, 325, 32)
-PROVENANCE = ('layout ', 'minter ')
+# EVE-IN-LANDING-PLAN E3 (2026-11-19): eve's closure, minted as records, bakes value-representation words the
+# 2026-10-29 census never met in the compiler's thirteen — the closure block's cid word (+20: the session mint's
+# `(i32.load +20 (h.V cid))`, backend.vs d-emit-mkclo) and a call pack's argument slots past the second ('pak ':
+# args from +24, four bytes each, up to eight: +32 … +52; +32 is also the collection family's SHA field) — and a LONG
+# box's mark words (+8 'UPA2', +12, its long at +24: backend.vs d-lng-of / jit_wasm.vs w5-emit-lng-of). MEASURED: 250 of
+# eve's records were `other=` (8 · 12 · 20 · 36 · 40 · 44 · 48) and none of the thirteen's 5,973 bakes any of them, so no
+# existing tag moves.
+# RACE-NK (2026-11-20, the main merge's re-mint): six `__line-fold1` records of the race's F1 line fold (clojure.lang.Murmur3
+# char-units, eve.net.ed25519 mod-l, java.lang.Object string-hash, java.lang.String units) bake 328 · 332 · 336 — words
+# beside 325, the HAMT root's payload; which family owns them is not yet read, so they sit in BOTH (a record tagged with
+# both re-mints on either family's change — the conservative tag).
+LAYOUT_VALUE = (0, 4, 8, 12, 16, 20, 24, 28, 36, 40, 44, 48, 52, 328, 332, 336)
+LAYOUT_COLLECTION = (256, 325, 32, 328, 332, 336)
+# `order` (a unit's place in its form's run, evestream's sort) rides with them outside the digest: it is the record's
+# position, no byte of its output — MEASURED (2026-11-19): with it inside, a harvest by the next builder of a form whose
+# module bytes were unchanged read as changed output, its minter replaced instead of cut off, and the file UNVERIFIED
+PROVENANCE = ('layout ', 'minter ', 'order ')
 
 def record_digest(raw):
     """sha256 of a `record` file's bytes with its provenance lines left out (the stamps' and seals' digest)"""
@@ -464,7 +473,7 @@ def parse_rows(path):
     rows = []
     for line in open(path, encoding='latin1'):
         f = line.rstrip('\n').split(' ', 7)
-        if len(f) >= 2 and len(f[0]) == 1 and f[0] in 'VCNTDKYEISRJ': rows.append(f)
+        if len(f) >= 2 and len(f[0]) == 1 and f[0] in 'VCNTDKYEISRJA': rows.append(f)
     return rows
 
 def units_of(sdir, out, reqsrc, every=False):
@@ -485,6 +494,88 @@ def units_of(sdir, out, reqsrc, every=False):
     for rid in sorted(req_end): starts[rid] = (prev, req_end[rid]); prev = req_end[rid]
     for r0, k in kinfo.items():   # the request that compiled each entry: its source bytes give the span and form line
         k['req'] = next((rid for rid, (lo, hi) in starts.items() if lo <= r0 < hi), None)
+    # THE DEFERRED EMIT's bodies (`session lazy`, then one `emit`: toolchain/eve-mint): a defn a request analyzed but
+    # nothing reached is framed by the `emit` request, which maps to no source — its entry joins the unit of the request
+    # whose V row named the definition (its last), so the record holds the definition's meta and its body together.
+    # MEASURED before (eve-mint under lazy with no emit): 1,550 of eve's 2,419 definitions were meta-only records
+    vdef = {}
+    for f in rows:
+        if f[0] == 'V' and f[7].startswith("#'"): vdef[f[7][2:]] = int(f[1])
+    late = {}   # definer request -> [(name, [record indices], deps)]: the records no K row covers go by their names —
+    # `emit` writes no K row, nor does a load request for a pending defn its form reached (lazy frames it there)
+    kcov = set(); walked = set(); orphan_clo = []
+    # a name no V row gives (a deftype's generated ->T, a defprotocol's method bodies — the forms' V rows name the type
+    # or the protocol): its definer is the FIRST mapped request whose records hold the name as a leaf — the statement or
+    # meta that introduced it, ahead of every caller. MEASURED before: ->FlatRow and -sio-cas-i32!, framed by `emit`,
+    # were dropped (at.vs: 176 unresolved callees)
+    firstleaf = {}
+    for rid in sorted(starts):
+        if rid not in reqsrc: continue
+        lo, hi = starts[rid]
+        for i in range(lo, hi):
+            for _, lb in recs[i]['leaves']:
+                t = lb.decode('latin1')
+                if ('/' in t[1:] or t.startswith('clo-')) and t not in firstleaf: firstleaf[t] = rid
+    for r0, k in kinfo.items(): kcov.update(range(r0, r0 + k['nr']))
+    for rid, (lo, hi) in starts.items():
+        cur = None
+        for i in range(lo, hi):
+            if i in kcov: cur = None; continue
+            r = recs[i]
+            if r['kind'] in (1, 2, 3, 4) and not r['name'].startswith('clo-'):
+                dr = vdef.get(r['name'])
+                if dr is None and r['name'].startswith('\x01va'): dr = vdef.get(r['name'][3:])   # a rest arm: its defn's
+                if dr is None and rid not in reqsrc: dr = firstleaf.get(r['name'])
+                cur = r['name'] if dr in reqsrc else None   # its own request too: a defmacro's body framed for its load
+                if cur is not None:
+                    late.setdefault(dr, []).append((cur, [i], None)); kcov.add(i); walked.add(i); curdr = dr; curform = r['form']
+            elif cur is not None and r['form'] == curform:   # a lifted closure or a statement record of the SAME form as
+                # its definition: the definition's. A record of a later form is that form's — MEASURED before: the
+                # deftype expansion's registrations were swallowed into eve.vec/EveVector-type-key (the form before),
+                # and at.vs tripped a NullPointerException where the session's own dump runs
+                late[curdr][-1][1].append(i); kcov.add(i); walked.add(i)
+            else:
+                cur = None
+                # a lifted closure no definition of its own form precedes (`emit` framed it, its minter a statement of a
+                # load request): its own unit, in the request whose records first name its cid — its minter's. MEASURED
+                # before: clo-8591bbddc1ea34d3 (a deftype's protocol extension) was dropped and at.vs tripped on its name
+                if r['name'].startswith('clo-') and i not in kcov: orphan_clo.append(i)
+    # a lifted closure no definition of its own form precedes: its home is its MINTER's — the first record that names its
+    # cid as a leaf, followed up (a closure minted by a closure, a body `emit` framed) to the definition it belongs to and
+    # that definition's request. MEASURED before: clo-8591bbddc1ea34d3 (a deftype's protocol extension) was dropped and
+    # at.vs tripped on its name; then 497 closures minted inside emitted bodies
+    import bisect
+    owner = {}
+    for i, r in enumerate(recs):
+        for _, lb in r['leaves']:
+            if lb.startswith(b'clo-'):
+                t = lb.decode('latin1')
+                if t not in owner and t != r['name']: owner[t] = i
+    wlo = sorted((lo, rid) for rid, (lo, hi) in starts.items())
+    def win(i):
+        j = bisect.bisect_right([x[0] for x in wlo], i) - 1
+        return wlo[j][1] if j >= 0 else None
+    def home(i, depth=0):
+        r = recs[i]; nm = r['name']
+        if r['kind'] in (1, 2, 3, 4) and not nm.startswith('clo-') and nm:
+            dr = vdef.get(nm) or (vdef.get(nm[3:]) if nm.startswith('\x01va') else None) or firstleaf.get(nm)
+            if dr in reqsrc: return dr
+        if nm.startswith('clo-') and depth < 12 and nm in owner: return home(owner[nm], depth + 1)
+        w = win(i)
+        return w if w in reqsrc else None
+    for i in orphan_clo:
+        h = home(i)
+        if h is not None:
+            late.setdefault(h, []).append((recs[i]['name'], [i], None)); kcov.add(i); walked.add(i)
+    # … and a defn a LATER request reached (lazy frames it there, its K row in that request's window): it joins its
+    # definer's unit too. MEASURED before (eve-mint lazy + emit): `(defn interface! …)` framed by the next form's call
+    # `(interface! "clojure.lang.Seqable" [])` was written under that 38-byte statement with no module
+    moved = set()
+    for r0, k in kinfo.items():
+        dr = vdef.get(k['name'])
+        if k['req'] in reqsrc and dr in reqsrc and dr != k['req']:
+            late.setdefault(dr, []).append((k['name'], list(range(r0, r0 + k['nr'])), k['deps']))
+            moved.add(r0)
     # the LATEST request of each source is the one written
     latest = {}
     for rid, (src, _) in sorted(reqsrc.items()): latest[src] = rid
@@ -494,7 +585,9 @@ def units_of(sdir, out, reqsrc, every=False):
         lo, hi = starts[rid]; units = []
         covered = set()
         for r0, k in kinfo.items():
-            if lo <= r0 < hi: units.append(dict(k, source=src)); covered.update(range(r0, r0 + k['nr']))
+            if lo <= r0 < hi:
+                covered.update(range(r0, r0 + k['nr']))
+                if r0 not in moved: units.append(dict(k, source=src))
         for r0, nr, nm in c_by_req.get(rid, []):
             covered.update(range(r0, r0 + nr))
             if r0 not in kinfo:   # an entry the session INSTALLED (the bundle, THE SESSION's harvest): its record stands
@@ -503,13 +596,28 @@ def units_of(sdir, out, reqsrc, every=False):
         # the records no entry covers: one unit per form index
         groups = {}
         for i in range(lo, hi):
-            if i in covered: continue
+            if i in covered or i in walked: continue
             groups.setdefault(recs[i]['form'], []).append(i)
         for form, idxs in sorted(groups.items()):
             named = [recs[i]['name'] for i in idxs if recs[i]['kind'] in (1, 2, 3, 4) and not recs[i]['name'].startswith('clo-')]
             units.append(dict(name=named[0] if named else None, r0=idxs[0], nr=len(idxs), idxs=idxs, s=None, e=None,
                               deps=None, source=src, req=rid))
-        for u in units: u['inline'] = js.get(u['r0'], [])
+        for nm, idx, dps in late.get(rid, []):
+            u = next((u for u in units if u['name'] == nm), None)
+            if u is None:
+                if idx: units.append(dict(name=nm, r0=idx[0], nr=len(idx), idxs=idx, s=None, e=None, deps=dps, source=src,
+                                          req=rid))
+                continue
+            u['idxs'] = (u.get('idxs') or list(range(u['r0'], u['r0'] + u['nr']))) + idx
+            if dps: u['deps'] = (u['deps'] or []) + dps
+        for u in units:
+            u['inline'] = js.get(u['r0'], [])
+            # THE ORDER IN ITS FORM: the unit's first record's place in the session's run of this request — the order a
+            # form's definitions and statements ran in (a deftype's expansion: its statements before a value that reads
+            # what they registered). MEASURED before: eve.vec/EveVector-type-key ran ahead of eve.vec/__form43 (by name)
+            # and at.vs tripped a NullPointerException at its load
+            first = (u.get('idxs') or [u['r0']])[0]
+            u['seq'] = first - lo if lo <= first < hi else 1000000 + first
         result.setdefault(src, []).extend(units)
     return result, recs, clos
 
@@ -524,13 +632,17 @@ def roles(recs, idxs):
         out.append(role)
     return out
 
-def record_text(name, source, span, mods, drop_hc, inline=()):
+def record_text(name, source, span, mods, drop_hc, inline=(), seq=None):
     offs = {}
     for m in mods: mem_offsets(m['canon'], offs)
     L = ['vs-record 1', f'name {name}', f'source {source}']
     if span is not None: L.append(f'span sha256:{sha(span)} {len(span)}')
+    if seq: L.append(f'order {seq}')   # its place among its form's units in the session's run (evestream's order)
     for m in mods:
         extra = f' cid={m["cid"]} capc={m["capc"]} argc={m["argc"]}' if m.get('cid') else ''
+        if m.get('arity'): extra += f' arity={m["arity"]}'
+        if m.get('rest'): extra += ' rest=1'
+        if m.get('fname'): extra += f' fname={m["fname"]}'
         L.append(f'module {m["role"]} {m["role"]}.wasm sha256:{sha(m["canon"])} {len(m["canon"])} kind={m["kind"]}{extra}')
     for m in mods:
         for k, lb in enumerate(m['leaves']): L.append(f'leaf {m["role"]} {k} {qbytes(lb)}')
@@ -577,6 +689,22 @@ def write_unit(root, u, recs, clos, sdir, srcbytes):
         lb = dict(r['leaves']); m = dict(role=role, kind=r['kind'], canon=canon, leaves=[lb[a] for a in order])
         if r['name'].startswith('clo-') and r['name'] in cidinfo:
             m['cid'] = r['name']; m['capc'], m['argc'] = cidinfo[r['name']]
+        # THE ARMS: a fn definition's arm count as THE SESSION named it (boot `dump`'s A rows, + 64) — `inst` names it
+        # again from the bundle (tag 10), so an installed defn joins its arms and wraps its rest arm as a compiled one does
+        if r['kind'] in (1, 3, 4) and i in ARITY:
+            m['arity'] = ARITY[i] & 0xffff
+            # THE SHAPE (EVE-IN-LANDING-PLAN E4): a single-arity variadic defn (boot `dump`'s A row | 65536, program-runtime
+            # rowarity_get) — its stream record is kind 5, so THE LINK packs every direct call of it
+            # — only for a single-arity defn: a split defn's name is va:-registered for its REST ARM (0x01"va"+N, which
+            # the link knows by its name), so its fixed arms carry the bit too and are NOT rest-shaped (MEASURED, probe
+            # image 4e3fed48: (defn f3 ([a] a) ([a & r] r)) wrote 65601 for the [a] arm)
+            if ARITY[i] & 0x10000 and not r['name'].startswith('\x01va') and ('\x01va' + r['name']) not in VANAMES:
+                m['rest'] = 1
+        # THE MODULE'S OWN NAME: a unit's definition record named otherwise than the unit — a statement's defs (a
+        # defprotocol's methods, an extend's fns), a defmacro's rest arm (`\x01va<ns>/<name>`) — keeps its name, the one the
+        # link resolves its callers by and the loader publishes it under. MEASURED before (at.vs served from eve's records,
+        # 2026-11-19): every such module was exported under its unit's name, 2,733 unresolved callees (eve.mem/-load-i32 …)
+        if r['kind'] in (1, 2, 3, 4) and not m.get('cid') and r['name'] and r['name'] != name: m['fname'] = esc(r['name'])
         mods.append(m); poss.append((role, rel_pos(pos, form_line)))
     d = def_dir(root, name)
     if os.path.isdir(d):   # rewrite: the modules that went away go
@@ -586,7 +714,7 @@ def write_unit(root, u, recs, clos, sdir, srcbytes):
     os.makedirs(d, exist_ok=True)
     rp = os.path.join(d, 'record')
     old = open(rp, 'rb').read().decode('latin1') if os.path.exists(rp) else None
-    rec = with_minter(record_text(name, u['source'], span, mods, drop_hc, u.get('inline') or ()), old, MINTER or os.environ.get(MINTER_ENV))
+    rec = with_minter(record_text(name, u['source'], span, mods, drop_hc, u.get('inline') or (), u.get('seq')), old, MINTER or os.environ.get(MINTER_ENV))
     changed = old is None or record_digest(old) != record_digest(rec)   # a provenance-only change is not a change
     if old != rec: open(rp, 'wb').write(rec.encode('latin1'))
     for m in mods:
@@ -667,10 +795,11 @@ def read_record(d):
         if f[0] == 'name': r['name'] = line.rstrip('\n')[5:]
         elif f[0] == 'source': r['source'] = f[1]
         elif f[0] == 'span': r['span'] = f[1]
+        elif f[0] == 'order': r['order'] = int(f[1])
         elif f[0] == 'module':
             m = dict(role=f[1], file=f[2], digest=f[3], bytes=int(f[4]))
             for kv in f[5:]:
-                k, v = kv.split('='); m[k] = int(v) if k in ('kind', 'capc', 'argc') else v
+                k, v = kv.split('='); m[k] = int(v) if k in ('kind', 'capc', 'argc', 'arity', 'rest') else v
             r['mods'].append(m)
         elif f[0] == 'leaf':
             role, k = f[1], int(f[2]); r['leaves'].setdefault(role, []).append(unq(line.rstrip('\n').split(' ', 3)[3]))
@@ -686,6 +815,9 @@ def read_record(d):
 
 MINTER = None   # `write --minter=<sha>` (else VS_RECORDS_MINTER)
 
+VANAMES = set()   # the dump's rest-arm records' names (0x01"va"+N): N is a split defn
+ARITY = {}   # record index -> its arm count + 64, from the session's A rows (cmd_write)
+
 def cmd_write(sdir, out, root, pairs):
     """--only=@<names file>: write the named definitions and those the root already holds (a slice of a source).
     --forms: THE SESSION's per-form harvest — each mapped request is one form of its source (its text in <file>), every
@@ -700,6 +832,13 @@ def cmd_write(sdir, out, root, pairs):
     held = {read_record(d)['name'] for _, _, d in all_defs(root)} if os.path.isdir(root) else set()
     snap = snapshot(root)   # the tree before this write: mark_divergence reads it
     units, recs, clos = units_of(sdir, out, reqsrc, every=forms)
+    ARITY.clear(); ARITY.update({int(f[2]): int(f[3]) for f in parse_rows(out) if f[0] == 'A'})   # count + 64, | 65536 rest
+    VANAMES.clear(); VANAMES.update(r['name'] for r in recs if r['name'].startswith('\x01va'))
+    for _, (s_, _) in reqsrc.items():
+        if s_ not in STMT_NS:
+            sp = os.path.join(REPO, 'vs', s_)
+            mm = re.search(rb'\(ns\s+([^\s()\[\]{}]+)', open(sp, 'rb').read()) if os.path.exists(sp) else None
+            STMT_NS[s_] = mm.group(1).decode('latin1') if mm else os.path.splitext(os.path.basename(s_))[0]
     written = []; changed = []
     repo_vs = os.path.join(REPO, 'vs')
     reqbytes = {rid: open(os.path.join(sdir, sf), 'rb').read() for rid, (_, sf) in reqsrc.items()
@@ -707,6 +846,8 @@ def cmd_write(sdir, out, root, pairs):
     skipped = []
     for src, us in units.items():
         produced = set()
+        if forms: stmt_form_spans(src, us, reqsrc, reqbytes)
+        else: stmt_named(src, us, recs, reqbytes)
         for u in us:
             srcbytes = reqbytes.get(u.get('req'))
             if u['name'] is None:
@@ -731,6 +872,99 @@ def cmd_write(sdir, out, root, pairs):
     for src, nr, kinds in skipped:
         print(f'RECORDS-SKIPPED {src}: an unnamed unit of {nr} records, kinds {kinds} — no directory (the layout\'s rule)')
 
+# THE COMPILER'S THIRTEEN: the corpus before eve joined it (EVE-IN-LANDING-PLAN E3). Their top-level forms are all
+# definitions, and their ns forms stay unrecorded as they always were (no record of theirs changes); every other source
+# of the corpus — eve's closure: its .cljc, its adapters, the java.* / clojure.* class files and vs.* libraries it
+# requires — has statements (extend-type, register-…! calls, its ns form's load mark), and they are records
+COMPILER_CORPUS = ('src/vs/reader.vs', 'src/vs/ir.vs', 'src/vs/analyzer_scope.vs', 'src/vs/macros.vs',
+                   'src/vs/analyzer.vs', 'src/vs/core.vs', 'src/vs/jit/wasm_numtype.vs',
+                   'src/vs/jit/wasm_builder.vs', 'src/vs/jit_wasm.vs', 'src/vs/jit/runtime_abi.vs',
+                   'src/vs/compiler_utils.vs', 'src/vs/wasm/backend.vs', 'src/vs/wasm/encode.vs')
+
+def stmt_form_spans(src, us, reqsrc, reqbytes):
+    """`write --forms` (one request a source form, its text the request's file): a unit with no K-row span — a statement,
+    or a definition the session gave no K row — takes its request's whole text, which IS its source form (linkstream
+    matches it by digest); a statement is named `<ns>/__form<j>`, j the source form index the request file's name
+    carries (`…_f<j>_…`, toolchain/eve-mint). Exact, with no form-number calibration (stmt_named's, for whole-file
+    requests, cannot be: the session unrolls a top-level `do` and reads a reader conditional away)."""
+    if src in COMPILER_CORPUS: return
+    mine = [rid for rid, (s_, _) in reqsrc.items() if s_ == src and rid in reqbytes]
+    whole = {sha(reqbytes[rid]): rid for rid in mine}
+    for u in us:
+        if u.get('s') is not None and not u.get('held'):
+            # a K-row span cut from the wrong request: MEASURED (eve's closure, 34 of 3,028) a definition's K row
+            # attributed to the request AFTER the one that compiled its form, so its span was that request's first
+            # bytes. The span is re-attributed to the request whose whole text it is — the one request file of this
+            # source naming the definition at that length — else left as it is (linkstream then refuses it)
+            rb = reqbytes.get(u.get('req'))
+            if rb is not None and sha(rb[u['s']:u['e']]) not in whole:
+                short = u['name'].rsplit('/', 1)[-1].encode('latin1') if u['name'] else None
+                n = u['e'] - u['s']
+                prev = u.get('req') - 1 if isinstance(u.get('req'), int) else None
+                if prev in reqbytes and len(reqbytes[prev]) == n and short and short in reqbytes[prev]:
+                    cands = [prev]   # the request before — across a source boundary too (a file's LAST form)
+                else:
+                    cands = [rid for rid in mine if len(reqbytes[rid]) == n and short and short in reqbytes[rid]]
+                if len(cands) == 1:
+                    u['req'] = cands[0]; u['s'] = 0; u['e'] = n; u['source'] = reqsrc[cands[0]][0]
+            continue
+        if u.get('held'): continue
+        rb = reqbytes.get(u.get('req'))
+        if rb is None: continue
+        sf = reqsrc.get(u.get('req'), (None, ''))[1]
+        m = re.search(r'_f(\d+)_', sf)
+        if u['name'] is None:
+            if not m: continue
+            u['name'] = f'{STMT_NS.get(src, os.path.splitext(os.path.basename(src))[0])}/__form{int(m.group(1))}'
+        u['s'] = 0; u['e'] = len(rb)
+
+STMT_NS = {}   # source -> its ns name, filled by cmd_write from the source file (stmt_form_spans names statements in it)
+
+def stmt_named(src, us, recs, reqbytes):
+    """THE STATEMENT'S DIRECTORY (EVE-IN-LANDING-PLAN E3): a top-level form of a corpus file outside the compiler's thirteen that defines nothing
+    — `extend-type`, a type macro's registration, `(register-…! …)`, its `ns` — is a unit with no def name, which `write`
+    gave no directory, so vendored eve lost its type and protocol wiring. Such a unit is named `<ns>/__form<i>` (i: its
+    position among the source's top-level forms, split_forms) and given that form's span, so `linkstream` (which orders
+    a source's records by their form's position and refuses a record whose span matches no form) places it in source
+    order. The session numbers forms by request; the offset to split_forms' index is read off the named units, whose
+    K rows carry their byte span — every one must agree, else the statements are left unnamed (skipped, as before)."""
+    if src in COMPILER_CORPUS: return
+    # every unit with no span: a statement (no name), and a definition THE SESSION gave no K row (under THE MACROS
+    # POSTURE a K row is the cacheable def head's; MEASURED: 669 of eve's records were written spanless, and linkstream
+    # refused them — `span matches no form of the current source`)
+    todo = [u for u in us if u.get('s') is None and not u.get('held')]
+    if not todo: return
+    srcbytes = next((reqbytes.get(u.get('req')) for u in us if reqbytes.get(u.get('req')) is not None), None)
+    if srcbytes is None: return
+    forms = split_forms(srcbytes)
+    starts = []; p = 0
+    for f in forms:
+        p = srcbytes.find(f, p); starts.append(p); p += len(f)
+    by_start = {s: j for j, s in enumerate(starts)}
+    deltas = {recs[u['r0']]['form'] - by_start[u['s']] for u in us
+              if u['name'] is not None and u.get('s') is not None and u['s'] in by_start}
+    if not deltas:   # no unit with a K-row span: the request's first form is the source's first
+        deltas = {min(recs[u['r0']]['form'] for u in us)}
+    if len(deltas) != 1:
+        print(f'RECORDS-STATEMENTS {src}: the form offset is not one value ({sorted(deltas)}) — statements left unnamed')
+        return
+    delta = deltas.pop()
+    m = re.search(rb'\(ns\s+([^\s()\[\]{}]+)', srcbytes)
+    ns = m.group(1).decode('latin1') if m else os.path.splitext(os.path.basename(src))[0]
+    for u in todo:
+        j = recs[u['r0']]['form'] - delta
+        if not 0 <= j < len(forms): continue
+        if u['name'] is not None:
+            # a definition takes the form only when that form's text names it: a misnumbered form would otherwise
+            # give it another form's (real) span, which linkstream cannot tell from its own
+            short = u['name'].rsplit('/', 1)[-1].encode('latin1')
+            if short not in forms[j]:
+                print(f'RECORDS-STATEMENTS {src}: {u["name"]} is not named by form {j} — left without a span')
+                continue
+        else:
+            u['name'] = f'{ns}/__form{j}'
+        u['s'] = starts[j]; u['e'] = starts[j] + len(forms[j])
+
 def cmd_stamps(root):
     """the final pass: every definition's built/ stamps against the whole tree's current records"""
     names = [read_record(d)['name'] for _, _, d in all_defs(root)]
@@ -742,6 +976,20 @@ def cmd_stamps(root):
     print(f'RECORDS-STAMPS: {n} stamps over {len(names)} definitions')
 
 # ── bundle / stream / keepset ──────────────────────────────────────────────────────────────────────────────────────
+def mod_kind(m):
+    """a module's kind in a stream or bundle — its record's: a rest def (rest=1) rides the bundle's tag 10 (the arm count
+    | 65536), which `inst` reads to register its va: shape for the session's callers. Never kind 5: the link cannot
+    tell a caller that packs from one that does not, and shaping every call packed eve's own calls twice"""
+    return m['kind']
+
+def mod_name(m, r):
+    """the name a module is linked and installed under: a lifted closure's cid; a definition's own name (`fname=`, when
+    the session's record named it otherwise than the unit — a statement's defs, `\x01va<ns>/<name>` a rest arm's);
+    else the unit's name for a definition module, none for a statement's"""
+    if m.get('cid'): return m['cid']
+    if m.get('fname'): return unesc(m['fname'])
+    return r['name'] if m.get('kind') in (1, 2, 3, 4) else ''
+
 def def_modules(d, r):
     out = []
     for m in r['mods']:
@@ -778,22 +1026,26 @@ def template_names(root):
             if line.startswith('inline '): t.add(line.rstrip('\n').split(' ', 1)[1])
     return t
 
-def cmd_bundle(root, outp, names, templates=False):
+def cmd_bundle(root, outp, names, templates=False, keep_order=False, keep_drophc=False):
     """templates: after a definition's cache entry (tag 8), tag 9 · namelen · name when the tree inlines it, so THE
     SESSION's cache hit on its source stores its template (boot.vs ses_tmpl); only for a builder whose boot reads tag 9
     (session-start.py asks its .names sidecar for program/iltmpl — an older boot answers an unknown tag with an E row)"""
     b = bytearray(b'VSRB\x01'); nrec = nleaf = 0; nent = 0; ntpl = 0
     tset = template_names(root) if templates else set()
-    for form, n in enumerate(order_defs(root, names)):
+    for form, n in enumerate(names if keep_order else order_defs(root, names)):
         d = def_dir(root, n); r = read_record(d)
-        if r['link'] == 'drop-hc': continue   # the template's member serves it (drophc.vs's rule)
+        # the template's member serves a compiler record that calls the interop imports (drophc.vs's rule) — never eve's
+        # (keep_drophc: a library's records the template does not carry; MEASURED before: eve's bundle without them left
+        # at.vs's session link 172 unresolved callees and a missing closure)
+        if r['link'] == 'drop-hc' and not keep_drophc: continue
         mods = def_modules(d, r)
         for m, mod, lv, sites in mods:
-            nm = (m.get('cid') or (r['name'] if m['kind'] in (1, 2, 3, 4) else '')).encode('latin1')
-            b += enc_u(1) + enc_u(form) + enc_u(m['kind']) + enc_u(len(nm)) + nm + enc_u(len(lv))
+            nm = mod_name(m, r).encode('latin1')
+            b += enc_u(1) + enc_u(form) + enc_u(mod_kind(m)) + enc_u(len(nm)) + nm + enc_u(len(lv))
             for leaf, ss in zip(lv, sites):
                 b += enc_u(len(leaf)) + leaf + enc_u(len(ss)) + b''.join(enc_u(o) for o in ss)
             b += enc_u(len(mod)) + mod; nrec += 1; nleaf += len(lv)
+            if m.get('arity'): b += enc_u(10) + enc_u(m['arity'] | (0x10000 if m.get('rest') else 0))   # THE ARMS: the arm count (+ 64), | 65536 a rest def; boot ses_install's tag 10
         for m, _, _, _ in mods:
             if m.get('cid'):
                 c = m['cid'].encode('latin1'); b += enc_u(2) + enc_u(len(c)) + c + enc_u(m['capc']) + enc_u(m['argc'])
@@ -870,8 +1122,8 @@ def cmd_stream(root, outd, names, extra_session=None):
         d = def_dir(root, n); r = read_record(d)
         if r['link'] == 'drop-hc': continue
         for m, mod, lv, sites in def_modules(d, r):
-            nm = (m.get('cid') or (r['name'] if m['kind'] in (1, 2, 3, 4) else '')).encode('latin1')
-            rec += enc_u(1) + enc_u(form) + enc_u(m['kind']) + enc_u(len(nm)) + nm + enc_u(len(lv))
+            nm = mod_name(m, r).encode('latin1')
+            rec += enc_u(1) + enc_u(form) + enc_u(mod_kind(m)) + enc_u(len(nm)) + nm + enc_u(len(lv))
             for g, leaf in enumerate(lv): rec += enc_u(PLACEHOLDER + 8 * g) + enc_u(len(leaf)) + leaf
             rec += enc_u(len(mod))
             open(os.path.join(outd, 'r0', f'm{k}.wasm'), 'wb').write(mod); k += 1
@@ -904,6 +1156,14 @@ CORPUS_ORDER = ['src/vs/reader.vs', 'src/vs/ir.vs', 'src/vs/analyzer_scope.vs', 
                 'src/vs/compiler_utils.vs', 'src/vs/wasm/backend.vs', 'src/vs/wasm/encode.vs']
     # the corpus order (the chain's ORDER / CORPUS order, kept here as CORPUS_ORDER): the order the
     # builder linkstream carries the files' runs in
+# eve's closure (EVE-IN-LANDING-PLAN E3/E4): the vendored eve's sources, in the CLI's composition order
+# (toolchain/eve-closure.txt). Their records are PROGRAM code (minted through THE SESSION), linked into a program that
+# requires eve as its run 0 — never into the builder: a namespace the builder carries runs as a compiler MEMBER on the
+# builder's own core, where ordinary Clojure trips (vs.compiler-utils's ns doc). MEASURED (landing of 2d3bf45cc): with
+# eve in the builder's stream the link succeeded and the builder's own start tripped `RUN-TRIP form 13
+# vs.core/strict-equal?` (a variadic call, run as a member) at java.util.TimeZone's register-class! statement.
+EVE_ORDER = [l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'eve-closure.txt'))
+             if l.strip()]
 
 # the kernel ports whose defns are records (THE FOLD, U4.4-S1): vs.wasm.encode writes their bodies, kernel-records records
 # them (`link kernel` / `link kernel-context`), kernel-assemble builds the port module the cut takes. A port is one of
@@ -971,6 +1231,7 @@ def cmd_linkstream(root, outd):
         if r['link'] in KERNEL_LINKS: kern[r['source']] = kern.get(r['source'], 0) + 1; continue
         by_src.setdefault(r['source'], []).append((d, r))
     if kern: print(f'RECORDS-LINKSTREAM: {sum(kern.values())} kernel-port records left to the bake ({", ".join(sorted(kern))})')
+    for s_ in EVE_ORDER: by_src.pop(s_, None)   # eve's records link into programs, not the builder (EVE_ORDER)
     unknown = sorted(set(by_src) - set(CORPUS_ORDER))
     if unknown: raise SystemExit(f'linkstream: records from sources outside the corpus: {unknown}')
     allrec = bytearray(); k = 0; ndefs = nmods = 0; unmatched = []
@@ -986,8 +1247,8 @@ def cmd_linkstream(root, outd):
         for form, (d, r) in enumerate(defs):
             if dig_of(r) not in order: unmatched.append(r['name'])
             for m, mod, lv, sites in def_modules(d, r):
-                nm = (m.get('cid') or (r['name'] if m['kind'] in (1, 2, 3, 4) else '')).encode('latin1')
-                rec += enc_u(1) + enc_u(form) + enc_u(m['kind']) + enc_u(len(nm)) + nm + enc_u(len(lv))
+                nm = mod_name(m, r).encode('latin1')
+                rec += enc_u(1) + enc_u(form) + enc_u(mod_kind(m)) + enc_u(len(nm)) + nm + enc_u(len(lv))
                 for g, leaf in enumerate(lv): rec += enc_u(PLACEHOLDER + 8 * g) + enc_u(len(leaf)) + leaf
                 rec += enc_u(len(mod))
                 open(os.path.join(outd, f'm{k}.wasm'), 'wb').write(mod); k += 1; nmods += 1
@@ -1002,6 +1263,60 @@ def cmd_linkstream(root, outd):
     if unmatched:
         for n in unmatched: print(f'RECORDS-LINKSTREAM-STALE {n} (span matches no form of the current source)')
         raise SystemExit(f'linkstream: {len(unmatched)} stale records — re-mint their files before linking')
+
+def cmd_evestream(root, outd):
+    """eve's vendored records as ONE run, a program link's run 0 (EVE-IN-LANDING-PLAN E4; toolchain/served-stream's
+    stream directory: p.rec + m<k>.wasm): EVE_ORDER's sources in closure order, each source's records by their form's
+    position in the CURRENT source (linkstream's rule), every definition its own form number so the statements run in
+    load order. Nothing is compiled. A record whose span matches no form of its current source is refused, as at
+    linkstream. Also writes `names` (the definitions, one a line) and `macros` (a definition one of whose leaves is the
+    :macro keyword, prog-h-def-meta!'s map — the served-stream manifest's rule)"""
+    os.makedirs(outd, exist_ok=True)
+    by_src = {}
+    for _, _, d in all_defs(root):
+        r = read_record(d)
+        if r['source'] in EVE_ORDER and r['link'] not in KERNEL_LINKS: by_src.setdefault(r['source'], []).append((d, r))
+    missing = [s for s in EVE_ORDER if s not in by_src]
+    if missing: raise SystemExit(f'evestream: no records for {len(missing)} closure sources (first {missing[0]}) — eve-mint them')
+    rec = bytearray(); k = 0; form = 0; clos = []; unmatched = []; names = []; macros = []
+    for src in EVE_ORDER:
+        defs = by_src[src]
+        order = {sha(f): i for i, f in enumerate(split_forms(open(os.path.join(REPO, 'vs', src), 'rb').read()))}
+        def dig_of(r): return r['span'].split(':', 1)[1] if r['span'] else None
+        defs.sort(key=lambda dr: (0, order[dig_of(dr[1])], dr[1].get('order', 0), dr[1]['name']) if dig_of(dr[1]) in order
+                  else (1, 0, 0, dr[1]['name']))
+        for d, r in defs:
+            if dig_of(r) not in order: unmatched.append(r['name'])
+            mac = False
+            for m, mod, lv, sites in def_modules(d, r):
+                nm = mod_name(m, r).encode('latin1')
+                rec += enc_u(1) + enc_u(form) + enc_u(mod_kind(m)) + enc_u(len(nm)) + nm + enc_u(len(lv))
+                for g, leaf in enumerate(lv):
+                    rec += enc_u(PLACEHOLDER + 8 * g) + enc_u(len(leaf)) + leaf
+                    if leaf in (b'\x02:macro', b':macro'): mac = True
+                rec += enc_u(len(mod))
+                open(os.path.join(outd, f'm{k}.wasm'), 'wb').write(mod); k += 1
+                if m.get('cid'): clos.append((m['cid'], m['capc'], m['argc']))
+            names.append(r['name'])
+            if mac and '/__form' not in r['name']:
+                # a macro by its VAR's name: a variadic body's record is named `\x01va<ns>/<name>` (the name its
+                # make-variadic-fn looks the body up by — never renamed), a defmacro's meta unit may be `va<ns>/<name>`
+                v = r['name'][3:] if r['name'].startswith('\x01va') else r['name']
+                if v.startswith('va') and os.path.isdir(os.path.join(root, esc(split_name(v[2:])[0]))): v = v[2:]
+                if v not in macros: macros.append(v)
+            form += 1
+    rec += enc_u(2) + enc_u(len(clos))
+    for cid, a, c in clos: x = cid.encode('latin1'); rec += enc_u(len(x)) + x + enc_u(a) + enc_u(c)
+    rec += enc_u(0)
+    if unmatched:
+        for n in unmatched[:20]: print(f'RECORDS-EVESTREAM-STALE {n} (span matches no form of the current source)')
+        raise SystemExit(f'evestream: {len(unmatched)} stale records — re-mint their files (toolchain/eve-mint)')
+    open(os.path.join(outd, 'p.rec'), 'wb').write(rec)
+    open(os.path.join(outd, 'names'), 'w').write(''.join(n + '\n' for n in names))
+    open(os.path.join(outd, 'macros'), 'w').write(''.join(n + '\n' for n in macros))
+    open(os.path.join(outd, 'forms'), 'w').write(f'{form}\n')
+    print(f'RECORDS-EVESTREAM: {outd} · sources {len(EVE_ORDER)} · {form} definitions · {k} modules · '
+          f'closures {len(clos)} · macros {len(macros)} · p.rec {len(rec)} B')
 
 def resolve_dep(root, text):
     """a dependency's text -> the ONE definition whose record a stamp names (compile edges: the session's dependency
@@ -1339,15 +1654,16 @@ if __name__ == '__main__':
     if a[0] == 'write': cmd_write(a[1], a[2], a[3], a[4:])
     elif a[0] == 'stamps': cmd_stamps(a[1])
     elif a[0] == 'bundle':
-        tp = '--templates' in a; a = [x for x in a if x != '--templates']
+        tp = '--templates' in a; ko = '--keep-order' in a; a = [x for x in a if x not in ('--templates', '--keep-order')]
         cmd_bundle(a[1], a[2], a[3:] if a[3:] and not a[3].startswith('@') else
-                   [l.strip() for l in open(a[3][1:])] if a[3:] else [], templates=tp)
+                   [l.strip() for l in open(a[3][1:]) if l.strip()] if a[3:] else [], templates=tp, keep_order=ko)
     elif a[0] == 'stream':
         ex = None; rest = a[3:]
         if rest and rest[0].startswith('--session='): ex = rest[0].split('=', 1)[1]; rest = rest[1:]
         names = [l.strip() for l in open(rest[0][1:])] if rest and rest[0].startswith('@') else rest
         cmd_stream(a[1], a[2], names, ex)
     elif a[0] == 'linkstream': cmd_linkstream(a[1], a[2])
+    elif a[0] == 'evestream': cmd_evestream(a[1], a[2])
     elif a[0] in ('closure', 'keepset'): cmd_keepset(a[1], a[2], a[4] if len(a) > 4 and a[3] == '--out' else None)
     elif a[0] == 'restream': cmd_restream(a[1], a[2], a[3], *(a[4:5]))
     elif a[0] == 'seal': sys.exit(cmd_seal(a[1], a[2], a[3], a[4], a[5] if len(a) > 5 else None))

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-jdouble-big
 source src/vs/core.vs
 span sha256:cbff72fc60279eda244b8c132109b46f2c95220fd26a325a9ffed5885cca9050 941
-module fn fn.wasm sha256:4bfdc2a2190326089f613d0067100fcd919fe40f76a83ac79b58c912b722405b 2159 kind=1
+module fn fn.wasm sha256:bac1d71c41395e2e1251baa9fbe830e5884383b74096318b7680a874d319390e 2159 kind=1
 leaf fn 0 "vs.core/rt-finite?"
 leaf fn 1 "vs.core/rt-str1"
 leaf fn 2 "vs.core/prog-h-fmt-e-at"
@@ -20,4 +20,4 @@ leaf fn 13 "0"
 leaf fn 14 "E"
 leaf fn 15 "Infinity"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -5,4 +5,4 @@ span sha256:3a2cd7363ebfb9917d78e83f59a1b8b7b0f1277cf9c675074f64d9892c91b932 84
 module fn fn.wasm sha256:74c25a714a6e0bc59b055b381b44ba0c922e7561411be68e484deaf93a540ff4 362 kind=1
 leaf fn 0 "vs.macros/with-precision-core"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6b1f181abbe7b849eaf99a9a2897fd14f5aff51e489bc0183d666dc36cc209ac
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

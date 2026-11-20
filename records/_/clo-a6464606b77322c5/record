@@ -1,0 +1,9 @@
+vs-record 1
+name clo-a6464606b77322c5
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:f7bcc4d218f59ef83f4896ff573312a24b8079f8a669351d9b81096820954ee7 1134
+order 1011063
+module clo-a6464606b77322c5 clo-a6464606b77322c5.wasm sha256:15f965e4bc81a67da430451aeee03c1a9017245fbee4472e9a9327093cab1ba0 334 kind=1 cid=clo-a6464606b77322c5 capc=0 argc=1 arity=65
+leaf clo-a6464606b77322c5 0 "pop"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

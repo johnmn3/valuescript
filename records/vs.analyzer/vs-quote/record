@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/vs-quote
 source src/vs/analyzer.vs
 span sha256:3bd0a31685f78559b94376b15380ad69cd4aea0e2cd2a84f5a06421e530a2af8 326
+order 43
 module fn fn.wasm sha256:77443aadd698fb81fd262a817ce987458c629f441d6de7d3234f91f2cfbac851 925 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/quote-meta-wrap"
@@ -10,4 +11,4 @@ leaf fn 3 "vs.analyzer/sq-normalize"
 leaf fn 4 "vs.analyzer/auto-kw-normalize"
 leaf fn 5 "vs.analyzer/vs-analyze-literal"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

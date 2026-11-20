@@ -1,0 +1,16 @@
+vs-record 1
+name eve.deftype-proto.serialize/builders
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:f0607e62886238460660112269825037aa0e3581203d91df7976a369c9a0a9b3 28
+module value value.wasm sha256:9264b82289c56ce50748f1f2bc15b3f161e63864362a95fab779efed8ad82cba 620 kind=2
+module meta meta.wasm sha256:4fa0737581b81c1a7d383cce0238ad7cd563adcc2edc2e4c31b6f1d48d9c7977 501 kind=0
+leaf value 0 "eve.deftype-proto.serialize/builders"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-3aa1a7bb4aa5b3bc"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.serialize/builders"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

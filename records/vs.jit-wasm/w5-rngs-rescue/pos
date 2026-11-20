@@ -1,11 +1,11 @@
 == fn
 vs-pos 1 relative
-343 2 -1 95 -1 132 vs.jit-wasm/w5-rng-max
+343 2 -1 69 -1 81
 371 2 3 9 3 17
 404 2 3 5 7 11
 406 2 4 17 4 30 vs.jit-wasm/-vnth
-1197 2 -27 9 -27 40 vs.jit-wasm/w5-rng-min
-1209 2 4 17 4 30 vs.jit-wasm/-vnth
+1197 2 -3 37 -3 81 vs.jit-wasm/w5-rng-max
+1215 2 4 17 4 30 vs.jit-wasm/-vnth
 1354 2 4 11 4 31
 1489 2 4 7 6 29
 1491 2 5 17 5 61
@@ -20,5 +20,5 @@ vs-pos 1 relative
 1797 2 6 16 6 23
 1809 2 4 7 6 29
 1834 2 3 5 7 11
-1846 2 -1 95 -1 132 vs.jit-wasm/w5-rng-max
+1846 2 -1 69 -1 81
 1847 0 0 0 0 0

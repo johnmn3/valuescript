@@ -2,33 +2,18 @@ vs-record 1
 name vs.core/prog-h-cpr-meta
 source src/vs/core.vs
 span sha256:22400a676bc8f7c1659a75ffd472d345ab2575e1dca529e2d9a277e869e97afd 279
-module fn fn.wasm sha256:adf4a18fe4389d1ace48d7518e481f161349a822cdfdf8747436e0bbad240365 2435 kind=1
+module fn fn.wasm sha256:e4a2fd6b766dc1ddac8f6db80aac88cea02a141bd66f17771dada1ff503f610e 1175 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog-h-cpr-coll?"
 leaf fn 2 "vs.core/rt-sym?"
-leaf fn 3 "vs.core/rt-kroot?"
-leaf fn 4 "vs.core/rt-root-meta"
-leaf fn 5 "vs.core/rt-var?"
-leaf fn 6 "vs.core/prog-h-var-meta"
-leaf fn 7 "vs.core/-atom?"
-leaf fn 8 "meta"
-leaf fn 9 "vs.core/rt-atom-meta-get"
-leaf fn 10 "vs.core/rt-fn?"
-leaf fn 11 "vs.core/rt-ns?"
-leaf fn 12 "vs.core/rt-klist?"
-leaf fn 13 "vs.core/rt-seqview?"
-leaf fn 14 "vs.core/rt-lazy?"
-leaf fn 15 "vs.core/line-range?"
-leaf fn 16 "vs.core/rt-side-get"
-leaf fn 17 "vs.core/rt-nil"
-leaf fn 18 "vs.core/rt-nil?"
-leaf fn 19 ""
-leaf fn 20 "vs.core/rt-count"
-leaf fn 21 "values-equal"
-leaf fn 22 "^"
-leaf fn 23 "vs.core/prog-h-cpr"
-leaf fn 24 "vs.core/rt-scat"
-leaf fn 25 " "
-inline vs.core/prog--meta--1
+leaf fn 3 "vs.core/prog--meta--1"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 ""
+leaf fn 6 "vs.core/rt-count"
+leaf fn 7 "values-equal"
+leaf fn 8 "^"
+leaf fn 9 "vs.core/prog-h-cpr"
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 " "
 layout value
-minter 6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f cutoff=e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

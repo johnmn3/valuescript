@@ -1,17 +1,32 @@
 vs-record 1
 name vs.analyzer/ses-load-now?
 source src/vs/analyzer.vs
-span sha256:23b35f4f6b047ad3a04fa973a0835b3424a9328ca9f0bda691528ea6538669b2 763
-module fn fn.wasm sha256:ac6a0c48354b6569330238c9c0e20ec4ed2281875cf806a18c687ef218b20cb5 3038 kind=1
-leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
-leaf fn 2 "js-nth"
-leaf fn 3 "clojure.core"
-leaf fn 4 "values-equal"
-leaf fn 5 "cljs.core"
-leaf fn 6 "defmacro"
-leaf fn 7 "def"
-leaf fn 8 "fn"
-leaf fn 9 "fn*"
+<<<<<<< HEAD
+span sha256:e3af767301109942265e444373ad85432ed78eba48180140ee5533253331afee 956
+module fn fn.wasm sha256:37a7217844dc4e4e4f032947120f293b0280f4fa7c49d32b4b5374d0d7602167 3199 kind=1
+=======
+span sha256:414ff1b0aa64319b81e762034dd06c0c6ca82b51075a4519334deb868d0ae4eb 2316
+module fn fn.wasm sha256:0b737b7336ac96483c5daa8627b07ae78fa4ad97fa008f7278935e181a447172 3608 kind=1
+>>>>>>> origin/main
+leaf fn 0 "vs.analyzer/ses-saw-defmacro"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "greater-than"
+leaf fn 5 "js-nth"
+leaf fn 6 "clojure.core"
+leaf fn 7 "values-equal"
+leaf fn 8 "cljs.core"
+leaf fn 9 "defmacro"
+leaf fn 10 "def"
+leaf fn 11 "fn"
+leaf fn 12 "fn*"
+leaf fn 13 "defonce"
+leaf fn 14 "ns"
+leaf fn 15 "in-ns"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+<<<<<<< HEAD
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

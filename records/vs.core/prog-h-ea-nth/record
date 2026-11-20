@@ -1,21 +1,21 @@
 vs-record 1
 name vs.core/prog-h-ea-nth
 source src/vs/core.vs
-span sha256:f1f2b01b960cea4f38081858ba4411b61172cbbb57135d9672840b88ffdf9e40 436
-module fn fn.wasm sha256:c659ce724c23056378ebd2227c02c450ae68662c1f4614f03073f2eeb9e61d9f 1946 kind=1
-leaf fn 0 "vs.core/rt-int32?"
-leaf fn 1 "vs.core/rt-num?"
-leaf fn 2 "vs.core/num-long"
-leaf fn 3 "greater-than"
-leaf fn 4 "java.lang.ArithmeticException"
-leaf fn 5 "integer overflow"
-leaf fn 6 "vs.core/prog-h-throwable"
-leaf fn 7 "throw-error"
-leaf fn 8 "vs.core/prog-h-cast-error"
-leaf fn 9 "vs.core/rt-epoch-pin"
-leaf fn 10 "vs.core/rt-atom-peek"
-leaf fn 11 "n"
-leaf fn 12 "vs.core/rt-atom-meta-get"
+span sha256:8fd540249e62cbaf45d4aa7713ec28c6e5210f3b46103e57c4c7496e053f096d 382
+module fn fn.wasm sha256:f74143f8c601795bda2d7a7eedb6582fa499dd7a7aabcc2b95817487e647380e 2279 kind=1
+leaf fn 0 "vs.core/rt-epoch-pin"
+leaf fn 1 "vs.core/rt-atom-peek"
+leaf fn 2 "n"
+leaf fn 3 "vs.core/rt-atom-meta-get"
+leaf fn 4 "vs.core/rt-int32?"
+leaf fn 5 "vs.core/rt-num?"
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "greater-than"
+leaf fn 8 "java.lang.ArithmeticException"
+leaf fn 9 "integer overflow"
+leaf fn 10 "vs.core/prog-h-throwable"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/prog-h-cast-error"
 leaf fn 13 "greater-or-equal"
 leaf fn 14 "vs.core/rt-epoch-unpin"
 leaf fn 15 "java.lang.ArrayIndexOutOfBoundsException"
@@ -29,10 +29,16 @@ leaf fn 22 "vs.core/rt-nil"
 leaf fn 23 "vs.core/-c2-get3"
 leaf fn 24 "\x02:vs--ea-b"
 leaf fn 25 "vs.core/rt-aget1"
-leaf fn 26 "vs.core/prog-h-ea-held"
+leaf fn 26 "vs.core/rt-str?"
+leaf fn 27 "vs.core/rt-win-open"
+leaf fn 28 "vs.core/rt-win-q1"
+leaf fn 29 "vs.core/rt-win-q2"
+leaf fn 30 "vs.core/rt-win-fresh?"
+leaf fn 31 "vs.core/rt-atom-mark!"
 inline vs.core/prog-h-aioobe
 inline vs.core/prog-h-ea-at
+inline vs.core/prog-h-ea-held
 inline vs.core/prog-h-ea-n
 inline vs.core/prog-h-int-cast
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

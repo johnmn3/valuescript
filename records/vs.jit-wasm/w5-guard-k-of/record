@@ -5,4 +5,4 @@ span sha256:01b52d65e0e7d0848e8dee5d4bba4bae27ebc004cd3b5aed3404c5c8282ad95c 95
 module fn fn.wasm sha256:c52a2f63a00ee7bad78337d2b632c00b74c23e2ffdcf649fe3e7d56c0c5a8bfe 560 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-max-bind-slot"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

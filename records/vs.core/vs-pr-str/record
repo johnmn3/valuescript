@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/vs-pr-str
 source src/vs/core.vs
-span sha256:aaa73add7250b1bd5b09838b8e4c1f78e37c0ba627cbc5a745c917eb9bac1c3d 2480
-module fn fn.wasm sha256:b0dc51b73074deb8d25996d5ee3df2ab1f2d8ef38d02e748530c3bd7163ce6dc 5247 kind=1
+span sha256:a35d9e081adb65a461e9c5dd4be9e8192b1132fab6d78856df18e1dc3a922b52 2307
+module fn fn.wasm sha256:e47c10cbf2a955347c1e4fde21f07a24a80352b0bd9b6ada8f4b25c8b212c635 4690 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/vector-count"
 leaf fn 2 "[]"
@@ -30,16 +30,10 @@ leaf fn 23 ")"
 leaf fn 24 "vs.core/rt-regex?"
 leaf fn 25 "vs.core/prog-h-rgx-text"
 leaf fn 26 "vs.core/print-scalar"
-leaf fn 27 "vs.core/prog-h-tuple?"
-leaf fn 28 "vs.core/prog-h-tuple-pr"
-leaf fn 29 "vs.core/line-view?"
-leaf fn 30 "vs.core/line-view-pr"
-leaf fn 31 "vs.core/flat-map?"
-leaf fn 32 "vs.core/flat-map-pr"
-leaf fn 33 " vs-struct-print"
-leaf fn 34 "vs.core/prog-h-struct-call"
-leaf fn 35 "vs.core/rt-nil?"
-leaf fn 36 "vs.core/coll-print-str-rest"
+leaf fn 27 " vs-struct-print"
+leaf fn 28 "vs.core/prog-h-struct-call"
+leaf fn 29 "vs.core/rt-nil?"
+leaf fn 30 "vs.core/coll-print-str-rest"
 inline vs.core/print-elems
 layout value collection
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,24 @@
+vs-record 1
+name eve.atom/*flush-timing*
+source vendor/eve/src/eve/atom.cljc
+span sha256:f77427c0f4fbca330e153e25d6fbcc6a6ebc3e253a50090c7e9546af4ed591b4 203
+module value value.wasm sha256:f31920fb87c02c6c095c191dd9bb6038f56efda42deae081c4b3b4df31d66e51 475 kind=2
+module meta meta.wasm sha256:856cedf68853ca4f4609eff6426d05af7386274006f0ab7803ee33329e4cfdbe 890 kind=0
+leaf value 0 "eve.atom/*flush-timing*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/*flush-timing*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*flush-timing*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:dynamic"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "When bound to an atom, journal-flush! conjs each flush's wall time\x0a  in ms (whole call: lock + slab sweep + append + journal force).\x0a  Bench instrumentation only."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

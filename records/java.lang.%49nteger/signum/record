@@ -1,0 +1,8 @@
+vs-record 1
+name java.lang.Integer/signum
+source src/java/lang/Integer.vs
+span sha256:3d49eee65e408f6ff52db11304fa540b547e15559fbcd5d8d3e9cd00e34db0ed 53
+order 1007246
+module fn fn.wasm sha256:03eb426dd92c1fd1a1bea0d39c544a840dfb0ef3c95a8f3fb504452d9693b701 417 kind=1 arity=65
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

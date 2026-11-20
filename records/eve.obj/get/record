@@ -1,0 +1,36 @@
+vs-record 1
+name eve.obj/get
+source vendor/eve/src/eve/obj.cljc
+span sha256:8d525c5f34c7fdf3c6cf9fca535c78a17daad61413856874678308dbcfbc79cc 80
+module meta meta.wasm sha256:5f02613a367bb4ea2da17db88b2b346daff6184281c2d4cc8a6eea26474205c0 714 kind=0
+module fn fn.wasm sha256:54ab39a4ebbbea6b6d35f27e08436caaf41b7b5800d70fe3431fbe9563b70190 880 kind=1 arity=66
+leaf meta 0 "eve.obj/get"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01get"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Get field value from object."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01o"
+leaf meta 12 "\x01k"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "nth"
+leaf fn 4 "\x02:layout"
+leaf fn 5 "get"
+leaf fn 6 "\x02:offset"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "\x02:type"
+leaf fn 9 "eve.obj.impl/read-field"
+inline eve.obj.impl/field-value
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 341 2 4 12 4 20 vs.wasm.backend/lsym
-366 2 -5 76 -5 92 vs.wasm.backend/int-form
+366 2 4 3 9 103
 368 2 5 5 9 102
 383 2 5 36 5 79
 390 2 5 62 5 78 vs.wasm.backend/int-form
@@ -13,7 +13,7 @@ vs-pos 1 relative
 1289 2 7 50 7 88
 1296 2 7 19 9 101
 1300 2 9 33 9 100
-1305 2 -3 91 -3 101 vs.wasm.backend/slab-end
+1305 2 9 55 9 87
 1319 2 9 33 9 100
 1334 2 7 19 9 101
 1341 2 5 5 9 102

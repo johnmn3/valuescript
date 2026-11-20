@@ -1,0 +1,14 @@
+==
+clojure.core/merge
+eve.deftype-proto.alloc/parts-i32
+eve.host/long
+list
+vs.core/num-add
+vs.core/num-inc
+vs.core/num-long
+vs.core/num-ulong
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

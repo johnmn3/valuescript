@@ -1,0 +1,48 @@
+vs-record 1
+name eve.atom/scalar-leaf?
+source vendor/eve/src/eve/atom.cljc
+span sha256:a2089838c43c6a645a8630796cdacfde935fb4fafbb803149981acdfcb3d9f76 1777
+module meta meta.wasm sha256:c7169bb795a11cffc1bb724773017778cd6b2606608f0197f99c72ed5e67242f 2048 kind=0
+module fn fn.wasm sha256:ba97cfa16b6d0d4dfa2186ed9547db8e98eed21dca1019eb01f542f1f2e7e025 7329 kind=1 arity=65
+leaf meta 0 "eve.atom/scalar-leaf?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01scalar-leaf?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True when v is a host scalar leaf \xe2\x80\x94 a number, string, keyword, symbol,\x0a   boolean, char, date or UUID: a value no IEveRoot / IBackingArray\x0a   implementor and no serialize builder can claim (convert-to-eve answers\x0a   nil for scalars by construction). The swap! dispatch screens its\x0a   protocol checks with this: for a scalar, each NEGATIVE satisfies?\x0a   re-walks the type hierarchy (find-protocol-impl: supers set + lazy\x0a   impl scan), which priced most of a scalar swap. The screen is by what\x0a   a value cannot be claimed AS, never by class-name prefix: screening\x0a   by namespace was the DS11 JVM defect \xe2\x80\x94 an eve-deftype in a user\x0a   namespace (datascript.db/DB) is an IEveRoot in its own class, and a\x0a   name screen silently published its atom roots through a scalar block,\x0a   so the tally never counted (never held, never freed) the tree beneath\x0a   and seal/reach could not see it. Non-scalars keep the full dispatch;\x0a   non-JVM seats keep it unconditionally (their satisfies? does not\x0a   walk). The :jank arm below is written first on purpose: jank's\x0a   feature set includes :clj, but its analyzer cannot resolve the\x0a   bare java.lang names the :clj arm names (Number, String, Boolean,\x0a   Character), so that arm must never be read on the jank seat \xe2\x80\x94\x0a   jank takes the :default behavior explicitly."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "java.lang/Number"
+leaf fn 1 "vs.core/prog-h-type-object"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "get"
+leaf fn 5 "java.lang.Class"
+leaf fn 6 "values-equal"
+leaf fn 7 "\x02:name"
+leaf fn 8 "vs.interop/class-name-of"
+leaf fn 9 "vs.interop/linearize"
+leaf fn 10 "empty?"
+leaf fn 11 "first"
+leaf fn 12 "rest"
+leaf fn 13 "identity"
+leaf fn 14 "java.lang/String"
+leaf fn 15 "java.lang/Boolean"
+leaf fn 16 "java.lang/Character"
+leaf fn 17 "clojure.lang/Keyword"
+leaf fn 18 "clojure.lang/Symbol"
+leaf fn 19 "java.util/Date"
+leaf fn 20 "java.util/UUID"
+leaf fn 21 "boolean"
+inline vs.interop/instance-of?
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

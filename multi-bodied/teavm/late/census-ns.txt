@@ -1,6 +1,0 @@
-# pin20: namespaces a body loads from SOURCE at run time (not AOT-compiled into the app), so their call sites must be
-# in the 3a base contract (GenBridges census). build.sh and preflight/preflight.sh AOT-compile each one that is on the
-# body's source path into a census-only dir (never the app or the image); absent ones are skipped.
-# cohost.boot/install-eve-fill: (host/eval-form '(require 'cohost.memory-eve)) -- :clj seat by default, any seat with
-# :eve-collections true
-cohost.memory-eve

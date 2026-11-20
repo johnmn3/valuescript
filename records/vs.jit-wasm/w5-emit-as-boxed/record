@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-as-boxed
 source src/vs/jit_wasm.vs
 span sha256:414b71c8849fadff5a1fcc9c1e24ca7dede7ac56ff3d268b0248fba1f1ed7dbc 1072
-module fn fn.wasm sha256:bf56be11df83c569eecf70e570b60be5b3f5cd2563e7d028ca42666fef648eb0 1389 kind=1
+module fn fn.wasm sha256:9dc30712066698b44d8a13308c7fd7145d26396f50c231e5d1a74090a58b9ff2 1389 kind=1
 leaf fn 0 "vs.jit-wasm/w5-emit-typed"
 leaf fn 1 "vs.jit-wasm/boolbox-abi"
 leaf fn 2 "vs.jit-wasm/w6-mt-host"
@@ -16,4 +16,4 @@ leaf fn 9 "vs.jit-wasm/boxbool-fi"
 leaf fn 10 "vs.jit-wasm/w5-coerce"
 inline vs.jit-wasm/w5-canon-box-kind
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,34 @@
+vs-record 1
+name eve.hamt-util/mul128-fold64
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:82b9769055016866ba3915064fa6ddf79d73ab93c89ba67a5b2e7e3933e2edfe 152
+module meta meta.wasm sha256:ddfcbeb3900b30672d63e8a6a0a27de7764835a7e617add5efa573d76f94fd7c 837 kind=0
+module fn fn.wasm sha256:6f81bc127f9cce3aae6187f3b492621cfda81f7c52af8eaf63a9bae4fe7d8d87 689 kind=1 arity=66
+leaf meta 0 "eve.hamt-util/mul128-fold64"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mul128-fold64"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "XXH3's fold: low 64 bits of the 128-bit product XOR its high 64 bits."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.hamt-util/mul128"
+leaf fn 1 "nth"
+leaf fn 2 "vs.core/num-bxor"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-band"
+leaf fn 5 "vs.core/num-ushr"
+leaf fn 6 "identity"
+inline eve.hamt-util/xor64
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

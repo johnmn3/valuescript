@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/walk
 source src/vs/wasm/encode.vs
 span sha256:5673ac2cf2e11b972f04bf93478540abccd2b9baf41a8283b1815c41e01ecb85 1484
-module fn fn.wasm sha256:1aa5b18378d4e8243a702ad591ed8e0917bf6715d10c7aa9b390b8751f3719a7 3268 kind=1
+module fn fn.wasm sha256:fe30873030b29c18db53f490c94c5a2e8d2f46d05c9a8aea4bdeab3368459f30 3234 kind=1
 leaf fn 0 "vs.compiler-utils/dsl-form?"
 leaf fn 1 "vs.compiler-utils/form-count"
 leaf fn 2 "vs.form-runtime/formNth"
@@ -26,4 +26,4 @@ inline vs.wasm.encode/fnth-or
 inline vs.wasm.encode/has?
 inline vs.wasm.encode/kwv
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

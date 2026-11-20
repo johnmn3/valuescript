@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.data/SLAB_HDR_DATA_OFFSET
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:728efe00710fab8db917296d3e69f8708eea42b23908b4f292a4b9ee6e56bd67 37
+module value value.wasm sha256:e65f3238684ff83cc51ca01cbc83b2e03d9e80ebf3d0fbc0ec325bcb3270d160 481 kind=2
+module meta meta.wasm sha256:5732e57c18c716d4e8191ea5bdc0edff122aab2fa8113c2b067c4c005a60c9a2 732 kind=0
+leaf value 0 "eve.deftype-proto.data/SLAB_HDR_DATA_OFFSET"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/SLAB_HDR_DATA_OFFSET"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01SLAB_HDR_DATA_OFFSET"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

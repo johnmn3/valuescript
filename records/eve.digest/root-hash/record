@@ -1,0 +1,52 @@
+vs-record 1
+name eve.digest/root-hash
+source vendor/eve/src/eve/digest.cljc
+span sha256:57871f2f7b309269e905847f8cfb4dde8d9260c86ae1f62aa9d6fcab730cf30a 683
+module meta meta.wasm sha256:65895e5fcecda7039e7f922202c11eb6fb40e4744508ee129afbae3da306927a 1061 kind=0
+module fn fn.wasm sha256:6906741d3ed4ba3a2c0ef8744fa61744a158ada0cbdb9e207839a1c8f0da3bd5 7316 kind=1 arity=67
+leaf meta 0 "eve.digest/root-hash"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.digest"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01root-hash"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The root's hash word: the latched word when the cache block carries\x0a   one, else (compute) \xe2\x80\x94 a 0-arg fn answering the resident hash exactly\x0a   as the caller computes it today \xe2\x80\x94 latched on the way out. The word is\x0a   stored and served verbatim. Always answers: with no cache (no row, a\x0a   full slab) it is exactly (compute)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01hdr"
+leaf meta 13 "\x01compute"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.digest/cache-block"
+leaf fn 1 "identity"
+leaf fn 2 "eve.digest/FLAG_HASH"
+leaf fn 3 "lookup-value"
+leaf fn 4 "eve.digest/F_FLAGS"
+leaf fn 5 "number?"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-ushr"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "mmap/i32"
+leaf fn 12 "vs.core/num-zero?"
+leaf fn 13 "mmap/load-i32"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 15 "eve.digest/F_HASHWORD"
+leaf fn 16 "eve.digest/ensure-block!"
+leaf fn 17 "clo-0b3115876f316e4b"
+leaf fn 18 "vs.core/num-bor"
+leaf fn 19 "vs.core/num-uint"
+leaf fn 20 "mmap/cas-i32!"
+leaf fn 21 "eve.deftype-proto.alloc/-sio-cas-i32!"
+leaf fn 22 "=="
+inline eve.digest/latch!
+inline eve.digest/latched?
+inline eve.slab-io/read-i32
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

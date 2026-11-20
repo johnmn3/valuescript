@@ -5,4 +5,4 @@ span sha256:71bd1567bbae354d13c17988a64399f0bbd32e3341f2ebb50d10cd2576df6854 107
 module fn fn.wasm sha256:b9e6b3afae1146b685df1ad4d26de051b657b55dbca51ae79da5a030ce90a50d 358 kind=1
 leaf fn 0 "vs.core/lookup-type-by-name"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

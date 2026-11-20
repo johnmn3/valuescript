@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-mapn
 source src/vs/core.vs
 span sha256:e3e5f3aad325250b33744a3f619c7e7b62fcaf01d054b05fecf8efbc48aab785 906
-module fn fn.wasm sha256:51227474873285907bc4606ee2db09228612def93262cc21d9d74fd3b388eb78 1784 kind=1
+module fn fn.wasm sha256:5a4121c7f586fcbfb36de7c117b6bedb2324fe9594f7bac3f89a80313269142e 1858 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-hof-at"
 leaf fn 2 "vs.core/rt-items"
@@ -18,4 +18,4 @@ leaf fn 11 "vs.core/rt-accvec"
 inline vs.core/prog-h-hof-cat
 inline vs.core/prog-h-hof-nth
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

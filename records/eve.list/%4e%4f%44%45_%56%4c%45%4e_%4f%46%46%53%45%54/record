@@ -1,0 +1,22 @@
+vs-record 1
+name eve.list/NODE_VLEN_OFFSET
+source vendor/eve/src/eve/list.cljc
+span sha256:c1682a1799e7a81b186912b025619801f55f5237187650033413d6e7ab064916 32
+module value value.wasm sha256:2a05e9d39cd8cf566f8756b443697c77f606401fd5f1569d1a8466659c020ab0 463 kind=2
+module meta meta.wasm sha256:9a8adaadfb59c25f3a0b4e49c3f242ce073325aeb933692bc7dc1682b913af93 696 kind=0
+leaf value 0 "eve.list/NODE_VLEN_OFFSET"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.list/NODE_VLEN_OFFSET"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.list"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01NODE_VLEN_OFFSET"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

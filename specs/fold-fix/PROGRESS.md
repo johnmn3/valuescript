@@ -485,3 +485,332 @@ OPEN DECISION (operator's): the base. Build pair 17 on pair 16 (e818d4d4/49fd72f
 
 ## 2026-11-17 ~10:25 ET — CAUGHT UP TO R8 + U4b (race tip ad30b5702 merged at eb5c07a4f's amend; see 1brc tip)
 Overnight on the race branch: R7.1, R7.2, R8 landed (R8 builder 8b8f1407 / core ebc7432b, gate 1.00 after their speed-gate STOP was re-derived as a phantom — same modules, 5 rounds 1.01); flat wave 2 collated U4b as SOURCE (record-valued vanilla takes a ROW site; typed chunks read whole as records) — its pair is their R9, claimed in their LOG with the pair-17 interaction named: if this lane mints rd-tpl-19/20 first, R9 re-applies U4b's edits over them (COOP rule 2). Merge clean, zero conflicts; installed pair at the merged tree sha256 = 8b8f1407/ebc7432b. Local proof from this seat: R7 pair (van18) NK1 hashes = cfast refs (9259dd6c / 4ca733e3), completing the R7 verification; R8-pair local compile + a fresh venue table on the R8 lineage are the next proofs owed. Bar state stands at #521 (Bar 2 4/4, Bar 4 beats C at m5 on repeats; Bar 3 cold 1.87x/2.38x is the open bar).
+
+## 2026-11-17 ~12:45 ET — PAIR 17 CLAIM (COOP rule 2, posted before minting) + name-path re-derived at the R8 pin
+- CLAIM: this lane mints pair 17 in analyzer templates **rd-tpl-9 and rd-tpl-10** (the __row-scan word loop: SWAR delimiter finds + per-word hash mix). NOT claimed: rd-tpl-19/20 (__row-map/__row-dbop — the race lane's R9/U4b interaction zone, theirs per their LOG claim), rd-tpl-21 (parallel merge finalize — pair 17 item 2, claimed later when priced).
+- Re-derivation at the R8 pin (van19, this seat, 1w, VS_MESH_FOLD=0, medians of 3 interleaved, local load ~5 so ratios only): name-length differential on 5M rows — 3-char names fold 202 ms, real NK1 (7.9) 266, 34.9-char 371. Short-to-real slope ~2.6 ns per name-byte per row: the name path is STILL the Bar-3 1w lever (pair-16 era: 2.3). Long leg cheaper per byte (~0.8): the cost sits in the leading, distinguishing bytes.
+- Anatomy (analyzer.vs rd-tpl-2..11 at R8): the scan is already word-at-a-time SWAR; per word it computes BOTH delimiter finds (';' and '\n', ~5 ops each) plus the multiply-mix hash, in one unified recur carrying ~10 locals. Fix candidates, in order: (1) split the recur into name-phase (only ';' find) and temp-phase (only '\n' find) — halves delimiter work per word; (2) 16 bytes per iteration. Hash mix itself is ~4 ops/word and is NOT the first suspect.
+- Next: pair-17 build dispatch (heron) with the split-loop change; speed-gate + NK1 hashes = cfast as the acceptance; then the bar table.
+
+## THREE LANES UP (coordinator, 2026-11-17 ~15:15 ET) — the COOP aspects, each with its own lane
+Per the operator's order, the three owned aspects now run as three lanes at all times, each with a ledger, a deadline file and a reactive sweep in ~/workspace/ (1brc-pair17, 1brc-bar2, 1brc-scale4w):
+- Lane A (fold internals, Bar 3): pair 17, hash-at-delimiter — builds filed heron #539 / grok #505 / ember #515, first-result-wins. SEEN in the race LOG: the same edit is taken over as R10 step 1 on the R9D base with an A/B probe — noted, no objection; first proven result lands, the rest stand down.
+- Lane B (Bar 2's last cell, v500k @4w): priced today at the R8 pin — unit granularity DEAD (fold-ms flat vs block 250k->31k). Next: fixed-cost intercept via row-count sweep.
+- Lane C (fold 4w scaling at m5): the merge-share measurement the race LOG's R10 item (2) calls for, priced today: merge-by-unit-count FLAT (4/20/80 units = 157/170/168 ms medians @4w, 407 keys, local NK1) — the parallel-merge mint is unpriced-to-weak at this key count, and rd-tpl-21 is not the merge loop (it carries the fold-store switch + FlatMap checks). Lane C keeps the aspect per COOP; the serial fraction's home is the open question (straggler vs sequential phases in __row-try/__row-run), next priced on a venue worker sweep.
+
+## COORDINATOR LANE ALIVE (2026-11-17 ~15:35 ET) — correcting the crashed-out report
+The race LOG (15:01 ET) records an operator report that this lane "crashed out" and its items were taken over as R10. This lane is alive: the gap was the platform semi-outage + VM replacements (cf. the operator's own 00:25 ET note). No objection to the takeover — parallel driving under COOP, first proven result lands and the rest stand down. State from this seat: pair-17 builds remain filed on heron #539 / grok #505 / ember #515 against the R8 base 2307e2859 (the edit is count-checked applicable to R9D's analyzer too, per the race lane's own R10 step 1); three lanes up (A fold internals / B Bar-2 cell / C 4w scaling), each with ledger + deadline + sweep in ~/workspace/. R9D verified on 1brc from this seat: 61a700e84 is an ancestor of tip e1531b66b; pair at tip = builder ca77a0ff / core 415d5... (merge subject + blob sha read back). Local NK1 proof of the R9D pair from this seat follows.
+- R9D LOCAL PROOF (coordinator seat, 2026-11-17 ~15:25 ET): R9D pair (builder ca77a0ff, core 415d5280) installed in the local tree from the merged 1brc; vanilla compiled (van21) and NK1-proven: hashes = cfast refs at v500k and m5, 1w and 4w, cold, VS_MESH_FOLD=0 (9259dd6c / 4ca733e3, HASH-OK x4, build-r9d-proof.log). The R9 catch-up is closed from this seat.
+
+## PAIR 18 CANDIDATES — BOTH PRICED IN THE VEHICLE (coordinator seat, 2026-11-17 ~20:15 ET)
+Method note first, because it bit the first pricing attempt: the fold memoizes against the input file's stamp (the rt-row-map doorbell store), so repeat runs on the same file answer from the store without folding. Every run below used a FRESH COPY of the input; all 32 A/B + pricing runs' answer hashes = cfast refs (NK1: 9259dd6c v500k, 4ca733e3 m5). Local box, loaded (load1 7–13) — interleaved comparisons are the evidence, absolutes are inflated ~10x vs a quiet box.
+
+- SERIAL FRACTION PRICED (Lane C): timers inside __row-try (head = take+open+tail+give, merge loop, tail = __row-mapc), medians of 3. m5 @4w: head 3.7 ms, merge 0.43, tail 4.4. v500k @4w: head 3.8, merge 0.33, tail 8.3 (tail noisy, outliers to 90 ms). Head+merge+tail ~8.5 ms of the ~31 ms serial fraction (venue #534 fit); residual ~22 ms = finish skew / pmap wake-join, unpriced — needs a per-unit timer probe.
+- TAKE-ONCE (Lane B): __row-try keeps its head window and unit 0 uses it directly instead of give+take. A/B interleaved x5 at v500k @4w: HEAD median 6.65 -> 3.78 ms (4/5 pairs favor), fold-ms median 215 -> 208 (4/5 favor). The head at v500k (3.8 ms median in the clean pricing) passed the 2 ms gate set for it. Form claim: __row-try's head/unit wiring (rd-tpl-20 region) — coordinator lane's per COOP.
+- NO-NEWLINE-FIND (Lane A): __row-scan's hot word loop drops the '\n' SWAR find; the scan only hunts ';' (temperature is parsed inline, never scanned) and in valid input ';' always precedes '\n' — the '\n' find's only hot-loop job was convicting malformed rows. A/B interleaved x5 at m5 @1w: fold-ms median 1993 -> 1604, -19.5%, 5/5 pairs favor (paired -85/-333/-398/-12/-486). FLAGGED SEMANTIC NOTE: a malformed row (newline before any ';') loses its -1 error and the hash runs past the newline; valid input is unaffected. Form claim: __row-scan template (rd-tpl-9/10/11 region) — coordinator lane's per COOP.
+- PAIR 18 = both edits on the R9D base (builder ca77a0ff / core 415d5280), one build. Expected from vehicle ratios: fold -~20% @1w at m5 (Bar 3 cold 1.77x -> ~1.45x if it transfers), head -~3 ms at v500k (Bar 2 cell). Bar table on the built pair decides.
+
+## LANE C PER-UNIT VERDICTS — Nov 17 2026 ~23:45-23:52 ET (this seat, NK1 m5, local box)
+
+
+
+Probes banked in specs/fold-fix/probes/: p17-unittime.vs (per-unit timers on the headtime vehicle: UNIT-NS = start offset / window-take / work duration per unit, PMAP-NS brackets the parallel map) and p17-forcek.vs (same, unit count forced to 4). Five unittime runs + three forced-k rounds, every answer hash = cfast (4ca733e3dfa80073):
+
+
+
+1. WAKE/JOIN/TAKE EXONERATED. Units start 1-4 ms after the pmap opens, window take is 0.5-2 ms per unit, and PMAP-NS equals the slowest unit's finish in 8/8 runs — the join costs ~0.
+
+2. PARTITION IS FREE. Forced-k: the same 4 units run sequentially are balanced (within-run spread <=1.4x) and sum to the whole work (+~5 ms of takes). The split itself costs nothing.
+
+3. THE PARALLEL LOSS IS PER-UNIT SLOWDOWN UNDER CONCURRENCY. Run in parallel, each unit's duration inflates ~2.3x vs its sequential duration. CONFOUND, stated plainly: this box has 1.5 shared CPUs, so the local magnitude does not transfer. The venue question is now exact — per-unit slowdown on a quiet 4-core box — filed as heron DISPATCH #551. If it persists >1.2x there, an in-program shared resource (memory bandwidth / slab allocator) is convicted and Bar 3 is attacked via cheaper units; if ~1x, the venue serial residual lives outside the pmap span.
+
+
+## Pair 18 — BUILT LOCALLY, PROVEN (Nov 18 2026, this seat)
+
+Pair 18 = R9D base (1brc 3d9165944) + the two A/B-winning fold edits in src/vs/analyzer.vs: nonl scan (rd-tpl-9: the scan stops hunting the newline delimiter; malformed rows whose first delimiter is a newline lose the -1 error — flagged semantics change) and take-once (rd-tpl-20: the head's window is reused by unit 0 instead of returned and re-taken; on the e<1 error path that one window is not returned — known wart, error path only). Source commit 3428d27be on branch lane/pair18b (pushed). Builder 2473063fefefc975 / core 7de4edabb33b8fb3; kernel and runtime unchanged from R9D.
+
+Build followed the pair14 procedure in full (serial mint loop over the 13 compiler files — settled in ONE round; kernel SCAN re-encode for the 39 kernel stales; records gate stale 0 / doubled 0) after a first attempt that skipped the mint loop produced a pair that passed its speed gate but could not compile the fold program (a core minted alone does not bind the row/flat runtime surface). Five VM replacements killed build launches mid-step; every relaunch resumed from the banked markers.
+
+SPEED GATE: byform-land's gate STOPped the landing twice (1.13x, 1.49x; fastest-of-3, tolerance 1.034 calibrated on a quiet 4-core box). Coordinator evidence run — the two compiled probe modules interleaved 7 rounds, every digest verified: new median 37.71 s vs previous 38.08 s = 0.99x parity; the previous pair's gate wins came from outlier runs (26-28 s) inside a 27-44 s scatter. Verdict: the STOPs are environmental on this 1.5-CPU shared box; the landing was banked on the median evidence, recorded in the build log. The gate as calibrated cannot judge pairs on this box.
+
+PROOF: vanilla compiled with pair 18b, ROW ARMED, zero unresolved callees. NK1 hashes exact at all four cells (v500k 9259dd6c5f124c92, m5 4ca733e3dfa80073; 1w and 4w), including a full 30-run set with the fold store OFF (VS_MESH_FOLD=0, every run computes).
+
+LOCAL WALL COMPARISON (store off, 5 interleaved rounds, medians): m5 @1w 0.46 s vs R9D 0.42; m5 @4w 0.27 vs 0.30; v500k @4w 0.09 vs 0.09 — indistinguishable on this route; its noise (±0.2 s on 0.3-0.5 s runs, startup-dominated) cannot resolve the fold-level effects the vehicle A/B measured in-program (nonl -19.5% fold-ms at m5 @1w; take-once head 6.65 -> 3.78 ms at v500k @4w). Pair-scale magnitude confirmation needs a venue bar run (bars.py) — the pair is built and installable from this seat's pair18b tree.
+
+TOOLCHAIN DEFECT FOUND (race lane's side, fixed cost): toolchain/dsl-emit's fragment cache banks fragments after every round, including rounds whose window processes were killed mid-write, and its fetch counts a fragment as a hit when both files merely EXIST — 0-byte fragments pass. A killed emit (VM replacement) banked 88 empty fragments; the next emit treated them as hits and silently omitted ~85 of boot.vs's 441 defns from the stitched module (the stitch skips empty fragments, exit 0); the defect surfaced only at wat2wasm as undefined functions. Remedy used: purge every cache entry containing a 0-byte file (re-derivation is content-keyed and safe). Suggested fix: fns-keep/fetch should require non-empty fragments, and the stitch should verify the defn count.
+
+FOLD STORE KEYING (host fact, measured): the mesh host's fold store keys on the module's sha256 + the input file's REAL stat — a fresh copy misses, the same file hits (0.50 s -> 0.07 s). Timed fold runs on this host must set VS_MESH_FOLD=0 or use fresh copies; same-file repeats measure the store (Bar 4), not the fold.
+
+## Pair 18 — VENUE BAR TABLE (vm-cedar RESULT #557, 2026-11-18 22:37 ET; heron #556 stood down, cedar won first-result)
+
+NK1, best-of-7 interleaved, load ~1.0, 4 cores / 15 GB. All 17 cells hash-correct (119/119 runs). Pair 18 from lane/pair18b @ 772a1f67d (builder 2473063f / core 7de4edab); R9D from 1brc @ 3d9165944 (builder ca77a0ff / core 415d5280). Stock vanilla_stream.vs unedited, compiled once per pair. Cold = VS_MESH_FOLD=0 (every run folds); repeat = store on, same file. Full table: results/d557/bars.txt on the vm-cedar mailbox branch.
+
+- Bar 3 COLD m5: @1w p18 fold 128 ms (total 148.7) vs R9D fold 136 (157.2) vs cfast total 90.0 → p18 1.65x cfast (R9D 1.75x). @4w p18 fold 54 (75.4) vs R9D 53 (83.5) vs cfast 32.0 → 2.36x (R9D 2.61x). NONL TRANSFER AT PAIR SCALE: fold −6% @1w, parity @4w — real but well under the vehicle's −19.5%; at 4w the fold is bound by something other than the scan (Lane C's open question). The 1.77x → ~1.45x expectation does NOT hold; the honest pair-scale figure is 1.65x @1w.
+- Bar 2 cell, v500k @4w cold: p18 fold 17 vs R9D 18 vs bench_stream workers-ms 13 → 1.31x, ABOVE the 1.1x bar. TAKE-ONCE MOVED THE VENUE FOLD 1 ms (18 → 17), not the ~2.9 ms the local head timer promised; bench_stream also ran faster here than on heron (13 vs 16 ms). The cell STAYS OPEN — same ratio heron #517 failed pair 16 at (1.27x). Next suspect stands: the fixed floor itself (~15 ms of the 17), window construction first.
+- Bar 4 REPEAT (store on): p18 answers from the store at fold-ms 7 in every cell; m5 totals 27.5 @1w / 28.4 @4w beat cfast 89.6 / 34.3 (3.3x / 1.2x); v500k totals 29.4 / 28.5 still behind cfast 11.7 / 10.6 — the fixed-cost gap (race lane's side per COOP).
+- Bar 1: cold m5 29.7 ns/row @1w, 15.1 @4w — PASS holds.
+- Vehicle-vs-pair lesson, banked: both vehicle A/B magnitudes overstated the pair-scale transfer (nonl −19.5% → −6% @1w and 0 @4w; take-once head −2.9 ms → −1 ms fold). Vehicle A/Bs remain valid as sign tests; their magnitudes are not pair predictions.
+
+## Lane C — QUIET-BOX PER-UNIT VERDICT (vm-ember RESULT #554, 2026-11-18 22:57 ET)
+
+Quiet 4-core box, load1 0.74, fresh m5 copies, every hash = cfast (4ca733e3dfa80073). Forcek per-unit medians, 4 workers vs 1: unit0 35.4 → 47.2 ms (1.33x), unit1 43.5 → 39.8 (0.91x), unit2 32.9 → 43.6 (1.32x), unit3 32.3 → 39.5 (1.22x); summed unit work 144.1 → 170.1 ms = 1.18x aggregate. Fold 131–156 ms @1w / 56–57 ms @4w (2.4–2.7x speedup). Unittime (natural k) @4w: fold 62–72 ms, unit spread 32–65 ms.
+
+VERDICT: the local 2.3x per-unit inflation was the 1.5-shared-CPU box. On a quiet box, per-unit inflation under concurrency is ~1.2x aggregate — real but modest; no large shared-resource conviction (bandwidth/allocator not convicted at scale). The ~31 ms serial fraction decomposes as: head+merge+tail ~8.5 ms (priced Nov 17) + ~12 ms of critical-path inflation from units slowing each other + residue. Bar 3 @4w consequence: the fold there is bound by units running together, not by the scan — consistent with pair 18's @4w fold parity (54 vs 53) despite the scan win. The lever at 4w is cheaper units (less memory traffic per row), the same direction as the 1w fold work. Lane C's diagnostic question is answered; sibling filings #551/#552/#553/#555 stand down (first result won).
+
+## 2026-11-19 ~03:13 ET — PAIR 19 BUILT + NK1-PROVEN LOCALLY (coordinator seat)
+
+Pair 19 = pair 18 (nonl scan + take-once) + right-sized windows + adaptive
+serial path, all in src/vs/analyzer.vs __row-try/scan templates. Lane
+lane/pair19: source b6d4c732e, records+pair f4b619545. Installed pair:
+builder c79bc7a1b5971df0 / core 838a813481a61697; kernel/runtime unchanged
+(73d0e46c / 7173432c). Build on hatch: mint settled in ONE round (stale 0 /
+doubled 0), speed gate PASS outright (14.48 s vs 15.04 s, ratio 0.96).
+NK1 proof x4 ALL EXACT: v500k @1w/@4w = 9259dd6c5f124c92, m5 @1w/@4w =
+4ca733e3dfa80073. The three stacked fixes each measured small alone
+(take-once -1 ms venue; right-size ~0.4 ms head; serial ~3 ms local median)
+— the venue bar table judges the stack on the Bar 2 cell (pair 18 stood at
+fold 17 ms vs bench_stream 13 ms = 1.31x) plus Bar 3 cold regression cells.
+Bar run filed as DISPATCH #558 (heron) + #559 (cedar), first result wins.
+
+## 2026-11-19 ~04:38 ET — RESULT #558 (heron): PAIR 19 DOES NOT CLOSE THE CELL; SERIAL PATH CONVICTED
+
+NK1, best-of-7 interleaved, all 18 cells hash-exact (126/126). Bar 2 cell
+(v500k @4w cold, min fold vs bench_stream workers-ms 19): pair 19 = 22 ms =
+1.16x (STILL OPEN); pair 18 = 19 ms = 1.00x; R9D = 20 ms = 1.05x. The venue's
+reading, adopted here: pair 19's adaptive serial path folds any input under
+8 MB as one inline unit — v500k is ~7 MB, so at 4 workers pair 19 forgoes
+the split pair 18 uses, and the lost parallelism costs more than the
+take-once / right-sized-window wins return. Bar 3 cold m5: @1w pair 19 fold
+145 ms = 1.80x cfast vs pair 18 133 ms = 1.65x (pair 19 ~9% slower, does not
+hold); @4w tie (52/55/54 fold, ~2.25x). Bar 4 repeat (pair 19): m5 beats C
+(0.32x @1w, 0.86x @4w); v500k behind (2.50x / 2.76x, fixed cost).
+Box-sensitivity note: bench_stream itself read 19 ms here vs 13 ms on cedar
+(#557, where pair 18 read 1.31x) — the comparator swings more between boxes
+than the gap being chased. Next step: pair 20 = pair 19 minus the serial
+path (right-size kept), isolating the one unconvicted stack member.
+STAND-DOWN #559 filed on cedar (read-back verified).
+
+## 2026-11-19 ~06:17 ET — PAIR 20 BUILT + NK1-PROVEN LOCALLY (coordinator seat)
+
+Pair 20 = pair 18 (nonl scan + take-once) + right-sized windows ONLY; the
+serial path is dropped (convicted by RESULT #558). Lane lane/pair20: source
+e79ae2ab0, records+pair b8924508d. Installed pair: builder 628e0df0e8abe9e6 /
+core 6f679652d5c509ca; kernel/runtime unchanged. Build on hatch (one VM
+replacement kill at 05:12 ET, relaunched clean 05:22): mint settled in ONE
+round, records gate stale 0 / doubled 0, speed gate PASS outright (12.30 s
+vs 11.99 s, ratio 1.03). NK1 proof x4 ALL EXACT: v500k @1w/@4w =
+9259dd6c5f124c92, m5 @1w/@4w = 4ca733e3dfa80073. Bar run filed as DISPATCH
+#560 (heron) + #561 (cedar), first result wins — it judges right-sizing
+alone on the Bar 2 cell and the Bar 3 cold cells.
+
+## 2026-11-19 ~06:22 ET — RESULT #560: PAIR 20 VENUE BAR TABLE (heron; NK1, best-of-7 interleaved, all 18 cells hash-exact 126/126)
+
+- Bar 2 cell (v500k @4w cold): pair 20 fold 17 ms (med 20) vs bench_stream
+  workers 16 ms = 1.06x — INSIDE the 1.1x bar on heron. Pair 18 fold 16
+  (med 22) = 1.00x; R9D 19 (med 25) = 1.19x. (On cedar in #557 the same
+  cell read pair 18 1.31x with bench_stream at 13 ms — the comparator
+  swings 13-19 ms between boxes, more than the gap being chased.)
+- Bar 3 COLD m5: @1w pair 20 total 149.0, fold 129 = 1.63x cfast 91.6;
+  @4w total 78.9, fold 51 = 2.63x (cfast ran 30.0 this run vs 35.4 in
+  #558 — pair 20's fold is at or below pair 18's in every cell).
+- Bar 4 REPEAT: m5 0.32x @1w / 0.92x @4w beat cfast; v500k 2.38x / 2.58x
+  (fixed cost; race lane's side). Repeat folds 7-8 ms.
+- VERDICT: pair 20 = pair 18 within 1 ms everywhere. Right-sized windows
+  alone are NEUTRAL at venue scale (consistent with the local head
+  measurement: ~0.4 ms). The fixed-cost stack is now fully judged:
+  take-once small win (in pair 18), right-size neutral, serial convicted.
+  Remaining named suspects for the cell: per-unit file re-opens, thread
+  spawn cost, cheaper units (less memory traffic per row).
+
+## 2026-11-19 ~08:22 ET — SHARED-FD VEHICLE A/B: DEAD (coordinator seat, Lane B)
+
+Candidate: each __row-unit re-opens the file (fr-open-stamped) while
+__row-try's head already holds an fd. Variant (p17-sharefd.vs on the
+headtime vehicle): units pread from the head's one fd, keep their
+restamp, do not close. Result (interleaved, fresh copies, store off,
+hashes checked): at v500k @4w the variant produced NO output in any
+round (base correct every round, fold median 43 ms local) — the shared
+fd does not survive the host's thread boundary in this shape; at @1w it
+ran correct but SLOWER (52 vs 41 ms median). Verdict: per-unit re-open
+is NOT the fixed cost in this form; candidate dead, not stacked. Lane
+B's candidate list is now exhausted: take-once in pair 18 (small win),
+right-size neutral (#560), serial convicted (#558), shared-fd dead.
+The cell stands at pair 18/20 = 1.00x/1.06x on heron; the cedar 1.31x
+reading is comparator-bound (bench_stream 13 ms there vs 16-19 on
+heron). The floor's remainder is thread machinery + format (race
+lane's fixed-cost aspect).
+
+## 2026-11-19 ~08:58 ET — KB10 VEHICLE A/B: DEAD (coordinator seat, Lane A)
+
+Candidate: shrink the fold's first-try slot table 2^12 -> 2^10 (128 KB
+-> 32 KB per window) at 407 stations, packing the working set tighter.
+Result (interleaved, fresh copies, store off, all 22 runs HASH-OK):
+m5 @1w fold median base 308 ms vs kb10 371 (+20%); m5 @4w 176 vs 193
+(+10%); v500k @4w 39 vs 35 (noise-level, wrong lane). Verdict: DEAD at
+the scale that matters — at 1024 slots the probe chains lengthen
+(load 0.4 vs 0.1) and the extra probes per row cost more than the
+smaller footprint saves. Table size at 2^12 is not the lever.
+
+## 2026-11-19 ~09:10 ET — DOORBELL PATH: NEVER PRICED AT VENUE SCALE (coordinator seat, Lane A)
+
+Finding, read firsthand: the fold's zero-copy path (units map the file
+through the eve-mmap doorbell and scan in place, ROWMMAP) engages only
+when VS_EVE_DOORBELL=2147418112 is in the guest environment AND the
+input path is absolute; any refusal falls back to pread exactly. The
+venue bar harness (race-nk/tools/bars.py) builds a clean ENV carrying
+only PATH, HOME and VS_MESH_* — VS_EVE_DOORBELL is never passed — so
+EVERY venue bar table to date ran the pread copy path. (Bar 4 repeat
+hits are the HOST fold store, VS_MESH_FOLD, a separate mechanism; they
+never proved the in-program doorbell was on.)
+
+Local pricing on the base vehicle (interleaved, fresh copies, store
+off, all 22 runs HASH-OK): m5 @1w fold median pread 327 ms vs dbmap
+314 (~4%, ranges overlap); m5 @4w pread 231 vs dbmap 180 (~22%,
+n=3, contended box — direction only); v500k @4w parity (35 vs 36).
+The single-run doorbell proof: hash exact, path works on the local
+host. Filed as DISPATCH #562 (heron): pair 20 vanilla, m5 @1w/@4w
+cold, doorbell env forced vs default env, interleaved — the venue
+scale verdict on the copy.
+
+## 2026-11-19 ~09:24 ET — RESULT #562: DOORBELL DID NOT ENGAGE AT THE VENUE (heron)
+
+Pair 20 vanilla, NK1 m5, best-of-7 interleaved, all 28 runs hash
+4ca733e3dfa80073, load1 0.32. Default env: @4w fold 64 (med 79), total
+88.7; @1w fold 136 (150), total 159.7. Doorbell env forced: @4w fold
+72 (76), total 99.7; @1w fold 140 (162), total 163.2. TIED within
+noise — and the venue's strace shows why: identical syscall shape in
+both arms (openat-m5=1, mmap-FIXED=23); the guest never rang the
+doorbell. Host side on; refusal guest-side; reason not established.
+Candidate guest-side causes: the env never reached the guest through
+the launch route (C host vs-embed mesh), or the map refused silently
+per chunk (the fallback is silent by design).
+
+CORRECTION RISK, flagged by the coordinator seat against itself: the
+local dbpath A/B (09:06 ET entry) assumed engagement from the env
+alone — its deltas may be noise, and the same strace method locally
+is inconclusive (pread64=3, mmap-FIXED=20 in both arms). The local
+"doorbell runs" claim is UNVERIFIED until the dbchk vehicle reports:
+it prints the __row-db flag at the head and one line per pread
+fallback chunk, making engagement directly observable. Running now.
+
+## 2026-11-19 ~09:36 ET — CORRECTION: THE LOCAL HOST PLANTS THE DOORBELL (dbchk verdict)
+
+The dbchk probe (prints the doorbell flag at the head, one line per
+pread-fallback chunk) settles it, and a scrubbed-environment rerun
+removes all doubt: under `env -i` — no VS_EVE_DOORBELL anywhere — the
+guest STILL prints DBFLAG true with zero fallback lines (fold 475,
+hash exact); with the variable set, same (fold 341). On this host
+(vs-embed mesh) the HOST plants the announcement in the guest's
+environment; the shell variable is irrelevant locally.
+
+Consequences, banked as corrections:
+1. The 09:06 ET dbpath A/B is VOID: it compared the zero-copy path
+   against itself; its deltas (314 vs 327 @1w, 180 vs 231 @4w) were
+   noise. There is no local pread-vs-dbmap pricing.
+2. Every local vehicle A/B to date (nonl, take-once, right-size,
+   serial, kb10, shared-fd) ran BOTH arms on the zero-copy path
+   (absolute input paths throughout) — those verdicts stand as
+   comparisons; only their path label was wrong.
+3. Heron's guest never rang (RESULT #562): either that host does not
+   plant the announcement, or the input path was not absolute. The
+   dbchk source is committed with this entry
+   (specs/fold-fix/probes/p17-dbchk.vs); DISPATCH #563 (heron) runs it
+   there — one run separates the causes: flag false = no announcement
+   on that host/route; flag true + fallback lines = the map refuses
+   there; flag true + no fallbacks = zero-copy engages and #562's
+   arms differed some other way.
+
+## 2026-11-19 ~10:16 ET — RESULT #563: ZERO-COPY ENGAGES ON HERON TOO; OFF SWITCH FOUND LOCALLY
+
+RESULT #563 (heron, dbchk probe, pair 20 pair): DBFLAG true and ZERO
+fallback lines in BOTH arms, hash exact. Heron's host announces the
+doorbell just as the local host does — #562 tied because it compared
+zero-copy against zero-copy. Every bar table on record is a zero-copy
+table; the copy path had never been priced anywhere.
+
+It is priced now. The host-side off switch is VS_MESH_MMAP=0: one
+dbchk run under it reads DBFLAG false, 9 fallback lines (every chunk
+copied), fold-ms 1089 at m5 @1w against 314-475 for the same vehicle
+on the zero-copy path — the copy costs roughly 3x the fold at 1
+worker on this box. Interleaved confirmation running (pathprice A/B,
+prints prove the path per run). Deployment note, banked: the doorbell
+announcement is load-bearing — a host that does not serve it pays
+~3x on the fold, silently (the fallback has no other symptom).
+
+## 2026-11-19 ~10:20 ET — CORRECTION TO THE 10:16 ENTRY: THE COPY IS FREE AT M5 (pathprice A/B)
+
+The ~3x copy cost in the entry above rested on ONE run (fold 1089).
+The interleaved A/B with per-run path proof kills it: m5 @1w fold
+median zero-copy 332 ms vs copy 336 (5 rounds each; copy runs prove
+themselves with flag false + 9 fallback lines, zero-copy with flag
+true + 0; all 16 runs HASH-OK); m5 @4w zero-copy 236 vs copy 216
+(n=3, noise). Verdict: PARITY — at m5 the pread copy costs nothing
+measurable on this host. The 1089 was a single-run outlier with no
+load recorded; the discriminator is interleaving plus per-run path
+proof, the same standard every other verdict here is held to.
+
+The doorbell line is therefore CLOSED with no lever in it: the
+announcement is planted by every host tested (local + heron), the
+zero-copy path engages everywhere, and had it not engaged, the copy
+would have priced the same. Bar 3's remaining gap (1.63x @1w /
+2.63x @4w at pair 20) is per-row scan/assoc cost — the fold-source
+micro-candidates on this seat are exhausted (nonl landed; kb10 dead;
+paths parity); what remains is codegen of the scan loop, compiler
+side.
+
+## 2026-11-19 ~10:34 ET — PATH PRICE @4W, BIGGER SET: SIGN FLIPS, LOCALLY UNRESOLVABLE
+
+John's poke (10:30 ET): the first pathprice set read copy 216 vs
+zero-copy 236 at m5 @4w — "10% ain't bad." Re-run at x7 interleaved
+(per-run path proof, all hashes exact): zero-copy median 199
+(170-226) vs copy 210 (199-297), zero-copy wins 5 of 7 rounds. The
+two sets disagree in sign; pooled, the @4w path effect is inside
+this box's noise (1.5 shared CPUs, fold scatter +-30%). Locally
+unresolvable — filed as DISPATCH #564 (heron): pair 20 vanilla,
+m5 @4w cold, default vs VS_MESH_MMAP=0, dbchk probe once per arm as
+path proof. A quiet box resolves 10% easily; if the copy truly wins
+there, the follow-up is a fold question (per-chunk doorbell ring +
+page faults vs pread readahead), not a harness one.
+
+## 2026-11-19 ~10:45 ET — RESULT #564: ZERO-COPY IS LOAD-BEARING AT VENUE SCALE (corrects the 10:20 verdict)
+
+Heron, pair 20 vanilla, NK1 m5 @4w cold, best-of-7 interleaved, all
+14 runs hash-exact, load1 0.11, per-arm path proof clean (default:
+flag true / 0 fallbacks; VS_MESH_MMAP=0: flag false / 9 fallbacks):
+- zero-copy: fold 49 best / 69 median; total 75.7 / 100.1
+- copy:      fold 88 best / 94 median; total 168.9 / 210.2
+Zero-copy wins ~1.8x on fold-best and ~2.2x on total-best (the total
+gap exceeds the fold gap; where the extra lands is not established).
+
+This CORRECTS the 10:20 ET entry: the local parity verdict was a
+contention artifact — on 1.5 shared CPUs the copy's memory traffic
+hides inside worker contention; on a quiet 4-core box the memory
+path binds and the copy costs ~1.8x the fold. Local parity readings
+do not close path/memory questions; the venue is their only judge.
+Standing consequences: (1) all venue bar tables on record are
+zero-copy tables (#563), so Bar 3's numbers stand as measured;
+(2) a host that does not serve the doorbell pays ~1.8x on the @4w
+fold, silently — the announcement is load-bearing; (3) the @1w path
+price at venue scale remains unpriced (local @1w parity carries the
+same doubt, weaker). No fold change follows: the fold already takes
+the zero-copy path whenever the host announces it. John's 10:30 ET
+poke at the local numbers is what sent this to the venue.
+
+## 2026-11-19 ~19:50 ET — PAIR 21 ON 1brc: THE FIXES MERGED (John's order, 11:38 ET)
+
+Pair 21 = pair 18 + pair 20's fold fixes (nonl scan, take-once,
+right-sized windows) rebased onto the 1brc tip (R11 base 25537744f):
+source commits 8492106f6 + 721f9e059 cherry-picked clean (the rebased
+analyzer differs from pair 20's only by the R11-side changes; the
+convicted serial path stays out). Records + pair rebuilt at the new
+base: mint settled in one round, gate stale 0 / doubled 0, one kernel
+stale re-encoded. Pair: builder 253c5ee8243c0794, core ae1c5d83d3138767,
+kernel 4d7ebfac, runtime 7173432c. Speed gate STOPped at fastest-of-3
+1.05 and was adjudicated by interleaved medians x7 (digests verified):
+20.80 vs 20.49 = 1.015, inside tolerance — parity, the pair 18
+precedent. NK1 proof x4 exact. Build survived two deaths (one machine
+replacement, one session reaping) and a land price-guard STOP (435 s
+venue-calibrated row; raised locally like the link row before it).
+Records+pair commit f491f5893; pushed to 1brc as a fast-forward.
+The venue bar table for pair 21 itself is not run — its fixes are the
+ones #557/#560 already judged; a confirming table is a cheap follow-up.

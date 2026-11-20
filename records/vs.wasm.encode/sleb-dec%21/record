@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/sleb-dec!
 source src/vs/wasm/encode.vs
 span sha256:9c65ba0a9784ca5c6086d3923f9b58671a288fe7071f6dc52a1c430eee1df440 833
-module fn fn.wasm sha256:fa3b16544a4ecd55162e79ae61bf25d092f30226e8374fd27695f9a940d3ca87 2575 kind=1
+module fn fn.wasm sha256:c68e5cead1c4752e2fa73495a286f63ee1eb373c46f9cf9e53b15ecf7266d595 2575 kind=1
 leaf fn 0 "vs.core/rt-str-byte-at"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.wasm.encode/dec-limbs"
@@ -20,4 +20,4 @@ leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/limbs-divmod
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,10 @@
+clojure.core/merge
+eve.flat.sister/-thaw
+eve.flat.sister/IFreezeThaw--vs-sat?
+eve.flat.sister/thaw-instance
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

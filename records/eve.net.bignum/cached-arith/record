@@ -1,0 +1,38 @@
+vs-record 1
+name eve.net.bignum/cached-arith
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:a691f5cab511af977e7afee811a3023b19d186ae21444bda770f85d962bb95b6 705
+module meta meta.wasm sha256:add474e26811f6efa5861296df5b48b1bea75d26647dcc9f7c5aabd685663658 842 kind=0
+module fn fn.wasm sha256:037f1be5fbd0d78c2746f913a4dc5f7d8f96e32fa47f886a0ea5b96fc7f471e7 734 kind=1 arity=65
+leaf meta 0 "eve.net.bignum/cached-arith"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bignum"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cached-arith"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "{:modpow :modmul :modinv} over big-endian bytes for calls that share the modulus n (any other modulus falls back to\x0a   the uncached rows)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01n"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "identity"
+leaf fn 2 "eve.net.bignum/mont-ctx"
+leaf fn 3 "\x02:n"
+leaf fn 4 "get"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "\x02:modpow"
+leaf fn 7 "clo-9e7c47005e06eb76"
+leaf fn 8 "\x02:modmul"
+leaf fn 9 "clo-bd7061a1ae7da6a9"
+leaf fn 10 "\x02:modinv"
+leaf fn 11 "eve.net.bignum/modinv"
+leaf fn 12 "make-fn-value"
+leaf fn 13 "vs.core/rt-kvmap-own"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

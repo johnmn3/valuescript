@@ -1,0 +1,40 @@
+vs-record 1
+name eve.net.ed25519/pack25519
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:a948849d926a91f8adae5f24c77bfd67a6deac091f1c3a41363c60574974d217 757
+module meta meta.wasm sha256:ce9607db15b5ab2e46fe4b77b6878383eb6901562a5fd66d499435198b41c677 761 kind=0
+module fn fn.wasm sha256:8ce734c82b7c316f7551f8dd1c79865bda13b5ae977c17fdae500c73240a7795 1798 kind=1 arity=65
+leaf meta 0 "eve.net.ed25519/pack25519"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pack25519"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the 32 little-endian bytes of the canonical value (in [0, p))"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01n"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-5ef7de846a6b08d3"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "nth"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-inc"
+leaf fn 5 "vs.core/num-mod"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/num-quot"
+leaf fn 8 "conj"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "assoc"
+leaf fn 11 "reduce"
+leaf fn 12 "clo-c029e6c802b21abf"
+leaf fn 13 "mapcat"
+leaf fn 14 "vec"
+inline eve.net.ed25519/car
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

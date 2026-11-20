@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-anode-push-fv
 source src/vs/jit_wasm.vs
 span sha256:2ede9713052a86c169b3e4a4a6c5896c908a789121c2f27f5d1a2b579dfe0e3b 1258
-module fn fn.wasm sha256:adc9dadf4a897fce31fb916da4a47e78131e5d3617c20a9e757f83cfb58b9189 1952 kind=1
+module fn fn.wasm sha256:9978343438dc3432e239a7a81de8e6c0ec363f010a61e1defc264508d8f1868c 1952 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit-wasm/refslot-nilnorm"
 leaf fn 2 "less-than"
@@ -27,4 +27,4 @@ inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-emit-typed
 inline vs.jit-wasm/w6-mt-host
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

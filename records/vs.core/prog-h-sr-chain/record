@@ -2,16 +2,9 @@ vs-record 1
 name vs.core/prog-h-sr-chain
 source src/vs/core.vs
 span sha256:9ac193d48e144cbd7cab46f9c00f7f4ce5e8e8e9a718ce65f9c01e1a2f2ea68e 255
-module fn fn.wasm sha256:dc64ba1dd11b537169a1c2db43600fc27a62a8d1021bfdceb7c5af9740f8b7b1 1455 kind=1
+module fn fn.wasm sha256:176b61fbb4cbd2a3744c3895d4ead2152c09648ed4f0ff258d3d6ed283646b5e 905 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-seqat"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-num"
-leaf fn 4 "less-than"
-leaf fn 5 "greater-than"
-leaf fn 6 "less-or-equal"
-leaf fn 7 "greater-or-equal"
-leaf fn 8 "vs.core/rt-truthy?"
-inline vs.core/prog-h-sr-cmp2
+leaf fn 2 "vs.core/prog-h-sr-cmp2"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

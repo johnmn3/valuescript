@@ -1,0 +1,80 @@
+vs-record 1
+name java.util.Date/__form10
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module meta meta.wasm sha256:e7a654dd2263b4e95b283725d3c7c3e1892d7770128f6cfac4eb8a72429956ec 2066 kind=0
+leaf meta 0 "java.util.Date"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Object"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.io.Serializable"
+leaf meta 5 "java.lang.Cloneable"
+leaf meta 6 "java.lang.Comparable"
+leaf meta 7 "\x02:ctor"
+leaf meta 8 "clo-66e0e115d58f8095"
+leaf meta 9 "clo-a30641ed3d759ab0"
+leaf meta 10 "clo-c30a6a4473b073c8"
+leaf meta 11 "clo-41b12cdfa9902944"
+leaf meta 12 "clo-436c28237a8235bc"
+leaf meta 13 "cons"
+leaf meta 14 "make-arity-fn"
+leaf meta 15 "\x02:methods"
+leaf meta 16 "getTime"
+leaf meta 17 "clo-6ce9f36c09d391ea"
+leaf meta 18 "before"
+leaf meta 19 "clo-b92c8248e498200b"
+leaf meta 20 "after"
+leaf meta 21 "clo-a7501a8599d72d95"
+leaf meta 22 "compareTo"
+leaf meta 23 "clo-05c34031e1ee304f"
+leaf meta 24 "equals"
+leaf meta 25 "clo-c72298b57c3271c1"
+leaf meta 26 "hashCode"
+leaf meta 27 "clo-253df25fc9bfb182"
+leaf meta 28 "clone"
+leaf meta 29 "clo-3ef319f67bfac53d"
+leaf meta 30 "toString"
+leaf meta 31 "clo-879fc4cf2419f44d"
+leaf meta 32 "getYear"
+leaf meta 33 "clo-4fba7573b2d2725f"
+leaf meta 34 "getMonth"
+leaf meta 35 "clo-bcec1935dff72d60"
+leaf meta 36 "getDate"
+leaf meta 37 "clo-7bfbf900dd7a1c2a"
+leaf meta 38 "getDay"
+leaf meta 39 "clo-991312a984164dd5"
+leaf meta 40 "getHours"
+leaf meta 41 "clo-3601ce1ac2f3ee51"
+leaf meta 42 "getMinutes"
+leaf meta 43 "clo-7af953b6c7771be9"
+leaf meta 44 "getSeconds"
+leaf meta 45 "clo-8a93e8dc2bb4ad89"
+leaf meta 46 "getTimezoneOffset"
+leaf meta 47 "clo-d8b2424477f606c4"
+leaf meta 48 "toGMTString"
+leaf meta 49 "clo-f3da662c2ff5b710"
+leaf meta 50 "toInstant"
+leaf meta 51 "clo-11c5c321f5085aea"
+leaf meta 52 "setTime"
+leaf meta 53 "java.util.Date/-immutable"
+leaf meta 54 "setYear"
+leaf meta 55 "setMonth"
+leaf meta 56 "setDate"
+leaf meta 57 "setHours"
+leaf meta 58 "setMinutes"
+leaf meta 59 "setSeconds"
+leaf meta 60 "vs.core/rt-kvmap-own"
+leaf meta 61 "vs.interop/register-class!"
+inline java.util.Date/-compare
+inline java.util.Date/-date
+inline java.util.Date/-hash
+inline java.util.Date/-local-fields
+inline java.util.Date/-local-millis
+inline java.util.Date/-millis-of
+inline java.util.TimeZone/-offset-at
+inline java.util.TimeZone/-pad
+inline java.util.TimeZone/-utc-of-local
+inline java.util.TimeZone/getDefault
+inline vs.interop/throw!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

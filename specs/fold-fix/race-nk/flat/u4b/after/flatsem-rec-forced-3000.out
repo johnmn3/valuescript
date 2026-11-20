@@ -1,0 +1,9 @@
+A1 3000 a chm=-782/-723/968/17 ññèw e l=-962/-1642/840/23
+A2 3000 ("tujjçoc wvvofj" "mjqu-wcmrmdèkkji-Ö" "eet-ñdofeqs uuédc") -2060897725
+A3 60000 A4 [-974 -944 -956 -981 -990 -976] A5 3000
+A6 [#flatsem_rec.Stats{:mn -974, :sm 1281, :mx 896, :ct 26} nil :d :d]
+A7 3000 ["tujjçoc wvvofj" -974 1281 896 26] -840186797 A8 999
+B true true -2060897725 3000 (["tujjçoc wvvofj" #flatsem_rec.Stats{:mn -974, :sm 1281, :mx 896, :ct 26}] ["mjqu-wcmrmdèkkji-Ö" #flatsem_rec.Stats{:mn -944, :sm -2743, :mx 840, :ct 22}])
+C true true
+D #flatsem_rec.Stats{:mn -974, :sm 1281, :mx 896, :ct 26} flatsem-rec.Stats true true true 727088330 ([:mn -974] [:sm 1281] [:mx 896] [:ct 26]) (:mn :sm :mx :ct) #flatsem_rec.Stats{:mn 0, :sm 1281, :mx 896, :ct 26} {:mn -974, :sm 1281, :mx 896, :ct 26} 1281 26
+E -272535658 212906 (#flatsem_rec.Stats{:mn -974, :sm 1281, :mx 896, :ct 26} #flatsem_rec.Stats{:mn -944, :sm -2743, :mx 840, :ct 22})

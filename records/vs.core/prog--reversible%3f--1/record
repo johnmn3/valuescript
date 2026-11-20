@@ -1,10 +1,17 @@
 vs-record 1
 name vs.core/prog--reversible?--1
 source src/vs/core.vs
+<<<<<<< HEAD
 span sha256:856f3a67009c2668611e65c55b7a3a317c8fd1841856cb0e3460346f76e3b99a 101
 module fn fn.wasm sha256:91b990cfd2ae904ee9881faf545874f4438ded9e5d375b08ae00f4b55a285057 1425 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/prog-h-tuple?"
+=======
+span sha256:0f04b3c688c112c5952b01e1ec44aad27229b831be1b0d686f77f412bc69dfed 167
+module fn fn.wasm sha256:360bbec85f51c044825adb6b9ed3906de11c2063ab76a48712c7404e8ec54df7 1343 kind=1
+leaf fn 0 "clojure.lang.Reversible"
+leaf fn 1 "vs.core/prog-h-implements?"
+>>>>>>> origin/main
 leaf fn 2 "vs.core/rt-kvec?"
 leaf fn 3 "vs.core/rt-vecform?"
 leaf fn 4 "vs.core/rt-acc?"
@@ -15,4 +22,8 @@ leaf fn 8 "vs.core/rt-map?"
 leaf fn 9 "vs.core/rt-sorted?"
 inline vs.core/prog-h-pred-uvec?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+<<<<<<< HEAD
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

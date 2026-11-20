@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-eq-arm-scan
 source src/vs/jit_wasm.vs
 span sha256:292db6a2f5423b4538dbe84bf1683d89d139361a7a56116a4ea8bba7239a3590 3812
-module fn fn.wasm sha256:14786bd1288e3944e5dc4e850d73cdeaffb5231be98ff3a345e8db783ce62438 7313 kind=1
+module fn fn.wasm sha256:3b2e4c527bd46b5002bd05a2993208dfcf511695660e0ddc62fc8535385dad71 7803 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "bindings"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -53,4 +53,4 @@ inline vs.jit-wasm/set-item
 inline vs.jit-wasm/vec-item
 inline vs.jit-wasm/w5-eq-arm-callee?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

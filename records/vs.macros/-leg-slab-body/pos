@@ -1,39 +1,39 @@
 == fn
 vs-pos 1 relative
-369 2 2 11 2 44
-378 2 2 3 20 50
-380 2 3 12 3 24 vs.macros/-sym
-396 2 2 3 20 50
-398 2 4 13 4 63
-415 2 2 3 20 50
-417 2 5 14 12 38
-422 2 6 25 6 32 vs.macros/-acc0
-429 2 5 14 12 38
-450 2 7 20 7 27
-483 2 -9 11 -9 44
-485 2 -5 17 -5 35 vs.macros/-leg-align
-491 2 11 44 11 81
-542 2 -6 9 -4 141
-600 2 11 44 11 81
-607 2 10 36 11 82 vs.macros/-list4
-1093 2 9 25 11 83 vs.macros/-acc-push
-1106 2 -9 11 -9 44
-1129 2 12 18 12 36 vs.macros/-acc-push
-1148 2 -9 11 -9 44
-1149 2 5 14 12 38
-1150 2 2 3 20 50
-1152 2 13 35 13 47 vs.macros/-sym
-1168 2 13 28 19 73 vs.macros/-acc2
-1170 2 15 61 16 91
-1187 2 15 54 19 70 vs.macros/-acc5
-1189 2 17 67 18 85
-1203 2 17 61 18 86 vs.macros/-sym
-1218 2 15 54 19 70 vs.macros/-acc5
-1274 2 15 42 19 71 vs.macros/-make-list
-1668 2 14 35 19 72 vs.macros/-vec2
-2089 2 13 28 19 73 vs.macros/-acc2
-2116 2 13 17 20 48 vs.macros/-acc-into
-2118 2 -4 46 -4 81 vs.macros/-make-vector
-2510 2 13 17 20 48 vs.macros/-acc-into
-2694 2 13 5 20 49 vs.macros/-make-list
-3088 0 0 0 0 0
+365 2 2 13 2 46
+374 2 2 3 12 50
+376 2 3 13 3 25 vs.macros/-sym
+392 2 2 3 12 50
+394 2 4 13 4 63
+411 2 2 3 12 50
+413 2 5 14 8 38
+420 2 5 29 5 36 vs.macros/-acc0
+427 2 5 14 8 38
+457 2 6 20 6 27
+496 2 -4 59 -4 74
+498 2 7 25 7 32
+510 2 -4 59 -4 74
+512 2 7 65 7 102
+516 2 7 86 7 101
+527 2 7 65 7 102
+534 2 7 48 7 103 vs.macros/-list4
+973 2 7 33 7 104 vs.macros/-acc-push
+986 2 -4 59 -4 74
+1018 2 8 18 8 36 vs.macros/-acc-push
+1037 2 -4 59 -4 74
+1038 2 5 14 8 38
+1039 2 2 3 12 50
+1041 2 9 35 9 47 vs.macros/-sym
+1057 2 -4 26 -4 45 vs.macros/-acc2
+1059 2 -3 66 -3 84 vs.macros/-make-vector
+1076 2 10 45 11 60 vs.macros/-list4
+1078 2 10 110 10 134
+1092 2 -6 17 -6 36 vs.macros/-sym
+1107 2 10 45 11 60 vs.macros/-list4
+1546 2 10 35 11 61 vs.macros/-vec2
+1967 2 -4 26 -4 45 vs.macros/-acc2
+1994 2 9 17 12 48 vs.macros/-acc-into
+1996 2 12 28 12 47 vs.macros/-make-vector
+2388 2 9 17 12 48 vs.macros/-acc-into
+2572 2 9 5 12 49 vs.macros/-make-list
+2966 0 0 0 0 0

@@ -1,0 +1,13 @@
+== fn
+vs-pos 1 relative
+393 2 23 12 23 56
+407 2 23 3 27 80
+409 2 24 5 27 79
+415 2 25 70 25 80
+430 2 25 46 25 81 eve.deftype-proto.vocab/parse-protocol-impls
+1548 2 25 11 25 82 eve.types/host-type
+1615 2 26 11 26 52
+1629 2 27 52 27 77
+1656 2 27 11 27 78 eve.deftype.registry/registration-form
+1853 2 24 5 27 79
+1860 0 0 0 0 0

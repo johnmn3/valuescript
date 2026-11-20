@@ -1,0 +1,8 @@
+vs-record 1
+name clo-bfb93e4af089e139
+source vendor/eve/src/eve/set.cljc
+span sha256:8a774ce8e09a6d19b2308becdb3806ba85d32ef7d310b0e1e28b75768bcd6ea9 9830
+order 1011158
+module clo-bfb93e4af089e139 clo-bfb93e4af089e139.wasm sha256:df576c0023071fe3d8759eb6c02cbd63c3bf199dae16c10a90858c0f38d1b3d8 325 kind=1 cid=clo-bfb93e4af089e139 capc=0 argc=1 arity=65
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

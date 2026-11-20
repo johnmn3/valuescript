@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-numkind
 source src/vs/core.vs
 span sha256:464376a2d7fc0fc41cd14cf7ccc676d2702bb535377f2026954760d262d2e31b 2122
-module fn fn.wasm sha256:1efa22b5b01d9474fee8e4c553f10b922c6de8482144a1b005a4569cb9374c3c 11442 kind=1
+module fn fn.wasm sha256:f9ac4377ca0c2c31f01438b3c3eba3afde131f7bc6605c2bbc3c41d1faad5901 10902 kind=1
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/rt-ssub"
 leaf fn 2 "vs.core/rt-first-char"
@@ -14,4 +14,4 @@ inline vs.core/prog-h-edn-digval
 inline vs.core/prog-h-edn-run
 inline vs.core/prog-h-edn-tb
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

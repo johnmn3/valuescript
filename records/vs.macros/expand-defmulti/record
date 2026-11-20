@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/expand-defmulti
 source src/vs/macros.vs
 span sha256:65307e674180b93f38706993046c54d778037c6b013669824511c8d7e7f16111 2007
-module fn fn.wasm sha256:ec90f674c89a8796eeb288ffadef198b5c5fabf186fe670212959a68179a7b6c 5350 kind=1
+module fn fn.wasm sha256:fe361df06360ea205761cccd8d8f7ec04bc1edbc0ea5fee2b84652c40c2b0f83 5347 kind=1
 leaf fn 0 "--vs-dispatch"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
@@ -33,4 +33,4 @@ inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-vec3
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6b1f181abbe7b849eaf99a9a2897fd14f5aff51e489bc0183d666dc36cc209ac
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

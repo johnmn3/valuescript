@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat-io/__form1
+source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
+span sha256:f00d40d0fa840ff61c1a5f255cdb532c85477cbbbd80b39d9ad9c4903ec0865a 41
+module meta meta.wasm sha256:4cddace5da0785ed17635df70c6c613c3cd6cc31d59b02f77662203305f9c2f0 418 kind=0
+leaf meta 0 "*warn-on-reflection*"
+leaf meta 1 "vs.core/rt-var-of-root"
+leaf meta 2 "var-set"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,29 +1,12 @@
 == fn
 vs-pos 1 relative
-325 2 -39 81 -39 92
-353 2 -9 7 -9 60
-404 2 -8 7 -8 60
-405 2 -39 81 -39 92
-407 2 -39 64 -39 114
+325 2 1 31 1 44
+353 2 -2 58 -2 78 vs.jit.runtime-abi/frame-hold-legs
+390 2 -2 32 -2 45
+395 2 -2 46 -2 57
+402 2 -2 58 -2 78 vs.jit.runtime-abi/frame-hold-legs
+405 2 1 31 1 44
 415 2 1 28 1 57
-416 2 -23 41 -23 47 vs.jit.runtime-abi/ra-h
-420 2 -29 41 -29 47 vs.jit.runtime-abi/ra-h
-426 2 -29 48 -29 55 vs.jit.runtime-abi/wh-n2
-428 2 -24 41 -24 47 vs.jit.runtime-abi/ra-h
-430 2 -24 48 -24 54 vs.jit.runtime-abi/ra-E
-437 2 -24 41 -24 47 vs.jit.runtime-abi/ra-h
-438 2 -29 48 -29 55 vs.jit.runtime-abi/wh-n2
-444 2 -25 48 -25 55
-449 2 -25 41 -25 47 vs.jit.runtime-abi/ra-u
-456 2 -26 48 -26 55
-468 2 -26 41 -26 47 vs.jit.runtime-abi/ra-u
-469 2 -27 48 -27 55
-481 2 -27 41 -27 47 vs.jit.runtime-abi/ra-u
-486 2 -28 48 -28 55
-494 2 -28 41 -28 47 vs.jit.runtime-abi/ra-u
-495 2 -29 48 -29 55 vs.jit.runtime-abi/wh-n2
-497 2 -29 41 -29 47 vs.jit.runtime-abi/ra-h
-498 2 1 45 1 56
-506 2 -38 50 -38 61 vs.jit.runtime-abi/ra-memory
-507 2 1 28 1 57
+416 2 1 45 1 56
+506 2 1 28 1 57
 508 0 0 0 0 0

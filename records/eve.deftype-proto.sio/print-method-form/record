@@ -1,0 +1,40 @@
+vs-record 1
+name eve.deftype-proto.sio/print-method-form
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:62af2c99c829c7f49ed7d8e6f2103d74ecbc832d61d271e71bdc6d215d8e2751 586
+module meta meta.wasm sha256:dec2ed82aa1b380922764f1d7ac0552ea1eba46a7879f70c3709a8c4a746f5d8 835 kind=0
+module fn fn.wasm sha256:ce114e18832f104f0dc126598cc1d9edbdd0ae50baa2319d9599e47a736c01e4 913 kind=1 arity=66
+leaf meta 0 "eve.deftype-proto.sio/print-method-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.sio"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01print-method-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "(defmethod print-method T ...) through print-fn, a (fn [this writer opts])."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01type-name"
+leaf meta 12 "\x01print-fn"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "x"
+leaf fn 1 "gensym"
+leaf fn 2 "w"
+leaf fn 3 "\x01do"
+leaf fn 4 "list"
+leaf fn 5 "\x01clojure.core\x00defmethod"
+leaf fn 6 "\x01eve.deftype-proto.sio\x00print-method"
+leaf fn 7 "vector"
+leaf fn 8 "lookup-value"
+leaf fn 9 "concat"
+leaf fn 10 "seq"
+leaf fn 11 "apply"
+leaf fn 12 "\x01print-dup"
+leaf fn 13 "resolve"
+leaf fn 14 "\x01defmethod"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

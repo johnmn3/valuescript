@@ -1,0 +1,16 @@
+vs-record 1
+name clojure.lang.ASeq/__form4
+source src/clojure/lang/ASeq.vs
+span sha256:f43ecd7f43ab5b2933c745e3014ce02d038e12c535c0d7765a038d533cfc55e7 103
+module meta meta.wasm sha256:30a9cac26dcbf2743c7c7963cbba81574cf9e72192e5184c285c49ffa2866c0c 607 kind=0
+leaf meta 0 "clojure.lang.LazySeq"
+leaf meta 1 "\x02:methods"
+leaf meta 2 "clojure.lang.ASeq/seq-methods"
+leaf meta 3 "lookup-value"
+leaf meta 4 "isRealized"
+leaf meta 5 "clo-66d4407855536914"
+leaf meta 6 "assoc"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "vs.interop/register-class!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,21 @@
+vs-record 1
+name eve.thread-host/capture-frame
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:9447046121eba3dc485a8543e925aaa5544ac1bdd2f6bde5158da5ef83854662 45
+module meta meta.wasm sha256:ef5307345af66f738e1ab00566c7089a0415ab3682c3f073512b7c8454468241 638 kind=0
+module fn fn.wasm sha256:43498eba440a16d010c657eacb9e75c9055e1690805dd6b76341348173a03eae 348 kind=1 arity=64
+leaf meta 0 "eve.thread-host/capture-frame"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread-host"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01capture-frame"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "list"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "get-thread-bindings"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

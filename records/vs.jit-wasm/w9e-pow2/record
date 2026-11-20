@@ -2,6 +2,6 @@ vs-record 1
 name vs.jit-wasm/w9e-pow2
 source src/vs/jit_wasm.vs
 span sha256:8ce25590465f966e2494e660837955da2c08842a427e23ba0346919d34e83430 181
-module fn fn.wasm sha256:1e4c941235aa9c1abbfe1249cfa51a13d30430285cd6a4f449d077daa2b6f52a 644 kind=1
+module fn fn.wasm sha256:e6583a2fd824361f1b4407db8c6972beb6622c5b55d2f0dd7f6c659f885d8a7c 644 kind=1
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

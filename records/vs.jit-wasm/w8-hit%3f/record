@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w8-hit?
 source src/vs/jit_wasm.vs
 span sha256:26e34b685b615300cb845476fabf8ba1519077de72e45fa20e32de7b6eb533ac 1981
-module fn fn.wasm sha256:0ff043aeb8f1fde285aaca44b2a88a64ea6a13436db862b57a2284960a171640 3322 kind=1
+module fn fn.wasm sha256:864e8c8612082a6e551aa6959102479265cc1b906742662e5940554299ba77ab 3322 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "fn"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -24,4 +24,4 @@ inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-type-key
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

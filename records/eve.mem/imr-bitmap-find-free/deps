@@ -1,0 +1,13 @@
+clojure.core/merge
+eve.mem/-load-i32
+eve.mem/bitmap-bits-in-region
+eve.mem/scan-free
+list
+vs.core/num-add
+vs.core/num-min
+vs.core/num-mul
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

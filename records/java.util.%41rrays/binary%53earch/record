@@ -1,0 +1,37 @@
+vs-record 1
+name java.util.Arrays/binarySearch
+source src/java/util/Arrays.vs
+span sha256:5da395e84d1573f9f14a70fda7657af31af54c0983c132a1d87588987fe54899 593
+order 1007108
+module fn fn.wasm sha256:7efe7e8b0351d5d7c8c383476d1271ffcecacd5682c4340312427fe0e32c0c44 401 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:9f8d0d346f436dda4f7fe13c2e4d0cb21b1523bac3261d01e1c9385593963442 385 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:62c8a630cc1e416f8582d7944020b092e54a5faeef2c2d8bd18eed595ee100b1 384 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:7a8d291791662dcbc93e33cf62bc6031ad578f0e9ee0a361fc7437be8a43ace9 2084 kind=1 arity=69
+leaf fn 0 "count"
+leaf fn 1 "java.util.Arrays/binarySearch"
+leaf fn.1 0 "count"
+leaf fn.1 1 "java.util.Arrays/binarySearch"
+leaf fn.2 0 "java.util.Arrays/binarySearch"
+leaf fn.3 0 "count"
+leaf fn.3 1 "fromIndex("
+leaf fn.3 2 ") > toIndex("
+leaf fn.3 3 ")"
+leaf fn.3 4 "str"
+leaf fn.3 5 "\x02:vs-type"
+leaf fn.3 6 "java.lang.IllegalArgumentException"
+leaf fn.3 7 "\x02:message"
+leaf fn.3 8 "\x02:cause"
+leaf fn.3 9 "vs.core/rt-kvmap-own"
+leaf fn.3 10 "throw-error"
+leaf fn.3 11 "Array index out of range: "
+leaf fn.3 12 "java.lang.ArrayIndexOutOfBoundsException"
+leaf fn.3 13 "vec"
+leaf fn.3 14 "quot"
+leaf fn.3 15 "nth"
+leaf fn.3 16 "compare"
+leaf fn.3 17 "fn?"
+leaf fn.3 18 "true?"
+leaf fn.3 19 "false?"
+leaf fn.3 20 "vs.interop/invoke"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

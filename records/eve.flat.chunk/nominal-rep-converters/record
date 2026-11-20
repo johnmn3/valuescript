@@ -1,0 +1,25 @@
+vs-record 1
+name eve.flat.chunk/nominal-rep-converters
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:b49da94e0c1273bd6a4c8160f1543e95147f5d4a1d8698ff76673d22cd80bbed 52
+module value value.wasm sha256:990940838b3e78ca200d5cda7c19fc8062b8a2ece99e548253bff2ddf8ce7acb 621 kind=2
+module meta meta.wasm sha256:b88e787e21809b6723b988e934a05ab9a1873a5a605a2ce8fdbd7ecabc48e488 722 kind=0
+leaf value 0 "eve.flat.chunk/nominal-rep-converters"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-3aa1a7bb4aa5b3bc"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.chunk/nominal-rep-converters"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nominal-rep-converters"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

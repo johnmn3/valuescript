@@ -5,4 +5,8 @@ span sha256:af3609c6f8af252ef738c910d9fe0943e77d4e0caffb0626cabb809b158011c2 67
 module fn fn.wasm sha256:2bed90308194baade74d7bbce342b85ed0ba406ee3075d29b20e4edfbb0a523b 453 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-lang?"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+<<<<<<< HEAD
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

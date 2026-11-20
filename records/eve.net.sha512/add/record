@@ -1,0 +1,27 @@
+vs-record 1
+name eve.net.sha512/add
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
+span sha256:62b3f323caf6c6f3789714ecee95932e766bbaeaeb1a27cd0a8abc5b3d586bf4 36
+module meta meta.wasm sha256:906b77629a86ac9f5999b65a2289f24295f4e22bbe5c6f6a74f14bd02f505c08 710 kind=0
+module fn fn.wasm sha256:2fff6b26b48fd2b0f23fc034c057af2e51ab7f9ff0febd9930cdb278b3730856 383 kind=1 arity=65 rest=1
+leaf meta 0 "eve.net.sha512/add"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.sha512"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01add"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01&"
+leaf meta 10 "\x01xs"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.u64/add"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "reduce"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

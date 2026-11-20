@@ -2,18 +2,23 @@ vs-record 1
 name vs.core/prog-h-rec-text
 source src/vs/core.vs
 span sha256:b97c0698681288c234b7b09a1a9671588cc9c8746a9ece31bfe4b23c1a120f7f 424
-module fn fn.wasm sha256:fe836dfc9b9f962d301d8111dcff48609a2c5c1a15fc0aa3f2b4201aff60933a 898 kind=1
+module fn fn.wasm sha256:d1c23dd02e4df75c77389d7c35db73399d14aa86c9ff72dfaf72ae881ca025dc 4366 kind=1
 leaf fn 0 "vs.core/prog-h-rec-entries"
 leaf fn 1 ""
 leaf fn 2 "vs.core/rt-vec-in?"
-leaf fn 3 "vs.core/-c2-nth2"
-leaf fn 4 ", "
-leaf fn 5 "vs.core/rt-scat"
-leaf fn 6 "vs.core/vs-pr-str"
-leaf fn 7 " "
-leaf fn 8 "#"
-leaf fn 9 "vs.core/prog-h-rec-class"
-leaf fn 10 "{"
-leaf fn 11 "}"
-layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/vector-nth2"
+leaf fn 5 "js-array?"
+leaf fn 6 "vs.core/coll-nth-total"
+leaf fn 7 "vs.core/lazy-nth"
+leaf fn 8 ", "
+leaf fn 9 "vs.core/rt-scat"
+leaf fn 10 "vs.core/vs-pr-str"
+leaf fn 11 " "
+leaf fn 12 "#"
+leaf fn 13 "vs.core/prog-h-rec-class"
+leaf fn 14 "{"
+leaf fn 15 "}"
+inline vs.core/-c2-nth2
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

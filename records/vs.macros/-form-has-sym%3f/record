@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-form-has-sym?
 source src/vs/macros.vs
 span sha256:c2540c7bc1b3d61da35554ed87115fceea782cd713cb17283566b6dfdda77ccb 392
-module fn fn.wasm sha256:e1e5ec25700744870cd6dd7493440e2c68c89c3e2690d532850848b54c16141b 1451 kind=1
+module fn fn.wasm sha256:5e8e868815d594a6428d7275a02d055b185103da0e20cfd4ee7e160548a28e72 1451 kind=1
 leaf fn 0 "vs.macros/-last-segment"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.form-runtime/isList"
@@ -12,4 +12,4 @@ leaf fn 5 "vs.macros/-fnth"
 leaf fn 6 "vs.macros/-form-has-sym?"
 inline vs.macros/-val-eq
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6b1f181abbe7b849eaf99a9a2897fd14f5aff51e489bc0183d666dc36cc209ac
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

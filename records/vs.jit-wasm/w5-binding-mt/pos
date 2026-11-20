@@ -1,6 +1,17 @@
 == fn
 vs-pos 1 relative
-325 2 2 3 2 46
-329 2 2 26 2 45
-340 2 2 3 2 46
-347 0 0 0 0 0
+327 2 2 26 2 45
+338 2 2 3 2 46 vs.jit-wasm/w5-demote-type
+440 2 -38 56 -38 76 vs.jit-wasm/interop-arg
+531 2 2 3 2 46 vs.jit-wasm/w5-demote-type
+700 2 -103 5 -32 17 cond
+712 2 2 3 2 46 vs.jit-wasm/w5-demote-type
+737 2 -70 9 -70 102
+742 2 2 3 2 46 vs.jit-wasm/w5-demote-type
+770 2 -27 46 -27 71 vs.jit-wasm/-vnth
+776 2 2 3 2 46 vs.jit-wasm/w5-demote-type
+900 2 -27 79 -27 86
+912 2 2 3 2 46 vs.jit-wasm/w5-demote-type
+919 2 -46 72 -46 89 vs.jit-wasm/set-item
+926 2 2 3 2 46 vs.jit-wasm/w5-demote-type
+931 0 0 0 0 0

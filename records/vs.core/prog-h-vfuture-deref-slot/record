@@ -2,28 +2,32 @@ vs-record 1
 name vs.core/prog-h-vfuture-deref-slot
 source src/vs/core.vs
 span sha256:5445325ddaad993ac5e6fe561ccc48a779b2d9cc7f91aecf0568178db2b7779c 1905
-module fn fn.wasm sha256:382736696f78e4536565e089c8ba1fd59ce0b86635873dd379e457402cad54be 2068 kind=1
-leaf fn 0 "vs.core/prog-h-vfuture-status"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/prog-h-vfuture-read"
-leaf fn 3 "vs.core/prog-h-vfuture-slot-poll"
-leaf fn 4 "vs.core/prog-h-vfuture-slot-result"
-leaf fn 5 "vs.core/prog-h-vfuture-slot-claim"
-leaf fn 6 "\x02:cell"
-leaf fn 7 "vs.core/rt-nil"
-leaf fn 8 "vs.core/-c2-get3"
-leaf fn 9 "vs.core/rt-atom-write!"
-leaf fn 10 "java.util.concurrent.ExecutionException"
-leaf fn 11 "vs.core/prog-h-exc-tostring"
-leaf fn 12 "vs.core/prog-h-throwable"
-leaf fn 13 "\x02:cause"
-leaf fn 14 "vs.core/rt-passoc"
-leaf fn 15 "throw-error"
-leaf fn 16 "java.util.concurrent.CancellationException"
-leaf fn 17 "future was cancelled"
-leaf fn 18 "vs.core/prog-h-vfuture-slot-await"
+module fn fn.wasm sha256:f18c87ae47f5cdafb57afedb9032c2c1d8d0121e628f111d0dbbe7ce2a5104f9 2535 kind=1
+leaf fn 0 "\x02:cell"
+leaf fn 1 "vs.core/rt-nil"
+leaf fn 2 "vs.core/-c2-get3"
+leaf fn 3 "vs.core/rt-atom-peek"
+leaf fn 4 "vs.core/rt-seqat"
+leaf fn 5 "values-equal"
+leaf fn 6 "java.util.concurrent.ExecutionException"
+leaf fn 7 "vs.core/prog-h-exc-tostring"
+leaf fn 8 "vs.core/prog-h-throwable"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-passoc"
+leaf fn 11 "throw-error"
+leaf fn 12 "java.util.concurrent.CancellationException"
+leaf fn 13 "future was cancelled"
+leaf fn 14 "java.lang.IllegalStateException"
+leaf fn 15 "deref: the future is still pending"
+leaf fn 16 "vs.core/prog-h-vfuture-slot-poll"
+leaf fn 17 "vs.core/prog-h-vfuture-slot-result"
+leaf fn 18 "vs.core/prog-h-vfuture-slot-claim"
+leaf fn 19 "vs.core/rt-atom-write!"
+leaf fn 20 "vs.core/prog-h-vfuture-slot-await"
 inline vs.core/prog-h-future-execution-exception
 inline vs.core/prog-h-slot-settled?
 inline vs.core/prog-h-vfuture-cell
+inline vs.core/prog-h-vfuture-read
+inline vs.core/prog-h-vfuture-status
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

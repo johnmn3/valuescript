@@ -1,0 +1,27 @@
+vs-record 1
+name java.util.TimeZone/-in-dst?
+source src/java/util/TimeZone.vs
+span sha256:f5b5ed3847e2c0c173b91e73d55dc80d75aeba046a7eb946ddf2ac1d38628363 1138
+order 1006699
+module fn fn.wasm sha256:c52ba8af47c10de5316c056b1ba0e22a0c79e95629d81e283c37bcbff2eda86b 16903 kind=1 arity=66
+leaf fn 0 "\x02:rule"
+leaf fn 1 "get"
+leaf fn 2 "\x02:raw"
+leaf fn 3 "\x02:dst"
+leaf fn 4 "quot"
+leaf fn 5 "values-equal"
+leaf fn 6 "number-negative?"
+leaf fn 7 "first"
+leaf fn 8 "\x02:us"
+leaf fn 9 "java.util.TimeZone/-us-window"
+leaf fn 10 "java.util.TimeZone/-hour"
+leaf fn 11 "lookup-value"
+leaf fn 12 "second"
+leaf fn 13 "greater-or-equal"
+leaf fn 14 "less-than"
+leaf fn 15 "vs.core/rt-drop-own"
+leaf fn 16 "\x02:eu"
+leaf fn 17 "mod"
+leaf fn 18 "\x02:au"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

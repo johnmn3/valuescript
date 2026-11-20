@@ -1,0 +1,15 @@
+clojure.core/merge
+eve.region/lock-wait-word
+ex-info
+list
+mmap/wait-i32
+vs.core/num-gt
+vs.core/num-inc
+vs.core/prog-h-def-meta!
+vs.core/rt-dbl-bits
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+vs.macros/defn-core
+vs.mmap/flock!

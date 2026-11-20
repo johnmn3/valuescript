@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-proto-class-key
 source src/vs/core.vs
 span sha256:766a79e34c2a5e8368c596df9b5c311c5d3b4a466a5cd6dd98ce2c1a8660ef04 1463
-module fn fn.wasm sha256:a86aa9abf636c7bf5d878cd3fa9d56262f93ca81831e2337ad1862dc40a918e2 5405 kind=1
+module fn fn.wasm sha256:780faf5f08c81763935dca39f756eda2165c665214d8d821483812e355d80025 5405 kind=1
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/rt-ssub"
 leaf fn 2 "."
@@ -64,4 +64,4 @@ leaf fn 57 "Pattern"
 leaf fn 58 "regexp"
 leaf fn 59 "clojure.string/lower-case"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

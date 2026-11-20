@@ -1,0 +1,36 @@
+vs-record 1
+name java.util.Collections/enumeration
+source src/java/util/Collections.vs
+span sha256:939a182f8a2680965225cac145b238cfd4d1e5ff5d348aa5cf87cc718f925ef6 47
+order 1007364
+module fn fn.wasm sha256:4f35b466a5c66ae7ab3a8339c60d0e55c2873636ebee4786f07e6eba6aa3f177 2359 kind=1 arity=65
+leaf fn 0 "map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "get"
+leaf fn 3 "string?"
+leaf fn 4 "vs.interop/class-name-of"
+leaf fn 5 "#"
+leaf fn 6 "toArray"
+leaf fn 7 "str"
+leaf fn 8 "vs.interop/-methods"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "contains?"
+leaf fn 12 "vs.interop/find-method*"
+leaf fn 13 "vs.core/rt-win-open"
+leaf fn 14 "vs.core/rt-win-q1"
+leaf fn 15 "vs.core/rt-win-q2"
+leaf fn 16 "assoc"
+leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 18 "vs.interop/invoke"
+leaf fn 19 "vec"
+leaf fn 20 "entrySet"
+leaf fn 21 "vector?"
+leaf fn 22 "seq"
+leaf fn 23 "\x02:items"
+leaf fn 24 "\x02:pos"
+leaf fn 25 "atom"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "java.util.Enumeration"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

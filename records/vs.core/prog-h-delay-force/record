@@ -1,21 +1,17 @@
 vs-record 1
 name vs.core/prog-h-delay-force
 source src/vs/core.vs
-span sha256:44548b189b2c6938269495004d9b6114aebf03e137ccb9c62a781136b8274214 483
-module fn fn.wasm sha256:539f861d427c355cd41736fe6b8197c22892865fed86aa7e8137b8c8f633f6f5 1227 kind=1
+span sha256:fabb95c5adc79859cc3f87431654061aac8c888ece5353992910b7a0dab647c7 431
+module fn fn.wasm sha256:318a26aece402aba967c682802cb9ae931a5a55c2c5072318d45e0d5e732e1db 954 kind=1
 leaf fn 0 "\x02:cell"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
-leaf fn 3 "vs.core/-atom?"
-leaf fn 4 "vs.core/-volatile?"
-leaf fn 5 "js/kr.runtime_deref"
-leaf fn 6 "vs.core/rt-atom-peek"
-leaf fn 7 "vs.core/rt-seqat"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.core/rt-rethrow"
-leaf fn 10 "vs.core/rt-try0"
-leaf fn 11 "vs.core/rt-thrown?"
-leaf fn 12 "vs.core/rt-atom-write!"
-inline vs.core/-atom-or-volatile?
+leaf fn 3 "vs.core/rt-atom-peek"
+leaf fn 4 "vs.core/rt-seqat"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/rt-rethrow"
+leaf fn 7 "vs.core/rt-try0"
+leaf fn 8 "vs.core/rt-thrown?"
+leaf fn 9 "vs.core/rt-atom-write!"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

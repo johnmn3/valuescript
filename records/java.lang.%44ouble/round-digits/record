@@ -1,0 +1,23 @@
+vs-record 1
+name java.lang.Double/round-digits
+source src/java/lang/Double.vs
+span sha256:21a5827ccaf280ae8f893df33e8847afd593643de3dffafd6bfe60134ff77d6f 622
+order 1007035
+module fn fn.wasm sha256:481e1801bedcd68f48680b5f5ec1638b7d704745b9e44b42816ba51338c7cfad 1408 kind=1 arity=66
+leaf fn 0 "clo-bec2c73010215b89"
+leaf fn 1 "int"
+leaf fn 2 "lookup-value"
+leaf fn 3 "mapv"
+leaf fn 4 "count"
+leaf fn 5 "repeat"
+leaf fn 6 "concat"
+leaf fn 7 "take"
+leaf fn 8 "vec"
+leaf fn 9 "less-than"
+leaf fn 10 "nth"
+leaf fn 11 "greater-or-equal"
+leaf fn 12 "cons"
+leaf fn 13 "assoc"
+leaf fn 14 "java.lang.Double/digits-str"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

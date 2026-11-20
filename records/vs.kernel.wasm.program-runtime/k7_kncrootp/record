@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/k7_kncrootp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:7b9ace1f0d500a4cb9b2b490fa23c85fa4c43744782475b8029014b1f4bb7fe9 1379
-module kbody k1.body sha256:4a6aec8fa14929de2aaf16b1ce69a617b33885cf265629e061acd5d9a6c8dc2a 144 mode=k1
+module kbody k1.body sha256:babeefcae14201e51b50835cdb3d902b9ea58e315ca99caae6820c5a634f2331 144 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

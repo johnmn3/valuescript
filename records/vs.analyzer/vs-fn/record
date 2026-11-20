@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/vs-fn
 source src/vs/analyzer.vs
 span sha256:77e74f21a4c2e7fcb0c03c74382d4f8cf48dfc1cb29590bc7976cfaf2c075ff0 1575
-module fn fn.wasm sha256:448a8ab124f1f51684913e89a736dfa5fa2aa7430e74799d89e881facf22413b 2003 kind=1
+order 40
+module fn fn.wasm sha256:2ac59b41ec7c5192b059110eb3b952d4303b1f4ad41b53c575ff83e9b7093ac1 2003 kind=1
 leaf fn 0 "vs.analyzer/def-init-fn"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -21,4 +22,4 @@ leaf fn 14 "vs.analyzer/named-dispatch-fn?"
 leaf fn 15 "vs.analyzer/named-dispatch-form"
 leaf fn 16 "vs.analyzer/vs-fn-core"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

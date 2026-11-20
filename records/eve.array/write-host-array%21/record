@@ -1,0 +1,67 @@
+vs-record 1
+name eve.array/write-host-array!
+source vendor/eve/src/eve/array.cljc
+span sha256:bc376d5f110dc7112df5fe6a35f398e82c0bf0652cd4450fa36a8e3cd897f478 676
+module meta meta.wasm sha256:5ca0e16829f359d956ff8fcaee1f6a3593f5bf8e8022d435e7ab6dd2b6434c0b 987 kind=0
+module fn fn.wasm sha256:0679fc40fdcd191c57576cae9ef9c54db74ff317d00b087acf15d44567d2fcf7 503 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:9c1aa14b4b43819c432099498cbd1c2627b8e88ff01f0b65cc1bdfba5f973c23 5370 kind=1 arity=67
+leaf meta 0 "eve.array/write-host-array!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-host-array!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Host typed array a written as a 0x1D block in sio; answers its slab offset.\x0a   subtype, when given, is the block's element subtype (a host array's class\x0a   alone cannot say :uint8 for a byte array, or :uint16, :uint32)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01a"
+leaf meta 13 "\x01subtype"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.array/write-host-array!"
+leaf fn.1 0 "Not a host typed array: "
+leaf fn.1 1 "vs.interop/type-of"
+leaf fn.1 2 "cons"
+leaf fn.1 3 "seq-rest"
+leaf fn.1 4 "vs.interop/java-str"
+leaf fn.1 5 "\x02:eve/illegal-argument"
+leaf fn.1 6 "zipmap"
+leaf fn.1 7 "ex-info"
+leaf fn.1 8 "throw-error"
+leaf fn.1 9 "nth"
+leaf fn.1 10 "alength"
+leaf fn.1 11 "vs.core/num-int"
+leaf fn.1 12 "vs.core/num-equals"
+leaf fn.1 13 "java.lang.IllegalArgumentException"
+leaf fn.1 14 "No matching clause: "
+leaf fn.1 15 "str"
+leaf fn.1 16 "vs.core/prog-h-throwable"
+leaf fn.1 17 "vs.core/num-shl"
+leaf fn.1 18 "vs.core/num-quot"
+leaf fn.1 19 "eve.array/alloc-eve-region"
+leaf fn.1 20 "vs.core/num-pos?"
+leaf fn.1 21 "eve.array/HEADER_SIZE"
+leaf fn.1 22 "lookup-value"
+leaf fn.1 23 "number?"
+leaf fn.1 24 "vs.core/rt-lng-bits"
+leaf fn.1 25 "vs.core/num-band"
+leaf fn.1 26 "vs.core/num-ushr"
+leaf fn.1 27 "vs.core/num-mul"
+leaf fn.1 28 "vs.core/num-add"
+leaf fn.1 29 "mmap/i32"
+leaf fn.1 30 "vs.core/num-lt"
+leaf fn.1 31 "aget"
+leaf fn.1 32 "mmap/u8!"
+leaf fn.1 33 "vs.core/num-inc"
+leaf fn.1 34 "eve.deftype-proto.alloc/-sio-write-bytes!"
+inline eve.array/subtype->elem-size
+inline eve.encoding/array-subtype+bytes
+inline eve.encoding/illegal-argument
+inline eve.slab-io/write-bytes!
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

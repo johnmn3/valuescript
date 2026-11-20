@@ -1,0 +1,23 @@
+vs-record 1
+name eve.deftype-proto.data/TAG_FLOAT32_ARRAY
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:f750ba0a041490e5dcc4f7d7dad3cdd34663e8d66ca8af761c55744833d409d4 49
+module value value.wasm sha256:483bae4b21f602d3838418a62c35f8a916b56a3d12613cdf6cb2f7ff659af6f0 497 kind=2
+module meta meta.wasm sha256:1ddfbc83afbe74e704a4ceca6ac1d17fdeb24d072de4800c4280fb533f3c68b2 726 kind=0
+leaf value 0 "eve.deftype-proto.data/TAG_FLOAT32_ARRAY"
+leaf value 1 "js/Float32Array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/TAG_FLOAT32_ARRAY"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01TAG_FLOAT32_ARRAY"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -6,4 +6,4 @@ module fn fn.wasm sha256:20ef1612433ba3b6c298045d7f0352add35889a3a41b05f1d446b45
 leaf fn 0 "vs.core/vs-seq"
 leaf fn 1 "vs.core/cons-rest"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

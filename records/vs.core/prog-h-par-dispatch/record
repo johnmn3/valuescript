@@ -1,11 +1,9 @@
 vs-record 1
 name vs.core/prog-h-par-dispatch
 source src/vs/core.vs
-span sha256:20a098e0653ddb5b2811857b1fc935f0eeb560e41747afcac9f511c64adf1f3f 3755
-module fn fn.wasm sha256:13008eb44c0253b1c87b3646e7ef2dc2a8912df7d8b169dd572486b242c0b523 1871 kind=1
+span sha256:2f67716921405022c117e4a417e58b633b7272578ebf1a86612119466baa95cf 2214
+module fn fn.wasm sha256:11d933d19c40c1cac6aee8ea173dde83e8d64a96183d30023bd45020a48bed8e 1343 kind=1
 module clo-5416c60e283e3ffa clo-5416c60e283e3ffa.wasm sha256:239f5cd3fdaa9ab92b61112a1c34f89e333bd56ed07914611eb661a18fc497ec 353 kind=1 cid=clo-5416c60e283e3ffa capc=2 argc=0
-module clo-14150aa2a4bb8ca1 clo-14150aa2a4bb8ca1.wasm sha256:7298b74c437668a0e0f11a09935625f61d40ad196a2faea51026da022c940696 389 kind=1 cid=clo-14150aa2a4bb8ca1 capc=2 argc=0
-module clo-099c6e3cb2a8c1c7 clo-099c6e3cb2a8c1c7.wasm sha256:0d5f30590807cd7a1727cec5365e9129c9ba6df5c42b6e2e00a11ac6b09a64ae 459 kind=1 cid=clo-099c6e3cb2a8c1c7 capc=2 argc=1
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/prog--take--2"
 leaf fn 2 "vs.core/prog--vec--1"
@@ -18,18 +16,8 @@ leaf fn 8 "clo-5416c60e283e3ffa"
 leaf fn 9 "vs.core/prog-h-convey"
 leaf fn 10 "vs.core/prog-h-future-spawn"
 leaf fn 11 "vs.core/rt-vconj"
-leaf fn 12 "vs.core/rt-nil"
-leaf fn 13 "vs.core/prog--atom--1"
-leaf fn 14 "clo-14150aa2a4bb8ca1"
-leaf fn 15 "clo-099c6e3cb2a8c1c7"
-leaf fn 16 "try-runtime"
-leaf fn 17 "vs.core/rt-ident?"
-leaf fn 18 "vs.core/deref"
-leaf fn 19 "throw-error"
-leaf fn 20 "vs.core/prog--drop--2"
-leaf fn 21 "vs.core/prog--into"
-leaf clo-14150aa2a4bb8ca1 0 "vs.core/prog--nth--2"
-leaf clo-14150aa2a4bb8ca1 1 "vs.core/prog-h-future-join"
-leaf clo-099c6e3cb2a8c1c7 0 "vs.core/prog--reset!--2"
+leaf fn 12 "vs.core/prog-h-future-join"
+leaf fn 13 "vs.core/prog--drop--2"
+leaf fn 14 "vs.core/prog--into"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

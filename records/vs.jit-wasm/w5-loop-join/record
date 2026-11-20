@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-loop-join
 source src/vs/jit_wasm.vs
 span sha256:d1bdfb025ddb2d88032fdd2b045aaecabccab20b945f86dba6a98498fde7b9f8 476
-module fn fn.wasm sha256:43467e30e364eb57f3e50fefed0d0c7f52bcfec0b7d5f80973e46f0e88f90f4e 4333 kind=1
+module fn fn.wasm sha256:698377d678ddf579536ef2e9cf15ff52eb353d39a7ac70ac1af22d8dca950e88 4985 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -17,13 +17,17 @@ leaf fn 10 "greater-or-equal"
 leaf fn 11 "vs.jit-wasm/emit-gap"
 leaf fn 12 "nth"
 leaf fn 13 "vs.jit-wasm/w5-join-skip"
-leaf fn 14 "vs.jit-wasm/w5-demote-type"
-leaf fn 15 "vs.jit-wasm/-acc-append"
-leaf fn 16 "conj"
+leaf fn 14 "vs.jit-wasm/w5-env-get"
+leaf fn 15 "vs.jit-wasm/w6-mt-host-f64"
+leaf fn 16 "vs.jit-wasm/w5-rung-type?"
+leaf fn 17 "vs.jit-wasm/w6-mt-host"
+leaf fn 18 "vs.jit-wasm/-acc-append"
+leaf fn 19 "conj"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/ir-bind-slot
 inline vs.jit-wasm/nbinds
+inline vs.jit-wasm/w5-demote-type
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

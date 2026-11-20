@@ -3,27 +3,26 @@ name vs.core/take-while-async-step
 source src/vs/core.vs
 span sha256:edb68efccb29c0503f6c804e3906ed92c42f3a235bf1052b2aadef500641261e 358
 module fn fn.wasm sha256:4e7b281a4146d2322c0624cc40b0cad2bef05592114cbcab87370910e9df76b8 472 kind=1
-module clo-46a867a9da0bbe90 clo-46a867a9da0bbe90.wasm sha256:d1901eed93746eb5e7b205f1c01ce2d20b5da6ea78171f5146b54e7269b98883 2947 kind=1 cid=clo-46a867a9da0bbe90 capc=1 argc=1
+module clo-46a867a9da0bbe90 clo-46a867a9da0bbe90.wasm sha256:bb8f47e35f8c35cdd346068a682f7d84ede6d2aa3e46611334867993a74962ef 1927 kind=1 cid=clo-46a867a9da0bbe90 capc=1 argc=1
 leaf fn 0 "vs.core/async-iter-next"
 leaf fn 1 "clo-46a867a9da0bbe90"
 leaf fn 2 "vs.core/prog-h-vfuture-then"
 leaf clo-46a867a9da0bbe90 0 "\x02:done"
 leaf clo-46a867a9da0bbe90 1 "vs.core/rt-nil"
 leaf clo-46a867a9da0bbe90 2 "vs.core/-c2-get3"
-leaf clo-46a867a9da0bbe90 3 "vs.core/rt-ident?"
-leaf clo-46a867a9da0bbe90 4 "\x02:d"
-leaf clo-46a867a9da0bbe90 5 "vs.core/async-st-put!"
-leaf clo-46a867a9da0bbe90 6 "vs.core/rt-map0"
-leaf clo-46a867a9da0bbe90 7 "vs.core/rt-passoc"
-leaf clo-46a867a9da0bbe90 8 "\x02:value"
-leaf clo-46a867a9da0bbe90 9 "\x02:p"
-leaf clo-46a867a9da0bbe90 10 "vs.core/async-st-get"
+leaf clo-46a867a9da0bbe90 3 "vs.core/strict-equal?"
+leaf clo-46a867a9da0bbe90 4 "vs.core/rt-atom-peek"
+leaf clo-46a867a9da0bbe90 5 "\x02:d"
+leaf clo-46a867a9da0bbe90 6 "vs.core/rt-passoc"
+leaf clo-46a867a9da0bbe90 7 "vs.core/rt-atom-write!"
+leaf clo-46a867a9da0bbe90 8 "vs.core/rt-map0"
+leaf clo-46a867a9da0bbe90 9 "\x02:value"
+leaf clo-46a867a9da0bbe90 10 "\x02:p"
 leaf clo-46a867a9da0bbe90 11 "vs.core/rt-call1"
-leaf clo-46a867a9da0bbe90 12 "vs.core/strict-equal?"
-leaf clo-46a867a9da0bbe90 13 ""
-leaf clo-46a867a9da0bbe90 14 "vs.core/async-iter-yield"
+leaf clo-46a867a9da0bbe90 12 ""
+leaf clo-46a867a9da0bbe90 13 "vs.core/async-iter-yield"
 inline vs.core/async-iter-end
+inline vs.core/async-st-get
 inline vs.core/js-falsy?
-inline vs.core/strict-equal?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

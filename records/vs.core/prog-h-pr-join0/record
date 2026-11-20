@@ -2,19 +2,26 @@ vs-record 1
 name vs.core/prog-h-pr-join0
 source src/vs/core.vs
 span sha256:4260bda9816dbf78e10328f775d01fb449b648865588c7f6c2cdecd7f83476ff 444
-module fn fn.wasm sha256:941ba14d367ca69ec185775b68451f7f5b3c3b915520a995f865528e6d2438a4 1497 kind=1
+module fn fn.wasm sha256:d93f9f04aa570bf6573d7028c65e7cc848a22252247b927aadb243580260ef43 2874 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 ""
 leaf fn 2 "vs.core/rt-vec-in?"
 leaf fn 3 "vs.core/rt-seqat"
-leaf fn 4 "vs.core/prog-h-print1"
-leaf fn 5 "vs.core/rt-regex?"
-leaf fn 6 "#\""
-leaf fn 7 "vs.core/rt-str1"
-leaf fn 8 "\""
-leaf fn 9 "vs.core/rt-scat"
-leaf fn 10 "vs.core/vs-pr-str"
-leaf fn 11 " "
+leaf fn 4 "nil"
+leaf fn 5 "vs.core/rt-str?"
+leaf fn 6 "vs.core/rt-str1"
+leaf fn 7 "vs.core/rt-char?"
+leaf fn 8 "vs.core/prog-h-cpr-coll?"
+leaf fn 9 "vs.core/prog-h-print-text?"
+leaf fn 10 "vs.core/rt-nil"
+leaf fn 11 "vs.core/prog-h-cpr"
+leaf fn 12 "vs.core/rt-regex?"
+leaf fn 13 "#\""
+leaf fn 14 "\""
+leaf fn 15 "vs.core/rt-scat"
+leaf fn 16 "vs.core/vs-pr-str"
+leaf fn 17 " "
 inline vs.core/prog-h-pr1
+inline vs.core/prog-h-print1
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

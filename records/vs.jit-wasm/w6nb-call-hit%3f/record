@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w6nb-call-hit?
 source src/vs/jit_wasm.vs
-span sha256:b0d561084a419a87b94068cf37d20fb39ae916a4766f6624a1fec8617f0f56e2 566
-module fn fn.wasm sha256:7fe0a00dde7fbb91f6b3527355031b99120854321e24b8217bc3c6b42592e896 2457 kind=1
+span sha256:6fd766994d103c6950225714076beb87ddb10b18b896f58b6827119c602cfadc 346
+module fn fn.wasm sha256:eb492926159894b2ab5eab290f1a273c7d74f73dd430694dc908f91fb361f92c 1412 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "values-equal"
@@ -13,14 +13,7 @@ leaf fn 6 "vs.jit-wasm/w6-bool-op-name?"
 leaf fn 7 "vs.jit-wasm/-u5-symref-name-slab"
 leaf fn 8 ""
 leaf fn 9 "vs.jit-wasm/w7i-tail-after-slash"
-leaf fn 10 "vs.jit-wasm/uni-callee-name"
-leaf fn 11 "vs.jit-wasm/w5-rung-opname"
-leaf fn 12 "args"
-leaf fn 13 "vs.jit-wasm/ir-count"
-leaf fn 14 "less-or-equal"
 inline vs.jit-wasm/-wcnm
-inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-type-key
-inline vs.jit-wasm/w5-rung-op
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

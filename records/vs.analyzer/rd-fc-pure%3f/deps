@@ -7,6 +7,11 @@ form-map?
 form-nth
 form-vector?
 nil?
+reader-keyword?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+string-starts-with?
 vs.analyzer/form-set?
 vs.analyzer/rd-fc-pure-head?
 vs.analyzer/rd-fc-qh

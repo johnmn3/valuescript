@@ -1,0 +1,11 @@
+vs-record 1
+name eve.slab-io/__form0
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:6737a6907e3ffd3cdd18e4e1ba5fb31fc79f3b506c2a3d1d415d8b5d379d2656 1401
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:ab9b6d3e028ab4178104ac5aa0015003db79bf4012b3e420fa74025ffbbf990c 463 kind=0
+leaf meta.1 0 "eve.slab-io"
+leaf meta.1 1 ""
+leaf meta.1 2 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-collect-recur-feeds
 source src/vs/jit_wasm.vs
 span sha256:a063b336427733c1077c97df1b0d7c82f784c5b201e1893bfdd3ebd798ecb2e9 699
-module fn fn.wasm sha256:ecef5e9d5bdf4e099c7d4f144ba0a9cd2213e737b3209c5677dc186c72726f1c 1705 kind=1
+module fn fn.wasm sha256:197713f7bbb015184b17f4d8ff64416176629a97177ef532cdab087d0568ffea 1637 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-recur-arg"
 leaf fn 2 "vs.jit-wasm/w5-init-mt"
@@ -21,4 +21,4 @@ inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-then
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

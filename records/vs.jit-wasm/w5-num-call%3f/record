@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-num-call?
 source src/vs/jit_wasm.vs
 span sha256:4dc9f41f85d95e827b2e270bed674e9ee4e9a9ef966ba120e177a0040ceaccac 264
-module fn fn.wasm sha256:c10f262dae4b4b65128dcb7a2eabcd6a134d82314ce926be253d2917b501ffeb 2398 kind=1
+module fn fn.wasm sha256:4316adb51c098cda72ad4fed6d0b8eadc208c10d012b2edc2f65c4dc554dda03 2398 kind=1
 leaf fn 0 "vs.jit-wasm/-u5-core-name"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -27,4 +27,4 @@ inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-arith?
 inline vs.jit-wasm/w5-bitwise?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

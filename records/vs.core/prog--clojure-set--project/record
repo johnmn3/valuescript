@@ -2,11 +2,16 @@ vs-record 1
 name vs.core/prog--clojure-set--project
 source src/vs/core.vs
 span sha256:ba81e214c236169933f7a10129ef86da978ff23ea74d10a174974a133ccd4b5f 252
-module fn fn.wasm sha256:47f72f3119aea5b331c6707e193d80fe5af5af20a4ba87774d94896e1d8a258d 2249 kind=1
+<<<<<<< HEAD
+module fn fn.wasm sha256:39cfd1b50e00aa02d70fcec07162abd429aab6cd95c269ae2f444c7bf6c2f86b 2135 kind=1
+=======
+module fn fn.wasm sha256:3646a2d31e8c864303044d95fa08dd8690dfe1aaca84a4a78fc665cfc1358cba 827 kind=1
+>>>>>>> origin/main
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-setof"
 leaf fn 3 "vs.core/rt-nil?"
+<<<<<<< HEAD
 leaf fn 4 "vs.core/rt-kroot?"
 leaf fn 5 "vs.core/rt-root-meta"
 leaf fn 6 "vs.core/rt-var?"
@@ -16,22 +21,33 @@ leaf fn 9 "meta"
 leaf fn 10 "vs.core/rt-atom-meta-get"
 leaf fn 11 "vs.core/rt-sym?"
 leaf fn 12 "vs.core/rt-fn?"
-leaf fn 13 "vs.core/rt-ns?"
-leaf fn 14 "vs.core/rt-klist?"
-leaf fn 15 "vs.core/rt-seqview?"
-leaf fn 16 "vs.core/rt-lazy?"
-leaf fn 17 "vs.core/line-range?"
-leaf fn 18 "vs.core/rt-side-get"
-leaf fn 19 "vs.core/prog--with-meta--2"
-leaf fn 20 "vs.core/prog--next"
-leaf fn 21 "vs.core/prog--first"
-leaf fn 22 "vs.core/rt-map?"
-leaf fn 23 "vs.core/flat-promote"
-leaf fn 24 "vs.core/prog-h-coll-select-keys"
-leaf fn 25 "vs.core/rt-meta-carry"
-leaf fn 26 "vs.core/prog--conj"
+leaf fn 13 "vs.core/rt-klist?"
+leaf fn 14 "vs.core/rt-seqview?"
+leaf fn 15 "vs.core/rt-lazy?"
+leaf fn 16 "vs.core/line-range?"
+leaf fn 17 "vs.core/rt-side-get"
+leaf fn 18 "vs.core/prog--with-meta--2"
+leaf fn 19 "vs.core/prog--next"
+leaf fn 20 "vs.core/prog--first"
+leaf fn 21 "vs.core/rt-map?"
+leaf fn 22 "vs.core/flat-promote"
+leaf fn 23 "vs.core/prog-h-coll-select-keys"
+leaf fn 24 "vs.core/rt-meta-carry"
+leaf fn 25 "vs.core/prog--conj"
+=======
+leaf fn 4 "vs.core/prog--meta--1"
+leaf fn 5 "vs.core/prog--with-meta--2"
+leaf fn 6 "vs.core/prog--next"
+leaf fn 7 "vs.core/prog--first"
+leaf fn 8 "vs.core/prog-h-coll-select-keys"
+leaf fn 9 "vs.core/rt-meta-carry"
+leaf fn 10 "vs.core/prog--conj"
+>>>>>>> origin/main
 inline vs.core/prog--hash-set--0
-inline vs.core/prog--meta--1
 inline vs.core/prog--select-keys--2
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+<<<<<<< HEAD
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

@@ -3,7 +3,7 @@ vs-pos 1 relative
 412 2 4 11 4 30
 421 2 4 3 7 95
 423 2 5 31 5 59
-432 2 5 12 5 60 vs.wasm.backend/conj-all
+432 2 -7 52 -7 81 vs.wasm.backend/conj-all
 692 2 4 3 7 95
 694 2 6 33 6 61
 703 2 6 14 6 62 vs.wasm.backend/conj-all
@@ -16,11 +16,3 @@ vs-pos 1 relative
 992 2 7 14 7 83 vs.wasm.backend/call-fi
 1014 2 7 5 7 94
 1033 0 0 0 0 0
-== clo-7e834685c97de395
-vs-pos 1 relative
-321 2 7 40 7 82
-323 0 0 0 0 0
-== clo-d95ec7379023bc3b
-vs-pos 1 relative
-325 2 7 62 7 81
-336 0 0 0 0 0

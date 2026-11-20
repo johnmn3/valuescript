@@ -1,0 +1,35 @@
+vs-record 1
+name java.util.AbstractMap/-compute!
+source src/java/util/AbstractMap.vs
+span sha256:18891ba05cc88374b84f399aec63adea9bf1195203ab086e5b66c2fb7494b94c 217
+order 1006921
+module fn fn.wasm sha256:7140cbf9691fb7976668dc5bc9d4711938c8281d4e4e209cecfa1c5ea82e7b6a 2939 kind=1 arity=67
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:sorted"
+leaf fn 4 "true?"
+leaf fn 5 "\x02:es"
+leaf fn 6 "\x02:cmp"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.NullPointerException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+leaf fn 13 "count"
+leaf fn 14 "quot"
+leaf fn 15 "nth"
+leaf fn 16 "first"
+leaf fn 17 "compare"
+leaf fn 18 "fn?"
+leaf fn 19 "false?"
+leaf fn 20 "vs.interop/invoke"
+leaf fn 21 "second"
+leaf fn 22 "\x02:m"
+leaf fn 23 "contains?"
+leaf fn 24 "apply"
+leaf fn 25 "java.util.AbstractMap/-remove!"
+leaf fn 26 "java.util.AbstractMap/-put!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,11 @@
+clojure.core/merge
+eve.net.bignum/bytes-len
+eve.net.bignum/from-bytes-be
+eve.net.bignum/mod-limbs
+eve.net.bignum/to-bytes-be
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

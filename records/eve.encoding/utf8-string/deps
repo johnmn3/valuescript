@@ -1,0 +1,17 @@
+clojure.core/aget
+clojure.core/merge
+eve.encoding/cell
+eve.host/aget
+list
+mmap/bytes
+mmap/u8!
+vs.core/num-add
+vs.core/num-band
+vs.core/num-inc
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-core

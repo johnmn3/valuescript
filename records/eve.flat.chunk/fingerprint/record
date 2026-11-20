@@ -1,0 +1,20 @@
+vs-record 1
+name eve.flat.chunk/fingerprint
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:7c1e1fe8544035a91ea9f0cc4da34ca97c815b270ba54d97863cf9f008512df8 1428
+order 1009098
+module fn fn.wasm sha256:c6eb7782914df70fbdcd22fd45cba3aa8f1e24177951785e360613c89ebb80f1 1626 kind=1 arity=66
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "clo-c4d55100bcad9472"
+leaf fn 2 "mapv"
+leaf fn 3 "pr-str"
+leaf fn 4 "eve.flat.chunk/utf8-bytes"
+leaf fn 5 "eve.flat.chunk/sha-vec"
+leaf fn 6 "=="
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "vs.core/num-shl"
+leaf fn 9 "nth"
+leaf fn 10 "vs.core/num-bor"
+leaf fn 11 "vs.core/num-ulong"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

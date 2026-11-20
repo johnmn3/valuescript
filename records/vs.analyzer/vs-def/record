@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/vs-def
 source src/vs/analyzer.vs
 span sha256:8c5e2a6130f7d8b1c7421236153fbf6d4719cefb5192821581f77d11de4c3df1 247
+order 30
 module fn fn.wasm sha256:6b7fe146719e380ace058bd1b31aa511e4711c2352fc3c69c9a0ef48204de39d 1841 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
@@ -26,4 +27,4 @@ leaf fn 19 "vs.analyzer/vs-def-core"
 inline vs.analyzer/def-local-form
 inline vs.analyzer/def-reads-local?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

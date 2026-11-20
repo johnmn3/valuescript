@@ -6,4 +6,4 @@ module fn fn.wasm sha256:1747a627f2954a1bcbafe2435f657c0a100bc56e21d7bb99c47004a
 leaf fn 0 "vs.core/rt-kwblk?"
 leaf fn 1 "vs.core/rt-kw-text"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

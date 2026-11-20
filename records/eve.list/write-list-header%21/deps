@@ -1,0 +1,14 @@
+clojure.core/merge
+eve.list/LIST_CNT_OFFSET
+eve.list/LIST_HEADER_SIZE
+eve.list/LIST_HEAD_OFFSET
+eve.list/SabList-type-id
+eve.slab-io/alloc!
+eve.slab-io/write-i32!
+eve.slab-io/write-u8!
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

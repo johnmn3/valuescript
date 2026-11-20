@@ -1,0 +1,53 @@
+vs-record 1
+name eve.net.aes/aes256-ctr
+source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
+span sha256:6930fbb6e871d99fa8ce6d53ee5f54f0b4f3226623f410c483fb2ae64d5d45dc 558
+module meta meta.wasm sha256:0903c3d9c1ca85f16e8f420dee9c19a5676a68ad3057beb27c16454c3922d5ad 883 kind=0
+module fn fn.wasm sha256:bb63436e7de4d80267ecd5de5445f33490cfc4a570d5460e43a4400c11530e7e 1767 kind=1 arity=67
+leaf meta 0 "eve.net.aes/aes256-ctr"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.aes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01aes256-ctr"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "data XOR the AES-256-CTR keystream from the 16-byte iv under a 32-byte key: the cipher in both directions; a partial\x0a   last block is cut, not padded"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01key"
+leaf meta 12 "\x01iv"
+leaf meta 13 "\x01data"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.aes/expand-key"
+leaf fn 1 "vec"
+leaf fn 2 "identity"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "transient"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "nth"
+leaf fn 7 "vs.core/num-bxor"
+leaf fn 8 "lookup-value"
+leaf fn 9 "mapv"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "eve.net.aes/sub-shift"
+leaf fn 12 "eve.net.aes/mix"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-mod"
+leaf fn 16 "assoc"
+leaf fn 17 "vs.core/num-zero?"
+leaf fn 18 "vs.core/num-dec"
+leaf fn 19 "clo-b151a95ec699bbda"
+leaf fn 20 "vs.core/num-sub"
+leaf fn 21 "vs.core/num-min"
+leaf fn 22 "range"
+leaf fn 23 "reduce"
+leaf fn 24 "persistent!"
+inline eve.net.aes/ctr-inc
+inline eve.net.aes/encrypt-with
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

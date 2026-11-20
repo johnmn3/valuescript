@@ -1,0 +1,12 @@
+clojure.core/merge
+eve.deftype-proto.coalesc/DESC_COL_BYTES
+eve.deftype-proto.data/SLAB_HEADER_SIZE
+list
+vs.core/num-add
+vs.core/num-mul
+vs.core/num-quot
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

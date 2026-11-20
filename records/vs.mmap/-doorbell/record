@@ -1,0 +1,10 @@
+vs-record 1
+name vs.mmap/-doorbell
+source src/vs/mmap.vs
+span sha256:bfa71ed79cfa27444eae52c8b98e29c32bba6c303a7d00356e72ffef1f876b72 36
+module value value.wasm sha256:b1f5b33ef895da17a7f4e683e81d854cc3f4be7a14a793143da6da1a825be5a2 483 kind=2
+leaf value 0 "vs.mmap/-doorbell"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,9 @@
+apply
+char
+deref
+get
+number?
+str
+vs.core/rt-kvmap-own
+vs.interop/-pm-append
+vs.interop/-pm-write

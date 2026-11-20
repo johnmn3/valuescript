@@ -4,17 +4,19 @@ vs-pos 1 relative
 430 2 -2 19 -2 44
 519 2 -6 15 -6 46 or
 561 2 2 7 2 26 vs.core/prog-h-vfuture?
-647 2 -19 9 -19 23 vs.core/prog-h-vfuture-thunk
+647 2 2 3 4 88
 654 2 4 9 4 19
 743 2 4 5 4 87
-745 2 4 23 4 50
+745 2 -6 19 -6 27
 759 2 4 20 4 60
 771 2 4 5 4 87
 772 2 4 61 4 86 vs.core/prog-h-future-failed?
-995 2 -8 11 -8 25
-999 2 4 61 4 86 vs.core/prog-h-future-failed?
-1090 2 -1 63 -1 99 vs.core/prog-h-await-timeout-ms
-1097 2 4 61 4 86 vs.core/prog-h-future-failed?
+1082 2 -4 17 -4 52
+1090 2 -1 31 -1 100
+1097 2 -4 17 -4 52
+1104 2 4 61 4 86 vs.core/prog-h-future-failed?
+1112 2 -7 18 -7 44
+1116 2 4 61 4 86 vs.core/prog-h-future-failed?
 1117 2 4 5 4 87
-1118 2 -19 9 -19 23 vs.core/prog-h-vfuture-thunk
+1118 2 2 3 4 88
 1119 0 0 0 0 0

@@ -1,0 +1,13 @@
+vs-record 1
+name clojure.lang.PersistentVector/interface!
+source src/clojure/lang/PersistentVector.vs
+span sha256:dc828e709a67304477b2643627efe9e2688c30edd96c9237b2e14e0ea2b01f88 104
+order 1006837
+module fn fn.wasm sha256:f36bccdb3a676a8b469bde1d9f83674ba52d3d94c412ca1fd4313b7e08b69f97 479 kind=1 arity=66
+leaf fn 0 "\x02:super"
+leaf fn 1 "\x02:interfaces"
+leaf fn 2 "\x02:interface"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "vs.interop/register-class!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

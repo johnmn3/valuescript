@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-uni-call
 source src/vs/wasm/backend.vs
 span sha256:0f04b37e0ff4030ffe6d1d8176e0b68edb62dc501e9ae433fa298a29747a6eeb 7471
-module fn fn.wasm sha256:6ba4ac316893d00191407580615a0bed54ecf21acc02c253e28f77ee1ed0bc19 13893 kind=1
+module fn fn.wasm sha256:26bee0a24f99804d85cb18812207533d6c4197dcd1e8bdfb299d26748f5d59d0 13404 kind=1
 module clo-97bb78c816d9e92e clo-97bb78c816d9e92e.wasm sha256:df818bb1979644ec7e4c1804dcbb66a6baeeef9fd8350fc987014983d046de24 491 kind=1 cid=clo-97bb78c816d9e92e capc=3 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/-wcoff"
@@ -131,4 +131,4 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

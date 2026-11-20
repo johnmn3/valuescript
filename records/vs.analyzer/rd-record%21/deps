@@ -1,13 +1,4 @@
-+
-<
-=
-form-count
-form-nth
-reset!
 vs.analyzer/accumulator-3
 vs.analyzer/make-vector
-vs.analyzer/rd-vars
-vs.analyzer/rd-vars-vec
-vs.analyzer/reader-accum-new
-vs.analyzer/reader-accum-push
+vs.analyzer/rd-record-e!
 vs.macros/defn-core

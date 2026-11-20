@@ -1,0 +1,35 @@
+vs-record 1
+name clo-abd1825cfb608595
+source vendor/eve/src/eve/set.cljc
+span sha256:c08d59c5fd935f05cf556a4e8c4c68ccbb7bcb3a401ad09fe3720e3c31f5fdac 1747
+order 1011169
+module clo-abd1825cfb608595 clo-abd1825cfb608595.wasm sha256:7fa25c0e7a06bb4ebe303899d399afc518648c1be7d5d3854e7fc4449ba3939d 14011 kind=1 cid=clo-abd1825cfb608595 capc=2 argc=2 arity=68
+leaf clo-abd1825cfb608595 0 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf clo-abd1825cfb608595 1 "lookup-value"
+leaf clo-abd1825cfb608595 2 "vs.core/num-not-equals"
+leaf clo-abd1825cfb608595 3 "deref"
+leaf clo-abd1825cfb608595 4 "conj!"
+leaf clo-abd1825cfb608595 5 "vreset!"
+leaf clo-abd1825cfb608595 6 "number?"
+leaf clo-abd1825cfb608595 7 "vs.core/rt-lng-bits"
+leaf clo-abd1825cfb608595 8 "vs.core/num-mul"
+leaf clo-abd1825cfb608595 9 "vs.core/num-add"
+leaf clo-abd1825cfb608595 10 "mmap/i32"
+leaf clo-abd1825cfb608595 11 "vs.core/num-band"
+leaf clo-abd1825cfb608595 12 "mmap/u8"
+leaf clo-abd1825cfb608595 13 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf clo-abd1825cfb608595 14 "eve.set/NODE_TYPE_BITMAP"
+leaf clo-abd1825cfb608595 15 "=="
+leaf clo-abd1825cfb608595 16 "vs.core/num-zero?"
+leaf clo-abd1825cfb608595 17 "mmap/load-i32"
+leaf clo-abd1825cfb608595 18 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-abd1825cfb608595 19 "vs.core/num-sub"
+leaf clo-abd1825cfb608595 20 "eve.set/NODE_HEADER_SIZE"
+leaf clo-abd1825cfb608595 21 "vs.core/num-dec"
+leaf clo-abd1825cfb608595 22 "vs.core/num-long"
+leaf clo-abd1825cfb608595 23 "vs.core/num-ushr"
+leaf clo-abd1825cfb608595 24 "vs.core/num-ulong"
+leaf clo-abd1825cfb608595 25 "clo-abd1825cfb608595"
+leaf clo-abd1825cfb608595 26 "vs.core/num-inc"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

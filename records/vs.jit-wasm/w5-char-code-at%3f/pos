@@ -7,7 +7,7 @@ vs-pos 1 relative
 502 2 3 9 3 37
 593 2 3 5 9 13
 595 2 4 14 4 33 vs.jit-wasm/interop-argc
-862 2 -11 58 -11 92
+862 2 4 11 4 36
 953 2 4 7 8 15
 955 2 5 28 5 52 vs.jit-wasm/ir-interop-target
 969 2 5 13 5 53

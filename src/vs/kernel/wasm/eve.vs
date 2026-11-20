@@ -1320,9 +1320,16 @@
                fl :- :i32 0]
          (wasm/block done
            (wasm/loop again
-             (wasm/set! fl (wasm/atomic-load :i32 a))
+             (wasm/set! fl (ks_atomic_load32 a))
+     ;; IN THE PLAINTEXT DOMAIN (lane M struct-defect, 2026-11-16): FLAGS lies inside a block — class (d) of ks.vs —
+     ;; and every reader of it is a lowered load, so the load and the CAS go through ks.vs ks_atomic_load32 /
+     ;; ks_atomic_cas32, which translate the keystream. MEASURED before, with raw atomics, on kernel.wasm 950b8a43…
+     ;; under ks_enable (docs/vs-flat-analysis/spikes/struct-defect/probes/ksbits.py): 1 of 24 vector roots carried its
+     ;; bits — a `[0.0]` root read 0x1, 0x101, 0x201 … where 0x141 (DBL | ALIAS) belongs, an `[7]` root 0x101, 0x181,
+     ;; 0x301 … where 0x1 does — and eve_seal_eq answered 1 for two `[0.0]` roots (DBL lost: a NaN would be `=`).
+     ;; The raw CAS computed (ciphertext & ~SEQ) | bits, which reads back as bits XOR the keystream's bits 6..9.
              (wasm/br-if done
-               (wasm/= (wasm/atomic-rmw-cas :i32 a fl
+               (wasm/= (ks_atomic_cas32 a fl
                          (wasm/bit-or (wasm/bit-and fl (wasm/bit-xor (wasm/global-get EXTCID_F_SEQ_ALL) -1))
                                       (wasm/global-get ThreadUnsafe_EVE_SEAL_BITS)))
                        fl))
@@ -4203,9 +4210,15 @@
      ;; FLAGS as ACTIVE alone; the page-CID is filled as always. A seal over the parent folds the image on demand
      ;; (_ser_deferred, from _ser_slot), so content addressing is unchanged; a reader that wants the image computes it
      ;; (kmap.vs tkr calls _slot_image itself). A non-deferred store counts as a seal (eve_seal_count).
+     ;; THE NIL CHILD (race-nk LOG 2026-11-17, R8 8b8f1407): a child of 0 — the rows' nil — is imaged EAGERLY under the
+     ;; flag too. Deferred, its slot kept FLAGS = ACTIVE alone, and no seal ever filled its bits: _slot_sha_deferred
+     ;; answers 0 for inner 0, so _ser_deferred never reaches it — and the parent's seal then lacked the IDENT bit tier 0
+     ;; gives, so eve_seal_eq decided two equal maps UNEQUAL by their SHAs (MEASURED: `(persistent! (assoc! (transient {})
+     ;; :x (get {} :q)))` not `=` to {:x nil}; assoc_odd_args_test's dangling key). Tier 0 reads no child byte, so the
+     ;; eager image costs what the deferred store saved: nothing.
      (wasm/defn slot_store {:return :none} [slot child]
        (_slot_head slot child)
-       (wasm/if (wasm/global-get ThreadUnsafe_EVE_DEFER_SEAL)
+       (wasm/if (wasm/bit-and (wasm/not= (wasm/global-get ThreadUnsafe_EVE_DEFER_SEAL) 0) (wasm/not= child 0))
          ;; deferred: no image and no bits — the seal over the parent computes both (_ser_deferred)
          (wasm/memory-fill (wasm/+ slot (wasm/global-get EXTCID_SHA_OFF)) 0 (wasm/global-get EXTCID_SHA_SIZE) :memory data)
          (wasm/do (_seal_count_bump)

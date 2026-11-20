@@ -1,37 +1,48 @@
 vs-record 1
 name vs.wasm.backend/d-emit-spread
 source src/vs/wasm/backend.vs
-span sha256:989bf9008c652b66ada4524b75fc4f67cb1e3b82d6ef95f89467cb06169b0bbb 762
-module fn fn.wasm sha256:0483aa63174e783a3a8d0beb36502bbc804557cdcf9c8bd3a7281b6f737fbacf 1763 kind=1
+span sha256:c11442219c23a3aff97069e0daf9da29d21306118bb6129edaca0f580cb88c9e 2867
+module fn fn.wasm sha256:47ab7ae97ad916f87f9d90c4612abe1f918eb79074ba35bf81fd2ef5d481fbce 3198 kind=1
 leaf fn 0 "vs.jit-wasm/w5-spread-off"
-leaf fn 1 "vs.wasm.backend/gap-mode"
-leaf fn 2 "lookup-value"
-leaf fn 3 "deref"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.wasm.backend/gap-why-mode"
-leaf fn 6 "VS_UNI_FRAME"
-leaf fn 7 "System/getenv"
-leaf fn 8 "why"
-leaf fn 9 "reset!"
-leaf fn 10 "UNI-GAP"
-leaf fn 11 "w5-emit-spread: a call with no static name (the current frame gaps)"
-leaf fn 12 "println"
-leaf fn 13 "vs.jit-wasm/emit-gap"
-leaf fn 14 "\x02:dsl-gap"
-leaf fn 15 "vs.core/rt-kvmap-own"
-leaf fn 16 "throw-error"
-leaf fn 17 "vs.compiler-utils/dsl-list0"
-leaf fn 18 "vs.wasm.backend/callee"
-leaf fn 19 "vs.compiler-utils/dsl-list*"
-leaf fn 20 "vs.wasm.backend/d-host-operand-c"
-leaf fn 21 "vs.compiler-utils/dsl-list2"
-leaf fn 22 "vs.compiler-utils/dsl-list1"
-leaf fn 23 "vs.compiler-utils/form-conj"
-leaf fn 24 "vs.wasm.backend/host-type"
-leaf fn 25 "vs.compiler-utils/pair"
+leaf fn 1 "vs.compiler-utils/dsl-list0"
+leaf fn 2 "vs.wasm.backend/callee"
+leaf fn 3 "vs.compiler-utils/dsl-list*"
+leaf fn 4 "vs.wasm.backend/d-host-operand-c"
+leaf fn 5 "vs.compiler-utils/dsl-list2"
+leaf fn 6 "vs.wasm.backend/gap-mode"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.wasm.backend/gap-why-mode"
+leaf fn 11 "VS_UNI_FRAME"
+leaf fn 12 "System/getenv"
+leaf fn 13 "why"
+leaf fn 14 "reset!"
+leaf fn 15 "UNI-GAP"
+leaf fn 16 "w5-emit-spread: a call with no static name (the current frame gaps)"
+leaf fn 17 "println"
+leaf fn 18 "vs.jit-wasm/emit-gap"
+leaf fn 19 "\x02:dsl-gap"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "throw-error"
+leaf fn 22 "vs.wasm.backend/__vs-session-exec?"
+leaf fn 23 "true?"
+leaf fn 24 "vs.jit-wasm/uni-callee-name"
+leaf fn 25 "vs.jit-wasm/wasm-intern-str"
+leaf fn 26 "make-fn-value "
+leaf fn 27 "subs"
+leaf fn 28 "apply"
+leaf fn 29 "vs.jit-wasm/wu-fi-d2"
+leaf fn 30 "less-than"
+leaf fn 31 "w5-emit-spread: the session's apply route has no name or no u.d2 (the current frame gaps)"
+leaf fn 32 "vs.wasm.backend/__vs-lit-intern"
+leaf fn 33 "vs.compiler-utils/dsl-list1"
+leaf fn 34 "vs.compiler-utils/form-conj"
+leaf fn 35 "vs.wasm.backend/host-type"
+leaf fn 36 "vs.compiler-utils/pair"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

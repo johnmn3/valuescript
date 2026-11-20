@@ -5,4 +5,8 @@ span sha256:5677056c568058f50efc97b8ec698f5a9c3fc1b4774ced57c82602e817a96a36 160
 module fn fn.wasm sha256:96a7319eed37d57d148ee23c31a3e6b5e4ffb713fa35bb5a4b9a66cdd03eea18 386 kind=1
 leaf fn 0 "vs.core/prog--bit-or--2"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+<<<<<<< HEAD
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

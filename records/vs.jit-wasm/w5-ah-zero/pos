@@ -1,17 +1,28 @@
 == fn
 vs-pos 1 relative
 341 2 2 11 2 25 vs.jit-wasm/-vcount
+424 2 -39 33 -39 115 vs.jit-wasm/-vempty
+449 2 -25 11 -21 19
+474 2 -39 33 -39 115 vs.jit-wasm/-vempty
+475 2 2 11 2 25 vs.jit-wasm/-vcount
+510 2 -18 34 -18 43 vs.jit-wasm/-vempty
+517 2 2 11 2 25 vs.jit-wasm/-vcount
+605 2 -30 76 -30 93 vs.jit-wasm/call-arg
+650 2 2 11 2 25 vs.jit-wasm/-vcount
 847 2 2 3 7 27
-849 2 3 5 7 26
+849 2 4 7 7 25 when
 860 2 4 13 4 20
 893 2 4 7 7 25 when
 895 2 5 9 5 45
 908 2 4 7 7 25 when
 909 2 6 9 6 58
 911 2 6 43 6 57 vs.jit-wasm/-vnth
+1332 2 -23 84 -23 113 vs.jit-wasm/w5-ah-noreturn-callee?
+1338 2 6 43 6 57 vs.jit-wasm/-vnth
+1558 2 -2 103 -2 116
+1565 2 6 43 6 57 vs.jit-wasm/-vnth
 1859 2 6 9 6 58
 1866 2 4 7 7 25 when
 1867 2 7 16 7 23
 1879 2 4 7 7 25 when
-1900 2 3 5 7 26
 1901 0 0 0 0 0

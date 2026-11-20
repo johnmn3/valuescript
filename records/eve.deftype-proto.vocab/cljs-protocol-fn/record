@@ -1,0 +1,35 @@
+vs-record 1
+name eve.deftype-proto.vocab/cljs-protocol-fn
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:cbe68292d6d52b1449166ce44f9c8a230d51bb1a72a123a14c0c1c67d817e6bf 270
+module meta meta.wasm sha256:38f8589d86a507e42f5b8c1e86c4c712b8db33f36bb3721aca51da0f2388fbd1 927 kind=0
+module fn fn.wasm sha256:d94e1399ca405e3df6fd9835a82b0f11bff0f706b21efe1b1fe79d88d5bd1635 614 kind=1 arity=66
+leaf meta 0 "eve.deftype-proto.vocab/cljs-protocol-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.vocab"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-protocol-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The ClojureScript protocol fn JVM interface iface's method m becomes\x0a   (cljs.core/-nth for clojure.lang.Indexed's nth), or nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01iface"
+leaf meta 12 "\x01m"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.proto-map/jvm->cljs"
+leaf fn 1 "lookup-value"
+leaf fn 2 "get"
+leaf fn 3 "\x02:methods"
+leaf fn 4 "\x02:cljs-name"
+leaf fn 5 "cljs.core"
+leaf fn 6 "name"
+leaf fn 7 "symbol"
+inline eve.deftype-proto.proto-map/lookup
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

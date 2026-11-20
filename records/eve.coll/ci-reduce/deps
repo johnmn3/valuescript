@@ -1,0 +1,14 @@
+clojure.core/merge
+deref
+eve.core/count
+eve.core/nth
+list
+reduced?
+vs.core/num-inc
+vs.core/num-lt
+vs.core/num-zero?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

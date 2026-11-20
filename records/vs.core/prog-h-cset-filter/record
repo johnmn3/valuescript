@@ -2,24 +2,28 @@ vs-record 1
 name vs.core/prog-h-cset-filter
 source src/vs/core.vs
 span sha256:20059172264f62034a4aa7278e3fe3f270cc8619c9227221b7bf855a2c8031f0 223
-module fn fn.wasm sha256:0fb11146a0e4db14ae0d660c6738ee342fe47158a07bc22cb1a76c3bf4072d05 1342 kind=1
+module fn fn.wasm sha256:ff74a2d3e38999c6119f399f982e79e02091e30de9eabb9f34a9bcf1e912e314 1555 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--first"
 leaf fn 3 "vs.core/prog--next"
 leaf fn 4 "vs.core/prog--contains?--2"
 leaf fn 5 "values-equal"
-leaf fn 6 "vs.core/rt-nil"
-leaf fn 7 "vs.core/rt-map?"
-leaf fn 8 "vs.core/rt-set?"
-leaf fn 9 "vs.core/rt-coll-map-dissoc"
-leaf fn 10 "vs.core/rt-set-flag"
-leaf fn 11 "java.lang.ClassCastException"
-leaf fn 12 "disj: not a set: "
-leaf fn 13 "vs.core/rt-jstype"
-leaf fn 14 "vs.core/prog--str--2"
-leaf fn 15 "vs.core/prog-h-throwable"
-leaf fn 16 "throw-error"
+leaf fn 6 "clojure.lang.IPersistentSet"
+leaf fn 7 "disjoin"
+leaf fn 8 "vs.core/prog-h-iface-method"
+leaf fn 9 "vs.core/rt-nil"
+leaf fn 10 "vs.core/rt-map?"
+leaf fn 11 "vs.core/rt-set?"
+leaf fn 12 "vs.core/rt-coll-map-dissoc"
+leaf fn 13 "vs.core/rt-set-flag"
+leaf fn 14 "java.lang.ClassCastException"
+leaf fn 15 "disj: not a set: "
+leaf fn 16 "vs.core/rt-jstype"
+leaf fn 17 "vs.core/prog--str--2"
+leaf fn 18 "vs.core/prog-h-throwable"
+leaf fn 19 "throw-error"
+leaf fn 20 "vs.core/rt-call2"
 inline vs.core/prog--disj--2
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

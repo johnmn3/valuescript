@@ -1,8 +1,17 @@
 == fn
 vs-pos 1 relative
-327 2 -5 11 -5 49 vs.core/prog-h-coll-lzpath
-533 2 -1 47 -1 58
-535 2 -1 59 -1 67
+<<<<<<< HEAD
+327 2 -1 7 0 65 vs.core/prog-h-coll-lzpath
+533 2 -5 3 0 67
+535 2 2 38 2 91
 539 2 2 64 2 86 vs.core/prog-h-coll-pathn
-945 2 -1 59 -1 67
+945 2 2 38 2 91
 958 0 0 0 0 0
+=======
+327 2 2 12 2 36 vs.core/prog-h-coll-lzpath
+431 2 2 3 2 92
+433 2 2 38 2 91
+437 2 -3 5 0 66 vs.core/prog-h-coll-pathn
+843 2 2 38 2 91
+856 0 0 0 0 0
+>>>>>>> origin/main

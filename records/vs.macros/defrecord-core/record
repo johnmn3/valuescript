@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/defrecord-core
 source src/vs/macros.vs
 span sha256:e88b081700478ea8f3f8508cc436ddee7bb64f88fabfa95d76ce2030d5701d4e 2547
-module fn fn.wasm sha256:8c080a4c35b43347fa42f6d226b5c74a0683eb552fba4b40547c615796f04fe4 9815 kind=1
+module fn fn.wasm sha256:a2061fcbfef859ca56344fe61c5197a77bfd36e225d82e2fad8ce4ea436e48bd 9650 kind=1
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "defrecord requires a symbol name"
 leaf fn 2 "vs.core/prog-h-throwable"
@@ -56,4 +56,4 @@ inline vs.macros/-vec3
 inline vs.macros/arr-push
 inline vs.macros/tmp-sym
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6b1f181abbe7b849eaf99a9a2897fd14f5aff51e489bc0183d666dc36cc209ac
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

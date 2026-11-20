@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-hof-xfb3
 source src/vs/core.vs
-span sha256:9643998b8b5b0ac7a20c6e371ad4672c056e2bcb4714dde05166e2da957ade57 1619
-module fn fn.wasm sha256:589955b45dfeca3894a68e02cc0d1e3c6939b8c2516a0bfff2b54b843eac4246 4014 kind=1
+span sha256:87a71750b5838fb4dbd8636e7de9ea9f83a1ed0ea303f7a511a2ec7713da390d 1342
+module fn fn.wasm sha256:0c9220ccd5060bfbdc489542cf062d7001433f17391336917d2eee27717510b5 3592 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-acc-set"
 leaf fn 2 "vs.core/rt-num"
@@ -10,7 +10,7 @@ leaf fn 3 "values-equal"
 leaf fn 4 "vs.core/prog-h-div0"
 leaf fn 5 "vs.core/rt-trunc-div"
 leaf fn 6 "vs.core/prog-h-quot-finite"
-leaf fn 7 "vs.core/prog-h-hof-xfstep"
+leaf fn 7 "vs.core/prog-h-hof-xfpush"
 leaf fn 8 "vs.core/rt-nil?"
 leaf fn 9 "vs.core/rt-call1"
 leaf fn 10 "vs.core/rt-accnew"
@@ -20,6 +20,5 @@ leaf fn 13 "vs.core/rt-accvec"
 inline vs.core/prog--rem--2
 inline vs.core/prog--zero?
 inline vs.core/prog-h-hof-bump
-inline vs.core/prog-h-reduced?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

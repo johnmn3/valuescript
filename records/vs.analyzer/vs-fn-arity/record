@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/vs-fn-arity
 source src/vs/analyzer.vs
 span sha256:12f0718b2e91c12d7d15eef9ab9faa0efbaa3bdaebdad2a81404bad6822cccc5 6562
-module fn fn.wasm sha256:f9c71c66822a4f866117944513139c6796803a9b6e2e455f8906ae87e70ca018 5944 kind=1
+order 39
+module fn fn.wasm sha256:30961a433e0d497f1d00e2904f8b06d3181e9b82484a09aded66581ebb9132b5 5880 kind=1
 leaf fn 0 "vs.analyzer/scope-fn-child"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.analyzer/scope-bind-self"
@@ -50,4 +51,4 @@ leaf fn 43 "vs.analyzer/form-vec"
 inline vs.analyzer/num-param-conv
 inline vs.analyzer/num-ret-body
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

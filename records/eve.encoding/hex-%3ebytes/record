@@ -1,0 +1,13 @@
+vs-record 1
+name eve.encoding/hex->bytes
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:85abe92f0d481da18d137d5010f881ac31353ccf1417f357239cd8833166b10e 20
+module value value.wasm sha256:2eba77ae1021b019b1fa9fb0028bde75f72ccfb5390907fe83dab134899a1fe4 475 kind=2
+module meta meta.wasm sha256:509c2a4532b68d667123f7c00126b13a6840228089d00ae1d345ff2587d01259 488 kind=0
+leaf value 0 "eve.encoding/hex->bytes"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.encoding/hex->bytes"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

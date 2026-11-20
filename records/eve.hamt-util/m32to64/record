@@ -1,0 +1,28 @@
+vs-record 1
+name eve.hamt-util/m32to64
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:f4742c963a4af716643b28b0979ccada28d6a950793a2920544914469c9091fb 90
+module meta meta.wasm sha256:be34286d5795246bbb1ea27735d3b2e05592000b06e4f8d63e9b4d43d98a37da 786 kind=0
+module fn fn.wasm sha256:da489c6fe9cfd902f91c3e66d57ebb89fe429e5e5caedfdc9a82d1ec88fabf38 389 kind=1 arity=66
+leaf meta 0 "eve.hamt-util/m32to64"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01m32to64"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Unsigned 32x32 -> 64 multiply."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.hamt-util/mul128"
+leaf fn 1 "second"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

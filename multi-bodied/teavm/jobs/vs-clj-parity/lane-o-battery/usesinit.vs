@@ -1,1 +1,0 @@
-(println (inc init-var))

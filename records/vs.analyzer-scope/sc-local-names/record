@@ -1,18 +1,23 @@
 vs-record 1
 name vs.analyzer-scope/sc-local-names
 source src/vs/analyzer_scope.vs
-span sha256:c014536c0d567634db414cd52cc01dd8b063f84b9f0d5dc539e3df75daa2058d 398
-module fn fn.wasm sha256:98719bd3f7ac587a3bf1fff4bdd1563946eb9b1c292f00999b01eb9e5f49796a 2835 kind=1
+span sha256:857182c32e47d5234e8faf90ab247f12f1842886998a6d47d7ba375a243d5057 1043
+module fn fn.wasm sha256:d4c393a3a3e8c4fed9df7c1655240405df1cab8d9694bd32bb074c40e92f96ae 3206 kind=1
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
 leaf fn 1 "sc: not a Scope (no SFRAME)"
 leaf fn 2 "ex-info"
 leaf fn 3 "throw-error"
 leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer-scope/-FORM-LIST-TK"
-leaf fn 6 "lookup-value"
-leaf fn 7 "vs.analyzer-scope/frame-create"
+leaf fn 5 "fnself"
+leaf fn 6 "vs.analyzer-scope/-FORM-LIST-TK"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.analyzer-scope/frame-create"
 inline vs.analyzer-scope/-sf
 inline vs.analyzer-scope/-strlist-append
 inline vs.analyzer-scope/-strlist-has?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+<<<<<<< HEAD
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

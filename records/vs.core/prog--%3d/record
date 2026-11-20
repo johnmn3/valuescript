@@ -1,8 +1,22 @@
 vs-record 1
 name vs.core/prog--=
 source src/vs/core.vs
+<<<<<<< HEAD
 span sha256:e37a5fb12755959a5e101875a4be6f8c0386327bf7a49e75d05ef70eb545bf95 28
 module fn fn.wasm sha256:bfdd566aee7085a8e2c7de00ed2ca8dd0f8ba7e49410aa406d51bd7bd7776072 345 kind=1
 leaf fn 0 "values-equal"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+span sha256:62a0a699de1b22f9b784dc52483610107ae68269c67682d48867be6268763e55 306
+module fn fn.wasm sha256:7634d2f646b57ce255fce188c48a4d9883f2c4b50ea6299f09c8b86b0d3285d6 732 kind=1
+leaf fn 0 "clojure.lang.IPersistentCollection"
+leaf fn 1 "equiv"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.core/rt-call2"
+leaf fn 6 "vs.core/rt-truthy?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

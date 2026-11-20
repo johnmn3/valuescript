@@ -2,7 +2,7 @@ vs-record 1
 name vs.reader/vs-dec-muladd
 source src/vs/reader.vs
 span sha256:7d79b6df571028c4030872671bf263ce9f4285b508e18e295e00f3039fdd863e 445
-module fn fn.wasm sha256:abb5373aaefd6bb8feac1fcbd5f0e143c352406393ac0503157fe85cc767b280 1232 kind=1
+module fn fn.wasm sha256:ddcf553ae19a221b09c59fe00416eab8f532228be1120e1dd87cb165ed486db9 1228 kind=1
 leaf fn 0 "count"
 leaf fn 1 ""
 leaf fn 2 "greater-than"
@@ -12,4 +12,4 @@ leaf fn 5 "vs.reader/vs-dec-table"
 leaf fn 6 "lookup-value"
 leaf fn 7 "str"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=1a796d99619a16753bd688570ddaa1fe92f807ce23225e6a039b78f59a9fda22
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

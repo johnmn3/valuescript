@@ -1,0 +1,26 @@
+vs-record 1
+name eve.codec/encode-value
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:ec30ee58694e99e65f9fcb73f5793d41b8e2c0993cf88d37a282e56ea798d424 177
+module meta meta.wasm sha256:57634f06fea10f1db33df6ad612aeef8f1a6a4ba23567103cbe7a213b04561fa 824 kind=0
+module fn fn.wasm sha256:bbf07128d85d39587af768c2562e696d369992b7fd16b57c8cb6806b40981e8e 363 kind=1 arity=66
+leaf meta 0 "eve.codec/encode-value"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01encode-value"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "v's EVE bytes as a value: a scalar inline, a collection a slab pointer (a\x0a   host collection written into sio)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01v"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.codec/value+sio->eve-bytes"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

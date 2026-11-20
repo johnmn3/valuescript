@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/vs-json-escape-str
 source src/vs/core.vs
 span sha256:1826137e75f8c1639508bc781b6e63780f182be4a58e059e1f386465e868276d 2372
-module fn fn.wasm sha256:1092c0b592f3acfd84c927451af6e60f7c463edaf52a047494f0c708c4403a23 2351 kind=1
+module fn fn.wasm sha256:df3e59c502e46859012e184e13ddc93b555d5e7f303f27b0aaf0ea0cc1be2a60 2347 kind=1
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/rt-accnew"
 leaf fn 2 "\""
@@ -25,4 +25,4 @@ leaf fn 18 "\\u00"
 leaf fn 19 "0123456789abcdef"
 leaf fn 20 "vs.core/__vs-strConcat"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

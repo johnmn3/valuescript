@@ -1,0 +1,4 @@
+SEM 1
+EXIT 1
+ERR Syntax error (ArityException) compiling at (arity1.vs:4:16).
+ERR2 Wrong number of args (1) passed to: sem.arity1/two

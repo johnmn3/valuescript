@@ -1,0 +1,24 @@
+vs-record 1
+name eve.net.ed25519/A24
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:cdbf4b5c16b806f9027bdffafd43abcebb595b591e4abf9bc9854e63406c24bc 98
+module value value.wasm sha256:0658c35536dbc9996d4b4fc8422db69109b01bc0ce859a224c2973d0d811ba04 554 kind=2
+module meta meta.wasm sha256:3b6ad41d8a60f6688678fda20d54ae2598766e97b7ef955b50255b2bf3705232 756 kind=0
+leaf value 0 "eve.net.ed25519/A24"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.net.ed25519/A24"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01A24"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "121665 = (486662 \xe2\x88\x92 2) / 4, as limbs"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

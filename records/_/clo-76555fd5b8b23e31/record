@@ -1,0 +1,19 @@
+vs-record 1
+name clo-76555fd5b8b23e31
+source src/java/util/AbstractMap.vs
+span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
+order 18
+module clo-76555fd5b8b23e31 clo-76555fd5b8b23e31.wasm sha256:d98195038c59f37ee8dcc6fffa8826a6e92ed92049b91a8b44b797ed9567449a 951 kind=1 cid=clo-76555fd5b8b23e31 capc=0 argc=2 arity=66
+leaf clo-76555fd5b8b23e31 0 "\x02:state"
+leaf clo-76555fd5b8b23e31 1 "get"
+leaf clo-76555fd5b8b23e31 2 "deref"
+leaf clo-76555fd5b8b23e31 3 "java.util.AbstractMap/-entries"
+leaf clo-76555fd5b8b23e31 4 "seq"
+leaf clo-76555fd5b8b23e31 5 "first"
+leaf clo-76555fd5b8b23e31 6 "second"
+leaf clo-76555fd5b8b23e31 7 "fn?"
+leaf clo-76555fd5b8b23e31 8 "accept"
+leaf clo-76555fd5b8b23e31 9 "vs.interop/invoke"
+leaf clo-76555fd5b8b23e31 10 "next"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,41 @@
+vs-record 1
+name eve.map/read-map-header
+source vendor/eve/src/eve/map.cljc
+span sha256:6f8cb76e4698c4770fda898ef34d59250f1606fe633c97dddbfb47cf9121fdea 242
+module meta meta.wasm sha256:dd6378db34874f1a07c022fa8a1e0777576d4ad66acb42769f34617fa70ab280 796 kind=0
+module fn fn.wasm sha256:c1bfef9c6e66a7e1e2ca55eedbaeb751d805aef343e989e65d5194b736093693 4380 kind=1 arity=66
+leaf meta 0 "eve.map/read-map-header"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-map-header"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Read cnt and root-off from an EveHashMap header. Returns [cnt root-off]."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01header-off"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.map/SABMAPROOT_CNT_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "number?"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-zero?"
+leaf fn 9 "mmap/load-i32"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 11 "identity"
+leaf fn 12 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "vs.core/num-ushr"
+inline eve.slab-io/read-i32
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

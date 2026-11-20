@@ -1,0 +1,16 @@
+==
+clojure.core/merge
+eve.hamt-util/popcount32
+eve.slab-io/read-i32
+eve.slab-io/read-u8
+eve.tally/children
+eve.tally/kv-refs
+list
+vs.core/num-add
+vs.core/num-mul
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+vs.macros/defn-core

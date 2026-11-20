@@ -2,10 +2,11 @@ vs-record 1
 name vs.core/coll-hex-byte
 source src/vs/core.vs
 span sha256:5f704f7cc75309f1242162307c4b361e39ca4756315570b40b77a08797ecc7ec 271
-module fn fn.wasm sha256:aa54feb0fcb0b40c7738f576ee3d11950e1883199e143d3d7278eb32e8b06904 750 kind=1
+order 4
+module fn fn.wasm sha256:792d3370a316177c2a7bf78dc2df133f6f7e87efcf4e114d7afeb3035454b0ac 750 kind=1
 leaf fn 0 "0123456789abcdef"
 leaf fn 1 "charAt"
 leaf fn 2 "vs.core/__vs-strConcat"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

@@ -12,13 +12,9 @@ vs.analyzer/accumulator-3
 vs.analyzer/form-set?
 vs.analyzer/keyword-form?
 vs.analyzer/make-list
-vs.analyzer/mx-acc-onto
 vs.analyzer/mx-err
 vs.analyzer/reader-accum-new
-vs.analyzer/reader-map
-vs.analyzer/sq-any-splice?
 vs.analyzer/sq-concat
-vs.analyzer/sq-each
 vs.analyzer/sq-intern!
 vs.analyzer/sq-nested?
 vs.analyzer/sq-splice?

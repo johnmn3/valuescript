@@ -1,6 +1,7 @@
 vs-record 1
 name vs.core/prog--realized?--1
 source src/vs/core.vs
+<<<<<<< HEAD
 span sha256:a7085f774676c67e6a347e3618f75c4d59b8623cf387840ec14b9bc651dc8ffb 711
 module fn fn.wasm sha256:eeb022408709b0a708c197abacd603acd5a4f512a312cb876c787abbb6772395 3546 kind=1
 leaf fn 0 "vs.core/rt-map?"
@@ -32,9 +33,49 @@ leaf fn 25 "realized?: not a delay, a future or a lazy seq"
 leaf fn 26 "vs.core/prog-h-throwable"
 leaf fn 27 "throw-error"
 inline vs.core/-atom-or-volatile?
+=======
+span sha256:c1b11535e62c0e8592fcdbc5f6a76dbc7107a3f9c6f321e2add8da2d2ffc2888 842
+module fn fn.wasm sha256:c0118d470a1f0324611bfcc0fad741ad1229a40f6f521aa9db3425c79088009c 2774 kind=1
+leaf fn 0 "clojure.lang.IPending"
+leaf fn 1 "isRealized"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-map?"
+leaf fn 5 "vs.core/rt-sorted?"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "vs.core/-c2-get3"
+leaf fn 9 "java.util.concurrent.FutureTask"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.core/prog-h-future-done?"
+leaf fn 12 "clojure.core/Delay"
+leaf fn 13 "\x02:cell"
+leaf fn 14 "vs.core/rt-atom-peek"
+leaf fn 15 "vs.core/rt-seqat"
+leaf fn 16 "vs.core/-atom?"
+leaf fn 17 "kind"
+leaf fn 18 "vs.core/rt-atom-meta-get"
+leaf fn 19 "future"
+leaf fn 20 "vs.core/rt-lazy?"
+leaf fn 21 "vs.core/rt-cell?"
+leaf fn 22 "vs.core/rt-epoch-pin"
+leaf fn 23 "vs.core/rt-epoch-unpin"
+leaf fn 24 "vs.core/prog-h-promise?"
+leaf fn 25 "vs.core/prog-h-promise-cell"
+leaf fn 26 "java.lang.ClassCastException"
+leaf fn 27 "realized?: not a delay, a future or a lazy seq"
+leaf fn 28 "vs.core/prog-h-throwable"
+leaf fn 29 "throw-error"
+leaf fn 30 "vs.core/rt-call1"
+leaf fn 31 "vs.core/rt-truthy?"
+>>>>>>> origin/main
 inline vs.core/lazy-realized?
 inline vs.core/prog-h-delay?
 inline vs.core/prog-h-gen-kind
 inline vs.core/prog-h-vfuture?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+<<<<<<< HEAD
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

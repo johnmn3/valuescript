@@ -1,6 +1,7 @@
 vs-record 1
 name vs.core/prog--counted?--1
 source src/vs/core.vs
+<<<<<<< HEAD
 span sha256:ba84d986a3c7a5304c708850bb19f6b15e7e285890aece3d2a92dcba1643c3f2 331
 module fn fn.wasm sha256:db7b289a5a41861390883dd8cb2af9f96278961fc105e044f1a26d9714c79145 1982 kind=1
 leaf fn 0 "vs.core/rt-arr-kind"
@@ -8,6 +9,15 @@ leaf fn 1 "vs.core/rt-cell?"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.core/line-view?"
 leaf fn 4 "vs.core/prog-h-tuple?"
+=======
+span sha256:e31de02354e4339d92743931ebc186ecdac129e6c48a8b3a97a060696485f261 394
+module fn fn.wasm sha256:93cb5f8dba18fc6e8eb9a751520a536661b765ef1650b9f7352a72dba61d63a5 1872 kind=1
+leaf fn 0 "clojure.lang.Counted"
+leaf fn 1 "vs.core/prog-h-implements?"
+leaf fn 2 "vs.core/rt-arr-kind"
+leaf fn 3 "vs.core/rt-cell?"
+leaf fn 4 "values-equal"
+>>>>>>> origin/main
 leaf fn 5 "vs.core/rt-kvec?"
 leaf fn 6 "vs.core/rt-vecform?"
 leaf fn 7 "vs.core/rt-acc?"
@@ -17,8 +27,15 @@ leaf fn 10 "vs.core/rt-cons?"
 leaf fn 11 "vs.core/rt-map?"
 leaf fn 12 "vs.core/rt-typed-kind"
 leaf fn 13 "vs.core/prog-h-host-obj?"
+<<<<<<< HEAD
 leaf fn 14 "vs.core/flat-map?"
 inline vs.core/prog-h-coll-map?
 inline vs.core/prog-h-pred-vec?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+inline vs.core/prog-h-coll-map?
+inline vs.core/prog-h-pred-vec?
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

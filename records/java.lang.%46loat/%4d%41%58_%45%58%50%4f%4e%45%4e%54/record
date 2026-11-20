@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Float/MAX_EXPONENT
+source src/java/lang/Float.vs
+span sha256:736b90a3842c1e22eddd8397869bc8fbef638540a0734ba53040afc56901a86d 22
+module value value.wasm sha256:873e7937aa0d447bfd8257e54fbf8af512f14811afc9cecd661eaedc82fe19f7 467 kind=2
+leaf value 0 "java.lang.Float/MAX_EXPONENT"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-literal
 source src/vs/wasm/backend.vs
 span sha256:cdafe11e6d711b6bb9e40953e96c67459a9318dbc2e23e6bf00025bf430bd514 1424
-module fn fn.wasm sha256:f379e39a47cf6bffc7c317716bb40e2d5547270c9fb6a0935065492dd5066be5 5673 kind=1
+module fn fn.wasm sha256:ccd4fbb6eaed2811b77cf98cf75efed4907f5555673357b33fafae3e8f87151b 5673 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/uni-flag"
 leaf fn 2 "values-equal"
@@ -54,4 +54,4 @@ inline vs.wasm.backend/f64-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/int-form
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

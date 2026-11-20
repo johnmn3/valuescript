@@ -16,8 +16,10 @@ vs-pos 1 relative
 578 2 4 21 4 109
 612 2 3 19 4 110
 613 2 3 5 4 111 vs.macros/-make-vector
-626 2 -5 21 -5 86 and
-723 2 3 5 4 111 vs.macros/-make-vector
-814 2 -12 91 -12 102
-996 2 3 5 4 111 vs.macros/-make-vector
+626 2 -4 21 -4 39
+708 2 3 5 4 111 vs.macros/-make-vector
+805 2 -12 91 -12 102
+812 2 3 5 4 111 vs.macros/-make-vector
+814 2 -10 64 -10 112 vs.macros/-val-eq
+823 2 3 5 4 111 vs.macros/-make-vector
 1007 0 0 0 0 0

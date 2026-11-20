@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-num-f64
 source src/vs/wasm/backend.vs
 span sha256:175b8d6c5bdd2de61fd61dbdbb5c97f84099c42bb8fa2111d3bf3e4d86100cca 1034
-module fn fn.wasm sha256:6df8196fd6b940880096af9721081286b103495cd7b57f59912ad512460d62fd 1928 kind=1
+module fn fn.wasm sha256:0ba83b5d85474457ac2043b5e5fdd99494904fdbffb48bc8b224bff97a106c5b 1928 kind=1
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
 leaf fn 1 "vs.wasm.backend/host-type"
 leaf fn 2 "lookup-value"
@@ -40,4 +40,4 @@ inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/unbox-f64-inline-form
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

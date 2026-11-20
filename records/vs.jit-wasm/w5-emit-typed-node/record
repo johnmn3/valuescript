@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-typed-node
 source src/vs/jit_wasm.vs
-span sha256:3ac60731903cf7a11f4ebc8d4696388ed62a517f7275718621c8341a69571a00 10354
-module fn fn.wasm sha256:2f6d429891a588db9a3e1a87f67f74d449221f79e6fc0035b3503a52fdafabc9 7157 kind=1
+span sha256:12aaa7892edd64b01e18ad08ae926676c05d79cd9fc1155cdbe6b34e898ac7b3 10190
+module fn fn.wasm sha256:5a1a19a9ce6c50027df1712175ac2ec871e90a468401485880ae06049e8eafc4 6891 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/host-abi"
 leaf fn 2 "vs.jit-wasm/w6-string-literal?"
@@ -32,32 +32,30 @@ leaf fn 25 "vs.jit-wasm/w5-mmap-load?"
 leaf fn 26 "vs.jit-wasm/w5-emit-mmap-load"
 leaf fn 27 "vs.jit-wasm/w5-field?"
 leaf fn 28 "vs.jit-wasm/w5-emit-field"
-leaf fn 29 "vs.jit-wasm/w5-rung-boxed?"
-leaf fn 30 "vs.jit-wasm/w5-emit-rung-boxed"
-leaf fn 31 "vs.jit-wasm/w5-emit-call-ah"
-leaf fn 32 "vs.jit-wasm/w5-emit-if-value"
-leaf fn 33 "vs.jit-wasm/w5-emit-do-value"
-leaf fn 34 "vs.jit-wasm/w5-emit-let-value"
-leaf fn 35 "vs.jit-wasm/w5-emit-loop-value"
-leaf fn 36 "vs.jit-wasm/mkclo-fi"
-leaf fn 37 "greater-or-equal"
-leaf fn 38 "vs.jit-wasm/w5-emit-mkclo"
-leaf fn 39 "vs.jit-wasm/wuni-emit-vector"
-leaf fn 40 "vs.jit-wasm/w5-emit-vector"
-leaf fn 41 "vs.jit-wasm/wuni-emit-map"
-leaf fn 42 "vs.jit-wasm/w5-emit-map"
-leaf fn 43 "vs.jit-wasm/wuni-emit-set"
-leaf fn 44 "vs.jit-wasm/w5-emit-set"
-leaf fn 45 "vs.jit-wasm/symref-const-machine-type"
-leaf fn 46 "vs.jit-wasm/symref-const-i32"
-leaf fn 47 "vs.jit-wasm/symref-fnidx"
-leaf fn 48 "vs.jit-wasm/callee-off-sym"
-leaf fn 49 "vs.jit-wasm/host-call-abi"
-leaf fn 50 "vs.jit-wasm/wext-fi-getvar"
-leaf fn 51 "vs.jit-wasm/w5-emit-set-bang"
-leaf fn 52 "vs.jit-wasm/w6-emit-interop"
-leaf fn 53 "vs.jit-wasm/w6-emit-new"
-leaf fn 54 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 29 "vs.jit-wasm/w5-emit-call-ah"
+leaf fn 30 "vs.jit-wasm/w5-emit-if-value"
+leaf fn 31 "vs.jit-wasm/w5-emit-do-value"
+leaf fn 32 "vs.jit-wasm/w5-emit-let-value"
+leaf fn 33 "vs.jit-wasm/w5-emit-loop-value"
+leaf fn 34 "vs.jit-wasm/mkclo-fi"
+leaf fn 35 "greater-or-equal"
+leaf fn 36 "vs.jit-wasm/w5-emit-mkclo"
+leaf fn 37 "vs.jit-wasm/wuni-emit-vector"
+leaf fn 38 "vs.jit-wasm/w5-emit-vector"
+leaf fn 39 "vs.jit-wasm/wuni-emit-map"
+leaf fn 40 "vs.jit-wasm/w5-emit-map"
+leaf fn 41 "vs.jit-wasm/wuni-emit-set"
+leaf fn 42 "vs.jit-wasm/w5-emit-set"
+leaf fn 43 "vs.jit-wasm/symref-const-machine-type"
+leaf fn 44 "vs.jit-wasm/symref-const-i32"
+leaf fn 45 "vs.jit-wasm/symref-fnidx"
+leaf fn 46 "vs.jit-wasm/callee-off-sym"
+leaf fn 47 "vs.jit-wasm/host-call-abi"
+leaf fn 48 "vs.jit-wasm/wext-fi-getvar"
+leaf fn 49 "vs.jit-wasm/w5-emit-set-bang"
+leaf fn 50 "vs.jit-wasm/w6-emit-interop"
+leaf fn 51 "vs.jit-wasm/w6-emit-new"
+leaf fn 52 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w1-emit-interned
 inline vs.jit-wasm/w5-canon-box
@@ -65,4 +63,4 @@ inline vs.jit-wasm/w5-getvar-fi
 inline vs.jit-wasm/w5-rung-type?
 inline vs.jit-wasm/w5-uni-env?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

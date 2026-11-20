@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-mm-best
 source src/vs/core.vs
 span sha256:9f76a692dd2ed9bf4105954c6ce2c5908ecd594b70d4d569fec3aef7f9f202a3 854
-module fn fn.wasm sha256:6b2c057b8213bb28074cd30c55542ec6377eda3848474071bd11a91573273b7b 3014 kind=1
+module fn fn.wasm sha256:796fd8bd8737016a95af3407eb6bcd52d95cebf7f674718e91337085f14444ff 2665 kind=1
 leaf fn 0 "vs.core/prog--nth--2"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 " vs-hierarchy-atom"
@@ -28,20 +28,8 @@ leaf fn 21 "vs.core/prog--nth--3"
 leaf fn 22 "vs.core/prog-h-isa?"
 leaf fn 23 "vs.core/prog-h-mm-prefers?"
 leaf fn 24 "vs.core/prog--next"
-leaf fn 25 "Multiple methods in multimethod '"
-leaf fn 26 "' match dispatch value: "
-leaf fn 27 "vs.core/vs-pr-str"
-leaf fn 28 " -> "
-leaf fn 29 " and "
-leaf fn 30 "vs.core/prog--str--7"
-leaf fn 31 ", and neither is preferred"
-leaf fn 32 "vs.core/rt-scat"
-leaf fn 33 "\x02:vs-type"
-leaf fn 34 "java.lang.IllegalArgumentException"
-leaf fn 35 "\x02:message"
-leaf fn 36 "throw-error"
-inline vs.core/prog-h-mm-ambiguous
+leaf fn 25 "vs.core/prog-h-mm-ambiguous"
 inline vs.core/prog-h-mm-dominates?
 inline vs.core/prog-h-mm-hier
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

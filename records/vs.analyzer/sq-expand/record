@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/sq-expand
 source src/vs/analyzer.vs
-span sha256:a866369366a9f2d55ba4bc72e5f9d0e8e1066e7c47cb6ad9a297239b4b54621c 1993
-module fn fn.wasm sha256:70b31e3219b3046855eaa4df5775dadb7093d9358992a786fb91be3c827d2944 8204 kind=1
+span sha256:d04a503fe31401bab7bacb9e2c831306cbc7582c6a70dda4aae1c6dbd2260cbd 2106
+module fn fn.wasm sha256:b2bf48d141d76f65e551f9f0e20454c1bfc406d63f09f6a7f6713723ce59b296 5858 kind=1
 leaf fn 0 "vs.analyzer/sq-def-name"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
 leaf fn 2 "/"
@@ -27,28 +27,27 @@ leaf fn 20 "vs.analyzer/sq-symbol"
 leaf fn 21 "vs.analyzer/reader-accum-push"
 leaf fn 22 "vs.analyzer/make-list"
 leaf fn 23 "list"
-leaf fn 24 "vs.analyzer/sq-any-splice?"
-leaf fn 25 "vs.analyzer/sq-concat"
-leaf fn 26 "vec"
+leaf fn 24 "vs.analyzer/sq-concat"
+leaf fn 25 "apply"
+leaf fn 26 "vector"
 leaf fn 27 "vs.analyzer/form-set?"
-leaf fn 28 "set"
-leaf fn 29 "apply"
-leaf fn 30 "hash-map"
-leaf fn 31 "vs.reader-host/makeMap"
-leaf fn 32 "vs.analyzer/string-form?"
-leaf fn 33 "vs.analyzer/keyword-form?"
-leaf fn 34 "vs.analyzer/__vs-isNumberForm"
-leaf fn 35 "vs.core/rt-char?"
+leaf fn 28 "hash-set"
+leaf fn 29 "hash-map"
+leaf fn 30 "vs.analyzer/string-form?"
+leaf fn 31 "vs.analyzer/keyword-form?"
+leaf fn 32 "vs.analyzer/__vs-isNumberForm"
+leaf fn 33 "vs.core/rt-char?"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
-inline vs.analyzer/mx-acc-onto
 inline vs.analyzer/mx-err
-inline vs.analyzer/reader-map
-inline vs.analyzer/sq-each
 inline vs.analyzer/sq-intern!
 inline vs.analyzer/sq-nested?
 inline vs.analyzer/sq-splice?
 inline vs.analyzer/sq-unquote?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+<<<<<<< HEAD
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

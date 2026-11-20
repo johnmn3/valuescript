@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-355 2 -5 19 -5 46 vs.reader/vs-read-unicode-code
+355 2 -18 9 -18 28 vs.reader/vs-read-unicode-code
 793 2 2 3 2 39
 800 0 0 0 0 0

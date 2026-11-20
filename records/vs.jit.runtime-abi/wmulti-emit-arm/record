@@ -1,13 +1,13 @@
 vs-record 1
 name vs.jit.runtime-abi/wmulti-emit-arm
 source src/vs/jit/runtime_abi.vs
-span sha256:a4f2dfc4c7eb762862f171828da9e80dd445876aa14d250070f80dd8ca539f8d 1664
-module fn fn.wasm sha256:f75f6bf71f3059de9cdd0d6b7d95471e0f1c21270bb204408fd16c4d0c281f29 2224 kind=1
-leaf fn 0 "body"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "params"
-leaf fn 3 "vs.jit-wasm/ir-count"
-leaf fn 4 "nth"
+span sha256:c5c30aa3710be268bd183298b1562fa2900ee4a30f2f5fa262d66c842082acfa 1548
+module fn fn.wasm sha256:bcad1a6c0678d34a7965b7b7a54aef7217963156b032534da22ea669734671fe 2297 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "body"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "params"
+leaf fn 4 "vs.jit-wasm/ir-count"
 leaf fn 5 "vs.jit.wasm-builder/local-get"
 leaf fn 6 "vs.jit.wasm-builder/i32-const"
 leaf fn 7 "vs.jit.wasm-builder/i32-eq"
@@ -27,12 +27,14 @@ leaf fn 20 "vs.jit-wasm/w6-mt-host"
 leaf fn 21 "vs.jit-wasm/w5-emit-as"
 leaf fn 22 "vs.jit-wasm/w5-emit-sc-close-all"
 leaf fn 23 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 24 "vs.jit.runtime-abi/wmulti-emit-arm"
-leaf fn 25 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 26 "\x02:ok"
-leaf fn 27 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 24 "cons"
+leaf fn 25 "seq-rest"
+leaf fn 26 "vs.jit.runtime-abi/wmulti-emit-arm"
+leaf fn 27 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 28 "\x02:ok"
+leaf fn 29 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.jit.runtime-abi/arity-nth
 inline vs.jit.runtime-abi/ir-body
 inline vs.jit.runtime-abi/param-count
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

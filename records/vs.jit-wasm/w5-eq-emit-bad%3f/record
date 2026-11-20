@@ -11,4 +11,4 @@ leaf fn 4 "vs.jit.wasm-builder/i32-mul"
 leaf fn 5 "vs.jit.wasm-builder/i32-ge-u"
 leaf fn 6 "vs.jit.wasm-builder/i32-or"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

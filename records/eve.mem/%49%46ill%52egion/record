@@ -1,0 +1,45 @@
+vs-record 1
+name eve.mem/IFillRegion
+source vendor/eve/src/eve/mem.cljc
+span sha256:b674e1f7aa7ceefb2230a77a2bf718bbebdc69a290c631e0af2dd0ad54fc34b1 136
+module value value.wasm sha256:668299a048886613c8d411e01e8bc79b7895bcb99a6df8774446ee2ea1b565e6 407 kind=2
+module meta meta.wasm sha256:c5160009e12bfd143d5703bb7ab637c3aea19f6e87ad037a1c48853efb5ec8a0 406 kind=0
+module meta.1 meta.1.wasm sha256:fcd19801fc226b9b7cfe416ef4cd0a8b145854a878269d44490ed32483328902 669 kind=0
+module meta.2 meta.2.wasm sha256:51a19f9aaa023adbdf9da23c5a4fc22c9100a383a3d66d9f7b16311e2abe000d 655 kind=0
+leaf value 0 "eve.mem/IFillRegion"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.mem/IFillRegion"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.mem/IFillRegion--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.mem"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IFillRegion--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.mem/IFillRegion--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.mem"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IFillRegion--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+inline eve.mem/IFillRegion--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

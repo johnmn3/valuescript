@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-read
 source src/vs/core.vs
 span sha256:edd4cc961bd4bda870a9f1a3f5ccc56f2f57a37828e80fce636ed89ba76a0064 1744
-module fn fn.wasm sha256:b66b39126f7bd54552b089ad9c78fd8c77f464e2e73710cb5892980acf2f267e 5195 kind=1
+module fn fn.wasm sha256:fbe80f1dfea73cf3bf543c10ffe37ae73980388f1a8abe8a75c69bee5892f796 5086 kind=1
 leaf fn 0 "vs.core/rt-vec-in?"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "values-equal"
@@ -39,4 +39,4 @@ inline vs.core/prog-h-edn-at
 inline vs.core/prog-h-edn-err
 inline vs.core/prog-h-edn-skip
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

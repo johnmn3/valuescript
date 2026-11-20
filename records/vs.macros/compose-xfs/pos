@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-349 2 -2 44 -2 70 vs.macros/path-thread
+349 2 2 16 2 47
 358 2 2 7 2 50 vs.macros/-val-eq
 745 2 2 3 4 56
 747 2 3 5 3 18

@@ -1,0 +1,16 @@
+vs-record 1
+name eve.deftype-proto.serialize/header-disposers
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:48e38e401250d69fc626b95910954871d1dadeb72dfc7971013898f89be9f949 36
+module value value.wasm sha256:d7fb25af6448cf5f436d6bee08b1c5d27cbbd50cd9187f45d7e85fbb3df0eebc 642 kind=2
+module meta meta.wasm sha256:eee093df1ea61e4b56ba2a02b9fc674d098e440740889f385265eefb8ec832dd 509 kind=0
+leaf value 0 "eve.deftype-proto.serialize/header-disposers"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-a06c1fcad04d8cd3"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.serialize/header-disposers"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

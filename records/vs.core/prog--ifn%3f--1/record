@@ -1,6 +1,7 @@
 vs-record 1
 name vs.core/prog--ifn?--1
 source src/vs/core.vs
+<<<<<<< HEAD
 span sha256:2cd959e9bf7047e350fbd5e352dd1b733841de22a4c08e8db7e180682c1a428b 426
 module fn fn.wasm sha256:92e79e8fb3b6c0071995b25f1bdc9150abeb4edef99a4fc6f7c07b2c66a70024 2091 kind=1
 leaf fn 0 "vs.core/rt-raw?"
@@ -10,6 +11,17 @@ leaf fn 3 "vs.core/rt-kw?"
 leaf fn 4 "vs.core/rt-var?"
 leaf fn 5 "vs.core/line-view?"
 leaf fn 6 "vs.core/prog-h-tuple?"
+=======
+span sha256:577377510198378397b8d15124d99d65c0322b7f5b41a7e2aa9a81516604c903 477
+module fn fn.wasm sha256:28d0c2cfd4e88b89725ff76a33410fa07717199241bb99890459513ea2768499 1977 kind=1
+leaf fn 0 "clojure.lang.IFn"
+leaf fn 1 "vs.core/prog-h-implements?"
+leaf fn 2 "vs.core/rt-raw?"
+leaf fn 3 "vs.core/rt-fn?"
+leaf fn 4 "vs.core/rt-sym?"
+leaf fn 5 "vs.core/rt-kw?"
+leaf fn 6 "vs.core/rt-var?"
+>>>>>>> origin/main
 leaf fn 7 "vs.core/rt-kvec?"
 leaf fn 8 "vs.core/rt-vecform?"
 leaf fn 9 "vs.core/rt-acc?"
@@ -21,7 +33,13 @@ leaf fn 14 "vs.core/rt-nil"
 leaf fn 15 "vs.core/-c2-get3"
 leaf fn 16 "clojure.core.Promise"
 leaf fn 17 "values-equal"
+<<<<<<< HEAD
 leaf fn 18 "vs.core/flat-map?"
 inline vs.core/prog-h-pred-vec?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+inline vs.core/prog-h-pred-vec?
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

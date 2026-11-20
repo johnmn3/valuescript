@@ -1,0 +1,20 @@
+vs-record 1
+name eve.map/reset-pools!
+source vendor/eve/src/eve/map.cljc
+span sha256:e680e7d43345fc0156423018b2aab4f1f93a2b201117f3e73d46fb9288210ae6 26
+module meta meta.wasm sha256:8afbec0132285a85dcf969ef886b58a5533f1e44da319a6266a2ceafab7b2d55 620 kind=0
+module fn fn.wasm sha256:5e8f1e71bcfc9a1b225cee7c5e37d9dcca171e755ac9749f89b16d7f454a4218 329 kind=1 arity=64
+leaf meta 0 "eve.map/reset-pools!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01reset-pools!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "list"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

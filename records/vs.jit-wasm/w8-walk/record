@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w8-walk
 source src/vs/jit_wasm.vs
 span sha256:f4040a69e63ba18e4bc29a7bdcc27d098e874966a335b067870bc4673a30b213 3548
-module fn fn.wasm sha256:8b155bc70e690c21c5547efd0f83c1fd08e8e877cd8c2786ffd114cbc39205ea 5833 kind=1
+module fn fn.wasm sha256:c218c90278fee77df02072f872e465909159722255e627451c98c0af81efa13e 5833 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
 leaf fn 2 "greater-or-equal"
@@ -36,4 +36,4 @@ leaf fn 29 "template"
 inline vs.jit-wasm/-ir-args
 inline vs.jit-wasm/ir-type-key
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

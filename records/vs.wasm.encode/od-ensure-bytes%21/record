@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/od-ensure-bytes!
 source src/vs/wasm/encode.vs
 span sha256:67cf1b66acfe103511aacc820a132c1d0c5ad72e66560a860d88fe417f49a232 80
-module fn fn.wasm sha256:d6ddfbb2e58a5fa3973b767c970bc746bf9b4b0927be1d8c9c8301054bb671cc 1136 kind=1
+module fn fn.wasm sha256:fa96ce81815da065acc44c32fcd81b4bfb91eca42575896617e248cc14570834 1132 kind=1
 leaf fn 0 "vs.wasm.encode/od-byte-state"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -16,4 +16,4 @@ leaf fn 9 "identity"
 leaf fn 10 "reset!"
 inline vs.wasm.encode/od-init-bytes!
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/rd-fc-aware
 source src/vs/analyzer.vs
-span sha256:069eb6b567f7e7b1ca0c88b6870e49f5b7ee630accf043b8143ca8c312ab01a8 697
-module fn fn.wasm sha256:9b3cb29ff30495b2c978b27dd5e0650955f639f9b1b1375943a6b3ece12bc085 2533 kind=1
+span sha256:40db65c898f9a7f293e10aace7edfc61de4b49508ea88dee9628c24e547fef57 827
+module fn fn.wasm sha256:2305259ccdfcfaec27c31e5a80bc1a337dfc58cec39f5cb18984d415627bcc30 2696 kind=1
 leaf fn 0 "vs.analyzer/rd-core-ok?"
 leaf fn 1 "conj!"
 leaf fn 2 "mapv"
@@ -18,26 +18,27 @@ leaf fn 11 "vs.analyzer/reader-accum-new"
 leaf fn 12 "js-nth"
 leaf fn 13 "flat"
 leaf fn 14 "values-equal"
-leaf fn 15 "atom"
-leaf fn 16 "vs.analyzer/rd-fc-walk"
-leaf fn 17 "deref"
-leaf fn 18 "vs.analyzer/rd-count"
-leaf fn 19 "VSF: "
-leaf fn 20 " read by cursor sites, no force"
-leaf fn 21 "str"
-leaf fn 22 "vs.analyzer/rd-trace-mode"
-leaf fn 23 "lookup-value"
-leaf fn 24 "VS_ROW_TRACE"
-leaf fn 25 "System/getenv"
-leaf fn 26 "1"
-leaf fn 27 "reset!"
-leaf fn 28 "VS_ROW_TRACE "
-leaf fn 29 "println"
-leaf fn 30 "vs.analyzer/reader-accum-push"
-leaf fn 31 "vs.analyzer/make-vector"
-leaf fn 32 "vs.analyzer/accumulator-2"
+leaf fn 15 "vs.analyzer/rd-fc-rt"
+leaf fn 16 "lookup-value"
+leaf fn 17 "reset!"
+leaf fn 18 "atom"
+leaf fn 19 "vs.analyzer/rd-fc-walk"
+leaf fn 20 "deref"
+leaf fn 21 "vs.analyzer/rd-count"
+leaf fn 22 "VSF: "
+leaf fn 23 " read by cursor sites, no force"
+leaf fn 24 "str"
+leaf fn 25 "vs.analyzer/rd-trace-mode"
+leaf fn 26 "VS_ROW_TRACE"
+leaf fn 27 "System/getenv"
+leaf fn 28 "1"
+leaf fn 29 "VS_ROW_TRACE "
+leaf fn 30 "println"
+leaf fn 31 "vs.analyzer/reader-accum-push"
+leaf fn 32 "vs.analyzer/make-vector"
+leaf fn 33 "vs.analyzer/accumulator-2"
 inline vs.analyzer/rd-fc-ok?
 inline vs.analyzer/rd-fc-rewrite
 inline vs.analyzer/rd-trace!
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b

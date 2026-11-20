@@ -1,11 +1,10 @@
 vs-record 1
 name vs.core/prog-h-coll-map?
 source src/vs/core.vs
-span sha256:9f876cfd06eedd8f3027f54065b3981d0e6a5d51f775e79eb7c4504c5951559d 130
-module fn fn.wasm sha256:a66566490ed015a7041f10c98ce561091b467d2022f075292b6ab3741ad12f0a 678 kind=1
+span sha256:fec2d25d396623d94deaece2ce966b6de216032161839d9bc2743002344b9b4a 122
+module fn fn.wasm sha256:7d6603452a29f1dcf31b05e89840be0ad2834a1ec544c2c42fecbbe8eb147228 653 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-typed-kind"
 leaf fn 2 "vs.core/prog-h-host-obj?"
-leaf fn 3 "vs.core/flat-map?"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

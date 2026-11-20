@@ -1,9 +1,13 @@
 == fn
 vs-pos 1 relative
 354 2 2 11 2 23 vs.wasm.encode/fidx
-683 2 -1 38 -1 54 vs.wasm.encode/fnth
+411 2 -1 46 -1 53
+469 2 2 11 2 23 vs.wasm.encode/fidx
+669 2 0 26 0 60
+682 2 2 11 2 23 vs.wasm.encode/fidx
+683 2 -1 29 -1 37
 695 2 2 11 2 23 vs.wasm.encode/fidx
-708 2 -1 11 -1 22 vs.wasm.encode/fidx
+708 2 -1 25 -1 60
 722 2 2 11 2 23 vs.wasm.encode/fidx
 724 2 2 3 2 67
 726 2 2 29 2 37

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-vfuture-await-one
 source src/vs/core.vs
 span sha256:20332dea9d1ec81accce1fb695745e1d32f68894f34e8d0e248052fa2a12c2a7 679
-module fn fn.wasm sha256:c87bf4eb5f6c7c3680d7113f18903c146b73c18ca72bce9d6c71029a9de0529f 2030 kind=1
+module fn fn.wasm sha256:04e2725eea9177aa3757a57ba308d9d22bc65a18b6a790ee5bc953e1b394099b 2077 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -12,21 +12,24 @@ leaf fn 5 "java.util.concurrent.FutureTask"
 leaf fn 6 "values-equal"
 leaf fn 7 "\x02:slot"
 leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/prog-h-vfuture-status"
-leaf fn 10 "\x02:thunk"
-leaf fn 11 "vs.core/prog-h-vfuture-force"
-leaf fn 12 "vs.core/rt-num?"
-leaf fn 13 "vs.core/rt-trunc"
-leaf fn 14 "java.lang.ClassCastException"
-leaf fn 15 "deref: ms must be a number"
-leaf fn 16 "vs.core/prog-h-throwable"
-leaf fn 17 "throw-error"
-leaf fn 18 "vs.core/prog-h-vfuture-slot-await"
-leaf fn 19 "vs.core/prog-h-future-done?"
+leaf fn 9 "\x02:cell"
+leaf fn 10 "vs.core/rt-atom-peek"
+leaf fn 11 "vs.core/rt-seqat"
+leaf fn 12 "\x02:thunk"
+leaf fn 13 "vs.core/prog-h-vfuture-force"
+leaf fn 14 "vs.core/rt-num?"
+leaf fn 15 "vs.core/rt-trunc"
+leaf fn 16 "java.lang.ClassCastException"
+leaf fn 17 "deref: ms must be a number"
+leaf fn 18 "vs.core/prog-h-throwable"
+leaf fn 19 "throw-error"
+leaf fn 20 "vs.core/prog-h-vfuture-slot-await"
+leaf fn 21 "vs.core/prog-h-future-done?"
 inline vs.core/prog-h-await-timeout-ms
 inline vs.core/prog-h-slot-settled?
 inline vs.core/prog-h-vfuture-slot
+inline vs.core/prog-h-vfuture-status
 inline vs.core/prog-h-vfuture-thunk
 inline vs.core/prog-h-vfuture?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -6,4 +6,4 @@ module fn fn.wasm sha256:83a2d1e4d67e21205096a210b16d22b3167dd661742dc9455b934da
 leaf fn 0 "vs.jit-wasm/w5-env-put"
 inline vs.jit-wasm/w5-rung-key
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,20 @@
+vs-record 1
+name clo-cc36e0f59576804a
+source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
+span sha256:90f12e5890cebd8138039f0c4855472aad6e26a2c964ce9e3e09e752787f67b8 1576
+order 1010897
+module clo-cc36e0f59576804a clo-cc36e0f59576804a.wasm sha256:8c46343d60896dc4a1b63b8302aec599239ad8cda299c904bad5de1da26e2504 926 kind=1 cid=clo-cc36e0f59576804a capc=1 argc=1 arity=66
+leaf clo-cc36e0f59576804a 0 "vec"
+leaf clo-cc36e0f59576804a 1 "vs.core/char-count"
+leaf clo-cc36e0f59576804a 2 "vs.core/num-equals"
+leaf clo-cc36e0f59576804a 3 "ed25519: a seed is 32 bytes"
+leaf clo-cc36e0f59576804a 4 "\x02:count"
+leaf clo-cc36e0f59576804a 5 "vs.core/rt-kvmap-own"
+leaf clo-cc36e0f59576804a 6 "ex-info"
+leaf clo-cc36e0f59576804a 7 "throw-error"
+leaf clo-cc36e0f59576804a 8 "subvec"
+leaf clo-cc36e0f59576804a 9 "clo-b50fd3541b0453a1"
+leaf clo-cc36e0f59576804a 10 "update"
+leaf clo-cc36e0f59576804a 11 "clo-96cb9aca25816c56"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

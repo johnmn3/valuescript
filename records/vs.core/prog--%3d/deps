@@ -1,2 +1,6 @@
 =
+vs.core/prog-h-iface-method
+vs.core/rt-call2
+vs.core/rt-nil?
+vs.core/rt-truthy?
 vs.macros/defn-core

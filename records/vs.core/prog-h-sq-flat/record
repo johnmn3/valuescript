@@ -2,14 +2,19 @@ vs-record 1
 name vs.core/prog-h-sq-flat
 source src/vs/core.vs
 span sha256:c8f26b8ff30fda8fad9271c398ee0beca61f001f8f7b2590a1173162f7e66787 319
-module fn fn.wasm sha256:7c4dc887c9ae2c631f54dc7766580fbb0234e057dcbe4284e4486d46de959cbe 714 kind=1
+module fn fn.wasm sha256:c7b2f7a26873af0190623e967fd6c7cdb9f8352df898d2c32e0b3787e6516e6f 2981 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/prog--seq"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-accvec"
 leaf fn 4 "vs.core/prog--first"
-leaf fn 5 "vs.core/-c2-nth2"
-leaf fn 6 "vs.core/rt-accpush"
-leaf fn 7 "vs.core/prog--next"
-layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/vector-nth2"
+leaf fn 7 "js-array?"
+leaf fn 8 "vs.core/coll-nth-total"
+leaf fn 9 "vs.core/lazy-nth"
+leaf fn 10 "vs.core/rt-accpush"
+leaf fn 11 "vs.core/prog--next"
+inline vs.core/-c2-nth2
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

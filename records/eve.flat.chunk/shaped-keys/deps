@@ -1,0 +1,15 @@
+clojure.core/merge
+eve.flat.chunk/sort-by-key-bytes
+every?
+keys
+keyword?
+list
+string?
+symbol?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core

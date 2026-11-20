@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:cd47e764f6ee5c22f59662531592a8d8878685c59a223e3e8519deb80f1f24cb 35
+module value value.wasm sha256:45878727bcb76dff1fd55c4ec1f1335324726760a4ecb15e0b6ce374d6fdb973 483 kind=2
+module meta meta.wasm sha256:f3ccff47c997584c2eab882d9af40cf7eb3274a8c777f9b670c0119fce6a28d2 736 kind=0
+leaf value 0 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01DESC_BLOCK_CAPACITY"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,53 @@
+vs-record 1
+name eve.deftype.registry/claim-type-id!
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:3fa83ec6db47a308312ac861c90d49c3b34eb2bce4f56921bdbf6d9360cc1c41 539
+module meta meta.wasm sha256:6f408601ca2d97a9380765e098ad1be307dbec7e6342e186bfe286a2a8da6f4e 846 kind=0
+module fn fn.wasm sha256:7bec04986ef422cd3e628c4a051980b4dac95a8d035ea2217a8c0a6c7c987e34 2191 kind=1 arity=65
+leaf meta 0 "eve.deftype.registry/claim-type-id!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype.registry"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01claim-type-id!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[type-id name-hash] for the eve-deftype named type-key. Throws when\x0a   another type in this process already holds both."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01type-key"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype.registry/type-id-base"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.codec/value->eve-bytes"
+leaf fn 3 "eve.hamt-util/xxh3-128-native-impl"
+leaf fn 4 "deref"
+leaf fn 5 "eve.hamt-util/xxh3-128-portable"
+leaf fn 6 "eve.hamt-util/fold-hash-int"
+leaf fn 7 "eve.deftype.registry/type-id-count"
+leaf fn 8 "vs.core/num-mod"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.core/num-band"
+leaf fn 11 "eve.deftype.registry/claimed"
+leaf fn 12 "update"
+leaf fn 13 "clo-44a2b789e4e02359"
+leaf fn 14 "swap!"
+leaf fn 15 "get"
+leaf fn 16 "vs.core/num-not-equals"
+leaf fn 17 "eve-deftype "
+leaf fn 18 " and "
+leaf fn 19 " have the same type-id and name hash; rename one"
+leaf fn 20 "str"
+leaf fn 21 "\x02:type-key"
+leaf fn 22 "\x02:holder"
+leaf fn 23 "\x02:id"
+leaf fn 24 "vs.core/rt-kvmap-own"
+leaf fn 25 "ex-info"
+leaf fn 26 "throw-error"
+inline eve.deftype.registry/name-hash-of
+inline eve.deftype.registry/type-id-of
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

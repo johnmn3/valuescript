@@ -1,0 +1,32 @@
+vs-record 1
+name eve.deftype-proto.alloc/mmap-domain-sio!
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:36f70d5cee41f7b70a2160c3778f3a808c25f893b3f9c669254d96ef8caf6ded 518
+module meta meta.wasm sha256:3ecaa7d44e507d6f5f29131630483daaddf12484d51db487fefae1788a13f468 1122 kind=0
+module fn fn.wasm sha256:9a7cb8244957ad3226155099fa2ec9f6b12f948f30118412b5b2fb16a96b13e6 626 kind=1 arity=66
+leaf meta 0 "eve.deftype-proto.alloc/mmap-domain-sio!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mmap-domain-sio!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The slab I/O of the mmap domain at base-path: {base}.slab0\xe2\x80\x935 (+ .bm) and\x0a   .slab6. opts: :create? (initialise fresh files; else open existing),\x0a   :capacities {class-idx blocks}, :lustre? (fcntl-locked regions),\x0a   :mem-budget (domain byte budget; growth past it is refused and named),\x0a   :segment-bytes (region mapping window; absent = the adapter's default)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01base-path"
+leaf meta 12 "\x01opts"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.alloc/host-slab"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:mmap-domain-sio!"
+leaf fn 4 "get"
+leaf fn 5 "eve.deftype-proto.alloc/jvm-mmap-domain-sio!"
+inline eve.deftype-proto.alloc/host-op
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

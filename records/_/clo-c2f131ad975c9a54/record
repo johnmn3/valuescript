@@ -1,0 +1,11 @@
+vs-record 1
+name clo-c2f131ad975c9a54
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:8f9aa630d044cffd800d2a9a441f5469623e1f970cffadf5c4f1367ef0487a1c 409
+order 3
+module clo-c2f131ad975c9a54 clo-c2f131ad975c9a54.wasm sha256:9613632a76fdaa1c73f8dcbb46a2cdaab09bc3b48f7a038126f08a963c0a0306 556 kind=1 cid=clo-c2f131ad975c9a54 capc=0 argc=1 arity=65
+leaf clo-c2f131ad975c9a54 0 "clo-ac558481e559fa93"
+leaf clo-c2f131ad975c9a54 1 "vs.core/num-bigint"
+leaf clo-c2f131ad975c9a54 2 "reduce"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

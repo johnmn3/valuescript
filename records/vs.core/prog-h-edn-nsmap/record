@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-nsmap
 source src/vs/core.vs
 span sha256:d5efa94aefa0f82ba8d8410b0bf4b40c3a51b6fc5564ff869f018b32d92a4f15 1857
-module fn fn.wasm sha256:9abacc961740b9f664a93a62612a529e23d1577794cdf225927d89db6b2c0bce 6220 kind=1
+module fn fn.wasm sha256:16d27f5885669bf655077a5b4756fb813beda7916559b4178a4749568d485af0 5813 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-edn-read"
 leaf fn 2 "vs.core/prog--nth--3"
@@ -48,12 +48,7 @@ leaf fn 41 "_"
 leaf fn 42 "vs.core/prog-h-edn-map-of"
 leaf fn 43 "Namespaced map must specify a map"
 leaf fn 44 "Namespaced map must specify a valid namespace: "
-leaf fn 45 "vs.core/rt-text?"
-leaf fn 46 "vs.core/rt-num?"
-leaf fn 47 "vs.core/rt-str1"
-leaf fn 48 "vs.core/deferred-text?"
-leaf fn 49 "vs.core/materialise-text!"
-leaf fn 50 "vs.core/prog-h-str1"
+leaf fn 45 "vs.core/prog-h-str1"
 inline vs.core/prog--keyword--2
 inline vs.core/prog--rem--2
 inline vs.core/prog--str--1
@@ -64,4 +59,4 @@ inline vs.core/prog-h-edn-delimited
 inline vs.core/prog-h-edn-err
 inline vs.core/prog-h-edn-skip
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

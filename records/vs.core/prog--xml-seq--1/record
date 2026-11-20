@@ -4,7 +4,7 @@ source src/vs/core.vs
 span sha256:2d6db57adef57d10dc89f980be49a2803ce7bdcaac25d3e2635a9902e374e52c 139
 module fn fn.wasm sha256:c60c1e4e52ad9348958754ac456fe67466f2c4998378de91c38d0417e0668c4a 464 kind=1
 module clo-af0655d8a8393925 clo-af0655d8a8393925.wasm sha256:ae41140d1f4df357caa62b9334b3cd845e53651eadb25ebd73415ff9bb5849f5 879 kind=1 cid=clo-af0655d8a8393925 capc=0 argc=1
-module clo-2f248c9dee7dd3eb clo-2f248c9dee7dd3eb.wasm sha256:6484958f836139804172500822cc3906af51a20099062d5c27afc19f0b0e4a94 569 kind=1 cid=clo-2f248c9dee7dd3eb capc=0 argc=1
+module clo-2f248c9dee7dd3eb clo-2f248c9dee7dd3eb.wasm sha256:1a03038df9fede123b7f7407e470966d67879c2c2eee528c4c71c000b9df284e 796 kind=1 cid=clo-2f248c9dee7dd3eb capc=0 argc=1
 leaf fn 0 "clo-af0655d8a8393925"
 leaf fn 1 "clo-2f248c9dee7dd3eb"
 leaf fn 2 "vs.core/prog-h-tree-walk"
@@ -16,9 +16,18 @@ leaf clo-2f248c9dee7dd3eb 0 "vs.core/rt-text?"
 leaf clo-2f248c9dee7dd3eb 1 "\x02:content"
 leaf clo-2f248c9dee7dd3eb 2 "vs.core/rt-nil"
 leaf clo-2f248c9dee7dd3eb 3 "vs.core/rt-str-char-at"
-leaf clo-2f248c9dee7dd3eb 4 "vs.core/-c2-get3"
-leaf clo-2f248c9dee7dd3eb 5 "vs.core/prog--seq"
+leaf clo-2f248c9dee7dd3eb 4 "clojure.lang.ILookup"
+leaf clo-2f248c9dee7dd3eb 5 "valAt"
+leaf clo-2f248c9dee7dd3eb 6 "vs.core/prog-h-iface-method"
+leaf clo-2f248c9dee7dd3eb 7 "vs.core/rt-nil?"
+leaf clo-2f248c9dee7dd3eb 8 "vs.core/-c2-get3"
+leaf clo-2f248c9dee7dd3eb 9 "vs.core/rt-call2"
+leaf clo-2f248c9dee7dd3eb 10 "vs.core/prog--seq"
 inline vs.core/prog--get--2
 inline vs.core/prog--string?--1
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+<<<<<<< HEAD
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

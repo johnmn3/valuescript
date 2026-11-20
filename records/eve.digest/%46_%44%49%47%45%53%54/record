@@ -1,0 +1,22 @@
+vs-record 1
+name eve.digest/F_DIGEST
+source vendor/eve/src/eve/digest.cljc
+span sha256:d207d29a47ccb82751f25b8a4e6a7abcf209c8abb6ec0253f6c4ef4e2a3c2dfe 25
+module value value.wasm sha256:cf073a60966baf0f704405d891614696fc1dc034ce8e99d6d1ccf438576a4109 457 kind=2
+module meta meta.wasm sha256:02066cd7005e51ab7b7f4ea08e2801b2e18b06a728913b863c97e0f0f7e92444 684 kind=0
+leaf value 0 "eve.digest/F_DIGEST"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.digest/F_DIGEST"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.digest"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01F_DIGEST"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

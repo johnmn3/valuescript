@@ -1,0 +1,34 @@
+vs-record 1
+name eve.mem/bitmap-bits-in-region
+source vendor/eve/src/eve/mem.cljc
+span sha256:a15794f0760482175690fcf70b8c72c04e624b7aea37fcd306dd3a503cf44f14 504
+module meta meta.wasm sha256:db30a802ece295086189ced8cf2a35181d3f74fdbe8bbc5d3b520276158ba147 1132 kind=0
+module fn fn.wasm sha256:a0987f6eafa51416e00b74aedc43c8eff15415ee303d4863a572d21c8699aeb0 864 kind=1 arity=66
+leaf meta 0 "eve.mem/bitmap-bits-in-region"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.mem"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bitmap-bits-in-region"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "How many bitmap bits region actually holds past bm-byte-offset, in\x0a   whole words. A remap publishes a grown class new region before its\x0a   new total, so a reader can hold the new total with the old, shorter\x0a   region; scans clamp to this so the unmapped remainder reads as full\x0a   (the caller takes its grow/spill path) instead of throwing."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01region"
+leaf meta 12 "\x01bm-byte-offset"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.mem/IMemRegion--vs-t--byte-length"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/num-pos?"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "vs.core/num-mul"
+inline eve.mem/-byte-length
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

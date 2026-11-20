@@ -414,10 +414,6 @@
    ;; carrier (core.vs), which the generated vocabulary leaves out as an internal name — its thunk is the
    ;; interpreted fn, run once when the seq is first read (OUTPUT-CONTROL.md §11)
    "lazy-seq*" (fn [thunk] (lazy-seq* thunk))
-   ;; `delay`'s and `time`'s expansions, `(delay* (fn* [] body))` / `(time* (fn* [] body))` (macros.vs), the same
-   ;; shape and the same omission. MEASURED without: cohost.shim's run-time load stopped with "Unable to resolve
-   ;; symbol: delay*"
-   "delay*" (fn [thunk] (delay* thunk)) "time*" (fn [thunk] (time* thunk))
    "clojure.core/println" r-println "clojure.core/require" r-require
    ;; no JVM: every system property is absent (editors probe java.version — Calva's interrupt
    ;; does, vs/repl/REPL-DECISIONS.md E13); the environment is the host's
@@ -474,14 +470,7 @@
   [forms]
   (loop [i 0 nm (ev/current-ns)]
     (when (< i (count forms))
-      ;; only a form's head and its second element are read here: the whole form as data would resolve its
-      ;; auto-resolved keywords before the file's `ns` form has run (MEASURED: a library naming ::alias/k after its
-      ;; own (:require [… :as alias]) stopped at this pass with "Invalid token")
-      (let [f (nth forms i)
-            v (if (and (vs.analyzer/mx-seq-form? f) (> (vs.compiler-utils/form-count f) 1))
-                (list (ev/form-val (vs.compiler-utils/form-nth f 0)) (ev/form-val (vs.compiler-utils/form-nth f 1)))
-                nil)
-            h (head-name v)]
+      (let [v (ev/form-val (nth forms i)) h (head-name v)]
         (cond
           (and (= h "ns") (symbol? (second v))) (recur (inc i) (str (second v)))
           (and h (contains? -def-heads h) (symbol? (second v)))
@@ -636,20 +625,11 @@
     (swap! ev/ctx assoc :*e e)
     (if (and (vs.core/rt-thrown? r) (ev/output-limit-abort? e)) (assoc res :abort true) res)))
 
-(defn- form-val
-  "the reader form f as data, its auto-resolved keywords (::k, ::alias/k) resolved first against THE SESSION's
-   namespace — the analyzer's own rule (vs.analyzer/auto-kw-normalize over this namespace's context). ev/form-val
-   alone resolves them against the program's namespace table, which holds no alias a session's require made:
-   MEASURED, `(require '[clojure.string :as s])` then `::s/x`, and a required library whose body names `::io/file`
-   after `[cohost.io :as io]`, each stopped with \"Invalid token\"; cohost.shim did not load."
-  [f]
-  (ev/form-val (vs.analyzer/auto-kw-normalize f (nsc-for (ev/current-ns)))))
-
 (defn eval-form
   "one reader form -> a result map"
   [f]
   (ev/reset-frames!)
-  (let [v (form-val f)
+  (let [v (ev/form-val f)
         h (head-name v)
         res (cond
               (= h "ns")
@@ -790,7 +770,7 @@
   "one reader form in the current namespace -> its value, evaluated as eval-form evaluates one (the REPL's `ns`; the
    compiler's analyzer, then the evaluator), a failure raised"
   [f]
-  (let [v (form-val f)]
+  (let [v (ev/form-val f)]
     (if (= (head-name v) "ns")
       (let [r (vs.core/rt-try-any (fn [] (eval-ns-form! f v)))]
         (if (caught? r) (raise! :eval r) nil))

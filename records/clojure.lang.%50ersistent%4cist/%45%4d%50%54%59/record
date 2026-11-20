@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.PersistentList/EMPTY
+source src/clojure/lang/PersistentList.vs
+span sha256:cc7b23782f363a16544b0070ba7eee740979804e2f743adba621b5086ea84b72 18
+module value value.wasm sha256:4dcc6b6e9ce6f150e206dbe83a332d792f0205ccf75c7fe4bc3519771c21e0db 481 kind=2
+leaf value 0 "clojure.lang.PersistentList/EMPTY"
+leaf value 1 "list"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

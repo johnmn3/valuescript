@@ -1,0 +1,26 @@
+vs-record 1
+name eve.thread-host/mesh?
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:e9f076aa7995d93e2b3f2a1b43caa5b51675d1b4abd3c3edfd1cff057cad1dbf 243
+module meta meta.wasm sha256:955c5245402c94bc5f0a9b70e0993fc4b02905ab33baa63af77397b15e3ec4fa 909 kind=0
+module fn fn.wasm sha256:14bf747cd5da95e3cfe92c50d39294c5035b84568312c172e2cf5304c9895db1 458 kind=1 arity=64
+leaf meta 0 "eve.thread-host/mesh?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread-host"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mesh?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "mesh-active? answers a bare i32 where a boxed value belongs (the transform maps it to the raw $vs_mesh_active\x0a   primitive): true in a branch, a trap as a value. Normalized here, once."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.thread/mesh-active?*"
+inline vs.thread/mesh-active?
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

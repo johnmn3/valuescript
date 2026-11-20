@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-352 2 -1 17 -1 113
+352 2 2 31 2 55
 387 2 2 13 2 56 vs.analyzer/let*-bad-binding
 875 2 2 3 7 36
 877 2 3 9 3 19

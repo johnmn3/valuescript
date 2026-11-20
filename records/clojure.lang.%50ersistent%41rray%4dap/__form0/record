@@ -1,0 +1,12 @@
+vs-record 1
+name clojure.lang.PersistentArrayMap/__form0
+source src/clojure/lang/PersistentArrayMap.vs
+span sha256:f87dae5bb3d479aeb693ac8bd86e44f90904915ffe76833da388d38c95713e4a 393
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:d626e5ff672efdb428b2ed9b99c4427b3cd1ced6d74a80bb6cfa3b078ca2b634 534 kind=0
+leaf meta.1 0 "clojure.lang.PersistentArrayMap"
+leaf meta.1 1 "i vs.interop pv clojure.lang.PersistentVector"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

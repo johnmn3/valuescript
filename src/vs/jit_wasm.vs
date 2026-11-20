@@ -7884,17 +7884,6 @@
 ;; returns strictly a BOOL block, so the one-word compare is total); the in-slab
 ;; arm is i32.const 0 directly. That drops both the r.bb box call and the
 ;; inline-truthiness decode bytes at every test site.
-;; THE READER SENTINELS have two carriers. In the builder they ride the handle table (the host leg answers, as for a
-;; Cons); in a linked program they are SLAB BLOCKS with a pinned CID (runtime_eof_sentinel / runtime_skip_sentinel /
-;; runtime_splice_wrap: the CID's low word is 0x5e5e5e5e / 0x5c5c5c5c / 0x5b5b5b5b), so the in-slab arm compares that
-;; word instead of answering false. MEASURED with the constant false: at run time the reader never dropped a skipped
-;; form — (read-string "[1 #_2 3]") trapped, an unselected #? stayed in its collection. (Taking the names out of the
-;; arm instead broke the builder: its sentinels are handles, which the plain call's ground row cannot unbox.)
-(defn w5-sentinel-word [cn]
-  (cond (= cn "eof-sentinel?") 1583242846
-        (= cn "skip-sentinel?") 1549556828
-        (= cn "splice-marker?") 1532713819
-        :else 0))
 (defn w5-emit-heapclass-pred-x [mb node env raw?]
   (w6-emit-host-operand mb (call-arg node 0) env)   ;; off  [guard test]
   (vs.jit.wasm-builder/memory-size mb)
@@ -7909,13 +7898,7 @@
     (vs.jit.wasm-builder/i32-const mb -2004318072)         ;; 0x88888888
     (vs.jit.wasm-builder/i32-ne mb))
   (vs.jit.wasm-builder/wasm-buffer-else mb)
-  (let [w (w5-sentinel-word (-wcnm node))]
-    (if (= w 0)
-      (vs.jit.wasm-builder/i32-const mb 0)                 ;; ELSE in-slab: NEVER a JS-heap Cons/LazySeq/Ref
-      (do (w6-emit-host-operand mb (call-arg node 0) env)  ;; a reader sentinel's block: its CID's low word
-          (vs.jit.wasm-builder/i32-load mb 2 0)
-          (vs.jit.wasm-builder/i32-const mb w)
-          (vs.jit.wasm-builder/i32-eq mb))))
+  (vs.jit.wasm-builder/i32-const mb 0)                     ;; ELSE in-slab: NEVER a JS-heap Cons/LazySeq/Ref
   (when (not raw?)
     (vs.jit.wasm-builder/wasm-buffer-call mb (boxbool-fi mb))) ;; → canonical BOOL_FALSE offset
   (vs.jit.wasm-builder/wasm-buffer-end mb)

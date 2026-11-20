@@ -1,0 +1,26 @@
+vs-record 1
+name eve.types/print-form
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:841d2d9168240e66fa26f0541f2004761b69b41e4798f38ebc851e3c3ce860cb 229
+module meta meta.wasm sha256:449aa4df490e4f1cf76ced47d7b3644111f5a7a959e8d2f0d5396d1c06b24da0 915 kind=0
+module fn fn.wasm sha256:5fecce457e79aa6eb46fd057f4393282f5cfb85a36d7682d57f0c295ef931f83 329 kind=1 arity=67
+leaf meta 0 "eve.types/print-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.types"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01print-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The printer of a registered eve collection: none \xe2\x80\x94 VS prints what it reads (a host value) by its own printer, and\x0a   an eve type's IPrintWithWriter body is its print-method."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01_env"
+leaf meta 12 "\x01_type-name"
+leaf meta 13 "\x01_spec"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

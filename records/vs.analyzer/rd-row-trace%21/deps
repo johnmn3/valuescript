@@ -1,0 +1,6 @@
+form-count
+form-nth
+nil?
+str
+vs.analyzer/rd-trace!
+vs.macros/defn-core

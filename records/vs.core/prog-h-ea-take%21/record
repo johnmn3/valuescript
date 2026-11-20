@@ -1,10 +1,10 @@
 vs-record 1
 name vs.core/prog-h-ea-take!
 source src/vs/core.vs
-span sha256:81add4daa4e3d9a1d7572082e4428f6b75f68c6337c1c46fa20b157563730f94 137
-module fn fn.wasm sha256:69ccf9ea4decf72d2dfc9168c6b7e40ea30b7e433ec87af474e9128033c65e5c 528 kind=1
-leaf fn 0 "js/kr.runtime_deref"
+span sha256:b87ad10e2135c01182a0616fff645a6787122c3c4f642d04966c748460f011b0 130
+module fn fn.wasm sha256:dbeb089ebf176c33804daa7a78ee986a84558f9a9451322a9147e47fd787b555 529 kind=1
+leaf fn 0 "vs.core/rt-atom-peek"
 leaf fn 1 "js/kr.runtime_cas_BANG"
 leaf fn 2 "values-equal"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,15 @@
+vs-record 1
+name java.util.Arrays/stream
+source src/java/util/Arrays.vs
+span sha256:0672acf451ad5e1658c5fb09ed691fac4b25cf678e505fc2663fe88dd88ad664 126
+order 1007133
+module fn fn.wasm sha256:b6bbae64b5cf357e046db72b5ed3bfbdd40a252174f9c24893622ba1f6c73179 552 kind=1 arity=65 rest=1
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.UnsupportedOperationException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "Arrays.stream: java.util.stream is not carried"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

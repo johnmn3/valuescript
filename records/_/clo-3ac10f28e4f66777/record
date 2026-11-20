@@ -1,0 +1,20 @@
+vs-record 1
+name clo-3ac10f28e4f66777
+source vendor/eve/src/eve/digest.cljc
+span sha256:79bc32f7405d54c8d33f17c7886c7dfc51475d8bd9d6a4aef36652e1f4218d42 758
+order 1011088
+module clo-3ac10f28e4f66777 clo-3ac10f28e4f66777.wasm sha256:c8c096807d45951a274be45d41d4b36e920ea724fa0a10b2ba6756c99467d94a 2460 kind=1 cid=clo-3ac10f28e4f66777 capc=2 argc=1 arity=67
+leaf clo-3ac10f28e4f66777 0 "eve.digest/F_DIGEST"
+leaf clo-3ac10f28e4f66777 1 "lookup-value"
+leaf clo-3ac10f28e4f66777 2 "vs.core/num-mul"
+leaf clo-3ac10f28e4f66777 3 "vs.core/num-add"
+leaf clo-3ac10f28e4f66777 4 "number?"
+leaf clo-3ac10f28e4f66777 5 "vs.core/rt-lng-bits"
+leaf clo-3ac10f28e4f66777 6 "mmap/i32"
+leaf clo-3ac10f28e4f66777 7 "vs.core/num-band"
+leaf clo-3ac10f28e4f66777 8 "vs.core/num-zero?"
+leaf clo-3ac10f28e4f66777 9 "mmap/load-i32"
+leaf clo-3ac10f28e4f66777 10 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-3ac10f28e4f66777 11 "vs.core/num-ushr"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -4,4 +4,4 @@ source src/vs/jit/runtime_abi.vs
 span sha256:bd28c1e8b51c5166cd045d74cdb8f32be23e43ad54acefb25ba44d4f130ba6de 27
 module fn fn.wasm sha256:a93d1ef6e3fe40823b825c2aad7f0f7b414c0a8b289ca6ad01e1d792da65f8bb 334 kind=1
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

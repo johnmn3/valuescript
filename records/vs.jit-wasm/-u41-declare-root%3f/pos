@@ -3,7 +3,7 @@ vs-pos 1 relative
 345 2 2 10 2 28
 393 2 2 7 2 40
 493 2 2 3 13 11
-495 2 3 13 3 43 vs.jit-wasm/forms-count
+495 2 0 7 0 15 vs.jit-wasm/forms-count
 665 2 3 5 12 21
 667 2 4 11 4 18
 760 2 4 7 12 20

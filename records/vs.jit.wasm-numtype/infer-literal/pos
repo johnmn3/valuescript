@@ -5,28 +5,11 @@ vs-pos 1 relative
 356 2 4 7 4 18
 450 2 3 5 7 30 cond
 452 2 4 40 4 56 vs.jit.wasm-numtype/lit-value
-768 2 -17 37 -17 47
-781 2 4 40 4 56 vs.jit.wasm-numtype/lit-value
 782 2 4 25 4 57 vs.jit.wasm-numtype/in-i32-range?
-839 2 -51 9 -48 47
-851 2 4 25 4 57 vs.jit.wasm-numtype/in-i32-range?
-852 2 -53 5 -48 49
-857 2 4 25 4 57 vs.jit.wasm-numtype/in-i32-range?
-864 2 -54 3 -48 50
-876 2 4 25 4 57 vs.jit.wasm-numtype/in-i32-range?
-884 2 -17 18 -17 60 or
-912 2 -42 7 -42 19
-937 2 -17 18 -17 60 or
-1070 2 4 25 4 57 vs.jit.wasm-numtype/in-i32-range?
 1150 2 4 21 4 74
 1164 2 3 5 7 30 cond
 1165 2 5 7 5 20
-1259 2 -17 7 -17 17
+1259 2 3 5 7 30 cond
 1267 2 6 7 6 19
-1307 2 -17 18 -17 60 or
-1319 2 -22 3 -22 31
-1324 2 -17 18 -17 60 or
-1332 2 6 7 6 19
-1361 2 -17 7 -17 17
-1376 2 3 5 7 30 cond
+1361 2 3 5 7 30 cond
 1377 0 0 0 0 0

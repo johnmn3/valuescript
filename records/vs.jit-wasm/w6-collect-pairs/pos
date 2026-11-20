@@ -45,11 +45,12 @@ vs-pos 1 relative
 3207 2 15 23 15 96
 3208 2 -30 19 -30 59
 3210 2 -32 35 -32 53 vs.jit-wasm/catch-count
-3294 2 -10 7 -8 11 vs.jit-wasm/catch-body
+3294 2 -20 9 -18 13 vs.jit-wasm/catch-body
 3308 2 16 33 16 78
 3319 2 -32 35 -32 53 vs.jit-wasm/catch-count
 3323 2 -30 19 -30 59
-3325 2 17 23 17 64
+3325 2 -32 32 -32 56
+3407 2 17 23 17 64
 3409 2 -35 19 -35 37 vs.jit-wasm/ir-try-body
 3422 2 17 23 17 64
 3426 2 -30 19 -30 59

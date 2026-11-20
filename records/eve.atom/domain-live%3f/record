@@ -1,0 +1,49 @@
+vs-record 1
+name eve.atom/domain-live?
+source vendor/eve/src/eve/atom.cljc
+span sha256:6060fb48a652e75b596ca8cbc7fb926175986e0f78598015cad963981d2bfa30 396
+module meta meta.wasm sha256:ecc97e9270b3e34c8b84683d61f17963753c4a73ab468c3eb17d703a9317f7da 838 kind=0
+module fn fn.wasm sha256:e1736bbff797024d46048e2cedf9c1cb5e1557e05f7a9df172b00216e1c56354 1926 kind=1 arity=65
+leaf meta 0 "eve.atom/domain-live?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01domain-live?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Any worker slot ACTIVE with a fresh heartbeat: a process holds this\x0a   domain open right now."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01root-r"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "eve.deftype-proto.data/MAX_WORKERS"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "eve.deftype-proto.data/OFFSET_WS_STATUS"
+leaf fn 5 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 6 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 10 "vs.core/rt-ptab-call2"
+leaf fn 11 "eve.deftype-proto.data/WORKER_STATUS_ACTIVE"
+leaf fn 12 "=="
+leaf fn 13 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf fn 14 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+leaf fn 15 "vs.core/num-neg?"
+leaf fn 16 "System/currentTimeMillis"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf fn 19 "vs.core/num-gt"
+leaf fn 20 "vs.core/num-inc"
+inline eve.atom/heartbeat-stale?
+inline eve.atom/worker-slot-offset
+inline eve.mem/-load-i32
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,10 +1,14 @@
+-
+form-count
 form-nth
 not
 reader-symbol-name
 reset!
 str
+vs.analyzer/accumulator-4
+vs.analyzer/make-vector
 vs.analyzer/rd-earlier-reads?
 vs.analyzer/rd-fc-on
-vs.analyzer/rd-record!
+vs.analyzer/rd-record-e!
 vs.analyzer/rd-trace!
 vs.macros/defn-core

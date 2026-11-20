@@ -2,24 +2,26 @@ vs-record 1
 name vs.core/prog-h-pm-key
 source src/vs/core.vs
 span sha256:252e4d24d92a17b2356ed8a411010a06ea49ebd66699989e79eb50c72638d8fc 461
-module fn fn.wasm sha256:9bf8baa04ecaf10ca06900123425aec902765539b62635f30fa554904ffe43b7 1697 kind=1
-leaf fn 0 "vs.core/prog-h-pm-type-key"
-leaf fn 1 "vs.core/rt-nil?"
-leaf fn 2 "vs.core/prog--contains?--2"
-leaf fn 3 "vs.core/rt-map0"
-leaf fn 4 "\x02:vs-type"
-leaf fn 5 "java.lang.Class"
-leaf fn 6 "vs.core/rt-passoc"
-leaf fn 7 "\x02:name"
-leaf fn 8 "vs.core/prog-h-pm-class-name"
-leaf fn 9 "vs.core/rt-map?"
-leaf fn 10 "vs.core/rt-nil"
-leaf fn 11 "vs.core/-c2-get3"
-leaf fn 12 "vs.core/rt-raw?"
-leaf fn 13 "vs.core/rt-str?"
-leaf fn 14 "vs.core/rt-sym?"
-leaf fn 15 "vs.core/rt-kw?"
-leaf fn 16 "\x02:default"
+module fn fn.wasm sha256:4b0fe4318ab653a97549f255c844e77610fb3281f9a8c4dd0dd7b9e2505b7697 1906 kind=1
+leaf fn 0 "vs.core/rt-nil?"
+leaf fn 1 "vs.core/rt-nil"
+leaf fn 2 "vs.core/prog--meta--1"
+leaf fn 3 "vs.core/rt-map?"
+leaf fn 4 "\x02:type"
+leaf fn 5 "vs.core/-c2-get3"
+leaf fn 6 "vs.core/prog--contains?--2"
+leaf fn 7 "vs.core/rt-map0"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "java.lang.Class"
+leaf fn 10 "vs.core/rt-passoc"
+leaf fn 11 "\x02:name"
+leaf fn 12 "vs.core/prog-h-pm-class-name"
+leaf fn 13 "vs.core/rt-raw?"
+leaf fn 14 "vs.core/rt-str?"
+leaf fn 15 "vs.core/rt-sym?"
+leaf fn 16 "vs.core/rt-kw?"
+leaf fn 17 "\x02:default"
 inline vs.core/prog--string?--1
+inline vs.core/prog-h-pm-type-key
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

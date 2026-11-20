@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.coalesc/DEFAULT_MMAP_DESCRIPTORS
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:3f6e296c4e86530ebd589a88900ad9186486eca9f4ff46e00e7008ae13c9c83c 46
+module value value.wasm sha256:528c097aa761eccb4a2690f3e1820afdfde3f145c2c28bc1003195822d825b2c 494 kind=2
+module meta meta.wasm sha256:fb0dad8095f4062b7ceb3b9171464f7b862a3babfeb1a74a351954f5e126032c 746 kind=0
+leaf value 0 "eve.deftype-proto.coalesc/DEFAULT_MMAP_DESCRIPTORS"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.coalesc/DEFAULT_MMAP_DESCRIPTORS"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01DEFAULT_MMAP_DESCRIPTORS"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

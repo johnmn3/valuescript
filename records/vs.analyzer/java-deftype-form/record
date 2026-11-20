@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/java-deftype-form
 source src/vs/analyzer.vs
-span sha256:4775822273c80535cdd146c6e5194d6ce00af568c4d473a437f78442c7e699d8 728
-module fn fn.wasm sha256:5b5b5c0b3217103f68d254cb4ee39b57ecbd4ace6c86bbef35be6bcb23566ce6 2014 kind=1
+span sha256:41ba5a6d639bfd9694fc971f31ccbfb47bf2ce1f40bbcfc46e3a48989b62b3da 751
+module fn fn.wasm sha256:2a2859616d001e45d70d8c8cd5f6f33c5e6fd80cb3e15e3ca4f2ef327918ea03 2056 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "--vs-record/"
 leaf fn 2 "str"
@@ -18,10 +18,15 @@ leaf fn 11 "vs.analyzer/reader-symbol"
 leaf fn 12 "/"
 leaf fn 13 "vs.macros/expand-deftype-leg-k"
 leaf fn 14 "."
-leaf fn 15 "vs.macros/expand-java-type-leg"
+leaf fn 15 "vs.analyzer/java-merge-overloads"
+leaf fn 16 "vs.macros/expand-java-type-leg"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/deftype-kind
 inline vs.analyzer/form-slice
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+<<<<<<< HEAD
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

@@ -2,18 +2,23 @@ vs-record 1
 name vs.core/prog-h-sr-cmp2
 source src/vs/core.vs
 span sha256:b4a5215d8714a94a8a22057309271b14f8901dedbdcdcb8af9d6a2388a28f7f8 184
-module fn fn.wasm sha256:39a6d1557a1d20d643d1f506e25de7d0fc65bc8875b1d6841e01fe4dc91fdd42 909 kind=1
+module fn fn.wasm sha256:87b85fd201cb32c6ce5c9d84dcaba9e8794b6ccc2883910b9e8c4e422b1097e8 1270 kind=1
 leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/rt-num"
-leaf fn 2 "less-than"
-leaf fn 3 "greater-than"
-leaf fn 4 "less-or-equal"
-leaf fn 5 "greater-or-equal"
+leaf fn 1 "clojure.lang.IPersistentCollection"
+leaf fn 2 "equiv"
+leaf fn 3 "vs.core/prog-h-iface-method"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-call2"
 leaf fn 6 "vs.core/rt-truthy?"
+leaf fn 7 "vs.core/rt-num"
+leaf fn 8 "less-than"
+leaf fn 9 "greater-than"
+leaf fn 10 "less-or-equal"
+leaf fn 11 "greater-or-equal"
 inline vs.core/prog--<--2
 inline vs.core/prog--<=--2
 inline vs.core/prog--=
 inline vs.core/prog-->--2
 inline vs.core/prog-->=--2
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

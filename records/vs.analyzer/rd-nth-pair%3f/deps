@@ -3,5 +3,5 @@ form-count
 form-list?
 form-nth
 vs.analyzer/f6-row-call?
-vs.analyzer/f6-row-nth?
+vs.analyzer/rd-row-get?
 vs.macros/defn-core

@@ -1,9 +1,0 @@
-vs-record 1
-name vs.analyzer/mx-stamp
-source src/vs/analyzer.vs
-span sha256:e1f8ead13720c8f5502b78ddd27e6df8c6aee26bdb3e5ed0afeecea2f293bb18 73
-module fn fn.wasm sha256:5654299a831a3cfa44605814c4e410a4401c3ee14b4436e4b538531f5b8bc5bc 375 kind=1
-leaf fn 0 "pr-str"
-leaf fn 1 "vs.analyzer-scope/-name-hash"
-layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

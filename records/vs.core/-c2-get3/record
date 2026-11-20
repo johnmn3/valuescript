@@ -1,6 +1,7 @@
 vs-record 1
 name vs.core/-c2-get3
 source src/vs/core.vs
+<<<<<<< HEAD
 span sha256:cc2ce315951d3c5a7bba0b9b20e6e498262ecc8ce01fe67bd1a0b7e6581eba99 1567
 module fn fn.wasm sha256:a731aa3f10ef6682df153b6075d871ee0281912428cc6b45884bf641d4aae8cd 4256 kind=1
 leaf fn 0 "vs.core/line-view?"
@@ -27,4 +28,26 @@ leaf fn 20 "vs.core/struct-get-arm"
 leaf fn 21 "vs.core/coll-get-rest"
 inline vs.core/tuple-get
 layout value collection
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+span sha256:026ad742d2af0180cfea7e8ab39d40f460e782e8ae78e7af3ef9fceb0ab9e7a4 1997
+module fn fn.wasm sha256:be9d0d545800f9ff47924a5fd72d5b2640eededef24847b6fbeda8961db8be14 3629 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/rt-text?"
+leaf fn 2 "vs.core/rt-hm-get3"
+leaf fn 3 "vs.core/prog-h-ident-key?"
+leaf fn 4 "vs.core/__vs-amContains"
+leaf fn 5 "vs.core/__vs-amGetArm"
+leaf fn 6 "vs.core/hash-map-get-arm"
+leaf fn 7 "vs.core/vector-get-arm"
+leaf fn 8 "vs.core/__vs-setGetArm"
+leaf fn 9 "clojure.lang.ILookup"
+leaf fn 10 "valAt"
+leaf fn 11 "vs.core/prog-h-iface-method"
+leaf fn 12 "vs.core/rt-nil?"
+leaf fn 13 "vs.core/struct-get-arm"
+leaf fn 14 "vs.core/rt-call3"
+leaf fn 15 "vs.core/coll-get-rest"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

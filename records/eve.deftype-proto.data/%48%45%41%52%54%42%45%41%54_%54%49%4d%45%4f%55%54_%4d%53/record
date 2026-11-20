@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:70aa29464a316ffcdb0a6d5b43826d0d524006e706ca23941fd85b85681f7f7b 40
+module value value.wasm sha256:45d0733f37a998d82cf1eeb7173748ff9e455a83b30033044b8fe157ccffcb59 483 kind=2
+module meta meta.wasm sha256:325965100d3cfe6b23911500ae7350646b6a1ad1c14d7f0b16f59215fc3e150c 732 kind=0
+leaf value 0 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01HEARTBEAT_TIMEOUT_MS"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

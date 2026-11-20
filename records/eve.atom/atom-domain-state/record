@@ -1,0 +1,27 @@
+vs-record 1
+name eve.atom/atom-domain-state
+source vendor/eve/src/eve/atom.cljc
+span sha256:6d0b5a3d1542a2f2ffbfb28ba03e52c42cb626e3d245c76a40889b93d2e58d57 49
+module meta meta.wasm sha256:12d97af77f992150395d5e184f1ed91930530f8c47648588d1e5a0577f83c546 707 kind=0
+module fn fn.wasm sha256:ec5e0fa6aafe3a8b9ff8438da73697b06393468debf75b24df59e42cd44d6361 419 kind=1 arity=65
+leaf meta 0 "eve.atom/atom-domain-state"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01atom-domain-state"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+inline eve.atom/-domain-state
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-w6k
 source src/vs/wasm/backend.vs
 span sha256:5f5cd50eb27150acd256bef6b40632233edccad35cb5a9a646fa8b7bfd141f1f 3700
-module fn fn.wasm sha256:d31714e5d7342fa41a86cbbee0bac4f9435e9c397eff5c339dc3dd3ba001de99 11453 kind=1
+module fn fn.wasm sha256:f1581a318d0ebb9121dfa9fd43a1dab6d1e1391f8ae4adbffcdf971d92b98d11 11013 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "values-equal"
 leaf fn 2 "type-byte"
@@ -85,4 +85,4 @@ inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/d-w6k-emit-is-ref
 inline vs.wasm.backend/dcall-form
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

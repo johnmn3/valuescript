@@ -1,21 +1,19 @@
 vs-record 1
 name vs.analyzer/vs-analyze-call
 source src/vs/analyzer.vs
-span sha256:b16659d390d99a540c4097189a52106eb98c5d9adfd741278d34b525252bed26 1882
-module fn fn.wasm sha256:8c4698626a293e3b3b8349e1ca566676961573f000cf1accb656fc004f6ee7b3 1614 kind=1
+span sha256:fef44acb37017a937458a84a7b90a6ff1fa47fdf1a0662d04c64f5ff60df9a6b 1506
+order 24
+module fn fn.wasm sha256:a8c35e7ceeb8a2ca2ab5eb7de71893aa98f5a82045633ab80d58e0ab8121106f 961 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/vs-child-opts"
 leaf fn 2 "vs.analyzer/rtail"
 leaf fn 3 "lookup-value"
 leaf fn 4 "deref"
 leaf fn 5 "reset!"
-leaf fn 6 "js-length"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.analyzer/call-head-argc"
-leaf fn 9 "allowUnresolved"
-leaf fn 10 "call-head"
-leaf fn 11 "vs.analyzer/object-assign"
-leaf fn 12 "vs.analyzer/vs-analyze"
-leaf fn 13 "vs.analyzer/vs-analyze-children"
+leaf fn 6 "allowUnresolved"
+leaf fn 7 "call-head"
+leaf fn 8 "vs.analyzer/object-assign"
+leaf fn 9 "vs.analyzer/vs-analyze"
+leaf fn 10 "vs.analyzer/vs-analyze-children"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

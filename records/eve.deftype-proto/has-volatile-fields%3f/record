@@ -1,0 +1,39 @@
+vs-record 1
+name eve.deftype-proto/has-volatile-fields?
+source vendor/eve/src/eve/deftype_proto.cljc
+span sha256:abdf2e71b1a7e3243a77c239764375cfe366acba653c74c1a5ecc4b003be839e 91
+module meta meta.wasm sha256:3324b1f631628be87ebd5b5e9d94ea62b3be15cae146a7616c1cd2ba7c5a1bf3 677 kind=0
+module fn fn.wasm sha256:4b0746b680467ca1ce0e467b93e201c33a2a9efe6975079b87bc3c9700f422d0 536 kind=1 arity=65
+module clo-07412e9266b1fcf0 clo-07412e9266b1fcf0.wasm sha256:5241aebce874727720be4e87218022c11da37dd37d11a8b666f4ed50aba1303d 524 kind=1 cid=clo-07412e9266b1fcf0 capc=0 argc=1 arity=65
+module clo-6951b208e5e2f381 clo-6951b208e5e2f381.wasm sha256:c6e0219a40d583b160161dc7299cbc52cadbf81e844d03af254207dcc3c3ace1 462 kind=1 cid=clo-6951b208e5e2f381 capc=0 argc=1 arity=65
+module clo-f1adf4ff19e877c3 clo-f1adf4ff19e877c3.wasm sha256:1a15c5f19f6661b14b962c119609337a33f69cc4a644ed1e7e88703f98e054d0 468 kind=1 cid=clo-f1adf4ff19e877c3 capc=0 argc=1 arity=65
+module clo-0a39452642f7674b clo-0a39452642f7674b.wasm sha256:569e729d60fca3523829985b571f91cd2ee1527bb19de71f1f7046eaaed3ac08 551 kind=1 cid=clo-0a39452642f7674b capc=0 argc=2 arity=66
+leaf meta 0 "eve.deftype-proto/has-volatile-fields?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01has-volatile-fields?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fields"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-1addbfb9d607347e"
+leaf fn 1 "some"
+leaf clo-07412e9266b1fcf0 0 "\x02:serialized"
+leaf clo-07412e9266b1fcf0 1 "\x02:type-class"
+leaf clo-07412e9266b1fcf0 2 "get"
+leaf clo-07412e9266b1fcf0 3 "vs.core/num-equals"
+leaf clo-6951b208e5e2f381 0 "\x02:name"
+leaf clo-6951b208e5e2f381 1 "get"
+leaf clo-6951b208e5e2f381 2 "symbol"
+leaf clo-f1adf4ff19e877c3 0 "\x02:name"
+leaf clo-f1adf4ff19e877c3 1 "get"
+leaf clo-f1adf4ff19e877c3 2 "symbol"
+leaf clo-0a39452642f7674b 0 "clo-03399b9a05f751b9"
+leaf clo-0a39452642f7674b 1 "some"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -5,4 +5,4 @@ span sha256:e54d73bdca318817218d2f8b020cb3faa1d43023df87004d9bb477c016dd9be8 159
 module fn fn.wasm sha256:a2b184c675400fac12c7abadad1b536647c1a2cdad3c29023e54303bbbf39293 366 kind=1
 leaf fn 0 "vs.core/lookup-shape-by-signature"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

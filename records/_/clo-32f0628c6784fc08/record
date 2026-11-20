@@ -1,0 +1,21 @@
+vs-record 1
+name clo-32f0628c6784fc08
+source vendor/eve/src/eve/vec.cljc
+span sha256:6783ae78168d60d1dd4f059570cbf84f104fdc59450bfdd605edf6419e1b5b1e 1131
+order 1011106
+module clo-32f0628c6784fc08 clo-32f0628c6784fc08.wasm sha256:09ea5cdb44b948f57732456fbb4823045e597085d954af3f0fcf28ed535e9f82 1324 kind=1 cid=clo-32f0628c6784fc08 capc=1 argc=2 arity=67
+leaf clo-32f0628c6784fc08 0 "nth"
+leaf clo-32f0628c6784fc08 1 "vs.core/num-zero?"
+leaf clo-32f0628c6784fc08 2 "vs.core/num-ushr"
+leaf clo-32f0628c6784fc08 3 "eve.vec/MASK"
+leaf clo-32f0628c6784fc08 4 "lookup-value"
+leaf clo-32f0628c6784fc08 5 "vs.core/num-band"
+leaf clo-32f0628c6784fc08 6 "vs.core/num-long"
+leaf clo-32f0628c6784fc08 7 "vs.core/num-mul"
+leaf clo-32f0628c6784fc08 8 "eve.deftype-proto.alloc/node-i32"
+leaf clo-32f0628c6784fc08 9 "eve.vec/SHIFT_STEP"
+leaf clo-32f0628c6784fc08 10 "vs.core/num-sub"
+leaf clo-32f0628c6784fc08 11 "eve.vec/NODE_SIZE"
+leaf clo-32f0628c6784fc08 12 "vs.core/num-min"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

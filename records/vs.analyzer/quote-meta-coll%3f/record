@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/quote-meta-coll?
+source src/vs/analyzer.vs
+span sha256:f3d900367a64cefeaa3f42373c4b50ce36c238b47266390d86328a5e9fe6412a 92
+order 34
+module fn fn.wasm sha256:c70668c9ee763ffef2bb141060e21de9d3d5449f26c96764df866b53a81395fb 783 kind=1
+leaf fn 0 "vs.analyzer/form-set?"
+layout value
+minter dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

@@ -1,0 +1,36 @@
+vs-record 1
+name clo-c0788f9dd00c9da0
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:6d8c1db9b293823590d772d44172200607b55ef7218e1780aaa661dca630bae5 488
+order 1010995
+module clo-c0788f9dd00c9da0 clo-c0788f9dd00c9da0.wasm sha256:b1db2825b4b1b323ab3e5bf8e836e0b864ac63c2b2942efdf24921c97ece6bf6 5858 kind=1 cid=clo-c0788f9dd00c9da0 capc=2 argc=1 arity=67
+leaf clo-c0788f9dd00c9da0 0 "vs.core/rt-lng-bits"
+leaf clo-c0788f9dd00c9da0 1 "\x02:vs-lay--1075100881"
+leaf clo-c0788f9dd00c9da0 2 "vs.core/rt-slot-ref"
+leaf clo-c0788f9dd00c9da0 3 "\x02:b"
+leaf clo-c0788f9dd00c9da0 4 "vs.core/rt-field"
+leaf clo-c0788f9dd00c9da0 5 "vs.core/num-int"
+leaf clo-c0788f9dd00c9da0 6 "aget"
+leaf clo-c0788f9dd00c9da0 7 "vs.core/num-long"
+leaf clo-c0788f9dd00c9da0 8 "vs.core/num-band"
+leaf clo-c0788f9dd00c9da0 9 "vs.core/num-ulong"
+leaf clo-c0788f9dd00c9da0 10 "=="
+leaf clo-c0788f9dd00c9da0 11 "vs.core/num-inc"
+leaf clo-c0788f9dd00c9da0 12 "eve.flat-io/varint"
+leaf clo-c0788f9dd00c9da0 13 "nth"
+leaf clo-c0788f9dd00c9da0 14 "\x02:wide?"
+leaf clo-c0788f9dd00c9da0 15 "eve.flat.chunk/parse-column"
+leaf clo-c0788f9dd00c9da0 16 "eve.flat.chunk/col-at"
+leaf clo-c0788f9dd00c9da0 17 "vs.core/num-mul"
+leaf clo-c0788f9dd00c9da0 18 "vs.core/num-add"
+leaf clo-c0788f9dd00c9da0 19 "eve.flat-io/u32"
+leaf clo-c0788f9dd00c9da0 20 "eve.flat-io/u16"
+leaf clo-c0788f9dd00c9da0 21 "eve.flat.chunk/read-value"
+leaf clo-c0788f9dd00c9da0 22 "flat chunk: not a sequential node"
+leaf clo-c0788f9dd00c9da0 23 "\x02:tag"
+leaf clo-c0788f9dd00c9da0 24 "\x02:offset"
+leaf clo-c0788f9dd00c9da0 25 "vs.core/rt-kvmap-own"
+leaf clo-c0788f9dd00c9da0 26 "ex-info"
+leaf clo-c0788f9dd00c9da0 27 "throw-error"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

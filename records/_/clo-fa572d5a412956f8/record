@@ -1,0 +1,8 @@
+vs-record 1
+name clo-fa572d5a412956f8
+source src/clojure/lang/AFn.vs
+span sha256:dce3b43aa5990957d92e0d94e98c8f961a72f464a5f7455928b165a6ecf50c78 381
+order 2
+module clo-fa572d5a412956f8 clo-fa572d5a412956f8.wasm sha256:f81e51528c62791cc574ec3e38955512cf9a9e788526ba0a963c2d9009b906ea 478 kind=1 cid=clo-fa572d5a412956f8 capc=0 argc=2 arity=66
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,24 @@
+vs-record 1
+name vs.mmap/tier-counts
+source src/vs/mmap.vs
+span sha256:2f44eb2b74683074cb93eda27c8591c79b45a986c10003c131e8d419db717956 420
+order 1008467
+module fn fn.wasm sha256:7c2ec4248e5616615fed403a78b7353c032cad0a46f10bfb7348d3f106dca001 1113 kind=1 arity=64
+leaf fn 0 "vs.mmap/OP_TIER"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-b0f56352427f9818"
+leaf fn 3 "vs.mmap/request!"
+leaf fn 4 "number?"
+leaf fn 5 "less-than"
+leaf fn 6 "vs.mmap: "
+leaf fn 7 "no disk-tier counts"
+leaf fn 8 ""
+leaf fn 9 ": errno "
+leaf fn 10 "str"
+leaf fn 11 "\x02:errno"
+leaf fn 12 "\x02:path"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -5,4 +5,4 @@ span sha256:6269a318601a1439d2793f07e790cea7b905c30b61f5847493184aedb01a9075 78
 module fn fn.wasm sha256:1c46685834b9430d7df5c779c203416fe00d1df040110d375cc732056a9e1dfb 359 kind=1
 leaf fn 0 "vs.macros/defrecord-core"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6b1f181abbe7b849eaf99a9a2897fd14f5aff51e489bc0183d666dc36cc209ac
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

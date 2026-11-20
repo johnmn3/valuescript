@@ -1,0 +1,12 @@
+clojure.core/merge
+eve.deftype-proto.coalesc/desc-col-prefix
+eve.deftype-proto.coalesc/desc-col-sub
+eve.deftype-proto.coalesc/desc-col-width
+list
+vs.core/num-add
+vs.core/num-mul
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

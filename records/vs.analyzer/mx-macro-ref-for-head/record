@@ -1,24 +1,25 @@
 vs-record 1
 name vs.analyzer/mx-macro-ref-for-head
 source src/vs/analyzer.vs
-span sha256:54f9637352e3ec63bf5e49f4e011e58cb46bef87e1400e090e9aaed9a386f0eb 679
-module fn fn.wasm sha256:83c1c85c3fe0a35890b018be562a753bfeaa505fe1d50175680e7e013f5fcd1a 2765 kind=1
-leaf fn 0 "vs.analyzer/mx-table"
-leaf fn 1 "lookup-value"
-leaf fn 2 "deref"
-leaf fn 3 "vs.analyzer-scope/nsc-name"
-leaf fn 4 "/"
-leaf fn 5 "str"
-leaf fn 6 "form-count"
-leaf fn 7 "js-nth"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.analyzer-scope/nsc-resolve-refer"
-leaf fn 10 "vs.analyzer-scope/nsc-resolve-alias"
-leaf fn 11 "identity"
-leaf fn 12 "vs.analyzer/reader-accum-new"
-leaf fn 13 "vs.analyzer/reader-accum-push"
-leaf fn 14 "vs.analyzer/make-list"
-inline vs.analyzer/accumulator-2
+span sha256:d8c7ff7656b46a365d538dedbbb826b45dbc51cdbbc062b8de8ac2576da4e173 656
+module fn fn.wasm sha256:33fd69c436016e5081d57574facd88637b73f4e3401921ce514cd3cb58df06b7 2211 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 1 "vs.analyzer-scope/nsc-name"
+leaf fn 2 "/"
+leaf fn 3 "str"
+leaf fn 4 "vs.analyzer/mx-table"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "form-count"
+leaf fn 8 "js-nth"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 11 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 12 "vs.analyzer/mx-macro-ref"
 inline vs.analyzer/mx-lookup
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+<<<<<<< HEAD
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

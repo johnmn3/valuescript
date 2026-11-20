@@ -22,10 +22,10 @@ vs-pos 1 relative
 775 2 14 16 15 49
 782 2 11 7 19 69
 784 2 16 13 16 44 vs.core/prog-h-hier-assignable?
-1236 2 -9 9 -9 16
-1240 2 16 13 16 44 vs.core/prog-h-hier-assignable?
+792 2 -5 17 -4 162
+799 2 16 13 16 44 vs.core/prog-h-hier-assignable?
 1329 2 16 9 19 68
-1334 2 -6 17 -6 53 vs.core/prog--double--1
+1334 2 18 18 19 66 vs.core/prog-h-throwable
 1377 2 16 9 19 68
 1385 2 9 5 19 70
 1386 2 7 3 19 71

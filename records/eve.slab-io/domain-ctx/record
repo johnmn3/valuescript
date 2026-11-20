@@ -1,0 +1,32 @@
+vs-record 1
+name eve.slab-io/domain-ctx
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:d689439e2b0a1b75397a8f8621ce9285d5f187d7250db576288e33e5f2a76d4b 112
+module meta meta.wasm sha256:b62989efc92cf861780d4bcd982184bd56eae2a96d5d0818116d7922a6192e0b 740 kind=0
+module fn fn.wasm sha256:dbcfd0bfd0bde578cbac8f9ef626aa820269362eb6023b65597b347fa95699bd 945 kind=1 arity=65
+leaf meta 0 "eve.slab-io/domain-ctx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01domain-ctx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The slab context behind a domain's slab I/O."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "eve.slab-io/domains"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "mmap/i32"
+leaf fn 6 "nth"
+inline eve.slab-io/ctx-of
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

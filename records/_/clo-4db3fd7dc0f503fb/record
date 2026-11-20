@@ -1,0 +1,11 @@
+vs-record 1
+name clo-4db3fd7dc0f503fb
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
+span sha256:25726be5385e47275aee495a7c51a7103cfa52488e70fae0154dbd448e7a5ad4 176
+order 1010880
+module clo-4db3fd7dc0f503fb clo-4db3fd7dc0f503fb.wasm sha256:a5754b96792837b883d616288b0272b0162384f50a7366aa297a22f6d358c95a 427 kind=1 cid=clo-4db3fd7dc0f503fb capc=1 argc=2 arity=67
+leaf clo-4db3fd7dc0f503fb 0 "eve.net.sha512/block-words"
+leaf clo-4db3fd7dc0f503fb 1 "eve.net.sha512/schedule"
+leaf clo-4db3fd7dc0f503fb 2 "eve.net.sha512/compress"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

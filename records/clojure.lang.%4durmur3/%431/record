@@ -1,0 +1,9 @@
+vs-record 1
+name clojure.lang.Murmur3/C1
+source src/clojure/lang/Murmur3.vs
+span sha256:187fb883adab077519bbefe77f6306051b8cd3403b9f37778f2f7aa396f060f6 19
+module value value.wasm sha256:173a629c2b612fc90c8b4e352a3c37397e0f66da1d3fbe868a0aa7aed3561726 465 kind=2
+leaf value 0 "clojure.lang.Murmur3/C1"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

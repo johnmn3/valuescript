@@ -1,0 +1,29 @@
+vs-record 1
+name eve.flat.chunk/plain-tag?
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:f43e0fdde2293050f7db37122b94e7694021987cb0bdc139523fc820d89a6ff3 194
+module meta meta.wasm sha256:2135baa751824d431aeebeeca3bbe61614ab8271ce96eccc926c09ef379262f9 859 kind=0
+module fn fn.wasm sha256:9f1dd0bd9be947e13d38f0449a65a9799313dbbd0f7919c976a93022f8472026 1096 kind=1 arity=65
+leaf meta 0 "eve.flat.chunk/plain-tag?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01plain-tag?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A node tag the whole-value decode walk (materialize) decodes:\x0a   the collection tags, META and the pointer tag."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01t"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "=="
+leaf fn 2 "vs.core/num-long"
+leaf fn 3 "vs.core/num-le"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

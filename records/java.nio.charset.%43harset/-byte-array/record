@@ -1,0 +1,13 @@
+vs-record 1
+name java.nio.charset.Charset/-byte-array
+source src/java/nio/charset/Charset.vs
+span sha256:ef56a36c77d20433e8b288d85807d428f60b8bb5b427aec45926ab645ef214c2 649
+order 1007448
+module fn fn.wasm sha256:1815316d554df600d95bf9794767c7aabcbc1b20d497bac7d00bfb6209a50c37 466 kind=1 arity=65
+leaf fn 0 "clo-c895c64e0142da7a"
+leaf fn 1 "count"
+leaf fn 2 "range"
+leaf fn 3 "mapv"
+leaf fn 4 "byte-array"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

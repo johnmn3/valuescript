@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog--test--1
 source src/vs/core.vs
 span sha256:0f69abda0f89d4f79648dbdf3d92f5f0b0d41b669ede163d23677ab76af93c6f 173
-module fn fn.wasm sha256:fb821afdc27612d4a3806071f2a6223fdb34923b818ef54f83f4512811f6ec2d 1988 kind=1
+<<<<<<< HEAD
+module fn fn.wasm sha256:df17c682eb4646e0b5873df304501bbbc8ebbe8ae77ccd4a715b831f9cc7eb06 1874 kind=1
 leaf fn 0 "vs.core/rt-kroot?"
 leaf fn 1 "vs.core/rt-root-meta"
 leaf fn 2 "vs.core/rt-var?"
@@ -12,20 +13,33 @@ leaf fn 5 "meta"
 leaf fn 6 "vs.core/rt-atom-meta-get"
 leaf fn 7 "vs.core/rt-sym?"
 leaf fn 8 "vs.core/rt-fn?"
-leaf fn 9 "vs.core/rt-ns?"
-leaf fn 10 "vs.core/rt-klist?"
-leaf fn 11 "vs.core/rt-seqview?"
-leaf fn 12 "vs.core/rt-lazy?"
-leaf fn 13 "vs.core/line-range?"
-leaf fn 14 "vs.core/rt-side-get"
-leaf fn 15 "vs.core/rt-nil"
-leaf fn 16 "vs.core/rt-nil?"
-leaf fn 17 "\x02:test"
-leaf fn 18 "vs.core/-c2-get3"
-leaf fn 19 "vs.core/rt-truthy?"
-leaf fn 20 "vs.core/rt-call0"
-leaf fn 21 "\x02:ok"
-leaf fn 22 "\x02:no-test"
+leaf fn 9 "vs.core/rt-klist?"
+leaf fn 10 "vs.core/rt-seqview?"
+leaf fn 11 "vs.core/rt-lazy?"
+leaf fn 12 "vs.core/line-range?"
+leaf fn 13 "vs.core/rt-side-get"
+leaf fn 14 "vs.core/rt-nil"
+leaf fn 15 "vs.core/rt-nil?"
+leaf fn 16 "\x02:test"
+leaf fn 17 "vs.core/-c2-get3"
+leaf fn 18 "vs.core/rt-truthy?"
+leaf fn 19 "vs.core/rt-call0"
+leaf fn 20 "\x02:ok"
+leaf fn 21 "\x02:no-test"
 inline vs.core/prog--meta--1
 layout value
-minter 6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f cutoff=e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+module fn fn.wasm sha256:4bd3986bcc5aaa3f21bd657111da442d7140e1b48b6df73416a2ac21fcc8cb86 713 kind=1
+leaf fn 0 "vs.core/prog--meta--1"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "\x02:test"
+leaf fn 4 "vs.core/-c2-get3"
+leaf fn 5 "vs.core/rt-truthy?"
+leaf fn 6 "vs.core/rt-call0"
+leaf fn 7 "\x02:ok"
+leaf fn 8 "\x02:no-test"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

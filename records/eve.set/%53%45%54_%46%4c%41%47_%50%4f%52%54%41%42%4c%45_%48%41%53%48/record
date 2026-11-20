@@ -1,0 +1,22 @@
+vs-record 1
+name eve.set/SET_FLAG_PORTABLE_HASH
+source vendor/eve/src/eve/set.cljc
+span sha256:bfe31d991bc47fbcc3f443e80de95e393c76676c9f392c89dd5f00e83f22321c 41
+module value value.wasm sha256:45162193f2d29fa7423b13f0c81d3fcbcde7b1b5b006c9946474d21010ed1603 468 kind=2
+module meta meta.wasm sha256:7cadd4d3cdd06ebd5dc6a266afc62dfb61551459be31434e56dada031f14e749 706 kind=0
+leaf value 0 "eve.set/SET_FLAG_PORTABLE_HASH"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.set/SET_FLAG_PORTABLE_HASH"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01SET_FLAG_PORTABLE_HASH"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

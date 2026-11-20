@@ -1,0 +1,14 @@
+assoc
+clojure.core/merge
+list
+nth
+vs.core/num-dec
+vs.core/num-inc
+vs.core/num-mod
+vs.core/num-neg?
+vs.core/num-zero?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

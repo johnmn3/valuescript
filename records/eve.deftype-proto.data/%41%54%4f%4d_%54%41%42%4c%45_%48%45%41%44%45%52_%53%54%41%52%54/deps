@@ -1,0 +1,8 @@
+clojure.core/merge
+eve.deftype-proto.data/ROOT_SAB_HEADER_SIZE
+eve.deftype-proto.data/WORKER_REGISTRY_SIZE
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

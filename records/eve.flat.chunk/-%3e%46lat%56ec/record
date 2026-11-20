@@ -1,0 +1,59 @@
+vs-record 1
+name eve.flat.chunk/->FlatVec
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c03b62774792a67aacb4f0c769e9ac890cd8c76009f56f53ca7200b955458473 211
+module value value.wasm sha256:97a67abba37e4766c2a807d65a36e0cb7da4c86803b706de371cefe8f72ef046 398 kind=2
+module meta meta.wasm sha256:7db55d3284e860ceaac7f19796ecfe29aabce30609497277cc050236c48ae958 622 kind=0
+module fn fn.wasm sha256:d43c74dc7cd946887e8b8a5dc32f73a2f79e7f433e5b2f89d51a16611d250dee 573 kind=1 arity=69
+module clo-62a39bd1718c3e4a clo-62a39bd1718c3e4a.wasm sha256:950ae0b97036d258f58b839d45525c8d5ce8785fa1f8609e7a55067bfee3cc1d 690 kind=1 cid=clo-62a39bd1718c3e4a capc=0 argc=2 arity=66
+module clo-6c65212a05ccf081 clo-6c65212a05ccf081.wasm sha256:818f183e602164834395abd5e3145d18abd34b1988d588838b56233db1291ad6 690 kind=1 cid=clo-6c65212a05ccf081 capc=0 argc=2 arity=66
+leaf value 0 "eve.flat.chunk/->FlatVec"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.chunk/->FlatVec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01->FlatVec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "eve.flat.chunk/FlatVec"
+leaf fn 2 "\x02:ctx"
+leaf fn 3 "\x02:off"
+leaf fn 4 "\x02:mm"
+leaf fn 5 "\x02:_h"
+leaf fn 6 "vs.core/prog-h-field-cell"
+leaf fn 7 "\x02:_d"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "vs.core/rt-typed-t"
+leaf clo-62a39bd1718c3e4a 0 "\x02:ctx"
+leaf clo-62a39bd1718c3e4a 1 "vs.core/prog-h-raw-get"
+leaf clo-62a39bd1718c3e4a 2 "\x02:off"
+leaf clo-62a39bd1718c3e4a 3 "\x02:_h"
+leaf clo-62a39bd1718c3e4a 4 "\x02:_d"
+leaf clo-62a39bd1718c3e4a 5 "vs.core/prog-h-cell-get"
+leaf clo-62a39bd1718c3e4a 6 "\x02:vs-type"
+leaf clo-62a39bd1718c3e4a 7 "eve.flat.chunk/FlatVec"
+leaf clo-62a39bd1718c3e4a 8 "\x02:mm"
+leaf clo-62a39bd1718c3e4a 9 "vs.core/prog-h-field-cell"
+leaf clo-62a39bd1718c3e4a 10 "vs.core/rt-kvmap-own"
+leaf clo-62a39bd1718c3e4a 11 "vs.core/rt-typed-t"
+leaf clo-6c65212a05ccf081 0 "\x02:ctx"
+leaf clo-6c65212a05ccf081 1 "vs.core/prog-h-raw-get"
+leaf clo-6c65212a05ccf081 2 "\x02:off"
+leaf clo-6c65212a05ccf081 3 "\x02:_h"
+leaf clo-6c65212a05ccf081 4 "\x02:_d"
+leaf clo-6c65212a05ccf081 5 "vs.core/prog-h-cell-get"
+leaf clo-6c65212a05ccf081 6 "\x02:vs-type"
+leaf clo-6c65212a05ccf081 7 "eve.flat.chunk/FlatVec"
+leaf clo-6c65212a05ccf081 8 "\x02:mm"
+leaf clo-6c65212a05ccf081 9 "vs.core/prog-h-field-cell"
+leaf clo-6c65212a05ccf081 10 "vs.core/rt-kvmap-own"
+leaf clo-6c65212a05ccf081 11 "vs.core/rt-typed-t"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

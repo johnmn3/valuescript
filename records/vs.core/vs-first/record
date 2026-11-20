@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/vs-first
 source src/vs/core.vs
-span sha256:47aec954fef20ed502306985ff065a39c75de9c9873197fb3d6bdb46f0a679f1 2156
-module fn fn.wasm sha256:0c1d9dbb7ed81d08590e8f0172e77929aa44b3aa85ac170018f116354bbe5697 4959 kind=1
+span sha256:d0c8b80923e4f01677abe1e4f87a8b27a7736192ab4d64e3f8c0e38e41b31bd2 1547
+module fn fn.wasm sha256:89c72e418277d5542736110b5c6f0edf6efcf03eee35897d53e0a0824fa07697 3951 kind=1
 leaf fn 0 "vs.core/coll-node?"
 leaf fn 1 "vs.core/coll-node-first"
 leaf fn 2 "vs.core/coll-lazy?"
@@ -15,25 +15,13 @@ leaf fn 8 "vs.core/list-count"
 leaf fn 9 "vs.core/list-peek-arm"
 leaf fn 10 "vs.core/__vs-hmKeysArm"
 leaf fn 11 "aget"
-leaf fn 12 "vs.core/__vs-hmValsArm"
+leaf fn 12 "vs.core/-c2-get3"
 leaf fn 13 "vs.core/-c2-vector2"
 leaf fn 14 "vs.core/__vs-amKeysArm"
 leaf fn 15 "alength"
 leaf fn 16 "vs.core/__vs-amGetArm"
 leaf fn 17 "vs.core/__vs-setSeqArm"
-leaf fn 18 "vs.core/prog-h-tuple?"
-leaf fn 19 "vs.core/rt-seqn"
-leaf fn 20 "vs.core/rt-seqat"
-leaf fn 21 "vs.core/file-range?"
-leaf fn 22 " vs-file-range-first"
-leaf fn 23 "vs.core/prog-h-struct-call"
-leaf fn 24 "vs.core/line-range?"
-leaf fn 25 " vs-line-range-first"
-leaf fn 26 "vs.core/line-view?"
-leaf fn 27 "vs.core/line-view-first"
-leaf fn 28 "vs.core/flat-map?"
-leaf fn 29 "vs.core/flat-map-first"
-leaf fn 30 "vs.core/coll-first-rest"
+leaf fn 18 "vs.core/coll-first-rest"
 inline vs.core/carrier-head
 layout value collection
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

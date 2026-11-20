@@ -1,0 +1,10 @@
+vs-record 1
+name vs.interop/-io
+source src/vs/interop.vs
+span sha256:0da64bafaf3f2b698d41db43218a2448dad69c47a4cd237794400fa38efcb826 20
+module value value.wasm sha256:8126235eefe301ecd379095ff15584e436e90092cf67a27329e8cbbd233fb3cc 480 kind=2
+leaf value 0 "vs.interop/-io"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/name-bytes
 source src/vs/wasm/encode.vs
 span sha256:020c4df2a0375806415ef46c3d4fcebb8e12894c76ad9e960cb520ea1ed3a0d2 61
-module fn fn.wasm sha256:317638e7852e34dae8c3e03861cbf960e5ab7734617aefa7eb4adb5d26309078 1289 kind=1
+module fn fn.wasm sha256:df612144d432d6df66af505f8641349321894be87d0db3980dfb363282a40911 1254 kind=1
 leaf fn 0 "count"
 leaf fn 1 "vs.wasm.encode/od-uleb"
 leaf fn 2 "identity"
@@ -18,4 +18,4 @@ leaf fn 11 "nth"
 inline vs.wasm.encode/ascii
 inline vs.wasm.encode/bcat
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

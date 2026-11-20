@@ -2,7 +2,7 @@ vs-record 1
 name vs.reader/inst-group
 source src/vs/reader.vs
 span sha256:812785a8ab17117729d9b7e86641174e7dfa2184c63e6bd50e5f070f274402e6 547
-module fn fn.wasm sha256:44b5dd200c154d55f21b254f395717a07bc0e64c77e94da1dee40649d1865da4 2871 kind=1
+module fn fn.wasm sha256:7a2a177253dca1203866670fec05bd973987e04cb1fa60d76c587cc4bd76e93d 2710 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "less-than"
 leaf fn 2 "subs"
@@ -16,4 +16,4 @@ leaf fn 9 "-"
 leaf fn 10 "T"
 leaf fn 11 ":"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=1a796d99619a16753bd688570ddaa1fe92f807ce23225e6a039b78f59a9fda22
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

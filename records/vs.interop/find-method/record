@@ -1,0 +1,21 @@
+vs-record 1
+name vs.interop/find-method
+source src/vs/interop.vs
+span sha256:584b9e87a4734c1b06cef6f3a06de7a7b1cc5b8d521b643ce75ccddb25118ffe 172
+order 1006657
+module fn fn.wasm sha256:652c248a45fbcabad3aa77f0bff88c49a7d08096e1b916b7770db6472e2ba072 773 kind=1 arity=66
+leaf fn 0 "#"
+leaf fn 1 "str"
+leaf fn 2 "vs.interop/-methods"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "contains?"
+leaf fn 6 "get"
+leaf fn 7 "vs.interop/find-method*"
+leaf fn 8 "vs.core/rt-win-open"
+leaf fn 9 "vs.core/rt-win-q1"
+leaf fn 10 "vs.core/rt-win-q2"
+leaf fn 11 "assoc"
+leaf fn 12 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

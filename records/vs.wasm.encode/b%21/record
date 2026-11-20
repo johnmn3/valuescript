@@ -7,4 +7,4 @@ leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.wasm.encode/st-mb
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

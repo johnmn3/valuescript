@@ -1,2 +1,0 @@
-package org.teavm.classlib.java.util.concurrent;
-public interface TExecutorService extends java.util.concurrent.Executor { void shutdown(); java.util.List<Runnable> shutdownNow(); boolean isShutdown(); boolean isTerminated(); boolean awaitTermination(long t, java.util.concurrent.TimeUnit u) throws InterruptedException; java.util.concurrent.Future submit(java.util.concurrent.Callable c); java.util.concurrent.Future submit(Runnable r); }

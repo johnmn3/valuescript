@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-type-object
 source src/vs/core.vs
-span sha256:bc5706d358e1ffb865d266ef97673a722f75356b239a76a224d0ae63e848c5fd 504
-module fn fn.wasm sha256:a7d85725f23dc9764d12c99a220958796fca5324227f15d518c29e4dad05a6a5 1523 kind=1
+span sha256:868f2b03cf4e9a0fdb73af5216395abecdd83da63a42d762bff4530b42a88fc5 490
+module fn fn.wasm sha256:d7c0320b64b668a8c03de9f928020d4a02833083ed9e994cf7d9b46ea79129b9 1524 kind=1
 module clo-923ab03c7d6f6bd6 clo-923ab03c7d6f6bd6.wasm sha256:7d542065114f5c0b57ab53afd3d13242ae747ff6c56bbbaf01cafcd57c67abb8 787 kind=1 cid=clo-923ab03c7d6f6bd6 capc=1 argc=1
 leaf fn 0 " vs-type-objects"
 leaf fn 1 "vs.core/rt-var-find"
@@ -20,7 +20,7 @@ leaf fn 12 "vs.core/rt-scat"
 leaf fn 13 "vs.core/rt-strlen"
 leaf fn 14 "vs.core/rt-atom-new"
 leaf fn 15 "vs.core/rt-var-set!"
-leaf fn 16 "js/kr.runtime_deref"
+leaf fn 16 "vs.core/rt-atom-peek"
 leaf fn 17 "vs.core/rt-nil"
 leaf fn 18 "vs.core/-c2-get3"
 leaf fn 19 "clo-923ab03c7d6f6bd6"
@@ -42,4 +42,4 @@ leaf clo-923ab03c7d6f6bd6 11 "vs.core/rt-strlen"
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-make-type-object
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,11 +2,11 @@ vs-record 1
 name vs.core/prog-h-ns-load!
 source src/vs/core.vs
 span sha256:1ffda7e63c2acffe86629619dfeff5836bacb6e9e7d1381cd27a5328231210d2 2126
-module fn fn.wasm sha256:897b1f0288c7f5a0e9461d7f76293fee3e4619f453d70282bc674fefa905a250 2006 kind=1
+module fn fn.wasm sha256:263c64021483a36559fd67204cd5ebe60bfe2fd13c16a3b1e40a50679231e379 2032 kind=1
 module clo-d80bef2eb5a9a0a3 clo-d80bef2eb5a9a0a3.wasm sha256:3836308ecd4866213d33c650e499b9f31e97629d249bb6a9eaca3abe8a7b6535 699 kind=1 cid=clo-d80bef2eb5a9a0a3 capc=2 argc=1
-module clo-5b15bf1005ee768c clo-5b15bf1005ee768c.wasm sha256:0e88df4faac3c751a356ca6a3704dca15b3496e90d7aecbb3e1e203b75cbee71 732 kind=1 cid=clo-5b15bf1005ee768c capc=2 argc=1
-module clo-4b7dae7a0e3f20f2 clo-4b7dae7a0e3f20f2.wasm sha256:da3f8cea7bc639b539e32eab030401cf7c4e44e5f85e35e26a8a9b433d4aa0ad 673 kind=1 cid=clo-4b7dae7a0e3f20f2 capc=2 argc=1
-module clo-07141718180c2dd8 clo-07141718180c2dd8.wasm sha256:bb58588ab88be60a4e5ab855fc5f98154b2c0a4683d9e18acd91075c1b382c18 701 kind=1 cid=clo-07141718180c2dd8 capc=3 argc=1
+module clo-db48d6159a1a75ac clo-db48d6159a1a75ac.wasm sha256:0e88df4faac3c751a356ca6a3704dca15b3496e90d7aecbb3e1e203b75cbee71 732 kind=1 cid=clo-db48d6159a1a75ac capc=2 argc=1
+module clo-c88cd0ec0ea4f698 clo-c88cd0ec0ea4f698.wasm sha256:da3f8cea7bc639b539e32eab030401cf7c4e44e5f85e35e26a8a9b433d4aa0ad 673 kind=1 cid=clo-c88cd0ec0ea4f698 capc=2 argc=1
+module clo-77d5fdab5fd1935d clo-77d5fdab5fd1935d.wasm sha256:bb58588ab88be60a4e5ab855fc5f98154b2c0a4683d9e18acd91075c1b382c18 701 kind=1 cid=clo-77d5fdab5fd1935d capc=3 argc=1
 leaf fn 0 " vs-load-ns"
 leaf fn 1 "vs.core/rt-var-set!"
 leaf fn 2 " "
@@ -17,9 +17,9 @@ leaf fn 6 "aliases"
 leaf fn 7 "clo-d80bef2eb5a9a0a3"
 leaf fn 8 "vs.core/prog-h-ns-assoc-in!"
 leaf fn 9 "unmapped"
-leaf fn 10 "clo-5b15bf1005ee768c"
+leaf fn 10 "clo-db48d6159a1a75ac"
 leaf fn 11 "refers"
-leaf fn 12 "clo-4b7dae7a0e3f20f2"
+leaf fn 12 "clo-c88cd0ec0ea4f698"
 leaf fn 13 "greater-than"
 leaf fn 14 "vs.core/rt-seqat"
 leaf fn 15 ""
@@ -35,25 +35,25 @@ leaf fn 24 "vs.core/prog-h-core-names"
 leaf fn 25 "vs.core/rt-var-named"
 leaf fn 26 "vs.core/rt-items"
 leaf fn 27 "vs.core/rt-state-fcount"
-leaf fn 28 "clo-07141718180c2dd8"
+leaf fn 28 "clo-77d5fdab5fd1935d"
 leaf clo-d80bef2eb5a9a0a3 0 "vs.core/rt-nil"
 leaf clo-d80bef2eb5a9a0a3 1 "vs.core/rt-seqat"
 leaf clo-d80bef2eb5a9a0a3 2 "vs.core/rt-mksym2"
 leaf clo-d80bef2eb5a9a0a3 3 "vs.core/rt-ns-of"
 leaf clo-d80bef2eb5a9a0a3 4 "vs.core/rt-passoc"
-leaf clo-5b15bf1005ee768c 0 "vs.core/rt-seqat"
-leaf clo-5b15bf1005ee768c 1 ""
-leaf clo-5b15bf1005ee768c 2 "values-equal"
-leaf clo-5b15bf1005ee768c 3 "vs.core/rt-nil"
-leaf clo-5b15bf1005ee768c 4 "vs.core/rt-mksym2"
-leaf clo-5b15bf1005ee768c 5 "vs.core/rt-passoc"
-leaf clo-4b7dae7a0e3f20f2 0 "vs.core/rt-nil"
-leaf clo-4b7dae7a0e3f20f2 1 "vs.core/rt-seqat"
-leaf clo-4b7dae7a0e3f20f2 2 "vs.core/rt-mksym2"
-leaf clo-4b7dae7a0e3f20f2 3 "vs.core/rt-passoc"
-leaf clo-07141718180c2dd8 0 "vs.core/rt-seqat"
-leaf clo-07141718180c2dd8 1 "vs.core/prog--contains?--2"
-leaf clo-07141718180c2dd8 2 "vs.core/rt-passoc"
+leaf clo-db48d6159a1a75ac 0 "vs.core/rt-seqat"
+leaf clo-db48d6159a1a75ac 1 ""
+leaf clo-db48d6159a1a75ac 2 "values-equal"
+leaf clo-db48d6159a1a75ac 3 "vs.core/rt-nil"
+leaf clo-db48d6159a1a75ac 4 "vs.core/rt-mksym2"
+leaf clo-db48d6159a1a75ac 5 "vs.core/rt-passoc"
+leaf clo-c88cd0ec0ea4f698 0 "vs.core/rt-nil"
+leaf clo-c88cd0ec0ea4f698 1 "vs.core/rt-seqat"
+leaf clo-c88cd0ec0ea4f698 2 "vs.core/rt-mksym2"
+leaf clo-c88cd0ec0ea4f698 3 "vs.core/rt-passoc"
+leaf clo-77d5fdab5fd1935d 0 "vs.core/rt-seqat"
+leaf clo-77d5fdab5fd1935d 1 "vs.core/prog--contains?--2"
+leaf clo-77d5fdab5fd1935d 2 "vs.core/rt-passoc"
 inline vs.core/prog-h-core-map
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,9 @@
+vs-record 1
+name eve.flat.sister/__form11
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:747caa709c6c48fc9bb54628a3ff5d569be72b0234ec5fb2af089ed2f03d93e7 42
+order 2
+module clo-413984bb1c0f2815 clo-413984bb1c0f2815.wasm sha256:9377c3bda62a45736a37216c1a0961860d340245d8a65ee4f5283eeba635c120 429 kind=1 cid=clo-413984bb1c0f2815 capc=0 argc=0 arity=64
+leaf clo-413984bb1c0f2815 0 "atom"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

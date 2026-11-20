@@ -1,0 +1,14 @@
+vs-record 1
+name clo-3bbc8b0a5e483abb
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+order 1011030
+module clo-3bbc8b0a5e483abb clo-3bbc8b0a5e483abb.wasm sha256:778dd6c690ddcc7e5d80567c713441c0016566efe3876093c871675d815e2a2a 501 kind=1 cid=clo-3bbc8b0a5e483abb capc=0 argc=2 arity=66
+leaf clo-3bbc8b0a5e483abb 0 "getKey"
+leaf clo-3bbc8b0a5e483abb 1 "vs.interop/invoke"
+leaf clo-3bbc8b0a5e483abb 2 "getValue"
+leaf clo-3bbc8b0a5e483abb 3 "eve.flat.chunk/IMapSource--vs-t--assoc-entry"
+leaf clo-3bbc8b0a5e483abb 4 "lookup-value"
+leaf clo-3bbc8b0a5e483abb 5 "vs.core/rt-ptab-call3"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

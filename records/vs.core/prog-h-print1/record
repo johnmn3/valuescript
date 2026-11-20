@@ -1,33 +1,22 @@
 vs-record 1
 name vs.core/prog-h-print1
 source src/vs/core.vs
-span sha256:f75f68fe576d36efa11a8e7eaf7830220d81becc6611ccdc9bd918814960e591 467
-module fn fn.wasm sha256:43824954ef1460a62ee54a0f7d124d408ac5d92b3120ca3f8aae05e030fc6d00 1965 kind=1
+span sha256:b5968b77e40ae3f3ec62c1109e376371766d5a71f6ea5f4b7899d95d12d4a8e3 288
+module fn fn.wasm sha256:04c6a1501a5fcb83b6bf21a712f5d1a7b5627f3f08dbf39645a2302f461c5504 1235 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "nil"
 leaf fn 2 "vs.core/rt-str?"
 leaf fn 3 "vs.core/rt-str1"
 leaf fn 4 "vs.core/rt-char?"
-leaf fn 5 "vs.core/flat-map?"
-leaf fn 6 "vs.core/flat-map-pr"
-leaf fn 7 "vs.core/prog-h-cpr-coll?"
-leaf fn 8 "vs.core/prog-h-print-text?"
-leaf fn 9 "vs.core/rt-nil"
-leaf fn 10 "vs.core/prog-h-cpr"
-leaf fn 11 "values-equal"
-leaf fn 12 "#object[clojure.lang.Reduced 0x"
-leaf fn 13 "vs.core/rt-addr"
-leaf fn 14 "vs.core/prog-h-fmt-hex32"
-leaf fn 15 "vs.core/rt-scat"
-leaf fn 16 " {:status :ready, :val "
-leaf fn 17 "vs.core/prog-h-print1"
-leaf fn 18 "}]"
-leaf fn 19 "vs.core/rt-regex?"
-leaf fn 20 "#\""
-leaf fn 21 "\""
-leaf fn 22 "vs.core/vs-pr-str"
+leaf fn 5 "vs.core/prog-h-cpr-coll?"
+leaf fn 6 "vs.core/prog-h-print-text?"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "vs.core/prog-h-cpr"
+leaf fn 9 "vs.core/rt-regex?"
+leaf fn 10 "#\""
+leaf fn 11 "\""
+leaf fn 12 "vs.core/rt-scat"
+leaf fn 13 "vs.core/vs-pr-str"
 inline vs.core/prog-h-pr1
-inline vs.core/prog-h-print-reduced
-inline vs.core/prog-h-reduced?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

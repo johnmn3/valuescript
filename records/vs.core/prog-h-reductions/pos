@@ -1,12 +1,16 @@
 == fn
 vs-pos 1 relative
-376 2 -10 33 -10 47 vs.core/prog-h-reduced?
-679 2 2 3 9 109
-681 2 3 20 3 45 vs.core/prog--unreduced--1
-1062 2 3 5 3 46 vs.core/prog--list--1
-1087 2 2 3 9 109
-1088 2 5 27 9 106
-1102 2 5 16 9 107
-1109 2 4 5 9 108 vs.core/lazy-cell
-1340 2 2 3 9 109
-1341 0 0 0 0 0
+376 2 2 7 2 29 vs.core/prog-h-reduced?
+792 2 2 3 9 109
+794 2 3 20 3 45 vs.core/prog--unreduced--1
+1238 2 3 5 3 46 vs.core/prog--list--1
+1263 2 2 3 9 109
+1264 2 5 27 9 106
+1278 2 -22 5 -21 76
+1285 2 4 5 9 108 vs.core/lazy-cell
+1516 2 2 3 9 109
+1517 0 0 0 0 0
+== clo-a63a4a09838df63e
+vs-pos 1 relative
+443 2 3 20 3 45 vs.core/prog--unreduced--1
+452 0 0 0 0 0

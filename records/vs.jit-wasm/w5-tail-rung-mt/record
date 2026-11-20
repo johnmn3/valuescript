@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-tail-rung-mt
 source src/vs/jit_wasm.vs
 span sha256:434ec7d611fe3b92569296ba78e57c26495b1757b30621a87bdb2ef1cc302627 599
-module fn fn.wasm sha256:f2fe57d213465bfdce4aa641a3561ea65605a7a5438d46ac60197c659525c4e0 2485 kind=1
+module fn fn.wasm sha256:fb30ea1e04802181b0a85e2e8bd721d59ad216d9721a3128bae2528e46a73547 2485 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "then"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -22,4 +22,4 @@ inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/w5-rung-type?
 inline vs.jit-wasm/w5-tail-rung-join
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

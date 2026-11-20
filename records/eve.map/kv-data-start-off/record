@@ -1,0 +1,37 @@
+vs-record 1
+name eve.map/kv-data-start-off
+source vendor/eve/src/eve/map.cljc
+span sha256:e811133923c60de97084efff00ac66af24b9fceefc091a238a3998f7198664aa 191
+module meta meta.wasm sha256:fcff47fbdf7a299f21126126d6dde15a3d17ba3fdffde02fdf0baaae71a96154 821 kind=0
+module fn fn.wasm sha256:9c34524a546ee8e1bd70fd926bf0c91ba12c0ada9811617e350b437253a96846 2343 kind=1 arity=66
+leaf meta 0 "eve.map/kv-data-start-off"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01kv-data-start-off"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Byte offset within node where KV data starts."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01data-bm"
+leaf meta 12 "\x01node-bm"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.map/NODE_HEADER_SIZE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-ushr"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-ulong"
+leaf fn 9 "vs.core/num-long"
+inline eve.hamt-util/popcount32
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,48 @@
+vs-record 1
+name eve.atom/domain-lookup
+source vendor/eve/src/eve/atom.cljc
+span sha256:e695f15a71cf26452d31a139a237d05e40aaeccc3a1403b2bbeeb3177f031547 336
+module meta meta.wasm sha256:a8b25b370bb1cafdeac47a74a51e7a1c01941fe208c44aa3f3ed5c16e2abdc14 801 kind=0
+module fn fn.wasm sha256:026c832e7e28fd06dfa7dd6a633dcc83fb9ce48974fef4197ae3ac5336aaccd1 373 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:d0c5179b6aa93847b898aaa24c8d1e2b87e5efa7249c222579eb317e63142c9d 966 kind=1 arity=67
+leaf meta 0 "eve.atom/domain-lookup"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01domain-lookup"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Look up an atom in a domain by keyword."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01domain"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01not-found"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.atom/domain-lookup"
+leaf fn.1 0 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/rt-ptab-call1"
+leaf fn.1 3 "deref"
+leaf fn.1 4 "namespace"
+leaf fn.1 5 "/"
+leaf fn.1 6 "name"
+leaf fn.1 7 "cons"
+leaf fn.1 8 "seq-rest"
+leaf fn.1 9 "vs.interop/java-str"
+leaf fn.1 10 "get"
+leaf fn.1 11 "eve.atom/IEveAtom--vs-t--domain-state"
+leaf fn.1 12 "eve.atom/MmapAtom--vs-shape"
+leaf fn.1 13 "\x02:vs-lay--1739884453"
+leaf fn.1 14 "vs.core/rt-struct-alloc-t"
+leaf fn.1 15 "vs.core/rt-dbl-bits"
+leaf fn.1 16 "vs.core/rt-struct-set-mut"
+inline eve.atom/-registry-cache
+inline eve.atom/MmapAtom--vs-new
+inline eve.atom/atom-domain-state
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

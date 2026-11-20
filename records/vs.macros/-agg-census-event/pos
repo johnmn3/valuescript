@@ -8,25 +8,17 @@ vs-pos 1 relative
 402 2 5 17 5 34
 460 2 5 9 8 30
 462 2 6 29 6 40
-475 2 -67 18 -67 40 vs.macros/-make-vector
-726 2 -47 40 -47 78
-736 2 -67 18 -67 40 vs.macros/-make-vector
-772 2 -12 9 -12 25 vs.macros/-make-vector
-776 2 -67 18 -67 40 vs.macros/-make-vector
+475 2 6 20 6 43 vs.macros/-val-eq
 778 2 6 15 6 77 and
-780 2 -48 70 -48 82
-784 2 6 15 6 77 and
 864 2 6 59 6 70
-877 2 -59 24 -59 37 vs.macros/-agg-head
-879 2 -22 5 -12 27
-970 2 -59 24 -59 37 vs.macros/-agg-head
-972 2 -59 15 -59 44 vs.macros/-val-eq
-976 2 -59 24 -59 37 vs.macros/-agg-head
-1241 2 -33 50 -33 72 vs.macros/-make-vector
-1269 2 -60 9 -60 35
-1281 2 -33 50 -33 72 vs.macros/-make-vector
-1296 2 -59 24 -59 37 vs.macros/-agg-head
+877 2 6 44 6 76 vs.macros/-agg-kind-is?
+1025 2 -59 24 -59 37 vs.macros/-agg-head
+1027 2 6 44 6 76 vs.macros/-agg-kind-is?
+1078 2 -51 26 -51 33
+1090 2 6 44 6 76 vs.macros/-agg-kind-is?
 1306 2 6 15 6 77 and
+1336 2 -48 104 -48 116
+1388 2 6 15 6 77 and
 1390 2 6 11 8 29
 1399 2 8 20 8 27
 1405 2 6 11 8 29

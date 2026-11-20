@@ -2,20 +2,23 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-let
 source src/vs/jit_wasm.vs
 span sha256:451361b588967fa673b78a3c187ba70c006b49f94a3e2a9c190ff822f93f2f23 457
-module fn fn.wasm sha256:6168bbfe286beacedcaa1f2e7582ffeff3d7da58e6236c27052ef4e9da031af0 1369 kind=1
+module fn fn.wasm sha256:c04f1b15008d18034b31d9e6abc9cca23490ce77fb6d1c6699253f265f223480 2059 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
 leaf fn 3 "slot"
 leaf fn 4 "vs.jit-wasm/w5-init-mt"
-leaf fn 5 "vs.jit-wasm/w5-demote-type"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.jit-wasm/w5-emit-rung"
-leaf fn 8 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 9 "vs.jit-wasm/windex"
-leaf fn 10 "vs.jit.wasm-builder/local-set"
-leaf fn 11 "vs.jit-wasm/w5-env-put"
-leaf fn 12 "body"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.jit-wasm/w5-env-get"
+leaf fn 7 "vs.jit-wasm/w6-mt-host-f64"
+leaf fn 8 "vs.jit-wasm/w5-rung-type?"
+leaf fn 9 "vs.jit-wasm/w6-mt-host"
+leaf fn 10 "vs.jit-wasm/w5-emit-rung"
+leaf fn 11 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 12 "vs.jit-wasm/windex"
+leaf fn 13 "vs.jit.wasm-builder/local-set"
+leaf fn 14 "vs.jit-wasm/w5-env-put"
+leaf fn 15 "body"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-bind-slot
 inline vs.jit-wasm/ir-body
@@ -23,4 +26,4 @@ inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-binding-mt
 inline vs.jit-wasm/w5-emit-as
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,23 @@
+vs-record 1
+name eve.deftype-proto.data/TAG_BIGINT
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:88b2403d1b1267e8ea7801378d267e2a01c2f060d4436c784d99999680873b35 33
+module value value.wasm sha256:9b14af99e83220e54327620b3ef79808283b7931ccd7697c51d1c3f589ec45e6 481 kind=2
+module meta meta.wasm sha256:a4e1f9fe8bf3cbcb30f34e05570d85e924bbe871310877456404a68f8c7ba32a 712 kind=0
+leaf value 0 "eve.deftype-proto.data/TAG_BIGINT"
+leaf value 1 "bigint"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/TAG_BIGINT"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01TAG_BIGINT"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

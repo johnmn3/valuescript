@@ -1,0 +1,23 @@
+vs-record 1
+name vs.interop/object-method
+source src/vs/interop.vs
+span sha256:f41109fdc44b4ab8d3712c6766925bc85f165b3475ce84474318320adcfe4cd1 1244
+order 1000205
+module fn fn.wasm sha256:bef35d712b53271c90ede41b87650007bbafc3c8a43b82b0b6c000e6d9db5116 1829 kind=1 arity=67
+leaf fn 0 "getClass"
+leaf fn 1 "values-equal"
+leaf fn 2 "clo-889fd891c48fcc67"
+leaf fn 3 "equals"
+leaf fn 4 "clo-5440b1f599d3c6e6"
+leaf fn 5 "hashCode"
+leaf fn 6 "clo-aee03eed9b0557d9"
+leaf fn 7 "toString"
+leaf fn 8 "clo-d3ea1438c0ddbdc3"
+leaf fn 9 "vs.core/prog-h-throwable?"
+leaf fn 10 "getMessage"
+leaf fn 11 "getLocalizedMessage"
+leaf fn 12 "clo-626b13be1e8031e4"
+leaf fn 13 "getCause"
+leaf fn 14 "clo-378285155d0a63b6"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

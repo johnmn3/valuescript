@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.concurrent.Callable/__form1
+source src/java/util/concurrent/Callable.vs
+span sha256:e3e037d872426491dc47ee4f4201b842e4b4441a866d83d00ff8a0c18277d904 84
+module meta meta.wasm sha256:232935a76d686dc94544e41a4a5fc475fe3cf3458fd2a0841327dcc4bdd21e3e 475 kind=0
+leaf meta 0 "java.util.concurrent.Callable"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "zipmap"
+leaf meta 4 "vs.interop/register-class!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

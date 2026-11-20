@@ -4,6 +4,7 @@ not
 str
 string-starts-with?
 vs.analyzer/core-var?
+vs.analyzer/head-never-shadowed?
 vs.analyzer/reserved-runtime-name
 vs.analyzer/special-form-name?
 vs.jit-wasm/w5-intrinsic-callee?

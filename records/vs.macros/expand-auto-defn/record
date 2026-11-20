@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/expand-auto-defn
 source src/vs/macros.vs
 span sha256:8aa4ce9c64e7f89ede2e7087060241aa86bbd9e30ede550176122a84a8486a10 711
-module fn fn.wasm sha256:48293ea0e42933abdd06208ce0c4e63286011baafda10ec2e502a2ce34e31024 3026 kind=1
+module fn fn.wasm sha256:bd75f11285ab79e7909a77def1f90fb40e5f9b0e26dfb073ff4549274ea4bcad 3026 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "less-than"
 leaf fn 2 "vs.macros/-fnth"
@@ -21,4 +21,4 @@ inline vs.macros/-acc2
 inline vs.macros/-make-list
 inline vs.macros/-sym
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6b1f181abbe7b849eaf99a9a2897fd14f5aff51e489bc0183d666dc36cc209ac
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

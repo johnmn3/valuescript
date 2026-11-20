@@ -1,0 +1,22 @@
+vs-record 1
+name eve.process/sleep-ms!
+source vendor/eve/adapters/process/vs/src/eve/process.vs
+span sha256:c0bea22041251d6d4e308cef2373f04401c5b19588f9cac9460c9331f7db2ea1 39
+module meta meta.wasm sha256:3b305ed7899bf9a86c0c4d105cd5b95b96a809e2ffc12244dca876e6b568ef97 639 kind=0
+module fn fn.wasm sha256:9305efc833d1082886c1a69db0ab51a46055657a4e577fd306052e76dbb5b434 343 kind=1 arity=65
+leaf meta 0 "eve.process/sleep-ms!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.process"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sleep-ms!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ms"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "Thread/sleep"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

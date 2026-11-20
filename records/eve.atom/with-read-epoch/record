@@ -1,0 +1,41 @@
+vs-record 1
+name eve.atom/with-read-epoch
+source vendor/eve/src/eve/atom.cljc
+span sha256:da527c61bed1aea15ed4e48be6a6ebb0a0cb111812502fcde23dfc7e5030cd7b 152
+module meta meta.wasm sha256:da3408a55f69ddac255943e482f3d930a18b751c3e67e642bd7d1c448bb65820 685 kind=0
+module fn fn.wasm sha256:68475acd592894f0ff2e44dee30c8c870af1140a6ade86d7bb81f418e667048e 1223 kind=1 arity=67
+leaf meta 0 "eve.atom/with-read-epoch"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-read-epoch"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "\x01slot-idx"
+leaf meta 11 "\x01f"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:root-r"
+leaf fn 1 "get"
+leaf fn 2 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf fn 3 "lookup-value"
+leaf fn 4 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 5 "vs.core/rt-ptab-call2"
+leaf fn 6 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf fn 7 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 8 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 12 "vs.core/rt-ptab-call3"
+leaf fn 13 "identity"
+leaf fn 14 "clo-a701a136886ab523"
+leaf fn 15 "clo-277ed93db0391a1f"
+leaf fn 16 "try-runtime"
+inline eve.atom/begin-read!
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

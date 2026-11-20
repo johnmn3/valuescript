@@ -2,21 +2,23 @@ vs-record 1
 name vs.core/prog-h-mm-add
 source src/vs/core.vs
 span sha256:0c3269f09ae52bfd62b927620e8af0d145f1b1a2e4e8a4ea10c4ce999bf2885a 84
-module fn fn.wasm sha256:4ab72558e39869e718e6020cecbfd6303b3a1720bfa5e7c8be8fda3ba4908f5c 1053 kind=1
+module fn fn.wasm sha256:4a5c248ec5dffb7b51038bbd09a869055c3d835d42880f4681bc7d1ccce0d053 1105 kind=1
 leaf fn 0 "vs.core/prog--nth--2"
 leaf fn 1 "vs.core/rt-passoc"
-leaf fn 2 "vs.core/line-view?"
-leaf fn 3 "vs.core/line-view-vec"
-leaf fn 4 "vs.core/rt-map?"
-leaf fn 5 "vs.core/rt-set?"
-leaf fn 6 "java.lang.ClassCastException"
-leaf fn 7 "class "
-leaf fn 8 "vs.core/prog-h-class-name"
-leaf fn 9 "vs.core/rt-scat"
-leaf fn 10 " cannot be cast to class clojure.lang.Associative"
-leaf fn 11 "vs.core/prog-h-throwable"
-leaf fn 12 "throw-error"
-leaf fn 13 "vs.core/flat-promote"
+leaf fn 2 "clojure.lang.Associative"
+leaf fn 3 "assoc"
+leaf fn 4 "vs.core/prog-h-iface-method"
+leaf fn 5 "vs.core/rt-nil?"
+leaf fn 6 "vs.core/rt-map?"
+leaf fn 7 "vs.core/rt-set?"
+leaf fn 8 "java.lang.ClassCastException"
+leaf fn 9 "class "
+leaf fn 10 "vs.core/prog-h-class-name"
+leaf fn 11 "vs.core/rt-scat"
+leaf fn 12 " cannot be cast to class clojure.lang.Associative"
+leaf fn 13 "vs.core/prog-h-throwable"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.core/rt-call3"
 inline vs.core/prog--assoc--3
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

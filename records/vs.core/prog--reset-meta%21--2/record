@@ -1,15 +1,18 @@
 vs-record 1
 name vs.core/prog--reset-meta!--2
 source src/vs/core.vs
-span sha256:ac5054c705a4ab5e296d68609bf182e57767556afa59eec7fb66c2cfe22f9f43 512
-module fn fn.wasm sha256:ba78156bfd6174b1ff11abbd4629b337ea00075913a75d6e3f9c28ee102a114a 820 kind=1
+span sha256:453a1a0762cc875d2565c18ca111468b966aa90f91e16a1d0bdcec9219ae2495 190
+module fn fn.wasm sha256:6bb80a3d083f83a9ec172988f1286279abf8dfac14ebf9f9d12c1e8b8b0ce27e 693 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/rt-var-meta!"
 leaf fn 2 "vs.core/-atom?"
 leaf fn 3 "meta"
 leaf fn 4 "vs.core/prog-h-atom-meta-assoc!"
-leaf fn 5 "vs.core/rt-ns?"
-leaf fn 6 "vs.core/rt-side-put!"
-leaf fn 7 "vs.core/prog-h-cast-error"
+leaf fn 5 "reset-meta!: not a reference"
+leaf fn 6 "throw-error"
 layout value
-minter 6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f cutoff=e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+<<<<<<< HEAD
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

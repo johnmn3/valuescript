@@ -1,0 +1,8 @@
+get
+meta
+str
+symbol?
+vs.interop/class-for
+vs.interop/known-class?
+vs.macros/cond-core
+vs.macros/defn-core

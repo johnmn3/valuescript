@@ -1,14 +1,13 @@
 vs-record 1
 name vs.macros/-leg-hint-code
 source src/vs/macros.vs
-span sha256:8a8fe5fff491dc24cf65b4e8d19955c9b7afb53b951c5e13c233d1c6eb52124b 203
-module fn fn.wasm sha256:8b8dfd4f8fef434391468ed0691e4963697dd34b446cbd586266b256387998cc 2342 kind=1
+span sha256:3bd4b47b736b9d41ef33b07d3de4e26ded18adb5bedd447b5a4915a06f43145f 140
+module fn fn.wasm sha256:91f1c0d04808b4acd013613767e0a1c6f9e0d4a0f8eed9159711aff473a5a5c0 1947 kind=1
 leaf fn 0 "int32"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "float64"
 leaf fn 3 "boolean"
 leaf fn 4 "ref"
-leaf fn 5 "int64"
 inline vs.macros/-val-eq
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6b1f181abbe7b849eaf99a9a2897fd14f5aff51e489bc0183d666dc36cc209ac
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

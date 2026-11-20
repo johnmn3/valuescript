@@ -1,0 +1,14 @@
+vs-record 1
+name eve.deftype-proto.coalesc/__form0
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:1cc91e5f6cd26d67ecfa6b24b4fca93425940673a57d779b9a8af30efb3d4c81 3071
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:c1f11e290b3dd8802aea23f399ebfffd79310223e85cbaa2123771da0fbbfb16 558 kind=0
+leaf meta.1 0 "eve.deftype-proto.coalesc"
+leaf meta.1 1 "d eve.deftype-proto.data slab eve.slab-io"
+leaf meta.1 2 "long"
+leaf meta.1 3 "long eve.host/long"
+leaf meta.1 4 ""
+leaf meta.1 5 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

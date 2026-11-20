@@ -1,0 +1,12 @@
+vs-record 1
+name clo-b29829d7c50f0acd
+source src/vs/mmap.vs
+span sha256:b1c473bda163d76bbcad34efb0d64489ab13f2f64ba5d956dd24004688f67ef1 1702
+order 1011262
+module clo-b29829d7c50f0acd clo-b29829d7c50f0acd.wasm sha256:d08d66ed6e356457b0c1e1f05a48de7fe0129e08211808e2024015fe4621d78d 742 kind=1 cid=clo-b29829d7c50f0acd capc=1 argc=1 arity=66
+leaf clo-b29829d7c50f0acd 0 "quot"
+leaf clo-b29829d7c50f0acd 1 "mmap/u8"
+leaf clo-b29829d7c50f0acd 2 "rem"
+leaf clo-b29829d7c50f0acd 3 "values-not-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,37 @@
+vs-record 1
+name eve.map/EveHashMap-type-id--dispose
+source vendor/eve/src/eve/map.cljc
+span sha256:0569b78d3f080783afc970ca0fbfa9b4f173d02338bd0724c37edc606fd95e47 327
+order 1009932
+module fn fn.wasm sha256:3e3d27979538d29ace2ea4bbd52242882fd1261437211b19ad725988d9ef5451 3787 kind=1 arity=66
+leaf fn 0 "eve.map/EveHashMap--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay-184380227"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-dbl-bits"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-struct-set-mut"
+leaf fn 7 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 8 "vs.core/rt-ptab-call1"
+leaf fn 9 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 10 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
+leaf fn 11 "number?"
+leaf fn 12 "vs.core/num-band"
+leaf fn 13 "vs.core/num-ushr"
+leaf fn 14 "vs.core/num-mul"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "mmap/i32"
+leaf fn 17 "vs.core/num-zero?"
+leaf fn 18 "mmap/load-i32"
+leaf fn 19 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 20 "eve.map/NIL_OFFSET"
+leaf fn 21 "vs.core/num-not-equals"
+leaf fn 22 "eve.map/free-hamt-node!"
+leaf fn 23 "eve.slab-io/domains"
+leaf fn 24 "deref"
+leaf fn 25 "nth"
+leaf fn 26 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 27 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 28 "vs.core/num-long"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

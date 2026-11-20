@@ -92,7 +92,7 @@ vs-pos 1 relative
 9884 2 23 47 23 113
 9899 2 22 30 23 114
 9906 2 22 23 25 37 vs.macros/-vec3
-9909 2 -28 72 -28 103 vs.macros/-sym
+9909 2 24 38 24 52 vs.macros/-sym
 9925 2 24 30 24 78 vs.macros/-list2
 9928 2 24 61 24 73 vs.macros/-sym
 9944 2 24 53 24 77 vs.macros/-list2
@@ -118,8 +118,6 @@ vs-pos 1 relative
 13432 2 34 78 34 95 vs.macros/-core-sym
 13449 2 34 70 34 101 vs.macros/-list3
 13935 2 34 48 34 102 vs.macros/-list2
-13981 2 -45 56 -45 98
-14087 2 34 48 34 102 vs.macros/-list2
 14411 2 29 37 34 103 vs.macros/-acc6
 14478 2 29 26 35 42 vs.macros/-acc-push
 14493 2 36 34 36 47 vs.macros/-sym

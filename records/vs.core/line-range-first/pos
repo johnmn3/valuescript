@@ -6,9 +6,9 @@ vs-pos 1 relative
 369 2 2 3 5 104
 371 2 4 12 4 32
 384 2 2 3 5 104
-386 2 5 9 5 36
+386 2 -13 5 -8 24 vs.core/line-range-eol
 416 2 5 15 5 35
-429 2 5 9 5 36
+429 2 -13 5 -8 24 vs.core/line-range-eol
 460 2 5 5 5 103
 462 2 5 62 5 89 vs.core/line-range-eol
 644 2 5 37 5 93 vs.core/line-range-line

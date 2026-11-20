@@ -2,7 +2,7 @@ vs-record 1
 name vs.reader/vs-read-form
 source src/vs/reader.vs
 span sha256:cae590c4bebeadf03428c013b6b00c1f678d5004b88de2312f0f97eb9ddd7d3a 2304
-module fn fn.wasm sha256:75aaf04d6cfcda1080b803f513d463f7d227c160bcd8297fa1421941b90fa053 5505 kind=1
+module fn fn.wasm sha256:66b91705877963a72113cf832f60fde2b5c4cdf8b1b37d8d4091087ad720b0fa 5505 kind=1
 leaf fn 0 "vs.reader/vs-skip-whitespace"
 leaf fn 1 "vs.reader/cursor-at-end?"
 leaf fn 2 "vs.reader/eof-sentinel"
@@ -33,4 +33,4 @@ leaf fn 26 "str"
 leaf fn 27 "vs.reader/reader-error!"
 leaf fn 28 "vs.reader/attach-loc"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=1a796d99619a16753bd688570ddaa1fe92f807ce23225e6a039b78f59a9fda22
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

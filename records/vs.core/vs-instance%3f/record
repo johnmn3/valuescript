@@ -5,4 +5,4 @@ span sha256:76514933f3bf558ddf95a2e4b598738e4409098130fdd103342199df554a7891 108
 module fn fn.wasm sha256:6e39c1f2346b7b9e375eac65474459af99b4fa9da8b8c7212c91bdd38cbfb473 354 kind=1
 leaf fn 0 "vs.core/host-instance"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

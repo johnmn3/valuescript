@@ -1,0 +1,20 @@
+vs-record 1
+name clo-4aa60ebc7176d05f
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:28671490df8c0d16a610d289f7a690c6ace8198e0766b85b48765ff5a4eaaf27 1436
+order 1011297
+module clo-4aa60ebc7176d05f clo-4aa60ebc7176d05f.wasm sha256:351a9626c1ad7c0996b3d1a47e1466e263818a93a9f6262c505b17cb65ea542d 2315 kind=1 cid=clo-4aa60ebc7176d05f capc=1 argc=1 arity=66
+leaf clo-4aa60ebc7176d05f 0 "nth"
+leaf clo-4aa60ebc7176d05f 1 "\x02:vs-lay--1075100881"
+leaf clo-4aa60ebc7176d05f 2 "vs.core/rt-slot-ref"
+leaf clo-4aa60ebc7176d05f 3 "\x02:b"
+leaf clo-4aa60ebc7176d05f 4 "vs.core/rt-field"
+leaf clo-4aa60ebc7176d05f 5 "\x02:wide?"
+leaf clo-4aa60ebc7176d05f 6 "vs.core/num-ulong"
+leaf clo-4aa60ebc7176d05f 7 "vs.core/num-mul"
+leaf clo-4aa60ebc7176d05f 8 "vs.core/num-add"
+leaf clo-4aa60ebc7176d05f 9 "vs.core/num-long"
+leaf clo-4aa60ebc7176d05f 10 "eve.flat-io/u32"
+leaf clo-4aa60ebc7176d05f 11 "eve.flat-io/u16"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

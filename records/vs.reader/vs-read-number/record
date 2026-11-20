@@ -2,7 +2,7 @@ vs-record 1
 name vs.reader/vs-read-number
 source src/vs/reader.vs
 span sha256:d27984894c551bdfc63ac45883e41f4480ec271109f6fe935749b8f18c465cde 4704
-module fn fn.wasm sha256:58e1322583a831e373e2caee79bdf30f5083dea37c4b5e332ae52736b3c02194 5402 kind=1
+module fn fn.wasm sha256:8ec6f41488152aec8db4ff0da310fbee283d08080a75dba575307895d38922e3 5402 kind=1
 leaf fn 0 "vs.reader/cursor-peek-byte"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.reader/cursor-advance"
@@ -34,4 +34,4 @@ inline vs.reader/vs-octal-token?
 inline vs.reader/vs-read-number-radix
 inline vs.reader/vs-scan-digits
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=1a796d99619a16753bd688570ddaa1fe92f807ce23225e6a039b78f59a9fda22
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

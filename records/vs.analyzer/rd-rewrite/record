@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-rewrite
 source src/vs/analyzer.vs
 span sha256:c2c3f589d82f89afe2013ce6ae21050c5f64b59a5e31d88f86898b36569975f1 2953
-module fn fn.wasm sha256:2a944ef80bad69f24616b80da967f7bae3b2605e3217cf38358e50050a9ab6bc 9171 kind=1
+module fn fn.wasm sha256:46590eada1f6f448f666f4649e0c3e45dc524767ed0a8627bb0762cd52aebef3 9220 kind=1
 leaf fn 0 "vs.analyzer/rd-vars"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -24,31 +24,33 @@ leaf fn 17 "vs.analyzer/rd-reads?"
 leaf fn 18 "vs.analyzer/rd-fc-record!"
 leaf fn 19 "vs.analyzer/rd-site-form-row"
 leaf fn 20 "vs.analyzer/rd-site-form-chunk"
-leaf fn 21 "vs.analyzer/rd-record!"
-leaf fn 22 "lines def "
-leaf fn 23 ": the file-range of "
-leaf fn 24 "str"
-leaf fn 25 "vs.analyzer/rd-trace-mode"
-leaf fn 26 "VS_ROW_TRACE"
-leaf fn 27 "System/getenv"
-leaf fn 28 "1"
-leaf fn 29 "reset!"
-leaf fn 30 "VS_ROW_TRACE "
-leaf fn 31 "println"
-leaf fn 32 "vs.analyzer/rd-text-rewrite"
-leaf fn 33 "do"
-leaf fn 34 "vs.reader-host/sym"
-leaf fn 35 "vs.analyzer/reader-accum-push"
-leaf fn 36 "force "
-leaf fn 37 "/"
-leaf fn 38 " before a form that may read it"
-leaf fn 39 "vs.analyzer/rd-force-form"
-leaf fn 40 "vs.analyzer/make-list"
+leaf fn 21 "vs.analyzer/accumulator-3"
+leaf fn 22 "vs.analyzer/rd-record-e!"
+leaf fn 23 "lines def "
+leaf fn 24 ": the file-range of "
+leaf fn 25 "str"
+leaf fn 26 "vs.analyzer/rd-trace-mode"
+leaf fn 27 "VS_ROW_TRACE"
+leaf fn 28 "System/getenv"
+leaf fn 29 "1"
+leaf fn 30 "reset!"
+leaf fn 31 "VS_ROW_TRACE "
+leaf fn 32 "println"
+leaf fn 33 "vs.analyzer/rd-text-rewrite"
+leaf fn 34 "do"
+leaf fn 35 "vs.reader-host/sym"
+leaf fn 36 "vs.analyzer/reader-accum-push"
+leaf fn 37 "force "
+leaf fn 38 "/"
+leaf fn 39 " before a form that may read it"
+leaf fn 40 "vs.analyzer/rd-force-form"
+leaf fn 41 "vs.analyzer/make-list"
 inline vs.analyzer/f6-direct-sym
 inline vs.analyzer/rd-fc-in?
 inline vs.analyzer/rd-flat-var?
+inline vs.analyzer/rd-record!
 inline vs.analyzer/rd-site-form
 inline vs.analyzer/rd-trace!
 inline vs.analyzer/rd-vars-vec
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b

@@ -12,10 +12,6 @@ vs-pos 1 relative
 1030 2 8 17 9 93
 1034 2 9 23 9 92
 1049 2 9 54 9 86 vs.wasm.backend/d-w6k-emit-lo-eq
-1231 2 -41 25 -41 52
-1240 2 9 54 9 86 vs.wasm.backend/d-w6k-emit-lo-eq
-1508 2 -45 59 -45 83
-1512 2 9 54 9 86 vs.wasm.backend/d-w6k-emit-lo-eq
 1536 2 9 23 9 92
 1549 2 8 17 9 93
 1556 2 7 11 9 94

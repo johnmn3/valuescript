@@ -1,8 +1,8 @@
 vs-record 1
 name vs.kernel.wasm.boot/enc-policy!
 source src/vs/kernel/wasm/boot.vs
-span sha256:6037637d3187bb2717da77b60bb0b748f320871d2c5e44a2f1036eb2cbbe23a7 8071
-module kbody k1.body sha256:926c9cc7da4dc9b3140e9acb7d70340bcf439aa6e0ff601e0e1c97f4d0cf12a1 951 mode=k1
+span sha256:f8f055d06e67966b687b1b1347ab5e85bf6357d2bdd4639d20ef70a0723e1631 3453
+module kbody k1.body sha256:b3d52e9ad5a924c29a67704860074b0b49853865e0d90d4397b4a8517067a9b1 491 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

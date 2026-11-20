@@ -1,0 +1,35 @@
+vs-record 1
+name eve.obj.impl/type-sizes
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:7bff5434df1751685dee62547e5a196b1a54959ed85e1f60bc8c3d65933c2a23 245
+module value value.wasm sha256:ebe864cfa4c5d47ca9fe16c9e1cfff36748ac51e14c03c01b8ba610e29118ed9 712 kind=2
+module meta meta.wasm sha256:5dc8297d701a77e63a203824e4c551421f7417bd3763264b54626166e57b3ea8 761 kind=0
+leaf value 0 "eve.obj.impl/type-sizes"
+leaf value 1 "\x02:int8"
+leaf value 2 "\x02:uint8"
+leaf value 3 "\x02:int16"
+leaf value 4 "\x02:uint16"
+leaf value 5 "\x02:int32"
+leaf value 6 "\x02:uint32"
+leaf value 7 "\x02:float32"
+leaf value 8 "\x02:float64"
+leaf value 9 "\x02:obj"
+leaf value 10 "\x02:array"
+leaf value 11 "zipmap"
+leaf value 12 "vs.core/rt-def-set!"
+leaf meta 0 "eve.obj.impl/type-sizes"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj.impl"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01type-sizes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "Byte sizes for each supported type"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,51 @@
+vs-record 1
+name eve.flat.chunk/write-keys-node!
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:9948cc33ea5c17c7c00d615fba67d28c05885c88a1ca74f87f87d0eaa8f1eb00 509
+module meta meta.wasm sha256:ca803bc7078fe66ed1b6875633e49a0bca6f30060ad5589b993edfb79eaa7754 859 kind=0
+module fn fn.wasm sha256:e78a208a63dd8e418603f6d8caeb3e25ff26fdd597c73ade47e0633249170190 1446 kind=1 arity=67
+leaf meta 0 "eve.flat.chunk/write-keys-node!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-keys-node!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A VEC or COL node over already-sorted scalar-or-node elements."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01w"
+leaf meta 12 "\x01cx"
+leaf meta 13 "\x01elems"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "identity"
+leaf fn 1 "clo-aa5a61ab16c7d90e"
+leaf fn 2 "every?"
+leaf fn 3 "eve.flat.chunk/column-plan"
+leaf fn 4 "wPos"
+leaf fn 5 "vs.interop/invoke"
+leaf fn 6 "wU8"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "wVarint"
+leaf fn 9 "eve.flat.chunk/write-column!"
+leaf fn 10 "clo-2a78ea6561acc13c"
+leaf fn 11 "mapv"
+leaf fn 12 "clo-ea0654cc27e60ceb"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "seq"
+leaf fn 15 "first"
+leaf fn 16 "vs.core/num-long"
+leaf fn 17 "wOff"
+leaf fn 18 "next"
+leaf fn 19 "vs.core/num-ulong"
+inline eve.flat-io/buf-pos
+inline eve.flat-io/buf-u8
+inline eve.flat-io/buf-varint
+inline eve.flat.chunk/write-offsets-node!
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

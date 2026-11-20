@@ -5,4 +5,4 @@ span sha256:210ced881aafa5ae44546fa8d5626b143c35aaaaa65b29b0920f9307a5e10974 223
 module fn fn.wasm sha256:22f35f179e183eddc29e0372e902e96d0e8dc6609f720135e44a139ac94d6196 357 kind=1
 leaf fn 0 "vs.core/host-defprotocol"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

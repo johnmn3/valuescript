@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/prog-h-promise-deliver
 source src/vs/core.vs
-span sha256:8b9424218257d1d348ad7bb0d76ec06e225a372bc06cfb0ddd72876c38837785 275
-module fn fn.wasm sha256:7591e985eae288372796e37af2636fcc27ba7303cafb98a009173346829368e6 1154 kind=1
-leaf fn 0 "js/kr.runtime_deref"
+span sha256:fcbd57db7d396865249dcba7d8717a5c571956dc8eccd860450ed7a3a11b684b 268
+module fn fn.wasm sha256:d754a4ccfc114267c0d186f516c6c2232a4d0b62fc86f972306b82344bbe4d20 1155 kind=1
+leaf fn 0 "vs.core/rt-atom-peek"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.core/rt-epoch-pin"
@@ -20,4 +20,4 @@ leaf fn 13 "vs.core/rt-nil"
 inline vs.core/prog--compare-and-set!--3
 inline vs.core/prog-h-state-cap-exhausted
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

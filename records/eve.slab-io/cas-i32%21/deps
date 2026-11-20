@@ -1,0 +1,12 @@
+clojure.core/merge
+eve.deftype-proto.alloc/-sio-cas-i32!
+eve.slab-io/addr
+list
+mmap/cas-i32!
+number?
+vs.core/num-uint
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

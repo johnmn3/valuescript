@@ -1,6 +1,7 @@
 vs-record 1
 name vs.core/prog--str--5
 source src/vs/core.vs
+<<<<<<< HEAD
 span sha256:d33040b1cd05229682507630fcd1df5973d869fe38914b8b24ab5a5de7c7d2df 236
 module fn fn.wasm sha256:70dd5d967055e92698a316985a44151ae943c6642f477575f9bcc5065b84845d 1457 kind=1
 leaf fn 0 "vs.core/rt-text?"
@@ -11,4 +12,13 @@ leaf fn 4 ""
 leaf fn 5 "vs.core/rt-scatn"
 inline vs.core/prog-h-str1n
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+span sha256:8702ca4cb87c99539880be5269b02ec0c4c1eb9df4bee83a29ba8548eb313a88 80
+module fn fn.wasm sha256:37f098988097042bc3ec00009798c1551833d01c358373a840543265b94d3f2e 411 kind=1
+leaf fn 0 "vs.core/prog-h-str1"
+leaf fn 1 "vs.core/rt-scat"
+inline vs.core/prog--str--4
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

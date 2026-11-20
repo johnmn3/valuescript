@@ -2,11 +2,11 @@ vs-record 1
 name vs.jit-wasm/lit-float
 source src/vs/jit_wasm.vs
 span sha256:5321e698a09dc761dfbfd6e798802074688719d59a614ccc34f11bd7b0d784ec 761
-module fn fn.wasm sha256:05a376a2e14328ef35592fdaef1c9132da9146a4e42462fe8cf45dcf6a488599 2964 kind=1
+module fn fn.wasm sha256:6f2f174b95e93d9319b7b310712514b2ff3e7b66a3493a7d1a17a3fc1560485e 2964 kind=1
 leaf fn 0 "value"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "valueHi"
 leaf fn 3 "values-equal"
 inline vs.jit-wasm/w9e-pow2
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wclo-apply-typeidxs
 source src/vs/jit_wasm.vs
 span sha256:0bb776aad7914efb6b593464117560a870384814564803524d5d1c762c9bfec5 421
-module fn fn.wasm sha256:969fa963d971b287823861c3e10d39baa91a5af1736b4cab34c082f3064b3bab 1060 kind=1
+module fn fn.wasm sha256:e2caabd6f0c13c7094cbeef7e82a44bbceb8c41ac953dbd1cc3b04789d201779 1115 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "values-equal"
@@ -12,4 +12,4 @@ leaf fn 5 "vs.jit-wasm/-vconj"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/param-count
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

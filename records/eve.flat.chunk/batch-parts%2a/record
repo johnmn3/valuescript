@@ -1,0 +1,58 @@
+vs-record 1
+name eve.flat.chunk/batch-parts*
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:d83f7cca2a90804cdd66dbc87d10662bd702170a4f40df93ffbc507d01b30857 404
+module meta meta.wasm sha256:64377485094d22c4f2bdc96f16b12d4694980f0f5671647820bcca04b301c8c1 731 kind=0
+module value value.wasm sha256:0c15e31b346f4aa54852bbd561aab8035c54cb33c28750771036695e17b3e297 401 kind=2
+module meta.1 meta.1.wasm sha256:50b51af727d89fa6f3c867da369c3c535bc40f766167b1cdb6d8ef5a09190b55 628 kind=0
+module fn fn.wasm sha256:f5af216e0423eb6e05e587eb4be6ebd6d3be5213b302f75ca7b0e48e4ef0bb31 1605 kind=1 arity=66
+leaf meta 0 "eve.flat.chunk/batch-parts*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01batch-parts*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ctx"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.flat.chunk/batch-parts*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.flat.chunk/batch-parts*"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat.chunk"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01batch-parts*"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "\x02:vs-lay--1075100881"
+leaf fn 2 "vs.core/rt-slot-ref"
+leaf fn 3 "\x02:b"
+leaf fn 4 "vs.core/rt-field"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "eve.flat-io/varint"
+leaf fn 7 "nth"
+leaf fn 8 "\x02:shape"
+leaf fn 9 "\x02:n"
+leaf fn 10 "\x02:cols-pos"
+leaf fn 11 "\x02:cols"
+leaf fn 12 "vector"
+leaf fn 13 "identity"
+leaf fn 14 "clo-5e0252b381f1584b"
+leaf fn 15 "delay*"
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "vs.core/num-long"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

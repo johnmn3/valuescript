@@ -1,0 +1,25 @@
+vs-record 1
+name java.lang.Double/limbs->digits
+source src/java/lang/Double.vs
+span sha256:bc26fd270badf91ffc959ed7a2269c29efa9b4da8633b623b018ab0e2fc1dfd4 805
+order 1007031
+module fn fn.wasm sha256:449939c5c011d6b33b4d8d6072b6dbd15d7cac411634699a16d2c2528509b71a 2595 kind=1 arity=65
+leaf fn 0 "java.lang.Double/limbs-trim"
+leaf fn 1 "count"
+leaf fn 2 "values-equal"
+leaf fn 3 "first"
+leaf fn 4 "empty?"
+leaf fn 5 "0"
+leaf fn 6 "str"
+leaf fn 7 "lookup-value"
+leaf fn 8 "apply"
+leaf fn 9 "vec"
+leaf fn 10 "nth"
+leaf fn 11 "quot"
+leaf fn 12 "less-than"
+leaf fn 13 "values-not-equal"
+leaf fn 14 "assoc"
+leaf fn 15 "repeat"
+leaf fn 16 "cons"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

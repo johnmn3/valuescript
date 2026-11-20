@@ -1,0 +1,19 @@
+vs-record 1
+name java.util.Arrays/-compare-arrays
+source src/java/util/Arrays.vs
+span sha256:beeb1740b9c3e672ee9136dbead52b795d2dea46f69fa55164fe4c538748ad88 455
+order 1007112
+module fn fn.wasm sha256:597c6a52dc9daf846c8619b32f00bca76655053dd8a8a21f48ce8e6fa077db3c 1857 kind=1 arity=67
+leaf fn 0 "identical?"
+leaf fn 1 "java.util.Arrays/mismatch"
+leaf fn 2 "count"
+leaf fn 3 "less-than"
+leaf fn 4 "vec"
+leaf fn 5 "nth"
+leaf fn 6 "compare"
+leaf fn 7 "fn?"
+leaf fn 8 "true?"
+leaf fn 9 "false?"
+leaf fn 10 "vs.interop/invoke"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

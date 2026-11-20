@@ -1,0 +1,59 @@
+vs-record 1
+name eve.list/alloc-list-node!
+source vendor/eve/src/eve/list.cljc
+span sha256:52899bbb0a161d6ddfa50b5b605c88d5e6d5d7c1195d9228a5c513ec6c3c9dc0 431
+module meta meta.wasm sha256:e8fd88c2987b01ebedabe7eeca4399edd07cdd4bb0ebb7185db4f36a16fe9885 849 kind=0
+module fn fn.wasm sha256:d2d4d15d54a9be777b5c0e66e2c02b14be3e5454b8530ef6853657fb99cf8d87 5406 kind=1 arity=67
+leaf meta 0 "eve.list/alloc-list-node!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.list"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01alloc-list-node!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Allocate and write a list node. Returns slab offset."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01next-off"
+leaf meta 13 "\x01val-bytes"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "alength"
+leaf fn 1 "eve.list/NODE_VDATA_OFFSET"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "number?"
+leaf fn 5 "eve.slab-io/domains"
+leaf fn 6 "deref"
+leaf fn 7 "mmap/i32"
+leaf fn 8 "nth"
+leaf fn 9 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 11 "eve.list/NODE_NEXT_OFFSET"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-band"
+leaf fn 14 "vs.core/num-ushr"
+leaf fn 15 "vs.core/num-mul"
+leaf fn 16 "vs.core/num-zero?"
+leaf fn 17 "vs.core/num-uint"
+leaf fn 18 "mmap/store-i32!"
+leaf fn 19 "mmap/i32!"
+leaf fn 20 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 21 "eve.list/NODE_VLEN_OFFSET"
+leaf fn 22 "vs.core/num-pos?"
+leaf fn 23 "vs.core/num-lt"
+leaf fn 24 "aget"
+leaf fn 25 "mmap/u8!"
+leaf fn 26 "vs.core/num-inc"
+leaf fn 27 "eve.deftype-proto.alloc/-sio-write-bytes!"
+inline eve.list/bytes-length
+inline eve.slab-io/alloc!
+inline eve.slab-io/write-bytes!
+inline eve.slab-io/write-i32!
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

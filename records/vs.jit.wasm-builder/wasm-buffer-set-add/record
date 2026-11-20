@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-set-add
 source src/vs/jit/wasm_builder.vs
 span sha256:3d891cb36d91e37d82783649515522abe44dbf6ef97283eb835657a9b2029c2e 955
-module fn fn.wasm sha256:0df519b6618d27eeeaf4f957c272d3aa2802e1bcaa79af5d5e5806b67a4edf58 3461 kind=1
+module fn fn.wasm sha256:dc19f275b7b385172798c29e4e17b4b7b19058966468c56c973be0af47a0739d 3461 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit.wasm-builder/-WBST-TK"
 leaf fn 2 "lookup-value"
@@ -11,4 +11,4 @@ inline vs.jit.wasm-builder/-wasm-buffer-absent?
 inline vs.jit.wasm-builder/-wasm-buffer-set-new
 inline vs.jit.wasm-builder/wasm-buffer-set-has
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,40 @@
+vs-record 1
+name eve.mem/IHeapBytes--vs-t--heap-bytes
+source vendor/eve/src/eve/mem.cljc
+span sha256:b8b2ab233ffb6d69ca30450bca6b5086166e71cb8864fb9a2c7d2dc2d62fab25 118
+order 4
+module value value.wasm sha256:aa8fbea4003d49b52c407ee2e27d5e9480af77bf3387ef337619f0c613d9ae80 419 kind=2
+module meta meta.wasm sha256:c6680fd2be4bc39fdb849931ad44fe76c100c95f967bb0cd341e086f0b87f2fa 423 kind=0
+module meta.1 meta.1.wasm sha256:f033b938487a2c65ae94e43a7be995fce6b330dc62a48b54a539e0954cf41911 496 kind=0
+module meta.2 meta.2.wasm sha256:bc983cc5686d7170d403002f9c804966d206c1b0e8bb7dfe114c00718b7adf6d 468 kind=0
+module meta.3 meta.3.wasm sha256:cb19638b8d4992f315aae0d3359e42c8751ffa08d1760a140aa290cf29b83106 637 kind=0
+leaf value 0 "eve.mem/IHeapBytes--vs-t--heap-bytes"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.mem/IHeapBytes--vs-t--heap-bytes"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.mem/IHeapBytes--vs-t--heap-bytes"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-86c19f69c3667ffb"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.mem/IHeapBytes"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-heap-bytes"
+leaf meta.2 3 "eve.mem/IHeapBytes--vs-t--heap-bytes"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.mem/-heap-bytes"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.mem"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-heap-bytes"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "list"
+leaf meta.3 11 "merge"
+leaf meta.3 12 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

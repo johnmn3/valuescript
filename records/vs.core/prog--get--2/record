@@ -1,11 +1,20 @@
 vs-record 1
 name vs.core/prog--get--2
 source src/vs/core.vs
-span sha256:c9917308e81f5aa34640c3990ddf0f294e56bebeedf24501bce0ee05efdcc405 97
-module fn fn.wasm sha256:ade514cdd26e6ed13028a4a37d882e40656c6c7bd55c56484a3b78517805fd95 527 kind=1
+span sha256:9a40c3dd8aa17ccbe41aedc1f41696babe28d76d77503edda1c61b5725b35e0c 212
+module fn fn.wasm sha256:e14119f963847bef6c968ba6b40929e83919ab0729b8350d0412cc1853463c98 754 kind=1
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-str-char-at"
-leaf fn 3 "vs.core/-c2-get3"
+leaf fn 3 "clojure.lang.ILookup"
+leaf fn 4 "valAt"
+leaf fn 5 "vs.core/prog-h-iface-method"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/-c2-get3"
+leaf fn 8 "vs.core/rt-call2"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+<<<<<<< HEAD
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

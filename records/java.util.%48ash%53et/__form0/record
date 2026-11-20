@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.HashSet/__form0
+source src/java/util/HashSet.vs
+span sha256:5723f8ad7e1f15138fc7b2790f5c8537214dba070618b1a956f256e94960a9cd 314
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:582e5385766b083608643ea6fc578891d675fd25786d5cd0d81d682ba7f6244c 512 kind=0
+leaf meta.1 0 "java.util.HashSet"
+leaf meta.1 1 "i vs.interop as java.util.AbstractSet"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

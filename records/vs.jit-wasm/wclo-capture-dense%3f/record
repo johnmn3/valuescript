@@ -2,11 +2,11 @@ vs-record 1
 name vs.jit-wasm/wclo-capture-dense?
 source src/vs/jit_wasm.vs
 span sha256:8604a7ee7a858bd7b580124cc2885eb922e746c1e861fdd53b5a25014766c62c 259
-module fn fn.wasm sha256:51dac1f7d7601c1f09d8d2515126b54e8aa9e92df04959e38d643496f2678de1 1078 kind=1
+module fn fn.wasm sha256:6ff5469e788cd99cd55db9de7ff74f4e2f6eba6b1f18b9a3f2b13d469ea4b6be 1081 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "slot"
 leaf fn 3 "values-equal"
 inline vs.jit-wasm/param-slot
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

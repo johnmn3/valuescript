@@ -1,0 +1,20 @@
+vs-record 1
+name java.util.AbstractList/__form18
+source src/java/util/AbstractList.vs
+span sha256:fa1ca0c11b5e7aa9db485c48f17c7788079463461cd2d7f1e2fadc369e748ce3 217
+module meta meta.wasm sha256:df702eaf82dd249928705571e97438ccf28933b50973d836b06d0359a160a803 701 kind=0
+leaf meta 0 "java.util.AbstractList"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.AbstractCollection"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.List"
+leaf meta 5 "java.util.SequencedCollection"
+leaf meta 6 "java.util.Collection"
+leaf meta 7 "java.lang.Iterable"
+leaf meta 8 "\x02:methods"
+leaf meta 9 "java.util.AbstractList/-methods"
+leaf meta 10 "lookup-value"
+leaf meta 11 "vs.core/rt-kvmap-own"
+leaf meta 12 "vs.interop/register-class!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

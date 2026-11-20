@@ -1,0 +1,27 @@
+vs-record 1
+name clo-5f941cebb33b0f8a
+source vendor/eve/src/eve/atom.cljc
+span sha256:dcf5d958cd0fceb88f189b35255d756d0d75d58561d4e8a9754b2cdbc3cad9dd 379
+order 1006465
+module clo-5f941cebb33b0f8a clo-5f941cebb33b0f8a.wasm sha256:f407d235c500fc687c552a95a07bf650156b2b2620437391ac0454c70633e973 1698 kind=1 cid=clo-5f941cebb33b0f8a capc=4 argc=0 arity=68
+leaf clo-5f941cebb33b0f8a 0 "vs.thread/worker-id*"
+leaf clo-5f941cebb33b0f8a 1 "vs.core/num-inc"
+leaf clo-5f941cebb33b0f8a 2 "identity"
+leaf clo-5f941cebb33b0f8a 3 "clo-ec5ffda2b77ada22"
+leaf clo-5f941cebb33b0f8a 4 "swap!"
+leaf clo-5f941cebb33b0f8a 5 "empty?"
+leaf clo-5f941cebb33b0f8a 6 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf clo-5f941cebb33b0f8a 7 "lookup-value"
+leaf clo-5f941cebb33b0f8a 8 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf clo-5f941cebb33b0f8a 9 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf clo-5f941cebb33b0f8a 10 "vs.core/num-mul"
+leaf clo-5f941cebb33b0f8a 11 "vs.core/num-add"
+leaf clo-5f941cebb33b0f8a 12 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf clo-5f941cebb33b0f8a 13 "vs.core/rt-ptab-call3"
+leaf clo-5f941cebb33b0f8a 14 "vs.core/num-min"
+leaf clo-5f941cebb33b0f8a 15 "first"
+leaf clo-5f941cebb33b0f8a 16 "vals"
+leaf clo-5f941cebb33b0f8a 17 "map"
+leaf clo-5f941cebb33b0f8a 18 "reduce"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

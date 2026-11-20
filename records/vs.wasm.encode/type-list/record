@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/type-list
 source src/vs/wasm/encode.vs
 span sha256:9f15b5dfd9726b61cab5602d9a86ec28fc7d6603aa731b54ce4d9f3586ec8433 371
-module fn fn.wasm sha256:2eb236d00f753edb582cc845167dc6b6e94b73887958515ef971206438295836 1185 kind=1
+module fn fn.wasm sha256:434036c5cf796ae3d2b1973a84aaeed168a0f1fa43646eac22ae38c760b3aa65 1106 kind=1
 leaf fn 0 "count"
 leaf fn 1 "nth"
 leaf fn 2 "conj"
@@ -10,4 +10,4 @@ leaf fn 3 "vs.core/rt-supersede"
 leaf fn 4 "values-equal"
 inline vs.wasm.encode/has?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

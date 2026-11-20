@@ -2,4 +2,10 @@
 vs-pos 1 relative
 345 2 2 18 2 50
 358 2 2 3 2 56 vs.macros/path-thread
+434 2 -14 58 -14 68 vs.macros/-num?
+446 2 -40 11 -36 29
+486 2 -35 9 -35 42 vs.macros/-val-eq
+490 2 -40 11 -36 29
+491 2 -14 58 -14 68 vs.macros/-num?
+533 2 2 3 2 56 vs.macros/path-thread
 546 0 0 0 0 0

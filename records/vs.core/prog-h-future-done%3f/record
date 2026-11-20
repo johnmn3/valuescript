@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-future-done?
 source src/vs/core.vs
 span sha256:5f59ef783cd61e151327f5df125b46a1df331931c41aba1628a6c00b326eb0f7 494
-module fn fn.wasm sha256:ded122f921640eaff6bca9c81869d6826ba350ed9ccffc73cc03295392547312 1746 kind=1
+module fn fn.wasm sha256:b54d53c70da36cd8442b6b34320d6e82cb173217193e676c0d08daaf822bb242 1815 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -12,10 +12,13 @@ leaf fn 5 "java.util.concurrent.FutureTask"
 leaf fn 6 "values-equal"
 leaf fn 7 "\x02:slot"
 leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/prog-h-vfuture-status"
-leaf fn 10 "vs.core/prog-h-vfuture-slot-poll"
+leaf fn 9 "\x02:cell"
+leaf fn 10 "vs.core/rt-atom-peek"
+leaf fn 11 "vs.core/rt-seqat"
+leaf fn 12 "vs.core/prog-h-vfuture-slot-poll"
 inline vs.core/prog-h-slot-settled?
 inline vs.core/prog-h-vfuture-slot
+inline vs.core/prog-h-vfuture-status
 inline vs.core/prog-h-vfuture?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-cursor
 source src/vs/wasm/backend.vs
 span sha256:f9ba6c18d51cb355a3ceb22233ff2748d7c196ec131f663fd80de62c7c3aa41b 3245
-module fn fn.wasm sha256:6430141ed9db335149182b9a57ee681a8c3cb925c63900ca9cd5a4b768274577 8919 kind=1
+module fn fn.wasm sha256:646df057ea0183fe31eb47982bea530ca677b1e76d9b82f00355b08bc8a26292 8847 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "values-equal"
 leaf fn 2 "cursor-peek-byte"
@@ -58,4 +58,4 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/ld32
 inline vs.wasm.backend/slab-guard-form
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

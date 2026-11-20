@@ -1,0 +1,45 @@
+vs-record 1
+name java.util.UUID/__form20
+source src/java/util/UUID.vs
+span sha256:193a5b448162697b30cddd8b3c6982b7e95fe4b291d5a1e5f6b93f70e055437a 1639
+module meta meta.wasm sha256:1c52fda4caf9f9ca96d5bd6b0fa0b5cba76e43c3c36a6e86491dd367d82592ef 1228 kind=0
+leaf meta 0 "java.util.UUID"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Object"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.io.Serializable"
+leaf meta 5 "java.lang.Comparable"
+leaf meta 6 "\x02:ctor"
+leaf meta 7 "clo-faee6e6ab3e728f9"
+leaf meta 8 "\x02:methods"
+leaf meta 9 "toString"
+leaf meta 10 "clo-7207ed07c8f4b9fd"
+leaf meta 11 "equals"
+leaf meta 12 "clo-de81d94acfcf8bce"
+leaf meta 13 "hashCode"
+leaf meta 14 "clo-e66188112ca180fb"
+leaf meta 15 "compareTo"
+leaf meta 16 "clo-d39146c169d7f41e"
+leaf meta 17 "version"
+leaf meta 18 "clo-f49f60e796a60fa4"
+leaf meta 19 "variant"
+leaf meta 20 "clo-11ee60b78661424a"
+leaf meta 21 "getMostSignificantBits"
+leaf meta 22 "clo-2304b54bafa9a532"
+leaf meta 23 "getLeastSignificantBits"
+leaf meta 24 "clo-6ad720bcefeb10d2"
+leaf meta 25 "timestamp"
+leaf meta 26 "clo-bbe4ecf722dc4757"
+leaf meta 27 "clockSequence"
+leaf meta 28 "clo-0689a83743e63a68"
+leaf meta 29 "node"
+leaf meta 30 "clo-03a07ce15523d3d9"
+leaf meta 31 "vs.core/rt-kvmap-own"
+leaf meta 32 "vs.interop/register-class!"
+inline java.util.UUID/-compare
+inline java.util.UUID/-long-of
+inline java.util.UUID/-nibble
+inline java.util.UUID/-time-based!
+inline java.util.UUID/-variant
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

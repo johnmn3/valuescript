@@ -1,0 +1,25 @@
+vs-record 1
+name eve.atom/illegal-state
+source vendor/eve/src/eve/atom.cljc
+span sha256:53961dcd6ef4946973c6fb27c71e5b6fffce375f61511f25ae4d44db8fff43bb 301
+module meta meta.wasm sha256:666390768a1ae898f149a0e7a9be1f5af9846697a7b6cdfcf798ac1dbd2db1f7 701 kind=0
+module fn fn.wasm sha256:b538222d71f717b9412750a3cc3327952f385906917dc8b3de39928d9f1e17e6 390 kind=1 arity=65
+leaf meta 0 "eve.atom/illegal-state"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01illegal-state"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01msg"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "java.lang.IllegalStateException"
+leaf fn 1 "vs.interop/construct"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

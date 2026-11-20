@@ -10,6 +10,7 @@ vs.core/prog--reduce--3
 vs.core/prog--rest
 vs.core/prog--seq
 vs.core/prog-h-gen-kind
+vs.core/prog-h-jview
 vs.core/prog-h-kv-map?
 vs.core/prog-h-reduce-gen
 vs.core/prog-h-reduce-map

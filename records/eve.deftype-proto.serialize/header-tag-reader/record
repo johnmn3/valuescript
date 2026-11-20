@@ -1,0 +1,16 @@
+vs-record 1
+name eve.deftype-proto.serialize/header-tag-reader
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:d524a1152a9ba32429150b2737afc7a995f6ba88f79825227fb4074faf5e53f4 38
+module value value.wasm sha256:bdf0266f624c58e75ddbd732067d883ce30e0e41d7af0d9ffd039a3884cb9e2f 643 kind=2
+module meta meta.wasm sha256:2027d56210ea53a6656038c2ad24ac9bc76c3f131b8628549067e491fac7b961 510 kind=0
+leaf value 0 "eve.deftype-proto.serialize/header-tag-reader"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-413984bb1c0f2815"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.serialize/header-tag-reader"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

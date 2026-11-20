@@ -1,0 +1,13 @@
+clojure.core/get
+clojure.core/merge
+clojure.core/seq-to-map-for-destructuring
+clojure.core/seq?
+eve.atom/take-unforced!
+eve.deftype-proto.alloc/sync-sio!
+eve.mem/sync-region!
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

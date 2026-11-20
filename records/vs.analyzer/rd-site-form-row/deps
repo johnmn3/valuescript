@@ -21,6 +21,7 @@ vs.analyzer/rd-helper-forms
 vs.analyzer/rd-helper-kept?
 vs.analyzer/rd-helper-let
 vs.analyzer/rd-idents
+vs.analyzer/rd-row-vars
 vs.analyzer/rd-trace!
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push

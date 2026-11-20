@@ -1,6 +1,14 @@
 == fn
 vs-pos 1 relative
-327 2 1 52 1 66
-338 2 -5 37 -5 64
+<<<<<<< HEAD
+327 2 -30 24 -30 52
+338 2 -30 43 -30 51
 340 2 1 33 1 67 vs.core/prog-h-trampoline
+=======
+327 2 1 52 1 66
+338 2 1 33 1 67 vs.core/prog-h-trampoline
+340 2 -15 9 -15 29 vs.core/prog-h-pred-vec?
+363 2 -14 7 -10 100
+452 2 -15 9 -15 29 vs.core/prog-h-pred-vec?
+>>>>>>> origin/main
 496 0 0 0 0 0

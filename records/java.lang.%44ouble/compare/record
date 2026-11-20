@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Double/compare
+source src/java/lang/Double.vs
+span sha256:fb1f8d47d4eba9e52f46a803a45577fe3323443092e4c679664ebadb729be789 42
+order 1000372
+module fn fn.wasm sha256:05a04247d3ec5d5f95ba98aa7b9a1d8cd32d5e05c148106b06020a7595eac2bf 992 kind=1 arity=66
+leaf fn 0 "java.lang.Double/double-limbs"
+leaf fn 1 "nth"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

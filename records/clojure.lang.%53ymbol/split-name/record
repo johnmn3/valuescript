@@ -1,0 +1,12 @@
+vs-record 1
+name clojure.lang.Symbol/split-name
+source src/clojure/lang/Symbol.vs
+span sha256:cc37ab1406070366472498c11a71ea65b7c9aa80249df897c5f4fe1a88939eaa 248
+order 1007370
+module fn fn.wasm sha256:0580241fa4111eca78c39e3017fa714edd929d2100ea38c78aa26237f1c777c2 867 kind=1 arity=65
+leaf fn 0 "/"
+leaf fn 1 "clojure.string/index-of"
+leaf fn 2 "values-equal"
+leaf fn 3 "subs"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

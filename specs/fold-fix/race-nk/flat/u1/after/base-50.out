@@ -280,6 +280,7 @@ OP 69 map-of-maps
   hamt [true true 634127970]
   SAME true
 OP 70 as-key
-  DIED rc=134     wasm trap: wasm `unreachable` instruction executed
-U1PROBE flat? true n 50
+  flat :miss
+  hamt 1
+  SAME false
 DONE 71

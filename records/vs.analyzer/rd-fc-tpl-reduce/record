@@ -1,16 +1,22 @@
 vs-record 1
 name vs.analyzer/rd-fc-tpl-reduce
 source src/vs/analyzer.vs
-span sha256:36c9d38ffee7f0b142f0ca517a53afff2757046b20689bb85614c23a2676ee5e 399
-module fn fn.wasm sha256:d4b627d9e2f27bf296edeb7a5b86db873743bc45eaf9c3dad80f34d58c5fe56c 811 kind=1
+span sha256:f78c1c0f66b4a2fcf97922097d8aea9c282ad1df4c313d9f9fe897c75ffedeb4 397
+module fn fn.wasm sha256:35caa7ff69351514b264fe0fe5044cd79d2a44004a1e4e19ed68cf1089750d65 1138 kind=1
 leaf fn 0 "(let [f__fc F__fc init__fc INIT__fc c__fc M__fc] (if (vs.core/flat-map? c__fc) (let ["
-leaf fn 1 "vs.analyzer/rd-fc-tpl-geo"
+leaf fn 1 "vs.analyzer/rd-fc-rt"
 leaf fn 2 "lookup-value"
-leaf fn 3 "] "
-leaf fn 4 "(loop [j__fc 0 acc__fc init__fc] (if (< j__fc n__fc) (let ["
-leaf fn 5 "vs.analyzer/rd-fc-tpl-row"
-leaf fn 6 " V__fc ROW__fc r__fc (f__fc acc__fc X__fc)] "
-leaf fn 7 "(if (reduced? r__fc) (deref r__fc) (recur (unchecked-inc j__fc) r__fc))) acc__fc))) (reduce f__fc init__fc COLL__fc)))"
+leaf fn 3 "deref"
+leaf fn 4 "vs.analyzer/rd-fc-tpl-geo"
+leaf fn 5 " nt__fc (if (= (nth g__fc 8) \""
+leaf fn 6 "js-nth"
+leaf fn 7 "\") nc__fc 0)"
 leaf fn 8 "str"
-layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+leaf fn 9 "] "
+leaf fn 10 "(loop [j__fc 0 acc__fc init__fc] (if (< j__fc n__fc) (let ["
+leaf fn 11 "vs.analyzer/rd-fc-tpl-row"
+leaf fn 12 " V__fc ROW__fc r__fc (f__fc acc__fc X__fc)] "
+leaf fn 13 "(if (reduced? r__fc) (deref r__fc) (recur (unchecked-inc j__fc) r__fc))) acc__fc))) (reduce f__fc init__fc COLL__fc)))"
+inline vs.analyzer/rd-fc-geo
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b

@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/analyze-tail
 source src/vs/analyzer.vs
 span sha256:1d64e9d0622a69d093c3826e87ca517828db2994093382175041e11df98ea77d 266
+order 81
 module fn fn.wasm sha256:63c10ebe2e3e8fc08f1c1f8ae86453edf2c8325a805ecbf5bcba09a6805a0317 905 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
@@ -10,4 +11,4 @@ leaf fn 3 "vs.analyzer/vs-analyze"
 leaf fn 4 "vs.analyzer/reader-accum-push"
 inline vs.analyzer/accumulator-count
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

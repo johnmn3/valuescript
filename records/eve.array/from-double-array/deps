@@ -1,0 +1,16 @@
+clojure.core/alength
+clojure.core/merge
+eve.array/flat-eve-array
+eve.array/from-element-bytes
+eve.deftype-proto.data/*domain-sio*
+eve.encoding/f64s->bytes-le
+eve.encoding/typed-aget
+eve.host/alength
+list
+mapv
+range
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

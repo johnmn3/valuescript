@@ -1,0 +1,33 @@
+vs-record 1
+name eve.net.bytes/hex-digit
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:01173a62b2f218e13fe4dd896376a8325f6f00e1507d1fae7f04547a2afe6234 98
+module meta meta.wasm sha256:46075acb48f1f22def3f580b63856f2c49595bd2c979cc5e62e1c1c998f42bd8 701 kind=0
+module fn fn.wasm sha256:af15562acc15f7433fce92b489e3da8bdfdb200603a25b9d0519b277f140c833 613 kind=1 arity=65
+leaf meta 0 "eve.net.bytes/hex-digit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bytes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hex-digit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.bytes/HEX-VAL"
+leaf fn 1 "lookup-value"
+leaf fn 2 "str"
+leaf fn 3 "get"
+leaf fn 4 "not a hex digit: "
+leaf fn 5 "\x02:char"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+inline eve.net.bytes/hex-value
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

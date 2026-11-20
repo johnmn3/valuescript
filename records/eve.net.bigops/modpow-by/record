@@ -1,0 +1,36 @@
+vs-record 1
+name eve.net.bigops/modpow-by
+source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
+span sha256:6036fe81c067e60bf7c76590e4cf0b9abbe980428a35a6654ddee011e0cfc242 366
+module meta meta.wasm sha256:ecf4304d1e7524d8b3fcd7093c9e96afb0ca167b40b57f056c09f97ca8b2514e 799 kind=0
+module fn fn.wasm sha256:6280efb2bee96868c8904b1babcc60b1525fe563e98feb2cb9868562af0bbf3d 985 kind=1 arity=68
+leaf meta 0 "eve.net.bigops/modpow-by"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bigops"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01modpow-by"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "b^e mod m by square-and-multiply, from the top bit"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ops"
+leaf meta 12 "\x01b"
+leaf meta 13 "\x01e"
+leaf meta 14 "\x01m"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:int"
+leaf fn 3 "get"
+leaf fn 4 "\x02:mul"
+leaf fn 5 "\x02:mod"
+leaf fn 6 "\x02:quot"
+leaf fn 7 "\x02:even?"
+leaf fn 8 "\x02:zero?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

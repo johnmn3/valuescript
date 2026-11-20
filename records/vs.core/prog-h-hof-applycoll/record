@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-applycoll
 source src/vs/core.vs
 span sha256:6b8c48d264746303fba7db36a9dfb968479103b3860144df8fdda8f5d5a9a172 3059
-module fn fn.wasm sha256:570e459591ddd0fb6145250dd9a1588210c21e5dfdcc5e2dad1c49f52726bee8 4156 kind=1
+module fn fn.wasm sha256:9b8f2cca51136baa57d4d8c4a2022ff84c1801773f40867aa0072b552a04efc7 4152 kind=1
 leaf fn 0 "vs.core/rt-clo-name"
 leaf fn 1 "vs.core/rt-raw?"
 leaf fn 2 "vs.core/rt-str?"
@@ -39,4 +39,4 @@ leaf fn 32 "vs.core/prog-h-hof-nth"
 leaf fn 33 "vs.core/prog-h-sr-nokv"
 inline vs.core/prog-h-hof-pushn
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

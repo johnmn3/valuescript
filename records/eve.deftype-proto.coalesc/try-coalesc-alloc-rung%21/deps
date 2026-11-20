@@ -1,0 +1,17 @@
+clojure.core/merge
+eve.deftype-proto.coalesc/desc-table-offset
+eve.deftype-proto.coalesc/max-descs
+eve.deftype-proto.coalesc/rung-size
+eve.deftype-proto.coalesc/try-carve-rung!
+eve.deftype-proto.coalesc/try-reuse-rung!
+eve.host/long
+list
+vs.core/num-ge
+vs.core/num-inc
+vs.core/num-long
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/or-core

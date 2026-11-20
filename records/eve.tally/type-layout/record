@@ -1,0 +1,44 @@
+vs-record 1
+name eve.tally/type-layout
+source vendor/eve/src/eve/tally.cljc
+span sha256:5cc6d6e13f85e1b4cbbcdf1d96d6684537fde2488c4bd4c166c212e9c3f7aef1 462
+module meta meta.wasm sha256:3b9dcc32f7c22ea250c0632f5891c145cb462599e59f08835ec4c181bb1672ba 954 kind=0
+module fn fn.wasm sha256:66fac4574366820cf0263af7a93e801fbac9fad0f295db1fcd4e769e52825708 5691 kind=1 arity=66
+leaf meta 0 "eve.tally/type-layout"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01type-layout"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The reference fields [[field-offset kind] \xe2\x80\xa6] of the eve-deftype instance at off (its header: type-id, then the\x0a   name hash's three bytes), or nil when its type is not loaded in this process."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "mmap/u8"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 8 "vs.core/num-shl"
+leaf fn 9 "vs.core/num-bor"
+leaf fn 10 "eve.deftype-proto.serialize/type-refs-registry"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "vs.core/num-int"
+leaf fn 14 "get-in"
+leaf fn 15 "vs.core/num-ushr"
+inline eve.deftype-proto.serialize/type-refs
+inline eve.slab-io/read-u8
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

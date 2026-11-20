@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-future-cancel
 source src/vs/core.vs
 span sha256:0ca911ea74e12d52f4bf5e5addcf42030accb1946dad1977f598e3e7cd1f6815 497
-module fn fn.wasm sha256:cfb9a4078d06a053104d2ad9169180e2f15cfdb9e9f6c1ef954d1c5d90d823e9 1317 kind=1
+module fn fn.wasm sha256:a428689de7db720527d894801687e9dbda61bcbbd4f39288aa7e483b1d521bc7 1352 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -12,13 +12,15 @@ leaf fn 5 "java.util.concurrent.FutureTask"
 leaf fn 6 "values-equal"
 leaf fn 7 "\x02:slot"
 leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/prog-h-vfuture-status"
-leaf fn 10 "\x02:cell"
-leaf fn 11 "vs.core/rt-atom-write!"
-leaf fn 12 "vs.core/prog-h-vfuture-slot-cancel"
+leaf fn 9 "\x02:cell"
+leaf fn 10 "vs.core/rt-atom-peek"
+leaf fn 11 "vs.core/rt-seqat"
+leaf fn 12 "vs.core/rt-atom-write!"
+leaf fn 13 "vs.core/prog-h-vfuture-slot-cancel"
 inline vs.core/prog-h-vfuture-cell
 inline vs.core/prog-h-vfuture-settle!
 inline vs.core/prog-h-vfuture-slot
+inline vs.core/prog-h-vfuture-status
 inline vs.core/prog-h-vfuture?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

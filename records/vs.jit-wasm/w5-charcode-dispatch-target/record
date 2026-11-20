@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-charcode-dispatch-target
 source src/vs/jit_wasm.vs
 span sha256:fc7d93a1aae0cac427bc94668a77da9e786b1030602012aaa7f2fbf1f580aae2 819
-module fn fn.wasm sha256:ffb7014daa6a053e3b32817c0b2a2ec1a62f8c030870e68fed56e2bfcebe8ca4 3026 kind=1
+module fn fn.wasm sha256:0387fd369f68d578c09a4ab0f53a03751b877829d16f72133e2dd541e68391bc 3026 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "else"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -24,4 +24,4 @@ inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/ir-interop-target
 inline vs.jit-wasm/w5-same-local?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

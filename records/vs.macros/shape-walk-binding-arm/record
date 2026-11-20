@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/shape-walk-binding-arm
 source src/vs/macros.vs
 span sha256:cf4233bc6be52c4a44563d7195f9c94c425a2fb3377014b11f410084366a919e 793
-module fn fn.wasm sha256:6b8ef22839110ff69885421bc2940f74bf32cbc2b6aa94193bbf8dbe96cf0a5e 2690 kind=1
+module fn fn.wasm sha256:9a8100c651093c9857c3bc86d5af701dc0808daf5be8976cb2abbb9d191af577 2685 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -19,4 +19,4 @@ inline vs.macros/-vec0
 inline vs.macros/-vec2
 inline vs.macros/arr-push
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6b1f181abbe7b849eaf99a9a2897fd14f5aff51e489bc0183d666dc36cc209ac
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

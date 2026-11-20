@@ -5,4 +5,4 @@ span sha256:e84116c03d42c036f2603c3ac6a14a936e311e02f94d41e67245133b623a0bfa 57
 module fn fn.wasm sha256:ff04cd7b4968ade34254ec76c506b10a9385555d17700be62f6e0758cfe3bf58 459 kind=1
 leaf fn 0 "vs.core/num-mulp"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

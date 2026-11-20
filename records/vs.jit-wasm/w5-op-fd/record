@@ -6,4 +6,4 @@ module fn fn.wasm sha256:0bb59a062ab34c80cfb8fa34594d37ac4393ee902f54f88f0656e48
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.jit-wasm/w5-op
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b

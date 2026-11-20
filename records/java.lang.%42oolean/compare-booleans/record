@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Boolean/compare-booleans
+source src/java/lang/Boolean.vs
+span sha256:163ced90d8b056eb070caec44ae9f4f4889d6f2a6900debc684ed8ab5af98074 59
+order 1007257
+module fn fn.wasm sha256:b8b4be2f5df4246b5ab9f8bcdeb92ca56f81092227233db41c843aca016e7764 525 kind=1 arity=66
+leaf fn 0 "values-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

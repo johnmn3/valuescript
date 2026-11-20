@@ -1,6 +1,7 @@
 == fn
 vs-pos 1 relative
-348 2 -14 68 -14 80
+348 2 -7 66 -1 110
 384 2 2 3 2 52 vs.wasm.backend/d-w6k-emit-coll-abs
-386 2 -8 91 -8 107
+418 2 -3 76 -3 103
+443 2 2 3 2 52 vs.wasm.backend/d-w6k-emit-coll-abs
 483 0 0 0 0 0

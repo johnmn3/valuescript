@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog-h-fieldable?
 source src/vs/core.vs
 span sha256:15cac7a0d5cd1197ca2ea8034977abc6cb7c0626fe71740c02ce679256a91b31 69
-module fn fn.wasm sha256:48bdf92f2fd0a682bea3fa6ce1c6a6ea1a9012e8dc4b1944f5b2aa044a8d10fc 858 kind=1
+module fn fn.wasm sha256:52bde1b958a8ecf286cb94467c75e194c5498dbd3b61cb81efb58688d979f229 652 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/prog-h-tuple?"
 inline vs.core/prog-h-struct?
 layout value collection
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

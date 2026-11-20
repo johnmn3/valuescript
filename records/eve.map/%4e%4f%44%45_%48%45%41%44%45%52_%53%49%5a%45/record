@@ -1,0 +1,22 @@
+vs-record 1
+name eve.map/NODE_HEADER_SIZE
+source vendor/eve/src/eve/map.cljc
+span sha256:28eaec89bb28e3dcfbe125a4f4482a8b546773c2cf84c753651de4f93499740d 33
+module value value.wasm sha256:3471fb85f37106b36480f391e71321d499da4a1a22e35a583ecaa9c2125d54cf 462 kind=2
+module meta meta.wasm sha256:1c649dd2b45ff0043c73334b4682d3c167eabe49d84e0bc82a9888a46687c5c4 694 kind=0
+leaf value 0 "eve.map/NODE_HEADER_SIZE"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.map/NODE_HEADER_SIZE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01NODE_HEADER_SIZE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

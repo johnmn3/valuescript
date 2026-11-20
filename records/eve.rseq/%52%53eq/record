@@ -1,0 +1,21 @@
+vs-record 1
+name eve.rseq/RSeq
+source vendor/eve/src/eve/rseq.cljc
+span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+module value value.wasm sha256:46cbac46e064f3bcd55f43b287ca42d1274892ede1df498a2f1577044cbcca40 405 kind=2
+module meta meta.wasm sha256:bc4c768df91f9cba5950f56026a04e1bfc7b50133ed0ca9546884e3b51d05ebd 400 kind=0
+leaf value 0 "eve.rseq/RSeq"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.rseq/RSeq"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline eve.coll/pr-sequential-writer
+inline eve.core/-hash
+inline eve.core/hash-ordered-coll
+inline eve.core/nth
+inline eve.core/pr-str*
+inline eve.core/seq
+inline eve.rseq/RSeq--vs-new
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

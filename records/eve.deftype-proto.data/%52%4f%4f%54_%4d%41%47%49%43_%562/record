@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.data/ROOT_MAGIC_V2
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:ea9eef30ab03341af2704612be47ac97ec4ba7a77315728f85202be9f6a91270 38
+module value value.wasm sha256:1547c508f746156cdfae4d68c776a448345f5ca87f6b27bfc1f33e0401dc7f05 478 kind=2
+module meta meta.wasm sha256:45b1c2e21b863960702614e014cb9ef5c2865793a623be2b8638352c1fee6fd3 718 kind=0
+leaf value 0 "eve.deftype-proto.data/ROOT_MAGIC_V2"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/ROOT_MAGIC_V2"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ROOT_MAGIC_V2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

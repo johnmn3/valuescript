@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-emit-wide-method-call
 source src/vs/jit_wasm.vs
 span sha256:472da1268bd74c7657f0210b355f1695069da18aeed8d4fb647639d621ba138e 1231
-module fn fn.wasm sha256:b0dc06b589574209d7ae451df2ba47dd7ffa493af7392c0a74040ac87a75a5e1 3981 kind=1
+module fn fn.wasm sha256:c49f77c05cc9af8bfa3026f298dceed43fad64878865e23a266db74744ac31f1 3981 kind=1
 leaf fn 0 "vs.jit-wasm/uni-flag"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/wu-fi-d5"
@@ -32,4 +32,4 @@ inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/wext-d-funcidx
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

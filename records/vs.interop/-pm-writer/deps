@@ -1,0 +1,10 @@
+atom
+nil?
+str
+vs.core/rt-kvmap-own
+vs.interop/-pm-writer-class
+vs.interop/class-info
+vs.interop/invoke
+vs.interop/new-object
+vs.interop/register-class!
+vs.macros/defn-core

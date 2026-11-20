@@ -1,0 +1,38 @@
+vs-record 1
+name java.util.Collections/lastIndexOfSubList
+source src/java/util/Collections.vs
+span sha256:3083822ba5dcae0ba23983fdf3eb3a1cf7f2cb5a9937849722e4b6effb2d7d3f 227
+order 1007360
+module fn fn.wasm sha256:9ac47b8d84eba299c3a667a8d9597d0073d63615d55da701e2670d8635fd3e9a 4080 kind=1 arity=66
+leaf fn 0 "map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "get"
+leaf fn 3 "string?"
+leaf fn 4 "vs.interop/class-name-of"
+leaf fn 5 "#"
+leaf fn 6 "toArray"
+leaf fn 7 "str"
+leaf fn 8 "vs.interop/-methods"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "contains?"
+leaf fn 12 "vs.interop/find-method*"
+leaf fn 13 "vs.core/rt-win-open"
+leaf fn 14 "vs.core/rt-win-q1"
+leaf fn 15 "vs.core/rt-win-q2"
+leaf fn 16 "assoc"
+leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 18 "vs.interop/invoke"
+leaf fn 19 "vec"
+leaf fn 20 "entrySet"
+leaf fn 21 "vector?"
+leaf fn 22 "seq"
+leaf fn 23 "identity"
+leaf fn 24 "clo-df52107e4d8afaa6"
+leaf fn 25 "count"
+leaf fn 26 "range"
+leaf fn 27 "reverse"
+leaf fn 28 "filter"
+leaf fn 29 "first"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

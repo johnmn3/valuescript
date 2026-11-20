@@ -2,7 +2,7 @@ vs-record 1
 name vs.reader/vs-check-arg-literals
 source src/vs/reader.vs
 span sha256:0c31bd9e33dc84463def1fb7db12beccd4ef6ea7147483005b9efc4e22ff6a4a 535
-module fn fn.wasm sha256:131c8cc22c05af8df3c62c7175b4b795176184e8c4c8f82eb5aae624d8cdfc4e 1795 kind=1
+module fn fn.wasm sha256:399297e34cee0a0ac6a00c5915831f8af3a14f114f2bb7cfa67140569b9a9142 1796 kind=1
 leaf fn 0 "count"
 leaf fn 1 "greater-than"
 leaf fn 2 "subs"
@@ -18,4 +18,4 @@ leaf fn 11 "form-count"
 leaf fn 12 "js-nth"
 leaf fn 13 "vs.reader/vs-check-arg-literals"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=1a796d99619a16753bd688570ddaa1fe92f807ce23225e6a039b78f59a9fda22
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

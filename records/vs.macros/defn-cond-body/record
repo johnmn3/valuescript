@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/defn-cond-body
 source src/vs/macros.vs
 span sha256:c4a0fd53238fb73b3b2bdfe23ebf9d6af81879c0efaaa0ceba2be8d41cdcbe69 742
-module fn fn.wasm sha256:c2b7d42bd88e055d564dfa220406a86f09aae0f2fba075eba26e11da94d3f641 4333 kind=1
+module fn fn.wasm sha256:e6db9827e410bc007d3f79cb54caacac91c1a9c1df3e7cf30cb6fe8b9ac9bc22 4333 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.macros/-fnth"
@@ -29,4 +29,4 @@ inline vs.macros/-vec1
 inline vs.macros/-vec2
 inline vs.macros/arr-push
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6b1f181abbe7b849eaf99a9a2897fd14f5aff51e489bc0183d666dc36cc209ac
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

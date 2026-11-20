@@ -1,0 +1,52 @@
+vs-record 1
+name eve.deftype-proto.coalesc/desc-rung-field
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:0bac0adf2c47557e9dedb1b476cd6f63f4040aa269f7a71174217e630f787922 474
+module meta meta.wasm sha256:d883ec22bcc76a74f46b00f13b7fe9c753e62ce9f4a196aef926f3e8a781034b 1107 kind=0
+module fn fn.wasm sha256:8f0176d56056ec0d36a0051e9adabc061f2112204391e3106946bbb129e815c0 4734 kind=1 arity=68
+leaf meta 0 "eve.deftype-proto.coalesc/desc-rung-field"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01desc-rung-field"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The rung field of descriptor idx: rung-idx + 1 (1-14) for a rung\x0a   block, 0 for an ordinary variable block. Read from the LOCK_OWNER\x0a   word's bits 3-6; the lock bit and eve.tally's flag bits are masked\x0a   out, so the field reads the same locked or unlocked."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01region"
+leaf meta 12 "\x01dt-off"
+leaf meta 13 "\x01max-desc"
+leaf meta 14 "\x01idx"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.coalesc/DESC_LOCK_OWNER"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.deftype-proto.coalesc/DESC_STATUS"
+leaf fn 3 "=="
+leaf fn 4 "eve.deftype-proto.coalesc/DESC_DATA_LENGTH"
+leaf fn 5 "eve.deftype-proto.coalesc/DESC_RESERVED"
+leaf fn 6 "eve.deftype-proto.coalesc/DESC_RESERVED2"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
+leaf fn 11 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
+leaf fn 12 "number?"
+leaf fn 13 "mmap/load-i32"
+leaf fn 14 "mmap/i32"
+leaf fn 15 "eve.mem/-load-i32"
+leaf fn 16 "eve.deftype-proto.coalesc/RUNG_FIELD_MASK"
+leaf fn 17 "vs.core/num-long"
+leaf fn 18 "vs.core/num-band"
+leaf fn 19 "eve.deftype-proto.coalesc/RUNG_FIELD_SHIFT"
+leaf fn 20 "vs.core/num-shr"
+leaf fn 21 "vs.core/num-ulong"
+leaf fn 22 "vs.core/num-zero?"
+inline eve.deftype-proto.coalesc/desc-load
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

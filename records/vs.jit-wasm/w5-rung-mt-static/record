@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-mt-static
 source src/vs/jit_wasm.vs
-span sha256:4becb7d6aff93a2dfcdeee30b66339f1db186fad5d987387824f9c7709ae7255 3215
-module fn fn.wasm sha256:c4eba66cdbba4268caec9b4dbea0a933a4024b837112b81bdc637a9474ad0131 8616 kind=1
+span sha256:0186c6f3aeb531c128885aaac8994ec38af07934b4ff330973e9e92bb725a099 2786
+module fn fn.wasm sha256:aef211e6d839379d7ff6f1c3faf628480ac0bbfc6003e99d5ffc91ef40a118d3 7691 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -28,4 +28,4 @@ inline vs.jit-wasm/ir-lit-kind
 inline vs.jit-wasm/w5-lit-i32?
 inline vs.jit-wasm/w5-rung-op
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

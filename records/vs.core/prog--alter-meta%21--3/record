@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--alter-meta!--3
 source src/vs/core.vs
 span sha256:08f83b73c929e09e7b20d30fb7213b037b53171b482f862b6c97eb3fcab9fcc3 209
-module fn fn.wasm sha256:4c1d34ca29541cad3ea72bb3c0d039d63d7d6baa816c6c859b7e3c3140d9fbd4 1536 kind=1
+module fn fn.wasm sha256:25f37de535e6b3d7b41ab93c659bf3da7a4e61dae90c0442ca17e1f9485b1cb4 1288 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/prog-h-var-meta-swap!"
@@ -11,14 +11,16 @@ leaf fn 4 "vs.core/prog-h-atom-alter-meta!"
 leaf fn 5 "vs.core/prog-h-var-meta"
 leaf fn 6 "meta"
 leaf fn 7 "vs.core/rt-atom-meta-get"
-leaf fn 8 "vs.core/rt-ns?"
-leaf fn 9 "vs.core/rt-side-get"
-leaf fn 10 "vs.core/rt-call2"
-leaf fn 11 "vs.core/rt-var-meta!"
-leaf fn 12 "vs.core/prog-h-atom-meta-assoc!"
-leaf fn 13 "vs.core/rt-side-put!"
-leaf fn 14 "vs.core/prog-h-cast-error"
+leaf fn 8 "vs.core/rt-call2"
+leaf fn 9 "vs.core/rt-var-meta!"
+leaf fn 10 "vs.core/prog-h-atom-meta-assoc!"
+leaf fn 11 "reset-meta!: not a reference"
+leaf fn 12 "throw-error"
 inline vs.core/prog--reset-meta!--2
 inline vs.core/prog-h-ref-meta
 layout value
-minter 6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f cutoff=e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+<<<<<<< HEAD
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

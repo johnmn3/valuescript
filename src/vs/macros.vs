@@ -1474,12 +1474,7 @@
             (build-for-loops bindings (+ i 2) inner depth))
           ;; regular binding: sym coll
           (let [coll    (-fnth bindings (+ i 1))
-                ;; doseq_seq__, not seq__: the analyzer's & destructuring walk (ed-seq-walk) binds seq__<c> from 0, so a
-                ;; destructured binding — (doseq [[k & a] coll] …) — shadowed the loop's seq__0 and the recur walked the
-                ;; ITEM: MEASURED (2026-11-16, pair CP3 6b1f181a, specs/fold-fix/cohost-parfuse/probes/doseq_destr.vs)
-                ;; (doseq [[k & a] '((:a 1 2) (:b 3))] …) threw "Don't know how to create ISeq from: java.lang.Long",
-                ;; and every ns clause cohost's loader reads (cohost.boot/ns!) with it; `for` (its own temps) answered
-                seq-sym (tmp-sym "doseq_seq__" depth)
+                seq-sym (tmp-sym "seq__" depth)
                 n       (vs.form-runtime/formCount bindings)
                 ;; :while clauses that IMMEDIATELY follow gate the recur, so
                 ;; they can terminate the loop — not just the body
@@ -1826,7 +1821,11 @@
                                           (cond (-leg-in? mut f) (-list3 (vs.reader-host/sym "prog-h-raw-get" "vs.core") this (-kw f))
                                                 lay (-make-list (-acc5 (vs.reader-host/sym "rt-field" "vs.core") this (-fnth lay 0)
                                                                        (-fnth (-fnth lay 1) i) (-kw f)))
-                                                :else (-list3 (-core-sym "get") this (-kw f))))
+                                                ;; the field itself, never the user-level `get`: an ILookup deftype's get is its
+                                                ;; own valAt (core.vs prog--get--2), and its methods' field reads went there —
+                                                ;; MEASURED (2026-11-18): (count u) of a deftype whose count is its field n
+                                                ;; answered (valAt u :n)'s [:got :n]; the JVM reads the field
+                                                :else (-list3 (vs.reader-host/sym "prog-h-raw-get" "vs.core") this (-kw f))))
                                acc)))
                     acc))]
         (-list2 ps (-make-list (-acc-into (-acc2 (-sym "let") (-make-vector bnd)) body))))
@@ -2183,6 +2182,12 @@
                                                      "regexp")
                                           (-kw "else"))
                                "object"))))))
+;; a protocol's qualified name as the interface class a JVM protocol generates: "eve.flat.chunk/IMapSource" ->
+;; "eve.flat.chunk.IMapSource" — qname is "<ns>/<pname>". Over core fns only (count, subs, str): a new member calling a
+;; host-served method (.lastIndexOf, .slice) is dropped by THE LINK's DROP_HC rule (-core-head-name's note above)
+(defn- -iface-name [qname pname]
+  (let [n (- (count qname) (+ (count pname) 1))]
+    (if (< n 1) qname (str (subs qname 0 n) "." pname))))
 (defn expand-defprotocol-leg [qname pname form]
   (let [sigs  (-tail-of form 2)
         fnm   (-sym (str pname "--vs-fn"))
@@ -2198,8 +2203,15 @@
                  (-list3 (-sym "let") (-vec2 t (-list3 (-core-sym "get") (-list2 (-core-sym "deref") (-sym pname)) msym))
                    ;; nil takes no Object ("default") impl, as Clojure's (UP1 finish unit 5, c2950)
                    ;; then an impl under one of its class's supertypes (vs.core/prog-h-proto-find, UP1 finish unit 5)
-                   (-make-list (-acc5 (-sym "or") (-list3 (-core-sym "get") t tk)
+                   ;; then a deftype whose class implements the protocol's INTERFACE by name — `<ns>.<P>`, the class a
+                   ;; JVM protocol generates (a deftype may name it in place of the protocol: eve.flat.chunk's handles
+                   ;; implement eve.flat.chunk.IMapSource) — its method of that name through vs.interop's hook
+                   ;; (vs.core/prog-h-iface-method: nil for any value no deftype). MEASURED before (2026-11-18, eve
+                   ;; flat1 on the pair 972d05a42ec9ca08): (count f) of a FlatMap "No implementation of method: :-mcount
+                   ;; of protocol: #'eve.flat.chunk/IMapSource found for class: eve.flat.chunk.FlatMap"
+                   (-make-list (-acc6 (-sym "or") (-list3 (-core-sym "get") t tk)
                                       (-list3 (vs.reader-host/sym "prog-h-proto-find" "vs.core") t this)
+                                      (-list4 (vs.reader-host/sym "prog-h-iface-method" "vs.core") this (-iface-name qname pname) msym)
                                       (-list4 (-sym "if") (-list2 (-core-sym "nil?") this) nil (-list3 (-core-sym "get") t "default")) err))))
         ;; (defn P--vs-sat? [this] (let [k__ <tk>] (loop [ms__ (vals (deref P))] (if (seq ms__) (if (let [t__ (first
         ;; ms__)] (or (contains? t__ k__) (contains? t__ "default"))) true (recur (rest ms__))) false)))) — `satisfies?`

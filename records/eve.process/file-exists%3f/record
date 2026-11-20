@@ -1,0 +1,23 @@
+vs-record 1
+name eve.process/file-exists?
+source vendor/eve/adapters/process/vs/src/eve/process.vs
+span sha256:7921fd72ccefda708d373085a18defd5e124dd0810e14ac66e0246d91ea5545b 70
+module meta meta.wasm sha256:313a5f43bfd9958432e20d43f88f124550471eb08090db906ee7d2da58d69509 647 kind=0
+module fn fn.wasm sha256:cf8cc5a3a85c365d2dcc4187b9b254d1e798c9fce4f1e4f6adcb329e9c25e4de 461 kind=1 arity=65
+leaf meta 0 "eve.process/file-exists?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.process"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01file-exists?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01path"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "wasi/path-filestat"
+leaf fn 1 "number?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

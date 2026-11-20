@@ -41,7 +41,7 @@
 ;; nor under any post-Branch-A generation — a chain from main's tree died at gen-2 on every analyzer window
 ;; L21 / EM7: the last-use pass's entry points, at the end of the file
 (declare lu-let-form lu-loop-form lu-note-def! lu-stmt-form lu-literal-form)
-(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-invoke-node java-io-call? java-io-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-unresolved note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-chars-ns? text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message)
+(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-unresolved note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-chars-ns? text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message)
 
 ;; Chain-extension declarations (per-form phase 2, gen2 evidence 2026-10-18): names the
 ;; migration census could not see — it only tracked names with a definition later in the
@@ -1252,9 +1252,16 @@
     (= nm "*loaded-libs*") 12          (= nm "*1") 1  (= nm "*2") 1  (= nm "*3") 1  (= nm "*e") 1
     (= nm "*clojure-version*") 13
     :else 0))
+;; *ns* (EVE-IN-LANDING-PLAN D9): the binding in force, else the namespace the LOAD is in (vs.core/prog-h-load-ns: the
+;; last top-level ns / in-ns mark, analyzer ns-load-form; user before any) — Clojure's, whose load binds *ns* to the
+;; namespace being loaded, and what a 1-arity resolve already reads. MEASURED before (JVM Clojure 1.12.0 against the
+;; shipped pair 1b6e4c3b2c51b03b): `(ns zz.a) (defn cur [] (str *ns*)) (ns zz.c) (println (zz.a/cur))` printed zz.a for
+;; the JVM's zz.c — a read lowered to the name of the namespace the READING form was in; eve.deftype.registry's
+;; qualified-type-key keyed every eve type `eve.deftype.registry/<T>` (its derived type id, its name hash) for the
+;; JVM's `<the type's ns>/<T>`. The ns argument is unused now and kept for the callers.
 (defn core-dyn-ns-form [ns]
   (make-list (accumulator-2 (vs.reader-host/sym "rt-ns-cur" "vs.core")
-                            (let [nm (if ns (vs.analyzer-scope/nsc-name ns) nil)] (if nm nm "user")))))
+                            (make-list (accumulator-1 (vs.reader-host/sym "prog-h-load-ns" "vs.core"))))))
 (defn core-dyn-root-form [k ns]
   (cond
     (= k 1) nil
@@ -1425,6 +1432,7 @@
             _pv (if (or (meta-form-private? (reader-symbol-meta-form name-sym)) (meta-form-private? dmeta))
                   (vs.analyzer-scope/nsc-mark-private! ns name)
                   nil)
+            _ld (mx-def-loads-now! qualified name-sym dmeta)   ;; a def that makes or unmakes a macro loads before the next form
             opts1 opts
             def-opts (__vs-defOpts opts1 qualified)
             ;; the def INIT re-enters via the vs-analyze SIBLING
@@ -1461,9 +1469,15 @@
           ;; the def node's value nil), and a watched var's watches see the root the def gave it (UP1 D1: Clojure's
           ;; bindRoot notifies; prog-h-def-meta! ends in the same call). A top-level do is unrolled (boot.wat stage 4), so
           ;; the def stays a top-level def
+          ;; THE DEF THAT LOADS NOW (mx-def-loads-now!) reads its name after the def, as defmacro's does
+          ;; (vs-analyze-defmacro): the read is the leaf that names a fn def to the loader's lazy install, so the fn is
+          ;; in the Var when the next form's macro call asks for it. MEASURED before (dev image b3a0f9db): `(def ^:macro m4
+          ;; (fn [form env x] …))` loaded its metadata statement alone — the Var said :macro, its fn stayed pending, and
+          ;; `(m4 1)` stopped `E … vb.main/m4`.
           (make-do-node
             (form-vec (reader-accum-push
-                        (reader-accum-push (reader-accum-new) dnode)
+                        (let [a (reader-accum-push (reader-accum-new) dnode)]
+                          (if _ld (reader-accum-push a (vs-analyze name-sym scope ns opts1)) a))
                         (vs-analyze (if vm
                                       (make-list (accumulator-3 (vs.reader-host/sym "prog-h-def-meta!" "vs.core")
                                                                 (make-list (accumulator-2 (reader-symbol "var") name-sym))
@@ -1498,6 +1512,9 @@
 ;; init note); the analyzer runs single-threaded at compile time (cljs-dialect is the same kind of state)
 (def def-meta-kind (atom nil))
 (def def-meta-form (atom nil))
+;; did the top-level form under analysis define a macro (vs-analyze-defmacro sets it; ses-top-unroll clears it before
+;; each form; ses-load-now? reads it)? An atom for the reason above
+(def ses-saw-defmacro (atom false))
 ;; THE RECUR TAIL (UP1 finish unit 10): is the form being analyzed in a recur's tail position — true in a loop's or an
 ;; fn arity's body and down its last forms and if branches, false in a call's operands, a literal's items, a let's or
 ;; loop's inits, an if's test and a do's statements. A recur outside it is refused as Clojure's compiler refuses it,
@@ -1517,7 +1534,8 @@
 ;; clojure.core/defmacro's defn and its (. (var name) (setMacro)). MEASURED before (570ba338): (meta (var m)) of a
 ;; defmacro was {:ns :name} alone (c0356 c2339 c6361 c6374 c6375)
 (defn vs-analyze-defmacro [form scope ns opts]
-  (let [pk @def-meta-kind
+  (let [_m (reset! ses-saw-defmacro true)   ;; THE SESSION loads this top-level form before the next (ses-load-now?)
+        pk @def-meta-kind
         pf @def-meta-form
         k (if (user-def-meta? ns) "defn" nil)
         _ (reset! def-meta-kind k)
@@ -1860,14 +1878,53 @@
 
 ;; a QUOTED collection read with metadata keeps it, unevaluated, as Clojure's quote keeps the reader's: '^{:a 1} [7]
 ;; is [7] carrying {:a 1} — (clojure.core/with-meta (quote <datum>) (quote <meta form>)), the inner quote taking the
-;; datum bare (quote-meta-skip, lit-meta-skip's flag). A quoted SYMBOL's own metadata is not given: the reader keys a
-;; symbol's by its text (program-runtime.wat $atm, table 456), so every symbol of that name in the read would carry it.
+;; datum bare (quote-meta-skip, lit-meta-skip's flag). The reader keys a symbol's metadata by its occurrence (the symbol
+;; block's offset, program-runtime $atm table 456), so a quote of the same name elsewhere carries none: MEASURED on the
+;; landed pair 2026-11-19, (meta (quote ^:foo a)) {:foo true} and a later (meta (quote a)) nil.
 (def quote-meta-skip (atom false))
+;; D11 (specs/eve-surface/EVE-IN-LANDING-PLAN.md): metadata BELOW a quoted datum's top is kept too, as Clojure's quote
+;; keeps every reader metadata at any depth — '[^:int32 a] is [a] whose a carries {:int32 true}. MEASURED before:
+;; (meta (first '[^:int32 a])) nil, (map meta '(^:x c)) (nil). A datum holding such metadata is built rather than
+;; quoted whole (quote-meta-build): each collection on the way down to it is made by its literal (a list by
+;; clojure.core/list) over its items, every item that holds none quoted whole, and an item that carries its own
+;; metadata goes through quote-meta-wrap again when that quote is analyzed.
+(defn quote-meta-coll? [x] (or (form-vector? x) (form-map? x) (form-set? x) (form-list? x)))
+(defn quote-meta-own? [x]
+  (if (reader-symbol? x)
+    (not (nil? (reader-symbol-meta-form x)))
+    (if (quote-meta-coll? x) (not (nil? (reader-form-meta-form x))) false)))
+(defn quote-meta-nested? [x]
+  (if (quote-meta-coll? x)
+    (let [n (form-count x)]
+      (loop [i 0]
+        (if (< i n)
+          (let [e (form-nth x i)]
+            (if (or (quote-meta-own? e) (quote-meta-nested? e)) true (recur (+ i 1))))
+          false)))
+    false))
+(defn quote-meta-build [x]
+  (if (quote-meta-nested? x)
+    (let [n (form-count x)
+          items (loop [i 0 a (reader-accum-new)]
+                  (if (< i n)
+                    (recur (+ i 1) (reader-accum-push a (quote-meta-build (form-nth x i))))
+                    a))
+          c (cond (form-vector? x) (make-vector items)
+                  (form-map? x) (reader-map items)
+                  (form-set? x) (vs.reader-host/makeSet items)
+                  :else (make-list (accumulator-concat (accumulator-1 (vs.reader-host/sym "list" "clojure.core")) items)))
+          m (reader-form-meta-form x)]
+      (if (nil? m)
+        c
+        (make-list (accumulator-3 (vs.reader-host/sym "with-meta" "clojure.core") c
+                                  (make-list (accumulator-2 (reader-symbol "quote") m))))))
+    (make-list (accumulator-2 (reader-symbol "quote") x))))
 (defn quote-meta-wrap [datum ns]
+  (if (and (quote-meta-coll? datum) (user-def-meta? ns) (quote-meta-nested? datum))
+    (quote-meta-build datum)
   (if (and (reader-symbol? datum) (user-def-meta? ns) (not (nil? (reader-symbol-meta-form datum))))
-    ;; a quoted SYMBOL read with metadata keeps it too (UP1 finish unit 10): the reader's table keys a symbol's metadata
-    ;; by its text, so a quote of the same name elsewhere in the read carries it as well — the one place a quoted
-    ;; symbol's metadata differs from Clojure's. MEASURED before (570ba338): (meta (quote ^:foo bar)) nil (c2985 c6150)
+    ;; a quoted SYMBOL read with metadata keeps it too (UP1 finish unit 10), the occurrence's own (the reader's table
+    ;; keys it by the symbol block, above). MEASURED before (570ba338): (meta (quote ^:foo bar)) nil (c2985 c6150)
     (if @quote-meta-skip
       (do (reset! quote-meta-skip false) nil)
       (do (reset! quote-meta-skip true)
@@ -1884,7 +1941,7 @@
               (make-list (accumulator-3 (vs.reader-host/sym "with-meta" "clojure.core")
                                         (make-list (accumulator-2 (reader-symbol "quote") datum))
                                         (make-list (accumulator-2 (reader-symbol "quote") m))))))))
-    nil)))
+    nil))))
 
 ;; ── calls of VALUE defs ────────────────────────────────────────────
 ;; A def whose init is no (fn …) form holds a VALUE — a set, a map, a keyword, the fn (comp …) or (partial …) or
@@ -3226,8 +3283,10 @@
     (reader-symbol? tform)
       ;; vs.core/prog-h-fieldable?, not map?: a deftype instance is no map? (UP1 finish unit 5) but holds its fields as one,
       ;; or as a fixed-layout struct block's fields (L11 C12: rt-map? or a block of the struct genus, type-byte 26)
+      ;; the FIELD, never `get` (vs.core/prog-h-dot-get): a deftype implementing ILookup answers get through its valAt —
+      ;; MEASURED before (2026-11-18, the matrix): (.-v w) of such a vector deftype answered nil
       (make-if-node (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "prog-h-fieldable?" "vs.core") tform)) scope ns opts)
-                 (vs-analyze (make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") tform (reader-keyword k))) scope ns opts)
+                 (vs-analyze (make-list (accumulator-3 (vs.reader-host/sym "prog-h-dot-get" "vs.core") tform (reader-keyword k))) scope ns opts)
                  (make-interop-prop-node k (vs-analyze-child tform scope ns opts 1)))
     :else
       (vs-analyze (make-list (accumulator-3 (reader-symbol "let")
@@ -3444,6 +3503,9 @@
       (vs-analyze (cljs-reify-form form ns) scope ns opts)
     (java-import-form? head scope ns)                            ;; (import spec …): the Java lowering
       (do (vs.analyzer-scope/import-specs! ns form 1)
+          (make-literal-node nil))
+    (java-definterface-form? head form scope ns)                 ;; (definterface Name sig …): its class imported
+      (do (java-definterface! form ns)
           (make-literal-node nil))
     (java-io-call? head form scope ns)                           ;; (slurp f …) · (spit f c …) of any source
       (vs-analyze (java-io-form head form) scope ns opts)
@@ -4356,9 +4418,14 @@
         (reset! f1-verdicts (make-list (reader-accum-push a (make-vector (accumulator-2 q (if (nil? old) v "unknown"))))))
         nil))))
 ;; the verdict for CALLING the var named q
+;; RACE-NK FLAT U4b: vs.core/rt-typed-t — a record's or a deftype's map with its type mark, the body of the T--vs-new a
+;; defrecord writes (macros.vs expand-deftype-leg-kh*: (vs.core/rt-typed-t {:vs-type "<ns>/T" :f f …} 1 <word>)) —
+;; builds a new value from its arguments and touches nothing else, so a record's factory infers pure as a vector
+;; literal does (MEASURED on R8: (->Stats …) in a fold's step left F1-OFF ? purity, and the ROW site never planned)
 (defn f1-qverdict [q]
   (cond
     (nil? q) "unknown"
+    (= q "vs.core/rt-typed-t") "pure"
     (string-starts-with? q "clojure.core/") (f1-core-verdict (substring-from q 13))
     (string-starts-with? q "clojure.string/") (if (f1-string-pure? (substring-from q 15)) "pure" "unknown")
     :else (f1-verdict-of q)))
@@ -6719,7 +6786,7 @@
 (def rd-tpl-6 "(unchecked-add names (unchecked-add (mmap/i32 (unchecked-add (unchecked-add tb (bit-shift-left idx 5)) 20)) cpk)))) rk (unchecked-subtract namelen cpk)] (if (> rk 8) (if (= d 0) (recur lstart p h rows idx temp namelen nl (unchecked-add cpk 8) ntop) (recur lstart p h rows (bit-and (unchecked-inc idx) mask) temp namelen nl 0 ntop)) (if (= (bit-shift-left (bit-shift-left d (bit-shift-left (unchecked-subtract 8 rk) 2)) (bit-shift-left (unchecked-subtract 8 rk) 2)) 0) (do (if (< temp (mmap/i32 (unchecked-add (unchecked-add tb (bit-shift-left idx 5)) 4))) (mmap/i32! (unchecked-add (unchecked-add tb ")
 (def rd-tpl-7 "(bit-shift-left idx 5)) 4) temp) nil) (if (> temp (mmap/i32 (unchecked-add (unchecked-add tb (bit-shift-left idx 5)) 8))) (mmap/i32! (unchecked-add (unchecked-add tb (bit-shift-left idx 5)) 8) temp) nil) (let [c1 (unchecked-add (mmap/i32 (unchecked-add (unchecked-add tb (bit-shift-left idx 5)) 12)) 1) sm (unchecked-add (mmap/i64 (unchecked-add (unchecked-add tb (bit-shift-left idx 5)) 24)) temp)] (mmap/i32! (unchecked-add (unchecked-add tb (bit-shift-left idx 5)) 12) c1) (mmap/i64! (unchecked-add (unchecked-add tb (bit-shift-left idx 5)) 24) sm) (recur (unchecked-inc nl) (unchecked-inc nl) 0 ")
 (def rd-tpl-8 "(unchecked-inc rows) -1 0 0 0 -1 ntop))) (recur lstart p h rows (bit-and (unchecked-inc idx) mask) temp namelen nl 0 ntop)))) (recur lstart p h rows (bit-and (unchecked-inc idx) mask) temp namelen nl 0 ntop)) (recur lstart p h rows (bit-and (unchecked-inc idx) mask) temp namelen nl 0 ntop))) (>= cpk 0) (if (< cpk namelen) (do (mmap/u8! (unchecked-add names (unchecked-add ntop cpk)) (mmap/u8 (unchecked-add b (unchecked-add lstart cpk)))) (recur lstart p h rows -1 temp namelen nl (unchecked-inc cpk) ntop)) (recur (unchecked-inc nl) (unchecked-inc nl) 0 (unchecked-inc rows) -1 0 0 0 -1 ")
-(def rd-tpl-9 "(unchecked-add ntop namelen))) (>= lstart endl) (do (mmap/i64! (unchecked-add w 8) ntop) rows) :else (let [wd (mmap/i64 (unchecked-add b p)) x (bit-xor wd semi) t (bit-and (bit-and (unchecked-subtract x ones) (bit-xor x -1)) high) y (bit-xor wd nls) u (bit-and (bit-and (unchecked-subtract y ones) (bit-xor y -1)) high) tu (bit-or t u)] (if (= tu 0) (recur lstart (unchecked-add p 8) (unchecked-multiply (bit-xor h wd) kmul) rows -1 0 0 0 -1 ntop) (let [lb (bit-and tu (unchecked-subtract 0 tu))] (if (= (bit-and t lb) 0) -1 (let [pos (unchecked-subtract (unsigned-bit-shift-right ")
+(def rd-tpl-9 "(unchecked-add ntop namelen))) (>= lstart endl) (do (mmap/i64! (unchecked-add w 8) ntop) rows) :else (let [wd (mmap/i64 (unchecked-add b p)) x (bit-xor wd semi) t (bit-and (bit-and (unchecked-subtract x ones) (bit-xor x -1)) high) tu t] (if (= tu 0) (recur lstart (unchecked-add p 8) (unchecked-multiply (bit-xor h wd) kmul) rows -1 0 0 0 -1 ntop) (let [lb (bit-and tu (unchecked-subtract 0 tu))] (if (= 1 0) -1 (let [pos (unchecked-subtract (unsigned-bit-shift-right ")
 (def rd-tpl-10 "(unchecked-multiply (bit-and (unchecked-subtract lb 1) ones) ones) 56) 1) hw (unchecked-multiply (bit-xor h (bit-and wd (unchecked-subtract (bit-shift-left 1 (bit-shift-left pos 3)) 1))) kmul) hk (bit-and (bit-xor hw (unsigned-bit-shift-right hw 29)) m32) ts (unchecked-add p (unchecked-add pos 1)) tw (mmap/i64 (unchecked-add b ts)) sgn (bit-shift-right (bit-shift-left (bit-xor tw -1) 59) 63) sh (unsigned-bit-shift-right tw (bit-and sgn 8)) d1 (bit-and (unsigned-bit-shift-right (bit-xor sh -1) 12) 1) n (bit-or (bit-shift-left sh (bit-shift-left d1 3)) (unchecked-multiply d1 48)) v (bit-xor n ")
 (def rd-tpl-11 "pat) bad (bit-or (bit-and v okm) (bit-or (bit-and (unchecked-add v 100664838) 268439568) (bit-and sgn (bit-xor (bit-and tw 255) 45))))] (if (= bad 0) (recur lstart p hk rows (bit-and hk mask) (unchecked-subtract (bit-xor (unchecked-add (unchecked-add (unchecked-multiply (bit-and v 15) 100) (unchecked-multiply (bit-and (unsigned-bit-shift-right v 8) 15) 10)) (bit-and (unsigned-bit-shift-right v 24) 15)) sgn) sgn) (unchecked-subtract (unchecked-add p pos) lstart) (unchecked-add ts (unchecked-subtract (unchecked-add (bit-and sgn 1) 4) d1)) 0 ntop) -1)))))))))) (defn __row-align [fd at lim w] ")
 (def rd-tpl-12 "(let [d (+ w (mmap/i64 (+ w 56)))] (loop [pos (dec at)] (if (>= pos lim) lim (let [want (min 4096 (- lim pos)) got (wasi/pread! fd pos d want)] (if (< got 1) -1 (let [k (loop [k 0] (if (< k got) (if (= (mmap/u8 (+ d k)) 10) k (recur (inc k))) -1))] (if (< k 0) (recur (+ pos got)) (min lim (+ pos (inc k))))))))))) (defn __row-tail [fd size w] (let [d (+ w (mmap/i64 (+ w 56))) n (min size 65536) st (- size n) got (if (< 0 n) (wasi/pread! fd st d n) 0)] (if (= got n) (loop [e n] (if (if (< 0 e) (= (mmap/u8 (+ d (dec e))) 10) false) (let [e1 (dec e)] (recur (if (if (< 0 e1) (= (mmap/u8 (+ d (dec ")
@@ -6729,8 +6796,8 @@
 (def rd-tpl-16 "(vs.core/fr-restamp! fr fd) r) (finally (wasi/close fd))))) (defn __row-merge [dst src] (let [dtb (+ dst 128) stb (+ src 128) mask (mmap/i64 dst) ecap (mmap/i64 (+ dst 24)) ncap (mmap/i64 (+ dst 32)) dents (+ dst (mmap/i64 (+ dst 40))) dnames (+ dst (mmap/i64 (+ dst 48))) sents (+ src (mmap/i64 (+ src 40))) snames (+ src (mmap/i64 (+ src 48))) n (mmap/i64 (+ src 16)) cmax (bit-shift-left 1 31)] (loop [j 0] (if (< j n) (let [ss (+ stb (* 32 (mmap/i32 (+ sents (* 4 j))))) h (mmap/i32 ss) len (mmap/i32 (+ ss 16)) sn (+ snames (mmap/i32 (+ ss 20))) di (loop [i (bit-and h mask)] (if (= (mmap/i32 ")
 (def rd-tpl-17 "(+ (+ dtb (* 32 i)) 12)) 0) i (if (if (= (mmap/i32 (+ dtb (* 32 i))) h) (= (mmap/i32 (+ (+ dtb (* 32 i)) 16)) len) false) (if (= 1 (loop [c 0] (if (< c len) (if (= (mmap/u8 (+ (+ dnames (mmap/i32 (+ (+ dtb (* 32 i)) 20))) c)) (mmap/u8 (+ sn c))) (recur (inc c)) 0) 1))) i (recur (bit-and (inc i) mask))) (recur (bit-and (inc i) mask))))) ds (+ dtb (* 32 di))] (if (= (mmap/i32 (+ ds 12)) 0) (let [ne (mmap/i64 (+ dst 16)) ntop (mmap/i64 (+ dst 8))] (if (if (< ne ecap) (< (+ ntop len) ncap) false) (do (mmap/i32! ds h) (mmap/i32! (+ ds 4) (mmap/i32 (+ ss 4))) (mmap/i32! (+ ds 8) (mmap/i32 (+ ss ")
 (def rd-tpl-18 "8))) (mmap/i32! (+ ds 12) (mmap/i32 (+ ss 12))) (mmap/i32! (+ ds 16) len) (mmap/i32! (+ ds 20) ntop) (mmap/i64! (+ ds 24) (mmap/i64 (+ ss 24))) (loop [c 0] (if (< c len) (do (mmap/u8! (+ (+ dnames ntop) c) (mmap/u8 (+ sn c))) (recur (inc c))) nil)) (mmap/i32! (+ dents (* 4 ne)) di) (mmap/i64! (+ dst 16) (inc ne)) (mmap/i64! (+ dst 8) (+ ntop len)) (recur (inc j))) -2)) (let [c (+ (mmap/i32 (+ ds 12)) (mmap/i32 (+ ss 12)))] (if (< c cmax) (do (if (< (mmap/i32 (+ ss 4)) (mmap/i32 (+ ds 4))) (mmap/i32! (+ ds 4) (mmap/i32 (+ ss 4))) nil) (if (< (mmap/i32 (+ ds 8)) (mmap/i32 (+ ss 8))) (mmap/i32! ")
-(def rd-tpl-19 "(+ ds 8) (mmap/i32 (+ ss 8))) nil) (mmap/i32! (+ ds 12) c) (mmap/i64! (+ ds 24) (+ (mmap/i64 (+ ds 24)) (mmap/i64 (+ ss 24)))) (recur (inc j))) -1)))) 0)))) (defn __row-map [w m0] (let [r (if (= (count m0) 0) (let [f (__row-flat w)] (if (nil? f) (vs.core/rt-row-map w) f)) nil)] (if (if (map? r) true (vs.core/flat-map? r)) r (let [tb (+ w 128) ents (+ w (mmap/i64 (+ w 40))) names (+ w (mmap/i64 (+ w 48))) n (mmap/i64 (+ w 16))] (loop [j 0 m (transient m0)] (if (< j n) (let [s (+ tb (* 32 (mmap/i32 (+ ents (* 4 j)))))] (recur (inc j) (assoc! m (mmap/bytes (+ names (mmap/i32 (+ s 20))) (mmap/i32 (+ s 16))) [(mmap/i32 (+ s 4)) (mmap/i64 (+ s 24)) (mmap/i32 (+ s 8)) ")
-(def rd-tpl-20 "(mmap/i32 (+ s 12))]))) (persistent! m))))))) (defn __row-dbop [op addr len fr] (let [st (vs.core/rt-struct-get fr 1)] (loop [] (let [c (mmap/cas-i32! 2147418112 0 3)] (if (= c 0) nil (do (mmap/wait-i32 2147418112 c 0.2) (recur))))) (mmap/store-i32! 2147418116 op) (mmap/store-i32! 2147418120 addr) (mmap/i64! 2147418128 len) (mmap/i64! 2147418136 (nth st 2)) (mmap/f64! 2147418168 (nth st 3)) (mmap/store-i32! 2147418160 (mmap/bytes! 2147418176 (vs.core/rt-struct-get fr 0))) (mmap/store-i32! 2147418112 1) (loop [] (if (= 2 (mmap/load-i32 2147418112)) nil (do (mmap/wait-i32 2147418112 1 0.2) (recur)))) (let [e (mmap/load-i32 2147418144) z (mmap/i64 2147418152)] (mmap/store-i32! 2147418112 0) (if (= e 0) z (- 0 e))))) (defn __row-cget [fr m0] (if (if __row-db (< (count (vs.core/rt-struct-get fr 0)) 1000) false) (let [room (bit-shift-left 1 23) a0 (mmap/reserve! (+ room 65536)) w (bit-and (+ a0 65535) -65536) z (__row-dbop 12 w room fr)] (if (< z 128) nil (if (if (<= (mmap/i64 (+ w 16)) (mmap/i64 (+ w 24))) (= z (+ (mmap/i64 (+ w 48)) (mmap/i64 (+ w 8)))) false) (__row-map w m0) nil))) nil)) (defn __row-mapc [fr w m0] (if (if __row-db (< (count (vs.core/rt-struct-get fr 0)) 1000) false) (__row-dbop 11 w (+ (mmap/i64 (+ w 48)) (mmap/i64 (+ w 8))) fr) nil) (__row-map w m0)) (defn __row-try [fr m0 kb] (let [nw (vs.core/prog--available-processors--0) k0 (if (< nw 2) 1 nw) bs (max 262144 (min 8388608 (quot 268435456 k0))) w0 (__row-take kb bs) fd (vs.core/fr-open-stamped fr) e (__row-tail fd (wasi/file-size fd) w0)] (wasi/close fd) (__row-give w0) (if (< e 1) -1 (let [k (if (< e (* k0 65536)) 1 k0) idxs (loop [i 0 v []] (if (< i k) (recur (inc i) (conj v i)) v)) rs (vs.core/prog--thread-pmap-chunks--2 (fn [i] (let [w (__row-take kb bs) c (__row-unit fr e i k w)] (if (= c 0) w (do (__row-give w) c)))) idxs) worst (loop ")
+(def rd-tpl-19 "(+ ds 8) (mmap/i32 (+ ss 8))) nil) (mmap/i32! (+ ds 12) c) (mmap/i64! (+ ds 24) (+ (mmap/i64 (+ ds 24)) (mmap/i64 (+ ss 24)))) (recur (inc j))) -1)))) 0)))) (defn __row-map [w m0] (let [r (if (= (count m0) 0) (let [f (__row-flat w)] (if (nil? f) (if (nil? __row-tk) (vs.core/rt-row-map w) nil) f)) nil)] (if (if (map? r) true (vs.core/flat-map? r)) r (let [tb (+ w 128) ents (+ w (mmap/i64 (+ w 40))) names (+ w (mmap/i64 (+ w 48))) n (mmap/i64 (+ w 16))] (loop [j 0 m (transient m0)] (if (< j n) (let [s (+ tb (* 32 (mmap/i32 (+ ents (* 4 j)))))] (recur (inc j) (assoc! m (mmap/bytes (+ names (mmap/i32 (+ s 20))) (mmap/i32 (+ s 16))) (__row-mk (mmap/i32 (+ s 4)) (mmap/i64 (+ s 24)) (mmap/i32 (+ s 8)) ")
+(def rd-tpl-20 "(mmap/i32 (+ s 12)))))) (persistent! m))))))) (defn __row-dbop [op addr len fr] (let [st (vs.core/rt-struct-get fr 1)] (loop [] (let [c (mmap/cas-i32! 2147418112 0 3)] (if (= c 0) nil (do (mmap/wait-i32 2147418112 c 0.2) (recur))))) (mmap/store-i32! 2147418116 op) (mmap/store-i32! 2147418120 addr) (mmap/i64! 2147418128 len) (mmap/i64! 2147418136 (nth st 2)) (mmap/f64! 2147418168 (nth st 3)) (mmap/store-i32! 2147418160 (mmap/bytes! 2147418176 (vs.core/rt-struct-get fr 0))) (mmap/store-i32! 2147418112 1) (loop [] (if (= 2 (mmap/load-i32 2147418112)) nil (do (mmap/wait-i32 2147418112 1 0.2) (recur)))) (let [e (mmap/load-i32 2147418144) z (mmap/i64 2147418152)] (mmap/store-i32! 2147418112 0) (if (= e 0) z (- 0 e))))) (defn __row-cget [fr m0] (if (if __row-db (< (count (vs.core/rt-struct-get fr 0)) 1000) false) (let [room (bit-shift-left 1 23) a0 (mmap/reserve! (+ room 65536)) w (bit-and (+ a0 65535) -65536) z (__row-dbop 12 w room fr)] (if (< z 128) nil (if (if (<= (mmap/i64 (+ w 16)) (mmap/i64 (+ w 24))) (= z (+ (mmap/i64 (+ w 48)) (mmap/i64 (+ w 8)))) false) (__row-map w m0) nil))) nil)) (defn __row-mapc [fr w m0] (if (if __row-db (< (count (vs.core/rt-struct-get fr 0)) 1000) false) (__row-dbop 11 w (+ (mmap/i64 (+ w 48)) (mmap/i64 (+ w 8))) fr) nil) (__row-map w m0)) (defn __row-try [fr m0 kb] (let [nw (vs.core/prog--available-processors--0) k0 (if (< nw 2) 1 nw) fd (vs.core/fr-open-stamped fr) e0 (wasi/file-size fd) bs (max 262144 (min 8388608 (+ 65536 (quot (+ e0 (dec k0)) k0)))) w0 (__row-take kb bs) e (__row-tail fd e0 w0)] (wasi/close fd) (if (< e 1) -1 (let [k (if (< e (* k0 65536)) 1 k0) idxs (loop [i 0 v []] (if (< i k) (recur (inc i) (conj v i)) v)) rs (vs.core/prog--thread-pmap-chunks--2 (fn [i] (let [w (if (= i 0) w0 (__row-take kb bs)) c (__row-unit fr e i k w)] (if (= c 0) w (do (__row-give w) c)))) idxs) worst (loop ")
 (def rd-tpl-21 "[j 0 b 0] (if (< j k) (let [x (nth rs j)] (recur (inc j) (if (< x 0) (if (= x -1) -1 (if (= b -1) -1 -2)) b))) b))] (if (< worst 0) (do (loop [j 0] (if (< j k) (do (if (< 0 (nth rs j)) (__row-give (nth rs j)) nil) (recur (inc j))) nil)) worst) (let [dst (nth rs 0) mc (loop [j 1] (if (< j k) (let [c (__row-merge dst (nth rs j))] (if (< c 0) c (recur (inc j)))) 0)) out (if (< mc 0) mc (__row-mapc fr dst m0))] (loop [j 0] (if (< j k) (do (__row-give (nth rs j)) (recur (inc j))) nil)) out)))))) (defn __row-run [fr m0] (if (= (vs.core/rt-struct-get fr 2) 0) (let [c (__row-cget fr m0)] (if (if (map? c) true (vs.core/flat-map? c)) c (let [r (__row-try fr m0 12)] (if (number? ")
 (def rd-tpl-22 "r) (if (= r -2) (let [r2 (__row-try fr m0 16)] (if (number? r2) nil r2)) nil) r)))) nil))")
 ;; RACE-NK VSF (box 2026-11-16, race-nk/r7): the flat builder — the merged window as ONE eve EVS1 chunk leaf and an
@@ -6826,7 +6893,10 @@
                                   (let [b (loop [b (unchecked-inc a)]
                                             (if (< b hi)
                                               (let [ha (unchecked-add rec (unchecked-multiply 24 (long (mmap/i32 (unchecked-add ro (bit-shift-left a 2)))))) hb (unchecked-add rec (unchecked-multiply 24 (long (mmap/i32 (unchecked-add ro (bit-shift-left b 2))))))
-                                                    ca (if (>= bi 15) (long (mmap/u8 (unchecked-add ha 15))) (bit-or (long (mmap/u8 (unchecked-add ha bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add ha bi) 1))) 8)))
+                                    ")
+;; the second half of __row-flat's text: one string constant of ~16 KB made the builder's own `core` verb fault
+;; (race-nk LOG 2026-11-17, R9: out of bounds at 0x64656b63); rd-helper-text joins the two, the text unchanged
+(def rd-tpl-vsf2 "                ca (if (>= bi 15) (long (mmap/u8 (unchecked-add ha 15))) (bit-or (long (mmap/u8 (unchecked-add ha bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add ha bi) 1))) 8)))
                                                     cb (if (>= bi 15) (long (mmap/u8 (unchecked-add hb 15))) (bit-or (long (mmap/u8 (unchecked-add hb bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add hb bi) 1))) 8)))]
                                                 (if (= (bit-and (bit-shift-right ca bo) 31) (bit-and (bit-shift-right cb bo) 31)) (recur (unchecked-inc b)) b))
                                               b))]
@@ -6862,13 +6932,15 @@
         wide (> (unchecked-add (unchecked-add vecn (unchecked-add 1 nv)) (unchecked-add (bit-shift-left n 1) (unchecked-add nv 5))) 65528)
         ow (if wide 4 2)
         root (unchecked-add (unchecked-add vecn (unchecked-add 1 nv)) (unchecked-multiply ow n))
-        len (bit-and (unchecked-add (unchecked-add root (unchecked-add (unchecked-add 1 nv) (bit-shift-left ow 1))) 7) -8)
+        tt (unchecked-add root (unchecked-add (unchecked-add 1 nv) (bit-shift-left ow 1)))
+        tkl (if (nil? __row-tk) 0 (long (vs.core/rt-strlen __row-tk)))
+        len (bit-and (unchecked-add (unchecked-add tt (if (nil? __row-tk) 0 (unchecked-add (if (< tkl 128) 11 12) tkl))) 7) -8)
         chunk (vs.core/rt-strleaf len)
         b (long (vs.core/rt-blob-off chunk))]
    (if (= _o n) (do
-    (mmap/i32! b 827545157) (mmap/u8! (unchecked-add b 4) 1) (mmap/u8! (unchecked-add b 5) 0) (mmap/u16! (unchecked-add b 6) (if wide 1 0))
+    (mmap/i32! b 827545157) (mmap/u8! (unchecked-add b 4) 1) (mmap/u8! (unchecked-add b 5) 0) (mmap/u16! (unchecked-add b 6) (bit-or (if wide 1 0) (if (nil? __row-tk) 0 4)))
     (mmap/i32! (unchecked-add b 8) len) (mmap/i32! (unchecked-add b 12) root) (mmap/i32! (unchecked-add b 16) 0)
-    (mmap/i32! (unchecked-add b 20) 0) (mmap/i32! (unchecked-add b 24) 0) (mmap/i32! (unchecked-add b 28) 0)
+    (mmap/i32! (unchecked-add b 20) 0) (mmap/i32! (unchecked-add b 24) 0) (mmap/i32! (unchecked-add b 28) (if (nil? __row-tk) 0 tt))
     (mmap/u8! (unchecked-add b 32) 35)
     (loop [p (unchecked-add b 33) v n] (if (< v 128) (do (mmap/u8! p v) (mmap/u8! (unchecked-inc p) 19) (loop [q (unchecked-add p 2)] (if (< q (unchecked-add b kdata)) (do (mmap/u8! q 0) (recur (unchecked-inc q))) nil))) (do (mmap/u8! p (bit-or (bit-and v 127) 128)) (recur (unchecked-inc p) (unsigned-bit-shift-right v 7)))))
     (loop [j 0 at 0]
@@ -6896,11 +6968,18 @@
     (let [p (loop [p (unchecked-add (unchecked-add b root) 1) v n] (if (< v 128) (do (mmap/u8! p v) (unchecked-inc p)) (do (mmap/u8! p (bit-or (bit-and v 127) 128)) (recur (unchecked-inc p) (unsigned-bit-shift-right v 7)))))]
       (if wide (do (mmap/i32! p 32) (mmap/i32! (unchecked-add p 4) vecn)) (do (mmap/u16! p 32) (mmap/u16! (unchecked-add p 2) vecn)))
       (loop [q (unchecked-add p (bit-shift-left ow 1))] (if (< q (unchecked-add b len)) (do (mmap/u8! q 0) (recur (unchecked-inc q))) nil)))
+    (if (nil? __row-tk) nil
+      (let [t (unchecked-add b tt) kp (unchecked-add t (if (< tkl 128) 2 3))]
+        (mmap/u8! t 1)
+        (if (< tkl 128) (mmap/u8! (unchecked-inc t) tkl) (do (mmap/u8! (unchecked-inc t) (bit-or (bit-and tkl 127) 128)) (mmap/u8! (unchecked-add t 2) (unsigned-bit-shift-right tkl 7))))
+        (mmap/bytes! kp __row-tk)
+        (mmap/i64! (unchecked-add kp tkl) 0)
+        (mmap/u8! (unchecked-add (unchecked-add kp tkl) 8) 0)))
     (vs.core/flat-map chunk order)) nil))))) ")
 (def rd-tpl-vsf-off "(defn __row-flat [w0] nil) ")
 (def rd-fc-on (atom false))
 (defn rd-cat4 [a b c d] (str a b c d))
-(defn rd-helper-text [] (str (if (deref rd-fc-on) rd-tpl-vsf rd-tpl-vsf-off) (rd-cat4 (rd-cat4 (rd-cat4 rd-tpl-0 rd-tpl-1 rd-tpl-2 rd-tpl-3) (rd-cat4 rd-tpl-4 rd-tpl-5 rd-tpl-6 rd-tpl-7) (rd-cat4 rd-tpl-8 rd-tpl-9 rd-tpl-10 rd-tpl-11) (rd-cat4 rd-tpl-12 rd-tpl-13 rd-tpl-14 rd-tpl-15)) (rd-cat4 (rd-cat4 rd-tpl-16 rd-tpl-17 rd-tpl-18 rd-tpl-19) (rd-cat4 rd-tpl-20 rd-tpl-21 rd-tpl-22 "") "" "") "" "")))
+(defn rd-helper-text [] (str (if (deref rd-fc-on) (str rd-tpl-vsf rd-tpl-vsf2) rd-tpl-vsf-off) (rd-cat4 (rd-cat4 (rd-cat4 rd-tpl-0 rd-tpl-1 rd-tpl-2 rd-tpl-3) (rd-cat4 rd-tpl-4 rd-tpl-5 rd-tpl-6 rd-tpl-7) (rd-cat4 rd-tpl-8 rd-tpl-9 rd-tpl-10 rd-tpl-11) (rd-cat4 rd-tpl-12 rd-tpl-13 rd-tpl-14 rd-tpl-15)) (rd-cat4 (rd-cat4 rd-tpl-16 rd-tpl-17 rd-tpl-18 rd-tpl-19) (rd-cat4 rd-tpl-20 rd-tpl-21 rd-tpl-22 "") "" "") "" "")))
 
 (def rd-vars (atom nil))
 (def rd-forms (atom []))
@@ -7119,42 +7198,110 @@
       false)
     false))
 
-;; (OP t (nth s k)) for min/max; (inc (nth s 3)) when OP is "inc" (t is nil then)
-(defn f6-row-slot? [x op t s k cx]
+;; ── RACE-NK FLAT U4b: THE RECORD ROW (race-nk/flat/lanes/U4-deftype-sisters.md §U4b) ──────────────────────────────
+;; The ROW kernel keeps [min sum max count] per key in four slots. The fold's value is that slot vector, or a RECORD of
+;; four fields whose positional factory call (->T a b c d) is the assoc's value: its declared fields, in declaration
+;; order, are the tuple's four columns (the vector's slots 0-3). rt, the row type the plan carries: nil for the vector;
+;; [qname fields ctor] for a record — qname "<ns>/T", fields its declared field names (a vector of strings), ctor "->T".
+;; (->T …) is read as the record's only when ->T is the unit defn expand-deftype-leg writes for a defrecord of this
+;; namespace (its --vs-record/T mark): (defn ->T [f0 f1 f2 f3] (T--vs-new f0 f1 f2 f3)).
+(defn rd-row-type [x cx]
+  (if (if (form-list? x) (= (form-count x) 5) false)
+    (let [hn (f6-row-hn x)]
+      (if (if (nil? hn) false (string-starts-with? hn "->"))
+        (let [tn (substring-from hn 2)
+              ns (form-nth cx 5)
+              parts (if (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-record/" tn))
+                      (f6-row-defn-parts (f6-direct-unit-def (form-nth x 0) cx))
+                      nil)
+              ps (if (nil? parts) nil (form-nth parts 0))
+              body (if (nil? parts) nil (form-nth parts 1))]
+          (if (if (nil? ps) false (if (= (form-count ps) 4) (if (form-list? body) (= (form-count body) 5) false) false))
+            (if (= (f6-row-hn body) (str tn "--vs-new"))
+              (let [fs (loop [i 0 a (reader-accum-new)]
+                         (if (< i 4)
+                           (let [p (form-nth ps i)]
+                             (if (if (reader-symbol? p)
+                                   (if (nil? (reader-symbol-ns p)) (f6-direct-is-sym? (form-nth body (+ i 1)) (reader-symbol-name p)) false)
+                                   false)
+                               (recur (+ i 1) (reader-accum-push a (reader-symbol-name p)))
+                               nil))
+                           a))]
+                (if (nil? fs)
+                  nil
+                  (make-vector (accumulator-3 (str (vs.analyzer-scope/nsc-name ns) "/" tn) (make-vector fs) hn))))
+              nil)
+            nil))
+        nil))
+    nil))
+;; is the form x the bare keyword :f
+(defn rd-row-kw? [x f]
+  (if (reader-keyword? x) (if (= (.-name x) f) (nil? (vs.reader/keyword-ns x)) false) false))
+;; a read of slot k of the row s: (nth s k) of a vector row (rt nil); of a record row, its k-th declared field f read
+;; as (:f s), (.-f s) or (get s :f)
+(defn rd-row-get? [x s k rt cx]
+  (if (nil? rt)
+    (f6-row-nth? x s k cx)
+    (if (form-list? x)
+      (let [f (form-nth (form-nth rt 1) k)
+            n (form-count x)]
+        (cond
+          (= n 2)
+          (if (f6-direct-is-sym? (form-nth x 1) (reader-symbol-name s))
+            (let [h (form-nth x 0)]
+              (if (rd-row-kw? h f)
+                true
+                (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (= (reader-symbol-name h) (str ".-" f)) false) false)))
+            false)
+          (= n 3)
+          (if (f6-row-call? x "get" cx)
+            (if (f6-direct-is-sym? (form-nth x 1) (reader-symbol-name s)) (rd-row-kw? (form-nth x 2) f) false)
+            false)
+          :else false))
+      false)))
+;; is x the row value: the vector [a b c d] (rt nil), or the record's factory call (->T a b c d) · its slot i
+(defn rd-row-val? [x rt]
+  (if (nil? rt)
+    (if (form-vector? x) (= (form-count x) 4) false)
+    (if (if (form-list? x) (= (form-count x) 5) false) (= (f6-row-hn x) (form-nth rt 2)) false)))
+(defn rd-row-slot [x rt i] (form-nth x (if (nil? rt) i (+ i 1))))
+
+;; (OP t (nth s k)) for min/max; (inc (nth s 3)) when OP is "inc" (t is nil then) — the slot read rd-row-get?'s (U4b)
+(defn f6-row-slot? [x op t s k rt cx]
   (if (= op "inc")
     (if (if (form-list? x) (= (form-count x) 2) false)
-      (if (f6-row-call? x "inc" cx) (f6-row-nth? (form-nth x 1) s k cx) false)
+      (if (f6-row-call? x "inc" cx) (rd-row-get? (form-nth x 1) s k rt cx) false)
       false)
     (if (if (form-list? x) (= (form-count x) 3) false)
       (if (f6-row-call? x op cx)
         (if (f6-direct-is-sym? (form-nth x 1) (reader-symbol-name t))
-          (f6-row-nth? (form-nth x 2) s k cx)
+          (rd-row-get? (form-nth x 2) s k rt cx)
           false)
         false)
       false)))
 
 ;; (+ (nth s 1) t) — the sum slot, in the written order
-(defn f6-row-sum? [x s t cx]
+(defn f6-row-sum? [x s t rt cx]
   (if (if (form-list? x) (= (form-count x) 3) false)
     (if (f6-row-call? x "+" cx)
-      (if (f6-row-nth? (form-nth x 1) s 1 cx)
+      (if (rd-row-get? (form-nth x 1) s 1 rt cx)
         (f6-direct-is-sym? (form-nth x 2) (reader-symbol-name t))
         false)
       false)
     false))
 
-;; (assoc! acc nm [slot0 slot1 slot2 slot3]) with the four slot forms
-(defn f6-row-assoc? [x acc nm s t cx]
+;; (assoc! acc nm [slot0 slot1 slot2 slot3]) with the four slot forms — or (->T slot0 … slot3), the record row (U4b)
+(defn f6-row-assoc? [x acc nm s t rt cx]
   (if (if (form-list? x) (= (form-count x) 4) false)
     (if (f6-row-call? x "assoc!" cx)
       (if (f6-direct-is-sym? (form-nth x 1) (reader-symbol-name acc))
         (if (f6-direct-is-sym? (form-nth x 2) (reader-symbol-name nm))
           (let [vv (form-nth x 3)]
-            (if (if (form-vector? vv) (= (form-count vv) 4) false)
-              (if (f6-row-slot? (form-nth vv 0) "min" t s 0 cx)
-                (if (f6-row-sum? (form-nth vv 1) s t cx)
-                  (if (f6-row-slot? (form-nth vv 2) "max" t s 2 cx)
-                    (f6-row-slot? (form-nth vv 3) "inc" nil s 3 cx)
+            (if (rd-row-val? vv rt)
+              (if (f6-row-slot? (rd-row-slot vv rt 0) "min" t s 0 rt cx)
+                (if (f6-row-sum? (rd-row-slot vv rt 1) s t rt cx)
+                  (if (f6-row-slot? (rd-row-slot vv rt 2) "max" t s 2 rt cx)
+                    (f6-row-slot? (rd-row-slot vv rt 3) "inc" nil s 3 rt cx)
                     false)
                   false)
                 false)
@@ -7164,18 +7311,18 @@
       false)
     false))
 
-;; (assoc! acc nm [t t t 1])
-(defn f6-row-seed? [x acc nm t cx]
+;; (assoc! acc nm [t t t 1]) — or (->T t t t 1) (U4b)
+(defn f6-row-seed? [x acc nm t rt cx]
   (if (if (form-list? x) (= (form-count x) 4) false)
     (if (f6-row-call? x "assoc!" cx)
       (if (f6-direct-is-sym? (form-nth x 1) (reader-symbol-name acc))
         (if (f6-direct-is-sym? (form-nth x 2) (reader-symbol-name nm))
           (let [vv (form-nth x 3)]
-            (if (if (form-vector? vv) (= (form-count vv) 4) false)
-              (if (f6-direct-is-sym? (form-nth vv 0) (reader-symbol-name t))
-                (if (f6-direct-is-sym? (form-nth vv 1) (reader-symbol-name t))
-                  (if (f6-direct-is-sym? (form-nth vv 2) (reader-symbol-name t))
-                    (f6-row-num? (form-nth vv 3) 1)
+            (if (rd-row-val? vv rt)
+              (if (f6-direct-is-sym? (rd-row-slot vv rt 0) (reader-symbol-name t))
+                (if (f6-direct-is-sym? (rd-row-slot vv rt 1) (reader-symbol-name t))
+                  (if (f6-direct-is-sym? (rd-row-slot vv rt 2) (reader-symbol-name t))
+                    (f6-row-num? (rd-row-slot vv rt 3) 1)
                     false)
                   false)
                 false)
@@ -7184,6 +7331,13 @@
         false)
       false)
     false))
+;; the row type STEP's seed writes: its miss branch (assoc! acc nm V), V read by rd-row-type (nil: no record — STEP is
+;; then judged as the vector shape)
+(defn rd-step-rt [form cx]
+  (let [parts (f6-row-defn-parts form)
+        body (if (nil? parts) nil (form-nth parts 1))
+        miss (if (if (form-list? body) (= (form-count body) 4) false) (form-nth body 3) nil)]
+    (if (if (form-list? miss) (= (form-count miss) 4) false) (rd-row-type (form-nth miss 3) cx) nil)))
 
 ;; are the symbols a b c three different names
 (defn rd-distinct3? [a b c]
@@ -7196,7 +7350,8 @@
 ;; STEP's def accumulates [min sum max count] over slots 0 1 2 3, seed [t t t 1]:
 ;; (defn STEP [acc [nm t]] (if-let [s (get acc nm)] (assoc! acc nm [(min t (nth s 0)) (+ (nth s 1) t) (max t (nth s 2))
 ;; (inc (nth s 3))]) (assoc! acc nm [t t t 1])))
-(defn f6-row-step? [form cx]
+;; RACE-NK FLAT U4b: rt the row type (rd-step-rt): the assoc's and the seed's values are the record's factory calls
+(defn f6-row-step? [form cx rt]
   (let [parts (f6-row-defn-parts form)]
     (if (nil? parts)
       false
@@ -7222,8 +7377,8 @@
                                 (if (f6-row-call? g "get" cx)
                                   (if (f6-direct-is-sym? (form-nth g 1) (reader-symbol-name acc))
                                     (if (f6-direct-is-sym? (form-nth g 2) (reader-symbol-name nm))
-                                      (if (f6-row-assoc? hit acc nm s t cx)
-                                        (f6-row-seed? miss acc nm t cx)
+                                      (if (f6-row-assoc? hit acc nm s t rt cx)
+                                        (f6-row-seed? miss acc nm t rt cx)
                                         false)
                                       false)
                                     false)
@@ -7251,19 +7406,20 @@
 
 ;; ── the merge shape: RF is the slot-wise merge of STEP's own aggregate ──
 ;; (OP (nth A I) (nth B I)), either operand order (min, max and + of two longs read the same either way)
-(defn rd-nth-pair? [x op ab i cx]
+;; (a record row's: its field reads, rd-row-get? — RACE-NK FLAT U4b)
+(defn rd-nth-pair? [x op ab i rt cx]
   (if (if (form-list? x) (= (form-count x) 3) false)
     (if (f6-row-call? x op cx)
       (let [a (form-nth ab 0)
             b (form-nth ab 1)]
-        (if (if (f6-row-nth? (form-nth x 1) a i cx) (f6-row-nth? (form-nth x 2) b i cx) false)
+        (if (if (rd-row-get? (form-nth x 1) a i rt cx) (rd-row-get? (form-nth x 2) b i rt cx) false)
           true
-          (if (f6-row-nth? (form-nth x 1) b i cx) (f6-row-nth? (form-nth x 2) a i cx) false)))
+          (if (rd-row-get? (form-nth x 1) b i rt cx) (rd-row-get? (form-nth x 2) a i rt cx) false)))
       false)
     false))
 
 ;; (assoc M K V): V the symbol v when vec? is false, else [(min …0) (+ …1) (max …2) (+ …3)] over the pair ab
-(defn rd-merge-assoc? [x mk v ab cx]
+(defn rd-merge-assoc? [x mk v ab rt cx]
   (if (if (form-list? x) (= (form-count x) 4) false)
     (if (f6-row-call? x "assoc" cx)
       (if (f6-direct-is-sym? (form-nth x 1) (reader-symbol-name (form-nth mk 0)))
@@ -7271,11 +7427,11 @@
           (let [vv (form-nth x 3)]
             (if (nil? ab)
               (f6-direct-is-sym? vv (reader-symbol-name v))
-              (if (if (form-vector? vv) (= (form-count vv) 4) false)
-                (if (rd-nth-pair? (form-nth vv 0) "min" ab 0 cx)
-                  (if (rd-nth-pair? (form-nth vv 1) "+" ab 1 cx)
-                    (if (rd-nth-pair? (form-nth vv 2) "max" ab 2 cx)
-                      (rd-nth-pair? (form-nth vv 3) "+" ab 3 cx)
+              (if (rd-row-val? vv rt)
+                (if (rd-nth-pair? (rd-row-slot vv rt 0) "min" ab 0 rt cx)
+                  (if (rd-nth-pair? (rd-row-slot vv rt 1) "+" ab 1 rt cx)
+                    (if (rd-nth-pair? (rd-row-slot vv rt 2) "max" ab 2 rt cx)
+                      (rd-nth-pair? (rd-row-slot vv rt 3) "+" ab 3 rt cx)
                       false)
                     false)
                   false)
@@ -7286,7 +7442,7 @@
     false))
 
 ;; (fn [m k s2] (if-let [s1 (get m k)] (assoc m k [min + max +]) (assoc m k s2)))
-(defn rd-merge-fn? [f cx]
+(defn rd-merge-fn? [f rt cx]
   (if (if (form-list? f) (= (form-count f) 3) false)
     (if (= (f6-row-hn f) "fn")
       (let [ps (form-nth f 1)
@@ -7310,8 +7466,8 @@
                               (if (f6-direct-is-sym? (form-nth g 1) (reader-symbol-name m))
                                 (if (f6-direct-is-sym? (form-nth g 2) (reader-symbol-name k))
                                   (let [mk (make-vector (accumulator-2 m k))]
-                                    (if (rd-merge-assoc? (form-nth body 2) mk s2 (make-vector (accumulator-2 s1 s2)) cx)
-                                      (rd-merge-assoc? (form-nth body 3) mk s2 nil cx)
+                                    (if (rd-merge-assoc? (form-nth body 2) mk s2 (make-vector (accumulator-2 s1 s2)) rt cx)
+                                      (rd-merge-assoc? (form-nth body 3) mk s2 nil rt cx)
                                       false))
                                   false)
                                 false)
@@ -7326,8 +7482,8 @@
       false)
     false))
 
-;; RF's def is (defn RF [m1 m2] (reduce-kv (fn [m k s2] …) m1 m2))
-(defn rd-merge? [form cx]
+;; RF's def is (defn RF [m1 m2] (reduce-kv (fn [m k s2] …) m1 m2)) — rt STEP's row type (RACE-NK FLAT U4b)
+(defn rd-merge? [form rt cx]
   (let [parts (f6-row-defn-parts form)]
     (if (nil? parts)
       false
@@ -7342,7 +7498,7 @@
                 (if (f6-row-call? body "reduce-kv" cx)
                   (if (f6-direct-is-sym? (form-nth body 2) (reader-symbol-name m1))
                     (if (f6-direct-is-sym? (form-nth body 3) (reader-symbol-name m2))
-                      (rd-merge-fn? (form-nth body 1) cx)
+                      (rd-merge-fn? (form-nth body 1) rt cx)
                       false)
                     false)
                   false)
@@ -7404,7 +7560,9 @@
     (if (rd-ok4? ns "__row-give" "__row-scan" "__row-align" "__row-tail")
       (if (rd-ok4? ns "__row-last-nl" "__row-unit" "__row-merge" "__row-map")
         (if (rd-ok4? ns "__row-try" "__row-run" "n__f6" "s__f6")
-          (rd-ok4? ns "__row-dbop" "__row-cget" "__row-mapc" "__row-flat")
+          (if (rd-ok4? ns "__row-dbop" "__row-cget" "__row-mapc" "__row-flat")
+            (rd-ok4? ns "__row-tk" "__row-mk" "__row-pool" "__row-map")   ;; RACE-NK FLAT U4b: the prelude's two (rd-row-prelude)
+            false)
           false)
         false)
       false)
@@ -7537,7 +7695,10 @@
     (if (nil? v) (make-vector (reader-accum-new)) v)))
 
 ;; [name kind ns-name] joins the record (an entry of the same name and namespace is replaced)
-(defn rd-record! [nm kind nsn]
+;; RACE-NK FLAT U4b: rd-record-e! takes the entry whole — a flat def's is [name "flat" ns-name rt], rt its row type
+(declare rd-record-e!)
+(defn rd-record! [nm kind nsn] (rd-record-e! nm nsn (make-vector (accumulator-3 nm kind nsn))))
+(defn rd-record-e! [nm nsn entry]
   (let [old (rd-vars-vec)
         n (form-count old)]
     (reset! rd-vars
@@ -7549,7 +7710,7 @@
                       (recur (+ i 1)
                              (if (if (= (form-nth e 0) nm) (= (form-nth e 2) nsn) false) a (reader-accum-push a e))))
                     a))
-                (make-vector (accumulator-3 nm kind nsn)))))
+                entry)))
     nil))
 
 ;; (alter-var-root (var NS/NM) (fn [x] <the string a deferred text stands for · the lines a file-range stands for · x>))
@@ -7656,6 +7817,16 @@
     false))
 
 ;; the plan's second half: the five defs and their shapes; [site rf cfn step parse tenths], else nil
+;; RACE-NK FLAT U4b: the C-9 vars of a plan — the record's factory (->T) joins them for a record row, so the fast path
+;; is taken only while ->T holds the fn the site was planned over (rd-idents), and a meaning shift after it refuses
+(defn rd-row-vars [acc rt]
+  (make-vector (if (nil? rt) acc (reader-accum-push acc (f6-direct-sym (form-nth rt 2))))))
+(defn rd-row-trace! [rt]
+  (if (nil? rt)
+    nil
+    (rd-trace! (str "U4b: the fold's value is the record " (form-nth rt 0) " (" (form-count (form-nth rt 1))
+                    " fields, the tuple's columns in declaration order; factory " (form-nth rt 2) ")"))))
+;; the chunk plan: [site rf cfn step parse tenths rt] (rt the row type, RACE-NK FLAT U4b)
 (defn rd-site-plan2 [cx site rf cfn]
   (let [rfd (f6-direct-unit-def rf cx)
         cfd (f6-direct-unit-def cfn cx)]
@@ -7667,7 +7838,8 @@
           (let [step (form-nth sp 0)
                 parse (form-nth sp 1)
                 sd (f6-direct-unit-def step cx)
-                pd (f6-direct-unit-def parse cx)]
+                pd (f6-direct-unit-def parse cx)
+                rt (rd-step-rt sd cx)]   ;; RACE-NK FLAT U4b: the fold's row type (nil: the slot vector)
             (if (if (nil? sd) true (nil? pd))
               (do (rd-trace! "site: STEP or PARSE is no plain def of this unit") nil)
               (let [tenths (f6-row-parse? pd cx)]
@@ -7677,13 +7849,14 @@
                     (cond
                       (nil? td) (do (rd-trace! "site: TENTHS is no plain def of this unit") nil)
                       (not (f6-row-tenths? td cx)) (do (rd-trace! "site: TENTHS's shape is refused") nil)
-                      (not (f6-row-step? sd cx)) (do (rd-trace! "site: STEP's shape is refused") nil)
-                      (not (rd-merge? rfd cx)) (do (rd-trace! "site: the reducing fn is not STEP's slot-wise merge") nil)
+                      (not (f6-row-step? sd cx rt)) (do (rd-trace! "site: STEP's shape is refused") nil)
+                      (not (rd-merge? rfd rt cx)) (do (rd-trace! "site: the reducing fn is not STEP's slot-wise merge") nil)
                       (not (rd-names-free? (form-nth cx 5))) (do (rd-trace! "site: a helper name is taken") nil)
                       (not (rd-core-ok? (form-nth cx 5))) (do (rd-trace! "site: a core name the emission spells is shadowed") nil)
-                      (not (f6-row-no-shift? (make-vector (accumulator-5 rf cfn step parse tenths)) cx))
-                      (do (rd-trace! "site: a meaning shift follows one of the five defs") nil)
-                      :else (make-vector (accumulator-6 site rf cfn step parse tenths)))))))))))))
+                      (not (f6-row-no-shift? (rd-row-vars (accumulator-5 rf cfn step parse tenths) rt) cx))
+                      (do (rd-trace! "site: a meaning shift follows one of the five defs (or the record's factory)") nil)
+                      :else (do (rd-row-trace! rt)
+                                (make-vector (accumulator-7 site rf cfn step parse tenths rt))))))))))))))
 
 ;; the row site plan of a root form over the deferred lines var named lnm, else nil
 ;; PAIR13-ROWF1 (box 2026-11-16): THE F1 CONSUMER. x as F1 judges it — a (reduce RF I (pmap CFN C)) read as (reduce RF I (map CFN C)):
@@ -7715,9 +7888,11 @@
     (if (f6-direct-head? i "transient" cx) (if (form-map? (form-nth i 1)) (= (form-count (form-nth i 1)) 0) false) false)
     false))
 ;; the per-row plan: ["row" init step parse tenths src empty-map], else nil (each refusal traced)
+;; (RACE-NK FLAT U4b: the plan's eighth element is STEP's row type, rd-step-rt)
 (defn rd-site-plan-row [cx init step parse src m0]
   (let [sd (f6-direct-unit-def step cx)
-        pd (f6-direct-unit-def parse cx)]
+        pd (f6-direct-unit-def parse cx)
+        rt (rd-step-rt sd cx)]
     (if (if (nil? sd) true (nil? pd))
       (do (rd-trace! "ROW-OFF site: STEP or PARSE is no plain def of this unit") nil)
       (let [tenths (f6-row-parse? pd cx)
@@ -7726,12 +7901,13 @@
           (nil? tenths) (do (rd-trace! "ROW-OFF site: PARSE's shape is refused") nil)
           (nil? td) (do (rd-trace! "ROW-OFF site: TENTHS is no plain def of this unit") nil)
           (not (f6-row-tenths? td cx)) (do (rd-trace! "ROW-OFF site: TENTHS's shape is refused") nil)
-          (not (f6-row-step? sd cx)) (do (rd-trace! "ROW-OFF site: STEP's shape is refused") nil)
+          (not (f6-row-step? sd cx rt)) (do (rd-trace! "ROW-OFF site: STEP's shape is refused") nil)
           (not (rd-names-free? (form-nth cx 5))) (do (rd-trace! "ROW-OFF site: a helper name is taken") nil)
           (not (rd-core-ok? (form-nth cx 5))) (do (rd-trace! "ROW-OFF site: a core name the emission spells is shadowed") nil)
-          (not (f6-row-no-shift? (make-vector (accumulator-3 step parse tenths)) cx))
-          (do (rd-trace! "ROW-OFF site: a meaning shift follows one of the three defs") nil)
-          :else (make-vector (accumulator-7 "row" init step parse tenths src m0)))))))
+          (not (f6-row-no-shift? (rd-row-vars (accumulator-3 step parse tenths) rt) cx))
+          (do (rd-trace! "ROW-OFF site: a meaning shift follows one of the three defs (or the record's factory)") nil)
+          :else (do (rd-row-trace! rt)
+                    (make-vector (reader-accum-push (accumulator-7 "row" init step parse tenths src m0) rt))))))))
 ;; F1's per-row fold st over the lines named srcname (wrapped: closed by a persistent! around it) as [STEP PARSE
 ;; empty-map], else nil with the reason traced. ROW's kernel is ONE per-row step over the file's lines: one map step
 ;; of a named PARSE, STEP a named [acc row] fn on a (transient {}), the transient closed by persistent!
@@ -7820,8 +7996,16 @@
         (recur (- i 1) (if (nil? acc) t (f6-direct-l4 (f6-direct-sym "if") t acc false)))))))
 
 ;; the helper defns, read from their text by the compiler's own reader
-(defn rd-helper-forms []
-  (vs.reader/read-string-all (rd-helper-text) nil))
+;; RACE-NK FLAT U4b: after two defs of the site's row type rt (rd-row-type) — __row-tk, the record's type key "<ns>/T"
+;; (nil for the slot vector), which __row-flat writes into the chunk's type table (eve FORMAT-V1 §6) and core reads the
+;; rows by; and __row-mk, the row's builder from its four slots, which __row-map's HAMT path calls: the record's
+;; positional factory ->T, or a fn making the slot vector
+(defn rd-row-prelude [rt]
+  (if (nil? rt)
+    "(def __row-tk nil) (def __row-mk (fn [a b c d] [a b c d])) "
+    (str "(def __row-tk \"" (form-nth rt 0) "\") (def __row-mk " (form-nth rt 2) ") ")))
+(defn rd-helper-forms [rt]
+  (vs.reader/read-string-all (str (rd-row-prelude rt) (rd-helper-text)) nil))
 
 ;; RACE-NK-R3 (box 2026-11-16): the helpers are bound as LOCALS of the site's def, not interned as vars — a def interns
 ;; through the namespace db (MEASURED, R2 v500k 4w: 16 helper defs inside the fold window, min fold 18 ms; bound by one
@@ -7849,7 +8033,8 @@
 ;; <the init as written>)] (if (file-range? s) (if <idents> (let [m (__row-run s {})] (if (nil? m) (fb) m)) (fb)) (fb)))))
 (declare rd-site-form-chunk)
 (defn rd-site-form-row [form plan ns lnm]
-  (let [vars (make-vector (accumulator-3 (form-nth plan 2) (form-nth plan 3) (form-nth plan 4)))
+  (let [rt (form-nth plan 7)   ;; RACE-NK FLAT U4b: the row type; its factory joins the C-9 vars (rd-row-vars)
+        vars (rd-row-vars (accumulator-3 (form-nth plan 2) (form-nth plan 3) (form-nth plan 4)) rt)
         s (f6-direct-sym "s__f6")
         fb (f6-direct-sym "fb__row")
         m (f6-direct-sym "m__row")
@@ -7867,20 +8052,22 @@
                            fbcall)
         fbfn (f6-direct-l4 (f6-direct-sym "fn") (make-vector (reader-accum-new)) (rd-force-form lnm (vs.analyzer-scope/nsc-name ns)) (form-nth plan 1))
         newinit (f6-direct-l3 let-sym (make-vector (accumulator-4 s (form-nth plan 5) fb fbfn)) body)
-        hs (rd-helper-forms)
+        hs (rd-helper-forms rt)
         nh (form-count hs)
         caps (loop [i 0 a (reader-accum-push (reader-accum-new) (f6-direct-sym "do"))]
-               (if (< i 3) (recur (+ i 1) (reader-accum-push a (vs.macros/f6-cap-defn (form-nth vars i)))) a))
+               (if (< i (form-count vars)) (recur (+ i 1) (reader-accum-push a (vs.macros/f6-cap-defn (form-nth vars i)))) a))
         all (loop [i 0 a caps] (if (< i nh) (recur (+ i 1) (if (rd-helper-kept? (form-nth hs i)) (reader-accum-push a (form-nth hs i)) a)) a))]
     (rd-trace! (str "site: " (reader-symbol-name (form-nth form 1)) " takes the streamed row fold over " lnm " (per-row, " nh " helper forms, bound as locals)"))
     (make-list (reader-accum-push all (make-list (accumulator-3 (form-nth form 0) (form-nth form 1) (rd-helper-let hs newinit)))))))
 
+;; the per-row plan has eight elements, the chunk plan seven (each ends in its row type since RACE-NK FLAT U4b)
 (defn rd-site-form [form plan ns lnm]
-  (if (= (form-count plan) 7) (rd-site-form-row form plan ns lnm) (rd-site-form-chunk form plan ns lnm)))
+  (if (= (form-count plan) 8) (rd-site-form-row form plan ns lnm) (rd-site-form-chunk form plan ns lnm)))
 
 (defn rd-site-form-chunk [form plan ns lnm]
   (let [site (form-nth plan 0)
-        vars (make-vector (accumulator-5 (form-nth plan 1) (form-nth plan 2) (form-nth plan 3) (form-nth plan 4) (form-nth plan 5)))
+        rt (form-nth plan 6)   ;; RACE-NK FLAT U4b: the row type; its factory joins the C-9 vars (rd-row-vars)
+        vars (rd-row-vars (accumulator-5 (form-nth plan 1) (form-nth plan 2) (form-nth plan 3) (form-nth plan 4) (form-nth plan 5)) rt)
         input (form-nth (form-nth site 3) 2)
         n (f6-direct-sym "n__f6")
         s (f6-direct-sym "s__f6")
@@ -7911,10 +8098,10 @@
         newinit (f6-direct-l3 let-sym
                               (make-vector (accumulator-6 n (form-nth input 1) s (form-nth input 2) fb fbfn))
                               body)
-        hs (rd-helper-forms)
+        hs (rd-helper-forms rt)
         nh (form-count hs)
         caps (loop [i 0 a (reader-accum-push (reader-accum-new) (f6-direct-sym "do"))]
-               (if (< i 5)
+               (if (< i (form-count vars))
                  (recur (+ i 1) (reader-accum-push a (vs.macros/f6-cap-defn (form-nth vars i))))
                  a))
         all (loop [i 0 a caps]
@@ -8065,7 +8252,7 @@
         on (not (rd-earlier-reads? nm))]
     (reset! rd-fc-on on)
     (if on
-      (do (rd-record! nm "flat" nsn)
+      (do (rd-record-e! nm nsn (make-vector (accumulator-4 nm "flat" nsn (form-nth plan (- (form-count plan) 1)))))   ;; U4b: its rt
           (rd-trace! (str "VSF: " nm " is a flat def (the ROW site answers a flat map; its readers are cursor sites or force it)")))
       nil)))
 (defn rd-fc-qh [x ns]
@@ -8143,16 +8330,55 @@
   (if (__vs-isNumberForm x)
     (let [s (str x)] (loop [j 0] (if (< j 64) (if (= s (str j)) j (recur (+ j 1))) -1)))
     -1))
-;; x with every (nth V J) read as the row's load (d__fc, nc__fc, i__fc, g__fc are the cursor's)
+;; RACE-NK FLAT U4b: the row type of the flat def whose sites are being read (rd-fc-aware sets it from the def's entry
+;; before each rewrite; nil for the slot vector). A record row's field read — (:f V), (.-f V) or (get V :f), f one of
+;; its declared fields — is the row's load at f's column, as (nth V J) is a vector row's; (nth V J) of a record row is
+;; left as written (a record answers no nth). The load is guarded by nt__fc, the tuple width when the flat map's rows
+;; are of this type (geometry slot 8, the chunk type table's key) and 0 otherwise (rd-fc-geo): the field read as
+;; written over the row then.
+(def rd-fc-rt (atom nil))
+;; the declared field the field read x of the row named vnm reads, as its column under the record row type rt; -1
+(defn rd-fc-fcol [x vnm rt ns]
+  (let [n (form-count x)
+        h (form-nth x 0)
+        fs (form-nth rt 1)
+        f (cond
+            (= n 2)
+            (if (f6-direct-is-sym? (form-nth x 1) vnm)
+              (if (reader-keyword? h)
+                (if (nil? (vs.reader/keyword-ns h)) (.-name h) nil)
+                (if (reader-symbol? h)
+                  (if (nil? (reader-symbol-ns h))
+                    (let [hn (reader-symbol-name h)] (if (string-starts-with? hn ".-") (substring-from hn 2) nil))
+                    nil)
+                  nil))
+              nil)
+            (= n 3)
+            (if (= (rd-fc-qh x ns) "clojure.core/get")
+              (if (f6-direct-is-sym? (form-nth x 1) vnm)
+                (let [k (form-nth x 2)] (if (reader-keyword? k) (if (nil? (vs.reader/keyword-ns k)) (.-name k) nil) nil))
+                nil)
+              nil)
+            :else nil)]
+    (if (nil? f)
+      -1
+      (loop [j 0] (if (< j (form-count fs)) (if (= (form-nth fs j) f) j (recur (+ j 1))) -1)))))
+;; x with every (nth V J) read as the row's load (d__fc, nc__fc, i__fc, g__fc are the cursor's) — or, of a record row,
+;; every field read (rd-fc-fcol; nt__fc its guard)
 (defn rd-fc-loads [x vnm ns]
   (cond
     (form-list? x)
     (if (= (form-count x) 0)
       x
-      (if (if (= (form-count x) 3) (if (= (rd-fc-qh x ns) "clojure.core/nth") (if (f6-direct-is-sym? (form-nth x 1) vnm) (<= 0 (rd-fc-jlit (form-nth x 2))) false) false) false)
-        (let [j (rd-fc-jlit (form-nth x 2))]
-          (rd-fc-read (str "(if (< " j " nc__fc) (mmap/i64 (unchecked-add d__fc " (* 8 j) ")) (nth (vs.core/flat-map-row-g i__fc g__fc) " j "))")))
-        (if (= (rd-fc-qh x ns) "clojure.core/quote") x (rd-fc-map-kids x (fn [k] (rd-fc-loads k vnm ns))))))
+      (let [rt (deref rd-fc-rt)
+            fj (if (nil? rt) -1 (rd-fc-fcol x vnm rt ns))]
+        (if (< -1 fj)
+          (rd-fc-read (str "(if (< " fj " nt__fc) (mmap/i64 (unchecked-add d__fc " (* 8 fj) ")) (:" (form-nth (form-nth rt 1) fj)
+                           " (vs.core/flat-map-row-g i__fc g__fc)))"))
+          (if (if (nil? rt) (if (= (form-count x) 3) (if (= (rd-fc-qh x ns) "clojure.core/nth") (if (f6-direct-is-sym? (form-nth x 1) vnm) (<= 0 (rd-fc-jlit (form-nth x 2))) false) false) false) false)
+            (let [j (rd-fc-jlit (form-nth x 2))]
+              (rd-fc-read (str "(if (< " j " nc__fc) (mmap/i64 (unchecked-add d__fc " (* 8 j) ")) (nth (vs.core/flat-map-row-g i__fc g__fc) " j "))")))
+            (if (= (rd-fc-qh x ns) "clojure.core/quote") x (rd-fc-map-kids x (fn [k] (rd-fc-loads k vnm ns))))))))
     (form-vector? x) (rd-fc-map-kids x (fn [k] (rd-fc-loads k vnm ns)))
     :else x))
 ;; [V-binding-form body'] for row name v over body: the loads in, and v bound to the row vector while body' still reads it
@@ -8168,12 +8394,19 @@
       (= q "clojure.core/=") (= q "clojure.core/<") (= q "clojure.core/>") (= q "clojure.core/<=")
       (= q "clojure.core/>=") (= q "clojure.core/not") (= q "clojure.core/zero?") (= q "clojure.core/pos?")
       (= q "clojure.core/neg?") (= q "clojure.core/identity") (= q "clojure.core/abs") (= q "clojure.core/long")))
+;; (RACE-NK FLAT U4b: and a field read — (:k x), (:k x nf), (.-f x) — whose arguments are pure)
 (defn rd-fc-pure? [x ns]
   (cond
     (form-list? x)
     (if (= (form-count x) 0)
       false
-      (let [q (rd-fc-qh x ns)]
+      (let [h (form-nth x 0)
+            n (form-count x)
+            q (if (if (reader-keyword? h) (if (< 1 n) (< n 4) false) false)
+                "clojure.core/get"
+                (if (if (= n 2) (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (string-starts-with? (reader-symbol-name h) ".-") false) false) false)
+                  "clojure.core/get"
+                  (rd-fc-qh x ns)))]
         (if (nil? q)
           false
           (if (rd-fc-pure-head? q)
@@ -8185,13 +8418,19 @@
 ;; the templates: the cursor's geometry (one vs.core/flat-map-geom a site), then each site's loop
 (def rd-fc-tpl-geo "g__fc (vs.core/flat-map-geom c__fc) b__fc (long (nth g__fc 0)) n__fc (long (nth g__fc 1)) ko__fc (long (nth g__fc 2)) kb__fc (long (nth g__fc 3)) vo__fc (long (nth g__fc 4)) ow__fc (long (nth g__fc 5)) ob__fc (long (nth g__fc 6)) nc__fc (long (nth g__fc 7))")
 (def rd-fc-tpl-row "i__fc (long (mmap/i32 (unchecked-add ob__fc (bit-shift-left j__fc 2)))) d__fc (unchecked-add (unchecked-add b__fc (long (if (= ow__fc 4) (mmap/i32 (unchecked-add vo__fc (bit-shift-left i__fc 2))) (mmap/u16 (unchecked-add vo__fc (bit-shift-left i__fc 1)))))) 8)")
+;; RACE-NK FLAT U4b: the geometry a site binds — a record row's adds nt__fc, the guard of its field loads (rd-fc-loads)
+(defn rd-fc-geo []
+  (let [rt (deref rd-fc-rt)]
+    (if (nil? rt)
+      rd-fc-tpl-geo
+      (str rd-fc-tpl-geo " nt__fc (if (= (nth g__fc 8) \"" (form-nth rt 0) "\") nc__fc 0)"))))
 (defn rd-fc-tpl-mapv []
-  (str "(let [c__fc M__fc] (if (vs.core/flat-map? c__fc) (let [" rd-fc-tpl-geo "] (loop [j__fc 0 out__fc (transient [])] "
+  (str "(let [c__fc M__fc] (if (vs.core/flat-map? c__fc) (let [" (rd-fc-geo) "] (loop [j__fc 0 out__fc (transient [])] "
        "(if (< j__fc n__fc) (let [" rd-fc-tpl-row " a__fc (long (mmap/i32 (unchecked-add ko__fc (bit-shift-left i__fc 2)))) "
        "K__fc (mmap/bytes (unchecked-add kb__fc a__fc) (unchecked-subtract (long (mmap/i32 (unchecked-add ko__fc (bit-shift-left (unchecked-inc i__fc) 2)))) a__fc)) "
        "V__fc ROW__fc] (recur (unchecked-inc j__fc) (conj! out__fc BODY__fc))) (persistent! out__fc)))) (mapv F__fc c__fc)))"))
 (defn rd-fc-tpl-reduce []
-  (str "(let [f__fc F__fc init__fc INIT__fc c__fc M__fc] (if (vs.core/flat-map? c__fc) (let [" rd-fc-tpl-geo "] "
+  (str "(let [f__fc F__fc init__fc INIT__fc c__fc M__fc] (if (vs.core/flat-map? c__fc) (let [" (rd-fc-geo) "] "
        "(loop [j__fc 0 acc__fc init__fc] (if (< j__fc n__fc) (let [" rd-fc-tpl-row " V__fc ROW__fc r__fc (f__fc acc__fc X__fc)] "
        "(if (reduced? r__fc) (deref r__fc) (recur (unchecked-inc j__fc) r__fc))) acc__fc))) (reduce f__fc init__fc COLL__fc)))"))
 (def rd-fc-tpl-count "(let [c__fc M__fc] (if (vs.core/flat-map? c__fc) (vs.core/flat-map-count c__fc) (count c__fc)))")
@@ -8310,7 +8549,8 @@
         (if (< i nv)
           (let [e (form-nth vars i)]
             (if (= (form-nth e 1) "flat")
-              (let [r (rd-fc-rewrite f ns (form-nth e 0))]
+              (let [r (do (reset! rd-fc-rt (if (< 3 (form-count e)) (form-nth e 3) nil))   ;; RACE-NK FLAT U4b: its row type
+                          (rd-fc-rewrite f ns (form-nth e 0)))]
                 (if (nil? r)
                   (recur (+ i 1) f ix)
                   (do (rd-trace! (str "VSF: " (form-nth e 0) " read by cursor sites, no force"))
@@ -12706,7 +12946,14 @@
       (cond
         impl
           (str "reserved name: " nm " is a runtime internal (it implements " impl "); choose another name")
-        (and (special-form-name? nm) (not (string-starts-with? nsn "java.")))
+        ;; Clojure's true special forms (head-never-shadowed?: def if do let* fn* …) are no Vars, so a namespace may define
+        ;; their names — (defmacro if …), (def do 1) — and the special form still wins at a call (Compiler.java's
+        ;; specials are looked up before any Var); a macro-like special keeps the exclusion rule (special-name-excluded?),
+        ;; as Clojure refuses `(def let 1)` where clojure.core/let is referred. MEASURED before (the macro lane U5, image
+        ;; 013a4daf): sem/spec1's (defmacro if [& _] :never) stopped the compile, "reserved name: if is a special form";
+        ;; the same macro in a java.* namespace, which this rule already left free, compiled and answered :special at a
+        ;; top-level call and inside a defn, Clojure's answer
+        (and (special-form-name? nm) (not (head-never-shadowed? nm)) (not (string-starts-with? nsn "java.")))
           (str "reserved name: " nm " is a special form; choose another name")
         (or (string-starts-with? nm "vs--") (string-starts-with? nm "__vs"))
           (str "reserved name: " nm " is a runtime internal (the vs-- and __vs prefixes are the runtime's); choose another name")
@@ -13142,6 +13389,30 @@
   (and (reader-symbol? head) (nil? (reader-symbol-ns head)) (= (reader-symbol-name head) "import")
        (nil? (scope-local scope "import")) (not (vs.analyzer-scope/nsc-defs-has? ns "import"))))
 
+;; (definterface Name sig …) — a bare `definterface` no local, def or refer of this ns names, Name a bare symbol. Clojure's
+;; expansion is (let [] (gen-interface :name <ns, munged>.Name :methods […]) (import <ns, munged>.Name)): the interface's
+;; class, imported into the namespace. One value model generates no interface; what the form leaves is that import, so
+;; the namespace's Name names the class <ns>.Name, and a deftype / reify block of it is a JAVA block (JAVA METHOD BLOCKS):
+;; its methods register with vs.interop, (.m x …) of an instance dispatches to them and (instance? Name x) answers by
+;; them. The value is nil, as import's is here (Clojure's is the class). MEASURED before (the macro lane U3, image
+;; b3a0f9db): eve.flat.chunk's (definterface IBuf …) — the :clj arm, the one a ValueScript read takes — stopped its
+;; deftype Buf, "Unable to resolve symbol: IBuf in this context"; sem/di1 is the cut (JVM: SEM 17 true false)
+(defn java-definterface-form? [head form scope ns]
+  (and (reader-symbol? head) (nil? (reader-symbol-ns head)) (= (reader-symbol-name head) "definterface")
+       (> (form-count form) 1) (reader-symbol? (form-nth form 1)) (nil? (reader-symbol-ns (form-nth form 1)))
+       (nil? (scope-local scope "definterface")) (not (vs.analyzer-scope/nsc-defs-has? ns "definterface"))
+       (nil? (vs.analyzer-scope/nsc-resolve ns "definterface"))))
+(defn dashes-to-underscores [s]                   ;; Clojure's namespace-munge of a namespace name
+  (let [n (string-length s)]
+    (loop [i 0 out ""]
+      (if (< i n)
+        (let [c (subs s i (+ i 1))] (recur (+ i 1) (str out (if (= c "-") "_" c))))
+        out))))
+(defn java-definterface! [form ns]
+  (let [nm (reader-symbol-name (form-nth form 1))]
+    (vs.analyzer-scope/nsc-add-def! ns "--vs-java")
+    (vs.analyzer-scope/nsc-add-import! ns nm (str (dashes-to-underscores (vs.analyzer-scope/nsc-name ns)) "." nm))))
+
 ;; (.. x f …) → the method calls nested, Clojure's `..`: a list f = (m a …) → (.m acc a …), a symbol f = m → (.m acc);
 ;; when x is a class C (not a local), the first step is the static call (C/m a …)
 (defn dots-form [form scope ns]
@@ -13209,6 +13480,78 @@
                      any)
             :else (recur (+ i 1) java acc any)))))))
 
+;; THE OVERLOADS BY TYPE (the macro lane U3, 2026-11-17). A Java interface may declare one method name at one arity
+;; twice, told apart by parameter type — java.util.List's remove(int) / remove(Object) — and a deftype or reify
+;; implements both, each hinted (Clojure requires it: "Must hint overloaded method"). One value model has one fn per
+;; name and arity, so the specs of a name and arity are merged into ONE spec whose body picks the overload at run time
+;; as Java's resolution does for these types: a spec whose parameters carry a primitive hint (^int ^long ^short ^byte
+;; ^double ^float → number?, ^char → char?, ^boolean → boolean?) is taken when its hinted arguments are of that kind,
+;; tried in the order written; the first spec with no primitive hint (an Object, a class) is the rest, else the last.
+;; Each branch is (let [<its params> <the merged params>] <its body>). MEASURED before (image ada4c932): sem/ov1 — "Can't
+;; have 2 overloads with same arity"; eve.flat.chunk's four defseqhandle handles (java.util.List) the same, four rows
+(defn ovl-simple? [s]
+  (and (form-list? s) (> (form-count s) 1) (reader-symbol? (form-nth s 0)) (form-vector? (form-nth s 1))))
+(defn ovl-key [s] (str (reader-symbol-name (form-nth s 0)) "/" (form-count (form-nth s 1))))
+(defn ovl-prim-pred [p]
+  (let [m (if (reader-symbol? p) (reader-symbol-meta p) nil)
+        t (if m (vs.analyzer-scope/meta-get m "tag") nil)
+        nm (cond (reader-symbol? t) (reader-symbol-name t) (js-string? t) t :else nil)]
+    (cond (nil? nm) nil
+          (or (= nm "int") (= nm "long") (= nm "short") (= nm "byte") (= nm "double") (= nm "float")) "number?"
+          (= nm "char") "char?"
+          (= nm "boolean") "boolean?"
+          :else nil)))
+;; the spec's test over the merged params ps: (and (number? ovl__1) …) of its primitive-hinted params, nil when none
+(defn ovl-test [s ps]
+  (let [pv (form-nth s 1) n (form-count pv)]
+    (loop [i 0 acc (reader-accum-new) k 0]
+      (if (< i n)
+        (let [pr (ovl-prim-pred (form-nth pv i))]
+          (if (nil? pr)
+            (recur (+ i 1) acc k)
+            (recur (+ i 1) (reader-accum-push acc (make-list (accumulator-2 (reader-symbol pr) (form-nth ps i)))) (+ k 1))))
+        (cond (= k 0) nil
+              (= k 1) (form-nth acc 0)
+              :else (make-list (__vs-jsConcat (accumulator-1 (reader-symbol "and")) acc)))))))
+(defn ovl-branch [s ps]
+  (let [pv (form-nth s 1) n (form-count pv)
+        bv (loop [i 0 a (reader-accum-new)]
+             (if (< i n) (recur (+ i 1) (reader-accum-push (reader-accum-push a (form-nth pv i)) (form-nth ps i))) (make-vector a)))]
+    (make-list (__vs-jsConcat (accumulator-2 (reader-symbol "let") bv) (form-slice s 2)))))
+(defn ovl-merge [grp]
+  (let [s0 (form-nth grp 0)
+        n (form-count grp)
+        np (form-count (form-nth s0 1))
+        ps (loop [i 0 a (reader-accum-new)] (if (< i np) (recur (+ i 1) (reader-accum-push a (reader-symbol (str "ovl__" i)))) (make-vector a)))
+        dflt (loop [i 0] (cond (>= i n) (- n 1) (nil? (ovl-test (form-nth grp i) ps)) i :else (recur (+ i 1))))
+        body (loop [i (- n 1) acc (ovl-branch (form-nth grp dflt) ps)]
+               (if (< i 0)
+                 acc
+                 (let [t (if (= i dflt) nil (ovl-test (form-nth grp i) ps))]
+                   (recur (- i 1) (if (nil? t) acc (make-list (accumulator-4 (reader-symbol "if") t (ovl-branch (form-nth grp i) ps) acc)))))))]
+    (make-list (accumulator-3 (form-nth s0 0) ps body))))
+;; the method specs (a vector form) with each name-and-arity group of two or more merged, at its first spec's place
+(defn java-merge-overloads [specs]
+  (let [n (form-count specs)]
+    (loop [i 0 acc (reader-accum-new)]
+      (if (>= i n)
+        (make-vector acc)
+        (let [s (form-nth specs i)]
+          (if (not (ovl-simple? s))
+            (recur (+ i 1) (reader-accum-push acc s))
+            (let [k (ovl-key s)
+                  seen (loop [j 0] (cond (>= j i) false
+                                         (let [t (form-nth specs j)] (and (ovl-simple? t) (= (ovl-key t) k))) true
+                                         :else (recur (+ j 1))))]
+              (if seen
+                (recur (+ i 1) acc)
+                (let [grp (loop [j i g (reader-accum-new)]
+                            (if (>= j n)
+                              (make-vector g)
+                              (let [t (form-nth specs j)]
+                                (recur (+ j 1) (if (and (ovl-simple? t) (= (ovl-key t) k)) (reader-accum-push g t) g)))))]
+                  (recur (+ i 1) (reader-accum-push acc (if (= (form-count grp) 1) s (ovl-merge grp)))))))))))))
+
 ;; (deftype T [f …] …) with a Java block → (do <the deftype of its protocol blocks> (vs.interop/register-class! …))
 (defn java-deftype-form [form type-name ns mut]
   (let [nsn   (vs.analyzer-scope/nsc-name ns)
@@ -13218,7 +13561,7 @@
     (make-list (accumulator-3 (reader-symbol "do")
                               (vs.macros/expand-deftype-leg-k (str nsn "/" type-name) type-name pform mut kind)
                               (vs.macros/expand-java-type-leg (str nsn "." type-name) (java-type-part form 3 ns 1)
-                                                              (form-nth form 2) (java-type-part form 3 ns 2) mut)))))
+                                                              (form-nth form 2) (java-merge-overloads (java-type-part form 3 ns 2)) mut)))))
 
 ;; (reify …) — a bare `reify` no local, def or refer of this ns names
 (defn java-reify-form? [head scope ns]
@@ -13240,7 +13583,7 @@
     (if java? (vs.analyzer-scope/nsc-add-def! ns "--vs-java") nil)
     (vs.macros/expand-reify-leg (str nsn "/reify__" k) (str nsn ".reify__" k)
                                 (java-type-part form 1 ns 0) (java-type-part form 1 ns 1)
-                                (java-type-part form 1 ns 2) java?)))
+                                (java-merge-overloads (java-type-part form 1 ns 2)) java?)))
 
 ;; (C/.m x args…): Clojure 1.12's qualified instance method — the method m of class C on x, as (.m x args…) calls it
 ;; (one value model: the class names no other dispatch). MEASURED before (UP1 finish, the b9 builder): (String/.length
@@ -14379,8 +14722,8 @@
 
 ;; ══ USER MACROS — `defmacro` expanded at compile time (UP1 D2; U2.5, D3-35: through the macro's own fn) ══════════════════
 ;; Clojure's compiler runs a macro's fn on the call's forms and compiles what it returns. Here a `(defmacro name …)`
-;; compiles to that fn — `(def name (fn name ([&form &env params…] body…) …))` (mx-defmacro!) — and registers the name
-;; and its definition's stamp in the compile's macro table (mx-table). A call of the macro — `(name args…)` in its
+;; compiles to that fn — `(def name (fn name ([&form &env params…] body…) …))` (mx-defmacro!) — whose var's metadata
+;; says :macro (THE MACRO IS THE VAR, below). A call of the macro — `(name args…)` in its
 ;; namespace or one that refers it, `(alias/name …)`, `(ns/name …)` — is expanded where it stands by calling that fn,
 ;; loaded into the running compiler (THE MACRO THROUGH ITS VAR, below): THE SESSION loads a defmacro's records before
 ;; the next form is analyzed (boot.vs THE MACRO LOAD; the CLI's session compile, THE MACROS POSTURE), `&form` the call
@@ -14485,55 +14828,109 @@
 ;; U2.5 (D3-35, G3 ONE COMPILER): the arities are not kept — nothing here runs them. A macro expands only through its
 ;; own fn, loaded into the running compiler (THE MACRO THROUGH ITS VAR, below); the table names which names are macros,
 ;; and which definition of each the analyzer has seen, so a fn still loaded from an older definition is never called.
-(defn mx-lookup [qname]                           ;; the stamp of the user macro named qname (the newest), else nil
+(defn mx-lookup [qname]                           ;; the arities of the defmacro of qname this compile analyzed (the newest), else nil
   (let [cur (deref mx-table)]
     (if (nil? cur)
       nil
       (loop [i (- (form-count cur) 1)]
         (if (< i 0) nil (let [e (form-nth cur i)] (if (= (form-nth e 0) qname) (form-nth e 1) (recur (- i 1)))))))))
-(defn mx-register! [qname stamp]
+(defn mx-register! [qname arities]
   (if (special-form-name? (substring-from qname (+ (str-last-slash qname) 1))) (reset! mx-special-macro? true) nil)
   (let [cur (deref mx-table)
         a (if (nil? cur)
             (reader-accum-new)
             (mx-acc-from cur 0 (form-count cur)))]
-    (reset! mx-table (make-list (reader-accum-push a (mx-args2 qname stamp))))
+    (reset! mx-table (make-list (reader-accum-push a (mx-args2 qname arities))))
     nil))
-;; the user macro a call head names: bare, this namespace's or a refer's; qualified, through the alias or by its ns
-(defn mx-macro-ref-for-head [h ns]  ;; (qname stamp) of the user macro a call head names, else nil
-  (if (nil? (deref mx-table))
-    nil
-    (let [nm (reader-symbol-name h)
-          sn (reader-symbol-ns h)
-          q (if (nil? sn)
-              (let [own (str (vs.analyzer-scope/nsc-name ns) "/" nm)]
-                (if (nil? (mx-lookup own))
-                  (vs.analyzer-scope/nsc-resolve-refer ns nm)
-                  own))
-              (let [a (vs.analyzer-scope/nsc-resolve-alias ns sn)]
-                (str (if (nil? a) sn a) "/" nm)))]
-      (if (nil? q)
-        nil
-        (let [st (mx-lookup q)]
-          (if (nil? st) nil (make-list (accumulator-2 q st))))))))
+;; ── THE MACRO IS THE VAR (Clojure's Compiler.isMacro, 1.12.0 :7427-7442; the macro lane, 2026-11-17) ──
+;; A call's head is a macro when the Var it resolves to says so: its metadata's :macro (Var.isMacro) — the flag
+;; `defmacro` gives its var (vs-analyze-defmacro: the def's metadata), any def of the var replaces (a `defn` over a
+;; macro's name makes it a fn again, Var.bindRoot's rule) and `alter-meta!` can set on a plain fn. The Var is the running
+;; compiler's (THE SESSION loads a definition before the next form is analyzed), so there is no table of macros: mx-table
+;; only remembers the arities of the defmacros THIS compile analyzed, for the arity message and to name a macro no load
+;; ran. A macro of another namespace whose var is private is refused as Clojure refuses it: `var: #'ns/name is not
+;; public`. MEASURED before (specs/macro/sem against JVM Clojure 1.12.0, dev image ae8b9e05): the head was looked up in
+;; the compile's own table of (name, stamp) — a private macro expanded from another namespace (priv1), and a macro's fn
+;; carried a third arity, `([_] stamp)`, to tell a definition from a stale one.
+(defn mx-var-of [qname]                           ;; the Var named qname in the running compiler, else nil
+  (let [i (str-last-slash qname)]
+    (if (< i 1)
+      nil
+      (let [nsn (subs qname 0 i)]
+        (if (or (= nsn "clojure.core") (= nsn "cljs.core"))
+          nil                                     ;; the core's macros are the analyzer's own (macros.vs), never a Var's fn
+          (if (vs.core/prog-h-ns-known? nsn)
+            (let [v (vs.core/prog-h-ns-own nsn (subs qname (+ i 1)))] (if (nil? v) nil v))
+            nil))))))
+(defn mx-var-flag? [v k] (if (vs.core/-c2-get3 (vs.core/prog--meta--1 v) k nil) true false))
+;; a def's metadata FORM carrying :macro true — `^:macro`, `^{:macro true}`, a defn's attr map (meta-form-private?'s walk)
+(defn meta-form-macro? [mf]
+  (cond
+    (nil? mf) false
+    (form-map? mf)
+      (loop [i 0]
+        (if (< (+ i 1) (form-count mf))
+          (if (and (reader-keyword? (form-nth mf i)) (= (.-name (form-nth mf i)) "macro")
+                   (let [v (form-nth mf (+ i 1))]
+                     (or (= v true) (and (reader-symbol? v) (= (reader-symbol-name v) "true")))))
+            true
+            (recur (+ i 2)))
+          false))
+    (form-list? mf)
+      (loop [i 0]
+        (if (< i (form-count mf))
+          (if (meta-form-macro? (form-nth mf i)) true (recur (+ i 1)))
+          false))
+    :else false))
+;; THE DEF THAT LOADS NOW (Var.bindRoot and Var.setMacro, Clojure 1.12.0 Var.java :268-282 / :223-229): a def of a name
+;; whose Var is a macro in the running compiler makes it a fn again (bindRoot clears the flag: `(defmacro m …) (defn m
+;; …)`), and a def whose own metadata says :macro makes its fn a macro (`(def ^:macro m (fn [form env x] …))`). Either
+;; must reach the Var before the next form is analyzed, as every top-level form does in Clojure, so the form is marked
+;; for THE MACROS POSTURE's load (ses-load-now? reads the flag vs-analyze-defmacro sets). MEASURED before
+;; (specs/macro/sem/var1.vs · var2.vs, dev image d0c716d0): neither def loaded — the first left the name a macro for the
+;; rest of the compile, the second's call compiled as a fn call of one argument.
+(defn mx-def-loads-now! [qualified name-sym dmeta]
+  (if (or (meta-form-macro? (reader-symbol-meta-form name-sym))
+          (meta-form-macro? dmeta)
+          (let [v (mx-var-of qualified)] (if (nil? v) false (mx-var-flag? v :macro))))
+    (reset! ses-saw-defmacro true)
+    nil))
+;; (qname qname) when qname's Var is a macro, or when this compile defined qname with defmacro and no load ran it (the
+;; expansion then says so: mx-expand); else nil
+(defn mx-macro-ref [q ns]
+  (let [v (mx-var-of q)]
+    (cond
+      (nil? v) (if (nil? (mx-lookup q)) nil (make-list (accumulator-2 q q)))
+      (mx-var-flag? v :macro)
+        (if (and (mx-var-flag? v :private)
+                 (not (= (subs q 0 (str-last-slash q)) (vs.analyzer-scope/nsc-name ns))))
+          (vs-compile-error! (str "var: #'" q " is not public"))
+          (make-list (accumulator-2 q q)))
+      :else nil)))
+;; the user macro a call head names: bare, this namespace's own def or a refer's; qualified, through the alias or by its
+;; ns. A bare name that is neither is no Var of the program's (a core name, a local, a host name): nothing is looked up
+(defn mx-macro-ref-for-head [h ns]  ;; (qname qname) of the user macro a call head names, else nil
+  (let [nm (reader-symbol-name h)
+        sn (reader-symbol-ns h)
+        q (if (nil? ns)
+            nil
+          (if (nil? sn)
+            (if (or (vs.analyzer-scope/nsc-defs-has? ns nm)
+                    (not (nil? (mx-lookup (str (vs.analyzer-scope/nsc-name ns) "/" nm)))))
+              (str (vs.analyzer-scope/nsc-name ns) "/" nm)
+              (vs.analyzer-scope/nsc-resolve-refer ns nm))
+            (let [a (vs.analyzer-scope/nsc-resolve-alias ns sn)]
+              (str (if (nil? a) sn a) "/" nm))))]
+    (if (nil? q) nil (mx-macro-ref q ns))))
 
 (defn mx-macro-for-head [h ns]
   (let [r (mx-macro-ref-for-head h ns)]
     (if (nil? r) nil (form-nth r 1))))
 
-;; THE STAMP ARITY (U2.5): a macro fn's own arities all take &form and &env, two arguments at least, so a one-argument
-;; arity collides with none of them. `([_] stamp)` answers its definition's stamp — the probe hash of its arities' printed
-;; text (vs.analyzer-scope/-name-hash), content not order, so a record's bytes are the same whichever compile mints it:
-;; the expansion takes the fn the macro's var holds only when it answers the stamp the table holds for the name
-;; (mx-var-fn) — not an older definition still loaded (a redefinition not loaded yet).
-(defn mx-stamp [arities] (vs.analyzer-scope/-name-hash (pr-str arities)))
-(defn mx-stamp-arity [stamp]
-  (make-list (accumulator-2 (make-vector (accumulator-1 (vs.reader-host/sym "_" nil)))
-                            (vs.reader/read-string (str stamp) nil))))
 ;; ── `(defmacro name doc? attr-map? [params] body…)` / `(defmacro name doc? attr-map? ([params] body…)… attr-map?)` ──
-;; mx-defmacro! registers the name and its stamp, the arities' bodies' syntax-quotes expanded in this namespace, and
-;; answers the form the definition compiles to: Clojure's macro fn, `(def name (fn name ([&form &env params…] body…) …))`
-;; — the fn a var of a macro holds, &form and &env leading its params — plus THE STAMP ARITY.
+;; mx-defmacro! notes the name with its arities (mx-table), the arities' bodies' syntax-quotes expanded in this
+;; namespace, and answers the form the definition compiles to: Clojure's macro fn, `(def name (fn name ([&form &env
+;; params…] body…) …))` — the fn a var of a macro holds, &form and &env leading its params, and no other arity.
 (defn mx-arities-of [x from]                      ;; (fn … [params] body…) / (fn … ([params] body…) …) → (params body) pairs
   (cond
     (>= from (form-count x)) (make-list (reader-accum-new))
@@ -14558,11 +14955,10 @@
                    a)))))
 (defn mx-defmacro! [form ns]
   (let [nm (form-nth form 1)
-        arities (mx-defmacro-arities form ns)
-        stamp (mx-stamp arities)]
-    (mx-register! (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name nm)) stamp)
+        arities (mx-defmacro-arities form ns)]
+    (mx-register! (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name nm)) arities)
     (make-list (accumulator-3 (vs.reader-host/sym "def" nil) nm
-      (make-list (loop [i 0 a (accumulator-3 (vs.reader-host/sym "fn" nil) nm (mx-stamp-arity stamp))]
+      (make-list (loop [i 0 a (accumulator-2 (vs.reader-host/sym "fn" nil) nm)]
                    (if (< i (form-count arities))
                      (let [ar (form-nth arities i) ps (form-nth ar 0)]
                        (recur (+ i 1)
@@ -14576,13 +14972,20 @@
 ;; the call sits in (vs.analyzer-scope/sc-local-names) to nil — Clojure's maps it to the local's binding, which no form
 ;; spells ──
 (defn mx-env-map [scope]
-  (if (nil? scope)
-    (reader-map (reader-accum-new))
-    (let [names (vs.analyzer-scope/sc-local-names scope)
-          n (vs.analyzer-scope/sc-names-count names)]
+  ;; &env AS Compiler.macroexpand1 PASSES IT (LOCAL_ENV; the macro lane, 2026-11-17): nil where no local is in scope —
+  ;; the top level, a fn of no params — else a map of each local's SYMBOL to its binding, a value that is TRUE:
+  ;; `(&env 'x)` and `(get &env 'x)` test a local as `contains?` does. Clojure's value is its compiler's LocalBinding;
+  ;; here it is the map {:name x}. MEASURED before (specs/macro/sem/env1.vs, JVM Clojure 1.12.0 against dev image
+  ;; ae8b9e05): at the top level `(map? &env)` true for false, and `(if (get &env 'x) …)` false for a local x — every
+  ;; value was nil.
+  (let [names (if (nil? scope) nil (vs.analyzer-scope/sc-local-names scope))
+        n (if (nil? names) 0 (vs.analyzer-scope/sc-names-count names))]
+    (if (= n 0)
+      nil
       (reader-map (loop [i 0 a (reader-accum-new)]
                     (if (< i n)
-                      (recur (+ i 1) (reader-accum-push (reader-accum-push a (vs.reader-host/sym (vs.analyzer-scope/sc-names-at names i) nil)) nil))
+                      (let [s (vs.reader-host/sym (vs.analyzer-scope/sc-names-at names i) nil)]
+                        (recur (+ i 1) (reader-accum-push (reader-accum-push a s) (kw-map-form "name" s))))
                       a))))))
 ;; ── WHAT A COMPILE LOADS BEFORE THE NEXT FORM (U2.5 × U2.4 K1) ──
 ;; ses-load-now? [form]: is the top-level READER form one THE MACROS POSTURE (boot.vs, the CLI's session compile) loads
@@ -14591,24 +14994,83 @@
 ;; program, so it loads exactly what an expansion can reach through a Var: a `defmacro` (its fn), and a VALUE def —
 ;; `(def name init)` whose init is no fn form — whose record runs, Clojure's load rule (its init runs at compile time). A
 ;; fn def a macro body calls is reached by the loader's lazy install from the macro's own records, so it needs no load
-;; of its own; anything else (a deftest, ns, a top-level call) is never run by a compile.
+;; of its own; a top-level ns / in-ns loads too (its load mark: the namespace the compile is in); anything else (a
+;; deftest, a top-level call) is never run by a compile.
 (defn ses-load-now? [form]
+  (if @ses-saw-defmacro
+    true                                        ;; a defmacro anywhere in the form: `(let [] (defmacro m …))` runs as Clojure runs it
+    (if (and (form-list? form) (> (form-count form) 0) (reader-symbol? (form-nth form 0)))
+      (let [h (form-nth form 0)
+            hn (reader-symbol-name h)
+            hs (reader-symbol-ns h)
+            core? (or (nil? hs) (= hs "clojure.core") (= hs "cljs.core"))]
+        (cond
+          (not core?) false
+          (= hn "defmacro") true
+          (= hn "def")
+            (if (< (form-count form) 3)
+              false
+              (let [init (form-nth form (- (form-count form) 1))]
+                (not (and (form-list? init) (> (form-count init) 0) (reader-symbol? (form-nth init 0))
+                          (or (= (reader-symbol-name (form-nth init 0)) "fn") (= (reader-symbol-name (form-nth init 0)) "fn*"))))))
+          ;; a defonce is a VALUE def whatever its init: it expands to (def name (vs.core/prog-h-defonce (var name)
+          ;; (fn [] init))) (macros.vs expand-defonce), so no fn form is ever its def's init and the lazy install has
+          ;; no fn of the name to reach — it published the THUNK as the Var's value. MEASURED before
+          ;; (specs/eve-surface/probes/d5.vs; EVE-IN-LANDING-PLAN D5): `(defonce r (atom {}))` read by a macro was a
+          ;; fn at expansion time (`E … #object[fn]` at its swap!, `deref: not an atom or volatile` at its deref) —
+          ;; eve's type macros keep their registries so (eve.deftype-proto.macros.registry, eve.deftype.registry)
+          (= hn "defonce") (> (form-count form) 2)
+          ;; a top-level ns / in-ns: its load mark (ns-load-form) runs, so what the file's macros and value defs read
+          ;; at compile time — *ns*, a 1-arity resolve, read-string's ::k — is the namespace being compiled, as
+          ;; Clojure's compiler has it. MEASURED before (EVE-IN-LANDING-PLAN D9): a macro in (ns zz.d) read
+          ;; (vs.core/prog-h-load-ns) "user"; eve.types/existing-def — `(resolve sym)` — missed eve.vec's
+          ;; (def EveVector-type-id 0x12), so eve/deftype emitted a second def of it, derived from its type key
+          (= hn "ns") true
+          (= hn "in-ns") true
+          :else false))
+      false)))
+;; ── THE TOP-LEVEL FORM (Clojure's Compiler.eval, 1.12.0 :7658-7711, and compile1, :8232-8262; the macro lane) ──
+;; Clojure macroexpands a top-level form — its head, to the fixpoint — and a `(do …)` is then not one form but its forms:
+;; each is expanded, compiled and RUN before the next is looked at. That, and nothing about macros, is why a macro may
+;; write macros (`(do (defmacro a …) (defmacro b …))`), why `(do (defmacro m …) (m))` works, and why b's body may use a.
+;; ses-top-forms [form scope ns]: the forms that take a top-level form's place — a `do`'s own forms; a macro call's ONE
+;; expansion (the analyzer then meets the expansion, never the call again: a macro's fn runs once a call) — else nil,
+;; and the form stands. THE SESSION (boot.vs ses_unit) asks before each form's stage 2 and splices the answer into the
+;; request's forms (ses-top-unroll), so a spliced form is asked again in its turn: the fixpoint is the loop.
+;; MEASURED before (specs/macro/sem/top1.vs, JVM Clojure 1.12.0 against dev image ae8b9e05): `(do (defmacro t1 [] 5)
+;; (println (t1)))` stopped `macroexpand: the macro sem.top1/t1 is not loaded`; boot.vs loaded a block of defmacros only
+;; after the whole form compiled, by its IR's shape (ses_fnblock_p, removed with this).
+(defn ses-top-forms [form scope ns]
   (if (and (form-list? form) (> (form-count form) 0) (reader-symbol? (form-nth form 0)))
     (let [h (form-nth form 0)
           hn (reader-symbol-name h)
-          hs (reader-symbol-ns h)
-          core? (or (nil? hs) (= hs "clojure.core") (= hs "cljs.core"))]
+          hs (reader-symbol-ns h)]
       (cond
-        (not core?) false
-        (= hn "defmacro") true
-        (= hn "def")
-          (if (< (form-count form) 3)
-            false
-            (let [init (form-nth form (- (form-count form) 1))]
-              (not (and (form-list? init) (> (form-count init) 0) (reader-symbol? (form-nth init 0))
-                        (or (= (reader-symbol-name (form-nth init 0)) "fn") (= (reader-symbol-name (form-nth init 0)) "fn*"))))))
-        :else false))
-    false))
+        (and (= hn "do") (or (nil? hs) (= hs "clojure.core") (= hs "cljs.core")))
+          (make-list (mx-acc-from form 1 (form-count form)))
+        (not (nil? (mx-macro-for-head h ns)))
+          (make-list (accumulator-1 (rt-loc-macro (mx-expand (mx-macro-for-head h ns) (auto-kw-normalize form ns) scope ns)
+                                                  form hn)))
+        :else nil))
+    nil))
+;; the request's forms with form i replaced by the forms that take its place; `acc` ITSELF when form i stands — the
+;; caller tells the two by identity, so no nil crosses to boot.vs (MEASURED, dev image 1bce21e3: this answered nil for
+;; a standing form, boot's ses_truthy read the nil block as true — it tells false and the nil it mints itself — and the
+;; request's forms became that block: `D 1 3503345872 …`, no V row, an empty program, rc 0)
+(defn ses-top-unroll [acc i scope ns]
+  (do
+    (reset! ses-saw-defmacro false)
+    (let [repl (ses-top-forms (form-nth acc i) scope ns)]
+      (if (nil? repl)
+        acc
+        (let [n (form-count acc)
+              k (form-count repl)]
+          (loop [j 0 a (reader-accum-new)]
+            (cond
+              (< j i) (recur (+ j 1) (reader-accum-push a (form-nth acc j)))
+              (= j i) (recur (+ j 1) (loop [m 0 a a] (if (< m k) (recur (+ m 1) (reader-accum-push a (form-nth repl m))) a)))
+              (< j n) (recur (+ j 1) (reader-accum-push a (form-nth acc j)))
+              :else a)))))))
 
 ;; ── THE MACRO THROUGH ITS VAR (U2.5, G3 ONE COMPILER) ──
 ;; Clojure's compiler expands a macro by calling the fn its var holds, `(apply (var m) form env args)`. The defmacro's def
@@ -14617,36 +15079,54 @@
 ;; vs/docs/dynamic-link-abi.md §3–§4), the expansion is a call of it in the image. There is no other expansion: THE
 ;; MACRO EVALUATOR, which interpreted the arities, is deleted (D3-35). A host that loaded nothing — the stock wasmtime
 ;; CLI's batch compile — refuses the call, named.
+(defn mx-arity-ok? [arities n]                    ;; does an arity of the defmacro take n arguments (a `&` arity: its fixed ones at least)?
+  (loop [i 0]
+    (if (< i (form-count arities))
+      (let [ps (form-nth (form-nth arities i) 0)
+            k (form-count ps)
+            amp (loop [j 0] (if (< j k) (if (mx-sym-named? (form-nth ps j) "&") j (recur (+ j 1))) -1))]
+        (if (if (< amp 0) (= k n) (>= n amp)) true (recur (+ i 1))))
+      false)))
 (defn mx-expand [um form scope ns]
   (let [ref (mx-macro-ref-for-head (form-nth form 0) ns)
         q (if (nil? ref) nil (form-nth ref 0))
         _e (if (nil? q) nil (rt-macro-edge q))  ;; THE MACRO EDGE: the user macro's own def (apply-macro, above)
         f (if (sq-has? form) (sq-normalize form ns) form)
-        lf (if (nil? q) nil (mx-var-fn q (form-nth ref 1)))]
-    (if (nil? lf)
-      (vs-compile-error! (str "macroexpand: the macro " q " is not loaded — a user macro expands only through its own fn,"
-                              " loaded into the running compiler (THE SESSION; the CLI's session compile); this compile"
-                              " loaded none"))
-      (mx-call-loaded lf f (mx-env-map scope)))))
-;; mx-var-fn: the fn the var of qname holds when it answers stamp (THE STAMP ARITY), else nil. The lookup never throws: a
-;; namespace the image does not know answers nil (prog-h-ns-known?, prog-h-ns-own)
-(defn mx-var-fn [qname stamp]
-  (let [i (str-last-slash qname)
-        nsn (if (< i 0) nil (subs qname 0 i))
-        v (if (nil? nsn) nil
-              (if (vs.core/prog-h-ns-known? nsn) (vs.core/prog-h-ns-own nsn (subs qname (+ i 1))) nil))
+        lf (if (nil? q) nil (mx-var-fn q))
+        ar (if (nil? q) nil (mx-lookup q))
+        n (- (form-count form) 1)]
+    (cond
+      (nil? lf)
+        (vs-compile-error! (str "macroexpand: the macro " q " is not loaded — a user macro expands only through its own fn,"
+                                " loaded into the running compiler (THE SESSION; the CLI's session compile); this compile"
+                                " loaded none"))
+      ;; Clojure's ArityException for a macro call, the two implicit arguments not counted (Compiler.macroexpand1,
+      ;; 1.12.0 :7527-7534): `Wrong number of args (1) passed to: ns/name`. MEASURED before (sem/arity1.vs): the fn's
+      ;; own error, `Wrong number of args (3) passed to a fn`
+      (and (not (nil? ar)) (not (mx-arity-ok? ar n)))
+        (vs-compile-error! (str "Wrong number of args (" n ") passed to: " q))
+      :else (mx-call-loaded lf f (mx-env-map scope)))))
+;; mx-var-fn: the fn the var of qname holds, else nil (Clojure: `v.applyTo(…)`, the Var's CURRENT root). The lookup
+;; never throws: a namespace the image does not know answers nil (prog-h-ns-known?, prog-h-ns-own)
+(defn mx-var-fn [qname]
+  (let [v (mx-var-of qname)
         f (if (nil? v) nil (vs.core/prog--var-get--1 v))]
-    (if (and (fn? f) (not (nil? stamp)) (= (str (vs.core/prog--apply--2 f [nil])) (str stamp))) f nil)))
+    (if (fn? f) f nil)))
 ;; the call: &form, &env and the arguments as the values Clojure's macro fn receives (vs.core/prog-h-misc-form-val: a list
 ;; FORM a list, a vector form a vector, a map form a map, a keyword block a keyword; symbols, strings and numbers as they
 ;; are), then the value it returns read back as a form — printed and read by the compiler's reader, the REPL's crossing
-;; (vs.repl.session form-text + read-forms), in the image
+;; (vs.repl.session form-text + read-forms), in the image. The value is printed with its metadata, as under
+;; *print-meta* (vs.core/prog-h-cpr, the print vars' printer: `^m ` before a symbol or collection that has some), so a
+;; mark rides through the macro as Clojure's macroexpansion carries it — a deftype field's ^:volatile-mutable passed
+;; through ~fields, a with-meta the macro attaches, a defn name's ^:private. MEASURED before (EVE-IN-LANDING-PLAN E1,
+;; specs/macro/sem/meta1.vs: 4 of its 5 rows wrong): every mark dropped by pr-str, so a macro-built deftype's mutable
+;; field was immutable and its set! lost
 (defn mx-call-loaded [f form env]
   (let [n (form-count form)
         args (loop [i 1 v [(vs.core/prog-h-misc-form-val form) (vs.core/prog-h-misc-form-val env)]]
                (if (< i n) (recur (+ i 1) (conj v (vs.core/prog-h-misc-form-val (form-nth form i)))) v))
         r (vs.core/prog--apply--2 f args)
-        acc (vs.reader/read-string-all (pr-str r) nil)]
+        acc (vs.reader/read-string-all (vs.core/prog-h-cpr r [nil nil true true false (vs.core/prog-h-pm-user)] 0) nil)]
     (if (= 0 (form-count acc)) nil (form-nth acc 0))))
 
 ;; an (atom <literal>) init — bare, or the thunk defonce wraps it in, (vs.core/prog-h-defonce (var n) (fn [] (atom …)))
@@ -14875,8 +15355,6 @@
 (defn sq-unquote? [x] (sq-marker? x "unquote"))
 (defn sq-splice? [x] (sq-marker? x "unquote-splicing"))
 (defn sq-nested? [x] (sq-marker? x "syntax-quote"))
-(defn sq-any-splice? [f]
-  (let [n (form-count f)] (loop [i 0] (if (< i n) (if (sq-splice? (form-nth f i)) true (recur (+ i 1))) false))))
 (defn sq-parts [f scope ns gs]                    ;; Clojure's sqExpandList: (list <x>) per element, a splice its form
   (let [n (form-count f)]
     (loop [i 0 a (reader-accum-new)]
@@ -14886,13 +15364,9 @@
                                                   (form-nth x 1)
                                                   (make-list (accumulator-2 (vs.reader-host/sym "list" "clojure.core") (sq-expand x scope ns gs)))))))
         a))))
-(defn sq-concat [f scope ns gs]                   ;; (seq (apply concat (list parts…))): realized as it is built (UP1 A4)
+(defn sq-concat [f scope ns gs]                   ;; (seq (concat part…)): LispReader.syntaxQuote's own form
   (make-list (accumulator-2 (vs.reader-host/sym "seq" "clojure.core")
-    (make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "concat" "clojure.core")
-      (make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym "list" "clojure.core")) (make-list (sq-parts f scope ns gs)) 0 (form-count f))))))))
-(defn sq-each [f scope ns gs]                     ;; each element's expansion, as an accumulator
-  (let [n (form-count f)]
-    (loop [i 0 a (reader-accum-new)] (if (< i n) (recur (+ i 1) (reader-accum-push a (sq-expand (form-nth f i) scope ns gs))) a))))
+    (make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym "concat" "clojure.core")) (make-list (sq-parts f scope ns gs)) 0 (form-count f))))))
 ;; a syntax-quote template's def names, interned as the template is processed
 ;; (sq-intern!, called from sq-expand): Clojure's syntax-quote interns the name
 ;; of a def form inside the template, so the var exists — unbound — when the
@@ -14921,24 +15395,23 @@
     (sq-splice? form) (mx-err "splice not in list")
     (sq-nested? form) (sq-expand (sq-expand (form-nth form 1) scope ns (reader-accum-new)) scope ns gs)
     (reader-symbol? form) (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) (sq-symbol form scope ns gs)))
+    ;; THE COLLECTIONS, AS CLOJURE'S READER WRITES THEM (LispReader.SyntaxQuoteReader.syntaxQuote, 1.12.0 :1089-1117; the
+    ;; macro lane, 2026-11-17): a list is `(seq (concat part…))` — every element its own `(list x)` part, a splice its
+    ;; form (sqExpandList) — and never a `(list …)` call, so its value is a seq as Clojure's is; a vector `(apply vector
+    ;; (seq (concat …)))`, a set `(apply hash-set (seq (concat …)))`, a map `(apply hash-map (seq (concat …)))` over its
+    ;; keys and values in order; the empty list `(list)`. MEASURED before (specs/macro/sem/sq1.vs against JVM Clojure
+    ;; 1.12.0, dev image ae8b9e05): '`(foo ~x ~@ys) read `(seq (apply concat (list (list 'ns/foo) (list x) ys)))`, a
+    ;; spliceless list `(list …)`, a vector `(vec …)`, a set `(set (list …))`, a map a map literal.
     (form-list? form)
-      (cond (= 0 (form-count form)) (make-list (accumulator-1 (vs.reader-host/sym "list" "clojure.core")))
-            (sq-any-splice? form) (sq-concat form scope ns gs)
-            :else (make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym "list" "clojure.core")) (make-list (sq-each form scope ns gs)) 0 (form-count form))))
+      (if (= 0 (form-count form))
+        (make-list (accumulator-1 (vs.reader-host/sym "list" "clojure.core")))
+        (sq-concat form scope ns gs))
     (form-vector? form)
-      (if (sq-any-splice? form)
-        (make-list (accumulator-2 (vs.reader-host/sym "vec" "clojure.core") (sq-concat form scope ns gs)))
-        (make-list (accumulator-2 (vs.reader-host/sym "vec" "clojure.core")
-                     (make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym "list" "clojure.core")) (make-list (sq-each form scope ns gs)) 0 (form-count form))))))
+      (make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "vector" "clojure.core") (sq-concat form scope ns gs)))
     (form-set? form)
-      (if (sq-any-splice? form)
-        (make-list (accumulator-2 (vs.reader-host/sym "set" "clojure.core") (sq-concat form scope ns gs)))
-        (make-list (accumulator-2 (vs.reader-host/sym "set" "clojure.core")
-                     (make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym "list" "clojure.core")) (make-list (sq-each form scope ns gs)) 0 (form-count form))))))
+      (make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "hash-set" "clojure.core") (sq-concat form scope ns gs)))
     (form-map? form)
-      (if (sq-any-splice? form)
-        (make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "hash-map" "clojure.core") (sq-concat form scope ns gs)))
-        (reader-map (sq-each form scope ns gs)))
+      (make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "hash-map" "clojure.core") (sq-concat form scope ns gs)))
     (or (string-form? form) (keyword-form? form) (__vs-isNumberForm form) (vs.core/rt-char? form)) form
     :else (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) form)))))
 ;; does x hold a syntax-quote anywhere (so sq-normalize has something to expand)

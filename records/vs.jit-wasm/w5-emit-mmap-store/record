@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-mmap-store
 source src/vs/jit_wasm.vs
-span sha256:9787ac671b228b529ef386ba01bdf762ea02c4eee0232b2ba77f3e32f68df56c 1398
-module fn fn.wasm sha256:173e7d33dacec4bff139fe67795da3001e755ce27134fe7c5eecec2b9321a460 4056 kind=1
+span sha256:f53ee7288c25f74d20484030f549e8ce669e02ce907ede40cd17164f9bd38d6b 1043
+module fn fn.wasm sha256:ba46429c6280fbb816612f2e9e54ba303903fcf2a77b6f79ed28e9061a0f245a 3267 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -17,31 +17,28 @@ leaf fn 10 "vs.core/rt-drop-own"
 leaf fn 11 "vs.jit-wasm/w5-emit-mmap-store-op"
 leaf fn 12 "vs.jit-wasm/numbox-scratch"
 leaf fn 13 "vs.jit-wasm/-wcoff"
-leaf fn 14 "vs.jit-wasm/w5-store-spill?"
-leaf fn 15 "vs.jit-wasm/emit-gap"
-leaf fn 16 "vs.jit.wasm-builder/local-set"
-leaf fn 17 "vs.jit-wasm/w6-mt-host"
-leaf fn 18 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 19 "vs.jit-wasm/w5-emit-mmap-addr-test"
-leaf fn 20 "vs.jit.wasm-builder/local-get"
-leaf fn 21 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 22 "vs.jit.wasm-builder/i32-lt-u"
-leaf fn 23 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 24 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 25 "vs.jit.wasm-builder/i32-load"
-leaf fn 26 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 27 "vs.jit-wasm/w5-emit-box-local"
-leaf fn 28 "vs.jit-wasm/w5-emit-mmap-vals-boxed"
-leaf fn 29 "vs.jit-wasm/wu-fi-d2"
-leaf fn 30 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 31 "vs.jit.wasm-builder/wasm-buffer-drop"
-leaf fn 32 "vs.jit.wasm-builder/i32-const"
+leaf fn 14 "vs.jit-wasm/emit-gap"
+leaf fn 15 "vs.jit-wasm/w6-mt-host"
+leaf fn 16 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 17 "vs.jit.wasm-builder/local-set"
+leaf fn 18 "vs.jit-wasm/w5-emit-mmap-addr-test"
+leaf fn 19 "vs.jit.wasm-builder/local-get"
+leaf fn 20 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 21 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 22 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 23 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 24 "vs.jit.wasm-builder/i32-load"
+leaf fn 25 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 26 "vs.jit-wasm/w5-emit-mmap-vals-boxed"
+leaf fn 27 "vs.jit-wasm/wu-fi-d2"
+leaf fn 28 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 29 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 30 "vs.jit.wasm-builder/i32-const"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-emit-mmap-addr
 inline vs.jit-wasm/w5-emit-mmap-vals-raw
 inline vs.jit-wasm/w5-mmap-scratch
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-op
-inline vs.jit-wasm/w5-rung-s
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

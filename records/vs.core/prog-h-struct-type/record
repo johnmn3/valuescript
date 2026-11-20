@@ -2,10 +2,20 @@ vs-record 1
 name vs.core/prog-h-struct-type
 source src/vs/core.vs
 span sha256:43a67a7fe1d92ae77a7e69dbda5efe6de73cfe40ee7324e0451db1f320be6b22 106
-module fn fn.wasm sha256:07da5b1b407eccefc26b3fde91fea722b429b3e91fae35dc2e459801edff1def 531 kind=1
-leaf fn 0 "vs.core/prog-h-struct-entry"
-leaf fn 1 "vs.core/rt-nil?"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/-c2-nth2"
-layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+module fn fn.wasm sha256:0355f7e8aba46dcaf132d0d67a0c7644b0dba5f3bd65b5fbd9d3207f35165e0c 1925 kind=1
+leaf fn 0 " vs-struct-types"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/rt-atom-peek"
+leaf fn 5 "vs.core/rt-struct-shape"
+leaf fn 6 "vs.core/-c2-get3"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.core/vector-nth2"
+leaf fn 9 "js-array?"
+leaf fn 10 "vs.core/coll-nth-total"
+leaf fn 11 "vs.core/lazy-nth"
+inline vs.core/-c2-nth2
+inline vs.core/prog-h-struct-entry
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

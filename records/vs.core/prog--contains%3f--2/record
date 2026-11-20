@@ -1,6 +1,7 @@
 vs-record 1
 name vs.core/prog--contains?--2
 source src/vs/core.vs
+<<<<<<< HEAD
 span sha256:eb57c533a350c9bf1712d283ab6388e40d2e7104849e379ec955b88d127966bd 763
 module fn fn.wasm sha256:457071f0fd3f881bf37c58f8c668dd167c5b84c64216abef5183639d1df627b6 1574 kind=1
 leaf fn 0 "vs.core/rt-map?"
@@ -22,4 +23,32 @@ leaf fn 15 "vs.core/rt-raw?"
 leaf fn 16 "vs.core/rt-int"
 leaf fn 17 "vs.core/rt-seqn"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+span sha256:a3ed083dd0602903f6100771a15abb6943dce9681f046a6b9dedc3e1c3360fdf 927
+module fn fn.wasm sha256:18b8124da09800aea89d64d8aca2ab0fc05d896a4507e3acfca29f8d55d15b18 1684 kind=1
+leaf fn 0 "clojure.lang.Associative"
+leaf fn 1 "containsKey"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-map?"
+leaf fn 5 "vs.core/rt-map-has?"
+leaf fn 6 "vs.core/rt-text?"
+leaf fn 7 "vs.core/rt-num?"
+leaf fn 8 "vs.core/rt-trunc"
+leaf fn 9 "vs.core/rt-text-count"
+leaf fn 10 "less-than"
+leaf fn 11 "java.lang.IllegalArgumentException"
+leaf fn 12 "contains? not supported on type: java.lang.String"
+leaf fn 13 "vs.core/prog-h-throwable"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.core/rt-seqkind"
+leaf fn 16 "values-equal"
+leaf fn 17 "vs.core/rt-raw?"
+leaf fn 18 "vs.core/rt-int"
+leaf fn 19 "vs.core/rt-seqn"
+leaf fn 20 "vs.core/rt-call2"
+leaf fn 21 "vs.core/rt-truthy?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

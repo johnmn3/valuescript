@@ -1105,3 +1105,404 @@ flat/u4b/rec-v500k.chunk: count 407, = its persistent copy, every get equal, ans
 rows read as vectors (type table fingerprint 0, no field entries — U4b's own statement).
 Its open risk, named by the lane: recognition reads the deftype expansion's ->T / T--vs-new from agg-defs and the
 census, which only the landed analyzer runs — u4b-after.sh step 1 (a traced compile, ~6 s) shows it first.
+
+## 2026-11-17 10:49 AM ET — eve pushed to release/eve-0.9.3.2; valuescript already in 1brc (operator's instruction)
+Operator (this session): "Get your changes pushed to the release branch of eve on the atom.broker repo - 0.9.3.2. And get your
+changes merged into the 1brc branch."
+- EVE: release/eve-0.9.3.2 had moved 10 commits past this lane's base (to bbc78f5ff5, incl. W1b 84bfc7c817 flat handles
+  for the clj family). Merged claude/nice-keller-r7n2fz onto it (bdfc8f2dc5): one conflict, chunk.cljc's map-handle
+  factory and FlatSet (W1b: proxy → deftype; ours: -chunk-bytes reads bs, the host bytes, not b, the flat-io chunk) —
+  resolved as W1b's deftypes with our read. Verified on the merged tree before pushing: JVM conformance 11/264 and
+  chunk + contract + sister + proto-types 28/380, bb conformance 11/264 and sister 6/45, Node conformance 11/264 and
+  sister 4/30 — all 0 F, 0 E. Pushed as fast-forwards: bbc78f5ff5..bdfc8f2dc5..f6e4d4b964 (the collation note);
+  claude/nice-keller-r7n2fz = the release tip.
+- VALUESCRIPT: nothing to push — the other lane merged this branch into 1brc at 10:19 AM ET (330415106, read back in
+  059032f0e); 1brc-race-nice-keller (ad30b5702) is an ancestor of 1brc, and src/ scripts/ toolchain/ term/ bin/
+  wasm-threads/ are byte-identical between the two tips (the installed R8 pair included). Note: 1brc therefore carries
+  R9's unlanded sources ($hc_kind, eve.vs slot_store, U4b's analyzer + core) ahead of the installed R8 pair, as this
+  branch does; R9's landing makes them the pair.
+
+## 2026-11-17 11:11 AM ET — wave 2: U3 COLLATED (both repos); R9 FROZEN and BUILDING (11:10 AM ET)
+U3 (valuescript flat-u3 + eve flat-u3; ledger flat/lanes/status/U3.md): both eve-on-VS blockers re-derived on the R8 dev
+image dev8 (flat1.vs: 746 prelude forms, the 4 vs.core/cons-cell E rows, the unreachable at form 749, 274 s) and fixed in
+source — (a) the image's bare seq / rest / next / cons reached VSv1's vs-seq / vs-rest / vs-next / vs-cons (bake.vs's
+alias rule) whose bodies call the cons-cell / cons-rest HOST stubs: they now call the program core (prog--seq …; VSv1's
+140-line vs-seq body deleted); (b) NOT session state — `(defcore)` is a user macro expanding to 52 defmacros and
+ses-load-now? read only the reader form, so the expansion never loaded: it now also loads a form whose analysis
+registered a user macro (ses-mx-registered?). Both checked per form in THE SESSION (Clojure's answers); end to end only
+after a landing. Then, with (a) and (b) stood in, eve's prelude answers 793 of 1,853 forms with 0 E rows and stops on
+(b'): a session-loaded multi-arity fn with a variadic arity (every `[& args]` macro, eve.host's 52) — argc 3 traps in
+a loaded record's invoke.d3, argc 4+ answers the stamp arm (`(m1 5 6)` → 9022806). Producer unconfirmed (program_runtime
+C2 split / loaded-record resolution, read not measured). eve: adapters/flat-io/vs/src/eve/flat_io.vs + hosts.edn :vs —
+merged on claude/nice-keller-r7n2fz (3b3278c06c), held from release/eve-0.9.3.2 until eve's conformance test passes on VS.
+Merged valuescript flat-u3 → 3a347f8d4 (clean; analyzer 1,165 forms, core 3,032, none removed vs R8).
+R9 change list FROZEN 11:10 AM ET (r9/CHANGES.md): $hc_kind · eve.vs slot_store (KERNEL) · U4b · U3 (a)+(b); (b') named
+out (no fix written; R9 is the act that makes (a)/(b) measurable). r9/r9-build.sh started 11:10 AM ET, box quiet
+(load1 0.04): kernel leg K1 → runtime leg → reenc program_runtime → mint analyzer+core → link → land.
+
+## 2026-11-17 11:20 AM ET — R9 run 1 STOPPED by its own census check (a phantom); run 2 reuses the kernel
+Run 1 (11:11): kernel-rebuild K1 rc 0 in 8:32 (1,794 bodies, 45 windows; driver compiled 71 s) — well under its 1,236 s
+price row — wat2wasm rc 0, then `DIE kernel census: no ks_lowered`. RE-DERIVED: `wasm-objdump -x | grep -c ks_lowered`
+reads 3 on BOTH the new kernel (73d0e46ccd993205) and R8's (533eb89131d4cc57); the driver's `… | grep -q` under
+`set -o pipefail` exits at its first match, SIGPIPEs wasm-objdump (141) and fails the pipeline. CORRECTION banked: the
+kernel was K1; the stop was the check. Fix (r9-build.sh): the census reads the binary (`grep -aq ks_lowered`, as the
+runtime census and bake-cut do), and a finished rebuild is reused by its sources' stamp (kernel/wasm/*.vs + the builder).
+Run 2 started 11:20 AM ET: kernel reused (stamp written from run 1's unchanged inputs), runtime leg onward.
+LOST TIME: ~1 min (the census failed after the rebuild finished; the rebuild itself is reused).
+
+## 2026-11-17 11:54 AM ET — R9 run 2 FAILED at the land: the new builder's own `core drop` traps; bisect running
+Run 2 (11:20): kernel reused (K1, 73d0e46ccd993205) · runtime rebuilt byte-identical to R8's (7173432cf1c34fae) ·
+reenc program_runtime 9:19 · mint analyzer+core 7:06 (RECORDS-CHECK definitions 10,259 · stale 0 · doubled 0) ·
+source commit f2a551adee · link 8:45 (byform VALID e9cb17919e56f61f; UNRESOLVED-CALLEES stale=4 — U3's four, as named;
+ARM-CHECK CLEAN, unserved 11 → 8) · land: manifest written, CORE-MODULES walk done, then `FATAL the core verb`
+(link/land/core/core.err): the R9 builder running `core drop core.drop valuescript.wasm` prints `S 0 0 0 0` and traps —
+out of bounds at wasm address 0x64656b63 (the bytes "cked": TEXT read as an address), frames _start ← 4 kernel-range
+functions (unnamed: the names file covers corpus functions; a body-hash mapping onto kernel.wat was too weak to trust).
+RE-DERIVED: R8's builder runs the SAME core.drop clean (rc 0, `S 0 0 0 0` · `M 27284400 0 18 0`), so the fault is R9's.
+The kernel WAT diff R8 → R9 is exactly the slot_store edit (6 instructions), so the kernel rebuild itself is faithful.
+Bisect (r9/r9-bisect-kernel.sh, diagnostic, never installed): R9's records linked over R8's kernel.wasm and landed — a
+pass convicts the kernel edit, the same fault convicts the corpus (U3's vs-seq/vs-rest/vs-next/vs-cons → prog--* is the
+prime suspect there: the compiler image's own seq family now answers the program core's seqs).
+
+## 2026-11-17 12:02 PM ET — BISECT: the CORPUS, not the kernel edit; R9c (R9 without U3 (a)) building
+r9/r9-bisect-kernel.sh: R9's stream linked over R8's kernel.wasm (533eb891; link 5:26, rc 0) and landed → `FATAL the
+core verb`, the same `S 0 0 0 0` then the trap. So the fault is in R9's records, not eve.vs slot_store (kernel restored
+73d0e46c in the clone). Prime suspect U3 (a) (vs-seq / vs-rest / vs-next / vs-cons → prog--seq / prog--rest / prog--next /
+prog--cons, VSv1's Cons-carrier arms deleted: the compiler image's OWN seq family now answers program-core seqs).
+Withdrawn on the branch (d9d6c120b: those four defns back to R8's text; nothing else); r9/r9c-build.sh re-mints core over
+run 2's records and links + lands (started 12:02 PM ET). A land that passes convicts (a); (a) then returns as its own
+unit — a fix that leaves the image's own Cons-carrier arms in place and routes only what the session's Vars hand it.
+LOST TIME (charged to the collation): R9 run 2's link + land (~12 min) and the bisect (~7 min); (a) was checked per form
+in THE SESSION and never as the builder's own seq — a probe of the shipped builder's verbs before the mint would have
+caught it.
+
+## 2026-11-17 12:16 PM ET — R9c FAILED the same way: U3 (a) CLEARED (my suspicion was wrong); records bisect running
+R9c (12:02–12:13: mint core 3:50, RECORDS-CHECK stale 0 · doubled 0; link 5:27, VALID 7ac1578654e74a2f, UNRESOLVED-CALLEES
+CLEAN stale 0, unserved 11) → land `FATAL the core verb`: the identical trap (same five frames, same address
+0x64656b63). CORRECTION: withdrawing (a) changed nothing, so (a) is not this fault's cause — the "prime suspect" call
+above was a guess, not a measurement. Narrowed without a build (r9dbg2, the R9c builder): `core drop` with its own
+list, with the list minus vs.core/flat-map-rec (the ONLY name the R9 drop lists add over R8's, twice), with an EMPTY list,
+and the plain `core valuescript.wasm` all trap at the same place; R8's builder runs plain `core` clean
+(`M 27216488 0 18 0`). So the R9 builder cannot walk itself, whatever it drops. Remaining suspects: $hc_kind
+(program-runtime records), U4b (analyzer + core records), U3 (b) (analyzer). r9/r9-rbisect.sh: R9c's records with one
+namespace's records taken from R8's tree, link + land (no mint, ~8 min); first: vs.kernel.wasm.program-runtime.
+
+## 2026-11-17 12:31 PM ET — records bisect: $hc_kind CLEARED; analyzer next
+r9-rbisect.sh run 1 (pr) was VOID: it swapped only the stream's records, and the link builds its template (the ports,
+program-runtime among them) from the CLONE's records — its builder came out byte-identical to R9c's (7ac1578654e74a2f).
+Fixed (the clone's namespace swapped too, restored after the link). Run pr2: R8's vs.kernel.wasm.program-runtime records
+→ builder f5b3ea68d10544f6 (differs, so the swap took) → core verb FAULTS. $hc_kind cleared. Remaining: vs.analyzer
+(U4b + U3 (b)) and vs.core (U4b). Run `an` (R8's vs.analyzer records) started.
+
+## 2026-11-17 12:42 PM ET — records bisect: the ANALYZER convicted; U3 (b) vs U4b next
+Run an (12:31) died at linkstream (28 records STALE against the clone's R9 analyzer source — a corpus namespace's records
+are checked against its source) and exited before restoring the clone; repaired by hand (the clone's vs.analyzer = R9c's,
+diff clean) and the tool fixed (the source swaps with the records; restore on ANY exit). Run an2: R8's vs.analyzer
+records + source → builder 2930da42a9a4776f → core verb PASSES and the land completes (rc 0, speed gate included). So
+the fault is R9's ANALYZER records (U4b's rd-* / f1 / f6 forms and/or U3 (b)'s ses-* forms). Not the cause, measured:
+section counts (data 8,823 → 8,848, globals 9,513 → 9,538; no power-of-two crossed); rd-tpl-vsf 15,453 → 16,137 B (no
+16 KiB crossing). Run u3b (r9/r9-rbisect-u3b.sh): R9c with only U3 (b) undone (source + 4 record dirs).
+
+## 2026-11-17 12:51 PM ET — U3 (b) CLEARED: U4b's analyzer side convicted; form-level bisect
+Run u3b (12:42–12:49): R9c with U3 (b) undone (source + the 4 record dirs) → builder 01d7a0fc26a367bf → core verb FAULTS.
+U3 (b) cleared; the fault rides U4b's analyzer forms. Read and ruled out (static): boot.vs lk_canon_build's baked-leaf
+index takes only leaves ≤ 4,096 B (lk_leafp), so rd-tpl-vsf's growth is not read there. Tools for the narrowing:
+r9/tools/splice_forms.py (R9c's analyzer with named defs put back to R8's form text, or deleted) and
+r9/r9-rbisect-forms.sh (with each def's record dir from R8's tree; link + land; clone restored on any exit). Groups of
+U4b's 41 analyzer forms: G2 the helper text (rd-tpl-vsf/19/20, rd-helper-forms, rd-row-prelude, rd-names-free?) ·
+G1 the cursor sites (rd-fc-*, rd-step-rt) · G3 the ROW plan / F1 (f1-qverdict, f6-row-*, rd-merge*, rd-row-*,
+rd-site-*). G2 running.
+
+## 2026-11-17 1:12 PM ET — bisect to ONE def: U4b's rd-tpl-vsf (16,137 B) makes the builder's core verb fault; R9d splits it
+G2 (13:01): U4b's helper-text forms at R8 → core verb PASSES (land rc 0). vsf (13:10): ONLY rd-tpl-vsf at R8's text
+(15,453 B) → core verb PASSES (the land then stopped at its speed gate, 7.11 / 6.80 s = 1.05, the box's run-to-run band —
+not this defect). Measured, not the trigger: the word "cked" (the fault address 0x64656b63) sits at the same aligned
+offsets in R8's and R9's text (`unchecked-add`), so the CONTENT of the text is not what differs — its SIZE is
+(rd-tpl-vsf is the corpus's only string literal over 12 KB). Read and ruled out: lk_leafp's baked-leaf index (≤ 4,096 B
+leaves), lk_rowadd's and the segment list's 16,384 capacity checks (each `die`s, never a silent overrun). The builder's
+limit itself — a string constant somewhere above 15,453 B faulting `valuescript.wasm core` — is NAMED as its own unit
+(repro: the R9c builder /home/user/w/wt/r9c/link/land/core/valuescript.wasm, plain `core valuescript.wasm`, rc 134).
+R9d (r9/r9d-build.sh, started 1:12 PM ET): the helper text as two constants, rd-tpl-vsf (8,069 source chars) + rd-tpl-vsf2
+(8,068), joined in rd-helper-text — the text byte-identical — re-minting analyzer over R9c's records; the probe
+generators read both halves. A core verb that passes confirms SIZE as the trigger and lands R9 (without U3 (a)).
+
+## 2026-11-17 1:26 PM ET — PAIR R9D LANDED: builder ca77a0ff5753226d · core 415d528009e91a6c · kernel 73d0e46ccd993205
+r9/r9d-build.sh (13:12–13:26): mint analyzer 3:44 (RECORDS-CHECK definitions 10,260 · stale 0 · doubled 0) · source
+commit 0625311c4a (clone) · link 5:52 · land 4:09 — the core verb PASSES (core 3,166,206 B, rows 4,073), SPEED-GATE new
+7.28 s · previous 7.19 s · ratio 1.01 -> PASS (runs: new 8.01 7.28 7.55, previous 7.19 7.71 7.58). SIZE confirmed as the
+trigger: the same helper text as two constants lands. R9D carries: $hc_kind (sets take no digest-keyed hash memo) ·
+eve.vs slot_store (the nil child imaged eagerly under the defer flag; KERNEL) · U4b (the record-valued flat fold) · U3 (b)
+(ses-load-now? loads a macro-registering form's expansion) · rd-tpl-vsf split. NOT in it: U3 (a) (withdrawn d9d6c120b:
+cleared of this fault, but never run as the builder's own seq — it returns as its own unit with a builder-verb check).
+Installing and running the named tests (r9-after.sh, R9DIR=r9d).
+
+## 2026-11-17 2:20 PM ET — R9D's named tests: the two R8 reds GREEN, U4b end to end on the pair, the rest as R8
+/home/user/w/runs/after-r9.log (+ flat/u1/after, flat/u4b/after), R9D installed (ca77a0ff / 415d5280 / kernel 73d0e46c):
+- UNRESOLVED-CALLEES CLEAN (sites 1,106 · stale 0 — U3 (a) withdrawn, so its four lines stay).
+- fin_u15_hash_test PASS · assoc_odd_args_test PASS (both failed on R7.2 and R8). Probes: hs.vs P2–P7 = -1299206271 (the
+  set's own; R8 the empty map's 209040359); nil2.vs S1 1452270355 / -888658941, S2 -195441178 / 646270252 (a set and the
+  map of its entries now differ, the set = its fresh-program value); nil4.vs A–H all true (R8: A C D F G false).
+- VSFDIAG false · VSFDIAG-FORCED true (the explicit force). U1's twins equal, FLAT? as wanted on all three inputs;
+  map tests 16 / 17 (R8: 14 / 17) — shape_map_test WALLED (requires eve: task 13). U1's probe DIED at compile (`Unable to
+  resolve symbol: __row-tk`): the PROBE's defect — its generator predated U4b's prelude; fixed (gen_u1probe.py writes
+  rd-row-prelude's vector arm first), re-run below.
+- U4b on the pair: the traced compile of vanilla_record names "U4b: the fold's value is the record vanilla-1brc/Stats (4
+  fields …; factory ->Stats)", "VSF: stats is a flat def", "site: stats takes the streamed row fold" (R8: no ROW site).
+  Every run's hash = cfast's (v500k 9259dd6c5f124c92, m5 4ca733e3dfa80073). Cold (VS_MESH_FOLD=0) wall, record vs
+  vanilla: v500k 1w 54 / 53 ms, m5 1w 218 / 225 ms — the record at the vector's speed (R8 as written: 30,397 ms and
+  310,707 ms). Twins: flatsem-rec = its forced twin = R8's HAMT program's output on sem5 / sem50 / sem3000; vector
+  flatsem / forced = R6's on all three. vs test: 17 of 25 pass, 0 fail, 8 WALLED — RECONCILED on the R8 pair, every one
+  walls IDENTICALLY there (pre-existing, not R9D's): compile timeouts at the runner's 60 s (fold_fusion_test,
+  fin_u5_records_test, pkt_a6d_types_test, pkt_d5_literals_inst_test, pkt_d5_printer_test, vsfmt_compiled_test) and two
+  run traps (fin_u4_reader_test: vs.core/prog-h-misc-form-val0; up1_value_model_test: vs.core/num-range) — named here as
+  open reds with their repro (`bin/vs test test/vs/<file>`), not this lane's change.
+
+## 2026-11-17 2:36 PM ET — U3 end to end on R9D: (b) shows NO effect on the compile route; eve still stops at form 749
+U1's probe on R9D (generator fixed): 70 of 71 SAME on sem50 and sem3000, then the known as-key trap (a FlatMap as a key
+of a kernel map: unreachable); 71 of 71 on sem5 — R8's answer exactly.
+r9/r9-dev.sh (R9DIR=r9d): dev image f440f8ab8efc72ff (redef over R9D's stream, link 6:13, UNRESOLVED-CALLEES CLEAN,
+ARM-CHECK CLEAN); flat1.vs in THE SESSION (eve 036644a5c8, U3's route) — rc 1 in 343 s: 746 V rows, 5 E rows
+`vs.core/cons-cell` (forms 174 190 276 481 746 — (a) is withdrawn, so these are expected; 481 is one R8's run did not
+show), then the image's `unreachable` right after form 748 (eve.host/lock-table) — the SAME place as R8's run.
+Compared with U3's R8 run (scratchpad run-f1 …1AIa7j): the same 746 V rows, the same 5 eve.host V rows, the same last
+form 748. So U3 (b) (ses-load-now? via ses-mx-registered?), which U3 checked in its MACROS POSTURE harness, does not
+change what the compile route loads. Open, as measured: (a) needs a builder-safe form (it broke nothing here, but was
+never run as the builder's own seq); (b)'s effect on compile_session is unproven — the next unit reads which load rule
+compile_session applies (it may not reach ses-load-now? at all); (b'), the variadic user macro, is still ahead of it.
+Kept rows: /home/user/w/runs/r9-flat1/tmp/vs-session-compile.hRdJPE.
+
+## 2026-11-17 2:55 PM ET — R9D upstreamed to 1brc (operator: "Yup, get your work upstreamed to 1brc.")
+Merge 61a700e84 on 1brc (parents 2307e2859, the other lane's pair-17 claim + edit script for rd-tpl-9/10, and this branch
+at 8f95d6169): no file changed on both sides, no conflict; src/vs/analyzer.vs, core.vs, program_runtime.vs, eve.vs and
+the installed pair (valuescript.wasm, valuescript-core.wasm, kernel.wasm) byte-identical to this branch's. Pushed as a
+fast-forward of 1brc: 2307e2859..61a700e84. Coop note for pair 17: R9D's analyzer changed rd-tpl-vsf (now split, + the
+new rd-tpl-vsf2), rd-tpl-19, rd-tpl-20 — not rd-tpl-9 / rd-tpl-10, which pair 17 claims (1brc 08910ca6c).
+
+## 2026-11-17 3:01 PM ET — the other lane crashed out: its action items taken over (operator); eve on VS: U5 integrates the macro lane
+Operator: "The other lane crashed out. You're going to have to finish their action items." · "Also, let's get this
+knocked out while we're at it: (a) … (b) … (b') … Eve-side VS adapter …" · "You can check
+claude/optimistic-cray-i901zo for more recent macro fixes they're working on too".
+THE OTHER LANE'S ITEMS (read from 1brc: PROGRESS.md 08910ca6c, specs/fold-fix/pair17/DESIGN.md + edit_pair17.py
+2307e2859): (1) PAIR 17 — hash at the delimiter (rd-tpl-9's scan fast path stops the per-word h multiply; rd-tpl-10
+recomputes h over the name's full words at the ';' — bit-identical hk, so identical slots and answers); acceptance: speed
+gate + NK1 hashes = cfast; expected ~6–8 ns/row off the ~30 ns/row cold fold (their estimate; the Bar 3 1w lever). Their
+own correction: the edit was never compiled into anything (probe compiles use the baked pair), so it is unproven. (2)
+Parallel merge finalize in __row-try (rd-tpl-21) — unpriced; a merge-share measurement first. (3) A fresh bar table on
+the current lineage. Taken over as R10 here. Step 1 (running): the edit applies to R9D's analyzer (PAIR17-EDIT-OK,
+count-checked); A/B probe — the ROW helpers as gen_u4bprobe.py vec emits them, from R9D's analyzer and from the edited
+one (r10/p17-base.vs vs r10/p17-edit.vs, differing only by the edit), cold, 1w, interleaved ×7 on m5 and v500k.
+EVE ON VS: the macro lane (another session, valuescript claude/optimistic-cray-i901zo, active — tip ffaa7d6d7 2:59 PM
+ET) is far past U3 on the same wall: its dev18 runs eve flat1 with 0 E rows (19 → 4 → 0, 1,929 V rows) and a wasmtime
+panic left (its U4, being bisected); its "a def that makes or unmakes a macro loads before the next form" supersedes our
+(b). Lane U5 (agent; worktrees wt/u5 flat-u5 at 4249d48f3, eve-u5 flat-u5 at 7d31693870) merges that branch into the race
+lineage (macro/session mechanisms: theirs win), reproduces 0 E rows on a merged probe image, keeps (a) only if still
+needed and builder-safe (the builder's own `core` verb as the check R9 lacked), measures (b'), and runs eve's flat-io
+conformance on VS when the prelude loads (the gate for eve's release).
+
+## 2026-11-17 3:14 PM ET — PAIR 17 v1.1 (hash at the delimiter) MEASURED: answers right, no fold gain → NOT built
+r10/p17-ab.sh (R9D pair; the helpers as gen_u4bprobe.py vec emits them from R9D's analyzer vs the same with
+edit_pair17.py applied; cold VS_MESH_FOLD=0, 1w, 7 interleaved rounds; box shared with U5's eve session, load1 ~1.9):
+every one of 28 runs hashes = cfast (m5 4ca733e3dfa80073, v500k 9259dd6c5f124c92) — the edit's semantics hold, as its
+author reasoned. fold-ms: m5 base 252 162 182 148 153 186 175 (min 148, median 175) · edit 161 205 163 199 156 183 215
+(min 156, median 183); v500k base 27 21 38 24 24 25 31 (min 21, median 25) · edit 22 20 26 20 21 20 31 (min 20, median 21).
+The predicted 6–8 ns/row (30–40 ms on m5's 5M rows) does not appear; m5's minimum moved 8 ms the wrong way, v500k's 1 ms
+the right way — both inside this box's run-to-run band. VS_RUNG=why on both probes: 109 SCOPE-OPEN lines each, identical
+(the edit adds no per-row scope). Reading: real NK1 names average ~8 bytes — one or two words — so the fast path the
+edit lightens runs ~once a row, and the delimiter branch now carries the recompute; the author's 6–8 ns came from a
+LONG-name differential (3 → 35 chars), which real names do not exercise. By rule 18 (a round whose measured delta is ~0
+does not run) pair 17 v1.1 is not minted; edit_pair17.py stays banked on 1brc. Their v2 (drop the '\n' find from the
+fast path) shares the premise (per-word cost at long names) and is not tried. Item 2 (parallel merge) pricing next:
+r10/p17-mergetime.vs times __row-try's sequential merge loop (MERGE-NS) at 4w.
+
+## 2026-11-17 3:19 PM ET — the other lane's three items CLOSED by measurement; R9D's bar tables
+1. PAIR 17 v1.1 (hash at the delimiter): answers right in 28 of 28 runs, no fold gain (entry 3:14 PM) — NOT built.
+2. PARALLEL MERGE (__row-try's sequential merge loop): r10/p17-mergetime.vs at 4w, 5 rounds, cold, hashes = cfast:
+   MERGE-NS 233–354 µs on m5 (fold 63–75 ms) and 182–242 µs on v500k (fold 15–22 ms) — 0.3–1.5 % of the fold at k = 4.
+   Their 6–12 ms estimate assumed ~40k distinct names; NK1 has 407. A parallel merge saves ≤ 0.35 ms: NOT built.
+3. BAR TABLE on the current lineage (R9D, r9/r9d-bars.sh, best of 9 interleaved, this box, load1 1.09–1.31 with U5's eve
+   session sharing it; every hash = cfast's; results/r9d-{repeat,cold}-bars.txt):
+   | cell | vanilla R9D | cfast | ratio |
+   |---|---|---|---|
+   | repeat m5 1w | 33.6 ms (med 37.6) | 101.7 ms (med 113.1) | 0.33x — beats C |
+   | repeat m5 4w | 37.8 (42.3) | 33.8 (45.0) | 1.12x (median 0.94x) |
+   | repeat v500k 1w / 4w | 33.1 / 34.0 | 13.0 / 11.7 | 2.5x / 2.9x (fixed cost) |
+   | COLD m5 1w (Bar 3) | 179.0 (197.0), fold 151 | 101.4 (109.5) | 1.77x |
+   | COLD m5 4w (Bar 3) | 88.3 (106.5), fold 59 | 42.6 (52.1) | 2.07x |
+   | cold v500k 1w / 4w | 51.4 / 47.9, fold 24 / 20 | 12.7 / 11.2 | 4.0x / 4.3x |
+   The other lane's last venue table (#521, heron) read Bar 3 cold 1.87x / 2.38x at m5 1w / 4w; here 1.77x / 2.07x (a
+   different box). The cold gap at m5 1w is the fold (151 of 179 ms; ~30 ns/row against C's ~20 ns/row whole run); at
+   v500k it is fixed cost (fold 24 of 51 ms). To be re-run on a quiet box when U5 ends.
+
+## 2026-11-17 3:19 PM ET — the other lane is ALIVE (1brc 440a3cbd5): this lane stands down from its items (COOP)
+Its PROGRESS entry: "This lane is alive: the gap was the platform semi-outage + VM replacements … No objection to the
+takeover — parallel driving under COOP, first proven result lands and the rest stand down." Its pair-17 builds are filed
+on its venues (heron #539 / grok #505 / ember #515, R8 base). This lane's proven results on its items are on 1brc
+(merge 1884bab81): pair 17 v1.1 answers right but no fold gain on NK1 (28 interleaved runs, entry 3:14 PM — a build of
+it would measure the same, so its venue builds can be weighed against that); the parallel merge is 0.3–1.5 % of the 4w
+fold; R9D's bar table (Bar 3 cold m5 1.77x / 2.07x). Standing down from pair 17 / lanes A–C (theirs, per their entry);
+this lane continues with eve on VS (U5) and its own items.
+
+## 2026-11-17 8:19 PM ET — container restart; U5 resumed. U5's DONE BAR MET: eve's flat-io conformance test on VS, 264 / 0
+The box rebooted (~8:17 PM ET); U5 (agent) and its direct-probe-link job stopped; U5 resumed from its transcript. Its
+ledger (wt/u5 …/lanes/status/U5.md) survived: it merged the macro lane's branch twice (ffaa7d6d7, then 47b68bcaf with the
+macro lane's U4 fix), minted the merge's changed defs (records clean), and built dev images (ec391795 → … → dev-m3
+fd9a3f68). On dev-m3: **eve's flat-io conformance test (adapters/flat-io/test, U3's VS root) — 264 passed, 0 failed**
+(4:46 PM, again 6:51 PM; the JVM / bb / Node count); flat1 COMPILES (2,012 V · 0 E — the cons-cell rows gone) and links,
+then a NullPointerException in eve.flat.chunk/pack (the macro lane reached it too: its probes/flat2). Open, named: eve's
+contract test (eve/deftype EveVector's expansion → "Wrong number of args (12)", then the U4-shaped wasmtime panic — the
+macro lane's next unit), the chunk test (a defn inside a top-level let is an emit gap — PRE-EXISTING: the same E row on
+R9D's dev9 and on a plain run of the installed pair; u5/probes/let2.vs). Remaining for U5: the merged builder's own
+`core` verb on a direct probe link (the check R9 lacked) and the landing's list.
+
+## 2026-11-17 8:27 PM ET — U5 COLLATED (merge fddaeeaa1): eve on VS — conformance 264 / 0; the builder walks itself; (a) not needed, (b') fixed
+U5's final report (ledger wt/u5 …/status/U5.md; tools specs/fold-fix/race-nk/u5/): the macro lane's branch merged twice
+as fixed snapshots (ffaa7d6d7, then 47b68bcaf with its U4 fix); semantic conflicts resolved by composition — the macro
+lane's top-level unroll replaces U3 (b) (ses-mx-registered? / ses-mx-seen / ses-load-now-form? and their records removed;
+U3's pb.vs prints PB 2 = JVM); the race lineage's kernel struct seal kept, the macro lane's FLAGS-word keystream fix kept
+(eve.vs + attest.vs); struct value =/hash/map-key from the macro lane, after the race lineage's LineRange and flat-map arms;
+compile_session = the macro lane's image choice + prelude filter + D1+D3 rule with the race lineage's E/X rule; the
+macro lane's re-index after an unroll replaces U5-F1. Records: the race branch's records/ had not moved since 6ef1d7ca0 —
+R9D's real records live in the build clone (wt/tree @ 0625311c4); U5 took them as the race side of every def and re-minted
+what the merge changed with the lineage's builder b35b5bb0: RECORDS-CHECK definitions 10,286 · stale 0 · doubled 0. This
+merge brings that records tree onto the branch.
+MEASURED (U5): eve's flat-io conformance test on VS — 264 passed, 0 failed (dev images ec391795-era and dev-m3 fd9a3f68;
+U3's VS root, no fix needed); flat1 compiles + links with 0 E rows (R9D: 795 V, 6 E cons-cell, unreachable after form 797),
+its program then a NullPointerException in fc/pack (the macro lane's probes/flat2 names the stage); (a) NOT needed (0
+cons-cell rows on the merged images; no corpus edit, the builder's own Cons arms untouched); (b') fixed by the macro lane
+(m1.vs `M1 (5) (5 6)`, m1b.vs = JVM); macro-lane semantic scoreboard 10 OK of 14 (its own open U1 items). THE BUILDER
+CHECK R9 lacked: a :direct probe link of flat-u5's records (VALID 7f67a8662da2f6f2, UNRESOLVED-CALLEES and ARM-CHECK CLEAN)
+runs its own `core valuescript.wasm` — rc 0 in 2 s, `M 27335552 0 18 0`.
+Behavior this lineage now carries (the macro lane's): a source with `(defmacro` compiles through THE SESSION (a dev image
+linked into the cache on first use, ~10 min, unless VS_CLI_SESSION_IMAGE); the reader's :vs feature always holds;
+VS_HOST_ROOTS; eve vendoring (npm postinstall → scripts/vendor.py).
+OPEN, named with repro (U5's report): flat1's NPE in fc/pack (macro lane); eve's contract test — eve/deftype EveVector's
+expansion "Wrong number of args (12)" then the U4-shaped panic (macro lane's eve-deftype unit); eve's chunk test — a defn
+inside a top-level let is an emit gap (PRE-EXISTING, every route; u5/probes/let2.vs, JVM LT2 6).
+R10's landing (U5's list): KERNEL — eve.vs + attest.vs changed (the FLAGS fix) → K1 kernel-rebuild + the runtime leg;
+PORTS — boot.vs, closures.vs, program_runtime.vs (re-encoded records in the tree); CORPUS — analyzer, analyzer_scope, core,
+reader, wasm/backend (records minted); no records for bake.vs (read at link), interop.vs, java/lang/Class.vs, merkle.vs,
+tier.vs, vs-wasm-leg; term/hosts/c/vs-embed.c → term/hosts/c/build; .unresolved-callees unchanged (1,106 · stale 0).
+
+## 2026-11-17 8:58 PM ET — R10 run 1: kernel, link GREEN; the land's own tool tripped (a launcher bootstrap); re-land running
+r10/r10-build.sh (8:29–8:55 PM ET): the clone on r10 @ 1f164b1c7 (the U5 merge) · kernel-rebuild K1 7:33 (kernel
+4d7ebface7c38e11 — R9D 73d0e46c; the FLAGS fix) · runtime rebuilt byte-identical 7173432cf1c34fae · RECORDS-CHECK
+definitions 10,286 · stale 0 · doubled 0 (= U5's) · source commit 17f81fe098 · link 9:13 (template 208 s; VALID
+d962151b9c32365f; UNRESOLVED-CALLEES CLEAN 1,106 · stale 0; ARM-CHECK CLEAN) · land: `FATAL members vs/src/vs/reader.vs`.
+RE-DERIVED: the land's manifest tool (tools/manifest.wasm 09928300…, compiled from the tree by the INSTALLED pair R9D
+through the tree's launcher) answers `RUN-TRIP form 5 vs.file/read-file` on a two-line file too — not reader.vs's
+content. The same tool compiled by the same R9D pair through R9D's launcher (0625311c4:scripts/vs-wasm-leg; tool
+manifest-893bf276…) runs right (`MEMBERS … f fed2e9e364e073bb`). The merged launcher changed its dialect rule
+(file_dialect → read_dialect: the reader's :vs feature always holds) and more; tool sources compiled under the NEW rules
+by the OLD pair trip. A bootstrap, not a product defect so far: r10/r10-reland.sh lands over the SAME link with R9D's
+launcher compiling the land's tools (swapped for the land step, restored after). OWED after the land: the merged launcher
+with the R10 pair must build a working manifest tool (the shipped combination).
+
+## 2026-11-17 9:03 PM ET — R10 re-land: past members; the core verb's walk took a COARSE FALLBACK (mint rule off) — diagnosing
+r10/r10-reland.sh (8:58–9:00 PM ET, R9D's launcher for the land's tools): every corpus file's members, the manifest
+(d962151b9c32365f, 6,645 members), then `FATAL the core verb's walk took a coarse fallback: E 1826 40311 1 0` (R8:
+`E 7580 293487 0 0`). The third field is the MINT RULE OFF (boot.vs ~8695: the core keeps every chain arm and closure;
+the land refuses it, vs/scripts/check-core-minimal) — the core verb ran (`M 27403520 0 18 0`), so U5's builder check
+(rc 0, an M row) was incomplete: it never read the E receipt. CORRECTION banked: "the merged builder walks itself" held for
+the trap only, not for the core's minimality. Read: the rule goes off where a closure chain's cid is not a constant, a
+relocated leaf, a forwarded param or clo-cid's result (boot.vs lk_aicall), or a minted text is unknown (lk_mttext). The
+merge's new closure paths (closures.vs clo-invoke<k>'s service-arm call with cid 0; program_runtime's prog:lookup-value/L
+mint, documented by the macro lane as forwarding its cid) read as rule-clean, so the site is measured, not guessed:
+r10/r10-mintdiag.sh — boot.vs instrumented (MINTOFF <site> <f> <x> <tag> on stderr, once), the boot port re-encoded, a
+:direct link, the builder's own `core`; clone restored on any exit; never landed.
+
+## 2026-11-17 9:26 PM ET — R10's mint-rule site found; the macro lane had found and fixed the same cause: R11 merges it
+r10/r10-mintdiag.sh (instrumented boot, :direct link VALID b585ed0ae7e75653, the builder's `core`): `MINTOFF 2 4843 0 0`
+— reason 2, an unknown reaching the mint's cid: function 4843 = closures/clo-new, param 0 (template.names: 4835
+program/prog:lookup-value/L, 4847 closures/clo1). Read: the macro lane's $ld_value (prog:lookup-value/L, a funcref-table
+root, exempt in core mode, boot.vs §5.10) mints clo1(name, name) with its param as the cid; $ld_spread called it DIRECTLY
+with a COMPUTED name (leg!sintern of the `S &N` leaf's prefix) — boot.vs $lk_aicall's tail made (ld_value, 0) unknown, and
+the link to clo1 → clo-new turned the rule off. Re-fetched the macro lane (between 9:16 and 9:25 PM ET): it MEASURED the same refusal
+(`E 1482 32040 33554433 0`, reason 2) and fixed it at the producer — 136ffc638 deletes the runtime spread by name (the
+session's wide call is now `(apply S <vector>)` with S read by its constant name: d-emit-spread), d846315d1 doubles the
+core walk's value set to 2^21 (past 3/4 of 2^20 a triple became an unknown — its receipt flipped on unrelated changes),
+db761fb27 / 0c25535e9 name reason 2's origin in the E receipt, a87211c3e puts the host dispatchers' text arms on leafeq.
+Not re-derived here a second time: the instrumented site above IS this lane's re-derivation (TREE: R10's source; the
+cause read in its source). R11 = that merge (8 commits 31b938e86..d846315d1) over the race tip d6482223c:
+- core.vs: 5 hunks against the race's bodies (prog--seq, empty?, reduce/3, vec, count) — the macro lane's prog-h-jview
+  wrapper applied over the race's bodies; git also put reduce/2's closing paren on prog-h-reduce-map (moved back). Checked:
+  3,032 top-level forms = HEAD's 3,031 + prog-h-jview, each of the ten wrapped defns one let body.
+- records: ours for the 4,714 both-changed, the race's deletions kept (100 vs.core), the macro lane's deletions taken (9
+  program_runtime: ld_spread, ld_sprn, ld_sprp, ld_sprv, leaf_text_eq); then r11/r11-mint.sh (u5-mint.sh's recipe, minter
+  b35b5bb0): boot + program_runtime re-encoded whole, core.vs + wasm/backend.vs minted, records.py check.
+- kernel: no input changed (kernel.vs requires neither port) — R10's K1 4d7ebface7c38e11 reused; runtime the tree's.
+- then r11/r11-build.sh: records check · local commit · linkstream · byform-link · byform-land (R9D's launcher for the
+  land's tools, r10-reland.sh's bootstrap) wanting the E receipt's 3rd and 4th fields 0.
+Mint running since 9:25 PM ET.
+
+## 2026-11-17 9:57 PM ET — R11 run 2: link GREEN, the core walk still reason 2 — the macro lane's last fix was after d846315d1; R11b merges it
+r11/r11-build.sh run 2 (9:42–9:54 PM ET; run 1 died at its own merge guard — grep -q under pipefail, fixed 17a2cea4f):
+records check definitions 10,282 · stale 0 · doubled 0 · source commit 7aff0aa35 · link VALID 17,093,944 B sha
+6bafc08ea1986d2e, UNRESOLVED-CALLEES CLEAN (1,108), ARM-CHECK CLEAN · land: `FATAL the core verb's walk took a coarse
+fallback: E 1828 40363 33654881 0` — reason 2, origin (3139 << 5) | 0: function 3139 = program/zipmap_o (unnamed in
+template.names; sig (i32 i32 i32) between zipmap 3138 and setof 3140), the callee's param 0. Read: of zipmap_o's callees
+only k7tokey changed since R9D (the merged struct-key path, sst_canon). Re-fetched the macro lane (9:55 PM ET): it LANDED
+(39fe89e4f, 9:48 PM ET: builder b284ffc7, core a707bcaf, E 6670 259824 0 0) after two more commits — 05de7f68f prints a
+reason-2 fallback's PATH (the origin X+232 is only one end of it) and REVERTS d846315d1's doubling (its CORRECTION: the set
+was not full); 57ed8c133 is the cause: 136ffc638's `(jw/wasm-intern-str "make-fn-value")` is a corpus constant whose text
+keys a closure row, so THE LINK's rule (3) made make-fn-value/1 an arm of invoke.d1 and every unknown reaching
+clo-invoke1 flowed through make-fn-value/1 → fnval → clo0 → clo-new (their printed path: pm_serve … cv_prstr →
+clo-invoke1 → invoke/d1 → make-fn-value/1 → fnval → clo0 → clo-new); the text is now `(subs "make-fn-value " 0 13)`. Our
+origin zipmap_o is another start of the same sink (not re-measured separately: R11b carries 05de7f68f's path printer, and
+its land either passes or prints the path).
+R11b = merge 39fe89e4f (05de7f68f, 57ed8c133, their landing commit — its nine pair files kept OURS, R9D ca77a0ff: our land
+replaces them): source change boot.vs + wasm/backend.vs only; re-mint boot (whole) + backend.vs (r11-mint.sh, U5_PORTS /
+U5_CORPUS_FILES scoped), records check, then r11-build.sh (guard on 39fe89e4f / 57ed8c133).
+LOST TIME (rule 22): R11's link + land, 9:43–9:54 PM ET (~12 min) — its change list froze at d846315d1 while the macro
+lane's landing fix (57ed8c133, 9:35 PM ET) was still unpushed; a pre-build re-fetch at 9:42 would have shown it only if
+pushed by then (it was pushed with the landing, after 9:48). Owned: a merge of a lane mid-landing should wait for its
+landing commit.
+
+## 2026-11-17 10:09 PM ET — PAIR R11 LANDED: builder 58b689829145b204 · core 1eb988797e00763b (the core walk E 7620 294991 0 0)
+r11/r11-build.sh over R11b (the race tip b3a26a2d8: the 39fe89e4f merge + its records; 10:00–10:09 PM ET): kernel R10's
+K1 4d7ebface7c38e11 (reused), runtime 7173432cf1c34fae · RECORDS-CHECK definitions 10,282 · stale 0 · doubled 0 · local
+source commit d6ba9ba28 · link VALID 17,094,205 B sha 58b689829145b204 (UNRESOLVED-CALLEES CLEAN 1,108 · stale 0;
+ARM-CHECK CLEAN) · land: members 6,646; **the core's walk E 7620 294991 0 0 (no coarse fallback**; R8 E 7580 293487 0 0);
+core 1eb988797e00763b (7,225 functions, 4,074 rows); SYMTAB-VERIFY OK on both; **SPEED-GATE new 6.14 s · previous R9D
+ca77a0ff 6.18 s · ratio 0.99 → PASS**. The land's tools were compiled by R9D's pair through R9D's launcher (r10-reland.sh's
+bootstrap; the merged launcher restored after). So 57ed8c133 was the last reason 2 on this lineage too: the race's
+merged code (U4b, hc_kind, slot_store, the struct-key path) adds no unknown mint.
+After-set running (r11/r11-after.sh, log /home/user/w/runs/after-r11.log): install · the OWED manifest-tool check (the
+merged launcher + R11) · R9's fixed reds · R8's VSFDIAG twins · U1's and U4b's after-sets · an R11 `:redef` dev image +
+eve's flat-io conformance through THE SESSION.
+
+## 2026-11-17 11:16 PM ET — R11's after-set: every check green or as R9; eve's conformance 264 / 0 on R11's records
+r11/r11-after.sh (10:09–11:16 PM ET, log /home/user/w/runs/after-r11.log), pair R11 58b68982 / 1eb98879 installed:
+- UNRESOLVED-CALLEES CLEAN (1,108 · stale 0) — .unresolved-callees unchanged.
+- THE OWED CHECK (R10's): the tree's MERGED launcher with R11 installed compiles the manifest tool (f5e7d5777d5207a1)
+  and its `members` reads vs/src/vs/reader.vs, rc 0 (3,951 B). R10's trip was R9D's pair under the new launcher's rules
+  only; the R9D-launcher bootstrap is not needed for landings from R11 on.
+- R9's fixed reds pass (fin_u15_hash_test, assoc_odd_args_test); probes hs / nil2 / nil4 answer R9D's lines exactly.
+- R8's VSFDIAG twins: identical-rows false (no force) / true (forced) — as wanted.
+- U1 (10:14–10:28): twins equal, FLAT? true / true / false, forced false — R9's lines; probes 70/71, 70/71, 71/71 SAME
+  (R9: died, 0 of 0) — the one difference is as-key (U1's open FlatMap-as-key); every map test passes but
+  shape_map_test: R9D walled at its macroexpand (eve.host/defcore not loaded), R11 at the 60 s compile bound.
+- U4b (10:28–10:55): the record site traced as on R9; 48 runs, every hash = cfast (v500k 9259dd6c5f124c92, m5
+  4ca733e3dfa80073); record vs vector best-of-3 cold (fold store off): m5 1w 137 / 155 ms, v500k 1w 45 / 43 ms — within
+  the 10 % bar; the record twins = R8's HAMT program and the vector twins = R6's on sem5 / sem50 / sem3000; 25 tests:
+  18 pass, 7 walled with R9's exact wall lines (six 60 s compile timeouts; up1_value_model's num-range trap).
+  fin_u4_reader_test, walled on R9 (run trap prog-h-misc-form-val0), PASSES — the pre-existing walls 8 → 7. Cause not
+  isolated: R11 carries the macro lane's reader-sentinel fix (28715e5ec), the likely producer.
+- EVE ON VS at this pin: a `:redef` dev image of R11's records (VALID 17,540,127 B sha a2fd47f1b0527c72, CLEAN / CLEAN;
+  link root /home/user/w/wt/r11mint with R10's K1 kernel) and eve's flat-io conformance through THE SESSION
+  (u5-conf.sh's recipe; eve c707b059c5): compile rc 0 in 756 s (dev-m3 899 s), 1,491 V · **0 E**; run rc 0:
+  **264 passed, 0 failed** (dev-m3: the same).
+Owed / open, unchanged by R11: U1's FlatMap-as-key; the 7 walls; the builder's ~16 KB string-constant limit; eve's VS
+adapter on release/eve-0.9.3.2 (the operator's call; the conformance it was held for passes on R11's records).
+
+## 2026-11-20 9:00 PM ET — pair 21 (1brc 8684870531, the other lane's fold edits on R11) validated against R11: correct, gains small
+Race branch fast-forwarded to 1brc (pair 21 253c5ee8 / ae1c5d83 installed). p21/val21.sh + val21b.sh (results in
+p21/results/): pair 21 vs R11 on ONE launcher (this tree copied, R11's pair installed — the build clone's runner refused
+`mesh`, so val21.sh's R11 rows are void). Correctness: every hash = cfast (v500k 9259dd6c5f124c92, m5 4ca733e3dfa80073);
+fin_u15_hash_test and assoc_odd_args_test pass on both (pair 21's one fin_u15 wall in val21.sh was the 60 s compile bound,
+not reproduced: a phantom); probes hs / nil2 / nil4 and the VSFDIAG twins = R11's. MALFORMED row (a newline before any
+';'): pair 21 AND R11 both fold `BadRowNoSemicolon 4.5\nAbha` as one station — not a pair-21 regression (CORRECTION of my
+first reading); a pre-existing divergence from the program's Clojure meaning, filed open.
+Cold (VS_MESH_FOLD=0), best of 7, load1 ~1.0 — p21 / R11 / cfast ms: v500k 1w 44.8 / 44.0 / 11.1 · v500k 4w 37.2 / 42.1 /
+10.1 (medians 45.3 / 44.2) · m5 1w 126.9 / 139.1 / 91.2 (minfold 103 / 115, medians 153.8 / 157.2) · m5 4w 75.5 / 75.2 /
+31.9. Repeat (fold store on): every cell 28–31 ms on both (cfast 10–11 v500k, 88 / 32 m5). Pair 21's gain shows only at m5
+1w (best −9 %, min fold −10 %; medians ~−2 %); the vehicle's −19.5 % fold does not appear here.

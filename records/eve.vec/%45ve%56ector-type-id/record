@@ -1,0 +1,13 @@
+vs-record 1
+name eve.vec/EveVector-type-id
+source vendor/eve/src/eve/vec.cljc
+span sha256:336101a64e0ebb857265386741ca5c32bc8cac1bd0c19d375906145e8f4bf0a4 28
+module value value.wasm sha256:2d39f21b49301365484aa7204c194e71fc6409e97f4fe95ed7b228eb8919e7c9 463 kind=2
+module meta meta.wasm sha256:36bdd9ce509c70fd81147bca1cb8dc0ab9812016833c8d1e7b606103c33ded40 490 kind=0
+leaf value 0 "eve.vec/EveVector-type-id"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.vec/EveVector-type-id"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

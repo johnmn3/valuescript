@@ -2,23 +2,25 @@ vs-record 1
 name vs.core/prog-h-mm-dispatch
 source src/vs/core.vs
 span sha256:98364f4c8585bbcc00110104e540d9af619c6f233c720560ff26a939aea74619 409
-module fn fn.wasm sha256:f0edac0e4abb4faa478a8b267bff57f952790e493488d3335fe6333439df2fbe 914 kind=1
+module fn fn.wasm sha256:96a1898370c5612456e8d319cdfd046f882c4a20456dd8444cf5b359b44f686b 966 kind=1
 leaf fn 0 "vs.core/deref"
 leaf fn 1 "vs.core/prog--nth--2"
 leaf fn 2 "vs.core/rt-accnew"
 leaf fn 3 "vs.core/prog-h-hof-applyv"
 leaf fn 4 "vs.core/prog-h-mm-best"
 leaf fn 5 "vs.core/rt-seqat"
-leaf fn 6 "No method in multimethod '"
-leaf fn 7 "' for dispatch value: "
-leaf fn 8 "vs.core/vs-pr-str"
-leaf fn 9 "vs.core/prog--str--4"
-leaf fn 10 "vs.core/rt-map0"
-leaf fn 11 "\x02:vs-type"
-leaf fn 12 "java.lang.IllegalArgumentException"
-leaf fn 13 "vs.core/rt-passoc"
-leaf fn 14 "\x02:message"
-leaf fn 15 "throw-error"
+leaf fn 6 "vs.core/vs-pr-str"
+leaf fn 7 "No method in multimethod '"
+leaf fn 8 "vs.core/prog-h-str1"
+leaf fn 9 "vs.core/rt-scat"
+leaf fn 10 "' for dispatch value: "
+leaf fn 11 "vs.core/rt-map0"
+leaf fn 12 "\x02:vs-type"
+leaf fn 13 "java.lang.IllegalArgumentException"
+leaf fn 14 "vs.core/rt-passoc"
+leaf fn 15 "\x02:message"
+leaf fn 16 "throw-error"
+inline vs.core/prog--str--4
 inline vs.core/prog-h-throwable
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

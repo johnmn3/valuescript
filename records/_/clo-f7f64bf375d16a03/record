@@ -1,0 +1,11 @@
+vs-record 1
+name clo-f7f64bf375d16a03
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:8294eb540e31d195e8f66ddb8f8ed9a4cb4879489de450ba10391933e09d284c 1803
+order 1011073
+module clo-f7f64bf375d16a03 clo-f7f64bf375d16a03.wasm sha256:a2f7aeb62c484a384774c0688b39057803341a938adba2ea94e1ea603db51507 519 kind=1 cid=clo-f7f64bf375d16a03 capc=2 argc=1 arity=67
+leaf clo-f7f64bf375d16a03 0 "eve.flat.chunk/col-at"
+leaf clo-f7f64bf375d16a03 1 "eve.flat.chunk/flat-handle?"
+leaf clo-f7f64bf375d16a03 2 "eve.flat.chunk/unpack"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

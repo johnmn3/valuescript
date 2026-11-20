@@ -9,10 +9,16 @@ vs-pos 1 relative
 454 2 3 57 5 91 vs.analyzer/mx-acc-onto
 456 2 5 75 5 90
 542 2 3 57 5 91 vs.analyzer/mx-acc-onto
-711 2 -21 9 -21 96 and
-718 2 -21 9 -21 96 vs.analyzer/accumulator-1
+711 2 -14 14 -13 105
+718 2 3 29 5 93 vs.analyzer/accumulator-1
+<<<<<<< HEAD
 736 2 3 16 6 48 vs.analyzer/mx-acc-onto
 738 2 6 33 6 47
 824 2 3 16 6 48 vs.analyzer/mx-acc-onto
-993 2 -13 81 -13 98
+=======
+736 2 -32 13 -32 53 vs.analyzer/mx-acc-onto
+738 2 6 33 6 47
+824 2 -32 13 -32 53 vs.analyzer/mx-acc-onto
+>>>>>>> origin/main
+993 2 3 5 6 49
 1000 0 0 0 0 0

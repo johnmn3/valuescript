@@ -1,0 +1,13 @@
+clojure.core/merge
+clojure.core/nth
+eve.obj.impl/-obj-parts
+eve.obj.impl/write-field!
+eve.obj/field-info
+get
+list
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of
+vs.macros/defn-core

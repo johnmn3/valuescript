@@ -2,7 +2,11 @@ vs-record 1
 name vs.core/prog--clojure-repl--dir-fn--1
 source src/vs/core.vs
 span sha256:89140ba3b50a72b8ef6bffebf31ede7a2aa88d6bdd79bec6507b6d5a1df4d002 326
+<<<<<<< HEAD
 module fn fn.wasm sha256:c439f77ae44a611ab5fedc5d36a8632ab89cb93882dc3db0b854bcdda9a2e96d 1488 kind=1
+=======
+module fn fn.wasm sha256:fd2fc048e4a65710da64ebdfde0f0369425ea4f25ea35c9187c82b502b95c12c 3488 kind=1
+>>>>>>> origin/main
 module clo-0d725711668d9348 clo-0d725711668d9348.wasm sha256:e85d7bde54b0d23372343f342e8f0f50cce3d12637c96ef4379e69a6d264e544 406 kind=1 cid=clo-0d725711668d9348 capc=0 argc=1
 leaf fn 0 "vs.core/rt-ns?"
 leaf fn 1 "vs.core/rt-nil"
@@ -19,6 +23,7 @@ leaf fn 11 "vs.core/prog-h-throwable"
 leaf fn 12 "throw-error"
 leaf fn 13 "vs.core/rt-ns-name"
 leaf fn 14 "vs.core/rt-mksym2"
+<<<<<<< HEAD
 leaf fn 15 "vs.core/prog-h-str1"
 leaf fn 16 "vs.core/prog-h-doc-names"
 leaf fn 17 "vs.core/rt-vcount"
@@ -28,11 +33,54 @@ leaf fn 20 "vs.core/rt-accvec"
 leaf fn 21 "vs.core/prog--ns-publics--1"
 leaf fn 22 "vs.core/prog-h-kv"
 leaf fn 23 "vs.core/prog--sort--1"
+=======
+leaf fn 15 "vs.core/rt-map?"
+leaf fn 16 "vs.core/prog-h-uuid?"
+leaf fn 17 "\x02:uuid"
+leaf fn 18 "vs.core/-c2-get3"
+leaf fn 19 "vs.core/prog-h-str-object"
+leaf fn 20 "vs.core/prog-h-hier-class?"
+leaf fn 21 "class "
+leaf fn 22 "\x02:name"
+leaf fn 23 "vs.core/rt-str1"
+leaf fn 24 "vs.core/prog-h-struct?"
+leaf fn 25 " vs-struct-print"
+leaf fn 26 "vs.core/prog-h-struct-call"
+leaf fn 27 "vs.core/prog-h-doc-names"
+leaf fn 28 "vs.core/rt-vcount"
+leaf fn 29 "clo-0d725711668d9348"
+leaf fn 30 "clojure.lang.Seqable"
+leaf fn 31 "seq"
+leaf fn 32 "vs.core/prog-h-iface-method"
+leaf fn 33 "\x02:vs-type"
+leaf fn 34 " vs-jview"
+leaf fn 35 "vs.core/rt-var-find"
+leaf fn 36 "vs.core/rt-call1"
+leaf fn 37 "vs.core/prog-h-hof-each"
+leaf fn 38 "vs.core/rt-accvec"
+leaf fn 39 "vs.core/prog--ns-interns--1"
+leaf fn 40 "vs.core/rt-items"
+leaf fn 41 "vs.core/rt-state-fcount"
+leaf fn 42 "vs.core/rt-seqat"
+leaf fn 43 "vs.core/prog--meta--1"
+leaf fn 44 "\x02:private"
+leaf fn 45 "vs.core/rt-truthy?"
+leaf fn 46 "vs.core/rt-map-dissoc"
+leaf fn 47 "vs.core/prog-h-kv"
+leaf fn 48 "vs.core/prog--sort--1"
+>>>>>>> origin/main
 leaf clo-0d725711668d9348 0 "vs.core/rt-nil"
 leaf clo-0d725711668d9348 1 "vs.core/rt-seqat"
 leaf clo-0d725711668d9348 2 "vs.core/rt-mksym2"
 inline vs.core/prog--keys--1
 inline vs.core/prog--mapv
 inline vs.core/prog--ns-name--1
+<<<<<<< HEAD
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
+=======
+inline vs.core/prog--ns-publics--1
+inline vs.core/prog-h-str1
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+>>>>>>> origin/main

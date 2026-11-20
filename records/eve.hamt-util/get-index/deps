@@ -1,0 +1,13 @@
+clojure.core/merge
+eve.hamt-util/popcount32
+eve.host/long
+list
+vs.core/num-band
+vs.core/num-dec
+vs.core/num-long
+vs.core/num-ulong
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

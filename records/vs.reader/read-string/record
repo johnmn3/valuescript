@@ -6,4 +6,4 @@ module fn fn.wasm sha256:cad33d9c10dfc67858c2fed860b54dd60c8be433fb5ccf013e924df
 leaf fn 0 "vs.reader/make-reader"
 leaf fn 1 "vs.reader/vs-read-form"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=1a796d99619a16753bd688570ddaa1fe92f807ce23225e6a039b78f59a9fda22
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

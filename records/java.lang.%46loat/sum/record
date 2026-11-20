@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Float/sum
+source src/java/lang/Float.vs
+span sha256:df581168845024f8961811aa3042d368ad22977911dbfad58f9dd283174f36a0 38
+order 1007082
+module fn fn.wasm sha256:ab93f1a47341cb7288bf19a2029844644bc2d99709cd63c97004de81c89c8d43 465 kind=1 arity=66
+leaf fn 0 "java.lang.Float/round-float"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

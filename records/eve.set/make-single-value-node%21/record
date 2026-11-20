@@ -1,0 +1,61 @@
+vs-record 1
+name eve.set/make-single-value-node!
+source vendor/eve/src/eve/set.cljc
+span sha256:dc2cff520a32fe944849678fffbd9b07e756075035e9bdd8a2aefe6197b170d0 449
+module meta meta.wasm sha256:81d0a6f6cd74f1ee3b6ab2a53ed4e8ff0196c54a14f176ac706dea27301b8824 760 kind=0
+module fn fn.wasm sha256:c2f9bc10faadd6f41719185e9954ad20bae1de49984a5d14b99872e59c94d5b9 10181 kind=1 arity=67
+leaf meta 0 "eve.set/make-single-value-node!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01make-single-value-node!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sio"
+leaf meta 10 "\x01data-bm"
+leaf meta 11 "\x01vb"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "alength"
+leaf fn 1 "eve.set/NODE_HEADER_SIZE"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "number?"
+leaf fn 5 "eve.slab-io/domains"
+leaf fn 6 "deref"
+leaf fn 7 "mmap/i32"
+leaf fn 8 "nth"
+leaf fn 9 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 11 "eve.set/NODE_TYPE_BITMAP"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-band"
+leaf fn 14 "vs.core/num-ushr"
+leaf fn 15 "vs.core/num-mul"
+leaf fn 16 "mmap/u8!"
+leaf fn 17 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 18 "mmap/u16!"
+leaf fn 19 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 20 "vs.core/num-zero?"
+leaf fn 21 "vs.core/num-uint"
+leaf fn 22 "mmap/store-i32!"
+leaf fn 23 "mmap/i32!"
+leaf fn 24 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 25 "vs.core/num-pos?"
+leaf fn 26 "vs.core/num-lt"
+leaf fn 27 "aget"
+leaf fn 28 "vs.core/num-inc"
+leaf fn 29 "eve.deftype-proto.alloc/-sio-write-bytes!"
+inline eve.set/bytes-length
+inline eve.set/write-value!
+inline eve.slab-io/alloc!
+inline eve.slab-io/write-i32!
+inline eve.slab-io/write-u16!
+inline eve.slab-io/write-u8!
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

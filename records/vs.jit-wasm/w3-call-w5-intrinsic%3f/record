@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w3-call-w5-intrinsic?
 source src/vs/jit_wasm.vs
 span sha256:fb2ce4219dba5b8a80c3b91046a198aa64ff1411b0c660afaf2a1371f9c89017 638
-module fn fn.wasm sha256:72d02a42d96c2f01f63fa2ad48756fa6682430e780cb86cd38997071c96e9460 2521 kind=1
+module fn fn.wasm sha256:4bdd344b4201028e14ee7ce973b5932c44a908a9287d4a227049cb5553ad3fd4 2521 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-compare?"
 leaf fn 2 "/"
@@ -17,4 +17,4 @@ leaf fn 10 "int-max"
 leaf fn 11 "js-nan?"
 leaf fn 12 "quote-finite?"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

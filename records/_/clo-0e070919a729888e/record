@@ -1,0 +1,12 @@
+vs-record 1
+name clo-0e070919a729888e
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
+span sha256:5a1dce810b5b0fbaaf6d333df3350c59efe187db53c01124848a82f6cfdb2fe9 377
+order 1010878
+module clo-0e070919a729888e clo-0e070919a729888e.wasm sha256:a67bc4b83610b8d2b942f7e6a97d1838b1b96fa02857514dcc93f83b87bcb663 528 kind=1 cid=clo-0e070919a729888e capc=2 argc=1 arity=67
+leaf clo-0e070919a729888e 0 "vs.core/num-mul"
+leaf clo-0e070919a729888e 1 "vs.core/num-add"
+leaf clo-0e070919a729888e 2 "identity"
+leaf clo-0e070919a729888e 3 "clo-dca0af5be02ae396"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.wasm-numtype/emit-call-typed
 source src/vs/jit/wasm_numtype.vs
 span sha256:1b21967dbc376d968098cb1e3c51ac5c64801d565c2c52f6a50144a6da8909fa 1774
-module fn fn.wasm sha256:91435e0b364ae84e3301786b62e253b02db7680a29c215d495ed6bd1ae341cad 8293 kind=1
+module fn fn.wasm sha256:422122d90b3943b85f43363637b692c0a042d581ebe374cd7eceee1120b5c468 8293 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:lt"
 leaf fn 2 "values-equal"
@@ -64,4 +64,4 @@ inline vs.jit.wasm-numtype/machine-type
 inline vs.jit.wasm-numtype/ordered-compare?
 inline vs.jit.wasm-numtype/unary-arith?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

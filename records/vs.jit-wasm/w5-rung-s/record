@@ -5,4 +5,4 @@ span sha256:3366f846ded94b0717fe213fd6b63d1c92c3e8a46d524775488a86a970f418d7 55
 module fn fn.wasm sha256:9265d568ab58d6d12a482efdcbd6b2a1e37562f01ff4433f443564f599f67625 471 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

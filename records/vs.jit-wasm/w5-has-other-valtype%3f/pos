@@ -8,9 +8,11 @@ vs-pos 1 relative
 862 2 3 9 3 30
 893 2 3 5 5 13
 895 2 -11 9 -11 70 and
-1039 2 -12 12 -12 29 vs.jit-wasm/call-arg
-1132 2 -11 9 -11 70 and
-1314 2 -10 9 -10 70 and
+1032 2 -10 9 -10 70 and
+1039 2 -12 33 -12 50 vs.jit-wasm/call-arg
+1132 2 -12 12 -12 29 vs.jit-wasm/call-arg
+1233 2 -10 9 -10 70 and
+1314 2 4 26 4 41 vs.jit-wasm/-vnth
 1843 2 4 19 4 44 vs.jit-wasm/-vnth
 2703 2 4 16 4 50
 2712 2 4 11 4 103 and

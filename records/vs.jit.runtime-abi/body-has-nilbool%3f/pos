@@ -1,4 +1,6 @@
 == fn
 vs-pos 1 relative
+321 2 -38 15 -38 27 vs.jit.runtime-abi/ir-body
+323 0 0 0 0 0
 325 2 1 29 1 67
 334 0 0 0 0 0

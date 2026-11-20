@@ -2,9 +2,10 @@ vs-record 1
 name vs.analyzer/vs-js*
 source src/vs/analyzer.vs
 span sha256:4bb24006af531b686b7d33931a71a3250200540999ada36cf05ac0574167b528 138
+order 52
 module fn fn.wasm sha256:3f980e8a9e6093b5fc61e3fab460c1f76d1489a23aaecfa835198fd498342e19 559 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/analyze-tail"
 leaf fn 2 "vs.analyzer/form-vec"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

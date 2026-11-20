@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-w2-recur-scan
 source src/vs/jit_wasm.vs
 span sha256:0f805689f4469ea3b74d5f902015b1c65c582f11d6a11fbc61b29cc42714de27 1600
-module fn fn.wasm sha256:6c316768d7fd9ed065ec8d8de2294beb7c55a7400b196129da59894b8a5d6d95 5217 kind=1
+module fn fn.wasm sha256:0af33fd5d9179d7e05d938fb60bb5af4db3543b5f296be4b32e2a48b591c8cd7 5329 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
 leaf fn 2 "greater-or-equal"
@@ -22,4 +22,4 @@ inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9e-none?
 inline vs.jit-wasm/w9e-w2-args-of
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

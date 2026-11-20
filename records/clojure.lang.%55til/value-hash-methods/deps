@@ -1,0 +1,3 @@
+clojure.lang.Murmur3/hasheq*
+clojure.lang.Util/java-hash
+vs.core/rt-kvmap-own

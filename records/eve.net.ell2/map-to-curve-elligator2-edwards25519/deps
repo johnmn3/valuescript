@@ -1,0 +1,17 @@
+clojure.core/merge
+clojure.core/nth
+eve.net.ed25519/fadd
+eve.net.ed25519/fmul
+eve.net.ed25519/fsub
+eve.net.ed25519/gf0
+eve.net.ed25519/gf1
+eve.net.ell2/C1-ED
+eve.net.ell2/cmov
+eve.net.ell2/fe=
+eve.net.ell2/map-to-curve-elligator2-curve25519
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

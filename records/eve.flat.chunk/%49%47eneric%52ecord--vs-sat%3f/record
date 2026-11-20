@@ -1,0 +1,45 @@
+vs-record 1
+name eve.flat.chunk/IGenericRecord--vs-sat?
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:4ffbaa49bc948eb58f3518493d0f00e601d590324bf4ecf1b5e9470f0245df90 28
+order 1009238
+module fn fn.wasm sha256:3a871038972eb8ff1fdfb80d7febb58b8612540158cdff098713f6fcfbd67c7b 2760 kind=1 arity=65
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "map?"
+leaf fn 2 "map"
+leaf fn 3 "string?"
+leaf fn 4 "string"
+leaf fn 5 "number?"
+leaf fn 6 "number"
+leaf fn 7 "boolean?"
+leaf fn 8 "boolean"
+leaf fn 9 "nil"
+leaf fn 10 "fn?"
+leaf fn 11 "function"
+leaf fn 12 "keyword?"
+leaf fn 13 "keyword"
+leaf fn 14 "vector?"
+leaf fn 15 "vector"
+leaf fn 16 "symbol?"
+leaf fn 17 "symbol"
+leaf fn 18 "set?"
+leaf fn 19 "set"
+leaf fn 20 "list?"
+leaf fn 21 "list"
+leaf fn 22 "seq?"
+leaf fn 23 "seq"
+leaf fn 24 "vs.core/rt-regex?"
+leaf fn 25 "regexp"
+leaf fn 26 "object"
+leaf fn 27 "eve.flat.chunk/IGenericRecord"
+leaf fn 28 "lookup-value"
+leaf fn 29 "deref"
+leaf fn 30 "vals"
+leaf fn 31 "first"
+leaf fn 32 "contains?"
+leaf fn 33 "vs.core/prog-h-proto-find"
+leaf fn 34 "some?"
+leaf fn 35 "default"
+leaf fn 36 "rest"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

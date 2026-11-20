@@ -1,0 +1,11 @@
+vs-record 1
+name clo-2678fb1a5476c2aa
+source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
+span sha256:913068137cb8bc7e27dc973cd9c9ac5d6dc3d1251499b25136d64dc6c7eff412 298
+order 1010927
+module clo-2678fb1a5476c2aa clo-2678fb1a5476c2aa.wasm sha256:c85be47bad416c55a068fa5cfb782c555c9eb243824cab4c4f891076e7c4ce07 356 kind=1 cid=clo-2678fb1a5476c2aa capc=0 argc=1 arity=65
+module clo-2678fb1a5476c2aa.1 clo-2678fb1a5476c2aa.1.wasm sha256:c85be47bad416c55a068fa5cfb782c555c9eb243824cab4c4f891076e7c4ce07 356 kind=1 cid=clo-2678fb1a5476c2aa capc=0 argc=1 arity=65
+leaf clo-2678fb1a5476c2aa 0 "vs.core/num-bxor"
+leaf clo-2678fb1a5476c2aa.1 0 "vs.core/num-bxor"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

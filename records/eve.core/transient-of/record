@@ -1,0 +1,28 @@
+vs-record 1
+name eve.core/transient-of
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:bddc61dfc40ca0e59a119d44745ca90661c4b290dede0b5f2939f6508ef5d413 210
+module meta meta.wasm sha256:17c99484e30ba141192009688f363331125ca51b5ba5c2f7d29eb5819e8d17bc 868 kind=0
+module fn fn.wasm sha256:dbe752bdf4ccc13ceb77ca55e3f59083968d719ad20a2222395333b5e5c32e1d 595 kind=1 arity=65
+leaf meta 0 "eve.core/transient-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01transient-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An EVE type's transient, or nil when it has none (the Object fallback\x0a   hands it to clojure.core/transient, which refuses it)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01to"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-56233e81a5c6ad79"
+leaf fn 1 "clo-6ada057e932a1de4"
+leaf fn 2 "try-runtime"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,40 @@
+vs-record 1
+name eve.flat.chunk/IRowHandle--vs-t--row-index
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:bd8dd38783b2850612b7b6df93a45c50dadb53e4b60ffa08a8757c5b8876f679 41
+order 4
+module value value.wasm sha256:f218b70cc95e8af1a9ee88369c35ed4de23337d55b5ca687785c7df1c016aa07 425 kind=2
+module meta meta.wasm sha256:8f1510b1efaab656d91adb69ee5fb99b816aed1a2eece96077114f2a5866d1d1 429 kind=0
+module meta.1 meta.1.wasm sha256:08c7fdcfecb826b6aa4c09aeb7e0a8e888180809c65d52b86e87a07183690c3e 502 kind=0
+module meta.2 meta.2.wasm sha256:883ffdcd6f2dd436b5529edc387f48856b7ba354e47b8ea96cccf633333742e4 480 kind=0
+module meta.3 meta.3.wasm sha256:be5ac6b2cd36c89b6ac2a0abc0e41c0bd1bc2e881fbbd6b2222b366448ba9042 649 kind=0
+leaf value 0 "eve.flat.chunk/IRowHandle--vs-t--row-index"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.chunk/IRowHandle--vs-t--row-index"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.flat.chunk/IRowHandle--vs-t--row-index"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-3a5493fdcb29c432"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.flat.chunk/IRowHandle"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-row-index"
+leaf meta.2 3 "eve.flat.chunk/IRowHandle--vs-t--row-index"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.flat.chunk/-row-index"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.flat.chunk"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-row-index"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "list"
+leaf meta.3 11 "merge"
+leaf meta.3 12 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wasm-buffer-native-walk
 source src/vs/jit_wasm.vs
 span sha256:fd5e9a2e2c231bdbdbee3098ee4617fa936619d02efadb354a04bce2c2724e1c 549
-module fn fn.wasm sha256:a530cea3c495c4cd4b229cd579c7add73118535616e0336eb437d4feae1e4e38 2061 kind=1
+module fn fn.wasm sha256:54367ddb2f92a95ac4ee30b1819a178d29cb043f4b44097aa4bc5e92bc46ee9f 2061 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
 leaf fn 2 "greater-or-equal"
@@ -21,4 +21,4 @@ inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9e-wasm-buffer-bridge?
 inline vs.jit-wasm/w9e-wasm-buffer-callee-bare
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

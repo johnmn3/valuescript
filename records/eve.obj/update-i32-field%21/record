@@ -1,0 +1,70 @@
+vs-record 1
+name eve.obj/update-i32-field!
+source vendor/eve/src/eve/obj.cljc
+span sha256:398e8e9eb0c3ef2774782516359da872dcfc596793cfdac2ca45c832f28c3aa0 701
+module meta meta.wasm sha256:111c5aea7257a0bdb77957d43f90389b42a4ce42a0ccdcb2684b46b84647cd5d 947 kind=0
+module fn fn.wasm sha256:801a8845565b960a87287b6509a8fe7c1358e554c94ddc2963559392df6000fc 2902 kind=1 arity=69
+leaf meta 0 "eve.obj/update-i32-field!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01update-i32-field!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Atomically replace an i32-word field (types allowed) with (f old) by a CAS\x0a   loop on its word. Answers old (a :uint32 unsigned)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01o"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01types"
+leaf meta 14 "\x01op"
+leaf meta 15 "\x01f"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "nth"
+leaf fn 4 "first"
+leaf fn 5 "\x02:layout"
+leaf fn 6 "get"
+leaf fn 7 "Unknown field: "
+leaf fn 8 "str"
+leaf fn 9 "\x02:eve/illegal-argument"
+leaf fn 10 "zipmap"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "\x02:type"
+leaf fn 14 "\x02:offset"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "contains?"
+leaf fn 17 " not supported on "
+leaf fn 18 " fields"
+leaf fn 19 "number?"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/num-band"
+leaf fn 22 "vs.core/num-ushr"
+leaf fn 23 "vs.core/num-mul"
+leaf fn 24 "mmap/i32"
+leaf fn 25 "vs.core/num-zero?"
+leaf fn 26 "mmap/load-i32"
+leaf fn 27 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 28 "\x02:uint32"
+leaf fn 29 "vs.core/num-equals"
+leaf fn 30 "vs.core/num-neg?"
+leaf fn 31 "vs.core/num-long"
+leaf fn 32 "vs.core/num-uint"
+leaf fn 33 "mmap/cas-i32!"
+leaf fn 34 "eve.deftype-proto.alloc/-sio-cas-i32!"
+leaf fn 35 "=="
+inline eve.encoding/illegal-argument
+inline eve.obj.impl/-obj-parts
+inline eve.obj/field-info
+inline eve.slab-io/cas-i32!
+inline eve.slab-io/read-i32
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

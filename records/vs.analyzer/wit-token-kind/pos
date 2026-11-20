@@ -1,4 +1,13 @@
 == fn
 vs-pos 1 relative
+<<<<<<< HEAD
 332 2 1 26 1 40
+=======
+332 2 -6 7 -3 13
+336 2 -4 15 -4 36
+353 2 -8 11 -8 36 vs.analyzer/accumulator-count
+355 2 -9 15 -9 54
+359 2 -8 11 -8 36 vs.analyzer/accumulator-count
+366 2 -4 15 -4 36
+>>>>>>> origin/main
 367 0 0 0 0 0

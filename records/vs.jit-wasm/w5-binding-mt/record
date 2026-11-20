@@ -2,8 +2,13 @@ vs-record 1
 name vs.jit-wasm/w5-binding-mt
 source src/vs/jit_wasm.vs
 span sha256:f8df490906835530f0365631ab8458880a77c0ccb2fbfc7594caed041c12268c 80
-module fn fn.wasm sha256:57a11e5fc21db0b91c5b70ddf99b59c2a444a7024c0867f99733399887301824 395 kind=1
+module fn fn.wasm sha256:c50341b92ba0500eb26e1d3fa460b59930120a0f3e1540181145e70c949dbdfc 1065 kind=1
 leaf fn 0 "vs.jit-wasm/w5-init-mt"
-leaf fn 1 "vs.jit-wasm/w5-demote-type"
-layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit-wasm/w5-env-get"
+leaf fn 3 "vs.jit-wasm/w6-mt-host-f64"
+leaf fn 4 "vs.jit-wasm/w5-rung-type?"
+leaf fn 5 "vs.jit-wasm/w6-mt-host"
+inline vs.jit-wasm/w5-demote-type
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

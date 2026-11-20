@@ -1,0 +1,8 @@
+vs-record 1
+name java.lang.Long/-unsigned32
+source src/java/lang/Long.vs
+span sha256:7a3b978321609bdc2328ebd15dd3b6cde96f0e630759a126f5a3afa415a4c911 135
+order 1007212
+module fn fn.wasm sha256:2448c186d7d7fb14cabc4505f0e29ffe9d6064953f7cb86c1e04d4c958891851 462 kind=1 arity=65
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

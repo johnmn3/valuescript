@@ -1,0 +1,25 @@
+vs-record 1
+name eve.deftype-proto.data/unpack-slab-block-idx
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:eda42422306d27461ca94feb73747e0b1b272ecb709fac45feef0d76064e3a2b 127
+module meta meta.wasm sha256:9598339b312263a56635febc783b5747932c2baea6e7b2d632a13d7518ff073e 796 kind=0
+module fn fn.wasm sha256:043b4c97a47d039153ad90ea09399575f7eadb564ad5d9c6055dc887191e7264 358 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.data/unpack-slab-block-idx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unpack-slab-block-idx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Extract the block index from a packed slab pointer."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01slab-ptr"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-band"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

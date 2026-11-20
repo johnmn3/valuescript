@@ -3,13 +3,8 @@ vs-pos 1 relative
 369 2 3 5 3 26 vs.macros/f6-sym-named?
 1332 2 2 3 8 15 cond
 1340 2 4 5 4 26 vs.macros/f6-sym-named?
-2216 2 -22 60 -22 113 vs.macros/-acc-push
-2220 2 4 5 4 26 vs.macros/f6-sym-named?
 2303 2 2 3 8 15 cond
-2311 2 -24 86 -24 100
-2784 2 5 5 5 28 vs.macros/f6-sym-named?
-2990 2 -21 111 -21 118
-3192 2 5 5 5 28 vs.macros/f6-sym-named?
+2311 2 5 5 5 28 vs.macros/f6-sym-named?
 3274 2 2 3 8 15 cond
 3282 2 6 5 6 28 vs.macros/f6-sym-named?
 4245 2 2 3 8 15 cond

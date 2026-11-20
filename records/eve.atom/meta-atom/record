@@ -1,0 +1,63 @@
+vs-record 1
+name eve.atom/meta-atom
+source vendor/eve/src/eve/atom.cljc
+span sha256:5d6fe18a7c3ff533eac29babb1563779a112cdb05e5e21a3e2ed2643552b3e08 670
+module meta meta.wasm sha256:ad8cd808dd7bba896ed05ff338951dd45f156662d8d7412ed002ccee0ca05a1d 1005 kind=0
+module fn fn.wasm sha256:ad2d4823dc6bc42cf3a38f1c21f4752281bad3dc1f8266b4a102d7bb6308dcf3 367 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:03aeafec40afa2fb63ad85775eae34e8ccd9698924732f2123dee1fbdd27434d 1905 kind=1 arity=66
+leaf meta 0 "eve.atom/meta-atom"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01meta-atom"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The meta-atom of eve atom a: the atom of a's domain registered as\x0a   (str META_ATOM_PREFIX (registered-name a)), made holding initial-value (nil by\x0a   default) the first time any process asks for it \xe2\x80\x94 of processes asking at\x0a   once exactly one makes it (create-mmap-atom!)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01initial-value"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.atom/meta-atom"
+leaf fn.1 0 "eve.atom/registered-name"
+leaf fn.1 1 "eve.atom/meta-atom: the atom has no registered name"
+leaf fn.1 2 "\x02:slot"
+leaf fn.1 3 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
+leaf fn.1 4 "lookup-value"
+leaf fn.1 5 "vs.core/rt-ptab-call1"
+leaf fn.1 6 "vs.core/rt-kvmap-own"
+leaf fn.1 7 "ex-info"
+leaf fn.1 8 "throw-error"
+leaf fn.1 9 "eve.atom/IEveAtom--vs-t--domain-state"
+leaf fn.1 10 "atom"
+leaf fn.1 11 "eve.atom/MmapAtomDomain--vs-shape"
+leaf fn.1 12 "\x02:vs-lay--965737891"
+leaf fn.1 13 "vs.core/rt-struct-alloc-t"
+leaf fn.1 14 "vs.core/rt-dbl-bits"
+leaf fn.1 15 "vs.core/rt-struct-set-mut"
+leaf fn.1 16 "eve.atom/META_ATOM_PREFIX"
+leaf fn.1 17 "cons"
+leaf fn.1 18 "seq-rest"
+leaf fn.1 19 "vs.interop/java-str"
+leaf fn.1 20 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
+leaf fn.1 21 "deref"
+leaf fn.1 22 "get"
+leaf fn.1 23 "eve.atom/MmapAtom--vs-shape"
+leaf fn.1 24 "\x02:vs-lay--1739884453"
+leaf fn.1 25 "eve.atom/plain-deref"
+leaf fn.1 26 "vs.core/rt-win-open"
+leaf fn.1 27 "vs.core/rt-win-q1"
+leaf fn.1 28 "vs.core/rt-win-q2"
+leaf fn.1 29 "assoc"
+leaf fn.1 30 "vs.core/prog-h-state-swap-stmt4"
+leaf fn.1 31 "eve.atom/create-mmap-atom!"
+inline eve.atom/-atom-slot-idx
+inline eve.atom/MmapAtomDomain--vs-new
+inline eve.atom/atom-domain-state
+inline eve.atom/lookup-or-create-mmap-atom!
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

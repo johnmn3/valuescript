@@ -1,0 +1,15 @@
+==
+clojure.core/merge
+eve.retire/pointer-tag?
+eve.slab-io/read-i32
+list
+vs.core/num-add
+vs.core/num-band
+vs.core/num-shr
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-core

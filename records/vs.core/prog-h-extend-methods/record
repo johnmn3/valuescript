@@ -2,26 +2,31 @@ vs-record 1
 name vs.core/prog-h-extend-methods
 source src/vs/core.vs
 span sha256:4a04d87f37876ab417bc9239587f7b9ebf069deb134bd5eb3d18541477587ab8 454
-module fn fn.wasm sha256:af938d098bada84a7ceb8293a74653b815c0f00243814b1ddf6a3e36fc63f336 1067 kind=1
+module fn fn.wasm sha256:68443417bf3d56ee028054ebbc5f748b77e1bd2c23b6c49b73340ac46bc72809 4400 kind=1
 module clo-9db188231d129325 clo-9db188231d129325.wasm sha256:6c750c04adf9c38edc83c1473e6a1e7c041741afb3cc708975e34cfd3e833a6f 556 kind=1 cid=clo-9db188231d129325 capc=0 argc=4
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/prog--first"
-leaf fn 4 "vs.core/-c2-nth2"
-leaf fn 5 "vs.core/prog--name--1"
-leaf fn 6 "clo-9db188231d129325"
-leaf fn 7 "vs.core/rt-known-swap-fn?"
-leaf fn 8 "vs.core/prog-h-state-commit-loop!"
-leaf fn 9 "vs.core/prog-h-state-swap-loop!"
-leaf fn 10 "vs.core/prog-h-ptab-put!"
-leaf fn 11 "vs.core/prog--next"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.core/vector-nth2"
+leaf fn 6 "js-array?"
+leaf fn 7 "vs.core/coll-nth-total"
+leaf fn 8 "vs.core/lazy-nth"
+leaf fn 9 "vs.core/prog--name--1"
+leaf fn 10 "clo-9db188231d129325"
+leaf fn 11 "vs.core/rt-known-swap-fn?"
+leaf fn 12 "vs.core/prog-h-state-commit-loop!"
+leaf fn 13 "vs.core/prog-h-state-swap-loop!"
+leaf fn 14 "vs.core/prog-h-ptab-put!"
+leaf fn 15 "vs.core/prog--next"
 leaf clo-9db188231d129325 0 "vs.core/rt-nil"
 leaf clo-9db188231d129325 1 "vs.core/-c2-get3"
 leaf clo-9db188231d129325 2 "vs.core/rt-map?"
 leaf clo-9db188231d129325 3 "vs.core/rt-map0"
 leaf clo-9db188231d129325 4 "vs.core/rt-passoc"
+inline vs.core/-c2-nth2
 inline vs.core/prog--swap!--5
 inline vs.core/prog-h-map-or0
-layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

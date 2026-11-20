@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/bcat
 source src/vs/wasm/encode.vs
 span sha256:7016ba926c618579679894f34d62abea811d48f77b43a50d835a63bc8174b5c3 319
-module fn fn.wasm sha256:015af173678a7cfdaf0e90a8c6b6243d145d3fc1d90f8570950d4cf6628d2a74 864 kind=1
+module fn fn.wasm sha256:90c9bb5534eafc2b202de56cbadf7ffd90e125efeaac167206a059bb5469cf5a 829 kind=1
 leaf fn 0 "count"
 leaf fn 1 "nth"
 leaf fn 2 "vs.wasm.encode/__vs-rt-strleaf"
@@ -10,4 +10,4 @@ leaf fn 3 "vs.wasm.encode/__vs-rt-strput"
 inline vs.wasm.encode/od-leaf
 inline vs.wasm.encode/od-put-str
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

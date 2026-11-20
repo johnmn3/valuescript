@@ -6,4 +6,4 @@ module fn fn.wasm sha256:d33524a2fff392f891a615c940f402c5ef62810fe8902df8ba7a72b
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.jit.wasm-builder/-wasm-buffer-slab-byte"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

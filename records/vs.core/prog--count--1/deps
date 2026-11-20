@@ -7,5 +7,12 @@ vs.core/line-view?
 vs.core/materialise-text!
 vs.core/prog-h-ea-alength
 vs.core/prog-h-ea?
+vs.core/prog-h-iface-method
+vs.core/prog-h-jview
+<<<<<<< HEAD
 vs.core/prog-h-struct-call
+=======
+vs.core/rt-call1
+vs.core/rt-nil?
+>>>>>>> origin/main
 vs.macros/defn-core

@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-388 2 -2 10 0 18
+388 2 -1 77 -1 92
 423 2 2 3 9 20
 425 2 3 9 3 28
 541 2 3 5 9 19
@@ -20,19 +20,13 @@ vs-pos 1 relative
 1947 2 8 17 8 97 and
 2033 2 8 81 8 95
 2068 2 8 58 8 96 vs.analyzer/cljs-params-variadic?
-2323 2 -2 19 -2 34
-2342 2 8 58 8 96 vs.analyzer/cljs-params-variadic?
-2420 2 -2 19 -2 34
-2439 2 8 58 8 96 vs.analyzer/cljs-params-variadic?
-2511 2 -2 19 -2 34
-2530 2 8 58 8 96 vs.analyzer/cljs-params-variadic?
-2599 2 -2 19 -2 34
-2618 2 8 58 8 96 vs.analyzer/cljs-params-variadic?
 3069 2 8 17 8 97 and
 3157 2 8 13 8 119
 3168 2 8 110 8 117
 3174 2 8 13 8 119
 3186 2 6 9 9 17
+3187 2 8 17 8 97 and
+3195 2 6 9 9 17
 3196 2 5 7 9 18
 3197 2 3 5 9 19
 3198 0 0 0 0 0

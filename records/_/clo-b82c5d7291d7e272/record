@@ -1,0 +1,14 @@
+vs-record 1
+name clo-b82c5d7291d7e272
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:2ff687829aa93ce8c310c6596adce491bb1f828d3de775e5231be297afb8744c 4372
+order 1010951
+module clo-b82c5d7291d7e272 clo-b82c5d7291d7e272.wasm sha256:0754965d64d51149cc3e4bda5b262646122dde0852a9a1c6ffa0294c31795d33 480 kind=1 cid=clo-b82c5d7291d7e272 capc=0 argc=1 arity=65
+leaf clo-b82c5d7291d7e272 0 "nth"
+leaf clo-b82c5d7291d7e272 1 "\x02:key"
+leaf clo-b82c5d7291d7e272 2 "first"
+leaf clo-b82c5d7291d7e272 3 "\x02:fp"
+leaf clo-b82c5d7291d7e272 4 "second"
+leaf clo-b82c5d7291d7e272 5 "vs.core/rt-kvmap-own"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

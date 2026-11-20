@@ -1,0 +1,11 @@
+vs-record 1
+name clo-316c6f851b2cb459
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:3955bdf95338e100c982a1a4c7aa35dc10d30d175e956d7b08ee64e7626a210c 618
+order 1010893
+module clo-316c6f851b2cb459 clo-316c6f851b2cb459.wasm sha256:250a8f71ce1866be7ebe13cda2a3800003b505939c9f7550b8ca666ccbd16ab8 427 kind=1 cid=clo-316c6f851b2cb459 capc=2 argc=2 arity=68
+leaf clo-316c6f851b2cb459 0 "clo-37e681aaa5789463"
+leaf clo-316c6f851b2cb459 1 "range"
+leaf clo-316c6f851b2cb459 2 "reduce"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

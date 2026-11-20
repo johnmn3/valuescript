@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/rd-row-slot
+source src/vs/analyzer.vs
+span sha256:06cddda07b97a1aead6fc09e78fdeab86ba7dfbc92cc36268839d67746113dfe 65
+module fn fn.wasm sha256:5f26bd07649f31f6675c7423e4ff3c598d4360c05345ec75cc0c8adbbc9eec7f 892 kind=1
+leaf fn 0 "js-nth"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b

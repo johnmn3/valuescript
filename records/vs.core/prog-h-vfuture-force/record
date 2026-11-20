@@ -1,52 +1,52 @@
 vs-record 1
 name vs.core/prog-h-vfuture-force
 source src/vs/core.vs
-span sha256:074d3d3459abad99fea7259299215447a8e434ea797cafe0a893348837f30873 2094
-module fn fn.wasm sha256:289819393c39b65e7944bf4d636fd1327c32654e5e80f51f7a09e68f508e35f2 2604 kind=1
-module clo-7c5710287a92f896 clo-7c5710287a92f896.wasm sha256:3d1c6ea301f89e0ac6e410709b65b901fa84d77d34f71a81bb2848c4922814e3 390 kind=1 cid=clo-7c5710287a92f896 capc=1 argc=0
+span sha256:ee262d9f43a21d7262f73b675d0c17fed028abce86a071414f368da1254a17be 2042
+module fn fn.wasm sha256:10cac685b77b7bd3c52208a206dc578074d0861a70a8eec59b554a78687421bd 2398 kind=1
+module clo-7c5710287a92f896 clo-7c5710287a92f896.wasm sha256:ddad8a82c0e7166aea6faefb6a523987f5a8568b92317d970f8e1c68313dfb5e 479 kind=1 cid=clo-7c5710287a92f896 capc=1 argc=0
 leaf fn 0 "\x02:cell"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
-leaf fn 3 "vs.core/-atom?"
-leaf fn 4 "vs.core/-volatile?"
-leaf fn 5 "js/kr.runtime_deref"
-leaf fn 6 "vs.core/rt-atom-peek"
-leaf fn 7 "vs.core/rt-seqat"
-leaf fn 8 "values-equal"
-leaf fn 9 "\x02:thunk"
-leaf fn 10 "vs.core/rt-nil?"
-leaf fn 11 "java.lang.IllegalStateException"
-leaf fn 12 "deref: the future is pending and no thread on this leg can resolve it"
-leaf fn 13 "vs.core/prog-h-throwable"
-leaf fn 14 "throw-error"
-leaf fn 15 "vs.core/rt-atom-write!"
-leaf fn 16 "vs.core/rt-txn"
-leaf fn 17 "vs.core/rt-thread-base"
-leaf fn 18 " vs-yield-scope"
-leaf fn 19 "vs.core/rt-var-find"
-leaf fn 20 " vs-task-seq"
-leaf fn 21 "vs.core/rt-atom-new"
-leaf fn 22 "vs.core/rt-var-put-absent!"
-leaf fn 23 "vs.core/deref"
-leaf fn 24 "vs.core/rt-txn!"
-leaf fn 25 "vs.core/prog-h-bind-depth"
-leaf fn 26 "vs.core/rt-thread-base!"
-leaf fn 27 "vs.core/rt-var-set!"
-leaf fn 28 "vs.core/rt-try0"
-leaf fn 29 "vs.core/rt-thrown?"
-leaf fn 30 "vs.core/prog-h-vfuture-status"
-leaf fn 31 "values-not-equal"
-leaf fn 32 "clo-7c5710287a92f896"
-leaf fn 33 "vs.core/task-loop!"
-leaf fn 34 "vs.core/rt-thrown-value"
-leaf clo-7c5710287a92f896 0 "vs.core/prog-h-vfuture-status"
-leaf clo-7c5710287a92f896 1 "values-not-equal"
-inline vs.core/-atom-or-volatile?
+leaf fn 3 "vs.core/rt-atom-peek"
+leaf fn 4 "vs.core/rt-seqat"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x02:thunk"
+leaf fn 7 "vs.core/rt-nil?"
+leaf fn 8 "java.lang.IllegalStateException"
+leaf fn 9 "deref: the future is pending and no thread on this leg can resolve it"
+leaf fn 10 "vs.core/prog-h-throwable"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/rt-atom-write!"
+leaf fn 13 "vs.core/rt-txn"
+leaf fn 14 "vs.core/rt-thread-base"
+leaf fn 15 " vs-yield-scope"
+leaf fn 16 "vs.core/rt-var-find"
+leaf fn 17 " vs-task-seq"
+leaf fn 18 "vs.core/rt-atom-new"
+leaf fn 19 "vs.core/rt-var-put-absent!"
+leaf fn 20 "vs.core/deref"
+leaf fn 21 "vs.core/rt-txn!"
+leaf fn 22 "vs.core/prog-h-bind-depth"
+leaf fn 23 "vs.core/rt-thread-base!"
+leaf fn 24 "vs.core/rt-var-set!"
+leaf fn 25 "vs.core/rt-try0"
+leaf fn 26 "vs.core/rt-thrown?"
+leaf fn 27 "values-not-equal"
+leaf fn 28 "clo-7c5710287a92f896"
+leaf fn 29 "vs.core/task-loop!"
+leaf fn 30 "vs.core/rt-thrown-value"
+leaf clo-7c5710287a92f896 0 "\x02:cell"
+leaf clo-7c5710287a92f896 1 "vs.core/rt-nil"
+leaf clo-7c5710287a92f896 2 "vs.core/-c2-get3"
+leaf clo-7c5710287a92f896 3 "vs.core/rt-atom-peek"
+leaf clo-7c5710287a92f896 4 "vs.core/rt-seqat"
+leaf clo-7c5710287a92f896 5 "values-not-equal"
 inline vs.core/prog-h-vfuture-cell
 inline vs.core/prog-h-vfuture-settle!
+inline vs.core/prog-h-vfuture-status
 inline vs.core/prog-h-vfuture-thunk
 inline vs.core/prog-h-yield-scope
 inline vs.core/prog-h-yield-scope!
 inline vs.core/task-seq
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

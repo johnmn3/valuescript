@@ -1,0 +1,21 @@
+vs-record 1
+name clo-e25504f3bf360416
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:ded6e5f40f6b12aea20fd75a685bb3e1dc993e47552fd6e1dcb9a580bbcaef6f 2096
+order 1010958
+module clo-e25504f3bf360416 clo-e25504f3bf360416.wasm sha256:152dbbac9d1ae35046e7f4a26635153e099170eae57b496b353f77e900e6c4db 1295 kind=1 cid=clo-e25504f3bf360416 capc=0 argc=1 arity=65
+leaf clo-e25504f3bf360416 0 "java.lang/Float"
+leaf clo-e25504f3bf360416 1 "vs.core/prog-h-type-object"
+leaf clo-e25504f3bf360416 2 "map?"
+leaf clo-e25504f3bf360416 3 "\x02:vs-type"
+leaf clo-e25504f3bf360416 4 "get"
+leaf clo-e25504f3bf360416 5 "java.lang.Class"
+leaf clo-e25504f3bf360416 6 "values-equal"
+leaf clo-e25504f3bf360416 7 "\x02:name"
+leaf clo-e25504f3bf360416 8 "vs.interop/class-name-of"
+leaf clo-e25504f3bf360416 9 "vs.interop/linearize"
+leaf clo-e25504f3bf360416 10 "empty?"
+leaf clo-e25504f3bf360416 11 "first"
+leaf clo-e25504f3bf360416 12 "rest"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

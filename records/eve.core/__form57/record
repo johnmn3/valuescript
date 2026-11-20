@@ -1,0 +1,42 @@
+vs-record 1
+name eve.core/__form57
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:561519d51568d9d00aa65311cb8deea912c9576d5dbfaba51ac3c8efbfdc94f7 130
+module meta meta.wasm sha256:c0f594ff6e74c813faf3a1651ec2285bae63ad26a6ed442505f963a0b8afbe36 432 kind=0
+module meta.1 meta.1.wasm sha256:a08ef6c72e7eca5c9ad20185f98f9a59f574349b5232469ff727754034a68c72 692 kind=0
+module meta.2 meta.2.wasm sha256:bae166a766c3bb1b030ab54965b1aa3612b5d25643b45a1f5a0c559802829ea3 436 kind=0
+module meta.3 meta.3.wasm sha256:96a3c5a5abd7fac1e6c3677e579311dc0756fcd1c000937e33543768917d47fd 696 kind=0
+leaf meta 0 "eve.core/IKVReduce"
+leaf meta 1 "lookup-value"
+leaf meta 2 "nil"
+leaf meta 3 "vs.core/prog-h-proto-type!"
+leaf meta.1 0 "nil"
+leaf meta.1 1 "identity"
+leaf meta.1 2 "clo-243d95d9ab3ec1fc"
+leaf meta.1 3 "vs.core/rt-win-open"
+leaf meta.1 4 "vs.core/rt-win-q1"
+leaf meta.1 5 "vs.core/rt-win-q2"
+leaf meta.1 6 "eve.core/IKVReduce"
+leaf meta.1 7 "lookup-value"
+leaf meta.1 8 "clo-fd7dc76819bf6271"
+leaf meta.1 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.1 10 "-kv-reduce"
+leaf meta.1 11 "vs.core/prog-h-ptab-put!"
+leaf meta.2 0 "eve.core/IKVReduce"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "default"
+leaf meta.2 3 "vs.core/prog-h-proto-type!"
+leaf meta.3 0 "default"
+leaf meta.3 1 "identity"
+leaf meta.3 2 "clo-45625e65a775f104"
+leaf meta.3 3 "vs.core/rt-win-open"
+leaf meta.3 4 "vs.core/rt-win-q1"
+leaf meta.3 5 "vs.core/rt-win-q2"
+leaf meta.3 6 "eve.core/IKVReduce"
+leaf meta.3 7 "lookup-value"
+leaf meta.3 8 "clo-fd7dc76819bf6271"
+leaf meta.3 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.3 10 "-kv-reduce"
+leaf meta.3 11 "vs.core/prog-h-ptab-put!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

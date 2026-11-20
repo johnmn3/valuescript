@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/vs-var-of
 source src/vs/analyzer.vs
 span sha256:c9cf921732dd70a7de13be9f91552ea4e6e7c2d2e9c78ae665f85ed4ec76d34c 929
-module fn fn.wasm sha256:6891b29fb4054fe1a8b8287003a7a1984b4b38bbee8130dfd06e43cedfad26ce 2034 kind=1
+order 29
+module fn fn.wasm sha256:1f9b1e012aca6ec605bf80223c3b61c624597c70fa1027c857e9c5e892c5e0c3 2034 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/core-var?"
 leaf fn 2 "vs.analyzer-scope/nsc-defs-has?"
@@ -20,4 +21,4 @@ leaf fn 13 "rt-var-of"
 leaf fn 14 "vs.analyzer/accumulator-2"
 leaf fn 15 "vs.analyzer/vs-analyze"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

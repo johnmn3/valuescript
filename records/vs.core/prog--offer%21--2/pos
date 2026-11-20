@@ -8,6 +8,8 @@ vs-pos 1 relative
 727 2 4 3 10 71
 729 2 5 9 5 36 vs.core/prog-h-stream-closed?
 838 2 5 5 10 70
+840 2 -3 24 -3 31
+844 2 5 5 10 70
 845 2 7 16 7 42 vs.core/prog-h-stream-takers
 867 2 7 7 10 69
 869 2 8 16 8 30

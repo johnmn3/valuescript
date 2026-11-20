@@ -5,13 +5,13 @@ vs-pos 1 relative
 372 2 5 18 5 54
 406 2 5 12 5 55 vs.wasm.backend/lsym
 480 2 5 3 10 22
-482 2 -9 7 -9 55 vs.wasm.backend/call-fi
+482 2 6 5 10 21
 497 2 6 36 6 107
 502 2 6 60 6 95
 518 2 6 96 6 106 vs.wasm.backend/slab-end
 963 2 6 36 6 107
-970 2 -9 7 -9 55 vs.wasm.backend/call-fi
-972 2 8 11 10 20
+970 2 6 5 10 21
+972 2 -8 16 -8 24 vs.wasm.backend/lsym
 987 2 8 42 8 108
 992 2 8 64 8 96
 1006 2 8 42 8 108
@@ -22,6 +22,6 @@ vs-pos 1 relative
 1058 2 9 62 9 142
 1065 2 9 48 9 143
 1072 2 9 17 9 144 vs.wasm.backend/call-fi
-1094 2 8 11 10 20
-1103 2 -9 7 -9 55 vs.wasm.backend/call-fi
+1094 2 -8 16 -8 24 vs.wasm.backend/lsym
+1103 2 6 5 10 21
 1110 0 0 0 0 0

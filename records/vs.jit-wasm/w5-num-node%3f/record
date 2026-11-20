@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-num-node?
 source src/vs/jit_wasm.vs
 span sha256:9412362b147c73ab075865b15a15baa24d78094c016b798d0a8dbb3094e78909 399
-module fn fn.wasm sha256:cc7ff9de85a75fb22762a9735f7331bac6c09cbaff8b9a47c7c91772c4cb6d23 1273 kind=1
+module fn fn.wasm sha256:464cc2cc5469f7132d48184e8203e05498c58ef3889eb2dbe8307fcef285f732 1273 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -14,4 +14,4 @@ inline vs.jit-wasm/ir-lit-kind
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-nummark
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

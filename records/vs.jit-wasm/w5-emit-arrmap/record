@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-arrmap
 source src/vs/jit_wasm.vs
 span sha256:552e9748a7365dd89d2b361d67bcc6830a2a89b84ac2654f0cd9227176a59d1a 1529
-module fn fn.wasm sha256:836044e57c61e6be50c6cb653bb613756a76bd258ef7a11030e0c89ddbac03ff 1605 kind=1
+module fn fn.wasm sha256:94a65edb932024c2ebec73bae9d7d3fa36a2454d188eaa723ce34bdbe302b386 1600 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6-emit-host-operand-c"
@@ -26,4 +26,4 @@ inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/wu-fi-vc
 inline vs.jit-wasm/wu-fi-vj
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

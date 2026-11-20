@@ -1,0 +1,33 @@
+vs-record 1
+name eve.deftype-proto.alloc/parts-bytes
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:0fdfbc17f41c6ee5ced02d64c64d588d408fd753ff487027bd709b80fb7865fa 307
+module meta meta.wasm sha256:5d8bfc3caf5ec4b783ca23369dfef64ec6c2e271569aff4dca7d7742fe8133c9 991 kind=0
+module fn fn.wasm sha256:a7b4b2c75c1ce10c8c4ef4d847bb5055b97c86124a89c588df4f6b6759c3ee75 1025 kind=1 arity=68
+leaf meta 0 "eve.deftype-proto.alloc/parts-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01parts-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The len bytes at the absolute offset abs-off (the node's base\x0a   already added by the caller \xe2\x80\x94 a fn taking primitives supports at\x0a   most 4 args) of a node given as its view parts, as a new byte\x0a   array."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arr"
+leaf meta 12 "\x01region"
+leaf meta 13 "\x01abs-off"
+leaf meta 14 "\x01len"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.mem/IMemRegion--vs-t--read-bytes"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-ptab-call3"
+leaf fn 4 "vs.core/num-long"
+inline eve.mem/-read-bytes
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,21 @@
+vs-record 1
+name eve.array/__form52
+source vendor/eve/src/eve/array.cljc
+span sha256:15fbdc9b4f454b9badfac5a37629b34229c4d3df71507434a1ab8762baded536 694
+module meta meta.wasm sha256:67b5cef75aea93f29364cb3d9395e6ecf6284ebbeaf7065f37f1ebb9bc79d2dc 483 kind=0
+leaf meta 0 "clo-5b1218457f9a7cec"
+leaf meta 1 "clo-ce508aea1a06e4bd"
+leaf meta 2 "eve.deftype-proto.serialize/register-builder!"
+inline eve.array/-subtype
+inline eve.array/subtype->elem-size
+inline eve.core/count
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.slab-io/alloc!
+inline eve.slab-io/read-bytes
+inline eve.slab-io/write-bytes!
+inline eve.slab-io/write-i32!
+inline eve.slab-io/write-u16!
+inline eve.slab-io/write-u8!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

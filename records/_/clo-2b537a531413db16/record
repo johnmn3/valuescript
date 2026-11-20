@@ -1,0 +1,27 @@
+vs-record 1
+name clo-2b537a531413db16
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:4d543bcc6ec1f2405c59207b6c49bdd5849e96a868db85760fd4b90468cfee61 3159
+order 1011321
+module clo-2b537a531413db16 clo-2b537a531413db16.wasm sha256:3e0d87d1506d7d6a39035f07ff7f5ca243284377a431d9bb6c4bffee34d33e87 1357 kind=1 cid=clo-2b537a531413db16 capc=1 argc=1 arity=66
+leaf clo-2b537a531413db16 0 "java.lang.Throwable"
+leaf clo-2b537a531413db16 1 "vs.core/prog-h-catch?"
+leaf clo-2b537a531413db16 2 "pr-str"
+leaf clo-2b537a531413db16 3 "eve.encoding/-cell"
+leaf clo-2b537a531413db16 4 "lookup-value"
+leaf clo-2b537a531413db16 5 "deref"
+leaf clo-2b537a531413db16 6 "eve.encoding/CELL_BYTES"
+leaf clo-2b537a531413db16 7 "mmap/reserve!"
+leaf clo-2b537a531413db16 8 "reset!"
+leaf clo-2b537a531413db16 9 "mmap/bytes!"
+leaf clo-2b537a531413db16 10 "byte-array"
+leaf clo-2b537a531413db16 11 "vs.core/rt-lng-bits"
+leaf clo-2b537a531413db16 12 "vs.core/num-lt"
+leaf clo-2b537a531413db16 13 "vs.core/num-add"
+leaf clo-2b537a531413db16 14 "mmap/u8"
+leaf clo-2b537a531413db16 15 "vs.core/num-ubyte"
+leaf clo-2b537a531413db16 16 "aset"
+leaf clo-2b537a531413db16 17 "vs.core/num-inc"
+leaf clo-2b537a531413db16 18 "throw-error"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

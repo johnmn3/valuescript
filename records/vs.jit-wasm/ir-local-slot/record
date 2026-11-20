@@ -6,4 +6,4 @@ module fn fn.wasm sha256:7a66d73b3cae828a72089c9e22be6a8a06216d0edad2e700eff5fcc
 leaf fn 0 "slot"
 leaf fn 1 "vs.jit-wasm/ir-get"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
