@@ -1,0 +1,13 @@
+sitting rc=0
+full/plb2-nqueen-15  171.50s  rc=134
+full/plb2-nqueen-15-js  4.81s  rc=0
+full/plb2-matmul-1500  188.62s  rc=134
+full/plb2-matmul-1500-js  3.28s  rc=0
+full/plb2-sudoku-200  989.94s  rc=0
+full/plb2-bedcov-1M  558.05s  rc=134
+full/plb2-bedcov-1M-js  3.31s  rc=0
+full/plb2-auto_bench  7.08s  rc=1
+full/kostya-run_all  11.13s  rc=0
+full/languages-fibonacci  124.98s  rc=0
+full/languages-loops  247.15s  rc=134
+full/languages-levenshtein  550.31s  rc=0
