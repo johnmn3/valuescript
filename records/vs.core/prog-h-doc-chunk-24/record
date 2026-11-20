@@ -9,4 +9,4 @@ leaf fn 1 "is\x0a  a quoted expression using the symbols in argv.  values is a s
 leaf fn 2 "vs.core/rt-scat"
 leaf fn 3 "ry expr* catch-clause* finally-clause?)\x1f\x1especial/var\x1fs\x1f\x1fThe symbol must resolve to a var, and the Var object\x0aitself (not its value) is returned. The reader macro #'x expands to (var x).\x1f  (var symbol)\x1f"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

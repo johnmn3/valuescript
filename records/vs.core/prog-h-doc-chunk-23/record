@@ -9,4 +9,4 @@ leaf fn 1 "ure.pprint/pprint-newline\x1ff\x1f([kind])\x1fPrint a conditional new
 leaf fn 2 "vs.core/rt-scat"
 leaf fn 3 "function   Current value of *print-pprint-dispatch*\x0a  :pretty              If true, do pretty printing          Current value of *print-pretty*\x0a  :radix               If true, prepend a radix specifier   Current value of *print-radix*\x0a  :readably*           If true, print readably              Current value of *print-readably*\x0a  :right-margin        The column for the right margin      Current value of *print-right-margin*\x0a  :suppress-namespaces If true, no namespaces in symbols    Current value of *print-suppress-namespaces*\x0a\x0a  * = not yet supported\x0a\x1f\x1f"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

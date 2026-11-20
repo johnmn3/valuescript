@@ -7,24 +7,26 @@ vs-pos 1 relative
 580 2 2 50 2 72 vs.core/prog-h-fmt-has?
 696 2 2 19 2 73
 697 2 2 7 2 80
-783 2 -1 18 -1 25
+783 2 2 3 6 11
 785 2 3 31 3 55
 794 2 3 5 3 56 vs.core/prog-h-fmt-missing-width
-844 2 -1 18 -1 25
-845 2 4 17 4 38 vs.core/prog-h-fmt-has?
-1041 2 -3 42 -3 63 vs.core/prog-h-fmt-has?
+844 2 2 3 6 11
+845 2 -4 51 -4 58 vs.core/prog-h-fmt-has?
+1041 2 4 13 4 67
 1043 2 4 39 4 60 vs.core/prog-h-fmt-has?
-1159 2 -3 42 -3 63 vs.core/prog-h-fmt-has?
+1159 2 4 13 4 67
+1160 2 -3 17 -3 41 vs.core/prog-h-fmt-has?
+1164 2 4 13 4 67
 1245 2 4 9 4 129
-1247 2 -3 17 -3 41 vs.core/prog-h-fmt-has?
+1247 2 -3 42 -3 63 vs.core/prog-h-fmt-has?
 1251 2 4 9 4 129
 1252 2 4 77 4 98 vs.core/prog-h-fmt-has?
 1448 2 4 73 4 128
-1450 2 -3 13 -3 70 vs.core/prog-h-fmt-has?
+1450 2 4 99 4 121 vs.core/prog-h-fmt-has?
 1566 2 4 73 4 128
 1572 2 4 9 4 129
 1653 2 4 5 6 10
 1655 2 5 7 5 31 vs.core/prog-h-fmt-bad-flags
 1742 2 4 5 6 10
-1746 2 -1 18 -1 25
+1746 2 2 3 6 11
 1747 0 0 0 0 0

@@ -3,7 +3,7 @@ name vs.core/get-slab-census
 source src/vs/core.vs
 span sha256:730c9ce72a7cd172fcd928a139c686e8368fcf08f1d3c2bbab14ba9acc37331c 1313
 order 58
-module fn fn.wasm sha256:4bd74b52da7d844d579c8ee242a00a3945e1d2fdae6d7442427a2df15c65fe69 1534 kind=1
+module fn fn.wasm sha256:3e3d26c0559f8c758018efc3bb820ff3d89a2752b62188bd30ba17dafb2a2a80 1719 kind=1
 leaf fn 0 "vs.core/rt-kstat-classes"
 leaf fn 1 "vs.core/rt-kstat-c15"
 leaf fn 2 "vs.core/rt-accnew"
@@ -21,4 +21,4 @@ leaf fn 13 "vs.core/rt-accpush"
 leaf fn 14 "vs.core/rt-accvec"
 leaf fn 15 "vs.core/rt-kstat-free"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

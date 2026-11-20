@@ -3,7 +3,7 @@ name vs.core/map-entries-into
 source src/vs/core.vs
 span sha256:436dbf5fd836bd977dd86b19a56fbd537f6a0e1a0aa2261fcfc6a8dc9f3d1bd6 1264
 order 30
-module fn fn.wasm sha256:4953ef93397b9b97a6b24acf5d5214f7d2da1ebe0eabd43391b7715f3b98f682 1516 kind=1
+module fn fn.wasm sha256:0980c9e3808c4336491af71c54029f4cbc142c76887b78bda6a91fdf94d6ba89 1520 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/__vs-amKeysArm"
 leaf fn 2 "alength"
@@ -13,4 +13,4 @@ leaf fn 5 "vs.core/-c2-assoc3"
 leaf fn 6 "vs.core/__vs-hmKeysArm"
 leaf fn 7 "vs.core/-c2-get3"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

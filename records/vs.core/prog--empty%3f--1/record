@@ -3,7 +3,7 @@ name vs.core/prog--empty?--1
 source src/vs/core.vs
 span sha256:36dc847143fae757d394b22d95189f7999ddcdcfdf8ddc87b728f7d1b9ffef5f 734
 order 415
-module fn fn.wasm sha256:1682820d20be2fca5cfe007157022daf111101b32a3629ab75992a181296bcc0 2642 kind=1
+module fn fn.wasm sha256:df67525dded240aee5dfd9ff070012e921e3ad46a99868255eebbc868dc459ba 2642 kind=1
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "seq"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -34,4 +34,4 @@ leaf fn 26 "throw-error"
 leaf fn 27 "vs.core/rt-seqn"
 inline vs.core/prog-h-jview
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

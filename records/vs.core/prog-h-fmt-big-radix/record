@@ -3,7 +3,7 @@ name vs.core/prog-h-fmt-big-radix
 source src/vs/core.vs
 span sha256:4040c1f01ce28448ba076a4823c402e7b327d43a5fe7fa57990d57f2a99ccab2 827
 order 2224
-module fn fn.wasm sha256:e870cbc7713a33dbf3d313197a575a399d84d9c7de111045f06620066da68cd0 1816 kind=1
+module fn fn.wasm sha256:a4f9b9d4df2c2c17738560a1d6213b9f38ec48468614dd4cd5b9a5038a068828 1866 kind=1
 leaf fn 0 "0"
 leaf fn 1 "values-equal"
 leaf fn 2 "0123456789ABCDEF"
@@ -19,4 +19,4 @@ leaf fn 11 "vs.core/rt-accnew"
 leaf fn 12 "vs.core/rt-accpush"
 leaf fn 13 "vs.core/rt-seqat"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

@@ -3,7 +3,7 @@ name vs.core/prog-h-rec-entries
 source src/vs/core.vs
 span sha256:9ec3b18876030d202b301b3dec53c9f2c6c6e4efe09f4ea1cce8c4053287eec8 548
 order 1874
-module fn fn.wasm sha256:ef96b8ccfd399a7edaedca711011ce3cb8c4693da29538eee6d117f6f7309f14 1659 kind=1
+module fn fn.wasm sha256:1aaee71ff6f049c88343c85a23003b8c52f8ad0f6709d76f809323db609913e6 1731 kind=1
 leaf fn 0 "vs.core/rt-vec-in?"
 leaf fn 1 "vs.core/-c2-nth2"
 leaf fn 2 "vs.core/prog--contains?--2"
@@ -18,4 +18,4 @@ leaf fn 10 "\x02:vs-type"
 leaf fn 11 "values-equal"
 inline vs.core/prog-h-rec-field?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 376 2 2 43 2 57
-385 2 -1 37 -1 51 vs.core/prog-h-sc-from
+385 2 2 27 2 66 vs.core/prog-h-sc-from
 418 2 2 11 2 76 vs.core/prog-h-sc-head
 769 2 2 3 3 91
 771 2 3 9 3 20
@@ -12,9 +12,3 @@ vs-pos 1 relative
 884 2 3 30 3 89 vs.core/prog--take-while--2
 1220 2 3 5 3 90
 1221 0 0 0 0 0
-== clo-64d7a39e9ea6f635
-vs-pos 1 relative
-325 2 3 9 3 20
-450 2 2 3 3 91
-454 2 3 9 3 20
-468 0 0 0 0 0

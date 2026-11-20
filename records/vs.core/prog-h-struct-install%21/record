@@ -6,7 +6,7 @@ order 2473
 module fn fn.wasm sha256:2043dfa8619a2fddb65242648874774169b39cfc35d1957c177e359bdc50ad90 718 kind=1
 module clo-9e0f3103de4ff1ad clo-9e0f3103de4ff1ad.wasm sha256:099932521990f2d368c3910fc54f877d2f6883c54417ee7de481c45a347c10f8 1138 kind=1 cid=clo-9e0f3103de4ff1ad capc=0 argc=3
 module clo-1d446712ed2cd006 clo-1d446712ed2cd006.wasm sha256:5ed5d194c1f7e4be3be95aa9241f332db61df4151a85040bf11f7d2c8c9379e5 531 kind=1 cid=clo-1d446712ed2cd006 capc=0 argc=1
-module clo-a07a8a3fe3a3205a clo-a07a8a3fe3a3205a.wasm sha256:81d1abb4301956b097f85c56a997e6d54802e2fcb0785aaea5c7c83b44d58d06 777 kind=1 cid=clo-a07a8a3fe3a3205a capc=0 argc=1
+module clo-a07a8a3fe3a3205a clo-a07a8a3fe3a3205a.wasm sha256:236dc7525592987d045e9cc7700adfc3521972b5b8774fcdd969f4ea837afd91 777 kind=1 cid=clo-a07a8a3fe3a3205a capc=0 argc=1
 leaf fn 0 " vs-struct-get"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -43,4 +43,4 @@ inline vs.core/prog-h-struct-get
 inline vs.core/prog-h-struct-print
 inline vs.core/prog-h-struct-type
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

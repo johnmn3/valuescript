@@ -3,7 +3,7 @@ name vs.core/prog-h-hof-lzapply-afn
 source src/vs/core.vs
 span sha256:c648c16ef1442ca9b46001c0af8701c6aee02545d59c06184b3dafe9a825fc46 1322
 order 932
-module fn fn.wasm sha256:08f33b6b26acc97b34ce645d2835bded83c29578f35f061cd30f8c3d031b1160 3275 kind=1
+module fn fn.wasm sha256:273e12b9bd4a6eace9a6e626b83b8c348fd60b32744ca981621891ea9dfe7ca9 3211 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-nil?"
@@ -32,4 +32,4 @@ leaf fn 24 "vs.core/rt-num?"
 leaf fn 25 "vs.core/rt-fn?"
 inline vs.core/prog-h-hof-applyall
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

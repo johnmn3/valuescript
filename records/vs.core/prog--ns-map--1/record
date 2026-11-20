@@ -3,7 +3,7 @@ name vs.core/prog--ns-map--1
 source src/vs/core.vs
 span sha256:d7138ba2c2dedd35ba90247aaf307fe7d9dc0c6ed153bb33a4a11d0eae26ebce 825
 order 1766
-module fn fn.wasm sha256:2be68a1b2c00fa655bb0c97cb98ca10a784db6fbcbb342fa255367a088958e95 2470 kind=1
+module fn fn.wasm sha256:d320989b60a30380f7dbf41a83070a6f3278c6b30e954c421b2dc621a8f0150c 2504 kind=1
 leaf fn 0 "vs.core/prog--the-ns--1"
 leaf fn 1 "vs.core/rt-ns-name"
 leaf fn 2 "clojure.core"
@@ -35,4 +35,4 @@ inline vs.core/prog-h-core-map
 inline vs.core/prog-h-ns-get
 inline vs.core/prog-h-ns-of
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

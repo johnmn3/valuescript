@@ -9,4 +9,4 @@ leaf fn 1 "ge-qualified name of the class to be generated\x0a\x0a  :extends acla
 leaf fn 2 "vs.core/rt-scat"
 leaf fn 3 "xposed and referred in \x0a  the new method implementation by a local name.\x0a\x0a  :prefix string\x0a\x0a  Default: \"-\" Methods called e.g. Foo will be looked up in vars called\x0a  prefixFoo in the implementing ns.\x0a\x0a  :impl-ns name\x0a\x0a  Default: the name of the current ns. Implementations of methods will be \x0a  looked up in this namespace.\x0a\x0a  :load-impl-ns boolean\x0a\x0a  Default: true. Causes the static initializer for the generated class\x0a  to reference the load code for the implementing namespace. Should be\x0a  true when implementing-ns is the default, false if you intend to\x0a  load the code via some other method.\x1f\x1f"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

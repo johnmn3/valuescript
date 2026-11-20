@@ -3,7 +3,7 @@ name vs.core/prog--rest
 source src/vs/core.vs
 span sha256:0f93c754985701ed0094396cd450c50abdfbc3d9dbc4b99b26437151014c4af4 559
 order 360
-module fn fn.wasm sha256:a27d22dbc74f0f01a347d16142c15ea7277fc47cc8e91fd16c73528d7cd795ad 2349 kind=1
+module fn fn.wasm sha256:e8f72886831466f7ff42ea2c8b9dac77d556246ef4f93c9a6aa1049f04074b1d 2349 kind=1
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "seq"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -29,4 +29,4 @@ leaf fn 21 "vs.core/prog-h-lzitems"
 leaf fn 22 "vs.core/rt-seq-from"
 inline vs.core/prog-h-jview
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

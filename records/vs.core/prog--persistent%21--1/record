@@ -3,7 +3,7 @@ name vs.core/prog--persistent!--1
 source src/vs/core.vs
 span sha256:615cd4b2a286ac5741e7b848d312c746b97916ef15ca9f959797bfed9437ad2d 830
 order 1988
-module fn fn.wasm sha256:411dc0dcb78066cdb029979d45e3751b4e3f1396f0cfae8410b9c0d76b8f3ee1 1308 kind=1
+module fn fn.wasm sha256:6ab0bb0cb4807ed5d77ed084eb8dc5cc1e58ad11d60a82f709d49705385d8cb2 1308 kind=1
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-arr-kind"
 leaf fn 2 "values-equal"
@@ -24,4 +24,4 @@ leaf fn 16 "vs.core/prog-h-tr-check"
 inline vs.core/prog-h-tr-done
 inline vs.core/prog-h-tr-spent?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

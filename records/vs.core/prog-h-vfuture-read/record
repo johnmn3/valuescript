@@ -3,7 +3,7 @@ name vs.core/prog-h-vfuture-read
 source src/vs/core.vs
 span sha256:18b37a3ecccc827dd98f8e8b0eda35d7cba5a28da49b8ec69ce39c11b6be438b 505
 order 1374
-module fn fn.wasm sha256:4fe6f572add320ab30cc729ca753767d897153dc50a92adefb934ca105818cac 1414 kind=1
+module fn fn.wasm sha256:cd009e27ac8c4492f31acc21bb8e2c81424c051f82d14ff1b75788cf339703bc 1414 kind=1
 leaf fn 0 "\x02:cell"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
@@ -27,4 +27,4 @@ inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-future-execution-exception
 inline vs.core/prog-h-vfuture-cell
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

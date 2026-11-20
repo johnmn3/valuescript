@@ -3,7 +3,7 @@ name vs.core/line-view-subvec
 source src/vs/core.vs
 span sha256:8c80f22ad5ba5102c73300f9292e335aa49f0c993b5a239d9d5a383b8b0b7b60 799
 order 2623
-module fn fn.wasm sha256:7bce317393f454a4bc5cca34881ebfd72978c8d756dd85f96a6c9403e2526331 2952 kind=1
+module fn fn.wasm sha256:de90a2e78e8c96d8ec6e80cf7c2368eedac13db3737cd76c4521ee46051259ea 2952 kind=1
 leaf fn 0 "vs.core/line-view-entry"
 leaf fn 1 "vs.core/line-view-count"
 leaf fn 2 "less-than"
@@ -34,4 +34,4 @@ inline vs.core/prog--str--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

@@ -3,7 +3,7 @@ name vs.core/prog--nth--2
 source src/vs/core.vs
 span sha256:274d1a01f61eb69c27c6e4cc7b3cbdc8dee8eb2951cc9593ef11bf33408d02f4 2021
 order 384
-module fn fn.wasm sha256:924b9ea8abda4154b7b974095760f202d13d699efd214f1319b2e9d42774e218 4253 kind=1
+module fn fn.wasm sha256:6502e461662ca3870bbf9079bd6b21c7c02ca4a3698107c2cccbf8c11dbb7698 4253 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-int32?"
 leaf fn 2 "vs.core/vector-nth2"
@@ -44,4 +44,4 @@ inline vs.core/coll-nth-oob
 inline vs.core/lazy-cell?
 inline vs.core/lazy-seq?
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

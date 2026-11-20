@@ -3,7 +3,7 @@ name vs.core/prog--reduce-kv
 source src/vs/core.vs
 span sha256:517d39b0fcec8ba71155425131630a0c500bfdaff66c4c33cfb3f96a513796d4 2210
 order 1034
-module fn fn.wasm sha256:e43b261e13985af22c85b3e5a70232a3ee2649e0ede5b348a80f80840d2785c6 4313 kind=1
+module fn fn.wasm sha256:e0c3456bd1b68ad261243152e7ea62b94d2bd01131f1a7ce74a86e7641e4f3e8 4431 kind=1
 leaf fn 0 "clojure.lang.IKVReduce"
 leaf fn 1 "kvreduce"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -37,4 +37,4 @@ inline vs.core/prog-h-kv-map?
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-reduced?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

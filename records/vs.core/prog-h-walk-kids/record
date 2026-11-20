@@ -3,7 +3,7 @@ name vs.core/prog-h-walk-kids
 source src/vs/core.vs
 span sha256:b4207591abe854c70867e4d4625d97bab0d72c35332034c5d23dfd4834ef094d 878
 order 2327
-module fn fn.wasm sha256:2623cc772ba9d4feead1765e09253a5daa09d6cd3bb3dc13a494b20203d2dc6a 3303 kind=1
+module fn fn.wasm sha256:318be85ca85b1f99fc61580c03f301463c78c48de88d170d955ee31cdfd9dcce 3303 kind=1
 leaf fn 0 "vs.core/prog--coll?--1"
 leaf fn 1 "vs.core/rt-accnew"
 leaf fn 2 "vs.core/prog--seq"
@@ -51,4 +51,4 @@ inline vs.core/prog--empty--1
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-walk-record?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

@@ -3,7 +3,7 @@ name vs.core/prog--map-indexed--2
 source src/vs/core.vs
 span sha256:664578c5d2d2afa547c279e7fe90517da40d4aebe5a6e039037f2fdaf1509877 71
 order 689
-module fn fn.wasm sha256:ba8365ce25eacf749f97e3ce9d643eae1a7a1e0984bb5f497371948efe9b909c 1100 kind=1
+module fn fn.wasm sha256:00906a248d4b215074454f41ab1a1a2c3162aac5585b5bf7e7357f1e4f170424 1100 kind=1
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "seq"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -18,4 +18,4 @@ leaf fn 10 "vs.core/rt-call1"
 leaf fn 11 "vs.core/prog-h-lzhof"
 inline vs.core/prog-h-jview
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

@@ -6,9 +6,3 @@ vs-pos 1 relative
 384 0 0 0 0 0
 385 2 1 121 1 129
 392 0 0 0 0 0
-== clo-70dacac6eff5de3b
-vs-pos 1 relative
-327 2 -5 3 0 52
-338 2 -34 5 -34 117 vs.core/prog-h-println
-352 2 -4 29 -4 45
-359 0 0 0 0 0

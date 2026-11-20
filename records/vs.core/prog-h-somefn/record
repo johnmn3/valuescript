@@ -3,7 +3,7 @@ name vs.core/prog-h-somefn
 source src/vs/core.vs
 span sha256:0c1128d4d39b7e7fc9531b15ea6438089f06d0decbd454131dba4f17db7e9490 1657
 order 1003
-module fn fn.wasm sha256:30d5547f04cdbc16f44cf5b9a41bc6cce0acbd6dbbb70a2a984bc7e26b4c0a79 2557 kind=1
+module fn fn.wasm sha256:9c744e1fd8b315c6156f278dc257dcfd3f7ad9472380ba4144ed2b063caaa09f 2446 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
@@ -16,4 +16,4 @@ leaf fn 8 "vs.core/rt-call1"
 leaf fn 9 "vs.core/rt-truthy?"
 inline vs.core/prog-h-hof-nth
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

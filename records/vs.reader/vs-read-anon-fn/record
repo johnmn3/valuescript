@@ -3,7 +3,7 @@ name vs.reader/vs-read-anon-fn
 source src/vs/reader.vs
 span sha256:3f21fa0a5119d2ebbc6ed7d13df0cc781d2dfffdf0dd9df1041c15ccf432c930 2444
 order 89
-module fn fn.wasm sha256:90340ca9ef3074fccf27d0cb7d2a0ab81650d63815497ccc187f782649183119 1403 kind=1
+module fn fn.wasm sha256:aae841609dfc8d1667622adc4b19e3f39a5d60582874c435b27ad6f56de9c8ad 1420 kind=1
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 ")"
 leaf fn 2 "vs.reader/vs-read-until"
@@ -26,4 +26,4 @@ leaf fn 18 "%1"
 leaf fn 19 "fn"
 inline vs.reader/vs-read-list
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

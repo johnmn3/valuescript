@@ -3,7 +3,7 @@ name vs.core/prog--clojure-string--reverse
 source src/vs/core.vs
 span sha256:c4a3701deb4fef6134d607f5c10f481f75c7610a09cf426a54a37f8ece4190c0 435
 order 2307
-module fn fn.wasm sha256:02cd96d85582fa2bd26f34b20b187ec84460b8dcb94310b8d80082e95d15f286 1340 kind=1
+module fn fn.wasm sha256:dffa29a64ab551b73197b17b69ace45943291dd6b8af321bf51bbc7cdc0de68f 1340 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 "vs.core/rt-accnew"
@@ -24,4 +24,4 @@ leaf fn 16 "vs.core/prog--next"
 inline vs.core/prog-h-cs-acc-str
 inline vs.core/prog-h-cs-char-at
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

@@ -3,7 +3,7 @@ name vs.core/prog-h-fmt-decfloat
 source src/vs/core.vs
 span sha256:e8add2e6bc484b3717b39c0770a393f23146964d584191f9dd400c1a0ad70e8b 2535
 order 2244
-module fn fn.wasm sha256:66787d65f9047652a1cb34c5658cdf9e928a1fc80bb366cf018f6993a4522eec 7672 kind=1
+module fn fn.wasm sha256:b5448ae8ad758ccab80e12cb21cda147bc9ad85934a36447c1179bdb677a46d2 7676 kind=1
 leaf fn 0 "-"
 leaf fn 1 "values-equal"
 leaf fn 2 "("
@@ -34,4 +34,4 @@ inline vs.core/prog-h-fmt-fill-sci
 inline vs.core/prog-h-fmt-has?
 inline vs.core/prog-h-fmt-sp
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

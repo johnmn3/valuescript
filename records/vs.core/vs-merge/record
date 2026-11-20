@@ -3,7 +3,7 @@ name vs.core/vs-merge
 source src/vs/core.vs
 span sha256:e6d05537ddb0215ab16314782be5c96879e316ca173aa109a2cd5028d04e3fb9 1867
 order 33
-module fn fn.wasm sha256:c59127d7e3cfe56bb91d113f9ff21fc5a90957dd6591983d82591c8e021ef9b7 2796 kind=1
+module fn fn.wasm sha256:75b4e5ce6c2f52b7ffd12285564a0123ada27ecdb291cba9430e92691187a4c7 2828 kind=1
 leaf fn 0 "alength"
 leaf fn 1 "values-equal"
 leaf fn 2 "aget"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.core/coll-merge-nonmap"
 inline vs.core/all-map-or-nil?
 inline vs.core/map-arg?
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

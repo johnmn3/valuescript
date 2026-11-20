@@ -3,7 +3,7 @@ name vs.core/prog--clojure-set--rename-keys
 source src/vs/core.vs
 span sha256:1454c414c977807e6785c04ef0bfff7736cfc0c52b8665bd3c9ea391b990edc9 539
 order 2318
-module fn fn.wasm sha256:e3beaa9594e4708ddc9d0ef9fc3b49172f4b272d62321ed4a9fcb2624055c0f6 2268 kind=1
+module fn fn.wasm sha256:413621787e4d5993f83a6fe0f511ffd544189bce989b4b3ed684d0c792ed8583 2268 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--next"
@@ -37,4 +37,4 @@ leaf fn 29 "vs.core/flat-promote"
 inline vs.core/prog--assoc--3
 inline vs.core/prog--get--3
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

@@ -3,7 +3,7 @@ name vs.reader/vs-scan-radix-digits
 source src/vs/reader.vs
 span sha256:81026ccd1d105c81be4129eea0746cffc83e4d74f347687d3067ea24e50570d0 907
 order 41
-module fn fn.wasm sha256:a53ae3c756799d0c64e06bc0179dfae646336b031f5bb252685c3315e5aa481a 1594 kind=1
+module fn fn.wasm sha256:e692196398581c993b7bcd2fb08cc0a341f95876cdc42228c420e9f520e64a46 1586 kind=1
 leaf fn 0 "vs.reader/cursor-pos"
 leaf fn 1 "vs.reader/cursor-peek-byte"
 leaf fn 2 "greater-or-equal"
@@ -11,4 +11,4 @@ leaf fn 3 "less-or-equal"
 leaf fn 4 "vs.reader/cursor-advance-byte"
 leaf fn 5 "vs.reader/cursor-slice"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

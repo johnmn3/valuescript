@@ -3,7 +3,7 @@ name vs.core/prog-h-clf-case
 source src/vs/core.vs
 span sha256:860d8afc1e78ff85e14c86e22dbcd41d544b1fe1116c9c97730c9664fe65d48b 874
 order 2760
-module fn fn.wasm sha256:36bb2c9673ee9f6cccc392bdf3a0cabbcfb8051ef48ad71ff5fe5448e1015166 2161 kind=1
+module fn fn.wasm sha256:1b91206aba76eb24e091ff52f0628d43302abc727f66eca52f655a5d4a446822 2257 kind=1
 leaf fn 0 "vs.core/prog-h-cs-case"
 leaf fn 1 ""
 leaf fn 2 "vs.core/rt-strlen"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.core/rt-char-code"
 leaf fn 5 "less-or-equal"
 leaf fn 6 "vs.core/rt-scat"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
