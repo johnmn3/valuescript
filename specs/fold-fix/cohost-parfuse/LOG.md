@@ -767,3 +767,18 @@ program_runtime splw) is in no landed pair yet.
   permission policy; not worked around. State: U1's source is on the branch; its 7 analyzer records read STALE against
   R12's tree; the installed pair is R12's. To finish: mint analyzer.vs into records/ (the file mint, or a fixed harvest),
   check stale 0, then cp7/land-u1.sh, then cp6/mesh-run.sh on cohost_vanilla8.vs and plain vanilla_stream.vs.
+
+## 2026-11-20 1:10–2:00 AM ET — U1 minted and LANDED over R12 (pair CP7); plain vanilla measured; cohost program stopped
+- analyzer.vs file-minted by R12's builder (operator: "proceed with the file mint"; VS_DECOMMISSIONED_FLOW=1): 3 m 22 s,
+  check stale 0 · doubled 0, linkstream rc 0, no vs.core record changed. Landing (cp7/land-u1.sh): linkstream 4 s ·
+  byform-link 551 s · byform-land 285 s; SYMTAB-VERIFY OK; SPEED-GATE 5.38 s vs R12's 5.38 s, ratio 1.00 PASS.
+  **Pair CP7: builder bf5e6400ac3bff90, core e590bd6def2bd441** (kernel/runtime R12's).
+- **Plain vanilla_stream.vs (a1ff1a59) on CP7, cold (VS_MESH_FOLD=0), through `vs mesh`, N=3, every hash = cfast:**
+  v500k w1 38 / 38 ms (best / median), w4 39 / 39; m5 w1 131 / 168, w4 61 / 63; load 0.8–0.9. (CP5c, 11-17: 46/50,
+  46/47, 158/165, 92/95.)
+- **cohost_vanilla8.vs on CP7: no number.** On this tree `vs mesh` compiles through THE SESSION (vs-embed --exec-load
+  abi), which LOADS each top-level def as it compiles: the rows reached form 945 (`vanilla-1brc/t-split`) and the session
+  then sat in `(def stats (reduce merge-stats {} (map fold-chunk …)))` — the program's whole fold, at compile time — 19+ min
+  at 99% CPU, 2 GB RSS, before I stopped it (1:58 AM ET). Plain vanilla's warm call (the same route) took 67 s. Open:
+  whether that load runs cohost's fold unfused (U1 not arming in the session's load) or over the wrong input (the
+  session's argv), measured by the session's rows / a VS_ROW_TRACE run of the session compile.
