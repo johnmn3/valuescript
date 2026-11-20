@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/num-full-name
 source src/vs/analyzer.vs
 span sha256:7f3f46ac1390ac151ed0fc83a2bd130b5985d1968a947545b74b6c92fdb8aa36 465
-order 945
-module fn fn.wasm sha256:d7c277259066cda9ccffcff87fd2e2fc058e1a63ea88651ec5a49b7dc6e0675a 4505 kind=1
+order 941
+module fn fn.wasm sha256:00cf2f94686095a39fd307694dd90af0b2fa77989f1462a8fc67879b227a1d4b 4505 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-lang?"
 leaf fn 1 "vs.analyzer/cljs-lowering?"
 leaf fn 2 "clojure.core/"
@@ -33,4 +33,4 @@ inline vs.analyzer/num-name
 inline vs.analyzer/num-ns?
 inline vs.analyzer/num-predicate-name
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

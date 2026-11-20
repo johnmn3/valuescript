@@ -5,8 +5,6 @@ vs-pos 1 relative
 482 2 2 3 11 104
 484 2 3 14 3 85
 486 2 3 31 3 68
-495 2 -3 3 -1 35
-499 2 3 31 3 68
 508 2 3 14 3 85
 527 2 2 3 11 104
 529 2 4 5 11 103
@@ -16,12 +14,12 @@ vs-pos 1 relative
 1080 2 5 11 5 75 or
 1169 2 5 46 5 74 vs.analyzer/wit-at?
 1677 2 5 11 5 75 or
-1758 2 -15 13 -15 61 vs.analyzer/wit-parse-result
+1758 2 5 7 11 102
 1760 2 6 27 6 63 vs.analyzer/accumulator-3
 1797 2 6 9 6 102 vs.analyzer/wit-parse-result
 1799 2 6 64 6 101
 1822 2 6 9 6 102 vs.analyzer/wit-parse-result
-1857 2 -15 13 -15 61 vs.analyzer/wit-parse-result
+1857 2 5 7 11 102
 1858 2 7 37 7 57 vs.analyzer/wit-token
 1955 2 7 21 7 58 vs.analyzer/wit-token-text
 1992 2 7 9 11 101
@@ -39,6 +37,6 @@ vs-pos 1 relative
 2809 2 11 49 11 98 vs.analyzer/accumulator-3
 2848 2 11 23 11 99
 2855 2 7 9 11 101
-2886 2 -15 13 -15 61 vs.analyzer/wit-parse-result
+2886 2 5 7 11 102
 2887 2 4 5 11 103
 2888 0 0 0 0 0

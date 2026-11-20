@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/f6-direct-walk
 source src/vs/analyzer.vs
 span sha256:c018f0c523b284a2af1ec91397e20a1b85e28df79208d6c508ad9b7ec675709b 916
-order 576
-module fn fn.wasm sha256:b23833ea70054b6d29e05f7657e1c5b6847d88af9ae3ee3b495009d79bf3e13c 3232 kind=1
+order 572
+module fn fn.wasm sha256:b8e72ff035c8c79ebc4b9bdb5d1aa9731fffeaa0ab58a6da51211ab11d59519f 3232 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
@@ -17,4 +17,4 @@ leaf fn 9 "vs.analyzer/make-list"
 leaf fn 10 "vs.analyzer/f6-direct-walk"
 leaf fn 11 "vs.analyzer/make-vector"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

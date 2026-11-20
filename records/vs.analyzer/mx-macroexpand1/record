@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/mx-macroexpand1
 source src/vs/analyzer.vs
 span sha256:329b985d37713c73212973e120b58c4927566b02197479742fc09349fe78b6d0 693
-order 1110
-module fn fn.wasm sha256:094b2622374d37f67e527bec0486a30ea1cc1bf2beaa1782a6ae6335fe801d6b 3332 kind=1
+order 1106
+module fn fn.wasm sha256:ba1f708803c4e22ab3488cef9a4b25f3126ec80a6f6832ba79cae11b0badbf32 3332 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
@@ -25,4 +25,4 @@ inline vs.analyzer/lookup-macro
 inline vs.analyzer/mx-core-ns?
 inline vs.analyzer/mx-macro-for-head
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

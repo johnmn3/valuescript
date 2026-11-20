@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/f1-defn-shape-ok?
 source src/vs/analyzer.vs
 span sha256:86126181768cefe7c942ffbd8b0a8ac7e5ce0058f24a6dac7b9613ba80162d1c 872
-order 296
-module fn fn.wasm sha256:fc03481e8f168637f72d8b5ab3587fa95fdeca872cb5435cae4591a2c656d5ed 3024 kind=1
+order 292
+module fn fn.wasm sha256:2648ac73396ba8be20fc0de241788058501484f99f4d9fce8bf68ffe12131377 3063 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "defn"
 leaf fn 2 "values-equal"
@@ -14,4 +14,4 @@ leaf fn 6 "&"
 leaf fn 7 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 8 "vs.analyzer/f1-defn-size"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

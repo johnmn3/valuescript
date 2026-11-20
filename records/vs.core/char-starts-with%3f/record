@@ -1,11 +1,12 @@
 vs-record 1
 name vs.core/char-starts-with?
-source src/vs/analyzer.vs
-order 1000630
+source src/vs/core.vs
+span sha256:379d09fde59cc07eed907b3e21401979e2c6233a2fa8fdfc6b06a85e1d1bd102 178
+order 2297
 module fn fn.wasm sha256:699a8a69fcefcd6db71336a9f2447475742e1fe539c79bbf3dbbce31248d5d33 552 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 "vs.core/rt-ssub"
 leaf fn 3 "values-equal"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

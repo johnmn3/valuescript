@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/lu-use-recur
 source src/vs/analyzer.vs
 span sha256:64995de760245d098ebc42ddfb89ef0657813607b69277264e934bdc725a8140 702
-order 1187
-module fn fn.wasm sha256:6db3e112d837f118cee163a1b523e43ce9eeb5cc9e121cacd7f32c28a9d95e0e 6293 kind=1
+order 1183
+module fn fn.wasm sha256:21432a83b587019f303c8da8716b74cf28e0784d7a134f9855735e0268588ce7 6293 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/lu-use"
@@ -24,4 +24,4 @@ inline vs.analyzer/lu-sup-op?
 inline vs.analyzer/lu-use-from
 inline vs.analyzer/lu-x?
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

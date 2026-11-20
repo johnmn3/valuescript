@@ -3,7 +3,7 @@ name vs.analyzer/core-protocol-sym?
 source src/vs/analyzer.vs
 span sha256:fa1ad490a103962cdf257360610573b473f6b3e90b58f238c374da72583decf2 299
 order 69
-module fn fn.wasm sha256:bec0058f79bfef3dbdd71c1221bc8e68dd6c2c95f364fcf6000af62b6cd021a5 1624 kind=1
+module fn fn.wasm sha256:51113635acc2d3d4f1d0fdcfd3d8a2cee96adea61a3556d5ec8563c9051f6c16 1624 kind=1
 leaf fn 0 "clojure.core"
 leaf fn 1 "values-equal"
 leaf fn 2 "Inst"
@@ -11,4 +11,4 @@ leaf fn 3 "vs.analyzer/scope-local"
 leaf fn 4 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/core-dyn-applies?
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

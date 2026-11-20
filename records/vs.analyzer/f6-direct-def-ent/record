@@ -2,10 +2,10 @@ vs-record 1
 name vs.analyzer/f6-direct-def-ent
 source src/vs/analyzer.vs
 span sha256:1493a3cc3cff5029bdfd0fc3d9e527595fb2325938b7ceeaa4c82a72d31a24bd 185
-order 368
+order 364
 module fn fn.wasm sha256:302ccd6c7ea0ace33c05f520f7b1be12832f8638007848ffe86da7ed7b7028b5 728 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-synth-tuple-canon-fn
 source src/vs/analyzer.vs
 span sha256:c1f66ccac84da3c4ee9d0b41343a689ddb55ad172622f18eaa212dd4d77c3de3 4349
-order 666
-module fn fn.wasm sha256:4fac950eb55cf9f3c961aebe6adb546427a7601ee0bd86a3a54080fff5e6142d 3529 kind=1
+order 662
+module fn fn.wasm sha256:1eaeae9a687f30a59355894461b4ba13e6a22299d90e47fcb0b9dcaca9448b1c 3382 kind=1
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -42,4 +42,4 @@ leaf fn 34 "vs.analyzer/vs-prim-read-fn"
 leaf fn 35 "let"
 leaf fn 36 "defn"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

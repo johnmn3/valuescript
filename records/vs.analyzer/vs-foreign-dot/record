@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-foreign-dot
 source src/vs/analyzer.vs
 span sha256:99466cded20e290d6eb2ffc7bf9f7857c53fc2864c21080f503c4525fe010305 554
-order 794
-module fn fn.wasm sha256:63ffcfa16c297ccad172da155cdfcb701ae66ad79327109a6c4c9363d24d15d9 2397 kind=1
+order 790
+module fn fn.wasm sha256:12865bae6194f7c30f160e0390085077a2b50964e2ce88a0d8a6309215316625 2397 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer-scope/sc-lookup"
 leaf fn 2 "vs.analyzer-scope/bind-scope"
@@ -21,4 +21,4 @@ leaf fn 13 "vs.analyzer/make-list"
 inline vs.analyzer/scope-local
 inline vs.analyzer/vs-form-tail
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

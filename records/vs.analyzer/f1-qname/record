@@ -1,9 +1,9 @@
 vs-record 1
 name vs.analyzer/f1-qname
 source src/vs/analyzer.vs
-span sha256:829c1e1f9ce7fc35849de756ad49a5d93929c89f3250d2f8d22ce479c00dbe2d 591
-order 247
-module fn fn.wasm sha256:0de6dc42a6b4401151ab5a8eb2a4af52433d4a54c0ae7e9d4ce7af5bc6bdfb7b 2367 kind=1
+span sha256:e857339f725ea74faf697ea11ba3f76cc49e54a8521c172abf783659209ffbee 599
+order 243
+module fn fn.wasm sha256:148cff02a00ec99c38b92c111fb181016dbb00a3e07697da32264872904df27a 1563 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
 leaf fn 2 "/"
@@ -11,19 +11,10 @@ leaf fn 3 "str"
 leaf fn 4 "vs.analyzer-scope/nsc-resolve-refer"
 leaf fn 5 "vs.analyzer-scope/nsc-core-referred?"
 leaf fn 6 "clojure.core/"
-leaf fn 7 "cohost.core/"
-leaf fn 8 "cljs.core/"
-leaf fn 9 "cohost.string/"
-leaf fn 10 "clojure.string/"
-leaf fn 11 "js"
-leaf fn 12 "values-equal"
-leaf fn 13 "vs.analyzer-scope/nsc-resolve-alias"
-leaf fn 14 "clojure.core"
-leaf fn 15 "cljs.core"
-leaf fn 16 "cohost.core"
-leaf fn 17 "cohost.string"
-leaf fn 18 "clojure.string"
-inline vs.analyzer/f1-core-qnorm
-inline vs.analyzer/f1-stock-ns
+leaf fn 7 "js"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 10 "cljs.core"
+leaf fn 11 "clojure.core"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

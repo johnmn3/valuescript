@@ -3,7 +3,7 @@ name vs.analyzer/leg-class
 source src/vs/analyzer.vs
 span sha256:f29f3fd3458a33ccc5651659c8793a0ec3cab24bc69fcc660bcc5eca786d584d 308
 order 176
-module fn fn.wasm sha256:9743d775a2ee6d9de2e677294f98e02afdf58973bf9940e0e097531bf56b0e65 1526 kind=1
+module fn fn.wasm sha256:d399abe6dbf37eea8924a8f2591490bf1e5f1c103afdae7c9534ceb228b4a4c3 1526 kind=1
 leaf fn 0 "--vs-new"
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer-scope/nsc-defs-has?"
@@ -16,4 +16,4 @@ leaf fn 8 "Date"
 leaf fn 9 "URL"
 leaf fn 10 "js/"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

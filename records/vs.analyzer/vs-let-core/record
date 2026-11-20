@@ -3,7 +3,7 @@ name vs.analyzer/vs-let-core
 source src/vs/analyzer.vs
 span sha256:206a3b63b27c3560ead4f9323fb295e80874fc479dcf0b5db6a9972f4019ee5a 971
 order 44
-module fn fn.wasm sha256:e45c265719e727fe2e2065389f8215bf083dc816954306905ab7eac6ea854b07 2284 kind=1
+module fn fn.wasm sha256:ca435414bb1079c7da546e7c588f5b87f0b59ec55ea2d12a473c4f4ab2f91e50 2280 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "js-length"
 leaf fn 2 "values-equal"
@@ -24,4 +24,4 @@ leaf fn 16 "vs.analyzer/vs-analyze-stmts"
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-let-bind!
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

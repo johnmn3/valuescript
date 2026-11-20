@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/template-bindings-put
 source src/vs/analyzer.vs
 span sha256:0f6e4c68e41731c7ce768d6ab81d46ea07f957de206ffe5ebf8bc906ca54e0ca 82
-order 916
+order 912
 module fn fn.wasm sha256:a7ef581dc2aeda50fc63b623a088580da32343a7a119df174eeb447664cb81dd 368 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-push"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

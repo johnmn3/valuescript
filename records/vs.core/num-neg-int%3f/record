@@ -1,11 +1,12 @@
 vs-record 1
 name vs.core/num-neg-int?
-source src/vs/analyzer.vs
-order 1000817
+source src/vs/core.vs
+span sha256:2c9f6a7cd7f6b2bcfb56eeb906442402bcdf34403a1a38cfdf3d232fddccfb84 70
+order 456
 module fn fn.wasm sha256:ae0d39513565b42dd1ab5fcf769914b44db3581d6f92a0dfb35e141af8ad116f 526 kind=1
 leaf fn 0 "vs.core/rt-nkind"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-num"
 leaf fn 3 "less-than"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

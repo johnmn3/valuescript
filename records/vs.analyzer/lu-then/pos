@@ -2,7 +2,7 @@
 vs-pos 1 relative
 352 2 1 82 1 95 vs.analyzer/lu-sym
 368 2 1 67 1 96 vs.analyzer/accumulator-1
-386 2 -5 3 -1 13 vs.analyzer/lu-drops-onto
+386 2 1 52 1 100 vs.analyzer/lu-drops-onto
 711 2 1 33 1 103
-720 2 1 22 1 104
+720 2 -14 16 -14 30
 727 0 0 0 0 0

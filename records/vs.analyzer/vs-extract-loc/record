@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-extract-loc
 source src/vs/analyzer.vs
 span sha256:73e2adbbb4b9e5cd5d0feb31b292a886ddaffa8743e636eb053deb9e03c7c669 435
-order 687
-module fn fn.wasm sha256:09f083a8a85e1706c0864418a7875f26623a405b6699202ea54c600611eebd6f 1697 kind=1
+order 683
+module fn fn.wasm sha256:7829145b4c5fb644fabb76e62823032fba90e39b32e0c7faa8497cd7d8a59c97 1697 kind=1
 leaf fn 0 "_meta"
 leaf fn 1 "\x02:line"
 leaf fn 2 "get"
@@ -17,4 +17,4 @@ leaf fn 9 "\x02:endCol"
 leaf fn 10 "vs.analyzer/host-js-obj"
 leaf fn 11 "meta"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

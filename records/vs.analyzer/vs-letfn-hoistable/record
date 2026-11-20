@@ -3,7 +3,7 @@ name vs.analyzer/vs-letfn-hoistable
 source src/vs/analyzer.vs
 span sha256:2f7c28ec851d8e24501e30bbf4fa39c0570a28064d23b07f70382d15a5f4cb70 2998
 order 53
-module fn fn.wasm sha256:5c128b1a52121f8636292717a0e9aa64beec03dccb6614a50d30c95600a29560 3622 kind=1
+module fn fn.wasm sha256:9564916f56b6ba92bcfcc40a2766961dcff4c61348bb8e138e8465d558a1c427 3560 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/letfn-specs-valid"
 leaf fn 2 "vs.analyzer/scope-child"
@@ -25,4 +25,4 @@ leaf fn 17 "vs.analyzer/letfn-captures-outer?"
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-fn-params!
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

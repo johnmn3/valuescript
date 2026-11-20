@@ -1,7 +1,8 @@
 vs-record 1
 name vs.core/prog-h-jindex-of
-source src/vs/analyzer.vs
-order 1002854
+source src/vs/core.vs
+span sha256:cdd10fa7725f089831f7af6f636d5e40993d4bd82792bf589cfa1de68ae46c84 647
+order 1830
 module fn fn.wasm sha256:847a54eda046fb932370cb4b3e3227a168f67ba00fc45549a51c664378baf6da 2251 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "java.lang.NullPointerException"
@@ -21,5 +22,8 @@ leaf fn 14 "values-equal"
 leaf fn 15 "vs.core/rt-text-subs2"
 leaf fn 16 "vs.core/rt-str-find"
 leaf fn 17 "vs.core/rt-str-cidx"
+inline vs.core/prog--clojure-string--index-of
+inline vs.core/prog-h-cs-cidx
+inline vs.core/prog-h-jindex-needle
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

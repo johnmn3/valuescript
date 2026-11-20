@@ -3,7 +3,7 @@ name vs.analyzer/subs-call-name
 source src/vs/analyzer.vs
 span sha256:d8b56ff3a5563cff88df2239caebd6f59b88632c748954527b77315a0a509eb2 316
 order 5
-module fn fn.wasm sha256:bf8fb9fa6a50297193705e9763fef53e823bad05aa299878ca7cc8e3b965ca65 1626 kind=1
+module fn fn.wasm sha256:534ddccc875ec34a8783c52d3e56be09070704947171304ea68d4c6abf00b848 1626 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/char-subs"
 leaf fn 2 "vs.analyzer/text-chars-ns?"
@@ -13,4 +13,4 @@ leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 6 "vs.core/rt-text-subs2"
 leaf fn 7 "vs.core/rt-text-subs3"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

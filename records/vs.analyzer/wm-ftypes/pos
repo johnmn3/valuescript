@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
-374 2 -5 54 -5 69 vs.analyzer/wm-cursor
-387 2 -3 38 -3 53
+374 2 2 12 2 25 vs.analyzer/wm-cursor
+387 2 2 3 11 21
 389 2 3 13 3 30
-402 2 -3 38 -3 53
+402 2 2 3 11 21
 404 2 4 9 4 19
 541 2 4 5 11 20
 543 2 5 7 5 25
@@ -12,27 +12,56 @@ vs-pos 1 relative
 564 2 6 7 11 19
 566 2 7 9 11 18
 571 2 7 22 7 39 vs.analyzer/wm-first
-686 2 -6 13 -2 119
-810 2 -8 44 -8 62
-819 2 -11 9 -11 19
-940 2 -6 13 -2 119
-962 2 -10 7 -10 25
-976 2 -6 13 -2 119
-1001 2 7 22 7 39 vs.analyzer/wm-first
-1121 2 -6 13 -2 119
-1245 2 -8 44 -8 62
-1254 2 -11 9 -11 19
-1375 2 -6 13 -2 119
-1397 2 -10 7 -10 25
-1411 2 -6 13 -2 119
-1436 2 7 22 7 39 vs.analyzer/wm-first
-1565 2 -6 13 -2 119
-1689 2 -8 44 -8 62
-1698 2 -11 9 -11 19
-1819 2 -6 13 -2 119
-1841 2 -10 7 -10 25
-1855 2 -6 13 -2 119
-1880 2 7 22 7 39 vs.analyzer/wm-first
+662 2 -5 38 -5 53
+667 2 -5 54 -5 69
+671 2 -4 33 -4 48
+679 2 7 22 7 39 vs.analyzer/wm-first
+701 2 -2 22 -2 29
+703 2 -3 54 -3 69
+712 2 -2 22 -2 29
+723 2 -2 69 -2 116
+725 2 -2 46 -2 117
+732 2 -2 22 -2 29
+734 2 7 22 7 39 vs.analyzer/wm-first
+880 2 -4 22 -4 49 vs.analyzer/wm-leb
+899 2 -5 22 -5 70 vs.analyzer/wm-valtypes
+901 2 -6 22 -6 41 vs.analyzer/wm-leb
+910 2 -5 22 -5 70 vs.analyzer/wm-valtypes
+911 2 -4 22 -4 49 vs.analyzer/wm-leb
+912 2 7 22 7 39 vs.analyzer/wm-first
+914 2 -3 22 -3 70 vs.analyzer/wm-valtypes
+917 2 7 22 7 39 vs.analyzer/wm-first
+1012 2 -3 38 -3 53
+1026 2 7 22 7 39 vs.analyzer/wm-first
+1047 2 -2 30 -2 45
+1057 2 7 22 7 39 vs.analyzer/wm-first
+1097 2 -6 13 -2 119
+1100 2 7 22 7 39 vs.analyzer/wm-first
+1117 2 -11 9 -11 19
+1121 2 7 22 7 39 vs.analyzer/wm-first
+1123 2 -13 3 -1 21
+1133 2 7 22 7 39 vs.analyzer/wm-first
+1136 2 -13 12 -13 25 vs.analyzer/wm-cursor
+1138 2 -9 15 -9 30
+1149 2 -13 12 -13 25 vs.analyzer/wm-cursor
+1208 2 -8 9 -1 18
+1213 2 -13 12 -13 25 vs.analyzer/wm-cursor
+1220 2 7 22 7 39 vs.analyzer/wm-first
+1223 2 -12 13 -12 30
+1228 2 -10 7 -10 25
+1231 2 -11 9 -11 19
+1232 2 7 22 7 39 vs.analyzer/wm-first
+1245 2 -16 7 -16 34
+1371 2 -11 5 -1 20
+1375 2 7 22 7 39 vs.analyzer/wm-first
+1376 2 -8 22 -8 39 vs.analyzer/wm-first
+1390 2 7 22 7 39 vs.analyzer/wm-first
+1450 2 -7 15 -7 22
+1471 2 -7 11 -1 17
+1484 2 -7 15 -7 22
+1487 2 7 22 7 39 vs.analyzer/wm-first
+1491 2 -9 7 -1 19
+1493 2 7 22 7 39 vs.analyzer/wm-first
 1893 2 7 9 11 18
 1895 2 7 44 7 62
 1902 2 7 9 11 18

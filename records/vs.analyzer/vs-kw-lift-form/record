@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-kw-lift-form
 source src/vs/analyzer.vs
 span sha256:329977afa2a8f26263867d1cd03d93368ef72467f29baf141d343efce115bcc4 1291
-order 630
-module fn fn.wasm sha256:e941bd896cb5b8ffedfa5721595cd6575e5fc713251458e5c82281f190ef9b7d 2240 kind=1
+order 626
+module fn fn.wasm sha256:cece6d647e5a60a94dbcb371e5329b253229f4009a191ff9af3f457aee73f128 2236 kind=1
 leaf fn 0 "vs.analyzer/wit-kind"
 leaf fn 1 "prim"
 leaf fn 2 "values-equal"
@@ -33,4 +33,4 @@ leaf fn 25 "bit-and"
 leaf fn 26 "conj"
 inline vs.analyzer/vs-kw
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

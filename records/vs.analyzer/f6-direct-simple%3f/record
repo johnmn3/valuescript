@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-simple?
 source src/vs/analyzer.vs
 span sha256:e0d4dfc522795cc931d316f486547ee1ba8bdef952f02ae32ef22aa79e32813c 305
-order 371
+order 367
 module fn fn.wasm sha256:bf9b6c8de7e2f74755ee24d722bec96bf29caa5b706f42d00b180204fef894af 1710 kind=1
 leaf fn 0 "vs.analyzer/null-form?"
 leaf fn 1 "vs.analyzer/__vs-isNumberForm"
@@ -10,4 +10,4 @@ leaf fn 2 "values-equal"
 leaf fn 3 "vs.analyzer/form-set?"
 leaf fn 4 "form-count"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

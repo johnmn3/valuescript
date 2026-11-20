@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/reserved-name-message
 source src/vs/analyzer.vs
 span sha256:fe2cf91a8e24e95e142b132619b9c5b8f978f9db6ec3936e3b76f7cd88006e67 1701
-order 929
-module fn fn.wasm sha256:54d20faceab6be8af429ac00b1f6364c75aedc884f666a70ddb68c1748ef8297 3497 kind=1
+order 925
+module fn fn.wasm sha256:d2a3559bbcfc1f4e5ce9a807dd8e1f7162795d6d01f9320ffef7e3e9ef2c6692 3497 kind=1
 leaf fn 0 "vs."
 leaf fn 1 "vs.analyzer/reserved-runtime-name"
 leaf fn 2 "reserved name: "
@@ -24,4 +24,4 @@ leaf fn 16 "js-obj"
 leaf fn 17 " is a runtime internal (it implements an emitter intrinsic); choose another name"
 inline vs.analyzer/special-form-name?
 layout value collection
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/cljs-protocol-name
 source src/vs/analyzer.vs
 span sha256:1359717402342451151a4673927a4fccc567764aedcb6bdc736021f29440ab1a 138
-order 1007
+order 1003
 module fn fn.wasm sha256:451cde5f18c1bc9cb971c08c6e6eff2bee0388340a61ba14b9a3a69e97a771d1 549 kind=1
 leaf fn 0 "cljs.core."
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

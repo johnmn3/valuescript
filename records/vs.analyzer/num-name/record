@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/num-name
 source src/vs/analyzer.vs
 span sha256:b6e017996668ff66c6395279678a881fb0cc472b435ff594537cf6fd129afa08 546
-order 941
+order 937
 module fn fn.wasm sha256:f1c5074d0b02c3e00a843a3b3a071fda1fd5d78e95dbbc6ae766bbb8810db116 1694 kind=1
 leaf fn 0 "float?"
 leaf fn 1 "values-equal"
@@ -26,4 +26,4 @@ leaf fn 18 "parse-double"
 leaf fn 19 "vs.core/num-parse-double"
 leaf fn 20 "vs.analyzer/num-arith-name"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,12 +1,14 @@
 == fn
 vs-pos 1 relative
-360 2 -17 30 -17 49 vs.analyzer/cljs-lowering?
-372 2 2 29 2 83 vs.analyzer/accumulator-2
+360 2 2 44 2 64
+372 2 -16 14 -16 38
 374 2 2 65 2 82
-409 2 2 29 2 83 vs.analyzer/accumulator-2
+409 2 -16 14 -16 38
 436 2 2 14 2 104 vs.analyzer/__vs-jsConcat
-438 2 -16 5 -10 47
-667 2 -34 88 -34 105
+438 2 -17 7 -17 95 and
+575 2 -12 7 -10 46 cond
 841 2 2 14 2 104 vs.analyzer/__vs-jsConcat
+1115 2 -23 80 -23 87
+1205 2 2 14 2 104 vs.analyzer/__vs-jsConcat
 1348 2 2 3 2 105
 1355 0 0 0 0 0

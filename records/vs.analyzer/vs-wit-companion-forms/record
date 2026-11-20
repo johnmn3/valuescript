@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-wit-companion-forms
 source src/vs/analyzer.vs
 span sha256:cbc87d727840a0a6d4169cdd671e1abfc407e32825e719b77bc6c9ff978de1d0 1412
-order 762
-module fn fn.wasm sha256:705522b7958619d3eee70df46c4f9391fc11e0c53936e2edb53fb38000aadfe0 2130 kind=1
+order 758
+module fn fn.wasm sha256:ea2f84ffa3cc1d178085eebf96223af7a10833e00ad13cbeaca52bdffed93aae 2127 kind=1
 module clo-cb37050ca86b9de9 clo-cb37050ca86b9de9.wasm sha256:b4c945666f4b6170e68b4cdc6a19e577607c9f6e51cc46d35648cf1a326eb014 352 kind=1 cid=clo-cb37050ca86b9de9 capc=0 argc=1
 module clo-fe007c95cca0348a clo-fe007c95cca0348a.wasm sha256:cecbc5300a0481008879c2c6016be74696af3c9fa2474a1b8624f98fff232c64 354 kind=1 cid=clo-fe007c95cca0348a capc=0 argc=1
 module clo-adf96bfd31491d56 clo-adf96bfd31491d56.wasm sha256:51180bbbc0e27e72c3d7433346be5c79dc51d30066f3b798634d51126d9fc255 356 kind=1 cid=clo-adf96bfd31491d56 capc=0 argc=1
@@ -48,4 +48,4 @@ leaf clo-131191a39cbc459e 2 "result"
 leaf clo-131191a39cbc459e 3 "values-equal"
 inline vs.analyzer/vs-kw
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

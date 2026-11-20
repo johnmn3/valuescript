@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/f6-fwd-unprove!
 source src/vs/analyzer.vs
 span sha256:e5327c4d96580d207ab6f622f96e0d69fbc89f7d91766661a25cb355362bb915 1395
-order 594
-module fn fn.wasm sha256:25c913fc82244907f264c560fd07a667a3f92ba0c01aa3c2b01cc85045186838 3137 kind=1
+order 590
+module fn fn.wasm sha256:4bc632f7a8b13b17b5f544b0ce87a1c14068d190dec20e63cdeca2b7bd70bae6 3129 kind=1
 leaf fn 0 "vs.analyzer/f6-fwd-verdicts"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -17,4 +17,4 @@ leaf fn 9 "reset!"
 leaf fn 10 "vs.analyzer/f6-fwd-forms"
 leaf fn 11 "vs.analyzer/f6-fwd-chains"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

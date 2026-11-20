@@ -1,8 +1,7 @@
 == value
 vs-pos 1 relative
-321 2 -12 25 -12 37 vs.analyzer/f1-locals0
-323 2 -12 11 -12 45
-325 2 -39 24 -39 36
+321 2 -34 26 -33 73 vs.analyzer/f1-why-off!
+325 2 -49 15 -49 22
 329 2 1 14 1 23
-336 2 -8 5 -8 92
+336 2 -34 26 -33 73 vs.analyzer/f1-why-off!
 340 0 0 0 0 0

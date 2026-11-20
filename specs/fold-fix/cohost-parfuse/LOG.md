@@ -752,3 +752,18 @@ program_runtime splw) is in no landed pair yet.
   target's records. Resume: fast-forward to R12 → mint the U1 forms by R12's lineage builder (procedure.md §1 step 3) →
   linkstream · byform-link · byform-land → `cp6/mesh-run.sh` on /home/user/w/cp6/cohost_vanilla8.vs and on plain
   vanilla_stream.vs (same pair, cold, NK1) — the emitted program is source and needs no re-record unless the boot changes.
+
+## 2026-11-20 ~1:00 AM ET — rebased onto main 5e76f093be (R12); U1's records NOT landed (stopped)
+- Merge of 5e76f093be (= 1brc; R12 pair: builder ee83717d, core 72eb6f74) into the lane: clean. Tree = 5e76f093be + U1
+  (analyzer.vs, 59 lines) + this lane's specs/.
+- U1's harvest (`python3 vs/toolchain/session-start.py harvest src/vs/analyzer.vs=src/vs/analyzer.vs`, R12's builder,
+  3 m 29 s) printed RECORDS-CHECK stale 0 · doubled 0, but `records.py linkstream` then refused 32 vs.core records — the
+  harvest rewrote vs.core definitions as `source src/vs/analyzer.vs` with no `span` line (e.g. vs.core/prog-h-type-object,
+  order 1002898) and re-stamped 4,530 paths tree-wide. RECONCILE: linkstream over 5e76f093be's own records with this
+  source reports only the 7 vs.analyzer records U1 changes (rd-text-def? …), no vs.core one. So the harvest of a
+  compiler file (analyzer.vs) is the defect's site (tree 5e76f093be + U1, builder ee83717d, fresh records). Reverted:
+  records/ = 5e76f093be's exactly.
+- The landing's file re-mint (mint-records --into-existing, VS_DECOMMISSIONED_FLOW=1) was refused by this session's
+  permission policy; not worked around. State: U1's source is on the branch; its 7 analyzer records read STALE against
+  R12's tree; the installed pair is R12's. To finish: mint analyzer.vs into records/ (the file mint, or a fixed harvest),
+  check stale 0, then cp7/land-u1.sh, then cp6/mesh-run.sh on cohost_vanilla8.vs and plain vanilla_stream.vs.

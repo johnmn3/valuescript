@@ -2,10 +2,10 @@ vs-record 1
 name vs.analyzer/accumulator-2
 source src/vs/analyzer.vs
 span sha256:51033650c1d8bcbc978076874a2e5557e52c03c43687bd0264aa99aaf5ae6cee 66
-order 820
+order 816
 module fn fn.wasm sha256:b97a1ee66342f43ea7316769a88a7629e834b6584842a13f99f3b204999b0aad 404 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/reader-accum-push"
 inline vs.analyzer/accumulator-1
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

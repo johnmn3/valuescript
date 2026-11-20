@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/lu-use
 source src/vs/analyzer.vs
 span sha256:ed43585da6d484ce0ce1b8743a5a2f84e5858906d5626de1a1ce95169d598ede 1270
-order 1191
-module fn fn.wasm sha256:ad1ef7b886bf908790f9ca6c2a387df44b8eeba79508967f915486d32b89c136 9288 kind=1
+order 1187
+module fn fn.wasm sha256:a15dcbd810a5024aa0cca55e231286c252723403683b7bbac45f631506950d37 9288 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.analyzer/form-set?"
 leaf fn 2 "form-count"
@@ -30,4 +30,4 @@ inline vs.analyzer/lu-use-from
 inline vs.analyzer/lu-x?
 inline vs.analyzer/special-form-name?
 layout value collection
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

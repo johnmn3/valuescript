@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/java-merge-overloads
 source src/vs/analyzer.vs
 span sha256:a5fab50512e300658ec670f89d3b80e25ef3084ca830b2344e320bbf926bf61f 1042
-order 968
-module fn fn.wasm sha256:0e5cbf71b3fb17e3808b1663a6cf69b916fe74a989120ac1f3347370a02a5b25 4798 kind=1
+order 964
+module fn fn.wasm sha256:643879db94be6ca5a6f3d390e240db17e88bc08e94445f6cfb91852da7e2ec68 4788 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.analyzer/make-vector"
@@ -17,4 +17,4 @@ leaf fn 9 "vs.analyzer/ovl-merge"
 inline vs.analyzer/ovl-key
 inline vs.analyzer/ovl-simple?
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

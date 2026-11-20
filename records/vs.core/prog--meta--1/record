@@ -1,7 +1,8 @@
 vs-record 1
 name vs.core/prog--meta--1
-source src/vs/analyzer.vs
-order 1000518
+source src/vs/core.vs
+span sha256:7e28fbdb77db70bf9a6ebe9d3db4b37a203597170e7a4ebcff267cba2b5211f8 438
+order 1278
 module fn fn.wasm sha256:a4bc1541e1319cbd97b9aa27b081871dc0ade50ca953b70d15dd7e330f16ba42 1747 kind=1
 leaf fn 0 "clojure.lang.IMeta"
 leaf fn 1 "meta"
@@ -22,5 +23,6 @@ leaf fn 15 "vs.core/line-range?"
 leaf fn 16 "vs.core/rt-side-get"
 leaf fn 17 "vs.core/rt-nil"
 leaf fn 18 "vs.core/rt-call1"
+inline vs.core/prog-h-meta-side?
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

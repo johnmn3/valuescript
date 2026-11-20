@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/lu-rw-recur
 source src/vs/analyzer.vs
 span sha256:f51059753c4581e71c17a5a405a2b7a7d8eca387cac8300e3992bc0a044831b2 1017
-order 1207
-module fn fn.wasm sha256:f3bedfa0f4bc67afa4c3cdeb3e546052d9f4351c7faea7faeee6c7a4e40f570a 5409 kind=1
+order 1203
+module fn fn.wasm sha256:f2a2c22c3191af4d41a8b8c129a24c850805fc0e7f1e03dcdcb989128365e6b7 5401 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer/lu-has-recur?"
@@ -30,4 +30,4 @@ inline vs.analyzer/lu-hn
 inline vs.analyzer/lu-sup-op?
 inline vs.analyzer/lu-sym
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

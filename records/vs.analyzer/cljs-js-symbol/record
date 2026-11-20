@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-js-symbol
 source src/vs/analyzer.vs
 span sha256:293a73e3a192b2d1747af10e43b48613df36ae53f20e3f7e6eb7412d49dbe49f 194
-order 986
+order 982
 module fn fn.wasm sha256:d823f1cb98b8c3eee4a9f32820b114bfd967a01cb949036377e9e0a10d4fdc1a 1683 kind=1
 leaf fn 0 "undefined"
 leaf fn 1 "values-equal"
@@ -22,4 +22,4 @@ leaf fn 14 "vs.analyzer/vs-analyze"
 inline vs.analyzer/cljs-dots
 inline vs.analyzer/cljs-path-form
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

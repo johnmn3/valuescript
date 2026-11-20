@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-lower
 source src/vs/analyzer.vs
 span sha256:a222baadc5522b7a94409559281c65961657e05d6a0198decfafaeecf02e9b94 237
-order 758
+order 754
 module fn fn.wasm sha256:0aa648e8c0cd25d24e533ac58b657c820dee197c4cffc99e61427251deabe730 1466 kind=1
 leaf fn 0 "vs.analyzer/vs-foreign-lower-list"
 leaf fn 1 "form-count"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.reader-host/makeMap"
 inline vs.analyzer/reader-map
 inline vs.analyzer/vs-foreign-lower-items
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

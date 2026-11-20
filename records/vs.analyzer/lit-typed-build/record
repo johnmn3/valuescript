@@ -3,7 +3,7 @@ name vs.analyzer/lit-typed-build
 source src/vs/analyzer.vs
 span sha256:04ece65d90c8a591b02dabe87dcd171fa9393fd001f35dcdcac584acfa1ec707 1848
 order 97
-module fn fn.wasm sha256:faa327594a5ccdaedb7cb2c476d7d53566eae22e666cc907b9a92a7b7f7cf613 1644 kind=1
+module fn fn.wasm sha256:cc7c5425153f8c5c3997d63282c0e23e398537455c9b626752a3398463c21706 1592 kind=1
 leaf fn 0 "["
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer/lit-hints-of"
@@ -28,4 +28,4 @@ leaf fn 20 "vs.analyzer/accumulator-2"
 leaf fn 21 "vs.analyzer/make-vector"
 leaf fn 22 "rt-struct-set-mut"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

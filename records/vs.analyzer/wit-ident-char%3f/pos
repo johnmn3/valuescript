@@ -2,8 +2,8 @@
 vs-pos 1 relative
 327 2 1 31 1 45 vs.analyzer/wit-alpha?
 757 2 1 27 1 70 or
-846 2 1 46 1 60 vs.analyzer/wit-digit?
+846 2 0 26 0 51 vs.analyzer/wit-digit?
 962 2 1 27 1 70 or
-1051 2 1 61 1 69
+1051 2 0 67 0 77
 1064 2 1 27 1 70 or
 1066 0 0 0 0 0

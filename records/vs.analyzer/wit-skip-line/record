@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/wit-skip-line
 source src/vs/analyzer.vs
 span sha256:767bfcc153657cc5df1cf1972126a18132362699062b9bfab7724ddcfcdeef28 304
-order 876
-module fn fn.wasm sha256:b1c0eb091b35b8a9a5c149e713fb6c58d62e9712ff18cedebda1aaef0d05816e 1036 kind=1
+order 872
+module fn fn.wasm sha256:426e169fa49bce3b64cd346417dc714033f105807c2dc2d817c7a2330c0b02ee 1036 kind=1
 leaf fn 0 "length"
 leaf fn 1 "less-than"
 leaf fn 2 "charCodeAt"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.analyzer/reader-accum-push"
 inline vs.analyzer/accumulator-3
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

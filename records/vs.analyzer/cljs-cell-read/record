@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-cell-read
 source src/vs/analyzer.vs
 span sha256:ed1b97ef5b259fc3264df8aa9a3744610862cfcff8b92dc2deb76dd846d15325 115
-order 1001
+order 997
 module fn fn.wasm sha256:3287ee1fc7bcbdc62397c58b734179678b276457380252f56e648a7641b9be16 567 kind=1
 leaf fn 0 "cell-get"
 leaf fn 1 "vs.cljs"
@@ -16,4 +16,4 @@ leaf fn 8 "vs.analyzer/make-list"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/cljs-sym
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

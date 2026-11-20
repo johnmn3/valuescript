@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/wit-parse-interface
 source src/vs/analyzer.vs
 span sha256:69f59857be94e7e5a851f86a0721909370e59f97daa5ebbe1bc4a6f74b847c5d 1896
-order 898
-module fn fn.wasm sha256:68aeb15cec3533ab4fdbaf3d01f7dcfb7a39f4f073d161b49c97a964c390669c 4483 kind=1
+order 894
+module fn fn.wasm sha256:b1231e187b424bdc8b07026f733533842c17ade840a6e8d524478d7df2be292d 4483 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "ident"
 leaf fn 2 "vs.analyzer/wit-expect"
@@ -43,4 +43,4 @@ inline vs.analyzer/wit-token
 inline vs.analyzer/wit-token-kind
 inline vs.analyzer/wit-token-text
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

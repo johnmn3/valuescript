@@ -3,7 +3,7 @@ name vs.analyzer/vs-analyze-list-tail2
 source src/vs/analyzer.vs
 span sha256:2e5494e485931f02487f2bd0645682a2dcfe0e7e037fb5bd2bfe90d8f7ca0bd2 9493
 order 197
-module fn fn.wasm sha256:5bf9cf1debbb9cb98b3b4506b4efee4669cf36ece1fc6614d7b4e71f267bdbad 14300 kind=1
+module fn fn.wasm sha256:e7f320f3cc46664b3f873c6c0a1124919853a61f9c4c65123003a9048f50fa98 14300 kind=1
 leaf fn 0 "vs.analyzer/opt-allow-unresolved"
 leaf fn 1 "vs.analyzer/ns-op-name"
 leaf fn 2 "vs.analyzer-scope/sc-parent"
@@ -104,4 +104,4 @@ inline vs.analyzer/leg-ctor-name
 inline vs.analyzer/value-call-form
 inline vs.analyzer/value-call?
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-classify-result-param
 source src/vs/analyzer.vs
 span sha256:b814fed5b9d4a3edc337a979b53730fdf5343a452319fe0f65b90eb2c671998c 494
-order 638
+order 634
 module fn fn.wasm sha256:62ae4ca3c72c4f1fc6afe97a90720ad9020759ac11fdfc7b705fdbd5fb8c9a3c 3333 kind=1
 leaf fn 0 "vs.analyzer/wit-type-or-bare"
 leaf fn 1 "void"
@@ -20,4 +20,4 @@ leaf fn 12 "vs.analyzer/accumulator-3"
 leaf fn 13 "other"
 inline vs.analyzer/vs-is-wit-primitive
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

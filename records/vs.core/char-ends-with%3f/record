@@ -1,11 +1,12 @@
 vs-record 1
 name vs.core/char-ends-with?
-source src/vs/analyzer.vs
-order 1000615
+source src/vs/core.vs
+span sha256:9053c14b585ea69750e1a390e34d2141ed4b19becdcd96e083b1fd3db78061e8 198
+order 2298
 module fn fn.wasm sha256:7a1c795e07556f32f6d778740cc6484ffbd3f8c585514cc9139a8c90c85e501f 658 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 "vs.core/rt-ssub"
 leaf fn 3 "values-equal"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,33 +1,30 @@
 vs-record 1
 name vs.analyzer/f1-step-body
 source src/vs/analyzer.vs
-span sha256:18f66290d6f24639a2e67786a9715cae75d8beb697744e567bb79456b070a1a9 1309
-order 297
-module fn fn.wasm sha256:49d3e9b600a6dac2910a2c90e394b1d6288459eb06408884b7e6b6812091c071 5333 kind=1
+span sha256:b8a8e4b860a764529f2fe69f52e7d802d5a313f4e66d56112a705162e2f075e8 1309
+order 293
+module fn fn.wasm sha256:b03b038c6b1a7d2c37fb7c7d4361f93ec27c2879f8827e2de43a245e9d68fde8 4979 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "clojure.core"
 leaf fn 2 "values-equal"
-leaf fn 3 "cljs.core"
-leaf fn 4 "cohost.core"
-leaf fn 5 "vs.core"
-leaf fn 6 "vs.analyzer/agg-defs"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "/"
-leaf fn 10 "str"
-leaf fn 11 "form-count"
-leaf fn 12 "js-nth"
-leaf fn 13 "\x02:dynamic"
-leaf fn 14 "\x02:macro"
-leaf fn 15 "\x02:twice-defined"
-leaf fn 16 "\x02:prim-hint"
-leaf fn 17 "\x02:spine-meta"
-leaf fn 18 "count"
-leaf fn 19 "greater-or-equal"
-leaf fn 20 "subs"
-leaf fn 21 "vs."
-leaf fn 22 "vs.analyzer/f1-defn-shape-ok?"
-inline vs.analyzer/f1-core-ns-name?
+leaf fn 3 "vs.core"
+leaf fn 4 "vs.analyzer/agg-defs"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "/"
+leaf fn 8 "str"
+leaf fn 9 "form-count"
+leaf fn 10 "js-nth"
+leaf fn 11 "\x02:dynamic"
+leaf fn 12 "\x02:macro"
+leaf fn 13 "\x02:twice-defined"
+leaf fn 14 "\x02:prim-hint"
+leaf fn 15 "\x02:spine-meta"
+leaf fn 16 "count"
+leaf fn 17 "greater-or-equal"
+leaf fn 18 "subs"
+leaf fn 19 "vs."
+leaf fn 20 "vs.analyzer/f1-defn-shape-ok?"
 inline vs.analyzer/f1-flags-has?
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

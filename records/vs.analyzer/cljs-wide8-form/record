@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-wide8-form
 source src/vs/analyzer.vs
 span sha256:6e06ae5a66d21837822aaea5e016bf3df60097353fe131c52ad225daf5df0700 1105
-order 1042
+order 1038
 module fn fn.wasm sha256:17c0f2bbd1afbc9618ff7106bd929f23a216f35edeee211979fa1304801fa8e2 2493 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "r--vs-w"
@@ -26,4 +26,4 @@ inline vs.analyzer/accumulator-6
 inline vs.analyzer/cljs-core-sym
 inline vs.analyzer/form-slice
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

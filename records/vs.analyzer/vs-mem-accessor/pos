@@ -10,7 +10,7 @@ vs-pos 1 relative
 739 2 2 3 7 15 cond
 747 2 4 5 4 26
 841 2 2 3 7 15 cond
-849 2 -2 11 -2 72 vs.analyzer/vs-foreign-find
+849 2 4 32 4 53
 943 2 2 3 7 15 cond
 951 2 4 59 4 80
 1045 2 2 3 7 15 cond

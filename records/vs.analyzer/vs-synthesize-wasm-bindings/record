@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-synthesize-wasm-bindings
 source src/vs/analyzer.vs
 span sha256:61580409aca03a1014424161e240d329e3d41d5357f695ea77a47ae5be904feb 1540
-order 716
-module fn fn.wasm sha256:67a85d4e3d304253a2e7f12f4b80a40d507d82d9d4cb4ca8c3c3a8875b13bfd7 4195 kind=1
+order 712
+module fn fn.wasm sha256:3d86679e96b25270bf09656ef1ecabd72bfddc49964aea71b25fbebcdf327370 4195 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer-scope/nsc-wasm-modules"
 leaf fn 2 "vs.analyzer-scope/nsmod-count"
@@ -41,4 +41,4 @@ inline vs.analyzer/ns-add-def
 inline vs.analyzer/vs-bind-sig-arity
 inline vs.analyzer/vs-str-index
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

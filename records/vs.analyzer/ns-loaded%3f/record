@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-loaded?
 source src/vs/analyzer.vs
 span sha256:57fbee54b1f2de197c0b6825f600ce7ac2f0b7f26f52309e620c1d8d96deee4d 278
-order 1148
+order 1144
 module fn fn.wasm sha256:5bfcf3c0820a66dd64cbb4810cf0e8483915a73bf2fe8c3d903215e915cd4020 1400 kind=1
 leaf fn 0 "clojure.core"
 leaf fn 1 "values-equal"
@@ -13,4 +13,4 @@ leaf fn 5 "java."
 leaf fn 6 "javax."
 leaf fn 7 "vs.analyzer-scope/nsc-registered"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

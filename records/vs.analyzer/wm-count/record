@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wm-count
 source src/vs/analyzer.vs
 span sha256:54374a3d0f6a3bb3f1f1c587e22f61bd509a1efffce1166a76bd31a711a16200 122
-order 724
+order 720
 module fn fn.wasm sha256:27be935f655aa2c5edecd042960de088678301384cfd0f565663d5abc2353102 1912 kind=1
 leaf fn 0 "vs.analyzer/wm-section"
 leaf fn 1 "js-nth"
@@ -10,4 +10,4 @@ leaf fn 2 "vs.reader/cursor-peek-byte"
 leaf fn 3 "vs.analyzer/accumulator-2"
 inline vs.analyzer/wm-leb
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

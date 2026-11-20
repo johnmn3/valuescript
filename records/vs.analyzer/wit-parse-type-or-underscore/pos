@@ -1,6 +1,10 @@
 == fn
 vs-pos 1 relative
 348 2 2 7 2 37 vs.analyzer/wit-at?
+447 2 -12 11 -10 62
+494 2 2 7 2 37 vs.analyzer/wit-at?
+657 2 -2 54 -2 63
+661 2 2 7 2 37 vs.analyzer/wit-at?
 938 2 2 3 4 35
 940 2 3 27 3 36
 974 2 3 5 3 37 vs.analyzer/wit-parse-result

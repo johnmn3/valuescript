@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-bind-validate
 source src/vs/analyzer.vs
 span sha256:f79b95362dcdded9e4bc12c78478c8fe86dec8b47ca7983aa2c8003ea87bc676 1855
-order 752
-module fn fn.wasm sha256:630d40370b902cdda5d125f83c36b3b90ae7f83310e80f82911c89dfcd8d4673 6461 kind=1
+order 748
+module fn fn.wasm sha256:9a94aed1f52f6f4fbf9242412b5f3ec8e5fde4c0f10e4708d457e5bf77fbaa3d 6461 kind=1
 leaf fn 0 "vs.analyzer-scope/nsmod-ns"
 leaf fn 1 "vs.analyzer-scope/nsmod-alias"
 leaf fn 2 "vs.analyzer-scope/nsmod-bind"
@@ -48,4 +48,4 @@ inline vs.analyzer/vs-types-eq?
 inline vs.analyzer/wm-export-names
 inline vs.analyzer/wm-sig
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

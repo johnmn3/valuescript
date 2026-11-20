@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/ascii-lower
 source src/vs/analyzer.vs
 span sha256:cae405d8c1cd5d1845b981f1dd6b7425f3397a49c9294a544275e0dc0e4fe377 374
-order 925
-module fn fn.wasm sha256:2b09ce616b3745a2418e9bb9a002f07eeb53a86591e93264e0b488219f9b5729 1071 kind=1
+order 921
+module fn fn.wasm sha256:e835f823d6c90d1e80c56cbd2fd29a39f40550741c60fb6ec6b152a97130282e 1071 kind=1
 leaf fn 0 "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 leaf fn 1 "abcdefghijklmnopqrstuvwxyz"
 leaf fn 2 ""
@@ -11,4 +11,4 @@ leaf fn 3 "subs"
 leaf fn 4 "values-equal"
 leaf fn 5 "str"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -3,7 +3,7 @@ name vs.analyzer/ed-replace
 source src/vs/analyzer.vs
 span sha256:799a63edeb2522db6cedfb67a4ddc123890ada9c17e9cf7933d56e9f419040a9 1424
 order 208
-module fn fn.wasm sha256:8874654d80a6fdb15a7eb1123c57187a9ca60b6eeb9793ead40d4fddf5244a46 2520 kind=1
+module fn fn.wasm sha256:f2b2ab80f95873346a4272b8d9389ff98880eedc55ae97270aab322bd66a4d65 2520 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
@@ -24,4 +24,4 @@ leaf fn 16 "vs.analyzer/accumulator-3"
 leaf fn 17 "vs.analyzer/accumulator-1"
 leaf fn 18 "vs.analyzer/__vs-jsConcat"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

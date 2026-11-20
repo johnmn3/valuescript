@@ -3,7 +3,7 @@ name vs.analyzer/literal-dup-node
 source src/vs/analyzer.vs
 span sha256:c87a0e0b0bbbf8e4657faaf669cb677b6766915396cf280b087a4436657df10d 312
 order 23
-module fn fn.wasm sha256:9fccfc39380aa294c966d779bbdb9bc5e4020977a91aa917d4b87e3d567f01e8 1720 kind=1
+module fn fn.wasm sha256:60a5d445b661a5f023b119ab1483129b00e7e3f32a9618bf0378e4ec4c567cd8 1721 kind=1
 leaf fn 0 "vs.analyzer/cljs-lowering?"
 leaf fn 1 "vs.analyzer/user-def-meta?"
 leaf fn 2 "form-count"
@@ -18,4 +18,4 @@ leaf fn 10 "vs.analyzer/ns-op-throw"
 leaf fn 11 "vs.analyzer/vs-analyze"
 inline vs.analyzer/literal-dup-key
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

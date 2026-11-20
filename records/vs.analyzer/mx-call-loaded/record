@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/mx-call-loaded
 source src/vs/analyzer.vs
 span sha256:972f616fde85b46ec0cd4a215987b36cc3948eab591dd1e0332835454476edb6 484
-order 1101
-module fn fn.wasm sha256:c598f62b5ff3fd2879b1436e66bdf52331cc67b8c8f955eeef1dd9aa587219d5 1130 kind=1
+order 1097
+module fn fn.wasm sha256:c20e416b225a66a4a6ea94cc3eaad9dce90bef6e0e6998bdfbab25c729a92ba2 1119 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/prog-h-misc-form-val"
 leaf fn 2 "js-nth"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.core/prog-h-cpr"
 leaf fn 8 "vs.reader/read-string-all"
 leaf fn 9 "values-equal"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

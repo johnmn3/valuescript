@@ -3,9 +3,9 @@ name vs.analyzer/literal-dup-key
 source src/vs/analyzer.vs
 span sha256:d104dc4b1dac8a600f3b9caa04c78baaffefee5960bf982e0ced65c754f9302e 296
 order 22
-module fn fn.wasm sha256:69acaeca49772fbe4781a3f6f32f65eebaacdf22dc669976319b78ca455c9afa 1032 kind=1
+module fn fn.wasm sha256:a254d5314d371d2ecb25ed60ec8356558554ebc2adebc8396a962f4302695200 1033 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/mx="
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

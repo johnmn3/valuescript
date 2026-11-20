@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/cljs-mutable-fields
 source src/vs/analyzer.vs
 span sha256:35bb1efa873233933f36a3389d799953d2b25c8bb3b3f39b4a77d118c5b10a51 556
-order 1010
-module fn fn.wasm sha256:1468923e53e733ca6c25a26f652251e7ca6483104345ed918bc0b774071fa4e5 1423 kind=1
+order 1006
+module fn fn.wasm sha256:c67cea797ff021c4eff081f436a270a7af02df774756e5611866298f60fa16a8 1419 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -12,4 +12,4 @@ leaf fn 4 "identity"
 leaf fn 5 "vs.analyzer/reader-accum-push"
 leaf fn 6 "vs.analyzer/make-vector"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

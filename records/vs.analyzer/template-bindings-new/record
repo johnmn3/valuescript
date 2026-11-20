@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/template-bindings-new
 source src/vs/analyzer.vs
 span sha256:c6465d1f837d5403c63d394c456ad1502c94618edc9bdad6d5b4e6a175f6a4d4 50
-order 915
+order 911
 module fn fn.wasm sha256:bb52723f07a588db03b7671193f211c21bf73b5f91460c99da58e5fd93fd00ea 357 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-row-get?
 source src/vs/analyzer.vs
 span sha256:1c50f504180bbe58486b9c07401ce4f52231bcff1e0b56808f1972326a4a66ca 739
-order 458
+order 454
 module fn fn.wasm sha256:502300e390ab2fbdbc9a5e1c052ce0b7cc3eabc08c9ecae536b4bd1e3fc3ea66 3253 kind=1
 leaf fn 0 "vs.analyzer/f6-row-nth?"
 leaf fn 1 "js-nth"
@@ -17,4 +17,4 @@ leaf fn 9 "vs.analyzer/f1-core-head?"
 inline vs.analyzer/f6-direct-is-sym?
 inline vs.analyzer/f6-row-call?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

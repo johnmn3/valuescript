@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/agg-defn-expansion?
 source src/vs/analyzer.vs
 span sha256:7fc1fb2b0538ab906f5b490ec2a0881fa69485eede4dd69b202482227b41e285 992
-order 323
-module fn fn.wasm sha256:22ee5f639ef42ee760110a3a038104b945782f7a8b4d618186885c5054686229 3815 kind=1
+order 319
+module fn fn.wasm sha256:9a562767e5dbbebedcc80d26fc8ee29a6835894057df249517091f9353d517d3 3815 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "defn"
 leaf fn 2 "values-equal"
@@ -18,4 +18,4 @@ leaf fn 10 "str"
 inline vs.analyzer/agg-defn-tail-from
 inline vs.analyzer/agg-tail-str
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

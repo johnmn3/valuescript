@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/dialect-directive!
 source src/vs/analyzer.vs
 span sha256:a1afaf008f6d426c363f043eb85b451277cc7171ce1ac341a4f1f68bd6d9138b 111
-order 981
+order 977
 module fn fn.wasm sha256:1debd0c1d61a7fa93632cfd663fc0794a640336ea03587ee7a0641879bea5e37 580 kind=1
 leaf fn 0 "vs.analyzer/cljs-dialect"
 leaf fn 1 "lookup-value"
@@ -11,4 +11,4 @@ leaf fn 3 "cljs"
 leaf fn 4 "values-equal"
 leaf fn 5 "reset!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

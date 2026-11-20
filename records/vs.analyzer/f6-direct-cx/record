@@ -2,10 +2,10 @@ vs-record 1
 name vs.analyzer/f6-direct-cx
 source src/vs/analyzer.vs
 span sha256:df3324d2e388a3da69c7111c0c507513d89e5996a4bc65e263c66a51952ffb31 148
-order 366
+order 362
 module fn fn.wasm sha256:b771a6936cb5896ed98c912d2077ac9170fe2295b805f6b733711b43b105286b 570 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/accumulator-6"
 leaf fn 2 "vs.analyzer/make-vector"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

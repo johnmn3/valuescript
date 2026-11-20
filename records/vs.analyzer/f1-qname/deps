@@ -8,6 +8,4 @@ vs.analyzer-scope/nsc-defs-has?
 vs.analyzer-scope/nsc-name
 vs.analyzer-scope/nsc-resolve-alias
 vs.analyzer-scope/nsc-resolve-refer
-vs.analyzer/f1-core-qnorm
-vs.analyzer/f1-stock-ns
 vs.macros/defn-core

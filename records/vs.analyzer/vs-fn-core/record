@@ -3,7 +3,7 @@ name vs.analyzer/vs-fn-core
 source src/vs/analyzer.vs
 span sha256:eac1ef7884fa57d3f4dad9d2fd6ab3362ecfc831ae02237ca4b660d6c5819197 1406
 order 131
-module fn fn.wasm sha256:23bbfde01265a888a37f97d423121ab1b0275f7e0d264d1d04d87281e85d403a 2749 kind=1
+module fn fn.wasm sha256:84b1939b0265b26bc5522da6bab5394467070dd6a8e9f3a1f8eb05cc9846246a 2749 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/__vs-allocSelfSlot"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.analyzer/reader-accum-push"
 leaf fn 8 "vs.analyzer/__vs-finalizeSingleFn"
 inline vs.analyzer/vs-fn-arities-valid?
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

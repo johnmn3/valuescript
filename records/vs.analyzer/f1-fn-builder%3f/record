@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-fn-builder?
 source src/vs/analyzer.vs
 span sha256:5e5736223afe58f0582cdd17b6ac6d4781f5a5ea4ab9f5f1dd9c7463026e4775 328
-order 271
+order 267
 module fn fn.wasm sha256:49a32f55034a8dd372146a7530892ec9d4fcb5f46639ecc0d45680f914b5dcca 1476 kind=1
 leaf fn 0 "comp"
 leaf fn 1 "values-equal"
@@ -15,4 +15,4 @@ leaf fn 7 "every-pred"
 leaf fn 8 "some-fn"
 leaf fn 9 "vs.analyzer/f1-core-head?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

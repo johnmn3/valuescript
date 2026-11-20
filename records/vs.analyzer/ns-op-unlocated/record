@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/ns-op-unlocated
 source src/vs/analyzer.vs
 span sha256:3800274c8f6972db22a8a07cc7c566f840c7dc8a1ffef53b01925f6bfa5dbd8f 393
-order 1150
-module fn fn.wasm sha256:ed8f2e445e5452df6c3d9ba703a8468415a2100ddc67f6393f771d18ec631bd1 1272 kind=1
+order 1146
+module fn fn.wasm sha256:700f4ee8bcc280a5d7b8baf5ee69faac756a6e08e771c0284fd748d75fbe125a 1261 kind=1
 leaf fn 0 ""
 leaf fn 1 "subs"
 leaf fn 2 "."
@@ -27,4 +27,4 @@ leaf fn 19 "java.io.FileNotFoundException"
 leaf fn 20 "vs.analyzer/make-list"
 inline vs.analyzer/ns-op-throw
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
