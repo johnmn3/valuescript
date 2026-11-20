@@ -103,5 +103,15 @@ local box (1.5 shared CPUs, load 4–16), compile+run wall for VS.
   filed via the job agent 2026-11-20 — job
   `20261120T070821-jobagent-language-suites-port-vs-bench-full`, routed to
   venue j, submitted 02:08 ET (sha256 read-back verified in ~/j-queue on
-  J). Results land in ~/bench-sitting-J/ on J; the lane collects and
-  banks them, labelled box=j.
+  J). **Queue-stall rule invoked 02:23 ET:** the J queue has not moved —
+  its one "running" entry (20261116T172052, eve-host-replication) is a
+  zombie: log 37 bytes, untouched since Nov 16 17:21, while J idles at
+  load 0.58 (verified via sshj). Re-queued as job `20261120T072858…`
+  (venue_pref any, 02:29 ET); the router scored J highest again (j=0.60,
+  mailbox venues 0.00) and submitted the second copy to J too. Both
+  copies sit in ~/j-queue/inbox on J behind the Nov 19 job and the
+  zombie. When either lands: results in ~/bench-sitting-J/ on the
+  executing box (the re-queue's stdout also carries geomean-report.md +
+  times.txt); the lane collects and banks them, labelled by box. The
+  zombie is the job agent's to reap — flagged to the coordinator in the
+  lane's final report.
