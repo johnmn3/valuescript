@@ -1005,3 +1005,16 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   test/vs/doseq_rest_destructure_test.vs (5 assertions, 5/5 on JVM Clojure 1.12.0). Ships at the landing after CP8.
 - CP8 (kernel + records for the meta fix and the struct seal): kernel rebuilt K1 a1dfd2dd9bd1a009 (census ks_lowered),
   runtime.wasm byte-identical, linking (4:41 PM ET).
+
+### 4:56–5:33 PM ET — CP9 and CP10 LANDED: reference meta, doseq, get/contains?, struct seal
+- CP8's land refused (macros.vs edited in the tree mid-landing — my edit; the land checks the tree against the source
+  commit). CP9 re-landed over f3f936c82e with CP8's kernel committed: **builder 9b1200c669e68946, core 288f52d2089a4c1e,
+  kernel K1 a1dfd2dd9bd1a009**; link CLEAN, SPEED-GATE 5.50 / 5.52 s PASS. ref_meta_test, struct_value_test (1 of 119
+  red before), doseq_rest_destructure_test: pass.
+- The seam corpus on CP9 left (get [10 20] 1.0) at 20: vs.core/-c2-get3's record predated jit_wasm.vs's key-guard fix,
+  and an emitter arm is no tracked dependency. Fixed in the form (a Double key on a vector is not-found); the harvest on
+  the new pair read stale 7 (char-count / rt-scan16 "diverged" against the session build of the same emitter), so
+  core.vs was file-minted whole (VS_DECOMMISSIONED_FLOW=1, serial, 204 s, stale 0). **CP10: builder 759c41d725bd9112,
+  core 17a75c3cad9d3d7b**; SPEED-GATE 5.64 / 5.51 s, ratio 1.02 PASS; the three tests pass; **the seam corpus: 298 of
+  298 rows equal JVM Clojure 1.12.0.**
+- boot17 building on CP10 with cohost's namespace-metadata workarounds reverted (VS holds namespace meta now), 5:35 PM ET.
