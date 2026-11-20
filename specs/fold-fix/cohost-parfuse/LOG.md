@@ -988,3 +988,20 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   the session loads the edited emitter): RECORDS-WRITE 214 changed · diverged 0 · 6 REHOMED · check **stale 0**.
   Lesson: harvest every edited compiler file of a lane together, from records none of them has been harvested into.
 - Next: commit, then cp8/land-cp8.sh (kernel leg for sstruct.vs + the records), then ref_meta_test / struct_value_test.
+
+### 4:35–4:55 PM ET — boot16 loads past ns metadata; the next stop is a VS doseq hygiene bug (fixed in source)
+- boot16 (cohost cc3cd8a, ns! writes no namespace metadata on :vs): vanilla's clojure.string LOADS (lib-end, 14
+  natives); eval-str then throws a catchable IllegalArgumentException `Don't know how to create ISeq from:
+  clojure.lang.Keyword` at the ns form. Narrowed: `(ns z (:require [clojure.string]))` loads; `(:require clojure.set)`
+  -> "…from: clojure.lang.Symbol"; `(:require [clojure.string :as s])` -> "…from: clojure.lang.Keyword"; require! called
+  directly loads all three; ns!'s `(doseq [[k & args] clauses] …)` is the difference.
+- Re-derived in plain VS, no cohost (`vs run`): `(doseq [[k & args] '((:require [clojure.string :as s]))] (println k
+  args))` prints `:require ([clojure.string :as s])`, then `clojure.string (:as s)`, then throws; JVM Clojure prints
+  the one line. Cause: macros.vs build-for-loops names doseq's loop temp seq__<depth>, and analyzer.vs ed-seq-walk names
+  a & destructuring's walk seq__<n> from 0 — the destructure's seq__0 shadows the loop's, and `(recur (next seq__0))`
+  sits inside that let, so it walks the destructured rest. **Fix: macros.vs doseq temp doseq__<depth>** (a double-
+  underscore prefix no destructuring uses, so the parity gate's temp canonicalizer still matches). No corpus doseq
+  destructures with & (grep), so only build-for-loops' own record should change. Pin:
+  test/vs/doseq_rest_destructure_test.vs (5 assertions, 5/5 on JVM Clojure 1.12.0). Ships at the landing after CP8.
+- CP8 (kernel + records for the meta fix and the struct seal): kernel rebuilt K1 a1dfd2dd9bd1a009 (census ks_lowered),
+  runtime.wasm byte-identical, linking (4:41 PM ET).

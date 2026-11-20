@@ -1473,8 +1473,14 @@
           (-list3 (-sym "let") (-fnth bindings (+ i 1))
             (build-for-loops bindings (+ i 2) inner depth))
           ;; regular binding: sym coll
+          ;; the walk's temp is doseq__<depth>, never seq__<n>: a destructuring binding with & names ITS walk seq__<n>
+          ;; from 0 (analyzer.vs ed-seq-walk), and this loop's recur reads the temp INSIDE that binding's let.
+          ;; MEASURED before (2026-11-20, pair 0dd582b0, JVM Clojure 1.12.0 the bar): (doseq [[k & args]
+          ;; '((:require [clojure.string :as s]))] …) bound k :require, then iterated the destructured args — k
+          ;; clojure.string, args (:as s) — and threw `Don't know how to create ISeq from: clojure.lang.Keyword`; every
+          ;; cohost `(ns … (:require [lib :as a]))` stopped there (cohost.boot ns!'s own doseq)
           (let [coll    (-fnth bindings (+ i 1))
-                seq-sym (tmp-sym "seq__" depth)
+                seq-sym (tmp-sym "doseq__" depth)
                 n       (vs.form-runtime/formCount bindings)
                 ;; :while clauses that IMMEDIATELY follow gate the recur, so
                 ;; they can terminate the loop — not just the body
