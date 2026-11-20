@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--struct-map--&
 source src/vs/core.vs
 span sha256:077ad039f468fe1095188c8acac2be011cdc4f8e730c99d43f174628f8477746 248
-order 2665
+order 2668
 module fn fn.wasm sha256:dc702d9eb8e5cd2252f97f772a3ac4a62af79170e730843d8600a33136028434 1005 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-seqat"
@@ -14,4 +14,4 @@ leaf fn 6 "vs.core/rt-nil"
 leaf fn 7 "vs.core/rt-passoc"
 inline vs.core/prog-h-struct-base
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

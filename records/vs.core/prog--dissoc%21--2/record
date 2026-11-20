@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--dissoc!--2
 source src/vs/core.vs
 span sha256:8a75136e71626ce760492fd1df72bf17a5e65955d52d91193efa25a5b91f741f 344
-order 1996
+order 1999
 module fn fn.wasm sha256:6472abdb74263082b228b3d0d39254baa89efdda2f83eb19a24784024ee5d7f8 1036 kind=1
 leaf fn 0 "vs.core/rt-transient?"
 leaf fn 1 "vs.core/rt-set?"
@@ -17,4 +17,4 @@ leaf fn 9 "Transient used after persistent! call"
 leaf fn 10 "vs.core/prog--dissoc--2"
 inline vs.core/prog-h-tr-done
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

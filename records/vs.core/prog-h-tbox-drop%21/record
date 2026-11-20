@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-tbox-drop!
 source src/vs/core.vs
 span sha256:e3a51e961013f827cd578d1771fd4c975782b423ffd0512a06f0c14dac9869e6 522
-order 1682
+order 1685
 module fn fn.wasm sha256:a48823c3ae9e52cff0e8602297fa003a8a23500ed171d11af5c26f5bcd2828b3 1240 kind=1
 leaf fn 0 " vs-tbox?"
 leaf fn 1 "vs.core/rt-var-find"
@@ -20,4 +20,4 @@ leaf fn 12 "vs.core/rt-var-set!"
 inline vs.core/prog-h-bind-depth
 inline vs.core/prog-h-tbox-keys-key
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

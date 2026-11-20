@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--alter-meta!--5
 source src/vs/core.vs
 span sha256:93ed2c95ff8c316c090d75c6dc87deabb7261d396756bd771b9b5af705489ea9 242
-order 427
+order 1296
 module fn fn.wasm sha256:fc18025427e158c3a2d3c5bbbabe69696a52f75c84f4800a1e5451f49e25012b 2062 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/rt-nil"
@@ -34,4 +34,4 @@ leaf fn 26 "vs.core/prog--reset-meta!--2"
 inline vs.core/prog-h-hof-apply
 inline vs.core/prog-h-ref-meta
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

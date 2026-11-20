@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--sort--2
 source src/vs/core.vs
 span sha256:1b873f80fb14e6e5d4bbb91846e7d2090382c7f18f526f4a710f0174b4df31fd 98
-order 2003
+order 2006
 module fn fn.wasm sha256:b139442268246b39126842651b9a47e377f5c539d0035a7515326b9f0181c483 449 kind=1
 module clo-0e2ac3406c8f6400 clo-0e2ac3406c8f6400.wasm sha256:22fddeef4cc9220d3ed6d201f30dd0185b77238ed7841aeecbd53b0daf7becdb 372 kind=1 cid=clo-0e2ac3406c8f6400 capc=2 argc=0
 leaf fn 0 "clo-0e2ac3406c8f6400"
@@ -11,4 +11,4 @@ leaf fn 2 "vs.core/lazy-seq-named"
 leaf clo-0e2ac3406c8f6400 0 "vs.core/rt-nil"
 leaf clo-0e2ac3406c8f6400 1 "vs.core/rt-sort"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

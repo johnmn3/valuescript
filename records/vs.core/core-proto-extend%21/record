@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/core-proto-extend!
 source src/vs/core.vs
 span sha256:ebc98a66bdd50dbc8fd90a4e468617916136a2a7b5570229be12ce32b319c46e 487
-order 1865
+order 1868
 module fn fn.wasm sha256:204ffc363ebdb8510225bfa5f0c88243ec810783e3745591dfef46334448ed57 1936 kind=1
 leaf fn 0 "vs.core/prog-h-proto-key"
 leaf fn 1 "map"
@@ -38,4 +38,4 @@ inline vs.core/inst-protocol
 inline vs.core/prog--keyword--1
 inline vs.core/prog-h-inst-proto?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

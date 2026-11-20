@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/char-replace
 source src/vs/core.vs
 span sha256:7fa786426ca17a845b1d7afafe60b5a22d533c7779db4a838e501d46a1f3e284 516
-order 2300
+order 2303
 module fn fn.wasm sha256:ccec9b9a6f310b47547229fe06ca3e6187ec27703b2d741b78a06e9c4369d917 1509 kind=1
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-sym?"
@@ -22,4 +22,4 @@ leaf fn 14 "clojure.string/replace"
 inline vs.core/prog-h-cs-acc-str
 inline vs.core/prog-h-cs-char-at
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

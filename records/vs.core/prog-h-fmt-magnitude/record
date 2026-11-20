@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-magnitude
 source src/vs/core.vs
 span sha256:9a2c6a025a376575efd3696eeebcb2cb18505cceca24ff7fa04d9dd9e815f7b8 303
-order 2229
+order 2232
 module fn fn.wasm sha256:808b84897850c965aa12dfddf403c942de03a65e22aa08ef0172267025de29b7 1293 kind=1
 leaf fn 0 "vs.core/prog--bit-and--2"
 leaf fn 1 "values-equal"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.core/rt-scat"
 inline vs.core/prog-h-fmt-has?
 inline vs.core/prog-h-fmt-rep
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

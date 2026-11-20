@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--dorun--2
 source src/vs/core.vs
 span sha256:4b5216237e63a360b7e566182298d9b354c68f5be32ea0de6e69146941e3930f 111
-order 345
+order 1020
 module fn fn.wasm sha256:aed6694556b69c10d8116ff7f0b6c2393f2d13cc661744e3b06b2565fb5ea7ae 1063 kind=1
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "vs.core/rt-idx"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.core/prog-h-takedrop"
 leaf fn 8 "vs.core/prog--seq"
 inline vs.core/prog-h-lzdrop
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

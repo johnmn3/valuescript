@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-rand-seed
 source src/vs/core.vs
 span sha256:ff64b06e963c0f90ebe4df2320fc9544b953e7781c9e4f2a126c352ae1f5dcc9 568
-order 2054
+order 2057
 module fn fn.wasm sha256:051f1905dc76e3c40e059f9b03c984f1a9ab45feaaa5e366ea33bbfd2afe72ef 1037 kind=1
 leaf fn 0 "System/nanoTime"
 leaf fn 1 "System/currentTimeMillis"
@@ -18,4 +18,4 @@ leaf fn 10 "vs.core/prog-h-rand-next"
 leaf fn 11 "vs.core/rt-nil"
 leaf fn 12 "vs.core/rt-var-find"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

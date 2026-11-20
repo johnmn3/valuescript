@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-state
 source src/vs/core.vs
 span sha256:0ed72fa19c72e1f527af1ab5d1bf81463ec2eef76f8e50e8e5b75e52f03648e5 80
-order 1652
+order 1655
 module fn fn.wasm sha256:e45c8e1abc1794748d982f2bb6525d4ee74fafb5e116dc48806f552d29e04d91 764 kind=1
 leaf fn 0 "vs.core/rt-var-flags"
 leaf fn 1 "vs.core/prog--bit-and--2"
@@ -16,4 +16,4 @@ leaf fn 8 "vs.core/rt-nil?"
 leaf fn 9 "vs.core/rt-map0"
 inline vs.core/prog-h-vw
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-type-object-key
 source src/vs/core.vs
 span sha256:c599c7a85aad01738ad1f9e7de54ddd1209c53c3e4bddc34a7149922e4dab340 539
-order 2887
+order 2890
 module fn fn.wasm sha256:c7863eaea328b8c58b55fa9cfc0896e643f71b3b9e1fda274cea6ece36dceba9 1758 kind=1
 leaf fn 0 "."
 leaf fn 1 "vs.core/rt-str-find-last"
@@ -24,4 +24,4 @@ leaf fn 16 "vs.core/rt-nil"
 leaf fn 17 "vs.core/-c2-get3"
 inline vs.core/prog-h-host-pkg?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--prefer-method--3
 source src/vs/core.vs
 span sha256:1a735d2d1b1919d33f347adbaad604fca348b5009f8926943bce1b754119da55 143
-order 1159
+order 2821
 module fn fn.wasm sha256:4ec86684ad5dd80203e82ac3c5a432864af2b1daa1156fdd8179e67de92a2458 1613 kind=1
 module clo-9d4621e31bf3d2e7 clo-9d4621e31bf3d2e7.wasm sha256:011d004fc44f0e26e3e45ad8c7b73ddfb0a4cbad963bf4828a5534f446f01fdd 359 kind=1 cid=clo-9d4621e31bf3d2e7 capc=0 argc=3
 leaf fn 0 "vs.core/rt-mfn?"
@@ -29,4 +29,4 @@ inline vs.core/prog--swap!--4
 inline vs.core/prog-h-mfn-check
 inline vs.core/prog-h-mm-atom
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

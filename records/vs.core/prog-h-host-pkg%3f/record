@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-host-pkg?
 source src/vs/core.vs
 span sha256:c5320c882bc8051876c4f06018ef54e2bd5a1883a37c38725c56a65a1870acaa 276
-order 2886
+order 2889
 module fn fn.wasm sha256:152c089cff7dd0e14b0cf2838807615d1f1bc2bc0d6d29835d4ee22cf1d586a9 972 kind=1
 leaf fn 0 "java."
 leaf fn 1 "vs.core/rt-str-find"
@@ -11,4 +11,4 @@ leaf fn 3 "clojure.lang"
 leaf fn 4 "vs.core/rt-nil?"
 leaf fn 5 "values-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

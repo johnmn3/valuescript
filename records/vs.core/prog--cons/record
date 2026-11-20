@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--cons
 source src/vs/core.vs
 span sha256:54f2a25f13f9ac6c946650688b816f96b439a4037dfa66a15ec6bc5773f99163 1829
-order 95
+order 364
 module fn fn.wasm sha256:91466c3e73bb5e31cdc760957746f391d7803c27f03a55d19e79bce3a20fd260 3471 kind=1
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "values-equal"
@@ -35,4 +35,4 @@ leaf fn 27 "vs.core/rt-seq-from"
 inline vs.core/prog-h-cat
 inline vs.core/vs-cons
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

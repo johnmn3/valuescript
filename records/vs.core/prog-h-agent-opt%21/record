@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-agent-opt!
 source src/vs/core.vs
 span sha256:cd1cc5b38c7081c975028d4cb7f0ba72d1f6d593853f5edb17fd2a9910937bd0 117
-order 603
+order 1628
 module fn fn.wasm sha256:09a455c6c3e058a5d157b592102af8edd684340a6564e005410bf45d706ecabb 850 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.core/prog-h-atom-meta-assoc!"
 leaf fn 8 "vs.core/rt-nil"
 inline vs.core/prog-h-agent-cast
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

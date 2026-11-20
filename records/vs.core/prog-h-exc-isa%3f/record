@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-exc-isa?
 source src/vs/core.vs
 span sha256:afe8a49c7ec631aba61d38b1aa254d37ef9a8aaf87de9c126b3602e85f1c61f5 242
-order 2280
+order 2283
 module fn fn.wasm sha256:6c2a5d6bb92314ccacdbb184f8a514bc22fcd8e112f164f6c14f63d5ffd4d04a 856 kind=1
 leaf fn 0 "clojure.lang.IExceptionInfo"
 leaf fn 1 "values-equal"
@@ -11,4 +11,4 @@ leaf fn 3 "vs.core/prog-h-exc-isa?"
 leaf fn 4 "vs.core/rt-nil?"
 leaf fn 5 "vs.core/prog-h-exc-super"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

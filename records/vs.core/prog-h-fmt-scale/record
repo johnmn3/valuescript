@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-scale
 source src/vs/core.vs
 span sha256:c8da444bbea8b35cfffcab208aac9174d2aa21f874525a7c67c4e76b04d2cce2 175
-order 2250
+order 2253
 module fn fn.wasm sha256:4251063cb7917c983bcfe0a0b3f344a56dde546209fb389b1f7089fe0f825655 723 kind=1
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

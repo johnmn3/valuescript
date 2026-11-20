@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-vfuture-status
 source src/vs/core.vs
 span sha256:e4c6ebf113d28d3cb68481de364ced96c30cd736d6073a44a560a5ce37dcee3d 152
-order 1321
+order 1324
 module fn fn.wasm sha256:f18a823d823ba2ba6eea635da38622280a55e08a77e2acd837bffddc7ea11076 730 kind=1
 leaf fn 0 "\x02:cell"
 leaf fn 1 "vs.core/rt-nil"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.core/rt-seqat"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-vfuture-cell
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

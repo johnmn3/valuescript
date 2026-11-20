@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--thread-dispatch--2
 source src/vs/core.vs
 span sha256:ec1b6b9853872ea8c4e1a3372d8f68dbc471a6ac14238caecc84bd595a9d811c 1459
-order 972
+order 2436
 module fn fn.wasm sha256:66c223bc64c092636745c9abbe5767987132ec311d9ce5627bea3c87c4d25d4e 3053 kind=1
 leaf fn 0 "vs.core/rt-kw?"
 leaf fn 1 "\x02:pool"
@@ -47,4 +47,4 @@ inline vs.core/prog--thread-provider--1
 inline vs.core/prog-h-throwable
 inline vs.core/prog-h-worker-handle?
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

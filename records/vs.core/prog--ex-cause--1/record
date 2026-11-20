@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--ex-cause--1
 source src/vs/core.vs
 span sha256:125ac5817ad4d55e134c761d72a63dda7a738e7010c653be6f8b2b2837f4e6b2 95
-order 2276
+order 2279
 module fn fn.wasm sha256:22fc70b62060e9adef3e732c625d5a0202447cfd4efcd49c03d3b47ce4c3bd6a 778 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
@@ -13,4 +13,4 @@ leaf fn 5 "vs.core/rt-str?"
 leaf fn 6 "\x02:cause"
 inline vs.core/prog-h-throwable?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

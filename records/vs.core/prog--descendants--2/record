@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--descendants--2
 source src/vs/core.vs
 span sha256:e42a1a01e5037b651f5565403e27cdb449f03ab7b906f3fb0f66b4be1808f532 235
-order 854
+order 2092
 module fn fn.wasm sha256:0fb2db0cf2b97668fd866547106dc1edb2c9d7e9f9b5a1b4cda111075f4d925b 1189 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
@@ -22,4 +22,4 @@ inline vs.core/prog-h-hier-class?
 inline vs.core/prog-h-hier-get
 inline vs.core/prog-h-not-empty
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

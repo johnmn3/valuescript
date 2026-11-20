@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--sorted-map-by--&
 source src/vs/core.vs
 span sha256:7eef411b6778160f45a4ca3a29eac5a8f3c12c269a237baaef12ded175d7c917 307
-order 2946
+order 2949
 module fn fn.wasm sha256:28f683fc61b8012657b2961241c6e0f45e7228f337b894c3f957af5655167f09 1174 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/prog--even?"
@@ -17,4 +17,4 @@ leaf fn 9 "vs.core/prog-h-throwable"
 leaf fn 10 "throw-error"
 inline vs.core/prog-h-coll-sorted-odd
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

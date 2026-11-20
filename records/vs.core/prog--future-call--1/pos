@@ -1,4 +1,6 @@
 == fn
 vs-pos 1 relative
 341 2 1 32 1 55 vs.core/prog--thread-future
+635 2 0 38 0 88 vs.core/prog-h-future-cancelled?
+639 2 1 32 1 55 vs.core/prog--thread-future
 767 0 0 0 0 0

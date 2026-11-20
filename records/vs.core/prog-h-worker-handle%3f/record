@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-worker-handle?
 source src/vs/core.vs
 span sha256:6dc76bdb85e424670d4993e0be8ab83e08aab369c5b4cf2e3ef7700df411de13 117
-order 2426
+order 2429
 module fn fn.wasm sha256:3e31838ffc405fd61a23a74ea49a2e06f823a325a92b3d29455629f189d0bd8c 570 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
@@ -11,4 +11,4 @@ leaf fn 3 "vs.core/-c2-get3"
 leaf fn 4 "vs.thread/WorkerHandle"
 leaf fn 5 "values-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

@@ -3337,7 +3337,10 @@
        ;; `__vs-amGetArm`, an absent one answers `not-found` (so a
        ;; stored nil is still returned as nil, not as not-found).
        (if (= tb 22) (if (__vs-amContains coll k) (__vs-amGetArm coll k) not-found)
-         (if (= tb 18) (vector-get-arm coll k not-found)
+         ;; a vector reads only an integer key (APersistentVector.valAt: Util.isInteger): a Double, integral or not, is
+         ;; not-found here, whatever the inlined key guard of the builder that compiled this form. MEASURED before
+         ;; (2026-11-20, pair 9b1200c6): (get [10 20] 1.0) answered 20 — this form's record predated the guard's fix
+         (if (= tb 18) (if (rt-float? k) not-found (vector-get-arm coll k not-found))
            (if (= tb 238) (__vs-setGetArm coll k not-found)
              ;; a fixed-layout deftype instance: its ILookup valAt when its class has one (Clojure's RT.get), else its field
              ;; (struct-get-arm). Every internal reader routes here — get-in, update, select-keys, destructuring. MEASURED

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-spread
 source src/vs/core.vs
 span sha256:fd35d61c18ef4ac58e6d5e807a6901e73483616fbfe3b58751bf2d34a2ab2e43 1070
-order 307
+order 927
 module fn fn.wasm sha256:f085909705949d4e49e504f02d51ed94dd1a09b1c48d80d3638b1255245e6598 2969 kind=1
 module clo-9ebbdcdc00fe895f clo-9ebbdcdc00fe895f.wasm sha256:002dc8a5f3a71a16eb640726cb617f694b39aebc9e913c1285308e443a28ce2a 882 kind=1 cid=clo-9ebbdcdc00fe895f capc=2 argc=1
 leaf fn 0 "vs.core/rt-hof-len"
@@ -41,4 +41,4 @@ inline vs.core/prog-h-hof-cat
 inline vs.core/prog-h-hof-liststar
 inline vs.core/prog-h-hof-printn
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

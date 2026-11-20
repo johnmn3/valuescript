@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/char-count
 source src/vs/core.vs
 span sha256:d010cf907253c58eebe454d7d02977c3b2941cf324d900e71f42cde02f2467c3 249
-order 1822
+order 1825
 module fn fn.wasm sha256:57a2172325bf3a1f340f71698b27eb5e225fc1c344799313ee82cbd12d8a6c38 815 kind=1
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-text-count"
@@ -13,4 +13,4 @@ leaf fn 5 " vs-line-range-count"
 leaf fn 6 "vs.core/prog-h-struct-call"
 leaf fn 7 "count"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
