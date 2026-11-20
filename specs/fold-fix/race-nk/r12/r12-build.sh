@@ -19,7 +19,7 @@ rm -rf $M; mkdir -p $M; (cd $B && tar --exclude=./.git --exclude=./specs --exclu
 ln -sfn . $M/vs; K=$M/src/vs/kernel/wasm
 for f in kernel.wasm runtime.wasm; do git -C $B show origin/main:src/vs/kernel/wasm/$f > $K/$f || die "main $f"; done
 BLD=$(sha256sum < $K/valuescript.wasm | cut -d' ' -f1); say "mint root: builder ${BLD:0:16} kernel $(sha $K/kernel.wasm) runtime $(sha $K/runtime.wasm)"
-if ! git -C $B diff --quiet HEAD -- term/hosts/c; then step vs-embed 900 bash -c "cd $M && bash term/hosts/c/build" || die "vs-embed build"; cp -a $M/term/hosts/c/vs-embed $B/term/hosts/c/vs-embed; fi
+step vs-embed 900 bash -c "cd $M && bash term/hosts/c/build" || die "vs-embed build"; cp -a $M/term/hosts/c/vs-embed $B/term/hosts/c/vs-embed
 # ── ports ──
 W2W="--enable-threads --enable-exceptions --enable-multi-memory"; R=$D/records; rm -rf $R; cp -a $M/records $R
 for pn in boot:vs.kernel.wasm.boot program_runtime:vs.kernel.wasm.program-runtime vars:vs.kernel.wasm.vars; do
