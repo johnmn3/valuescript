@@ -26,7 +26,7 @@ vs-pos 1 relative
 2145 2 5 9 16 17
 2147 2 -16 47 -16 70
 2182 2 6 11 15 22
-2184 2 -178 54 -178 76 vs.analyzer/f6-direct-sym
+2184 2 -16 32 -16 46
 2275 2 -19 29 -19 43
 2277 2 -11 37 -11 58 vs.analyzer/rd-row-slot
 2604 2 -14 17 -14 36 vs.analyzer/f6-direct-is-sym?

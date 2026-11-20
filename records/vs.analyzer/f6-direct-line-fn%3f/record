@@ -17,4 +17,4 @@ leaf fn 9 "vs.analyzer/accumulator-1"
 leaf fn 10 "vs.analyzer/make-vector"
 leaf fn 11 "vs.analyzer/f6-direct-seqpos?"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220

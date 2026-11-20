@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-op-alias!
 source src/vs/analyzer.vs
 span sha256:1cf62becc622396b494f60a1cba6a9f0399cbdca6d4550170437ded5b5fa7f9a 384
-order 1151
+order 1153
 module fn fn.wasm sha256:d7237f60c9de4387567e64ae33cd1136865989f46ee1476c21f5dab7af14a9d4 1373 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "values-equal"
@@ -23,4 +23,4 @@ leaf fn 15 "vs.analyzer/make-list"
 leaf fn 16 "vs.analyzer-scope/nsc-add-alias!"
 inline vs.analyzer/ns-op-throw
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220

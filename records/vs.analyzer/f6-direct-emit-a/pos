@@ -18,7 +18,7 @@ vs-pos 1 relative
 613 2 2 3 34 46
 615 2 10 17 10 38 vs.analyzer/f6-direct-sym
 631 2 2 3 34 46
-633 2 11 16 11 36 vs.analyzer/f6-direct-sym
+633 2 -31 40 -31 107 vs.analyzer/f6-direct-sym
 649 2 2 3 34 46
 651 2 12 15 12 29 vs.analyzer/f6-lines-on?
 1002 2 12 11 12 62

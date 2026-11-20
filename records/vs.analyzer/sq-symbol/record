@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-symbol
 source src/vs/analyzer.vs
 span sha256:62ffb64c8f7e29bb38f57713e8ba7f8a59c5f82fb3e0776963b22dab80a724c1 835
-order 1122
+order 1124
 module fn fn.wasm sha256:6627ddab0b40859336d43ec216b13898a061f7f8d7e909531ae2faee7708b33c 3630 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "vs.reader-host/sym"
@@ -27,4 +27,4 @@ inline vs.analyzer/java-class-symbol
 inline vs.analyzer/scope-local
 inline vs.analyzer/sq-dotted?
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220

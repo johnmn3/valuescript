@@ -1,0 +1,10 @@
+-
+<
+deref
+form-count
+form-nth
+nil?
+str
+string-starts-with?
+vs.analyzer/mx-table
+vs.macros/defn-core

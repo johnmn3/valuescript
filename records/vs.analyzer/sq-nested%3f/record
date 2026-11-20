@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-nested?
 source src/vs/analyzer.vs
 span sha256:51436119fe83bc99e89c298eafb20f5f00343423e0ceab85c91343cbe69e5028 51
-order 1126
+order 1128
 module fn fn.wasm sha256:e7ea3667bbd1eaea7e74cc7ec0113acba922e2ef34c9f403560dbe4623047c5f 1289 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
@@ -11,4 +11,4 @@ leaf fn 3 "syntax-quote"
 leaf fn 4 "clojure.core"
 inline vs.analyzer/sq-marker?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220

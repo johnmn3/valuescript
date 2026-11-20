@@ -21,12 +21,12 @@ vs-pos 1 relative
 813 2 5 57 5 94 vs.analyzer/accumulator-1
 831 2 5 42 7 149 vs.analyzer/__vs-jsConcat
 833 2 6 72 6 91 vs.analyzer/form-slice
-1236 2 -3 8 -3 29 vs.analyzer/__vs-jsConcat
+1236 2 6 57 7 148 vs.analyzer/__vs-jsConcat
 1238 2 7 113 7 138
 1250 2 7 98 7 145 vs.analyzer/accumulator-2
 1279 2 7 87 7 146
 1286 2 7 72 7 147 vs.analyzer/accumulator-1
-1304 2 -3 8 -3 29 vs.analyzer/__vs-jsConcat
+1304 2 6 57 7 148 vs.analyzer/__vs-jsConcat
 1811 2 5 42 7 149 vs.analyzer/__vs-jsConcat
 2318 2 5 31 7 150
 2325 2 3 16 7 151 vs.analyzer/accumulator-3

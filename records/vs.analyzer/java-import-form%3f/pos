@@ -1,10 +1,10 @@
 == fn
 vs-pos 1 relative
 369 2 2 8 2 29
-420 2 2 3 3 96 and
+420 2 -36 58 -36 110 vs.analyzer/vs-analyze-child
 506 2 -42 27 -42 98
 529 2 2 30 2 60
-584 2 2 3 3 96 and
+584 2 -36 58 -36 110 vs.analyzer/vs-analyze-child
 586 2 -55 13 -55 52
 668 2 -6 9 -5 65 and
 670 2 2 64 2 89
@@ -16,5 +16,5 @@ vs-pos 1 relative
 1204 2 3 49 3 94
 1218 2 3 44 3 95
 1299 2 -6 9 -5 65 and
-1311 2 2 3 3 96 and
+1311 2 -36 58 -36 110 vs.analyzer/vs-analyze-child
 1315 0 0 0 0 0

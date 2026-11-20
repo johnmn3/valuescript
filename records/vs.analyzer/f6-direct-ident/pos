@@ -3,13 +3,17 @@ vs-pos 1 relative
 369 2 2 17 2 65
 386 2 2 3 4 72 vs.analyzer/f6-direct-l3
 388 2 3 31 3 74
-405 2 3 17 3 114 vs.analyzer/f6-direct-l2
-407 2 3 89 3 110 vs.analyzer/f6-direct-sym
+405 2 -142 67 -142 74
+407 2 -176 64 -176 115 vs.analyzer/f6-direct-sym
 423 2 3 75 3 113 vs.analyzer/f6-direct-l2
-443 2 3 17 3 114 vs.analyzer/f6-direct-l2
+443 2 -142 67 -142 74
+445 2 -176 80 -176 95
+456 2 -142 67 -142 74
 463 2 2 3 4 72 vs.analyzer/f6-direct-l3
 465 2 4 37 4 59
 488 2 4 32 4 70
 500 2 4 17 4 71 vs.analyzer/f6-direct-sym
 515 2 2 3 4 72 vs.analyzer/f6-direct-l3
+517 2 -142 51 -142 78
+530 2 2 3 4 72 vs.analyzer/f6-direct-l3
 537 0 0 0 0 0

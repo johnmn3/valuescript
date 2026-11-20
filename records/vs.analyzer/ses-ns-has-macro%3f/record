@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/ses-ns-has-macro?
+source src/vs/analyzer.vs
+span sha256:c9d7398be4585a0ac6a9db69d57d485fc6595fd9501c9863d33dcc514f214365 268
+order 1096
+module fn fn.wasm sha256:a66143e1838b01d949c428ef05c905194092c3658f952c75dfe9a1ed1ad49ee7 1148 kind=1
+leaf fn 0 "vs.analyzer/mx-table"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "/"
+leaf fn 4 "str"
+leaf fn 5 "form-count"
+leaf fn 6 "js-nth"
+layout value
+minter bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220
