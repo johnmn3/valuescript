@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/lu-note-noret!
 source src/vs/analyzer.vs
 span sha256:bc23f4e1c78700ef0b1bc74210f5df6a1daca8a6c6d0058832635ab6985bcd4c 801
-order 1180
-module fn fn.wasm sha256:4453790661ec27684b805a0c95a9ea028e5e11f6d01f5a1ffb13652a9ce52470 3412 kind=1
+order 1184
+module fn fn.wasm sha256:4a9101c54f74899c5a7115aa65ca4b21ca925a89ddb05ab9329f2962f7a98b6d 3412 kind=1
 leaf fn 0 "vs.analyzer/lu-noret"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -23,4 +23,4 @@ leaf fn 15 "vs.analyzer/lu-arity-notes!"
 inline vs.analyzer/fn-form?
 inline vs.analyzer/lu-noret-push!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

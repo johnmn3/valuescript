@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/rd-em-walk
 source src/vs/analyzer.vs
 span sha256:0b5819248150367c47e9e2290ba44574bd64496529cfb0952551b825f665bdc0 627
-order 520
-module fn fn.wasm sha256:3eaa37857a42408ee406a94bba948aa8be842ab259f9efb10183e704c6830cd5 2218 kind=1
+order 524
+module fn fn.wasm sha256:97301892658b4d04bee3110185ea3bdea10dc3f4b75ffd4cacc15c191a2215d1 2276 kind=1
 leaf fn 0 "vs.analyzer/rd-em-has?"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/rd-em-consumer"
@@ -23,4 +23,4 @@ inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-direct-sym
 inline vs.analyzer/rd-em-map?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

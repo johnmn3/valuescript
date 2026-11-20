@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/try-has-clause?
 source src/vs/analyzer.vs
 span sha256:d0f0daece37c8bc382adeb5a8d6ba2f1cc4a9e85f51ab424cf91658967b48ebe 155
-order 1054
-module fn fn.wasm sha256:2c88e838ab58f1eb152c5b5559a1ace197903aeb120c462e463c558976a94aad 1663 kind=1
+order 1058
+module fn fn.wasm sha256:ae7cba26877249c9b7d0c052e5eb91d9acf18862399e78884fef68f5863c0c0b 1663 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "greater-than"
@@ -12,4 +12,4 @@ leaf fn 4 "values-equal"
 leaf fn 5 "finally"
 inline vs.analyzer/try-op
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

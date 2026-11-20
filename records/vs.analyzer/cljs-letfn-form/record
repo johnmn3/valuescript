@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-letfn-form
 source src/vs/analyzer.vs
 span sha256:58f7616edc1ccc48cc24d477e0dcd28c00d90100bf3d659212fb24e2d07eb161 371
-order 1020
+order 1024
 module fn fn.wasm sha256:ef00327e7c78de52ea5eab2a220481e03b5351f1b4a3668a11687bdbb99b73fc 1948 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
@@ -19,4 +19,4 @@ inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/form-slice
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

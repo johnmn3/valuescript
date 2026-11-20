@@ -3,7 +3,7 @@ name vs.analyzer/vs-analyze-call
 source src/vs/analyzer.vs
 span sha256:b16659d390d99a540c4097189a52106eb98c5d9adfd741278d34b525252bed26 1882
 order 55
-module fn fn.wasm sha256:01ff849c76baa9d6af8294130cb8da7cb3744c2b27bc2d5260d6d84e87538acc 1614 kind=1
+module fn fn.wasm sha256:8c4698626a293e3b3b8349e1ca566676961573f000cf1accb656fc004f6ee7b3 1614 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/vs-child-opts"
 leaf fn 2 "vs.analyzer/rtail"
@@ -19,4 +19,4 @@ leaf fn 11 "vs.analyzer/object-assign"
 leaf fn 12 "vs.analyzer/vs-analyze"
 leaf fn 13 "vs.analyzer/vs-analyze-children"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

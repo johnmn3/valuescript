@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/agg-census-binders
 source src/vs/analyzer.vs
 span sha256:667b3286dec453e3036c0164ed4b0ad7e6a7434bece43e9506d1e1d3b3ea470a 917
-order 327
-module fn fn.wasm sha256:a84dcc50aa5af6b72fcbe6cb4c46f3c1229aa1858e15c3c4eee642a0448f3c85 3954 kind=1
+order 331
+module fn fn.wasm sha256:37707b3d703a9fead44e49d45666a5061c298627b06d7a4f616d7f326d54970d 3958 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer-scope/nsc-name"
@@ -19,4 +19,4 @@ leaf fn 11 "var"
 inline vs.analyzer/agg-census-var-sym
 inline vs.analyzer/agg-vec-append
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

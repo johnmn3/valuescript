@@ -44,22 +44,22 @@ vs-pos 1 relative
 2621 2 12 41 12 78
 2677 2 12 33 13 116
 2679 2 13 42 13 59 vs.analyzer/wit-parse-pos
-2714 2 13 60 13 104
+2714 2 -29 23 -29 52
 2716 2 13 85 13 103 vs.analyzer/wit-parse-node
-2751 2 13 60 13 104
+2751 2 -29 23 -29 52
 2758 2 12 33 13 116
 2802 2 11 15 23 117 cond
-2803 2 14 17 14 32
+2803 2 -13 18 -13 82 or
 2897 2 11 15 23 117 cond
 2899 2 14 41 14 79
 2901 2 14 65 14 74
 2935 2 14 41 14 79
-2991 2 -13 22 -13 52 vs.analyzer/wit-at?
-2993 2 15 42 15 59 vs.analyzer/wit-parse-pos
+2991 2 14 33 15 116
+2993 2 -1 5 -1 96 vs.analyzer/wit-parse-pos
 3028 2 15 60 15 104
 3030 2 15 85 15 103 vs.analyzer/wit-parse-node
 3065 2 15 60 15 104
-3072 2 -13 22 -13 52 vs.analyzer/wit-at?
+3072 2 14 33 15 116
 3116 2 11 15 23 117 cond
 3117 2 16 17 16 29
 3211 2 11 15 23 117 cond
@@ -67,7 +67,7 @@ vs-pos 1 relative
 3215 2 16 65 16 74
 3249 2 16 41 16 86
 3310 2 16 33 17 116
-3312 2 -10 27 -10 98 vs.analyzer/wit-parse-pos
+3312 2 17 42 17 59 vs.analyzer/wit-parse-pos
 3347 2 17 60 17 104
 3349 2 17 85 17 103 vs.analyzer/wit-parse-node
 3384 2 17 60 17 104
@@ -81,7 +81,7 @@ vs-pos 1 relative
 3629 2 18 33 19 116
 3631 2 19 42 19 59 vs.analyzer/wit-parse-pos
 3666 2 19 60 19 104
-3668 2 -14 35 -14 53 vs.analyzer/wit-parse-node
+3668 2 19 85 19 103 vs.analyzer/wit-parse-node
 3703 2 19 60 19 104
 3710 2 18 33 19 116
 3754 2 11 15 23 117 cond

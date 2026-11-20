@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-expand
 source src/vs/analyzer.vs
 span sha256:d04a503fe31401bab7bacb9e2c831306cbc7582c6a70dda4aae1c6dbd2260cbd 2106
-order 1127
+order 1131
 module fn fn.wasm sha256:b2bf48d141d76f65e551f9f0e20454c1bfc406d63f09f6a7f6713723ce59b296 5858 kind=1
 leaf fn 0 "vs.analyzer/sq-def-name"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
@@ -47,4 +47,4 @@ inline vs.analyzer/sq-nested?
 inline vs.analyzer/sq-splice?
 inline vs.analyzer/sq-unquote?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

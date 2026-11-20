@@ -3,7 +3,7 @@ name vs.analyzer/letfn-captures-outer?
 source src/vs/analyzer.vs
 span sha256:9cc418fa68aaedac24ba8603e80be40c9d6c2a6729feb29e3920e401f59f7a4c 512
 order 51
-module fn fn.wasm sha256:e5307e83cab714377d56cdd51ae83160b48936e62a3d4bb0edd5ba9620b165a8 1142 kind=1
+module fn fn.wasm sha256:18bcd73fd85b4d99a6a2d403e19f05e256dcda1129d0ac4efb0341c466d6376d 1147 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer-scope/sc-closed-over-count"
@@ -11,4 +11,4 @@ leaf fn 3 "vs.analyzer-scope/sc-closed-over-at"
 leaf fn 4 "greater-or-equal"
 leaf fn 5 "less-than"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

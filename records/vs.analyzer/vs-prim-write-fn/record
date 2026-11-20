@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-prim-write-fn
 source src/vs/analyzer.vs
 span sha256:c6a29a770a6131c686f5dc0f3eb9bb7e91aef6ad0643df89275206aa3f5c6e47 408
-order 603
-module fn fn.wasm sha256:f659a6112c664dadfde133b73f554825c280e4897d8c686eda78c60feb96c80d 1505 kind=1
+order 607
+module fn fn.wasm sha256:dacfde296dc2358dc3400c600e8b834915d7965b3f8969e4980273be644aa718 1505 kind=1
 leaf fn 0 "u32"
 leaf fn 1 "values-equal"
 leaf fn 2 "u8"
@@ -20,4 +20,4 @@ leaf fn 12 "wasm-memory-write-f64"
 leaf fn 13 "f32"
 leaf fn 14 "wasm-memory-write-f32"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

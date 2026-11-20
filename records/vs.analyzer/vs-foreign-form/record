@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-foreign-form
 source src/vs/analyzer.vs
 span sha256:a6ccd9b561ee1636fe66a48c82c92511a32940b2bf065715b4401ca8292b3380 934
-order 791
-module fn fn.wasm sha256:d56724ee45bfea5fb06591b27e365d0563b0af2aa10e649aa2939ba5550ae110 3760 kind=1
+order 795
+module fn fn.wasm sha256:accc1d92bda063da04b370db80d06789d8acf345ab21abb35c73e4d2b087d4ac 3760 kind=1
 leaf fn 0 "."
 leaf fn 1 "vs.analyzer/starts-with"
 leaf fn 2 "greater-than"
@@ -33,4 +33,4 @@ leaf fn 25 "-write!"
 inline vs.analyzer/vs-form-tail
 inline vs.analyzer/vs-suffix-sym
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

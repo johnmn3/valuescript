@@ -14,7 +14,7 @@ vs-pos 1 relative
 1323 2 5 24 6 89
 1328 2 6 40 6 58 vs.analyzer/wit-token-kind
 1363 2 5 24 6 89
-1368 2 6 65 6 83 vs.analyzer/wit-token-text
+1368 2 -2 28 -2 55 vs.analyzer/wit-token-text
 1403 2 5 24 6 89
 1415 2 5 7 6 90 vs.analyzer/wit-error
 1533 2 2 3 6 92

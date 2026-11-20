@@ -4,10 +4,13 @@ not
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
+str
 vs.analyzer-scope/nsc-core-referred?
 vs.analyzer-scope/nsc-defs-has?
+vs.analyzer-scope/nsc-resolve-refer
+vs.analyzer/f1-core-ns?
+vs.analyzer/f1-core-qnorm
 vs.analyzer/f1-local?
-vs.analyzer/mx-core-ns?
 vs.analyzer/mx-macro-for-head
 vs.macros/and-core
 vs.macros/defn-core

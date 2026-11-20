@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/lu-arity-notes!
 source src/vs/analyzer.vs
 span sha256:44bd0d37dd2fe02e7bd8568018147eb4e8f3fa8d6c269aa5eda02cd169f2426f 1257
-order 1179
-module fn fn.wasm sha256:d775024593de44153855835d8b3e3a486d2ea69d1444047f9086767c79f6294a 2735 kind=1
+order 1183
+module fn fn.wasm sha256:ef91697b9fb229394c5b01911c5a6653ca90d3f158874f6c4e90c3fc99a5e932 2731 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "&"
 leaf fn 2 "vs.analyzer/lu-mentions?"
@@ -23,4 +23,4 @@ inline vs.analyzer/lu-noret-key
 inline vs.analyzer/lu-noret-push!
 inline vs.analyzer/lu-x?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/agg-has?
 source src/vs/analyzer.vs
 span sha256:f949242d1cc8da91146cfe723c720ac8877874b00e56f89ccf3c58f5edb8dd6d 858
-order 331
-module fn fn.wasm sha256:63f6e4b86dcb5889af2352ce50c0004d9137dcdfae2c403cf724405266b99402 2483 kind=1
+order 335
+module fn fn.wasm sha256:2689896d732af1db9b3ea335fafbc4a1773a1bc4d72ec8d6b60a4168203a7717 2477 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "reduce"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.analyzer/auto-walk-skip-head?"
 leaf fn 5 "comment"
 leaf fn 6 "vs.analyzer/agg-has?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

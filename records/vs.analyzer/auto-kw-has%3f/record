@@ -3,7 +3,7 @@ name vs.analyzer/auto-kw-has?
 source src/vs/analyzer.vs
 span sha256:185466a1f7dca85fbb383071750564e2389e922c601cfeb3c90b834e292bee9d 258
 order 12
-module fn fn.wasm sha256:af0c893eb87b0abca06a59fe3f5288e16525cebac6c7497b26e55e3557faa87e 1783 kind=1
+module fn fn.wasm sha256:1ee8bb896f58952e336effaed8468227cb10d456ee3a8f857670414df4723112 1778 kind=1
 leaf fn 0 "vs.reader/keyword-ns"
 leaf fn 1 ":"
 leaf fn 2 "vs.analyzer/form-set?"
@@ -12,4 +12,4 @@ leaf fn 4 "js-nth"
 leaf fn 5 "vs.analyzer/auto-kw-has?"
 inline vs.analyzer/auto-kw?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

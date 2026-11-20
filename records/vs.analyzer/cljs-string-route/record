@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/cljs-string-route
 source src/vs/analyzer.vs
 span sha256:dce56a36d8e7f04826d975e9c35268bd74124e54f6f9120c6a37df6399f2c9ec 637
-order 1016
-module fn fn.wasm sha256:6771921609a2400479c6c0492126b8d15ebe313fafb33e083f1fcfe0129a8663 1431 kind=1
+order 1020
+module fn fn.wasm sha256:6ce7579d95daa55e23927bbcf729e47290d4e1620f31ee9f367a3c6d2269bd66 1431 kind=1
 leaf fn 0 "vs.analyzer/cljs-dialect"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -18,4 +18,4 @@ leaf fn 10 "vs.cljs.string/"
 leaf fn 11 "str"
 inline vs.analyzer/cljs-lowering?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

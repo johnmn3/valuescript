@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/ns-op-form
 source src/vs/analyzer.vs
 span sha256:e02b6069c95de3ec360db4439a95f908c34f1243ebc705e1392cf90e21addf2f 2723
-order 1151
-module fn fn.wasm sha256:f1b0df641c42673639832174e1f6da63e99824f8100bda578e4a1a830546c0ea 6612 kind=1
+order 1155
+module fn fn.wasm sha256:2dd37d20c8586b032bcc30765bef17045ec8d1fae96894f9858036a1f2f3a826 6611 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-parent"
 leaf fn 1 "form-count"
 leaf fn 2 "js-nth"
@@ -52,4 +52,4 @@ inline vs.analyzer/accumulator-2
 inline vs.analyzer/ns-loaded?
 inline vs.analyzer/ns-op-throw
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

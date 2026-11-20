@@ -2,12 +2,12 @@ vs-record 1
 name vs.analyzer/cljs-sets?
 source src/vs/analyzer.vs
 span sha256:168348a41021aa1d21b4cbcb5d6c42537f292773ef5b3c3936ed460a0bf9fe55 699
-order 1005
-module fn fn.wasm sha256:333394e616a5db71197ee7ec3fef4d220081b969a76a5e70552c039eb9cd9156 2566 kind=1
+order 1009
+module fn fn.wasm sha256:37e8aa46eefb29808e0fc15d1a921607e8394acea7a75373231734e7faa03005 2560 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
 leaf fn 3 "set!"
 leaf fn 4 "vs.analyzer/cljs-sets?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

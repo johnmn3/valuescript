@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-tinit?
 source src/vs/analyzer.vs
 span sha256:b20c80aba39aabafa6cd81ded4b328b9d8db377c9f431bd7ba3a659ca65835b7 209
-order 500
+order 504
 module fn fn.wasm sha256:6d06afa9f27d31f73b23e50b246fc50c0136e37a2e5bac9f574a18433b966c74 1613 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
@@ -12,4 +12,4 @@ leaf fn 4 "transient"
 leaf fn 5 "vs.analyzer/f1-core-head?"
 inline vs.analyzer/f6-direct-head?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

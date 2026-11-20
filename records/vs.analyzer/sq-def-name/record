@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/sq-def-name
 source src/vs/analyzer.vs
 span sha256:3c6ca2d1cdcc90d11db355c6877339db177bba0790634cbb3381449f9f5888f1 415
-order 1125
-module fn fn.wasm sha256:6c7eba5224e3ed113188c27aa999bb7382c9cbab5f30c7e954b6adc6271550a7 1962 kind=1
+order 1129
+module fn fn.wasm sha256:457dd91f8db40555b509d03f2fdffeab2e9541ab2dbbf0b3594994d587ea345e 1962 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-or-equal"
 leaf fn 2 "js-nth"
@@ -11,4 +11,4 @@ leaf fn 3 "def"
 leaf fn 4 "values-equal"
 leaf fn 5 "clojure.core"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538

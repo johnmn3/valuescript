@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-synth-option-canon-fn
 source src/vs/analyzer.vs
 span sha256:c30539ef60b74cd3bd928a98db314d3ee3d5237f57224c57c0e6b00bf4d07659 4104
-order 661
-module fn fn.wasm sha256:88d686c9b89f1fd1b30203788d15f3de505ead69b274f97332112676183e11b6 2822 kind=1
+order 665
+module fn fn.wasm sha256:4e3efeee520bbf783cb82f9aac3a223e0bd930e04ae461dcde8f1434c6907f3e 3030 kind=1
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -44,4 +44,4 @@ leaf fn 36 "="
 leaf fn 37 "let"
 leaf fn 38 "defn"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538
