@@ -18,7 +18,14 @@ step(){ local n=$1 l=$2; shift 2; say "STEP $n (leash ${l}s)"; timeout "$l" "$@"
 sha(){ sha256sum < "$1" | cut -c1-16; }
 CORPUS_NS="vs.analyzer vs.analyzer-scope vs.compiler-utils vs.core vs.ir vs.jit-wasm vs.jit.runtime-abi vs.jit.wasm-builder vs.jit.wasm-numtype vs.macros vs.reader vs.wasm.backend vs.wasm.encode"
 K=$M/src/vs/kernel/wasm; W2W="--enable-threads --enable-exceptions --enable-multi-memory"; R=$D/records; BLD=$(sha256sum < $K/valuescript.wasm | cut -d" " -f1)
-say "R12 RESUME from the macro image; records $R"
+say "R12 RESUME: kernel + runtime first (the template needs the race kernel's exports), then the macro image; records $R"
+# ── kernel + runtime (the merged kernel sources) ──
+rm -rf $D/krebuild; mkdir -p $D/krebuild
+step kernel-rebuild 2600 env ARTIFACT=$K/valuescript.wasm KERNEL_KEYSTREAM=1 KERNEL_REBUILD_DIR=$D/krebuild bash $M/scripts/kernel-rebuild $D/kernel.wat || die kernel-rebuild
+step kernel-wasm 600 wat2wasm $W2W $D/kernel.wat -o $D/kernel.wasm || die "wat2wasm kernel"
+grep -aq ks_lowered $D/kernel.wasm || die "kernel census"; cp -a $D/kernel.wasm $K/kernel.wasm
+step runtime-build 1200 bash -c "cd $M && KERNEL_KEYSTREAM=1 bash scripts/kernel-module-build runtime" || die runtime
+grep -aq ks_lowered $K/runtime.wasm || die "runtime census"; say "kernel $(sha $K/kernel.wasm) runtime $(sha $K/runtime.wasm)"
 rm -rf $M/records; cp -a $R $M/records
 step dev-stream 600 bash -c 'cd "$1" && python3 vs/toolchain/records.py linkstream vs/records "$2"' _ "$M" "$D/dev-stream" || die "dev linkstream: $(grep -a STALE $D/dev-stream.log | head -3 | tr '\n' '|' | cut -c1-300)"
 step dev-link 2400 bash -c 'cd "$1" && VS_DECOMMISSIONED_FLOW=1 BYFORM_LINK_POLICY=redef KERNEL_KEYSTREAM=1 vs/toolchain/byform-link "$2" "$3"' _ "$M" "$D/dev" "$D/dev-stream" || die "dev link"
@@ -27,13 +34,6 @@ step eve-mint 5400 env VS_CLI_SESSION_IMAGE=$D/dev/byform.wasm bash -c 'cd "$1" 
 step records-check 600 bash -c 'cd "$1" && python3 vs/toolchain/records.py check "$2"' _ "$M" "$R"
 grep -a '^RECORDS-CHECK:' $D/records-check.log | cut -c1-220
 grep -aq "stale 0" $D/records-check.log && grep -aq "doubled 0" $D/records-check.log || { grep -a 'STALE\|DOUBLED' $D/records-check.log | head -6; die "records check not clean"; }
-# ── kernel + runtime (the merged kernel sources) ──
-rm -rf $D/krebuild; mkdir -p $D/krebuild
-step kernel-rebuild 2600 env ARTIFACT=$K/valuescript.wasm KERNEL_KEYSTREAM=1 KERNEL_REBUILD_DIR=$D/krebuild bash $M/scripts/kernel-rebuild $D/kernel.wat || die kernel-rebuild
-step kernel-wasm 600 wat2wasm $W2W $D/kernel.wat -o $D/kernel.wasm || die "wat2wasm kernel"
-grep -aq ks_lowered $D/kernel.wasm || die "kernel census"; cp -a $D/kernel.wasm $K/kernel.wasm
-step runtime-build 1200 bash -c "cd $M && KERNEL_KEYSTREAM=1 bash scripts/kernel-module-build runtime" || die runtime
-grep -aq ks_lowered $K/runtime.wasm || die "runtime census"; say "kernel $(sha $K/kernel.wasm) runtime $(sha $K/runtime.wasm)"
 # ── into the worktree; the merge committed ──
 rm -rf $B/records; cp -a $R $B/records; cp -a $K/kernel.wasm $K/runtime.wasm $B/src/vs/kernel/wasm/
 git -C $B add -A records src/vs/kernel/wasm/kernel.wasm src/vs/kernel/wasm/runtime.wasm term/hosts/c 2>/dev/null; git -C $B add -A records
