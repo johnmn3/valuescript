@@ -60,12 +60,6 @@ vs.core/deftype-array-count                  # HOST
 vs.core/eve-hamt-empty                       # HOST
 vs.core/eve-hash-set-raw                     # HOST
 vs.core/eve-vector-raw                       # HOST
-vs.core/hm-dissoc-arm                        # HOST
-vs.core/host-chunk                           # HOST
-vs.core/host-chunk-cons                      # HOST
-vs.core/host-chunk-first                     # HOST
-vs.core/host-chunk-rest                      # HOST
-vs.core/host-chunked-seq?                    # HOST
 vs.core/host-defprotocol                     # HOST
 vs.core/host-deftype-get-field               # HOST
 vs.core/host-extend-type                     # HOST
@@ -81,8 +75,6 @@ vs.core/lookup-type-by-name                  # HOST
 vs.core/register-shape                       # HOST
 vs.core/satisfies                            # HOST
 vs.core/seq-chain                            # HOST
-vs.core/set-disj-arm                         # HOST
-vs.core/seq-from-iterable                    # HOST
 vs.core/shape-registry-from-data             # HOST
 vs.core/shape-registry-to-map                # HOST
 vs.core/slab-struct-alloc                    # HOST
