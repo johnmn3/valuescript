@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/coll-nth-total
 source src/vs/core.vs
-span sha256:f824ba04f484b32996b03bda3821babac5e5900fa55a0a7fe9e72c47977d89a1 1652
-module fn fn.wasm sha256:286cbb4dd8b9449bc3d4f4e0e5ce6c9a507201451864bc45d9c2fc3deda4d13c 4319 kind=1
+span sha256:58a0b98f575e6cad40e2ceb8adb4fc25e60d20bb49733f045cb6a598397a3c22 1374
+order 6
+module fn fn.wasm sha256:4ae8e2701ee9b3c7ecd832f7296401bb2da860f1fed0f663fbcbfdb0e3902937 3692 kind=1
 leaf fn 0 "vs.core/js-typeof"
 leaf fn 1 "number"
 leaf fn 2 "string"
@@ -27,20 +28,11 @@ leaf fn 20 "vs.core/prog-h-throwable"
 leaf fn 21 "aget"
 leaf fn 22 "charAt"
 leaf fn 23 "vs.core/-c2-nth3"
-leaf fn 24 "vs.core/line-view?"
-leaf fn 25 "vs.core/rt-nan?"
-leaf fn 26 "vs.core/line-view-nth"
-leaf fn 27 "vs.core/rt-trunc"
-leaf fn 28 "vs.core/line-view-nth-d"
-leaf fn 29 "nth: unsupported collection type 0x"
-leaf fn 30 "vs.core/coll-hex-byte"
-leaf fn 31 "nth: can't apply to "
+leaf fn 24 "nth: unsupported collection type 0x"
+leaf fn 25 "vs.core/coll-hex-byte"
+leaf fn 26 "nth: can't apply to "
 inline vs.core/coll-nth-oob
 inline vs.core/consish?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value collection
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

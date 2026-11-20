@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/vs-ns
 source src/vs/analyzer.vs
 span sha256:f25738eed5cba5c4d5bcba402191a62726551b8688f68da54cefb0a186a71337 1263
+order 51
 module fn fn.wasm sha256:617ffa10f9f76262a6d98c8df929674a44b614b636887509e7a6d37e0e935796 2741 kind=1
 leaf fn 0 "vs.analyzer-scope/parse-ns-form"
 leaf fn 1 "Expected (ns ...) form"
@@ -32,8 +33,4 @@ leaf fn 25 "vs.analyzer/vs-foreign-nodes"
 inline vs.analyzer/js-module-refusal
 inline vs.analyzer/parse-ns-form
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

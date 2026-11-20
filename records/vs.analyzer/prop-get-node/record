@@ -1,13 +1,9 @@
 vs-record 1
 name vs.analyzer/prop-get-node
 source src/vs/analyzer.vs
-<<<<<<< HEAD
-span sha256:fba4e317dbc6c7672d38f8145e941126ac194b5eacef3f39b57e37b54f8e9597 6334
-module fn fn.wasm sha256:a2289c87a4e0d5ef57660316cef52dbf12e022c3afb6c66c74bc97478372ff94 5871 kind=1
-=======
 span sha256:70dcc5be62a6b4f9d48b1dd46838b9f5f5f27ed8d7d9354328122975d03b36ae 6560
+order 61
 module fn fn.wasm sha256:b323b3de6e49282150ee4130ac80c086f6808d213a05e805537beb621d1c1bb6 5891 kind=1
->>>>>>> origin/main
 leaf fn 0 "__extmap"
 leaf fn 1 "values-equal"
 leaf fn 2 "__meta"
@@ -50,8 +46,4 @@ leaf fn 38 "prog-h-fieldable?"
 leaf fn 39 "clojure.core"
 leaf fn 40 "prog-h-dot-get"
 layout value
-<<<<<<< HEAD
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
-=======
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
->>>>>>> origin/main
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

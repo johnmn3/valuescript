@@ -13644,6 +13644,19 @@
 (defn prog--print--6 [a b c d e f] (rt-write (prog-h-pr-join [a b c d e f] true)))
 (defn prog--print--7 [a b c d e f g] (rt-write (prog-h-pr-join [a b c d e f g] true)))
 (defn prog--print--8 [a b c d e f g h] (rt-write (prog-h-pr-join [a b c d e f g h] true)))
+;; `println` for a linked PROGRAM, as `print` (D12, specs/eve-surface/EVE-IN-LANDING-PLAN.md): print's rendering — a
+;; string or a char NESTED in a collection prints bare, the print vars hold — then a newline, to *out* in force. These
+;; rows bind before the alias `vs-println` (boot.vs st_resolve step 0b), which reaches program-runtime's `vsprintln`
+;; sink and rendered a nested string quoted: MEASURED before, `(println ["a" "b"])` wrote `["a" "b"]` (JVM `[a b]`).
+(defn prog--println--0 [] (rt-write (rt-scat (prog-h-pr-join (rt-nil) true) "\n")))
+(defn prog--println--1 [a] (rt-write (rt-scat (prog-h-pr-join [a] true) "\n")))
+(defn prog--println--2 [a b] (rt-write (rt-scat (prog-h-pr-join [a b] true) "\n")))
+(defn prog--println--3 [a b c] (rt-write (rt-scat (prog-h-pr-join [a b c] true) "\n")))
+(defn prog--println--4 [a b c d] (rt-write (rt-scat (prog-h-pr-join [a b c d] true) "\n")))
+(defn prog--println--5 [a b c d e] (rt-write (rt-scat (prog-h-pr-join [a b c d e] true) "\n")))
+(defn prog--println--6 [a b c d e f] (rt-write (rt-scat (prog-h-pr-join [a b c d e f] true) "\n")))
+(defn prog--println--7 [a b c d e f g] (rt-write (rt-scat (prog-h-pr-join [a b c d e f g] true) "\n")))
+(defn prog--println--8 [a b c d e f g h] (rt-write (rt-scat (prog-h-pr-join [a b c d e f g h] true) "\n")))
 
 ;; GENSYM: a fresh symbol — `(gensym)` G__<n>, `(gensym prefix)` <prefix><n> (the prefix as `str` renders
 ;; it) — n from the program's one counter (`rt-gensym-next`: a private registry key, from 1, one more per call)
