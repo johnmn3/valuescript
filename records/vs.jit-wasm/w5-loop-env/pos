@@ -3,21 +3,13 @@ vs-pos 1 relative
 345 2 2 12 2 25 vs.jit-wasm/nbinds
 582 2 2 3 4 91
 584 2 3 5 4 90
-612 2 4 11 4 19
+612 2 -2 39 -2 67
 618 2 4 7 4 89
 620 2 4 27 4 34
 632 2 4 35 4 85
 634 2 4 49 4 70 vs.jit-wasm/ir-bind-slot
-708 2 4 71 4 84 vs.jit-wasm/-vnth
-852 2 -83 7 -83 54 and
-867 2 -83 55 -83 67
-868 2 4 71 4 84 vs.jit-wasm/-vnth
-873 2 -82 68 -82 76
-875 2 -82 21 -82 62 vs.jit-wasm/expr-machine-type
-877 2 -82 68 -82 76
-886 2 4 71 4 84 vs.jit-wasm/-vnth
-1597 2 -10 73 -10 90 vs.jit-wasm/-vconj
-1655 2 4 71 4 84 vs.jit-wasm/-vnth
+708 2 -11 37 -11 55 vs.jit-wasm/bind-init
+1127 2 4 71 4 84 vs.jit-wasm/-vnth
 1656 2 4 35 4 85
 1663 2 4 7 4 89
 1697 2 3 5 4 90

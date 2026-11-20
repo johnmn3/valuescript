@@ -17,9 +17,13 @@ vs-pos 1 relative
 920 2 5 61 5 79 vs.jit-wasm/w5-wide-fi-d
 1011 2 5 57 5 82
 1069 2 -23 9 -23 20
+1081 2 -352 11 -352 38 vs.jit-wasm/w5-emit-typed
+1094 2 -23 9 -23 20
 1153 2 -34 9 -34 28
 1155 2 5 87 5 105 vs.jit-wasm/w5-wide-fi-d
 1246 2 5 106 5 113
+1248 2 -372 30 -372 49 vs.jit-wasm/w5-emit-hold
+1251 2 5 106 5 113
 1252 2 5 84 5 114
 1253 2 -34 9 -34 28
 1258 2 3 37 6 52 cond
@@ -27,6 +31,10 @@ vs-pos 1 relative
 1308 2 7 18 7 36
 1397 2 3 12 8 27 cond
 1399 2 7 37 7 55 vs.jit-wasm/wext-d-funcidx
+1761 2 -331 48 -331 77 vs.jit-wasm/w5-holdmark
+1768 2 7 37 7 55 vs.jit-wasm/wext-d-funcidx
+2414 2 -361 57 -361 68
+2474 2 7 37 7 55 vs.jit-wasm/wext-d-funcidx
 2715 2 3 12 8 27 cond
 2722 2 2 3 23 24
 2724 2 15 11 17 29 when

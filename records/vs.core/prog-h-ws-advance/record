@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ws-advance
 source src/vs/core.vs
 span sha256:5c4dbef352cf4abc1db41920f5b8ead3f553a0a11f93fcf4e748c538fbc73514 338
-order 953
+order 956
 module fn fn.wasm sha256:985683233e3a8715b8063b8b01090836ca54d8a0a658d02781e6b802351f6302 2280 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-seqat"

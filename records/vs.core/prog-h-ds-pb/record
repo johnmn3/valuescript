@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ds-pb
 source src/vs/core.vs
 span sha256:1dd8f19a4506154368c905e17fbaa0f3e7bfb6d9fae30162dcadf4dc5281d0d3 354
-order 1086
+order 1089
 module fn fn.wasm sha256:c2313c91f18f45162c8afc69f47e69443376cea6131cf31911ec15793a3f187e 1906 kind=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/rt-vconj"

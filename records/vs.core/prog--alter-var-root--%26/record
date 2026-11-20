@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--alter-var-root--&
 source src/vs/core.vs
 span sha256:7002c144120ddf8146c710081aa3d97569d78867ffd467657d5f267454979e48 211
-order 432
+order 435
 module fn fn.wasm sha256:aed45cb3e917ef9fa45c8c4f07533ef9f76ce51f10ed6179fd4aff9aa7fa3462 649 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-var?"

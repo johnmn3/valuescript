@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/task-loop!
 source src/vs/core.vs
 span sha256:1425317a78e3d6e53bea1b5f7aabd513056192d87c52ae3fa8523fb41dbe048a 650
-order 450
+order 453
 module fn fn.wasm sha256:033db40d8389be84c24a007d43281481f776e66c5b03a1ebaa4c0051ba74a421 2643 kind=1
 leaf fn 0 "vs.core/task-run-micro!"
 leaf fn 1 "vs.core/rt-nil?"

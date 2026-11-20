@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--js--clearInterval--1
 source src/vs/core.vs
 span sha256:87506fe9ccb02e82164529dbe2a82254176776c8d349503a30221498c4875ec6 55
-order 467
+order 470
 module fn fn.wasm sha256:a94280d99dea6d40dce5d0c99ffaef92920f98b7fcd839cc47e2c47e6375bbf9 350 kind=1
 leaf fn 0 "vs.core/task-clear!"
 layout none

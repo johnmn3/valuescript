@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--update-vals--2
 source src/vs/core.vs
 span sha256:6a6f55ad1374ce3e493d14f4a2cd0db22dfa274bd1ea2a2c036f452234150f4f 134
-order 975
+order 978
 module fn fn.wasm sha256:753eb07497d6e98fb88fe2624c88f81eecfb35d0418c8151dd259295e79bbcd2 640 kind=1
 module clo-7633d668993735cb clo-7633d668993735cb.wasm sha256:3eb4c28077f36720291952b77306db5e2240bda2afd9b351336313bfe8302feb 380 kind=1 cid=clo-7633d668993735cb capc=1 argc=3
 leaf fn 0 "clo-7633d668993735cb"

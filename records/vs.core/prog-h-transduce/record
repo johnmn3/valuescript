@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-transduce
 source src/vs/core.vs
 span sha256:65d83a4430ac51f2007d25bf5e6eef63ee37cc401f860e77158d88d7dc792cea 432
-order 864
+order 867
 module fn fn.wasm sha256:f003dd4bbe6807a7c1b3c33741d6d1cdb2f1a90510cd7697dc2c20afa3b0dd2e 824 kind=1
 module clo-845ee381ccfee5cd clo-845ee381ccfee5cd.wasm sha256:607c271e75d8f952ba1093bd318e01fee29aaba7d7c93414f8b16baf4fb997e4 364 kind=1 cid=clo-845ee381ccfee5cd capc=1 argc=2
 leaf fn 0 "vs.core/rt-xf?"

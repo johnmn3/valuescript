@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/task-host-pending?
 source src/vs/core.vs
 span sha256:fe1e262eac927ee4b96edaf71e6a6a645965f9785c99e54649f9c24064abc5c0 143
-order 448
+order 451
 module fn fn.wasm sha256:8fcba03c93d0353a594e1f0f192453e9a3dcb5339136b6ce9ea77580be622889 816 kind=1
 leaf fn 0 " vs-task-host"
 leaf fn 1 "vs.core/rt-var-find"

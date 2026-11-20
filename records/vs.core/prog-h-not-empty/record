@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-not-empty
 source src/vs/core.vs
 span sha256:8cb04f073f1547ddb082759222b041cefaa28c177fce0070febfe37044d9b23f 86
-order 846
+order 849
 module fn fn.wasm sha256:082eb28df9b2c0d9fb7eb96a6ce86eb97e305f072551c8669d7fd9a812bb3297 577 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/prog--seq"

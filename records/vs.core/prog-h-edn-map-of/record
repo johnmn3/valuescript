@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-map-of
 source src/vs/core.vs
 span sha256:f4a5c3c84965f75ad4ff5609a2b05bd767086aa09c2c0078a4df57be5cc1eccd 564
-order 939
+order 942
 module fn fn.wasm sha256:00bd02ab0092ea0d8b5cb39b40ddd2ceebea84fe8b9ae5075093ab0f10a3d206 2569 kind=1
 leaf fn 0 "vs.core/rt-seqkind"
 leaf fn 1 "values-equal"

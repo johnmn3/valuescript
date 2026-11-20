@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--slurp--1
 source src/vs/core.vs
 span sha256:42d2bb8a04438ca97d73699ec11267c392c17d746db09a62e94f4fb1058b1f25 439
-order 1041
+order 1044
 module fn fn.wasm sha256:67e9b89177c0729b3f4d07714e2c958f0c6e507416cb97121d2ea2de3ecc5369 2294 kind=1
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-num?"

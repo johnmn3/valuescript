@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-future-deref
 source src/vs/core.vs
 span sha256:8e4038e3aba2ae3a1a95a69cc0fe5dfa0c8718614b732a5699510a483ff694d0 795
-order 471
+order 474
 module fn fn.wasm sha256:eeebf2a8a2b53f4ff6ecbbf5925f08d537de747bf4c9fc27b962c7ddc20d1467 1843 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--derive--3
 source src/vs/core.vs
 span sha256:3c7cb2e8bff6a51c5aa129a4879b8996b0486fe0db808e7d25da922fcefa99ac 1373
-order 855
+order 858
 module fn fn.wasm sha256:912159c6004b1a6222db96805c98667b3280ceed2aba0e762f6481d1897f4d0a 4017 kind=1
 leaf fn 0 "clojure.lang.IPersistentCollection"
 leaf fn 1 "equiv"

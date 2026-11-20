@@ -1,9 +1,40 @@
 == fn
 vs-pos 1 relative
 341 2 2 7 2 25 vs.jit-wasm/-u5-symref?
+485 2 -97 28 -97 64 vs.jit-wasm/-u37-hash-i32-field
+498 2 -104 7 -104 24
+500 2 2 7 2 25 vs.jit-wasm/-u5-symref?
 940 2 2 3 4 8
-942 2 3 25 3 55 vs.jit-wasm/-ir-slab-get
+942 2 -104 34 -104 53
+962 2 -104 25 -103 69
+974 2 -104 34 -104 53
+996 2 -105 28 -105 64
+1001 2 -104 34 -104 53
+1028 2 3 25 3 55 vs.jit-wasm/-ir-slab-get
+1071 2 -115 28 -115 64
+1142 2 -102 34 -102 53
+1144 2 3 25 3 55 vs.jit-wasm/-ir-slab-get
+1244 2 -94 28 -94 64
+1251 2 3 25 3 55 vs.jit-wasm/-ir-slab-get
+1258 2 -98 25 -94 69
+1310 2 3 25 3 55 vs.jit-wasm/-ir-slab-get
+1334 2 -108 28 -108 64
+1339 2 3 25 3 55 vs.jit-wasm/-ir-slab-get
+1484 2 -92 28 -92 70 vs.jit-wasm/-u37-hash-intern-field
+1497 2 3 25 3 55 vs.jit-wasm/-ir-slab-get
+1558 2 -110 7 -110 24
+1646 2 -182 34 -182 56 vs.jit-wasm/-u37-off?
+1658 2 -110 7 -110 24
+1680 2 -110 34 -110 53
+1685 2 -110 7 -110 24
+1696 2 3 25 3 55 vs.jit-wasm/-ir-slab-get
+1878 2 -110 7 -110 24
+1884 2 -93 7 -93 24
+1886 2 -110 7 -110 24
+1946 2 3 25 3 55 vs.jit-wasm/-ir-slab-get
 1966 2 3 13 3 56 vs.jit-wasm/-u5-strget
+2033 2 -93 34 -93 53
+2104 2 3 13 3 56 vs.jit-wasm/-u5-strget
 2122 2 3 5 3 77
 2124 2 3 62 3 70
 2261 2 3 58 3 76

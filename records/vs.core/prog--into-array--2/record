@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--into-array--2
 source src/vs/core.vs
 span sha256:5e7e9d424cd47daa1d587bed55eb810d3b64667bbbd8cd71f60ecef4412642c0 73
-order 1219
+order 1222
 module fn fn.wasm sha256:ed7e48f176267897a9fd61310e3a618a1ad397ab8b55f51013285c0686f181e2 1460 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:name"

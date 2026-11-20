@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-arr-from
 source src/vs/core.vs
 span sha256:b28d8a030b18bb166c97d63a8562a6797100ce59b70915532566ada13e5a6ff2 239
-order 1201
+order 1204
 module fn fn.wasm sha256:d00e6a5331a6d49be5ba72cfe5e979795df54e38c63ab696893fa8c954ca2e18 704 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/prog--seq"

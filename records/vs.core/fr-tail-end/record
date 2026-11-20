@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/fr-tail-end
 source src/vs/core.vs
 span sha256:802507af9baeed4d09606be347bf3245888e3d201b18f8e7227381cf69e30cc5 477
-order 1032
+order 1035
 module fn fn.wasm sha256:2325974e8c1697416639f7a84338d3bdfae64ee7e3570e0acaac26c6124fe777 713 kind=1
 module clo-efe29147ad50c0fe clo-efe29147ad50c0fe.wasm sha256:bd706922c2ede6897700a6a7cefc360a400203db91692063f4965c01057f73ce 818 kind=1 cid=clo-efe29147ad50c0fe capc=3 argc=0
 module clo-c7e140fa552701a4 clo-c7e140fa552701a4.wasm sha256:847da22d77f3c82165644757dee0afa8be7573356a5629619172851bf0cc14ea 341 kind=1 cid=clo-c7e140fa552701a4 capc=1 argc=0

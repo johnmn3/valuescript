@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-notify
 source src/vs/core.vs
 span sha256:8994cc238c324df7eb55f9192529fc6fe1a1e8c56da44f69a891c4916b3a5e23 1105
-order 614
+order 617
 module fn fn.wasm sha256:1a1c82d7cb82f678cc596cbcb5eca654a30f7fe643d98b7ab3b640b740671b90 1927 kind=1
 leaf fn 0 "vs.core/rt-var-flags"
 leaf fn 1 "vs.core/prog--bit-and--2"

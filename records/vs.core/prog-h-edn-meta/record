@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-meta
 source src/vs/core.vs
 span sha256:5338a13d8756a5a3f2c858ed90ba69d244226dd7deafec79c57123fd2fa8c6ae 866
-order 941
+order 944
 module fn fn.wasm sha256:f06733cfd8db1dc0929e956551f2a73ca076cfe234187d955aab47242f774984 3534 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-edn-read"

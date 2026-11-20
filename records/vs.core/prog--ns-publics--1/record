@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--ns-publics--1
 source src/vs/core.vs
 span sha256:19b4bc499e03bdc5fc2425d04b71eb8f3dff738472cc231fae8ca0535d433337 367
-order 673
+order 676
 module fn fn.wasm sha256:c16fe0166f8a8d519ba0d1b04bfcbe9d719912a41b151e0ed836c57e1941bde6 909 kind=1
 leaf fn 0 "vs.core/prog--ns-interns--1"
 leaf fn 1 "vs.core/rt-items"

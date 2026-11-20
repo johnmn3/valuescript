@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-sq-symbol
 source src/vs/core.vs
 span sha256:a39cfaa4a487b7e98444e8d07a45d22b42b1a310dc9ee7d72085c119f9f8173e 706
-order 1176
+order 1179
 module fn fn.wasm sha256:f28b0b6d985d89d2dccecdd123502b76ddb1423c0f33efe0d2be70aac55e4502 2270 kind=1
 leaf fn 0 "vs.core/prog--namespace--1"
 leaf fn 1 "vs.core/prog--name--1"

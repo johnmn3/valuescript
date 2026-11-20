@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pcalls-of
 source src/vs/core.vs
 span sha256:fa8773f506baf1748282a93da579b2d7937b72ae3bc04f5392376be2e4bf5495 326
-order 627
+order 630
 module fn fn.wasm sha256:3d200accc2b2221e27e7f40304aeb0f01f5210fab2fda56eee9038858435c6af 1736 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-vec0"

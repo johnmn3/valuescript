@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-edn--read-string--&
 source src/vs/core.vs
 span sha256:f2457c5a211248652840315f936463c2bdc51c595f20ce62fe6421578527a719 473
-order 946
+order 949
 module fn fn.wasm sha256:8a8febf3d5155e3bf488c53a2cb1e35ef1fed844bf4867d929c526c23204f69c 3101 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-map?"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pp-text
 source src/vs/core.vs
 span sha256:67cecb2d531c566d2e45aa330cc762e29f41d6df9c5a4bd47ca496ef959e3d8a 156
-order 1109
+order 1112
 module fn fn.wasm sha256:a2582aee70ac4480eeb0b5a8f49f8595175155b6a5ae4028c58b1d0c9287eb89 1976 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/prog-h-pctl"

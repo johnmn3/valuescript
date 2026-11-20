@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-agent-opt!
 source src/vs/core.vs
 span sha256:cd1cc5b38c7081c975028d4cb7f0ba72d1f6d593853f5edb17fd2a9910937bd0 117
-order 600
+order 603
 module fn fn.wasm sha256:09a455c6c3e058a5d157b592102af8edd684340a6564e005410bf45d706ecabb 850 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"

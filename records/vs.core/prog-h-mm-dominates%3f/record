@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-mm-dominates?
 source src/vs/core.vs
 span sha256:ed2a4ebf7a8e31e3dff84e7bebab12cb2fcc0717a7e0cb30a0081bbfcaa805d3 96
-order 1148
+order 1151
 module fn fn.wasm sha256:9a95058019fba308611186109127847762dd5dd97f12d82141a17be3d8e6051f 498 kind=1
 leaf fn 0 "vs.core/prog-h-mm-prefers?"
 leaf fn 1 "vs.core/prog-h-isa?"

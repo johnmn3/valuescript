@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--partitionv--4
 source src/vs/core.vs
 span sha256:15e35b0e616529cf5f4ca36288b058418ae2dd65850a9fd07373682b29cd2f5c 95
-order 1063
+order 1066
 module fn fn.wasm sha256:06061441e66f3b77606beeaffd5dfd125ef87aadb521b17aa6e5a85e5207f4d9 413 kind=1
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-vconj"

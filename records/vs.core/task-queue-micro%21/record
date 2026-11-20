@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/task-queue-micro!
 source src/vs/core.vs
 span sha256:a6ca7790b57bbcbb1a3c6e57be01d26314813f0c09ee4a0d401672e58c4c1cbe 115
-order 445
+order 448
 module fn fn.wasm sha256:adf063e8bd7b5ddd03d4e0a92285d9dc159817c730b00220c9dfdabfb7d26d37 1244 kind=1
 leaf fn 0 " vs-task-seq"
 leaf fn 1 "vs.core/rt-var-find"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/deferred-text-shape
 source src/vs/core.vs
 span sha256:936cdc75f0c4f19843e5f8cb1973b0b7bfebf9b4835bd1f444c26d8a5cc64562 640
-order 1017
+order 1020
 module fn fn.wasm sha256:3dded1bc67500756a3f50dbc974fd007221f91ceb9ef219b667fb6f706913539 2712 kind=1
 module clo-1a5d0dd7e32281b0 clo-1a5d0dd7e32281b0.wasm sha256:3d053398bf3ec66ed2bcf3d801462862a35f9cd422ae008b6a2198e92f6f6806 378 kind=1 cid=clo-1a5d0dd7e32281b0 capc=1 argc=1
 leaf fn 0 " vs-deferred-text-shape"

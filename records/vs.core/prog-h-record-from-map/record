@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-record-from-map
 source src/vs/core.vs
 span sha256:f1f747e119b044f92c00a208d12f1dc6740b824ffd4a627d6902195efe756727 587
-order 1173
+order 1176
 module fn fn.wasm sha256:7de5c2269915591eb457f3166322cbbb370ac702f7465f59759a10607170b47a 1179 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-map0"

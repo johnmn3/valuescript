@@ -16,6 +16,8 @@ vs-pos 1 relative
 2022 2 5 80 5 95 vs.jit-wasm/-vnth
 2161 2 -16 56 -16 73 vs.jit-wasm/-vcount
 2165 2 5 80 5 95 vs.jit-wasm/-vnth
+2424 2 -22 66 -22 75
+2436 2 5 80 5 95 vs.jit-wasm/-vnth
 2970 2 5 62 5 98
 2979 2 5 47 5 99
 2980 2 5 9 5 101

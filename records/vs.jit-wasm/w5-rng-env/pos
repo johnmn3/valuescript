@@ -25,6 +25,8 @@ vs-pos 1 relative
 1365 2 5 25 5 66
 1371 2 -34 40 -34 57 vs.jit-wasm/call-arg
 1372 2 6 7 6 24
+1391 2 -18 21 -18 67
+1393 2 6 7 6 24
 1471 2 -34 40 -34 57 vs.jit-wasm/call-arg
 1473 2 6 25 6 66
 1475 2 6 45 6 65 vs.jit-wasm/ir-local-slot

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-intern2
 source src/vs/core.vs
 span sha256:b1646c8a5c4e2ad8618ab35cdd56a2fb080390be27472192d5de8ccee407f314 130
-order 685
+order 688
 module fn fn.wasm sha256:bc3952a03ec4074925e060e60f5938519498cd503557b69336f73421c6336eac 927 kind=1
 leaf fn 0 "vs.core/rt-ns?"
 leaf fn 1 "vs.core/rt-sym?"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--requiring-resolve--1
 source src/vs/core.vs
 span sha256:f2fad263573a2642d68f7c1a2b1460fc54b3eb43d3f6196b5509b69057111845 255
-order 1077
+order 1080
 module fn fn.wasm sha256:0d15052ccf0fa85b0f44c2fd6ec9a191cff96533a6b06008c8532a7e8729d18a 1506 kind=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog--namespace--1"

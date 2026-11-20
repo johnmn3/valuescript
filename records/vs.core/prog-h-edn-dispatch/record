@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-dispatch
 source src/vs/core.vs
 span sha256:0688ae18b1000b6263b74c74dbf55ea565a9a47a7f34d05d4825c2d7c83199f4 1535
-order 944
+order 947
 module fn fn.wasm sha256:847a41b48e622651d956abd0f5e6d4b0fe0222f6c493b8a04a6c7e6fd6b8ba03 3834 kind=1
 leaf fn 0 "vs.core/rt-vec-in?"
 leaf fn 1 "vs.core/rt-seqat"

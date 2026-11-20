@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-alter
 source src/vs/core.vs
 span sha256:ab746b59a76a40c16e1ac6b5428269ac1ed793918992171e4fe0eb0d0004c52f 171
-order 558
+order 561
 module fn fn.wasm sha256:c7a1326b13140dcbd46cd0e78c003251585a393506e58831645905f4a534329f 2009 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"

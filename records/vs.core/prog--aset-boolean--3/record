@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--aset-boolean--3
 source src/vs/core.vs
 span sha256:3a316264990abf2dd167195cc4f9b5e55ae1b2d58319913c3c58dd9c163c2060 79
-order 1228
+order 1231
 module fn fn.wasm sha256:924bd811939c2adcd052c6c9993a4cc88619b7d5cb3e33ba1f4230f3ad9cbd1a 1128 kind=1
 leaf fn 0 "vs.core/rt-truthy?"
 leaf fn 1 "vs.core/rt-acc?"

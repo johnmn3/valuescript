@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--descendants--2
 source src/vs/core.vs
 span sha256:e42a1a01e5037b651f5565403e27cdb449f03ab7b906f3fb0f66b4be1808f532 235
-order 851
+order 854
 module fn fn.wasm sha256:0fb2db0cf2b97668fd866547106dc1edb2c9d7e9f9b5a1b4cda111075f4d925b 1189 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--halt-when--2
 source src/vs/core.vs
 span sha256:0512b2e9fd023f7d1b3f3a9e2ad2a15df835e52a4287f77028588daef25b3727 93
-order 877
+order 880
 module fn fn.wasm sha256:853a4a4bfaa668f422aa87fcc437ce648ed5bc941c475de842220e72486f11fd 418 kind=1
 module clo-50e93b4e640b03ea clo-50e93b4e640b03ea.wasm sha256:f68835881c63ecf365a37ce8f4d319646e109dade49a0379e06bc5f30b350c43 355 kind=1 cid=clo-50e93b4e640b03ea capc=1 argc=1
 leaf fn 0 "identity"

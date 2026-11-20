@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-clf-plain
 source src/vs/core.vs
 span sha256:5900d036969ff6d33673a85312a23c9d0b156464366c6f07b5dde457c26bb9b7 884
-order 1131
+order 1134
 module fn fn.wasm sha256:a5d18531d9f8b401e6b07e0202d9a8d183799b4e1b817a4bee305d04be7e67b0 2232 kind=1
 leaf fn 0 "vs.core/num-double"
 leaf fn 1 "vs.core/prog-h-str1"

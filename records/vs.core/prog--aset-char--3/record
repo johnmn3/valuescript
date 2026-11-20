@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--aset-char--3
 source src/vs/core.vs
 span sha256:ade4eadf145da34558338997bc979916d6cea4dfef10057e1d75822c3be5ba03 73
-order 1227
+order 1230
 module fn fn.wasm sha256:1bd193d49c0c0561852db47a37ff4abb5068b051fa4e5da235cdc0bb7073eb8e 1247 kind=1
 leaf fn 0 "vs.core/rt-char?"
 leaf fn 1 "vs.core/rt-char-of-code"

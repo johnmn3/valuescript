@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--pcalls--&
 source src/vs/core.vs
 span sha256:af990bdbb87e495ad504af531c4bdd759b9a02be5452a9a51c97d0b3fc5a6386 62
-order 970
+order 973
 module fn fn.wasm sha256:8125d4152ca42871979838de2ff2c624813bf2323e01dec1ad9c2ee20319dea5 413 kind=1
 module clo-649ac4d380505a2b clo-649ac4d380505a2b.wasm sha256:8f1a229bcd2537b880ab779375e78b2b9d9c5687b293b5a1cfb439331c6c1c80 347 kind=1 cid=clo-649ac4d380505a2b capc=0 argc=1
 leaf fn 0 "clo-649ac4d380505a2b"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lift-install!
 source src/vs/core.vs
 span sha256:80bf6b265d534152144c88dc41237ac1d17a39baf3d9c53e9383675bf16b1513 148
-order 719
+order 722
 module fn fn.wasm sha256:f8e9c28c0b0ef86f6232ec8e9d13017acc3f56993565852f2caf4cc01e5756e8 596 kind=1
 module clo-0805b96ce64b353d clo-0805b96ce64b353d.wasm sha256:0bc0434321486df76ad60ef889114ade5eb60c78d24880c9c250eb0129d2a49c 353 kind=1 cid=clo-0805b96ce64b353d capc=0 argc=1
 leaf fn 0 " vs-lift-ns"

@@ -1,5 +1,9 @@
 == fn
 vs-pos 1 relative
+321 2 -26 12 -26 27 vs.jit-wasm/ir-type-key
+323 2 -25 5 -4 79
 325 2 1 38 1 54 vs.jit-wasm/w9-body
+339 2 -11 13 -4 75
+343 2 1 38 1 54 vs.jit-wasm/w9-body
 350 2 -26 3 -4 80
 354 0 0 0 0 0

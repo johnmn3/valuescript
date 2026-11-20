@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--derive--2
 source src/vs/core.vs
 span sha256:0bf1bda5257fb8f03151c08d2611f4fb9b22124cc98a9bbbff1820d7e3c4348b 541
-order 856
+order 859
 module fn fn.wasm sha256:d635705acf2ee82be5f79caa9e2e060c11792a0fc9319eef37014f473766a512 3025 kind=1
 module clo-ec98fe47cebe9373 clo-ec98fe47cebe9373.wasm sha256:ebddebb58e1434739977fc469cacda6ebb004ae0443f04f7853b50a37c2cce2a 358 kind=1 cid=clo-ec98fe47cebe9373 capc=0 argc=3
 leaf fn 0 "vs.core/rt-kw?"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-clf-run
 source src/vs/core.vs
 span sha256:e41b836929effdec85bc5c5660708f0b319d40e29776b98f2b9e50938f9b4bb8 1247
-order 1135
+order 1138
 module fn fn.wasm sha256:0b7ef4a0e32c07517a1175c9b8cd87ecd2ffdc687eb32ad1217db6f8802a92b4 2787 kind=1
 leaf fn 0 "~"
 leaf fn 1 "vs.core/rt-str-find"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/wasm-memory-write-s64
 source src/vs/core.vs
 span sha256:fd845452a25939e90c84c9d474d0775f2584d8cc82807611c52ce35a2ab9f080 106
-order 1260
+order 1263
 module fn fn.wasm sha256:f6639a44278c82a33570dd203ceb4a43bcd89b22d53e694396d06a84f194d24d 989 kind=1
 leaf fn 0 "vs.core/wasm-mem-base"
 leaf fn 1 "vs.core/rt-bigint?"

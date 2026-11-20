@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-cpr
 source src/vs/core.vs
 span sha256:1a3cfa20580c8287b320e01a5068795dbed0b009dae8943f7ac697db34c78316 487
-order 738
+order 741
 module fn fn.wasm sha256:45b4f55077b14feb481a0bf674b7aed420034b6e8d09680d56b7c6165db1d4ae 2186 kind=1
 leaf fn 0 "vs.core/flat-promote"
 leaf fn 1 "vs.core/rt-seqat"

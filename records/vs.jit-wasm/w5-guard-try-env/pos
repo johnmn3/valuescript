@@ -9,12 +9,22 @@ vs-pos 1 relative
 871 2 2 3 6 12
 873 2 4 21 4 44
 882 2 4 12 4 45 vs.jit-wasm/-vcount
+1309 2 -64 41 -63 85
+1311 2 -66 48 -66 65
+1318 2 -64 41 -63 85
+1319 2 4 12 4 45 vs.jit-wasm/-vcount
 1390 2 4 9 4 48
+1411 2 -90 70 -90 80
+1413 2 4 9 4 48
 1481 2 4 5 6 11
 1483 2 5 7 5 84
 1490 2 5 39 5 83
 1493 2 5 65 5 81 vs.jit-wasm/param-count
+1523 2 -84 58 -84 75 vs.jit-wasm/ir-local-slot
+1530 2 5 65 5 81 vs.jit-wasm/param-count
 1663 2 5 45 5 82 vs.jit-wasm/w5-guard-k-of
+1706 2 -66 39 -62 68
+1736 2 5 45 5 82 vs.jit-wasm/w5-guard-k-of
 1809 2 5 39 5 83
 1810 2 5 7 5 84
 1864 2 4 5 6 11

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--send-off--2
 source src/vs/core.vs
 span sha256:c52bcb0f63dfa11ef74739517e7679b0b78f9a665fb9f0f3a8e9cab63de6c6cb 57
-order 587
+order 590
 module fn fn.wasm sha256:dd4c3564e25dca6b670fa5beaea9785e5d9ff885f9d04cba20c0711d9c252cb7 360 kind=1
 leaf fn 0 "vs.core/prog-h-agent-send"
 layout none

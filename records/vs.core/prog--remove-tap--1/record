@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--remove-tap--1
 source src/vs/core.vs
 span sha256:06fd050c05d1d42dd66b85fb919634f2f022fe008d7e781c5d7b33c3eef22139 262
-order 475
+order 478
 module fn fn.wasm sha256:cd8532a1e0dc1581cfb7840a11bf43728fd004def6acfdf1f307260ac7d427f0 512 kind=1
 module clo-22dc768cd4afec35 clo-22dc768cd4afec35.wasm sha256:23c28c4350647565934c512958398a6c6ad64838a5ef368de78217e3eec11c3a 722 kind=1 cid=clo-22dc768cd4afec35 capc=1 argc=1
 leaf fn 0 " vs-taps"

@@ -973,3 +973,18 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   and cohost.boot ns! writes them with `(host/try-all (fn [] (alter-meta! (the-ns …) merge ns-meta)))` — VS's
   alter-meta! refuses the namespace and throws a bare string the try-all does not catch. Fix (cohost boot.cljc ns!):
   :vs writes no namespace metadata. boot16 building (4:10 PM ET).
+
+### 4:15–4:30 PM ET — VS: meta / reset-meta! / alter-meta! to Clojure 1.12.0's semantics (sources + records; landing next)
+- **core.vs:** a NAMESPACE is a reference (clojure.lang.Namespace extends AReference): `meta` reads, `reset-meta!` and
+  `alter-meta!` replace, its "meta" entry in the namespace database (prog-h-ns-state; one swap of the database), nil
+  until set. A non-reference refuses as Clojure's IReference cast — nil a NullPointerException, else a
+  ClassCastException "class X cannot be cast to class clojure.lang.IReference" — before alter-meta!'s f runs (it ran f
+  first); a new meta that is no map refuses as the IPersistentMap cast. The bare-string throw is gone (a Throwable now:
+  catch sees it). Pin: test/vs/ref_meta_test.vs — 17 assertions, every one JVM Clojure 1.12.0's answer (17/17 there).
+- **Records:** harvesting core.vs alone — or core.vs + jit_wasm.vs over records that already held jit_wasm.vs's new
+  records — read `stale 216`: jit_wasm.vs's edited emitter forms answered "cached" and were never loaded, so its callers
+  (char-count, rt-scan16) were rebuilt by the shipped builder's old emitter, `diverged` from the records harvest #3 made
+  with the edited one, and every record of that minter read stale. Over the records of a1fd36929 (both files stale, so
+  the session loads the edited emitter): RECORDS-WRITE 214 changed · diverged 0 · 6 REHOMED · check **stale 0**.
+  Lesson: harvest every edited compiler file of a lane together, from records none of them has been harvested into.
+- Next: commit, then cp8/land-cp8.sh (kernel leg for sstruct.vs + the records), then ref_meta_test / struct_value_test.

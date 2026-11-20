@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--rsubseq--5
 source src/vs/core.vs
 span sha256:982b83b37858e169be526794ddc07ffb69d416c13b8c09bbb80d7bfd81233018 213
-order 1240
+order 1243
 module fn fn.wasm sha256:b4130e7ee4708f8e6b2e6d08f6ec046a4c1e3078f6116ced0ded1772e987bd7b 1684 kind=1
 module clo-725bb679269a1c39 clo-725bb679269a1c39.wasm sha256:b9a22338f0862437721b6f14f008175d70cf92b576c9f7464095ee5426bdcbb4 569 kind=1 cid=clo-725bb679269a1c39 capc=3 argc=1
 leaf fn 0 "vs.core/prog--rseq--1"

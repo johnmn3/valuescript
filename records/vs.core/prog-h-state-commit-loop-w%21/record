@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-commit-loop-w!
 source src/vs/core.vs
 span sha256:fb0d89091e668a3f317bf8fb2642978d213e83e7a51a87ee0dd02ac8aca3411b 758
-order 496
+order 499
 module fn fn.wasm sha256:655edd680643c15b9b0e8d11fe8419345b0ccf283e88e903a4f2788910cdf431 2565 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"

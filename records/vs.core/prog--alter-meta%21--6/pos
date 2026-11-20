@@ -13,11 +13,12 @@ vs-pos 1 relative
 568 2 3 49 3 58
 586 2 3 20 3 59
 593 2 3 5 4 88
-594 2 4 51 4 70 vs.core/prog-h-ref-meta
-810 2 4 31 4 86 vs.core/prog-h-hof-apply
-812 2 4 71 4 80
-830 2 4 31 4 86 vs.core/prog-h-hof-apply
-1158 2 4 7 4 87 vs.core/prog--reset-meta!--2
-1388 2 3 5 4 88
-1389 2 2 3 4 89
-1390 0 0 0 0 0
+594 2 4 7 4 87
+596 2 4 51 4 70 vs.core/prog-h-ref-meta
+1105 2 4 31 4 86 vs.core/prog-h-hof-apply
+1107 2 4 71 4 80
+1125 2 4 31 4 86 vs.core/prog-h-hof-apply
+1453 2 4 7 4 87
+1461 2 3 5 4 88
+1462 2 2 3 4 89
+1463 0 0 0 0 0

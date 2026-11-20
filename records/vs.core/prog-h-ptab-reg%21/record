@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ptab-reg!
 source src/vs/core.vs
 span sha256:61449b5cb874105dc82e503ebc74029d90cc58445b97da61b76c12432779c535 211
-order 1184
+order 1187
 module fn fn.wasm sha256:4f4833807f0a6e9392e624909d2ebc63438f8596b92fea0624df587d4efe10b7 1300 kind=1
 module clo-156d22dd4ae8614f clo-156d22dd4ae8614f.wasm sha256:d30cd9fefeb323d9e4394a364ea7abd93fd21467f23c29c52ae95e8d1e712220 570 kind=1 cid=clo-156d22dd4ae8614f capc=0 argc=3
 leaf fn 0 "clo-156d22dd4ae8614f"

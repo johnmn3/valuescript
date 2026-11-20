@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/task-set!
 source src/vs/core.vs
 span sha256:9899ee3020078c29c650e0e28840487c48253b7dfcb3a237aa10ef67521260f7 275
-order 443
+order 446
 module fn fn.wasm sha256:af0c7f6d54cdad768043989cf61991e1c7dfecb707837937ce4f0753d696dd13 1809 kind=1
 leaf fn 0 " vs-task-seq"
 leaf fn 1 "vs.core/rt-var-find"

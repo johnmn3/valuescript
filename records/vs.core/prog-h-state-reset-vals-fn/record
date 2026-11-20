@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-reset-vals-fn
 source src/vs/core.vs
 span sha256:d567915a11ccc815464242a424b581b616e4f17acb6ba2cf5edac751d3f79d34 194
-order 485
+order 488
 module fn fn.wasm sha256:f78581c747d07dc0fe86dc5ae6327d60df7ed240919d821cb43691da466dfed0 595 kind=1
 module clo-cc4865f1a10ebac0 clo-cc4865f1a10ebac0.wasm sha256:fa3c78cbd468bb589f96eae809f139ae680515d79950c2f66c77eb626a6fad86 369 kind=1 cid=clo-cc4865f1a10ebac0 capc=0 argc=2
 leaf fn 0 " vs-try-reset-vals"

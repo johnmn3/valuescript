@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-file-slice-fold
 source src/vs/core.vs
 span sha256:5a0998831281a98a4721e5dec9a97085d85c0615803badc863c1be327d40bd63 1365
-order 1038
+order 1041
 module fn fn.wasm sha256:4dafcd8f8c2df3a8d8df334dc316e158a183c3a9babd57c40097f1a54b796f8c 962 kind=1
 module clo-d6264b75615ed318 clo-d6264b75615ed318.wasm sha256:b0f453d270060ec75fa344b78caa0dabb195339f51a505234caa31cc99a5a076 2405 kind=1 cid=clo-d6264b75615ed318 capc=4 argc=0
 module clo-94133e80e0f5f608 clo-94133e80e0f5f608.wasm sha256:847da22d77f3c82165644757dee0afa8be7573356a5629619172851bf0cc14ea 341 kind=1 cid=clo-94133e80e0f5f608 capc=1 argc=0

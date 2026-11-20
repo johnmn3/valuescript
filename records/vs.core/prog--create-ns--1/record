@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--create-ns--1
 source src/vs/core.vs
 span sha256:8cb5fa552d34cbb46881d2d3d837bbe378f4cab0d79536c6ceb512db5ca9ae42 67
-order 668
+order 671
 module fn fn.wasm sha256:aae6f384618daa1080e61d6ec972d4fcd5a5439f73fb4a0baa6d9f2e34700754 736 kind=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog--namespace--1"

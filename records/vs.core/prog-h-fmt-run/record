@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-run
 source src/vs/core.vs
 span sha256:ea5de6c4f3d515de04712169f8202abf22f7a3ec31a88d2bce441d7566749a6c 1289
-order 901
+order 904
 module fn fn.wasm sha256:2b9130a21f2c62f521a8298353ba8a8a2ebbfcb93b3832db8bcfb4d111be0460 2298 kind=1
 leaf fn 0 "vs.core/prog-h-fmt-parse"
 leaf fn 1 "vs.core/rt-vcount"

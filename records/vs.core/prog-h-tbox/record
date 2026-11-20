@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-tbox
 source src/vs/core.vs
 span sha256:7d4deb0d3480c49f282781713659784ae3a60df3cd4d597613336e00a1019790 543
-order 619
+order 622
 module fn fn.wasm sha256:458de0af581f71afa2e24d71d91b138fec0502635b968c023f7f0033bcd178c1 1082 kind=1
 leaf fn 0 "vs.core/prog-h-bind-frame"
 leaf fn 1 "vs.core/rt-nil"

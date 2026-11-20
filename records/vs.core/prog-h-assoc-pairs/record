@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-assoc-pairs
 source src/vs/core.vs
 span sha256:f795af3366e97cb99fdf026cf48d818a471318f8f12ad9e4ce3a377f7cc7c023 426
-order 1074
+order 1077
 module fn fn.wasm sha256:15375fec63a76512856199542a727d9ccaa97cc3bd16fbb19c0ddc6f40133ab0 1098 kind=1
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "vs.core/rt-nil?"

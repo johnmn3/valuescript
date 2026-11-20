@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-sq-resolve
 source src/vs/core.vs
 span sha256:3a04c4f27823a404638560f7fc0e58aef80043e35d58ba08a69fc243e217b913 694
-order 1175
+order 1178
 module fn fn.wasm sha256:d89343f478df8a91263901f038a7a4baf9192b37d72f48ca31da448af327bb12 2382 kind=1
 leaf fn 0 "vs.core/prog--namespace--1"
 leaf fn 1 "vs.core/prog--name--1"

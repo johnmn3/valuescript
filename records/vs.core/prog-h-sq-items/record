@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-sq-items
 source src/vs/core.vs
 span sha256:b054b9ded3e17d8f4c8b3ba2046671b63fa5aa4dbdd62f8f5c95124e97d10dd9 638
-order 1177
+order 1180
 module fn fn.wasm sha256:1ec707b8bbb424a2f0b6e305b79f32dc4071d5e2d1b578745e49636ac466ac19 1859 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "clojure.core"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-print1
 source src/vs/core.vs
 span sha256:f75f68fe576d36efa11a8e7eaf7830220d81becc6611ccdc9bd918814960e591 467
-order 706
+order 709
 module fn fn.wasm sha256:43824954ef1460a62ee54a0f7d124d408ac5d92b3120ca3f8aae05e030fc6d00 1965 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "nil"

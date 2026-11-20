@@ -5,10 +5,8 @@ vs-pos 1 relative
 500 2 1 20 1 37 vs.jit-wasm/-w6co-slab
 501 2 -2 18 -2 29
 510 2 1 20 1 37 vs.jit-wasm/-w6co-slab
-657 2 -180 71 -180 90
 768 2 -3 11 -3 34
-781 2 -180 71 -180 90
+781 2 1 20 1 37 vs.jit-wasm/-w6co-slab
 783 2 -5 9 -5 18
-892 2 -180 71 -180 90
-915 2 1 20 1 37 vs.jit-wasm/-w6co-slab
+892 2 1 20 1 37 vs.jit-wasm/-w6co-slab
 916 0 0 0 0 0

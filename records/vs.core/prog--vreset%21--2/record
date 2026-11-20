@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--vreset!--2
 source src/vs/core.vs
 span sha256:b2c13a6c96236d63f36d0353825822cc7bcc781de03ae9327011f09ec10877fa 55
-order 519
+order 522
 module fn fn.wasm sha256:cfd2f07954fb9d5253565dec91638d53d52120c9a8a28dcd8e5c262a55eea4eb 356 kind=1
 leaf fn 0 "vs.core/prog--reset!--2"
 layout none

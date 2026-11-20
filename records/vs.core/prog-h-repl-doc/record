@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-repl-doc
 source src/vs/core.vs
 span sha256:33514939b0664bb6ee5e100bdcb8732588157d3ed0edd79157e65629414b6bb6 698
-order 1093
+order 1096
 module fn fn.wasm sha256:49aedc5aa0ecffbcd49950e37e0f1033808fcd976ff5718320a592731e6d6159 2981 kind=1
 leaf fn 0 "vs.core/prog-h-str1"
 leaf fn 1 "&"

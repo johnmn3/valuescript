@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-loaded-libs
 source src/vs/core.vs
 span sha256:fe69b9258933fa3273b1446a50c132fa700d10b4428d919b7287feb1f48a4b31 262
-order 575
+order 578
 module fn fn.wasm sha256:3b47a0ef1d75a8a300a01462709a90d8c66fa71f64384dcd92b624c94746990b 698 kind=1
 leaf fn 0 " vs-loaded-libs"
 leaf fn 1 "vs.core/rt-var-find"

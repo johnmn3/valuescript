@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pm-mfn
 source src/vs/core.vs
 span sha256:fca05f3674d406325d1f8b13b1def7f63588f25be05e85123e206abc923f6a10 1048
-order 724
+order 727
 module fn fn.wasm sha256:a9a02550ab71d15ed203093de0a2cefc04685485b0c09b4f1021b15ebba2d392 899 kind=1
 module clo-f176a425491344e1 clo-f176a425491344e1.wasm sha256:2e256ab68a87320022a3a8c42f4b0a5fd50c1c50057b8dc7524689ba15e7c8f4 577 kind=1 cid=clo-f176a425491344e1 capc=0 argc=2
 module clo-19f3219a38af21de clo-19f3219a38af21de.wasm sha256:9aa1062b76e68bb66e96383a4ab6dcfab263793438333c2469ab692733160c29 418 kind=1 cid=clo-19f3219a38af21de capc=1 argc=2

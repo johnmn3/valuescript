@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/fr-throw!
 source src/vs/core.vs
 span sha256:53f9c7067fc606c0535c668e5609af66398cdaa2992a5b7d9d9e3327e6a60844 363
-order 1006
+order 1009
 module fn fn.wasm sha256:a4391d6294ef4596ebbbdde54ffc42004fb0e42aa6a3dba23420a329a9afccae 1200 kind=1
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:name"

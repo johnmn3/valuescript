@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-nsmap
 source src/vs/core.vs
 span sha256:d5efa94aefa0f82ba8d8410b0bf4b40c3a51b6fc5564ff869f018b32d92a4f15 1857
-order 943
+order 946
 module fn fn.wasm sha256:9abacc961740b9f664a93a62612a529e23d1577794cdf225927d89db6b2c0bce 6220 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-edn-read"

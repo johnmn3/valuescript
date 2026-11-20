@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--vector-of--&
 source src/vs/core.vs
 span sha256:1f21fd42067decc4babc1cbdca1e06c3e45c911914bb84ebe0bd445267b36be6 87
-order 1231
+order 1234
 module fn fn.wasm sha256:69973632d66b20deeb1b6bed882a9b25c92d75a51aec04dcc623a3b3df2c4c15 819 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog--subvec--2"

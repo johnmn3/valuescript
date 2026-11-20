@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--restart-agent--4
 source src/vs/core.vs
 span sha256:ea1f372f5f49bcb4ca3941cc2a0f7d6670897e27a8f37d15930a760eecddbeb3 66
-order 597
+order 600
 module fn fn.wasm sha256:3c32abd640a2e5275728f8e323f2f3daf905f6cdd63af09e1bcb61bbc5d42bb0 361 kind=1
 leaf fn 0 "vs.core/prog-h-agent-restart"
 layout none

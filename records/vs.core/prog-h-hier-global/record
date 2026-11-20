@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hier-global
 source src/vs/core.vs
 span sha256:755d88578d293b4e1326a299216264688a34c2492b64c836de8fd3b93d781913 55
-order 841
+order 844
 module fn fn.wasm sha256:9816aa06a5139cd98f3c2d9ae751df36191b17d791f59d4bfcb8d971d506aeab 712 kind=1
 leaf fn 0 " vs-hierarchy-atom"
 leaf fn 1 "vs.core/rt-var-find"

@@ -1,11 +1,10 @@
 == fn
 vs-pos 1 relative
-337 2 -42 17 -42 35 vs.jit-wasm/forms-count
 341 2 2 11 2 27 vs.jit-wasm/param-count
 511 2 2 3 5 10
 513 2 3 14 3 21
 526 2 3 9 3 57 and
-612 2 -20 5 0 128
+612 2 -19 7 0 127 cond
 625 2 3 9 3 57 and
 711 2 3 36 3 55
 720 2 3 31 3 56

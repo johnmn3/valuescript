@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-print-text?
 source src/vs/core.vs
 span sha256:8e2a4a1d90d33a5bf67cec27feaec2cb637c4eb813b50c45f9d71acf7dc86be3 365
-order 708
+order 711
 module fn fn.wasm sha256:e80e62ae932b3f94fc78e469be519c98bd999ea27ef9d0657563ab79a80e7b49 2068 kind=1
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-char?"

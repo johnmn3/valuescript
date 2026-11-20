@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-range-shape
 source src/vs/core.vs
 span sha256:67c6bbf0bf64aec38f384e8eff3516d1750ec756871b6531f6f698ed63e8cd6a 938
-order 990
+order 993
 module fn fn.wasm sha256:9e6143dcc00d7292ea21fc5a0d3ab1af2a1c028566a405de6407027a7fcb6b1c 2964 kind=1
 module clo-2de6996fdafe8f65 clo-2de6996fdafe8f65.wasm sha256:152107ac6f523463af131f9dbe585b70c7cdb6174100b5d3ba295b157930b864 355 kind=1 cid=clo-2de6996fdafe8f65 capc=0 argc=1
 module clo-17232f3f29205594 clo-17232f3f29205594.wasm sha256:2b60d65102f89424b9d9e978e96c1403fbd5a71c748426ba47537295840f2b2f 355 kind=1 cid=clo-17232f3f29205594 capc=0 argc=1

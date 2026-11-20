@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ns-intern!
 source src/vs/core.vs
 span sha256:4ecf3f9e1c0bec0adc3fd62c439f7beec2dccd246b41a9102cc6c3a223c5bb9f 209
-order 648
+order 651
 module fn fn.wasm sha256:bbe1a2cad482aba14b7010b8f58b38cde09f630427560f282bb071c10efdc0da 1069 kind=1
 module clo-8fe5515d099a5248 clo-8fe5515d099a5248.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-8fe5515d099a5248 capc=2 argc=1
 leaf fn 0 "vs.core/rt-var-name"

@@ -3,6 +3,8 @@ vs-pos 1 relative
 361 2 2 14 2 31 vs.jit-wasm/recur-argc
 628 2 2 3 35 12
 630 2 3 14 3 30 vs.jit-wasm/w5-hold-fi
+682 2 -40 65 -40 72
+716 2 3 14 3 30 vs.jit-wasm/w5-hold-fi
 721 2 2 3 35 12
 723 2 4 14 4 35 vs.jit-wasm/w5-hold-loop-id
 934 2 2 3 35 12
@@ -14,8 +16,9 @@ vs-pos 1 relative
 1095 2 -45 13 -45 20
 1153 2 8 9 8 83 vs.jit-wasm/w5-emit-as
 1155 2 -8 7 -8 80 and
-1157 2 -40 17 -40 57
-1576 2 8 66 8 81 vs.jit-wasm/-vnth
+1157 2 8 66 8 81 vs.jit-wasm/-vnth
+1629 2 -16 52 -16 78 and
+1632 2 8 66 8 81 vs.jit-wasm/-vnth
 2105 2 -8 7 -8 80 and
 2112 2 8 9 8 83 vs.jit-wasm/w5-emit-as
 2349 2 7 7 18 25 when
@@ -23,6 +26,8 @@ vs-pos 1 relative
 2356 2 14 15 14 97
 2358 2 14 32 14 78
 2360 2 14 61 14 76 vs.jit-wasm/-vnth
+2847 2 -16 57 -16 68
+2857 2 14 61 14 76 vs.jit-wasm/-vnth
 3308 2 14 48 14 77 vs.jit-wasm/w5-holdmark
 3347 2 14 32 14 78
 3401 2 -7 11 -7 38 vs.jit-wasm/w5-emit-typed
@@ -38,6 +43,10 @@ vs-pos 1 relative
 3918 2 17 11 17 71
 3924 2 17 38 17 70
 3926 2 17 54 17 69 vs.jit-wasm/-vnth
+4429 2 -15 65 -15 83 vs.jit-wasm/w5-boolmark
+4474 2 17 54 17 69 vs.jit-wasm/-vnth
+4517 2 -15 50 -15 87
+4522 2 17 54 17 69 vs.jit-wasm/-vnth
 4874 2 17 38 17 70
 4881 2 17 11 17 71
 4888 2 7 7 18 25 when
@@ -52,6 +61,8 @@ vs-pos 1 relative
 4976 2 21 9 21 71
 4978 2 21 43 21 70
 4980 2 21 54 21 69 vs.jit-wasm/-vnth
+5635 2 -16 32 -14 63 vs.jit-wasm/w5-nummark-env
+5865 2 21 54 21 69 vs.jit-wasm/-vnth
 5928 2 21 43 21 70
 5935 2 21 9 21 71
 5942 2 20 7 22 25 when
@@ -69,7 +80,7 @@ vs-pos 1 relative
 6293 2 25 23 25 84
 6349 2 25 7 25 85 when
 6355 2 2 3 35 12
-6356 2 -12 67 -12 110
+6356 2 27 11 27 20
 6362 2 2 3 35 12
 6364 2 28 16 28 45
 6424 2 28 7 29 113
@@ -78,12 +89,11 @@ vs-pos 1 relative
 6966 2 29 9 29 112
 6974 2 29 44 29 52
 6980 2 29 38 29 111 when
-6982 2 29 81 29 93 vs.jit-wasm/-vnth
-7226 2 -13 38 -13 84
-7298 2 29 81 29 93 vs.jit-wasm/-vnth
+6982 2 -27 30 -27 49 vs.jit-wasm/w5-emit-hold
+7119 2 29 81 29 93 vs.jit-wasm/-vnth
 7930 2 29 53 29 94 vs.jit-wasm/w5-emit-rel-neutral
-7992 2 -12 43 -12 66 vs.jit-wasm/w5-typekey-call?
-8026 2 29 53 29 94 vs.jit-wasm/w5-emit-rel-neutral
+7976 2 -12 43 -12 66 vs.jit-wasm/w5-typekey-call?
+7990 2 29 53 29 94 vs.jit-wasm/w5-emit-rel-neutral
 8135 2 29 38 29 111 when
 8136 2 29 102 29 109
 8142 2 29 38 29 111 when
@@ -93,8 +103,6 @@ vs-pos 1 relative
 8258 2 2 3 35 12
 8260 2 33 7 33 85
 8264 2 33 44 33 61 vs.jit-wasm/w5-sc-depth
-8275 2 -12 83 -12 107 vs.jit-wasm/w5-typekey-marker
-8430 2 33 44 33 61 vs.jit-wasm/w5-sc-depth
 8471 2 33 7 33 85
 8518 2 33 62 33 84
 8527 2 33 7 33 85

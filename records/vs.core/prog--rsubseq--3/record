@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--rsubseq--3
 source src/vs/core.vs
 span sha256:da39841e9a67e9a2b877a17eb00636b46d06da313742012804b84281169095a3 228
-order 1238
+order 1241
 module fn fn.wasm sha256:bbaf87cd0c664365987c62e36b3c85ff906d53645540484a6274f6494e5f0f8f 1698 kind=1
 module clo-b0a0c72591bcde53 clo-b0a0c72591bcde53.wasm sha256:b9a22338f0862437721b6f14f008175d70cf92b576c9f7464095ee5426bdcbb4 569 kind=1 cid=clo-b0a0c72591bcde53 capc=3 argc=1
 leaf fn 0 "vs.core/rt-call2"

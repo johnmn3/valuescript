@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-misc-form-seq
 source src/vs/core.vs
 span sha256:9ae4b5e040951a45d519b4a741ef794b1fbd6e1dafa38561f737918dba26ee20 326
-order 700
+order 703
 module fn fn.wasm sha256:503616226a9203512b0d7af6e70c3b473a465e637660c2f0ee5c3459aa55cd36 1004 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-form-in?"

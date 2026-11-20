@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--conj!--2
 source src/vs/core.vs
 span sha256:da6ce1450520e0da5bb3a7f38daf573c9b2906966260d59f97eff26be1554711 250
-order 815
+order 818
 module fn fn.wasm sha256:8d08f1ce8972f9246de8467c5b9edcc15f14658d3bd23c1acd5c1bd156f8e0d3 1116 kind=1
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-arr-kind"

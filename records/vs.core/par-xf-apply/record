@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/par-xf-apply
 source src/vs/core.vs
 span sha256:b993abda1c88a907299ba9c8782dd613da234136b8b014d63dd3549f4ab8b1bb 1437
-order 1277
+order 1280
 module fn fn.wasm sha256:c6ad9255b56311bba50332056c53c3ee60d9b58666edb21e5d443b3568c32a88 3669 kind=1
 module clo-1725d438423700f8 clo-1725d438423700f8.wasm sha256:f1ca260744b26270e049f49e2cc1fa109efc67ca5063d002fd06a6d776fa01a6 388 kind=1 cid=clo-1725d438423700f8 capc=1 argc=1
 module clo-801831cf7af4c2e2 clo-801831cf7af4c2e2.wasm sha256:f1ca260744b26270e049f49e2cc1fa109efc67ca5063d002fd06a6d776fa01a6 388 kind=1 cid=clo-801831cf7af4c2e2 capc=1 argc=1

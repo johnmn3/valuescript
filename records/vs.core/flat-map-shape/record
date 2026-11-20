@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/flat-map-shape
 source src/vs/core.vs
 span sha256:3c0b90796385aab8d8e3579ac58dabe26f373876c1f0a08908b136d5a4ec7948 597
-order 1022
+order 1025
 module fn fn.wasm sha256:48c920d6d04b784beb948b96285f9bbf19d0897957f0023c439931d32f4679cb 2668 kind=1
 module clo-1a5d0dd7e32281b0 clo-1a5d0dd7e32281b0.wasm sha256:3d053398bf3ec66ed2bcf3d801462862a35f9cd422ae008b6a2198e92f6f6806 378 kind=1 cid=clo-1a5d0dd7e32281b0 capc=1 argc=1
 leaf fn 0 " vs-flat-map-shape"

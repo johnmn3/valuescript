@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--replicate--2
 source src/vs/core.vs
 span sha256:11e75d7491cbcd679218a19980cbc6b46e6168557eaf4f320e0599c5660f1168 69
-order 1055
+order 1058
 module fn fn.wasm sha256:6b771b0136ada42232353fc1ca5e952d4596c2c659b5e4d5f74436d4ffea7751 731 kind=1
 leaf fn 0 "vs.core/frame-create"
 leaf fn 1 "vs.core/prog--take--2"

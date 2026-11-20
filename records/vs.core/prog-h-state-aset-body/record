@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-aset-body
 source src/vs/core.vs
 span sha256:dfc0063d1077747cf7c8288d065a34b050f34bc0cb4083e12b948a5040635335 444
-order 488
+order 491
 module fn fn.wasm sha256:d4c469dd2817b5b41e9f0e4b8223983a7c7e892166ad14cfec079b0bbb94512b 1586 kind=1
 leaf fn 0 "validator"
 leaf fn 1 "vs.core/rt-atom-meta-get"

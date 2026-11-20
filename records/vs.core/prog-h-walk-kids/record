@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-walk-kids
 source src/vs/core.vs
 span sha256:b4207591abe854c70867e4d4625d97bab0d72c35332034c5d23dfd4834ef094d 878
-order 924
+order 927
 module fn fn.wasm sha256:318be85ca85b1f99fc61580c03f301463c78c48de88d170d955ee31cdfd9dcce 3303 kind=1
 leaf fn 0 "vs.core/prog--coll?--1"
 leaf fn 1 "vs.core/rt-accnew"

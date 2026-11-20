@@ -15,7 +15,7 @@ vs-pos 1 relative
 2100 2 6 11 6 34
 2109 2 6 7 8 110
 2110 2 7 11 8 109
-2122 2 -201 45 -201 63 vs.jit-wasm/w5-body-rung-frame?
+2122 2 7 86 7 110 vs.jit-wasm/w5-body-rung-frame?
 2333 2 7 60 7 111 vs.jit-wasm/-wuni-param-env-build
 2874 2 7 124 7 136 vs.jit-wasm/ir-body
 2888 2 7 112 7 137

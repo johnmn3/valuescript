@@ -5,12 +5,10 @@ vs-pos 1 relative
 522 2 2 3 4 40 and
 608 2 3 21 3 38 vs.jit-wasm/call-arg
 665 2 3 8 3 39 vs.jit-wasm/w5-lit-i32?
-814 2 -24 73 -24 98
-828 2 3 8 3 39 vs.jit-wasm/w5-lit-i32?
-937 2 -20 17 -20 43
-954 2 3 8 3 39 vs.jit-wasm/w5-lit-i32?
+921 2 -16 46 -16 71
+1061 2 3 8 3 39 vs.jit-wasm/w5-lit-i32?
 1073 2 2 3 4 40 and
-1075 2 -14 17 -14 41
+1075 2 -4 9 -4 33
 1157 2 2 3 4 40 and
 1159 2 4 21 4 38 vs.jit-wasm/call-arg
 1216 2 4 8 4 39 vs.jit-wasm/w5-lit-i32?

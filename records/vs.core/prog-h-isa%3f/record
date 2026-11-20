@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-isa?
 source src/vs/core.vs
 span sha256:702c5f8ccdbc008fcfa3deb95d74c74ef3e17d8356f02736dca84e260e2774ea 673
-order 843
+order 846
 module fn fn.wasm sha256:906a92cae8434b7d544346bd79dba24d4cba34a6fc56302551ad7a83a5654a5e 4976 kind=1
 leaf fn 0 "clojure.lang.IPersistentCollection"
 leaf fn 1 "equiv"

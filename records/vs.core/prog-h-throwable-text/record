@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-throwable-text
 source src/vs/core.vs
 span sha256:6ebc1802e528aa925eb2c0c21290c03051d16d07dd31dc390de71d9d0b7c0da6 590
-order 711
+order 714
 module fn fn.wasm sha256:451ed7d7ea6ddebc43106a127f5e13354b387103adfcb323f0167f6546825e61 1389 kind=1
 leaf fn 0 "vs.core/prog--Throwable->map--1"
 leaf fn 1 "\x02:via"

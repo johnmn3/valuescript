@@ -223,7 +223,7 @@
 (declare prog--vector--1 prog--vector--2 prog--volatile!--1 prog--vreset!--2 prog--with-bindings*--2 prog-h-agent-dispatch)
 (declare prog-h-aget-nil prog-h-aioobe prog-h-any-cell? prog-h-arr-1 prog-h-arr-class prog-h-arr-coerce)
 (declare prog-h-arr-from prog-h-arr-sized prog-h-bind-depth prog-h-bit-arity prog-h-cast-error prog-h-catch?)
-(declare prog-h-class-name prog-h-pred-int? prog-h-pred-seq? prog-h-coll-empty prog-h-coll-jsobj-odd prog-h-coll-map? prog-h-coll-select-keys prog-h-coll-sorted-map)
+(declare prog-h-class-name prog-h-ns-meta prog-h-ns-state prog-h-ns-update! prog-h-pred-int? prog-h-pred-seq? prog-h-coll-empty prog-h-coll-jsobj-odd prog-h-coll-map? prog-h-coll-select-keys prog-h-coll-sorted-map)
 (declare prog-h-coll-sorted-odd prog-h-coll-sorted-set prog-h-conj-rf prog-h-core-macro? prog-h-cpr prog-h-cpr-coll?)
 (declare prog-h-def-var! prog-h-delay-force prog-h-delay? prog-h-demunge-ns prog-h-div0 prog-h-doc-chunk)
 (declare prog-h-doc-chunks prog-h-doc-meta prog-h-dup-key prog-h-ea-aget prog-h-ea-alength prog-h-ea-aset)
@@ -9962,7 +9962,9 @@
       (prog-h-var-meta x)
       (if (-atom? x)
         (rt-atom-meta-get x "meta")
-        (if (prog-h-meta-side? x) (rt-side-get x) (rt-nil))))))
+        (if (rt-ns? x)
+          (prog-h-ns-meta x)
+          (if (prog-h-meta-side? x) (rt-side-get x) (rt-nil)))))))
      (rt-call1 jm-- x))))
 ;; vary-meta: with-meta of (apply f (meta x) args)
 (defn prog--vary-meta--2 [x f] (prog--with-meta--2 x (rt-call1 f (prog--meta--1 x))))
@@ -9979,14 +9981,36 @@
 ;; `meta` reads and `reset-meta!` / `alter-meta!` replace, each answering the new map; anything else throws
 (defn prog--var?--1 [x] (rt-var? x))
 (defn prog--var-get--1 [v] (if (rt-var? v) (rt-var-get v) (prog-h-cast-error v)))   ;; nil an NPE, else a CCE (UP1 D1)
+;; A NAMESPACE is a reference too (clojure.lang.Namespace extends AReference): its meta is the "meta" entry of its state
+;; in the namespace database (prog-h-ns-state), nil until one is set, replaced by one swap of the database. Anything
+;; that is no reference refuses as Clojure's (IReference) cast does — nil a NullPointerException, else a
+;; ClassCastException — before alter-meta!'s f runs, and a new meta that is no map refuses as the IPersistentMap cast.
+;; MEASURED before (2026-11-20, pair 0dd582b0; JVM Clojure 1.12.0 the bar): `(reset-meta! (find-ns 'user) {:a 1})` and
+;; alter-meta! threw the bare STRING "reset-meta!: not a reference", which `(catch Throwable e …)` does not catch, and
+;; `(meta ns)` was always nil — stock `ns` (its .resetMeta) and cohost's loader stopped every namespace with a docstring
+(defn prog-h-ns-meta [x] (-c2-get3 (prog-h-ns-state (rt-ns-name x)) "meta" (rt-nil)))
+(defn prog-h-iref-refuse [r]
+  (if (rt-nil? r)
+    (throw (prog-h-throwable "java.lang.NullPointerException" (rt-nil)))
+    (throw (prog-h-throwable "java.lang.ClassCastException"
+                             (rt-scat (rt-scat "class " (prog-h-class-name r)) " cannot be cast to class clojure.lang.IReference")))))
 (defn prog-h-ref-meta [r]
-  (if (rt-var? r) (prog-h-var-meta r) (if (-atom? r) (rt-atom-meta-get r "meta") (rt-nil))))
-(defn prog--reset-meta!--2 [r m]
   (if (rt-var? r)
-    (rt-var-meta! r m)
+    (prog-h-var-meta r)
     (if (-atom? r)
-      (do (prog-h-atom-meta-assoc! r "meta" m) m)
-      (throw "reset-meta!: not a reference"))))
+      (rt-atom-meta-get r "meta")
+      (if (rt-ns? r) (prog-h-ns-meta r) (prog-h-iref-refuse r)))))
+(defn prog--reset-meta!--2 [r m]
+  (if (if (rt-nil? m) false (not (rt-map? m)))
+    (throw (prog-h-throwable "java.lang.ClassCastException"
+                             (rt-scat (rt-scat "class " (prog-h-class-name m)) " cannot be cast to class clojure.lang.IPersistentMap")))
+    (if (rt-var? r)
+      (rt-var-meta! r m)
+      (if (-atom? r)
+        (do (prog-h-atom-meta-assoc! r "meta" m) m)
+        (if (rt-ns? r)
+          (do (prog-h-ns-update! (rt-ns-name r) (fn [st] (rt-passoc st "meta" m))) m)
+          (prog-h-iref-refuse r))))))
 ;; alter-meta! on a reference whose meta lives in an atom runs f INSIDE that atom's swap (the composition of
 ;; V10/U7 and G1 Y7, ruled D6-46 (A)): a VAR's meta atom (prog-h-var-meta-swap!), an ATOM's aux meta atom
 ;; (prog-h-atom-alter-meta! — a blind reset-meta! of f's answer lost concurrent writes: MEASURED 2054 / 4000

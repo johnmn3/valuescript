@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--aset-long--3
 source src/vs/core.vs
 span sha256:a91f032aa75e45130c117da384db2485708fecf867644ca1c988b312e440fe4c 68
-order 1224
+order 1227
 module fn fn.wasm sha256:c76a32d404cd63a70eb183e72e3a144969fb5ab15d1a752bcbc4f58e06b1438d 1126 kind=1
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/rt-acc?"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--alter-var-root--5
 source src/vs/core.vs
 span sha256:ed33ab990e9e8351196fbd8445df37fcb0f9d1e42e6d0b4b5a723cce08b95c20 103
-order 431
+order 434
 module fn fn.wasm sha256:c3eba4735a728f831e806ac88512518824377d79cd54d07bbf26781747d104ae 549 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-cast-error"

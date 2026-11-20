@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-misc-form-set
 source src/vs/core.vs
 span sha256:daa723dc571d457d2c4a49bbe8229c0f5452f3b9b117172d0993b940dadefbcb 247
-order 699
+order 702
 module fn fn.wasm sha256:4b9697112b35eb051002c61edfa2c3d1831fc9a57ae7d49878d8c5427d4d7ce2 921 kind=1
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-setof"

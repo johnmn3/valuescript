@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--vary-meta--&
 source src/vs/core.vs
 span sha256:08b58683092ac8a14be5d65cabf295b08f45545b0dcc2b1c85f45157e4fc8d9c 173
-order 897
+order 900
 module fn fn.wasm sha256:be3e3dadad4674aff7d172903f5f0e8a360ae271742aa0dfdc453ee952b5ca4b 1826 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog--meta--1"

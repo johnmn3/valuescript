@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-set--rename-keys
 source src/vs/core.vs
 span sha256:1454c414c977807e6785c04ef0bfff7736cfc0c52b8665bd3c9ea391b990edc9 539
-order 916
+order 919
 module fn fn.wasm sha256:413621787e4d5993f83a6fe0f511ffd544189bce989b4b3ed684d0c792ed8583 2268 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"

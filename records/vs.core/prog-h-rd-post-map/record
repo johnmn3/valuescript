@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-rd-post-map
 source src/vs/core.vs
 span sha256:202af579b4300df5d5ea5a02aed3a49e4ba251963b6928db81903d1d891869b3 238
-order 1170
+order 1173
 module fn fn.wasm sha256:f4a6608daf3b0a04ea614e7a4153595f6b8c5b775ea58783a5ac59e0afcc5c06 732 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-map0"

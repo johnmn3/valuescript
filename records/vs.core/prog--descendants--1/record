@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--descendants--1
 source src/vs/core.vs
 span sha256:909f31b06f2c138c787dc8334c9970ed88ede4ce9185f67d32d66239dd29248a 81
-order 852
+order 855
 module fn fn.wasm sha256:d8b605814b0a3bbf1e10e04f8eba43c03354899a6ac969acf2dabaefda55c260 1540 kind=1
 leaf fn 0 " vs-hierarchy-atom"
 leaf fn 1 "vs.core/rt-var-find"

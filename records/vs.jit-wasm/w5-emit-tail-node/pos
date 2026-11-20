@@ -38,7 +38,7 @@ vs-pos 1 relative
 1415 2 15 9 15 49
 1424 2 7 7 15 56
 1431 2 3 5 58 81 cond
-1432 2 -30 7 -30 58 vs.jit-wasm/w5-emit-sc-open
+1432 2 16 7 16 24
 1540 2 3 5 58 81 cond
 1542 2 17 15 17 33 vs.jit-wasm/forms-count
 1722 2 17 7 24 78
@@ -54,7 +54,7 @@ vs-pos 1 relative
 2143 2 22 21 22 34
 2144 2 22 15 23 74 when
 2146 2 23 17 23 57
-2148 2 -36 33 -36 65 vs.jit-wasm/forms-nth
+2148 2 23 34 23 52 vs.jit-wasm/forms-nth
 2206 2 23 17 23 57
 2215 2 22 15 23 74 when
 2216 2 23 65 23 72
@@ -92,7 +92,7 @@ vs-pos 1 relative
 4208 2 32 20 51 118
 4210 2 33 31 33 58 vs.jit-wasm/w5-binding-mt
 4232 2 32 20 51 118
-4234 2 34 36 34 56 vs.jit-wasm/w5-hold-slot?
+4234 2 -36 67 -36 88 vs.jit-wasm/w5-hold-slot?
 4515 2 34 31 34 93 and
 4607 2 34 62 34 91
 4618 2 34 57 34 92
@@ -119,17 +119,16 @@ vs-pos 1 relative
 5571 2 47 48 48 91
 5575 2 47 32 49 63 vs.jit-wasm/w5-nummark-env
 6007 2 45 22 51 117
-6010 2 50 32 50 89
+6010 2 -37 28 -37 46 vs.jit-wasm/bind-init
 6101 2 50 38 50 84
 6104 2 50 54 50 72 vs.jit-wasm/w5-holdmark
 6141 2 50 38 50 84
 6195 2 50 73 50 83
 6202 2 50 38 50 84
-6263 2 50 32 50 89
+6263 2 -37 28 -37 46 vs.jit-wasm/bind-init
 6268 2 45 22 51 117
 6270 2 51 31 51 38
-6282 2 -17 46 -17 71 vs.jit-wasm/w5-hold-loop-env
-6347 2 51 43 51 66 vs.jit-wasm/w5-typekey-call?
+6282 2 51 43 51 66 vs.jit-wasm/w5-typekey-call?
 6664 2 51 39 51 115
 6666 2 51 67 51 110
 6668 2 51 83 51 107 vs.jit-wasm/w5-typekey-marker
@@ -139,15 +138,17 @@ vs-pos 1 relative
 6798 2 31 18 52 22
 6812 2 30 16 52 23
 6813 2 26 7 53 61
-6816 2 -34 58 -34 71 vs.jit-wasm/ir-body
+6816 2 53 26 53 40 vs.jit-wasm/ir-body
 6830 2 53 9 53 60 vs.jit-wasm/w5-emit-tail
 6885 2 3 5 58 81 cond
 6886 2 55 12 55 31 vs.jit-wasm/w5-rung-type?
 7013 2 55 7 55 80 and
+7016 2 -36 24 -36 32
 7107 2 55 32 55 49
-7126 2 55 7 55 80 and
+7126 2 -36 24 -36 32
 7220 2 55 50 55 79
-7229 2 55 7 55 80 and
+7229 2 -36 24 -36 32
+7239 2 55 7 55 80 and
 7325 2 3 5 58 81 cond
 7327 2 56 11 56 38 vs.jit-wasm/w5-emit-typed
 7386 2 56 7 56 103

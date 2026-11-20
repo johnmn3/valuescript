@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-reductions
 source src/vs/core.vs
 span sha256:3c54aedc8d02a33bf5d4cb9a43c83ea7ee02bddf80dde325e0e81edd2cdb78f7 410
-order 818
+order 821
 module fn fn.wasm sha256:ee2996c75379e14ece485ee69753b24e13e9c4786e5b0d757a17b47b2a1d773b 1476 kind=1
 module clo-a63a4a09838df63e clo-a63a4a09838df63e.wasm sha256:677266609c8328926990b623e6266ec3f06ef3eb39adfb2e9476d0d93d7b9d9c 617 kind=1 cid=clo-a63a4a09838df63e capc=3 argc=0
 leaf fn 0 "values-equal"

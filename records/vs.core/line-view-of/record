@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-view-of
 source src/vs/core.vs
 span sha256:62f8708c33686d48820f9168c57dae798c89a063aeb8635ac29c5b1051c4529d 231
-order 1051
+order 1054
 module fn fn.wasm sha256:922b97d553ae7818a28eed8215403ce1aa040a2639f9d2b53ae2b386f4f82a0e 1444 kind=1
 leaf fn 0 "vs.core/line-range-leaf?"
 leaf fn 1 "vs.core/rt-strlen"

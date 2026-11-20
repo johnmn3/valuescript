@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-use!
 source src/vs/core.vs
 span sha256:030b66d1a29058125a1487fd1e050b9382457f5e95e6012acd8dbe58fa95b11d 1007
-order 659
+order 662
 module fn fn.wasm sha256:b4b08653bd0c62ab71dc27ffd5a73d443091cfdd1aab911760d819b714479791 1171 kind=1
 module clo-e7b859f804b9e4cb clo-e7b859f804b9e4cb.wasm sha256:e7b624b55368e500b0cbfca02e06d1cb24d45c1524f28fde4cd37b7a0b4b8325 608 kind=1 cid=clo-e7b859f804b9e4cb capc=0 argc=3
 module clo-428d601382d5855b clo-428d601382d5855b.wasm sha256:f07033be3e0cdff817b44a8e7d117ff2cfbb794bb10aaba525d28f3df3f324e7 777 kind=1 cid=clo-428d601382d5855b capc=1 argc=1

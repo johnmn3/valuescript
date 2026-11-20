@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lift-ns
 source src/vs/core.vs
 span sha256:50fe8f43bdb79b84c73d9a5932f3f58c9f0d53623357152bcd2f6c0515eb5667 497
-order 721
+order 724
 module fn fn.wasm sha256:a2ea70f2b415ecf38d66d93749a254de6f406f1e6b1f9ceb559efcb4b1585ba3 2185 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil"

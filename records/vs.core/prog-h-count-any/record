@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-count-any
 source src/vs/core.vs
 span sha256:d27c9a1a32a616e990daa6568c7fc004a070b5f33bb7f5ded44798ad3f4b981a 248
-order 836
+order 839
 module fn fn.wasm sha256:0a12fc0ec6a485a2280eb21cf7681c8a19d1c1aee5a7ca3361baf3efb0304d7b 1396 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-text?"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--thread-dispatch--2
 source src/vs/core.vs
 span sha256:ec1b6b9853872ea8c4e1a3372d8f68dbc471a6ac14238caecc84bd595a9d811c 1459
-order 969
+order 972
 module fn fn.wasm sha256:66c223bc64c092636745c9abbe5767987132ec311d9ce5627bea3c87c4d25d4e 3053 kind=1
 leaf fn 0 "vs.core/rt-kw?"
 leaf fn 1 "\x02:pool"

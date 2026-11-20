@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--replace--1
 source src/vs/core.vs
 span sha256:b3d74faf95acbc5e7d75b7d86d8d0f47940b6c14dbcc0ee313db15485191da28 75
-order 833
+order 836
 module fn fn.wasm sha256:617f5dac7d8f1de1fcb75132280eed33f74b2f4f09059af41d0c7715f91381fd 455 kind=1
 module clo-4fc2946006f909c0 clo-4fc2946006f909c0.wasm sha256:7c547dfe325bab0644301e7e10d1c59f352d50ad6659e989c6a959b7e88cbc1f 1106 kind=1 cid=clo-4fc2946006f909c0 capc=1 argc=1
 leaf fn 0 "clo-4fc2946006f909c0"

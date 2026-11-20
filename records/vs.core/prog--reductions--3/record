@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--reductions--3
 source src/vs/core.vs
 span sha256:83561ace11a3278b26a2a50eba2913d388dd46c656416e0bd332ce1aa65f277e 66
-order 820
+order 823
 module fn fn.wasm sha256:407c12ae61e47728f1817f6473895b96fd0fbe1eb9b67aa44862b6a3b9865c46 360 kind=1
 leaf fn 0 "vs.core/prog-h-reductions"
 layout none

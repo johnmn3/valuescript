@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-read-opts-eof
 source src/vs/core.vs
 span sha256:38dbcb43403a08b4219706954ff161f0ac2e56df7729d097e9d6ef7f327b6f2c 91
-order 545
+order 548
 module fn fn.wasm sha256:555aafda102ecc998cca59336b3309696f0764c8955ad56f2ed97247b8802379 499 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:eof"

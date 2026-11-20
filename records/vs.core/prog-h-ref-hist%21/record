@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ref-hist!
 source src/vs/core.vs
 span sha256:cec26e63b6290c5f040bfe173d04f2ccf3c6d82a3efdf134e8d12456bba4ba11 108
-order 572
+order 575
 module fn fn.wasm sha256:46ba6d99ff1b52a2163b30a96e7a840d631aa1c27e70ff8fdaddf11187b61a8c 826 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"

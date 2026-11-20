@@ -1,15 +1,14 @@
 == fn
 vs-pos 1 relative
 341 2 2 7 2 16 vs.jit-wasm/w5-f3r?
-362 2 -3 52 -3 71 vs.jit-wasm/param-slot
-392 2 -4 68 -4 83
-395 2 -3 52 -3 71 vs.jit-wasm/param-slot
-396 2 2 7 2 16 vs.jit-wasm/w5-f3r?
-599 2 -4 71 -4 80
-601 2 2 7 2 16 vs.jit-wasm/w5-f3r?
+376 2 -4 68 -4 83
+381 2 2 7 2 16 vs.jit-wasm/w5-f3r?
+385 2 -4 36 -4 84 and
+390 2 2 7 2 16 vs.jit-wasm/w5-f3r?
+392 2 -4 71 -4 80
+395 2 2 7 2 16 vs.jit-wasm/w5-f3r?
 679 2 2 3 11 11
-681 2 -4 36 -4 84 and
-731 2 3 14 3 31 vs.jit-wasm/w5-rung-op
+681 2 3 14 3 31 vs.jit-wasm/w5-rung-op
 850 2 9 9 9 48 and
 852 2 3 37 3 56 vs.jit-wasm/ir-call-argc
 1022 2 9 9 9 48 and
@@ -26,13 +25,15 @@ vs-pos 1 relative
 1382 2 6 30 6 64
 1391 2 6 14 6 78 vs.jit-wasm/w5-rng-within?
 1784 2 6 9 6 144 and
-1786 2 5 25 5 47 or
+1786 2 -7 11 -1 18
 1868 2 6 9 6 144 and
 1870 2 6 107 6 124 vs.jit-wasm/call-arg
 1927 2 6 95 6 129
 1936 2 6 79 6 143 vs.jit-wasm/w5-rng-within?
-2021 2 -4 36 -4 84 and
-2073 2 6 79 6 143 vs.jit-wasm/w5-rng-within?
+2046 2 -3 34 -3 74
+2051 2 6 79 6 143 vs.jit-wasm/w5-rng-within?
+2129 2 -3 52 -3 71 vs.jit-wasm/param-slot
+2141 2 6 79 6 143 vs.jit-wasm/w5-rng-within?
 2329 2 6 9 6 144 and
 2333 2 4 7 10 21 cond
 2334 2 7 14 7 24
@@ -51,8 +52,6 @@ vs-pos 1 relative
 3540 2 4 7 10 21 cond
 3541 2 9 14 9 24
 3554 2 9 9 9 48 and
-3609 2 -4 56 -4 67
-3614 2 9 9 9 48 and
 3640 2 9 29 9 37
 3653 2 9 25 9 47 or
 3742 2 9 38 9 46

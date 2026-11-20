@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-pprint--simple-dispatch--1
 source src/vs/core.vs
 span sha256:78a7f2c428a2d1e4a3ad69102e9dff34c12f6a9a2c2eb45857169806d43bd346 90
-order 1119
+order 1122
 module fn fn.wasm sha256:d4ef496df8cb7e6095bf9b330f3a4401e46e1525ab7cbdcb0c03c6cb31a989de 412 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-pp-text"

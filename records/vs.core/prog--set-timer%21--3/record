@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--set-timer!--3
 source src/vs/core.vs
 span sha256:720e02612af0bbb3d7c2dac45898a537b6333a97c2e5cca2768fe9883156b8f2 69
-order 452
+order 455
 module fn fn.wasm sha256:45e788de7ad3e1767c74daa44bc53674ca7ce24e5b3914fc9759585ffc67d49a 354 kind=1
 leaf fn 0 "vs.core/task-set!"
 layout none

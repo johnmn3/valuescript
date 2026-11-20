@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-rec-ext
 source src/vs/core.vs
 span sha256:de74d224dd9452b08b166aa8778c7a42fbf5fcc6aa6d9c841b4898087c1a4cb2 301
-order 1199
+order 1202
 module fn fn.wasm sha256:d887410c4904a02c02fc157da70ff4d87abc59dcb6e4eab955feb93bb785da8d 1780 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/prog--seq"

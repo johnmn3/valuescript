@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-cset-maxi
 source src/vs/core.vs
 span sha256:2649ca789f63cac41b90c84412d7fb203045924218f205b54e59a8d6f18917ec 286
-order 909
+order 912
 module fn fn.wasm sha256:c0cd7695202f4dda1e25833ff07f7643fcb6405068a3e13d88f12f53f70c4f07 1696 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog--nth--3"

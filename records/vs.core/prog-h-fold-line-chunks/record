@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fold-line-chunks
 source src/vs/core.vs
 span sha256:30145edf9cd547bf039e5d3f2e8138928ff447f1ab6271002d38eb3dc773a854 413
-order 999
+order 1002
 module fn fn.wasm sha256:9803d524fd30103741afcf7c725d0a41437ee65a7b445a8706292bc3aa43b30b 2368 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/num-float?"

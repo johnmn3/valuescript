@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-cas-fn
 source src/vs/core.vs
 span sha256:efb25100763222bbed0020d20378ff5e13d8911d7ce50a84434713bee89138b7 178
-order 483
+order 486
 module fn fn.wasm sha256:b0af24719e09f89a2a910d041a6cab89d370373a2b7e2e274b4f20c2b8f4c288 588 kind=1
 module clo-e71f7ee560de88fa clo-e71f7ee560de88fa.wasm sha256:01e8828927a419950fdecd98ccc0c866f43d825070c28938a525b697bcb5f661 364 kind=1 cid=clo-e71f7ee560de88fa capc=0 argc=3
 leaf fn 0 " vs-try-cas"
