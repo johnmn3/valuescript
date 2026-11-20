@@ -743,3 +743,12 @@ baseline on CP5c stands (4:51 PM ET entry). Resume: re-run `cp6/mesh-run.sh /hom
 on the pair that carries the macro fixes (re-record + re-emit first if the boot program changes), then compare to the
 plain baseline re-measured on the same pair. Open on that path: pensive's #?@ splice fix (f23a4033d, kernel
 program_runtime splw) is in no landed pair yet.
+
+## 2026-11-20 — rebased onto 1brc 1ba7bb79ee (operator order); stood down until R12
+- 3f829aa00: a merge whose tree is 1ba7bb79ee's (main a0b1b4a8dc + R11 + pair 21; no force-push), then U1 re-applied
+  (fe2e2a544 + 770fc7da4, analyzer.vs, 59 lines, clean). Every other source file, records/ and the installed pair are the
+  target's; the lane's CP5c pair / struct arms / launcher / REPL edits are superseded by its final source.
+- Not yet working on the latest: 1brc's tip is still 1ba7bb79ee (R12 not landed), and U1's analyzer forms are STALE in the
+  target's records. Resume: fast-forward to R12 → mint the U1 forms by R12's lineage builder (procedure.md §1 step 3) →
+  linkstream · byform-link · byform-land → `cp6/mesh-run.sh` on /home/user/w/cp6/cohost_vanilla8.vs and on plain
+  vanilla_stream.vs (same pair, cold, NK1) — the emitted program is source and needs no re-record unless the boot changes.
