@@ -3,6 +3,8 @@
 ;; in-session patch of natives or the take list), with the row-path check the handoff asks for: each name parse-tenths /
 ;; parse-line / add-row call is the host's value in cohost.core, not stock's definition. Outputs 10. / is /home/user.
 (load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/cp-lib.repl")
+;; cohost policy.cljc keeps load a host name (this session's edit), idempotent on a boot program built after it
+(alter-var-root (var cohost.policy/host-overrides) update-in [:vs :stock] disj (quote load))
 (println "SEAM lists: host-shells?" (:host-shells? (cohost.policy/lists :vs false false))
          "natives" (count (cohost.adapter/natives)))
 (def r (boot-root "/wt/cohost-main/resources/cohost/clojure-1.12.0" {:record? true}))

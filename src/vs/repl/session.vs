@@ -499,6 +499,18 @@
                        arglists)]
         (swap! ev/var-meta assoc qn {:doc doc :arglists arglists :ns (ev/current-ns) :name (name (second v))})))))
 
+(defn- mark-defmacro!
+  "a top-level (defmacro name …)'s Var is a macro, as Clojure's defmacro makes it ((. (var name) (setMacro))): the
+   analyzer's call site reads the Var's :macro (analyzer.vs mx-macro-ref, THE MACRO IS THE VAR), and the session's def
+   is the program's Var when ONE REGISTRY mirrors it. MEASURED before (2026-11-20, pair 0dd582b0, the cohost boot
+   program's REPL): `(defmacro mm [a b] (list '+ a b))` then `(mm 1 2)` threw `Wrong number of args (2) passed to:
+   cohost.vs-boot/mm` — the call compiled as a fn call — and stock core.clj booted through cohost with 27 errors, every
+   macro its defmacro made (add-doc-and-meta, def-aset) called as a fn"
+  [v]
+  (when (and (= (head-name v) "defmacro") (symbol? (second v)))
+    (let [pv (ev/program-var (str (ev/current-ns) "/" (name (second v))))]
+      (when pv (alter-meta! pv assoc :macro true)))))
+
 (defn- unroot-declared!
   "a declare's vars have no root (Clojure's declare leaves a var unbound), so a later defonce defines them (UP1 D1,
    vs.repl.eval rooted). A declare is `(def name)` to the evaluator; only its form says it is one"
@@ -648,6 +660,7 @@
                     (if (caught? r)
                       (failed :eval r)
                       (do (capture-meta! v)
+                          (mark-defmacro! v)
                           (unroot-declared! v)
                           (set-result! r)
                           ;; printing realizes a lazy value, whose elements may print — and be stopped — or throw
@@ -779,7 +792,7 @@
         (if (caught? node)
           (raise! :analyze node)
           (let [r (vs.core/rt-try-any (fn [] (ev/ev node)))]
-            (if (caught? r) (raise! :eval r) (do (capture-meta! v) r))))))))
+            (if (caught? r) (raise! :eval r) (do (capture-meta! v) (mark-defmacro! v) r))))))))
 
 (defn- read-forms
   "every form of text, read by the compiler's reader (the REPL's check first: the reader traps on some malformed

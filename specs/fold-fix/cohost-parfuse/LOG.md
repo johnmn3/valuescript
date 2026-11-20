@@ -913,3 +913,16 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   macro's fn checks its own args); the stamp wrapper and alter-var-root!'s re-stamp are gone (read by nothing since
   U2.5). A run-time patch could not test it (this REPL resolves no vs.reader/*), so boot12 is rebuilding with it
   (windowed, 1:58 PM ET). The first chain10 run (on the broken boot: a 47 KB program, 10 EMIT-FAILs on macros) was stopped.
+
+### 2:21–2:30 PM ET — boot with the macro fix: 328 -> 27 errors; the rest are a VS REPL defmacro defect and one policy entry
+- **boot12** (cohost hosts/vs.vs mark-macro! registering an any-count arity; windowed, 1,683 s, 24,665,223 B): stock
+  core.clj through the seam boots **{:ok 397 :replaced 61 :host 190 :skipped 135 :error 27}**.
+- 26 of the 27: every macro stock `defmacro` made (add-doc-and-meta ×18, def-aset ×8) is called as a fn (its args
+  evaluated: `Unable to resolve symbol: setInt`). Re-derived without cohost in this REPL: `(defmacro mm [a b] …)` then
+  `(mm 1 2)` -> `Wrong number of args (2) passed to: cohost.vs-boot/mm`, and mm's var has no :macro. VS's REPL compiles
+  a defmacro (analyzer mx-defmacro!) but nothing sets its Var's :macro, which mx-macro-ref reads since U2.5. Run as three
+  separate forms (defn, setMacro, call) or an explicit `do` it works. **Fix: vs/repl/session.vs mark-defmacro!** — after
+  a top-level defmacro evaluates (eval-form and eval1 alike), its program Var gets :macro, as Clojure's setMacro gives it.
+  Not corpus (the REPL engine is composed from source): boot13 rebuilding with it (2:24 PM ET).
+- 1 of the 27: `load` -> `root-directory` unresolved. The seam's :stock kept load stock; stock load reads loader helpers
+  the skip list drops. load is a host name (as before the seam): removed from :stock (cohost policy.cljc).
