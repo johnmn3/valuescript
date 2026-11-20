@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/vs-dispatch-special
 source src/vs/analyzer.vs
 span sha256:2df51658c8d5e9dcb48f1d5997a16f4299f13642185a6dc6b719a4a2ab777842 1656
+order 59
 module fn fn.wasm sha256:8568c077c443c79797088509a688e29367d08eebd3bc6751f28a5bf0e5f1b242 6386 kind=1
 leaf fn 0 "def"
 leaf fn 1 "values-equal"
@@ -83,4 +84,4 @@ inline vs.analyzer/vs-set!
 inline vs.analyzer/vs-throw
 inline vs.analyzer/vs-try
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

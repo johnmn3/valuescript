@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/vs-loop
 source src/vs/analyzer.vs
 span sha256:b5deea683e9b8e6ebf800cab363ee6b54d987d01290b5558980a7c42794fc4e0 1367
+order 18
 module fn fn.wasm sha256:356d62e2d62b0fe951bdcac03bda846001cf080d989f27c74d73297dc8b640bc 2699 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/simple-bindings"
@@ -27,4 +28,4 @@ leaf fn 20 "vs.analyzer/loop-destructure-form"
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-let-bind!
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

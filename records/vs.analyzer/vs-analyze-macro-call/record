@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/vs-analyze-macro-call
 source src/vs/analyzer.vs
 span sha256:636579c9708d3197b6026b32120213e226dca080a0dd06f819cd2f4b2e0f5afd 5583
+order 45
 module fn fn.wasm sha256:2c38165dd17f3a3e967e77464590046ecd8fd76e56f716c46ff8a259dd7f7ac8 6892 kind=1
 leaf fn 0 "vs.analyzer/macro-head-name"
 leaf fn 1 "js-nth"
@@ -47,4 +48,4 @@ inline vs.analyzer/local-head?
 inline vs.analyzer/lookup-macro
 inline vs.analyzer/ns-refer-macro
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

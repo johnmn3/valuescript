@@ -1,0 +1,12 @@
+vs-record 1
+name vs.core/prog--println--1
+source src/vs/core.vs
+span sha256:3949b7c03e06104e21223a263d1200fbe5ac2ab81b7bccbb6c96b654029924fd 79
+order 12
+module fn fn.wasm sha256:e6836a34b4dbbfca687bf9cc216e18660f0769ff22b155222b1c9c9d3f3dc25f 435 kind=1
+leaf fn 0 "vs.core/prog-h-pr-join"
+leaf fn 1 "\x0a"
+leaf fn 2 "vs.core/rt-scat"
+leaf fn 3 "vs.core/rt-write"
+layout none
+minter dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

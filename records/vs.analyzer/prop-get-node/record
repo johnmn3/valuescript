@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/prop-get-node
 source src/vs/analyzer.vs
 span sha256:70dcc5be62a6b4f9d48b1dd46838b9f5f5f27ed8d7d9354328122975d03b36ae 6560
+order 61
 module fn fn.wasm sha256:b323b3de6e49282150ee4130ac80c086f6808d213a05e805537beb621d1c1bb6 5891 kind=1
 leaf fn 0 "__extmap"
 leaf fn 1 "values-equal"
@@ -45,4 +46,4 @@ leaf fn 38 "prog-h-fieldable?"
 leaf fn 39 "clojure.core"
 leaf fn 40 "prog-h-dot-get"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

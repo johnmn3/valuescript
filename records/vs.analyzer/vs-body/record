@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/vs-body
 source src/vs/analyzer.vs
 span sha256:98dede13fa538192d715f4029270912df9bef38e2c5aef0e67e1179a0e0abbad 515
+order 10
 module fn fn.wasm sha256:4a7cb13d888f762bd9de1b8d93c07b1566e95b81fa766c092a4dc3699e4340f3 1087 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "values-equal"
@@ -10,4 +11,4 @@ leaf fn 3 "vs.analyzer/vs-child-opts"
 leaf fn 4 "vs.analyzer/vs-analyze"
 leaf fn 5 "vs.analyzer/vs-analyze-stmts"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

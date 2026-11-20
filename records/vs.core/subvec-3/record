@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/subvec-3
 source src/vs/core.vs
 span sha256:d2d62adc1a08e613d3cb71ddfdb52dd13281cf911ac5ef7764476e800f0255e0 1654
+order 1
 module fn fn.wasm sha256:642b51cd2bf00cd1c8d6e7e4e400b4b0c9ddabcb5f3d510f6e8b21d66e5684a0 1206 kind=1
 leaf fn 0 "nil?"
 leaf fn 1 "subvec: not a vector"
@@ -29,4 +30,4 @@ leaf fn 22 "set-property"
 leaf fn 23 "vs.core/vec-slice-arm"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

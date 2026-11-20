@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/vs-analyze-symbol
 source src/vs/analyzer.vs
 span sha256:e5d8a23210cfaf30450e0774a716b7e8c0b34442b23c6a5bde1fc8842d18e768 11273
+order 2
 module fn fn.wasm sha256:52e312dea9a47028da8e926af088655010a6f1b43611c2a154a45a64ae912eaf 12668 kind=1
 leaf fn 0 "js"
 leaf fn 1 "values-equal"
@@ -95,4 +96,4 @@ leaf fn 88 "vs.analyzer/unresolved-served?"
 leaf fn 89 "vs.analyzer/unresolved-message"
 inline vs.analyzer/v-array-name?
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

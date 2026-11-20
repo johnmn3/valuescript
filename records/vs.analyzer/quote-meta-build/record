@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/quote-meta-build
+source src/vs/analyzer.vs
+span sha256:16cb725f8f18917cf174106e28004d5f5e24eecf9d586d436d8097d50b08ed37 873
+order 37
+module fn fn.wasm sha256:ab09df0a154a89e8f671fb772a2dafe4aef1f7fcfba3564ecd3d509b7601697c 1875 kind=1
+leaf fn 0 "vs.analyzer/quote-meta-nested?"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/quote-meta-build"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer/reader-map"
+leaf fn 8 "vs.analyzer/form-set?"
+leaf fn 9 "vs.reader-host/makeSet"
+leaf fn 10 "list"
+leaf fn 11 "clojure.core"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "vs.analyzer/accumulator-1"
+leaf fn 14 "vs.analyzer/accumulator-concat"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "vs.analyzer/reader-form-meta-form"
+leaf fn 17 "with-meta"
+leaf fn 18 "quote"
+leaf fn 19 "vs.analyzer/reader-symbol"
+leaf fn 20 "vs.analyzer/accumulator-2"
+leaf fn 21 "vs.analyzer/accumulator-3"
+layout value
+minter dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

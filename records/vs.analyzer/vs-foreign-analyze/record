@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-analyze
 source src/vs/analyzer.vs
 span sha256:dcb51bd6d3a8b787d7e8d1db2c3a56794fd9d24c080fa4b7a926e7c5d19fd71d 391
+order 74
 module fn fn.wasm sha256:758d373520f427749457f57a9aa4cd5c7cffb97b0193afb2cfe61673a887b311 854 kind=1
 leaf fn 0 "vs.analyzer-scope/nsmod-ns"
 leaf fn 1 "vs.analyzer-scope/nsc-new"
@@ -11,4 +12,4 @@ leaf fn 4 "vs.analyzer-scope/nsmod-set-bound!"
 leaf fn 5 "vs.analyzer/vs-analyze"
 leaf fn 6 "vs.analyzer/accumulator-push"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

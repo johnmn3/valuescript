@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/vs-case
 source src/vs/analyzer.vs
 span sha256:604868d52aed52e0a2809bb072846c08aa061b3c9863c818448123cba125241f 624
+order 54
 module fn fn.wasm sha256:de71b46179fd7200b042ca561f880a2fc8a93ba9dfe38ab4910c167e66f1f7a9 1468 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/vs-analyze"
@@ -12,4 +13,4 @@ leaf fn 5 "values-equal"
 leaf fn 6 "vs.analyzer/clause-pair"
 leaf fn 7 "vs.analyzer/reader-accum-push"
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

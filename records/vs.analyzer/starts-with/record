@@ -2,8 +2,9 @@ vs-record 1
 name vs.analyzer/starts-with
 source src/vs/analyzer.vs
 span sha256:26c8e366567ee9a9ac1ff75108941683065b05e732916d0ef20636b08f9e3ee0 42
+order 72
 module fn fn.wasm sha256:848578992d173631de6661afd61818e54a29c6d22f35b374842e623f0fec1a04 343 kind=1
 leaf fn 0 "startsWith"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout none
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

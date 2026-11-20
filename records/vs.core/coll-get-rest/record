@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/coll-get-rest
 source src/vs/core.vs
 span sha256:4fad992d5b839c8980403a421e6861c24d65fdaa094544b60b2afbe48924d11a 3042
+order 10
 module fn fn.wasm sha256:01dc4f1fab6a926ad58f1125a02658e90fa6511a0b5676fe94f77eb2e81981ca 5025 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "\x02:ns"
@@ -42,4 +43,4 @@ inline vs.core/coll-jsmap-tagged?
 inline vs.core/coll-jsset-tagged?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value collection
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc

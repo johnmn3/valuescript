@@ -2,6 +2,7 @@ vs-record 1
 name vs.analyzer/vs-analyze-list-tail2
 source src/vs/analyzer.vs
 span sha256:226404679ae51f966a9a9294c4256d56b2e369ad5df01dbdc54576739eb64243 9083
+order 63
 module fn fn.wasm sha256:1b78a88cf4914a220088c1393ca19fdb16e95f512b002f7da54b9f71766031a1 13860 kind=1
 leaf fn 0 "vs.analyzer/opt-allow-unresolved"
 leaf fn 1 "vs.analyzer/ns-op-name"
@@ -103,4 +104,4 @@ inline vs.analyzer/value-call-form
 inline vs.analyzer/value-call?
 inline vs.analyzer/vs-analyze-call
 layout value
-minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4 cutoff=dcebe2d3ebbda61f7c4c986717f44267087929745c51f70374a23492626660fc
