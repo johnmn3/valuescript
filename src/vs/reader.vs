@@ -401,7 +401,11 @@
                                       (vs-read-form reader)))
       (= tag "vs/dialect")
         (let [d (vs-read-form reader)]
-          (reset! rc-dialect (if (= d "cljs") "cljs" "clj"))
+          ;; "vs": a host-root source (the launcher's VS_HOST_ROOTS) selects :vs and :default, never :clj. This arm was
+          ;; held back from the tree until its records were minted and never restored; MEASURED without it (builder
+          ;; 426737fe): the launcher wrote #vs/dialect "vs" over cohost's files and the read took their :clj arms —
+          ;; `Unable to resolve symbol: frame-bindings`, `clojure.lang.RT/baseLoader` in cohost.io
+          (reset! rc-dialect (if (= d "cljs") "cljs" (if (= d "vs") "vs" "clj")))
           (make-list (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "--vs-dialect" nil)) d)))
       ;; #inst: Clojure's instant, a java.util.Date (vs-read-inst, UP1 D5)
       (= tag "inst") (vs-read-inst reader (vs-read-form reader))

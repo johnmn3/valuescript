@@ -8261,7 +8261,11 @@
       (if (= nm "update") 12 (if (= nm "update-in") 13 (if (= nm "swap!") 14 (if (= nm "trampoline") 15
         (if (= nm "list*") 16
           (if (= nm "pr-str") 17 (if (= nm "prn-str") 18 (if (= nm "print-str") 19 (if (= nm "println-str") 20
-            (if (= nm "pr") 21 (if (= nm "prn") 22 (if (= nm "print") 23 (if (= nm "println") 24 0))))))))))))))))))))
+            (if (= nm "pr") 21 (if (= nm "prn") 22 (if (= nm "print") 23 (if (= nm "println") 24
+              ;; 25 26: alter-meta! / alter-var-root as VALUES past three args — their any-count rows. MEASURED before
+              ;; (builder 426737fe): (let [f alter-meta!] (f v assoc :c 3)) threw "Wrong number of args (4) passed
+              ;; to a fn", so cohost could not root cohost.core/alter-meta! and stock core.clj's four-argument calls
+              (if (= nm "alter-meta!") 25 (if (= nm "alter-var-root") 26 0))))))))))))))))))))))
 ;; the tower's compares (UP1 A2 slice 5: a user namespace's < > <= >=; slice 6 its =), and `==`: kind 4, each
 ;; adjacent pair
 (defn prog-h-hof-numcmp? [nm]
@@ -8363,6 +8367,7 @@
         s (prog-h-pr-join v (if (= b 2) true (if (= b 3) true (> b 5))))
         s2 (if (= (bit-and b 1) 1) (rt-scat s "\n") s)]
     (if (> b 3) (rt-write s2) s2)))
+(declare prog--alter-meta!--& prog--alter-var-root--&)
 (defn prog-h-hof-spread [f k o]
   (let [n (rt-hof-len o)]
     (if (< k 4)
@@ -8383,7 +8388,10 @@
                   (rt-vfn (fn [more] (prog-h-hof-applyv g (prog-h-hof-cat (rt-accnew) args) more)) 0))
                 (if (< k 16)
                   (prog-h-hof-updn k o)
-                  (if (= k 16) (prog-h-hof-liststar o n) (prog-h-hof-printn k (rt-accvec o))))))))))))
+                  (if (= k 16) (prog-h-hof-liststar o n)
+                    (if (= k 25) (prog--alter-meta!--& (rt-accvec o))
+                      (if (= k 26) (prog--alter-var-root--& (rt-accvec o))
+                        (prog-h-hof-printn k (rt-accvec o))))))))))))))
 (defn prog-h-hof-bytes? [f]
   (let [nm (rt-clo-name f)]
     (if (if (rt-raw? nm) false (rt-str? nm)) (= nm "bytes") false)))
