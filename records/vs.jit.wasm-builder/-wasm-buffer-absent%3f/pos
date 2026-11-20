@@ -2,6 +2,6 @@
 vs-pos 1 relative
 341 2 1 36 1 44
 398 2 1 32 1 53 or
-487 2 1 45 1 52
+487 2 -59 66 -59 87 vs.jit.wasm-builder/wasm-buffer-pow2
 500 2 1 32 1 53 or
 501 0 0 0 0 0

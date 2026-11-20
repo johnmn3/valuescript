@@ -1,10 +1,8 @@
 == fn
 vs-pos 1 relative
-349 2 2 28 2 35 vs.macros/-acc0
+349 2 -36 13 -36 57 vs.macros/-agg-defs-name?
 356 2 2 17 22 38 vs.macros/-acc-into
 358 2 3 28 22 37
 500 2 2 17 22 38 vs.macros/-acc-into
 684 2 2 3 22 39 vs.macros/-make-vector
-967 2 -29 7 -29 75 and
-1025 2 2 3 22 39 vs.macros/-make-vector
 1078 0 0 0 0 0

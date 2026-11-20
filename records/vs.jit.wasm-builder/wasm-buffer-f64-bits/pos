@@ -1,14 +1,12 @@
 == fn
 vs-pos 1 relative
 389 2 3 14 3 21
-402 2 3 10 3 31 or
-491 2 -9 58 -9 69
-504 2 3 10 3 31 or
+402 2 -9 58 -9 69
+491 2 3 22 3 30
+504 2 -9 58 -9 69
 505 2 3 5 3 32
 666 2 2 3 30 16 cond
 668 2 3 33 3 47
-676 2 3 10 3 31 or
-685 2 3 33 3 47
 689 2 2 3 30 16 cond
 690 2 4 5 4 35
 720 2 4 11 4 34 vs.jit.wasm-builder/wasm-buffer-pow2
@@ -18,7 +16,7 @@ vs-pos 1 relative
 925 2 2 3 30 16 cond
 926 2 5 5 5 41
 956 2 5 11 5 40
-959 2 5 16 5 39 vs.jit.wasm-builder/wasm-buffer-pow2
+959 2 -10 25 -10 69 vs.jit.wasm-builder/wasm-buffer-pow2
 1140 2 5 11 5 40
 1141 2 5 5 5 41
 1142 2 2 3 30 16 cond

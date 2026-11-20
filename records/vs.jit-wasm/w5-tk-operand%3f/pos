@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
 327 2 2 7 2 30 vs.jit-wasm/w5-typekey-call?
-505 2 -267 9 -267 30
-607 2 2 7 2 30 vs.jit-wasm/w5-typekey-call?
 611 2 2 3 4 57 or
 700 2 3 15 3 33
 748 2 3 12 3 45

@@ -2,7 +2,7 @@
 vs-pos 1 relative
 339 2 1 49 1 69 vs.core/prog-h-var-check
 443 2 1 31 1 70
-530 2 1 27 1 97
+530 2 -1 40 -1 66 vs.core/prog--thread-bound?--2
 537 2 1 76 1 96
-546 2 1 27 1 97
+546 2 -1 40 -1 66 vs.core/prog--thread-bound?--2
 547 0 0 0 0 0

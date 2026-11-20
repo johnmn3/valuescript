@@ -3,10 +3,10 @@ vs-pos 1 relative
 373 2 2 12 2 34
 396 2 2 3 24 42
 398 2 3 13 3 26
-535 2 -15 26 -15 43 vs.macros/-truthy?
+535 2 -4 15 -4 46 vs.macros/-truthy?
 542 2 3 43 3 63 vs.macros/-in-arr?
 786 2 3 33 3 64 vs.macros/-truthy?
-1248 2 -15 26 -15 43 vs.macros/-truthy?
+1248 2 -4 15 -4 46 vs.macros/-truthy?
 1329 2 3 5 24 41
 1337 2 5 11 5 30
 1426 2 5 7 24 40

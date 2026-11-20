@@ -1,7 +1,5 @@
 == fn
 vs-pos 1 relative
-328 2 -24 41 -24 56 vs.wasm.encode/load-opcode
 332 2 1 42 1 52 vs.wasm.encode/st-mb
-345 2 1 21 1 55
-354 2 -24 41 -24 56 vs.wasm.encode/load-opcode
-358 0 0 0 0 0
+345 2 -26 14 -26 33
+354 0 0 0 0 0

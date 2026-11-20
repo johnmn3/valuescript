@@ -1,47 +1,43 @@
 == fn
 vs-pos 1 relative
 325 2 2 9 2 22
-419 2 2 3 7 17 cond
+419 2 -14 23 -14 54 vs.wasm.encode/by-type
 421 2 2 23 2 54 vs.wasm.encode/by-type
-827 2 2 3 7 17 cond
+827 2 -14 23 -14 54 vs.wasm.encode/by-type
 828 2 2 55 2 71
-922 2 -1 7 -1 21
+922 2 -14 23 -14 54 vs.wasm.encode/by-type
 924 2 2 72 2 103 vs.wasm.encode/by-type
-1330 2 -1 7 -1 21
+1330 2 -14 23 -14 54 vs.wasm.encode/by-type
 1331 2 3 9 3 22
-1425 2 -1 7 -1 21
+1425 2 -14 23 -14 54 vs.wasm.encode/by-type
 1427 2 3 23 3 54 vs.wasm.encode/by-type
-1833 2 -1 7 -1 21
+1833 2 -14 23 -14 54 vs.wasm.encode/by-type
 1834 2 3 55 3 68
-1928 2 -1 7 -1 21
+1928 2 -14 23 -14 54 vs.wasm.encode/by-type
 1930 2 3 69 3 100 vs.wasm.encode/by-type
-2336 2 -1 7 -1 21
+2336 2 -14 23 -14 54 vs.wasm.encode/by-type
 2337 2 4 9 4 23
-2431 2 -14 55 -14 68
+2431 2 -14 23 -14 54 vs.wasm.encode/by-type
 2433 2 4 24 4 55 vs.wasm.encode/by-type
-2839 2 -14 55 -14 68
+2839 2 -14 23 -14 54 vs.wasm.encode/by-type
 2840 2 4 56 4 70
-2934 2 -14 55 -14 68
+2934 2 -14 23 -14 54 vs.wasm.encode/by-type
 2936 2 4 71 4 102 vs.wasm.encode/by-type
-3342 2 -14 55 -14 68
+3342 2 -14 23 -14 54 vs.wasm.encode/by-type
 3343 2 5 9 5 23
-3437 2 -14 55 -14 68
+3437 2 -14 23 -14 54 vs.wasm.encode/by-type
 3439 2 5 24 5 49 vs.wasm.encode/by-type
-3843 2 -14 55 -14 68
+3843 2 -14 23 -14 54 vs.wasm.encode/by-type
 3844 2 5 50 5 64
-3938 2 -14 55 -14 68
+3938 2 -14 23 -14 54 vs.wasm.encode/by-type
 3940 2 5 65 5 90 vs.wasm.encode/by-type
-4304 2 -8 9 -8 26
-4309 2 5 65 5 90 vs.wasm.encode/by-type
-4344 2 -14 55 -14 68
+4344 2 -14 23 -14 54 vs.wasm.encode/by-type
 4345 2 6 9 6 24
-4439 2 -14 55 -14 68
+4439 2 -14 23 -14 54 vs.wasm.encode/by-type
 4441 2 6 25 6 50 vs.wasm.encode/by-type
-4845 2 -14 55 -14 68
+4845 2 -14 23 -14 54 vs.wasm.encode/by-type
 4846 2 6 51 6 66
-4940 2 -14 55 -14 68
+4940 2 -14 23 -14 54 vs.wasm.encode/by-type
 4942 2 6 67 6 92 vs.wasm.encode/by-type
-5346 2 -14 55 -14 68
-5355 2 -1 7 -1 21
-5358 2 2 3 7 17 cond
+5346 2 -14 23 -14 54 vs.wasm.encode/by-type
 5359 0 0 0 0 0

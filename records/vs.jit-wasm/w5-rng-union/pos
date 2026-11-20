@@ -13,17 +13,9 @@ vs-pos 1 relative
 660 2 1 68 1 100 vs.jit-wasm/w5-rng-min
 731 2 1 57 1 134 vs.jit-wasm/w5-rng-mk
 733 2 1 113 1 122
-746 2 -8 36 -8 56 vs.jit-wasm/w5-rng-hi-key
-748 2 1 123 1 132
-761 2 -8 36 -8 56 vs.jit-wasm/w5-rng-hi-key
-807 2 -7 13 -1 22
-812 2 0 22 0 47
-815 2 -8 36 -8 56 vs.jit-wasm/w5-rng-hi-key
-816 2 0 11 0 19
-821 2 -8 36 -8 56 vs.jit-wasm/w5-rng-hi-key
-832 2 -9 3 0 50
-834 2 -2 70 -2 77
-1014 2 -54 31 -54 48 vs.jit-wasm/call-arg
-1024 2 -2 70 -2 77
+746 2 1 101 1 133 vs.jit-wasm/w5-rng-max
+748 2 -4 36 -4 44
+761 2 1 101 1 133 vs.jit-wasm/w5-rng-max
+832 2 1 57 1 134 vs.jit-wasm/w5-rng-mk
 1257 2 1 26 1 135
 1258 0 0 0 0 0

@@ -3,10 +3,10 @@ vs-pos 1 relative
 345 2 1 50 1 67 vs.macros/-as-accum
 356 2 -4 63 -4 85
 438 2 1 50 1 67 vs.macros/-as-accum
+544 2 -47 26 -47 33 vs.macros/-vec0
+553 2 1 50 1 67 vs.macros/-as-accum
 618 2 -4 49 -4 86 vs.macros/arr-push
-624 2 -4 26 -4 91
-666 2 -35 28 -35 42
-671 2 -4 26 -4 91
+624 2 -31 15 -31 29 vs.macros/-val-eq
 691 2 1 50 1 67 vs.macros/-as-accum
 730 2 1 26 1 68
 737 0 0 0 0 0

@@ -4,7 +4,7 @@ vs-pos 1 relative
 389 2 2 7 2 40
 486 2 2 3 6 11
 488 2 3 12 3 30 vs.jit-wasm/ir-lit-kind
-502 2 3 9 3 33
+502 2 -15 65 -15 72
 593 2 3 5 5 13
 595 2 4 15 4 32 vs.jit-wasm/ir-lit-int
 609 2 4 7 4 67

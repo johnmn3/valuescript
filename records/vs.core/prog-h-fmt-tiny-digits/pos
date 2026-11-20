@@ -12,11 +12,9 @@ vs-pos 1 relative
 676 2 2 3 7 7
 678 2 5 5 5 64
 680 2 5 38 5 62 vs.core/prog-h-fmt-radix
-781 2 -7 44 -7 59
-1166 2 5 38 5 62 vs.core/prog-h-fmt-radix
 1174 2 5 19 5 63 vs.core/prog-h-fmt-strip0
-1460 2 -7 25 -7 60 vs.core/prog-h-fmt-strip0
-1483 2 5 19 5 63 vs.core/prog-h-fmt-strip0
+1251 2 -9 9 -9 62
+1263 2 5 19 5 63 vs.core/prog-h-fmt-strip0
 1485 2 5 5 5 64
 1492 2 2 3 7 7
 1493 2 6 5 6 40

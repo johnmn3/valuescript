@@ -2,5 +2,7 @@
 vs-pos 1 relative
 327 2 2 3 2 45
 331 2 2 30 2 44 vs.jit-wasm/w5-env-empty
+368 2 -37 14 -37 31 vs.jit-wasm/recur-argc
+450 2 2 30 2 44 vs.jit-wasm/w5-env-empty
 818 2 2 3 2 45
 825 0 0 0 0 0

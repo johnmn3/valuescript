@@ -3,7 +3,7 @@ vs-pos 1 relative
 406 2 8 12 8 29 vs.core/seq-count
 704 2 8 3 18 37
 706 2 9 9 9 36
-708 2 9 18 9 35 vs.core/seq-count
+708 2 -1 7 -1 16 vs.core/seq-count
 1006 2 9 9 9 36
 1093 2 9 5 18 36
 1100 2 11 20 11 30

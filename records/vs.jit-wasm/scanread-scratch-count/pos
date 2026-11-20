@@ -1,5 +1,9 @@
 == fn
 vs-pos 1 relative
+321 2 -24 33 -24 51
 325 2 1 41 1 65 vs.jit-wasm/body-has-scanread
+339 2 -24 7 -24 24
+343 2 1 41 1 65 vs.jit-wasm/body-has-scanread
 434 2 1 37 1 70
-442 0 0 0 0 0
+442 2 -23 7 -23 24
+448 0 0 0 0 0

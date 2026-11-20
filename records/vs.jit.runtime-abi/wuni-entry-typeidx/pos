@@ -4,7 +4,7 @@ vs-pos 1 relative
 373 2 2 3 2 87 cond
 375 2 2 22 2 48 vs.jit.runtime-abi/wuni-arity-typeidx
 1169 2 2 3 2 87 cond
-1170 2 -6 51 -6 62
+1170 2 2 49 2 60
 1263 2 2 3 2 87 cond
 1268 2 -6 37 -6 48
 1361 2 -6 9 -6 20

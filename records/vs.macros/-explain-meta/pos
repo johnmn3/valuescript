@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-385 2 2 14 2 33 vs.macros/-form-head-name
+385 2 -4 33 -4 47 vs.macros/-form-head-name
 719 2 2 3 11 33
 721 2 3 9 3 30 vs.macros/-val-eq
 1108 2 3 5 11 32
@@ -16,16 +16,12 @@ vs-pos 1 relative
 2314 2 7 11 7 83 or
 2403 2 7 42 7 62 vs.macros/-val-eq
 2710 2 7 11 7 83 or
-2712 2 -7 7 -3 21
 2799 2 7 63 7 82 vs.macros/-val-eq
-3106 2 -7 7 -3 21
-3107 2 7 11 7 83 or
+3106 2 7 11 7 83 or
 3188 2 7 7 11 31
 3190 2 8 9 8 31 vs.macros/-vec2
 3614 2 7 7 11 31
 3615 2 11 9 11 30 vs.macros/-vec2
-3711 2 -8 13 -8 42
-3723 2 11 9 11 30 vs.macros/-vec2
 4039 2 7 7 11 31
 4040 2 3 5 11 32
 4041 0 0 0 0 0

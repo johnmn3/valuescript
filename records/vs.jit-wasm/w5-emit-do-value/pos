@@ -2,18 +2,18 @@
 vs-pos 1 relative
 349 2 2 11 2 29 vs.jit-wasm/forms-count
 519 2 2 3 10 59
-521 2 3 9 3 16
+521 2 7 11 9 29 when
 614 2 3 5 10 58
-616 2 -3 7 -2 94
+616 2 4 11 4 47
 629 2 4 7 4 53
 633 2 3 5 10 58
 636 2 6 9 9 30
 647 2 7 17 7 30
-649 2 -120 3 -46 18 vs.jit-wasm/w5-emit-test
+649 2 -14 7 -14 38 or
 683 2 7 17 7 30
 684 2 7 11 9 29 when
 686 2 8 13 8 53
-688 2 -14 20 -14 37 vs.jit-wasm/forms-nth
+688 2 8 30 8 48 vs.jit-wasm/forms-nth
 746 2 8 13 8 53
 755 2 7 11 9 29 when
 756 2 9 20 9 27
@@ -21,7 +21,7 @@ vs-pos 1 relative
 789 2 6 9 9 30
 790 2 5 7 10 57
 791 2 10 43 10 50
-825 2 -3 15 -3 33 vs.jit-wasm/forms-nth
-885 2 -11 9 -11 48 vs.jit-wasm/w5-emit-typed
+825 2 -1 17 -1 44 vs.jit-wasm/forms-nth
+885 2 -9 9 -9 48 vs.jit-wasm/w5-emit-typed
 942 2 3 5 10 58
 943 0 0 0 0 0

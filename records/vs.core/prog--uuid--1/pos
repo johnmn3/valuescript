@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
-341 2 2 7 2 27 vs.core/prog--string?--1
-813 2 -8 9 -8 20
-815 2 -5 9 -2 136 vs.core/prog-h-fmt-lower
+341 2 -2 45 -2 85 vs.core/prog--string?--1
+813 2 -5 17 -5 63 or
+815 2 3 21 3 41 vs.core/prog-h-fmt-lower
 824 2 3 5 3 42 vs.core/prog-h-uuid-of
-866 2 -8 9 -8 20
+866 2 -5 17 -5 63 or
 904 0 0 0 0 0

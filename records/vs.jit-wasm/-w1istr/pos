@@ -1,10 +1,23 @@
 == fn
 vs-pos 1 relative
 341 2 2 11 2 31
-355 2 2 3 4 76
-357 2 -4 11 -2 15
+355 2 -13 7 -13 14
+357 2 -13 3 0 13
 371 2 4 38 4 72 vs.jit-wasm/-u5-strget
-527 2 4 23 4 73 vs.jit-wasm/-u5-w1-text
+373 2 -150 34 -150 53
+442 2 -151 28 -151 64
+449 2 -150 34 -150 53
+527 2 -228 34 -228 56 vs.jit-wasm/-u37-off?
+529 2 -148 34 -148 53
+588 2 4 23 4 73 vs.jit-wasm/-u5-w1-text
 779 2 -9 11 -9 18 vs.jit-wasm/-w1-lit-mark
+806 2 -161 28 -161 64
+813 2 -9 11 -9 18 vs.jit-wasm/-w1-lit-mark
+1079 2 -134 25 -133 76
+1091 2 -9 11 -9 18 vs.jit-wasm/-w1-lit-mark
+1172 2 -138 28 -138 70 vs.jit-wasm/-u37-hash-intern-field
+1185 2 -9 11 -9 18 vs.jit-wasm/-w1-lit-mark
+1190 2 -139 7 -139 24
+1195 2 -9 11 -9 18 vs.jit-wasm/-w1-lit-mark
 1485 2 3 5 4 75
 1492 0 0 0 0 0

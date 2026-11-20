@@ -32,8 +32,6 @@ vs-pos 1 relative
 1445 2 9 7 9 36
 1460 2 8 5 12 40
 1461 2 10 15 10 31 vs.core/lazy-seq?
-1618 2 -11 12 -11 21
-1666 2 10 15 10 31 vs.core/lazy-seq?
 1684 2 10 11 10 50 or
 1773 2 10 32 10 49 vs.core/lazy-cell?
 1996 2 10 11 10 50 or

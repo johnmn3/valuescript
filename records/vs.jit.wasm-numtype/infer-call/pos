@@ -9,7 +9,7 @@ vs-pos 1 relative
 831 2 8 11 8 49 vs.jit.wasm-numtype/args-all-pred?
 1166 2 8 7 8 66
 1180 2 4 5 37 22 cond
-1181 2 11 7 11 23 vs.jit.wasm-numtype/bitwise-op?
+1181 2 -1 8 -1 32 vs.jit.wasm-numtype/bitwise-op?
 1795 2 4 5 37 22 cond
 1797 2 12 11 12 47 vs.jit.wasm-numtype/args-all-pred?
 2132 2 12 7 12 64

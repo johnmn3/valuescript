@@ -15,11 +15,11 @@ vs-pos 1 relative
 593 2 3 13 3 25 vs.macros/-sym
 609 2 3 5 11 35 vs.macros/-list3
 612 2 4 13 6 101
-614 2 -11 13 -8 25 vs.macros/-core-sym
+614 2 4 31 4 48 vs.macros/-core-sym
 631 2 4 23 4 54 vs.macros/-list3
 1089 2 4 13 6 101
 1091 2 5 31 5 48 vs.macros/-core-sym
-1108 2 -12 5 -8 26 vs.macros/-list3
+1108 2 5 23 5 54 vs.macros/-list3
 1566 2 4 13 6 101
 1568 2 6 31 6 41 vs.macros/-sym
 1584 2 6 23 6 100 vs.macros/-list3

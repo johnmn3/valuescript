@@ -3,7 +3,7 @@ vs-pos 1 relative
 352 2 -1 17 -1 113
 387 2 2 13 2 56 vs.analyzer/let*-bad-binding
 875 2 2 3 7 36
-877 2 3 9 3 19
+877 2 -1 5 -1 114
 1014 2 3 5 7 35
 1016 2 4 7 4 35 vs.analyzer/vs-let
 1249 2 3 5 7 35

@@ -63,9 +63,9 @@ vs-pos 1 relative
 2361 2 31 23 31 66
 2368 2 30 9 34 43 vs.analyzer/f6-direct-l3
 2370 2 32 58 32 97 vs.analyzer/f6-direct-core
-2387 2 32 44 32 100 vs.analyzer/f6-direct-l2
+2387 2 -35 40 -35 57 vs.analyzer/f6-direct-l2
 2407 2 32 23 34 42 vs.analyzer/f6-direct-l4
-2409 2 33 74 33 92
+2409 2 -52 46 -52 99
 2444 2 33 60 33 97 vs.analyzer/f6-direct-l3
 2466 2 33 37 33 103 vs.analyzer/f6-direct-engine
 2779 2 32 23 34 42 vs.analyzer/f6-direct-l4

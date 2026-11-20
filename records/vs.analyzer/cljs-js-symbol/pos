@@ -6,7 +6,7 @@ vs-pos 1 relative
 536 2 2 3 5 70
 537 2 4 16 4 30 vs.analyzer/cljs-dots
 1192 2 4 5 5 69
-1194 2 5 40 5 52
+1194 2 -3 18 -3 36
 1203 2 5 19 5 53 vs.analyzer/cljs-path-form
 1493 2 5 7 5 68
 1506 2 2 3 5 70

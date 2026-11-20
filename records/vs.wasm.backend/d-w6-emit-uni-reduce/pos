@@ -12,14 +12,14 @@ vs-pos 1 relative
 439 2 6 34 7 126
 451 2 6 13 7 127
 452 2 4 3 9 133
-454 2 -1 32 -1 47 vs.wasm.backend/cx-mb
-467 2 8 26 8 51
+454 2 -3 13 -3 20 vs.wasm.backend/cx-mb
+467 2 -6 18 -6 41
 474 2 8 14 9 121 vs.wasm.backend/call-fi
 476 2 9 15 9 120
 478 2 9 33 9 65
 487 2 9 15 9 120
 489 2 9 89 9 114
-498 2 9 70 9 119 vs.wasm.backend/d-host-operand
+498 2 -7 46 -7 134 vs.wasm.backend/d-host-operand
 517 2 9 15 9 120
 524 2 8 14 9 121 vs.wasm.backend/call-fi
 546 2 8 5 9 132

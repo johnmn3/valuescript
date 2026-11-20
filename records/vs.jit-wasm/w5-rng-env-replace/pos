@@ -2,7 +2,7 @@
 vs-pos 1 relative
 357 2 2 11 2 24 vs.jit-wasm/-vcount
 863 2 2 3 11 50
-865 2 3 12 3 32 vs.jit-wasm/w5-rng-lo-key
+865 2 -4 12 -4 38 vs.jit-wasm/w5-rng-lo-key
 902 2 2 3 11 50
 904 2 3 36 3 56 vs.jit-wasm/w5-rng-hi-key
 941 2 2 3 11 50
@@ -13,7 +13,7 @@ vs-pos 1 relative
 1474 2 4 13 10 22
 1495 2 5 19 5 26
 1528 2 5 15 10 21
-1530 2 -4 3 0 9 vs.jit-wasm/-vnth
+1530 2 6 25 6 38 vs.jit-wasm/-vnth
 2478 2 6 17 9 82
 2480 2 7 27 7 35
 2538 2 7 23 7 54 or

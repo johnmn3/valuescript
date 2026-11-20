@@ -36,7 +36,7 @@ vs-pos 1 relative
 1047 2 10 28 11 113 vs.analyzer/accumulator-4
 1049 2 10 85 10 106 vs.analyzer/cljs-core-sym
 1066 2 10 70 10 111 vs.analyzer/accumulator-3
-1104 2 -2 14 -2 33
+1104 2 10 59 10 112
 1111 2 10 28 11 113 vs.analyzer/accumulator-4
 1113 2 11 43 11 58
 1148 2 10 28 11 113 vs.analyzer/accumulator-4

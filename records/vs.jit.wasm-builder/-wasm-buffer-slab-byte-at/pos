@@ -1,6 +1,5 @@
 == fn
 vs-pos 1 relative
-323 2 -22 39 -22 79
 327 2 2 11 2 44 vs.jit.wasm-builder/-wasm-buffer-slab-chunk-at
 614 2 2 3 4 85
 616 2 3 11 3 27
@@ -11,5 +10,4 @@ vs-pos 1 relative
 837 2 4 5 4 84 vs.jit.wasm-builder/-wasm-buffer-word-byte
 839 2 4 70 4 83
 844 2 4 5 4 84 vs.jit.wasm-builder/-wasm-buffer-word-byte
-863 2 -22 39 -22 79
-869 0 0 0 0 0
+863 0 0 0 0 0

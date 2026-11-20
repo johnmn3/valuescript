@@ -12,9 +12,9 @@ vs-pos 1 relative
 470 2 3 14 5 70
 471 2 4 56 4 93
 482 2 3 14 5 70
-483 2 -5 28 -5 47 vs.jit-wasm/w5-op
+483 2 4 94 4 109 vs.jit-wasm/w5-op
 497 2 3 14 5 70
-498 2 -5 11 -5 67 vs.jit-wasm/w5-op
+498 2 5 18 5 33 vs.jit-wasm/w5-op
 512 2 3 14 5 70
 542 2 5 54 5 69 vs.jit-wasm/w5-op
 556 2 2 3 26 57 cond

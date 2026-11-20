@@ -5,6 +5,6 @@ vs-pos 1 relative
 709 2 3 9 3 17
 846 2 3 5 3 62
 853 2 3 38 3 58
-867 2 -6 7 -5 46 vs.jit-wasm/w7i-self-slot
+867 2 -1 11 -1 31 vs.jit-wasm/w7i-self-slot
 876 2 3 5 3 62
 877 0 0 0 0 0

@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-345 2 -2 8 -2 82 vs.jit-wasm/param-count
+345 2 2 11 2 29 vs.jit-wasm/param-count
 515 2 2 3 6 16
 517 2 3 5 6 15
 528 2 4 11 4 18

@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
-339 2 -2 13 -2 25 vs.core/prog-h-ws-collection?
+339 2 -8 7 -8 18 vs.core/prog-h-ws-collection?
 887 2 2 3 5 111
 889 2 3 27 3 36
-896 2 -18 34 -18 52 vs.core/prog-h-future?
+896 2 3 16 3 70
 914 2 3 5 4 81
 920 2 4 29 4 46
 1009 2 4 25 4 80

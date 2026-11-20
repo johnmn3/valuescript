@@ -1,6 +1,5 @@
 == fn
 vs-pos 1 relative
-376 2 -1 41 -1 58
 645 2 4 44 4 66 vs.core/prog-h-stream-cell
 667 2 4 23 4 105 vs.core/prog--swap-vals!--2
 669 2 4 67 4 104
@@ -26,7 +25,6 @@ vs-pos 1 relative
 == clo-7a632784362a17d9
 vs-pos 1 relative
 341 2 8 16 8 30
-363 2 11 39 11 55
+363 0 0 0 0 0
 584 2 11 13 11 71
-686 2 11 39 11 55
-688 0 0 0 0 0
+686 0 0 0 0 0

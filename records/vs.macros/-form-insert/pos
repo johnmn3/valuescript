@@ -1,14 +1,12 @@
 == fn
 vs-pos 1 relative
 349 2 2 62 2 102
-356 2 0 5 0 96 vs.macros/-acc-onto-range
+356 2 2 45 2 111 vs.macros/-acc-onto-range
 529 2 2 34 2 114 vs.macros/-acc-push
-542 2 -28 7 -28 76 and
-544 2 -17 13 -17 21
-553 2 -28 7 -28 76 and
-743 2 -26 5 -13 13
-753 2 -28 7 -28 76 and
+542 2 2 17 3 70 vs.macros/-acc-onto-range
+544 2 3 40 3 69
+553 2 2 17 3 70 vs.macros/-acc-onto-range
 755 2 2 3 3 71 vs.macros/-make-vector
-997 2 -17 13 -17 21
-1027 2 2 3 3 71 vs.macros/-make-vector
+1030 2 -26 9 -26 76 and
+1036 2 2 3 3 71 vs.macros/-make-vector
 1149 0 0 0 0 0

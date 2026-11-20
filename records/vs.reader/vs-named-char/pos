@@ -3,17 +3,11 @@ vs-pos 1 relative
 355 2 2 7 2 41
 446 2 2 3 4 11
 448 2 3 30 3 45
-457 2 -30 7 -30 52 vs.reader/vs-advance-n
-486 2 -9 17 -9 69
-494 2 -30 7 -30 52 vs.reader/vs-advance-n
-495 2 -31 7 -31 50 or
-500 2 -30 7 -30 52 vs.reader/vs-advance-n
-594 2 -31 7 -31 50 or
-598 2 -30 7 -30 52 vs.reader/vs-advance-n
-608 2 -5 7 -2 60
-614 2 -30 7 -30 52 vs.reader/vs-advance-n
-628 2 -2 41 -2 49
-635 2 -11 9 -6 19
-636 2 3 5 3 52
+457 2 3 9 3 46 vs.reader/vs-advance-n
+509 2 -4 13 -4 20
+516 2 3 9 3 46 vs.reader/vs-advance-n
+600 2 -5 7 -2 60
+608 2 3 9 3 46 vs.reader/vs-advance-n
+628 2 3 5 3 52
 640 2 2 3 4 11
 646 0 0 0 0 0

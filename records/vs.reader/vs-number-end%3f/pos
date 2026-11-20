@@ -2,46 +2,47 @@
 vs-pos 1 relative
 327 2 -16 29 -16 54
 340 2 2 3 3 81 or
+342 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 429 2 2 15 2 23
-442 2 2 3 3 81 or
+442 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 531 2 2 24 2 31
-544 2 2 3 3 81 or
+544 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 633 2 2 32 2 40
-646 2 2 3 3 81 or
+646 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 735 2 2 41 2 49
-748 2 2 3 3 81 or
+748 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 837 2 2 50 2 58
-850 2 2 3 3 81 or
+850 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 939 2 2 59 2 67
-952 2 2 3 3 81 or
+952 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 954 2 -17 17 -13 73
-1036 2 2 3 3 81 or
+1036 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 1041 2 2 68 2 76
-1055 2 2 3 3 81 or
+1055 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 1144 2 2 77 2 86
-1158 2 2 3 3 81 or
+1158 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 1247 2 2 87 2 95
-1260 2 2 3 3 81 or
+1260 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 1349 2 2 96 2 104
-1362 2 2 3 3 81 or
+1362 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 1451 2 3 7 3 15
-1464 2 2 3 3 81 or
+1464 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 1553 2 3 16 3 24
-1567 2 2 3 3 81 or
+1567 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 1656 2 3 25 3 34
-1670 2 2 3 3 81 or
+1670 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 1672 2 -58 19 -58 45
-1754 2 2 3 3 81 or
+1754 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 1759 2 3 35 3 43
-1773 2 2 3 3 81 or
+1773 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 1862 2 3 44 3 52
-1876 2 2 3 3 81 or
+1876 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 1878 2 -68 26 -68 62
-1960 2 2 3 3 81 or
+1960 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 1965 2 3 53 3 61
-1979 2 2 3 3 81 or
+1979 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 2068 2 3 62 3 71
-2082 2 2 3 3 81 or
+2082 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 2171 2 3 72 3 80
-2185 2 2 3 3 81 or
+2185 2 -17 21 -17 46 vs.reader/vs-octal-digits?
 2203 0 0 0 0 0

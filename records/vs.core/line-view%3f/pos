@@ -1,6 +1,8 @@
 == fn
 vs-pos 1 relative
 341 2 2 7 2 25 vs.core/prog-h-struct?
+614 2 -8 9 -8 73
+704 2 2 7 2 25 vs.core/prog-h-struct?
 788 2 2 3 5 11
 790 2 3 13 3 43
 802 2 3 5 4 58

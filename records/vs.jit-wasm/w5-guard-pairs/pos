@@ -1,52 +1,50 @@
 == fn
 vs-pos 1 relative
 351 2 2 7 2 24 vs.jit-wasm/w5-guarded?
-502 2 -6 35 -6 43
-739 2 2 7 2 24 vs.jit-wasm/w5-guarded?
+367 2 -7 25 -7 33
+401 2 2 7 2 24 vs.jit-wasm/w5-guarded?
+589 2 -6 20 -6 34 vs.jit-wasm/w5-rung-why?
+605 2 -12 31 -12 41
+639 2 -6 20 -6 34 vs.jit-wasm/w5-rung-why?
+680 2 2 7 2 24 vs.jit-wasm/w5-guarded?
 819 2 2 3 10 11
 821 2 3 13 3 29 vs.jit-wasm/w5-guard-k
 912 2 3 5 9 15
 914 2 4 32 4 44 vs.jit-wasm/ir-body
 928 2 4 45 4 62 vs.jit-wasm/w5-guard-on
 946 2 4 63 4 72 vs.jit-wasm/-vempty
-1349 2 -12 16 -12 30 vs.jit-wasm/w5-rung-why?
-1430 2 4 63 4 72 vs.jit-wasm/-vempty
 1433 2 4 14 4 73
 1440 2 3 5 9 15
 1442 2 5 14 5 26 vs.jit-wasm/-vcount
-1681 2 -10 14 -10 24
-1685 2 5 14 5 26 vs.jit-wasm/-vcount
-1686 2 -10 25 -10 36
-1779 2 5 14 5 26 vs.jit-wasm/-vcount
+1863 2 -5 35 -5 52 vs.jit-wasm/w5-why-frame
+1867 2 -17 9 -17 17
+1935 2 5 14 5 26 vs.jit-wasm/-vcount
 1948 2 3 5 9 15
 1950 2 6 7 9 14
-1978 2 -12 54 -12 73
-2011 2 -3 16 -3 24
-2013 2 -5 57 -5 66
-2025 2 8 51 8 63 vs.jit-wasm/-vnth
-2446 2 -12 11 -12 74 and
-2680 2 -6 9 -5 127 when
-2752 2 -12 11 -12 74 and
-2818 2 -6 15 -6 44 and
-2827 2 -12 11 -12 74 and
-2913 2 8 51 8 63 vs.jit-wasm/-vnth
+1978 2 7 13 7 21
+2011 2 7 9 9 13
+2013 2 8 18 8 25
+2025 2 -90 49 -90 84 vs.jit-wasm/w5-guard-bit
+2816 2 -6 15 -6 44 and
+2818 2 -11 7 -11 60 vs.jit-wasm/w5-why-line
+2827 2 -6 15 -6 44 and
+2834 2 -90 49 -90 84 vs.jit-wasm/w5-guard-bit
 2973 2 8 44 8 66 vs.jit-wasm/-vnth
-3396 2 -10 9 -10 37 and
-3403 2 -13 41 -13 62 vs.jit-wasm/w5-guard-sparams
-3407 2 -10 9 -10 37 and
-3408 2 -10 5 -1 21
-3412 2 -48 23 -48 55
-3484 2 -10 5 -1 21
-3493 2 -10 9 -10 37 and
-3574 2 -8 7 -1 20
-3818 2 8 44 8 66 vs.jit-wasm/-vnth
+3403 2 -10 9 -10 37 and
+3407 2 8 44 8 66 vs.jit-wasm/-vnth
+3412 2 -13 14 -13 34 vs.jit-wasm/w5-guard-params
+3484 2 8 44 8 66 vs.jit-wasm/-vnth
+3584 2 -13 3 -1 22
+3815 2 8 44 8 66 vs.jit-wasm/-vnth
 3833 2 8 41 8 69
 3866 2 8 36 8 93
-3913 2 -5 57 -5 66 vs.jit-wasm/-vnth
+3913 2 8 77 8 89 vs.jit-wasm/-vnth
 4861 2 8 70 8 92 vs.jit-wasm/-vnth
+5284 2 -58 97 -58 114 vs.jit-wasm/ir-local-slot
+5462 2 8 70 8 92 vs.jit-wasm/-vnth
 5721 2 8 36 8 93
 5728 2 8 26 8 94 vs.jit-wasm/-vconj
-6669 2 -3 16 -3 24
+6669 2 7 9 9 13
 6703 2 6 7 9 14
 6704 2 2 3 10 11
 6708 0 0 0 0 0

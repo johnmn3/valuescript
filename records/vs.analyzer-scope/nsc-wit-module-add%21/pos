@@ -7,6 +7,8 @@ vs-pos 1 relative
 566 2 3 32 4 118 vs.analyzer-scope/-list-append-off
 568 2 4 63 4 99 vs.analyzer-scope/-nsmod-head!
 961 2 4 50 4 117 vs.analyzer-scope/-nsmod-tail
+963 2 -2 90 -2 102 vs.analyzer-scope/-nsmod-new
+1067 2 4 50 4 117 vs.analyzer-scope/-nsmod-tail
 1758 2 3 32 4 118 vs.analyzer-scope/-list-append-off
 2637 2 3 5 4 119
 2660 2 2 3 5 9

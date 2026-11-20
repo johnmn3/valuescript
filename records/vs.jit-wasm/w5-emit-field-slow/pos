@@ -3,18 +3,20 @@ vs-pos 1 relative
 343 2 2 3 2 39
 354 0 0 0 0 0
 355 2 3 3 6 24
-366 2 -3 82 -3 99 vs.jit-wasm/call-arg
-368 2 -3 32 -3 49 vs.jit-wasm/ir-call-argc
-538 2 -3 82 -3 99 vs.jit-wasm/call-arg
+366 2 4 11 4 36
+368 2 4 16 4 35 vs.jit-wasm/ir-call-argc
+538 2 4 11 4 36
 569 2 4 5 6 23 when
 571 2 5 7 5 63
-573 2 -3 19 -3 50
+573 2 -3 63 -3 100 vs.jit-wasm/w5-field-code-ok?
 631 2 5 7 5 63
 633 2 5 50 5 62
 640 2 5 7 5 63
 647 2 4 5 6 23 when
 648 2 6 14 6 21
 660 2 4 5 6 23 when
+672 2 -6 32 -6 49 vs.jit-wasm/call-arg
+680 2 4 5 6 23 when
 681 2 3 3 6 24
 682 0 0 0 0 0
 683 2 7 3 7 88

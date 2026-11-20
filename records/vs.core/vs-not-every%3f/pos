@@ -1,5 +1,9 @@
 == fn
 vs-pos 1 relative
-369 2 -3 11 -3 44
+369 2 2 8 2 29 vs.core/vs-every?
+553 2 -5 9 -5 25
+562 2 2 8 2 29 vs.core/vs-every?
+751 2 -27 20 -27 33
+905 2 2 8 2 29 vs.core/vs-every?
 928 2 2 3 2 30
 1009 0 0 0 0 0

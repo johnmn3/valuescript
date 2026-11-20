@@ -4,7 +4,7 @@ vs-pos 1 relative
 744 2 2 7 2 72 and
 830 2 2 42 2 71 vs.jit-wasm/w5-rng-within?
 1221 2 2 7 2 72 and
-1305 2 2 3 5 9
+1305 2 0 7 0 29 or
 1307 2 3 17 3 26
 1320 2 3 14 3 37
 1350 2 3 27 3 36
@@ -35,5 +35,5 @@ vs-pos 1 relative
 1723 2 4 100 4 118 vs.jit-wasm/w5-rng-max
 1736 2 4 69 4 119 vs.jit-wasm/w5-rng-max
 1751 2 4 7 4 120 vs.jit-wasm/w5-rng-mk
-2458 2 2 3 5 9
+2458 2 0 7 0 29 or
 2464 0 0 0 0 0

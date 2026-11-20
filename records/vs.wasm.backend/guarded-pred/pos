@@ -5,11 +5,9 @@ vs-pos 1 relative
 356 2 5 55 5 133
 371 2 5 86 5 125
 378 2 5 114 5 124 vs.wasm.backend/slab-end
-580 2 -51 29 -51 41
-691 2 5 114 5 124 vs.wasm.backend/slab-end
 823 2 5 86 5 125
 830 2 5 55 5 133
-843 2 -121 46 -121 72 and
+843 2 5 41 5 134
 850 2 5 12 5 135 vs.wasm.backend/call-fi
 872 2 5 3 5 146
 891 0 0 0 0 0

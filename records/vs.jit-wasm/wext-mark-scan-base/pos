@@ -1,6 +1,8 @@
 == fn
 vs-pos 1 relative
 341 2 2 15 2 31 vs.jit-wasm/param-count
+357 2 -14 15 -14 42 vs.jit-wasm/-vconj
+494 2 2 15 2 31 vs.jit-wasm/param-count
 511 2 2 3 6 50
 513 2 3 15 3 61
 517 2 3 38 3 60
@@ -11,12 +13,11 @@ vs-pos 1 relative
 550 2 5 5 5 44
 552 2 5 24 5 43
 582 2 5 29 5 42 vs.jit-wasm/-vcount
-1003 2 -6 64 -6 110
-1075 2 5 29 5 42 vs.jit-wasm/-vcount
+826 2 -7 3 -5 8
+898 2 5 29 5 42 vs.jit-wasm/-vcount
 1088 2 5 24 5 43
 1119 2 5 5 5 44
-1173 2 -3 45 -3 80 vs.jit-wasm/w5-sc-env
-1180 2 2 3 6 50
+1173 2 2 3 6 50
 1181 2 6 5 6 49
 1183 2 6 26 6 48
 1192 2 6 5 6 49

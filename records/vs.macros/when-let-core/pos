@@ -24,8 +24,6 @@ vs-pos 1 relative
 2346 2 7 23 7 92
 2355 2 7 11 7 93 vs.macros/-make-list
 2749 2 6 9 7 94 vs.macros/-list3
-2997 2 -8 3 -6 55 vs.macros/-list3
-3000 2 6 9 7 94 vs.macros/-list3
 3179 2 5 7 7 95 vs.macros/-list3
 3609 2 2 3 7 97
 3610 0 0 0 0 0

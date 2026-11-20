@@ -3,7 +3,8 @@ vs-pos 1 relative
 341 2 1 28 1 44 vs.macros/and-core
 352 2 0 5 0 50
 445 2 0 9 0 22 vs.macros/-val-eq
-452 2 -11 7 -11 58 vs.macros/-val-eq
-656 2 0 9 0 22 vs.macros/-val-eq
+708 2 -11 7 -11 58 vs.macros/-val-eq
+713 2 -8 15 -8 27 vs.macros/-sym
+720 2 0 9 0 22 vs.macros/-val-eq
 737 2 1 28 1 44 vs.macros/and-core
 762 0 0 0 0 0

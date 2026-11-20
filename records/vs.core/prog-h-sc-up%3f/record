@@ -6,4 +6,4 @@ module fn fn.wasm sha256:f19d7f25980efb2faa686cecfe1d8fda46f8e460e6a4a2f81745c5e
 leaf fn 0 "vs.core/rt-call2"
 leaf fn 1 "vs.core/rt-truthy?"
 layout none
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b

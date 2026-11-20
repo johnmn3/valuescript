@@ -22,7 +22,7 @@ vs-pos 1 relative
 1363 2 14 22 14 45 vs.jit.wasm-builder/wasm-buffer-length
 1435 2 14 7 20 16
 1542 2 16 29 16 52 vs.jit.wasm-builder/wasm-buffer-length
-1614 2 18 23 18 92 when
+1614 2 16 9 20 15
 1957 2 18 11 18 93
 1968 2 18 29 18 36
 2001 2 18 23 18 92 when
@@ -32,11 +32,11 @@ vs-pos 1 relative
 2410 2 18 83 18 90
 2422 2 18 23 18 92 when
 2443 2 18 11 18 93
-2444 2 18 23 18 92 when
+2444 2 16 9 20 15
 2445 2 19 11 19 78
 2451 2 19 39 19 62 vs.jit.wasm-builder/wasm-buffer-length
 2523 2 19 36 19 77
 2528 2 19 11 19 78
-2582 2 18 23 18 92 when
+2582 2 16 9 20 15
 2588 2 7 5 20 17
 2589 0 0 0 0 0

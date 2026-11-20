@@ -3,38 +3,56 @@ vs-pos 1 relative
 429 2 2 12 4 51
 433 2 2 38 2 45 vs.macros/-acc0
 440 2 2 24 2 46 vs.macros/-make-vector
+464 2 -29 35 -29 71
+540 2 2 24 2 46 vs.macros/-make-vector
+570 2 -31 41 -31 52
+577 2 2 24 2 46 vs.macros/-make-vector
+611 2 -29 47 -29 58
+638 2 2 24 2 46 vs.macros/-make-vector
+664 2 -26 31 -26 58 vs.macros/-acc-push
+849 2 2 24 2 46 vs.macros/-make-vector
 860 2 2 61 2 68 vs.macros/-acc0
 867 2 2 47 2 69 vs.macros/-make-vector
-1287 2 3 36 3 43 vs.macros/-acc0
+1138 2 -49 28 -42 52
+1146 2 2 47 2 69 vs.macros/-make-vector
+1287 2 -49 32 -49 39
 1294 2 3 22 3 44 vs.macros/-make-vector
 1714 2 3 59 3 66 vs.macros/-acc0
-1721 2 3 45 3 67 vs.macros/-make-vector
+1721 2 -6 52 -6 71 vs.macros/-make-vector
 2141 2 4 36 4 43 vs.macros/-acc0
 2148 2 4 22 4 44 vs.macros/-make-vector
+2352 2 -42 30 -42 51 vs.macros/-vec3
+2557 2 4 22 4 44 vs.macros/-make-vector
 2568 2 2 12 4 51
 2579 2 2 3 9 27
 2581 2 5 11 8 33
 2583 2 5 84 5 91 vs.macros/-acc0
 2590 2 5 70 5 92 vs.macros/-make-vector
+2840 2 -39 26 -39 42
+2845 2 5 70 5 92 vs.macros/-make-vector
 3010 2 5 39 5 93 vs.macros/-vec4
 3475 2 6 108 6 115 vs.macros/-acc0
 3482 2 6 94 6 116 vs.macros/-make-vector
-3902 2 -10 59 -10 66 vs.macros/-vec1
-4340 2 -8 11 -8 122 vs.macros/-acc0
-4347 2 -8 86 -8 108 vs.macros/-make-vector
+3711 2 -31 30 -31 79
+3715 2 6 94 6 116 vs.macros/-make-vector
+3825 2 -40 54 -40 70
+3829 2 6 94 6 116 vs.macros/-make-vector
+3902 2 -10 45 -10 67 vs.macros/-vec1
+4340 2 6 132 6 139 vs.macros/-acc0
+4347 2 6 118 6 140 vs.macros/-make-vector
 4767 2 6 75 6 141
 4774 2 6 156 6 163 vs.macros/-acc0
 4781 2 6 142 6 164 vs.macros/-make-vector
-4783 2 -240 14 -240 26
-4792 2 6 142 6 164 vs.macros/-make-vector
-4988 2 -81 26 -81 46
-4995 2 6 142 6 164 vs.macros/-make-vector
-5221 2 6 63 6 165
+5221 2 -23 48 -23 64 vs.macros/-acc0
 5228 2 6 51 6 168
 5239 2 6 39 6 172
 5250 2 5 27 6 173
-5257 2 -6 41 -5 66 vs.macros/-acc0
-5264 2 7 22 7 44 vs.macros/-make-vector
+5257 2 7 36 7 43 vs.macros/-acc0
+5264 2 -11 61 -11 68 vs.macros/-make-vector
+5474 2 -40 24 -40 53 vs.macros/-make-list
+5535 2 -40 36 -40 52
+5548 2 -40 24 -40 53 vs.macros/-make-list
+5698 2 -11 61 -11 68 vs.macros/-make-vector
 5710 2 5 11 8 33
 5727 2 2 3 9 27
 5729 2 9 12 9 23

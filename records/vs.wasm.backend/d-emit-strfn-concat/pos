@@ -1,37 +1,24 @@
 == fn
 vs-pos 1 relative
-352 2 -7 37 -7 102
+352 2 5 29 5 39 vs.wasm.backend/cx-mb
 365 2 5 18 5 40
-372 2 -51 25 -51 48
-374 2 5 15 5 43
-406 2 -23 45 -23 73 vs.wasm.backend/call-fi
+372 2 5 15 5 43
+406 2 5 3 8 64 vs.wasm.backend/call-fi
 408 2 6 45 6 65
-410 2 -13 15 -13 36
-420 2 6 45 6 65
-508 2 -69 77 -69 93 vs.wasm.backend/d-host-operand
-516 2 -31 96 -31 136 vs.wasm.backend/d-emit-idx
-520 2 -69 77 -69 93 vs.wasm.backend/d-host-operand
-527 2 -4 41 -4 146 vs.wasm.backend/call-fi
+508 2 6 26 6 70 vs.wasm.backend/d-host-operand
+527 2 6 75 6 91
 529 2 6 80 6 90
-563 2 -4 41 -4 146 vs.wasm.backend/call-fi
-586 2 -4 113 -4 129
-595 2 -4 41 -4 146 vs.wasm.backend/call-fi
-605 2 -6 53 -6 74
-609 2 -4 41 -4 146 vs.wasm.backend/call-fi
-697 2 6 71 8 62
-699 2 -6 14 -6 24
+563 2 6 75 6 91
+697 2 -24 43 -24 70
+699 2 -25 92 -25 108
 725 2 7 52 7 59
-755 2 -6 78 -6 117
-758 2 7 52 7 59
-759 2 -6 14 -6 24
-768 2 -69 9 -69 115 and
-787 2 6 71 8 62
+759 2 -25 92 -25 108
+768 2 7 15 7 65 vs.wasm.backend/d-host-operand
+787 2 -24 43 -24 70
 788 2 8 15 8 61
-794 2 8 48 8 55
+794 2 -9 38 -9 58
 828 2 8 15 8 61
-884 2 6 71 8 62
-885 2 -6 49 -6 77
-892 2 -23 45 -23 73 vs.wasm.backend/call-fi
-894 2 -25 92 -25 108
-952 2 -23 45 -23 73 vs.wasm.backend/call-fi
+884 2 -24 43 -24 70
+885 2 6 12 8 63
+892 2 5 3 8 64 vs.wasm.backend/call-fi
 961 0 0 0 0 0

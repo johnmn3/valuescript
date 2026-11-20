@@ -4,8 +4,12 @@ vs-pos 1 relative
 430 2 2 3 10 69
 432 2 3 22 3 33
 441 2 3 5 3 41 vs.core/prog-h-fmt-text
+514 2 -66 26 -66 33
+519 2 3 5 3 41 vs.core/prog-h-fmt-text
 804 2 2 3 10 69
 805 2 4 9 4 21 vs.core/num-int?
+835 2 -66 47 -66 54
+837 2 4 9 4 21 vs.core/num-int?
 905 2 4 5 10 68
 907 2 5 15 5 23
 941 2 5 11 5 90
@@ -21,6 +25,8 @@ vs-pos 1 relative
 1135 2 6 35 6 54
 1144 2 6 26 6 55
 1151 2 6 9 6 63 vs.core/prog-h-fmt-text
+1160 2 -61 86 -61 96
+1180 2 6 9 6 63 vs.core/prog-h-fmt-text
 1514 2 5 7 9 42
 1515 2 8 42 8 93
 1520 2 8 69 8 92
@@ -30,8 +36,12 @@ vs-pos 1 relative
 1583 2 5 7 9 42
 1591 2 4 5 10 68
 1592 2 10 34 10 57 vs.core/prog-h-fmt-has?
+1760 2 -71 51 -71 61
+1772 2 10 34 10 57 vs.core/prog-h-fmt-has?
 1789 2 10 30 10 64
 1799 2 10 7 10 67 vs.core/prog-h-fmt-conversion
+1857 2 -79 25 -79 46 vs.core/prog-h-fmt-has?
+1874 2 10 7 10 67 vs.core/prog-h-fmt-conversion
 1958 2 4 5 10 68
 1959 2 2 3 10 69
 1960 0 0 0 0 0

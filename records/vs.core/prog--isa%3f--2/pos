@@ -1,10 +1,7 @@
 == fn
 vs-pos 1 relative
-323 2 -9 13 -9 74
-325 0 0 0 0 0
 327 2 1 49 1 69 vs.core/prog-h-hier-global
-490 2 -13 41 -13 117
-497 2 1 49 1 69 vs.core/prog-h-hier-global
+450 2 -6 15 -3 25
+457 2 1 49 1 69 vs.core/prog-h-hier-global
 529 2 1 36 1 83
-540 2 -11 11 -11 55 vs.core/prog-h-hier-has?
-544 0 0 0 0 0
+540 0 0 0 0 0

@@ -22,12 +22,12 @@ vs-pos 1 relative
 1854 2 5 7 9 55
 1855 2 7 33 7 53 vs.analyzer/wit-token
 1952 2 7 17 7 54 vs.analyzer/wit-token-text
-1989 2 -3 52 -3 100 vs.analyzer/accumulator-3
-1991 2 -7 11 -1 88
+1989 2 7 9 9 54
+1991 2 8 36 8 73
 2013 2 8 20 8 86 vs.analyzer/wit-match
-2692 2 -3 52 -3 100 vs.analyzer/accumulator-3
+2692 2 7 9 9 54
 2696 2 9 23 9 52
-2707 2 -3 52 -3 100 vs.analyzer/accumulator-3
+2707 2 7 9 9 54
 2738 2 5 7 9 55
 2739 2 -14 14 -14 51 vs.analyzer/wit-token-text
 2740 0 0 0 0 0

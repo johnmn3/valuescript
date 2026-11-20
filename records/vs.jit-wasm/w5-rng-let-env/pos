@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-345 2 2 12 2 25 vs.jit-wasm/nbinds
-582 2 2 3 6 13
+345 2 0 77 0 86 vs.jit-wasm/nbinds
+582 2 0 102 0 111
 584 2 3 5 6 12
 612 2 4 11 4 19
 618 2 4 7 6 11

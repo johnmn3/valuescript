@@ -1,20 +1,20 @@
 == fn
 vs-pos 1 relative
 365 2 2 7 2 42
-454 2 2 3 12 30
+454 2 -7 65 -7 83 vs.macros/-val-eq
 456 2 3 13 3 30 vs.macros/-core-sym
 473 2 3 5 3 38 vs.macros/-list3
 475 2 -8 8 -5 86
 509 2 3 5 3 38 vs.macros/-list3
-903 2 2 3 12 30
+903 2 -7 65 -7 83 vs.macros/-val-eq
 904 2 4 9 4 30
 1035 2 4 5 12 29
 1037 2 5 7 5 22 vs.macros/-list2
 1456 2 4 5 12 29
 1457 2 6 15 6 38
-1490 2 -43 23 -43 31 vs.macros/-val-eq
-1579 2 -7 65 -7 83 vs.macros/-nil-or-bool?
-1838 2 -43 23 -43 31 vs.macros/-val-eq
+1490 2 6 11 6 60 or
+1579 2 -7 37 -7 64 vs.macros/-nil-or-bool?
+1838 2 6 11 6 60 or
 1919 2 6 7 12 28
 1921 2 7 17 7 34 vs.macros/-core-sym
 1938 2 7 9 7 42 vs.macros/-list3
@@ -32,12 +32,12 @@ vs-pos 1 relative
 2749 2 11 37 11 61 vs.macros/-vec2
 3170 2 11 62 11 78 vs.macros/form-tail
 3183 2 11 25 11 79
-3190 2 -7 37 -7 64 vs.macros/-make-list
+3190 2 11 13 11 80 vs.macros/-make-list
 3584 2 9 11 11 81
 3585 2 8 9 12 27
 3586 2 12 11 12 26 vs.macros/-list2
 4005 2 8 9 12 27
 4006 2 6 7 12 28
 4007 2 4 5 12 29
-4008 2 2 3 12 30
+4008 2 -7 65 -7 83 vs.macros/-val-eq
 4009 0 0 0 0 0

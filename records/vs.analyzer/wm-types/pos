@@ -11,7 +11,7 @@ vs-pos 1 relative
 563 2 6 15 6 30
 576 2 6 7 14 19
 578 2 7 9 14 18
-583 2 -9 46 -9 62 vs.analyzer/wm-first
+583 2 -2 57 -2 96 vs.analyzer/wm-first
 1905 2 7 9 14 18
 1907 2 7 44 7 62
 1914 2 7 9 14 18
@@ -24,14 +24,22 @@ vs-pos 1 relative
 2349 2 10 22 10 70 vs.analyzer/wm-valtypes
 2351 2 10 54 10 69
 2386 2 10 22 10 70 vs.analyzer/wm-valtypes
+2556 2 -129 42 -129 76
+2561 2 10 22 10 70 vs.analyzer/wm-valtypes
 3212 2 9 13 13 119
 3214 2 11 33 11 48
 3249 2 11 22 11 49 vs.analyzer/wm-leb
+3509 2 -129 77 -129 132
+3568 2 11 22 11 49 vs.analyzer/wm-leb
 3645 2 9 13 13 119
 3647 2 12 38 12 53
 3682 2 12 22 12 70 vs.analyzer/wm-valtypes
 3684 2 12 54 12 69
 3719 2 12 22 12 70 vs.analyzer/wm-valtypes
+3895 2 -18 9 -13 28
+3900 2 12 22 12 70 vs.analyzer/wm-valtypes
+4171 2 -129 37 -129 133 and
+4189 2 12 22 12 70 vs.analyzer/wm-valtypes
 4545 2 9 13 13 119
 4547 2 13 22 13 29
 4553 2 13 30 13 45

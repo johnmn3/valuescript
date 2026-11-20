@@ -1,11 +1,15 @@
 == fn
 vs-pos 1 relative
-327 2 1 38 1 63 vs.jit-wasm/-acc-data-new
-368 2 -1 5 -1 39
-370 2 1 38 1 63 vs.jit-wasm/-acc-data-new
-446 2 -7 20 -7 63
-597 2 1 38 1 63 vs.jit-wasm/-acc-data-new
-600 2 1 21 1 66 vs.jit-wasm/-acc-handle-new
-633 2 -7 3 0 8
-640 2 1 21 1 66 vs.jit-wasm/-acc-handle-new
+327 2 -155 25 -155 71
+341 2 1 38 1 63 vs.jit-wasm/-acc-data-new
+364 2 -144 74 -144 81
+446 2 -144 82 -144 90
+543 2 -155 41 -155 58 vs.jit-wasm/call-arg
+555 2 -144 82 -144 90
+577 2 -7 20 -7 63
+583 2 -144 82 -144 90
+600 2 -4 48 -4 55
+602 2 -7 16 -5 49 or
+614 2 -4 34 -4 56 vs.jit-wasm/-acc-cap-for
+618 2 -7 16 -5 49 or
 814 0 0 0 0 0

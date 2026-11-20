@@ -1,23 +1,26 @@
 == fn
 vs-pos 1 relative
 341 2 2 7 2 16 vs.jit-wasm/w5-f3r?
-376 2 -4 68 -4 83
-384 2 2 7 2 16 vs.jit-wasm/w5-f3r?
-385 2 -4 36 -4 84 and
-391 2 2 7 2 16 vs.jit-wasm/w5-f3r?
+362 2 -3 52 -3 71 vs.jit-wasm/param-slot
+392 2 -4 68 -4 83
+395 2 -3 52 -3 71 vs.jit-wasm/param-slot
+396 2 2 7 2 16 vs.jit-wasm/w5-f3r?
+599 2 -4 71 -4 80
+601 2 2 7 2 16 vs.jit-wasm/w5-f3r?
 679 2 2 3 11 11
-681 2 3 14 3 31 vs.jit-wasm/w5-rung-op
-850 2 3 5 10 22
+681 2 -4 36 -4 84 and
+731 2 3 14 3 31 vs.jit-wasm/w5-rung-op
+850 2 9 25 9 47 or
 852 2 3 37 3 56 vs.jit-wasm/ir-call-argc
-1022 2 3 5 10 22
-1024 2 5 14 5 24
+1022 2 9 25 9 47 or
+1024 2 -11 15 -11 44 vs.jit-wasm/w5-rng-door-annotation
 1037 2 5 9 5 48 and
 1123 2 5 29 5 37
 1136 2 5 25 5 47 or
 1225 2 5 38 5 46
 1238 2 5 25 5 47 or
 1239 2 5 9 5 48 and
-1323 2 9 9 9 48 and
+1323 2 4 7 10 21 cond
 1325 2 6 42 6 59 vs.jit-wasm/call-arg
 1382 2 6 30 6 64
 1391 2 6 14 6 78 vs.jit-wasm/w5-rng-within?
@@ -25,23 +28,15 @@ vs-pos 1 relative
 1870 2 6 107 6 124 vs.jit-wasm/call-arg
 1927 2 6 95 6 129
 1936 2 6 79 6 143 vs.jit-wasm/w5-rng-within?
-2077 2 -4 56 -4 67
-2081 2 6 79 6 143 vs.jit-wasm/w5-rng-within?
-2110 2 -3 52 -3 71 vs.jit-wasm/param-slot
-2142 2 6 79 6 143 vs.jit-wasm/w5-rng-within?
-2261 2 -4 71 -4 80
-2312 2 -3 34 -3 74
-2316 2 -4 71 -4 80
-2317 2 6 79 6 143 vs.jit-wasm/w5-rng-within?
+2021 2 -4 36 -4 84 and
+2072 2 6 79 6 143 vs.jit-wasm/w5-rng-within?
 2329 2 6 9 6 144 and
-2333 2 9 9 9 48 and
+2333 2 4 7 10 21 cond
 2334 2 7 14 7 24
 2347 2 7 9 7 34 and
-2349 2 6 9 6 144 and
 2433 2 7 25 7 33
-2446 2 6 9 6 144 and
-2450 2 7 9 7 34 and
-2530 2 9 9 9 48 and
+2446 2 7 9 7 34 and
+2530 2 4 7 10 21 cond
 2532 2 8 42 8 59 vs.jit-wasm/call-arg
 2589 2 8 30 8 64
 2598 2 8 14 8 76 vs.jit-wasm/w5-rng-within?
@@ -50,21 +45,20 @@ vs-pos 1 relative
 3134 2 8 93 8 127
 3143 2 8 77 8 139 vs.jit-wasm/w5-rng-within?
 3536 2 8 9 8 140 and
-3540 2 9 9 9 48 and
+3540 2 4 7 10 21 cond
 3541 2 9 14 9 24
 3554 2 9 9 9 48 and
-3556 2 8 9 8 140 and
+3609 2 -4 56 -4 67
+3621 2 9 9 9 48 and
 3640 2 9 29 9 37
 3653 2 9 25 9 47 or
-3655 2 -4 36 -4 84 and
-3737 2 9 25 9 47 or
 3742 2 9 38 9 46
 3755 2 9 25 9 47 or
-3756 2 8 9 8 140 and
-3760 2 9 9 9 48 and
+3756 2 9 9 9 48 and
+3840 2 4 7 10 21 cond
 3842 2 9 77 9 94 vs.jit-wasm/call-arg
 3899 2 9 65 9 99
 3908 2 9 49 9 113 vs.jit-wasm/w5-rng-within?
-4301 2 9 9 9 48 and
+4301 2 4 7 10 21 cond
 4309 2 2 3 11 11
 4315 0 0 0 0 0

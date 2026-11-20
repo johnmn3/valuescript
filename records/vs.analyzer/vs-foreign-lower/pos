@@ -7,8 +7,6 @@ vs-pos 1 relative
 483 2 4 5 4 21
 599 2 2 3 6 13 cond
 601 2 4 35 4 68 vs.analyzer/vs-foreign-lower-items
-738 2 -10 21 -10 35
-819 2 4 35 4 68 vs.analyzer/vs-foreign-lower-items
 870 2 4 22 4 69
 877 2 2 3 6 13 cond
 878 2 5 5 5 18

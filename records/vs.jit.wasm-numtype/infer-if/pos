@@ -3,7 +3,7 @@ vs-pos 1 relative
 327 2 2 22 2 36 vs.jit.wasm-numtype/if-then
 340 2 2 10 2 41 vs.jit.wasm-numtype/infer-type
 916 2 2 3 3 42 vs.jit.wasm-numtype/join2
-918 2 -7 7 -7 25 vs.jit.wasm-numtype/if-else
+918 2 -6 7 -6 18 vs.jit.wasm-numtype/if-else
 931 2 3 10 3 41 vs.jit.wasm-numtype/infer-type
 1507 2 2 3 3 42 vs.jit.wasm-numtype/join2
 1818 0 0 0 0 0

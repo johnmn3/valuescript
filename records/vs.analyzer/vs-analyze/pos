@@ -17,13 +17,13 @@ vs-pos 1 relative
 802 2 4 5 31 34 cond
 804 2 9 48 9 86
 819 2 4 5 31 34 cond
-904 2 -10 35 -10 69 vs.analyzer/vs-with-loc
+904 2 16 11 16 37 vs.analyzer/vs-with-loc
 1514 2 4 5 31 34 cond
-1515 2 17 7 17 28
+1515 2 -8 5 -8 34
 1646 2 4 5 31 34 cond
 1648 2 18 18 18 56
 1663 2 18 9 21 39
-1665 2 -22 26 -22 41
+1665 2 -22 17 -22 25 vs.analyzer/f5-on?
 1747 2 19 11 21 38
 1749 2 20 13 20 38 vs.analyzer/vs-with-loc
 2359 2 19 11 21 38
@@ -45,6 +45,8 @@ vs-pos 1 relative
 3599 2 25 9 25 89 vs.analyzer/vs-with-loc
 4207 2 4 5 31 34 cond
 4208 2 26 7 26 23
+4210 2 -106 21 -104 27
+4212 2 26 7 26 23
 4324 2 4 5 31 34 cond
 4326 2 27 22 27 57 vs.analyzer/vs-analyze-map
 4676 2 27 9 27 86 vs.analyzer/vs-with-loc

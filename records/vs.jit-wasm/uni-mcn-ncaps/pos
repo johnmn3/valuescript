@@ -6,7 +6,9 @@ vs-pos 1 relative
 489 2 2 30 2 71
 496 2 2 54 2 69 vs.jit-wasm/w7i-mc-caps
 1354 2 2 45 2 70 vs.jit-wasm/-vcount
+1356 2 -7 24 -7 43 vs.jit-wasm/w7i-rd-pre-self
 1595 2 0 46 0 64 vs.jit-wasm/w7i-mc-elempos
-1599 2 2 45 2 70 vs.jit-wasm/-vcount
+1599 2 -7 24 -7 43 vs.jit-wasm/w7i-rd-pre-self
+1775 2 2 45 2 70 vs.jit-wasm/-vcount
 1862 2 2 30 2 71
 1863 0 0 0 0 0

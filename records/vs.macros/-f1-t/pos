@@ -1,5 +1,7 @@
 == fn
 vs-pos 1 relative
-341 2 -56 9 -55 66 vs.macros/-make-list
-357 2 -48 9 -48 22 vs.macros/-val-eq
-372 0 0 0 0 0
+337 2 -44 9 -43 66 vs.macros/-make-list
+341 2 1 29 1 47
+357 2 -45 25 -45 39
+372 2 -49 11 -49 43
+376 0 0 0 0 0

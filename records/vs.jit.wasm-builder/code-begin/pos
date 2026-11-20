@@ -2,7 +2,7 @@
 vs-pos 1 relative
 348 2 3 22 3 45 vs.jit.wasm-builder/wasm-buffer-length
 420 2 3 3 15 68
-527 2 5 25 5 48 vs.jit.wasm-builder/wasm-buffer-length
+527 2 -9 30 -9 39 vs.jit.wasm-builder/wasm-buffer-length
 599 2 5 5 15 67
 622 2 7 27 7 50 vs.jit.wasm-builder/wasm-buffer-length
 694 2 7 7 15 66

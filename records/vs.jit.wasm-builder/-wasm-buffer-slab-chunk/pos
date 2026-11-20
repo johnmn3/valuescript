@@ -5,6 +5,8 @@ vs-pos 1 relative
 442 2 3 12 3 36
 514 2 2 3 54 14
 516 2 4 16 4 41 vs.jit.wasm-builder/-wasm-buffer-absent?
+702 2 -96 46 -96 55
+714 2 4 16 4 41 vs.jit.wasm-builder/-wasm-buffer-absent?
 756 2 4 12 8 17
 758 2 5 47 5 72
 781 2 5 22 5 75 vs.jit.wasm-builder/-wasm-buffer-zero-slots

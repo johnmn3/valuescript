@@ -16,10 +16,10 @@ vs-pos 1 relative
 498 2 5 52 5 59 vs.jit.runtime-abi/ra-so
 514 2 5 9 5 62
 525 2 3 5 8 63
-526 2 0 28 0 39
+526 2 6 9 6 62
 528 2 6 45 6 51 vs.jit.runtime-abi/ra-r
 537 2 6 52 6 59 vs.jit.runtime-abi/ra-sc
-553 2 0 28 0 39
+553 2 6 9 6 62
 564 2 3 5 8 63
 565 2 7 9 7 62
 567 2 7 45 7 51 vs.jit.runtime-abi/ra-r

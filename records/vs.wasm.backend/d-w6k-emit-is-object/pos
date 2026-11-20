@@ -16,20 +16,20 @@ vs-pos 1 relative
 1065 2 8 54 8 61
 1077 2 8 62 8 134
 1084 2 8 114 8 132
-1142 2 -4 38 -4 55 vs.wasm.backend/d-w6k-emit-lo-eq
+1142 2 8 93 8 133 vs.wasm.backend/d-w6k-emit-lo-eq
 1737 2 8 62 8 134
 1744 2 8 18 8 140
 1778 2 7 16 8 141
 1779 2 5 3 17 139
 1781 2 9 15 12 44
-1786 2 10 21 11 55
+1786 2 -4 24 -4 56 vs.wasm.backend/call-fi
 1791 2 10 48 10 128
-1798 2 -13 14 -13 50 vs.wasm.backend/d-emit-jstype-host-leg
+1798 2 10 82 10 127
 1803 2 10 108 10 126 vs.wasm.backend/d-w6k-emit-lo
-1862 2 -13 14 -13 50 vs.wasm.backend/d-emit-jstype-host-leg
+1862 2 10 82 10 127
 1869 2 10 48 10 128
 1876 2 11 27 11 54
-1885 2 10 21 11 55
+1885 2 -4 24 -4 56 vs.wasm.backend/call-fi
 1892 2 12 21 12 43 vs.wasm.backend/d-w6k-emit-node-p
 2078 2 9 15 12 44
 2085 2 5 3 17 139

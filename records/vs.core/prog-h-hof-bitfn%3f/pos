@@ -7,13 +7,11 @@ vs-pos 1 relative
 448 2 3 32 3 44
 457 2 3 9 3 45
 538 2 3 5 3 77
-540 2 -2 13 -2 27
+540 2 -63 61 -63 78
 634 2 3 46 3 70 vs.core/prog-h-hof-bitname?
 636 2 -1 11 -1 70
 640 2 3 46 3 70 vs.core/prog-h-hof-bitname?
 641 2 -2 63 -2 77
 735 2 3 46 3 70 vs.core/prog-h-hof-bitname?
-819 2 -23 34 -23 45
-831 2 3 46 3 70 vs.core/prog-h-hof-bitname?
 860 2 3 5 3 77
 866 0 0 0 0 0

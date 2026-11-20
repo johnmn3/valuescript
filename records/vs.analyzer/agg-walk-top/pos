@@ -4,7 +4,7 @@ vs-pos 1 relative
 394 2 2 7 2 43
 483 2 2 3 31 10
 485 2 3 13 6 82
-487 2 3 43 3 59
+487 2 -2 7 -2 30
 506 2 4 43 4 74
 515 2 4 38 4 79
 527 2 5 38 5 63 vs.analyzer/agg-macro-heads
@@ -12,7 +12,7 @@ vs-pos 1 relative
 563 2 6 64 6 81 vs.analyzer/agg-census-pack
 1269 2 3 13 6 82
 1276 2 3 5 30 61
-1278 2 7 13 7 27
+1278 2 -8 13 -8 35
 1313 2 3 5 30 61
 1315 2 8 14 8 39
 1328 2 3 5 30 61
@@ -30,9 +30,11 @@ vs-pos 1 relative
 1566 2 10 17 12 39
 1567 2 3 5 30 61
 1569 2 13 60 13 74
-1604 2 13 45 13 90 vs.analyzer/agg-join-defs
+1604 2 -13 12 -13 30 vs.analyzer/agg-join-defs
 1606 2 13 75 13 89
-1641 2 13 45 13 90 vs.analyzer/agg-join-defs
+1641 2 -13 12 -13 30 vs.analyzer/agg-join-defs
+2067 2 -62 70 -62 103
+2070 2 -13 12 -13 30 vs.analyzer/agg-join-defs
 2167 2 13 30 13 107 vs.analyzer/agg-join-defs
 2169 2 13 91 13 106
 2204 2 13 30 13 107 vs.analyzer/agg-join-defs

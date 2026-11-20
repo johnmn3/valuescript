@@ -7,4 +7,4 @@ module clo-998ea973555aa546 clo-998ea973555aa546.wasm sha256:31ebb19959fa2bfb650
 leaf fn 0 "clo-998ea973555aa546"
 leaf fn 1 "vs.macros/expand-extend-type-leg*"
 layout none
-minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb cutoff=58b689829145b204baf91c9f9ad6f052ce723464fa10c567f19f88638194d16b
