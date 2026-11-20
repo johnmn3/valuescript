@@ -3,7 +3,7 @@ name vs.macros/defn-name-meta
 source src/vs/macros.vs
 span sha256:eb5dac1759fb8bb07a11b633aeb78d1f46976d3cb1a265f4b6fc070b1bae933c 1544
 order 141
-module fn fn.wasm sha256:9870b256a56715e6c0c894e226dc3f7059a43ac9d6c93ebfc5e81d814e462cba 5873 kind=1
+module fn fn.wasm sha256:00ae93b83a88af54ba08824b5b59bd13db4b4c92f2af78c115b25b130ee5eae7 5963 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "greater-than"
 leaf fn 2 "vs.macros/-fnth"
@@ -32,4 +32,4 @@ inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/-vec2
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

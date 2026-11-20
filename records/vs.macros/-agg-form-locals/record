@@ -3,7 +3,7 @@ name vs.macros/-agg-form-locals
 source src/vs/macros.vs
 span sha256:5fb781a7ea02a1451e69e7d49f00c9ac702e05d7f00d09f7fcbf5514a80dc71c 2601
 order 484
-module fn fn.wasm sha256:7db17912a0b678f746c3affea5a19195cbb625d33553959b49b23f827781a06c 6195 kind=1
+module fn fn.wasm sha256:3ae9e9ff654000454e32f11cb76bcb39874eda66c97ed88710513bc8282b789c 6229 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 ""
@@ -23,4 +23,4 @@ leaf fn 15 "areduce"
 leaf fn 16 "amap"
 inline vs.macros/-val-eq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

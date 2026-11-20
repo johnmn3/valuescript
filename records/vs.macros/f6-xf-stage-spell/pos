@@ -53,17 +53,17 @@ vs-pos 1 relative
 7408 2 21 9 21 19
 7507 2 11 3 33 19 cond
 7509 2 21 29 21 44 vs.macros/-sym
-7525 2 21 21 21 48 vs.macros/-list2
+7525 2 -10 13 -9 63 vs.macros/-list2
 8000 2 11 3 33 19 cond
 8001 2 22 9 22 19
 8100 2 11 3 33 19 cond
 8102 2 22 29 22 48 vs.macros/-sym
-8118 2 -40 14 -40 32 vs.macros/-list2
+8118 2 22 21 22 52 vs.macros/-list2
 8593 2 11 3 33 19 cond
-8594 2 23 9 23 19
+8594 2 -15 5 -15 40
 8693 2 11 3 33 19 cond
 8695 2 23 29 23 48 vs.macros/-sym
-8711 2 23 21 23 52 vs.macros/-list2
+8711 2 -10 13 -9 63 vs.macros/-list2
 9186 2 11 3 33 19 cond
 9187 2 24 9 24 20
 9286 2 11 3 33 19 cond

@@ -3,7 +3,7 @@ name vs.macros/agg-recognise
 source src/vs/macros.vs
 span sha256:214e0d78b947dbed448b5bc4ef65da0b169c162390b2ca6ecf7978b619dcedb6 4544
 order 454
-module fn fn.wasm sha256:d9a0f96e8114247189e17b05be9c0176e5012ee0fa285d80c2d1fa249aa31313 11568 kind=1
+module fn fn.wasm sha256:880935257693ec968e34a8ca4f0828c4bb99669f2b0b6ffeb656f44b4ed0a729 11580 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "reduce"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -47,4 +47,4 @@ inline vs.macros/-make-vector
 inline vs.macros/-val-eq
 inline vs.macros/-vec3
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

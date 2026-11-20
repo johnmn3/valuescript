@@ -3,7 +3,7 @@ name vs.macros/auto-walk-dotimes
 source src/vs/macros.vs
 span sha256:c611bbfd0c40019f5a824efe6eb6a4eafafba1e192c59b86cfb6c8d11481a450 742
 order 290
-module fn fn.wasm sha256:b67e64a7d3926c46764e19a3f3bcdfbd4086565453e49feda338bfd891d2a9da 2395 kind=1
+module fn fn.wasm sha256:03965b10d481586e0c0736c35f98b525931e2d6996f8e2e5ebbfef404bae24ab 2395 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "less-than"
 leaf fn 2 "vs.macros/-fnth"
@@ -25,4 +25,4 @@ inline vs.macros/-make-list
 inline vs.macros/-make-vector
 inline vs.macros/-val-eq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

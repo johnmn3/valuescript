@@ -3,7 +3,7 @@ name vs.macros/-f1-subst
 source src/vs/macros.vs
 span sha256:6e5c9a8dd39327372a812f0853e36d78ebdec3435caf51b094880a2c8664a414 892
 order 317
-module fn fn.wasm sha256:7a9e460082c30320c7b932fb203d0c318e70f00351de4b7c7a41d534224ca185 6384 kind=1
+module fn fn.wasm sha256:8e5335adf02c98369b5c917b8a3b215dbbab98e09e442e987614d1bbc885a09c 6384 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 "vs.form-runtime/isList"
 leaf fn 2 "vs.form-runtime/formCount"
@@ -25,4 +25,4 @@ leaf fn 17 "vs.macros/-f1-map-subst"
 leaf fn 18 "vs.form-runtime/isVector"
 inline vs.macros/-val-eq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

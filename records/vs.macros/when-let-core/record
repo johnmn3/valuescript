@@ -3,7 +3,7 @@ name vs.macros/when-let-core
 source src/vs/macros.vs
 span sha256:ae2c96c6a9ececec1c4f2e70f5a3b272b855171d6ae75eba6ac60b717480160d 425
 order 86
-module fn fn.wasm sha256:62154da51e14c5158767d330e304edf11686e68d1c55a5b0b21a6a34bc27a27c 3883 kind=1
+module fn fn.wasm sha256:25a8b87517bf78b0d6d2c1f0e926fef4c2e3121a6aec6cc9752ab0d3dcc75b20 3883 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -31,4 +31,4 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec2
 inline vs.macros/tmp-sym
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

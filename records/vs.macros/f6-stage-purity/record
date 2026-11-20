@@ -3,7 +3,7 @@ name vs.macros/f6-stage-purity
 source src/vs/macros.vs
 span sha256:c890bf6e05980ce3fa49d8cb2f4635e12e0be9c89b269ffd9d033e1354c3ce35 500
 order 352
-module fn fn.wasm sha256:0d0ca401a902fe5672cb84ec037da40e492679a0a976dc436ebb07e18a4ea3ce 6571 kind=1
+module fn fn.wasm sha256:3c77236fbab6acc002d2cd92a23b4fea34e0fb8f65ae6afeb199c8fcf14cd719 6576 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "comp"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -19,4 +19,4 @@ leaf fn 11 "mapcat"
 leaf fn 12 "vs.macros/-f6-pure-fn?"
 inline vs.macros/f6-sym-named?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

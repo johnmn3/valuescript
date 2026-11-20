@@ -3,7 +3,7 @@ name vs.macros/-f1-covered?
 source src/vs/macros.vs
 span sha256:19c4b2e2a09cfe1e35702d2f027bc67e027e5c007c9cc372c1ddea71ed0fee45 2290
 order 313
-module fn fn.wasm sha256:776f9a95fea0b85950a6f77f29b22eedf631166616756458989df59e658261db 18008 kind=1
+module fn fn.wasm sha256:b7f32d894d8a461ef594cf2d1dfbe02cc0027cab8fcda0da5b8a14f36637bb3d 18013 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 "vs.form-runtime/isList"
 leaf fn 2 "vs.form-runtime/isVector"
@@ -48,4 +48,4 @@ inline vs.macros/-f1-chain-idx
 inline vs.macros/-f1-sole-head?
 inline vs.macros/-val-eq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

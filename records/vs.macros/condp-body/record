@@ -3,7 +3,7 @@ name vs.macros/condp-body
 source src/vs/macros.vs
 span sha256:5a9d77b339a1f1d15b0736879aa1c79d67d1405a0dc5872e64d385dd18947728 609
 order 108
-module fn fn.wasm sha256:97fec4f7893f54731aa1dc2c7e9a23c9e0efcc28a740bc75da57063690657406 5284 kind=1
+module fn fn.wasm sha256:911d18525bec5276e1f45a0e0c484b775cce6f8df0a1812e30207043683ca61c 5288 kind=1
 leaf fn 0 "vs.macros/no-match-throw"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.macros/-fnth"
@@ -31,4 +31,4 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec2
 inline vs.macros/tmp-sym
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

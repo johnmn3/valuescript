@@ -3,7 +3,7 @@ name vs.macros/purity-let
 source src/vs/macros.vs
 span sha256:e2f4b458af786453d33d6206de8c0f73cb99ef00298ed4891d2c97fa4d6a8bb9 733
 order 538
-module fn fn.wasm sha256:c54a94976a58fca695d12753550bd04b5f78c847187ab25d0f16f8126512a03e 2398 kind=1
+module fn fn.wasm sha256:7362fdcf4c452ee85d0dc5b0adc4148baacc43cbfd0ccdd616acb11e7cd66e84 2398 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "less-than"
 leaf fn 2 "vs.macros/-fnth"
@@ -16,4 +16,4 @@ leaf fn 8 "vs.macros/-strict-eq"
 leaf fn 9 "vs.macros/add-binding-locals"
 inline vs.macros/purity-join-children
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

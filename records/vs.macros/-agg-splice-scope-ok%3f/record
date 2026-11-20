@@ -3,7 +3,7 @@ name vs.macros/-agg-splice-scope-ok?
 source src/vs/macros.vs
 span sha256:fc0ffecbb2fb7a65ddcc794c61c46c7208e67307b6c779c6f7e7a0aa784a8de8 1947
 order 501
-module fn fn.wasm sha256:709e5d86a373394d74dabcfac07d1ec2e6d7d9d3c51e14a983a2ad55c03b40e1 7909 kind=1
+module fn fn.wasm sha256:64af612a7f2bc8289bf179c33524706bf8f99b4a1a4023bf819122c33fb8d6a9 7962 kind=1
 leaf fn 0 "indexOf"
 leaf fn 1 "__agg"
 leaf fn 2 "vs.macros/-fnth"
@@ -27,4 +27,4 @@ inline vs.macros/-coll-form?
 inline vs.macros/-val-eq
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

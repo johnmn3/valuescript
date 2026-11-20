@@ -3,7 +3,7 @@ name vs.macros/-f1-window-head?
 source src/vs/macros.vs
 span sha256:63d3e60671e852ed3ea14b425240ab19777b883effd8e4762b56c2b273c2b51a 295
 order 305
-module fn fn.wasm sha256:7a9f01c44dbb94f7920f24c6202bab166799ba7710e0a9212ab44ae074bd4485 2648 kind=1
+module fn fn.wasm sha256:4974a91a70336761f118bb2597f5f664037271c97156c061207a691b1c6880bc 2648 kind=1
 leaf fn 0 "subs"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "index-of"
@@ -12,4 +12,4 @@ leaf fn 4 "clojure.string"
 leaf fn 5 "clojure.core"
 inline vs.macros/-val-eq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

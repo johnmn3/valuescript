@@ -1,89 +1,49 @@
 == fn
 vs-pos 1 relative
 339 2 3 5 3 23 vs.macros/-val-eq
-594 2 -49 90 -49 117 vs.macros/-val-eq
-596 2 3 5 3 23 vs.macros/-val-eq
 726 2 2 3 23 17 cond
 733 2 4 5 4 26 vs.macros/-val-eq
-1120 2 2 3 23 17 cond
+1120 2 -10 20 -10 74 and
 1127 2 5 5 5 26 vs.macros/-val-eq
-1514 2 -16 15 -16 28 vs.macros/-truthy?
+1514 2 -10 20 -10 74 and
 1521 2 6 5 6 24 vs.macros/-val-eq
-1908 2 -16 15 -16 28 vs.macros/-truthy?
-1915 2 7 5 7 26 vs.macros/-val-eq
-2124 2 -41 44 -41 65
-2129 2 7 5 7 26 vs.macros/-val-eq
-2232 2 -41 66 -41 109
-2242 2 7 5 7 26 vs.macros/-val-eq
-2273 2 -41 83 -41 108
-2285 2 7 5 7 26 vs.macros/-val-eq
-2302 2 -16 15 -16 28 vs.macros/-truthy?
+1908 2 -10 20 -10 74 and
+1910 2 2 3 23 17 cond
+1914 2 -10 20 -10 74 and
+1915 2 -22 15 -22 37 vs.macros/-val-eq
+2302 2 -19 21 -19 45 vs.macros/-js-get
 2309 2 8 5 8 24 vs.macros/-val-eq
-2349 2 -39 50 -39 71
-2361 2 8 5 8 24 vs.macros/-val-eq
-2696 2 -47 31 -27 56 vs.macros/-truthy?
-2698 2 -36 43 -36 64 vs.macros/-val-eq
-2702 2 -47 31 -27 56 vs.macros/-truthy?
+2696 2 -19 21 -19 45 vs.macros/-js-get
 2703 2 9 5 9 24 vs.macros/-val-eq
-2818 2 -32 45 -27 49
-2825 2 9 5 9 24 vs.macros/-val-eq
-2871 2 -32 49 -32 56
-2873 2 -31 56 -31 114
-2881 2 9 5 9 24 vs.macros/-val-eq
-2887 2 -31 71 -31 113
-2912 2 -31 85 -31 99
-2937 2 9 5 9 24 vs.macros/-val-eq
-3022 2 -30 49 -28 70
-3029 2 9 5 9 24 vs.macros/-val-eq
-3090 2 -47 31 -27 56 vs.macros/-truthy?
-3097 2 10 5 10 30 vs.macros/-val-eq
-3162 2 -30 53 -30 74 vs.macros/-val-eq
-3174 2 10 5 10 30 vs.macros/-val-eq
-3193 2 -51 89 -51 119 vs.macros/-val-eq
-3197 2 10 5 10 30 vs.macros/-val-eq
-3212 2 -30 53 -30 74 vs.macros/-val-eq
-3219 2 10 5 10 30 vs.macros/-val-eq
-3267 2 -28 58 -28 65
-3274 2 10 5 10 30 vs.macros/-val-eq
-3281 2 -31 47 -28 71
-3333 2 10 5 10 30 vs.macros/-val-eq
-3484 2 -47 31 -27 56 vs.macros/-truthy?
+3090 2 -19 21 -19 45 vs.macros/-js-get
+3097 2 -65 21 -65 65 vs.macros/-val-eq
+3484 2 -19 21 -19 45 vs.macros/-js-get
 3491 2 11 5 11 30 vs.macros/-val-eq
-3878 2 -47 31 -27 56 vs.macros/-truthy?
-3885 2 12 5 12 28 vs.macros/-val-eq
-4272 2 -47 31 -27 56 vs.macros/-truthy?
-4274 2 -7 19 -7 33 vs.macros/-truthy?
-4278 2 -47 31 -27 56 vs.macros/-truthy?
+3878 2 -19 21 -19 45 vs.macros/-js-get
+3880 2 -10 20 -10 74 and
+3884 2 -19 21 -19 45 vs.macros/-js-get
+3885 2 -8 18 -8 33 vs.macros/-val-eq
+4272 2 -19 21 -19 45 vs.macros/-js-get
 4279 2 13 5 13 33 vs.macros/-val-eq
-4666 2 -47 31 -27 56 vs.macros/-truthy?
+4666 2 -19 21 -19 45 vs.macros/-js-get
 4673 2 14 5 14 32 vs.macros/-val-eq
-5060 2 -47 31 -27 56 vs.macros/-truthy?
+5060 2 -19 21 -19 45 vs.macros/-js-get
 5067 2 15 5 15 26 vs.macros/-val-eq
-5454 2 -47 31 -27 56 vs.macros/-truthy?
-5456 2 -79 3 -27 70
-5460 2 -47 31 -27 56 vs.macros/-truthy?
+5454 2 -19 21 -19 45 vs.macros/-js-get
 5461 2 16 5 16 28 vs.macros/-val-eq
-5848 2 -47 31 -27 56 vs.macros/-truthy?
+5848 2 -19 21 -19 45 vs.macros/-js-get
 5855 2 17 5 17 27 vs.macros/-val-eq
-6242 2 -47 31 -27 56 vs.macros/-truthy?
-6244 2 -7 19 -7 33 vs.macros/-truthy?
-6248 2 -47 31 -27 56 vs.macros/-truthy?
-6249 2 -7 34 -7 55 vs.macros/-val-eq
-6636 2 -47 31 -27 56 vs.macros/-truthy?
-6638 2 -10 16 -8 34
-6642 2 -47 31 -27 56 vs.macros/-truthy?
-6643 2 -6 5 -6 37 vs.macros/-val-eq
-7030 2 -47 31 -27 56 vs.macros/-truthy?
-7032 2 -10 3 -6 38
-7036 2 -47 31 -27 56 vs.macros/-truthy?
+6242 2 -19 21 -19 45 vs.macros/-js-get
+6249 2 18 5 18 31 vs.macros/-val-eq
+6636 2 -19 21 -19 45 vs.macros/-js-get
+6643 2 19 5 19 32 vs.macros/-val-eq
+7030 2 -19 21 -19 45 vs.macros/-js-get
 7037 2 20 5 20 33 vs.macros/-val-eq
-7424 2 -47 31 -27 56 vs.macros/-truthy?
+7424 2 -19 21 -19 45 vs.macros/-js-get
 7431 2 21 5 21 29 vs.macros/-val-eq
-7818 2 -47 31 -27 56 vs.macros/-truthy?
+7818 2 -19 21 -19 45 vs.macros/-js-get
 7825 2 22 5 22 23 vs.macros/-val-eq
-8212 2 -47 31 -27 56 vs.macros/-truthy?
-8214 2 -54 66 -54 94 vs.macros/-val-eq
-8218 2 -47 31 -27 56 vs.macros/-truthy?
-8238 2 -16 15 -16 28 vs.macros/-truthy?
-8241 2 2 3 23 17 cond
+8212 2 -19 21 -19 45 vs.macros/-js-get
+8239 2 -10 20 -10 74 and
+8242 2 2 3 23 17 cond
 8243 0 0 0 0 0
