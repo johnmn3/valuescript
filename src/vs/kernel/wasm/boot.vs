@@ -15217,21 +15217,25 @@
      ;; so every installed caller, which reaches it through the slot (a direct call, a fn value by name, the def's own
      ;; recursion), calls the newest one; a slot whose name lost that arity holds the arity error (tag 7). Record $i is
      ;; SUPERSEDED when a later record defines its name in another form (a redefinition the session has not installed yet)
-     (wasm/defn- ses_sup [stg i]
-       (wasm/let [r 0 n 0 j 0 d 0 e 0]
+     ;; (THE NAME INDEX: the later records of $i's name are its whole-name candidates)
+     (wasm/defn- ses_sup [stg ss i]
+       (wasm/let [r 0 X 0 j 0 d 0 e 0 h 0 c 0]
          (wasm/set! r (wasm/i32-load stg :offset 4024))
-         (wasm/set! n (wasm/i32-load r))
          (wasm/set! e (wasm/+ r (wasm/+ 16 (wasm/shl i 4))))
          (wasm/set! d (wasm/i32-load e :offset 8))
          (wasm/when (wasm/<=u d 65535) (wasm/return 0))
-         (wasm/set! j (wasm/+ i 1))
+         (wasm/set! X (six_sync stg ss))
+         (wasm/set! h (six_hash (wasm/+ d 24) (wasm/i32-load d :offset 16)))
+         (wasm/set! c (six_first X h))
          (wasm/block dd
            (wasm/loop dl
-             (wasm/br-if dd (wasm/>=u j n))
-             (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl j 4)))) (wasm/i32-load e))
-                          (wasm/>u (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl j 4))) :offset 8) 65535))
-               (wasm/when (lk_leq (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl j 4))) :offset 8) d) (wasm/return 1)))
-             (wasm/set! j (wasm/+ j 1))
+             (wasm/set! c (six_seek X c h 0))
+             (wasm/br-if dd (wasm/zero? c))
+             (wasm/set! j (six_rec X c))
+             (wasm/when (wasm/>u j i)
+               (wasm/when (wasm/not= (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl j 4)))) (wasm/i32-load e))
+                 (wasm/when (lk_leq (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl j 4))) :offset 8) d) (wasm/return 1))))
+             (wasm/set! c (six_succ X c))
              (wasm/br dl)))
          0))
      ;; record $i's arity: its module's `$entry` parameters (a flattened record), 0 when unread
@@ -15242,39 +15246,50 @@
          (wasm/set! a (ses_arity ss (wasm/+ mb 24) (wasm/i32-load mb :offset 16)))
          (wasm/select a 0 (wasm/>= a 0))))
      ;; the installed record (not $i) defining record $i's name at arity $a -> its index + 1, else 0
+     ;; (THE NAME INDEX: $i's whole-name candidates; the least that answers, as the walk in table order found it)
      (wasm/defn- ses_qof [stg ss i a]
-       (wasm/let [r 0 n 0 q 0 d 0]
+       (wasm/let [r 0 X 0 q 0 d 0 h 0 c 0 best 0]
          (wasm/set! r (wasm/i32-load stg :offset 4024))
-         (wasm/set! n (wasm/i32-load r))
          (wasm/set! d (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
+         (wasm/when (wasm/<=u d 65535) (wasm/return 0))
+         (wasm/set! X (six_sync stg ss))
+         (wasm/set! h (six_hash (wasm/+ d 24) (wasm/i32-load d :offset 16)))
+         (wasm/set! c (six_first X h))
          (wasm/block qd
            (wasm/loop ql
-             (wasm/br-if qd (wasm/>=u q n))
+             (wasm/set! c (six_seek X c h 0))
+             (wasm/br-if qd (wasm/zero? c))
+             (wasm/set! q (six_rec X c))
              (wasm/when (wasm/bit-and (wasm/not= q i) (lk_bget (wasm/i32-load ss :offset 1456) q))
                (wasm/when (wasm/bit-and
                             (wasm/= (wasm/shr-u (wasm/i32-load (wasm/+ (wasm/i32-load ss :offset 1460) (wasm/shl q 2))) 24) a)
                             (lk_leq (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl q 4))) :offset 8) d))
-                 (wasm/return (wasm/+ q 1))))
-             (wasm/set! q (wasm/+ q 1))
+                 (wasm/when (wasm/bit-or (wasm/zero? best) (wasm/<u q (wasm/- best 1))) (wasm/set! best (wasm/+ q 1)))))
+             (wasm/set! c (six_succ X c))
              (wasm/br ql)))
-         0))
+         best))
      ;; did installed record $q's arity go: the stream (include bits $incb) redefines its name, at no arity of its own?
+     ;; (THE NAME INDEX: $q's whole-name candidates)
      (wasm/defn- ses_lost [stg ss incb q]
-       (wasm/let [r 0 n 0 i 0 d 0 nm 0 hit 0 aq 0]
+       (wasm/let [r 0 X 0 i 0 d 0 nm 0 hit 0 aq 0 h 0 c 0]
          (wasm/set! r (wasm/i32-load stg :offset 4024))
-         (wasm/set! n (wasm/i32-load r))
          (wasm/set! nm (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl q 4))) :offset 8))
+         (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
          (wasm/set! aq (wasm/shr-u (wasm/i32-load (wasm/+ (wasm/i32-load ss :offset 1460) (wasm/shl q 2))) 24))
+         (wasm/set! X (six_sync stg ss))
+         (wasm/set! h (six_hash (wasm/+ nm 24) (wasm/i32-load nm :offset 16)))
+         (wasm/set! c (six_first X h))
          (wasm/block dd
            (wasm/loop dl
-             (wasm/br-if dd (wasm/>=u i n))
+             (wasm/set! c (six_seek X c h 0))
+             (wasm/br-if dd (wasm/zero? c))
+             (wasm/set! i (six_rec X c))
              (wasm/when (wasm/bit-and (wasm/not= i q) (lk_bget incb i))
                (wasm/set! d (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
-               (wasm/when (wasm/>u d 65535)
-                 (wasm/when (lk_leq d nm)
-                   (wasm/when (wasm/= (ses_rarity stg ss i) aq) (wasm/return 0))
-                   (wasm/set! hit 1))))
-             (wasm/set! i (wasm/+ i 1))
+               (wasm/when (lk_leq d nm)
+                 (wasm/when (wasm/= (ses_rarity stg ss i) aq) (wasm/return 0))
+                 (wasm/set! hit 1)))
+             (wasm/set! c (six_succ X c))
              (wasm/br dl)))
          hit))
      ;; a request takes in every pending redefinition of a name the session installed — its installed callers reach it
@@ -15292,7 +15307,7 @@
              (wasm/set! d (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
              (wasm/when (wasm/bit-and (wasm/>u d 65535)
                           (wasm/bit-and (wasm/zero? (lk_bget (wasm/i32-load ss :offset 1456) i)) (wasm/zero? (lk_bget incb i))))
-               (wasm/when (wasm/zero? (ses_sup stg i))
+               (wasm/when (wasm/zero? (ses_sup stg ss i))
                  (wasm/when (wasm/bit-or (ses_instp stg ss d) (ses_imgp d)) (lk_bset incb i))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br dl)))
@@ -15323,37 +15338,47 @@
              (wasm/set! n (wasm/+ n 1))
              (wasm/br nl)))
          0))
-     ;; does an installed record define name $d?
+     ;; does an installed record define name $d? (THE NAME INDEX: $d's whole-name candidates)
      (wasm/defn- ses_instp [stg ss d]
-       (wasm/let [r 0 q 0]
+       (wasm/let [r 0 q 0 X 0 h 0 c 0]
          (wasm/when (wasm/<=u d 65535) (wasm/return 0))
          (wasm/set! r (wasm/i32-load stg :offset 4024))
+         (wasm/when (wasm/zero? r) (wasm/return 0))
+         (wasm/set! X (six_sync stg ss))
+         (wasm/set! h (six_hash (wasm/+ d 24) (wasm/i32-load d :offset 16)))
+         (wasm/set! c (six_first X h))
          (wasm/block qd
            (wasm/loop ql
-             (wasm/br-if qd (wasm/>=u q (wasm/i32-load r)))
+             (wasm/set! c (six_seek X c h 0))
+             (wasm/br-if qd (wasm/zero? c))
+             (wasm/set! q (six_rec X c))
              (wasm/when (lk_bget (wasm/i32-load ss :offset 1456) q)
                (wasm/when (lk_leq (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl q 4))) :offset 8) d) (wasm/return 1)))
-             (wasm/set! q (wasm/+ q 1))
+             (wasm/set! c (six_succ X c))
              (wasm/br ql)))
          0))
      ;; leaf $v, met in an included record: every pending fn definition it names joins the request (its include bit) — a
      ;; record, or (`lazy`) a pending root, framed now and its new record included. $exact: a lifted closure's cid names its
      ;; def by the same text only, installed or not (its row belongs to the delta that links the record minting it); a call
      ;; site's name also by the name after a namespace's `/` (ses_nmatch)
+     ;; (THE NAME INDEX: the records are $v's candidates — exact: its whole name; else every key ses_nmatch can answer by:
+     ;; a record named $v, one whose tail is $v, one named $v's tail, the `prog--` body of $v or of its tail — each tested
+     ;; by the walk's own predicate, six_inc)
      (wasm/defn- ses_inc {:return :none} [stg ss v exact]
-       (wasm/let [r 0 i 0 d 0 t 0 e 0]
+       (wasm/let [r 0 i 0 d 0 t 0 e 0 X 0 p 0 n 0 tv 0]
          (wasm/set! r (wasm/i32-load stg :offset 4024))
-         (wasm/block dd
-           (wasm/loop dl
-             (wasm/br-if dd (wasm/>=u i (wasm/if r (wasm/i32-load r) 0)))
-             (wasm/set! d (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
-             (wasm/when (wasm/bit-and (wasm/not= d 0)
-                          (wasm/bit-and (wasm/bit-or exact (wasm/zero? (lk_bget (wasm/i32-load ss :offset 1456) i)))
-                            (wasm/zero? (lk_bget (wasm/i32-load ss :offset 1464) i))))
-               (wasm/when (wasm/if exact (lk_leq d v) (ses_nmatch d v))
-                 (wasm/when (wasm/zero? (ses_sup stg i)) (lk_bset (wasm/i32-load ss :offset 1464) i))))
-             (wasm/set! i (wasm/+ i 1))
-             (wasm/br dl)))
+         (wasm/when (wasm/bit-and (wasm/not= r 0) (wasm/>u v 65535))
+           (wasm/set! X (six_sync stg ss))
+           (wasm/set! p (wasm/+ v 24))
+           (wasm/set! n (wasm/i32-load v :offset 16))
+           (six_inc stg ss X (six_hash p n) 0 v exact)
+           (wasm/when (wasm/zero? exact)
+             (six_inc stg ss X (six_hash p n) 1 v exact)
+             (six_inc stg ss X (six_mhash p n) 2 v exact)
+             (wasm/set! tv (ses_tail v))
+             (wasm/when tv
+               (six_inc stg ss X (six_hash (wasm/+ p tv) (wasm/- n tv)) 0 v exact)
+               (six_inc stg ss X (six_mhash (wasm/+ p tv) (wasm/- n tv)) 2 v exact))))
          (wasm/set! t (wasm/i32-load stg :offset 4144))
          (wasm/when (wasm/bit-and (wasm/not= t 0) (wasm/not= (wasm/i32-load stg :offset 4140) 0))
            (wasm/set! i 0)
@@ -16003,6 +16028,7 @@
          (wasm/i32-store ss 0 :offset 1424)
          (wasm/i32-store ss 0 :offset 1488)   ;; `census` (ses_lcen), set below
          (wasm/i32-store ss 0 :offset 1428)   ;; `print` (U2.4 K2: the R row's text is the answer's pr-str), set below
+         (wasm/i32-store ss 0 :offset 1508)   ;; THE NAME INDEX: none until the session's first name question (six_sync)
          ;; THE SESSION-STATE ATOM's handle: none until the first publish (ses_pub). ss is an unzeroed block (rule 12): a
          ;; stale word here was read as the atom by the first request's checkout — MEASURED on probe P6 (builder
          ;; 3757e831f9e04dcc): every session start faulted in atom_deref (func 3021 <- ses_stnow 4143 <- ses_ckout 4145 <-
@@ -16871,4 +16897,160 @@
          (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
          (wasm/when (wasm/not= (kernel/string_length nm) 2) (wasm/return 0))
          (wasm/bit-and (wasm/= (sbyte nm 0) 100) (wasm/= (sbyte nm 1) 111))))   ;; "do"
+     ;; ── THE NAME INDEX (EVE-IN-LANDING-PLAN, the eve-macro route, 2026-11-19) ─────────────────────────────────────────
+     ;; THE SESSION's name tests — ses_inc's (a request's leaf against every record), ses_sup's, ses_instp's, ses_qof's and
+     ;; ses_lost's — each walked the whole records table (stg+4024) per question, so a request over a session holding eve's
+     ;; installed records (11,408) paid the table's length per leaf, and the lazy install asks for every leaf of every record
+     ;; it reaches. MEASURED before (atm.vs, at.vs plus one defmacro, on the landed pair's macro image: 2,281 s): `inst`'s
+     ;; lazy-install fixed point ~300 s before eve's first record loaded; the program's 14 forms ~1,400 s, of which their
+     ;; compiles (the T rows) 100 s — the rest the fixed point of each form's run (one stretch of 480 s, after the `rows`
+     ;; form's K row). The index answers a name's few candidate records; each candidate is then tested by the walk's own
+     ;; predicate, so every answer is the walk's. Keys, a record's name text hashed (FNV-1a): kind 0 the whole name, 1 its
+     ;; tail after the last `/`, 2 (a `vs.core/prog--` name) the text after that prefix and the text before a final
+     ;; `--&` / `--<digits>` (ses_pm's rule). The index follows the table it was built from (X+0) and its count (X+4): a
+     ;; question first adds the records appended since (rec_add only appends; a new table rebuilds it). Two blocks, made at
+     ;; the session's first question and written by it alone: X (ss+1508) — +0 table · +4 records indexed · +8 entries ·
+     ;; +12 the entry block · from +16 32,768 bucket heads (entry + 1; 0 none) — and the entry block, 8 B an entry: +0 the
+     ;; hash · +4 record | kind << 14 | next entry + 1 << 16. Every bucket is written when the index is (re)built, every
+     ;; entry when it is put (rule 12: the builder initialises what it reads).
+     (wasm/defn- six_h [h b]
+       (wasm/* (wasm/bit-xor h b) 16777619))
+     (wasm/defn- six_hash [p n]
+       (wasm/let [h 0 i 0]
+         (wasm/set! h -2128831035)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/set! h (six_h h (wasm/i32-load8-u (wasm/+ p i))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         h))
+     ;; the hash of [$p, $p+$n) as ses_pm spells it after `vs.core/prog--`: '/' -> "--", '.' -> '-'
+     (wasm/defn- six_mhash [p n]
+       (wasm/let [h 0 i 0 c 0]
+         (wasm/set! h -2128831035)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/set! c (wasm/i32-load8-u (wasm/+ p i)))
+             (wasm/if (wasm/= c 47)
+               (wasm/set! h (six_h (six_h h 45) 45))
+               (wasm/set! h (six_h h (wasm/select 45 c (wasm/= c 46)))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         h))
+     (wasm/defn- six_put {:return :none} [X h k i]
+       (wasm/let [n 0 e 0 b 0]
+         (wasm/set! n (wasm/i32-load X :offset 8))
+         (wasm/when (wasm/>=u n 65535) (die 123))
+         (wasm/set! e (wasm/+ (wasm/i32-load X :offset 12) (wasm/shl n 3)))
+         (wasm/set! b (wasm/+ (wasm/+ X 16) (wasm/shl (wasm/bit-and h 32767) 2)))
+         (wasm/i32-store e h)
+         (wasm/i32-store e (wasm/bit-or (wasm/bit-or i (wasm/shl k 14)) (wasm/shl (wasm/i32-load b) 16)) :offset 4)
+         (wasm/i32-store b (wasm/+ n 1))
+         (wasm/i32-store X (wasm/+ n 1) :offset 8)))
+     ;; record $i's keys, its name leaf $d
+     (wasm/defn- six_keys {:return :none} [X d i]
+       (wasm/let [p 0 n 0 t 0 j 0 c 0 k 0]
+         (wasm/set! p (wasm/+ d 24))
+         (wasm/set! n (wasm/i32-load d :offset 16))
+         (six_put X (six_hash p n) 0 i)
+         (wasm/set! t (ses_tail d))
+         (wasm/when t (six_put X (six_hash (wasm/+ p t) (wasm/- n t)) 1 i))
+         (wasm/when (wasm/>u n 14)
+           (wasm/when (wasm/bit-and (wasm/= (wasm/i64-load p) (wasm/i64-const "0x2f65726f632e7376"))   ;; "vs.core/"
+                        (wasm/bit-and (wasm/= (wasm/i32-load p :offset 8) 1735357040)   ;; "prog"
+                          (wasm/= (wasm/i32-load16-u p :offset 12) 11565)))   ;; "--"
+             (wasm/set! p (wasm/+ p 14))
+             (wasm/set! n (wasm/- n 14))
+             (six_put X (six_hash p n) 2 i)
+             ;; the text before a final "--" + digits, or "--&"
+             (wasm/set! j n)
+             (wasm/block dd
+               (wasm/loop dl
+                 (wasm/br-if dd (wasm/zero? j))
+                 (wasm/set! c (wasm/i32-load8-u (wasm/+ p (wasm/- j 1))))
+                 (wasm/br-if dd (wasm/bit-or (wasm/<u c 48) (wasm/>u c 57)))
+                 (wasm/set! j (wasm/- j 1))
+                 (wasm/br dl)))
+             (wasm/set! k -1)
+             (wasm/if (wasm/<u j n)
+               (wasm/set! k (wasm/- j 2))
+               (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ p (wasm/- n 1))) 38)   ;; "&"
+                 (wasm/set! k (wasm/- n 3))))
+             (wasm/when (wasm/>= k 0)
+               (wasm/when (wasm/= (wasm/i32-load16-u (wasm/+ p k)) 11565)   ;; "--"
+                 (six_put X (six_hash p k) 2 i)))))))
+     ;; the index of the session's records, its new ones added -> X, or 0 when there is no records table
+     (wasm/defn- six_sync [stg ss]
+       (wasm/let [r 0 X 0 pg 0 b 0 n 0 i 0 d 0]
+         (wasm/set! r (wasm/i32-load stg :offset 4024))
+         (wasm/when (wasm/zero? r) (wasm/return 0))
+         (wasm/set! X (wasm/i32-load ss :offset 1508))
+         (wasm/when (wasm/zero? X)
+           (wasm/set! pg (kernel/alloc_coalesc_page 0))
+           (wasm/when (wasm/< pg 0) (die 70))
+           (wasm/set! X (kernel/coalesc_alloc_in_page pg 131088))
+           (wasm/when (wasm/< X 0) (die 70))
+           (wasm/set! pg (kernel/alloc_coalesc_page 0))
+           (wasm/when (wasm/< pg 0) (die 70))
+           (wasm/set! b (kernel/coalesc_alloc_in_page pg 524280))
+           (wasm/when (wasm/< b 0) (die 70))
+           (wasm/i32-store X 0)
+           (wasm/i32-store X b :offset 12)
+           (wasm/i32-store ss X :offset 1508))
+         (wasm/when (wasm/not= (wasm/i32-load X) r)
+           (wasm/i32-store X r)
+           (wasm/i32-store X 0 :offset 4)
+           (wasm/i32-store X 0 :offset 8)
+           (wasm/memory-fill (wasm/+ X 16) 0 131072))
+         (wasm/set! n (wasm/i32-load r))
+         (wasm/set! i (wasm/i32-load X :offset 4))
+         (wasm/block dd
+           (wasm/loop dl
+             (wasm/br-if dd (wasm/>=u i n))
+             (wasm/set! d (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
+             (wasm/when (wasm/>u d 65535) (six_keys X d i))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br dl)))
+         (wasm/i32-store X n :offset 4)
+         X))
+     ;; the walk of a bucket: the first entry of hash $h's bucket (entry + 1; 0 none) · from entry $c, the first (it or
+     ;; a later one) of hash $h and kind $k · entry $c's record · the entry after $c
+     (wasm/defn- six_first [X h]
+       (wasm/i32-load (wasm/+ (wasm/+ X 16) (wasm/shl (wasm/bit-and h 32767) 2))))
+     (wasm/defn- six_seek [X c h k]
+       (wasm/let [e 0 w 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/zero? c))
+             (wasm/set! e (wasm/+ (wasm/i32-load X :offset 12) (wasm/shl (wasm/- c 1) 3)))
+             (wasm/set! w (wasm/i32-load e :offset 4))
+             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) h) (wasm/= (wasm/bit-and (wasm/shr-u w 14) 3) k))
+               (wasm/return c))
+             (wasm/set! c (wasm/shr-u w 16))
+             (wasm/br l)))
+         0))
+     (wasm/defn- six_rec [X c]
+       (wasm/bit-and (wasm/i32-load (wasm/+ (wasm/i32-load X :offset 12) (wasm/shl (wasm/- c 1) 3)) :offset 4) 16383))
+     (wasm/defn- six_succ [X c]
+       (wasm/shr-u (wasm/i32-load (wasm/+ (wasm/i32-load X :offset 12) (wasm/shl (wasm/- c 1) 3)) :offset 4) 16))
+     ;; ses_inc's walk for one key (hash $h, kind $k): every candidate record the walk's own test admits joins the request
+     (wasm/defn- six_inc {:return :none} [stg ss X h k v exact]
+       (wasm/let [r 0 c 0 i 0 d 0]
+         (wasm/set! r (wasm/i32-load stg :offset 4024))
+         (wasm/set! c (six_first X h))
+         (wasm/block dd
+           (wasm/loop dl
+             (wasm/set! c (six_seek X c h k))
+             (wasm/br-if dd (wasm/zero? c))
+             (wasm/set! i (six_rec X c))
+             (wasm/set! d (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
+             (wasm/when (wasm/bit-and (wasm/not= d 0)
+                          (wasm/bit-and (wasm/bit-or exact (wasm/zero? (lk_bget (wasm/i32-load ss :offset 1456) i)))
+                            (wasm/zero? (lk_bget (wasm/i32-load ss :offset 1464) i))))
+               (wasm/when (wasm/if exact (lk_leq d v) (ses_nmatch d v))
+                 (wasm/when (wasm/zero? (ses_sup stg ss i)) (lk_bset (wasm/i32-load ss :offset 1464) i))))
+             (wasm/set! c (six_succ X c))
+             (wasm/br dl)))))
      ))
