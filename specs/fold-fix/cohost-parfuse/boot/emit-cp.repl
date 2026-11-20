@@ -271,9 +271,12 @@
 ;; private when its LAST def in cohost.core says :private true (a defonce re-defs: *loaded-libs* is first a plain placeholder,
 ;; then stock's private def). MEASURED before (cohost_vanilla6.vs, CP5c, 11-17 5:0x PM ET): all 11 compile windows rc 1 —
 ;; `RUN-TRIP form 0 … "*loaded-libs* does not exist" {:type :reader-exception}`, the library and program ns forms referring it.
+;; A defonce counts as a def (the emit writes stock's defonce as `(clojure.core/defonce ^{…} nm …)` since item 5, and the
+;; analyzer reads its :private): MEASURED before (cohost_vanilla10.vs, 11-20 6:28 PM ET) the same RUN-TRIP, the regex
+;; matching `(def ` only.
 (def core-private
   (let [txt (clojure.string/join "\n" (get bodies "cohost.core"))
-        heads (re-seq #"\(def (\^\{(?:[^{}]|\{[^{}]*\})*\} )?([^\s()\[\]{}\"]+)" txt)]
+        heads (re-seq #"\((?:def|defonce|clojure\.core/defonce) (\^\{(?:[^{}]|\{[^{}]*\})*\} )?([^\s()\[\]{}\"]+)" txt)]
     (set (keep (fn [[k v]] (when v k))
                (reduce (fn [m [_ meta nm]] (assoc m nm (boolean (and meta (re-find #":private true" meta))))) {} heads)))))
 (println "EMIT: cohost.core privates (kept out of every :refer)" (count core-private) (pr-str (sort core-private)))

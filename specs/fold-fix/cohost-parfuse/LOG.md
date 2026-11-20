@@ -1018,3 +1018,36 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   core 17a75c3cad9d3d7b**; SPEED-GATE 5.64 / 5.51 s, ratio 1.02 PASS; the three tests pass; **the seam corpus: 298 of
   298 rows equal JVM Clojure 1.12.0.**
 - boot17 building on CP10 with cohost's namespace-metadata workarounds reverted (VS holds namespace meta now), 5:35 PM ET.
+
+### 6:03–6:30 PM ET — boot17: item 2 at 26; item 4 recorded and emitted; the arity-8 cause found and fixed
+- **boot17** (CP10, cohost ba9ee6a): stock core.clj boots **{:ok 396 :replaced 61 :host 190 :skipped 137 :error 26}**;
+  every row-path name is HOST except `*`; vanilla through eval-str: STAGE eval-str 3,132 ms, 825 events, three modules.
+  **EMITTED** /w/cp10/cohost_vanilla10.vs 192,246 B sha 18d14098e17e48d5 (host defonces 1, expanded defonce shapes 0,
+  emit failures 35 — stock if-let … whose defmacros the snapshot holds as failed forms). chain10's warm `vs mesh`
+  compile running.
+- The 26 (add-doc-and-meta ×18, def-aset ×8) need :macro on their vars; the 3:28 entry left the arity-8 failure that
+  :macro brings undiagnosed. **Cause, re-derived on boot17 (probe /home/user/w/probe/a8–a10.repl):** `(concat l1 … l8)`
+  in the REPL throws `Wrong number of args (8) passed to a fn`, and so does every syntax-quote of 8+ parts (it calls
+  concat) — stock assert-args builds one. cohost.core's own concat answers; a compiled `vs run` program answers too.
+  The REPL's concat is vs.repl.vocab's generated wrapper, whose rest arm is `[a0 … a7 & more]`: 8 fixed params, and
+  the kernel serves a variadic fn VALUE only up to 7 (program_runtime.vs vfn_acc's 4-8-slot pack). Plain VS, `vs run`:
+  `(apply (fn ([a] 1) ([a b c d e f g h & m] h)) (range 8))` throws; 7 fixed answers.
+- **Fix (valuescript 00bf83a907, repl/gen-vocab.py):** the generated rest arm takes at most 7 fixed params
+  (VS_MAX_FIXED); vocab.vs regenerated (--arglists; the diff is the rest arms only, 0 `a7 & more` left). The REPL
+  engine is composed from source: no records, no landing. cohost: 4729a88's scan-macros! :macro marking re-applied
+  (uncommitted at this entry). boot18 builds with both after chain10.
+- OPEN, plain VS (not on this path): (1) the kernel's 7-fixed limit itself — Clojure allows 20; (2) `(defn h8 [a b c d
+  e f g h & more] [h more])` called with exactly 8 args throws `nth: index out of bounds: 2` (direct and through
+  apply); 9 args through apply answer `[8 (9)]`.
+
+### 6:28–6:40 PM ET — chain10's warm compile failed; both causes named; boot18 building
+- WARM rc=1 after 1,439 s (the emitted program's compile through `vs mesh`, the session route). Two failures:
+  (1) E rows `Unable to resolve symbol: maybe-min-hash` — maybe-min-hash is one of the 35 emit failures, and all 35
+  (if-let when-let if-some when-some binding doseq for … maybe-min-hash …) are the same arity-8 cascade: their stock
+  definitions expand assert-args, whose syntax-quote calls the REPL's concat with 8+ args (above; fixed in
+  00bf83a907). (2) `RUN-TRIP form 0 … "*loaded-libs* does not exist"`: the emitted ns forms refer *loaded-libs*,
+  whose last def in cohost.core is now `(clojure.core/defonce ^{:private true …} *loaded-libs* …)` (item 5's defonce
+  emit) and the emitter's privacy scan matched `(def ` only. **Fix: emit-cp.repl core-private counts defonce heads**
+  (on cohost_vanilla10's text: 35 -> 36 privates, the one added *loaded-libs*).
+- boot18 building (6:40 PM ET): valuescript 00bf83a907 (repl vocab) + cohost ba9ee6a with the scan-macros! :macro
+  marking (uncommitted in cohost: the commit was refused at the time; the worktree carries the same diff).
