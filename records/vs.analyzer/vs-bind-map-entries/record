@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-bind-map-entries
 source src/vs/analyzer.vs
 span sha256:b7c1360611d65c919b78220e4c93d23194cbe6e3df89cbac1c1c6b4af15e9d70 849
-order 685
+order 692
 module fn fn.wasm sha256:edda7020ce6a59ce0d1c04b5c91d346665241d608c77202600a389dc41ec1f18 2216 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "js-array?"
@@ -18,4 +18,4 @@ leaf fn 10 "_meta"
 leaf fn 11 "vs.analyzer/reader-symbol"
 leaf fn 12 "vs.analyzer/__vs-objGet"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

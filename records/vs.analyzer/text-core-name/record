@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/text-core-name
 source src/vs/analyzer.vs
 span sha256:64722b96c8a4af61b7fb92c8c43c4a45dd3e139a554e1a0ba2f0623a8c3e6581 241
-order 940
+order 947
 module fn fn.wasm sha256:d732e0e4028132274f843c2e9d4359d4d9f5c9b2d450e32e18f30b3089f185b4 1348 kind=1
 leaf fn 0 "count"
 leaf fn 1 "values-equal"
@@ -14,4 +14,4 @@ leaf fn 6 "vs.core/char-count"
 leaf fn 7 "vs.core/char-subs"
 inline vs.analyzer/text-chars-ns?
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

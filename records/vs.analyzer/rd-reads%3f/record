@@ -1,26 +1,28 @@
 vs-record 1
 name vs.analyzer/rd-reads?
 source src/vs/analyzer.vs
-span sha256:431b6701ee0589695e565f77f49a576f4f3d5907723990637ba5690f7dbff69f 874
-order 489
-module fn fn.wasm sha256:189ef409caa4eb9cf2ec35828873354a2747f9e7864e2f7c72e8e50aff886ba4 3811 kind=1
+span sha256:5a574c204a3743927ffb9757e7ed72db4b9c1a6de17b098c84ef1f1f93f0b460 1360
+order 493
+module fn fn.wasm sha256:0536581fcaccb748861b5e4d21b023880cce44737b8895c71784912e4cfd7caa 4085 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.analyzer/f6-row-hn"
 leaf fn 2 "form-count"
 leaf fn 3 "js-nth"
 leaf fn 4 "vs.analyzer/rd-reads?"
 leaf fn 5 "quote"
-leaf fn 6 "fn"
-leaf fn 7 "fn*"
-leaf fn 8 "defn"
-leaf fn 9 "defn-"
-leaf fn 10 "vs.analyzer/rd-reads-fn?"
-leaf fn 11 "let"
-leaf fn 12 "let*"
-leaf fn 13 "loop"
-leaf fn 14 "loop*"
-leaf fn 15 "vs.analyzer/rd-reads-let?"
-leaf fn 16 "vs.analyzer/form-set?"
+leaf fn 6 "syntax-quote"
+leaf fn 7 "vs.analyzer/rd-reads-sq?"
+leaf fn 8 "fn"
+leaf fn 9 "fn*"
+leaf fn 10 "defn"
+leaf fn 11 "defn-"
+leaf fn 12 "vs.analyzer/rd-reads-fn?"
+leaf fn 13 "let"
+leaf fn 14 "let*"
+leaf fn 15 "loop"
+leaf fn 16 "loop*"
+leaf fn 17 "vs.analyzer/rd-reads-let?"
+leaf fn 18 "vs.analyzer/form-set?"
 inline vs.analyzer/rd-reads-kids?
 layout value
-minter 33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074
+minter a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

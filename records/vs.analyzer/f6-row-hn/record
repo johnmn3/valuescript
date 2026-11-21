@@ -12,4 +12,4 @@ leaf fn 4 "cljs.core"
 leaf fn 5 "cohost.core"
 inline vs.analyzer/f1-core-ns-name?
 layout value
-minter 33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074
+minter 33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074 cutoff=a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

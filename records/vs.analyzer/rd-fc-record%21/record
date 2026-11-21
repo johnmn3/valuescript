@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/rd-fc-record!
 source src/vs/analyzer.vs
 span sha256:33c144f9aa48d9d29402a718044fb61daee8694ba3395db3e9e2fbb76a52c59a 778
-order 530
-module fn fn.wasm sha256:3d56222ed26693faa77fa1a53a51d5a9c52f69c049d5ada736f7840c5a6a540b 2154 kind=1
+order 537
+module fn fn.wasm sha256:32f47b282218aa7eeff92eb8001e91f5c8cfceedbadb7bad83fc28a95cd9dbb1 2031 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/rd-forms"
 leaf fn 2 "lookup-value"
@@ -11,25 +11,24 @@ leaf fn 3 "deref"
 leaf fn 4 "count"
 leaf fn 5 "nth"
 leaf fn 6 "vs.analyzer/rd-reads?"
-leaf fn 7 "vs.analyzer/rd-dyn?"
-leaf fn 8 "vs.analyzer/rd-fc-on"
-leaf fn 9 "reset!"
-leaf fn 10 "flat"
-leaf fn 11 "form-count"
-leaf fn 12 "vs.analyzer/accumulator-4"
-leaf fn 13 "vs.analyzer/make-vector"
-leaf fn 14 "vs.analyzer/rd-record-e!"
-leaf fn 15 "VSF: "
-leaf fn 16 " is a flat def (the ROW site answers a flat map; its readers are cursor sites or force it)"
-leaf fn 17 "str"
-leaf fn 18 "vs.analyzer/rd-trace-mode"
-leaf fn 19 "values-equal"
-leaf fn 20 "VS_ROW_TRACE"
-leaf fn 21 "System/getenv"
-leaf fn 22 "1"
-leaf fn 23 "VS_ROW_TRACE "
-leaf fn 24 "println"
+leaf fn 7 "vs.analyzer/rd-fc-on"
+leaf fn 8 "reset!"
+leaf fn 9 "flat"
+leaf fn 10 "form-count"
+leaf fn 11 "vs.analyzer/accumulator-4"
+leaf fn 12 "vs.analyzer/make-vector"
+leaf fn 13 "vs.analyzer/rd-record-e!"
+leaf fn 14 "VSF: "
+leaf fn 15 " is a flat def (the ROW site answers a flat map; its readers are cursor sites or force it)"
+leaf fn 16 "str"
+leaf fn 17 "vs.analyzer/rd-trace-mode"
+leaf fn 18 "values-equal"
+leaf fn 19 "VS_ROW_TRACE"
+leaf fn 20 "System/getenv"
+leaf fn 21 "1"
+leaf fn 22 "VS_ROW_TRACE "
+leaf fn 23 "println"
 inline vs.analyzer/rd-earlier-reads?
 inline vs.analyzer/rd-trace!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074
+minter a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

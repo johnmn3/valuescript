@@ -1,0 +1,40 @@
+vs-record 1
+name vs.core/prog-h-var-get-forced
+source src/vs/core.vs
+span sha256:f8ad2815560cd4d8f2d164c86dbc0d979c065b04826468d3b26fd1d1b63d87c5 305
+order 1000
+module fn fn.wasm sha256:bcad34e2efff4cd5d2896ac2c35dcbb2179a9678822f980f136b2a17e233c15d 4366 kind=1
+leaf fn 0 "vs.core/rt-var-get"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/prog-h-tuple?"
+leaf fn 3 " vs-deferred-text?"
+leaf fn 4 "vs.core/rt-var-find"
+leaf fn 5 "vs.core/rt-nil?"
+leaf fn 6 "vs.core/rt-call1"
+leaf fn 7 "vs.core/rt-truthy?"
+leaf fn 8 "vs.core/materialise-text!"
+leaf fn 9 "vs.core/rt-var-flags"
+leaf fn 10 "vs.core/prog--bit-and--2"
+leaf fn 11 "vs.core/rt-nil"
+leaf fn 12 " vw "
+leaf fn 13 "vs.core/rt-var-name"
+leaf fn 14 "vs.core/rt-scat"
+leaf fn 15 "vs.core/rt-map0"
+leaf fn 16 "validator"
+leaf fn 17 "vs.core/-c2-get3"
+leaf fn 18 "java.lang.IllegalStateException"
+leaf fn 19 "Invalid reference state"
+leaf fn 20 "vs.core/prog-h-throwable"
+leaf fn 21 "throw-error"
+leaf fn 22 "vs.core/rt-var-root!"
+leaf fn 23 "vs.core/prog-h-var-notify"
+leaf fn 24 " vs-file-range?"
+leaf fn 25 "vs.core/fr-materialise-lines"
+leaf fn 26 " vs-flat-map?"
+leaf fn 27 "vs.core/flat-map->map"
+inline vs.core/deferred-text?
+inline vs.core/file-range?
+inline vs.core/flat-map?
+inline vs.core/prog-h-var-root!
+layout value collection
+minter a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

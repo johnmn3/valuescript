@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-repl-doc
 source src/vs/core.vs
 span sha256:33514939b0664bb6ee5e100bdcb8732588157d3ed0edd79157e65629414b6bb6 698
-order 2695
+order 1072
 module fn fn.wasm sha256:49aedc5aa0ecffbcd49950e37e0f1033808fcd976ff5718320a592731e6d6159 2981 kind=1
 leaf fn 0 "vs.core/prog-h-str1"
 leaf fn 1 "&"
@@ -54,4 +54,4 @@ leaf fn 46 "vs.core/rt-passoc"
 inline vs.core/prog--resolve--1
 inline vs.core/prog-h-misc-read1
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

@@ -5,7 +5,9 @@ str
 vs.analyzer-scope/nsc-defs-has?
 vs.analyzer-scope/nsc-name
 vs.analyzer/rd-binders-ok?
+vs.analyzer/rd-earlier-reader-desc
 vs.analyzer/rd-earlier-reads?
+vs.analyzer/rd-name-ok?
 vs.analyzer/rd-record!
 vs.analyzer/rd-slurp-arm
 vs.analyzer/rd-trace!

@@ -44,7 +44,7 @@ vs-pos 1 relative
 3872 2 15 9 15 48 or
 3953 2 6 7 26 15 cond
 3955 2 16 31 16 48
-3990 2 -2 40 -2 60 vs.analyzer/stmt-binds-ok?
+3990 2 16 15 16 49 vs.analyzer/stmt-binds-ok?
 4761 2 16 11 16 85
 4763 2 16 50 16 80 vs.analyzer/stmt-rebuild
 5458 2 16 11 16 85
@@ -58,9 +58,9 @@ vs-pos 1 relative
 5756 2 18 11 20 88
 5763 2 20 33 20 50
 5798 2 20 17 20 51 vs.analyzer/stmt-binds-ok?
-6569 2 17 9 17 46 or
+6569 2 20 13 20 87
 6571 2 20 52 20 82 vs.analyzer/stmt-rebuild
-7266 2 17 9 17 46 or
+7266 2 20 13 20 87
 7272 2 18 11 20 88
 7273 2 6 7 26 15 cond
 7274 2 21 13 21 29

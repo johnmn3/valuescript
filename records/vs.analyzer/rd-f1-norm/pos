@@ -8,6 +8,7 @@ vs-pos 1 relative
 648 2 2 3 12 7
 650 2 -30 13 -30 23
 763 2 3 9 3 40 vs.analyzer/f6-direct-head?
+1075 2 -7 28 -7 107 vs.analyzer/f6-row-no-shift?
 1155 2 3 5 11 9
 1157 2 4 15 4 29
 1192 2 4 7 10 14
@@ -20,12 +21,18 @@ vs-pos 1 relative
 1496 2 6 15 6 44 vs.analyzer/f6-direct-head?
 1611 2 -18 28 -18 49
 1697 2 6 15 6 44 vs.analyzer/f6-direct-head?
+1724 2 -8 23 -8 58
+1737 2 6 15 6 44 vs.analyzer/f6-direct-head?
+1972 2 -9 44 -9 59
+1977 2 6 15 6 44 vs.analyzer/f6-direct-head?
 2001 2 6 11 9 15
 2003 2 7 27 7 41
 2038 2 7 13 8 114 vs.analyzer/f6-direct-l4
 2040 2 7 42 7 56
 2075 2 7 13 8 114 vs.analyzer/f6-direct-l4
 2077 2 7 57 7 71
+2100 2 -9 23 -9 61
+2104 2 7 57 7 71
 2112 2 7 13 8 114 vs.analyzer/f6-direct-l4
 2114 2 8 41 8 82
 2131 2 -21 20 -21 38 vs.analyzer/rd-step-rt

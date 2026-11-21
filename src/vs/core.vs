@@ -36,6 +36,7 @@
 ;; implementation at the file's end, but core's doors reach it from line ~1935
 ;; on — declared here, at the head, per the mint session's
 ;; define-or-declare-before-use rule (the E mints' core rows).
+(declare prog-h-var-get-forced prog-h-undefer-all!)
 (declare file-range? deferred-text? file-range file-range-of file-range-shape
          deferred-text deferred-text-of deferred-text-range materialise-text!
          fr-materialise-lines fr-materialise-text fr-tail-end file-slices
@@ -1184,7 +1185,7 @@
     (let [t (rt-txn)]                                 ;; a ref in the transaction in force reads its value there (UP1 C6)
       (if (rt-nil? t) (js/kr.runtime_deref atm) (prog-h-txn-deref t atm)))
     (if (rt-var? atm)
-      (rt-var-get atm)
+      (prog-h-var-get-forced atm)
       (if (prog-h-delay? atm)
         (prog-h-delay-force atm)
         (if (prog-h-reduced? atm)
@@ -9983,7 +9984,7 @@
 ;; a REFERENCE's meta — a var's own map, an atom's aux map's "meta" entry (the 2-arity `atom` keeps it there) — which
 ;; `meta` reads and `reset-meta!` / `alter-meta!` replace, each answering the new map; anything else throws
 (defn prog--var?--1 [x] (rt-var? x))
-(defn prog--var-get--1 [v] (if (rt-var? v) (rt-var-get v) (prog-h-cast-error v)))   ;; nil an NPE, else a CCE (UP1 D1)
+(defn prog--var-get--1 [v] (if (rt-var? v) (prog-h-var-get-forced v) (prog-h-cast-error v)))   ;; nil an NPE, else a CCE (UP1 D1)
 ;; A NAMESPACE is a reference too (clojure.lang.Namespace extends AReference): its meta is the "meta" entry of its state
 ;; in the namespace database (prog-h-ns-state), nil until one is set, replaced by one swap of the database. Anything
 ;; that is no reference refuses as Clojure's (IReference) cast does — nil a NullPointerException, else a
@@ -16613,7 +16614,9 @@
     (if (rt-nil? h)
       (throw (prog-h-throwable "java.lang.UnsupportedOperationException"
                                (rt-scat op " needs the REPL: this artifact was compiled without it (vs compile --repl carries the runtime compiler)")))
-      h)))
+      ;; RUNTIME UNDEFER (CP13): code the REPL compiles now reads vars directly, past prog-h-var-get-forced — every
+      ;; deferred var is forced first, as the analyzer forces them before a form holding a dynamic lookup
+      (do (prog-h-undefer-all!) h))))
 (defn prog--eval--1 [form] (rt-call2 (prog-h-repl "eval") :eval form))
 (defn prog--load-string--1 [s] (rt-call2 (prog-h-repl "load-string") :load-string s))
 (defn prog--load-file--1 [p] (rt-call2 (prog-h-repl "load-file") :load-file p))
@@ -17723,6 +17726,25 @@
 ;; the builder: one struct block, both fields written before it is answered (the leaves are __row-flat's, whole)
 ;; RACE-NK FLAT U1: the hooks program_runtime's rows call for a flat map ($pitems and $wide_of its items, $cnt its rows,
 ;; $eqv_m its =), installed by the builder whenever they are absent, so every flat map that exists has them
+
+;; RUNTIME UNDEFER (CP13): a var read made at RUN TIME — deref of a Var, var-get — answers what Clojure's var holds. A
+;; deferred root (the analyzer's text / lines / flat defs: a deferred-text, a file-range, a flat-map standing for the
+;; string, the vector of lines, the map) is materialised, stored back as the root (as the analyzer's force form does,
+;; rd-force-form), and answered; any other root as it is. Each predicate tests prog-h-struct? first.
+(defn prog-h-var-get-forced [v]
+  (let [x (rt-var-get v)]
+    (if (deferred-text? x)
+      (prog-h-var-root! v (materialise-text! x))
+      (if (file-range? x)
+        (prog-h-var-root! v (fr-materialise-lines x))
+        (if (flat-map? x)
+          (prog-h-var-root! v (flat-map->map x))
+          x)))))
+;; RUNTIME UNDEFER (CP13): every namespace's vars read through prog-h-var-get-forced — each deferred root materialised
+(defn prog-h-undefer-all! []
+  (prog--reduce--3 (fn [_ n] (prog--reduce--3 (fn [_ v] (prog-h-var-get-forced v) nil) nil (prog--vals--1 (prog--ns-interns--1 n))))
+                   nil (prog--all-ns--0))
+  nil)
 (defn flat-map-hooks! []
   (rt-var-set! " vs-flat-map-items" (fn [x] (flat-map-items x)))
   (rt-var-set! " vs-flat-map-count" (fn [x] (flat-map-n x)))

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-invoke-node
 source src/vs/analyzer.vs
 span sha256:b8ab8ba156f92b51c21c4f3d891f7d82463047ae7801f3b167544c83597c69ad 508
-order 955
+order 962
 module fn fn.wasm sha256:bd4f349015a177a8b93abc404a18f9e095da339f3062c829544256d380168f3b 1182 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
@@ -16,4 +16,4 @@ leaf fn 8 "vs.analyzer-scope/form-vec-from-acc"
 inline vs.analyzer/form-vec
 inline vs.analyzer/vs-analyze-child
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

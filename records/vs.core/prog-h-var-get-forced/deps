@@ -1,0 +1,9 @@
+vs.core/deferred-text?
+vs.core/file-range?
+vs.core/flat-map->map
+vs.core/flat-map?
+vs.core/fr-materialise-lines
+vs.core/materialise-text!
+vs.core/prog-h-var-root!
+vs.core/rt-var-get
+vs.macros/defn-core

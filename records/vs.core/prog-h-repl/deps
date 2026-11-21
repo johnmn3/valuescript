@@ -1,4 +1,5 @@
 vs.core/prog-h-throwable
+vs.core/prog-h-undefer-all!
 vs.core/rt-nil?
 vs.core/rt-scat
 vs.core/rt-var-find

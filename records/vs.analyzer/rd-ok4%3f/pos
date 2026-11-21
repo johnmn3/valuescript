@@ -2,16 +2,19 @@
 vs-pos 1 relative
 339 2 2 7 2 25 vs.analyzer/rd-name-ok?
 848 2 2 3 2 111
-850 2 2 30 2 48 vs.analyzer/rd-name-ok?
+850 2 -57 66 -57 89
+941 2 2 30 2 48 vs.analyzer/rd-name-ok?
 1359 2 -3 11 -3 61
 1361 2 2 53 2 71 vs.analyzer/rd-name-ok?
+1705 2 -20 23 -20 84 vs.analyzer/f6-direct-is-sym?
+1718 2 2 53 2 71 vs.analyzer/rd-name-ok?
 1870 2 2 49 2 97
 1872 2 2 72 2 90 vs.analyzer/rd-name-ok?
-2068 2 -27 17 -27 38
-2079 2 2 72 2 90 vs.analyzer/rd-name-ok?
+2068 2 -69 17 -69 34
+2214 2 2 72 2 90 vs.analyzer/rd-name-ok?
+2216 2 -27 13 -27 122
+2229 2 2 72 2 90 vs.analyzer/rd-name-ok?
 2301 2 2 49 2 97
 2307 2 -3 11 -3 61
 2313 2 2 3 2 111
-2314 2 -24 13 -14 24
-2318 2 2 3 2 111
 2319 0 0 0 0 0

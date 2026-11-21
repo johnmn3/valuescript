@@ -1,0 +1,12 @@
++
+<
+=
+form-count
+form-list?
+form-map?
+form-nth
+form-vector?
+vs.analyzer/f6-row-hn
+vs.analyzer/form-set?
+vs.analyzer/rd-reads-kids?
+vs.macros/defn-core

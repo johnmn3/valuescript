@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-read-string
 source src/vs/analyzer.vs
 span sha256:52ec7611ed93f682dbf341e54137caec69b7f1cc2d680b6f7f4ddc5ed7f39882 780
-order 881
+order 888
 module fn fn.wasm sha256:a1beb8c2b48cd5390d49738e9bcf3d9ba023d32aec2b40137560fb4987f1d07b 2275 kind=1
 leaf fn 0 "length"
 leaf fn 1 ""
@@ -18,4 +18,4 @@ leaf fn 10 "vs.analyzer/reader-accum-push"
 inline vs.analyzer/accumulator-4
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

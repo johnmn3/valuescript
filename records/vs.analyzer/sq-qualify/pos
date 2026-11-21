@@ -12,6 +12,8 @@ vs-pos 1 relative
 738 2 2 3 7 114 cond
 740 2 4 81 4 123
 751 2 4 61 4 124 vs.analyzer/sq-split-qualified
+810 2 -8 7 -8 28
+824 2 4 61 4 124 vs.analyzer/sq-split-qualified
 1166 2 2 3 7 114 cond
 1167 2 5 10 5 22 vs.analyzer/sq-core?
 2794 2 5 5 5 67 and

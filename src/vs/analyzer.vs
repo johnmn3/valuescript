@@ -7675,8 +7675,42 @@
     (loop [i from]
       (if (< i n) (if (rd-reads? (form-nth x i) nm sh) true (recur (+ i 1))) false))))
 
-;; does the binding pattern p bind nm: 1 it does (the bare name as an element, at any vector depth) · 0 it does not ·
-;; 2 undecided (the name stands in a map pattern, a default, a qualified spelling): read as a read
+;; does the binding pattern p bind nm: 1 it does (the bare name as an element, at any vector depth, or bound by a map
+;; pattern) · 0 it does not · 2 undecided (a qualified spelling, an :or default or a lookup key that names it): read as a read
+;; MAP PATTERNS (CP13): {:keys [a b] :strs […] :syms […] :as x :or {…}} and {target lookup-key}, as
+;; ed-map destructures them — :keys / :strs / :syms bind each name's NAME part (a symbol, or a keyword under :keys, any
+;; namespace), :as binds its pattern, a target binds as a pattern; an :or default and a lookup key are expressions, read.
+;; MEASURED before (CP12, the emitted cohost 1BRC program): `text def text: read eagerly` — cohost's
+;; io layer binds `{:keys [text pos]}`, which read as a free `text`, so the program's (def text (slurp f)) was refused.
+(declare rd-binds)
+(defn rd-map-kw? [k s] (if (reader-keyword? k) (= (name k) s) false))
+(defn rd-binds-names [v nm]
+  (if (form-vector? v)
+    (let [n (form-count v)]
+      (loop [i 0 r 0]
+        (if (< i n)
+          (let [e (form-nth v i)
+                b (cond (reader-symbol? e) (if (= (reader-symbol-name e) nm) 1 0)
+                        (reader-keyword? e) (if (= (name e) nm) 1 0)
+                        :else (if (< 0 (rd-count e nm)) 2 0))]
+            (if (= b 2) 2 (recur (+ i 1) (if (= b 1) 1 r))))
+          r)))
+    (if (< 0 (rd-count v nm)) 2 0)))
+(defn rd-binds-map [p nm]
+  (let [n (polymorphic-count p)]
+    (loop [i 0 r 0]
+      (if (< (+ i 1) n)
+        (let [k (polymorphic-nth p i)
+              v (polymorphic-nth p (+ i 1))
+              b (cond
+                  (rd-map-kw? k "keys") (rd-binds-names v nm)
+                  (rd-map-kw? k "strs") (rd-binds-names v nm)
+                  (rd-map-kw? k "syms") (rd-binds-names v nm)
+                  (rd-map-kw? k "as") (rd-binds v nm)
+                  (rd-map-kw? k "or") (if (< 0 (rd-count v nm)) 2 0)
+                  :else (let [bk (rd-binds k nm)] (if (= bk 2) 2 (if (< 0 (rd-count v nm)) 2 bk))))]
+          (if (= b 2) 2 (recur (+ i 2) (if (= b 1) 1 r))))
+        (if (< i n) 2 r)))))
 (defn rd-binds [p nm]
   (cond
     (reader-symbol? p)
@@ -7688,6 +7722,7 @@
           (let [b (rd-binds (form-nth p i) nm)]
             (if (= b 2) 2 (recur (+ i 1) (if (= b 1) 1 r))))
           r)))
+    (form-map? p) (rd-binds-map p nm)
     :else (if (< 0 (rd-count p nm)) 2 0)))
 
 ;; one arity of a fn: its params at index i of x, its body after them
@@ -7735,6 +7770,16 @@
 
 ;; may x read the var named nm: a namespace-qualified symbol of that name anywhere, or a bare one that no enclosing
 ;; fn / let / loop of x binds (sh: the name is bound here). Every other binder is read as none: its occurrences count.
+;; inside a syntax-quote template: only an unquote / unquote-splicing's form is code (read as rd-reads? reads code)
+(declare rd-reads? rd-reads-kids?)
+(defn rd-reads-sq? [x nm sh]
+  (if (if (form-list? x) true (if (form-vector? x) true (if (form-map? x) true (form-set? x))))
+    (let [hn (if (form-list? x) (f6-row-hn x) nil)]
+      (if (if (= hn "unquote") true (= hn "unquote-splicing"))
+        (rd-reads-kids? x nm sh 1)
+        (let [n (form-count x)]
+          (loop [i 0] (if (< i n) (if (rd-reads-sq? (form-nth x i) nm sh) true (recur (+ i 1))) false)))))
+    false))
 (defn rd-reads? [x nm sh]
   (cond
     (reader-symbol? x)
@@ -7747,12 +7792,41 @@
         ;; QUOTED DATA IS NO READ (pair 9, re-derived from the race lane's last log): defn's expansion carries its
         ;; param list as quoted data (:arglists (quote ([lines]))), and its symbols read as a read of the var `lines`
         (= hn "quote") false
+        ;; A SYNTAX-QUOTE TEMPLATE IS DATA but its unquotes (CP13): only `~x` / `~@x` inside it are code. MEASURED before
+        ;; (the emitted cohost 1BRC program, 2026-11-21): stock with-local-vars' template holds `(let ((~@ …)) …)`, a
+        ;; let whose bindings are no vector, which rd-reads-let? reads as reading every name — so (def text (slurp f)) was
+        ;; refused
+        (= hn "syntax-quote") (if (< 1 (form-count x)) (rd-reads-sq? (form-nth x 1) nm sh) false)
         (or (= hn "fn") (= hn "fn*") (= hn "defn") (= hn "defn-")) (rd-reads-fn? x nm sh)
         (or (= hn "let") (= hn "let*") (= hn "loop") (= hn "loop*")) (rd-reads-let? x nm sh)
         :else (rd-reads-kids? x nm sh 0)))
     (or (form-vector? x) (form-map? x) (form-set? x)) (rd-reads-kids? x nm sh 0)
     :else false))
 
+;; VS_ROW_TRACE diagnostic: the smallest subform of x that rd-reads? still flags (descending through any child that does)
+(defn rd-read-leaf [x nm]
+  (if (if (form-list? x) true (if (form-vector? x) true (if (form-map? x) true (form-set? x))))
+    (let [n (form-count x)]
+      (loop [i 0]
+        (if (< i n)
+          (if (rd-reads? (form-nth x i) nm false) (rd-read-leaf (form-nth x i) nm) (recur (+ i 1)))
+          x)))
+    x))
+(defn rd-sym-desc [x]
+  (if (reader-symbol? x) (str " SYM ns=" (pr-str (reader-symbol-ns x)) " name=" (pr-str (reader-symbol-name x))) ""))
+;; VS_ROW_TRACE diagnostic: the first earlier root form that reads nm, described, else "none"
+(defn rd-earlier-reader-desc [nm]
+  (let [fs (deref rd-forms)
+        n (count fs)]
+    (loop [i 0]
+      (if (< i n)
+        (let [f (nth fs i)]
+          (if (rd-reads? f nm false)
+            (let [lf (rd-read-leaf f nm)
+                  s (pr-str lf)]
+              (str "form " i "/" n " LEAF " (if (> (count s) 400) (subs s 0 400) s) (rd-sym-desc lf)))
+            (recur (+ i 1))))
+        "none"))))
 ;; may any earlier root form of this compile read nm, or look a name up from data
 (defn rd-earlier-reads? [nm]
   (let [fs (deref rd-forms)
@@ -7760,9 +7834,11 @@
     (loop [i 0]
       (if (< i n)
         (let [f (nth fs i)]
+          ;; RUNTIME UNDEFER (CP13): an earlier form's dynamic lookup no longer refuses the deferral — a run-time var
+          ;; read forces a deferred root (core.vs prog-h-var-get-forced)
           (if (rd-reads? f nm false)
             true
-            (if (rd-dyn? f) true (recur (+ i 1)))))
+            (recur (+ i 1))))
         false))))
 
 ;; ── the record ──
@@ -7858,7 +7934,14 @@
     (if (if (vs.analyzer-scope/nsc-defs-has? ns tnm)
           true
           (if (rd-binders-ok? ns) (rd-earlier-reads? tnm) true))
-      (do (rd-trace! (str "text def " tnm ": read eagerly (an earlier form may read the name, or the name is taken)")) nil)
+      (do (rd-trace! (str "text def " tnm ": read eagerly (an earlier form may read the name, or the name is taken)"))
+          ;; VS_ROW_TRACE diagnostic: which condition refused, and the earlier form that reads
+          (rd-trace! (str "text def " tnm " WHY taken=" (vs.analyzer-scope/nsc-defs-has? ns tnm)
+                          " binders-ok=" (rd-binders-ok? ns)
+                          " fn=" (rd-name-ok? ns "fn") " defn=" (rd-name-ok? ns "defn") " defn-=" (rd-name-ok? ns "defn-")
+                          " let=" (rd-name-ok? ns "let") " loop=" (rd-name-ok? ns "loop")
+                          " reader=" (rd-earlier-reader-desc tnm)))
+          nil)
       (do (rd-record! tnm "text" (vs.analyzer-scope/nsc-name ns))
           (reset! rd-slurp-arm true)
           (rd-trace! (str "text def " tnm ": deferred"))

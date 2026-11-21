@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/coll-nth-total
 source src/vs/core.vs
 span sha256:f824ba04f484b32996b03bda3821babac5e5900fa55a0a7fe9e72c47977d89a1 1652
-order 313
+order 83
 module fn fn.wasm sha256:286cbb4dd8b9449bc3d4f4e0e5ce6c9a507201451864bc45d9c2fc3deda4d13c 4319 kind=1
 leaf fn 0 "vs.core/js-typeof"
 leaf fn 1 "number"
@@ -40,4 +40,4 @@ inline vs.core/coll-nth-oob
 inline vs.core/consish?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value collection
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

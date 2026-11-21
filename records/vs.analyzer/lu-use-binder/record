@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-use-binder
 source src/vs/analyzer.vs
 span sha256:532f10a32c6a12c590df21fdbcedd357716f2580d65113bd784c77198f20df9e 1220
-order 1193
+order 1200
 module fn fn.wasm sha256:0de6149d4c66a222d7baaa440c047019c4c18b81dd6c7a5019534f4db31b58bb 3900 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
@@ -18,4 +18,4 @@ inline vs.analyzer/lu-max
 inline vs.analyzer/lu-use-from
 inline vs.analyzer/lu-x?
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

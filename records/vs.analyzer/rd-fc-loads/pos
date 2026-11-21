@@ -67,13 +67,8 @@ vs-pos 1 relative
 4964 2 4 5 14 115
 4965 2 2 3 16 13 cond
 4966 2 15 5 15 21
-5082 2 -9 19 -9 57 vs.analyzer/f6-direct-is-sym?
+5082 2 2 3 16 13 cond
 5084 2 15 40 15 71
 5096 2 15 22 15 72 vs.analyzer/rd-fc-map-kids
-5499 2 -9 19 -9 57 vs.analyzer/f6-direct-is-sym?
-5503 2 2 3 16 13 cond
+5499 2 2 3 16 13 cond
 5504 0 0 0 0 0
-== clo-6c76dbbcca0efc95
-vs-pos 1 relative
-325 2 11 33 11 53
-338 0 0 0 0 0

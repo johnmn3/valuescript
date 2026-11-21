@@ -34,6 +34,8 @@ vs-pos 1 relative
 3146 2 10 33 10 71 and
 3230 2 10 29 10 147
 3232 2 10 82 10 113 vs.analyzer/lu-use-from
+3358 2 -36 23 -36 38
+3557 2 10 82 10 113 vs.analyzer/lu-use-from
 3570 2 10 72 10 114 vs.analyzer/lu-max
 3616 2 10 29 10 147
 3617 2 10 115 10 146 vs.analyzer/lu-use-from
@@ -94,7 +96,7 @@ vs-pos 1 relative
 8562 2 21 13 21 48 and
 8646 2 14 11 23 53 cond
 8648 2 21 53 21 71
-8739 2 -69 102 -69 131 vs.analyzer/local-head?
+8739 2 21 49 21 76
 8747 2 14 11 23 53 cond
 8750 2 22 13 22 35
 8843 2 14 11 23 53 cond

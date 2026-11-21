@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/text-full-name
 source src/vs/analyzer.vs
 span sha256:906dba72d0f12ac7d594824819a09ce6ba84cf40623ef23e3d056a809f07a398 1236
-order 939
+order 946
 module fn fn.wasm sha256:cdee057493b87769a8ee28aee84267c19f16170d8853fe33708f03a6d9101df9 2670 kind=1
 leaf fn 0 "clojure.string/index-of"
 leaf fn 1 "values-equal"
@@ -33,4 +33,4 @@ leaf fn 25 "vs.analyzer-scope/nsc-lang?"
 leaf fn 26 "vs.analyzer/cljs-lowering?"
 inline vs.analyzer/text-chars-ns?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/async-iter-next
 source src/vs/core.vs
 span sha256:294dc5d7b483fa0d6c969e2d4f147822592e27d3e0faf04179668cedd9954e44 403
-order 241
+order 43
 module fn fn.wasm sha256:197d3c643cac10983072aef8381e0bc67fe9c0c9cb82c693f2d58efdbab26e6d 577 kind=1
 module clo-078a2bcaa0bb9eef clo-078a2bcaa0bb9eef.wasm sha256:300a813a871e397ae60b092331c7040c8e6b760166912b9952a5fcdb82ec6ecc 685 kind=1 cid=clo-078a2bcaa0bb9eef capc=1 argc=1
 leaf fn 0 "\x02:it"
@@ -25,4 +25,4 @@ leaf clo-078a2bcaa0bb9eef 8 "vs.core/async-st-put!"
 inline vs.core/async-iter-result
 inline vs.core/prog-h-async-next
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

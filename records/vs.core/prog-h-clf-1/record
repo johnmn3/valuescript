@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-clf-1
 source src/vs/core.vs
 span sha256:8744a6733990ec3f5af51d1d3ca8e84936d97f63589b44194970e155c366d936 3973
-order 2765
+order 1111
 module fn fn.wasm sha256:7478588c9fe3ab1cf03b4e04435e8f399d2a4c5caf1ef5e2380984fe3c427e27 16004 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog-h-clf-params"
@@ -106,4 +106,4 @@ inline vs.core/prog-h-clf-unsupported
 inline vs.core/prog-h-pp-w
 inline vs.core/prog-h-pr1
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

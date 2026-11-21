@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/accumulator-from-args
 source src/vs/analyzer.vs
 span sha256:fa8a68bd7833d4cf216232c119f8861ad62e1b665ef4abcc03981e5c43aceb29 214
-order 812
+order 819
 module fn fn.wasm sha256:b706cc50fd94ad0a2149de2730179d7230213cd2ca7c70d42e7c66c0c5f18c24 614 kind=1
 leaf fn 0 "count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
@@ -10,4 +10,4 @@ leaf fn 2 "nth"
 leaf fn 3 "vs.analyzer/accumulator-push"
 leaf fn 4 "vs.analyzer/form-slice"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

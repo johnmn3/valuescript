@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-expand-template
 source src/vs/analyzer.vs
 span sha256:ffa7712171170aedbac41874c02a38f9463c8176a0e47e5353c99e8ed067b0bf 1436
-order 693
+order 700
 module fn fn.wasm sha256:eac4c06250466f744a99a85e378d3c98caac18fec70b5d14ed6e35b241e1c03f 2784 kind=1
 module clo-9297d01e7f082ea7 clo-9297d01e7f082ea7.wasm sha256:16259ffc50dd9ea452a2a7b19314a224162fc8f68c11aeb6c5279027d3cdd461 363 kind=1 cid=clo-9297d01e7f082ea7 capc=1 argc=1
 leaf fn 0 "vs.analyzer/template-bindings-has?"
@@ -19,4 +19,4 @@ leaf fn 10 "_type"
 leaf fn 11 "vs.analyzer/set-property"
 leaf clo-9297d01e7f082ea7 0 "vs.analyzer/vs-expand-template"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

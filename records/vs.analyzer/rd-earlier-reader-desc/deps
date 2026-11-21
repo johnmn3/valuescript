@@ -1,0 +1,14 @@
++
+<
+>
+count
+deref
+nth
+pr-str
+str
+subs
+vs.analyzer/rd-forms
+vs.analyzer/rd-read-leaf
+vs.analyzer/rd-reads?
+vs.analyzer/rd-sym-desc
+vs.macros/defn-core

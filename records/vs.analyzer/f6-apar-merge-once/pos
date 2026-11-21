@@ -216,6 +216,8 @@ vs-pos 1 relative
 6188 2 10 9 62 61
 6189 2 62 18 62 25
 6195 2 62 26 62 59 vs.analyzer/f6-apar-extend-one
+6303 2 -40 50 -40 57
+6312 2 62 26 62 59 vs.analyzer/f6-apar-extend-one
 6471 2 10 9 62 61
 6494 2 7 5 63 34
 6495 2 63 7 63 33 vs.analyzer/f6-apar-v3

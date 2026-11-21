@@ -5,17 +5,5 @@ vs-pos 1 relative
 745 2 2 3 2 82
 747 2 2 56 2 76
 761 2 2 37 2 77 vs.analyzer/scope-local
-776 2 -97 43 -97 57
-831 2 -93 86 -93 119
-835 2 2 37 2 77 vs.analyzer/scope-local
-843 2 -111 43 -111 83 vs.analyzer/accumulator-2
-853 2 2 37 2 77 vs.analyzer/scope-local
-884 2 -116 79 -116 113 vs.analyzer/cljs-path-form
-909 2 2 37 2 77 vs.analyzer/scope-local
-920 2 -93 64 -93 78
-941 2 -81 15 -81 50
-943 2 2 37 2 77 vs.analyzer/scope-local
-949 2 -83 85 -83 92
-1020 2 2 37 2 77 vs.analyzer/scope-local
 1032 2 2 3 2 82
 1038 0 0 0 0 0

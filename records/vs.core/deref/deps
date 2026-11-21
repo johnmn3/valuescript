@@ -10,6 +10,7 @@ vs.core/prog-h-promise?
 vs.core/prog-h-reduced?
 vs.core/prog-h-throwable
 vs.core/prog-h-txn-deref
+vs.core/prog-h-var-get-forced
 vs.core/prog-h-vfuture?
 vs.core/rt-call0
 vs.core/rt-fn?
@@ -17,6 +18,5 @@ vs.core/rt-map?
 vs.core/rt-nil
 vs.core/rt-nil?
 vs.core/rt-txn
-vs.core/rt-var-get
 vs.core/rt-var?
 vs.macros/defn-core

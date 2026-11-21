@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-push
 source src/vs/analyzer.vs
 span sha256:b73e415735004de5987d1d5b600f09bfb62e7920ac5f182fe37a15d9e52a89f2 4047
-order 1207
+order 1214
 module fn fn.wasm sha256:a2a7b921cf7d4da97f53e29c7fb6cf38f9df2566b3309fcef69c701cbbb3f272 14288 kind=1
 leaf fn 0 "vs.analyzer/lu-has-recur?"
 leaf fn 1 "vs.analyzer/form-set?"
@@ -52,4 +52,4 @@ inline vs.analyzer/lu-with-last
 inline vs.analyzer/mx-acc-onto
 inline vs.analyzer/mx-next-n
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

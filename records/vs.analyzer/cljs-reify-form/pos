@@ -2,8 +2,13 @@
 vs-pos 1 relative
 329 2 2 13 2 34 vs.analyzer/java-reify-site!
 340 2 -3 40 -3 63
-490 2 2 13 2 34 vs.analyzer/java-reify-site!
-596 2 -5 26 -4 85 vs.analyzer/__vs-jsConcat
+490 2 -94 22 -94 39
+512 2 -106 14 -106 32
+529 2 -95 34 -95 48
+538 2 -106 14 -106 32
+573 2 -94 22 -94 39
+595 2 2 13 2 34 vs.analyzer/java-reify-site!
+596 2 -91 93 -91 113
 598 2 3 13 3 44
 607 2 -5 26 -4 85 vs.analyzer/__vs-jsConcat
 609 2 4 38 4 60

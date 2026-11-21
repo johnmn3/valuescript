@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-ident-char?
 source src/vs/analyzer.vs
 span sha256:3da93a6d8a545636ebcae424f5e15b5eef977fb11b8fb18cb0e92af5d7c6940e 70
-order 876
+order 883
 module fn fn.wasm sha256:a83c960dd963b80f16962d8263bef92d0ce1776c73c621fe4fb96a6205e23e61 1097 kind=1
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-or-equal"
@@ -10,4 +10,4 @@ leaf fn 2 "values-equal"
 inline vs.analyzer/wit-alpha?
 inline vs.analyzer/wit-digit?
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

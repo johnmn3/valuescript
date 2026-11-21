@@ -1,0 +1,11 @@
++
+<
+=
+polymorphic-count
+polymorphic-nth
+vs.analyzer/rd-binds
+vs.analyzer/rd-binds-names
+vs.analyzer/rd-count
+vs.analyzer/rd-map-kw?
+vs.macros/cond-core
+vs.macros/defn-core
