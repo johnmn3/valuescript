@@ -1159,3 +1159,38 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   in this entry; it is the next unit, with a pin test of `(eval 'ns/lines)` after a deferred def answering the lines.
 - Other open, measured: 4-worker runs of the emitted program die intermittently on CP12 (`RUN-TRIP form 929
   ClassCastException String -> Number`, 5 of 6); pscr_agg_test walls on CP11 and CP12 (form 34); value-def call ~1,000x.
+
+### Nov 21, 8:50 AM – 4:55 PM ET — the RUNTIME UNDEFER SPIKE (operator: "spike out this do-it-at-runtime bit")
+Spike branch spike/runtime-undefer in /home/user/wt/vs-spike (LOCAL, not pushed); its diff over e7f4850e2f is
+runtime-undefer-spike.patch beside this LOG; the semantics probe is undefer_probe.vs (vanilla 1BRC + four fns defined
+ABOVE the deferred defs that read them only by run-time lookup: eval, @(resolve …), var-get of ns-resolve, @ of
+ns-interns; a mode arg picks the path). Every number below: v500k, VS_MESH_FOLD=0, the pair named.
+- **What the deferral is.** analyzer.vs §ROW v2 + DEFER (:6749): `(def text (slurp f))` / `(def lines (split-lines
+  text))` hold stand-ins (a deferred-text, a file-range; a flat-map for the site) until something reads them; the analyzer
+  inserts a force before every LATER root form that may read them, and refuses the deferral when an EARLIER form may
+  (rd-earlier-reads?). The stand-in is observable from Clojure code wherever no force runs.
+- **JVM Clojure 1.12.0** (the probe, the same file): every path answers PersistentVector 500000 / String 6856998.
+- **CP12 (today):** the probe's earlier fns hold dyn names → eager: slurp 51–69, split 1,002–1,433, fold 4,259–5,791 ms;
+  the four answers JVM's (eval needs --repl). Reduced cohost (adapter forms 0–25 + vanilla): fold 16,896–18,042 ms.
+- **Spike (A) analyzer: an earlier form's dyn names no longer refuse; (C) core: deref of a Var and var-get force a
+  deferred root (prog-h-var-get-forced, the root stored back as rd-force-form does).** Probe: slurp 1, split 0, fold
+  39–56 ms; resolve / var-get / ns-interns answer JVM's; **eval (--repl) answered `vs.core.FileRange :neither`** — the
+  stand-in leaks to Clojure code on the one path C did not cover: dropping the refusal ALONE breaks Clojure semantics.
+  Reduced cohost: fold 43–65 ms.
+- **Spike 2 (+ prog-h-repl forces every deferred var before eval / load-string / load-file / macroexpand; rd-binds
+  reads map destructuring):** probe, all FOUR paths answer JVM's values, fold 43–53 ms. cohost.adapter / cohost.hosts.vs
+  requires: 46 / 41 ms.
+- **The full emitted program still refused — traced (VS_ROW_TRACE reaches the builder only when it is run directly; the
+  launcher drops it).** A diagnostic (rd-earlier-reader-desc / rd-read-leaf) named, in turn: `{:keys [text pos]}` in
+  cohost's io layer (fixed by rd-binds' map arm), then form 30935/33526 — stock **with-local-vars**' syntax-quote
+  template `(let ((~@ …)) …)`: rd-reads? walked template data as code, and a let whose bindings are no vector reads every
+  name. **Fix: rd-reads? reads a syntax-quote template as data but its unquotes** (as it already reads quote).
+- **Spike 5, the full emitted cohost program (cohost_vanilla10.vs of boot19, 230,300 B), traced:** `text def text:
+  deferred` · `lines def lines: the file-range of text` · `site: stats takes the streamed row fold over lines`.
+  **Compiled by the spike builder (in-process route, VS_CLI_COMPILE=windowed; 1,455 s): fold 25 / 31 / 43 ms, slurp
+  1–3, split 0, hash 9259dd6c5f124c92** — plain vanilla 26 (vs run), CP7's bar 38.
+- **CORRECTION, mine:** the timed full-program runs on spikes 1, 2 and 5 (12.4–14.9 s) measured the WRONG compiler:
+  `vs compile` of a macro-defining program takes THE SESSION, whose macro image is linked from the records of the tree
+  bin/vs lives in (main's), not the spike pair's. Only the in-process compile above measures the spike.
+- Not done: a 4-worker run; `vs mesh` (it compiles on the session route too — the spike must land first); the 4-worker
+  ClassCastException on CP12 is unexamined.

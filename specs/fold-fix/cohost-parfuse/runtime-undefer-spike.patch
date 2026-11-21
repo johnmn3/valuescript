@@ -1,0 +1,212 @@
+diff --git a/src/vs/analyzer.vs b/src/vs/analyzer.vs
+index 081767cbef..b7b97b469b 100644
+--- a/src/vs/analyzer.vs
++++ b/src/vs/analyzer.vs
+@@ -7675,8 +7675,42 @@
+     (loop [i from]
+       (if (< i n) (if (rd-reads? (form-nth x i) nm sh) true (recur (+ i 1))) false))))
+ 
+-;; does the binding pattern p bind nm: 1 it does (the bare name as an element, at any vector depth) · 0 it does not ·
+-;; 2 undecided (the name stands in a map pattern, a default, a qualified spelling): read as a read
++;; does the binding pattern p bind nm: 1 it does (the bare name as an element, at any vector depth, or bound by a map
++;; pattern) · 0 it does not · 2 undecided (a qualified spelling, an :or default or a lookup key that names it): read as a read
++;; MAP PATTERNS (SPIKE, runtime undefer): {:keys [a b] :strs […] :syms […] :as x :or {…}} and {target lookup-key}, as
++;; ed-map destructures them — :keys / :strs / :syms bind each name's NAME part (a symbol, or a keyword under :keys, any
++;; namespace), :as binds its pattern, a target binds as a pattern; an :or default and a lookup key are expressions, read.
++;; MEASURED before (CP12 + the dyn-name spike, the emitted cohost 1BRC program): `text def text: read eagerly` — cohost's
++;; io layer binds `{:keys [text pos]}`, which read as a free `text`, so the program's (def text (slurp f)) was refused.
++(declare rd-binds)
++(defn rd-map-kw? [k s] (if (reader-keyword? k) (= (name k) s) false))
++(defn rd-binds-names [v nm]
++  (if (form-vector? v)
++    (let [n (form-count v)]
++      (loop [i 0 r 0]
++        (if (< i n)
++          (let [e (form-nth v i)
++                b (cond (reader-symbol? e) (if (= (reader-symbol-name e) nm) 1 0)
++                        (reader-keyword? e) (if (= (name e) nm) 1 0)
++                        :else (if (< 0 (rd-count e nm)) 2 0))]
++            (if (= b 2) 2 (recur (+ i 1) (if (= b 1) 1 r))))
++          r)))
++    (if (< 0 (rd-count v nm)) 2 0)))
++(defn rd-binds-map [p nm]
++  (let [n (polymorphic-count p)]
++    (loop [i 0 r 0]
++      (if (< (+ i 1) n)
++        (let [k (polymorphic-nth p i)
++              v (polymorphic-nth p (+ i 1))
++              b (cond
++                  (rd-map-kw? k "keys") (rd-binds-names v nm)
++                  (rd-map-kw? k "strs") (rd-binds-names v nm)
++                  (rd-map-kw? k "syms") (rd-binds-names v nm)
++                  (rd-map-kw? k "as") (rd-binds v nm)
++                  (rd-map-kw? k "or") (if (< 0 (rd-count v nm)) 2 0)
++                  :else (let [bk (rd-binds k nm)] (if (= bk 2) 2 (if (< 0 (rd-count v nm)) 2 bk))))]
++          (if (= b 2) 2 (recur (+ i 2) (if (= b 1) 1 r))))
++        (if (< i n) 2 r)))))
+ (defn rd-binds [p nm]
+   (cond
+     (reader-symbol? p)
+@@ -7688,6 +7722,7 @@
+           (let [b (rd-binds (form-nth p i) nm)]
+             (if (= b 2) 2 (recur (+ i 1) (if (= b 1) 1 r))))
+           r)))
++    (form-map? p) (rd-binds-map p nm)
+     :else (if (< 0 (rd-count p nm)) 2 0)))
+ 
+ ;; one arity of a fn: its params at index i of x, its body after them
+@@ -7735,6 +7770,16 @@
+ 
+ ;; may x read the var named nm: a namespace-qualified symbol of that name anywhere, or a bare one that no enclosing
+ ;; fn / let / loop of x binds (sh: the name is bound here). Every other binder is read as none: its occurrences count.
++;; inside a syntax-quote template: only an unquote / unquote-splicing's form is code (read as rd-reads? reads code)
++(declare rd-reads? rd-reads-kids?)
++(defn rd-reads-sq? [x nm sh]
++  (if (if (form-list? x) true (if (form-vector? x) true (if (form-map? x) true (form-set? x))))
++    (let [hn (if (form-list? x) (f6-row-hn x) nil)]
++      (if (if (= hn "unquote") true (= hn "unquote-splicing"))
++        (rd-reads-kids? x nm sh 1)
++        (let [n (form-count x)]
++          (loop [i 0] (if (< i n) (if (rd-reads-sq? (form-nth x i) nm sh) true (recur (+ i 1))) false)))))
++    false))
+ (defn rd-reads? [x nm sh]
+   (cond
+     (reader-symbol? x)
+@@ -7747,12 +7792,41 @@
+         ;; QUOTED DATA IS NO READ (pair 9, re-derived from the race lane's last log): defn's expansion carries its
+         ;; param list as quoted data (:arglists (quote ([lines]))), and its symbols read as a read of the var `lines`
+         (= hn "quote") false
++        ;; A SYNTAX-QUOTE TEMPLATE IS DATA but its unquotes (SPIKE): only `~x` / `~@x` inside it are code. MEASURED before
++        ;; (the emitted cohost 1BRC program on the spike pair): stock with-local-vars' template holds `(let ((~@ …)) …)`, a
++        ;; let whose bindings are no vector, which rd-reads-let? reads as reading every name — so (def text (slurp f)) was
++        ;; refused
++        (= hn "syntax-quote") (if (< 1 (form-count x)) (rd-reads-sq? (form-nth x 1) nm sh) false)
+         (or (= hn "fn") (= hn "fn*") (= hn "defn") (= hn "defn-")) (rd-reads-fn? x nm sh)
+         (or (= hn "let") (= hn "let*") (= hn "loop") (= hn "loop*")) (rd-reads-let? x nm sh)
+         :else (rd-reads-kids? x nm sh 0)))
+     (or (form-vector? x) (form-map? x) (form-set? x)) (rd-reads-kids? x nm sh 0)
+     :else false))
+ 
++;; SPIKE diagnostic: the smallest subform of x that rd-reads? still flags (descending through any child that does)
++(defn rd-read-leaf [x nm]
++  (if (if (form-list? x) true (if (form-vector? x) true (if (form-map? x) true (form-set? x))))
++    (let [n (form-count x)]
++      (loop [i 0]
++        (if (< i n)
++          (if (rd-reads? (form-nth x i) nm false) (rd-read-leaf (form-nth x i) nm) (recur (+ i 1)))
++          x)))
++    x))
++(defn rd-sym-desc [x]
++  (if (reader-symbol? x) (str " SYM ns=" (pr-str (reader-symbol-ns x)) " name=" (pr-str (reader-symbol-name x))) ""))
++;; SPIKE diagnostic: the first earlier root form that reads nm, described, else "none"
++(defn rd-earlier-reader-desc [nm]
++  (let [fs (deref rd-forms)
++        n (count fs)]
++    (loop [i 0]
++      (if (< i n)
++        (let [f (nth fs i)]
++          (if (rd-reads? f nm false)
++            (let [lf (rd-read-leaf f nm)
++                  s (pr-str lf)]
++              (str "form " i "/" n " LEAF " (if (> (count s) 400) (subs s 0 400) s) (rd-sym-desc lf)))
++            (recur (+ i 1))))
++        "none"))))
+ ;; may any earlier root form of this compile read nm, or look a name up from data
+ (defn rd-earlier-reads? [nm]
+   (let [fs (deref rd-forms)
+@@ -7760,9 +7834,11 @@
+     (loop [i 0]
+       (if (< i n)
+         (let [f (nth fs i)]
++          ;; SPIKE (runtime undefer): an earlier form's dynamic lookup no longer refuses the deferral — a run-time var
++          ;; read forces a deferred root (core.vs prog-h-var-get-forced)
+           (if (rd-reads? f nm false)
+             true
+-            (if (rd-dyn? f) true (recur (+ i 1)))))
++            (recur (+ i 1))))
+         false))))
+ 
+ ;; ── the record ──
+@@ -7858,7 +7934,14 @@
+     (if (if (vs.analyzer-scope/nsc-defs-has? ns tnm)
+           true
+           (if (rd-binders-ok? ns) (rd-earlier-reads? tnm) true))
+-      (do (rd-trace! (str "text def " tnm ": read eagerly (an earlier form may read the name, or the name is taken)")) nil)
++      (do (rd-trace! (str "text def " tnm ": read eagerly (an earlier form may read the name, or the name is taken)"))
++          ;; SPIKE diagnostic: which condition, and the earlier form that reads
++          (rd-trace! (str "text def " tnm " WHY taken=" (vs.analyzer-scope/nsc-defs-has? ns tnm)
++                          " binders-ok=" (rd-binders-ok? ns)
++                          " fn=" (rd-name-ok? ns "fn") " defn=" (rd-name-ok? ns "defn") " defn-=" (rd-name-ok? ns "defn-")
++                          " let=" (rd-name-ok? ns "let") " loop=" (rd-name-ok? ns "loop")
++                          " reader=" (rd-earlier-reader-desc tnm)))
++          nil)
+       (do (rd-record! tnm "text" (vs.analyzer-scope/nsc-name ns))
+           (reset! rd-slurp-arm true)
+           (rd-trace! (str "text def " tnm ": deferred"))
+diff --git a/src/vs/core.vs b/src/vs/core.vs
+index b377006cf3..1e59f97c63 100644
+--- a/src/vs/core.vs
++++ b/src/vs/core.vs
+@@ -36,6 +36,7 @@
+ ;; implementation at the file's end, but core's doors reach it from line ~1935
+ ;; on — declared here, at the head, per the mint session's
+ ;; define-or-declare-before-use rule (the E mints' core rows).
++(declare prog-h-var-get-forced prog-h-undefer-all!)
+ (declare file-range? deferred-text? file-range file-range-of file-range-shape
+          deferred-text deferred-text-of deferred-text-range materialise-text!
+          fr-materialise-lines fr-materialise-text fr-tail-end file-slices
+@@ -1184,7 +1185,7 @@
+     (let [t (rt-txn)]                                 ;; a ref in the transaction in force reads its value there (UP1 C6)
+       (if (rt-nil? t) (js/kr.runtime_deref atm) (prog-h-txn-deref t atm)))
+     (if (rt-var? atm)
+-      (rt-var-get atm)
++      (prog-h-var-get-forced atm)
+       (if (prog-h-delay? atm)
+         (prog-h-delay-force atm)
+         (if (prog-h-reduced? atm)
+@@ -9983,7 +9984,7 @@
+ ;; a REFERENCE's meta — a var's own map, an atom's aux map's "meta" entry (the 2-arity `atom` keeps it there) — which
+ ;; `meta` reads and `reset-meta!` / `alter-meta!` replace, each answering the new map; anything else throws
+ (defn prog--var?--1 [x] (rt-var? x))
+-(defn prog--var-get--1 [v] (if (rt-var? v) (rt-var-get v) (prog-h-cast-error v)))   ;; nil an NPE, else a CCE (UP1 D1)
++(defn prog--var-get--1 [v] (if (rt-var? v) (prog-h-var-get-forced v) (prog-h-cast-error v)))   ;; nil an NPE, else a CCE (UP1 D1)
+ ;; A NAMESPACE is a reference too (clojure.lang.Namespace extends AReference): its meta is the "meta" entry of its state
+ ;; in the namespace database (prog-h-ns-state), nil until one is set, replaced by one swap of the database. Anything
+ ;; that is no reference refuses as Clojure's (IReference) cast does — nil a NullPointerException, else a
+@@ -16613,7 +16614,9 @@
+     (if (rt-nil? h)
+       (throw (prog-h-throwable "java.lang.UnsupportedOperationException"
+                                (rt-scat op " needs the REPL: this artifact was compiled without it (vs compile --repl carries the runtime compiler)")))
+-      h)))
++      ;; SPIKE (runtime undefer): code the REPL compiles now reads vars directly, past prog-h-var-get-forced — every
++      ;; deferred var is forced first, as the analyzer forces them before a form holding a dynamic lookup
++      (do (prog-h-undefer-all!) h))))
+ (defn prog--eval--1 [form] (rt-call2 (prog-h-repl "eval") :eval form))
+ (defn prog--load-string--1 [s] (rt-call2 (prog-h-repl "load-string") :load-string s))
+ (defn prog--load-file--1 [p] (rt-call2 (prog-h-repl "load-file") :load-file p))
+@@ -17723,6 +17726,25 @@
+ ;; the builder: one struct block, both fields written before it is answered (the leaves are __row-flat's, whole)
+ ;; RACE-NK FLAT U1: the hooks program_runtime's rows call for a flat map ($pitems and $wide_of its items, $cnt its rows,
+ ;; $eqv_m its =), installed by the builder whenever they are absent, so every flat map that exists has them
++
++;; SPIKE (runtime undefer): a var read made at RUN TIME — deref of a Var, var-get — answers what Clojure's var holds. A
++;; deferred root (the analyzer's text / lines / flat defs: a deferred-text, a file-range, a flat-map standing for the
++;; string, the vector of lines, the map) is materialised, stored back as the root (as the analyzer's force form does,
++;; rd-force-form), and answered; any other root as it is. Each predicate tests prog-h-struct? first.
++(defn prog-h-var-get-forced [v]
++  (let [x (rt-var-get v)]
++    (if (deferred-text? x)
++      (prog-h-var-root! v (materialise-text! x))
++      (if (file-range? x)
++        (prog-h-var-root! v (fr-materialise-lines x))
++        (if (flat-map? x)
++          (prog-h-var-root! v (flat-map->map x))
++          x)))))
++;; SPIKE (runtime undefer): every namespace's vars read through prog-h-var-get-forced — each deferred root materialised
++(defn prog-h-undefer-all! []
++  (prog--reduce--3 (fn [_ n] (prog--reduce--3 (fn [_ v] (prog-h-var-get-forced v) nil) nil (prog--vals--1 (prog--ns-interns--1 n))))
++                   nil (prog--all-ns--0))
++  nil)
+ (defn flat-map-hooks! []
+   (rt-var-set! " vs-flat-map-items" (fn [x] (flat-map-items x)))
+   (rt-var-set! " vs-flat-map-count" (fn [x] (flat-map-n x)))
