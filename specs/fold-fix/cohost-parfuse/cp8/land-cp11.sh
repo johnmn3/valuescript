@@ -1,8 +1,10 @@
 #!/bin/bash
 # land-cp11.sh <work> — CP11: a records-only landing (no kernel.wasm / runtime.wasm change) of program_runtime.vs's wide
 # variadic reframes (wide_lam takes a rest-param fn value of 8+ fixed params; va_mark gives a single-arity rest defn of 9+
-# params $wide_rest_def and vw:; the value wraps take six fixed under vw:). program_runtime.vs is assembled into the link's
-# template from source (bake-cut -> dsl-emit), so: linkstream · byform-link (KERNEL_KEYSTREAM=1) · byform-land · the nine
+# params $wide_rest_def and vw:; the value wraps take six fixed under vw:). The link's template assembles program_runtime
+# from its K1 RECORDS (bake-cut's fold, records/vs.kernel.wasm.program-runtime), not the source: the four defns are
+# re-encoded first (specs/macro/tools/ndefn.sh; the first run of this script, over the old records, linked the CP10 pair
+# byte for byte and the test read 8/44). Then: linkstream · byform-link (KERNEL_KEYSTREAM=1) · byform-land · the nine
 # files · the change's own test (wide_variadic_test). No tracked file may change while it runs; the script checks the
 # tree before the land. ONE log on stdout; failures write DIE. The census below: kernel.wasm must already be K1.
 set -uo pipefail
