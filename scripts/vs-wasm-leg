@@ -3030,6 +3030,8 @@ compile_cache_key() {
       done < <(lib_chain "$VSROOT/src/vs/repl/embed.vs"; printf '%s\n' "$VSROOT/src/vs/repl/embed.vs")
     fi
     printf 'builder\n'; sha256sum < "$ARTIFACT"
+    # a program THE SESSION compiles is compiled by the session image's analyzer: its identity is part of the key
+    session_route "$FILE" && printf 'session-image %s\n' "$(_session_image_id "$VSROOT" "$ARTIFACT")"
     # THE SERVED STREAM: a module linked over a stream is that stream's (its directory names its compiler, roots and pin)
     printf 'eve-stream=%s\n' "$(basename "${VS_EVE_STREAM_USE:-none}")"
     if [ -f "$CORE" ]; then printf 'core\n'; sha256sum < "$CORE"; else printf 'no-core\n'; fi
@@ -3875,6 +3877,7 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- argsâ€
   if [ "$host" = embed ] && [ "${VS_MESH_RUN_CACHE:-1}" != 0 ]; then
     local sw n md mk paths=()
     sw=""; for n in "${GUEST_SWITCHES[@]}"; do sw="$sw ${n}=${!n:-}"; done
+    session_route "$file" && sw="$sw session-image=$(_session_image_id "$VSROOT" "$ARTIFACT")"
     case "$file" in /*) mk="$file" ;; *) mk="$PWD/$file" ;; esac
     md="${XDG_CACHE_HOME:-$HOME/.cache}/vs/mesh-run/${mk//\//%}"
     paths=("$(realpath "$file")")
@@ -4637,6 +4640,16 @@ self_test() {
   [ -n "$kset" ] && [ -n "$kunset" ] && [ "$kset" != "$kunset" ] \
     && ok "compile cache key changes with VS_F5 set ($kunset -> $kset)" \
     || no "compile cache key: unset=[$kunset] VS_F5=1=[$kset]"
+
+  # 18. THE SESSION IMAGE IN THE KEY: a program THE SESSION compiles (it defines a macro) keys its compile on the session
+  #     image (_session_image_id), so a new analyzer in the image is never served the old image's module
+  printf '(ns m)\n(defmacro twice [x] (list (quote do) x x))\n(twice (println 1))\n' > "$t/m.vs"
+  local ka kb
+  ka="$( (FILE="$t/m.vs" smap=0 debug=0 validate=1 smsrc= VS_CLI_SESSION_IMAGE=/a.wasm compile_cache_key) 2>/dev/null)"
+  kb="$( (FILE="$t/m.vs" smap=0 debug=0 validate=1 smsrc= VS_CLI_SESSION_IMAGE=/b.wasm compile_cache_key) 2>/dev/null)"
+  [ -n "$ka" ] && [ -n "$kb" ] && [ "$ka" != "$kb" ] \
+    && ok "compile cache key of a session program changes with its session image ($ka -> $kb)" \
+    || no "compile cache key of a session program: image a=[$ka] image b=[$kb]"
 
   echo "VS-WASM-LEG SELF-TEST:$([ $fails = 0 ] && echo PASS || echo "FAIL ($fails)")"
   return $fails
