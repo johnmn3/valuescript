@@ -1222,3 +1222,27 @@ ns-interns; a mode arg picks the path). Every number below: v500k, VS_MESH_FOLD=
 - OPEN: the generic parallel path with cohost's libraries in the unit is wrong on 4 workers — latent for this program
   (the row fold carries it), not for one the row fold refuses. Narrowing it is the prerequisite to folding the mesh into
   `vs run` (operator, 2026-11-21: "Nobody wants a single threaded thing that for multi threaded requires `clj mesh`").
+
+### Nov 21, 6:35–7:05 PM ET — the latent 4-worker defect: a 23-line plain-VS reproducer; blocks reclaimed under live references
+Tree: claude/pensive-einstein-3n121g at 3c0675b86c, the CP13 pair; `vs mesh`, VS_MESH_FOLD=0, v500k, chunks of 50,000.
+- **Reproducer, no cohost** (w4bug/plE.vs, w4bug/run.sh): vanilla 1BRC with add-row's count written
+  `(+ (nth s 3) 1)`. The ROW fold refuses that spelling, so the stats site runs the fused LINE fold
+  (fold-chunk__line-fold1) over LineRange chunks on the workers. 1 worker: right every time. 4 workers: 3–5 of every 6
+  runs wrong. (cohost.adapter alone was right 6/6: the adapter never mattered; any program the row fold refuses takes
+  this path.)
+- The failures vary run to run: `page 0400…7c94a5083109f8b is not resident and no tier serves it` (a child slot whose
+  region no longer carries its CID), `subs` "begin 3, end 2, length 2" (a line's bytes wrong), ClassCastException
+  String -> Number, "Don't know how to create ISeq from: java.lang.Object", and once rc 0 with stations=408 (a corrupted
+  key; the file has 407).
+- Partials that reach the caller intact are clean (an instrumented merge: 407 keys, 50,000 rows each, every field a
+  number); the throw lands mid-fold.
+- **Reclamation timing moves the rate:** VS_TALLY_FLUSH=strict 5/6 bad; VS_TALLY_FLUSH_T=65535 1/6 bad. Blocks are
+  reclaimed while another thread still reads them.
+- **Ruled out, measured:** the deferred text (`(str (slurp f))`, a plain string in a var: still 3/4 bad); the keystream
+  flag (address 480: shared, off); the globals image (all 1,078 of _start's sets are leg!intern constants); transient
+  ownership (owner-checked; an off-owner write traps, it does not corrupt). Vector chunks (VS_F6=0) were right 9/9 at
+  the default cadence.
+- Gap found on the way, not this defect: transform.py's B7 exclusion of ThreadUnsafe_ globals reads names from the
+  module's name section, and no artifact carries global names (valuescript.wasm names them g0…; the program module,
+  none), so the exclusion can never fire and its assert passes vacuously.
+- Next: the vector path under strict flush — is the free general to a worker's result handoff, or the line path's?
