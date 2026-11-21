@@ -11,14 +11,14 @@
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]))
 
-(spit "runtime_undefer_probe.txt" "Abha;-12.3\nAccra;4.5\nAbha;7.0\n")
+(spit "probe_runtime_undefer.txt" "Abha;-12.3\nAccra;4.5\nAbha;7.0\n")
 
 ;; above the deferred defs, reading them only by run-time lookup
 (defn via-resolve [] @(resolve (symbol "runtime-undefer-test" "undefer-lines")))
 (defn via-var-get [] (var-get (ns-resolve (find-ns (symbol "runtime-undefer-test")) (symbol "undefer-text"))))
 (defn via-interns [] @(get (ns-interns (symbol "runtime-undefer-test")) (symbol "undefer-lines")))
 
-(def undefer-text (slurp "runtime_undefer_probe.txt"))
+(def undefer-text (slurp "probe_runtime_undefer.txt"))
 (def undefer-lines (str/split-lines undefer-text))
 
 (deftest a-run-time-lookup-answers-the-value-clojure-holds
