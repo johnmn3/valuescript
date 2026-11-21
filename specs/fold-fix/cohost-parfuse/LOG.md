@@ -1097,3 +1097,40 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
 - **OPEN, VS (measured, not fixed here):** a call through a value def whose init is a core fn (`(def f clojure.core/+)`)
   costs ~1,000x a direct call and de-fuses a fold row. Clojure semantics allow a compile-time alias only where the var
   cannot change (not ^:dynamic / ^:redef, not redefined) — an analyzer change, its own unit.
+
+### 9:20 PM – 1:25 AM ET — the slow fold's cause found in VS's row fold; CP12 landed; the full program still refused
+- boot19 (cohost "*" row, 7b35acd): ROW-PATH `*` HOST, boot :error 0, emit failures 0, the program spells
+  clojure.string/index-of. Its chain10 grid (10:22–10:37 PM ET) is CONTAMINATED — my own `vs run` bisection ran beside it
+  (rule: heavy jobs alone); its numbers (v500k w1 15,007 ms …) are not comparable and not used. A container restart
+  (~9:25 PM ET) killed the first chain10 on boot19 mid-compile; files survived, the chain re-ran.
+- **Bisection (vs run, VS_MESH_FOLD=0, v500k, the emitted vanilla module run standalone — em.vs):** em.vs 12,695 ms;
+  plain vanilla 26–29 ms. Three spellings stock clojure.core's macros give, each refused by VS's row-fold recognisers:
+  if-let's expansion `(let [T g] (if T (let [s T] hit) miss))` (add-row 13,997 -> 5,397 ms when respelled; merge-stats
+  5,736 -> 35); defn's expansion `(def nm (fn ([ps] body)))`; and a core-qualified binder head — `(def fold-chunk
+  (clojure.core/fn [lines] …))` 13,186 ms against `(fn [lines] …)` 26: rd-reads? named no head for the qualified fn, so
+  its param `lines` read as the program's var `lines` and the site was refused. Ruled out by measurement: the temp's
+  name, `clojure.string/split-lines`'s spelling, chunk-lines' expanded `or`, the args filter, the arity's parens, the def's
+  metadata, the ns form (no require, or another lib as str), the ns referring cohost names (fakecore emulation, 27–32 ms).
+- **CP12 LANDED (bc6405e131): builder a5cd3800a7de749e, core e927a48bd1649f27** — analyzer.vs f6-row-iflet (the if-let
+  expansion read as if-let, its temp named nowhere else), f6-row-defn-parts (reads `(def nm (fn …))` and a parenthesised
+  single arity), f6-row-hn (a head qualified by a core namespace names the core form, as f6-direct-head reads it).
+  link 409 s, land 285 s, SPEED-GATE ratio 1.01 PASS. fold_par, agg_splice_barrier, partition_all_window pass; pscr_agg
+  walls on CP12 AND on CP11 identically (form 34, ClassCastException "cannot cast object") — pre-existing, OPEN.
+  **em.vs on CP12: fold-ms 27 (plain 26)** under vs run and compiled (`vs compile` + wasmtime) alike.
+  (A first CP12 attempt without f6-row-hn was not committed: its speed gate STOPped on one noisy previous-pair run, ratio
+  1.08; the gate re-measured alone read 1.02 PASS; em.vs stayed 12.5 s, which is how f6-row-hn was found.)
+- **emit-cp.repl:** a module refers from cohost.core only the names its body spells (vanilla now: second not= / name ->),
+  excluding only those and its own.
+- **chain10 on boot19 + CP12** (alone): EMITTED 230,300 B sha 83bc522d35777dc1, failures 0; warm compile 3,598 s; fold
+  STILL ~12.8 s: v500k w1 best 14,716 / median 14,844 ms (contaminated: my emNs runs overlapped the first minutes),
+  m5 w1 137,580 / 141,507 ms (alone), every w1 hash right. **w4: 5 of 6 runs DIE** — rc 1, `RUN-TRIP form 929
+  ClassCastException: class java.lang.String cannot be cast to class java.lang.Number`, intermittent (one v500k w4 run
+  passed, fold 7,012 ms); boot18's program on CP11 passed all its w4 runs. A parallel-fold thread-safety defect, OPEN.
+- **Why the full program is still refused, narrowed:** the vanilla module's text in the emitted file is byte-identical to
+  em.vs (which folds in 27 ms compiled); the file is 230,300 B, under the windowed compile's 327,680, so one unit. The
+  compiled program's names carry F1's line folds (fold-chunk__line-fold1, stats__line-fold1/2) but no __row-* helpers:
+  the row plan is refused in the presence of the cohost.core / cohost.string modules. VS_ROW_TRACE cannot say why: the
+  compiler reads it with System/getenv inside wasm and scripts/vs-wasm-leg does not forward it (no trace line from
+  `vs compile` even for the fast case). Next: forward VS_ROW_TRACE in the launcher (or run the builder with --env), read
+  the refusal, fix at its source.
+- OPEN, measured: a call through a value def (`(def f clojure.core/+)`) ~1,000x a direct call (above).
