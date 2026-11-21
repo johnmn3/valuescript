@@ -1206,3 +1206,19 @@ ns-interns; a mode arg picks the path). Every number below: v500k, VS_MESH_FOLD=
   5e76f093be, an ancestor of this branch; 208 commits; the conflict-marker sweep reads main's own 21 prose files, none new.
 - Next on item 4: the full chain on CP13 through `vs mesh` (the session route now compiles with this analyzer), the grid
   w1/w4, and the 4-worker ClassCastException (CP12, form 929) — unexamined.
+
+### Nov 21, 4:58–6:32 PM ET — the stale compile cache; `vs mesh` on CP13: the cohost program fast and right on 4 workers
+- The first `vs mesh` of the emitted cohost program on CP13 folded in 11.5 s: the compile cache served spike 5's module,
+  compiled in THE SESSION's image linked from pre-CP13 records (same builder bytes), and neither cache key named the image.
+  Fixed (8ee710e35a): scripts/mesh-fast _session_image_id in the compile cache key and the mesh run cache's switches for a
+  session-route program; verified with the leg's own functions (a macro program's key differs per image, a plain program's
+  is unchanged). The full self-test stalls in case 16 (the internal eve) past 30 min; its one FAIL was a stale
+  expectation (case 6 wanted pr's ("one" "-x") from println; Clojure prints (one -x)) — fixed, 46529db92f.
+- That stale module (the generic parallel path, no row fold) on 4 workers: 6 of 6 WRONG — 4 RUN-TRIP form 929
+  ClassCastException String -> Number, 2 rc 0 with wrong hashes (195fd3abb2910ad9, 955af591f4a52166); 1 worker 3/3 right.
+  Without cohost's libraries the same generic path is right on 4 workers: plain vanilla and em.vs with VS_F6=0, 6/6.
+- **Fresh `vs mesh` on CP13 (macro image relinked from CP13's records; compile 2,813 s): w4 6/6 fold 22-37 ms, w1 3/3
+  fold 21-24 ms, every hash 9259dd6c5f124c92** (wall 1.2-1.6 s, mostly the process).
+- OPEN: the generic parallel path with cohost's libraries in the unit is wrong on 4 workers — latent for this program
+  (the row fold carries it), not for one the row fold refuses. Narrowing it is the prerequisite to folding the mesh into
+  `vs run` (operator, 2026-11-21: "Nobody wants a single threaded thing that for multi threaded requires `clj mesh`").
