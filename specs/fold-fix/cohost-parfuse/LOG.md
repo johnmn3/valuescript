@@ -1051,3 +1051,26 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   (on cohost_vanilla10's text: 35 -> 36 privates, the one added *loaded-libs*).
 - boot18 building (6:40 PM ET): valuescript 00bf83a907 (repl vocab) + cohost ba9ee6a with the scan-macros! :macro
   marking (uncommitted in cohost: the commit was refused at the time; the worktree carries the same diff).
+
+### 6:45–7:35 PM ET — CP11 LANDED: a variadic fn of 8+ fixed params (operator: "we need to cover down on 20")
+- Re-derived on CP10 (`vs run` and a compiled program alike, a20.vs): every FIXED arity to 20 answers — direct, through
+  a value and through apply, closure and defn (wide_def / wide_lam, D10-60). The variadic half did not: a variadic fn
+  value of 8/12/19 fixed params threw `Wrong number of args (n)` through apply (wide_lam returned for a rest param, so
+  $sv_vlam wrapped it past $vfn_acc's seven), and a single-arity rest defn of 9+ params answered its rest unwrapped
+  ((dv8 0 … 7 99) -> [7 99], Clojure [7 (99)]) or threw `nth: index out of bounds: 2` (va_mark only cleared the flag,
+  so the later $wide_def pass re-framed it as a FIXED fn and read r positionally).
+- Fix (program_runtime.vs, 269232a019): wide_lam re-frames a rest-param value of 9+ params six-plus-rest with r
+  `(seq (nthrest R n-7))` ($wide_rest_def's binding); va_mark gives a single-arity rest defn of 9+ params $wide_rest_def
+  and vw:, as $masplit does a split arm; the value wraps take six fixed under vw:. Pin test/vs/wide_variadic_test.vs:
+  44/44 on JVM Clojure 1.12.0, 8/44 on CP10.
+- CORRECTION, mine: the first CP11 run linked the CP10 pair byte for byte (builder 759c41d7 again; the test 8/44) — the
+  link's template assembles a kernel port from its K1 RECORDS (bake-cut's fold), not its source. The four defns were
+  re-encoded (specs/macro/tools/ndefn.sh, base b1af931e06, every control equal; records.py check stale 0, 96ef33ce49),
+  the no-op landing's two manifests reverted, and CP11 landed again: **builder 33b6de766d999624, core 17a75c3cad9d3d7b**
+  (link 274 s, land 186 s, SPEED-GATE ratio 0.98 PASS, f1276a986c). wide_variadic_test 44/44; the a20 matrix 0 throws;
+  eleven neighbouring tests pass (wide_variadic_call, wide_literal, kl_c2_var_rest_packs, kl_c2_var_arity_error,
+  d61_var_root_rest, arity_error, fn_literal_arity, l12_wide_frame_call_result, apply_core_variadic,
+  direct_core_variadic, jit_variadic_reach).
+- Lost time, named (rule 22): one ~11-min no-op landing (the records step was foreseeable from bake-cut's header).
+- boot18 also needed a rebuild: built on the session route it trapped at form90 at once (rc 134, 7:10 PM ET) — boot.sh
+  build now defaults to the windowed route (4243793584). boot18 rebuilding windowed on CP11 + cohost 7cd7a8a (7:37 PM ET).
