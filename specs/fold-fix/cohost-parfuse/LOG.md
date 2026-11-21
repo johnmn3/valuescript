@@ -1134,3 +1134,28 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   `vs compile` even for the fast case). Next: forward VS_ROW_TRACE in the launcher (or run the builder with --env), read
   the refusal, fix at its source.
 - OPEN, measured: a call through a value def (`(def f clojure.core/+)`) ~1,000x a direct call (above).
+
+### 1:25–2:50 AM ET — why the FULL cohost program still misses the row fold: rd-earlier-reads?'s dyn-name rule
+- The windowed-compiled full program (/w/trace12/prog.wasm, VS_ROW_TRACE=1: the trace prints on no route — not the cause)
+  folds in 12,834–13,813 ms, split eager ~1,100 ms, slurp 53 ms (the fast slurp is 1 ms): the route is not the cause.
+- Reduced to em.vs (27 ms alone) behind one more namespace, compiled with `vs compile`, run directly, v500k,
+  VS_MESH_FOLD=0 — each line a measurement:
+  cohost.string-like natives 40 ms · 30 core take-aliases 26 · 700 trivial defns 28 · a defrecord 27 · an alter-var-root 29
+  · the compile env (VS_HOST_ROOTS/VS_CLJ_ROOTS/VS_JAVA_QUOTED=0) 26–28 · a trivial library on the roots 27 · cohost.scan 26
+  · a regex (rx+lib template) 27–33 — all fast; requiring cohost.adapter 14,811, cohost.shim 12,991, cohost.hosts.vs
+  12,620, the three together 14,970 — slow. Bisecting adapter.cljc's 239 top-level forms (specs: scratchpad abisect.sh):
+  forms 0–21 50 ms, 0–25 13,228 ms; the forms between are member-call, **build-defaults** (the capability map: `(fn [form]
+  (eval form))`, `ns-interns`, `intern`, `(binding [*ns* …])`) and `(def defaults (build-defaults))`.
+- **The cause (analyzer.vs rd-earlier-reads?, :7757):** "may any earlier root form of this compile read nm, or look a name
+  up from data" — a text/lines def is deferred (the file-range slurp, the deferred split-lines, the row fold's site) only
+  when no EARLIER root form of the compile names it or holds a dyn name (rd-dyn-name?: eval resolve ns-resolve
+  requiring-resolve find-var intern ns-interns ns-map ns-publics ns-refers load-string load-file load-reader load) ANYWHERE,
+  a fn body included. cohost.adapter's capabilities and cohost.core's stock definitions hold several, so every cohost
+  program, and any program that requires such a library, gets the eager slurp, the eager split and no row fold.
+- The rule guards a real case (an earlier fn later `eval`s 'vanilla-1brc/lines and would see the deferred value), but by a
+  symbol's presence anywhere. The sound fix moves the guard to the run: a dynamic lookup (resolve/ns-resolve/eval/
+  ns-interns/var-get through the registry) of a deferred var forces it — then an earlier form's dyn names need not refuse
+  the deferral. That is a runtime semantics change (core.vs's var lookup / deref paths + the analyzer gate) — NOT started
+  in this entry; it is the next unit, with a pin test of `(eval 'ns/lines)` after a deferred def answering the lines.
+- Other open, measured: 4-worker runs of the emitted program die intermittently on CP12 (`RUN-TRIP form 929
+  ClassCastException String -> Number`, 5 of 6); pscr_agg_test walls on CP11 and CP12 (form 34); value-def call ~1,000x.
