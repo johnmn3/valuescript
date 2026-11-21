@@ -3,16 +3,16 @@ name vs.analyzer/f6-row-defn-parts
 source src/vs/analyzer.vs
 span sha256:2faabb401ed91dbc101dafac2aedbaf155ceffec6f045bb5e9018d407570dda9 986
 order 447
-module fn fn.wasm sha256:12e962c6cba505c1830b2b5a17836928dcd3d53badb81feebd376312ee26cd1c 3742 kind=1
-leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
+module fn fn.wasm sha256:a5cf6e8a17e98abd74f227616b4ea68c9f9dbf983e2c0d5048f55db8b0a0d771 3170 kind=1
+leaf fn 0 "vs.analyzer/f6-row-hn"
+leaf fn 1 "form-count"
 leaf fn 2 "defn"
 leaf fn 3 "values-equal"
 leaf fn 4 "defn-"
-leaf fn 5 "vs.analyzer/accumulator-2"
-leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "def"
-leaf fn 8 "vs.analyzer/f6-row-fn-parts"
-inline vs.analyzer/f6-row-hn
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/accumulator-2"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "def"
+leaf fn 9 "vs.analyzer/f6-row-fn-parts"
 layout value
 minter 33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074

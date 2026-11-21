@@ -1,16 +1,18 @@
 == fn
 vs-pos 1 relative
 369 2 2 17 2 65
-386 2 2 3 4 72 vs.analyzer/f6-direct-l3
+386 2 -167 45 -167 85
 388 2 3 31 3 74
 405 2 3 17 3 114 vs.analyzer/f6-direct-l2
 407 2 3 89 3 110 vs.analyzer/f6-direct-sym
 423 2 3 75 3 113 vs.analyzer/f6-direct-l2
 443 2 3 17 3 114 vs.analyzer/f6-direct-l2
-445 2 -143 53 -143 61
-463 2 2 3 4 72 vs.analyzer/f6-direct-l3
+463 2 -167 45 -167 85
 465 2 4 37 4 59
+469 2 -140 107 -140 114
+476 2 4 37 4 59
 488 2 4 32 4 70
-500 2 4 17 4 71 vs.analyzer/f6-direct-sym
-515 2 2 3 4 72 vs.analyzer/f6-direct-l3
+500 2 -176 64 -176 115
+502 2 4 17 4 71 vs.analyzer/f6-direct-sym
+515 2 -167 45 -167 85
 537 0 0 0 0 0

@@ -3,22 +3,22 @@ name vs.analyzer/rd-merge-fn?
 source src/vs/analyzer.vs
 span sha256:bee93346fbe0986924cd2989c47c88aef8047ebfc15176fb5064aaff6b01c238 2022
 order 474
-module fn fn.wasm sha256:1287b671da7e4224f6d570904d82326944272e902dae4058c7e2200084c98dd2 7178 kind=1
+module fn fn.wasm sha256:780fc82d346eae27b0bedb3d1f861270232452f5d17487418f3b8b266385177f 6063 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
-leaf fn 2 "js-nth"
+leaf fn 2 "vs.analyzer/f6-row-hn"
 leaf fn 3 "fn"
-leaf fn 4 "vs.analyzer/f6-row-iflet"
-leaf fn 5 "if-let"
-leaf fn 6 "greater-than"
-leaf fn 7 "get"
-leaf fn 8 "vs.analyzer/f1-core-head?"
-leaf fn 9 "vs.analyzer/accumulator-2"
-leaf fn 10 "vs.analyzer/make-vector"
-leaf fn 11 "vs.analyzer/rd-merge-assoc?"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/f6-row-iflet"
+leaf fn 6 "if-let"
+leaf fn 7 "greater-than"
+leaf fn 8 "get"
+leaf fn 9 "vs.analyzer/f1-core-head?"
+leaf fn 10 "vs.analyzer/accumulator-2"
+leaf fn 11 "vs.analyzer/make-vector"
+leaf fn 12 "vs.analyzer/rd-merge-assoc?"
 inline vs.analyzer/f6-direct-is-sym?
 inline vs.analyzer/f6-row-call?
-inline vs.analyzer/f6-row-hn
 inline vs.analyzer/rd-distinct3?
 layout value
 minter 33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074

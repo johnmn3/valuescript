@@ -7003,12 +7003,18 @@
 ;; reads it; number literals compared by their text) ──
 (defn f6-row-l5 [a b c d e] (make-list (accumulator-5 a b c d e)))
 
-;; the bare name of x's head symbol, nil for anything else
+;; the name of x's head symbol — bare, or qualified by a core namespace (f1-core-ns-name?, as f6-direct-head reads it:
+;; `clojure.core/fn` IS fn) — nil for anything else. MEASURED before (CP12 candidate, vs run, VS_MESH_FOLD=0): the 1BRC
+;; chunk fn spelled `(def fold-chunk (clojure.core/fn [lines] …))` folded in 13,186 ms against 26 for `(fn [lines] …)` —
+;; rd-reads? named no head for the qualified fn, so its param `lines` read as the program's var `lines` and the site was
+;; refused ("the lines var is named more than once"); every stock-expanded program spells its binders so
 (defn f6-row-hn [x]
   (if (form-list? x)
     (if (> (form-count x) 0)
       (let [h (form-nth x 0)]
-        (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (reader-symbol-name h) nil) nil))
+        (if (reader-symbol? h)
+          (if (or (nil? (reader-symbol-ns h)) (f1-core-ns-name? (reader-symbol-ns h))) (reader-symbol-name h) nil)
+          nil))
       nil)
     nil))
 

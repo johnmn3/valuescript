@@ -39,6 +39,10 @@ vs-pos 1 relative
 2222 2 6 5 9 21 cond
 2227 2 7 11 7 64 and
 2315 2 7 32 7 61 vs.analyzer/wm-export-of
+2414 2 -67 61 -67 81
+2420 2 7 32 7 61 vs.analyzer/wm-export-of
+2579 2 -67 26 -67 34
+2591 2 7 32 7 61 vs.analyzer/wm-export-of
 2803 2 7 26 7 62
 2858 2 7 21 7 63
 2939 2 7 11 7 64 and

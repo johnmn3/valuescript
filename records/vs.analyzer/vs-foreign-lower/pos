@@ -10,8 +10,9 @@ vs-pos 1 relative
 870 2 4 22 4 69
 877 2 2 3 6 13 cond
 878 2 5 5 5 18
-994 2 2 3 6 13 cond
+994 2 -3 11 -3 34
 996 2 5 31 5 64 vs.analyzer/vs-foreign-lower-items
-1265 2 5 19 5 65 vs.analyzer/reader-map
-1276 2 2 3 6 13 cond
+1265 2 -3 35 -3 61 vs.analyzer/reader-map
+1276 2 -3 11 -3 34
+1280 2 2 3 6 13 cond
 1282 0 0 0 0 0

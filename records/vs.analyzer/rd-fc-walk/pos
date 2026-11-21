@@ -2,17 +2,22 @@
 vs-pos 1 relative
 419 2 3 5 3 19
 532 2 2 3 11 13 cond
-534 2 -7 52 -7 72 vs.analyzer/rd-fc-clean?
+534 2 4 12 4 26
 620 2 4 9 4 29
 713 2 4 5 9 51
 718 2 6 15 6 35
 731 2 6 7 9 50
 733 2 7 13 7 21
 870 2 7 9 9 49
-872 2 -6 53 -6 143 vs.analyzer/rd-fc-ps
+872 2 8 15 8 35
 963 2 8 11 8 91
 968 2 8 56 8 89
-982 2 -8 22 -8 29 vs.analyzer/rd-fc-map-kids
+982 2 8 38 8 90 vs.analyzer/rd-fc-map-kids
+1105 2 -48 9 -48 36 vs.analyzer/rd-fc-read
+1111 2 -12 103 -12 138 vs.analyzer/rd-fc-ps
+1247 2 8 38 8 90 vs.analyzer/rd-fc-map-kids
+1250 2 -27 58 -26 110
+1363 2 8 38 8 90 vs.analyzer/rd-fc-map-kids
 1385 2 8 11 8 91
 1386 2 7 9 9 49
 1387 2 9 15 9 45
@@ -23,11 +28,15 @@ vs-pos 1 relative
 1489 2 7 9 9 49
 1490 2 4 5 9 51
 1491 2 2 3 11 13 cond
-1492 2 -32 19 -25 25
+1492 2 10 5 10 21
 1608 2 2 3 11 13 cond
 1610 2 10 40 10 73
 1624 2 10 22 10 74 vs.analyzer/rd-fc-map-kids
-1892 2 -12 11 -12 18
-2005 2 -47 22 -47 53 vs.analyzer/rd-fc-read
+1755 2 -12 61 -12 139
+1761 2 10 22 10 74 vs.analyzer/rd-fc-map-kids
+2007 2 -40 9 -24 24
+2016 2 10 22 10 74 vs.analyzer/rd-fc-map-kids
+2017 2 -11 7 -11 31
+2026 2 10 22 10 74 vs.analyzer/rd-fc-map-kids
 2027 2 2 3 11 13 cond
 2032 0 0 0 0 0

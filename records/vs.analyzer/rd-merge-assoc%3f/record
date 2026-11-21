@@ -3,14 +3,14 @@ name vs.analyzer/rd-merge-assoc?
 source src/vs/analyzer.vs
 span sha256:c8b6390bac497311171bb54c0ae861bcad47f1e616c678339df4850fc7f2ce2f 916
 order 473
-module fn fn.wasm sha256:9357f6e53b226e77f7512cbadf4ed46b20f8a2f19e9127b151bd16b6c1346b0e 4692 kind=1
+module fn fn.wasm sha256:dffa0f09e40ed69e39570591df1b6527c6607ba11a070f5348a58b314299c631 5384 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "greater-than"
 leaf fn 3 "js-nth"
 leaf fn 4 "assoc"
 leaf fn 5 "vs.analyzer/f1-core-head?"
-leaf fn 6 "vs.analyzer/rd-row-val?"
+leaf fn 6 "vs.analyzer/f6-row-hn"
 leaf fn 7 "min"
 leaf fn 8 "vs.analyzer/rd-nth-pair?"
 leaf fn 9 "+"
@@ -18,5 +18,6 @@ leaf fn 10 "max"
 inline vs.analyzer/f6-direct-is-sym?
 inline vs.analyzer/f6-row-call?
 inline vs.analyzer/rd-row-slot
+inline vs.analyzer/rd-row-val?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074
+minter 33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074

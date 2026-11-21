@@ -24,6 +24,8 @@ vs-pos 1 relative
 1090 2 5 16 5 25
 1227 2 5 12 5 45
 1234 2 5 30 5 44 vs.analyzer/vs-mem-op
+1988 2 -64 103 -64 119
+2000 2 5 30 5 44 vs.analyzer/vs-mem-op
 2062 2 5 12 5 45
 2063 2 2 3 14 60
 2065 2 7 7 7 16
@@ -59,6 +61,8 @@ vs-pos 1 relative
 3635 2 12 10 13 76
 3642 2 -12 13 -12 51
 3643 2 14 24 14 57 vs.analyzer/vs-foreign-lower-items
+3881 2 -64 41 -64 55
+3890 2 14 24 14 57 vs.analyzer/vs-foreign-lower-items
 3912 2 14 13 14 58
 3919 2 -12 13 -12 51
 3923 0 0 0 0 0

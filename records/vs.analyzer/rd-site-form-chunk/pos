@@ -11,27 +11,28 @@ vs-pos 1 relative
 637 2 4 114 4 131
 672 2 4 27 4 132
 679 2 4 14 4 136 vs.analyzer/rd-row-vars
-825 2 -8 59 -8 122
-860 2 4 14 4 136 vs.analyzer/rd-row-vars
+681 2 -8 103 -8 120
+740 2 4 14 4 136 vs.analyzer/rd-row-vars
+748 2 -16 77 -16 116 vs.analyzer/f6-direct-l2
+750 2 4 14 4 136 vs.analyzer/rd-row-vars
 890 2 2 3 46 113
 892 2 5 25 5 42
-927 2 5 15 5 45
+927 2 -17 69 -17 149
+929 2 5 15 5 45
 931 2 5 25 5 42
 966 2 5 15 5 45
 979 2 5 25 5 42
 1014 2 5 15 5 45
 1026 2 2 3 46 113
 1028 2 6 11 6 34 vs.analyzer/f6-direct-sym
-1044 2 2 3 46 113
+1044 2 -8 80 -8 121
 1046 2 7 11 7 34 vs.analyzer/f6-direct-sym
 1062 2 2 3 46 113
-1064 2 -7 64 -7 97 vs.analyzer/rd-helper-kept?
+1064 2 8 12 8 37 vs.analyzer/f6-direct-sym
 1080 2 2 3 46 113
 1082 2 9 11 9 35 vs.analyzer/f6-direct-sym
 1098 2 2 3 46 113
-1100 2 -7 119 -7 134
-1105 2 -7 98 -7 135
-1109 2 -7 119 -7 134
+1100 2 10 16 10 36 vs.analyzer/f6-direct-sym
 1116 2 2 3 46 113
 1118 2 11 17 11 38 vs.analyzer/f6-direct-sym
 1134 2 2 3 46 113
@@ -48,7 +49,7 @@ vs-pos 1 relative
 1260 2 19 56 19 86 vs.analyzer/f6-direct-core
 1277 2 19 42 19 89 vs.analyzer/f6-direct-l2
 1297 2 18 28 26 49 vs.analyzer/f6-direct-l4
-1299 2 21 56 21 72
+1299 2 -7 81 -7 96
 1308 2 20 42 25 63 vs.analyzer/f6-direct-l4
 1310 2 23 83 23 163
 1312 2 23 114 23 141 vs.analyzer/f6-direct-sym
@@ -61,12 +62,15 @@ vs-pos 1 relative
 1403 2 24 105 24 127 vs.analyzer/f6-direct-sym
 1419 2 24 91 24 130 vs.analyzer/f6-direct-l2
 1439 2 24 70 24 140 vs.analyzer/f6-direct-l4
+1441 2 -7 119 -7 134
 1463 2 22 56 24 141 vs.analyzer/f6-direct-l3
 1485 2 20 42 25 63 vs.analyzer/f6-direct-l4
 1509 2 18 28 26 49 vs.analyzer/f6-direct-l4
 1533 2 13 14 27 35 vs.analyzer/f6-direct-l4
 1557 2 2 3 46 113
 1559 2 28 28 28 48 vs.analyzer/f6-direct-sym
+1564 2 -7 52 -7 59
+1568 2 28 28 28 48 vs.analyzer/f6-direct-sym
 1575 2 28 14 31 33 vs.analyzer/f6-direct-l4
 1577 2 29 41 29 59
 1584 2 29 28 29 60
@@ -82,7 +86,7 @@ vs-pos 1 relative
 1676 2 33 82 33 100
 1711 2 33 44 33 109
 1722 2 -9 65 -9 85 vs.analyzer/f6-direct-sym
-1729 2 32 17 34 36 vs.analyzer/f6-direct-l3
+1729 2 -7 64 -7 97 vs.analyzer/rd-helper-kept?
 1751 2 2 3 46 113
 1753 2 35 12 35 32 vs.analyzer/rd-helper-forms
 2016 2 2 3 46 113
@@ -93,8 +97,11 @@ vs-pos 1 relative
 2118 2 37 65 37 85 vs.analyzer/f6-direct-sym
 2134 2 37 27 37 86
 2141 2 37 14 40 21
+2158 2 -16 91 -16 113 vs.analyzer/f6-direct-sym
 2162 2 38 20 38 43
 2164 2 38 25 38 42
+2203 2 -8 25 -8 42
+2248 2 38 25 38 42
 2250 2 38 20 38 43
 2252 2 38 16 40 20
 2254 2 39 25 39 32
@@ -106,22 +113,26 @@ vs-pos 1 relative
 2391 2 37 14 40 21
 2392 2 2 3 46 113
 2394 2 41 13 44 20
-2422 2 -8 25 -8 42
-2428 2 -16 77 -16 116 vs.analyzer/f6-direct-l2
+2422 2 42 19 42 27
+2428 2 42 15 44 19
 2430 2 43 24 43 31
 2436 2 43 32 43 69
 2438 2 43 53 43 68
 2519 2 43 32 43 69
-2526 2 -16 77 -16 116 vs.analyzer/f6-direct-l2
+2526 2 42 15 44 19
 2560 2 41 13 44 20
 2561 2 2 3 46 113
 2563 2 45 16 45 135
-2568 2 -8 103 -8 120
+2568 2 45 50 45 67
 2603 2 45 30 45 68
-2619 2 -8 103 -8 120
+2619 2 45 50 45 67
 2654 2 45 30 45 68
 2657 2 45 16 45 135
+2669 2 -8 51 -8 58
+2673 2 45 16 45 135
 2685 2 45 5 45 136 vs.analyzer/rd-trace!
+2772 2 -8 59 -8 122
+2784 2 45 5 45 136 vs.analyzer/rd-trace!
 3067 2 2 3 46 113
 3068 2 46 16 46 111
 3070 2 46 65 46 82
