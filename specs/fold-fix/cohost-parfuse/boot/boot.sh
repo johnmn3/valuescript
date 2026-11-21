@@ -14,8 +14,11 @@ case "${1:-}" in
 build)
   VR=$2; CS=$(cd "$3" && pwd); OUT=$4; PROG=${5:-$H/vs_cohost_repl.vs}
   # VS_HOST_ROOTS: cohost's sources read as :vs, never :clj (06ad18b14 / eac6bb1b5): their :clj branches are the JVM's
+  # the windowed compile route by default: the session route's link writes this program's "" leaves wrong and the boot
+  # traps at form90 in prog-h-ns-load! (MEASURED: boot18 built without it, 2026-11-20 7:10 PM ET, rc 134 at once)
+  export VS_CLI_COMPILE=${VS_CLI_COMPILE:-windowed}
   export VS_HOST_ROOTS=$CS VS_CLJ_ROOTS=$CS VS_COMPILE_WINDOW_BYTES=${VS_COMPILE_WINDOW_BYTES:-120000} VS_JAVA_QUOTED=${VS_JAVA_QUOTED:-0}
-  say "BUILD prog=$(basename $PROG) vs=$(git -C $VR rev-parse --short=9 HEAD) builder=$(sha256sum $VR/src/vs/kernel/wasm/valuescript.wasm | cut -c1-16) cohost=$(git -C $CS rev-parse --short=9 HEAD) load=$(cut -d' ' -f1 /proc/loadavg)"
+  say "BUILD route=$VS_CLI_COMPILE prog=$(basename $PROG) vs=$(git -C $VR rev-parse --short=9 HEAD) builder=$(sha256sum $VR/src/vs/kernel/wasm/valuescript.wasm | cut -c1-16) cohost=$(git -C $CS rev-parse --short=9 HEAD) load=$(cut -d' ' -f1 /proc/loadavg)"
   cd "$(dirname "$PROG")"; s=$(date +%s)
   $VR/bin/vs compile --repl --debug "$(basename $PROG)" -o "$OUT" > "$OUT.log" 2>&1; rc=$?
   say "BUILD rc=$rc $(( $(date +%s) - s ))s out=$(ls -l "$OUT" 2>/dev/null | awk '{print $5}')B"
