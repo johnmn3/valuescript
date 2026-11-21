@@ -301,6 +301,22 @@
                         b (get natives-of lib)))
               b))
           body (require-specs nsn)))
+;; A MODULE REFERS WHAT ITS BODY NAMES. A non-core module's body is fully expanded at record time, so a cohost.core name it
+;; never spells is no reference of its own — and referring it still rebinds that bare name in the module's ns. VS's row
+;; fold splices helper defns spelling `defn`, `cond`, `atom`, `deref`, `swap!`, `if-let` … bare into the program's ns and
+;; refuses a ns that rebinds them (analyzer.vs rd-core-ok?). MEASURED (2026-11-20, cohost_vanilla10.vs on CP11): the
+;; program ns referred nine such names from cohost.core (alter-var-root atom compare-and-set! cond defn defn- deref if-let
+;; swap!), its body used none. A name counts as named when it appears as a whole symbol token in the body text
+;; (delimiters: whitespace, brackets, quotes and the reader's prefix characters) — an over-match only keeps a refer.
+(defn sym-delim? [c] (or (nil? c) (contains? #{\space \newline \tab \( \) \[ \] \{ \} \" \' \` \~ \@ \^ \, \#} c)))
+(defn body-names? [body nm]
+  (let [n (count body) k (count nm)]
+    (loop [from 0]
+      (let [i (clojure.string/index-of body nm from)]
+        (cond (nil? i) false
+              (and (sym-delim? (if (> i 0) (nth body (dec i)) nil))
+                   (sym-delim? (if (< (+ i k) n) (nth body (+ i k)) nil))) true
+              :else (recur (inc i)))))))
 (defn mod-text [nsn]
   (let [body (clojure.string/join "\n" (map wrap-src (get bodies nsn)))]
     (if (= nsn "cohost.core")
@@ -316,10 +332,12 @@
       ;; cohost_vanilla5.vs: `(:require [cohost.core] [cohost.string])` — str/split-lines unaliased, bare `subs` VS's)
       (let [own (set (mod-defined nsn))
             own-core (filter (fn [s] (ns-resolve 'clojure.core s)) own)
-            refs (remove (fn [x] (contains? core-private (str x))) (remove own core-defined))
+            refs (filter (fn [x] (body-names? body (str x)))
+                         (remove (fn [x] (contains? core-private (str x))) (remove own core-defined)))
             specs (map pr-m (require-specs nsn))]
         (str "\n\n;; ── " nsn " (recorded) ──\n(ns " nsn
-             "\n  (:refer-clojure :exclude [" (clojure.string/join " " (map str (distinct (concat core-defined own-core)))) "])"
+             ;; excluded: the names it refers from cohost.core and its own; every other bare name is clojure.core's
+             "\n  (:refer-clojure :exclude [" (clojure.string/join " " (map str (distinct (concat refs own-core)))) "])"
              "\n  (:require [cohost.core :refer [" (clojure.string/join " " (map str refs)) "]]"
              (if (seq specs) (str " " (clojure.string/join " " specs)) "") "))\n"
              ;; THE PROGRAM STARTS AS clojure.main STARTS IT: stock core.clj defines *command-line-args* nil and

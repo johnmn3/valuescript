@@ -7012,7 +7012,70 @@
       nil)
     nil))
 
-;; [params body] of a defn/defn- form of ONE arity and ONE body form (a docstring and attr maps skipped), else nil
+;; THE EXPANDED SPELLINGS (2026-11-20). A program whose macros were expanded before it reached this compiler — cohost's
+;; recorded programs, stock clojure.core's defn and if-let expanded by stock's own macros — spells a defn
+;; `(def nm (fn ([ps] body)))` and an if-let `(let [T g] (if T (let [s T] hit) miss))`, with `clojure.core/`-qualified heads.
+;; The recognisers below read those as the forms they are. MEASURED before (CP11, vs run, VS_MESH_FOLD=0): vanilla 1BRC as
+;; cohost emits it folded 500,000 rows in 5,282-5,945 ms, the same text with its two if-lets and defns respelled 26-39 ms.
+;; is x a list headed by one of the names (bare, or clojure.core-qualified)
+(defn f6-row-core-head? [x a b]
+  (if (form-list? x)
+    (if (> (form-count x) 0)
+      (let [h (form-nth x 0)]
+        (if (reader-symbol? h)
+          (if (or (nil? (reader-symbol-ns h)) (= (reader-symbol-ns h) "clojure.core"))
+            (or (= (reader-symbol-name h) a) (= (reader-symbol-name h) b))
+            false)
+          false))
+      false)
+    false))
+;; [params body] of an anonymous fn form of ONE arity and ONE body form — (fn [ps] body) or (fn ([ps] body)) — else nil
+(defn f6-row-fn-parts [f]
+  (if (f6-row-core-head? f "fn" "fn*")
+    (let [n (form-count f)]
+      (if (if (= n 3) (form-vector? (form-nth f 1)) false)
+        (make-vector (accumulator-2 (form-nth f 1) (form-nth f 2)))
+        (if (= n 2)
+          (let [ar (form-nth f 1)]
+            (if (if (form-list? ar) (if (= (form-count ar) 2) (form-vector? (form-nth ar 0)) false) false)
+              (make-vector (accumulator-2 (form-nth ar 0) (form-nth ar 1)))
+              nil))
+          nil)))
+    nil))
+;; Clojure's expansion of `(if-let [s g] hit miss)` — `(let [T g] (if T (let [s T] hit) miss))`, T named nowhere in hit or
+;; miss (clojure.core/if-let's gensym) — as that if-let form; any other form as it is
+(defn f6-row-iflet [x]
+  (if (if (f6-row-core-head? x "let" "let*") (= (form-count x) 3) false)
+    (let [bv (form-nth x 1)
+          inner (form-nth x 2)]
+      (if (if (form-vector? bv) (if (= (form-count bv) 2) (reader-symbol? (form-nth bv 0)) false) false)
+        (let [tn (reader-symbol-name (form-nth bv 0))]
+          (if (if (form-list? inner) (if (= (form-count inner) 4) (= (f6-row-hn inner) "if") false) false)
+            (let [hl (form-nth inner 2)
+                  miss (form-nth inner 3)]
+              (if (if (f6-direct-is-sym? (form-nth inner 1) tn)
+                    (if (f6-row-core-head? hl "let" "let*") (= (form-count hl) 3) false)
+                    false)
+                (let [bv2 (form-nth hl 1)]
+                  (if (if (form-vector? bv2)
+                        (if (= (form-count bv2) 2)
+                          (if (reader-symbol? (form-nth bv2 0))
+                            (if (f6-direct-is-sym? (form-nth bv2 1) tn)
+                              (if (form-mentions? (form-nth hl 2) tn) false (not (form-mentions? miss tn)))
+                              false)
+                            false)
+                          false)
+                        false)
+                    (make-list (accumulator-4 (reader-symbol "if-let")
+                                              (make-vector (accumulator-2 (form-nth bv2 0) (form-nth bv 1)))
+                                              (form-nth hl 2) miss))
+                    x))
+                x))
+            x))
+        x))
+    x))
+;; [params body] of a defn/defn- form of ONE arity and ONE body form (a docstring and attr maps skipped) — its arity bare
+;; or in parens — or of `(def nm (fn …))` the same, else nil
 (defn f6-row-defn-parts [form]
   (if (form-list? form)
     (let [hn (f6-row-hn form)
@@ -7025,8 +7088,15 @@
                     k))]
           (if (if (= n (+ i 2)) (form-vector? (form-nth form i)) false)
             (make-vector (accumulator-2 (form-nth form i) (form-nth form (+ i 1))))
-            nil))
-        nil))
+            (if (= n (+ i 1))
+              (let [ar (form-nth form i)]
+                (if (if (form-list? ar) (if (= (form-count ar) 2) (form-vector? (form-nth ar 0)) false) false)
+                  (make-vector (accumulator-2 (form-nth ar 0) (form-nth ar 1)))
+                  nil))
+              nil)))
+        (if (if (= hn "def") (= n 3) false)
+          (f6-row-fn-parts (form-nth form 2))
+          nil)))
     nil))
 
 ;; is x the call (nm …) of clojure.core's nm at these locals — THE SYMBOL CHECK, as f6-direct-head?
@@ -7356,7 +7426,7 @@
     (if (nil? parts)
       false
       (let [ps (form-nth parts 0)
-            body (form-nth parts 1)]
+            body (f6-row-iflet (form-nth parts 1))]
         (if (if (= (form-count ps) 2) (reader-symbol? (form-nth ps 0)) false)
           (let [acc (form-nth ps 0)
                 dp (form-nth ps 1)]
@@ -7446,7 +7516,7 @@
   (if (if (form-list? f) (= (form-count f) 3) false)
     (if (= (f6-row-hn f) "fn")
       (let [ps (form-nth f 1)
-            body (form-nth f 2)]
+            body (f6-row-iflet (form-nth f 2))]
         (if (if (form-vector? ps) (= (form-count ps) 3) false)
           (let [m (form-nth ps 0)
                 k (form-nth ps 1)
