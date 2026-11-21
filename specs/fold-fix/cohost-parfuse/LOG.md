@@ -1194,3 +1194,15 @@ ns-interns; a mode arg picks the path). Every number below: v500k, VS_MESH_FOLD=
   bin/vs lives in (main's), not the spike pair's. Only the in-process compile above measures the spike.
 - Not done: a 4-worker run; `vs mesh` (it compiles on the session route too — the spike must land first); the 4-worker
   ClassCastException on CP12 is unexamined.
+
+### Nov 21, 4:00–5:15 PM ET — the runtime undefer LANDED (CP13) and merged to main
+- Source 3d36db0157 (core.vs + analyzer.vs from the spike, comments made permanent; records harvested together, stale 0;
+  pin test/vs/runtime_undefer_test.vs, 6/6 on JVM Clojure 1.12.0). **CP13: builder 77077c91dd84f4df, core
+  f69c16de48393156** (638058130e) — the builder byte-identical to spike 5's. SPEED-GATE: the land's own reading 1.07 STOP
+  (the previous pair's three runs 7.64 / 9.76 / 8.16 s), re-measured alone 1.03 PASS, the same bytes 1.00 PASS in the
+  spike-5 land. Named tests pass: runtime_undefer, ref_meta, d61_var_root_rest, fold_par, agg_splice_barrier,
+  partition_all_window, wide_variadic; unresolved callees CLEAN.
+- **valuescript main fast-forwarded to cee795aa2e** (operator: "land it first, then get it all merged to main"): main was
+  5e76f093be, an ancestor of this branch; 208 commits; the conflict-marker sweep reads main's own 21 prose files, none new.
+- Next on item 4: the full chain on CP13 through `vs mesh` (the session route now compiles with this analyzer), the grid
+  w1/w4, and the 4-worker ClassCastException (CP12, form 929) — unexamined.
