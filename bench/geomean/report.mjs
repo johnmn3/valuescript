@@ -24,7 +24,7 @@ const es = sitting.entries;
 const fmt = x => x == null ? '—' : x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2);
 const counted = [], missing = [];
 for (const e of es) {
-  if (e.status === 'ok' && e.vsMs != null && e.refMs != null && e.agree === true) {
+  if (e.status === 'ok' && e.vsMs != null && e.refMs != null && e.agree === true && e.vsMs > 0 && e.refMs > 0) {
     counted.push({ ...e, ratio: e.vsMs / e.refMs });
   } else {
     missing.push(e);
@@ -49,7 +49,8 @@ console.log(`**Coverage: ${counted.length} of ${es.length} benches in the geomea
 if (missing.length) {
   console.log('## Not in the geomean (named, with reason)');
   for (const e of missing) {
-    const why = e.status === 'blocked' ? `blocked: ${e.note}`
+    const why = (e.vsMs === 0 || e.refMs === 0) ? 'a side timed 0 ms — not a measurement, excluded'
+      : e.status === 'blocked' ? `blocked: ${e.note}`
       : e.status === 'no-reference' ? `no reference: ${e.note}`
       : e.status === 'disagree' ? `answers disagree (vs ${e.value} vs ref ${e.refValue})`
       : e.status === 'missing' ? `missing: ${e.note}`

@@ -116,16 +116,24 @@ function selfTimedMs(e, stdout) {
 const vsCommit = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).stdout.trim();
 const results = [];
 
+// Write the runs file after every entry: a killed sitting keeps its data.
+function writeOut() {
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  fs.writeFileSync(outFile, JSON.stringify({
+    box, date, vsCommit, node: process.version, entries: results,
+  }, null, 2) + '\n');
+}
+
 for (const e of selected) {
   const rec = { id: e.id, suite: e.suite, size: e.size ?? '', note: e.note ?? null };
   console.log(`== ${e.id}`);
   if (e.blocked) {
     rec.status = 'blocked'; rec.note = e.blocked;
-    results.push(rec); continue;
+    results.push(rec); writeOut(); continue;
   }
   if (e.fileExists === false) {
     rec.status = 'missing'; rec.note = 'bench file not present in bench/jolt (scorecard row without a file)';
-    results.push(rec); continue;
+    results.push(rec); writeOut(); continue;
   }
   ensureData(e);
   const vsRun = run(e.vs[0], [...e.vs.slice(1)], timeoutMs);
@@ -134,23 +142,29 @@ for (const e of selected) {
   if (vsRun.status !== 0) {
     rec.status = vsRun.error === 'ETIMEDOUT' || vsRun.wallMs >= timeoutMs ? 'timeout' : 'failed';
     rec.note = `vs run exited ${vsRun.status}`;
-    results.push(rec); continue;
+    results.push(rec); writeOut(); continue;
   }
   const selfMs = selfTimedMs(e, vsRun.stdout);
+  if (selfMs === 0) {
+    rec.status = 'failed'; rec.note = 'self-timed mean was 0 ms (not a measurement)';
+    rec.vsMs = 0; rec.vsMsKind = 'self-timed';
+    rec.value = token(e.value, vsRun.stdout);
+    results.push(rec); writeOut(); continue;
+  }
   rec.vsMs = selfMs ?? Math.round(vsRun.wallMs);
   rec.vsMsKind = selfMs ? 'self-timed' : 'wall (compile+run)';
   rec.value = token(e.value, vsRun.stdout);
 
   if (!e.ref) {
     rec.status = 'no-reference'; rec.note = e.missingReason ?? 'no reference';
-    results.push(rec); continue;
+    results.push(rec); writeOut(); continue;
   }
   if (e.ref.run) {
     const refRun = run(e.ref.run[0], [...e.ref.run.slice(1)], timeoutMs);
     rec.refWallMs = Math.round(refRun.wallMs);
     if (refRun.status !== 0) {
       rec.status = 'ref-failed'; rec.note = `reference exited ${refRun.status}`;
-      results.push(rec); continue;
+      results.push(rec); writeOut(); continue;
     }
     rec.refMs = Math.round(refRun.wallMs);
     rec.refKind = 'same-sitting';
@@ -167,11 +181,7 @@ for (const e of selected) {
   else if (e.value === 'rc0' || e.value === 'jolt-mean') rec.agree = true; // self-verifying: clean run is the check
   else rec.agree = null;
   rec.status = rec.agree === false ? 'disagree' : 'ok';
-  results.push(rec);
+  results.push(rec); writeOut();
 }
 
-fs.mkdirSync(path.dirname(outFile), { recursive: true });
-fs.writeFileSync(outFile, JSON.stringify({
-  box, date, vsCommit, node: process.version, entries: results,
-}, null, 2) + '\n');
 console.log(`\nwrote ${outFile} (${results.length} entries)`);
