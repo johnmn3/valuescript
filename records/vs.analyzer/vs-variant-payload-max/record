@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-variant-payload-max
 source src/vs/analyzer.vs
 span sha256:09643d49468c430a71941d3824d2dd3cedfeaf9b1e3f4a7d1849f8a0fc3dc0d5 451
-order 669
+order 683
 module fn fn.wasm sha256:290c60f72ebe85bb1c2f653e8ccb177a7ed73f2533e013e68abde38c12f417f4 1090 kind=1
 leaf fn 0 "vs.analyzer/wit-cases"
 leaf fn 1 "form-count"
@@ -16,4 +16,4 @@ leaf fn 8 "f64"
 leaf fn 9 "string"
 inline vs.analyzer/vs-prim-size
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

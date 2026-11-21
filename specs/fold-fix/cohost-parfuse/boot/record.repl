@@ -1,0 +1,8 @@
+(load-file "/atom.broker/docs/vs-cohost/boot/lib.repl")
+(def r (cohost.boot/boot! {:root "/atom.broker/docs/vs-cohost/slices/723" :record? true}))
+(println "RECORD-BOOT:" (pr-str (select-keys r [:ok :replaced :host :native :skipped :error])))
+(def ev (cohost.boot/snapshot-stop!))
+(println "RECORD-EVENTS:" (count ev) (pr-str (frequencies (map :op ev))))
+(spit "/atom.broker/docs/vs-cohost/perf/snapshot-723.edn" (pr-str ev))
+(println "RECORD-WRITTEN:" (count (slurp "/atom.broker/docs/vs-cohost/perf/snapshot-723.edn")))
+(println "REPL: record done")

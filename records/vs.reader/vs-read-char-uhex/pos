@@ -5,13 +5,13 @@ vs-pos 1 relative
 450 2 3 15 3 34
 545 2 3 3 5 99
 547 2 4 5 4 28 vs.reader/vs-advance-n
-566 2 -2 9 -2 56
-660 2 4 5 4 28 vs.reader/vs-advance-n
-679 2 -6 11 -6 54 vs.reader/vs-utf8-seq-len
-687 2 4 5 4 28 vs.reader/vs-advance-n
+566 2 -6 28 -6 53
+678 2 4 5 4 28 vs.reader/vs-advance-n
 689 2 3 3 5 99
 697 2 5 46 5 93
 703 2 5 73 5 92
+792 2 -2 36 -2 55
+797 2 5 73 5 92
 798 2 5 46 5 93
 807 2 5 30 5 97
 818 2 5 5 5 98

@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-sc-open-loop?
 source src/vs/jit_wasm.vs
 span sha256:b7a02d02870f431ae5f9ccfdc426bb71a2a65ffa951896fcf9b54df51921181d 373
 order 690
-module fn fn.wasm sha256:0970f4be3a6db6c845fa8f0d0685898e54df08dedb5756094ce82c2c0e62c451 2052 kind=1
+module fn fn.wasm sha256:642475392a686690db32e102bbe5c0786efbea15a74a8696bf84bdb54da0bbcc 2052 kind=1
 leaf fn 0 "vs.jit-wasm/w5-sc-open?"
 leaf fn 1 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 2 "lookup-value"
@@ -26,4 +26,4 @@ inline vs.jit-wasm/w5-rung-frame?
 inline vs.jit-wasm/w5-rung-why?
 inline vs.jit-wasm/w5-why-line
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

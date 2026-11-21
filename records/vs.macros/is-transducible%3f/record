@@ -3,7 +3,7 @@ name vs.macros/is-transducible?
 source src/vs/macros.vs
 span sha256:bacc5e069e8aa81604b8baccc25811b69d3654478fbf9bcb515e3e2bc5bcb780 960
 order 544
-module fn fn.wasm sha256:0652e424cd9aa2e409e1e354219a8e5c7d638249448724aba3c14b0a5c4ca7a5 2351 kind=1
+module fn fn.wasm sha256:dd3682c087d45e7696e73ba0b8c83233ca5a50cb3c610eb7225552fa2160fcdd 2351 kind=1
 leaf fn 0 "cat"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.form-runtime/isList"
@@ -20,4 +20,4 @@ leaf fn 12 "vs.macros/-transducer-arity?"
 inline vs.macros/-core-head-name
 inline vs.macros/-val-eq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

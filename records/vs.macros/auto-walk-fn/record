@@ -3,7 +3,7 @@ name vs.macros/auto-walk-fn
 source src/vs/macros.vs
 span sha256:bf1307870376ae00b4983df7eda6528838eb0ea31298da3bdb30aae38ddd8c24 819
 order 288
-module fn fn.wasm sha256:f02dfd64ab0d997f30ad9cfd41089a7ae155aaa007fff18856c05188c2c1e8c0 2383 kind=1
+module fn fn.wasm sha256:ef458aedb53b5133ffd5b7f98a08fef85c16ce46d2c86d974103fd33e36fcd6c 2396 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "less-than"
@@ -19,4 +19,4 @@ inline vs.macros/-acc0
 inline vs.macros/-acc1
 inline vs.macros/-make-list
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

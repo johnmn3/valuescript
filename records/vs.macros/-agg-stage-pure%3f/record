@@ -3,7 +3,7 @@ name vs.macros/-agg-stage-pure?
 source src/vs/macros.vs
 span sha256:914cda9bbfc902262ab2a27fca780ec738a1af588d35f7a29144ac72a0c9a081 736
 order 492
-module fn fn.wasm sha256:960e5b1ee6a1f4c13a423ec15cdfaadbc9bd9280e5d35e27db8bd009f6c2b543 5400 kind=1
+module fn fn.wasm sha256:4f191b37b4f8d26b4ef53bf6dfbc25d506bafa75358a99ed759055c521041729 5400 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -19,4 +19,4 @@ inline vs.macros/-agg-in-strs?
 inline vs.macros/-agg-local?
 inline vs.macros/-val-eq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

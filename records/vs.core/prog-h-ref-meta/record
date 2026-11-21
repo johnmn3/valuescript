@@ -1,14 +1,29 @@
 vs-record 1
 name vs.core/prog-h-ref-meta
 source src/vs/core.vs
-span sha256:60e09ab75e4bd0e30a9d0778598d354721801b2ffc252c33e4c63535d5186e1d 118
-order 1286
-module fn fn.wasm sha256:fcb9a05fe38217c5bd788a86f6ea8dd34c108b1afc1d0100f8abbfcf1f2f6062 649 kind=1
+span sha256:91a896a6ac61b6d260f129ed6974b335b3fb13d8f5bc19e693dfe58e895e0b40 187
+order 417
+module fn fn.wasm sha256:5a19bd1e4ccb2ccd688a14cb302bd11ecdfc255edb86317b1d99fccb2edc8fd1 1238 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-var-meta"
 leaf fn 2 "vs.core/-atom?"
 leaf fn 3 "meta"
 leaf fn 4 "vs.core/rt-atom-meta-get"
-leaf fn 5 "vs.core/rt-nil"
+leaf fn 5 "vs.core/rt-ns?"
+leaf fn 6 "vs.core/rt-ns-name"
+leaf fn 7 "vs.core/prog-h-ns-state"
+leaf fn 8 "vs.core/rt-nil"
+leaf fn 9 "vs.core/-c2-get3"
+leaf fn 10 "vs.core/rt-nil?"
+leaf fn 11 "java.lang.NullPointerException"
+leaf fn 12 "vs.core/prog-h-throwable"
+leaf fn 13 "throw-error"
+leaf fn 14 "java.lang.ClassCastException"
+leaf fn 15 "class "
+leaf fn 16 "vs.core/prog-h-class-name"
+leaf fn 17 "vs.core/rt-scat"
+leaf fn 18 " cannot be cast to class clojure.lang.IReference"
+inline vs.core/prog-h-iref-refuse
+inline vs.core/prog-h-ns-meta
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

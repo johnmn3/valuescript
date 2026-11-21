@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-host-obj?
 source src/vs/core.vs
 span sha256:aea4b27d541ecb05203f4de29953829848733a0818ff67bf64a9ef4d0a9cde62 313
-order 2167
+order 2170
 module fn fn.wasm sha256:fb85194b6c6f9cffb8e2caf98b224c3ffe6efac3f5c8b0ad7c1892fed2ab71f5 1514 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
@@ -21,4 +21,4 @@ leaf fn 13 "clojure.core/Delay"
 leaf fn 14 "values-equal"
 inline vs.core/prog--string?--1
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

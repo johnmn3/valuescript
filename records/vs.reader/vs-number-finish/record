@@ -3,7 +3,7 @@ name vs.reader/vs-number-finish
 source src/vs/reader.vs
 span sha256:e9ad0d7c7aa95b2bf567187b0fcaf0f04ae735eaf4da3d537dabf2d0a70c1bf5 1844
 order 42
-module fn fn.wasm sha256:908933d5922340aa9996fa1202acf95b454095021aa76a71197b526232991cfd 4819 kind=1
+module fn fn.wasm sha256:6050580b4fdbbe984b8146ed04d3b91757f8aa3a8e24b5a72a9321efbcf65b14 4819 kind=1
 leaf fn 0 "vs.reader/cursor-peek-byte"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.reader/cursor-advance"
@@ -26,4 +26,4 @@ leaf fn 18 "\""
 leaf fn 19 "vs.reader/tagFloat"
 inline vs.reader/vs-scan-digits
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

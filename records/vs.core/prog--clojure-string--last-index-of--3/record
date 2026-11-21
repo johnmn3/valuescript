@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-string--last-index-of--3
 source src/vs/core.vs
 span sha256:b3ce12f1b6b7da0f42acd9c325e44d30bc9820ee73ef54e9ac802e6ef40a817d 375
-order 2302
+order 2305
 module fn fn.wasm sha256:9ae3c315e3f93347b5d87c594eeeff496c514122f55518e2922eaf675600dc83 1176 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"
@@ -11,4 +11,4 @@ leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/rt-ssub"
 leaf fn 5 "values-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

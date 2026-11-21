@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/flat-map-entry-g
 source src/vs/core.vs
 span sha256:99a91adda3a4bc27dd3e93778619b551e3f4e6a5aaaa8c241403df3c031af3c3 90
-order 2560
+order 2563
 module fn fn.wasm sha256:99decad1d1bd7ab426a61c56830f5e69ca98d5e02169c7767b0cc8becdfd17ce 1166 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "mmap/i32"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.core/flat-map-row-g"
 leaf fn 5 "vs.core/rt-map-entry"
 inline vs.core/flat-map-key
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

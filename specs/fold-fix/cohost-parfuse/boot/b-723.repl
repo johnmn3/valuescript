@@ -1,0 +1,8 @@
+(load-file "/atom.broker/docs/vs-cohost/boot/lib.repl")
+(boot-root "/atom.broker/docs/vs-cohost/slices/723")
+(check "list" (quote (list 1 2 3)))
+(check "assoc" (quote (assoc {:a 1} :b 2)))
+(check "hash-map" (quote (hash-map :a 1)))
+(check "defn+call" (quote (do (defn sq [x] (* x x)) (sq 7))))
+(check "int?" (quote [(integer? 3) (int? 3) (pos-int? 3) (ident? :a)]))
+(println "REPL: slice 723 done")

@@ -1,0 +1,13 @@
+;; sb-probe.repl — where stock str of cohost's generic StringBuilder (cohost.adapter.SB) goes on VS. / is /home/user.
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/cp-lib.repl")
+(def sb ((cohost.adapter/capability :string-builder)))
+((cohost.adapter/capability :sb-append!) sb "ab")
+(println "SB1 instance?" (instance? cohost.adapter.SB sb) "sb?" ((cohost.adapter/capability :sb?) sb)
+         "sb-string" (pr-str ((cohost.adapter/capability :sb-string) sb)) "class" (pr-str (class sb)) "type" (pr-str (type sb)))
+(def r (boot-root "/wt/cohost-main/resources/cohost/clojure-1.12.0" {}))
+(println "SB2 shim -toString" (pr-str (try (cohost.shim/-toString sb) (catch Throwable e (str "THREW " (ex-message e))))))
+(println "SB3 stock str" (pr-str (try (stock (list (quote str) sb)) (catch Throwable e (str "THREW " (ex-message e))))))
+(def pv (try (cohost.boot/eval-str "(ns sbp (:require [clojure.string :as s])) [(str (StringBuilder. \"x\")) (s/join \", \" [\"a\" \"b\"]) (str \"a\" 1 \"b\") (let [b (StringBuilder.)] (.append b \"q\") (str b))]")
+             (catch Throwable e (println "PROBE THREW" (pr-str e)) :threw)))
+(println "SB4 via cohost" (pr-str pv))
+(println "SB5 stock join source:" (pr-str (try (cohost.boot/eval-str "(ns sbq) (clojure.repl/source-fn (quote clojure.string/join))") (catch Throwable e :threw))))

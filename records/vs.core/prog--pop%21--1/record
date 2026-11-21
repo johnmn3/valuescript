@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--pop!--1
 source src/vs/core.vs
 span sha256:7683e5f2e6b91f8c7a2a021b83a71869fcaa289a63e8ab4fffc855f5aeec8b36 811
-order 2000
+order 2003
 module fn fn.wasm sha256:b837e501c7233306d6bc4eac7b2ff0ede4307a7441c35170f0f9265f3a4b19bf 1522 kind=1
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-arr-kind"
@@ -28,4 +28,4 @@ leaf fn 20 " cannot be cast to class clojure.lang.ITransientVector"
 inline vs.core/prog-h-tr-done
 inline vs.core/prog-h-tr-spent?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

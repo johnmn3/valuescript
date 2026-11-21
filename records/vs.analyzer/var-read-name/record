@@ -3,7 +3,7 @@ name vs.analyzer/var-read-name
 source src/vs/analyzer.vs
 span sha256:a25401912659864b9ca37ebd1306aa1a5832fbdfd1abc7cded9331c3913992fc 791
 order 62
-module fn fn.wasm sha256:2e17a5669767050a596c3b35bb37add788adf625bd51102e468926f04aed97b0 1929 kind=1
+module fn fn.wasm sha256:d9330aaa73550cbd70bde9dabc53eba856ac57d8261f8a1247837342e0755061 1929 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "clojure.core"
 leaf fn 2 "values-equal"
@@ -16,4 +16,4 @@ leaf fn 8 "vs.analyzer-scope/nsc-resolve"
 leaf fn 9 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 10 "vs.analyzer-scope/nsc-name"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

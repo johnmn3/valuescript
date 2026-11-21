@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-vof-kind
 source src/vs/core.vs
 span sha256:6f1140a8ac4e3ee2c8bd2dd990baeedfdd338587c6f8af06f782e20331063cdd 284
-order 2936
+order 2939
 module fn fn.wasm sha256:8d558908fc8af3e4424bf97274ceae4cde96f14677b05b8d9f5281d6592bebe9 1448 kind=1
 leaf fn 0 "\x02:byte"
 leaf fn 1 "values-equal"
@@ -24,4 +24,4 @@ leaf fn 16 "\x02:message"
 leaf fn 17 "throw-error"
 inline vs.core/prog-h-throwable
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

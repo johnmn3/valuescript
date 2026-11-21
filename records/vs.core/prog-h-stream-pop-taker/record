@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-stream-pop-taker
 source src/vs/core.vs
 span sha256:472fa09493b16233a5bc6d3179dc012f884a659183b95b93dd42072e204a9d49 263
-order 2407
+order 2410
 module fn fn.wasm sha256:5ae0ad37c8e50d0e98bc882b61192249703e3dd464cf56696af2faa7845313fa 832 kind=1
 leaf fn 0 "\x02:takers"
 leaf fn 1 "vs.core/rt-nil"
@@ -20,4 +20,4 @@ inline vs.core/prog-h-stream-putters
 inline vs.core/prog-h-stream-state
 inline vs.core/prog-h-stream-takers
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

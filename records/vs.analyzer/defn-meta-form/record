@@ -3,7 +3,7 @@ name vs.analyzer/defn-meta-form
 source src/vs/analyzer.vs
 span sha256:cfea99d72861ccdd868f751b7fbdec76804260a5a12e2cc5bc9dc1b8f4fe810c 1538
 order 91
-module fn fn.wasm sha256:8fb9b07937d31879ae1d395381ee649153ba938d81c6c31f6c6dc7bffd6858a5 5603 kind=1
+module fn fn.wasm sha256:1e34fb424e71f9c91ade5e8e1704986379bb23ad99961cbf39d1c6d7337b6745 5610 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
@@ -29,4 +29,4 @@ leaf fn 21 "doc"
 inline vs.analyzer/arglist-sig
 inline vs.analyzer/kw-map-form
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

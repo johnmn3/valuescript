@@ -2,9 +2,9 @@
 vs-pos 1 relative
 341 2 2 11 2 22
 348 2 2 3 11 7
-350 2 -27 11 -27 26 vs.core/prog-h-fmt-call
+350 2 3 5 3 40
 352 2 3 19 3 39 vs.core/prog-h-fmt-get
-498 2 -27 11 -27 26 vs.core/prog-h-fmt-call
+498 2 3 5 3 40
 505 2 2 3 11 7
 506 2 3 41 3 76
 508 2 3 55 3 75 vs.core/prog-h-fmt-get

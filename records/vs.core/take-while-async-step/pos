@@ -4,3 +4,10 @@ vs-pos 1 relative
 383 2 3 5 9 36
 393 2 2 3 9 37
 400 0 0 0 0 0
+== clo-46a867a9da0bbe90
+vs-pos 1 relative
+348 2 2 3 9 37
+369 2 3 5 9 36 vs.core/strict-equal?
+1489 0 0 0 0 0
+1557 2 2 24 2 44
+2799 0 0 0 0 0

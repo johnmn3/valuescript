@@ -7,4 +7,4 @@ module fn fn.wasm sha256:b1bbe04174728d9ca743ece650c744a5d098e1f420a21ef1dc6ce21
 leaf fn 0 "zipmap"
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

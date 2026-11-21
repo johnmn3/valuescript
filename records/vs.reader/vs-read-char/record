@@ -3,7 +3,7 @@ name vs.reader/vs-read-char
 source src/vs/reader.vs
 span sha256:aa6df3c4d1a68fb449247074894f29263cef1aaeca2e4582bfd55cd0441898e4 1489
 order 83
-module fn fn.wasm sha256:3d58473c5a5fcfd219e89fa25703f21ca930776aa337d34426c9924293aded06 6118 kind=1
+module fn fn.wasm sha256:bd2efee4fc62ce30358d23e3a8755631c9564aa051176c04e44b4a37af682e36 6118 kind=1
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-at-end?"
 leaf fn 2 "Unexpected EOF after \\"
@@ -36,4 +36,4 @@ inline vs.reader/vs-octal-char?
 inline vs.reader/vs-read-char-uhex
 inline vs.reader/vs-unicode-char?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

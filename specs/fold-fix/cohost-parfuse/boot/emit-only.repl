@@ -1,0 +1,6 @@
+;; emit-only.repl — the emitter over a saved recording (/w/cp/vanilla-events.edn) on a fresh boot (mx-all needs it)
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/cp-lib.repl")
+(def r (boot-root "/wt/cohost-main/resources/cohost/clojure-1.12.0" {}))
+(def ev (read-string (slurp "/w/cp/vanilla-events.edn")))
+(def emit-out "/w/cp/cohost_vanilla.vs")
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/emit-cp.repl")

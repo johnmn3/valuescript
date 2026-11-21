@@ -1,9 +1,9 @@
 vs-record 1
 name vs.analyzer/ses-load-now?
 source src/vs/analyzer.vs
-span sha256:414ff1b0aa64319b81e762034dd06c0c6ca82b51075a4519334deb868d0ae4eb 2316
-order 1091
-module fn fn.wasm sha256:0b737b7336ac96483c5daa8627b07ae78fa4ad97fa008f7278935e181a447172 3608 kind=1
+span sha256:9b0338a38a989bdc18e23401827adb756837c4b534a99bd7ec4c4c870880796d 3297
+order 1107
+module fn fn.wasm sha256:330bb8e39d94cd7b8c0d0ada78523afdfa461753b7b22b0078bf3d56eb884980 4451 kind=1
 leaf fn 0 "vs.analyzer/ses-saw-defmacro"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -17,8 +17,14 @@ leaf fn 9 "defmacro"
 leaf fn 10 "def"
 leaf fn 11 "fn"
 leaf fn 12 "fn*"
-leaf fn 13 "defonce"
-leaf fn 14 "ns"
-leaf fn 15 "in-ns"
+leaf fn 13 "vs.analyzer/ses-def-cell-head?"
+leaf fn 14 "vs.core/prog-h-load-ns"
+leaf fn 15 "vs.analyzer/mx-table"
+leaf fn 16 "/"
+leaf fn 17 "str"
+leaf fn 18 "defonce"
+leaf fn 19 "ns"
+leaf fn 20 "in-ns"
+inline vs.analyzer/ses-ns-has-macro?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220 cutoff=33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

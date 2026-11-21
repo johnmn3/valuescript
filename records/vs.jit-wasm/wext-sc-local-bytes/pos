@@ -3,17 +3,19 @@ vs-pos 1 relative
 359 2 2 7 2 14
 393 2 2 3 4 8
 395 2 3 5 3 111
-400 2 3 34 3 50 vs.jit-wasm/-vconj
+400 2 -5 15 -5 42 vs.jit-wasm/-vconj
 1345 2 3 26 3 56 vs.jit-wasm/-vconj
+1491 2 -4 53 -4 68 vs.jit-wasm/-vconj
+1685 2 3 26 3 56 vs.jit-wasm/-vconj
+1768 2 -9 38 -9 60
+1840 2 3 26 3 56 vs.jit-wasm/-vconj
 2292 2 3 18 3 62 vs.jit-wasm/-vconj
 3239 2 3 5 3 111
 3260 2 3 68 3 75
-3293 2 3 64 3 110
+3293 2 -6 78 -6 91 vs.jit-wasm/-vnth
 3295 2 3 83 3 90
 3307 2 3 91 3 106 vs.jit-wasm/-vconj
-4035 2 -6 78 -6 91 vs.jit-wasm/-vnth
-4233 2 3 91 3 106 vs.jit-wasm/-vconj
-4252 2 3 64 3 110
+4252 2 -6 78 -6 91 vs.jit-wasm/-vnth
 4286 2 3 5 3 111
 4287 2 2 3 4 8
 4291 0 0 0 0 0

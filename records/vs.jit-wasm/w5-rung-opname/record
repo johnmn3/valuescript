@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-rung-opname
 source src/vs/jit_wasm.vs
 span sha256:d46aa70dd15c63919eb27f9a7f43ebafbaa704b73c8db9afa7c52e8a2f6a6304 2744
 order 315
-module fn fn.wasm sha256:f23c8957ee9ade42f46a12a4db8a5024f6fde0e5057e862a9b58629d9a1688c1 9101 kind=1
+module fn fn.wasm sha256:8440f9b3a67bfc16b35c94e804eedd7a79fa1b019f37f619bf954ccf9b0fe724 9101 kind=1
 leaf fn 0 "vs.core/rt-dbl-bits"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -82,4 +82,4 @@ inline vs.jit-wasm/w5-f3d?
 inline vs.jit-wasm/w5-f3h?
 inline vs.jit-wasm/w5-f5?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

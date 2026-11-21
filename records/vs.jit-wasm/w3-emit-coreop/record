@@ -3,7 +3,7 @@ name vs.jit-wasm/w3-emit-coreop
 source src/vs/jit_wasm.vs
 span sha256:90bde084dd886cba28ba17717d64ee1c715bf2c40910fa27f99477fb151a05f6 5627
 order 148
-module fn fn.wasm sha256:2693acddf4210805bb146ac443d423623feaf5f0bfce900ce0e6a69437c9f633 3199 kind=1
+module fn fn.wasm sha256:fe5dae71d676e393a5375239d2f5aef5c5db3bbfc2d4a6fe37bc2c9d6f503a5a 3148 kind=1
 leaf fn 0 "vs.jit-wasm/-u5-core-name"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -32,4 +32,4 @@ inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w3-coreop-keypos
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

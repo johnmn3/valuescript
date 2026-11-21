@@ -1,5 +1,16 @@
+not
 vs.core/-atom?
 vs.core/prog-h-atom-meta-assoc!
+vs.core/prog-h-class-name
+vs.core/prog-h-iref-refuse
+vs.core/prog-h-ns-update!
+vs.core/prog-h-throwable
+vs.core/rt-map?
+vs.core/rt-nil?
+vs.core/rt-ns-name
+vs.core/rt-ns?
+vs.core/rt-passoc
+vs.core/rt-scat
 vs.core/rt-var-meta!
 vs.core/rt-var?
 vs.macros/defn-core

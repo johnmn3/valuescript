@@ -1,0 +1,10 @@
+;; nsstep-probe2.repl — is ns! itself wrong on VS, or what reaches it?
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/cp-lib.repl")
+(def r (boot-root "/wt/cohost-main/resources/cohost/clojure-1.12.0" {}))
+(defn step [label thunk] (try (println "STEP" label "=>" (pr-str (thunk))) (catch Throwable e (println "STEP" label "THREW" (ex-message e)))))
+(step "doseq destructure (session)" (fn [] (let [a (atom [])] (doseq [[k & args] '((:a 1 2) (:b 3))] (swap! a conj [k args])) @a)))
+(step "filter sequential?" (fn [] (vec (filter sequential? '((:refer-clojure :exclude [replace]))))))
+(step "directive of ns" (fn [] ((var-get #'cohost.boot/directive) '(ns bq9 (:refer-clojure :exclude [replace])))))
+(step "ns! direct" (fn [] ((var-get #'cohost.boot/ns!) 'bq8 '((:refer-clojure :exclude [replace])))))
+(step "ns! direct require" (fn [] ((var-get #'cohost.boot/ns!) 'bq10 '((:require [clojure.set :as s])))))
+(println "STAGE nsstep2 done")

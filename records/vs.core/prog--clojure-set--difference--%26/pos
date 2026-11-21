@@ -1,8 +1,11 @@
 == fn
 vs-pos 1 relative
-345 2 2 11 2 32 vs.core/prog-h-cset-count
-441 2 -5 18 -2 54
-530 2 2 11 2 32 vs.core/prog-h-cset-count
+345 2 -25 15 -25 34 vs.core/prog--hash-set--0
+434 2 2 11 2 32 vs.core/prog-h-cset-count
+532 2 -4 20 -2 53
+541 2 2 11 2 32 vs.core/prog-h-cset-count
+542 2 -7 16 -2 55
+683 2 2 11 2 32 vs.core/prog-h-cset-count
 685 2 2 3 4 96
 687 2 3 5 4 95
 692 2 3 18 3 45
@@ -13,9 +16,9 @@ vs-pos 1 relative
 766 2 4 7 4 94
 768 2 4 26 4 33
 774 2 4 34 4 90
-776 2 -4 24 -4 72
+776 2 4 56 4 83
 827 2 4 74 4 82
-834 2 -4 24 -4 72
+834 2 4 56 4 83
 841 2 4 34 4 90
 852 2 4 7 4 94
 886 2 3 5 4 95

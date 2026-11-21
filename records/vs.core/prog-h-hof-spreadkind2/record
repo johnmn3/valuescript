@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/prog-h-hof-spreadkind2
 source src/vs/core.vs
-span sha256:0d25e1c4ecee60a1f5b6349e6a1b0dc1910c577afc1c37fd3856bdad1f774c0d 535
+span sha256:1524aec8ccb91597d559477c48bb1c7ea97640d6f8a67c162edf84cf3d64c346 963
 order 915
-module fn fn.wasm sha256:acb633fd7e04f693bfb1d3f62282ce4b549f22c9ac8c33cd7942ec8616e67ee6 2362 kind=1
+module fn fn.wasm sha256:ffcf187cff1ec25e73c9e0e7f6391d690cd2d5f313420345a1165ab42e9ec4c5 2587 kind=1
 leaf fn 0 "map"
 leaf fn 1 "values-equal"
 leaf fn 2 "mapv"
@@ -24,5 +24,7 @@ leaf fn 16 "pr"
 leaf fn 17 "prn"
 leaf fn 18 "print"
 leaf fn 19 "println"
+leaf fn 20 "alter-meta!"
+leaf fn 21 "alter-var-root"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

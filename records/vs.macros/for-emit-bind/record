@@ -3,7 +3,7 @@ name vs.macros/for-emit-bind
 source src/vs/macros.vs
 span sha256:68a4951678e4f165098510e3f9e874b5a8bfe9fdbda031b4a3b0d4967900517d 1905
 order 177
-module fn fn.wasm sha256:26c6d2e377e752ea0bdd58ebb139c990f9e9e29048ca09dea99f3368725891c3 15891 kind=1
+module fn fn.wasm sha256:c86c889452187ad017b55a7c259abb6974f773a3c5bf6f8ec2df193ca42e3d6f 15893 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "less-than"
 leaf fn 2 "vs.macros/-fnth"
@@ -56,4 +56,4 @@ inline vs.macros/-vec2
 inline vs.macros/for-next-group
 inline vs.macros/tmp-sym
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

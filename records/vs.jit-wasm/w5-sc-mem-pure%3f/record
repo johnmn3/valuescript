@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-sc-mem-pure?
 source src/vs/jit_wasm.vs
 span sha256:a8a5261196ed610bc6e29a23ab155349321472437cf8fd2896b60ee4a039be8d 500
 order 679
-module fn fn.wasm sha256:6cb57e5062c4f18b160412752e8e502783a1f14652f849368216ddcebebc0305 2824 kind=1
+module fn fn.wasm sha256:18b0c7799b5c8b87cbc06eb8e2b2d721f56e74ebb8a116f6224e35730983d91b 2776 kind=1
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -29,4 +29,4 @@ inline vs.jit-wasm/w5-rung-frame?
 inline vs.jit-wasm/w5-rung-op
 inline vs.jit-wasm/w5-sc-rung-call?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

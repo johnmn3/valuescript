@@ -1,0 +1,17 @@
+;; cp-lib.repl — the session helpers for the cohost-on-VS boot (from atom.broker docs/vs-cohost/boot/lib.repl, 11-07),
+;; WITHOUT that file's adapter / policy installs: every one of them (patches 0009, 0010, 0015, 0017, 0018) is in cohost's
+;; source at f1e6ade (this lane's cohost 4cfcdb788), and lib.repl's policy install would replace f1e6ade's :vs take list
+;; (0019's 25 names) with 0018's 14.
+(println "REPL: cohost.boot loaded; boot! fn?" (fn? cohost.boot/boot!) "rewrite?" (fn? cohost.rewrite/rewrite)
+         "shim publics" (count (ns-publics 'cohost.shim)) "host" (cohost.adapter/host-name))
+(defn boot-root [root opts]
+  (let [t0 (cohost.adapter/nano-time)
+        r (cohost.boot/boot! (merge {:root root} opts))]
+    (println "BOOT:" root (pr-str (select-keys r [:ok :replaced :host :native :skipped :error]))
+             "ms" (quot (- (cohost.adapter/nano-time) t0) 1000000))
+    (doseq [e (:entries r)] (when (= :error (:status e)) (println "BOOT: error" (pr-str e))))
+    (println "BOOT: rewrite-misses" (pr-str (:rewrite-misses r)))
+    r))
+(defn stock [form] (cohost.adapter/with-ns 'cohost.core (fn [] (eval form))))
+(defn check [label form] (println "CHECK:" label "=>" (pr-str (stock form))))
+(println "REPL: lib ready")

@@ -3,7 +3,7 @@ name vs.macros/readFusionFlags
 source src/vs/macros.vs
 span sha256:debb577ded0206fd073a342a34ff062d27eb26e1f3247b39191d334eeb6b2833 864
 order 411
-module fn fn.wasm sha256:3308ae942adae2511ddf91455e0987f8122189bd7bd56b16f68c9744bc5b56a2 4193 kind=1
+module fn fn.wasm sha256:04516114d21030848b245b1b84347b6efec97bc880457f442a3c3985941795de 4193 kind=1
 leaf fn 0 "seq-rest"
 leaf fn 1 "vs.macros/-obj"
 leaf fn 2 "vs.macros/-defined?"
@@ -23,4 +23,4 @@ inline vs.macros/-js-get
 inline vs.macros/-js-obj?
 inline vs.macros/-truthy?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

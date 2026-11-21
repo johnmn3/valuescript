@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/child-ref-sha
 source src/vs/core.vs
 span sha256:a1d22118d351f9c11b070859c063a1ac48d143e7dbdd362f5cc746f9a127578e 126
-order 3044
+order 3047
 module fn fn.wasm sha256:cc8188443bada0103e165e00d8e45bc95056e1b9ab26c8be4d7cac4f58bf7027 1029 kind=1
 leaf fn 0 "vs.core/rt-extcid-core"
 leaf fn 1 "vs.core/rt-kstat-slot"
@@ -18,4 +18,4 @@ leaf fn 10 "throw-error"
 leaf fn 11 "vs.core/prog-h-kstat-bytes"
 inline vs.core/prog-h-child-ref
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

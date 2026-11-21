@@ -3,7 +3,7 @@ name vs.core/vs-first
 source src/vs/core.vs
 span sha256:47aec954fef20ed502306985ff065a39c75de9c9873197fb3d6bdb46f0a679f1 2156
 order 100
-module fn fn.wasm sha256:3b4285b236d988496436740f9b4708d32d0bc0391cb32c5d7c797a1f3b639f86 4959 kind=1
+module fn fn.wasm sha256:0c1d9dbb7ed81d08590e8f0172e77929aa44b3aa85ac170018f116354bbe5697 4959 kind=1
 leaf fn 0 "vs.core/coll-node?"
 leaf fn 1 "vs.core/coll-node-first"
 leaf fn 2 "vs.core/coll-lazy?"
@@ -37,4 +37,4 @@ leaf fn 29 "vs.core/flat-map-first"
 leaf fn 30 "vs.core/coll-first-rest"
 inline vs.core/carrier-head
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

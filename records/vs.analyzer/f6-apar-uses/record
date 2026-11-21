@@ -2,27 +2,23 @@ vs-record 1
 name vs.analyzer/f6-apar-uses
 source src/vs/analyzer.vs
 span sha256:b29ac2aa94ae8c0b1ee68b5d3d7e101df24f3d4df8b4be2a5ce9eafebb075924 763
-order 381
-module fn fn.wasm sha256:774d25c0b9426ddac040e5dc60b654598d163d1b2a3f4f4ce54931394a88927a 4171 kind=1
+order 385
+module fn fn.wasm sha256:3f062d823266d944361489f2244327ad8afa8da768b10ffe30ccc7b26bfbb173 3401 kind=1
 leaf fn 0 "values-equal"
-leaf fn 1 "form-count"
-leaf fn 2 "greater-than"
-leaf fn 3 "js-nth"
-leaf fn 4 "clojure.core"
-leaf fn 5 "vs.analyzer/accumulator-2"
-leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "quote"
-leaf fn 8 "fn"
-leaf fn 9 "fn*"
-leaf fn 10 "defn"
-leaf fn 11 "defn-"
-leaf fn 12 "let"
-leaf fn 13 "let*"
-leaf fn 14 "loop"
-leaf fn 15 "binding"
-leaf fn 16 "vs.analyzer/f6-apar-binder-binds?"
-leaf fn 17 "vs.analyzer/f6-apar-uses"
+leaf fn 1 "vs.analyzer/f6-direct-head"
+leaf fn 2 "js-nth"
+leaf fn 3 "quote"
+leaf fn 4 "fn"
+leaf fn 5 "fn*"
+leaf fn 6 "defn"
+leaf fn 7 "defn-"
+leaf fn 8 "let"
+leaf fn 9 "let*"
+leaf fn 10 "loop"
+leaf fn 11 "binding"
+leaf fn 12 "vs.analyzer/f6-apar-binder-binds?"
+leaf fn 13 "form-count"
+leaf fn 14 "vs.analyzer/f6-apar-uses"
 inline vs.analyzer/f6-apar-uses-children
-inline vs.analyzer/f6-direct-head
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

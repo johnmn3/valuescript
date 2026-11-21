@@ -5,23 +5,5 @@ vs-pos 1 relative
 352 2 2 11 2 70
 359 2 2 3 3 33
 361 2 3 9 3 26 vs.jit-wasm/w5-rung-type?
-377 2 0 15 0 74
-387 2 -2 44 -2 58 vs.jit-wasm/ir-body
-391 2 -4 9 -4 26
-398 2 -2 44 -2 58 vs.jit-wasm/ir-body
-405 2 -2 59 -2 80
-442 2 -4 103 -4 120 vs.jit-wasm/ir-if-else
-447 2 -4 63 -4 80 vs.jit-wasm/ir-if-then
-454 2 -2 59 -2 80
-457 2 -2 44 -2 58 vs.jit-wasm/ir-body
-458 2 0 15 0 74
-459 2 3 9 3 26 vs.jit-wasm/w5-rung-type?
-479 2 0 46 0 73
-482 2 3 9 3 26 vs.jit-wasm/w5-rung-type?
-505 2 -1 9 -1 62 and
-510 2 -3 70 -3 116
-517 2 -3 59 -3 66
-522 2 -3 70 -3 116
-530 2 3 9 3 26 vs.jit-wasm/w5-rung-type?
 559 2 3 5 3 32
 569 0 0 0 0 0

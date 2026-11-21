@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-emit-rung-call
 source src/vs/jit_wasm.vs
 span sha256:6f263d7fba088c3222320aec193d2dc0d0e9f2ef318eeb44c5e470a183cc177c 1275
 order 473
-module fn fn.wasm sha256:aadc15007a47a9c2313790676f603aa40e8f0ee000cde92d723938367ccd8048 5334 kind=1
+module fn fn.wasm sha256:fe409af3e914cc15c4f01c3acbb577264b6befe86c1371120348ed2eb5f24f36 5334 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -40,4 +40,4 @@ inline vs.jit-wasm/w5-emit-rung-count
 inline vs.jit-wasm/w5-emit-rung-int
 inline vs.jit-wasm/w5-rung-op
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

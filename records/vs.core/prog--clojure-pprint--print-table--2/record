@@ -2,13 +2,13 @@ vs-record 1
 name vs.core/prog--clojure-pprint--print-table--2
 source src/vs/core.vs
 span sha256:2b39fed39b013f376da0247256c671a07b68862306cff42242de6522161d07e9 1291
-order 2741
-module fn fn.wasm sha256:e94b1f321b99ae1aaec59100bb24f4b3dc6a42a1705727e820323196d6f60c91 2561 kind=1
+order 1099
+module fn fn.wasm sha256:4f0603e0fa78cb865db8a02fc709ac2c93fd223c633fc3ce44b188bf2a261735 2561 kind=1
 module clo-ea491171ffb27786 clo-ea491171ffb27786.wasm sha256:6988031a0dd3340b07cf766df0c44e67556d4f4183549409f3acf0ca9795208c 487 kind=1 cid=clo-ea491171ffb27786 capc=1 argc=1
 module clo-87196be9c3343c1d clo-87196be9c3343c1d.wasm sha256:cb40c4ea5df7755bdd7f5173e314ae1fa07f9b7cee447426a377f5318bfc8b3a 508 kind=1 cid=clo-87196be9c3343c1d capc=1 argc=2
 module clo-bc3fcc8170d029e0 clo-bc3fcc8170d029e0.wasm sha256:52ec99b918aabe1dc53d049be78d9f89a483bb8fbe9e0f00702ad3367a203ea3 852 kind=1 cid=clo-bc3fcc8170d029e0 capc=2 argc=1
 module clo-ccf344ef76ef86d5 clo-ccf344ef76ef86d5.wasm sha256:6a9dfc9ee99d49a2723dc538771b8363c182016c1ae0cf9bd3536f683e3f6049 350 kind=1 cid=clo-ccf344ef76ef86d5 capc=0 argc=1
-module clo-a74b33b67c8f8e19 clo-a74b33b67c8f8e19.wasm sha256:0fcce8d4ff4a2ff1cffd65671a3ad0bc85b2dce5d20552bdabad4d59931d9559 1261 kind=1 cid=clo-a74b33b67c8f8e19 capc=2 argc=1
+module clo-a74b33b67c8f8e19 clo-a74b33b67c8f8e19.wasm sha256:a13e942e970d97959e7c477e7c9aecfdf19fb094d1b2f5d5965a815a03fe31b8 1261 kind=1 cid=clo-a74b33b67c8f8e19 capc=2 argc=1
 module clo-823f31b284ac8205 clo-823f31b284ac8205.wasm sha256:2cb603b7c98a4ebfd0baf709bd84de73b64f925706690e0533da3fb80fc71344 402 kind=1 cid=clo-823f31b284ac8205 capc=1 argc=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
@@ -83,4 +83,4 @@ inline vs.core/prog-h-pp-dashes
 inline vs.core/prog-h-pp-rpad
 inline vs.core/prog-h-pp-w
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

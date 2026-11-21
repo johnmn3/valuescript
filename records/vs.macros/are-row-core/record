@@ -3,7 +3,7 @@ name vs.macros/are-row-core
 source src/vs/macros.vs
 span sha256:4137dd8a1f41d2321dfe3484097e363302706ca28a5e49bf1e41a04407f2c53f 498
 order 401
-module fn fn.wasm sha256:7b917be00c353338e2a413303e1ca451d459b400aa95a74a04f440e8017f2064 2680 kind=1
+module fn fn.wasm sha256:b930e6aea17b4a4a7ea23f9424d1b5b79d058a7d40e1c099520bc0cb7e9cf347 2759 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.form-runtime/isList"
@@ -28,4 +28,4 @@ inline vs.macros/-vec0
 inline vs.macros/arr-push
 inline vs.macros/tmp-sym
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

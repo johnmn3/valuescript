@@ -3,7 +3,7 @@ name vs.macros/compare-clauses
 source src/vs/macros.vs
 span sha256:9d74b18a3e5290b8023f3416001b8f6f59676bb720f3508f7da4cb33c7e2a8e9 483
 order 129
-module fn fn.wasm sha256:efc4b939219e0bc1f0c540fae872ea32fbd452314cd3cb5a7baa29a1281bdcca 5320 kind=1
+module fn fn.wasm sha256:b597c62d536c4f08151f1b940cd086cc2cbc7a1efa029880c242655b606b6afa 5320 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -30,4 +30,4 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec2
 inline vs.macros/tmp-sym
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

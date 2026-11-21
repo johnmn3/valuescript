@@ -3,7 +3,7 @@ name vs.jit-wasm/-ir-slab-unbox-form
 source src/vs/jit_wasm.vs
 span sha256:6d0cf8849e52a5a3cc0f8ca07460aff09bc5bfb76c58990c323869819da3d8c8 208
 order 980
-module fn fn.wasm sha256:489ce4f1980df62c3db6b2e882519fe79c6a1de105ce7c3dea4b39e011e24ce8 1872 kind=1
+module fn fn.wasm sha256:158b744964fca7ac8dec834141a6f33d42237bd560ffad5b8d9fea31c0d4dbe1 1872 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "number?"
 leaf fn 2 "vs.jit-wasm/frame-create"
@@ -13,4 +13,4 @@ inline vs.jit-wasm/-ir-node-block?
 inline vs.jit-wasm/-ir-slab-box-ref
 inline vs.jit-wasm/-ir-slab-list?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

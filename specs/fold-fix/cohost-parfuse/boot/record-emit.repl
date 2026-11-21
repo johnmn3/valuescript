@@ -1,0 +1,17 @@
+;; record-emit.repl — cohost on VS, recorded and emitted in one session: stock core.clj booted with :record? true, the
+;; plain vanilla_stream.vs through cohost's own loader (eval-str) on NK1's first 2,000 rows, then emit-cp.repl writes the
+;; recording as one AOT program (/w/cp/cohost_vanilla.vs). / is /home/user.
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/cp-lib.repl")
+(def r (boot-root "/wt/cohost-main/resources/cohost/clojure-1.12.0" {:record? true}))
+(check "reduce" (quote (reduce + (map inc (range 10)))))
+(stock (quote (alter-var-root (var *command-line-args*) (constantly ["/w/nk1/v2k.txt" "250000" "phases"]))))
+(println "STAGE eval-str start")
+(def t0 (cohost.adapter/nano-time))
+(def v (try (cohost.boot/eval-str (slurp "/valuescript/specs/fold-fix/probes/vanilla_stream.vs"))
+            (catch Throwable e (println "EVAL-STR THREW" (pr-str e)) :threw)))
+(println "STAGE eval-str done ms" (quot (- (cohost.adapter/nano-time) t0) 1000000) "value" (pr-str v))
+(def ev (cohost.boot/snapshot-stop!))
+(println "STAGE record events" (count ev) (pr-str (frequencies (map :op ev))))
+(spit "/w/cp/vanilla-events.edn" (pr-str ev))
+(def emit-out "/w/cp/cohost_vanilla.vs")
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/emit-cp.repl")

@@ -1,8 +1,12 @@
 == fn
 vs-pos 1 relative
 345 2 2 14 2 33 vs.jit-wasm/ir-call-argc
+361 2 -39 13 -39 54
+498 2 2 14 2 33 vs.jit-wasm/ir-call-argc
+505 2 -37 49 -37 59
+514 2 2 14 2 33 vs.jit-wasm/ir-call-argc
 515 2 2 3 14 24
-517 2 3 14 3 39 vs.jit-wasm/w5-spread-off
+517 2 -29 38 -29 55 vs.jit-wasm/call-arg
 653 2 2 3 14 24
 655 2 4 9 4 19
 689 2 4 5 14 23
@@ -10,7 +14,7 @@ vs-pos 1 relative
 698 2 4 5 14 23
 699 2 7 9 7 53
 710 2 6 7 14 22
-711 2 9 11 12 29 when
+711 2 8 9 12 30
 722 2 9 17 9 27
 755 2 9 11 12 29 when
 757 2 10 38 10 55 vs.jit-wasm/call-arg
@@ -20,6 +24,7 @@ vs-pos 1 relative
 846 2 9 11 12 29 when
 847 2 12 20 12 27
 859 2 9 11 12 29 when
+880 2 8 9 12 30
 881 2 6 7 14 22
 909 2 4 5 14 23
 912 0 0 0 0 0

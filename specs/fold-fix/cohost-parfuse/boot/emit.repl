@@ -1,0 +1,289 @@
+;; THE SNAPSHOT EMITTER (unit 5): the recorded boot's events -> perf/stock_core.vs, a .vs program whose namespace
+;; cohost.core holds the codemodded stock forms (cohost's jank_snapshot_emit.clj's rules, in the session), the host's
+;; taken names and the shim's instance tests before them, the perf workloads after them. Compiled AOT by `vs compile`.
+(load-file "/atom.broker/docs/vs-cohost/boot/lib.repl")
+(def ev (read-string (slurp "/atom.broker/docs/vs-cohost/perf/snapshot-723.edn")))
+(println "EMIT: events" (count ev))
+(defn pr-m [x]
+  (cond
+    (and (map? x) (contains? x :cohost.snap/regex)) (str "#" (pr-str (:cohost.snap/regex x)))
+    (and (map? x) (contains? x :cohost.snap/meta)) (str "^" (pr-m (:cohost.snap/meta x)) " " (pr-m (:cohost.snap/val x)))
+    (and (or (symbol? x) (seq? x) (vector? x)) (seq (meta x))) (str "^" (pr-m (meta x)) " " (pr-m (with-meta x nil)))
+    (seq? x) (str "(" (clojure.string/join " " (map pr-m x)) ")")
+    (vector? x) (str "[" (clojure.string/join " " (map pr-m x)) "]")
+    (set? x) (str "#{" (clojure.string/join " " (map pr-m x)) "}")
+    (map? x) (str "{" (clojure.string/join " " (map (fn [e] (str (pr-m (key e)) " " (pr-m (val e)))) x)) "}")
+    :else (pr-str x)))
+;; a long form is written over several lines: the launcher's source scans concatenate a line character by character
+;; (awk, quadratic in the line's length — MEASURED: the twin's 11 KB lines never reached the first compile row in
+;; 40 min, the small twin's 4 KB lines compiled in 8), so no line runs past ~600 characters where a break is legal
+;; (between the elements of a list or vector, never inside a string)
+(defn wrap-src [t0]
+  (let [t (vec t0) n (count t)]                       ;; a VS string's nth walks the string; a vector's is O(1)
+    (loop [i 0 col 0 ins false out []]
+      (if (>= i n)
+        (clojure.string/join "" out)
+        (let [c (nth t i)]
+          (cond
+            (and ins (= c \\)) (recur (+ i 2) (+ col 2) true (conj out c (if (< (inc i) n) (nth t (inc i)) "")))
+            (= c \") (recur (inc i) (inc col) (not ins) (conj out c))
+            (and (not ins) (= c \space) (> col 600)) (recur (inc i) 0 false (conj out \newline))
+            :else (recur (inc i) (inc col) ins (conj out c))))))))
+(defn bare [x] (if (and (map? x) (contains? x :cohost.snap/val)) (:cohost.snap/val x) x))
+(defn setmacro-name [f] (when (and (seq? f) (= 'cohost.shim/dot$setMacro (first f)) (seq? (second f)) (= 'var (first (second f)))) (bare (second (second f)))))
+(def setmacro-names (set (keep (fn [e] (when (= :form (:op e)) (setmacro-name (:form e)))) ev)))
+(println "EMIT: setMacro names" (pr-str setmacro-names))
+(defn fn-head? [h] (contains? #{'fn 'fn* 'clojure.core/fn} h))
+(defn to-defmacro [f]
+  ;; (def ^m name (fn name? arity+)) with name among the setMacro'd -> (defmacro name arity'+), each arity's leading
+  ;; &form &env dropped (VS's defmacro binds them); the bootstrap's `defmacro` itself stays VS's own
+  (let [nm (bare (second f)) init (nth f 2)]
+    ;; the bootstrap's `defmacro` and `defn` stay VS's own in the AOT twin: a user macro named defn, loaded into the
+    ;; CLI's session compile, read "not loaded" at the twin's form 230 (ledgered; a defn's runtime code is the same)
+    (if (contains? #{'defmacro 'defn} nm)
+      nil
+      (let [more (rest init) more (if (symbol? (first more)) (rest more) more)
+            arities (if (vector? (first more)) [more] more)
+            arities' (map (fn [a] (apply list (vec (drop 2 (first a))) (rest a))) arities)]
+        (apply list 'defmacro nm arities')))))
+;; THE EXPANSION AT EMIT TIME: `vs compile` loads no user macro on this tree (MEASURED 2026-11-07, a four-line file;
+;; the CLI's session compile is not wired through — ledgered), so every macro call in a stock form is expanded here, in
+;; cohost.core, by the session's own macroexpand-1 (the booted stock macros and VS's specials), to the fixed point;
+;; a quoted form stays data. The twin then holds specials and fn calls only.
+;; THE STOCK CORE IS BOOTED FIRST: the expansion below runs through the session's macroexpand-1 in cohost.core, which
+;; knows a stock macro only once the boot registered it — MEASURED: without the boot, `def-aset` (a stock-only macro)
+;; passed through unexpanded and its `(. array (setInt …))` reached the compiler
+(boot-root "/atom.broker/docs/vs-cohost/slices/723")
+(def rw-ctx (cohost.boot/make-ctx))
+(defn mx-all [f]
+  (cond
+    (and (seq? f) (= 'quote (first f))) f
+    ;; a head the restock qualified as cohost.core's own (`cohost.core/defn` in a stock defmacro's expansion) is expanded
+    ;; under its bare name: the session's macroexpand-1 does not see the user macro through the qualified spelling
+    (seq? f) (let [h (first f)
+                   f' (if (and (symbol? h) (= "cohost.core" (namespace h))) (with-meta (cons (symbol (name h)) (rest f)) (meta f)) f)
+                   ;; a head that is one of cohost.core's own macro vars (the booted stock macros, marked by setMacro or
+                   ;; scan-macros!) expands through that var's fn — (f &form &env & args), as the analyzer calls it —
+                   ;; MEASURED: the session's macroexpand-1 left `def-aset` and 18 other stock-only calls in place
+                   mv (let [h' (first f')]
+                        (when (and (symbol? h') (nil? (namespace h')))
+                          (let [v (cohost.adapter/with-ns 'cohost.core (fn [] (ns-resolve 'cohost.core h')))]
+                            (when (and v (cohost.adapter/macro-var? v) (fn? (var-get v))) v))))
+                   e (if mv
+                       (apply (var-get mv) f' nil (rest f'))
+                       (cohost.adapter/with-ns 'cohost.core (fn [] (macroexpand-1 f'))))]
+               (if (= e f')
+                 (with-meta (apply list (map mx-all f)) (meta f))
+                 ;; a macro's output goes through the codemod, as the boot's wrap-macro sends it (MEASURED before: the
+                 ;; expansion of def-aset reached the compiler with its `(. array (setInt …))` un-rewritten)
+                 (mx-all (cohost.rewrite/rewrite rw-ctx e))))
+    (vector? f) (with-meta (mapv mx-all f) (meta f))
+    (map? f) (with-meta (into {} (map (fn [e] [(mx-all (key e)) (mx-all (val e))]) f)) (meta f))
+    (set? f) (with-meta (set (map mx-all f)) (meta f))
+    :else f))
+;; a def's :inline / :inline-arities metadata STAYS in the twin (operator, 2026-11-07: stock's optimization hint, which
+;; VS may read later); `strip-inline?` is a diagnostic switch, off by default — on only to measure whether the
+;; analyzer's hang (the twin's compile; `chunks2.repl`) is in those metadata forms, which carry the reader's lowered
+;; syntax-quote. VS's compiler does not read :inline today (analyzer.vs: "which only the JVM's compiler reads")
+(def strip-inline? (= "1" (System/getenv "COHOST_TWIN_STRIP_INLINE")))
+(def out-path (if strip-inline? "/atom.broker/docs/vs-cohost/perf/stock_core_measure.vs" "/atom.broker/docs/vs-cohost/perf/stock_core.vs"))
+(defn strip-inline [f]
+  ;; :inline-arities is ALWAYS dropped, in both variants: its value is a set literal (#{2 3}), and VS's compiler has no
+  ;; set-form leaf (intern.vs: form-list? form-vector? form-map? only; the analyzer's form-set? call sites are
+  ;; name-throwing stubs, TRIP!vs.analyzer/form-set? in the builder's names) — a set in a def's metadata traps the
+  ;; compile (the landing of 2026-11-07 left ir.vs's set arm an unresolved callee for the same reason). :inline itself,
+  ;; a form, stays in the record variant (the operator: VS may read it later) and is stripped in the measurement one.
+  (if (and (seq? f) (contains? #{'def 'defn 'defn-} (first f)) (symbol? (second f)) (seq (meta (second f))))
+    (let [nm (second f) m (dissoc (meta nm) :inline-arities) m (if strip-inline? (dissoc m :inline) m)]
+      (with-meta (apply list (first f) (with-meta nm (if (seq m) m nil)) (nnext f)) (meta f)))
+    f))
+;; the shim's method dispatchers (dot$m) the codemod installs at rewrite time are interned in the booting process only:
+;; the twin hoists one (cohost.boot/snap-dot! 'm) per dispatcher its forms name, and drops the setMacro calls (the twin's
+;; macros are expanded already; a stock macro's def stays as data) — MEASURED: the twin tripped at load on dot$setMacro
+(defn dot-names [text]
+  (distinct (map (fn [m] (subs m 16)) (re-seq #"cohost\.shim/dot\$[A-Za-z0-9_$]+" text))))
+(defn drop-setmacro [f]
+  (cond (and (seq? f) (= 'cohost.shim/dot$setMacro (first f))) nil
+        (seq? f) (with-meta (apply list (map drop-setmacro f)) (meta f))
+        (vector? f) (with-meta (mapv drop-setmacro f) (meta f))
+        :else f))
+(defn form-src [f]
+  (cond
+    (setmacro-name f) nil
+    (and (seq? f) (= 'def (first f)) (contains? setmacro-names (bare (second f))) (seq? (nth f 2 nil)) (fn-head? (first (nth f 2))))
+    (let [m (to-defmacro f)] (when m (pr-m m)))
+    ;; one more pass of the codemod over the fully expanded form (idempotent on a rewritten one): an interop call a
+    ;; macro's expansion left — MEASURED: def-aset's `(. array (setInt …))` reached the compiler twice
+    :else (pr-m (drop-setmacro (strip-inline (cohost.rewrite/rewrite rw-ctx (mx-all f)))))))
+(def def-heads #{'def 'defn 'defn- 'defonce 'defmacro 'defmulti 'definline 'deftype 'defprotocol 'defrecord})
+(defn def-name [f] (when (and (seq? f) (contains? def-heads (first f))) (let [n (bare (second f))] (when (symbol? n) n))))
+(defn decode [x]
+  (cond (and (map? x) (contains? x :cohost.snap/val)) (with-meta (decode (:cohost.snap/val x)) (decode (:cohost.snap/meta x)))
+        (and (map? x) (contains? x :cohost.snap/regex)) x
+        (seq? x) (apply list (map decode x))
+        (vector? x) (mapv decode x)
+        (map? x) (into {} (map (fn [e] [(decode (key e)) (decode (val e))]) x))
+        (set? x) (set (map decode x))
+        :else x))
+(def forms (keep (fn [e] (when (= :form (:op e)) (:form e))) ev))
+(def defined (distinct (keep def-name forms)))
+(def core-defined (filter (fn [s] (ns-resolve 'clojure.core s)) defined))
+(println "EMIT: defined" (count defined) "of them core names" (count core-defined))
+(def hoisted [])   ;; the instance tests are the twin's own defs now (dispatcher-def "is$")
+(def scan-n (atom 0))
+(def take-n (atom 0))   ;; the host takes numbered, for the TAKEPROBE on the first   ;; the scan events numbered in order, for the GROWTHPROBE cadence
+(def body (keep (fn [e] (case (:op e)
+                          :form (form-src (decode (:form e)))
+                          :host (str "(cohost.boot/snap-take! (quote " (:sym e) "))")   ;; the TAKEPROBE (chain 32) named the take's own record! on a nil report: cohost patch 0016
+                          :scan (let [k (swap! scan-n inc)]
+                                  ;; THE SCAN IS DROPPED from the twin: it wraps macro vars so their expansions go through the codemod,
+                                  ;; and the twin's macro calls are all expanded at emit time (chain 21: 53 scans = ~800 of its 889 s load).
+                                  ;; GROWTHPROBE at every 4th scan position (chain 25: var-get / meta / the ns db's var grow ~500x with the
+                                  ;; twin's age, 20 µs → 10.5 ms a read; the REPL's stay ~100 µs): a single var read, the ns lookup, an atom
+                                  ;; read, a pure loop and the thread-binding count — VS's own verbs, qualified (the stock defs come later)
+                                  (if (not= 1 (mod k 4))
+                                    (str ";; scan " k " dropped")
+                                    (str (if (= k 1) "(def growth-atom (clojure.core/atom 0))\n" "")
+                                         "(let [t0 (System/nanoTime) _ (loop [i 0] (if (clojure.core/< i 1000) (do (clojure.core/var-get (var clojure.core/map)) (recur (clojure.core/inc i))) nil))\n"
+                                         "      t1 (System/nanoTime) _ (loop [i 0] (if (clojure.core/< i 1000) (do (clojure.core/var-get (var dot$nth)) (recur (clojure.core/inc i))) nil))\n"
+                                         "      t2 (System/nanoTime) _ (loop [i 0] (if (clojure.core/< i 1000) (do (clojure.core/meta (var dot$nth)) (recur (clojure.core/inc i))) nil))\n"
+                                         "      t3 (System/nanoTime) _ (loop [i 0] (if (clojure.core/< i 1000) (do (clojure.core/find-ns (quote cohost.core)) (recur (clojure.core/inc i))) nil))\n"
+                                         "      t4 (System/nanoTime) _ (loop [i 0] (if (clojure.core/< i 1000) (do (clojure.core/deref growth-atom) (recur (clojure.core/inc i))) nil))\n"
+                                         "      t5 (System/nanoTime) _ (loop [i 0] (if (clojure.core/< i 100000) (recur (clojure.core/+ i 1)) nil))\n"
+                                         "      t6 (System/nanoTime)]\n"
+                                         "  (println \"GROWTHPROBE\" " k " \"bindings\" (clojure.core/count (clojure.core/get-thread-bindings))"
+                                         " \"core-var-get-us\" (clojure.core/quot (clojure.core/- t1 t0) 1000) \"own-var-get-us\" (clojure.core/quot (clojure.core/- t2 t1) 1000)"
+                                         " \"meta-us\" (clojure.core/quot (clojure.core/- t3 t2) 1000) \"find-ns-us\" (clojure.core/quot (clojure.core/- t4 t3) 1000)"
+                                         " \"deref-us\" (clojure.core/quot (clojure.core/- t5 t4) 1000) \"loop100k-us\" (clojure.core/quot (clojure.core/- t6 t5) 1000)))")))
+                          nil)) ev))
+(def header (str "(ns cohost.core\n  \"GENERATED by docs/vs-cohost/perf/emit.repl from perf/snapshot-723.edn: stock clojure.core (1.12.0, forms 0-722) as cohost's\n   codemod rewrote it on ValueScript, compiled AOT; the perf workloads follow the core\"\n  (:refer-clojure :exclude [" (clojure.string/join " " (map str core-defined)) "])\n  (:require [cohost.hosts.vs] [cohost.boot] [cohost.shim] [cohost.adapter]))\n\n"))
+;; THE WORKLOADS UNDER THEIR OWN NAMESPACE (U2.2 conjunction — SPIKE-STATUS.md,
+;; SPIKE-U22-CONJUNCTION.md): the defns were emitted inside cohost.core, where
+;; U2.2's canonical-form walk can never fuse them. f1-core-head? refuses a head
+;; the site's namespace itself defs (the twin defs map / filter / reduce), and
+;; f1-emit-names-ok? (analyzer.vs, consulted inside f1-walk) refuses the whole
+;; site unless the emitter's eleven bare names (< inc dec = + long let loop
+;; defn if recur) pass the same check in the SITE'S namespace — in cohost.core
+;; they are stock defs or :refer-clojure excludes, so no spelling of the heads
+;; alone could ever fuse a workload. Emitted under cohost.perf.workloads — the
+;; namespace perf/workloads.vs already declares for these same defns on the
+;; native side — the namespace defs none of the walk's names and refers
+;; clojure.core whole; and the defns' fold heads, stage steps and step fns are
+;; spelled clojure.core/<name> below, which is the walk's recognition
+;; precondition (f1-core-head?'s qualified arm). The VALUES are unchanged:
+;; after patch 0019's takes, the booted core's map IS the host var's root, so
+;; the spelled name and the bare name denote the one fn; the PERF sums are the
+;; same sums; and the lazy surface is stock's own code exactly as before — the
+;; fusion happens beneath it, in the compiled helper, or not at all (the
+;; rebase rig's VS_RUNG=why census says which). The namespace switch is in-ns;
+;; the rebase checklist compiles a four-form probe of it on the landed pair
+;; before the twin is emitted. The probes stay in cohost.core: WORKPROBE
+;; prices the TWIN's verbs, which is its statement — moving it would silently
+;; re-price the host's.
+;; assoc-get-churn does NOT move: it has no fold site for the walk to
+;; recognise, and its assoc / get are not takes — in cohost.core they stay
+;; stock's, which is the workload's whole statement (the declared 3.5x is
+;; stock's wrappers over the host's maps). Emitted under the workloads
+;; namespace its verbs would silently become the host's own and the row
+;; would improve for a reason the conjunction never claimed. It is emitted
+;; in cohost.core, unspelled, exactly as authored; only its neighbours move.
+(def spell-symbols
+  ;; fold heads and stage steps (f1-site / f1-step-kind), the step fns and the
+  ;; reducing fn (their resolved names are the walk's purity evidence) — one
+  ;; dialect for the two fold defns. The specials (let loop recur if do fn
+  ;; defn) are not names to spell: they stay bare. No binding name in the
+  ;; defns is a key here (n t0 r v s i m), so binding positions pass through
+  ;; untouched.
+  '{reduce clojure.core/reduce, filter clojure.core/filter, map clojure.core/map
+    range clojure.core/range, into clojure.core/into, comp clojure.core/comp
+    take clojure.core/take, transduce clojure.core/transduce
+    + clojure.core/+, * clojure.core/*, - clojure.core/-, < clojure.core/<
+    inc clojure.core/inc, odd? clojure.core/odd?, even? clojure.core/even?
+    quot clojure.core/quot, count clojure.core/count})
+(defn spell-form [f]
+  (cond (symbol? f) (get spell-symbols f f)
+        (seq? f) (if (= 'quote (first f)) f (apply list (map spell-form f)))
+        (vector? f) (mapv spell-form f)
+        (map? f) (into {} (map (fn [[k v]] [(spell-form k) (spell-form v)])) f)
+        (set? f) (into #{} (map spell-form) f)
+        :else f))
+(def workload-calls
+  ;; the rounds in the tail call the fold defns from cohost.core, so their
+  ;; heads name the workloads namespace; each literal is a whole top-level
+  ;; form (the closing paren keeps the 1/100 round and the full round
+  ;; distinct). The churn's calls are absent on purpose: it never moved.
+  {"(seq-walk 2000)" "(cohost.perf.workloads/seq-walk 2000)"
+   "(seq-walk 200000)" "(cohost.perf.workloads/seq-walk 200000)"
+   "(transducers 2000)" "(cohost.perf.workloads/transducers 2000)"
+   "(transducers 200000)" "(cohost.perf.workloads/transducers 200000)"})
+(defn wl-defn-name [f] (when (and (seq? f) (#{'defn 'defn-} (first f))) (second f)))
+(defn spell-workloads [wtext]
+  (let [marker "(println \"STAGE core booted\")"
+        at (clojure.string/index-of wtext marker)
+        defns-text (subs wtext 0 at)
+        tail-text (reduce (fn [t [a b]] (clojure.string/replace t a b))
+                          (subs wtext at) workload-calls)
+        defns (read-string (str "[" defns-text "]"))
+        folds (remove (fn [f] (= 'assoc-get-churn (wl-defn-name f))) defns)
+        churn (filter (fn [f] (= 'assoc-get-churn (wl-defn-name f))) defns)
+        emit (fn [f spell?] (wrap-src (pr-m (if spell? (spell-form f) f))))]
+    (str "(in-ns 'cohost.perf.workloads)\n\n"
+         (clojure.string/join "\n\n" (map (fn [f] (emit f true)) folds))
+         "\n\n(in-ns 'cohost.core)\n"
+         (clojure.string/join "\n\n" (map (fn [f] (emit f false)) churn))
+         "\n\n" tail-text)))
+(def workloads (spell-workloads (slurp "/atom.broker/docs/vs-cohost/perf/workloads-body.vs")))
+(def body-text0 (clojure.string/join "\n" (map-indexed (fn [i t] (str (if (or (and (>= i 78) (<= i 100)) (and (< i 200) (zero? (mod i 10))) (zero? (mod i 50)))   ;; every form of 78-100: the flip's form, exactly (chains 27-29)
+                                                        ;; THE AGE BISECT (chains 26 / alloc-growth / alloc-growth2: a pure loop 1000x slower between the twin's
+                                                        ;; forms ~50 and ~120; neither allocation nor retire traffic ages a cohost-free program): a 20k-step
+                                                        ;; loop of VS's own + timed before every 10th form to 200, every 50th after — the form after which
+                                                        ;; it jumps names the mechanism
+                                                        (str "(let [t0 (System/nanoTime) _ (loop [i 0] (if (clojure.core/< i 20000) (recur (clojure.core/+ i 1)) nil)) t1 (System/nanoTime)] (println \"AGE\" " i " (clojure.core/quot (clojure.core/- t1 t0) 1000)))\n"
+                                                             (if (contains? #{50 80 90 100 110} i)
+                                                               ;; THE OP TABLE (chain 27: the loop 20 ms at form 80, 2.8 s at 90, 51 s at 100, flat after): which
+                                                               ;; operations slowed — a non-allocating compare on constants, boxed arithmetic, a cons, a vector,
+                                                               ;; a string, an atom read, a float add — 2000 calls each, µs
+                                                               (str "(let [u (fn [f] (let [t0 (System/nanoTime)] (loop [i 0] (if (clojure.core/< i 2000) (do (f i) (recur (clojure.core/+ i 1))) nil)) (clojure.core/quot (clojure.core/- (System/nanoTime) t0) 1000)))\n"
+                                                                    "      a (clojure.core/atom 0) v [1 2 3]]\n"
+                                                                    "  (println \"OPS\" " i " \"lt-const\" (u (fn [i] (clojure.core/< 1 2))) \"add-const\" (u (fn [i] (clojure.core/+ 1 2))) \"add-i\" (u (fn [i] (clojure.core/+ i 1)))"
+                                                                    " \"fadd\" (u (fn [i] (clojure.core/+ 1.5 2.5))) \"cons\" (u (fn [i] (clojure.core/cons i nil))) \"vector\" (u (fn [i] (clojure.core/vector i i)))"
+                                                                    " \"str\" (u (fn [i] (clojure.core/str \"a\" \"b\"))) \"deref\" (u (fn [i] (clojure.core/deref a))) \"nth\" (u (fn [i] (clojure.core/nth v 1)))"
+                                                                    " \"identical\" (u (fn [i] (clojure.core/identical? v v))) \"nil?\" (u (fn [i] (clojure.core/nil? v))) \"empty-loop\" (u (fn [i] nil))))\n")
+                                                               ""))
+                                                        "")
+                                                      "(println \"STAGE form\" " i " (System/nanoTime))\n" (wrap-src t))) body)))
+;; a progress row before EVERY form, with the clock (the compiled twin: forms 400-449 cost 2.5 min, 0-199 under 30 s —
+;; chain 20 — so the slow forms are named by their rows, not guessed); every 50 forms before that: the compiled twin prints nothing of its own before the first PERF line, and a run
+;; that fills its cap silent is a hang (rule 21b) — MEASURED: 600 s, empty log, 11-07 9:53-10:03 AM ET
+;; THE TWIN'S OWN DISPATCHERS (AOT): a name the shim interns at run time (dot$m, is$C, cast$C) is unknown to the
+;; compiler, so the twin defines each it names as its own compile-time def — the same closures install-dots! /
+;; install-is! / install-casts! would intern — and references them bare. MEASURED: the twin tripped at load on
+;; `cohost.shim/dot$alterMeta` with make-ctx run first (U 5, a late-bound name the link cannot serve)
+(defn token->class [t] (clojure.string/replace t "_" "."))
+(def is-classes (into {} (map (fn [e] [(clojure.string/replace (str (:class e)) "." "_") (str (:class e))]) (filter (fn [e] (= :is (:op e))) ev))))
+(defn dispatcher-def [kind nm]
+  (case kind
+    "dot$" (if (ns-resolve 'cohost.shim (symbol (str "-" nm)))
+             (str "(def dot$" nm " (cohost.shim/dot \"" nm "\" cohost.shim/-" nm "))")
+             (str "(def dot$" nm " (cohost.shim/dot \"" nm "\" (cohost.shim/missing-method (quote " nm "))))"))
+    "is$" (str "(def is$" nm " (fn [x] (cohost.shim/instance-of? (quote " (get is-classes nm (token->class nm)) ") x)))")
+    "cast$" (str "(def cast$" nm " (fn [x] (cohost.shim/check-cast (quote " (token->class nm) ") x)))")))
+(def disp-names (distinct (map (fn [m] [(re-find #"^[a-z]+\$" (subs m 12)) (subs m (+ 12 (count (re-find #"^[a-z]+\$" (subs m 12)))))])
+                              (re-seq #"cohost\.shim/(?:dot|is|cast)\$[A-Za-z0-9_$]+" body-text0))))
+(def dots (map (fn [[k nm]] (dispatcher-def k nm)) (remove (fn [[k nm]] (= nm "setMacro")) disp-names)))
+(def body-text (clojure.string/replace body-text0 #"cohost\.shim/((?:dot|is|cast)\$)" "$1"))
+;; the codemod's own setup before the first form, as the boot runs it (boot-setup!): make-ctx installs the shim's
+;; dispatcher for every method the shim knows (dot$m) and the checked casts — MEASURED: the twin tripped at load on
+;; dot$alterMeta, a KNOWN method, which install-missing-dot! leaves to install-dots!
+(def setup (if (= "1" (System/getenv "COHOST_TWIN_ALLOC_ID"))
+             ;; THE ALLOCATOR-IDENTITY EXPERIMENT (chain 28 + kernel alloc.vs): the main thread allocates with id 0 — the SHARED
+             ;; path, whose miss on the current page rescans every region from the first (scan_pages_for_free) for a scattered
+             ;; free bit; once deferred frees land (the twin's forms 80-99) every allocation misses and walks: 3 µs → 5-14 ms.
+             ;; An identity routes the twin through the OWNED path (free lists, a directory of its pages). Measurement variant
+             ;; only — the producer fix is the kernel's shared scan, not a program taking a worker's id.
+             ";; COHOST_TWIN_ALLOC_ID=1: the twin takes allocator identity 1 (the owned path) — see emit.repl\n(js/kr.alloc_set_thread_id 0)\n"
+             ""))   ;; no run-time intern is relied on: the dispatchers are the twin's own defs
+(def text (str header setup (clojure.string/join "\n" hoisted) "\n" (clojure.string/join "\n" dots) "\n\n" body-text "\n\n;; ── the perf workloads (perf/workloads-body.vs) ──\n" workloads))
+(spit out-path text)
+(println "EMIT: written" (count text) "bytes, forms" (count body) "hoisted" (count hoisted) "dots" (count dots))
+(println "REPL: emit done")

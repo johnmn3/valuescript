@@ -1,0 +1,10 @@
+;; ns-probe.repl — does the VS adapter's set-current-ns! move what its current-ns reports, inside and outside with-ns?
+(println "NS0" (cohost.adapter/current-ns))
+(cohost.adapter/set-current-ns! 'npa)
+(println "NS1 after set-current-ns! npa ->" (cohost.adapter/current-ns))
+(println "NS2 inside with-ns cohost.core, set npb ->"
+         (cohost.adapter/with-ns 'cohost.core (fn [] (cohost.adapter/set-current-ns! 'npb) (cohost.adapter/current-ns))))
+(println "NS3 after that with-ns ->" (cohost.adapter/current-ns))
+(println "NS4 nested: with-ns npa { set npc; with-ns cohost.core {} ; current } ->"
+         (cohost.adapter/with-ns 'npa (fn [] (cohost.adapter/set-current-ns! 'npc) (cohost.adapter/with-ns 'cohost.core (fn [] nil)) (cohost.adapter/current-ns))))
+(println "STAGE ns-probe done")

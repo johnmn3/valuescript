@@ -1,8 +1,19 @@
 == fn
 vs-pos 1 relative
-339 2 -4 68 -4 90 vs.core/prog-h-fmt-has?
+339 2 1 33 1 41
+353 2 -2 34 -2 57 vs.core/prog-h-fmt-has?
+358 2 1 33 1 41
 373 2 1 29 1 73
-380 2 1 52 1 60
-414 2 -9 42 -9 50 vs.core/prog-h-fmt-has?
+380 2 -2 30 -2 65
+385 2 -4 68 -4 90 vs.core/prog-h-fmt-has?
+392 2 -5 68 -5 89 vs.core/prog-h-fmt-has?
+394 2 -2 34 -2 57 vs.core/prog-h-fmt-has?
+399 2 -3 74 -3 108
+402 2 -5 68 -5 89 vs.core/prog-h-fmt-has?
+403 2 -6 68 -6 91 vs.core/prog-h-fmt-has?
+408 2 -6 34 -6 55 vs.core/prog-h-fmt-has?
+409 2 -5 68 -5 89 vs.core/prog-h-fmt-has?
+410 2 -6 34 -6 55 vs.core/prog-h-fmt-has?
+414 2 1 48 1 72
 426 2 1 29 1 73
 427 0 0 0 0 0

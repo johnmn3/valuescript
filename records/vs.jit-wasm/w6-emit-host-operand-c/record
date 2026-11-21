@@ -3,7 +3,7 @@ name vs.jit-wasm/w6-emit-host-operand-c
 source src/vs/jit_wasm.vs
 span sha256:ecf106ecede85829f9e4c5cd054cbace49372eda2874d2808c6fb9d8372d0a58 1394
 order 754
-module fn fn.wasm sha256:6ef68eb3c19069269d53e20f58d479cf4cdb695e6465e3fbddcdc1210d90dbb3 2524 kind=1
+module fn fn.wasm sha256:e6d560392c0f5807c637fffb96ce2dfa1bfd81f5fdcfd424304e085a601fd1b9 2524 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -31,4 +31,4 @@ inline vs.jit-wasm/w6-string-literal?
 inline vs.jit-wasm/wh-fi-box-f64
 inline vs.jit-wasm/wh-fi-box-i32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

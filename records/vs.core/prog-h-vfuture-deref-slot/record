@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog-h-vfuture-deref-slot
 source src/vs/core.vs
 span sha256:5445325ddaad993ac5e6fe561ccc48a779b2d9cc7f91aecf0568178db2b7779c 1905
-order 1376
-module fn fn.wasm sha256:a2e73a2ac52ab810d1e038629913c71b9d4b9552f4cbb41615448f3f0a8f9277 2068 kind=1
+order 1379
+module fn fn.wasm sha256:382736696f78e4536565e089c8ba1fd59ce0b86635873dd379e457402cad54be 2068 kind=1
 leaf fn 0 "vs.core/prog-h-vfuture-status"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/prog-h-vfuture-read"
@@ -27,4 +27,4 @@ inline vs.core/prog-h-future-execution-exception
 inline vs.core/prog-h-slot-settled?
 inline vs.core/prog-h-vfuture-cell
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

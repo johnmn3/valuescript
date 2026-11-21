@@ -2,46 +2,46 @@ vs-record 1
 name vs.analyzer/f6-row-tenths?
 source src/vs/analyzer.vs
 span sha256:b03df46cbe2a599551c9b0a2cdd7b77a8dedafa412c12b02b90e353033d7529d 3512
-order 449
-module fn fn.wasm sha256:2820e7262babaa48cacde80eaa2d97fbfae9d3f36c578600d8ea25c71da49243 17427 kind=1
+order 456
+module fn fn.wasm sha256:53b004176807a94ce6029d1b935736afd07074c3de595174fc8da3ef64fbcef0 15739 kind=1
 leaf fn 0 "vs.analyzer/f6-row-defn-parts"
 leaf fn 1 "js-nth"
 leaf fn 2 "form-count"
 leaf fn 3 "values-equal"
-leaf fn 4 "let"
-leaf fn 5 "greater-than"
-leaf fn 6 "="
-leaf fn 7 "vs.analyzer/f1-core-head?"
-leaf fn 8 "first"
-leaf fn 9 "str"
-leaf fn 10 "-"
-leaf fn 11 "\\-"
-leaf fn 12 "if"
-leaf fn 13 "vs.analyzer/f6-row-subs3?"
-leaf fn 14 "vs.analyzer/f1-qname"
-leaf fn 15 "clojure.string/index-of"
-leaf fn 16 "."
-leaf fn 17 "+"
-leaf fn 18 "*"
-leaf fn 19 "vs.analyzer/__vs-isNumberForm"
-leaf fn 20 "subs"
-leaf fn 21 "vs.reader-host/sym"
-leaf fn 22 "vs.analyzer/accumulator-4"
-leaf fn 23 "vs.analyzer/make-list"
-leaf fn 24 "parse-long"
-leaf fn 25 "vs.analyzer/rd-form=?"
-leaf fn 26 "inc"
-leaf fn 27 "vs.analyzer/accumulator-2"
-leaf fn 28 "vs.analyzer/accumulator-3"
+leaf fn 4 "vs.analyzer/f6-row-hn"
+leaf fn 5 "let"
+leaf fn 6 "greater-than"
+leaf fn 7 "="
+leaf fn 8 "vs.analyzer/f1-core-head?"
+leaf fn 9 "first"
+leaf fn 10 "str"
+leaf fn 11 "-"
+leaf fn 12 "\\-"
+leaf fn 13 "if"
+leaf fn 14 "vs.analyzer/f6-row-subs3?"
+leaf fn 15 "vs.analyzer/f1-qname"
+leaf fn 16 "clojure.string/index-of"
+leaf fn 17 "."
+leaf fn 18 "+"
+leaf fn 19 "*"
+leaf fn 20 "vs.analyzer/__vs-isNumberForm"
+leaf fn 21 "subs"
+leaf fn 22 "vs.reader-host/sym"
+leaf fn 23 "vs.analyzer/accumulator-4"
+leaf fn 24 "vs.analyzer/make-list"
+leaf fn 25 "parse-long"
+leaf fn 26 "vs.analyzer/rd-form=?"
+leaf fn 27 "inc"
+leaf fn 28 "vs.analyzer/accumulator-2"
+leaf fn 29 "vs.analyzer/accumulator-3"
 inline vs.analyzer/f6-direct-is-sym?
 inline vs.analyzer/f6-direct-l2
 inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-direct-l4
 inline vs.analyzer/f6-direct-sym
 inline vs.analyzer/f6-row-call?
-inline vs.analyzer/f6-row-hn
 inline vs.analyzer/f6-row-num?
 inline vs.analyzer/f6-row-pl?
 inline vs.analyzer/f6-row-str?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074 cutoff=a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

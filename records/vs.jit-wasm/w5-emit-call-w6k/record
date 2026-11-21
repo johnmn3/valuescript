@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-emit-call-w6k
 source src/vs/jit_wasm.vs
 span sha256:34cd03c8e492010465cbcab7766dced033d3b1395d4be20290c349f5567b1965 18772
 order 613
-module fn fn.wasm sha256:acb5b452f6d9e908bdedc5f4ad694a159105814dd317393b9cbe7ad7bab197a5 10966 kind=1
+module fn fn.wasm sha256:6b0bd6abed9c70f55297c00d6a56a1d1e3f69a148e9decea3828b038bd2673b0 10966 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -74,4 +74,4 @@ inline vs.jit-wasm/w5-emit-heapclass-pred
 inline vs.jit-wasm/w5-eq-arm-fi
 inline vs.jit-wasm/w5-uni-unbox-i32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

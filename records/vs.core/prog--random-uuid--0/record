@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--random-uuid--0
 source src/vs/core.vs
 span sha256:def79b71e21fc329e301bc8d75e7cb0e6c36ad27e0a76fd852839b75d0ddd900 661
-order 2067
+order 2070
 module fn fn.wasm sha256:08078e8e76cc437b3a047954a4110b68a3e5b95aacaf106b15f42e5c9664d92a 1450 kind=1
 leaf fn 0 "vs.core/prog-h-rand-next"
 leaf fn 1 "vs.core/prog-h-fmt-hexw"
@@ -21,4 +21,4 @@ leaf fn 13 "\x02:uuid"
 inline vs.core/prog-h-hex8
 inline vs.core/prog-h-uuid-of
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

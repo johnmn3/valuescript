@@ -3,7 +3,7 @@ name vs.analyzer/vs-with-loc
 source src/vs/analyzer.vs
 span sha256:accc103119bb44c1180d1d712593b29a7876e0a8033db07f7aa00209be923371 291
 order 28
-module fn fn.wasm sha256:de6b3d7e84fa36bdd9c7756ede997d69917f6303f406fea620572703f58bd231 1073 kind=1
+module fn fn.wasm sha256:ac8dc51e683db89d0219aebb118a8ddca1f2c5cc9b59cbd5871bdb07d14dc0aa 1073 kind=1
 leaf fn 0 "vs.analyzer/rt-loc-link"
 leaf fn 1 "vs.analyzer/opt-struct-path"
 leaf fn 2 "structPath"
@@ -11,4 +11,4 @@ leaf fn 3 "vs.analyzer/set-property"
 leaf fn 4 "vs.analyzer/opt-def-name"
 leaf fn 5 "defName"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

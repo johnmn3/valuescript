@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/cljs-class-kind
 source src/vs/analyzer.vs
 span sha256:6b3f77030c01519be9c2ceafb66f061c7f007d425d72f4913df9a90c76f318b7 827
-order 987
-module fn fn.wasm sha256:d42dccca8be04d302aeb3953d8a15aeb9793d326f0338cae01f2417114fb33a9 4152 kind=1
+order 1001
+module fn fn.wasm sha256:714ee99c793e4c1d9f8d2b87cfa20f517da99d994aa885187d8c06f77338c712 4152 kind=1
 leaf fn 0 "PersistentVector"
 leaf fn 1 "values-equal"
 leaf fn 2 "Subvec"
@@ -48,4 +48,4 @@ leaf fn 40 "var"
 leaf fn 41 "UUID"
 leaf fn 42 "uuid"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

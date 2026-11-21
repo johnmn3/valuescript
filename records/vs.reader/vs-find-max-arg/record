@@ -3,7 +3,7 @@ name vs.reader/vs-find-max-arg
 source src/vs/reader.vs
 span sha256:03c9e1298cf872671c34e04a13fba30da27ea2bd492956b6f881aaba95198443 943
 order 84
-module fn fn.wasm sha256:fea661b0e131ca0d07b32dab727bcf18483f71d73bae2fd7bfb69e1786bd6aee 1737 kind=1
+module fn fn.wasm sha256:f013934039a3eca6fac7ff55d9bb62b314608f3b0ddcb80cda0a3d28439cb3e1 1733 kind=1
 leaf fn 0 "%"
 leaf fn 1 "values-equal"
 leaf fn 2 "%1"
@@ -17,4 +17,4 @@ leaf fn 9 "js-nth"
 leaf fn 10 "vs.reader/vs-find-max-arg"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3

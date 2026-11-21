@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog-h-throwable-text
 source src/vs/core.vs
 span sha256:6ebc1802e528aa925eb2c0c21290c03051d16d07dd31dc390de71d9d0b7c0da6 590
-order 1869
-module fn fn.wasm sha256:5d85700e2505cd3ba24f6775f27d746db8e6629734f164dfa2492f3752325244 1325 kind=1
+order 691
+module fn fn.wasm sha256:451ed7d7ea6ddebc43106a127f5e13354b387103adfcb323f0167f6546825e61 1389 kind=1
 leaf fn 0 "vs.core/prog--Throwable->map--1"
 leaf fn 1 "\x02:via"
 leaf fn 2 "vs.core/rt-nil"
@@ -28,4 +28,4 @@ leaf fn 20 "}"
 leaf fn 21 "]\x0a :trace\x0a []}"
 inline vs.core/prog-h-via-text
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

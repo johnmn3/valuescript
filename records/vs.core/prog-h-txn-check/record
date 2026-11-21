@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-txn-check
 source src/vs/core.vs
 span sha256:a05f6ff5f55f035f6961e881f4fe2bca4491404ff51fc314ce5886bda18e66bd 156
-order 1554
+order 1557
 module fn fn.wasm sha256:44431e611329c54957a5c0367dc7af6e8e80335b38f25eeef1d59993e536bfe1 585 kind=1
 leaf fn 0 "vs.core/rt-txn"
 leaf fn 1 "vs.core/rt-nil?"
@@ -11,4 +11,4 @@ leaf fn 3 "No transaction running"
 leaf fn 4 "vs.core/prog-h-throwable"
 leaf fn 5 "throw-error"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

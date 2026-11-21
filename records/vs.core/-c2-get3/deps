@@ -13,6 +13,7 @@ vs.core/prog-h-ident-key?
 vs.core/prog-h-iface-method
 vs.core/prog-h-tuple?
 vs.core/rt-call3
+vs.core/rt-float?
 vs.core/rt-hm-get3
 vs.core/rt-nil?
 vs.core/rt-text?

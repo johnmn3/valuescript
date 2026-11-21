@@ -3,7 +3,7 @@ name vs.analyzer/leg-type-key
 source src/vs/analyzer.vs
 span sha256:9b4150560b5f8ef0bde671eac51a496d5c570071922445165d8c43fc28807c37 989
 order 170
-module fn fn.wasm sha256:139640fa1f458bcd5dd4fafaf740422bc4b8d5a924cbc436e576a31f9a14645c 2179 kind=1
+module fn fn.wasm sha256:c81c90df7a38eeeb07067b759db3059af17eb28bc3e0184765b16e0779c43d10 2179 kind=1
 leaf fn 0 "vs.analyzer/cljs-class-key"
 leaf fn 1 "js"
 leaf fn 2 "values-equal"
@@ -22,4 +22,4 @@ leaf fn 14 "vs.analyzer/dotted-type-key"
 leaf fn 15 "nil"
 inline vs.analyzer/leg-builtin-key
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

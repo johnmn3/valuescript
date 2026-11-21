@@ -1,0 +1,9 @@
+=
+form-count
+form-list?
+form-nth
+form-vector?
+vs.analyzer/accumulator-2
+vs.analyzer/f6-row-core-head?
+vs.analyzer/make-vector
+vs.macros/defn-core

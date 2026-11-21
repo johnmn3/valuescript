@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--vs-core--char-last-index-of--3
 source src/vs/core.vs
 span sha256:e9258149e842adf14cffa37ac8cb2c12eec0764546d8346ebd84df4c68f81423 327
-order 2301
+order 2304
 module fn fn.wasm sha256:9cc8b1b8b5d16c8d9fa36b18fa666a068b620a81aac1e3661ef88ecbc52f94e5 851 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-idx"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.core/rt-nil?"
 leaf fn 8 "vs.core/rt-str-cidx"
 inline vs.core/prog-h-cs-cidx
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

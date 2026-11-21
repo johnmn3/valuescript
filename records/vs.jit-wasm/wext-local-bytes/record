@@ -3,7 +3,7 @@ name vs.jit-wasm/wext-local-bytes
 source src/vs/jit_wasm.vs
 span sha256:c7aefef75cb118a7d0fc4271dd89c28faf7c946b9c6ce76d0dbbdc6f92f29384 456
 order 866
-module fn fn.wasm sha256:0ad8cb2bd14b91ffebf267593fda8fd4386150a50f443150e0007786f089c85a 4780 kind=1
+module fn fn.wasm sha256:fdf238c781ada052bfd3de9401abf4968da81ed3a41746f6f722822255e37b3c 4832 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -27,4 +27,4 @@ inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/param-count
 inline vs.jit-wasm/w6-valtype
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

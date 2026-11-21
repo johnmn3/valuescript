@@ -12035,7 +12035,7 @@
   (w6k-emit-key-off mb (call-arg node 1) env (objmodel-arm-fi mb)))
 (defn objmodel-emit-int-off [mb node env]                  ;; idxBlock native (w6k-emit-int-off) — INT32 box itself / FLOAT64 → box_i32(trunc) / else trap
   (w6k-emit-int-off mb (call-arg node 1) env))
-(defn objmodel-emit-veckey-int-off [mb node env]           ;; kb native (w6k-emit-veckey-int) — INT32 box / FLOAT64 → box_i32(trunc) / else -1
+(defn objmodel-emit-veckey-int-off [mb node env]           ;; kb native (w6k-emit-veckey-int) — INT32 box / else -1 (a FLOAT64 too: `get`'s isInteger)
   (w6k-emit-veckey-int mb (call-arg node 1) env))
 ;; raw index/count for a bounds compare: w5-uni-unbox-i32 reads the INT32 block's
 ;; payload @+16 (the to-int/vecKeyInt/runtime_count marshal already left the BLOCK
@@ -13975,22 +13975,17 @@
 ;; vector-key-int (`typeof key === 'number'` ? to-int :
 ;; -1): INT32 box → itself · FLOAT64 box → box_i32(trunc) · else -1 (the
 ;; vecGetArm's not-found signal, never a throw). [ ] → [INT32 block off | -1].
+;; `get`'s key (vector-get-arm, its only caller): an INT32 box is the index; any other key — a FLOAT64 included — is -1,
+;; not-found. APersistentVector.valAt reads only Util.isInteger keys, so (get [10 20] 1.0) is nil; `nth` truncates a
+;; Double (RT.nth's intValue) and has its own key path. MEASURED before (the cohost :vs seam check, 2026-11-20, against
+;; JVM Clojure 1.12.0): a FLOAT64 key was truncated here, (get [10 20] 1.0) answered 20
 (defn w6k-emit-veckey-int [mb operand env]
   (w6k-emit-operand-to-scratch mb operand env)
   (w6k-emit-lo-eq mb -791621423)
   (vs.jit.wasm-builder/if-result-i32 mb)
   (vs.jit.wasm-builder/local-get mb (w6k-scratch mb))
   (vs.jit.wasm-builder/wasm-buffer-else mb)
-  (w6k-emit-lo-eq mb -151587082)
-  (vs.jit.wasm-builder/if-result-i32 mb)
-  (vs.jit.wasm-builder/local-get mb (w6k-scratch mb))
-  (w5-unbox-f64-inline mb)
-  (vs.jit.wasm-builder/wasm-buffer-byte mb 0xfc)
-  (vs.jit.wasm-builder/wasm-buffer-byte mb 0x02)
-  (vs.jit.wasm-builder/wasm-buffer-call mb 0)
-  (vs.jit.wasm-builder/wasm-buffer-else mb)
   (vs.jit.wasm-builder/i32-const mb -1)
-  (vs.jit.wasm-builder/wasm-buffer-end mb)
   (vs.jit.wasm-builder/wasm-buffer-end mb))
 
 ;; scope-frame-abs (scope_host.vs scopeFrameAbs: the SFRAME abs when 'SFRM'@+0,

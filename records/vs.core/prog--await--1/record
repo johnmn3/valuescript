@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--await--1
 source src/vs/core.vs
 span sha256:86c3594b33d9a36d104dcb63f09a7d3e2cd2da40c5668844b5bc547107e6ee63 46
-order 1612
+order 1615
 module fn fn.wasm sha256:15d41994aed1c90493220c8ed53f3b1d36b5c2f9e33667d22df51196d45d660f 802 kind=1
 leaf fn 0 "vs.core/rt-txn"
 leaf fn 1 "vs.core/rt-nil?"
@@ -17,4 +17,4 @@ leaf fn 9 "java.lang.Exception"
 leaf fn 10 "Can't await in agent action"
 inline vs.core/prog-h-await-check
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

@@ -2,18 +2,18 @@ vs-record 1
 name vs.core/prog-h-par-dispatch
 source src/vs/core.vs
 span sha256:20a098e0653ddb5b2811857b1fc935f0eeb560e41747afcac9f511c64adf1f3f 3755
-order 691
-module fn fn.wasm sha256:d15dd91a81b471b00aff6481764b2322bce73f379294cabdf6d0f40f0d934b14 1910 kind=1
+order 146
+module fn fn.wasm sha256:13008eb44c0253b1c87b3646e7ef2dc2a8912df7d8b169dd572486b242c0b523 1871 kind=1
 module clo-5416c60e283e3ffa clo-5416c60e283e3ffa.wasm sha256:239f5cd3fdaa9ab92b61112a1c34f89e333bd56ed07914611eb661a18fc497ec 353 kind=1 cid=clo-5416c60e283e3ffa capc=2 argc=0
-module clo-eb4996dccecf8785 clo-eb4996dccecf8785.wasm sha256:7298b74c437668a0e0f11a09935625f61d40ad196a2faea51026da022c940696 389 kind=1 cid=clo-eb4996dccecf8785 capc=2 argc=0
-module clo-4bbe91a803648aa7 clo-4bbe91a803648aa7.wasm sha256:0d5f30590807cd7a1727cec5365e9129c9ba6df5c42b6e2e00a11ac6b09a64ae 459 kind=1 cid=clo-4bbe91a803648aa7 capc=2 argc=1
+module clo-14150aa2a4bb8ca1 clo-14150aa2a4bb8ca1.wasm sha256:7298b74c437668a0e0f11a09935625f61d40ad196a2faea51026da022c940696 389 kind=1 cid=clo-14150aa2a4bb8ca1 capc=2 argc=0
+module clo-099c6e3cb2a8c1c7 clo-099c6e3cb2a8c1c7.wasm sha256:0d5f30590807cd7a1727cec5365e9129c9ba6df5c42b6e2e00a11ac6b09a64ae 459 kind=1 cid=clo-099c6e3cb2a8c1c7 capc=2 argc=1
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/prog--take--2"
 leaf fn 2 "vs.core/prog--vec--1"
 leaf fn 3 "vs.core/rt-vcount"
 leaf fn 4 "values-equal"
-leaf fn 5 "identity"
-leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "identity"
 leaf fn 7 "vs.core/prog-h-par-stat!"
 leaf fn 8 "clo-5416c60e283e3ffa"
 leaf fn 9 "vs.core/prog-h-convey"
@@ -21,16 +21,16 @@ leaf fn 10 "vs.core/prog-h-future-spawn"
 leaf fn 11 "vs.core/rt-vconj"
 leaf fn 12 "vs.core/rt-nil"
 leaf fn 13 "vs.core/prog--atom--1"
-leaf fn 14 "clo-eb4996dccecf8785"
-leaf fn 15 "clo-4bbe91a803648aa7"
+leaf fn 14 "clo-14150aa2a4bb8ca1"
+leaf fn 15 "clo-099c6e3cb2a8c1c7"
 leaf fn 16 "try-runtime"
 leaf fn 17 "vs.core/rt-ident?"
 leaf fn 18 "vs.core/deref"
 leaf fn 19 "throw-error"
 leaf fn 20 "vs.core/prog--drop--2"
 leaf fn 21 "vs.core/prog--into"
-leaf clo-eb4996dccecf8785 0 "vs.core/prog--nth--2"
-leaf clo-eb4996dccecf8785 1 "vs.core/prog-h-future-join"
-leaf clo-4bbe91a803648aa7 0 "vs.core/prog--reset!--2"
+leaf clo-14150aa2a4bb8ca1 0 "vs.core/prog--nth--2"
+leaf clo-14150aa2a4bb8ca1 1 "vs.core/prog-h-future-join"
+leaf clo-099c6e3cb2a8c1c7 0 "vs.core/prog--reset!--2"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

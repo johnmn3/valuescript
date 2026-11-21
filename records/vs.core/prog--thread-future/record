@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog--thread-future
 source src/vs/core.vs
 span sha256:14cce7907aae537623646f8bc8ec6c14cf7a7421bc1064cffdcd81eb1b395773 1442
-order 1317
-module fn fn.wasm sha256:84070d21d7fa699bfd0f178bca221523e3d89e4f49a5b32c4a72de38fb4f281f 1244 kind=1
+order 439
+module fn fn.wasm sha256:7da33bc532690b077b7ad8fd8d78810803ad272a7412aec5b65ad85395b3aca4 1244 kind=1
 leaf fn 0 "vs.core/prog-h-pool-closed?"
 leaf fn 1 "java.util.concurrent.RejectedExecutionException"
 leaf fn 2 "thread-future: the pool was shut down (thread-shutdown)"
@@ -19,4 +19,4 @@ leaf fn 11 "future: every mesh slot holds a task or a future nobody joined"
 leaf fn 12 "vs.core/prog-h-vfuture-from-slot"
 leaf fn 13 "vs.core/prog-h-vfuture-force"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

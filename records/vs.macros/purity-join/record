@@ -3,11 +3,11 @@ name vs.macros/purity-join
 source src/vs/macros.vs
 span sha256:25470a1d5fc1073c33479d267fd21372be0cee79b9e13fcae7617c5457bab08c 166
 order 415
-module fn fn.wasm sha256:2d5c981fdc61a01d1bac266a3a8c5e07cc7eadf59545f5e94cd6f2cd27eec663 1944 kind=1
+module fn fn.wasm sha256:2d836c0c50566f1f0a5009ddef9e84016fa34593cfd93d769f59c0b24879c3e9 1944 kind=1
 leaf fn 0 "impure"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "unknown"
 leaf fn 3 "pure"
 inline vs.macros/-val-eq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

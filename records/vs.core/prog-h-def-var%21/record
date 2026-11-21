@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-def-var!
 source src/vs/core.vs
 span sha256:6f31d1f41cb6dfd803dcd6438beec59486ea9f7ad684ef9abe5718c0e3bc15c1 235
-order 1655
+order 615
 module fn fn.wasm sha256:c4f992eb4c2454b5675844eab2752e05e1c17b9dded04bf8db821f21464bfc82 612 kind=1
 leaf fn 0 "vs.core/prog-h-ns-intern!"
 leaf fn 1 "vs.core/rt-var-flags"
@@ -11,4 +11,4 @@ leaf fn 3 "values-equal"
 leaf fn 4 "vs.core/rt-var-root"
 leaf fn 5 "vs.core/prog-h-var-notify"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

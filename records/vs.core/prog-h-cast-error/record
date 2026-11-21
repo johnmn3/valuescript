@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-cast-error
 source src/vs/core.vs
 span sha256:a97f11e10a32624a18d6e414a7cfafd722a9a417407eeb23d06bcd601333d785 226
-order 2283
+order 2286
 module fn fn.wasm sha256:0c7609a2115018ad95b32cfc165129e240fe1ec47775481ba853846b2afd1d55 1222 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
@@ -23,4 +23,4 @@ leaf fn 15 "java.lang.ClassCastException"
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

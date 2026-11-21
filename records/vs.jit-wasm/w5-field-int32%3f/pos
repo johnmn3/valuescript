@@ -2,7 +2,7 @@
 vs-pos 1 relative
 404 2 2 11 2 30 vs.jit-wasm/ir-call-argc
 574 2 2 3 10 20
-576 2 3 12 3 107
+576 2 3 20 3 106 and
 586 2 2 3 10 20
 588 2 5 7 5 14
 681 2 4 5 10 19 cond
@@ -21,13 +21,13 @@ vs-pos 1 relative
 1075 2 5 15 6 88 and
 1161 2 5 113 5 119
 1169 2 5 15 6 88 and
-1255 2 6 36 6 53 vs.jit-wasm/call-arg
+1255 2 -21 49 -21 66 vs.jit-wasm/call-arg
 1312 2 6 23 6 54
-1328 2 6 36 6 53 vs.jit-wasm/call-arg
+1328 2 -21 49 -21 66 vs.jit-wasm/call-arg
 1385 2 6 23 6 54
-1397 2 6 36 6 53 vs.jit-wasm/call-arg
+1397 2 -21 49 -21 66 vs.jit-wasm/call-arg
 1454 2 6 23 6 54
-1461 2 6 36 6 53 vs.jit-wasm/call-arg
+1461 2 -21 49 -21 66 vs.jit-wasm/call-arg
 1518 2 6 23 6 54
 1523 2 6 20 6 66
 1540 2 5 15 6 88 and
@@ -39,23 +39,23 @@ vs-pos 1 relative
 1756 2 4 5 10 19 cond
 1758 2 7 23 7 45
 1767 2 7 20 7 66
-1779 2 -16 11 -16 51
-1781 2 -17 11 -17 45
-1865 2 -42 5 -42 41 vs.jit-wasm/call-arg
+1779 2 7 15 9 41 and
+1781 2 -15 7 -15 41
+1863 2 -17 11 -17 45
+1865 2 -39 5 -39 41 vs.jit-wasm/call-arg
 1922 2 7 70 7 101
-1938 2 -42 5 -42 41 vs.jit-wasm/call-arg
+1938 2 -39 5 -39 41 vs.jit-wasm/call-arg
 1995 2 7 70 7 101
-2007 2 -42 5 -42 41 vs.jit-wasm/call-arg
+2007 2 -39 5 -39 41 vs.jit-wasm/call-arg
 2064 2 7 70 7 101
-2071 2 -42 5 -42 41 vs.jit-wasm/call-arg
+2071 2 -39 5 -39 41 vs.jit-wasm/call-arg
 2128 2 7 70 7 101
 2133 2 7 67 7 113
-2150 2 -18 11 -18 52
-2152 2 -26 5 -26 61 vs.jit-wasm/w5-emit-field-lay-test
-2234 2 -19 11 -19 67 vs.jit-wasm/w5-emit-field-read
-2236 2 -48 44 -48 63 vs.jit-wasm/ir-call-argc
-2244 2 -20 11 -20 49
-2246 2 -21 11 -21 67 vs.jit-wasm/w5-emit-field-lay-test
+2150 2 -17 11 -17 45
+2152 2 -44 87 -44 120
+2234 2 -17 11 -17 45
+2236 2 7 114 7 120
+2244 2 -17 11 -17 45
 2330 2 8 36 8 53 vs.jit-wasm/call-arg
 2387 2 8 23 8 54
 2403 2 8 36 8 53 vs.jit-wasm/call-arg
@@ -65,10 +65,9 @@ vs-pos 1 relative
 2536 2 8 36 8 53 vs.jit-wasm/call-arg
 2593 2 8 23 8 54
 2598 2 8 20 8 66
-2615 2 -21 11 -21 67 vs.jit-wasm/w5-emit-field-lay-test
+2615 2 -17 11 -17 45
 2701 2 8 67 8 73
-2709 2 -21 11 -21 67 vs.jit-wasm/w5-emit-field-lay-test
-2711 2 -24 30 -24 60 vs.jit-wasm/ir-lit-int
+2709 2 -17 11 -17 45
 2795 2 8 90 8 107 vs.jit-wasm/call-arg
 2852 2 8 77 8 108
 2868 2 8 90 8 107 vs.jit-wasm/call-arg
@@ -78,52 +77,9 @@ vs-pos 1 relative
 3001 2 8 90 8 107 vs.jit-wasm/call-arg
 3058 2 8 77 8 108
 3063 2 8 74 8 120
-3080 2 -24 30 -24 60 vs.jit-wasm/ir-lit-int
+3080 2 -17 11 -17 45
 3166 2 9 24 9 37
 3175 2 9 20 9 40
-3186 2 -24 30 -24 60 vs.jit-wasm/ir-lit-int
-3194 2 -21 11 -21 67 vs.jit-wasm/w5-emit-field-lay-test
-3202 2 -19 11 -19 67 vs.jit-wasm/w5-emit-field-read
-3206 2 -17 11 -17 45
+3186 2 -17 11 -17 45
 3210 2 4 5 10 19 cond
 3217 0 0 0 0 0
-== clo-355ad01d5fbc533f
-vs-pos 1 relative
-341 2 7 7 7 14
-366 0 0 0 0 0
-392 2 -20 11 -20 49
-394 2 7 67 7 113
-402 0 0 0 0 0
-408 2 -26 5 -26 61 vs.jit-wasm/w5-emit-field-lay-test
-413 0 0 0 0 0
-464 2 5 23 5 45
-477 2 7 20 7 66
-505 2 5 7 5 14
-510 2 7 20 7 66
-512 2 -19 11 -19 67 vs.jit-wasm/w5-emit-field-read
-532 0 0 0 0 0
-537 2 5 66 5 112
-550 0 0 0 0 0
-555 2 7 23 7 45
-560 0 0 0 0 0
-567 2 -18 11 -18 52
-572 0 0 0 0 0
-611 2 -16 11 -16 51
-636 2 5 15 6 88 and
-646 2 5 20 5 65
-656 2 5 15 6 88 and
-662 2 -17 11 -17 45
-667 2 2 11 2 30 vs.jit-wasm/ir-call-argc
-699 2 7 7 7 14
-704 2 2 11 2 30 vs.jit-wasm/ir-call-argc
-713 2 3 12 3 107
-714 2 5 15 6 88 and
-716 0 0 0 0 0
-718 2 2 3 10 20
-858 0 0 0 0 0
-859 2 4 5 10 19 cond
-863 0 0 0 0 0
-865 2 5 7 5 14
-869 0 0 0 0 0
-956 2 9 20 9 40
-1093 0 0 0 0 0

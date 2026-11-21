@@ -829,7 +829,11 @@ def cmd_write(sdir, out, root, pairs):
         if p.startswith('--minter='): global MINTER; MINTER = p[9:]; continue
         rid, v = p.split('=', 1); src, _, sf = v.partition(':')
         reqsrc[int(rid)] = (src, sf or os.path.basename(src))
-    held = {read_record(d)['name'] for _, _, d in all_defs(root)} if os.path.isdir(root) else set()
+    home_of = {}   # each definition the root holds: (its source, its span digest, its order)
+    for _, _, d in (all_defs(root) if os.path.isdir(root) else []):
+        r = read_record(d)
+        if 'name' in r: home_of[r['name']] = (r.get('source'), r.get('span'), r.get('order'))
+    held = set(home_of)
     snap = snapshot(root)   # the tree before this write: mark_divergence reads it
     units, recs, clos = units_of(sdir, out, reqsrc, every=forms)
     ARITY.clear(); ARITY.update({int(f[2]): int(f[3]) for f in parse_rows(out) if f[0] == 'A'})   # count + 64, | 65536 rest
@@ -843,6 +847,40 @@ def cmd_write(sdir, out, root, pairs):
     repo_vs = os.path.join(REPO, 'vs')
     reqbytes = {rid: open(os.path.join(sdir, sf), 'rb').read() for rid, (_, sf) in reqsrc.items()
                 if os.path.exists(os.path.join(sdir, sf))}
+    # A RECOMPILED CALLER GOES HOME. Editing a form others are built against (an emitter arm, an inlined template)
+    # recompiles each of those definitions INSIDE THE EDITED FILE'S REQUEST, and their records carry no K or V row, so
+    # units_of files them under that request's source, spanless. MEASURED before (2026-11-20, a harvest of core.vs +
+    # jit_wasm.vs at valuescript a1fd36929 into a copy of its records, w6k-emit-veckey-int edited): six vs.core
+    # definitions (rt-scan16, char-count, -host-method-call-3..6) were written `source src/vs/jit_wasm.vs` with no span —
+    # the cohost-parfuse handoff's "32 vs.core records rewritten as analyzer.vs's with no span", the same shape. A unit
+    # whose name the root holds under ANOTHER source is written there: to that source's request (harvest maps every
+    # closure file), with the span the root records found again in that source's text by its digest (the caller's text
+    # did not change, only its build) and its recorded order. A unit that cannot go home is refused, never misfiled.
+    reqof = {}
+    for rid, (s_, _) in sorted(reqsrc.items()): reqof[s_] = rid   # each source's latest request
+    for src in list(units):
+        stay = []
+        for u in units[src]:
+            h = home_of.get(u.get('name')) if u.get('name') else None
+            if h is None or h[0] is None or h[0] == src or u.get('held'):
+                stay.append(u); continue
+            hsrc, hspan, horder = h
+            hreq = reqof.get(hsrc); t = reqbytes.get(hreq) if hreq is not None else None; se = None
+            if t is not None and hspan and hspan.startswith('sha256:'):
+                want, p = hspan[7:], 0
+                for f in split_forms(t):
+                    p = t.find(f, p)
+                    if sha(f) == want: se = (p, p + len(f)); break
+                    p += len(f)
+            if se is None:
+                print(f'RECORDS-REFUSED {u["name"]}: built in {src}\'s request, its home {hsrc} '
+                      f'{"is not mapped in this write" if hreq is None else "holds no form of its recorded span"} — not written')
+                continue
+            u = dict(u, source=hsrc, req=hreq, s=se[0], e=se[1])
+            if horder is not None: u['seq'] = horder
+            units[hsrc] = [x for x in units.get(hsrc, []) if x.get('name') != u['name']] + [u]
+            print(f'RECORDS-REHOMED {u["name"]}: built in {src}\'s request, written to {hsrc} with its recorded span')
+        units[src] = stay
     skipped = []
     for src, us in units.items():
         produced = set()

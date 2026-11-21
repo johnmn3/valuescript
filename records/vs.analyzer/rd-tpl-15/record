@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/rd-tpl-15
 source src/vs/analyzer.vs
 span sha256:7e4f961e6d6f4cd64019b5e5951156f6cd8bcb33a0120ef5dfae5a485148b9ca 607
-order 416
+order 420
 module value value.wasm sha256:6493d507ae57f843cd958f211a40728142d7befa715523b80ea00ab2670a3911 909 kind=2
 leaf value 0 "e) (__row-align fd t e w) e) r (if (if (< rs 0) true (< re 0)) -1 (loop [pos rs] (if (< pos re) (let [want (min cap (- re pos)) mo (bit-and pos 4095) ok (if mp (= 0 (__row-dbmap ma (bit-and (+ (+ mo want) 4095) -4096) (- pos mo) p)) false) b (if ok (+ ma mo) d) got (if ok want (wasi/pread! fd pos d want))] (if (= got want) (let [lim (if (< (+ pos got) re) (inc (__row-last-nl b got)) (if (= (mmap/u8 (+ b (dec got))) 10) got (do (mmap/u8! (+ b got) 10) (inc got))))] (if (< 0 lim) (let [n (__row-scan (- b 8) 8 (+ lim 8) w)] (if (< n 0) n (recur (+ pos (min lim got))))) -1)) -1)) 0)))] "
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

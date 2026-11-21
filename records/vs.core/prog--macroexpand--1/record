@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog--macroexpand--1
 source src/vs/core.vs
 span sha256:0d57808a67bd508052811eb77fbddc50116a022b37ea011cf440a0a2b08432eb 91
-order 2370
-module fn fn.wasm sha256:dfb36b20090af2ec3485e36b004e26ac71bb0bff4a6d32f08d594d8278876bfc 849 kind=1
+order 922
+module fn fn.wasm sha256:643df4884008355408a68b99c47000c17dc8b269c4f1b9f393b430d0117b0454 887 kind=1
 leaf fn 0 " vs-repl"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -16,8 +16,9 @@ leaf fn 8 "java.lang.UnsupportedOperationException"
 leaf fn 9 "vs.core/rt-passoc"
 leaf fn 10 "\x02:message"
 leaf fn 11 "throw-error"
-leaf fn 12 "\x02:macroexpand"
-leaf fn 13 "vs.core/rt-call2"
+leaf fn 12 "vs.core/prog-h-undefer-all!"
+leaf fn 13 "\x02:macroexpand"
+leaf fn 14 "vs.core/rt-call2"
 inline vs.core/prog-h-repl
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

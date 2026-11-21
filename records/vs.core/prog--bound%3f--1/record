@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--bound?--1
 source src/vs/core.vs
 span sha256:bc1a8b2e65d1f2f1928d7f7ac39fe9170c6885fa661aed4615b950a9a9a5f649 97
-order 1302
+order 1305
 module fn fn.wasm sha256:d2ddd20ce8dca4f9a56ae1f4668a6418d343d5f2078ad3efe2d3a17e0720f230 643 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-cast-error"
@@ -10,4 +10,4 @@ leaf fn 2 "vs.core/rt-thread-bound?"
 leaf fn 3 "vs.core/prog-h-has-root?"
 inline vs.core/prog-h-var-check
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

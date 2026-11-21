@@ -2,10 +2,10 @@ vs-record 1
 name vs.core/prog-h-use!
 source src/vs/core.vs
 span sha256:030b66d1a29058125a1487fd1e050b9382457f5e95e6012acd8dbe58fa95b11d 1007
-order 1749
-module fn fn.wasm sha256:88862dd734ad071c31b8abc4ca46652c3d9c94ebb5e7185f842132e3e907e5a7 1171 kind=1
+order 654
+module fn fn.wasm sha256:b4b08653bd0c62ab71dc27ffd5a73d443091cfdd1aab911760d819b714479791 1171 kind=1
 module clo-e7b859f804b9e4cb clo-e7b859f804b9e4cb.wasm sha256:e7b624b55368e500b0cbfca02e06d1cb24d45c1524f28fde4cd37b7a0b4b8325 608 kind=1 cid=clo-e7b859f804b9e4cb capc=0 argc=3
-module clo-4c6a6f9687acaca6 clo-4c6a6f9687acaca6.wasm sha256:c95a43a89c26cc7651897de8c64b18707da5a554562dbffaf05268c779f9f2a6 777 kind=1 cid=clo-4c6a6f9687acaca6 capc=1 argc=1
+module clo-428d601382d5855b clo-428d601382d5855b.wasm sha256:f07033be3e0cdff817b44a8e7d117ff2cfbb794bb10aaba525d28f3df3f324e7 777 kind=1 cid=clo-428d601382d5855b capc=1 argc=1
 module clo-2dda9e76e5dabba1 clo-2dda9e76e5dabba1.wasm sha256:f3c5109e0130a85d74c5a27585e0f871d9e40b04f4c19688c5014f4e58b9729c 983 kind=1 cid=clo-2dda9e76e5dabba1 capc=4 argc=1
 leaf fn 0 "vs.core/prog-h-ns-db"
 leaf fn 1 "nss"
@@ -23,16 +23,16 @@ leaf fn 12 "vs.core/rt-cs-split"
 leaf fn 13 "vs.core/rt-vcount"
 leaf fn 14 "clo-e7b859f804b9e4cb"
 leaf fn 15 "vector"
-leaf fn 16 "clo-4c6a6f9687acaca6"
+leaf fn 16 "clo-428d601382d5855b"
 leaf fn 17 "refers"
 leaf fn 18 "clo-2dda9e76e5dabba1"
 leaf fn 19 "vs.core/prog-h-ns-assoc-in!"
 leaf clo-e7b859f804b9e4cb 0 "vs.core/rt-seqat"
 leaf clo-e7b859f804b9e4cb 1 "values-equal"
-leaf clo-4c6a6f9687acaca6 0 "nth"
-leaf clo-4c6a6f9687acaca6 1 "vs.core/rt-seqat"
-leaf clo-4c6a6f9687acaca6 2 ""
-leaf clo-4c6a6f9687acaca6 3 "values-equal"
+leaf clo-428d601382d5855b 0 "nth"
+leaf clo-428d601382d5855b 1 "vs.core/rt-seqat"
+leaf clo-428d601382d5855b 2 ""
+leaf clo-428d601382d5855b 3 "values-equal"
 leaf clo-2dda9e76e5dabba1 0 "vs.core/rt-seqat"
 leaf clo-2dda9e76e5dabba1 1 "vs.core/prog--name--1"
 leaf clo-2dda9e76e5dabba1 2 "vs.core/prog--contains?--2"
@@ -41,4 +41,4 @@ leaf clo-2dda9e76e5dabba1 4 "vs.core/rt-scat"
 leaf clo-2dda9e76e5dabba1 5 "vs.core/rt-passoc"
 inline vs.core/prog-h-ns-get
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

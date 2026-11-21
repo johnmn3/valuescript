@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog-h-edn-digval
 source src/vs/core.vs
 span sha256:5fcb17fb45b396864bf3f7efcbf41ff9f3703441ab3db143f2e5d2750bb50cab 106
-order 2342
+order 2345
 module fn fn.wasm sha256:ae326f11a44cf2a4cf6b6d611e471b4f0b7f796f4bd5799f50c8797804c6a5bb 679 kind=1
 leaf fn 0 "less-or-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

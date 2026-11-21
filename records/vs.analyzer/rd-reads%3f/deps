@@ -1,7 +1,9 @@
+<
 =
 form-count
 form-list?
 form-map?
+form-nth
 form-vector?
 nil?
 not
@@ -13,6 +15,7 @@ vs.analyzer/form-set?
 vs.analyzer/rd-reads-fn?
 vs.analyzer/rd-reads-kids?
 vs.analyzer/rd-reads-let?
+vs.analyzer/rd-reads-sq?
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

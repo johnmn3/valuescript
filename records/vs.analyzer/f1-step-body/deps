@@ -15,6 +15,7 @@ str
 subs
 vs.analyzer-scope/nsc-name
 vs.analyzer/agg-defs
+vs.analyzer/f1-core-ns-name?
 vs.analyzer/f1-defn-shape-ok?
 vs.analyzer/f1-flags-has?
 vs.macros/and-core

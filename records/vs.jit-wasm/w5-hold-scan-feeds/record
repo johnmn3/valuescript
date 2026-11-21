@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-hold-scan-feeds
 source src/vs/jit_wasm.vs
 span sha256:90faca06852bd051fcb5d559084556cbf6cb08afb9376a6a594dd71ff598dc92 753
 order 1142
-module fn fn.wasm sha256:82288302676a24ef3235e094cf0364d92a0da97fd5fc20335c88ca099d1adc98 3252 kind=1
+module fn fn.wasm sha256:75bce718d1e805f0bbd8679da698a73623302f9fbb74ce2b0c5aa4d09f82fbe2 3402 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
 leaf fn 2 "greater-or-equal"
@@ -30,4 +30,4 @@ inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/ir-type-key
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

@@ -3,7 +3,7 @@ name vs.macros/-agg-splice-forbidden?
 source src/vs/macros.vs
 span sha256:96dd4a10c1fa30819ed0156ef04dc1ea043646ae78d3fc69febcc1490fcc53ed 577
 order 494
-module fn fn.wasm sha256:a90eb57d2f3ad8de8b03ccb2a557755af56cb4a4becdafbadf74c11e1af22fcb 5433 kind=1
+module fn fn.wasm sha256:b01b95169f7681a1f56835843ebd31a83db197443d1e4b8cf57f7c4c57490c59 5434 kind=1
 leaf fn 0 "recur"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "loop"
@@ -24,4 +24,4 @@ inline vs.macros/-agg-head
 inline vs.macros/-coll-form?
 inline vs.macros/-val-eq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

@@ -7,10 +7,9 @@ vs-pos 1 relative
 373 2 4 19 4 37 vs.jit-wasm/try-finally
 387 2 2 3 32 25
 389 2 5 19 5 57 and
-393 2 -2 10 -2 32
 477 2 5 35 5 53 vs.jit-wasm/catch-count
 647 2 5 32 5 56
-658 2 -2 10 -2 32
+658 2 5 19 5 57 and
 662 2 2 3 32 25
 664 2 6 19 6 56
 748 2 6 33 6 51 vs.jit-wasm/catch-nth

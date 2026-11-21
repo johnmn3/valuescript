@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog--name--1
 source src/vs/core.vs
 span sha256:4262859b52386fb3bb8c6bf62598a02f5fd71e7b96bac1e08a5589e596a31839 852
-order 1818
-module fn fn.wasm sha256:ac21abd0ecf0450512c8562614b078450136531b59dae522758f22e2e0362783 2374 kind=1
+order 1821
+module fn fn.wasm sha256:33f82e4b55fb5c2f30b07665602e81cf14d901cc2503ccbef88f56dcc631db6c 2364 kind=1
 leaf fn 0 "clojure.lang.Named"
 leaf fn 1 "getName"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -26,4 +26,4 @@ leaf fn 18 "vs.core/rt-scat"
 leaf fn 19 "vs.core/rt-call1"
 inline vs.core/prog-h-misc-bidx
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

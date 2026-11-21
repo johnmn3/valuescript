@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/prog-h-hof-spread
 source src/vs/core.vs
-span sha256:da073a89f2f18d7cc57592b4c5963862ea92f93d0951a0e4e6e1ed9446ffeb94 899
-order 927
-module fn fn.wasm sha256:90d249dd4b3b16bc5c702bc5c32ad6f4c5f3949ea1811ba1315a615d7c45edb6 2690 kind=1
+span sha256:fd35d61c18ef4ac58e6d5e807a6901e73483616fbfe3b58751bf2d34a2ab2e43 1070
+order 306
+module fn fn.wasm sha256:f085909705949d4e49e504f02d51ed94dd1a09b1c48d80d3638b1255245e6598 2969 kind=1
 module clo-9ebbdcdc00fe895f clo-9ebbdcdc00fe895f.wasm sha256:002dc8a5f3a71a16eb640726cb617f694b39aebc9e913c1285308e443a28ce2a 882 kind=1 cid=clo-9ebbdcdc00fe895f capc=2 argc=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "values-equal"
@@ -22,11 +22,13 @@ leaf fn 13 "vs.core/rt-vfn"
 leaf fn 14 "vs.core/prog-h-hof-updn"
 leaf fn 15 "vs.core/prog--seq"
 leaf fn 16 "vs.core/prog--cons"
-leaf fn 17 "greater-than"
-leaf fn 18 "vs.core/prog-h-pr-join"
-leaf fn 19 "\x0a"
-leaf fn 20 "vs.core/rt-scat"
-leaf fn 21 "vs.core/rt-write"
+leaf fn 17 "vs.core/prog--alter-meta!--&"
+leaf fn 18 "vs.core/prog--alter-var-root--&"
+leaf fn 19 "greater-than"
+leaf fn 20 "vs.core/prog-h-pr-join"
+leaf fn 21 "\x0a"
+leaf fn 22 "vs.core/rt-scat"
+leaf fn 23 "vs.core/rt-write"
 leaf clo-9ebbdcdc00fe895f 0 "vs.core/rt-accnew"
 leaf clo-9ebbdcdc00fe895f 1 "vs.core/rt-nil?"
 leaf clo-9ebbdcdc00fe895f 2 "vs.core/rt-items"
@@ -39,4 +41,4 @@ inline vs.core/prog-h-hof-cat
 inline vs.core/prog-h-hof-liststar
 inline vs.core/prog-h-hof-printn
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

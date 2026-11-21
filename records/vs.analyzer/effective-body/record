@@ -3,7 +3,7 @@ name vs.analyzer/effective-body
 source src/vs/analyzer.vs
 span sha256:c7fdef8680dd177944afb43a19e1697a76426cdd4368e93c4e0b739089f42a1f 732
 order 202
-module fn fn.wasm sha256:94ec09b467caa56161eaa9b90f7bdfc4d8a08bae61973ed399b360b6f523c2dd 1389 kind=1
+module fn fn.wasm sha256:22f84ff07d083cba6395adff472b4a67c1c0c89e3925582749f9f85c555c6b18 1392 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -18,4 +18,4 @@ leaf fn 10 "vs.analyzer/make-list"
 leaf fn 11 "let*"
 leaf fn 12 "vs.analyzer/accumulator-3"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--str--4
 source src/vs/core.vs
 span sha256:c2938b3d5b35a74450fae2db37b369d16cb219e902f2832e86b09aca304461a0 200
-order 1791
+order 1794
 module fn fn.wasm sha256:beeb66b265628886dee455ea26674df5f27405d05bd41f6eb6bb901160647cd0 1265 kind=1
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-num?"
@@ -12,4 +12,4 @@ leaf fn 4 ""
 leaf fn 5 "vs.core/rt-scatn"
 inline vs.core/prog-h-str1n
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

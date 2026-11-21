@@ -3,19 +3,17 @@ vs-pos 1 relative
 339 2 2 7 2 66
 433 2 2 3 3 88
 440 2 3 7 3 28 vs.core/prog-h-pred-uvec?
-532 2 -6 33 -6 53 vs.core/prog-h-pred-vec?
-536 2 3 7 3 28 vs.core/prog-h-pred-uvec?
-1216 2 3 3 3 86
-1223 2 3 38 3 58 vs.core/prog-h-pred-seq?
-1319 2 -4 7 -4 55
-1506 2 -6 54 -6 75 vs.core/prog-h-pred-seq?
-1510 2 -4 7 -4 55
-1511 2 -6 33 -6 53 vs.core/prog-h-pred-vec?
-1521 2 -4 7 -4 55
-1523 2 3 38 3 58 vs.core/prog-h-pred-seq?
-1604 2 3 34 3 85
-1611 2 3 64 3 84
-1620 2 3 34 3 85
-1621 2 3 3 3 86
-1622 2 2 3 3 88
-1623 0 0 0 0 0
+536 2 -4 74 -4 89
+1025 2 3 7 3 28 vs.core/prog-h-pred-uvec?
+1214 2 3 3 3 86
+1221 2 3 38 3 58 vs.core/prog-h-pred-seq?
+1317 2 -4 7 -4 55
+1406 2 3 38 3 58 vs.core/prog-h-pred-seq?
+1509 2 -4 127 -4 147 vs.core/prog-h-pred-seq?
+1518 2 3 38 3 58 vs.core/prog-h-pred-seq?
+1601 2 3 34 3 85
+1608 2 3 64 3 84
+1617 2 3 34 3 85
+1618 2 3 3 3 86
+1619 2 2 3 3 88
+1620 0 0 0 0 0

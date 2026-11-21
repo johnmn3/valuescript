@@ -1,9 +1,9 @@
 vs-record 1
 name vs.analyzer/rd-text-rewrite
 source src/vs/analyzer.vs
-span sha256:f75f5f4b78f9902ea3722425d17366efd4f4b21143c8324bc70336f6aab4a6a0 519
-order 491
-module fn fn.wasm sha256:d33c9a3d19a9b38b4d17382bf394bf295a8da329b32af905a2e217264dba84e6 3149 kind=1
+span sha256:ba34ec469c6a73452ed2937b794d87ba40d15dd5a14d4aca081cce50a9575736 1063
+order 505
+module fn fn.wasm sha256:075a8af2846f9658aaf1a6e6f18ab47201657d1f67660d31f39b82ae430d8f8f 6172 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 2 "fn"
@@ -22,28 +22,38 @@ leaf fn 14 "deref"
 leaf fn 15 "count"
 leaf fn 16 "nth"
 leaf fn 17 "vs.analyzer/rd-reads?"
-leaf fn 18 "vs.analyzer/rd-dyn?"
-leaf fn 19 "text def "
-leaf fn 20 ": read eagerly (an earlier form may read the name, or the name is taken)"
-leaf fn 21 "str"
-leaf fn 22 "vs.analyzer/rd-trace-mode"
-leaf fn 23 "values-equal"
-leaf fn 24 "VS_ROW_TRACE"
-leaf fn 25 "System/getenv"
-leaf fn 26 "1"
-leaf fn 27 "reset!"
-leaf fn 28 "VS_ROW_TRACE "
-leaf fn 29 "println"
-leaf fn 30 "vs.analyzer-scope/nsc-name"
-leaf fn 31 "text"
-leaf fn 32 "vs.analyzer/accumulator-3"
-leaf fn 33 "vs.analyzer/make-vector"
-leaf fn 34 "vs.analyzer/rd-record-e!"
-leaf fn 35 "vs.analyzer/rd-slurp-arm"
-leaf fn 36 ": deferred"
+leaf fn 18 "text def "
+leaf fn 19 ": read eagerly (an earlier form may read the name, or the name is taken)"
+leaf fn 20 "str"
+leaf fn 21 "vs.analyzer/rd-trace-mode"
+leaf fn 22 "values-equal"
+leaf fn 23 "VS_ROW_TRACE"
+leaf fn 24 "System/getenv"
+leaf fn 25 "1"
+leaf fn 26 "reset!"
+leaf fn 27 "VS_ROW_TRACE "
+leaf fn 28 "println"
+leaf fn 29 " WHY taken="
+leaf fn 30 " binders-ok="
+leaf fn 31 " fn="
+leaf fn 32 " defn="
+leaf fn 33 " defn-="
+leaf fn 34 "vs.core/rt-scat"
+leaf fn 35 " let="
+leaf fn 36 " loop="
+leaf fn 37 " reader="
+leaf fn 38 "vs.analyzer/rd-earlier-reader-desc"
+leaf fn 39 "vs.analyzer-scope/nsc-name"
+leaf fn 40 "text"
+leaf fn 41 "vs.analyzer/accumulator-3"
+leaf fn 42 "vs.analyzer/make-vector"
+leaf fn 43 "vs.analyzer/rd-record-e!"
+leaf fn 44 "vs.analyzer/rd-slurp-arm"
+leaf fn 45 ": deferred"
 inline vs.analyzer/rd-binders-ok?
 inline vs.analyzer/rd-earlier-reads?
+inline vs.analyzer/rd-name-ok?
 inline vs.analyzer/rd-record!
 inline vs.analyzer/rd-trace!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

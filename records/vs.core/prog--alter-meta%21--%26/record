@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog--alter-meta!--&
 source src/vs/core.vs
 span sha256:22c4091ec6027fb5f7335a5f244286b4edd711817436f342fbd80a913f974650 312
-order 1295
-module fn fn.wasm sha256:2d1fcc0deb9347085aa6de5f270716d56202b771186a4cdd03f0403b3f2abf66 1834 kind=1
+order 427
+module fn fn.wasm sha256:2687595ba4aba61fe3f50f8c319add9e76ccf6fe6cf980cb70d09d031b3a5921 2140 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/rt-vslice"
@@ -15,17 +15,26 @@ leaf fn 7 "vs.core/prog-h-atom-alter-meta!"
 leaf fn 8 "vs.core/prog-h-var-meta"
 leaf fn 9 "meta"
 leaf fn 10 "vs.core/rt-atom-meta-get"
-leaf fn 11 "vs.core/rt-var-get"
-leaf fn 12 "vs.core/rt-lazy?"
-leaf fn 13 "vs.core/prog--cons"
-leaf fn 14 "vs.core/prog-h-hof-lzapply"
-leaf fn 15 "vs.core/prog-h-hof-apply-eager"
-leaf fn 16 "vs.core/rt-var-meta!"
-leaf fn 17 "vs.core/prog-h-atom-meta-assoc!"
-leaf fn 18 "reset-meta!: not a reference"
-leaf fn 19 "throw-error"
-inline vs.core/prog--reset-meta!--2
+leaf fn 11 "vs.core/rt-ns?"
+leaf fn 12 "vs.core/rt-ns-name"
+leaf fn 13 "vs.core/prog-h-ns-state"
+leaf fn 14 "vs.core/-c2-get3"
+leaf fn 15 "vs.core/rt-nil?"
+leaf fn 16 "java.lang.NullPointerException"
+leaf fn 17 "vs.core/prog-h-throwable"
+leaf fn 18 "throw-error"
+leaf fn 19 "java.lang.ClassCastException"
+leaf fn 20 "class "
+leaf fn 21 "vs.core/prog-h-class-name"
+leaf fn 22 "vs.core/rt-scat"
+leaf fn 23 " cannot be cast to class clojure.lang.IReference"
+leaf fn 24 "vs.core/rt-var-get"
+leaf fn 25 "vs.core/rt-lazy?"
+leaf fn 26 "vs.core/prog--cons"
+leaf fn 27 "vs.core/prog-h-hof-lzapply"
+leaf fn 28 "vs.core/prog-h-hof-apply-eager"
+leaf fn 29 "vs.core/prog--reset-meta!--2"
 inline vs.core/prog-h-hof-apply
 inline vs.core/prog-h-ref-meta
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

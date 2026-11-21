@@ -36,6 +36,7 @@
 ;; implementation at the file's end, but core's doors reach it from line ~1935
 ;; on — declared here, at the head, per the mint session's
 ;; define-or-declare-before-use rule (the E mints' core rows).
+(declare prog-h-var-get-forced prog-h-undefer-all!)
 (declare file-range? deferred-text? file-range file-range-of file-range-shape
          deferred-text deferred-text-of deferred-text-range materialise-text!
          fr-materialise-lines fr-materialise-text fr-tail-end file-slices
@@ -223,7 +224,7 @@
 (declare prog--vector--1 prog--vector--2 prog--volatile!--1 prog--vreset!--2 prog--with-bindings*--2 prog-h-agent-dispatch)
 (declare prog-h-aget-nil prog-h-aioobe prog-h-any-cell? prog-h-arr-1 prog-h-arr-class prog-h-arr-coerce)
 (declare prog-h-arr-from prog-h-arr-sized prog-h-bind-depth prog-h-bit-arity prog-h-cast-error prog-h-catch?)
-(declare prog-h-class-name prog-h-coll-empty prog-h-coll-jsobj-odd prog-h-coll-map? prog-h-coll-select-keys prog-h-coll-sorted-map)
+(declare prog-h-class-name prog-h-ns-meta prog-h-ns-state prog-h-ns-update! prog-h-pred-int? prog-h-pred-seq? prog-h-coll-empty prog-h-coll-jsobj-odd prog-h-coll-map? prog-h-coll-select-keys prog-h-coll-sorted-map)
 (declare prog-h-coll-sorted-odd prog-h-coll-sorted-set prog-h-conj-rf prog-h-core-macro? prog-h-cpr prog-h-cpr-coll?)
 (declare prog-h-def-var! prog-h-delay-force prog-h-delay? prog-h-demunge-ns prog-h-div0 prog-h-doc-chunk)
 (declare prog-h-doc-chunks prog-h-doc-meta prog-h-dup-key prog-h-ea-aget prog-h-ea-alength prog-h-ea-aset)
@@ -1184,7 +1185,7 @@
     (let [t (rt-txn)]                                 ;; a ref in the transaction in force reads its value there (UP1 C6)
       (if (rt-nil? t) (js/kr.runtime_deref atm) (prog-h-txn-deref t atm)))
     (if (rt-var? atm)
-      (rt-var-get atm)
+      (prog-h-var-get-forced atm)
       (if (prog-h-delay? atm)
         (prog-h-delay-force atm)
         (if (prog-h-reduced? atm)
@@ -3337,7 +3338,10 @@
        ;; `__vs-amGetArm`, an absent one answers `not-found` (so a
        ;; stored nil is still returned as nil, not as not-found).
        (if (= tb 22) (if (__vs-amContains coll k) (__vs-amGetArm coll k) not-found)
-         (if (= tb 18) (vector-get-arm coll k not-found)
+         ;; a vector reads only an integer key (APersistentVector.valAt: Util.isInteger): a Double, integral or not, is
+         ;; not-found here, whatever the inlined key guard of the builder that compiled this form. MEASURED before
+         ;; (2026-11-20, pair 9b1200c6): (get [10 20] 1.0) answered 20 — this form's record predated the guard's fix
+         (if (= tb 18) (if (rt-float? k) not-found (vector-get-arm coll k not-found))
            (if (= tb 238) (__vs-setGetArm coll k not-found)
              ;; a fixed-layout deftype instance: its ILookup valAt when its class has one (Clojure's RT.get), else its field
              ;; (struct-get-arm). Every internal reader routes here — get-in, update, select-keys, destructuring. MEASURED
@@ -5547,10 +5551,19 @@
       (let [sk (rt-seqkind c)]
         (if (= sk 0)
           (if (flat-map? c) (flat-map-contains? c k) false)   ;; RACE-NK FLAT U1: a flat map by key
-          (if (rt-raw? k)
-            false
-            (let [i (rt-int k)]
-              (if (< i 0) false (let [n (rt-seqn c sk)] (if (< i n) true false))))))))))
+          ;; a seq (a list, a seq view, a lazy seq, a line range) is no Associative: Clojure 1.12's RT.contains throws
+          ;; IllegalArgumentException "contains? not supported on type: …"; an indexed one answers an INTEGER key in
+          ;; range (APersistentVector.containsKey: Util.isInteger, so 1.0 is false). MEASURED before (the cohost :vs
+          ;; seam check, 2026-11-20, against JVM Clojure 1.12.0): (contains? '(1) 0) true, the JVM's a throw
+          (if (prog-h-pred-seq? c)
+            (throw (prog-h-throwable "java.lang.IllegalArgumentException"
+                                     (prog--str--2 "contains? not supported on type: " (prog-h-class-name c))))
+            (if (rt-raw? k)
+              false
+              (if (if (rt-float? k) false (prog-h-pred-int? k))   ;; a Double is no isInteger, integral or not
+                (let [i (rt-int k)]
+                  (if (< i 0) false (let [n (rt-seqn c sk)] (if (< i n) true false))))
+                false))))))))
      (rt-truthy? (rt-call2 jm-- c k)))))
 ;; the collection classes: a VECTOR is a kernel VEC, a 'vec ' FORM or a plain (non-SEQ) builder; a SEQ is a kernel
 ;; LIST, a SEQ-view builder or core.vs's delayed carrier / cell (L-LAZYSEQ). The rows `seq?` `list?` `vector?`
@@ -8261,7 +8274,11 @@
       (if (= nm "update") 12 (if (= nm "update-in") 13 (if (= nm "swap!") 14 (if (= nm "trampoline") 15
         (if (= nm "list*") 16
           (if (= nm "pr-str") 17 (if (= nm "prn-str") 18 (if (= nm "print-str") 19 (if (= nm "println-str") 20
-            (if (= nm "pr") 21 (if (= nm "prn") 22 (if (= nm "print") 23 (if (= nm "println") 24 0))))))))))))))))))))
+            (if (= nm "pr") 21 (if (= nm "prn") 22 (if (= nm "print") 23 (if (= nm "println") 24
+              ;; 25 26: alter-meta! / alter-var-root as VALUES past three args — their any-count rows. MEASURED before
+              ;; (builder 426737fe): (let [f alter-meta!] (f v assoc :c 3)) threw "Wrong number of args (4) passed
+              ;; to a fn", so cohost could not root cohost.core/alter-meta! and stock core.clj's four-argument calls
+              (if (= nm "alter-meta!") 25 (if (= nm "alter-var-root") 26 0))))))))))))))))))))))
 ;; the tower's compares (UP1 A2 slice 5: a user namespace's < > <= >=; slice 6 its =), and `==`: kind 4, each
 ;; adjacent pair
 (defn prog-h-hof-numcmp? [nm]
@@ -8363,6 +8380,7 @@
         s (prog-h-pr-join v (if (= b 2) true (if (= b 3) true (> b 5))))
         s2 (if (= (bit-and b 1) 1) (rt-scat s "\n") s)]
     (if (> b 3) (rt-write s2) s2)))
+(declare prog--alter-meta!--& prog--alter-var-root--&)
 (defn prog-h-hof-spread [f k o]
   (let [n (rt-hof-len o)]
     (if (< k 4)
@@ -8383,7 +8401,10 @@
                   (rt-vfn (fn [more] (prog-h-hof-applyv g (prog-h-hof-cat (rt-accnew) args) more)) 0))
                 (if (< k 16)
                   (prog-h-hof-updn k o)
-                  (if (= k 16) (prog-h-hof-liststar o n) (prog-h-hof-printn k (rt-accvec o))))))))))))
+                  (if (= k 16) (prog-h-hof-liststar o n)
+                    (if (= k 25) (prog--alter-meta!--& (rt-accvec o))
+                      (if (= k 26) (prog--alter-var-root--& (rt-accvec o))
+                        (prog-h-hof-printn k (rt-accvec o))))))))))))))
 (defn prog-h-hof-bytes? [f]
   (let [nm (rt-clo-name f)]
     (if (if (rt-raw? nm) false (rt-str? nm)) (= nm "bytes") false)))
@@ -9945,7 +9966,9 @@
       (prog-h-var-meta x)
       (if (-atom? x)
         (rt-atom-meta-get x "meta")
-        (if (prog-h-meta-side? x) (rt-side-get x) (rt-nil))))))
+        (if (rt-ns? x)
+          (prog-h-ns-meta x)
+          (if (prog-h-meta-side? x) (rt-side-get x) (rt-nil)))))))
      (rt-call1 jm-- x))))
 ;; vary-meta: with-meta of (apply f (meta x) args)
 (defn prog--vary-meta--2 [x f] (prog--with-meta--2 x (rt-call1 f (prog--meta--1 x))))
@@ -9961,15 +9984,37 @@
 ;; a REFERENCE's meta — a var's own map, an atom's aux map's "meta" entry (the 2-arity `atom` keeps it there) — which
 ;; `meta` reads and `reset-meta!` / `alter-meta!` replace, each answering the new map; anything else throws
 (defn prog--var?--1 [x] (rt-var? x))
-(defn prog--var-get--1 [v] (if (rt-var? v) (rt-var-get v) (prog-h-cast-error v)))   ;; nil an NPE, else a CCE (UP1 D1)
+(defn prog--var-get--1 [v] (if (rt-var? v) (prog-h-var-get-forced v) (prog-h-cast-error v)))   ;; nil an NPE, else a CCE (UP1 D1)
+;; A NAMESPACE is a reference too (clojure.lang.Namespace extends AReference): its meta is the "meta" entry of its state
+;; in the namespace database (prog-h-ns-state), nil until one is set, replaced by one swap of the database. Anything
+;; that is no reference refuses as Clojure's (IReference) cast does — nil a NullPointerException, else a
+;; ClassCastException — before alter-meta!'s f runs, and a new meta that is no map refuses as the IPersistentMap cast.
+;; MEASURED before (2026-11-20, pair 0dd582b0; JVM Clojure 1.12.0 the bar): `(reset-meta! (find-ns 'user) {:a 1})` and
+;; alter-meta! threw the bare STRING "reset-meta!: not a reference", which `(catch Throwable e …)` does not catch, and
+;; `(meta ns)` was always nil — stock `ns` (its .resetMeta) and cohost's loader stopped every namespace with a docstring
+(defn prog-h-ns-meta [x] (-c2-get3 (prog-h-ns-state (rt-ns-name x)) "meta" (rt-nil)))
+(defn prog-h-iref-refuse [r]
+  (if (rt-nil? r)
+    (throw (prog-h-throwable "java.lang.NullPointerException" (rt-nil)))
+    (throw (prog-h-throwable "java.lang.ClassCastException"
+                             (rt-scat (rt-scat "class " (prog-h-class-name r)) " cannot be cast to class clojure.lang.IReference")))))
 (defn prog-h-ref-meta [r]
-  (if (rt-var? r) (prog-h-var-meta r) (if (-atom? r) (rt-atom-meta-get r "meta") (rt-nil))))
-(defn prog--reset-meta!--2 [r m]
   (if (rt-var? r)
-    (rt-var-meta! r m)
+    (prog-h-var-meta r)
     (if (-atom? r)
-      (do (prog-h-atom-meta-assoc! r "meta" m) m)
-      (throw "reset-meta!: not a reference"))))
+      (rt-atom-meta-get r "meta")
+      (if (rt-ns? r) (prog-h-ns-meta r) (prog-h-iref-refuse r)))))
+(defn prog--reset-meta!--2 [r m]
+  (if (if (rt-nil? m) false (not (rt-map? m)))
+    (throw (prog-h-throwable "java.lang.ClassCastException"
+                             (rt-scat (rt-scat "class " (prog-h-class-name m)) " cannot be cast to class clojure.lang.IPersistentMap")))
+    (if (rt-var? r)
+      (rt-var-meta! r m)
+      (if (-atom? r)
+        (do (prog-h-atom-meta-assoc! r "meta" m) m)
+        (if (rt-ns? r)
+          (do (prog-h-ns-update! (rt-ns-name r) (fn [st] (rt-passoc st "meta" m))) m)
+          (prog-h-iref-refuse r))))))
 ;; alter-meta! on a reference whose meta lives in an atom runs f INSIDE that atom's swap (the composition of
 ;; V10/U7 and G1 Y7, ruled D6-46 (A)): a VAR's meta atom (prog-h-var-meta-swap!), an ATOM's aux meta atom
 ;; (prog-h-atom-alter-meta! — a blind reset-meta! of f's answer lost concurrent writes: MEASURED 2054 / 4000
@@ -16569,7 +16614,9 @@
     (if (rt-nil? h)
       (throw (prog-h-throwable "java.lang.UnsupportedOperationException"
                                (rt-scat op " needs the REPL: this artifact was compiled without it (vs compile --repl carries the runtime compiler)")))
-      h)))
+      ;; RUNTIME UNDEFER (CP13): code the REPL compiles now reads vars directly, past prog-h-var-get-forced — every
+      ;; deferred var is forced first, as the analyzer forces them before a form holding a dynamic lookup
+      (do (prog-h-undefer-all!) h))))
 (defn prog--eval--1 [form] (rt-call2 (prog-h-repl "eval") :eval form))
 (defn prog--load-string--1 [s] (rt-call2 (prog-h-repl "load-string") :load-string s))
 (defn prog--load-file--1 [p] (rt-call2 (prog-h-repl "load-file") :load-file p))
@@ -17679,6 +17726,25 @@
 ;; the builder: one struct block, both fields written before it is answered (the leaves are __row-flat's, whole)
 ;; RACE-NK FLAT U1: the hooks program_runtime's rows call for a flat map ($pitems and $wide_of its items, $cnt its rows,
 ;; $eqv_m its =), installed by the builder whenever they are absent, so every flat map that exists has them
+
+;; RUNTIME UNDEFER (CP13): a var read made at RUN TIME — deref of a Var, var-get — answers what Clojure's var holds. A
+;; deferred root (the analyzer's text / lines / flat defs: a deferred-text, a file-range, a flat-map standing for the
+;; string, the vector of lines, the map) is materialised, stored back as the root (as the analyzer's force form does,
+;; rd-force-form), and answered; any other root as it is. Each predicate tests prog-h-struct? first.
+(defn prog-h-var-get-forced [v]
+  (let [x (rt-var-get v)]
+    (if (deferred-text? x)
+      (prog-h-var-root! v (materialise-text! x))
+      (if (file-range? x)
+        (prog-h-var-root! v (fr-materialise-lines x))
+        (if (flat-map? x)
+          (prog-h-var-root! v (flat-map->map x))
+          x)))))
+;; RUNTIME UNDEFER (CP13): every namespace's vars read through prog-h-var-get-forced — each deferred root materialised
+(defn prog-h-undefer-all! []
+  (prog--reduce--3 (fn [_ n] (prog--reduce--3 (fn [_ v] (prog-h-var-get-forced v) nil) nil (prog--vals--1 (prog--ns-interns--1 n))))
+                   nil (prog--all-ns--0))
+  nil)
 (defn flat-map-hooks! []
   (rt-var-set! " vs-flat-map-items" (fn [x] (flat-map-items x)))
   (rt-var-set! " vs-flat-map-count" (fn [x] (flat-map-n x)))

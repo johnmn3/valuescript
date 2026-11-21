@@ -2,26 +2,26 @@ vs-record 1
 name vs.analyzer/f6-row-parse?
 source src/vs/analyzer.vs
 span sha256:ccd61d951690f56c7845c3e4e984ea7b354dcdf645abfa26883083c375540fd1 2284
-order 450
-module fn fn.wasm sha256:e69dd5d4d8fd439cd4264f5482c404ce418ec99c914fc0c221bc9740ff45e7fe 5528 kind=1
+order 457
+module fn fn.wasm sha256:e8c1b9333560a1a05554cdb9fd80deeb25a5427280054fcb8a75e2c9e458a512 4984 kind=1
 leaf fn 0 "vs.analyzer/f6-row-defn-parts"
 leaf fn 1 "js-nth"
 leaf fn 2 "form-count"
 leaf fn 3 "values-equal"
-leaf fn 4 "let"
-leaf fn 5 "vs.analyzer/f1-qname"
-leaf fn 6 "clojure.string/index-of"
-leaf fn 7 ";"
-leaf fn 8 "vs.analyzer/f6-row-subs4?"
-leaf fn 9 "inc"
-leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 "vs.analyzer/accumulator-2"
-leaf fn 12 "vs.analyzer/make-list"
-leaf fn 13 "vs.analyzer/f6-row-subs3?"
+leaf fn 4 "vs.analyzer/f6-row-hn"
+leaf fn 5 "let"
+leaf fn 6 "vs.analyzer/f1-qname"
+leaf fn 7 "clojure.string/index-of"
+leaf fn 8 ";"
+leaf fn 9 "vs.analyzer/f6-row-subs4?"
+leaf fn 10 "inc"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "vs.analyzer/accumulator-2"
+leaf fn 13 "vs.analyzer/make-list"
+leaf fn 14 "vs.analyzer/f6-row-subs3?"
 inline vs.analyzer/f6-direct-is-sym?
 inline vs.analyzer/f6-direct-l2
 inline vs.analyzer/f6-direct-sym
-inline vs.analyzer/f6-row-hn
 inline vs.analyzer/f6-row-str?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074 cutoff=a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

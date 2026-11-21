@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--ex-info--3
 source src/vs/core.vs
 span sha256:4ab757486f707e9d3f502b518f6909d2d4aa3d2c93b3a3e9c0481acefc32f510 222
-order 2274
+order 874
 module fn fn.wasm sha256:c6857571285de579da7004f3f4495c61d655b350d58c65e0203a326d6d9f61c5 768 kind=1
 leaf fn 0 "vs.core/prog-h-pr-install!"
 leaf fn 1 "vs.core/rt-map0"
@@ -16,4 +16,4 @@ leaf fn 8 "\x02:cause"
 leaf fn 9 "vs.core/rt-typed"
 inline vs.core/prog-h-throwable
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

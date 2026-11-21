@@ -1,0 +1,10 @@
+;; lib-probe.repl — clojure.string's load through cohost's loader: its per-form report (load-source! records a stock
+;; library's failures and goes on)
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/cp-lib.repl")
+(def r (boot-root "/wt/cohost-main/resources/cohost/clojure-1.12.0" {}))
+(defn chain [e] (loop [e e acc []] (if (and e (< (count acc) 5)) (recur (ex-cause e) (conj acc [(ex-message e) (ex-data e)])) acc)))
+(println "LIB eval" (try (pr-str (cohost.boot/eval-str "(ns bxz (:require [clojure.string :as str]))" {:session? false}))
+                         (catch Throwable e (str "THREW " (pr-str (chain e))))))
+(cohost.boot/print-lib-report 'clojure.string)
+(println "LIB entries" (pr-str (take 12 (map (fn [e] (select-keys e [:name :status :error])) (:entries (get (cohost.boot/lib-report) 'clojure.string))))))
+(println "STAGE lib-probe done")

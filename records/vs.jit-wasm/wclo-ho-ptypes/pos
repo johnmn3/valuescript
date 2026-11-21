@@ -5,33 +5,20 @@ vs-pos 1 relative
 350 2 2 3 3 112
 371 2 3 9 3 19
 404 2 3 5 3 111
-406 2 -18 22 -18 67
-418 2 3 35 3 107
-420 2 -23 55 -23 85 vs.jit-wasm/wclo-uniform-functypes
-434 2 -11 17 -11 75 vs.jit-wasm/call-arg
-450 2 -23 55 -23 85 vs.jit-wasm/wclo-uniform-functypes
-464 2 -11 17 -11 75 vs.jit-wasm/call-arg
-478 2 3 52 3 83
-494 2 -23 55 -23 85 vs.jit-wasm/wclo-uniform-functypes
-508 2 -11 17 -11 75 vs.jit-wasm/call-arg
-524 2 -23 55 -23 85 vs.jit-wasm/wclo-uniform-functypes
-538 2 -11 17 -11 75 vs.jit-wasm/call-arg
-552 2 3 52 3 83
-564 2 -23 55 -23 85 vs.jit-wasm/wclo-uniform-functypes
-578 2 -11 17 -11 75 vs.jit-wasm/call-arg
-594 2 -23 55 -23 85 vs.jit-wasm/wclo-uniform-functypes
-608 2 -11 17 -11 75 vs.jit-wasm/call-arg
-622 2 3 52 3 83
-629 2 -23 55 -23 85 vs.jit-wasm/wclo-uniform-functypes
-643 2 -11 17 -11 75 vs.jit-wasm/call-arg
-659 2 -23 55 -23 85 vs.jit-wasm/wclo-uniform-functypes
-673 2 -11 17 -11 75 vs.jit-wasm/call-arg
-687 2 3 52 3 83
-692 2 3 49 3 95
+406 2 3 27 3 34
+418 2 -3 5 0 9
+420 2 3 65 3 82 vs.jit-wasm/call-arg
+478 2 -3 9 -3 19
+494 2 3 65 3 82 vs.jit-wasm/call-arg
+552 2 -3 9 -3 19
+564 2 3 65 3 82 vs.jit-wasm/call-arg
+622 2 -3 9 -3 19
+629 2 3 65 3 82 vs.jit-wasm/call-arg
+687 2 -3 9 -3 19
+692 2 -13 46 -13 99
+712 2 3 49 3 95
 792 2 3 45 3 106
-802 2 3 35 3 107
+802 2 -3 5 0 9
 811 2 3 5 3 111
-834 2 -45 5 -45 92
-844 2 3 5 3 111
 845 2 2 3 3 112
 846 0 0 0 0 0

@@ -2,11 +2,11 @@ vs-record 1
 name vs.core/prog-h-kv
 source src/vs/core.vs
 span sha256:81a85d8b02e3f145c800d57fd667a749b7813eac535807866bce05dcfe843ed0 1207
-order 2138
-module fn fn.wasm sha256:e4038cf605c1e80574be15d2be9bdf106b26aeac19be64cd670bf4fa2fb6faa5 3527 kind=1
+order 851
+module fn fn.wasm sha256:fe3d8c45f180b7970c135453ac2822933e4a603df6a5101adeef6f698c4e070a 3523 kind=1
 module clo-66ef824775c02bd0 clo-66ef824775c02bd0.wasm sha256:092f796e5642b7ba2238c3b1ad458b428f7f093c53703565962599fc2cdf48a2 1014 kind=1 cid=clo-66ef824775c02bd0 capc=0 argc=1
 module clo-85d701b95df9bee8 clo-85d701b95df9bee8.wasm sha256:ce0b3252a5d2904d0a03c142e098ddffed36853f2ff11dcace167d4e3609caef 1014 kind=1 cid=clo-85d701b95df9bee8 capc=0 argc=1
-module clo-fbb94212e0b4d4c0 clo-fbb94212e0b4d4c0.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-fbb94212e0b4d4c0 capc=1 argc=0
+module clo-a85df6bdadb4dd84 clo-a85df6bdadb4dd84.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-a85df6bdadb4dd84 capc=1 argc=0
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "seq"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -30,11 +30,11 @@ leaf fn 19 "vs.core/__vs-amValsArm"
 leaf fn 20 "vs.core/flat-map?"
 leaf fn 21 "vs.core/flat-map-kv-v"
 leaf fn 22 "vs.core/prog--seq"
-leaf fn 23 "identity"
-leaf fn 24 "clo-66ef824775c02bd0"
-leaf fn 25 "vs.core/prog--map"
-leaf fn 26 "clo-85d701b95df9bee8"
-leaf fn 27 "clo-fbb94212e0b4d4c0"
+leaf fn 23 "clo-66ef824775c02bd0"
+leaf fn 24 "vs.core/prog--map"
+leaf fn 25 "clo-85d701b95df9bee8"
+leaf fn 26 "identity"
+leaf fn 27 "clo-a85df6bdadb4dd84"
 leaf fn 28 "clojure.lang.APersistentMap$KeySeq"
 leaf fn 29 "clojure.lang.APersistentMap$ValSeq"
 leaf fn 30 "vs.core/lazy-seq-named"
@@ -72,4 +72,4 @@ inline vs.core/prog-h-jview
 inline vs.core/vs-keys
 inline vs.core/vs-vals
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

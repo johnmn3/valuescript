@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-isa?
 source src/vs/core.vs
 span sha256:702c5f8ccdbc008fcfa3deb95d74c74ef3e17d8356f02736dca84e260e2774ea 673
-order 2081
+order 2084
 module fn fn.wasm sha256:906a92cae8434b7d544346bd79dba24d4cba34a6fc56302551ad7a83a5654a5e 4976 kind=1
 leaf fn 0 "clojure.lang.IPersistentCollection"
 leaf fn 1 "equiv"
@@ -43,4 +43,4 @@ inline vs.core/prog-h-hier-class?
 inline vs.core/prog-h-hier-has?
 inline vs.core/prog-h-pred-vec?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

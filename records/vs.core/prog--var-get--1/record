@@ -1,11 +1,11 @@
 vs-record 1
 name vs.core/prog--var-get--1
 source src/vs/core.vs
-span sha256:1303fdf9339065cf735b317a90fa2d96be2a31861ab5a598b6b936fbe4b115bb 81
-order 1285
-module fn fn.wasm sha256:de5ceda5530f8c8ae0de395ec9c93f772309b3f224a9e2e21be34707a85ac594 497 kind=1
+span sha256:5db5bb6b66feb9769aaf45d2d0cbad01cc899e953d097fa71c34db4d974440fe 92
+order 416
+module fn fn.wasm sha256:14b275d3d69013856971cb8cac66f76299e08d05907a10cef1067f46b236e3dc 508 kind=1
 leaf fn 0 "vs.core/rt-var?"
-leaf fn 1 "vs.core/rt-var-get"
+leaf fn 1 "vs.core/prog-h-var-get-forced"
 leaf fn 2 "vs.core/prog-h-cast-error"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

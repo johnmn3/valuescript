@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/prog--contains?--2
 source src/vs/core.vs
-span sha256:cc436671125d2dc6794b6782a8caaf817782e133cef99baaa1f9195723e6374e 1011
+span sha256:af28cbd9b7af6b5dafb05ff11768c8bfe3d575c5b2687bdb1c21bb400d68fffd 1843
 order 423
-module fn fn.wasm sha256:d585b5b92d6f8b093fad78d65d5ba49bbb1415abcef702f2c0ca9d9c2ae4db65 1837 kind=1
+module fn fn.wasm sha256:272bd4ca622d276a764ddf2a3a801ed35efab0dd79b86eabe4e7190818424e1b 2316 kind=1
 leaf fn 0 "clojure.lang.Associative"
 leaf fn 1 "containsKey"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -23,10 +23,16 @@ leaf fn 15 "vs.core/rt-seqkind"
 leaf fn 16 "values-equal"
 leaf fn 17 "vs.core/flat-map?"
 leaf fn 18 "vs.core/flat-map-contains?"
-leaf fn 19 "vs.core/rt-raw?"
-leaf fn 20 "vs.core/rt-int"
-leaf fn 21 "vs.core/rt-seqn"
-leaf fn 22 "vs.core/rt-call2"
-leaf fn 23 "vs.core/rt-truthy?"
+leaf fn 19 "vs.core/prog-h-pred-seq?"
+leaf fn 20 "contains? not supported on type: "
+leaf fn 21 "vs.core/prog-h-class-name"
+leaf fn 22 "vs.core/prog--str--2"
+leaf fn 23 "vs.core/rt-raw?"
+leaf fn 24 "vs.core/rt-float?"
+leaf fn 25 "vs.core/prog-h-pred-int?"
+leaf fn 26 "vs.core/rt-int"
+leaf fn 27 "vs.core/rt-seqn"
+leaf fn 28 "vs.core/rt-call2"
+leaf fn 29 "vs.core/rt-truthy?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

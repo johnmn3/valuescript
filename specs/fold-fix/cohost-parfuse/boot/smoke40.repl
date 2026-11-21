@@ -1,0 +1,6 @@
+;; smoke40.repl — the boot program's session: cohost loaded, then stock core.clj's first 40 forms booted, then calls
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/cp-lib.repl")
+(def r (boot-root "/w/cp/slices/40" {}))
+(check "list" (quote (list 1 2 3)))
+(check "assoc" (quote (assoc {:a 1} :b 2)))
+(println "STAGE smoke40 done")

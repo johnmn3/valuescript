@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-349 2 2 12 2 48
-358 2 2 3 11 18
+349 2 -6 9 -4 46 and
+358 2 -6 5 -2 9
 360 2 4 7 11 16
 365 2 4 22 4 29 vs.macros/-acc0
 372 2 4 7 11 16
@@ -22,5 +22,5 @@ vs-pos 1 relative
 623 2 7 18 10 36 vs.macros/-acc-push
 636 2 5 9 11 15
 670 2 4 7 11 16
-671 2 -3 14 -3 21 vs.macros/-make-vector
+671 2 3 5 11 17 vs.macros/-make-vector
 1065 0 0 0 0 0

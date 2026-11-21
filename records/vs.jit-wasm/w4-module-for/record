@@ -3,7 +3,7 @@ name vs.jit-wasm/w4-module-for
 source src/vs/jit_wasm.vs
 span sha256:4e2fff1cb66b4cb6946996e9d4fd55b6727778b7d4bd95cbc4ef26461557e833 3384
 order 159
-module fn fn.wasm sha256:b06abdc331dab7f9334f8548a0d1900943d0fef6a8f65b09a2bc8f18151c9b28 3121 kind=1
+module fn fn.wasm sha256:527fe01d886e30657022f1a764e6d0299c2fd85046aa1a81237c5bda9e797813 3091 kind=1
 leaf fn 0 "vs.jit-wasm/w4-fixed-native?"
 leaf fn 1 "vs.jit-wasm/emit-gap"
 leaf fn 2 "params"
@@ -41,4 +41,4 @@ inline vs.jit-wasm/param-count
 inline vs.jit-wasm/w4-param-env
 inline vs.jit-wasm/w4-param-slots
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

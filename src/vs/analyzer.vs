@@ -4307,6 +4307,32 @@
   (let [n (form-count locals)]
     (loop [i 0] (if (< i n) (if (= (form-nth locals i) nm) true (recur (+ i 1))) false))))
 (defn f1-join [a b] (vs.macros/purity-join a b))
+;; THE CORE NAMESPACES of the fold's identity: the namespaces whose vars ARE clojure.core's — clojure.core; cljs.core
+;; (ClojureScript's spelling); cohost.core, where cohost boots Clojure's own core.clj (cohost.cljc src/cohost/boot.cljc:20
+;; `core-ns`; :579-588 `stock-ns`: "clojure.core is cohost.core") and the namespace its codemod spells every stock
+;; reference into (rewrite.cljc `restock`). F1's walk and the ROW site only: mx-core-ns? also decides defmacro and the
+;; macro table, where cohost.core's names stay cohost's. MEASURED before (2026-11-16, specs/fold-fix/cohost-parfuse
+;; probes P1, pair e818d4d4): (cohost.core/reduce + 0 (cohost.core/map inc (cohost.core/range n))) compiled as written,
+;; no fold, where the same site spelled clojure.core/ fused (probe-c/sw__line-fold1).
+;; and cohost's stock libraries: cohost boots a stock clojure.X into cohost.X (boot.cljc:1627-1635 `stock-ns-name`), so a
+;; cohost-loaded (str/split-lines …) names cohost.string/split-lines — clojure.string's, read as such by f1-qname, the
+;; one door every "clojure.string/…" test of the walk and the ROW site goes through
+(defn f1-core-ns-name? [t] (or (= t "clojure.core") (= t "cljs.core") (= t "cohost.core")))
+(defn f1-stock-ns [t]
+  (cond
+    (f1-core-ns-name? t) "clojure.core"
+    (= t "cohost.string") "clojure.string"
+    :else t))
+(defn f1-core-ns? [sn ns]
+  (let [r (vs.analyzer-scope/nsc-resolve-alias ns sn)]
+    (f1-core-ns-name? (if (nil? r) sn r))))
+;; a qualified name "<ns>/<name>" with a core namespace's prefix, as clojure.core's: "cohost.core/get" -> "clojure.core/get"
+(defn f1-core-qnorm [q]
+  (cond
+    (string-starts-with? q "cohost.core/") (str "clojure.core/" (substring-from q 12))
+    (string-starts-with? q "cljs.core/") (str "clojure.core/" (substring-from q 10))
+    (string-starts-with? q "cohost.string/") (str "clojure.string/" (substring-from q 14))
+    :else q))
 ;; is the symbol h clojure.core's nm (THE SYMBOL CHECK above)
 (defn f1-core-head? [h nm locals ns]
   (if (reader-symbol? h)
@@ -4314,9 +4340,14 @@
       (if (nil? (reader-symbol-ns h))
         (and (not (f1-local? locals nm))
              (not (vs.analyzer-scope/nsc-defs-has? ns nm))
-             (vs.analyzer-scope/nsc-core-referred? ns nm)
+             ;; a refer names the var: core's only when it names a core namespace's nm (a bare name a library refers
+             ;; is that library's, not core's; cohost refers cohost.core into a namespace it loads)
+             (let [r (vs.analyzer-scope/nsc-resolve-refer ns nm)]
+               (if (nil? r)
+                 (vs.analyzer-scope/nsc-core-referred? ns nm)
+                 (= (f1-core-qnorm r) (str "clojure.core/" nm))))
              (nil? (mx-macro-for-head h ns)))
-        (mx-core-ns? (reader-symbol-ns h) ns))
+        (f1-core-ns? (reader-symbol-ns h) ns))
       false)
     false))
 ;; the qualified name the symbol s names at the root of ns: this namespace's def, a refer's target, an alias's, or
@@ -4330,12 +4361,12 @@
         (let [r (vs.analyzer-scope/nsc-resolve-refer ns nm)]
           (if (nil? r)
             (if (vs.analyzer-scope/nsc-core-referred? ns nm) (str "clojure.core/" nm) nil)
-            r)))
+            (f1-core-qnorm r))))
       (if (= sn "js")
         nil
         (let [a (vs.analyzer-scope/nsc-resolve-alias ns sn)
               t (if (nil? a) sn a)]
-          (str (if (= t "cljs.core") "clojure.core" t) "/" nm))))))
+          (str (f1-stock-ns t) "/" nm))))))
 ;; clojure.core fns that call their fn arguments: an argument of one is pure only when it is a pure fn by itself
 (defn f1-hof? [nm]
   (or (= nm "map") (= nm "mapv") (= nm "filter") (= nm "filterv") (= nm "remove") (= nm "keep") (= nm "keep-indexed")
@@ -5031,7 +5062,7 @@
     (let [q (reader-symbol-ns g)
           nm (reader-symbol-name g)
           own (vs.analyzer-scope/nsc-name ns)]
-      (if (or (= q "clojure.core") (= q "vs.core"))
+      (if (or (f1-core-ns-name? q) (= q "vs.core"))
         false
         (let [cur (deref agg-defs)]
           (if (nil? cur)
@@ -6006,7 +6037,7 @@
 (defn f6-hinted-head? [h]
   (and (reader-symbol? h)
        (= (reader-symbol-name h) "reduce")
-       (let [n (reader-symbol-ns h)] (or (nil? n) (= n "clojure.core")))))
+       (let [n (reader-symbol-ns h)] (or (nil? n) (f1-core-ns-name? n)))))
 
 (defn f6-find-hinted-reduce [form]
   (cond
@@ -6137,7 +6168,7 @@
       (if (reader-symbol? h)
         (make-vector (accumulator-2 (reader-symbol-name h)
                                     (let [n (reader-symbol-ns h)]
-                                      (or (nil? n) (= n "clojure.core")))))
+                                      (or (nil? n) (f1-core-ns-name? n)))))
         (make-vector (accumulator-2 nil false))))
     (make-vector (accumulator-2 nil false))))
 
@@ -6972,16 +7003,85 @@
 ;; reads it; number literals compared by their text) ──
 (defn f6-row-l5 [a b c d e] (make-list (accumulator-5 a b c d e)))
 
-;; the bare name of x's head symbol, nil for anything else
+;; the name of x's head symbol — bare, or qualified by a core namespace (f1-core-ns-name?, as f6-direct-head reads it:
+;; `clojure.core/fn` IS fn) — nil for anything else. MEASURED before (CP12 candidate, vs run, VS_MESH_FOLD=0): the 1BRC
+;; chunk fn spelled `(def fold-chunk (clojure.core/fn [lines] …))` folded in 13,186 ms against 26 for `(fn [lines] …)` —
+;; rd-reads? named no head for the qualified fn, so its param `lines` read as the program's var `lines` and the site was
+;; refused ("the lines var is named more than once"); every stock-expanded program spells its binders so
 (defn f6-row-hn [x]
   (if (form-list? x)
     (if (> (form-count x) 0)
       (let [h (form-nth x 0)]
-        (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (reader-symbol-name h) nil) nil))
+        (if (reader-symbol? h)
+          (if (or (nil? (reader-symbol-ns h)) (f1-core-ns-name? (reader-symbol-ns h))) (reader-symbol-name h) nil)
+          nil))
       nil)
     nil))
 
-;; [params body] of a defn/defn- form of ONE arity and ONE body form (a docstring and attr maps skipped), else nil
+;; THE EXPANDED SPELLINGS (2026-11-20). A program whose macros were expanded before it reached this compiler — cohost's
+;; recorded programs, stock clojure.core's defn and if-let expanded by stock's own macros — spells a defn
+;; `(def nm (fn ([ps] body)))` and an if-let `(let [T g] (if T (let [s T] hit) miss))`, with `clojure.core/`-qualified heads.
+;; The recognisers below read those as the forms they are. MEASURED before (CP11, vs run, VS_MESH_FOLD=0): vanilla 1BRC as
+;; cohost emits it folded 500,000 rows in 5,282-5,945 ms, the same text with its two if-lets and defns respelled 26-39 ms.
+;; is x a list headed by one of the names (bare, or clojure.core-qualified)
+(defn f6-row-core-head? [x a b]
+  (if (form-list? x)
+    (if (> (form-count x) 0)
+      (let [h (form-nth x 0)]
+        (if (reader-symbol? h)
+          (if (or (nil? (reader-symbol-ns h)) (= (reader-symbol-ns h) "clojure.core"))
+            (or (= (reader-symbol-name h) a) (= (reader-symbol-name h) b))
+            false)
+          false))
+      false)
+    false))
+;; [params body] of an anonymous fn form of ONE arity and ONE body form — (fn [ps] body) or (fn ([ps] body)) — else nil
+(defn f6-row-fn-parts [f]
+  (if (f6-row-core-head? f "fn" "fn*")
+    (let [n (form-count f)]
+      (if (if (= n 3) (form-vector? (form-nth f 1)) false)
+        (make-vector (accumulator-2 (form-nth f 1) (form-nth f 2)))
+        (if (= n 2)
+          (let [ar (form-nth f 1)]
+            (if (if (form-list? ar) (if (= (form-count ar) 2) (form-vector? (form-nth ar 0)) false) false)
+              (make-vector (accumulator-2 (form-nth ar 0) (form-nth ar 1)))
+              nil))
+          nil)))
+    nil))
+;; Clojure's expansion of `(if-let [s g] hit miss)` — `(let [T g] (if T (let [s T] hit) miss))`, T named nowhere in hit or
+;; miss (clojure.core/if-let's gensym) — as that if-let form; any other form as it is
+(defn f6-row-iflet [x]
+  (if (if (f6-row-core-head? x "let" "let*") (= (form-count x) 3) false)
+    (let [bv (form-nth x 1)
+          inner (form-nth x 2)]
+      (if (if (form-vector? bv) (if (= (form-count bv) 2) (reader-symbol? (form-nth bv 0)) false) false)
+        (let [tn (reader-symbol-name (form-nth bv 0))]
+          (if (if (form-list? inner) (if (= (form-count inner) 4) (= (f6-row-hn inner) "if") false) false)
+            (let [hl (form-nth inner 2)
+                  miss (form-nth inner 3)]
+              (if (if (f6-direct-is-sym? (form-nth inner 1) tn)
+                    (if (f6-row-core-head? hl "let" "let*") (= (form-count hl) 3) false)
+                    false)
+                (let [bv2 (form-nth hl 1)]
+                  (if (if (form-vector? bv2)
+                        (if (= (form-count bv2) 2)
+                          (if (reader-symbol? (form-nth bv2 0))
+                            (if (f6-direct-is-sym? (form-nth bv2 1) tn)
+                              (if (form-mentions? (form-nth hl 2) tn) false (not (form-mentions? miss tn)))
+                              false)
+                            false)
+                          false)
+                        false)
+                    (make-list (accumulator-4 (reader-symbol "if-let")
+                                              (make-vector (accumulator-2 (form-nth bv2 0) (form-nth bv 1)))
+                                              (form-nth hl 2) miss))
+                    x))
+                x))
+            x))
+        x))
+    x))
+;; [params body] of a defn/defn- form of ONE arity and ONE body form (a docstring and attr maps skipped) — its arity bare
+;; or in parens — or of `(def nm (fn …))` the same, else nil
 (defn f6-row-defn-parts [form]
   (if (form-list? form)
     (let [hn (f6-row-hn form)
@@ -6994,8 +7094,15 @@
                     k))]
           (if (if (= n (+ i 2)) (form-vector? (form-nth form i)) false)
             (make-vector (accumulator-2 (form-nth form i) (form-nth form (+ i 1))))
-            nil))
-        nil))
+            (if (= n (+ i 1))
+              (let [ar (form-nth form i)]
+                (if (if (form-list? ar) (if (= (form-count ar) 2) (form-vector? (form-nth ar 0)) false) false)
+                  (make-vector (accumulator-2 (form-nth ar 0) (form-nth ar 1)))
+                  nil))
+              nil)))
+        (if (if (= hn "def") (= n 3) false)
+          (f6-row-fn-parts (form-nth form 2))
+          nil)))
     nil))
 
 ;; is x the call (nm …) of clojure.core's nm at these locals — THE SYMBOL CHECK, as f6-direct-head?
@@ -7325,7 +7432,7 @@
     (if (nil? parts)
       false
       (let [ps (form-nth parts 0)
-            body (form-nth parts 1)]
+            body (f6-row-iflet (form-nth parts 1))]
         (if (if (= (form-count ps) 2) (reader-symbol? (form-nth ps 0)) false)
           (let [acc (form-nth ps 0)
                 dp (form-nth ps 1)]
@@ -7415,7 +7522,7 @@
   (if (if (form-list? f) (= (form-count f) 3) false)
     (if (= (f6-row-hn f) "fn")
       (let [ps (form-nth f 1)
-            body (form-nth f 2)]
+            body (f6-row-iflet (form-nth f 2))]
         (if (if (form-vector? ps) (= (form-count ps) 3) false)
           (let [m (form-nth ps 0)
                 k (form-nth ps 1)
@@ -7568,8 +7675,42 @@
     (loop [i from]
       (if (< i n) (if (rd-reads? (form-nth x i) nm sh) true (recur (+ i 1))) false))))
 
-;; does the binding pattern p bind nm: 1 it does (the bare name as an element, at any vector depth) · 0 it does not ·
-;; 2 undecided (the name stands in a map pattern, a default, a qualified spelling): read as a read
+;; does the binding pattern p bind nm: 1 it does (the bare name as an element, at any vector depth, or bound by a map
+;; pattern) · 0 it does not · 2 undecided (a qualified spelling, an :or default or a lookup key that names it): read as a read
+;; MAP PATTERNS (CP13): {:keys [a b] :strs […] :syms […] :as x :or {…}} and {target lookup-key}, as
+;; ed-map destructures them — :keys / :strs / :syms bind each name's NAME part (a symbol, or a keyword under :keys, any
+;; namespace), :as binds its pattern, a target binds as a pattern; an :or default and a lookup key are expressions, read.
+;; MEASURED before (CP12, the emitted cohost 1BRC program): `text def text: read eagerly` — cohost's
+;; io layer binds `{:keys [text pos]}`, which read as a free `text`, so the program's (def text (slurp f)) was refused.
+(declare rd-binds)
+(defn rd-map-kw? [k s] (if (reader-keyword? k) (= (name k) s) false))
+(defn rd-binds-names [v nm]
+  (if (form-vector? v)
+    (let [n (form-count v)]
+      (loop [i 0 r 0]
+        (if (< i n)
+          (let [e (form-nth v i)
+                b (cond (reader-symbol? e) (if (= (reader-symbol-name e) nm) 1 0)
+                        (reader-keyword? e) (if (= (name e) nm) 1 0)
+                        :else (if (< 0 (rd-count e nm)) 2 0))]
+            (if (= b 2) 2 (recur (+ i 1) (if (= b 1) 1 r))))
+          r)))
+    (if (< 0 (rd-count v nm)) 2 0)))
+(defn rd-binds-map [p nm]
+  (let [n (polymorphic-count p)]
+    (loop [i 0 r 0]
+      (if (< (+ i 1) n)
+        (let [k (polymorphic-nth p i)
+              v (polymorphic-nth p (+ i 1))
+              b (cond
+                  (rd-map-kw? k "keys") (rd-binds-names v nm)
+                  (rd-map-kw? k "strs") (rd-binds-names v nm)
+                  (rd-map-kw? k "syms") (rd-binds-names v nm)
+                  (rd-map-kw? k "as") (rd-binds v nm)
+                  (rd-map-kw? k "or") (if (< 0 (rd-count v nm)) 2 0)
+                  :else (let [bk (rd-binds k nm)] (if (= bk 2) 2 (if (< 0 (rd-count v nm)) 2 bk))))]
+          (if (= b 2) 2 (recur (+ i 2) (if (= b 1) 1 r))))
+        (if (< i n) 2 r)))))
 (defn rd-binds [p nm]
   (cond
     (reader-symbol? p)
@@ -7581,6 +7722,7 @@
           (let [b (rd-binds (form-nth p i) nm)]
             (if (= b 2) 2 (recur (+ i 1) (if (= b 1) 1 r))))
           r)))
+    (form-map? p) (rd-binds-map p nm)
     :else (if (< 0 (rd-count p nm)) 2 0)))
 
 ;; one arity of a fn: its params at index i of x, its body after them
@@ -7628,6 +7770,16 @@
 
 ;; may x read the var named nm: a namespace-qualified symbol of that name anywhere, or a bare one that no enclosing
 ;; fn / let / loop of x binds (sh: the name is bound here). Every other binder is read as none: its occurrences count.
+;; inside a syntax-quote template: only an unquote / unquote-splicing's form is code (read as rd-reads? reads code)
+(declare rd-reads? rd-reads-kids?)
+(defn rd-reads-sq? [x nm sh]
+  (if (if (form-list? x) true (if (form-vector? x) true (if (form-map? x) true (form-set? x))))
+    (let [hn (if (form-list? x) (f6-row-hn x) nil)]
+      (if (if (= hn "unquote") true (= hn "unquote-splicing"))
+        (rd-reads-kids? x nm sh 1)
+        (let [n (form-count x)]
+          (loop [i 0] (if (< i n) (if (rd-reads-sq? (form-nth x i) nm sh) true (recur (+ i 1))) false)))))
+    false))
 (defn rd-reads? [x nm sh]
   (cond
     (reader-symbol? x)
@@ -7640,12 +7792,41 @@
         ;; QUOTED DATA IS NO READ (pair 9, re-derived from the race lane's last log): defn's expansion carries its
         ;; param list as quoted data (:arglists (quote ([lines]))), and its symbols read as a read of the var `lines`
         (= hn "quote") false
+        ;; A SYNTAX-QUOTE TEMPLATE IS DATA but its unquotes (CP13): only `~x` / `~@x` inside it are code. MEASURED before
+        ;; (the emitted cohost 1BRC program, 2026-11-21): stock with-local-vars' template holds `(let ((~@ …)) …)`, a
+        ;; let whose bindings are no vector, which rd-reads-let? reads as reading every name — so (def text (slurp f)) was
+        ;; refused
+        (= hn "syntax-quote") (if (< 1 (form-count x)) (rd-reads-sq? (form-nth x 1) nm sh) false)
         (or (= hn "fn") (= hn "fn*") (= hn "defn") (= hn "defn-")) (rd-reads-fn? x nm sh)
         (or (= hn "let") (= hn "let*") (= hn "loop") (= hn "loop*")) (rd-reads-let? x nm sh)
         :else (rd-reads-kids? x nm sh 0)))
     (or (form-vector? x) (form-map? x) (form-set? x)) (rd-reads-kids? x nm sh 0)
     :else false))
 
+;; VS_ROW_TRACE diagnostic: the smallest subform of x that rd-reads? still flags (descending through any child that does)
+(defn rd-read-leaf [x nm]
+  (if (if (form-list? x) true (if (form-vector? x) true (if (form-map? x) true (form-set? x))))
+    (let [n (form-count x)]
+      (loop [i 0]
+        (if (< i n)
+          (if (rd-reads? (form-nth x i) nm false) (rd-read-leaf (form-nth x i) nm) (recur (+ i 1)))
+          x)))
+    x))
+(defn rd-sym-desc [x]
+  (if (reader-symbol? x) (str " SYM ns=" (pr-str (reader-symbol-ns x)) " name=" (pr-str (reader-symbol-name x))) ""))
+;; VS_ROW_TRACE diagnostic: the first earlier root form that reads nm, described, else "none"
+(defn rd-earlier-reader-desc [nm]
+  (let [fs (deref rd-forms)
+        n (count fs)]
+    (loop [i 0]
+      (if (< i n)
+        (let [f (nth fs i)]
+          (if (rd-reads? f nm false)
+            (let [lf (rd-read-leaf f nm)
+                  s (pr-str lf)]
+              (str "form " i "/" n " LEAF " (if (> (count s) 400) (subs s 0 400) s) (rd-sym-desc lf)))
+            (recur (+ i 1))))
+        "none"))))
 ;; may any earlier root form of this compile read nm, or look a name up from data
 (defn rd-earlier-reads? [nm]
   (let [fs (deref rd-forms)
@@ -7653,9 +7834,11 @@
     (loop [i 0]
       (if (< i n)
         (let [f (nth fs i)]
+          ;; RUNTIME UNDEFER (CP13): an earlier form's dynamic lookup no longer refuses the deferral — a run-time var
+          ;; read forces a deferred root (core.vs prog-h-var-get-forced)
           (if (rd-reads? f nm false)
             true
-            (if (rd-dyn? f) true (recur (+ i 1)))))
+            (recur (+ i 1))))
         false))))
 
 ;; ── the record ──
@@ -7720,13 +7903,15 @@
     (let [init (form-nth form 2)]
       (if (if (form-list? init) (= (form-count init) 2) false)
         (let [sh (form-nth init 0)]
-          (if (if (reader-symbol? sh) (if (nil? (reader-symbol-ns sh)) (= (reader-symbol-name sh) "slurp") false) false)
+          (if (if (reader-symbol? sh) (= (reader-symbol-name sh) "slurp") false)
             (if (java-lowering? ns)
-              (if (nil? (scope-local scope "slurp"))
-                (if (nil? (vs.analyzer-scope/nsc-resolve ns "slurp"))
-                  (not (vs.analyzer-scope/nsc-defs-has? ns "slurp"))
+              (if (nil? (reader-symbol-ns sh))
+                (if (nil? (scope-local scope "slurp"))
+                  (if (nil? (vs.analyzer-scope/nsc-resolve ns "slurp"))
+                    (not (vs.analyzer-scope/nsc-defs-has? ns "slurp"))
+                    false)
                   false)
-                false)
+                (f1-core-ns? (reader-symbol-ns sh) ns))   ;; cohost.core/slurp — the core's (THE CORE NAMESPACES)
               false)
             false))
         false))
@@ -7749,7 +7934,14 @@
     (if (if (vs.analyzer-scope/nsc-defs-has? ns tnm)
           true
           (if (rd-binders-ok? ns) (rd-earlier-reads? tnm) true))
-      (do (rd-trace! (str "text def " tnm ": read eagerly (an earlier form may read the name, or the name is taken)")) nil)
+      (do (rd-trace! (str "text def " tnm ": read eagerly (an earlier form may read the name, or the name is taken)"))
+          ;; VS_ROW_TRACE diagnostic: which condition refused, and the earlier form that reads
+          (rd-trace! (str "text def " tnm " WHY taken=" (vs.analyzer-scope/nsc-defs-has? ns tnm)
+                          " binders-ok=" (rd-binders-ok? ns)
+                          " fn=" (rd-name-ok? ns "fn") " defn=" (rd-name-ok? ns "defn") " defn-=" (rd-name-ok? ns "defn-")
+                          " let=" (rd-name-ok? ns "let") " loop=" (rd-name-ok? ns "loop")
+                          " reader=" (rd-earlier-reader-desc tnm)))
+          nil)
       (do (rd-record! tnm "text" (vs.analyzer-scope/nsc-name ns))
           (reset! rd-slurp-arm true)
           (rd-trace! (str "text def " tnm ": deferred"))
@@ -8990,7 +9182,7 @@
                              (= (f6-fwd-count tq "read") 1)
                              (= (f6-fwd-count-sym init (reader-symbol-name t)) 1)
                              (f6-fwd-head-name? tinit "slurp")
-                             (if (nil? th) false (if (reader-symbol? th) (or (nil? (reader-symbol-ns th)) (= (reader-symbol-ns th) "clojure.core")) false)))
+                             (if (nil? th) false (if (reader-symbol? th) (or (nil? (reader-symbol-ns th)) (f1-core-ns-name? (reader-symbol-ns th))) false)))
                       (do (reset! f6-fwd-verdicts
                                   (make-list (reader-accum-push (f1-acc-from (deref f6-fwd-verdicts) 0 (form-count (deref f6-fwd-verdicts))) tq)))
                           (reset! f6-fwd-chains
@@ -14954,6 +15146,19 @@
                       (let [s (vs.reader-host/sym (vs.analyzer-scope/sc-names-at names i) nil)]
                         (recur (+ i 1) (reader-accum-push (reader-accum-push a s) (kw-map-form "name" s))))
                       a))))))
+;; a value def's init head that only makes a cell or a collection: cheap, and what a macro's registry is made of
+(defn ses-def-cell-head? [h]
+  (or (= h "atom") (= h "volatile!") (= h "ref") (= h "agent") (= h "delay") (= h "hash-map") (= h "array-map")
+      (= h "hash-set") (= h "sorted-map") (= h "sorted-set") (= h "vector") (= h "list") (= h "set") (= h "vec")
+      (= h "quote")))
+;; has this compile analyzed a defmacro of namespace nsn (mx-table's qnames)?
+(defn ses-ns-has-macro? [nsn]
+  (let [cur (deref mx-table)
+        pre (str nsn "/")]
+    (if (nil? cur)
+      false
+      (loop [i (- (form-count cur) 1)]
+        (if (< i 0) false (if (string-starts-with? (form-nth (form-nth cur i) 0) pre) true (recur (- i 1))))))))
 ;; ── WHAT A COMPILE LOADS BEFORE THE NEXT FORM (U2.5 × U2.4 K1) ──
 ;; ses-load-now? [form]: is the top-level READER form one THE MACROS POSTURE (boot.vs, the CLI's session compile) loads
 ;; into the running compiler before the next form is analyzed? An expansion calls the macro's fn, which may read what the
@@ -14978,8 +15183,20 @@
             (if (< (form-count form) 3)
               false
               (let [init (form-nth form (- (form-count form) 1))]
-                (not (and (form-list? init) (> (form-count init) 0) (reader-symbol? (form-nth init 0))
-                          (or (= (reader-symbol-name (form-nth init 0)) "fn") (= (reader-symbol-name (form-nth init 0)) "fn*"))))))
+                (if (and (form-list? init) (> (form-count init) 0) (reader-symbol? (form-nth init 0)))
+                  (let [ih (reader-symbol-name (form-nth init 0))]
+                    (cond
+                      (or (= ih "fn") (= ih "fn*")) false
+                      ;; A COMPUTED INIT IN A NAMESPACE WITH NO MACRO IS THE PROGRAM'S WORK, NOT THE COMPILE'S: it is
+                      ;; emitted and runs when the program runs. A value a macro reads is a literal, a state cell or a
+                      ;; collection built by its constructor (ses-def-cell-head?), a defonce (below), or a def of a
+                      ;; namespace that defines macros — those load as before. MEASURED before: the emitted cohost
+                      ;; 1BRC program's `(def stats (reduce merge-stats {} (map fold-chunk …)))`, in a namespace with
+                      ;; no defmacro, ran the whole fold inside the session compile — 19+ minutes at 99% CPU and 2 GB
+                      ;; before it was stopped; plain vanilla's the same def cost its compile 67 s.
+                      (ses-def-cell-head? ih) true
+                      :else (ses-ns-has-macro? (vs.core/prog-h-load-ns))))
+                  true)))
           ;; a defonce is a VALUE def whatever its init: it expands to (def name (vs.core/prog-h-defonce (var name)
           ;; (fn [] init))) (macros.vs expand-defonce), so no fn form is ever its def's init and the lazy install has
           ;; no fn of the name to reach — it published the THUNK as the Var's value. MEASURED before

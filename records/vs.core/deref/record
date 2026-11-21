@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/deref
 source src/vs/core.vs
-span sha256:79beefa69ded373db4a9090adade05d018265ea2c091a944ef3a440194bc5e1a 1913
-order 46
-module fn fn.wasm sha256:06be255db43b72a26fd4f0779893c241179516ed4f02ae31d0942c283396baf0 2051 kind=1
+span sha256:22d0033174396ecebd703cab7e3b897992209ffffce0c91e2900b6618b2efa65 1924
+order 5
+module fn fn.wasm sha256:7d71f343dc32221c2270b94922ef485ace428b7f43628e6d98b96e14c90bad75 2062 kind=1
 leaf fn 0 "vs.core/prog-h-vfuture?"
 leaf fn 1 "vs.core/prog-h-future-deref"
 leaf fn 2 "vs.core/-atom-or-volatile?"
@@ -12,7 +12,7 @@ leaf fn 4 "vs.core/rt-nil?"
 leaf fn 5 "js/kr.runtime_deref"
 leaf fn 6 "vs.core/prog-h-txn-deref"
 leaf fn 7 "vs.core/rt-var?"
-leaf fn 8 "vs.core/rt-var-get"
+leaf fn 8 "vs.core/prog-h-var-get-forced"
 leaf fn 9 "vs.core/prog-h-delay?"
 leaf fn 10 "vs.core/prog-h-delay-force"
 leaf fn 11 "vs.core/prog-h-reduced?"
@@ -30,4 +30,4 @@ leaf fn 22 "throw-error"
 leaf fn 23 "java.lang.ClassCastException"
 leaf fn 24 "deref: not an atom or volatile"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

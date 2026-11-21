@@ -1,4 +1,4 @@
 vs.core/prog-h-cast-error
-vs.core/rt-var-get
+vs.core/prog-h-var-get-forced
 vs.core/rt-var?
 vs.macros/defn-core

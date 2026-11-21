@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-sc-elide?
 source src/vs/jit_wasm.vs
 span sha256:07b4524ba3613a00ca094fe68d56227ed9f060b8936b396d2549e76c87dec09f 603
 order 681
-module fn fn.wasm sha256:1f2bfe8bb03b98067b274662d9af441a02eea75b76680192c09a9b96d8f7dd01 1827 kind=1
+module fn fn.wasm sha256:114feda41388d41e87f2c8f14e6a783916b5bbfd4abf189e1fb37f9088cf56be 1737 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -23,4 +23,4 @@ inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-init-mt
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

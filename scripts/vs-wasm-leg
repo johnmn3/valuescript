@@ -2564,6 +2564,11 @@ cli_file_verb() {   # <mode> <args…>
 # of such a file stopped `X … macroexpand: the macro <ns>/<name> is not loaded`, rc 75. Every other source keeps the
 # compile it had. VS_CLI_HOST=embed VS_CLI_COMPILE=session still sends any source there.
 # macro_source <src> — rc 0 when <src> or a file of its require chain (lib_chain) spells a defmacro form
+# A defmacro FORM, not the word: the head of a line (indented, or the first form of a reader-conditional arm on that
+# line). MEASURED with the bare `\(defmacro` test (2026-11-17, the first landing after the macro lane's merge):
+# src/vs/toolchain/manifest.vs spells "(defmacro " in a string, so the landing's manifest tool took THE MACRO ROUTE —
+# a 613 s macro-image link inside byform-land, then `RUN-TRIP form 5 vs.file/read-file`, `FATAL members`.
+MACRO_FORM_RE='^[[:space:]]*(#\?@?\(:[a-z]+[[:space:]]+)?\(defmacro([[:space:]]|$)'
 macro_source() {
   # a `(defmacro` that is a form, not text in a string literal — `"(defmacro "` opens no macro (toolchain/manifest.vs's
   # def-head reader spells it so). MEASURED before (2026-11-17, the macro lane's first landing): that string sent the
@@ -2577,6 +2582,12 @@ macro_source() {
   return 1
 }
 session_route() {
+  # VS_CLI_COMPILE=windowed: the windowed compile whatever macro_source reads. macro_source greps a `(defmacro` FORM with
+  # no reader-conditional arms in view, so a defmacro inside an arm the file's read drops still sends the source here.
+  # MEASURED (2026-11-20, the cohost boot program): its one defmacro is cohost/io.cljc's on-frame-host, inside
+  # #?(:clj (do …)) — read as :vs (VS_HOST_ROOTS) the program defines no macro, yet it took THE SESSION, whose link
+  # wrote every "" literal as a raw `i32.const 3418` (1,117 sites; m2 / m2r, the same libraries' head, 0) and trapped at start.
+  [ "${VS_CLI_COMPILE:-}" = windowed ] && return 1
   [ "${VS_CLI_HOST:-}" = embed ] && [ "${VS_CLI_COMPILE:-}" = session ] && return 0
   [ -n "${VS_EVE_STREAM_SESSION:-}" ] && [ -n "${VS_EVE_STREAM_USE:-}" ] && return 0   # an eve macro expanded (eve_stream_decide)
   macro_source "$1"
@@ -2728,6 +2739,9 @@ compile_session() {
   # lineage's, MEASURED 2026-11-08 cohost-vs probes 4-6). Kept on both readings: it costs one walk and fails loudly.
   python3 "$VSROOT/scripts/vs-session-renumber" "$lk/$stem.rec" "$ses" || { session_done "$lk"; return 1; }
   VS_SOURCEMAP=0 link_stream "$lk" "$stem"; rc=$?
+  # the module's .names goes with it, as the windowed compile's does. MEASURED without it (2026-11-20): `vs mesh` of a
+  # session-compiled program — "the thread transform refused", FileNotFoundError on <stem>.names beside the module
+  if [ "$rc" = 0 ] && [ -f "$lk/$stem.wasm" ] && [ -f "$lk/$stem.names" ]; then mv -f "$lk/$stem.names" "$(dirname "$src")/$stem.names"; fi
   [ "$rc" = 0 ] && [ -f "$lk/$stem.wasm" ] && mv -f "$lk/$stem.wasm" "$(dirname "$src")/$stem.wasm"
   session_done "$lk"; return "$rc"
 }

@@ -2,11 +2,11 @@ vs-record 1
 name vs.core/swap!
 source src/vs/core.vs
 span sha256:aa9595e8f8903abd2b446f51d1212637e043a29a8815ca89bcdcda4c5393361a 404
-order 50
+order 8
 module fn fn.wasm sha256:b555b374b8c4bee4d5462b3f436d94cd01f46f87948bd64202b00172ba0e6525 586 kind=1
 leaf fn 0 "swap!"
 leaf fn 1 "vs.core/-atom-check!"
 leaf fn 2 "vs.core/rt-vec0"
 leaf fn 3 "vs.core/prog-h-state-swapn"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

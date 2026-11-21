@@ -1,0 +1,10 @@
++
+<
+form-count
+form-list?
+form-map?
+form-nth
+form-vector?
+vs.analyzer/form-set?
+vs.analyzer/rd-reads?
+vs.macros/defn-core

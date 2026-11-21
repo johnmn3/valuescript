@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-emit-loop-at
 source src/vs/jit_wasm.vs
 span sha256:b178629e1febdc2e5b5765448fd246f13a9fcc06075bb108c7494ec8cf7e788d 3116
 order 703
-module fn fn.wasm sha256:76945e746690005638dbcbb530657243697793ea27b4a02f87bdfc75d3e8765f 13105 kind=1
+module fn fn.wasm sha256:8a2023492d5e22b8d105981167964bc8b2105510b82b3d752d4949b332c085c3 13589 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -73,4 +73,4 @@ inline vs.jit-wasm/w5-sc-depth
 inline vs.jit-wasm/w5-sc-loop-env
 inline vs.jit-wasm/w5-sc-open-env
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

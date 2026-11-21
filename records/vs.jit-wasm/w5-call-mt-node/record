@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-call-mt-node
 source src/vs/jit_wasm.vs
 span sha256:1707d66ef73c5bf4f1acfade0699582f55db148813e64fb10bc4fec2eb6048b1 3400
 order 276
-module fn fn.wasm sha256:09a6970e681f40787809b6337b4909e7f63d84172043a7ac0f101d1135a755f7 4227 kind=1
+module fn fn.wasm sha256:72d6b9b99ec579f6c04b474318bf93047d12b21bf6ab1bea137aad23996a6bb6 4227 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -36,4 +36,4 @@ leaf fn 28 "vs.jit-wasm/w5-call-mt-uni"
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-uni-env?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

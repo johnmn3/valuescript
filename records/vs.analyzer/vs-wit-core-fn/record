@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/vs-wit-core-fn
 source src/vs/analyzer.vs
 span sha256:5352cd7c3e28b91dc0bccc00171f1a247db7936c1088b2a58624c53fa9bb25cb 896
-order 772
-module fn fn.wasm sha256:36682329f157a4f85aadf95ffa99af5006746593287d45b6da16fbea6bdc899f 1468 kind=1
+order 786
+module fn fn.wasm sha256:762772e6fa4042bfc227e8231a23e72d4ba0dbda054f4762d6178ab0ccbf5724 1524 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "/"
 leaf fn 2 "str"
@@ -26,4 +26,4 @@ leaf fn 18 "vs.analyzer/accumulator-1"
 inline vs.analyzer/vs-foreign-body
 inline vs.analyzer/vs-foreign-leaf
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

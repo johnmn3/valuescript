@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-classify-rec-param
 source src/vs/analyzer.vs
 span sha256:f05bc29bad7b8f90375cd2b0af62032177af1cf4c51448bd0eff95767012a871 514
-order 630
+order 644
 module fn fn.wasm sha256:a034c790f238dcd837a4903fdf34aec9679ed4d9c622fbea260579997af9dbde 2073 kind=1
 module clo-f5e77e65392d0300 clo-f5e77e65392d0300.wasm sha256:f98b91a1a82ecb0f6a9188fd83347292dda6c61cac59912fdd2906437455df11 1081 kind=1 cid=clo-f5e77e65392d0300 capc=0 argc=1
 leaf fn 0 "void"
@@ -28,4 +28,4 @@ leaf clo-f5e77e65392d0300 3 "values-equal"
 leaf clo-f5e77e65392d0300 4 "vs.analyzer/wit-name"
 inline vs.analyzer/vs-is-wit-primitive
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

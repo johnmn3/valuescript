@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-vs-type
 source src/vs/core.vs
 span sha256:24eeee5d913ce5eaf7a96b91c6ea0ba9639f4c9910a6c09e3f2ef608712a6b88 262
-order 2864
+order 2867
 module fn fn.wasm sha256:59e0abe3f46569638986c6f8a4ae835336aca1526db99d7f411935c976e4baef 1562 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
@@ -20,4 +20,4 @@ leaf fn 12 "vs.core/rt-call1"
 inline vs.core/prog-h-struct-call
 inline vs.core/prog-h-struct?
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

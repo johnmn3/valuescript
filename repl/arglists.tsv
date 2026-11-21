@@ -222,6 +222,7 @@ flush	[[]]
 fn?	[["x"]]
 fnext	[["x"]]
 fnil	[["f" "x"] ["f" "x" "y"] ["f" "x" "y" "z"]]
+fold	-
 force	[["x"]]
 format	[["fmt" "&" "args"]]
 frequencies	[["coll"]]

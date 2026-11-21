@@ -3,7 +3,7 @@ name vs.macros/-agg-subst
 source src/vs/macros.vs
 span sha256:c98d8d8894bce0fea9855b3ddc0fe3371439f5f0500b306788a487cfc889fd14 770
 order 427
-module fn fn.wasm sha256:c1d588e333c1775731517645554b48e34dbdf9445a8906ea8b6390334120a052 2984 kind=1
+module fn fn.wasm sha256:eb2c5a66130df2558c5f0d46dd6be03438ca8565d6557ffe11b9b4f21e945524 2988 kind=1
 leaf fn 0 "vs.macros/-agg-feq?"
 leaf fn 1 "vs.form-runtime/isList"
 leaf fn 2 "vs.form-runtime/formCount"
@@ -23,4 +23,4 @@ inline vs.macros/-make-list
 inline vs.macros/-make-vector
 inline vs.macros/-val-eq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

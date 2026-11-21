@@ -3,7 +3,7 @@ name vs.macros/-str-sort
 source src/vs/macros.vs
 span sha256:e344106326f4132571f262663e9ebcf96e53c41e2304aa7c6c3ae45c43616cec 358
 order 547
-module fn fn.wasm sha256:023048810a88be72a7e8713f22f163b47b586708ff1a4ec19c24d720e44c1540 1665 kind=1
+module fn fn.wasm sha256:e1430c081d1e285dc93ea698af1f3fcfe882890dfe4a058bee3fb19292ecebb8 1665 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
 leaf fn 2 "vs.form-runtime/isVector"
@@ -16,4 +16,4 @@ leaf fn 8 "greater-than"
 leaf fn 9 "vs.macros/-form-insert"
 inline vs.macros/-vec0
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

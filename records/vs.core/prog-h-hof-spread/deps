@@ -1,6 +1,8 @@
 -
 <
 =
+vs.core/prog--alter-meta!--&
+vs.core/prog--alter-var-root--&
 vs.core/prog-h-hof-applyv
 vs.core/prog-h-hof-cat
 vs.core/prog-h-hof-chain

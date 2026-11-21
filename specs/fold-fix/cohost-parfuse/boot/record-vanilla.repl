@@ -1,0 +1,18 @@
+;; record-vanilla.repl — cohost on VS, the plain program through cohost's own loader, recorded. Fed on stdin to the
+;; REPL-carrying boot program (boot.sh run); / is /home/user. Every stage prints one STAGE line.
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/cp-lib.repl")
+(def r (boot-root "/wt/cohost-main/resources/cohost/clojure-1.12.0" {:record? true}))
+(check "reduce" (quote (reduce + (map inc (range 10)))))
+(check "args-var" (quote (some? (resolve (quote *command-line-args*)))))
+;; the program's arguments as a run binds them (vanilla reads *command-line-args*): through cohost.core, where the
+;; program's references go
+(stock (quote (alter-var-root (var *command-line-args*) (constantly ["/w/nk1/v2k.txt" "250000" "phases"]))))
+(println "STAGE eval-str start")
+(def t0 (cohost.adapter/nano-time))
+(def v (cohost.boot/eval-str (slurp "/valuescript/specs/fold-fix/probes/vanilla_stream.vs")))
+(println "STAGE eval-str done ms" (quot (- (cohost.adapter/nano-time) t0) 1000000))
+(def ev (cohost.boot/snapshot-stop!))
+(println "STAGE record events" (count ev) (pr-str (frequencies (map :op ev))))
+(println "STAGE user-ns events" (count (filter (fn [e] (= "vanilla-1brc" (str (:ns e)))) ev)))
+(spit "/w/cp/vanilla-events.edn" (pr-str ev))
+(println "STAGE written" (count (slurp "/w/cp/vanilla-events.edn")))

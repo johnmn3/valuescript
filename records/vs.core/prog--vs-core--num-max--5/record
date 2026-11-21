@@ -3,7 +3,7 @@ name vs.core/prog--vs-core--num-max--5
 source src/vs/core.vs
 span sha256:874616cbe5a41e2e545e28b76bb91b97a38d1a18bd97df4568f0d2c88f99e75a 96
 order 531
-module fn fn.wasm sha256:f6b6e78446d9d99e657a21d13b7eec3e3ef6399afd9e5738232bdb0004501789 366 kind=1
+module fn fn.wasm sha256:f60aaa839cc5429d59e0a7704622a3ab6bb70da4034294e53636a261b03732d2 370 kind=1
 leaf fn 0 "vs.core/num-max"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

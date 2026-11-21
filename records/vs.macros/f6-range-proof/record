@@ -3,7 +3,7 @@ name vs.macros/f6-range-proof
 source src/vs/macros.vs
 span sha256:2f6274c4324e6240bf613b5f9bd2da5b5ca7400f1bc63b7d5f1611b864d18f7d 1239
 order 341
-module fn fn.wasm sha256:446e1e2ae6f9ca445c601389bfb0950185d2f20616efd4053e3d8a951d1c76fc 4343 kind=1
+module fn fn.wasm sha256:25d11f3f3a26f290009fdc1a93771d2e5e6b2897494555d8424f09de66d8ecff 4333 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "range"
@@ -25,4 +25,4 @@ inline vs.macros/-val-eq
 inline vs.macros/f6-abs
 inline vs.macros/f6-sym-named?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02

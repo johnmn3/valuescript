@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-hex32
 source src/vs/core.vs
 span sha256:8875c0ef89fbd73c27fbfd42635bb3437cafdb341adcce7ab05287bd21609f1e 81
-order 2220
+order 2223
 module fn fn.wasm sha256:a61cab3946392179cee6e092660b65caed46700a121d5d4da3bcc647b03ad0a9 1050 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "0"
@@ -13,4 +13,4 @@ leaf fn 5 "vs.core/rt-ssub"
 leaf fn 6 "vs.core/rt-scat"
 inline vs.core/prog-h-fmt-radix
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

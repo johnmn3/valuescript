@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wm-types
 source src/vs/analyzer.vs
 span sha256:a82863c96dddc9bc7e555b1226201199252ad1ea86898bb4062584481f7e46f9 606
-order 724
+order 738
 module fn fn.wasm sha256:046f62d392124df526bd7ab8c2226b3bbf20060a4055f8a77c42b56f110bd73f 4838 kind=1
 leaf fn 0 "vs.reader/make-reader"
 leaf fn 1 "vs.analyzer/wm-section"
@@ -23,4 +23,4 @@ inline vs.analyzer/wm-first
 inline vs.analyzer/wm-leb
 inline vs.analyzer/wm-valtypes
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog--load-string--1
 source src/vs/core.vs
 span sha256:3cf6717ab2ee6e70902096c1e988b09a229eeed83126feb2d39114f23daf409f 85
-order 2367
-module fn fn.wasm sha256:183b77a09b8a5275763318415a373667dd0f575bfe367e4680d91bf69e73cdeb 849 kind=1
+order 919
+module fn fn.wasm sha256:cf33446449b4f48e4e24f6585bf6ae0868b7e4b07e5a5d1448c70e33d54e9c21 887 kind=1
 leaf fn 0 " vs-repl"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -16,8 +16,9 @@ leaf fn 8 "java.lang.UnsupportedOperationException"
 leaf fn 9 "vs.core/rt-passoc"
 leaf fn 10 "\x02:message"
 leaf fn 11 "throw-error"
-leaf fn 12 "\x02:load-string"
-leaf fn 13 "vs.core/rt-call2"
+leaf fn 12 "vs.core/prog-h-undefer-all!"
+leaf fn 13 "\x02:load-string"
+leaf fn 14 "vs.core/rt-call2"
 inline vs.core/prog-h-repl
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4

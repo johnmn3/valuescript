@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog-h-fmt-double-hash
 source src/vs/core.vs
 span sha256:f20f6de9bb7c6503abaf3fa81700bf685025bcd7edd3864c5460f86aa54e941a 1076
-order 2208
-module fn fn.wasm sha256:22339a6b18c64fbb1ba45dbdc47d7cba373b04118c158137c2224268ebcad461 2173 kind=1
+order 2211
+module fn fn.wasm sha256:22a230870820e7645056d5ecfa6a0d186e79b7feeff8626d3e508fe9379270c9 2177 kind=1
 leaf fn 0 "vs.core/rt-nan?"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-str1"
@@ -20,4 +20,4 @@ leaf fn 12 "vs.core/prog--bit-xor--2"
 inline vs.core/prog-h-fmt-halves-xor
 inline vs.core/prog-h-fmt-sp
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223

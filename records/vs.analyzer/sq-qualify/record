@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/sq-qualify
 source src/vs/analyzer.vs
 span sha256:b6b2424f6f6acddc1646b713aef723852458bd67bcd4f40afaf6ffe118958430 607
-order 1116
-module fn fn.wasm sha256:7c513d7be11c91a06a32c5e3bef2dfde1d6b4f1456e857da919bfc0fe8b906f4 3889 kind=1
+order 1132
+module fn fn.wasm sha256:1f372bbca83ab9dcc4e98dcf5d2eba2139d57bedda0047249d027c86bbec14f1 3889 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
 leaf fn 2 "vs.reader-host/sym"
@@ -24,4 +24,4 @@ inline vs.analyzer/java-class-symbol
 inline vs.analyzer/sq-core?
 inline vs.analyzer/sq-split-qualified
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
