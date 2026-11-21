@@ -6,53 +6,28 @@ vs-pos 1 relative
 452 2 6 35 6 52
 487 2 -6 18 -6 75 vs.analyzer/__vs-jsConcat
 503 2 6 35 6 52
-538 2 -28 77 -28 99 vs.analyzer/cljs-core-sym
+538 2 -6 18 -6 75 vs.analyzer/__vs-jsConcat
 548 2 6 35 6 52
-583 2 -28 77 -28 99 vs.analyzer/cljs-core-sym
+583 2 -6 18 -6 75 vs.analyzer/__vs-jsConcat
 590 2 6 35 6 52
-625 2 -28 77 -28 99 vs.analyzer/cljs-core-sym
-632 2 -6 18 -6 75 vs.analyzer/__vs-jsConcat
-643 2 -25 17 -19 52
-647 2 -7 12 -7 37 vs.analyzer/accumulator-count
-654 2 -25 17 -19 52
-714 2 -6 18 -6 75 vs.analyzer/__vs-jsConcat
+625 2 -6 18 -6 75 vs.analyzer/__vs-jsConcat
 715 2 6 15 6 58
 723 2 6 5 13 25
 725 2 7 15 7 32
 811 2 7 12 7 43
 813 2 7 33 7 42
 820 2 7 12 7 43
-856 2 -15 21 -15 48
-861 2 7 12 7 43
-862 2 -17 50 -17 71 vs.analyzer/cljs-core-sym
-866 2 7 12 7 43
 874 2 7 7 13 24 and
-876 2 -11 19 -11 46
-880 2 7 7 13 24 and
-941 2 -24 19 -24 48
-946 2 7 7 13 24 and
-960 2 -18 22 -18 37
-964 2 8 24 8 43
+960 2 8 24 8 43
 995 2 8 12 8 44
-1011 2 -18 22 -18 37
-1015 2 8 24 8 43
+1011 2 8 24 8 43
 1046 2 8 12 8 44
 1059 2 7 7 13 24 and
 1145 2 9 12 9 43 vs.analyzer/vs-fn-arities-valid?
-1248 2 -1 91 -1 110
-1252 2 9 12 9 43 vs.analyzer/vs-fn-arities-valid?
-1257 2 -14 42 -14 60
-1338 2 9 12 9 43 vs.analyzer/vs-fn-arities-valid?
-1344 2 -31 42 -31 64
-1351 2 9 12 9 43 vs.analyzer/vs-fn-arities-valid?
-1385 2 -14 27 -14 61
-1398 2 9 12 9 43 vs.analyzer/vs-fn-arities-valid?
 1682 2 7 7 13 24 and
 1768 2 10 12 13 23
 1779 2 11 18 11 41
 1781 2 11 23 11 40
-1854 2 -21 48 -21 62
-1859 2 11 23 11 40
 1867 2 11 18 11 41
 1869 2 11 14 13 22
 1871 2 12 53 12 70

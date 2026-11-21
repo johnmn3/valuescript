@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-fwd-on?
 source src/vs/analyzer.vs
 span sha256:d8b065f680d45222f662c8c28311a3634cf38d6cb12d4a312bd818389c369251 40
-order 581
+order 584
 module fn fn.wasm sha256:4c5d0f88af587c02f6eb1ca69d5bd5404faef9317018dd1b190e762aad231cda 814 kind=1
 leaf fn 0 "vs.analyzer/f6-fwd-mode"
 leaf fn 1 "lookup-value"
@@ -16,4 +16,4 @@ leaf fn 8 "reset!"
 leaf fn 9 "greater-than"
 inline vs.analyzer/f6-fwd-read
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074

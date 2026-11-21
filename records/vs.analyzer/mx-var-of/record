@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-var-of
 source src/vs/analyzer.vs
 span sha256:b9ab716c3dc14c4944fd1f91330e09d711d6e819081727cfe5321a0a5e96f194 542
-order 1084
+order 1087
 module fn fn.wasm sha256:c6416cf64ad8962ecf3e408e5a2ce69038ad7664bd9b66cbb07d06b9cf2755a6 1349 kind=1
 leaf fn 0 "/"
 leaf fn 1 "subs"
@@ -13,4 +13,4 @@ leaf fn 5 "vs.core/prog-h-ns-known?"
 leaf fn 6 "vs.core/prog-h-ns-own"
 inline vs.analyzer/str-last-slash
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074

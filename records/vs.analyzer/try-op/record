@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/try-op
 source src/vs/analyzer.vs
 span sha256:822711aae0f7ab868ed0a9089cb7b62b6292ec41ffb7a8dbf1b211d907c13de1 208
-order 1048
+order 1051
 module fn fn.wasm sha256:8430f4750e584e60304c5d6af6de9825af0887630ace3451556d420b1245cba8 1306 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
@@ -11,4 +11,4 @@ leaf fn 3 "catch"
 leaf fn 4 "values-equal"
 leaf fn 5 "finally"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074

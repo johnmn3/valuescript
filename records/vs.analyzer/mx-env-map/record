@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-env-map
 source src/vs/analyzer.vs
 span sha256:d8be624fbf3234c2abfd7eda82350a4c2215b4da054ff63067af7f24067eac0f 1126
-order 1094
+order 1097
 module fn fn.wasm sha256:5a76e9f100d755b9de1dd004cb03b2e7b76696cd057341042c465ff7819dfafe 1292 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-local-names"
 leaf fn 1 "vs.analyzer-scope/sc-names-count"
@@ -18,4 +18,4 @@ leaf fn 10 "vs.reader-host/makeMap"
 inline vs.analyzer/kw-map-form
 inline vs.analyzer/reader-map
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074

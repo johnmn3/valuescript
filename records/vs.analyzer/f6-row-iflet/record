@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/f6-row-iflet
+source src/vs/analyzer.vs
+span sha256:7b0783a18ad167cccc703bc49af60d80bb3e1f9c5848deef3b583a5da445af5a 1533
+order 446
+module fn fn.wasm sha256:8b12991ca4ac15ffd71de8a6f09fa66817a29a033bce54044ec0aa1e76edfb3e 6517 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "clojure.core"
+leaf fn 3 "values-equal"
+leaf fn 4 "let"
+leaf fn 5 "let*"
+leaf fn 6 "if"
+leaf fn 7 "vs.analyzer/form-mentions?"
+leaf fn 8 "if-let"
+leaf fn 9 "vs.analyzer/reader-symbol"
+leaf fn 10 "vs.analyzer/accumulator-2"
+leaf fn 11 "vs.analyzer/make-vector"
+leaf fn 12 "vs.analyzer/accumulator-4"
+leaf fn 13 "vs.analyzer/make-list"
+inline vs.analyzer/f6-direct-is-sym?
+inline vs.analyzer/f6-row-core-head?
+inline vs.analyzer/f6-row-hn
+layout value
+minter 33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074

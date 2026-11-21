@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/try-refusal
 source src/vs/analyzer.vs
 span sha256:e9a74ad131af536b0a20f62bbca022c8240b150cfe2615c379270c49b4402ef5 1176
-order 1052
+order 1055
 module fn fn.wasm sha256:2e174776d3ce41236f703982328229b74862b5ad8ad892759f99604915cdc71c 5787 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
@@ -26,4 +26,4 @@ leaf fn 18 "Only catch or finally clause can follow catch in try expression"
 inline vs.analyzer/try-op
 inline vs.analyzer/try-show
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074

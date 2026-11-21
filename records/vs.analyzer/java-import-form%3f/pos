@@ -1,20 +1,21 @@
 == fn
 vs-pos 1 relative
 369 2 2 8 2 29
-420 2 -36 58 -36 110 vs.analyzer/vs-analyze-child
-506 2 -42 27 -42 98
+420 2 2 3 3 96 and
+506 2 2 36 2 59
 529 2 2 30 2 60
-584 2 -36 58 -36 110 vs.analyzer/vs-analyze-child
-586 2 -55 13 -55 52
-668 2 -6 9 -5 65 and
+584 2 2 3 3 96 and
+586 2 -6 9 -5 65 and
 670 2 2 64 2 89
 693 2 2 61 2 99
 705 2 -6 9 -5 65 and
+707 2 -64 58 -64 144 vs.analyzer/accumulator-3
 791 2 3 14 3 42 vs.analyzer/scope-local
 1063 2 3 8 3 43
-1118 2 -6 9 -5 65 and
+1118 2 -64 58 -64 144 vs.analyzer/accumulator-3
 1204 2 3 49 3 94
 1218 2 3 44 3 95
-1299 2 -6 9 -5 65 and
-1311 2 -36 58 -36 110 vs.analyzer/vs-analyze-child
+1299 2 -64 58 -64 144 vs.analyzer/accumulator-3
+1307 2 -6 9 -5 65 and
+1311 2 2 3 3 96 and
 1315 0 0 0 0 0

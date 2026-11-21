@@ -4,7 +4,7 @@ vs-pos 1 relative
 419 2 2 3 21 103
 421 2 3 16 3 33
 507 2 2 3 21 103
-509 2 -17 3 -3 11
+509 2 -46 19 -46 31 vs.analyzer/num-ns?
 521 2 2 3 21 103
 523 2 5 16 5 45
 535 2 2 3 21 103
@@ -25,6 +25,8 @@ vs-pos 1 relative
 1005 2 11 48 11 83 vs.analyzer/accumulator-2
 1032 2 10 46 12 104
 1033 2 12 65 12 82
+1044 2 -47 5 -46 52
+1049 2 12 65 12 82
 1068 2 12 48 12 103 vs.analyzer/accumulator-4
 1070 2 12 85 12 102
 1105 2 12 48 12 103 vs.analyzer/accumulator-4
@@ -65,7 +67,7 @@ vs-pos 1 relative
 1954 2 17 33 19 94
 1955 2 19 57 19 74
 1990 2 19 35 19 93 vs.analyzer/accumulator-3
-1992 2 -46 32 -46 45 vs.analyzer/num-name
+1992 2 -14 11 -11 62 and
 2027 2 19 35 19 93 vs.analyzer/accumulator-3
 2063 2 17 33 19 94
 2064 2 17 18 21 100 vs.analyzer/__vs-jsConcat

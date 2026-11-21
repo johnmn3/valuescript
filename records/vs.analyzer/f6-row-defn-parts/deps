@@ -10,6 +10,7 @@ js-string?
 not
 reader-symbol?
 vs.analyzer/accumulator-2
+vs.analyzer/f6-row-fn-parts
 vs.analyzer/f6-row-hn
 vs.analyzer/make-vector
 vs.macros/defn-core

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-macro-ref
 source src/vs/analyzer.vs
 span sha256:e47dc8a133fdbb46828e1c107ae258408b23016963194eb2e498bd3e46250340 427
-order 1088
+order 1091
 module fn fn.wasm sha256:d0bd0195ed739b00a77cef86768b1545e389f6dd5c1e55fc65fa70c4c1e227b3 2582 kind=1
 leaf fn 0 "vs.analyzer/mx-var-of"
 leaf fn 1 "vs.analyzer/mx-table"
@@ -31,4 +31,4 @@ inline vs.analyzer/mx-var-flag?
 inline vs.analyzer/str-last-slash
 inline vs.analyzer/vs-compile-error!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074

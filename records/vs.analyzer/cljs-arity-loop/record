@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-arity-loop
 source src/vs/analyzer.vs
 span sha256:40fd8c9ca6786097bb74692a8d3c62ecfb2a9f9cccbc12ce51a1cd7ceab00f09 2497
-order 1031
+order 1034
 module fn fn.wasm sha256:75da434307b7af38b33aa8075ba293a62ae377e673a465768036ae11255cc4d2 4468 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "form-count"
@@ -33,4 +33,4 @@ inline vs.analyzer/accumulator-3
 inline vs.analyzer/accumulator-count
 inline vs.analyzer/cljs-core-sym
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074

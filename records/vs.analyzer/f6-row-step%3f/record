@@ -1,22 +1,23 @@
 vs-record 1
 name vs.analyzer/f6-row-step?
 source src/vs/analyzer.vs
-span sha256:05b1b7a75767851a016bf11ca451d34a21352f5f095e27311a98dff91460a41a 2096
-order 467
-module fn fn.wasm sha256:c37a484e2ce8ed41fadd2226c80052e8bb28409c1523167ebed43cba7069629b 6677 kind=1
+span sha256:9780a97cbaa49f2898c5943f4b253a3736f10eabbf84abd41921d5f706a2edd5 2111
+order 470
+module fn fn.wasm sha256:6c7be73190eae5d67a23a2a30014e18d2e6aa0588d75a6cc2f76a37f6b5923fd 6711 kind=1
 leaf fn 0 "vs.analyzer/f6-row-defn-parts"
 leaf fn 1 "js-nth"
-leaf fn 2 "form-count"
-leaf fn 3 "values-equal"
-leaf fn 4 "if-let"
-leaf fn 5 "greater-than"
-leaf fn 6 "get"
-leaf fn 7 "vs.analyzer/f1-core-head?"
-leaf fn 8 "vs.analyzer/f6-row-assoc?"
-leaf fn 9 "vs.analyzer/f6-row-seed?"
+leaf fn 2 "vs.analyzer/f6-row-iflet"
+leaf fn 3 "form-count"
+leaf fn 4 "values-equal"
+leaf fn 5 "if-let"
+leaf fn 6 "greater-than"
+leaf fn 7 "get"
+leaf fn 8 "vs.analyzer/f1-core-head?"
+leaf fn 9 "vs.analyzer/f6-row-assoc?"
+leaf fn 10 "vs.analyzer/f6-row-seed?"
 inline vs.analyzer/f6-direct-is-sym?
 inline vs.analyzer/f6-row-call?
 inline vs.analyzer/f6-row-hn
 inline vs.analyzer/rd-distinct3?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220
+minter 33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-op-spec
 source src/vs/analyzer.vs
 span sha256:224081531a90681b8a4f008c9c53d4a5fc01076523dad5d13d3d6f7cdf4c55ae 1025
-order 1155
+order 1158
 module fn fn.wasm sha256:96434934788218bb64e328cbcd983b9c575f52004fd07989512044e5492e167f 3408 kind=1
 leaf fn 0 "vs.analyzer-scope/ns-qual-name"
 leaf fn 1 "vs.analyzer/ns-op-lib"
@@ -24,4 +24,4 @@ leaf fn 16 "java.lang.Exception"
 leaf fn 17 "vs.analyzer/make-list"
 inline vs.analyzer/ns-op-throw
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074

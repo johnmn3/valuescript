@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-literal-form
 source src/vs/analyzer.vs
 span sha256:651f0a2b4be0c2a9f9b8e1e0c0126f3a274852c269ba8c58e7b348ec13c83fa7 311
-order 1212
+order 1215
 module fn fn.wasm sha256:92e61e32f19166589e2259b437cda32b4df80457379256b1dcb0caf328f4fede 1738 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
@@ -19,4 +19,4 @@ inline vs.analyzer/accumulator-2
 inline vs.analyzer/lu-live-lit?
 inline vs.analyzer/mx-acc-onto
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074

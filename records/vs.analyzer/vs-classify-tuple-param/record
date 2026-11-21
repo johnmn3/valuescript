@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-classify-tuple-param
 source src/vs/analyzer.vs
 span sha256:8f051daef47a22de3c0fdf5b21aeb446b6e26fd4c7ed90388efeac7b192fd1e2 981
-order 642
+order 645
 module fn fn.wasm sha256:2ce83b7ad98765ae37e22b22879163d277be7ab26766896a529c6b96d710768c 2789 kind=1
 module clo-4a590bd8c7fe2aa3 clo-4a590bd8c7fe2aa3.wasm sha256:81119b8dc2ca931cb2f0baef02db4d08916ba0d2b8fb96f546523d824d557ecc 1047 kind=1 cid=clo-4a590bd8c7fe2aa3 capc=0 argc=1
 module clo-19c9837b6a4cd4db clo-19c9837b6a4cd4db.wasm sha256:e1683e424a417d9f6438bbecbf7c619ac2b327d4dc81e22bdb30b52235bfdb9c 351 kind=1 cid=clo-19c9837b6a4cd4db capc=0 argc=1
@@ -40,4 +40,4 @@ leaf clo-19c9837b6a4cd4db 0 "vs.analyzer/wit-name"
 inline vs.analyzer/vs-is-wit-primitive
 inline vs.analyzer/vs-prim-size
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074

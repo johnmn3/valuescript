@@ -1,7 +1,6 @@
 == fn
 vs-pos 1 relative
-376 2 -29 33 -29 107
-489 2 2 7 2 26 vs.analyzer/rd-def-head?
+376 2 2 7 2 26 vs.analyzer/rd-def-head?
 1668 2 2 3 15 9
 1670 2 3 9 3 27
 1757 2 3 5 14 71
@@ -18,7 +17,8 @@ vs-pos 1 relative
 3354 2 6 78 6 117 vs.analyzer/f6-direct-head?
 3779 2 -11 48 -11 141 vs.analyzer/rd-trace!
 3785 2 4 7 13 61
-3787 2 7 15 7 50
+3787 2 -29 15 -29 32
+3869 2 7 15 7 50
 3871 2 -9 17 -9 86
 3906 2 7 15 7 50
 3910 2 4 7 13 61

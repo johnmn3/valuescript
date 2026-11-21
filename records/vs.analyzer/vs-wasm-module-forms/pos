@@ -18,12 +18,12 @@ vs-pos 1 relative
 754 2 10 19 10 33
 763 2 -19 36 -19 56
 765 2 11 21 11 54
-774 2 -10 41 -10 55
-776 2 11 21 11 54
 854 2 11 17 13 47
 856 2 12 19 12 61
 871 2 11 17 13 47
 872 2 13 19 13 46 vs.analyzer/wm-export-names
+1231 2 -10 103 -10 119
+1236 2 13 19 13 46 vs.analyzer/wm-export-names
 1308 2 11 17 13 47
 1309 2 -19 36 -19 56
 1311 2 14 13 14 31
@@ -42,8 +42,8 @@ vs-pos 1 relative
 1551 2 20 84 20 116 vs.analyzer/wm-sig
 2605 2 20 74 20 119
 2609 2 20 84 20 116 vs.analyzer/wm-sig
-2722 2 -10 56 -10 72
-2737 2 20 84 20 116 vs.analyzer/wm-sig
+2778 2 -10 41 -10 55
+2781 2 20 84 20 116 vs.analyzer/wm-sig
 3663 2 20 74 20 119
 3676 2 20 84 20 116 vs.analyzer/wm-sig
 4730 2 20 74 20 119
@@ -51,8 +51,8 @@ vs-pos 1 relative
 4746 2 20 84 20 116 vs.analyzer/wm-sig
 5800 2 20 74 20 119
 5804 2 20 84 20 116 vs.analyzer/wm-sig
-5917 2 -10 56 -10 72
-5932 2 20 84 20 116 vs.analyzer/wm-sig
+5973 2 -10 41 -10 55
+5976 2 20 84 20 116 vs.analyzer/wm-sig
 6858 2 20 74 20 119
 6871 2 20 84 20 116 vs.analyzer/wm-sig
 7925 2 20 74 20 119
@@ -60,8 +60,8 @@ vs-pos 1 relative
 7941 2 20 84 20 116 vs.analyzer/wm-sig
 8995 2 20 74 20 119
 8999 2 20 84 20 116 vs.analyzer/wm-sig
-9112 2 -10 56 -10 72
-9127 2 20 84 20 116 vs.analyzer/wm-sig
+9168 2 -10 41 -10 55
+9171 2 20 84 20 116 vs.analyzer/wm-sig
 10053 2 20 74 20 119
 10066 2 20 84 20 116 vs.analyzer/wm-sig
 11120 2 20 74 20 119

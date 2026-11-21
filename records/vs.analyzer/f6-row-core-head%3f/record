@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/f6-row-core-head?
+source src/vs/analyzer.vs
+span sha256:9e5bc604b2f61da012e2912dd965039635b70ccc927bb08a470e3a826693e4b0 366
+order 444
+module fn fn.wasm sha256:39220c62afbdfef46be6528dd7e74662a11fac9480ce09fc3be327736c16e232 1257 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "clojure.core"
+leaf fn 3 "values-equal"
+layout value
+minter 33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074

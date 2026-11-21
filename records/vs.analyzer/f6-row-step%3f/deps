@@ -12,6 +12,7 @@ vs.analyzer/f6-row-assoc?
 vs.analyzer/f6-row-call?
 vs.analyzer/f6-row-defn-parts
 vs.analyzer/f6-row-hn
+vs.analyzer/f6-row-iflet
 vs.analyzer/f6-row-seed?
 vs.analyzer/rd-distinct3?
 vs.macros/defn-core

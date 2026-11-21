@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-supported?
 source src/vs/analyzer.vs
 span sha256:ef1cad952021b1dd2d53e0363777938ec1f269edcc424015893b1b1bbe484c09 583
-order 755
+order 758
 module fn fn.wasm sha256:dd2979858b6dbc775055ab9d49e73281d322adbe9fd230fa63e8290a1d0bf2d6 3581 kind=1
 leaf fn 0 "wasm-"
 leaf fn 1 "wasm-call"
@@ -30,4 +30,4 @@ leaf fn 22 "js-nth"
 leaf fn 23 "vs.analyzer/vs-foreign-supported?"
 inline vs.analyzer/vs-mem-op
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074
