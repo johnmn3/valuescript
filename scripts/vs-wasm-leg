@@ -4265,7 +4265,9 @@ self_test() {
   # bound to *command-line-args* — never the source path (the builder's protocol is a different invocation)
   printf '(println *command-line-args*)\n' > "$t/args.vs"
   got="$("$0" --cli run "$t/args.vs" one -x 2>/dev/null)"
-  [ "$got" = '("one" "-x")' ] \
+  # println prints a string without its quotes, as Clojure's does: (println '("one" "-x")) is (one -x) on JVM Clojure
+  # 1.12.0 (the expectation before 2026-11-21 was pr's spelling, and read FAIL on a correct println)
+  [ "$got" = '(one -x)' ] \
     && ok "trailing arguments reach the program as *command-line-args*" || no "trailing arguments: [$got]"
 
   # 6b. the clj grammar (THE CLJ GRAMMAR in the header): describe prints and boots nothing; spellings the
