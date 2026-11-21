@@ -280,6 +280,27 @@
     (set (keep (fn [[k v]] (when v k))
                (reduce (fn [m [_ meta nm]] (assoc m nm (boolean (and meta (re-find #":private true" meta))))) {} heads)))))
 (println "EMIT: cohost.core privates (kept out of every :refer)" (count core-private) (pr-str (sort core-private)))
+;; A NATIVE IS THE HOST'S OWN FN: a booted lib's native def is `(def <name> <host-lib>/<name>)` (cohost.boot
+;; intern-native!), so a module calling it through the lib's alias (`str/index-of`) calls a VALUE DEF — and VS calls a
+;; value def through its var, ~1,000x a direct call, and a fold row calling one leaves the fused path. MEASURED before
+;; (2026-11-20, CP11): (def vplus clojure.core/+) called 100,000 times 102,942 us, (+ s i) 92 us; vanilla_stream.vs
+;; with one `*` per row routed so: fold-ms 18,246 against 277. So each reference `<alias>/<native>` is written as the
+;; host lib's own name — the identical value.
+(def natives-of   ;; {booted lib ns {name host lib}}
+  (reduce (fn [m e] (if (= :native (:op e)) (assoc-in m [(ev-ns e) (name (:sym e))] (str (:lib e))) m)) {} ev))
+(defn native-spell [nsn body]
+  (reduce (fn [b spec]
+            (if (and (vector? spec) (some #{:as} spec))
+              (let [lib (str (first spec)) a (str (second (drop-while (fn [x] (not= :as x)) spec)))]
+                (reduce (fn [b [nm hl]]
+                          (-> b
+                              (clojure.string/replace (str "(" a "/" nm " ") (str "(" hl "/" nm " "))
+                              (clojure.string/replace (str "(" a "/" nm ")") (str "(" hl "/" nm ")"))
+                              (clojure.string/replace (str " " a "/" nm " ") (str " " hl "/" nm " "))
+                              (clojure.string/replace (str " " a "/" nm ")") (str " " hl "/" nm ")"))))
+                        b (get natives-of lib)))
+              b))
+          body (require-specs nsn)))
 (defn mod-text [nsn]
   (let [body (clojure.string/join "\n" (map wrap-src (get bodies nsn)))]
     (if (= nsn "cohost.core")
@@ -313,7 +334,7 @@
              (if (and (= nsn (last mod-order)) (contains? (set (map str core-defined)) "*command-line-args*"))
                "(clojure.core/alter-var-root (var cohost.core/*command-line-args*) (clojure.core/constantly (clojure.core/seq clojure.core/*command-line-args*)))\n"
                "")
-             (clojure.string/replace body #"cohost\.shim/((?:dot|is|cast)\$)" "cohost.core/$1"))))))
+             (clojure.string/replace (native-spell nsn body) #"cohost\.shim/((?:dot|is|cast)\$)" "cohost.core/$1"))))))
 (def emit-text (clojure.string/join "" (map mod-text mod-order)))
 (spit emit-out emit-text)
 (println "EMIT: written" (count emit-text) "bytes to" emit-out "· forms per module" (pr-str (into {} (map (fn [n] [n (count (get bodies n))]) mod-order))) "· dispatchers" (count dots))

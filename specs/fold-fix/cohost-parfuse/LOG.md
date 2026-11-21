@@ -1074,3 +1074,26 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
 - Lost time, named (rule 22): one ~11-min no-op landing (the records step was foreseeable from bake-cut's header).
 - boot18 also needed a rebuild: built on the session route it trapped at form90 at once (rc 134, 7:10 PM ET) — boot.sh
   build now defaults to the windowed route (4243793584). boot18 rebuilding windowed on CP11 + cohost 7cd7a8a (7:37 PM ET).
+
+### 8:02–9:05 PM ET — item 2 at 0 errors; item 4 runs end to end, correct, ~250x off the bar; the cause measured
+- **boot18** (windowed, CP11 builder 33b6de76, cohost 7cd7a8a): stock core.clj boots **{:ok 422 :replaced 61 :host 190
+  :skipped 137 :error 0}** — the 26 (add-doc-and-meta ×18, def-aset ×8) gone with the vocab fix + scan-macros! :macro.
+- **chain10 on boot18:** eval-str 2,950 ms; **EMIT failures 0** (35 on boot17: the same arity-8 cascade); EMITTED
+  /w/cp10/cohost_vanilla10.vs 243,627 B sha f3c2612869b95d35; 38 privates (*loaded-libs* among them); row path HOST
+  for every name but `*`. Warm compile through `vs mesh` 2,289 s, first v500k run fold-ms 8,446, hash 9259dd6c5f124c92.
+- **THE GRID** (cp6/mesh-run.sh, cold, N=3, CP11, wasmtime 45.0.1, load 1.0–1.9), every hash equal to cfast's:
+  v500k w1 best 9,760 / median 9,775 ms · w4 9,864 / 9,907 · m5 w1 91,725 / 92,299 · w4 91,827 / 93,061.
+  The bar (CP7's plain vanilla) is v500k 38 / 38 ms: ~250x. Workers change nothing.
+  (chain9 on the stock row path: 1,018,133 ms — the seam's host takes made it ~100x faster.)
+- **Why, measured:** vanilla_stream.vs under `vs run` on CP11: fold-ms 277; the same program with its one `(* 10 …)` a
+  row routed through `(def mul-impl clojure.core/*)`: **fold-ms 18,246**. A micro-benchmark (100,000 calls): `(+ s i)`
+  92 us, through a defn 66 us, through `(def vplus clojure.core/+)` **102,942 us** — a call through a value def is
+  ~1 us, ~1,000x a direct call, and in a fold row it leaves the fused path (~36 us a row). The emitted program's row
+  path reaches two such calls: stock `*` (cohost's vs_core_fns table lacked "*", so resolve-core answered nil and stock
+  `*` booted) and `str/index-of` ×2 (cohost.string's native `(def index-of clojure.string/index-of)`).
+- **Fixes:** cohost hosts/vs_core_fns.vs gains "*" (uncommitted at this entry: the commit was refused; the worktree
+  carries the diff); emit-cp.repl `native-spell` writes a module's `<alias>/<native>` reference as the host lib's own
+  name. boot19 building (9:00 PM ET).
+- **OPEN, VS (measured, not fixed here):** a call through a value def whose init is a core fn (`(def f clojure.core/+)`)
+  costs ~1,000x a direct call and de-fuses a fold row. Clojure semantics allow a compile-time alias only where the var
+  cannot change (not ^:dynamic / ^:redef, not redefined) — an analyzer change, its own unit.
