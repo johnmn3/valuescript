@@ -1299,3 +1299,26 @@ a789ccf271096893 (d927c93e35).
   regression), then TATWD's U3 + cursor protocol (docs/transducers-from-the-ground-up.md §5.2, §7) so the generic
   path allocates nothing per element — operator, 2026-11-22: allocate nothing and reclaim nothing between io, disk and
   atoms; only the task's scope dependencies on the execution path.
+
+### Nov 21, 9:25–10:30 PM ET — the generic-path "regression", measured like for like: two corrections, both downward
+Program: specs/fold-fix/probes/vanilla_main.vs (main's per-line vanilla, the 2026-11-14 ladder's program), v500k,
+chunk 20,000 (25 chunks), VS_MESH_FOLD=0, VS_F6=0 (row fold off; older trees ignore it); each commit's own tree,
+launcher and pair (git worktree, /home/user/w/bis/one.sh); fold-ms from the program's phase line.
+| commit (builder) | 1 worker | 4 workers |
+|---|---|---|
+| seed 040cea4ba5 (d96a5aa5, 11-14 7:47 PM) | 39,663–40,436 | 19,766–19,796 |
+| a5889e8d08 (981a7da1, 11-16) | 38,676–39,965 | 20,232–20,294 |
+| R12 bd15e5ff37 (ee83717d, 11-20, the first committed pair carrying the race lineage) | 5,140–5,513 | 2,402–2,847 |
+| HEAD CP14 6b3cda03e7 (9d4bc660) | 5,071–5,986 | 2,476–2,899 |
+- R12 against HEAD, interleaved (5 rounds at 1 worker, 3 at 4): 1 worker R12 5,140–5,513 / HEAD 5,263–5,986; 4 workers
+  R12 2,694–2,847 / HEAD 2,490–2,554 — mixed, inside the box's spread: no regression R12 -> HEAD.
+- Pair 6 (fff078ba, 11-14, never committed; STATUS.md ladder on the lane's box of the same class): 4,228–4,481 /
+  2,004–2,331. Pair 6 -> R12 is at most ~20–30 % and crosses boxes; the race lineage's pairs 7–R11 were never committed,
+  so it cannot be bisected over committed pairs here.
+- CORRECTION 1 (direction: overstated): I reported the generic path as ~3× slower than pair 6 (13.9 s / 5.5 s). Those
+  were plC's numbers: a try/catch around the site, tally-cell reads, 10 chunks of 50,000. Like for like it is ~1.2–1.3×.
+- CORRECTION 2 (direction: overstated): a refused row fold (`(+ (nth s 3) 1)`, default switches) is NOT slower than the
+  generic path: 5,545–6,281 / 3,009–3,047 against VS_F6=0's 5,839–6,077 / 2,747–3,228.
+- What stands: the generic path is ~150× the row fold (33–37 ms / 19–21 ms on the same program and box) — TATWD's gap.
+- One HEAD 1-worker run in the interleaved A/B printed no fold-ms (its output was discarded by the A/B script);
+  6 repeats clean; a 30 + 30 soak is running with every failure's output kept.
