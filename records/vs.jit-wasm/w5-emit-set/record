@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-set
 source src/vs/jit_wasm.vs
 span sha256:a7e8a111405bdc785de610c73ce93956a7b311e7a2d04a1b5abf42cdde10f4fc 2359
-order 539
+order 545
 module fn fn.wasm sha256:6ec792fc03cc8becb09cb308e3ab33d12fa6e0426b85e340d81e49aba78e3bf3 1908 kind=1
 leaf fn 0 "vs.jit-wasm/host-call-abi"
 leaf fn 1 "vs.jit-wasm/coll-base"
@@ -25,4 +25,4 @@ inline vs.jit-wasm/set-item
 inline vs.jit-wasm/uni-set-off
 inline vs.jit-wasm/w5-coll-root-mt
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

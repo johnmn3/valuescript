@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-predcall?
 source src/vs/jit_wasm.vs
 span sha256:5d62e85fb242de853b2ad4d626484cffb7c7e1f8a44d7318d68d9f9a2ea10b8f 1830
-order 1120
+order 1127
 module fn fn.wasm sha256:2dbe2cfb8f0d1277d2de9b8dd83e6770e48f2fdd4e6d8a15307f125dbc8c2922 7400 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -29,4 +29,4 @@ inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9-el?
 inline vs.jit-wasm/w9-sole-param-slot
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

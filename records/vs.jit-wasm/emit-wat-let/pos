@@ -1,12 +1,6 @@
 == fn
 vs-pos 1 relative
 327 2 2 3 2 45
-331 2 -15 14 -15 35 vs.jit-wasm/w5-env-empty
-368 2 -33 5 -21 26
-402 2 -32 7 -21 25 when
-407 2 -33 5 -21 26
-450 2 -15 14 -15 35 vs.jit-wasm/w5-env-empty
-671 2 -51 43 -51 66 vs.jit-wasm/w5-typekey-call?
-683 2 -15 14 -15 35 vs.jit-wasm/w5-env-empty
+331 2 2 30 2 44 vs.jit-wasm/w5-env-empty
 818 2 2 3 2 45
 825 0 0 0 0 0

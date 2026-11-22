@@ -2,8 +2,9 @@ vs-record 1
 name vs.jit-wasm/w5-emit-bit-operand
 source src/vs/jit_wasm.vs
 span sha256:3139c4eff106cb53094b77b282beaa4c38f46fa6d16e9bd54541156e8c4751ee 334
-order 602
-module fn fn.wasm sha256:348ad0f3afe51d957a07978a887dd7ae3e694e54ca2aa2515721bf2bfa2da1d4 1629 kind=1
+order 608
+module fn fn.wasm sha256:cb331c7c011daf21e153829b7d89ba7c07fa8475a64e57a1bcc9f24f59bf3d37 1629 kind=1 fname=%01hbvs.jit-wasm%2fw5-emit-bit-operand%23262802368
+module value value.wasm sha256:6991c466836bcc6e41d553ba3c46eab4331ea1a39cfa3946d8bdf94ff613652d 394 kind=2
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/w5-emit-rung"
@@ -13,8 +14,10 @@ leaf fn 5 "vs.jit-wasm/uni-flag"
 leaf fn 6 "vs.jit-wasm/w6-mt-host"
 leaf fn 7 "vs.jit-wasm/w5-uni-unbox-int"
 leaf fn 8 "\x02:ok"
+leaf value 0 "\x01hbvs.jit-wasm/w5-emit-bit-operand#262802368"
+leaf value 1 "make-fn-value"
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-emit-f64-toint32
 inline vs.jit-wasm/w5-uni-unbox-bits
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

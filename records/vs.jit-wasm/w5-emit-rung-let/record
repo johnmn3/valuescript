@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-let
 source src/vs/jit_wasm.vs
 span sha256:451361b588967fa673b78a3c187ba70c006b49f94a3e2a9c190ff822f93f2f23 457
-order 507
+order 513
 module fn fn.wasm sha256:6168bbfe286beacedcaa1f2e7582ffeff3d7da58e6236c27052ef4e9da031af0 1369 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -24,4 +24,4 @@ inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-binding-mt
 inline vs.jit-wasm/w5-emit-as
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

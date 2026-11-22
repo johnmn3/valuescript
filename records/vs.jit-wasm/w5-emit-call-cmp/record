@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-call-cmp
 source src/vs/jit_wasm.vs
 span sha256:98b9a964c450376fb76ea05ee514bb29f4d75182b2db9104ac5066c5cb07fac1 7993
-order 608
+order 615
 module fn fn.wasm sha256:9333f79c45ad46cd7510bbc5b849bd5eb26eb28875457d6a0cabdf1c2a877b2b 8746 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -59,4 +59,4 @@ inline vs.jit-wasm/w5-compare?
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-emit-compare
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

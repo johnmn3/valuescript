@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-module-for
 source src/vs/jit_wasm.vs
 span sha256:509adbd2bd0c6097bd3a14725e0a5e87b6998258bf3dc5d62254b5ac9dd0e026 457
-order 364
+order 367
 module fn fn.wasm sha256:48fcbbb715e9b7430d02f86f1cb2220f68009247ddd554947357bea3c8e7f027 1541 kind=1
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
@@ -25,4 +25,4 @@ leaf fn 17 "\x02:emitted"
 inline vs.jit-wasm/w5-code-begin
 inline vs.jit-wasm/w5-form-result-byte
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

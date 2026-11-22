@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-why-veto-kids
 source src/vs/jit_wasm.vs
 span sha256:908672ab72fa83c80686a7c122f02abfc2294b30d0dcd43791c0e9a108d86057 603
-order 342
+order 345
 module fn fn.wasm sha256:8eb36bf7f4a893f924c51effc328f952b1852ef640e5eb38b28ed0b9cb4958b4 1888 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
 leaf fn 1 "vs.jit-wasm/w7i-node-ref"
@@ -14,4 +14,4 @@ leaf fn 6 "vs.jit-wasm/ir-count"
 leaf fn 7 "identity"
 inline vs.jit-wasm/w5-why-veto-seq
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

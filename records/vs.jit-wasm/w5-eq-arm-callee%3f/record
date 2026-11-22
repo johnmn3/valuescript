@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-eq-arm-callee?
 source src/vs/jit_wasm.vs
 span sha256:2fe0d6b17fec6951dd2df803c6b861aa8832c70de49346a56aebff947f979f1b 190
-order 269
+order 270
 module fn fn.wasm sha256:424fdfc5de5051c7020845dd7b9f85aca7f5c26feef31f2d306b6f653662a2e2 980 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -16,4 +16,4 @@ leaf fn 8 "strict-equal?"
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

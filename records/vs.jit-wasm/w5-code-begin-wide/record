@@ -2,11 +2,11 @@ vs-record 1
 name vs.jit-wasm/w5-code-begin-wide
 source src/vs/jit_wasm.vs
 span sha256:a419e2e9aecbe6ecf8e31709ee2494cfa567a424d42c30f5e07c420be263f2b5 689
-order 362
+order 365
 module fn fn.wasm sha256:ca106361acd2c8be4628d86adb5de44ac09c77d11ff2626857e73439919d237f 577 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 1 "vs.jit-wasm/wasm-buffer-length"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-uleb5-ph"
 leaf fn 3 "vs.jit-wasm/w5-emit-local-decls"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

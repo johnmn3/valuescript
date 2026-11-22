@@ -1,0 +1,29 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-rung-bit-door
+source src/vs/jit_wasm.vs
+span sha256:266839e4ac36794458a9f2caab97efa3b8b5d3179154150c67dc8fc970a6810d 688
+order 495
+module fn fn.wasm sha256:246ca2dfb088f8620ce4aee3fa7710d9367ff977cf8f15975f384b2fa8e74458 1464 kind=1
+leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "vs.core/num-bnot"
+leaf fn 2 "vs.jit-wasm/wasm-intern-str"
+leaf fn 3 "vs.jit-wasm/emit-gap"
+leaf fn 4 "vs.jit-wasm/w6-mt-host"
+leaf fn 5 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 6 "vs.jit.wasm-builder/local-set"
+leaf fn 7 "vs.jit-wasm/w5-emit-guard-test-one"
+leaf fn 8 "vs.jit.wasm-builder/if-result"
+leaf fn 9 "vs.jit-wasm/w5-emit-unbox-q"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 11 "vs.jit.wasm-builder/local-get"
+leaf fn 12 "vs.jit-wasm/wu-fi-d1"
+leaf fn 13 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 14 "vs.jit-wasm/w5-emit-lng-of"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
+inline vs.jit-wasm/w5-i64-const
+inline vs.jit-wasm/w5-mmap-scratch
+inline vs.jit-wasm/w5-op
+layout value
+minter 59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

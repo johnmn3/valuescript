@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/code-end-wide
 source src/vs/jit_wasm.vs
 span sha256:cbc0464a2698e1b0648560ec04f60fabc58defddd2468393429abb8d0e1ed911 552
-order 363
+order 366
 module fn fn.wasm sha256:9612f582ef99c716f9b406aa33317fd8f9899b141ef0de7544168d16b6c960e8 4200 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 1 "vs.jit-wasm/wasm-buffer-length"
@@ -16,4 +16,4 @@ leaf fn 8 "vs.jit.wasm-builder/patch-uleb5"
 leaf fn 9 "\x02:ok"
 inline vs.jit-wasm/-vnth
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

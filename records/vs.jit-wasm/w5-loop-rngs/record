@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-loop-rngs
 source src/vs/jit_wasm.vs
 span sha256:4c1efbb340814b659f0428f6190ce7579279f8535b8e406df516a27c195c2bfa 1712
-order 452
+order 455
 module fn fn.wasm sha256:d1b916355c0d73f6dd5ac36aebb5cab27a5abe4df275516555a867555e496e65 5587 kind=1
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
@@ -40,4 +40,4 @@ inline vs.jit-wasm/w5-f3r?
 inline vs.jit-wasm/w5-rng-subset?
 inline vs.jit-wasm/w5-rngs-fill
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

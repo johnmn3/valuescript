@@ -8,9 +8,9 @@ vs-pos 1 relative
 541 2 4 77 4 89
 575 2 4 24 4 97
 626 2 4 12 5 73 vs.wasm.backend/call-fi
-628 2 5 46 5 66
-664 2 5 27 5 71 vs.wasm.backend/d-host-operand
-683 2 5 13 5 72
-690 2 4 12 5 73 vs.wasm.backend/call-fi
-712 2 4 3 5 84
-731 0 0 0 0 0
+628 2 5 46 5 66 vs.jit-wasm/call-arg
+685 2 5 27 5 71 vs.wasm.backend/d-host-operand
+704 2 5 13 5 72
+711 2 4 12 5 73 vs.wasm.backend/call-fi
+733 2 4 3 5 84
+752 0 0 0 0 0

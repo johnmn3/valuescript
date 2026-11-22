@@ -2,9 +2,9 @@ vs-record 1
 name vs.wasm.backend/d-emit-mkclo
 source src/vs/wasm/backend.vs
 span sha256:bbd737737c8dbda424243be42074bec94827936ab13d33406657dadcd9d8753b 4098
-order 147
-module fn fn.wasm sha256:45d25504c0bc36cc27347de4f108ed0ff018e7f11effc49007d1a045a6f752f8 2652 kind=1
-module clo-52949ab13bced101 clo-52949ab13bced101.wasm sha256:9f1eecc1fd0b6a61ae3af508a3d46a9838da5c3f1f37127a6b99b8ff0a4cdcf7 1911 kind=1 cid=clo-52949ab13bced101 capc=4 argc=1
+order 149
+module fn fn.wasm sha256:6156001b7fb712b4f72fb795fc2690e45e2568bf8eb4ed4271b3213ce9961ede 2652 kind=1
+module clo-88e779cb131f595d clo-88e779cb131f595d.wasm sha256:2e9438fe6dcbd8aafafce590ebcda9cffdef3e9abf4b987154a6d4955bdb9375 1911 kind=1 cid=clo-88e779cb131f595d capc=4 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "identity"
 leaf fn 2 "vs.jit-wasm/closed-count"
@@ -27,7 +27,7 @@ leaf fn 18 "vs.jit-wasm/emit-gap"
 leaf fn 19 "\x02:dsl-gap"
 leaf fn 20 "vs.core/rt-kvmap-own"
 leaf fn 21 "throw-error"
-leaf fn 22 "clo-52949ab13bced101"
+leaf fn 22 "clo-88e779cb131f595d"
 leaf fn 23 "vs.compiler-utils/form-range"
 leaf fn 24 "vs.jit-wasm/w5-getvar-fi"
 leaf fn 25 "greater-or-equal"
@@ -49,36 +49,36 @@ leaf fn 40 "vs.jit-wasm/mkclo-fi"
 leaf fn 41 "vs.compiler-utils/form-concat"
 leaf fn 42 "vs.wasm.backend/host-type"
 leaf fn 43 "vs.compiler-utils/pair"
-leaf clo-52949ab13bced101 0 "vs.jit-wasm/closed-at"
-leaf clo-52949ab13bced101 1 "vs.jit-wasm/uni-self-name-off"
-leaf clo-52949ab13bced101 2 "vs.jit-wasm/uni-self-slot"
-leaf clo-52949ab13bced101 3 "greater-or-equal"
-leaf clo-52949ab13bced101 4 "values-equal"
-leaf clo-52949ab13bced101 5 "vs.wasm.backend/gap-mode"
-leaf clo-52949ab13bced101 6 "lookup-value"
-leaf clo-52949ab13bced101 7 "deref"
-leaf clo-52949ab13bced101 8 "vs.wasm.backend/gap-why-mode"
-leaf clo-52949ab13bced101 9 "VS_UNI_FRAME"
-leaf clo-52949ab13bced101 10 "System/getenv"
-leaf clo-52949ab13bced101 11 "why"
-leaf clo-52949ab13bced101 12 "reset!"
-leaf clo-52949ab13bced101 13 "UNI-GAP"
-leaf clo-52949ab13bced101 14 "w5-emit-mkclo: an unresolvable self capture (the current frame gaps)"
-leaf clo-52949ab13bced101 15 "println"
-leaf clo-52949ab13bced101 16 "vs.jit-wasm/emit-gap"
-leaf clo-52949ab13bced101 17 "\x02:dsl-gap"
-leaf clo-52949ab13bced101 18 "vs.core/rt-kvmap-own"
-leaf clo-52949ab13bced101 19 "throw-error"
-leaf clo-52949ab13bced101 20 "vs.jit-wasm/w5-env-get"
-leaf clo-52949ab13bced101 21 "vs.jit-wasm/windex"
-leaf clo-52949ab13bced101 22 "l"
-leaf clo-52949ab13bced101 23 "str"
-leaf clo-52949ab13bced101 24 "vs.reader-host/sym"
-leaf clo-52949ab13bced101 25 "vs.jit-wasm/w5-rung-type?"
-leaf clo-52949ab13bced101 26 "vs.wasm.backend/d-box-local"
+leaf clo-88e779cb131f595d 0 "vs.jit-wasm/closed-at"
+leaf clo-88e779cb131f595d 1 "vs.jit-wasm/uni-self-name-off"
+leaf clo-88e779cb131f595d 2 "vs.jit-wasm/uni-self-slot"
+leaf clo-88e779cb131f595d 3 "greater-or-equal"
+leaf clo-88e779cb131f595d 4 "values-equal"
+leaf clo-88e779cb131f595d 5 "vs.wasm.backend/gap-mode"
+leaf clo-88e779cb131f595d 6 "lookup-value"
+leaf clo-88e779cb131f595d 7 "deref"
+leaf clo-88e779cb131f595d 8 "vs.wasm.backend/gap-why-mode"
+leaf clo-88e779cb131f595d 9 "VS_UNI_FRAME"
+leaf clo-88e779cb131f595d 10 "System/getenv"
+leaf clo-88e779cb131f595d 11 "why"
+leaf clo-88e779cb131f595d 12 "reset!"
+leaf clo-88e779cb131f595d 13 "UNI-GAP"
+leaf clo-88e779cb131f595d 14 "w5-emit-mkclo: an unresolvable self capture (the current frame gaps)"
+leaf clo-88e779cb131f595d 15 "println"
+leaf clo-88e779cb131f595d 16 "vs.jit-wasm/emit-gap"
+leaf clo-88e779cb131f595d 17 "\x02:dsl-gap"
+leaf clo-88e779cb131f595d 18 "vs.core/rt-kvmap-own"
+leaf clo-88e779cb131f595d 19 "throw-error"
+leaf clo-88e779cb131f595d 20 "vs.jit-wasm/w5-env-get"
+leaf clo-88e779cb131f595d 21 "vs.jit-wasm/windex"
+leaf clo-88e779cb131f595d 22 "l"
+leaf clo-88e779cb131f595d 23 "str"
+leaf clo-88e779cb131f595d 24 "vs.reader-host/sym"
+leaf clo-88e779cb131f595d 25 "vs.jit-wasm/w5-rung-type?"
+leaf clo-88e779cb131f595d 26 "vs.wasm.backend/d-box-local"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

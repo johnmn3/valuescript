@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rung-num-op?
 source src/vs/jit_wasm.vs
 span sha256:9e6f040c59c05f2d6b197583587c2ebc21b7f8b3fa669304b226899ea0529a28 98
-order 336
+order 339
 module fn fn.wasm sha256:854dea1fb257f89d91a12ae15a278a34d79d1d11be091705d9d38c394e848791 927 kind=1
 leaf fn 0 "greater-than"
 leaf fn 1 "less-than"
@@ -10,4 +10,4 @@ leaf fn 2 "greater-or-equal"
 leaf fn 3 "less-or-equal"
 leaf fn 4 "values-equal"
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

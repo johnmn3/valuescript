@@ -2,8 +2,11 @@ vs-record 1
 name vs.wasm.backend/d-objmodel-emit-int-off
 source src/vs/wasm/backend.vs
 span sha256:20d0e08e883540e15dad0179796f17b637fa59b98864b333c0691715606d3a85 151
-order 255
-module fn fn.wasm sha256:badbb8b853829be48718f44909517ded17ddf4de0fdd735d3159006a3d38efd5 403 kind=1
-leaf fn 0 "vs.wasm.backend/d-w6k-emit-int-off"
+order 257
+module fn fn.wasm sha256:0cdc9d82fbbf57cfcca88c74f453af93c62e8ab8654c5312fb32dad0dad309f6 446 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.wasm.backend/d-w6k-emit-int-off"
+inline vs.jit-wasm/call-arg
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

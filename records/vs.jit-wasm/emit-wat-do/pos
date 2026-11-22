@@ -1,23 +1,20 @@
 == fn
 vs-pos 1 relative
-327 2 -53 32 -51 63 vs.jit-wasm/w5-nummark-env
-331 2 -31 5 -19 26
-345 2 -12 7 -12 85 when
-450 2 -13 14 -13 35 vs.jit-wasm/w5-cx-depth
-454 2 -12 13 -12 22
-456 2 -12 23 -12 84
-463 2 -12 13 -12 22
-464 2 -9 7 -8 113
-465 2 -18 14 -18 24
-470 2 -4 7 -4 85
-475 2 -18 14 -18 24
-518 2 -12 7 -12 85 when
-581 2 -77 65 -77 72
-586 2 -12 7 -12 85 when
-604 2 2 29 2 43 vs.jit-wasm/w5-env-empty
-631 2 -8 102 -8 109
-733 2 2 29 2 43 vs.jit-wasm/w5-env-empty
-754 2 -35 3 -2 12
+327 2 2 3 2 44
+331 2 2 29 2 43 vs.jit-wasm/w5-env-empty
+402 2 -68 31 -68 52 vs.jit-wasm/ir-bind-slot
+407 2 2 29 2 43 vs.jit-wasm/w5-env-empty
+606 2 -13 14 -13 35 vs.jit-wasm/w5-cx-depth
+618 2 2 29 2 43 vs.jit-wasm/w5-env-empty
+631 2 -13 5 -12 86
+699 2 2 29 2 43 vs.jit-wasm/w5-env-empty
+704 2 -4 62 -4 84
+708 2 -12 23 -12 84
+725 2 -4 62 -4 84
+727 2 2 29 2 43 vs.jit-wasm/w5-env-empty
+754 2 -12 54 -12 73 vs.jit-wasm/w5-sc-base
 766 2 2 29 2 43 vs.jit-wasm/w5-env-empty
-818 2 -53 32 -51 63 vs.jit-wasm/w5-nummark-env
+774 2 -8 38 -8 111 when
+786 2 2 29 2 43 vs.jit-wasm/w5-env-empty
+818 2 2 3 2 44
 825 0 0 0 0 0

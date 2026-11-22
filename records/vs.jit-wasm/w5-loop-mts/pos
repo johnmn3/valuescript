@@ -4,14 +4,8 @@ vs-pos 1 relative
 586 2 2 3 14 98
 588 2 3 12 7 31
 597 2 3 35 3 44 vs.jit-wasm/-vempty
-716 2 -76 23 -76 76 or
-784 2 3 35 3 44 vs.jit-wasm/-vempty
-833 2 -92 12 -92 55 or
-845 2 3 35 3 44 vs.jit-wasm/-vempty
 1084 2 3 12 7 31
 1114 2 4 18 4 26
-1116 2 -76 60 -76 75
-1119 2 4 18 4 26
 1120 2 4 14 7 30
 1122 2 5 37 5 55 vs.jit-wasm/bind-init
 1188 2 5 25 5 58
@@ -21,12 +15,6 @@ vs-pos 1 relative
 1213 2 6 47 6 68 vs.jit-wasm/ir-bind-slot
 1287 2 6 33 6 72
 1296 2 6 73 6 90 vs.jit-wasm/-vconj
-1363 2 -92 16 -92 33 vs.jit-wasm/w5-uni-env?
-1365 2 6 73 6 90 vs.jit-wasm/-vconj
-1737 2 -97 52 -97 80
-1749 2 6 73 6 90 vs.jit-wasm/-vconj
-1918 2 -76 44 -76 59
-1984 2 6 73 6 90 vs.jit-wasm/-vconj
 2235 2 5 16 6 92
 2268 2 4 14 7 30
 2269 2 7 16 7 29
@@ -36,8 +24,6 @@ vs-pos 1 relative
 2292 2 8 15 8 26 vs.jit-wasm/-vnth
 3150 2 2 3 14 98
 3152 2 9 15 9 26 vs.jit-wasm/-vnth
-3623 2 -97 27 -97 51
-3628 2 9 15 9 26 vs.jit-wasm/-vnth
 4010 2 2 3 14 98
 4012 2 10 5 14 97
 4017 2 11 16 11 113

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-pow2
 source src/vs/jit_wasm.vs
 span sha256:98a077b6bf4aee45d6d50816c6bd94774a45e1719445deaf90e16c6e93275477 146
-order 395
+order 398
 module fn fn.wasm sha256:64a2219336fe15a18bfdfeac7e2eaf859e8e9e5782600cb569e3bc87dedb3e5d 685 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-sleb"
@@ -10,4 +10,4 @@ inline vs.jit-wasm/w5-guard-bit
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-op
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

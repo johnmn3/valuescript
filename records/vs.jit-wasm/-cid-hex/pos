@@ -5,9 +5,19 @@ vs-pos 1 relative
 404 2 2 15 2 48 vs.jit-wasm/-cid-hex4
 478 2 2 60 2 81
 550 2 0 29 0 43 vs.jit-wasm/-cid-hex4
+569 2 -126 67 -126 84
+586 2 0 29 0 43 vs.jit-wasm/-cid-hex4
+603 2 -126 67 -126 84
+608 2 0 29 0 43 vs.jit-wasm/-cid-hex4
 624 2 3 19 3 40
-696 2 3 8 3 41 vs.jit-wasm/-cid-hex4
+696 2 -139 5 -139 22 vs.jit-wasm/-cid-hex4
+715 2 -133 51 -133 66
+723 2 -139 5 -139 22 vs.jit-wasm/-cid-hex4
+749 2 -139 5 -139 22
+763 2 -139 5 -139 22 vs.jit-wasm/-cid-hex4
 770 2 3 53 3 74
-842 2 3 42 3 75 vs.jit-wasm/-cid-hex4
+842 2 -131 29 -131 48
+861 2 -126 23 -126 115 cond
+869 2 -131 29 -131 48
 916 2 2 3 3 76
 923 0 0 0 0 0

@@ -2,9 +2,9 @@ vs-record 1
 name vs.jit-wasm/mb-set-slot-fn
 source src/vs/jit_wasm.vs
 span sha256:cc35c462c6a6217aee413a22c1afc63bf8a68221c45302be81e8975d836ded7f 137
-order 1042
+order 1049
 module fn fn.wasm sha256:7c1264115af08cbac3d3f143c2ad40506c598bb3ec26f9435c64aae66fb1dfbd 573 kind=1
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-map-put"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-map
 source src/vs/jit_wasm.vs
 span sha256:521126306c571b4aa4e819af6341d2ee7cf43ec1cdba8c82b64d9b38e8046225 2868
-order 538
+order 544
 module fn fn.wasm sha256:ae85d4716a5c3f07acea1019ae68fb1c44c54123e542ddad8a944c2a2a592648 3121 kind=1
 leaf fn 0 "vs.jit-wasm/host-call-abi"
 leaf fn 1 "vs.jit-wasm/coll-base"
@@ -29,4 +29,4 @@ inline vs.jit-wasm/uni-zipmap-off
 inline vs.jit-wasm/w2-str-lit?
 inline vs.jit-wasm/w5-coll-root-mt
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

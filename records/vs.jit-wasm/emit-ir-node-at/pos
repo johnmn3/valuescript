@@ -8,7 +8,7 @@ vs-pos 1 relative
 967 2 3 11 30 30 cond
 968 2 5 13 5 30
 1070 2 3 11 30 30 cond
-1072 2 5 31 5 56 vs.jit-wasm/emit-wat-if
+1072 2 -55 43 -55 63 vs.jit-wasm/emit-wat-if
 1180 2 3 11 30 30 cond
 1181 2 6 13 6 30
 1280 2 3 11 30 30 cond
@@ -20,7 +20,7 @@ vs-pos 1 relative
 1623 2 3 11 30 30 cond
 1624 2 8 13 8 30
 1723 2 3 11 30 30 cond
-1725 2 8 31 8 59 vs.jit-wasm/emit-wat-local
+1725 2 -54 46 -54 55 vs.jit-wasm/emit-wat-local
 1875 2 3 11 30 30 cond
 1876 2 9 13 9 30
 1975 2 3 11 30 30 cond
@@ -28,7 +28,7 @@ vs-pos 1 relative
 1984 2 3 11 30 30 cond
 1985 2 10 13 10 30
 2087 2 3 11 30 30 cond
-2089 2 10 31 10 59 vs.jit-wasm/emit-wat-quote
+2089 2 -43 46 -43 55 vs.jit-wasm/emit-wat-quote
 2096 2 3 11 30 30 cond
 2097 2 11 13 11 30
 2199 2 3 11 30 30 cond
@@ -94,7 +94,7 @@ vs-pos 1 relative
 6339 2 3 11 30 30 cond
 6341 2 26 31 26 57 vs.jit-wasm/emit-wat-new
 6348 2 3 11 30 30 cond
-6349 2 27 13 27 30
+6349 2 -42 46 -42 67 vs.jit-wasm/-ir-slab-type-key
 6448 2 3 11 30 30 cond
 6450 2 27 31 27 61 vs.jit-wasm/emit-wat-interop
 6457 2 3 11 30 30 cond

@@ -1,32 +1,35 @@
 == fn
 vs-pos 1 relative
-341 2 0 3 0 70 vs.jit-wasm/ir-interop-kind
+341 2 -27 7 -15 22 vs.jit-wasm/ir-interop-kind
 355 2 2 7 2 35
 446 2 2 3 13 11
-448 2 -33 106 -33 113
-537 2 3 16 3 35 vs.jit-wasm/interop-argc
-715 2 -61 9 -61 20
+448 2 -35 43 -35 50 vs.jit-wasm/interop-argc
+561 2 -417 75 -417 92 vs.jit-wasm/w5-sc-depth
+669 2 -391 32 -391 49
+674 2 -417 75 -417 92 vs.jit-wasm/w5-sc-depth
+698 2 -35 43 -35 50 vs.jit-wasm/interop-argc
+715 2 -36 3 -15 24
 717 2 3 51 3 73
 731 2 3 39 3 74
-738 2 -61 9 -61 20
-740 2 -23 11 -21 29 when
+738 2 -36 3 -15 24
+740 2 -76 3 -58 34
+780 2 -422 46 -422 53
+792 2 -76 3 -58 34
 877 2 4 7 12 18
-884 2 6 16 6 34
-893 2 6 13 6 42
+884 2 -31 37 -31 55 vs.jit-wasm/wext-d-funcidx
+893 2 -26 9 -26 63 vs.jit-wasm/w6-emit-host-operand
 985 2 6 9 12 17
 987 2 7 15 7 26
 1021 2 7 11 11 19
 1023 2 8 17 8 28
 1057 2 8 13 10 21
 1059 2 9 34 9 54 vs.jit-wasm/interop-arg
-1165 2 -20 44 -17 91 cond
-1169 2 9 34 9 54 vs.jit-wasm/interop-arg
-1292 2 -20 44 -17 91 cond
-1296 2 9 34 9 54 vs.jit-wasm/interop-arg
-1310 2 -21 20 -21 27 vs.jit-wasm/w6-call-pure?
+1310 2 -35 37 -32 52 vs.jit-wasm/w6-call-pure?
 1570 2 9 15 9 102
+1572 2 -34 43 -34 50
+1576 2 9 15 9 102
 1577 2 9 76 9 100 vs.jit-wasm/ir-interop-target
-1591 2 -35 12 -30 27 vs.jit-wasm/w6-call-pure?
+1591 2 -23 11 -21 29 vs.jit-wasm/w6-call-pure?
 1771 2 9 15 9 102
 1772 2 8 13 10 21
 1778 2 7 11 11 19

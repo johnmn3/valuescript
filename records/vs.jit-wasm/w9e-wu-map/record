@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wu-map
 source src/vs/jit_wasm.vs
 span sha256:c5bb55c1212c13859cbf9c7f4f1782631f24c11f6cee38daacec38139c7a7cd5 1036
-order 1053
+order 1060
 module fn fn.wasm sha256:665c4fc82a4deff4b08237a7ab1d7879132001551e87c3a08936e5c5c9e3090f 5258 kind=1
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -38,4 +38,4 @@ inline vs.jit-wasm/w7i-sole-param-slot
 inline vs.jit-wasm/w9e-closed-count-or-neg
 inline vs.jit-wasm/w9e-none?
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

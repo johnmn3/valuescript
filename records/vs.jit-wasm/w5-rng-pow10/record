@@ -2,9 +2,9 @@ vs-record 1
 name vs.jit-wasm/w5-rng-pow10
 source src/vs/jit_wasm.vs
 span sha256:b12279442f757dd4599ad8dd02b1a9eaeb92d31fef15d7cdc6dd1820b813b1c1 216
-order 410
+order 413
 module fn fn.wasm sha256:9609fa58ce294ac408c725438c9fff46d41d04662241822a297deb791df76b15 777 kind=1
 leaf fn 0 "less-than"
 leaf fn 1 "greater-than"
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

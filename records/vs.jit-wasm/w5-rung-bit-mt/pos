@@ -1,0 +1,15 @@
+== fn
+vs-pos 1 relative
+345 2 2 11 2 38 vs.jit-wasm/w5-rung-long-n
+356 2 -1 11 -1 54
+606 2 2 11 2 38 vs.jit-wasm/w5-rung-long-n
+607 2 2 3 3 76
+609 2 3 14 3 21
+624 2 3 9 3 67 and
+710 2 3 22 3 31 vs.jit-wasm/w5-f3i?
+968 2 -2 5 0 12
+1054 2 3 32 3 66 vs.jit-wasm/w5-rung-bit-door-ok-n
+1305 2 -2 5 0 12
+1309 2 3 9 3 67 and
+1393 2 3 5 3 75
+1402 0 0 0 0 0

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-local-bytes
 source src/vs/jit_wasm.vs
 span sha256:12b0c63258ed9a497f070fd99dec536d8c479fedeb7c88639033ea0ef4eefe44 420
-order 357
+order 360
 module fn fn.wasm sha256:cca0137da44c589b3626cecfb590bb3e20b654f1f65642df83819fc20047a661 5262 kind=1
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
@@ -25,4 +25,4 @@ inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-env-empty
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-mul-k-side
 source src/vs/jit_wasm.vs
 span sha256:2508db719440eeb5a2285e08a0358358b32231cd891d40c4c78b74724746b057 283
-order 391
+order 394
 module fn fn.wasm sha256:326a53304161c8a14a460af75a1ff52b7543471cae83244db8dd05744e731aa2 1826 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "args"
@@ -14,4 +14,4 @@ leaf fn 6 "less-or-equal"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-lit-i32?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

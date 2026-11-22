@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-collect-pairs
 source src/vs/jit_wasm.vs
 span sha256:f0f9c862b28a40760ea2c0b0c95d176810e305a9a42d0472c9db2f185e3a789f 4741
-order 287
+order 288
 module fn fn.wasm sha256:82d0e45ff8e44dcae671f773f49ea121c8d2e020e3b94724e81a982b31bee63c 10228 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "bindings"
@@ -70,4 +70,4 @@ inline vs.jit-wasm/recur-argc
 inline vs.jit-wasm/set-item
 inline vs.jit-wasm/vec-item
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-intrinsic-callee?
 source src/vs/jit_wasm.vs
 span sha256:4df61e8d205113054354c82c31ce9419d19c4745efb8f9a9530660255bd81f5c 3687
-order 1139
+order 1146
 module fn fn.wasm sha256:7b42c0aa4b723c13b4a791b80d207f48abe48aca6a1cefe4359055e0b2bf6d3b 12191 kind=1
 leaf fn 0 "vs.jit-wasm/w8-callee-in?"
 leaf fn 1 "vs.jit-wasm/w5-anode-ctor-callee?"
@@ -104,4 +104,4 @@ inline vs.jit-wasm/w5-reader-ctor-callee?
 inline vs.jit-wasm/w5-scanread-callee?
 inline vs.jit-wasm/w5-unintern-callee?
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

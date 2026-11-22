@@ -3,6 +3,8 @@ vs-pos 1 relative
 345 2 2 15 2 30 vs.jit-wasm/w8j-number?
 574 2 2 11 2 46
 576 2 2 31 2 43 vs.jit-wasm/ir-count
+873 2 -43 87 -43 104
+1063 2 2 31 2 43 vs.jit-wasm/ir-count
 1220 2 2 11 2 46
 1224 2 2 3 8 22
 1226 2 3 9 3 16

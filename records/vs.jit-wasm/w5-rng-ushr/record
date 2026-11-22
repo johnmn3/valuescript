@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rng-ushr
 source src/vs/jit_wasm.vs
 span sha256:d4c6bd7d61c29f590e0a938726a870c3cbca7df1c84de34c95da98ad415ee321 201
-order 413
+order 416
 module fn fn.wasm sha256:744705f6a510d6808fcc16ac62e0af48502572b69cae4db339a67d443b77d268 1444 kind=1
 leaf fn 0 "less-than"
 leaf fn 1 "greater-than"
@@ -12,4 +12,4 @@ leaf fn 4 "identity"
 inline vs.jit-wasm/w5-rng-pow2
 inline vs.jit-wasm/w5-rng-shr-widen
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

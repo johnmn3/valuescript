@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rung-nilfold?
 source src/vs/jit_wasm.vs
 span sha256:f05e4b7caf83bc6201bbfdc914adda21458a0cfc85970fe41eb39b1f0ba27905 275
-order 332
+order 335
 module fn fn.wasm sha256:f64c28a9019c299bf628b39e1021cefce2269e26ecdab34ceb38b101edbf2eed 1706 kind=1
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
@@ -23,4 +23,4 @@ inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-f3f?
 inline vs.jit-wasm/w5-rung-type?
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

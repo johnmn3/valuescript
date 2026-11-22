@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wext-root-env
 source src/vs/jit_wasm.vs
 span sha256:8ad305c626579aa617c5c4b65c27b3b40a4272531224daa98355031d8a493158 100
-order 871
+order 878
 module fn fn.wasm sha256:cfb938f79ce1484605cb76d4daee80a5e30d3345453d0949e4ebbb853b668e05 994 kind=1
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
@@ -14,4 +14,4 @@ leaf fn 6 "vs.jit-wasm/w5-demote-env"
 inline vs.jit-wasm/w5-env-empty
 inline vs.jit-wasm/w5-host-frame-key
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

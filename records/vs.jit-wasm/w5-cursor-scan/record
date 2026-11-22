@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-cursor-scan
 source src/vs/jit_wasm.vs
 span sha256:3df4c3e43916e88eb974cd063f51ed77e78209cf7968a2362cf8d1177eb2e8ea 3812
-order 267
+order 268
 module fn fn.wasm sha256:d0ff23d3d30df77ab9733ce46e6cfe1667d8cfd6e257a727ca61254e49cebbbc 7392 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "bindings"
@@ -56,4 +56,4 @@ inline vs.jit-wasm/set-item
 inline vs.jit-wasm/vec-item
 inline vs.jit-wasm/w5-cursor-callee?
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

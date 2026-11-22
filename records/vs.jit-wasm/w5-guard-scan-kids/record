@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-guard-scan-kids
 source src/vs/jit_wasm.vs
 span sha256:00908e67cdc887e8a36948a395c64b73e6a3be77d9b5974e365a673744d827a8 493
-order 347
+order 350
 module fn fn.wasm sha256:90243f886946b83d3670046da99b290f1342fabf102dc5325a27abd50bafd9e1 1384 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
 leaf fn 1 "vs.jit-wasm/w7i-node-ref"
@@ -13,4 +13,4 @@ leaf fn 5 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 6 "vs.jit-wasm/ir-count"
 inline vs.jit-wasm/w5-guard-scan-seq
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

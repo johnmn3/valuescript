@@ -3,7 +3,7 @@ name vs.wasm.backend/d-rung-length
 source src/vs/wasm/backend.vs
 span sha256:1d0340b97ae1ec8f04f689e501199e0ca6ec8d1435ed69393ea5f93ce25c4111 690
 order 116
-module fn fn.wasm sha256:234be02fd2396f1f4a2309fc654a7ab3125d7e1d465be4bfdbd65c00f15e3060 1783 kind=1
+module fn fn.wasm sha256:89d1606b7e591d472ce472cc4ae52d0074fe683823bdbe90e01b7b33e62a58f7 1826 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-mmap-scratch"
 leaf fn 2 "l"
@@ -28,19 +28,22 @@ leaf fn 20 "vs.core/rt-kvmap-own"
 leaf fn 21 "throw-error"
 leaf fn 22 "\x01wasm\x00do"
 leaf fn 23 "\x01wasm\x00set!"
-leaf fn 24 "vs.wasm.backend/host-type"
-leaf fn 25 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 26 "vs.compiler-utils/pair-form"
-leaf fn 27 "vs.compiler-utils/dsl-list1"
-leaf fn 28 "vs.jit-wasm/wu-fi-d1"
-leaf fn 29 "vs.compiler-utils/form-conj"
-leaf fn 30 "vs.wasm.backend/callee"
-leaf fn 31 "vs.compiler-utils/dsl-list*"
-leaf fn 32 "vs.compiler-utils/dsl-list3"
-leaf fn 33 "vs.wasm.backend/d-lng-of"
+leaf fn 24 "args"
+leaf fn 25 "vs.jit-wasm/ir-get"
+leaf fn 26 "vs.wasm.backend/host-type"
+leaf fn 27 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 28 "vs.compiler-utils/pair-form"
+leaf fn 29 "vs.compiler-utils/dsl-list1"
+leaf fn 30 "vs.jit-wasm/wu-fi-d1"
+leaf fn 31 "vs.compiler-utils/form-conj"
+leaf fn 32 "vs.wasm.backend/callee"
+leaf fn 33 "vs.compiler-utils/dsl-list*"
+leaf fn 34 "vs.compiler-utils/dsl-list3"
+leaf fn 35 "vs.wasm.backend/d-lng-of"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

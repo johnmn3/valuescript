@@ -1,9 +1,16 @@
 == fn
 vs-pos 1 relative
-321 2 -83 13 -83 56
 325 2 1 27 1 46
 334 2 1 24 1 49
-368 2 -85 27 -85 48 vs.jit-wasm/w5-code-begin
-410 2 -84 13 -84 55 vs.jit-wasm/w6-emit-try-value
-414 2 -85 27 -85 48 vs.jit-wasm/w5-code-begin
+368 2 -90 9 -82 20
+370 2 -98 27 -98 48 vs.jit-wasm/w5-code-begin
+372 2 -93 7 -93 24
+375 2 -98 27 -98 48 vs.jit-wasm/w5-code-begin
+378 2 -91 15 -91 25
+387 2 -98 27 -98 48 vs.jit-wasm/w5-code-begin
+389 2 -92 33 -92 47 vs.jit-wasm/w5-env-empty
+401 2 -98 27 -98 48 vs.jit-wasm/w5-code-begin
+402 2 -90 9 -82 20
+404 2 -96 13 -96 56
+407 2 -90 9 -82 20
 419 0 0 0 0 0

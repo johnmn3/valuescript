@@ -104,8 +104,6 @@ vs-pos 1 relative
 4471 2 25 30 25 47 vs.jit-wasm/call-arg
 4529 2 25 21 26 51
 4531 2 25 50 25 72 vs.jit-wasm/wclo-param-env
-4569 2 -31 79 -31 93
-4579 2 25 50 25 72 vs.jit-wasm/wclo-param-env
 4977 2 25 21 26 51
 4979 2 26 23 26 50 vs.jit-wasm/wclo-emit-fn-body
 5036 2 23 17 27 35 when
@@ -125,8 +123,6 @@ vs-pos 1 relative
 5869 2 32 25 32 35
 5902 2 32 19 36 91 when
 5904 2 33 31 33 48 vs.jit-wasm/call-arg
-5934 2 -31 61 -31 78 vs.jit-wasm/call-arg
-5951 2 33 31 33 48 vs.jit-wasm/call-arg
 5962 2 33 21 36 90
 5964 2 34 30 34 47
 6012 2 34 27 34 59

@@ -30,8 +30,6 @@ vs-pos 1 relative
 1520 2 9 37 9 45
 1526 2 9 31 9 107 when
 1528 2 9 74 9 89 vs.jit-wasm/-vnth
-1767 2 -22 41 -22 48
-1771 2 9 74 9 89 vs.jit-wasm/-vnth
 2476 2 9 46 9 90 vs.jit-wasm/w5-emit-rel-neutral
 2681 2 9 31 9 107 when
 2682 2 9 98 9 105

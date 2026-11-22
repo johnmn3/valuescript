@@ -1,7 +1,9 @@
 == fn
 vs-pos 1 relative
-327 2 2 51 2 61 vs.jit-wasm/-cid-new
+327 2 -49 7 -49 24
+348 2 -56 32 -56 60 vs.jit-wasm/-u37-lit-intern-kind?
+431 2 -56 102 -56 139 vs.jit-wasm/-u37-hash-i32-field
 686 2 2 30 2 67
-695 2 -33 7 -33 24
+695 2 2 20 2 68
 702 2 2 3 2 69
 709 0 0 0 0 0

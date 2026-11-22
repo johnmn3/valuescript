@@ -19,7 +19,7 @@ vs-pos 1 relative
 812 2 2 34 2 93 vs.jit-wasm/w5-rng-mk
 1057 2 -2 26 -2 43 vs.jit-wasm/ir-lit-int
 1066 2 2 34 2 93 vs.jit-wasm/w5-rng-mk
-1256 2 0 3 0 94
-1265 2 2 34 2 93 vs.jit-wasm/w5-rng-mk
+1123 2 0 3 0 94
+1205 2 2 34 2 93 vs.jit-wasm/w5-rng-mk
 1519 2 2 3 2 94
 1520 0 0 0 0 0

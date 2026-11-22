@@ -2,9 +2,9 @@ vs-record 1
 name vs.jit-wasm/mb-set-funcref-param
 source src/vs/jit_wasm.vs
 span sha256:8dbf612834e5e5082de9fc6531703d5467df4136bea24ba723fbc31de8e494a0 124
-order 1046
+order 1053
 module fn fn.wasm sha256:abdce318a1bbb674ed88698941bf04fb1259e5f90756f46e59df5c84599545ea 498 kind=1
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-set-add"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

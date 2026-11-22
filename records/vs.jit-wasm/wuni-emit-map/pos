@@ -9,6 +9,7 @@ vs-pos 1 relative
 426 2 5 7 8 25 when
 428 2 -15 9 -15 56 vs.jit-wasm/map-key
 486 2 6 9 6 55 vs.jit-wasm/w6-emit-host-operand
+488 2 -16 7 -13 25 when
 505 2 5 7 8 25 when
 506 2 7 9 7 61
 519 2 5 7 8 25 when

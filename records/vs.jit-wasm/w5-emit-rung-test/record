@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-test
 source src/vs/jit_wasm.vs
 span sha256:5c1ceee225a0a9bec963508f653a18b619e83e6c18d4954db0660ef13d608641 764
-order 514
+order 520
 module fn fn.wasm sha256:e2bac96c1c0c24b6ec50b34ba84cbf3e0edee3a3c6ecbfa998cf778c2595fa14 1300 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-nilfold?"
 leaf fn 1 "args"
@@ -20,4 +20,4 @@ leaf fn 12 "vs.jit-wasm/w5-emit-rung-pred"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-rung-op
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-guard-sparams
 source src/vs/jit_wasm.vs
 span sha256:8b3c7a01ad89f0b8a987bc43651b452d128469c9e673f75d4f80c661926e0f72 160
-order 350
+order 353
 module fn fn.wasm sha256:503cf7d4beb301914f49ba4dc08cf7d1a62eaf28f05d13562a6ebbd03eef9603 1063 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.jit-wasm/w5-str-scan"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/param-count
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

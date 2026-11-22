@@ -2,11 +2,11 @@ vs-record 1
 name vs.jit-wasm/-u5-callee-off-name
 source src/vs/jit_wasm.vs
 span sha256:c090a218d6b8ea065dc26e94468b31522b04c60000fe980bc007aa5c39c94908 170
-order 1015
+order 1022
 module fn fn.wasm sha256:1382800515b9df4e5dea90f36a3b6bbb40ccafc5700da23ff038c872b208e16c 526 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-tail-after-slash"
 leaf fn 1 "jit-lookup-string"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.ir/vs-lookup-string"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d

@@ -4,13 +4,16 @@ vs-pos 1 relative
 350 2 2 7 2 32
 384 2 2 3 5 83
 391 2 4 14 4 31 vs.jit-wasm/w5-rung-op
-560 2 4 5 5 82
+538 2 -17 11 -17 50
+554 2 4 14 4 31 vs.jit-wasm/w5-rung-op
+560 2 -21 35 -21 65 vs.jit-wasm/ir-lit-int
 562 2 5 12 5 22
 575 2 5 7 5 81 and
 661 2 5 23 5 33
 674 2 5 7 5 81 and
 760 2 5 37 5 56 vs.jit-wasm/ir-call-argc
-776 2 -18 49 -18 66 vs.jit-wasm/call-arg
+920 2 -12 7 -12 46 vs.jit-wasm/w5-emit-rung-field-slow
+929 2 5 37 5 56 vs.jit-wasm/ir-call-argc
 930 2 5 34 5 59
 941 2 5 7 5 81 and
 1027 2 5 64 5 77

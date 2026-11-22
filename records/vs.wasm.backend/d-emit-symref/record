@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-emit-symref
 source src/vs/wasm/backend.vs
 span sha256:cf6f3fe300170abf9fab8f535a14091522a29a4c7be23f8ad08696a0c1ee9b11 961
-order 157
-module fn fn.wasm sha256:e58b96d7230d738d0ad9471e2e02b2f70b7413e168e81ef5b8d75f88349a4903 3162 kind=1
+order 159
+module fn fn.wasm sha256:306d7e4357209c710a51d847ec27dfc9818a11d6ea4a756e7284ef0ee03ac9da 3162 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/symref-const-machine-type"
 leaf fn 2 "values-equal"
@@ -40,4 +40,4 @@ inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
