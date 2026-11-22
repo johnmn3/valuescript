@@ -1267,3 +1267,35 @@ Tree: claude/pensive-einstein-3n121g at 3c0675b86c, the CP13 pair; `vs mesh`, VS
 - Open: which block, and which thread's drop parked it. Next probe: the trap patch extended to report the block
   (address, page owner, flags word) before trapping, and the worker's task bracket (transform.py $vs_run_task
   task_open/task_close) read against THE STORER'S PIN (tally.vs:68-70).
+
+### Nov 21, 7:25–9:20 PM ET — the 4-worker defect FIXED and LANDED (CP14): the flush round's claim was a check-then-act
+Tree: claude/pensive-einstein-3n121g; CP14 = kernel 126a64acc3e17ea5 (K1), builder 9d4bc660559926e8, core
+a789ccf271096893 (d927c93e35).
+- **The block's identity** (the trap patch extended to print it, plC on 4 workers): the over-dropped blocks are INT32
+  sum boxes, string leaves, map nodes — on pages of OTHER workers as often as the trapping one's (allocator id = mesh
+  worker + 1); flags PUB|QUEUED|PENDED, count 0. The bug is not the pending path: a 64-entry zero queue (pending on
+  every drop) on 1 worker reads UNHELD 0 and the right hash. Not main's merge: a trivial merge still reads UNHELD 5–36
+  on 4 workers. 2 workers suffice (UNHELD 16).
+- **The cause, measured:** a trap after the flush round's count CAS (0 -> CDEAD) when the block's flags did not still
+  carry PUB+QUEUED fired on 4 of 4 runs on 4 workers (flags 0, or QUEUED alone), never on 1 worker. Two flushers held
+  entries for one block; both read QUEUED; the first claimed and freed it (tl_forget puts the count back to 0); the
+  second's CAS then claimed a free block and walked its stale slots — every child dropped twice.
+- **The fix** (tally.vs, abafa695b0 + 099a286ca4): the claim TAKES the zero first — QUEUED cleared by one CAS of the
+  flags word the pass read, so one flusher owns it; the zero it took is gated on its park stamp (2 behind ms) or put
+  back; the count CAS follows; PUB is checked through the old word of the AND that clears it, and a forgotten block's
+  count goes back. Patched into the merged module first: 6 of 6 right, UNHELD 0.
+- **The speed gate caught the first build:** 1.05 in the land, 1.06 and 1.06 re-run alone (each tl_col_pg re-reads the
+  page's class word through the keystream shim; that build located descriptor words 7 times a claim against the old 4).
+  Rebuilt with the three words located once a entry: SPEED-GATE 0.99 PASS. Kernel rebuild 317 s, link 664 s.
+- **On the landed pair:** plC 1 worker right, UNHELD 0 (fold 12,958 ms); 4 workers 4 of 4 right, UNHELD 0 (fold
+  6,223–6,956 ms). Named tests: fold_par, parallel_futures, par_dispatch_drain, reduced_tag_tally PASS.
+- **Pre-existing red, not this change:** retire_class15_proof 40/41 — `(>= (- (c15-alloc-bytes a1) (c15-alloc-bytes a2))
+  (* k blob-size))`, audit `[1 13 771760 4 217840 1619 0 0 0 0 211588 989600 0 0]` — identical on the previous pair
+  77077c91 (the receipt banked this file at 38 of 38, before the assertion existed). Queued as its own fix.
+- **What 5.5–7 s is:** the GENERIC path (row fold refused by the `(+ … 1)` spelling). The row fold (analyzer.vs §ROW
+  v2, 2026-11-15) is a hand-written 1BRC kernel substituted on a pattern match of 1BRC's shapes; the 21–38 ms numbers
+  are its, not the generic product's. The generic path measured 4.0 s / 2.2 s (1 / 4 workers) on pair 6; ROW v2's own
+  header records the SLURP lane's deferral at 17.6 / 13.9 on pair 5e80a2b4. Next: the bisect (task: the generic-path
+  regression), then TATWD's U3 + cursor protocol (docs/transducers-from-the-ground-up.md §5.2, §7) so the generic
+  path allocates nothing per element — operator, 2026-11-22: allocate nothing and reclaim nothing between io, disk and
+  atoms; only the task's scope dependencies on the execution path.
