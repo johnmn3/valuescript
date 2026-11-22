@@ -4,3 +4,9 @@ vs-pos 1 relative
 360 2 1 38 1 59
 368 2 1 27 1 62
 377 0 0 0 0 0
+== clo-649ac4d380505a2b
+vs-pos 1 relative
+321 2 -4 5 -1 88
+323 2 -35 7 -35 31 vs.core/prog-h-worker-handle
+325 2 -2 14 -1 86 vs.core/prog-h-throwable
+338 0 0 0 0 0

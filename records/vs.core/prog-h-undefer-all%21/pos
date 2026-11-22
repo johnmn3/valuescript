@@ -5,7 +5,9 @@ vs-pos 1 relative
 386 2 3 24 3 41
 393 2 2 3 3 42
 400 0 0 0 0 0
-== clo-8303a2a9bd31b37f
+== clo-926b2b642848dc92
 vs-pos 1 relative
-339 2 -3 13 -3 26 vs.core/flat-map?
-349 0 0 0 0 0
+388 2 -4 9 -4 54 vs.core/prog-h-var-root!
+397 2 -8 11 -8 25 vs.core/prog--vals--1
+399 2 -3 13 -3 26 vs.core/flat-map?
+412 0 0 0 0 0

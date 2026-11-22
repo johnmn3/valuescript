@@ -15,8 +15,6 @@ vs-pos 1 relative
 554 2 7 9 8 46 vs.core/prog--swap!--5
 556 2 8 31 8 45
 569 2 7 9 8 46 vs.core/prog--swap!--5
-634 2 -277 17 -277 32
-639 2 7 9 8 46 vs.core/prog--swap!--5
 736 2 5 7 10 32
 737 2 9 9 9 50
 743 2 9 35 9 49
