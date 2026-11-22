@@ -1,1 +1,44 @@
-{"kernelLeg": {"KERNEL_KEYSTREAM": 1, "evidence": "KERNEL_KEYSTREAM=1 on the kernel-rebuild invocation (scratchpad u2.1/kernel.sh, logged in u2/u2.1/build/kernel.log), a fresh KERNEL_REBUILD_DIR, window 160, assembled with wat2wasm --enable-threads --enable-exceptions --enable-multi-memory; kernel-rebuild rc=0 wall_ms=232195 kernel-rebuild: 1767 function bodies (8 s per fragment run) kernel-rebuild: wrote /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/krb/kernel.wat (3076798 B, 12 windows) i | kernel.wasm 1a625b5a39bc7401 394731 B \u00b7 census ks_lowered=1 (K1)"}, "templateLeg": {"KERNEL_KEYSTREAM": 1, "evidence": "byform-link's own template over this kernel (no cut step, U4.4 (i)): KERNEL_KEYSTREAM=1 \u00b7 kernel.wasm sha 1a625b5a39bc7401"}, "census": {"ks_lowered": true, "mode": "K1", "evidence": "wasm-objdump -x -j Export kernel.wasm: ks_lowered present (u2/u2.1/build/kernel.log)"}, "runtimeLeg": {"KERNEL_KEYSTREAM": 1, "evidence": "runtime.wasm rebuilt K1 by scripts/kernel-module-build in the kernel leg: byte-identical to the installed one, kept (u2/u2.1/build/kernel.log)"}, "kernel": {"builtFrom": {"method": "vs/scripts/kernel-rebuild with KERNEL_KEYSTREAM=1 in a fresh rebuild dir, window 160", "sources": "c-speed U2.1 (u2/U2.1-CHANGES.md \u00a71a): K1 acc_append store rule first; K3 RDCD reduced kind (tally.vs); K5 PSCR backstops (tally.vs, eve.vs); K6 sstruct code 5 + i64 accessors + struct_alloc flags, T_SSTRUCT pending seal, hm_build_entries, vec_from_slots, ThreadUnsafe_THW_PSCR_* globals, lazy.vs retired"}, "bytes": 394731, "file": "src/vs/kernel/wasm/kernel.wasm", "sha256": "1a625b5a39bc7401c04a0a5868bf938afacd0fbe1a8f432b41ce593686db0f97", "replaces": {"sha256": "8a46f7a72460928e (Act 5 BUILD 3b's kernel)"}, "verified": "kernel-alone rigs on the rebuilt kernel (u2/u2.1/build/rigs-kernel.summary.log): KERNEL-PSCR-BACKSTOP: 7/7 PASS (0 NOT-YET) ; KERNEL-SSTRUCT-TUPLE: 2 GREEN, 1 RED, 1 NOT-YET ; RESULT canonical GREEN hm_check_canonical = 0 at 413 and 10,000; the root SHA (+32) equal to the generic chain's at both ; KERNEL-VEC-LIN: 24/30 PASS ; RESULT from_slots GREEN 413: count 413, unreadable_from None, vec_check_canonical 0, sha 7aae50fab9259f3e == chain's True; 10000: count 10000, unreadable_from N ; KERNEL-REFUSED-HOLD: 5/5 PASS ; KERNEL-TRANSIENT-OWNER: 21/21 PASS (kernel kernel.wasm) ; KS-FLIP-DIRECT: 29 passed, 0 failed, 0 skipped (kernel.wasm) ; KS-RUNTIME-DIRECT: 17 passed, 0 failed (runtime.wasm) ; KS-ROUTE-DIRECT: 20 passed, 0 failed (kernel.wasm)"}, "pair": {"builder": {"file": "src/vs/kernel/wasm/valuescript.wasm", "sha256": "61a516abcfb768a3"}, "core": {"file": "src/vs/kernel/wasm/valuescript-core.wasm", "sha256": "18129d6590733da6"}, "installedBy": "c-speed U2.1 on claude/vs-1brc-o4c (u2/u2.1/pair/)", "note": "linked from vs/records by byform-link over kernel 1a625b5a39bc7401 (K1); land SPEED-GATE: new 61a516abcfb768a3 7.53 s \u00b7 previous 3261508d85821993 7.50 s \u00b7 ratio 1.00 (tolerance 1.034) -> PASS; the unit's tests on the landed pair before install: 41 of 44 rc 0 (u2/u2.1/pair/driver.log). Replaces builder 3261508d85821993 / core fbf4220942e867ca (c-speed Unit 1)."}}
+{
+ "kernelLeg": {
+  "KERNEL_KEYSTREAM": 1,
+  "evidence": "CP14 (vs/specs/fold-fix/cohost-parfuse/cp8/land-cp14.sh, log /home/user/w/cp14b.log, 2026-11-21 8:44-9:02 PM ET): KERNEL_KEYSTREAM=1 on the kernel-rebuild invocation, a fresh KERNEL_REBUILD_DIR, window 160; kernel-rebuild 1794 function bodies, 12 windows; assembled with wat2wasm --enable-threads --enable-exceptions --enable-multi-memory; kernel.wasm 126a64acc3e17ea5 400262 B"
+ },
+ "templateLeg": {
+  "KERNEL_KEYSTREAM": 1,
+  "evidence": "byform-link's own template over this kernel (KERNEL_KEYSTREAM=1, no cut step): kernel.wasm sha 126a64acc3e17ea5"
+ },
+ "census": {
+  "ks_lowered": true,
+  "mode": "K1",
+  "evidence": "wasm-objdump -x -j Export kernel.wasm: ks_lowered present (land-cp14.sh CENSUS line)"
+ },
+ "runtimeLeg": {
+  "KERNEL_KEYSTREAM": 1,
+  "evidence": "runtime.wasm rebuilt K1 by scripts/kernel-module-build runtime in the kernel leg: byte-identical to the installed one, kept"
+ },
+ "kernel": {
+  "builtFrom": {
+   "method": "vs/scripts/kernel-rebuild with KERNEL_KEYSTREAM=1 in a fresh rebuild dir, window 160",
+   "sources": "CP14: tally.vs tl_flush_round's claim takes the zero first (QUEUED by one CAS of the flags word read), gates the zero it took on its park stamp, checks PUB through the AND's old word, and locates the entry's flags/count/epoch words once (abafa695b0, 099a286ca4); every other kernel source as at CP8 (f3f936c82e)"
+  },
+  "bytes": 400262,
+  "file": "src/vs/kernel/wasm/kernel.wasm",
+  "sha256": "126a64acc3e17ea5f9b483a980263c74ea36c21c723320bfde7654891c7a48e9",
+  "replaces": {
+   "sha256": "a1dfd2dd9bd1a009 (CP8, f3f936c82e)"
+  },
+  "verified": "SPEED-GATE new 9d4bc660559926e8 7.47 s, previous 77077c91dd84f4df 7.54 s, ratio 0.99 PASS (the first build of the claim, which re-located every descriptor access, read 1.05 / 1.06 / 1.06 and was not landed); named tests fold_par, parallel_futures, par_dispatch_drain, reduced_tag_tally PASS; retire_class15_proof 40/41, the same assertion red on the previous pair 77077c91 (pre-existing); unresolved callees CLEAN"
+ },
+ "pair": {
+  "builder": {
+   "file": "src/vs/kernel/wasm/valuescript.wasm",
+   "sha256": "9d4bc660559926e8"
+  },
+  "core": {
+   "file": "src/vs/kernel/wasm/valuescript-core.wasm",
+   "sha256": "a789ccf271096893"
+  },
+  "installedBy": "CP14 on claude/pensive-einstein-3n121g (land-cp14.sh, /home/user/w/cp14b/link/land)",
+  "note": "linked from vs/records by byform-link over kernel 126a64acc3e17ea5 (K1); land SPEED-GATE: new 9d4bc660559926e8 7.47 s, previous 77077c91dd84f4df 7.54 s, ratio 0.99 (tolerance 1.034) -> PASS. Replaces builder 77077c91dd84f4df / core f69c16de48393156 (CP13)."
+ }
+}
