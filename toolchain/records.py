@@ -70,6 +70,11 @@ import hashlib, json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))   # this tool lives at <repo>/vs/toolchain/records.py
+# the ValueScript tree's root: <repo>/vs when this tool lives there (the language nested in atom.broker), else the tool's
+# own parent (the language as its own repository). MEASURED before (2026-11-22, the standalone valuescript checkout):
+# `evestream` opened /home/user/vs/src/vs/interop.vs — the served stream never minted outside the nested layout
+VSDIR = (os.path.join(REPO, 'vs')
+         if os.path.isfile(os.path.join(VSDIR, 'toolchain', 'records.py')) else os.path.abspath(os.path.join(HERE, '..')))
 sys.path.insert(0, os.path.join(HERE, '../scripts/the-link'))
 import wasmlite as W  # noqa: E402
 
@@ -840,11 +845,11 @@ def cmd_write(sdir, out, root, pairs):
     VANAMES.clear(); VANAMES.update(r['name'] for r in recs if r['name'].startswith('\x01va'))
     for _, (s_, _) in reqsrc.items():
         if s_ not in STMT_NS:
-            sp = os.path.join(REPO, 'vs', s_)
+            sp = os.path.join(VSDIR, s_)
             mm = re.search(rb'\(ns\s+([^\s()\[\]{}]+)', open(sp, 'rb').read()) if os.path.exists(sp) else None
             STMT_NS[s_] = mm.group(1).decode('latin1') if mm else os.path.splitext(os.path.basename(s_))[0]
     written = []; changed = []
-    repo_vs = os.path.join(REPO, 'vs')
+    repo_vs = VSDIR
     reqbytes = {rid: open(os.path.join(sdir, sf), 'rb').read() for rid, (_, sf) in reqsrc.items()
                 if os.path.exists(os.path.join(sdir, sf))}
     # A RECOMPILED CALLER GOES HOME. Editing a form others are built against (an emitter arm, an inlined template)
@@ -1105,7 +1110,7 @@ def cmd_bundle(root, outp, names, templates=False, keep_order=False, keep_drophc
 _SPANS = {}
 def source_span(r):
     """the definition's source text by its digest, found in its source file (the cache's key is the text)"""
-    src = os.path.join(REPO, 'vs', r['source'])
+    src = os.path.join(VSDIR, r['source'])
     if not os.path.exists(src): return None
     if src not in _SPANS:
         t = open(src, 'rb').read(); _SPANS[src] = {sha(x): x for x in split_forms(t)}
@@ -1220,7 +1225,7 @@ _KSTARTS = {}
 def kernel_span_ok(d, r):
     """a kernel defn record's span digest is the bytes of its `(wasm/defn[-] <name>` form in its port as the tree holds it
     now (the port's defn starts indexed by name once per source)"""
-    srcp = os.path.join(REPO, 'vs', r['source'])
+    srcp = os.path.join(VSDIR, r['source'])
     if srcp not in _KSTARTS:
         try: src = open(srcp, 'rb').read()
         except OSError: return False
@@ -1235,7 +1240,7 @@ def kernel_span_ok(d, r):
 def kernel_port_ok(d, r):
     """a kernel context record's `port sha256:` line is its port's current bytes (no line: unverified, so not ok)"""
     want = next((l.split()[1].split(':', 1)[1] for l in open(os.path.join(d, 'record'), encoding='latin1') if l.startswith('port ')), None)
-    try: return want is not None and sha(open(os.path.join(REPO, 'vs', r['source']), 'rb').read()) == want
+    try: return want is not None and sha(open(os.path.join(VSDIR, r['source']), 'rb').read()) == want
     except OSError: return False
 
 def kernel_context_ok(d, r):
@@ -1250,7 +1255,7 @@ def kernel_sources_ok(d):
     for l in open(os.path.join(d, 'record'), encoding='latin1'):
         if l.startswith('roster-source '):
             _, path, dg = l.split()
-            try: ok = sha(open(os.path.join(REPO, 'vs', path), 'rb').read()) == dg.split(':', 1)[1]
+            try: ok = sha(open(os.path.join(VSDIR, path), 'rb').read()) == dg.split(':', 1)[1]
             except OSError: ok = False
             if not ok: bad.append(path)
     return bad
@@ -1276,7 +1281,7 @@ def cmd_linkstream(root, outd):
     for src in CORPUS_ORDER:
         defs = by_src.get(src, [])
         if not defs: continue
-        spath = os.path.join(REPO, 'vs', src)
+        spath = os.path.join(VSDIR, src)
         order = {sha(f): i for i, f in enumerate(split_forms(open(spath, 'rb').read()))}
         def dig_of(r): return r['span'].split(':', 1)[1] if r['span'] else None
         defs.sort(key=lambda dr: (0, order[dig_of(dr[1])], dr[1]['name']) if dig_of(dr[1]) in order
@@ -1319,7 +1324,7 @@ def cmd_evestream(root, outd):
     rec = bytearray(); k = 0; form = 0; clos = []; unmatched = []; names = []; macros = []
     for src in EVE_ORDER:
         defs = by_src[src]
-        order = {sha(f): i for i, f in enumerate(split_forms(open(os.path.join(REPO, 'vs', src), 'rb').read()))}
+        order = {sha(f): i for i, f in enumerate(split_forms(open(os.path.join(VSDIR, src), 'rb').read()))}
         def dig_of(r): return r['span'].split(':', 1)[1] if r['span'] else None
         defs.sort(key=lambda dr: (0, order[dig_of(dr[1])], dr[1].get('order', 0), dr[1]['name']) if dig_of(dr[1]) in order
                   else (1, 0, 0, dr[1]['name']))
@@ -1513,7 +1518,7 @@ def cmd_check(root, builder_of_record=None, quiet=False):
         n = r['name']
         # the span: a form of its source as the tree holds it now
         if r['span'] is not None and r['link'] not in KERNEL_LINKS:
-            src = os.path.join(REPO, 'vs', r['source'])
+            src = os.path.join(VSDIR, r['source'])
             if not os.path.exists(src): why.append((n, f'its source {r["source"]} is gone'))
             elif source_span(r) is None: why.append((n, 'its span matches no form of the current source'))
         # THE FOLD's kernel-port records (U4.4-S2): held by their span (the defn's bytes in the port; the context's text
