@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/uni-arrmap-gname-off
 source src/vs/jit_wasm.vs
 span sha256:48d8cb78beed6eed6663967f2b6ab214b7d762415c12d9baea2d4b1bc1ca6c72 158
-order 973
+order 971
 module fn fn.wasm sha256:a9e29dbc783e6c3981ecf8d788a796f674f11b5fc323fa0bced018d549583600 1663 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-wu-arrmap"
 leaf fn 1 "values-equal"

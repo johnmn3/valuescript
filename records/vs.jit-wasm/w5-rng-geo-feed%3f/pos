@@ -12,7 +12,8 @@ vs-pos 1 relative
 704 2 5 13 5 31
 752 2 5 10 5 43
 769 2 5 5 5 123 and
-855 2 5 51 5 68 vs.jit-wasm/w5-rung-op
+855 2 -26 21 -26 32
+903 2 5 51 5 68 vs.jit-wasm/w5-rung-op
 1024 2 5 48 5 71
 1035 2 5 44 5 96 or
 1124 2 5 75 5 92 vs.jit-wasm/w5-rung-op
@@ -20,35 +21,38 @@ vs-pos 1 relative
 1304 2 5 44 5 96 or
 1305 2 5 5 5 123 and
 1307 2 5 44 5 96 or
-1389 2 5 5 5 123 and
-1391 2 -1 79 -1 93 vs.jit-wasm/ir-call-argc
+1389 2 -3 79 -3 93 vs.jit-wasm/call-arg
+1391 2 5 100 5 119 vs.jit-wasm/ir-call-argc
 1561 2 5 97 5 122
-1572 2 5 5 5 123 and
+1572 2 -3 79 -3 93 vs.jit-wasm/call-arg
+1576 2 5 5 5 123 and
 1660 2 2 3 10 17 cond
 1662 2 6 14 6 31 vs.jit-wasm/call-arg
 1719 2 8 72 8 126 and
 1721 2 6 35 6 52 vs.jit-wasm/call-arg
 1778 2 8 72 8 126 and
 1780 2 7 13 7 39
-1871 2 7 7 9 25 cond
+1871 2 0 20 0 47 vs.jit-wasm/w5-rng-lit
 1873 2 7 48 7 66
-1884 2 7 40 7 136
+1884 2 -4 60 -4 82
 1886 2 7 82 7 90
 1943 2 7 77 7 91
-2024 2 7 72 7 126 and
+2024 2 -1 64 -1 94 vs.jit-wasm/ir-local-slot
+2026 2 -2 20 -2 47 vs.jit-wasm/w5-rng-lit
 2110 2 7 96 7 105
 2123 2 7 92 7 108
-2134 2 7 72 7 126 and
+2134 2 -2 20 -2 47 vs.jit-wasm/w5-rng-lit
 2220 2 7 113 7 122
 2233 2 7 109 7 125
-2244 2 7 72 7 126 and
+2244 2 -2 20 -2 47 vs.jit-wasm/w5-rng-lit
+2252 2 -1 64 -1 94 vs.jit-wasm/ir-local-slot
 2332 2 7 68 7 135
-2344 2 7 7 9 25 cond
-2345 2 -4 42 -4 56 vs.jit-wasm/w5-rung-op
-2436 2 7 7 9 25 cond
+2344 2 0 20 0 47 vs.jit-wasm/w5-rng-lit
+2345 2 8 13 8 39
+2436 2 0 20 0 47 vs.jit-wasm/w5-rng-lit
 2438 2 8 48 8 66
 2449 2 8 40 8 136
-2451 2 -9 43 -9 56 vs.jit-wasm/-vnth
+2451 2 8 82 8 90
 2508 2 8 77 8 91
 2589 2 8 72 8 126 and
 2675 2 8 96 8 105
@@ -58,6 +62,6 @@ vs-pos 1 relative
 2798 2 8 109 8 125
 2809 2 8 72 8 126 and
 2897 2 8 68 8 135
-2909 2 7 7 9 25 cond
+2909 2 0 20 0 47 vs.jit-wasm/w5-rng-lit
 2916 2 2 3 10 17 cond
 2924 0 0 0 0 0

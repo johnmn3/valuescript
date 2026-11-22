@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-ah-numeric-callee?
 source src/vs/jit_wasm.vs
 span sha256:1b255abe13dd7fe281d461b375eac42d6a84a299d1fb7f9d1d9ce9545c1a9f56 165
-order 1159
+order 1157
 module fn fn.wasm sha256:ffcf18238c96a7c8380223881c1f00c3b6634a7fcb9a290c01aa4df82ea6eab5 2161 kind=1
 leaf fn 0 "vs.jit-wasm/-u5-core-name"
 leaf fn 1 "+"

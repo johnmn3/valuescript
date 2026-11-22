@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-sc-mem-pure?
 source src/vs/jit_wasm.vs
 span sha256:a8a5261196ed610bc6e29a23ab155349321472437cf8fd2896b60ee4a039be8d 500
-order 686
+order 684
 module fn fn.wasm sha256:18b0c7799b5c8b87cbc06eb8e2b2d721f56e74ebb8a116f6224e35730983d91b 2776 kind=1
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"

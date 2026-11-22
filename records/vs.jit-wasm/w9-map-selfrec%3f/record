@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-map-selfrec?
 source src/vs/jit_wasm.vs
 span sha256:8bcf22681bc10bb5234d08d4f70a03f30a299381d079cd2fd4b946486456a3ae 503
-order 1121
+order 1119
 module fn fn.wasm sha256:e4b831da7156cfdec923ac1e439262da03920bd9c23047f90231f4cee2ea82dd 3142 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"

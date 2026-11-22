@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-scan-elempos
 source src/vs/jit_wasm.vs
 span sha256:e9cfbdbc4155a9778af2b6ba8f8b2546602fddd53f6ac50dadb5a51250ae71ef 450
-order 952
+order 950
 module fn fn.wasm sha256:7354971a6b9a1415ee843529005030a82f7f8e26576f36192160675806a88649 1401 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "slot"

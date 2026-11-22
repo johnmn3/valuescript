@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-str-runs
 source src/vs/jit_wasm.vs
 span sha256:93df45d8003151919cea88b77cda281e6e009f348a75962f3dad0452235e9c5e 684
-order 792
+order 790
 module fn fn.wasm sha256:d2e105583246db2e176d38380e6041080a3dfa418165c0e47e6dd0f3feca4b91 1168 kind=1
 leaf fn 0 "vs.core/rt-scat"
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"

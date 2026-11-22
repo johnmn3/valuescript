@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-fold-safe-int-lit?
 source src/vs/jit_wasm.vs
 span sha256:dec85fb4f6631aa77e47821000a1c1b52d29754268391365ee7ea74c2d207ce1 199
-order 553
+order 552
 module fn fn.wasm sha256:c95d51012d9e66d9128c34827ea4d89be9bfd038e73947bc254e85ddc82a6a2e 819 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"

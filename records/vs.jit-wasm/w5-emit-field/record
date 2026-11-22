@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-field
 source src/vs/jit_wasm.vs
 span sha256:2db6d604a01f0f6f371591ef44790402f9cd722b2a53f8789d6024c23cdf2ef4 2300
-order 503
+order 502
 module fn fn.wasm sha256:9c27a77dc4bb28309a44a1ee187ab9eeacdefe82fb2fa581da9cd517aa5299da 3740 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "args"

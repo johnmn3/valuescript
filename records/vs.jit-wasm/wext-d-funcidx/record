@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wext-d-funcidx
 source src/vs/jit_wasm.vs
 span sha256:ba32d185c7a7f6c416b207de1506f52a37bba34336fdea1927c8cde40e23004e 294
-order 757
+order 755
 module fn fn.wasm sha256:9c20e5c58b75a01289a138866043a0322d02ad0ae9114fa25f75a07260b112ee 1207 kind=1
 leaf fn 0 "values-equal"
 inline vs.jit-wasm/wext-fi-d0

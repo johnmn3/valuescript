@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/body-has-scanread
 source src/vs/jit_wasm.vs
 span sha256:ff4d24f8900087c834c5ab41e74a867262f1ee5db99b37e130e3573548fc95b0 50
-order 1101
+order 1099
 module fn fn.wasm sha256:8dd142bf89641d4d7e7d4e1c1e6b45ac65bc38d841388c73ddc4df157e23947a 398 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"

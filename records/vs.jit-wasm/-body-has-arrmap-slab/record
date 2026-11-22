@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-body-has-arrmap-slab
 source src/vs/jit_wasm.vs
 span sha256:21de0ddc938b3e7eb63d82c18dd846a657cb4c7f8a7ddf082780b06d3fd65884 54
-order 1137
+order 1135
 module fn fn.wasm sha256:7c3f7376331382be2dcc047d27bfc44a7e5e57cd02e62c5d408b5f95c18013fb 394 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"

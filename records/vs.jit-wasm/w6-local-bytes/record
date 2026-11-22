@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-local-bytes
 source src/vs/jit_wasm.vs
 span sha256:61c8b853e2fc15936905bf0f20cd185a9079a685118c1dff4d19cf40662b56fc 388
-order 888
+order 886
 module fn fn.wasm sha256:d95bc6add281c3918f09f4284890b432532b250ec38e997c75d831170064bec0 4760 kind=1
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"

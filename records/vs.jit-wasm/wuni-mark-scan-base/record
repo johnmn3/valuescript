@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wuni-mark-scan-base
 source src/vs/jit_wasm.vs
 span sha256:e6cbbcbb27abe5aface89bad59c981aae2fd15036aeab5d9566a3ae3c715f123 265
-order 864
+order 862
 module fn fn.wasm sha256:c31c867d219d619fe4e63b082a39b2c302d86a84f6280c79a1f52622b48f6969 1513 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"

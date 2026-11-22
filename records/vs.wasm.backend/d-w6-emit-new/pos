@@ -30,13 +30,13 @@ vs-pos 1 relative
 2114 2 12 32 12 111 cond
 2115 2 12 96 12 110
 2122 2 12 32 12 111 cond
-2124 2 12 20 13 132 vs.wasm.backend/call-fi
+2124 2 -15 24 -15 46 vs.wasm.backend/call-fi
 2126 2 13 37 13 56
 2135 2 -22 9 -22 48 and
 2137 2 13 77 13 129
 2151 2 -22 9 -22 48 and
 2158 2 13 21 13 131
-2165 2 12 20 13 132 vs.wasm.backend/call-fi
+2165 2 -15 24 -15 46 vs.wasm.backend/call-fi
 2187 2 12 11 13 143
 2206 2 8 9 13 144 cond
 2208 2 5 5 13 146
@@ -45,5 +45,5 @@ vs-pos 1 relative
 vs-pos 1 relative
 337 2 5 9 5 31
 339 0 0 0 0 0
-470 2 12 20 13 132 vs.wasm.backend/call-fi
+470 2 -15 24 -15 46 vs.wasm.backend/call-fi
 474 0 0 0 0 0

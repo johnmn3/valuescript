@@ -17,17 +17,16 @@ vs-pos 1 relative
 827 2 3 5 8 19 cond
 829 2 5 25 5 44
 838 2 3 5 8 19 cond
-839 2 0 14 0 24
+839 2 6 7 6 24
 938 2 3 5 8 19 cond
 940 2 6 34 6 54 vs.jit-wasm/ir-local-slot
 954 2 6 30 6 57
-965 2 0 9 0 56 and
-967 2 -4 12 -4 33 vs.jit-wasm/call-core-name
-1051 2 -4 3 0 58
+965 2 -1 9 -1 43 and
+1051 2 7 33 7 83
 1053 2 7 61 7 81 vs.jit-wasm/ir-local-slot
 1067 2 7 49 7 82 vs.jit-wasm/w5-nummark
-1106 2 -4 3 0 58
+1106 2 7 33 7 83
 1160 2 7 30 7 86
-1171 2 -4 12 -4 33 vs.jit-wasm/call-core-name
+1171 2 -1 9 -1 43 and
 1175 2 3 5 8 19 cond
 1183 0 0 0 0 0

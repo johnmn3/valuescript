@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-u37-intern-cid-slab
 source src/vs/jit_wasm.vs
 span sha256:291dcc1a5b89badaa0ce9cd35b31784824d78426ceb947018ad6aeecba13ad38 103
-order 1011
+order 1009
 module fn fn.wasm sha256:4fd0ff05f96ddd6a9b823e12ab979f21aaf374f051a751b51c0403533f95da0b 819 kind=1
 leaf fn 0 "vs.jit-wasm/frame-create"
 leaf fn 1 "vs.jit-wasm/-u37-hash-flat-node"

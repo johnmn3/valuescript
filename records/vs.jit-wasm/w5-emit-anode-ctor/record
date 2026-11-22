@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-anode-ctor
 source src/vs/jit_wasm.vs
 span sha256:7f1cb79338e6939e2139345143ae59233985528678ab56c111d0d26712079717 23243
-order 856
+order 854
 module fn fn.wasm sha256:673962d441d720dee2889c14ff1c46375e28505343fc86b6d7b81cdb24d769c5 11062 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

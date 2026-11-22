@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-scalar-op?
 source src/vs/jit_wasm.vs
 span sha256:9dfae9a61c4419752f079f927aafc71c6ec649e16fd9651e9724a15399cbd230 331
-order 933
+order 931
 module fn fn.wasm sha256:ac64437e404676f525ccf984cb5454286b7174d055397349fac89714a18819d0 2217 kind=1
 leaf fn 0 "+"
 leaf fn 1 "values-equal"

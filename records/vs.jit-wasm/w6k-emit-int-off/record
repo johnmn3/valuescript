@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-int-off
 source src/vs/jit_wasm.vs
 span sha256:2cb0befd0853f0c1b3482e832772de1eef5095fa340fe75c9796fb4194cc1717 970
-order 906
+order 904
 module fn fn.wasm sha256:cf3cb6dc48cea45401479bc2b122cbf447358a5e73fca3c125a7107eadf27fee 1552 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand-c"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"

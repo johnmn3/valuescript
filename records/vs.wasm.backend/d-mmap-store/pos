@@ -2,7 +2,7 @@
 vs-pos 1 relative
 360 2 4 12 4 32
 369 2 4 3 31 34
-371 2 4 35 4 55 vs.jit-wasm/call-arg
+371 2 -14 78 -13 131 vs.jit-wasm/call-arg
 428 2 4 3 31 34
 430 2 4 61 4 71
 443 2 4 3 31 34

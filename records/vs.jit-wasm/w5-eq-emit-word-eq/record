@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-eq-emit-word-eq
 source src/vs/jit_wasm.vs
 span sha256:e0f6ddac4c417248975046d7729ef4e8a4511eff75c8753fa8ccd3beb6810de2 224
-order 602
+order 601
 module fn fn.wasm sha256:74134a4ec872441bd406d84a93e05031ec3caabdce48ef7ef62976ab61f99b12 503 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
 leaf fn 1 "vs.jit.wasm-builder/i32-load"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-str-operand-ok?
 source src/vs/jit_wasm.vs
 span sha256:bce75ae3239b37147f5c0fe4ac2b2850a5bf6a69fbdbc8a65403ffeb256f1a0b 188
-order 574
+order 573
 module fn fn.wasm sha256:24ce4956a3d331c683b4973e3d40becd63a047d5db6d6b36e0309b3909496d8c 883 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"

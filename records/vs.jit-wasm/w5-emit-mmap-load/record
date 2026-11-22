@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mmap-load
 source src/vs/jit_wasm.vs
 span sha256:fe35fa6024281042056755ef070521676df236cedec17888389101270eae811f 583
-order 511
+order 510
 module fn fn.wasm sha256:675339e6f4b422d9b8593b6cafbcddab0095bd469326b633ed8b1ec051843ca0 2189 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "values-equal"

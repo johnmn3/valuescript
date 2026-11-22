@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-reader-ctor
 source src/vs/jit_wasm.vs
 span sha256:3ddd41c41ca8dc93949ef2d8b956bd713534ab8448c79502a88031df66160985 1024
-order 829
+order 827
 module fn fn.wasm sha256:015efc907106994df242efc7f3e6d02ab3ad4ce9047ab974353f56d34dd8d6e2 1456 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-tail-release
 source src/vs/jit_wasm.vs
 span sha256:63db18c1ec4a2f206a4b0a69d91e9b320cb48aeb93d2900394c25dd4074e148e 387
-order 649
+order 647
 module fn fn.wasm sha256:9cd6cd29ef1d44621de30ade72982cee82cc374d506df95c9d094854c3fd3e23 1654 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "values-equal"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-field-slow
 source src/vs/jit_wasm.vs
 span sha256:63cc422e654bce456a048133edaef0cfa46468281dc2e7a8eb0feb1e6c4764ea 305
-order 500
+order 499
 module fn fn.wasm sha256:935dd7750dd211e5361fccf085f36ba9ee530946d0d338e352ee1b4a29ba03bf 1204 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "args"

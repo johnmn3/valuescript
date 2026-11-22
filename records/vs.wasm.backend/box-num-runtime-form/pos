@@ -33,13 +33,13 @@ vs-pos 1 relative
 637 2 13 21 13 107 vs.wasm.backend/call-fi
 639 2 13 66 13 105
 653 2 13 52 13 106
-660 2 -182 82 -182 94
-662 2 13 21 13 107 vs.wasm.backend/call-fi
+660 2 13 21 13 107 vs.wasm.backend/call-fi
 682 2 14 33 14 51
 689 2 14 21 14 70 vs.wasm.backend/call-fi
 691 2 14 52 14 69
 700 2 14 21 14 70 vs.wasm.backend/call-fi
-702 2 -186 42 -186 54
+702 2 -189 54 -189 66
+713 2 14 21 14 70 vs.wasm.backend/call-fi
 722 2 9 15 14 71
 729 2 8 9 14 72
 736 2 5 5 14 74

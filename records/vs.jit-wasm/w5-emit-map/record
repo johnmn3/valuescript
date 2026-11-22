@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-map
 source src/vs/jit_wasm.vs
 span sha256:521126306c571b4aa4e819af6341d2ee7cf43ec1cdba8c82b64d9b38e8046225 2868
-order 544
+order 543
 module fn fn.wasm sha256:ae85d4716a5c3f07acea1019ae68fb1c44c54123e542ddad8a944c2a2a592648 3121 kind=1
 leaf fn 0 "vs.jit-wasm/host-call-abi"
 leaf fn 1 "vs.jit-wasm/coll-base"

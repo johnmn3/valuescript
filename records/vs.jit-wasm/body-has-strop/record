@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/body-has-strop
 source src/vs/jit_wasm.vs
 span sha256:4dd9b6ff668ef09709c86285daf8e7c0f59dc4f1dde84f4999ab373c040053db 47
-order 1111
+order 1109
 module fn fn.wasm sha256:1eae36b07d5bb928934ab13a1e74e84e6a7c0e3817998e4e6ecbc5d979c014b6 398 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"

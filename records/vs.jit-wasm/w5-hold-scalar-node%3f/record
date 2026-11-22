@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-hold-scalar-node?
 source src/vs/jit_wasm.vs
 span sha256:f91cdb0903f5f704587804e5f1939fb9f83f5c16a156bb129aefb355adb3a7fc 539
-order 1147
+order 1145
 module fn fn.wasm sha256:3830f79ce0e523763d8a5aab45a0f226163b28fe58e089d56fc49526efff7ac6 2609 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/callee-off-sym
 source src/vs/jit_wasm.vs
 span sha256:5bc6ac40c14e5a411899b4755d04693386b01499eeb774848c29159763bcd5cd 97
-order 930
+order 928
 module fn fn.wasm sha256:4a4b9a935c0f9ea2f006223b6ee59aef73f0482a3c74fff9af4a131d99e9ec6c 512 kind=1
 leaf fn 0 "vs.jit-wasm/-wsrn"
 leaf fn 1 ""

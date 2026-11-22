@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-cx-keep
 source src/vs/jit_wasm.vs
 span sha256:7ccddd0ae3dfaf534436ce2d861421e3c4a62dbcc1ca6a52f407054c1690d95c 285
-order 680
+order 678
 module fn fn.wasm sha256:a451f58555cd0a94b2066eb300dc2da8a9ecc26c3ab5ecbbff587cba81938730 728 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-const"

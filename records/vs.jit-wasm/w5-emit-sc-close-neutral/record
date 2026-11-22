@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-sc-close-neutral
 source src/vs/jit_wasm.vs
 span sha256:0eb46d453b52e490eddb770987f252b10d262cc3b9f243e40b4e0ebb6d07573f 277
-order 700
+order 698
 module fn fn.wasm sha256:d8d5849f8f31a37b0857f473142123bba7ef0eb298a71bff6ab4cea764e00979 691 kind=1
 leaf fn 0 "vs.jit.wasm-builder/i32-const"
 leaf fn 1 "vs.jit.wasm-builder/local-get"

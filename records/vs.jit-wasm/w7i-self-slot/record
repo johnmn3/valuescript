@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-self-slot
 source src/vs/jit_wasm.vs
 span sha256:584d9d580bfca1dadc12de9ad536368ee99ba5d986b7f8fd832a71902c0b5492 168
-order 924
+order 922
 module fn fn.wasm sha256:e2e3be4fdbadb8171eec5d23f4372903af85087278a7251bd9a6bd872b08870e 748 kind=1
 leaf fn 0 "meta"
 leaf fn 1 "vs.jit-wasm/ir-get"

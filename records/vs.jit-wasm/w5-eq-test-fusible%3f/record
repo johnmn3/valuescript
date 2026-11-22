@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-eq-test-fusible?
 source src/vs/jit_wasm.vs
 span sha256:228300023a36cdfa4d112e2f8c7cc5512a3e2eb5d47c1481c4fb6a709b26c172 1037
-order 627
+order 625
 module fn fn.wasm sha256:635f56610971a3f7d687d3488422e12ec9ef08bafae1910b9eedef7707f91f91 4312 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "args"

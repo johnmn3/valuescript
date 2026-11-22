@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wext-root-env
 source src/vs/jit_wasm.vs
 span sha256:8ad305c626579aa617c5c4b65c27b3b40a4272531224daa98355031d8a493158 100
-order 878
+order 876
 module fn fn.wasm sha256:cfb938f79ce1484605cb76d4daee80a5e30d3345453d0949e4ebbb853b668e05 994 kind=1
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"

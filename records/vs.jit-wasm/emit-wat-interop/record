@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/emit-wat-interop
 source src/vs/jit_wasm.vs
 span sha256:026a59b5a1c13a6347e5e212de7f6f124b3d0dac3e6b5f0ece264a967f48d84e 50
-order 727
+order 725
 module fn fn.wasm sha256:c79877e09500ff2faed8bdb56b63758125336c479afb361b5bd865dc8a53f248 349 kind=1
 leaf fn 0 "vs.jit-wasm/emit-gap"
 layout none

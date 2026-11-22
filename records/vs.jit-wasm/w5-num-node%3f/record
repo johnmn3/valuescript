@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-num-node?
 source src/vs/jit_wasm.vs
 span sha256:9412362b147c73ab075865b15a15baa24d78094c016b798d0a8dbb3094e78909 399
-order 551
+order 550
 module fn fn.wasm sha256:cc7ff9de85a75fb22762a9735f7331bac6c09cbaff8b9a47c7c91772c4cb6d23 1273 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"

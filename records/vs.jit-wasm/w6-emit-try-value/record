@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-emit-try-value
 source src/vs/jit_wasm.vs
 span sha256:63a554ed59d20cfa7ce4606ad717d6abca4dd6bd225a96fbd217d0c93a7aec7d 199
-order 885
+order 883
 module fn fn.wasm sha256:5e28ca848ee6287b62f02f1c4706f6de08372b4febbf82835fb94140b4e90448 548 kind=1
 leaf fn 0 "vs.jit-wasm/w6-value-mt"
 leaf fn 1 "values-equal"

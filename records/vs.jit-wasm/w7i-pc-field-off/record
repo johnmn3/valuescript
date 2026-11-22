@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-pc-field-off
 source src/vs/jit_wasm.vs
 span sha256:abdd7872c632de74deca1addfe1a6e2f84e91b5917430837d1b2cf2f7b1e8dc1 39
-order 943
+order 941
 module fn fn.wasm sha256:ba566ee084e61d9b1b4fd6b9aff271be2264a6dad50e0884aa37c20c06a5e3e0 1291 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"

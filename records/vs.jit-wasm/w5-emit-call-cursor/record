@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-call-cursor
 source src/vs/jit_wasm.vs
 span sha256:e36a3ef0a34703da0dccdf7562e7a907a6b82443b44d3b1aa81e85087ea52f47 8365
-order 621
+order 619
 module fn fn.wasm sha256:c0d7f6c4ec64731bcb4b2fbe7ac41cb98f765c739ec3810ff3b046bbfdef8d8c 12029 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

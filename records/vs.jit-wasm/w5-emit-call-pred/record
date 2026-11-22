@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-call-pred
 source src/vs/jit_wasm.vs
 span sha256:005b3442c4c7fa03a8b4b1ab28b8361263dae59ae519344e1687bcee6c763f5b 16019
-order 616
+order 614
 module fn fn.wasm sha256:3eabb9f0c23ca011897222128293e8ec43e896bd20b2d13e8ca57d35c06e04b9 20743 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

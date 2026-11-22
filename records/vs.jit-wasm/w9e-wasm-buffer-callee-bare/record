@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wasm-buffer-callee-bare
 source src/vs/jit_wasm.vs
 span sha256:e4893b5d7b221c8d4588b6567d6567b7064fd1934ea344fa9c56094a4241f00d 123
-order 1070
+order 1068
 module fn fn.wasm sha256:8ab5b4d45807e5738ebcc4d136bd2512d0331641ba22faf5ace72b3b6d128b14 573 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"

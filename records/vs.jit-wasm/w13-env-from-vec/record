@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w13-env-from-vec
 source src/vs/jit_wasm.vs
 span sha256:26969dee940252d52ba388ecc8a4f6a9fab2fda7afefd0834dfff34dcbc70e99 389
-order 1144
+order 1142
 module fn fn.wasm sha256:279e258cf3f0625709093da9f608e786644ef7b451cad978c8ff9cce544f306e 5632 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"

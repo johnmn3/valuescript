@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung
 source src/vs/jit_wasm.vs
 span sha256:41d805474d19d7f2434181e4ffa2ce6d4f7e4219a4a69a3907e846a60e3c3c03 1621
-order 512
+order 511
 module fn fn.wasm sha256:8ae009269eb9cb74f4d6c534175f3f0f9e6221506d7a46401ff602464f7ea5da 3353 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "values-equal"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/closed-at
 source src/vs/jit_wasm.vs
 span sha256:fd0613775b2804b50e9ea6660082591d5bb9123ec8bef7db6c5a40c1865f5e59 931
-order 1041
+order 1039
 module fn fn.wasm sha256:9686fa90854a03dd036ecbc605b99a9da1cfe80e25ade2db38456fc21150f5ec 4553 kind=1
 leaf fn 0 "meta"
 leaf fn 1 "vs.jit-wasm/ir-get"

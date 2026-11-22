@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-wu-mcn
 source src/vs/jit_wasm.vs
 span sha256:d6b477f8b84692174fecbcfb5c206294910dcc3f7c2913c00658a434589f0d2b 1498
-order 956
+order 954
 module fn fn.wasm sha256:b4cb5a5fc1d66bb82df9a6c2c55e7522e56c17c74582e40f937c6dfd06417b18 3328 kind=1
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"

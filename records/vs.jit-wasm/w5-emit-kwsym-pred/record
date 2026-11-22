@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-kwsym-pred
 source src/vs/jit_wasm.vs
 span sha256:770ce01f5fc82267fe6843b72cb8f84bb509d80e496d594f81d73c6cc00c7ff4 1672
-order 587
+order 586
 module fn fn.wasm sha256:1b72da500b4462cc65eb7fe54bf46cf090693f58c8f297b0d488e74adf78b079 1261 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
 leaf fn 1 "vs.jit.wasm-builder/memory-size"

@@ -4,35 +4,41 @@ vs-pos 1 relative
 446 2 5 3 11 88
 448 2 6 16 6 57
 460 2 6 5 9 109
-462 2 -3 41 -3 76
+462 2 7 11 7 21
 496 2 7 7 9 108
-498 2 -11 32 -11 71 vs.wasm.backend/gap!
+498 2 8 9 8 55 vs.wasm.backend/gap!
 752 2 -28 7 -28 34 and
-764 2 -4 9 -4 26
-846 2 -4 27 -4 56
+764 2 -10 100 -10 120 vs.jit-wasm/ir-if-test
+846 2 -10 60 -10 82
 854 2 -28 7 -28 34 and
-863 2 -11 32 -11 71 vs.wasm.backend/gap!
-867 2 -8 43 -8 91
-880 2 -11 32 -11 71 vs.wasm.backend/gap!
+866 2 8 9 8 55 vs.wasm.backend/gap!
+867 2 -6 57 -6 77 vs.jit-wasm/ir-if-else
+880 2 8 9 8 55 vs.wasm.backend/gap!
+932 2 -29 12 -29 22
+937 2 8 9 8 55 vs.wasm.backend/gap!
 1023 2 7 7 9 108
 1024 2 9 50 9 68
 1031 2 9 38 9 86 vs.wasm.backend/call-fi
 1033 2 9 69 9 85
 1042 2 9 38 9 86 vs.wasm.backend/call-fi
-1044 2 -10 84 -10 125
+1044 2 -5 9 -5 26
+1055 2 9 38 9 86 vs.wasm.backend/call-fi
 1064 2 9 24 9 87
 1071 2 9 9 9 107 vs.wasm.backend/dcall-form
 1073 2 9 93 9 106
 1080 2 9 9 9 107 vs.wasm.backend/dcall-form
+1095 2 -11 93 -11 113 vs.jit-wasm/ir-if-else
+1106 2 -13 57 -13 67 vs.wasm.backend/cx-mb
 1115 2 7 7 9 108
 1116 2 5 3 11 88
-1117 2 10 14 10 27 vs.wasm.backend/rung-s
-1238 2 -11 73 -11 118
-1242 2 10 14 10 27 vs.wasm.backend/rung-s
+1117 2 -3 9 -3 26 vs.wasm.backend/rung-s
+1177 2 -14 74 -14 94 vs.jit-wasm/ir-lit-int
+1238 2 -13 33 -13 77
+1242 2 -14 74 -14 94 vs.jit-wasm/ir-lit-int
 1249 2 10 5 11 87
 1251 2 11 7 11 86
-1256 2 -4 9 -4 26
-1272 2 11 61 11 85
+1256 2 -3 27 -3 77
+1272 2 -11 14 -11 31
 1288 2 11 7 11 86
 1295 2 5 3 11 88
 1296 0 0 0 0 0

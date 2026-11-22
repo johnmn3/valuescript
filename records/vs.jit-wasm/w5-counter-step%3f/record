@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-counter-step?
 source src/vs/jit_wasm.vs
 span sha256:6ec180b0c670ac48e0712ba6f33030a281792f8c7c2353b005bae6ae83938150 227
-order 559
+order 558
 module fn fn.wasm sha256:3cbf0674068bd30292daefe81bb887826931c125b51ad6d1f19dcd9db7a8438c 2100 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

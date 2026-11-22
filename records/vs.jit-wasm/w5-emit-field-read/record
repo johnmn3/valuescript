@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-field-read
 source src/vs/jit_wasm.vs
 span sha256:4ba3383dd8d8f7a92ed1aaf8b9095d4f41408f727e3fa2e49c16d14e3b0accd8 539
-order 501
+order 500
 module fn fn.wasm sha256:ea5633436f85d59a6a356f243f0480e6deca3c2ad0a56765cb19a886e90bfe38 1071 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit.wasm-builder/local-get"

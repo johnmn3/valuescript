@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-cid-leaf?
 source src/vs/jit_wasm.vs
 span sha256:10327211e8ea564224d60a5ec6eaf1f2db6705456aa82ecbfd4565078f50bcd5 298
-order 994
+order 992
 module fn fn.wasm sha256:71343f68b982bc2d7ee36c43543ec60b7c22a32ebe5a290159b3096f5db3c92b 643 kind=1
 leaf fn 0 "values-equal"
 layout value

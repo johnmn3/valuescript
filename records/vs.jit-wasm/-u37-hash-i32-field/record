@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-u37-hash-i32-field
 source src/vs/jit_wasm.vs
 span sha256:5084ba943850fb3b99e25cee2fa018ed3db08ea296f6f646d20f3cb77ee19314 80
-order 1000
+order 998
 module fn fn.wasm sha256:95f6fd6eb22b82610c1fa0244e1e5a69bf73212fccd1c46282b82a6c72d9921d 669 kind=1
 leaf fn 0 "vs.jit-wasm/ir-get"
 leaf fn 1 "vs.jit-wasm/-cid-byte"

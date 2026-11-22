@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/emit-wat-let
 source src/vs/jit_wasm.vs
 span sha256:0d2f8e225a04c5c7e05b05f74adf97117972a7ca8cb047a1976aedcf4f88f1a5 87
-order 715
+order 713
 module fn fn.wasm sha256:a192024c8298178024a1328f3ee444aafbf6311c2105973ee093f7bd46297e84 977 kind=1
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"

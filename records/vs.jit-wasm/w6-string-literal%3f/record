@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-string-literal?
 source src/vs/jit_wasm.vs
 span sha256:e5f47582fda297cd41c53b5b7a3f092782803330c990b617df618a2efdc73830 140
-order 760
+order 758
 module fn fn.wasm sha256:4f079343904ea4f97626da331a781c03e12ba23a53bac1b561bcca372fa9b600 747 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"

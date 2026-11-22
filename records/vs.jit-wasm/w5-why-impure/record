@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-why-impure
 source src/vs/jit_wasm.vs
 span sha256:2ac583aaee77c6bc259eaaa2510e03953b19e975ede5620a9bdecc0162f296a7 1641
-order 691
+order 689
 module fn fn.wasm sha256:97c35542f39a2971d0a5713eba8ea000306b24aa69273187fe9ce26a71efb16f 6590 kind=1
 module clo-9312569f7ccc32dc clo-9312569f7ccc32dc.wasm sha256:a09a2fbd7b191212a3bf8b67cd644be6ef711e5d9ab57ce1d5204c7a2d9e70ff 463 kind=1 cid=clo-9312569f7ccc32dc capc=1 argc=1
 module clo-160455f38b6880ba clo-160455f38b6880ba.wasm sha256:16789d14e511ea3a660adbbc5e44be097bde9314aa798d1622e6a5f444d13957 357 kind=1 cid=clo-160455f38b6880ba capc=1 argc=1

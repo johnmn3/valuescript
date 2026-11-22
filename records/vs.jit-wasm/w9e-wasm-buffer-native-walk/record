@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wasm-buffer-native-walk
 source src/vs/jit_wasm.vs
 span sha256:fd5e9a2e2c231bdbdbee3098ee4617fa936619d02efadb354a04bce2c2724e1c 549
-order 1074
+order 1072
 module fn fn.wasm sha256:a530cea3c495c4cd4b229cd579c7add73118535616e0336eb437d4feae1e4e38 2061 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"

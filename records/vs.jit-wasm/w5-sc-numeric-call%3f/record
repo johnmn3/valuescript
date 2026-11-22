@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-sc-numeric-call?
 source src/vs/jit_wasm.vs
 span sha256:e7994205a13c53a02356122a8635dbaedcaee5e463fd6bcb14ee855564786bb5 103
-order 684
+order 682
 module fn fn.wasm sha256:7ed5013c612722d4d36a98d6e67e5d1defb44b6ec21e320c44bec9e38012f172 1289 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"

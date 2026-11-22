@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-arith-rt-n
 source src/vs/jit_wasm.vs
 span sha256:6e46f314bb9590713bc45fa5632ce381c617affb30fcd7c523c0b502c5c51f1a 156
-order 555
+order 554
 module fn fn.wasm sha256:b73c602c671c4ac33835c8e159639f35753ad7c0cff31869336b330fd6709399 1059 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

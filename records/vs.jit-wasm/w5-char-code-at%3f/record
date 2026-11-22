@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-char-code-at?
 source src/vs/jit_wasm.vs
 span sha256:b3616223db88d1d729782a3182221888d65e251c8746588f44fc0af72dbd3283 366
-order 521
+order 520
 module fn fn.wasm sha256:f84e475a40c451d7a4232a5f78c369accbb1e1007cae7c0f13093acfe1427364 1494 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"

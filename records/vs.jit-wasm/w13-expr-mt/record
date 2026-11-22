@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w13-expr-mt
 source src/vs/jit_wasm.vs
 span sha256:bdffff6c5bdae221c69efcd93c4046af37b1c4ceee9ea90d90e10ebade4642e0 641
-order 1145
+order 1143
 module fn fn.wasm sha256:bc2cfa442e615a561dcbbdb1fa6c24f07a68f545056ea4ff05aec7b4e35ce149 1193 kind=1
 leaf fn 0 "vs.jit-wasm/w13-project"
 leaf fn 1 "values-equal"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-self-local?
 source src/vs/jit_wasm.vs
 span sha256:fd15e7b74b06b37df9c9fad675885f71a6c2b44dd76f34a69fc3fffaec43ce65 96
-order 920
+order 918
 module fn fn.wasm sha256:fad751445d7bcdf01a1adcd39ec2c651c0641e9679dbefb4b2a81ff022111e77 551 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "slot"

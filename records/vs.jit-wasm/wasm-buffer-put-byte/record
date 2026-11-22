@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wasm-buffer-put-byte
 source src/vs/jit_wasm.vs
 span sha256:55ac7723983035bee9ba569dc92e7ccd91c4b34d3bf61054e54d2d8fc28d4c30 82
-order 570
+order 569
 module fn fn.wasm sha256:c49ae075415b1a19cb7eef69917cb5133496f2c34cdc665365ab73480afbc483 373 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 layout none

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/ir-type-key
 source src/vs/jit_wasm.vs
 span sha256:d1b32a6e8e40f5bddd7fe7670bdd4eed1617b6e9a054a4d49faf8478c6f661a6 82
-order 1038
+order 1036
 module fn fn.wasm sha256:9d1465933ec8f459ebc91ea4ab64ea81c796fc86662d4ba143fab7d9477a46d7 901 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"

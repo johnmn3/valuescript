@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-conjslab-hostleg
 source src/vs/jit_wasm.vs
 span sha256:5fa3609fdebfe0d05e472248d81763c3075b7a78ddfccae24afa68daf04d80e8 185
-order 845
+order 843
 module fn fn.wasm sha256:13d52ab54c84b1be3cbf7f6435cca01cd252e747af73210a7690fe99d50e86e0 502 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit-wasm/-wcoff"

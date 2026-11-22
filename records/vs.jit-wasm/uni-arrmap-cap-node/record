@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/uni-arrmap-cap-node
 source src/vs/jit_wasm.vs
 span sha256:13e5cba33f9f92b2d77e29e5f04e0e2e83979bd1529ae5be0331626388451735 204
-order 976
+order 974
 module fn fn.wasm sha256:375b203acb3e14a3319df3280c2a7316acea7570d52e5411cc74a0888d96161c 3021 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-wu-arrmap"
 leaf fn 1 "values-equal"

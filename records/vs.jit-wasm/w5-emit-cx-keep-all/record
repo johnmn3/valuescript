@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-cx-keep-all
 source src/vs/jit_wasm.vs
 span sha256:d77fdb7c444b11859e5ab680a3a519cab9ee63e81feb27bc6d25f6a328141c6b 248
-order 682
+order 680
 module fn fn.wasm sha256:9026116b5bc92064f9a5b6783b14278fdc7bcc505f99963d5d08b42dc9767ec0 3524 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"

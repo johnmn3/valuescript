@@ -7,6 +7,8 @@ vs-pos 1 relative
 476 2 6 66 6 106 vs.wasm.backend/d-emit-idx
 899 2 6 43 6 109 vs.wasm.backend/elem-addr-form
 949 2 -1 14 -1 79 vs.wasm.backend/ld32
+992 2 -138 78 -138 94
+1017 2 -1 14 -1 79 vs.wasm.backend/ld32
 1088 2 6 14 6 113 vs.wasm.backend/slab-guard-form
 1579 2 -1 5 -1 90
 1598 0 0 0 0 0

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-ah-noreturn-callee?
 source src/vs/jit_wasm.vs
 span sha256:14503693b6968e9b27f4dd73831cb1e9d72616bf9a28f01ae5829779c24025f8 100
-order 1161
+order 1159
 module fn fn.wasm sha256:d47a9e4a6d8e2a4b8f6ee943e2c4604874484fc44c13dab599cc87c4638bd1f6 469 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"

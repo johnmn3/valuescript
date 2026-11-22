@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wuni-emit-set
 source src/vs/jit_wasm.vs
 span sha256:d1ed4211632c9fc24e61fa7b7135ca114dd13ac80aee135e65da7927d66a182d 526
-order 788
+order 786
 module fn fn.wasm sha256:5aa60cab447144e6dc609b96ea2dd6fc96c74dc9cb6d715e1daf4d820d77617b 774 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 1 "items"

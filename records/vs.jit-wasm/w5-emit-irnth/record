@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-irnth
 source src/vs/jit_wasm.vs
 span sha256:98d15df87f012df3f1e0d1921221ff5c0cf0b582e7f30b9f47199b7252370813 1088
-order 613
+order 611
 module fn fn.wasm sha256:5d01a5950a6a86c39802947c77f52b45c63fda1b5a859ef0d16e6b6fccc66d72 1110 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

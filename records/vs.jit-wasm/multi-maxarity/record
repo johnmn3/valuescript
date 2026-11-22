@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/multi-maxarity
 source src/vs/jit_wasm.vs
 span sha256:689a05d767f585308de90fc3d56bdd621404a5bb17b17e7d334d92be6fc9662a 117
-order 1039
+order 1037
 module fn fn.wasm sha256:18e76b9c80037835553664a98040027afaef830117201b92a90e18d8bd38a315 686 kind=1
 leaf fn 0 "_multiArity"
 leaf fn 1 "_multiMaxArity"

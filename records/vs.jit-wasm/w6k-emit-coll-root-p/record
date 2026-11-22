@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-coll-root-p
 source src/vs/jit_wasm.vs
 span sha256:b888f9688750e9d1b9e702a8b4c06d88692ccc1523847e8266dc4779111e0447 258
-order 896
+order 894
 module fn fn.wasm sha256:a3b2e4b7615cc9d7593bf42a21bbd86db52b08117667627506570be7fa6473d8 1065 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit.wasm-builder/local-get"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-apply-fold-fx
 source src/vs/jit_wasm.vs
 span sha256:bcde8115a5cbffac9010eccfae635da25a05f74432aa5b31128f3860680239a4 155
-order 568
+order 567
 module fn fn.wasm sha256:27a4ff1b2f86c096240b540b87d4e0a7ad835faa30faaf4d769e48ec60cbb8a4 619 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-wsrn"

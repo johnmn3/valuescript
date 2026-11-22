@@ -24,7 +24,7 @@ vs-pos 1 relative
 1152 2 -9 32 -9 131
 1160 2 8 9 8 68 and
 1246 2 5 7 58 52 cond
-1248 2 6 9 6 64 vs.jit-wasm/call-arg
+1248 2 -12 20 -12 27 vs.jit-wasm/call-arg
 1305 2 -3 26 -3 88 vs.wasm.backend/d-w6k-emit-is-ref
 1390 2 5 7 58 52 cond
 1391 2 10 14 10 24

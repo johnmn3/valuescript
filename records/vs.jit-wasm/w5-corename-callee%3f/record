@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-corename-callee?
 source src/vs/jit_wasm.vs
 span sha256:dfadfaef3e6bce4330565a90743190c86e9e3aadbce056c97b031539142f84d1 136
-order 830
+order 828
 module fn fn.wasm sha256:54aec4784a78b1c88df954884d1227bca582bd5c12dcc3cb405d1d78f5c05aae 709 kind=1
 leaf fn 0 "core-name"
 leaf fn 1 "values-equal"

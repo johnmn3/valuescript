@@ -1,16 +1,13 @@
 == fn
 vs-pos 1 relative
 341 2 2 7 2 25 vs.jit-wasm/-u5-symref?
-886 2 -98 7 -98 24
-938 2 2 7 2 25 vs.jit-wasm/-u5-symref?
 940 2 2 3 4 8
-942 2 -88 25 -87 76
-946 2 3 25 3 55 vs.jit-wasm/-ir-slab-get
-1044 2 -125 7 -125 24
-1052 2 3 25 3 55 vs.jit-wasm/-ir-slab-get
-1071 2 -110 7 -110 24
-1144 2 3 25 3 55 vs.jit-wasm/-ir-slab-get
+942 2 3 25 3 55 vs.jit-wasm/-ir-slab-get
 1966 2 3 13 3 56 vs.jit-wasm/-u5-strget
+1978 2 -116 7 -116 24
+1991 2 3 13 3 56 vs.jit-wasm/-u5-strget
+2107 2 -88 25 -87 76
+2111 2 3 13 3 56 vs.jit-wasm/-u5-strget
 2122 2 3 5 3 77
 2124 2 3 62 3 70
 2261 2 3 58 3 76

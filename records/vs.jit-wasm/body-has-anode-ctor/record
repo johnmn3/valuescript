@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/body-has-anode-ctor
 source src/vs/jit_wasm.vs
 span sha256:f07baa38b76ce1772bccaf87dae118764928df3e3dcc2292ef97c044b4a64ceb 52
-order 1109
+order 1107
 module fn fn.wasm sha256:c01bdd4c7bd1b8f8202ac35151309baaf4b7c5e5104f4e51be86183d0cc69825 398 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"

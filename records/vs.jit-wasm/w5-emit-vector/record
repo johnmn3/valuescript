@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-vector
 source src/vs/jit_wasm.vs
 span sha256:56b7e1bff0523776b7fe474cd528e1f8e94e2660e9c31fb1a12a07f0c238a546 1013
-order 543
+order 542
 module fn fn.wasm sha256:fbdcbde4c051958c74d225c2286e49e3cac604454c6fa46563258fc8a9175fb1 1194 kind=1
 leaf fn 0 "vs.jit-wasm/host-call-abi"
 leaf fn 1 "vs.jit-wasm/coll-base"

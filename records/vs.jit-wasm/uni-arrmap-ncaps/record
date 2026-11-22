@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/uni-arrmap-ncaps
 source src/vs/jit_wasm.vs
 span sha256:bdfa3f0756a909c46438985553640fd70948aa89d19fec9352bcb7202e1f92c7 105
-order 975
+order 973
 module fn fn.wasm sha256:fb6a2dd436daa80a3f8e5abf1864d1efae39a6b91fd66dca178b59127c3bebc6 1981 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-wu-arrmap"
 leaf fn 1 "values-equal"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-fn-call-method?
 source src/vs/jit_wasm.vs
 span sha256:24f606b84ec8a5dcff4a76e52fd073ebe2c3068c2343a830c8a4915a7690e458 444
-order 765
+order 763
 module fn fn.wasm sha256:51355cd71c1788c5df31db08b15f2eb7103a3b15ef95e539d9df53afacb503fa 1962 kind=1
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"

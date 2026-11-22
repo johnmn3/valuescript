@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-ah-cand?
 source src/vs/jit_wasm.vs
 span sha256:2d6a76d5bb2b5b6b2041d5637d13cda98cfce88147a2f7d30a826e2db5e2fd9d 132
-order 1160
+order 1158
 module fn fn.wasm sha256:4d7951dda824a036c3cd5bee9e5429057bff9de4d230d1e98685b066bc46a170 737 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

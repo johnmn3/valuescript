@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-heapclass-pred-x
 source src/vs/jit_wasm.vs
 span sha256:5e91c2c171220cd8dc6a5f464f90acdd34bc0a5fac59832452cac0d321105531 1100
-order 599
+order 598
 module fn fn.wasm sha256:f0678618f5f0c053fc6474f76bae2895901cf407d8c1b0ec05621c50887eb86a 1544 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

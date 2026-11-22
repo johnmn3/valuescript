@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-body-has-mcn-slab
 source src/vs/jit_wasm.vs
 span sha256:b1e435c227f6b2b462220373360d9a70f1d9b1370f42d423b591f2602c9733c7 54
-order 1135
+order 1133
 module fn fn.wasm sha256:d5eaa75b20dfd4d8c52f1f9abe90936ba240cd60728ec51abbe9ed35088db28d 394 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"

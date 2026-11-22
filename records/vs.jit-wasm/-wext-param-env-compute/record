@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-wext-param-env-compute
 source src/vs/jit_wasm.vs
 span sha256:5ec3cde3ac9135bb1ef8c2da4b1cbbf714f03d80be789837f3327165baf64e16 742
-order 870
+order 868
 module fn fn.wasm sha256:38c984634b63a610f22fe5ff1637d87009078fa0225e3bc7645f68961189e32b 811 kind=1
 leaf fn 0 "vs.jit-wasm/whost-param-env"
 leaf fn 1 "vs.jit-wasm/w5-env-put"

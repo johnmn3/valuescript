@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-sc-open
 source src/vs/jit_wasm.vs
 span sha256:a96fca2bc28661cbc5c637a7cedbb9d81020847aa624109ca206be7628180b00 185
-order 698
+order 696
 module fn fn.wasm sha256:8b23c467a4826f521087cfe7a06292e378ac7e6eed807a2c09e05d5c28d13d5e 596 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-call"

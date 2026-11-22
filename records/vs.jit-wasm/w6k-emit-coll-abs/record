@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-coll-abs
 source src/vs/jit_wasm.vs
 span sha256:4d4c21d603d8920fa1ff43408fe571a896dc4d246f987f6992e020ebb973b4a3 121
-order 901
+order 899
 module fn fn.wasm sha256:7415094ded9c06ce20149f865ed852c971f9d317e53ab8a11afe558773a9b703 600 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand-c"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"

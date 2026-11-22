@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-el?
 source src/vs/jit_wasm.vs
 span sha256:aeaff0448909b3a49e512dbde0502aadc44961914f8be4de4c012b60c5e6fd67 189
-order 1117
+order 1115
 module fn fn.wasm sha256:61653d4608ff61b3520a1432186eecdfe9503292bccff80c1f17ea98e5334f87 1049 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-rd-pre-slot
 source src/vs/jit_wasm.vs
 span sha256:0b348103baeec1cd529ed33c23fb9a7a5d0cf8931113bba3a6a93439d0013a95 38
-order 939
+order 937
 module fn fn.wasm sha256:7008cd64792e385352e618547c0e5606273ddcb0821bdc1d0f44113b86a1cdbe 1291 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"

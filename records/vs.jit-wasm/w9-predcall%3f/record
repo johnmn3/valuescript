@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-predcall?
 source src/vs/jit_wasm.vs
 span sha256:5d62e85fb242de853b2ad4d626484cffb7c7e1f8a44d7318d68d9f9a2ea10b8f 1830
-order 1127
+order 1125
 module fn fn.wasm sha256:2dbe2cfb8f0d1277d2de9b8dd83e6770e48f2fdd4e6d8a15307f125dbc8c2922 7400 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"

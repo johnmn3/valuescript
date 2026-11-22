@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wuni-code-begin
 source src/vs/jit_wasm.vs
 span sha256:19d67a4e0d9355596e56327dabfc4ca833a01ea68812f84950bac03cf36a7433 690
-order 867
+order 865
 module fn fn.wasm sha256:f18c4b3d14457ff79fbb40f4159eed95be5e1307ef91e854e8aef4c993281950 637 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-length"

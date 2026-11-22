@@ -64,8 +64,6 @@ vs-pos 1 relative
 7685 2 -44 9 -44 42 vs.jit-wasm/w9-el?
 8391 2 26 43 32 51
 8393 2 27 55 27 72 vs.jit-wasm/ir-type-key
-8476 2 -32 29 -32 63 vs.jit-wasm/w9-el?
-8481 2 27 55 27 72 vs.jit-wasm/ir-type-key
 8889 2 27 45 31 62
 8891 2 29 49 29 67
 8990 2 28 47 31 61 cond

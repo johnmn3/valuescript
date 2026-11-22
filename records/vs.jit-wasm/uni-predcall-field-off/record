@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/uni-predcall-field-off
 source src/vs/jit_wasm.vs
 span sha256:ae510dbb88952b4422701834fe9d0b3901116469465027ec847c0cbc287ec27b 109
-order 969
+order 967
 module fn fn.wasm sha256:c58614122fb74af8e1b2fcfbae0f93de6e608550b860a48b432c441d9b373fc3 1479 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-wu-predcall"
 leaf fn 1 "values-equal"

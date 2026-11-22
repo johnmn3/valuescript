@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6z-emit-frame-slot-addr
 source src/vs/jit_wasm.vs
 span sha256:4b23a4d92520fbe82db917bd87f702f7a2b461d7241bcfb26dcca9b855ce8db1 1568
-order 910
+order 908
 module fn fn.wasm sha256:bb1cdaee2ddfc8eeb9c32ed15cc19eb56d67d47f3432013d2386cb635be72500 1879 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

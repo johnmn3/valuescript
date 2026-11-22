@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-tail-after-slash
 source src/vs/jit_wasm.vs
 span sha256:3c012dc22721e658e9cfe34fac90b18e226c08a72766d03dda0b3425d95b8a64 136
-order 929
+order 927
 module fn fn.wasm sha256:51b5840146538b3361fee2a6bfd50aa0176bdeca4d1e62d3292cee38ee9e325c 448 kind=1
 leaf fn 0 "lastIndexOf"
 leaf fn 1 "/"

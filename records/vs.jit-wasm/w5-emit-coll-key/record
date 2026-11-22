@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-coll-key
 source src/vs/jit_wasm.vs
 span sha256:ac1c44fe43cc9749235d751fc9f22ccf32e8ae382d4de9775adb1b693e5f5869 387
-order 541
+order 540
 module fn fn.wasm sha256:99edde94b5f65b29b9f94aa3b7eefa9d52db4203825d72afbc2391e8a5a366c5 1428 kind=1
 leaf fn 0 "vs.jit-wasm/coll-base"
 leaf fn 1 "values-equal"

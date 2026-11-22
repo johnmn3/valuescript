@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-spread-off
 source src/vs/jit_wasm.vs
 span sha256:7a6869f98941fb25b97eb9f246fe8d67cc27df1e8f807c9002d6bd2dc55a52fb 212
-order 796
+order 794
 module fn fn.wasm sha256:29c73b6aea1119123d0e584a49f815069f7446263a1d123cda3f9fe15b500415 548 kind=1
 leaf fn 0 "vs.jit-wasm/uni-callee-name"
 leaf fn 1 ""

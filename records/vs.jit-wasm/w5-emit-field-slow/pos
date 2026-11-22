@@ -21,10 +21,13 @@ vs-pos 1 relative
 685 2 7 21 7 34
 694 2 -4 90 -4 107 vs.jit-wasm/ir-call-argc
 710 2 -4 24 -4 70
+793 2 -3 32 -3 49 vs.jit-wasm/call-arg
+844 2 -4 24 -4 70
 847 2 -4 90 -4 107 vs.jit-wasm/ir-call-argc
 864 2 -6 67 -6 80
-926 2 -2 32 -2 49 vs.jit-wasm/call-arg
-951 2 -6 67 -6 80
+875 2 -2 19 -2 50
+913 2 -2 32 -2 49 vs.jit-wasm/call-arg
+925 2 -2 19 -2 50
 955 2 7 35 7 87
 957 2 7 65 7 75
 964 2 7 35 7 87

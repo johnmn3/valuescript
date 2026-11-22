@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-mc-elempos
 source src/vs/jit_wasm.vs
 span sha256:c3e1abf5f01b55a50232d44d44e417437dc42a52d2918739b98e87ef120def7f 37
-order 941
+order 939
 module fn fn.wasm sha256:c82c964ba19cf046d6645794688e4a7c56768914eda539cba8ae3e0b8d0ec313 1291 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"

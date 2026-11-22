@@ -5,9 +5,7 @@ vs-pos 1 relative
 352 2 2 34 2 42
 489 2 2 30 2 58
 496 2 2 46 2 57 vs.jit-wasm/-vnth
-917 2 -12 24 -12 42
-1095 2 2 46 2 57 vs.jit-wasm/-vnth
-1244 2 -4 31 -4 39
+1244 2 -18 45 -18 57 vs.jit-wasm/ir-count
 1253 2 2 46 2 57 vs.jit-wasm/-vnth
 1354 2 2 30 2 58
 1355 0 0 0 0 0

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-pure-cap?
 source src/vs/jit_wasm.vs
 span sha256:52c938854e4319cbf600316850daf074b065278782adacf95a5d871e090864be 443
-order 949
+order 947
 module fn fn.wasm sha256:22d7f7070e6158b88b55dcb0c10dded1594f44c83aad39ad0db6f90bded1ef21 1118 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"

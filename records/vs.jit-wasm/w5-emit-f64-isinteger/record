@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-f64-isinteger
 source src/vs/jit_wasm.vs
 span sha256:3e57d3aef6c0c893d9ba04ab3b95fd014ce0eadf0caefc9b784a4e9f78da38fb 989
-order 584
+order 583
 module fn fn.wasm sha256:ebc87c2dcc82cdeaf3b4dc0af58e9d12a270ff2a17a603da74361dfacd0efd62 730 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit.wasm-builder/local-tee"

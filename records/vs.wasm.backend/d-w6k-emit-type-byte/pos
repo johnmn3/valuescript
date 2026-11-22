@@ -1,39 +1,43 @@
 == fn
 vs-pos 1 relative
-348 2 6 11 6 21 vs.wasm.backend/w6k-s
-395 2 -35 55 -35 76
+348 2 -20 25 -20 56
+368 2 6 11 6 21 vs.wasm.backend/w6k-s
+395 2 6 3 22 71
 397 2 7 13 7 32 vs.wasm.backend/d-w6k-emit-tag
-467 2 -35 55 -35 76
+467 2 6 3 22 71
 469 2 8 14 22 64
 474 2 8 37 8 83 vs.wasm.backend/d-w6k-emit-operand-to-scratch
+501 2 -35 55 -35 76
+515 2 -28 13 -28 46
+519 2 8 37 8 83 vs.wasm.backend/d-w6k-emit-operand-to-scratch
 550 2 9 12 22 63
 567 2 9 43 9 71
 581 2 9 12 22 63
-585 2 -3 13 -3 142
-602 2 -7 21 -7 65 vs.wasm.backend/d-w6k-emit-handle-p
-1106 2 -3 13 -3 142
-1110 2 11 24 22 61
+585 2 -7 21 -7 65 vs.wasm.backend/d-host-operand
+602 2 -6 22 -6 59 vs.wasm.backend/d-w6k-emit-handle-p
+1106 2 -7 21 -7 65 vs.wasm.backend/d-host-operand
+1110 2 -16 9 -16 102 and
 1127 2 11 55 11 88 vs.wasm.backend/d-w6k-emit-lo-eq
 1614 2 12 30 12 147
 1631 2 12 61 12 138
-1636 2 12 89 12 135
+1636 2 -7 40 -7 60 vs.jit-wasm/call-arg
 1661 2 12 61 12 138
 1672 2 12 30 12 147
 1689 2 13 30 22 60
-1706 2 -4 11 -3 143 vs.wasm.backend/d-w6k-emit-lo-eq
-1796 2 -28 13 -28 46
-1800 2 -4 11 -3 143 vs.wasm.backend/d-w6k-emit-lo-eq
+1706 2 13 61 13 93 vs.wasm.backend/d-w6k-emit-lo-eq
 2193 2 13 30 22 60
-2197 2 -34 40 -34 60 vs.jit-wasm/call-arg
+2197 2 -61 23 -61 113 vs.wasm.backend/ld32
 2214 2 14 67 14 98 vs.wasm.backend/d-w6k-emit-lo-eq
-2701 2 -34 40 -34 60 vs.jit-wasm/call-arg
+2701 2 -61 23 -61 113 vs.wasm.backend/ld32
 2705 2 15 42 22 58
 2722 2 15 73 15 97 vs.wasm.backend/d-w6k-emit-lo-eq
+2808 2 -5 79 -5 95
+3071 2 15 73 15 97 vs.wasm.backend/d-w6k-emit-lo-eq
 3189 2 16 48 19 87
-3206 2 -19 11 -17 107
-3211 2 -55 9 -55 106 and
+3206 2 17 54 17 141
+3211 2 17 81 17 110
 3229 2 17 111 17 140
-3247 2 -19 11 -17 107
+3247 2 17 54 17 141
 3254 2 16 48 19 87
 3256 2 19 54 19 86
 3268 2 16 48 19 87
@@ -46,10 +50,10 @@ vs-pos 1 relative
 3398 2 21 54 21 122
 3413 2 20 48 22 57
 3424 2 15 42 22 58
-3431 2 -34 40 -34 60 vs.jit-wasm/call-arg
+3431 2 -61 23 -61 113 vs.wasm.backend/ld32
 3438 2 13 30 22 60
-3445 2 11 24 22 61
-3452 2 -3 13 -3 142
+3445 2 -16 9 -16 102 and
+3452 2 -7 21 -7 65 vs.wasm.backend/d-host-operand
 3459 2 9 12 22 63
 3466 2 8 14 22 64
 3473 2 8 5 22 70

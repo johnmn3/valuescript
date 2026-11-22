@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-w2-int-lit?
 source src/vs/jit_wasm.vs
 span sha256:d297cbf0b554b17f7129c7b8b56a1107380a425ac9efe97469aa9fbae10a4528 94
-order 1086
+order 1084
 module fn fn.wasm sha256:a298324a4547e30acff6979351857661f225173fea426f725a62341f9995cff0 1051 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"

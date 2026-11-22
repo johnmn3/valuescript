@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-328 2 -26 31 -26 75 vs.wasm.backend/d-emit-as
-332 2 5 18 5 28 vs.wasm.backend/cx-mb
-345 2 5 3 5 29
-352 2 -25 31 -25 75 vs.wasm.backend/d-emit-as
+328 2 -14 32 -14 52 vs.jit-wasm/call-arg
+332 2 -34 79 -34 115
+345 2 -24 34 -24 70
+352 2 -13 9 -13 62 and
 356 0 0 0 0 0

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/call-external
 source src/vs/jit_wasm.vs
 span sha256:c5fd4af4715e4b42eb07f4ca3a0015dbfde4d58b1a628e297ac9e6887cee988d 193
-order 934
+order 932
 module fn fn.wasm sha256:e5aa4ca4b2996e1b3600bd2d4d27a8ad40350d0c55952fc53b4fd588cb09bb29 783 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"

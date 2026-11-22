@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-scan-caps
 source src/vs/jit_wasm.vs
 span sha256:72e549c8844eaabaac65ac43a0004e3e2a6ad3a53fd8b4b62bc134e72dcddbe5 231
-order 953
+order 951
 module fn fn.wasm sha256:0c668be6483ccb5d14cbd328359a5462f3146124730b6c5cadec408e2ad4c6e3 2047 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "slot"

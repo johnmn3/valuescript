@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-veckey-int
 source src/vs/jit_wasm.vs
 span sha256:b20861faa841bd9fabeba38bf4041352f7dc9eb32a4fcb350695ef16543b1db2 345
-order 907
+order 905
 module fn fn.wasm sha256:703817251549c21b55a74a3c4235ad990502ae66e299056806ba8ac95b5dcd21 1104 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand-c"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"

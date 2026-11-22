@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-typed
 source src/vs/jit_wasm.vs
 span sha256:c578a29d13b85f38e9fe306a92c6db4a4193220c34953143bbec799fc6ac4a79 245
-order 537
+order 536
 module fn fn.wasm sha256:7fc81c81afa93223e5a262017c26467de60a1a2ca5302ad8c00d082b79d669c4 488 kind=1
 leaf fn 0 "vs.jit-wasm/rt-pos-enter"
 leaf fn 1 "vs.jit-wasm/w5-emit-typed-node"

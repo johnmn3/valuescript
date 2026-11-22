@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 327 2 2 3 2 50
-329 2 2 28 2 45 vs.jit-wasm/call-arg
+329 2 -13 36 -13 48 vs.jit-wasm/call-arg
 450 2 2 3 2 50
 459 0 0 0 0 0
 460 2 3 7 3 23

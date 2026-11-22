@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/uni-reduce-reducer-off
 source src/vs/jit_wasm.vs
 span sha256:5764bbe7842ad51c7f49f1eda4562b9888d2f215b87411f7421f013b670af2ad 127
-order 960
+order 958
 module fn fn.wasm sha256:fb537e663f1c9202563d618dd2b5aa01b63446631c0e6cabbc9cd09dad610ccf 1514 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-wu-reduce"
 leaf fn 1 "values-equal"

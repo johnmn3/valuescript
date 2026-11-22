@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/uni-mcn-kind
 source src/vs/jit_wasm.vs
 span sha256:a4b5e67ce7d79fcbc13587df07ba9d5d1e0398a4699bae2a80b2aeef5f74cdc5 61
-order 963
+order 961
 module fn fn.wasm sha256:c91a25b1ede626dd348a7b4f0dfb2bf056eb63b509239cec5a975e669942560a 514 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-wu-mcn"
 layout value

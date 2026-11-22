@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-emit-host-operand-c
 source src/vs/jit_wasm.vs
 span sha256:ecf106ecede85829f9e4c5cd054cbace49372eda2874d2808c6fb9d8372d0a58 1394
-order 761
+order 759
 module fn fn.wasm sha256:e6d560392c0f5807c637fffb96ce2dfa1bfd81f5fdcfd424304e085a601fd1b9 2524 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"

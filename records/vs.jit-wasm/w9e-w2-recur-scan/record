@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-w2-recur-scan
 source src/vs/jit_wasm.vs
 span sha256:0f805689f4469ea3b74d5f902015b1c65c582f11d6a11fbc61b29cc42714de27 1600
-order 1088
+order 1086
 module fn fn.wasm sha256:6c316768d7fd9ed065ec8d8de2294beb7c55a7400b196129da59894b8a5d6d95 5217 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"

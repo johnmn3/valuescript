@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-hit?
 source src/vs/jit_wasm.vs
 span sha256:14dea58fdb38e1b89beea83b3180ddaf264dbe46ae7dbe3229b1d50698188804 301
-order 1129
+order 1127
 module fn fn.wasm sha256:59ea7210541e45a05826cb65ac30003dfda1cbf706388e0540fe8e7228a0581a 1055 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w9-map-kind"

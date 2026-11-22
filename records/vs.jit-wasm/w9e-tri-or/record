@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-tri-or
 source src/vs/jit_wasm.vs
 span sha256:b6d15cb702efed99f8824311627a1f4c2ba8b88ebd47f79c3449da5242f0381c 87
-order 1069
+order 1067
 module fn fn.wasm sha256:8396bb7cd8168e326c3b58816eaa1906cb81e9a213f41f7b3acc55e2b7a3dc95 635 kind=1
 leaf fn 0 "values-equal"
 layout value

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-guard-test-one
 source src/vs/jit_wasm.vs
 span sha256:1f2d34804ff790483fa29c8199682ff0fed46326251cb8e8581d26ba3d22a4de 1076
-order 527
+order 526
 module fn fn.wasm sha256:e681a413b7558a6316087970b60fb755d597dc5385e4eae0b29a6a26936443b9 1024 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-eqz"

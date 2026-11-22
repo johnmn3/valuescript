@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/emit-wat-try
 source src/vs/jit_wasm.vs
 span sha256:69e17bfdd81037b49eeb5b598ab5435be23c706aefcef23cc18edcc48eb13879 46
-order 724
+order 722
 module fn fn.wasm sha256:c79877e09500ff2faed8bdb56b63758125336c479afb361b5bd865dc8a53f248 349 kind=1
 leaf fn 0 "vs.jit-wasm/emit-gap"
 layout none

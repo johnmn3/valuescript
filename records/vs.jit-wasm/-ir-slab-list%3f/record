@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-ir-slab-list?
 source src/vs/jit_wasm.vs
 span sha256:52a6ed19dd33f4c82ca682064782303ae283cfd5d0bc9b21fe38e53aed2babe0 103
-order 984
+order 982
 module fn fn.wasm sha256:59552793e2715a0b15738b36787a049c8ee2b17ee3c4e7bb54d8685fbc5b5380 682 kind=1
 leaf fn 0 "values-equal"
 inline vs.jit-wasm/-ir-slab-type-key

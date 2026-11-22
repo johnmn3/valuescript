@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/body-has-coll
 source src/vs/jit_wasm.vs
 span sha256:a23194008f57bb7431d34bf74ab929d557dfe41ed78de1d1a111b8b0ced21b0d 66
-order 928
+order 926
 module fn fn.wasm sha256:09a107e185bc61a7cdfb3b29d38b4ec50a297c3e2361c71786297344acb31e6f 396 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"

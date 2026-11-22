@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-scan-args
 source src/vs/jit_wasm.vs
 span sha256:e3c4989754d73eb980c832748ef6b49a07365e9abdbe57ec4c5336a67f8c522d 632
-order 1120
+order 1118
 module fn fn.wasm sha256:d7eeea2fd6f32642caf7c82b50b433a5c66f6d7689cdb36b93fccc8bbb294856 1823 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"

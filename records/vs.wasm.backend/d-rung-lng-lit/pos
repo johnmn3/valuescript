@@ -5,7 +5,7 @@ vs-pos 1 relative
 337 2 5 41 5 126
 342 2 5 103 5 123 vs.jit-wasm/call-arg
 399 2 5 88 5 124 vs.jit-wasm/ir-lit-int
-401 2 -1 93 -1 113 vs.jit-wasm/call-arg
+401 2 -16 73 -16 147 vs.jit-wasm/call-arg
 415 2 5 78 5 125 vs.wasm.backend/int-form
 437 2 -2 92 -2 139 vs.wasm.backend/int-form
 521 2 -2 31 -2 144

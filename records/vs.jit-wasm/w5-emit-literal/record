@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-literal
 source src/vs/jit_wasm.vs
 span sha256:57eadd922ef57318c0dd12d2332a6e6b56054629a1c15e359790e69af2667c78 5077
-order 539
+order 538
 module fn fn.wasm sha256:1e579b44fe2f20f2b63f7b5ca00625e4ebefb2c6b1056136be12d9e3a19fae8d 4871 kind=1
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"

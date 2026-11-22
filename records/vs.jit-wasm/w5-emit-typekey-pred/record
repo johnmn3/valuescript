@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-typekey-pred
 source src/vs/jit_wasm.vs
 span sha256:e19627ceebe41ae8ec51341b23690167180825f8e966c0a1dc6885689af0b0bc 1213
-order 580
+order 579
 module fn fn.wasm sha256:c5fbfe29192c78321a1dfc2618b0ff6be2d28c02cbbe2ea9b9efe9da39229930 2652 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
 leaf fn 1 "vs.jit.wasm-builder/memory-size"

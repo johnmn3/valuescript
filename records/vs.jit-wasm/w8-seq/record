@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w8-seq
 source src/vs/jit_wasm.vs
 span sha256:9591942f620cd410632f008a0b754881321b39f1c2282d143c0a2cde5c68ca1f 248
-order 1098
+order 1096
 module fn fn.wasm sha256:24bf5c938084052801bdf5a568d6fbb6b0278a8a39aca8e88126eb848290936f 1499 kind=1
 leaf fn 0 "vs.jit-wasm/-ir-slab-unbox-form"
 leaf fn 1 "values-equal"

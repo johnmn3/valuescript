@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-arity-fields
 source src/vs/jit_wasm.vs
 span sha256:85220e0d29026860eb94a6ab62de7c543d465101e42f91a659da82a2c4c50453 895
-order 1067
+order 1065
 module fn fn.wasm sha256:07785d13319e1d5e761b35be3c5238d6388db43edf6c56bea906626c878910b7 2807 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
 leaf fn 1 "vs.jit-wasm/w7i-node-ref"

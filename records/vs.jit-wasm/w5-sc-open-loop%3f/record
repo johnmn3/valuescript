@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-sc-open-loop?
 source src/vs/jit_wasm.vs
 span sha256:b7a02d02870f431ae5f9ccfdc426bb71a2a65ffa951896fcf9b54df51921181d 373
-order 697
+order 695
 module fn fn.wasm sha256:642475392a686690db32e102bbe5c0786efbea15a74a8696bf84bdb54da0bbcc 2052 kind=1
 leaf fn 0 "vs.jit-wasm/w5-sc-open?"
 leaf fn 1 "vs.jit-wasm/w5-f3-mask-memo"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-str-eq?
 source src/vs/jit_wasm.vs
 span sha256:4060603032d1c7da4ca59737bcaf75283fc524e43f5dfaac046d758c6b95160c 271
-order 575
+order 574
 module fn fn.wasm sha256:12adf7ae919d9d349571a976c033125a52bb9fe2975c2ec8810961164c0b5a16 2480 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

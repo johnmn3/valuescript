@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-has-other-valtype?
 source src/vs/jit_wasm.vs
 span sha256:14d4e2569468dda1258cbff3f6cc4390927a646c69b2e9f667c70f428eb8fca3 326
-order 560
+order 559
 module fn fn.wasm sha256:c6c236df1d7b6fe50698f2b7ec818da300119f7092496d9f85c0af0d96206627 4879 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-sc-elide?
 source src/vs/jit_wasm.vs
 span sha256:07b4524ba3613a00ca094fe68d56227ed9f060b8936b396d2549e76c87dec09f 603
-order 688
+order 686
 module fn fn.wasm sha256:114feda41388d41e87f2c8f14e6a783916b5bbfd4abf189e1fb37f9088cf56be 1737 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-cx-depth
 source src/vs/jit_wasm.vs
 span sha256:10f1accedcd9561d602573d3f7bdcab0d875d8a43f770ac31f499d8d96c6de2d 98
-order 671
+order 669
 module fn fn.wasm sha256:4468527d3c6b1365fa7748ae3aae453f486f3ffd522374524b08734913b3d9d5 577 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 inline vs.jit-wasm/w5-cx-key

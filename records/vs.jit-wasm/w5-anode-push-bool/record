@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-anode-push-bool
 source src/vs/jit_wasm.vs
 span sha256:4cc1a06709f38567fbf336067e150bffe50f763dda1e308ce2791dffdf4f92d2 131
-order 852
+order 850
 module fn fn.wasm sha256:409fe42c03889043c9503758ffd71ac2ae02e9d9f15e704ed389fb64e638d2c9 440 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand-c"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-call"

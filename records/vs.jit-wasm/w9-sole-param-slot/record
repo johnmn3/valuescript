@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-sole-param-slot
 source src/vs/jit_wasm.vs
 span sha256:b6cfd64ec5a2cdfeefdec616c1f154b7a03d0674ad9990ef6b39cec905b775fe 222
-order 1119
+order 1117
 module fn fn.wasm sha256:37f854ebe2ee40b0fbc88ababe3f9cf73585789f49a9816391ce02cd6057bc62 1220 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"

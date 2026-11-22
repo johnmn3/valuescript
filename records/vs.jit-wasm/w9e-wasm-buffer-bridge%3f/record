@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wasm-buffer-bridge?
 source src/vs/jit_wasm.vs
 span sha256:53743de8faa0a80eb9e583882618f3aee9a48d5a2cef471e41c27868bb9b20ec 140
-order 1071
+order 1069
 module fn fn.wasm sha256:3dcfc833265982c331983f4d32691deaf34d05e033837e94a133b01a1d4f17f2 623 kind=1
 leaf fn 0 "wasm-buffer-put-byte"
 leaf fn 1 "values-equal"

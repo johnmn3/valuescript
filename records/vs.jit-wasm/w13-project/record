@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w13-project
 source src/vs/jit_wasm.vs
 span sha256:1d045feb164d23ab9bec852305c5fb782445f7c3e2bafd1d1808582667c20c21 1617
-order 1143
+order 1141
 module fn fn.wasm sha256:2f32b78fd353e47357b84e383ad74e41a9768d070d8e595039aa7e8c68ecf454 2396 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"

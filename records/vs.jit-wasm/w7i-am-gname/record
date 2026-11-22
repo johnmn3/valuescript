@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-am-gname
 source src/vs/jit_wasm.vs
 span sha256:08a63504d18fa39825fd5d64766ce6ccc7bb65b5ba535193114355fa529a428e 35
-order 946
+order 944
 module fn fn.wasm sha256:c82c964ba19cf046d6645794688e4a7c56768914eda539cba8ae3e0b8d0ec313 1291 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"

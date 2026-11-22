@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-tail
 source src/vs/jit_wasm.vs
 span sha256:0347ae07af2ed126211dc43472a0c31fcfd961c3f9ac2c2ee6afc7787eb5412b 174
-order 711
+order 709
 module fn fn.wasm sha256:d4562c13b982db0ddf2f11cefc277e6fc43a451f7d6c6ece4ca7c752a0712836 455 kind=1
 leaf fn 0 "vs.jit-wasm/rt-pos-enter"
 leaf fn 1 "vs.jit-wasm/w5-emit-tail-node"

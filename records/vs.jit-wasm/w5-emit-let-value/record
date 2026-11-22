@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-let-value
 source src/vs/jit_wasm.vs
 span sha256:853122503246cd35bcd19594b4c93748f7a659bd2bb3386191b8a055dc182c05 2593
-order 707
+order 705
 module fn fn.wasm sha256:97b3278d8bd370e6f97350449d4c54683bf229935769dd74e599a5810ab4346b 6604 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"

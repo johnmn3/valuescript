@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-guarded
 source src/vs/jit_wasm.vs
 span sha256:2e80b84f2735d4597290ce58921e5e19c78995661f91f3c5114dd5162b4b9e88 513
-order 534
+order 533
 module fn fn.wasm sha256:f44d8b4b9268a2f4ec05854a84a8d1f7be4cbec96ab98d4d44863821d5377795 2041 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"

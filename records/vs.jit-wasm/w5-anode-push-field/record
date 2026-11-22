@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-anode-push-field
 source src/vs/jit_wasm.vs
 span sha256:c3d68dce00d691aa4aa2fa9d7f9b49abfb764eadd4b1587aa6e71b4198068bb7 77
-order 848
+order 846
 module fn fn.wasm sha256:04c1350f4890587bd6eb054301d8afd52160e4f14be9fdaee530fc7c3e03368b 387 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand-c"
 inline vs.jit-wasm/w6-emit-host-operand

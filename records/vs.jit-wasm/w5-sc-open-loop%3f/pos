@@ -6,13 +6,14 @@ vs-pos 1 relative
 444 2 3 18 3 32 vs.jit-wasm/w5-rung-why?
 702 2 3 11 3 102 and
 788 2 3 33 3 53 vs.jit-wasm/w5-rung-frame?
-813 2 3 11 3 102 and
+813 2 -5 29 -4 124
 899 2 3 58 3 76 vs.jit-wasm/w5-guard-on?
 924 2 3 54 3 101 or
 1013 2 3 82 3 99 vs.jit-wasm/w5-guarded?
 1401 2 3 77 3 100
 1482 2 3 54 3 101 or
-1483 2 3 11 3 102 and
+1483 2 -5 29 -4 124
+1487 2 3 11 3 102 and
 1575 2 2 3 7 7
 1577 2 4 33 4 51
 1596 2 4 7 6 93 vs.jit-wasm/w5-why-line

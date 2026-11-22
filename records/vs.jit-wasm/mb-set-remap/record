@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/mb-set-remap
 source src/vs/jit_wasm.vs
 span sha256:6f7f4188b733dc3a20ff1c24fc841f841aa11e789440efbce8ab6861b4de6177 135
-order 1052
+order 1050
 module fn fn.wasm sha256:78466d8afd50488994b8d55984d022fad228f625c417df2f72135e3f171e4724 573 kind=1
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-map-put"

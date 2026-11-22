@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-hold-in?
 source src/vs/jit_wasm.vs
 span sha256:c30f24d90515afcc9263169651c63994337d3b632c98e3d86fb39077872b2d5d 124
-order 643
+order 641
 module fn fn.wasm sha256:5f92abb801ef1295ab525e5a15dcd6537d058536232863fda3b8a81f4c87414d 2065 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"

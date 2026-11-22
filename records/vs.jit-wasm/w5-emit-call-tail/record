@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-call-tail
 source src/vs/jit_wasm.vs
 span sha256:e7d8a97b8b8126c58a97ce34b671ba1167e40351c1481c71444d11de1ed5d954 5280
-order 625
+order 623
 module fn fn.wasm sha256:ebb0dfba55fadd3683fca23713b0f602b7be7a14a5aa97508879aa854d026967 4832 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

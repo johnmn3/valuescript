@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-loop-at
 source src/vs/jit_wasm.vs
 span sha256:b178629e1febdc2e5b5765448fd246f13a9fcc06075bb108c7494ec8cf7e788d 3116
-order 710
+order 708
 module fn fn.wasm sha256:8a2023492d5e22b8d105981167964bc8b2105510b82b3d752d4949b332c085c3 13589 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"

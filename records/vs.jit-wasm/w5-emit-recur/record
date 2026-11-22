@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-recur
 source src/vs/jit_wasm.vs
 span sha256:265f8649bdadbf398b4d7c9b5795f82b5fa26d6909ed3b9cb7cf0adc5863ae98 2153
-order 713
+order 711
 module fn fn.wasm sha256:bccb53618ce9d6810f1bf2a56f7eb373d429cda9f81532762e983b001eeda0de 9260 kind=1
 leaf fn 0 "vs.jit-wasm/-ir-node-block?"
 leaf fn 1 "args"

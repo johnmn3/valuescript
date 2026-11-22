@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-reduce?
 source src/vs/jit_wasm.vs
 span sha256:942b7db0b8445707f179ccbfee14e69c0d1b9b00fe17917b31196d714710d220 2183
-order 1125
+order 1123
 module fn fn.wasm sha256:0704c44cb6cf094e4ff93063ea7be66651e59f7a8ea6de971827542ac298d145 9412 kind=1
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/body-has-objmodel-arm
 source src/vs/jit_wasm.vs
 span sha256:2b9a5c1af0418fa7714b16bf787d5c5bcd170e4283157cf597fcb093a0a3022f 54
-order 1104
+order 1102
 module fn fn.wasm sha256:60cee73fdac450a432266b6282835b8c39259c893748c0784cf663ec81e5f30c 398 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"

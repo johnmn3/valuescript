@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-emit-guarded-node-i32-read
 source src/vs/jit_wasm.vs
 span sha256:4fa7a99691756436da8559e679245a279a68bb176c52975760f007ec319b0353 1562
-order 611
+order 609
 module fn fn.wasm sha256:9f97275d228aa50dcba09cbfa3f6e608830b5727cd1394f5a89a3946bbccd7dd 942 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
 leaf fn 1 "vs.jit.wasm-builder/memory-size"

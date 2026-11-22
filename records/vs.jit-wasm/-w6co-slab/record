@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-w6co-slab
 source src/vs/jit_wasm.vs
 span sha256:e38976ac55211b475849036873565e1a28cd85adfc501ebd2778a73f4dfb7d3f 243
-order 1138
+order 1136
 module fn fn.wasm sha256:809fa90e75dfb302a98a9dd752922b66bf3d1d12fbf3ded24f2fc0343ece259d 1024 kind=1
 leaf fn 0 "classId"
 leaf fn 1 "vs.jit-wasm/ir-get"

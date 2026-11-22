@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-demote-slots
 source src/vs/jit_wasm.vs
 span sha256:120e0ef1bce13215d3166edbaa278665dc146855b660fe25b3e45ead77208b38 94
-order 562
+order 561
 module fn fn.wasm sha256:483c0663d5956f90e85b62904325fa3d12ed33f82a7347a434d2b411e411a929 998 kind=1
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"

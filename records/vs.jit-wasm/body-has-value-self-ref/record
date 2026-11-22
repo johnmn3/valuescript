@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/body-has-value-self-ref
 source src/vs/jit_wasm.vs
 span sha256:7b9f3e478049a430295d92f31cf403f1c7b2f1396ed8ac9a486fa35f588b1c88 132
-order 926
+order 924
 module fn fn.wasm sha256:7d2fd152e68590c207cb8e1aaeff7d415fe94f531511d1bcc53b43db8654043f 949 kind=1
 leaf fn 0 "meta"
 leaf fn 1 "vs.jit-wasm/ir-get"

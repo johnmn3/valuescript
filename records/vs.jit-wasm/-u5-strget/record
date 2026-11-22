@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-u5-strget
 source src/vs/jit_wasm.vs
 span sha256:ab9d7fb18eae83c95cedeb561fbc93cff4644dd2aa6a3217f7b3eeb630ca7dd6 72
-order 1026
+order 1024
 module fn fn.wasm sha256:233e44334b171491894c0cf6faf775cabb4d5efa7f583ce9eaf22f05b707c70c 514 kind=1
 leaf fn 0 "vs.ir/vs-lookup-string"
 layout value

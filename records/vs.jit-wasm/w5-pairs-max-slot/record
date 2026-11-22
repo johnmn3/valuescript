@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-pairs-max-slot
 source src/vs/jit_wasm.vs
 span sha256:5dfdae34c0e91bfe94691a12d0d578adaedb69adbe4b2ccaa8972acd73a3c969 171
-order 917
+order 915
 module fn fn.wasm sha256:c499629bc1971a7a8d80aff5b633116be1db61588f6e99f752e01a2b25f803ee 2913 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"

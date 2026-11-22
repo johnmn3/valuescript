@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wasm-buffer-intrinsic?
 source src/vs/jit_wasm.vs
 span sha256:df14df4c61f5d64526b58bba56a2561db4def268976d9eccd9db2a46867229f5 445
-order 1072
+order 1070
 module fn fn.wasm sha256:664f6cdd37a255d0cfcd110a14df0939243f33921d4e83f8a0054074b2e1e0eb 2649 kind=1
 leaf fn 0 "+"
 leaf fn 1 "values-equal"

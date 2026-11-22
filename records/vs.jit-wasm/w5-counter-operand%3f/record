@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-counter-operand?
 source src/vs/jit_wasm.vs
 span sha256:05ddb8ab0d72e167152e92ccca2e9e06cae60b72902d33f41ee845604bb68223 115
-order 558
+order 557
 module fn fn.wasm sha256:79828fff3765a46bd402046d4d997360b976954a98ecf2bb3f7ba4e4ec4da913 634 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-value-mt"

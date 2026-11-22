@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-nsctx-abs
 source src/vs/jit_wasm.vs
 span sha256:a81051a30890c5b40c75f18df448621f5182b9dccc2234bcb00cd3baf0ceb1bb 238
-order 835
+order 833
 module fn fn.wasm sha256:d297edee55283cb30cecc7b0c9ace9c2c00e5cc8755aa274402c0fe5589d3972 673 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

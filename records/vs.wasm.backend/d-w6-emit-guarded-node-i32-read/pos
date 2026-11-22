@@ -1,14 +1,14 @@
 == fn
 vs-pos 1 relative
-341 2 5 13 5 44 vs.wasm.backend/d-host-operand
+341 2 -29 11 -29 50 vs.wasm.backend/d-host-operand
 358 2 5 3 9 47
-360 2 -13 11 -13 50
+360 2 7 22 9 45
 377 2 7 53 7 99
 382 2 7 75 7 87 vs.wasm.backend/ld32
 519 2 7 53 7 99
 534 2 8 34 8 47 vs.wasm.backend/ld32
 671 2 8 28 8 54 vs.wasm.backend/ld32
 806 2 9 28 9 44 vs.wasm.backend/ld32
-939 2 -13 11 -13 50
-946 2 -33 9 -29 51 and
+939 2 7 22 9 45
+946 2 6 5 9 46 vs.wasm.backend/slab-guard-form
 1437 0 0 0 0 0

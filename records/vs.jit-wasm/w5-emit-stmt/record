@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-stmt
 source src/vs/jit_wasm.vs
 span sha256:6a253fb5b5d52fcae0a0393fe7628a3284c081f2e157d9cafd95d8b6d0e3dfac 741
-order 633
+order 631
 module fn fn.wasm sha256:2067631aa20bf10215741b2afa2adb0d0aa929e4379334f6bfcf1ac1d0a0ee20 2099 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "else"

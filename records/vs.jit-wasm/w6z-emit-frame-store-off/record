@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6z-emit-frame-store-off
 source src/vs/jit_wasm.vs
 span sha256:67f6c2b99b5c98c89d038a983ff5e19c5b3ac7f135abefdafe72507d48b406fb 1022
-order 911
+order 909
 module fn fn.wasm sha256:fccbcb6f22901fb392380562f03e8bcc2d33d09d850f132ab8d060265414d497 1064 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"

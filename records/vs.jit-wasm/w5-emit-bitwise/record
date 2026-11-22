@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-bitwise
 source src/vs/jit_wasm.vs
 span sha256:e369e8220581e6967b4b017f22bdb33ef43f09e2d6036b93431f654fca16f690 483
-order 567
+order 566
 module fn fn.wasm sha256:ac14d34e051d5de800c3d8fa190e777f2a31e7505501773493c70ff2f6c969bc 1233 kind=1
 leaf fn 0 "bit-and"
 leaf fn 1 "values-equal"

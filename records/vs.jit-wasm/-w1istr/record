@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-w1istr
 source src/vs/jit_wasm.vs
 span sha256:a16a8d138646552c6c1b3e497475f5d92b96e9b02eca1fe36967621495330f70 150
-order 1034
+order 1032
 module fn fn.wasm sha256:e205cf23cf74c8627d0b61b600253d1f3e295bbef0d76315789ce07622bb289c 1633 kind=1
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"

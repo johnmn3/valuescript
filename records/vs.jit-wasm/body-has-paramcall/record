@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/body-has-paramcall
 source src/vs/jit_wasm.vs
 span sha256:67d4acbe26579ff29f1b9ffc6561e73017b2aeec389f6215199fb1faddebd927 51
-order 1112
+order 1110
 module fn fn.wasm sha256:c816ab5dad891686ecb12c6a7f103295a5ed17b7635a6ff63428c979c22b7f05 398 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"

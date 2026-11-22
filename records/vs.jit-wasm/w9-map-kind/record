@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-map-kind
 source src/vs/jit_wasm.vs
 span sha256:e513f301874bdb067dea4d38e713b6d5f04059cc600c40bd0e11e5caff77e326 1178
-order 1124
+order 1122
 module fn fn.wasm sha256:e78d06578c9936073bdaa45db076939068ea5a559f591b2ed351ea4a376b35d0 4772 kind=1
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"

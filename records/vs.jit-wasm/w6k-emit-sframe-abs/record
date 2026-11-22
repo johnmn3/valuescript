@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-sframe-abs
 source src/vs/jit_wasm.vs
 span sha256:1b03e2f6e8323adae61fa5b52d9d6ab484d778156be1530309c462e497e5deb6 832
-order 908
+order 906
 module fn fn.wasm sha256:46c0a7c74a0a6bb1977b681272cd4f22a23bc4a328eb8d05b4a99bcaa8926f44 1537 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand-c"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"

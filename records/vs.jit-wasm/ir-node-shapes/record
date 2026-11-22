@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/ir-node-shapes
 source src/vs/jit_wasm.vs
 span sha256:88883524cd4f585187590c508118a26a8144a244616f06999252a9407d1d4027 1707
-order 978
+order 976
 module value value.wasm sha256:6b3dfe1c1a4178aa296cb3cafd45251556ad00a399b0314483dc5dec472c4940 2263 kind=2
 leaf value 0 "IRLiteral"
 leaf value 1 "value"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-u5-symref?
 source src/vs/jit_wasm.vs
 span sha256:0d65fc7ba67cd97edf2dbc623ac8cb3c802675dad42557690d690a026a3cf4c0 159
-order 1025
+order 1023
 module fn fn.wasm sha256:baa496634f398c694c9ea8105e865adf177d238cfda1098bd1ae03db2b6fe4dc 961 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"

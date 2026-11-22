@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wasm-buffer-native-fields
 source src/vs/jit_wasm.vs
 span sha256:4991bdde9208bc5fb499d85589441f8b2da84627a50a86359b907f24416265c0 987
-order 1075
+order 1073
 module fn fn.wasm sha256:040a0d6a2c9a7ad59d2c149ed0f7ccf3751d2246b4903d8124bc9e648460eb8e 3759 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
 leaf fn 1 "less-than"

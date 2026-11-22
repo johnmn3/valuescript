@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-check-declared
 source src/vs/jit_wasm.vs
 span sha256:2b9893514bda89d0d25fa5eba5e6050cd59a4627ee6be4e093cb99c1e998d4f2 116
-order 918
+order 916
 module fn fn.wasm sha256:d19f7b25f1f1f62b89a5a7682eb20110f0f5b7c44143bed25804ebc6f341cd41 512 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-max-bind-slot"
 leaf fn 1 "vs.jit-wasm/w5-pairs-max-slot"

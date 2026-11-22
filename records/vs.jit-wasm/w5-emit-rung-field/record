@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-field
 source src/vs/jit_wasm.vs
 span sha256:b23f10b62fddc9f68f96e685fd4294610fd6cc3857cfb03da89972e08bf15062 2209
-order 508
+order 507
 module fn fn.wasm sha256:536bfd6eda7696325221715cc312c50d52c8f1281b4603b7161eeaa23cb49a9b 3849 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "args"

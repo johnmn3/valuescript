@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-nsdefshas-arm
 source src/vs/jit_wasm.vs
 span sha256:316ba499c47ac1a43b0764ec8872515945468733cb34313a8454e0cf9370361b 4048
-order 837
+order 835
 module fn fn.wasm sha256:ee2eeaf44e7db4b28f921ac52a45e80e59175174451c0be52bb42769a401e530 3232 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

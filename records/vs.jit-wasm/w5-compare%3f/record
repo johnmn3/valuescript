@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-compare?
 source src/vs/jit_wasm.vs
 span sha256:0c29fe23e2d78b563c5a5b8d444944e9a3f993d7d8917ed7fae54ec3e3262903 84
-order 546
+order 545
 module fn fn.wasm sha256:638b1b19a354d60fe06ec16b21fc0f56d317aba000f9e8f49dc26bec4393ec4c 673 kind=1
 leaf fn 0 "<"
 leaf fn 1 "values-equal"

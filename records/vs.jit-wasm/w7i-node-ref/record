@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-node-ref
 source src/vs/jit_wasm.vs
 span sha256:8abfc5e94c2ec050ff107e1ec193f2c1edcf68a3eb38626563ba3418d612a34f 577
-order 913
+order 911
 module fn fn.wasm sha256:63bc196999498de137b4d3fefe4e193d1ecc57bb7c9ea88f1109130c0afeb16f 2592 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "form"

@@ -2,7 +2,7 @@
 vs-pos 1 relative
 415 2 5 32 5 59 vs.jit-wasm/ir-interop-target
 429 2 5 13 5 64 vs.wasm.backend/d-host-operand
-448 2 -2 14 -1 121 vs.wasm.backend/call-fi
+448 2 -2 40 -2 50 vs.wasm.backend/cx-mb
 450 2 6 41 6 51 vs.wasm.backend/cx-mb
 463 2 6 26 6 52
 470 2 6 14 7 168 vs.wasm.backend/call-fi
@@ -15,5 +15,5 @@ vs-pos 1 relative
 513 2 7 87 7 166 vs.wasm.backend/conj-all
 773 2 7 15 7 167
 780 2 6 14 7 168 vs.wasm.backend/call-fi
-802 2 6 5 7 179
+802 2 -6 3 -1 133
 821 0 0 0 0 0

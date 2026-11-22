@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-value-mt
 source src/vs/jit_wasm.vs
 span sha256:f9cafc896e9e98aca338a5731e7d0578df0abecc3a006f9f272c9abb40243bae 664
-order 882
+order 880
 module fn fn.wasm sha256:66654be940c20457206e5528d2b3c265ef8212b124058866b8690e82354b5e65 2133 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "body"

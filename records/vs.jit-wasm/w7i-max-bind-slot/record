@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-max-bind-slot
 source src/vs/jit_wasm.vs
 span sha256:795a7b50b9620b4cb5f9b0372eba9fc79544c2950d8e2331e27e5f6db600cb24 1241
-order 916
+order 914
 module fn fn.wasm sha256:b7a6f36d68d2499400323ee983b54a2615262d0c70973aa939e9404cbf8d60d2 2572 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "bindings"

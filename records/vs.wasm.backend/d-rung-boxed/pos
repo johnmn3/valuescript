@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-327 2 -20 43 -20 91
-338 2 5 3 6 71
+327 2 -18 57 -18 77 vs.jit-wasm/ir-if-else
+338 2 -26 74 -26 94 vs.jit-wasm/ir-lit-int
 340 2 6 14 6 59
 342 2 6 29 6 56
 357 2 6 14 6 59

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-same-local?
 source src/vs/jit_wasm.vs
 span sha256:6a6c3394a4371f2ea216f41060dbaa4031f2894006c7065ba6e0749e3b6863d9 137
-order 522
+order 521
 module fn fn.wasm sha256:8047e40d7339be92f69089b864b11628a090a0e023b762a681a23510c0ba5272 699 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "slot"

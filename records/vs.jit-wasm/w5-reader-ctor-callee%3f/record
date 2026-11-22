@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-reader-ctor-callee?
 source src/vs/jit_wasm.vs
 span sha256:704b5d262557cbc80b341d7171202f5eb931e696147aadab9bad16fcc194975b 134
-order 828
+order 826
 module fn fn.wasm sha256:fa999bdba9ccc741a835e25ebe14fb7e3c31efb3418086070b64337dc97fed89 618 kind=1
 leaf fn 0 "reader-keyword"
 leaf fn 1 "values-equal"

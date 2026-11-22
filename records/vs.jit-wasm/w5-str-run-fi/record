@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-str-run-fi
 source src/vs/jit_wasm.vs
 span sha256:104bf5a909e13df32ce988725b4deb3492dd20c66540cfcf18b673e20d8cc42a 295
-order 790
+order 788
 module fn fn.wasm sha256:074c5056d764278bfe1693528bd87808c2bdecd5ad75e694682214fde5d01771 1783 kind=1
 leaf fn 0 "values-equal"
 inline vs.jit-wasm/wext-d-funcidx

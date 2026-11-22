@@ -6,8 +6,6 @@ vs-pos 1 relative
 364 2 3 3 8 9
 366 2 4 19 4 50
 396 2 4 30 4 49 vs.jit-wasm/-vnth
-817 2 -84 26 -84 39 vs.jit-wasm/-vcount
-915 2 4 30 4 49 vs.jit-wasm/-vnth
 1254 2 4 19 4 50
 1285 2 3 3 8 9
 1287 2 5 19 5 50
@@ -16,10 +14,8 @@ vs-pos 1 relative
 2206 2 3 3 8 9
 2208 2 6 5 6 78
 2210 2 6 48 6 67 vs.jit-wasm/-vnth
-2559 2 -84 78 -84 91 vs.jit-wasm/-vnth
-2569 2 6 48 6 67 vs.jit-wasm/-vnth
-2587 2 -84 66 -84 92
-2599 2 6 48 6 67 vs.jit-wasm/-vnth
+2755 2 -84 26 -84 39 vs.jit-wasm/-vcount
+2780 2 6 48 6 67 vs.jit-wasm/-vnth
 3068 2 6 5 6 78
 3124 2 3 3 8 9
 3125 2 7 5 7 77

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-ir-slab-unbox-form
 source src/vs/jit_wasm.vs
 span sha256:6d0cf8849e52a5a3cc0f8ca07460aff09bc5bfb76c58990c323869819da3d8c8 208
-order 987
+order 985
 module fn fn.wasm sha256:158b744964fca7ac8dec834141a6f33d42237bd560ffad5b8d9fea31c0d4dbe1 1872 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "number?"

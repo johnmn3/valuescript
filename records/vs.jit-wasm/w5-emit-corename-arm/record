@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-corename-arm
 source src/vs/jit_wasm.vs
 span sha256:a5247d426fcd18e237b45cdebc64538bf0ff247e6998db5924940b8ee8a4f2ea 351
-order 843
+order 841
 module fn fn.wasm sha256:652f1716d86f78d44b400bfe398a21ee2934b27bee7346430c54699cb371716a 850 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

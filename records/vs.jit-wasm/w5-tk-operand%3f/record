@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-tk-operand?
 source src/vs/jit_wasm.vs
 span sha256:813e62444386c222d6700d46672f31d2310cca3db93476baf927e12b01cb14b8 183
-order 577
+order 576
 module fn fn.wasm sha256:506eb73e2103311c98239b98af5bd18c52564f7854f79f737379db4cfe5dd0fd 1078 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-wcnm"

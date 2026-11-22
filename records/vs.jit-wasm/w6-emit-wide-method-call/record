@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-emit-wide-method-call
 source src/vs/jit_wasm.vs
 span sha256:472da1268bd74c7657f0210b355f1695069da18aeed8d4fb647639d621ba138e 1231
-order 763
+order 761
 module fn fn.wasm sha256:b0dc06b589574209d7ae451df2ba47dd7ffa493af7392c0a74040ac87a75a5e1 3981 kind=1
 leaf fn 0 "vs.jit-wasm/uni-flag"
 leaf fn 1 "values-equal"

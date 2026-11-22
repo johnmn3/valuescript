@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wuni-local-bytes
 source src/vs/jit_wasm.vs
 span sha256:e7a5bfeb494e4302b75b1bc991a51fabfae6dc70858909ae6bd157ee20111d4f 256
-order 863
+order 861
 module fn fn.wasm sha256:ee1f09663f882f87080a031b33aae1fdfdf7291b03ce4ee714240b4e29680652 737 kind=1
 leaf fn 0 "vs.jit-wasm/wuni-param-env"
 leaf fn 1 "vs.jit-wasm/-w39-body-pairs"

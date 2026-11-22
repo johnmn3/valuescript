@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-jstype-host-leg
 source src/vs/jit_wasm.vs
 span sha256:f1fb660d2eee602643fb0a5280171e598ed69e65e6a592961ee5f20bd039127d 187
-order 588
+order 587
 module fn fn.wasm sha256:71ced5658db1244bd396fbbf1bef20c7696bbc9eff2681dfde5b99d957543f30 542 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

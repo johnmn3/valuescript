@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-boxed
 source src/vs/jit_wasm.vs
 span sha256:b4a868e99a70e522369788604b672c23e498e91e9d792dec33c129e97ce55257 151
-order 517
+order 516
 module fn fn.wasm sha256:2f7fdeea43bdc651e0e1bd303653b9e7a00deff02725a9a35b71bb70908097aa 1153 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "vs.jit-wasm/w5-emit-rung"

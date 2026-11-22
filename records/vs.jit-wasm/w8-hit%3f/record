@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w8-hit?
 source src/vs/jit_wasm.vs
 span sha256:26e34b685b615300cb845476fabf8ba1519077de72e45fa20e32de7b6eb533ac 1981
-order 1097
+order 1095
 module fn fn.wasm sha256:0ff043aeb8f1fde285aaca44b2a88a64ea6a13436db862b57a2284960a171640 3322 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "fn"

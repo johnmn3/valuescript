@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wu-map-capturing
 source src/vs/jit_wasm.vs
 span sha256:c7c9f1fd8107df4ad32f8b2bd16d002703dcd752b110e293ca6ee4627499540e 765
-order 1058
+order 1056
 module fn fn.wasm sha256:df564816abc007246d9662f51c6d4585efdcb1b6c91dcfde195c986e65d905a8 3789 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"

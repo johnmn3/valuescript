@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-num-f64
 source src/vs/jit_wasm.vs
 span sha256:4acf4f4ef042fed60d4e6b24e92347bd6baa47d46d741d53cce205c94ce27fda 1781
-order 566
+order 565
 module fn fn.wasm sha256:26940b64383fc75c28676da9d721dd049d1c3e0622039388d7e160da94dc6171 2182 kind=1
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
 leaf fn 1 "vs.jit-wasm/w6-mt-host"

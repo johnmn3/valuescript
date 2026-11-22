@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-guard-test
 source src/vs/jit_wasm.vs
 span sha256:1dbe6c016c1ecdf9d96a6a0dc1ac0180ef053249de7b0e5f6c0d2ef6694eff4c 381
-order 529
+order 528
 module fn fn.wasm sha256:f11e4d11a607bb8233566959ca41e94d1e510a0489192592201ce06974d4ac76 2767 kind=1
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-than"

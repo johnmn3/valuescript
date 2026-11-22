@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-emit-witprim-pred
 source src/vs/jit_wasm.vs
 span sha256:341acfc66fbe509077a3af3580180e992fa2c532a767e31a68cc412c0b9b7507 1843
-order 597
+order 596
 module fn fn.wasm sha256:6ffa340370e38142e2f6b90e4318d731077c8d9978722faab9abe13b0732a18f 4918 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
 leaf fn 1 "vs.jit.wasm-builder/memory-size"

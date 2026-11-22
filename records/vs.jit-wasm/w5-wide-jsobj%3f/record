@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-wide-jsobj?
 source src/vs/jit_wasm.vs
 span sha256:57e93e3d80c55c2b8632919274187c343c3f63b080786a23ee8065e83d9b0df2 78
-order 793
+order 791
 module fn fn.wasm sha256:a4532943a70c37381b757a14f212c00f59c7ac3536c7ff887b0b31f92d50a689 506 kind=1
 leaf fn 0 "greater-than"
 leaf fn 1 "vs.jit-wasm/-wcnm"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-wuni-param-env-build
 source src/vs/jit_wasm.vs
 span sha256:6ed669180251c03d90e1454f17158518a847c759cb59de55ef09f729ec79f71b 1265
-order 860
+order 858
 module fn fn.wasm sha256:790387d9f0a1077baabe8867e66ebcc7159efef4e1a716a5e493ad4aa1e0d946 1084 kind=1
 leaf fn 0 "vs.jit-wasm/whost-param-env"
 leaf fn 1 "vs.jit-wasm/w5-rng-door-env"

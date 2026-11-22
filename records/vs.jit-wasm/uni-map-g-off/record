@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/uni-map-g-off
 source src/vs/jit_wasm.vs
 span sha256:28bad40ea2fe98d7682c88b84db3c19b04df71f5234eddaf98ad7827cd05a2bd 137
-order 1062
+order 1060
 module fn fn.wasm sha256:5d2340d8ac0bc6e0ade13b3133a172bdd71b4f61a84632119603603a2bb2e971 1660 kind=1
 leaf fn 0 "vs.jit-wasm/w9e-wu-map"
 leaf fn 1 "values-equal"

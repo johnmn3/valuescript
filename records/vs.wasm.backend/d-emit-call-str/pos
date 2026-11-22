@@ -19,12 +19,10 @@ vs-pos 1 relative
 980 2 8 77 8 95
 990 2 8 45 8 96 vs.wasm.backend/call-fi
 1012 2 8 22 8 97 vs.wasm.backend/slab-guard-form
-1529 2 8 13 8 108
+1529 2 -16 25 -16 48
 1548 2 5 7 55 51 cond
 1549 2 9 14 9 24
 1562 2 9 9 9 70 and
-1565 2 -14 130 -14 143
-1654 2 9 9 9 70 and
 1656 2 9 25 9 52
 1670 2 9 9 9 70 and
 1764 2 9 53 9 69
@@ -48,7 +46,7 @@ vs-pos 1 relative
 2836 2 12 54 12 70
 2845 2 12 9 12 98 and
 2937 2 12 75 12 94
-2946 2 -16 96 -16 116 vs.jit-wasm/call-arg
+2946 2 -22 29 -22 49 vs.jit-wasm/call-arg
 2957 2 12 9 12 98 and
 3057 2 5 7 55 51 cond
 3059 2 13 40 13 60 vs.jit-wasm/call-arg

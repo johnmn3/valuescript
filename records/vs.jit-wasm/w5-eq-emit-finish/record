@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-eq-emit-finish
 source src/vs/jit_wasm.vs
 span sha256:62ee4fbcca4f0541c2b225cda24cf5fcd347c6996b4e78f8c05c1aa43788a5d1 223
-order 605
+order 604
 module fn fn.wasm sha256:646e0570da00cd8959d3d457a7447837ccf62c6a68b0a3f337afcfc3aee93109 714 kind=1
 leaf fn 0 "vs.jit.wasm-builder/i32-eqz"
 leaf fn 1 "vs.jit-wasm/boxbool-fi"

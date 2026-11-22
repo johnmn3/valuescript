@@ -79,7 +79,5 @@ vs-pos 1 relative
 2894 2 6 7 19 69 cond
 2902 2 4 3 20 68
 2903 2 20 5 20 67 vs.wasm.backend/gap!
-3131 2 -6 11 -6 20
-3271 2 20 5 20 67 vs.wasm.backend/gap!
 3428 2 4 3 20 68
 3429 0 0 0 0 0

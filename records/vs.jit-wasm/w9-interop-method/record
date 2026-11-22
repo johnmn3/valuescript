@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-interop-method
 source src/vs/jit_wasm.vs
 span sha256:131955d0771fda9b9ef5897d6e5cb6e35e270e286458a78ed0aae702505129c4 265
-order 1116
+order 1114
 module fn fn.wasm sha256:86033a2f5ed8dcf4db76a6481df3cfd8a003a068dc62e233d6d6549142b75d24 958 kind=1
 leaf fn 0 "nameId"
 leaf fn 1 "vs.jit-wasm/ir-get"

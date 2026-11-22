@@ -3,13 +3,13 @@ vs-pos 1 relative
 349 2 -1 56 -1 101 vs.jit-wasm/-vcount
 588 2 -2 5 0 13
 592 2 -1 56 -1 101 vs.jit-wasm/-vcount
-714 2 -17 33 -17 50 vs.jit-wasm/call-arg
-726 2 -1 56 -1 101 vs.jit-wasm/-vcount
 855 2 2 3 9 13
 857 2 3 5 9 12
 862 2 3 18 3 27 vs.jit-wasm/-vempty
 1349 2 3 5 9 12
 1370 2 4 11 4 18
+1395 2 -17 33 -17 50 vs.jit-wasm/call-arg
+1401 2 4 11 4 18
 1403 2 4 7 9 11
 1405 2 5 17 5 32 vs.jit-wasm/-vnth
 2353 2 5 9 8 45

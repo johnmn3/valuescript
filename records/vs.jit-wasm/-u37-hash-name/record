@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-u37-hash-name
 source src/vs/jit_wasm.vs
 span sha256:d7e88d280db884f385da22d58ea43b7928ec359cc8153181f12e910b90ec800d 375
-order 999
+order 997
 module fn fn.wasm sha256:5ec56e1cdeeaeddd0a7f689985f5bbe6b7700afcccc2fc03f949e498a456a5dd 1398 kind=1
 leaf fn 0 "vs.jit-wasm/-cid-byte"
 leaf fn 1 "values-equal"

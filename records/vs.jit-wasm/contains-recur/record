@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/contains-recur
 source src/vs/jit_wasm.vs
 span sha256:30177cbf678fc5880cafd71479cd6a9ac297bd5d2b8e518a8c088911e42f0285 89
-order 927
+order 925
 module fn fn.wasm sha256:b271f27c9b692764b920457b1b3697060affc27c86719794a2cf3ee850ff27df 415 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"

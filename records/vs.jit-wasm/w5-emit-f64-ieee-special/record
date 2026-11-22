@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-f64-ieee-special
 source src/vs/jit_wasm.vs
 span sha256:46ad0688a1ddb9ba8597c642d7d3964a0583dc0d6fcc3689df84500908d3e1f5 759
-order 586
+order 585
 module fn fn.wasm sha256:ced13e8ca4a618e7ce37b63540c49949cb518b11d0374f9724fedb495797bba8 804 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-bytes"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wu-map-plain
 source src/vs/jit_wasm.vs
 span sha256:b37cc2fe4c21fc0249f8c852605e5e9b7e59870ba2d3093c3acb83ad898ff7a9 1085
-order 1059
+order 1057
 module fn fn.wasm sha256:1b9c364cc11c2338ae888e00759596a15a39cfd27efa9613f99c96bd421d266a 5273 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"

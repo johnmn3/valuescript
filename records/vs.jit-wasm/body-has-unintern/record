@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/body-has-unintern
 source src/vs/jit_wasm.vs
 span sha256:e60724406ff18b2af84bf5eb5373200a282dc520c0c356192d4269ee852db64e 50
-order 1107
+order 1105
 module fn fn.wasm sha256:28ce820cf6955ee57ceaf08ea8d85a250baf1bdccd5b2b94d59934926cf91363 398 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"

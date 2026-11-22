@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-set-bang
 source src/vs/jit_wasm.vs
 span sha256:8e4cb26b05dddf26a87f44f366545b678a9ddba43cc926f04f168d98007dbe8e 2005
-order 535
+order 534
 module fn fn.wasm sha256:d891d05f8fd076c673dc23565f0819fb449597889086dbedc059b951f1a60b55 1939 kind=1
 leaf fn 0 "target"
 leaf fn 1 "vs.jit-wasm/ir-get"

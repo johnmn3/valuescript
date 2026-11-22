@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-node-p
 source src/vs/jit_wasm.vs
 span sha256:253404ee9a90d82e32fc3718205d39957071573d8a3dc5f8a27a5c5b1b3de4fa 469
-order 897
+order 895
 module fn fn.wasm sha256:de39e44426afcf0c06105fca97fbf81661c2b5579cdaa68a2141ab75196ed2e6 950 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit.wasm-builder/local-get"

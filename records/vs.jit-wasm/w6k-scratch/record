@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6k-scratch
 source src/vs/jit_wasm.vs
 span sha256:d257b96dac739afdb1474c1ed2a00f78763b03857840dc76641d6a7a45cc3074 49
-order 890
+order 888
 module fn fn.wasm sha256:b76505f48d9bc27dc1594cd4640ae522b9d696c6a183fb7572c9d0bc7d30d88b 438 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 layout value

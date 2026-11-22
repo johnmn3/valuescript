@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6k-arm-ok?
 source src/vs/jit_wasm.vs
 span sha256:659ac1fa2a2754ec2b3b8fdff0375e154e706ebfa98d13d263ceb013f74bdce9 70
-order 891
+order 889
 module fn fn.wasm sha256:1d9792d863e8e9222962949f5d976ded52151701a2e902e28f7db5407c3c6ace 512 kind=1
 leaf fn 0 "vs.jit-wasm/uni-flag"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"

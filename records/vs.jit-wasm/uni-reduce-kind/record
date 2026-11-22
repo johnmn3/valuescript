@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/uni-reduce-kind
 source src/vs/jit_wasm.vs
 span sha256:eefd55898d87244b5154ee985dc8e7c4cfec507673770209088618f571afa51a 67
-order 959
+order 957
 module fn fn.wasm sha256:ce2f3ecc554176e5095901f846d4d54f9dc91c1703ce29e170875449636d9ec8 517 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-wu-reduce"
 layout value

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/uni-arrmap-elempos
 source src/vs/jit_wasm.vs
 span sha256:88cbabda6792356939091c92e933b3d451b30b664bd1441c93d0a1c9dde1a334 101
-order 974
+order 972
 module fn fn.wasm sha256:4a6281926cc3b43c2f6901a86e0288bb84b0267d4924029fd86986aac73e6ce8 1477 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-wu-arrmap"
 leaf fn 1 "values-equal"

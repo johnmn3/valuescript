@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rung-boxed-op?
 source src/vs/jit_wasm.vs
 span sha256:3bda289a7eb7e1152598c66ccc3c08c760bbe1916a62616c74d639a2f7751688 147
-order 514
+order 513
 module fn fn.wasm sha256:d3db6c6c3013053fa26cbf4b1cfd8a838d6d5ea3d80f31e8a183de377fb527c3 1075 kind=1
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-or-equal"

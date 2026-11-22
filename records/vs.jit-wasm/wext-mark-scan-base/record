@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wext-mark-scan-base
 source src/vs/jit_wasm.vs
 span sha256:55b7e4fad3a24cba78028da3c3d6fea3a29135baa27030ae09ac1568e6e04d32 265
-order 877
+order 875
 module fn fn.wasm sha256:24b9ebf178316ab463d7f18f4b7cfd48d37274cc76696afe28010b26ac94ceae 1513 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"

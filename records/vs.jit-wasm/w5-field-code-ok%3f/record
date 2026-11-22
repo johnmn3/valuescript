@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-field-code-ok?
 source src/vs/jit_wasm.vs
 span sha256:2b90c99c4533370bfc7f0fc42a91a384c25583728bb4def78de5582bd013cb95 124
-order 498
+order 497
 module fn fn.wasm sha256:3b4fee5a9cfac0a64959b98e35bc2941cf54a5c529833f6c180def1f11cd29d5 1104 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"

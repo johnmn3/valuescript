@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-w5-objasg-off
 source src/vs/jit_wasm.vs
 span sha256:241ece06502f99d28aa408fb5e88d337a8766f48524d4cba164f18a5a6472f79 280
-order 794
+order 792
 module fn fn.wasm sha256:eac3f304f492451580f7a1b3de14696cb98bf37c3e44e795f1bc0d2396c6f089 1678 kind=1
 leaf fn 0 "vs.jit-wasm/uni-callee-name"
 leaf fn 1 "vs.jit-wasm/w7i-tail-after-slash"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-unintern-callee?
 source src/vs/jit_wasm.vs
 span sha256:9825c3bea71c489b1c81afb283de87ddd09cf12cbf05676d6c314aa84a705bce 84
-order 831
+order 829
 module fn fn.wasm sha256:284f5e97a8b6a7ba4d960647dddb8e9975ace909b5bfe1e5232c6a9086c24a49 477 kind=1
 leaf fn 0 "unintern"
 leaf fn 1 "values-equal"

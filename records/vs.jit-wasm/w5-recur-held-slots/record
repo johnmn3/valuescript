@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-recur-held-slots
 source src/vs/jit_wasm.vs
 span sha256:602eb0122ca63e2431cca41584658796248f7123f92528be4509540e039336ba 270
-order 1152
+order 1150
 module fn fn.wasm sha256:ce89c6569a7c5895339e4096560e2f35b3faf3ccab5253fdba14757f904a6e3a 4718 kind=1
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"

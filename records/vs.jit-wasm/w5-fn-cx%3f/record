@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-fn-cx?
 source src/vs/jit_wasm.vs
 span sha256:4076a00991a8e8c1ba1fb19abde64d9df4d098343aededda9ededa8839f4aaf3 95
-order 677
+order 675
 module fn fn.wasm sha256:77f96b753b3d0ec5936e487dcc69cb6e6b482ed802496fdfb4b07159c9f8ec8e 885 kind=1
 leaf fn 0 "greater-than"
 leaf fn 1 "less-or-equal"

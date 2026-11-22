@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/ir-node-field
 source src/vs/jit_wasm.vs
 span sha256:05b1ec5d38e82e3340d70fa7f11d3736af4d5033fa9611ab5dc7d7b02257b090 2350
-order 981
+order 979
 module fn fn.wasm sha256:9d45f2ec8856c68ffb063977befa547bd4695e973937dc2f89d7879868996cb7 8125 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "value"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-call-cmp
 source src/vs/jit_wasm.vs
 span sha256:98b9a964c450376fb76ea05ee514bb29f4d75182b2db9104ac5066c5cb07fac1 7993
-order 615
+order 613
 module fn fn.wasm sha256:9333f79c45ad46cd7510bbc5b849bd5eb26eb28875457d6a0cabdf1c2a877b2b 8746 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

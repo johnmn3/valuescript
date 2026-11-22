@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-call-meta
 source src/vs/jit_wasm.vs
 span sha256:ab9b473abc81a9bea7083152c3d27b9f741058e75c6cab8f0a135e28961e0a46 14008
-order 619
+order 617
 module fn fn.wasm sha256:602c9febc8d69516d3459271b7fe9313f76a75cd4ccd525f601e79e5992e346c 6795 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

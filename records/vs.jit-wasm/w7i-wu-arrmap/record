@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-wu-arrmap
 source src/vs/jit_wasm.vs
 span sha256:19963c1fdba9619693b1bec2433b431efcfa7ba67c0d5ed60d8116598d2264d9 1872
-order 958
+order 956
 module fn fn.wasm sha256:2635ef3d48ff97c8c3f60e2d8f94f956feb938ef355b896c371f74d33c6af6b7 3481 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "fn"

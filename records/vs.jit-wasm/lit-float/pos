@@ -4,7 +4,7 @@ vs-pos 1 relative
 387 2 2 3 16 82
 389 2 3 13 3 36
 403 2 2 3 16 82
-405 2 4 16 4 26
+405 2 -35 31 -35 60 vs.jit-wasm/emit-wat-vector
 542 2 4 12 4 33
 552 2 2 3 16 82
 554 2 5 16 5 26
@@ -36,8 +36,6 @@ vs-pos 1 relative
 1664 2 12 21 14 59
 1666 2 13 23 13 47
 1668 2 13 31 13 46 vs.jit-wasm/w9e-pow2
-1785 2 -30 31 -30 57 vs.jit-wasm/emit-wat-def
-1791 2 13 31 13 46 vs.jit-wasm/w9e-pow2
 1849 2 13 23 13 47
 1850 2 12 21 14 59
 1851 2 14 26 14 41 vs.jit-wasm/w9e-pow2

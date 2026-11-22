@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/mb-fn-begin
 source src/vs/jit_wasm.vs
 span sha256:e1f75e95f32ab6c97f7fb65f06a812801d046baeee1a00e1e6d56796c3011d05 211
-order 1051
+order 1049
 module fn fn.wasm sha256:cea5a9e9d188d8c72c35a658982294493ef3027204ce553102e4b67baf83ce4a 754 kind=1
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.jit.wasm-builder/-wasm-buffer-map-new"

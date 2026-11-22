@@ -1,7 +1,7 @@
 vs-record 1
 name vs.wasm.backend/d-bit-operand
 source src/vs/wasm/backend.vs
-span sha256:ac68af7f280c3c225275e98a07fc7c6389911808c97501a5ece6358d8aa4dab9 227
+span sha256:8a680a9e85f34dd97546071cd2421a04bc56e6673bb4d52dd49d514bb2daa65f 232
 order 122
 module fn fn.wasm sha256:3ecb3742c45942fff68d4cfd292661e2bde7292c67fb2c1c3096ba4faa0a7c5d 563 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"

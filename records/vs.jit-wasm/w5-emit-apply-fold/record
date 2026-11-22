@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-apply-fold
 source src/vs/jit_wasm.vs
 span sha256:6f9055b8b2b8a0a1f91af6ed36a113d30976dac9b59f815c0469d85f430f90a7 2663
-order 569
+order 568
 module fn fn.wasm sha256:887aa8fd4125e9de9a2dc90e97168e66b22e857b63f3eab8ebf63caeda385e5f 1558 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

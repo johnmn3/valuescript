@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-operand-to-scratch
 source src/vs/jit_wasm.vs
 span sha256:a1f01c56b2bbeb57afee31e3e5c82e7b7b14741f22edf9cc91d6731a71cef8d0 145
-order 898
+order 896
 module fn fn.wasm sha256:aaee220168176c41213891e8ae46139590bf19f5f22e5f13f5152114975e2e16 548 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand-c"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"

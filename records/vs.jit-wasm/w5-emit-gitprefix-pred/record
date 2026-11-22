@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-gitprefix-pred
 source src/vs/jit_wasm.vs
 span sha256:2384ec61498963d144a44d00dfc155d50e3272951db2b9a5c522130329f7bdf6 2114
-order 593
+order 592
 module fn fn.wasm sha256:6cc9aacd91195485a97a3fc623cf27db6eb567ffe3dc1c14a64c5d7f7d98d0e9 1368 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
 leaf fn 1 "vs.jit.wasm-builder/memory-size"

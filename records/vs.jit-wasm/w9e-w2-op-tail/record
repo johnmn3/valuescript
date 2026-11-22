@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-w2-op-tail
 source src/vs/jit_wasm.vs
 span sha256:0711bee1c03e0e36e136fcf4008b83a5fb304f2251a05943153bc3e6f5e687ec 293
-order 1083
+order 1081
 module fn fn.wasm sha256:d891c33766a84ca2b3ed292235f4d509458523cebcd3989fc69fc78756f72caf 2329 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"

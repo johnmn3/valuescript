@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-idx
 source src/vs/jit_wasm.vs
 span sha256:bec2a1bacdd79b269df07ea17d39f905ba630a8c1310a9675ce643f94186da1e 385
-order 607
+order 606
 module fn fn.wasm sha256:01ffed6e44d931965b5f6faa304faefef7396898de9f40f16950d14d5632694c 1073 kind=1
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
 leaf fn 1 "values-equal"

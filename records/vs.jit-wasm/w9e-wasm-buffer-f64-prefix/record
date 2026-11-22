@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wasm-buffer-f64-prefix
 source src/vs/jit_wasm.vs
 span sha256:7dbba23c2552f451c21bc57e631b0c5a24489108e502f495bf02af1a00ce7834 226
-order 1081
+order 1079
 module fn fn.wasm sha256:06ace7b7de228d608d541f77f0b0e56ded71c8cd2c81d5224d4660dcee128f17 1039 kind=1
 leaf fn 0 "vs.jit-wasm/w9e-wasm-buffer-f64-bridge-call"
 leaf fn 1 "values-equal"

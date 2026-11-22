@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/whost-param-env
 source src/vs/jit_wasm.vs
 span sha256:898167fda4817ea846b98666d15b0353ef0a2b8bee2f79405ffa698c7c8c99f9 195
-order 869
+order 867
 module fn fn.wasm sha256:0bc7769dfa69ee2cb8f5e595bac0f6f0c011b6ac4e6e023272291ff7f3343de5 1368 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"

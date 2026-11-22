@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-wnkfl
 source src/vs/jit_wasm.vs
 span sha256:82b9f4a0c9eca45478529a41defca410652ab50731e72918d75f1375dd8d8e32 338
-order 1037
+order 1035
 module fn fn.wasm sha256:c52f04b98d6c676d110798b4e55e6a4bcccb146d4d68691dd5e8ea265493aec8 1639 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"

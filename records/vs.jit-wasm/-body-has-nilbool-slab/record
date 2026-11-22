@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-body-has-nilbool-slab
 source src/vs/jit_wasm.vs
 span sha256:022a9f5929a2da95d29ac91ef6b1ad7857ee67c2407c02a05a4e4e0397870e20 67
-order 1095
+order 1093
 module fn fn.wasm sha256:d3efb44b2f866765cb190a240f0ddc30f9014590a6170291b0c20a10fd664dda 392 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-wsrn
 source src/vs/jit_wasm.vs
 span sha256:359e941fbce7340a3e5905364b00eac3a8dfe901ea8340da613a41421da2fe63 47
-order 1028
+order 1026
 module fn fn.wasm sha256:544fda9154c4614b87d8ef1ca81f0c81e9b9f0a12f87ee09bdf5ced9c58dd363 363 kind=1
 leaf fn 0 "vs.jit-wasm/-u5-symref-name-slab"
 layout none

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-wirgf
 source src/vs/jit_wasm.vs
 span sha256:d34c3ef2f81046e89bffc1540ce006af376b9a115b34be144fdab8aecd2e74a5 273
-order 1035
+order 1033
 module fn fn.wasm sha256:5978cd937e06a709a3d1cbc8eaddd195dac664eb9a2aa5cd66b99903c1425180 1146 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

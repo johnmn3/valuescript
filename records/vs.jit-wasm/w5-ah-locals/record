@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-ah-locals
 source src/vs/jit_wasm.vs
 span sha256:fef73b702d254b470c877ad8242fa72c5723b33382d7c0ff1f157b21c9dcab1e 1108
-order 1164
+order 1162
 module fn fn.wasm sha256:e12e80bf2e47750d28b971c60c5758d5813362da525c52e5938f8e2065691c48 6730 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

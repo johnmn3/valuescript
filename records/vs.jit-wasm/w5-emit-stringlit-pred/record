@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-stringlit-pred
 source src/vs/jit_wasm.vs
 span sha256:336641993a40d0cc6928f8ad4121c6be6756fbd03df02813b14c0ad4bf95410b 1572
-order 592
+order 591
 module fn fn.wasm sha256:4cce0edf3476845c6d90aa7e93df2b5124478a10b07da9badf575a3f7785676d 1214 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
 leaf fn 1 "vs.jit.wasm-builder/memory-size"

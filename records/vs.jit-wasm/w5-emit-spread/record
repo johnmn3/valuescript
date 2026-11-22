@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-spread
 source src/vs/jit_wasm.vs
 span sha256:6f37c8af9826e186824733e3b050da4665c8fd1ea2a93197d530aee3c79df98a 706
-order 797
+order 795
 module fn fn.wasm sha256:8b274f29b017d742bf661a600c186bb41d23b7b451ca80fe4c77a022c44a9784 1161 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

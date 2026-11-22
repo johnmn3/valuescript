@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-leaf-byte-eq
 source src/vs/jit_wasm.vs
 span sha256:ba9464e5d21f8424cc89b478fe9567cc7add395001582abe55bae451dede6cee 2333
-order 834
+order 832
 module fn fn.wasm sha256:b344f3a191c92bc7ebb13a9cec631b48758bf9ef1abb5412497634ae7e26bb47 1249 kind=1
 leaf fn 0 "vs.jit.wasm-builder/i32-const"
 leaf fn 1 "vs.jit.wasm-builder/local-set"

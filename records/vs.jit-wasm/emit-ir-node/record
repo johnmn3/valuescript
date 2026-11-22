@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/emit-ir-node
 source src/vs/jit_wasm.vs
 span sha256:d30b9b05e38ace64386da3ec3077a507233682b7a6c09ab1c3f067eeb7c9698c 132
-order 1043
+order 1041
 module fn fn.wasm sha256:ac5dcc3c64bb3b861a0c675e2ed06263391ca1e1199ed466872ffc8943823d5d 445 kind=1
 leaf fn 0 "vs.jit-wasm/rt-pos-enter"
 leaf fn 1 "vs.jit-wasm/emit-ir-node-at"

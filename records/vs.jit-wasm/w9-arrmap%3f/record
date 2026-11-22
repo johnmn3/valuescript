@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-arrmap?
 source src/vs/jit_wasm.vs
 span sha256:ad8a1e568572471c4e57eee2cdfbcf21b69f668a819026a729b234294f291a35 1619
-order 1128
+order 1126
 module fn fn.wasm sha256:02eff5a8d6eaa8597e440fe49fb03231e8311db977cf3e4fae269394f6225aee 5868 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"

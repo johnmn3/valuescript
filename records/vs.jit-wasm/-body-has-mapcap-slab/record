@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-body-has-mapcap-slab
 source src/vs/jit_wasm.vs
 span sha256:222920cf392996af2ed983a6e087403bff5662e8712d8ac1bb9cb3978aa95254 54
-order 1133
+order 1131
 module fn fn.wasm sha256:7ee312bfbd252e521d09fcff5df70f56fbd056026eb8f224e0e499bb5ed4ac71 394 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"

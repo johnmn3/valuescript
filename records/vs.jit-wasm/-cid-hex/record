@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-cid-hex
 source src/vs/jit_wasm.vs
 span sha256:4549b3fc1bedd974b11e8da2741c41d10170d3c1e0d2a57f5d6091d595837752 260
-order 997
+order 995
 module fn fn.wasm sha256:59f86ea5441b9b91ce69098ef6c25cd56a42ecd921db78f42dfe6344a89e651e 897 kind=1
 leaf fn 0 "clo-"
 leaf fn 1 "vs.ir/-ir-hex-digit"

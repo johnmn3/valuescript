@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-guard-unbox-one
 source src/vs/jit_wasm.vs
 span sha256:b13fc10fcd3da9c364f8594d45579da08a48478e28a2fccaad600723ed3dc4b3 474
-order 530
+order 529
 module fn fn.wasm sha256:893e23897fe91f976f05b780ed52bcb736dd2896a9dad8f3c905eb192f155368 781 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-const-int"

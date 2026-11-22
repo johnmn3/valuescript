@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wasm-buffer-f64-leaf
 source src/vs/jit_wasm.vs
 span sha256:7c8bdd9c557e6713e180f8e5163b6980f94a44819939bf1b45e5c3167a6b1902 463
-order 1082
+order 1080
 module fn fn.wasm sha256:5d2d9f75391181ad4aa971e799e8dc49a011aea001510344efedf10f394e1961 3844 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"

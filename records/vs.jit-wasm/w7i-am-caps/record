@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-am-caps
 source src/vs/jit_wasm.vs
 span sha256:409907ddda4cc7a15e7cb64df0c57f8a8ce55b00ac311752f2a95ca4d12c13a1 34
-order 948
+order 946
 module fn fn.wasm sha256:7008cd64792e385352e618547c0e5606273ddcb0821bdc1d0f44113b86a1cdbe 1291 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"

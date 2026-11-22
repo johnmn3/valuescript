@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-strset-pred
 source src/vs/jit_wasm.vs
 span sha256:eab0932f9ea0423b8fad35e99a2b7e8dc1943dc285272a8d1e38052428cad145 2568
-order 595
+order 594
 module fn fn.wasm sha256:c8eed47e0a12d81272e92027031e1d96f15de05ba1831e1a472bc52abc9c089b 8933 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
 leaf fn 1 "vs.jit.wasm-builder/memory-size"

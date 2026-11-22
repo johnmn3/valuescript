@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-emit-host-operand-unboxed
 source src/vs/jit_wasm.vs
 span sha256:a54fbf49df536770812291fe94f1fb71651f4c0df6c1ea4ffb77b79f893ab343 881
-order 857
+order 855
 module fn fn.wasm sha256:7d961e9cde4e98b4c32af66f43082ea4906e225d5ee08cc6f63c167a4bcadef4 854 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit-wasm/w6-emit-host-operand-c"

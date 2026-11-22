@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-hold-mt?
 source src/vs/jit_wasm.vs
 span sha256:7a44b7951def563b287704a909d0dee99bea78583d63ab326d484906201d67c9 52
-order 641
+order 639
 module fn fn.wasm sha256:e7855b9b65dbdb9e50bb467c55ff5372c315eba33ba5e620600a59ae57af2e2c 453 kind=1
 leaf fn 0 "values-equal"
 layout value

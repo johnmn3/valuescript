@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w13-project-args
 source src/vs/jit_wasm.vs
 span sha256:5cd3c17ed7684fec2d7c0b77c74c8379ed0a98f94509cb2b8ef84e7bd9cd2669 264
-order 1141
+order 1139
 module fn fn.wasm sha256:1156a2a6555cdf668a85a426273f612bcc63c69520d908ac102424aeaf0ab2c0 2319 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-strfn-concat
 source src/vs/jit_wasm.vs
 span sha256:b3616792e7b321f63ee192026d6cef233b5a6cf13638ecfd6b7fc236360d5b00 459
-order 610
+order 608
 module fn fn.wasm sha256:e1435c63c0826b38e2852bddf7788b4b4d9274158cd23bf907ca6319f93e24ee 1117 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
