@@ -3879,7 +3879,7 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- argsâ€
     sw=""; for n in "${GUEST_SWITCHES[@]}"; do sw="$sw ${n}=${!n:-}"; done
     session_route "$file" && sw="$sw session-image=$(_session_image_id "$VSROOT" "$ARTIFACT")"
     case "$file" in /*) mk="$file" ;; *) mk="$PWD/$file" ;; esac
-    md="${XDG_CACHE_HOME:-$HOME/.cache}/vs/mesh-run/${mk//\//%}"
+    md="${XDG_CACHE_HOME:-$HOME/.cache}/vs/mesh-run/$(cd "$VSROOT" && pwd -P | sed 's#/#%#g')@@${mk//\//%}"   # the tree, then the program (scripts/mesh-fast THE KEY NAMES THE TREE)
     paths=("$(realpath "$file")")
     while IFS= read -r n; do [ -n "$n" ] && [ -f "$n" ] && paths+=("$(realpath "$n")"); done < <(lib_chain "$file")
     for n in "$ARTIFACT" "$CORE" "$CORE_MODULES" "$0" "$VSROOT/wasm-threads/transform.py" "$VSROOT/term/hosts/c/vs-embed"; do

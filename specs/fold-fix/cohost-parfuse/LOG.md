@@ -1358,3 +1358,18 @@ splittable and the code splits at run time; no spelling. Measured state (a read-
   parallel there; making it the default (#10) waits on the 4-worker race (#15: 4/30 on CP14).
 Order: #15 (re-derived on CP16 first) -> #10 -> U4 (any source, the bare reduce over a table combiner, F1's purity,
 the wider combiner table, the dead hook code deleted, §5.5 corrected) -> U2's open rows -> U3 -> U6.
+
+### Nov 22, ~12:10 PM ET — CORRECTION: the mesh-run cache served one tree's module to every tree (launcher defect, fixed)
+The mesh-run cache keyed an entry by the PROGRAM PATH alone and validated a hit by stat-ing the files the entry itself
+recorded. vanilla_main's entry was written at 02:22 by the R12 worktree (bd15e5ff37; its `paths` name that tree's
+builder, core and launcher, which never changed), so every later `vs mesh` of that program — from the main tree on
+CP14, CP15 and CP16, and from every bisect worktree — was served R12's compiled module. Consequences, each re-derived
+or withdrawn:
+- The CP16 soak at ~11:30 AM (2/30 failed) ran R12's module: WITHDRAWN as a CP16 measurement. The race at CP16 is
+  unknown until the soak re-runs (now).
+- The R12 -> HEAD bisect of Nov 21 9:25-10:30 PM ("no regression"): its runs alternated worktrees over one program
+  path after the first entry was written — UNVERIFIED until re-run per tree.
+- The CP14 soak (4/30, Nov 22 12:15-1:20 AM) ran before 02:22; which entry it read is not recorded: UNVERIFIED.
+Fix (scripts/mesh-fast, scripts/vs-wasm-leg): the key is the VS root (canonical, `cd -P`) then the program; a tree
+never reads another tree's entry. Checked: a miss then a hit (22 ms; 12 ms from another cwd), the entry named
+`%home%user%valuescript@@<program>`. The old entries are set aside (~/.cache/vs/mesh-run.stale-2026-11-22).

@@ -24,7 +24,7 @@ _session_image_id() {
 # MEASURED (race-nk LOG 2026-11-16 8:20 PM ET entry): bin/vs mesh hello 11.93-12.07 ms against vs-embed direct 5.84;
 # the leg's bash start and its `stat` fork were most of the 6 ms.
 _mesh_fast() {
-  local _vr="$1" _leg="$2" _mf="" _mw="" _mh=embed _a _n _sw _mk _md _ms=""
+  local _vr="$1" _leg="$2" _mf="" _mw="" _mh=embed _a _n _sw _mk _md _ms="" _vrc _o
   local -a _ma=() _wk=()
   shift 2
   [ "${VS_MESH_RUN_CACHE:-1}" != 0 ] && [ "${VS_MESH_RUN_CACHE_SKIP:-0}" != 1 ] || return 0
@@ -43,7 +43,11 @@ _mesh_fast() {
   case "$_mw" in '') ;; *[!0-9]*) return 0 ;; esac
   case "$_mf" in /*) _mk="$_mf" ;; *) _mk="$PWD/$_mf" ;; esac
   _sw=""; for _n in "${GUEST_SWITCHES[@]}"; do _sw="$_sw ${_n}=${!_n:-}"; done
-  _md="${XDG_CACHE_HOME:-$HOME/.cache}/vs/mesh-run/${_mk//\//%}"
+  # THE KEY NAMES THE TREE (2026-11-22): the VS root, canonical by the cd builtin (no fork), then the program. MEASURED
+  # before, keyed by the program alone: a worktree's entry (its builder recorded in `paths`, those files unchanged, so
+  # the stat check held) was served to every other tree's `vs mesh` of the same program — a CP16 soak ran R12's module
+  _o="$PWD"; builtin cd -P -- "$_vr" 2>/dev/null || return 0; _vrc="$PWD"; builtin cd -- "$_o" || return 0
+  _md="${XDG_CACHE_HOME:-$HOME/.cache}/vs/mesh-run/${_vrc//\//%}@@${_mk//\//%}"
   [ -f "$_md/switches" ] && [ -f "$_md/paths" ] && [ -f "$_md/stats" ] && [ -f "$_md/prog.threads.wasm" ] || return 0
   IFS= read -r -d '' _ms < "$_md/switches"
   # a program compiled in THE SESSION: its entry names the session image; recompute it (one git call) only then
