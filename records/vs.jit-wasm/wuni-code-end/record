@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wuni-code-end
 source src/vs/jit_wasm.vs
 span sha256:7e58c06167a64d257c638d80d12e01f6c891e3a127936ae1aa2372692231620b 418
-order 866
+order 878
 module fn fn.wasm sha256:cdb1e4bddb9bac7c576b3ab382fa7f2db844009992612879e0c89d8e99b9aad2 4203 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-length"
@@ -17,4 +17,4 @@ leaf fn 9 "\x02:ok"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/wasm-buffer-length
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

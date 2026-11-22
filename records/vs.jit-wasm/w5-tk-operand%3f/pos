@@ -5,6 +5,8 @@ vs-pos 1 relative
 700 2 3 15 3 33
 748 2 3 12 3 45
 765 2 3 7 4 56 and
+767 2 2 3 4 57 or
+849 2 3 7 4 56 and
 851 2 4 34 4 54 vs.jit-wasm/ir-local-slot
 865 2 4 12 4 55 vs.jit-wasm/w5-typekey-slot?
 971 2 3 7 4 56 and

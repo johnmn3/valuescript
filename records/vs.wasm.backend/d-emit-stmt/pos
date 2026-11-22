@@ -14,9 +14,9 @@ vs-pos 1 relative
 787 2 7 5 18 81 cond
 788 2 9 7 9 24
 890 2 7 5 18 81 cond
-892 2 10 18 10 59
+892 2 -19 43 -19 64 vs.jit-wasm/param-count
 894 2 10 34 10 54 vs.jit-wasm/ir-if-test
-908 2 10 18 10 59
+908 2 -19 43 -19 64 vs.jit-wasm/param-count
 917 2 10 7 15 78
 919 2 11 16 11 57
 921 2 11 32 11 52 vs.jit-wasm/ir-if-then

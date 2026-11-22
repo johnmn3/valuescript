@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-arith-rt
 source src/vs/jit_wasm.vs
 span sha256:bfef1a1cb98bc2fd83851dd4d56f473b9855d5e7b1409ed872dbc6f01938676b 107
-order 553
+order 565
 module fn fn.wasm sha256:ac714c4b01a99addb204a6458507d064675fd6b32ae143569838eeff69642c7e 1379 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"
@@ -12,4 +12,4 @@ leaf fn 4 "greater-or-equal"
 leaf fn 5 "less-or-equal"
 inline vs.jit-wasm/w5-fold-safe-int-lit?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

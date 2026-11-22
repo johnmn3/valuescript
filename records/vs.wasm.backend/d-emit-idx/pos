@@ -4,7 +4,8 @@ vs-pos 1 relative
 336 2 4 7 4 41
 428 2 -11 5 -11 22
 430 2 5 5 5 85
-435 2 5 55 5 83 vs.wasm.backend/d-emit-as
+435 2 -66 34 -66 54
+527 2 5 55 5 83 vs.wasm.backend/d-emit-as
 529 2 -10 45 -10 61
 559 2 5 55 5 83 vs.wasm.backend/d-emit-as
 579 2 5 41 5 84

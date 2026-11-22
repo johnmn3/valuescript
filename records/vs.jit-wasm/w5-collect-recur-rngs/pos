@@ -16,10 +16,14 @@ vs-pos 1 relative
 772 2 -10 51 -10 75 vs.jit-wasm/forms-nth
 774 2 8 71 8 91 vs.jit-wasm/ir-local-slot
 788 2 8 92 8 107 vs.jit-wasm/-vnth
+1579 2 -50 28 -50 36
+1663 2 8 92 8 107 vs.jit-wasm/-vnth
 1736 2 8 68 8 108
 1743 2 -10 51 -10 75 vs.jit-wasm/forms-nth
 1827 2 8 25 10 49
 1829 2 9 27 9 40 vs.jit-wasm/-vnth
+1973 2 -50 23 -50 37
+1977 2 9 27 9 40 vs.jit-wasm/-vnth
 2777 2 8 25 10 49
 2778 2 10 27 10 48
 2789 2 8 25 10 49

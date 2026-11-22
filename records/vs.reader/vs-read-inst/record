@@ -2,7 +2,7 @@ vs-record 1
 name vs.reader/vs-read-inst
 source src/vs/reader.vs
 span sha256:3ec9a7aaa11c501a064bf3d28ea05b739b08b220a3313727419e4a67c5aa36e0 2078
-order 104
+order 105
 module fn fn.wasm sha256:ac427841ee1c19ade29187e2b22ca689253c194d4b38bb13745cd43e9e3ba092 4037 kind=1
 leaf fn 0 "#inst takes a string: "
 leaf fn 1 "str"
@@ -37,4 +37,4 @@ leaf fn 29 "vs.reader/__vs-makeMap"
 inline vs.reader/inst-field
 inline vs.reader/inst-long
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

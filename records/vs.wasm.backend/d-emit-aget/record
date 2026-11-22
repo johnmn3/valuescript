@@ -1,0 +1,58 @@
+vs-record 1
+name vs.wasm.backend/d-emit-aget
+source src/vs/wasm/backend.vs
+span sha256:c96dd1dff8308e99d1d81c1e0cc0aee9308846b3c96551002efcfd4ec706e4de 1682
+order 106
+module fn fn.wasm sha256:2f6ff8b3e1db4f2d67d4662e0d24f79b9dee16c7a0235b1c18d1e41c09a04546 2729 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w5-mmap-scratch"
+leaf fn 4 "l"
+leaf fn 5 "str"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.jit-wasm/numbox-scratch"
+leaf fn 8 "vs.jit-wasm/local-windex"
+leaf fn 9 "vs.jit-wasm/w5-rung-mt"
+leaf fn 10 "values-equal"
+leaf fn 11 "\x01wasm\x00set!"
+leaf fn 12 "vs.wasm.backend/d-emit-rung"
+leaf fn 13 "vs.compiler-utils/dsl-list3"
+leaf fn 14 "vs.wasm.backend/host-type"
+leaf fn 15 "lookup-value"
+leaf fn 16 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 17 "vs.compiler-utils/pair-form"
+leaf fn 18 "\x01wasm\x00<u"
+leaf fn 19 "\x01wasm\x00i64-extend-i32-u"
+leaf fn 20 "\x01wasm\x00i32-load"
+leaf fn 21 "\x02:offset"
+leaf fn 22 "vs.compiler-utils/dsl-list4"
+leaf fn 23 "vs.compiler-utils/dsl-list2"
+leaf fn 24 "vs.wasm.backend/d-aidx-ok"
+leaf fn 25 "\x01wasm\x00i32-wrap-i64"
+leaf fn 26 "\x01wasm\x00if"
+leaf fn 27 "\x02:-"
+leaf fn 28 "\x02:i32"
+leaf fn 29 "greater-or-equal"
+leaf fn 30 "less-than"
+leaf fn 31 "\x01wasm\x00bit-xor"
+leaf fn 32 "vs.compiler-utils/dsl-list6"
+leaf fn 33 "\x01wasm\x00do"
+leaf fn 34 "vs.wasm.backend/d-acc-test"
+leaf fn 35 "\x01wasm\x00+"
+leaf fn 36 "\x01wasm\x00shl"
+leaf fn 37 "vs.wasm.backend/d-box-local"
+leaf fn 38 "vs.jit-wasm/-wcoff"
+leaf fn 39 "vs.jit-wasm/wu-fi-d2"
+leaf fn 40 "vs.compiler-utils/form-conj"
+leaf fn 41 "vs.wasm.backend/callee"
+leaf fn 42 "vs.compiler-utils/dsl-list*"
+leaf fn 43 "vs.compiler-utils/pair"
+inline vs.jit-wasm/call-arg
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-aidx
+inline vs.wasm.backend/dcall-form
+inline vs.wasm.backend/lsym
+inline vs.wasm.backend/rung-s
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

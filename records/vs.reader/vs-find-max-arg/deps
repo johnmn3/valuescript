@@ -11,4 +11,5 @@ reader-symbol?
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core
+vs.reader/vs-anon-fn-form?
 vs.reader/vs-parse-radix

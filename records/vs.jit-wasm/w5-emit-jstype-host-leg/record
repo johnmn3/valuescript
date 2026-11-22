@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-jstype-host-leg
 source src/vs/jit_wasm.vs
 span sha256:f1fb660d2eee602643fb0a5280171e598ed69e65e6a592961ee5f20bd039127d 187
-order 587
+order 599
 module fn fn.wasm sha256:71ced5658db1244bd396fbbf1bef20c7696bbc9eff2681dfde5b99d957543f30 542 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.jit-wasm/wu-fi-d1"
 leaf fn 5 "vs.jit-wasm/w5-emit-dcall"
 inline vs.jit-wasm/call-arg
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

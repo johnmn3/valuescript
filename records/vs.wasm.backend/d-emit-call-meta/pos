@@ -5,47 +5,47 @@ vs-pos 1 relative
 365 2 4 16 4 38 vs.jit-wasm/ir-call-argc
 545 2 4 5 40 50
 547 2 6 14 6 24
-560 2 -5 9 -5 102 and
-562 2 -6 37 -6 53
-652 2 6 25 6 50
-666 2 -6 37 -6 53
+560 2 6 9 6 95 and
+652 2 -14 14 -14 24
+666 2 6 9 6 95 and
 758 2 6 55 6 76
 767 2 6 51 6 94 or
 862 2 6 77 6 93
 871 2 6 51 6 94 or
-872 2 -6 37 -6 53
-880 2 -5 9 -5 102 and
-966 2 -28 43 -28 103 or
+872 2 6 9 6 95 and
+966 2 5 7 40 49 cond
 968 2 7 40 7 60 vs.jit-wasm/call-arg
 1025 2 7 21 7 65 vs.wasm.backend/d-host-operand
-1033 2 -11 37 -11 122 vs.wasm.backend/ld32
-1037 2 7 21 7 65 vs.wasm.backend/d-host-operand
 1044 2 7 11 8 66
-1047 2 -20 23 -20 113 vs.wasm.backend/ld32
+1047 2 8 45 8 58 vs.wasm.backend/ld32
 1192 2 8 22 8 59 vs.wasm.backend/slab-guard-form
 1709 2 8 13 8 65
-1721 2 -28 43 -28 103 or
-1722 2 -19 20 -19 45 vs.wasm.backend/d-host-operand
+1721 2 5 7 40 49 cond
+1722 2 -20 27 -20 91 and
 1735 2 9 9 14 55 and
-1738 2 -18 22 -15 116 vs.wasm.backend/slab-guard-form
-1827 2 9 9 14 55 and
-1829 2 -28 9 -28 104 and
+1829 2 10 15 10 49
 1843 2 10 11 13 47 or
 1941 2 11 13 11 49
-1955 2 10 11 13 47 or
+1955 2 -26 67 -26 80 vs.wasm.backend/ld32
+1958 2 -29 7 -2 50 cond
+2047 2 -26 67 -26 80 vs.wasm.backend/ld32
 2053 2 12 13 12 44
-2067 2 10 11 13 47 or
+2067 2 -26 67 -26 80 vs.wasm.backend/ld32
+2069 2 -26 84 -26 124 vs.wasm.backend/d-emit-idx
 2162 2 13 13 13 46
-2176 2 10 11 13 47 or
-2179 2 9 9 14 55 and
+2176 2 -26 84 -26 124 vs.wasm.backend/d-emit-idx
+2177 2 -26 67 -26 80 vs.wasm.backend/ld32
+2178 2 10 11 13 47 or
+2179 2 -4 11 -4 37
 2182 2 10 11 13 47 or
-2271 2 9 9 14 55 and
+2271 2 -4 11 -4 37
 2273 2 14 15 14 36
 2282 2 14 11 14 54 or
 2380 2 14 37 14 53
 2389 2 14 11 14 54 or
-2390 2 9 9 14 55 and
-2486 2 -28 43 -28 103 or
+2390 2 -4 11 -4 37
+2395 2 9 9 14 55 and
+2486 2 5 7 40 49 cond
 2488 2 15 40 15 60 vs.jit-wasm/call-arg
 2545 2 15 21 15 65 vs.wasm.backend/d-host-operand
 2564 2 15 11 20 128
@@ -62,7 +62,7 @@ vs-pos 1 relative
 3440 2 20 45 20 120 vs.wasm.backend/ld32
 3585 2 20 22 20 121 vs.wasm.backend/slab-guard-form
 4102 2 20 13 20 127
-4114 2 -28 43 -28 103 or
+4114 2 5 7 40 49 cond
 4115 2 21 14 21 24
 4128 2 21 9 21 101 and
 4222 2 21 25 21 56
@@ -72,13 +72,13 @@ vs-pos 1 relative
 4437 2 21 83 21 99
 4446 2 21 57 21 100 or
 4447 2 21 9 21 101 and
-4543 2 -28 43 -28 103 or
+4543 2 5 7 40 49 cond
 4545 2 22 40 22 60 vs.jit-wasm/call-arg
 4602 2 22 21 22 65 vs.wasm.backend/d-host-operand
 4621 2 22 11 24 107
-4624 2 -5 14 -5 24 vs.jit-wasm/call-arg
+4624 2 23 66 23 86 vs.jit-wasm/call-arg
 4681 2 23 51 23 91 vs.wasm.backend/d-emit-idx
-5122 2 -26 67 -26 80 vs.wasm.backend/elem-addr-form
+5122 2 -5 14 -5 24 vs.wasm.backend/elem-addr-form
 5173 2 23 22 23 98 vs.wasm.backend/ld32
 5318 2 22 11 24 107
 5321 2 24 67 24 80 vs.wasm.backend/ld32
@@ -86,7 +86,7 @@ vs-pos 1 relative
 5517 2 24 45 24 94 vs.wasm.backend/ld32
 5662 2 24 22 24 95 vs.wasm.backend/slab-guard-form
 6179 2 24 13 24 106
-6198 2 -28 43 -28 103 or
+6198 2 5 7 40 49 cond
 6199 2 25 14 25 24
 6212 2 25 9 25 102 and
 6306 2 25 25 25 57
@@ -96,7 +96,7 @@ vs-pos 1 relative
 6521 2 25 84 25 100
 6530 2 25 58 25 101 or
 6531 2 25 9 25 102 and
-6627 2 -28 43 -28 103 or
+6627 2 5 7 40 49 cond
 6629 2 26 40 26 60 vs.jit-wasm/call-arg
 6686 2 26 21 26 65 vs.wasm.backend/d-host-operand
 6705 2 26 11 27 133
@@ -106,7 +106,7 @@ vs-pos 1 relative
 7257 2 27 45 27 120 vs.wasm.backend/ld32
 7402 2 27 22 27 121 vs.wasm.backend/slab-guard-form
 7919 2 27 13 27 132
-7938 2 -28 43 -28 103 or
+7938 2 5 7 40 49 cond
 7939 2 28 14 28 24
 7952 2 28 9 30 55 and
 8046 2 29 15 29 39
@@ -121,7 +121,7 @@ vs-pos 1 relative
 8374 2 30 37 30 53
 8383 2 30 11 30 54 or
 8384 2 28 9 30 55 and
-8480 2 -28 43 -28 103 or
+8480 2 5 7 40 49 cond
 8482 2 31 40 31 60 vs.jit-wasm/call-arg
 8539 2 31 21 31 65 vs.wasm.backend/d-host-operand
 8558 2 31 11 32 99
@@ -130,7 +130,7 @@ vs-pos 1 relative
 8669 2 32 45 32 91 vs.wasm.backend/ld32
 8816 2 32 22 32 92 vs.wasm.backend/slab-guard-form
 9333 2 32 13 32 98
-9345 2 -28 43 -28 103 or
+9345 2 5 7 40 49 cond
 9346 2 33 14 33 24
 9359 2 33 9 33 91 and
 9453 2 33 25 33 46
@@ -140,14 +140,14 @@ vs-pos 1 relative
 9668 2 33 73 33 89
 9677 2 33 47 33 90 or
 9678 2 33 9 33 91 and
-9774 2 -28 43 -28 103 or
+9774 2 5 7 40 49 cond
 9776 2 34 40 34 60 vs.jit-wasm/call-arg
 9833 2 34 21 34 65 vs.wasm.backend/d-host-operand
 9852 2 34 11 35 71
 9855 2 35 45 35 58 vs.wasm.backend/ld32
 10000 2 35 22 35 59 vs.wasm.backend/slab-guard-form
 10517 2 35 13 35 70
-10536 2 -28 43 -28 103 or
+10536 2 5 7 40 49 cond
 10537 2 36 14 36 24
 10550 2 36 9 36 97 and
 10644 2 36 25 36 52
@@ -157,7 +157,7 @@ vs-pos 1 relative
 10859 2 36 79 36 95
 10868 2 36 53 36 96 or
 10869 2 36 9 36 97 and
-10965 2 -28 43 -28 103 or
+10965 2 5 7 40 49 cond
 10967 2 37 40 37 60 vs.jit-wasm/call-arg
 11024 2 37 21 37 65 vs.wasm.backend/d-host-operand
 11045 2 37 11 38 143
@@ -169,7 +169,7 @@ vs-pos 1 relative
 11753 2 38 45 38 130 vs.wasm.backend/ld32
 11901 2 38 22 38 131 vs.wasm.backend/slab-guard-form
 12426 2 38 13 38 142
-12445 2 -28 43 -28 103 or
+12445 2 5 7 40 49 cond
 12446 2 40 11 40 48
-12463 2 -28 43 -28 103 or
+12463 2 5 7 40 49 cond
 12470 0 0 0 0 0

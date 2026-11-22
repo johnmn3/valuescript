@@ -19,9 +19,9 @@ vs-pos 1 relative
 897 2 7 29 7 55 vs.jit-wasm/ir-catch-bind-slot
 911 2 7 19 7 59
 917 2 2 3 32 25
-919 2 -87 7 -87 24
+919 2 8 19 8 52
 1003 2 8 29 8 47 vs.jit-wasm/catch-body
-1017 2 -87 7 -87 24
+1017 2 8 19 8 52
 1023 2 2 3 32 25
 1025 2 9 19 9 44 vs.jit-wasm/w6-tail-throw-expr
 1797 2 2 3 32 25

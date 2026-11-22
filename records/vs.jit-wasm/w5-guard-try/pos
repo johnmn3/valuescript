@@ -11,9 +11,8 @@ vs-pos 1 relative
 550 2 -4 14 -4 26 vs.jit-wasm/ir-body
 552 2 -4 3 0 12
 586 2 -4 14 -4 26 vs.jit-wasm/ir-body
-625 2 3 15 3 24 vs.jit-wasm/w5-f3e?
-663 2 -1 39 -1 83
-668 2 3 15 3 24 vs.jit-wasm/w5-f3e?
+625 2 -1 39 -1 83
+786 2 3 15 3 24 vs.jit-wasm/w5-f3e?
 868 2 -2 21 -2 44
 870 2 3 25 3 87
 872 2 3 46 3 86

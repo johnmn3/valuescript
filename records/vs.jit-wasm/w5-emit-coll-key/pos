@@ -12,6 +12,10 @@ vs-pos 1 relative
 858 2 4 34 4 84
 912 2 3 5 8 24
 913 2 5 16 5 43 vs.jit-wasm/w5-emit-typed
+932 2 -61 16 -61 28
+945 2 5 16 5 43 vs.jit-wasm/w5-emit-typed
+954 2 -86 20 -82 37
+965 2 5 16 5 43 vs.jit-wasm/w5-emit-typed
 968 2 5 7 8 23
 970 2 6 13 6 24
 1064 2 6 9 8 22

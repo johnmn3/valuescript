@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-module-for
 source src/vs/jit_wasm.vs
 span sha256:162f7ce4236fe3ac4d422b81baf3717e9874456899c7a191476b2ccf5ede7497 1241
-order 887
+order 899
 module fn fn.wasm sha256:97bef9503f16fc887f595900253876460320fc01ddd30aee04870ffadfe7f65f 2690 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit.wasm-builder/header"
@@ -29,4 +29,4 @@ inline vs.jit-wasm/w5-env-empty
 inline vs.jit-wasm/w6-emit-try-value
 inline vs.jit-wasm/w6-unreachable
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

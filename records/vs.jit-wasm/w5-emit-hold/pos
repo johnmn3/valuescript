@@ -1,11 +1,8 @@
 == fn
 vs-pos 1 relative
 341 2 2 3 2 61
-343 2 2 44 2 60 vs.jit-wasm/w5-hold-fi
-359 2 -2 22 -2 68
-389 2 2 44 2 60 vs.jit-wasm/w5-hold-fi
-434 2 -22 82 -22 89
-436 2 2 3 2 61
-442 2 -13 22 -12 61 and
-454 2 2 3 2 61
+343 2 -17 16 -17 25 vs.jit-wasm/-vempty
+357 2 -19 11 -19 24 vs.jit-wasm/-vcount
+359 2 2 44 2 60 vs.jit-wasm/w5-hold-fi
+434 2 2 3 2 61
 488 0 0 0 0 0

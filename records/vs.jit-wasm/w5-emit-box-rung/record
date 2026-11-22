@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-box-rung
 source src/vs/jit_wasm.vs
 span sha256:a631b6ed3ba2478170e3284d2fc1b024839842f405fac62ad7ac124799f60625 379
-order 515
+order 527
 module fn fn.wasm sha256:0d87447971e65458d910174d5e1e6394ad345cbc05fc7a02732726e1a97fb335 1038 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/num-double"
@@ -17,4 +17,4 @@ leaf fn 9 "vs.jit.wasm-builder/local-set"
 leaf fn 10 "vs.jit-wasm/w5-emit-box-local"
 inline vs.jit-wasm/w5-rung-s
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

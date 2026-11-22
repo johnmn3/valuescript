@@ -10,7 +10,7 @@ vs-pos 1 relative
 438 2 4 3 25 16
 440 2 7 16 7 28
 454 2 7 12 7 42 or
-543 2 -29 54 -29 107
+543 2 -11 22 -11 105 and
 557 2 7 12 7 42 or
 558 2 7 7 7 70 and
 560 2 -18 7 -14 39 and
@@ -22,7 +22,7 @@ vs-pos 1 relative
 746 2 7 94 7 121
 760 2 7 71 7 124
 771 2 5 5 25 15 cond
-772 2 -17 12 -17 34 vs.jit-wasm/ir-call-argc
+772 2 -34 44 -34 63
 866 2 5 5 25 15 cond
 868 2 8 20 8 82
 875 2 8 47 8 81
@@ -39,8 +39,6 @@ vs-pos 1 relative
 1222 2 10 7 24 58
 1224 2 11 17 11 39
 1233 2 11 13 11 42
-1256 2 -31 51 -31 61
-1261 2 11 13 11 42
 1267 2 11 9 23 55
 1269 2 12 29 12 51
 1278 2 12 26 12 54
@@ -85,22 +83,7 @@ vs-pos 1 relative
 2154 2 23 11 23 54 vs.wasm.backend/call-fi
 2176 2 11 9 23 55
 2177 2 10 7 24 58
-2178 2 -64 29 -64 59
-2246 2 -84 56 -84 83
-2251 2 -64 29 -64 59
-2288 2 24 9 24 57 vs.wasm.backend/gap!
-2290 2 -51 56 -51 116 vs.wasm.backend/d-w6-emit-host-operand-unboxed
-2311 2 -31 62 -31 75
-2324 2 -51 56 -51 116 vs.wasm.backend/d-w6-emit-host-operand-unboxed
-2350 2 -65 24 -65 118
-2355 2 -51 56 -51 116 vs.wasm.backend/d-w6-emit-host-operand-unboxed
-2454 2 -83 36 -83 57
-2472 2 -31 76 -31 86
-2497 2 -83 36 -83 57
-2509 2 -64 79 -64 99 vs.jit-wasm/call-arg
-2514 2 -83 36 -83 57
-2525 2 -51 56 -51 116 vs.wasm.backend/d-w6-emit-host-operand-unboxed
-2563 2 24 9 24 57 vs.wasm.backend/gap!
+2178 2 24 9 24 57 vs.wasm.backend/gap!
 2703 2 10 7 24 58
 2704 2 5 5 25 15 cond
 2710 0 0 0 0 0

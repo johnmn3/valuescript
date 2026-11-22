@@ -1,0 +1,12 @@
+vs-record 1
+name vs.jit-wasm/w5-aset-name?
+source src/vs/jit_wasm.vs
+span sha256:2d38aedebaa23d2821b86e18af524c804fba345f77549ddc666590678a02da62 93
+order 505
+module fn fn.wasm sha256:5471fc6e8d20978fa70eccd101904248d19b835d3b900ae576b693ccf31cc062 596 kind=1
+leaf fn 0 "aset"
+leaf fn 1 "values-equal"
+leaf fn 2 "clojure.core/aset"
+leaf fn 3 "vs.core/aset"
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

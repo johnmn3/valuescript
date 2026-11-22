@@ -1,12 +1,6 @@
 == fn
 vs-pos 1 relative
 327 2 2 7 2 29 vs.jit-wasm/w5-rung-type?
-353 2 -165 76 -165 92
-396 2 -137 36 -137 48
-421 2 -165 76 -165 92
-424 2 2 7 2 29 vs.jit-wasm/w5-rung-type?
-496 2 -161 10 -161 47 or
-501 2 2 7 2 29 vs.jit-wasm/w5-rung-type?
 525 2 2 3 4 43
 527 2 3 9 3 42
 542 2 3 5 3 50

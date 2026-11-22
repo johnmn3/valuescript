@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-test
 source src/vs/wasm/backend.vs
 span sha256:f35fe0ef8813c789373b39f7c5c48bc2c568e7b073c00596776c676f084bf7ba 698
-order 126
+order 131
 module fn fn.wasm sha256:bff3540b8d7198eaf332c75c44239345120c467ce8684c874327954da563d67a 1105 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-nilfold?"
 leaf fn 1 "args"
@@ -19,4 +19,4 @@ leaf fn 11 "vs.wasm.backend/d-rung-cmp"
 leaf fn 12 "vs.wasm.backend/d-rung-pred"
 inline vs.jit-wasm/call-arg
 layout value
-minter 59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
+minter 59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

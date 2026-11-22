@@ -14,11 +14,15 @@ vs-pos 1 relative
 572 2 5 3 31 36
 574 2 6 43 6 53
 608 2 5 3 31 36
-610 2 7 14 7 59 vs.wasm.backend/d-emit-conjslab-hostleg
+610 2 -6 33 -6 118 vs.wasm.backend/d-emit-conjslab-hostleg
+671 2 -49 19 -49 80
+675 2 -6 33 -6 118 vs.wasm.backend/d-emit-conjslab-hostleg
 816 2 5 3 31 36
 818 2 8 14 31 24
 823 2 9 12 9 95
 828 2 9 37 9 49 vs.wasm.backend/lsym
+889 2 -21 7 -21 33
+893 2 9 37 9 49 vs.wasm.backend/lsym
 900 2 9 69 9 89 vs.jit-wasm/call-arg
 957 2 9 50 9 94 vs.wasm.backend/d-host-operand
 976 2 9 12 9 95
@@ -28,14 +32,16 @@ vs-pos 1 relative
 1117 2 10 50 10 94 vs.wasm.backend/d-host-operand
 1136 2 10 12 10 95
 1143 2 11 12 11 93
-1148 2 11 37 11 52 vs.wasm.backend/lsym
+1148 2 -54 7 -54 31 vs.wasm.backend/lsym
 1220 2 11 53 11 92 vs.wasm.backend/d-w6k-emit-coll-abs-of-local
 1372 2 11 12 11 93
 1379 2 12 12 12 93
 1384 2 12 37 12 52 vs.wasm.backend/lsym
 1456 2 12 53 12 92 vs.wasm.backend/d-w6k-emit-coll-abs-of-local
+1513 2 -21 69 -21 76
+1574 2 12 53 12 92 vs.wasm.backend/d-w6k-emit-coll-abs-of-local
 1608 2 12 12 12 93
-1615 2 13 12 31 23
+1615 2 -59 49 -59 70
 1632 2 13 43 13 155
 1637 2 13 71 13 112
 1642 2 13 94 13 109 vs.wasm.backend/lsym
@@ -49,6 +55,8 @@ vs-pos 1 relative
 1842 2 14 77 14 151
 1847 2 14 99 14 147
 1852 2 14 131 14 146 vs.wasm.backend/lsym
+1913 2 -15 87 -15 94
+1917 2 14 131 14 146 vs.wasm.backend/lsym
 1924 2 14 99 14 147
 1931 2 14 77 14 151
 1942 2 15 47 15 121
@@ -64,7 +72,7 @@ vs-pos 1 relative
 2133 2 18 67 18 79
 2167 2 18 55 18 111 vs.wasm.backend/call-fi
 2169 2 18 94 18 109 vs.wasm.backend/lsym
-2241 2 18 80 18 110
+2241 2 -58 7 -58 37
 2248 2 18 55 18 111 vs.wasm.backend/call-fi
 2317 2 18 36 18 118
 2328 2 17 30 18 119
@@ -78,10 +86,10 @@ vs-pos 1 relative
 2579 2 21 30 28 78
 2589 2 22 36 28 77
 2599 2 23 42 23 123
-2609 2 23 79 23 122
+2609 2 -57 40 -57 102 vs.wasm.backend/call-fi
 2614 2 23 102 23 111 vs.wasm.backend/lsym
 2686 2 23 112 23 121 vs.wasm.backend/lsym
-2758 2 23 79 23 122
+2758 2 -57 40 -57 102 vs.wasm.backend/call-fi
 2765 2 23 42 23 123
 2772 2 24 42 26 183
 2777 2 24 67 24 79 vs.wasm.backend/lsym
@@ -98,9 +106,12 @@ vs-pos 1 relative
 3148 2 26 84 26 180 vs.wasm.backend/call-fi
 3217 2 26 57 26 181
 3224 2 25 48 26 182 vs.wasm.backend/call-fi
+3226 2 -20 31 -20 85
 3246 2 24 42 26 183
 3253 2 27 42 27 112
 3258 2 27 67 27 76 vs.wasm.backend/lsym
+3319 2 -19 7 -19 31
+3323 2 27 67 27 76 vs.wasm.backend/lsym
 3330 2 27 77 27 111
 3335 2 27 99 27 108 vs.wasm.backend/lsym
 3407 2 27 77 27 111
@@ -108,10 +119,10 @@ vs-pos 1 relative
 3425 2 28 42 28 76
 3442 2 22 36 28 77
 3449 2 21 30 28 78
-3456 2 29 30 29 42 vs.wasm.backend/lsym
+3456 2 -50 75 -50 82 vs.wasm.backend/lsym
 3528 2 16 24 29 43
 3535 2 14 18 30 29
-3544 2 13 12 31 23
+3544 2 -59 49 -59 70
 3553 2 8 14 31 24
 3560 2 8 5 31 35
 3579 0 0 0 0 0

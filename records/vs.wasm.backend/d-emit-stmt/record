@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-stmt
 source src/vs/wasm/backend.vs
 span sha256:543ec96b0fa491972356ff392c721cdae24107eeceac542c36174b576945025f 1010
-order 133
+order 138
 module fn fn.wasm sha256:8440788dac6bbb1fba42d1eb11abc2f75b0eb8df327fe8f8bd336d308fd78fd1 1949 kind=1
 module clo-ebfd656133fd7001 clo-ebfd656133fd7001.wasm sha256:6d5db87c1b27d8fbdd0660c72dbd73377e47bc6cb40054d2436ce677786c0c34 506 kind=1 cid=clo-ebfd656133fd7001 capc=3 argc=1
 leaf fn 0 "values-equal"
@@ -38,4 +38,4 @@ inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-test
 inline vs.jit-wasm/ir-if-then
 layout value
-minter 59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
+minter 59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

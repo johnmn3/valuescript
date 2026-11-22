@@ -1,0 +1,37 @@
+vs-record 1
+name vs.jit-wasm/w5-aget?
+source src/vs/jit_wasm.vs
+span sha256:ed457e393a99113ceb62a0aa64dc8c06f42bce96bf4e9714f0c3d18b55008ba2 271
+order 508
+module fn fn.wasm sha256:7a1c19c7bb478580f3599d9bb5ac5e189e050828aef069e4f5c2b5326e31439e 2799 kind=1
+leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 5 "reset!"
+leaf fn 6 "values-equal"
+leaf fn 7 "args"
+leaf fn 8 "vs.jit-wasm/ir-get"
+leaf fn 9 "vs.jit-wasm/ir-count"
+leaf fn 10 "vs.jit-wasm/uni-callee-name"
+leaf fn 11 "aget"
+leaf fn 12 "clojure.core/aget"
+leaf fn 13 "vs.core/aget"
+leaf fn 14 "vs.jit-wasm/-wcoff"
+leaf fn 15 "greater-or-equal"
+leaf fn 16 "vs.jit-wasm/local-fnidx"
+leaf fn 17 "slot"
+leaf fn 18 "vs.jit-wasm/w5-env-get"
+leaf fn 19 "vs.jit-wasm/w6-mt-host"
+leaf fn 20 "vs.jit-wasm/w5-ah-locals"
+leaf fn 21 "vs.jit-wasm/-ACCB-TK"
+leaf fn 22 "count"
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-aget-name?
+inline vs.jit-wasm/w5-arr-local?
+inline vs.jit-wasm/w5-f3j?
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

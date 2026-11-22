@@ -3,6 +3,8 @@ vs-pos 1 relative
 327 2 2 3 4 99
 344 2 2 34 2 77
 351 2 2 60 2 76 vs.wasm.backend/int-form
+762 2 -48 7 -48 34 and
+769 2 2 60 2 76 vs.wasm.backend/int-form
 772 2 2 34 2 77
 779 2 3 17 3 57
 793 2 4 17 4 98
