@@ -46,7 +46,7 @@ run_bench() {
 # --- Fibonacci ---
 echo "## Fibonacci(37)"
 cd "$LANGUAGES_DIR/fibonacci"
-run_bench "ValueScript" "valuescript valuescript/run.clj $RUN_MS $WARMUP_MS 37"
+run_bench "ValueScript" "valuescript run valuescript/run.clj $RUN_MS $WARMUP_MS 37"
 [ -f bb/run.clj ] && command -v bb &>/dev/null && \
   run_bench "Babashka" "bb bb/run.clj $RUN_MS 0 37"
 [ -f py/run.py ] && command -v python3.12 &>/dev/null && \
@@ -58,7 +58,7 @@ echo ""
 # --- Levenshtein ---
 echo "## Levenshtein (71 words)"
 cd "$LANGUAGES_DIR/levenshtein"
-run_bench "ValueScript" "valuescript valuescript/run.clj $RUN_MS $WARMUP_MS levenshtein-words.txt"
+run_bench "ValueScript" "valuescript run valuescript/run.clj $RUN_MS $WARMUP_MS levenshtein-words.txt"
 [ -f bb/run.clj ] && command -v bb &>/dev/null && \
   run_bench "Babashka" "bb bb/run.clj $RUN_MS 0 levenshtein-words.txt"
 [ -f py/run.py ] && command -v python3.12 &>/dev/null && \
@@ -86,7 +86,7 @@ measure_startup() {
   printf "  %-12s %6sms\n" "$name" "$mean"
 }
 cd "$LANGUAGES_DIR/hello-world"
-measure_startup "ValueScript" "valuescript valuescript/run.clj 1 0"
+measure_startup "ValueScript" "valuescript run valuescript/run.clj 1 0"
 [ -f bb/run.clj ] && command -v bb &>/dev/null && \
   measure_startup "Babashka" "bb bb/run.clj 1 0"
 [ -f py/run.py ] && command -v python3.12 &>/dev/null && \

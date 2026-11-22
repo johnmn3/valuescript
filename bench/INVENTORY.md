@@ -174,7 +174,7 @@ E-2236 results from upstream.
 **Generating input data:**
 
 ```bash
-node bench/kostya/generate_data.js   # writes /tmp/1.json (~115 MB)
+node bench/kostya/generate_data.js   # writes /tmp/1.json (63.2 MB as generated 2026-11-20; the "~115 MB" figure in older docs describes the Ruby generator's formatting)
 ```
 
 | File                  | Purpose                                                              | Driver  | Status                          | Baseline ref           |
@@ -195,6 +195,17 @@ object HAMT construction overhead. That is a known optimization
 target, not a regression. RESULTS will record both heap + slab
 numbers; HIGH_WATER tracks the heap path as the canonical ValueScript
 entry and the slab path as a separate watch line.
+
+**Restoration note (2026-11-20, lane bench/language-suites-port):**
+`json.js` and `primes.js` were missing from this tree (and from the
+atom.broker checkout) although this inventory listed them. Restored
+byte-for-byte from atom.broker history (last live at bb18e8e35088,
+2026-09-11; deleted 2026-10-03 in ba91dce910ea "retire the JS-host
+modules"), with one port: their slab modes imported the retired
+JS-host boot artifacts, so the substrate import is now lazy and slab
+mode reports the retirement instead of crashing at load. Heap/typed
+modes run and verify (see RESULTS-2026-11-20.md). Slab modes of both
+files are BLOCKED on the retired substrate (STATUS.md finding F1).
 
 ## bench/slab/ — Structured allocator microbenches
 
