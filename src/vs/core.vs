@@ -7103,23 +7103,30 @@
 ;; MEASURED (u2/u2.1/probe/rshape3.vs, a user fn of this shape compiled by the installed pair's emitter, the one that
 ;; mints this form) 30 B an element at 10^5 — the one box x is handed to f in — against 61 B untyped; the landed pair's
 ;; prog-h-reduce-range of the compared shape measured 126 B (native_reduce_test red)
+;; Every element is handed to f as a Long ((num-long x), the seed's a too): this frame types x as the uni frame's f64
+;; counter and boxes it as a FLOAT box (w5-normalize-float-box; the a5e9a058 record and the 3535c2e5 harvest alike), and
+;; a vector reads no Double key (-c2-get3, CP10) — MEASURED on pair 3535c2e5: (reduce (fn [c i] (conj c (get [10 20] i)))
+;; [] (range 2)) →
+;; [nil nil]; eve's type-id / name-hash derivation (eve.deftype.registry/string-hash: the portable xxh3, whose mul128 is
+;; `(update c (+ i j) + …)` over (range 4)) threw ClassCastException inside every eve/deftype expansion (the eve mint's
+;; E rows from eve.vec's EveVector on, the same on CP15 59fb28bf)
 (defn prog-h-reduce-range [f init c seeded]
   (let [a (num-long (frame-slot-int c 5))
         s (num-long (frame-slot-int c 6))
         n (num-long (frame-slot-int c 7))]
     (if (< n 1)
       (if seeded init (rt-call0 f))
-      (loop [k (if seeded 0 1) x (if seeded a (+ a s)) acc (if seeded init a)]
+      (loop [k (if seeded 0 1) x (if seeded a (+ a s)) acc (if seeded init (num-long a))]
         (if (< k n)
-          (let [r (rt-call2 f acc x)]
+          (let [r (rt-call2 f acc (num-long x))]
             (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (inc k) (+ x s) r)))
           acc)))))
 ;; kind 2, an unbounded count [start]: start, start + 1, … ((range), Clojure's (iterate inc' 0)); its start read through
 ;; num-long as kind 1's slots are
 (defn prog-h-reduce-count [f init c seeded]
   (let [n0 (num-long (frame-slot-int c 5))]
-    (loop [x (if seeded n0 (+ n0 1)) acc (if seeded init n0)]
-      (let [r (rt-call2 f acc x)]
+    (loop [x (if seeded n0 (+ n0 1)) acc (if seeded init (num-long n0))]
+      (let [r (rt-call2 f acc (num-long x))]
         (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (+ x 1) r))))))
 ;; kind 3, iterate [f x]: x, (f x), (f (f x)) …, Clojure's Iterate.reduce: f is called for the next element only after the
 ;; reducing fn has taken this one, so a reduced answer leaves no call of f past the element it ended on
