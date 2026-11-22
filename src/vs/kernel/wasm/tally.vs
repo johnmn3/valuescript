@@ -1818,7 +1818,10 @@
                freed :- :i32 0
                pg :- :i32 0
                tn :- :i32 0
-               k :- :i32 0]
+               k :- :i32 0
+               fa :- :i32 0
+               ca :- :i32 0
+               ea :- :i32 0]
          (wasm/when (wasm/<= base 0) (wasm/return 0))
          (wasm/when (wasm/= (wasm/bit-and (wasm/atomic-load :i32 (wasm/global-get TALLY_ZQ_N_OFF)) (wasm/global-get TALLY_LOW31)) 0)
            (wasm/return 0))
@@ -1877,19 +1880,25 @@
                (wasm/block got
                (wasm/set! pg (tl_page_of_desc d))
                (wasm/set! tn (wasm/i32-load (wasm/+ pg (wasm/global-get PHV2_TOTAL_BLOCKS)) :memory data))
+               ;; the entry's three descriptor words, located ONCE (each tl_col_pg reads the page's class word; the claim
+               ;; below touches the flags word three times and the count word up to three: MEASURED, the first claim of
+               ;; this lane re-located every access and the land's speed gate read 1.05-1.06 three times)
+               (wasm/set! fa (tl_col_pg d pg tn (wasm/global-get TL_COL_FLAGS)))
+               (wasm/set! ca (tl_col_pg d pg tn (wasm/global-get TL_COL_COUNT)))
+               (wasm/set! ea (tl_col_pg d pg tn (wasm/global-get TL_COL_EPOCH)))
                  (wasm/loop again
-                   (wasm/set! t (tl_word_pg d pg tn))
+                   (wasm/set! t (wasm/atomic-load :i32 fa))
                    (wasm/br-if got (wasm/zero? (wasm/bit-and t (wasm/global-get TALLY_F_QUEUED))))
-                   (wasm/set! c (tl_count_word_pg d pg tn))
+                   (wasm/set! c (wasm/atomic-load :i32 ca))
                    (wasm/br-if got (wasm/= c (wasm/global-get TALLY_CDEAD)))
                    ;; taken back and held: QUEUED and TAKEN go with the entry, then a zero that came meanwhile is parked
                    ;; again (its drop saw QUEUED set and queued nothing): the OR that finds QUEUED clear queues the entry
                    (wasm/when (wasm/not= c 0)
-                     (wasm/drop (wasm/atomic-rmw-and :i32 (tl_col_pg d pg tn (wasm/global-get TL_COL_FLAGS))
+                     (wasm/drop (wasm/atomic-rmw-and :i32 fa
                                                      (wasm/bit-xor (wasm/bit-or (wasm/global-get TALLY_F_QUEUED)
                                                                                 (wasm/global-get TALLY_F_TAKEN))
                                                                    -1)))
-                     (wasm/when (wasm/zero? (tl_count_word_pg d pg tn))
+                     (wasm/when (wasm/zero? (wasm/atomic-load :i32 ca))
                        (wasm/when (wasm/zero? (tl_set_flag d (wasm/global-get TALLY_F_QUEUED)))
                          ;; T1 item 2: d and the page in hand. THE SPIKE: U1_DERIVE set -> 22f1b1c132^ tally.vs:1385's
                          ;; tl_enqueue (re-deriving d for the stamp); one plain load on this re-queue path only
@@ -1919,13 +1928,11 @@
                    ;; both set fired on 4 of 4 runs on 4 workers (flags 0 or QUEUED alone), never on 1 worker; UNHELD
                    ;; (tl_drop_yd's second drop of one hold, tl_hold_one_d's hold of a dead block) 0 on 1 worker, 5-120
                    ;; on 2 and 4, and the fold's answer wrong or thrown on most 4-worker runs.
-                   (wasm/when (wasm/= (wasm/atomic-rmw-cas :i32 (tl_col_pg d pg tn (wasm/global-get TL_COL_FLAGS))
-                                                           t (wasm/bit-and t (wasm/bit-xor (wasm/global-get TALLY_F_QUEUED) -1)))
-                                      t)
+                   (wasm/when (wasm/= (wasm/atomic-rmw-cas :i32 fa t (wasm/bit-and t (wasm/bit-xor (wasm/global-get TALLY_F_QUEUED) -1))) t)
                      ;; THE GATE, on the zero just taken: a zero parked since this entry's (its block freed and handed out
                      ;; again, or held and dropped again with no TAKEN) carries a newer stamp; one not yet 2 behind ms is
                      ;; not this round's — QUEUED goes back and the block is queued again at the epoch now
-                     (wasm/when (wasm/< (wasm/- ms (wasm/atomic-load :i32 (tl_col_pg d pg tn (wasm/global-get TL_COL_EPOCH)))) 2)
+                     (wasm/when (wasm/< (wasm/- ms (wasm/atomic-load :i32 ea)) 2)
                        (wasm/when (wasm/zero? (tl_set_flag d (wasm/global-get TALLY_F_QUEUED)))
                          (wasm/when (wasm/zero? (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
                                                          (tl_enqueue_u0 x)
@@ -1933,27 +1940,27 @@
                            (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_QUEUED)))))
                        (wasm/br got))
                      ;; THE STILL-ZERO CHECK, one CAS of the count: 0 -> TALLY_CDEAD claims it (a hold racing in is refused)
-                     (wasm/when (wasm/= (tl_ccas_pg d pg tn 0 (wasm/global-get TALLY_CDEAD)) 0)
-                       ;; a free by another path since this pass read t forgot the block (its flags cleared, its count put
-                       ;; back to 0): not this round's to free — the count goes back
-                       (wasm/when (wasm/zero? (wasm/bit-and (tl_word_pg d pg tn) (wasm/global-get TALLY_F_PUB)))
-                         (wasm/drop (tl_ccas_pg d pg tn (wasm/global-get TALLY_CDEAD) 0))
+                     (wasm/when (wasm/= (wasm/atomic-rmw-cas :i32 ca 0 (wasm/global-get TALLY_CDEAD)) 0)
+                       ;; PUB goes (QUEUED went with the take): the block is no holder's now. The AND's old word is the
+                       ;; check: a free by another path since this pass read t forgot the block (its flags cleared, its
+                       ;; count put back to 0) — not this round's to free, so the count goes back
+                       (wasm/when (wasm/zero? (wasm/bit-and (wasm/atomic-rmw-and :i32 fa
+                                                                                 (wasm/bit-xor (wasm/bit-or (wasm/global-get TALLY_F_QUEUED)
+                                                                                                            (wasm/global-get TALLY_F_PUB))
+                                                                                               -1))
+                                                            (wasm/global-get TALLY_F_PUB)))
+                         (wasm/drop (wasm/atomic-rmw-cas :i32 ca (wasm/global-get TALLY_CDEAD) 0))
                          (wasm/br got))
                        (wasm/set! ok 1)
                        (wasm/set! leaf (wasm/bit-or (wasm/bit-and x (wasm/global-get TALLY_LEAF_FLAG))
                                                     (wasm/bit-and t (wasm/global-get TALLY_F_LEAF))))
-                       ;; PUB goes (QUEUED went with the take): the block is no holder's now
-                       (wasm/drop (wasm/atomic-rmw-and :i32 (tl_col_pg d pg tn (wasm/global-get TL_COL_FLAGS))
-                                                       (wasm/bit-xor (wasm/bit-or (wasm/global-get TALLY_F_QUEUED)
-                                                                                  (wasm/global-get TALLY_F_PUB))
-                                                                     -1)))
                        (wasm/br got))
                      ;; the count moved after the take. CDEAD: a flusher that took an earlier zero's QUEUED holds it — its
                      ;; free stands. Held again: the taken-back arm's case — TAKEN goes with the entry, then a zero that
                      ;; came meanwhile is parked (its drop saw QUEUED clear and queued its own entry, or this re-check does)
-                     (wasm/when (wasm/not= (tl_count_word_pg d pg tn) (wasm/global-get TALLY_CDEAD))
+                     (wasm/when (wasm/not= (wasm/atomic-load :i32 ca) (wasm/global-get TALLY_CDEAD))
                        (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_TAKEN)))
-                       (wasm/when (wasm/zero? (tl_count_word_pg d pg tn))
+                       (wasm/when (wasm/zero? (wasm/atomic-load :i32 ca))
                          (wasm/when (wasm/zero? (tl_set_flag d (wasm/global-get TALLY_F_QUEUED)))
                            (wasm/when (wasm/zero? (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
                                                            (tl_enqueue_u0 x)
