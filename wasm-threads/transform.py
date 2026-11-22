@@ -383,14 +383,24 @@ def orig_nparams(wat, fidx):
     return sum(len(m.split()) for m in re.findall(r'\(param ([^)]*)\)', line))
 
 
+_NAMES_INDEX = {}   # names_path -> {name: [indices, sorted]}: the names file read once a run (it does not change during one)
+
+
 def find_all_funcs(names_path, target):
-    idxs = []
-    with open(names_path) as f:
-        for line in f:
-            parts = line.strip().split('\t')
-            if len(parts) >= 2 and parts[1] == target:
-                idxs.append(int(parts[0]))
-    return sorted(idxs)
+    """every index the names file gives `target`, ascending. MEASURED before (cProfile, a hello's module): the file
+    re-read and re-split for each of 123 lookups, 1.0 s of the transform"""
+    ix = _NAMES_INDEX.get(names_path)
+    if ix is None:
+        ix = {}
+        with open(names_path) as f:
+            for line in f:
+                parts = line.strip().split('\t')
+                if len(parts) >= 2:
+                    ix.setdefault(parts[1], []).append(int(parts[0]))
+        for v in ix.values():
+            v.sort()
+        _NAMES_INDEX[names_path] = ix
+    return list(ix.get(target, ()))
 
 
 def find_func(names_path, target):
@@ -1347,6 +1357,8 @@ def main():
         print(f'thread-future legs {tf_idxs}: none ends with the closure dispatcher (the core row serves them)',
               file=sys.stderr)
 
+    refset = [None]   # rewire's note: the indices the module calls or tables (one scan, below)
+
     def rewire(target, header, body, quiet=False):
         nonlocal wat
         idx = find_func(names_path, target)
@@ -1365,7 +1377,15 @@ def main():
             print(f'FATAL: func {idx} ({target}) not found in wat', file=sys.stderr)
             sys.exit(1)
         wat = wat2
-        refs = len(re.findall(r'\bcall %d\b' % idx, wat)) + len(re.findall(r'\(elem[^\n]*\b%d\b' % idx, wat))
+        # the note's question — is idx called or in a table — answered from ONE scan of the module, taken at the first
+        # rewire (a rewire replaces its target's own body; the bodies it writes call $vs_* helpers by name, so no other
+        # function's references move). MEASURED before (cProfile, a hello's 1.4 MB module): two whole-text regexes a
+        # rewire, 9,633 findall calls, 2.9 s of the transform's 7.6
+        if refset[0] is None:
+            refset[0] = set(int(n) for n in re.findall(r'\bcall (\d+)\b', wat))
+            for line in re.findall(r'\(elem[^\n]*', wat):
+                refset[0].update(int(n) for n in re.findall(r'\b(\d+)\b', line))
+        refs = idx in refset[0]
         print(f'rewired {target} (func {idx}){"" if refs else " -- note: no call site and no table entry in this program (unused here, or inlined into every caller, which a rewire cannot reach)"}',
               file=sys.stderr)
         return idx

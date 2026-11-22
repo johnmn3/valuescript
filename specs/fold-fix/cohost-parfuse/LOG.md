@@ -1373,3 +1373,14 @@ or withdrawn:
 Fix (scripts/mesh-fast, scripts/vs-wasm-leg): the key is the VS root (canonical, `cd -P`) then the program; a tree
 never reads another tree's entry. Checked: a miss then a hit (22 ms; 12 ms from another cwd), the entry named
 `%home%user%valuescript@@<program>`. The old entries are set aside (~/.cache/vs/mesh-run.stale-2026-11-22).
+
+### Nov 22, ~1:00 PM ET — #15 closed on its bar; the mesh transform 1.9x faster
+- **The 4-worker race, re-derived on CP16 with the keyed cache** (builder 3535c2e5 now in the entry's `paths`):
+  vanilla_main VS_F6=0, v500k, chunk 20,000, two soaks of 30 at 4 workers: **0/30 and 0/30** (every answer digest equal
+  to the 1-worker reference). The same program compiled by R12 (the stale entry's module): 2/30 (one throw, one silent
+  wrong answer). So CP14's flush-round claim or CP15's tally lost-update fix closed it; this data does not say which.
+- **`vs mesh`'s first run of a new program** (measured on hello): uncached compile 3.4 s + the thread transform 6.3 s +
+  the embedder's first native compile 1.0 s (cached runs 10-22 ms). wasm-threads/transform.py: rewire's diagnostic
+  note scanned the whole module text twice a rewire (9,633 findall, 2.9 s) — one scan now; the names file was read once
+  a lookup (123 reads, 1.0 s) — indexed once. hello 6.3 -> 2.8 s, vanilla_main 7.6 -> 4.0 s; both outputs and their
+  .tcb.json byte-identical to the old transform's.
