@@ -54,6 +54,20 @@ quota-truncated first checkout was restored with `git reset --hard`).
 
 ## Log
 
+- 2026-11-22 ~18:35 ET — FLEET TEMPLATE CORRECTION applied:
+  templates/cljfmt.edn now sets `:sort-ns-references? false`
+  (Phase 1 media retro: sorting :require lists reorders namespace
+  load order — semantics, not formatting; the break was proven by a
+  reader-normalized form-tree diff). This lane had copied the
+  pre-correction template in step 1; .cljfmt.edn re-copied from the
+  corrected template and cmp-verified byte-identical. Committed
+  separately so the sync is auditable.
+  Also banked from the media RETRO (items 4–5): kondo's unused-*
+  family systematically false-positives on portable .cljc —
+  references inside only some #? arms don't count (minimal repros
+  in the media lane's RETRO.md). Expect the same shape in VS's
+  cljc-adjacent sources; triage with repros, never blanket
+  suppressions.
 - 2026-11-22 ~18:20 ET — clone's first checkout was truncated by a
   "Disk quota exceeded" error mid-checkout (df showed 27G free
   after; the reset completed the full 101,877-file tree, status
