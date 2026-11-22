@@ -2989,6 +2989,52 @@ trap_frames() {
   return 0
 }
 
+# mesh_trace_rebase <threads.wasm> <prog.wasm> <stderr> — the backtrace of a meshed run as the program's own module
+# would print it: the thread transform keeps every function's index and body but moves the code section, so a frame's
+# module offset is rebased by its function (offset - the body's start in the transformed module + its start in the
+# program's), which is what the program's map is keyed by. Other lines pass through; never fails (prints <stderr>).
+mesh_trace_rebase() {
+  python3 -I - "$@" <<'PY' 2>/dev/null || cat "$3"
+import re, sys
+def bodies(path):
+    d = open(path, 'rb').read()
+    def leb(i):
+        r = s = 0
+        while True:
+            b = d[i]; i += 1; r |= (b & 0x7f) << s; s += 7
+            if b < 0x80: return r, i
+    i, nimp, starts = 8, 0, []
+    while i < len(d):
+        sid = d[i]; n, j = leb(i + 1); end = j + n
+        if sid == 2:
+            c, k = leb(j)
+            for _ in range(c):
+                for _ in range(2): ln, k = leb(k); k += ln
+                kind = d[k]; k += 1
+                if kind == 0: _, k = leb(k); nimp += 1
+                elif kind == 1: k += 1; f, k = leb(k); _, k = leb(k); k = leb(k)[1] if f & 1 else k
+                elif kind == 2: f, k = leb(k); _, k = leb(k); k = leb(k)[1] if f & 1 else k
+                elif kind == 3: k += 2
+                elif kind == 4: k += 1; _, k = leb(k)
+        elif sid == 10:
+            c, k = leb(j)
+            for _ in range(c):
+                sz, b = leb(k); starts.append(b); k = b + sz
+        i = end
+    return {nimp + x: s for x, s in enumerate(starts)}
+thr, prog = bodies(sys.argv[1]), bodies(sys.argv[2])
+pat = re.compile(r'^(\s*\d+:\s*)0x([0-9a-f]+)( - .*wasm function (\d+)>.*)$')
+out = []
+for line in open(sys.argv[3], errors='replace').read().split('\n'):
+    m = pat.match(line)
+    if m and int(m.group(4)) in thr and int(m.group(4)) in prog:
+        f = int(m.group(4)); off = int(m.group(2), 16) - thr[f] + prog[f]
+        line = '%s0x%x%s' % (m.group(1), off, m.group(3))
+    out.append(line)
+sys.stdout.write('\n'.join(out))
+PY
+}
+
 cli_eval_form() {   # <form> [-q] [-- args…] — program arguments after `--` bind *command-line-args* for the form, as a script's do (PROGRAM ARGUMENTS)
   [ $# -ge 1 ] || die "-e needs a form (\`vs -e '(+ 1 2)'\`)" 2
   local form="$1"; shift
@@ -3079,6 +3125,11 @@ compile_cache_key() {
     # silent-link suite's (m2) — VS_LINK_CORE=0 strict served (m)'s default entry, rc 0 with a module, where a
     # real compile refuses at 75), nor a default compile an entry a strict run refused to write.
     [ "$smap" = 1 ] && [ -n "$smsrc" ] && printf 'smsrc=%s\n' "$smsrc"
+    # the map's `sources` names the file as the output's directory reaches it (VS_SOURCEMAP_SOURCE, below), so that name
+    # is the module's too — MEASURED before: THE DEFAULT MESH's compile into its scratch directory wrote an entry whose
+    # map named ../<tmp>/p.vs, and a later `compile p.vs -o o.wasm` beside the source was served it (104 B longer than
+    # its own compile; the self-test's compile --debug prefix check)
+    [ "${VS_SOURCEMAP:-1}" != 0 ] && printf 'map-source=%s\n' "${smsrc:-$(basename "$FILE")}"
   } | sha256sum | cut -d' ' -f1
 }
 compile_cache_get() {
@@ -3144,7 +3195,9 @@ cli_compile() {   # <file.vs> [-o <out.wasm>] [--aot] [--sourcemap] [--debug] [-
   dest="${out:-$dir/$stem.wasm}"; names="${dest%.wasm}.names"
   for w in "$dest" "$names"; do [ "$w" -ef "$FILE" ] && die "compile: the output $w is the source $FILE" 2; done
   local smsrc ckey=""
-  smsrc="$(rpath_rel "$(dirname "$(rpath_abs "$dest")")" "$dir/$base" 2>/dev/null)"
+  # the map's source: the file as the output's directory reaches it, unless the caller names it (VS_SOURCEMAP_SOURCE:
+  # cli_mesh's compile into its scratch directory names the program as run_program's map does, by its own name)
+  smsrc="${VS_SOURCEMAP_SOURCE:-$(rpath_rel "$(dirname "$(rpath_abs "$dest")")" "$dir/$base" 2>/dev/null)}"
   # VS_SOURCE_DIR is set BEFORE the cache key is computed, not after: the key's lib_chain walks the roots
   # (lib_roots reads VS_SOURCE_DIR), and a key computed without it hashes NONE of the program's own-directory
   # libraries — two programs with the same text but different libraries beside them then share an entry, and
@@ -3897,7 +3950,7 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
   t="$(mktemp -d "${TMPDIR:-/tmp}/vs-mesh.XXXXXX")" || die "mesh: no scratch directory" 1
   trap 'rm -rf "$t"' EXIT
   stem="$(basename "$file" .vs)"
-  "$0" --cli compile "$file" -o "$t/$stem.wasm" > "$t/compile.log" 2>&1
+  VS_SOURCEMAP_SOURCE="$(basename "$file")" "$0" --cli compile "$file" -o "$t/$stem.wasm" > "$t/compile.log" 2>&1
   rc=$?
   [ "$rc" = 0 ] || { cat "$t/compile.log" >&2; exit "$rc"; }
   if ! python3 "$VSROOT/wasm-threads/transform.py" "$t/$stem.wasm" "$t/$stem.names" "$t/$stem.threads.wasm" \
@@ -3927,6 +3980,20 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
        && stat -c '%n %d %i %s %y' "${paths[@]}" > "$md.tmp.$$/stats"; then
       rm -rf "$md"; mv -f "$md.tmp.$$" "$md" 2>/dev/null || rm -rf "$md.tmp.$$"
     else rm -rf "$md.tmp.$$"; fi
+  fi
+  # THE DEFAULT MESH keeps the run contract's trap frames (RUN CONTRACT, THE SOURCE MAP): stderr streams as the program
+  # writes it and, when the run traps, the backtrace is read again through the program's map, as run_program does
+  if [ "$host" = embed ] && [ "${VS_MESH_FALLBACK:-0}" = 1 ]; then
+    "$VSROOT/term/hosts/c/vs-embed" mesh "$t/$stem.threads.wasm" --workers "$workers" \
+      ${args[@]+-- "${args[@]}"} 2> >(tee "$t/run.err" >&2)
+    rc=$?
+    wait $! 2>/dev/null
+    [ "$rc" = 0 ] || { mesh_trace_rebase "$t/$stem.threads.wasm" "$t/$stem.wasm" "$t/run.err" > "$t/run.rebased.err"
+                       trap_frames "$t/$stem.wasm" "$t/run.rebased.err" "$t/$stem.names"; }
+    # a run that trapped keeps no mesh-run entry: the next run takes this path again, and its frames are read (the
+    # cached fast path runs the embedder alone)
+    [ "$rc" = 0 ] || ! grep -q 'wasm backtrace' "$t/run.err" 2>/dev/null || [ -z "${md:-}" ] || rm -rf "$md"
+    exit "$rc"
   fi
   case "$host" in
     embed)    "$VSROOT/term/hosts/c/vs-embed" mesh "$t/$stem.threads.wasm" --workers "$workers" \
@@ -4236,8 +4303,10 @@ self_test() {
     && ok "unknown verb -> rc 2" || no "unknown verb: rc=$rc [$out]"
 
   # 5. compile completes on the shipped artifact: four receipts, the linked <stem>.wasm beside the
-  #    source, and it runs; -o names the output
-  out="$("$0" --cli compile "$t/p.vs" 2>/dev/null)"; rc=$?
+  #    source, and it runs; -o names the output. A cache serve prints no receipts, and this program's entry may already
+  #    stand (the run above compiled it on THE DEFAULT MESH; an earlier self-test of this launcher): the receipts are a
+  #    compile's, so this one compiles
+  out="$(VS_COMPILE_CACHE=0 "$0" --cli compile "$t/p.vs" 2>/dev/null)"; rc=$?
   [ "$rc" = 0 ] && [ "$(printf '%s\n' "$out" | wc -l)" = 4 ] && [ "$(printf '%s\n' "$out" | head -1)" = 1 ] && [ -f "$t/p.wasm" ] \
     && ok "compile completes with 4 receipts and writes p.wasm (rc 0)" \
     || no "compile: rc=$rc out=[$out] p.wasm=$([ -f "$t/p.wasm" ] && echo yes || echo no)"
