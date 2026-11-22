@@ -584,7 +584,10 @@ def mode_exec(opts, cmds):
         shutil.rmtree(work, ignore_errors=True)
     return 0 if rc == 0 else 1
 
-DEF_HEAD = re.compile(r'\s*\((defn-?|def|defmacro|defonce|defmulti|deftype|defrecord|defprotocol)\s+(?:\^\S+\s+)*([^\s()\[\]]+)')
+# a metadata prefix is `^tag`, `^:kw` or a `^{…}` map (one level of braces): MEASURED 2026-11-22, `\^\S+` stopped a map at
+# its first space, so two `(defn ^{:private true} …)` forms read as one name `true}` and the harvest refused the file
+DEF_HEAD = re.compile(r'\s*\((defn-?|def|defmacro|defonce|defmulti|deftype|defrecord|defprotocol)\s+'
+                      r'(?:\^(?:\{[^{}]*\}|\S+)\s+)*([^\s()\[\]{}]+)')
 
 def duplicate_defs(forms):
     """[(name, [form indices])] for every name two top-level forms define (empty when none)"""
