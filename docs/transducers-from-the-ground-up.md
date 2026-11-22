@@ -877,6 +877,25 @@ The rosters a unit's bar names, with the search that produced each (over `vs/tes
   `auto-*-fusion` and `l06_c11_cost_gate` pins retargeted with the retired scaffolding when decision (c) retires the
   hook).
 
+**Operator rulings, 2026-11-22 (ET), answering (a), (b), (c), (g), (g2), (h), (n)** — quoted verbatim where they were
+words; the multiple-choice answers named as picked:
+
+- (b) **the new chunk chain** `[items count next]` (picked).
+- (c) **retire the hook** (picked): no `->>` macroexpand-time rewrite.
+- (a) and (n) **Clojure's, both** (picked): `eduction` re-runs its transducer on every reduce; `re-seq` is a lazy cursor
+  over the matcher.
+- (g), (g2), (h), answered by correcting the question: *"Your directions somehow forgot that programs never ask to be
+  parallelized. That's why it's "auto-par-fuse". It's auto. When you read a program, are you able to tell whether or
+  not it is parallelizable? Of course you are. And I've explained to agents 100 times how scanning and optimizing code
+  works. Do you not understand how to find code that can be parallized automatically?"* So: no parallel spelling at
+  all — not `fold`, not `^{:combiner}`, not `=>>` as a request. The analyzer proves a reduction splittable (a
+  splittable source; every stage and the step pure by `purity-infer` and the `^:pure`/`^:impure` marks; a combiner it
+  derives from the accumulation — `+` `*` `max` `min`, set `conj`, order-kept `into`/`concat`, `merge-with` over such an
+  op, disjoint `assoc`, count; no order-dependent early exit) and the compiled code decides at RUN TIME, from the
+  source's count and the core count, whether to split and at what chunk (the per-element cost against the swap cost).
+  (c)'s retirement is of the `->>` macro's guess, not of auto-parallelism: the decision moves to the analyzer's scan of
+  every reduction and the run-time split.
+
 **Open operator decisions** (each one answer; the ones a standing ruling answers are closed here, root `CLAUDE.md`
 rule 24):
 
