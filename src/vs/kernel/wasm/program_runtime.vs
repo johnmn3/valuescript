@@ -20635,6 +20635,12 @@
      ;; own, and one walker cannot drift from the layout again.
      (wasm/defn cbox_i32 {:export "leg:runtime.box-i32"} [v]
        (wasm/let [t 0 b 0 e 0]
+         ;; -1024..-1 and 4096..65535: THE WIDE TABLE ($bc_wide) — one permanent box per value, in or out of a scope.
+         ;; MEASURED before (plb2 nqueen probes b3/b4, 2026-11-22): inside a scope the memo below is skipped, so each
+         ;; `aset` of a value past 4095 boxed afresh — 9.7 s / 279 MB for the aget+inc+aset loop against 3.4 s / 125 MB
+         ;; for the same loop over small values
+         (wasm/when (wasm/bit-and (wasm/>= v -1024) (wasm/< v 65536))
+           (wasm/when (wasm/>=u v 4096) (wasm/return (bc_wide v))))
          (wasm/when (wasm/>=u v 4096)
            (wasm/set! e (wasm/+ (bdm) (wasm/shl (wasm/shr-u (wasm/* v -1640531535) 16) 3)))
            ;; a hit is checked against the box itself (INT32 typekey, payload v): two threads filling one
@@ -91582,6 +91588,37 @@
            (wasm/when (wasm/bit-and (wasm/>=u nm 65536) (wasm/not= (kernel/string_is_string nm) 0))
              (wasm/drop (vars/vr-set (intern_leaf (va_key nm)) (cbox_i32 (wasm/- (wasm/bit-and a 65535) 64)))))))
        0)
+     ;; THE WIDE TABLE: boxes for -1024..-1 and 4096..65535, 62,464 slots of one box word (249,856 B), the table allocated
+     ;; and zero-filled on first use and CAS-published at +32776 of the box table ($bc_build zero-fills that word; a lost
+     ;; publish frees its table). A slot is filled once: the box is made quiet (no open log notes it, so no toss frees it)
+     ;; and CAS-published, the winner's made permanent exactly as $bc_each's are, a loser's freed (no one saw it). Two
+     ;; threads read one box per value; a box is never written after it is made
+     (wasm/defn- bc_wide [v]
+       (wasm/let [tb 0 t 0 w 0 i 0 b 0 o 0]
+         (wasm/set! tb (bcache))
+         (wasm/set! t (wasm/atomic-load :i32 (wasm/+ tb 32776)))
+         (wasm/when (wasm/zero? t)
+           (wasm/drop (kernel/tally_quiet_begin))
+           (wasm/set! t (alloc_sized 249856))
+           (wasm/drop (kernel/tally_quiet_end))
+           (wasm/when (wasm/<= t 0) (oom_blk))
+           (wasm/memory-fill t 0 249856)
+           (wasm/set! w (wasm/atomic-rmw-cas :i32 (wasm/+ tb 32776) 0 t))
+           (wasm/when (wasm/not= w 0)
+             (free_sized t 249856)
+             (wasm/set! t w)))
+         (wasm/set! i (wasm/if (wasm/< v 0) (wasm/+ v 1024) (wasm/- v 3072)))
+         (wasm/set! o (wasm/+ t (wasm/shl i 2)))
+         (wasm/set! b (wasm/atomic-load :i32 o))
+         (wasm/when (wasm/not= b 0) (wasm/return b))
+         (wasm/drop (kernel/tally_quiet_begin))
+         (wasm/set! b (runtime/runtime_box_i32 v))
+         (wasm/drop (kernel/tally_quiet_end))
+         (wasm/when (wasm/<= b 0) (oom_blk))
+         (wasm/set! w (wasm/atomic-rmw-cas :i32 o 0 b))
+         (wasm/if (wasm/zero? w)
+           (wasm/do (wasm/drop (kernel/tally_permanent b)) b)
+           (wasm/do (wasm/drop (kernel/free_block_off b)) w))))
      ;; ── THE STRUCT AS A VALUE ── end (the module's close follows)
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
