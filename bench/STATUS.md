@@ -136,3 +136,10 @@ Where the time still is (measured): `vs run` startup + compile is 2.3–4 s of e
 10.4 s); an `aget`/`aset` crossing is ~0.2–0.5 µs; `+`/`inc` over an untyped operand still take the generic rows (a
 bit op forces a Long, arithmetic does not — a Double is legal there). Open: pkt_a2_numbers_test walls at its 60 s
 compile bound on CP15 and CP16 alike (pre-existing).
+
+### CP17 (wave 2, builder 9556c54e) — quick smoke against CP16, same box, fresh runs (compile + run)
+VS-ms delta 0.959 over 6 (transients 0.74, bedcov 0.87, sudoku 1.00, nqueen 1.03, matmul 1.05, fib 1.14 — fib and the
+nqueen/matmul rows inside this box's run-to-run noise). The runtime wins show WARM: nqueen 12 with the aget/aset inline
+3,182 ms against 5,418 ms with it off (VS_F3j=0), the same CP17 pair, cached mesh runs. A FRESH run's wall is now
+dominated by the first run's compile + the mesh link (nqueen fresh 9.3 s vs warm 3.2 s): the build's cost, which plan
+item G (the build as the library compiling itself) targets.
