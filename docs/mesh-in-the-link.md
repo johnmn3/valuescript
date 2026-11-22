@@ -83,7 +83,7 @@ globals and `_start` (2, 9), the memory section (4), and it resolves names to ro
 
 ### Where the list stands (L3 wave 2, 2026-11-22)
 
-- **Written:** 1, 12 (wave 1); 2, 3, 4, 5-8, 10, 11 (wave 2). **Not written:** 9 (the boot snapshot: the receipt says
+- **Written:** 1, 12 (wave 1); 2, 3, 4, 5-8, 10, 11 (wave 2) — the mesh link the default since probe pair 5. **Not written:** 9 (the boot snapshot: the receipt says
   `snap_globals=-`, the sidecar's `"snap": null`, and the host runs `_start`, mesh.c's existing branch) and the
   `ThreadUnsafe_` exclusion (no global of a linked program carries a name, so transform.py's B7 never fires either).
 - **Item 2 (bake.vs):** `mesh` is the sixth port module (bake-cut emits it with dsl-emit; it has no records). Its
@@ -109,12 +109,15 @@ globals and `_start` (2, 9), the memory section (4), and it resolves names to ro
   tcb_base = max(min pages x 64 KiB, 64 KiB) + 16 KiB, 16-aligned; every active segment lies under the memory's
   minimum, so this clears the data end the transform measures, a little higher; the receipt's `max_data_end` is that
   bound); the host exports (`vs_thread_init` ...) are exported; the `MESH` receipt prints last.
-- **The default (coordinator, 2026-11-22):** the mesh link is OPT-IN — `VS_MESH_LINK=1` — and `transform.py` stays
-  the default mesh path. Nothing at run time says a program's linked module is sound, and a linked module that is not
+- **The default (coordinator, 2026-11-22, flipped the same day):** the mesh link IS the default mesh path of `vs run`
+  whenever the pair carries it; `transform.py` is the fallback for a pair without it and under `VS_MESH_LINK=0`. The
+  bar it met: `scripts/check-mesh-link` over probe pair 5 (7d7968d3) read answers / repoint / no-python ok on every
+  program (threading_qualified_heads_test exits 1 identically on both modules, "page … is not resident": a defect of
+  its own). It was opt-in (`VS_MESH_LINK=1`) until then, for the reason below. Nothing at run time says a program's linked module is sound, and a linked module that is not
   (the second probe pair's scope_threads_test: a partial globals image) hangs `vs run`; the default must never hang or
-  answer wrong. It flips when `scripts/check-mesh-link` reads answers / repoint / no-python ok on every program over the
-  landed pair (and item 9 is landed or ruled out). The mesh-run cache keys the choice (`mesh-link=` in its switches).
-- **Item 11 (the leg):** under `VS_LINK_MESH=1` (what `cli_mesh` sets when `VS_MESH_LINK=1`), `link_stream` links the stream a second time over the BUILDER with
+  answer wrong; the check over probe pair 5 is that measurement. The mesh-run cache keys the choice (`mesh-link=` in its
+  switches), so one path's module never answers the other's run.
+- **Item 11 (the leg):** under `VS_LINK_MESH=1` (what `cli_mesh` sets unless `VS_MESH_LINK=0`), `link_stream` links the stream a second time over the BUILDER with
   the word (`mesh_link`: `pairlink <builder> program mesh <stem>.rec`), keeps `<stem>.threads.wasm`, writes the sidecar
   from the receipt (`mesh_link_outputs`), and puts the plain module back. A builder without the mesh rows prints
   `MESH-NONE` (or ignores the word) and `cli_mesh` runs `transform.py` (`VS_MESH_TRANSFORM=1` forces it).

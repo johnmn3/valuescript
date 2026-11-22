@@ -16,7 +16,7 @@
 #   4 SIDECARS   the two .tcb.json agree on tcb_base, tcb_size, mem_initial, mem_maximum, image_globals, setters, snap.
 #   5 RE-POINT   the link's `MESH-REPOINT <member> <sites>` rows (one per mesh: hook, its re-pointed call sites): every
 #                member the transform's `rewired` lines name has >= 1 site; both lists are printed side by side.
-#   6 NO PYTHON  `VS_MESH_LINK=1 bin/vs run` (the mesh link is opt-in) of a fresh copy of the program (an uncached compile) under a PATH whose python3 logs and
+#   6 NO PYTHON  `bin/vs run` (the mesh link the default; VS_MESH_LINK=1 named) of a fresh copy of the program (an uncached compile) under a PATH whose python3 logs and
 #                execs: 0 calls (1, transform.py, under --allow-transform when row 1 skipped).
 # One line a row, `MESH-LINK-CHECK <program> <row> ok|FAIL|SKIP <detail>`; then `MESH-LINK-CHECK: <n> ok, <n> FAIL,
 # <n> SKIP`. Exit 0 when no row failed. Heavy (a compile and four mesh runs a program, the vanilla runs over 500k rows):
