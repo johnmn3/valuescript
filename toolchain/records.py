@@ -74,7 +74,7 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..'))   # this tool lives at <r
 # own parent (the language as its own repository). MEASURED before (2026-11-22, the standalone valuescript checkout):
 # `evestream` opened /home/user/vs/src/vs/interop.vs — the served stream never minted outside the nested layout
 VSDIR = (os.path.join(REPO, 'vs')
-         if os.path.isfile(os.path.join(VSDIR, 'toolchain', 'records.py')) else os.path.abspath(os.path.join(HERE, '..')))
+         if os.path.isfile(os.path.join(REPO, 'vs', 'toolchain', 'records.py')) else os.path.abspath(os.path.join(HERE, '..')))
 sys.path.insert(0, os.path.join(HERE, '../scripts/the-link'))
 import wasmlite as W  # noqa: E402
 
