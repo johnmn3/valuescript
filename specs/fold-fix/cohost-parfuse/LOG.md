@@ -1341,3 +1341,20 @@ Tree: claude/pensive-einstein-3n121g at 03edcbac20, CP14 pair. Program specs/fol
   word the tally never walks). Next: which main vector roots share trie nodes on this path (vec_slice shares the
   source's nodes for a range starting at 0, counted at the slice's publish walk), and whether a publish walk and a
   concurrent flush of the other parent can leave the shared node with one hold.
+
+### Nov 22, ~11:20 AM ET — TATWD re-planned on the operator's rulings (auto-parallel, no spelling)
+Rulings recorded in docs/transducers-from-the-ground-up.md (08e2b1b0cb): (b) the chunk chain; (c) retire the ->> hook;
+(a)/(n) Clojure's eduction and re-seq; (g)/(g2)/(h) parallelism is automatic — the analyzer proves a reduction
+splittable and the code splits at run time; no spelling. Measured state (a read-only map of the tree, this session):
+- The ->> hook's parallel rewrite is already deleted (U2.2 HOOK: auto-par>>, the cost gate, -estimate-seed-size); the
+  walk emits only the sequential auto>>. Dead beside it: macros.vs transducify-auto-par and its five helpers
+  (2688-2815), purity-infer / inferPurity (7574-7742, so ^:pure / ^:impure reach no live gate), analyzer.vs
+  purity-cache-name / purity-meta-verdict (12266-12288).
+- Live automatic parallelism = recognisers F1 / F6 (P-A, P-B, S1, DIRECT, Route U) / ROW, emitting fold /
+  prog-h-fold-site / __row-run, each choosing slices at run time. Too narrow: f6-classify takes only a literal vector,
+  a string or (range <literals>); a bare reduce with no hint is refused; F6's purity is a 14-name roster
+  (-f6-pure-fn?) not F1's inference; the combiner table is + * min max conj.
+- `vs run` has W = 1 (prog--available-processors--0 answers 1 unless the program is meshed), so no split runs
+  parallel there; making it the default (#10) waits on the 4-worker race (#15: 4/30 on CP14).
+Order: #15 (re-derived on CP16 first) -> #10 -> U4 (any source, the bare reduce over a table combiner, F1's purity,
+the wider combiner table, the dead hook code deleted, §5.5 corrected) -> U2's open rows -> U3 -> U6.
