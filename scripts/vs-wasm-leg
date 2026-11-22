@@ -2293,12 +2293,37 @@ vs_tool() {
   while IFS= read -r f; do [ -n "$f" ] && files+=("$f"); done <<< "$chain"
   key="$( { printf 'vs-tool-key-v2 %s\n' "$1"; content_shas "$cache/sha-memo" "${files[@]}"; } | sha256sum | cut -c1-16)"
   out="$cache/$1-$key.wasm"
+  # THE TOOL'S INPUTS (D13, 2026-11-22): on a miss, the key again with the launcher's bytes replaced by what the launcher
+  # makes of this compile — the composed prelude's bytes and compose_argv's words — so a launcher edit that leaves the
+  # compile's inputs alone finds the module it already compiled. MEASURED before: the source-map tool, compiled at the
+  # first compile after each of today's three vs-wasm-leg commits (f97fa80a74, bcb7673fb4, 19c244dc19) and at the CP16
+  # landing, was byte-identical every time (30d891b2c651a3bd, five keys in ~/.cache/vs-tools), and each compile cost the
+  # first `vs run` of the tree 48.5 s of compile pair (load 5-6, 4 cores) — the ~60 s "first meshed run" of the day.
+  local ikey="" ient=""
+  if [ ! -s "$out" ]; then
+    ikey="$( { printf 'vs-tool-inputs-v1 %s\n' "$1"
+               content_shas "$cache/sha-memo" "$CORE_MODULES" "${files[@]:0:3}" "${files[@]:4}"   # files less the launcher
+               compose_argv compile "$src" 2>/dev/null | while IFS= read -r f; do
+                 case "$f" in
+                   *::/vs1-lib) [ -f "${f%::/vs1-lib}/pre.vs" ] && { printf 'prelude '; sha256sum < "${f%::/vs1-lib}/pre.vs"; } ;;
+                   /*|*::/*)    ;;   # a path: its bytes are keyed above (the program, the builder, the libraries)
+                   *)           printf 'w %s\n' "$f" ;;
+                 esac
+               done; } | sha256sum | cut -c1-16)"
+    ient="$cache/inputs/$1-$ikey"
+    if [ -s "$ient" ] && [ -s "$(< "$ient")" ]; then
+      cp -f "$(< "$ient")" "$out.$$" && mv -f "$out.$$" "$out" || rm -f "$out.$$"
+    fi
+  fi
   if [ ! -s "$out" ]; then
     tmp="$cache/$1-$key.$$.wasm"
     log="$(VS_SOURCEMAP=0 bash "$0" --cli compile "$src" -o "$tmp" 2>&1)" \
       || { printf '%s\n' "$log" >&2; rm -f "$tmp" "${tmp%.wasm}.names"
            echo "vs: the tool toolchain/$1.vs did not compile" >&2; return 1; }
     mv -f "$tmp" "$out" && rm -f "${tmp%.wasm}.names"
+  fi
+  if [ -n "$ient" ] && [ ! -s "$ient" ]; then
+    mkdir -p "$cache/inputs" && printf '%s' "$out" > "$ient.$$" && mv -f "$ient.$$" "$ient" || rm -f "$ient.$$"
   fi
   printf '%s\n' "$out"
 }
