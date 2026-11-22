@@ -2247,22 +2247,17 @@ link_stream() {
       [ -z "$mods" ] || tmpl="$(core_variant "$mods")" || tmpl=""
     fi
   fi
-  local mod=() meshw=()
-  # THE MESH LINK (docs/mesh-in-the-link.md, item 11): VS_LINK_MESH=1 (cli_mesh's compile) asks the program link for its
-  # second output, <stem>.threads.wasm beside <stem>.wasm, with the `MESH …` receipt on its stderr. The word is a flag
-  # anywhere before the stream, as `program`; a builder that predates the mesh link reads no `mesh` word and writes
-  # neither, and cli_mesh then runs wasm-threads/transform.py as before
-  [ "${VS_LINK_MESH:-0}" = 1 ] && meshw=(mesh)
+  local mod=()
   if [ -n "$tmpl" ] && core_usable; then
     while IFS= read -r l; do mod+=("$l"); done < <(mod_args "$tmpl")   # THE IMAGE
     "$WASMTIME" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \
       --dir "$lk::/" --dir "$(cd "$(dirname "$tmpl")" && pwd)::/vs1" "${fdirs[@]}" \
-      "${mod[@]}" pairlink "$(basename "$tmpl")" program ${meshw[@]+"${meshw[@]}"} "$stem.rec" > "$lk/link.out" 2> "$lk/link.err"; rc=$?
+      "${mod[@]}" pairlink "$(basename "$tmpl")" program "$stem.rec" > "$lk/link.out" 2> "$lk/link.err"; rc=$?
     u="$(awk '$1 == "U" { print $2; exit }' "$lk/link.err")"
     if [ "$rc" != 0 ] || [ -z "$u" ]; then
       link_err_policy "$lk" "$stem" "$rc"; rc=$?
       [ "$rc" = 0 ] && echo "LINK-TEMPLATE $(basename "$tmpl")${mods:+ (the $mods module the core leaves out: $need)}" >&2
-      [ "$rc" = 0 ] && mesh_link_outputs "$lk" "$stem"
+      [ "$rc" = 0 ] && mesh_link "$lk" "$stem"
       return "$rc"
     fi
     grep '^U ' "$lk/link.err" | stats_render "core link" >&2                                    # the core's verdict, then the builder's link
@@ -2274,11 +2269,42 @@ link_stream() {
   mod=(); while IFS= read -r l; do mod+=("$l"); done < <(mod_args "$ARTIFACT")   # THE IMAGE
   "$WASMTIME" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \
     --dir "$lk::/" --dir "$(cd "$(dirname "$ARTIFACT")" && pwd)::/vs1" "${fdirs[@]}" \
-    "${mod[@]}" pairlink "$(basename "$ARTIFACT")" program ${meshw[@]+"${meshw[@]}"} "$stem.rec" > "$lk/link.out" 2> "$lk/link.err"; rc=$?
+    "${mod[@]}" pairlink "$(basename "$ARTIFACT")" program "$stem.rec" > "$lk/link.out" 2> "$lk/link.err"; rc=$?
   link_err_policy "$lk" "$stem" "$rc"; rc=$?
   [ "$rc" = 0 ] && echo "LINK-TEMPLATE $(basename "$ARTIFACT")$why" >&2
-  [ "$rc" = 0 ] && mesh_link_outputs "$lk" "$stem"
+  [ "$rc" = 0 ] && mesh_link "$lk" "$stem"
   return "$rc"
+}
+# mesh_link <dir> <stem> — THE MESH LINK (docs/mesh-in-the-link.md, item 11): under VS_LINK_MESH=1 (cli_mesh's compile), the
+# stream linked a second time, as the worker mesh's module — `pairlink <builder> program mesh <stem>.rec`, over the BUILDER
+# (the core's derivation drops the mesh module's functions; the builder's link roots them by their rows) — into
+# <dir>/<stem>.threads.wasm (+ .threads.names) and, from its `MESH` receipt, the sidecar (mesh_link_outputs). The plain
+# module and its names are kept aside and put back. A builder that predates the mesh link ignores the word and prints
+# no receipt (or `MESH-NONE`): no threads module, and cli_mesh runs wasm-threads/transform.py as before. Never changes rc.
+mesh_link() {
+  local lk="$1" stem="$2" l mod=() fdirs=() rc
+  [ "${VS_LINK_MESH:-0}" = 1 ] || return 0
+  rm -f "$lk/$stem.threads.wasm" "$lk/$stem.threads.names" "$lk/$stem.threads.wasm.tcb.json"
+  mkdir -p "$lk/.plain" && mv -f "$lk/$stem.wasm" "$lk/.plain/$stem.wasm" || return 0
+  [ ! -f "$lk/$stem.names" ] || mv -f "$lk/$stem.names" "$lk/.plain/$stem.names"
+  while IFS= read -r l; do fdirs+=("$l"); done < <(foreign_dirs)
+  while IFS= read -r l; do mod+=("$l"); done < <(mod_args "$ARTIFACT")   # THE IMAGE
+  "$WASMTIME" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \
+    --dir "$lk::/" --dir "$(cd "$(dirname "$ARTIFACT")" && pwd)::/vs1" "${fdirs[@]}" \
+    "${mod[@]}" pairlink "$(basename "$ARTIFACT")" program mesh "$stem.rec" > "$lk/link-mesh.out" 2> "$lk/link-mesh.err"; rc=$?
+  if [ "$rc" = 0 ] && [ -s "$lk/$stem.wasm" ] && grep -q '^MESH ' "$lk/link-mesh.err"; then
+    mv -f "$lk/$stem.wasm" "$lk/$stem.threads.wasm"
+    [ ! -f "$lk/$stem.names" ] || mv -f "$lk/$stem.names" "$lk/$stem.threads.names"
+  else
+    rm -f "$lk/$stem.wasm" "$lk/$stem.names"
+    [ "$rc" = 0 ] || echo "vs: the mesh link stopped (rc $rc: $(tail -1 "$lk/link-mesh.err" | cut -c1-160)): the thread transform runs instead" >&2
+  fi
+  mv -f "$lk/.plain/$stem.wasm" "$lk/$stem.wasm"
+  [ ! -f "$lk/.plain/$stem.names" ] || mv -f "$lk/.plain/$stem.names" "$lk/$stem.names"
+  rmdir "$lk/.plain" 2>/dev/null
+  grep '^MESH' "$lk/link-mesh.err" >&2
+  mesh_link_outputs "$lk" "$stem"
+  return 0
 }
 # mesh_link_outputs <dir> <stem> — THE MESH LINK's sidecar: when the link wrote <dir>/<stem>.threads.wasm and its `MESH`
 # receipt, <dir>/<stem>.threads.wasm.tcb.json is written from the receipt (bash: the hosts read the file unchanged); a
@@ -2290,7 +2316,7 @@ mesh_link_outputs() {
   local d="$1" s="$2" line w k json="" need setters="" x
   local -A M=()
   [ -f "$d/$s.threads.wasm" ] || { rm -f "$d/$s.threads.wasm.tcb.json"; return 0; }
-  line="$(grep -m1 '^MESH ' "$d/link.err" 2>/dev/null)" || line=""
+  line="$(grep -m1 '^MESH ' "$d/link-mesh.err" 2>/dev/null)" || line=""
   for w in ${line#MESH }; do [ "$w" != "${w#*=}" ] && M["${w%%=*}"]="${w#*=}"; done
   for need in tcb_base tcb_size max_data_end region_ctr_target mem_initial mem_maximum image_globals setters queue_capacity \
               max_workers ks_sync snap_globals snap_area header_size region_size; do

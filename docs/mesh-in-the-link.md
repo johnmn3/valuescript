@@ -83,32 +83,43 @@ globals and `_start` (2, 9), the memory section (4), and it resolves names to ro
 
 ### Where the list stands (L3 wave 2, 2026-11-22)
 
-- **Written:** 3 (`scripts/dsl-port-gate`'s default list carries `mesh`); 11, the leg's half (below); the link row's check,
-  `scripts/check-mesh-link` (below). 12 and 1 were wave 1's.
-- **Not written:** 2 and 4–10 — the template's sixth port module (bake-cut's loop and `src/vs/toolchain/bake.vs`
-  `assemble`, which reads exactly `boot slab-io vars program-runtime interpreter closures`, bake.vs:777-807, and must
-  bind mesh's `program/` rows by name, its `env.memory` to the template's memory, its tag to tag 0, and leave its
-  `link/image-*` imports for the program link to write) and boot.vs's program flavor (the `mesh` word beside
-  `program` in the pairlink argv scan, boot.vs ~16675; `$lk_repoint` (boot.vs:8160) run over the `mesh:` names in a
-  program link; the image functions over the relocated leaves; the memory import; the `_start` split; the receipts).
-  They are one unit with no partial state that runs: a template carrying mesh's functions with nothing binding
-  `link/image-*` does not assemble, and a boot that re-points to absent `mesh:` exports re-points nothing.
+- **Written:** 1, 12 (wave 1); 2, 3, 4, 5-8, 10, 11 (wave 2). **Not written:** 9 (the boot snapshot: the receipt says
+  `snap_globals=-`, the sidecar's `"snap": null`, and the host runs `_start`, mesh.c's existing branch) and the
+  `ThreadUnsafe_` exclusion (no global of a linked program carries a name, so transform.py's B7 never fires either).
+- **Item 2 (bake.vs):** `mesh` is the sixth port module (bake-cut emits it with dsl-emit; it has no records). Its
+  `program/` rows bind to program-runtime's exports as the other ports' do; a `program/` row program-runtime does not
+  export (`vs.core/prog-h-future-cancelled-throw`) and its `link/` inputs bind to THE LINK STUBS (synthesized bodies
+  past the `bake.*` constants: void ones empty, others `unreachable`); its 8 globals follow the runtime's (the first
+  three, the ones THE LINK writes, with a five-byte-LEB `i32.const 0` so the link writes them in place); its tag is
+  tag 0. THE MESH ROWS (kind 3, `symtab-rows`): `mesh:<member>` per hook primitive, `mesh:<name>` per host export,
+  `mesh-link:image-publish|adopt`, `mesh-global:vs_tcb_base|vs_tcb_bump|vs_image_n` (no function; the global's index
+  at +20). A pair link roots every row, so the builder carries the module; the core's derivation drops it.
+- **Item 4:** check-import-dag places `mesh.wat` in layer 3 (it imports `env`, `kernel`, `program` and the link
+  stubs, `const`); no upcall, so `.import-dag-upcalls` gains no line; the doc's block is rewritten (`--write-doc`).
+- **Items 5-8, 10 (boot.vs; its K1 records re-encoded by `ndefn.sh`):** the `mesh` word (stg+4176; `start` reads it,
+  `core_main` zeroes it: a mesh link is over the builder). In `link`'s program flavor `$lk_mesh_begin` reads the rows
+  into a block at L+964 (none: `MESH-NONE`, the plain link). Each hook member's BODY becomes a call of its primitive
+  (`$lk_mesh_bodies`, before the walk; `MESH-REPOINT <member> 1`, 0 when the arities differ): a body forward, as
+  transform.py's rewires are, not a call-site re-point, so an inlined copy is not reached (`scripts/check-mesh-hooks`
+  stays the guard). The two link stubs' bodies become the globals image over the relocated leaves (global L+412 + k
+  <-> TCB + IMAGE + 4k); `$lk_mesh_roots` roots every mesh row's function; section 2 gains `env.memory` with the
+  template's limits and section 5 is not written; the three globals' inits are written in place (`$lk_mesh_sec5`:
+  tcb_base = max(min pages x 64 KiB, 64 KiB) + 16 KiB, 16-aligned; every active segment lies under the memory's
+  minimum, so this clears the data end the transform measures, a little higher; the receipt's `max_data_end` is that
+  bound); the host exports (`vs_thread_init` ...) are exported; the `MESH` receipt prints last.
+- **Item 11 (the leg):** under `VS_LINK_MESH=1`, `link_stream` links the stream a second time over the BUILDER with
+  the word (`mesh_link`: `pairlink <builder> program mesh <stem>.rec`), keeps `<stem>.threads.wasm`, writes the sidecar
+  from the receipt (`mesh_link_outputs`), and puts the plain module back. A builder without the mesh rows prints
+  `MESH-NONE` (or ignores the word) and `cli_mesh` runs `transform.py` (`VS_MESH_TRANSFORM=1` forces it).
 
-**The contract the leg now holds the link to** (item 11, `scripts/vs-wasm-leg`): `cli_mesh` compiles with
-`VS_LINK_MESH=1`, and `link_stream` then passes the word `mesh` beside `program` (`pairlink <template> program mesh
-<stem>.rec`; a builder that predates the word ignores it — MEASURED on this tree's pair: hello links and runs, rc 0).
-The mesh link writes `<stem>.threads.wasm` beside `<stem>.wasm` and one receipt line on its stderr, the sidecar's keys
-as `key=value` words in `transform.py`'s order:
+The receipt, one line of `key=value` words in `transform.py`'s sidecar order:
 
-    MESH tcb_base= tcb_size= max_data_end= region_ctr_target= mem_initial= mem_maximum= image_globals= setters=<a,b,…>
-         queue_capacity= max_workers= ks_sync=<0|1> snap_globals=<n|-> snap_area=<n|-> header_size= region_size=
+    MESH tcb_base= tcb_size= max_data_end= region_ctr_target= mem_initial= mem_maximum= image_globals= setters=<a,b,...>
+         queue_capacity= max_workers= ks_sync=<0|1> snap_globals=- snap_area=- header_size= region_size= hooks=<n>
 
-(`-` for a `_start` the split does not take: `"snap": null`), and one `MESH-REPOINT <member> <sites>` line per `mesh:`
-hook (item 6's count; 0 sites with a live caller is the inlined-hook refusal). `mesh_link_outputs` writes
-`<stem>.threads.wasm.tcb.json` from the receipt (bash; byte shape of `json.dump`); a threads module without a complete
-receipt is removed. The outputs travel with the module (`mesh_move`: the windowed, session and in-process compiles'
-moves, the compile cache — whose key carries `mesh-link`). `cli_mesh` runs the threads module when both files are
-there, and `transform.py` otherwise (`VS_MESH_TRANSFORM=1` forces it).
+`mesh_link_outputs` writes `<stem>.threads.wasm.tcb.json` from it (bash; the byte shape of `json.dump`); the outputs
+travel with the module (`mesh_move`: the windowed, session and in-process compiles' moves, the compile cache, whose key
+carries `mesh-link`).
 
 **The link row's check**, `scripts/check-mesh-link` (run once by the landing, alone, in the background): per program
 (hello, vanilla_main over `/home/user/work/nk1/v500k.txt`, `test/vs/*thread*_test.vs`) — the link wrote the threads

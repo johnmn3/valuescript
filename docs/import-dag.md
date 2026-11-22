@@ -62,6 +62,10 @@ differs from it; after an edge changes, `--write-doc` rewrites the block.
 | 3 | `program-runtime.wat` | `bake` | bake-time constants: interned names' offsets | const |
 | 3 | `closures.wat` | `env` | the memory | ↓ 0 |
 | 3 | `closures.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
+| 3 | `mesh.wat` | `env` | the memory | ↓ 0 |
+| 3 | `mesh.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
+| 3 | `mesh.wat` | `program` | `program-runtime.wat` | → 3 |
+| 3 | `mesh.wat` | `link` `program` | link stubs: bodies the bake synthesizes, THE LINK writes the mesh link's | const |
 | 5 | `boot.wat` | `env` | the memory | ↓ 0 |
 | 5 | `boot.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
 | 5 | `boot.wat` | `runtime` | `runtime.wasm` | ↓ 2 |
@@ -73,7 +77,7 @@ differs from it; after an edge changes, `--write-doc` rewrites the block.
 
 The upward imports (0): none — no kernel WAT imports from the corpus, and `vs/.import-dag-upcalls` keeps no line.
 
-Inside layer 3: `vars` → `closures`, `program-runtime` · `program-runtime` → `closures`, `vars` — both ways: `program-runtime` ↔ `vars` · imported by none: `slab-io`.
+Inside layer 3: `vars` → `closures`, `program-runtime` · `program-runtime` → `closures`, `vars` · `mesh` → `program-runtime` — both ways: `program-runtime` ↔ `vars` · imported by none: `slab-io`, `mesh`.
 <!-- check-import-dag --table: end -->
 
 The pair stands for the corpus. A generation's own records are linked by THE LINK over the cut's symbol table — each
