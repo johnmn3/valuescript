@@ -297,6 +297,7 @@
 (declare rt-ns? rt-num rt-num? rt-parse-dbl rt-passoc rt-persisted?)
 (declare rt-pint rt-range-n rt-ratio? rt-raw? rt-re-find rt-re-find-m)
 (declare rt-re-groups rt-re-matcher rt-re-matches rt-re-pattern rt-re-seq rt-read-mark)
+(declare rt-reduce-str rt-reduce-list rt-re-seq-from)   ;; TATWD U2 wave 2: program_runtime.vs rows of the next kernel landing
 (declare rt-reader-meta-form rt-regex? rt-region-ctr rt-rethrow rt-rgxl rt-root-meta)
 (declare rt-root-with-meta rt-roster rt-scat rt-seal-eq rt-seq-from rt-seq-from-raw rt-seq-mark)
 (declare rt-scatn)   ;; PAIR12-STRN (box 2026-11-16)
@@ -7203,6 +7204,13 @@
       (rt-call3 (rt-var-find " vs-file-range-reduce") f init c)
       (if (line-range? c)
         (rt-call3 (rt-var-find " vs-line-range-reduce") f init c)
+        ;; TATWD U2 wave 2: a STRING by its characters and a kernel LIST by its nodes, each ONE native walk in the kernel
+        ;; (program_runtime.vs rt_reduce_str / rt_reduce_list: no builder, no copy, the reducing fn the only call back,
+        ;; a Reduced answered unwrapped) — before, pitems' $str_chars / $lix builder of every element
+        (if (rt-text? c)
+          (rt-reduce-str f init c true)
+        (if (= (rt-seqkind c) 2)
+          (rt-reduce-list f init c true)
         (if (prog-h-kv-map? c)
           (prog-h-reduce-map f c true init)
         (if (flat-map? c)
@@ -7215,7 +7223,7 @@
                 (if (prog-h-reduced? r)
                   (frame-slot-offset r 0)
                   (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-              acc))))))))))
+              acc))))))))))))
 (defn prog--reduce--2 [f c]
   (let [c (prog-h-jview c)]
   (if (rt-lazy? c)
@@ -7223,6 +7231,10 @@
       (prog-h-reduce-gen f (rt-nil) c false)
       (let [s (prog--seq c)]
         (if (rt-nil? s) (rt-call0 f) (prog--reduce--3 f (prog--first s) (prog--rest s)))))
+    (if (rt-text? c)
+      (rt-reduce-str f (rt-nil) c false)   ;; TATWD U2 wave 2: one native walk by characters (reduce/3's note)
+    (if (= (rt-seqkind c) 2)
+      (rt-reduce-list f (rt-nil) c false)   ;; TATWD U2 wave 2: one native walk by nodes (reduce/3's note)
     (if (prog-h-kv-map? c)
       (prog-h-reduce-map f c false (rt-nil))
       (if (flat-map? c)
@@ -7237,7 +7249,7 @@
                 (if (prog-h-reduced? r)
                   (frame-slot-offset r 0)
                   (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-              acc)))))))))
+              acc)))))))))))
 ;; a map whose seq is its entries as the map holds them — no set (its seq is its members), no record or deftype
 ;; instance (pitems leaves their :vs-type entry out) — reduced, or reduce-kv'd, by its key and value vectors
 (defn prog-h-kv-map? [c]
@@ -13991,7 +14003,35 @@
 (defn prog--re-find--1 [m] (rt-re-find-m m))
 (defn prog--re-find--2 [re s] (rt-re-find re s))
 (defn prog--re-matches--2 [re s] (rt-re-matches re s))
-(defn prog--re-seq--2 [re s] (rt-re-seq re s))
+;; re-seq is Clojure's (decision (n), operator 2026-11-22: "re-seq is a lazy cursor over the matcher"; TATWD U2 wave 2):
+;; its first match found at the call, nil when there is none, and every later one when the seq is walked to it — in
+;; CHUNKS of the kernel's rt-re-seq-from (program_runtime.vs rt_re_seq_from: up to k matches under one compiled program
+;; and one subject state, then the byte position to resume at), k doubling 32 -> 4,096, so a walk of M matches compiles
+;; the pattern O(log M) times where a find per match (rt-re-find-m) recompiles and recopies the subject every time
+;; (wave 1 MEASURED 13.4 s / 57.0 MB for 10,000 matches over 50 KB, the eager row 38.8 ms). Each match a Cons cell
+;; (Clojure's re-seq is unchunked), the chunk's last one in front of the delayed rest. The step state rides one builder
+;; [re s pos k] (the closure note at prog-h-hof-xfstep: captures stay at one or two). Before: rt-re-seq, the eager
+;; builder of every match (kept in the kernel, unused here)
+(declare prog-h-re-seq-more)
+(defn prog-h-re-seq-cells [re s b k]
+  (let [m (rt-hof-len b)
+        e (if (> m k) k m)
+        tail (if (> m k)
+               (prog-h-re-seq-more (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) re) s)
+                                                           (rt-hof-at b (bit-shift-right k 12) (bit-and k 4095)))
+                                               (if (< k 2048) (* 2 k) 4096)))
+               (rt-nil))]
+    (loop [j (- e 1) t tail]
+      (if (< j 0) t (recur (- j 1) (lazy-cell-cons (rt-hof-at b (bit-shift-right j 12) (bit-and j 4095)) t))))))
+(defn prog-h-re-seq-next [v]
+  (let [re (rt-hof-at v 0 0)
+        s (rt-hof-at v 0 1)
+        k (rt-hof-at v 0 3)]
+    (prog-h-re-seq-cells re s (rt-re-seq-from re s (rt-hof-at v 0 2) k) k)))
+(defn prog-h-re-seq-more [v] (lazy-seq* (fn [] (prog-h-re-seq-next v))))
+(defn prog--re-seq--2 [re s]
+  (let [b (rt-re-seq-from re s 0 32)]
+    (if (< (rt-hof-len b) 1) (rt-nil) (prog-h-re-seq-cells re s b 32))))
 (defn prog--re-matcher--2 [re s] (rt-re-matcher re s))
 (defn prog--re-groups--1 [m] (rt-re-groups m))
 ;; ── UP1 B3 / C5: the bodies lane — clojure.core names that had no body, or not the arity called ── begin
