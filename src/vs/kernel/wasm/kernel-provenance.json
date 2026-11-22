@@ -32,13 +32,13 @@
  "pair": {
   "builder": {
    "file": "src/vs/kernel/wasm/valuescript.wasm",
-   "sha256": "59fb28bfddf2eaf6"
+   "sha256": "3535c2e5e08b2e71"
   },
   "core": {
    "file": "src/vs/kernel/wasm/valuescript-core.wasm",
-   "sha256": "a10d7f682f6eb4c7"
+   "sha256": "7370c93b701ba3dd"
   },
-  "installedBy": "CP15 on claude/pensive-einstein-3n121g (land-cp15.sh, /home/user/w/cp15/link/land)",
-  "note": "linked from vs/records by byform-link over kernel ad3b0e7f423d5238 (K1); land SPEED-GATE: new 59fb28bfddf2eaf6 7.46 s, previous 9d4bc660559926e8 8.44 s, ratio 0.88 (tolerance 1.034) -> PASS. Replaces builder 9d4bc660559926e8 / core a789ccf271096893 (CP14)."
+  "installedBy": "CP16 on claude/pensive-einstein-3n121g (land-cp16.sh + a land-only rerun, /home/user/w/cp16/link/land)",
+  "note": "linked from vs/records by byform-link over kernel ad3b0e7f423d5238 (K1, unchanged from CP15: a records landing of THE BIT DOOR, source 5145bf1616); unresolved callees CLEAN; land SPEED-GATE: new 3535c2e5e08b2e71 7.88 s, previous 59fb28bfddf2eaf6 7.84 s, ratio 1.01 (tolerance 1.034) -> PASS on the land-only rerun — the first land read 1.16 STOP over probe modules byte-identical but for five table indices, the box's own spread that hour 1.30 (CP15's probe alone 7.52-9.81 s). Replaces builder 59fb28bfddf2eaf6 / core a10d7f682f6eb4c7 (CP15)."
  }
 }
