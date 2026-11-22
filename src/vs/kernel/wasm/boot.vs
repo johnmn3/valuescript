@@ -13611,6 +13611,8 @@
            (wasm/when (wasm/zero? (wasm/i32-load stg :offset 4040))
              (lk_init_trim L stg drv)
              (lk_program_data L stg))
+           ;; THE MESH LINK's globals image, over the trimmed `_start` ($lk_mesh_image)
+           (wasm/when (wasm/i32-load L :offset 1004) (lk_mesh_image L drv))
            ;; 12 data count (the driver's memory.init needs it) — the successor table's passive segment is the last but
            ;; a program's appended data runs
            (wasm/set! t
@@ -17269,7 +17271,7 @@
      ;; three globals' indices · +12/+16 the publish / adopt funcidx · +20 the memory's minimum pages · +24 its maximum ·
      ;; +28 its flags · +32 tcb_base · +36 tcb_size · +40 the region counter's target · +44 the image's count · +48 the
      ;; hooks re-pointed · +52 the data end the TCB clears (the minimum's bytes: every active segment lies below it) ·
-     ;; +56 the image's global indices (i32 each).
+     ;; +56 the image's global indices (i32 each) · +60 their map (a byte a global: 1 in the image, 2 dropped).
      ;; Not here (named in the doc): the boot snapshot (`vs_boot` / `vs_run` / `vs_restore`: the receipt says `snap_globals=-`,
      ;; the sidecar's "snap": null, and the host runs `_start`), and the ThreadUnsafe_ exclusion (no global carries a name).
      ;; stderr: the bytes [$p, $p+$n)
@@ -17387,7 +17389,8 @@
        (wasm/let [M 0 n 0 sz 0 e 0 base 0 i 0 p 0 cnt 0 g 0 v 0]
          (wasm/set! M (wasm/i32-load L :offset 1004))
          (wasm/when (lk_fcount L 12) (die 79))   ;; a merged foreign module's memory: no mesh link
-         ;; the image: every global the driver's relocations set ($lk_mesh_imgscan -> M+56 the indices, M+44 their count)
+         ;; the image's bound: every global the untrimmed driver's relocations set ($lk_mesh_imgscan) — the TCB and vs_image_n are
+         ;; sized by it; $lk_mesh_image writes the image itself after the trim (a subset: the TCB's tail goes unused)
          (lk_mesh_imgscan L drv)
          (wasm/set! n (wasm/i32-load M :offset 44))
          (wasm/set! sz (wasm/+ 1573952 (wasm/shl n 2)))
@@ -17460,9 +17463,9 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          sp))
-     ;; the bodies (items 6, 7), before the walk: each hook member's body a call of its primitive (`MESH-REPOINT <member>
-     ;; 1`; 0 when the types differ and the member keeps its body), the publish / adopt stubs the globals image over the
-     ;; image's globals ($lk_mesh_imgscan: image global k <-> TCB + IMAGE + 4k)
+     ;; the hooks' bodies (item 6), before the walk: each hook's body a call of its primitive (`MESH-REPOINT <member> 1`;
+     ;; 0 when the arities differ and it keeps its body). The image's two stubs stay empty through the walk and the trim
+     ;; ($lk_mesh_image writes them after)
      (wasm/defn- lk_mesh_bodies {:return :none :raw-memory true} [L]
        (wasm/let [M 0 tb 0 nimp 0 nt 0 i 0 r 0 kp 0 kl 0 fi 0 mr 0 mf 0 np 0 b 0 q 0 k 0 ok 0 p 0 n 0 a 0]
          (wasm/set! M (wasm/i32-load L :offset 1004))
@@ -17508,50 +17511,8 @@
                  (mesh_eprint L a (wasm/- (wasm/+ p 3) a))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
-         ;; the globals image: publish stores leaf k's global, adopt loads it back
-         (wasm/set! n (wasm/i32-load M :offset 44))
-         (wasm/set! a (wasm/+ (wasm/i32-load M :offset 32) 1573952))
-         (wasm/set! b (lk_alloc L (wasm/+ 16 (wasm/* n 16))))
-         (wasm/i32-store8 b 0)
-         (wasm/set! q (wasm/+ b 1))
-         (wasm/set! k 0)
-         (wasm/block pd
-           (wasm/loop pl
-             (wasm/br-if pd (wasm/>=u k n))
-             (wasm/i32-store8 q 65)   ;; i32.const <address>
-             (wasm/set! q (put_s (wasm/+ q 1) (wasm/+ a (wasm/shl k 2))))
-             (wasm/i32-store8 q 35)   ;; global.get <image k>
-             (wasm/set! q (put_u (wasm/+ q 1) (wasm/i32-load (wasm/+ (wasm/i32-load M :offset 56) (wasm/shl k 2)))))
-             (wasm/i32-store8 q 54)   ;; i32.store align=2 offset=0
-             (wasm/i32-store16 q 2 :offset 1)
-             (wasm/set! q (wasm/+ q 3))
-             (wasm/set! k (wasm/+ k 1))
-             (wasm/br pl)))
-         (wasm/i32-store8 q 11)
-         (wasm/set! q (wasm/+ q 1))
-         (wasm/set! mf (wasm/- (wasm/i32-load M :offset 12) nimp))
-         (wasm/i32-store (wasm/+ tb (wasm/shl mf 3)) b)
-         (wasm/i32-store (wasm/+ tb (wasm/shl mf 3)) (wasm/- q b) :offset 4)
-         (wasm/set! b (lk_alloc L (wasm/+ 16 (wasm/* n 16))))
-         (wasm/i32-store8 b 0)
-         (wasm/set! q (wasm/+ b 1))
-         (wasm/set! k 0)
-         (wasm/block ad2
-           (wasm/loop al2
-             (wasm/br-if ad2 (wasm/>=u k n))
-             (wasm/i32-store8 q 65)   ;; i32.const <address>
-             (wasm/set! q (put_s (wasm/+ q 1) (wasm/+ a (wasm/shl k 2))))
-             (wasm/i32-store8 q 40)   ;; i32.load align=2 offset=0
-             (wasm/i32-store16 q 2 :offset 1)
-             (wasm/i32-store8 q 36 :offset 3)   ;; global.set <image k>
-             (wasm/set! q (put_u (wasm/+ q 4) (wasm/i32-load (wasm/+ (wasm/i32-load M :offset 56) (wasm/shl k 2)))))
-             (wasm/set! k (wasm/+ k 1))
-             (wasm/br al2)))
-         (wasm/i32-store8 q 11)
-         (wasm/set! q (wasm/+ q 1))
-         (wasm/set! mf (wasm/- (wasm/i32-load M :offset 16) nimp))
-         (wasm/i32-store (wasm/+ tb (wasm/shl mf 3)) b)
-         (wasm/i32-store (wasm/+ tb (wasm/shl mf 3)) (wasm/- q b) :offset 4)))
+         ;; (the globals image is written after the walk and the trim: $lk_mesh_image)
+         (wasm/drop n)))
      ;; the receipt (item 10): `MESH <key>=<value> …`, the sidecar's keys in transform.py's order (scripts/vs-wasm-leg
      ;; mesh_link_outputs writes <stem>.threads.wasm.tcb.json from it); $sa $ss $st $sal the four setters' exports (-1:
      ;; none), $ksy ks_sync's
@@ -17632,7 +17593,8 @@
              (wasm/set! p (wasm/+ p 1))
              (wasm/br l)))
          (wasm/i32-store M arr :offset 56)
-         (wasm/i32-store M n :offset 44)))
+         (wasm/i32-store M n :offset 44)
+         (wasm/i32-store M bm :offset 60)))
      ;; a forwarding body at the slot [$pp] (pointer, then length at +4): `local.get 0 … local.get np-1 · call $fi · end`;
      ;; M+48 counts it
      (wasm/defn- lk_mesh_fwd {:return :none :raw-memory true} [L M pp fi np]
@@ -17686,4 +17648,101 @@
              (wasm/set! j (wasm/+ j 1))
              (wasm/br l)))
          (lk_rdu L (wasm/+ p 1))))
+     ;; the globals image (item 7), after the walk and the trim: the globals the TRIMMED `_start` sets by a leaf relocation
+     ;; ($lk_mesh_imgscan again: the trim keeps the relocations a reached body reads, so the image stubs stay empty through
+     ;; it), less every global another reached body sets — per-thread state `_start` only seeds, which transform.py leaves
+     ;; out of the image too (its `mixed`) — decoded instruction by instruction ($lk_inext: a `global.set` opcode, never a
+     ;; byte of an immediate). Then the publish / adopt bodies over what is left (image global k <-> TCB + IMAGE + 4k).
+     ;; MEASURED before (probe pair 3, 692d8e45): the image read before the trim held 8,906 globals for hello (transform.py
+     ;; 899) and scope_threads_test answered 6 of 14 tests wrong at 1 and 4 workers (nil / 0 future results)
+     (wasm/defn- lk_mesh_image {:return :none :raw-memory true} [L drv]
+       (wasm/let [M 0 tb 0 nimp 0 nt 0 nd 0 i 0 p 0 e 0 x 0 g 0 bm 0 ng 0 arr 0 n 0 k 0 j 0 b 0 q 0 a 0 mf 0]
+         (wasm/set! M (wasm/i32-load L :offset 1004))
+         (wasm/set! tb (wasm/i32-load L :offset 884))
+         (wasm/set! nimp (wasm/i32-load L :offset 36))
+         (wasm/set! nt (wasm/i32-load L :offset 40))
+         (lk_mesh_imgscan L drv)
+         (wasm/set! bm (wasm/i32-load M :offset 60))
+         (wasm/set! arr (wasm/i32-load M :offset 56))
+         (wasm/set! n (wasm/i32-load M :offset 44))
+         (wasm/set! ng (wasm/+ (wasm/+ (wasm/i32-load L :offset 412) (wasm/i32-load L :offset 420)) 64))
+         (wasm/set! nd (wasm/+ nt (wasm/i32-load L :offset 60)))
+         (wasm/block fd
+           (wasm/loop fl
+             (wasm/br-if fd (wasm/>=u i nd))
+             (wasm/when (wasm/bit-and (lk_live_f L i) (wasm/not= (wasm/+ i nimp) drv))
+               (wasm/set! p (lk_optr L i))
+               (wasm/set! e (wasm/+ p (lk_olen L i)))
+               (wasm/set! x (lk_rdu L p))   ;; past the locals: (count, type) x n
+               (wasm/set! p (wasm/i32-load L :offset 88))
+               (wasm/block ld
+                 (wasm/loop ll
+                   (wasm/br-if ld (wasm/zero? x))
+                   (wasm/set! p (wasm/+ (lk_skip p) 1))
+                   (wasm/set! x (wasm/- x 1))
+                   (wasm/br ll)))
+               (wasm/block wd
+                 (wasm/loop wl
+                   (wasm/br-if wd (wasm/>=u p e))
+                   (wasm/when (wasm/= (wasm/i32-load8-u p) 36)   ;; global.set
+                     (wasm/set! g (lk_rdu L (wasm/+ p 1)))
+                     (wasm/when (wasm/bit-and (wasm/<u g ng) (wasm/= (wasm/i32-load8-u (wasm/+ bm g)) 1))
+                       (wasm/i32-store8 (wasm/+ bm g) 2)))
+                   (wasm/set! p (lk_inext L p))
+                   (wasm/br wl))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br fl)))
+         (wasm/block cd
+           (wasm/loop cl
+             (wasm/br-if cd (wasm/>=u k n))
+             (wasm/set! g (wasm/i32-load (wasm/+ arr (wasm/shl k 2))))
+             (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ bm g)) 1)
+               (wasm/i32-store (wasm/+ arr (wasm/shl j 2)) g)
+               (wasm/set! j (wasm/+ j 1)))
+             (wasm/set! k (wasm/+ k 1))
+             (wasm/br cl)))
+         (wasm/i32-store M j :offset 44)
+         (wasm/set! n (wasm/i32-load M :offset 44))
+         (wasm/set! a (wasm/+ (wasm/i32-load M :offset 32) 1573952))
+         (wasm/set! b (lk_alloc L (wasm/+ 16 (wasm/* n 16))))
+         (wasm/i32-store8 b 0)
+         (wasm/set! q (wasm/+ b 1))
+         (wasm/set! k 0)
+         (wasm/block pd
+           (wasm/loop pl
+             (wasm/br-if pd (wasm/>=u k n))
+             (wasm/i32-store8 q 65)   ;; i32.const <address>
+             (wasm/set! q (put_s (wasm/+ q 1) (wasm/+ a (wasm/shl k 2))))
+             (wasm/i32-store8 q 35)   ;; global.get <image k>
+             (wasm/set! q (put_u (wasm/+ q 1) (wasm/i32-load (wasm/+ (wasm/i32-load M :offset 56) (wasm/shl k 2)))))
+             (wasm/i32-store8 q 54)   ;; i32.store align=2 offset=0
+             (wasm/i32-store16 q 2 :offset 1)
+             (wasm/set! q (wasm/+ q 3))
+             (wasm/set! k (wasm/+ k 1))
+             (wasm/br pl)))
+         (wasm/i32-store8 q 11)
+         (wasm/set! q (wasm/+ q 1))
+         (wasm/set! mf (wasm/- (wasm/i32-load M :offset 12) nimp))
+         (wasm/i32-store (wasm/+ tb (wasm/shl mf 3)) b)
+         (wasm/i32-store (wasm/+ tb (wasm/shl mf 3)) (wasm/- q b) :offset 4)
+         (wasm/set! b (lk_alloc L (wasm/+ 16 (wasm/* n 16))))
+         (wasm/i32-store8 b 0)
+         (wasm/set! q (wasm/+ b 1))
+         (wasm/set! k 0)
+         (wasm/block ad2
+           (wasm/loop al2
+             (wasm/br-if ad2 (wasm/>=u k n))
+             (wasm/i32-store8 q 65)   ;; i32.const <address>
+             (wasm/set! q (put_s (wasm/+ q 1) (wasm/+ a (wasm/shl k 2))))
+             (wasm/i32-store8 q 40)   ;; i32.load align=2 offset=0
+             (wasm/i32-store16 q 2 :offset 1)
+             (wasm/i32-store8 q 36 :offset 3)   ;; global.set <image k>
+             (wasm/set! q (put_u (wasm/+ q 4) (wasm/i32-load (wasm/+ (wasm/i32-load M :offset 56) (wasm/shl k 2)))))
+             (wasm/set! k (wasm/+ k 1))
+             (wasm/br al2)))
+         (wasm/i32-store8 q 11)
+         (wasm/set! q (wasm/+ q 1))
+         (wasm/set! mf (wasm/- (wasm/i32-load M :offset 16) nimp))
+         (wasm/i32-store (wasm/+ tb (wasm/shl mf 3)) b)
+         (wasm/i32-store (wasm/+ tb (wasm/shl mf 3)) (wasm/- q b) :offset 4)))
      ))
