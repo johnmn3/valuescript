@@ -1384,3 +1384,20 @@ never reads another tree's entry. Checked: a miss then a hit (22 ms; 12 ms from 
   note scanned the whole module text twice a rewire (9,633 findall, 2.9 s) — one scan now; the names file was read once
   a lookup (123 reads, 1.0 s) — indexed once. hello 6.3 -> 2.8 s, vanilla_main 7.6 -> 4.0 s; both outputs and their
   .tcb.json byte-identical to the old transform's.
+
+### Nov 22, ~1:40 PM ET — #10: `vs run` / `vs <file>` multi-threaded by default (THE DEFAULT MESH)
+Operator (Nov 21): "Nobody wants a single threaded thing that for multi threaded requires `clj mesh`." Done in
+scripts/vs-wasm-leg (run_default_mesh, cli_mesh's fallback, the mesh verb's fallback) and bin/vs (the `run` / `*.vs`
+fast path): workers = `--workers N` before the file, else VS_WORKERS, else the online CPUs; 1 is the one-thread run; a
+program the mesh cannot take (no embedder builds, or the thread transform refuses it) runs on one thread, said once.
+Checked (ap.vs: available-processors, args, a pmap sum): default `workers 4 args [x y] sum 4999950000`; --workers 1 /
+VS_WORKERS=1 -> workers 1; --workers 2 -> 2; every answer equal; a compile error rc 75 with the same message either way.
+Measured: a new program's first run 9.1 s (compile+link 1.9, the thread transform 3.6 — Python) against 4.6 s on one
+thread; a cached rerun 1.1 s against 3.9-4.6 s (the one-thread run has no run cache). The first meshed run after a cache
+is emptied took ~66 s twice — a one-time cost, not yet attributed.
+OPEN, not done: the run path still spawns python3 — the thread transform on a program's first meshed run, and on EVERY
+run the launcher's scripts/cljs-ns (gitdeps, requires, guarded) and scripts/core-modules (need), which predate this
+session. Moving the thread transform into the link (a linked mesh module replacing the serial hooks by name, as $lk_repoint
+replaces members) removes the per-program transform; the launcher's Python is its own work.
+Kept, not deleted (operator, Nov 22): the dead auto-par code (macros.vs transducify-auto-par and helpers, purity-infer /
+inferPurity) stays as reference until its behaviour is rebuilt globally.
