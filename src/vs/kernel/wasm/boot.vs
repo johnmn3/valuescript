@@ -17488,7 +17488,8 @@
                ;; program's vs.thread/mesh-* defs kept their serial bodies (no MESH-REPOINT line for them)
                (wasm/set! mr (lk_mesh_ours L (wasm/+ kp 5) (wasm/- kl 5)))
                (wasm/when mr
-                 (wasm/set! ok (wasm/= (lk_mesh_tparams L (wasm/i32-load mr)) np))
+                 (wasm/set! ok (wasm/bit-and (wasm/= (lk_mesh_tparams L (wasm/i32-load mr)) np)
+                                 (wasm/zero? (lk_mesh_keep kp kl (wasm/+ mr 4)))))
                  (wasm/when ok (lk_mesh_fwd L M (wasm/+ mr 4) fi np)))
                ;; the template's member of the name — the same arity (every hook and every primitive is (i32 …) -> i32;
                ;; a type index is not compared: a pair link's joined types repeat the template's under other indices)
@@ -17496,7 +17497,8 @@
                (wasm/when mr
                  (wasm/set! mf (wasm/- (wasm/i32-load mr :offset 8) nimp))
                  (wasm/when (wasm/bit-and (wasm/>= mf 0) (wasm/<u mf nt))
-                   (wasm/set! k (wasm/= (wasm/i32-load8-u mr :offset 14) np))
+                   (wasm/set! k (wasm/bit-and (wasm/= (wasm/i32-load8-u mr :offset 14) np)
+                                  (wasm/zero? (lk_mesh_keep kp kl (wasm/+ tb (wasm/shl mf 3))))))
                    (wasm/when k (lk_mesh_fwd L M (wasm/+ tb (wasm/shl mf 3)) fi np))
                    (wasm/set! ok (wasm/if (wasm/= ok 1) 1 k))))
                (wasm/when (wasm/>= ok 0)
@@ -17745,4 +17747,20 @@
          (wasm/set! mf (wasm/- (wasm/i32-load M :offset 16) nimp))
          (wasm/i32-store (wasm/+ tb (wasm/shl mf 3)) b)
          (wasm/i32-store (wasm/+ tb (wasm/shl mf 3)) (wasm/- q b) :offset 4)))
+     ;; a hook that keeps its body: `vs.thread/thread-join` unless its body (at the slot [$pp]: pointer, then length at +4)
+     ;; is the legacy identity stub `local.get 0` — transform.py's own condition ("not the identity stub; left to the
+     ;; corpus"). MEASURED before (probe pair 4, 6a01c43b): forwarded unconditionally, the corpus's join of an unboxed
+     ;; handle went to $vs_vf_join_b and scope_threads_test answered 6 of 14 tests nil / 0 at 1 and 4 workers; transform.py
+     ;; rewired 32 hooks there, the link 33 — the 33rd this one
+     (wasm/defn- lk_mesh_keep {:raw-memory true} [kp kl pp]
+       (wasm/let [b 0]
+         (wasm/when (wasm/not= kl 26) (wasm/return 0))   ;; `mesh:` + 21
+         (wasm/when (wasm/bit-or (wasm/not= (wasm/i64-load kp :offset 5) (wasm/i64-const "0x61657268742e7376"))   ;; "vs.threa"
+                      (wasm/bit-or (wasm/not= (wasm/i64-load kp :offset 13) (wasm/i64-const "0x6461657268742f64"))   ;; "d/thread"
+                        (wasm/bit-or (wasm/not= (wasm/i32-load kp :offset 21) 0x696f6a2d)   ;; "-joi"
+                          (wasm/not= (wasm/i32-load8-u kp :offset 25) 0x6e))))   ;; "n"
+           (wasm/return 0))
+         (wasm/set! b (wasm/i32-load pp))
+         ;; the identity stub: no locals · local.get 0 · end
+         (wasm/if (wasm/bit-and (wasm/= (wasm/i32-load pp :offset 4) 4) (wasm/= (wasm/i32-load b) 0x0b002000)) 0 1)))
      ))
