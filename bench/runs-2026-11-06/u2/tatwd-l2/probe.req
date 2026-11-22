@@ -1,0 +1,25 @@
+(in-ns 'vs.core)
+----
+(declare rt-alloc-track-stop rt-alloc-track-start rt-kstat-at rt-kstat-free rt-class-block-size rt-nano-time rt-num rt-str-byte-at rt-char-of-code rt-seqkind rt-seqat rt-seq-from rt-seqn rt-hof-at rt-lix rt-items rt-call2 rt-nil? rt-nil)
+----
+(defn ses-bs [c] (if (= c 15) 0 (rt-class-block-size c)))
+(defn ses-lap [] (let [s (rt-alloc-track-stop)] (let [b (loop [c 0 a 0] (if (< c 15) (recur (+ c 1) (+ a (* (rt-kstat-at s c) (ses-bs c)))) a))] (rt-kstat-free s) (rt-alloc-track-start) b)))
+(defn ses-run [thunk] (let [_ (ses-lap) t0 (rt-num (rt-nano-time)) r (thunk) t1 (rt-num (rt-nano-time)) b (ses-lap)] (str "us=" (quot (- t1 t0) 1000) " B=" b " r=" r)))
+(str (ses-lap) " lap")
+----
+(def pl (apply list (range 100000)))
+(def ps (apply str (repeat 100000 "a")))
+(def pv (rt-lix (rt-items pl)))
+(str (count pl) (count ps))
+----
+(defn p1 [] (loop [k 0 a 0] (if (< k 100000) (recur (+ k 1) a) a)))
+(defn p2 [] (loop [k 0 a 0] (if (< k 100000) (recur (+ k 1) (rt-seqat pl 2 0)) a)))
+(defn p3 [] (loop [k 0 a 0] (if (< k 100000) (recur (+ k 1) (rt-seq-from pl 2 1)) a)))
+(defn p4 [] (loop [k 0 a 0] (if (< k 100000) (recur (+ k 1) (rt-str-byte-at ps k)) a)))
+(defn p5 [] (loop [k 0 a 0] (if (< k 100000) (recur (+ k 1) (rt-char-of-code 97)) a)))
+(defn p6 [] (loop [k 0 a 0] (if (< k 100000) (recur (+ k 1) (rt-hof-at pv 0 5)) a)))
+(defn p7 [] (loop [k 0 a 0] (if (< k 100000) (recur (+ k 1) (rt-call2 + a 1)) a)))
+(defn p8 [] (loop [nd pl a 0] (if (< a 99999) (recur (rt-seq-from nd 2 1) (+ a 1)) (rt-seqat nd 2 0))))
+(str "ok")
+----
+(str [(ses-run p1) (ses-run p2) (ses-run p3) (ses-run p4) (ses-run p5) (ses-run p6) (ses-run p7) (ses-run p8)])
