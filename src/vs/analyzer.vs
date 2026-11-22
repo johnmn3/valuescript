@@ -15369,6 +15369,38 @@
       false
       (loop [i (- (form-count cur) 1)]
         (if (< i 0) false (if (string-starts-with? (form-nth (form-nth cur i) 0) pre) true (recur (- i 1))))))))
+;; THE PROGRAM'S FILE WORK (ses-load-now?'s one opt-out from Clojure's load rule): the names of the value defs left
+;; unloaded because their init reads a file — the 1BRC shape (def text (slurp f)) · (def lines (split-lines text)) ·
+;; (def stats (reduce … lines)), whose load ran the whole fold inside the compile (19+ minutes, the cohost program)
+(def ses-file-defs (atom []))
+;; does reader form x call a file read: slurp, line-seq, file-seq, read-line, or a clojure.java.io / wasi / mmap fn
+(defn ses-io-form? [x]
+  (if (if (form-list? x) true (if (form-vector? x) true (if (form-map? x) true (form-set? x))))
+    (let [n (form-count x)
+          h (if (if (form-list? x) (> n 0) false) (form-nth x 0) nil)
+          io (if (reader-symbol? h)
+               (let [hn (reader-symbol-name h) hs (reader-symbol-ns h)]
+                 (or (= hn "slurp") (= hn "line-seq") (= hn "file-seq") (= hn "read-line")
+                     (= hs "clojure.java.io") (= hs "io") (= hs "wasi") (= hs "mmap")))
+               false)]
+      (if io
+        true
+        (loop [i 0] (if (< i n) (if (ses-io-form? (form-nth x i)) true (recur (+ i 1))) false))))
+    false))
+;; is (def name init) the program's file work — init reads a file or a def that does (rd-reads?) — and, when it is,
+;; its name recorded so a def reading it is too
+(defn ses-file-work? [form init]
+  (let [v (deref ses-file-defs)
+        n (count v)
+        w (if (ses-io-form? init)
+            true
+            (loop [i 0] (if (< i n) (if (rd-reads? init (nth v i) false) true (recur (+ i 1))) false)))]
+    (if w
+      (do (if (reader-symbol? (form-nth form 1))
+            (reset! ses-file-defs (conj v (reader-symbol-name (form-nth form 1))))
+            nil)
+          true)
+      false)))
 ;; ── WHAT A COMPILE LOADS BEFORE THE NEXT FORM (U2.5 × U2.4 K1) ──
 ;; ses-load-now? [form]: is the top-level READER form one THE MACROS POSTURE (boot.vs, the CLI's session compile) loads
 ;; into the running compiler before the next form is analyzed? An expansion calls the macro's fn, which may read what the
@@ -15405,7 +15437,15 @@
                       ;; no defmacro, ran the whole fold inside the session compile — 19+ minutes at 99% CPU and 2 GB
                       ;; before it was stopped; plain vanilla's the same def cost its compile 67 s.
                       (ses-def-cell-head? ih) true
-                      :else (ses-ns-has-macro? (vs.core/prog-h-load-ns))))
+                      ;; … and a computed init a macro may reach through a library's fns loads too (Clojure's rule):
+                      ;; only the program's FILE WORK stays out — an init that reads a file, or reads a def that does
+                      ;; (ses-file-work?). MEASURED before (the eve mint at 1e765d6b8a, CP15 and CP16 dev images alike):
+                      ;; eve.hamt-util — no defmacro — left (def pow2-table (loop …)) and (def xxh3-secret (const-bytes
+                      ;; …)) unloaded, so eve/deftype's expansion (type-id / name-hash → its xxh3) read their stand-in fns:
+                      ;; `class clojure.lang.AFunction cannot be cast to class java.lang.Number` at eve.vec's EveVector
+                      ;; and every eve/deftype after it, 17 E rows; a macro reading `(def a3 (loop …))` of a namespace
+                      ;; with no macro before it read a fn
+                      :else (if (ses-ns-has-macro? (vs.core/prog-h-load-ns)) true (not (ses-file-work? form init)))))
                   true)))
           ;; a defonce is a VALUE def whatever its init: it expands to (def name (vs.core/prog-h-defonce (var name)
           ;; (fn [] init))) (macros.vs expand-defonce), so no fn form is ever its def's init and the lazy install has
