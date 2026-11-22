@@ -584,6 +584,17 @@ def mode_exec(opts, cmds):
         shutil.rmtree(work, ignore_errors=True)
     return 0 if rc == 0 else 1
 
+DEF_HEAD = re.compile(r'\s*\((defn-?|def|defmacro|defonce|defmulti|deftype|defrecord|defprotocol)\s+(?:\^\S+\s+)*([^\s()\[\]]+)')
+
+def duplicate_defs(forms):
+    """[(name, [form indices])] for every name two top-level forms define (empty when none)"""
+    seen = {}
+    for i, f in enumerate(forms):
+        m = DEF_HEAD.match(f)
+        if m:
+            seen.setdefault(m.group(2), []).append(i)
+    return [(nm, ix) for nm, ix in seen.items() if len(ix) > 1]
+
 def mode_harvest(opts, specs):
     """THE LANE LOOP: <path>=<logical> per edited file — the records a file mint of it would write, by the session"""
     report = {}
@@ -606,6 +617,13 @@ def mode_harvest(opts, specs):
         base = os.path.basename(path)
         shutil.copy(path, os.path.join(work, base))
         forms = split_forms_text(open(path, encoding='utf-8').read())
+        dup = duplicate_defs(forms)
+        if dup:
+            # a file's records are one per name: a second top-level form of one name is silently one record (the other
+            # form's body under a hashed export) and every call site of the name binds to neither. MEASURED 2026-11-22:
+            # jit_wasm.vs's w5-emit-bit-operand defined twice harvested stale 0, and the link read `UNRESOLVED x6`
+            raise SystemExit(f'harvest: {path} defines a name twice — ' +
+                             '; '.join(f'{nm} at forms {", ".join(map(str, ix))}' for nm, ix in dup))
         ns = next((f for f in forms if f.lstrip().startswith('(ns ')), None)
         if ns is None:
             raise SystemExit(f'harvest: {path} has no (ns …) form')
