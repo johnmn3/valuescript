@@ -910,17 +910,18 @@
       (cu/dsl-list3 (cond (= op 6) 'wasm/+ (= op 7) 'wasm/- :else 'wasm/*) x (d-emit-rung cx (jw/call-arg node 1) env 0xF2))
       (cu/dsl-list3 (if (= op 9) 'wasm/+ 'wasm/-) x 1))))
 
+(declare d-bit-operand)
 (defn d-rung-bit
   "w5-emit-rung-bit: the bit ops (22 band 23 bor 24 bxor 25 bandn 26 shl 27 shr 28 ushr 29 bnot), each its one i64 op — bnot an xor
-   with -1, bandn an and over y's"
+   with -1, bandn an and over y's; an operand the rung does not class long through THE BIT DOOR (d-bit-operand)"
   [cx node env op]
-  (let [x (d-emit-rung cx (jw/call-arg node 0) env 0xF2)]
+  (let [x (d-bit-operand cx (jw/call-arg node 0) env)]
     (cond
       (= op 29) (cu/dsl-list3 'wasm/bit-xor x -1)
-      (= op 25) (cu/dsl-list3 'wasm/bit-and x (cu/dsl-list3 'wasm/bit-xor (d-emit-rung cx (jw/call-arg node 1) env 0xF2) -1))
+      (= op 25) (cu/dsl-list3 'wasm/bit-and x (cu/dsl-list3 'wasm/bit-xor (d-bit-operand cx (jw/call-arg node 1) env) -1))
       :else (cu/dsl-list3 (cond (= op 22) 'wasm/bit-and (= op 23) 'wasm/bit-or (= op 24) 'wasm/bit-xor (= op 26) 'wasm/shl
                                 (= op 27) 'wasm/shr :else 'wasm/shr-u)
-                          x (d-emit-rung cx (jw/call-arg node 1) env 0xF2)))))
+                          x (d-bit-operand cx (jw/call-arg node 1) env)))))
 
 (defn d-rung-count
   "w5-emit-rung-count: the bit counts (35 Long/numberOfTrailingZeros 36 Long/bitCount 37 Long/numberOfLeadingZeros), each its one
@@ -1451,6 +1452,27 @@
                                   (cu/dsl-list3 (quote wasm/do)
                                                 (cu/dsl-list3 (quote wasm/set!) t (dcall-form cx (cu/dsl-list1 t) noff (jw/wu-fi-d1)))
                                                 (d-lng-of t)))))))
+
+(defn d-rung-bit-door
+  "w5-emit-rung-bit-door: THE BIT DOOR (VS_F3i) — a bit op's operand the rung does not class long: boxed into the derived i32 scratch; a
+   Long in i32 ($i32p) unboxed in place, else the num-bnot row by name over the box (the tower's bitl: a Long past i32 answers its
+   complement, any other operand throws the bit op's own exception), its Long answer read as the long and complemented back"
+  [cx a env]
+  (let [ti (jw/w5-mmap-scratch (cx-mb cx)) t (lsym ti)
+        noff (jw/wasm-intern-str "vs.core/num-bnot")]
+    (if (< noff 0)
+      (gap! "w5-emit-rung-bit-door: the num-bnot leaf")
+      (cu/dsl-list3 (quote wasm/do)
+                    (cu/dsl-list3 (quote wasm/set!) t (cu/pair-form (d-emit-as-boxed cx a env host-type)))
+                    (cu/dsl-list6 'wasm/if :- :i64 (d-guard-test-one ti)
+                                  (d-unbox-q t)
+                                  (cu/dsl-list3 (quote wasm/do)
+                                                (cu/dsl-list3 (quote wasm/set!) t (dcall-form cx (cu/dsl-list1 t) noff (jw/wu-fi-d1)))
+                                                (cu/dsl-list3 'wasm/bit-xor (d-lng-of t) -1)))))))
+(defn d-bit-operand
+  "w5-emit-bit-operand: a bit op's operand — raw when the rung classes it long, else THE BIT DOOR"
+  [cx a env]
+  (if (= (jw/w5-rung-mt a env) 0xF2) (d-emit-rung cx a env 0xF2) (d-rung-bit-door cx a env)))
 
 (defn d-rung-let
   "jw/w5-emit-rung-let: an elided let as a rung value — each binding set at its own type, then the body raw at target"

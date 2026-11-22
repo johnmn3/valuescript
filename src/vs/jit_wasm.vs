@@ -2168,7 +2168,7 @@
 ;; is a hold scalar) · VS_F3c (a store's computed value through the i64 scratch) · VS_F3d (num-min / num-max, ops 65 / 66) ·
 ;; VS_F3e (the rung body's own slot typing: the boxed body's demotions stay the boxed body's) · VS_F3f (THE LONG BINDING EDGE:
 ;; num-long over a boxed operand; nil? / reduced? of a rung value) · VS_F3h (THE LENGTH READ, op 67, and THE SERVED SHAPE) ·
-;; VS_F3r (THE RANGE PROOF). VS_RUNG=why prints, on stdout at compile (w5-why-line), a `RUNG-OFF <frame> <reason>` line for each frame that
+;; VS_F3r (THE RANGE PROOF) · VS_F3i (THE BIT DOOR: a bit op over an operand the rung does not class). VS_RUNG=why prints, on stdout at compile (w5-why-line), a `RUNG-OFF <frame> <reason>` line for each frame that
 ;; falls off unboxed code and a `SCOPE-OPEN <frame> loop first-impure=<what>` line for each rung loop that still opens a scope
 ;; an iteration. Read once a thread (the bits of one int, memoized as gap-why? memoizes VS_UNI_FRAME): every thread reads the
 ;; same environment, so the per-thread copies agree (rule 11)
@@ -2179,7 +2179,7 @@
 (defn w5-f3-read-mask []
   (+ (w5-f3-on-bit "VS_F3a" 1) (w5-f3-on-bit "VS_F3b" 2) (w5-f3-on-bit "VS_F3c" 4) (w5-f3-on-bit "VS_F3d" 8)
      (w5-f3-on-bit "VS_F3e" 16) (w5-f3-on-bit "VS_F3f" 32) (w5-f3-on-bit "VS_F3h" 64) (w5-f3-on-bit "VS_F3r" 128)
-     (if (= (System/getenv "VS_RUNG") "why") 256 0)))
+     (if (= (System/getenv "VS_RUNG") "why") 256 0) (w5-f3-on-bit "VS_F3i" 512)))
 (defn w5-f3-mask []
   (let [m (deref w5-f3-mask-memo)]
     (if (< m 0) (let [v (w5-f3-read-mask)] (reset! w5-f3-mask-memo v) v) m)))
@@ -2193,6 +2193,7 @@
 (defn w5-f3h? [] (w5-f3-bit? 64))
 (defn w5-f3r? [] (w5-f3-bit? 128))
 (defn w5-rung-why? [] (w5-f3-bit? 256))
+(defn w5-f3i? [] (w5-f3-bit? 512))
 ;; a frame's name for the why lines: `<def>/<arity>`. The IRFn meta carries no defName (the kernel's irfnmeta builds only
 ;; {variadic paramCount closedOver restParam selfSlot zone}, program_runtime.vs irfnmeta; defName is an AST aux key), so the
 ;; def comes from w5-why-def, which wuni-param-env sets under VS_RUNG=why from the frame's 'WBUF' slot 49 — the def's nameId
@@ -3535,6 +3536,20 @@
     (if (< i n)
       (if (= (w5-rung-mt (call-arg node i) env) 0xF2) (recur (inc i)) -1)
       0xF2)))
+;; THE BIT DOOR (VS_F3i, perf lane 2026-11-22): a bit op's answer is a Long whatever its operands are (Numbers.bitOpsCast: a
+;; Long's value, anything else throws), so a bit op over operands each a long or of no rung class at all is a rung long — an
+;; unclassed operand passes the door (w5-emit-rung-bit-door) and a Double-classed one keeps the call (it throws there).
+;; MEASURED before (CP15 pair 59fb28bf, an (aget a i) in a 5M-step `bit-or` loop): the aget's unclassed answer sent the op to
+;; the num-bor / num-band rows and boxed the loop's accumulator — 2.65 s over startup; `(long (aget …))` by hand (F3f's door)
+;; 1.10 s
+(defn w5-rung-bit-door-ok-n [node n env]          ;; every one of the first n operands long or unclassed
+  (loop [i 0]
+    (if (< i n)
+      (if (= (w5-rung-mt (call-arg node i) env) 0xF3) false (recur (inc i)))
+      true)))
+(defn w5-rung-bit-mt [node n env]
+  (let [r (w5-rung-long-n node n env)]
+    (if (and (< r 0) (w5-f3i?) (w5-rung-bit-door-ok-n node n env)) 0xF2 r)))
 (defn w5-rung-fold-mt [node argc env]             ;; the left fold's class: dbl once any operand is dbl, -1 when one is not rung
   (loop [i 0 r 0xF2]
     (if (< i argc)
@@ -3551,8 +3566,8 @@
       (or (= op 4) (= op 5)) (if (= argc 1) (w5-rung-mt (call-arg node 0) env) -1)
       (and (>= op 6) (<= op 8)) (if (= argc 2) (w5-rung-long-n node 2 env) -1)
       (or (= op 9) (= op 10)) (if (= argc 1) (w5-rung-long-n node 1 env) -1)
-      (and (>= op 22) (<= op 28)) (if (= argc 2) (w5-rung-long-n node 2 env) -1)   ;; THE BIT OPS IN THE RUNG: two longs
-      (= op 29) (if (= argc 1) (w5-rung-long-n node 1 env) -1)
+      (and (>= op 22) (<= op 28)) (if (= argc 2) (w5-rung-bit-mt node 2 env) -1)   ;; THE BIT OPS IN THE RUNG: two longs (THE BIT DOOR)
+      (= op 29) (if (= argc 1) (w5-rung-bit-mt node 1 env) -1)
       (or (= op 32) (= op 33)) (if (= argc 1)                                    ;; THE INT CASTS IN THE RUNG: a long
                                  (let [r (w5-rung-long-n node 1 env)]
                                    (if (and (< r 0) (= op 32) (w5-f3f?)) 0xF2 r))   ;; F3f: (long x) of a boxed / Double x, THE LONG BINDING EDGE
@@ -5253,12 +5268,13 @@
 ;; unsigned-bit-shift-right 411, (bit-and x 0xFFFFFFFF) 534 + 62 B — the num-* rows over boxes. eve.slab-io's address
 ;; (adapters/slab-io/vs: `(unsigned-bit-shift-right (bit-and off 0xFFFFFFFF) 29)`), the allocator's bitmaps and Murmur3 are
 ;; these ops: p4's slab read-i32 459 ns over the loop where the memory arm itself is ~2 ns
+(declare w5-emit-bit-operand)
 (defn w5-emit-rung-bit [mb node env op]
-  (w5-emit-rung mb (call-arg node 0) env 0xF2)
+  (w5-emit-bit-operand mb (call-arg node 0) env)
   (cond
     (= op 29) (do (w5-i64-const mb -1) (w5-op mb 0x85))
-    (= op 25) (do (w5-emit-rung mb (call-arg node 1) env 0xF2) (w5-i64-const mb -1) (w5-op mb 0x85) (w5-op mb 0x83))
-    :else (do (w5-emit-rung mb (call-arg node 1) env 0xF2)
+    (= op 25) (do (w5-emit-bit-operand mb (call-arg node 1) env) (w5-i64-const mb -1) (w5-op mb 0x85) (w5-op mb 0x83))
+    :else (do (w5-emit-bit-operand mb (call-arg node 1) env)
               (w5-op mb (cond (= op 22) 0x83 (= op 23) 0x84 (= op 24) 0x85 (= op 26) 0x86 (= op 27) 0x87 :else 0x88)))))
 ;; THE INT CASTS IN THE RUNG (EM1 EVM-8): (long x) 32 — a long is itself · (unchecked-int x) 33 — its low 32 bits sign-extended
 ;; (i32.wrap_i64 · i64.extend_i32_s) · (unchecked-multiply-int a b) 34 — java's int multiply over the operands' CHECKED int casts
@@ -5686,6 +5702,35 @@
         (vs.jit.wasm-builder/local-set mb t)
         (w5-emit-lng-of mb t)
         (vs.jit.wasm-builder/wasm-buffer-end mb)))))
+
+;; ── THE BIT DOOR (VS_F3i; w5-rung-bit-mt above) ──────────────────────────────────────────────────────────────────────────────────────
+;; A bit op's operand the rung classes long is emitted raw; any other is the door: evaluated boxed into the derived i32 scratch, a
+;; Long in i32 ($i32p) unboxed in place, anything else the num-bnot row by name over the box — the tower's bitl reads it, so a Long
+;; past i32 answers its complement and every other operand throws there what the op's own row throws (IllegalArgumentException "bit
+;; operation not supported for: class <C>", nil NullPointerException) — its Long answer read as the long and complemented back. The
+;; one order it does not keep: the JVM checks the operands after evaluating both, the door each as it is produced, so a first operand
+;; that is no Long AND a second whose evaluation throws report the first's exception where the JVM reports the second's (F3h's
+;; served shape, above, holds an operand at its production the same way). vs.wasm.backend's d-rung-bit-door is the DSL twin
+(defn w5-emit-rung-bit-door [mb a env]
+  (let [t (w5-mmap-scratch mb)
+        noff (wasm-intern-str "vs.core/num-bnot")]
+    (if (< noff 0)
+      (emit-gap)
+      (do
+        (w5-emit-as-boxed mb a env (w6-mt-host))
+        (vs.jit.wasm-builder/local-set mb t)
+        (w5-emit-guard-test-one mb t)
+        (vs.jit.wasm-builder/if-result mb 0x7e)
+        (w5-emit-unbox-q mb t)
+        (vs.jit.wasm-builder/wasm-buffer-else mb)
+        (vs.jit.wasm-builder/local-get mb t)
+        (w5-emit-dcall mb noff (wu-fi-d1))
+        (vs.jit.wasm-builder/local-set mb t)
+        (w5-emit-lng-of mb t)
+        (w5-i64-const mb -1) (w5-op mb 0x85)
+        (vs.jit.wasm-builder/wasm-buffer-end mb)))))
+(defn w5-emit-bit-operand [mb a env]
+  (if (= (w5-rung-mt a env) 0xF2) (w5-emit-rung mb a env 0xF2) (w5-emit-rung-bit-door mb a env)))
 
 ;; ── THE FIELD READ INLINE (L20 C4, HOT-2; vs.wasm.backend's d-emit-field is its DSL twin, form for form) ───────────────────────────
 ;; (vs.core/rt-field x lay ak kw) and (vs.core/rt-field2 x lay1 ak1 lay2 ak2 kw) — a deftype field's read, compiled against its layouts
