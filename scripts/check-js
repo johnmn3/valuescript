@@ -65,7 +65,12 @@ while IFS= read -r f; do
     base="${f##*/}"
     case "$base" in
       *.*) ;;
-      *) head -n 1 -- "$f" 2>/dev/null | grep -qE '^#!.*node' && is_js=1 ;;
+      # the first line read by the shell's own `read` (no process): MEASURED 2026-11-22 at 19c244dc19, the
+      # `head | grep` pair a file it replaces cost the gate past 60 s over the tree's 31,361 extensionless files
+      # (31,221 of them records/**/record), one of the pre-commit hook's gates. Same rule: a first line that
+      # starts `#!` and names node.
+      *) first=; { IFS= read -r first || :; } 2>/dev/null < "$f"
+         case "$first" in '#!'*node*) is_js=1 ;; esac ;;
     esac
   fi
   [ "$is_js" -eq 1 ] || continue
