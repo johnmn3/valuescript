@@ -115,3 +115,24 @@ local box (1.5 shared CPUs, load 4–16), compile+run wall for VS.
   times.txt); the lane collects and banks them, labelled by box. The
   zombie is the job agent's to reap — flagged to the coordinator in the
   lane's final report.
+
+## Perf lane — quick smoke and the first runtime wins (2026-11-22, this cloud box, ET)
+
+The quick smoke (`bench/geomean/quick-smoke.sh`, `quick-compare.py`) is VS-only: plb2 nqueen, matmul, sudoku,
+bedcov (compile+run wall) and jolt fib, transients (self-timed). The kostya entries are out — every one is
+`node bench/kostya/<x>.js`, no VS on its path, so the "kostya ×0.66" above measures Node. A before/after compares VS
+ms against VS ms, never ratios (the plb2 reference is re-timed every sitting).
+
+| landing | change | measured |
+|---|---|---|
+| CP15 (`cbb4d14fac`, builder 59fb28bf) | wide int-box table (-1024..65535 permanent) + tally lost-update fix | VS-ms delta 0.990 vs CP14 over 5 rows — flat; nqueen's masks pass 65,535, so 11,530 → 11,435 ms |
+| CP16 (`bbf0b1b482`, builder 3535c2e5) | THE BIT DOOR: a bit op over an untyped operand (an `aget`) stays unboxed | VS-ms delta **0.889** vs CP15 over 6 rows, back to back; the three benches with bit ops nqueen 0.86 · sudoku 0.87 · bedcov 0.90; the three without (matmul 1.11, fib 0.62, transients 1.07) are this box's run-to-run noise |
+
+Mechanism (CP16): an `aget`'s answer has no static type, so the bit ops over it went to the boxed num-* rows and
+boxed the loop's accumulator; the door unboxes an INT32 operand inline (anything else through num-bnot, the row's own
+value and exceptions). Probe b2 (5M-step aget + bit-or loop): loop 2.65 s → 0.81 s over startup.
+
+Where the time still is (measured): `vs run` startup + compile is 2.3–4 s of every plb2 wall (nqueen n=1 4.2 s of its
+10.4 s); an `aget`/`aset` crossing is ~0.2–0.5 µs; `+`/`inc` over an untyped operand still take the generic rows (a
+bit op forces a Long, arithmetic does not — a Double is legal there). Open: pkt_a2_numbers_test walls at its 60 s
+compile bound on CP15 and CP16 alike (pre-existing).
