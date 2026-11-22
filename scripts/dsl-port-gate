@@ -5,7 +5,8 @@
 # "mirrors after retarget"): the gate no longer compares with a committed hand WAT — the eight mirrors were no build's
 # input (muse's census, act6 SIGNALS 03:31) and are deleted; the emitted WAT is the check's object.
 #
-#   scripts/dsl-port-gate [<module>…]      # default: boot slab-io vars program-runtime closures
+#   scripts/dsl-port-gate [<module>…]      # default: boot slab-io vars program-runtime closures mesh (mesh: the worker
+#                                         # mesh's primitives, docs/mesh-in-the-link.md — a port no build assembles yet)
 #
 # Per module (port: src/vs/kernel/wasm/<module>.vs, `-` written `_`):
 # 1. program-runtime only: the port's generated NODE section is what vs.kernel.wasm.node-shapes makes of
@@ -27,7 +28,7 @@ work="${DSL_PORT_WORK:-.work/dsl-port-gate}"
 budget="${DSL_PORT_BUDGET:-65536}"
 jobs="${DSL_PORT_JOBS:-4}"
 mods=("$@")
-[ ${#mods[@]} -gt 0 ] || mods=(boot slab-io vars program-runtime closures)
+[ ${#mods[@]} -gt 0 ] || mods=(boot slab-io vars program-runtime closures mesh)
 command -v wat2wasm > /dev/null || { echo "dsl-port-gate: wat2wasm not on PATH (npm wabt 1.0.39)"; exit 2; }
 mkdir -p "$VS/$work"
 WT=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "$VS::/" "$VS/$work/wat-port.wasm")
