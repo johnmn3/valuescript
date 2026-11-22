@@ -2,26 +2,28 @@
 vs-pos 1 relative
 345 2 2 12 2 30
 393 2 2 3 20 57
-395 2 -11 7 -11 26
+395 2 4 7 4 24
 494 2 3 5 20 56 cond
-496 2 5 23 5 41 vs.jit-wasm/ir-try-body
+496 2 -10 7 -8 11 vs.jit-wasm/ir-try-body
 510 2 5 7 18 12
 512 2 6 23 6 41 vs.jit-wasm/try-catches
 526 2 5 7 18 12
 528 2 7 23 7 41 vs.jit-wasm/try-finally
 542 2 5 7 18 12
 544 2 8 23 8 61 and
+548 2 -15 7 -15 34 and
 632 2 8 39 8 57 vs.jit-wasm/catch-count
-802 2 8 36 8 60
-813 2 8 23 8 61 and
+802 2 -5 13 -5 23
+813 2 -15 7 -15 34 and
 817 2 5 7 18 12
 819 2 9 23 9 60
-903 2 9 37 9 55 vs.jit-wasm/catch-nth
+903 2 -22 7 -18 14 vs.jit-wasm/catch-nth
 960 2 9 23 9 60
 966 2 5 7 18 12
 968 2 10 23 10 48 vs.jit-wasm/w6-tail-throw-expr
 1740 2 5 7 18 12
-1742 2 11 23 11 62
+1742 2 -30 29 -30 55 vs.jit-wasm/ir-catch-bind-slot
+1824 2 11 23 11 62
 1826 2 11 33 11 56
 1837 2 11 23 11 62
 1844 2 5 7 18 12

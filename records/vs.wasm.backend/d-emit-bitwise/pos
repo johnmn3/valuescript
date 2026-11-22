@@ -1,29 +1,26 @@
 == fn
 vs-pos 1 relative
-325 2 -53 9 -53 70 and
-419 2 -10 20 -9 126 vs.wasm.backend/call-fi
-427 2 -52 21 -52 65 vs.wasm.backend/d-host-operand
-521 2 -10 20 -9 126 vs.wasm.backend/call-fi
+325 2 4 23 4 41
+419 2 4 17 6 69 cond
+427 2 -48 22 -47 89 vs.wasm.backend/slab-guard-form
+521 2 -30 11 -30 124
 529 2 4 87 4 105
-594 2 -16 32 -16 46
-619 2 4 87 4 105
-623 2 -10 20 -9 126 vs.wasm.backend/call-fi
+543 2 -12 35 -12 79 vs.wasm.backend/d-host-operand
+545 2 4 87 4 105
+569 2 -12 80 -12 124 vs.wasm.backend/d-host-operand
+594 2 -12 99 -12 119 vs.jit-wasm/call-arg
+606 2 -12 80 -12 124 vs.wasm.backend/d-host-operand
+620 2 -12 21 -12 125
+621 2 4 87 4 105
+623 2 -32 34 -32 103
 631 2 5 15 5 40
-645 2 -15 35 -15 79 vs.wasm.backend/d-host-operand
-648 2 -15 99 -15 119 vs.jit-wasm/call-arg
-725 2 -10 20 -9 126 vs.wasm.backend/call-fi
-733 2 5 51 5 77
-747 2 -15 80 -15 124 vs.wasm.backend/d-host-operand
-749 2 -15 144 -15 164 vs.jit-wasm/call-arg
-827 2 -10 20 -9 126 vs.wasm.backend/call-fi
-835 2 6 15 6 40
-849 2 -9 54 -9 74 vs.jit-wasm/call-arg
-852 2 -9 80 -9 124 vs.wasm.backend/d-host-operand
-857 2 -9 35 -9 79 vs.wasm.backend/d-host-operand
-870 2 -9 80 -9 124 vs.wasm.backend/d-host-operand
-900 2 -9 99 -9 119 vs.jit-wasm/call-arg
-925 2 -9 80 -9 124 vs.wasm.backend/d-host-operand
-929 2 -58 16 -58 38 vs.jit-wasm/ir-call-argc
-943 2 -10 20 -9 126 vs.wasm.backend/call-fi
-948 2 -41 21 -41 65 vs.wasm.backend/d-host-operand
+725 2 -32 34 -32 103
+733 2 -38 54 -38 70
+827 2 -46 9 -42 35 and
+835 2 -40 76 -40 123
+929 2 -46 9 -42 35 and
+944 2 -32 34 -32 103
+946 2 -30 11 -30 124
+947 2 4 17 6 69 cond
+948 2 4 3 7 13
 959 0 0 0 0 0

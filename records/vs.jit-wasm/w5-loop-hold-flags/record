@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-loop-hold-flags
 source src/vs/jit_wasm.vs
 span sha256:b7079b5a50cd1fe4076ec585ac82b0d3437841cbf0b03ee5ae84953a1873005e 400
-order 1148
+order 1160
 module fn fn.wasm sha256:9fed748b61e6f93ec1d93a287dbffdccb2bcd87c39c9017aff0290801a9a8dba 4488 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -28,4 +28,4 @@ inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-sc-k
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-reader-ctor
 source src/vs/wasm/backend.vs
 span sha256:9043c494637bd04bbdc6fd9b90a9bcd4b1382aec30671300577b975253a0f793 591
-order 288
+order 293
 module fn fn.wasm sha256:e32d89028dd3f69050e2c53f0bc7136dd0ba00a47f81885f540251c071c30a31 1513 kind=1
 module clo-63691313c5342ca6 clo-63691313c5342ca6.wasm sha256:abf15f27f05fe5bf5b0a31d6b9a50e07101e1f84fa1dd4e1231a2303bdb37849 534 kind=1 cid=clo-63691313c5342ca6 capc=3 argc=1
 leaf fn 0 "args"
@@ -27,4 +27,4 @@ inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
 layout value
-minter 59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
+minter 59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

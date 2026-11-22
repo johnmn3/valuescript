@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-test-generic
 source src/vs/wasm/backend.vs
 span sha256:84f37d894830885d41fb4a8e724cc341ea525025c03b99ca81ef03c8780f16fd 1670
-order 307
+order 312
 module fn fn.wasm sha256:2105c33bb8d431d322c989edf56f76b0538cd6f5a38701d4c74511123189b190 3702 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.wasm.backend/d-emit-typed-node"
@@ -72,4 +72,4 @@ inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
 layout value
-minter 59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
+minter 59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

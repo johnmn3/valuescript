@@ -4,25 +4,41 @@ vs-pos 1 relative
 395 2 5 3 9 105
 397 2 6 5 9 104
 402 2 6 28 6 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
+443 2 -3 79 -3 124
+447 2 6 28 6 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
+460 2 -32 59 -32 83
+464 2 6 28 6 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
 478 2 7 11 9 103
 495 2 7 42 7 70
 509 2 7 11 9 103
 513 2 8 17 9 102
-530 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
-868 2 -6 111 -6 140
-875 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
+530 2 -3 48 -1 57
+535 2 -7 48 -4 87
+557 2 -37 51 -37 117 vs.wasm.backend/elem-addr-form
+571 2 -48 19 -45 34 vs.wasm.backend/d-w6k-emit-lo-eq
+575 2 -37 51 -37 117 vs.wasm.backend/elem-addr-form
+582 2 -3 48 -1 57
+599 2 -10 61 -10 93 vs.wasm.backend/d-w6k-emit-lo-eq
+624 2 -11 61 -11 138
+626 2 -28 57 -28 78
+708 2 -11 61 -11 138
+710 2 -11 30 -11 147
+717 2 -34 11 -34 54 or
+784 2 -37 22 -37 121 vs.wasm.backend/slab-guard-form
+868 2 -13 49 -13 73 vs.wasm.backend/d-w6k-emit-handle-p
+891 2 -37 22 -37 121 vs.wasm.backend/slab-guard-form
+895 2 -11 61 -11 138
+979 2 -3 48 -1 57
+986 2 -14 12 -1 63
+993 2 -13 18 -1 62
+996 2 -3 48 -1 57
 1034 2 8 17 9 102
 1038 2 9 23 9 101
-1043 2 9 50 9 77
-1052 2 9 78 9 100 vs.wasm.backend/d-w6k-emit-node-p
-1074 2 -2 54 -2 122
+1043 2 -39 58 -39 101 or
+1052 2 -40 51 -40 91 vs.wasm.backend/elem-addr-form
+1074 2 -35 15 -35 39
+1088 2 -40 51 -40 91 vs.wasm.backend/elem-addr-form
 1099 2 9 78 9 100 vs.wasm.backend/d-w6k-emit-node-p
-1111 2 -3 48 -1 57
-1128 2 -8 42 -1 58
-1141 2 -3 48 -1 57
-1164 2 -84 23 -84 113 vs.wasm.backend/ld32
-1168 2 -3 48 -1 57
-1200 2 9 78 9 100 vs.wasm.backend/d-w6k-emit-node-p
 1238 2 9 23 9 101
 1245 2 8 17 9 102
 1252 2 7 11 9 103

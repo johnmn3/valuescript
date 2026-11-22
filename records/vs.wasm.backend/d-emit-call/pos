@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 325 2 4 3 4 73
-331 2 -42 34 -42 54 vs.jit-wasm/call-core-name
-340 2 -26 9 -10 103
+331 2 4 32 4 56 vs.jit-wasm/call-core-name
+340 2 4 57 4 72
 349 2 4 3 4 73
 356 0 0 0 0 0

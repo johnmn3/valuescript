@@ -2,6 +2,9 @@
 vs-pos 1 relative
 327 2 -18 7 -18 65 or
 375 2 3 5 3 23 vs.jit-wasm/w2-str-lit?
+639 2 -18 7 -18 65 or
+690 2 -17 7 -17 25 vs.jit-wasm/w2-str-lit?
+691 2 3 5 3 23 vs.jit-wasm/w2-str-lit?
 797 0 0 0 0 0
 799 2 4 9 4 31
 810 0 0 0 0 0
@@ -17,7 +20,7 @@ vs-pos 1 relative
 997 2 15 9 15 52
 1010 0 0 0 0 0
 1012 2 17 37 17 51
-1019 2 -22 17 -22 29 vs.jit-wasm/expr-machine-type
+1019 2 -52 3 -44 14 vs.jit-wasm/expr-machine-type
 1032 2 17 5 20 21
 1034 2 18 11 18 21
 1128 2 18 7 20 20

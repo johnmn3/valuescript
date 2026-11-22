@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-ah-noreturn-callee?
 source src/vs/jit_wasm.vs
 span sha256:14503693b6968e9b27f4dd73831cb1e9d72616bf9a28f01ae5829779c24025f8 100
-order 1159
+order 1171
 module fn fn.wasm sha256:d47a9e4a6d8e2a4b8f6ee943e2c4604874484fc44c13dab599cc87c4638bd1f6 469 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -12,4 +12,4 @@ leaf fn 4 "throw-error"
 leaf fn 5 "values-equal"
 inline vs.jit-wasm/uni-callee-name
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

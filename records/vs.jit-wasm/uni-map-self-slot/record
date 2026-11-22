@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/uni-map-self-slot
 source src/vs/jit_wasm.vs
 span sha256:cf605947b3662a8b35e592072afc6d90af98b317225dfca12fa8a3db293bb92b 124
-order 1062
+order 1074
 module fn fn.wasm sha256:d50f146680bfc55b95cb52e9f5f79fae246a9c1ba863447dbdf165058c3acfd8 1623 kind=1
 leaf fn 0 "vs.jit-wasm/w9e-wu-map"
 leaf fn 1 "values-equal"
@@ -13,4 +13,4 @@ leaf fn 5 "vs.jit-wasm/emit-gap"
 leaf fn 6 "nth"
 inline vs.jit-wasm/-vnth
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

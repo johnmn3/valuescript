@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-heapclass-test-fusible?
 source src/vs/jit_wasm.vs
 span sha256:852634c388fac74ed44e4965bf97984e5604b09a0708f153ba069f3a689163b9 393
-order 624
+order 636
 module fn fn.wasm sha256:0af61ae67a9c87d1ca9aa4093dc8a9369449a264c6f7915170fbb61267f91214 2303 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "args"
@@ -22,4 +22,4 @@ inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/str-idem-arg?
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
+minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -2,10 +2,10 @@ vs-record 1
 name vs.reader/instant-digits?
 source src/vs/reader.vs
 span sha256:ab86e175f5354f35cb5a2448b10f54dd41f707bd77c908534a8b1ee2c0a7f349 81
-order 93
+order 94
 module fn fn.wasm sha256:f6110674124cbf343009c537db600d97bdc25ccce64d9bdd92134e6c1a97c99b 378 kind=1
 leaf fn 0 "substring"
 leaf fn 1 "vs.reader/vs-all-digits?"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

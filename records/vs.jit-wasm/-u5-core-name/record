@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-u5-core-name
 source src/vs/jit_wasm.vs
 span sha256:62c12742be5ef9ce2d375b2cfdf1fb6fd031a7af857b40e1235227c64f3a0a12 116
-order 1028
+order 1040
 module fn fn.wasm sha256:81e5c1d3076d41ba0e485b434159c5025ac20423ed5d8218172bfd1ccbee47d4 651 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -12,4 +12,4 @@ leaf fn 4 "values-equal"
 leaf fn 5 "vs.jit-wasm/core-name?"
 inline vs.jit-wasm/-wsrn
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

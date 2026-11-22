@@ -57,6 +57,8 @@ vs-pos 1 relative
 3167 2 20 19 20 29
 3201 2 20 15 24 94
 3203 2 21 17 21 103 vs.wasm.backend/gap!
+3457 2 -91 42 -91 51
+3571 2 21 17 21 103 vs.wasm.backend/gap!
 3728 2 20 15 24 94
 3729 2 22 41 22 118
 3731 2 22 61 22 117
@@ -93,9 +95,12 @@ vs-pos 1 relative
 4363 2 26 62 26 113 vs.wasm.backend/d-host-operand
 4382 2 26 48 26 119
 4391 2 26 22 26 120 vs.wasm.backend/call-fi
+4393 2 -101 99 -101 121 vs.wasm.backend/d-hold-form
+4404 2 26 22 26 120 vs.wasm.backend/call-fi
 4413 2 26 13 26 131
 4432 2 16 11 33 126 cond
-4433 2 28 24 28 46 vs.jit-wasm/interop-argc
+4433 2 -96 70 -96 92
+4544 2 28 24 28 46 vs.jit-wasm/interop-argc
 4700 2 28 13 33 125
 4702 2 29 19 29 29
 4736 2 29 15 33 124
@@ -112,7 +117,7 @@ vs-pos 1 relative
 4962 2 31 102 31 116
 4969 2 31 38 31 117 cond
 4971 2 31 26 33 112 vs.wasm.backend/call-fi
-4973 2 32 76 32 103 vs.jit-wasm/ir-interop-target
+4973 2 -91 37 -91 88 and
 4987 2 32 57 32 108 vs.wasm.backend/d-host-operand
 5006 2 32 43 32 114
 5015 2 33 33 33 110
@@ -128,23 +133,17 @@ vs-pos 1 relative
 5095 0 0 0 0 0
 == clo-cf9718647b2e6ff6
 vs-pos 1 relative
-341 2 11 9 11 51 and
-376 2 10 18 10 47
-388 2 11 9 11 51 and
-401 2 12 9 12 48 and
-406 2 15 20 15 37
-413 2 17 24 17 96 vs.wasm.backend/gap!
-425 2 17 13 17 23
-426 2 11 9 11 51 and
-447 2 16 11 33 126 cond
-451 2 11 9 11 51 and
-503 2 10 18 10 47
-515 2 11 9 11 51 and
-528 2 12 9 12 48 and
-533 2 15 20 15 37
-540 2 17 24 17 96 vs.wasm.backend/gap!
-552 2 17 13 17 23
-553 2 11 9 11 51 and
-574 2 16 11 33 126 cond
-578 2 11 9 11 51 and
-656 0 0 0 0 0
+341 2 31 55 31 69 vs.jit-wasm/interop-arg
+401 2 11 22 11 47
+406 2 31 55 31 69 vs.jit-wasm/interop-arg
+528 2 11 22 11 47
+533 2 31 55 31 69 vs.jit-wasm/interop-arg
+582 2 7 14 7 30
+622 2 10 22 10 44
+627 2 7 14 7 30
+651 2 31 55 31 69 vs.jit-wasm/interop-arg
+656 2 33 33 33 110 vs.wasm.backend/d-host-operand
+658 2 17 24 17 96 vs.wasm.backend/gap!
+664 2 12 9 12 48 and
+668 2 17 24 17 96 vs.wasm.backend/gap!
+675 0 0 0 0 0

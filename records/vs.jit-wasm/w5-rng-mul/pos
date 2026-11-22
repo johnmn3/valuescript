@@ -1,9 +1,30 @@
 == fn
 vs-pos 1 relative
 353 2 2 12 2 41 vs.jit-wasm/w5-rng-within?
+579 2 -65 55 -65 70 vs.jit-wasm/w5-op
+743 2 2 12 2 41 vs.jit-wasm/w5-rng-within?
 744 2 2 7 2 72 and
+756 2 -66 77 -66 92 vs.jit-wasm/w5-op
+827 2 2 7 2 72 and
 830 2 2 42 2 71 vs.jit-wasm/w5-rng-within?
+897 2 -66 18 -66 55
+907 2 2 42 2 71 vs.jit-wasm/w5-rng-within?
+938 2 -65 18 -65 33 vs.jit-wasm/w5-op
+943 2 2 42 2 71 vs.jit-wasm/w5-rng-within?
+974 2 -64 5 -64 13
+1002 2 -63 11 -63 67
+1008 2 -63 48 -63 66 vs.jit-wasm/w5-mul-window
+1034 2 -64 5 -64 13
+1056 2 -68 3 -63 68 cond
+1060 2 -64 5 -64 13
+1220 2 2 42 2 71 vs.jit-wasm/w5-rng-within?
 1221 2 2 7 2 72 and
+1225 2 -64 14 -64 50
+1228 2 2 7 2 72 and
+1251 2 -63 28 -63 47
+1276 2 -63 32 -63 40
+1301 2 -63 28 -63 47
+1302 2 2 7 2 72 and
 1305 2 0 7 0 29 or
 1307 2 3 17 3 26
 1320 2 3 14 3 37

@@ -3,11 +3,12 @@ vs-pos 1 relative
 341 2 4 3 5 25
 343 2 4 70 4 90 vs.jit-wasm/call-arg
 400 2 4 51 4 95 vs.wasm.backend/d-host-operand
-419 2 -62 62 -62 83
+419 2 4 37 4 96
 426 2 4 22 4 134 vs.wasm.backend/dcall-form
 428 2 -4 5 -1 95
 440 2 4 22 4 134 vs.wasm.backend/dcall-form
 442 2 4 120 4 133
 449 2 4 22 4 134 vs.wasm.backend/dcall-form
+451 2 -5 3 -1 96
 484 2 4 3 5 25
 495 0 0 0 0 0

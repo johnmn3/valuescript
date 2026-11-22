@@ -2,6 +2,8 @@
 vs-pos 1 relative
 325 2 2 3 2 54
 327 2 2 37 2 53 vs.jit-wasm/w6k-scratch
+359 2 -153 7 -153 24
+364 2 2 37 2 53 vs.jit-wasm/w6k-scratch
 370 2 2 3 2 54
 424 0 0 0 0 0
 425 2 3 3 3 45

@@ -3,19 +3,17 @@ vs-pos 1 relative
 348 2 5 11 5 21 vs.wasm.backend/w6k-s
 395 2 5 3 9 96
 397 2 6 5 9 95
-402 2 -52 84 -52 100
+402 2 6 28 6 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
+407 2 -44 47 -44 90 or
+454 2 6 28 6 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
 478 2 7 11 9 94
 495 2 7 42 7 70
 509 2 7 11 9 94
 513 2 8 17 9 93
 530 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
-626 2 -52 62 -52 83
-899 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
 1034 2 8 17 9 93
 1038 2 9 23 9 92
 1055 2 9 54 9 86 vs.wasm.backend/d-w6k-emit-lo-eq
-1288 2 -48 11 -48 69 or
-1292 2 9 54 9 86 vs.wasm.backend/d-w6k-emit-lo-eq
 1542 2 9 23 9 92
 1555 2 8 17 9 93
 1562 2 7 11 9 94

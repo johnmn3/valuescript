@@ -2,11 +2,11 @@ vs-record 1
 name vs.jit-wasm/-body-has-predcall-slab
 source src/vs/jit_wasm.vs
 span sha256:762b37358ee92c3b50758f5df79fdb87692a8b252ad4095d052b09a0515b1df8 54
-order 1134
+order 1146
 module fn fn.wasm sha256:e90899fc7c781b0482041b8cc7a5c485183fe22b4a181902bf2324643862d6f9 394 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w9-walk"
 inline vs.jit-wasm/w9-body
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -1,0 +1,15 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-aidx
+source src/vs/jit_wasm.vs
+span sha256:ebf959dcc3dd5d7d33d30180a5690e7b75735134e4c3978459f448198444a41f 389
+order 511
+module fn fn.wasm sha256:be287ac793903590eb83359502eb0eb1d8f9632be39af12217bd7a5b7ab679e7 668 kind=1
+leaf fn 0 "vs.jit.wasm-builder/local-get"
+leaf fn 1 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 2 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 3 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 5 "vs.jit.wasm-builder/i32-load"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-end"
+layout none
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

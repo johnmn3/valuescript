@@ -2168,7 +2168,8 @@
 ;; is a hold scalar) · VS_F3c (a store's computed value through the i64 scratch) · VS_F3d (num-min / num-max, ops 65 / 66) ·
 ;; VS_F3e (the rung body's own slot typing: the boxed body's demotions stay the boxed body's) · VS_F3f (THE LONG BINDING EDGE:
 ;; num-long over a boxed operand; nil? / reduced? of a rung value) · VS_F3h (THE LENGTH READ, op 67, and THE SERVED SHAPE) ·
-;; VS_F3r (THE RANGE PROOF) · VS_F3i (THE BIT DOOR: a bit op over an operand the rung does not class). VS_RUNG=why prints, on stdout at compile (w5-why-line), a `RUNG-OFF <frame> <reason>` line for each frame that
+;; VS_F3r (THE RANGE PROOF) · VS_F3i (THE BIT DOOR: a bit op over an operand the rung does not class) · VS_F3j (THE ARRAY READ / WRITE
+;; INLINE: aget / aset over a builder at the call site). VS_RUNG=why prints, on stdout at compile (w5-why-line), a `RUNG-OFF <frame> <reason>` line for each frame that
 ;; falls off unboxed code and a `SCOPE-OPEN <frame> loop first-impure=<what>` line for each rung loop that still opens a scope
 ;; an iteration. Read once a thread (the bits of one int, memoized as gap-why? memoizes VS_UNI_FRAME): every thread reads the
 ;; same environment, so the per-thread copies agree (rule 11)
@@ -2179,7 +2180,7 @@
 (defn w5-f3-read-mask []
   (+ (w5-f3-on-bit "VS_F3a" 1) (w5-f3-on-bit "VS_F3b" 2) (w5-f3-on-bit "VS_F3c" 4) (w5-f3-on-bit "VS_F3d" 8)
      (w5-f3-on-bit "VS_F3e" 16) (w5-f3-on-bit "VS_F3f" 32) (w5-f3-on-bit "VS_F3h" 64) (w5-f3-on-bit "VS_F3r" 128)
-     (if (= (System/getenv "VS_RUNG") "why") 256 0) (w5-f3-on-bit "VS_F3i" 512)))
+     (if (= (System/getenv "VS_RUNG") "why") 256 0) (w5-f3-on-bit "VS_F3i" 512) (w5-f3-on-bit "VS_F3j" 1024)))
 (defn w5-f3-mask []
   (let [m (deref w5-f3-mask-memo)]
     (if (< m 0) (let [v (w5-f3-read-mask)] (reset! w5-f3-mask-memo v) v) m)))
@@ -5825,6 +5826,167 @@
     (vs.jit.wasm-builder/wasm-buffer-end mb)
     (w6-mt-host)))
 
+;; ── THE ARRAY READ / WRITE INLINE (E15a, VS_F3j; vs.wasm.backend's d-emit-aget / d-emit-aset are the DSL twins, form for form) ──────
+;; MEASURED before (CP16, the shipped pair 3535c2e5): an `aget` cost ~0.2-0.56 µs, nearly all of it the crossing from compiled code into
+;; the row (vs.core prog--aget--2 -> rt-aget1 -> program-runtime aget1); an `aset` is five row calls (rt-acc? · rt-store! · rt-idx ·
+;; prog-h-aset-coerce's rt-arr-kind · rt-acc-set). A program's array is a builder (program-runtime THE BUILDER: type word 'ACCB'
+;; 1111704385 @+0, element kind @+12, data @+24, length @+28; the data's slots @+24, one value each — eve_core.vs ec_accp / ec_aget read
+;; it the same way). So, at the call site, with a the array a local holding a boxed value (its read one local.get, re-read where needed —
+;; a read with no effect, so an operand evaluated ahead of it is an order no program observes, as F3c's store spill):
+;;   (aget a i) — i evaluated once: a rung long raw into the i64 scratch s0, any other boxed into the derived i32 scratch t. A builder whose
+;;   length bounds i (a Long in i32, w5-emit-guard-test-one) answers its slot in place (a nil slot nil, as $aget1 and prog-h-aget-nil
+;;   answer it); anything else is the row by name over a and the boxed index — a map, a form, an eventually-linear array, an index out of
+;;   bounds (its ArrayIndexOutOfBoundsException), a Double index (RT.intCast), nil.
+;;   (aset a i v) — i a rung long local or literal, a bit op over two of them, or a local holding a boxed value (w5-aset-ix-pure?); v evaluated once into t.
+;;   A builder of no primitive kind (prog-h-aset-coerce casts kinds 1-8 only) whose length bounds i is the row's own two calls by name,
+;;   vs.core/rt-store! then vs.core/rt-acc-set, the index passed as it is (a raw one below 65536, $uzp's raw scalar): THE STORE RULE
+;;   (pstore: tally_store / tally_release / tally_drop_ruled) is rt-acc-set's and runs exactly as the row runs it. Anything else the row.
+;; Inline only where the call holds no argument (w5-ah-locals empty: the inline path drops no hold the call would take) and the frame
+;; has the numbox scratch; otherwise the call as before.
+(declare w5-ah-locals)
+(defn w5-f3j? [] (w5-f3-bit? 1024))
+(defn w5-aget-name? [nm] (or (= nm "aget") (= nm "clojure.core/aget") (= nm "vs.core/aget")))
+(defn w5-aset-name? [nm] (or (= nm "aset") (= nm "clojure.core/aset") (= nm "vs.core/aset")))
+;; a local holding a boxed value (its env type w6-mt-host): its read is one local.get
+(defn w5-arr-local? [mb node env]
+  (if (= (ir-type-key node) 0x4e4c4f43)
+    (if (< (local-fnidx mb node) 0)
+      (let [slot (ir-local-slot node)] (if (< slot 0) false (= (w5-env-get env slot) (w6-mt-host))))
+      false)
+    false))
+;; an aset index whose evaluation has no effect, throws nothing and takes no scratch — so it may run after the value, and again where
+;; it is needed: a rung long local or literal, or a bit op (22-28, THE BIT OPS IN THE RUNG: one i64 instruction, no door) over two
+(defn w5-aset-ix-pure? [node env]
+  (if (w5-rung-simple? node env)
+    true
+    (let [op (w5-rung-op node)]
+      (and (>= op 22) (<= op 28) (= (ir-call-argc node) 2) (= (w5-rung-mt node env) 0xF2)
+           (w5-rung-simple? (call-arg node 0) env) (w5-rung-simple? (call-arg node 1) env)))))
+(defn w5-aget? [mb node env]
+  (if (< (numbox-scratch mb) 0)
+    false
+    (and (w5-f3j?) (= (ir-call-argc node) 2) (w5-aget-name? (uni-callee-name node)) (>= (-wcoff node) 0)
+         (w5-arr-local? mb (call-arg node 0) env) (= (-vcount (w5-ah-locals mb node env)) 0))))
+(defn w5-aset? [mb node env]
+  (if (< (numbox-scratch mb) 0)
+    false
+    (and (w5-f3j?) (= (ir-call-argc node) 3) (w5-aset-name? (uni-callee-name node)) (>= (-wcoff node) 0)
+         (>= (wasm-intern-str "vs.core/rt-store!") 0) (>= (wasm-intern-str "vs.core/rt-acc-set") 0)
+         (w5-arr-local? mb (call-arg node 0) env)
+         (or (w5-aset-ix-pure? (call-arg node 1) env) (w5-arr-local? mb (call-arg node 1) env))
+         (= (-vcount (w5-ah-locals mb node env)) 0))))
+;; is local lw a builder: inside the slab, its type word 'ACCB' (eve_core.vs ec_accp) — an i32 0 / 1
+(defn w5-emit-acc-test [mb lw]
+  (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-lt-u mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/local-get mb lw)
+  (vs.jit.wasm-builder/memory-size mb) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-mul mb)
+  (vs.jit.wasm-builder/i32-lt-u mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 0)
+  (vs.jit.wasm-builder/i32-const-int mb 1111704385) (vs.jit.wasm-builder/i32-eq mb)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-end mb)
+  (vs.jit.wasm-builder/wasm-buffer-end mb))
+;; local p's Long as an i32 (p passed $i32p): a raw scalar as it is, an INT32 box's payload
+(defn w5-emit-aidx [mb p]
+  (vs.jit.wasm-builder/local-get mb p) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-lt-u mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/local-get mb p)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/local-get mb p) (vs.jit.wasm-builder/i32-load mb 2 16)
+  (vs.jit.wasm-builder/wasm-buffer-end mb))
+;; local p holds a Long in i32 below the length of the builder in local lw — an i32 0 / 1
+(defn w5-emit-aidx-ok [mb p lw]
+  (w5-emit-guard-test-one mb p)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (w5-emit-aidx mb p)
+  (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 28)
+  (vs.jit.wasm-builder/i32-lt-u mb)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-end mb))
+(defn w5-emit-aget [mb node env]
+  (let [ix (call-arg node 1) t (w5-mmap-scratch mb) s0 (w5-rung-s mb 0) lw (local-windex mb (call-arg node 0))
+        rung-ix (= (w5-rung-mt ix env) 0xF2)]
+    ;; the index, once
+    (if rung-ix
+      (do (w5-emit-rung mb ix env 0xF2) (vs.jit.wasm-builder/local-set mb s0))
+      (do (w5-emit-as-boxed mb ix env (w6-mt-host)) (vs.jit.wasm-builder/local-set mb t)))
+    ;; a builder whose length bounds it
+    (w5-emit-acc-test mb lw)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (if rung-ix
+      (do (vs.jit.wasm-builder/local-get mb s0)
+          (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 28) (w5-op mb 0xad)
+          (w5-op mb 0x54))
+      (w5-emit-aidx-ok mb t lw))
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    ;; its slot, in place
+    (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 24)
+    (if rung-ix (do (vs.jit.wasm-builder/local-get mb s0) (w5-op mb 0xa7)) (w5-emit-aidx mb t))
+    (vs.jit.wasm-builder/i32-const mb 2) (vs.jit.wasm-builder/i32-shl mb) (vs.jit.wasm-builder/i32-add mb)
+    (vs.jit.wasm-builder/i32-load mb 2 24)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    ;; the row by name
+    (vs.jit.wasm-builder/local-get mb lw)
+    (if rung-ix (w5-emit-box-local mb s0 0xF2) (vs.jit.wasm-builder/local-get mb t))
+    (w5-emit-dcall mb (-wcoff node) (wu-fi-d2))
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (w6-mt-host)))
+(defn w5-emit-aset [mb node env]
+  (let [ix (call-arg node 1) t (w5-mmap-scratch mb) lw (local-windex mb (call-arg node 0))
+        rung-ix (w5-aset-ix-pure? ix env) li (if rung-ix -1 (local-windex mb ix))]
+    ;; the value, once
+    (w5-emit-as-boxed mb (call-arg node 2) env (w6-mt-host))
+    (vs.jit.wasm-builder/local-set mb t)
+    ;; a builder of no primitive kind whose length bounds the index
+    (w5-emit-acc-test mb lw)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 12)
+    (vs.jit.wasm-builder/i32-const mb 1) (vs.jit.wasm-builder/i32-sub mb)
+    (vs.jit.wasm-builder/i32-const mb 8) (vs.jit.wasm-builder/i32-ge-u mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (if rung-ix
+      (do (w5-emit-rung mb ix env 0xF2)
+          (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 28) (w5-op mb 0xad)
+          (w5-op mb 0x54)
+          (vs.jit.wasm-builder/if-result-i32 mb)
+          (w5-emit-rung mb ix env 0xF2) (w5-op mb 0xa7)
+          (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-lt-u mb)
+          (vs.jit.wasm-builder/wasm-buffer-else mb)
+          (vs.jit.wasm-builder/i32-const mb 0)
+          (vs.jit.wasm-builder/wasm-buffer-end mb))
+      (w5-emit-aidx-ok mb li lw))
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    ;; the row's own two calls: the store counted, then the slot written under THE STORE RULE
+    (w5-emit-dcall mb (wasm-intern-str "vs.core/rt-store!") (wu-fi-d0))
+    (vs.jit.wasm-builder/wasm-buffer-drop mb)
+    (vs.jit.wasm-builder/local-get mb lw)
+    (if rung-ix (do (w5-emit-rung mb ix env 0xF2) (w5-op mb 0xa7)) (vs.jit.wasm-builder/local-get mb li))
+    (vs.jit.wasm-builder/local-get mb t)
+    (w5-emit-dcall mb (wasm-intern-str "vs.core/rt-acc-set") (wu-fi-d3))
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    ;; the row by name
+    (vs.jit.wasm-builder/local-get mb lw)
+    (w5-emit-as-boxed mb ix env (w6-mt-host))
+    (vs.jit.wasm-builder/local-get mb t)
+    (w5-emit-dcall mb (-wcoff node) (wu-fi-d3))
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (w6-mt-host)))
+
 ;; THE FIELD READ IN THE RUNG (L20 C4/C6: integers boxed only where they leave the rung): in a rung frame, a field read whose every
 ;; layout holds the field as an int32 (code 1) is a rung producer of class long, so `(+ (.-x p) off)` and a method's
 ;; `(let [base (rt-field this …)] (+ base off))` add in i64 and box once, at the rung's exit. The read: the struct and layout test of
@@ -6403,6 +6565,8 @@
                              (w5-mmap-store? node env) (w5-emit-mmap-store mb node env)   ;; L20 C5: a store arm inline (THE MEMORY ARMS INLINE)
                              (w5-mmap-load? mb node env) (w5-emit-mmap-load mb node env)   ;; L20 C5: a load arm in a boxed frame
                              (w5-field? mb node env) (w5-emit-field mb node env)   ;; L20 C4: a field read inline (THE FIELD READ INLINE)
+                             (w5-aget? mb node env) (w5-emit-aget mb node env)   ;; E15a: an array read inline (THE ARRAY READ / WRITE INLINE)
+                             (w5-aset? mb node env) (w5-emit-aset mb node env)   ;; E15a: an array write inline, the store rule rt-acc-set's
                              (w5-rung-boxed? node env) (w5-emit-rung-boxed mb node env)   ;; K8: a rung op where an offset is wanted — raw, its answer boxed once
                              :else (w5-emit-call-ah mb node env))   ;; the call (a self-call, b2: direct self-recursion → call 0, or a named call), its in-flight arguments held across it
       (= tn 0x4e494620)      (w5-emit-if-value mb node env)

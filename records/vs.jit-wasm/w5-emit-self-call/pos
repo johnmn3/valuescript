@@ -5,6 +5,8 @@ vs-pos 1 relative
 576 2 3 14 3 33
 587 2 2 3 29 14
 589 2 4 14 4 33 vs.jit-wasm/ir-call-argc
+688 2 -179 75 -179 86 vs.jit-wasm/-vnth
+740 2 4 14 4 33 vs.jit-wasm/ir-call-argc
 759 2 2 3 29 14
 761 2 5 14 5 33
 770 2 2 3 29 14
@@ -19,6 +21,8 @@ vs-pos 1 relative
 924 2 14 13 14 63 vs.jit-wasm/w5-emit-as
 926 2 14 50 14 62
 933 2 14 13 14 63 vs.jit-wasm/w5-emit-as
+979 2 -179 35 -179 88 or
+984 2 14 13 14 63 vs.jit-wasm/w5-emit-as
 1170 2 13 11 15 29 when
 1171 2 15 20 15 27
 1183 2 13 11 15 29 when
@@ -46,6 +50,8 @@ vs-pos 1 relative
 1516 2 26 13 26 69 vs.jit-wasm/w5-emit-as
 1518 2 26 50 26 68
 1576 2 26 13 26 69 vs.jit-wasm/w5-emit-as
+1704 2 -179 60 -179 87 vs.jit-wasm/w5-rung-type?
+1717 2 26 13 26 69 vs.jit-wasm/w5-emit-as
 1813 2 25 11 27 29 when
 1814 2 27 20 27 27
 1826 2 25 11 27 29 when

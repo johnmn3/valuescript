@@ -1160,6 +1160,79 @@
                                          (d-field-slow cx node env t)))
              host-type)))
 
+(declare d-guard-test-one)
+(defn d-acc-test
+  "w5-emit-acc-test: is local lw (its DSL name) a builder — inside the slab, its type word 'ACCB' (eve_core.vs ec_accp)"
+  [lw]
+  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u lw (int-form 65536)) 0
+                (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u lw (slab-end))
+                              (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load lw) 1111704385)
+                              0)))
+
+(defn d-aidx
+  "w5-emit-aidx: local p's (its DSL name) Long as an i32 (p passed $i32p) — a raw scalar as it is, an INT32 box's payload"
+  [lp]
+  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u lp (int-form 65536)) lp (cu/dsl-list4 'wasm/i32-load lp :offset 16)))
+
+(defn d-aidx-ok
+  "w5-emit-aidx-ok: local p (index p) holds a Long in i32 below the length of the builder in local lw"
+  [p lw]
+  (cu/dsl-list6 'wasm/if :- :i32 (d-guard-test-one p)
+                (cu/dsl-list3 'wasm/<u (d-aidx (lsym p)) (cu/dsl-list4 'wasm/i32-load lw :offset 28))
+                0))
+
+(defn d-emit-aget
+  "w5-emit-aget: an array read inline (jit_wasm.vs THE ARRAY READ / WRITE INLINE) -> [form host-type]: the index once (a rung long into
+   s0, else boxed into t), then a builder whose length bounds it answers its slot in place, anything else the row by name"
+  [cx node env]
+  (let [mb (cx-mb cx) ix (jw/call-arg node 1) ti (jw/w5-mmap-scratch mb) t (lsym ti) s0 (rung-s cx 0)
+        lw (lsym (jw/local-windex mb (jw/call-arg node 0))) rung-ix (= (jw/w5-rung-mt ix env) 0xF2)
+        set-ix (if rung-ix
+                 (cu/dsl-list3 'wasm/set! s0 (d-emit-rung cx ix env 0xF2))
+                 (cu/dsl-list3 'wasm/set! t (cu/pair-form (d-emit-as-boxed cx ix env host-type))))
+        ok (if rung-ix
+             (cu/dsl-list3 'wasm/<u s0 (cu/dsl-list2 'wasm/i64-extend-i32-u (cu/dsl-list4 'wasm/i32-load lw :offset 28)))
+             (d-aidx-ok ti lw))
+        j (if rung-ix (cu/dsl-list2 'wasm/i32-wrap-i64 s0) (d-aidx t))]
+    (cu/pair (cu/dsl-list3 'wasm/do set-ix
+                           (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lw) ok 0)
+                                         (cu/dsl-list4 'wasm/i32-load
+                                                       (cu/dsl-list3 'wasm/+ (cu/dsl-list4 'wasm/i32-load lw :offset 24)
+                                                                     (cu/dsl-list3 'wasm/shl j 2))
+                                                       :offset 24)
+                                         (dcall-form cx (cu/dsl-list2 lw (if rung-ix (d-box-local cx s0 0xF2) t))
+                                                     (jw/-wcoff node) (jw/wu-fi-d2))))
+             host-type)))
+
+(defn d-emit-aset
+  "w5-emit-aset: an array write inline (jit_wasm.vs THE ARRAY READ / WRITE INLINE) -> [form host-type]: the value once into t, then a
+   builder of no primitive kind whose length bounds the index is the row's own two calls by name (vs.core/rt-store!, then
+   vs.core/rt-acc-set: THE STORE RULE is rt-acc-set's), anything else the row by name"
+  [cx node env]
+  (let [mb (cx-mb cx) ix (jw/call-arg node 1) t (lsym (jw/w5-mmap-scratch mb))
+        lw (lsym (jw/local-windex mb (jw/call-arg node 0))) rung-ix (jw/w5-aset-ix-pure? ix env)
+        li (if rung-ix -1 (jw/local-windex mb ix))
+        set-v (cu/dsl-list3 'wasm/set! t (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node 2) env host-type)))
+        ok (if rung-ix
+             (cu/dsl-list6 'wasm/if :- :i32
+                           (cu/dsl-list3 'wasm/<u (d-emit-rung cx ix env 0xF2)
+                                         (cu/dsl-list2 'wasm/i64-extend-i32-u (cu/dsl-list4 'wasm/i32-load lw :offset 28)))
+                           (cu/dsl-list3 'wasm/<u (cu/dsl-list2 'wasm/i32-wrap-i64 (d-emit-rung cx ix env 0xF2)) (int-form 65536))
+                           0)
+             (d-aidx-ok li lw))
+        fast? (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lw)
+                            (cu/dsl-list6 'wasm/if :- :i32
+                                          (cu/dsl-list3 'wasm/>=u (cu/dsl-list3 'wasm/- (cu/dsl-list4 'wasm/i32-load lw :offset 12) 1) 8)
+                                          ok 0)
+                            0)
+        fast (cu/dsl-list3 'wasm/do
+                           (cu/dsl-list2 'wasm/drop (dcall-form cx (cu/dsl-list0) (jw/wasm-intern-str "vs.core/rt-store!") (jw/wu-fi-d0)))
+                           (dcall-form cx (cu/dsl-list3 lw (if rung-ix (cu/dsl-list2 'wasm/i32-wrap-i64 (d-emit-rung cx ix env 0xF2)) (lsym li)) t)
+                                       (jw/wasm-intern-str "vs.core/rt-acc-set") (jw/wu-fi-d3)))
+        slow (dcall-form cx (cu/dsl-list3 lw (cu/pair-form (d-emit-as-boxed cx ix env host-type)) t) (jw/-wcoff node) (jw/wu-fi-d3))]
+    (cu/pair (cu/dsl-list3 'wasm/do set-v (cu/dsl-list6 'wasm/if :- :i32 fast? fast slow))
+             host-type)))
+
 (defn d-mmap-op-i32
   "w5-emit-mmap-op-i32: a memory load arm's i32 over the i32 address form a (40 load-i32 41 i32 42 u8 43 u16)"
   [op a]
@@ -2115,6 +2188,8 @@
                           (jw/w5-mmap-store? node env) (d-mmap-store cx node env)
                           (jw/w5-mmap-load? (cx-mb cx) node env) (d-mmap-load cx node env)
                           (jw/w5-field? (cx-mb cx) node env) (d-emit-field cx node env)
+                          (jw/w5-aget? (cx-mb cx) node env) (d-emit-aget cx node env)   ;; E15a: THE ARRAY READ / WRITE INLINE
+                          (jw/w5-aset? (cx-mb cx) node env) (d-emit-aset cx node env)
                           (jw/w5-rung-boxed? node env) (d-rung-boxed cx node env)   ;; K8: a rung op where an offset is wanted
                           :else (d-emit-call-ah cx node env))
       (= tn 0x4e494620) (d-emit-if-value cx node env)

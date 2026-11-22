@@ -55,7 +55,7 @@ vs-pos 1 relative
 2489 2 18 22 19 47 vs.wasm.backend/dcall-form
 2491 2 19 31 19 46
 2498 2 18 22 19 47 vs.wasm.backend/dcall-form
-2533 2 -13 9 -13 20
+2533 2 18 13 19 58
 2552 2 16 11 19 59
 2553 2 14 7 20 86
 2554 2 20 9 20 85 vs.wasm.backend/gap!

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-cx-keep
 source src/vs/jit_wasm.vs
 span sha256:7ccddd0ae3dfaf534436ce2d861421e3c4a62dbcc1ca6a52f407054c1690d95c 285
-order 678
+order 690
 module fn fn.wasm sha256:a451f58555cd0a94b2066eb300dc2da8a9ecc26c3ab5ecbbff587cba81938730 728 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-const"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-drop"
 inline vs.jit-wasm/w5-sc-fi-keepset
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

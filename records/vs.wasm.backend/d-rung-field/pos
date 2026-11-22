@@ -65,7 +65,3 @@ vs-pos 1 relative
 2521 2 15 19 24 67
 2528 2 13 5 24 68
 2535 0 0 0 0 0
-== clo-c6bb9a206b7f6ae4
-vs-pos 1 relative
-343 2 10 64 10 84 vs.jit-wasm/call-arg
-358 0 0 0 0 0
