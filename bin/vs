@@ -16,10 +16,10 @@ if [ "${1:-}" = mesh ]; then . "$d/../scripts/mesh-fast" && _mesh_fast "$d/.." "
 # fast path — a standing entry for this tree and program runs on the embedder with no compile, transform or Python. Any
 # other spelling (flags before the file, `--workers 1`, VS_WORKERS=1) is the leg's to decide. VS_MESH_FALLBACK reaches the
 # leg on a miss, so a program the mesh cannot take still runs, on one thread.
-if [ "${VS_WORKERS:-}" != 1 ]; then
+if [ "${VS_WORKERS:-}" != 1 ] && [ "${VS_INLINING:-}" != 1 ] && [ -z "${WASMTIME_BIN:-}" ]; then
   case "${1:-}" in
-    run) case "${2:-}" in -*|'') ;; *) export VS_MESH_FALLBACK=1; . "$d/../scripts/mesh-fast" && _mesh_fast "$d/.." "$d/../scripts/vs-wasm-leg" "$2" -- "${@:3}"; unset VS_MESH_FALLBACK ;; esac ;;
-    *.vs) export VS_MESH_FALLBACK=1; . "$d/../scripts/mesh-fast" && _mesh_fast "$d/.." "$d/../scripts/vs-wasm-leg" "$1" -- "${@:2}"; unset VS_MESH_FALLBACK ;;
+    run) case "${2:-}" in -*|'') ;; *) export VS_MESH_FALLBACK=1 VS_MESH_PREOPEN="$PWD"; . "$d/../scripts/mesh-fast" && _mesh_fast "$d/.." "$d/../scripts/vs-wasm-leg" "$2" -- "${@:3}"; unset VS_MESH_FALLBACK VS_MESH_PREOPEN ;; esac ;;
+    *.vs) export VS_MESH_FALLBACK=1 VS_MESH_PREOPEN="$PWD"; . "$d/../scripts/mesh-fast" && _mesh_fast "$d/.." "$d/../scripts/vs-wasm-leg" "$1" -- "${@:2}"; unset VS_MESH_FALLBACK VS_MESH_PREOPEN ;;
   esac
 fi
 exec bash "$d/../scripts/vs-wasm-leg" --cli "$@"
