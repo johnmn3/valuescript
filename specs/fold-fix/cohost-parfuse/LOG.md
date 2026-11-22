@@ -1322,3 +1322,22 @@ launcher and pair (git worktree, /home/user/w/bis/one.sh); fold-ms from the prog
 - What stands: the generic path is ~150× the row fold (33–37 ms / 19–21 ms on the same program and box) — TATWD's gap.
 - One HEAD 1-worker run in the interleaved A/B printed no fold-ms (its output was discarded by the A/B script);
   6 repeats clean; a 30 + 30 soak is running with every failure's output kept.
+
+### Nov 22, 12:15–1:20 AM ET — the second 4-worker race (CP14, the VECTOR path): where it stands
+Tree: claude/pensive-einstein-3n121g at 03edcbac20, CP14 pair. Program specs/fold-fix/probes/vanilla_main.vs, VS_F6=0.
+- **Measured on CP14:** a 30 + 30 soak, 4 workers 4/30 wrong or thrown (page not resident; nth of an object; a main
+  trap), 1 worker 0/30. My earlier "vector path clean" (9/9, 6/6, 6/6) was too few runs for a ~10–13 % rate.
+- **Not this:** tl_hold_one_d's publish arm loses a holder's k when another thread's take-back lands between its
+  flags-CAS and its count-CAS (fixed in source, b6cea25627, STALE) — real by the code, but the same logic patched into
+  the module soaked 4/40 (10 %) against 4/30: no measured effect; not landed alone. Instrumenting main's merge (a
+  check of every partial and of the accumulator) makes the failure vanish (0/40) — the walk keeps the entries.
+- **The first drop, stamped** (diagnostic module patches, never landed: tl_forget stamps the EPOCH column with the
+  freeing thread; tl_park_stamp_d stamps the spare SIDE column with the parking thread and whether the drop came from
+  a flush round's child drop): in 3 of 3 traps the double-dropped block is a main-owned VECTOR NODE (0x7777…), parked
+  at the current or a recent epoch by a FLUSH ROUND'S CHILD DROP (main's in one, workers 1 and 2 in others; freed by
+  worker 3's flush in one), then dropped again when another flush frees a main-owned VECTOR ROOT (0x5555…) holding it.
+  One node, two parent roots, one hold: structural sharing that was not counted.
+- **Ruled out by the code:** partition-all's kind-5 window carrier (lines is held by the force closure; slot 5 is a raw
+  word the tally never walks). Next: which main vector roots share trie nodes on this path (vec_slice shares the
+  source's nodes for a range starting at 0, counted at the slice's publish walk), and whether a publish walk and a
+  concurrent flush of the other parent can leave the shared node with one hold.
