@@ -5268,13 +5268,13 @@
 ;; unsigned-bit-shift-right 411, (bit-and x 0xFFFFFFFF) 534 + 62 B — the num-* rows over boxes. eve.slab-io's address
 ;; (adapters/slab-io/vs: `(unsigned-bit-shift-right (bit-and off 0xFFFFFFFF) 29)`), the allocator's bitmaps and Murmur3 are
 ;; these ops: p4's slab read-i32 459 ns over the loop where the memory arm itself is ~2 ns
-(declare w5-emit-bit-operand)
+(declare w5-emit-rung-bit-operand)
 (defn w5-emit-rung-bit [mb node env op]
-  (w5-emit-bit-operand mb (call-arg node 0) env)
+  (w5-emit-rung-bit-operand mb (call-arg node 0) env)
   (cond
     (= op 29) (do (w5-i64-const mb -1) (w5-op mb 0x85))
-    (= op 25) (do (w5-emit-bit-operand mb (call-arg node 1) env) (w5-i64-const mb -1) (w5-op mb 0x85) (w5-op mb 0x83))
-    :else (do (w5-emit-bit-operand mb (call-arg node 1) env)
+    (= op 25) (do (w5-emit-rung-bit-operand mb (call-arg node 1) env) (w5-i64-const mb -1) (w5-op mb 0x85) (w5-op mb 0x83))
+    :else (do (w5-emit-rung-bit-operand mb (call-arg node 1) env)
               (w5-op mb (cond (= op 22) 0x83 (= op 23) 0x84 (= op 24) 0x85 (= op 26) 0x86 (= op 27) 0x87 :else 0x88)))))
 ;; THE INT CASTS IN THE RUNG (EM1 EVM-8): (long x) 32 — a long is itself · (unchecked-int x) 33 — its low 32 bits sign-extended
 ;; (i32.wrap_i64 · i64.extend_i32_s) · (unchecked-multiply-int a b) 34 — java's int multiply over the operands' CHECKED int casts
@@ -5729,7 +5729,7 @@
         (w5-emit-lng-of mb t)
         (w5-i64-const mb -1) (w5-op mb 0x85)
         (vs.jit.wasm-builder/wasm-buffer-end mb)))))
-(defn w5-emit-bit-operand [mb a env]
+(defn w5-emit-rung-bit-operand [mb a env]
   (if (= (w5-rung-mt a env) 0xF2) (w5-emit-rung mb a env 0xF2) (w5-emit-rung-bit-door mb a env)))
 
 ;; ── THE FIELD READ INLINE (L20 C4, HOT-2; vs.wasm.backend's d-emit-field is its DSL twin, form for form) ───────────────────────────

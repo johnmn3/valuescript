@@ -1470,7 +1470,7 @@
                                                 (cu/dsl-list3 (quote wasm/set!) t (dcall-form cx (cu/dsl-list1 t) noff (jw/wu-fi-d1)))
                                                 (cu/dsl-list3 'wasm/bit-xor (d-lng-of t) -1)))))))
 (defn d-bit-operand
-  "w5-emit-bit-operand: a bit op's operand — raw when the rung classes it long, else THE BIT DOOR"
+  "w5-emit-rung-bit-operand: a bit op's operand — raw when the rung classes it long, else THE BIT DOOR"
   [cx a env]
   (if (= (jw/w5-rung-mt a env) 0xF2) (d-emit-rung cx a env 0xF2) (d-rung-bit-door cx a env)))
 
