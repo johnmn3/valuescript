@@ -1,16 +1,16 @@
 {
  "kernelLeg": {
   "KERNEL_KEYSTREAM": 1,
-  "evidence": "CP14 (vs/specs/fold-fix/cohost-parfuse/cp8/land-cp14.sh, log /home/user/w/cp14b.log, 2026-11-21 8:44-9:02 PM ET): KERNEL_KEYSTREAM=1 on the kernel-rebuild invocation, a fresh KERNEL_REBUILD_DIR, window 160; kernel-rebuild 1794 function bodies, 12 windows; assembled with wat2wasm --enable-threads --enable-exceptions --enable-multi-memory; kernel.wasm 126a64acc3e17ea5 400262 B"
+  "evidence": "CP15 (vs/specs/fold-fix/cohost-parfuse/cp8/land-cp15.sh, log /home/user/w/cp15.log, 2026-11-21 11:07-11:34 PM ET): KERNEL_KEYSTREAM=1 on the kernel-rebuild invocation, a fresh KERNEL_REBUILD_DIR, window 160; kernel-rebuild 1794 function bodies, 12 windows; assembled with wat2wasm --enable-threads --enable-exceptions --enable-multi-memory; kernel.wasm ad3b0e7f423d5238 400374 B"
  },
  "templateLeg": {
   "KERNEL_KEYSTREAM": 1,
-  "evidence": "byform-link's own template over this kernel (KERNEL_KEYSTREAM=1, no cut step): kernel.wasm sha 126a64acc3e17ea5"
+  "evidence": "byform-link's own template over this kernel (KERNEL_KEYSTREAM=1, no cut step): kernel.wasm sha ad3b0e7f423d5238"
  },
  "census": {
   "ks_lowered": true,
   "mode": "K1",
-  "evidence": "wasm-objdump -x -j Export kernel.wasm: ks_lowered present (land-cp14.sh CENSUS line)"
+  "evidence": "wasm-objdump -x -j Export kernel.wasm: ks_lowered present (land-cp15.sh CENSUS line)"
  },
  "runtimeLeg": {
   "KERNEL_KEYSTREAM": 1,
@@ -19,26 +19,26 @@
  "kernel": {
   "builtFrom": {
    "method": "vs/scripts/kernel-rebuild with KERNEL_KEYSTREAM=1 in a fresh rebuild dir, window 160",
-   "sources": "CP14: tally.vs tl_flush_round's claim takes the zero first (QUEUED by one CAS of the flags word read), gates the zero it took on its park stamp, checks PUB through the AND's old word, and locates the entry's flags/count/epoch words once (abafa695b0, 099a286ca4); every other kernel source as at CP8 (f3f936c82e)"
+   "sources": "CP15: tally.vs tl_hold_one_d's publish arm re-reads the count and CASes it in a loop (the lost update: a parked zero re-held by two holders at once), setting TAKEN on a queued zero it re-holds (b6cea25627); CP14's flush-round claim (abafa695b0, 099a286ca4); every other kernel source as at CP8 (f3f936c82e). The pair also carries program_runtime.vs's WIDE TABLE (cbox_i32 -> bc_wide, 4e0a7e176a) through its K1 records"
   },
-  "bytes": 400262,
+  "bytes": 400374,
   "file": "src/vs/kernel/wasm/kernel.wasm",
-  "sha256": "126a64acc3e17ea5f9b483a980263c74ea36c21c723320bfde7654891c7a48e9",
+  "sha256": "ad3b0e7f423d52389b41c9cc8457962eff467cacc4ba12ae7decfc855d810feb",
   "replaces": {
-   "sha256": "a1dfd2dd9bd1a009 (CP8, f3f936c82e)"
+   "sha256": "126a64acc3e17ea5 (CP14)"
   },
-  "verified": "SPEED-GATE new 9d4bc660559926e8 7.47 s, previous 77077c91dd84f4df 7.54 s, ratio 0.99 PASS (the first build of the claim, which re-located every descriptor access, read 1.05 / 1.06 / 1.06 and was not landed); named tests fold_par, parallel_futures, par_dispatch_drain, reduced_tag_tally PASS; retire_class15_proof 40/41, the same assertion red on the previous pair 77077c91 (pre-existing); unresolved callees CLEAN"
+  "verified": "SPEED-GATE new 59fb28bfddf2eaf6 7.46 s, previous 9d4bc660559926e8 8.44 s, ratio 0.88 PASS; named tests fold_par, parallel_futures, par_dispatch_drain PASS; reduced_tag_tally 33/34 on landing — its churn counted the wide table's ~3,600 permanent int boxes (3,654 cold, 32 warmed); the test now warms those boxes before its baseline, bounds unchanged, PASS; retire_class15_proof 40/41, the same pre-existing assertion as CP13/CP14; unresolved callees CLEAN"
  },
  "pair": {
   "builder": {
    "file": "src/vs/kernel/wasm/valuescript.wasm",
-   "sha256": "9d4bc660559926e8"
+   "sha256": "59fb28bfddf2eaf6"
   },
   "core": {
    "file": "src/vs/kernel/wasm/valuescript-core.wasm",
-   "sha256": "a789ccf271096893"
+   "sha256": "a10d7f682f6eb4c7"
   },
-  "installedBy": "CP14 on claude/pensive-einstein-3n121g (land-cp14.sh, /home/user/w/cp14b/link/land)",
-  "note": "linked from vs/records by byform-link over kernel 126a64acc3e17ea5 (K1); land SPEED-GATE: new 9d4bc660559926e8 7.47 s, previous 77077c91dd84f4df 7.54 s, ratio 0.99 (tolerance 1.034) -> PASS. Replaces builder 77077c91dd84f4df / core f69c16de48393156 (CP13)."
+  "installedBy": "CP15 on claude/pensive-einstein-3n121g (land-cp15.sh, /home/user/w/cp15/link/land)",
+  "note": "linked from vs/records by byform-link over kernel ad3b0e7f423d5238 (K1); land SPEED-GATE: new 59fb28bfddf2eaf6 7.46 s, previous 9d4bc660559926e8 8.44 s, ratio 0.88 (tolerance 1.034) -> PASS. Replaces builder 9d4bc660559926e8 / core a789ccf271096893 (CP14)."
  }
 }
