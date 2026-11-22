@@ -1348,10 +1348,30 @@
                  (wasm/when (wasm/= (tl_count_word_n d n) (wasm/global-get TALLY_CDEAD))
                    (wasm/drop (tl_fcas_n d n nt t)))
                  (tl_cnt_a (wasm/global-get TALLY_CNT_UNHELD_OFF) 1)
-                 (wasm/return -1)))
-             ;; (a non-CDEAD nonzero c is a counted-arm take-back 0 -> 1 that landed after this call set PUB: the
-             ;; count transition out of 0 DID happen and that holder relies on the publisher walking the edges, so
-             ;; the publish stands and proceeds as published below -- it is not refused.)
+                 (wasm/return -1))
+               ;; (a non-CDEAD nonzero c is a counted-arm take-back 0 -> 1 that landed after this call set PUB: the
+               ;; count transition out of 0 DID happen and that holder relies on the publisher walking the edges, so
+               ;; the publish stands -- it is not refused.) THIS HOLDER'S k IS ADDED to the count that stands (W4,
+               ;; 2026-11-22): the publish arm returned here without it, so a block two threads held at once — a
+               ;; worker settling its result while the caller's join held the same value — kept one hold too few, was
+               ;; parked and freed while a holder still read it, and a freed parent's children were dropped a second
+               ;; time. MEASURED (vs/specs/fold-fix/cohost-parfuse LOG, 2026-11-22): vanilla_main, VS_F6=0, 4 workers
+               ;; on CP14: 4 of 30 runs wrong or thrown, the first UNHELD tick a drop of a block with PUB clear or count
+               ;; 0; 1 worker 0 of 30. The old arm's rmw-add (tl_hold_one_d_u0) never lost it; D58 MOVE 1's CAS did.
+               ;; The same loop as the counted arm: a count back at 0 meanwhile is a take-back (TAKEN while queued);
+               ;; CDEAD is a flush's claim — refused, as above.
+               (wasm/block added
+                 (wasm/loop more
+                   (wasm/br-if added (wasm/= c (wasm/global-get TALLY_CPERM)))
+                   (wasm/when (wasm/= c (wasm/global-get TALLY_CDEAD))
+                     (tl_cnt_a (wasm/global-get TALLY_CNT_UNHELD_OFF) 1)
+                     (wasm/return -1))
+                   (wasm/when (wasm/zero? c)
+                     (wasm/when (wasm/bit-and (tl_word_n d n) (wasm/global-get TALLY_F_QUEUED))
+                       (wasm/drop (tl_set_flag_n d n (wasm/global-get TALLY_F_TAKEN)))))
+                   (wasm/br-if added (wasm/= (tl_ccas_n d n c (wasm/if (wasm/= k 2) (tl_inc (tl_inc c)) (tl_inc c))) c))
+                   (wasm/set! c (tl_count_word_n d n))
+                   (wasm/br more))))
              (tl_cnt_a (wasm/global-get TALLY_CNT_PUBLISHED_OFF) 1)
              (wasm/return 1)))
          0))
