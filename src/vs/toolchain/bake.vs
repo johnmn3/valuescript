@@ -774,7 +774,7 @@
 
 (defn load-inputs
   "the pair, its manifest, the kernel and runtime modules, the leg names, the ground rows and the six WATs as wabt
-   assembled them (`wat-dir`/<name>.wasm: boot slab-io vars program-runtime interpreter closures)"
+   assembled them (`wat-dir`/<name>.wasm: boot slab-io vars program-runtime interpreter closures), then mesh"
   [wat-dir]
   (do
     (init-bytes!)
@@ -805,6 +805,12 @@
           c {:vs1 vs1 :kn kn :rt rt :manifest man :callee-at (get top "calleeNames")
              :bt bt :slab-io (wat "slab-io" "slab-io") :vars (wat "vars" "vars") :program-runtime pr
              :closures (wat "closures" "closures")
+             ;; THE MESH MODULE (docs/mesh-in-the-link.md item 2): the worker mesh's primitives, the sixth port module —
+             ;; its program/ rows bound as the other ports' are, a row program-runtime does not export (a corpus
+             ;; helper the template need not carry) and its link/ inputs bound to the link stubs (synthesize-constants),
+             ;; its globals appended past the template's, its tag the boot's. No row of the cut names it: THE LINK's
+             ;; walk drops it from every program a mesh link does not root
+             :mesh (wat "mesh" "mesh")
              :interned (:rows iv) :remap (:remap iv) :repair (:repair iv)
              ;; the pair's interned strings, as name-off, the aliases, the named trips and the data read them
              :interned-all (:rows iv)
@@ -865,7 +871,7 @@
            :name-ix name-ix
            :value-leaves values
            :value-ix (str-index (mapv second values))
-           :wat-exp (into {} (map (fn [k] [k (export-table (get c k))]) [:bt :slab-io :vars :program-runtime :closures]))
+           :wat-exp (into {} (map (fn [k] [k (export-table (get c k))]) [:bt :slab-io :vars :program-runtime :closures :mesh]))
            :sig (member-sig-leaf vs1))))
 
 (defn vs1-export "the pair's function index exported as nm, or nil" [c nm]
@@ -919,6 +925,11 @@
     (let [off (or (name-off c nm) (value-off c nm))]
       (when (nil? off) (fail (str "bake." nm " is not an interned name in this pair, nor a kernel value name")))
       [{:kind :bk :rank (count (:bk acc))} (assoc acc :bk (conj (:bk acc) [(:label m) ti off nm]))])
+    ;; THE LINK STUBS (mesh.vs's link/ inputs, and a mesh program/ row program-runtime does not export): a synthesized
+    ;; body each, past the `bake.*` constants (synthesize-constants) — THE LINK writes the mesh link's own (the globals
+    ;; image), and a corpus row the template does not carry (vs.core/prog-h-future-cancelled-throw) traps if reached
+    (or (= mod "link") (and (= mod "program") (= (:label m) "mesh") (nil? (wat-export c :program-runtime nm))))
+    [{:kind :link :rank (count (:link acc))} (assoc acc :link (conj (:link acc) [(:label m) ti (str mod "/" nm)]))]
     (= mod "program") [{:kind :sib :sib :program-runtime :nm nm} acc]
     (= mod "vars") [{:kind :sib :sib :vars :nm nm} acc]
     (= mod "closures") [{:kind :sib :sib :closures :nm nm} acc]
@@ -933,8 +944,9 @@
 
 (defn resolve-wat-imports
   "every WAT's function imports resolved, the WATs in link order (boot slab-io vars program-runtime interpreter
-   closures): :res {label [resolution …]}, the WASI floor :wasi (deduplicated by module, name and type — a set of
-   capabilities, each row [mod nm ti label raw-type]), the `bake.*` constants :bk [label ti off nm]"
+   closures mesh): :res {label [resolution …]}, the WASI floor :wasi (deduplicated by module, name and type — a set of
+   capabilities, each row [mod nm ti label raw-type]), the `bake.*` constants :bk [label ti off nm], the link stubs
+   :link [label ti name]"
   [c]
   (let [acc (reduce (fn [acc k]
                       (let [m (get c k) n (n-imports m)]
@@ -944,8 +956,8 @@
                             (let [im (nth (:imports m) i)
                                   r (resolve-one c acc m (nth im 0) (nth im 1) (nth im 3))]
                               (recur (inc i) (second r) (cons (first r) out)))))))
-                    {:wasi [] :bk [] :res {}}
-                    [:bt :slab-io :vars :program-runtime :closures])]
+                    {:wasi [] :bk [] :link [] :res {}}
+                    [:bt :slab-io :vars :program-runtime :closures :mesh])]
     (merge c acc)))
 
 ;; ── the closure plan (closures.wat §C6b) ──────────────────────────────────────────────────────────────────────────
@@ -1227,7 +1239,7 @@
                 (mapv (fn [nm] (let [t (kn-export c nm)] (when (nil? t) (fail (str "§C3-v variadic arm needs kernel export " nm))) t))
                       ["vec_create" "vec_conj_off"])
                 [])
-        kn-roots (reduce (fn [st g] (cons g st)) () (concat (map :idx (filter (fn [r] (= (:kind r) :kn)) (mapcat (fn [l] (get (:res c) l)) ["boot" "slab-io" "vars" "program-runtime" "interpreter" "closures"])))
+        kn-roots (reduce (fn [st g] (cons g st)) () (concat (map :idx (filter (fn [r] (= (:kind r) :kn)) (mapcat (fn [l] (get (:res c) l)) ["boot" "slab-io" "vars" "program-runtime" "interpreter" "closures" "mesh"])))
                          (map :idx (filter (fn [r] (= (:kind r) :kn)) (vals (:removed c))))
                          slab-io-map-kn va-kn rt-kn host-kn))
         kn-bm (marks (n-bodies kn))
@@ -1252,12 +1264,14 @@
     (assoc c :rt-included rt-included :kn-included kn-included :kn-globals kn-globals :rt-globals rt-globals
              :members-plan members-plan :kv-plan kv-plan :slab-io-map-kn slab-io-map-kn :va-kn va-kn
              :kn-global-rank (rank-leaf (count (:globals kn)) kn-globals n-vs1-globals)
-             :rt-global-rank (rank-leaf (count (:globals rt)) rt-globals (+ n-vs1-globals (count kn-globals))))))
+             :rt-global-rank (rank-leaf (count (:globals rt)) rt-globals (+ n-vs1-globals (count kn-globals)))
+             ;; mesh's globals follow the runtime's in the cut's global section (emit-module)
+             :mesh-global-base (+ n-vs1-globals (count kn-globals) (count rt-globals)))))
 
 (defn plan-index-space
   "the function index space of the cut, in order: the kept imports (none under the trap stubs), the WASI floor, the
    pair's bodies, the kernel closure, the runtime closure, boot, slab-io, vars, program-runtime, the interpreter,
-   closures, one trap stub per surviving host leg, then the synthesized bodies (dispatchers, …) from :dispatch-base"
+   closures, mesh, one trap stub per surviving host leg, then the synthesized bodies (dispatchers, …) from :dispatch-base"
   [c]
   (let [vs1 (:vs1 c) imps (:imports vs1) nimp (count imps)
         trap-legs (vec (filter (fn [i] (and (not (contains? (:removed c) i))
@@ -1272,10 +1286,11 @@
         vars-base (+ slab-io-base (n-bodies (:slab-io c)))
         program-runtime-base (+ vars-base (n-bodies (:vars c)))
         closures-base (+ program-runtime-base (n-bodies (:program-runtime c)))
-        trap-base (+ closures-base (n-bodies (:closures c)))]
+        mesh-base (+ closures-base (n-bodies (:closures c)))
+        trap-base (+ mesh-base (n-bodies (:mesh c)))]
     (assoc c :trap-legs trap-legs :kept kept :n-kept n-kept :w w
              :kn-base kn-base :rt-base rt-base :bt-base bt-base :slab-io-base slab-io-base :vars-base vars-base :program-runtime-base program-runtime-base
-             :closures-base closures-base :trap-base trap-base :dispatch-base (+ trap-base (count trap-legs))
+             :closures-base closures-base :mesh-base mesh-base :trap-base trap-base :dispatch-base (+ trap-base (count trap-legs))
              :kn-rank (rank-leaf (n-bodies (:kn c)) (:kn-included c) kn-base)
              :rt-rank (rank-leaf (+ (n-imports (:rt c)) (n-bodies (:rt c))) (:rt-included c) rt-base)
              :trap-rank (rank-leaf nimp trap-legs trap-base))))
@@ -1347,15 +1362,16 @@
           (let [d (get (:dispatch c) f)]
             (if (some? d) (+ (:dispatch-base c) d) (host-leg-idx c f))))))))
 
-(def sib-base {:vars :vars-base :program-runtime :program-runtime-base :closures :closures-base})
+(def sib-base {:vars :vars-base :program-runtime :program-runtime-base :closures :closures-base :mesh :mesh-base})
 
 (defn sib-export [c sib nm]
   (let [m (get c sib) idx (wat-export c sib nm)]
     (when (nil? idx) (fail (str (name sib) " WAT exports no " nm)))
     (+ (get c (get sib-base sib)) (- idx (n-imports m)))))
 
-(def wat-keys {"boot" :bt "slab-io" :slab-io "vars" :vars "program-runtime" :program-runtime "closures" :closures})
-(def wat-base {"boot" :bt-base "slab-io" :slab-io-base "vars" :vars-base "program-runtime" :program-runtime-base "closures" :closures-base})
+(def wat-keys {"boot" :bt "slab-io" :slab-io "vars" :vars "program-runtime" :program-runtime "closures" :closures "mesh" :mesh})
+(def wat-base {"boot" :bt-base "slab-io" :slab-io-base "vars" :vars-base "program-runtime" :program-runtime-base "closures" :closures-base
+               "mesh" :mesh-base})
 
 (defn map-wat-func
   "a function index of the WAT module labelled lab, in the cut"
@@ -1370,13 +1386,15 @@
           (= k :rt) (map-rt-func c (:idx r))
           (= k :sib) (sib-export c (:sib r) (:nm r))
           (= k :bk) (+ (:bk-base c) (:rank r))
+          (= k :link) (+ (:link-base c) (:rank r))
           :else (map-vs1-func c (:idx r)))))))
 
 (defn plan-type-bases
   "where each module's types start in the cut's type section: the pair's, then the kernel's, the runtime's, boot,
-   slab-io, vars, program-runtime, the interpreter, closures -> :type-base {label base}"
+   slab-io, vars, program-runtime, the interpreter, closures, mesh -> :type-base {label base}"
   [c]
-  (let [order [[:vs1 "vs1"] [:kn "kernel"] [:rt "runtime"] [:bt "boot"] [:slab-io "slab-io"] [:vars "vars"] [:program-runtime "program-runtime"] [:closures "closures"]]]
+  (let [order [[:vs1 "vs1"] [:kn "kernel"] [:rt "runtime"] [:bt "boot"] [:slab-io "slab-io"] [:vars "vars"] [:program-runtime "program-runtime"] [:closures "closures"]
+               [:mesh "mesh"]]]
     (assoc c :type-base (loop [k 0 base 0 m {}]
                           (if (= k (count order))
                             m
@@ -1788,11 +1806,17 @@
                         def-literal-sources)))))
 
 (defn synthesize-constants
-  "the `bake.*` constant bodies (each `(i32.const <baked offset>)`) -> :bk-base :const-bodies [[bytes type] …]"
+  "the `bake.*` constant bodies (each `(i32.const <baked offset>)`), then THE LINK STUBS (resolve-one: mesh.vs's link/
+   inputs and its program/ rows program-runtime does not export; a void one an empty body, THE LINK writes the mesh
+   link's own; one with a result `unreachable`) -> :bk-base :link-base :const-bodies [[bytes type] …]"
   [c]
   (let [bk-base (+ (:dispatch-base c) (count (:dispatch-bodies c)))
-        bk (mapv (fn [b] [(join-bytes [no-locals (i32-const (nth b 2)) end-op]) (map-type c (nth b 0) (nth b 1))]) (:bk c))]
-    (assoc c :bk-base bk-base :const-bodies bk)))
+        bk (mapv (fn [b] [(join-bytes [no-locals (i32-const (nth b 2)) end-op]) (map-type c (nth b 0) (nth b 1))]) (:bk c))
+        lk (mapv (fn [b] (let [m (get c (get wat-keys (nth b 0))) t (nth (:types m) (nth b 1))]
+                           [(join-bytes (if (= (type-results t) 0) [no-locals end-op] [no-locals unreachable-op end-op]))
+                            (map-type c (nth b 0) (nth b 1))]))
+                 (:link c))]
+    (assoc c :bk-base bk-base :link-base (+ bk-base (count bk)) :const-bodies (vec (concat bk lk)))))
 
 ;; ── THE MEMBER-BODY REDIRECTS: a pair member's body forwards to a program-runtime or kernel function ──────────────
 
@@ -2126,11 +2150,13 @@
             (rewrite-module m (range (n-bodies m))
                             (fn [kind v]
                               (cond (= kind :func) (map-wat-func c lab v)
-                                    (= kind :global) (if (= k :closures) (nth (:closures-globals c) v) (fail (str lab " WAT has no globals")))
+                                    (= kind :global) (cond (= k :closures) (nth (:closures-globals c) v)
+                                                           (= k :mesh) (+ (:mesh-global-base c) v)
+                                                           :else (fail (str lab " WAT has no globals")))
                                     (= kind :blocktype) (map-type c lab v)
                                     (= kind :type) (if (= k :closures) (map-type c lab v) (fail (str lab " WAT call_indirect")))
                                     :else nil)))))
-        [[:bt "boot"] [:slab-io "slab-io"] [:vars "vars"] [:program-runtime "program-runtime"] [:closures "closures"]]))
+        [[:bt "boot"] [:slab-io "slab-io"] [:vars "vars"] [:program-runtime "program-runtime"] [:closures "closures"] [:mesh "mesh"]]))
 
 (defn assemble-bodies
   "every body of the cut in order: the pair's, the kernel closure's, the runtime closure's, the six WATs', one trap
@@ -2185,7 +2211,7 @@
    :named-bodies (an array of [bytes type]) :leaf-throws [[body text] …]"
   [c]
   (let [vs1 (:vs1 c) off (+ (:n-kept c) (:w c)) ob (:out-bodies c)
-        types (vec (mapcat (fn [k] (:types (get c k))) [:vs1 :kn :rt :bt :slab-io :vars :program-runtime :closures]))
+        types (vec (mapcat (fn [k] (:types (get c k))) [:vs1 :kn :rt :bt :slab-io :vars :program-runtime :closures :mesh]))
         ty-void (count types)
         rep (+ off (alength ob))
         named (vec (filter (fn [r] (> (count (second r)) 0)) (:interned c)))
@@ -2221,7 +2247,7 @@
   (let [tags (:tags (:bt c))]
     (when (not= (count tags) 1) (fail (str "boot.wat declares " (count tags) " tags — the merge emits exactly one")))
     (let [t (first tags) ty (nth (:types (:bt c)) (second t))]
-      (doseq [k [:vars :program-runtime :slab-io]]
+      (doseq [k [:vars :program-runtime :slab-io :mesh]]
         (doseq [x (:tags (get c k))]
           (when (not= (nth (:types (get c k)) (second x)) ty)
             (fail (str (name k) " declares a tag whose type differs from the boot's — the single-tag merge would mis-bind its throw")))))
@@ -2242,7 +2268,7 @@
         k (reduce (fn [k wat]
                     (let [m (get c (first wat)) lab (second wat)]
                       (loop [d 0 k k] (if (= d (n-bodies m)) k (do (aset out k (map-type c lab (func-type m d))) (recur (inc d) (inc k)))))))
-                  k [[:bt "boot"] [:slab-io "slab-io"] [:vars "vars"] [:program-runtime "program-runtime"] [:closures "closures"]])
+                  k [[:bt "boot"] [:slab-io "slab-io"] [:vars "vars"] [:program-runtime "program-runtime"] [:closures "closures"] [:mesh "mesh"]])
         k (reduce (fn [k i] (aset out k (nth (nth imps i) 3)) (inc k)) k (:trap-legs c))
         k (reduce (fn [k b] (aset out k (second b)) (inc k)) k (:dispatch-bodies c))
         k (reduce (fn [k b] (aset out k (second b)) (inc k)) k (:const-bodies c))
@@ -2353,6 +2379,22 @@
                                  (when (nil? i) (fail (str "host-called port export " nm " is not an export of " lab ".wat")))
                                  [nm 3 255 (map-wat-func c lab i) 0 0 0 nil]))
                              host-port-exports)
+        ;; THE MESH ROWS (docs/mesh-in-the-link.md items 2, 6, 7): override rows (kind 3) that name the mesh module's
+        ;; functions for THE LINK — `mesh:<member>` each hook's primitive, `mesh:<name>` each host export (vs_thread_init
+        ;; …), `mesh-link:<input>` the two link stubs a mesh link writes, and `mesh-global:<name>` (no function: -1, the
+        ;; global's index in the cut at +20) the three globals whose init a mesh link writes. A pair link roots every row
+        ;; with a function (the builder carries the module); a program link roots them only under `mesh` ($lk_mesh_roots)
+        mesh-rows (vec (concat
+                         (keep (fn [e] (when (= (nth e 1) 0)
+                                         [(if (starts-with? (first e) "mesh:") (first e) (str "mesh:" (first e))) 3 255
+                                          (map-wat-func c "mesh" (nth e 2)) 0 0 0 nil]))
+                               (:exports (:mesh c)))
+                         (keep-indexed (fn [r b] (when (= (nth b 2) "link/image-publish") ["mesh-link:image-publish" 3 255 (+ (:link-base c) r) 0 0 0 nil]))
+                                       (:link c))
+                         (keep-indexed (fn [r b] (when (= (nth b 2) "link/image-adopt") ["mesh-link:image-adopt" 3 255 (+ (:link-base c) r) 0 0 0 nil]))
+                                       (:link c))
+                         (map-indexed (fn [k nm] [(str "mesh-global:" nm) 3 255 -1 0 0 (+ (:mesh-global-base c) k) nil])
+                                      ["vs_tcb_base" "vs_tcb_bump" "vs_image_n"])))
         grounds (loop [n 0 out [] seen #{}]
                   (if (> n 8)
                     out
@@ -2398,7 +2440,7 @@
                "invoke.d2" (get (:invoke-idx c) "d2" -1) "invoke.d3" (get (:invoke-idx c) "d3" -1)}
         unfilled (filter (fn [s] (and (not= s "link.init") (< (get slots s) 0))) sym-slots)]
     (when (seq unfilled) (fail (str "vs-symtab: slot(s) " (apply str (interpose " " unfilled)) " cannot be filled — the bake refuses (§5.4)")))
-    (assoc c :sym-rows (vec (concat members overrides host-rows host-port-rows grounds leg-rows arms vars arities)) :sym-slots slots)))
+    (assoc c :sym-rows (vec (concat members overrides host-rows host-port-rows mesh-rows grounds leg-rows arms vars arities)) :sym-slots slots)))
 
 (defn alias-spans
   "the alias spans [o l] of a member or closure key `vs.…/<tail>`: the tail; past a `vs-` prefix; past a `-c2-`
@@ -2752,7 +2794,18 @@
         limits (if (nil? mx) (join-bytes [(byte-str fl) (uleb mem-min)]) (join-bytes [(byte-str fl) (uleb mem-min) (uleb mx)]))
         globals (vec (concat (map first (:globals vs1))
                              (map (fn [g] (first (nth (:globals (:kn c)) g))) (:kn-globals c))
-                             (map (fn [g] (first (nth (:globals (:rt c)) g))) (:rt-globals c))))
+                             (map (fn [g] (first (nth (:globals (:rt c)) g))) (:rt-globals c))
+                             ;; mesh's own (its per-instance state and the three THE LINK writes the init of), last:
+                             ;; rewrite-wats maps its global k to :mesh-global-base + k
+                             ;; the three THE LINK writes (vs_tcb_base, vs_tcb_bump, vs_image_n: mesh.vs's first three,
+                             ;; `i32 (i32.const 0)`) carry their 0 as a five-byte LEB, so a mesh link writes the value in
+                             ;; place, the section's length unchanged ($lk_mesh_patch)
+                             (map-indexed (fn [k g] (if (< k 3)
+                                                      (if (= (first g) (bytes-of-ints [127 0 65 0 11]))
+                                                        (bytes-of-ints [127 0 65 128 128 128 128 0 11])
+                                                        (fail (str "mesh global " k " is not `i32 (i32.const 0)` — THE LINK writes its init")))
+                                                      (first g)))
+                                          (:globals (:mesh c)))))
         start (wat-export c :bt "_start")
         _ (when (nil? start) (fail "boot.wat exports no _start"))
         exports [(join-bytes [(name-bytes "memory") (byte-str 2) (uleb 0)])
@@ -2806,6 +2859,9 @@
     (wat-names :program-runtime "program-runtime" "program/")
     (let [f (wat-fn c :vars "vars" "vr-find-str")] (when (>= f 0) (first! f "vars/vr-find-str")))
     (wat-names :closures "closures" "closures/")
+    (wat-names :mesh "mesh" "mesh/")
+    (doseq [d (range (n-bodies (:mesh c)))] (first! (+ (:mesh-base c) d) (str "mesh/f" d)))
+    (loop [r 0 ls (seq (:link c))] (when ls (first! (+ (:link-base c) r) (str "link-stub/" (nth (first ls) 2))) (recur (inc r) (next ls))))
     (doseq [k ["d0" "d1" "d2" "d3"]] (first! (get (:invoke-idx c) k) (str "invoke/" k)))
     (doseq [e (sort-by-index (fn [a b] (< (second a) (second b))) (vec (:dispatch c)))]
       (let [im (nth imps (first e)) code (str (first im) "." (second im))]

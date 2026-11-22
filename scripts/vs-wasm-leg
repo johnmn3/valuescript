@@ -373,6 +373,12 @@
 #   VS_IMAGE=0                never run THE IMAGE (scripts/wasm-image): the builder and core run as .wasm
 #   VS_IMAGE_CACHE            THE IMAGE's cache (default ${XDG_CACHE_HOME:-~/.cache}/vs-session/images)
 #   VS_CORE_MODULES_CACHE     THE CORE'S MODULES' derived templates (default ${XDG_CACHE_HOME:-~/.cache}/vs/core-modules)
+#   VS_MESH_LINK=1            the default mesh (`vs run`, `vs mesh`) runs THE MESH LINK's threads module (no python3) when
+#                             the pair writes one; unset, wasm-threads/transform.py makes it (docs/mesh-in-the-link.md:
+#                             opt-in until scripts/check-mesh-link holds on every program over the landed pair)
+#   VS_NS_READER=py           read ns forms (requires, guarded requires, git coordinates) and a stream's module needs with
+#                             the Python references scripts/cljs-ns and scripts/core-modules instead of their awk ports
+#                             (scripts/cljs-ns.awk, scripts/core-modules.awk: the run path starts no python3)
 #   VS_UNRESOLVED=strict      a program link that names an unresolved callee (`unresolved callee <leaf>, called in <caller>`: a
 #                             name nothing defines) is refused — each row `X 5 0 0 <leaf>: cannot link: unresolved callee,
 #                             called in <caller>`, no module, exit 75 — on every compile path (windowed, over the core,
@@ -753,12 +759,27 @@ program_defs() {
 # them and by the next invocation (a stale answer is impossible: any byte of the file, its dialect or either reader
 # changes the key). One `python3 scripts/cljs-ns requires` spawn per distinct file per cache (an empty or fresh
 # TMPDIR measures the cold count: `TMPDIR=$(mktemp -d)`).
+# ns_read <requires|guarded|gitdeps> <file> <feature> — THE NS READER: scripts/cljs-ns.awk, the awk port of scripts/cljs-ns's
+# three readings (the same answers: MEASURED over the tree's 2,670 .vs/.clj/.cljc/.cljs files, every mode; L3 wave 2), so
+# a run starts no python3 (operator, 2026-11-22: `vs` must not need Python to run a program). VS_NS_READER=py reads with
+# the Python reference instead.
+ns_read() {
+  if [ "${VS_NS_READER:-}" = py ]; then python3 "$VSROOT/scripts/cljs-ns" "$1" "$2" "$3"; return; fi
+  awk -v mode="$1" -v feature="$3" -f "$VSROOT/scripts/cljs-ns.awk" "$2"
+}
+# modules_need <modules> <stream> — THE CORE'S MODULES' need (scripts/core-modules need), by scripts/core-modules.awk over
+# the stream's bytes (`od`), so a run starts no python3; VS_NS_READER=py runs the Python reference
+modules_need() {
+  if [ "${VS_NS_READER:-}" = py ]; then "$VSROOT/scripts/core-modules" need "$1" "$2"; return; fi
+  if command -v basenc > /dev/null 2>&1; then basenc --base16 -w0 "$2"; else od -An -v -tx1 "$2" | tr -d ' \n'; fi \
+    | awk -f "$VSROOT/scripts/core-modules.awk" "$1" -
+}
 ns_requires() {
   local f="$1" d key c rc
   [ -f "$f" ] || { ns_requires_raw "$f"; return 0; }
   d="${TMPDIR:-/tmp}/vs-wasm-leg-nsreq"
   # the key: the file, its dialect, scripts/cljs-ns, and the rules ns_requires_raw adds of its own (the :require-wit tag)
-  key="$( { read_dialect "$f"; printf 'require-wit:vs.wasm.cabi:2\n'; cat "$f" "$VSROOT/scripts/cljs-ns"; } | sha256sum | cut -c1-40)" || key=""
+  key="$( { read_dialect "$f"; printf 'require-wit:vs.wasm.cabi:2\nreader:%s\n' "${VS_NS_READER:-awk}"; cat "$f" "$VSROOT/scripts/cljs-ns" "$VSROOT/scripts/cljs-ns.awk"; } | sha256sum | cut -c1-40)" || key=""
   [ -n "$key" ] || { ns_requires_raw "$f"; return 0; }
   c="$d/$key"
   if [ -f "$c" ]; then cat "$c"; return 0; fi
@@ -777,7 +798,7 @@ ns_requires_raw() {
   # token of the ns form as a lib - (:refer-clojure :exclude [my.lib]) and
   # [my.lib :refer [foo]]'s [foo] became bogus requires (NF3). Prefix lists,
   # bare symbols and reader-conditionals read correctly too.
-  py="$(python3 "$VSROOT/scripts/cljs-ns" requires "$1" "$(read_dialect "$1")")" || rc=$?
+  py="$(ns_read requires "$1" "$(read_dialect "$1")")" || rc=$?
   {
   printf '%s\n' "$py"
   # every require / use form of the file's text outside strings and comments, then the libs it quotes
@@ -1128,7 +1149,7 @@ missing_ns() {
     # a namespace the file loads only inside a try — `(try (require 'cljs.env) true (catch Throwable _ false))`, Clojure's
     # probe for an optional library (replicant.env) — is the caught exception when nothing serves it, not a refusal
     # (MEASURED before: `X 2 0 0 Could not locate cljs/env.vs … (required by env.clj)` for any program requiring replicant)
-    g=" $(python3 "$VSROOT/scripts/cljs-ns" guarded "$1" clj 2>/dev/null | tr '\n' ' ') "
+    g=" $(ns_read guarded "$1" clj 2>/dev/null | tr '\n' ' ') "
     for ns in $(requires_of "$1"); do
       # clojure.core is every Clojure program's own namespace — a require of it (test.check's generators.cljc,
       # `[#?(:clj clojure.core :cljs cljs.core) :as core]`) is served as Clojure serves it, never a source to locate.
@@ -1181,7 +1202,7 @@ missing_ns_row() {
 # (colon-separated, exported by git_prefetch). The names the spec records are the ones
 # scripts/cljs-ns gitdeps prints, `<ns> <TAB> <repo> <TAB> <pin>` a line.
 git_deps() {   # <file> -> its git dependencies, one `<ns>\t<repo>\t<pin>` a line
-  python3 "$VSROOT/scripts/cljs-ns" gitdeps "$1" "$(read_dialect "$1")"
+  ns_read gitdeps "$1" "$(read_dialect "$1")"
 }
 git_fetch_root() {   # <repo> <pin> -> the source root of the fetched tree, on stdout; rc 3 with the reason on stderr
   local repo="$1" pin="$2" home name dir tmp rc
@@ -2225,7 +2246,7 @@ link_stream() {
   if core_usable; then
     # THE CORE'S MODULES: a stream that leaves a module's name links over the template carrying that module
     if [ -f "$CORE_MODULES" ]; then
-      IFS=$'\t' read -r mods need < <("$VSROOT/scripts/core-modules" need "$CORE_MODULES" "$lk/$stem.rec")
+      IFS=$'\t' read -r mods need < <(modules_need "$CORE_MODULES" "$lk/$stem.rec")
       [ -z "$mods" ] || tmpl="$(core_variant "$mods")" || tmpl=""
     fi
   fi
@@ -2239,6 +2260,7 @@ link_stream() {
     if [ "$rc" != 0 ] || [ -z "$u" ]; then
       link_err_policy "$lk" "$stem" "$rc"; rc=$?
       [ "$rc" = 0 ] && echo "LINK-TEMPLATE $(basename "$tmpl")${mods:+ (the $mods module the core leaves out: $need)}" >&2
+      [ "$rc" = 0 ] && mesh_link "$lk" "$stem"
       return "$rc"
     fi
     grep '^U ' "$lk/link.err" | stats_render "core link" >&2                                    # the core's verdict, then the builder's link
@@ -2253,7 +2275,74 @@ link_stream() {
     "${mod[@]}" pairlink "$(basename "$ARTIFACT")" program "$stem.rec" > "$lk/link.out" 2> "$lk/link.err"; rc=$?
   link_err_policy "$lk" "$stem" "$rc"; rc=$?
   [ "$rc" = 0 ] && echo "LINK-TEMPLATE $(basename "$ARTIFACT")$why" >&2
+  [ "$rc" = 0 ] && mesh_link "$lk" "$stem"
   return "$rc"
+}
+# mesh_link <dir> <stem> — THE MESH LINK (docs/mesh-in-the-link.md, item 11): under VS_LINK_MESH=1 (cli_mesh's compile), the
+# stream linked a second time, as the worker mesh's module — `pairlink <builder> program mesh <stem>.rec`, over the BUILDER
+# (the core's derivation drops the mesh module's functions; the builder's link roots them by their rows) — into
+# <dir>/<stem>.threads.wasm (+ .threads.names) and, from its `MESH` receipt, the sidecar (mesh_link_outputs). The plain
+# module and its names are kept aside and put back. A builder that predates the mesh link ignores the word and prints
+# no receipt (or `MESH-NONE`): no threads module, and cli_mesh runs wasm-threads/transform.py as before. Never changes rc.
+mesh_link() {
+  local lk="$1" stem="$2" l mod=() fdirs=() rc
+  [ "${VS_LINK_MESH:-0}" = 1 ] || return 0
+  rm -f "$lk/$stem.threads.wasm" "$lk/$stem.threads.names" "$lk/$stem.threads.wasm.tcb.json"
+  mkdir -p "$lk/.plain" && mv -f "$lk/$stem.wasm" "$lk/.plain/$stem.wasm" || return 0
+  [ ! -f "$lk/$stem.names" ] || mv -f "$lk/$stem.names" "$lk/.plain/$stem.names"
+  while IFS= read -r l; do fdirs+=("$l"); done < <(foreign_dirs)
+  while IFS= read -r l; do mod+=("$l"); done < <(mod_args "$ARTIFACT")   # THE IMAGE
+  "$WASMTIME" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \
+    --dir "$lk::/" --dir "$(cd "$(dirname "$ARTIFACT")" && pwd)::/vs1" "${fdirs[@]}" \
+    "${mod[@]}" pairlink "$(basename "$ARTIFACT")" program mesh "$stem.rec" > "$lk/link-mesh.out" 2> "$lk/link-mesh.err"; rc=$?
+  if [ "$rc" = 0 ] && [ -s "$lk/$stem.wasm" ] && grep -q '^MESH ' "$lk/link-mesh.err"; then
+    mv -f "$lk/$stem.wasm" "$lk/$stem.threads.wasm"
+    [ ! -f "$lk/$stem.names" ] || mv -f "$lk/$stem.names" "$lk/$stem.threads.names"
+  else
+    rm -f "$lk/$stem.wasm" "$lk/$stem.names"
+    [ "$rc" = 0 ] || echo "vs: the mesh link stopped (rc $rc: $(tail -1 "$lk/link-mesh.err" | cut -c1-160)): the thread transform runs instead" >&2
+  fi
+  mv -f "$lk/.plain/$stem.wasm" "$lk/$stem.wasm"
+  [ ! -f "$lk/.plain/$stem.names" ] || mv -f "$lk/.plain/$stem.names" "$lk/$stem.names"
+  rmdir "$lk/.plain" 2>/dev/null
+  grep '^MESH' "$lk/link-mesh.err" >&2
+  mesh_link_outputs "$lk" "$stem"
+  return 0
+}
+# mesh_link_outputs <dir> <stem> — THE MESH LINK's sidecar: when the link wrote <dir>/<stem>.threads.wasm and its `MESH`
+# receipt, <dir>/<stem>.threads.wasm.tcb.json is written from the receipt (bash: the hosts read the file unchanged); a
+# threads module without a receipt, or a receipt that lacks a field, is removed with its sidecar — cli_mesh then runs the
+# transform. The receipt is one line of key=value words, the sidecar's keys (wasm-threads/transform.py's json.dump, in its
+# order): MESH tcb_base= tcb_size= max_data_end= region_ctr_target= mem_initial= mem_maximum= image_globals= setters=<a,b,…>
+# queue_capacity= max_workers= ks_sync=<0|1> snap_globals=<n|-> snap_area=<n|-> header_size= region_size=
+mesh_link_outputs() {
+  local d="$1" s="$2" line w k json="" need setters="" x
+  local -A M=()
+  [ -f "$d/$s.threads.wasm" ] || { rm -f "$d/$s.threads.wasm.tcb.json"; return 0; }
+  line="$(grep -m1 '^MESH ' "$d/link-mesh.err" 2>/dev/null)" || line=""
+  for w in ${line#MESH }; do [ "$w" != "${w#*=}" ] && M["${w%%=*}"]="${w#*=}"; done
+  for need in tcb_base tcb_size max_data_end region_ctr_target mem_initial mem_maximum image_globals setters queue_capacity \
+              max_workers ks_sync snap_globals snap_area header_size region_size; do
+    [ -n "${M[$need]:-}" ] || { echo "vs: the mesh link wrote $s.threads.wasm without its receipt's $need: the thread transform runs instead" >&2
+                               rm -f "$d/$s.threads.wasm" "$d/$s.threads.wasm.tcb.json"; return 0; }
+  done
+  for x in ${M[setters]//,/ }; do setters="$setters${setters:+, }\"$x\""; done
+  json="{\"tcb_base\": ${M[tcb_base]}, \"tcb_size\": ${M[tcb_size]}, \"max_data_end\": ${M[max_data_end]}"
+  json="$json, \"region_ctr_target\": ${M[region_ctr_target]}, \"mem_initial\": ${M[mem_initial]}, \"mem_maximum\": ${M[mem_maximum]}"
+  json="$json, \"image_globals\": ${M[image_globals]}, \"setters\": [$setters], \"queue_capacity\": ${M[queue_capacity]}"
+  json="$json, \"max_workers\": ${M[max_workers]}, \"ks_sync\": $([ "${M[ks_sync]}" = 1 ] && echo true || echo false)"
+  if [ "${M[snap_globals]}" = - ]; then json="$json, \"snap\": null"
+  else json="$json, \"snap\": {\"globals\": ${M[snap_globals]}, \"area\": ${M[snap_area]}, \"exports\": [\"vs_boot\", \"vs_run\", \"vs_restore\"]}"; fi
+  json="$json, \"header_size\": ${M[header_size]}, \"region_size\": ${M[region_size]}}"
+  printf '%s' "$json" > "$d/$s.threads.wasm.tcb.json"
+}
+# mesh_move <from.wasm> <to.wasm> — the mesh link's outputs travel with the module they were linked beside: <stem>.threads.wasm
+# and its .tcb.json, both or neither (a stale pair beside <to> is removed, so no older threads module is run for a newer one)
+mesh_move() {
+  local f="${1%.wasm}.threads.wasm" t="${2%.wasm}.threads.wasm"
+  if [ -f "$f" ] && [ -f "$f.tcb.json" ]; then
+    [ "$f" = "$t" ] || { mv -f "$f" "$t" && mv -f "$f.tcb.json" "$t.tcb.json"; }
+  else rm -f "$t" "$t.tcb.json"; fi
 }
 # vs_tool <name> — the toolchain program toolchain/<name>.vs compiled once per build into the tool cache (the key: the
 # program, the sources lib_chain compiles in front of it, the builder, the core, this launcher — the editor's inputs,
@@ -2505,6 +2594,7 @@ compile_windowed() {
   attach_end "$lk" "$stem" || return 1
   mv -f "$lk/$stem.wasm" "$dir/$stem.wasm" || die "compile: cannot write $dir/$stem.wasm" 1
   if [ -f "$lk/$stem.names" ]; then mv -f "$lk/$stem.names" "$dir/$stem.names" || die "compile: cannot write $dir/$stem.names" 1; fi
+  mesh_move "$lk/$stem.wasm" "$dir/$stem.wasm"
   return 0
 }
 
@@ -2794,6 +2884,7 @@ compile_session() {
   # session-compiled program — "the thread transform refused", FileNotFoundError on <stem>.names beside the module
   if [ "$rc" = 0 ] && [ -f "$lk/$stem.wasm" ] && [ -f "$lk/$stem.names" ]; then mv -f "$lk/$stem.names" "$(dirname "$src")/$stem.names"; fi
   [ "$rc" = 0 ] && [ -f "$lk/$stem.wasm" ] && mv -f "$lk/$stem.wasm" "$(dirname "$src")/$stem.wasm"
+  [ "$rc" = 0 ] && mesh_move "$lk/$stem.wasm" "$(dirname "$src")/$stem.wasm"
   session_done "$lk"; return "$rc"
 }
 compile_here() {
@@ -3138,6 +3229,8 @@ compile_cache_key() {
     # THE C EMBEDDER and THE SESSION AS THE COMPILE (model-migration U2.4): a module compiled by another route is another
     # entry — MEASURED before: a session-compiled source was served the windowed compile's module of the same bytes
     printf 'host=%s compile=%s\n' "${VS_CLI_HOST:-}" "${VS_CLI_COMPILE:-}"
+    # THE MESH LINK: a compile that asks for the link's threads output is another entry
+    [ "${VS_LINK_MESH:-0}" = 1 ] && printf 'mesh-link\n'
     printf 'flags smap=%s debug=%s validate=%s repl=%s linkcore=%s sourcemap=%s uniframe=%s wbytes=%s wslice=%s wjobs=%s unres=%s\n' \
       "$smap" "$debug" "$validate" "${VS_REPL:-}" "${VS_LINK_CORE:-1}" "${VS_SOURCEMAP:-1}" \
       "${VS_UNI_FRAME:-}" "${VS_COMPILE_WINDOW_BYTES:-}" "${VS_COMPILE_WINDOW_SLICE:-}" "${VS_COMPILE_JOBS:-}" \
@@ -3164,6 +3257,12 @@ compile_cache_get() {
   [ -f "$root/$1/out.wasm" ] || return 1
   cp -f "$root/$1/out.wasm" "$2" || return 1
   if [ -f "$root/$1/out.names" ]; then cp -f "$root/$1/out.names" "$3" || return 1; fi
+  # THE MESH LINK's outputs, both or neither (the key carries VS_LINK_MESH: an entry without them answers only a
+  # compile that asked for none, or one whose builder writes none)
+  if [ -f "$root/$1/out.threads.wasm" ] && [ -f "$root/$1/out.threads.wasm.tcb.json" ]; then
+    cp -f "$root/$1/out.threads.wasm" "${2%.wasm}.threads.wasm" && cp -f "$root/$1/out.threads.wasm.tcb.json" "${2%.wasm}.threads.wasm.tcb.json" \
+      || return 1
+  else rm -f "${2%.wasm}.threads.wasm" "${2%.wasm}.threads.wasm.tcb.json"; fi
   touch "$root/$1" 2>/dev/null
   return 0
 }
@@ -3176,6 +3275,10 @@ compile_cache_put() {
   rm -rf "$tmp"; mkdir -p "$tmp" || return 0
   cp -f "$2" "$tmp/out.wasm" 2>/dev/null || { rm -rf "$tmp"; return 0; }
   [ -f "$3" ] && cp -f "$3" "$tmp/out.names" 2>/dev/null
+  if [ -f "${2%.wasm}.threads.wasm" ] && [ -f "${2%.wasm}.threads.wasm.tcb.json" ]; then
+    cp -f "${2%.wasm}.threads.wasm" "$tmp/out.threads.wasm" && cp -f "${2%.wasm}.threads.wasm.tcb.json" "$tmp/out.threads.wasm.tcb.json" \
+      || { rm -rf "$tmp"; return 0; }
+  fi
   mv -f "$tmp" "$root/$1" 2>/dev/null || { rm -rf "$tmp"; return 0; }
   compile_cache_trim "$root"
   return 0
@@ -3256,6 +3359,7 @@ cli_compile() {   # <file.vs> [-o <out.wasm>] [--aot] [--sourcemap] [--debug] [-
     || die "compile: the artifact completed (rc 0) but wrote no $stem.wasm — the compile contract (scripts/vs-wasm-leg --help) is unmet by this artifact" 65
   mv -f "$produced" "$dest" || die "compile: cannot write $dest" 1
   if [ -f "$COMPILE_TMP/$stem.names" ]; then mv -f "$COMPILE_TMP/$stem.names" "$names" || die "compile: cannot write $names" 1; fi
+  mesh_move "$produced" "$dest"         # THE MESH LINK's outputs (VS_LINK_MESH=1), when the link wrote them
   # validation (ON by default, VS_COMPILE_VALIDATE=0 off): an emitter defect can write a module the link carries and
   # wasmtime refuses (sim-fixes-2 F4) — name it, rc 66
   if [ "$validate" = 1 ]; then validate_module "$dest" "$names" || exit 66; fi
@@ -3975,11 +4079,24 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
   t="$(mktemp -d "${TMPDIR:-/tmp}/vs-mesh.XXXXXX")" || die "mesh: no scratch directory" 1
   trap 'rm -rf "$t"' EXIT
   stem="$(basename "$file" .vs)"
-  VS_SOURCEMAP_SOURCE="$(basename "$file")" "$0" --cli compile "$file" -o "$t/$stem.wasm" > "$t/compile.log" 2>&1
+  # THE MESH LINK (docs/mesh-in-the-link.md, item 11): the compile asks the link for the threads module beside the
+  # program (VS_LINK_MESH=1, link_stream); a pair whose link writes it leaves <stem>.threads.wasm and its .tcb.json in
+  # the scratch directory, and the transform is not run — no python3 in the run. A pair that predates the mesh link
+  # writes neither, and wasm-threads/transform.py runs as before (kept for old builders; VS_MESH_TRANSFORM=1 forces it)
+  # OPT-IN until the landing's check holds (coordinator, 2026-11-22): VS_MESH_LINK=1 takes the link's threads module; the
+  # default stays the transform. Nothing at run time says a program's linked module is sound, and the second probe pair
+  # (2ad410c5) linked one that hung at --workers 1 (scope_threads_test: a partial globals image) — `vs run` must never
+  # hang or answer wrong, so the default is the path whose answers are measured. The default flips when
+  # scripts/check-mesh-link reads answers / repoint / no-python ok on every program over the landed pair.
+  local mlink=0; [ "${VS_MESH_LINK:-0}" = 1 ] && [ "${VS_MESH_TRANSFORM:-0}" != 1 ] && mlink=1
+  VS_LINK_MESH=$mlink VS_SOURCEMAP_SOURCE="$(basename "$file")" "$0" --cli compile "$file" -o "$t/$stem.wasm" > "$t/compile.log" 2>&1
   rc=$?
   [ "$rc" = 0 ] || { cat "$t/compile.log" >&2; exit "$rc"; }
-  if ! python3 "$VSROOT/wasm-threads/transform.py" "$t/$stem.wasm" "$t/$stem.names" "$t/$stem.threads.wasm" \
-       > "$t/transform.log" 2>&1; then
+  if [ "$mlink" = 1 ] && [ -s "$t/$stem.threads.wasm" ] && [ -s "$t/$stem.threads.wasm.tcb.json" ]; then
+    echo "mesh-link: $t/$stem.threads.wasm (the link's threads output; no transform)" > "$t/transform.log"
+  elif ! { rm -f "$t/$stem.threads.wasm" "$t/$stem.threads.wasm.tcb.json"
+           python3 "$VSROOT/wasm-threads/transform.py" "$t/$stem.wasm" "$t/$stem.names" "$t/$stem.threads.wasm" \
+             > "$t/transform.log" 2>&1; }; then
     if [ "${VS_MESH_FALLBACK:-0}" = 1 ]; then
       echo "vs: the thread transform refused $file ($(tail -1 "$t/transform.log" | cut -c1-160)): running on one thread" >&2
       rm -rf "$t"; trap - EXIT; FILE="$file"; PROG_ARGS=(${args[@]+"${args[@]}"}); return 0
@@ -3991,6 +4108,7 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
   if [ "$host" = embed ] && [ "${VS_MESH_RUN_CACHE:-1}" != 0 ]; then
     local sw n md mk paths=()
     sw=""; for n in "${GUEST_SWITCHES[@]}"; do sw="$sw ${n}=${!n:-}"; done
+    sw="$sw mesh-link=$mlink"   # the module this entry holds: the link's (1) or the transform's (0) — scripts/mesh-fast keys the same word
     session_route "$file" && sw="$sw session-image=$(_session_image_id "$VSROOT" "$ARTIFACT")"
     case "$file" in /*) mk="$file" ;; *) mk="$PWD/$file" ;; esac
     md="${XDG_CACHE_HOME:-$HOME/.cache}/vs/mesh-run/$(cd "$VSROOT" && pwd -P | sed 's#/#%#g')@@${mk//\//%}"   # the tree, then the program (scripts/mesh-fast THE KEY NAMES THE TREE)
