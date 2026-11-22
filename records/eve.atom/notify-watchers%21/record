@@ -5,7 +5,7 @@ span sha256:c78b25fa659ed42c5dd994292456b66373113d772d6031c44efb9abb0023f358 644
 module meta meta.wasm sha256:7f69bfbcec43535eeaf3b50f27e742a67fd0237f0d8befdaa6b01973dd4c2d5f 1169 kind=0
 module value value.wasm sha256:7841de9d523abc42fbc142e70477a4e26bc2eebbcba6ce075326f6df6e2fae0f 399 kind=2
 module meta.1 meta.1.wasm sha256:514aa6bb02e353743ad907d4b46789269252758dd6b5efec64b091324c215dc5 624 kind=0
-module fn fn.wasm sha256:04b635587401fa6e7b37c6fddc4bc942876bc5d9f43514b38267b44e6aa7f2d1 1474 kind=1 arity=68
+module fn fn.wasm sha256:4f98ad149f1e16678851ad4068963b903646cf2afd83ebe114f9a41eef3a58aa 1426 kind=1 arity=68
 module clo-57f0852a4280651b clo-57f0852a4280651b.wasm sha256:65a90f0b91af160e1cd249c928de487a08e468b70a079a8b811d8b2fec88edba 1071 kind=1 cid=clo-57f0852a4280651b capc=3 argc=1 arity=68
 leaf meta 0 "eve.atom/notify-watchers!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -45,17 +45,16 @@ leaf fn 0 "eve.atom/MmapAtom--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1739884453"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
-leaf fn 4 "vs.core/rt-dbl-bits"
-leaf fn 5 "vs.core/rt-struct-set-mut"
-leaf fn 6 "\x02:watches"
-leaf fn 7 "get"
-leaf fn 8 "deref"
-leaf fn 9 "seq"
-leaf fn 10 "first"
-leaf fn 11 "nth"
-leaf fn 12 "apply"
-leaf fn 13 "next"
-leaf fn 14 "eve.atom/watch-notify-listeners"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+leaf fn 5 "\x02:watches"
+leaf fn 6 "get"
+leaf fn 7 "deref"
+leaf fn 8 "seq"
+leaf fn 9 "first"
+leaf fn 10 "nth"
+leaf fn 11 "apply"
+leaf fn 12 "next"
+leaf fn 13 "eve.atom/watch-notify-listeners"
 leaf clo-57f0852a4280651b 0 "vs.core/rt-kvmap-own"
 leaf clo-57f0852a4280651b 1 "eve.core/ILookup--vs-t--lookup"
 leaf clo-57f0852a4280651b 2 "lookup-value"
@@ -67,4 +66,4 @@ inline eve.atom/MmapAtom--vs-new
 inline eve.atom/fire-watches!
 inline eve.atom/watches-for
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

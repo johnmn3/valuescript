@@ -12,6 +12,7 @@ reader-symbol-name
 reader-symbol-ns
 reader-symbol?
 vs.analyzer/ses-def-cell-head?
+vs.analyzer/ses-file-work?
 vs.analyzer/ses-ns-has-macro?
 vs.analyzer/ses-saw-defmacro
 vs.core/prog-h-load-ns

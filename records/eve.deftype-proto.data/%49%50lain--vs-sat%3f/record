@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/IPlain--vs-sat?
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:41ec7ebe07ed988a35d1f5d0079c7b2cffc88b31842de63d7bb7261eae63a55f 241
-order 1007752
+order 1007761
 module fn fn.wasm sha256:7649de88fd2cff77a6dca5f20279ab977267c4286cac822f57f091ffdc7b5006 2760 kind=1 arity=65
 module clo-90b8c78efb626b4f clo-90b8c78efb626b4f.wasm sha256:11b0cc04919df5c3608b640921689f670da35680806681ea45cd7c0bcf103995 5450 kind=1 cid=clo-90b8c78efb626b4f capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
@@ -112,4 +112,4 @@ leaf clo-90b8c78efb626b4f 66 "vs.core/prog-h-throwable"
 leaf clo-90b8c78efb626b4f 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -6,4 +6,4 @@ order 67
 module fn fn.wasm sha256:1f848161d9ce00e1586b61f55d3968b070f7a66050c31dbbf7f8eea4f7d1095a 352 kind=1
 leaf fn 0 "vs.ir/__vs-floatToI32"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

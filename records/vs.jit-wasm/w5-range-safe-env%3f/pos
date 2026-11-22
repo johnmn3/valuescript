@@ -9,20 +9,22 @@ vs-pos 1 relative
 1024 2 5 14 5 24
 1037 2 5 9 5 48 and
 1123 2 5 29 5 37
-1136 2 5 25 5 47 or
+1136 2 -43 60 -43 80 vs.jit-wasm/w5-rng-subset?
 1138 2 -4 46 -4 54
-1220 2 5 25 5 47 or
+1220 2 -43 60 -43 80 vs.jit-wasm/w5-rng-subset?
 1225 2 5 38 5 46
-1238 2 5 25 5 47 or
+1238 2 -43 60 -43 80 vs.jit-wasm/w5-rng-subset?
 1239 2 5 9 5 48 and
 1323 2 4 7 10 21 cond
 1325 2 6 42 6 59 vs.jit-wasm/call-arg
 1382 2 6 30 6 64
 1391 2 6 14 6 78 vs.jit-wasm/w5-rng-within?
 1784 2 6 9 6 144 and
+1786 2 5 25 5 47 or
+1868 2 6 9 6 144 and
 1870 2 6 107 6 124 vs.jit-wasm/call-arg
 1927 2 6 95 6 129
-1936 2 -44 60 -44 67 vs.jit-wasm/w5-rng-within?
+1936 2 -5 15 -2 38 vs.jit-wasm/w5-rng-within?
 2329 2 6 9 6 144 and
 2333 2 4 7 10 21 cond
 2334 2 7 14 7 24

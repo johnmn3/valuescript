@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Class/forName
 source src/java/lang/Class.vs
 span sha256:17fc5705b994fc7134cb90574d78506e688ec74368b30e4b05275ea77e2fff96 398
-order 1007184
+order 1007193
 module fn fn.wasm sha256:18fa19b3120f0db85f3e3f323cf55d1b345aa270e9c52d571252a27aa4649a03 1969 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:f78e35de9b3e39cb6c013a170895fd68687b785fdc2684a4a357813fa0cf4c78 1969 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
@@ -54,4 +54,4 @@ leaf fn.1 21 "\x02:name"
 leaf fn.1 22 "str"
 leaf fn.1 23 "java.lang.ClassNotFoundException"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

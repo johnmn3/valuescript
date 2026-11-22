@@ -3,7 +3,7 @@ name eve.platform/int32
 source vendor/eve/src/eve/platform.cljc
 span sha256:18be98aad9e6cd0ad03fd5a8c026c158769a3a65d4e66aeb6a8fc86337c660ba 263
 module meta meta.wasm sha256:fb82348f4b30f4c8d60c7772a6f46b2609d60e30d420cc579f1ffe32edb462da 847 kind=0
-module fn fn.wasm sha256:eaa47510e3978192e58c7501163031b884698cf7ca9434ab2326cde7d58e0187 866 kind=1 arity=65
+module fn fn.wasm sha256:27ab83a5b434d90737203a1479c6a96b72231eec02a409d0547015322338b442 1094 kind=1 arity=65
 leaf meta 0 "eve.platform/int32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,7 +22,6 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-sub"
-leaf fn 2 "vs.core/num-band"
-leaf fn 3 "vs.core/num-gt"
+leaf fn 2 "vs.core/num-bnot"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

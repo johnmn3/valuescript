@@ -1,24 +1,68 @@
 == fn
 vs-pos 1 relative
-380 2 2 18 2 41
+380 2 -46 65 -46 72
 466 2 2 15 2 44
 559 2 2 11 2 81
-561 2 -38 79 -38 86
-596 2 -36 87 -36 94 vs.analyzer-scope/quoted-form
+561 2 2 58 2 75
+596 2 -5 54 -5 85 vs.analyzer-scope/quoted-form
+600 2 -45 28 -45 49
+602 2 -5 54 -5 85 vs.analyzer-scope/quoted-form
+776 2 -52 64 -52 115
+781 2 -5 54 -5 85 vs.analyzer-scope/quoted-form
+902 2 -58 25 -58 116 and
+906 2 -39 28 -39 49
+953 2 -58 25 -58 116 and
+957 2 -39 28 -39 49
+998 2 -58 25 -58 116 and
+1002 2 -39 28 -39 49
+1040 2 -58 25 -58 116 and
+1044 2 -39 28 -39 49
+1083 2 -5 54 -5 85 vs.analyzer-scope/quoted-form
+1140 2 -42 36 -42 53
+1145 2 -5 54 -5 85 vs.analyzer-scope/quoted-form
+1292 2 -55 52 -55 81
+1363 2 -5 54 -5 85 vs.analyzer-scope/quoted-form
 1407 2 2 11 2 81
 1413 2 2 3 9 16
 1415 2 3 14 3 32
 1466 2 3 9 3 33
+1547 2 -44 47 -44 54
 1627 2 3 5 9 15
-1634 2 5 16 5 32 vs.analyzer-scope/ns-qual-name
+1634 2 -45 53 -45 65
+1647 2 5 16 5 32 vs.analyzer-scope/ns-qual-name
+1785 2 -36 87 -36 94
+1792 2 5 16 5 32 vs.analyzer-scope/ns-qual-name
 1805 2 5 7 9 14
 1807 2 6 15 6 34 vs.analyzer-scope/nsc-registered
+2034 2 -52 88 -52 108
+2044 2 6 15 6 34 vs.analyzer-scope/nsc-registered
+2100 2 -52 31 -52 116
+2132 2 6 15 6 34 vs.analyzer-scope/nsc-registered
+2177 2 -52 91 -52 101
+2182 2 6 15 6 34 vs.analyzer-scope/nsc-registered
+2249 2 -37 50 -37 75
+2251 2 -36 30 -36 37
+2258 2 6 15 6 34 vs.analyzer-scope/nsc-registered
+2277 2 -38 79 -38 86
+2282 2 6 15 6 34 vs.analyzer-scope/nsc-registered
+2336 2 -51 27 -51 53
+2342 2 6 15 6 34 vs.analyzer-scope/nsc-registered
 2348 2 5 7 9 14
 2350 2 7 13 7 21
 2487 2 7 9 9 13
 2489 2 8 20 8 32
 2498 2 8 11 8 56
 2500 2 8 34 8 52 vs.analyzer-scope/nsc-register!
+2619 2 -41 23 -41 73 and
+2659 2 -45 23 -45 75 and
+2664 2 -41 23 -41 73 and
+2673 2 -45 50 -45 74
+2678 2 -41 23 -41 73 and
+2688 2 8 34 8 52 vs.analyzer-scope/nsc-register!
+2698 2 -41 28 -41 49
+2702 2 8 34 8 52 vs.analyzer-scope/nsc-register!
+2773 2 -52 68 -52 87
+2792 2 8 34 8 52 vs.analyzer-scope/nsc-register!
 3030 2 8 11 8 56
 3033 2 7 9 9 13
 3037 2 3 5 9 15

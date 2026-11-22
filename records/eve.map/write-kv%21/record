@@ -3,7 +3,7 @@ name eve.map/write-kv!
 source vendor/eve/src/eve/map.cljc
 span sha256:699a5d52c6b10f9dfef6a3143c48bac46a930e32568f5c92cdfed7f08b6992d5 495
 module meta meta.wasm sha256:99879701114d0a2e5eff2e5cc67ba3464165057d97d5ec6c90ba8a0bf546c5de 879 kind=0
-module fn fn.wasm sha256:8499c5a0cc4876596787e19a423850cece10358cf202158a1cc3955a49b43309 8010 kind=1 arity=69
+module fn fn.wasm sha256:1d0cbd0e4c1b8757f84f1a32f8ae2c116bfad178d7e8c560375b4821ba4dfcfa 13545 kind=1 arity=69
 module clo-123733537e337416 clo-123733537e337416.wasm sha256:fce55ce6b8ae32570abb0f92224ffc1aaf5c906848c07db8126261dfc634a8b0 590 kind=1 cid=clo-123733537e337416 capc=0 argc=2 arity=66
 module clo-6c8958af04c63109 clo-6c8958af04c63109.wasm sha256:70995abbdd2f15bc863c0f96938f3e28c7ad3fadf4c419ce73484e75221d5e53 667 kind=1 cid=clo-6c8958af04c63109 capc=2 argc=2 arity=68
 leaf meta 0 "eve.map/write-kv!"
@@ -32,20 +32,18 @@ leaf fn 1 "number?"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-band"
-leaf fn 6 "vs.core/num-zero?"
-leaf fn 7 "vs.core/num-uint"
-leaf fn 8 "mmap/store-i32!"
-leaf fn 9 "mmap/i32!"
-leaf fn 10 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 11 "vs.core/num-pos?"
-leaf fn 12 "vs.core/num-lt"
-leaf fn 13 "aget"
-leaf fn 14 "mmap/u8!"
-leaf fn 15 "vs.core/num-inc"
-leaf fn 16 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 17 "mmap/i32"
-leaf fn 18 "vs.core/num-ushr"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "vs.core/num-uint"
+leaf fn 7 "mmap/store-i32!"
+leaf fn 8 "mmap/i32!"
+leaf fn 9 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 10 "vs.core/num-pos?"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "aget"
+leaf fn 13 "mmap/u8!"
+leaf fn 14 "vs.core/num-inc"
+leaf fn 15 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 16 "mmap/i32"
 leaf clo-123733537e337416 0 "nth"
 leaf clo-123733537e337416 1 "alength"
 leaf clo-123733537e337416 2 "vs.core/num-add"
@@ -55,4 +53,4 @@ inline eve.map/bytes-length
 inline eve.slab-io/write-bytes!
 inline eve.slab-io/write-i32!
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

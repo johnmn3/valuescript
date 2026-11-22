@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xv-start
 source src/vs/core.vs
 span sha256:74599492b0323947f153e976c0a7ddc8ba87b4f99681384fbee83376821e40cb 206
-order 278
+order 867
 module fn fn.wasm sha256:6e8f78959b52e00d5dee998cef90d3f8c34720ab2f262f34b6bf8fdb5f17cec8 1045 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-hof-at"

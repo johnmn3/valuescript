@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/prog-h-ns-own
 source src/vs/core.vs
 span sha256:ff6c7dc5a7c14a908830a79507ad2604474ebebe2bd9addcc77e0f1bed31d6dc 353
-order 676
+order 1761
 module fn fn.wasm sha256:7926e7a58b1e279cbd061f453104accad027b37e9651057562cfca7f58e013b7 1303 kind=1
-module fn.1 fn.1.wasm sha256:7926e7a58b1e279cbd061f453104accad027b37e9651057562cfca7f58e013b7 1303 kind=1
 leaf fn 0 "clojure.core"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/prog-h-core-name?"
@@ -21,22 +20,6 @@ leaf fn 12 "vs.core/rt-mksym2"
 leaf fn 13 "/"
 leaf fn 14 "vs.core/rt-scat"
 leaf fn 15 "vs.core/prog-h-doc-find"
-leaf fn.1 0 "clojure.core"
-leaf fn.1 1 "values-equal"
-leaf fn.1 2 "vs.core/prog-h-core-name?"
-leaf fn.1 3 "vs.core/rt-var-named"
-leaf fn.1 4 "vs.core/rt-nil"
-leaf fn.1 5 "vs.core/prog-h-ns-db"
-leaf fn.1 6 "nss"
-leaf fn.1 7 "vs.core/rt-map0"
-leaf fn.1 8 "vs.core/-c2-get3"
-leaf fn.1 9 "vs.core/rt-nil?"
-leaf fn.1 10 "interns"
-leaf fn.1 11 "vs.core/rt-map?"
-leaf fn.1 12 "vs.core/rt-mksym2"
-leaf fn.1 13 "/"
-leaf fn.1 14 "vs.core/rt-scat"
-leaf fn.1 15 "vs.core/prog-h-doc-find"
 inline vs.core/prog-h-ns-get
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -1,9 +1,9 @@
 vs-record 1
 name vs.analyzer/ses-load-now?
 source src/vs/analyzer.vs
-span sha256:9b0338a38a989bdc18e23401827adb756837c4b534a99bd7ec4c4c870880796d 3297
-order 1121
-module fn fn.wasm sha256:330bb8e39d94cd7b8c0d0ada78523afdfa461753b7b22b0078bf3d56eb884980 4451 kind=1
+span sha256:e8ee8154d38a1dcd871547f47da78a445df6ea02404c164013ad8d5af9ec0b5e 4254
+order 1124
+module fn fn.wasm sha256:a7fbbe3c8fbd1e1361a8833f81c7f52eb3556e4263b2b3d4407b63fe9c197ee2 5568 kind=1
 leaf fn 0 "vs.analyzer/ses-saw-defmacro"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -22,9 +22,18 @@ leaf fn 14 "vs.core/prog-h-load-ns"
 leaf fn 15 "vs.analyzer/mx-table"
 leaf fn 16 "/"
 leaf fn 17 "str"
-leaf fn 18 "defonce"
-leaf fn 19 "ns"
-leaf fn 20 "in-ns"
+leaf fn 18 "vs.analyzer/ses-file-defs"
+leaf fn 19 "count"
+leaf fn 20 "vs.analyzer/ses-io-form?"
+leaf fn 21 "nth"
+leaf fn 22 "vs.analyzer/rd-reads?"
+leaf fn 23 "identity"
+leaf fn 24 "conj"
+leaf fn 25 "reset!"
+leaf fn 26 "defonce"
+leaf fn 27 "ns"
+leaf fn 28 "in-ns"
+inline vs.analyzer/ses-file-work?
 inline vs.analyzer/ses-ns-has-macro?
 layout value
-minter bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220 cutoff=33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

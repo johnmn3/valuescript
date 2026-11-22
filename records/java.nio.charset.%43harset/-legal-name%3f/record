@@ -2,7 +2,7 @@ vs-record 1
 name java.nio.charset.Charset/-legal-name?
 source src/java/nio/charset/Charset.vs
 span sha256:4fba8a1ed14484c85f87dfa895cf520ec1a512110d13c5f1b195015b3b3acc14 303
-order 1007452
+order 1007461
 module fn fn.wasm sha256:73f83b302806001dba13787deb908237628e2875dfc0e4d1d9ae7bf6ac8d5c49 2551 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "count"
@@ -17,4 +17,4 @@ leaf fn 9 "greater-or-equal"
 leaf fn 10 "less-or-equal"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

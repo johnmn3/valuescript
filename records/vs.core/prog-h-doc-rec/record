@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-doc-rec
 source src/vs/core.vs
 span sha256:3abfb68db741dff036e11d51b08f17e367cb700b4d67dfba098ef95c9c0b57d4 296
-order 2686
+order 2735
 module fn fn.wasm sha256:6535ff8db962f2fe94bd77f1c4fbb48ce80bb80f895774321ddfe617685627c1 820 kind=1
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "\x1f"
@@ -13,4 +13,4 @@ leaf fn 5 "\x1e"
 leaf fn 6 "vs.core/rt-nil?"
 leaf fn 7 "vs.core/rt-strlen"
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

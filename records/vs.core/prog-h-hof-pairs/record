@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-pairs
 source src/vs/core.vs
 span sha256:40307a52309d05cfbc8f25f4196314b943ea13d67fa8f9ebb6736d6d539de51b 608
-order 920
+order 938
 module fn fn.wasm sha256:f9f3571524323e3bc3da0305b36dacc8d71cd9c028767afb9d40c3de8de1bff6 1175 kind=1
 leaf fn 0 "vs.core/prog--even?"
 leaf fn 1 "vs.core/rt-clo-name"
@@ -17,4 +17,4 @@ leaf fn 9 "vs.core/rt-nil"
 leaf fn 10 "vs.core/rt-call3"
 inline vs.core/prog-h-hof-nth
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

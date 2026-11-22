@@ -10,6 +10,11 @@ vs-pos 1 relative
 790 2 6 13 6 37 vs.jit-wasm/w5-ah-cand?
 1119 2 6 9 9 31
 1121 2 7 24 7 38 vs.jit-wasm/-vnth
+1290 2 -2 23 -2 34 vs.jit-wasm/-vcount
+1297 2 7 24 7 38 vs.jit-wasm/-vnth
+1604 2 -4 30 -4 37
+1608 2 -29 37 -29 44 vs.jit-wasm/call-arg
+1673 2 7 24 7 38 vs.jit-wasm/-vnth
 2069 2 7 21 7 44
 2102 2 7 11 8 121
 2104 2 8 20 8 27

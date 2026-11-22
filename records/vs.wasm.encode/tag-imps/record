@@ -3,7 +3,7 @@ name vs.wasm.encode/tag-imps
 source src/vs/wasm/encode.vs
 span sha256:96486f4e39cbf3c133232e712f44e696c4f3dc0d9b2f18458da8a00558a48a81 462
 order 175
-module fn fn.wasm sha256:60ea11fb312cda7f49f35da2412bbd9e39cbc27ee28d29f5496d91eddb6fefa6 1771 kind=1
+module fn fn.wasm sha256:e626a8712db58d2014716e25dc4e7b63ccfd8a8772e5897f1d276fa39a1aca12 1806 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "count"
 leaf fn 2 "t"
@@ -28,4 +28,4 @@ inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/qual
 inline vs.wasm.encode/vidx
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

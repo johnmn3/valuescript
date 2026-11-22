@@ -1,10 +1,6 @@
 == fn
 vs-pos 1 relative
-341 2 -17 5 -17 54 vs.core/prog-h-host-obj?
-739 2 -24 3 -7 13 cond
-743 2 -17 5 -17 54 vs.core/prog-h-host-obj?
-835 2 -14 49 -14 83
-1033 2 -17 5 -17 54 vs.core/prog-h-host-obj?
+341 2 1 33 1 53 vs.core/prog-h-host-obj?
 1343 2 1 29 1 97
 1345 2 1 57 1 87
 1353 2 1 78 1 86

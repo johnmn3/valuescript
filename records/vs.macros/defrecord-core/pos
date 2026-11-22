@@ -12,7 +12,7 @@ vs-pos 1 relative
 944 2 6 7 41 112
 946 2 8 23 8 56
 955 2 6 7 41 112
-957 2 -21 11 -21 33 vs.macros/arr-push
+957 2 -11 49 -11 65 vs.macros/arr-push
 971 2 9 23 9 49 vs.macros/-sym
 986 2 6 7 41 112
 988 2 10 23 10 40 vs.macros/tmp-sym
@@ -92,7 +92,11 @@ vs-pos 1 relative
 7579 2 41 33 41 107 vs.macros/-acc-into
 7796 2 41 21 41 108 vs.macros/-make-list
 8242 2 39 13 41 109 vs.macros/-list3
+8701 2 -113 32 -113 44 vs.macros/-sym
+8714 2 39 13 41 109 vs.macros/-list3
 8728 2 37 11 41 110 vs.macros/-list4
+9011 2 -116 38 -116 71 vs.macros/-list2
+9212 2 37 11 41 110 vs.macros/-list4
 9224 2 24 9 41 111 vs.macros/-list4
 9720 2 4 5 41 113
 9721 2 2 3 41 114

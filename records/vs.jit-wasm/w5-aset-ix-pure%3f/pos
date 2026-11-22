@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
 341 2 2 7 2 33 vs.jit-wasm/w5-rung-simple?
-710 2 -100 32 -100 49 vs.jit-wasm/call-arg
+710 2 2 3 6 94
 712 2 1 1 6 95 defn
-716 2 -100 32 -100 49 vs.jit-wasm/call-arg
+716 2 2 3 6 94
 717 2 -4 18 -4 38 vs.jit-wasm/w5-rung-op
 886 2 4 5 6 93
 888 2 5 12 5 22
@@ -22,5 +22,5 @@ vs-pos 1 relative
 1896 2 6 69 6 86 vs.jit-wasm/call-arg
 1953 2 6 52 6 91 vs.jit-wasm/w5-rung-simple?
 2244 2 5 7 6 92 and
-2264 2 -100 32 -100 49 vs.jit-wasm/call-arg
+2264 2 2 3 6 94
 2265 0 0 0 0 0

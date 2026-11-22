@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/ISeq--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:878f979c5ec3dd0d083a0d7763ae38e16f0bb417f37f21359035a277b1203376 49
-order 1008105
+order 1008114
 module fn fn.wasm sha256:40ed3f4bf042f0c135b54ecc8df57e6fb0eb7178d50abf6bd4bf011b7948524a 2744 kind=1 arity=65
 module clo-4acda65eef8df501 clo-4acda65eef8df501.wasm sha256:eab31de7d9164aeb70b4e50bea497c304e49be59bf72f70435704f0ea6459d20 5402 kind=1 cid=clo-4acda65eef8df501 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
@@ -112,4 +112,4 @@ leaf clo-4acda65eef8df501 66 "vs.core/prog-h-throwable"
 leaf clo-4acda65eef8df501 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

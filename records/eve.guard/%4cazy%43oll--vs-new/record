@@ -2,13 +2,12 @@ vs-record 1
 name eve.guard/LazyColl--vs-new
 source vendor/eve/src/eve/guard.clj
 span sha256:46460f625937db8aa6127c81869a555a7732a605f02eac27c2a00ef62cbdaa41 1332
-order 1007959
-module fn fn.wasm sha256:01620c9818c9a3fae1576cb0526f36aed0c3a9e20bb81b35748267a51c631b23 563 kind=1 arity=66
+order 1007968
+module fn fn.wasm sha256:298e4fe4150b531efa269c831446b96084b341b84d67f7f5b95be887d52553ac 515 kind=1 arity=66
 leaf fn 0 "eve.guard/LazyColl--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1183633495"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
-leaf fn 4 "vs.core/rt-dbl-bits"
-leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf fn 4 "vs.core/rt-struct-set-mut"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

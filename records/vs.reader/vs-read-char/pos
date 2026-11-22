@@ -83,6 +83,10 @@ vs-pos 1 relative
 4709 2 25 33 25 59 vs.reader/vs-read-char-uhex
 5179 2 -9 38 -9 63
 5180 2 26 7 26 30 vs.reader/vs-octal-char?
+5304 2 -87 31 -87 42
+5306 2 26 7 26 30 vs.reader/vs-octal-char?
+5393 2 -87 43 -87 75
+5397 2 26 7 26 30 vs.reader/vs-octal-char?
 5682 2 -9 38 -9 63
 5684 2 26 31 26 58
 5693 2 -9 38 -9 63

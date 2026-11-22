@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Collections/unmodifiableCollection
 source src/java/util/Collections.vs
 span sha256:c86432f0a367ae77fd0c03c87ce945993ee904f62c276d341bd1eaef3b4c4c11 84
-order 1007311
+order 1007320
 module fn fn.wasm sha256:fc2d393567183e9e3db51706ad5f60ebc07a713dbd872d05beebaab8fe6c8738 960 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
@@ -17,4 +17,4 @@ leaf fn 9 "\x02:backing"
 leaf fn 10 "java.util.Collections$UnmodifiableList"
 leaf fn 11 "assoc"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

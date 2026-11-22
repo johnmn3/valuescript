@@ -1,20 +1,30 @@
 == fn
 vs-pos 1 relative
 369 2 2 7 2 24 vs.macros/sym-named?
-436 2 -18 92 -18 146
+436 2 -40 19 -39 80
 443 2 2 7 2 24 vs.macros/sym-named?
-796 2 -17 61 -17 140
-821 2 2 7 2 24 vs.macros/sym-named?
+450 2 -40 19 -39 80
+455 2 2 7 2 24 vs.macros/sym-named?
+462 2 -54 17 -39 81
+474 2 2 7 2 24 vs.macros/sym-named?
+552 2 -39 44 -39 61 vs.macros/-make-vector
+554 2 2 7 2 24 vs.macros/sym-named?
+712 2 -92 83 -92 123
+764 2 2 7 2 24 vs.macros/sym-named?
 836 2 2 3 2 76 or
-866 2 -17 47 -17 141 vs.macros/-make-vector
-891 2 -19 97 -19 112
-903 2 -19 60 -19 113 vs.macros/-acc-push
-918 2 2 3 2 76 or
+866 2 -34 30 -32 68 vs.macros/-list4
+871 2 2 3 2 76 or
 925 2 2 36 2 74
 939 2 2 25 2 75 vs.macros/-val-eq
-1106 2 -18 54 -18 148 vs.macros/-make-vector
-1116 2 2 25 2 75 vs.macros/-val-eq
-1122 2 -21 54 -21 69
-1173 2 2 25 2 75 vs.macros/-val-eq
+978 2 -35 30 -35 42 vs.macros/-sym
+1030 2 2 25 2 75 vs.macros/-val-eq
+1108 2 -35 63 -35 110
+1115 2 2 25 2 75 vs.macros/-val-eq
+1134 2 -19 38 -18 152 vs.macros/-acc-push
+1146 2 2 25 2 75 vs.macros/-val-eq
+1147 2 -18 83 -18 90 vs.macros/-acc0
+1159 2 2 25 2 75 vs.macros/-val-eq
+1236 2 -34 38 -34 49 vs.macros/-sym
+1240 2 2 25 2 75 vs.macros/-val-eq
 1242 2 2 3 2 76 or
 1243 0 0 0 0 0

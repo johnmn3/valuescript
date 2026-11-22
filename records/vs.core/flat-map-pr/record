@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/flat-map-pr
 source src/vs/core.vs
 span sha256:f3c9320191fb479f867f6aac5e4a28f4e6a541db23e85a8667adcd44516f30b6 477
-order 2574
+order 2601
 module fn fn.wasm sha256:97e6eba4fbc9808cc050d52bb2b484aed6f3ec3c96917fd4d0f3b4ad05426540 1907 kind=1
 leaf fn 0 "vs.core/flat-map-geom"
 leaf fn 1 "vs.core/rt-seqat"
@@ -21,4 +21,4 @@ leaf fn 13 "}"
 inline vs.core/flat-map-key
 inline vs.core/flat-map-ord
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.core/prog-h-re-seq-next
+source src/vs/core.vs
+span sha256:c2083ddc34d2929f859f80bd9e3f79b2664ec8b3ec3fb012e8e764615c0e4f6a 191
+order 2034
+module fn fn.wasm sha256:a3a384dfede3dc4b1eb8a62265b568d4da8a4ed4523415b39a5aacd428529686 487 kind=1
+leaf fn 0 "vs.core/rt-hof-at"
+leaf fn 1 "vs.core/rt-re-seq-from"
+leaf fn 2 "vs.core/prog-h-re-seq-cells"
+layout none
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

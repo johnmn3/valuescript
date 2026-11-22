@@ -30,9 +30,9 @@ vs-pos 1 relative
 958 2 5 7 7 50
 960 2 -9 24 -9 48
 968 2 6 9 6 70 vs.core/prog--mapv
-1543 2 5 7 7 50
-1544 2 7 24 7 48 vs.core/prog--ns-publics--1
-1908 2 7 9 7 49 vs.core/prog--keys--1
-1923 2 5 7 7 50
-1924 2 4 5 7 51
-1931 0 0 0 0 0
+1544 2 5 7 7 50
+1545 2 7 24 7 48 vs.core/prog--ns-publics--1
+1909 2 7 9 7 49 vs.core/prog--keys--1
+1924 2 5 7 7 50
+1925 2 4 5 7 51
+1932 0 0 0 0 0

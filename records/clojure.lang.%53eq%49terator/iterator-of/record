@@ -2,7 +2,7 @@ vs-record 1
 name clojure.lang.SeqIterator/iterator-of
 source src/clojure/lang/SeqIterator.vs
 span sha256:0a33d1d16f4880c367cb4276e77b5ad95a401a35c80de4dfda985ac37aa7a3f7 93
-order 1006843
+order 1006852
 module fn fn.wasm sha256:2ae262001e790e8ffac1a70c34176c20034e358464a96d7c759348c6e9476350 468 kind=1 arity=65
 module clo-a18e80f4bef3ad39 clo-a18e80f4bef3ad39.wasm sha256:dd02228f38fc8d3b4e66d14d9d8f8f5d7f09981d9768c7a7ef71ff53dd661eaf 378 kind=1 cid=clo-a18e80f4bef3ad39 capc=0 argc=1 arity=65
 module clo-c2f072e565b8d248 clo-c2f072e565b8d248.wasm sha256:9988117e0c8c67ff9495270ef353f5b73440717cef2a74f5bfddf69a012aa069 744 kind=1 cid=clo-c2f072e565b8d248 capc=0 argc=1 arity=65
@@ -44,4 +44,4 @@ leaf clo-75d6c4bef7d77da9 3 "next"
 leaf clo-75d6c4bef7d77da9 4 "reset!"
 leaf clo-75d6c4bef7d77da9 5 "first"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

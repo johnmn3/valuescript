@@ -3,34 +3,31 @@ name vs.wasm.backend/numstr-value
 source src/vs/wasm/backend.vs
 span sha256:8b2f9056e6140280f1b83e90e04248a5c90bccdd8f51e4cd62b01bf3d3b4a886 1150
 order 67
-module fn fn.wasm sha256:e4f3b886dae90ab40b29d65f79543618886e187d7b9af5ff80702b7a5ac5dc03 3146 kind=1
+module fn fn.wasm sha256:539572d3136695f6d4b3aeb1650ee0fc25f25297027acde7105c6ecb43c264fe 3129 kind=1
 module clo-e2c956173742b046 clo-e2c956173742b046.wasm sha256:abaf1a4881ebc19bdf4c138540c7d72ef5c32c7358ac52dfd5525b514c558320 637 kind=1 cid=clo-e2c956173742b046 capc=1 argc=1
-leaf fn 0 "value"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.ir/vs-lookup-string"
-leaf fn 3 "identity"
-leaf fn 4 "clo-e2c956173742b046"
-leaf fn 5 "values-equal"
-leaf fn 6 "less-or-equal"
-leaf fn 7 "greater-than"
-leaf fn 8 "vs.wasm.backend/gap-mode"
-leaf fn 9 "lookup-value"
-leaf fn 10 "deref"
-leaf fn 11 "vs.wasm.backend/gap-why-mode"
-leaf fn 12 "VS_UNI_FRAME"
-leaf fn 13 "System/getenv"
-leaf fn 14 "why"
-leaf fn 15 "reset!"
-leaf fn 16 "UNI-GAP"
-leaf fn 17 "w5-emit-literal#numstr: not an integer text (the current frame gaps)"
-leaf fn 18 "println"
-leaf fn 19 "vs.jit-wasm/emit-gap"
-leaf fn 20 "\x02:dsl-gap"
-leaf fn 21 "vs.core/rt-kvmap-own"
-leaf fn 22 "throw-error"
-leaf fn 23 "greater-or-equal"
-leaf fn 24 "w5-emit-literal#numstr: a non-digit (the current frame gaps)"
-inline vs.jit-wasm/ir-lit-int
+leaf fn 0 "vs.ir/vs-lookup-string"
+leaf fn 1 "identity"
+leaf fn 2 "clo-e2c956173742b046"
+leaf fn 3 "values-equal"
+leaf fn 4 "less-or-equal"
+leaf fn 5 "greater-than"
+leaf fn 6 "vs.wasm.backend/gap-mode"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "vs.wasm.backend/gap-why-mode"
+leaf fn 10 "VS_UNI_FRAME"
+leaf fn 11 "System/getenv"
+leaf fn 12 "why"
+leaf fn 13 "reset!"
+leaf fn 14 "UNI-GAP"
+leaf fn 15 "w5-emit-literal#numstr: not an integer text (the current frame gaps)"
+leaf fn 16 "println"
+leaf fn 17 "vs.jit-wasm/emit-gap"
+leaf fn 18 "\x02:dsl-gap"
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "throw-error"
+leaf fn 21 "greater-or-equal"
+leaf fn 22 "w5-emit-literal#numstr: a non-digit (the current frame gaps)"
 inline vs.wasm.backend/gap!
 layout value
-minter 59fb28bfddf2eaf6ddb18a21d6d69d0281cece197cfbe7ad35eaaec33ca1146d cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

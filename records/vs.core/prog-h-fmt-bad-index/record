@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-bad-index
 source src/vs/core.vs
 span sha256:d5751ecd994b6703f94d8db02cb33636a0f964b2d838a4dde5da864f15614e7f 377
-order 2192
+order 2215
 module fn fn.wasm sha256:8cf70e0830fcd95045f39f206b683e56e15e42eb6691559a86765d9ae3257054 756 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "Format argument index: (not representable as int)"
@@ -17,4 +17,4 @@ leaf fn 9 "vs.core/rt-passoc"
 leaf fn 10 "throw-error"
 inline vs.core/prog-h-fmt-ex
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

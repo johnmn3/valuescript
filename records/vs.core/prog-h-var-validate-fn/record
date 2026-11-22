@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-validate-fn
 source src/vs/core.vs
 span sha256:31b4b93015c376b4f5444a6640bb8e2971a720bf0acdbd62265e4c2a88137846 187
-order 1663
+order 1681
 module fn fn.wasm sha256:d3f201bc6980cf9d139f92c4f4997fe19daf4744da7d574d10c5abe11aff817d 597 kind=1
 module clo-de2d06951bda6570 clo-de2d06951bda6570.wasm sha256:5f94473dbaa92154a454d98fc6cf09b86baaa8b69e063bad27234f208b154dfd 1177 kind=1 cid=clo-de2d06951bda6570 capc=0 argc=2
 leaf fn 0 " vs-try-var-validate"
@@ -30,4 +30,4 @@ leaf clo-de2d06951bda6570 16 "vs.core/prog-h-throwable"
 leaf clo-de2d06951bda6570 17 "throw-error"
 inline vs.core/prog-h-var-validate
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

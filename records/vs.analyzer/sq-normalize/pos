@@ -5,6 +5,12 @@ vs-pos 1 relative
 546 2 2 3 8 60 cond
 551 2 -14 5 -14 21
 584 2 4 5 4 19 vs.analyzer/sq-nested?
+682 2 -10 9 -10 28
+693 2 4 5 4 19 vs.analyzer/sq-nested?
+783 2 -10 50 -10 74
+785 2 4 5 4 19 vs.analyzer/sq-nested?
+855 2 -19 16 -19 33
+1038 2 4 5 4 19 vs.analyzer/sq-nested?
 1508 2 2 3 8 60 cond
 1510 2 4 31 4 45
 1545 2 4 20 4 72

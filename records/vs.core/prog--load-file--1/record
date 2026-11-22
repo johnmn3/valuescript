@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--load-file--1
 source src/vs/core.vs
 span sha256:51c61ef5eb890fef0f16b1ad93bb51ef4d6d4ecf8e293dabece9dc9e9a579610 79
-order 963
+order 2394
 module fn fn.wasm sha256:7cc4bccf282825e60bf08319dfcd3d66f013f1e2eaf96707e3f8804c8f758bdc 883 kind=1
 leaf fn 0 " vs-repl"
 leaf fn 1 "vs.core/rt-var-find"
@@ -21,4 +21,4 @@ leaf fn 13 "\x02:load-file"
 leaf fn 14 "vs.core/rt-call2"
 inline vs.core/prog-h-repl
 layout value
-minter a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

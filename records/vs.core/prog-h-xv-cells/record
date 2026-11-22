@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xv-cells
 source src/vs/core.vs
 span sha256:8e42f1afcfaca991ffee4ba9586e7140ca040502e089ead5a834140f5108cb28 356
-order 274
+order 863
 module fn fn.wasm sha256:f159acf82bc4e27ac565089d6702663fa2af033ca5a1cc78d0cc7c8f42537c77 1197 kind=1
 leaf fn 0 "vs.core/lazy-force"
 leaf fn 1 "vs.core/rt-hof-at"

@@ -2,56 +2,42 @@
 vs-pos 1 relative
 367 2 2 3 6 23
 395 2 3 9 3 46
-397 2 -11 37 -11 98 and
+397 2 3 14 3 45
 406 2 3 9 3 46
 437 2 3 5 6 22
 439 2 4 75 4 88
-445 2 -48 102 -48 134 vs.macros/-acc-push
-451 2 4 75 4 88
-497 2 4 48 4 89
+497 2 -22 39 -22 52
 504 2 4 30 4 90 vs.macros/-leg-params
-511 2 -21 48 -21 99
-527 2 4 30 4 90 vs.macros/-leg-params
-548 2 -14 23 -6 39 or
-581 2 4 30 4 90 vs.macros/-leg-params
-585 2 -56 57 -56 69 vs.macros/-acc1
-588 2 4 30 4 90 vs.macros/-leg-params
-589 2 -48 49 -48 75
-655 2 4 30 4 90 vs.macros/-leg-params
-657 2 -4 28 -4 35
-670 2 4 30 4 90 vs.macros/-leg-params
-672 2 -22 39 -22 52
-683 2 4 30 4 90 vs.macros/-leg-params
 718 2 4 16 4 91 vs.macros/-make-vector
-720 2 -14 23 -6 39 or
-910 2 -22 31 -21 101
-917 2 -14 23 -6 39 or
-993 2 -14 19 -4 37
-999 2 -14 23 -6 39 or
-1105 2 4 16 4 91 vs.macros/-make-vector
+919 2 -69 46 -69 57 vs.macros/-sym
+1041 2 -49 19 -45 45 vs.macros/-acc-push
+1046 2 -69 46 -69 57 vs.macros/-sym
+1101 2 4 16 4 91 vs.macros/-make-vector
 1112 2 4 7 5 94
 1114 2 5 16 5 23
-1120 2 -14 27 -10 38 vs.macros/-acc1
-1136 2 -82 85 -82 108
-1173 2 -56 84 -56 101 vs.macros/-leg-syms
-1177 2 -25 13 -25 44
-1210 2 -82 85 -82 108
-1218 2 -25 3 -2 22
-1285 2 -82 85 -82 108
+1120 2 5 71 5 85 vs.macros/-acc1
+1136 2 -24 27 -20 34 vs.macros/-acc-into
+1149 2 -61 45 -61 58 vs.macros/-sym
 1320 2 5 48 5 90 vs.macros/-make-list
-1585 2 -57 54 -57 70
-1591 2 5 48 5 90 vs.macros/-make-list
-1603 2 -69 46 -69 57 vs.macros/-sym
-1661 2 5 48 5 90 vs.macros/-make-list
+1556 2 -41 38 -41 132
+1560 2 5 48 5 90 vs.macros/-make-list
+1649 2 -57 26 -56 105 vs.macros/-list4
+1653 2 5 48 5 90 vs.macros/-make-list
+1672 2 -47 37 -47 84
+1680 2 5 48 5 90 vs.macros/-make-list
 1714 2 5 37 5 91 vs.macros/-list2
-1889 2 -46 87 -46 104 vs.macros/-leg-syms
-1894 2 5 37 5 91 vs.macros/-list2
-2030 2 -46 73 -46 105 vs.macros/-make-vector
-2036 2 5 37 5 91 vs.macros/-list2
+1743 2 -86 30 -86 59 vs.macros/-acc2
+1752 2 5 37 5 91 vs.macros/-list2
+1782 2 -56 34 -56 104 vs.macros/-make-list
+1807 2 5 37 5 91 vs.macros/-list2
 2135 2 5 24 5 92 vs.macros/-acc-push
 2148 2 4 7 5 94
 2170 2 3 5 6 22
 2171 2 6 7 6 21 vs.macros/-make-list
+2182 2 -82 51 -82 67 vs.macros/-leg-in?
+2264 2 6 7 6 21 vs.macros/-make-list
+2477 2 -41 114 -41 131 vs.macros/-kw
+2489 2 6 7 6 21 vs.macros/-make-list
 2571 2 3 5 6 22
 2572 2 2 3 6 23
 2573 0 0 0 0 0

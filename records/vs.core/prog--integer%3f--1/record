@@ -11,4 +11,4 @@ leaf fn 3 "vs.core/rt-xnum?"
 leaf fn 4 "vs.core/rt-bigint?"
 inline vs.core/prog-h-pred-int?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

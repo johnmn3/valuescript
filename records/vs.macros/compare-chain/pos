@@ -2,26 +2,25 @@
 vs-pos 1 relative
 349 2 2 12 2 24
 362 2 2 3 6 87
-364 2 -4 54 -4 95
-495 2 3 9 3 26 vs.macros/-cmp-inline?
+364 2 3 9 3 26 vs.macros/-cmp-inline?
+497 2 -7 9 -7 81
+501 2 3 9 3 26 vs.macros/-cmp-inline?
 1181 2 3 5 6 86
-1183 2 4 17 4 47
+1183 2 -10 29 -10 59
 1204 2 4 7 4 48 vs.macros/-cmp-and
-1623 2 -3 17 -3 55 vs.macros/-list3
-1627 2 4 7 4 48 vs.macros/-cmp-and
+1384 2 -4 87 -4 94
+1394 2 4 7 4 48 vs.macros/-cmp-and
+1498 2 -9 9 -9 25 vs.macros/-cmp-inline?
+1510 2 4 7 4 48 vs.macros/-cmp-and
 1644 2 3 5 6 86
 1645 2 5 15 5 34 vs.macros/tmp-sym
-1663 2 -5 15 -5 30 vs.macros/-list3
-1665 2 -8 15 -8 30 vs.macros/-list3
-1669 2 -5 15 -5 30 vs.macros/-list3
-1676 2 5 7 6 85
-1678 2 -7 9 -7 81
+1676 2 -18 5 -18 33
+1678 2 6 17 6 29 vs.macros/-sym
 1694 2 6 9 6 84 vs.macros/-list3
-1696 2 -9 5 -3 58
-1721 2 -35 33 -35 54 vs.macros/-val-eq
+1696 2 6 30 6 42 vs.macros/-vec2
 2115 2 6 9 6 84 vs.macros/-list3
 2117 2 6 53 6 82
-2138 2 6 43 6 83 vs.macros/-cmp-and
+2138 2 -6 15 -6 34 vs.macros/-cmp-and
 2578 2 6 9 6 84 vs.macros/-list3
 3008 2 3 5 6 86
 3009 0 0 0 0 0

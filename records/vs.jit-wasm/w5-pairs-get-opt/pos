@@ -1,30 +1,31 @@
 == fn
 vs-pos 1 relative
 343 2 2 3 5 11
-354 2 -27 9 -27 101
-356 2 3 14 3 29 vs.jit-wasm/-vcount
-500 2 -27 9 -27 101
-593 2 3 14 3 29 vs.jit-wasm/-vcount
-862 2 -27 9 -27 101
+354 2 3 9 3 30
+356 2 -29 7 -29 24
+862 2 3 9 3 30
 893 2 3 5 5 10
 895 2 4 21 4 36 vs.jit-wasm/-vnth
-1034 2 -39 15 -39 34 vs.jit-wasm/ir-call-argc
-1038 2 4 21 4 36 vs.jit-wasm/-vnth
-1316 2 -5 21 -5 36 vs.jit-wasm/-vnth
-1322 2 4 21 4 36 vs.jit-wasm/-vnth
+1139 2 -5 21 -5 36 vs.jit-wasm/-vnth
+1211 2 4 21 4 36 vs.jit-wasm/-vnth
 1843 2 4 14 4 39 vs.jit-wasm/-vnth
-1845 2 -5 11 -5 45
-2264 2 4 14 4 39 vs.jit-wasm/-vnth
-2454 2 -6 9 -6 30
-2590 2 -7 3 -4 13
-2609 2 -6 9 -6 30
-2685 2 4 14 4 39 vs.jit-wasm/-vnth
+1845 2 -39 15 -39 34 vs.jit-wasm/ir-call-argc
+1989 2 -5 79 -5 86
+2082 2 -39 15 -39 34 vs.jit-wasm/ir-call-argc
+2084 2 -35 7 -34 103
+2088 2 -39 15 -39 34 vs.jit-wasm/ir-call-argc
+2273 2 -5 11 -5 45
+2277 2 -39 15 -39 34 vs.jit-wasm/ir-call-argc
+2282 2 -6 9 -6 30
+2354 2 -39 15 -39 34 vs.jit-wasm/ir-call-argc
+2454 2 -7 3 -4 13
+2685 2 -39 15 -39 34 vs.jit-wasm/ir-call-argc
 2703 2 4 11 4 45
 2792 2 4 7 4 88
 2794 2 4 53 4 68 vs.jit-wasm/-vnth
-3742 2 -58 62 -58 83 vs.jit-wasm/-vnth
-4493 2 -34 9 -34 102
-4506 2 -58 62 -58 83 vs.jit-wasm/-vnth
+3742 2 4 46 4 71 vs.jit-wasm/-vnth
+4345 2 -34 9 -34 102
+4356 2 4 46 4 71 vs.jit-wasm/-vnth
 4614 2 4 7 4 88
 4615 2 4 79 4 86
 4627 2 4 7 4 88

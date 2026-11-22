@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-c9-comb
 source src/vs/core.vs
 span sha256:0b44f9f360e1f852e8a963789842f15835da146eef7931c142b618e4e31d221f 1051
-order 36
+order 2626
 module fn fn.wasm sha256:1c593e36e74613b96f52c97e2151926eb5281311da2e4b14cc985cf98e2d8546 2119 kind=1
 module clo-e3a9296c7426d74a clo-e3a9296c7426d74a.wasm sha256:a70b95696aa69c625a18d9f27554ee95591e102969a13c7bdaa084f3aa4d476f 351 kind=1 cid=clo-e3a9296c7426d74a capc=0 argc=2
 module clo-87a12315f687f13f clo-87a12315f687f13f.wasm sha256:e0058b2aa7b81238da0c37fb2baf979f0a07300ed2d841a653b214368598dce9 568 kind=1 cid=clo-87a12315f687f13f capc=0 argc=3

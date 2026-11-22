@@ -2,7 +2,7 @@ vs-record 1
 name java.nio.charset.Charset/-canonical
 source src/java/nio/charset/Charset.vs
 span sha256:3cca773798cd37da563ae3f7d4c123ca38f1695b4315de0b728bc5553d82564c 691
-order 1007454
+order 1007463
 module fn fn.wasm sha256:47bb1be4cd39c73ce26802265f29db2c710bfdd902d40c230b3ddd70e591153a 1180 kind=1 arity=66
 leaf fn 0 "UTF-8"
 leaf fn 1 "map?"
@@ -20,4 +20,4 @@ leaf fn 12 "\x02:cause"
 leaf fn 13 "vs.core/rt-kvmap-own"
 leaf fn 14 "throw-error"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/scalar-block->value
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:1091303e2f17304c4901a8dfd5574480af7532dfaf471d9fbba3c46496c1b436 266
 module meta meta.wasm sha256:3d8aabb9b07b7f8f689b42c4ca148ca52682254646699b362ef1f207abefd517 808 kind=0
-module fn fn.wasm sha256:e4b01bfdafc636a7c7617ffd23060f079233ff3a594bc6698a0596a45c37337e 4814 kind=1 arity=66
+module fn fn.wasm sha256:a24e15354be26eb68467ad6a858beca6aae8b6049c8ce39ea2f24cfaae34e4a0 6328 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/scalar-block->value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,10 +21,10 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/num-ushr"
+leaf fn 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-int"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "java.lang.IllegalArgumentException"
@@ -40,16 +40,17 @@ leaf fn 15 "byte-array"
 leaf fn 16 "vs.core/num-lt"
 leaf fn 17 "mmap/u8"
 leaf fn 18 "vs.core/num-ubyte"
-leaf fn 19 "aset"
-leaf fn 20 "vs.core/num-inc"
-leaf fn 21 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 22 "eve.codec/eve-bytes->value"
-leaf fn 23 "vs.core/num-long"
-leaf fn 24 "vs.core/num-band"
-leaf fn 25 "mmap/i32"
+leaf fn 19 "vs.core/rt-store!"
+leaf fn 20 "vs.core/rt-acc-set"
+leaf fn 21 "aset"
+leaf fn 22 "vs.core/num-inc"
+leaf fn 23 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 24 "eve.codec/eve-bytes->value"
+leaf fn 25 "vs.core/num-long"
+leaf fn 26 "mmap/i32"
 inline eve.codec/decode
 inline eve.deftype-proto.alloc/decode-class-idx
 inline eve.deftype-proto.data/slab-size
 inline eve.slab-io/read-bytes
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

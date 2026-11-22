@@ -10,7 +10,7 @@ vs-pos 1 relative
 859 2 5 12 5 60 or
 948 2 5 36 5 59 vs.macros/-val-eq
 1255 2 5 12 5 60 or
-1256 2 -6 5 -6 20 vs.macros/-coll-form?
+1256 2 -25 12 -25 41 vs.macros/-coll-form?
 1342 2 6 16 6 24
 1399 2 6 12 6 99 or
 1488 2 6 25 6 42 vs.macros/-val-eq
@@ -20,6 +20,6 @@ vs-pos 1 relative
 2280 2 6 72 6 98 vs.macros/-val-eq
 2587 2 -7 66 -7 88
 2588 2 6 12 6 99 or
-2590 2 -6 5 -6 20 vs.macros/-coll-form?
+2590 2 -25 12 -25 41 vs.macros/-coll-form?
 2594 2 2 3 7 11
 2600 0 0 0 0 0

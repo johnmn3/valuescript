@@ -9,12 +9,17 @@ vs-pos 1 relative
 830 2 4 50 4 73
 902 2 4 32 5 115 vs.analyzer-scope/-list-append-off
 904 2 5 63 5 94 vs.analyzer-scope/-nsmod-head!
-1299 2 5 50 5 114 vs.analyzer-scope/-nsmod-tail
+1299 2 -8 15 -8 35 vs.analyzer-scope/-nsmod-tail
+1740 2 -13 35 -13 48 vs.analyzer-scope/-nsmod-new
+1797 2 -8 15 -8 35 vs.analyzer-scope/-nsmod-tail
 2166 2 4 32 5 115 vs.analyzer-scope/-list-append-off
 3045 2 4 5 5 116
 3068 2 2 3 8 9
+3069 2 -7 32 -6 156 vs.analyzer-scope/-list-append-off
+3151 2 2 3 8 9
 3153 2 6 13 6 41 vs.analyzer-scope/nsc-add-alias!
 3421 2 2 3 8 9
 3424 2 7 5 7 39
-3437 2 2 3 8 9
+3437 2 6 5 6 42 when
+3444 2 2 3 8 9
 3449 0 0 0 0 0

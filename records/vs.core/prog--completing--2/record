@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--completing--2
 source src/vs/core.vs
 span sha256:9e9719974bb501bf421fe07d266756deeed9974d9326ab65f42314777a5d6682 177
-order 2115
+order 2137
 module fn fn.wasm sha256:399d1c422ed38934420bdb39f58e2b5c45b9e6eb949fd9ad239ea4db3cec3df3 643 kind=1
 module clo-d058ef96b8339421 clo-d058ef96b8339421.wasm sha256:8f1a229bcd2537b880ab779375e78b2b9d9c5687b293b5a1cfb439331c6c1c80 347 kind=1 cid=clo-d058ef96b8339421 capc=1 argc=0
 module clo-0a38f92b4db25ab5 clo-0a38f92b4db25ab5.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-0a38f92b4db25ab5 capc=0 argc=1
@@ -18,4 +18,4 @@ leaf clo-d058ef96b8339421 0 "vs.core/rt-call0"
 leaf clo-ad03564c7e15d10d 0 "vs.core/rt-call1"
 leaf clo-862c05eee527c703 0 "vs.core/rt-call2"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

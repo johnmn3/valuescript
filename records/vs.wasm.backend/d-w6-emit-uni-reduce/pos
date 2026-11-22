@@ -1,26 +1,26 @@
 == fn
 vs-pos 1 relative
-348 2 4 32 4 59 vs.jit-wasm/ir-interop-target
-362 2 4 13 4 64 vs.wasm.backend/d-host-operand
-381 2 4 3 9 133
-383 2 5 14 5 42
-392 2 4 3 9 133
-394 2 6 17 6 28
-428 2 6 13 7 127
-433 2 6 34 7 126
-435 2 6 58 6 87
-444 2 6 34 7 126
-456 2 6 13 7 127
-457 2 4 3 9 133
-459 2 8 40 8 50 vs.wasm.backend/cx-mb
-472 2 -5 15 -4 129
-479 2 8 14 9 121 vs.wasm.backend/call-fi
-481 2 9 15 9 120
-483 2 9 33 9 65
-492 2 9 15 9 120
-494 2 9 89 9 114 vs.jit-wasm/uni-reduce-init
-541 2 -7 46 -7 134 vs.wasm.backend/d-host-operand
-560 2 9 15 9 120
-567 2 8 14 9 121 vs.wasm.backend/call-fi
-589 2 8 5 9 132
-608 0 0 0 0 0
+348 2 4 32 4 59
+357 2 4 13 4 64 vs.wasm.backend/d-host-operand
+376 2 4 3 9 133
+378 2 5 14 5 42
+387 2 4 3 9 133
+389 2 6 17 6 28
+423 2 -3 13 -3 20
+428 2 6 34 7 126
+430 2 6 58 6 87
+439 2 6 34 7 126
+451 2 -3 13 -3 20
+452 2 4 3 9 133
+454 2 8 40 8 50 vs.wasm.backend/cx-mb
+467 2 -2 11 -2 111
+474 2 8 14 9 121 vs.wasm.backend/call-fi
+476 2 9 15 9 120
+478 2 9 33 9 65
+487 2 9 15 9 120
+489 2 9 89 9 114
+499 2 9 70 9 119 vs.wasm.backend/d-host-operand
+518 2 9 15 9 120
+525 2 8 14 9 121 vs.wasm.backend/call-fi
+547 2 8 5 9 132
+566 0 0 0 0 0

@@ -3,8 +3,8 @@ name eve.hamt-util/mix32b
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:18ad7687bca023ce851e201cf300a02bcafc0df2df39d58758029fdf0cb9eafa 400
 module meta meta.wasm sha256:85c2dd765d4518dbd5f7eb15b18609bc083b96d71fd79193540d549affba2db7 906 kind=0
-module fn fn.wasm sha256:d4f3fc9f3abd5cb2c2cadf75a9441e9d1302433e061b644a5c3af7c314d2aacd 23859 kind=1 arity=70
-module clo-d3176d4b80d6c005 clo-d3176d4b80d6c005.wasm sha256:158e9fe6918384cea379aa4169ae1d2f4f6fa76832544213fa84d80f2d55a168 6829 kind=1 cid=clo-d3176d4b80d6c005 capc=1 argc=1 arity=66
+module fn fn.wasm sha256:30d60b8690e592e82059f291f8e74bc43bc73cddd1bcc4467c7fd6e8f209ed2e 44959 kind=1 arity=70
+module clo-d3176d4b80d6c005 clo-d3176d4b80d6c005.wasm sha256:d6e49b87d2906bddedf74e0b94c4e52de8a5ef4b0896e1b46e8c3345486d0608 15336 kind=1 cid=clo-d3176d4b80d6c005 capc=1 argc=1 arity=66
 module clo-56d0275bebbda02a clo-56d0275bebbda02a.wasm sha256:404be5d084e4cfb5628cdf72f601605316933e2e1524fbc30f28896afdb76af3 713 kind=1 cid=clo-56d0275bebbda02a capc=2 argc=2 arity=68
 module clo-6d61fd693f82d830 clo-6d61fd693f82d830.wasm sha256:38f071613ba331e160e9546b198d87a398233dd7e0549e0cd787b458a549780a 647 kind=1 cid=clo-6d61fd693f82d830 capc=1 argc=1 arity=66
 leaf meta 0 "eve.hamt-util/mix32b"
@@ -38,12 +38,10 @@ leaf fn 5 "vs.core/num-ge"
 leaf fn 6 "vs.core/num-sub"
 leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "aget"
-leaf fn 9 "vs.core/num-band"
+leaf fn 9 "vs.core/num-bnot"
 leaf fn 10 "vs.core/num-mul"
 leaf fn 11 "identity"
-leaf fn 12 "vs.core/num-bxor"
-leaf fn 13 "vs.core/num-ushr"
-leaf fn 14 "vs.core/num-long"
+leaf fn 12 "vs.core/num-long"
 leaf clo-d3176d4b80d6c005 0 "nth"
 leaf clo-d3176d4b80d6c005 1 "eve.hamt-util/pow2-table"
 leaf clo-d3176d4b80d6c005 2 "lookup-value"
@@ -52,16 +50,14 @@ leaf clo-d3176d4b80d6c005 4 "vs.core/num-quot"
 leaf clo-d3176d4b80d6c005 5 "vs.core/num-mod"
 leaf clo-d3176d4b80d6c005 6 "vs.core/num-mul"
 leaf clo-d3176d4b80d6c005 7 "vs.core/num-add"
-leaf clo-d3176d4b80d6c005 8 "vs.core/num-bxor"
-leaf clo-d3176d4b80d6c005 9 "vs.core/num-band"
-leaf clo-d3176d4b80d6c005 10 "vs.core/num-ushr"
-leaf clo-d3176d4b80d6c005 11 "identity"
-leaf clo-d3176d4b80d6c005 12 "eve.hamt-util/xxh3-secret"
-leaf clo-d3176d4b80d6c005 13 "aget"
-leaf clo-d3176d4b80d6c005 14 "eve.hamt-util/prime32-1"
-leaf clo-d3176d4b80d6c005 15 "eve.hamt-util/mul128"
-leaf clo-d3176d4b80d6c005 16 "second"
-leaf clo-d3176d4b80d6c005 17 "vs.core/num-long"
+leaf clo-d3176d4b80d6c005 8 "vs.core/num-bnot"
+leaf clo-d3176d4b80d6c005 9 "identity"
+leaf clo-d3176d4b80d6c005 10 "eve.hamt-util/xxh3-secret"
+leaf clo-d3176d4b80d6c005 11 "aget"
+leaf clo-d3176d4b80d6c005 12 "eve.hamt-util/prime32-1"
+leaf clo-d3176d4b80d6c005 13 "eve.hamt-util/mul128"
+leaf clo-d3176d4b80d6c005 14 "second"
+leaf clo-d3176d4b80d6c005 15 "vs.core/num-long"
 leaf clo-56d0275bebbda02a 0 "clo-5b490bf25cb44703"
 leaf clo-56d0275bebbda02a 1 "range"
 leaf clo-56d0275bebbda02a 2 "reduce"
@@ -74,4 +70,4 @@ inline eve.hamt-util/add64
 inline eve.hamt-util/read-u64le
 inline eve.hamt-util/xor64
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

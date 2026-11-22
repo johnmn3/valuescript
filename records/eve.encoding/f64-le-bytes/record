@@ -3,7 +3,7 @@ name eve.encoding/f64-le-bytes
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:9482550384ca9623027da24eb6fab0e1e81a448415722b0730a092455b4e99aa 60
 module meta meta.wasm sha256:777b58faf27fd02064a302b180b36ec94251632bd81f23f20633a89e0ed19deb 646 kind=0
-module fn fn.wasm sha256:28b89b5fa9fd62023604a5059308166bfe48973736c4c722cf7768339b45fc3b 1150 kind=1 arity=65
+module fn fn.wasm sha256:edb079970c5ceff94b6204242ab962bf4389bdf85013ebe7313af32ffdae8997 1317 kind=1 arity=65
 leaf meta 0 "eve.encoding/f64-le-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,9 +29,11 @@ leaf fn 8 "vs.core/rt-lng-bits"
 leaf fn 9 "vs.core/num-add"
 leaf fn 10 "mmap/u8"
 leaf fn 11 "vs.core/num-ubyte"
-leaf fn 12 "aset"
-leaf fn 13 "vs.core/num-inc"
+leaf fn 12 "vs.core/rt-store!"
+leaf fn 13 "vs.core/rt-acc-set"
+leaf fn 14 "aset"
+leaf fn 15 "vs.core/num-inc"
 inline eve.encoding/cell
 inline eve.encoding/cell->bytes
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -3,7 +3,7 @@ name eve.slab-io/bitmap-alloc-cas!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:020c1770bbdc6817bcc6f99418e21efec3410533863eb7adb94b29f2063d6804 501
 module meta meta.wasm sha256:71251e48174f12dfba9fd25fbf9e75a80bdf8ada8925f3a94b1eeaeea41e1e90 803 kind=0
-module fn fn.wasm sha256:69cdaddd6a53b09894727dbb20f4d0b2d6d6369a408dd7f35d03d71c8ac00441 2218 kind=1 arity=67
+module fn fn.wasm sha256:0a3b75da98784e448fd665f3cdf579f7b65c8a134dc6fbe214f384c73ca971cc 2461 kind=1 arity=67
 leaf meta 0 "eve.slab-io/bitmap-alloc-cas!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,14 +27,8 @@ leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "eve.mem/imr-bitmap-alloc-cas!"
-leaf fn 5 "vs.core/num-ushr"
-leaf fn 6 "vs.core/num-band"
-leaf fn 7 "vs.core/num-shl"
-leaf fn 8 "mmap/load-i32"
-leaf fn 9 "vs.core/num-zero?"
-leaf fn 10 "vs.core/num-bor"
-leaf fn 11 "vs.core/num-uint"
-leaf fn 12 "mmap/cas-i32!"
-leaf fn 13 "vs.core/num-equals"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "mmap/load-i32"
+leaf fn 7 "mmap/cas-i32!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

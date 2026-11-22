@@ -3,7 +3,7 @@ name vs.analyzer-scope/host-served-arity?
 source src/vs/analyzer_scope.vs
 span sha256:36e34542c6f4b713e2f31fd0f2b6046557a171e182f15285c9fa021c61641c0d 622
 order 46
-module fn fn.wasm sha256:03aa1bcf47f7d0686e60fb986ce3ebbd52f5ee03f9180608bba66c464eb64621 4019 kind=1
+module fn fn.wasm sha256:61116976a042fe9dadae7ea8a3ac3c81b7ab8b7afbd49c7a26e2926faa2397dc 4019 kind=1
 leaf fn 0 "toLowerCase"
 leaf fn 1 "values-equal"
 leaf fn 2 "charCodeAt"
@@ -22,4 +22,4 @@ leaf fn 14 "get"
 leaf fn 15 "push"
 leaf fn 16 "pop"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

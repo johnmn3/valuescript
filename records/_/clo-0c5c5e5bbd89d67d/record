@@ -2,7 +2,7 @@ vs-record 1
 name clo-0c5c5e5bbd89d67d
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:908b2fae458bee9a0afcfda83b97ece6f4df2f889530a24d15c66201eae7cd86 318
-order 1011228
+order 1011243
 module clo-0c5c5e5bbd89d67d clo-0c5c5e5bbd89d67d.wasm sha256:77b49f8dfbf879a3c3458be7b765dee74fe7bd5f1b24400a7a56aa6fb125d32b 1001 kind=1 cid=clo-0c5c5e5bbd89d67d capc=2 argc=1 arity=67
 leaf clo-0c5c5e5bbd89d67d 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
 leaf clo-0c5c5e5bbd89d67d 1 "lookup-value"
@@ -16,4 +16,4 @@ leaf clo-0c5c5e5bbd89d67d 8 "\x02:type"
 leaf clo-0c5c5e5bbd89d67d 9 "eve.obj.impl/read-field"
 leaf clo-0c5c5e5bbd89d67d 10 "vs.core/num-equals"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

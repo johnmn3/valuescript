@@ -3,7 +3,7 @@ name eve.flat.chunk/kmap-index
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1d04b3fed39228c6098837f2415fb3c92df3a1837e4da7068f4aa5615dba39b4 688
 module meta meta.wasm sha256:2f3c7ed9fcf1d996aae81cd892cdf90871c1dce98137fd6b4b2544c6d09a775d 1077 kind=0
-module fn fn.wasm sha256:dcc67be7f767e9f9706a793b0beab21c519ebe824e93af86c6c6fc2aee476f58 14238 kind=1 arity=68
+module fn fn.wasm sha256:b9de760288b82cce4e22d70c669fae0e0d4a3fbc011141e3d8a6570df63e2bd5 14628 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/kmap-index"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -77,4 +77,4 @@ inline eve.flat.chunk/in-place-key?
 inline eve.flat.chunk/key-bytes
 inline eve.flat.chunk/key-equiv
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -6,7 +6,14 @@ vs-pos 1 relative
 452 2 3 25 3 32
 458 2 3 21 3 86
 460 2 3 40 3 47
-472 2 3 52 3 71 vs.jit-wasm/w5-guard-has?
+472 2 -156 18 -150 30
+521 2 3 52 3 71 vs.jit-wasm/w5-guard-has?
+656 2 -134 27 -134 41 vs.jit-wasm/ir-body
+659 2 3 52 3 71 vs.jit-wasm/w5-guard-has?
+779 2 -113 46 -113 53
+839 2 3 52 3 71 vs.jit-wasm/w5-guard-has?
+983 2 -98 7 -98 24
+988 2 3 52 3 71 vs.jit-wasm/w5-guard-has?
 1025 2 3 48 3 82
 1027 2 3 72 3 79
 1039 2 3 48 3 82

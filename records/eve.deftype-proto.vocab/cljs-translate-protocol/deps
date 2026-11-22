@@ -16,6 +16,7 @@ map
 mapv
 not
 seq
+vs.core/prog-h-c9-site
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

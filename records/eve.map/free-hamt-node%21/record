@@ -3,7 +3,7 @@ name eve.map/free-hamt-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:0e43c67957d1b2c4872e19d350c3310a958fb87c5b86e84def437bb3ab5860d8 823
 module meta meta.wasm sha256:8f2c8e554ab11012a2c1528c91085465d1654c3e5c711765f45b2a2444584202 831 kind=0
-module fn fn.wasm sha256:46a7f878ee1b237c0c768b5b33481e2ac4f529ba195d50aa600d71f502b9322c 8339 kind=1 arity=66
+module fn fn.wasm sha256:b38264bab8a1877d4764c86fb55731f7c76d971120467c3559dea4c77cda5f1f 10282 kind=1 arity=66
 leaf meta 0 "eve.map/free-hamt-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,30 +33,28 @@ leaf fn 7 "mmap/u8"
 leaf fn 8 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf fn 9 "vs.core/num-int"
 leaf fn 10 "vs.core/num-equals"
-leaf fn 11 "vs.core/num-band"
-leaf fn 12 "vs.core/num-zero?"
-leaf fn 13 "mmap/load-i32"
-leaf fn 14 "mmap/i32"
-leaf fn 15 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 16 "vs.core/num-long"
-leaf fn 17 "vs.core/num-sub"
-leaf fn 18 "vs.core/num-ulong"
-leaf fn 19 "clo-3514eb2aaabfb175"
-leaf fn 20 "range"
-leaf fn 21 "mapv"
-leaf fn 22 "eve.slab-io/domains"
-leaf fn 23 "deref"
-leaf fn 24 "nth"
-leaf fn 25 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 26 "eve.deftype-proto.alloc/-sio-free!"
-leaf fn 27 "seq"
-leaf fn 28 "first"
-leaf fn 29 "eve.map/free-hamt-node!"
-leaf fn 30 "next"
-leaf fn 31 "vs.core/num-ushr"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "mmap/load-i32"
+leaf fn 13 "mmap/i32"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 15 "vs.core/num-long"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.core/num-ulong"
+leaf fn 18 "clo-3514eb2aaabfb175"
+leaf fn 19 "range"
+leaf fn 20 "mapv"
+leaf fn 21 "eve.slab-io/domains"
+leaf fn 22 "deref"
+leaf fn 23 "nth"
+leaf fn 24 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 25 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 26 "seq"
+leaf fn 27 "first"
+leaf fn 28 "eve.map/free-hamt-node!"
+leaf fn 29 "next"
 inline eve.hamt-util/popcount32
 inline eve.slab-io/free!
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

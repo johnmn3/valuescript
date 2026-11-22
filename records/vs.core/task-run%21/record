@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/task-run!
 source src/vs/core.vs
 span sha256:344a8ec1a82c95836d87e8def4e807d7944356650e5240e8199a468f11e23c2f 338
-order 1342
+order 1360
 module fn fn.wasm sha256:df471f0c02a508f462fc6174d63c8ec4a74b7e5b5382302dcd0cda3a6ad0b91f 1081 kind=1
 module clo-31dcb10f595f130e clo-31dcb10f595f130e.wasm sha256:07fa0841813b9fb887f6fd306b4c5c9c0e2ea1311ade885081e7414104310834 350 kind=1 cid=clo-31dcb10f595f130e capc=2 argc=0
 leaf fn 0 "vs.core/rt-unit-begin"
@@ -25,4 +25,4 @@ leaf fn 16 "vs.core/rt-unit-end"
 leaf clo-31dcb10f595f130e 0 "vs.core/task-call"
 inline vs.core/task-report
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -2,10 +2,10 @@ vs-record 1
 name eve.obj.impl/-obj-parts
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:6bfbc41ff024e2af05645f22adf3272fd3695c5847fef0432eba8b1c335fec08 182
-order 1010397
+order 1010407
 module fn fn.wasm sha256:3a2730e36d9fac4c09b78aa924e8f03193f9b18af9bffb671d9d061eaf65642a 419 kind=1 arity=65
 leaf fn 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

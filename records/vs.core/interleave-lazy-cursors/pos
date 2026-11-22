@@ -3,3 +3,7 @@ vs-pos 1 relative
 376 2 5 5 11 90
 386 2 4 3 11 91 vs.core/vs-lazy-seq
 397 0 0 0 0 0
+== clo-7d683a4900e02546
+vs-pos 1 relative
+455 2 4 3 11 91 vs.core/node-seq
+1142 0 0 0 0 0

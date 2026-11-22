@@ -7,4 +7,4 @@ module fn fn.wasm sha256:1e032abc08f9275e046ea9d87999e25cac810068a07c50c781735b0
 leaf fn 0 "\x02:offset"
 leaf fn 1 "vs.wasm.encode/mem-opt"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

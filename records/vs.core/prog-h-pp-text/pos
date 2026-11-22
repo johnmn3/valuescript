@@ -3,12 +3,10 @@ vs-pos 1 relative
 345 2 2 11 2 22
 352 2 2 3 4 38
 354 2 3 23 3 57
-356 2 -60 9 -60 20 vs.core/prog-h-pp-st
+356 2 3 40 3 54 vs.core/prog-h-pp-st
 511 2 3 23 3 57
 522 2 3 5 3 67 vs.core/prog-h-pp-render
 936 2 2 3 4 38
 937 2 4 23 4 36
 946 2 4 5 4 37 vs.core/prog-h-misc-join
-1561 2 -55 55 -55 92
-1567 2 4 5 4 37 vs.core/prog-h-misc-join
 1683 0 0 0 0 0

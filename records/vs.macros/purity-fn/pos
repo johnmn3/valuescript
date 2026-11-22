@@ -28,8 +28,6 @@ vs-pos 1 relative
 874 2 6 64 6 80
 887 2 6 44 6 86
 896 2 6 7 6 93 vs.macros/purity-join-children
-974 2 -40 15 -40 46 vs.macros/-truthy?
-1488 2 6 7 6 93 vs.macros/purity-join-children
 1501 2 5 5 16 15
 1502 2 7 7 16 14
 1533 2 8 13 8 20

@@ -3,9 +3,9 @@ vs-pos 1 relative
 343 2 2 3 2 39
 354 0 0 0 0 0
 355 2 3 3 6 24
-366 2 4 11 4 36
+366 2 -3 82 -3 99 vs.jit-wasm/call-arg
 368 2 -4 71 -4 108 vs.jit-wasm/w5-field-code-ok?
-538 2 4 11 4 36
+538 2 -3 82 -3 99 vs.jit-wasm/call-arg
 569 2 4 5 6 23 when
 571 2 5 7 5 63
 573 2 5 28 5 45 vs.jit-wasm/call-arg

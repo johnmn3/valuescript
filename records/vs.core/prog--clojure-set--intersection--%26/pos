@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
 345 2 2 11 2 32 vs.core/prog-h-cset-count
-441 2 -10 7 -10 14
-684 2 2 11 2 32 vs.core/prog-h-cset-count
 685 2 2 3 13 13
 687 2 3 16 3 23
 780 2 -11 7 -11 14

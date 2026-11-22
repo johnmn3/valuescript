@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/IDeref--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:9485d26a53e3da4e4ca8d94212cd9b0b717d2f2dd3a47679c9aab5d6d7fde702 33
-order 1008170
+order 1008179
 module fn fn.wasm sha256:458b33aace7abdea4fed1b5cdbe620a454f9ee76d3074bce8a465be7b6a1646d 2746 kind=1 arity=65
 module clo-6d2e4711817ca6a0 clo-6d2e4711817ca6a0.wasm sha256:1254a39d22f4b53d1fe7f4f0e4fc021a089fc0d8a6f40c4d9c67ac28749686d0 5408 kind=1 cid=clo-6d2e4711817ca6a0 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
@@ -112,4 +112,4 @@ leaf clo-6d2e4711817ca6a0 66 "vs.core/prog-h-throwable"
 leaf clo-6d2e4711817ca6a0 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

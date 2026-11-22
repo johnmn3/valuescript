@@ -6,4 +6,4 @@ order 33
 module fn fn.wasm sha256:32735be800b7857766ce24b80c4c15305088f4f215f0da056cc8e9f667a39a9d 393 kind=1
 inline vs.jit.wasm-builder/-wasm-buffer-slab-len
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

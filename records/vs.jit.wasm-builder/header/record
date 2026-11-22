@@ -6,4 +6,4 @@ order 104
 module fn fn.wasm sha256:f34aa65444f2a8a00d0fafd0e8df256ed3a7ae78acd90ba504ebfbef057371aa 421 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-bytes"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-c9-arith-c
 source src/vs/core.vs
 span sha256:7dc7dd2817e8e0443a1b0b662da1fd9326b76bb0a0e54d727a1e67d2410fe5a8 299
-order 33
+order 2623
 module fn fn.wasm sha256:6baf1186eb44886c28c7e5c330ced771dc1873ff6f41a5fd95e1d3237862bd35 2520 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-num?"

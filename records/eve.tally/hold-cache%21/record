@@ -3,7 +3,7 @@ name eve.tally/hold-cache!
 source vendor/eve/src/eve/tally.cljc
 span sha256:f3fd084ddaa9e895a3f725a93d770075402cde58798fcd8a1a196d7ea21c67db 749
 module meta meta.wasm sha256:74e62307affba01cb9ea46f6d4492f9fbc5f9626ad9896a311555614d09c42ea 1312 kind=0
-module fn fn.wasm sha256:21f56d0b56cb314ff564f1e5f582882d13896c2730bbd00b13dcedf73d16c4f6 4745 kind=1 arity=67
+module fn fn.wasm sha256:b6e4e9c2c770999bde74ba5ee6d90e413dc4790d27c883cd9fbfe57ea90ade82 4997 kind=1 arity=67
 leaf meta 0 "eve.tally/hold-cache!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -72,14 +72,13 @@ leaf fn 46 "nth"
 leaf fn 47 "eve.deftype-proto.alloc/ctx-desc-of"
 leaf fn 48 "\x02:desc-of"
 leaf fn 49 "eve.deftype-proto.alloc/host-op"
-leaf fn 50 "vs.core/num-band"
-leaf fn 51 "vs.core/num-zero?"
-leaf fn 52 "mmap/load-i32"
-leaf fn 53 "eve.mem/-load-i32"
-leaf fn 54 "eve.tally/F_PUB"
-leaf fn 55 "\x02:leaf"
-leaf fn 56 "eve.tally/hold!"
+leaf fn 50 "vs.core/num-bnot"
+leaf fn 51 "mmap/load-i32"
+leaf fn 52 "eve.mem/-load-i32"
+leaf fn 53 "eve.tally/F_PUB"
+leaf fn 54 "\x02:leaf"
+leaf fn 55 "eve.tally/hold!"
 inline eve.deftype-proto.alloc/desc-of
 inline eve.tally/flags
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

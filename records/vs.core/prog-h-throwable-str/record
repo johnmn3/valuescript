@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-throwable-str
 source src/vs/core.vs
 span sha256:1a146626fdd0131df98de7fa8830d78f6ba71fe9362c507d9f0097ccca433974 307
-order 1801
+order 1819
 module fn fn.wasm sha256:cd7ad8517ae6b19590e5a7304b907441245bec825b6dd379262f84e8c913e1e7 820 kind=1
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "vs.core/rt-nil"
@@ -18,4 +18,4 @@ leaf fn 10 " "
 leaf fn 11 "\x02:data"
 leaf fn 12 "vs.core/vs-pr-str"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

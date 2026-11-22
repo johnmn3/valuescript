@@ -3,7 +3,7 @@ name eve.int32/rotl
 source vendor/eve/adapters/int32/vs/src/eve/int32.vs
 span sha256:64fef9567a18b88a3985d6f1a51cc9d4abe1776de1feef771628c53dc429b393 217
 module meta meta.wasm sha256:e6c2b0cb5ebb792963989d073c07e0ff0fa20784d6bbad1275b539efa293542d 758 kind=0
-module fn fn.wasm sha256:d52318774cb1a502772339897acbe538ee49833a76ad78d6d42f73c2101b8077 759 kind=1 arity=66
+module fn fn.wasm sha256:4056050e69056da65e21588ca033bc224017e14d9e44151e7e99ebdc6864388d 1502 kind=1 arity=66
 leaf meta 0 "eve.int32/rotl"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,13 +21,8 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-shl"
-leaf fn 2 "vs.core/num-sub"
-leaf fn 3 "vs.core/num-ushr"
-leaf fn 4 "vs.core/num-bor"
-leaf fn 5 "vs.core/num-uint"
-leaf fn 6 "vs.core/num-long"
-leaf fn 7 "vs.core/num-band"
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/rt-lng-bits"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--namespace--1
 source src/vs/core.vs
 span sha256:eed39c7019f27ba2ed06d6c4eabdd28c638261bd3c760019c9aae4ba98aafaa3 785
-order 1820
+order 1838
 module fn fn.wasm sha256:f3d9d3382831f3a22bd6fe19106e1b2ad68db0da09a24bd618e1234ead8fb1e6 2219 kind=1
 leaf fn 0 "clojure.lang.Named"
 leaf fn 1 "getNamespace"
@@ -25,4 +25,4 @@ leaf fn 17 "vs.core/rt-scat"
 leaf fn 18 "vs.core/rt-call1"
 inline vs.core/prog-h-misc-bidx
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

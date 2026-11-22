@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/char-replace
 source src/vs/core.vs
 span sha256:7fa786426ca17a845b1d7afafe60b5a22d533c7779db4a838e501d46a1f3e284 516
-order 919
+order 2326
 module fn fn.wasm sha256:ccec9b9a6f310b47547229fe06ca3e6187ec27703b2d741b78a06e9c4369d917 1509 kind=1
-module fn.1 fn.1.wasm sha256:ccec9b9a6f310b47547229fe06ca3e6187ec27703b2d741b78a06e9c4369d917 1509 kind=1
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-sym?"
 leaf fn 2 "vs.core/rt-kw?"
@@ -20,22 +19,7 @@ leaf fn 11 ""
 leaf fn 12 "vs.core/rt-seqn"
 leaf fn 13 "vs.core/rt-str-all"
 leaf fn 14 "clojure.string/replace"
-leaf fn.1 0 "vs.core/rt-str?"
-leaf fn.1 1 "vs.core/rt-sym?"
-leaf fn.1 2 "vs.core/rt-kw?"
-leaf fn.1 3 "vs.core/rt-strlen"
-leaf fn.1 4 "values-equal"
-leaf fn.1 5 "vs.core/prog-h-cs-text"
-leaf fn.1 6 "vs.core/rt-accnew"
-leaf fn.1 7 "vs.core/rt-ssub"
-leaf fn.1 8 "vs.core/rt-first-char"
-leaf fn.1 9 "vs.core/rt-accpush"
-leaf fn.1 10 "vs.core/rt-seqkind"
-leaf fn.1 11 ""
-leaf fn.1 12 "vs.core/rt-seqn"
-leaf fn.1 13 "vs.core/rt-str-all"
-leaf fn.1 14 "clojure.string/replace"
 inline vs.core/prog-h-cs-acc-str
 inline vs.core/prog-h-cs-char-at
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

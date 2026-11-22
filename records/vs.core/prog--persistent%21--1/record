@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--persistent!--1
 source src/vs/core.vs
 span sha256:615cd4b2a286ac5741e7b848d312c746b97916ef15ca9f959797bfed9437ad2d 830
-order 1991
+order 2009
 module fn fn.wasm sha256:6ab0bb0cb4807ed5d77ed084eb8dc5cc1e58ad11d60a82f709d49705385d8cb2 1308 kind=1
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-arr-kind"
@@ -24,4 +24,4 @@ leaf fn 16 "vs.core/prog-h-tr-check"
 inline vs.core/prog-h-tr-done
 inline vs.core/prog-h-tr-spent?
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

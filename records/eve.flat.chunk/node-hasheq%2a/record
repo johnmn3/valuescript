@@ -7,7 +7,7 @@ module value value.wasm sha256:9711095ea96a991c6041bcea8d9a3ec30b6e2cf6b564cbb79
 module meta.1 meta.1.wasm sha256:832dd124e87c3a9ad5a1f98406196fd478351c94128ff9114e11e8f9c06e0a1e 628 kind=0
 module value.1 value.1.wasm sha256:9711095ea96a991c6041bcea8d9a3ec30b6e2cf6b564cbb79b0aed5c5fb6a91a 401 kind=2
 module meta.2 meta.2.wasm sha256:832dd124e87c3a9ad5a1f98406196fd478351c94128ff9114e11e8f9c06e0a1e 628 kind=0
-module fn fn.wasm sha256:0123776251825f5aada6c625cbe98057e3943bf89b185d4db983265f07edc614 21990 kind=1 arity=66
+module fn fn.wasm sha256:3a5508aa8d658196c217422f30924b192dc8604d657d7b94519132f308498923 22385 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/node-hasheq*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -124,4 +124,4 @@ inline eve.flat.chunk/width-of
 inline eve.platform/hash-ordered
 inline eve.platform/hash-unordered
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

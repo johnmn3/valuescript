@@ -1,10 +1,10 @@
 == fn
 vs-pos 1 relative
 327 2 2 11 2 39 vs.ir/vs-float64-to-int32-pair
-336 2 -7 3 -1 37 vs.ir/ir-hashbuf-u8
+336 2 2 3 3 61
 338 2 3 19 3 48
 340 2 3 37 3 47
 353 2 3 19 3 48
-360 2 3 49 3 59
+360 2 -7 3 -1 37 vs.ir/ir-hashbuf-u8
 373 2 3 5 3 60
 380 0 0 0 0 0

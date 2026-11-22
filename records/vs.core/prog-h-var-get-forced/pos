@@ -8,8 +8,6 @@ vs-pos 1 relative
 1027 2 4 7 4 49 vs.core/prog-h-var-root!
 1554 2 3 5 9 15
 1555 2 5 11 5 26 vs.core/file-range?
-1930 2 -25 9 -25 21
-2001 2 5 11 5 26 vs.core/file-range?
 2219 2 5 7 9 14
 2221 2 6 29 6 53
 2230 2 6 9 6 54 vs.core/prog-h-var-root!

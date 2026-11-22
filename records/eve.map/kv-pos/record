@@ -3,7 +3,7 @@ name eve.map/kv-pos
 source vendor/eve/src/eve/map.cljc
 span sha256:1a9825655635ebc40c638c8ae750f5fd9720d1cae033b45521d1fba93d4cdc6c 654
 module meta meta.wasm sha256:d5eabcfe3e4d054886444985deec21fd1de984f797d3735ad66b8378afba8b2a 1028 kind=0
-module fn fn.wasm sha256:b6755eb9b5ac99585b1e6e92260641bdd65fd9f5a758325b2c6a17f796886fc9 14759 kind=1 arity=68
+module fn fn.wasm sha256:fed2e4aeb5ac4988345c82f2390a29914480cc117d9b726be2ac10407670e219 19053 kind=1 arity=68
 leaf meta 0 "eve.map/kv-pos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,7 +40,7 @@ leaf fn 9 "\x02:inner"
 leaf fn 10 "vs.core/rt-field"
 leaf fn 11 "identity"
 leaf fn 12 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 13 "vs.core/num-ushr"
+leaf fn 13 "vs.core/num-bnot"
 leaf fn 14 "\x02:vs-lay--1267614709"
 leaf fn 15 "\x02:regions"
 leaf fn 16 "vs.core/num-int"
@@ -53,17 +53,16 @@ leaf fn 22 "vs.core/num-long"
 leaf fn 23 "eve.deftype-proto.alloc/node-i32"
 leaf fn 24 "vs.core/num-add"
 leaf fn 25 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 26 "vs.core/num-band"
-leaf fn 27 "\x02:data-offsets"
-leaf fn 28 "\x02:block-sizes"
-leaf fn 29 "vs.core/num-mul"
-leaf fn 30 "vs.core/num-ulong"
-leaf fn 31 "vs.core/num-uadd-int"
-leaf fn 32 "vs.core/num-bor"
-leaf fn 33 "vs.core/num-uint"
+leaf fn 26 "\x02:data-offsets"
+leaf fn 27 "\x02:block-sizes"
+leaf fn 28 "vs.core/num-mul"
+leaf fn 29 "vs.core/num-ulong"
+leaf fn 30 "vs.core/num-uadd-int"
+leaf fn 31 "vs.core/num-bor"
+leaf fn 32 "vs.core/num-uint"
 inline eve.deftype-proto.alloc/bytes-i32
 inline eve.deftype-proto.alloc/node-base
 inline eve.deftype-proto.alloc/node-heap-array
 inline eve.map/skip-kv-at
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

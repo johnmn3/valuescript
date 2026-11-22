@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-339 2 2 7 2 21 vs.core/coll-cons?
+339 2 -6 22 -6 52 vs.core/coll-cons?
 589 2 2 3 4 73
 596 2 4 9 4 26 vs.core/coll-chunked?
 846 2 4 5 4 72

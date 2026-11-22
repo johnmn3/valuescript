@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-bits64
 source src/vs/core.vs
 span sha256:6213bdebe2c53f43705bbcead35c1c015011594ad4c9d73c097ae5b75542312d 484
-order 2226
+order 2249
 module fn fn.wasm sha256:8adba550b11c274690417dc146196173078782e363dbc9bb3c3ee29b9c59c198 1523 kind=1
 leaf fn 0 "vs.core/num-ushr"
 leaf fn 1 "vs.core/num-band"
@@ -14,4 +14,4 @@ leaf fn 6 "0123456789abcdef"
 leaf fn 7 "vs.core/rt-ssub"
 leaf fn 8 "vs.core/rt-scat"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

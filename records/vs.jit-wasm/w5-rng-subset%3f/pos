@@ -11,10 +11,13 @@ vs-pos 1 relative
 815 2 1 63 1 87
 822 2 0 101 0 133 vs.jit-wasm/w5-rng-max
 824 2 0 68 0 100 vs.jit-wasm/w5-rng-min
+877 2 -56 11 -56 35 or
+902 2 0 68 0 100 vs.jit-wasm/w5-rng-min
 908 2 0 90 0 99
 921 2 1 102 1 111
 934 2 1 88 1 112
 941 2 0 68 0 100 vs.jit-wasm/w5-rng-min
 945 2 0 57 0 134 vs.jit-wasm/w5-rng-mk
 949 2 0 26 0 135
-953 0 0 0 0 0
+953 2 -58 11 -58 20
+957 0 0 0 0 0

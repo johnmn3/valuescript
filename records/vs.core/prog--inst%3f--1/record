@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--inst?--1
 source src/vs/core.vs
 span sha256:feff723f859354137be00996068a6f79ce1d14060979e816bc072710a94b1739 252
-order 1863
+order 1881
 module fn fn.wasm sha256:b6ff16c064aef1dcb6ad3977487d2f9e646af33fd31ee01a9f8e59a964844a47 1628 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
@@ -24,4 +24,4 @@ inline vs.core/inst-protocol
 inline vs.core/prog-h-inst-impl
 inline vs.core/prog-h-inst?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

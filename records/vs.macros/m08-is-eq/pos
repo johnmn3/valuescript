@@ -6,7 +6,7 @@ vs-pos 1 relative
 398 2 2 3 14 29
 400 2 4 18 4 41
 412 2 2 3 14 29
-414 2 -17 27 -16 106 vs.macros/-acc-push
+414 2 5 18 5 39
 426 2 2 3 14 29
 428 2 6 22 6 36 vs.macros/-truthy?
 1002 2 6 18 10 50
@@ -26,11 +26,11 @@ vs-pos 1 relative
 2930 2 6 18 10 50
 2931 2 2 3 14 29
 2933 2 11 13 11 25 vs.macros/-sym
-2949 2 -10 32 -10 47 vs.macros/-list3
+2949 2 11 5 14 28 vs.macros/-list3
 2951 2 12 7 12 42 vs.macros/-vec4
-3414 2 -10 32 -10 47 vs.macros/-list3
+3414 2 11 5 14 28 vs.macros/-list3
 3416 2 13 27 13 37 vs.macros/-sym
 3432 2 13 19 13 50 vs.macros/-list3
 3888 2 13 7 14 27
-3897 2 -10 32 -10 47 vs.macros/-list3
+3897 2 11 5 14 28 vs.macros/-list3
 4368 0 0 0 0 0

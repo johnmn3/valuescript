@@ -2,18 +2,16 @@ vs-record 1
 name eve.list/EveList-type-id--build
 source vendor/eve/src/eve/list.cljc
 span sha256:3f4c7cd7fd50a713902e5db96b88b9bb17a7d41fe2330fc858a248a6d5e6bab2 376
-order 1010212
-module fn fn.wasm sha256:9c993596fcb558f91a47b368861a87e7d5e0b3ef7d2810792bf34a706064e885 667 kind=1 arity=66
+order 1010222
+module fn fn.wasm sha256:11a579b9a9040e3a6e2c7d028334c3e98d8143848fe932ef83dadcf093d58197 598 kind=1 arity=66
 leaf fn 0 "eve.core/conj"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "\x01vaeve.core/conj"
 leaf fn 3 "make-variadic-fn"
 leaf fn 4 "cons"
 leaf fn 5 "make-arity-fn"
-leaf fn 6 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 7 "lookup-value"
-leaf fn 8 "eve.list/make-list"
-leaf fn 9 "reverse"
-leaf fn 10 "reduce"
+leaf fn 6 "eve.list/empty-list"
+leaf fn 7 "reverse"
+leaf fn 8 "reduce"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

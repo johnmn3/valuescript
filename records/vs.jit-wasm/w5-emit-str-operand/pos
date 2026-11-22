@@ -6,12 +6,10 @@ vs-pos 1 relative
 727 2 2 7 2 25 vs.jit-wasm/w2-str-lit?
 811 2 -17 20 -17 27
 813 2 3 5 3 31 vs.jit-wasm/w1-emit-interned
-887 2 -17 20 -17 27
-888 2 -31 17 -31 27
-905 2 4 5 4 34 vs.jit-wasm/w5-emit-as
-1094 2 -27 11 -25 29 when
-1116 2 4 5 4 34 vs.jit-wasm/w5-emit-as
-1125 2 -222 78 -222 89 vs.jit-wasm/-vnth
-1130 2 4 5 4 34 vs.jit-wasm/w5-emit-as
-1138 2 -17 20 -17 27
-1139 0 0 0 0 0
+886 2 -17 20 -17 27
+887 2 -31 17 -31 27
+904 2 4 5 4 34 vs.jit-wasm/w5-emit-as
+1093 2 -27 11 -25 29 when
+1115 2 4 5 4 34 vs.jit-wasm/w5-emit-as
+1137 2 -17 20 -17 27
+1138 0 0 0 0 0

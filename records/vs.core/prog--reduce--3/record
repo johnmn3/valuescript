@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/prog--reduce--3
 source src/vs/core.vs
-span sha256:f0efebbd2cc7b2f06c343d74340eac88a53a6d323289362e792993d86fbfe1a0 2276
-order 219
-module fn fn.wasm sha256:ecc4b9cfaf85f2148969d11347df809b32c7f474a2df596236b88bd499953bbf 3979 kind=1
+span sha256:dace0bf87ad99d50181a66d2bff90ffb9a03fbcf51cc80b0bfac2c970b89f901 2763
+order 778
+module fn fn.wasm sha256:224c33d528ed4c323456846882ae7cf2a59d9d64eaa35e49f8dfc486571d4e36 4296 kind=1
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "seq"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -31,16 +31,20 @@ leaf fn 23 " vs-file-range-reduce"
 leaf fn 24 "vs.core/rt-call3"
 leaf fn 25 "vs.core/line-range?"
 leaf fn 26 " vs-line-range-reduce"
-leaf fn 27 "vs.core/prog-h-kv-map?"
-leaf fn 28 "vs.core/prog-h-reduce-map"
-leaf fn 29 "vs.core/flat-map?"
-leaf fn 30 "vs.core/flat-map-reduce"
-leaf fn 31 "vs.core/rt-items"
-leaf fn 32 "vs.core/rt-lix"
-leaf fn 33 "vs.core/rt-hof-len"
-leaf fn 34 "vs.core/rt-hof-at"
+leaf fn 27 "vs.core/rt-text?"
+leaf fn 28 "vs.core/rt-reduce-str"
+leaf fn 29 "vs.core/rt-seqkind"
+leaf fn 30 "vs.core/rt-reduce-list"
+leaf fn 31 "vs.core/prog-h-kv-map?"
+leaf fn 32 "vs.core/prog-h-reduce-map"
+leaf fn 33 "vs.core/flat-map?"
+leaf fn 34 "vs.core/flat-map-reduce"
+leaf fn 35 "vs.core/rt-items"
+leaf fn 36 "vs.core/rt-lix"
+leaf fn 37 "vs.core/rt-hof-len"
+leaf fn 38 "vs.core/rt-hof-at"
 inline vs.core/prog-h-gen-kind
 inline vs.core/prog-h-jview
 inline vs.core/prog-h-lzk
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

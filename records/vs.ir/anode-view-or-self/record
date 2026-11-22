@@ -7,4 +7,4 @@ module fn fn.wasm sha256:c4666fe4d43719bca5b8ec81a0c538bebc4f4bce68c40b49a30641c
 leaf fn 0 "vs.ir/js-number?"
 leaf fn 1 "vs.ir/__vs-anodeViewOf"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

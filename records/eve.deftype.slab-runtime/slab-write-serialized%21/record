@@ -3,7 +3,7 @@ name eve.deftype.slab-runtime/slab-write-serialized!
 source vendor/eve/src/eve/deftype/slab_runtime.cljc
 span sha256:287ac78de8e0f4a82919ae6f95bf7076f38ef63065ee5d97ec81e5c03c0ac19f 950
 module meta meta.wasm sha256:35f70d65088f1faf1d7d226865f07ab2908cf7fe49d783798caf879329c1e73f 1079 kind=0
-module fn fn.wasm sha256:8a791aa98f1f77b4231812aa7824fc1fd0f65b9b690f2275a5468daae1a4d7fe 7712 kind=1 arity=68
+module fn fn.wasm sha256:711fd0f91e54513e27d27e93c2937c6975dde2c7881a3479a1254161409a830c 14109 kind=1 arity=68
 leaf meta 0 "eve.deftype.slab-runtime/slab-write-serialized!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,30 +27,28 @@ leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-band"
-leaf fn 5 "vs.core/num-zero?"
-leaf fn 6 "mmap/store-i32!"
-leaf fn 7 "mmap/i32!"
-leaf fn 8 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 9 "eve.codec/value+sio->eve-bytes"
-leaf fn 10 "alength"
-leaf fn 11 "eve.slab-io/domains"
-leaf fn 12 "lookup-value"
-leaf fn 13 "deref"
-leaf fn 14 "mmap/i32"
-leaf fn 15 "nth"
-leaf fn 16 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 17 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 18 "vs.core/num-ushr"
-leaf fn 19 "vs.core/num-uint"
-leaf fn 20 "vs.core/num-lt"
-leaf fn 21 "aget"
-leaf fn 22 "mmap/u8!"
-leaf fn 23 "vs.core/num-inc"
-leaf fn 24 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "mmap/store-i32!"
+leaf fn 6 "mmap/i32!"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 8 "eve.codec/value+sio->eve-bytes"
+leaf fn 9 "alength"
+leaf fn 10 "eve.slab-io/domains"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "mmap/i32"
+leaf fn 14 "nth"
+leaf fn 15 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 16 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 17 "vs.core/num-uint"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "aget"
+leaf fn 20 "mmap/u8!"
+leaf fn 21 "vs.core/num-inc"
+leaf fn 22 "eve.deftype-proto.alloc/-sio-write-bytes!"
 inline eve.codec/encode-value
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-bytes!
 inline eve.slab-io/write-i32!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

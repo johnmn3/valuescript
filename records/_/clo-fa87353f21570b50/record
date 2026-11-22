@@ -2,8 +2,8 @@ vs-record 1
 name clo-fa87353f21570b50
 source vendor/eve/src/eve/map.cljc
 span sha256:f1d196470416543425bae40fe4223b0fa6e2cf5a1ae631eedf631efca016bdb2 897
-order 1011156
-module clo-fa87353f21570b50 clo-fa87353f21570b50.wasm sha256:a180d1ad069fbb19ff33ad55eaf0609b54da6b090f47dfe82dce1b87440bd47d 8843 kind=1 cid=clo-fa87353f21570b50 capc=2 argc=1 arity=67
+order 1011171
+module clo-fa87353f21570b50 clo-fa87353f21570b50.wasm sha256:2fa31ab6504813a7d612fe6cb8897e7f0a3acc3fa38d3e2037c98f3e94b66f48 11587 kind=1 cid=clo-fa87353f21570b50 capc=2 argc=1 arity=67
 leaf clo-fa87353f21570b50 0 "eve.map/NIL_OFFSET"
 leaf clo-fa87353f21570b50 1 "lookup-value"
 leaf clo-fa87353f21570b50 2 "vs.core/num-not-equals"
@@ -23,18 +23,16 @@ leaf clo-fa87353f21570b50 15 "deref"
 leaf clo-fa87353f21570b50 16 "conj!"
 leaf clo-fa87353f21570b50 17 "vreset!"
 leaf clo-fa87353f21570b50 18 "next"
-leaf clo-fa87353f21570b50 19 "vs.core/num-band"
-leaf clo-fa87353f21570b50 20 "vs.core/num-zero?"
-leaf clo-fa87353f21570b50 21 "mmap/load-i32"
-leaf clo-fa87353f21570b50 22 "mmap/i32"
-leaf clo-fa87353f21570b50 23 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf clo-fa87353f21570b50 24 "vs.core/num-long"
-leaf clo-fa87353f21570b50 25 "vs.core/num-sub"
-leaf clo-fa87353f21570b50 26 "vs.core/num-ulong"
-leaf clo-fa87353f21570b50 27 "vs.core/num-lt"
-leaf clo-fa87353f21570b50 28 "eve.map/NODE_HEADER_SIZE"
-leaf clo-fa87353f21570b50 29 "clo-fa87353f21570b50"
-leaf clo-fa87353f21570b50 30 "vs.core/num-inc"
-leaf clo-fa87353f21570b50 31 "vs.core/num-ushr"
+leaf clo-fa87353f21570b50 19 "vs.core/num-bnot"
+leaf clo-fa87353f21570b50 20 "mmap/load-i32"
+leaf clo-fa87353f21570b50 21 "mmap/i32"
+leaf clo-fa87353f21570b50 22 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-fa87353f21570b50 23 "vs.core/num-long"
+leaf clo-fa87353f21570b50 24 "vs.core/num-sub"
+leaf clo-fa87353f21570b50 25 "vs.core/num-ulong"
+leaf clo-fa87353f21570b50 26 "vs.core/num-lt"
+leaf clo-fa87353f21570b50 27 "eve.map/NODE_HEADER_SIZE"
+leaf clo-fa87353f21570b50 28 "clo-fa87353f21570b50"
+leaf clo-fa87353f21570b50 29 "vs.core/num-inc"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

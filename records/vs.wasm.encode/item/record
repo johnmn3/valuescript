@@ -3,7 +3,7 @@ name vs.wasm.encode/item
 source src/vs/wasm/encode.vs
 span sha256:570870a5fcd02cd13eb9eaf46ff688ccfd9037ca0197fdffda99de3d5fcb5927 294
 order 137
-module fn fn.wasm sha256:60531cb9941b87d535039345186f152def5bf5fbef48d93c50bd28ca814cdaa2 966 kind=1
+module fn fn.wasm sha256:cefb6916766f46678dcd4ccee9123217d2dc746093743b2ab8ccec6a3332262c 966 kind=1
 leaf fn 0 "vs.wasm.encode/items-of"
 leaf fn 1 "count"
 leaf fn 2 "nth"
@@ -17,4 +17,4 @@ leaf fn 9 "str"
 leaf fn 10 "throw-error"
 inline vs.wasm.encode/fnth-or
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

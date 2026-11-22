@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ws-collection?
 source src/vs/core.vs
 span sha256:eb5a494447bf27c2d7fd6b6b882fe3143a860dc1fe1cf97d9c74d397e03d497c 253
-order 2393
+order 2416
 module fn fn.wasm sha256:5979b1f3b7d5a41aadce9dce7567d7e6b823f0d7bf4a32e8c876a5b4a4715d30 942 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-lazy?"
@@ -13,4 +13,4 @@ leaf fn 5 "\x02:vs-type"
 leaf fn 6 "vs.core/rt-nil"
 leaf fn 7 "vs.core/-c2-get3"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

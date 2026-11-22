@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-341 2 -45 18 -45 33 vs.macros/-js-obj?
+341 2 -24 7 -5 28 cond
 423 2 -21 9 -21 35 vs.macros/f6-sym-named?
 425 2 2 26 2 47
 434 2 -21 9 -21 35 vs.macros/f6-sym-named?
@@ -23,7 +23,11 @@ vs-pos 1 relative
 975 2 -25 5 -5 29
 979 2 4 5 20 15 cond
 980 2 10 7 10 53 and
-1156 2 10 28 10 51 vs.macros/-val-eq
+1156 2 -32 15 -32 32
+1193 2 -31 22 -31 29 vs.macros/-val-eq
+1205 2 -8 53 -8 60
+1217 2 -32 15 -32 32
+1247 2 -20 9 -20 33 vs.macros/-val-eq
 1457 2 10 23 10 52
 1538 2 10 7 10 53 and
 1626 2 4 5 20 15 cond

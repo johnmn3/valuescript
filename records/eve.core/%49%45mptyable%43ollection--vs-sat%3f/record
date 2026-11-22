@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/IEmptyableCollection--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d068a12d08e94b30b4644d3c20604bd5cfe0dc9a284ac6d811d490bf6ac1a783 50
-order 1008044
+order 1008053
 module fn fn.wasm sha256:ffb733151846f74fbe7bdbfd9cfe80d24933644896950677729d49f7b3acfde2 2760 kind=1 arity=65
 module clo-180db91188066168 clo-180db91188066168.wasm sha256:dea9b6d13ee973262e64dd546f6abee4625f8e4b3a8806432501c5db27622e73 5450 kind=1 cid=clo-180db91188066168 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
@@ -112,4 +112,4 @@ leaf clo-180db91188066168 66 "vs.core/prog-h-throwable"
 leaf clo-180db91188066168 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

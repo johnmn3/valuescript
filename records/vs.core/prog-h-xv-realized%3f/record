@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xv-realized?
 source src/vs/core.vs
 span sha256:f259694a0b75f00bd318c1b57b627da12c9f0be837d41b6d469a5e54f7b60c08 102
-order 277
+order 866
 module fn fn.wasm sha256:f48e4f8b8312197628722485b03d4ce796845aa6630d80c34cd66094f5127163 1385 kind=1
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-atom-peek"

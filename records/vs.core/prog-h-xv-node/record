@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xv-node
 source src/vs/core.vs
 span sha256:55f6aa8a24585d19b0c41b3da628207b92f6ddccb4bcab5cc0cab8c435feb69e 230
-order 271
+order 860
 module fn fn.wasm sha256:c41e33df828170f20d98ab5b74e8ef13ae533590394fa6d76bef929f6dcfb18e 608 kind=1
 module clo-24b4a05955f66ec7 clo-24b4a05955f66ec7.wasm sha256:1fbfa6b1401fac721ca7909b1f133a575610eba8be68f1ae2e6920da2871e375 353 kind=1 cid=clo-24b4a05955f66ec7 capc=1 argc=0
 module clo-83c9d462e70f15ad clo-83c9d462e70f15ad.wasm sha256:11215c41c4ef23e9bd3b562b63319cf50ce1c19fe8569e5e17271f5e571080e1 354 kind=1 cid=clo-83c9d462e70f15ad capc=1 argc=0

@@ -1,15 +1,6 @@
 == fn
 vs-pos 1 relative
 341 2 2 11 2 31 vs.jit-wasm/w7i-self-slot
-371 2 -104 37 -104 66
-378 2 2 11 2 31 vs.jit-wasm/w7i-self-slot
-424 2 -104 51 -104 63
-426 2 2 11 2 31 vs.jit-wasm/w7i-self-slot
-584 2 -136 38 -136 61
-586 2 -102 42 -102 49
-594 2 2 11 2 31 vs.jit-wasm/w7i-self-slot
-661 2 -185 37 -185 44
-705 2 2 11 2 31 vs.jit-wasm/w7i-self-slot
 707 2 2 3 3 63
 709 2 3 9 3 17
 846 2 3 5 3 62

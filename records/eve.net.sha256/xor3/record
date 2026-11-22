@@ -3,7 +3,7 @@ name eve.net.sha256/xor3
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:6e4963a85d4cde17556fd3f31fb536c56c978a687181c69ddc84bfb6cc3f3664 54
 module meta meta.wasm sha256:cc2516242a9133cf52869834f12b198dd6af72b5c077c8f0c3288788cf8f68df 727 kind=0
-module fn fn.wasm sha256:332039b06042bff2284ae783b24192b517a11ba5bb5de326edbd0540e2ba97cb 768 kind=1 arity=67
+module fn fn.wasm sha256:a80b487ffcded822879e14561bd20c0314153522e60d1983c386c0c70064f2ed 1319 kind=1 arity=67
 leaf meta 0 "eve.net.sha256/xor3"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,7 +25,7 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "eve.net.u64/TWO32"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/num-mod"
-leaf fn 4 "vs.core/num-bxor"
+leaf fn 4 "vs.core/num-bnot"
 inline eve.net.u64/u32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

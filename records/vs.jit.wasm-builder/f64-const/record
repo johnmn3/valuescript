@@ -9,4 +9,4 @@ leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-f64"
 leaf fn 3 "\x02:ok"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

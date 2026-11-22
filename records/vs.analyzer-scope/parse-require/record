@@ -3,7 +3,7 @@ name vs.analyzer-scope/parse-require
 source src/vs/analyzer_scope.vs
 span sha256:c82af90e63325240c97e71e91d77126ca787f4c1ff4fd76f86d10b11dd0e0464 3564
 order 9
-module fn fn.wasm sha256:01b013da712105a7a84763aa57e6337bf5710beff891380aa6b7e18a71346915 7494 kind=1
+module fn fn.wasm sha256:6f8a5173ad6e45cf153d1806b17dbc99495eaf9bf912c05690d5d7abe92aa97b 7494 kind=1
 leaf fn 0 "scope-form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer-scope/reader-symbol-meta"
@@ -44,4 +44,4 @@ inline vs.analyzer-scope/collect-refers
 inline vs.analyzer-scope/git-prefix?
 inline vs.analyzer-scope/sym-or-str
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -6,4 +6,4 @@ order 110
 module fn fn.wasm sha256:c5c40b015bc74af143925f7bb839540a996b7fe4dd8c3087d5b3c689a123358f 372 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-f64"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

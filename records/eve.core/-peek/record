@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/-peek
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:4cf8f2b36f01d116be7b661485fba79d62722e58c0855380899f5e58cfb43610 49
-order 1008097
+order 1008106
 module fn fn.wasm sha256:59999ffbd1fcfc2ccfd65c505ec752c738c3d17cbbdb95a062669b5abb587577 409 kind=1 arity=65
 module clo-d52848e8dde67389 clo-d52848e8dde67389.wasm sha256:64e664a402a4f3fb1bcedd63684ed6a3455a138821bf40c9d91a1f0cf878c922 5406 kind=1 cid=clo-d52848e8dde67389 capc=0 argc=1 arity=65
 leaf fn 0 "eve.core/IStack--vs-t--peek"
@@ -78,4 +78,4 @@ leaf clo-d52848e8dde67389 66 "vs.core/prog-h-throwable"
 leaf clo-d52848e8dde67389 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

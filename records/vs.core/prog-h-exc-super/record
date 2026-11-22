@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-exc-super
 source src/vs/core.vs
 span sha256:7bed1a07584e791ea5ec97c861033c6c45e2cd359977ac80e39888be3a8fa4f7 4138
-order 2284
+order 2307
 module fn fn.wasm sha256:70d15cbc220ce77217fec5b97225befb88852aecf24699e81c49f2d13b41df82 7054 kind=1
 leaf fn 0 "java.lang.RuntimeException"
 leaf fn 1 "values-equal"
@@ -60,4 +60,4 @@ leaf fn 52 "js.EvalError"
 leaf fn 53 "js.URIError"
 leaf fn 54 "vs.core/rt-nil"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

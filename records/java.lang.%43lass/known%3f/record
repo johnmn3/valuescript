@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Class/known?
 source src/java/lang/Class.vs
 span sha256:a073304db820801be59ebc30b20f877ac2f5a4c53ba64a783e25664f4b8edb3b 316
-order 1007183
+order 1007192
 module fn fn.wasm sha256:541373493dad3639ec4bf098b7f39d0a4f0d6a6dd04e12ee38d2f94104726096 1375 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "vs.interop/-builtin"
@@ -18,4 +18,4 @@ leaf fn 10 "java.lang.Class/interface-names"
 leaf fn 11 "contains?"
 leaf fn 12 "vs.interop/array-descriptor?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

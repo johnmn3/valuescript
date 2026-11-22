@@ -2,33 +2,22 @@
 vs-pos 1 relative
 348 2 2 11 2 31
 361 2 2 3 11 10
-363 2 2 34 2 54
+363 2 -8 22 -8 39
 376 2 2 3 11 10
 378 2 3 20 3 36 vs.wasm.encode/number-form?
-437 2 -9 20 -9 36 vs.wasm.encode/number-form?
-519 2 3 20 3 36 vs.wasm.encode/number-form?
-1035 2 3 15 3 60 and
+1035 2 -2 5 -2 53 vs.wasm.encode/op!
+1037 2 -9 15 -9 60 and
 1121 2 3 42 3 58 vs.wasm.encode/number-form?
-1267 2 -7 15 -7 36
-1276 2 3 42 3 58 vs.wasm.encode/number-form?
-1376 2 -3 11 -3 19
-1463 2 -3 20 -3 83 vs.wasm.encode/refuse!
-1474 2 -5 22 -5 45
-1556 2 -3 20 -3 83 vs.wasm.encode/refuse!
-1694 2 -3 11 -3 19
-1695 2 3 42 3 58 vs.wasm.encode/number-form?
-1778 2 3 37 3 59
-1859 2 3 15 3 60 and
+1778 2 -4 15 -4 47 vs.wasm.encode/widen
+1859 2 -9 15 -9 60 and
+1863 2 -2 5 -2 53 vs.wasm.encode/op!
 1943 2 3 11 8 49
-1945 2 4 22 4 38
+1945 2 -10 11 -10 31
 1960 2 4 13 6 49
 1962 2 5 15 5 36
-1977 2 4 13 6 49
+1977 2 -3 11 -3 19
 1978 2 6 25 6 47
 1995 2 6 15 6 48 vs.wasm.encode/widen
-1997 2 -9 15 -9 60 and
-2139 2 -9 11 -4 49
-2383 2 -9 15 -9 60 and
 2384 2 3 11 8 49
 2385 2 7 22 7 44
 2402 2 7 13 8 48
@@ -42,7 +31,7 @@ vs-pos 1 relative
 2963 2 9 29 9 82
 2975 2 9 20 9 83 vs.wasm.encode/refuse!
 3243 2 2 3 11 10
-3246 2 10 25 10 45
+3246 2 -2 27 -2 47
 3259 2 10 13 10 48
 3268 2 10 5 10 51 vs.wasm.encode/op!
 3671 2 2 3 11 10

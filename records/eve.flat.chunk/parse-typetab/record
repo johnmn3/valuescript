@@ -3,7 +3,7 @@ name eve.flat.chunk/parse-typetab
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:96dea9ab2d353a495284f293bc972955208ecf2e9f7d7b2f052134c32c3d9b13 845
 module meta meta.wasm sha256:bfe7ba8d17931e4e3b86e732b6e76bc4110fab24f2ad425caf77c69e57389019 807 kind=0
-module fn fn.wasm sha256:6a8e76a654bdd938c9599c92ce4331c49ec94d5e26f723a3ab45671aaff85b3a 4773 kind=1 arity=66
+module fn fn.wasm sha256:1e173bd4aac099376eb0218c45999bf5542a60651f510ca07b049d29c463c360 4956 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/parse-typetab"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ leaf fn 21 "\x02:fp"
 leaf fn 22 "\x02:fields"
 inline eve.flat-io/u8
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

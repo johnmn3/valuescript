@@ -2,8 +2,9 @@ vs-record 1
 name clo-82ddb88c9a58be85
 source vendor/eve/src/eve/digest.cljc
 span sha256:0421275a6f1f3b72ef9beecf122c320abca4c2712ec188a01e3719f4d312753b 827
-order 1011318
-module clo-82ddb88c9a58be85 clo-82ddb88c9a58be85.wasm sha256:4e0c201740c2bcd8040973b6df991ea5cc0394709d0007899dfe507a8b040dd9 356 kind=1 cid=clo-82ddb88c9a58be85 capc=0 argc=1 arity=65
-leaf clo-82ddb88c9a58be85 0 "vs.core/num-band"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+order 1011334
+module clo-82ddb88c9a58be85 clo-82ddb88c9a58be85.wasm sha256:ca02d1da13536e00102517d87e5fd70addf3522d40651ec0d32faf03eab7d889 582 kind=1 cid=clo-82ddb88c9a58be85 capc=0 argc=1 arity=65
+leaf clo-82ddb88c9a58be85 0 "vs.core/num-bnot"
+leaf clo-82ddb88c9a58be85 1 "vs.core/rt-lng-bits"
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

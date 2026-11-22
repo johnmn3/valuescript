@@ -4,12 +4,20 @@ vs-pos 1 relative
 416 2 2 3 4 107
 418 2 3 63 3 71
 425 2 3 12 3 72 vs.core/prog-h-throwable
-427 2 -48 5 -48 45
 467 2 2 3 4 107
 475 2 4 90 4 103
-484 2 4 61 4 104 vs.core/prog--str--2
+484 2 -39 5 -39 51 vs.core/prog--str--2
 486 2 -5 9 -5 54
-578 2 4 61 4 104 vs.core/prog--str--2
+561 2 -38 5 -38 52
+566 2 -5 9 -5 54
+578 2 -39 5 -39 51 vs.core/prog--str--2
+610 2 -167 70 -167 92
+617 2 -39 5 -39 51 vs.core/prog--str--2
+707 2 -55 5 -55 54
+796 2 -39 5 -39 51 vs.core/prog--str--2
+801 2 -14 5 -14 30
+813 2 -13 5 -13 25
+890 2 -39 5 -39 51 vs.core/prog--str--2
 920 2 4 12 4 105 vs.core/prog-h-throwable
 922 2 -8 3 -2 21 cond
 947 2 4 12 4 105 vs.core/prog-h-throwable

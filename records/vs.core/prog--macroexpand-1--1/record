@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--macroexpand-1--1
 source src/vs/core.vs
 span sha256:636d6a3efb269e6f08eaeb0d89e1d906351f32c703cfe3ea8f2518088b294a6a 97
-order 964
+order 2395
 module fn fn.wasm sha256:f1afd8789a8cd6dc4c09b8948da1ee3bc8ee8054fbd61172e381f2dfa0e3533c 891 kind=1
 leaf fn 0 " vs-repl"
 leaf fn 1 "vs.core/rt-var-find"
@@ -21,4 +21,4 @@ leaf fn 13 "\x02:macroexpand-1"
 leaf fn 14 "vs.core/rt-call2"
 inline vs.core/prog-h-repl
 layout value
-minter a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

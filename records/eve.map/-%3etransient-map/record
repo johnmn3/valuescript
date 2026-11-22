@@ -2,10 +2,10 @@ vs-record 1
 name eve.map/->transient-map
 source vendor/eve/src/eve/map.cljc
 span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
-order 1005313
+order 1005320
 module value value.wasm sha256:7dfe724c17dab29161bbd0851d4f45f479519efacc4546177581f9caa1b862b9 397 kind=2
 module meta meta.wasm sha256:9d067a33f516bae4ed513ddec259c0365028953814f28bbcc9cfe583a86c86d6 620 kind=0
-module fn fn.wasm sha256:51ccc2d60a0353055605c2208f400c3fd6e355ee98f50f6437f49a1541c18662 2206 kind=1 arity=65
+module fn fn.wasm sha256:a65d0d50f8310e6c5ff45282c94e325759f1195e8c9621ff66e743610c64b82a 2120 kind=1 arity=65
 leaf value 0 "eve.map/->transient-map"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.map/->transient-map"
@@ -36,22 +36,21 @@ leaf fn 12 "atom"
 leaf fn 13 "eve.deftype-proto.alloc/LoggingSlabIO--vs-shape"
 leaf fn 14 "\x02:vs-lay--1679067756"
 leaf fn 15 "vs.core/rt-struct-alloc-t"
-leaf fn 16 "vs.core/rt-dbl-bits"
-leaf fn 17 "vs.core/rt-struct-set-mut"
-leaf fn 18 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 19 "vs.core/num-long"
-leaf fn 20 "eve.map/EveHashMap--vs-shape"
-leaf fn 21 "\x02:vs-lay-184380227"
-leaf fn 22 "vs.core/rt-lng-bits"
-leaf fn 23 "vs.core/char-count"
-leaf fn 24 "transient"
-leaf fn 25 "\x02:vs-type"
-leaf fn 26 "eve.map/TransientEveHashMap"
-leaf fn 27 "\x02:m"
-leaf fn 28 "vs.core/prog-h-field-cell"
-leaf fn 29 "\x02:sio"
-leaf fn 30 "\x02:pending"
-leaf fn 31 "vs.core/rt-kvmap-own"
-leaf fn 32 "vs.core/rt-typed-t"
+leaf fn 16 "vs.core/rt-struct-set-mut"
+leaf fn 17 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 18 "vs.core/num-long"
+leaf fn 19 "eve.map/EveHashMap--vs-shape"
+leaf fn 20 "\x02:vs-lay-184380227"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/char-count"
+leaf fn 23 "transient"
+leaf fn 24 "\x02:vs-type"
+leaf fn 25 "eve.map/TransientEveHashMap"
+leaf fn 26 "\x02:m"
+leaf fn 27 "vs.core/prog-h-field-cell"
+leaf fn 28 "\x02:sio"
+leaf fn 29 "\x02:pending"
+leaf fn 30 "vs.core/rt-kvmap-own"
+leaf fn 31 "vs.core/rt-typed-t"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

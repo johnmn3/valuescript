@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Random/-exponent
 source src/java/util/Random.vs
 span sha256:76d021f9a9e9047e9ef1ed52484f510deb6a075710cdd46dedb583dbf5eb57f6 434
-order 1006786
+order 1006795
 module fn fn.wasm sha256:d55d099769d4c2ab92fc3ba1903ec841cba72c213ea1d37edad489ae9f625366 620 kind=1 arity=65
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-cpr
 source src/vs/core.vs
 span sha256:1a3cfa20580c8287b320e01a5068795dbed0b009dae8943f7ac697db34c78316 487
-order 752
+order 1928
 module fn fn.wasm sha256:45b4f55077b14feb481a0bf674b7aed420034b6e8d09680d56b7c6165db1d4ae 2186 kind=1
 leaf fn 0 "vs.core/flat-promote"
 leaf fn 1 "vs.core/rt-seqat"
@@ -32,4 +32,4 @@ leaf fn 24 "vs.core/prog-h-print1"
 inline vs.core/prog-h-cpr-leaf
 inline vs.core/prog-h-cpr-meta
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

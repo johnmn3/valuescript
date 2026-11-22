@@ -2,12 +2,15 @@ vs-record 1
 name eve.flat.chunk/col-max
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:eb13a6338da6d441380bef3533c9c4e651add11ce4315e491cfd8fb06f769bc6 754
-order 1009129
-module fn fn.wasm sha256:16640fd279f3f212b3189af13fe26633c73a618834609d898457e5c4f5edd237 423 kind=1 arity=65
-leaf fn 0 "vs.core/num-max"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/num-long"
-leaf fn 3 "map"
-leaf fn 4 "reduce"
+order 1009138
+module fn fn.wasm sha256:37a443b99d687feccb5175cad748f0fa899eb30ad771df1a1f8957a41f42e8af 556 kind=1 arity=65
+leaf fn 0 "identity"
+leaf fn 1 "vs.core/num-max"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-long"
+leaf fn 4 "map"
+leaf fn 5 "\x02:vs.fold/none"
+leaf fn 6 "clo-a5ddb50329310ea2"
+leaf fn 7 "vs.core/prog-h-c9-site"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

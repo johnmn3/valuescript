@@ -3,7 +3,8 @@ name vs.core/prog--vs-core--num-bxor--4
 source src/vs/core.vs
 span sha256:6665e1fd93cbacb31212d3b765398f76e555ee00cfea00b0484cbd0afb321775 86
 order 566
-module fn fn.wasm sha256:b4f673fe294c54d71cad5ea031092fd8cbefc1de5304254d4eb576521172d063 365 kind=1
-leaf fn 0 "vs.core/num-bxor"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+module fn fn.wasm sha256:4678f97224e7478b9df7869aa124a7524176d6e5d4303a2b2b19e8453bcf985f 1114 kind=1
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "vs.core/rt-lng-bits"
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -1,16 +1,12 @@
 == fn
 vs-pos 1 relative
 361 2 2 14 2 31 vs.jit-wasm/recur-argc
-396 2 -29 62 -29 91
-408 2 2 14 2 31 vs.jit-wasm/recur-argc
 628 2 2 3 35 12
 630 2 3 14 3 30 vs.jit-wasm/w5-hold-fi
 721 2 2 3 35 12
 723 2 4 14 4 35 vs.jit-wasm/w5-hold-loop-id
-934 2 -41 26 -41 33
+934 2 2 3 35 12
 936 2 5 14 5 57
-976 2 -40 17 -40 57
-979 2 5 14 5 57
 1047 2 2 3 35 12
 1049 2 6 5 18 26
 1060 2 7 13 7 23
@@ -18,14 +14,9 @@ vs-pos 1 relative
 1095 2 8 24 8 45
 1153 2 8 9 8 83 vs.jit-wasm/w5-emit-as
 1155 2 -42 13 -40 75
-1157 2 -29 31 -29 93 and
-1498 2 8 66 8 81 vs.jit-wasm/-vnth
-1578 2 -34 55 -34 74 vs.jit-wasm/w5-sc-base
-1584 2 8 66 8 81 vs.jit-wasm/-vnth
+1157 2 8 66 8 81 vs.jit-wasm/-vnth
 2105 2 -42 13 -40 75
 2112 2 8 9 8 83 vs.jit-wasm/w5-emit-as
-2130 2 -15 50 -15 87
-2212 2 8 9 8 83 vs.jit-wasm/w5-emit-as
 2349 2 -38 7 -38 24
 2350 2 -7 81 -7 96 vs.jit-wasm/w5-op
 2356 2 14 15 14 97
@@ -40,18 +31,18 @@ vs-pos 1 relative
 3466 2 14 15 14 97
 3547 2 -38 7 -38 24
 3549 2 -46 15 -46 33 vs.jit-wasm/w5-emit-hold
+3567 2 -16 57 -16 68
+3642 2 -46 15 -46 33 vs.jit-wasm/w5-emit-hold
 3696 2 -38 7 -38 24
 3699 2 16 15 16 31
-3748 2 -78 55 -78 102 vs.jit-wasm/w5-emit-tail
+3748 2 -10 9 -10 60 vs.jit-wasm/w5-emit-tail
 3782 2 16 15 16 31
 3916 2 -38 7 -38 24
 3918 2 17 11 17 71
 3924 2 17 38 17 70
 3926 2 17 54 17 69 vs.jit-wasm/-vnth
-4360 2 -16 69 -16 77
-4490 2 17 54 17 69 vs.jit-wasm/-vnth
-4573 2 -30 31 -30 58 vs.jit-wasm/w5-binding-mt
-4580 2 17 54 17 69 vs.jit-wasm/-vnth
+4347 2 -16 52 -16 78 and
+4571 2 17 54 17 69 vs.jit-wasm/-vnth
 4874 2 17 38 17 70
 4881 2 17 11 17 71
 4888 2 -38 7 -38 24
@@ -67,10 +58,10 @@ vs-pos 1 relative
 4976 2 21 9 21 71
 4978 2 21 43 21 70
 4980 2 21 54 21 69 vs.jit-wasm/-vnth
-4990 2 -26 56 -26 72
-5003 2 21 54 21 69 vs.jit-wasm/-vnth
 5224 2 -15 65 -15 83 vs.jit-wasm/w5-boolmark
-5296 2 21 54 21 69 vs.jit-wasm/-vnth
+5317 2 21 54 21 69 vs.jit-wasm/-vnth
+5414 2 -29 36 -29 56 vs.jit-wasm/w5-hold-slot?
+5544 2 21 54 21 69 vs.jit-wasm/-vnth
 5928 2 21 43 21 70
 5935 2 21 9 21 71
 5942 2 20 7 22 25 when
@@ -84,7 +75,6 @@ vs-pos 1 relative
 6120 2 25 7 25 85 when
 6122 2 25 23 25 84
 6126 2 25 54 25 73 vs.jit-wasm/w5-sc-base
-6137 2 -40 34 -40 52 vs.jit-wasm/forms-nth
 6290 2 25 51 25 77
 6293 2 25 23 25 84
 6349 2 25 7 25 85 when
@@ -93,19 +83,23 @@ vs-pos 1 relative
 6362 2 2 3 35 12
 6364 2 28 16 28 45
 6424 2 28 7 29 113
-6426 2 29 21 29 33 vs.jit-wasm/-vcount
-6570 2 -29 57 -29 92
-6586 2 29 21 29 33 vs.jit-wasm/-vcount
+6426 2 -16 32 -14 63 vs.jit-wasm/w5-nummark-env
+6845 2 29 21 29 33 vs.jit-wasm/-vcount
 6932 2 29 18 29 36
 6966 2 29 9 29 112
 6974 2 29 44 29 52
 6980 2 29 38 29 111 when
 6982 2 29 81 29 93 vs.jit-wasm/-vnth
-7411 2 -12 31 -12 38
-7415 2 29 81 29 93 vs.jit-wasm/-vnth
+7121 2 -17 31 -17 55
+7125 2 29 81 29 93 vs.jit-wasm/-vnth
+7126 2 -13 73 -13 83
+7219 2 29 81 29 93 vs.jit-wasm/-vnth
+7403 2 -13 32 -13 89
+7627 2 -13 38 -13 84
+7870 2 29 81 29 93 vs.jit-wasm/-vnth
 7930 2 29 53 29 94 vs.jit-wasm/w5-emit-rel-neutral
-7976 2 -12 43 -12 66 vs.jit-wasm/w5-typekey-call?
-8071 2 29 53 29 94 vs.jit-wasm/w5-emit-rel-neutral
+8028 2 -12 43 -12 66 vs.jit-wasm/w5-typekey-call?
+8062 2 29 53 29 94 vs.jit-wasm/w5-emit-rel-neutral
 8135 2 29 38 29 111 when
 8136 2 29 102 29 109
 8142 2 29 38 29 111 when
@@ -115,8 +109,6 @@ vs-pos 1 relative
 8258 2 2 3 35 12
 8260 2 33 7 33 85
 8264 2 33 44 33 61 vs.jit-wasm/w5-sc-depth
-8275 2 -12 39 -12 115
-8338 2 33 44 33 61 vs.jit-wasm/w5-sc-depth
 8471 2 33 7 33 85
 8518 2 33 62 33 84
 8527 2 33 7 33 85

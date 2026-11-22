@@ -3,7 +3,7 @@ name vs.analyzer-scope/sc-local-names
 source src/vs/analyzer_scope.vs
 span sha256:857182c32e47d5234e8faf90ab247f12f1842886998a6d47d7ba375a243d5057 1043
 order 142
-module fn fn.wasm sha256:f38248050bc781e62bf9a812b6fff720d79d662f5d9dada55b734f545dd3501c 3191 kind=1
+module fn fn.wasm sha256:d4c393a3a3e8c4fed9df7c1655240405df1cab8d9694bd32bb074c40e92f96ae 3206 kind=1
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
 leaf fn 1 "sc: not a Scope (no SFRAME)"
 leaf fn 2 "ex-info"
@@ -17,4 +17,4 @@ inline vs.analyzer-scope/-sf
 inline vs.analyzer-scope/-strlist-append
 inline vs.analyzer-scope/-strlist-has?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

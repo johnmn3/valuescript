@@ -10,9 +10,9 @@ vs-pos 1 relative
 850 2 5 26 5 33
 856 2 6 26 6 109
 858 2 6 51 6 63 vs.macros/-sym
-874 2 6 43 6 83 vs.macros/-list2
-876 2 6 64 6 82
-934 2 6 43 6 83 vs.macros/-list2
+874 2 -9 17 -9 46 vs.macros/-list2
+876 2 -5 11 -4 51 vs.macros/-list2
+934 2 -9 17 -9 46 vs.macros/-list2
 1355 2 6 84 6 108
 1357 2 6 100 6 107
 1363 2 6 84 6 108

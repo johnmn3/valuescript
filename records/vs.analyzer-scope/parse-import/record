@@ -6,4 +6,4 @@ order 32
 module fn fn.wasm sha256:dede3a6ac5325de3a64a9710d655f4558b30653a44114e14679ca8accec2f984 368 kind=1
 leaf fn 0 "vs.analyzer-scope/import-specs!"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

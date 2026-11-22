@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-view-bundle
 source src/vs/core.vs
 span sha256:60d2f816c2266ae7b822cc3e98315f3fa2c78160ab17b27cbb277ef10eac0468 928
-order 1065
+order 2645
 module fn fn.wasm sha256:1b67fc4c9dfb269127be6739c4f7e9e4c693901287fa37fc9c90aef4f7b27af1 3008 kind=1
 module clo-3ffee54a0d8c3184 clo-3ffee54a0d8c3184.wasm sha256:dd03b38286bb2e3c856542487d9ee8a3c53ae1c7b0a2e3520e9ffc3bebaabcec 354 kind=1 cid=clo-3ffee54a0d8c3184 capc=0 argc=1
 module clo-ee66f5e816d6b885 clo-ee66f5e816d6b885.wasm sha256:c6ab081da4f7b030734560bf24c2619adb8ffbcce7ac25d1520d0ef8543471de 354 kind=1 cid=clo-ee66f5e816d6b885 capc=0 argc=1
@@ -67,4 +67,4 @@ inline vs.core/prog--keyword--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-shape-sig
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -7,8 +7,9 @@ module fn fn.wasm sha256:8f2a3f4e0c990d73595111225d689f3e70fab3bfccc3acc55124a57
 module clo-12997ab525359090 clo-12997ab525359090.wasm sha256:1b03b8c11f09ede365c4c58c9537d006bf8e1c04a6f07f281e480842350dbf0f 480 kind=1 cid=clo-12997ab525359090 capc=1 argc=1 arity=66
 module clo-46d9517a391ffb30 clo-46d9517a391ffb30.wasm sha256:dac92aed959595aaf7684120fa2d90ef751aba4c43a75eb337e733470d4cf337 491 kind=1 cid=clo-46d9517a391ffb30 capc=1 argc=1 arity=66
 module clo-cc16205cda08f2c7 clo-cc16205cda08f2c7.wasm sha256:62edfdd6708ab5c23894050c475599321cf7e1793a75af971e33aa6ff4a04e6b 6475 kind=1 cid=clo-cc16205cda08f2c7 capc=1 argc=1 arity=66
-module clo-4d403f7969d845dd clo-4d403f7969d845dd.wasm sha256:1d64052cb5ecb84b8f9b51d0ae74510186b80395c67a0ff29f25213cb2ec4aa8 7424 kind=1 cid=clo-4d403f7969d845dd capc=3 argc=0 arity=67
+module clo-4d403f7969d845dd clo-4d403f7969d845dd.wasm sha256:7cf87db348ef113108a77841aa8f64b051b865abaec019c84296fffb6bec7e31 7594 kind=1 cid=clo-4d403f7969d845dd capc=3 argc=0 arity=67
 module clo-1698b8d9df930f9c clo-1698b8d9df930f9c.wasm sha256:c61d5e8cb147ab580cbb4f050e59eb55b860608dd93eb742be60f3c059100060 454 kind=1 cid=clo-1698b8d9df930f9c capc=1 argc=0 arity=65
+module clo-712d468ca77b0351 clo-712d468ca77b0351.wasm sha256:22c1ef9f17a50b5bf5532ea6c576baf95d1441c6b18427ec00cc716968f9d446 510 kind=1 cid=clo-712d468ca77b0351 capc=1 argc=0 arity=65
 module clo-fb1bfc7a67ae6f67 clo-fb1bfc7a67ae6f67.wasm sha256:bb4f3ee4085f9e69041fe2bfdffe449de44d49cd2b5d19ba6c3acdae81638111 806 kind=1 cid=clo-fb1bfc7a67ae6f67 capc=1 argc=1 arity=66
 module clo-e1101e691af8b0a6 clo-e1101e691af8b0a6.wasm sha256:9eb375f50290b502ee9a0e2c68f7d645f3c2641c665295d2ab03d3dd91428b3e 1446 kind=1 cid=clo-e1101e691af8b0a6 capc=2 argc=0 arity=66
 module clo-589c5fbeb37c8c10 clo-589c5fbeb37c8c10.wasm sha256:fdd4621da8e65273b9c8b870adc622f48bfe405b4dc42c25879a622ccc34c984 577 kind=1 cid=clo-589c5fbeb37c8c10 capc=1 argc=0 arity=65
@@ -208,6 +209,11 @@ leaf clo-4d403f7969d845dd 81 "rest"
 leaf clo-4d403f7969d845dd 82 "eve.mem/ISyncableRegion--vs-t--sync!"
 leaf clo-4d403f7969d845dd 83 "vs.core/rt-ptab-call1"
 leaf clo-1698b8d9df930f9c 0 "eve.atom/mmap-claim-slot!"
+leaf clo-712d468ca77b0351 0 "vs.core/num-min"
+leaf clo-712d468ca77b0351 1 "lookup-value"
+leaf clo-712d468ca77b0351 2 "first"
+leaf clo-712d468ca77b0351 3 "map"
+leaf clo-712d468ca77b0351 4 "reduce"
 leaf clo-fb1bfc7a67ae6f67 0 "get"
 leaf clo-fb1bfc7a67ae6f67 1 "nth"
 leaf clo-fb1bfc7a67ae6f67 2 "vs.core/num-gt"
@@ -237,4 +243,4 @@ leaf clo-589c5fbeb37c8c10 1 "lookup-value"
 leaf clo-589c5fbeb37c8c10 2 "eve.mem/IMemRegion--vs-t--store-i32!"
 leaf clo-589c5fbeb37c8c10 3 "vs.core/rt-ptab-call3"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

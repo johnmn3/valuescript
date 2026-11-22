@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--realized?--1
 source src/vs/core.vs
 span sha256:4d3fe4b3cf2b521d64aff1a0558588886aa756281ec03c360df0e94ed6a52f8f 1034
-order 555
+order 1518
 module fn fn.wasm sha256:99a55abdcaaa01df07d466a56f8d8529b079d08575bb48967d64ea28e2c661b8 3942 kind=1
 leaf fn 0 "clojure.lang.IPending"
 leaf fn 1 "isRealized"

@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/-rest
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:878f979c5ec3dd0d083a0d7763ae38e16f0bb417f37f21359035a277b1203376 49
-order 1008109
+order 1008118
 module fn fn.wasm sha256:a0bf7d4a64d96e6878f489ef246f8681b57c4bee1e489bb0832d152b05669e89 407 kind=1 arity=65
 leaf fn 0 "eve.core/ISeq--vs-t--rest"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

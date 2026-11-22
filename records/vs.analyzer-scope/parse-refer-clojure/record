@@ -3,7 +3,7 @@ name vs.analyzer-scope/parse-refer-clojure
 source src/vs/analyzer_scope.vs
 span sha256:8b845be917d414cf83792541b1261302439ae5bd401d2888914a4474da07a275 753
 order 23
-module fn fn.wasm sha256:ec7576928350fbc965b1f246c12d8986a1d1d3a648c718411cc1ce69ac93fa54 1655 kind=1
+module fn fn.wasm sha256:aebb85d90493a759d625076200701c9aeac4fcbe7236403f0880c0c1a50cf606 1654 kind=1
 leaf fn 0 "exclude"
 leaf fn 1 "vs.analyzer-scope/spec-opt"
 leaf fn 2 "scope-form-count"
@@ -17,4 +17,4 @@ leaf fn 9 "--vs-only-restricted"
 leaf fn 10 "--vs-only/"
 inline vs.analyzer-scope/sym-or-str
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

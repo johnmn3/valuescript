@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--js--kr-alloc_trace--0
 source src/vs/core.vs
 span sha256:ad9da73d3b12cd94fb8b8f3d3cd75c5c9564f4ffc90df0b0d36d20df61ae7ecf 514
-order 1254
+order 1272
 module fn fn.wasm sha256:68b4c66786fae9fd481dd5b14d671257eab27bc106e9b032033170585112820e 876 kind=1
 leaf fn 0 "vs.core/rt-alloc-trace-read"
 leaf fn 1 "vs.core/rt-kstat-at"
@@ -11,4 +11,4 @@ leaf fn 3 "vs.core/rt-accpush"
 leaf fn 4 "vs.core/rt-accvec"
 leaf fn 5 "vs.core/rt-kstat-free"
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

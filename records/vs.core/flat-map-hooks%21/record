@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/flat-map-hooks!
 source src/vs/core.vs
 span sha256:e5fb395578b623dd2819026c0bebcc2d0cf66a0dea35e51bdd836dac6155d4dc 263
-order 2542
+order 2569
 module fn fn.wasm sha256:0d2854c727eaa3556ea4d3f1a3b2643b68326b665d82b5b2957911e3761b2fb8 558 kind=1
 module clo-16b4206894ae499f clo-16b4206894ae499f.wasm sha256:56f5bdfebffddecde4801e26f6218f935e3a99856132b1a91fa0002a2fc30377 353 kind=1 cid=clo-16b4206894ae499f capc=0 argc=1
 module clo-7bb2a1529b90ebcd clo-7bb2a1529b90ebcd.wasm sha256:253722dbd056bb3d015c0333f2d1419d5d62c4a9242b42fe9028abb39fed445f 349 kind=1 cid=clo-7bb2a1529b90ebcd capc=0 argc=1
@@ -26,4 +26,4 @@ leaf clo-83b5af2ac2f72d9d 6 "vs.core/rt-truthy?"
 leaf clo-83b5af2ac2f72d9d 7 "vs.core/flat-map-equiv"
 inline vs.core/flat-map?
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

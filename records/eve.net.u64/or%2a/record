@@ -3,7 +3,7 @@ name eve.net.u64/or*
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:9bd3ec76bd55caccc5542eec523ff776a8fdd9a154d148f0ceabcb2a43b1258d 72
 module meta meta.wasm sha256:1cd8cc52fe8340635a0302a6a7c19ce34ec33ab0d825a7115c1a73f29c6ecb34 696 kind=0
-module fn fn.wasm sha256:4d0121b567602889c88d3e7f18a4df66e7055871efb2cd19e5638a6f865f0401 585 kind=1 arity=66
+module fn fn.wasm sha256:6a227b8f27fcca370a1330ab0969657fa945d2991602e5a1ab05c4d654d4629f 1375 kind=1 arity=66
 leaf meta 0 "eve.net.u64/or*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,11 +21,12 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
-leaf fn 1 "vs.core/num-bor"
-leaf fn 2 "eve.net.u64/TWO32"
-leaf fn 3 "lookup-value"
-leaf fn 4 "vs.core/num-mod"
-leaf fn 5 "identity"
+leaf fn 1 "vs.core/num-bnot"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "eve.net.u64/TWO32"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/num-mod"
+leaf fn 6 "identity"
 inline eve.net.u64/u32
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

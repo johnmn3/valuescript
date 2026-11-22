@@ -2,13 +2,12 @@ vs-record 1
 name eve.atom/MmapAtom--vs-new
 source vendor/eve/src/eve/atom.cljc
 span sha256:9ab831329d98f2db9dfc5c6c5d9eb9874212a62885be0aea78e8d485b13306e6 1803
-order 1010591
-module fn fn.wasm sha256:5b6921a8c24365b30e98b76bd4c160b6fc763ae26566ff73c024b47fd3a558db 562 kind=1 arity=66
+order 1010600
+module fn fn.wasm sha256:21b95cb098d4a77b5edaae7fcc00948868a023cc1582c33d7a1ced002a5234ab 514 kind=1 arity=66
 leaf fn 0 "eve.atom/MmapAtom--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1739884453"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
-leaf fn 4 "vs.core/rt-dbl-bits"
-leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf fn 4 "vs.core/rt-struct-set-mut"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

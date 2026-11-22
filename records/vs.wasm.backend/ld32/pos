@@ -1,17 +1,18 @@
 == fn
 vs-pos 1 relative
-325 2 -78 11 -78 87 vs.wasm.backend/d-emit-typekey-pred
-338 2 -90 22 -84 112 vs.wasm.backend/call-fi
-364 2 -81 9 -81 94 and
-389 2 -80 11 -80 86 vs.wasm.backend/d-emit-typekey-pred
-401 2 -82 34 -82 54 vs.jit-wasm/call-arg
-406 2 -80 11 -80 86 vs.wasm.backend/d-emit-typekey-pred
-414 2 -81 9 -81 94 and
-415 2 -91 21 -91 65 vs.wasm.backend/d-host-operand
-416 2 -90 22 -84 112 vs.wasm.backend/call-fi
-418 2 2 3 2 89
+325 2 2 7 2 14
+338 2 -79 9 -79 91 and
+340 2 2 7 2 14
+364 2 -76 35 -76 55
+389 2 -73 9 -73 98 and
+401 2 -72 11 -72 122 vs.wasm.backend/d-emit-typekey-pred
+413 2 -73 9 -73 98 and
+414 2 -76 35 -76 55
+415 2 -76 60 -76 86
+416 2 2 7 2 14
+418 2 -81 9 -81 94 and
 420 2 2 15 2 46
-434 2 2 3 2 89
-435 2 -83 25 -83 40
-457 2 2 3 2 89
-458 0 0 0 0 0
+434 2 -81 9 -81 94 and
+435 2 2 47 2 88
+456 2 -81 9 -81 94 and
+457 0 0 0 0 0

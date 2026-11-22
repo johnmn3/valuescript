@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-327 2 -6 5 -1 15 vs.jit.wasm-numtype/infer-type
-901 2 -80 11 -78 58 or
+327 2 1 32 1 53 vs.jit.wasm-numtype/infer-type
+901 2 -3 18 -3 25
 913 0 0 0 0 0

@@ -3,7 +3,7 @@ name eve.tally/hold-one!
 source vendor/eve/src/eve/tally.cljc
 span sha256:133bb5155d807a5710c8c95bde4fa5bb31cac5649105a9570608bc790478a795 1579
 module meta meta.wasm sha256:26cc40127d6d386d523b5cd98012b49e5d597432d018db97204f13822cfbe1db 1106 kind=0
-module fn fn.wasm sha256:dd778d8aa2f5d2f946c7bfadc607a6866cc2b7b10da2b86f30dfa00d45fb3aeb 11188 kind=1 arity=67
+module fn fn.wasm sha256:7ab555ff2213859f0249eb6b301bd3e8a981ef1b881c26ee4066b0901e17ebdf 12921 kind=1 arity=67
 leaf meta 0 "eve.tally/hold-one!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -73,19 +73,19 @@ leaf fn 46 "nth"
 leaf fn 47 "eve.deftype-proto.alloc/ctx-desc-of"
 leaf fn 48 "\x02:desc-of"
 leaf fn 49 "eve.deftype-proto.alloc/host-op"
-leaf fn 50 "vs.core/num-band"
-leaf fn 51 "vs.core/num-zero?"
-leaf fn 52 "mmap/load-i32"
-leaf fn 53 "eve.mem/-load-i32"
-leaf fn 54 "eve.tally/F_PUB"
-leaf fn 55 "eve.tally/CPERM"
-leaf fn 56 "=="
-leaf fn 57 "\x02:held"
-leaf fn 58 "eve.tally/CDEAD"
+leaf fn 50 "vs.core/num-bnot"
+leaf fn 51 "mmap/load-i32"
+leaf fn 52 "eve.mem/-load-i32"
+leaf fn 53 "eve.tally/F_PUB"
+leaf fn 54 "eve.tally/CPERM"
+leaf fn 55 "=="
+leaf fn 56 "\x02:held"
+leaf fn 57 "eve.tally/CDEAD"
+leaf fn 58 "vs.core/num-zero?"
 leaf fn 59 "eve.tally/F_QUEUED"
 leaf fn 60 "eve.tally/F_TAKEN"
-leaf fn 61 "vs.core/num-bor"
-leaf fn 62 "vs.core/num-uint"
+leaf fn 61 "vs.core/num-uint"
+leaf fn 62 "vs.core/rt-lng-bits"
 leaf fn 63 "mmap/cas-i32!"
 leaf fn 64 "eve.mem/-cas-i32!"
 leaf fn 65 "eve.tally/CMAX"
@@ -101,10 +101,11 @@ leaf fn 74 "vs.core/rt-drop-own"
 leaf fn 75 "eve.deftype-proto.alloc/ctx-allocated?"
 leaf fn 76 "\x02:allocated?"
 leaf fn 77 "eve.tally/F_LEAF"
-leaf fn 78 "mmap/add-i32!"
-leaf fn 79 "eve.mem/-add-i32!"
-leaf fn 80 "\x02:new"
-leaf fn 81 "\x02:norow"
+leaf fn 78 "vs.core/num-bor"
+leaf fn 79 "mmap/add-i32!"
+leaf fn 80 "eve.mem/-add-i32!"
+leaf fn 81 "\x02:new"
+leaf fn 82 "\x02:norow"
 inline eve.deftype-proto.alloc/allocated?
 inline eve.deftype-proto.alloc/desc-of
 inline eve.int32/i32
@@ -116,4 +117,4 @@ inline eve.tally/flags
 inline eve.tally/note-touch!
 inline eve.tally/set-flag!
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

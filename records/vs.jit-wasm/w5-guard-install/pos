@@ -35,7 +35,8 @@ vs-pos 1 relative
 3098 2 8 58 8 84
 3115 2 8 16 8 89
 3121 2 7 7 14 20
-3123 2 9 20 9 34 vs.jit-wasm/w5-rung-why?
+3123 2 -80 41 -80 59 vs.jit-wasm/bind-init
+3287 2 9 20 9 34 vs.jit-wasm/w5-rung-why?
 3381 2 9 15 9 44 and
 3467 2 9 35 9 43
 3524 2 9 15 9 44 and

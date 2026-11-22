@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/ISlabIO--vs-sat?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:fb6161750d20842963c3436559cb9c6b5ccd8ffa87d94cb844b665b9982c34e3 1886
-order 1008533
+order 1008542
 module fn fn.wasm sha256:275bf134684c2227bb10e3f1569eadb7bcb31846ff785c5309af915a388e867b 2762 kind=1 arity=65
 module clo-9f7d424f0dae575e clo-9f7d424f0dae575e.wasm sha256:9922778c7a55daf95ecf67711a546e64cc38b4181e998859b669e18bd8466f35 5466 kind=1 cid=clo-9f7d424f0dae575e capc=0 argc=3 arity=67
 module clo-62cace127cdb1cc8 clo-62cace127cdb1cc8.wasm sha256:c8f560989392a1f714e5605baf668991244177cc9ed45520b62f22dce57532bf 5465 kind=1 cid=clo-62cace127cdb1cc8 capc=0 argc=4 arity=68
@@ -530,4 +530,4 @@ leaf clo-7f6847e85f2a8994 67 "throw-error"
 leaf clo-7f6847e85f2a8994 68 "apply"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

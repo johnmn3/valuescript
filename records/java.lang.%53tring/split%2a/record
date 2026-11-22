@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.String/split*
 source src/java/lang/String.vs
 span sha256:b7245186f347fae721095f35ff9524d93da433f22c7328c4dbadabb550556cb1 153
-order 1007519
+order 1007528
 module fn fn.wasm sha256:bd96e818d00030950c4aaa2a8384cdc6a39f5aa055424a01b5c68b5aaf1882c1 762 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:caf038f7a644d08ce5ee84c1ed42258fb384daf21f51d8bc077bff60959ec742 764 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
@@ -26,4 +26,4 @@ leaf fn.1 7 "re-pattern"
 leaf fn.1 8 "clojure.string/split"
 leaf fn.1 9 "vec"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

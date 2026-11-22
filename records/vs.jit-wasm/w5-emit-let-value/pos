@@ -25,7 +25,8 @@ vs-pos 1 relative
 2246 2 8 9 31 53
 2248 2 9 20 9 47 vs.jit-wasm/w5-binding-mt
 2270 2 8 9 31 53
-2272 2 10 25 10 45 vs.jit-wasm/w5-hold-slot?
+2272 2 -94 11 -94 71 and
+2286 2 10 25 10 45 vs.jit-wasm/w5-hold-slot?
 2544 2 10 20 10 82 and
 2630 2 10 51 10 80
 2641 2 10 46 10 81

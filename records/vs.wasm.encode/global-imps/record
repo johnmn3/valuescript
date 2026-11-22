@@ -3,7 +3,7 @@ name vs.wasm.encode/global-imps
 source src/vs/wasm/encode.vs
 span sha256:bcfd28799dcf06976cc66458e57f102114600753f2e54c0331d9e887156a561c 496
 order 174
-module fn fn.wasm sha256:acacb856b182d24cee65aea14661ad5bcbda99e2a604119a322de1be18f8d427 3693 kind=1
+module fn fn.wasm sha256:fcadc91fb250451e19d2885c62b1c35bf3b99750ec11cda5a6167a479946f3db 3728 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "count"
 leaf fn 2 "\x01wasm\x00global"
@@ -49,4 +49,4 @@ inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/qual
 inline vs.wasm.encode/vt
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

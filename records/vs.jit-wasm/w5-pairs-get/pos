@@ -7,43 +7,37 @@ vs-pos 1 relative
 600 2 -13 7 -11 125
 693 2 3 14 3 29 vs.jit-wasm/-vcount
 746 2 -10 7 -10 24
-751 2 3 14 3 29 vs.jit-wasm/-vcount
+771 2 3 14 3 29 vs.jit-wasm/-vcount
 862 2 3 9 3 30
 893 2 3 5 5 12
 895 2 -18 9 -18 101
 1034 2 -26 15 -26 32 vs.jit-wasm/recur-argc
 1038 2 -18 9 -18 101
 1139 2 -25 46 -25 53
-1143 2 -18 9 -18 101
+1154 2 -18 9 -18 101
 1314 2 4 21 4 36 vs.jit-wasm/-vnth
-1378 2 -49 23 -49 31
+1378 2 -86 55 -86 98
 1450 2 4 21 4 36 vs.jit-wasm/-vnth
-1550 2 -28 30 -28 37
-1782 2 4 21 4 36 vs.jit-wasm/-vnth
-1786 2 -15 27 -15 100
-1835 2 4 21 4 36 vs.jit-wasm/-vnth
 1843 2 4 14 4 39 vs.jit-wasm/-vnth
+2192 2 -25 72 -25 90 vs.jit-wasm/recur-arg
+2210 2 -25 54 -25 97
+2261 2 -25 72 -25 90 vs.jit-wasm/recur-arg
+2263 2 4 14 4 39 vs.jit-wasm/-vnth
 2278 2 -62 20 -62 29
 2363 2 4 14 4 39 vs.jit-wasm/-vnth
-2454 2 -25 72 -25 90 vs.jit-wasm/recur-arg
-2520 2 4 14 4 39 vs.jit-wasm/-vnth
 2703 2 4 11 4 45
 2792 2 4 7 4 88
 2794 2 -20 7 -20 24
 2931 2 -30 15 -30 34 vs.jit-wasm/ir-call-argc
 3213 2 4 53 4 68 vs.jit-wasm/-vnth
-3449 2 -49 62 -49 83 vs.jit-wasm/ir-bind-slot
-3525 2 -63 37 -63 64
-3532 2 -49 62 -49 83 vs.jit-wasm/ir-bind-slot
-3534 2 4 53 4 68 vs.jit-wasm/-vnth
 3587 2 -68 18 -62 30
 3596 2 4 53 4 68 vs.jit-wasm/-vnth
 3742 2 4 46 4 71 vs.jit-wasm/-vnth
 3744 2 -26 7 -25 103
 4163 2 4 46 4 71 vs.jit-wasm/-vnth
-4493 2 -52 17 -52 39
+4493 2 -96 25 -94 49
 4496 2 -46 27 -46 41 vs.jit-wasm/ir-body
-4505 2 -52 17 -52 39
+4505 2 -96 25 -94 49
 4506 2 -40 7 -39 103
 4512 2 4 46 4 71 vs.jit-wasm/-vnth
 4614 2 4 7 4 88

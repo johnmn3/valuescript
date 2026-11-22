@@ -36,75 +36,75 @@ vs-pos 1 relative
 3121 2 14 36 14 147 vs.wasm.backend/call-fi
 3123 2 14 75 14 102
 3141 2 14 103 14 145
-3165 2 14 61 14 146
-3172 2 14 36 14 147 vs.wasm.backend/call-fi
-3248 2 15 36 37 116
-3250 2 15 41 15 74 vs.wasm.backend/d-w6k-emit-lo-eq
-3762 2 16 53 16 65
-3796 2 16 41 16 83 vs.wasm.backend/call-fi
-3798 2 16 66 16 82
-3809 2 16 41 16 83 vs.wasm.backend/call-fi
-3885 2 17 41 37 115
-3887 2 17 46 17 79 vs.wasm.backend/d-w6k-emit-lo-eq
-4399 2 18 58 18 70
-4433 2 18 46 18 88 vs.wasm.backend/call-fi
-4435 2 18 71 18 87
-4446 2 18 46 18 88 vs.wasm.backend/call-fi
-4522 2 19 46 37 114
-4524 2 19 51 19 83 vs.wasm.backend/d-w6k-emit-lo-eq
-5036 2 20 63 20 75
-5070 2 20 51 20 91 vs.wasm.backend/call-fi
-5072 2 20 76 20 90
-5079 2 20 51 20 91 vs.wasm.backend/call-fi
-5155 2 23 51 37 113
-5157 2 23 56 23 88 vs.wasm.backend/d-w6k-emit-lo-eq
-5669 2 24 68 24 80
-5703 2 24 56 24 98 vs.wasm.backend/call-fi
-5705 2 24 81 24 97
-5714 2 24 56 24 98 vs.wasm.backend/call-fi
-5790 2 25 56 37 112
-5792 2 25 61 25 93 vs.wasm.backend/d-w6k-emit-lo-eq
-6304 2 26 73 26 85
-6338 2 26 61 26 103 vs.wasm.backend/call-fi
-6340 2 26 86 26 102
-6349 2 26 61 26 103 vs.wasm.backend/call-fi
-6425 2 29 61 37 111
-6427 2 29 66 29 97 vs.wasm.backend/d-w6k-emit-lo-eq
-6947 2 30 78 30 90
-6981 2 30 66 30 108 vs.wasm.backend/call-fi
-6984 2 30 91 30 107
-6993 2 30 66 30 108 vs.wasm.backend/call-fi
-7072 2 31 66 37 110
-7074 2 31 71 33 110
-7079 2 32 77 32 170
-7084 2 32 104 32 136 vs.wasm.backend/d-w6k-emit-lo-eq
-7604 2 32 137 32 169 vs.wasm.backend/d-w6k-emit-lo-eq
-8124 2 32 77 32 170
-8131 2 33 77 33 109 vs.wasm.backend/d-w6k-emit-lo-eq
-8651 2 31 71 33 110
-8658 2 34 83 34 95
-8692 2 34 71 34 113 vs.wasm.backend/call-fi
-8695 2 34 96 34 112
-8704 2 34 71 34 113 vs.wasm.backend/call-fi
-8783 2 35 71 37 109
-8785 2 35 76 35 103
-8794 2 36 88 36 100
-8828 2 36 76 36 118 vs.wasm.backend/call-fi
-8831 2 36 101 36 117
-8840 2 36 76 36 118 vs.wasm.backend/call-fi
-8919 2 37 76 37 108
-8931 2 35 71 37 109
-8933 2 31 66 37 110
-8935 2 29 61 37 111
-8937 2 25 56 37 112
-8939 2 23 51 37 113
-8941 2 19 46 37 114
-8943 2 17 41 37 115
-8945 2 15 36 37 116
-8947 2 13 31 37 117
-8949 2 11 26 37 118
-8951 2 9 21 37 119
-8953 2 8 16 37 120
-8955 2 7 11 37 121
-8957 2 6 5 37 122
-8964 0 0 0 0 0
+3164 2 14 61 14 146
+3171 2 14 36 14 147 vs.wasm.backend/call-fi
+3247 2 15 36 37 116
+3249 2 15 41 15 74 vs.wasm.backend/d-w6k-emit-lo-eq
+3761 2 16 53 16 65
+3795 2 16 41 16 83 vs.wasm.backend/call-fi
+3797 2 16 66 16 82
+3808 2 16 41 16 83 vs.wasm.backend/call-fi
+3884 2 17 41 37 115
+3886 2 17 46 17 79 vs.wasm.backend/d-w6k-emit-lo-eq
+4398 2 18 58 18 70
+4432 2 18 46 18 88 vs.wasm.backend/call-fi
+4434 2 18 71 18 87
+4445 2 18 46 18 88 vs.wasm.backend/call-fi
+4521 2 19 46 37 114
+4523 2 19 51 19 83 vs.wasm.backend/d-w6k-emit-lo-eq
+5035 2 20 63 20 75
+5069 2 20 51 20 91 vs.wasm.backend/call-fi
+5071 2 20 76 20 90
+5078 2 20 51 20 91 vs.wasm.backend/call-fi
+5154 2 23 51 37 113
+5156 2 23 56 23 88 vs.wasm.backend/d-w6k-emit-lo-eq
+5668 2 24 68 24 80
+5702 2 24 56 24 98 vs.wasm.backend/call-fi
+5704 2 24 81 24 97
+5713 2 24 56 24 98 vs.wasm.backend/call-fi
+5789 2 25 56 37 112
+5791 2 25 61 25 93 vs.wasm.backend/d-w6k-emit-lo-eq
+6303 2 26 73 26 85
+6337 2 26 61 26 103 vs.wasm.backend/call-fi
+6339 2 26 86 26 102
+6348 2 26 61 26 103 vs.wasm.backend/call-fi
+6424 2 29 61 37 111
+6426 2 29 66 29 97 vs.wasm.backend/d-w6k-emit-lo-eq
+6946 2 30 78 30 90
+6980 2 30 66 30 108 vs.wasm.backend/call-fi
+6983 2 30 91 30 107
+6992 2 30 66 30 108 vs.wasm.backend/call-fi
+7071 2 31 66 37 110
+7073 2 31 71 33 110
+7078 2 32 77 32 170
+7083 2 32 104 32 136 vs.wasm.backend/d-w6k-emit-lo-eq
+7603 2 32 137 32 169 vs.wasm.backend/d-w6k-emit-lo-eq
+8123 2 32 77 32 170
+8130 2 33 77 33 109 vs.wasm.backend/d-w6k-emit-lo-eq
+8650 2 31 71 33 110
+8657 2 34 83 34 95
+8691 2 34 71 34 113 vs.wasm.backend/call-fi
+8694 2 34 96 34 112
+8703 2 34 71 34 113 vs.wasm.backend/call-fi
+8782 2 35 71 37 109
+8784 2 35 76 35 103
+8793 2 36 88 36 100
+8827 2 36 76 36 118 vs.wasm.backend/call-fi
+8830 2 36 101 36 117
+8839 2 36 76 36 118 vs.wasm.backend/call-fi
+8918 2 37 76 37 108
+8930 2 35 71 37 109
+8932 2 31 66 37 110
+8934 2 29 61 37 111
+8936 2 25 56 37 112
+8938 2 23 51 37 113
+8940 2 19 46 37 114
+8942 2 17 41 37 115
+8944 2 15 36 37 116
+8946 2 13 31 37 117
+8948 2 11 26 37 118
+8950 2 9 21 37 119
+8952 2 8 16 37 120
+8954 2 7 11 37 121
+8956 2 6 5 37 122
+8963 0 0 0 0 0

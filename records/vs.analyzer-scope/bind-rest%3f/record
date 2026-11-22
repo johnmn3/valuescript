@@ -6,4 +6,4 @@ order 65
 module fn fn.wasm sha256:bc8bab4220ca29c9cba2c43ff4bbfd3c0c2dc89827a4aabd5de491320f468a35 516 kind=1
 leaf fn 0 "values-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

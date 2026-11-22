@@ -3,7 +3,7 @@ name eve.atom/lookup-or-create-mmap-atom!
 source vendor/eve/src/eve/atom.cljc
 span sha256:dc230bd4282234f39c9b6cbcaf06ec13d2529c35aad0c692e363f6a8797d1ec6 523
 module meta meta.wasm sha256:7ebd553dac62a25ac90e1c36a0487458b74ee7012796c270b300ef998752e277 845 kind=0
-module fn fn.wasm sha256:28deb52e02f272f5717ee2f686c8c3e635eaf07d0462d6ca8873989d344b0064 1281 kind=1 arity=67
+module fn fn.wasm sha256:6e977c7dcce1f06579de3957e2bfd487c28123a51bf79fabb7bcbaefb4eb1722 1210 kind=1 arity=67
 leaf meta 0 "eve.atom/lookup-or-create-mmap-atom!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,18 +31,17 @@ leaf fn 5 "get"
 leaf fn 6 "eve.atom/MmapAtom--vs-shape"
 leaf fn 7 "\x02:vs-lay--1739884453"
 leaf fn 8 "vs.core/rt-struct-alloc-t"
-leaf fn 9 "vs.core/rt-dbl-bits"
-leaf fn 10 "vs.core/rt-struct-set-mut"
-leaf fn 11 "eve.atom/plain-deref"
-leaf fn 12 "vs.core/rt-win-open"
-leaf fn 13 "vs.core/rt-win-q1"
-leaf fn 14 "vs.core/rt-win-q2"
-leaf fn 15 "assoc"
-leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 17 "eve.atom/create-mmap-atom!"
+leaf fn 9 "vs.core/rt-struct-set-mut"
+leaf fn 10 "eve.atom/plain-deref"
+leaf fn 11 "vs.core/rt-win-open"
+leaf fn 12 "vs.core/rt-win-q1"
+leaf fn 13 "vs.core/rt-win-q2"
+leaf fn 14 "assoc"
+leaf fn 15 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 16 "eve.atom/create-mmap-atom!"
 inline eve.atom/-registry-cache
 inline eve.atom/MmapAtom--vs-new
 inline eve.atom/atom-domain-state
 inline eve.atom/read-registry
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

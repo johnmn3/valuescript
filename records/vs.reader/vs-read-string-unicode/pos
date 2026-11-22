@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
 355 2 2 12 2 41 vs.reader/vs-read-unicode-code
-705 2 -66 21 -66 46 vs.reader/vs-octal-digits?
-717 2 2 12 2 41 vs.reader/vs-read-unicode-code
 793 2 2 3 22 24
 795 2 4 12 4 25
 810 2 4 7 4 40 and

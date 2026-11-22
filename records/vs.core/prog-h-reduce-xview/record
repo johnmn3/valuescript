@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-reduce-xview
 source src/vs/core.vs
 span sha256:21b72ecac303746a32055ec5abb02713746d0a390bf2af9ab4cd00df10612f20 555
-order 276
+order 865
 module fn fn.wasm sha256:c9975ff4abfab391bda8f78e486c558daf57f059026cc27a306783f2e5576bad 2582 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-call0"

@@ -30,7 +30,7 @@ vs-pos 1 relative
 2612 2 6 9 9 56 and
 2624 2 4 5 20 19 cond
 2625 2 10 7 10 25 vs.macros/-val-eq
-3012 2 4 5 20 19 cond
+3012 2 -21 26 -21 45 vs.macros/-val-eq
 3014 2 11 14 11 21
 3027 2 11 9 19 110 and
 3113 2 12 30 12 44
@@ -56,8 +56,6 @@ vs-pos 1 relative
 4868 2 15 14 15 103 or
 4957 2 15 80 15 94
 4970 2 15 69 15 95 vs.macros/-agg-head
-4972 2 -19 25 -19 43 vs.macros/-val-eq
-5061 2 15 69 15 95 vs.macros/-agg-head
 5463 2 15 60 15 102 vs.macros/-val-eq
 5772 2 15 14 15 103 or
 5773 2 11 9 19 110 and
@@ -91,5 +89,6 @@ vs-pos 1 relative
 6397 2 19 20 19 107 and
 6405 2 18 16 19 108 or
 6406 2 11 9 19 110 and
-6426 2 4 5 20 19 cond
+6426 2 -21 26 -21 45 vs.macros/-val-eq
+6432 2 4 5 20 19 cond
 6433 0 0 0 0 0

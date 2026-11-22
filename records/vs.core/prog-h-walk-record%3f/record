@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-walk-record?
 source src/vs/core.vs
 span sha256:f72f2895178b5c3c5b02ea94573753384482db2f6a9a11df764983b52d7df261 162
-order 2328
+order 2351
 module fn fn.wasm sha256:86f735ed0be017cecfb7c7a2d110da80c656a7255d37d8187010556312a83d64 780 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-set?"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "vs.core/rt-raw?"
 leaf fn 6 "vs.core/rt-str?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

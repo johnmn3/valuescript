@@ -6,4 +6,4 @@ order 77
 module fn fn.wasm sha256:b97fc8f86c11e624ed6da0f049e676bb8302b8a7b3c3c3b3b5f6111ef5f8a4c2 356 kind=1
 leaf fn 0 "vs.ir/__vs-stringTableReset"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

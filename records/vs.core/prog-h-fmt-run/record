@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-run
 source src/vs/core.vs
 span sha256:ea5de6c4f3d515de04712169f8202abf22f7a3ec31a88d2bce441d7566749a6c 1289
-order 906
+order 2284
 module fn fn.wasm sha256:2b9130a21f2c62f521a8298353ba8a8a2ebbfcb93b3832db8bcfb4d111be0460 2298 kind=1
 leaf fn 0 "vs.core/prog-h-fmt-parse"
 leaf fn 1 "vs.core/rt-vcount"
@@ -27,4 +27,4 @@ leaf fn 19 "throw-error"
 inline vs.core/prog-h-fmt-missing-arg
 inline vs.core/prog-h-fmt-sp
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

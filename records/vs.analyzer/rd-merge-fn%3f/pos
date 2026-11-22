@@ -33,8 +33,6 @@ vs-pos 1 relative
 1544 2 10 67 10 86
 1675 2 10 63 10 116
 1677 2 10 87 10 109 vs.analyzer/rd-distinct3?
-1817 2 -11 39 -11 60 vs.analyzer/rd-row-slot
-1950 2 10 87 10 109 vs.analyzer/rd-distinct3?
 2093 2 10 63 10 116
 2099 2 10 40 10 123
 2105 2 10 17 10 130

@@ -3,7 +3,7 @@ name eve.slab-io/read-bytes
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:eff645680282b0361b83dcfa3a8d65e2ac37587d0f355edb81569c862cc60f81 262
 module meta meta.wasm sha256:494bc8c0719b2b23bfe623314b94f01b0f7f2e1f255ca7430f40e4cc19439c04 693 kind=0
-module fn fn.wasm sha256:1172ee7c432ea1db973a33894871e587b219217bb446a1bd6c2fdad137779fe8 2778 kind=1 arity=68
+module fn fn.wasm sha256:5b8a6cbcdc9ce10fabccb98453caf4105a1081bc484b962bf526e4bc2e4ca97c 3666 kind=1 arity=68
 leaf meta 0 "eve.slab-io/read-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,13 +27,14 @@ leaf fn 3 "vs.core/num-add"
 leaf fn 4 "byte-array"
 leaf fn 5 "mmap/u8"
 leaf fn 6 "vs.core/num-ubyte"
-leaf fn 7 "aset"
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 10 "vs.core/num-band"
-leaf fn 11 "vs.core/num-ushr"
-leaf fn 12 "mmap/i32"
-leaf fn 13 "vs.core/num-lt"
+leaf fn 7 "vs.core/rt-store!"
+leaf fn 8 "vs.core/rt-acc-set"
+leaf fn 9 "aset"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "mmap/i32"
+leaf fn 14 "vs.core/num-lt"
 inline eve.slab-io/addr
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

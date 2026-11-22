@@ -3,7 +3,7 @@ vs-pos 1 relative
 341 2 2 10 2 29
 350 2 2 7 2 32
 384 2 -4 7 -4 33 vs.jit-wasm/w5-rung-simple?
-391 2 -106 32 -106 49 vs.jit-wasm/call-arg
+391 2 -4 3 0 94
 568 2 4 10 4 19 vs.jit-wasm/w5-f3j?
 649 2 -5 1 0 95 defn
 651 2 -2 5 0 93

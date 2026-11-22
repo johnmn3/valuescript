@@ -2,19 +2,22 @@
 vs-pos 1 relative
 348 2 2 30 2 50 vs.analyzer/wit-token
 445 2 2 14 2 51 vs.analyzer/wit-token-text
+447 2 -21 7 -11 90
 482 2 2 3 6 78
 484 2 3 14 3 85
 486 2 3 31 3 68
+495 2 -5 46 -5 74 vs.analyzer/wit-at?
+499 2 3 31 3 68
 508 2 3 14 3 85
 527 2 2 3 6 78
-529 2 -5 46 -5 74 vs.analyzer/wit-at?
+529 2 4 12 4 42
 542 2 2 3 6 78
 544 2 5 30 5 48 vs.analyzer/wit-parse-pos
 579 2 5 14 5 61 vs.analyzer/wit-match
-581 2 -8 14 -8 51 vs.analyzer/wit-token-text
-678 2 5 14 5 61 vs.analyzer/wit-match
+895 2 -8 3 -1 57
+1035 2 5 14 5 61 vs.analyzer/wit-match
 1258 2 2 3 6 78
-1260 2 -3 33 -3 53 vs.analyzer/wit-parse-node
+1260 2 6 51 6 70 vs.analyzer/wit-parse-node
 1295 2 6 23 6 71 vs.analyzer/accumulator-3
 1334 2 6 5 6 77 vs.analyzer/wit-parse-result
 1361 0 0 0 0 0

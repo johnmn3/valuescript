@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog--sequence--2
 source src/vs/core.vs
 span sha256:5af0ac6b09fac79c30ee2d77c9af9042eeeca6976b34d69d9eeb464a5c28bb53 624
-order 280
-module fn fn.wasm sha256:f4791ed4ee63560bc6cccdd51a365dccb8f1da9010808f14351d1f2c46de1687 1943 kind=1
+order 869
+module fn fn.wasm sha256:7f3959db1ce5d3b36cc2a06ec71df1d0e96a2c578af5cbc61502bab4eca66349 1308 kind=1
 module clo-491c6749669248c8 clo-491c6749669248c8.wasm sha256:bafcffd7661f0e1b832d75bc706281b38aaf3b6905040af13131e3f8c404d5cf 351 kind=1 cid=clo-491c6749669248c8 capc=0 argc=2
 module clo-0d2b645da92d6833 clo-0d2b645da92d6833.wasm sha256:1dc58c42559d11b66023e6f3210cb824472d30c9d136a3d78efbfc18280802cf 511 kind=1 cid=clo-0d2b645da92d6833 capc=1 argc=1
 leaf fn 0 "vs.core/prog-h-xf-plain?"
@@ -18,15 +18,11 @@ leaf fn 8 "vs.core/rt-seqn"
 leaf fn 9 "clo-491c6749669248c8"
 leaf fn 10 "vs.core/prog-h-xf-run"
 leaf fn 11 "vs.core/rt-nil"
-leaf fn 12 "vs.core/rt-range-parts"
-leaf fn 13 "false?"
-leaf fn 14 "vs.core/rt-vec?"
-leaf fn 15 "vs.core/rt-count"
-leaf fn 16 "vs.core/rt-seqat"
-leaf fn 17 "vs.core/prog-h-xv-start"
-leaf fn 18 "clo-0d2b645da92d6833"
-leaf fn 19 "vs.core/prog-h-xv-rb"
-leaf fn 20 "vs.core/rt-call1"
+leaf fn 12 "vs.core/prog-h-xv-cursor"
+leaf fn 13 "vs.core/prog-h-xv-start"
+leaf fn 14 "clo-0d2b645da92d6833"
+leaf fn 15 "vs.core/prog-h-xv-rb"
+leaf fn 16 "vs.core/rt-call1"
 leaf clo-491c6749669248c8 0 "vs.core/rt-accpush"
 leaf clo-0d2b645da92d6833 0 "vs.core/prog-h-xf-run"
 leaf clo-0d2b645da92d6833 1 "vs.core/rt-hof-len"
@@ -34,6 +30,5 @@ leaf clo-0d2b645da92d6833 2 "vs.core/rt-seqat"
 leaf clo-0d2b645da92d6833 3 "vs.core/prog-h-xf-segfn"
 inline vs.core/prog-h-hof-stages
 inline vs.core/prog-h-xf-stepfn
-inline vs.core/prog-h-xv-cursor
 layout value
 minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

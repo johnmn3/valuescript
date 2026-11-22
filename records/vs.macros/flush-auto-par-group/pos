@@ -1,24 +1,25 @@
 == fn
 vs-pos 1 relative
-345 2 2 11 2 42
-354 2 -18 26 -18 43 vs.macros/-sym
-356 2 3 9 3 22 vs.macros/-val-eq
-456 2 -19 16 -15 63
-593 2 -30 7 -30 25 vs.macros/-make-vector
-595 2 -6 5 -4 71
-654 2 -30 7 -30 25 vs.macros/-make-vector
-660 2 3 9 3 22 vs.macros/-val-eq
+345 2 -6 9 -6 58 vs.macros/-val-eq
+354 2 2 3 10 40
+356 2 -6 18 -6 55 vs.macros/-val-eq
+395 2 -9 29 -9 46 vs.macros/-sym
+447 2 -6 18 -6 55 vs.macros/-val-eq
 741 2 3 5 10 39
-746 2 5 15 5 38 vs.macros/-group-par-prefix
+746 2 -17 22 -17 43 vs.macros/-group-par-prefix
 1191 2 5 7 10 38
-1193 2 -17 22 -17 43 vs.macros/-val-eq
+1193 2 6 13 6 26 vs.macros/-val-eq
 1574 2 6 9 10 37
 1576 2 7 11 7 37
 1587 2 6 9 10 37
 1588 2 8 52 8 65
 1599 2 8 35 8 66
 1606 2 8 15 8 67 vs.macros/-split-merge-head?
-2785 2 -12 15 -9 97 vs.macros/-list2
+2115 2 -9 21 -9 94 vs.macros/-list3
+2117 2 8 15 8 67 vs.macros/-split-merge-head?
+2360 2 -10 19 -9 95 vs.macros/-list2
+2365 2 8 15 8 67 vs.macros/-split-merge-head?
+2785 2 8 11 10 36
 2787 2 9 13 9 95
 2789 2 9 39 9 57
 2800 2 9 58 9 71
@@ -26,9 +27,9 @@ vs-pos 1 relative
 2813 2 9 86 9 93
 2825 2 9 72 9 94
 2879 2 9 13 9 95
-2886 2 -12 15 -9 97 vs.macros/-list2
-2887 2 -13 33 -13 92 vs.macros/-list2
-2898 2 -12 15 -9 97 vs.macros/-list2
+2886 2 8 11 10 36
+2887 2 10 13 10 35
+2898 2 8 11 10 36
 2899 2 6 9 10 37
 2900 2 3 5 10 39
 2901 0 0 0 0 0

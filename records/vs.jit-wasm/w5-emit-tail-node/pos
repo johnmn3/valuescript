@@ -38,7 +38,7 @@ vs-pos 1 relative
 1415 2 15 9 15 49
 1424 2 7 7 15 56
 1431 2 3 5 58 81 cond
-1432 2 16 7 16 24
+1432 2 -34 42 -34 57 vs.jit-wasm/-vnth
 1540 2 3 5 58 81 cond
 1542 2 17 15 17 33 vs.jit-wasm/forms-count
 1722 2 17 7 24 78
@@ -72,7 +72,7 @@ vs-pos 1 relative
 2760 2 26 7 53 61
 2763 2 27 17 27 38 vs.jit-wasm/w5-hold-loop-id
 2992 2 26 7 53 61
-2995 2 28 16 28 41
+2995 2 -35 58 -35 73 vs.jit-wasm/-vnth
 3008 2 26 7 53 61
 3010 2 29 17 29 121
 3100 2 29 55 29 74 vs.jit-wasm/w5-sc-base
@@ -139,9 +139,9 @@ vs-pos 1 relative
 6812 2 30 16 52 23
 6813 2 26 7 53 61
 6816 2 53 26 53 40 vs.jit-wasm/ir-body
-6830 2 -15 55 -15 102 vs.jit-wasm/w5-emit-tail
+6830 2 53 9 53 60 vs.jit-wasm/w5-emit-tail
 6885 2 3 5 58 81 cond
-6886 2 55 12 55 31 vs.jit-wasm/w5-rung-type?
+6886 2 -17 46 -17 71 vs.jit-wasm/w5-rung-type?
 7013 2 55 7 55 80 and
 7107 2 55 32 55 49
 7126 2 55 7 55 80 and

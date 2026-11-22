@@ -3,7 +3,7 @@ name eve.hamt-util/fold-hash-int
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:0ad4ebff123b543729778035ede21a648dda95b0ffd8b4e8202e8c1b575d6f1e 342
 module meta meta.wasm sha256:5d9b49a8223f2cf0b87b36a05744fa58cbe77e7ee04ad63e1e50494130b215e6 889 kind=0
-module fn fn.wasm sha256:ad4d1a14ff495c146f9571eb7f2c7f5c03388e6cb347b4f76f8c289076a02a81 4834 kind=1 arity=65
+module fn fn.wasm sha256:70ebffb173fa47ea3fb9cfedb4b23f33b326530a00c3e1aa5d4c535b861bcc3a 17562 kind=1 arity=65
 module clo-6f4b7909695fde40 clo-6f4b7909695fde40.wasm sha256:0ad74e44a1cc1eb1b9de1ec847220f6f176c60e9dc5f02029e61ea2d5fea0189 524 kind=1 cid=clo-6f4b7909695fde40 capc=0 argc=1 arity=65
 leaf meta 0 "eve.hamt-util/fold-hash-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -23,13 +23,11 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "aget"
-leaf fn 2 "vs.core/num-band"
+leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-bxor"
-leaf fn 6 "vs.core/num-ushr"
-leaf fn 7 "vs.core/num-uint"
-leaf fn 8 "vs.core/num-long"
+leaf fn 5 "vs.core/num-uint"
+leaf fn 6 "vs.core/num-long"
 leaf clo-6f4b7909695fde40 0 "\x02:cached"
 leaf clo-6f4b7909695fde40 1 "\x02:type-class"
 leaf clo-6f4b7909695fde40 2 "get"
@@ -38,4 +36,4 @@ inline eve.hamt-util/read-u32be
 inline eve.hamt-util/xor32
 inline eve.int32/i32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-fill-dec
 source src/vs/core.vs
 span sha256:a0f9f02d4334a0ca891e8ad080a3bffb895affad0ca3920abd003a8e4a487213 604
-order 2243
+order 2266
 module fn fn.wasm sha256:f90d98aa4c184dd3a7e56b50aca33c6e7c1af5839608e5bc69023582c3baaf80 1782 kind=1
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 ""
@@ -13,4 +13,4 @@ leaf fn 5 "."
 leaf fn 6 "0."
 inline vs.core/prog-h-fmt-rep
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-rec-dissoc
 source src/vs/core.vs
 span sha256:3eb12ef900176f801744c99d05370a7fe5d314d40cc50cbc9003ba8ede9c4220 201
-order 2873
+order 2922
 module fn fn.wasm sha256:d0201b171099fbd3e09b2971ebdfb4c7f526394f2b2622eac3e24b37bbe4dc0f 2027 kind=1
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "values-equal"
@@ -25,4 +25,4 @@ leaf fn 17 "vs.core/rt-coll-map-dissoc"
 inline vs.core/prog-h-rec-field?
 inline vs.core/prog-h-rec-fields
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

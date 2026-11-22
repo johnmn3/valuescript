@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--waitable-set?--1
 source src/vs/core.vs
 span sha256:b7986748975dec9cc4557aaaad7b0eedb35552d00c3a17a210541c4fc91c2a6c 58
-order 2395
+order 2418
 module fn fn.wasm sha256:294d1d132f1aaadf5d2b17b3810d4250dbd207212f68f6f0945cc7c1bd8ed1c9 569 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.thread/WaitableSet"
 leaf fn 5 "values-equal"
 inline vs.core/prog-h-waitable-set?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

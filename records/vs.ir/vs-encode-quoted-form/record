@@ -22,4 +22,4 @@ leaf fn 13 "vs.ir/quote-coll-wrap"
 leaf clo-b23fa7ecaf8fb45f 0 "vs.ir/vs-encode-quoted-form"
 inline vs.ir/map-form
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -3,7 +3,7 @@ name vs.wasm.encode/write-kernel-fn-mx!
 source src/vs/wasm/encode.vs
 span sha256:a994d670030141b7309f9cf79cbe888e2854e61b3d6da75f3fa06e403a5c7ff8 3238
 order 109
-module fn fn.wasm sha256:d22dca84a732d9cbacf49e3ccb34ba1c9cd012d4f4cac20474ee4d3ef73744f2 9378 kind=1
+module fn fn.wasm sha256:124cd3a2ede9b3c6d804e93e05f13a319c193e05c523189ddb88905c15a7e208 9527 kind=1
 module clo-5329621ed4ea5b22 clo-5329621ed4ea5b22.wasm sha256:12a5d1b3892214247b4ee24bdfcb01631ece25a093e3969df82cac9e8b7e28f7 368 kind=1 cid=clo-5329621ed4ea5b22 capc=0 argc=1
 module clo-032e6adb59edf1a7 clo-032e6adb59edf1a7.wasm sha256:38b441f83358a587e6363098b2322d6e9e4b6cffef3c6b35e673adede6f7bd50 368 kind=1 cid=clo-032e6adb59edf1a7 capc=0 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
@@ -76,4 +76,4 @@ inline vs.wasm.encode/number-form?
 inline vs.wasm.encode/uleb!
 inline vs.wasm.encode/vt-byte
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

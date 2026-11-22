@@ -3,7 +3,7 @@ name vs.wasm.encode/table-imps
 source src/vs/wasm/encode.vs
 span sha256:25a7126e739f73bce3c1b4e091b15522c3a5ddea65089e578ff9e918af8b2146 549
 order 171
-module fn fn.wasm sha256:da14d1f69a92e3addc82b19173410fff5c4f681ec4b3a57f6f3ec6805e4e8a42 3323 kind=1
+module fn fn.wasm sha256:dee16d1020e341ace066d538e6e007dea6e57150c7ed1f25403681ca83aa22dc 3428 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "count"
 leaf fn 2 "\x01wasm\x00table"
@@ -39,4 +39,4 @@ inline vs.wasm.encode/item
 inline vs.wasm.encode/kwv
 inline vs.wasm.encode/od-byte-str
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
