@@ -32,13 +32,13 @@
  "pair": {
   "builder": {
    "file": "src/vs/kernel/wasm/valuescript.wasm",
-   "sha256": "3535c2e5e08b2e71"
+   "sha256": "9556c54e4560cc06"
   },
   "core": {
    "file": "src/vs/kernel/wasm/valuescript-core.wasm",
-   "sha256": "7370c93b701ba3dd"
+   "sha256": "b2d4555bddc101ec"
   },
-  "installedBy": "CP16 on claude/pensive-einstein-3n121g (land-cp16.sh + a land-only rerun, /home/user/w/cp16/link/land)",
-  "note": "linked from vs/records by byform-link over kernel ad3b0e7f423d5238 (K1, unchanged from CP15: a records landing of THE BIT DOOR, source 5145bf1616); unresolved callees CLEAN; land SPEED-GATE: new 3535c2e5e08b2e71 7.88 s, previous 59fb28bfddf2eaf6 7.84 s, ratio 1.01 (tolerance 1.034) -> PASS on the land-only rerun — the first land read 1.16 STOP over probe modules byte-identical but for five table indices, the box's own spread that hour 1.30 (CP15's probe alone 7.52-9.81 s). Replaces builder 59fb28bfddf2eaf6 / core a10d7f682f6eb4c7 (CP15)."
+  "installedBy": "CP17 on claude/pensive-einstein-3n121g (land-cp17.sh, /home/user/w/cp17/link/land)",
+  "note": "wave 2's records landing over kernel ad3b0e7f423d5238 (unchanged), source 0a2f28e926 (records re-minted by the CP16 builder 3535c2e5: the universe + the eve family, stale 0 · doubled 0); unresolved callees CLEAN; land SPEED-GATE: new 9556c54e4560cc06 7.50 s, previous 3535c2e5e08b2e71 9.19 s, ratio 0.82 PASS. Replaces builder 3535c2e5e08b2e71 / core 7370c93b701ba3dd (CP16)."
  }
 }

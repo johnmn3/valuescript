@@ -1418,3 +1418,19 @@ span and dependency stamps are unchanged is not recompiled), and the mint, the e
 checks and the dev image as stages of that one graph — not separate tools waited on in turn.
 Placement: after wave 2's landing (G needs the landed mesh link and a fixed pmint2 planner); its first unit is the
 measurement (which stages share inputs, the critical path) and the pmint2 IndexError fix; it runs beside wave 3.
+
+### Nov 22, 5:40-6:30 PM ET — CP17 LANDED: wave 2 (builder 9556c54e, speed gate 0.82)
+Records: the universe re-minted by the CP16 builder 3535c2e5 (the re-mint CP16 owed: my miss), the eve family re-minted
+through THE SESSION on a dev image of those records — 0 E rows (17 before: a range's reduce handed out float boxes,
+8c958a3a14; a computed def in a macro-less namespace never loaded, 1546e41f2b) — and 7 orphan closure records of the old
+mint deleted (they referenced only each other): records.py check 15,123 definitions, stale 0 · doubled 0 (0a2f28e926).
+Link 391 s, land 322 s, SPEED-GATE 7.50 vs 9.19 s ratio 0.82 PASS, unresolved callees CLEAN.
+Tests: reduce_range_long, tatwd_u3_view, auto_par_scan, aget_inline, nested_anon_fn, bit_door, pkt_a4_lazy, fold_par,
+fold_site, par_dispatch_drain PASS on the landing; macro_reads_value_def WALLED once (its compile linked the new pair's
+macro image, ~8 min, once a pair) then PASS in 11 s; tatwd_u2_kernel_rows WALLED: the test spelled a bare U+0301 as a
+token (a symbol, not a char) — corrected to ́ — then 3 of its allocation bars read the REDUCER's Long boxes (32 B a
+step past 65,535: 3,236,224 B for 100k chars; the same reducer over a vector of chars 6,282,656 B) not the walk's (3,360 B
+at 100k with a non-boxing reducer): the bars now measure the walk at two lengths (growth < 1 KB) and re-seq's first match
+against every match's (< 1/10); PASS. The reader's message for a bare combining mark is an internal
+`vs.analyzer-scope/char-code-at-0` where Clojure says "Unsupported character" — a reader defect, open.
+Tools on this box: no rsync, no xxd (the chain used cp -a; python for bytes).

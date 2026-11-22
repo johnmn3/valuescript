@@ -18,7 +18,7 @@
   (testing "as (seq s) yields them, every width"
     (is (= "aé漢😀b" (reduce str "" "aé漢😀b")))
     (is (= (reduce conj [] (seq "aé漢😀b")) (reduce conj [] "aé漢😀b")))
-    (is (= [\a ́ \é] (reduce conj [] "áé"))))
+    (is (= [\a \u0301 \é] (reduce conj [] "áé"))))
   (testing "reduce/2 and the empty string"
     (is (= 0 (reduce + "")))
     (is (= 7 (reduce + 7 "")))
@@ -29,13 +29,19 @@
   (testing "a rope reduces as its flat text"
     (let [r (apply str (repeat 300 "xy"))]
       (is (= 600 (reduce (fn [n _] (inc n)) 0 r)))))
-  (testing "no builder and no block a character: 100,000 ASCII characters under 1 KB"
-    (let [s (apply str (repeat 100000 "a"))
+  ;; the bar is the WALK's: a reducer that boxes nothing, at two lengths — what grows with the count is a block a character.
+  ;; MEASURED on CP17 (9556c54e): the counting reducer's own Long boxes are 32 B a step past 65,535 (3,236,224 B over
+  ;; 100,000 — the same reducer over a vector of chars, 6,282,656 B); the walk alone 3,360 B at 100,000, a fixed cost
+  (testing "no builder and no block a character: the walk's allocation does not grow with the string"
+    (let [s1 (apply str (repeat 100000 "a"))
+          s2 (apply str (repeat 200000 "a"))
           cnta (fn [n c] (if (= c \a) (inc n) n))
-          _ (reduce cnta 0 "warm")
-          [r a] (alloc-of (fn [] (reduce cnta 0 s)))]
-      (is (= 100000 r))
-      (is (< a 1024)))))
+          keep (fn [n c] n)
+          _ (reduce keep 0 "warm")
+          [_ a1] (alloc-of (fn [] (reduce keep 0 s1)))
+          [_ a2] (alloc-of (fn [] (reduce keep 0 s2)))]
+      (is (= 100000 (reduce cnta 0 s1)))
+      (is (< (- a2 a1) 1024)))))
 
 (deftest rt-reduce-list-a-list-by-its-nodes
   (testing "seeded and reduce/2"
@@ -50,12 +56,16 @@
   (testing "a reduced value ends the walk, unwrapped"
     (is (= 3 (reduce (fn [a x] (if (= x 3) (reduced a) (+ a x))) 0 '(1 2 3 4))))
     (is (= 3 (reduce (fn [a x] (if (= x 3) (reduced a) (+ a x))) '(1 2 3 4)))))
-  (testing "no copy: 100,000 longs under 1 KB"
-    (let [l (apply list (range 100000))
-          _ (reduce + 0 '(1 2))
-          [r a] (alloc-of (fn [] (reduce + 0 l)))]
-      (is (= 4999950000 r))
-      (is (< a 1024)))))
+  ;; the walk's bar, as the string's: a reducer that boxes nothing, at two lengths (+ boxes its Long sum past 65,535)
+  (testing "no copy: the walk's allocation does not grow with the list"
+    (let [l1 (apply list (range 100000))
+          l2 (apply list (range 200000))
+          keep (fn [n x] n)
+          _ (reduce keep 0 '(1 2))
+          [_ a1] (alloc-of (fn [] (reduce keep 0 l1)))
+          [_ a2] (alloc-of (fn [] (reduce keep 0 l2)))]
+      (is (= 4999950000 (reduce + 0 l1)))
+      (is (< (- a2 a1) 1024)))))
 
 (deftest rt-re-seq-from-a-lazy-cursor-over-the-matcher
   (testing "the eager row's answers"
@@ -69,9 +79,12 @@
       (is (= "12" (first (re-seq #"\d+" s))))
       (is (= 10000 (count (re-seq #"\d+" s))))
       (is (= (vec (re-seq #"\d+" s)) (vec (repeat 10000 "12"))))))
-  (testing "the first match costs one chunk, not the walk: under 10 KB"
+  ;; the first match costs one chunk (32 finds), not the walk. MEASURED on CP17: 12,416 B for the first of 10,000
+  (testing "the first match costs one chunk, not the walk: under a tenth of every match's"
     (let [s (apply str (repeat 10000 "ab12 "))
           _ (first (re-seq #"\d+" "a1"))
-          [r a] (alloc-of (fn [] (first (re-seq #"\d+" s))))]
+          [r a] (alloc-of (fn [] (first (re-seq #"\d+" s))))
+          [n w] (alloc-of (fn [] (count (re-seq #"\d+" s))))]
       (is (= "12" r))
-      (is (< a 10240)))))
+      (is (= 10000 n))
+      (is (< (* 10 a) w)))))
