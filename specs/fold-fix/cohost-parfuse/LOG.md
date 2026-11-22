@@ -1246,3 +1246,24 @@ Tree: claude/pensive-einstein-3n121g at 3c0675b86c, the CP13 pair; `vs mesh`, VS
   module's name section, and no artifact carries global names (valuescript.wasm names them g0…; the program module,
   none), so the exclusion can never fire and its assert passes vacuously.
 - Next: the vector path under strict flush — is the free general to a worker's result handoff, or the line path's?
+
+### Nov 21, 7:05–7:25 PM ET — the defect located: the tally's UNHELD counter, and a backtrace at its first tick
+- **The vector path under VS_TALLY_FLUSH=strict: 6/6 right** (fold 12.5–13.4 s). The early free is the LINE path's.
+- **THE COUNTER** (w4bug: header cell 840, TALLY_CNT_UNHELD_OFF — "a drop of a hold never taken, a hold of a freed
+  block", counted always — read from the program with mmap/u8 before and after the fold): **1 worker 0 and 0; 4
+  workers 120, 81, 12** — nonzero in the run that printed the right answer too. A deterministic signal: the
+  accounting breaks on every 4-worker run, the output only on most.
+- **THE BACKTRACE:** plC's cached prog.threads.wasm patched with `unreachable` after each of the 14 UNHELD increments
+  (global 541 = 840) and run on 4 workers. Frames mapped by the compile's .names (program) and by body size against
+  kernel.wasm's name section (kernel; offset ~755): 907 = tally_scope_close (626 B), 904 = tally_scope_toss (347 B),
+  826 = tl_hold_one_d (kernel 1580), 835 = tl_drop_yd (1589). Trap 1: worker, fold-chunk -> leg:r.sc ->
+  tally_scope_close -> … -> tl_drop_yd (a drop of a block already parked or dead). Trap 2: worker, fold-chunk ->
+  prog--nth--2 -> leg:r.sc -> tally_scope_close -> … -> tl_hold_one_d (the handover's hold of nth's result finds it
+  dead: an element of a stats vector the worker's own transient holds was reclaimed under it).
+- Not the cause, checked: the mesh boot snapshot (workers run vs_worker_loop and adopt only the 1,078 interned
+  constants; vs_restore is main's) — so the per-thread box memos ($tmemo, thread_word.vs) stay per thread.
+- A diagnostic that does not work: a global epoch pin held across the fold (js/kr.retire_begin_read before `stats`,
+  end after) deadlocks — 1 worker hangs past 60 s (rc 124) at the fold: a flush path waits on the safe epoch.
+- Open: which block, and which thread's drop parked it. Next probe: the trap patch extended to report the block
+  (address, page owner, flags word) before trapping, and the worker's task bracket (transform.py $vs_run_task
+  task_open/task_close) read against THE STORER'S PIN (tally.vs:68-70).
