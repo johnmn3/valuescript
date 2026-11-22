@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/prog-h-c9-site
 source src/vs/core.vs
-span sha256:c1d365bb27f1852ca6dbb3536e589f8cafc4bc4750bb272bc4c9d13e9c0cc76d 542
-order 36
-module fn fn.wasm sha256:b4e6517048ac3a7cc1d4149ed9102125c3b2c7decce564ce7af5470ecbb41771 2347 kind=1
+span sha256:c515e76d0a32a55988e253a2976da8f96d2091acfa48adb4a3b362b6c5c85baf 634
+order 40
+module fn fn.wasm sha256:b66be093f64b119a5c23664280a57ae46ef34f914aff812b1256b98a4611b54c 2474 kind=1
 module clo-b3bd4a39723785cb clo-b3bd4a39723785cb.wasm sha256:cbae225c3e977ef8142ff4d591c07f7859ceb82e9b8eb1b2f6be177a429a73ba 359 kind=1 cid=clo-b3bd4a39723785cb capc=2 argc=2
 module clo-8055b7c776af8b57 clo-8055b7c776af8b57.wasm sha256:d09db368f1d84f054a895d58d5134e50724dee2a8d4b49d7f0073d4ebf64fddf 360 kind=1 cid=clo-8055b7c776af8b57 capc=3 argc=1
 leaf fn 0 "vs.core/rt-nil"
@@ -21,7 +21,8 @@ leaf fn 11 "vs.core/rt-num"
 leaf fn 12 "less-than"
 leaf fn 13 "clo-b3bd4a39723785cb"
 leaf fn 14 "clo-8055b7c776af8b57"
-leaf fn 15 "vs.core/prog-h-c9-run"
+leaf fn 15 "vs.core/prog-h-fold-site"
+leaf fn 16 "\x02:vs.fold/c9-deopt"
 leaf clo-b3bd4a39723785cb 0 "vs.core/prog-h-c9-comb"
 leaf clo-8055b7c776af8b57 0 "vs.core/prog-h-c9-slice"
 inline vs.core/prog-h-c9-seed

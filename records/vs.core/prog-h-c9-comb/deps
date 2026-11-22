@@ -5,11 +5,12 @@
 vs.core/-c2-get3
 vs.core/prog--conj
 vs.core/prog--into
-vs.core/prog--merge-with--3
 vs.core/prog--nth--2
 vs.core/prog--reduce--3
 vs.core/prog--reduce-kv
-vs.core/prog-h-c9-arith
+vs.core/prog--reduced--1
+vs.core/prog-h-c9-arith-c
+vs.core/prog-h-c9-merge-c
 vs.core/rt-call2
 vs.core/rt-coll-map-has?
 vs.core/rt-ident?
