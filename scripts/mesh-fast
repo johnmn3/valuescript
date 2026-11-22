@@ -43,6 +43,7 @@ _mesh_fast() {
   case "$_mw" in '') ;; *[!0-9]*) return 0 ;; esac
   case "$_mf" in /*) _mk="$_mf" ;; *) _mk="$PWD/$_mf" ;; esac
   _sw=""; for _n in "${GUEST_SWITCHES[@]}"; do _sw="$_sw ${_n}=${!_n:-}"; done
+  _sw="$_sw mesh-link=${VS_MESH_LINK:-0}"   # THE MESH LINK is opt-in: an entry made under it answers only a run under it (vs-wasm-leg cli_mesh)
   # THE KEY NAMES THE TREE (2026-11-22): the VS root, canonical by the cd builtin (no fork), then the program. MEASURED
   # before, keyed by the program alone: a worktree's entry (its builder recorded in `paths`, those files unchanged, so
   # the stat check held) was served to every other tree's `vs mesh` of the same program — a CP16 soak ran R12's module

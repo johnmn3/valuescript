@@ -16,7 +16,7 @@
 #   4 SIDECARS   the two .tcb.json agree on tcb_base, tcb_size, mem_initial, mem_maximum, image_globals, setters, snap.
 #   5 RE-POINT   the link's `MESH-REPOINT <member> <sites>` rows (one per mesh: hook, its re-pointed call sites): every
 #                member the transform's `rewired` lines name has >= 1 site; both lists are printed side by side.
-#   6 NO PYTHON  `bin/vs run` of a fresh copy of the program (an uncached compile) under a PATH whose python3 logs and
+#   6 NO PYTHON  `VS_MESH_LINK=1 bin/vs run` (the mesh link is opt-in) of a fresh copy of the program (an uncached compile) under a PATH whose python3 logs and
 #                execs: 0 calls (1, transform.py, under --allow-transform when row 1 skipped).
 # One line a row, `MESH-LINK-CHECK <program> <row> ok|FAIL|SKIP <detail>`; then `MESH-LINK-CHECK: <n> ok, <n> FAIL,
 # <n> SKIP`. Exit 0 when no row failed. Heavy (a compile and four mesh runs a program, the vanilla runs over 500k rows):
@@ -113,7 +113,7 @@ for spec in "${progs[@]}"; do
     if [ -f "$a" ]; then ln -f "$a" "$d/fresh/$(basename "$a")" 2>/dev/null || cp "$a" "$d/fresh/"; fargs+=("$(basename "$a")"); else fargs+=("$a"); fi
   done
   : > "$W/pw/log"
-  ( cd "$d/fresh" && PATH="$W/pw:$PATH" timeout "${VS_MESH_CHECK_TIMEOUT:-300}" "$VSROOT/bin/vs" run "$stem.vs" ${fargs[@]+"${fargs[@]}"} ) > "$d/fresh/out" 2> "$d/fresh/err"
+  ( cd "$d/fresh" && VS_MESH_LINK=1 PATH="$W/pw:$PATH" timeout "${VS_MESH_CHECK_TIMEOUT:-300}" "$VSROOT/bin/vs" run "$stem.vs" ${fargs[@]+"${fargs[@]}"} ) > "$d/fresh/out" 2> "$d/fresh/err"
   n="$(grep -c . "$W/pw/log")"; nt="$(grep -c 'wasm-threads/transform.py' "$W/pw/log")"
   if [ "$n" = 0 ] || { [ "$linked" = 0 ] && [ "$allow" = 1 ] && [ "$n" = "$nt" ]; }; then row "$stem" no-python ok "$n python3 call(s), $nt transform"
   else row "$stem" no-python FAIL "$n python3 call(s): $(cut -c1-120 "$W/pw/log" | tr '\n' ';')"; fi

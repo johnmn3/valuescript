@@ -373,6 +373,9 @@
 #   VS_IMAGE=0                never run THE IMAGE (scripts/wasm-image): the builder and core run as .wasm
 #   VS_IMAGE_CACHE            THE IMAGE's cache (default ${XDG_CACHE_HOME:-~/.cache}/vs-session/images)
 #   VS_CORE_MODULES_CACHE     THE CORE'S MODULES' derived templates (default ${XDG_CACHE_HOME:-~/.cache}/vs/core-modules)
+#   VS_MESH_LINK=1            the default mesh (`vs run`, `vs mesh`) runs THE MESH LINK's threads module (no python3) when
+#                             the pair writes one; unset, wasm-threads/transform.py makes it (docs/mesh-in-the-link.md:
+#                             opt-in until scripts/check-mesh-link holds on every program over the landed pair)
 #   VS_NS_READER=py           read ns forms (requires, guarded requires, git coordinates) and a stream's module needs with
 #                             the Python references scripts/cljs-ns and scripts/core-modules instead of their awk ports
 #                             (scripts/cljs-ns.awk, scripts/core-modules.awk: the run path starts no python3)
@@ -4080,7 +4083,12 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- argsâ€
   # program (VS_LINK_MESH=1, link_stream); a pair whose link writes it leaves <stem>.threads.wasm and its .tcb.json in
   # the scratch directory, and the transform is not run â€” no python3 in the run. A pair that predates the mesh link
   # writes neither, and wasm-threads/transform.py runs as before (kept for old builders; VS_MESH_TRANSFORM=1 forces it)
-  local mlink=1; [ "${VS_MESH_TRANSFORM:-0}" = 1 ] && mlink=0
+  # OPT-IN until the landing's check holds (coordinator, 2026-11-22): VS_MESH_LINK=1 takes the link's threads module; the
+  # default stays the transform. Nothing at run time says a program's linked module is sound, and the second probe pair
+  # (2ad410c5) linked one that hung at --workers 1 (scope_threads_test: a partial globals image) â€” `vs run` must never
+  # hang or answer wrong, so the default is the path whose answers are measured. The default flips when
+  # scripts/check-mesh-link reads answers / repoint / no-python ok on every program over the landed pair.
+  local mlink=0; [ "${VS_MESH_LINK:-0}" = 1 ] && [ "${VS_MESH_TRANSFORM:-0}" != 1 ] && mlink=1
   VS_LINK_MESH=$mlink VS_SOURCEMAP_SOURCE="$(basename "$file")" "$0" --cli compile "$file" -o "$t/$stem.wasm" > "$t/compile.log" 2>&1
   rc=$?
   [ "$rc" = 0 ] || { cat "$t/compile.log" >&2; exit "$rc"; }
@@ -4100,6 +4108,7 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- argsâ€
   if [ "$host" = embed ] && [ "${VS_MESH_RUN_CACHE:-1}" != 0 ]; then
     local sw n md mk paths=()
     sw=""; for n in "${GUEST_SWITCHES[@]}"; do sw="$sw ${n}=${!n:-}"; done
+    sw="$sw mesh-link=$mlink"   # the module this entry holds: the link's (1) or the transform's (0) â€” scripts/mesh-fast keys the same word
     session_route "$file" && sw="$sw session-image=$(_session_image_id "$VSROOT" "$ARTIFACT")"
     case "$file" in /*) mk="$file" ;; *) mk="$PWD/$file" ;; esac
     md="${XDG_CACHE_HOME:-$HOME/.cache}/vs/mesh-run/$(cd "$VSROOT" && pwd -P | sed 's#/#%#g')@@${mk//\//%}"   # the tree, then the program (scripts/mesh-fast THE KEY NAMES THE TREE)

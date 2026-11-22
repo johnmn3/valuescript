@@ -109,7 +109,12 @@ globals and `_start` (2, 9), the memory section (4), and it resolves names to ro
   tcb_base = max(min pages x 64 KiB, 64 KiB) + 16 KiB, 16-aligned; every active segment lies under the memory's
   minimum, so this clears the data end the transform measures, a little higher; the receipt's `max_data_end` is that
   bound); the host exports (`vs_thread_init` ...) are exported; the `MESH` receipt prints last.
-- **Item 11 (the leg):** under `VS_LINK_MESH=1`, `link_stream` links the stream a second time over the BUILDER with
+- **The default (coordinator, 2026-11-22):** the mesh link is OPT-IN — `VS_MESH_LINK=1` — and `transform.py` stays
+  the default mesh path. Nothing at run time says a program's linked module is sound, and a linked module that is not
+  (the second probe pair's scope_threads_test: a partial globals image) hangs `vs run`; the default must never hang or
+  answer wrong. It flips when `scripts/check-mesh-link` reads answers / repoint / no-python ok on every program over the
+  landed pair (and item 9 is landed or ruled out). The mesh-run cache keys the choice (`mesh-link=` in its switches).
+- **Item 11 (the leg):** under `VS_LINK_MESH=1` (what `cli_mesh` sets when `VS_MESH_LINK=1`), `link_stream` links the stream a second time over the BUILDER with
   the word (`mesh_link`: `pairlink <builder> program mesh <stem>.rec`), keeps `<stem>.threads.wasm`, writes the sidecar
   from the receipt (`mesh_link_outputs`), and puts the plain module back. A builder without the mesh rows prints
   `MESH-NONE` (or ignores the word) and `cli_mesh` runs `transform.py` (`VS_MESH_TRANSFORM=1` forces it).
