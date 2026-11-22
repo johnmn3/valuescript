@@ -1,0 +1,19 @@
+vs-record 1
+name vs.core/prog-h-xv-start
+source src/vs/core.vs
+span sha256:74599492b0323947f153e976c0a7ddc8ba87b4f99681384fbee83376821e40cb 206
+order 278
+module fn fn.wasm sha256:6e8f78959b52e00d5dee998cef90d3f8c34720ab2f262f34b6bf8fdb5f17cec8 1045 kind=1
+leaf fn 0 "vs.core/rt-accnew"
+leaf fn 1 "vs.core/rt-hof-at"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-acc-set"
+leaf fn 4 "vs.core/prog-h-fxpull"
+leaf fn 5 "vs.core/prog-h-lzxfpull"
+leaf fn 6 "vs.core/prog-h-xv-pullix"
+leaf fn 7 "vs.core/rt-hof-len"
+leaf fn 8 "vs.core/rt-list0"
+leaf fn 9 "vs.core/prog-h-xv-node"
+inline vs.core/prog-h-xv-pull
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

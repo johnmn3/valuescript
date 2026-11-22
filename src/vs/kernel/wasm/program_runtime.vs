@@ -91619,6 +91619,116 @@
          (wasm/if (wasm/zero? w)
            (wasm/do (wasm/drop (kernel/tally_permanent b)) b)
            (wasm/do (wasm/drop (kernel/free_block_off b)) w))))
+     ;; ── TATWD U2 (wave 2, lane L1): A SOURCE REDUCES ITSELF — one native walk, the reducing fn the only call back ──
+     ;; (docs/transducers-from-the-ground-up.md §5.2, decision (n)). WHY NATIVE, MEASURED by wave 1 (bench/runs-2026-11-06/
+     ;; u2/tatwd-l2/kernel-rows.txt): a core loop that crosses a row PER ELEMENT pays 15-20 us and 0.5-1.2 KB an element
+     ;; (rt-seqat on a list 14.5 us / 512 B, rt-seq-from 19.3 us / 1,216 B), more than today's one builder pass; these rows
+     ;; cross only for the reducing fn's call, as $lix / $str_chars loop today, minus the builder. Appended after the
+     ;; port's last defn (the ndefn rule: no function index before them moves).
+     ;; a Clojure Reduced ('RDCD', core.vs prog--reduced--1: a one-slot FORM frame, its value at slot 0, +24)
+     (wasm/defn- rdcd_p [x]
+       (wasm/when (wasm/<u x 65536) (wasm/return 0))
+       (wasm/when (wasm/>u x (wasm/- (wasm/shl (wasm/memory-size) 16) 32)) (wasm/return 0))
+       (wasm/when (kernel/string_is_string x) (wasm/return 0))
+       (wasm/= (wasm/i32-load x) 1145259090))
+     ;; (reduce f init s) / (reduce f s) over a STRING by its characters, as (seq s) yields them ($str_chars' cut: a
+     ;; well-formed UTF-8 sequence one char, a stray byte one char) — no builder, no block a character (an ASCII char is
+     ;; the constant table's). seeded falsy is reduce/2: the first character the accumulator, uncalled; "" is (f). A
+     ;; Reduced from f ends the walk and is answered UNWRAPPED (Clojure's reduce). A rope is flattened once (str_flat's
+     ;; copy, freed before the answer); a leaf or a keyword's text is read where it lies
+     (wasm/defn rt_reduce_str {:export "prog:vs.core/rt-reduce-str"} [f init s seeded]
+       (wasm/let [p 0 n 0 i 0 w 0 acc 0 sd 0]
+         (wasm/set! sd (ctruthy seeded))
+         (wasm/set! n (kernel/string_length s))
+         (wasm/when (wasm/zero? n)
+           (wasm/return (wasm/if sd init (pcall0 f))))
+         (wasm/set! p (str_flat s))
+         (wasm/set! acc init)
+         (wasm/when (wasm/zero? sd)
+           (wasm/set! w (utf8_width p n 0))
+           (wasm/set! acc (ch_intern p w))
+           (wasm/set! i w))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/set! w (utf8_width p n i))
+             (wasm/set! acc (pcall2 f acc (ch_intern (wasm/+ p i) w)))
+             (wasm/when (rdcd_p acc)
+               (wasm/set! acc (wasm/i32-load acc :offset 24))
+               (wasm/br d))
+             (wasm/set! i (wasm/+ i w))
+             (wasm/br l)))
+         (wasm/when (wasm/not= p (wasm/+ s 24)) (free_sized p (wasm/+ n 1)))
+         acc))
+     ;; (reduce f init l) / (reduce f l) over a kernel LIST (seq kind 2) by its nodes, as $lix walks them (list_head_off ->
+     ;; list_node_next, each value BY REFERENCE, list_node_ref) — no builder, no copy. seeded falsy is reduce/2; () is (f).
+     ;; A Reduced from f ends the walk, answered unwrapped
+     (wasm/defn rt_reduce_list {:export "prog:vs.core/rt-reduce-list"} [f init l seeded]
+       (wasm/let [n 0 k 0 nd 0 acc 0 sd 0]
+         (wasm/set! sd (ctruthy seeded))
+         (wasm/set! n (kernel/cnt l))
+         (wasm/when (wasm/zero? n)
+           (wasm/return (wasm/if sd init (pcall0 f))))
+         (wasm/set! nd (pg_list_head l))
+         (wasm/set! acc init)
+         (wasm/when (wasm/zero? sd)
+           (wasm/when (wasm/<= nd 0) (wasm/unreachable))
+           (wasm/set! acc (kernel/list_node_ref nd))
+           (wasm/set! nd (pg_list_next nd))
+           (wasm/set! k 1))
+         (wasm/block d
+           (wasm/loop lp
+             (wasm/br-if d (wasm/>= k n))
+             (wasm/when (wasm/<= nd 0) (wasm/unreachable))
+             (wasm/set! acc (pcall2 f acc (kernel/list_node_ref nd)))
+             (wasm/when (rdcd_p acc)
+               (wasm/set! acc (wasm/i32-load acc :offset 24))
+               (wasm/br d))
+             (wasm/set! nd (pg_list_next nd))
+             (wasm/set! k (wasm/+ k 1))
+             (wasm/br lp)))
+         acc))
+     ;; (re-seq re s) as Clojure's lazy cursor over the matcher (decision (n)): the matches from byte pos on, up to k of
+     ;; them, found by ONE compiled program over ONE subject state — the program is kept across those k finds (rt_re_find_m
+     ;; compiles and copies the subject per find, so a walk of it is quadratic: wave 1 MEASURED 10,000 matches over 50 KB
+     ;; 13.4 s / 57.0 MB against the eager row's 38.8 ms). Answers a builder of the matches; when k were found and the
+     ;; subject is not done, one more item, the boxed byte position the next call resumes at (count k+1); fewer than k+1
+     ;; items: the subject is exhausted. core.vs asks for k = 32, 64, … doubling to 4,096, so a walk of M matches pays
+     ;; O(log M) compiles and subject copies, and the first match costs one chunk. The program and the state live only
+     ;; inside the call: nothing outside the slab's values outlives it (no engine state in a value the tally walks).
+     ;; The search steps exactly as rt_re_seq's: on from a match's end, one character on past an empty match
+     (wasm/defn rt_re_seq_from {:export "prog:vs.core/rt-re-seq-from"} [re s pos0 k0]
+       (wasm/let [ps 0 x 0 h 0 pos 0 a 0 e 0 len 0 k 0 m 0]
+         (re_pat re)
+         (re_subject s)
+         (wasm/set! pos (uzp pos0))
+         (wasm/set! k (uzp k0))
+         (wasm/set! ps (re_compile re 0))
+         (wasm/set! x (re_setup ps s))
+         (wasm/set! len (wasm/i32-load x :offset 16))
+         (wasm/set! h (accnew))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/> pos len))
+             (wasm/when (wasm/>= m k)
+               (wasm/drop (accpush h (cbox_i32 pos)))
+               (wasm/br d))
+             (wasm/br-if d (wasm/zero? (re_run x pos 0)))
+             (wasm/drop (accpush h (re_answer x)))
+             (wasm/set! m (wasm/+ m 1))
+             (wasm/set! a (wasm/i32-load (wasm/i32-load x :offset 32)))
+             (wasm/set! e (wasm/i32-load (wasm/i32-load x :offset 32) :offset 4))
+             (wasm/set! pos e)
+             (wasm/when (wasm/= e a)
+               (wasm/set! pos (wasm/+ pos 1))
+               (wasm/block cd
+                 (wasm/loop cl
+                   (wasm/br-if cd (re_boundary x pos))
+                   (wasm/set! pos (wasm/+ pos 1))
+                   (wasm/br cl))))
+             (wasm/br l)))
+         (re_release ps x)
+         h))
      ;; ── THE STRUCT AS A VALUE ── end (the module's close follows)
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)

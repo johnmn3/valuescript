@@ -16,8 +16,12 @@ vs-pos 1 relative
 471 0 0 0 0 0
 == clo-ef39a9d240caffe4
 vs-pos 1 relative
+341 2 2 3 13 35 vs.core/prog-h-repl-match?
+661 0 0 0 0 0
+663 2 13 5 13 34
 665 2 6 7 11 71
-706 0 0 0 0 0
+706 2 13 5 13 34
+713 0 0 0 0 0
 == clo-3fac15bc2c29bed4
 vs-pos 1 relative
 491 2 6 7 11 71

@@ -1,0 +1,15 @@
+vs-record 1
+name vs.core/prog-h-xv-step1
+source src/vs/core.vs
+span sha256:35841120972319ee4f624973c86a2082a21839fb91d283d99d57d4f162e9415f 243
+order 264
+module fn fn.wasm sha256:a44d0c290d502839bbd0852a3863f6d24ca65b00674411fb4d337d9a5cd65b2c 1193 kind=1
+leaf fn 0 "vs.core/rt-nil"
+leaf fn 1 "vs.core/rt-call2"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-call1"
+leaf fn 4 "vs.core/prog-h-hof-xfstep"
+leaf fn 5 "vs.core/prog-h-hof-xfdone"
+inline vs.core/prog-h-reduced?
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

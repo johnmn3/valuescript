@@ -1,0 +1,6 @@
+=
+vs.core/prog-h-cs-text
+vs.core/prog-h-cs-ws
+vs.core/rt-nil?
+vs.core/rt-strlen
+vs.macros/defn-core

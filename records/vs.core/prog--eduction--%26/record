@@ -1,19 +1,20 @@
 vs-record 1
 name vs.core/prog--eduction--&
 source src/vs/core.vs
-span sha256:1e8a3ee0ad5738a8ae416a48beb70416c55237b684d51cbb19404362289dcdf8 486
-order 850
-module fn fn.wasm sha256:aba118e67bcdd50360103f0a9251b5d102d47e7da1b8c0ddfc1a36b803a59a21 1203 kind=1
+span sha256:0406f73620e6e67f84cf596521944ddff9edf2b4bb0d7c7b78f3dfdb59825612 417
+order 884
+module fn fn.wasm sha256:db657e31ec58a86431f3387f10195a32b873ee1e248536373527098f6b73f4c8 1108 kind=1
+module clo-7491fd9801ba4290 clo-7491fd9801ba4290.wasm sha256:6c77bba954632659e1da747122eb0db9b15b8d9d4571091971418ef38e849b89 358 kind=1 cid=clo-7491fd9801ba4290 capc=2 argc=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-list0"
 leaf fn 2 "vs.core/rt-seqat"
-leaf fn 3 "vs.core/prog--seq"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 "vs.core/prog-h-hof-comp"
-leaf fn 6 "vs.core/rt-xf?"
-leaf fn 7 "vs.core/prog--sequence--2"
-leaf fn 8 "vs.core/prog-h-conj-rf"
-leaf fn 9 "vs.core/rt-vec0"
-leaf fn 10 "vs.core/prog--transduce--4"
+leaf fn 3 "identity"
+leaf fn 4 "vs.core/prog--seq"
+leaf fn 5 "vs.core/rt-nil?"
+leaf fn 6 "vs.core/prog-h-hof-comp"
+leaf fn 7 "clo-7491fd9801ba4290"
+leaf fn 8 "vs.core/rt-nil"
+leaf fn 9 "vs.core/lazy-seq-gen-v"
+leaf clo-7491fd9801ba4290 0 "vs.core/prog--sequence--2"
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

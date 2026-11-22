@@ -297,6 +297,7 @@
 (declare rt-ns? rt-num rt-num? rt-parse-dbl rt-passoc rt-persisted?)
 (declare rt-pint rt-range-n rt-ratio? rt-raw? rt-re-find rt-re-find-m)
 (declare rt-re-groups rt-re-matcher rt-re-matches rt-re-pattern rt-re-seq rt-read-mark)
+(declare rt-reduce-str rt-reduce-list rt-re-seq-from)   ;; TATWD U2 wave 2: program_runtime.vs rows of the next kernel landing
 (declare rt-reader-meta-form rt-regex? rt-region-ctr rt-rethrow rt-rgxl rt-root-meta)
 (declare rt-root-with-meta rt-roster rt-scat rt-seal-eq rt-seq-from rt-seq-from-raw rt-seq-mark)
 (declare rt-scatn)   ;; PAIR12-STRN (box 2026-11-16)
@@ -7157,7 +7158,10 @@
 ;; Iterate.reduce calls f again from the seed, Cycle.reduce walks the seq it cycles). seeded false is reduce/2's arity:
 ;; the first element the accumulator, uncalled. A reduced answer ends the loop with its value; an unbounded generator
 ;; runs until one does, as Clojure's does. The kinds: 1 a range, 2 a count, 3 iterate, 5 a window (O2.2: a vector's
-;; rows read by index, prog-h-reduce-window); the else arm is kind 4, a cycle, ONLY — a new kind needs its own arm here
+;; rows read by index, prog-h-reduce-window); the else arm is kind 4, a cycle, ONLY — a new kind needs its own arm here.
+;; TATWD U3 (wave 2): kind 6, a `sequence` view, reduced by its chunks' items (prog-h-reduce-xview: no cell made); kind 7,
+;; an eduction, reduced by running its transformation afresh (prog-h-reduce-educ: Clojure's Eduction.reduce, no cache)
+(declare prog-h-reduce-xview prog-h-reduce-educ)
 (defn prog-h-reduce-gen [f init c seeded]
   (let [g (frame-slot-int c 4)]
     (if (= g 1)
@@ -7168,7 +7172,11 @@
           (prog-h-reduce-iterate f init c seeded)
           (if (= g 5)
             (prog-h-reduce-window f init c seeded)
-            (prog-h-reduce-cycle f init c seeded)))))))
+            (if (= g 6)
+              (prog-h-reduce-xview f init c seeded)
+              (if (= g 7)
+                (prog-h-reduce-educ f init c seeded)
+                (prog-h-reduce-cycle f init c seeded)))))))))
 (defn prog--reduce--3 [f init c]
   (let [c (prog-h-jview c)]
   (if (rt-lazy? c)
@@ -7196,6 +7204,13 @@
       (rt-call3 (rt-var-find " vs-file-range-reduce") f init c)
       (if (line-range? c)
         (rt-call3 (rt-var-find " vs-line-range-reduce") f init c)
+        ;; TATWD U2 wave 2: a STRING by its characters and a kernel LIST by its nodes, each ONE native walk in the kernel
+        ;; (program_runtime.vs rt_reduce_str / rt_reduce_list: no builder, no copy, the reducing fn the only call back,
+        ;; a Reduced answered unwrapped) — before, pitems' $str_chars / $lix builder of every element
+        (if (rt-text? c)
+          (rt-reduce-str f init c true)
+        (if (= (rt-seqkind c) 2)
+          (rt-reduce-list f init c true)
         (if (prog-h-kv-map? c)
           (prog-h-reduce-map f c true init)
         (if (flat-map? c)
@@ -7208,7 +7223,7 @@
                 (if (prog-h-reduced? r)
                   (frame-slot-offset r 0)
                   (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-              acc))))))))))
+              acc))))))))))))
 (defn prog--reduce--2 [f c]
   (let [c (prog-h-jview c)]
   (if (rt-lazy? c)
@@ -7216,6 +7231,10 @@
       (prog-h-reduce-gen f (rt-nil) c false)
       (let [s (prog--seq c)]
         (if (rt-nil? s) (rt-call0 f) (prog--reduce--3 f (prog--first s) (prog--rest s)))))
+    (if (rt-text? c)
+      (rt-reduce-str f (rt-nil) c false)   ;; TATWD U2 wave 2: one native walk by characters (reduce/3's note)
+    (if (= (rt-seqkind c) 2)
+      (rt-reduce-list f (rt-nil) c false)   ;; TATWD U2 wave 2: one native walk by nodes (reduce/3's note)
     (if (prog-h-kv-map? c)
       (prog-h-reduce-map f c false (rt-nil))
       (if (flat-map? c)
@@ -7230,7 +7249,7 @@
                 (if (prog-h-reduced? r)
                   (frame-slot-offset r 0)
                   (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-              acc)))))))))
+              acc)))))))))))
 ;; a map whose seq is its entries as the map holds them — no set (its seq is its members), no record or deftype
 ;; instance (pitems leaves their :vs-type entry out) — reduced, or reduce-kv'd, by its key and value vectors
 (defn prog-h-kv-map? [c]
@@ -7779,14 +7798,150 @@
 ;; prog-h-fxseq) — before, sequence/2 read one as a descriptor: MEASURED (sequence cat [[1 2] [3]]) threw (message
 ;; "cat") where Clojure answers (1 2 3). A descriptor with a fn stage is read that way too, through its step fn: its
 ;; completion is the fn's own (c-speed U2.1 SP)
+;; ── TATWD U3 (wave 2, lane L1): THE VIEW — the chunk chain [items count next] behind `sequence` and `eduction`
+;; (docs/transducers-from-the-ground-up.md §5.4; operator rulings 2026-11-22 (b) "the new chunk chain" and (a) "Clojure's":
+;; eduction re-runs its transducer on every reduce). A chunk is ONE items builder of the run's outputs (32 a pull, Clojure's
+;; chunk; one source step past it when a step makes several), its successor and its pull state, behind ONE atom: the pull
+;; carrier P's (a lazy-seq* no reader is handed, forced by lazy-realize: one claim CAS, one publish CAS, a self-claim
+;; throws — the realize-once protocol every carrier keeps, so a chunk is pulled once and every thread reads the one chunk;
+;; lazy-seq* builds its frames, so no frame-create here: THE SESSION's exec image serves none). P's thunk captures one builder
+;; [st x items] (st the run, x the source left, items the buffer the pull fills; the closure note at prog-h-hof-xfstep:
+;; captures stay at one or two) and realizes to the chunk record, a builder [items next]: every slot written by rt-accpush,
+;; the counted store, so dropping the head frees the chain — none is a frame-set-slot-offset hold. The node a reader sees
+;; is a generator carrier of kind 6 (lazy-seq-gen-v: the LZSQ frame every reader knows, its class nil — a LazySeq),
+;; holding P through its force closure (slot 5 P's word, never a hold). Two faces over the one P:
+;;   reduce (prog-h-reduce-gen's kind 6, prog-h-reduce-xview): each chunk's items read by index — no cell made;
+;;   seq (the carrier's own atom; prog-h-xv-cells): the chunk's items as today's chunk cells, the last one's rest the next
+;;     node — so first / rest / chunk-first / chunked-seq? / class / count / = / print read what they read before.
+;; Before: the run pushed every output into one `out` builder held for the seq's life, and a chunk of 32 cells was minted
+;; per 32 outputs whichever face read them (prog-h-lzxf, still sequence/3+'s).
+(declare prog-h-fxpull prog--transduce--4 prog--completing--1 prog-h-xv-node prog-h-xv-cells prog--sequence--2 rt-range-parts)
+;; the run's next outputs pushed onto items until it holds want: answers the source left, or false once the run is over
+;; (its completion flushed into items). st is [r n nil cur] for a descriptor run (the stages' last reducing fn pushes onto
+;; the accumulator, items) or [rf -1 cell cur] for a fn transducer's (rf's bottom pushes onto the builder cell names,
+;; pointed at items first). cur nil: the source is a seq read one step at a time (prog-h-lzxfpull / prog-h-fxpull), x
+;; the seq left. cur a CURSOR (prog-h-xv-cursor): the source read by index, x the next index — no cell a source item
+;; (the step a seq walk pays: a realized cell of the source per item, MEASURED the larger part of the view's cost)
+(declare prog-h-xv-pullix)
+(defn prog-h-xv-pull [st x items want]
+  (let [r (rt-hof-at st 0 0)
+        n (rt-hof-at st 0 1)]
+    (if (< n 0) (rt-acc-set (rt-hof-at st 0 2) 0 items) nil)
+    (if (rt-nil? (rt-hof-at st 0 3))
+      (if (< n 0) (prog-h-fxpull r n x items want) (prog-h-lzxfpull r n x items want))
+      (prog-h-xv-pullix st x items want))))
+;; a source's cursor, or nil: a Long range carrier not yet walked (kind 1: [1 count start step], each item start + i·step,
+;; as prog-h-reduce-range makes it) or a vector ([0 count v], each item by index) — the representations whose reduce is
+;; already an index loop (U2 §5.2); any other source is stepped as a seq
+(defn prog-h-xv-cursor [c]
+  (let [rp (rt-range-parts c)]
+    (if (false? rp)
+      (if (rt-vec? c) (rt-accpush (rt-accpush (rt-accpush (rt-accnew) 0) (rt-count c)) c) (rt-nil))
+      (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) 1) (rt-seqat rp 1 2)) (rt-seqat rp 1 0)) (rt-seqat rp 1 1)))))
+;; one source item v through the run: true once the run is over (a stage or rf answered a reduced; the completion is
+;; flushed into items), else false
+(defn prog-h-xv-step1 [r n v items]
+  (if (< n 0)
+    (if (prog-h-reduced? (rt-call2 r (rt-nil) v)) (do (rt-call1 r (rt-nil)) true) false)
+    (if (prog-h-reduced? (prog-h-hof-xfstep r 0 items v)) (do (prog-h-hof-xfdone r items) true) false)))
+;; the cursor pull: items from index i0 on until items holds want — the next index, or false once the run is over (the
+;; source's end runs the completion, as the seq pulls do)
+(defn prog-h-xv-pullix [st i0 items want]
+  (let [r (rt-hof-at st 0 0)
+        n (rt-hof-at st 0 1)
+        cur (rt-hof-at st 0 3)
+        k (rt-hof-at cur 0 0)
+        cnt (rt-hof-at cur 0 1)
+        src (rt-hof-at cur 0 2)]
+    (loop [i i0]
+      (if (>= (rt-hof-len items) want)
+        i
+        (if (>= i cnt)
+          (do (if (< n 0) (rt-call1 r (rt-nil)) (prog-h-hof-xfdone r items)) false)
+          (if (prog-h-xv-step1 r n (if (= k 0)
+                                     (rt-hof-at src (bit-shift-right i 12) (bit-and i 4095))
+                                     (+ src (* i (rt-hof-at cur 0 3))))
+                               items)
+            false
+            (recur (+ i 1))))))))
+;; a fn transducer's bottom reducing fn: each output pushed onto the builder cell's slot 0 names (the chunk being pulled)
+(defn prog-h-xv-rb [cell]
+  (rt-afn [0 (fn [] (rt-nil)) 1 (fn [a] a) 2 (fn [a x] (rt-accpush (rt-hof-at cell 0 0) x) a)]))
+;; P's thunk: the chunk filled to 32 outputs (or the run's end), then its record [items next] — next the node over the
+;; source left, its own P pending, or nil when the run is over
+(defn prog-h-xv-fill [pk]
+  (let [st (rt-hof-at pk 0 0)
+        x (rt-hof-at pk 0 1)
+        items (rt-hof-at pk 0 2)
+        x2 (if (false? x) x (prog-h-xv-pull st x items 32))]
+    (rt-accpush (rt-accpush (rt-accnew) items)
+                (if (false? x2) (rt-nil) (prog-h-xv-node st x2 (rt-accnew))))))
+;; a node: P over [st x items] (items may already hold outputs: sequence's construction buffers one), and the kind-6
+;; carrier whose seq face is P's chunk as cells
+(defn prog-h-xv-node [st x items]
+  (let [pk (rt-accpush (rt-accpush (rt-accpush (rt-accnew) st) x) items)
+        p (lazy-seq* (fn [] (prog-h-xv-fill pk)))]
+    (lazy-seq-gen-v (fn [] (prog-h-xv-cells p)) (rt-nil) 6 p (rt-nil))))
+;; the seq face: P's chunk as chunk cells (prog-h-lzc: k cells left in the chunk) in front of the next node; an empty
+;; chunk (the source ended without an output past the last chunk) is the seq after it
+(defn prog-h-xv-cells [p]
+  (let [ch (lazy-realize p)
+        items (rt-hof-at ch 0 0)
+        nxt (rt-hof-at ch 0 1)
+        m (rt-hof-len items)]
+    (if (< m 1)
+      nxt
+      (loop [j (- m 1) tail nxt]
+        (if (< j 0)
+          tail
+          (recur (- j 1) (prog-h-lzc (rt-hof-at items (bit-shift-right j 12) (bit-and j 4095)) tail (- m j))))))))
+;; items[j0..m) into f from acc0: the result, or the Reduced f answered (left wrapped: the caller ends its walk)
+(defn prog-h-xv-walk [f acc0 items j0 m]
+  (loop [j j0 acc acc0]
+    (if (< j m)
+      (let [r (rt-call2 f acc (rt-hof-at items (bit-shift-right j 12) (bit-and j 4095)))]
+        (if (prog-h-reduced? r) r (recur (+ j 1) r)))
+      acc)))
+;; reduce over a view (kind 6): its chunks in order, each pulled once through P (a chunk the seq face realized is read
+;; from the same record), each chunk's items by index; seeded false is reduce/2 — the first output the accumulator,
+;; uncalled, and no output at all (f)
+(defn prog-h-reduce-xview [f init c seeded]
+  (loop [nd c acc init fresh (not seeded)]
+    (if (rt-nil? nd)
+      (if fresh (rt-call0 f) acc)
+      (let [ch (lazy-realize (frame-slot-offset nd 5))
+            items (rt-hof-at ch 0 0)
+            nxt (rt-hof-at ch 0 1)
+            m (rt-hof-len items)]
+        (if (< m 1)
+          (recur nxt acc fresh)
+          (let [r (if fresh (prog-h-xv-walk f (rt-hof-at items 0 0) items 1 m) (prog-h-xv-walk f acc items 0 m))]
+            (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur nxt r false))))))))
+;; realized? of a view: its first chunk pulled (by either face), as a LazySeq is realized once its seq is
+(defn prog-h-xv-realized? [x]
+  (if (lazy-realized? (frame-slot-offset x 5)) true (lazy-realized? x)))
+;; the view over a run: the run fed at construction until ONE output is buffered (Clojure's chunkIteratorSeq asks
+;; hasNext; pkt_a4_lazy_test.vs pins the one realization), () when the run makes none
+(defn prog-h-xv-start [st c]
+  (let [items (rt-accnew)
+        x (prog-h-xv-pull st (if (rt-nil? (rt-hof-at st 0 3)) c 0) items 1)]
+    (if (< (rt-hof-len items) 1) (rt-list0) (prog-h-xv-node st x items))))
+;; eduction's reduce (kind 7): Clojure's Eduction.reduce, (transduce xform (completing f) init coll) run afresh on every
+;; reduce — nothing cached, whatever its seq face holds; reduce/2 is Clojure's coll-reduce over its iterator: a fresh view
+(defn prog-h-reduce-educ [f init c seeded]
+  (let [xf (frame-slot-offset c 5)
+        coll (frame-slot-offset c 6)]
+    (if seeded
+      (prog--transduce--4 xf (prog--completing--1 f) init coll)
+      (prog--reduce--2 f (prog--sequence--2 xf coll)))))
 (defn prog--sequence--2 [xf c]
   (if (prog-h-xf-plain? xf)
     (let [n (rt-seqn (prog-h-hof-stages xf) 3)
-          r (prog-h-xf-run xf (fn [o y] (rt-accpush o y)))   ;; the run feeds a push onto the buffer (U2.1 SP)
-          out (rt-accnew)
-          x (prog-h-lzxfpull r n c out 1)]
-      (if (< (rt-hof-len out) 1) (rt-list0) (prog-h-lzxf (rt-accpush (rt-accpush (rt-accpush (rt-accnew) r) n) out) 0 x)))
-    (prog-h-fxseq (if (rt-xf? xf) (fn [rf] (prog-h-xf-stepfn xf rf)) xf) c -1)))
+          r (prog-h-xf-run xf (fn [o y] (rt-accpush o y)))]   ;; the run feeds a push onto the chunk it fills (U2.1 SP)
+      (prog-h-xv-start (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) r) n) (rt-nil)) (prog-h-xv-cursor c)) c))
+    (let [cell (rt-accpush (rt-accnew) (rt-nil))
+          rf (rt-call1 (if (rt-xf? xf) (fn [rf] (prog-h-xf-stepfn xf rf)) xf) (prog-h-xv-rb cell))]
+      (prog-h-xv-start (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) rf) -1) cell) (prog-h-xv-cursor c)) c))))
 (defn prog--into--3 [to xf from]
   ;; Clojure's into/3 (U2.1 SP, CTX :into; u2/reviews/completion-{1,2}.md): an IEditableCollection target is filled
   ;; through its transient, (transduce xf rf (transient to) from), rf's completion its persistent! and the target's
@@ -11326,7 +11481,8 @@
     (if (if (-atom? x) (= (rt-atom-meta-get x "kind") "future") false)
       (prog-h-future-done? x)
       (if (if (rt-lazy? x) (not (rt-cell? x)) false)
-        (if (= 5 (prog-h-gen-kind x)) true (lazy-realized? x))
+        (let [g (prog-h-gen-kind x)]
+          (if (= 5 g) true (if (= 6 g) (prog-h-xv-realized? x) (lazy-realized? x))))   ;; 6: a view (TATWD U3)
         (if (prog-h-promise? x)
           (not (= (rt-seqat (js/kr.runtime_deref (prog-h-promise-cell x)) 1 0) 0))
           (throw (prog-h-throwable "java.lang.ClassCastException" "realized?: not a delay, a future or a lazy seq"))))))))
@@ -13847,7 +14003,35 @@
 (defn prog--re-find--1 [m] (rt-re-find-m m))
 (defn prog--re-find--2 [re s] (rt-re-find re s))
 (defn prog--re-matches--2 [re s] (rt-re-matches re s))
-(defn prog--re-seq--2 [re s] (rt-re-seq re s))
+;; re-seq is Clojure's (decision (n), operator 2026-11-22: "re-seq is a lazy cursor over the matcher"; TATWD U2 wave 2):
+;; its first match found at the call, nil when there is none, and every later one when the seq is walked to it — in
+;; CHUNKS of the kernel's rt-re-seq-from (program_runtime.vs rt_re_seq_from: up to k matches under one compiled program
+;; and one subject state, then the byte position to resume at), k doubling 32 -> 4,096, so a walk of M matches compiles
+;; the pattern O(log M) times where a find per match (rt-re-find-m) recompiles and recopies the subject every time
+;; (wave 1 MEASURED 13.4 s / 57.0 MB for 10,000 matches over 50 KB, the eager row 38.8 ms). Each match a Cons cell
+;; (Clojure's re-seq is unchunked), the chunk's last one in front of the delayed rest. The step state rides one builder
+;; [re s pos k] (the closure note at prog-h-hof-xfstep: captures stay at one or two). Before: rt-re-seq, the eager
+;; builder of every match (kept in the kernel, unused here)
+(declare prog-h-re-seq-more)
+(defn prog-h-re-seq-cells [re s b k]
+  (let [m (rt-hof-len b)
+        e (if (> m k) k m)
+        tail (if (> m k)
+               (prog-h-re-seq-more (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) re) s)
+                                                           (rt-hof-at b (bit-shift-right k 12) (bit-and k 4095)))
+                                               (if (< k 2048) (* 2 k) 4096)))
+               (rt-nil))]
+    (loop [j (- e 1) t tail]
+      (if (< j 0) t (recur (- j 1) (lazy-cell-cons (rt-hof-at b (bit-shift-right j 12) (bit-and j 4095)) t))))))
+(defn prog-h-re-seq-next [v]
+  (let [re (rt-hof-at v 0 0)
+        s (rt-hof-at v 0 1)
+        k (rt-hof-at v 0 3)]
+    (prog-h-re-seq-cells re s (rt-re-seq-from re s (rt-hof-at v 0 2) k) k)))
+(defn prog-h-re-seq-more [v] (lazy-seq* (fn [] (prog-h-re-seq-next v))))
+(defn prog--re-seq--2 [re s]
+  (let [b (rt-re-seq-from re s 0 32)]
+    (if (< (rt-hof-len b) 1) (rt-nil) (prog-h-re-seq-cells re s b 32))))
 (defn prog--re-matcher--2 [re s] (rt-re-matcher re s))
 (defn prog--re-groups--1 [m] (rt-re-groups m))
 ;; ── UP1 B3 / C5: the bodies lane — clojure.core names that had no body, or not the arity called ── begin
@@ -14288,8 +14472,13 @@
                    (rt-call2 (rt-seqat h 1 2) result input)))])))
 (defn prog--halt-when--2 [pred retf] (let [pv [pred retf]] (fn [rf] (prog-h-halt-rf pv rf))))
 (defn prog--halt-when--1 [pred] (prog--halt-when--2 pred (rt-nil)))
-;; eduction [xform* coll]: the xforms composed left to right over coll, read as `sequence` reads it (lazily — an
-;; unbounded coll is fine); no xform is coll's seq
+;; eduction [xform* coll]: the xforms composed left to right over coll — Clojure's Eduction (operator ruling 2026-11-22
+;; (a), TATWD U3): nothing runs at construction; every reduce runs the transformation afresh (prog-h-reduce-gen's kind 7,
+;; prog-h-reduce-educ: no cache); its seq is the view `sequence` makes over the same run (lazy, so an unbounded coll or
+;; an unbounded cat is fine: (first (eduction cat (repeat [1]))) is 1). A kind-7 carrier: xf and coll held by its force
+;; closure (slots 5, 6 their words), its class nil (a LazySeq, as before). Named divergence: the seq face is realized
+;; once and kept, where Clojure's Eduction makes a fresh iterator per seq. no xform is coll's seq. Before: a descriptor
+;; answered a cached view, a fn transducer an eager (seq (transduce …)) — so (eduction cat (repeat [1])) never returned
 (defn prog--eduction--& [v]
   (let [n (rt-vcount v)]
     (if (< n 1)
@@ -14298,9 +14487,7 @@
         (if (< n 2)
           (let [s (prog--seq c)] (if (rt-nil? s) (rt-list0) s))
           (let [xf (loop [i 1 x (rt-seqat v 1 0)] (if (< i (- n 1)) (recur (+ i 1) (prog-h-hof-comp x (rt-seqat v 1 i))) x))]
-            (if (rt-xf? xf)
-              (prog--sequence--2 xf c)
-              (prog--seq (prog--transduce--4 xf (prog-h-conj-rf) (rt-vec0) c)))))))))
+            (lazy-seq-gen-v (fn [] (prog--sequence--2 xf c)) (rt-nil) 7 xf c)))))))
 ;; an int parameter's cast as Clojure 1.12 compiles it (RT.intCast(Object)): RT.longCast first — A2's num-long, Clojure's
 ;; own (NaN 0, a fraction truncated, a BigInt / ratio / BigDecimal as Clojure reads it, past the long range the
 ;; IllegalArgumentException "Value out of range for long: <x>") — then the exact narrowing to int, past the int range

@@ -13,6 +13,7 @@ vs.core/prog-h-promise-cell
 vs.core/prog-h-promise?
 vs.core/prog-h-throwable
 vs.core/prog-h-vfuture?
+vs.core/prog-h-xv-realized?
 vs.core/rt-atom-meta-get
 vs.core/rt-atom-peek
 vs.core/rt-call1
