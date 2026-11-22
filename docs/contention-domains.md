@@ -236,6 +236,25 @@ The walled world's failures are all *misses*: visible, local, and
 attributable. The porous world's signature failure is a wrong answer
 that looks right. This system chooses misses.
 
+## Operator ruling, 2026-11-21 (ET) — streams that cross no atom
+
+Verbatim:
+
+1. *"We want to do that for nearly everything in the heap area, going from io to atom, io to disk, atom to atom, atom
+   to disk, and everything in between, we want it to pervasively use that method of allocating nothing and reclaiming
+   nothing and only putting in the pathway of execution those dependencies required from the scope of the task in its
+   execution."*
+2. *"Exactly. If a stream is going from io to disk, disk to io, io to io, or disk to disk, then there's nothing stateful
+   and no atoms to get involved and nothing to allocate. Right?"*
+3. *"Is there we can do a system of allocationless, reclaimless, transducer window/chunk views over virtual data that
+   has no allocation, it's just a logical type, and transduce those? And do that pervasively? We have the TWATWD work
+   that got integrated. We want to use the allocationless/reclaimless work done in the 1brc example and do that
+   everywhere for io/disk/etc that it can be exploited."*
+
+In this frame a stream from io or disk to io or disk makes no deref and no swap, so it crosses no domain's boundary and
+holds no domain's state; only a stage that stores into an atom copies in, as every foreign value does (§The frame in
+five lines).
+
 ## Where the details live
 
 - The model to implement — the tally, the protocol, the walk it came from,
