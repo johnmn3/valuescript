@@ -3,13 +3,14 @@ vs-pos 1 relative
 348 2 2 11 2 31 vs.analyzer/wit-token
 445 2 2 3 5 58
 447 2 3 17 3 35 vs.analyzer/wit-token-kind
-482 2 3 14 3 41
-491 2 3 9 3 42
+482 2 -29 39 -29 53
+491 2 -18 54 -18 68
+572 2 3 9 3 42
 652 2 3 5 5 57
 659 2 5 11 5 22
-796 2 5 7 5 56
+796 2 -34 13 -34 32 vs.analyzer/wit-whitespace?
 803 2 5 31 5 49 vs.analyzer/wit-token-text
 838 2 5 28 5 55
-847 2 5 7 5 56
+847 2 -34 13 -34 32 vs.analyzer/wit-whitespace?
 848 2 3 5 5 57
 849 0 0 0 0 0

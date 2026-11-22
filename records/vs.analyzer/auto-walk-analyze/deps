@@ -13,6 +13,9 @@ vs.analyzer/f1-top-name
 vs.analyzer/f1-walk-q
 vs.analyzer/f1-walk-top
 vs.analyzer/f5-on?
+vs.analyzer/f6-c9-has?
+vs.analyzer/f6-c9-top
 vs.analyzer/vs-analyze
 vs.macros/auto-walk-form
 vs.macros/defn-core
+vs.macros/f6-on?

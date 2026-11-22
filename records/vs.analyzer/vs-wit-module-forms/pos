@@ -116,11 +116,23 @@ vs-pos 1 relative
 3666 0 0 0 0 0
 == clo-131aefd9a8912a34
 vs-pos 1 relative
-321 2 42 25 42 41
-325 2 43 25 43 52
-340 2 46 17 46 81
-344 0 0 0 0 0
+325 2 40 13 46 83
+340 0 0 0 0 0
 == clo-1656ece9a4da0c1c
 vs-pos 1 relative
-588 2 39 30 39 81
-670 0 0 0 0 0
+352 2 13 37 13 75
+451 2 13 33 14 108
+459 2 12 28 14 109
+588 2 10 17 10 43
+722 2 12 28 14 109
+811 2 11 13 11 25
+817 2 12 28 14 109
+829 2 13 33 14 108
+839 2 13 37 13 75
+840 2 38 39 38 85 vs.analyzer/wm-sig
+842 2 8 7 8 74 vs.analyzer/vs-compile-error!
+981 2 34 9 34 109
+985 2 8 7 8 74 vs.analyzer/vs-compile-error!
+986 2 12 9 14 110 vs.analyzer/vs-compile-error!
+1405 2 8 7 8 74 vs.analyzer/vs-compile-error!
+1406 0 0 0 0 0

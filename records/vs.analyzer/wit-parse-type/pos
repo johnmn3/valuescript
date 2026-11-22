@@ -1,7 +1,9 @@
 == fn
 vs-pos 1 relative
 391 2 2 11 2 31 vs.analyzer/wit-token
-488 2 2 3 22 66
+402 2 -53 27 -53 40
+468 2 2 11 2 31 vs.analyzer/wit-token
+488 2 -35 48 -35 96 vs.analyzer/accumulator-4
 490 2 3 17 3 35 vs.analyzer/wit-token-kind
 525 2 3 14 3 44
 537 2 3 9 3 45
@@ -16,8 +18,16 @@ vs-pos 1 relative
 911 2 5 16 5 34 vs.analyzer/wit-token-text
 946 2 5 7 22 64
 948 2 6 18 6 27
+971 2 -48 54 -48 68
+976 2 6 18 6 27
+978 2 -47 75 -47 82
+981 2 6 18 6 27
 982 2 5 7 22 64
 984 2 7 13 7 44 vs.analyzer/wit-at?
+1006 2 -37 23 -37 47
+1012 2 -38 13 -38 27 vs.analyzer/wit-digit?
+1031 2 -37 23 -37 47
+1064 2 7 13 7 44 vs.analyzer/wit-at?
 1558 2 7 9 22 63
 1560 2 8 23 8 64
 1562 2 8 49 8 59
@@ -30,6 +40,10 @@ vs-pos 1 relative
 1700 2 10 22 10 77
 1719 2 8 11 19 90
 1721 2 11 23 11 47 vs.analyzer/accumulator-count
+1790 2 -43 81 -43 88
+1797 2 11 23 11 47 vs.analyzer/accumulator-count
+1886 2 -47 75 -47 82
+1896 2 11 23 11 47 vs.analyzer/accumulator-count
 1950 2 8 11 19 90
 1952 2 12 24 12 35
 1957 2 12 20 12 58
@@ -39,24 +53,36 @@ vs-pos 1 relative
 2002 2 13 24 13 35
 2007 2 13 20 13 58
 2009 2 13 36 13 53
+2032 2 -53 30 -53 37
+2036 2 13 36 13 53
 2044 2 13 20 13 58
 2050 2 8 11 19 90
 2052 2 15 15 15 28
 2146 2 14 13 19 89 cond
-2148 2 15 49 15 74 vs.analyzer/accumulator-2
+2148 2 -4 18 -4 29 vs.analyzer/accumulator-2
 2176 2 15 31 15 80 vs.analyzer/wit-parse-result
 2203 2 14 13 19 89 cond
 2204 2 16 15 16 30
 2298 2 14 13 19 89 cond
 2300 2 16 49 16 76 vs.analyzer/accumulator-2
-2328 2 16 31 16 82 vs.analyzer/wit-parse-result
+2328 2 -50 27 -50 40
 2355 2 14 13 19 89 cond
 2356 2 17 15 17 30
+2396 2 -43 69 -43 89
+2448 2 17 15 17 30
 2450 2 14 13 19 89 cond
-2452 2 17 49 17 79 vs.analyzer/accumulator-3
+2452 2 -42 13 -42 21
+2480 2 17 49 17 79 vs.analyzer/accumulator-3
 2489 2 17 31 17 85 vs.analyzer/wit-parse-result
 2516 2 14 13 19 89 cond
 2517 2 18 15 18 29
+2541 2 -32 38 -32 45
+2551 2 18 15 18 29
+2557 2 -39 24 -39 97
+2562 2 -32 31 -32 46
+2569 2 18 15 18 29
+2594 2 -39 72 -39 86
+2606 2 18 15 18 29
 2611 2 14 13 19 89 cond
 2613 2 18 49 18 77 vs.analyzer/accumulator-2
 2641 2 18 31 18 83 vs.analyzer/wit-parse-result
@@ -65,7 +91,10 @@ vs-pos 1 relative
 2706 2 19 31 19 88 vs.analyzer/wit-parse-result
 2733 2 14 13 19 89 cond
 2737 2 7 9 22 63
-2738 2 20 15 20 34
+2738 2 -35 72 -35 86
+2747 2 20 15 20 34
+2755 2 -35 24 -35 97
+2768 2 20 15 20 34
 2827 2 20 11 22 62
 2829 2 21 31 21 56 vs.analyzer/accumulator-2
 2857 2 21 13 21 62 vs.analyzer/wit-parse-result

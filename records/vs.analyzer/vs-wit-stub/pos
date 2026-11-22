@@ -13,7 +13,7 @@ vs-pos 1 relative
 604 2 7 54 7 72
 611 2 7 42 7 73 vs.analyzer/reader-map
 622 2 -2 31 -2 64 vs.analyzer/vs-foreign-lower-items
-629 2 -2 19 -2 65 vs.analyzer/reader-map
+629 2 -8 41 -8 74 vs.analyzer/vs-foreign-lower-items
 636 2 3 27 7 76
 643 2 3 16 7 77
 650 2 2 14 7 78

@@ -23,6 +23,8 @@ vs-pos 1 relative
 1232 2 5 9 11 48
 1234 2 -6 41 -5 136
 1269 2 6 19 6 49 vs.analyzer/rd-fc-plain?
+1687 2 -101 19 -101 36
+1691 2 6 19 6 49 vs.analyzer/rd-fc-plain?
 1772 2 6 15 6 115
 1774 2 6 69 6 84
 1809 2 6 50 6 108 vs.analyzer/f6-direct-is-sym?

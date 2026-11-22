@@ -1,0 +1,14 @@
+<
+=
+not
+vs.core/prog-h-c9-comb
+vs.core/prog-h-c9-deopt?
+vs.core/prog-h-c9-seed
+vs.core/prog-h-c9-slice
+vs.core/prog-h-c9-small?
+vs.core/prog-h-fold-site
+vs.core/prog-h-fold-slices-of
+vs.core/rt-ident?
+vs.core/rt-nil
+vs.core/rt-vcount
+vs.macros/defn-core

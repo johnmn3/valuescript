@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-prim-read-fn
 source src/vs/analyzer.vs
 span sha256:319b76444e0e35a7b0816db5f3b559abfa85e00ec24fee75cfc1e246e856f28f 442
-order 616
+order 630
 module fn fn.wasm sha256:ca0cbaf49867ff168a942126c91f320c266cdc7d4c37a75111df6a0012bc4a32 1501 kind=1
 leaf fn 0 "u32"
 leaf fn 1 "values-equal"
@@ -20,4 +20,4 @@ leaf fn 12 "wasm-memory-read-f64"
 leaf fn 13 "f32"
 leaf fn 14 "wasm-memory-read-f32"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

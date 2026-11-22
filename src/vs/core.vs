@@ -18152,6 +18152,120 @@
                       ls)
                     (finally (wasi/close fd)))]
         (prog-h-fold-reduce reducef seed lines)))))
+
+;; ══ C9 (U4): THE AUTOMATIC REDUCE SITE ═══════════════════════════════════════════
+;; The analyzer (analyzer.vs f6-c9-site) proves a written reduction splittable — its reducer a known combiner, its
+;; stages pure by F1's inference, no early exit — and emits (prog-h-c9-site CODE RF XF INIT COLL RERUN). The split
+;; is decided HERE, at run time, from the source's count and the core count (prog-h-fold-slices-of, K =
+;; max(117, ceil(n/W))): fewer than two slices (an unsplittable source — a lazy seq, a map, a set — or one core) runs
+;; RERUN, the site as written. Otherwise the slices run under prog-h-fold-site's protocol (each unit's exception or
+;; deopt captured, the partials combined in slice order); a deopt anywhere — a slice's, or the combine's — runs
+;; RERUN, so the answer is the written form's, exception included. CODE, the combiner family:
+;;   0 an associative RF (min max bit-and bit-or bit-xor concat merge, merge-with over one): each slice reduced from
+;;     NONE (its first element is its partial's start — no identity is assumed), the partials combined by RF;
+;;   1 + / 2 * over Longs only: an element or a partial outside (-2^62, 2^62) for + ((-2^31, 2^31) for *), or not a
+;;     Long, deopts — so no serial prefix sum (product) of the site can overflow and the regrouped answer is the
+;;     serial one; a Double, a ratio, a bigint, an overflow all rerun the written form;
+;;   3 / 4 merge-with + / * (RF's own op checked per key as 1 / 2);
+;;   5 conj / into: each slice's elements in order into [] (by RF), conj'd onto the accumulator in slice order;
+;;   6 frequencies, 7 group-by (RF the key fn), 8 count — a slice's map (count) merged by key in slice order.
+;; XF is nil or the site's stateless transducer (map / filter / remove / keep stages), applied inside each slice.
+(defn prog-h-c9-deopt? [e]
+  (rt-ident? (-c2-get3 (if (rt-map? e) (-c2-get3 e :data (rt-nil)) (rt-nil)) :vs.fold/deopt (rt-nil))
+             prog-h-fold-deopt-mark))
+;; a Long strictly inside (-2^b, 2^b)
+(defn prog-h-c9-small? [x b]
+  (if (rt-num? x)
+    (if (rt-float? x)
+      false
+      (if (rt-xnum? x)
+        false
+        (let [lim (bit-shift-left 1 b)
+              y (rt-num x)]
+          (if (< y lim) (< (- 0 lim) y) false))))
+    false))
+;; checked + (b 62) and * (b 31): both operands and the answer inside the bound, else a deopt
+(defn prog-h-c9-arith [code a x]
+  (let [b (if (= code 2) 31 62)]
+    (if (prog-h-c9-small? x b)
+      (if (prog-h-c9-small? a b)
+        (let [r (if (= code 2) (* (rt-num a) (rt-num x)) (+ (rt-num a) (rt-num x)))]
+          (if (prog-h-c9-small? r b) r (prog-h-fold-deopt!)))
+        (prog-h-fold-deopt!))
+      (prog-h-fold-deopt!))))
+;; the combine: acc (the site's INIT, or :vs.fold/none for a two-argument reduce) with one slice's boxed partial p0
+(defn prog-h-c9-comb [code rf a p0]
+  (if (= (rt-vcount p0) 0)
+    a
+    (let [p (prog--nth--2 p0 0)]
+    (if (rt-ident? a :vs.fold/none)
+      p
+      (if (< code 3)
+        (if (= code 0) (rt-call2 rf a p) (prog-h-c9-arith code a p))
+        (if (< code 5)
+          (prog--merge-with--3 (fn [u v] (prog-h-c9-arith (- code 2) u v)) a p)
+          (if (= code 5)
+            (prog--reduce--3 (fn [m x] (prog--conj m x)) a p)
+            (if (= code 7)
+              (prog--reduce-kv (fn [m k v]
+                                 (if (rt-coll-map-has? m k)
+                                   (rt-passoc m k (prog--into (-c2-get3 m k (rt-nil)) v))
+                                   (rt-passoc m k v)))
+                               a p)
+              (if (= code 6)
+                (prog--reduce-kv (fn [m k v] (rt-passoc m k (+ (rt-num (-c2-get3 m k 0)) (rt-num v)))) a p)
+                (+ (rt-num a) (rt-num p)))))))))))
+;; one slice's step (before XF) and its start
+(defn prog-h-c9-step [code rf]
+  (if (= code 0)
+    (fn [a x] (if (rt-ident? a :vs.fold/none) x (rt-call2 rf a x)))
+    (if (< code 3)
+      (fn [a x] (prog-h-c9-arith code a x))
+      (if (< code 5)
+        (fn [a x] (prog--merge-with--3 (fn [u v] (prog-h-c9-arith (- code 2) u v)) a x))
+        (if (= code 5)
+          rf
+          (if (= code 6)
+            (fn [m x] (rt-passoc m x (+ (rt-num (-c2-get3 m x 0)) 1)))
+            (if (= code 7)
+              (fn [m x]
+                (let [k (rt-call1 rf x)]
+                  (rt-passoc m k (if (rt-coll-map-has? m k)
+                                   (rt-vconj (-c2-get3 m k (rt-nil)) x)
+                                   (prog--vector--1 x)))))
+              (fn [n x] (+ (rt-num n) 1)))))))))
+(defn prog-h-c9-seed [code]
+  (if (= code 0)
+    :vs.fold/none
+    (if (= code 1)
+      0
+      (if (= code 2)
+        1
+        (if (< code 5)
+          (prog-h-coll-map0)
+          (if (= code 5) (rt-vec0) (if (= code 8) 0 (prog-h-coll-map0))))))))
+(defn prog-h-c9-slice [code rf xf s]
+  (let [st (prog-h-c9-step code rf)
+        f (if (rt-nil? xf) st (rt-call1 xf st))
+        seed (prog-h-c9-seed code)
+        r0 (if (file-slice-desc? s) (prog-h-file-slice-fold s f seed) (prog-h-fold-reduce f seed s))
+        r (if (prog-h-reduced? r0) (frame-slot-offset r0 0) r0)]
+    ;; the partial crosses to the combining thread boxed: [] for a slice that met no element (code 0's NONE, tested
+    ;; here on the thread that made it), [r] otherwise
+    (if (rt-ident? r :vs.fold/none) (rt-vec0) (prog--vector--1 r))))
+(defn prog-h-c9-site [code rf xf init coll rerun]
+  (let [slices (prog-h-fold-slices-of (rt-nil) coll)
+        acc0 (if (< code 6) init (prog-h-c9-seed code))]
+    (if (< (rt-vcount slices) 2)
+      (rerun)
+      (if (if (< code 3) (if (= code 0) false (if (rt-ident? init :vs.fold/none) false (not (prog-h-c9-small? init (if (= code 2) 31 62))))) false)
+        (rerun)
+        (try
+          (prog-h-fold-site (fn [a p] (prog-h-c9-comb code rf a p))
+                            (fn [s] (prog-h-c9-slice code rf xf s))
+                            slices acc0 rerun)
+          (catch :default e
+            (if (prog-h-c9-deopt? e) (rerun) (throw e))))))))
 ;; slurp over a path string: a regular file answers its deferred text (open + stamp, no
 ;; read — the string rows materialise it, stamp-checked); anything else keeps the byte
 ;; string wasi/path-read answers, with file-bytes' error contract
