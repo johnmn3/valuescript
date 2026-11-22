@@ -101,4 +101,4 @@
   (check "merge-with max, as a fn literal" (no-fuse (reduce #(merge-with max %1 %2) {} maps)) (run-counted (fn [] (reduce #(merge-with max %1 %2) {} maps))))
   (check "count" (no-fuse (count (filter odd? v))) (run-counted #(count (filter odd? v))))
   (check "frequencies" (no-fuse (frequencies (map (fn [x] (mod x 11)) small))) (run-counted #(frequencies (map (fn [x] (mod x 11)) small))))
-  (check "group-by" (no-fuse (group-by (fn [x] (mod x 5)) small))) (run-counted #(group-by (fn [x] (mod x 5)) small))))
+  (check "group-by" (no-fuse (group-by (fn [x] (mod x 5)) small)) (run-counted #(group-by (fn [x] (mod x 5)) small))))

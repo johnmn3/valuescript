@@ -18253,6 +18253,14 @@
     ;; the partial crosses to the combining thread boxed: [] for a slice that met no element (code 0's NONE, tested
     ;; here on the thread that made it), [r] otherwise
     (if (rt-ident? r :vs.fold/none) (rt-vec0) (prog--vector--1 r))))
+;; the engine under the site's deopt catch — its own row, so the try's closure holds five slots: one holding the site's
+;; seven made it go through vs-vector -> eve-vector-raw, unbound in a program (MEASURED on this change's probe pair,
+;; 254e7b9d, 4 workers: RUN-TRIP vs.core/eve-vector-raw — prog-h-file-slice-fold's FRFOLD note, the same wall)
+(defn prog-h-c9-run [cf sf slices acc0 rerun]
+  (try
+    (prog-h-fold-site cf sf slices acc0 rerun)
+    (catch :default e
+      (if (prog-h-c9-deopt? e) (rerun) (throw e)))))
 (defn prog-h-c9-site [code rf xf init coll rerun]
   (let [slices (prog-h-fold-slices-of (rt-nil) coll)
         acc0 (if (< code 6) init (prog-h-c9-seed code))]
@@ -18260,12 +18268,9 @@
       (rerun)
       (if (if (< code 3) (if (= code 0) false (if (rt-ident? init :vs.fold/none) false (not (prog-h-c9-small? init (if (= code 2) 31 62))))) false)
         (rerun)
-        (try
-          (prog-h-fold-site (fn [a p] (prog-h-c9-comb code rf a p))
-                            (fn [s] (prog-h-c9-slice code rf xf s))
-                            slices acc0 rerun)
-          (catch :default e
-            (if (prog-h-c9-deopt? e) (rerun) (throw e))))))))
+        (prog-h-c9-run (fn [a p] (prog-h-c9-comb code rf a p))
+                       (fn [s] (prog-h-c9-slice code rf xf s))
+                       slices acc0 rerun)))))
 ;; slurp over a path string: a regular file answers its deferred text (open + stamp, no
 ;; read — the string rows materialise it, stamp-checked); anything else keeps the byte
 ;; string wasi/path-read answers, with file-bytes' error contract

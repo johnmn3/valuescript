@@ -1,13 +1,11 @@
 vs-record 1
 name vs.core/prog-h-c9-site
 source src/vs/core.vs
-span sha256:0684d8b8172ff6dba0bfd84b6d134fa1e3fe6235e733872a40b795da63984afd 656
-order 51
-module fn fn.wasm sha256:a0612f02dd98d8cd4a84e449f3e13095680adc8c0bce2d96f2daf9a1ea1e9483 2377 kind=1
-module clo-a1aba7bad17f4ed9 clo-a1aba7bad17f4ed9.wasm sha256:619f63e41ffe73f7915efc4a4e05bdaaaf98ca066a4bd90a47a91e01c41c1b50 491 kind=1 cid=clo-a1aba7bad17f4ed9 capc=1 argc=0
-module clo-a682f047ec8deb3b clo-a682f047ec8deb3b.wasm sha256:01a673949a9fec91d425a2c145c2bbd09b184ad9207bcc5975b2692b3fcc7084 384 kind=1 cid=clo-a682f047ec8deb3b capc=1 argc=2
-module clo-2f00951a6128e116 clo-2f00951a6128e116.wasm sha256:be1592eda2f53247afeb6613ae3a9228b7232781facb35000526ffc9ff8c5592 393 kind=1 cid=clo-2f00951a6128e116 capc=1 argc=1
-module clo-6c1c538ccacef9ee clo-6c1c538ccacef9ee.wasm sha256:623c8148a88122d8feb76e88d44db4a80862933bca0c66701d6902bffbb90a5e 759 kind=1 cid=clo-6c1c538ccacef9ee capc=1 argc=1
+span sha256:c1d365bb27f1852ca6dbb3536e589f8cafc4bc4750bb272bc4c9d13e9c0cc76d 542
+order 36
+module fn fn.wasm sha256:b4e6517048ac3a7cc1d4149ed9102125c3b2c7decce564ce7af5470ecbb41771 2347 kind=1
+module clo-b3bd4a39723785cb clo-b3bd4a39723785cb.wasm sha256:cbae225c3e977ef8142ff4d591c07f7859ceb82e9b8eb1b2f6be177a429a73ba 359 kind=1 cid=clo-b3bd4a39723785cb capc=2 argc=2
+module clo-8055b7c776af8b57 clo-8055b7c776af8b57.wasm sha256:d09db368f1d84f054a895d58d5134e50724dee2a8d4b49d7f0073d4ebf64fddf 360 kind=1 cid=clo-8055b7c776af8b57 capc=3 argc=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-fold-slices-of"
 leaf fn 2 "values-equal"
@@ -21,29 +19,11 @@ leaf fn 9 "vs.core/rt-float?"
 leaf fn 10 "vs.core/rt-xnum?"
 leaf fn 11 "vs.core/rt-num"
 leaf fn 12 "less-than"
-leaf fn 13 "vector"
-leaf fn 14 "identity"
-leaf fn 15 "clo-a1aba7bad17f4ed9"
-leaf fn 16 "clo-6c1c538ccacef9ee"
-leaf fn 17 "try-runtime"
-leaf clo-a1aba7bad17f4ed9 0 "clo-a682f047ec8deb3b"
-leaf clo-a1aba7bad17f4ed9 1 "clo-2f00951a6128e116"
-leaf clo-a1aba7bad17f4ed9 2 "nth"
-leaf clo-a1aba7bad17f4ed9 3 "vs.core/prog-h-fold-site"
-leaf clo-a682f047ec8deb3b 0 "nth"
-leaf clo-a682f047ec8deb3b 1 "vs.core/prog-h-c9-comb"
-leaf clo-2f00951a6128e116 0 "nth"
-leaf clo-2f00951a6128e116 1 "vs.core/prog-h-c9-slice"
-leaf clo-6c1c538ccacef9ee 0 "vs.core/rt-map?"
-leaf clo-6c1c538ccacef9ee 1 "\x02:data"
-leaf clo-6c1c538ccacef9ee 2 "vs.core/rt-nil"
-leaf clo-6c1c538ccacef9ee 3 "vs.core/-c2-get3"
-leaf clo-6c1c538ccacef9ee 4 "\x02:vs.fold/deopt"
-leaf clo-6c1c538ccacef9ee 5 "vs.core/prog-h-fold-deopt-mark"
-leaf clo-6c1c538ccacef9ee 6 "lookup-value"
-leaf clo-6c1c538ccacef9ee 7 "vs.core/rt-ident?"
-leaf clo-6c1c538ccacef9ee 8 "throw-error"
-inline vs.core/prog-h-c9-deopt?
+leaf fn 13 "clo-b3bd4a39723785cb"
+leaf fn 14 "clo-8055b7c776af8b57"
+leaf fn 15 "vs.core/prog-h-c9-run"
+leaf clo-b3bd4a39723785cb 0 "vs.core/prog-h-c9-comb"
+leaf clo-8055b7c776af8b57 0 "vs.core/prog-h-c9-slice"
 inline vs.core/prog-h-c9-seed
 inline vs.core/prog-h-c9-small?
 layout value
