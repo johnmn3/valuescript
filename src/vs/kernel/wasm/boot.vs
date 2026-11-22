@@ -8874,7 +8874,7 @@
      (wasm/defn- lk_host_roots {:raw-memory true} [L mk n stk sp]
        (wasm/let [x 0 r 0]
          ;; THE MESH LINK (item 6): its primitives, host exports and link stubs ($lk_mesh_roots), when this is one
-         (wasm/when (wasm/i32-load L :offset 964) (wasm/set! sp (lk_mesh_roots L mk n stk sp)))
+         (wasm/when (wasm/i32-load L :offset 1004) (wasm/set! sp (lk_mesh_roots L mk n stk sp)))
          ;; ── thread-id setters (P1-6/7/8): keep for the threading host ──
          ;; The mesh host calls these on each worker instance; nothing in the
          ;; core calls them, so the liveness walk would otherwise drop them.
@@ -13303,7 +13303,7 @@
            (wasm/when (wasm/i32-load (wasm/i32-load L :offset 104) :offset 32) (lk_core_write L stg drv)
              (wasm/br written))
            ;; THE MESH LINK (docs/mesh-in-the-link.md items 5-10): `mesh` in a program link — the block M from the template's
-           ;; mesh rows ($lk_mesh_begin), which every mesh step below reads at L+964
+           ;; mesh rows ($lk_mesh_begin), which every mesh step below reads at L+1004
            (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load stg :offset 4176) 0) (wasm/zero? (wasm/i32-load stg :offset 4040)))
              (lk_mesh_begin L))
            ;; 1 types: the template's, then the joined ones
@@ -13332,7 +13332,7 @@
                (wasm/set! i (wasm/+ i 1))
                (wasm/br tl)))
            ;; 2 imports, verbatim — a mesh link's then the memory ($lk_mesh_sec2)
-           (wasm/if (wasm/i32-load L :offset 964)
+           (wasm/if (wasm/i32-load L :offset 1004)
              (lk_mesh_sec2 L)
              (wasm/do
                (wasm/i32-store L 0 :offset 552)
@@ -13376,7 +13376,7 @@
            (wasm/set! pages (lk_rdu L (wasm/+ a 1)))   ;; the template's own minimum
            ;; then a merged foreign module's memory each (THE FOREIGN MODULES), memories 1 …
            ;; a mesh link writes none (the memory is its import) and places the TCB ($lk_mesh_sec5)
-           (wasm/if (wasm/i32-load L :offset 964)
+           (wasm/if (wasm/i32-load L :offset 1004)
              (lk_mesh_sec5 L)
              (wasm/do
                (o_sec L 5 (wasm/+ (wasm/+ 2 (wasm/+ (leb_len pages) (leb_len m))) (lk_fmems L 0)))
@@ -13606,7 +13606,7 @@
            ;; §5.9: the walk marks what the output reaches — in a pair link from the successor table too — and a
            ;; program's init and data are trimmed to it, before the data count, which counts the data's appended runs
            ;; THE MESH LINK: the hooks' bodies and the globals image, before the walk reads the bodies ($lk_mesh_bodies)
-           (wasm/when (wasm/i32-load L :offset 964) (lk_mesh_bodies L))
+           (wasm/when (wasm/i32-load L :offset 1004) (lk_mesh_bodies L))
            (lk_live L stg drv (wasm/i32-load stg :offset 4040))
            (wasm/when (wasm/zero? (wasm/i32-load stg :offset 4040))
              (lk_init_trim L stg drv)
@@ -13692,7 +13692,7 @@
          (print_l4 stg (wasm/i32-load L :offset 32) (wasm/i32-load L :offset 60) (wasm/i32-load L :offset 92)
            (wasm/i32-load L :offset 420))
          ;; THE MESH LINK's receipt (item 10): `MESH <key>=<value> …`, what the launcher writes the sidecar from
-         (wasm/when (wasm/i32-load L :offset 964) (lk_mesh_receipt L sa ss st sal ksy))
+         (wasm/when (wasm/i32-load L :offset 1004) (lk_mesh_receipt L sa ss st sal ksy))
          ;; the minimal core (§5.10): `U <names>` when a program names a namespace the template does not carry — over the core,
          ;; that program is linked over the builder (vs-wasm-leg)
          (wasm/when (wasm/zero? (wasm/bit-or (wasm/i32-load L :offset 576) (wasm/i32-load stg :offset 4084)))
@@ -17265,7 +17265,7 @@
      ;; stubs become the globals image's publish / adopt over the relocated leaves; the three link globals' inits are
      ;; written in place (five-byte LEBs); the memory is imported (`env.memory`, the template's limits); the host exports
      ;; are exported; one `MESH …` receipt (the sidecar's keys, scripts/vs-wasm-leg mesh_link_outputs) and one
-     ;; `MESH-REPOINT <member> <1|0>` per hook go to stderr. The block M (L+964; 0: not a mesh link) holds: +0/+4/+8 the
+     ;; `MESH-REPOINT <member> <1|0>` per hook go to stderr. The block M (L+1004 — past print_x4's text at L+956…L+1001, its staging block L+700; 0: not a mesh link) holds: +0/+4/+8 the
      ;; three globals' indices · +12/+16 the publish / adopt funcidx · +20 the memory's minimum pages · +24 its maximum ·
      ;; +28 its flags · +32 tcb_base · +36 tcb_size · +40 the region counter's target · +44 the image's count · +48 the
      ;; hooks re-pointed · +52 the data end the TCB clears (the minimum's bytes: every active segment lies below it).
@@ -17306,7 +17306,7 @@
                       (wasm/= (wasm/i32-load kp :offset 8) 0x3a6c6162)))   ;; "bal:"
          (wasm/return 4))
        0)
-     ;; a mesh link's block M from the template's rows (L+964), or none (a template that predates the mesh module: the
+     ;; a mesh link's block M from the template's rows (L+1004), or none (a template that predates the mesh module: the
      ;; link is the plain program link, and `MESH-NONE` says so — the launcher then runs the thread transform)
      (wasm/defn- lk_mesh_begin {:return :none :raw-memory true} [L]
        (wasm/let [M 0 i 0 r 0 kp 0 kl 0 k 0 p 0]
@@ -17347,7 +17347,7 @@
            (wasm/i32-store8 p 10)
            (mesh_eprint L kp (wasm/- (wasm/+ p 1) kp))
            (wasm/return))
-         (wasm/i32-store L M :offset 964)))
+         (wasm/i32-store L M :offset 1004)))
      ;; the template's memory limits -> M+20 min · +24 max · +28 flags (section 5's one memory: count 1, flags, min, max)
      (wasm/defn- lk_mesh_limits {:return :none :raw-memory true} [L M]
        (wasm/let [a 0]
@@ -17359,7 +17359,7 @@
      ;; 2 imports (item 8): the template's, then the memory as `env.memory` with the template's limits
      (wasm/defn- lk_mesh_sec2 {:return :none :raw-memory true} [L]
        (wasm/let [M 0 n 0 q 0 rest 0 buf 0 e 0 sz 0]
-         (wasm/set! M (wasm/i32-load L :offset 964))
+         (wasm/set! M (wasm/i32-load L :offset 1004))
          (lk_mesh_limits L M)
          (wasm/when (wasm/zero? (lk_sec_s L 2)) (die 79))
          (wasm/set! n (lk_rdu L (lk_sec_s L 2)))
@@ -17384,7 +17384,7 @@
      ;; inits written in place in the template's global section (item 7), which section 6 copies
      (wasm/defn- lk_mesh_sec5 {:return :none :raw-memory true} [L]
        (wasm/let [M 0 n 0 sz 0 e 0 base 0 i 0 p 0 cnt 0 g 0 v 0]
-         (wasm/set! M (wasm/i32-load L :offset 964))
+         (wasm/set! M (wasm/i32-load L :offset 1004))
          (wasm/when (lk_fcount L 12) (die 79))   ;; a merged foreign module's memory: no mesh link
          (wasm/set! n (wasm/i32-load L :offset 420))
          (wasm/set! sz (wasm/+ 1573952 (wasm/shl n 2)))
@@ -17424,7 +17424,7 @@
      ;; 2 their count; 0 when this is no mesh link
      (wasm/defn- lk_mesh_exp {:raw-memory true} [L w]
        (wasm/let [i 0 r 0 kp 0 kl 0 t 0 fi 0]
-         (wasm/when (wasm/zero? (wasm/i32-load L :offset 964)) (wasm/return 0))
+         (wasm/when (wasm/zero? (wasm/i32-load L :offset 1004)) (wasm/return 0))
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i (wasm/i32-load L :offset 508)))
@@ -17462,7 +17462,7 @@
      ;; relocated leaves (global L+412 + k <-> TCB + IMAGE + 4k)
      (wasm/defn- lk_mesh_bodies {:return :none :raw-memory true} [L]
        (wasm/let [M 0 tb 0 nimp 0 nt 0 i 0 r 0 kp 0 kl 0 fi 0 mr 0 mf 0 np 0 b 0 q 0 k 0 ok 0 p 0 n 0 a 0]
-         (wasm/set! M (wasm/i32-load L :offset 964))
+         (wasm/set! M (wasm/i32-load L :offset 1004))
          (wasm/when (wasm/zero? (wasm/i32-load L :offset 884)) (wasm/i32-store L (lk_tbodies L) :offset 884))
          (wasm/set! tb (wasm/i32-load L :offset 884))
          (wasm/set! nimp (wasm/i32-load L :offset 36))
@@ -17563,7 +17563,7 @@
      ;; none), $ksy ks_sync's
      (wasm/defn- lk_mesh_receipt {:return :none :raw-memory true} [L sa ss st sal ksy]
        (wasm/let [M 0 p 0 a 0 c 0]
-         (wasm/set! M (wasm/i32-load L :offset 964))
+         (wasm/set! M (wasm/i32-load L :offset 1004))
          (wasm/set! p (lk_alloc L 1024))
          (wasm/set! a p)
          (wasm/set! p (mesh_kv p 14 1213416781 1650684960 1935762015 15717 0 (wasm/i32-load M :offset 32)))

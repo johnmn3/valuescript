@@ -98,7 +98,7 @@ globals and `_start` (2, 9), the memory section (4), and it resolves names to ro
   stubs, `const`); no upcall, so `.import-dag-upcalls` gains no line; the doc's block is rewritten (`--write-doc`).
 - **Items 5-8, 10 (boot.vs; its K1 records re-encoded by `ndefn.sh`):** the `mesh` word (stg+4176; `start` reads it,
   `core_main` zeroes it: a mesh link is over the builder). In `link`'s program flavor `$lk_mesh_begin` reads the rows
-  into a block at L+964 (none: `MESH-NONE`, the plain link). Each hook member's BODY becomes a call of its primitive
+  into a block at L+1004 (none: `MESH-NONE`, the plain link). Each hook member's BODY becomes a call of its primitive
   (`$lk_mesh_bodies`, before the walk; `MESH-REPOINT <member> 1`, 0 when the arities differ): a body forward, as
   transform.py's rewires are, not a call-site re-point, so an inlined copy is not reached (`scripts/check-mesh-hooks`
   stays the guard). The two link stubs' bodies become the globals image over the relocated leaves (global L+412 + k
