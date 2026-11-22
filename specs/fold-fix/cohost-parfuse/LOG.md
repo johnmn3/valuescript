@@ -1401,3 +1401,20 @@ session. Moving the thread transform into the link (a linked mesh module replaci
 replaces members) removes the per-program transform; the launcher's Python is its own work.
 Kept, not deleted (operator, Nov 22): the dead auto-par code (macros.vs transducify-auto-par and helpers, purity-infer /
 inferPurity) stays as reference until its behaviour is rebuilt globally.
+
+### Nov 22 — PLAN ITEM G: the build is the library compiling itself (operator direction, recorded verbatim)
+Operator, 2026-11-22: "Now that we've folded the linking in, we should probably fold the minting and everything else
+in, and parallelize everything. This waiting loop is for the birds. VS is a library of itself, and is selfhosted, so
+should compile like a library of itself."
+What it replaces — the serial chain this landing is walking, each step a separate tool, waited on in turn (measured
+today, this box): universe records mint 1,426 s (serial: the parallel planner, toolchain/pmint2.py plan_file, crashed
+with IndexError on the incremental re-mint — a defect, open) · core.vs-only re-mint 317 s · a :redef dev-image link
+~12 min (450-747 s) · the eve mint on that image (minutes; this landing's) · linkstream + byform-link + byform-land
+~20 min · a probe pair ~8-11 min a lane. Every step re-reads the same per-form records; each waits on the one before.
+G — one `vs` build verb that treats the language as a library of itself: per-form compile units (the records already
+are content-addressed per form), a dependency graph over them (records' built/ stamps), every independent unit
+compiled in parallel across the cores (the mesh the runtime now has by default), incremental by content (a form whose
+span and dependency stamps are unchanged is not recompiled), and the mint, the eve family, the link, the land's
+checks and the dev image as stages of that one graph — not separate tools waited on in turn.
+Placement: after wave 2's landing (G needs the landed mesh link and a fixed pmint2 planner); its first unit is the
+measurement (which stages share inputs, the critical path) and the pmint2 IndexError fix; it runs beside wave 3.
