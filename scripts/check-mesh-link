@@ -73,7 +73,9 @@ for spec in "${progs[@]}"; do
     for m in threads xform; do
       [ -s "$d/$stem.$m.wasm" ] || continue
       for n in 1 4; do
-        ( cd "$d" && "$EMBED" mesh "$stem.$m.wasm" --workers "$n" ${args[@]+-- "${args[@]}"} ) > "$d/out.$m.$n" 2> "$d/err.$m.$n"
+        # each run bounded (VS_MESH_CHECK_TIMEOUT s, default 300): a module that hangs reads FAIL rc=124, never a stalled
+        # check (MEASURED before: the first link's scope_threads_test module hung at --workers 1 past 6 min)
+        ( cd "$d" && timeout "${VS_MESH_CHECK_TIMEOUT:-300}" "$EMBED" mesh "$stem.$m.wasm" --workers "$n" ${args[@]+-- "${args[@]}"} ) > "$d/out.$m.$n" 2> "$d/err.$m.$n"
         r=$?
         sig="rc=$r sha=$(sha256sum < "$d/out.$m.$n" | cut -c1-16)"
         detail="$detail $m/w$n:$sig"
@@ -103,8 +105,15 @@ for spec in "${progs[@]}"; do
   fi
   # 6 NO PYTHON — a fresh copy: an uncached compile, a mesh-run cache miss
   mkdir -p "$d/fresh"; { cat "$src"; printf '\n;; check-mesh-link %s\n' "$(date +%s%N)"; } > "$d/fresh/$stem.vs"
+  # `vs run` preopens the working directory only: a file argument is linked into the fresh directory and passed by its
+  # name (MEASURED before: vanilla_main's absolute data path read FileNotFoundException, and the trap path's frame
+  # rebase was the row's one python3 call)
+  fargs=()
+  for a in ${args[@]+"${args[@]}"}; do
+    if [ -f "$a" ]; then ln -f "$a" "$d/fresh/$(basename "$a")" 2>/dev/null || cp "$a" "$d/fresh/"; fargs+=("$(basename "$a")"); else fargs+=("$a"); fi
+  done
   : > "$W/pw/log"
-  ( cd "$d/fresh" && PATH="$W/pw:$PATH" "$VSROOT/bin/vs" run "$stem.vs" ${args[@]+"${args[@]}"} ) > "$d/fresh/out" 2> "$d/fresh/err"
+  ( cd "$d/fresh" && PATH="$W/pw:$PATH" timeout "${VS_MESH_CHECK_TIMEOUT:-300}" "$VSROOT/bin/vs" run "$stem.vs" ${fargs[@]+"${fargs[@]}"} ) > "$d/fresh/out" 2> "$d/fresh/err"
   n="$(grep -c . "$W/pw/log")"; nt="$(grep -c 'wasm-threads/transform.py' "$W/pw/log")"
   if [ "$n" = 0 ] || { [ "$linked" = 0 ] && [ "$allow" = 1 ] && [ "$n" = "$nt" ]; }; then row "$stem" no-python ok "$n python3 call(s), $nt transform"
   else row "$stem" no-python FAIL "$n python3 call(s): $(cut -c1-120 "$W/pw/log" | tr '\n' ';')"; fi

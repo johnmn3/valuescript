@@ -13377,7 +13377,7 @@
            ;; then a merged foreign module's memory each (THE FOREIGN MODULES), memories 1 …
            ;; a mesh link writes none (the memory is its import) and places the TCB ($lk_mesh_sec5)
            (wasm/if (wasm/i32-load L :offset 1004)
-             (lk_mesh_sec5 L)
+             (lk_mesh_sec5 L drv)
              (wasm/do
                (o_sec L 5 (wasm/+ (wasm/+ 2 (wasm/+ (leb_len pages) (leb_len m))) (lk_fmems L 0)))
                (o_byte L (wasm/+ 1 (lk_fcount L 12)))
@@ -17268,7 +17268,8 @@
      ;; `MESH-REPOINT <member> <1|0>` per hook go to stderr. The block M (L+1004 — past print_x4's text at L+956…L+1001, its staging block L+700; 0: not a mesh link) holds: +0/+4/+8 the
      ;; three globals' indices · +12/+16 the publish / adopt funcidx · +20 the memory's minimum pages · +24 its maximum ·
      ;; +28 its flags · +32 tcb_base · +36 tcb_size · +40 the region counter's target · +44 the image's count · +48 the
-     ;; hooks re-pointed · +52 the data end the TCB clears (the minimum's bytes: every active segment lies below it).
+     ;; hooks re-pointed · +52 the data end the TCB clears (the minimum's bytes: every active segment lies below it) ·
+     ;; +56 the image's global indices (i32 each).
      ;; Not here (named in the doc): the boot snapshot (`vs_boot` / `vs_run` / `vs_restore`: the receipt says `snap_globals=-`,
      ;; the sidecar's "snap": null, and the host runs `_start`), and the ThreadUnsafe_ exclusion (no global carries a name).
      ;; stderr: the bytes [$p, $p+$n)
@@ -17382,11 +17383,13 @@
          (wasm/i32-store L 0 :offset 552)))
      ;; 5 memory (item 8): none — the memory is the import — and the TCB placed (item 3); then the three link globals'
      ;; inits written in place in the template's global section (item 7), which section 6 copies
-     (wasm/defn- lk_mesh_sec5 {:return :none :raw-memory true} [L]
+     (wasm/defn- lk_mesh_sec5 {:return :none :raw-memory true} [L drv]
        (wasm/let [M 0 n 0 sz 0 e 0 base 0 i 0 p 0 cnt 0 g 0 v 0]
          (wasm/set! M (wasm/i32-load L :offset 1004))
          (wasm/when (lk_fcount L 12) (die 79))   ;; a merged foreign module's memory: no mesh link
-         (wasm/set! n (wasm/i32-load L :offset 420))
+         ;; the image: every global the driver's relocations set ($lk_mesh_imgscan -> M+56 the indices, M+44 their count)
+         (lk_mesh_imgscan L drv)
+         (wasm/set! n (wasm/i32-load M :offset 44))
          (wasm/set! sz (wasm/+ 1573952 (wasm/shl n 2)))
          (wasm/set! e (wasm/shl (wasm/i32-load M :offset 20) 16))
          (wasm/when (wasm/<u e 65536) (wasm/set! e 65536))
@@ -17459,7 +17462,7 @@
          sp))
      ;; the bodies (items 6, 7), before the walk: each hook member's body a call of its primitive (`MESH-REPOINT <member>
      ;; 1`; 0 when the types differ and the member keeps its body), the publish / adopt stubs the globals image over the
-     ;; relocated leaves (global L+412 + k <-> TCB + IMAGE + 4k)
+     ;; image's globals ($lk_mesh_imgscan: image global k <-> TCB + IMAGE + 4k)
      (wasm/defn- lk_mesh_bodies {:return :none :raw-memory true} [L]
        (wasm/let [M 0 tb 0 nimp 0 nt 0 i 0 r 0 kp 0 kl 0 fi 0 mr 0 mf 0 np 0 b 0 q 0 k 0 ok 0 p 0 n 0 a 0]
          (wasm/set! M (wasm/i32-load L :offset 1004))
@@ -17475,43 +17478,34 @@
              (wasm/set! kl (wasm/i32-load16-u r :offset 4))
              (wasm/set! fi (wasm/i32-load r :offset 8))
              (wasm/when (wasm/bit-and (wasm/= (mesh_class kp kl) 1) (wasm/>= fi 0))
+               (wasm/set! np (wasm/i32-load8-u r :offset 14))
+               (wasm/set! ok -1)   ;; -1: nothing of that name in this link
+               ;; the program's own def of the name — a library compiled with it (vs.thread/…), an L+64 entry. MEASURED
+               ;; before (probe pair 2ad410c5, scope_threads_test): only the template's members were forwarded, and the
+               ;; program's vs.thread/mesh-* defs kept their serial bodies (no MESH-REPOINT line for them)
+               (wasm/set! mr (lk_mesh_ours L (wasm/+ kp 5) (wasm/- kl 5)))
+               (wasm/when mr
+                 (wasm/set! ok (wasm/= (lk_mesh_tparams L (wasm/i32-load mr)) np))
+                 (wasm/when ok (lk_mesh_fwd L M (wasm/+ mr 4) fi np)))
+               ;; the template's member of the name — the same arity (every hook and every primitive is (i32 …) -> i32;
+               ;; a type index is not compared: a pair link's joined types repeat the template's under other indices)
                (wasm/set! mr (st_member L (wasm/+ kp 5) (wasm/- kl 5)))
                (wasm/when mr
                  (wasm/set! mf (wasm/- (wasm/i32-load mr :offset 8) nimp))
                  (wasm/when (wasm/bit-and (wasm/>= mf 0) (wasm/<u mf nt))
-                   ;; the same arity (every hook and every primitive is (i32 …) -> i32; a type index is not compared:
-                   ;; a pair link's joined types repeat the template's under other indices)
-                   (wasm/set! ok (wasm/= (wasm/i32-load8-u mr :offset 14) (wasm/i32-load8-u r :offset 14)))
-                   (wasm/when ok
-                     (wasm/set! np (wasm/i32-load8-u r :offset 14))
-                     (wasm/set! b (lk_alloc L (wasm/+ 16 (wasm/shl np 1))))
-                     (wasm/i32-store8 b 0)   ;; no locals
-                     (wasm/set! q (wasm/+ b 1))
-                     (wasm/set! k 0)
-                     (wasm/block ad
-                       (wasm/loop al
-                         (wasm/br-if ad (wasm/>=u k np))
-                         (wasm/i32-store8 q 32)   ;; local.get k
-                         (wasm/i32-store8 q k :offset 1)
-                         (wasm/set! q (wasm/+ q 2))
-                         (wasm/set! k (wasm/+ k 1))
-                         (wasm/br al)))
-                     (wasm/i32-store8 q 16)   ;; call <primitive>
-                     (wasm/set! q (put_u (wasm/+ q 1) fi))
-                     (wasm/i32-store8 q 11)   ;; end
-                     (wasm/set! q (wasm/+ q 1))
-                     (wasm/i32-store (wasm/+ tb (wasm/shl mf 3)) b)
-                     (wasm/i32-store (wasm/+ tb (wasm/shl mf 3)) (wasm/- q b) :offset 4)
-                     (wasm/i32-store M (wasm/+ (wasm/i32-load M :offset 48) 1) :offset 48))
-                   (wasm/set! p (lk_alloc L (wasm/+ kl 32)))
-                   (wasm/set! a p)
-                   (wasm/set! p (mesh_kv p 13 1213416781 1346720301 1414416719 32 0 -1))
-                   (wasm/memory-copy p (wasm/+ kp 5) (wasm/- kl 5))
-                   (wasm/set! p (wasm/+ p (wasm/- kl 5)))
-                   (wasm/i32-store8 p 32)
-                   (wasm/i32-store8 p (wasm/+ 48 ok) :offset 1)
-                   (wasm/i32-store8 p 10 :offset 2)
-                   (mesh_eprint L a (wasm/- (wasm/+ p 3) a)))))
+                   (wasm/set! k (wasm/= (wasm/i32-load8-u mr :offset 14) np))
+                   (wasm/when k (lk_mesh_fwd L M (wasm/+ tb (wasm/shl mf 3)) fi np))
+                   (wasm/set! ok (wasm/if (wasm/= ok 1) 1 k))))
+               (wasm/when (wasm/>= ok 0)
+                 (wasm/set! p (lk_alloc L (wasm/+ kl 32)))
+                 (wasm/set! a p)
+                 (wasm/set! p (mesh_kv p 13 1213416781 1346720301 1414416719 32 0 -1))
+                 (wasm/memory-copy p (wasm/+ kp 5) (wasm/- kl 5))
+                 (wasm/set! p (wasm/+ p (wasm/- kl 5)))
+                 (wasm/i32-store8 p 32)
+                 (wasm/i32-store8 p (wasm/+ 48 ok) :offset 1)
+                 (wasm/i32-store8 p 10 :offset 2)
+                 (mesh_eprint L a (wasm/- (wasm/+ p 3) a))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          ;; the globals image: publish stores leaf k's global, adopt loads it back
@@ -17526,8 +17520,8 @@
              (wasm/br-if pd (wasm/>=u k n))
              (wasm/i32-store8 q 65)   ;; i32.const <address>
              (wasm/set! q (put_s (wasm/+ q 1) (wasm/+ a (wasm/shl k 2))))
-             (wasm/i32-store8 q 35)   ;; global.get <leaf k>
-             (wasm/set! q (put_u (wasm/+ q 1) (wasm/+ (wasm/i32-load L :offset 412) k)))
+             (wasm/i32-store8 q 35)   ;; global.get <image k>
+             (wasm/set! q (put_u (wasm/+ q 1) (wasm/i32-load (wasm/+ (wasm/i32-load M :offset 56) (wasm/shl k 2)))))
              (wasm/i32-store8 q 54)   ;; i32.store align=2 offset=0
              (wasm/i32-store16 q 2 :offset 1)
              (wasm/set! q (wasm/+ q 3))
@@ -17549,8 +17543,8 @@
              (wasm/set! q (put_s (wasm/+ q 1) (wasm/+ a (wasm/shl k 2))))
              (wasm/i32-store8 q 40)   ;; i32.load align=2 offset=0
              (wasm/i32-store16 q 2 :offset 1)
-             (wasm/i32-store8 q 36 :offset 3)   ;; global.set <leaf k>
-             (wasm/set! q (put_u (wasm/+ q 4) (wasm/+ (wasm/i32-load L :offset 412) k)))
+             (wasm/i32-store8 q 36 :offset 3)   ;; global.set <image k>
+             (wasm/set! q (put_u (wasm/+ q 4) (wasm/i32-load (wasm/+ (wasm/i32-load M :offset 56) (wasm/shl k 2)))))
              (wasm/set! k (wasm/+ k 1))
              (wasm/br al2)))
          (wasm/i32-store8 q 11)
@@ -17604,4 +17598,92 @@
          (wasm/set! p (mesh_kv p 7 1869572128 4027243 0 0 0 (wasm/i32-load M :offset 48)))
          (wasm/i32-store8 p 10)
          (mesh_eprint L a (wasm/- (wasm/+ p 1) a))))
+     ;; the globals image (item 7): every global `_start` sets by a leaf relocation — the driver's own and the template
+     ;; init's it inlines, each `… call <leaf.intern> · global.set <g>` (the driver's relocation shape, $lk_init_inline's
+     ;; test) — transform.py's image (the globals only `_start` sets). MEASURED before (probe pair 2ad410c5, hello): the
+     ;; image over the program's own relocated leaves (L+420) held 5 globals where `_start` sets 898, the template's
+     ;; leaves its inlined init relocates among them; a worker adopting 5 hung scope_threads_test at --workers 1.
+     ;; -> M+56 the indices (each once, in the body's order), M+44 their count
+     (wasm/defn- lk_mesh_imgscan {:return :none :raw-memory true} [L drv]
+       (wasm/let [M 0 e 0 p 0 q 0 tbl 0 ng 0 bm 0 arr 0 n 0 g 0 x 0 j 0]
+         (wasm/set! M (wasm/i32-load L :offset 1004))
+         (wasm/set! tbl (st_slot L 5))   ;; slot leaf.intern
+         (wasm/set! j (wasm/- (wasm/- drv (wasm/i32-load L :offset 36)) (wasm/i32-load L :offset 40)))
+         (wasm/when (wasm/< j 0) (die 79))   ;; the driver is this link's own function
+         (wasm/set! e (wasm/+ (wasm/i32-load L :offset 64) (wasm/* j 20)))
+         (wasm/set! p (wasm/i32-load e :offset 4))
+         (wasm/set! e (wasm/+ p (wasm/i32-load e :offset 8)))
+         (wasm/set! ng (wasm/+ (wasm/+ (wasm/i32-load L :offset 412) (wasm/i32-load L :offset 420)) 64))
+         (wasm/set! bm (lk_alloc L ng))
+         (wasm/memory-fill bm 0 ng)   ;; the builder initialises the map it reads
+         (wasm/set! arr (lk_alloc L (wasm/shl ng 2)))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u p e))
+             (wasm/when (wasm/= (wasm/i32-load8-u p) 16)   ;; call
+               (wasm/set! x (lk_rdu L (wasm/+ p 1)))
+               (wasm/set! q (wasm/i32-load L :offset 88))
+               (wasm/when (wasm/bit-and (wasm/= x tbl) (wasm/= (wasm/i32-load8-u q) 36))   ;; … · global.set
+                 (wasm/set! g (lk_rdu L (wasm/+ q 1)))
+                 (wasm/when (wasm/bit-and (wasm/<u g ng) (wasm/zero? (wasm/i32-load8-u (wasm/+ bm g))))
+                   (wasm/i32-store8 (wasm/+ bm g) 1)
+                   (wasm/i32-store (wasm/+ arr (wasm/shl n 2)) g)
+                   (wasm/set! n (wasm/+ n 1)))))
+             (wasm/set! p (wasm/+ p 1))
+             (wasm/br l)))
+         (wasm/i32-store M arr :offset 56)
+         (wasm/i32-store M n :offset 44)))
+     ;; a forwarding body at the slot [$pp] (pointer, then length at +4): `local.get 0 … local.get np-1 · call $fi · end`;
+     ;; M+48 counts it
+     (wasm/defn- lk_mesh_fwd {:return :none :raw-memory true} [L M pp fi np]
+       (wasm/let [b 0 q 0 k 0]
+         (wasm/set! b (lk_alloc L (wasm/+ 16 (wasm/shl np 1))))
+         (wasm/i32-store8 b 0)   ;; no locals
+         (wasm/set! q (wasm/+ b 1))
+         (wasm/block ad
+           (wasm/loop al
+             (wasm/br-if ad (wasm/>=u k np))
+             (wasm/i32-store8 q 32)   ;; local.get k
+             (wasm/i32-store8 q k :offset 1)
+             (wasm/set! q (wasm/+ q 2))
+             (wasm/set! k (wasm/+ k 1))
+             (wasm/br al)))
+         (wasm/i32-store8 q 16)   ;; call <primitive>
+         (wasm/set! q (put_u (wasm/+ q 1) fi))
+         (wasm/i32-store8 q 11)   ;; end
+         (wasm/set! q (wasm/+ q 1))
+         (wasm/i32-store pp b)
+         (wasm/i32-store pp (wasm/- q b) :offset 4)
+         (wasm/i32-store M (wasm/+ (wasm/i32-load M :offset 48) 1) :offset 48)))
+     ;; this link's own def named [$kp, $kp+$kl): its L+64 entry (20 B: type · body · length · name · its length), or 0
+     (wasm/defn- lk_mesh_ours {:raw-memory true} [L kp kl]
+       (wasm/let [i 0 a 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i (wasm/i32-load L :offset 60)))
+             (wasm/set! a (wasm/+ (wasm/i32-load L :offset 64) (wasm/* i 20)))
+             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a :offset 16) kl) (memeq (wasm/i32-load a :offset 12) kp kl))
+               (wasm/return a))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         0))
+     ;; the parameter count of the output's type $ti: a joined type's entry (L+56, past the template's L+44), else the
+     ;; template's type section read to entry $ti (`60 · params · results`, one byte a value type)
+     (wasm/defn- lk_mesh_tparams {:raw-memory true} [L ti]
+       (wasm/let [p 0 j 0 n 0]
+         (wasm/when (wasm/>=u ti (wasm/i32-load L :offset 44))
+           (wasm/set! p (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 56) (wasm/shl (wasm/- ti (wasm/i32-load L :offset 44)) 3))))
+           (wasm/return (lk_rdu L (wasm/+ p 1))))
+         (wasm/drop (lk_rdu L (lk_sec_s L 1)))
+         (wasm/set! p (wasm/i32-load L :offset 88))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u j ti))
+             (wasm/set! n (lk_rdu L (wasm/+ p 1)))
+             (wasm/set! p (wasm/+ (wasm/i32-load L :offset 88) n))
+             (wasm/set! n (lk_rdu L p))
+             (wasm/set! p (wasm/+ (wasm/i32-load L :offset 88) n))
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br l)))
+         (lk_rdu L (wasm/+ p 1))))
      ))

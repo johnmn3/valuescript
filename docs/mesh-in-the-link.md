@@ -98,11 +98,13 @@ globals and `_start` (2, 9), the memory section (4), and it resolves names to ro
   stubs, `const`); no upcall, so `.import-dag-upcalls` gains no line; the doc's block is rewritten (`--write-doc`).
 - **Items 5-8, 10 (boot.vs; its K1 records re-encoded by `ndefn.sh`):** the `mesh` word (stg+4176; `start` reads it,
   `core_main` zeroes it: a mesh link is over the builder). In `link`'s program flavor `$lk_mesh_begin` reads the rows
-  into a block at L+1004 (none: `MESH-NONE`, the plain link). Each hook member's BODY becomes a call of its primitive
-  (`$lk_mesh_bodies`, before the walk; `MESH-REPOINT <member> 1`, 0 when the arities differ): a body forward, as
-  transform.py's rewires are, not a call-site re-point, so an inlined copy is not reached (`scripts/check-mesh-hooks`
-  stays the guard). The two link stubs' bodies become the globals image over the relocated leaves (global L+412 + k
-  <-> TCB + IMAGE + 4k); `$lk_mesh_roots` roots every mesh row's function; section 2 gains `env.memory` with the
+  into a block at L+1004 (none: `MESH-NONE`, the plain link). Each hook's BODY — the program's own def of the name
+  (an L+64 entry: a library compiled with it, `vs.thread/…`) and the template's member — becomes a call of its
+  primitive (`$lk_mesh_bodies`, before the walk; `MESH-REPOINT <member> 1`, 0 when the arities differ): a body forward,
+  as transform.py's rewires are, not a call-site re-point, so an inlined copy is not reached (`scripts/check-mesh-hooks`
+  stays the guard). The two link stubs' bodies become the globals image over every global `_start` sets by a leaf
+  relocation (`$lk_mesh_imgscan`: `call <leaf.intern> · global.set g`, the driver's and the inlined template init's —
+  transform.py's image; image global k <-> TCB + IMAGE + 4k); `$lk_mesh_roots` roots every mesh row's function; section 2 gains `env.memory` with the
   template's limits and section 5 is not written; the three globals' inits are written in place (`$lk_mesh_sec5`:
   tcb_base = max(min pages x 64 KiB, 64 KiB) + 16 KiB, 16-aligned; every active segment lies under the memory's
   minimum, so this clears the data end the transform measures, a little higher; the receipt's `max_data_end` is that
