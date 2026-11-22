@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/prog-h-c9-arith
+source src/vs/core.vs
+span sha256:67cb3c79b862b5afa40d35030e37008b089f28917895944555ddb23ca8e37cd1 336
+order 35
+module fn fn.wasm sha256:ae8ba0a15541395d527dfb0a526b7eab6d3f4df7866cc1d3c7c788ecbf6cbd47 2532 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/rt-num?"
+leaf fn 2 "vs.core/rt-float?"
+leaf fn 3 "vs.core/rt-xnum?"
+leaf fn 4 "vs.core/rt-num"
+leaf fn 5 "less-than"
+leaf fn 6 "vs.core/prog-h-fold-deopt!"
+inline vs.core/prog-h-c9-small?
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

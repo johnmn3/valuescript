@@ -5,8 +5,35 @@ vs-pos 1 relative
 359 2 2 3 7 29
 361 2 3 13 3 21
 418 2 3 9 5 63 or
-507 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
-1652 2 -75 5 -75 28
+420 2 -157 34 -157 51
+448 2 -76 5 -76 30
+473 2 -54 5 -54 24
+498 2 -76 5 -76 30
+500 2 -157 34 -157 51
+507 2 -40 5 -40 26
+572 2 -55 5 -55 27
+642 2 -40 5 -40 26
+645 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+675 2 -77 5 -77 31
+680 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+854 2 -83 5 -83 27
+862 2 -55 5 -55 27
+877 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+887 2 -39 5 -39 27
+897 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+1000 2 -75 5 -75 28
+1015 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+1031 2 -74 5 -74 32
+1036 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+1055 2 -48 5 -48 25
+1064 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+1078 2 -71 5 -71 28
+1086 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+1136 2 -57 5 -57 30
+1144 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+1303 2 -49 5 -49 27
+1314 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+1652 2 -11 75 -11 108
 1734 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
 2120 2 4 13 5 62 and
 2206 2 4 58 4 84
@@ -15,7 +42,8 @@ vs-pos 1 relative
 2356 2 5 23 5 60
 2365 2 5 18 5 61
 2446 2 4 13 5 62 and
-2454 2 3 9 5 63 or
+2454 2 -157 34 -157 51
+2455 2 3 9 5 63 or
 2535 2 -7 78 -7 93
 2537 2 4 13 5 62 and
 2541 2 -7 78 -7 93

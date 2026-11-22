@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-defmacro-arities
 source src/vs/analyzer.vs
 span sha256:0e887c765bf9a97480b54d385477deec2fb9cb72bc947156d88867cbb5acfbce 524
-order 1102
+order 1116
 module fn fn.wasm sha256:a73bcb21103eb114d0589353e0faf1a31633c774ca299ef4dbb6aae999eab5a8 1616 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
@@ -14,4 +14,4 @@ leaf fn 6 "vs.analyzer/reader-accum-push"
 leaf fn 7 "vs.analyzer/make-list"
 inline vs.analyzer/mx-args2
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

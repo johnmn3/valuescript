@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/f6-c9-chain
+source src/vs/analyzer.vs
+span sha256:9469ca2f386a7abfda16643561b0d0abdd3afbb559df5f12c7c6c5c17573f912 1383
+order 589
+module fn fn.wasm sha256:aa3fd330c04ae66b7cf5f3552dad8b5fc9fff0894d90294a963616a1648af9c3 3487 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/f1-step-kind"
+leaf fn 3 "vs.analyzer/make-vector"
+leaf fn 4 "form-count"
+leaf fn 5 "clojure.core"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "values-equal"
+leaf fn 11 "comp"
+leaf fn 12 "vs.analyzer/accumulator-3"
+leaf fn 13 "fn"
+leaf fn 14 "vs.analyzer/f1-core-head?"
+leaf fn 15 "fn*"
+leaf fn 16 "vs.analyzer/f1-purity"
+leaf fn 17 "pure"
+leaf fn 18 "vs.analyzer/f1-arg-purity"
+leaf fn 19 "vs.macros/f6-reduced-scan"
+inline vs.analyzer/f1-step-pure?
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

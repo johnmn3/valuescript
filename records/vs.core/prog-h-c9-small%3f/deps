@@ -1,0 +1,8 @@
+-
+<
+bit-shift-left
+vs.core/rt-float?
+vs.core/rt-num
+vs.core/rt-num?
+vs.core/rt-xnum?
+vs.macros/defn-core

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-variant-lower-chain
 source src/vs/analyzer.vs
 span sha256:3a9c47bf61e0fc2b13ab2dfd1e62a16307e4fd5bc65d3d26b37eaf6fa91d04b6 2454
-order 684
+order 698
 module fn fn.wasm sha256:19e5eceebf4c2be301be14b2df9ff237503884db287d857b3093d33369d2345e 2211 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.analyzer/wit-cases"
@@ -39,4 +39,4 @@ leaf fn 31 "="
 leaf fn 32 ":"
 inline vs.analyzer/vs-kw
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

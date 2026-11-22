@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-has-recur?
 source src/vs/analyzer.vs
 span sha256:6b715521c556ec6b6b040ee6bb02e3d2050eff0e9269044c18fe17b5c0fe05b4 773
-order 1050
+order 1064
 module fn fn.wasm sha256:c6f39ab15b30160066596a2c818a984769961fabd115b6094ec18def6ce14c3c 2490 kind=1
 leaf fn 0 "recur"
 leaf fn 1 "values-equal"
@@ -14,4 +14,4 @@ leaf fn 6 "fn"
 leaf fn 7 "fn*"
 leaf fn 8 "vs.analyzer/cljs-has-recur?"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4,3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

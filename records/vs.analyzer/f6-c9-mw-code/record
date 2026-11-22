@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/f6-c9-mw-code
+source src/vs/analyzer.vs
+span sha256:d81a7ac0cb6eca6eda0b49f80905250593faf465cfc2553003462ac0fdbe413e 127
+order 587
+module fn fn.wasm sha256:17e62d4e9db374df623b6f185493e55b321f8564fe7c628cfdac33a0aeb086a9 840 kind=1
+leaf fn 0 "vs.analyzer/f6-c9-sym-code"
+leaf fn 1 "values-equal"
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

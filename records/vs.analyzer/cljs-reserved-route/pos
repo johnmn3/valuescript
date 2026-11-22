@@ -7,8 +7,6 @@ vs-pos 1 relative
 825 2 -2 7 0 35 cond
 909 2 2 3 7 10
 911 2 3 13 3 33 vs.analyzer/cljs-slash-at
-981 2 -7 88 -7 105
-1218 2 3 13 3 33 vs.analyzer/cljs-slash-at
 1220 2 3 5 6 15
 1222 2 4 16 4 23
 1282 2 4 11 4 90 and
