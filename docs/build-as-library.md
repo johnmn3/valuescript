@@ -135,3 +135,16 @@ except the 7 orphan closures deleted after the mint (14 files). Logs: `/home/use
   cids and orders count everything the session compiled before the form, not only the form's requires. The same
   family as the known prefix-sensitive cid of `vs.analyzer/mx-fn-value`.
 
+
+## 5. The determinism fix (2026-11-23, in progress)
+
+- **records.py (toolchain, done):** `order` is the unit's rank among its own form's units (a body framed outside its
+  request ranks after them, by name), and a closure framed again with the same bytes is written once. Re-writing the
+  §4 sessions with it: 794 → 776 files differ, cross-copies 60 → 8 differ (`/home/user/w/gE/verify1.log`). What
+  remains is the compiler's: gensym numbers and the closure cids that hash them.
+- **The compiler (analyzer.vs + core.vs, written, NOT PROVEN):** auto-gensyms, loop/let-unwind temps and the runtime
+  `gensym` numbered from 0 in each top-level form after a tag of the form's text (`mx-gensym-form!`, called from
+  `ses-top-forms`). Harvested by the builder into a records copy (E 0, 23 records). Not yet shown on an image: the
+  probe image's link stopped at its 2x price (1,048 s; load 15-23 beside it, the link held 0.45 cores, its template
+  step 625 s against CP17's 43 s), and the fast loop cannot carry it — the running image kept `x__0__auto__` after
+  `mx-next-n`, `sq-gensym` and `ses-top-forms` were redefined in the session (`/home/user/w/gS/smoke.log`).

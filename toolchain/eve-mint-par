@@ -113,7 +113,7 @@ def serial_weights(wdir, n):
     for l in open(os.path.join(wdir, 'rows'), encoding='latin1'):
         if l.startswith('T '):
             f = l.split()
-            if int(f[1]) in fof:
+            if int(f[1]) in fof and fof[int(f[1])] < n:   # a prefix list reads the whole list's rows
                 w[fof[int(f[1])]] += int(f[3]) + int(f[5])
     return w
 
@@ -138,11 +138,13 @@ def main():
     if len(a) < 3:
         print(__doc__); return 2
     lst, out, work = (os.path.abspath(x) for x in a[:3])
-    opts = {'--groups': '4', '--jobs': '4', '--weights': None, '--root': TOOLTREE, '--minter': None}
-    plan_only = False; i = 3
+    opts = {'--groups': '4', '--jobs': '4', '--weights': None, '--root': TOOLTREE, '--minter': None, '--prefix': None}
+    plan_only = False; write_only = False; i = 3
     while i < len(a):
         if a[i] == '--plan-only':
             plan_only = True; i += 1
+        elif a[i] == '--write-only':
+            write_only = True; i += 1
         elif a[i] in opts:
             opts[a[i]] = a[i + 1]; i += 2
         else:
@@ -168,12 +170,12 @@ def main():
     if plan_only:
         return 0
     img = os.environ.get('VS_CLI_SESSION_IMAGE')
-    if not img or not os.path.isfile(img):
+    if not write_only and (not img or not os.path.isfile(img)):
         raise SystemExit('eve-mint-par: set VS_CLI_SESSION_IMAGE to the macro image (as eve-mint)')
     minter = opts['--minter'] or sha_file(os.path.join(root, 'src', 'vs', 'kernel', 'wasm', 'valuescript.wasm'))
     embed = os.path.join(TOOLTREE, 'term', 'hosts', 'c', 'vs-embed')
-    cw = os.path.expanduser(f'~/.cache/vs-hosts/vs-embed/{sha_file(img)[:16]}.cwasm')
-    cwa = ['--cwasm', cw] if os.path.isfile(cw) else []
+    cw = os.path.expanduser(f'~/.cache/vs-hosts/vs-embed/{sha_file(img)[:16]}.cwasm') if not write_only else ''
+    cwa = ['--cwasm', cw] if cw and os.path.isfile(cw) else []
     os.makedirs(work, exist_ok=True)
     json.dump(dict(groups=groups, list=L), open(os.path.join(work, 'plan.json'), 'w'))
 
@@ -182,6 +184,12 @@ def main():
         gd = os.path.join(work, f'g{g}'); ses = os.path.join(gd, 'r0')
         shutil.rmtree(gd, ignore_errors=True); os.makedirs(ses)
         reqs = bytearray(); mp = []; rid = 0
+        # --prefix: THE FAST LOOP's redefinitions, sent first as `eval`s, then one `emit` so the session loads them into
+        # the running image before eve's first form (unmapped: their records are not this mint's)
+        if opts['--prefix']:
+            for f in R.split_forms(open(opts['--prefix'], 'rb').read()):
+                rid += 1; reqs += b'eval %d %d\n' % (rid, len(f)) + f
+            rid += 1; reqs += b'emit %d 0\n' % rid
         for j in load:
             src = L[j]
             for fi, f in enumerate(R.split_forms(open(os.path.join(root, src), 'rb').read())):
@@ -219,8 +227,19 @@ def main():
 
     t_all = time.time()
     order = sorted(range(len(groups)), key=lambda g: -sum(w[j] for j in groups[g][1]))
-    with ThreadPoolExecutor(max_workers=jobs) as ex:
-        res = sorted(ex.map(session, order), key=lambda r: r['g'])
+    if write_only:   # the sessions of a previous run of this plan in <work>: write them again (a records.py change)
+        def again(g):
+            gd = os.path.join(work, f'g{g}'); ses = os.path.join(gd, 'r0'); mp = []; rid = 0
+            if opts['--prefix']:
+                rid += len(R.split_forms(open(opts['--prefix'], 'rb').read())) + 1
+            for j in groups[g][1]:
+                for fi, _f in enumerate(R.split_forms(open(os.path.join(root, L[j]), 'rb').read())):
+                    rid += 1; mp.append(f'{rid}={L[j]}:e{j + 1:03d}_f{fi:04d}_{os.path.basename(L[j])}')
+            return dict(g=g, rc=0, wall=0.0, e=0, dumped=True, gd=gd, ses=ses, mp=mp)
+        res = [again(g) for g in range(len(groups))]
+    else:
+        with ThreadPoolExecutor(max_workers=jobs) as ex:
+            res = sorted(ex.map(session, order), key=lambda r: r['g'])
     t_ses = time.time() - t_all
     if any(r['e'] or r['rc'] or not r['dumped'] for r in res):
         print('EVE-PAR: REFUSED (E rows, a failed session or an unanswered dump)', flush=True); return 1
