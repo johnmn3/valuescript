@@ -27,89 +27,89 @@
 ;; Portable Clojure (jolt + JVM Clojure).
 ;;   bench/run.sh coll-shapes 4000
 (ns coll-shapes
-  (:require [clojure.set :as set]))
+    (:require [clojure.set :as set]))
 
 (defmacro ^:private string-case
-  "A case over k string constants \"s0\" .. \"s<k-1>\" answering the index."
-  [x k]
-  `(case ~x
-     ~@(mapcat (fn [i] [(str "s" i) i]) (range k))
-     -1))
+          "A case over k string constants \"s0\" .. \"s<k-1>\" answering the index."
+          [x k]
+          `(case ~x
+                 ~@(mapcat (fn [i] [(str "s" i) i]) (range k))
+                 -1))
 
 (defn- case-dispatch [x] (string-case x 64))
 
 (defn- build [n]
-  {:v    (vec (range n))
-   :q    (into clojure.lang.PersistentQueue/EMPTY (range n))
-   :big  (set (range n))
-   :l    (apply list (range n))
-   :lv   (vec (range (inc n)))
-   :m    (zipmap (range n) (range n))
-   :sm   (into (sorted-map) (map (fn [i] [i i]) (range n)))
-   :ss   (into (sorted-set) (range n))
-   :ss2  (into (sorted-set) (range (inc n)))
-   :s    (apply str (repeat n "x"))
-   :keys (mapv (fn [i] (str "s" (mod i 64))) (range 64))})
+       {:v    (vec (range n))
+        :q    (into clojure.lang.PersistentQueue/EMPTY (range n))
+        :big  (set (range n))
+        :l    (apply list (range n))
+        :lv   (vec (range (inc n)))
+        :m    (zipmap (range n) (range n))
+        :sm   (into (sorted-map) (map (fn [i] [i i]) (range n)))
+        :ss   (into (sorted-set) (range n))
+        :ss2  (into (sorted-set) (range (inc n)))
+        :s    (apply str (repeat n "x"))
+        :keys (mapv (fn [i] (str "s" (mod i 64))) (range 64))})
 
 ;; accumulators: one small step onto a growing vector, n times
 (defn- accumulate [n]
-  (let [a (volatile! [])]
-    (dotimes [i n] (vswap! a into (list i)))
-    (+ (count @a)
-       (count (reduce (fn [v i] (into v [i])) [] (range n))))))
+       (let [a (volatile! [])]
+            (dotimes [i n] (vswap! a into (list i)))
+            (+ (count @a)
+               (count (reduce (fn [v i] (into v [i])) [] (range n))))))
 
 ;; the first/disj worklist: drains a set by repeatedly taking its first element
 (defn- drain [s]
-  (loop [s s c 0]
-    (if-let [x (first s)] (recur (disj s x) (inc c)) c)))
+       (loop [s s c 0]
+             (if-let [x (first s)] (recur (disj s x) (inc c)) c)))
 
 (defn- shape-reads [{:keys [v q big l lv m sm ss ss2 s keys]} iters]
-  (let [half (quot (count v) 2)
-        acc (volatile! 0)
-        add! (fn [x] (vswap! acc + x))]
-    (dotimes [i iters]
-      (add! (count (pop q)))
-      (add! (if (zero? (hash q)) 0 1))
-      (add! (count (set/difference #{1 2 -1} big)))
-      (add! (count l))
-      (add! (count (range half)))
-      (add! (count (rseq v)))
-      (add! (count (seq s)))
-      (add! (if (= v lv) 0 1))
-      (add! (key (first m)))
-      (add! (key (first (seq sm))))
-      (add! (key (first (rseq sm))))
-      (add! (count (take 3 sm)))
-      (add! (if (zero? (hash sm)) 0 1))
-      (add! (if (= ss ss2) 0 1))
-      (add! (first (nthrest v half)))
-      (add! (first (nthnext (range (count v)) half)))
-      (add! (count (drop half s)))
-      (add! (case-dispatch (nth keys (mod i 64)))))
-    @acc))
+       (let [half (quot (count v) 2)
+             acc (volatile! 0)
+             add! (fn [x] (vswap! acc + x))]
+            (dotimes [i iters]
+                     (add! (count (pop q)))
+                     (add! (if (zero? (hash q)) 0 1))
+                     (add! (count (set/difference #{1 2 -1} big)))
+                     (add! (count l))
+                     (add! (count (range half)))
+                     (add! (count (rseq v)))
+                     (add! (count (seq s)))
+                     (add! (if (= v lv) 0 1))
+                     (add! (key (first m)))
+                     (add! (key (first (seq sm))))
+                     (add! (key (first (rseq sm))))
+                     (add! (count (take 3 sm)))
+                     (add! (if (zero? (hash sm)) 0 1))
+                     (add! (if (= ss ss2) 0 1))
+                     (add! (first (nthrest v half)))
+                     (add! (first (nthnext (range (count v)) half)))
+                     (add! (count (drop half s)))
+                     (add! (case-dispatch (nth keys (mod i 64)))))
+            @acc))
 
 (defn run [state n iters]
-  (+ (shape-reads state iters)
-     (accumulate n)
-     (drain (:big state))))
+      (+ (shape-reads state iters)
+         (accumulate n)
+         (drain (:big state))))
 
 (defn -main [& args]
-  (let [n (if (seq args) (Integer/parseInt (first args)) 4000)
-        state (build n)
-        iters 150]
-    (dotimes [_ 2] (run state (quot n 4) (quot iters 4)))   ; warmup
-    (let [runs 3
-          times (mapv (fn [_]
-                        (let [t0 (System/nanoTime)
-                              r (run state n iters)
-                              ms (/ (- (System/nanoTime) t0) 1000000.0)]
-                          [ms r]))
-                      (range runs))
-          mss (mapv first times)
-          mean (/ (reduce + mss) runs)]
-      (println "coll-shapes n" n "result" (second (first times)))
-      (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
-      (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
+      (let [n (if (seq args) (Integer/parseInt (first args)) 4000)
+            state (build n)
+            iters 150]
+           (dotimes [_ 2] (run state (quot n 4) (quot iters 4)))   ; warmup
+           (let [runs 3
+                 times (mapv (fn [_]
+                                 (let [t0 (System/nanoTime)
+                                       r (run state n iters)
+                                       ms (/ (- (System/nanoTime) t0) 1000000.0)]
+                                      [ms r]))
+                             (range runs))
+                 mss (mapv first times)
+                 mean (/ (reduce + mss) runs)]
+                (println "coll-shapes n" n "result" (second (first times)))
+                (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
+                (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

@@ -16,44 +16,44 @@
 ;; Portable Clojure (jolt + JVM Clojure).
 ;;   bench/run.sh compile-forms 200
 (ns ^{:vs/repl true} compile-forms
-  (:require [clojure.string :as str]
-            [clojure.test]))
+    (:require [clojure.string :as str]
+              [clojure.test]))
 
 ;; n ordinary defns, each with a let, a branch and some arithmetic
 (defn- small-forms [n]
-  (str/join "\n"
-            (map (fn [i]
-                   (str "(defn cf-" i " [x] (let [y (+ x " i ")] "
-                        "(if (pos? y) (* y 2) (- y))))"))
-                 (range n))))
+       (str/join "\n"
+                 (map (fn [i]
+                          (str "(defn cf-" i " [x] (let [y (+ x " i ")] "
+                               "(if (pos? y) (* y 2) (- y))))"))
+                      (range n))))
 
 ;; n `is` inside one deftest
 (defn- one-deftest [n]
-  (str "(clojure.test/deftest cf-big "
-       (str/join " " (map (fn [i] (str "(clojure.test/is (= " i " (+ " i " 0)))")) (range n)))
-       ")"))
+       (str "(clojure.test/deftest cf-big "
+            (str/join " " (map (fn [i] (str "(clojure.test/is (= " i " (+ " i " 0)))")) (range n)))
+            ")"))
 
 (defn run [[a b]]
-  (load-string a)
-  (load-string b)
-  (count a))
+      (load-string a)
+      (load-string b)
+      (count a))
 
 (defn -main [& args]
-  (let [n (if (seq args) (Integer/parseInt (first args)) 200)
-        state [(small-forms n) (one-deftest n)]]
-    (dotimes [_ 2] (run state))                          ; warmup
-    (let [runs 3
-          times (mapv (fn [_]
-                        (let [t0 (System/nanoTime)
-                              r (run state)
-                              ms (/ (- (System/nanoTime) t0) 1000000.0)]
-                          [ms r]))
-                      (range runs))
-          mss (mapv first times)
-          mean (/ (reduce + mss) runs)]
-      (println "compile-forms n" n "result" (second (first times)))
-      (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
-      (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
+      (let [n (if (seq args) (Integer/parseInt (first args)) 200)
+            state [(small-forms n) (one-deftest n)]]
+           (dotimes [_ 2] (run state))                          ; warmup
+           (let [runs 3
+                 times (mapv (fn [_]
+                                 (let [t0 (System/nanoTime)
+                                       r (run state)
+                                       ms (/ (- (System/nanoTime) t0) 1000000.0)]
+                                      [ms r]))
+                             (range runs))
+                 mss (mapv first times)
+                 mean (/ (reduce + mss) runs)]
+                (println "compile-forms n" n "result" (second (first times)))
+                (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
+                (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

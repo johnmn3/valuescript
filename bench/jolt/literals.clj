@@ -30,19 +30,19 @@
 
 ;; a 12-key options map, the shape a formatter carries defaults in
 (defn default-opts []
-  {:dialect :ansi :quoted false :inline false :checking :none
-   :numbered false :quoted-snake false :pretty false :values nil
-   :registry nil :params nil :cache nil :aliases nil})
+      {:dialect :ansi :quoted false :inline false :checking :none
+       :numbered false :quoted-snake false :pretty false :values nil
+       :registry nil :params nil :cache nil :aliases nil})
 
 ;; a small set literal used as a membership test — the honeysql shape, and the
 ;; one that showed up in the profile
 (defn special-clause? [k]
-  (contains? #{:for :lateral :values :columns} k))
+      (contains? #{:for :lateral :values :columns} k))
 
 ;; the same test, but the set holds QUOTED SYMBOLS as well as keywords, so the
 ;; literal is only constant if quoted forms hoist too
 (defn special-or-sym? [k]
-  (contains? #{:for 'for :lateral 'lateral} k))
+      (contains? #{:for 'for :lateral 'lateral} k))
 
 ;; a vector and a map literal holding quoted symbols
 (defn sym-pair [] ['and 'or])
@@ -60,46 +60,46 @@
 (def probes [true false nil :marker "s" 42 'sym [1] false true])
 
 (defn classify [xs]
-  (reduce (fn [acc x]
-            (unchecked-add
-             acc
-             (unchecked-add
-              (unchecked-add (if (true? x) 1 0) (if (false? x) 1 0))
-              (unchecked-add (if (boolean? x) 1 0)
-                             (if (identical? x :marker) 1 0)))))
-          0 xs))
+      (reduce (fn [acc x]
+                  (unchecked-add
+                   acc
+                   (unchecked-add
+                    (unchecked-add (if (true? x) 1 0) (if (false? x) 1 0))
+                    (unchecked-add (if (boolean? x) 1 0)
+                                   (if (identical? x :marker) 1 0)))))
+              0 xs))
 
 (defn run [iters]
-  (loop [i 0 acc 0]
-    (if (< i iters)
-      (recur (inc i)
-             (unchecked-add
-              acc
-              (unchecked-add
-               (unchecked-add
-                (unchecked-add (count (default-opts))
-                               (if (special-clause? :values) 1 0))
-                (unchecked-add (if (special-or-sym? 'for) 1 0)
-                               (unchecked-add (count (sym-pair)) (count (sym-map)))))
-               (unchecked-add
-                (unchecked-add (count (dynamic-pair i))
-                               (if (identical? (site-a) (site-b)) 0 1))
-                (classify probes)))))
-      acc)))
+      (loop [i 0 acc 0]
+            (if (< i iters)
+                (recur (inc i)
+                       (unchecked-add
+                        acc
+                        (unchecked-add
+                         (unchecked-add
+                          (unchecked-add (count (default-opts))
+                                         (if (special-clause? :values) 1 0))
+                          (unchecked-add (if (special-or-sym? 'for) 1 0)
+                                         (unchecked-add (count (sym-pair)) (count (sym-map)))))
+                         (unchecked-add
+                          (unchecked-add (count (dynamic-pair i))
+                                         (if (identical? (site-a) (site-b)) 0 1))
+                          (classify probes)))))
+                acc)))
 
 (defn -main [& args]
-  (let [iters (if (seq args) (Integer/parseInt (first args)) 100000)]
-    (dotimes [_ 2] (run (quot iters 4)))                 ; warmup
-    (let [runs 3
-          ts (mapv (fn [_]
-                     (let [t0 (System/currentTimeMillis)
-                           r (run iters)
-                           el (- (System/currentTimeMillis) t0)]
-                       (when (zero? r) (println "unexpected zero"))
-                       el))
-                   (range runs))]
-      (println "runs:" ts)
-      (println "mean:" (quot (reduce + ts) runs) "ms"))))
+      (let [iters (if (seq args) (Integer/parseInt (first args)) 100000)]
+           (dotimes [_ 2] (run (quot iters 4)))                 ; warmup
+           (let [runs 3
+                 ts (mapv (fn [_]
+                              (let [t0 (System/currentTimeMillis)
+                                    r (run iters)
+                                    el (- (System/currentTimeMillis) t0)]
+                                   (when (zero? r) (println "unexpected zero"))
+                                   el))
+                          (range runs))]
+                (println "runs:" ts)
+                (println "mean:" (quot (reduce + ts) runs) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

@@ -26,62 +26,62 @@
 ;; The builder is a LET-BOUND constructor call with no type hint in the source,
 ;; which is the shape every string-building loop in Clojure has.
 (defn join-xf [separator xform coll]
-  (let [sb (StringBuilder.)
-        sep (str separator)]
-    (transduce xform
-               (fn ([] false)
-                   ([_] (.toString sb))
-                   ([add-sep? x]
-                    (when add-sep? (.append sb sep))
-                    (.append sb (str x))
-                    true))
-               false coll)))
+      (let [sb (StringBuilder.)
+            sep (str separator)]
+           (transduce xform
+                      (fn ([] false)
+                          ([_] (.toString sb))
+                          ([add-sep? x]
+                           (when add-sep? (.append sb sep))
+                           (.append sb (str x))
+                           true))
+                      false coll)))
 
 ;; --- a plain append loop, no transducer in the way ---------------------------
 (defn build-loop [xs]
-  (let [sb (StringBuilder.)]
-    (loop [ys (seq xs)]
-      (if ys
-        (do (.append sb (first ys)) (.append sb "/") (recur (next ys)))
-        (.toString sb)))))
+      (let [sb (StringBuilder.)]
+           (loop [ys (seq xs)]
+                 (if ys
+                     (do (.append sb (first ys)) (.append sb "/") (recur (next ys)))
+                     (.toString sb)))))
 
 ;; --- the fluent chain: append's return value threaded, not the builder --------
 (defn build-fluent [a b c]
-  (let [sb (StringBuilder.)]
-    (.toString (.append (.append (.append sb a) b) c))))
+      (let [sb (StringBuilder.)]
+           (.toString (.append (.append (.append sb a) b) c))))
 
 ;; --- reading back: length and charAt on the same builder ----------------------
 (defn build-and-measure [xs]
-  (let [sb (StringBuilder.)]
-    (reduce (fn [_ x] (.append sb x)) nil xs)
-    (+ (.length sb) (int (.charAt sb 0)))))
+      (let [sb (StringBuilder.)]
+           (reduce (fn [_ x] (.append sb x)) nil xs)
+           (+ (.length sb) (int (.charAt sb 0)))))
 
 (defn run [iters]
-  (loop [i 0 acc 0]
-    (if (< i iters)
-      (recur (inc i)
-             (unchecked-add
-              acc
-              (unchecked-add
-               (unchecked-add (count (join-xf "." (map identity) parts))
-                              (count (build-loop parts)))
-               (unchecked-add (count (build-fluent "a" "b" "c"))
-                              (build-and-measure words)))))
-      acc)))
+      (loop [i 0 acc 0]
+            (if (< i iters)
+                (recur (inc i)
+                       (unchecked-add
+                        acc
+                        (unchecked-add
+                         (unchecked-add (count (join-xf "." (map identity) parts))
+                                        (count (build-loop parts)))
+                         (unchecked-add (count (build-fluent "a" "b" "c"))
+                                        (build-and-measure words)))))
+                acc)))
 
 (defn -main [& args]
-  (let [iters (if (seq args) (Integer/parseInt (first args)) 60000)]
-    (dotimes [_ 2] (run (quot iters 4)))                 ; warmup
-    (let [runs 3
-          ts (mapv (fn [_]
-                     (let [t0 (System/currentTimeMillis)
-                           r (run iters)
-                           el (- (System/currentTimeMillis) t0)]
-                       (when (zero? r) (println "unexpected zero"))
-                       el))
-                   (range runs))]
-      (println "runs:" ts)
-      (println "mean:" (quot (reduce + ts) runs) "ms"))))
+      (let [iters (if (seq args) (Integer/parseInt (first args)) 60000)]
+           (dotimes [_ 2] (run (quot iters 4)))                 ; warmup
+           (let [runs 3
+                 ts (mapv (fn [_]
+                              (let [t0 (System/currentTimeMillis)
+                                    r (run iters)
+                                    el (- (System/currentTimeMillis) t0)]
+                                   (when (zero? r) (println "unexpected zero"))
+                                   el))
+                          (range runs))]
+                (println "runs:" ts)
+                (println "mean:" (quot (reduce + ts) runs) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

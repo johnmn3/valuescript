@@ -28,41 +28,41 @@
 (ns nth-access)
 
 (defn- reads [small large reps]
-  (loop [i 0 acc 0]
-    (if (< i reps)
-      (recur (inc i)
-             (-> acc
-                 (+ (nth small 2))            ; tuple / tree-node shape
-                 (+ (nth large 90000))        ; trie descent
-                 (+ (nth small 9 0))          ; miss, with a default
-                 (+ (count small))))          ; control: same record, inline arm
-      acc)))
+       (loop [i 0 acc 0]
+             (if (< i reps)
+                 (recur (inc i)
+                        (-> acc
+                            (+ (nth small 2))            ; tuple / tree-node shape
+                            (+ (nth large 90000))        ; trie descent
+                            (+ (nth small 9 0))          ; miss, with a default
+                            (+ (count small))))          ; control: same record, inline arm
+                 acc)))
 
 ;; Collections are built ONCE, outside the measured region — this is about the
 ;; cost of READING them.
 (defn build [_]
-  [(vec [10 20 30 40 50]) (vec (range 200000))])
+      [(vec [10 20 30 40 50]) (vec (range 200000))])
 
 (defn run [state reps]
-  (let [[small large] state]
-    (reads small large reps)))
+      (let [[small large] state]
+           (reads small large reps)))
 
 (defn -main [& args]
-  (let [reps (if (seq args) (Integer/parseInt (first args)) 1000000)
-        state (build reps)]
-    (dotimes [_ 2] (run state (quot reps 4)))               ; warmup
-    (let [runs 3
-          times (mapv (fn [_]
-                        (let [t0 (System/nanoTime)
-                              r (run state reps)
-                              ms (/ (- (System/nanoTime) t0) 1000000.0)]
-                          [ms r]))
-                      (range runs))
-          mss (mapv first times)
-          mean (/ (reduce + mss) runs)]
-      (println "nth-access reps" reps "result" (second (first times)))
-      (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
-      (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
+      (let [reps (if (seq args) (Integer/parseInt (first args)) 1000000)
+            state (build reps)]
+           (dotimes [_ 2] (run state (quot reps 4)))               ; warmup
+           (let [runs 3
+                 times (mapv (fn [_]
+                                 (let [t0 (System/nanoTime)
+                                       r (run state reps)
+                                       ms (/ (- (System/nanoTime) t0) 1000000.0)]
+                                      [ms r]))
+                             (range runs))
+                 mss (mapv first times)
+                 mean (/ (reduce + mss) runs)]
+                (println "nth-access reps" reps "result" (second (first times)))
+                (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
+                (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

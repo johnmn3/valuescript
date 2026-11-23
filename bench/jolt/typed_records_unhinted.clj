@@ -31,58 +31,58 @@
 ;; twin; the note is repeated because deleting it here would quietly turn this
 ;; benchmark into one that times nothing.)
 (defn make-vecs [n]
-  (let [sink (object-array 1)]
-    (loop [i 0 acc 0.0]
-      (if (< i n)
-        (let [v (->Vec3 i (+ i 1) 2.5)
-              w (->Vec3 (:x v) (:y v) (:z v))]
-          (aset sink 0 w)
-          (recur (inc i) (+ acc (:z w))))
-        acc))))
+      (let [sink (object-array 1)]
+           (loop [i 0 acc 0.0]
+                 (if (< i n)
+                     (let [v (->Vec3 i (+ i 1) 2.5)
+                           w (->Vec3 (:x v) (:y v) (:z v))]
+                          (aset sink 0 w)
+                          (recur (inc i) (+ acc (:z w))))
+                     acc))))
 
 ;; --- reads -------------------------------------------------------------------
 ;; No receiver hint, so no field read can be typed: every `:id`/`:name`/`:score`
 ;; answers "unknown" and the arithmetic and interop below take the dynamic path.
 ;; That is the point of this file.
 (defn row-work [r]
-  (let [id (:id r)
-        nm (:name r)
-        sc (:score r)]
-    (+ (* sc 1.5)
-       (* 1.0e-6
-          (unchecked-add
-           (unchecked-add (unchecked-multiply id 3) (.length nm))
-           (unchecked-add (count nm)
-                          (unchecked-add (.indexOf nm "-")
-                                         (count (.toUpperCase nm)))))))))
+      (let [id (:id r)
+            nm (:name r)
+            sc (:score r)]
+           (+ (* sc 1.5)
+              (* 1.0e-6
+                 (unchecked-add
+                  (unchecked-add (unchecked-multiply id 3) (.length nm))
+                  (unchecked-add (count nm)
+                                 (unchecked-add (.indexOf nm "-")
+                                                (count (.toUpperCase nm)))))))))
 
 (defn walk-rows [rows passes]
-  (loop [p 0 acc 0.0]
-    (if (< p passes)
-      (recur (inc p)
-             (+ acc (reduce (fn [a r] (+ a (row-work r))) 0.0 rows)))
-      acc)))
+      (loop [p 0 acc 0.0]
+            (if (< p passes)
+                (recur (inc p)
+                       (+ acc (reduce (fn [a r] (+ a (row-work r))) 0.0 rows)))
+                acc)))
 
 (def rows (mapv (fn [i] (->Row i (str "row-name-" i) (* i 0.25))) (range 32)))
 
 (defn run [n]
-  (+ (make-vecs n) (walk-rows rows (quot n 32))))
+      (+ (make-vecs n) (walk-rows rows (quot n 32))))
 
 (defn -main [& args]
-  (let [n (if (seq args) (Integer/parseInt (first args)) 100000)]
-    (dotimes [_ 2] (run (quot n 2)))                     ; warmup
-    (let [runs 3
-          times (mapv (fn [_]
-                        (let [t0 (System/nanoTime)
-                              r (run n)
-                              ms (/ (- (System/nanoTime) t0) 1000000.0)]
-                          [ms r]))
-                      (range runs))
-          mss (mapv first times)
-          mean (/ (reduce + mss) runs)]
-      (println "typed-records-unhinted n" n "result" (second (first times)))
-      (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
-      (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
+      (let [n (if (seq args) (Integer/parseInt (first args)) 100000)]
+           (dotimes [_ 2] (run (quot n 2)))                     ; warmup
+           (let [runs 3
+                 times (mapv (fn [_]
+                                 (let [t0 (System/nanoTime)
+                                       r (run n)
+                                       ms (/ (- (System/nanoTime) t0) 1000000.0)]
+                                      [ms r]))
+                             (range runs))
+                 mss (mapv first times)
+                 mean (/ (reduce + mss) runs)]
+                (println "typed-records-unhinted n" n "result" (second (first times)))
+                (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
+                (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

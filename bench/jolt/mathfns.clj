@@ -18,52 +18,52 @@
 (ns mathfns)
 
 (defn kernel ^double [^long n]
-  (loop [i 1 acc 0.0]
-    (if (<= i n)
-      (let [x (* i 1.0e-6)]
-        (recur (inc i)
-               (+ acc
-                  (Math/sqrt x)
-                  (Math/sin x)
-                  (Math/cos x)
-                  (Math/log (+ x 1.0))
-                  (Math/pow x 2.0)
-                  (Math/atan2 x 1.0))))
-      acc)))
+      (loop [i 1 acc 0.0]
+            (if (<= i n)
+                (let [x (* i 1.0e-6)]
+                     (recur (inc i)
+                            (+ acc
+                               (Math/sqrt x)
+                               (Math/sin x)
+                               (Math/cos x)
+                               (Math/log (+ x 1.0))
+                               (Math/pow x 2.0)
+                               (Math/atan2 x 1.0))))
+                acc)))
 
 ;; integer Math over proven longs: no flonums anywhere, so nothing here can take
 ;; the flonum path and the integer lowering is what is being timed.
 (defn int-kernel ^long [^long n]
-  (loop [i 1 acc 0]
-    (if (<= i n)
-      (recur (inc i)
-             (unchecked-add
-              acc
-              (unchecked-add
-               (unchecked-add (Math/abs (- i 7)) (Math/min i 1000))
-               (unchecked-add (Math/max i 3)
-                              (unchecked-add (Math/floorDiv i 3)
-                                             (Math/floorMod i 7))))))
-      acc)))
+      (loop [i 1 acc 0]
+            (if (<= i n)
+                (recur (inc i)
+                       (unchecked-add
+                        acc
+                        (unchecked-add
+                         (unchecked-add (Math/abs (- i 7)) (Math/min i 1000))
+                         (unchecked-add (Math/max i 3)
+                                        (unchecked-add (Math/floorDiv i 3)
+                                                       (Math/floorMod i 7))))))
+                acc)))
 
 (defn run ^double [^long n]
-  (+ (kernel n) (* 1.0e-9 (int-kernel n))))
+      (+ (kernel n) (* 1.0e-9 (int-kernel n))))
 
 (defn -main [& args]
-  (let [n (if (seq args) (Integer/parseInt (first args)) 1000000)]
-    (dotimes [_ 2] (run (quot n 2)))                     ; warmup
-    (let [runs 3
-          times (mapv (fn [_]
-                        (let [t0 (System/nanoTime)
-                              r (run n)
-                              ms (/ (- (System/nanoTime) t0) 1000000.0)]
-                          [ms r]))
-                      (range runs))
-          mss (mapv first times)
-          mean (/ (reduce + mss) runs)]
-      (println "mathfns n" n "result" (second (first times)))
-      (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
-      (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
+      (let [n (if (seq args) (Integer/parseInt (first args)) 1000000)]
+           (dotimes [_ 2] (run (quot n 2)))                     ; warmup
+           (let [runs 3
+                 times (mapv (fn [_]
+                                 (let [t0 (System/nanoTime)
+                                       r (run n)
+                                       ms (/ (- (System/nanoTime) t0) 1000000.0)]
+                                      [ms r]))
+                             (range runs))
+                 mss (mapv first times)
+                 mean (/ (reduce + mss) runs)]
+                (println "mathfns n" n "result" (second (first times)))
+                (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
+                (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

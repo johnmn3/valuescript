@@ -40,46 +40,46 @@
 ;; Two shapes: the whole array, and a middle-to-middle region at unequal offsets
 ;; (which cannot be answered by handing the destination the source's backing).
 (defn copy-full! [^bytes src ^bytes dst ^long n]
-  (System/arraycopy src 0 dst 0 n)
-  dst)
+      (System/arraycopy src 0 dst 0 n)
+      dst)
 
 (defn copy-region! [^bytes src ^bytes dst ^long n]
-  (System/arraycopy src 8 dst 24 (- n 32))
-  dst)
+      (System/arraycopy src 8 dst 24 (- n 32))
+      dst)
 
 ;; --- stream -> reusable buffer ------------------------------------------------
 ;; The read-into-a-buffer loop every stream consumer is written as; `buf` is
 ;; reused across reads, so the only per-read cost is the transfer itself.
 (defn drain ^long [^bytes src ^bytes buf]
-  (let [in (java.io.ByteArrayInputStream. src)
-        cap (alength buf)]
-    (loop [total 0]
-      (let [k (.read in buf 0 cap)]
-        (if (neg? k)
-          total
-          (recur (unchecked-add total k)))))))
+      (let [in (java.io.ByteArrayInputStream. src)
+            cap (alength buf)]
+           (loop [total 0]
+                 (let [k (.read in buf 0 cap)]
+                      (if (neg? k)
+                          total
+                          (recur (unchecked-add total k)))))))
 
 ;; --- String <-> byte[] round trip ---------------------------------------------
 ;; Encode and decode, the shape anything speaking a byte protocol does per message.
 (defn round-trip ^long [^String s ^long reps]
-  (loop [i 0 acc 0]
-    (if (< i reps)
-      (recur (inc i) (unchecked-add acc (.length (String. (.getBytes s)))))
-      acc)))
+      (loop [i 0 acc 0]
+            (if (< i reps)
+                (recur (inc i) (unchecked-add acc (.length (String. (.getBytes s)))))
+                acc)))
 
 ;; --- element access -----------------------------------------------------------
 (defn bfill! [^bytes a ^long n]
-  (loop [i 0]
-    (when (< i n)
-      (aset a i (byte (bit-and i 127)))
-      (recur (inc i))))
-  a)
+      (loop [i 0]
+            (when (< i n)
+                  (aset a i (byte (bit-and i 127)))
+                  (recur (inc i))))
+      a)
 
 (defn bsum ^long [^bytes a ^long n]
-  (loop [i 0 acc 0]
-    (if (< i n)
-      (recur (inc i) (unchecked-add acc (aget a i)))
-      acc)))
+      (loop [i 0 acc 0]
+            (if (< i n)
+                (recur (inc i) (unchecked-add acc (aget a i)))
+                acc)))
 
 ;; One pass: two block copies of `block` bytes, one full drain of `block` bytes
 ;; through a `chunk-size` buffer, four String<->byte[] round trips over a 5KB
@@ -87,38 +87,38 @@
 ;; reused, so allocation is not part of the measurement. At the default size the
 ;; three bulk phases and the element loop each take about half the time.
 (defn run ^long [^long passes]
-  (let [src (bfill! (byte-array block) block)
-        dst (byte-array block)
-        buf (byte-array chunk-size)
-        cel (byte-array cells)
-        s   (apply str (repeat 1000 "abcde"))]
-    (loop [p 0 acc 0]
-      (if (< p passes)
-        (recur (inc p)
-               (unchecked-add
-                acc
-                (unchecked-add
-                 (unchecked-add (aget ^bytes (copy-full! src dst block) 1023)
-                                (aget ^bytes (copy-region! src dst block) 1023))
-                 (unchecked-add (unchecked-add (drain src buf) (round-trip s 4))
-                                (bsum (bfill! cel cells) cells)))))
-        acc))))
+      (let [src (bfill! (byte-array block) block)
+            dst (byte-array block)
+            buf (byte-array chunk-size)
+            cel (byte-array cells)
+            s   (apply str (repeat 1000 "abcde"))]
+           (loop [p 0 acc 0]
+                 (if (< p passes)
+                     (recur (inc p)
+                            (unchecked-add
+                             acc
+                             (unchecked-add
+                              (unchecked-add (aget ^bytes (copy-full! src dst block) 1023)
+                                             (aget ^bytes (copy-region! src dst block) 1023))
+                              (unchecked-add (unchecked-add (drain src buf) (round-trip s 4))
+                                             (bsum (bfill! cel cells) cells)))))
+                     acc))))
 
 (defn -main [& args]
-  (let [passes (if (seq args) (Integer/parseInt (first args)) 400)]
-    (dotimes [_ 2] (run (quot passes 4)))                ; warmup
-    (let [runs 3
-          ts (mapv (fn [_]
-                     (let [t0 (System/nanoTime)
-                           r (run passes)
-                           ms (/ (- (System/nanoTime) t0) 1000000.0)]
-                       (when (zero? r) (println "unexpected zero"))
-                       ms))
-                   (range runs))
-          mean (/ (reduce + ts) runs)]
-      (println "byte-arrays passes" passes)
-      (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) ts))
-      (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
+      (let [passes (if (seq args) (Integer/parseInt (first args)) 400)]
+           (dotimes [_ 2] (run (quot passes 4)))                ; warmup
+           (let [runs 3
+                 ts (mapv (fn [_]
+                              (let [t0 (System/nanoTime)
+                                    r (run passes)
+                                    ms (/ (- (System/nanoTime) t0) 1000000.0)]
+                                   (when (zero? r) (println "unexpected zero"))
+                                   ms))
+                          (range runs))
+                 mean (/ (reduce + ts) runs)]
+                (println "byte-arrays passes" passes)
+                (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) ts))
+                (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

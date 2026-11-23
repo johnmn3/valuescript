@@ -26,82 +26,82 @@
 
 ;; --- attach / read / vary ---------------------------------------------------------
 (defn attach-read [v i]
-  (let [v2 (with-meta v {:line i :col 1})
-        m (meta v2)
-        v3 (vary-meta v2 assoc :end-line (unchecked-add i 1))]
-    (unchecked-add (:line m) (:end-line (meta v3)))))
+      (let [v2 (with-meta v {:line i :col 1})
+            m (meta v2)
+            v3 (vary-meta v2 assoc :end-line (unchecked-add i 1))]
+           (unchecked-add (:line m) (:end-line (meta v3)))))
 
 ;; --- carry: the result of an op on a meta-bearing collection keeps the meta -------
 (defn carry [i]
-  (let [v (conj tagged-vec i)
-        m (assoc tagged-map :d i)
-        l (conj tagged-list i)
-        w (into tagged-vec [i i])
-        d (dissoc tagged-map :a)]
-    (unchecked-add
-     (unchecked-add (:line (meta v)) (:line (meta m)))
-     (unchecked-add (:line (meta l)) (unchecked-add (:line (meta w)) (:line (meta d)))))))
+      (let [v (conj tagged-vec i)
+            m (assoc tagged-map :d i)
+            l (conj tagged-list i)
+            w (into tagged-vec [i i])
+            d (dissoc tagged-map :a)]
+           (unchecked-add
+            (unchecked-add (:line (meta v)) (:line (meta m)))
+            (unchecked-add (:line (meta l)) (unchecked-add (:line (meta w)) (:line (meta d)))))))
 
 ;; --- the form tree: every node positioned, rebuilt with its position kept ---------
 ;; (f a [b c] (g d {:k e})) nested three deep, ~40 nodes
 (defn tag [form line col]
-  (if (instance? clojure.lang.IObj form)
-    (with-meta form {:line line :col col})
-    form))
+      (if (instance? clojure.lang.IObj form)
+          (with-meta form {:line line :col col})
+          form))
 
 (defn make-tree [depth line]
-  (if (zero? depth)
-    (tag (list 'f 'a (tag ['b 'c] line 8) (tag {:k 'e} line 12)) line 1)
-    (tag (list 'g (make-tree (dec depth) (inc line)) (tag ['x (make-tree (dec depth) (+ line 2))] line 5))
-         line 1)))
+      (if (zero? depth)
+          (tag (list 'f 'a (tag ['b 'c] line 8) (tag {:k 'e} line 12)) line 1)
+          (tag (list 'g (make-tree (dec depth) (inc line)) (tag ['x (make-tree (dec depth) (+ line 2))] line 5))
+               line 1)))
 
 (def tree (make-tree 3 1))
 
 ;; rebuild every node bottom-up, keeping each node's meta: the walker's contract
 (defn rebuild [form]
-  (cond
-    (seq? form) (with-meta (apply list (map rebuild form)) (meta form))
-    (vector? form) (with-meta (mapv rebuild form) (meta form))
-    (map? form) (with-meta (into {} (map (fn [[k v]] [k (rebuild v)])) form) (meta form))
-    :else form))
+      (cond
+       (seq? form) (with-meta (apply list (map rebuild form)) (meta form))
+       (vector? form) (with-meta (mapv rebuild form) (meta form))
+       (map? form) (with-meta (into {} (map (fn [[k v]] [k (rebuild v)])) form) (meta form))
+       :else form))
 
 ;; how many nodes still carry their position after the rebuild (must be all)
 (defn count-positioned [form]
-  (cond
-    (seq? form) (reduce + (if (:line (meta form)) 1 0) (map count-positioned form))
-    (vector? form) (reduce + (if (:line (meta form)) 1 0) (map count-positioned form))
-    (map? form) (reduce + (if (:line (meta form)) 1 0) (map count-positioned (vals form)))
-    :else 0))
+      (cond
+       (seq? form) (reduce + (if (:line (meta form)) 1 0) (map count-positioned form))
+       (vector? form) (reduce + (if (:line (meta form)) 1 0) (map count-positioned form))
+       (map? form) (reduce + (if (:line (meta form)) 1 0) (map count-positioned (vals form)))
+       :else 0))
 
 (def positioned (count-positioned tree))
 
 (defn run [iters]
-  (loop [i 0 acc 0]
-    (if (< i iters)
-      (recur (inc i)
-             (unchecked-add acc
-                            (unchecked-add (attach-read tagged-vec i)
-                                           (unchecked-add (carry i)
-                                                          (if (zero? (bit-and i 63))
-                                                            (count-positioned (rebuild tree))
-                                                            0)))))
-      acc)))
+      (loop [i 0 acc 0]
+            (if (< i iters)
+                (recur (inc i)
+                       (unchecked-add acc
+                                      (unchecked-add (attach-read tagged-vec i)
+                                                     (unchecked-add (carry i)
+                                                                    (if (zero? (bit-and i 63))
+                                                                        (count-positioned (rebuild tree))
+                                                                        0)))))
+                acc)))
 
 (defn -main [& args]
-  (let [iters (if (seq args) (Integer/parseInt (first args)) 100000)]
-    (when (not= positioned (count-positioned (rebuild tree)))
-      (println "rebuild lost metadata:" positioned "->" (count-positioned (rebuild tree))))
-    (dotimes [_ 2] (run (quot iters 4)))                 ; warmup
-    (let [runs 3
-          ts (mapv (fn [_]
-                     (let [t0 (System/currentTimeMillis)
-                           r (run iters)
-                           el (- (System/currentTimeMillis) t0)]
-                       (when (zero? r) (println "unexpected zero"))
-                       el))
-                   (range runs))]
-      (println "runs:" ts)
-      (println "mean:" (quot (reduce + ts) runs) "ms"))))
+      (let [iters (if (seq args) (Integer/parseInt (first args)) 100000)]
+           (when (not= positioned (count-positioned (rebuild tree)))
+                 (println "rebuild lost metadata:" positioned "->" (count-positioned (rebuild tree))))
+           (dotimes [_ 2] (run (quot iters 4)))                 ; warmup
+           (let [runs 3
+                 ts (mapv (fn [_]
+                              (let [t0 (System/currentTimeMillis)
+                                    r (run iters)
+                                    el (- (System/currentTimeMillis) t0)]
+                                   (when (zero? r) (println "unexpected zero"))
+                                   el))
+                          (range runs))]
+                (println "runs:" ts)
+                (println "mean:" (quot (reduce + ts) runs) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

@@ -28,17 +28,16 @@
 
 ;; reads whose cost must not depend on how big the collection is
 (defn- shape-reads [v s sm ss iters]
-  (loop [i 0 acc 0]
-    (if (< i iters)
-      (recur (inc i)
-             (-> acc
-                 (+ (count s))                     ; Counted
-                 (+ (first (drop (- (count v) 3) s))) ; IDrop, then one element
-                 (+ (first (rseq v)))              ; constant-time reverse view
-                 (+ (key (first sm)))              ; leftmost node
-                 (+ (first ss))))                  ; leftmost node
-      acc)))
-
+       (loop [i 0 acc 0]
+             (if (< i iters)
+                 (recur (inc i)
+                        (-> acc
+                            (+ (count s))                     ; Counted
+                            (+ (first (drop (- (count v) 3) s))) ; IDrop, then one element
+                            (+ (first (rseq v)))              ; constant-time reverse view
+                            (+ (key (first sm)))              ; leftmost node
+                            (+ (first ss))))                  ; leftmost node
+                 acc)))
 
 ;; NOT measured here: (subseq sm > k). It is still O(n) — subseq runs through the
 ;; eager entry vector — and at 2000 iterations over 40k entries it outweighed
@@ -53,32 +52,32 @@
 ;; a trie object per level of the path (bead jolt-r8tz.8). Leaving construction
 ;; inside the timing made it 99% of the measurement and hid the reads entirely.
 (defn run [state iters]
-  (let [[v s sm ss] state]
-    (shape-reads v s sm ss iters)))
+      (let [[v s sm ss] state]
+           (shape-reads v s sm ss iters)))
 
 (defn build [n]
-  (let [v (vec (range n))]
-    [v (seq v)
-     (into (sorted-map) (map (fn [i] [i i]) (range n)))
-     (into (sorted-set) (range n))]))
+      (let [v (vec (range n))]
+           [v (seq v)
+            (into (sorted-map) (map (fn [i] [i i]) (range n)))
+            (into (sorted-set) (range n))]))
 
 (defn -main [& args]
-  (let [n (if (seq args) (Integer/parseInt (first args)) 40000)
-        state (build n)
-        iters 20000]
-    (dotimes [_ 2] (run state (quot iters 4)))           ; warmup
-    (let [runs 3
-          times (mapv (fn [_]
-                        (let [t0 (System/nanoTime)
-                              r (run state iters)
-                              ms (/ (- (System/nanoTime) t0) 1000000.0)]
-                          [ms r]))
-                      (range runs))
-          mss (mapv first times)
-          mean (/ (reduce + mss) runs)]
-      (println "sorted-access n" n "result" (second (first times)))
-      (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
-      (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
+      (let [n (if (seq args) (Integer/parseInt (first args)) 40000)
+            state (build n)
+            iters 20000]
+           (dotimes [_ 2] (run state (quot iters 4)))           ; warmup
+           (let [runs 3
+                 times (mapv (fn [_]
+                                 (let [t0 (System/nanoTime)
+                                       r (run state iters)
+                                       ms (/ (- (System/nanoTime) t0) 1000000.0)]
+                                      [ms r]))
+                             (range runs))
+                 mss (mapv first times)
+                 mean (/ (reduce + mss) runs)]
+                (println "sorted-access n" n "result" (second (first times)))
+                (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
+                (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

@@ -9,39 +9,39 @@
 
 (defn run [n]
   ;; creation: n fresh refs, keep a few alive so allocation is real
-  (let [rs (loop [i 0 acc []]
-             (if (< i 32) (recur (inc i) (conj acc (ref 0))) acc))
-        r (first rs)]
-    (loop [i 0]
-      (when (< i n)
-        (ref 0)
-        (recur (inc i))))
+      (let [rs (loop [i 0 acc []]
+                     (if (< i 32) (recur (inc i) (conj acc (ref 0))) acc))
+            r (first rs)]
+           (loop [i 0]
+                 (when (< i n)
+                       (ref 0)
+                       (recur (inc i))))
     ;; txn writes: one ref-set + one alter per iteration
-    (loop [i 0]
-      (when (< i n)
-        (dosync (ref-set r i) (alter r inc))
-        (recur (inc i))))
+           (loop [i 0]
+                 (when (< i n)
+                       (dosync (ref-set r i) (alter r inc))
+                       (recur (inc i))))
     ;; reads: plain deref (no txn) over the batch
-    (loop [i 0 acc 0]
-      (if (< i n)
-        (recur (inc i) (+ acc @r @(peek rs)))
-        acc))))
+           (loop [i 0 acc 0]
+                 (if (< i n)
+                     (recur (inc i) (+ acc @r @(peek rs)))
+                     acc))))
 
 (defn -main [& args]
-  (let [n (if (seq args) (Integer/parseInt (first args)) 200000)]
-    (dotimes [_ 2] (run (quot n 4)))                     ; warmup
-    (let [runs 3
-          times (mapv (fn [_]
-                        (let [t0 (System/nanoTime)
-                              r (run n)
-                              ms (/ (- (System/nanoTime) t0) 1000000.0)]
-                          [ms r]))
-                      (range runs))
-          mss (mapv first times)
-          mean (/ (reduce + mss) runs)]
-      (println "stm n" n "result" (second (first times)))
-      (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
-      (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
+      (let [n (if (seq args) (Integer/parseInt (first args)) 200000)]
+           (dotimes [_ 2] (run (quot n 4)))                     ; warmup
+           (let [runs 3
+                 times (mapv (fn [_]
+                                 (let [t0 (System/nanoTime)
+                                       r (run n)
+                                       ms (/ (- (System/nanoTime) t0) 1000000.0)]
+                                      [ms r]))
+                             (range runs))
+                 mss (mapv first times)
+                 mean (/ (reduce + mss) runs)]
+                (println "stm n" n "result" (second (first times)))
+                (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
+                (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

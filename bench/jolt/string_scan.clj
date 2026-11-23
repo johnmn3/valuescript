@@ -27,10 +27,10 @@
 ;; Portable Clojure (jolt + JVM Clojure).
 ;;   bench/run.sh string-scan 40
 (ns string-scan
-  (:require [clojure.string :as str]))
+    (:require [clojure.string :as str]))
 
 (def ^:private line
-  (str "{\"role\":\"assistant\",\"content\":\"" (apply str (repeat 40 "abcdefghij")) "\"}"))
+     (str "{\"role\":\"assistant\",\"content\":\"" (apply str (repeat 40 "abcdefghij")) "\"}"))
 
 ;; ~870 KB, 2000 lines
 (def ^:private payload (str/join "\n" (repeat 2000 line)))
@@ -67,39 +67,39 @@
 (defn seq-matches [s] (count (re-seq #"\"role\":\"(\w+)\"" s)))
 
 (defn run [iters]
-  (loop [i 0 acc 0]
-    (if (< i iters)
-      (recur (inc i)
-             (unchecked-add
-              acc
-              (unchecked-add
-               (unchecked-add
-                (unchecked-add (split-literal payload) (split-lines* crlf-payload))
-                (unchecked-add (split-literal-str payload) (split-engine crlf-payload)))
-               (unchecked-add
-                (unchecked-add
-                 (unchecked-add (replace-literal payload) (replace-engine payload))
-                 (unchecked-add (replace-literal-str payload)
-                                (unchecked-add (replace-absent payload)
-                                               (index-of-absent payload))))
-                (unchecked-add
-                 (unchecked-add (replace-groups payload) (seq-matches payload))
-                 (unchecked-add (trim-dirty) (trim-clean)))))))
-      acc)))
+      (loop [i 0 acc 0]
+            (if (< i iters)
+                (recur (inc i)
+                       (unchecked-add
+                        acc
+                        (unchecked-add
+                         (unchecked-add
+                          (unchecked-add (split-literal payload) (split-lines* crlf-payload))
+                          (unchecked-add (split-literal-str payload) (split-engine crlf-payload)))
+                         (unchecked-add
+                          (unchecked-add
+                           (unchecked-add (replace-literal payload) (replace-engine payload))
+                           (unchecked-add (replace-literal-str payload)
+                                          (unchecked-add (replace-absent payload)
+                                                         (index-of-absent payload))))
+                          (unchecked-add
+                           (unchecked-add (replace-groups payload) (seq-matches payload))
+                           (unchecked-add (trim-dirty) (trim-clean)))))))
+                acc)))
 
 (defn -main [& args]
-  (let [iters (if (seq args) (Integer/parseInt (first args)) 40)]
-    (dotimes [_ 2] (run (max 1 (quot iters 4))))            ; warmup
-    (let [runs 3
-          ts (mapv (fn [_]
-                     (let [t0 (System/currentTimeMillis)
-                           r (run iters)
-                           el (- (System/currentTimeMillis) t0)]
-                       (when (zero? r) (println "unexpected zero"))
-                       el))
-                   (range runs))]
-      (println "runs:" ts)
-      (println "mean:" (quot (reduce + ts) runs) "ms"))))
+      (let [iters (if (seq args) (Integer/parseInt (first args)) 40)]
+           (dotimes [_ 2] (run (max 1 (quot iters 4))))            ; warmup
+           (let [runs 3
+                 ts (mapv (fn [_]
+                              (let [t0 (System/currentTimeMillis)
+                                    r (run iters)
+                                    el (- (System/currentTimeMillis) t0)]
+                                   (when (zero? r) (println "unexpected zero"))
+                                   el))
+                          (range runs))]
+                (println "runs:" ts)
+                (println "mean:" (quot (reduce + ts) runs) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.
