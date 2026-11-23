@@ -143,6 +143,32 @@ Each step changes no lane's command until its done bar holds. "Lanes" = every la
 
 C1 and C3 are independent and run side by side; C2 needs only C1; C4–C6 need C3; C7 needs C3–C5 and the speed bar.
 
+### 5a. `vs.main` — the port map of the bash front (MEASURED: `scripts/vs-wasm-leg`, 4,724 lines, 132 functions)
+
+`vs.main` is a VS program the launcher runs; `vs.cli` (merged, `40f3bb1fd6`) parses its argv. What the bash does,
+grouped by what each group needs, in the order it can land:
+1. **The front** — `cli_entry`, `cli_file_verb`, `split_file_args`, `unknown_option`, `usage`, `version`, the verb
+   table (`-e`, `run`, `eval`, `count`, `compile`, `detranspile`, `dwarf`, `test`, `edit`, `inspect`, `src`, `mesh`, the
+   `clj`/`clojure.main` grammar `cli_clj`/`clj_main`). Needs only `vs.cli`. Program arguments after the file pass through
+   verbatim, `--` included (the bash strips them: STATUS, vs.cli's gap 5).
+2. **Program composition** — `lib_chain`, `lib_path`, `lib_roots`, `requires_of`, `ns_requires*`, `java_libs` /
+   `java_*`, `cljs_libs`, `alias_libs`, `default_libs`, `carried_data`, `git_deps` / `git_fetch_root`, `eve_stream_*`,
+   `foreign_dirs`, `prelude_of`: reading ns forms and files to decide what a program is composed of. Pure computation
+   over files: VS code over `vs.file` and the reader, no host capability beyond reading files (git fetch: a host
+   capability — a named import group with a loud `.vs` fallback, vs/CLAUDE.md).
+3. **The compile** — `compose_argv`, `compile_here`, `compile_windowed`, `window_cuts`, `link_stream`, `core_variant`,
+   `compile_cache_*`, `validate_module`, `attach_names`/`attach_begin`/`attach_end`: today `wasmtime run valuescript.wasm
+   compile pair …` subprocesses; in `vs.main` direct calls of the compiler in the same image — **needs C2** (the image
+   holding the compiler, booted from records).
+4. **The run** — `run_program`, `run_eval_file_bb`, `eval_source`, `trap_frames`, `launch_repl`, `repl_*`: the linked
+   program's module run — loaded into the running image (M3) or handed to the launcher (`vs-aot`); a process spawn is a
+   host capability (a named import group).
+5. **The test runner** — `test_mode`, `test_one`, `test_leg`, `test_rebank`, `test_kernel_modules`: discovery, compile,
+   run, verdicts, the receipt — VS code over groups 2–4.
+6. **The UI hosts** — `edit` / `inspect` / `mesh` launch Python (`term/hosts/wasmtime/vs-term`,
+   `term/hosts/browser/serve.py`, `vs-mesh`) and Node (`wasm-threads/mesh.mjs`): under the ruling those hosts are ported
+   too — C (the native launcher's host) — a separate retirement, after 1–5.
+
 ## 6. Merge to main
 
 **What the branch carries** (`git diff --stat origin/main...HEAD` at `922196ea43`): 62 files, 17,923 insertions, 0
