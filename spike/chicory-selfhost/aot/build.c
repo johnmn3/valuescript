@@ -12,6 +12,7 @@
  *   vs-embed-native  the dynamic-link ABI's dev protocol over native modules (vs-embed-native.c; JNI: a JDK's headers)
  *   test-run         the native tiers' conformance cases (test/run.c), against wasmtime
  *   embed-ab         the dev protocol's A/B, vs-embed-native against vs-embed (test/embed/ab.c)
+ *   builder-ab       the builder's own session, both embedders, rows compared; --measure (test/embed/builder-ab.c)
  *   modc/            the module compiler's classes (every .java in emit-c/spike/modc), compiled against the pinned Endive jar
  *                    (`vs-aot --jar` fetches and checks it once)
  * CC (default cc), JAVA, JAVAC (default java, javac on PATH). A step that fails prints its log and exits 1.
@@ -220,7 +221,8 @@ int main(int argc, char **argv) {
   }
 
   /* the tests' drivers: the tiers' conformance cases and the dev protocol's A/B against vs-embed (wasmtime) */
-  { char *x[] = {"-Wno-format-truncation"}; cc_as("test-run", "test/run", x, 1); cc_as("embed-ab", "test/embed/ab", x, 1); }
+  { char *x[] = {"-Wno-format-truncation"}; cc_as("test-run", "test/run", x, 1); cc_as("embed-ab", "test/embed/ab", x, 1);
+    cc_as("builder-ab", "test/embed/builder-ab", x, 1); }
   printf("build: %s: vs-load %ld B, vs-aot %ld B, vs-interp %ld B, vs-embed-native %ld B, test-run, embed-ab, modc/ "
          "(Endive %s)\n", OUT, size_of("vs-load"), size_of("vs-aot"), size_of("vs-interp"), size_of("vs-embed-native"), jar);
   return 0;
