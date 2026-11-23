@@ -2169,3 +2169,13 @@ readings are load; the gate reruns alone. matmul on pair 4 (memory, load-indepen
 - A second producer, open: mm3's shape at n=300 keeps 14,632,345 live class-3 values after matmul (~54 % of its 27M
   stores; c5 48,355, floor blocks 565) where n=150 keeps none, the epoch advancing and min-safe = current (no reader
   pinned) — mm5.vs (a census inside matmul) shows it growing ~48,000 a row of i. Not found here.
+
+### Nov 23, ~3:50 PM ET — the second matmul producer located to a count: ~145 k-iterations a row of i
+
+mm3.vs's shape on probe pair 4 at four sizes (census after matmul, class 3 / class 5 live): n=150 120,988 / 601; n=200
+2,278,974 / 11,136; n=256 7,643,352 / 29,443; n=300 14,632,345 / 48,355. The kept values fit n² · (n − 145) (2.0M, 6.9M,
+13.5M) and the class-5 blocks ~one per n of them: in every row of i, the first ~145 k-iterations release their j-loop's
+stores and every k-iteration after keeps all n of its releases and one 128-B block, past matmul's return, with the
+epoch advancing and no reader pinned. Something counted per i-row with room for ~145 k-iterations (a keep chain, a
+scope's records) overflows and then holds instead of releasing. Not fixed here; the next unit's first measurement is that
+count's owner (a census of keep blocks and floor blocks per k-iteration at n=146 vs 150 vs 160).
