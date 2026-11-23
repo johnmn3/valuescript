@@ -1434,3 +1434,39 @@ at 100k with a non-boxing reducer): the bars now measure the walk at two lengths
 against every match's (< 1/10); PASS. The reader's message for a bare combining mark is an internal
 `vs.analyzer-scope/char-code-at-0` where Clojure says "Unsupported character" — a reader defect, open.
 Tools on this box: no rsync, no xxd (the chain used cp -a; python for bytes).
+
+### Nov 23, ~12:05 AM ET — C11 (wave 3 lane A): the generic path against the row fold on CP17, measured and attributed
+Tree c14533952c, pair CP17 (valuescript.wasm sha256 9556c54e4560cc06). Program specs/fold-fix/probes/vanilla_main.vs,
+v500k, chunk 20,000. Box shared with other lanes: load average 7.2–11.4 on 4 cores through every run (printed beside
+each); timings are this box's, not a quiet box's. Probes: specs/fold-fix/probes/c11/ (gap2.sh is the table's driver).
+**The gap** (fold-ms; `vs mesh --workers N`, cached module; 3 runs each):
+| workers | default (ROW) | VS_F6=0 (generic) |
+|---|---|---|
+| 1 | 44 · 28 · 100 | 7,485 · 7,042 · 7,351 |
+| 4 | 32 · 55 · 36 | 5,685 · 7,943 · 5,328 |
+`vs run --workers 1` (the one-thread run, no mesh, compiles every run): default 236, VS_F6=0 7,101 (one run each). The
+row fold also defers slurp and split; under VS_F6=0 the forced split is inside fold-ms.
+**Where the generic path's time goes** (van_split.vs forces the lines before the timer; scale2.vs / merge.vs):
+split 1,201–1,521 ms (serial, rt-cs-split via fr-materialise-lines: 646 B and ~2.8 µs a row); the per-chunk folds
+4.7–5.3 s on one thread, 2.6–4.0 s on four (25 chunks, 13 futures spawned); the merge `(reduce merge-stats {} …)`
+926 ms serial on main (10,175 steps, ~91 µs each). 4 workers barely move the total because split and merge are serial
+and the box gives the workers ~1.5 cores.
+**Per row inside a chunk's fold** (vs.memstat laps, one worker; bytes are exact, ns load-noisy): the fused fold-chunk
+allocates 1,343–1,348 B a row — 2.05 class-7 blocks (1,181 B: the stats vector `[min sum max count]`, a 576-B root plus
+a 576-B leaf, each carrying the 257-B ExtCID header: vec.vs VEC_TAIL_OFF 273 / VEC_NODE_CHILDREN_OFF 265, EXTCID_CORE 64
+a slot) = 88 %; 3.8 class-3 boxes (122 B: negative temperatures and sums outside the raw-scalar range) = 9 %; 0.37
+class-4 strings (24 B: the fused walk's window already keeps the names unmaterialised). The `[name t]` tuple is
+elided in that shape; written as a separate reducing fn it costs another 1,152 B a row (fold-parse 1,491 B). Time: a
+4-element vector literal ~2.6 µs (vec.vs: 4,881 ns a row against an empty reduce's 2,291), the reducing-fn call
+~1.8–2.7 µs (the empty reduce itself), the rest parse, get and assoc!.
+**Per merge step:** a persistent `assoc` on the 407-entry map 7,142–7,177 B and 33–73 µs (one class-12 3,200-B HAMT
+node a path copy, plus class 10/11), against a transient `assoc!` 1,016 B; `get` 508 B; `reduce-kv` over the map
+1,386 B an entry (its keys and values vectors).
+**Not changed — the producers are not in core.vs.** The largest item, the stats vector, is the kernel's vector layout
+(vec.vs root + leaf, each a class-7 block) built by the emitter's IRVector arm (jit_wasm.vs emit-wat-vector); the
+merge's is hamt.vs's persistent path copy; the split's is program_runtime's cs_split; the per-call cost is the frame's
+scope (L24). Removing any of them is a kernel layout or emitter change (a probe pair and a landing), not a core.vs
+edit; no core.vs form on this path was found whose change moves more than the reduce-kv entry vectors (~1.4 KB an
+entry, ~14 MB of the merge's ~90 MB). Next units, by size: the stats vector (a small-vector layout or the emitter
+writing a transient's replaced value in place), the merge's persistent path copy, the serial split (lines as
+partition-all windows over the text, as prog-h-line-chunks cuts them).
