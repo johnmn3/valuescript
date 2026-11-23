@@ -27,7 +27,13 @@ this merge (before 6:32 PM ET, its commit):
 - **M6 merged** (`wip/m6-interp`), on ABI 4: ModI's IR carries each defined global's mutability, vs-interp builds
   `gsigs` from it. The three compiled-tier defects it found are fixed (`9eaa97edb6`) — the five failures of its own run
   now pass.
-Still Python/bash in this lane: `aot/test/embed/builder-ab.py` and `measure-builder` (the builder-session A/B) — next.
+The builder-session A/B is C too (`aot/test/embed/builder-ab.c`, replacing `builder-ab.py` and the bash
+`measure-builder`; `--measure` is the latter): against vs-embed on wasmtime with the builder's ABI-4 native object
+(built by `vs-aot --build` in 270 s, 3 cc jobs beside two agents, published 6:37:35 PM ET), **ecall mode 252 rows and
+exec mode 100 rows, ROWS MATCH** (the M3 agent's counts). Native walls 2.0 s / 1.8 s against wasmtime's 1.4 / 0.7 s
+here: the record cache was cold for the new key, every record built in the run. No bash or Python is left in this
+lane's pipeline; the spike's earlier TeaVM-route scripts (`build-runner.sh`, `aot-compile.sh`,
+`apply-sister-patches.sh`) and `provider/vs-build` remain, called by nothing on the native path.
 
 ## Interpreter tier (M6) — a module runs at once, interpreted; its hot functions are swapped to native code
 
