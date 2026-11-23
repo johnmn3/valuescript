@@ -34,6 +34,24 @@ public class DefaultInliningStrategy implements InliningStrategy {
     static final String[] SMALL_PREFIXES = System.getProperty("teavm.inline.smallMethodPrefixes", "").split(",");
     // spike patch: also into callers past the total budget (-Dteavm.inline.smallIntoLarge=true)
     static final boolean SMALL_INTO_LARGE = Boolean.getBoolean("teavm.inline.smallIntoLarge");
+    // spike patch (docs/chicory-selfhost/STATUS.md, native runner): methods that always inline, whatever their size,
+    // into any caller the inliner visits (depth still bounded): -Dteavm.inline.always=<ClassSuffix>.<methodPrefix>,...
+    // For Endive's per-program helpers (spike.aot.<P>MachineShaded.readGlobal, .memory*): with Instance.global
+    // inlined into it, readGlobal outgrew the small-method cap and stayed a call on every global read — 22.4% of the
+    // native p.wasm run's instructions.
+    static final String[] ALWAYS = System.getProperty("teavm.inline.always", "").isEmpty()
+            ? new String[0] : System.getProperty("teavm.inline.always").split(",");
+
+    static boolean isAlways(MethodReference method) {
+        for (var entry : ALWAYS) {
+            int dot = entry.lastIndexOf('.');
+            if (method.getClassName().endsWith(entry.substring(0, dot))
+                    && method.getName().startsWith(entry.substring(dot + 1))) {
+                return true;
+            }
+        }
+        return false;
+    }
     private final int complexityThreshold;
     private final int depthThreshold;
     private final int totalComplexityThreshold;
@@ -123,6 +141,9 @@ public class DefaultInliningStrategy implements InliningStrategy {
                 return null;
             }
 
+            if (isAlways(method)) {
+                return new InliningStepImpl(complexityHolder, smallOnly);
+            }
             Complexity complexity = getComplexity(method, context);
             if (smallOnly) {
                 return isSmallSpikeMethod(method, complexity) ? new InliningStepImpl(complexityHolder, true) : null;

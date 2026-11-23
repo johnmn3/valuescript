@@ -170,6 +170,8 @@ KNOBS=()
   -Dteavm.inline.smallMethodPrefixes="${INLINE_PREFIXES:-run.endive.,spike.}")
 # INLINE_LARGE=1: the same small methods also into callers past TeaVM's per-caller budget (big guest functions)
 [ "${INLINE_LARGE:-}" = 1 ] && KNOBS+=(-Dteavm.inline.smallIntoLarge=true)
+# INLINE_ALWAYS=<ClassSuffix>.<methodPrefix>,...: methods that always inline whatever their size (the same patch)
+[ -n "${INLINE_ALWAYS:-}" ] && KNOBS+=(-Dteavm.inline.always="$INLINE_ALWAYS")
 # TARGET=c: the fork's C backend (the driver patch, sister-patches/driver/spike/Build.java): the image is
 # $OUT/all.c, built below by $CC into $OUT/runner. C_MIN_HEAP / C_MAX_HEAP: the C runtime's GC heap, MiB.
 [ "${TARGET:-}" = c ] && KNOBS+=(-Dspike.target=C -Dspike.c.minHeapMiB="${C_MIN_HEAP:-4}" \

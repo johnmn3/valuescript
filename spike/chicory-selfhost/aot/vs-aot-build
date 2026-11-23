@@ -58,9 +58,12 @@ if (
   set -e
   bash "$SPIKE/aot-compile.sh" "$WASM" "$WORK/aot-compile" "$TMP/aot"
   # INLINE_SMALL/INLINE_LARGE: TeaVM inlines small Endive/spike methods (globals, memory access, ops) into the
-  # guest's large functions; without it each was a C call with a GC shadow-stack frame (STATUS.md, native runner)
+  # guest's large functions; without it each was a C call with a GC shadow-stack frame (STATUS.md, native runner).
+  # INLINE_ALWAYS: Endive's per-program global and memory helpers inline whatever their size.
+  # C_MIN_HEAP: the native program's starting GC heap, MiB (4 cost p.wasm 40 collections).
   TARGET=c C_ONLY=1 ENDIVE_IMAGE_PATCHES=1 DESYNC_ALL=1 INLINE_SMALL=16 INLINE_LARGE=1 HEAP="${VS_AOT_HEAP:-12g}" \
-    C_MAX_HEAP=512 MAIN=spike.chicory.AotMain \
+    INLINE_ALWAYS=MachineShaded.readGlobal,MachineShaded.writeGlobal,MachineShaded.memory \
+    C_MIN_HEAP=64 C_MAX_HEAP=512 MAIN=spike.chicory.AotMain \
     SRCDIR="$SPIKE/src $SPIKE/src-aot $SPIKE/src-teavm $TMP/aot/src" PREBUILT="$TMP/aot/classes" \
     EXTRA_RES="spike/aot/VsProgram.meta=$TMP/aot/wasm/spike/aot/VsProgram.meta" \
     bash "$SPIKE/build-runner.sh" "$SIS" "$TMP/runner-work" "$TMP/c" none
