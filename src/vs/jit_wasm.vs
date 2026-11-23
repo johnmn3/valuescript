@@ -75,6 +75,7 @@
 
 (declare w1-emit-interned)              ;; slice-strings: string/keyword slab-intern leaf
 (declare w5-floor-row)                  ;; THE READ FLOOR AT THE SCOPE: w5-aget? asks it before its defn (the mint, MEASURED)
+(declare w5-holds-kids?)                ;; w5-holds?'s fallback arm, defined after it
 
 ;; ── spine node-accessors — pure .vs over the kernel reads ir-get / ir-nth /
 ;; ir-count. Same-name defns SHADOW any host registration of the same
@@ -10732,7 +10733,19 @@
         (= tn 0x4e4c5020) (or (w5-any-n? (fn [i] (bind-init node i)) (fn [a] (w5-holds? a lh lh)) (nbinds node))   ;; inits run at our depth
                               (and (not (w5-ci? node)) (w5-holds? (ir-body node) c lh)))                       ;; a body in a scope of its own: its own
         (= tn 0x4e524543) (w5-any-n? (fn [i] (w5-recur-arg node i)) (fn [a] (w5-holds? a lh lh)) (recur-argc node))
-        :else true))))
+        ;; no inline read here: a var's root (IRSymRef, VarRef), a quote, a nested fn (its body opens its own scopes, each
+        ;; decided by its own w5-emit-sc-open-for). Was `:else true` with the arms below: the speed gate's probe marked its
+        ;; message loop for a `.charCodeAt` and its output loop for a var ref (MEASURED, F2 probe pair 843b03a1)
+        (or (= tn 0x4e53594d) (= tn 0x4e565246) (= tn 0x4e515420) (= tn 0x4e464e20)) false
+        ;; an interop is read like an aget (a field may be a store-ruled slot): held unless consumed, its operands held
+        (= tn 0x4e494e54) (or (not c) (w5-holds-kids? node tn lh))
+        :else (w5-holds-kids? node tn lh)))))
+;; any child of a node w5-holds? has no arm for holds an aget's value: each is an operand the node may keep (c false)
+(defn w5-holds-kids? [node tk lh]
+  (or (w5-any-n? (fn [i] (ir-get node (w7i-node-ref tk i))) (fn [k] (w5-holds? k false lh)) (w7i-node-ref-count tk))
+      (w5-any-n? (fn [i] (ir-get node (w7i-seq-ref tk i)))
+                 (fn [s] (and (not (nil? s)) (w5-any-n? (fn [j] (ir-nth s j)) (fn [k] (w5-holds? k false lh)) (ir-count s))))
+                 (w7i-seq-ref-count tk))))
 (defn w5-scope-reads? [node lh] (w5-holds? node true lh))      ;; the region marks its scope when an aget's value may be held
 (defn w5-sc-open-mark? [mb env body]
   (and (not (nil? body)) (>= (numbox-scratch mb) 0) (>= (w5-floor-row) 0) (w5-scope-reads? body (>= (w5-hold-fi env) 0))))
