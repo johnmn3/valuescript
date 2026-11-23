@@ -131,6 +131,7 @@ pre-mint tree — checked: the serial rows replayed into it give `/home/user/w/u
   `order` lines counting the session's whole prefix (§5 fixes them).
 
 ## 5. The determinism fix (2026-11-23)
+
 Probe image `/home/user/w/gS/L2/link/byform.wasm` (VALID 8f222b30): 4eb1eceea1's per-form gensyms + boot.vs (every
 pending root framed in the loader's flavor; `emit <k> <m>` frames slice k of m). records.py under `write --forms`:
 `order` a rank in the form; one closure copy by canonical bytes; every closure its own record, homed at the earliest
@@ -138,10 +139,10 @@ request whose definition names it; a definition framed by reach homed in its nam
 pos marks by canonical offset and none written (their presence followed the framing request); the merge keeps the
 earliest home. Bases without the lists' records (`/home/user/w/gS/proof5/p*.verify7`):
 
-| eve files 1-60 / 1-75, serial against split | files differing | cross-copies | E rows | wall serial / split |
-|---|---|---|---|---|
-| before (w19, old records.py) | 523 / — | 459 / — | 0 | 497 / 359 s |
-| after | **0 / 0** | **0 / 0** | 0 | 556 / 294 s · 1,410 / 613 s |
+| eve files 1-60 / 1-75, serial against split | files differing | cross-copies | E rows | wall serial / split         |
+| ------------------------------------------- | --------------- | ------------ | ------ | --------------------------- |
+| before (w19, old records.py)                | 523 / —         | 459 / —      | 0      | 497 / 359 s                 |
+| after                                       | **0 / 0**       | **0 / 0**    | 0      | 556 / 294 s · 1,410 / 613 s |
 
 The 75 hold a gensym leaf: eve.core/caching-hash's `h__f1272908738_0__auto__`, byte-identical in both trees
 (4eb1eceea1 holds). The sliced emit (60 files, 4 slices: 0 E, longest session 404 s against 528 s) is NOT identical

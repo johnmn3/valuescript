@@ -4,7 +4,7 @@
 (println (vec (sequence (comp (mapcat (fn [_] (range 3))) (partition-all 2)) [1 2])))
 (println (vec (sequence (comp (mapcat range) (mapcat (fn [x] [x]))) [1 2 3 4])))
 (println (vec (sequence (comp (mapcat (fn [_] (range 100))) (take 3)) [1 2])))
-(println (reduce + 0 (sequence (comp (mapcat (fn [x] (range x))) (map inc)) [100 0 40])))
+(println (reduce + 0 (sequence (comp (mapcat range) (map inc)) [100 0 40])))
 (println (nth (sequence (mapcat (fn [x] [x (* 10 x)])) (range 100)) 21))
 (println (first (sequence (mapcat (fn [_] (range 100000))) [1 2 3])))
 (let [f (fn ([] :zero) ([a] [:one a]) ([a b] [:two a b]) ([a b c] [:three a b c]) ([a _b _c d & more] [:many a d more]))

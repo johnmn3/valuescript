@@ -207,6 +207,12 @@ gate itself (Eve's own Phase 2 lane owns vendor/eve's source
 repo). The counts above stay on record so the exception is a
 measured one, not a blind spot.
 
+The same exception covers dprint (`dprint.json` `"excludes": ["vendor/**"]`, added 2026-11-23 with the operator's
+approval): a vendored tree's Markdown is byte-synced too, and `vendor/eve-text/PIN` pins its README by hash, so
+formatting it here would break the pin. Measured when added: one vendored Markdown file failed `dprint check`
+(`vendor/eve-text/README.md`). `bench/jolt/` (an upstream copy of jolt's benchmark suite) is excepted from Splint
+the same way — its reason is in `.splint.edn`'s header.
+
 ## 7. Out-of-stack surfaces, counted not skipped
 
 - JS (.js/.mjs/.cjs): 75 files. No fleet checker reads JS; the
