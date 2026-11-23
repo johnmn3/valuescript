@@ -1,9 +1,54 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-23, 11:50 AM ET.
+Last updated 2026-11-23, 12:12 PM ET.
 
-## Verdict
+## Steps 1–3 GREEN with the F1 stub patch (operator ruling, 2026-11-23)
+
+Operator, verbatim: "Go ahead and try to knock those out. Choose the faster of the options for those questions. Patch
+teavm where necessary to get chicory running on it."
+
+The faster arm of each fork was taken:
+
+| fork | arm taken | why it is the faster one |
+|---|---|---|
+| F1 | two sister stubs, not a Chicory change | two files in the sister's existing gap-fill mechanism; no rebuild of Chicory |
+| F2 | Node, the sister's own `run-gc.js` | needs no build at all (the C host needs a cargo-built wasmtime v50 C API) |
+| F3–F6 | SPEC's choices stand: Java entry, `_start`'s output, minimum WASI, one thread | already built |
+
+**The patch.** `spike/chicory-selfhost/sister-patches/` holds files at their sister paths, so they port to atom.broker's
+`multi-bodied/teavm/` unchanged. `build-runner.sh` compiles them with the sister's own `stubs/`. `SISTER_PATCHES=0`
+rebuilds the pinned sister, i.e. the kill below.
+- `stubs/org/teavm/classlib/java/lang/invoke/TVarHandle.java`: the static fences only (`fullFence`, `acquireFence`,
+  `releaseFence`, `loadLoadFence`, `storeStoreFence`), each a no-op. That is exact in a one-thread TeaVM body: there is
+  no other agent whose view of memory a fence could order.
+- `stubs/org/teavm/classlib/java/security/TDigestInputStream.java`: the JDK contract over the sister's SHA-256
+  `TMessageDigest`. Bytes read while the stream is on feed the digest. The fork's `TFilterInputStream.read(byte[])`
+  routes through `read(byte[], int, int)`, so the override sees every byte.
+
+| step | result (this box, 2026-11-23) |
+|---|---|
+| 1 build | `BUILD-MS 9102 classes 780 severe 0`, `ASYNC-CLOSURE roots 2 async 77 reachable 4944`. `classes.wasm` 3,888,777 B, 21 s wall, 12:03:51 PM ET. R2 (the shadowed `sun.misc.Unsafe` fallback) passed analysis once unshadowed. |
+| 2 host → R → A | `node run-gc.js classes.wasm add` → `add 42`, exit 0. Load 141.6 ms, main 19.7 ms, 331 ms wall. |
+| 3 host → R → P | `node run-gc.js classes.wasm vs p.wasm` → stdout exactly `add3 42` / `kerr 7` / `exit 0`, exit 0. Runner's own timings: parse 570 ms, instantiate 33 ms, `_start` 103,152 ms; 103.9 s wall. |
+
+So the VS contract program runs inside the TeaVM-compiled Chicory with the same output as wasmtime. The guest's exnref
+EH (`kerr` throws through `try_table`) and its shared-memory atomics ran in the interpreter, not stubbed.
+
+**Spike numbers, one interpretive layer** (SPEC D8), for the same `p.wasm` `_start`:
+
+| host | time |
+|---|---|
+| wasmtime | 656 ms whole run |
+| Chicory on HotSpot | 7,326 ms |
+| Chicory compiled by TeaVM → WasmGC → V8 (node v22.23.5) | 103,152 ms |
+
+The last is about 14× Chicory on HotSpot. The 77 coroutine-transformed methods (R7) are an unmeasured suspect, not a
+finding.
+
+The earlier verdict below stands as the measurement of the sister *as pinned*.
+
+## Verdict — the sister as pinned (8023e82ae, no patches)
 
 **Step 1: KILLED, measured.** Chicory 1.7.5's interpreter core does not compile through the TeaVM sister at
 `8023e82ae`. TeaVM reports **3 severe problems**, and the sister's driver exits 2 (`driver/spike/Build.java:92`):

@@ -57,10 +57,19 @@ FORK_CP=$("$SIS/fork-classpath.sh" "$FORK")
 FORK_CLASSLIB=$(echo "$FORK_CP" | tr ':' '\n' | grep -E 'classlib/build/libs/classlib-[^/]*\.jar$' | head -1)
 test -n "$FORK_CLASSLIB" || { echo "build-runner.sh: fork classlib jar not found in FORK_CP" >&2; exit 1; }
 
-# 2. stubs, driver, generators (build.sh:102-115, verbatim)
+# 2. stubs, driver, generators (build.sh:102-115, verbatim), plus the
+# spike's sister patches: files at their sister paths under sister-patches/
+# (STATUS.md lists them). A stub patch compiles with the sister's stubs/,
+# exactly as the same file placed in stubs/ would. SISTER_PATCHES=0 builds
+# the sister as pinned (the step-1 kill).
+PATCH_STUBS=()
+if [ "${SISTER_PATCHES:-1}" = 1 ] && [ -d "$HERE/sister-patches/stubs" ]; then
+  mapfile -t PATCH_STUBS < <(find "$HERE/sister-patches/stubs" -name '*.java')
+  say "sister patches (stubs): ${#PATCH_STUBS[@]}"
+fi
 say "compiling stubs, driver, generators"
 rm -rf "$WORK/c" && mkdir -p "$WORK/c"/{stubs,driver,gen,plugin,table,res,app}
-$JC -d "$WORK/c/stubs" -cp "$FORK_CP" $(find "$SIS/stubs" -name '*.java' -not -path '*/org/xml/*')
+$JC -d "$WORK/c/stubs" -cp "$FORK_CP" $(find "$SIS/stubs" -name '*.java' -not -path '*/org/xml/*') ${PATCH_STUBS[@]+"${PATCH_STUBS[@]}"}
 $JC -nowarn --release 8 -d "$WORK/c/stubs" -cp "$FORK_CP" $(find "$SIS/stubs/org/xml" -name '*.java')
 mkdir -p "$WORK/c/stubs/META-INF"
 cp "$SIS/stubs/META-INF/teavm.properties" "$WORK/c/stubs/META-INF/teavm.properties"
