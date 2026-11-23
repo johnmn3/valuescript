@@ -1528,3 +1528,22 @@ Records: harvest core.vs, interop.vs, analyzer.vs (the deleted vavs.interop/cons
 their source is unchanged); then linkstream, one byform-link, byform-land; the nine files copied into the worktree for
 the runs only (not committed). Measured: vanilla_main VS_F6=0 fold-ms 1 and 4 workers, VS_TUPLE unset vs lit, load
 beside; attr3.vs fold-full B/row both arms; small_vector_tuple_test, door_tuple_test.
+**Outcome (~2:40 AM ET).** Probe pair b8e877961a6c3560 (core 50989eb5b322ac89), built from e2df753b4e: linkstream 5 s, byform-link
+9:50 (byform VALID, arm check CLEAN), byform-land 4:44 — its SPEED-GATE read 6.62 s against CP17's 6.35 s, ratio 1.04
+over the 1.034 tolerance, at load 6 (a probe is not a landing; the gate's STOP is recorded, not chased). The nine files
+were copied into the worktree for the runs only and restored to CP17 after. vanilla_main VS_F6=0, v500k, chunk 20,000,
+`vs mesh`, fold-ms (load beside):
+| pair · VS_TUPLE | 1 worker | 4 workers |
+|---|---|---|
+| CP17 | 5,835 · 5,893 (5.6–6.1) | 5,476 · 4,391 (5.8–6.0) |
+| probe, unset | 5,227 · 5,250 (6.1–6.8) | 3,552 · 4,424 (6.5–6.8) |
+| probe, lit | 5,438 · 5,252 (6.6–6.7) | 4,702 · 4,134 (6.8) |
+attr3.vs fold-full: 1,343 B a row on all three; the per-class allocations IDENTICAL (2 class-7 a row, 0 class-6) — the
+door never runs in this fold. The lowering fires (VS_TUPLE=lit, `(defn f [a] [(+ a 0) 2])` → rt-tuple? true), but the
+fused fold does not build its stats from add-row's literal: F5's row machinery (macros.vs -agg-row-step, tier 1's helper
+/ tier 2's inlined probe machine over the PSCR table, PLAN §2.D) carries the row's values itself — so the 1,152 B a row is
+that machinery's, and the next unit is there (the helper's / promotion's value build), not at the literal.
+Tests on the probe pair: small_vector_tuple_test 61 passed, 2 failed — the long tuple: (bit-shift-right e 31) reads the
+low 32 bits only, so 4294967296 classed int32 and stored 0 (fixed in source: the compares, STALE); door_tuple_test 38
+passed, 4 failed — the same 38 / 4 on CP17 (pre-existing; one shown: `(= [1.5 2 3 4] :v)`, a misplaced paren in the
+test's own last assertion).

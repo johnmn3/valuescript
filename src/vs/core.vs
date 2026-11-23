@@ -17416,7 +17416,9 @@
 ;; class holding both (1 and 5 join to 5; any 0 is 0)
 (defn prog-h-tup-class [e]
   (if (= (rt-nkind e) 0)
-    (let [h (bit-shift-right e 31)] (if (= h 0) 1 (if (= h -1) 1 5)))   ;; the int range by its sign word: no wide constant
+    ;; the int range by compares: a sign-word test (bit-shift-right e 31) reads the low 32 bits only — MEASURED on the
+    ;; C11 probe pair b8e87796 (2026-11-23): 4294967296 classed int32 and stored as 0 (small_vector_tuple_test)
+    (if (< e -2147483648) 5 (if (< 2147483647 e) 5 1))
     0))
 (defn prog-h-tup-join [a b]
   (if (= a b) a (if (= a 0) 0 (if (= b 0) 0 5))))
