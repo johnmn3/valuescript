@@ -40,3 +40,18 @@
 (timed "string-eq" (fn [] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (= tag "\u0000vs.repl/recur") (inc s) s)) s))))
 (def fs (atom {"user/f" (fn [x] (inc x))}))
 (timed "global-fn-call" (fn [] (loop [i 0 s 0] (if (< i n) (recur (inc i) ((get @fs "user/f") s)) s))))
+;; the codemod's own operations (cohost rewrite.cljc rewrite / rw): a binding of dynamic vars around the walk, their
+;; reads per node, with-meta / meta per collection, mapv / into / apply list over a form's items, volatile!
+(def ^:dynamic *d1* 1)
+(def ^:dynamic *d2* 2)
+(timed "binding-2-read" (fn [] (loop [i 0 s 0] (if (< i n) (recur (inc i) (binding [*d1* i *d2* 1] (+ s *d2*))) s))))
+(timed "dyn-read" (fn [] (loop [i 0 s 0] (if (< i n) (recur (inc i) (+ s *d1*)) s))))
+(def frm '(defn fq [x] (let [a (inc x)] (if (pos? a) (* a 2) (- a)))))
+(timed "with-meta-list" (fn [] (loop [i 0 x nil] (if (< i n) (recur (inc i) (with-meta (apply list [1 2 3]) {:line i})) (meta x)))))
+(timed "meta-read" (fn [] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (meta frm) (inc s) s)) s))))
+(timed "mapv-3" (fn [] (loop [i 0 x nil] (if (< i n) (recur (inc i) (mapv inc [1 2 3])) x))))
+(timed "into-map-2" (fn [] (loop [i 0 x nil] (if (< i n) (recur (inc i) (into {} [[:a i] [:b 2]])) x))))
+(timed "volatile" (fn [] (loop [i 0 v (volatile! 0)] (if (< i n) (do (vswap! v inc) (recur (inc i) v)) @v))))
+(defn walk [x] (cond (seq? x) (with-meta (apply list (map walk x)) (meta x)) (vector? x) (with-meta (mapv walk x) (meta x)) :else x))
+(def n2 (quot n 100))
+(timed "walk-defn-form (x100)" (fn [] (loop [i 0 x nil] (if (< i n2) (recur (inc i) (walk frm)) x))))
