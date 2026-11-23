@@ -9,6 +9,7 @@ Last updated 2026-11-23, 5:14 PM ET (the section below); before it, 4:21 PM ET. 
 
 The ruling ("I don't want any bash or python in our pipeline") applied to this lane's own tools first. MEASURED at
 this merge (before 6:32 PM ET, its commit):
+
 - **`aot/build.c`** replaces the bash `aot/build`: `cc -o aot/out/build aot/build.c && aot/out/build` builds vs-load,
   vs-aot, vs-interp, vs-embed-native, the module compiler's classes and the two test drivers in **5.5–5.6 s** — the
   pinned Endive jar fetched into a fresh cache and its pin checked within that. No shell runs: every child (cc, javac,
@@ -27,13 +28,13 @@ this merge (before 6:32 PM ET, its commit):
 - **M6 merged** (`wip/m6-interp`), on ABI 4: ModI's IR carries each defined global's mutability, vs-interp builds
   `gsigs` from it. The three compiled-tier defects it found are fixed (`9eaa97edb6`) — the five failures of its own run
   now pass.
-The builder-session A/B is C too (`aot/test/embed/builder-ab.c`, replacing `builder-ab.py` and the bash
-`measure-builder`; `--measure` is the latter): against vs-embed on wasmtime with the builder's ABI-4 native object
-(built by `vs-aot --build` in 270 s, 3 cc jobs beside two agents, published 6:37:35 PM ET), **ecall mode 252 rows and
-exec mode 100 rows, ROWS MATCH** (the M3 agent's counts). Native walls 2.0 s / 1.8 s against wasmtime's 1.4 / 0.7 s
-here: the record cache was cold for the new key, every record built in the run. No bash or Python is left in this
-lane's pipeline; the spike's earlier TeaVM-route scripts (`build-runner.sh`, `aot-compile.sh`,
-`apply-sister-patches.sh`) and `provider/vs-build` remain, called by nothing on the native path.
+  The builder-session A/B is C too (`aot/test/embed/builder-ab.c`, replacing `builder-ab.py` and the bash
+  `measure-builder`; `--measure` is the latter): against vs-embed on wasmtime with the builder's ABI-4 native object
+  (built by `vs-aot --build` in 270 s, 3 cc jobs beside two agents, published 6:37:35 PM ET), **ecall mode 252 rows and
+  exec mode 100 rows, ROWS MATCH** (the M3 agent's counts). Native walls 2.0 s / 1.8 s against wasmtime's 1.4 / 0.7 s
+  here: the record cache was cold for the new key, every record built in the run. No bash or Python is left in this
+  lane's pipeline; the spike's earlier TeaVM-route scripts (`build-runner.sh`, `aot-compile.sh`,
+  `apply-sister-patches.sh`) and `provider/vs-build` remain, called by nothing on the native path.
 
 ## Interpreter tier (M6) — a module runs at once, interpreted; its hot functions are swapped to native code
 
@@ -43,6 +44,7 @@ cores shared with other lanes (cc jobs capped at 2, `VS_ENGINE_JOBS=2`). Every o
 wasmtime's and every exit code compared; times are wall clock unless marked `--stats` (the interpreter's own clock).
 
 **The pieces** (all new; `vsmod.h`, `vs-load.c`, `ModC.java` and `vs-engine` are unchanged):
+
 - `emit-c/spike/modc/ModI.java` — the front end. Endive parses and validates; ModC's one pass per function (type stack,
   control stack) writes a register bytecode instead of C: each local and each operand-stack depth is a 64-bit frame
   slot, an instruction names its slots (destination first). `local.get` and constants push no code (the stack entry
@@ -73,11 +75,11 @@ callee directly (no adapter) when the ref still holds that signature's ENTRY ada
 
 **M1 — p.wasm interpreted end to end: green.** stdout `add3 42\nkerr 7\n` `cmp`-identical, exit 0.
 
-| p.wasm (7 alternating rounds, 6:00 PM ET) | wall | |
-|---|---|---|
-| interpreted (`vs-interp p.vsi`) | 203–288 ms, median 249 | `--stats`: first instruction at 1.7–2.3 ms (IR map + parse + instantiate ~1.8 ms, init 0.2 ms), run ~245 ms |
-| native (`vs-load` + m.so) | 21–40 ms, median 24 | |
-| wasmtime, precompiled | 32–62 ms, median 34 | |
+| p.wasm (7 alternating rounds, 6:00 PM ET) | wall                   |                                                                                                             |
+| ----------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------- |
+| interpreted (`vs-interp p.vsi`)           | 203–288 ms, median 249 | `--stats`: first instruction at 1.7–2.3 ms (IR map + parse + instantiate ~1.8 ms, init 0.2 ms), run ~245 ms |
+| native (`vs-load` + m.so)                 | 21–40 ms, median 24    |                                                                                                             |
+| wasmtime, precompiled                     | 32–62 ms, median 34    |                                                                                                             |
 
 The run executes 136.9 M bytecode instructions and 3.53 M interpreted calls (p.wasm's startup is SHA-256-heavy: add,
 xor, rotr, and). The IR: 5,150,208 B, 1,125,455 code words, widest frame 123 slots. Getting it: ModI 1.31–1.36 s
@@ -96,13 +98,13 @@ not attempted here (p.wasm's, 12× smaller, takes 37 s).
 **M2 — mixed mode: green.** p.wasm with part of its functions compiled (`--so m.so --compiled <spec>`), all
 `cmp`-identical, exit 0 (`--stats` run times):
 
-| compiled at load | run | interp→interp | interp→compiled/host | compiled→interp |
-|---|---|---|---|---|
-| none (9,575 interpreted) | 282 ms | 3,529,461 | 6 | 1 |
-| every 4th (`3%4=0`, 2,393) | 48 ms | 413,535 | 188,951 | 13 |
-| odd indices (4,788) | 20 ms | 541 | 522 | 17 |
-| even indices (4,787) | 19 ms | 4,377 | 9,579 | 4 |
-| all | 18 ms | 0 | 0 | 0 |
+| compiled at load           | run    | interp→interp | interp→compiled/host | compiled→interp |
+| -------------------------- | ------ | ------------- | -------------------- | --------------- |
+| none (9,575 interpreted)   | 282 ms | 3,529,461     | 6                    | 1               |
+| every 4th (`3%4=0`, 2,393) | 48 ms  | 413,535       | 188,951              | 13              |
+| odd indices (4,788)        | 20 ms  | 541           | 522                  | 17              |
+| even indices (4,787)       | 19 ms  | 4,377         | 9,579                | 4               |
+| all                        | 18 ms  | 0             | 0                    | 0               |
 
 Compiled code calls its own module's functions as C calls (ModC), so inside one module the compiled → interpreted
 crossings are the ones through `call_indirect`, exports and imports; the two-module case (`link-lib` + `link-app`)
@@ -114,14 +116,14 @@ is swapped at once when the compiled build is loaded (`--so`), else a background
 swaps every function that crossed meanwhile. `hot-loop.wasm 200000` (one function, 1000 xorshift rounds a call; 5:58
 PM ET, 3 rounds):
 
-| hot-loop 200000 | wall |
-|---|---|
-| wasmtime | 377–413 ms |
-| native (`vs-load`) | 364–399 ms |
-| interpreted | 2,392–2,628 ms |
+| hot-loop 200000                              | wall                                                                                     |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| wasmtime                                     | 377–413 ms                                                                               |
+| native (`vs-load`)                           | 364–399 ms                                                                               |
+| interpreted                                  | 2,392–2,628 ms                                                                           |
 | promoted, cold module cache (threshold 1000) | 669–682 ms: hot at 0.2 ms; vs-engine (JVM + emit + cc) 344–352 ms; swapped at 344–352 ms |
-| promoted, warm cache | 337–411 ms: vs-engine's cache hit 26–30 ms, swapped at 27–30 ms |
-| promoted, `--so` preloaded | 369–392 ms: swap latency 0.001 ms |
+| promoted, warm cache                         | 337–411 ms: vs-engine's cache hit 26–30 ms, swapped at 27–30 ms                          |
+| promoted, `--so` preloaded                   | 369–392 ms: swap latency 0.001 ms                                                        |
 
 Speed before and after the swap, from the cold run: 24,734,128 calls + back-edges (24.7 k calls) interpreted in
 348 ms, 14.1 µs a call; the remaining 175 k calls in ~330 ms, ~1.9 µs a call (native and wasmtime: 1.8–2.0 µs).
@@ -143,6 +145,7 @@ exception, a trap inside `try_table`, `proc_exit`), `args-exit`, `hot-loop`, `ta
 refuses `table.copy`), `link-lib` + `link-app`. The five failures are all on the compiled tier, re-derived at this
 tree (ModC.java, vs-load.c and vs-engine identical to `6937fee02d`), fresh builds in a fresh cache, and each fixed by
 a diff verified on patched copies (the diffs are in the lane's report; not applied here, the files are another lane's):
+
 1. **ModC: unsigned trapping truncations go through a signed C type.** `i32.trunc_f64_u(3000000000.5)` and
    `i32.trunc_f32_u(3e9)` give `0x80000000` (wasmtime `0xb2d05e00`); `i64.trunc_f64_u(9.3e18)` gives
    `0x8000000000000000` (wasmtime `0x81103cb9fb220000`). The `TRUNC` macro returns `(R) x` with `R` signed; the fix
@@ -157,6 +160,7 @@ a diff verified on patched copies (the diffs are in the lane's report; not appli
 **Limits, named.** Interpreted p.wasm is ~7× wasmtime (it is the startup the compiled tier exists for). The IR is a
 separate step (ModI, a JVM) and is not cached by content yet. One guest thread, as vs-load. A build that the program
 outlives is left to finish as its own process.
+
 ## The CLI on the native engine — vs run and a vs test slice, A/B against wasmtime (5:42–5:47 PM ET)
 
 `WASMTIME_BIN` = `aot/vs-engine` (the CLI's own engine variable), the real wasmtime 45.0.1 behind it for misses;
@@ -164,19 +168,19 @@ outlives is left to finish as its own process.
 63 s) and the source-map tool (26 s) native; every test program itself on wasmtime (a miss: programs are not built
 natively by default).
 
-| run | native engine | wasmtime | result |
-|---|---|---|---|
-| `vs run p.vs`, 3 alternating rounds, load 2.2 | 1,580–1,701 ms | 2,078–2,119 ms | stdout identical, rc 0 |
-| `vs test -v` on 10 files (apply, arity, assoc, async, atom, bigint, binary-abi, bit-ops, bool-box, bug1) | 161 s | 174 s | **verdicts identical**: 9 PASS; `binary_abi_test` WALLED on both (compile over its 60 s bound, box loaded by an agent's builds) |
+| run                                                                                                      | native engine  | wasmtime       | result                                                                                                                          |
+| -------------------------------------------------------------------------------------------------------- | -------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `vs run p.vs`, 3 alternating rounds, load 2.2                                                            | 1,580–1,701 ms | 2,078–2,119 ms | stdout identical, rc 0                                                                                                          |
+| `vs test -v` on 10 files (apply, arity, assoc, async, atom, bigint, binary-abi, bit-ops, bool-box, bug1) | 161 s          | 174 s          | **verdicts identical**: 9 PASS; `binary_abi_test` WALLED on both (compile over its 60 s bound, box loaded by an agent's builds) |
 
 **The fast loop's session** (`toolchain/session-start.py exec`, three evals: a `defn`, its call, a lazy seq; the
 shim first on PATH; 5:51–5:55 PM ET, box quiet): rows equal to wasmtime's, timing fields blanked (the only other
 line, `RECORDS-BUNDLE`, is the first run's one-time bundle build).
 
-| baseline | native | wasmtime | evals (D rows), native / wasmtime |
-|---|---|---|---|
-| `--no-cwasm` (both from the .wasm) | 1,619–1,794 ms | 2,096–2,224 ms | 148–163 / 197–284 ms |
-| THE IMAGE (the lanes' setup: wasmtime from the precompiled .cwasm; native through its `.key`) | 1,561–1,687 ms | 1,826–1,933 ms | 144–179 / 170–204 ms |
+| baseline                                                                                      | native         | wasmtime       | evals (D rows), native / wasmtime |
+| --------------------------------------------------------------------------------------------- | -------------- | -------------- | --------------------------------- |
+| `--no-cwasm` (both from the .wasm)                                                            | 1,619–1,794 ms | 2,096–2,224 ms | 148–163 / 197–284 ms              |
+| THE IMAGE (the lanes' setup: wasmtime from the precompiled .cwasm; native through its `.key`) | 1,561–1,687 ms | 1,826–1,933 ms | 144–179 / 170–204 ms              |
 
 About 15 % on the session's evals against the lanes' own baseline — less than the builder's ~2× on `count`; where the
 rest of an eval's time goes is not measured yet.
@@ -212,11 +216,11 @@ kcall kecall`, and the delta frame under `--exec-load abi` (not the pairlink fla
 
 **Rows against vs-embed on wasmtime 45.0.1** (`aot/test/embed/`, normalized: timing fields blanked, nothing else):
 
-| A/B | rows | differ |
-|---|---|---|
-| `ab.py`: a small image + 13 records + a kernel record — every §3 class, §4 fill (rows 2, 3, 4), form at load, unreachable / divide / out-of-bounds / stub traps, a throw caught across modules and one uncaught, spawn + xcall, kload/kcall (i64 param), a refused second kload, kecall (5:44 PM ET, the `aot/build` binary) | 83 | **0** |
-| `builder-ab.py`, the builder's `session session.vs`: T-edit's 8 edits + 4 defs, call, spawn, xcall (5:39 PM ET; again cold and warm 5:42 PM ET) | 252 | **0** |
-| `builder-ab.py --mode exec`, `session exec lazy print` + `--exec-load abi`: 10 evals, 13 rows filled by the builder's own `vr-row-alloc`/`vr-row-record` (5:40 PM ET) | 100 | **0** |
+| A/B                                                                                                                                                                                                                                                                                                                          | rows | differ |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ------ |
+| `ab.py`: a small image + 13 records + a kernel record — every §3 class, §4 fill (rows 2, 3, 4), form at load, unreachable / divide / out-of-bounds / stub traps, a throw caught across modules and one uncaught, spawn + xcall, kload/kcall (i64 param), a refused second kload, kecall (5:44 PM ET, the `aot/build` binary) | 83   | **0**  |
+| `builder-ab.py`, the builder's `session session.vs`: T-edit's 8 edits + 4 defs, call, spawn, xcall (5:39 PM ET; again cold and warm 5:42 PM ET)                                                                                                                                                                              | 252  | **0**  |
+| `builder-ab.py --mode exec`, `session exec lazy print` + `--exec-load abi`: 10 evals, 13 rows filled by the builder's own `vr-row-alloc`/`vr-row-record` (5:40 PM ET)                                                                                                                                                        | 100  | **0**  |
 
 Controls: two wasmtime runs of each builder stream differ in 0 rows (the session is deterministic, so a native
 difference would be real). vs-embed needs `VS_EMBED_NO_SIGNALS=1` for the small A/B: an out-of-bounds trap in a call
@@ -224,12 +228,12 @@ made from its read point ends wasmtime 45.0.1 in its own assertion `fault.is_non
 
 **T-edit** (`test/embed/measure-builder`, idle box, both embedders on cores 2–3, 5:41:57–5:42:01 PM ET; D rows, ms):
 
-| per ecall | wasmtime (vs-embed, .cwasm) | native, records built (cold cache) | native, records cached |
-|---|---|---|---|
-| first request (the image's start + first compile) | 452 | 399 | 364 |
-| edits 2–11, end to end | 86–119 | 118–152 (69–70 where the record's bytes repeat) | **69–107** |
-| of which compile in THE SESSION (median) | 83–114 (100.3) | 68–89 (76.7) | 68–106 (82.0) |
-| of which load (2 records) | 2.5–4.9 | 41–70 | 0.37–0.86 |
+| per ecall                                         | wasmtime (vs-embed, .cwasm) | native, records built (cold cache)              | native, records cached |
+| ------------------------------------------------- | --------------------------- | ----------------------------------------------- | ---------------------- |
+| first request (the image's start + first compile) | 452                         | 399                                             | 364                    |
+| edits 2–11, end to end                            | 86–119                      | 118–152 (69–70 where the record's bytes repeat) | **69–107**             |
+| of which compile in THE SESSION (median)          | 83–114 (100.3)              | 68–89 (76.7)                                    | 68–106 (82.0)          |
+| of which load (2 records)                         | 2.5–4.9                     | 41–70                                           | 0.37–0.86              |
 
 Per record (24 loads per run, `VS_EMBED_NATIVE_TIMES=1`): emit 1.4–29 ms (median 3.1), cc 37–58 ms (median 47), dlopen
 39–74 µs (a cache hit: 2–156 µs), instantiate 75–318 µs (median 109; a worker without an image: 6–23 µs), fill 0–17 µs
@@ -241,7 +245,8 @@ side: 41–70 ms of load) where wasmtime compiles one in 0.8–3.1 ms (its L row
 against 100.3). Every edit is under the 1 s T-edit bar.
 
 **Not done / gaps, named:**
-- A global import is bound without a type or mutability check: vsmod.h's descriptor carries no type for a *defined*
+
+- A global import is bound without a type or mutability check: vsmod.h's descriptor carries no type for a _defined_
   global, so a mismatch wasmtime refuses (`global types incompatible: expected immutable global, found mutable global`,
   MEASURED with the kernel fixture's first draft) binds natively. Memory and table import limits are not checked either
   (the descriptor has them; not implemented). Records the session emits never hit these.
@@ -259,10 +264,10 @@ learned `memory.atomic.wait32/64`/`notify` (its last two unsupported opcodes) an
 Built and run by the native loader, its verbs are byte-identical to wasmtime 45.0.1 (this box, 2026-11-23,
 ~4:50–5:06 PM ET — reconstructed from the build timeline, not logged):
 
-| builder verb, p.vs | native | wasmtime 45.0.1 (its module cache warm) | output |
-|---|---|---|---|
-| `count` | 289–318 ms (stack slots non-volatile); 482–500 ms (volatile) | 739–791 ms | `5`, identical |
-| `compile pair w0:1000000` (the CLI's own invocation) | 974 ms (volatile build, `pl:init` at -O0) | 1,034 ms | 12 files, every sha256 identical; stdout identical |
+| builder verb, p.vs                                   | native                                                       | wasmtime 45.0.1 (its module cache warm) | output                                             |
+| ---------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------- | -------------------------------------------------- |
+| `count`                                              | 289–318 ms (stack slots non-volatile); 482–500 ms (volatile) | 739–791 ms                              | `5`, identical                                     |
+| `compile pair w0:1000000` (the CLI's own invocation) | 974 ms (volatile build, `pl:init` at -O0)                    | 1,034 ms                                | 12 files, every sha256 identical; stdout identical |
 
 Phases of a native run (`VS_LOAD_TIMES=1`): dlopen 0.6–2.4 ms, init (globals, 8,932 data segments) 0.4–0.6 ms; the
 rest is the guest's own work. The first build's stack slots were `volatile` in every function with a `try_table`
