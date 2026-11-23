@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-convey
 source src/vs/core.vs
 span sha256:8f9fc7fbd766e8d2aa0d0b8347eb2279abcdcccb728aebe8582de400593f136b 126
-order 454
 module fn fn.wasm sha256:312b661fb949f4c332fa0e8d157284e7fc451a7f4d10c14847b3d1b8ef670f61 568 kind=1
 module clo-074039d7943c7787 clo-074039d7943c7787.wasm sha256:5a0310fb4def6cc773adb3b4535d3d3c4b9f08163f2b825feb18358891a7ad22 364 kind=1 cid=clo-074039d7943c7787 capc=2 argc=0
 leaf fn 0 "vs.core/prog-h-state-bsnap"

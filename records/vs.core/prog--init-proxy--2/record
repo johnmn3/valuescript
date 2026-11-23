@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--init-proxy--2
 source src/vs/core.vs
 span sha256:f0bf919116ca7919955eccc390fa4386c163a8cb5a5f6bab75426a3e63ba90a1 55
-order 1546
 module fn fn.wasm sha256:94ce54da78dd288f9bef9a5f52ab84b3f43a0595e3ced449f012af0714aa88a1 803 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"

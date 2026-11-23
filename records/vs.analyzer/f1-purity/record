@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-purity
 source src/vs/analyzer.vs
 span sha256:9288432bee0e12df06e38800e5e4d92bdd5749ece984de4bad46797cc2471355 585
-order 274
 module fn fn.wasm sha256:c5fae93b0bfad27b7d7bd7de2ad0d5ad4f6785d70d2519e785c9e056e2caf159 3478 kind=1
 leaf fn 0 "pure"
 leaf fn 1 "form-count"

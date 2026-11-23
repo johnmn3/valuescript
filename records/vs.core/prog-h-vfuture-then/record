@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-vfuture-then
 source src/vs/core.vs
 span sha256:bb63293714d707d53a910a944d6a31a3621a59be810b01e07c56aca6568c83ac 264
-order 21
 module fn fn.wasm sha256:66adf28cca6c9564e7ba4c0c606c75470f4f2ffb5fa1f9a7a7fcfa6ea0fd949f 425 kind=1
 module clo-0a342a94fd9cab2b clo-0a342a94fd9cab2b.wasm sha256:9a57323edbe93c4546ba9f8566bddf18d09a734b55646862b5b13462636c45be 519 kind=1 cid=clo-0a342a94fd9cab2b capc=2 argc=0
 leaf fn 0 "clo-0a342a94fd9cab2b"

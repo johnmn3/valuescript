@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/simple-bindings
 source src/vs/analyzer.vs
 span sha256:b577a4c0ec64328218d3ba3f7b4c035b058bdc032ce2b7b5f947439734a0c0ef 269
-order 207
 module fn fn.wasm sha256:c2ab4f89851fc4aa14b203b307a8c8c5bcbe1cb02524592bc46460298a10ab4d 1274 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "values-equal"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-unported-throw
 source src/vs/analyzer.vs
 span sha256:6c1afe4f80f581d6ac31cd95e4a42558c422ad669a988e782f81b6df2b8e2cb1 690
-order 202
 module fn fn.wasm sha256:7295aa8386043ad3c7fd5d9e3424d455696412dd72275be094507fe7abd14395 845 kind=1
 leaf fn 0 "vs-analyze: unsupported form "
 leaf fn 1 "js-nth"

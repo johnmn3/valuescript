@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-record-e!
 source src/vs/analyzer.vs
 span sha256:622dc6c8369c36fe0d4d8d08f0a025778ba106fa563ec494301ea44674be2745 504
-order 505
 module fn fn.wasm sha256:9397eec8c76ed747dcabc8fc4f024f3710005e46846bdb97f26bba796b852725 1250 kind=1
 leaf fn 0 "vs.analyzer/rd-vars"
 leaf fn 1 "lookup-value"

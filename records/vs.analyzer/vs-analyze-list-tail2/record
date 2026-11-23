@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-analyze-list-tail2
 source src/vs/analyzer.vs
 span sha256:2e5494e485931f02487f2bd0645682a2dcfe0e7e037fb5bd2bfe90d8f7ca0bd2 9493
-order 201
 module fn fn.wasm sha256:5bf9cf1debbb9cb98b3b4506b4efee4669cf36ece1fc6614d7b4e71f267bdbad 14300 kind=1
 leaf fn 0 "vs.analyzer/opt-allow-unresolved"
 leaf fn 1 "vs.analyzer/ns-op-name"

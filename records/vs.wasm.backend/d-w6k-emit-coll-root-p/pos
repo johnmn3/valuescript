@@ -5,18 +5,13 @@ vs-pos 1 relative
 358 2 3 36 3 130
 363 2 3 63 3 96 vs.wasm.backend/d-w6k-emit-lo-eq
 850 2 3 97 3 129 vs.wasm.backend/d-w6k-emit-lo-eq
-860 2 -335 67 -335 80
-873 2 -98 7 -98 41
-907 2 3 97 3 129 vs.wasm.backend/d-w6k-emit-lo-eq
-1298 2 -96 52 -96 119
-1307 2 3 97 3 129 vs.wasm.backend/d-w6k-emit-lo-eq
+1097 2 -337 42 -337 54
+1179 2 3 97 3 129 vs.wasm.backend/d-w6k-emit-lo-eq
 1337 2 3 36 3 130
 1344 2 4 15 4 46 vs.wasm.backend/d-w6k-emit-lo-eq
-1376 2 -99 68 -99 90
-1390 2 4 15 4 46 vs.wasm.backend/d-w6k-emit-lo-eq
-1591 2 -114 92 -114 112
-1673 2 4 15 4 46 vs.wasm.backend/d-w6k-emit-lo-eq
 1831 2 3 9 4 47
 1838 2 5 9 5 33 vs.wasm.backend/d-w6k-emit-lo-eq
+2077 2 -103 34 -103 58
+2159 2 5 9 5 33 vs.wasm.backend/d-w6k-emit-lo-eq
 2305 2 2 3 5 34
 2312 0 0 0 0 0

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/agg-has?
 source src/vs/analyzer.vs
 span sha256:f949242d1cc8da91146cfe723c720ac8877874b00e56f89ccf3c58f5edb8dd6d 858
-order 340
 module fn fn.wasm sha256:2689896d732af1db9b3ea335fafbc4a1773a1bc4d72ec8d6b60a4168203a7717 2477 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

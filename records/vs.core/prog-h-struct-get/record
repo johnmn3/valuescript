@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-struct-get
 source src/vs/core.vs
 span sha256:761b0d0ad44b878860690c586eb0aa923ed28798e31ae7b225fc5cb7d7727230 262
-order 1411
 module fn fn.wasm sha256:137f98fecad620c10abd2725b546ec65d027402b7b7726cf75d5df684dd16376 1138 kind=1
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "values-equal"

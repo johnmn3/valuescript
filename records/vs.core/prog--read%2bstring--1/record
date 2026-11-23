@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--read+string--1
 source src/vs/core.vs
 span sha256:888997b4147daec68745c636520cf7c05e7ea5e864e29fcf734bace2ec46b055 83
-order 569
 module fn fn.wasm sha256:f7f9458057bc14c1db6ab05a025c475b095fd311908232312646efc5197ebf71 485 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-read2"

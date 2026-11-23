@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-struct-name?
 source src/vs/analyzer.vs
 span sha256:730b5b9a0525d94af07718c60ca3e94d5cb4e9a8c5aa2dcb015924f0e552195d 440
-order 260
 module fn fn.wasm sha256:fb7ed765a3d03172ec760067d6038b2f8f7b2fbde5b6a1b9f73992493d04a49e 3083 kind=1
 leaf fn 0 "quote"
 leaf fn 1 "values-equal"

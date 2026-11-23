@@ -7,16 +7,14 @@ vs-pos 1 relative
 527 2 3 41 3 61
 550 2 3 5 8 98
 552 2 4 11 4 21
-621 2 -4 81 -4 103 vs.analyzer/ns-refer-macro
-628 2 4 11 4 21
+647 2 -4 81 -4 103 vs.analyzer/ns-refer-macro
+652 2 4 11 4 21
 689 2 4 7 8 97
 691 2 5 13 5 35 vs.analyzer/local-head?
-909 2 -4 25 -4 45
 952 2 -6 26 -6 50 vs.analyzer/mx-macro-for-head
-957 2 -4 25 -4 45
-979 2 5 13 5 35 vs.analyzer/local-head?
-1046 2 -4 51 -4 71
-1051 2 5 13 5 35 vs.analyzer/local-head?
+977 2 5 13 5 35 vs.analyzer/local-head?
+1009 2 -4 51 -4 71
+1061 2 5 13 5 35 vs.analyzer/local-head?
 1063 2 5 9 7 126
 1070 2 7 19 7 62
 1081 2 7 11 7 125

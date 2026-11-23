@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-sq-special?
 source src/vs/core.vs
 span sha256:6f9048745fab046ab69fe3c6894981350cc351181104ac37eef1bef62c9feefa 685
-order 2907
 module fn fn.wasm sha256:7e4e6d58e40eb0b1e0435966f1162ab751a0bba99de4a241963b36a1643f8a8c 3137 kind=1
 leaf fn 0 "vs.core/prog--namespace--1"
 leaf fn 1 "vs.core/prog--name--1"
@@ -34,4 +33,4 @@ leaf fn 26 "&"
 leaf fn 27 "clojure.core"
 leaf fn 28 "import*"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

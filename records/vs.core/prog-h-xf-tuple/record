@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-xf-tuple
 source src/vs/core.vs
 span sha256:2e56332d1e695d51efa5c97fdf220d35a70ea8453e58440eb5b3945eb5efcd52 169
-order 259
 module fn fn.wasm sha256:4541a16376a07ab74b5bca27afd79d693472396d802fcc9a335f5e58ccf5206a 636 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/prog--seq"

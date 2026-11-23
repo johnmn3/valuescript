@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-typepred-leg
 source src/vs/macros.vs
 span sha256:87c501f9a808d0062fe4b619dfc9a209b5e284a2b4346246f1a4b3faccc0c8cf 280
-order 207
 module fn fn.wasm sha256:7f2b210a0527a840a3d4f978f49fd21f90210883f6ab3400bf419a535bf962ad 2486 kind=1
 leaf fn 0 "satisfies?"
 leaf fn 1 "values-equal"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-m08-missing-var?
 source src/vs/macros.vs
 span sha256:6f1536fefe1c5ea602b7c3252872c76169c583d661d3cc1255f167a4f18731ba 571
-order 404
 module fn fn.wasm sha256:3bd641d9630275190e9a0390931d279e2fe3437d422096432cbe47a2aefb4f13 6753 kind=1
 leaf fn 0 "decimal?"
 leaf fn 1 "vs.macros/-strict-eq"

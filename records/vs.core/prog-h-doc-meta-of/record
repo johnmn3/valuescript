@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-doc-meta-of
 source src/vs/core.vs
 span sha256:738cd0380057b469464f21202b814dd2728cc429c297bc478f6bb23535b72b2d 166
-order 425
 module fn fn.wasm sha256:fea512c5106eb86a3defcf277f46afc65580324c00d7c5fe51e56256323d5ca9 696 kind=1
 leaf fn 0 "vs.core/rt-strlen-gt?"
 leaf fn 1 "vs.core/rt-ssub"

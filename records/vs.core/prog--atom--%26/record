@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--atom--&
 source src/vs/core.vs
 span sha256:6b38c2f452dd0efdab2f0da286d53b54ceb29f049234d74cfe9e33a1400862b7 180
-order 732
 module fn fn.wasm sha256:627717c30b79a17b34393ed0f65400aae92b612159a455b83cd57c1a231fbc93 652 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vec0"

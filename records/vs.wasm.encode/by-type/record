@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.encode/by-type
 source src/vs/wasm/encode.vs
 span sha256:07b1a88107a3027ccc0ef902431b6448a604ba77c8f70e9934e68868f2eb6364 96
-order 31
 module fn fn.wasm sha256:d695952ad0c22b04d0a23838052c0fe6cdb9dd25250a53deebd269daf504db9c 763 kind=1
 leaf fn 0 "\x02:i32"
 leaf fn 1 "values-equal"
@@ -10,4 +9,4 @@ leaf fn 2 "\x02:i64"
 leaf fn 3 "\x02:f32"
 leaf fn 4 "\x02:f64"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

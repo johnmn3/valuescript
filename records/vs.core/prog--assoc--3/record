@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--assoc--3
 source src/vs/core.vs
 span sha256:48759bdbdf3fc6a6da4689f3f4967e487f2a843260ba4123fdf74ef3ff60058a 856
-order 548
 module fn fn.wasm sha256:f7320f2b64299779c5a644e559c0df6d5223d141441305b11d1ee0054483688d 1232 kind=1
 leaf fn 0 "clojure.lang.Associative"
 leaf fn 1 "assoc"

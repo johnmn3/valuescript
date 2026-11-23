@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-hint-code
 source src/vs/macros.vs
 span sha256:8a8fe5fff491dc24cf65b4e8d19955c9b7afb53b951c5e13c233d1c6eb52124b 203
-order 210
 module fn fn.wasm sha256:8b8dfd4f8fef434391468ed0691e4963697dd34b446cbd586266b256387998cc 2342 kind=1
 leaf fn 0 "int32"
 leaf fn 1 "vs.macros/-strict-eq"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-hier-union
 source src/vs/core.vs
 span sha256:ab59a791f73bd6c6c4edb3fbb8f20b0381aa6fad957c490f7fa69b71f6aa6d50 134
-order 851
 module fn fn.wasm sha256:87456633f65305cf9d1a7768675e5b536739a0ebbef7b55da5ee687eff6ea0cd 630 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"

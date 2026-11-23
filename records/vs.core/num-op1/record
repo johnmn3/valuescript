@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/num-op1
 source src/vs/core.vs
 span sha256:aee82cd6dfacd08f08872b74197b0c7e0e92de9e82fc4a70b728d01905ac43eb 401
-order 228
 module fn fn.wasm sha256:16df71b5034bcddd9cb9039ad719dd49a9cdd0c673a821cd4e59adec0b4df650 1972 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "values-equal"

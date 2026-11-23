@@ -2,9 +2,8 @@ vs-record 1
 name vs.jit-wasm/call-fn-node
 source src/vs/jit_wasm.vs
 span sha256:93d3a0f85f79a6cef58ae7fab0d1ff54bea6e0a037852344577bca9249fd5468 45
-order 84
 module fn fn.wasm sha256:4b47c3a12a3691895281a4eeb240ebd34c5a2050f9e7507cde710b894c41f467 359 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

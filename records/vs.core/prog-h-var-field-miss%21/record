@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-var-field-miss!
 source src/vs/core.vs
 span sha256:86539d5b02052b489558e47cc40eeefc608b64a9ce74e52a2e6426c7dc22b236 200
-order 1695
 module fn fn.wasm sha256:92efa6a3c171e8927ca268551ea02c520fde0e1829ce949c045241fdfbfced35 515 kind=1
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "No matching field found: "

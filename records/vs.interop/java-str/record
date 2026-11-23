@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/java-str
 source src/vs/interop.vs
 span sha256:c434ba568da73d1d88049bb830e0869b4f3ba1ee1a91f82962042a83737a4311 144
-order 1000105
+order 1000000
 module fn fn.wasm sha256:2c2c288e616d63b4d84c74d9fa25965feb8cd2293598f3b8f53941547ca9d74b 429 kind=1 arity=65 rest=1
 leaf fn 0 "str"
 leaf fn 1 "lookup-value"

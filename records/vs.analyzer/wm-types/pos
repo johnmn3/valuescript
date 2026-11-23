@@ -5,8 +5,6 @@ vs-pos 1 relative
 401 2 3 13 3 30
 414 2 2 3 14 21
 416 2 4 9 4 19
-499 2 -512 33 -512 122 and
-550 2 4 9 4 19
 553 2 4 5 14 20
 555 2 5 7 5 25
 562 2 4 5 14 20
@@ -14,22 +12,6 @@ vs-pos 1 relative
 576 2 6 7 14 19
 578 2 7 9 14 18
 583 2 -2 57 -2 96 vs.analyzer/wm-first
-620 2 -512 94 -512 120
-751 2 -125 25 -125 66 vs.analyzer/ns-add-def
-756 2 -512 94 -512 120
-822 2 -131 58 -131 83
-867 2 -526 74 -526 91
-872 2 -131 58 -131 83
-944 2 -512 94 -512 120
-1014 2 -2 57 -2 96 vs.analyzer/wm-first
-1075 2 -514 26 -514 87
-1087 2 -2 57 -2 96 vs.analyzer/wm-first
-1186 2 -126 64 -126 104 vs.analyzer/vs-bind-sig-arity
-1191 2 -2 57 -2 96 vs.analyzer/wm-first
-1308 2 -131 40 -131 53
-1312 2 -2 57 -2 96 vs.analyzer/wm-first
-1313 2 -127 25 -126 112
-1325 2 -2 57 -2 96 vs.analyzer/wm-first
 1905 2 7 9 14 18
 1907 2 7 44 7 62
 1914 2 7 9 14 18
@@ -42,14 +24,6 @@ vs-pos 1 relative
 2349 2 10 22 10 70 vs.analyzer/wm-valtypes
 2351 2 10 54 10 69
 2386 2 10 22 10 70 vs.analyzer/wm-valtypes
-2481 2 -509 25 -509 40
-2486 2 10 22 10 70 vs.analyzer/wm-valtypes
-2709 2 -512 38 -512 60
-2714 2 10 22 10 70 vs.analyzer/wm-valtypes
-2776 2 -514 49 -514 66
-2781 2 10 22 10 70 vs.analyzer/wm-valtypes
-2838 2 -129 37 -129 133 and
-2934 2 10 22 10 70 vs.analyzer/wm-valtypes
 3212 2 9 13 13 119
 3214 2 11 33 11 48
 3249 2 11 22 11 49 vs.analyzer/wm-leb

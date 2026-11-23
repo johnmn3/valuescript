@@ -8,11 +8,11 @@ vs-pos 1 relative
 488 2 3 22 3 63
 495 2 3 9 3 64 and
 579 2 3 5 12 79
-581 2 4 48 4 61 vs.macros/-sym
-597 2 -8 9 -8 22 vs.macros/-acc2
-624 2 4 30 4 83 vs.macros/-acc-push
+581 2 -9 3 -3 69 vs.macros/-sym
+597 2 -6 7 -3 67 vs.macros/-acc2
+624 2 -5 25 -5 39 vs.macros/-acc-push
 626 2 4 68 4 82
-639 2 4 30 4 83 vs.macros/-acc-push
+639 2 -5 25 -5 39 vs.macros/-acc-push
 652 2 4 19 5 63 vs.macros/-acc-into
 654 2 5 30 5 62
 673 2 4 19 5 63 vs.macros/-acc-into
@@ -20,8 +20,6 @@ vs-pos 1 relative
 1251 2 3 5 12 79
 1252 2 6 16 6 23
 1265 2 6 11 8 58 and
-1267 2 -6 11 -6 24 vs.macros/-val-eq
-1349 2 6 11 8 58 and
 1351 2 7 34 7 48
 1364 2 7 16 7 49
 1380 2 7 34 7 48

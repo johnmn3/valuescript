@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-fmt-mag-hash
 source src/vs/core.vs
 span sha256:d8f42d77efd6beea0ff76ddff26990edc061ec727ed022170d3440d72c6444f7 169
-order 2238
 module fn fn.wasm sha256:14a8d902ebfced9409e70c07ace8ccb506c471bf1a0ea64743e90492ae78c1ab 835 kind=1
 leaf fn 0 "vs.core/num-zero?"
 leaf fn 1 "vs.core/num-quot"
@@ -12,4 +11,4 @@ leaf fn 4 "vs.core/num-long"
 leaf fn 5 "vs.core/prog--bit-or--2"
 inline vs.core/prog-h-fmt-i32
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

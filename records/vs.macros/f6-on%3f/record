@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-on?
 source src/vs/macros.vs
 span sha256:933f8692846924119ffe8bac8b64928c968590e173a9d3ec63c69bed60488c99 175
-order 332
 module fn fn.wasm sha256:f7bbe8dbf79721e421883ee5acb395b87d541719e8644070a36dd580b4a9e9c9 772 kind=1
 leaf fn 0 "vs.macros/f6-mode"
 leaf fn 1 "lookup-value"

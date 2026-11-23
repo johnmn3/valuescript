@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-set--project
 source src/vs/core.vs
 span sha256:ba81e214c236169933f7a10129ef86da978ff23ea74d10a174974a133ccd4b5f 252
-order 906
 module fn fn.wasm sha256:2b8d4921a6400db93cbfb57b9eef160b46abb8eb9fefb138e96cd38405aafae0 974 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/var-read-name
 source src/vs/analyzer.vs
 span sha256:a25401912659864b9ca37ebd1306aa1a5832fbdfd1abc7cded9331c3913992fc 791
-order 66
 module fn fn.wasm sha256:d9330aaa73550cbd70bde9dabc53eba856ac57d8261f8a1247837342e0755061 1929 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "clojure.core"

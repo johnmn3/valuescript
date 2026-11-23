@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/wasm-memory-write-f32
 source src/vs/core.vs
 span sha256:65696298784e83c110a95f589cbd944e5351bcf4efea7274ee507fdcf0e584a0 178
-order 1285
 module fn fn.wasm sha256:d47d0d2f065d92db7d73389e51b816474c96dd2cd0e072ff7a1319ae22a74af4 488 kind=1
 leaf fn 0 "vs.core/wasm-mem-base"
 leaf fn 1 "mmap/f32!"

@@ -1,15 +1,16 @@
 == fn
 vs-pos 1 relative
 341 2 2 7 2 16
+355 2 -2 104 -2 122 vs.jit-wasm/bind-init
+360 2 -2 82 -2 127
+363 2 2 7 2 16
 375 2 2 3 2 84
 377 2 2 34 2 47 vs.jit-wasm/-vnth
-616 2 -2 82 -2 127
-620 2 2 34 2 47 vs.jit-wasm/-vnth
 1287 2 2 21 2 48 vs.jit-wasm/w5-hold-mt?
 1487 2 2 17 2 77
 1489 2 2 52 2 67 vs.jit-wasm/-vnth
-2117 2 -14 71 -14 133
-2124 2 2 52 2 67 vs.jit-wasm/-vnth
+2261 2 -22 7 -22 24
+2307 2 2 52 2 67 vs.jit-wasm/-vnth
 2399 2 2 49 2 70
 2410 2 2 17 2 77
 2416 2 2 3 2 84

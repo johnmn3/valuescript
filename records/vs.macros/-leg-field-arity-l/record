@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-field-arity-l
 source src/vs/macros.vs
 span sha256:b80b3f02cf1b15a102db84a07ad9fbd91a22aa29341d3bca224b5fcba4aad7fc 1972
-order 199
 module fn fn.wasm sha256:f2f7f37d1c08b86bc052fa20afbe4caac5341aa60f76d8ef990449d1f04deef5 5951 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/-tail-of"

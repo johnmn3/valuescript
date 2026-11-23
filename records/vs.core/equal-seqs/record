@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/equal-seqs
 source src/vs/core.vs
 span sha256:03e4acd1102ad48f718eaac941114a62ee556ccc2179e9a564e0c2a35b90adbc 771
-order 59
 module fn fn.wasm sha256:cfd369abb3af5ca498394868951c695aad354e376e828c5b11942dd5da5ad258 3381 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/vector-count"

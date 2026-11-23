@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-rd-feature-names
 source src/vs/core.vs
 span sha256:19a26ac68fe521d79ef9870977820d1e0f1ca609d177a767bf7b021aba27d8b3 229
-order 1186
 module fn fn.wasm sha256:4ceef2b63bb9d5b77e26e168d4a3f06bc939312b9a74a2f7443688ce641c9ee1 694 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/prog--seq"

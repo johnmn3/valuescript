@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/leg-field-cands
 source src/vs/analyzer.vs
 span sha256:304efb1658ea2bb9b5300bbb7375294c76fe58d1834ebe771457aff1791ad9d5 544
-order 171
 module fn fn.wasm sha256:4c253d965be0f8c39cdafaef0c0fd4557b93996f14c7a349f4cd3c0100c0b82e 2055 kind=1
 leaf fn 0 "vs.analyzer/leg-fields"
 leaf fn 1 "lookup-value"

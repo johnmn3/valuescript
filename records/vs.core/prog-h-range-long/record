@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-range-long
 source src/vs/core.vs
 span sha256:36fafbc5261f51f78eeb071c43d5dd45e1164769e3cd7840cc9f0ec412acef7f 366
-order 1135
 module fn fn.wasm sha256:600d818576ac9d4ca49f23a18b09f905e510a287d0c6cb193524c998cfe0be38 1426 kind=1
 leaf fn 0 "vs.core/rt-nkind"
 leaf fn 1 "values-equal"
@@ -20,4 +19,4 @@ leaf fn 12 "vs.core/rt-char-code"
 leaf fn 13 "vs.core/num-long"
 inline vs.core/prog--long--1
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

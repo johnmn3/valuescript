@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-admit
 source src/vs/macros.vs
 span sha256:35aea3af2e707499451e482d208d3a8498378d0a347971e3f38c293fb4528448 364
-order 450
 module fn fn.wasm sha256:324bce381f76d191fb4704cf512274fc12aaf4232dc0bce18c1f0b88efa52df1 1373 kind=1
 leaf fn 0 "p1"
 leaf fn 1 "vs.macros/-strict-eq"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-bound-fn
 source src/vs/macros.vs
 span sha256:55a48a4e143bb74768355c22282ec682dac575fbbe32709dab92a493465b975e 52
-order 156
 module fn fn.wasm sha256:c3266df015b10ff86707b472ceead3471409fc4bba9bb83349f39c5aba2bc2a8 354 kind=1
 leaf fn 0 "vs.macros/bound-fn-core"
 layout none

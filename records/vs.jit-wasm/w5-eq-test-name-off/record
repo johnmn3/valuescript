@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-eq-test-name-off
 source src/vs/jit_wasm.vs
 span sha256:4b847d916e9bbc24c90859bd2cfb6a8c88fc992fc8e4fcc2a1b9320794ea9f70 141
-order 638
 module fn fn.wasm sha256:278162b47d4ebf4339dc5ae3703597372a9fc5357b1509f6f784e3fa2fad7965 655 kind=1
 leaf fn 0 "vs.jit-wasm/-wcnm"
 leaf fn 1 "strict-equal?"
@@ -14,4 +13,4 @@ leaf fn 6 "="
 inline vs.jit-wasm/uni-eq-off
 inline vs.jit-wasm/uni-neq-off
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

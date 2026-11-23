@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/print-dup-mfn
 source src/vs/core.vs
 span sha256:977ccda074cfd7f1e2fa40c7ae6949f7d76de1d45cfaab5645c7871258a1b727 67
-order 729
 module fn fn.wasm sha256:9a106f8fd2157dc56da447a9ecac1c1004570c2ebd994f6973436281f930a5ff 388 kind=1
 leaf fn 0 " vs-print-dup"
 leaf fn 1 "print-dup"

@@ -14,7 +14,7 @@ vs-pos 1 relative
 1080 2 5 3 297 40 cond
 1082 2 8 9 8 28 vs.wasm.encode/number-form?
 1865 2 8 5 8 119
-1867 2 8 37 8 57 vs.wasm.encode/lit-type
+1867 2 -1 41 -1 51 vs.wasm.encode/lit-type
 2209 2 8 29 8 80
 2211 2 8 59 8 77
 2224 2 8 29 8 80

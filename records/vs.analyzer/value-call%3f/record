@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/value-call?
 source src/vs/analyzer.vs
 span sha256:e7ef8f41294655c04d7facc673997295846e4642a2702db51eb9d9e3e4f1615b 223
-order 115
 module fn fn.wasm sha256:65958fe94fa1ce791597e7c2bf9fbb8e9b2ac8116b8b2a6d9f76814498067594 834 kind=1
 leaf fn 0 "vs.analyzer/scope-local"
 leaf fn 1 "--vs-value/"

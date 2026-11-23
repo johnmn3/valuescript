@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/flush-xfs
 source src/vs/macros.vs
 span sha256:ee62d9b248ff62499a866c06dbdd337fd03a3156b27ca6f66dc64079947d144b 158
-order 260
 module fn fn.wasm sha256:16af275c9fefe90a125f9cca070d111bb23f8002c6becc5cd43968fddac7ae83 1502 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"

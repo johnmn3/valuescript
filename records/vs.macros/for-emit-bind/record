@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/for-emit-bind
 source src/vs/macros.vs
 span sha256:68a4951678e4f165098510e3f9e874b5a8bfe9fdbda031b4a3b0d4967900517d 1905
-order 177
 module fn fn.wasm sha256:c86c889452187ad017b55a7c259abb6974f773a3c5bf6f8ec2df193ca42e3d6f 15893 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "less-than"

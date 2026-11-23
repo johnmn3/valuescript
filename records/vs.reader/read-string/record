@@ -2,9 +2,8 @@ vs-record 1
 name vs.reader/read-string
 source src/vs/reader.vs
 span sha256:0262b8279d4fc73483de43083a856f070e6367cbee1ee906615af92b61b1f7df 73
-order 1
 module fn fn.wasm sha256:cad33d9c10dfc67858c2fed860b54dd60c8be433fb5ccf013e924df486347ee5 386 kind=1
 leaf fn 0 "vs.reader/make-reader"
 leaf fn 1 "vs.reader/vs-read-form"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

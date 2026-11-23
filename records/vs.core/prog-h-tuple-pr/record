@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-tuple-pr
 source src/vs/core.vs
 span sha256:3749bbb5f28d3bd9c71af28db8b4e28cfad4979074f379215132d16045ab71dc 357
-order 1393
 module fn fn.wasm sha256:da58bc42960e436c62de8e07a1141eecb0329620de3d89842646983328cc038d 797 kind=1
 leaf fn 0 "vs.core/rt-seqn"
 leaf fn 1 "values-equal"

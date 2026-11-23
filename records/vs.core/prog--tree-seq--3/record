@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--tree-seq--3
 source src/vs/core.vs
 span sha256:417303ce5db5ae0065bb7c9b1e83e346c51d242bfba295594be81a6be5954490 67
-order 826
 module fn fn.wasm sha256:a07be81da764ec812edb15962c6234629a4ea2244b0775e5c2ddcbccd3254f4a 359 kind=1
 leaf fn 0 "vs.core/prog-h-tree-walk"
 layout none

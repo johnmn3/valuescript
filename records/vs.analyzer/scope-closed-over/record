@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/scope-closed-over
 source src/vs/analyzer.vs
 span sha256:f53212c92503f6452f94cb378ab461f8750e035c8a9a97f5b2e635fbf4b134b8 622
-order 728
 module fn fn.wasm sha256:4b707dd6bc372cd21614ba0a3a06bba9df6f9790a717bdd0c226c215c13e9453 670 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-closed-over-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

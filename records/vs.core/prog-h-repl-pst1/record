@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-repl-pst1
 source src/vs/core.vs
 span sha256:31e30a3b440d3a52fae3c9636a6cea186088d8981d583a97967bf0432778e5ae 418
-order 1594
 module fn fn.wasm sha256:0678c96c643445569d1da72585781975b47b50f5b978333cf77a2185c6d6ba45 1009 kind=1
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "vs.core/rt-nil"

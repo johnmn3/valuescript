@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-rd-value
 source src/vs/core.vs
 span sha256:1678db7b48e7ae1e312a9dd4373d7f39cee8b2a09ca393c6122500284c5139be 118
-order 1191
 module fn fn.wasm sha256:ade8ecbe55ed92686b310250f0810025fd974ae26a23b6f8be19ebc55e89512f 1190 kind=1
 leaf fn 0 "vs.core/prog-h-misc-form-val0"
 leaf fn 1 "vs.core/rt-raw?"

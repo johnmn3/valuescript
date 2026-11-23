@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/_atom-raw-deref
 source src/vs/core.vs
 span sha256:f6a04030257c46f023e20ac58e4cf8d0764e70f1e6f3512821bbdaa00d9f98ff 248
-order 45
 module fn fn.wasm sha256:9fb53e10b4d118d988bbe5aca4cab61f59608c5e09060db37d16f0bbde57fa62 434 kind=1
 leaf fn 0 "_atom-raw-deref"
 leaf fn 1 "vs.core/-atom-check!"
 leaf fn 2 "js/kr.runtime_deref"
 leaf fn 3 "js/kr.runtime_box_i32"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

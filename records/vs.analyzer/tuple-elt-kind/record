@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/tuple-elt-kind
 source src/vs/analyzer.vs
 span sha256:fec06c74b3535d8fe079df4e1463d396f7f8e6812476f2a6c281ff23580d9cae 501
-order 22
 module fn fn.wasm sha256:c33e702b8332abb61b82a71f4a7d7134d9ac2a403acba934336001ea4e321ada 1660 kind=1
 leaf fn 0 "vs.analyzer/__vs-isNumberForm"
 leaf fn 1 "form-count"

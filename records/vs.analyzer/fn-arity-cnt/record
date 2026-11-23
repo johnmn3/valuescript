@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/fn-arity-cnt
 source src/vs/analyzer.vs
 span sha256:3edb747fcf972ddb08f7793930eb76f6eaaa2c475a3f6d23faacadd6edccd1b7 72
-order 127
 module fn fn.wasm sha256:8d74e1844a15a6ed20428893a43286f361890b68ef218f73ca447b4dbd117877 1359 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

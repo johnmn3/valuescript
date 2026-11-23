@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--nth--2
 source src/vs/core.vs
 span sha256:96e826d723882a0c27f03dead274c368251a562d353024a4457f306deb2c70c8 2425
-order 190
 module fn fn.wasm sha256:994265d44ea45dd227d02bdcf8dd67a6d2112e7a9a6a6b9a641737f444a7d6c5 4998 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-int32?"

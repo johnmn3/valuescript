@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/wit-prim-name?
 source src/vs/analyzer.vs
 span sha256:22438579955e1c83e5ed4d07cd248c3328fecbd3cebce49af9a976b50856c9ed 209
-order 919
 module fn fn.wasm sha256:6a83abc994a55250a79ce1d50ba2c83dc3613baca306836a1f926acec7acda9b 1645 kind=1
 leaf fn 0 "bool"
 leaf fn 1 "values-equal"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--split-with--2
 source src/vs/core.vs
 span sha256:955cb29f88be878c7a8d62e287194a6469381c6b7d207d23fdb4904e4dabbb4a 116
-order 1082
 module fn fn.wasm sha256:89c717941ffd55ffe1f07d1684de8fb8f5986a3ad2821207b993d9d6618984fc 960 kind=1
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-map?"

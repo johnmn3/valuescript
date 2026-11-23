@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/core-dyn-kind
 source src/vs/analyzer.vs
 span sha256:87cc840f3e5fe3927deeb85d6c0aba037a1ddf2e5a107559d117e350aefbae96 1126
-order 67
 module fn fn.wasm sha256:bb8e2d6711ff05845bd7ff9608c7d15c7061947b825b71ce2451deee111a02d0 4156 kind=1
 leaf fn 0 "*print-length*"
 leaf fn 1 "values-equal"

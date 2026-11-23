@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.encode/global-type
 source src/vs/wasm/encode.vs
 span sha256:28b27d6ee4cbd08e9be67db68ceb2f43849c67c14594f3c8f477c9798aed7d94 87
-order 151
 module fn fn.wasm sha256:d1905b317966d0c100d5ae6200b19759e6efb83b7117c17b41b5efa9aa693627 1037 kind=1
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.form-runtime/formNth"
@@ -15,4 +14,4 @@ inline vs.wasm.encode/fidx
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/kwv
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-path-thread-last
 source src/vs/macros.vs
 span sha256:b0c2c26987b252003ba1dd0379244b3efe5d9cf01e64d522fcca689bb8e03a18 70
-order 258
 module fn fn.wasm sha256:64db9fdd9fcc9f41d99101a6a69fe103620edbed6bde67ebb0fdd4caef11646c 595 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

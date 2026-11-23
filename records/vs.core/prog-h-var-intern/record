@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-var-intern
 source src/vs/core.vs
 span sha256:e838c5033e41a187291372601ab9294275291c7ca05a0fb6266534f94f3ea842 374
-order 690
 module fn fn.wasm sha256:38e873fd57cdeae5ca50061f9632feb9fd24c9b4f95f4a3043ceb394b44f2f2a 2813 kind=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog-h-cast-error"

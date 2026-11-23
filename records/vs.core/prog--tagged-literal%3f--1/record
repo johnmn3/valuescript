@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--tagged-literal?--1
 source src/vs/core.vs
 span sha256:017d4d7410c25b7e5f29eae3c8b60db1528283fc889c1309d7a3dcb4e12a5274 84
-order 1676
 module fn fn.wasm sha256:c84c8e9434598c7bedd3656f6852baf6758709e5bce1bc650751c6d7fbf0e8e7 388 kind=1
 leaf fn 0 "clojure.lang.TaggedLiteral"
 leaf fn 1 "vs.core/prog-h-type-is?"

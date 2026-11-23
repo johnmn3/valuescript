@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-throwable?
 source src/vs/core.vs
 span sha256:5f407ae077218231431e7c66d88eeb37a4937c2670a952bfb05ee7189c90ab81 143
-order 1259
 module fn fn.wasm sha256:6256a2ebcf907761a863cd47e8b6087fde53277697cc9ddb9071024e604266bb 665 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-splice-tails
 source src/vs/macros.vs
 span sha256:dfe22e1bf43986c939f199a84fae6b9ada4acd03318b26764028aecfbcb7843a 762
-order 465
 module fn fn.wasm sha256:b3b2adfbba5f058270dc537c8c2f4bf08d2de6198d63629c11f7386fb69064cb 3666 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "let"

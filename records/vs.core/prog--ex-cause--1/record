@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--ex-cause--1
 source src/vs/core.vs
 span sha256:125ac5817ad4d55e134c761d72a63dda7a738e7010c653be6f8b2b2837f4e6b2 95
-order 1262
 module fn fn.wasm sha256:22fc70b62060e9adef3e732c625d5a0202447cfd4efcd49c03d3b47ce4c3bd6a 778 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"

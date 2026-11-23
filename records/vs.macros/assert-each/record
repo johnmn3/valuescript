@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/assert-each
 source src/vs/macros.vs
 span sha256:45ba1dc89fe696617824f2c3ede5275c4bd88d2acd4412202a978a5d33ebbdf8 220
-order 133
 module fn fn.wasm sha256:baa33d1a50e71413d0aa5984b09539505eec163fc309564f0282edb8984dd8f7 1643 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

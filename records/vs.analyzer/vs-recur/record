@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-recur
 source src/vs/analyzer.vs
 span sha256:6efdcc83feb6f9bbd89f53493a6b99f11f912aa90f756d0928451916a65e4aa1 1296
-order 58
 module fn fn.wasm sha256:050154dada250de5cf4d1c294256cc98e529405bc625caeae26936eb3cdcff88 2241 kind=1
 leaf fn 0 "vs.analyzer/recur-refusal"
 leaf fn 1 "vs.analyzer/rtail"

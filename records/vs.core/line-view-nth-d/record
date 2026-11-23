@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/line-view-nth-d
 source src/vs/core.vs
 span sha256:dadc08e0954cf8d0451c1bd86ac55e3ec378e63b1037e12e3e0aedc4e8e9eef2 528
-order 1513
 module fn fn.wasm sha256:41a74f15a71d4e368ba162683793dfeaf8179b108c9bfc8bf2a73e141cd9213e 1748 kind=1
 leaf fn 0 "vs.core/line-view-entry"
 leaf fn 1 "vs.core/rt-seqat"

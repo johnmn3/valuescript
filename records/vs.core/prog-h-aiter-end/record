@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-aiter-end
 source src/vs/core.vs
 span sha256:4b6228a0fa90dba39a5a832252ea899cf5daaa6dfa539fb8b14422390ffb0eb3 57
-order 85
 module fn fn.wasm sha256:5d2da90e4c4d6890debc17d47aaa21e296434144f743b2de4b1fd50c0593e429 437 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-vfuture-new"

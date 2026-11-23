@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/lit-typed-fields
 source src/vs/analyzer.vs
 span sha256:b5d6f45e5ec80e1546a5c31670119d6e3dc7bcd528afdaabe73e6d9b27c703cb 1954
-order 103
 module fn fn.wasm sha256:5f4306759db5b760bbf148f4eda2857cf714e232b66e3d50349c01124009f18d 2147 kind=1
 leaf fn 0 "vs.analyzer/leg-fields"
 leaf fn 1 "lookup-value"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.encode/op!
 source src/vs/wasm/encode.vs
 span sha256:2d06b0c0907c1ef21bfca8685828183c15f8d094ba6ba3037f39bef923c79d54 187
-order 36
 module fn fn.wasm sha256:5d7a6e8114ee754ada56bc35c1dcb5995b53bd5f2799bbdb920ba00ed1b48060 1069 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "no instruction for this op at type "
@@ -23,4 +22,4 @@ leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/st-mb
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

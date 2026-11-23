@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-struct?
 source src/vs/core.vs
 span sha256:7a6aa815b816f235fd12126bc848aaf3ad3ff78d881d4193c07bce526979851e 76
-order 2481
 module fn fn.wasm sha256:5722c42bac15c154a4e8b3abe8d40f9a02da96b77b52343e947f2261d3c3755f 743 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/prog-h-tuple?"

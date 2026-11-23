@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 353 2 2 11 2 24 vs.jit-wasm/-vcount
-492 2 -469 12 -469 22
+492 2 -1 40 -1 47
 496 2 2 11 2 24 vs.jit-wasm/-vcount
 859 2 2 3 21 15
 861 2 3 5 21 14

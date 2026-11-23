@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-fmt-utc
 source src/vs/core.vs
 span sha256:de7912341e301e69b98b45503ed779158cc400471f1541bf61b153effdfb2c01 1347
-order 2288
 module fn fn.wasm sha256:f2bb39b55bec2571f10c9fec5c0bd817c9bd8cbaa7fa61a58b07b55bef4aa209 3339 kind=1
 leaf fn 0 "vs.core/rt-floor-div"
 leaf fn 1 "vs.core/prog-h-fmt-days-from-civil"
@@ -16,4 +15,4 @@ leaf fn 8 "vs.core/prog-h-quot-finite"
 leaf fn 9 "UTC"
 inline vs.core/prog--rem--2
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

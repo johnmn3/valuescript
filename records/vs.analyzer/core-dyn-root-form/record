@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/core-dyn-root-form
 source src/vs/analyzer.vs
 span sha256:a5e2b395a015f33a4ab895d42541af6c6859b8c81f3573ee5b093702c1029c51 730
-order 69
 module fn fn.wasm sha256:8befde66350a8f9986507eb5a9022255fed7e3f6b9fc456a6c6421880b838e39 1967 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "hash-map"

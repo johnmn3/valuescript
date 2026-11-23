@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-memo-call
 source src/vs/core.vs
 span sha256:58e847a0ad097dae8f9945f97e0d47c0569cdca32116bf9444f73b6e89c15100 303
-order 555
 module fn fn.wasm sha256:c98c8b7fec4f9c4d208684e71f9bfe6779516e40fee59bdc8f866d17651ee0a6 2049 kind=1
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-accvec"

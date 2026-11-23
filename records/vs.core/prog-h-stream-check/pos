@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 339 2 0 3 0 79 vs.core/prog-h-stream?
-549 2 2 3 3 78
-554 2 3 12 3 76 vs.core/prog-h-throwable
-595 2 2 3 3 78
-603 0 0 0 0 0
+550 2 2 3 3 78
+555 2 3 12 3 76 vs.core/prog-h-throwable
+598 2 2 3 3 78
+606 0 0 0 0 0

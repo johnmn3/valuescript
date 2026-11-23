@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer-scope/nsc-set-meta!
 source src/vs/analyzer_scope.vs
 span sha256:df3aaf73cab3b9d7faf7d720e3865c758dc9774920ebed266f7f166592a88c5a 73
-order 113
 module fn fn.wasm sha256:fee49bfec608d45f1af958da665547eb6eae71934d394f13a3af40b8eb091c08 610 kind=1
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
 leaf fn 1 "nsc: not an NsContext (no NSCTX)"
@@ -10,4 +9,4 @@ leaf fn 2 "ex-info"
 leaf fn 3 "throw-error"
 inline vs.analyzer-scope/-nx
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

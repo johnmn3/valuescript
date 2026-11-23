@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-pp-map-entries
 source src/vs/core.vs
 span sha256:fa3cbebbc161009b02b5da906f70a3de1c0943741d2aa1bea94c927250066de1 117
-order 1133
 module fn fn.wasm sha256:81ed833aed584a88e5f8b3ea14c326611afbb8361002eb7e5a0c1b7d2feb6cd2 1422 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

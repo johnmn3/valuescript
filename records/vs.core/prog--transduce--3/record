@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--transduce--3
 source src/vs/core.vs
 span sha256:58b8ef638761be902d2c20d5ac270ec5db992ac344fc11ad3c4eaeb5301c6aa0 75
-order 863
 module fn fn.wasm sha256:28edb7bd216c079a51cbd7e54597152731e6cb796d0e05355935c4e823389f17 389 kind=1
 leaf fn 0 "vs.core/rt-call0"
 leaf fn 1 "vs.core/prog--transduce--4"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/stmt-rebuild
 source src/vs/analyzer.vs
 span sha256:cabea5bbad2df1f0b7ea2921a8346152f9e93d0d2ee1cd520ad4b779a87af1fb 391
-order 36
 module fn fn.wasm sha256:910a1e74f292808f2ff3a165bcc342251dce08eef02004bf56a887e3ae7bf49d 1206 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

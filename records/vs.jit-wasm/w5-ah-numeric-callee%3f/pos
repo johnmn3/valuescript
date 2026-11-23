@@ -5,8 +5,13 @@ vs-pos 1 relative
 338 2 3 9 3 23 vs.jit-wasm/w5-arith?
 560 2 3 5 3 95 or
 649 2 3 24 3 40 vs.jit-wasm/w5-compare?
+768 2 -47 47 -47 76 vs.jit-wasm/w5-holdmark
+773 2 3 24 3 40 vs.jit-wasm/w5-compare?
 975 2 3 5 3 95 or
 1064 2 3 41 3 57 vs.jit-wasm/w5-bitwise?
+1133 2 -54 49 -54 70
+1145 2 -54 3 -54 84
+1157 2 3 41 3 57 vs.jit-wasm/w5-bitwise?
 1702 2 3 5 3 95 or
 1791 2 3 58 3 70
 1805 2 3 5 3 95 or

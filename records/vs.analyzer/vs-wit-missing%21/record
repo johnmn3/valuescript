@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-wit-missing!
 source src/vs/analyzer.vs
 span sha256:4c1d91f4cb658e57761c481b7be9121d61b62a933d51617eb9011ed5079d96f3 291
-order 800
 module fn fn.wasm sha256:c19c67629c110e7bc0f2c38ec149f03e427e2af3ff52dba409a9035a65641ad6 1538 kind=1
 leaf fn 0 ":require-wit "
 leaf fn 1 " \xe2\x80\x94 "

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-uuid-read
 source src/vs/core.vs
 span sha256:5c0d0e365a3206818576ed36a8e4573c16e350ff9ad98a2043a7e64215873481 332
-order 1172
 module fn fn.wasm sha256:0b5fa4bf89d1a3efc1a15906f08ea34d92b72d11f3e8b29ef4f2811e1db16891 1264 kind=1
 leaf fn 0 "vs.core/rt-raw?"
 leaf fn 1 "vs.core/rt-str?"

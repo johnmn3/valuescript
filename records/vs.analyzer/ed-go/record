@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/ed-go
 source src/vs/analyzer.vs
 span sha256:e3f5b68d2974852a7cff1d6c132a56e6f82dc93d14ffad1ffd2bf7c3316405b2 330
-order 219
 module fn fn.wasm sha256:86ddf8ff58aeedf4c792798a4c38ff6f4119f77e683394b3896f6d3da25b39c7 1637 kind=1
 leaf fn 0 "vs.analyzer/accumulator-2"
 leaf fn 1 "vs.analyzer/accumulator-1"

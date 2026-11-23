@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--merge-with--6
 source src/vs/core.vs
 span sha256:e4d97da04263156c0f1f3d59477906295ea3de9a53cc04fad43f62c21341ea9a 101
-order 524
 module fn fn.wasm sha256:4a563b138219a4f24960b45efef7f2b7e0ceb48b397307184510e3e882010ff0 389 kind=1
 leaf fn 0 "vs.core/prog-h-coll-merge-with"
 inline vs.core/prog--merge-with--5

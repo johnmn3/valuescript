@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-deftype-leg-kh*
 source src/vs/macros.vs
 span sha256:b63dd79e64c592f302b17e62633b5787a1ae0f8c79b214a4c9a6dcae40168219 4569
-order 219
 module fn fn.wasm sha256:fa32eb0983ab4fa51eea75e7fb53342b99ebe1b97b76643bd5ab54e0e57438da 13909 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/-leg-field-names"

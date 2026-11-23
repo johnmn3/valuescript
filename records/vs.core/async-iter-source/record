@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/async-iter-source
 source src/vs/core.vs
 span sha256:15ae78c93b618a3a80cfe8645906099c7095ec2a0d0be0e6f20b03bffe5e6016 321
-order 42
 module fn fn.wasm sha256:2e0f5aa71c2034320444c2f9b0ab74ce3bd6576dd85ac723d4a6df695d03440f 839 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

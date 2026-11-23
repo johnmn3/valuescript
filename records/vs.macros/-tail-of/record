@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-tail-of
 source src/vs/macros.vs
 span sha256:783d60a96c79f0c46005af6c51aaa446c3e91ec166e1a8c41480273aa3afe2d2 53
-order 34
 module fn fn.wasm sha256:0873157d725eff83bf86387c52451634b76fb1d00b3cac3f1c649b8b4b52eeac 1153 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/formCount"

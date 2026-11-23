@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-js-obj
 source src/vs/core.vs
 span sha256:55228181d4f0808eaf1e6e899fbaf5469ed7103e9477a446150460943711fbca 958
-order 1
 module fn fn.wasm sha256:8a0c524a01aca83b27eda92633c2dfea3482f93c2c685275619262cd27d0b8da 811 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/prog--js-obj--0"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-lt0
 source src/vs/macros.vs
 span sha256:f4345ce26e3b191e46bf12e76e75967cd634e341ca248cf5ca92105c5fabb223 40
-order 230
 module fn fn.wasm sha256:a813c43d7091a379beae7d61b19a6be97a011d2d0c8aa31aa02e95b9bcdd657f 1010 kind=1
 leaf fn 0 "<"
 leaf fn 1 "vs.reader-host/sym"

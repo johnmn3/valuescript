@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-fc-tpl-geo
 source src/vs/analyzer.vs
 span sha256:a93b224794d763c1194108cc8aaac7e136df2513207f48ad2830a99fbc1a233a 279
-order 563
 module value value.wasm sha256:a5fa29179d1fc9d5bae04ae68383f224eb73ff00a4a273c0bf7b53ed61c0eb52 577 kind=2
 leaf value 0 "g__fc (vs.core/flat-map-geom c__fc) b__fc (long (nth g__fc 0)) n__fc (long (nth g__fc 1)) ko__fc (long (nth g__fc 2)) kb__fc (long (nth g__fc 3)) vo__fc (long (nth g__fc 4)) ow__fc (long (nth g__fc 5)) ob__fc (long (nth g__fc 6)) nc__fc (long (nth g__fc 7))"
 layout none

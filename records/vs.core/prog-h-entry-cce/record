@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-entry-cce
 source src/vs/core.vs
 span sha256:7e2b47eb48b9044899b9d603cb2362d3e51b9ad3fd19ea389eb58618fd4b91b8 212
-order 202
 module fn fn.wasm sha256:ec682f37a85b07957cdee699ebd45fe32e45d582af16aa783f3ff35c7d92e38b 542 kind=1
 leaf fn 0 "java.lang.ClassCastException"
 leaf fn 1 "class "

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--ref--3
 source src/vs/core.vs
 span sha256:cc9427ac06f2f181d6771ea9d56d8b3e62322144a369325e9e5dbba020704b91 72
-order 796
 module fn fn.wasm sha256:5cb3c6a305aac60074ce57b8f942fd47b87e18938770163a88ebca5fdd13708e 409 kind=1
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "vs.core/rt-passoc"

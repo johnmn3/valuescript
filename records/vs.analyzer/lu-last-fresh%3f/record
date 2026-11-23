@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/lu-last-fresh?
 source src/vs/analyzer.vs
 span sha256:a65fbce2db4a11c4bef515f079c5568b0103f4b72c7b74e0c119c6106bc08742 145
-order 1209
 module fn fn.wasm sha256:13c47952d0d3cd81db74327a43fa05662e1ffda856864d91e9a9684df841a767 785 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

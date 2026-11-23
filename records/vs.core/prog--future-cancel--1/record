@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--future-cancel--1
 source src/vs/core.vs
 span sha256:86a57c05da5acad0e9c7c88dbf1ff1c6b54c543c7fa18b49be65243a78dd5be1 80
-order 1339
 module fn fn.wasm sha256:5ea8f3df6fadb2ca82fa4370d79f2a1dabf6bf8deb7b9bfd81aaa4e6e3bbf3f2 396 kind=1
 leaf fn 0 "vs.core/prog-h-future-check"
 leaf fn 1 "vs.core/prog-h-future-cancel"

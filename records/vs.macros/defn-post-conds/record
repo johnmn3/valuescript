@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/defn-post-conds
 source src/vs/macros.vs
 span sha256:4f8c76cfd715b13e1b068b4c6b38328419e42be7a49fe2c009763bba2c2536fb 341
-order 138
 module fn fn.wasm sha256:1c79c40cd96d2074003fcdfd40851e73ed9fbf3e9ec2d0041be49168887c24a2 1412 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

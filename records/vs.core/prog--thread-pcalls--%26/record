@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--thread-pcalls--&
 source src/vs/core.vs
 span sha256:7358eec63ae854a4643dc9cd98e6b9bead994c1c80a86adb1343e523f77873b9 54
-order 650
 module fn fn.wasm sha256:023b3643beb43ad459413769854dba5e6ae98e588fd364f5f2f6f064b8a84111 355 kind=1
 leaf fn 0 "vs.core/prog-h-pcalls-of"
 layout none

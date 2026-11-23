@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-bit-door
 source src/vs/jit_wasm.vs
 span sha256:266839e4ac36794458a9f2caab97efa3b8b5d3179154150c67dc8fc970a6810d 688
-order 495
 module fn fn.wasm sha256:246ca2dfb088f8620ce4aee3fa7710d9367ff977cf8f15975f384b2fa8e74458 1464 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-bnot"
@@ -26,4 +25,4 @@ inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-mmap-scratch
 inline vs.jit-wasm/w5-op
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-empty-map-init?
 source src/vs/macros.vs
 span sha256:8de208bb02131194c19b772e3ffefe45e347903cb426149eee19c66551e245d4 299
-order 431
 module fn fn.wasm sha256:fc4ef3460781c78bed52b144209c800e35f2e3e1b14a9bf9eb36335c282f0a70 2018 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "values-equal"

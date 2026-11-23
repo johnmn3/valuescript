@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-vfuture-slot
 source src/vs/core.vs
 span sha256:399b3c2e15eb29d54858f1a32aea49ee05d4f9c88039f762d9268a07cfcd3d64 60
-order 636
 module fn fn.wasm sha256:45d0f9fa3402dfea9ba9008d282443e38badc6653f53a42c1f1c1d570c29dc00 385 kind=1
 leaf fn 0 "\x02:slot"
 leaf fn 1 "vs.core/rt-nil"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-coll-merge-with
 source src/vs/core.vs
 span sha256:7d32c90cd9904cb4db0c11dc1d624b902b4801fe69a7147747a1e00e19a153b7 993
-order 520
 module fn fn.wasm sha256:8b4bffda968ed8f6a1b9b02370d6fc2207b8e3f96531bced5b272db5a5d2c92b 2067 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/flat-promote"

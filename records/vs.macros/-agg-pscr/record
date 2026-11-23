@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-pscr
 source src/vs/macros.vs
 span sha256:c6adb600fab4f72ec2165f0e7a38a26485165de074ef464641772deeba88809d 70
-order 455
 module fn fn.wasm sha256:ee4c3115b6f4723ca089492689b02b829e5a968c123e597ed294187a279a1a68 376 kind=1
 leaf fn 0 "vs.ThreadUnsafePscr"
 leaf fn 1 "vs.reader-host/sym"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-analyze-expansion
 source src/vs/analyzer.vs
 span sha256:de7d992c524b19043737111a31ed8297f002528b7dca3a6a685debcb84c7ac2b 855
-order 92
 module fn fn.wasm sha256:8e71e97369b60f84f72eba9fd9a417e27957a8531a24f37d2f99d7138572e07e 2860 kind=1
 leaf fn 0 "declare"
 leaf fn 1 "values-equal"

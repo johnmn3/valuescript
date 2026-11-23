@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--rand-nth--1
 source src/vs/core.vs
 span sha256:03c28d5cac591c7ac514ca2ec2e5bad4c1e6b965bbe9ca9463f2db97c0343433 80
-order 239
 module fn fn.wasm sha256:31160a1ef4fa19597aed2f24409aa3bf787c0d9531a11301594d488145ff2443 607 kind=1
 leaf fn 0 "vs.core/char-count"
 leaf fn 1 "vs.core/rt-lng-bits"

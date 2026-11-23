@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--find-keyword--2
 source src/vs/core.vs
 span sha256:288bb1a7c2808c4f003b538295784e5af77b1693ab22512625d050ff8d9277d7 151
-order 1832
 module fn fn.wasm sha256:6d0f6a5a56cd9f44b6d68c138e2c0e0e51a5e5cd331be765ecc9032f178ee3c6 527 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 ":"
@@ -10,4 +9,4 @@ leaf fn 2 "vs.core/rt-scat"
 leaf fn 3 "vs.core/rt-kw-find"
 leaf fn 4 "/"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

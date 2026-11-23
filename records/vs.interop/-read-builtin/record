@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-read-builtin
 source src/vs/interop.vs
 span sha256:41b4cc6e4396499d6ba5fc592e56440d85631bcd81e8b03cbd5dee8ac4b7cdf1 812
-order 1000036
+order 1000000
 module fn fn.wasm sha256:921a7ea9ec44dfeed5d78e829cc7ace6f54caf4eaea08397284fbdad678af026 1378 kind=1 arity=64
 leaf fn 0 "clojure.string/split-lines"
 leaf fn 1 "lookup-value"

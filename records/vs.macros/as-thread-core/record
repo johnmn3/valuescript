@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/as-thread-core
 source src/vs/macros.vs
 span sha256:7739aa6bc176205daa3beb9b0249446e3a96e33fc870f2377432a79018e88cbe 386
-order 73
 module fn fn.wasm sha256:390b896b5e3d94ee50b2e64bc0d2771aaf39288e8be4ff854925bda9542cedef 2147 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

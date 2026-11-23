@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/core-dyn-read-form
 source src/vs/analyzer.vs
 span sha256:bf24680fb85ea9329e9c4f5f2738b1811221737934e7e44e2d6b921e07f38788 177
-order 70
 module fn fn.wasm sha256:d1eb910f5d47b3efbd07e5b5b15d538e7376967ea24af09f0fb418742a38e535 731 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "rt-ns-cur"

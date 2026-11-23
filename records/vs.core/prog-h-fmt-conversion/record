@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-fmt-conversion
 source src/vs/core.vs
 span sha256:64476c45aca09489cbc3575c4d8d83315a5276d5e93d6b209163ab436a859abf 374
-order 1251
 module fn fn.wasm sha256:7c9576ac61384ef975c57d1083a6aa7947567bdaad522403f0e0d7981116128f 753 kind=1
 leaf fn 0 "vs.core/prog-h-class-name"
 leaf fn 1 "vs.core/rt-char-of-code"

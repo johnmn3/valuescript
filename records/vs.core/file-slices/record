@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/file-slices
 source src/vs/core.vs
 span sha256:025914d2937e3360de9c75012fabbb067e9683eba2dcfaf6004df129c1fe0109 1762
-order 1044
 module fn fn.wasm sha256:7af97fced3e0e608bb24609222cba7c743656b32aa5d6d058de511d75b66d44f 796 kind=1
 module clo-74d37bc1af1e08ee clo-74d37bc1af1e08ee.wasm sha256:acc67f7fdb48482b8ae5643c9bb9bcc13f65a39b20c835657db65090f54c5f57 3438 kind=1 cid=clo-74d37bc1af1e08ee capc=4 argc=0
 module clo-aa10acbb30ad6691 clo-aa10acbb30ad6691.wasm sha256:847da22d77f3c82165644757dee0afa8be7573356a5629619172851bf0cc14ea 341 kind=1 cid=clo-aa10acbb30ad6691 capc=1 argc=0

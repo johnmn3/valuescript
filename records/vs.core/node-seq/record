@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/node-seq
 source src/vs/core.vs
 span sha256:9a12cd555bf4a7f56b41685fdf5c6582659ce4387690c5e42825bd423ff17f1d 695
-order 42
 module fn fn.wasm sha256:a2b37b376da299fa744ba603730e1aeb97ee274322a964257a4d62cc517b76c7 1172 kind=1
 leaf fn 0 "vs.core/vs-seq"
 leaf fn 1 "vs.core/rt-var?"

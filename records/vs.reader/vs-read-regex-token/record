@@ -2,7 +2,6 @@ vs-record 1
 name vs.reader/vs-read-regex-token
 source src/vs/reader.vs
 span sha256:9de1a8b60d902419b3b85a93b4a65adc22254329ba54fe3e60dae7561baed3df 505
-order 67
 module fn fn.wasm sha256:cc8339fbded57675a18a7e66dc1ce7eb9482b4a6c2f3feb89c0ccd2c455051d3 1302 kind=1
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-pos"
@@ -11,4 +10,4 @@ leaf fn 3 "vs.reader/reader-error!"
 leaf fn 4 "values-equal"
 leaf fn 5 "vs.reader/cursor-slice"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

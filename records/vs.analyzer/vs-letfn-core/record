@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-letfn-core
 source src/vs/analyzer.vs
 span sha256:c4c8677697a031de59c641f24eec4458130312ecb150f0b70c4c85d437eff4fa 271
-order 56
 module fn fn.wasm sha256:30350f034b63a3c28be2973866bf35a5209117d3b9b00f1db03345599b753248 578 kind=1
 leaf fn 0 "vs.analyzer/vs-letfn-hoistable"
 leaf fn 1 "values-equal"

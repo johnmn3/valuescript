@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ns-db-with
 source src/vs/core.vs
 span sha256:377f568518f29371ddb4fec2292427ddefb309db4ba0121bd49ce91d2bffafb4 299
-order 910
 module fn fn.wasm sha256:ce778c5ccee3635fe84fe571c2e3704f4a6cc6bfb3c29d010f053a913a9e72a2 785 kind=1
 leaf fn 0 "nss"
 leaf fn 1 "vs.core/rt-map0"

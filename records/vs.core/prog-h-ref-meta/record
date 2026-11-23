@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ref-meta
 source src/vs/core.vs
 span sha256:91a896a6ac61b6d260f129ed6974b335b3fb13d8f5bc19e693dfe58e895e0b40 187
-order 434
 module fn fn.wasm sha256:5a19bd1e4ccb2ccd688a14cb302bd11ecdfc255edb86317b1d99fccb2edc8fd1 1238 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-var-meta"

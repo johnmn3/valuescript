@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-synth-record-prim-fn
 source src/vs/analyzer.vs
 span sha256:93b165515ce38efc00a88aa5f3677028c10f3da6a85ad985062c0b295e064951 4392
-order 698
 module fn fn.wasm sha256:189c95f41d63333eba08ebeedf473c46130e64a4defbb93f60534565580ded3d 3799 kind=1
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"

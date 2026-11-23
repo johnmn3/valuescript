@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog--re-seq--2
 source src/vs/core.vs
 span sha256:14a339f9ec5359be12058438391131cea0912cc0d85cd9302eed15860ca8426a 139
-order 2037
 module fn fn.wasm sha256:42edf1dc4cf0101bec6ba0427fb3cf23d0e5fd7da001392e82a754620bc0728e 520 kind=1
 leaf fn 0 "vs.core/rt-re-seq-from"
 leaf fn 1 "vs.core/rt-hof-len"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/prog-h-re-seq-cells"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

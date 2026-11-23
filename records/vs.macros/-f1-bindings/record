@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-f1-bindings
 source src/vs/macros.vs
 span sha256:db598931b260af007b16a2dd6bfd7248225603cf7d271e92c1fd7f11cb4abdcf 645
-order 328
 module fn fn.wasm sha256:6540edb6e430f5d4a142573c84e67efea40f90a8f27dc216d7a4167c68326814 2362 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "transduce"

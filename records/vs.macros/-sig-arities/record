@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-sig-arities
 source src/vs/macros.vs
 span sha256:23056b6a19eefd026ea38be4e5b88469e6c16ab3923515553397ec4e9bfdbde7 1153
-order 224
 module fn fn.wasm sha256:f3eb09c84f00b14504c8a8c4a133077ce7bff2a69dabaaea472fd89fa74349b5 2626 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

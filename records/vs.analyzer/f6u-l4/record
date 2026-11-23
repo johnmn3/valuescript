@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6u-l4
 source src/vs/analyzer.vs
 span sha256:9d2e49778decf2b33b2c28ec6c087d40b2ca2073113b94e536de61c0a40c222a 59
-order 315
 module fn fn.wasm sha256:db625cc42e498dcb1dab96eee3b8fc7dc0cd31e6e9483683cdecbc587b578dab 393 kind=1
 leaf fn 0 "vs.analyzer/accumulator-4"
 leaf fn 1 "vs.analyzer/make-list"

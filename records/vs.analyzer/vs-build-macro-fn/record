@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-build-macro-fn
 source src/vs/analyzer.vs
 span sha256:fae4f8a64b12479a5af4dcc4ad59c361836f568e614436ea164f3d9aa0fa2cd9 2586
-order 843
 module fn fn.wasm sha256:38558d61a392ab1173cd1a0e06862f0f90646418ea83111b8eb7ea1a254a3e32 2965 kind=1
 module clo-0eb5a0cacc998e53 clo-0eb5a0cacc998e53.wasm sha256:0f64c67410773701af2d133ff6954aa24483f509243cece101fe2747db52adda 1831 kind=1 cid=clo-0eb5a0cacc998e53 capc=1 argc=1
 leaf fn 0 "js-length"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--partition-all--1
 source src/vs/core.vs
 span sha256:2f361c8ccc4ab92b610e51e903ccaf7aa56cf51223878a29fd51440efdb67027 84
-order 239
 module fn fn.wasm sha256:19d3ead46596b726413d91ec68fc3e2c9f74e50427ec28c010b24a884f1f89c1 416 kind=1
 leaf fn 0 "vs.core/prog-h-pa-long"
 leaf fn 1 "vs.core/rt-xf-new"

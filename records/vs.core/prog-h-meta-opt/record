@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-meta-opt
 source src/vs/core.vs
 span sha256:85e62b1ea24d366bb66c5d147ab29cac66463dc243db0acfc266e1e735d082d8 163
-order 792
 module fn fn.wasm sha256:8c6b802f43c37e74fa55b9818af4d337fec53d144e5b53e8cf657725105dfe76 864 kind=1
 leaf fn 0 "\x02:meta"
 leaf fn 1 "vs.core/rt-nil"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-vfuture-settle!
 source src/vs/core.vs
 span sha256:d5d240ae0fd3370dcb2d27c5e403f553ca34fdfd4a0b0cd4e7f574d1b9f865d5 115
-order 638
 module fn fn.wasm sha256:743630d2e03980ce54a6b19d1b4bd2dd9d2144c65e12116aa997ba7b29ee9574 430 kind=1
 leaf fn 0 "\x02:cell"
 leaf fn 1 "vs.core/rt-nil"

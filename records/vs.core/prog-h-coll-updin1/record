@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-coll-updin1
 source src/vs/core.vs
 span sha256:8e7e14a0d99e064fe290e460c1f396478c528055e2786d6a0d2bb85a301d933f 387
-order 554
 module fn fn.wasm sha256:2749acf191c3fae431c2db8f30a9cb7bca822d256cd36c6e2b44c971b36e16e2 989 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/flat-promote"

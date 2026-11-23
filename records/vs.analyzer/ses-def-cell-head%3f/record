@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/ses-def-cell-head?
 source src/vs/analyzer.vs
 span sha256:f9f474e0c65a264480bd5f6a616edfec2e16314a143a6b3e516f0c677bd4c1d1 275
-order 1126
 module fn fn.wasm sha256:5315393c402cbe903e531081aa6637d513578df7fe044128301a0832d98b2ee6 1903 kind=1
 leaf fn 0 "atom"
 leaf fn 1 "values-equal"

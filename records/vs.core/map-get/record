@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/map-get
 source src/vs/core.vs
 span sha256:defa9f12f36d35c47f2cce6f932341c36422155e66c19f62ce01b370266a6c96 180
-order 56
 module fn fn.wasm sha256:0720ff354fa87375cb48748329222126886a15cbb458f8e2bea3c646292f2348 1792 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/__vs-amGetArm"

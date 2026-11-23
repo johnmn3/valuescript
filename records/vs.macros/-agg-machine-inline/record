@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-machine-inline
 source src/vs/macros.vs
 span sha256:90f1f4df1892ea222aa8a8d95deec389b234d98c49180cd2d521babb9678552b 2426
-order 463
 module fn fn.wasm sha256:73dfce13522ae145767ced6ac01f38ae9d4c2ed4d5132c6428d3878eb6dd46bd 9927 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "kb"

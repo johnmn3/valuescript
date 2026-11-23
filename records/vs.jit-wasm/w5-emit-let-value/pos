@@ -20,13 +20,14 @@ vs-pos 1 relative
 2096 2 7 11 7 19
 2102 2 7 7 35 14
 2104 2 8 20 8 41 vs.jit-wasm/ir-bind-slot
+2151 2 -92 76 -92 86
+2157 2 8 20 8 41 vs.jit-wasm/ir-bind-slot
 2178 2 8 9 31 53
 2180 2 8 47 8 65 vs.jit-wasm/bind-init
 2246 2 8 9 31 53
 2248 2 9 20 9 47 vs.jit-wasm/w5-binding-mt
 2270 2 8 9 31 53
-2272 2 -94 11 -94 71 and
-2286 2 10 25 10 45 vs.jit-wasm/w5-hold-slot?
+2272 2 10 25 10 45 vs.jit-wasm/w5-hold-slot?
 2544 2 10 20 10 82 and
 2630 2 10 51 10 80
 2641 2 10 46 10 81
@@ -52,6 +53,8 @@ vs-pos 1 relative
 3486 2 28 39 28 76
 3542 2 27 37 28 80
 3546 2 27 21 29 52 vs.jit-wasm/w5-nummark-env
+3668 2 -92 48 -92 58
+3767 2 27 21 29 52 vs.jit-wasm/w5-nummark-env
 3950 2 25 11 31 52
 3952 2 30 20 30 27
 3964 2 30 32 30 55 vs.jit-wasm/w5-typekey-call?

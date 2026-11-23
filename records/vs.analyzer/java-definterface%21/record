@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/java-definterface!
 source src/vs/analyzer.vs
 span sha256:2090117b1eccca2990a1ac70620f1a349e63635a83d9041abc1cffe9f28a8cbb 254
-order 989
 module fn fn.wasm sha256:b7426b2a2fb2564b69a5bc244b4f9943f37347fa05970a70d28b4359b572c097 1017 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "--vs-java"

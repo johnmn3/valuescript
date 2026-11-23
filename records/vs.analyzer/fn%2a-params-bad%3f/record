@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/fn*-params-bad?
 source src/vs/analyzer.vs
 span sha256:5294095cbad98956232ad690af2257a615f674c18ecb938f21f4a10e9a9a5f87 171
-order 136
 module fn fn.wasm sha256:8f067af42cd41339ba2cc651f56b9698be7a6428f669f6650624b13e9baaf48f 1069 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-stream-putters
 source src/vs/core.vs
 span sha256:e65aaccb3b47eda711c7c5e078ef32d1b7483193297f58ddbb222ff6127081eb 65
-order 1358
 module fn fn.wasm sha256:fc5c66806235e5b837b650f6833267cbbd2918cf45d49845b2a94718a00ea9cb 388 kind=1
 leaf fn 0 "\x02:putters"
 leaf fn 1 "vs.core/rt-nil"

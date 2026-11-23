@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ea-at
 source src/vs/core.vs
 span sha256:63fa7f6cb4e617d1ae076ef678261046b9186afaf30d02fbe16bf7f627c3d986 182
-order 1796
 module fn fn.wasm sha256:e29552bae3c5403e0dfe37b496d20ac424d6edd98cbaa659510e535815707312 672 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-coll-map-has?"

@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
-353 2 -49 19 -49 38
+353 2 2 16 2 48
 362 2 2 7 2 51 vs.macros/-val-eq
-749 2 2 3 7 53
-776 2 4 13 4 35 vs.macros/-sym
+749 2 -5 9 -3 53 vs.macros/-list3
+776 2 -4 36 -4 43 vs.macros/-sym
 792 2 4 5 7 52 vs.macros/-list2
 794 2 5 15 5 26 vs.macros/-sym
 810 2 5 7 7 51 vs.macros/-list3
@@ -12,5 +12,5 @@ vs-pos 1 relative
 1215 2 7 34 7 50
 1224 2 5 7 7 51 vs.macros/-list3
 1654 2 4 5 7 52 vs.macros/-list2
-2075 2 2 3 7 53
+2075 2 -5 9 -3 53 vs.macros/-list3
 2076 0 0 0 0 0

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-hof-bitfn?
 source src/vs/core.vs
 span sha256:ca95603b79fc756e25bbfb11310f63ed18c561a076f0d516932cc19a8a7baddb 134
-order 929
 module fn fn.wasm sha256:832f604d6d68ef33281bd7892db4ebba449dfd79154e552df99898216b0b6f31 969 kind=1
 leaf fn 0 "vs.core/rt-clo-name"
 leaf fn 1 "vs.core/rt-raw?"
@@ -14,4 +13,4 @@ leaf fn 6 "bit-xor"
 leaf fn 7 "bit-and-not"
 inline vs.core/prog-h-hof-bitname?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

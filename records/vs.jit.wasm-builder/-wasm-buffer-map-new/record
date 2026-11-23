@@ -2,10 +2,9 @@ vs-record 1
 name vs.jit.wasm-builder/-wasm-buffer-map-new
 source src/vs/jit/wasm_builder.vs
 span sha256:fd7572bbac8e7158e1edc071c8a5315d2cd9da37c715cd95baf245e6e0a3e7ed 144
-order 24
 module fn fn.wasm sha256:0a45bf26761a687aadbd7662404e2cdf125ec8b081da600dd113f932f4f5c53c 600 kind=1
 leaf fn 0 "vs.jit.wasm-builder/-WBMP-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit.wasm-builder/frame-create"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

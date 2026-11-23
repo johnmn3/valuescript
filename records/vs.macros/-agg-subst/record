@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-subst
 source src/vs/macros.vs
 span sha256:c98d8d8894bce0fea9855b3ddc0fe3371439f5f0500b306788a487cfc889fd14 770
-order 427
 module fn fn.wasm sha256:eb2c5a66130df2558c5f0d46dd6be03438ca8565d6557ffe11b9b4f21e945524 2988 kind=1
 leaf fn 0 "vs.macros/-agg-feq?"
 leaf fn 1 "vs.form-runtime/isList"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-meta-rebind?
 source src/vs/analyzer.vs
 span sha256:7de941d897b96dea1514122b665a920f6a2bacf63f912ea23e028fa73d567b4b 608
-order 277
 module fn fn.wasm sha256:b8ec3a5e07901fc77564bea81fd59eb383d5de51fb929fabf701ed05ff93ed42 2043 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

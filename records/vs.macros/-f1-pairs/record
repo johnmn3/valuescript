@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-f1-pairs
 source src/vs/macros.vs
 span sha256:c390b2057b338d209690ce4561de588e96de64e7c1993b0e9a26052c40f2dfa7 223
-order 301
 module fn fn.wasm sha256:cf4f88e154e75594fd5347f0b02edaf97254c1c64c79775509db85e79189f97f 1195 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

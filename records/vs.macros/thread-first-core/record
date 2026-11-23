@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/thread-first-core
 source src/vs/macros.vs
 span sha256:daf5cf70fb9b4d3b388a7a927e42d90685f8460489dab56b970b1d7842d30156 387
-order 69
 module fn fn.wasm sha256:4fcc804f43b6a36fc288f98a72ea8b8c6b0a0b98e03d4447a58132f095487be9 2100 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-binding
 source src/vs/macros.vs
 span sha256:5b941cadbdc48ca7a2495ae82f25e2cef3dafd9c37a057c05fac4b1051ee542a 68
-order 158
 module fn fn.wasm sha256:b4988ff4c8c568110f1a5fa881eac9bb85da792259fcb54e1347f3f5fa2006a6 355 kind=1
 leaf fn 0 "vs.macros/binding-core"
 layout none

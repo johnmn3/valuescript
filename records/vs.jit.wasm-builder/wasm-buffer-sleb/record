@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-sleb
 source src/vs/jit/wasm_builder.vs
 span sha256:ad2d5bd28d48ed07097a366653f7348c93496945f474d7103162f7159a3a25cd 398
-order 47
 module fn fn.wasm sha256:eaeccb25a8cdcce13c4740feb35a60460653fb905c036d1d3b4751c63bf63225 1178 kind=1
 leaf fn 0 "values-not-equal"
 leaf fn 1 "values-equal"
@@ -10,4 +9,4 @@ leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 3 "vs.core/rt-drop-own"
 leaf fn 4 "\x02:ok"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

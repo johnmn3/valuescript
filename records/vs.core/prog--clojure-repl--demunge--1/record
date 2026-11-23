@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-repl--demunge--1
 source src/vs/core.vs
 span sha256:c6f135879b1826e4e5af4e27b67373def70954d5213d2226a9e13c7519718cbf 469
-order 1592
 module fn fn.wasm sha256:2e5a0c2656ad3ea85f5bd48c22c187bb9ebb3b1bdfa3160e3eecf2d41a70a227 1475 kind=1
 leaf fn 0 "vs.core/prog-h-str1"
 leaf fn 1 "vs.core/rt-strlen"

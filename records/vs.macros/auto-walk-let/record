@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/auto-walk-let
 source src/vs/macros.vs
 span sha256:cd745441e2c6d555d4cb062efaef997c61c8add59a71a8da82864aa45d29bf9d 489
-order 289
 module fn fn.wasm sha256:8fcb519902c5f0968460be3521593b93906b687c72beb64bfc0b44540556168e 2070 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "less-than"

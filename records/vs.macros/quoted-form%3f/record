@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/quoted-form?
 source src/vs/macros.vs
 span sha256:eb4f389e54a4f7f743b590066f5894eb3747666a8f9f48738087245258bbc659 147
-order 66
 module fn fn.wasm sha256:8ba38bc2e778eb1c34776a4b74b2aa2f5b11149aac226ea294248d5d4513f214 1454 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"

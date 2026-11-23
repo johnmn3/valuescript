@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6-fwd-bump!
 source src/vs/analyzer.vs
 span sha256:3abed2e62d3b44e4bf7ee0d5cbaafb375d6ea03d28680ffe15751236a7b99790 875
-order 620
 module fn fn.wasm sha256:baf69deafb6c7be56ceea8863a9c5f6d44b93c3956637e46dcdafaec0aa32018 1978 kind=1
 leaf fn 0 "vs.analyzer/f6-fwd-table"
 leaf fn 1 "lookup-value"

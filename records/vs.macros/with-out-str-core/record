@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/with-out-str-core
 source src/vs/macros.vs
 span sha256:17dc647513b77c42fb0cbfc43b787f3bf4f7b4d850a7fe5ea63ff6a17ed5dcd2 326
-order 249
 module fn fn.wasm sha256:f7cfa99c91aa7631bf23c64a32c436eac446e32166ab434745a9b257eca4feb1 3935 kind=1
 leaf fn 0 "with-out-str*"
 leaf fn 1 "vs.reader-host/sym"

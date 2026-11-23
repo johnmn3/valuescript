@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-string--trim-newline
 source src/vs/core.vs
 span sha256:3cd562a42560b45ff3167d11fdb3515f05c32bc5b1a9506978d4a0acda29606d 268
-order 1281
 module fn fn.wasm sha256:5d300d9795d501f6f933b8ef3789cc2331c9903f61d7a66e4ca82d578dd27008 1012 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"

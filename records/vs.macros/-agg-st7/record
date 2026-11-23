@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-st7
 source src/vs/macros.vs
 span sha256:df77a1c09db2a2645695d9768a43553b5b0dc90f5799cf82e9c0a1f6e5e1fc6a 145
-order 508
 module fn fn.wasm sha256:48eb05d358a5685d95e21de513cb06e2015214a247faad913b13522e67913091 995 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"

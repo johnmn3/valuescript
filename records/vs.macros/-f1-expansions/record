@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-f1-expansions
 source src/vs/macros.vs
 span sha256:3c36aa8b155324d5be4fa338ce2b9af8cfb9268264ac33712ecbb7dac696417c 1658
-order 319
 module fn fn.wasm sha256:e6e490d8061cbc17460f9321b0ab889453f22d3bb41a791691281c4b56613cd7 2578 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.macros/-fnth"

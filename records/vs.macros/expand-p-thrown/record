@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-p-thrown
 source src/vs/macros.vs
 span sha256:d27faee99028aa5203ffc02e6bc85a36a0cee111f6085ba9aee2e0e9c8ba0ead 72
-order 382
 module fn fn.wasm sha256:83d5707e2a2529e1eaf5614de61820586ee0ba5e1906fb67f0dbfb577c35a0ef 421 kind=1
 leaf fn 0 "default"
 leaf fn 1 "vs.reader-host/keyword"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--coll?--1
 source src/vs/core.vs
 span sha256:40548da921499250bf5107e1ee2fbc45a5012b5f654f1417e497f97db32c9a14 188
-order 218
 module fn fn.wasm sha256:aa94b356881396645067fb5813b683b80f2f5c9bbf14854e57e0879acf45c986 1930 kind=1
 leaf fn 0 "clojure.lang.IPersistentCollection"
 leaf fn 1 "vs.core/prog-h-implements?"

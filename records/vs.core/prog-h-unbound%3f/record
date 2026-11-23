@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-unbound?
 source src/vs/core.vs
 span sha256:0ac5a329abe43bccfe9ce309bd88085a5619fb77f3e9c0f63567661e5cba4231 137
-order 882
 module fn fn.wasm sha256:ec9b63421cc8d783a926c8abbf151cca20065da57ced4d9d68ea7a8f80caf254 691 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

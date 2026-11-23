@@ -2,7 +2,6 @@ vs-record 1
 name vs.reader/vs-read-unicode-code
 source src/vs/reader.vs
 span sha256:51fd80fbcae0650201ab38609dc9505e6ccd0ba3344d6033157132315808c724 671
-order 61
 module fn fn.wasm sha256:1175df0ac6220efb807a3e74fdc8b93ec9f0df0941a8780a45b9f5bf9a325282 1012 kind=1
 leaf fn 0 "vs.reader/cursor-pos"
 leaf fn 1 "vs.reader/cursor-peek-byte"
@@ -17,4 +16,4 @@ leaf fn 9 "u"
 leaf fn 10 "str"
 leaf fn 11 "vs.reader/reader-error!"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

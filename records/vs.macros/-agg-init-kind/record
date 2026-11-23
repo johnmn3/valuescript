@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-init-kind
 source src/vs/macros.vs
 span sha256:d45755cc700a3b8c740b3dbda18e23c43995ebef0d1fe48ddf924676c9ec1eac 326
-order 432
 module fn fn.wasm sha256:cbda4c29bd8067a023551baaac240caf370f4b49665ad044cc53041e8075b36e 1919 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"

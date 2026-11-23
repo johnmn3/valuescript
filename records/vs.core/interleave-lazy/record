@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/interleave-lazy
 source src/vs/core.vs
 span sha256:43c262d9dc60cf3be680f6111d449ef3ecdadf9588af897578103490fdb64ace 108
-order 144
 module fn fn.wasm sha256:d0923e14bbf5e433a6be8893004cbfaec4061f984b7e57e2f152747b98949b22 426 kind=1
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/interleave-cons-of-args"

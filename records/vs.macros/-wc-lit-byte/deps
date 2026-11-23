@@ -1,9 +1,0 @@
-<
-=
-vs.core/rt-str-byte-at
-vs.core/rt-strlen
-vs.macros/-fnth
-vs.macros/-kw-is?
-vs.macros/-wc-kw
-vs.macros/cond-core
-vs.macros/defn-core

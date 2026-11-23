@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/agg-join-defs
 source src/vs/analyzer.vs
 span sha256:48fb97aa38cc93b1cb85238754a38776578153c1e514f302a76f3a2a7fc212d9 307
-order 345
 module fn fn.wasm sha256:3920591292395c48b76ab53d0ea4eb58bffee6cf960865355fad93df34f177d1 978 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

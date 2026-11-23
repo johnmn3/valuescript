@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-analyze
 source src/vs/analyzer.vs
 span sha256:f7cfa8b278d555d23b3b49584280ddbd92562d2762c49a50052db7e50922c64d 237
-order 587
 module fn fn.wasm sha256:15209baf31d82ad538e401279c747422083c5e8ef92ce1a3578e62a1a583b2b7 617 kind=1
 module clo-14ab126d9fd82337 clo-14ab126d9fd82337.wasm sha256:6918eb7ed476f317ce4d7ae206774f781ab3d7890cc6817893f0a6a8473562af 359 kind=1 cid=clo-14ab126d9fd82337 capc=4 argc=0
 module clo-e1d19d8cfb911b8b clo-e1d19d8cfb911b8b.wasm sha256:2a3ded9ab2876b4c17eb14455c080c2f2fe687b5ef467537d07e4c3652ed7878 447 kind=1 cid=clo-e1d19d8cfb911b8b capc=0 argc=0

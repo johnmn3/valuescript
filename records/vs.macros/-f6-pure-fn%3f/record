@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-f6-pure-fn?
 source src/vs/macros.vs
 span sha256:c759bdb66cb95e40656df0eec080001d97a6d1e35af4849e0506bfe8e4867323 707
-order 337
 module fn fn.wasm sha256:8924aa9fb3a4ec7adcb9450304f8cb08f9bcbd7c9760b8b5cd73317acb3e9921 14586 kind=1
 leaf fn 0 "inc"
 leaf fn 1 "vs.macros/-strict-eq"

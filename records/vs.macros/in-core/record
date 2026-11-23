@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/in-core
 source src/vs/macros.vs
 span sha256:c830f61d91746a50931d83011a920659196c79815b323bf3c793202f6c652361 366
-order 241
 module fn fn.wasm sha256:bfe82e01553913642f46aecd69069a037b630854b83fef6d6b493fbec0625108 3090 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 ""

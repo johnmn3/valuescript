@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/auto-walk-eligible?
 source src/vs/analyzer.vs
 span sha256:071784aeeae658b94d42c3025b35ff8c6249e1d85375d661483771005aa1fe1f 1450
-order 630
 module fn fn.wasm sha256:5d45af741f0404a81ea63fae30bb6e2d475e496af2175b7b355c287c7d4108d6 2958 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-parent"
 leaf fn 1 "vs.analyzer/opt-allow-unresolved"

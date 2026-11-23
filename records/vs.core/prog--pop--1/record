@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--pop--1
 source src/vs/core.vs
 span sha256:ae3d68aa3e082ef8005b680eb880dbbc254f2e8d0e318b719ae157c16603cb5a 1787
-order 132
 module fn fn.wasm sha256:75cc507668c00b3df672e04087d07191046a1eb851ba7b528bc2e1b8fb123882 2774 kind=1
 leaf fn 0 "clojure.lang.IPersistentStack"
 leaf fn 1 "pop"

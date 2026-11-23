@@ -2,11 +2,10 @@ vs-record 1
 name vs.jit-wasm/callee-off-sym
 source src/vs/jit_wasm.vs
 span sha256:5bc6ac40c14e5a411899b4755d04693386b01499eeb774848c29159763bcd5cd 97
-order 940
 module fn fn.wasm sha256:4a4b9a935c0f9ea2f006223b6ee59aef73f0482a3c74fff9af4a131d99e9ec6c 512 kind=1
 leaf fn 0 "vs.jit-wasm/-wsrn"
 leaf fn 1 ""
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.jit-wasm/wasm-intern-str"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

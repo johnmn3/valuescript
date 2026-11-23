@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--ref-set--2
 source src/vs/core.vs
 span sha256:88bb5f3ab55d73cb7bdef97f47545f48a0ba89e4e678043b94e08e9e2bef6782 101
-order 799
 module fn fn.wasm sha256:d0f2d9cd78530365278444f166769d169ce2973d550a57e4d8c5abc14038b397 1502 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--mapcat--1
 source src/vs/core.vs
 span sha256:8ef7c7e1e7b85b525bb993af67d27a780d57884bc6be7a1ef0c408993e336f6f 59
-order 236
 module fn fn.wasm sha256:00f3a322a45b6dbc2c7651f685d273cc39c5cf3ed17833003a198b20744781fe 384 kind=1
 leaf fn 0 "vs.core/rt-xf-new"
 leaf fn 1 "vs.core/prog-h-xf-face"

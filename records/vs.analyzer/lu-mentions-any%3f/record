@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/lu-mentions-any?
 source src/vs/analyzer.vs
 span sha256:69ecef865b05b1e028081d1bd839a8c9d5ec321a630da92b164e4bfd6c5440a5 150
-order 1200
 module fn fn.wasm sha256:789bfac7413b5be22273ed1f5dbb32d1b6e0123b55c9f989b9ae5c6a0295f311 709 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"

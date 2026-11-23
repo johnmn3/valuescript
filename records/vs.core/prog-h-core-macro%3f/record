@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-core-macro?
 source src/vs/core.vs
 span sha256:dbb55388918bf38389d7addc25ca9ce2f714c8f46810c6c25ae02723a828801d 246
-order 926
 module fn fn.wasm sha256:9487bf1fb909417f5cd06554ff71561e41ab8585d12a7da7645671da9b5c6233 1416 kind=1
 leaf fn 0 " vs-core-macro-set"
 leaf fn 1 "vs.core/rt-var-find"

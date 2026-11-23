@@ -1,10 +1,8 @@
 == fn
 vs-pos 1 relative
-364 2 -17 37 -17 59
+364 2 2 12 2 26
 399 2 2 3 5 91
-401 2 -1 15 -1 22
-460 2 -94 46 -94 66
-465 2 -1 15 -1 22
+401 2 2 29 2 44
 487 2 2 3 5 91
 489 2 3 12 4 133
 494 2 3 25 3 43
@@ -26,10 +24,7 @@ vs-pos 1 relative
 770 2 5 31 5 71 vs.analyzer/accumulator-2
 797 2 5 16 5 89 vs.analyzer/__vs-jsConcat
 799 2 -8 5 0 93 vs.analyzer/form-slice
-953 2 -79 61 -79 122
-975 2 -8 5 0 93 vs.analyzer/form-slice
+1030 2 -79 105 -79 119
 1202 2 5 16 5 89 vs.analyzer/__vs-jsConcat
-1576 2 -87 97 -87 112
-1580 2 5 16 5 89 vs.analyzer/__vs-jsConcat
 1709 2 5 5 5 90
 1716 0 0 0 0 0

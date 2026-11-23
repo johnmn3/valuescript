@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/wext-sc-k
 source src/vs/jit_wasm.vs
 span sha256:4705469598e97142490a274e58c4151c421a83b90e18e7515c721726047f7a14 80
-order 884
 module fn fn.wasm sha256:4972f232ea3ff7ec3961d41b54fa03cb01213cd609bbfe8dc21ff64a697b77d4 600 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -10,4 +9,4 @@ leaf fn 2 "vs.jit-wasm/w5-sc-need"
 leaf fn 3 "vs.jit-wasm/contains-recur"
 inline vs.jit-wasm/ir-body
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

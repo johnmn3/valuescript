@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/m08-thrown-body
 source src/vs/macros.vs
 span sha256:44292f0e3e89e8504d26fbfa31c79846ab4b500a8742d539dc5f013448905f94 872
-order 381
 module fn fn.wasm sha256:df7506f15d3fc9f11c7ac39ef016c8bdbe36e61c6fd43f17e6a6a7a7f5e4e46b 5096 kind=1
 leaf fn 0 "do"
 leaf fn 1 "vs.reader-host/sym"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer-scope/host-call-served?
 source src/vs/analyzer_scope.vs
 span sha256:203c785c0e85a8edc960811d9f6560e73694057f57d9d92399392a424242d09e 301
-order 45
 module fn fn.wasm sha256:5b62ac2134adc0127821e60ffd2f3bd762aae06e6337468a8a2ac06827c3a2c3 2025 kind=1
 leaf fn 0 "count"
 leaf fn 1 "values-equal"
@@ -22,4 +21,4 @@ leaf fn 14 "replace"
 leaf fn 15 "push"
 leaf fn 16 "pop"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

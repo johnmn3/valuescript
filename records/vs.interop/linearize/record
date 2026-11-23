@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/linearize
 source src/vs/interop.vs
 span sha256:6f07c626afff88caec6d47a6f2b06f8581947021b21d251f159efb51c2dffc85 243
-order 1000053
+order 1000000
 module fn fn.wasm sha256:1c28775075ad684e8b198bc8f927d9252403222144766f50f07a32d7eb439477 1322 kind=1 arity=65
 leaf fn 0 "vs.interop/-chains"
 leaf fn 1 "lookup-value"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-wit-types-data
 source src/vs/analyzer.vs
 span sha256:a220713c2a764da2611ff5f45ec7b90e5cee61991c0ca9471ac929ff2951a49a 258
-order 802
 module fn fn.wasm sha256:e88cb3809d3ea8ff7273604969342cf3b217ebfece6d60c38699c29d529ec68d 741 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

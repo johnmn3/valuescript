@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/underscores-to-dashes
 source src/vs/analyzer.vs
 span sha256:6fdbda82af74465eeed948df050c411502249ed3d3b322f1292e3898c7dfbdcd 201
-order 176
 module fn fn.wasm sha256:5e85ebfb4baf3405dc4da47ca5cc543d8087b5976f8a34c74a3b84b5e25cbe50 723 kind=1
 leaf fn 0 ""
 leaf fn 1 "subs"

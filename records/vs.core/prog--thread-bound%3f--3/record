@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--thread-bound?--3
 source src/vs/core.vs
 span sha256:f8bd4c80b2d6018852639b8925a73170451d6379281651a9ab661415b4fada24 104
-order 617
 module fn fn.wasm sha256:456f26b8268666cd6d78f2276bc21b180cc4a9375f1538edad35a8cd35c3ab6b 899 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-cast-error"

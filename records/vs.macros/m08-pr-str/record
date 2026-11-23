@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/m08-pr-str
 source src/vs/macros.vs
 span sha256:451cf92444dcedd8b43d3f3a1b63b5b1c5471fc1ed8ff5e3ee15ce2b2e710733 50
-order 374
 module fn fn.wasm sha256:4c5268dbfeb74bd250bcb5fdbeb961982d5396c1cc2a13f61a64eab4feebb2e6 1007 kind=1
 leaf fn 0 "pr-str"
 leaf fn 1 "vs.reader-host/sym"

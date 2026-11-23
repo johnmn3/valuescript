@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-uni-reduce
 source src/vs/wasm/backend.vs
 span sha256:c95437c9d5871e644dbf56df4d0ece6b19e43c5f2aa4fafa8052f8020dd824da 662
-order 174
 module fn fn.wasm sha256:eb896e84c50a3942165833867b3ea5420895a0281a211a4953a6a514592c113b 1076 kind=1
 leaf fn 0 "vs.jit-wasm/ir-interop-target"
 leaf fn 1 "vs.wasm.backend/d-host-operand-c"
@@ -24,4 +23,4 @@ inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

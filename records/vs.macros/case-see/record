@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/case-see
 source src/vs/macros.vs
 span sha256:4e76ced1f66d062d794aad9c1e8f4a19632291a54344ec43041eb12af131cd26 291
-order 116
 module fn fn.wasm sha256:d0aa094b12e93692371a7b5ede00c806668a20dd214856f80b07e26f45fedf0c 897 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--js--queueMicrotask--1
 source src/vs/core.vs
 span sha256:e7b12684aeb95e0899ad0fa4288b9e244ff7eca773453b6647a3ade1e358bcf4 60
-order 486
 module fn fn.wasm sha256:c63408d6a9ece3706d0dbfa94b95aaf2c8c74a9ae26e108622ff2cd8ac75f6b4 356 kind=1
 leaf fn 0 "vs.core/task-queue-micro!"
 layout none

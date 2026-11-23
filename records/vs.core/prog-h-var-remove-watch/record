@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-var-remove-watch
 source src/vs/core.vs
 span sha256:218fd22ef9d93973baacce6b455b1d732f84b1ed42f37cbf57f311a331295586 203
-order 874
 module fn fn.wasm sha256:f63a18cbbc24f1acb1335e0a4ce8e3f46a027102963a8c44cc8d1bae81bd8b51 1090 kind=1
 leaf fn 0 "vs.core/rt-var-flags"
 leaf fn 1 "vs.core/prog--bit-and--2"

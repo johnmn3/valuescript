@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/defn-meta-form
 source src/vs/analyzer.vs
 span sha256:cfea99d72861ccdd868f751b7fbdec76804260a5a12e2cc5bc9dc1b8f4fe810c 1538
-order 95
 module fn fn.wasm sha256:1e34fb424e71f9c91ade5e8e1704986379bb23ad99961cbf39d1c6d7337b6745 5610 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

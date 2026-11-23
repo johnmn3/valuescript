@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-tup-new
 source src/vs/core.vs
 span sha256:210a02a9d0c71bdfc0cc2ee4bef92359f1f3e58431b314c0715e2cf6ca7a6ff4 159
-order 979
 module fn fn.wasm sha256:797e5310d84aa9f25dfa9d08511f7c6819c6abe54448f00d5acd644b78bd06c0 668 kind=1
 leaf fn 0 "vs.core/prog-h-tup-key"
 leaf fn 1 "vs.core/rt-var-find"

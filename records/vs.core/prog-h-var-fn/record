@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-var-fn
 source src/vs/core.vs
 span sha256:48c4bcd6da1a939a6856655037eadae2e57b8a4165648d7d0a729751ba6b2461 244
-order 888
 module fn fn.wasm sha256:72d2eddb8cd1ed0fe24443c2d9571c00ef33c25b4d943767f76879c5bfa20e17 659 kind=1
 leaf fn 0 "vs.core/rt-var-get"
 leaf fn 1 "vs.core/prog--ifn?--1"

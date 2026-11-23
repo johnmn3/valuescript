@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/flush-par-xfs
 source src/vs/macros.vs
 span sha256:d8cdb63503cb5077b265c72a40d8bf8ba48aa67ef851a5efc612ba669e59ffc8 453
-order 261
 module fn fn.wasm sha256:3d26f50a0ed8f0456b06871c088959d2fccf8a2adb89c2407e3db96cb846f557 4248 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/leg-class
 source src/vs/analyzer.vs
 span sha256:f29f3fd3458a33ccc5651659c8793a0ec3cab24bc69fcc660bcc5eca786d584d 308
-order 180
 module fn fn.wasm sha256:9743d775a2ee6d9de2e677294f98e02afdf58973bf9940e0e097531bf56b0e65 1526 kind=1
 leaf fn 0 "--vs-new"
 leaf fn 1 "str"

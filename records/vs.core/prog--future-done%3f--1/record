@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--future-done?--1
 source src/vs/core.vs
 span sha256:39b2ad8bacdc7a8368159c1ca879ab26006b2a8dfc5c26270fcd00de19fc33ed 78
-order 1338
 module fn fn.wasm sha256:66d89ba0013240d66736ee3622d48db7971da059dcca93b6bee1706e20792948 395 kind=1
 leaf fn 0 "vs.core/prog-h-future-check"
 leaf fn 1 "vs.core/prog-h-future-done?"

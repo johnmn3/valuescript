@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-defs-find
 source src/vs/macros.vs
 span sha256:2baf7b2aca5df555e8cd56849d0d98fdf5f10158352d2944e2545c35498b7018 233
-order 424
 module fn fn.wasm sha256:43a1bb75ab45d954ba039a01cddf6c395c971fe6ec7e3b5e5c261de599029643 1007 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

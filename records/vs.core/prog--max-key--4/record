@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog--max-key--4
 source src/vs/core.vs
 span sha256:8b92e0f75c83b018c79f6ccf92c542253f241686800a044fe4f188408c76b191 81
-order 961
 module fn fn.wasm sha256:b4d90781bc79c01227bd7e03fb7bf5e07713848b0442a3bce44facf814c13dea 567 kind=1
 leaf fn 0 "vs.core/rt-call1"
 leaf fn 1 "vs.core/rt-num"
 inline vs.core/prog--max-key--3
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -10,8 +10,8 @@ vs-pos 1 relative
 506 2 8 54 8 81
 524 2 8 21 8 82
 531 2 8 83 8 120 vs.wasm.backend/d-mmap-vals-raw
-574 2 -8 17 -1 130
-576 2 8 83 8 120 vs.wasm.backend/d-mmap-vals-raw
+578 2 -8 17 -1 130
+586 2 8 83 8 120 vs.wasm.backend/d-mmap-vals-raw
 823 2 8 7 8 121
 830 2 10 9 10 70 when
 831 2 9 41 9 51 vs.wasm.backend/cx-mb
@@ -20,7 +20,7 @@ vs-pos 1 relative
 878 2 9 7 18 67
 880 2 9 59 9 75
 889 2 9 7 18 67
-891 2 -10 3 -1 131
+891 2 10 15 10 25
 925 2 9 7 18 67
 1455 2 11 9 18 66
 1460 2 12 23 12 102

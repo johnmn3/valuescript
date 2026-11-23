@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-pr-str
 source src/vs/core.vs
 span sha256:aaa73add7250b1bd5b09838b8e4c1f78e37c0ba627cbc5a745c917eb9bac1c3d 2480
-order 54
 module fn fn.wasm sha256:bc33935c79f59c7ccdf952b816dd0c2e4c44cd23a44c86597c8e122d8f543ae9 5979 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/vector-count"

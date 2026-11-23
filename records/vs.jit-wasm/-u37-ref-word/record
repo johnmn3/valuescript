@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/-u37-ref-word
 source src/vs/jit_wasm.vs
 span sha256:2cb84004f9805f9b8eaa5a9d9e452ebabdc9250eb424f36d44f3be832b76ac25 1075
-order 1013
 module fn fn.wasm sha256:54cbd852d77d81a67dbe44a36af498ad805ab5b4525e43a73c7ce978ea56872b 2596 kind=1
 leaf fn 0 "vs.jit-wasm/ir-node-field"
 leaf fn 1 "values-equal"
@@ -13,4 +12,4 @@ inline vs.jit-wasm/-ir-slab-list?
 inline vs.jit-wasm/-ir-slab-type-key
 inline vs.jit-wasm/-u37-off?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -4,9 +4,14 @@ vs-pos 1 relative
 348 2 2 16 2 28 vs.macros/-acc1
 364 2 2 3 3 75
 385 2 3 9 3 17
+387 2 -50 51 -50 67 vs.macros/-leg-in?
+392 2 -51 47 -51 70 vs.macros/-acc-push
+417 2 3 9 3 17
 418 2 3 5 3 74
 420 2 3 25 3 32
 426 2 3 52 3 68
+441 2 -29 64 -29 96 vs.macros/-make-vector
+453 2 3 52 3 68
 492 2 3 46 3 69 vs.macros/-sym
 507 2 3 33 3 70 vs.macros/-acc-push
 520 2 3 5 3 74

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-async-step
 source src/vs/core.vs
 span sha256:0284d1a6f3a68ad62c0a2e522d77a3371d334888d372ec7e7951d4c1ae87c26e 150
-order 20
 module fn fn.wasm sha256:661a9a3187a4c10184703aeb10f3686af296c665f5bebe6c086d3b37e1ff7307 448 kind=1
 leaf fn 0 "\x02:next"
 leaf fn 1 "vs.core/rt-nil"

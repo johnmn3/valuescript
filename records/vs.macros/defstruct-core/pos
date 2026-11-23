@@ -7,7 +7,7 @@ vs-pos 1 relative
 405 2 2 41 2 86 vs.macros/-acc-into
 589 2 -2 59 -2 66 vs.macros/-vec0
 983 2 2 3 2 88 vs.macros/-list3
-1032 2 -8 52 -8 77 vs.macros/-core-sym
+1032 2 -4 27 -4 47 vs.macros/-core-sym
 1114 2 2 3 2 88 vs.macros/-list3
 1211 2 -3 7 -1 26
 1220 2 -5 11 -5 44

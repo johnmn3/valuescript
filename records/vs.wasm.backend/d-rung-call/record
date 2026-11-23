@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.backend/d-rung-call
 source src/vs/wasm/backend.vs
 span sha256:13977725e02ec4fe1270df34efbbd2b5bde96e830fe754b44058256d0031eb15 1258
-order 114
 module fn fn.wasm sha256:bcc51e81d1e64ffb3d5ba6f24b61a5912dda5c5f61103cd57eabe101aa365438 6131 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-op"
 leaf fn 1 "values-equal"
@@ -56,4 +55,4 @@ inline vs.wasm.backend/d-rung-neg
 inline vs.wasm.backend/d-rung-unchecked
 inline vs.wasm.backend/gap!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

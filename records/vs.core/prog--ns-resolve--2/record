@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--ns-resolve--2
 source src/vs/core.vs
 span sha256:8b69a22398b32b329b6ff85249f0a73f17baf6a9ebd88237c0d0a166b3864586 69
-order 968
 module fn fn.wasm sha256:dae68f7c7a9a4bc05d84a69482e1d57bc7265f9157257d70e7f146556f8cfa95 858 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog--the-ns--1"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--merge--2
 source src/vs/core.vs
 span sha256:1b0c7ff085accf6ed24265ca6aeb9b7baf70a7d03cca81212487934088ee31b5 1465
-order 383
 module fn fn.wasm sha256:cdf2d7d96caf0a6e8517c9943bd9095f2916e645dc620237730a9a7a7a53ea4d 3700 kind=1
 leaf fn 0 "vs.core/prog-h-struct?"
 leaf fn 1 "vs.core/flat-map?"

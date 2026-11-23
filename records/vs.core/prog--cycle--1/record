@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--cycle--1
 source src/vs/core.vs
 span sha256:fee14b3205ada8e807b327d8cad1b2a702e6aa7c777322a404da0d35507a35c5 1017
-order 380
 module fn fn.wasm sha256:3e385b00dbfb0cdbb65258a904fd42045e78736ecf0191190e5b7e87e37aeeaf 2086 kind=1
 module clo-25f8175fafc534b1 clo-25f8175fafc534b1.wasm sha256:f5aa02243bc165703ab2b4c9158fcc33d21ce42507ba8e4f206f159f1a800573 674 kind=1 cid=clo-25f8175fafc534b1 capc=1 argc=0
 module clo-2e7504e9c00320ab clo-2e7504e9c00320ab.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-2e7504e9c00320ab capc=1 argc=0

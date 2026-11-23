@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/form-mentions?
 source src/vs/analyzer.vs
 span sha256:0103521f7b74711373e76863b20d3b8df50c6d9bf3638737529acc91320c2264 299
-order 132
 module fn fn.wasm sha256:7f27a399130bb10f09822339648e8f9a672a1d999686b578f07c93e9be57d284 1456 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.analyzer/form-set?"

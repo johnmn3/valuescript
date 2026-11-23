@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-inst-impl
 source src/vs/core.vs
 span sha256:7dfadb97a11d0b4988f0c31ff2ec2eb191acc002bf50c84c7b8f81bcc827cf5d 154
-order 1009
 module fn fn.wasm sha256:fb96e469e961ede8edd0a310be502512a95eee673ad846dde94ddf334cb9a0ef 545 kind=1
 leaf fn 0 "\x02:impls"
 leaf fn 1 "vs.core/rt-nil"

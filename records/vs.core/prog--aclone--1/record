@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--aclone--1
 source src/vs/core.vs
 span sha256:08affa178ca6463f8320e4bafe610a12ef13e35891455b7fc59e4b441599ebac 379
-order 1743
 module fn fn.wasm sha256:9af67201f48fe2210b141ce6d80f574e219dc598d639bb231d616d41b1150768 827 kind=1
 leaf fn 0 "vs.core/prog-h-ea?"
 leaf fn 1 "vs.core/prog-h-ea-snapshot"

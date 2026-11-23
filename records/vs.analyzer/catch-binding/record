@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/catch-binding
 source src/vs/analyzer.vs
 span sha256:38efa956acd659492e72e0c1e0d3b67498aa53f736bea8b1cb25c9af958db9c9 327
-order 1087
 module fn fn.wasm sha256:a20d766da9494b1b73f6055dc34324bac9d55e877fcbe96974ffc52088356a26 2475 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

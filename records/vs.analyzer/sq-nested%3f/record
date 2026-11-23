@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/sq-nested?
 source src/vs/analyzer.vs
 span sha256:51436119fe83bc99e89c298eafb20f5f00343423e0ceab85c91343cbe69e5028 51
-order 1162
 module fn fn.wasm sha256:e7ea3667bbd1eaea7e74cc7ec0113acba922e2ef34c9f403560dbe4623047c5f 1289 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

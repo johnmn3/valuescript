@@ -2,7 +2,7 @@
 vs-pos 1 relative
 341 2 2 12 2 33 vs.jit-wasm/call-core-name
 350 2 2 3 6 58
-352 2 2 39 2 58 vs.jit-wasm/ir-call-argc
+352 2 3 5 6 57 or
 522 2 2 3 6 58
 524 2 3 14 3 25
 537 2 3 9 3 41 and

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-slab-body
 source src/vs/macros.vs
 span sha256:51b027227e3d8b33780215c155865d92a56efc45a1b01738ac473eeb2c78a6a5 1078
-order 217
 module fn fn.wasm sha256:6a875068700ef47a48cfcc0b9501151383c3fa3cefce615e1c764454ee1930d3 3276 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "s__"

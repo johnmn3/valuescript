@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/iife-params-ok?
 source src/vs/analyzer.vs
 span sha256:0bfe48370832361836e79368277810566e1239bbcd4ef92f1f3286c541a5c6df 330
-order 222
 module fn fn.wasm sha256:94591484fee7db6e8ce55e3ac1d4ad5fd7dca032a3665d17d903559e2e76bcf7 1146 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

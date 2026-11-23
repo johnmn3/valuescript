@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w6-emit-new
 source src/vs/jit_wasm.vs
 span sha256:8e96d061fd40e7be7095de5d365c24df94324de256a3683d2e9162ec3fc5648c 1111
-order 778
 module fn fn.wasm sha256:375efd4b51136ebe3efe8320556eae511989b5e1b0e2a64ca76403dfef5a3796 1641 kind=1
 leaf fn 0 "vs.jit-wasm/host-abi"
 leaf fn 1 "vs.jit-wasm/emit-gap"
@@ -25,4 +24,4 @@ inline vs.jit-wasm/wh-fi-in0
 inline vs.jit-wasm/wh-fi-in1
 inline vs.jit-wasm/wh-fi-in2
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

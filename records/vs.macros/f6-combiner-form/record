@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-combiner-form
 source src/vs/macros.vs
 span sha256:da11ad48f7edb983b3e6bcf8f933446860db48b06436f887413c1b380ceaeb2b 711
-order 358
 module fn fn.wasm sha256:0f4896e8a651373bb72ce7285ca81b5c305d9e68473853c92f45f024b27d91d6 4858 kind=1
 leaf fn 0 "vs.macros/f6-combiner-op"
 leaf fn 1 "add"

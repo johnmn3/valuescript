@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-open-call
 source src/vs/macros.vs
 span sha256:5c406d9dc627f5eee2eec08b0e4ccb0c53c470b02d84dbf99d397f1fffc5a08d 572
-order 458
 module fn fn.wasm sha256:8798f93cce5724cfb6555144379ba2e6121ac630a7da29cf4389a05394696157 1573 kind=1
 leaf fn 0 "open!"
 leaf fn 1 "vs.ThreadUnsafePscr"

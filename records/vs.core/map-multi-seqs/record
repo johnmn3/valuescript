@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/map-multi-seqs
 source src/vs/core.vs
 span sha256:1e8be7bec29656d7047a455c481942bf200bf043e6df9292c29b501846827d6f 423
-order 68
 module fn fn.wasm sha256:211a545b08af21a9592fb644dce22735adff22b86c14d68732c700c028b88310 1795 kind=1
 leaf fn 0 "vs.core/vs-seq"
 leaf fn 1 "vs.core/vs-first"

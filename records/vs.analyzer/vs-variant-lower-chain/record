@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-variant-lower-chain
 source src/vs/analyzer.vs
 span sha256:3a9c47bf61e0fc2b13ab2dfd1e62a16307e4fd5bc65d3d26b37eaf6fa91d04b6 2454
-order 705
 module fn fn.wasm sha256:19e5eceebf4c2be301be14b2df9ff237503884db287d857b3093d33369d2345e 2211 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.analyzer/wit-cases"

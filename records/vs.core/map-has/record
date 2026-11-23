@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/map-has
 source src/vs/core.vs
 span sha256:e0dbfdebeb1547adc6a4fbf3df5cf92fed5cbef3df938380a27e943931249b01 184
-order 57
 module fn fn.wasm sha256:cfe8974f3e068d3d7a3add6bea9bd5b83b02d4ed34753fbbb149ad8b12a111a2 1295 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/__vs-amContains"

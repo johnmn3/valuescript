@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/rt-indexed?
 source src/vs/core.vs
 span sha256:ad11f4cab4c81c8423913ddfb06cc5b3cd9a9bcfae95c72256eb3e49967d81a8 44
-order 2680
 module fn fn.wasm sha256:d305a095fe2ca9aa53bba59972f4f665adb780913fbf66272b17761a8315ed31 1192 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/prog-h-tuple?"
@@ -14,4 +13,4 @@ leaf fn 6 "vs.core/rt-arr-kind"
 leaf fn 7 "values-equal"
 inline vs.core/prog-h-pred-uvec?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

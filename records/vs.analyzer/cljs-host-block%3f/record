@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/cljs-host-block?
 source src/vs/analyzer.vs
 span sha256:5de785765c3ce1f8bb73785ddb2420a71eb1c36e77aed812b4610b90ffbbea9a 468
-order 1037
 module fn fn.wasm sha256:055d24e85f187f1613f59ed06d91ae7b28a0b1fb89bd58635428bbb19cd6bcaf 1789 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "cljs.core"

@@ -6,12 +6,9 @@ vs-pos 1 relative
 515 2 -35 9 -35 27 vs.analyzer/num-predicate-name
 1343 2 3 5 4 52
 1345 2 4 7 4 51
-1432 2 -100 9 -100 32
-1441 2 4 19 4 31 vs.analyzer/num-ns?
+1432 2 4 19 4 31 vs.analyzer/num-ns?
 1782 2 4 15 4 50
 1784 2 4 32 4 45 vs.analyzer/num-name
-2804 2 -290 5 -290 21
-2813 2 4 32 4 45 vs.analyzer/num-name
 2823 2 4 15 4 50
 2829 2 4 7 4 51
 2830 2 2 3 5 9

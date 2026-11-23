@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-frequencies
 source src/vs/core.vs
 span sha256:6a5ab4e7b945b28867cf3ff8bf9b486d3f435a3551a7b0eb3a8f57985d5e7432 491
-order 20
 module fn fn.wasm sha256:2f0c4df1351873db13877e3ded564fdd4822a317d55518e382360d6489f1a0ca 814 kind=1
 leaf fn 0 "vs.core/eve-hamt-empty"
 leaf fn 1 "vs.core/vs-seq"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/note-value-def!
 source src/vs/analyzer.vs
 span sha256:51b4fd6f408c862c0d6a3dd1ad69a93a3e60cbff13d6741a9997ba46bc8fbd18 317
-order 114
 module fn fn.wasm sha256:369bab4631acb83bfebba26a4910293a9c18d0152c58c179d7eed959c9f8db8f 1219 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

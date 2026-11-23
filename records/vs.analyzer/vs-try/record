@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-try
 source src/vs/analyzer.vs
 span sha256:0475637812fe85db3c42aa05fa0f0d6dc080e8eac58c901f20a4ad7ac422da7f 210
-order 154
 module fn fn.wasm sha256:4ffe64958e6ca9b231d24276690ef8758ad2456319382673d6194ed394b0bd32 606 kind=1
 leaf fn 0 "vs.analyzer/try-refusal"
 leaf fn 1 "java.lang.IllegalArgumentException"

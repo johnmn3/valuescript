@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/do-template-core
 source src/vs/macros.vs
 span sha256:167251544617e7c08c388726cc23718ea6e98bd85969c1af81508ec3f327f606 362
-order 398
 module fn fn.wasm sha256:4af23e34953833694e69421ccdabc73c0610f3c2b9c18a731b6c8497f8157a1e 1575 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/m08-arg-names"

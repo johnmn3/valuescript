@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6-apar-spell
 source src/vs/analyzer.vs
 span sha256:326d0d84da05ec4f01338738b3cc11487b39e4770dfb7aa82894359ac8fce281 143
-order 384
 module fn fn.wasm sha256:f19246f87395d3f4291053e06177dacb5bf3d6d4a7465a5c3dc76c4ca825d52d 582 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/reader-accum-push"

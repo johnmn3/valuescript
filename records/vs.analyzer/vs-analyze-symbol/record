@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-analyze-symbol
 source src/vs/analyzer.vs
 span sha256:b0081a226321e6a9e1697561e47130bd5f26eb02e9ce40975c966d59503a17e5 11718
-order 6
 module fn fn.wasm sha256:d2c47bad737a4548107d2a0a0426697be90b521bfb7a6f8806ae013e171e7254 12927 kind=1
 leaf fn 0 "vs.analyzer/call-head-argc"
 leaf fn 1 "lookup-value"

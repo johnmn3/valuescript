@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-field-method*
 source src/vs/macros.vs
 span sha256:2c193422e52f17e6c742aba1e638635e5a171ec5d394cd8bbb32e97da66c13cc 460
-order 200
 module fn fn.wasm sha256:8b329d8e07adf0d350b5e6ba00a4b7b52601dbbcfea8c59c5e71229fa62d3523 1462 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/isVector"

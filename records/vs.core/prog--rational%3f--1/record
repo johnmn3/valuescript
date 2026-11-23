@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--rational?--1
 source src/vs/core.vs
 span sha256:2a90d40c9bf2e23baf61ebdadf7d1548292718a8be4c2831354da2b7807fa77b 99
-order 443
 module fn fn.wasm sha256:8ada32ad1966b9978a70d1631b1b7e7a0dd43c2314a998944abb3982c924f9dc 973 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-float?"
@@ -13,4 +12,4 @@ leaf fn 5 "vs.core/rt-ratio?"
 leaf fn 6 "vs.core/rt-bigdec?"
 inline vs.core/prog-h-pred-int?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

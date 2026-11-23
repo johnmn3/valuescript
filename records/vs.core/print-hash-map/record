@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/print-hash-map
 source src/vs/core.vs
 span sha256:60fae9eb1b0f0cd10d4523d308fd22bb86d9b0b45635fcc9cb9d800c7e6aa6d1 880
-order 47
 module fn fn.wasm sha256:99b68634ab52b216343392fb258c5e4e6d70690c7853f6611c39186c50dfc40a 3527 kind=1
 leaf fn 0 "aget"
 leaf fn 1 "vs.core/vs-pr-str"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-extend-protocol
 source src/vs/macros.vs
 span sha256:151921d2ccf01966e096aede56df4f16ec67adeaf397781376a8e6fd91bcfc9d 94
-order 192
 module fn fn.wasm sha256:6e232f291d632dfd3e0a0d3c7de9ea22477adf78a900b8959176c6a9ce02b1bd 363 kind=1
 leaf fn 0 "vs.macros/extend-protocol-core"
 layout none

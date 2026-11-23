@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/core-sync-name?
 source src/vs/analyzer.vs
 span sha256:f77d6252007c4b80d050d5d56b4d8009ec89b97765cf32bc27cdd0755d22121d 94
-order 229
 module fn fn.wasm sha256:f2edaa0613ad758189bfcea94a53dd9b700af9f48dc52fa0d5f296dad710897b 595 kind=1
 leaf fn 0 "locking"
 leaf fn 1 "values-equal"

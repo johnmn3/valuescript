@@ -2,10 +2,11 @@ vs-record 1
 name vs.core/prog-h-lzclass
 source src/vs/core.vs
 span sha256:08796fc938e604eb47babd751595c3e3f06a1cbfbbd780f5438925ab29abe772 384
-order 78
 module fn fn.wasm sha256:e10dd16f2bab2934a163fbe4894d9ddac14744609ee97ee01184b37fc0d779ed 1929 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "clojure.lang.PersistentVector$ChunkedSeq"
 leaf fn 2 "clojure.lang.Cons"
+inline vs.core/lazy-cell?
+inline vs.core/lazy-seq?
 layout value
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

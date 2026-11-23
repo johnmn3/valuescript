@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--char-array--2
 source src/vs/core.vs
 span sha256:a8317ff16c2551236e5f4b4b263a8409fc0c43fd120f89fe6fa9327fa9c23ac4 53
-order 1237
 module fn fn.wasm sha256:f89eaf0c64cac22dda1527434c4d09752f23c0f0c94e7933114ae56ed6690db4 357 kind=1
 leaf fn 0 "vs.core/prog-h-arr-2"
 layout none

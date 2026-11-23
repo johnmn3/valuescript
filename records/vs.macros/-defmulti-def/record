@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-defmulti-def
 source src/vs/macros.vs
 span sha256:4fa62ec171c7c09758d2e4b21fbb11c09c8d3fd9f18a06edffcc16fdde1063f9 423
-order 184
 module fn fn.wasm sha256:7209a3683e6d43f1f89f97acbc86ed1b0ebd5fccb89e08c19e62f70688a23406 2288 kind=1
 leaf fn 0 "def"
 leaf fn 1 "vs.reader-host/sym"

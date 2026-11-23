@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-pure-builtin?
 source src/vs/macros.vs
 span sha256:b38e9c96115b99f2655bb720e7cce5519696c9697437b503b1e124c5174abf79 6820
-order 412
 module fn fn.wasm sha256:23d8213e8c7e558b5e3fdf6138cb1ae3e77f00a5d307b6c5ada1ec2cf1def729 41739 kind=1
 leaf fn 0 "+"
 leaf fn 1 "vs.macros/-strict-eq"

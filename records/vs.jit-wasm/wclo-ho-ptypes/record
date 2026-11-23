@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/wclo-ho-ptypes
 source src/vs/jit_wasm.vs
 span sha256:26d49017dbfc243ecee9b785e0ef4f1fab0db9333055bcd0ce409f681d5a03f5 261
-order 175
 module fn fn.wasm sha256:d54f6654fc5b6681a57422ee1fcf4cefa6b185f6d01ce80a1a7815ff258b02f9 864 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -10,4 +9,4 @@ leaf fn 2 "values-equal"
 leaf fn 3 "vs.jit-wasm/-vconj"
 inline vs.jit-wasm/call-arg
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

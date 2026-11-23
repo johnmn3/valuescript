@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--aset-float--3
 source src/vs/core.vs
 span sha256:b3df708ea4e3fe23302de77e0bef47fd7d9a42879d91193afe9e2911e5169705 75
-order 1248
 module fn fn.wasm sha256:ed8cf65b369b996f625a82413605e6d965fb919c7c3ac7c219936dae43302f60 1127 kind=1
 leaf fn 0 "vs.core/num-float"
 leaf fn 1 "vs.core/rt-acc?"

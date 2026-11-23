@@ -2,9 +2,8 @@ vs-record 1
 name vs.reader/inst-rem0?
 source src/vs/reader.vs
 span sha256:8735d1532592c2666ec8cd091268bcf73a6ea1a92bda7f1c8ec3a9261e015b62 57
-order 102
 module fn fn.wasm sha256:0023f2194ebdbe62d696ecbe3b0470deba863f97f6c13f517851047a5fb3550b 491 kind=1
 leaf fn 0 "vs.reader/instant-divide"
 leaf fn 1 "values-equal"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--chunk-next--1
 source src/vs/core.vs
 span sha256:d1766f7a77036c29a13974a3c5bcc194d87b3083964f5cf4bbcee1e1b5cbc8cf 66
-order 215
 module fn fn.wasm sha256:6c90e128df957e85f418d41749ba32f36b22367ca1f2afb1bb730b007bcc9b69 385 kind=1
 leaf fn 0 "vs.core/prog--chunk-rest--1"
 leaf fn 1 "vs.core/prog--seq"

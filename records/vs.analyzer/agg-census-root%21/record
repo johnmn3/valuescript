@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/agg-census-root!
 source src/vs/analyzer.vs
 span sha256:8d373fe0057d20e27eeec8fa2522dac04bf58a47b610b6b4a8a8605853523eae 571
-order 338
 module fn fn.wasm sha256:805653a89dcc43276a528e053d4010aa4b8311cc96dfaef3604a0c09eb379b62 1694 kind=1
 leaf fn 0 "vs.analyzer/agg-root-count"
 leaf fn 1 "lookup-value"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-auto-walk-range
 source src/vs/macros.vs
 span sha256:8a033a9f3e6ee5539296eec4dc90c25cee2ed429a22a8aba1eff81fcba619835 204
-order 281
 module fn fn.wasm sha256:9103d06ff10d252657eb05a8d209a0a3faa58375559d570d35b0ba97fe0ff5fc 1181 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.macros/-fnth"

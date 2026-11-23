@@ -2,10 +2,9 @@ vs-record 1
 name vs.jit-wasm/ir-set-count
 source src/vs/jit_wasm.vs
 span sha256:7ffe800a867df2e60aca9423e1e011dc8904feb9f65b8458ad2a1d66131947b1 59
-order 71
 module fn fn.wasm sha256:1cab550dffd848b860699b04c24422f215f4f9cc1c6f75583aadb6a3238c97e9 392 kind=1
 leaf fn 0 "items"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

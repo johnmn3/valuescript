@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-foreign-bytes
 source src/vs/analyzer.vs
 span sha256:af5ee279717274552064c6d60ab756f7f89a73d3d737d64eebf315de7bb2e030 290
-order 751
 module fn fn.wasm sha256:4aca013c2fbf51623eca8c7ae7373604751ec9bec2ae501aa549609159e7be15 717 kind=1
 leaf fn 0 "vs.analyzer/rt-slurp"
 leaf fn 1 " "

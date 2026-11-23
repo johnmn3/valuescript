@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-or
 source src/vs/macros.vs
 span sha256:cc85ca7907ba700b0a60a66200184cbbecfd0947c8b17faf36f95c937910ef7b 42
-order 125
 module fn fn.wasm sha256:9e4b339c18f4da6e79c8be359fd293cdcbc995daad3e2bacdc212a0bee5fac94 830 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"

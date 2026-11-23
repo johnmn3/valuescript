@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-reader
 source src/vs/core.vs
 span sha256:d3ee2e492da8d7ba23ca474802b7ac3f3f37b0a927fa7d98a6a0777902ff60bc 157
-order 773
 module fn fn.wasm sha256:732dfb5e9a7f78f38a37c47ef18b6bcbb67197461f66ef57dcdc975d394f89b9 726 kind=1
 leaf fn 0 "vs.core/rt-stream?"
 leaf fn 1 "vs.core/rt-stream-kind"

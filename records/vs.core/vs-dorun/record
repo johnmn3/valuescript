@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/vs-dorun
 source src/vs/core.vs
 span sha256:ae3a66cdda8b7c2f568ead2b70c715ddb37fc418badb35fd6643cd3df8581c52 745
-order 112
 module fn fn.wasm sha256:e6d3302c08185ce7cd2d4ae1b22c0f69c811e7223a22bd1515bf70147bfc09b3 740 kind=1
 leaf fn 0 "vs.core/vs-seq"
 leaf fn 1 "vs.core/cons-rest"
 inline vs.core/vs-next
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

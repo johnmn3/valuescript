@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-emit-names-ok?
 source src/vs/analyzer.vs
 span sha256:bb5331e96d89662c092398763c75e0b70184b9d923240c1de086167c982d78ab 79
-order 310
 module fn fn.wasm sha256:d0626fe00d34e949718418a7005258ba9a33ec286378b411e2158622e4c52ff9 435 kind=1
 leaf fn 0 "vs.analyzer/f1-emit-names-culprit"
 layout value

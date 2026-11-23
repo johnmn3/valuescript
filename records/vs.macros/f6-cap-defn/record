@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-cap-defn
 source src/vs/macros.vs
 span sha256:241db671e656a62c26387b1c717bb18021bfbe4cff9e14ba9057ebd4f1c6862d 477
-order 368
 module fn fn.wasm sha256:b9902fc9934cd6aeb8fbdaa64c93a2c617d99e7fd91aeaad1d74a7cb9ddf76e2 1953 kind=1
 leaf fn 0 "def"
 leaf fn 1 "vs.reader-host/sym"

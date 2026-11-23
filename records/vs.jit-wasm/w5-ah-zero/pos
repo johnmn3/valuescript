@@ -1,8 +1,14 @@
 == fn
 vs-pos 1 relative
 341 2 2 11 2 25 vs.jit-wasm/-vcount
-436 2 -25 20 -25 39
-448 2 2 11 2 25 vs.jit-wasm/-vcount
+369 2 -23 51 -23 114 or
+394 2 2 11 2 25 vs.jit-wasm/-vcount
+508 2 -16 25 -16 49 vs.jit-wasm/w5-ah-cand?
+510 2 2 11 2 25 vs.jit-wasm/-vcount
+524 2 -15 38 -15 45
+536 2 -15 30 -15 37
+548 2 -15 38 -15 45
+575 2 2 11 2 25 vs.jit-wasm/-vcount
 847 2 2 3 7 27
 849 2 3 5 7 26
 860 2 4 13 4 20

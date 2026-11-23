@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--pop!--1
 source src/vs/core.vs
 span sha256:7683e5f2e6b91f8c7a2a021b83a71869fcaa289a63e8ab4fffc855f5aeec8b36 811
-order 1139
 module fn fn.wasm sha256:b837e501c7233306d6bc4eac7b2ff0ede4307a7441c35170f0f9265f3a4b19bf 1522 kind=1
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-arr-kind"

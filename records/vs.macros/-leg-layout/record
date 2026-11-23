@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-layout
 source src/vs/macros.vs
 span sha256:d2dfa50f0ba7226da50ec386b32655cb2004645f0a71bba66d6168521c1d0f5f 446
-order 216
 module fn fn.wasm sha256:30214bf7abb366dd147d8d4921ae7b1379dd2b0b6e443bab09fc7665462f55c7 2893 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

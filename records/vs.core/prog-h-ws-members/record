@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ws-members
 source src/vs/core.vs
 span sha256:de8314ad5347b03c401e6e9ae7b5331bfb2f89a16feaf82ba2f5581925bfae59 199
-order 1343
 module fn fn.wasm sha256:00cc828431fc04962a7ebf7c53c8c2ed057b2b14c15a058effb4c89a654ff329 874 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"

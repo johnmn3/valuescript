@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-emit
 source src/vs/macros.vs
 span sha256:6a9fa60f383657b19cc80158f2f7f04ee2229c1522e62b3f26eadc499806b9eb 175
-order 359
 module fn fn.wasm sha256:2f3651b60ac156b698587b5b39fe9eda8be806c7e02c7c94cbfef2478a79e0e4 1996 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-not-stack
 source src/vs/core.vs
 span sha256:c7715dbead2aeb70a0b1c63bf47a97b4403fad472b276b8a0ee33af6a202b3af 331
-order 214
 module fn fn.wasm sha256:9107740918a16e6fe769046f72cc2d0f013ef49ef021bad97dc767fb28f87335 1054 kind=1
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "vs.core/rt-cons?"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-arr-class
 source src/vs/core.vs
 span sha256:4943eff4937e4055b7e5d649fe6f1a0288df6da3f5b225a777180a9533df2098 298
-order 2952
 module fn fn.wasm sha256:2b17df5c5a2f8b3fba113bd61fb4abf962cd7541b41d95dd5441ea3be3791c67 1678 kind=1
 leaf fn 0 "vs.core/rt-arr-kind"
 leaf fn 1 "values-equal"
@@ -23,5 +22,6 @@ leaf fn 15 "vs.core/rt-vec0"
 leaf fn 16 "vs.core/rt-seqat"
 leaf fn 17 "vs.core/rt-scat"
 leaf fn 18 ";"
+inline vs.core/prog-h-arr-classes
 layout value
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

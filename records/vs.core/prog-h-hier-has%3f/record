@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-hier-has?
 source src/vs/core.vs
 span sha256:5881bd306c970c173b4d12f16929f2031da65d43626cd22b37730a3deba6cc0e 119
-order 1178
 module fn fn.wasm sha256:fb0abe36d785f7a785c395b2445173a2704df9b63790e254ec57267e8e466ade 558 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/-c2-get3"

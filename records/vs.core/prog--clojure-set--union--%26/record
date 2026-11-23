@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-set--union--&
 source src/vs/core.vs
 span sha256:1a08ab081fcac58d7530ef2befe64253c4de7df822a347dcdb27a6b9f8f2762a 632
-order 902
 module fn fn.wasm sha256:3f82f2b921e4115d06a71caa5246c83259f9c84980fc532008e4db1d8ad5de64 2329 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-map?"

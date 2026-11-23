@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-string-pure?
 source src/vs/analyzer.vs
 span sha256:efe3de0ca0f096dd90eca7fd5682a37d284f041555779ba17970a26ce7d9d43a 357
-order 254
 module fn fn.wasm sha256:88f545ee743df554cc05c4ca4ae520ab3c1fccdeb25c47f51c69faa1e547001a 2160 kind=1
 leaf fn 0 "index-of"
 leaf fn 1 "values-equal"

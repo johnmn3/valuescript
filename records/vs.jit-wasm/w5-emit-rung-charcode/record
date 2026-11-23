@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-charcode
 source src/vs/jit_wasm.vs
 span sha256:4ac39c7c44f8a412ed04804438e02a237966e4dd8e1da508315b9d8ee8e0c13a 3790
-order 537
 module fn fn.wasm sha256:c379bc5f9fa841d4e7755bdf96835543fe4c5c0c68c1aa28f8977e66ac0aec6a 4290 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit-wasm/-w6noff"
@@ -49,4 +48,4 @@ inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-s
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

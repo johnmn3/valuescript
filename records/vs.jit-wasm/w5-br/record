@@ -2,10 +2,9 @@ vs-record 1
 name vs.jit-wasm/w5-br
 source src/vs/jit_wasm.vs
 span sha256:7691a4f429d47cd61831004848c1cc6897c84d19d1053b7295b0d55499b327d5 180
-order 262
 module fn fn.wasm sha256:972fdf357c4d929e7924967875f7f94bb7c7e70aef395b6d011f6011b209bfca 435 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-uleb"
 leaf fn 2 "\x02:ok"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

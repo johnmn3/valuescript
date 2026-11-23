@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/cond-chain
 source src/vs/macros.vs
 span sha256:cf6170c9bf1cc8e51a6cce19112abc5e21ca554bbd987e39dbab139b87fc74ca 351
-order 104
 module fn fn.wasm sha256:13a0bdf5d56ce628023f731300abe7640fac4f29f8c2285e8ed62c0932bab65e 2272 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "name"

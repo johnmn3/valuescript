@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-hint
 source src/vs/macros.vs
 span sha256:94bea9be303b0342829402a0a36e95d17648eec081a131456ffe5588db8d0e08 1549
-order 348
 module fn fn.wasm sha256:a5dae3ac5a3fd27b43144cc8ee905e31519eb492de02aa4b32c07bdfa73e8b81 4087 kind=1
 leaf fn 0 "vs.core/rt-reader-meta-form"
 leaf fn 1 "vs.macros/-defined?"

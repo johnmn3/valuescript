@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/loop-destructure-form
 source src/vs/analyzer.vs
 span sha256:f9e4c85aa10b6342d49a8eaf4f670df16bc863cdad5184a26c63bfa5c5998541 1001
-order 52
 module fn fn.wasm sha256:7229232f6f637455ad43267c5c7e427a3726451808a89df3db8725602ce50332 1681 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

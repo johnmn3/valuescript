@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-lay-write
 source src/vs/analyzer.vs
 span sha256:3c58d83d2d29e2284b1c1e191d0412eed76e7496d8066c823048370624f5deeb 618
-order 835
 module fn fn.wasm sha256:c15b30c85daf15c78964c3a1ac871b3620adb157fe32f8fa88cffb7dac925743 1772 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "+"

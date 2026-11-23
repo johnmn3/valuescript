@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer-scope/core-private-names
 source src/vs/analyzer_scope.vs
 span sha256:0d7f798f9169b5f2a4c49fcb179e5e7cdcb0f7c873d5ecc8ff0cea4520c53d7d 1443
-order 16
 module value value.wasm sha256:669b05129b5bdadf4d28f2c499efcdc6bb422d70495472fa05a258fb97ab128e 2308 kind=2
 leaf value 0 ">0?"
 leaf value 1 ">1?"
@@ -92,4 +91,4 @@ leaf value 84 "throw-if"
 leaf value 85 "validate-fields"
 leaf value 86 "when-class"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

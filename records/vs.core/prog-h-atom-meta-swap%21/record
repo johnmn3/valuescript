@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-atom-meta-swap!
 source src/vs/core.vs
 span sha256:ab442a296eed25c0d58d405a58eedfd58abe25c37a6e6fab2af5aef46e677105 735
-order 529
 module fn fn.wasm sha256:f6077f54a22d39575c5125885bbada4c0d66ba424ce3240d1a7b95d60cea479c 1590 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"

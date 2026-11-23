@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/literal-dup-key
 source src/vs/analyzer.vs
 span sha256:d104dc4b1dac8a600f3b9caa04c78baaffefee5960bf982e0ced65c754f9302e 296
-order 26
 module fn fn.wasm sha256:69acaeca49772fbe4781a3f6f32f65eebaacdf22dc669976319b78ca455c9afa 1032 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

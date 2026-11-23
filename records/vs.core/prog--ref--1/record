@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--ref--1
 source src/vs/core.vs
 span sha256:2927435814ff46d5e3459ac7d5be37ba7a58c6cdf300b0c3c1da85b56fb4a8f3 52
-order 795
 module fn fn.wasm sha256:2bfe2f205daca3038f34001c2fdfa2a9a8ba86cbed0c2ff449093929a5e508fb 378 kind=1
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "vs.core/prog-h-ref-new"

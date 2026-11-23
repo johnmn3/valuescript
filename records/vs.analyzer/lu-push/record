@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/lu-push
 source src/vs/analyzer.vs
 span sha256:b73e415735004de5987d1d5b600f09bfb62e7920ac5f182fe37a15d9e52a89f2 4047
-order 1238
 module fn fn.wasm sha256:a2a7b921cf7d4da97f53e29c7fb6cf38f9df2566b3309fcef69c701cbbb3f272 14288 kind=1
 leaf fn 0 "vs.analyzer/lu-has-recur?"
 leaf fn 1 "vs.analyzer/form-set?"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-sym-is?
 source src/vs/macros.vs
 span sha256:5796f4059a786e8f131288fa1b66a67413b1b646f747f962de65e19bcd6ee029 142
-order 422
 module fn fn.wasm sha256:4703122a3724c4428b209ccf03ddb1d03cb5d0c4461761bd6db6d7c3351749ff 1019 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 inline vs.macros/-val-eq

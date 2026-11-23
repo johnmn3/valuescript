@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-pr-reduced
 source src/vs/core.vs
 span sha256:b988de0ca3320cda63d14c2f5319b06e2e2a0c715c33de27f6466d3c62aab7bf 233
-order 324
 module fn fn.wasm sha256:13ad76dcc7f69dfd7e037e313f6a13b6eebd4456f0990b1fe157543902fdd499 596 kind=1
 leaf fn 0 "#object[clojure.lang.Reduced 0x"
 leaf fn 1 "vs.core/rt-addr"

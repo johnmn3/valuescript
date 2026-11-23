@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-vector-proof
 source src/vs/macros.vs
 span sha256:d67e593e61025c831b7b760cde3e3f7161b8be3ccd5c652cc04c374b9ff254b2 901
-order 342
 module fn fn.wasm sha256:d73c9b9eddeb7edd7bfdf2431f039fb0b4e8757280f84b2ed28fd5f2c116e70e 2728 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/formCount"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-fold-apply-chunks
 source src/vs/core.vs
 span sha256:7de414620cfc57e93b103a12e9eb445b19439f0e2bbc2491ef61c191104b00b5 635
-order 1299
 module fn fn.wasm sha256:f675e613469796015bb81047e45115837a896c368a0c4211af8846714caa2141 2694 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/prog-h-tuple?"

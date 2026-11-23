@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-java-to-string
 source src/vs/interop.vs
 span sha256:719b966302cd27f18a06d6e279bceecc9ae38f184a7967103a10d76cebbfb7b9 845
-order 1000078
+order 1000000
 module fn fn.wasm sha256:2a0b027f9eec37adbe44bd9191214ea696e2a54985aafebfc9c86ec0126c7f60 3327 kind=1 arity=65
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "string?"

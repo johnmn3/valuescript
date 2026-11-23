@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-aget-nil
 source src/vs/core.vs
 span sha256:3c288a9087b3da6d77d2cc4c8aee885b6a131dd54984b735a2fb7c57fdeff7c0 419
-order 546
 module fn fn.wasm sha256:45cef03d6582ea45a98cab2fac577a6c297ad1baf795dccdd48d885edebe584d 897 kind=1
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/prog-h-int-cast"

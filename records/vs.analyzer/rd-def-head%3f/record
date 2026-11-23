@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-def-head?
 source src/vs/analyzer.vs
 span sha256:9055cbebcde4bd0387be4b16da1db50794f494e21e440f72486ad1ada7b7ecab 434
-order 507
 module fn fn.wasm sha256:2e2a55b51652db7e8046f7ec5a82ca9d6e2941d4ed4eb45c780065522f3c5bb3 1689 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

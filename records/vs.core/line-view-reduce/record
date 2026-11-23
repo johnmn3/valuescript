@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/line-view-reduce
 source src/vs/core.vs
 span sha256:e5ad6707eb5506e099f07c3de4328c31e510194009ceecdbf23a58566fdfde37 266
-order 1519
 module fn fn.wasm sha256:ddb3a5517a1677687939389ac8d4ec815090af694c0c557551d16b9f28dbf2e1 1026 kind=1
 leaf fn 0 "vs.core/line-view-count"
 leaf fn 1 "vs.core/rt-nil"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-thread-last-expand
 source src/vs/analyzer.vs
 span sha256:f96f8317d5315ef5f88afbfc3d33586467a4a2fcfa75f3b6f0955c1dee4f5cb9 418
-order 281
 module fn fn.wasm sha256:8ba399141b4f94a9a28a0797857143319043d35425909973769c4c0658eaef94 1143 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

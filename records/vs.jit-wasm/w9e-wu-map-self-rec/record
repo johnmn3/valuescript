@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w9e-wu-map-self-rec
 source src/vs/jit_wasm.vs
 span sha256:5110d3738148c152079460386e1d5824672f08318b60dde871ce4e65282852f7 646
-order 1067
 module fn fn.wasm sha256:961d9c3e69fb3d3f4d1aa7dc29c8186d6c2c1b9d91085b197566abd19701b8df 3620 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -19,4 +18,4 @@ inline vs.jit-wasm/w7i-is-el?
 inline vs.jit-wasm/w9e-none?
 inline vs.jit-wasm/w9e-wu-map-obj
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

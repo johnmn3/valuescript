@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-var-validate
 source src/vs/core.vs
 span sha256:927171d02a8c9d20a85d497d2124c9da9af9f6963bab8c5e25d42ad9ba7edb84 178
-order 870
 module fn fn.wasm sha256:51bb2894e7ca6307cbf3b952ac06c95351d9b83ff9eb6f84b0c63e52845e163a 1174 kind=1
 leaf fn 0 "vs.core/rt-var-flags"
 leaf fn 1 "vs.core/prog--bit-and--2"

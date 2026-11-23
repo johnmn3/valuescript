@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/lit-hints-of
 source src/vs/analyzer.vs
 span sha256:6025956e797e357c53e9afd7322eab18f8c0347d82e4a07754dad44beecbd27f 255
-order 105
 module fn fn.wasm sha256:54d28fca9bd34441ed2020952de1836017cb1e018a9223b69be3196455a63ce3 764 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

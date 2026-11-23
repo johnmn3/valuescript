@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-analyze-list
 source src/vs/analyzer.vs
 span sha256:6dc064d7cbf1adc9886e028d7c9453c3a8dc66fb3e58ebfebb924fc518b510f0 4133
-order 231
 module fn fn.wasm sha256:edf1b74db060aff2d6d3ed2b922f6ba7258fd92589d523c5304d04d80f9ff9c0 10413 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

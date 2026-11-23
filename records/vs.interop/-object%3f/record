@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-object?
 source src/vs/interop.vs
 span sha256:474fac363193906ad9aa1082d6a1e6e8c2ab06073e4435df98d53f82a84dfa0c 464
-order 1000103
+order 1000000
 module fn fn.wasm sha256:e57c1c9c69ef7b92a7e8fd1012389b53bb976658dc72b9b71834ab0afb7d3675 748 kind=1 arity=65
 leaf fn 0 "vs.core/rt-typed-kind"
 leaf fn 1 "less-than"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ea-new
 source src/vs/core.vs
 span sha256:afc22ffd7cd83d9e061c5fdb3784554508a7d5d22999e8282c55e9436e015056 201
-order 3057
 module fn fn.wasm sha256:33095b50b81a287d9b22d6cd40acdee62f2f097b5dcaee275851ab459fd56ef4 571 kind=1
 leaf fn 0 "vs.core/rt-arr-kind!"
 leaf fn 1 "vs.core/rt-atom-new"
@@ -15,4 +14,4 @@ leaf fn 7 "n"
 leaf fn 8 "vs.core/rt-seqn"
 leaf fn 9 "vs.core/rt-atom-meta-set!"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

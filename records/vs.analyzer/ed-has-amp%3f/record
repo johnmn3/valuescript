@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/ed-has-amp?
 source src/vs/analyzer.vs
 span sha256:76948738a4b36119878523d79f3c977881bdf68450bddea0c1c0e6cf71cfefe4 260
-order 214
 module fn fn.wasm sha256:0d889c488e4b000dca709a5a847663a357ff3f94b2a3f49cd711fb1e72057aa9 902 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"

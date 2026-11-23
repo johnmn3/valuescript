@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-long-lit
 source src/vs/macros.vs
 span sha256:5889311635f02e744340b7bb2d7753ebb303d2209dbbf2eb9aa5ebea6b117d56 132
-order 335
 module fn fn.wasm sha256:cf326c28eb3cd5e4f90673aafd390b69aea219a56641b5c770c69488b4a919f0 635 kind=1
 leaf fn 0 "vs.form-runtime/isNumberForm"
 leaf fn 1 "vs.core/rt-litkind"

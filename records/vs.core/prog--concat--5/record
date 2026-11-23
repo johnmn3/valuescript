@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--concat--5
 source src/vs/core.vs
 span sha256:b5563e217cb2daf458e5a5c9fb1cdb25da4fbb874fd9b0ca5ee96b695a53ef36 283
-order 376
 module fn fn.wasm sha256:8be7269f01c2eba25a314b3ff7ef1fe63dfe74f282b3a5ddb7d985be772c947e 2566 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

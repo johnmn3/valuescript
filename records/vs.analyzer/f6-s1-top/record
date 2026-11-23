@@ -2,34 +2,29 @@ vs-record 1
 name vs.analyzer/f6-s1-top
 source src/vs/analyzer.vs
 span sha256:687a86e750d5950b79d2ccca204c8b1ef440d7e3f358d6a6b98d502ad7a441d0 1891
-order 348
-module fn fn.wasm sha256:aeedded80aa7b9aef2ca3900b8b122550cc70caf58acb6553a11d9816d793115 4339 kind=1
-leaf fn 0 "vs.macros/f6-mode"
-leaf fn 1 "lookup-value"
-leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_F6"
-leaf fn 5 "System/getenv"
-leaf fn 6 "0"
-leaf fn 7 "reset!"
-leaf fn 8 "vs.macros/f6-site-rf"
-leaf fn 9 "vs.macros/f6-root-lowered?"
-leaf fn 10 "__f6cap"
-leaf fn 11 "str"
-leaf fn 12 "vs.analyzer/f6-pa-emitted"
-leaf fn 13 "vs.analyzer/reader-accum-new"
-leaf fn 14 "vs.analyzer/make-vector"
-leaf fn 15 "vs.analyzer/f6-emitted"
-leaf fn 16 "form-count"
-leaf fn 17 "js-nth"
-leaf fn 18 "vs.analyzer/reader-accum-push"
-leaf fn 19 "vs.macros/f6-descriptor"
-leaf fn 20 "vs.macros/f6-identity-wrap"
-leaf fn 21 "do"
-leaf fn 22 "vs.reader-host/sym"
-leaf fn 23 "vs.macros/f6-cap-defn"
-leaf fn 24 "vs.analyzer/make-list"
+module fn fn.wasm sha256:a9290756f367b26d51e2dc98cdff342a7e1538da36d6c01792fd5b1e8f9d851c 3989 kind=1
+leaf fn 0 "vs.macros/f6-on?"
+leaf fn 1 "vs.macros/f6-site-rf"
+leaf fn 2 "vs.macros/f6-root-lowered?"
+leaf fn 3 "__f6cap"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer/f6-pa-emitted"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "vs.analyzer/reader-accum-new"
+leaf fn 9 "vs.analyzer/make-vector"
+leaf fn 10 "vs.analyzer/f6-emitted"
+leaf fn 11 "form-count"
+leaf fn 12 "js-nth"
+leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 14 "values-equal"
+leaf fn 15 "vs.macros/f6-descriptor"
+leaf fn 16 "vs.macros/f6-identity-wrap"
+leaf fn 17 "reset!"
+leaf fn 18 "do"
+leaf fn 19 "vs.reader-host/sym"
+leaf fn 20 "vs.macros/f6-cap-defn"
+leaf fn 21 "vs.analyzer/make-list"
 inline vs.analyzer/agg-join-defs
-inline vs.macros/f6-on?
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

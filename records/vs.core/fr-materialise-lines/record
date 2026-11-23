@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/fr-materialise-lines
 source src/vs/core.vs
 span sha256:3cd293b76974138d4dfe709f610b64960743600c351a1b53efbbbbb0b692b4b3 86
-order 1039
 module fn fn.wasm sha256:a5b4b79371fd0b40ddcdcb1556837f1202d5dbc8d0bcaa0cf45122efb9de3f03 400 kind=1
 leaf fn 0 "vs.core/fr-materialise-text"
 leaf fn 1 "\x0a"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/defmethod-core
 source src/vs/macros.vs
 span sha256:dfa5932fcb0b7312041777174f78da139cd33792ba261a0b58c7b0b329f0e6e7 152
-order 186
 module fn fn.wasm sha256:6407a9abcba6e07a2117bb1e9fbef96c354573b43bcf4eef4afd50fb693a97f7 1614 kind=1
 leaf fn 0 "defmethod-add"
 leaf fn 1 "vs.reader-host/sym"

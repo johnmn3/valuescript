@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/case-const-eq?
 source src/vs/macros.vs
 span sha256:1b1919084d6e327070db1158d11bf18353634a65842f8cae30fcbde357ecfd81 440
-order 114
 module fn fn.wasm sha256:c3b165ec97d31754b007463e281c63a966988cd1e007b3b551d1a1d332f5fcee 3007 kind=1
 leaf fn 0 "name"
 leaf fn 1 "vs.macros/-strict-eq"

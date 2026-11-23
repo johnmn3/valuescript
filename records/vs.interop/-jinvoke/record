@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-jinvoke
 source src/vs/interop.vs
 span sha256:39eb4dba4db8aa3ee1be136b3a831be93e0fb8fb2192c7759ad09392dc25cd93 246
-order 1000097
+order 1000000
 module fn fn.wasm sha256:5742d5d6f69d3a930a13a3b49bce59d0197727e3f63de722ecb1b17b87f470bd 1374 kind=1 arity=66
 module clo-2ba1e7c01a04aa88 clo-2ba1e7c01a04aa88.wasm sha256:a67441776b7e365f4e318a078edb7ab2cc11df69ace406bf89bcbb63269c6115 486 kind=1 cid=clo-2ba1e7c01a04aa88 capc=0 argc=2 arity=66
 module clo-3693d33367720bfe clo-3693d33367720bfe.wasm sha256:e087ecbfda804d162f824dd8317050dee9976dbb0c281eb7dad9b69fcbe09cc8 494 kind=1 cid=clo-3693d33367720bfe capc=0 argc=3 arity=67

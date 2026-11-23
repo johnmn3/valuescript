@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-f1-byte-at
 source src/vs/macros.vs
 span sha256:ddb20968da4a5660553adad5ae47f0513ca369ad5200c90a3433a25be024db3e 101
-order 325
 module fn fn.wasm sha256:260f68cce9b6da8ea0af7abca2f667c84a7c5b27d47cfb7de61dc2e7b2cc62b6 1431 kind=1
 leaf fn 0 "u8"
 leaf fn 1 "mmap"

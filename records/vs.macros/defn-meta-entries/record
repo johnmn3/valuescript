@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/defn-meta-entries
 source src/vs/macros.vs
 span sha256:45ed4162d28582b6806b348bd1d5212349d1e2f433f2f04293b878033015ac0b 1186
-order 140
 module fn fn.wasm sha256:cab807889e4d7566de4061b7b20a0d84ac5948192170e7e87b27bd14c1359b1a 3384 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"

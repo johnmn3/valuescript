@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/with-pprint-dispatch-core
 source src/vs/macros.vs
 span sha256:5ad0808cea5522a47e7007638e97597d06962eba208452833b870dd2a4ffc760 136
-order 400
 module fn fn.wasm sha256:afb491d8a67a128d8fc7f87667d8892aa07a56ecf58d4e16071ea4230f546b6b 1666 kind=1
 leaf fn 0 "let"
 leaf fn 1 "vs.reader-host/sym"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/case-chain
 source src/vs/macros.vs
 span sha256:5ae54f8e0c5bb1a5f83c81309b3a8e61fe690af15860644417e5291c09ff57e4 654
-order 113
 module fn fn.wasm sha256:d58aed6e97a24eab19b21e198075ab28066d6abd0ac34962813dcd31158266e4 2874 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/isList"

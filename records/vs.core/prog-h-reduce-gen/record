@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-reduce-gen
 source src/vs/core.vs
 span sha256:f208bb16851c04cd71df57c30114a0a7a79c29f556796e282e522e5c2e103363 557
-order 218
 module fn fn.wasm sha256:bbe6f066b0052cc0b4e77dc503775fc2d2de9458e2dae440968107521e672c1d 3292 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/prog-h-reduce-range"

@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/prog-h-yield-scope!
 source src/vs/core.vs
 span sha256:5618814653946d0af83e25b455638c852115124d5ebb1dd1a45676deab32fd0c 66
-order 1392
 module fn fn.wasm sha256:50db8e29432218c68443cae257ac9fd8ec41cc50acd9e1a13c74e2bd4a9148ae 373 kind=1
 leaf fn 0 " vs-yield-scope"
 leaf fn 1 "vs.core/rt-var-set!"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-reduced-scan
 source src/vs/macros.vs
 span sha256:c3f926604d24b05eb32216f2f9f6c4ba6a5dfface768581317e435300681c723 496
-order 344
 module fn fn.wasm sha256:24f57d1eaa2ecdcbcbfaeb08d64d0f4c3eea766c5231e43e7319bee5cc08763c 2379 kind=1
 leaf fn 0 "reduced"
 leaf fn 1 "vs.macros/-strict-eq"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-wit-core-fn
 source src/vs/analyzer.vs
 span sha256:5352cd7c3e28b91dc0bccc00171f1a247db7936c1088b2a58624c53fa9bb25cb 896
-order 807
 module fn fn.wasm sha256:762772e6fa4042bfc227e8231a23e72d4ba0dbda054f4762d6178ab0ccbf5724 1524 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "/"

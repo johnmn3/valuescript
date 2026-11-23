@@ -1,13 +1,13 @@
 == fn
 vs-pos 1 relative
-341 2 2 7 2 33 vs.jit-wasm/w5-rung-simple?
+341 2 1 1 6 95 vs.jit-wasm/w5-rung-simple?
 710 2 2 3 6 94
-712 2 1 1 6 95 defn
-716 2 2 3 6 94
-717 2 -4 18 -4 38 vs.jit-wasm/w5-rung-op
+717 2 4 14 4 31 vs.jit-wasm/w5-rung-op
 886 2 4 5 6 93
 888 2 5 12 5 22
 901 2 5 7 6 92 and
+903 2 -4 40 -4 100
+985 2 5 7 6 92 and
 987 2 5 23 5 33
 1000 2 5 7 6 92 and
 1086 2 5 37 5 56 vs.jit-wasm/ir-call-argc

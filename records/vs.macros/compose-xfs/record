@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/compose-xfs
 source src/vs/macros.vs
 span sha256:5de593f19531fe35f6a8ab583de06b238e01eb4c55927527cd3d9c8f2cad5eb1 148
-order 259
 module fn fn.wasm sha256:8d85f9bea38f478d512f8b019ab7576bee8e430a16ad857f73780ef7a9f442b1 1608 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"

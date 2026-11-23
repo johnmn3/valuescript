@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-dot-get
 source src/vs/core.vs
 span sha256:51678e81c3d2b40ab14c2830ac83ad116119bcbe7f97af8a502c9c47e99e7c9e 107
-order 1390
 module fn fn.wasm sha256:b13739abd100549f83ab634aead36d8d1d43f271fdd0dbd2913a3a1cd1127fa3 533 kind=1
 leaf fn 0 "vs.core/prog-h-struct?"
 leaf fn 1 "vs.core/rt-nil"

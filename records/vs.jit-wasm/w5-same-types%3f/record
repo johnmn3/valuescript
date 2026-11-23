@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-same-types?
 source src/vs/jit_wasm.vs
 span sha256:1a3bc1abd4a6b728dc15c1f126f4ce9862e77bdcd4cd610d3455a2abd4920c3a 117
-order 282
 module fn fn.wasm sha256:57c9ad557d170d7503afb1204b0570b0ee0ba2f443e4fba3d7c831fce35029d0 2484 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"
@@ -12,4 +11,4 @@ leaf fn 4 "vs.jit-wasm/emit-gap"
 leaf fn 5 "nth"
 inline vs.jit-wasm/-vnth
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

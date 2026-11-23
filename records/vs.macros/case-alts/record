@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/case-alts
 source src/vs/macros.vs
 span sha256:15945607210ffbedc5510bba38bf5b76d40cc1e20c56c01b3bf5359a82266a4b 205
-order 112
 module fn fn.wasm sha256:5183aadec5cd4ae127eb3fdbb5242fc704b6e1c46c849089050929476c4f2b40 1179 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

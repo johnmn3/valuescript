@@ -4,7 +4,7 @@ vs-pos 1 relative
 360 2 2 11 2 30 vs.wasm.encode/vidx
 375 2 -5 15 -5 35
 384 2 2 11 2 30 vs.wasm.encode/vidx
-417 2 -12 30 -12 41
+417 2 0 5 0 90
 564 2 -1 15 -1 107
 604 2 2 11 2 30 vs.wasm.encode/vidx
 621 2 2 3 2 126

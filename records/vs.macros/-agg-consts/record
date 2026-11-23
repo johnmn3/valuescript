@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-consts
 source src/vs/macros.vs
 span sha256:c583d4968f110c90077b2401bcf941fb9ff76c275c72859400a8e5955436e6d8 711
-order 457
 module fn fn.wasm sha256:a19f5d4ec64cdd0de500295451d37b3c3a16f2014a4245aa8067e71515ff08f7 1451 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"

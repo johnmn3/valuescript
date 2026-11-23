@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-hof-compfn
 source src/vs/core.vs
 span sha256:2b4ce912ced8ae198a1d0d5ea103cbe55a12a3fbe6e069b38916a9d30ad559bc 109
-order 241
 module fn fn.wasm sha256:a7b84b470b4fc614cb448a6fb3e8f92a061d6be88d753452dbb0e3a86d5926fd 430 kind=1
 module clo-44ea8a6a246fad1e clo-44ea8a6a246fad1e.wasm sha256:62bbfbe4d62c7c21791919a9af8c7d351445938e7e8f5bce3f2d8e2e10a89a44 427 kind=1 cid=clo-44ea8a6a246fad1e capc=2 argc=1
 leaf fn 0 "clo-44ea8a6a246fad1e"

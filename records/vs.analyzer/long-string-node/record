@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/long-string-node
 source src/vs/analyzer.vs
 span sha256:5d54760a69448e9317ac72a2bbb75c31ae9393055c3b0b1eb3f4e76059bbfcee 605
-order 16
 module fn fn.wasm sha256:6b2364a6ba43ebbdfcc4ef1c612d0cab6605a6472bcd7fa5d79ec42d26f89763 1023 kind=1
 leaf fn 0 "subs"
 leaf fn 1 "vs.core/rt-scat"

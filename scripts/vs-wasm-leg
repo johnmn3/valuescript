@@ -3129,7 +3129,16 @@ compile_session() {
   { [ -z "$ib" ] || printf 'inst 6 %d\n%s' "${#ib}" "$ib"
     [ -z "$pl" ] || printf 'load 5 %d\n%s' "${#pl}" "$pl"
     printf 'load 1 %d\n%s' "$n" "$stem.vs"; printf 'emit 2 0\n'; printf 'dump 3 0\n'; printf 'quit 4 0\n'; } \
-    | "$e" --exec-load abi --cwasm "$cw" --dir "$ses::/" "$img" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err"; rc=$?
+    | "$e" --exec-load abi --cwasm "$cw" --dir "$ses::/" "$img" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err" &
+  # THE FIRST E ROW ENDS THE SESSION: an E row of any stage already fails the compile (the rule below), so the session is
+  # stopped when one appears instead of being left to run on. MEASURED before (CP18, 2026-11-23): eve's `inst` answered
+  # `E 6 0 5 … vs.interop/register-class!`, the prelude's `load 5` then never answered, and every eve test walled at its
+  # bound (blob_enc: 1,800 s, no row after the sixth prelude form)
+  local epid=$! ewatch
+  { tail -n +1 -f --pid="$epid" "$rows" 2> /dev/null | grep -qm1 '^E ' && kill "$epid" 2> /dev/null; } &
+  ewatch=$!
+  wait "$epid"; rc=$?
+  kill "$ewatch" 2> /dev/null; wait "$ewatch" 2> /dev/null
   # The dump's record stream is p.rec (boot.vs $pair_dump, written by the session's `dump` request); the
   # d<unit>.rec files beside it are ses_pub's per-unit DELTAS, not the compile's product. The session's `quit`
   # after a complete dump traps `unreachable`, rc 134 with a bare `X 4 0 0 0` — the dump is whole, the trap is

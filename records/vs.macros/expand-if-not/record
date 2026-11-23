@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-if-not
 source src/vs/macros.vs
 span sha256:c43a3d99d2265dd986248fa06f4793137241f3d79f7f1bd3b04436d313bfc00a 104
-order 97
 module fn fn.wasm sha256:63681885e3380ab964d2c53f61aa9f3a1a46b96039de713290c6d2db779a8bba 351 kind=1
 module fn.1 fn.1.wasm sha256:ee722599f74e91418cba385cf46795608a4ae28e23a03e8f6b9877c04a1b1bb2 353 kind=1
 leaf fn 0 "vs.macros/-if-not2"

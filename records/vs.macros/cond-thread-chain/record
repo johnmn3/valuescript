@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/cond-thread-chain
 source src/vs/macros.vs
 span sha256:0766849bd037d0d5628d19e8103648c7ad945fee779b157d00d39f2694227a6e 729
-order 79
 module fn fn.wasm sha256:17c2b92f5d2faacd0d9e3aad60306097c830914b733096f2c74901cbf39cba7d 2800 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-even?"

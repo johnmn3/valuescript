@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/cljs-let-defs-form
 source src/vs/analyzer.vs
 span sha256:bd69c80406a8d6d018c98fdc78d181bd7fefb3f78de9db40f52f7e7ea210c5ed 1308
-order 1059
 module fn fn.wasm sha256:facfc07e350bc5fc57ee0241e3a86e9e1d9090defd55fe94f896fc2e51e921cb 1746 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

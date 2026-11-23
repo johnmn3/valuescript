@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-core-ok?
 source src/vs/analyzer.vs
 span sha256:74db72d36485d87af13b4758be8c1ea165a04f5271b26ae558f25d12bc68f9f0 1293
-order 484
 module fn fn.wasm sha256:a51ce87cd5e8222bae891204dda87a8b0af906a1e91bf070f3c3b681c9caf2f4 3151 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "defn"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--js--setInterval--1
 source src/vs/core.vs
 span sha256:41efb76ffbc61659578b59849d2d2e3ab4473ecb07e302a19cd7891dcf5387c5 59
-order 479
 module fn fn.wasm sha256:f508e1d3662bfa60bd12b8fe234e93671598bab4e32191850533884c4ab1052b 372 kind=1
 leaf fn 0 "vs.core/task-set!"
 layout none

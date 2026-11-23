@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/fn-form?
 source src/vs/analyzer.vs
 span sha256:d10aa4fbeb3f88bbf8cb0bfc9449c097997be163bce3b2ca92f9cc720a06acae 176
-order 131
 module fn fn.wasm sha256:841ba5ba1b959975c23267f9aab44ab890d9724163ae43098c38cc83871ffe83 1211 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-vfuture-done
 source src/vs/core.vs
 span sha256:31698294682a5040f5c4fa03d6edfc2683f882b3a73477f35056c23dc0a0135b 100
-order 76
 module fn fn.wasm sha256:9992d4ecc4b8c5e467884a8723c4f118c7a3d82ddee1090585ddd8e146893087 429 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-vfuture-new"

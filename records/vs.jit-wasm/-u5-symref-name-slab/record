@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/-u5-symref-name-slab
 source src/vs/jit_wasm.vs
 span sha256:e425aad98698b3c4dae20d298c44ad38d706b493b7c448c50ab1c0139001ef43 144
-order 1037
 module fn fn.wasm sha256:db72bd717dde7307508e3db53be07b2663c773332ea13b6e11c2baeb5b98c1e4 2471 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
@@ -18,4 +17,4 @@ inline vs.jit-wasm/-ir-slab-get
 inline vs.jit-wasm/-u5-strget
 inline vs.jit-wasm/-u5-symref?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

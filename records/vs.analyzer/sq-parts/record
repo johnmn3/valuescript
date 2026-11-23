@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/sq-parts
 source src/vs/analyzer.vs
 span sha256:87852e8458b9fddd615889b9b7cc28d50c2a343918e58142ddde804419b3ae14 526
-order 1163
 module fn fn.wasm sha256:6e0afba5e6d4cea8eb359dd84fcac58163ce6262ba3e9a1e78116a2fc6448205 1864 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

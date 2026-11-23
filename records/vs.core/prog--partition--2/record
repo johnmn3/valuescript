@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--partition--2
 source src/vs/core.vs
 span sha256:789d355d02fb1c53e1d2fb4545147e12af9e23271729fa2f12bc62740c084ddb 112
-order 290
 module fn fn.wasm sha256:a83685107983739ba5f4497f2d60f395cedd7b90678153fc9c680b11c5977381 472 kind=1
 leaf fn 0 "vs.core/rt-idx"
 leaf fn 1 "vs.core/rt-trap"

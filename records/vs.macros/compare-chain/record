@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/compare-chain
 source src/vs/macros.vs
 span sha256:be4063ed6e574184c3551402a9929d3af13269906f0436833b51a3d740b9c7af 249
-order 130
 module fn fn.wasm sha256:1e835f76e34935854d132102ec16d0fd6e65ea49fcf4046096f481a6ca8f5a85 3313 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/isNumberForm"

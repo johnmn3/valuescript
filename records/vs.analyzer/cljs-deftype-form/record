@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/cljs-deftype-form
 source src/vs/analyzer.vs
 span sha256:26a190d14397d2aa22f9f50d135150d45a216501ddb6f486555c2619dfef5950 487
-order 1043
 module fn fn.wasm sha256:e41f88e1967d671bcc9809a077dd57db3c043e127a094bafd2481ed1d1735a26 1728 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "js-nth"

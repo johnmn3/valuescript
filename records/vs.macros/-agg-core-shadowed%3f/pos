@@ -9,6 +9,14 @@ vs-pos 1 relative
 562 2 6 7 8 15
 564 2 7 43 7 56
 622 2 7 13 7 57 vs.macros/-agg-defs-name?
+637 2 -160 46 -160 65 vs.macros/-agg-pscr
+802 2 -144 69 -144 88 vs.macros/-agg-pscr
+853 2 -160 46 -160 65 vs.macros/-agg-pscr
+1016 2 -157 46 -157 56 vs.macros/-sym
+1023 2 -160 46 -160 65 vs.macros/-agg-pscr
+1188 2 -149 45 -149 57 vs.macros/-sym
+1193 2 -160 46 -160 65 vs.macros/-agg-pscr
+1240 2 7 13 7 57 vs.macros/-agg-defs-name?
 1456 2 7 9 7 79
 1467 2 7 70 7 77
 1473 2 7 9 7 79

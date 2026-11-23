@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-keep-meta
 source src/vs/core.vs
 span sha256:96691cd1caeaef51e285b7cbc2241d178217356655311df13a3f54014e6ba883 106
-order 969
 module fn fn.wasm sha256:d2ab24cb4d40a0ec414065916126d2b2838bdac4158f452944a862103355c0ea 509 kind=1
 leaf fn 0 "vs.core/prog--meta--1"
 leaf fn 1 "vs.core/rt-nil?"

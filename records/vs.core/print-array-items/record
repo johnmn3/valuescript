@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/print-array-items
 source src/vs/core.vs
 span sha256:1d9f307a5e8a0f91c95dbc444cea2d605ec02e26cf1b59711acacca95d30af43 202
-order 52
 module fn fn.wasm sha256:2488d6e57ffda5e69890fcb948f733e81d0f0e3bf498153a388d4b6819020494 951 kind=1
 leaf fn 0 ""
 leaf fn 1 "alength"

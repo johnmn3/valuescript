@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-txn-set
 source src/vs/core.vs
 span sha256:ffcde70e929f3c078166f37c3c6fc53d608a07ef702d8e2f0a5ccea6ba412854 175
-order 1578
 module fn fn.wasm sha256:78992676fd7c68dddc82350df2a26b2fe77b2da3fd0568c9d8cd432c9ab79fbd 819 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-seqn"
@@ -11,4 +10,4 @@ leaf fn 3 "vs.core/rt-accpush"
 leaf fn 4 "vs.core/rt-acc-set"
 inline vs.core/prog-h-txn-at
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

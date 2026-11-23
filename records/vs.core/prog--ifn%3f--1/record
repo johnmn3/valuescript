@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--ifn?--1
 source src/vs/core.vs
 span sha256:6bb69566726f4b4b6c9b139772dec3d00e6e4a43414388e8b05fe246d9c0bde9 485
-order 223
 module fn fn.wasm sha256:ffb18fd18afb207f2ebe75ad2df5da9e51797bc596aac3ffee6619623d5d27c8 2241 kind=1
 leaf fn 0 "clojure.lang.IFn"
 leaf fn 1 "vs.core/prog-h-implements?"

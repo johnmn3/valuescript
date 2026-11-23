@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-set!
 source src/vs/analyzer.vs
 span sha256:e6c83a199709768b292957b07f37a13065eae113f0b9f15e90ba266dca55acce 429
-order 60
 module fn fn.wasm sha256:4a0547ca3dcc471484e98c30bed73b8542e0929932eb13ebf84736b7a4d72020 818 kind=1
 leaf fn 0 "vs.analyzer/cljs-lowering?"
 leaf fn 1 "vs.analyzer/cljs-set-form"

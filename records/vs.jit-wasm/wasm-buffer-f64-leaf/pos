@@ -8,6 +8,10 @@ vs-pos 1 relative
 955 2 4 17 4 34 vs.jit-wasm/w9e-none?
 1294 2 4 13 4 54
 1299 2 4 37 4 53 vs.jit-wasm/ir-count
+1441 2 -85 7 -85 32
+1450 2 4 37 4 53 vs.jit-wasm/ir-count
+1869 2 -24 7 -24 43
+1938 2 4 37 4 53 vs.jit-wasm/ir-count
 1943 2 4 13 4 54
 1944 2 3 5 10 89
 1946 2 -4 7 -4 16

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--remove-watch--2
 source src/vs/core.vs
 span sha256:92eed1822c3936c07e3dd13b017f5091797493875361a9d3e4f2b9ce16f0582e 860
-order 535
 module fn fn.wasm sha256:8aac3778338bff33a968fed3e656855054680a21c9ff9c2189aa7b45c566ff99 1118 kind=1
 module clo-c35a5a306e381e46 clo-c35a5a306e381e46.wasm sha256:996490025ca28441d29168352911583dcadeb83636353e7e1dba4a7edf72f23a 1811 kind=1 cid=clo-c35a5a306e381e46 capc=0 argc=3
 leaf fn 0 "vs.core/rt-var?"

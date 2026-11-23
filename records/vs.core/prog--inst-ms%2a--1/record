@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--inst-ms*--1
 source src/vs/core.vs
 span sha256:979e39897e820cd777ef02e8b509085750d94230a82abd0a4b56629993f3c93d 610
-order 1012
 module fn fn.wasm sha256:8ec7aad60eea76d401f0f888c727453083012ef14c1a026dae2c3d43e0e95d03 2726 kind=1
 leaf fn 0 "Inst"
 leaf fn 1 "vs.core/rt-var-find"

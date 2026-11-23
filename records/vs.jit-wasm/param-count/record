@@ -2,10 +2,9 @@ vs-record 1
 name vs.jit-wasm/param-count
 source src/vs/jit_wasm.vs
 span sha256:e8768f9224c3e12e3dc8ad7b4515fa6f14c37f4d1d81ffc77abec1839417309c 87
-order 6
 module fn fn.wasm sha256:f32feb4c9e8d8df1a365507f53eebcf9f7a46cf143a727469206f98a7fed9082 560 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

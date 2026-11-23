@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--vary-meta--4
 source src/vs/core.vs
 span sha256:8dbcaa8da0aaaf8a90d30887203a5b078d7f5bd314599d64aa3a5720ad7300e1 93
-order 430
 module fn fn.wasm sha256:597bb16e8852d1e57cff260fc9e6552922f065e943e3aac031994214f72c2b00 422 kind=1
 leaf fn 0 "vs.core/prog--meta--1"
 leaf fn 1 "vs.core/rt-call3"

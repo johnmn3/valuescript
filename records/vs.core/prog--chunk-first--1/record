@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--chunk-first--1
 source src/vs/core.vs
 span sha256:51d509c3a1e92886e8be548977cebf033f95590d7787409e61fddaafc9a0d589 295
-order 213
 module fn fn.wasm sha256:f138052c1d32433b51c62dcfeb3a9c8609696cec498a151193c50c05e1ae448e 1291 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-uncell
 source src/vs/core.vs
 span sha256:23621e15f030ad0e6a55be0791afbac3a34c074bbd4326bb352a73688523332a 395
-order 1392
 module fn fn.wasm sha256:7ab031bd1aa7a9e7d7eb9ab9fd1a5f930d846a2af2ac22b310fd5cc8532d25c3 1185 kind=1
 leaf fn 0 "vs.core/rt-items"
 leaf fn 1 "vs.core/rt-state-fcount"

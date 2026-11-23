@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-uses?
 source src/vs/macros.vs
 span sha256:d7972b292b1ae5fb4a100434973ba7195c965bb72661e7c9804ca8f4e64c161f 325
-order 196
 module fn fn.wasm sha256:4291c7f58460ca004a54b465e58020a5c3262213a5d6eb1304128148ae6ce540 1461 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.form-runtime/isList"

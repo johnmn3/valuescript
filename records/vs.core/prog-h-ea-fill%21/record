@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ea-fill!
 source src/vs/core.vs
 span sha256:35b000688b47d5231b5163588f9d49faca27d92d78074c08a041d0af0912e8f2 378
-order 1799
 module fn fn.wasm sha256:db99885cf78193fde85a49914fd67b127caaba724043595a7ee57b09127b68c4 1013 kind=1
 leaf fn 0 "\x02:vs--ea-b"
 leaf fn 1 "vs.core/rt-nil"

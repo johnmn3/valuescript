@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/wit-token-line
 source src/vs/analyzer.vs
 span sha256:c935d718401932df76c6279704a6c7b3815ae9235d8f150b0c0ebdca09c61644 40
-order 897
 module fn fn.wasm sha256:60f89104fcc4f22239fbf4dd94e1565c7202385675b9f531181f76a4e8eeedd3 370 kind=1
 leaf fn 0 "js-nth"
 layout value

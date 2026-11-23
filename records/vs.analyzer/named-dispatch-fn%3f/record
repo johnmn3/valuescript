@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/named-dispatch-fn?
 source src/vs/analyzer.vs
 span sha256:9b3ee198855e5c3c092f95ab2c9e74767e772c46f9eea47a8fee8d5e1805d646 277
-order 133
 module fn fn.wasm sha256:35754c7f063ce29c5b5b485186f752bb6f7c43461895d2189e68256b257310a4 1249 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

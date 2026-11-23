@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/m08-thrown-msg-body
 source src/vs/macros.vs
 span sha256:d68c333785d9d5e1b4c561a7371e451a8cfced44481ed3040ea3a2af2d47100c 989
-order 390
 module fn fn.wasm sha256:9d713b19d4f4ebbd1ad5b38f866e8f00d6b1645f3cf6794e102b5afbc38ea053 8818 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "e__thrown"

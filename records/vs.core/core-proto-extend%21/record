@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/core-proto-extend!
 source src/vs/core.vs
 span sha256:ebc98a66bdd50dbc8fd90a4e468617916136a2a7b5570229be12ce32b319c46e 487
-order 1016
 module fn fn.wasm sha256:204ffc363ebdb8510225bfa5f0c88243ec810783e3745591dfef46334448ed57 1936 kind=1
 leaf fn 0 "vs.core/prog-h-proto-key"
 leaf fn 1 "map"

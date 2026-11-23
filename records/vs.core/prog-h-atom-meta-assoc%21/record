@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-atom-meta-assoc!
 source src/vs/core.vs
 span sha256:ff508c937384c67d86f465b05c2b9cfd030080a4b6191785b72cfa3648be3d36 108
-order 530
 module fn fn.wasm sha256:eb04a696fc10d8139970b655ae3589a5b3fab17816d2f8e098c1ea6df2c7547e 434 kind=1
 module clo-ee0630cd52d234cd clo-ee0630cd52d234cd.wasm sha256:32985d5aab1d41e43857c1961afdd9f4629ce7b6f8fb9d83a0c2d10bfbff5c26 352 kind=1 cid=clo-ee0630cd52d234cd capc=0 argc=3
 leaf fn 0 "clo-ee0630cd52d234cd"

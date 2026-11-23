@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-force-form
 source src/vs/analyzer.vs
 span sha256:684887f29f2846a2a2547e0ea176ffc473f7202557c2bc7ea9d85540e36bbe87 1301
-order 506
 module fn fn.wasm sha256:cf02453f5eab6e18ea3851df2608720c64c42c1c81637afc02a030dd32cab74d 1055 kind=1
 leaf fn 0 "x__row"
 leaf fn 1 "vs.reader-host/sym"

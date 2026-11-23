@@ -2,7 +2,6 @@ vs-record 1
 name vs.ir/vs-encode-quoted-form
 source src/vs/ir.vs
 span sha256:d88cd1ba880789dd2bbc788455e5f82f8c943ff3fbdab6a36d2aa8ad4de9b24b 547
-order 29
 module fn fn.wasm sha256:b2d347c1f258f762a9b354fb332444c8912e82739b9262ebda910ded3b123d65 2053 kind=1
 module clo-b23fa7ecaf8fb45f clo-b23fa7ecaf8fb45f.wasm sha256:684b23195af1c23890af57f68a87b18da99d4a447f3f8c90b928c2469bfee173 358 kind=1 cid=clo-b23fa7ecaf8fb45f capc=0 argc=1
 leaf fn 0 "vs.ir/js-number?"
@@ -22,4 +21,4 @@ leaf fn 13 "vs.ir/quote-coll-wrap"
 leaf clo-b23fa7ecaf8fb45f 0 "vs.ir/vs-encode-quoted-form"
 inline vs.ir/map-form
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

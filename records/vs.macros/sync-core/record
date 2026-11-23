@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/sync-core
 source src/vs/macros.vs
 span sha256:abac58c42885f0fe294709031c594d19035645be816d1ef19380cddd79ad179f 107
-order 161
 module fn fn.wasm sha256:df6a48d7d42afc93f64dbd2078541d705c05ed1da110885fb259a24fd827a14a 2015 kind=1
 leaf fn 0 "sync*"
 leaf fn 1 "vs.reader-host/sym"

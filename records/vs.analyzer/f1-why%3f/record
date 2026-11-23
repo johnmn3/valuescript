@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-why?
 source src/vs/analyzer.vs
 span sha256:321772f60ce08bc6139a5c7cffe1e955de137badb19c6617db090e7245ac8b79 182
-order 288
 module fn fn.wasm sha256:e2300fae50d9db61df60d8a5cf9160ceed7a3c4931f9bd909e25852e1d373314 687 kind=1
 leaf fn 0 "vs.analyzer/f1-why-mode"
 leaf fn 1 "lookup-value"

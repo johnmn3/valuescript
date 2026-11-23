@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/auto-walk-off?
 source src/vs/analyzer.vs
 span sha256:f06818319a7c3d95ced6438cf08745c4acb0cd0861dc6d062d35b980952ef700 450
-order 236
 module fn fn.wasm sha256:393ce37040fbbd15242e9a1694fe018da9c43fed4bf5379fd55d311c46b12753 1385 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-meta"
 leaf fn 1 "form-count"

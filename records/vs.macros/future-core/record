@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/future-core
 source src/vs/macros.vs
 span sha256:2670b16820845d330e5cb8844a806fbfd4c8bf7c8549cba8996d34ffab31012f 274
-order 243
 module fn fn.wasm sha256:939f2acbc18135b14153e0371be2fe5bfe265453e3ef97dadb2c71ae442752cb 2431 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"

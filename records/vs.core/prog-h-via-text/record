@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-via-text
 source src/vs/core.vs
 span sha256:be97d94c14561027afd42cf9afa0c95f7132e53b7770d3931b3e7b01db23e6e5 329
-order 1018
 module fn fn.wasm sha256:8bde41be006422d1e7e59f01ced0ccf189904c843207b3da2db9af721c4046cc 704 kind=1
 leaf fn 0 "{:type "
 leaf fn 1 "\x02:type"

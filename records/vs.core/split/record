@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/split
 source src/vs/core.vs
 span sha256:10472cc6a02df14d7ac6a89b23794825d58580553ef421e42e0c838ce5e1384c 1962
-order 175
 module fn fn.wasm sha256:e1313378fa5a4ba89f1e76451b619622c834f7c728d68462b991ef4485abfe87 3827 kind=1
 leaf fn 0 "vs.core/file-range?"
 leaf fn 1 "vs.core/file-slices"

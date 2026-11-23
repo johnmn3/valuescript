@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--empty--1
 source src/vs/core.vs
 span sha256:b653ad1354ec5a5adf52e03229018edb7c18693efa3fa3b0f40550439c2a58db 469
-order 326
 module fn fn.wasm sha256:60950b334bb4c8443b767e72866cc1b6cb6a4c1c25fcec11271703f591e31a1e 965 kind=1
 leaf fn 0 "clojure.lang.IPersistentCollection"
 leaf fn 1 "empty"

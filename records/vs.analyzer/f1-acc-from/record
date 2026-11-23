@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-acc-from
 source src/vs/analyzer.vs
 span sha256:f220bcbe91cbe31a33a71a6c00d1731a56eebd23366274170536f6a0d13fc935 196
-order 242
 module fn fn.wasm sha256:f2b28c9f1210226bf8d26e1a88d70d89d24071320249975fe0f161c4da07cd9c 650 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "js-nth"

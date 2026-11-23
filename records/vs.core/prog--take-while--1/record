@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--take-while--1
 source src/vs/core.vs
 span sha256:43023dc26ebe78c1dda1a57c7e10538307d0f8f181033bb26d307ce08a86904a 63
-order 237
 module fn fn.wasm sha256:7a3a926a9d1aacbe2e5ae6fa6fd965a5146bb97886f5c838340d07d5dd1c2743 384 kind=1
 leaf fn 0 "vs.core/rt-xf-new"
 leaf fn 1 "vs.core/prog-h-xf-face"

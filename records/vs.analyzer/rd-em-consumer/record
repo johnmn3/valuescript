@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-em-consumer
 source src/vs/analyzer.vs
 span sha256:f91e80bbb69a589d4f705f9cc466d9e8e135dcfc4e336067c94d28ee3a337d95 568
-order 536
 module fn fn.wasm sha256:8425dc8735ae1d669ea580527748eea3eae89c96997d2827a4e0e8f847f6b3c8 2160 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

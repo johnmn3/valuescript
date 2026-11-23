@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-tm-via1
 source src/vs/core.vs
 span sha256:25b2620eac5f63a37dfdb948dcd2f29d5cec5ce86d2384d650f43e86846289d8 304
-order 1263
 module fn fn.wasm sha256:45f2763b05b0a94940e6462b067c403b01e6f2998c10621b6b942782c9a63f2b 775 kind=1
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:type"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--print--6
 source src/vs/core.vs
 span sha256:0a45872af47df3302e9b5addf0c2c7cec88eb3b895b6e4775591dfaccbf7a304 82
-order 802
 module fn fn.wasm sha256:877199cf61469c06f19bb477592afc175b4f0d1a16bd90a3e5bad41351bc4d34 421 kind=1
 leaf fn 0 "vs.core/prog-h-pr-join"
 leaf fn 1 "vs.core/rt-write"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-list4
 source src/vs/macros.vs
 span sha256:6a042a60f4d3962afb7ba11012d496e7a2e541ca906a69712a5d9169245cfee4 53
-order 25
 module fn fn.wasm sha256:f30b0740f8370b9112deca7d74353ada8b8d827abb5ea231bd324e7195c4c8e4 971 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"

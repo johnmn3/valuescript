@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-every?
 source src/vs/core.vs
 span sha256:a6336ff587987129b093ea0a683ff80654795eea8bc43e8f3c6f81519e5dcf55 943
-order 44
 module fn fn.wasm sha256:932501cd283c71064d8b6b28cb487bf8b23c2431334bca9cf86ca3528bb4bac5 977 kind=1
 leaf fn 0 "vs.core/vs-seq"
 leaf fn 1 "vs.core/vs-first"

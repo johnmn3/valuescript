@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-analyze-call
 source src/vs/analyzer.vs
 span sha256:b16659d390d99a540c4097189a52106eb98c5d9adfd741278d34b525252bed26 1882
-order 59
 module fn fn.wasm sha256:8c4698626a293e3b3b8349e1ca566676961573f000cf1accb656fc004f6ee7b3 1614 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/vs-child-opts"

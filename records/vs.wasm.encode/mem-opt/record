@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.encode/mem-opt
 source src/vs/wasm/encode.vs
 span sha256:7ad2673e1496dcc54f48ce8741f6d2a0e59f3c6b3cc31570de9d70b11f9fd719 522
-order 49
 module fn fn.wasm sha256:5bd77d5e5a0d9945b846e34a12ab5cb71788340e21ad33187293309bd5ef6a46 1493 kind=1
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.compiler-utils/form-nth"
@@ -24,4 +23,4 @@ leaf fn 16 "vs.core/rt-kvmap-own"
 leaf fn 17 "throw-error"
 inline vs.wasm.encode/refuse!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

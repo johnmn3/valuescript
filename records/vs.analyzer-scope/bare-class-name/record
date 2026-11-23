@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer-scope/bare-class-name
 source src/vs/analyzer_scope.vs
 span sha256:e357fa1e435e473aa14172c70435f567bde4a9c6ed1f63e494e2446861305588 595
-order 44
 module fn fn.wasm sha256:9b7775992a801f1bc5ede715d617901ce2538b37db2716ceb7b6912fd45fcd52 1841 kind=1
 leaf fn 0 "StringWriter"
 leaf fn 1 "values-equal"
@@ -28,4 +27,4 @@ leaf fn 20 "java.nio.charset.Charset"
 leaf fn 21 "MapEntry"
 leaf fn 22 "clojure.lang.MapEntry"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

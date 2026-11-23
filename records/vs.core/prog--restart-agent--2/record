@@ -2,27 +2,7 @@ vs-record 1
 name vs.core/prog--restart-agent--2
 source src/vs/core.vs
 span sha256:c1af18869c94e0f01ad90c7a2fc671acd9249f417cb4606bd4ed6c827fbec265 62
-order 615
-module fn fn.wasm sha256:f82000766235d29d40e89eff1abe64033d697e9f1d679dda91514a72c6b55bff 1266 kind=1
-leaf fn 0 "agent"
-leaf fn 1 "vs.core/prog-h-kind?"
-leaf fn 2 "vs.core/prog-h-cast-error"
-leaf fn 3 "error"
-leaf fn 4 "vs.core/rt-atom-meta-get"
-leaf fn 5 "vs.core/rt-nil?"
-leaf fn 6 "java.lang.RuntimeException"
-leaf fn 7 "Agent does not need a restart"
-leaf fn 8 "vs.core/prog-h-throwable"
-leaf fn 9 "throw-error"
-leaf fn 10 "validator"
-leaf fn 11 "vs.core/rt-call1"
-leaf fn 12 "vs.core/rt-truthy?"
-leaf fn 13 "java.lang.IllegalStateException"
-leaf fn 14 "Invalid reference state"
-leaf fn 15 "vs.core/rt-atom-write!"
-leaf fn 16 "vs.core/rt-atom-mark!"
-leaf fn 17 "vs.core/rt-nil"
-leaf fn 18 "vs.core/prog-h-atom-meta-assoc!"
-inline vs.core/prog-h-agent-restart
-layout value
+module fn fn.wasm sha256:78ad7eb950c364f11063cf39de93e32602c38118e627fb44a3ef83e40f2acdca 361 kind=1
+leaf fn 0 "vs.core/prog-h-agent-restart"
+layout none
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

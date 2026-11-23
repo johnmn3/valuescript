@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/sym-named?
 source src/vs/macros.vs
 span sha256:5b57848bd71e6982a0c2b4d942bb02fcb2311c3f380cef3a052a8ed084ebab19 87
-order 65
 module fn fn.wasm sha256:1b841695a7c7397b26c725f6f554e8dc8cc1d206d919f14e825797f1a71abb7e 855 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 inline vs.macros/-val-eq

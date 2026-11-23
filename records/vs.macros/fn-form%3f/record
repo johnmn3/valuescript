@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/fn-form?
 source src/vs/macros.vs
 span sha256:15021dd1b42ddd02b58f4d57282a76d931221b848714b80cfe0bf3c9d2f86169 223
-order 253
 module fn fn.wasm sha256:de639d9cb3b488a0b292b572d24594a36144657f78895ddffd546862dd54f30f 1854 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"

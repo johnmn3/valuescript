@@ -2,7 +2,6 @@ vs-record 1
 name vs.ir/vs-emit-loop
 source src/vs/ir.vs
 span sha256:5d04c759dad4c777b93a933b38e7a96cdbaf7b5c29c7ae9fa2692754adebe79f 189
-order 51
 module fn fn.wasm sha256:425486b481fb264d865dfa9c1e2338de3e95e9e551bbb9b9892d7839784e89a1 657 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.ir/vs-emit-bindings"
@@ -10,4 +9,4 @@ leaf fn 2 "body"
 leaf fn 3 "vs.ir/vs-emit-ir-inner"
 leaf fn 4 "budget"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

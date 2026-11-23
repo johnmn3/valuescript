@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--vs-core--char-last-index-of--3
 source src/vs/core.vs
 span sha256:e9258149e842adf14cffa37ac8cb2c12eec0764546d8346ebd84df4c68f81423 327
-order 1277
 module fn fn.wasm sha256:9cc8b1b8b5d16c8d9fa36b18fa666a068b620a81aac1e3661ef88ecbc52f94e5 851 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-idx"

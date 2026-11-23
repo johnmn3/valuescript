@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/interleave-cons-seqs
 source src/vs/core.vs
 span sha256:b8d7f44cc41e26901171ca62836439f52901a46864ffdc1781c9cd677e84352f 239
-order 138
 module fn fn.wasm sha256:02be9063f0818588be005e70835a3146c237b38bf4c46953853896174170ca7c 1448 kind=1
 leaf fn 0 "vs.core/coll-node-first"
 leaf fn 1 "vs.core/vs-seq"

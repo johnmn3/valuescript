@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-declare-lang
 source src/vs/analyzer.vs
 span sha256:91a027d89e5cf3c5fbad360e817101d5a80c83171d5438ffb33cae0864cb5fa4 457
-order 91
 module fn fn.wasm sha256:1de38b228008410cec1712ca5ca287ba0e0338a8054a2c9314d051fdb986bc36 1128 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer-scope/nsc-name"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-host-unseqable?
 source src/vs/core.vs
 span sha256:f82d4131f11694219573c9dae3414421768df7ae5338b6045634b753c8b4662d 443
-order 1249
 module fn fn.wasm sha256:c41fcbfd06215cae36d2901019beccbb066c13e827da7b372ed4296386d7074a 2481 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-concat-async?
 source src/vs/core.vs
 span sha256:1858056af99fd5b491fc135a2a0fff317aa8862e21654f462ac70b83d28d4762 97
-order 506
 module fn fn.wasm sha256:4e3835763d12c806973c9ff9f3977da6ef41963c73831bba27c26c560f66d059 984 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

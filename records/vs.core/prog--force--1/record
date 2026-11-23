@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--force--1
 source src/vs/core.vs
 span sha256:f2a226bec11b8ac1df0a535f2d35c92853a989799175ba9cf4dfc7e5947489c3 106
-order 753
 module fn fn.wasm sha256:dfc8a75e65c5bd9a36444df48dd26642e58d9ad59b0a44e929f54dc3260d5281 1246 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

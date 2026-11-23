@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-row-bindings
 source src/vs/macros.vs
 span sha256:36596342dc229655c94e3a963ee0d420218415d8177ea6ce97262953d14ac115 369
-order 444
 module fn fn.wasm sha256:ca1c9cb212168759b5c78291f89ac05b2558fa885eeb9f2b357a06cfe6625b57 2966 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/formCount"

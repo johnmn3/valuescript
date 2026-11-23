@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-js-obj?
 source src/vs/macros.vs
 span sha256:9e720688ee601ef9f30ffb3ec2c6a67c5616bfeeef9d114c56df68e924bb3131 256
-order 54
 module fn fn.wasm sha256:764ba128e87adec783a2e390f101133e89812a84d49984b3a38ddb989738e61d 1322 kind=1
 leaf fn 0 "vs.macros/-defined?"
 leaf fn 1 "fn?"

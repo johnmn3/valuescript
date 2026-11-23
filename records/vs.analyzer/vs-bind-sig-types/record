@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-bind-sig-types
 source src/vs/analyzer.vs
 span sha256:756a9e60e5481233c80f008ab2598e7398d9c02b1b9d173061a042b6bc69946b 534
-order 777
 module fn fn.wasm sha256:362cc16a91eff8af3a1ec68418fabc052df6cdfa13392275f7441398396d4301 2607 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/js-number?"

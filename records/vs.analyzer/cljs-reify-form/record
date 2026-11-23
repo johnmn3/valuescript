@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/cljs-reify-form
 source src/vs/analyzer.vs
 span sha256:2e5663b72eb13ddbceaaeb85b48f68040a7e81d34e0e5d24040ced2bdc19ab1d 320
-order 1044
 module fn fn.wasm sha256:97655037ba5a93e6766fdcee702c3f490a19c906de8863b19efd3161b3dae743 978 kind=1
 leaf fn 0 "--vs-reify/"
 leaf fn 1 "str"

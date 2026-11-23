@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-fc-taboo?
 source src/vs/analyzer.vs
 span sha256:7bfc3918abace6fb2708eff4757417eafc618da23496dfa1c0c1aff62884bdda 338
-order 546
 module fn fn.wasm sha256:0a4220b76c1a825d74ad82c21ca66db995d08a4215f0a4b36d7e066808517c79 1623 kind=1
 leaf fn 0 "recur"
 leaf fn 1 "values-equal"

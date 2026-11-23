@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-barrier-interval-ok?
 source src/vs/macros.vs
 span sha256:260fd240caa2621d3d3b68588c1bff31fd760227ea6d14fe085b7f21ae474f05 549
-order 548
 module fn fn.wasm sha256:3f2e3d23e8db7973737f10e955db8c0c0a2026be93d432ed04c6ab4419d93601 2534 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

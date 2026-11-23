@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/case-build
 source src/vs/analyzer.vs
 span sha256:a6c6c95e9acd7304e26098de71dd1d1152254ce8130cd955baa033ab287058ea 648
-order 204
 module fn fn.wasm sha256:3867b098c378b2b2ed32f7086aafb1c118b6feefad4ced04d1c3997300b8ddb1 929 kind=1
 leaf fn 0 "vs.analyzer/accumulator-count"
 leaf fn 1 "js-nth"

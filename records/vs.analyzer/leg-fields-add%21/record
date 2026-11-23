@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/leg-fields-add!
 source src/vs/analyzer.vs
 span sha256:8864da40a90b8a55e9f9c5790973bb1a9b7225227363b39ecac582652c8a1560 557
-order 170
 module fn fn.wasm sha256:7e21409d7967b1c676ee4038e037cd2248c14e92383fabfffdd062ffb0db33b8 1317 kind=1
 leaf fn 0 "vs.macros/-leg-layout"
 leaf fn 1 "js-nth"

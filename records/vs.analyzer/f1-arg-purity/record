@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-arg-purity
 source src/vs/analyzer.vs
 span sha256:3b5d32ba6af5c1d2715b3b87887f7f512f852cac8e6bbaeabf0a176161d4a978 671
-order 276
 module fn fn.wasm sha256:b3a5f827b5ea3e259a89e4418fecfdd7cef5808f7ddaacf0bea34050c2a87320 3401 kind=1
 leaf fn 0 "pure"
 leaf fn 1 "form-count"

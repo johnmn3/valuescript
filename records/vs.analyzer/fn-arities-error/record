@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/fn-arities-error
 source src/vs/analyzer.vs
 span sha256:a26190c73ca90518644078ea45ec0bd4828d5e3172ef6355c6317c9a1820013d 1547
-order 128
 module fn fn.wasm sha256:25b4c61d97f3bba58d1a49e58292ac0030dc781f03c957bcb5c22dc1d89bcf02 11056 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

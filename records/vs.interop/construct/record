@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/construct
 source src/vs/interop.vs
 span sha256:b631ebd61fa10eb5ab06e0ffc97dd22e8d2a0d9a0988de6c8127bf90c7ba13b5 282
-order 1000067
+order 1000001
 module fn fn.wasm sha256:ba387ccb8f31604381ad26a876c3a825525108daafbe38a792d9cc7ab5e72b83 354 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:9ed1212085e66e6a840d88144bb8040ce92abd1e93744d550abc6a56f199ac8a 358 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:c818a6dec2ba743ab70a1cced864faf25950de80827310bc128b6c54e78e9acf 362 kind=1 arity=67

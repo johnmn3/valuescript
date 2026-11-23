@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/mx-dl-items
 source src/vs/analyzer.vs
 span sha256:016b8fa8ea0468807fd3594c253e975a4c7a24725c27a6231a307e9216258053 328
-order 1143
 module fn fn.wasm sha256:4b50d09bed58cae8666d8637ffd035a6e31476770d132ae46275d7419b476515 941 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "form-count"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-view-chain
 source src/vs/analyzer.vs
 span sha256:9ee98b3432c315f19ba1e0a5a5e00dc383984a180ad78237f227e47e05e25e00 728
-order 298
 module fn fn.wasm sha256:467a469221c619a387cdce7297d4a85e476e3f251e2b9ed98263c6662668a7d0 1533 kind=1
 leaf fn 0 "vs.analyzer/f1-view-call?"
 leaf fn 1 "form-count"

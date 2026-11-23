@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-dyn-name?
 source src/vs/analyzer.vs
 span sha256:3c6742724968196370afef762cc1f7222c7fa6bc74a6f73e6895b22f7deb00f2 305
-order 486
 module fn fn.wasm sha256:2dce21976e54b6ac56330c1e8d93a89e604dc7a2cd832e98fa7f60785b7f43e0 1829 kind=1
 leaf fn 0 "eval"
 leaf fn 1 "values-equal"

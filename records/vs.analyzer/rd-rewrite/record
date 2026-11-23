@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-rewrite
 source src/vs/analyzer.vs
 span sha256:c2c3f589d82f89afe2013ce6ae21050c5f64b59a5e31d88f86898b36569975f1 2953
-order 585
 module fn fn.wasm sha256:46590eada1f6f448f666f4649e0c3e45dc524767ed0a8627bb0762cd52aebef3 9220 kind=1
 leaf fn 0 "vs.analyzer/rd-vars"
 leaf fn 1 "lookup-value"

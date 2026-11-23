@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/num-ret-body
 source src/vs/analyzer.vs
 span sha256:275cfa6104cc80767a3e7e21056b34c5db58a0e2515046e3504554e806ebc99c 537
-order 119
 module fn fn.wasm sha256:f9c8eb2268ec2e6d98118f24ada52a6b1efbd80de53c6bd0253fed132b1d1445 986 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "js-length"

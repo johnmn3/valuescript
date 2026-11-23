@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--println--1
 source src/vs/core.vs
 span sha256:19cdd216a8401e54e7b4cc4f16f0bbb0140d187574aac44a3de59cda08f51850 124
-order 19
 module fn fn.wasm sha256:1ab9d7c3088f2a457620ea56fa84f0a512216fd12b8e879817c46f0a2ed44d23 583 kind=1
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/println-cap"

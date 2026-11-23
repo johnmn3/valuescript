@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/iife-sym-in?
 source src/vs/analyzer.vs
 span sha256:5592ff9ea187aed94e95e8b6a1a140a82e44ed0901f31390c87b3f2e10edd86d 486
-order 221
 module fn fn.wasm sha256:4ae7348349a9a8979f389c9cfb961a04bf1b802745a967f30b4e5a78b3d28f1e 1620 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "form-count"

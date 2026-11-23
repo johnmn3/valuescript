@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-core-ns?
 source src/vs/analyzer.vs
 span sha256:184e3a214fc0685444766b62921d2847371328565cb04b3cb7b177c6ceba9bc0 124
-order 248
 module fn fn.wasm sha256:8659e33165c84d5829157f64d99fb58a2081eef66c23133241dd264454c816e6 807 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "clojure.core"

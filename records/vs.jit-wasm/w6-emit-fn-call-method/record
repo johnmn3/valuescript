@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w6-emit-fn-call-method
 source src/vs/jit_wasm.vs
 span sha256:6e58c9a85e036db6c923470af48482ede7d29bc892044181e49c0a0354cd2db6 672
-order 776
 module fn fn.wasm sha256:18334825e67f72e7b06e66338d56d84b7e3698c77ff653ea2ff8316076732776 2201 kind=1
 leaf fn 0 "vs.jit-wasm/-ir-node-block?"
 leaf fn 1 "args"
@@ -22,4 +21,4 @@ inline vs.jit-wasm/w6-call-pure?
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

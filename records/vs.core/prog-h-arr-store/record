@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-arr-store
 source src/vs/core.vs
 span sha256:7ce9f47dec6bb20b40cdc97afa5b9edbf58b05ab0e799c3767e59c7f924305b1 1063
-order 1721
 module fn fn.wasm sha256:2d110ed35ed48ca6603bf3e0944c5846abc3d4fe608093ba7b7bf5e581dd9da8 1744 kind=1
 leaf fn 0 "vs.core/prog-h-arr-coerce"
 leaf fn 1 "vs.core/rt-nil?"

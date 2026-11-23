@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-set-host!
 source src/vs/analyzer.vs
 span sha256:072c4ce8a8c937338cee4d28c7e9a3f2bfcfae8dc06aa658ad5b1f85a836a722 483
-order 61
 module fn fn.wasm sha256:43408b5b2cedfc49407a30547b3afe63aee5b0abae80fad45272f50a68151806 1046 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/scope-local"

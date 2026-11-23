@@ -6,6 +6,8 @@ vs-pos 1 relative
 879 2 3 16 3 48 vs.macros/-leg-field-impls
 1327 2 2 3 25 37
 1329 2 4 34 4 41 vs.macros/-vec0
+1349 2 -46 82 -46 132
+1452 2 4 34 4 41 vs.macros/-vec0
 1756 2 4 16 4 49 vs.macros/-leg-field-impls
 2204 2 2 3 25 37
 2206 2 5 16 5 50
@@ -63,6 +65,8 @@ vs-pos 1 relative
 3792 2 16 100 16 125
 3801 2 16 56 16 126 vs.macros/-acc4
 3846 2 16 45 16 127 vs.macros/-make-map
+4136 2 -42 26 -42 33
+4142 2 16 45 16 127 vs.macros/-make-map
 4266 2 16 36 16 128 vs.macros/-vec2
 4713 2 16 16 16 129 vs.macros/-acc2
 4742 2 2 3 25 37
@@ -85,6 +89,8 @@ vs-pos 1 relative
 5593 2 22 20 23 107 vs.macros/-list3
 5596 2 22 54 22 99
 5613 2 22 46 22 104 vs.macros/-list2
+5658 2 -40 62 -40 77 vs.macros/-kw
+5764 2 22 46 22 104 vs.macros/-list2
 6088 2 22 20 23 107 vs.macros/-list3
 6091 2 23 30 23 77
 6108 2 23 22 23 106 vs.macros/-list3
@@ -96,4 +102,6 @@ vs-pos 1 relative
 7111 2 2 3 25 37
 7113 2 25 17 25 35 vs.macros/-acc-push
 7124 2 25 5 25 36 vs.macros/-make-list
+7392 2 -32 41 -32 54 vs.macros/-kw
+7557 2 25 5 25 36 vs.macros/-make-list
 7570 0 0 0 0 0

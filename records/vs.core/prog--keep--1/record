@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--keep--1
 source src/vs/core.vs
 span sha256:ed6fd9eaaec82ea0d0e03b153af3288ea48d11b357d3608e49ec441a5ec70198 57
-order 235
 module fn fn.wasm sha256:0421e0df296c4a1c8121914d49cc5a91778b13d52dfdb37cf2faa223e967ff01 384 kind=1
 leaf fn 0 "vs.core/rt-xf-new"
 leaf fn 1 "vs.core/prog-h-xf-face"

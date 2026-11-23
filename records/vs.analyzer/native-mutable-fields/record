@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/native-mutable-fields
 source src/vs/analyzer.vs
 span sha256:372444e4563d0b09e6d11cc0313155152879fa5c895e2717c763e36c3a846dfd 956
-order 166
 module fn fn.wasm sha256:6f8658c95dd2ca8b2c0dfdef8f577f66ac826150622dd590b8ed69a99eb4fe3c 1439 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

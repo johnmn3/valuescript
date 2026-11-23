@@ -2,11 +2,10 @@ vs-record 1
 name vs.jit-wasm/w9-walk-seq
 source src/vs/jit_wasm.vs
 span sha256:96f057e54c54b69d8f1c28f901c4d9b1c2c162ca8aa88dfe64d07d26105add5b 167
-order 1140
 module fn fn.wasm sha256:bf657ee3560891d7f192ceb707041dbdb7fc446f4a42981ae06f09a1b1be471a 1243 kind=1
 leaf fn 0 "vs.jit-wasm/-ir-slab-unbox-form"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/w9-walk"
 inline vs.jit-wasm/ir-count
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

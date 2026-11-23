@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-type-object-key
 source src/vs/core.vs
 span sha256:c599c7a85aad01738ad1f9e7de54ddd1209c53c3e4bddc34a7149922e4dab340 539
-order 1709
 module fn fn.wasm sha256:c7863eaea328b8c58b55fa9cfc0896e643f71b3b9e1fda274cea6ece36dceba9 1758 kind=1
 leaf fn 0 "."
 leaf fn 1 "vs.core/rt-str-find-last"

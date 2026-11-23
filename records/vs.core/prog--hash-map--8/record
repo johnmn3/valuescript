@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog--hash-map--8
 source src/vs/core.vs
 span sha256:62b580548b941b65a0c173264a27e2cf5a03766dce60578b80c51ce8bc2b431e 111
-order 1104
 module fn fn.wasm sha256:8d29eb2117f739cdcecad74000d83c1485d4978c620454540ff8220849349c65 479 kind=1
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-vconj-lin"
 leaf fn 2 "vs.core/rt-hash-zipmap"
 inline vs.core/prog--vector--4
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

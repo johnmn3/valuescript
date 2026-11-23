@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/clj-core-head?
 source src/vs/analyzer.vs
 span sha256:1bc38a79cef93f49bfb110e4585630e02ce9cb178ca9122d5bf688ffbd368dd6 400
-order 232
 module fn fn.wasm sha256:b977f18cc54a918499b7f7d28dff81e5ae0bfb4c9658fd1435487cbc6b779673 3591 kind=1
 leaf fn 0 "vs.analyzer/mx-core-ns?"
 leaf fn 1 "="

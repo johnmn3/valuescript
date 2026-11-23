@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-fn*
 source src/vs/analyzer.vs
 span sha256:337a94207331191a1fa302704ef5024f3bdad19929515282e8b6d1f822c45677 205
-order 138
 module fn fn.wasm sha256:381683a736d1e3f1bf80c246e0fe2c7b44fc0ee4e5a76a05d71cc3826ea4957d 625 kind=1
 leaf fn 0 "vs.analyzer/fn*-bad-params?"
 leaf fn 1 "java.lang.IllegalArgumentException"

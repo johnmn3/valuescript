@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-stream-takers
 source src/vs/core.vs
 span sha256:22f4471ff69eb0fce8253ea00ebde0fc976119cba9ff3161746000271e518a11 63
-order 1357
 module fn fn.wasm sha256:190e1a680a86234b93b369c68f97302b95c8e703817b6cdb5b6d92a92403b464 387 kind=1
 leaf fn 0 "\x02:takers"
 leaf fn 1 "vs.core/rt-nil"

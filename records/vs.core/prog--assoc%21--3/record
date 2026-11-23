@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--assoc!--3
 source src/vs/core.vs
 span sha256:92df512055ae1558ab7901c49fe60a6f276588f83d578333553107e3c66a982c 52
-order 1133
 module fn fn.wasm sha256:6718bcfee44670cfe95c0bff09ab188e110bafe2886daf948ec1e2e54514bdea 356 kind=1
 leaf fn 0 "vs.core/prog-h-assoc!"
 layout none

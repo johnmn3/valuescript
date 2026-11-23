@@ -2,9 +2,8 @@ vs-record 1
 name vs.jit-wasm/-cid-hex4
 source src/vs/jit_wasm.vs
 span sha256:a8dadcfc156dc047848d5ad1fcd590c7cfd69d5140b96b7db329e3495fe707e1 368
-order 1006
 module fn fn.wasm sha256:09ea54170fbb060b228144a2dce6448d9d927b9f2fba416d2e1548ac75863b28 676 kind=1
 leaf fn 0 "vs.ir/-ir-hex-digit"
 leaf fn 1 "str"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

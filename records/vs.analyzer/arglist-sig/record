@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/arglist-sig
 source src/vs/analyzer.vs
 span sha256:9c853a5554993d9b6782fcdee3e3156572068462ab6b22b234543e19df4b83c9 205
-order 93
 module fn fn.wasm sha256:48a84720da2e2b412c79618249cf55a2fec69a53e595affa6518c1f1d196e049 1263 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

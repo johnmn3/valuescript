@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--str--4
 source src/vs/core.vs
 span sha256:c2938b3d5b35a74450fae2db37b369d16cb219e902f2832e86b09aca304461a0 200
-order 976
 module fn fn.wasm sha256:beeb66b265628886dee455ea26674df5f27405d05bd41f6eb6bb901160647cd0 1265 kind=1
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-num?"

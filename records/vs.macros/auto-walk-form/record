@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/auto-walk-form
 source src/vs/macros.vs
 span sha256:9ccd6b84858ff0f9c6de68f207016570df6839c7268eaf342f433b0409a3064d 361
-order 284
 module fn fn.wasm sha256:1c82968c83dab3d994af4d94e4b97b155a25ae262e0a382ae280425504c00e2c 2279 kind=1
 leaf fn 0 "vs.macros/-defined?"
 leaf fn 1 "fn?"

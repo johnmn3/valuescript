@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-lit-i32?
 source src/vs/jit_wasm.vs
 span sha256:e19a56ddf7782d0625ed30f523c430b4e101890c9032b5cace0297c09ce69870 199
-order 318
 module fn fn.wasm sha256:8d07a10b06d98dc649faf8168901e29bc13066d534870565e312656769d76203 823 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"
@@ -13,4 +12,4 @@ leaf fn 5 "less-or-equal"
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/ir-lit-kind
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

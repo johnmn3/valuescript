@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-hier-assignable?
 source src/vs/core.vs
 span sha256:8aa5ae381ecb6f0582b2641c0b6ffd55b391ba173f0ce14feef01a2966395ab8 313
-order 1176
 module fn fn.wasm sha256:ed0bc101a38a1f25ef3007961107e5040a4a3b850c360dda3e970592cb18853b 942 kind=1
 leaf fn 0 "\x02:name"
 leaf fn 1 "vs.core/rt-nil"

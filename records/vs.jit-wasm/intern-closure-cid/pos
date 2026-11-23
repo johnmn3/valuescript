@@ -1,9 +1,5 @@
 == fn
 vs-pos 1 relative
-323 2 -47 28 -47 69 vs.jit-wasm/-u37-hash-intern-field
 327 2 0 3 0 69
-600 2 -41 28 -41 67 vs.jit-wasm/-u37-hash-handle-field
-668 2 -35 25 -32 69
-683 2 0 3 0 69
 695 2 1 33 1 60 vs.jit-wasm/-u37-intern-cid-slab
 709 0 0 0 0 0

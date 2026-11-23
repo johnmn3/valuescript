@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/quote-meta-wrap
 source src/vs/analyzer.vs
 span sha256:9e677666f7f637c946fac440e2cbdf818a2e002d3f9d46d9a6002ac051ce0754 1499
-order 113
 module fn fn.wasm sha256:98d6e5d40499b4639e75b02837019db54fe014109159814cd8e5060cfc1ab76e 3924 kind=1
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "vs.analyzer-scope/nsc-name"

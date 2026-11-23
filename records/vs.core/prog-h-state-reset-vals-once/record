@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-state-reset-vals-once
 source src/vs/core.vs
 span sha256:426cf906a1cdf0f9922de390ecb68a2287a5745622efb4334cc9baf55799c1d3 376
-order 631
 module fn fn.wasm sha256:177e425bc592c06a055dd38ed42369e82a5a05a2e7e299b30768d1be67a0e608 1815 kind=1
 leaf fn 0 "validator"
 leaf fn 1 "vs.core/rt-atom-meta-get"

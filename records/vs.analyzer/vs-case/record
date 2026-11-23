@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-case
 source src/vs/analyzer.vs
 span sha256:604868d52aed52e0a2809bb072846c08aa061b3c9863c818448123cba125241f 624
-order 163
 module fn fn.wasm sha256:de71b46179fd7200b042ca561f880a2fc8a93ba9dfe38ab4910c167e66f1f7a9 1468 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/vs-analyze"

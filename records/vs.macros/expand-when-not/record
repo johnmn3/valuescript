@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-when-not
 source src/vs/macros.vs
 span sha256:3994d3254f123ff4ea0c20d5f1e29204cb4bfbfd838d02df5131558796c36ddd 62
-order 85
 module fn fn.wasm sha256:b6275f0749c135ec4781317047ded6ba3864b0894ad030efc340e46c64313b69 356 kind=1
 leaf fn 0 "vs.macros/when-not-core"
 layout none

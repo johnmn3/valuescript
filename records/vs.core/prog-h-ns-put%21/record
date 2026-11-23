@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ns-put!
 source src/vs/core.vs
 span sha256:4a0e227cfb7d78eaf3b028efcf0a9c00fcc13b6f11e6f6cc5d924a189163059d 64
-order 659
 module fn fn.wasm sha256:180285bf00f7163e69ee76d4d46b0662268bbd2a562312e07ebadee1a999dcbb 426 kind=1
 module clo-6a328aa1db054c6a clo-6a328aa1db054c6a.wasm sha256:eea1c8ed5596a89a9f6fd6c5bc2f0eb1421c3f3a71d0f8c51f00aa99bf878ef2 313 kind=1 cid=clo-6a328aa1db054c6a capc=1 argc=1
 leaf fn 0 "clo-6a328aa1db054c6a"

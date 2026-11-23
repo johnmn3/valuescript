@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/prog--record?--1
 source src/vs/core.vs
 span sha256:0ebc6eb43d5d465e23b98452f5ab06801266c221a5eb0a1681264f0df10663b4 51
-order 2917
 module fn fn.wasm sha256:54df05e8f4935318745e497a376ee77813e40e73834515fc3161021495872c78 378 kind=1
 leaf fn 0 "vs.core/rt-typed-kind"
 leaf fn 1 "values-equal"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

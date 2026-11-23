@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-coll-empty
 source src/vs/core.vs
 span sha256:3889f81ea7787aae2c5ecb3672f1780a23e0b437353f18d960e9e3cec5167486 540
-order 327
 module fn fn.wasm sha256:89925ffd7a8a9a64c86eb25cf5b3abf1c8129e67fcad4170929a20ff09d12e02 2637 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

@@ -2,11 +2,10 @@ vs-record 1
 name vs.wasm.backend/d-bit-operand
 source src/vs/wasm/backend.vs
 span sha256:8a680a9e85f34dd97546071cd2421a04bc56e6673bb4d52dd49d514bb2daa65f 232
-order 127
 module fn fn.wasm sha256:3ecb3742c45942fff68d4cfd292661e2bde7292c67fb2c1c3096ba4faa0a7c5d 563 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.wasm.backend/d-emit-rung"
 leaf fn 3 "vs.wasm.backend/d-rung-bit-door"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

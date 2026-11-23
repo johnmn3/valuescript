@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ea-wake1
 source src/vs/core.vs
 span sha256:86d2e55d58a95bd62a01c542a2e51f0ceaaca7bea837ce527b695ea1d1d692c1 184
-order 1805
 module fn fn.wasm sha256:55083357fd5cf84c5cee0d943d3c1e2577919e873d639fa5ab8dd3f02cc15c0b 674 kind=1
 leaf fn 0 "pc"
 leaf fn 1 "vs.core/rt-atom-meta-get"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/fn-params-amp
 source src/vs/analyzer.vs
 span sha256:116428402fdecce4f4f66aeb8896ed6bbf0d9bddaf94c4db6529c34d6844a132 311
-order 125
 module fn fn.wasm sha256:0d183e01028bf0b0ca6f1e419b97711aa796229ae1ea23a7dc2566cefd69b73d 955 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

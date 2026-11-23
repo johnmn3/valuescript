@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--make-array--1
 source src/vs/core.vs
 span sha256:60e31c0741bcad870b39d9534affb9ba27a5953f803af8864ade32ecda2ee014 110
-order 411
 module fn fn.wasm sha256:bab67c4b834d458ac437d59889beba114dff21c085cda306d767606d0318b72d 566 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/prog-h-arr-sized"

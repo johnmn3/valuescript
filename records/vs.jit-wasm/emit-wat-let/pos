@@ -2,9 +2,8 @@
 vs-pos 1 relative
 327 2 2 3 2 45
 331 2 2 30 2 44 vs.jit-wasm/w5-env-empty
-345 2 -7 11 -7 29
-366 2 2 30 2 44 vs.jit-wasm/w5-env-empty
-685 2 -52 73 -52 83
-690 2 2 30 2 44 vs.jit-wasm/w5-env-empty
+368 2 -7 11 -7 29
+449 2 -33 5 -21 26
+604 2 2 30 2 44 vs.jit-wasm/w5-env-empty
 818 2 2 3 2 45
 825 0 0 0 0 0

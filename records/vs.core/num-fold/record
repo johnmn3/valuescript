@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/num-fold
 source src/vs/core.vs
 span sha256:1fe0a0ac4d5758dc5ed6912f11b487462252963f0f1e0e9f0d575aff0f52ba8e 198
-order 229
 module fn fn.wasm sha256:713cebef4f0ba5ba1edaa83130e3cb772fd051959cbba6a474a801ffd619611a 665 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/num-op1"

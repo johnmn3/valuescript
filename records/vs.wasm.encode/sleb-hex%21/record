@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.encode/sleb-hex!
 source src/vs/wasm/encode.vs
 span sha256:64a785fa3719de813c6c9963ab2a60ed077a48c8fbfef64b5b9de7bda8e669b6 615
-order 69
 module fn fn.wasm sha256:4de7323ab476bb4502d49a165820f713ceb90b8f5eb391dce49152de159ab5e1 1386 kind=1
 leaf fn 0 "count"
 leaf fn 1 "vs.wasm.encode/hex-bit"
@@ -11,4 +10,4 @@ leaf fn 3 "vs.compiler-utils/form-nth"
 leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.wasm.encode/b!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

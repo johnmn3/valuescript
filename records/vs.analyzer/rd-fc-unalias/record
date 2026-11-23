@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-fc-unalias
 source src/vs/analyzer.vs
 span sha256:2977ae8b565e87969144c1caf542c90ed6befbe278bd6eaae05f2a03a4bb5b79 812
-order 551
 module fn fn.wasm sha256:2ed4dcc5a92429ec13c32e81cec237d2c0f6b310f76026dd16d6c9dcb88e1b4f 2685 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

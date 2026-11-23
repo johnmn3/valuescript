@@ -60,7 +60,7 @@ vs-pos 1 relative
 2943 2 23 9 68 65
 2945 2 24 11 24 76
 2947 2 24 47 24 55 vs.jit.runtime-abi/ra-env
-2970 2 24 56 24 67 vs.jit.runtime-abi/ra-memory
+2970 2 -54 68 -54 101 vs.jit.runtime-abi/ra-memory
 3014 2 24 11 24 76
 3031 2 23 9 68 65
 3032 2 25 11 25 64
@@ -114,7 +114,7 @@ vs-pos 1 relative
 3388 2 34 11 34 64
 3399 2 23 9 68 65
 3400 2 35 11 35 64
-3402 2 35 47 35 53 vs.jit.runtime-abi/ra-u
+3402 2 -31 3 -29 46 vs.jit.runtime-abi/ra-u
 3411 2 35 54 35 61
 3418 2 35 11 35 64
 3429 2 23 9 68 65
@@ -209,7 +209,7 @@ vs-pos 1 relative
 4022 2 53 11 53 64
 4033 2 23 9 68 65
 4034 2 54 11 54 64
-4036 2 54 47 54 53 vs.jit.runtime-abi/ra-r
+4036 2 -48 52 -48 65 vs.jit.runtime-abi/ra-r
 4045 2 54 54 54 61 vs.jit.runtime-abi/ra-bk
 4061 2 54 11 54 64
 4072 2 23 9 68 65

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/agg-census-expansion?
 source src/vs/analyzer.vs
 span sha256:ef8fa01d1ba033a732d76e537cac8cbfe24d507af7f32232abfb482b3e44bcd3 534
-order 337
 module fn fn.wasm sha256:5ed62cd9c38687dcf6988d56fbf4af9d504c1d09bf2274bedcad17a125196b13 1592 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

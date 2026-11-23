@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-miss-class-form
 source src/vs/macros.vs
 span sha256:b2de9a26624f885f854948048cd37e6095920f069597b0e67dddce61629caf8b 2036
-order 226
 module fn fn.wasm sha256:0753adfffa230ad941ed5a78609135528bafac0a01c1e56bf1d7fb0860945cc2 12757 kind=1
 leaf fn 0 "vt__"
 leaf fn 1 "vs.reader-host/sym"

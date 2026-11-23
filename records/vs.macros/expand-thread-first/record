@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-thread-first
 source src/vs/macros.vs
 span sha256:38e714763b74f1b1b3fb13bd259e52376ccb8071d4727b3a27160015442f4a87 66
-order 70
 module fn fn.wasm sha256:ef52549e7e7442d3136d7428bb7825c5b09624052eb4c599a82015187b0b338c 360 kind=1
 leaf fn 0 "vs.macros/thread-first-core"
 layout none

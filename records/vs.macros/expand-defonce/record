@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-defonce
 source src/vs/macros.vs
 span sha256:40d283dc382175eb68deadea6868b2deb4b7b9d6fc38dc79be6e2c17ca6f04eb 184
-order 146
 module fn fn.wasm sha256:6138b2fc2468b3891f44a4c135717fecfab78a011afe3e047b10cd3ab1af1a16 2706 kind=1
 leaf fn 0 "def"
 leaf fn 1 "vs.reader-host/sym"

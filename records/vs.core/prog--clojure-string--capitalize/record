@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-string--capitalize
 source src/vs/core.vs
 span sha256:153bff5c210bde89362f5f51e143a87b56d029e044ba86e46d8a943a99d01054 274
-order 1282
 module fn fn.wasm sha256:bc09f28acb658d36919bdcba24c2ccb4359863f76ad0184b3d447ca3a75a4d33 731 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"

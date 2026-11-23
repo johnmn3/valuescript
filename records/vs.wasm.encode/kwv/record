@@ -2,9 +2,8 @@ vs-record 1
 name vs.wasm.encode/kwv
 source src/vs/wasm/encode.vs
 span sha256:98bb463876f2128c0574b657d970526d236182be95c9ba6a9cb131b3b5c7011a 67
-order 124
 module fn fn.wasm sha256:1747a627f2954a1bcbafe2435f657c0a100bc56e21d7bb99c47004ab8f454b4c 464 kind=1
 leaf fn 0 "vs.core/rt-kwblk?"
 leaf fn 1 "vs.core/rt-kw-text"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

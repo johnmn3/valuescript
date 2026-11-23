@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/quote-meta-nested?
 source src/vs/analyzer.vs
 span sha256:245ab22d26e68bd92e1d67297735d9b1287b78d0b5dca934e895db559f1d71f5 273
-order 111
 module fn fn.wasm sha256:818dee547eddaff2fafbfdeb5c7a08862d5d8a9df224c11366be9dfe7d741ff9 2352 kind=1
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "form-count"

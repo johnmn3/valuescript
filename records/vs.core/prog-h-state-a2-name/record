@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-state-a2-name
 source src/vs/core.vs
 span sha256:0944fd717f6b9bc7244cc48dc61442afe33acd87d9eaad1317e3d66eaceb66f5 552
-order 1417
 module fn fn.wasm sha256:640221d13352550a5648cd8e94fb502f98b43ce0d97146a7f2bd147fe4e76a5d 2097 kind=1
 leaf fn 0 "vs.core/num-add"
 leaf fn 1 "values-equal"
@@ -34,4 +33,4 @@ leaf fn 26 "even?"
 leaf fn 27 "vs.core/num-odd?"
 leaf fn 28 "odd?"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

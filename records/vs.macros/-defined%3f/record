@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-defined?
 source src/vs/macros.vs
 span sha256:e03640188886118a29dba392a47dc09b112d69644a44d0fd11949c85213d8db2 55
-order 51
 module fn fn.wasm sha256:93f93efc6ca8c18bc30035edd3acf60a4b5e0994f3f46d4ec927437dec881132 488 kind=1
 leaf fn 0 "js/undefined"
 leaf fn 1 "lookup-value"

@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/scan-base
 source src/vs/jit_wasm.vs
 span sha256:d5f02773f80c15c8e04fcfeb1e2a9019cc4a8bfd533cd73650e63d872043988c 69
-order 50
 module fn fn.wasm sha256:f9b70cb4ff75d50eb6f79c81e71839b5e03b2995d6b3004ba9125ac59c2fcd90 505 kind=1
 leaf fn 0 "_scanBase"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-lzpartpad
 source src/vs/core.vs
 span sha256:62905ebfb61172e8ba23fea5049e3838d8c47649f980da4a9bb5ac22821e9ff1 412
-order 293
 module fn fn.wasm sha256:502deab8a1c80cb1042486a0a6060d6c9bd59e668506d11c6b6bdc1558b0f4f8 419 kind=1
 module clo-5832ad91e1fab870 clo-5832ad91e1fab870.wasm sha256:f752822574a0caf5e21de28880d5318b7b7eb4e6bdfd62f9de60b74215da8202 1855 kind=1 cid=clo-5832ad91e1fab870 capc=4 argc=0
 leaf fn 0 "clo-5832ad91e1fab870"

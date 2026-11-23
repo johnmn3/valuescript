@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-descriptor
 source src/vs/macros.vs
 span sha256:8a4d8609f28158d69d1ede1c4def5106e9e26a72f30e258c75e77226db9f5ae2 38
-order 364
 module fn fn.wasm sha256:5543e18d3ffb575b753442b00cbf3f948c8e5d6e244bbbdf1d3d00dd7cb97092 371 kind=1
 leaf fn 0 "\x02:step"
 leaf fn 1 "vs.core/rt-kvmap-own"

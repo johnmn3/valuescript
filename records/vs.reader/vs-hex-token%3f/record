@@ -2,7 +2,6 @@ vs-record 1
 name vs.reader/vs-hex-token?
 source src/vs/reader.vs
 span sha256:5ede0ee5ba0401b228fa4eeb1a2f35f6a6db8dbe3655e6b468aa3affc827ca60 195
-order 58
 module fn fn.wasm sha256:e21bef57abcfb836481a296c816413702337ed3fff738b35423c6ea0f332870c 987 kind=1
 leaf fn 0 "subs"
 leaf fn 1 "-"
@@ -14,4 +13,4 @@ leaf fn 6 "0"
 leaf fn 7 "x"
 leaf fn 8 "X"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -10,10 +10,10 @@ vs-pos 1 relative
 425 2 2 3 12 25
 427 2 6 14 6 43
 442 2 2 3 12 25
-444 2 -10 16 -8 28 vs.macros/-sym
+444 2 7 13 7 26 vs.macros/-sym
 460 2 7 5 12 24 vs.macros/-list4
-462 2 -12 15 -12 38
-476 2 7 27 7 57 vs.macros/-sym
+462 2 7 33 7 56
+476 2 -9 24 -9 88 vs.macros/-sym
 491 2 7 5 12 24 vs.macros/-list4
 493 2 8 49 8 60 vs.macros/-acc1
 509 2 8 38 8 75 vs.macros/-acc-push
@@ -21,11 +21,25 @@ vs-pos 1 relative
 527 2 8 38 8 75 vs.macros/-acc-push
 540 2 8 27 8 78 vs.macros/-acc-push
 553 2 8 13 8 79 vs.macros/-make-vector
+754 2 -56 33 -56 45 vs.macros/-sym
+876 2 -73 34 -73 74
+879 2 -56 33 -56 45 vs.macros/-sym
+936 2 8 13 8 79 vs.macros/-make-vector
 947 2 7 5 12 24 vs.macros/-list4
 949 2 9 21 9 32 vs.macros/-sym
 965 2 9 13 12 23 vs.macros/-list4
 967 2 10 29 10 71
 984 2 10 21 10 74 vs.macros/-list2
+1159 2 -49 49 -47 70 vs.macros/-list2
+1171 2 10 21 10 74 vs.macros/-list2
+1223 2 -69 33 -69 40
+1247 2 -36 50 -36 72 vs.macros/-list2
+1253 2 -66 63 -66 102
+1283 2 -36 50 -36 72 vs.macros/-list2
+1292 2 -53 41 -53 72 vs.macros/-list2
+1359 2 -36 50 -36 72 vs.macros/-list2
+1393 2 -69 33 -69 40
+1394 2 10 21 10 74 vs.macros/-list2
 1405 2 9 13 12 23 vs.macros/-list4
 1407 2 11 29 11 40 vs.macros/-sym
 1423 2 11 21 11 93 vs.macros/-list4
@@ -33,7 +47,25 @@ vs-pos 1 relative
 1442 2 11 41 11 85 vs.macros/-list2
 1444 2 11 71 11 84 vs.macros/-sym
 1460 2 11 41 11 85 vs.macros/-list2
+1500 2 -103 45 -103 57 vs.macros/-core-sym
+1582 2 11 41 11 85 vs.macros/-list2
+1768 2 -57 25 -57 36 vs.macros/-sym
+1835 2 11 41 11 85 vs.macros/-list2
+1839 2 -35 41 -28 69 vs.macros/-list4
+1847 2 11 41 11 85 vs.macros/-list2
 1881 2 11 21 11 93 vs.macros/-list4
 2322 2 9 13 12 23 vs.macros/-list4
+2605 2 -71 28 -71 35
+2609 2 9 13 12 23 vs.macros/-list4
+2658 2 -48 57 -47 69 vs.macros/-list2
+2664 2 9 13 12 23 vs.macros/-list4
+2679 2 -66 75 -66 87
+2688 2 9 13 12 23 vs.macros/-list4
 2763 2 7 5 12 24 vs.macros/-list4
+3020 2 -66 68 -66 90
+3023 2 7 5 12 24 vs.macros/-list4
+3073 2 -67 70 -67 82
+3078 2 7 5 12 24 vs.macros/-list4
+3116 2 -42 26 -42 54
+3128 2 7 5 12 24 vs.macros/-list4
 3202 0 0 0 0 0

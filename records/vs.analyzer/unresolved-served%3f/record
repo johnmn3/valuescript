@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/unresolved-served?
 source src/vs/analyzer.vs
 span sha256:4458d0653bef382be7c4d3810de21c65356d206945b30a95f7c1c3acfcb0a165 296
-order 7
 module fn fn.wasm sha256:e6b48876176b4d482fed67effdbaa1b84f81dbfe7fb714ec2032307356d5c2ea 1385 kind=1
 leaf fn 0 "__vs"
 leaf fn 1 "frame-create"

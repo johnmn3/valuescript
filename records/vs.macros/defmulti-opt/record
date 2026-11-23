@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/defmulti-opt
 source src/vs/macros.vs
 span sha256:f1e16d815d9a6d3c0d11d7dfb90d0a3b2edfac8578521efda878e6ded9f0155a 378
-order 183
 module fn fn.wasm sha256:3cb27f5aea838e82450b4515e9e7cea8e06d6ae8dd930c91e9f572ef2c6847fd 1690 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"

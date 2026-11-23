@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/def-reads-local?
 source src/vs/analyzer.vs
 span sha256:a3a843f23d2ec7eb8a590ec88fb342537110ecfdceef95607c20a889dcfe259f 214
-order 78
 module fn fn.wasm sha256:ce12adf1f2b603d760b75201a361ff7eae55c15af25da02b85447f75434f23e8 1124 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

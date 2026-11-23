@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-sr-op2
 source src/vs/core.vs
 span sha256:e0644434618bae8cd2c7eed488a068f7092291ee37a3cdc78d91913a4cfc4f1b 430
-order 450
 module fn fn.wasm sha256:7932021b1e444a44457d7c2635b3d3683b75f3bc3f145d07929150289507dcde 2956 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-num"

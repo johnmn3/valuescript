@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/iife-bindings
 source src/vs/analyzer.vs
 span sha256:885744567b2444d7b1d03264df60e1a04701f408de0289ab47f9938f270729eb 288
-order 227
 module fn fn.wasm sha256:07c43f13615fd05c189b2a9e47ea69d0345299004353564f4c61a7cef41ed705 740 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "js-nth"

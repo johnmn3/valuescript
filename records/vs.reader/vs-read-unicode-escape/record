@@ -2,7 +2,6 @@ vs-record 1
 name vs.reader/vs-read-unicode-escape
 source src/vs/reader.vs
 span sha256:a9875330e6d7dc50acc36de4ce1e0cd6b346be1c6a41f8da3b7b7e7588d691bb 77
-order 62
 module fn fn.wasm sha256:863aae030ab732a7d33636b1cc086939894c35fb0e524fca5b67715a09c33cd1 1016 kind=1
 leaf fn 0 "vs.reader/cursor-pos"
 leaf fn 1 "vs.reader/cursor-peek-byte"
@@ -18,4 +17,4 @@ leaf fn 10 "str"
 leaf fn 11 "vs.reader/reader-error!"
 inline vs.reader/vs-read-unicode-code
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

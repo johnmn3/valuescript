@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-lzpartition
 source src/vs/core.vs
 span sha256:c698654bd27b956b5503edd9adbe318069bb3bc819eb7d3b7b781963be0961bd 423
-order 287
 module fn fn.wasm sha256:ad23169779baae66422f6afbd713a4d81eae9d213d837ba9849a5ddecb4a0704 433 kind=1
 module clo-e8e2df29628fcc63 clo-e8e2df29628fcc63.wasm sha256:8d9e2ecfe00a0431dfb48ba2a55faea3b18532204f408769f385d0be57b3f3ca 1705 kind=1 cid=clo-e8e2df29628fcc63 capc=4 argc=0
 leaf fn 0 "clo-e8e2df29628fcc63"

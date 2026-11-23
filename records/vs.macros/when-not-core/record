@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/when-not-core
 source src/vs/macros.vs
 span sha256:50b4807e4ef93e74debcac26747201142d5529e13e7f2387f2d2b9537f7e4e46 140
-order 84
 module fn fn.wasm sha256:6b0a2a82d678c88561653fe9198e8caf018cf70106287be3a813fa7d92072005 2013 kind=1
 leaf fn 0 "if"
 leaf fn 1 "vs.reader-host/sym"

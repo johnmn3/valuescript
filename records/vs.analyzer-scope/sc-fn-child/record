@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer-scope/sc-fn-child
 source src/vs/analyzer_scope.vs
 span sha256:4bc2ecad836bcc704d8916b9353506fc26b54fe6ff422306e2af202cb834bb62 156
-order 90
 module fn fn.wasm sha256:07a82d3a05916357139bad4451e727c547ad86ca3966cf6603a9d9147cd63664 1946 kind=1
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
 leaf fn 1 "sc: not a Scope (no SFRAME)"
@@ -16,4 +15,4 @@ inline vs.analyzer-scope/sc-child
 inline vs.analyzer-scope/sc-set-fn!
 inline vs.analyzer-scope/sc-set-next-slot!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

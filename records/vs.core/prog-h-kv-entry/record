@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-kv-entry
 source src/vs/core.vs
 span sha256:01150a38bca3581541f420063d1f2525c652538304dcd8d01499c4435188c77a 305
-order 1227
 module fn fn.wasm sha256:febbe67f8d78be21ff11ec6e23433b7034cc39dd2b280f505ce59ff97339ef6e 663 kind=1
 leaf fn 0 "vs.core/rt-map-entry?"
 leaf fn 1 "java.lang.ClassCastException"

@@ -13,7 +13,7 @@ vs-pos 1 relative
 522 2 5 23 5 30
 528 2 5 31 5 129
 530 2 5 78 5 110
-535 2 -25 7 -16 16
+535 2 -30 11 -30 28
 539 2 5 78 5 110
 546 2 5 63 5 127 vs.analyzer/accumulator-2
 548 2 5 111 5 126
@@ -25,7 +25,7 @@ vs-pos 1 relative
 703 2 4 14 6 18
 704 2 3 12 6 19
 705 2 2 3 12 113
-707 2 -26 18 -26 45
+707 2 7 31 7 74
 724 2 7 16 12 111 vs.analyzer/accumulator-4
 726 2 8 57 8 89
 742 2 8 42 8 105 vs.analyzer/accumulator-2
@@ -46,9 +46,9 @@ vs-pos 1 relative
 968 2 9 31 11 73
 975 2 7 16 12 111 vs.analyzer/accumulator-4
 977 2 12 57 12 89
-993 2 -19 22 -19 53 vs.analyzer/accumulator-2
+993 2 12 42 12 109 vs.analyzer/accumulator-2
 995 2 12 90 12 108 vs.analyzer/mx-list-from
-1262 2 -19 22 -19 53 vs.analyzer/accumulator-2
+1262 2 12 42 12 109 vs.analyzer/accumulator-2
 1289 2 12 31 12 110
 1296 2 7 16 12 111 vs.analyzer/accumulator-4
 1341 2 7 5 12 112

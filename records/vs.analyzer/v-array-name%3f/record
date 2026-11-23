@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/v-array-name?
 source src/vs/analyzer.vs
 span sha256:e6622526dc0e13e9e6276a81fb9c2f8253f5e7c241dd1991bb12a53e4f61753d 180
-order 2
 module fn fn.wasm sha256:f69beae49a7aa6c87fa2ee0e99e864dacd64dead5d032d5398c4f09e94c2f900 709 kind=1
 leaf fn 0 "int-array"
 leaf fn 1 "values-equal"

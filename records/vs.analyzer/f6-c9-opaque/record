@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6-c9-opaque
 source src/vs/analyzer.vs
 span sha256:404ac811177a117566be14d8b58226a0be02d7d51275c103a530a8f69dcf1089 398
-order 602
 module fn fn.wasm sha256:c8c22b97c16eabb6ef0473cb7939fe75d71aed7dec0ecacf1fe95c86b4af8174 1986 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

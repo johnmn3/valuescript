@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/async-core
 source src/vs/macros.vs
 span sha256:9d762e8a43e99cd714179e1345bbb77d5339da937f5c44c51016f328f94c4929 253
-order 166
 module fn fn.wasm sha256:69094a8a86c9d6dc41fad2bebcb727764c55983ed6bd1f5eed25dd6e7bc82519 2646 kind=1
 leaf fn 0 "let"
 leaf fn 1 "vs.reader-host/sym"

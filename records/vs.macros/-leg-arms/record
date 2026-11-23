@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-arms
 source src/vs/macros.vs
 span sha256:f58a3db151423614b4e77206a923cd5bf0f5c0a23f98ba0d379afb221bf9ed10 316
-order 225
 module fn fn.wasm sha256:5c88d584d57738916f882cd5ce3704bbebe8820cf3b580e8fed24fc971ffe97c 2737 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

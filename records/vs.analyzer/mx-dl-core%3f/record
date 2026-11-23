@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/mx-dl-core?
 source src/vs/analyzer.vs
 span sha256:35b33620f6405a2d2710679fe96218cdf38c521adc96673ea989613e1f388d7f 162
-order 1142
 module fn fn.wasm sha256:27ad09e9c24c44ba192d934181068724db941b529eaefb9f7ea487d8562d42ca 858 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "clojure.core"

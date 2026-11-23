@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/ns-op-unlocated
 source src/vs/analyzer.vs
 span sha256:3800274c8f6972db22a8a07cc7c566f840c7dc8a1ffef53b01925f6bfa5dbd8f 393
-order 1186
 module fn fn.wasm sha256:ed8f2e445e5452df6c3d9ba703a8468415a2100ddc67f6393f771d18ec631bd1 1272 kind=1
 leaf fn 0 ""
 leaf fn 1 "subs"

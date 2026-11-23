@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--count--1
 source src/vs/core.vs
 span sha256:a0e5bdd51a4f02a8e92871b1b5e928913064c49afa8ae34c1eea0f19dc3290c8 456
-order 1296
 module fn fn.wasm sha256:865f7d2a7db2c9b2133b9317dac6c2ff7166ad4c96cec9a4973b3680652e2c64 5042 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-typed-kind"

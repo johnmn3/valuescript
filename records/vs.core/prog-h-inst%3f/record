@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-inst?
 source src/vs/core.vs
 span sha256:6a8305aa5279259a11384e4e662333b28073cbc43b4c347d4c811f0257eef74c 126
-order 1006
 module fn fn.wasm sha256:d6704976801d55ab08a3ebdb6bc05a5e5dfd97da835130e4779d39939deea1ed 681 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

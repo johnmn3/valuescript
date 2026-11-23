@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/value-call-form
 source src/vs/analyzer.vs
 span sha256:b8fa9fb47c0a52ebdba334f942e2cb2f05f94951e2bd106a61efbbd23057af99 374
-order 116
 module fn fn.wasm sha256:3d8a7f0e9f7d788d0a8d43d1496e9ab02d47ca3afa3b180a4299e9d5d120b17b 682 kind=1
 leaf fn 0 "let"
 leaf fn 1 "vs.analyzer/reader-symbol"

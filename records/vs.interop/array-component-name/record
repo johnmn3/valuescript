@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/array-component-name
 source src/vs/interop.vs
 span sha256:350895b665a57a9b053f42b1a7ba866771ba0fc9e698ab9710635f87a5447bdc 522
-order 1000049
+order 1000000
 module fn fn.wasm sha256:e5f9aa23eb9f88ef67dbf6997a3bde7bc34b1061d4957d56d5cf67d491067fae 1641 kind=1 arity=65
 leaf fn 0 "vs.interop/array-descriptor?"
 leaf fn 1 "subs"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-defn-private
 source src/vs/macros.vs
 span sha256:8bd7e523dec3fd0f25fdfadea732812a0d100c423ecc2d021e824cb11b4bba05 62
-order 145
 module fn fn.wasm sha256:2c9e4d51e78e234bfda0f4c729f2e7773f898a7e7ac0abf7d34b3fa5318417d4 352 kind=1
 leaf fn 0 "vs.macros/defn-core"
 layout none

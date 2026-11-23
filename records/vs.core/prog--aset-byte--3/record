@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--aset-byte--3
 source src/vs/core.vs
 span sha256:04578407f2b6f42bd082e8c0ea425fad71cd5bae73dd6f7a8bce1dab7bdbf051 68
-order 1244
 module fn fn.wasm sha256:e944079af6d18e75e9f181717e2814ce6f57b86f8c7d303deeb9c3d4e1656247 1126 kind=1
 leaf fn 0 "vs.core/num-byte"
 leaf fn 1 "vs.core/rt-acc?"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-xf-recipe
 source src/vs/macros.vs
 span sha256:e22d96222b6188036fed849c012b0b66b9800b350352fdda7c8b235a79818760 74
-order 350
 module fn fn.wasm sha256:3d6c9496a3071f103a4e2c9fefd27015632f2746cd219ad80bd20fb7867b8952 530 kind=1
 leaf fn 0 "stateless"
 leaf fn 1 "vs.macros/f6-stage-recipe"

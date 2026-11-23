@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-combine
 source src/vs/macros.vs
 span sha256:2a28db4df853f298fe584e013b352caa2b664b80f1184be3c48dd6ff91b7dc43 421
-order 462
 module fn fn.wasm sha256:0e04c92df25ebd695e4afda83c15ca8ccbd8665b606c13d4a099d4fc2cd0f174 3203 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/-strict-eq"

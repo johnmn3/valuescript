@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-type-claim!
 source src/vs/core.vs
 span sha256:9200af26f44ac900db18cd21392c251372dce84d56b7fad7fd755c6139c178ca 655
-order 1213
 module fn fn.wasm sha256:50287ac1805607273823bea4101148e837bd9408209e8556890bef7db77cc3e2 1517 kind=1
 module clo-46944d1ba6221a2a clo-46944d1ba6221a2a.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-46944d1ba6221a2a capc=2 argc=1
 leaf fn 0 "vs.core/rt-type-word"

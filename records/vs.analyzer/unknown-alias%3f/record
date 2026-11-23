@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/unknown-alias?
 source src/vs/analyzer.vs
 span sha256:cd175e31ae27ea6dc6121b2f5a77bfe29bc3fe649c4d22a82fb7fda9f96a488e 590
-order 1181
 module fn fn.wasm sha256:adf78f76ba8090a4d20e06c95f19d8e9a54fd82408d870941f3a653a3fe92f20 3010 kind=1
 leaf fn 0 "vs.analyzer/str-has-dot?"
 leaf fn 1 "vs.analyzer/opt-allow-unresolved-ns?"

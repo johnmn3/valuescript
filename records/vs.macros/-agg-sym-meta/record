@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-sym-meta
 source src/vs/macros.vs
 span sha256:8c79f3cf49e3edd892a6332896c7ca589d0adb93cafd4db61f00a0e02c7e21fe 57
-order 536
 module fn fn.wasm sha256:93eb7735c8914863ea5e0d9122cb913d31a8fa0dc82832585cba71e69d5004a5 358 kind=1
 leaf fn 0 "vs.core/rt-reader-meta-form"
 layout none

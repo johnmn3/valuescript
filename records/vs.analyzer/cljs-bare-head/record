@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/cljs-bare-head
 source src/vs/analyzer.vs
 span sha256:c73cb06c96fa028e9d36a7d31f98bcf907fd7609a12c9ec2e8cb9c9a324cbf87 200
-order 1028
 module fn fn.wasm sha256:48555e070e0ad41ea787089ff7ed3a2b212bdaa436f1803320a70595551157d0 1517 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "js-nth"

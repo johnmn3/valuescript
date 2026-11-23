@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/prog--rand--1
 source src/vs/core.vs
 span sha256:24d28c25933ee8537ef90cd23790840aad2e62d12440eb127d50c188e5294857 47
-order 578
 module fn fn.wasm sha256:31c7b1a5651d3571c6108dd4e1e07eb08d9fb10e9eb641eaaffd41116029ffc4 376 kind=1
 leaf fn 0 "vs.core/num-rand"
 leaf fn 1 "vs.core/num-mul"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

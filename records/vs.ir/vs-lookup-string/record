@@ -2,10 +2,9 @@ vs-record 1
 name vs.ir/vs-lookup-string
 source src/vs/ir.vs
 span sha256:6968f2d99c38ece5bacd6a0d7ce4735985dbd8b3f9b0e63ea9bb5805cb1ff4ec 131
-order 76
 module fn fn.wasm sha256:0b22544a5ccb2687a52a0f180a43d4e96b3b2433e795b8be56b275217561f92d 617 kind=1
 leaf fn 0 "vs.ir/string-local-get"
 leaf fn 1 "vs.ir/string-slab-get"
 inline vs.ir/defined?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

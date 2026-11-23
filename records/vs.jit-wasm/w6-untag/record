@@ -2,10 +2,9 @@ vs-record 1
 name vs.jit-wasm/w6-untag
 source src/vs/jit_wasm.vs
 span sha256:b0db7af120841fb556aad7516d4dfec5a1118d1d04d0c2f6d28b08bb315319ef 193
-order 732
 module fn fn.wasm sha256:f25eadd885b134b3723a3f31c810142d03e56e3309720cac956fe2d352edfe80 421 kind=1
 leaf fn 0 "vs.jit.wasm-builder/i32-const"
 leaf fn 1 "vs.jit.wasm-builder/i32-and"
 leaf fn 2 "\x02:ok"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

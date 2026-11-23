@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/map-entries-into
 source src/vs/core.vs
 span sha256:436dbf5fd836bd977dd86b19a56fbd537f6a0e1a0aa2261fcfc6a8dc9f3d1bd6 1264
-order 15
 module fn fn.wasm sha256:03203927a6c791448a40f8c06ca96b8383a2c29767d10e5b143251eba111f588 1886 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/__vs-amKeysArm"

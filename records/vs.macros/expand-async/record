@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-async
 source src/vs/macros.vs
 span sha256:217157d35dce1a637c7536df6a94edcd49b01bff53a18b564e492fef3fbcafea 56
-order 167
 module fn fn.wasm sha256:428c46e98d6a0f37bcc82f5ba1e7dc1de33127aecfa9279d8ddae28790014c5d 353 kind=1
 leaf fn 0 "vs.macros/async-core"
 layout none

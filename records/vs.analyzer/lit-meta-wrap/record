@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/lit-meta-wrap
 source src/vs/analyzer.vs
 span sha256:520335ae3efc01a663dc19c35b61a9ce24c63ceb9461ca2381f93c00234194d0 719
-order 107
 module fn fn.wasm sha256:181af2a9ee516304eed4af791b8e8daf2c67c47389f2dce81f3d32641355a8e2 2051 kind=1
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "vs.analyzer-scope/nsc-name"

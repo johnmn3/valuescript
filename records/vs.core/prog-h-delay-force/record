@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-delay-force
 source src/vs/core.vs
 span sha256:44548b189b2c6938269495004d9b6114aebf03e137ccb9c62a781136b8274214 483
-order 751
 module fn fn.wasm sha256:539f861d427c355cd41736fe6b8197c22892865fed86aa7e8137b8c8f633f6f5 1227 kind=1
 leaf fn 0 "\x02:cell"
 leaf fn 1 "vs.core/rt-nil"

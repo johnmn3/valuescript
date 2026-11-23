@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--bound?--2
 source src/vs/core.vs
 span sha256:a9f4d5b20feca02cb1ec982f94d23227e1113e3c9652f239a2fe271612201a59 79
-order 619
 module fn fn.wasm sha256:2d25abe3a8dd62f5f9c7c1439e90f52212f31faabdae62d30671fe344e03fab0 927 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-cast-error"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/agg-census-def-like?
 source src/vs/analyzer.vs
 span sha256:0715802876086df3d28b5388e7442f79ccd9f928bb92e634377e67a138d8eda1 133
-order 338
 module fn fn.wasm sha256:f6d7722ad6553df0f2a5c5f40028fbc9c9c5f741390c0854e68e7dc30299e603 909 kind=1
 leaf fn 0 "def"
 leaf fn 1 "values-equal"

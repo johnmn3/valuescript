@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w6z-emit-frame-store-off
 source src/vs/jit_wasm.vs
 span sha256:67f6c2b99b5c98c89d038a983ff5e19c5b3ac7f135abefdafe72507d48b406fb 1022
-order 921
 module fn fn.wasm sha256:fccbcb6f22901fb392380562f03e8bcc2d33d09d850f132ab8d060265414d497 1064 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
@@ -17,4 +16,4 @@ leaf fn 9 "\x02:ok"
 inline vs.jit-wasm/w5-i32-scratch
 inline vs.jit-wasm/w6-emit-host-operand
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

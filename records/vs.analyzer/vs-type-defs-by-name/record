@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-type-defs-by-name
 source src/vs/analyzer.vs
 span sha256:1743f050858f4adc6114ed925fd28cebde9e9654e6937c9398f684a5826ed860 138
-order 663
 module fn fn.wasm sha256:68a129b4b1311d845b3555b77ba1c52e56729c55d1d85d440240e46ff1c15722 698 kind=1
 leaf fn 0 "vs.analyzer/wit-types"
 leaf fn 1 "vs.analyzer/reader-accum-new"

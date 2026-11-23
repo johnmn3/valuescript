@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--alias--2
 source src/vs/core.vs
 span sha256:c283d8201e241b11ac2a72d96c4b209e6af8988c20531f92bc1e53f798d6bdcd 179
-order 684
 module fn fn.wasm sha256:46b6aa04761fa67e004ee1392e344715378a8fedd1c568088f6d27c2a5ff522e 1300 kind=1
 module clo-45797037afba355c clo-45797037afba355c.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-45797037afba355c capc=2 argc=1
 leaf fn 0 " vs-load-ns"

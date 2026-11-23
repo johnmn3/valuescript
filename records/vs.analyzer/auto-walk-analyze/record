@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/auto-walk-analyze
 source src/vs/analyzer.vs
 span sha256:ab4bc37a4400e18e3737d8fae223dc83ec3b10e553c9214b1c14c482a8aec5aa 1149
-order 632
-module fn fn.wasm sha256:1bd5b21eef2d3f84a1e5f0e1dbbdb3ee1006d5401030c0529beed5cae179d2c8 3762 kind=1
+module fn fn.wasm sha256:471e6342e6e3043fdecb9c66d4eade4b74424aa99102a36cc7c3a5fe263b33a6 3438 kind=1
 leaf fn 0 "vs.analyzer/auto-walk-busy"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
@@ -23,22 +22,20 @@ leaf fn 15 "vs.analyzer-scope/nsc-name"
 leaf fn 16 "/"
 leaf fn 17 "str"
 leaf fn 18 "vs.analyzer/agg-walk-top"
-leaf fn 19 "vs.macros/f6-mode"
-leaf fn 20 "VS_F6"
-leaf fn 21 "vs.analyzer/f6-c9-has?"
-leaf fn 22 "vs.analyzer/reader-accum-new"
-leaf fn 23 "vs.analyzer/make-vector"
-leaf fn 24 "vs.analyzer/agg-emit-names-ok?"
-leaf fn 25 "vs.analyzer/f6-direct-top"
-leaf fn 26 "js-nth"
-leaf fn 27 "vs.analyzer/f1-has?"
-leaf fn 28 "vs.analyzer/f1-walk-top"
-leaf fn 29 "vs.analyzer/auto-walk-has?"
-leaf fn 30 "vs.macros/auto-walk-form"
-leaf fn 31 "vs.analyzer/vs-analyze"
+leaf fn 19 "vs.macros/f6-on?"
+leaf fn 20 "vs.analyzer/f6-c9-has?"
+leaf fn 21 "vs.analyzer/reader-accum-new"
+leaf fn 22 "vs.analyzer/make-vector"
+leaf fn 23 "vs.analyzer/agg-emit-names-ok?"
+leaf fn 24 "vs.analyzer/f6-direct-top"
+leaf fn 25 "js-nth"
+leaf fn 26 "vs.analyzer/f1-has?"
+leaf fn 27 "vs.analyzer/f1-walk-top"
+leaf fn 28 "vs.analyzer/auto-walk-has?"
+leaf fn 29 "vs.macros/auto-walk-form"
+leaf fn 30 "vs.analyzer/vs-analyze"
 inline vs.analyzer/f1-on?
 inline vs.analyzer/f5-on?
 inline vs.analyzer/f6-c9-top
-inline vs.macros/f6-on?
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

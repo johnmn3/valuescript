@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-delay?
 source src/vs/core.vs
 span sha256:73713f5f5a1cdf7dfa8ecedf80cc5713dfa5177a4335f7b8fcd13e99b36178e4 131
-order 750
 module fn fn.wasm sha256:57971bb318b2a54abae9be2399286d6c339d5a6f61469444f3331df1861ec37d 685 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

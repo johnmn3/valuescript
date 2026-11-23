@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--contains?--2
 source src/vs/core.vs
 span sha256:af28cbd9b7af6b5dafb05ff11768c8bfe3d575c5b2687bdb1c21bb400d68fffd 1843
-order 217
 module fn fn.wasm sha256:272bd4ca622d276a764ddf2a3a801ed35efab0dd79b86eabe4e7190818424e1b 2316 kind=1
 leaf fn 0 "clojure.lang.Associative"
 leaf fn 1 "containsKey"

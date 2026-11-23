@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/dots-only?
 source src/vs/analyzer.vs
 span sha256:82ab678a535d470d928a567c680fff3853b239c918be4f20a8b427275c5adc6b 142
-order 3
 module fn fn.wasm sha256:a92931244d356e6da1b3ea450c043a3622ee958bbdb9b05c4015e20e16e10d2e 611 kind=1
 leaf fn 0 "charCodeAt"
 leaf fn 1 "values-equal"

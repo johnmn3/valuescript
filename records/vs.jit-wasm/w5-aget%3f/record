@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-aget?
 source src/vs/jit_wasm.vs
 span sha256:ed457e393a99113ceb62a0aa64dc8c06f42bce96bf4e9714f0c3d18b55008ba2 271
-order 508
 module fn fn.wasm sha256:7a1c19c7bb478580f3599d9bb5ac5e189e050828aef069e4f5c2b5326e31439e 2799 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit-wasm/w5-f3-mask-memo"
@@ -34,4 +33,4 @@ inline vs.jit-wasm/w5-aget-name?
 inline vs.jit-wasm/w5-arr-local?
 inline vs.jit-wasm/w5-f3j?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

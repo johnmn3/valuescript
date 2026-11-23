@@ -33,7 +33,7 @@ vs-pos 1 relative
 3698 2 9 7 29 115 cond
 3699 2 11 9 11 20
 3793 2 9 7 29 115 cond
-3795 2 -5 25 -5 39 vs.analyzer/lu-last-fresh?
+3795 2 11 21 11 55 vs.analyzer/lu-last-fresh?
 4164 2 9 7 29 115 cond
 4165 2 12 13 12 25
 4179 2 12 9 13 32 or

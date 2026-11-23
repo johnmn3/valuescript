@@ -3,8 +3,8 @@ vs-pos 1 relative
 362 2 2 11 2 42
 369 2 -5 52 -5 77 vs.core/prog-h-future-failed?
 378 2 3 25 3 34
-387 2 3 11 3 35 vs.core/prog--delay*
-444 2 -5 52 -5 77 vs.core/prog-h-future-failed?
-446 2 4 5 4 27
-455 2 -5 52 -5 77 vs.core/prog-h-future-failed?
-458 0 0 0 0 0
+388 2 3 11 3 35 vs.core/prog--delay*
+447 2 -5 52 -5 77 vs.core/prog-h-future-failed?
+449 2 4 5 4 27
+458 2 -5 52 -5 77 vs.core/prog-h-future-failed?
+461 0 0 0 0 0

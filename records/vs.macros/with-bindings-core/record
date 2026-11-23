@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/with-bindings-core
 source src/vs/macros.vs
 span sha256:b7ea94d08b0b3bee96575fe120b6a4e888b9e375359a71b879046c7626995a8c 129
-order 160
 module fn fn.wasm sha256:71d8040e102c59434a06c5109110db54c1d90700331d3e9b6da61fdc9812c20b 2030 kind=1
 leaf fn 0 "with-bindings*"
 leaf fn 1 "vs.reader-host/sym"

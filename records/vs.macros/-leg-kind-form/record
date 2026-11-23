@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-kind-form
 source src/vs/macros.vs
 span sha256:db319e8d6243c7c1312af45b204c62b610e7e25f49f39747c36ba99c43e11747 1446
-order 227
 module fn fn.wasm sha256:bcad176d134b532933f251b756ff69ffb88f170ca1197bbf41f690752b9fbd4d 3930 kind=1
 leaf fn 0 "string?"
 leaf fn 1 "string"

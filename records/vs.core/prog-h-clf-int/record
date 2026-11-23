@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-clf-int
 source src/vs/core.vs
 span sha256:1c30412679b70341376940aa0188cedffde5d5d69c64df6b13dfd0e3f29ea547 784
-order 1626
 module fn fn.wasm sha256:d31372216482692237b0560584c375792c382cae45991cb7c1b5381cc47f1554 2363 kind=1
 leaf fn 0 "vs.core/rt-num"
 leaf fn 1 "values-equal"

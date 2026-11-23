@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-sym-named?
 source src/vs/macros.vs
 span sha256:7af627bd56add03de7a0e1b1c26ecde10bca0aa6620bcdd0b0aee2cb7d21e030 103
-order 333
 module fn fn.wasm sha256:5dfd8d60dc7842e47cbccb6d38fc48fd61f6a1d06c2c6c16d94254ed7683439a 1295 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 "clojure.core"

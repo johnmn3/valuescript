@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-fc-plain?
 source src/vs/analyzer.vs
 span sha256:eaee5a5be679049e7a58c9637bba495d17c664a7cd9da05dd3bbff6619b839b1 131
-order 547
 module fn fn.wasm sha256:dfdc763667f55770589fd359d99dc23aa8b4a66fd9f78fc45e4036946749d72c 803 kind=1
 leaf fn 0 "&"
 leaf fn 1 "values-equal"

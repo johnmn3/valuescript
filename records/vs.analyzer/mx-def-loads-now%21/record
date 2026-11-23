@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/mx-def-loads-now!
 source src/vs/analyzer.vs
 span sha256:d3b8507b6d80be1c8f4cda22db9db663e8b5d8e72612d82b234134a6425b6c38 281
-order 1118
 module fn fn.wasm sha256:ef2286001934660aa923eb71cc998e1ae0493d7e336cd8dca72ea345da4e8cb6 1124 kind=1
 leaf fn 0 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 1 "vs.analyzer/meta-form-macro?"

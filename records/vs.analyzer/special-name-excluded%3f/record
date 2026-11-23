@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/special-name-excluded?
 source src/vs/analyzer.vs
 span sha256:68e5461a92a7b98673cb06597740d719cc2b1b15e3ae8e9cb0a535fdad0e420c 164
-order 148
 module fn fn.wasm sha256:19a40bf3ec29f4f245ee83984b61e30d3ced3684fedbf03ec7e341519d8b845a 2049 kind=1
 leaf fn 0 "syntax-quote"
 leaf fn 1 "values-equal"

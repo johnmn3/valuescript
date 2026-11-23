@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-fn-arities-valid?
 source src/vs/analyzer.vs
 span sha256:9c1511357653566e0abe9804681a6e41c1b0ec8263463bc106d7fd91f84bfb4d 252
-order 124
 module fn fn.wasm sha256:35dabe3d4d90356b7be3c3dcd8c9e01c13b78c888ca70fb193190c7c5f2a5882 944 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

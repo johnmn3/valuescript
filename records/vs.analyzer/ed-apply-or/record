@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/ed-apply-or
 source src/vs/analyzer.vs
 span sha256:ccb10a41802da2e7c200e26d3141c1a81b3707358c302f3d7ebbb4353daec34c 608
-order 213
 module fn fn.wasm sha256:2eca8eca9e4ee820319cd15f3e8457938a7552e0044b35f75bbea5335e5d7c13 2052 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"

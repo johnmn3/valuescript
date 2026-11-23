@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-edn-tb
 source src/vs/core.vs
 span sha256:f230838f99f8466da68da4ecf481e708d29e885433da401acf1d2ed1d151cf1c 107
-order 2373
 module fn fn.wasm sha256:7ee6209fc51457e767d617941686397abebfc1cff80fb1de6046f418750bb9e5 685 kind=1
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/rt-ssub"
@@ -10,4 +9,4 @@ leaf fn 2 "vs.core/rt-first-char"
 leaf fn 3 "vs.core/rt-char-code"
 inline vs.core/prog-h-cs-char-at
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

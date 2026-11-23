@@ -10,12 +10,8 @@ vs-pos 1 relative
 431 2 -12 28 -12 35 vs.macros/-list3
 433 2 5 67 5 83
 446 2 -12 28 -12 35 vs.macros/-list3
-550 2 -91 29 -91 80
-562 2 -12 28 -12 35 vs.macros/-list3
 878 2 2 48 5 87 vs.macros/-acc-push
 891 2 2 37 6 50 vs.macros/-acc-push
-895 2 -86 44 -84 73
-899 2 2 37 6 50 vs.macros/-acc-push
 906 2 2 26 7 54 vs.macros/-acc-push
 908 2 7 37 7 53
 921 2 2 26 7 54 vs.macros/-acc-push
@@ -23,12 +19,4 @@ vs-pos 1 relative
 936 2 8 26 8 42
 949 2 -6 58 -6 74 vs.macros/-acc-push
 962 2 2 3 8 44 vs.macros/-make-list
-1028 2 -88 29 -88 62
-1053 2 2 3 8 44 vs.macros/-make-list
-1135 2 -89 21 -88 66 and
-1147 2 2 3 8 44 vs.macros/-make-list
-1154 2 -230 31 -230 65
-1161 2 2 3 8 44 vs.macros/-make-list
-1198 2 -78 81 -57 88 vs.macros/-acc-push
-1202 2 2 3 8 44 vs.macros/-make-list
 1356 0 0 0 0 0

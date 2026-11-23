@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/cljs-core-sym
 source src/vs/analyzer.vs
 span sha256:1d62426d18783229d1b2dabb93c5f18fc1f26af2aa808a0e113f70c562eea7a6 61
-order 1060
 module fn fn.wasm sha256:f7de40b70299e4f9ee2a25798686763b9f8565c895290ec118ac24ce820b8452 366 kind=1
 leaf fn 0 "cljs.core"
 leaf fn 1 "vs.reader-host/sym"

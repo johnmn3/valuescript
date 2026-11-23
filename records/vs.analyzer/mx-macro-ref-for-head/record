@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/mx-macro-ref-for-head
 source src/vs/analyzer.vs
 span sha256:d8c7ff7656b46a365d538dedbbb826b45dbc51cdbbc062b8de8ac2576da4e173 656
-order 1120
 module fn fn.wasm sha256:33fd69c436016e5081d57574facd88637b73f4e3401921ce514cd3cb58df06b7 2211 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 1 "vs.analyzer-scope/nsc-name"

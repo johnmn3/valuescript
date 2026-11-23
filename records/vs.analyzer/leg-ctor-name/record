@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/leg-ctor-name
 source src/vs/analyzer.vs
 span sha256:23b7077dec3e2301a309034f97d46a806b3fcd39b87bdea5dca1b4a266d8d40f 333
-order 181
 module fn fn.wasm sha256:48b189d4b6df9725cb5f5114c3bac14ea4d1acea2e67a8df732b16a931705c7d 1002 kind=1
 leaf fn 0 "greater-than"
 leaf fn 1 "."

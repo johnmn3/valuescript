@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ns-assoc-in!
 source src/vs/core.vs
 span sha256:ab27a0e945df7aa7103434fbcf2b78884dc7565e23b48cbe5705149cf7dd3d79 159
-order 661
 module fn fn.wasm sha256:1afdd0dc7c4b64d60feb3b6e2f44a05c02cc782f5ff702b226461e5f26bdff09 453 kind=1
 module clo-3af01ad20c7ce3b6 clo-3af01ad20c7ce3b6.wasm sha256:de17d857d21c4688121b34f834d47cf199f8d7e77082185d2d6ac8e1423fa8b5 580 kind=1 cid=clo-3af01ad20c7ce3b6 capc=2 argc=1
 leaf fn 0 "clo-3af01ad20c7ce3b6"

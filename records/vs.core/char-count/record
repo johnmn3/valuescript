@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/char-count
 source src/vs/core.vs
 span sha256:d010cf907253c58eebe454d7d02977c3b2941cf324d900e71f42cde02f2467c3 249
-order 1843
 module fn fn.wasm sha256:57a2172325bf3a1f340f71698b27eb5e225fc1c344799313ee82cbd12d8a6c38 815 kind=1
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-text-count"

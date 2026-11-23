@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-walk-q
 source src/vs/analyzer.vs
 span sha256:7500caa45d1bc28703aadc5cd1c8bb1eda4f4133b340db52a547b97388cb1180 26
-order 278
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
 leaf value 0 "atom"
 layout none

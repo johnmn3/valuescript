@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/cljs-self-cell-form
 source src/vs/analyzer.vs
 span sha256:d2859e5992a9827a58617c2fd36919af3854b7ef6c8b7f07bd658f72f4beb66e 1287
-order 1078
 module fn fn.wasm sha256:9cba09c45a1a7490016b86a032f220d5506c66bddbb1e923f3f47dfc8fe71e42 1998 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "--vs-self"

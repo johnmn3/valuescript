@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--namespace-munge--1
 source src/vs/core.vs
 span sha256:8f9bfc66543fd7607a457856e9e293b989444e1fb77b4bf42754a79d54c1e723 72
-order 1332
 module fn fn.wasm sha256:981c850775118700e2a1c0fea48c39ef852732f26476b8a0e064ebe6c77991a6 388 kind=1
 leaf fn 0 "vs.core/prog-h-str1"
 leaf fn 1 "vs.core/prog-h-munge-str"

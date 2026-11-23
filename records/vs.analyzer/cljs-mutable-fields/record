@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/cljs-mutable-fields
 source src/vs/analyzer.vs
 span sha256:35bb1efa873233933f36a3389d799953d2b25c8bb3b3f39b4a77d118c5b10a51 556
-order 1041
 module fn fn.wasm sha256:1468923e53e733ca6c25a26f652251e7ca6483104345ed918bc0b774071fa4e5 1423 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

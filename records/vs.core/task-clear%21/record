@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/task-clear!
 source src/vs/core.vs
 span sha256:5ad13a82f63b5682d8016f2e339d1b9c9a2729453f759e920193d88a21cada06 287
-order 462
 module fn fn.wasm sha256:c6e1d5d62beef6067d2b38ad5cd60c067cf6f7ebd4c6d861fb3caa646e1e7f64 1217 kind=1
 leaf fn 0 " vs-task-timers"
 leaf fn 1 "vs.core/rt-var-find"

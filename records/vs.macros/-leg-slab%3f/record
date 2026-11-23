@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-slab?
 source src/vs/macros.vs
 span sha256:4843b494b3a6cc7190acfd61114e5588767144c1cb81b6875604f1479f23ff50 126
-order 211
 module fn fn.wasm sha256:82720b8bd8b516edf5abc7484b24f60ef33c14819e4d0b6cc521ba7c3aeaa14c 586 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.form-runtime/formCount"

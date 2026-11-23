@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-pprint--write--&
 source src/vs/core.vs
 span sha256:614fdd7ef190ba190dbea565079c96a897179ffea86cc0f5ca89bc183cd0c5e0 141
-order 1143
 module fn fn.wasm sha256:c131cc93e6be166ea4cd8465f11a50ded4760b89fd0c16f5ebd75dacbe2e5043 1258 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"

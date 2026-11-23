@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--ref-max-history--1
 source src/vs/core.vs
 span sha256:ae702486afa8f908648ca4fc5fe9453963feb30ad203a80545331dc094750419 80
-order 817
 module fn fn.wasm sha256:29f29d6001df24182a30cef5818cd948db39d8cf1975b7bba247c39a2ba76363 789 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"

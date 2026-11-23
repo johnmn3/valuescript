@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-takedrop
 source src/vs/core.vs
 span sha256:c5d21ba3910b1d1b822440a8d65b362d253f0a9fed5866ad2f35f73e08ca8bc7 164
-order 103
 module fn fn.wasm sha256:22e8ae245b2bc9dbc7974b238c6bbe9c53e4f7d9b4773403335c83de0a6c7ac4 1124 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-finite?"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/var-routed-name
 source src/vs/analyzer.vs
 span sha256:aa33f904b8ce927fcc26cb8c286168c7be1459ccea283355a986aa56173c802d 466
-order 75
 module fn fn.wasm sha256:eb09f10be024f66bbfc0036ecfbb7b665affd03f8863b6c357b4129df9c16177 1328 kind=1
 leaf fn 0 "vs.analyzer/core-var?"
 leaf fn 1 "vs.analyzer-scope/nsc-resolve-alias"

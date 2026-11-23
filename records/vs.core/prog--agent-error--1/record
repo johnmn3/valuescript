@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--agent-error--1
 source src/vs/core.vs
 span sha256:0a0b17e70564ebc70a4c41460cb068a12d1896860fa2e04498ee12d5fb350340 80
-order 847
 module fn fn.wasm sha256:dc19638e1021dbd9aacecbaf346fda4b21ecb5fde05e8b8dfda65ffbb7ed2f6c 793 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"

@@ -9,14 +9,6 @@ vs-pos 1 relative
 563 2 -7 48 -7 63
 644 2 2 3 14 69
 646 2 3 5 3 47 vs.macros/purity-join-children
-880 2 -178 13 -178 42
-892 2 3 5 3 47 vs.macros/purity-join-children
-1043 2 -88 94 -88 116 vs.macros/-make-vector
-1050 2 3 5 3 47 vs.macros/purity-join-children
-1058 2 -102 27 -102 85
-1060 2 3 5 3 47 vs.macros/purity-join-children
-1173 2 -88 132 -88 139 vs.macros/-acc0
-1185 2 3 5 3 47 vs.macros/purity-join-children
 1250 2 2 3 14 69
 1251 2 4 20 4 34
 1264 2 4 5 14 68

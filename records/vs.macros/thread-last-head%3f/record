@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/thread-last-head?
 source src/vs/macros.vs
 span sha256:a8b691168c755e122901bb34b12bf5b07a60a75d94bc1b88653c311d496bbc74 384
-order 254
 module fn fn.wasm sha256:8c3ed50ed601f9d20dbe2c4a946b38830e82b2c507ad9751162e7a44949de1e9 3875 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"

@@ -1,0 +1,43 @@
+pairs walked 1773
+DIFF program/prog:vs.core/rt-acc-set                     63 ->    61   via vs.tool.speed-probe/hex>vs.core/prog--aset--3>vs.core/prog--aset--3>program/prog:vs.core/rt-acc-set
+DIFF #902/#903                                           45 ->    50   via vs.tool.speed-probe/hex>vs.core/prog--count--1>vs.core/prog--count--1>program/leg:runtime.box-i32>#903
+DIFF #903/#904                                           11 ->    19   via vs.tool.speed-probe/hex>vs.core/prog--count--1>vs.core/prog--count--1>program/leg:runtime.box-i32>#903>#904
+DIFF vs.core/-c2-get3                                  1689 ->  1733   via vs.tool.speed-probe/hex>vs.core/prog--count--1>vs.core/prog--count--1>vs.core/-c2-get3
+DIFF vs.core/coll-get-rest                             1931 ->  2813   via robe/hex>vs.core/prog--count--1>vs.core/prog--count--1>vs.core/-c2-get3>vs.core/-c2-get3>vs.core/coll-get-rest
+DIFF vs.core/coll-nth-total                            1566 ->  1664   via >vs.core/prog--bit-and--2>DIRECT/dispatch-2>leg:utility.call-by-name-2>vs.core/-c2-nth2>vs.core/coll-nth-total
+DIFF vs.core/prog--nth--2                              1416 ->  1740   via prog--count--1>vs.core/prog--count--1>vs.core/materialise-text!>vs.core/materialise-text!>vs.core/prog--nth--2
+DIFF vs.core/coll-lazy?                                  91 ->   189   via vs.core/prog--nth--2>vs.core/prog--nth--2>vs.core/coll-nth-checked>vs.core/coll-nth-checked>vs.core/coll-lazy?
+DIFF vs.core/coll-node?                                 263 ->   557   via vs.core/prog--nth--2>vs.core/prog--nth--2>vs.core/coll-nth-checked>vs.core/coll-nth-checked>vs.core/coll-node?
+DIFF vs.core/vs-pr-str                                 1965 ->  2357   via >vs.core/prog-h-cast-error>vs.core/prog-h-cast-error>vs.core/prog-h-str1>vs.core/prog-h-str1>vs.core/vs-pr-str
+DIFF vs.core/coll-print-str-rest                        611 ->  1101   via s.core/prog-h-cast-error>vs.core/prog-h-str1>vs.core/prog-h-str1>vs.core/vs-pr-str>vs.core/coll-print-str-rest
+DIFF vs.core/print-array-map                            135 ->   331   via or>vs.core/prog-h-cast-error>vs.core/prog-h-str1>vs.core/prog-h-str1>vs.core/vs-pr-str>vs.core/print-array-map
+DIFF vs.core/print-hash-map                            1139 ->  1429   via ror>vs.core/prog-h-cast-error>vs.core/prog-h-str1>vs.core/prog-h-str1>vs.core/vs-pr-str>vs.core/print-hash-map
+DIFF #2114/#2124                                          9 ->    11   via t?>program/prog:values-equal>#2665>#2664>#2611>#2610>#2494>program/leg:utility.apply-value-0>#2560>#2544>#2124
+DIFF #904/#914                                          178 ->   201   via /prog--count--1>vs.core/prog-h-struct?>vs.core/prog-h-struct?>vs.core/prog-h-tuple?>program/leg:r.sc>#917>#914
+DIFF vs.core/vs-first                                  1809 ->  2201   via nt-array--1>vs.core/prog-h-arr-1>vs.core/prog-h-arr-1>vs.core/prog--first>vs.core/prog--first>vs.core/vs-first
+DIFF vs.core/coll-first-rest                            703 ->   899   via prog-h-arr-1>vs.core/prog--first>vs.core/prog--first>vs.core/vs-first>vs.core/vs-first>vs.core/coll-first-rest
+DIFF vs.core/coll-node-first                            217 ->   511   via prog-h-arr-1>vs.core/prog--first>vs.core/prog--first>vs.core/vs-first>vs.core/vs-first>vs.core/coll-node-first
+DIFF #876/#877                                            6 ->    22   via obe/hex>vs.tool.speed-probe/msg-byte>vs.tool.speed-probe/msg-byte>program/prog:vs.core/rt-scope-open-mark>#877
+cp17 only: #2838 (20 instr) called by program/prog:vs.core/rt-acc-set
+cp17 only: #652 (24 instr) called by program/prog:vs.core/rt-acc-set
+cp17 only: program/leg:runtime.box-nil (3 instr) called by vs.core/print-hash-map
+cp17 only: program/prog:vs.core/rt-seqat (7 instr) called by vs.core/prog--nth--2
+cp17 only: program/prog:vs.core/rt-seqn (6 instr) called by vs.core/prog--nth--2
+cp17 only: program/prog:vs.core/rt-trunc (13 instr) called by vs.core/prog--nth--2
+cp17 only: vs.core/prog-h-tuple? (9 instr) called by vs.core/prog--nth--2
+cp18 only: #2848 (24 instr) called by program/prog:vs.core/rt-acc-set
+cp18 only: #905 (66 instr) called by #903/#904
+cp18 only: #910 (96 instr) called by #904/#914
+cp18 only: #911 (20 instr) called by #2114/#2124
+cp18 only: program/leg:runtime.box-bool (3 instr) called by vs.core/-c2-get3
+cp18 only: program/leg:runtime.box-nil (3 instr) called by vs.core/print-hash-map
+cp18 only: program/prog:greater-or-equal (5 instr) called by vs.core/prog--nth--2
+cp18 only: program/prog:less-than (5 instr) called by vs.core/prog--nth--2
+cp18 only: program/prog:vs.core/rt-hm-get3 (50 instr) called by vs.core/print-hash-map
+cp18 only: program/prog:vs.core/rt-scope-open-mark (2 instr) called by vs.tool.speed-probe/hex
+cp18 only: program/prog:vs.core/rt-seqat (7 instr) called by vs.core/prog--nth--2
+cp18 only: program/prog:vs.core/rt-seqn (6 instr) called by vs.core/prog--nth--2
+cp18 only: program/prog:vs.core/rt-trunc (13 instr) called by vs.core/prog--nth--2
+cp18 only: vs.core/coll-nth-oob (13 instr) called by vs.core/prog--nth--2
+cp18 only: vs.core/prog-h-tuple? (9 instr) called by vs.core/print-hash-map
+cp18 only: vs.core/prog-h-tuple? (9 instr) called by vs.core/prog--nth--2

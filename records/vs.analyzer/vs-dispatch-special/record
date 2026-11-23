@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-dispatch-special
 source src/vs/analyzer.vs
 span sha256:2df51658c8d5e9dcb48f1d5997a16f4299f13642185a6dc6b719a4a2ab777842 1656
-order 179
 module fn fn.wasm sha256:8568c077c443c79797088509a688e29367d08eebd3bc6751f28a5bf0e5f1b242 6386 kind=1
 leaf fn 0 "def"
 leaf fn 1 "values-equal"

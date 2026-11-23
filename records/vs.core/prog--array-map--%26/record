@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--array-map--&
 source src/vs/core.vs
 span sha256:7673aa8f89e2b7537ce1fd714da29d91791400f95e3af1149857918daed9608d 52
-order 457
 module fn fn.wasm sha256:3a5844130ba6cedf50e0b557010db33fb91f01b7402953a5d21a36fe55a9cfb3 370 kind=1
 leaf fn 0 "vs.core/prog-h-kv-zip"
 layout none

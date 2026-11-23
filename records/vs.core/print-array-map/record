@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/print-array-map
 source src/vs/core.vs
 span sha256:af25edc14eb1ed65655b052eeaabacf5002d19ba241ad7456658448056fe95ee 720
-order 48
 module fn fn.wasm sha256:69a955b24fcc59b86c5bc9e28b507128c49322e7e71b2f421618ff283c5bf7d3 1096 kind=1
 leaf fn 0 "aget"
 leaf fn 1 "vs.core/vs-pr-str"

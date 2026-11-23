@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/call-head-argc
 source src/vs/analyzer.vs
 span sha256:2cd493f8dfac31490b780f37ed1ea1a14edc726df48fd13fb817b9f7f2de511f 30
-order 4
 module value value.wasm sha256:e5db33cf09d8ab08e70b783a571fa8b0f424fcdef425bef6749673cf2382fb70 337 kind=2
 leaf value 0 "atom"
 layout none

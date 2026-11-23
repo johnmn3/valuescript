@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer-scope/parse-require
 source src/vs/analyzer_scope.vs
 span sha256:c82af90e63325240c97e71e91d77126ca787f4c1ff4fd76f86d10b11dd0e0464 3564
-order 9
 module fn fn.wasm sha256:6f8a5173ad6e45cf153d1806b17dbc99495eaf9bf912c05690d5d7abe92aa97b 7494 kind=1
 leaf fn 0 "scope-form-count"
 leaf fn 1 "js-nth"
@@ -44,4 +43,4 @@ inline vs.analyzer-scope/collect-refers
 inline vs.analyzer-scope/git-prefix?
 inline vs.analyzer-scope/sym-or-str
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

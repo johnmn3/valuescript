@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-note-def!
 source src/vs/analyzer.vs
 span sha256:72bc360d392b9820b5ca1f0b60c30b2689cd3f3457b4ded0a05b973fbf8b1122 1741
-order 280
 module fn fn.wasm sha256:6abda4ec33d03715d53d7dc92b9bb47c547e8a29f52e7351778fac3cfd522cee 4666 kind=1
 leaf fn 0 "vs.analyzer/f1-mode"
 leaf fn 1 "lookup-value"

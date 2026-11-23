@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-doc-meta
 source src/vs/core.vs
 span sha256:429c76deb9c8caaf1312e3bd2909cef5badb6944176d968132b722e71e128d35 647
-order 1115
 module fn fn.wasm sha256:407c9795f8e195ee284da1c3dec7c6ba077c8e7b271b144937d2084831f5eb1c 2302 kind=1
 leaf fn 0 "vs.core/prog-h-doc-find"
 leaf fn 1 "vs.core/rt-nil?"

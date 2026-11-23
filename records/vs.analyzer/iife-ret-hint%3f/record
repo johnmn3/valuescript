@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/iife-ret-hint?
 source src/vs/analyzer.vs
 span sha256:0dc683c87e89a2b5b88520b639af32aa19affb2902db569186d7546f2a109504 137
-order 226
 module fn fn.wasm sha256:a74eb4242f504f48a83aa3a77de456d647c79e21b825346efe814eb072f6bba5 1174 kind=1
 leaf fn 0 "_meta"
 leaf fn 1 "tag"

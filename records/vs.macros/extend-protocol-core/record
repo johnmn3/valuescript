@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/extend-protocol-core
 source src/vs/macros.vs
 span sha256:95531cbacee4d37eac70cd727b05d6d5819f75d7e0f822edf3a2e3325e79129c 1235
-order 191
 module fn fn.wasm sha256:aaf5c966d6501d2200af6c20f8591c561ac05fd8ad3cf14c08cac332d1351085 5134 kind=1
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "extend-protocol requires a protocol name"

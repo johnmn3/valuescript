@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-combiner-op
 source src/vs/macros.vs
 span sha256:934233b8bd02fd394003ba5f7c09ea5722863dc69680996e40f0a57bb6114e03 216
-order 334
 module fn fn.wasm sha256:b57c03a73bb4154e0e43cd5521c0450500ad8ece1701006635503860ca16ae2e 5237 kind=1
 leaf fn 0 "+"
 leaf fn 1 "vs.macros/-strict-eq"

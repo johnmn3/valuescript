@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/redef-call-form
 source src/vs/analyzer.vs
 span sha256:b39e4c4e320c91def5912e02163717095dc184799915dd4ff8e43d285d59f686 326
-order 199
 module fn fn.wasm sha256:9a76cad2c7b259c142803cbbe0bc61a5020a9d456f2be43061a9a985f9afb719 616 kind=1
 leaf fn 0 "var-get"
 leaf fn 1 "clojure.core"

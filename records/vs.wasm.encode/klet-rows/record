@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.encode/klet-rows
 source src/vs/wasm/encode.vs
 span sha256:18e1986c4e75b4556e460772153408c88fc6b3ac9f54e1b7090bfa3cd01424ab 468
-order 101
 module fn fn.wasm sha256:977f3268fa0fccdee75ad5ead5c7363b5fec5e31110fc458c2c428eedf9ecc34 1215 kind=1
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.compiler-utils/acc"
@@ -15,4 +14,4 @@ leaf fn 7 "vs.compiler-utils/dsl-list3"
 leaf fn 8 "vs.compiler-utils/acc+"
 leaf fn 9 "\x02:i32"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

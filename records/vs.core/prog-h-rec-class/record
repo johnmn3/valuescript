@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-rec-class
 source src/vs/core.vs
 span sha256:80cfa3305fb8e91a3678530c28606f3881d7c628b044c22ef9004917a5dfcdfa 203
-order 1021
 module fn fn.wasm sha256:6c598f292f2344115781b95b6ab6012ac3c68ecc217825fe3c63836c206ad88a 1471 kind=1
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 ""

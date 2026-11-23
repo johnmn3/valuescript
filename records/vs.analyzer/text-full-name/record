@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/text-full-name
 source src/vs/analyzer.vs
 span sha256:906dba72d0f12ac7d594824819a09ce6ba84cf40623ef23e3d056a809f07a398 1236
-order 967
 module fn fn.wasm sha256:cdee057493b87769a8ee28aee84267c19f16170d8853fe33708f03a6d9101df9 2670 kind=1
 leaf fn 0 "clojure.string/index-of"
 leaf fn 1 "values-equal"

@@ -51,9 +51,6 @@ matmul.js / brainfuck.js) is the fallback if no historical copy surfaces.
   n=100 correct in 51.50s (compile-dominated); n=500 did not finish in
   240s (rc=124) while vanilla JS does 500 in 2.85s. Compile-vs-run split
   not yet isolated; full-size (1500) runs are venue-owed regardless.
-  2026-11-22: the cause is memory, not time — every aset run-kept its overwritten box (pstore -> tally_release old 1,
-  ~50 B a store; n=200 maxrss 540 MB on CP17 9556c54e; n=500 traps unreachable after ~4 min). THE READ FLOOR
-  (tally.vs bottom 2) narrows it to the scope of the task; source landed, effective at the next kernel landing.
 - **F3 — VS DEFECT (measured, reproduced at miniature): nested `#()`
   anonymous-fn literals break.** `#( ... #(* % %) ... )` throws
   `clojure.lang.ArityException "Wrong number of args (0) passed to a fn"`.
@@ -139,6 +136,14 @@ Where the time still is (measured): `vs run` startup + compile is 2.3–4 s of e
 10.4 s); an `aget`/`aset` crossing is ~0.2–0.5 µs; `+`/`inc` over an untyped operand still take the generic rows (a
 bit op forces a Long, arithmetic does not — a Double is legal there). Open: pkt_a2_numbers_test walls at its 60 s
 compile bound on CP15 and CP16 alike (pre-existing).
+
+### CP18 (wave 3 without F2, builder a1e26109) — quick smoke against CP17, same box, fresh runs (compile + run)
+
+VS-ms delta **0.906** over 6 (matmul 0.36 — 8,059 -> 2,930 ms; nqueen 1.01, fib 1.06, transients 1.09, bedcov 1.12,
+sudoku 1.16; load ~2). Land SPEED-GATE 0.98 (6.36 vs 6.52 s, under the landing and heavy locks). vanilla_main v500k hash
+9259dd6c5f124c92 at 1 and 4 workers, fold 26-31 ms. matmul 200 peak RSS 572 MB (CP17 540); matmul 500 still traps at
+2,024 MB — F2, the release fix it needs, was taken out of CP18 (its read floor cost the speed gate 1.12-1.13, attributed in
+specs/fold-fix/cohost-parfuse/cp8/cp18-attr/) and lands at CP19 on its own gate.
 
 ### CP17 (wave 2, builder 9556c54e) — quick smoke against CP16, same box, fresh runs (compile + run)
 

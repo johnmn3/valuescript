@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-emit-call-node-idx
 source src/vs/jit_wasm.vs
 span sha256:7a4e6db545ea351f1d2256d6e39976524f82cf36e27bb31ff564a6d8601d75f1 7836
-order 628
 module fn fn.wasm sha256:e60232c4badfbf257ab3d39f669e919536f2e8f4536f97154863050cdb0797c1 5601 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -43,4 +42,4 @@ inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/ir-lit-kind
 inline vs.jit-wasm/w5-emit-irget
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-vw
 source src/vs/core.vs
 span sha256:87f642dd51f43fa1ad4f8a7e5b5db56c143fd457ff562524a49f3ea791ebf355 111
-order 1671
 module fn fn.wasm sha256:4b8fc6ba61a265a6b29f77a1a58edd5805219897edd3f7e47b899441d234a3ca 622 kind=1
 leaf fn 0 "vs.core/rt-var-flags"
 leaf fn 1 "vs.core/prog--bit-and--2"
@@ -14,4 +13,4 @@ leaf fn 6 "vs.core/rt-scat"
 leaf fn 7 "vs.core/rt-var-find"
 inline vs.core/prog-h-vw-key
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

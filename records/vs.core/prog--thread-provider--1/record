@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--thread-provider--1
 source src/vs/core.vs
 span sha256:29ecffb0e2045e9d71906b3744cd026781bc968f862b30650e3ab2314fc145c2 85
-order 1378
 module fn fn.wasm sha256:a3fa43c1c3745c50414150d4fa4dd7ad535bc40fd8c67cfafe4286fe70b5d0d4 572 kind=1
 leaf fn 0 " vs-thread-providers"
 leaf fn 1 "vs.core/rt-var-find"

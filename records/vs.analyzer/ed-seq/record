@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/ed-seq
 source src/vs/analyzer.vs
 span sha256:5b2ca12c82bfa0981a65d38054a378f1dc5eaee3147cfd6c6fff715c51268b07 122
-order 216
 module fn fn.wasm sha256:45d28e3213ed241c49ce500e1d62c5e79e7ab827236304686c8d498964d4ddaf 1063 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"

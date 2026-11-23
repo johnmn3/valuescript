@@ -9,11 +9,6 @@ vs-pos 1 relative
 460 2 5 9 8 30
 462 2 6 35 6 46
 475 2 -5 28 -5 51 vs.macros/-agg-kind-is?
-706 2 -148 50 -148 121
-710 2 -163 10 -163 25 vs.macros/-coll-form?
-716 2 -151 22 -146 38
-760 2 -163 10 -163 25 vs.macros/-coll-form?
-908 2 -5 28 -5 51 vs.macros/-agg-kind-is?
 910 2 6 15 6 82 and
 996 2 6 60 6 71
 1009 2 6 56 6 81

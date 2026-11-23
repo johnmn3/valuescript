@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-coll-subvec
 source src/vs/core.vs
 span sha256:aae29e9cea737b914f473fc0e90e73f70794e2e410f058c3cec2a3a76f2a6339 379
-order 408
 module fn fn.wasm sha256:8cf8d3bb2ce1f0e5d1861231f05ed094153f3dedc216ec5c37ba01a51945dae9 1138 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/line-view-subvec"

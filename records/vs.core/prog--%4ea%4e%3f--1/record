@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--NaN?--1
 source src/vs/core.vs
 span sha256:1c71a67095ad14abb53a1332b72f2fbe88eee9fe19b7e8234a63eb8617b78a2c 75
-order 224
 module fn fn.wasm sha256:dae565ffc49f6ba92c258c957351479c19284722f40e9a205b7096508cd10f8f 494 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-nan?"

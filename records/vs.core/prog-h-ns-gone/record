@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ns-gone
 source src/vs/core.vs
 span sha256:08b809c877dc756678a8d2918312b4c8818c4d6a5c4b07c26f102457d96ce28c 67
-order 908
 module fn fn.wasm sha256:521e898ced7848d9443b10fb3195099ac464069e063ccee076675c2bfce5f1e5 412 kind=1
 leaf fn 0 "vs.core/prog-h-ns-db"
 leaf fn 1 "gone"

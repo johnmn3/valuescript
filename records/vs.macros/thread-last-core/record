@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/thread-last-core
 source src/vs/macros.vs
 span sha256:e7557aeeb0ad76d381446f3ba9acb80c663561174352bee81e60a407b2e952e6 338
-order 71
 module fn fn.wasm sha256:63d0d781bf0d78746e3d8d2c3b185041530b32fff09bcfc74bc5a75cf165351c 1256 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-syms
 source src/vs/macros.vs
 span sha256:c0a69457f649dc70deeb6c38109b8cfa170fa3fd00a4d9c8a928096baefc8bb7 239
-order 195
 module fn fn.wasm sha256:80586c7c13729cc2641a1c087944a78db535396ff0883939974225503a05b8b9 697 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

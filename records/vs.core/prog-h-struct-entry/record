@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-struct-entry
 source src/vs/core.vs
 span sha256:89de32b80264cf6e77e2f1bb2ca44ff6cc29b7634f3d9c93fd394ffd7cba2e5e 169
-order 1409
 module fn fn.wasm sha256:4b318404d9b6f6f59da2179c2270a921ad60704e520ff5f1cce72c3299f970be 609 kind=1
 leaf fn 0 " vs-struct-types"
 leaf fn 1 "vs.core/rt-var-find"

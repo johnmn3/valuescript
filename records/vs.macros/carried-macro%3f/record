@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/carried-macro?
 source src/vs/macros.vs
 span sha256:949bfdfcc43a58b3ba53f957a737d37013b35a31e08be305e1db48fdcbfad69e 439
-order 397
 module fn fn.wasm sha256:a479e77721c4da6ab180bb2442e65eb18905bbb22ce79e015adaef0f9068fa78 3684 kind=1
 leaf fn 0 "clojure.template/do-template"
 leaf fn 1 "vs.macros/-strict-eq"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/flat-map
 source src/vs/core.vs
 span sha256:d41f759ad6840139941761576e634a0a58e151901d8f644ddd1a2da77e020c50 319
-order 1033
 module fn fn.wasm sha256:9bfbbed3d476f5fc6052669254ec2f524bf12ae216e6cc91ddba5ec4f90adfd4 736 kind=1
 leaf fn 0 " vs-flat-map-eq"
 leaf fn 1 "vs.core/rt-var-find"

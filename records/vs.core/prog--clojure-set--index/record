@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-set--index
 source src/vs/core.vs
 span sha256:47dcd3ba2348f480e80b7dc9ae9a1b57a6f1b1603a25cddf2a82df45f68fec01 295
-order 909
 module fn fn.wasm sha256:ff5fd25022020669d450f6da9bdf39c7968067718c6c28f9d6878b0e7d7822a4 2110 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-map0"

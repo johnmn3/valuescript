@@ -2,9 +2,8 @@ vs-record 1
 name vs.jit-wasm/mb-clo-init
 source src/vs/jit_wasm.vs
 span sha256:9ec202fbdce6250e66ef68824603b2a390c0cba5b55d6db5f81f0d92eb296976 286
-order 1058
 module fn fn.wasm sha256:7e6d86d175196cdaf77159673b30328936c15c8b0c1e00237e14701a6a91b740 919 kind=1
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.jit.wasm-builder/-wasm-buffer-map-new"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

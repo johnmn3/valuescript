@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-host-obj?
 source src/vs/core.vs
 span sha256:aea4b27d541ecb05203f4de29953829848733a0818ff67bf64a9ef4d0a9cde62 313
-order 1248
 module fn fn.wasm sha256:fb85194b6c6f9cffb8e2caf98b224c3ffe6efac3f5c8b0ad7c1892fed2ab71f5 1514 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

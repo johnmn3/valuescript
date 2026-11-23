@@ -5,21 +5,21 @@
  },
  "templateLeg": {
   "KERNEL_KEYSTREAM": 1,
-  "evidence": "byform-link's own template over this kernel (KERNEL_KEYSTREAM=1, no cut step): kernel.wasm sha ad3b0e7f423d5238"
+  "evidence": "byform-link's own template over this kernel (KERNEL_KEYSTREAM=1, no cut step; land-cp18.sh): kernel.wasm sha ad3b0e7f423d5238"
  },
  "census": {
   "ks_lowered": true,
   "mode": "K1",
-  "evidence": "wasm-objdump -x -j Export kernel.wasm: ks_lowered present (land-cp15.sh CENSUS line)"
+  "evidence": "wasm-objdump -x -j Export kernel.wasm and runtime.wasm: ks_lowered present in both (CP18, cp18-provenance.py)"
  },
  "runtimeLeg": {
   "KERNEL_KEYSTREAM": 1,
-  "evidence": "runtime.wasm rebuilt K1 by scripts/kernel-module-build runtime in the kernel leg: byte-identical to the installed one, kept"
+  "evidence": "runtime.wasm rebuilt K1 by scripts/kernel-module-build runtime (CP18, land-cp18.sh; twice, byte-identical): cba89232d69736b6, one byte from CP17's 7173432cf1c34fae (fde23ec814: runtime_is_slab_form compares the memory end unsigned)"
  },
  "kernel": {
   "builtFrom": {
    "method": "vs/scripts/kernel-rebuild with KERNEL_KEYSTREAM=1 in a fresh rebuild dir, window 160",
-   "sources": "CP15: tally.vs tl_hold_one_d's publish arm re-reads the count and CASes it in a loop (the lost update: a parked zero re-held by two holders at once), setting TAKEN on a queued zero it re-holds (b6cea25627); CP14's flush-round claim (abafa695b0, 099a286ca4); every other kernel source as at CP8 (f3f936c82e). The pair also carries program_runtime.vs's WIDE TABLE (cbox_i32 -> bc_wide, 4e0a7e176a) through its K1 records"
+   "sources": "CP15: tally.vs tl_hold_one_d's publish arm re-reads the count and CASes it in a loop (the lost update: a parked zero re-held by two holders at once), setting TAKEN on a queued zero it re-holds (b6cea25627); CP14's flush-round claim (abafa695b0, 099a286ca4); every other kernel source as at CP8 (f3f936c82e). The pair also carries program_runtime.vs's WIDE TABLE (cbox_i32 -> bc_wide, 4e0a7e176a) through its K1 records \u2014 unchanged at CP18: CP18 lands without F2 (reverted, 8a49849654), so no kernel-rebuild input differs from CP17's (28dc8f141f) and kernel.wasm is CP17's bytes"
   },
   "bytes": 400374,
   "file": "src/vs/kernel/wasm/kernel.wasm",
@@ -27,18 +27,18 @@
   "replaces": {
    "sha256": "126a64acc3e17ea5 (CP14)"
   },
-  "verified": "SPEED-GATE new 59fb28bfddf2eaf6 7.46 s, previous 9d4bc660559926e8 8.44 s, ratio 0.88 PASS; named tests fold_par, parallel_futures, par_dispatch_drain PASS; reduced_tag_tally 33/34 on landing — its churn counted the wide table's ~3,600 permanent int boxes (3,654 cold, 32 warmed); the test now warms those boxes before its baseline, bounds unchanged, PASS; retire_class15_proof 40/41, the same pre-existing assertion as CP13/CP14; unresolved callees CLEAN"
+  "verified": "CP18 SPEED-GATE new a1e26109de831770 6.36 s \u00b7 previous 9556c54e4560cc06 6.52 s \u00b7 ratio 0.98 (tolerance 1.034) -> PASS (land under the landing and heavy locks; heavy lock held 03:48:47 AM ET load 2.66 2.41 2.55); unresolved callees CLEAN. SPEED-GATE new 59fb28bfddf2eaf6 7.46 s, previous 9d4bc660559926e8 8.44 s, ratio 0.88 PASS; named tests fold_par, parallel_futures, par_dispatch_drain PASS; reduced_tag_tally 33/34 on landing \u2014 its churn counted the wide table's ~3,600 permanent int boxes (3,654 cold, 32 warmed); the test now warms those boxes before its baseline, bounds unchanged, PASS; retire_class15_proof 40/41, the same pre-existing assertion as CP13/CP14; unresolved callees CLEAN"
  },
  "pair": {
   "builder": {
    "file": "src/vs/kernel/wasm/valuescript.wasm",
-   "sha256": "9556c54e4560cc06"
+   "sha256": "a1e26109de831770"
   },
   "core": {
    "file": "src/vs/kernel/wasm/valuescript-core.wasm",
-   "sha256": "b2d4555bddc101ec"
+   "sha256": "9f218e056fc18496"
   },
-  "installedBy": "CP17 on claude/pensive-einstein-3n121g (land-cp17.sh, /home/user/w/cp17/link/land)",
-  "note": "wave 2's records landing over kernel ad3b0e7f423d5238 (unchanged), source 0a2f28e926 (records re-minted by the CP16 builder 3535c2e5: the universe + the eve family, stale 0 · doubled 0); unresolved callees CLEAN; land SPEED-GATE: new 9556c54e4560cc06 7.50 s, previous 3535c2e5e08b2e71 9.19 s, ratio 0.82 PASS. Replaces builder 3535c2e5e08b2e71 / core 7370c93b701ba3dd (CP16)."
+  "installedBy": "CP18 (land-cp18.sh, /home/user/w/cp18/link/land)",
+  "note": "wave 3's landing WITHOUT F2 over kernel ad3b0e7f423d5238 (unchanged) and runtime cba89232d69736b6, source 204d9ec934 (the universe, vs.interop and the F2-revert files minted by the CP17 builder 9556c54e; records.py check stale 0 \u00b7 doubled 0); unresolved callees CLEAN; land SPEED-GATE: new a1e26109de831770 6.36 s \u00b7 previous 9556c54e4560cc06 6.52 s \u00b7 ratio 0.98 (tolerance 1.034) -> PASS. Replaces builder 9556c54e4560cc06 / core b2d4555bddc101ec (CP17)."
  }
 }

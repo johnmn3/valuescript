@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ns-update!
 source src/vs/core.vs
 span sha256:e46f05499dde40d0f1aa9c4300a50b4bcb3b2dc69345ef2b130e9ec365a6403b 90
-order 657
 module fn fn.wasm sha256:9a04cc7d959a869b57ca4447d0eb7a3cf5a8c243d2c7ab5dbfb68a6c36f3b80d 793 kind=1
 module clo-aa9bba7ea093b9ab clo-aa9bba7ea093b9ab.wasm sha256:10490e1c3f3b1954f00e701d6aed2b81c3e7c22d34cfccb00360112b2c627753 785 kind=1 cid=clo-aa9bba7ea093b9ab capc=2 argc=1
 leaf fn 0 "clo-aa9bba7ea093b9ab"

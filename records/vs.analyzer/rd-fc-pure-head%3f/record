@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-fc-pure-head?
 source src/vs/analyzer.vs
 span sha256:171e5aa67263822081706b18a29b3c2d5e89cf6786f5087f9cc2e29fe51e603a 661
-order 561
 module fn fn.wasm sha256:0ca423c6fa8a564c0416fa7f6a73b586c9bffaf1dc169b4fe2662c9c60459002 3128 kind=1
 leaf fn 0 "clojure.core/nth"
 leaf fn 1 "values-equal"

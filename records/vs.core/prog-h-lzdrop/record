@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-lzdrop
 source src/vs/core.vs
 span sha256:d06a0795dc5d561d4698d87ed41fc93d4bf8761ffca398e5c521774161c86023 265
-order 101
 module fn fn.wasm sha256:d0b7d7e421585b2fcfb48cd135730e8fc9d9a73a16d06fe4cabaf73bc76d2a52 887 kind=1
 leaf fn 0 "vs.core/rt-lzv"
 leaf fn 1 "vs.core/rt-nil?"

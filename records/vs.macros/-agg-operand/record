@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-operand
 source src/vs/macros.vs
 span sha256:ab5a3e1691ac4355764e835d1e53a808631d8ea3fc05ab48db65685b33314ef7 457
-order 434
 module fn fn.wasm sha256:29f6ad0d1a3665946018457cad460ee95deb71d45c8e591d517b1cf6e0a45667 4330 kind=1
 leaf fn 0 "__agg_v"
 leaf fn 1 "vs.macros/-strict-eq"

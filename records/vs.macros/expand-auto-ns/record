@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-auto-ns
 source src/vs/macros.vs
 span sha256:beddef065559a40d8adec344e0db04490412035bb6e65eae153cc5a86f0aacc4 293
-order 295
 module fn fn.wasm sha256:f98e3f1dd5d9843605028faf98feab1d1519a3c59d2b05d3c7fd947501063474 2084 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"

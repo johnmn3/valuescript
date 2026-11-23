@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-java-type-leg
 source src/vs/macros.vs
 span sha256:0be90aeb8d6873ce78aca0fa7b5ca9a85dc6e83aa003b28d8f81500abfd36146 408
-order 602
 module fn fn.wasm sha256:df83c65ba4e6164d5e2310a00ca35fce3faf924f1c530c96508f833afe2c1478 2334 kind=1
 leaf fn 0 "vs.macros/-leg-field-names"
 leaf fn 1 "vs.macros/-leg-field-impls-l"

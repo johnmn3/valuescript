@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-source-reduce-fused
 source src/vs/macros.vs
 span sha256:e24dd50d22be6762297e5218abbfad7a9e5126450892b2fff1338bbb70cf4eef 984
-order 373
 module fn fn.wasm sha256:da2f8edba797c14130e947ce8b4f11ae0aa119334f6276ff2567fecc6a76b699 2263 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "rt-reduce"

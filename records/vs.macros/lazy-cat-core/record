@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/lazy-cat-core
 source src/vs/macros.vs
 span sha256:f9a5236a9d13c8d415bb9669d3c8862e03cfc8f10650654b616947eba8a151c2 266
-order 90
 module fn fn.wasm sha256:28109462ef3dc5e5b0276823ebcee75b2ed3863b6d5c499f96513e70b1604774 2441 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

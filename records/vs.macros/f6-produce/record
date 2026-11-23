@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-produce
 source src/vs/macros.vs
 span sha256:078c804ad886c5aa9e5e3052e42d1e3c0cada64cba9db8ec3b332838f256bd32 1075
-order 372
 module fn fn.wasm sha256:20d306d533ea257bcb3119373ba05235c8b047b13855a2e0adf5ae4b9f9eca82 3406 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/f6-xf-spell"

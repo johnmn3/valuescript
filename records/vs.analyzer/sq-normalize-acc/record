@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/sq-normalize-acc
 source src/vs/analyzer.vs
 span sha256:579d31435ae6ed3e854cb71e9cdc4afb03a9835169cf468119161f14990590ce 181
-order 1170
 module fn fn.wasm sha256:23d322a13b8e1c5749d6d6e2695db05fc5230246d680b939772eceb3d9366900 729 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

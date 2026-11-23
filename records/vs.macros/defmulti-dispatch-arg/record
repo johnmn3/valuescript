@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/defmulti-dispatch-arg
 source src/vs/macros.vs
 span sha256:cebd5d7d89f013c97edb09f8c1ebd2d3041e242bdc868085cad809531870e95a 155
-order 182
 module fn fn.wasm sha256:55cfc3c2a263c16cd7aba6e3f9e192d735496eda2e8e9715480040fffd9f801c 922 kind=1
 leaf fn 0 "vs.macros/-fnth"
 inline vs.macros/-docstring-form?

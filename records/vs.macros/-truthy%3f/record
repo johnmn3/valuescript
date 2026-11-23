@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-truthy?
 source src/vs/macros.vs
 span sha256:e41dd8315de40917dcb80ab133b607fed53a2eb6e27afa4661607277a34de536 204
-order 57
 module fn fn.wasm sha256:78c445848040b3b15499998bb7a84e36a6f7824dba1aa5c8af42daf575607daa 812 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 ""

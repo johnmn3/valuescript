@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/defn-core
 source src/vs/macros.vs
 span sha256:e406d1acf3e2af28d08155dcd8bca8daad97613b9f7317e4bfad03d5bbd14a4b 642
-order 142
 module fn fn.wasm sha256:82b53236df503f4c3e79289b8a0894b0474a6fa0796251c22a591de7845344f3 3269 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/-tail-of"

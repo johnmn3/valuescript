@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-time
 source src/vs/macros.vs
 span sha256:5b0b04e65ac9f95a68184525d3e28e7a68798700ef0e13e5573790733b11b1ea 152
-order 165
 module fn fn.wasm sha256:0f5a6d8c43b855b5bb9a119ab719de0d59e545ebd17029a31722961b2f4756d5 1843 kind=1
 leaf fn 0 "time*"
 leaf fn 1 "vs.reader-host/sym"

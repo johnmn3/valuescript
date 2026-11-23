@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/num-param-body
 source src/vs/analyzer.vs
 span sha256:9105fa7f3d11defa2ddc1c9fdc600665ec2a0a098fd0062c19edb133ff71f146 686
-order 122
 module fn fn.wasm sha256:2c27cd72b2078022fa25c21f822a9c42f800a6f651932ef9ae603dcb4a055735 1464 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"

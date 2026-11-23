@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/are-row-core
 source src/vs/macros.vs
 span sha256:4137dd8a1f41d2321dfe3484097e363302706ca28a5e49bf1e41a04407f2c53f 498
-order 401
 module fn fn.wasm sha256:b930e6aea17b4a4a7ea23f9424d1b5b79d058a7d40e1c099520bc0cb7e9cf347 2759 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"

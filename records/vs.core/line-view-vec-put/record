@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/line-view-vec-put
 source src/vs/core.vs
 span sha256:6ee3e29035d0e0cd94f1accb5d3e8b1903e48cf1522e0235586a7864982ac78f 145
-order 1511
 module fn fn.wasm sha256:1726e3707f0761d7401942cc00939d4015878131e37f0f69e40d96feb94a343b 1476 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-nil"

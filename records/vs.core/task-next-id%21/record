@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/task-next-id!
 source src/vs/core.vs
 span sha256:efdb2f8e162e08bf8dad7340939fd642d8a215b5f360f64dcd97ea86a79d48ec 116
-order 460
 module fn fn.wasm sha256:a087d26a7a3f04f5eaa5e5c7e637b1dcf4c5770abdbcd738239fb9b3992dac06 946 kind=1
 leaf fn 0 " vs-task-seq"
 leaf fn 1 "vs.core/rt-var-find"

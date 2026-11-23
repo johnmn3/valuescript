@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ea-snapshot
 source src/vs/core.vs
 span sha256:1de0db6b093debaac4e27e2460505527e29267b117dd1c7d69f81b0c19bc1e08 366
-order 1800
 module fn fn.wasm sha256:f10c325ef7607e6a212fc2815e7859486423e7d64ea4c8f26c01205bd24546dd 1641 kind=1
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-atom-peek"

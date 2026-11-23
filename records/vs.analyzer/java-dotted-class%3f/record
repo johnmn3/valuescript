@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/java-dotted-class?
 source src/vs/analyzer.vs
 span sha256:800e7809cff5b2bf1eeee4b017b279bb8932b782900382f7074781862fa1daec 103
-order 980
 module fn fn.wasm sha256:41a99f97520c742a0ce6eb8faa308517acbb80f060ee7e2e384f22bf8a0abe63 866 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs."

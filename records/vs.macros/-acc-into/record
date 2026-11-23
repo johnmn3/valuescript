@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-acc-into
 source src/vs/macros.vs
 span sha256:0ebd384d347fe3b55b064215a98694ca9bc7390b6c8c199363a7d2a843f41ca6 51
-order 17
 module fn fn.wasm sha256:fd96b0e222a793cf285027038e95087911671429a3eabbff3334a630d4254ed7 611 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/num-rmode
 source src/vs/core.vs
 span sha256:73c2333f6b7ef302b39643bc602bb27646fc2edd21c0cd856e821874e9a06dfc 282
-order 240
 module fn fn.wasm sha256:2ef0d0fab718a3952122bb0e14d66b8f8054cad11db44c6e6f394b0d17bc53ed 1310 kind=1
 leaf fn 0 "UP"
 leaf fn 1 "values-equal"

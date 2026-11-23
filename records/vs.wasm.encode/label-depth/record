@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.encode/label-depth
 source src/vs/wasm/encode.vs
 span sha256:6060649af2e34bf0d6f759f7df78b361af16ee1365776a2a8a4e7fd8d5035b26 342
-order 57
 module fn fn.wasm sha256:39ee2efb9cea7b35869ce49df96fea019323f89ef71baa4efcb2dd159c4bc2d9 1288 kind=1
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "label "
@@ -23,4 +22,4 @@ leaf fn 15 "throw-error"
 leaf fn 16 "vs.compiler-utils/form-nth"
 inline vs.wasm.encode/refuse!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

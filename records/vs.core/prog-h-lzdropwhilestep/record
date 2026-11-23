@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-lzdropwhilestep
 source src/vs/core.vs
 span sha256:2fa77d0db28265a4c5d27c2f4b7945dc2e2b9af58b62a79b8ff16727288780b5 197
-order 195
 module fn fn.wasm sha256:a2e4f056b2f70e021de8fa4d4a0a58dee72946812102954c401cd456c88f3878 738 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"

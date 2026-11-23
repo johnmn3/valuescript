@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
-327 2 -59 28 -59 64 vs.jit-wasm/-cid-new
-516 2 -58 25 -54 72
-599 2 -59 28 -59 64 vs.jit-wasm/-cid-new
+327 2 2 51 2 61 vs.jit-wasm/-cid-new
+516 2 -58 34 -58 53
+599 2 2 51 2 61 vs.jit-wasm/-cid-new
 686 2 2 30 2 67
-695 2 -58 34 -58 53
+695 2 2 20 2 68
 702 2 2 3 2 69
 709 0 0 0 0 0

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-old-ref
 source src/vs/macros.vs
 span sha256:4ba5393aaa003187ebb961d36983ab07101c266adcf833a22b6099b9d0a799c9 338
-order 433
 module fn fn.wasm sha256:958825dbe4c0140bf5133eb969375c7ece515d8bec851cb8c063b4bc58b475d3 2335 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"

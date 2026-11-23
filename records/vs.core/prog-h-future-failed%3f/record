@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-future-failed?
 source src/vs/core.vs
 span sha256:9fa5d8786e96356c3c2dd4ad993abfffb96a2ccdf2c695fb2e82fc6d53761a4d 107
-order 752
 module fn fn.wasm sha256:0f956bc4856d3d71b89a709c5e05f3b808d744f7899478ef308412f65f462fd3 830 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

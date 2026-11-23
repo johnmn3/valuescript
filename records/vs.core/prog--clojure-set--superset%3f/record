@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-set--superset?
 source src/vs/core.vs
 span sha256:fc231d9a07c8917410769a3d6a42607709a69543e150ad4fe187f41a242c665f 255
-order 913
 module fn fn.wasm sha256:7535b43403ad76d80ec1c7c695d356c01cd591f8d7fe72ed106bca374d849663 1575 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-map?"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/object-method
 source src/vs/interop.vs
 span sha256:f41109fdc44b4ab8d3712c6766925bc85f165b3475ce84474318320adcfe4cd1 1244
-order 1000079
+order 1000000
 module fn fn.wasm sha256:6ae8b38496aee2addda512b80b79ef15396d71f4016fa54fe081e3d302e65779 1556 kind=1 arity=67
 leaf fn 0 "getClass"
 leaf fn 1 "values-equal"

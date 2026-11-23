@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-ah-base
 source src/vs/jit_wasm.vs
 span sha256:0ce14893a9d4f10dc586b064544f10b5c431869b3ca49ea3c80d59949b1b9c56 107
-order 1166
 module fn fn.wasm sha256:b5478fafeb358262b5b51d327666b900c395108f25d6e50ed2ba28cb74270e0f 665 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit-wasm/w5-env-get"
@@ -10,4 +9,4 @@ leaf fn 2 "values-equal"
 leaf fn 3 "vs.jit-wasm/w5-guard-count"
 inline vs.jit-wasm/w5-rung-frame?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

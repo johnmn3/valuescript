@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6-direct-seqpos?
 source src/vs/analyzer.vs
 span sha256:fdefe0ae45984d84ac7aca0e1babc3677b59b9b7cfca4e32394d9d7f98e288f4 859
-order 401
 module fn fn.wasm sha256:02abbd3c4f3cb3e28c47b19c01336eb82a81c9f68f372d77e5db28dfa08cc1ba 3552 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/f6-walk-ns"

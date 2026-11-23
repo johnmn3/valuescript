@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.backend/d-box-rung
 source src/vs/wasm/backend.vs
 span sha256:6a8e8b25a9eb98f2ae3b93bdc0ac8197a16e16e495e31561a97b9a1629b8b22c 612
-order 116
 module fn fn.wasm sha256:9e6bc8bc60bf36803bab9566ed84dedbd84c0288d30c3fba0f1df745df4ae72c 1916 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/num-double"
@@ -42,4 +41,4 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/rung-s
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

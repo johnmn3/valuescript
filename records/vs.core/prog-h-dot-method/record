@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-dot-method
 source src/vs/core.vs
 span sha256:643cffcd92261bb336704cb1f203ac39c31f1a94cfe46eee003fb011b86cbb34 205
-order 1703
 module fn fn.wasm sha256:bc30d3dc2630cc3bd8bbd09854b9a5f37baee2283a93850fedc986d96f68c551 619 kind=1
 leaf fn 0 " vs-dot-methods"
 leaf fn 1 "vs.core/rt-var-find"

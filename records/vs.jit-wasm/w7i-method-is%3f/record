@@ -2,10 +2,9 @@ vs-record 1
 name vs.jit-wasm/w7i-method-is?
 source src/vs/jit_wasm.vs
 span sha256:3722557edff056a5d7af729acd66bd6a3ce91c96d5705c8b550b61506923860a 646
-order 964
 module fn fn.wasm sha256:30c08648b9dee1fd45da0251834dbaac34bf4d88d8f00ee5f6f56aad71e11aaa 473 kind=1
 leaf fn 0 "vs.jit-wasm/-w6noff"
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"
 leaf fn 2 "values-equal"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-auto-par-refusal
 source src/vs/macros.vs
 span sha256:000e125b5fe7d6ed1ec99d073ba9cd35f5f2983ffaf9af1bbfb6b740b7420b52 377
-order 276
 module fn fn.wasm sha256:4c7c72a36898a4d20952a3ac559a18b909e915be6326ea57d028fc10cc462a26 1878 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

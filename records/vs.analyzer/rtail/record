@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rtail
 source src/vs/analyzer.vs
 span sha256:a9f72730ebd3f72761f5e8327385fe86d9ea021c3f7e5ae5e1a8fa5d77a6e694 23
-order 87
 module value value.wasm sha256:a358666c29e6d98f13151e7358d76b709ad8e6328ee63277c3f904b8df5d6d29 351 kind=2
 leaf value 0 "atom"
 layout none

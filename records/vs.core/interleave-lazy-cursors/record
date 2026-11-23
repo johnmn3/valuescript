@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/interleave-lazy-cursors
 source src/vs/core.vs
 span sha256:8f2de36fe0a32320648cd0e5580a71a8830fc97c4dd12241bb8aa251432cf277 452
-order 142
 module fn fn.wasm sha256:bed7f5a290506f5ac3716190ca4fc0d841ce7e7c775fff2871101d6f634e45af 433 kind=1
 module clo-7d683a4900e02546 clo-7d683a4900e02546.wasm sha256:47d301ae2478e3e557cf611caae814095558eeac6be3a262e4ff22925b2e03f2 1507 kind=1 cid=clo-7d683a4900e02546 capc=1 argc=0
 leaf fn 0 "clo-7d683a4900e02546"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/agg-recognise
 source src/vs/macros.vs
 span sha256:214e0d78b947dbed448b5bc4ef65da0b169c162390b2ca6ecf7978b619dcedb6 4544
-order 454
 module fn fn.wasm sha256:880935257693ec968e34a8ca4f0828c4bb99669f2b0b6ffeb656f44b4ed0a729 11580 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "reduce"

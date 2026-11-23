@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--mapcat--2
 source src/vs/core.vs
 span sha256:9c8eb247c4751eb925a0247858ff59e5df52dd1fc852ae8dcd89d0ddf4e74b40 64
-order 210
 module fn fn.wasm sha256:7deadbc482267c9655cb7aca4955650997099c8b2a053cb22c6c45353f82b3cb 385 kind=1
 leaf fn 0 "vs.core/prog--map"
 leaf fn 1 "vs.core/prog-h-lzapplycat"

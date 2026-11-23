@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/def-local-form
 source src/vs/analyzer.vs
 span sha256:67ef473b8b709111ea615234383124d841b5f59a777467d5380bf3dde714798d 584
-order 79
 module fn fn.wasm sha256:7e20cbb87de9622c043fdf5d428950ebe24955c0120fa1e2314d0ca375f9316f 714 kind=1
 leaf fn 0 "var"
 leaf fn 1 "vs.analyzer/reader-symbol"

@@ -1,0 +1,9 @@
+vs.core/-c2-get3
+vs.core/prog-h-struct-call
+vs.core/prog-h-struct?
+vs.core/rt-map?
+vs.core/rt-nil
+vs.core/rt-set?
+vs.core/rt-sorted?
+vs.core/rt-str?
+vs.macros/defn-core

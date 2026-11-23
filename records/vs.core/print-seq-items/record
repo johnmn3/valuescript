@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/print-seq-items
 source src/vs/core.vs
 span sha256:9a1a9c226c072870019f463b873032493def0f317e53bffb1b40d448e6b779e9 1409
-order 53
 module fn fn.wasm sha256:147fa2a5338251bd52a331d100f663f031fd4bb37fdc0de9a00d90c19e9dbe66 6174 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/vector-count"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-if-not3
 source src/vs/macros.vs
 span sha256:27e8bc605140cc8fff1187f675ea54e0c346b24c530031ecc3f985172b307888 93
-order 96
 module fn fn.wasm sha256:056496ea4049ae6e885fb2be8f0deea245b40ce9e43f003ac2adab1e6a5dcee1 1431 kind=1
 leaf fn 0 "if"
 leaf fn 1 "vs.reader-host/sym"

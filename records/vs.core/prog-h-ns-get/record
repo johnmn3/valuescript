@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ns-get
 source src/vs/core.vs
 span sha256:34161d96f96b5c7e9a229b18ec9d5662bd737e047960d0ffc55ce1f300c85254 109
-order 915
 module fn fn.wasm sha256:3254292498eded57c092b710789c155be971188dd3abd9448ddcbb9b49d10f2a 693 kind=1
 leaf fn 0 "vs.core/prog-h-ns-db"
 leaf fn 1 "nss"

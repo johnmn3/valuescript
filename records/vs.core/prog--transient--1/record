@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--transient--1
 source src/vs/core.vs
 span sha256:c6d17307fed935cd9d26bef96b2e225d954043ef58f74a594b5ca23cca20f745 705
-order 1128
 module fn fn.wasm sha256:818e22d0d513cb821f3f9ae5532ada678f3800d316dae10ff7b2f42283e53e6a 2544 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/prog-h-tuple?"

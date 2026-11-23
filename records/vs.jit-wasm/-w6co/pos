@@ -5,6 +5,10 @@ vs-pos 1 relative
 500 2 1 20 1 37 vs.jit-wasm/-w6co-slab
 501 2 -2 18 -2 29
 510 2 1 20 1 37 vs.jit-wasm/-w6co-slab
+523 2 -191 38 -191 51 vs.jit-wasm/ir-count
+567 2 1 20 1 37 vs.jit-wasm/-w6co-slab
+621 2 -114 42 -114 59 vs.jit-wasm/ir-type-key
+646 2 1 20 1 37 vs.jit-wasm/-w6co-slab
 768 2 -3 11 -3 34
 781 2 1 20 1 37 vs.jit-wasm/-w6co-slab
 783 2 -5 9 -5 18

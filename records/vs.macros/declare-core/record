@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/declare-core
 source src/vs/macros.vs
 span sha256:a39464ae80f5845d3429181d5b0bc2ba6b66c0b3f53cf0751ef51fd088cf3503 437
-order 153
 module fn fn.wasm sha256:f3600916aee05ade764a0b324add195405d4a74c139af4a313c792caf08fd733 3024 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"

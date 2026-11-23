@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/interleave-cons-firsts
 source src/vs/core.vs
 span sha256:2e04622aeba6d4ca64b17135e8786300f4e16422ba86e44a1de2f00e4add7434 206
-order 139
 module fn fn.wasm sha256:1bfd688ff3aca8b9a984b82b176896107132f64543d7f7a9aacff1bb5051d41d 637 kind=1
 leaf fn 0 "vs.core/coll-node-first"
 leaf fn 1 "vs.core/vs-first"

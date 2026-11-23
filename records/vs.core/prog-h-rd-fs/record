@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-rd-fs
 source src/vs/core.vs
 span sha256:1b2d9f1297c6962d7d33ee69fb54d5a9177fa1b9980c6f5f9da8dd25960eb436 163
-order 1187
 module fn fn.wasm sha256:78215e30e09855360ba51b65e878acd9542b46831da5a80e84ca5a5e6bf7168c 975 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:features"

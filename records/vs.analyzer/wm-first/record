@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/wm-first
 source src/vs/analyzer.vs
 span sha256:ad3bc810586ae6ec09032db25d88fc2b627440fa9674058ad61c9b169429f8cf 66
-order 756
 module fn fn.wasm sha256:250839c9451a28573d89485948da5b951c911a0bfda5b8e40ad722a3bd453698 1729 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.reader/cursor-peek-byte"

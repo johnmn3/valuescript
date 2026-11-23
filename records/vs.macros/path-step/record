@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/path-step
 source src/vs/macros.vs
 span sha256:73bfb9d1f4e5da25db4cf73d7c0aa157150995eb680023b895bbdbb255cbe5f1 498
-order 255
 module fn fn.wasm sha256:81a30eecc818930cb647d153bdc67a2c84f8ad80de56947f5f4cff42f1820d3d 4255 kind=1
 leaf fn 0 "vs.form-runtime/isNumberForm"
 leaf fn 1 "get"

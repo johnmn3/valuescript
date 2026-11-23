@@ -26,7 +26,13 @@ vs-pos 1 relative
 2944 2 28 29 28 41 vs.macros/-sym
 2960 2 28 21 28 59 vs.macros/-list2
 2962 2 28 42 28 58 vs.macros/m08-quote
+3295 2 -34 56 -34 67 vs.macros/-sym
+3321 2 -25 70 -25 90
+3330 2 -34 56 -34 67 vs.macros/-sym
+3379 2 28 42 28 58 vs.macros/m08-quote
 3425 2 28 21 28 59 vs.macros/-list2
+3768 2 -25 40 -25 60
+3777 2 28 21 28 59 vs.macros/-list2
 3872 2 27 19 29 48
 3877 2 29 25 29 43 vs.macros/m08-pr-str
 4346 2 27 19 29 48
@@ -39,4 +45,6 @@ vs-pos 1 relative
 4854 2 32 19 32 38 vs.macros/-list2
 5325 2 32 7 32 47
 5334 2 30 5 32 48 vs.macros/-list3
+5337 2 -25 34 -25 61
+5354 2 30 5 32 48 vs.macros/-list3
 5820 0 0 0 0 0

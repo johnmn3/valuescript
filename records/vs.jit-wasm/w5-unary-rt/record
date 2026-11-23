@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-unary-rt
 source src/vs/jit_wasm.vs
 span sha256:5ea450dd8f7e9b022833f67eeda9c548f49a004bd6d2de7e01dc401b481eb6e5 71
-order 568
 module fn fn.wasm sha256:24349454a929181da5a86ddc505ec205f43e252bb54ab8bd22be45e5390c4a18 911 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"
@@ -12,4 +11,4 @@ leaf fn 4 "greater-or-equal"
 leaf fn 5 "less-or-equal"
 inline vs.jit-wasm/w5-fold-safe-int-lit?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

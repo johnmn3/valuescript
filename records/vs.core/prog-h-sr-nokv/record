@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-sr-nokv
 source src/vs/core.vs
 span sha256:a49d86263d397c8ec9b1761995e25a703d8960a47457e640dfcba3f5c7161c5d 136
-order 448
 module fn fn.wasm sha256:d6e554c8d6b2b6f0efd96f559af6c1404ce8869837839ebe59ae2ab90c0d8014 483 kind=1
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "No value supplied for key: "

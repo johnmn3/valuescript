@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-deref2
 source src/vs/core.vs
 span sha256:22d462de97884f52e490633f6e7c48935676d7978c02625a5a39c5b315f94097 89
-order 6
 module fn fn.wasm sha256:d0c31a86acec0028fa2bea6494576f8828e0556bb87c2650fbca0bf24c6130b8 1099 kind=1
 leaf fn 0 "vs.core/deref"
 leaf fn 1 "vs.core/prog-h-vfuture?"

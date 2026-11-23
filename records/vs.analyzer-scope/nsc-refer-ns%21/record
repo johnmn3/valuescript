@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer-scope/nsc-refer-ns!
 source src/vs/analyzer_scope.vs
 span sha256:1a79c3d2ef34f6805e857cb44d5e989843b9c2004bc3395745218e44bae46fa9 891
-order 19
 module fn fn.wasm sha256:7756863b4c26c0407fede016d87cc54abb2ec5530141770a5572a2ed82b0e939 4846 kind=1
 leaf fn 0 "vs.analyzer-scope/carried-publics"
 leaf fn 1 "vs.analyzer-scope/ns-registry"
@@ -23,4 +22,4 @@ leaf fn 15 "vs.analyzer-scope/nsc-add-refer!"
 inline vs.analyzer-scope/-strlist-has?
 inline vs.analyzer-scope/nsc-registered
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

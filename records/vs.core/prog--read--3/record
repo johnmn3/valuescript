@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--read--3
 source src/vs/core.vs
 span sha256:d4645b0df31ae188101e7981fe037be8a5009025333d2eb6739c9e4ee84ff3ea 98
-order 566
 module fn fn.wasm sha256:f4403dd7d8de1ac2cf71990c40a1ee9ed8970844a7b26ed9ee44850d7bc2eacf 389 kind=1
 leaf fn 0 "vs.core/prog-h-read2"
 leaf fn 1 "vs.core/rt-seqat"

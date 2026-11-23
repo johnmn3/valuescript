@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-redef-set
 source src/vs/core.vs
 span sha256:f37cd8ee457587edb256f79d56e31757165853a13e60f7a572c9ea761cf4a91a 182
-order 626
 module fn fn.wasm sha256:ce2fcd8b360d41c0cab1d6514c6348b93108448225c1feed79001481d55c2e6a 736 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-var?"

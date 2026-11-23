@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit.runtime-abi/uni-frame-bytes?
 source src/vs/jit/runtime_abi.vs
 span sha256:da72c8f2c2f385f992e46619e640f2b953ca760afa048061bb0bce8f2af467bf 204
-order 160
 module fn fn.wasm sha256:059fe851f43881deab46ed8db246ab3f5373b615a443748e2e96b5d993e91d5e 704 kind=1
 leaf fn 0 "vs.jit.runtime-abi/uni-frame-mode"
 leaf fn 1 "lookup-value"
@@ -13,4 +12,4 @@ leaf fn 5 "System/getenv"
 leaf fn 6 "bytes"
 leaf fn 7 "reset!"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

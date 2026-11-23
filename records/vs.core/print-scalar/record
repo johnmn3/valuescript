@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/print-scalar
 source src/vs/core.vs
 span sha256:8174244f8d4f7abea612997198f6747168367bf852228571ecfa33064daff067 2041
-order 50
 module fn fn.wasm sha256:e3a09e34f6ff83402f993df08e3f0eaf9bcd01beddcc637cd3e2ebc472756756 3515 kind=1
 leaf fn 0 "nil"
 leaf fn 1 "vs.core/rt-kw?"

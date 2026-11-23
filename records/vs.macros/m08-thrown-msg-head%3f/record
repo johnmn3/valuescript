@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/m08-thrown-msg-head?
 source src/vs/macros.vs
 span sha256:cdd80aa73c05fa3e361f458078bdd9477ae315a8b484dd8171aefe209959408b 269
-order 389
 module fn fn.wasm sha256:ed991f40e4a71af015b406769b9159dc7b4bc836c2f3c9544231a84045e4daa8 1400 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"

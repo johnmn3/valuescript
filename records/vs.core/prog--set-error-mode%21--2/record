@@ -2,14 +2,17 @@ vs-record 1
 name vs.core/prog--set-error-mode!--2
 source src/vs/core.vs
 span sha256:314f641ef5e952ac7ecc47dd136f52c11ae17f3bcb976dfe1c1608e0a878dce0 68
-order 621
-module fn fn.wasm sha256:8ce1ddf2aa7c24910ed88d3dc2d48279987488ee2ee6df0edb0a4c29a739cae8 575 kind=1
-leaf fn 0 "agent"
-leaf fn 1 "vs.core/prog-h-kind?"
-leaf fn 2 "vs.core/prog-h-cast-error"
-leaf fn 3 "mode"
-leaf fn 4 "vs.core/prog-h-atom-meta-assoc!"
-leaf fn 5 "vs.core/rt-nil"
+module fn fn.wasm sha256:4898e205a272919862bdd19cdb583bd0fb680c2a6723de476c49acd47649f2d3 860 kind=1
+leaf fn 0 "vs.core/-atom?"
+leaf fn 1 "kind"
+leaf fn 2 "vs.core/rt-atom-meta-get"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "agent"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/prog-h-cast-error"
+leaf fn 7 "mode"
+leaf fn 8 "vs.core/prog-h-atom-meta-assoc!"
+leaf fn 9 "vs.core/rt-nil"
 inline vs.core/prog-h-agent-opt!
 layout value
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

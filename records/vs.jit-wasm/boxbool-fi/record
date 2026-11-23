@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/boxbool-fi
 source src/vs/jit_wasm.vs
 span sha256:435a4f2ad9f5b0fc270ef330a7808a5ac80393cfe1cf13647a48e160c9c9b04b 86
-order 115
 module fn fn.wasm sha256:ffc1cb8b6bb7b78a71b2c91b65b5081c0484545f20725c12f79a739f5f220ae0 596 kind=1
 leaf fn 0 "_boxBoolFi"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

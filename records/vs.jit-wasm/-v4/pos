@@ -3,10 +3,8 @@ vs-pos 1 relative
 357 2 1 53 1 62 vs.jit-wasm/-vempty
 844 2 1 45 1 65 vs.jit-wasm/-vconj
 1785 2 1 37 1 68 vs.jit-wasm/-vconj
-2726 2 1 29 1 71 vs.jit-wasm/-vconj
+2726 2 -1 33 -1 42 vs.jit-wasm/-vempty
 3667 2 1 21 1 74 vs.jit-wasm/-vconj
-3913 2 -1 25 -1 45 vs.jit-wasm/-vconj
-3982 2 1 21 1 74 vs.jit-wasm/-vconj
-4251 2 0 35 0 55 vs.jit-wasm/-vconj
-4264 2 1 21 1 74 vs.jit-wasm/-vconj
+3813 2 0 27 0 58 vs.jit-wasm/-vconj
+3906 2 1 21 1 74 vs.jit-wasm/-vconj
 4608 0 0 0 0 0

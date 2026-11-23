@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-par-safe-head?
 source src/vs/macros.vs
 span sha256:8ffe3fc5ebed008889dffe511edaefde3634315721fda2418b540249fd5d0124 301
-order 268
 module fn fn.wasm sha256:5bb8613cdcab4a05ee22e6de03850785b527b784923165ed871e1a7eed5f51f1 3549 kind=1
 leaf fn 0 "map"
 leaf fn 1 "vs.macros/-strict-eq"

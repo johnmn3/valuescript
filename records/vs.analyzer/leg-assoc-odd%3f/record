@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/leg-assoc-odd?
 source src/vs/analyzer.vs
 span sha256:aed0a2679fa67ccf8ceff7b8e20bdd553ad63c5ff5bc3ea0054980ba7e1dbdb1 1103
-order 187
 module fn fn.wasm sha256:f37c1a9392af3fe7671c4a54cdefec91561cb937a958c6daef0e86d6602e293e 774 kind=1
 leaf fn 0 "assoc"
 leaf fn 1 "values-equal"

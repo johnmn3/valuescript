@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--js--kr-alloc_page_info--1
 source src/vs/core.vs
 span sha256:54c104d53708f2127807b182de404d6b6d115e31ee7dc899e8f817c32e821e1e 140
-order 1256
 module fn fn.wasm sha256:2c873b0bb23c85d928cf6c993f2331cd303f663b2d1a84ab545c360235898628 626 kind=1
 leaf fn 0 "vs.core/rt-kstat-page"
 leaf fn 1 "vs.core/rt-accnew"
@@ -12,4 +11,4 @@ leaf fn 4 "vs.core/rt-accvec"
 leaf fn 5 "vs.core/rt-kstat-free"
 inline vs.core/prog-h-kstat-vec
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/m08-report
 source src/vs/macros.vs
 span sha256:9584920510174f0a737c3a1d86e3872f9966990c69af1294afadcafce8a615d9 138
-order 376
 module fn fn.wasm sha256:b1a935743ff643f9c1c7cd4983e1f26a58b8cef5b86368def2c54e2ad96b01e0 1859 kind=1
 leaf fn 0 "if"
 leaf fn 1 "vs.reader-host/sym"

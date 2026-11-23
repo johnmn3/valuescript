@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-list-snoc
 source src/vs/macros.vs
 span sha256:ab45b0874c613b65aeb73800879b2552d9876dd1d029b773bfdbbe4e63d448f1 73
-order 33
 module fn fn.wasm sha256:df207d80789fc3cf30e06e3574502761cb52bce6354e8ee56db0425c098f739d 1136 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/formCount"

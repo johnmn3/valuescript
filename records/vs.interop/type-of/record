@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/type-of
 source src/vs/interop.vs
 span sha256:29d7a4837787954ca2acd6c50e4fcaa77f3efd1f099a44f62ee0df6f3de2fa90 112
-order 1000046
+order 1000000
 module fn fn.wasm sha256:a328393f3231a77f43ddb83780468fa91c85679d1f33c59d5eef4854b0ce4dab 1331 kind=1 arity=65
 leaf fn 0 "meta"
 leaf fn 1 "\x02:type"

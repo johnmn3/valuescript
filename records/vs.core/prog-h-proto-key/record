@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-proto-key
 source src/vs/core.vs
 span sha256:7bc6cda2e96049069d145ac31e441f99a06b5664ab19b858b4fa2018111c22e7 573
-order 1007
 module fn fn.wasm sha256:d3c1de690c2172d9b2a65ec6b88d4099052cb74892210bc84d12a8b7934184ce 4352 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "nil"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/drop-while-async
 source src/vs/core.vs
 span sha256:49af1ae0f995503eaa3ba96ea608d1e54201e694cf891387e16dba48e0b2d1b8 313
-order 58
 module fn fn.wasm sha256:f578940a81c096706515c062e9886ce64677292234e6cbf58dbf2c36c3822464 1473 kind=1
 module clo-cca62cea568fe7c6 clo-cca62cea568fe7c6.wasm sha256:b611473a600bda0e4557d34a9d8f83f0979c0adb3cfadfc58bb52483735b0ca2 360 kind=1 cid=clo-cca62cea568fe7c6 capc=1 argc=0
 leaf fn 0 "vs.core/rt-map?"

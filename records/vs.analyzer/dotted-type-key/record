@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/dotted-type-key
 source src/vs/analyzer.vs
 span sha256:1a960c02dafab8e4a91b584f023fd487fae2e991e455bd315411aa7da59e3bb9 413
-order 175
 module fn fn.wasm sha256:1d16b8ba08d727cc931a6b28982baad16e8eb74b987e55992e14a02fb3bd3c4e 1257 kind=1
 leaf fn 0 "subs"
 leaf fn 1 "."

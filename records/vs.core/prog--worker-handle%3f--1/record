@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--worker-handle?--1
 source src/vs/core.vs
 span sha256:8d09f710fbe6b2bb55062bd115f0d48993720aa1553f48a048d1a68c79a61d45 60
-order 1377
 module fn fn.wasm sha256:3e31838ffc405fd61a23a74ea49a2e06f823a325a92b3d29455629f189d0bd8c 570 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"

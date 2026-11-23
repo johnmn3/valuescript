@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-xf-run
 source src/vs/core.vs
 span sha256:21e66f16851d45c29a43c85cde12d70d997badc42458ab568fcca92fef770153 395
-order 247
 module fn fn.wasm sha256:b1e0fa1d963d780eddec93f9b07b435ba21b8beaaf0cd2939a8543569406b34f 1221 kind=1
 leaf fn 0 "vs.core/rt-xf?"
 leaf fn 1 "vs.core/rt-xf-kind"

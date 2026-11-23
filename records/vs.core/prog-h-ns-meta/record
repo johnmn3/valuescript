@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ns-meta
 source src/vs/core.vs
 span sha256:f72b6f3695286cf122d5de40a2783b1e6f8fa608f762deaf8dd2a9e144a178a1 85
-order 599
 module fn fn.wasm sha256:20f1e8429a7984699035789128308faa6b3eb9cf89ea4ba3d7743af2d4d4c9e3 444 kind=1
 leaf fn 0 "vs.core/rt-ns-name"
 leaf fn 1 "vs.core/prog-h-ns-state"

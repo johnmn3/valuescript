@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-fc-row-body
 source src/vs/analyzer.vs
 span sha256:27b67653b7507df36b346422470fae8b894882eaa48cc5e53b2c635c2648fb78 265
-order 560
 module fn fn.wasm sha256:79703310830e99044dcfd60dc1f15d5b7d54ff08c3397f9a5c254d8f8bce11c7 852 kind=1
 leaf fn 0 "vs.analyzer/rd-fc-rebind?"
 leaf fn 1 "vs.analyzer/rd-fc-loads"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-in
 source src/vs/macros.vs
 span sha256:e99bc5d68c9bf18298318d5b04b54da52edccc22d8365b8f064c020524de8aa8 54
-order 242
 module fn fn.wasm sha256:6dc4a9354a0b67372c321147cfd1cfe0205e7e4618188fa417582242a43eb82c 350 kind=1
 leaf fn 0 "vs.macros/in-core"
 layout none

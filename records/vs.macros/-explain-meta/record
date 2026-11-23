@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-explain-meta
 source src/vs/macros.vs
 span sha256:92040bb4073ff830e71e743dd4dad29517973a10ec3d1be079618869487c31f5 571
-order 171
 module fn fn.wasm sha256:875dbdb2567435829ee0c83dc1cafe729a22c8afa9f99182e1daabfd1dbedcce 4287 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"

@@ -84,10 +84,8 @@ vs-pos 1 relative
 11330 2 23 16 23 49 vs.macros/-list2
 11805 2 17 39 23 50 vs.macros/-acc-push
 11821 2 17 28 23 81 vs.macros/-acc-push
-11839 2 -90 86 -90 103 vs.macros/-leg-syms
+11839 2 17 14 23 82 vs.macros/-make-vector
 12285 2 16 12 23 83 vs.macros/-acc-into
-12374 2 -89 34 -89 104 vs.macros/-make-list
-12381 2 16 12 23 83 vs.macros/-acc-into
 12501 2 2 3 29 24
 12503 2 24 12 27 69
 12505 2 25 43 25 61

@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog--bit-xor--8
 source src/vs/core.vs
 span sha256:097523c7b23d55f2c9c008390e2295ca6d23e7faa7e548a49a3e8364071796d5 190
-order 635
 module fn fn.wasm sha256:e5af67db2f2aa55e0c1bbd4d2862611ed53b740670ff4ac3623a5fbb8458ed19 418 kind=1
 leaf fn 0 "vs.core/prog--bit-xor--2"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

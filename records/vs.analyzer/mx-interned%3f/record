@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/mx-interned?
 source src/vs/analyzer.vs
 span sha256:f8474e0efe5bbca817add388445b66c960b47b5dfca182f735efb8a4600f87c2 233
-order 1110
 module fn fn.wasm sha256:035c070889ff1637a7678d69288474d5d0acab8083a6612f65db13463c3ebbda 915 kind=1
 leaf fn 0 "vs.analyzer/mx-interned-names"
 leaf fn 1 "lookup-value"

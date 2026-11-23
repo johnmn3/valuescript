@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-align
 source src/vs/macros.vs
 span sha256:190a66ae190ccf2239a468b5174d470b1ade68cdd2b37fe4f9fd088e079557ae 132
-order 214
 module fn fn.wasm sha256:74dba01b3f611cc9ef4feca18de283c0918e75f045d74b78bd6fe7326001ab10 756 kind=1
 leaf fn 0 "values-equal"
 layout value

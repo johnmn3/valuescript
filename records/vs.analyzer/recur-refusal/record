@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/recur-refusal
 source src/vs/analyzer.vs
 span sha256:ff13a06f8ea7f8c4874f76ce9d357c00de4635e84be3b6eed375d0b8f1717eb4 1664
-order 205
 module fn fn.wasm sha256:e7df96f1cf25fa242e7cb3ba85d10891c5ca4425650ba775f3e1bc61782e09e8 1219 kind=1
 leaf fn 0 "recur outside of loop or fn"
 leaf fn 1 "vs.analyzer/vs-compile-error!"

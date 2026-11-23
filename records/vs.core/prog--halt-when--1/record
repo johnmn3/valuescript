@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--halt-when--1
 source src/vs/core.vs
 span sha256:2d7afc2333b4cb3a152318395e62a04f8f1b7d4114833675287fe9dab49a5cc0 67
-order 1215
 module fn fn.wasm sha256:c999a56d3b2a8627b89e3ac4cec597526cac81d8d9048c402a93e5f11fe9d0e8 381 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog--halt-when--2"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/def-var-meta-form
 source src/vs/analyzer.vs
 span sha256:8c4281910c0eb43d9a9dc88b6583c8212001bdbd4b115035732726253ab12a57 1333
-order 97
 module fn fn.wasm sha256:ee347dd45e8ec815b8458e5d96e0d13207a1db9b46d6011f908bd5fcef17bd00 2002 kind=1
 leaf fn 0 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 1 "vs.analyzer/reader-accum-new"

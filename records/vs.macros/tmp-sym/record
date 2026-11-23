@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/tmp-sym
 source src/vs/macros.vs
 span sha256:521f883f3025291b76785932d7dc223072f9274c8fc9469f5e7d531f128da747 49
-order 67
 module fn fn.wasm sha256:401795df8aa86700a4fa8bc2f6d8eda8627c372da8fca9882c6ffd38894d480b 388 kind=1
 leaf fn 0 "str"
 leaf fn 1 "vs.reader-host/sym"

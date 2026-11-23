@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/line-view-vec
 source src/vs/core.vs
 span sha256:071600f244c38f9756bc5849feef169cc8ed0b62cefdae1db08feed028575511 211
-order 1517
 module fn fn.wasm sha256:78923de5e8fdff99558ee97b62b9dd048667057d3694fb83040175c031353b96 641 kind=1
 leaf fn 0 "vs.core/line-view-count"
 leaf fn 1 "vs.core/rt-accnew"

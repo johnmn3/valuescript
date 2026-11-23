@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-extend-inline?
 source src/vs/macros.vs
 span sha256:4403c95424e87c4f471e8a80e111f15121542d6f08cbb30333c35752e076569f 178
-order 237
 module fn fn.wasm sha256:c1f97c16c61ba0cf8521f5ab4ea9cede918d506bc7ff224e3a5e731566d48bad 664 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

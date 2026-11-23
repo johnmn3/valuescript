@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/when-var-exists-core
 source src/vs/macros.vs
 span sha256:e383d211da49ddfd5c648a5ef9c69ea454f1506fc0c15eb763b9bce1e9fa86bc 236
-order 405
 module fn fn.wasm sha256:25aaf1b1f7d03103f2f6c9974018e4f01dd0fda3b72ff6ffce45705eb978e0da 2062 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 ""

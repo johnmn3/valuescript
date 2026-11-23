@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-loop
 source src/vs/analyzer.vs
 span sha256:b5deea683e9b8e6ebf800cab363ee6b54d987d01290b5558980a7c42794fc4e0 1367
-order 51
 module fn fn.wasm sha256:d44c463223f0a70a07f1c348b014f015bb7de54dbafac5e752a67d9c15234f25 2703 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/simple-bindings"

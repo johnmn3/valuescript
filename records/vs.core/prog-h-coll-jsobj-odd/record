@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog-h-coll-jsobj-odd
 source src/vs/core.vs
 span sha256:6e60b4323c336a801f24cae01fcabb49cb42313302974a265e4adb7982adf930 124
-order 1174
 module fn fn.wasm sha256:ac2512fc85be471f53d1cd3cd119044c273c233476b6da524b63ab87c768fb7a 450 kind=1
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "js-obj: odd number of args"
 leaf fn 2 "vs.core/prog-h-throwable"
 leaf fn 3 "throw-error"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-fold-slices-of
 source src/vs/core.vs
 span sha256:a297cff3a48e93ef240e5e6bd2b23192a1810a5844757a18be5a2777658766af 825
-order 187
 module fn fn.wasm sha256:7ee32d6b730953d492d38e0fff89b245db3f8552566870a769d4accc872c5382 2315 kind=1
 leaf fn 0 "vs.core/file-range?"
 leaf fn 1 "vs.core/rt-nil?"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/leg-builtin-key
 source src/vs/analyzer.vs
 span sha256:4878c3363ebce72047b67bf87d91f40ee6d9565941e4ae0c420dd0ee7e1fe3a3 79
-order 173
 module fn fn.wasm sha256:94653b687a25c67be9853f687c3eec763ad4e24093c218660d60208916b45adb 560 kind=1
 leaf fn 0 "object"
 leaf fn 1 "values-equal"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/kw-named?
 source src/vs/macros.vs
 span sha256:baf881f8c158a5a53a95d00f0961e3551421f55f9ea1d9e05768ac400bc86974 107
-order 135
 module fn fn.wasm sha256:f77bb6806a752d9537fac54cfab0ba97057bd6cf7103323802148aa7c206880a 979 kind=1
 leaf fn 0 "name"
 leaf fn 1 "vs.macros/-strict-eq"

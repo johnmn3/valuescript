@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-var-of
 source src/vs/analyzer.vs
 span sha256:c9cf921732dd70a7de13be9f91552ea4e6e7c2d2e9c78ae665f85ed4ec76d34c 929
-order 76
 module fn fn.wasm sha256:6891b29fb4054fe1a8b8287003a7a1984b4b38bbee8130dfd06e43cedfad26ce 2034 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/core-var?"

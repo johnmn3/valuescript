@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-when-first
 source src/vs/macros.vs
 span sha256:0d8252857cd7d1fbffc12bcf3efc36316ebd6e188c30f435bb22eca2c42636ec 74
-order 92
 module fn fn.wasm sha256:2aa931bc5e25a291ef40a401bfc567339fdc14f2f2e373f942adba069c6e0c4e 358 kind=1
 leaf fn 0 "vs.macros/when-first-core"
 layout none

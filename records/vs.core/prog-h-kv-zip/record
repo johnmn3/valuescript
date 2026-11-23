@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-kv-zip
 source src/vs/core.vs
 span sha256:163bfcfd8c3ddbfc8938d55f493a1dadd33a36268ac2ba01c7f19212c8a0c374 391
-order 458
 module fn fn.wasm sha256:14f937da0729769af7027aa50d23d8701e928e449b5cf7e7f7971c2a99406d55 1356 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/prog--even?"

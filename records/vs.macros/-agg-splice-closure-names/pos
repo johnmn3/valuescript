@@ -3,7 +3,7 @@ vs-pos 1 relative
 361 2 2 11 2 43
 370 2 2 3 13 28
 372 2 3 5 13 27
-377 2 4 14 4 21 vs.macros/-acc0
+377 2 -32 7 -13 19 vs.macros/-acc0
 384 2 3 5 13 27
 405 2 5 11 5 18
 438 2 5 7 13 26
@@ -17,15 +17,18 @@ vs-pos 1 relative
 985 2 9 31 9 70 vs.macros/-agg-defs-index
 1547 2 9 27 9 73
 1605 2 8 22 10 69 and
-1607 2 -2 45 -2 58
-1689 2 8 22 10 69 and
-1691 2 10 47 10 63 vs.macros/-make-vector
+1607 2 -24 33 -24 40
+1611 2 8 22 10 69 and
+1691 2 -37 45 -37 58 vs.macros/-agg-head
+1802 2 10 47 10 63 vs.macros/-make-vector
 2083 2 10 32 10 67 vs.macros/-agg-in-strs?
+2408 2 -26 22 -21 38
+2433 2 10 32 10 67 vs.macros/-agg-in-strs?
 2623 2 10 27 10 68
 2704 2 8 22 10 69 and
-2792 2 -6 30 -2 60 vs.macros/-acc-push
+2792 2 8 18 12 22
 2794 2 11 20 11 36 vs.macros/-acc-push
-2805 2 -6 30 -2 60 vs.macros/-acc-push
+2805 2 8 18 12 22
 2809 2 6 9 12 24
 2831 2 5 7 13 26
 2832 2 13 9 13 25 vs.macros/-make-vector

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-pack
 source src/vs/macros.vs
 span sha256:1c881aacdaa7685280793f797ff53d69f56eb947abcbf36ffe9cde887aec991d 470
-order 440
 module fn fn.wasm sha256:cbd48820dbd5f207c857dab3a086bc747be29527902dc9585704bafb63cfbfee 1691 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

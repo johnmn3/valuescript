@@ -1,9 +1,0 @@
-vs-record 1
-name java.lang.StrictMath/E
-source src/java/lang/StrictMath.vs
-span sha256:427d2c6581c66a64f79051e8406e4fb71978b33e2409a4cb953301597e628420 25
-module value value.wasm sha256:8103a9999e0e45a477e318ad34254438e4b20cb936c8f09b09e2145ecebb831c 512 kind=2
-leaf value 0 "java.lang.StrictMath/E"
-leaf value 1 "vs.core/rt-def-set!"
-layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

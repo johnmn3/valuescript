@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-walk
 source src/vs/macros.vs
 span sha256:9f2e701cef91d85372f7cdfd65e29c9ccb1bccfe1c19b353043bdbf1c595498b 3558
-order 560
 module fn fn.wasm sha256:cc8d34638e81db7447d95db84eec2b5c9bede82965fb9a113245703f6491b724 15612 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"

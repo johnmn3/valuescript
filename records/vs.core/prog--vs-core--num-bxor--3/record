@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/prog--vs-core--num-bxor--3
 source src/vs/core.vs
 span sha256:007d7dd9b85f794c129ca9ea1dbdb0c6a5e2f5bd541d8e7a5713ef9076970a0e 71
-order 565
 module fn fn.wasm sha256:1acb99a00264bf0636c334bc840b08f11349c2189807fd2c3a0b551b9466e002 935 kind=1
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

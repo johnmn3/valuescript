@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--iterator-seq--1
 source src/vs/core.vs
 span sha256:248a6bb518892b64a983566b87a0e6d611468d1919a440d21aa08bfc7b3d8ecc 315
-order 1548
 module fn fn.wasm sha256:5789cc940cd2961e2e18a6da8334079b6be86aa236e612bc07aaa09de73b5e3d 802 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"

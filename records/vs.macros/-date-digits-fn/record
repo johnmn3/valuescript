@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-date-digits-fn
 source src/vs/macros.vs
 span sha256:42fe2e5f914e0cfccf2db75a7f6bb97d84038b82ea35f9d188223bf02f79deac 498
-order 234
 module fn fn.wasm sha256:0399b17b7e0c4781d9f052944f38a04f30b46473c1fe14d93fa6743ff81b43f7 6696 kind=1
 leaf fn 0 "i__"
 leaf fn 1 "vs.reader-host/sym"

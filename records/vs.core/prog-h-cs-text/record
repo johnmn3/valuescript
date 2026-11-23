@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-cs-text
 source src/vs/core.vs
 span sha256:8ede2bd4467fd7b456070937cee7ec449e832f757fc95b23ff08a0f772d85575 1462
-order 1268
 module fn fn.wasm sha256:d519a3ec4807c1ea4361b4b7344b31a5b0e09f5e528497aa1cc179139658ce24 2634 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "values-equal"

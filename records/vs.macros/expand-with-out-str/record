@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-with-out-str
 source src/vs/macros.vs
 span sha256:4ef55567e2286f14e949a5a9df3a8bb253cc1e3a537c1708d511614c1c95ca55 60
-order 250
 module fn fn.wasm sha256:15e1ab3ca520a4e3e87cea2c6535b6c68d99294743c95dd8a44f82ae8e3123c0 358 kind=1
 leaf fn 0 "vs.macros/with-out-str-core"
 layout none

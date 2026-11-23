@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-form-conj
 source src/vs/macros.vs
 span sha256:088914e5f2689fe63a956ac533fef2457c29616a00fa296db95b6aabd44e6b1c 69
-order 36
 module fn fn.wasm sha256:5ec2fed8bc8020d0433b6b59f6379ab1079b8346b34ce4a9e1328986dfac7cd3 1138 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/formCount"

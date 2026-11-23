@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-get-in
 source src/vs/core.vs
 span sha256:4221787912134e9b76bf3c538c3fc2015502f748ae87c97c055640fe0f5f40f9 1100
-order 12
 module fn fn.wasm sha256:ec9b3dd8ac4dfb8daa56b1301b4c4c329038086bca8341b37028c390191b4ba9 368 kind=1
 module fn.1 fn.1.wasm sha256:c93b575150562703c2048b073df26f305bb07859596628f29b17239124e26b1e 1233 kind=1
 leaf fn 0 "vs.core/vs-get-in"

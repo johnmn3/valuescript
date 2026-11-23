@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-doc-find
 source src/vs/core.vs
 span sha256:62c161e10c7d3bce4d787b46ea7fed1136bbdc08eefedb5e913253268047eedb 326
-order 1573
 module fn fn.wasm sha256:2584ad1a316d6d7493284914d2d11cf4a0b7a3c6da8fa9e980720c967612693e 1379 kind=1
 leaf fn 0 "\x1e"
 leaf fn 1 "vs.core/rt-scat"

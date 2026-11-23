@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/builtin-expander
 source src/vs/macros.vs
 span sha256:5d33debbf0bde00ca8784988c73906029afa3918457704bff74feae85e2b7d24 6556
-order 592
 module fn fn.wasm sha256:4b8e212c65a660061515f088e8c2efad891d57b85403f916f3890995a3af3d65 31478 kind=1
 leaf fn 0 "->"
 leaf fn 1 "vs.macros/-strict-eq"

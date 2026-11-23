@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/compare-core
 source src/vs/macros.vs
 span sha256:7b592de6878ac06270f0fbc94cef90f737e5a2f4371709b235808943ec088150 373
-order 131
 module fn fn.wasm sha256:dad6dae893f95ddeed0e470f41a5e07ce86a49edfa6cb8a0b0dd328a1a59d680 2811 kind=1
 leaf fn 0 "vs.macros/-tail-of"
 leaf fn 1 "vs.form-runtime/formCount"

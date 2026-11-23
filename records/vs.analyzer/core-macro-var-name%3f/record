@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/core-macro-var-name?
 source src/vs/analyzer.vs
 span sha256:07ef1a8afdefd46fe5c4b32a98121dc2464d7b97c58f29cbb388615c77d055e7 572
-order 65
 module fn fn.wasm sha256:aa1a8b4cdeb1274258af759f31150ec2ef2814d618c31773246403919dbd7c0e 3537 kind=1
 leaf fn 0 "vs.analyzer/lookup-macro"
 leaf fn 1 "let"

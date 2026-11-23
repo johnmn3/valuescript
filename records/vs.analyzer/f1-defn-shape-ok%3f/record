@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-defn-shape-ok?
 source src/vs/analyzer.vs
 span sha256:86126181768cefe7c942ffbd8b0a8ac7e5ce0058f24a6dac7b9613ba80162d1c 872
-order 306
 module fn fn.wasm sha256:fc03481e8f168637f72d8b5ab3587fa95fdeca872cb5435cae4591a2c656d5ed 3024 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "defn"

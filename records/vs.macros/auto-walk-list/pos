@@ -44,11 +44,15 @@ vs-pos 1 relative
 3360 2 18 36 18 73
 3377 2 17 25 18 74 vs.macros/-acc-into
 3561 2 17 13 18 75 vs.macros/-make-list
+3803 2 -135 27 -135 44 vs.macros/-core-sym
+3833 2 17 13 18 75 vs.macros/-make-list
 3955 2 15 11 18 76
 3956 2 14 9 36 95
 3957 2 19 19 19 45 vs.macros/-val-eq
 4264 2 19 15 19 74 or
 4353 2 19 46 19 73 vs.macros/-val-eq
+4482 2 -134 29 -134 46 vs.macros/-sym
+4494 2 19 46 19 73 vs.macros/-val-eq
 4660 2 19 15 19 74 or
 4741 2 19 11 36 94
 4743 2 20 13 20 44

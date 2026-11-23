@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-map-async-wasm
 source src/vs/core.vs
 span sha256:59a67adfd687af24ca8f45ffcfc1d498c2372db572b91ab915d9081b0cb47f33 275
-order 30
 module fn fn.wasm sha256:95078866f5425ab1f75d191b8da8790344df9ad87f6fc6a8b120af9258914784 512 kind=1
 module clo-aaa478751a77fcae clo-aaa478751a77fcae.wasm sha256:db4d279f19ea8e8cfad765c13028ed0ce264f5bb7d2024a359feea36d451a890 810 kind=1 cid=clo-aaa478751a77fcae capc=2 argc=0
 leaf fn 0 "clo-aaa478751a77fcae"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-set--intersection--&
 source src/vs/core.vs
 span sha256:c40fea14c2fe4760ec2eabbb81d4b4bebb35ebd26487700141429cc0683135e5 515
-order 903
 module fn fn.wasm sha256:9cbc9fb4ac58ef0fe4f5ea0b478b8219b665eeb4ec30e976a5a9dcf8f2d5df6c 2085 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-map?"

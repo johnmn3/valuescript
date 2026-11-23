@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-future-execution-exception
 source src/vs/core.vs
 span sha256:5b0e20c9fca16fa2b636dbda390f9f398ba1e7f5a5c2e3b247ccb07cb9955141 152
-order 639
 module fn fn.wasm sha256:bb7493839eadc74105c363f76134afb87e2736f8355968a3e9fec58c6a87f008 483 kind=1
 leaf fn 0 "java.util.concurrent.ExecutionException"
 leaf fn 1 "vs.core/prog-h-exc-tostring"

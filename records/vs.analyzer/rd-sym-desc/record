@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-sym-desc
 source src/vs/analyzer.vs
 span sha256:93d3985339b2597bcc48860e67cd6467805afd16b01ef0e11ef53af0a783e5d6 139
-order 500
 module fn fn.wasm sha256:3861e7a2c62b0e627c60c054650f2a36f2ee7e3f03c928c56dccaa0b2c4296f3 615 kind=1
 leaf fn 0 " SYM ns="
 leaf fn 1 "pr-str"

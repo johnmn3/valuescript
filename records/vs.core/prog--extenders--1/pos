@@ -2,7 +2,7 @@
 vs-pos 1 relative
 341 2 2 59 2 81 vs.core/-atom-or-volatile?
 527 2 2 55 2 123
-529 2 -7 14 -7 21
+529 2 2 82 2 105
 538 2 2 55 2 123
 539 2 2 106 2 122
 548 2 2 55 2 123
@@ -10,6 +10,6 @@ vs-pos 1 relative
 554 2 2 140 2 148
 561 2 2 45 2 149
 568 2 2 29 2 150 vs.core/prog-h-map-or0
-672 2 -6 9 -3 27 vs.core/prog--keys--1
-687 2 -6 17 -6 33
+672 2 0 100 0 116 vs.core/prog--keys--1
+687 2 0 23 0 140 vs.core/prog-h-map-or0
 694 0 0 0 0 0

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/are-core
 source src/vs/macros.vs
 span sha256:12bbaae632cb6ce07854916c5ff0990267405daa3c7bac9f130a0a470a372fbe 509
-order 402
 module fn fn.wasm sha256:a350aa3c6a1049e38aeeaabd4c6f7adce259e7e630986746004d2040531ef902 2158 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/formCount"

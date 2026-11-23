@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ns-place
 source src/vs/core.vs
 span sha256:281084687cf5e385d8b09519c7dc9f52bef2d12be249dba5e14f15d80f7ce329 68
-order 1716
 module fn fn.wasm sha256:d4a4f229e5e6f333dc945b27c1ea5e08fcf068b96e942f006086449bed746d87 684 kind=1
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "nss"
@@ -18,4 +17,4 @@ leaf fn 10 "vs.core/rt-var-put-absent!"
 inline vs.core/prog-h-ns-db0
 inline vs.core/prog-h-place
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

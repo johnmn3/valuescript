@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-value-fields
 source src/vs/macros.vs
 span sha256:1e054c747277a8c8b0f343f61fc3fffff487f1118e5299e3f65486b79d6e2809 466
-order 437
 module fn fn.wasm sha256:b6b8a5e0b54dcc176f741671cb378ff33aed8a9accfabf17bf2b56af10f01467 2685 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/isList"

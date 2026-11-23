@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-struct-map
 source src/vs/core.vs
 span sha256:33724252605c0ececeedfaec6ded1a1937e9a3e2c6e6fc4f067a1d55271dde69 385
-order 1412
 module fn fn.wasm sha256:0d41575940b75b7eecd61828f9fadef690542a7f73b870f55240659147471957 1536 kind=1
 leaf fn 0 "vs.core/prog-h-struct-entry"
 leaf fn 1 "vs.core/rt-nil?"

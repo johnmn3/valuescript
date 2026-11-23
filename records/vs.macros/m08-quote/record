@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/m08-quote
 source src/vs/macros.vs
 span sha256:496644c253240555deb350b8e17b9edf235214dc2153b452ad950ee99428c761 48
-order 375
 module fn fn.wasm sha256:a925fbd4b2c836a160d9de0bc1a4de8f0519786588dc097ccc729fb49543e631 1006 kind=1
 leaf fn 0 "quote"
 leaf fn 1 "vs.reader-host/sym"

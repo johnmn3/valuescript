@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-bare-ok?
 source src/vs/analyzer.vs
 span sha256:6867d9ef775f2f202b48e1a4279fad4254db911fa89d083c46b0829714901bea 90
-order 308
 module fn fn.wasm sha256:10e2cda563d3fb78be2b6bd69eb986d20883fa7261680eef96e3d8d568a5465d 408 kind=1
 leaf fn 0 "vs.reader-host/sym"
 leaf fn 1 "vs.analyzer/f1-core-head?"

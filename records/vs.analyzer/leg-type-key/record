@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/leg-type-key
 source src/vs/analyzer.vs
 span sha256:9b4150560b5f8ef0bde671eac51a496d5c570071922445165d8c43fc28807c37 989
-order 174
 module fn fn.wasm sha256:c81c90df7a38eeeb07067b759db3059af17eb28bc3e0184765b16e0779c43d10 2179 kind=1
 leaf fn 0 "vs.analyzer/cljs-class-key"
 leaf fn 1 "js"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-js-url-leg
 source src/vs/macros.vs
 span sha256:8575b1e580cf73582c7ba3971df9b8f91fd6e657ba5c805dbefa5254513a32f8 1079
-order 231
 module fn fn.wasm sha256:5b5177562577d34a80a30778401b078dbefd6bfe9d702618004355c5d1525923 10670 kind=1
 leaf fn 0 "s__"
 leaf fn 1 "vs.reader-host/sym"

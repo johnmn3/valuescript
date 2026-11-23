@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-core-name?
 source src/vs/core.vs
 span sha256:5192780caa6c45bbee1dab1c094152047bf429ec2b1f036a7c96cc147627a0bf 131
-order 927
 module fn fn.wasm sha256:17ff7ce2701c0e6143a43f1c00b31031fe783976df6edec881b87ed8742e62a9 1716 kind=1
 leaf fn 0 "vs.core/rt-core-var?"
 leaf fn 1 "."

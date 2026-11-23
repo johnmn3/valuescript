@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/ed-map
 source src/vs/analyzer.vs
 span sha256:39a8ab8ed84273042aee28c3cc5cf80a3431023fba13c8213b9c506c00e3ae85 2530
-order 218
 module fn fn.wasm sha256:d60c48057f828053cfa1ebadecb88018d63c55b3c9b1f6a06486a53e349b9cb3 3124 kind=1
 leaf fn 0 "map__"
 leaf fn 1 "str"

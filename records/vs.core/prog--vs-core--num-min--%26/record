@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--vs-core--num-min--&
 source src/vs/core.vs
 span sha256:da61a6fead6bc2dd103d215caf7648a232bbc44696dbd3b96f4f2da0ec47559f 51
-order 238
 module fn fn.wasm sha256:62c27a5e03cb2eba2d788eded3c09337e83ef873c8a78fff8354b48cf3961e6c 669 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/num-op1"

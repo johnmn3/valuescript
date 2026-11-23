@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/coll-print-str-symbol
 source src/vs/core.vs
 span sha256:c1b746b21009fa67c1e17d0cd52e0ca9297428d8b8ed578ca29b321f5d8ac3ac 331
-order 8
 module fn fn.wasm sha256:8580e48c8c9d6343fc7fbac7a2df118cc07738e3d614649bb07c152b426eeeae 1034 kind=1
 leaf fn 0 "length"
 leaf fn 1 "charCodeAt"

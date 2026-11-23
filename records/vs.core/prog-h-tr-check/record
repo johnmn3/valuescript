@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-tr-check
 source src/vs/core.vs
 span sha256:8d05a99967bf0cd6126b2ed89a254d0e7ca3fd7913851b3cdc52cb3c22f8b970 380
-order 1219
 module fn fn.wasm sha256:dc65917b212b095929f11aba3bd35fc846dd1f6772715ab476e07ff85cd41c6c 984 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

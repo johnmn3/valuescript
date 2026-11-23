@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--transduce--4
 source src/vs/core.vs
 span sha256:fe96315bd44b4596febb10f7d5e41132b2a79e0f3650a8c33ef3c7c934fd752c 546
-order 858
 module fn fn.wasm sha256:186672f28c5d8bfe4571bb80e4f8651fb78837577e5ecf404f484d6dbc9ac063 536 kind=1
 module clo-eb5744fcffca27e5 clo-eb5744fcffca27e5.wasm sha256:02064d0d6424994d95e39e36057b0284c27e4b68a813f71220723d16d9eafba4 407 kind=1 cid=clo-eb5744fcffca27e5 capc=3 argc=0
 module clo-748f3e95335c1527 clo-748f3e95335c1527.wasm sha256:ee0c7b2480baefdfd595f01fe0375199f265654473aa803bd1db3c5f6eb31cf4 354 kind=1 cid=clo-748f3e95335c1527 capc=1 argc=0

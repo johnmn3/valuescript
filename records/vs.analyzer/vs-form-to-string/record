@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-form-to-string
 source src/vs/analyzer.vs
 span sha256:f266a5ba8966b3b4097415308e7f399738bf3a803e9eff5c7e9cdb9255e775a0 656
-order 711
 module fn fn.wasm sha256:2b51c6ffc20378ca904c73687df5639b6a6df3b44460994b92c5d2f94da437ee 1908 kind=1
 leaf fn 0 "nil"
 leaf fn 1 "/"

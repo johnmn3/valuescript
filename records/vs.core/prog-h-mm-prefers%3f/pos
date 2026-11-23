@@ -12,14 +12,14 @@ vs-pos 1 relative
 504 2 4 33 4 69
 516 2 4 21 4 91 vs.core/prog--some
 518 2 4 70 4 90 vs.core/prog--parents--1
-962 2 4 21 4 91 vs.core/prog--some
-1800 2 4 9 4 92
-1887 2 4 5 6 91
-1894 2 6 31 6 67
-1906 2 6 19 6 89 vs.core/prog--some
-1908 2 6 68 6 88 vs.core/prog--parents--1
-2352 2 6 19 6 89 vs.core/prog--some
-3190 2 6 7 6 90
-3197 2 4 5 6 91
-3198 2 2 3 6 92
-3199 0 0 0 0 0
+966 2 4 21 4 91 vs.core/prog--some
+1804 2 4 9 4 92
+1891 2 4 5 6 91
+1898 2 6 31 6 67
+1910 2 6 19 6 89 vs.core/prog--some
+1912 2 6 68 6 88 vs.core/prog--parents--1
+2360 2 6 19 6 89 vs.core/prog--some
+3198 2 6 7 6 90
+3205 2 4 5 6 91
+3206 2 2 3 6 92
+3207 0 0 0 0 0

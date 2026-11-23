@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/when-let-core
 source src/vs/macros.vs
 span sha256:ae2c96c6a9ececec1c4f2e70f5a3b272b855171d6ae75eba6ac60b717480160d 425
-order 86
 module fn fn.wasm sha256:25a8b87517bf78b0d6d2c1f0e926fef4c2e3121a6aec6cc9752ab0d3dcc75b20 3883 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/formCount"

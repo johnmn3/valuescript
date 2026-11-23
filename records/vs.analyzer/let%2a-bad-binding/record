@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/let*-bad-binding
 source src/vs/analyzer.vs
 span sha256:cdd6387ab791fc329e879b9c2f4ee37e8c4e77cb6b95bd79c87d6c4b96d2d66b 173
-order 49
 module fn fn.wasm sha256:a2e6c93e6dd261825b3ae3d71af011e53662ad99296c655e710ee9d10e260423 847 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

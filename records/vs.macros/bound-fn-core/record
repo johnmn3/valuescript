@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/bound-fn-core
 source src/vs/macros.vs
 span sha256:35cf329f637a35be83893ac60b80d211866e03604e2d15ac0d76396f6861c093 111
-order 155
 module fn fn.wasm sha256:832cf5356a1e073dfa8bfd9ed3bf56f0b7f165f28b4598967148989ee45ba47c 1598 kind=1
 leaf fn 0 "bound-fn*"
 leaf fn 1 "vs.reader-host/sym"

@@ -1,10 +1,10 @@
 == fn
 vs-pos 1 relative
-341 2 -20 100 -20 107 vs.macros/-js-get
+341 2 2 26 2 43 vs.macros/-js-get
 683 2 2 17 2 44 vs.macros/-js-fn?
 694 2 2 7 2 45 vs.macros/-truthy?
 1236 2 0 24 0 34
-1238 2 3 5 3 15
+1238 2 -6 75 -6 141
 1249 2 0 24 0 34
 1250 2 4 5 4 15
 1444 2 0 24 0 34

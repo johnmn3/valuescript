@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog-h-inst-pad
 source src/vs/core.vs
 span sha256:0ff1e9f3c817370c360983b65a54448d8cce7f614449724b740efbc222ad2403 104
-order 1887
 module fn fn.wasm sha256:ae529b10128d19d10e140d60b73458acd6c79767bae5900f97050876f95e98f2 546 kind=1
 leaf fn 0 "vs.core/rt-str1"
 leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 "0"
 leaf fn 3 "vs.core/rt-scat"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

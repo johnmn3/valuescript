@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-coll-associn
 source src/vs/core.vs
 span sha256:e5655f9e08902eeda247d3ed6e8523997df9222ee9280fa8f59f01bbf69971af 407
-order 558
 module fn fn.wasm sha256:b05d128e30cf0b5c43f43dd1b890f8122d63782de99e50cbb7bc3bd670ea3c09 1081 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/flat-promote"

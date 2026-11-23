@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-normalize-float-box
 source src/vs/jit_wasm.vs
 span sha256:aeccb0ec757a8787c316b47d20c6d47dc550d8aeb179199494c5012c7744c7ab 1311
-order 374
 module fn fn.wasm sha256:e9908d20e2e243f2692f65bc7ab5d171d8399d4d483f800003f3b459a1cb4672 1388 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit.wasm-builder/local-tee"
@@ -22,4 +21,4 @@ leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 16 "\x02:ok"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

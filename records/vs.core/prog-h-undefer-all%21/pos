@@ -1,11 +1,13 @@
 == fn
 vs-pos 1 relative
+370 2 -7 9 -7 27 vs.core/deferred-text?
 374 2 2 20 2 133
 382 2 2 3 3 42
 386 2 3 24 3 41
 393 2 2 3 3 42
-400 0 0 0 0 0
-== clo-926b2b642848dc92
+400 2 -7 9 -7 27 vs.core/deferred-text?
+409 0 0 0 0 0
+== clo-8303a2a9bd31b37f
 vs-pos 1 relative
-399 2 -2 31 -2 48
-412 0 0 0 0 0
+335 2 -3 13 -3 26 vs.core/flat-map?
+339 0 0 0 0 0

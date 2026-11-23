@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/auto-walk-skip-head?
 source src/vs/analyzer.vs
 span sha256:4e2c543f2ff72c3a4b954c3c8f283457bc45100fb96a37dd177b7a6488254a93 243
-order 234
 module fn fn.wasm sha256:2e94bf503c3bcd8217ff3248f950e11f161540f89261d5f87773ddbb9017c187 1577 kind=1
 leaf fn 0 "ns"
 leaf fn 1 "values-equal"

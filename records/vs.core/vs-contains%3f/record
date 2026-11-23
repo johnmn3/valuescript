@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-contains?
 source src/vs/core.vs
 span sha256:42801653ae773e49f1f6692311e0eea7a47ad6d58c004484bfac6ce511117e8d 788
-order 4
 module fn fn.wasm sha256:d04f75997f819dda292bb52960c22007d53592d90292a7555c088a0432378716 1978 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/prog-h-tuple?"

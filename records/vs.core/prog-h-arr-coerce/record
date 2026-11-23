@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-arr-coerce
 source src/vs/core.vs
 span sha256:7f3b084d8f7b892562f2e7e2c49fee533a71b52b6ceec1f04de9628df5866b50 903
-order 1720
 module fn fn.wasm sha256:70bb3502af72e1eea84c96dd5b69449e866bde46bfb3a272f8fc38cc0f5311f9 3575 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-num?"

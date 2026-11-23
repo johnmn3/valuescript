@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-state-aset-fn
 source src/vs/core.vs
 span sha256:97c5f22e4227aeef7327b33d099a3d78586d43d6791c14fdb19581f7aec25439 170
-order 497
 module fn fn.wasm sha256:72fc2bb0859d20ce15c890589d74441ef41064776505ed8f2399a2bb9b850860 589 kind=1
 module clo-f23dd0d1fdfd4afe clo-f23dd0d1fdfd4afe.wasm sha256:887ac29782f09707f13a761710d677a603ff84f1e9d71442bf9c78caa147a562 363 kind=1 cid=clo-f23dd0d1fdfd4afe capc=0 argc=2
 leaf fn 0 " vs-try-aset"

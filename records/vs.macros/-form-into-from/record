@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-form-into-from
 source src/vs/macros.vs
 span sha256:e20081e41c293f39a94b2f4eb360786cdd400db3f2e60f772bc418414dcb3fa4 78
-order 40
 module fn fn.wasm sha256:2370803985c96835cea5dad4c59ca790899f50687c8b345cc4b025f97de5eb47 1332 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/formCount"

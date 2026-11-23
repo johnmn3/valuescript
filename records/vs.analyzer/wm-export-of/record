@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/wm-export-of
 source src/vs/analyzer.vs
 span sha256:d9666c8b688136585790132550c40db7324be651156673cd1f27195fac1d7374 242
-order 764
 module fn fn.wasm sha256:5738a90daed3447b2653ccf27c47b77850bc52bd529d391f709df0239432b2a3 862 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

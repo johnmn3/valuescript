@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-macro-state
 source src/vs/macros.vs
 span sha256:4819ea1fd96794d90f38c3ecf837945925397f3cd8cec657447de4fbde2d759e 130
-order 58
 module fn fn.wasm sha256:5b752a6e93f3d3781191d50a4d972c53343be31e141b7562f399320787e828c3 364 kind=1
 leaf fn 0 "vs.core/runtime-atom"
 leaf fn 1 "deref"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--update--3
 source src/vs/core.vs
 span sha256:c0f22dab297a22ea7ee3a999543a45afbd5c264f3df32239577bb926107ea50b 148
-order 550
 module fn fn.wasm sha256:9f9d592ebe23b1808128562d5bc619439442ffb4ee444d9157cab839c8273ecb 1449 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/line-view-vec"

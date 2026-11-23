@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/stmt-swap-form
 source src/vs/analyzer.vs
 span sha256:7beb2bd3d102e48e2c6c031ecde2524254c1074ac77212c9e2c8147fda1406ff 756
-order 34
 module fn fn.wasm sha256:f4f6716fdfee02aa62447d6820305f487ca75f463493f82fdc673ecd68515e84 1162 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

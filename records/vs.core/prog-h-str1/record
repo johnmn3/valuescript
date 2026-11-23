@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-str1
 source src/vs/core.vs
 span sha256:f1f8810062a8db08450ea3f41edf09227556cfc034d1b72be634b78f0ec1cc27 1220
-order 981
 module fn fn.wasm sha256:772e0804e75ec5f996ad2049550515a8c6af394a56563f3ace950218dde6fc79 1994 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/prog-h-uuid?"

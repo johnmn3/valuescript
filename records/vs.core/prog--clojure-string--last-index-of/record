@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-string--last-index-of
 source src/vs/core.vs
 span sha256:9cbe97cfe12eb3963e96c7df2532cd8653685e542833144a746a2fda65037eca 206
-order 985
 module fn fn.wasm sha256:e95d623243752fc042f926e0346ca51eab2b385e7fb7f54b016573dffa468dcb 736 kind=1
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-str-find-last"

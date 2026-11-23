@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-fn-core
 source src/vs/analyzer.vs
 span sha256:eac1ef7884fa57d3f4dad9d2fd6ab3362ecfc831ae02237ca4b660d6c5819197 1406
-order 135
 module fn fn.wasm sha256:23bbfde01265a888a37f97d423121ab1b0275f7e0d264d1d04d87281e85d403a 2749 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

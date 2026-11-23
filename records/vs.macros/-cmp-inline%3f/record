@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-cmp-inline?
 source src/vs/macros.vs
 span sha256:c830c8d71679b5aed7da20f30b148bb96be07553733a06d5303e35b740c67c3c 190
-order 127
 module fn fn.wasm sha256:295b55a452fc5c55577a35d45b05991939f308256b2dc40387998225f47c7dd6 1123 kind=1
 leaf fn 0 "vs.form-runtime/isNumberForm"
 leaf fn 1 "vs.macros/-strict-eq"

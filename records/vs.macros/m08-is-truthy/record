@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/m08-is-truthy
 source src/vs/macros.vs
 span sha256:3609cbb07849d6ab4769c45220be6e3fc36f6a66269ce79dba8a1de48f8b219b 217
-order 385
 module fn fn.wasm sha256:2dfcbb4ffbdf01b52a0cb6bc767e7c585d48469bb60b728e8cc04aedda0bb1ea 3698 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 ""

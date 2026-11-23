@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.backend/uni-module
 source src/vs/wasm/backend.vs
 span sha256:54bd9ca5e3a953f80f2fe8dd1e0b424a1f743ffa3e46d5124f45444cded78901 11385
-order 25
 module fn fn.wasm sha256:6d6eb7ff47c4dd63cc276acd95252790ace8eb30eb913fc19f5aa4ab708982e3 26786 kind=1
 module clo-5cf84819d738397b clo-5cf84819d738397b.wasm sha256:ba7df104cfded51c945157d9b4f0ef099a06568b2c4421b07e05bcf7e5eb4a55 406 kind=1 cid=clo-5cf84819d738397b capc=0 argc=1
 leaf fn 0 "vs.jit.runtime-abi/wuni-entry-typeidx"
@@ -209,4 +208,4 @@ leaf clo-5cf84819d738397b 1 "vs.reader-host/sym"
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/imp+
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

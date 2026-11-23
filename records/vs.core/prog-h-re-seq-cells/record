@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-re-seq-cells
 source src/vs/core.vs
 span sha256:b439fa9d4fdba1e7ef4e23cb1eae308e555213556ad60c68aca23b473dc73400 575
-order 2033
 module fn fn.wasm sha256:ee8db87a3d7162d2e4aaed2c9ef959285b21a4d9033e074b90471b0edb15bc23 1413 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/rt-accnew"
@@ -13,4 +12,4 @@ leaf fn 5 "vs.core/rt-nil"
 leaf fn 6 "vs.core/frame-create"
 inline vs.core/lazy-cell-cons
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

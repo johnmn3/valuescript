@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--min-key--&
 source src/vs/core.vs
 span sha256:a8ad52c361b03ce12e5ea8841c7ed8b14960ecb46876a79d79ef9316d0cb9d71 49
-order 469
 module fn fn.wasm sha256:aebe6826dc54af80b2068db091bb34650a8eb2743c7877c33c5057f023ab31fb 358 kind=1
 leaf fn 0 "vs.core/prog-h-sr-fold3"
 layout none

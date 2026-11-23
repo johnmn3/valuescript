@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/lu-binds-any?
 source src/vs/analyzer.vs
 span sha256:8798cfcd8c71843f353e3b912a2c578f833aa75c9853464cecbcd8946effe6ac 156
-order 1235
 module fn fn.wasm sha256:925ebc1b8ba508cb4fa6d73bae91dce538d2148172cbfc1b0cc0d2cc019b3d05 1033 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

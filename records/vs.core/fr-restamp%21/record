@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/fr-restamp!
 source src/vs/core.vs
 span sha256:bcedc1e86945a1fe66fe13319f85633971ca0232303f6df3c98c18fd5c5fbe5a 206
-order 1035
 module fn fn.wasm sha256:635d5975fdae9440a5e899185badbfcff08860d628234a39483bd3a93625161e 587 kind=1
 leaf fn 0 "vs.core/file-stamp-of-fd"
 leaf fn 1 "vs.core/rt-struct-get"

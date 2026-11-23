@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--read-line--0
 source src/vs/core.vs
 span sha256:4f9d0d24e757295b163455f09e53d270c874d7e96e208e29980bd9aadc7451c0 59
-order 775
 module fn fn.wasm sha256:28df3074afe56d701b22e283cd65f03031cced7aa41b0e3bc2aec029be62cfca 424 kind=1
 leaf fn 0 "*in*"
 leaf fn 1 "vs.core/rt-stream-std"

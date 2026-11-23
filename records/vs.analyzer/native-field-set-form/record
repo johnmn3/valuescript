@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/native-field-set-form
 source src/vs/analyzer.vs
 span sha256:472ebb9fe3d29c18ff23caebfcd72e03e83f41afc528ae8fc1286cdd2ca8f612 823
-order 64
 module fn fn.wasm sha256:d54edadcf0a697d8b543816e042b54f4cae8ee95c0def0a7e14dd60bc9703227 1063 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "substring-from"

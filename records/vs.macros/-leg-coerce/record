@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-coerce
 source src/vs/macros.vs
 span sha256:3b2660fe28afff5a40b24e64bf18fd51d14366b5696eb22e013f914e269bd7a0 386
-order 209
 module fn fn.wasm sha256:ebe5bc9f20405db90696da9aae7445068a77391992084220d1cb1cd06592e51a 3207 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

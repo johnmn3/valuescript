@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-partitionv
 source src/vs/core.vs
 span sha256:a118f0a2d647e1d72d51dcfcd580ab5eb044f4da02269c9ea64767d6aa538f7f 525
-order 1087
 module fn fn.wasm sha256:c105215a69de330a84c18d1844988acf38be1fcdd791ea9dd4f344169bd52f02 419 kind=1
 module clo-80e21c46540669e9 clo-80e21c46540669e9.wasm sha256:21014d429564ff6bec278cc9e8f6c08d8fbd55eaf1ce0fd26c02cbaab78f296c 2110 kind=1 cid=clo-80e21c46540669e9 capc=4 argc=0
 leaf fn 0 "clo-80e21c46540669e9"

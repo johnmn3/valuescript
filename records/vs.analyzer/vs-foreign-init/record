@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-foreign-init
 source src/vs/analyzer.vs
 span sha256:a81f44b9da7b62f9e539f4201ab9bfc6c1caa3df79b1486654a26f3a6d4503de 939
-order 774
 module fn fn.wasm sha256:49df0d2d5fc87e9041877ac1c95e3da4473f0cf7b4f7d2486f1486fe0a5dced7 1931 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

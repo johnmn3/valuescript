@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--random-sample--2
 source src/vs/core.vs
 span sha256:0670a79e84b32d4843c9257419b9d2c72872e2f9218d2da49623d28c35792134 97
-order 837
 module fn fn.wasm sha256:8802ec0950d250a78c7ef011a809eb654e14aeb5cd16dcbdbc0657e14cdf2090 418 kind=1
 module clo-090742ece40a819f clo-090742ece40a819f.wasm sha256:ac1fb209531d481b862804e45e589fdebc0348e2d4450080e0b245b445b65c17 601 kind=1 cid=clo-090742ece40a819f capc=1 argc=1
 leaf fn 0 "clo-090742ece40a819f"

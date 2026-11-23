@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-par-stat!
 source src/vs/core.vs
 span sha256:85f1a70c003140e4414af219e5a85afdc10cadf8039391a07c77b2e1db9f313c 128
-order 641
 module fn fn.wasm sha256:87dc5bd548352920caa467c0e6c25476df010f5d71d9265a5db04976d4dc943e 730 kind=1
 module clo-20f0692088c3e679 clo-20f0692088c3e679.wasm sha256:61037bb0a77cde89ec2a623878cbf60cc96c14543a065137144dcf69376ed5b3 1494 kind=1 cid=clo-20f0692088c3e679 capc=1 argc=1
 leaf fn 0 " vs-par-stats"

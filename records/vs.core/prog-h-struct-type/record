@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-struct-type
 source src/vs/core.vs
 span sha256:43a67a7fe1d92ae77a7e69dbda5efe6de73cfe40ee7324e0451db1f320be6b22 106
-order 1410
 module fn fn.wasm sha256:07da5b1b407eccefc26b3fde91fea722b429b3e91fae35dc2e459801edff1def 531 kind=1
 leaf fn 0 "vs.core/prog-h-struct-entry"
 leaf fn 1 "vs.core/rt-nil?"

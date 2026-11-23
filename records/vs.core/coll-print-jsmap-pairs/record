@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/coll-print-jsmap-pairs
 source src/vs/core.vs
 span sha256:94b4beb40a45eb879d3697cb706feadcfd2be309a12387fa2c85b192c30a1468 375
-order 159
 module fn fn.wasm sha256:3029254902a0bcd0e0bd383d126c57049f2d69748f38f688463270f0064332c1 1236 kind=1
 leaf fn 0 ""
 leaf fn 1 "alength"

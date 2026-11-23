@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-split-merge-head?
 source src/vs/macros.vs
 span sha256:7812e82e741f16c82c4bfc42b8ef9ffa924d558ec14212c6ec275b3795366e50 119
-order 271
 module fn fn.wasm sha256:af8b22a474868ccb9337fae908260ff3c80ca42d42d62cc9fabcb5a452f35102 1467 kind=1
 leaf fn 0 "distinct"
 leaf fn 1 "vs.macros/-strict-eq"

@@ -1,9 +1,8 @@
 == fn
 vs-pos 1 relative
-357 2 -199 32 -193 60 cond
-371 2 2 15 2 31 vs.jit-wasm/param-count
-442 2 -309 23 -309 114 or
-449 2 2 15 2 31 vs.jit-wasm/param-count
+357 2 2 15 2 31 vs.jit-wasm/param-count
+373 2 -309 54 -309 83
+510 2 2 15 2 31 vs.jit-wasm/param-count
 527 2 2 3 8 74
 529 2 3 15 3 61
 533 2 3 38 3 60
@@ -14,32 +13,18 @@ vs-pos 1 relative
 566 2 5 15 6 98
 571 2 5 28 5 30
 573 2 5 15 6 98
-594 2 -309 12 -309 22
+590 2 -127 67 -127 74
+592 2 5 15 6 98
+594 2 6 21 6 40
 596 2 6 26 6 39 vs.jit-wasm/-vcount
-804 2 -203 9 -200 30
-809 2 6 26 6 39 vs.jit-wasm/-vcount
-1051 2 -340 43 -340 68
-1056 2 6 26 6 39 vs.jit-wasm/-vcount
-1102 2 -309 12 -309 22
+1021 2 -340 46 -340 65
+1023 2 6 26 6 39 vs.jit-wasm/-vcount
+1102 2 6 21 6 40
 1133 2 6 17 6 97
 1135 2 6 48 6 55
-1147 2 -283 18 -283 35 vs.jit-wasm/call-arg
-1152 2 -334 15 -334 33
-1175 2 -305 23 -305 126 or
-1187 2 -334 15 -334 33
-1207 2 -146 26 -146 39 vs.jit-wasm/-vcount
-1214 2 -240 11 -240 41 vs.jit-wasm/wasm-buffer-put-byte
-1216 2 -146 26 -146 39 vs.jit-wasm/-vcount
-1230 2 -275 17 -275 53
-1281 2 -146 26 -146 39 vs.jit-wasm/-vcount
-1284 2 6 78 6 91 vs.jit-wasm/-vnth
-1367 2 -305 23 -305 126 or
-1372 2 -274 17 -274 49
-1379 2 6 78 6 91 vs.jit-wasm/-vnth
-1391 2 -330 15 -330 33
-1445 2 -588 7 -588 35
-1450 2 -330 15 -330 33
-1463 2 6 78 6 91 vs.jit-wasm/-vnth
+1147 2 6 78 6 91 vs.jit-wasm/-vnth
+1212 2 -334 15 -334 33
+1225 2 6 78 6 91 vs.jit-wasm/-vnth
 2095 2 6 66 6 92 vs.jit-wasm/w6-valtype
 2512 2 6 56 6 93 vs.jit-wasm/-vconj
 3453 2 6 17 6 97
@@ -49,21 +34,20 @@ vs-pos 1 relative
 3499 2 2 3 8 74
 3501 2 8 5 8 73
 3529 2 8 28 8 37
+3554 2 -340 43 -340 68
+3560 2 8 28 8 37
 3562 2 8 24 8 72
 3564 2 8 45 8 52
-3576 2 8 53 8 68 vs.jit-wasm/-vconj
-3720 2 -339 46 -339 65
-3733 2 8 53 8 68 vs.jit-wasm/-vconj
-3759 2 -215 7 -215 64 and
-3784 2 8 53 8 68 vs.jit-wasm/-vconj
-3820 2 -215 36 -215 63 vs.jit-wasm/w5-corename-callee?
-3824 2 -127 67 -127 74
-3834 2 -215 36 -215 63 vs.jit-wasm/w5-corename-callee?
-3840 2 -278 17 -278 80
-3852 2 -215 36 -215 63 vs.jit-wasm/w5-corename-callee?
-3874 2 -279 52 -279 74
-3880 2 -215 36 -215 63 vs.jit-wasm/w5-corename-callee?
-3913 2 8 53 8 68 vs.jit-wasm/-vconj
+3576 2 -339 46 -339 65
+3713 2 8 53 8 68 vs.jit-wasm/-vconj
+3771 2 -333 45 -333 70
+3783 2 8 53 8 68 vs.jit-wasm/-vconj
+3796 2 -250 11 -250 41 vs.jit-wasm/wasm-buffer-put-byte
+3801 2 8 53 8 68 vs.jit-wasm/-vconj
+4075 2 -280 11 -280 48
+4085 2 8 53 8 68 vs.jit-wasm/-vconj
+4344 2 -251 56 -251 76 vs.jit-wasm/w5-sc-fi-store
+4356 2 8 53 8 68 vs.jit-wasm/-vconj
 4521 2 8 24 8 72
 4555 2 8 5 8 73
 4556 0 0 0 0 0

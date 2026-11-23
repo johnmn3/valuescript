@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/async-iter-next
 source src/vs/core.vs
 span sha256:294dc5d7b483fa0d6c969e2d4f147822592e27d3e0faf04179668cedd9954e44 403
-order 43
 module fn fn.wasm sha256:197d3c643cac10983072aef8381e0bc67fe9c0c9cb82c693f2d58efdbab26e6d 577 kind=1
 module clo-078a2bcaa0bb9eef clo-078a2bcaa0bb9eef.wasm sha256:300a813a871e397ae60b092331c7040c8e6b760166912b9952a5fcdb82ec6ecc 685 kind=1 cid=clo-078a2bcaa0bb9eef capc=1 argc=1
 leaf fn 0 "\x02:it"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-waitable-set?
 source src/vs/core.vs
 span sha256:495f5ec2b91cc6e7a483d866bba6046ed0adf0a2bfedbe479a1b71bd45b3e23e 115
-order 1342
 module fn fn.wasm sha256:294d1d132f1aaadf5d2b17b3810d4250dbd207212f68f6f0945cc7c1bd8ed1c9 569 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"

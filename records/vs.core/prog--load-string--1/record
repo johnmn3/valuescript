@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--load-string--1
 source src/vs/core.vs
 span sha256:3cf6717ab2ee6e70902096c1e988b09a229eeed83126feb2d39114f23daf409f 85
-order 940
 module fn fn.wasm sha256:cf33446449b4f48e4e24f6585bf6ae0868b7e4b07e5a5d1448c70e33d54e9c21 887 kind=1
 leaf fn 0 " vs-repl"
 leaf fn 1 "vs.core/rt-var-find"

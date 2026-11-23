@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-re-tag
 source src/vs/macros.vs
 span sha256:19396c0a6fd219c077b184ad39ee42cc534138aacbaf2eb63e7bf6e8c34a726c 290
-order 41
 module fn fn.wasm sha256:4630ba83a1b5723faf90759d6b81452c94b5ccd2a1da9135f51b77e1ab2e99c5 2454 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/isVector"

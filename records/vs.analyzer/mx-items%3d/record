@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/mx-items=
 source src/vs/analyzer.vs
 span sha256:105ef149ed6363ac8921c0bd33740e19cf7258eb864ff8ba429c77ff840ecc3b 191
-order 1101
 module fn fn.wasm sha256:919cf685dd5f5d8ebbaec0ef21903b57e8cbaeecc90a105578f7e16dcae03c0f 976 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

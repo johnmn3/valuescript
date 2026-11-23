@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--js--kr-par_spawned--0
 source src/vs/core.vs
 span sha256:2fe6fe69e41e3ad104431023cfe197784a5a6a9d2bb97800c88340e3cf0acb26 95
-order 582
 module fn fn.wasm sha256:ac889f628ccbf20538ffd58f178e33be4caa574c60ad9e95fcf8bffdf60c43da 416 kind=1
 leaf fn 0 "vs.core/prog-h-par-place"
 leaf fn 1 "js/kr.runtime_deref"

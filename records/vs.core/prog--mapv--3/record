@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--mapv--3
 source src/vs/core.vs
 span sha256:57c59d0b0c2ccde1ca803587ef6dec10cdc35d88c41a8496f8e97d6fb6788d4f 72
-order 283
 module fn fn.wasm sha256:80a90b684c828d2ebacc37b4666d657837d9ce47f387125cd1cf50acb7ecfb60 408 kind=1
 leaf fn 0 "vs.core/prog--map--3"
 leaf fn 1 "vs.core/rt-items"

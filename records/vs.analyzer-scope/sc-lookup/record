@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer-scope/sc-lookup
 source src/vs/analyzer_scope.vs
 span sha256:6456fc5ed43fe8a97475072cd656c5780cca9155d69581757d81f9247cc63de8 507
-order 98
 module fn fn.wasm sha256:dd3fbad88a41bedcdf0a34a2125bf279fdee1751755d4e3f00f468615ae96a36 3727 kind=1
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
 leaf fn 1 "sc: not a Scope (no SFRAME)"
@@ -23,4 +22,4 @@ inline vs.analyzer-scope/bind-scope
 inline vs.analyzer-scope/bind-slot
 inline vs.analyzer-scope/sc-closed-over-add!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

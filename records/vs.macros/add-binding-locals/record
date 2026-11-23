@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/add-binding-locals
 source src/vs/macros.vs
 span sha256:16d0b8e0c6842aecbb6349e037775afdf7f208e5d3518591cac997344c0218ad 1610
-order 419
 module fn fn.wasm sha256:b815153fe4c639f7ae6822e342d588d86ddf936eb019e5e30b88cf54123622ce 3971 kind=1
 leaf fn 0 "vs.macros/-form-conj"
 leaf fn 1 "vs.form-runtime/isVector"

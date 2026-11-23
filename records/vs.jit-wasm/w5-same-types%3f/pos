@@ -4,9 +4,11 @@ vs-pos 1 relative
 350 2 2 19 2 26
 383 2 2 15 2 87
 385 2 2 34 2 45 vs.jit-wasm/-vnth
-1333 2 2 46 2 57 vs.jit-wasm/-vnth
-1767 2 -1 78 -1 93 vs.jit-wasm/-vnth
-1897 2 2 46 2 57 vs.jit-wasm/-vnth
+1040 2 -1 78 -1 93 vs.jit-wasm/-vnth
+1112 2 2 34 2 45 vs.jit-wasm/-vnth
+1333 2 -1 48 -1 94
+1470 2 -19 12 -19 25 vs.jit-wasm/ir-bind-slot
+1752 2 2 46 2 57 vs.jit-wasm/-vnth
 2281 2 2 31 2 58
 2368 2 2 27 2 81
 2370 2 2 66 2 73

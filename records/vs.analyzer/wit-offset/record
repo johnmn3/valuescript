@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/wit-offset
 source src/vs/analyzer.vs
 span sha256:9430357b81a23f965474c0172ba7e1ed7d433313983e0e76e4ee4279128d2f73 36
-order 889
 module fn fn.wasm sha256:c5b9aa7da0bc4529324bd4879a4eb3ebc965329f044bbfc9005d35e4c9541780 370 kind=1
 leaf fn 0 "js-nth"
 layout value

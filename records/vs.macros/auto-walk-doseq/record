@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/auto-walk-doseq
 source src/vs/macros.vs
 span sha256:a1da46595275cf89ebb2204e069e0c67d9f550ae248efa660768701a2132d1f4 147
-order 292
 module fn fn.wasm sha256:aef4cd2ec93b8b2d1cc1ea8279e70ebca8fc0ab58a609736a8cae61bb82d4118 356 kind=1
 leaf fn 0 "vs.macros/auto-walk-let"
 layout none

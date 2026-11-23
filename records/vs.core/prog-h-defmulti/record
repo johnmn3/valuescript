@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-defmulti
 source src/vs/core.vs
 span sha256:c58e0f25f4f77f716a84d452d48621d875348665b86bb8ce9e57c52e98677750 554
-order 1177
 module fn fn.wasm sha256:0bbbb258c51bb1b587d8351ae1728a47aed9b8b0236e5115070b9456cd55bdf3 2108 kind=1
 module clo-655e675d44420e70 clo-655e675d44420e70.wasm sha256:c42a50d84395cf1292a776b2bdca1e4beb14a12c3204f708ad1cde390080f6b9 914 kind=1 cid=clo-655e675d44420e70 capc=1 argc=1
 leaf fn 0 "vs.core/rt-var-row?"

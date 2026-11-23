@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-lztake
 source src/vs/core.vs
 span sha256:d2ce5c3104afbbeaac30139f25f1e02cbb6a3097f7e7cd7d752bfa3638a6c5e3 410
-order 100
 module fn fn.wasm sha256:412581fb8093bbda04ab99edaacae14d70c2d5ca6240f3ad94a63fe5f548424b 1515 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-nil"

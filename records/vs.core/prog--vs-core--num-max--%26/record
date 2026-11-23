@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--vs-core--num-max--&
 source src/vs/core.vs
 span sha256:0b62cd96de5b1070fecad3d742853427baded6dc572cf0ad9a049e6b4b05f61e 51
-order 237
 module fn fn.wasm sha256:c223b4a1865cda11013a34647ff9cb09439b8d86ae3ace01fe3c23b9816d303f 669 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/num-op1"

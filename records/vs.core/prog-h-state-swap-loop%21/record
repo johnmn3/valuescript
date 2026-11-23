@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-state-swap-loop!
 source src/vs/core.vs
 span sha256:12fdec07bc355dbf8914fa02792fc13e337e1a055b875d0a2bfff8bd9a1e55a1 1894
-order 512
 module fn fn.wasm sha256:adf48b283fa52579cdba9d8432b003f35b56391e07cc74f9d9fd688cf13405af 1942 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"

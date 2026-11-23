@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-agent-run
 source src/vs/core.vs
 span sha256:f4f7236250884983cfcea996e340e0e3ccf8fa982b3c0c6aa85ddedc0e659be9 727
-order 597
 module fn fn.wasm sha256:5f3f48a250d3ccc4f95f87346f30fb24952b389f290ac07f7f11d6f2f2ebb677 1454 kind=1
 module clo-61b6b1ea0e245446 clo-61b6b1ea0e245446.wasm sha256:9d6de60994798f606487c927680d1c85771f6f9b0ae8d332d9448802a9c85896 1246 kind=1 cid=clo-61b6b1ea0e245446 capc=4 argc=0
 leaf fn 0 "vs.core/rt-accnew"

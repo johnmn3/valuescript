@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-map-put
 source src/vs/jit/wasm_builder.vs
 span sha256:208424e83aa962846c860cf951a87c8e2caf9b5216d0f4d2cbccf652d848da2e 1079
-order 28
 module fn fn.wasm sha256:b43c7e9400b09cfbab83f0cb6f8e0e2b8a9688207fc3d3c6fba1d2840556106d 4077 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit.wasm-builder/-WBMP-TK"
@@ -13,4 +12,4 @@ inline vs.jit.wasm-builder/-wasm-buffer-absent?
 inline vs.jit.wasm-builder/-wasm-buffer-map-new
 inline vs.jit.wasm-builder/wasm-buffer-map-find
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

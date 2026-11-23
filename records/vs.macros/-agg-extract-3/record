@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-extract-3
 source src/vs/macros.vs
 span sha256:b2b2cb22c96647f802ae903441239b72bedb08e8256dcfa2b9e8332dd8c43c0a 1492
-order 445
 module fn fn.wasm sha256:0046c8387500ed0e4cfe0ab36ca4558a8791099070673539d3f756256e7d3ad2 2807 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/isVector"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-string--index-of
 source src/vs/core.vs
 span sha256:7e51bd76edf502e2d011f32ba5147419c4018b64197869a39004f5f87055191b 225
-order 984
 module fn fn.wasm sha256:c6a3cf4678c61bc9f1ac2344085bfe552376657e8de398084b28e245c2945dbc 739 kind=1
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-str-find"

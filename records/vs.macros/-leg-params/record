@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-params
 source src/vs/macros.vs
 span sha256:ef10f7934d1c879f7e7b1e74ddedd7ef9fa380746ee5d3feed2dc3d64af1aa42 133
-order 223
 module fn fn.wasm sha256:a7eb82e64e75d591619b2ed281ff8b7dfb83a0ccdef6aa4188a1cef5ea4d93ec 667 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"

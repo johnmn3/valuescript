@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--memoize--1
 source src/vs/core.vs
 span sha256:6a97cc16b5c71bd9b75a0bafc557704a4c16c5e0ac8d327895ffeaa0e3ec0e91 126
-order 556
 module fn fn.wasm sha256:15ba2ded1360fef697edf33c268eba07b32d9d5c877399b4e623faa866f15f8f 492 kind=1
 module clo-f64cf4b740ea4212 clo-f64cf4b740ea4212.wasm sha256:b80c7ee034449cc5833b60581670ecea70567d7793f96f79b60b01739ea9e6e6 359 kind=1 cid=clo-f64cf4b740ea4212 capc=2 argc=1
 leaf fn 0 "vs.core/rt-map0"

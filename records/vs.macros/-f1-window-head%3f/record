@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-f1-window-head?
 source src/vs/macros.vs
 span sha256:63d3e60671e852ed3ea14b425240ab19777b883effd8e4762b56c2b273c2b51a 295
-order 305
 module fn fn.wasm sha256:4974a91a70336761f118bb2597f5f664037271c97156c061207a691b1c6880bc 2648 kind=1
 leaf fn 0 "subs"
 leaf fn 1 "vs.macros/-strict-eq"

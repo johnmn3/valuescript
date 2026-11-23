@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/ed-has?
 source src/vs/analyzer.vs
 span sha256:791248ef16b68149797919bf1a49d5a2e87e098c41984f68e946b63d2515cbe7 276
-order 211
 module fn fn.wasm sha256:203a56e288fe61947f65a5e4e85eeb65e0ba62776ba024c4d05faf6ce5235ac1 1077 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/arr-push
 source src/vs/macros.vs
 span sha256:0cc37445c4d2b9926da5f69e33ce10eb922457c1fae967db6560f6cfda38757e 40
-order 132
 module fn fn.wasm sha256:f05a0aeda6b7e355345baaf5d86550b1018fe3e36b6c5be05331e758af85705c 353 kind=1
 leaf fn 0 "vs.macros/-form-conj"
 layout none

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/m08-guard
 source src/vs/macros.vs
 span sha256:8114df20f2f809fa0a22afdb19ee666ed5ba41073efc5a1125edbda2840476c3 301
-order 391
 module fn fn.wasm sha256:cac4fd6b858de96d8f22d9062dc7eb5f6bd881af972c1eea119c0c9f07281a82 3286 kind=1
 leaf fn 0 "try"
 leaf fn 1 "vs.reader-host/sym"

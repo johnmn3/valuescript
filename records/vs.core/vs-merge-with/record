@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-merge-with
 source src/vs/core.vs
 span sha256:364596ef0176c3383a1bf5fd6e95247be4514e0e9ece0e2a2de2e98add8f671d 942
-order 19
 module fn fn.wasm sha256:709f5a31d926eb9e1e424a9c3b116e801ff5513639f4b2701e1ccff666849098 1872 kind=1
 leaf fn 0 "alength"
 leaf fn 1 "values-equal"

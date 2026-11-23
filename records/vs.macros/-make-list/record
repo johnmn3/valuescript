@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-make-list
 source src/vs/macros.vs
 span sha256:0c39572447773a4af6a555aa1e7179f31a5c51dbed1a2a702556b0063bb033c6 71
-order 20
 module fn fn.wasm sha256:e8a735ef715c9d1fd49576b78bd239fce3743517d43cccefacb4268b19e6fab7 941 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/isList"

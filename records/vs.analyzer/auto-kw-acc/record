@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/auto-kw-acc
 source src/vs/analyzer.vs
 span sha256:e25ae2d312204bc817aca5a0cc4e9496fab991c233862a2561b763397e8d0a9f 181
-order 14
 module fn fn.wasm sha256:3606d457b8cde76a916200748b69e1de79a65b146c0d52fbe826b6913fb40336 734 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/ns-refer-macro
 source src/vs/analyzer.vs
 span sha256:6c3ab5b4382191855ffaacf3af91d29a87f51432997f77838587876f92a1da70 277
-order 142
 module fn fn.wasm sha256:f9b15b58b2f1c29d9fa12e7478145c0a48340efb5352acb33e60c7ff024c9c74 1042 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-refer"
 leaf fn 1 "/"

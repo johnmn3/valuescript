@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-state-cas-once
 source src/vs/core.vs
 span sha256:e61edaf44fa749de9aee27e7af8c8964f203b0f8d3975e414f46dd2eb83911f1 286
-order 527
 module fn fn.wasm sha256:81e69698a978310bc8865c9e61dc0b9de1e39ea801acb284d070df4abab35a5c 1709 kind=1
 leaf fn 0 "validator"
 leaf fn 1 "vs.core/rt-atom-meta-get"

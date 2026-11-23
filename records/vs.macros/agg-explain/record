@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/agg-explain
 source src/vs/macros.vs
 span sha256:b6c7200addbfc2da41f1086cc2d0f0e2735145c27472424dee49e74c2486c46c 610
-order 562
 module fn fn.wasm sha256:251e963e2faedde271c7a99a9fdde6e419b3eef12565d146637944aec1d3b9d3 5726 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"

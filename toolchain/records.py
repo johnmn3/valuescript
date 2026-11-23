@@ -1854,6 +1854,25 @@ def cmd_check(root, builder_of_record=None, quiet=False):
             why.append((n, f'minted by {p[:16]}, unverified: no record of {src} shows it reproducing the output of the'
                            f' tree\'s builder of record {str(bor)[:16]} (a copied or fresh-root record)')); continue
         nbor += 1; equiv.add(p)
+    # A LIFTED CLOSURE NAMED IS A LIFTED CLOSURE CARRIED: every `clo-<cid>` a record names as a leaf is a module some
+    # record carries (its own `_/<cid>` record, or a module of another's). The deferred emit files a closure under the
+    # definition framed before it, sometimes another source's; a re-mint of that other source alone (toolchain/eve-mint
+    # over a sub-list) rewrites the carrier without it and orphans the namer. MEASURED (CP18, 2026-11-23): vs.interop
+    # re-minted alone (960308f11d, then CP18's step 4) dropped 8 closures java.util.AbstractMap's records name (CP17 carried
+    # them in vs.interop/invoke, invoke*, -read-builtin): eve's bundle install answered `E 6 0 5 … register-class!` and
+    # every eve program failed — while this check read stale 0
+    carried = set(); named = {}
+    for d, r in defs:
+        if r['name'].startswith('clo-'): carried.add(r['name'])
+        for l in open(os.path.join(d, 'record'), 'rb').read().decode('latin1').split('\n'):
+            if l.startswith('module clo-'): carried.add(l.split(' ', 2)[1])
+            elif l.startswith('leaf '):
+                m = re.search(r'"(clo-[0-9a-f]{16})"$', l)
+                if m: named.setdefault(m.group(1), r['name'])
+    for c, n in sorted(named.items()):
+        if c not in carried:
+            why.append((n, f'names the lifted closure {c}, which no record carries (a re-mint of its carrier\'s source'
+                           f' alone dropped it): re-mint the closure\'s sources together'))
     members = [bor] + sorted(equiv)
     for d, r in defs:
         bd = os.path.join(d, 'built'); n = r['name']

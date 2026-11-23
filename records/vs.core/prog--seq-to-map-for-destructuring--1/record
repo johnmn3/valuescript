@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--seq-to-map-for-destructuring--1
 source src/vs/core.vs
 span sha256:cba4a0e90bdfd2f00ec7dd207edf6a8d5ec0a3e047fe68972cd50610fe7c8ce8 178
-order 1103
 module fn fn.wasm sha256:d9f3a897594326ed10454645e05c4560e7ba105686224c8eee724264e6334494 1327 kind=1
 leaf fn 0 "vs.core/prog--next"
 leaf fn 1 "vs.core/rt-nil?"

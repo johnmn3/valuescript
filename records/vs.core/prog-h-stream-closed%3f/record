@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-stream-closed?
 source src/vs/core.vs
 span sha256:63b49db602e78e771dae8253408c348ff9b273827484e600b3f86c29a28123dd 77
-order 1356
 module fn fn.wasm sha256:eeb83238c5781c2e32480aba783d5788685bbf48d27b78efcdefd37e69c55f03 415 kind=1
 leaf fn 0 "\x02:closed"
 leaf fn 1 "vs.core/rt-nil"

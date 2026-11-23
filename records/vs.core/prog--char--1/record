@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/prog--char--1
 source src/vs/core.vs
 span sha256:72d2bc9f866bf60f2f1273756d9596283ceba5fbfa2162d296aae20100b78aad 64
-order 585
 module fn fn.wasm sha256:577f0b76b787c7e3bd40e19798def61602653eb2fde92c42f26c0bbcb5effdfb 468 kind=1
 leaf fn 0 "vs.core/rt-char?"
 leaf fn 1 "vs.core/rt-char-of-code"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

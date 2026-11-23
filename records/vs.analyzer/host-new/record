@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/host-new
 source src/vs/analyzer.vs
 span sha256:b785070b142574d7c17cbdf3401d6306813eaef1b4c503cfdb18fed1a3ae0888 1333
-order 157
 module fn fn.wasm sha256:bb9c2294e5c747ea10837fcb6101390d387ea42915d4211d984e36072232c113 2090 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "js"

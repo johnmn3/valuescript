@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-string--trimr
 source src/vs/core.vs
 span sha256:7b3def1b9778529d345fca20cbf61e6f696787143bd07f92405f13c119a5f7d5 139
-order 1280
 module fn fn.wasm sha256:a03f0bfaf65c124b862ad7fd3e78886e9523ebf3762664a161804aae94b0a8b5 479 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"

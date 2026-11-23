@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-auto-defn
 source src/vs/macros.vs
 span sha256:8aa4ce9c64e7f89ede2e7087060241aa86bbd9e30ede550176122a84a8486a10 711
-order 294
 module fn fn.wasm sha256:48293ea0e42933abdd06208ce0c4e63286011baafda10ec2e502a2ce34e31024 3026 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "less-than"

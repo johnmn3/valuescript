@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-collect-recur-rngs
 source src/vs/jit_wasm.vs
 span sha256:108a7449d92a3ed26ce286f1077ee7c9fdfd99f4f64b0516c966647a344e0338 1333
-order 287
 module fn fn.wasm sha256:e1a5055f53888146185f37fb7028d6e33e72cfd4482cfa63a3e5eb846e7f30de 5468 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-recur-arg"
@@ -34,4 +33,4 @@ inline vs.jit-wasm/ir-if-test
 inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/ir-local-slot
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

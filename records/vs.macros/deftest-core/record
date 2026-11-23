@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/deftest-core
 source src/vs/macros.vs
 span sha256:92338c3d9917d94b08845d506cb16e1080d45bb2a3356b313d796731e04eb0a0 219
-order 377
 module fn fn.wasm sha256:2c959e95cec2b5722467735ffd1ed7d579e19cb5f7d2dff7585acb719c5cbdf3 2581 kind=1
 leaf fn 0 "do"
 leaf fn 1 "vs.reader-host/sym"

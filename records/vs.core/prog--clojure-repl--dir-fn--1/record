@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-repl--dir-fn--1
 source src/vs/core.vs
 span sha256:89140ba3b50a72b8ef6bffebf31ede7a2aa88d6bdd79bec6507b6d5a1df4d002 326
-order 1121
 module fn fn.wasm sha256:efcc32e3f59dd0af926eb53a3d88616957f7b111787b8ac3809ff64d4d74ad36 2673 kind=1
 module clo-0d725711668d9348 clo-0d725711668d9348.wasm sha256:e85d7bde54b0d23372343f342e8f0f50cce3d12637c96ef4379e69a6d264e544 406 kind=1 cid=clo-0d725711668d9348 capc=0 argc=1
 leaf fn 0 "vs.core/rt-ns?"

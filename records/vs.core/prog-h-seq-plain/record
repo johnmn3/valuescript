@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-seq-plain
 source src/vs/core.vs
 span sha256:bfef559ef38cf20d2e4122e78a3ea481955b2c456d396b615a7d59da3a748542 308
-order 353
 module fn fn.wasm sha256:7088d347ca617e554c716fbd67ce08394c6180d56f84c8572e864a7082549b69 894 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/prog-h-lzchunked?"
@@ -14,4 +13,4 @@ leaf fn 6 "vs.core/rt-text?"
 leaf fn 7 "clojure.lang.StringSeq"
 leaf fn 8 "vs.core/rt-seq-from"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

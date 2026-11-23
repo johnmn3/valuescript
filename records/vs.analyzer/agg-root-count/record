@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/agg-root-count
 source src/vs/analyzer.vs
 span sha256:69d58831680eb193c46c027f950f7763af2a535ed1f386b331a2e9d689fd62f4 29
-order 337
 module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
 leaf value 0 "atom"
 layout none

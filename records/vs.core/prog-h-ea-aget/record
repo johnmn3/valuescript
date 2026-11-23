@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ea-aget
 source src/vs/core.vs
 span sha256:73ed6a8c989fb480615031b114f31999420658ee8f60dd0aecddd37251fdcdb0 451
-order 1797
 module fn fn.wasm sha256:0a3df733b923687c5c7e5e176d4d92da43ef1d11d99b6cd17b3cd1242422a03f 1858 kind=1
 leaf fn 0 "vs.core/rt-int32?"
 leaf fn 1 "vs.core/rt-num?"

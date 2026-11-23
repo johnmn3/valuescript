@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6-row-no-shift?
 source src/vs/analyzer.vs
 span sha256:7e7aae853b203d05ff139a90bcd2cb4cf2d3454528c2221a07b4786bd6a75ae7 227
-order 476
 module fn fn.wasm sha256:a3874ad583bf94b4c2084b486298ccf799cbce8dba47380473bf04b99475134d 882 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

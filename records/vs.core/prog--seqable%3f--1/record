@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--seqable?--1
 source src/vs/core.vs
 span sha256:43e5cb9f0860898ca47f38823d9a0c0dff195ec944f24c8ed1fe21958f67940d 293
-order 222
 module fn fn.wasm sha256:972f275e6a75b3bf2dbe615fd41fccd972ff7a1f79750dc5248337c874cc15cd 2239 kind=1
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "vs.core/prog-h-implements?"

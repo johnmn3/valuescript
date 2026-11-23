@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-vec1
 source src/vs/macros.vs
 span sha256:011dfd093369532a452ba6b2177ef4b0dd4370975466d00c4ead46ed9d4215e6 42
-order 28
 module fn fn.wasm sha256:efe1641c71b3618a687902579509a6d596280733e84c70b8ccf5d21eabe3cf8b 955 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"

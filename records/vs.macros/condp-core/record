@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/condp-core
 source src/vs/macros.vs
 span sha256:3d5eb05c2b91623ba08e4bdefc95e4f6cd180f86a30f5b35f1ab7c6109b3a1aa 362
-order 109
 module fn fn.wasm sha256:0c4e8572889ca8917b9475705ff7160514dfbeca509944dd706aa9bf9e79861c 2548 kind=1
 leaf fn 0 "condp__"
 leaf fn 1 "str"

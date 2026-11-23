@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog-h-state-cap-exhausted
 source src/vs/core.vs
 span sha256:a164836c8a5b02554e6bc01cc81ae56c8c2a0b9d93aea053b372bc101cfc2a48 139
-order 1445
 module fn fn.wasm sha256:0ef7dd85c067a4769976a423533b1cc0a944bf95c87fc18d3ebab55adbbcec7e 458 kind=1
 leaf fn 0 "java.lang.IllegalStateException"
 leaf fn 1 "swap!: CAS retry cap (1000) exhausted"
 leaf fn 2 "vs.core/prog-h-throwable"
 leaf fn 3 "throw-error"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

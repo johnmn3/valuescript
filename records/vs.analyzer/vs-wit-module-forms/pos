@@ -122,13 +122,18 @@ vs-pos 1 relative
 == clo-1656ece9a4da0c1c
 vs-pos 1 relative
 352 2 13 37 13 75 vs.analyzer/wm-sig
+465 2 43 38 43 50
+470 2 13 37 13 75 vs.analyzer/wm-sig
+521 2 43 25 43 52
+524 2 13 37 13 75 vs.analyzer/wm-sig
 542 2 20 18 20 54
-563 2 44 43 44 90
-576 2 20 18 20 54
+553 2 44 19 44 91
+558 2 20 18 20 54
+565 2 44 43 44 90
+569 2 20 18 20 54
 586 2 13 37 13 75 vs.analyzer/wm-sig
-588 2 45 34 45 62
-593 2 13 37 13 75 vs.analyzer/wm-sig
-842 2 2 3 46 88
+842 2 43 53 43 100
+897 2 2 3 46 88
 979 2 13 37 13 75 vs.analyzer/wm-sig
 1008 2 31 19 31 70
 1043 2 13 37 13 75 vs.analyzer/wm-sig

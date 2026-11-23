@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--nthrest
 source src/vs/core.vs
 span sha256:455d33469593cb25e6965ad4dc6bbc9e627848b6599b22a302e98a0306cb3c2d 414
-order 117
 module fn fn.wasm sha256:7e2aaffce4c8102a1a512a377b238d5fd797204de534e2e2751cb11da5ec280b 1104 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "java.lang.NullPointerException"

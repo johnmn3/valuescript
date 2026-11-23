@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-jview
 source src/vs/core.vs
 span sha256:860197f7a7ce7d752c1bf4abdeca94ce05b3dd44c8311c1376aad427b4986982 461
-order 165
 module fn fn.wasm sha256:d890a53ca8750c39f9cbc9a6167432aa9f127e7596e91688925e922e194ef6ad 1060 kind=1
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "seq"

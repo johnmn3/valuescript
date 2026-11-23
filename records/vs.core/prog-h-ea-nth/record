@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ea-nth
 source src/vs/core.vs
 span sha256:f1f2b01b960cea4f38081858ba4411b61172cbbb57135d9672840b88ffdf9e40 436
-order 1798
 module fn fn.wasm sha256:c659ce724c23056378ebd2227c02c450ae68662c1f4614f03073f2eeb9e61d9f 1946 kind=1
 leaf fn 0 "vs.core/rt-int32?"
 leaf fn 1 "vs.core/rt-num?"

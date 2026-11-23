@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-acc6
 source src/vs/macros.vs
 span sha256:71c242cdfff9fa4464e039f5e59e6b5f494aaef09b402ea9991f811b7ba7fc72 89
-order 12
 module fn fn.wasm sha256:ea0f7c4375299cc0468e243a71fe391a8cf5076debcd8edad7851bbce55f9ad6 448 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"

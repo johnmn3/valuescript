@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-c9-merge-c
 source src/vs/core.vs
 span sha256:f15dc862ebb79892ef267ddea95ed4cb4808eb1e36bd89a49fe7b0f0eadee2cf 419
-order 1051
 module fn fn.wasm sha256:b4e774a8c21dd6b30a8c072d4c37e67fe87c8df3a2088f664f99b071e031bef3 560 kind=1
 module clo-da012fda7d74c0c7 clo-da012fda7d74c0c7.wasm sha256:d26995423cc80ecbc785d57f33548e459137b4d0def9a93e3ac9084d9a987522 864 kind=1 cid=clo-da012fda7d74c0c7 capc=1 argc=3
 leaf fn 0 "vs.core/rt-map?"

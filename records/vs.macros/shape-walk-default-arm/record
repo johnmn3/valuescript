@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/shape-walk-default-arm
 source src/vs/macros.vs
 span sha256:1eca493f7075142449a20dd3d3f84c5c3296a8e5cbd93068e62b6060b6f86fb5 243
-order 585
 module fn fn.wasm sha256:ea2c6bfedbf8d96ecc705ed4352563d372bfe4f6e5a008680e76d8d73f2be079 1593 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-rd-tagged
 source src/vs/core.vs
 span sha256:d7590a724796c848b43db662933929f249ece3e1d534c72ff935c54d58266d4b 503
-order 1678
 module fn fn.wasm sha256:2d72df3d04f3b11ad19f72ef6480a994b22cc6743e3d91cf127054d7f59e5032 2091 kind=1
 leaf fn 0 "vs.core/prog--symbol--1"
 leaf fn 1 "*data-readers*"

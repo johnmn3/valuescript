@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/head-never-shadowed?
 source src/vs/analyzer.vs
 span sha256:394b54daf89856c81b44281580393207b9e77393c27f0a7c1a1204192235ea84 250
-order 145
 module fn fn.wasm sha256:f0b9e33e577b8e6f99775136db2f64ef2e29fd8ec7e25f872631f06e606ffd4f 1977 kind=1
 leaf fn 0 "def"
 leaf fn 1 "values-equal"

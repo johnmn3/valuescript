@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-hof-applyall
 source src/vs/core.vs
 span sha256:08e4b9bcc176ecffff8861bed57aa17f07e75a69c46480c11e6688cb05766792 401
-order 316
 module fn fn.wasm sha256:8c681291890542af50a6eecf6f0f7855a73320900de491db5b804a637fb5af49 1173 kind=1
 leaf fn 0 "vs.core/rt-clo-name"
 leaf fn 1 "vs.core/rt-hof-len"

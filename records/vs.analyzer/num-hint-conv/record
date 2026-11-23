@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/num-hint-conv
 source src/vs/analyzer.vs
 span sha256:533cf05f3dced0c82bf458ea7a005c349631954f070050bb39ffebecefcbc31d 200
-order 117
 module fn fn.wasm sha256:353c6abb972558cb3ee72d74993ac0bdca3eca858cfaa435321aaa1e260121c7 922 kind=1
 leaf fn 0 "long"
 leaf fn 1 "values-equal"

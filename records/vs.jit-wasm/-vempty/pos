@@ -1,4 +1,6 @@
 == fn
 vs-pos 1 relative
+323 2 -10 11 -10 23 vs.jit-wasm/-acc-len
+325 2 -8 7 -6 13
 327 2 1 18 1 30 vs.jit-wasm/-acc-empty
 814 0 0 0 0 0

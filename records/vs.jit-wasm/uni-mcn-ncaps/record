@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/uni-mcn-ncaps
 source src/vs/jit_wasm.vs
 span sha256:9b89c3ece0533f7a762a13ec4961e070e4179a9b3c9dabdd925c5e79bc9d78a1 99
-order 976
 module fn fn.wasm sha256:5e34c9b113abceff8e1dc36f6c0d955e290fd71aa50cf331cc401a66f4843942 1978 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-wu-mcn"
 leaf fn 1 "values-equal"
@@ -15,4 +14,4 @@ leaf fn 7 "count"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/w7i-mc-caps
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

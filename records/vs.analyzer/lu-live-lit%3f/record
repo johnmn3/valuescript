@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/lu-live-lit?
 source src/vs/analyzer.vs
 span sha256:5ca5adebda41dd75de935a676f27c2130ace749b8bddd38213353a5ba0ac88cf 234
-order 1207
 module fn fn.wasm sha256:e0959c70b1f72ddc51fa461e1f2c7ab8694aa01cf27e109c9e3bd9e18ae53bb4 972 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

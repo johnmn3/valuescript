@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--vs--readq--1
 source src/vs/core.vs
 span sha256:ca71b8759dc4ffc388f4a20fae22e1e5f7ce28f158f579530ee425bc81a522a2 70
-order 705
 module fn fn.wasm sha256:1e6ee7086a6937ad47600ba4f7de2b52852197ad100cda8384fc83c2dbb2a42a 1830 kind=1
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-vec-in?"

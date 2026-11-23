@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--intern--2
 source src/vs/core.vs
 span sha256:069d599698864ef87d1b7b3535c5d78b078cc059686f01253f4842582b511e05 67
-order 694
 module fn fn.wasm sha256:7ebe11c9732e76985fcd82900c397ee2606cbe4a0bc99a029d708ad156574261 396 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-intern"

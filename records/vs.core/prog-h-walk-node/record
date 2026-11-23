@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-walk-node
 source src/vs/core.vs
 span sha256:2d9015afdd5e8864ffa7f700ce247ecdc47e08d633046f49ec85d85f2a1cbb95 995
-order 914
 module fn fn.wasm sha256:f9038f6fe2cc8b96b61d956f818005d60b26ab28305902364b7dbba32ae27c2f 5007 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-call1"

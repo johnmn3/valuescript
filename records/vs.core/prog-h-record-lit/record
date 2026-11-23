@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-record-lit
 source src/vs/core.vs
 span sha256:92296f70505761e38e0b7e94b8fcb8f0e42b6eaffc6706e70c2ad8be1f346960 600
-order 1200
 module fn fn.wasm sha256:d6befbabd1a2df161aa1f9f8a9e159ea18ad78e3c63dc2bff6f7c9422122ba44 1372 kind=1
 leaf fn 0 "vs.core/prog-h-rec-key-of"
 leaf fn 1 "vs.core/rt-nil?"

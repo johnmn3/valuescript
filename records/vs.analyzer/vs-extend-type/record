@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-extend-type
 source src/vs/analyzer.vs
 span sha256:3b9163fc14d518ececef70d74445ce5b2059b460652789dc97f79e4d2ad28f87 437
-order 177
 module fn fn.wasm sha256:45bdbc0bf655c19c3b21297c4241b1446084f0b8ad08308e8e32a89dbbed5b73 558 kind=1
 module clo-654cd90d180e75d5 clo-654cd90d180e75d5.wasm sha256:80606317cc5d4185b13852092d75f72a715b44497d1bcbe9c612a6c380e5ccc4 365 kind=1 cid=clo-654cd90d180e75d5 capc=2 argc=1
 leaf fn 0 "js-nth"

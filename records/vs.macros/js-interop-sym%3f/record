@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/js-interop-sym?
 source src/vs/macros.vs
 span sha256:ca07fe869ed8e26b53271959b579d1cbb2946c8efa9c4577f5a68af3dc971067 283
-order 417
 module fn fn.wasm sha256:b4593f7a9aad386fe953d5bfe44a27c63b9013c3c6939b24675b71c14ce357ca 1833 kind=1
 leaf fn 0 "length"
 leaf fn 1 "vs.macros/-strict-eq"

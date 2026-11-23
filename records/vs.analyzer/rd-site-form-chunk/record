@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-site-form-chunk
 source src/vs/analyzer.vs
 span sha256:568a6251c3ced34eba2ef8183d0ab1ee0257fa71693fac98067a3aeca53c191c 2831
-order 534
 module fn fn.wasm sha256:3886cf314263f73d6ed84a97a36f9446f413cb4179f217eb036178550bc8d704 3847 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/accumulator-5"

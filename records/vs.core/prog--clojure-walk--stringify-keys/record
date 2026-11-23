@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-walk--stringify-keys
 source src/vs/core.vs
 span sha256:ae8fcf556298b53c6f1793fec26947f6dbb493050215b47eb9b18e80bb9cca9a 81
-order 921
 module fn fn.wasm sha256:2a34a050c656766f1bca074a93efededbaf4d7dec1128f54fa0a36264993687a 571 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-walk-kids"

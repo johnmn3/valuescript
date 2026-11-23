@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/agg-census-shift-like?
 source src/vs/analyzer.vs
 span sha256:437ff93e09672177476d606a60da97bfe6a780ccdc8839172f1279fd10a8d32e 324
-order 339
 module fn fn.wasm sha256:b1a1292b88661a19f81f80dcb4faa635371fc28357a6b345c95916d884376fbc 1932 kind=1
 leaf fn 0 "ns"
 leaf fn 1 "values-equal"

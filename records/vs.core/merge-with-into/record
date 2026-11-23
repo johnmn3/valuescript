@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/merge-with-into
 source src/vs/core.vs
 span sha256:95844ffd93056713c093fa5ef7016dd6df4361998d16ab91d3c1b08b162c4e84 1138
-order 18
 module fn fn.wasm sha256:cbcc10bc5a47a36f389d4982b456696b1ea153e55d5a6f04a03bfdabeb39c3fa 1065 kind=1
 leaf fn 0 "vs.core/vs-seq"
 leaf fn 1 "vs.core/vs-first"

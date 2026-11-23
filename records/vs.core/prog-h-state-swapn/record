@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-state-swapn
 source src/vs/core.vs
 span sha256:ab90b3e939605eff5cebb9c9cd8c37429d49c166290b61a4125a45b4b28e437f 181
-order 518
 module fn fn.wasm sha256:a351b0ab120349e91ec17f5857370f578ed14eabfeafa8f8b4013f0555a8ac79 596 kind=1
 leaf fn 0 "vs.core/rt-known-swap-fn?"
 leaf fn 1 "vs.core/rt-nil"

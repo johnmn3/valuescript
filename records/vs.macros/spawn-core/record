@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/spawn-core
 source src/vs/macros.vs
 span sha256:53851aca7528d7416d79ab7a1989219431f533c287a482257d9ec08a0db38678 861
-order 245
 module fn fn.wasm sha256:7af5711b5a5eb130fa7fe0bd2770933aa22ac978fc05bafc1b11bdc7ee64801c 4297 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"

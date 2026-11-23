@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/mx-register!
 source src/vs/analyzer.vs
 span sha256:897fb74db34f0e68a360a17d93abeb6a0c266a7ad0e1c57295d7a48f62feb51a 377
-order 1114
 module fn fn.wasm sha256:e658afaa78ccc0027df3023f9f28c275959bbec8ce5da34036e3066919d1a92f 2654 kind=1
 leaf fn 0 "/"
 leaf fn 1 "syntax-quote"

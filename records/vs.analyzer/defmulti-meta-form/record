@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/defmulti-meta-form
 source src/vs/analyzer.vs
 span sha256:58cc00316a2e3914bb6b695860fb0a939b86cd89e8dc552aba47d5d54fb5da9d 577
-order 94
 module fn fn.wasm sha256:333bd9fe13129225cba1a6ddbba5d5704c21b8af7ec4708c6050459ad5aab0d0 1935 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

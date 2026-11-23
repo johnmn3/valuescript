@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-hier-class?
 source src/vs/core.vs
 span sha256:6eacaa8c9290638fcf398d017458a4578a00db4868abc9ac879e0a2e022e6411 133
-order 1175
 module fn fn.wasm sha256:035a8a6639b79b6bf5affef222cc8fb890882555373ae0bb5d6c05736364b64b 682 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

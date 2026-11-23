@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--send-via--4
 source src/vs/core.vs
 span sha256:31319d2f31208b1ccb717e735cfc2fc5f8911ad5f315db8946d0d0b9bcf7488d 63
-order 612
 module fn fn.wasm sha256:66f70abf8626d2b8801ca9938b45806f89302882cde05abe21eff94ee956c363 364 kind=1
 leaf fn 0 "vs.core/prog-h-agent-send"
 layout none

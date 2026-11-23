@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-sorted-set
 source src/vs/core.vs
 span sha256:cf99153173b0c043a4b8b5bc36c17f4cb74561642b5d95ed73c123a5d49d3b84 80
-order 41
 module fn fn.wasm sha256:75e43dae882a113f6b4ca8d4b8e88e1872923b071e4690840bb9117d807b0f5c 408 kind=1
 leaf fn 0 "js/$"
 leaf fn 1 "lookup-value"
@@ -10,4 +9,4 @@ leaf fn 2 "\x02:sorted_set_by"
 leaf fn 3 "get"
 leaf fn 4 "apply"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

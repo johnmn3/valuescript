@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/form-reads-local?
 source src/vs/analyzer.vs
 span sha256:46dcef71b7f9664ad43cb48df93c9239f5b93eda05d1d7801d293c031e07a910 371
-order 77
 module fn fn.wasm sha256:f2e8a9d0c62083ee399a097c82c6f8ef6d5c66e912095643baeeeb6c38cb722a 1774 kind=1
 leaf fn 0 "vs.analyzer/scope-local"
 leaf fn 1 "vs.analyzer/form-set?"

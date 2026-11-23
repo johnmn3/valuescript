@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-for
 source src/vs/macros.vs
 span sha256:2d8f7dcbb498ac38309771de869d79a4530cd76360fbd1e19e5a1450985d94bb 201
-order 178
 module fn fn.wasm sha256:765567c06f005dfcd8ad3e02fb945f02c419af637d88a360faed4140489eb8e6 1327 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "java.lang.IllegalArgumentException"

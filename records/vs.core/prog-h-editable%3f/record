@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-editable?
 source src/vs/core.vs
 span sha256:5e451c63d4f5f9a1ce706b90464f9f740e32231c888de99c3c3e67df8731f493 182
-order 383
 module fn fn.wasm sha256:9ab9b933d7bc79b14db931767494c1fb92f5849c2a67132b161a786d3a0c91d2 947 kind=1
 leaf fn 0 "vs.core/rt-vec?"
 leaf fn 1 "vs.core/rt-map?"

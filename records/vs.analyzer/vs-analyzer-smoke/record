@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-analyzer-smoke
 source src/vs/analyzer.vs
 span sha256:57a121df348205aa9b94ed94304e2a963bf1e2ae63503593175a766901597ba4 69
-order 1
 module fn fn.wasm sha256:5f9f6219c11f9822a92909b9959a301f94ca0e0674ffef6f2bb2268ee6ff36df 341 kind=1
 leaf fn 0 "\x02:vs-analyzer-smoke-ok"
 layout none

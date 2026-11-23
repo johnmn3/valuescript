@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ws-settled?
 source src/vs/core.vs
 span sha256:63547d9f5dcdaa58322405eda51bfceab78f82ea7067ecc957bf01ba315fa836 83
-order 1344
 module fn fn.wasm sha256:1167e3ee7e61fef978f335bbfeb4a628162b02297cd7065a424551a3ece1e16d 1464 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

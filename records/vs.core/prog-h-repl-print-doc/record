@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-repl-print-doc
 source src/vs/core.vs
 span sha256:7d9d8deb1deb04999269764bec49a7671f9fe7ba791550847876fb22420e3d8e 1221
-order 1118
 module fn fn.wasm sha256:03d62ccf730727bd41b3988573463bbb54a8a9a95a61ac7c438facccff5cca34 2600 kind=1
 module clo-af9c2a380f46db84 clo-af9c2a380f46db84.wasm sha256:f27fddd5ca46c784cb20948bb0e31a72564e6ab5561415993a31218f863cb5d3 449 kind=1 cid=clo-af9c2a380f46db84 capc=0 argc=1
 leaf fn 0 "\x02:ns"

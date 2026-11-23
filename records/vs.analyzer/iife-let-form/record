@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/iife-let-form
 source src/vs/analyzer.vs
 span sha256:2095e87e9ecb532132d6564b6ba5f766f981f6ffe600f1622a5800742c518a36 1008
-order 228
 module fn fn.wasm sha256:636ef7b12a45d2893e7d44239a2470faaf74a89f4cdeab1fea110539b443b443 5319 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

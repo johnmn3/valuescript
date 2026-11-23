@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-repl--find-doc--1
 source src/vs/core.vs
 span sha256:16d4d8c9d2efa560c25a076a46a7604d30bc5ce60d61dbdcee9176a2cfb884c3 569
-order 1129
 module fn fn.wasm sha256:b1867644cbacfdcc2b2db9e66bc27272fb0db3d27e958cae97a8f97310955226 699 kind=1
 module clo-583f2710517cd006 clo-583f2710517cd006.wasm sha256:07ebdde20acf02d5751a05aa91d250292472490654e92caf0b39ffff4ca76a44 973 kind=1 cid=clo-583f2710517cd006 capc=1 argc=1
 leaf fn 0 "vs.core/rt-regex?"

@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog--list?--1
 source src/vs/core.vs
 span sha256:34c9f6099453830853616263425fbd8df900ad7d33e625e9ced13416facf0819 140
-order 427
 module fn fn.wasm sha256:562b1b4235c50776ee049284e740dbe3bae5b8e101c92601cd089512411857df 723 kind=1
 leaf fn 0 "clojure.lang.IPersistentList"
 leaf fn 1 "vs.core/prog-h-implements?"
 leaf fn 2 "vs.core/rt-klist?"
 leaf fn 3 "vs.core/rt-cons?"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

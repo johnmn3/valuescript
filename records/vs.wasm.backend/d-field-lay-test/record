@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.backend/d-field-lay-test
 source src/vs/wasm/backend.vs
 span sha256:a74e388ebf37ccddc43eb160f7132e53a9d9c65157deaf41af3965a7cfddc31e 254
-order 101
 module fn fn.wasm sha256:03215659c0bffad4312400dc148b291fc8e98b25bbfc4ec2b1d5dea782418723 591 kind=1
 leaf fn 0 "\x01wasm\x00="
 leaf fn 1 "\x01wasm\x00i32-load"
@@ -14,4 +13,4 @@ leaf fn 6 "vs.wasm.backend/d-emit-as-boxed"
 leaf fn 7 "vs.compiler-utils/pair-form"
 leaf fn 8 "vs.compiler-utils/dsl-list3"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

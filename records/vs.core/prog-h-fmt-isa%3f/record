@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-fmt-isa?
 source src/vs/core.vs
 span sha256:25d3034ada0cb127302ef1a191aa298a4d8a9f54f6d4933f84d9746ae70f54d4 150
-order 2286
 module fn fn.wasm sha256:6043e6e577892991f74de691a82ca3c58aa2f56204db13b83f35159b802a569e 742 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 " vs-catch-isa"
@@ -10,4 +9,4 @@ leaf fn 2 "vs.core/rt-var-find"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/rt-call2"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

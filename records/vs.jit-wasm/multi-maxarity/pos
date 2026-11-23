@@ -1,14 +1,11 @@
 == fn
 vs-pos 1 relative
 339 2 2 11 2 20
-422 2 -29 5 -29 18
-427 2 2 11 2 20
 476 2 -2 7 -2 29 vs.jit-wasm/-ir-node-block?
 483 2 2 27 2 45
 492 2 -2 7 -2 29 vs.jit-wasm/-ir-node-block?
 573 2 -2 30 -2 54 vs.jit-wasm/-ir-slab-type-key
 575 2 3 13 3 34
-584 2 -238 28 -238 64
-650 2 3 5 3 37
+584 2 3 5 3 37
 653 2 -2 30 -2 54 vs.jit-wasm/-ir-slab-type-key
 657 0 0 0 0 0

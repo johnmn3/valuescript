@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-inst-class
 source src/vs/core.vs
 span sha256:9ebdf85e73d087b4870745efb5bed20968a2d02516dbb31d632f337d3f3ce6b0 279
-order 1010
 module fn fn.wasm sha256:9330ab748c09e07fb138b7c7075932215eb5367a5472978b4eb8d483c2277b62 1181 kind=1
 leaf fn 0 "vs.core/prog-h-misc-last-slash"
 leaf fn 1 "vs.core/rt-strlen-gt?"

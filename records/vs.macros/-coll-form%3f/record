@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-coll-form?
 source src/vs/macros.vs
 span sha256:85aea2efdac02dcf9e1587bbc39ffbed90d86754af7172d8a3cd950135e0760a 148
-order 15
 module fn fn.wasm sha256:092d573e4503dc8a29438fd570c64f1c089e39dbff0e161cb1f53047a918d432 737 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/isVector"

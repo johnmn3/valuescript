@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--parents--2
 source src/vs/core.vs
 span sha256:de712884f6517d2ff5a77832d34c6f3290991062ae7b45dc2aa7c831ca5bdcec 83
-order 844
 module fn fn.wasm sha256:db17a4b93510b5651f6d7c5683c1517770fac7d285779930d86eeea2f4fe7eec 640 kind=1
 leaf fn 0 "\x02:parents"
 leaf fn 1 "vs.core/rt-nil"

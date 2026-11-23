@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/transducify-thread
 source src/vs/macros.vs
 span sha256:11c617af01750c42751c6706d33cc09733e5ec187ecf8b6d76317683ea514e48 587
-order 262
 module fn fn.wasm sha256:8fc550f4d4c7dd85d2672565023a46e36c22d2e523ae97e2bca8fe3154046560 2375 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

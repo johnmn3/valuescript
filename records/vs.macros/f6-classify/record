@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-classify
 source src/vs/macros.vs
 span sha256:896cf391c49b56bbe4562fd08e0e0e1354367730b74108d7af2d1bed7ef34d90 1615
-order 363
 module fn fn.wasm sha256:5d5f68fc7172ffee8b642689d5c694616ae69802758bc319016e5938cd55a173 6700 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "values-equal"

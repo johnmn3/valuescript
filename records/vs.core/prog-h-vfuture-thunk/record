@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-vfuture-thunk
 source src/vs/core.vs
 span sha256:e578aa2b3d7ec42c972980607cc09a6c823bb051949081a6b426da82c94cfd7e 62
-order 637
 module fn fn.wasm sha256:a97b9b84cee9ff91e998d8414d4466aac4519d605f8974a973f2dfb54f965bf2 386 kind=1
 leaf fn 0 "\x02:thunk"
 leaf fn 1 "vs.core/rt-nil"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-vfuture-run-here
 source src/vs/core.vs
 span sha256:8337e0499d29a92ce4cea54f6a1b4cb0eed6f77dbcdfa7dcf895e69926b3458f 226
-order 1380
 module fn fn.wasm sha256:9772431f654cb2c1756be75a232ffdd1f00331a6c16e4bb1431f497dda78bc99 863 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-map0"

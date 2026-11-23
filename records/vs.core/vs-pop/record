@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-pop
 source src/vs/core.vs
 span sha256:86eab5100dad0689a631a1a5321418c363efa14a67cbd33b64d19365979a875b 156
-order 14
 module fn fn.wasm sha256:ec872fcae958cefc9e2e44240cbe47fe4e389a5ae9354bb7448cdd96f52843df 351 kind=1
 leaf fn 0 "vs.core/prog--pop--1"
 layout none

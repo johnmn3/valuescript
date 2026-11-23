@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-lzpmap-fill
 source src/vs/core.vs
 span sha256:e57bf6c6db2b194b05713c7cc5b2d29c6d70cc9f5c532746a2be7fabddde0a4e 375
-order 164
 module fn fn.wasm sha256:71aa3c1d58b09d722c34ae8b6d086ade809a92b591d9264819cda30b2749e1f9 1018 kind=1
 module clo-3ac6f2be29bcbad3 clo-3ac6f2be29bcbad3.wasm sha256:e045cfe4ff521e6621511c4c3355037f2d88b61248ec5dcb9fd705363304dae2 640 kind=1 cid=clo-3ac6f2be29bcbad3 capc=2 argc=0
 leaf fn 0 "vs.core/prog--seq"

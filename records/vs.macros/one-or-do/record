@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/one-or-do
 source src/vs/macros.vs
 span sha256:18179e8a83b86c4a4a76bba41a8b14565f0fa5042f3f33b4bf1d7df2bbce144e 152
-order 134
 module fn fn.wasm sha256:3b66748e39a94a9870d7a88fd844fcf43f67132feef235ec8bb787c85dca3ac8 1606 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"

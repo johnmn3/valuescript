@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-wasm-op
 source src/vs/analyzer.vs
 span sha256:c57ff72e3ce373d40f471044f618dfcb2ffe6c97c5708bc52308859ac5915d8a 514
-order 822
 module fn fn.wasm sha256:4b36cb0e1db78c95b91caba64675876976dd18de12391f903b699020d3d1c081 1534 kind=1
 leaf fn 0 "vs.wasm"
 leaf fn 1 "values-equal"

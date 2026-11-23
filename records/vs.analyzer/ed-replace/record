@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/ed-replace
 source src/vs/analyzer.vs
 span sha256:799a63edeb2522db6cedfb67a4ddc123890ada9c17e9cf7933d56e9f419040a9 1424
-order 212
 module fn fn.wasm sha256:8874654d80a6fdb15a7eb1123c57187a9ca60b6eeb9793ead40d4fddf5244a46 2520 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "vs.analyzer/reader-accum-new"

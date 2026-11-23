@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--bit-shift-right--2
 source src/vs/core.vs
 span sha256:33da23c3f4b6e976afe7205149e353ac77460d547e071047a97f3fb34769ee11 93
-order 610
 module fn fn.wasm sha256:58c23224e1c3726867ccd233dee2be499418d1750d465a726fc7d5adcb35dd6a 1396 kind=1
 leaf fn 0 "vs.core/rt-bigint?"
 leaf fn 1 "java.lang.IllegalArgumentException"
@@ -17,4 +16,4 @@ leaf fn 9 "java.lang.NullPointerException"
 leaf fn 10 "vs.core/rt-nil"
 inline vs.core/prog-h-bit-num
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

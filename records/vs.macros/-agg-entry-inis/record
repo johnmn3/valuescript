@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-entry-inis
 source src/vs/macros.vs
 span sha256:eca980fe553fb3750b5c4f0676f92402897f35d919431d10f460be6b9d4b3816 141
-order 443
 module fn fn.wasm sha256:d3ae37ae02550f7808dd4326cc026097f69e15b976b2e6487ba9e2baa631c95a 1108 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "entry"

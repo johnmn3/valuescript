@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/emit-wat-map
 source src/vs/jit_wasm.vs
 span sha256:3a641558e9aa48ba2a49e8c21f4029447879d2cc96609fb853749b086d01e170 466
-order 137
 module fn fn.wasm sha256:ecd8e445753ab9e792ebfd1917663f1370e66a2a5eb6f3a34294041dd1a717db 747 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 1 "keys"
@@ -16,4 +15,4 @@ inline vs.jit-wasm/map-count
 inline vs.jit-wasm/map-key
 inline vs.jit-wasm/map-val
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

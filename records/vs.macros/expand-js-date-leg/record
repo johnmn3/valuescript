@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-js-date-leg
 source src/vs/macros.vs
 span sha256:a0f565ba633eb50257c4f917846e83d257dce6bc1c3f1f77a9537a6f62eff0d5 299
-order 236
 module fn fn.wasm sha256:4c9c0f44bf52f10bdd950b29d4b3e631238150f076bfd00704c12a1504a69d0d 3270 kind=1
 leaf fn 0 "s__"
 leaf fn 1 "vs.reader-host/sym"

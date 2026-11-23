@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-date-err
 source src/vs/macros.vs
 span sha256:032e2769e954527954094de3aca580d7b53ba42fa16416c56b81db50c4e48f71 127
-order 233
 module fn fn.wasm sha256:1d221884ce1457e707bced5989ba7aea872a541868f9c8a71dcffb4256405274 1926 kind=1
 leaf fn 0 "throw"
 leaf fn 1 "vs.reader-host/sym"

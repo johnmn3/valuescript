@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-f1-helper
 source src/vs/macros.vs
 span sha256:6107a674867fa867b74c703e26d9d323d8724a43d54e31a8bc1ec6b137ce60c0 2275
-order 326
 module fn fn.wasm sha256:2f245931949ada08b1c6a5368d1ee761b1493136e002ae29dba0a6f96cbe8d75 13988 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.core/LineRange"

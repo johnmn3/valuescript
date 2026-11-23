@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-lzseg
 source src/vs/core.vs
 span sha256:0ad4e7ac5726eceb39a254c3d874c797fc1891e07ffb3544d39f4fcfd31730c3 227
-order 285
 module fn fn.wasm sha256:0b4d74a6380af0a3ef0f81e19c07d69b8abc8164273b1358506bd2d9e4e5ab5d 718 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/prog--seq"

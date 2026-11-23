@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-stage-veto
 source src/vs/macros.vs
 span sha256:c6506771d31b5049d9ec4669427c609ebcf64c083be258a628970b3539581a90 489
-order 345
 module fn fn.wasm sha256:e021eb91b4f20fbe8540900d4c257d2bd12ab0ffc5b71f4007a4af1b128876f7 4736 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"

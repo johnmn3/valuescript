@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-var-add-watch
 source src/vs/core.vs
 span sha256:562b6a511b69695303a7fe4be203c0ddd81175a4c22ab9e1af74dbba5e2168e5 242
-order 873
 module fn fn.wasm sha256:dc394b1419f13e1f6919dad1df741bdae1ed8dadd531c739ac9fa476cb24dded 1113 kind=1
 leaf fn 0 "vs.core/rt-var-flags"
 leaf fn 1 "vs.core/prog--bit-and--2"

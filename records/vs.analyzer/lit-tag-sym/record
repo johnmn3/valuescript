@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/lit-tag-sym
 source src/vs/analyzer.vs
 span sha256:3bc62b757a7f684d8cff7f74175ee26ce258757f21f7ef213cabd4a723cf5656 205
-order 104
 module fn fn.wasm sha256:04d357f59709f21160703c0381463cdd73140b0037bfdb007b6706c326d3bc89 1014 kind=1
 leaf fn 0 "tag"
 leaf fn 1 "vs.analyzer-scope/meta-get"

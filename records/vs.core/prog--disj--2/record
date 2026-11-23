@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--disj--2
 source src/vs/core.vs
 span sha256:dfd60512a60d9875fd83e37f55b8de848797b113e1c944ef05280f7d636d8d32 537
-order 564
 module fn fn.wasm sha256:50db02cf10730c2cb0188289067326bd1da16c2c3a35530e915c68476c0609a8 1147 kind=1
 leaf fn 0 "clojure.lang.IPersistentSet"
 leaf fn 1 "disjoin"

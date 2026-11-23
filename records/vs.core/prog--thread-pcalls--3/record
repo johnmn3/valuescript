@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--thread-pcalls--3
 source src/vs/core.vs
 span sha256:91927487a363cae8cd0610fdb095e375bbd1c30e9918b385e29bee99fcf74d88 80
-order 649
 module fn fn.wasm sha256:b9978222122454b3b06a8c644158a0d80e33d7fd49d5e301bc011fb0ab5ae069 422 kind=1
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-vconj-lin"

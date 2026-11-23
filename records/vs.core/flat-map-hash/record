@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/flat-map-hash
 source src/vs/core.vs
 span sha256:0a40a2f96692ca5b487d8d0aff403da1132746f6dbaf47a717575f06a5e528a9 65
-order 2600
 module fn fn.wasm sha256:ae533f8f814d31dfb1bed83d456ba9468a6b2caea2a9da16b4ab11376fd8c48f 388 kind=1
 leaf fn 0 "vs.core/flat-map-items"
 leaf fn 1 "vs.core/rt-hash-unordered"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

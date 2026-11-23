@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-doto
 source src/vs/macros.vs
 span sha256:a812e91370d3a26bed3e483af01282dbcc042450b4637c1ac53a35f11f526645 50
-order 148
 module fn fn.wasm sha256:d675b06f444feb5aaa2e51403ea7ce84b57a3a87c8e7159601b94abc3ed69ac6 352 kind=1
 leaf fn 0 "vs.macros/doto-core"
 layout none

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-ns
 source src/vs/analyzer.vs
 span sha256:f25738eed5cba5c4d5bcba402191a62726551b8688f68da54cefb0a186a71337 1263
-order 160
 module fn fn.wasm sha256:617ffa10f9f76262a6d98c8df929674a44b614b636887509e7a6d37e0e935796 2741 kind=1
 leaf fn 0 "vs.analyzer-scope/parse-ns-form"
 leaf fn 1 "Expected (ns ...) form"

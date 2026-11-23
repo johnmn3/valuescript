@@ -7,11 +7,11 @@ vs-pos 1 relative
 492 2 4 33 4 51 vs.jit-wasm/ir-lit-kind
 506 2 4 25 4 82
 508 2 4 57 4 64
-521 2 -1 26 -1 42 vs.jit-wasm/w5-bitwise?
+521 2 4 53 4 81 or
 610 2 4 65 4 72
-623 2 -1 26 -1 42 vs.jit-wasm/w5-bitwise?
+623 2 4 53 4 81 or
 712 2 4 73 4 80
-725 2 -1 26 -1 42 vs.jit-wasm/w5-bitwise?
+725 2 4 53 4 81 or
 727 2 3 5 8 19 cond
 728 2 5 7 5 24
 827 2 3 5 8 19 cond
@@ -21,14 +21,12 @@ vs-pos 1 relative
 938 2 3 5 8 19 cond
 940 2 6 34 6 54 vs.jit-wasm/ir-local-slot
 954 2 6 30 6 57
-965 2 6 25 7 87 and
+965 2 -1 9 -1 43 and
 1051 2 7 33 7 83
 1053 2 7 61 7 81 vs.jit-wasm/ir-local-slot
 1067 2 7 49 7 82 vs.jit-wasm/w5-nummark
 1106 2 7 33 7 83
 1160 2 7 30 7 86
-1171 2 6 25 7 87 and
+1171 2 -1 9 -1 43 and
 1175 2 3 5 8 19 cond
-1176 2 -4 3 0 58
-1180 2 3 5 8 19 cond
 1183 0 0 0 0 0

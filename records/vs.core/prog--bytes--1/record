@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog--bytes--1
 source src/vs/core.vs
 span sha256:d4fef8ec26edeff4beff827e4750037708057e11d0392571f813b61742a7639f 72
-order 1822
 module fn fn.wasm sha256:710158c9e0fd91674112950f0a0c6fe7e82b00c47d0ac56cdd0ecfd7f34194b4 498 kind=1
 leaf fn 0 "vs.core/rt-arr-kind"
 leaf fn 1 "values-equal"
 leaf fn 2 ""
 leaf fn 3 "vs.core/rt-bytes"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

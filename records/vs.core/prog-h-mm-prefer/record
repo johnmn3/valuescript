@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-mm-prefer
 source src/vs/core.vs
 span sha256:b44b9301b85df6b4126d5d99a2d0207ceb26448df3125a06eaa4ba7350f41fe3 475
-order 1181
 module fn fn.wasm sha256:1147605401b021a233f793bfcc2148656e4fd2e304378c4026978f91f43027bc 1803 kind=1
 leaf fn 0 "vs.core/prog--nth--2"
 leaf fn 1 "vs.core/prog-h-mm-prefers?"

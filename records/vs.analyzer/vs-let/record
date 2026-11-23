@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-let
 source src/vs/analyzer.vs
 span sha256:326b0be25682948c143549f6fecd880bbe6e0bf514213d6d50edfc5e49e1ae8b 240
-order 47
 module fn fn.wasm sha256:e50e06d2dc07fc55d6b3639683ce1ee50faed140045548215f6341edf416b6f0 698 kind=1
 leaf fn 0 "vs.analyzer/cljs-lowering?"
 leaf fn 1 "vs.analyzer/cljs-let-defs?"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/m08-row-index
 source src/vs/macros.vs
 span sha256:fe474e7c2e6b5d1a04d862e0705955df00e6ebe4ceadeb3bb04f05bf2d465c82 169
-order 393
 module fn fn.wasm sha256:d81289439ddd4e115d7c850d85674ef42ed26a4740f2a29238072e806d9e2e0b 1006 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

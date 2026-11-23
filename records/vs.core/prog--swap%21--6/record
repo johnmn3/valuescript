@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--swap!--6
 source src/vs/core.vs
 span sha256:e77fc90d9288e19a4a1b77127df3bf03c5e23a442eea8236faf0632e0dcb1a81 70
-order 520
 module fn fn.wasm sha256:ec4b36d93ac41a00c150056fe12e94cb5009ead03927a91bf5a167b7c7008d34 618 kind=1
 leaf fn 0 "vs.core/rt-known-swap-fn?"
 leaf fn 1 "vs.core/rt-nil"

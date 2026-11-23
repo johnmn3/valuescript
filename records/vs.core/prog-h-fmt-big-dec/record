@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-fmt-big-dec
 source src/vs/core.vs
 span sha256:2a0782b6cd8323a5dbc279dd37759a725795bf0004978a89219ecd18638eeb5a 264
-order 2248
 module fn fn.wasm sha256:a9f9cc5ecb1af247aecfce0a4d8f8bd3c5ab22e85764f90bd17b280c017da225 650 kind=1
 leaf fn 0 "vs.core/prog-h-fmt-digits"
 leaf fn 1 "vs.core/rt-seqat"
@@ -13,4 +12,4 @@ leaf fn 5 "vs.core/rt-scat"
 inline vs.core/prog-h-fmt-rep
 inline vs.core/prog-h-fmt-sp
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

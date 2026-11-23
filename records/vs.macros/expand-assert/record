@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-assert
 source src/vs/macros.vs
 span sha256:62fcb6c1281c167e75bdbe1bcff47427fe253d5d112f57313e971b76598608fe 603
-order 152
 module fn fn.wasm sha256:6d5de40a98be48c27a65e430c8efa451ecc6e949d756fbebb281512016e955d3 5369 kind=1
 leaf fn 0 "pr-str"
 leaf fn 1 "vs.reader-host/sym"

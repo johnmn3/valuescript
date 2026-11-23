@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/-c2-nth3
 source src/vs/core.vs
 span sha256:d15d36603ba835494fda75f53b8600ac4c43308459757170557e420dce2ab3eb 576
-order 71
 module fn fn.wasm sha256:3ef1e712bb6ddcee8282fb3addf3e61930d322bb43ead78b5c28e28939791045 3192 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/rt-num?"

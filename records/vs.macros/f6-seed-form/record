@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-seed-form
 source src/vs/macros.vs
 span sha256:49dfab60a78dee179c7df1bb03a2d8870d7ebe29ceb56178e89b0c16f986323a 619
-order 357
 module fn fn.wasm sha256:30138a0d715ed0ad81d9b52d52a8ba7ae603a1e3af308d6cd587898f1a6ec4b8 4712 kind=1
 leaf fn 0 "add"
 leaf fn 1 "vs.macros/-strict-eq"

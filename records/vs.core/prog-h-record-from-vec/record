@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-record-from-vec
 source src/vs/core.vs
 span sha256:4e21b4c29a8420daf407767f6329249006ca110552fc08659690332b2e1245c4 516
-order 1680
 module fn fn.wasm sha256:6e56a4e0dde159041137773d46ffa49e33a7bdd4d10819603196a6ea815c6ea5 1069 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "values-equal"

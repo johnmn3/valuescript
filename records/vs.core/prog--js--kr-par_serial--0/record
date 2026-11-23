@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--js--kr-par_serial--0
 source src/vs/core.vs
 span sha256:be2d7a26f24ae22cb80fb744bd2004755d49359fa98cbb12bb03de97efdac01f 94
-order 583
 module fn fn.wasm sha256:cc950e863d621111a5fc4713aba71a329d00e476d34838ff9be73d4f687f94bb 416 kind=1
 leaf fn 0 "vs.core/prog-h-par-place"
 leaf fn 1 "js/kr.runtime_deref"

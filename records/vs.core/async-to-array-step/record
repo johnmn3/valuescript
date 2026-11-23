@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/async-to-array-step
 source src/vs/core.vs
 span sha256:5808a5db7d809b2839709aed1d43a63df74bfc5405129c741a664ba67be184f5 335
-order 76
 module fn fn.wasm sha256:ca313abc22e6d409de27695e9435206d9ca4e0526d365a9e96da4485a42a3a26 515 kind=1
 module clo-fdd88607a1f50770 clo-fdd88607a1f50770.wasm sha256:8fd53c7983692e33b0293f13a4f92d4f7830d8ff2aec703efde73b2392315fed 549 kind=1 cid=clo-fdd88607a1f50770 capc=1 argc=1
 leaf fn 0 "\x02:next"

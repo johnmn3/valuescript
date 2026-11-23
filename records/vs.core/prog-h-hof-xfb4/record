@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-hof-xfb4
 source src/vs/core.vs
 span sha256:36f5cf2ffb8a3582fa24a1396e1f345de803e8bc81a363bc6dc09258e5bd9aff 1262
-order 313
 module fn fn.wasm sha256:a4a03c153330f867a0c13bb812e0925614526cdf319d83786c3234d63a983177 2580 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "less-than"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-acc-onto
 source src/vs/macros.vs
 span sha256:872abdf3dc40c51f765b27c0bf13176fee89e0fef1385104c545107ab74a9620 194
-order 16
 module fn fn.wasm sha256:273f36e5e63fa8d55dda49cbccd5958744dca0e474d151956070875dde7de4d8 636 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

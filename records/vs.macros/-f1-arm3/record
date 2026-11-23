@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-f1-arm3
 source src/vs/macros.vs
 span sha256:7946e01395077868dd75e210b33ef168f775d2bd9fdfa9dca79d423197f98acc 402
-order 322
 module fn fn.wasm sha256:7dd0b2311debfe25a23e713f9362d63d2e00b6042c13b271ed20deea409aa580 4382 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "c"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/line-view-print-items
 source src/vs/core.vs
 span sha256:64d5809a557756c05d58f7f838a13860fbd6fb64b888ad5c63a0d9ebd169a978 296
-order 1523
 module fn fn.wasm sha256:b506d67afd92ae3d52568e8bc70b02186f9ba5ff8d071139fb6d5fd4e7423d8f 831 kind=1
 leaf fn 0 "vs.core/line-view-count"
 leaf fn 1 ""

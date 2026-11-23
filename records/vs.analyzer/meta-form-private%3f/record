@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/meta-form-private?
 source src/vs/analyzer.vs
 span sha256:e04738499355f1e504f5281a3d94705092421d4d8b6c912536520fad62139889 774
-order 96
 module fn fn.wasm sha256:299282ce0b7da37d5232829b9ee17f0217aa008c9824ed70881fe31c64c833af 2212 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

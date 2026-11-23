@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-stmt
 source src/vs/analyzer.vs
 span sha256:3e774ca02d598872a13679ddb76d07ed175e1df2cf18cffbea1618b4eb5037b9 96
-order 39
 module fn fn.wasm sha256:bee4c9cc6770b0d7e32d9defe7ebce8308a4ea33e9005d08dd055388a550add2 524 kind=1
 leaf fn 0 "vs.analyzer/vs-stmt-form"
 layout value

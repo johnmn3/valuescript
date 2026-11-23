@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-typed-cname
 source src/vs/core.vs
 span sha256:91c7abb09a2287523b9e39c8b0d9f3837b34fd0da1bdc13d4fb47bca85f5e162 227
-order 1695
 module fn fn.wasm sha256:24eef19911ab851ea55c7afe1bd55141dc3b2824f6177820a522731f668affa2 855 kind=1
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "vs.core/rt-nil"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.ir/vs-emit-ir-inner
 source src/vs/ir.vs
 span sha256:8a425541ce8b05e9faf7d59d89c25a86435604c2dbfe01b233d82413232b8598 2835
-order 53
 module fn fn.wasm sha256:1ec3689d7a98934b3f6b41f39f4441badb7e2fd3ad1a8cc441c2363b2168dda4 4613 kind=1
 leaf fn 0 "vs.ir/js-number?"
 leaf fn 1 "vs.ir/__vs-anodeViewOf"
@@ -71,4 +70,4 @@ leaf fn 63 "ex-info"
 leaf fn 64 "throw-error"
 inline vs.ir/vs-ir-node
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

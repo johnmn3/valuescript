@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-f1-mentions?
 source src/vs/macros.vs
 span sha256:c06c5869e85f15a92699b56efb1de3fdbe48b1ffc4a952a9ebca6ce649f19f49 309
-order 304
 module fn fn.wasm sha256:f8f6b1085db5d59edaf5b15ba4f62b5cc0a2b45a62bc93106ba06da94166b6af 1827 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 "vs.form-runtime/isList"

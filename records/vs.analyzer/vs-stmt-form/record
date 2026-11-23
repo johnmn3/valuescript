@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-stmt-form
 source src/vs/analyzer.vs
 span sha256:17ee0928b04d81366261e04fa356c624b63a01d5bbced9455c9848b468c4bb7f 1091
-order 38
 module fn fn.wasm sha256:3c645819121855c3decb9c4806c12b765b8be528182ad113aae3b1826482a3e9 8288 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-repl--pst--0
 source src/vs/core.vs
 span sha256:f10b188da05b476ed1ba482a20efc4b66486f9310a97545d93a7406790d8b62f 88
-order 1596
 module fn fn.wasm sha256:40fc955a3d6979eb3f1c7c4b53bafe847a5ec3a531762f167666fd66f16c4edf 421 kind=1
 leaf fn 0 "*e"
 leaf fn 1 "vs.core/rt-nil"

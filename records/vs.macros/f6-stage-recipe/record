@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-stage-recipe
 source src/vs/macros.vs
 span sha256:97c47a90ecf8adbfcb9067f8e19d3a2a956d8f993580a07f40d21e075bedde11 921
-order 349
 module fn fn.wasm sha256:8b3cc432cd4911b2e81f1f478d6f8456237aafba41a526f6e4de57650269b0af 9354 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"

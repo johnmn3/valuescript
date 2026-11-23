@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-walk--keywordize-keys
 source src/vs/core.vs
 span sha256:b3e88458ff9e80383b09280bb822e33d37a372c3ffed95441da5c858f8e3d4ec 82
-order 920
 module fn fn.wasm sha256:6f98efbcbb09ac0613abcd63d4de936ff392fa037f4b3b5eb2137c3753375f44 571 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-walk-kids"

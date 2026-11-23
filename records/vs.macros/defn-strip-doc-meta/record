@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/defn-strip-doc-meta
 source src/vs/macros.vs
 span sha256:f47ab1a95e1186ffc0e19fc765abd047c29fe421c01021c1f16df49b2d8fbd07 169
-order 136
 module fn fn.wasm sha256:ba882b109efb0bbf2ffefbac6b40a685491462603b74ceced4e6127fb35b46f7 677 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/-tail-of"

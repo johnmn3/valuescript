@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-par-safe-step?
 source src/vs/macros.vs
 span sha256:09034f9b559a651c0cf31bc7ce48b3641b24b031e37cfc38a5ad583815f80dbd 112
-order 270
 module fn fn.wasm sha256:6e4eb38702f47356bf6f41baebb702218f145a3dbe44cff1ba6fb7d7f4da1380 558 kind=1
 leaf fn 0 "vs.macros/-step-head-name"
 leaf fn 1 "vs.macros/-par-safe-head?"

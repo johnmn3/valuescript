@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-set--difference--&
 source src/vs/core.vs
 span sha256:8e3112bc9cfccb7453835494d8393a2b22e1f049d1d2b58dd862a782527a3162 218
-order 904
 module fn fn.wasm sha256:53d47ea462df4032b67b17fe00319a6a6548a46dc590a355649d95aa88d10d5e 1091 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-map?"

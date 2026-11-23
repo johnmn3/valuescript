@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/vs-instance?
 source src/vs/core.vs
 span sha256:76514933f3bf558ddf95a2e4b598738e4409098130fdd103342199df554a7891 108
-order 160
 module fn fn.wasm sha256:6e39c1f2346b7b9e375eac65474459af99b4fa9da8b8c7212c91bdd38cbfb473 354 kind=1
 leaf fn 0 "vs.core/host-instance"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

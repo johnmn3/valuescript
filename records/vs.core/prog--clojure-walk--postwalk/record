@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-walk--postwalk
 source src/vs/core.vs
 span sha256:72124c4212e25410b867d223df477550314328eb540ab3f6a8a9ddfdbf02a58b 76
-order 918
 module fn fn.wasm sha256:2169772f8d3698eea741ee86d9b06c787fa29b9d00e30872014a55aa39afbfe1 563 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-walk-kids"

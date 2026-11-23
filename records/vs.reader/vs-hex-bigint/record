@@ -2,7 +2,6 @@ vs-record 1
 name vs.reader/vs-hex-bigint
 source src/vs/reader.vs
 span sha256:dd630985083e62b4bf1cd155894fea980ab00c7a0659701aa91fc4a5f7c4d7f8 238
-order 59
 module fn fn.wasm sha256:5dd7f025f2c2c3957352ac487fd32da4fe71e40c7a872eca0d7a46774159dc4c 1317 kind=1
 leaf fn 0 "subs"
 leaf fn 1 "-"
@@ -16,4 +15,4 @@ leaf fn 8 "str"
 leaf fn 9 "vs.reader/bigint-literal"
 inline vs.reader/vs-radix-decimal
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

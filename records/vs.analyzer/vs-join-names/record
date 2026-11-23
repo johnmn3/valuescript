@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-join-names
 source src/vs/analyzer.vs
 span sha256:ef4428cbdd7e2ba778a49261808b22aa3d47d630fc8ccbd96a0981c90801226c 207
-order 767
 module fn fn.wasm sha256:c5cd2fadbd591edfec481f9879cfd0d1d57e05262bd4122fe93ef72084722e89 834 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 ""

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/transducify-auto-par
 source src/vs/macros.vs
 span sha256:15cea74dc519c2a0421a83f1577314df9467b842f4843ad1f9840b7dc1cb94d4 441
-order 278
 module fn fn.wasm sha256:c1e818e05bcc11bf842965ec9d71cd538a3a74515c8f5e0cda00a4fef4c4be15 2161 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

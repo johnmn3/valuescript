@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-c9-slice
 source src/vs/core.vs
 span sha256:b12bd58af3f8ff37f5ce979963145e8629a5e3e213765850e4cb06fe666f97e5 561
-order 1065
 module fn fn.wasm sha256:e6cbb2f111d41f171a47e7fe3cecd75840eefe6ae5fd96dfaa438c7070a0ac5b 2821 kind=1
 leaf fn 0 "vs.core/prog-h-c9-step"
 leaf fn 1 "vs.core/rt-nil?"

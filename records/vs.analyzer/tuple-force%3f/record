@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/tuple-force?
 source src/vs/analyzer.vs
 span sha256:d345762270b29d65f2c52ec7eddd8a8fe45f933237fc905109fc33e048862f0c 242
-order 20
 module fn fn.wasm sha256:abe9fac6d59499e6bf8a817b49974d670ab588ca3f747af6ccdd4357e85dfe7e 1397 kind=1
 leaf fn 0 "VS_TUPLE"
 leaf fn 1 "System/getenv"

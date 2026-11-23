@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-analyze-macro-call
 source src/vs/analyzer.vs
 span sha256:636579c9708d3197b6026b32120213e226dca080a0dd06f819cd2f4b2e0f5afd 5583
-order 152
 module fn fn.wasm sha256:59e024264974428698fc22294769b0667b74ec0963a46e55ccfdd9fdd3363a3d 6892 kind=1
 leaf fn 0 "vs.analyzer/macro-head-name"
 leaf fn 1 "js-nth"

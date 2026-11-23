@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-cmp-and
 source src/vs/macros.vs
 span sha256:4cd7f857513ff07fa1a01d25ed7e74f17d3508fad2358f9e187253c82d1e9e3b 121
-order 128
 module fn fn.wasm sha256:6b5fab64240530c6b52f639396f6546fd3a30802f909caf251750f0dc770d626 894 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"

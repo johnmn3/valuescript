@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-jindex-needle
 source src/vs/core.vs
 span sha256:feb560c5a5bf2c294a2b0fe1b5c045d1a8ff8f2728d5c18f98bb0b90693e134f 165
-order 990
 module fn fn.wasm sha256:da1832417c63954210a46e01fe61abe9ef400ce9f39898137877bb8b54ceb31b 769 kind=1
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-char?"

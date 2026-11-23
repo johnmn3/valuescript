@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-future-cancelled?
 source src/vs/core.vs
 span sha256:bfe108f2212e138d93233231048113d022a23cfd8a1164af5cbb6dfad9ce4db0 229
-order 681
 module fn fn.wasm sha256:7dee1c69e81ef9cf31e9d8e80258475272a3c383e21324038fab6abae4286e34 1026 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

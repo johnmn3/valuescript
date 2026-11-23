@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/line-range-of
 source src/vs/core.vs
 span sha256:ec9e2dfdfd25ab2a9aae40d7cc878240ff14bc341b5eb5a0cf573dc548ee7355 263
-order 1002
 module fn fn.wasm sha256:6ee9f83dd93e1f5dd62b04ec660449bf57ea2c62ac948661e4d44ed0dfd31dd9 1930 kind=1
 leaf fn 0 "vs.core/line-range-leaf?"
 leaf fn 1 "vs.core/rt-strlen"

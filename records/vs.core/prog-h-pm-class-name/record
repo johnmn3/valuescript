@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-pm-class-name
 source src/vs/core.vs
 span sha256:e4a17b3e8cc8d02079481069357308f98b050fd3f1768c1d71202102718106a8 357
-order 1035
 module fn fn.wasm sha256:a1ff59dce4bbd7c82878fe609442cafc63be7b996cf17a80a6bc179a6746444f 1858 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"

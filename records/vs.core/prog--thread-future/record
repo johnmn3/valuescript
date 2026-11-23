@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--thread-future
 source src/vs/core.vs
 span sha256:14cce7907aae537623646f8bc8ec6c14cf7a7421bc1064cffdcd81eb1b395773 1442
-order 456
 module fn fn.wasm sha256:7da33bc532690b077b7ad8fd8d78810803ad272a7412aec5b65ad85395b3aca4 1244 kind=1
 leaf fn 0 "vs.core/prog-h-pool-closed?"
 leaf fn 1 "java.util.concurrent.RejectedExecutionException"

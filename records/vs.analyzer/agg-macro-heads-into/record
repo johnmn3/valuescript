@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/agg-macro-heads-into
 source src/vs/analyzer.vs
 span sha256:9a1f9b3f8547942e71ad5024a3cfd94fa679d221a454f83362d256a211fb5f46 808
-order 341
 module fn fn.wasm sha256:f23eb0579970b6e4e408add10cbd6b46f6feed241364acd590bc5807501150ae 1864 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

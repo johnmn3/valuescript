@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-helper-forms
 source src/vs/analyzer.vs
 span sha256:939c4b9ed73050ecc76f6fd8f573b2f622ce86a9c668e69df4140d8b1925cff1 104
-order 529
 module fn fn.wasm sha256:735c2bdacf97f2d0ae7b4151330a4d0ed1e39de9ef40f9aee7985ec15d10dfa6 776 kind=1
 leaf fn 0 "(def __row-tk nil) (def __row-mk (fn [a b c d] [a b c d])) "
 leaf fn 1 "(def __row-tk \""

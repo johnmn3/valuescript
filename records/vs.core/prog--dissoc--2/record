@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--dissoc--2
 source src/vs/core.vs
 span sha256:f15aa5588053b7f688abd29f1f156ca4e24050808bf1064f22eec458ab7ebd27 928
-order 563
 module fn fn.wasm sha256:0cee68d8a4f9d39cdb557602fb73bfa1647d250d874f8b2a6c793ff0eee4c1df 1643 kind=1
 leaf fn 0 "clojure.lang.IPersistentMap"
 leaf fn 1 "without"

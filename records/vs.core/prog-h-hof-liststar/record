@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-hof-liststar
 source src/vs/core.vs
 span sha256:fb40adcd2cae29489043fd0d7676687e9cb9c5996774178869c7c327ca88f023 206
-order 321
 module fn fn.wasm sha256:ec607a94276ce68b6f854148d2b2b6d8191325293412fa18e3cf32881005f2fe 667 kind=1
 leaf fn 0 "vs.core/rt-hof-at"
 leaf fn 1 "vs.core/prog--seq"

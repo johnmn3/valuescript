@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-step-kind
 source src/vs/analyzer.vs
 span sha256:ad63abd539dd95d4889a2515cb6e46407d6e1ede5e3bb516974ee9ff515c5f7b 333
-order 290
 module fn fn.wasm sha256:17aad9429e75844fc968b68813fb863bf8dd0e179d152d67a106a733334e2b9b 1486 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

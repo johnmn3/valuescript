@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer-scope/nsmod-alias
 source src/vs/analyzer_scope.vs
 span sha256:74802369ed83677860899cfa5dd95bd2997a9f068f7dee2b3350d1b530ad2c5d 46
-order 124
 module fn fn.wasm sha256:f3b2a0c7996641f4e8fef117607081ee3b02ebf61148a179e800548cde66b7bc 391 kind=1
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

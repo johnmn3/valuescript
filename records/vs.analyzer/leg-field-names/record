@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/leg-field-names
 source src/vs/analyzer.vs
 span sha256:a6f2f4eb8bd6341d790e4aab1c043b42e5a8b2ea7e8ba0dc46aca5b51be761ec 296
-order 169
 module fn fn.wasm sha256:abfa9cff6f21b242a30d99bf0f9539e78ad2ee49dbe7e8f8aff532ad7ffd43fe 916 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

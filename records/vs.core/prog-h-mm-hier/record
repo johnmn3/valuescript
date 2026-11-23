@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-mm-hier
 source src/vs/core.vs
 span sha256:21063be734f4758a9b30cb8a7f633f749274cefe721c410ae7f40dd82d8280f7 140
-order 1170
 module fn fn.wasm sha256:5126a158e3ef28452198437c5ddf6292b62e71e6fb65e4083ee8218be0440053 987 kind=1
 leaf fn 0 "vs.core/prog--nth--2"
 leaf fn 1 "vs.core/rt-nil?"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--group-by--2
 source src/vs/core.vs
 span sha256:93cd20c2881d496331727229e64771bf0a1ead9bc34d05e716cbfc6a3156b7f0 522
-order 535
 module fn fn.wasm sha256:f9ef656db837d085db9b0d27099296f7ec5c26ceca9a1f0379c2955c20e4e5c7 1065 kind=1
 leaf fn 0 "vs.core/rt-items"
 leaf fn 1 "vs.core/rt-lix"

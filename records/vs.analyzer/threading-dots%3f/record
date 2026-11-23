@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/threading-dots?
 source src/vs/analyzer.vs
 span sha256:60d60575cc8add4a73efcaf7a94dd271c2e35f6ac957757847469f423114e8a2 211
-order 209
 module fn fn.wasm sha256:29c53a110956fc1e93701a8a1f35879f147fa4c959be7803dd208115b88d8d2b 1029 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 ".."

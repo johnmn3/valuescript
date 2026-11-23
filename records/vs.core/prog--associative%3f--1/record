@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--associative?--1
 source src/vs/core.vs
 span sha256:977bca141b9cb8ec8c2d93d86b9c06b9ce21690374fa1a0771d9611d12e9b320 208
-order 220
 module fn fn.wasm sha256:61ffeb66b485ebe7def8a3a7db1c1c4398670fa6795c146adc8ae0bb65dceaf6 1992 kind=1
 leaf fn 0 "clojure.lang.Associative"
 leaf fn 1 "vs.core/prog-h-implements?"

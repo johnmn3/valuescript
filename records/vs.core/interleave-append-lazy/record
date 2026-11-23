@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/interleave-append-lazy
 source src/vs/core.vs
 span sha256:b58fc59864574ae89bd950dd2e8bcb64c1e4a8fb48c38d8de4455696c62fc40d 542
-order 140
 module fn fn.wasm sha256:c9d1de70a787155c27d3064828b2267c22484825518f76708759a43292519641 435 kind=1
 module clo-18b9b514495ac1ec clo-18b9b514495ac1ec.wasm sha256:6dc0639861c9dfc1df68c9fcd404614a9bafc4639ab8b120feb5a8c958dcb9ad 2051 kind=1 cid=clo-18b9b514495ac1ec capc=2 argc=0
 leaf fn 0 "clo-18b9b514495ac1ec"

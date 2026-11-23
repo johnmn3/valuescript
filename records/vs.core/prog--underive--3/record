@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--underive--3
 source src/vs/core.vs
 span sha256:f25fc170bab7b8105481db908a9337e296e88dd370c082371c6b19d1ae0c4bc7 854
-order 855
 module fn fn.wasm sha256:ad05436b29eeb19f1206b144fe69bc24dc7f89bb358c0f1bd18efbe6851eeced 3193 kind=1
 leaf fn 0 "\x02:parents"
 leaf fn 1 "vs.core/rt-nil"

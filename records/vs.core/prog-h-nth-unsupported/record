@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-nth-unsupported
 source src/vs/core.vs
 span sha256:1619f9a9ad5fc1e580f9f03898266e2635b6b38edce0518eb664b4f5508752e7 296
-order 1222
 module fn fn.wasm sha256:a8054484c7bb4d146ebe5cf7df00814a106a926d116f7daaf4ca92c86b69b638 803 kind=1
 leaf fn 0 "vs.core/prog-h-class-name"
 leaf fn 1 "."

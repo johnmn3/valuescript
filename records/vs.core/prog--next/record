@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--next
 source src/vs/core.vs
 span sha256:333cd8ca94881f1cd43664978456ec4b429e89570894dda610843dbab22b26b9 571
-order 93
 module fn fn.wasm sha256:e3248ce59b82a02b20ffc0d0ac556bac964ec1c3a40ef12cb549fee2ac6a9b66 2208 kind=1
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "seq"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-date-iso-form
 source src/vs/macros.vs
 span sha256:f3a5ed6179af32257b15c6e6df7bcd7fa46bdc67e5485d251d5ed15ed75ace09 2359
-order 235
 module fn fn.wasm sha256:4c872294e2086017a9a80d3edd193de33701176e3395943d8f3c0425de9e745a 10732 kind=1
 leaf fn 0 "d__"
 leaf fn 1 "vs.reader-host/sym"

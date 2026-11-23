@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-str1n
 source src/vs/core.vs
 span sha256:a2a6df078b44821622d9f9647682b1ef76a03334e5a4ee18676c7155f9f494c5 68
-order 972
 module fn fn.wasm sha256:7eadea6403affcee89fd6eabedc654a2139303dd5c0bcba8348d571b7500cc4f 488 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-str1"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-lzxf
 source src/vs/core.vs
 span sha256:9435a7c5d8584134a0c22922181a83bf0506393f68587cc1a1f9e0e4d4479d5e 668
-order 262
 module fn fn.wasm sha256:d7f4807b5f9a2538d3ab3e655a2dd17f51b71e4590d48c7104bd6347ee49efb9 431 kind=1
 module clo-070c880c51cc6dd2 clo-070c880c51cc6dd2.wasm sha256:dee11a323522c9a58cd9b114eaff59253aba18ebdc7e9cf96332ff9d7d8c359d 2029 kind=1 cid=clo-070c880c51cc6dd2 capc=3 argc=0
 leaf fn 0 "clo-070c880c51cc6dd2"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-derefable?
 source src/vs/core.vs
 span sha256:0def370e9e4a7edc89de1de75243c06de22a56dbd1ecf1649b72e4d3b8698a18 312
-order 23
 module fn fn.wasm sha256:f1d6ab33767cf9515025d7cb9a910ad008226408ce6f7b80190a36b3db1149cc 978 kind=1
 leaf fn 0 "vs.core/prog-h-vfuture?"
 leaf fn 1 "vs.core/-atom-or-volatile?"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-let-bind0!
 source src/vs/analyzer.vs
 span sha256:ce3f3084a51776e6c1d53f662a8dfe89a4ba745d9ca9fb64076c62c331094543 2682
-order 43
 module fn fn.wasm sha256:eee37768b6bd277857ecff151f77be5d50e674cd5263fcd0c664be676671a2d0 1764 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"

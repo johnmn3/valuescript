@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--into-array--1
 source src/vs/core.vs
 span sha256:a20ea0a25fc48f86e4d9ef0ae7971405e9561e1aa381c2469a6bd7634ee06b35 147
-order 1241
 module fn fn.wasm sha256:b901c7991aa7dd6104ae26ca3392d6498d638462cfe410c823a192e873a727fc 1631 kind=1
 leaf fn 0 "vs.core/prog--first"
 leaf fn 1 "vs.core/rt-nil?"

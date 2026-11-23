@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/def-meta-form
 source src/vs/analyzer.vs
 span sha256:7dbbb3509d2791b4832d8212023b9f77a5c94c17303bc50f8014fcc72aaa57bb 30
-order 85
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
 leaf value 0 "atom"
 layout none

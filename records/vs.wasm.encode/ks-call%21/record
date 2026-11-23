@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.encode/ks-call!
 source src/vs/wasm/encode.vs
 span sha256:d0998cabac73a52f4ace8934e186ad979b3cba5adc1fbd01a467730397c1b3e8 258
-order 76
 module fn fn.wasm sha256:6c991cdd2c616f0016443ddfe82da0ccd9326af33e53c31dbcd05b283730d294 1294 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.compiler-utils/form-index-of"
@@ -27,4 +26,4 @@ inline vs.wasm.encode/fn-row
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/uleb!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-assoc!
 source src/vs/core.vs
 span sha256:9c3e8686d8ea6730479cd5abecdde20e07fca78ec6a43aac303cf319b4c68b42 521
-order 1132
 module fn fn.wasm sha256:b41133d0477413fe1865e207a1ffd4a027e1aca1ba5be190d12cfee30bda6836 2408 kind=1
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-arr-kind"

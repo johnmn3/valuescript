@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-rev
 source src/vs/analyzer.vs
 span sha256:b51e1e43d5e6b76ae3bd5a4006b198c7ec0abb21d5e50390ab952ae406dce533 170
-order 292
 module fn fn.wasm sha256:bd0d2ac5ee796225b963257d966a4897f4a999630c619d3d123dbd3e638a78a6 730 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

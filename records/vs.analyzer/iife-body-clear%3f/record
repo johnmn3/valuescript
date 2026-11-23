@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/iife-body-clear?
 source src/vs/analyzer.vs
 span sha256:02f8078551086202394ddca8e9be801d7640abe0d75e868025313c974b23c202 241
-order 225
 module fn fn.wasm sha256:5ae201816ba916ec44c35cf30a5298825ad69ca0796784feeb87b31a0faf8879 715 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

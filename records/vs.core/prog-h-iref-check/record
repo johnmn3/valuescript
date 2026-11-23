@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-iref-check
 source src/vs/core.vs
 span sha256:9d8a698549cae64efa0ad3074a8cb1eae62172d306fb366538fa48465bebbaac 243
-order 733
 module fn fn.wasm sha256:b6bc6b00ff849f280e51ebe950acb240d1b84fea7642b2efb0819ae16d22283d 658 kind=1
 leaf fn 0 "vs.core/-volatile?"
 leaf fn 1 "java.lang.ClassCastException"

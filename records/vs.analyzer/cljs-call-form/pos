@@ -44,9 +44,9 @@ vs-pos 1 relative
 2364 2 13 98 13 110
 2374 2 13 77 13 111 vs.analyzer/cljs-path-form
 2680 2 13 39 13 112 vs.analyzer/accumulator-2
-2707 2 13 24 14 59 vs.analyzer/__vs-jsConcat
+2707 2 -7 11 -7 30 vs.analyzer/__vs-jsConcat
 2709 2 -7 11 -7 30 vs.analyzer/form-slice
-3143 2 13 24 14 59 vs.analyzer/__vs-jsConcat
+3143 2 -7 11 -7 30 vs.analyzer/__vs-jsConcat
 3692 2 13 13 14 60
 3699 2 11 9 20 65
 3700 2 15 22 15 36 vs.analyzer/cljs-dots

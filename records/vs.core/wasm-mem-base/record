@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/wasm-mem-base
 source src/vs/core.vs
 span sha256:1651c911787f99be543a3034a9cd02fec5b0e1fa588bf25d6c01706e9eae6c3d 374
-order 1267
 module fn fn.wasm sha256:8d4a7f26f7320499707bf73d8d43cdbcd179ef9cfead21b9e228e328e28a7456 1625 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/wasm-mem-scratch-base"

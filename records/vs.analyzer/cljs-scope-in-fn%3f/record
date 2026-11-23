@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/cljs-scope-in-fn?
 source src/vs/analyzer.vs
 span sha256:2b5f6a50a486fbd907ec5663b90e558c925f3ef2cc3e3ad9f8dfbbb61011370c 177
-order 1076
 module fn fn.wasm sha256:53107fb0cf0a11cf6bf1a19d324f4561d298cd8775e3095e9fe842bd26620d58 705 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-fn?"
 leaf fn 1 "vs.analyzer-scope/sc-parent"

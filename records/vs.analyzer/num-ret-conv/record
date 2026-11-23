@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/num-ret-conv
 source src/vs/analyzer.vs
 span sha256:9944e7611a39e6df0f3ba348780c21c8e1608033bcf322e2726ab721a5954734 363
-order 118
 module fn fn.wasm sha256:cd3daf42955d7724801f6a0a4da825950b5c071d867e19c18715a2d7d02c2cd7 2000 kind=1
 leaf fn 0 "vs.analyzer/num-ns?"
 leaf fn 1 "_meta"

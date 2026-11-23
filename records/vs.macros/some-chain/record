@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/some-chain
 source src/vs/macros.vs
 span sha256:10f26e16a3335426659190cd8f797238bb50835f7f1bc177719bc3bff408afbe 737
-order 75
 module fn fn.wasm sha256:41250a8dd059ba2e0a28295e1ab31195a02e0f96fc423897164fd1680827cf43 4055 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

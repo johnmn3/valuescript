@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-prim-kind
 source src/vs/core.vs
 span sha256:d7b56b77e24e916ffee4a826c0ec30676fabc86e19f6da92e0ccccffe508203e 212
-order 2950
 module fn fn.wasm sha256:d1102bf4904c36eb461eaa1235619790892dfcca89340b66a428dd752c475615 1955 kind=1
 leaf fn 0 "byte"
 leaf fn 1 "values-equal"
@@ -24,4 +23,4 @@ leaf fn 16 "vs.core/rt-vconj"
 leaf fn 17 "vs.core/rt-var-set!"
 inline vs.core/prog-h-arr-class-kind
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

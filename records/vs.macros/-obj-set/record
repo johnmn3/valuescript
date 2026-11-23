@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-obj-set
 source src/vs/macros.vs
 span sha256:ce7bb8a26c1de7c87f5b0c475615480531d5bcfacfdce30d3479a7ac1ec2e7bf 44
-order 1
 module fn fn.wasm sha256:3133e9bab6bb01f76bdfdaf301b67675086d367579e08d88b8680e85acbfa087 573 kind=1
 leaf fn 0 "vs.core/rt-store!"
 leaf fn 1 "vs.core/rt-acc-set"

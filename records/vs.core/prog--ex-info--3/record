@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--ex-info--3
 source src/vs/core.vs
 span sha256:4ab757486f707e9d3f502b518f6909d2d4aa3d2c93b3a3e9c0481acefc32f510 222
-order 895
 module fn fn.wasm sha256:c6857571285de579da7004f3f4495c61d655b350d58c65e0203a326d6d9f61c5 768 kind=1
 leaf fn 0 "vs.core/prog-h-pr-install!"
 leaf fn 1 "vs.core/rt-map0"

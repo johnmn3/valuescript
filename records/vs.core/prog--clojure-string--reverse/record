@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-string--reverse
 source src/vs/core.vs
 span sha256:c4a3701deb4fef6134d607f5c10f481f75c7610a09cf426a54a37f8ece4190c0 435
-order 898
 module fn fn.wasm sha256:dffa29a64ab551b73197b17b69ace45943291dd6b8af321bf51bbc7cdc0de68f 1340 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"

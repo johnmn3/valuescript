@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--key--1
 source src/vs/core.vs
 span sha256:d74aea0332564f29f07c828be1c6694cd5f74427faa37d8c1e5f6bb11a8e8f32 437
-order 119
 module fn fn.wasm sha256:200f26502903ea223898315a23317a4eeaa5ce9a99d7bf24565ff792b9b49c9c 977 kind=1
 leaf fn 0 "clojure.lang.IMapEntry"
 leaf fn 1 "key"

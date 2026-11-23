@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-doc-chunk
 source src/vs/core.vs
 span sha256:6e79a95b32c2a8b0b9e4d40191f34600f657022ae3212ef680ee30ed4cf496f7 187
-order 1638
 module fn fn.wasm sha256:17c801cd96fc02a41de115674a264602134e05498c97cecfd91e759260fe2609 628 kind=1
 leaf fn 0 " vs-doc-chunk "
 leaf fn 1 "vs.core/prog-h-str1"

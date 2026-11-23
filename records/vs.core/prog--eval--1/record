@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--eval--1
 source src/vs/core.vs
 span sha256:70589a18e8cc35fe19d8bd23fd14350350c4851551cebecd79ae900305c6ba79 70
-order 939
 module fn fn.wasm sha256:84f3bc4a895a37dff4bfe0cb71e58d7970092ea09fff7ca2a422509c064bb382 873 kind=1
 leaf fn 0 " vs-repl"
 leaf fn 1 "vs.core/rt-var-find"

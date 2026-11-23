@@ -2,8 +2,7 @@ vs-record 1
 name vs.ir/vs-init-ir
 source src/vs/ir.vs
 span sha256:4123f95d1fde7133f1c3b0ff2a8a29a9eb148f6e0ef5a0020a2a51b6c64c4314 34
-order 85
 module fn fn.wasm sha256:7ae1e630781039e041b6b69f66b0f3be4d0909f7e2f0b776a69c80455bf9f53f 346 kind=1
 leaf fn 0 "vs.ir/__vs-initIR"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

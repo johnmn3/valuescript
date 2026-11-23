@@ -37,7 +37,7 @@ vs-pos 1 relative
 1218 2 11 5 11 70
 1235 2 10 3 45 59
 1236 2 12 5 12 58
-1238 2 12 41 12 47 vs.jit.runtime-abi/ra-r
+1238 2 -23 13 -20 31 vs.jit.runtime-abi/ra-r
 1247 2 12 48 12 55 vs.jit.runtime-abi/ra-bi
 1263 2 12 5 12 58
 1274 2 10 3 45 59
@@ -48,7 +48,7 @@ vs-pos 1 relative
 1313 2 10 3 45 59
 1314 2 14 5 14 58
 1316 2 14 41 14 47 vs.jit.runtime-abi/ra-h
-1325 2 14 48 14 55 vs.jit.runtime-abi/wh-c0
+1325 2 -443 29 -443 70
 1340 2 14 5 14 58
 1351 2 10 3 45 59
 1352 2 15 5 15 58

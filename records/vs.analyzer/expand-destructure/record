@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/expand-destructure
 source src/vs/analyzer.vs
 span sha256:f882d022f4ea5f1811cfd414e5d2465a3a7c80dc49517b5511e8c328e367e7f8 76
-order 220
 module fn fn.wasm sha256:60d906694d0b384d62bec33dd40c0d2528aa49452c998253cab24819f9b4404f 423 kind=1
 leaf fn 0 "vs.analyzer/ed-go"
 leaf fn 1 "js-nth"

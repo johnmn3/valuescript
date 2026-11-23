@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-complement
 source src/vs/core.vs
 span sha256:20783cf71762089326a60d833ae9ee7f879e9ef0fdc334ec22e2df1343b0daf2 716
-order 17
 module fn fn.wasm sha256:8986048e13ea393c1776f7a914294cf004d2a11989e7df587769c3885b776a90 416 kind=1
 module clo-dcb43d7b129023dc clo-dcb43d7b129023dc.wasm sha256:3c99dd80917546185619409547731ce777b1f6c5c9d0efc0bd5e41f71d128a1e 1309 kind=1 cid=clo-dcb43d7b129023dc capc=1 argc=1
 leaf fn 0 "clo-dcb43d7b129023dc"

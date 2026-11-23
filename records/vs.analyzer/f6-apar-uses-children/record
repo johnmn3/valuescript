@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6-apar-uses-children
 source src/vs/analyzer.vs
 span sha256:4e4e75ce8e28d87e2afe8ff5c69230a83a69afc11ed09db42eb1ed5e5b8880cc 189
-order 389
 module fn fn.wasm sha256:6d84d910de4990a561b2402c30703d0ed52dd7a0f39987d97c2cbaef7ae3368b 762 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

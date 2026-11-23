@@ -2,9 +2,8 @@ vs-record 1
 name vs.jit-wasm/ir-interop-kind
 source src/vs/jit_wasm.vs
 span sha256:7eea9ee57a45fdd2e430ecd8473fc559abf518d4aafa8c89b3cf24f74fe876f3 50
-order 31
 module fn fn.wasm sha256:c9f985a94496d50f680728e8226bd2a3d73719cd1fe5d70e1facd1b4eac8aec0 361 kind=1
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

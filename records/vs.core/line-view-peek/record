@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/line-view-peek
 source src/vs/core.vs
 span sha256:b89e4338f2a0ea13254ef9f0b1cfe3c232243b0fc488a09d236b2e85f7545e0c 120
-order 1516
 module fn fn.wasm sha256:9fc9c41ab2a17e8734cbeef05fff342fb23bf8888002165af35182a5254665c9 616 kind=1
 leaf fn 0 "vs.core/line-view-count"
 leaf fn 1 "values-equal"

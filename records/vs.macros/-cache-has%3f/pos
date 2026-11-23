@@ -3,8 +3,6 @@ vs-pos 1 relative
 341 2 2 24 2 34
 535 2 2 13 2 35
 542 2 2 3 2 36 vs.macros/-truthy?
-584 2 -18 100 -18 107 vs.macros/-acc0
-589 2 2 3 2 36 vs.macros/-truthy?
-609 2 -16 30 -15 81 vs.macros/-acc-push
-680 2 2 3 2 36 vs.macros/-truthy?
+883 2 -4 75 -4 141
+887 2 2 3 2 36 vs.macros/-truthy?
 1004 0 0 0 0 0

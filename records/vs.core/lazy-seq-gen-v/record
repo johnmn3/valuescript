@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/lazy-seq-gen-v
 source src/vs/core.vs
 span sha256:152712b7f980b64246b7a532de51c9b4cb2c917fb72c81f57663052fd485b3d9 799
-order 73
 module fn fn.wasm sha256:8e28e4780ff716ae9dea6274393cc211d7a799c9b339dfc4c710e66e3aca3b7d 1870 kind=1
 module clo-076516a4a305c0b9 clo-076516a4a305c0b9.wasm sha256:1b7a79dce97a5c27bb05e605c2fe6464d2d69d93f75b01761ad8dde09080a5ba 349 kind=1 cid=clo-076516a4a305c0b9 capc=3 argc=0
 leaf fn 0 "vs.core/frame-create"
@@ -15,4 +14,4 @@ leaf fn 6 "vs.core/rt-addr"
 leaf clo-076516a4a305c0b9 0 "vs.core/lazy-force"
 inline vs.core/prog-h-gen-force
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-mm-best
 source src/vs/core.vs
 span sha256:9f76a692dd2ed9bf4105954c6ce2c5908ecd594b70d4d569fec3aef7f9f202a3 854
-order 1175
 module fn fn.wasm sha256:6b2c057b8213bb28074cd30c55542ec6377eda3848474071bd11a91573273b7b 3014 kind=1
 leaf fn 0 "vs.core/prog--nth--2"
 leaf fn 1 "vs.core/rt-nil?"

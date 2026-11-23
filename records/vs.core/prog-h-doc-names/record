@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-doc-names
 source src/vs/core.vs
 span sha256:70f1b477b780a63ae456b6a93e449d3fcfc0db61ccc34315d2dc5a7d80702d9d 741
-order 1574
 module fn fn.wasm sha256:d6e54f95f4d643fb0552a03ae36d1ba4ad91dbd2033255576edb0e255608089c 1486 kind=1
 leaf fn 0 "vs.core/prog-h-doc-chunks"
 leaf fn 1 "\x1e"

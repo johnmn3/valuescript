@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-meta-cce
 source src/vs/core.vs
 span sha256:ec1cce3f46ac893e18fe6304b1a808415fe21ed968d4e82376f9ccdc1510f526 427
-order 586
 module fn fn.wasm sha256:7d66b07aa08541c8b69c47332bd9ab1a14c0ed0524d9bca495ef55d5f38bcbff 723 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "java.lang.NullPointerException"

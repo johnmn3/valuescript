@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog--vs--run-begin--0
 source src/vs/core.vs
 span sha256:c135ffc2b3981e5afb6cc90493fa960abb73f9c96b912092a643fe9589fb94c1 1181
-order 1350
 module fn fn.wasm sha256:7a2f51ec516a68c05ef94e26d2b7cfbd405b6d262c0479d65915f807ed68e406 430 kind=1
 leaf fn 0 "vs.core/rt-hold-reset"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-mesh-hold"
 leaf fn 3 "vs.core/rt-take"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-last-segment
 source src/vs/macros.vs
 span sha256:fd76b8e65fd634af3da1b50e430bbd8e1d5a9ab4ce76fd2145ac17a544568260 92
-order 3
 module fn fn.wasm sha256:d1ab5fe3cedf2b7a35c95e31b875aa35c17224519c6fc5801dbb6d20712e3efd 509 kind=1
 leaf fn 0 "lastIndexOf"
 leaf fn 1 "/"

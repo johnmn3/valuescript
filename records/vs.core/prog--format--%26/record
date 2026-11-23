@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--format--&
 source src/vs/core.vs
 span sha256:ae6e1c8830ba83b137ee102bac81051449ea8c10bc5e290550759ec7550408b8 406
-order 893
 module fn fn.wasm sha256:c1a3152c5a0bf761af9288efa82f0e2de7d538dc5f6ad9b9a6d0f855c39abffb 1359 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-raw?"

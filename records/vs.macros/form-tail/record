@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/form-tail
 source src/vs/macros.vs
 span sha256:8e7d774375ce7d7ed42ad202c2d741148493c472cb628d6c5724aab38b5ef18b 37
-order 68
 module fn fn.wasm sha256:172d0304426206a7a0a6d68f6687ad6f002246a6851eb95c8e68d11e89c40e8a 353 kind=1
 leaf fn 0 "vs.macros/-tail-of"
 layout none

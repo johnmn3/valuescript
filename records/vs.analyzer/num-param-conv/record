@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/num-param-conv
 source src/vs/analyzer.vs
 span sha256:8aa6f8006104966aa88f3baa3ab35a1fb0bce085b136812652f9de53b7387501 169
-order 121
 module fn fn.wasm sha256:163f7a212dfece5c82b3eb51c021a6326c1a0c881b2cc156710c9826f2289b90 1184 kind=1
 leaf fn 0 "vs.analyzer/num-ns?"
 leaf fn 1 "vs.analyzer/reader-symbol-meta"

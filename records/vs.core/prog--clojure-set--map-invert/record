@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-set--map-invert
 source src/vs/core.vs
 span sha256:a9df60fb78d8961d6bf00be859b04f24df302ead8da4298fa2fdfec3d5970616 246
-order 910
 module fn fn.wasm sha256:c63b46c987bec91060577955893e62bff35a62eb1d4f5b44e7569cea8da69bf9 1591 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-map0"

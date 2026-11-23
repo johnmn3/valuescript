@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/meta-tag-quoted
 source src/vs/analyzer.vs
 span sha256:c211ea205460b368f1882c1770e22cc84b51537a1fab13f3a7cffd9e1767e000 541
-order 98
 module fn fn.wasm sha256:50b66f1e24cbbecc7840e15365cf2eef1bc0c1c89326ea2ccdcb588ed13b2c39 1340 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

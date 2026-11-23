@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-splice-scope-ok?
 source src/vs/macros.vs
 span sha256:fc0ffecbb2fb7a65ddcc794c61c46c7208e67307b6c779c6f7e7a0aa784a8de8 1947
-order 531
 module fn fn.wasm sha256:64af612a7f2bc8289bf179c33524706bf8f99b4a1a4023bf819122c33fb8d6a9 7962 kind=1
 leaf fn 0 "indexOf"
 leaf fn 1 "__agg"

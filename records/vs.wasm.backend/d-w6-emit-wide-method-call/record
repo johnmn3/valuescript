@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-wide-method-call
 source src/vs/wasm/backend.vs
 span sha256:51f8bbb8ad92c27b2dd55cd1abf9a46575ce78bb5a4f3f03ee8b6e2d137d1589 1537
-order 177
 module fn fn.wasm sha256:65b20c5f425cb9ecd474fa209cee753fdee138740a2dd4e315a646ec759b3b83 3317 kind=1
 module clo-8db74c0e04ff004c clo-8db74c0e04ff004c.wasm sha256:9521a92119e8ce84ccc3d6f7c5bfa69afb057d15cb1249a01baf2973da2c8b60 426 kind=1 cid=clo-8db74c0e04ff004c capc=3 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
@@ -53,4 +52,4 @@ inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

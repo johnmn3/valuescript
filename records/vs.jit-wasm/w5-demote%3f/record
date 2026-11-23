@@ -2,10 +2,9 @@ vs-record 1
 name vs.jit-wasm/w5-demote?
 source src/vs/jit_wasm.vs
 span sha256:b588bfa5b722ba9cd2d7e386ad3303bacf55043287e799da6bc4979f04ab7aaf 75
-order 247
 module fn fn.wasm sha256:3623f6f9f71ded3d28295fa722c23fe9944b2741de7387da9516989220eefdea 461 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "values-equal"
 inline vs.jit-wasm/w5-demote-marker
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

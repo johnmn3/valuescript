@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-sr-fold3
 source src/vs/core.vs
 span sha256:c9f4e797345dd62f7fc7d1f8b047af752a38e6373e435334f6d69d6ffbc0ae16 363
-order 452
 module fn fn.wasm sha256:ef9e95395037ab8f529dccf358c33616535568714d02c3725ec9d8ef10635178 1064 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-seqat"

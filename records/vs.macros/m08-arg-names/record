@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/m08-arg-names
 source src/vs/macros.vs
 span sha256:31187be9b43b76b2bd2728549be29815b7433b182ffd011a3aa151fda99b84b3 293
-order 395
 module fn fn.wasm sha256:4c5a960af2ac5328918d7eae124f15e224c9ea9b33130689ac5856a57a6d0465 1346 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

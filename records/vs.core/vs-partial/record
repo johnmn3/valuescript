@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-partial
 source src/vs/core.vs
 span sha256:3005e25833c545e16e824fee594cf0bcfd61625aba81e6b45c9539b84590a2c8 387
-order 15
 module fn fn.wasm sha256:19918989f5979d50896c5914f5040a9ef4d52a8becfb481c2bd072af3a52ef62 416 kind=1
 module clo-329ff784f251ed07 clo-329ff784f251ed07.wasm sha256:880c6dbfaa05cde923e9311af56f0416e3625deb8c020e90ec7184197d6e6bbf 419 kind=1 cid=clo-329ff784f251ed07 capc=2 argc=1
 leaf fn 0 "clo-329ff784f251ed07"

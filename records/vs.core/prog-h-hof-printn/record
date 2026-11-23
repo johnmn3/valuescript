@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-hof-printn
 source src/vs/core.vs
 span sha256:17c61aeb9697a12f721616fc3d913441ee30c7df7b73adc70a3052b05c7f4007 213
-order 322
 module fn fn.wasm sha256:5dcf4e67e35f5de72f795a759cc9d3e41d7bbe99259fbc2301e1b51d962d1c4a 976 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "greater-than"

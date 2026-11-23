@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--accessor--2
 source src/vs/core.vs
 span sha256:0f24d89120a81fd4f3569721fa0b978829bdd2643d5f980001ca110160b06f70 230
-order 1559
 module fn fn.wasm sha256:d6e513d1928e92c219ed5b5d8c76b9926f2bb5efa9114d2a1d7bd3820de719d5 1814 kind=1
 module clo-e6a0ca169ba27dbb clo-e6a0ca169ba27dbb.wasm sha256:7bc9e73def8045e3a7817b68314beb0397cdbe06550ba8ed0038c7bba2c5f239 345 kind=1 cid=clo-e6a0ca169ba27dbb capc=1 argc=1
 module clo-fe2e7137833f0e32 clo-fe2e7137833f0e32.wasm sha256:ac917777cc632540c06fd91097ce4137ecfd90ec9ce061c6b7a407cce2be58e1 373 kind=1 cid=clo-fe2e7137833f0e32 capc=1 argc=1

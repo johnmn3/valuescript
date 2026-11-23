@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/prog--+'--2
 source src/vs/core.vs
 span sha256:5577dc6e12401222151fbac9a5fa971235e75ea756bf3ba853397ef7e81f035f 41
-order 2043
 module fn fn.wasm sha256:bdf014c1ab6fa3d9102d45eee0d83eaa26095c908ddb176b328a80f51715efbb 461 kind=1
 leaf fn 0 "vs.core/rt-num"
 inline vs.core/prog--+--2
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

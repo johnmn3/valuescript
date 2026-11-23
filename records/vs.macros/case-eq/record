@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/case-eq
 source src/vs/macros.vs
 span sha256:86f8dd5610f0ca8b90f69265507a1a9bc1526352e0ddd66b467a3010c09d413b 161
-order 111
 module fn fn.wasm sha256:978ddc65ed60b8768633e8a3e3623d39f898f9db4a36ac59406d3f4ef3a2aaa5 1955 kind=1
 leaf fn 0 "vs.macros/quoted-form?"
 leaf fn 1 "="

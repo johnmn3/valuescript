@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-when
 source src/vs/macros.vs
 span sha256:9702ea48bcd614c894885fa982d76f93450186f752d0a4c78a77ec01d5b56f4f 54
-order 83
 module fn fn.wasm sha256:cfe8ada223c2c844bedc4ef91fb7b1c4a7bf12bb9d9c3d4cbf9ccd17735e8001 352 kind=1
 leaf fn 0 "vs.macros/when-core"
 layout none

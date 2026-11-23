@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--into--3
 source src/vs/core.vs
 span sha256:3f8b62a1d33adcfdcf46a5dd5d13824b103303e7f0f7ea120e904af6d9e2ba95 1680
-order 276
 module fn fn.wasm sha256:a9c84980ad417c1b7d5fee26923f294341edda42904ac3e2c3c6f2d565ec7e90 1579 kind=1
 leaf fn 0 "vs.core/prog-h-editable?"
 leaf fn 1 "vs.core/line-view?"

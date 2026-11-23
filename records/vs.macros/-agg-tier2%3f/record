@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-tier2?
 source src/vs/macros.vs
 span sha256:9bff7959acf906bbdd61f72ce9d61d720cdfc168911407aaf7ca3e1a14819df8 323
-order 453
 module fn fn.wasm sha256:5c1d936adc45dc7c85c2909c2e9a4f3bcd2be83efdc4e6a39364771cb41df1d8 1148 kind=1
 leaf fn 0 "p1"
 leaf fn 1 "vs.macros/-kw-is?"

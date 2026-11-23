@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-fn-literal?
 source src/vs/analyzer.vs
 span sha256:be593a04debf45280e6400159a14cb6d636990b07a0e362c6b8116a7d1c82a68 220
-order 261
 module fn fn.wasm sha256:078fff8a7d295ea4f7c409aff355c735c668640b3dd3ebc05c29a9695fd272fb 783 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

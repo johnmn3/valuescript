@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--vs-core--char-index-of--3
 source src/vs/core.vs
 span sha256:68ac77b6b04ae1455f55e5717d8db08cfb527258aac0adf27791d0f2c4cb4894 300
-order 989
 module fn fn.wasm sha256:fa33951f8a6aa151362df4e00dacca2a55d95b8fa01d79501a6cf33dceb75f2c 1405 kind=1
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-text-count"

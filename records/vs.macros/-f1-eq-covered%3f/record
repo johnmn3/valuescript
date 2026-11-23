@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-f1-eq-covered?
 source src/vs/macros.vs
 span sha256:99f1a44daf41b28b51fca4ada26c10366193e42ff0ba6680b8ff151a99fad6f1 694
-order 310
 module fn fn.wasm sha256:4a53039916c37908c2dff4a402de84cd525098c15c0099c3e6227437316b39c2 3538 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

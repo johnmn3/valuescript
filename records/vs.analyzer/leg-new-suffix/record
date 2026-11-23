@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/leg-new-suffix
 source src/vs/analyzer.vs
 span sha256:800f8d5845ea2e4eddf8b9ca73babfe6c1a90bca3e31289d9a09404cfac25293 266
-order 183
 module fn fn.wasm sha256:87b2731060ab647a28ad6611580f3c722daa874e6324bb50243bf91ad70967e5 844 kind=1
 leaf fn 0 "--vs-record/"
 leaf fn 1 "str"

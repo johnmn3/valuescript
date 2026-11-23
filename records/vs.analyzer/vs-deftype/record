@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-deftype
 source src/vs/analyzer.vs
 span sha256:2cc3952b7c661eb0b4958712dfce3aaa8f8539b8e9aa11994504a12f2d48790d 3870
-order 172
 module fn fn.wasm sha256:5f52600d70c67f50f7759ad2e3fe22a0146d94a85ef669cbf001a3ded82f92ed 4552 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

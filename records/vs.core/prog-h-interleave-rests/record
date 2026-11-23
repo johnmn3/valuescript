@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-interleave-rests
 source src/vs/core.vs
 span sha256:87945d44a21b88c0914f58555878065324959ea8b3819bf77651a0d44998845d 143
-order 390
 module fn fn.wasm sha256:14895e2e49704d227c0bf5c127e2651488150e5ebd274b6df3b72a0123da1f68 603 kind=1
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-seqat"

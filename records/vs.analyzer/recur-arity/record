@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/recur-arity
 source src/vs/analyzer.vs
 span sha256:79a29c5366ff9d11b220ddfd5e3d1b08764d6c11cc2be5099719fc1d11de9a96 28
-order 88
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
 leaf value 0 "atom"
 layout none

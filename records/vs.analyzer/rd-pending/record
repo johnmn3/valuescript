@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-pending
 source src/vs/analyzer.vs
 span sha256:a022afe506a1cf69f3aacdb348ce413670fbfeb782082caae0bdccecef70c23e 27
-order 442
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
 leaf value 0 "atom"
 layout none

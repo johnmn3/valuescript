@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-pm-user
 source src/vs/core.vs
 span sha256:952ab170abb6e550c7ed63f95d6e3f669bca23aeceb0498d0987c4f9faae571c 181
-order 730
 module fn fn.wasm sha256:fc0986e1d9b18e4f0740590a30829c74f874af07fd64d0d2b641223b50219816 638 kind=1
 leaf fn 0 " vs-print-method"
 leaf fn 1 "vs.core/rt-var-find"

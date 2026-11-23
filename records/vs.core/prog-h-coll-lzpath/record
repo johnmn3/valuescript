@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-coll-lzpath
 source src/vs/core.vs
 span sha256:1c2ecdef50a73c683b3a4a946d6a963ffc63502abdbfa0a0d1adf124c9c53982 108
-order 399
 module fn fn.wasm sha256:5d9a623b1b966c0443792f67eee33009fec80df9ee3c8cdafe065f9142ddc968 612 kind=1
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "vs.core/rt-items"

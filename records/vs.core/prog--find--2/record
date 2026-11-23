@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--find--2
 source src/vs/core.vs
 span sha256:323d718e08242017868522672a7fcf9bc5d0b9b13c2929e2dea63fe0e8bfe093 1083
-order 519
 module fn fn.wasm sha256:a94324833a36123149e2c8b17a2c9e420234ec84d1a301a2af2e3e0d574f0dbb 2896 kind=1
 leaf fn 0 "clojure.lang.Associative"
 leaf fn 1 "entryAt"

@@ -5,23 +5,23 @@ vs-pos 1 relative
 436 2 1 1 42 18 defn
 440 2 2 3 42 17 cond
 441 2 4 5 4 25
-534 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+534 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 541 2 5 5 5 25
-634 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+634 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 641 2 6 5 6 25
-734 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+734 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 736 2 41 5 41 84 or
-740 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+740 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 741 2 7 5 7 25
-834 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+834 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 841 2 2 3 42 17 cond
-934 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+934 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 941 2 9 5 9 25
-1034 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+1034 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 1041 2 10 5 10 25
-1134 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+1134 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 1141 2 11 5 11 25
-1234 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+1234 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 1241 2 12 9 12 35
 1250 2 12 5 13 92 or
 1339 2 12 36 12 59
@@ -37,7 +37,7 @@ vs-pos 1 relative
 2681 2 13 62 13 88 vs.jit-wasm/objmodel-arm-callee-p
 3407 2 13 59 13 91
 3420 2 12 5 13 92 or
-3506 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+3506 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 3513 2 15 9 15 32
 3527 2 15 5 16 110 or
 3616 2 15 33 15 59
@@ -54,7 +54,7 @@ vs-pos 1 relative
 4145 2 15 5 16 110 or
 4234 2 16 92 16 109
 4248 2 15 5 16 110 or
-4335 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+4335 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 4342 2 18 9 18 26
 4356 2 18 5 20 108 or
 4445 2 18 27 18 51
@@ -79,7 +79,7 @@ vs-pos 1 relative
 5386 2 18 5 20 108 or
 5475 2 20 84 20 107
 5489 2 18 5 20 108 or
-5580 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+5580 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 5587 2 22 9 22 37
 5601 2 22 5 25 73 or
 5690 2 22 38 22 65
@@ -102,7 +102,7 @@ vs-pos 1 relative
 6528 2 22 5 25 73 or
 6617 2 25 41 25 72
 6631 2 22 5 25 73 or
-6721 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+6721 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 6728 2 27 9 27 34
 6742 2 27 5 28 49 or
 6831 2 27 35 27 63
@@ -115,7 +115,7 @@ vs-pos 1 relative
 7154 2 27 5 28 49 or
 7243 2 28 29 28 48
 7257 2 27 5 28 49 or
-7342 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+7342 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 7349 2 30 9 30 24
 7363 2 30 5 31 109 or
 7452 2 30 25 30 40
@@ -136,7 +136,7 @@ vs-pos 1 relative
 8187 2 30 5 31 109 or
 8276 2 31 89 31 108
 8290 2 30 5 31 109 or
-8379 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+8379 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 8386 2 32 9 32 28
 8400 2 32 5 33 106 or
 8489 2 32 29 32 48
@@ -155,7 +155,7 @@ vs-pos 1 relative
 9121 2 32 5 33 106 or
 9210 2 33 83 33 105
 9224 2 32 5 33 106 or
-9312 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+9312 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 9319 2 35 9 35 31
 9333 2 35 5 37 73 or
 9422 2 35 32 35 55
@@ -178,7 +178,7 @@ vs-pos 1 relative
 10260 2 35 5 37 73 or
 10349 2 37 50 37 72
 10363 2 35 5 37 73 or
-10453 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+10453 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 10460 2 41 9 41 24
 10474 2 41 5 41 84 or
 10563 2 41 25 41 43
@@ -187,6 +187,6 @@ vs-pos 1 relative
 10680 2 41 5 41 84 or
 10769 2 41 71 41 83
 10783 2 41 5 41 84 or
-10866 2 -38 25 -38 80 vs.jit-wasm/-acc-handle?
+10866 2 -18 50 -18 72 vs.jit-wasm/-acc-handle?
 10894 2 2 3 42 17 cond
 10895 0 0 0 0 0

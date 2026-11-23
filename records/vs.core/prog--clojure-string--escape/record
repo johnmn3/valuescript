@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-string--escape
 source src/vs/core.vs
 span sha256:56607d4b0fcb86412e31f6c9957b8dcb5beb8a134852bedfaf91bbc9dfe2558d 726
-order 993
 module fn fn.wasm sha256:e6dbda88df32b56bc26072fe6693e9b49917724bd2c7b84f8a982687d870071e 1325 kind=1
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-strlen"

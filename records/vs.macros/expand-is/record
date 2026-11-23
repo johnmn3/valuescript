@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-is
 source src/vs/macros.vs
 span sha256:8e5c72b0cf9441e8e80828bc5ee01ab2256fc6171e543c9e084af651b9c9eed0 688
-order 392
 module fn fn.wasm sha256:b1f4f4147a7456cdf2b87e90394b052864d8ca720e15118a63d11f183185dfaf 3434 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"

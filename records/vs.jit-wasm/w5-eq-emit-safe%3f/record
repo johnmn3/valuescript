@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-eq-emit-safe?
 source src/vs/jit_wasm.vs
 span sha256:9cb26a7fb0984259a0e0aea0d07d4a966fb7cd28ec68db6305b28655394ce07a 412
-order 614
 module fn fn.wasm sha256:36d46f4c525afa571193a8f95cfd8f0fe0d5e5869164d709a604728322117954 653 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
 leaf fn 1 "vs.jit.wasm-builder/i32-load"
@@ -11,4 +10,4 @@ leaf fn 3 "vs.jit.wasm-builder/i32-eq"
 leaf fn 4 "vs.jit.wasm-builder/i32-or"
 inline vs.jit-wasm/w5-eq-emit-word-eq
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

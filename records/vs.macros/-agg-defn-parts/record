@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-defn-parts
 source src/vs/macros.vs
 span sha256:8d172f09533198181b3d3aba381feb449e0fd7cd19b17e964f8398178878336b 1536
-order 430
 module fn fn.wasm sha256:ff7cc9692033bb6648156b6c9e3e651ac1ee35d69941bac09c9536e3ab0bd639 7181 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"

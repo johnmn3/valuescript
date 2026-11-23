@@ -2,9 +2,11 @@
 vs-pos 1 relative
 387 2 2 22 2 108
 399 2 -31 39 -31 53 vs.analyzer/wit-token-line
+405 2 -30 75 -30 82
+416 2 -31 39 -31 53 vs.analyzer/wit-token-line
 434 2 2 22 2 108
-439 2 -19 38 -19 45
+439 2 2 80 2 97 vs.analyzer/wit-token-col
 474 2 2 22 2 108
-488 2 0 11 0 22 vs.analyzer/vs-compile-error!
-490 2 -36 75 -36 82
+488 2 -36 44 -36 83
+490 2 -18 72 -18 86
 503 0 0 0 0 0

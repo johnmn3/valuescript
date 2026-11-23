@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-first
 source src/vs/core.vs
 span sha256:47aec954fef20ed502306985ff065a39c75de9c9873197fb3d6bdb46f0a679f1 2156
-order 39
 module fn fn.wasm sha256:3fdb1315b7897db36716dba7b4c4d128c5a9257c686f74f1b501011d98402ff2 5691 kind=1
 leaf fn 0 "vs.core/coll-node?"
 leaf fn 1 "vs.core/coll-node-first"

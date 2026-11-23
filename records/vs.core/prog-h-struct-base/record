@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-struct-base
 source src/vs/core.vs
 span sha256:e3f26090139140939d832bf47e3b7583a3b1ef2a4806c9e524f4e8adfb32a2f2 197
-order 1556
 module fn fn.wasm sha256:c89efd032d3832490d9b7c71470212592b0029424528fe192b0265de99c75e7f 702 kind=1
 leaf fn 0 "\x02:keys"
 leaf fn 1 "vs.core/rt-vec0"

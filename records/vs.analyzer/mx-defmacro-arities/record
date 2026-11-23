@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/mx-defmacro-arities
 source src/vs/analyzer.vs
 span sha256:0e887c765bf9a97480b54d385477deec2fb9cb72bc947156d88867cbb5acfbce 524
-order 1123
 module fn fn.wasm sha256:a73bcb21103eb114d0589353e0faf1a31633c774ca299ef4dbb6aae999eab5a8 1616 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

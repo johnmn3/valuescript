@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-analyze-literal
 source src/vs/analyzer.vs
 span sha256:1794f20ecf09b945d359abd20864ade6c9a381e11107ea983dc58039a72cd518 1252
-order 18
 module fn fn.wasm sha256:fb6b7abfbd467a7930807a35c7150ed18e854be9eab317e63f45e4d109fb137b 1821 kind=1
 leaf fn 0 "vs.analyzer/null-form?"
 leaf fn 1 "vs.analyzer/__vs-isNumberForm"

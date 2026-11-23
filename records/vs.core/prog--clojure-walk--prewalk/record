@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-walk--prewalk
 source src/vs/core.vs
 span sha256:81d592427f672e82c06f39b384ef55cf910ce7760325d217fdf194e82b17ae04 76
-order 919
 module fn fn.wasm sha256:213c43e764dbbfcd4ac0a6ab01bd269e3b12f08e685aafab5e920aa9698125cb 563 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-walk-kids"

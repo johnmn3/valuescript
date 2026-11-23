@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/auto-walk-has?
 source src/vs/analyzer.vs
 span sha256:bd9412f4f31c4af4d4a8532fe4bd60990d447cd2ba0faad20b8a4b4781c0e396 773
-order 235
 module fn fn.wasm sha256:91ae7ec25391a54b34b23c51e2098fc94e559ef487b4fd3875a7fd4e8061651f 2538 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

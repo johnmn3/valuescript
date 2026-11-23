@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-defmulti
 source src/vs/macros.vs
 span sha256:65307e674180b93f38706993046c54d778037c6b013669824511c8d7e7f16111 2007
-order 185
 module fn fn.wasm sha256:ec90f674c89a8796eeb288ffadef198b5c5fabf186fe670212959a68179a7b6c 5350 kind=1
 leaf fn 0 "--vs-dispatch"
 leaf fn 1 "str"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-conj
 source src/vs/core.vs
 span sha256:55d8178f5d40bd4605ffbaef4b9c540b04ae548e99872770ff0c9b0fd6618d1a 901
-order 37
 module fn fn.wasm sha256:2d97c11499ce3b9b12c8a459f2da23fffd965adef2ca52f11a5e4ab1e205a18a 354 kind=1
 leaf fn 0 "vs.core/-c2-conj-vals"
 layout none

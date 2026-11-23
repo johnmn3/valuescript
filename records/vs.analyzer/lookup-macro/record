@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/lookup-macro
 source src/vs/analyzer.vs
 span sha256:e3192bea683a68efa4213c4515c581bf1a5f2bb01e5d3c44721f15fe6440cfa6 73
-order 143
 module fn fn.wasm sha256:368dfd6cfb0fb0dff4ff15b1e606ce0197a99e4d02acfda2ac321149d8c35231 464 kind=1
 leaf fn 0 "vs.macros/builtin-macro-name?"
 layout value

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-js-fn?
 source src/vs/macros.vs
 span sha256:fa4ed67835c342f67819790e713fd50b82e1533c75471e025f0cdd546fa40759 27
-order 43
 module fn fn.wasm sha256:f2a2132f8bf8a006e2cf20eb2704ed63b70d1ac607616c0d3369077a3c375773 334 kind=1
 leaf fn 0 "fn?"
 layout none

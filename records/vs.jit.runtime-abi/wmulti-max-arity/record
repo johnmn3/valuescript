@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit.runtime-abi/wmulti-max-arity
 source src/vs/jit/runtime_abi.vs
 span sha256:361e4f1eef5ccf2620e1a16ed671458521f6d935416a25d711d4cd1ef4cc4904 192
-order 162
 module fn fn.wasm sha256:d74b299c31467414c3250147b4d3d8e35d2fcdbd2dd351da48a9d15e93770e67 968 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -12,4 +11,4 @@ inline vs.jit.runtime-abi/arity-count
 inline vs.jit.runtime-abi/arity-nth
 inline vs.jit.runtime-abi/param-count
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

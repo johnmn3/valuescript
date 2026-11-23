@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--reader-conditional?--1
 source src/vs/core.vs
 span sha256:6fcf2ca48b21b70a32ec78fef8b80db06e879051321e768bee22ebbd69fb3307 92
-order 1675
 module fn fn.wasm sha256:ccc16b46da003bd97cb09ac72fcfa7433dc3af59003f10160a537053b31c4f55 392 kind=1
 leaf fn 0 "clojure.lang.ReaderConditional"
 leaf fn 1 "vs.core/prog-h-type-is?"

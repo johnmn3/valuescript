@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-src-inline?
 source src/vs/macros.vs
 span sha256:6a7bafba49a81e9eb15e62f843d28eb5bd96c8d977fd20269c3828fc33d2a968 765
-order 354
 module fn fn.wasm sha256:9ed99a3d1c2b1b2de8f588c9216f2ee11c36327ed639854d14d80a7e4b10f35f 14336 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/isList"

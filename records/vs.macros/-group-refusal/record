@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-group-refusal
 source src/vs/macros.vs
 span sha256:6dba02e5fd10a5fe996808bab22f830839ec59b512c85120590cb9e9b530aa9d 232
-order 277
 module fn fn.wasm sha256:42c1180e74ced45f6e3396d8c37193df36813c399317dc526a491de97b28ed95 2520 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

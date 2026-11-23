@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-emit-stmt
 source src/vs/jit_wasm.vs
 span sha256:6a253fb5b5d52fcae0a0393fe7628a3284c081f2e157d9cafd95d8b6d0e3dfac 741
-order 643
 module fn fn.wasm sha256:2067631aa20bf10215741b2afa2adb0d0aa929e4379334f6bfcf1ac1d0a0ee20 2099 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "else"
@@ -30,4 +29,4 @@ inline vs.jit-wasm/w5-emit-test
 inline vs.jit-wasm/w5-emit-typed
 inline vs.jit-wasm/w5-op
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

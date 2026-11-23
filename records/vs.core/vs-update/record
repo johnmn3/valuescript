@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-update
 source src/vs/core.vs
 span sha256:80d9220910c1cb8a9e2af5fd05498f655731b38a426983cdaa65fa4960752785 393
-order 10
 module fn fn.wasm sha256:1629fb828ae5b287c1e110f98cffd9d119ff1f9f9f6bc6f6a4e9078db32e12ba 747 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/__vs-amGetArm"

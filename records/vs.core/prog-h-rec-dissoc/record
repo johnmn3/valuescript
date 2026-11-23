@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-rec-dissoc
 source src/vs/core.vs
 span sha256:3eb12ef900176f801744c99d05370a7fe5d314d40cc50cbc9003ba8ede9c4220 201
-order 1696
 module fn fn.wasm sha256:d0201b171099fbd3e09b2971ebdfb4c7f526394f2b2622eac3e24b37bbe4dc0f 2027 kind=1
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "values-equal"

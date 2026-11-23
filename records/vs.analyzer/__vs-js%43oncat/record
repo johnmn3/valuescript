@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/__vs-jsConcat
 source src/vs/analyzer.vs
 span sha256:85d8f0b602bb3a7fbb5351977726b3d65d25a452ccfb0cbf88cd7fceae045cc8 298
-order 745
 module fn fn.wasm sha256:a3365ccec55a111864b6e242b1082142c6db33f021f8e12f969882a662d20e37 931 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "form-count"

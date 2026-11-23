@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/m08-subst
 source src/vs/macros.vs
 span sha256:f77f9d95d61ff979aeeb5af7cdcd68f29d22f462939495209317984b3a36d79a 575
-order 394
 module fn fn.wasm sha256:cbd05ef21b78bfe32e49bfff49e60e4888ae281166bb4f491599c3101a084389 2737 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

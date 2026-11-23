@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/ses-load-now?
 source src/vs/analyzer.vs
 span sha256:e8ee8154d38a1dcd871547f47da78a445df6ea02404c164013ad8d5af9ec0b5e 4254
-order 1131
 module fn fn.wasm sha256:a7fbbe3c8fbd1e1361a8833f81c7f52eb3556e4263b2b3d4407b63fe9c197ee2 5568 kind=1
 leaf fn 0 "vs.analyzer/ses-saw-defmacro"
 leaf fn 1 "lookup-value"

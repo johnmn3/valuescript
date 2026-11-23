@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-iface-name
 source src/vs/macros.vs
 span sha256:ea5449cfa92a85d7ae2c1ae1bf4ec4c34cff88c4b489b0cbf1e97792b1e19ab1 139
-order 228
 module fn fn.wasm sha256:d704fbfa9ffa7e9153c4ea1e0fb32811987e17d61baf676567768b8e81519b2c 530 kind=1
 leaf fn 0 "count"
 leaf fn 1 "subs"

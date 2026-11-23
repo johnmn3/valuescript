@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-if-let
 source src/vs/macros.vs
 span sha256:adb00b621a49abf451163748c74ba85199a709c149e048723651fb97c14ca1d9 164
-order 100
 module fn fn.wasm sha256:8ef1b36e318ba2b6a94af3f109fec8e48d2dbc9ee40f43fbe905ecc991f1f697 392 kind=1
 module fn.1 fn.1.wasm sha256:908c8e45dfc501c78671faaa25dcc3e6a186488a5cc8dd79677d2f69fa9765b8 390 kind=1
 leaf fn 0 "if_let__"

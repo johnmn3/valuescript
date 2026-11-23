@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-shape-sig
 source src/vs/core.vs
 span sha256:eaa8c6c5b94217d5c8bb9b56e63348e8a789c56b7040c696716ea697c26606d6 259
-order 986
 module fn fn.wasm sha256:b02ab2927034b572d9c7423d8a05232814b68d0668be64db9098a38afa44f642 1104 kind=1
 leaf fn 0 "vs.core/rt-count"
 leaf fn 1 "|"

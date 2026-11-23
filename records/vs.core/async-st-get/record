@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/async-st-get
 source src/vs/core.vs
 span sha256:46c5f3ffcf26a1d5526e5cd13d8fbe7b7d223b47fc85e8abf9b74ff27c3b74bf 73
-order 84
 module fn fn.wasm sha256:b250b984979dc671a89074850bebf66bbec27fcf616915e654bb5e921f3a49ce 402 kind=1
 leaf fn 0 "js/kr.runtime_deref"
 leaf fn 1 "vs.core/rt-nil"

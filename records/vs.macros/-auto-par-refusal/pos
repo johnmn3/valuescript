@@ -5,8 +5,6 @@ vs-pos 1 relative
 364 2 3 5 10 31
 369 2 3 20 3 27 vs.macros/-vec0
 588 2 -5 86 -5 93
-597 2 -23 60 -23 86 vs.macros/arr-push
-601 2 -5 86 -5 93
 759 2 3 20 3 27 vs.macros/-vec0
 770 2 3 5 10 31
 791 2 4 11 4 18

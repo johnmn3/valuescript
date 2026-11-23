@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/line-view?
 source src/vs/core.vs
 span sha256:9d671eb82bd6537c930345c99bcbcae29dc14791f5cff1b6082b504a3f79d229 159
-order 2652
 module fn fn.wasm sha256:4bd6b567445012146337b35e62f67c37db3a4d1efa3b46b71e0dbca9d743c4d3 1057 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/prog-h-tuple?"
@@ -13,4 +12,4 @@ leaf fn 5 "vs.core/rt-call1"
 leaf fn 6 "vs.core/rt-truthy?"
 inline vs.core/prog-h-struct?
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

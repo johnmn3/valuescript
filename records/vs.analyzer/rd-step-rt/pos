@@ -10,7 +10,7 @@ vs-pos 1 relative
 541 2 4 22 4 39
 654 2 4 18 4 70
 656 2 4 43 4 60
-742 2 -34 19 -34 73 vs.analyzer/rd-row-slot
+742 2 -12 40 -12 61 vs.analyzer/rd-row-slot
 755 2 4 18 4 70
 841 2 -13 60 -13 82
 843 2 4 71 4 88
@@ -19,7 +19,7 @@ vs-pos 1 relative
 886 2 5 13 5 30
 999 2 5 9 5 61
 1001 2 5 34 5 51
-1087 2 -13 19 -13 83 vs.analyzer/f6-direct-is-sym?
+1087 2 -36 11 -27 22 vs.analyzer/f6-direct-is-sym?
 1100 2 5 9 5 61
 1186 2 5 5 5 101
 1188 2 5 75 5 92

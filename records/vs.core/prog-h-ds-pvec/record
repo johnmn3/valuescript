@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ds-pvec
 source src/vs/core.vs
 span sha256:025a53799db15527ffa0141e8d3e2d9150cb9c91ef79e396ee850e969a289cc7 1572
-order 1105
 module fn fn.wasm sha256:9cee81a7e69952781128f4567c53643d5023832cbbb175274fe8612f077eca39 3287 kind=1
 module clo-59c5ed91bd92dfd5 clo-59c5ed91bd92dfd5.wasm sha256:5de4d3dcf2b64bfff7142c31dc7e287362adb69f620259c04364505322c3234f 403 kind=1 cid=clo-59c5ed91bd92dfd5 capc=0 argc=1
 leaf fn 0 "vs.core/rt-nil"

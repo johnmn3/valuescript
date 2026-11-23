@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-walk-top
 source src/vs/macros.vs
 span sha256:14e7bb29007cc00540575e6abb9955bc144020983accbaa8024037c36ec6ac18 384
-order 369
 module fn fn.wasm sha256:171308791d02c5d754fa57838405f15a8d14cedf1387a7487fde160490b95e3c 3245 kind=1
 leaf fn 0 "vs.macros/f6-mode"
 leaf fn 1 "lookup-value"

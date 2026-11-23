@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-let-core
 source src/vs/analyzer.vs
 span sha256:206a3b63b27c3560ead4f9323fb295e80874fc479dcf0b5db6a9972f4019ee5a 971
-order 48
 module fn fn.wasm sha256:e45c265719e727fe2e2065389f8215bf083dc816954306905ab7eac6ea854b07 2284 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "js-length"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-fmt-float
 source src/vs/core.vs
 span sha256:6a674b46e0e6e4920202099d18ff434c3a0d570a2ecc0a3246232f21128266a8 713
-order 2269
 module fn fn.wasm sha256:a7617eaeece7e9dd98e4df272752089b10467f1a9c467dc2f6cf9c7a41ddb83c 3056 kind=1
 leaf fn 0 "vs.core/rt-nan?"
 leaf fn 1 "vs.core/prog--bit-and--2"
@@ -28,4 +27,4 @@ inline vs.core/prog-h-fmt-has?
 inline vs.core/prog-h-fmt-lead
 inline vs.core/prog-h-fmt-trail
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

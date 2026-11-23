@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-vfuture-resolve
 source src/vs/core.vs
 span sha256:86d7b393b2043160e07981759ff13c7f607eb49eeb7ef4356972961a3a202e82 151
-order 77
 module fn fn.wasm sha256:abbb9d95674ee0525bd3e9af00914f5ae2b7c6ca92340700a8b9dfb1c2ce00db 552 kind=1
 leaf fn 0 "vs.core/prog-h-vfuture?"
 leaf fn 1 "vs.core/rt-nil"

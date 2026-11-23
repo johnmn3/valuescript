@@ -8,8 +8,10 @@ vs-pos 1 relative
 665 2 2 3 5 71 and
 751 2 3 29 3 52
 774 2 3 8 3 53 vs.analyzer/cljs-core-alias?
-897 2 -70 7 -67 93 and
-979 2 3 8 3 53 vs.analyzer/cljs-core-alias?
+789 2 -61 11 -60 101
+871 2 3 8 3 53 vs.analyzer/cljs-core-alias?
+984 2 -57 9 -57 89
+998 2 3 8 3 53 vs.analyzer/cljs-core-alias?
 999 2 2 3 5 71 and
 1085 2 4 17 4 42
 1108 2 4 8 5 70

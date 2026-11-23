@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w6nb-walk
 source src/vs/jit_wasm.vs
 span sha256:7372a2253f96e68226e2a2f513d0eb68176a79dee7167644d2580bdb45912546 2950
-order 1104
 module fn fn.wasm sha256:8d2b2712f9850cfd9b45c0001a22455d9881e2982d09af94c0de63b5cbb08d5c 5794 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
@@ -38,4 +37,4 @@ inline vs.jit-wasm/-ir-args
 inline vs.jit-wasm/ir-lit-kind
 inline vs.jit-wasm/ir-type-key
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

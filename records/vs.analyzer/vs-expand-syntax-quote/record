@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-expand-syntax-quote
 source src/vs/analyzer.vs
 span sha256:c49891d5c458b9af0c74619da66d51ede8bdd04ebd3ca644b49dcb6a247f50d0 1594
-order 723
 module fn fn.wasm sha256:11e65628f88bc56b63343b867f19af8a371beca62c70af3035e6a61bc5eea4d1 4232 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

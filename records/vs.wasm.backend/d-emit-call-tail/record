@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-tail
 source src/vs/wasm/backend.vs
 span sha256:380b9439cc5adcd51b17937b48817aed0f51946c093dcae947808878a49a8618 1134
-order 252
 module fn fn.wasm sha256:d530246bf86198e952e7b04a934909b278a4e6ea2c8b43eff6d4d8f906f69d86 2839 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/call-indirect-idx"
@@ -31,4 +30,4 @@ leaf fn 23 "w5-emit-call-tail#1: a host-call frame (never the UNI frame, which a
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

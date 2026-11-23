@@ -12,8 +12,6 @@ vs-pos 1 relative
 1330 2 7 19 12 62
 1332 2 8 42 8 58
 1343 2 8 21 8 59 vs.macros/-agg-defs-find
-1856 2 -122 46 -122 75
-1918 2 8 21 8 59 vs.macros/-agg-defs-find
 1955 2 7 19 12 62
 1956 2 10 27 10 54 vs.macros/-val-eq
 2263 2 10 23 10 80 or
@@ -31,8 +29,7 @@ vs-pos 1 relative
 3575 2 14 17 15 46 or
 3664 2 14 31 14 58 vs.macros/-val-eq
 3971 2 14 17 15 46 or
-4060 2 -125 36 -125 47
-4154 2 -112 31 -112 60 vs.macros/-val-eq
+4060 2 15 21 15 45 vs.macros/-val-eq
 4367 2 14 17 15 46 or
 4449 2 14 13 17 21
 4451 2 16 30 16 48

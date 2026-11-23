@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-fc-tpl-reduce
 source src/vs/analyzer.vs
 span sha256:f78c1c0f66b4a2fcf97922097d8aea9c282ad1df4c313d9f9fe897c75ffedeb4 397
-order 567
 module fn fn.wasm sha256:35caa7ff69351514b264fe0fe5044cd79d2a44004a1e4e19ed68cf1089750d65 1138 kind=1
 leaf fn 0 "(let [f__fc F__fc init__fc INIT__fc c__fc M__fc] (if (vs.core/flat-map? c__fc) (let ["
 leaf fn 1 "vs.analyzer/rd-fc-rt"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--take-last
 source src/vs/core.vs
 span sha256:5eb1ca8ee31b9625c5562c71454b0467eaf187f12a5e094a46cc573e69612b78 171
-order 113
 module fn fn.wasm sha256:d94264f4308517608d77d0266fc016aabbf959a8831d5a37c59932abe35486a8 883 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"

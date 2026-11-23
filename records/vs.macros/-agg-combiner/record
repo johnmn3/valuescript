@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-combiner
 source src/vs/macros.vs
 span sha256:ace0662a9d6cb1864c91663ecd3d8f53e80cfa97f45dabe6083ba7330ddc3ed3 1275
-order 435
 module fn fn.wasm sha256:4945bbafaeff3b8c385e16b5800586c431c85bd0592f7b83d0aa7006d12589ec 7719 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"

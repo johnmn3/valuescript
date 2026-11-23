@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/stmt-macro-ok?
 source src/vs/analyzer.vs
 span sha256:3c6cabe78eab8221e26becc4e201be39240aa775287575a1d5ca2d20acd083d4 248
-order 37
 module fn fn.wasm sha256:48c4aac72303b7de09ddd301eceac5779ee7c51b54298e2f48b29c1222ff638c 791 kind=1
 leaf fn 0 "vs.analyzer/ns-macro-get"
 leaf fn 1 "vs.analyzer/ns-refer-macro"

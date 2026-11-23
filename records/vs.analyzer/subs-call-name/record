@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/subs-call-name
 source src/vs/analyzer.vs
 span sha256:d8b56ff3a5563cff88df2239caebd6f59b88632c748954527b77315a0a509eb2 316
-order 5
 module fn fn.wasm sha256:bf8fb9fa6a50297193705e9763fef53e823bad05aa299878ca7cc8e3b965ca65 1626 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/char-subs"

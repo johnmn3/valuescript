@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/template-bindings-has?
 source src/vs/analyzer.vs
 span sha256:c059129ae67d6ff8ca73c3557f820b2a81236e3686ef17422f5237d37825af53 78
-order 949
 module fn fn.wasm sha256:0a4efe7f4cf62b38fb7a3b3ede396c07ad3f1c5471b67a9ee4145482b23bc739 1022 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

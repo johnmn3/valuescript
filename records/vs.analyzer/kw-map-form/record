@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/kw-map-form
 source src/vs/analyzer.vs
 span sha256:f20fbe9edcf5ac986d8bac884c61e9a63f8972b77cab149ea027edfe52772562 74
-order 83
 module fn fn.wasm sha256:07025280187f78c5333e5989109c4cb615a8aaabcea2f6f57756599be166bdb6 415 kind=1
 leaf fn 0 "vs.analyzer/accumulator-2"
 leaf fn 1 "vs.analyzer/reader-map"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--frequencies--1
 source src/vs/core.vs
 span sha256:73f2949c2682dbea537f6cb070af6bbab5a1b4b6e0f329ead8f02f80ae22f504 361
-order 534
 module fn fn.wasm sha256:7dec2affb2478a28bbae5b1c89cc3a6f682783f2c20d620cc4da7deead085b5b 931 kind=1
 leaf fn 0 "vs.core/rt-items"
 leaf fn 1 "vs.core/rt-lix"

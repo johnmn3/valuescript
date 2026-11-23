@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-xf-thread-last
 source src/vs/macros.vs
 span sha256:cc2768dd5119bf66ef5b2c256ad999400248d627ba375653f1155d63fdbee5e0 96
-order 265
 module fn fn.wasm sha256:2224839f43588bcda2d69edca8526f05ab68f9a9a300675a8a41785a6e5ff02d 641 kind=1
 leaf fn 0 "vs.macros/transducify-thread"
 leaf fn 1 "vs.form-runtime/formCount"

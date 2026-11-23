@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-own-method
 source src/vs/interop.vs
 span sha256:537796f991d79be3968fd7a5493316b18c98c81c950e5c60be5c7a75340001a4 370
-order 1000090
+order 1000000
 module fn fn.wasm sha256:080a11350e2db0209b5134e78a3879d647cbab92e51ba31710eb07899aa75357 1506 kind=1 arity=66
 leaf fn 0 "vs.interop/linearize"
 leaf fn 1 "empty?"

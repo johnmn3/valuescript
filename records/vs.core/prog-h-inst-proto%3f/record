@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-inst-proto?
 source src/vs/core.vs
 span sha256:2eb9b5e69bc72778ce72675dbb542f3b79b6d4a08696790f62a7be54dafd53c6 144
-order 1008
 module fn fn.wasm sha256:0da5fa7f7e56143f44a0d6379e6d340f4be4982a5ffa00f3704189c36db8f6e2 616 kind=1
 leaf fn 0 "vs.core/prog-h-proto-key"
 leaf fn 1 "map"

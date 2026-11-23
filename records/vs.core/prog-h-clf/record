@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-clf
 source src/vs/core.vs
 span sha256:54728e7625bdc7dcd3d06ca82ab4d2450829feafbdc0af857c060f2c77e76b6a 109
-order 1162
 module fn fn.wasm sha256:b1c41a88f83d0d4eafc6e29b79887bb87fc0aeab62c5d3ed709c53d149aa8ba5 464 kind=1
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/prog--vec--1"

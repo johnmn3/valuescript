@@ -3,7 +3,9 @@ vs-pos 1 relative
 360 2 2 15 2 46
 369 2 2 3 6 103
 371 2 3 56 3 73
-406 2 3 41 3 110 vs.analyzer/accumulator-3
+394 2 -88 70 -88 86
+398 2 3 56 3 73
+406 2 -177 97 -177 112
 408 2 3 74 3 91
 443 2 3 41 3 110 vs.analyzer/accumulator-3
 445 2 3 92 3 109
@@ -11,20 +13,28 @@ vs-pos 1 relative
 516 2 3 26 4 85 vs.analyzer/__vs-jsConcat
 518 2 4 53 4 81
 537 2 4 41 4 84 vs.analyzer/form-slice
-567 2 -100 11 -100 28
-572 2 4 41 4 84 vs.analyzer/form-slice
+539 2 -85 24 -85 40
+596 2 4 41 4 84 vs.analyzer/form-slice
+608 2 -84 97 -84 119
+615 2 4 41 4 84 vs.analyzer/form-slice
+930 2 -87 49 -87 67
+940 2 4 41 4 84 vs.analyzer/form-slice
 942 2 3 26 4 85 vs.analyzer/__vs-jsConcat
-1069 2 -81 26 -81 40
-1169 2 3 26 4 85 vs.analyzer/__vs-jsConcat
-1218 2 -86 76 -86 92
-1305 2 3 26 4 85 vs.analyzer/__vs-jsConcat
+991 2 -88 87 -88 102
+1002 2 3 26 4 85 vs.analyzer/__vs-jsConcat
+1113 2 -87 68 -87 84
+1122 2 3 26 4 85 vs.analyzer/__vs-jsConcat
+1218 2 -85 41 -85 66
+1277 2 -85 85 -85 104
+1282 2 -85 41 -85 66
+1304 2 3 26 4 85 vs.analyzer/__vs-jsConcat
 1449 2 3 15 4 86
 1456 2 2 3 6 103
 1458 2 5 40 5 63
-1474 2 5 5 6 102
+1474 2 -84 7 -84 35
 1476 2 5 74 5 97
-1492 2 5 5 6 102
+1492 2 -84 7 -84 35
 1494 2 6 46 6 74
 1513 2 6 75 6 101
-1522 2 5 5 6 102
+1522 2 -84 7 -84 35
 1529 0 0 0 0 0

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--special-symbol?--1
 source src/vs/core.vs
 span sha256:b0ff6e330eb2d2666e678340484b67ddda76830e765a1978b9064e75ddfcd0a7 768
-order 2056
 module fn fn.wasm sha256:e18c22d2d9222d59c786be9c9e756fc49adc57b296ff593912a1844c1f4e2961 3252 kind=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog--namespace--1"
@@ -35,4 +34,4 @@ leaf fn 27 "&"
 leaf fn 28 "clojure.core"
 leaf fn 29 "import*"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

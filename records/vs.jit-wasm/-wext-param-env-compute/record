@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/-wext-param-env-compute
 source src/vs/jit_wasm.vs
 span sha256:5ec3cde3ac9135bb1ef8c2da4b1cbbf714f03d80be789837f3327165baf64e16 742
-order 880
 module fn fn.wasm sha256:38c984634b63a610f22fe5ff1637d87009078fa0225e3bc7645f68961189e32b 811 kind=1
 leaf fn 0 "vs.jit-wasm/whost-param-env"
 leaf fn 1 "vs.jit-wasm/w5-env-put"
@@ -16,4 +15,4 @@ inline vs.jit-wasm/ir-self-slot
 inline vs.jit-wasm/w5-host-frame-key
 inline vs.jit-wasm/w6-mt-host
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

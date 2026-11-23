@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-var
 source src/vs/analyzer.vs
 span sha256:2433df9be0d6870aad27b2158503c2153a9fd24eda96d3b5237a323367148722 1651
-order 74
 module fn fn.wasm sha256:41eefb45603f98ddb85b98bf3d018b2796ffe3d21ff0d72b99973e905fe3c5a6 2390 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "clojure.core"

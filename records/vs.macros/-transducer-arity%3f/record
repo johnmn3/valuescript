@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-transducer-arity?
 source src/vs/macros.vs
 span sha256:d8e24b25a272f0e07776adbc66ff34f9a20d4e51858d17a3a6fc372358a861ee 805
-order 575
 module fn fn.wasm sha256:94145ecb5aea0a8e2db811de8a3225788b098295b4e514faa3298752a6b96af6 3658 kind=1
 leaf fn 0 "dedupe"
 leaf fn 1 "vs.macros/-strict-eq"

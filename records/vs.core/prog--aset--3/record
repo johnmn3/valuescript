@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--aset--3
 source src/vs/core.vs
 span sha256:c74cb89f9f28cb15fe7f2f7aa503fab67c0a691b87ecb6b40ef1df834c7f8ccf 386
-order 417
 module fn fn.wasm sha256:13e5522b2663373c085459d3ca3a1086df0ec65c277abf9753acf25bb64b9ec9 1093 kind=1
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-store!"

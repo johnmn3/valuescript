@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/vs-seq
 source src/vs/core.vs
 span sha256:8a116bccd9a7b4d6f8992dadfff7613efd41ae40d791c495d4d4862a660aa0e3 7331
-order 101
-module fn fn.wasm sha256:8abc8e78f1854994e3c3610bd3c9c08f911c97589a2d162fc6302c49155609f8 6247 kind=1
+module fn fn.wasm sha256:9cc92ab51a6b659f47bdd277bda3af788a0f56d12b916054f1528a52e6a2d694 7345 kind=1
 leaf fn 0 "vs.core/coll-node?"
 leaf fn 1 "vs.core/coll-lazy?"
 leaf fn 2 "vs.core/host-lazy-realize"
@@ -33,4 +32,4 @@ leaf fn 25 "js/Array.isArray"
 leaf fn 26 "vs.core/js-array-seq-arm"
 leaf fn 27 "vs.core/seq-chain"
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

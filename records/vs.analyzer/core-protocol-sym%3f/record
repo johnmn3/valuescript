@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/core-protocol-sym?
 source src/vs/analyzer.vs
 span sha256:fa1ad490a103962cdf257360610573b473f6b3e90b58f238c374da72583decf2 299
-order 73
 module fn fn.wasm sha256:bec0058f79bfef3dbdd71c1221bc8e68dd6c2c95f364fcf6000af62b6cd021a5 1624 kind=1
 leaf fn 0 "clojure.core"
 leaf fn 1 "values-equal"

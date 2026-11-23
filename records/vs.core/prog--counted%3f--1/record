@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--counted?--1
 source src/vs/core.vs
 span sha256:e31de02354e4339d92743931ebc186ecdac129e6c48a8b3a97a060696485f261 394
-order 221
 module fn fn.wasm sha256:9c77b0f4bbfe189e8ff0005ab207dc65e78772d68b35028046b1e99cf986da1d 2136 kind=1
 leaf fn 0 "clojure.lang.Counted"
 leaf fn 1 "vs.core/prog-h-implements?"

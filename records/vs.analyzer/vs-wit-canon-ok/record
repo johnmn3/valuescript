@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-wit-canon-ok
 source src/vs/analyzer.vs
 span sha256:daa1abbac0887c454f66aedf0d03ce0f5a64af309e7c9d60d2385f9f55d1c6b7 351
-order 677
 module fn fn.wasm sha256:60b54222f9e082d739a37cb4914f417bafc0cbb8fa3abca17f2d21ffd6dcc8b8 723 kind=1
 module clo-a786012b4c001d88 clo-a786012b4c001d88.wasm sha256:76750cb68bd7877ccb28d9f69b4b8ff18d7c88f957308bd520162342c3075d99 599 kind=1 cid=clo-a786012b4c001d88 capc=1 argc=1
 module clo-9c4818e6b8d5e2e3 clo-9c4818e6b8d5e2e3.wasm sha256:d2c848353284ab460548f348b75f1933022eb9247b6b1f0d4b63bada7c808a6d 375 kind=1 cid=clo-9c4818e6b8d5e2e3 capc=1 argc=1

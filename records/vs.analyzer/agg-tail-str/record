@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/agg-tail-str
 source src/vs/analyzer.vs
 span sha256:14d04e4690aca7af1b22f1be3cc9d7c7272504917fc81a75419ebf9e6ec26d63 168
-order 332
 module fn fn.wasm sha256:07e074545e1aa7b7148dc9e033a277943dc299cb860d410f8b20682ce913aa6c 677 kind=1
 leaf fn 0 ""
 leaf fn 1 "form-count"

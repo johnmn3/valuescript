@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-fold-deopt!
 source src/vs/core.vs
 span sha256:14408b211e335ad317605b30837c1f719064ef1552618819cedad8a970fb5a2f 484
-order 174
 module fn fn.wasm sha256:0bf09a1a57a398aeb156cf5cad34599df1c09f81f970f2e99e43d45c4a54315d 552 kind=1
 leaf fn 0 "fold deopt: rerun the original form"
 leaf fn 1 "vs.core/rt-map0"

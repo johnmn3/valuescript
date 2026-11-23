@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-shifted?
 source src/vs/macros.vs
 span sha256:f215aecff18f72b5af9682d9d60da5716e6440ff5f81730308c446c3e1602c76 418
-order 529
 module fn fn.wasm sha256:6a27ba2e687a952715f846dbda53b9e32b0e7816391e702a6470d36d80625b82 1591 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "str"

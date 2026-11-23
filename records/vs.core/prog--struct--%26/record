@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--struct--&
 source src/vs/core.vs
 span sha256:eb2ad5bbab529835667945fe39236b89078fcbcb3236b7335712d3c9816cd65b 417
-order 1558
 module fn fn.wasm sha256:3cfdc796fce1e3bbf8f09300dd99d9b95eeed842d6adf302d814b94dd048e0fb 1198 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "\x02:keys"

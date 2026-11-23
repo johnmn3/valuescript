@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-txn-commit
 source src/vs/core.vs
 span sha256:3dec79d9bf22011448c9b4af88f25243b9bedf9e79a1bb50ce314df18d82d043 729
-order 587
 module fn fn.wasm sha256:2effeb2c1ba50b0b24840d9398603387bee74bdf6cdd2e1fa29129141e84f04e 1999 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-seqn"

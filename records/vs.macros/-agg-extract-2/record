@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-extract-2
 source src/vs/macros.vs
 span sha256:9086f8710d7203157f766d1de307b967bca2c8999abeeeec2cec89f4ea017f4c 646
-order 446
 module fn fn.wasm sha256:66785dcd48527b582794e33ee4c5c4e21241021ba6e114120f112eb51f2f3b48 2093 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/-agg-assoc-val"

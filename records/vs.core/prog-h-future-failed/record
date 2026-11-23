@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-future-failed
 source src/vs/core.vs
 span sha256:b8f8c87c0acbd8039fcd2e89e1876ecfa061f888ad3551866f8bb3fc1f8e5a11 427
-order 1246
 module fn fn.wasm sha256:1b75cbb35319adfba77224029c7c830ae054958378633c4ae37ceafc68f7eb68 1328 kind=1
 module clo-8e848403f841c772 clo-8e848403f841c772.wasm sha256:27e77b0822b231a68f5a4a07e204847bed1fd29c5e3b98219ae312995e98aa45 342 kind=1 cid=clo-8e848403f841c772 capc=1 argc=0
 leaf fn 0 "java.util.concurrent.ExecutionException"

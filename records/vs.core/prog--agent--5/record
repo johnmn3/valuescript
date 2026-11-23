@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--agent--5
 source src/vs/core.vs
 span sha256:39168578355e5dbb21fe541640f33fbdbe9369aa2defee5219efbbda76581408 104
-order 826
 module fn fn.wasm sha256:33b5eab96bd8d936993027a2353813eeca976cd2acc3bf8e31e5dcbbd9040ed7 419 kind=1
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "vs.core/rt-passoc"

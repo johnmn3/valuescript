@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-stage-purity
 source src/vs/macros.vs
 span sha256:c890bf6e05980ce3fa49d8cb2f4635e12e0be9c89b269ffd9d033e1354c3ce35 500
-order 352
 module fn fn.wasm sha256:3c77236fbab6acc002d2cd92a23b4fea34e0fb8f65ae6afeb199c8fcf14cd719 6576 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "comp"

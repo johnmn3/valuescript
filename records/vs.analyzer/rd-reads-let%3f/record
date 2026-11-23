@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-reads-let?
 source src/vs/analyzer.vs
 span sha256:31f85c279ad950897a10ec6c08f156358dd787ce266b36773b3f7a557f7d481d 511
-order 496
 module fn fn.wasm sha256:aaa312480101b99208b0bdfb8a1c838ee10d44f9e96bc89bb2a61503730571f9 2047 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

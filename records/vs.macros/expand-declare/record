@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-declare
 source src/vs/macros.vs
 span sha256:338ffe9342816fe9899934bf1c7c57cd4d4cc489c409eed2f2c8859106861585 52
-order 154
 module fn fn.wasm sha256:52142e89c56cdd5dcce8afce2fa3779615f5b8f2783c3a2a8631ab673fb04a8d 353 kind=1
 leaf fn 0 "vs.macros/declare-core"
 layout none

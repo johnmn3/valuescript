@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-row-step
 source src/vs/macros.vs
 span sha256:65687afd9c76f4e2938bd3618af28d405755e2199b9776df66e2f2bfb66df619 565
-order 464
 module fn fn.wasm sha256:be17d7dfc4bc01fd2c86586535f2d01ceb1870558695bc8e43c3499851adea7f 3412 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "k"

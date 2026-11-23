@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-rec-fields
 source src/vs/core.vs
 span sha256:51ab4365aa1840280d9498067639056b6c9235921d7078ba5338f6d7b02cfa34 229
-order 1020
 module fn fn.wasm sha256:9d0d13106f9171c840bb42a7174b7337a409d82339c1758493c9014286c4553c 1267 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

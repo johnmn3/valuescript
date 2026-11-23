@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-f1-tj
 source src/vs/macros.vs
 span sha256:b3e96ef65d148fe5fef2aa6de97f2ca4a39f5730ff1a4b2f6720ef1b71c3a112 57
-order 297
 module fn fn.wasm sha256:3d3e98f9fa0cb916210fddba30169ca9b6092e923c473f72d06a662e8109d373 410 kind=1
 leaf fn 0 "__f"
 leaf fn 1 "_"

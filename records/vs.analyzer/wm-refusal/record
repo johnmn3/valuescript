@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/wm-refusal
 source src/vs/analyzer.vs
 span sha256:d727117c3593a4b39b1bb10f2160888adf04dd1443232a24050b1e2bc63667d1 457
-order 763
 module fn fn.wasm sha256:10e7db9b6f67503b39b733efaaad0be5d94e51204e74936046c7e320f980357c 2362 kind=1
 leaf fn 0 "vs.reader/make-reader"
 leaf fn 1 "vs.reader/cursor-peek-byte"

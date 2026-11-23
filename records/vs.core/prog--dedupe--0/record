@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--dedupe--0
 source src/vs/core.vs
 span sha256:322c4c09e26c0f3b6a545e53150cb9a627e05e65ceb423e57d2a7793cca0592e 61
-order 309
 module fn fn.wasm sha256:303d27e8c783851c0b4976357643f67e9164c678640dccf1e25926b1583884f6 400 kind=1
 leaf fn 0 "vs.core/rt-xf-new"
 leaf fn 1 "vs.core/prog-h-xf-face"

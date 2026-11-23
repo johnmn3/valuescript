@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/js-module-refusal
 source src/vs/analyzer.vs
 span sha256:f1daa711a346e5805c55e404b1247f73270d4ffe9097df482c2c206a9ed1c178 453
-order 159
 module fn fn.wasm sha256:64c56495a6eac0b184e043b1370875702c2f35784957efa4846b70f6868c34d1 976 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-js-modules"
 leaf fn 1 "vs.analyzer-scope/nsc-name"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit.runtime-abi/wext-def-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:e37be21dddb6b483f237c3f2e8e97818971afff05660517e3dc9b73b08968fa0 809
-order 103
 module fn fn.wasm sha256:d6f8a2fa9e7c6dcfc6fde809a4350f43404c1cbcbcf30a9620c760c0f1e3af69 1139 kind=1
 leaf fn 0 "vs.jit-wasm/def-init"
 leaf fn 1 "vs.jit.runtime-abi/wext-frame-open-x"
@@ -21,4 +20,4 @@ leaf fn 13 "\x02:emitted"
 inline vs.jit.runtime-abi/wext-frame-open-ex
 inline vs.jit.runtime-abi/wext-hold-fi
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

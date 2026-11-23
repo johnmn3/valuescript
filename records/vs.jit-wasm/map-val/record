@@ -2,9 +2,8 @@ vs-record 1
 name vs.jit-wasm/map-val
 source src/vs/jit_wasm.vs
 span sha256:a5843003e7a899172f5c5c845c360de7dd9e2de7b9e856985f20fb9890e0df4d 55
-order 70
 module fn fn.wasm sha256:9f286105a183b6d8b37b0747ec007b66bb3ff90840ad6214c49bedc345b1b005 462 kind=1
 leaf fn 0 "vals"
 leaf fn 1 "vs.jit-wasm/ir-get"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

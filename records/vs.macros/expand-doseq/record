@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-doseq
 source src/vs/macros.vs
 span sha256:2a0a550048592530111a09a4ce1d1cc47840e464c3660fc4849a13c90b401034 64
-order 180
 module fn fn.wasm sha256:694aef752d56a1b0029539d5d888a2f6aba48a3c18a04905fff3cd46a15f1b4a 353 kind=1
 leaf fn 0 "vs.macros/doseq-core"
 layout none

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-f1-has-recur?
 source src/vs/macros.vs
 span sha256:a4a2fb6d4037bd79eeb438d4446a81fa4fbaa09d096e31ac292ed9e3c4598ec8 314
-order 298
 module fn fn.wasm sha256:209e62f60f1d6a0cf514446025bf9eba2f243216f828ef4ac7bb6776b5f44895 1835 kind=1
 leaf fn 0 "recur"
 leaf fn 1 "vs.macros/-strict-eq"

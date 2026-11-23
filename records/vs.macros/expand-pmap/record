@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-pmap
 source src/vs/macros.vs
 span sha256:08e26409f29de7a022597217f01dd5f4eb817d61945b4d0556f57bfa5251e1e3 359
-order 247
 module fn fn.wasm sha256:8b4f3080f662224f4c22564ff9dc1d2bc653520dd364dd4125015473bb8a877e 2902 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 ""

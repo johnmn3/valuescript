@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-type-is?
 source src/vs/core.vs
 span sha256:d2a495e01099b245c28c97fcc96acabce25a82f361bbd17683afe61fb8098db4 97
-order 1674
 module fn fn.wasm sha256:00ffe0f738abfd2095d71e818016b8dcb95629d876524a17127dfb7c37779ce2 1620 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

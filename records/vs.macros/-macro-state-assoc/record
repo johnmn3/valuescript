@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-macro-state-assoc
 source src/vs/macros.vs
 span sha256:e403404eb6d5abac131c89ce6b29ed4737dc02039bcff4490b5dce7df8204522 217
-order 59
 module fn fn.wasm sha256:d7473badc4a1f20ae692e3b611a6da7e601ca8b9b6ff5c0830195977c9afdf9c 537 kind=1
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "vs.core/rt-map-assoc"

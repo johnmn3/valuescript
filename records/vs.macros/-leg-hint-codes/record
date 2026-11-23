@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-hint-codes
 source src/vs/macros.vs
 span sha256:c98678887f4d15d2602232bd35bac1b23879d40d86f143ed0127b685ff172997 148
-order 213
 module fn fn.wasm sha256:da1b16b6c38b40d70e886922b1c557f7545e708bd6d74cdd626acc8a0d6029d4 1315 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/formCount"

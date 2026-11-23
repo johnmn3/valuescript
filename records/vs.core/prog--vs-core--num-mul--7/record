@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog--vs-core--num-mul--7
 source src/vs/core.vs
 span sha256:80f5fc275dcc31c448d5f3ea3564169dd17c0a8c4a2fb652f379a2264e60a477 124
-order 513
 module fn fn.wasm sha256:f3b7f8cfc94907f337121dca5e6d6b35ba9af6bb96a1f431b47ae999d6b69073 382 kind=1
 leaf fn 0 "vs.core/num-mul"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

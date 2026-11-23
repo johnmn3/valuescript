@@ -1,8 +1,0 @@
-== fn
-vs-pos 1 relative
-349 2 0 19 0 40 vs.macros/-vec2
-358 2 1 31 1 51 vs.macros/-make-vector
-636 2 -8 102 -8 126 vs.macros/-list3
-668 2 1 31 1 51 vs.macros/-make-vector
-741 2 1 24 1 54 vs.macros/-vec2
-1162 0 0 0 0 0

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-pure-roster
 source src/vs/macros.vs
 span sha256:c2c7d315defac3bb7226dbc4038b6d6d148bf5c3dfdb67fd6bb20d67a6f8e0f7 776
-order 521
 module fn fn.wasm sha256:85820b4468cbbd383e55b990baee1a9360a27ce14df5a2d22b39ddf4c792318e 1423 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "inc"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-tl-purity
 source src/vs/analyzer.vs
 span sha256:89a670b0273fcf806ff4caf6322c000928b3825f506b1bfb560c058610994b2f 729
-order 272
 module fn fn.wasm sha256:615fcc519774dd7a6695b7a4e53f80a91a0632b98294786abf2bf982bd905701 3849 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

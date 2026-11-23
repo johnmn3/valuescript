@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-fn-name
 source src/vs/analyzer.vs
 span sha256:299719c3c84624cd13b5fdea4412b9a21a015abe565736f1a609eb71fa353146 75
-order 286
 module fn fn.wasm sha256:84488f81556c9c31917eff1ce26374ad30a8b643030cbefaadd8bbb3cead81c4 531 kind=1
 leaf fn 0 "fn"
 layout value

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-core-verdict
 source src/vs/analyzer.vs
 span sha256:67d854055b854a5766c174215f320b713021f5d1d11c3530013fdfc998b2772e 172
-order 255
 module fn fn.wasm sha256:0c505c107c4b97e7e06b3a9c6b3a862cfe455bac86ee35446ef08163018d50df 677 kind=1
 leaf fn 0 "vs.reader-host/sym"
 leaf fn 1 "vs.macros/purity-sym"

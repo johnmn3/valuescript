@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-js-await
 source src/vs/analyzer.vs
 span sha256:d772cf412cb115a083ca877938c87dc5b83069564d5d79a559cfbbacc7f716cc 107
-order 162
 module fn fn.wasm sha256:eecbe1752375a23745cd52e9f86915cc7cf9388cdb54565469c769ce33528ee4 495 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/vs-analyze"

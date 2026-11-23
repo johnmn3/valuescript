@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-repl-match?
 source src/vs/core.vs
 span sha256:83819821213940a4ff0df4a7bd9054297b2890e92512c8858ae9a6b88f7c348e 136
-order 1585
 module fn fn.wasm sha256:29acae0b838f23c7a21bcdfbbceaa69cbac6dbe5887d91dc1683a30d0b851edb 680 kind=1
 leaf fn 0 "vs.core/rt-regex?"
 leaf fn 1 "vs.core/rt-re-find"

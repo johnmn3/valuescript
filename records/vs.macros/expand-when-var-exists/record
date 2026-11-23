@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-when-var-exists
 source src/vs/macros.vs
 span sha256:4c554f6ea7c93d9bc942036e459dac35d1bb8cbc47901f77b35b4cb0ce669782 82
-order 406
 module fn fn.wasm sha256:a444e21541af25b0f03b3fd2358641692fc93a50c709e6788dfe60676fc0cc86 363 kind=1
 leaf fn 0 "vs.macros/when-var-exists-core"
 layout none

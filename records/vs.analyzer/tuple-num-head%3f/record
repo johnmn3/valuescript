@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/tuple-num-head?
 source src/vs/analyzer.vs
 span sha256:06dccb2b8de0786d94abb81778286d88e9624d54c8cfec857583d4f7be7cd26a 512
-order 21
 module fn fn.wasm sha256:504abdd90e18b73a150603403dd1a4357b6b51f2880a88219f55f6648dfbdd22 3149 kind=1
 leaf fn 0 "+"
 leaf fn 1 "values-equal"

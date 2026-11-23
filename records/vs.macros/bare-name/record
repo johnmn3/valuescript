@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/bare-name
 source src/vs/macros.vs
 span sha256:7531350387aaa58fca9b8c335050803270f4acb5f58c4f11fdbe7dd9f7959730 137
-order 416
 module fn fn.wasm sha256:34dc6ea56ac8c1d3031b89278a304fb756e38e9aaf3362ad7d5c084171b45ba2 705 kind=1
 leaf fn 0 "indexOf"
 leaf fn 1 "/"

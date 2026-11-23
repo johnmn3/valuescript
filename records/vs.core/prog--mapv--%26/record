@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--mapv--&
 source src/vs/core.vs
 span sha256:909d5656cf5d430e4e0f66ab9bc8388b7ff10abeb7aebc5e56f071eefcd77ce6 95
-order 345
 module fn fn.wasm sha256:9619207408c060cff65440288bb6a31e05c0c6f962d69fd51df9738c2739c81c 456 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog-h-sr-args"

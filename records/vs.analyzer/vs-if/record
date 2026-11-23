@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-if
 source src/vs/analyzer.vs
 span sha256:805be1a1d86c844287642442ce6f2c89ef636b3a3cb759848da711e3b6f62a98 871
-order 45
 module fn fn.wasm sha256:cb86ddef4751b00c4d8c13552945f397d21f81a43364ef798b795e776372bb0b 1059 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "java.lang.RuntimeException"

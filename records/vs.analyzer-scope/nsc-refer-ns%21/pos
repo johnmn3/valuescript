@@ -59,8 +59,6 @@ vs-pos 1 relative
 3279 2 16 37 16 59 vs.analyzer-scope/-strlist-has?
 3793 2 16 22 16 60 or
 3794 2 14 17 17 54 and
-3796 2 16 22 16 60 or
-3878 2 14 17 17 54 and
 3880 2 17 27 17 52 vs.analyzer-scope/-strlist-has?
 4387 2 17 22 17 53
 4468 2 14 17 17 54 and

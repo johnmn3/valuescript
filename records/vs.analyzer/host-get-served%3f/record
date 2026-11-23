@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/host-get-served?
 source src/vs/analyzer.vs
 span sha256:b742168ddde8dcd7e21fd19034c600ae0fc55ce018fa5b9448d3821cd05b0445 892
-order 184
 module fn fn.wasm sha256:c71de28dd90ac5be97ef28b5c01ce77894ed159932fc58942f025d9128fd10c9 6522 kind=1
 leaf fn 0 "_"
 leaf fn 1 "allowUnresolved"

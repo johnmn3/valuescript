@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--conj--4
 source src/vs/core.vs
 span sha256:bc95e13e66b29d1340a41a0cdfc3c531e1aebcff9a144737bf28cf455afc6d00 77
-order 99
 module fn fn.wasm sha256:363f967fc7eb557a920c2e6c183cb9c17b914ccdcb07ce7b9d9f8f30a77bca4f 363 kind=1
 leaf fn 0 "vs.core/prog--conj"
 layout none

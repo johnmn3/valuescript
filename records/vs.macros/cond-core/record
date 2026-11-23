@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/cond-core
 source src/vs/macros.vs
 span sha256:43adbd39fc64f43f90605d853ea851574ce6010d3dbd292d7d9c0062253b60cb 226
-order 105
 module fn fn.wasm sha256:561bae4578d6de7e35a83d148ccefb069cfa007bacde3a8c782d3339443742d0 1162 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"

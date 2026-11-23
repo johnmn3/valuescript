@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/m08-is-pred
 source src/vs/macros.vs
 span sha256:f5b0ce4746bafe2e17f8937bc780738841e4b001a96df03e3c9fb3433d9af9c1 1617
-order 384
 module fn fn.wasm sha256:9b28bb7bedc40a0c4b772775c4dad1bad6bb060215435d6f5b02379d37888e96 5912 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "val__"

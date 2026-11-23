@@ -1,15 +1,15 @@
 == fn
 vs-pos 1 relative
-325 2 -1 15 -1 30 vs.jit-wasm/w5-op
+325 2 3 5 3 14
 418 2 2 3 8 74 cond
-420 2 2 3 8 74 vs.jit-wasm/w5-op
+420 2 3 19 3 34 vs.jit-wasm/w5-op
 433 2 3 15 3 61
 434 2 3 35 3 47 vs.jit-wasm/w5-op
 447 2 3 15 3 61
 448 2 3 48 3 60 vs.jit-wasm/w5-op
 461 2 2 3 8 74 cond
 462 2 4 5 4 14
-555 2 -3 35 -3 50 vs.jit-wasm/w5-op
+555 2 -31 7 -31 34 and
 557 2 4 19 4 34 vs.jit-wasm/w5-op
 571 2 4 15 4 77
 572 2 -7 15 -7 73 vs.jit-wasm/w5-op
@@ -17,7 +17,7 @@ vs-pos 1 relative
 586 2 4 51 4 63 vs.jit-wasm/w5-op
 599 2 4 15 4 77
 600 2 4 64 4 76 vs.jit-wasm/w5-op
-613 2 -3 35 -3 50 vs.jit-wasm/w5-op
+613 2 -31 7 -31 34 and
 614 2 5 5 5 14
 707 2 -1 73 -1 88 vs.jit-wasm/w5-op
 709 2 5 19 5 34 vs.jit-wasm/w5-op
@@ -50,6 +50,6 @@ vs-pos 1 relative
 1067 2 8 11 8 73
 1068 2 8 60 8 72 vs.jit-wasm/w5-op
 1081 2 -1 73 -1 88 vs.jit-wasm/w5-op
-1084 2 -3 35 -3 50 vs.jit-wasm/w5-op
+1084 2 -31 7 -31 34 and
 1085 2 2 3 8 74 cond
 1086 0 0 0 0 0

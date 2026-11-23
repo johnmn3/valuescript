@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-fc-aware
 source src/vs/analyzer.vs
 span sha256:40db65c898f9a7f293e10aace7edfc61de4b49508ea88dee9628c24e547fef57 827
-order 582
 module fn fn.wasm sha256:2305259ccdfcfaec27c31e5a80bc1a337dfc58cec39f5cb18984d415627bcc30 2696 kind=1
 leaf fn 0 "vs.analyzer/rd-core-ok?"
 leaf fn 1 "conj!"

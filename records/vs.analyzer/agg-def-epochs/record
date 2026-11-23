@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/agg-def-epochs
 source src/vs/analyzer.vs
 span sha256:b558f3c8906071b275562639c26379baf37f1596acbacaa6628ca3d3b4b02847 31
-order 192
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
 leaf value 0 "atom"
 layout none

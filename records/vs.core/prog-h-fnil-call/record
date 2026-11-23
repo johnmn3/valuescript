@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-fnil-call
 source src/vs/core.vs
 span sha256:22bd2bf97d555b0a2b24b968417109fb3c3bff9bd25cc4b1ff9d1bc23fcaa606 366
-order 548
 module fn fn.wasm sha256:f128148f909adf585b8d26585ff6e408dc106a8cca914c8ed962955cd510568c 1670 kind=1
 leaf fn 0 "vs.core/rt-seqkind"
 leaf fn 1 "values-equal"

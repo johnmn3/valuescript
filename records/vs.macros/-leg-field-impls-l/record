@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-field-impls-l
 source src/vs/macros.vs
 span sha256:bc3686d8d2574936971d5c517c3bce50426df9a83f6c53e16977ad625a1a9ea4 826
-order 205
 module fn fn.wasm sha256:40e262953bc261617099e3831a6439ac031bb2f6fef0121b0e3ff466147c4436 1993 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

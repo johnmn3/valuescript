@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/take-while-async
 source src/vs/core.vs
 span sha256:92635a1b58d631ad4b29756c2db4e3e2cf273590cac322e5a4b9fb846e6dd5f9 276
-order 54
 module fn fn.wasm sha256:2f1f44c69bf904578f076540ca9bc60bb1d7068c276d21a64dac3fda399da544 1451 kind=1
 module clo-e8947da61f558edc clo-e8947da61f558edc.wasm sha256:4b534d5d5c9d1007e9f41a622a8a6a2ffeb7513e16c0fc5203a7d437b7b161c2 360 kind=1 cid=clo-e8947da61f558edc capc=1 argc=0
 leaf fn 0 "vs.core/rt-map?"

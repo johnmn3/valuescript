@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-coll-mkarr
 source src/vs/core.vs
 span sha256:979656ce842dde790c08f24292b8fbb84541cf474be2940d270185afbea006ec 322
-order 570
 module fn fn.wasm sha256:fe2960fd1f40d21f2815d1dba13b91d22ede14f23191123cc39131a16906b54c 681 kind=1
 leaf fn 0 "vs.core/rt-idx"
 leaf fn 1 "java.lang.NegativeArraySizeException"

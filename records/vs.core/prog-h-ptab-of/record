@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ptab-of
 source src/vs/core.vs
 span sha256:df99c99031688774dee1c064b80858a747efaaf4818cba7017ebd73926516e9b 166
-order 1699
 module fn fn.wasm sha256:1fb1ee4fd0db3c45fbc04c375ac3512cfeb5adc7455e93ed78c33937749782f4 585 kind=1
 leaf fn 0 "js/kr.runtime_deref"
 leaf fn 1 " vs-tabs"

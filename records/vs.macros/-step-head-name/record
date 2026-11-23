@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-step-head-name
 source src/vs/macros.vs
 span sha256:d329a6bfb4140d18c541c630638890ffecbf39a5c5886aa98c5fc90fc670ef4a 550
-order 269
 module fn fn.wasm sha256:1b568bacd597ea93b2cc4d6894ba4e80f3075e3b134059b029dd1b1013c5ce5f 1913 kind=1
 leaf fn 0 "cat"
 leaf fn 1 "vs.macros/-strict-eq"

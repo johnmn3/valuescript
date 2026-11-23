@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/line-view-nth
 source src/vs/core.vs
 span sha256:6f56f21a11a34bc9685ea7167ef03ac4e60ace7bae1bbcaedb6acda0b10f482e 213
-order 1514
 module fn fn.wasm sha256:1a8dc98f792dd9aa9a69fdbbdc0eb1235a29392c46af7179debe556900334818 909 kind=1
 leaf fn 0 "vs.core/rt-nan?"
 leaf fn 1 "java.lang.IndexOutOfBoundsException"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-analyze-stmts
 source src/vs/analyzer.vs
 span sha256:9d40c13850b07603deac6af5979c1123308b3000593bc69c802568633f2806e5 653
-order 40
 module fn fn.wasm sha256:cae7e15d166a6dbed9b46935b1a29c0c3b0b733187b76cb79f233056cd2a7364 1281 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "vs.analyzer/reader-accum-new"

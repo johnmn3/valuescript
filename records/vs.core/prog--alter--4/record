@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--alter--4
 source src/vs/core.vs
 span sha256:0494c2791a55e09b5011a02f96e02ca5eaae430924e744268793323174f5025e 56
-order 579
 module fn fn.wasm sha256:c0b64a6b1363f5375aacd3c122a2db8aef59c28aecc68301a0097665c6556023 363 kind=1
 leaf fn 0 "vs.core/prog-h-alter"
 layout none

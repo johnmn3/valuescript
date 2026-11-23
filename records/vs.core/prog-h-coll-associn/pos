@@ -8,9 +8,9 @@ vs-pos 1 relative
 447 2 3 11 3 38 vs.core/prog-h-coll-pathk
 502 2 2 3 7 67
 504 2 4 9 4 37 vs.core/prog-h-coll-pathlast?
-687 2 -1 12 -1 36 vs.core/prog-h-coll-lzpath
+687 2 4 5 7 66
 689 2 5 7 5 24
-702 2 -1 12 -1 36 vs.core/prog-h-coll-lzpath
+702 2 4 5 7 66
 703 2 6 7 7 65
 707 2 6 47 6 58
 796 2 6 43 6 92
@@ -24,5 +24,5 @@ vs-pos 1 relative
 829 2 7 54 7 61
 863 2 6 22 7 64
 919 2 6 7 7 65
-926 2 -1 12 -1 36 vs.core/prog-h-coll-lzpath
+926 2 4 5 7 66
 927 0 0 0 0 0

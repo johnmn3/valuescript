@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--vary-meta--6
 source src/vs/core.vs
 span sha256:3d96c93e884cef472176c127a5a2f152b0e9bfe0bf739284101c25b789981a16 118
-order 432
 module fn fn.wasm sha256:b62ef2a888ceda96b4b38c4adf5522143dd572d7924697d2550da399dac5598f 897 kind=1
 leaf fn 0 "vs.core/prog--meta--1"
 leaf fn 1 "vs.core/rt-var?"

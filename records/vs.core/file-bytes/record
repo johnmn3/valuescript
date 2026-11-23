@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/file-bytes
 source src/vs/core.vs
 span sha256:3c48df51fa0c813172e4aa889ebc2a8e4cfff9a6186c22c1371a4677470ff150 825
-order 1292
 module fn fn.wasm sha256:f0390cdc16f29e36f674613df253482269b72644e1ce1a51993ca2c1cc21941d 2143 kind=1
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-num?"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-analyze-vector
 source src/vs/analyzer.vs
 span sha256:3345aaca472b8d7ac93fce689570bdd13d5685d744fc060746f94f55a033cdad 1051
-order 25
 module fn fn.wasm sha256:7e0f2774892b4d1ca93143c235d80af913c3714f58535becd1e1e01d8302f309 3636 kind=1
 leaf fn 0 "VS_TUPLE"
 leaf fn 1 "System/getenv"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--time*--1
 source src/vs/core.vs
 span sha256:e9fdced844fbefe6d614b3ac37673da7d42c5977a7227d5616c14f949a1dcac2 196
-order 560
 module fn fn.wasm sha256:602aa70f5522611e1943241bf1f4560e5b6edff67cc490437de126597cef2d4f 634 kind=1
 leaf fn 0 "vs.core/rt-nano-time"
 leaf fn 1 "vs.core/rt-num"

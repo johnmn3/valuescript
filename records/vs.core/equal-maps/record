@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/equal-maps
 source src/vs/core.vs
 span sha256:7eee67bb7b5dd07f65f80dcf4a7942991349bcbf9944aa28c4a3936368794097 1194
-order 58
 module fn fn.wasm sha256:29ab9e98407106786c4d6ed70d0c26b773003eb474903adab6a2f0c94b3513b7 5666 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/__vs-amCount"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--var-set--2
 source src/vs/core.vs
 span sha256:e0b77e636d8f57d35d2d984ec8266664dce8bfc991922e39e9b9cecae6a56f48 155
-order 614
 module fn fn.wasm sha256:a4c6d4279bccb462e289f6e23be08afe604e5493d5e8bab259d5f6a6ba47a18d 599 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-cast-error"

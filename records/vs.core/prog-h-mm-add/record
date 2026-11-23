@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-mm-add
 source src/vs/core.vs
 span sha256:0c3269f09ae52bfd62b927620e8af0d145f1b1a2e4e8a4ea10c4ce999bf2885a 84
-order 1641
 module fn fn.wasm sha256:3d32308f9c26b493ca947b4e8c3d730b845b6bdeccb72871f88ba5f282727678 1286 kind=1
 leaf fn 0 "vs.core/prog--nth--2"
 leaf fn 1 "vs.core/rt-passoc"

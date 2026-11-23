@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-deopt-form
 source src/vs/macros.vs
 span sha256:ad178176cc0ffc82696057d5f7d8d2717f00f5d8a8ddf70d35c13246a83a3838 677
-order 467
 module fn fn.wasm sha256:c9b47e79831d243323ecd730d39de6adf35c6c2d967d7496d279fea378e53e03 4912 kind=1
 leaf fn 0 "p__agg"
 leaf fn 1 "vs.reader-host/sym"

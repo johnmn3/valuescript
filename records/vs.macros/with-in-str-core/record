@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/with-in-str-core
 source src/vs/macros.vs
 span sha256:93d7574a4211abb45ddeae6de33ebd6f0e009e197787e03c981a0db0f89bfcd7 125
-order 164
 module fn fn.wasm sha256:ea0bf72543eafc126d904c8561ac4a993ef5e837861ce40412068f8dae43f100 2028 kind=1
 leaf fn 0 "with-in-str*"
 leaf fn 1 "vs.reader-host/sym"

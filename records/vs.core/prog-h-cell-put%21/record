@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-cell-put!
 source src/vs/core.vs
 span sha256:75977745d80ede1f8ee34811fe72ef25c8bcd54a81f5cb3e53c0003ed35c5021 53
-order 974
 module fn fn.wasm sha256:3da98c6454ee51efae0a3cd5f343d47edfafc340dcf6d08cf22ff62670c8bc20 359 kind=1
 leaf fn 0 "vs.core/prog--reset!--2"
 layout none

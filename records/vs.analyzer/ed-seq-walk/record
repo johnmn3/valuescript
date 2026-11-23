@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/ed-seq-walk
 source src/vs/analyzer.vs
 span sha256:0bf221bf17c2d10cfb60b0176d421af57c3ab23265496492e5e643864febc65f 1676
-order 215
 module fn fn.wasm sha256:ee7671c3d4159425044e1251d2c5410910cae1827e6fa9c56308faa81a10b73e 2555 kind=1
 leaf fn 0 "vec__"
 leaf fn 1 "str"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-var-check
 source src/vs/macros.vs
 span sha256:6c082a7af71d0cb6eaea7639353cbc3d0aa037a4afb2cffd5ccb1a923d673d39 135
-order 461
 module fn fn.wasm sha256:739338ff722015a31e3a229cbea4196647d9a53e0377c374e2a6920fe8297184 1865 kind=1
 leaf fn 0 "identical?"
 leaf fn 1 "clojure.core"

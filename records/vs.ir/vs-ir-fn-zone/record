@@ -2,7 +2,6 @@ vs-record 1
 name vs.ir/vs-ir-fn-zone
 source src/vs/ir.vs
 span sha256:184108d6140989f924d6c17392020d5b0b17fd9993ee08ebf9d39e7688cee735 300
-order 63
 module fn fn.wasm sha256:ed4d3b932bcfac2d0513540d122afb7cb834d514da71698d926a2fffcce182e6 1078 kind=1
 leaf fn 0 "vs.ir/host-type-of"
 leaf fn 1 "vs.ir/__vs-irFnTypeId"
@@ -11,4 +10,4 @@ leaf fn 3 "vs.ir/__vs-irFnGetMeta"
 leaf fn 4 "zone"
 leaf fn 5 "get"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

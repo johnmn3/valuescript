@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-conj-seqv
 source src/vs/core.vs
 span sha256:3f3f1e1036d4dc5e3afc73580786e47378bb546dde07fc0a64004ecf6c3879d7 2133
-order 96
 module fn fn.wasm sha256:36c76d176acfabcd02ddb9c8404f03c697690fa88399ee784fd093299f6fb273 4209 kind=1
 leaf fn 0 "vs.core/rt-seqview?"
 leaf fn 1 "vs.core/rt-seq-from-raw"

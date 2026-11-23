@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-deftype-leg*
 source src/vs/macros.vs
 span sha256:eec2983131f040a67fe3f846ae6f8f852695b6c796201a119741f26abb2203fd 136
-order 208
 module fn fn.wasm sha256:6649154539c379fe2bbc5173846f5f0cad6e7dcf0fa3a6116889eb45e3c43bd7 427 kind=1
 leaf fn 0 "cell"
 leaf fn 1 "vs.cljs"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-defonce-rooted?
 source src/vs/core.vs
 span sha256:ad17761ed54536e719c233e6e6faaec3cf2187d3e0e104676fddb093448d6698 272
-order 880
 module fn fn.wasm sha256:54cd05b69cda9a4613e1a611154aceb0cd94c863c3d523d72b31a3e7ac04ceaf 969 kind=1
 leaf fn 0 "vs.core/rt-var-row?"
 leaf fn 1 "vs.core/rt-var-root"

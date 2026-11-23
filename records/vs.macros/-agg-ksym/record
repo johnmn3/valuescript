@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-ksym
 source src/vs/macros.vs
 span sha256:3f844256ebd46043975cf3ea23991d53fa9df45a5213c74d62347eab84c10ced 39
-order 428
 module fn fn.wasm sha256:357e55467751588bdb08d41e9dac5e1560746f9a57d6b56c9fa4df7d45c23876 380 kind=1
 leaf fn 0 "__agg_k"
 leaf fn 1 "vs.reader-host/sym"

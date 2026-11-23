@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--try-runtime
 source src/vs/core.vs
 span sha256:90a5d116136f7609d06349ee8a3204311899b953301982d53457f257dee31e26 467
-order 546
 module fn fn.wasm sha256:f495863b56cbc277591244b9d2b87acde100159129d1d075d2a8d74c2119a4b0 1091 kind=1
 module clo-8138f8e576871ad6 clo-8138f8e576871ad6.wasm sha256:5ab89eb571a94cefe7964e47eae4a548341758cc085397882a0a8166cf80d651 349 kind=1 cid=clo-8138f8e576871ad6 capc=2 argc=0
 leaf fn 0 "vs.core/rt-try0"

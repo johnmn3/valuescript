@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--get-validator--1
 source src/vs/core.vs
 span sha256:95d4386c933022ab73aa4e962b95c53ffabcdf9978948e62c0794343e9293077 138
-order 727
 module fn fn.wasm sha256:6d73d5058494016b3fd4cfa2ca74a6c96a386c3ba7ca0b58237dad422192584b 573 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-var-state"

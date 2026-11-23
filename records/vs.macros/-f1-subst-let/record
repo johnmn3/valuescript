@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-f1-subst-let
 source src/vs/macros.vs
 span sha256:d8fa33df0c3886ee829140c493769162f93e7dd3afeff627b5822f4907fb4dfd 1186
-order 315
 module fn fn.wasm sha256:a098d2b90308e7a1e1d7f878a913b4f6535d1588b23632cdf3c44f28cc595344 3639 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"

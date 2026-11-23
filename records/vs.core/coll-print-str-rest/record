@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/coll-print-str-rest
 source src/vs/core.vs
 span sha256:aec355f834e7fbef2ed1d118602b375047521b525a4b2cc02dc38075f7372ed8 1495
-order 161
 module fn fn.wasm sha256:ca7af6082fd6eb1fd02a104ab11139da3b4bbe13077290654b04b7430e9c6c87 3338 kind=1
 leaf fn 0 "vs.core/js-typeof"
 leaf fn 1 "number"

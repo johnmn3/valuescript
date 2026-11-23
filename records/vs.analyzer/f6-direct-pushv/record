@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6-direct-pushv
 source src/vs/analyzer.vs
 span sha256:c69c9286cacdf3d0488903c389daa21303ff4100c7d38c2489120b3284ef9af9 140
-order 370
 module fn fn.wasm sha256:37acf9a4770489ab08e8da52863b9e7caebd0c112b68011e10a313df2025d2a4 769 kind=1
 leaf fn 0 "deref"
 leaf fn 1 "form-count"

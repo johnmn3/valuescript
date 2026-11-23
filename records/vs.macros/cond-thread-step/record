@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/cond-thread-step
 source src/vs/macros.vs
 span sha256:a6f57680e6d2d852d01a0aeb9615c0c79e4b921282f3e25c3af3a35f105018d1 127
-order 78
 module fn fn.wasm sha256:7fa93d0779ff345dc9b8eeccb75da014c380be5344e6776440c3e674186489c1 1515 kind=1
 leaf fn 0 "if"
 leaf fn 1 "vs.reader-host/sym"

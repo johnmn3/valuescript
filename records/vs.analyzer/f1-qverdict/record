@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-qverdict
 source src/vs/analyzer.vs
 span sha256:fcd1264e8b544e4563f59e821c96c9d7f5fcce0d898c035a145e985e4cf1e037 312
-order 259
 module fn fn.wasm sha256:027834051b194e96311f1d6bee71c65ff2972500a5d9ee70c10e12945fe6e08b 2154 kind=1
 leaf fn 0 "unknown"
 leaf fn 1 "vs.core/rt-typed-t"

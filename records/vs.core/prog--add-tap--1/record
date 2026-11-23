@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--add-tap--1
 source src/vs/core.vs
 span sha256:02cc7b16f3407e99820c588efe19f1b8f8d4780299d11efed7f4f7ebe521bc1d 140
-order 491
 module fn fn.wasm sha256:69bdf83986f6ab4a557977cfc43458a0b658d6831655826bd026bfad9dd51035 512 kind=1
 module clo-1c3a52c5df2669b3 clo-1c3a52c5df2669b3.wasm sha256:edf8f1d619b7b2081499a5f7043f69c757dbc62c4fbd72d91905ab3d6e102765 688 kind=1 cid=clo-1c3a52c5df2669b3 capc=1 argc=1
 leaf fn 0 " vs-taps"

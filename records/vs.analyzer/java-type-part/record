@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/java-type-part
 source src/vs/analyzer.vs
 span sha256:dde23dcfb2a93784d58b99e011230e025dc8a2059b0e66ce5d8420a7128fd42f 1064
-order 992
 module fn fn.wasm sha256:35ed3479559e80a6811b27e432033804496866cbd1a0495e9367dbe445aa3663 3955 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "less-than"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-java-methods-map
 source src/vs/macros.vs
 span sha256:46932da134f08d93ef495b03c03860c8153f80e40af44c889c9d2dc83fdca7ed 465
-order 601
 module fn fn.wasm sha256:f97dd266aa149931b44451c986949e4b43b26339c58e895ec70c05a66f4dc7d1 1969 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

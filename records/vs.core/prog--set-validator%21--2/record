@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--set-validator!--2
 source src/vs/core.vs
 span sha256:5eb01dc728484b3504d5b224aabe0481149cb122f3d00ab83187f1ab5f96bace 495
-order 532
 module fn fn.wasm sha256:71b91d021da204d5d390ff59f3452d20bc11269a5431e770ae00702d830f1e3b 1925 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-var-set-validator"

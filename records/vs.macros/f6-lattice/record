@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-lattice
 source src/vs/macros.vs
 span sha256:20e59854c3eb59d718f2024efdacbd23244b67555bb98b5d6444985838421591 216
-order 343
 module fn fn.wasm sha256:0ccc216efe01306d167e61b5376bfc786e74c37d5f3f5900738036b169cd130f 1748 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"

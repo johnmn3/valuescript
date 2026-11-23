@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-identity-wrap
 source src/vs/macros.vs
 span sha256:2fe4a565bb35764742888cd7ec0e316d7be39e70e73e6e5cc09be63aa0983da8 862
-order 362
 module fn fn.wasm sha256:7b583b4d279d2b9c393aade0ecb737f13832321ce4106540024a46f266cfe38d 2576 kind=1
 leaf fn 0 "\x02:step"
 leaf fn 1 "\x02:combiner"

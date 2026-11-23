@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ns-sym
 source src/vs/core.vs
 span sha256:2e9c45f257df355a1547c77600c7e3e87d826e37f2ff115db21ac6ed7618544a 83
-order 923
 module fn fn.wasm sha256:10898f66849bf988220bec51fae26623da4b76c3daba2eac926fae5185073af2 701 kind=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog--namespace--1"

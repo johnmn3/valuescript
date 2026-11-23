@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-stream?
 source src/vs/core.vs
 span sha256:f92a3d14faecd9a9802d861e4f7f62c0854c0cad6d64a91f06114703370dbd72 104
-order 1353
 module fn fn.wasm sha256:907fe653a935a2b82855e7e2d2c6b320a0a51a6952e96c9897e3649712f7e999 564 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"

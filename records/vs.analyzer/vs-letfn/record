@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-letfn
 source src/vs/analyzer.vs
 span sha256:b0b65cfc1a48b37818a69894702c9cf4fa8dbc379b04e0d8beacee978ac59250 257
-order 54
 module fn fn.wasm sha256:8ea10ef7a899798c4996edee29f35a9a1b7360693aad7b31c98fc1395d0d63da 745 kind=1
 leaf fn 0 "vs.analyzer/cljs-lowering?"
 leaf fn 1 "js-nth"

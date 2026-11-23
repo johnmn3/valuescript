@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/-c2-conj-vals
 source src/vs/core.vs
 span sha256:cf9a17b88655e23a65368c43f33041a8d44673f584a4da6b87a0676cc78a2efb 459
-order 145
 module fn fn.wasm sha256:25820e67fd516bb7279ce3b2b4c574d3dbe28f34fa512ca0aee42daa3fffb066 1970 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/as-host-array"

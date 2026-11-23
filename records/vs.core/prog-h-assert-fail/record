@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-assert-fail
 source src/vs/core.vs
 span sha256:dd0bd3daf9e6485a924d77d512db1db0c81d1ed5e08fdde3a02a5a3d4354db2d 119
-order 2119
 module fn fn.wasm sha256:601983153358aecf87079129b2b2ffefca707d87a567fb39c39fa49e529c0f06 456 kind=1
 leaf fn 0 "java.lang.AssertionError"
 leaf fn 1 "Assert failed: "
@@ -10,4 +9,4 @@ leaf fn 2 "vs.core/rt-scat"
 leaf fn 3 "vs.core/prog-h-throwable"
 leaf fn 4 "throw-error"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -3,11 +3,12 @@ vs-pos 1 relative
 348 2 2 3 2 49
 353 2 2 27 2 37 vs.wasm.backend/w6k-s
 400 2 2 38 2 48 vs.wasm.backend/slab-end
-567 2 -101 16 -101 33
-579 2 2 38 2 48 vs.wasm.backend/slab-end
-612 2 -315 18 -315 70
-683 2 2 38 2 48 vs.wasm.backend/slab-end
-768 2 -111 74 -111 91
+554 2 -96 7 -96 94 and
+566 2 2 38 2 48 vs.wasm.backend/slab-end
+667 2 -99 16 -99 42
+679 2 2 38 2 48 vs.wasm.backend/slab-end
+768 2 -94 7 -94 64 and
+773 2 -93 19 -93 37
 780 2 2 38 2 48 vs.wasm.backend/slab-end
 845 2 2 3 2 49
 852 0 0 0 0 0

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-promote-form
 source src/vs/macros.vs
 span sha256:1efa25f1477019e1f82fc80fe9518c6f0214c15cea2bb978bc488fe23e6787ca 75
-order 459
 module fn fn.wasm sha256:07b8494be7e885fb0807277458d25d5966d1d7bb7b0a583d4730f14b01c9c8c3 1038 kind=1
 leaf fn 0 "to-persistent!"
 leaf fn 1 "vs.ThreadUnsafePscr"

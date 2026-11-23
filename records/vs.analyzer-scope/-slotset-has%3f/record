@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer-scope/-slotset-has?
 source src/vs/analyzer_scope.vs
 span sha256:5934917407b13010a48cc6423042171975136bd1afb1bd6017d6ba0cbf44b12d 207
-order 78
 module fn fn.wasm sha256:c8a846e9c3f166ee32c96eadcb39c83d3ca557ebfe3418b79aceace835ba53a2 860 kind=1
 leaf fn 0 "values-equal"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

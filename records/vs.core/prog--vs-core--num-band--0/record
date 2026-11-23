@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/prog--vs-core--num-band--0
 source src/vs/core.vs
 span sha256:faa78f63eb92546f93453f1e3f831cf3e2686c084841662d00408c988d0e3d36 67
-order 569
 module fn fn.wasm sha256:73a9551a19d8b93440d2f3d1f85bd323a5197b58abe810c77d4f968776a7c38c 372 kind=1
 leaf fn 0 "bit-and"
 leaf fn 1 "vs.core/prog-h-bit-arity"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

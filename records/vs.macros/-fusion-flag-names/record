@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-fusion-flag-names
 source src/vs/macros.vs
 span sha256:a599b5b6bc3ce573b603515fe7674a6915f131db912b7061fe69d9a490fecbf5 97
-order 409
 module fn fn.wasm sha256:3a8fcde1c65f6c47e1c86fe2659288cd0d15fb8203f7c1d0d75138bb583cb9ec 434 kind=1
 leaf fn 0 "pure"
 leaf fn 1 "impure"

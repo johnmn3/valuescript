@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--with-precision*--3
 source src/vs/core.vs
 span sha256:b3207642eaad14a343f50343aaaff60337e89badc782af9e98d17ee00eea857d 170
-order 241
 module fn fn.wasm sha256:7aebcffb4949cdb0f9efcd076fa8b10899d95a6f0e21261070524768b1aadb12 1554 kind=1
 leaf fn 0 "UP"
 leaf fn 1 "values-equal"

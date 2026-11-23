@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/for-do-mod
 source src/vs/macros.vs
 span sha256:f2e10957e091690dd04d7c1337fe70beefe3d3b8a899f0a34f6f0f90e4b29de3 1466
-order 176
 module fn fn.wasm sha256:4e4f1545339726a93faacec8fc6ae6f2527cb6b191f28879a43684b1ed5b626b 11376 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "recur"

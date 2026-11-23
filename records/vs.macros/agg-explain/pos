@@ -1,51 +1,47 @@
 == fn
 vs-pos 1 relative
-429 2 2 12 4 51
+429 2 -6 5 -4 45 vs.macros/-make-vector
 433 2 2 38 2 45 vs.macros/-acc0
 440 2 2 24 2 46 vs.macros/-make-vector
-442 2 -6 41 -5 66 vs.macros/-acc-push
-556 2 2 24 2 46 vs.macros/-make-vector
-624 2 -84 13 -84 42
-637 2 2 24 2 46 vs.macros/-make-vector
-738 2 -57 13 -57 52 vs.macros/-acc0
-803 2 2 24 2 46 vs.macros/-make-vector
 860 2 2 61 2 68 vs.macros/-acc0
 867 2 2 47 2 69 vs.macros/-make-vector
-880 2 -6 19 -4 44 vs.macros/-acc-push
-950 2 -11 38 -11 45 vs.macros/-acc0
-956 2 -6 19 -4 44 vs.macros/-acc-push
-983 2 2 47 2 69 vs.macros/-make-vector
+973 2 -58 40 -58 55
+982 2 2 47 2 69 vs.macros/-make-vector
 1287 2 3 36 3 43 vs.macros/-acc0
 1294 2 3 22 3 44 vs.macros/-make-vector
 1714 2 3 59 3 66 vs.macros/-acc0
 1721 2 3 45 3 67 vs.macros/-make-vector
-2026 2 -8 39 -8 77 vs.macros/-vec4
-2077 2 3 45 3 67 vs.macros/-make-vector
 2141 2 4 36 4 43 vs.macros/-acc0
 2148 2 4 22 4 44 vs.macros/-make-vector
-2532 2 -8 27 -8 85
-2540 2 4 22 4 44 vs.macros/-make-vector
-2568 2 2 12 4 51
+2405 2 -6 30 -5 81 vs.macros/-acc-push
+2410 2 4 22 4 44 vs.macros/-make-vector
+2464 2 -6 41 -5 66 vs.macros/-acc-push
+2473 2 4 22 4 44 vs.macros/-make-vector
+2478 2 -40 24 -40 53 vs.macros/-make-list
+2487 2 4 22 4 44 vs.macros/-make-vector
+2568 2 -6 5 -4 45 vs.macros/-make-vector
 2579 2 2 3 9 27
 2581 2 5 11 8 33
 2583 2 5 84 5 91 vs.macros/-acc0
 2590 2 5 70 5 92 vs.macros/-make-vector
-2847 2 -4 30 -4 43
-2859 2 5 70 5 92 vs.macros/-make-vector
-2985 2 -10 36 -10 43 vs.macros/-acc0
-2992 2 5 70 5 92 vs.macros/-make-vector
+2906 2 -5 52 -5 65
+2915 2 5 70 5 92 vs.macros/-make-vector
 3010 2 5 39 5 93 vs.macros/-vec4
 3475 2 6 108 6 115 vs.macros/-acc0
-3482 2 6 94 6 116 vs.macros/-make-vector
+3482 2 -29 35 -29 71 vs.macros/-make-vector
+3737 2 -30 31 -30 38
+3890 2 -29 35 -29 71 vs.macros/-make-vector
 3902 2 6 87 6 117 vs.macros/-vec1
-4340 2 6 132 6 139 vs.macros/-acc0
+3922 2 -62 23 -61 91 and
+4333 2 6 87 6 117 vs.macros/-vec1
+4340 2 -4 30 -4 43
 4347 2 6 118 6 140 vs.macros/-make-vector
 4767 2 6 75 6 141
 4774 2 6 156 6 163 vs.macros/-acc0
 4781 2 6 142 6 164 vs.macros/-make-vector
 5221 2 6 63 6 165
 5228 2 6 51 6 168
-5239 2 6 39 6 172
+5239 2 -31 41 -31 52
 5250 2 5 27 6 173
 5257 2 7 36 7 43 vs.macros/-acc0
 5264 2 7 22 7 44 vs.macros/-make-vector

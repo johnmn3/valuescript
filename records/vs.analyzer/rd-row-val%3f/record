@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-row-val?
 source src/vs/analyzer.vs
 span sha256:0ef3b98c0c75d0e73643b81a8ed4898447c67f2fef8c874ccce18fef18c63619 191
-order 467
 module fn fn.wasm sha256:83dca56a5185d21a8db6c82de01a9029f9b478e556da499a7a484bccdacbb4f6 1117 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/deftype-kind
 source src/vs/analyzer.vs
 span sha256:e623327bd4c1b2acd0b2300e256758b8a577a2df000b4b1f7d61c11fc74384d5 113
-order 165
 module fn fn.wasm sha256:ea186eff1302b921caac906d0de4ad74d3726e1b503525f51bc0c19ab200f271 487 kind=1
 leaf fn 0 "--vs-record/"
 leaf fn 1 "str"

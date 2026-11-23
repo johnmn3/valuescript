@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/num-core-name
 source src/vs/analyzer.vs
 span sha256:e6b75fc82d7096951d90ae2aee6dac8123efd5489e67021739c49c52038a2f80 178
-order 975
 module fn fn.wasm sha256:82d5a891b6607f1da4bb785aab85e9474031f9f6c7ee9e7b04a26b465865b247 3187 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 1 "float?"

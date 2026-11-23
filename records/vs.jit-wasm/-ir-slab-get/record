@@ -2,11 +2,10 @@ vs-record 1
 name vs.jit-wasm/-ir-slab-get
 source src/vs/jit_wasm.vs
 span sha256:dea96ef3e048b2f70922146f2a81692ef428f5f992b3de6d1f239890d194b582 377
-order 998
 module fn fn.wasm sha256:b877866482906a48d79c59293d676c5f6a76da563bc187646e0b5b786693f9f5 1429 kind=1
 leaf fn 0 "vs.jit-wasm/ir-node-field"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/-ir-slab-unbox-node"
 inline vs.jit-wasm/-ir-slab-type-key
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

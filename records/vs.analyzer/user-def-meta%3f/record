@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/user-def-meta?
 source src/vs/analyzer.vs
 span sha256:4a004c8add0105815a1dabbb5b98dd25a329e3f7fa1618620b140b58439c7f91 152
-order 82
 module fn fn.wasm sha256:9672e0311e1f5626d0c69d181af8fbab627d5bb554bdb99d33c8e6886c3ffc22 677 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs.analyzer-scope/nsc-lang?"

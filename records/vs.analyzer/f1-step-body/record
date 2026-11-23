@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-step-body
 source src/vs/analyzer.vs
 span sha256:18f66290d6f24639a2e67786a9715cae75d8beb697744e567bb79456b070a1a9 1309
-order 307
 module fn fn.wasm sha256:49d3e9b600a6dac2910a2c90e394b1d6288459eb06408884b7e6b6812091c071 5333 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "clojure.core"

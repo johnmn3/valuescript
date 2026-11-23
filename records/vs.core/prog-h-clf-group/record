@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-clf-group
 source src/vs/core.vs
 span sha256:8a31faeaab16a7d3d3fba6803eecdbee91f17ff8152a2cc51814bc3f40f6e11b 2873
-order 1160
 module fn fn.wasm sha256:ffcc1aaa7fc43d6449eb569171fa9481786dcac6b34c98278d330be873f88ebd 5987 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog-h-clf-params"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-merge-spec
 source src/vs/macros.vs
 span sha256:d4943b87e0a7a12bfbc2ea6abb8235727654087d77e12754fc3901b8bf7af9e8 108
-order 203
 module fn fn.wasm sha256:3df499c436a3039c87a3f63fca5bb7df3740e73aebf3d61625dbd9b1cf1ec5b1 1010 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

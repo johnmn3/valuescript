@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-xf-face
 source src/vs/core.vs
 span sha256:38dc6a3a968ac932b2f0b54daf27e63c828bbafde533b375ea9eda7309f28042 80
-order 251
 module fn fn.wasm sha256:c0a74655f01780c33d4e604f67b72f91451578edc68cf678296791592db18970 420 kind=1
 module clo-56c513fea7aba5eb clo-56c513fea7aba5eb.wasm sha256:4ea50a2e066471b579982cf98d3ff4daa5594491e0f1c1cebb9d1032921b6624 357 kind=1 cid=clo-56c513fea7aba5eb capc=1 argc=1
 leaf fn 0 "clo-56c513fea7aba5eb"

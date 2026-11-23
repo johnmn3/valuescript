@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-coll-map?
 source src/vs/core.vs
 span sha256:9f876cfd06eedd8f3027f54065b3981d0e6a5d51f775e79eb7c4504c5951559d 130
-order 219
 module fn fn.wasm sha256:a66566490ed015a7041f10c98ce561091b467d2022f075292b6ab3741ad12f0a 678 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-typed-kind"

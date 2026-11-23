@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-thread-last
 source src/vs/macros.vs
 span sha256:05066fb4c8d170661135f66f531484d6d95852ca0abcaacaca831169e2cdea30 64
-order 72
 module fn fn.wasm sha256:684436c458efff93c47ddcf8f02c693f2c4811f8999493198a2b8d01f1b7b0d3 359 kind=1
 leaf fn 0 "vs.macros/thread-last-core"
 layout none

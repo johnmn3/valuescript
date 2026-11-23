@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-vof-kind
 source src/vs/core.vs
 span sha256:6f1140a8ac4e3ee2c8bd2dd990baeedfdd338587c6f8af06f782e20331063cdd 284
-order 1752
 module fn fn.wasm sha256:8d558908fc8af3e4424bf97274ceae4cde96f14677b05b8d9f5281d6592bebe9 1448 kind=1
 leaf fn 0 "\x02:byte"
 leaf fn 1 "values-equal"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--replace--2
 source src/vs/core.vs
 span sha256:4bce6394d48d7bb3f52c0d5ed6d442ea1763742d88e7c7edf769f73b793cc857 343
-order 831
 module fn fn.wasm sha256:4a7d1a7c726f2f1a12484b7534368cdbb598d11bdde61dfc82b09737bfbb4bd2 3592 kind=1
 module clo-a565ef0055484966 clo-a565ef0055484966.wasm sha256:7c547dfe325bab0644301e7e10d1c59f352d50ad6659e989c6a959b7e88cbc1f 1106 kind=1 cid=clo-a565ef0055484966 capc=1 argc=1
 leaf fn 0 "vs.core/line-view?"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/flag-from-map
 source src/vs/macros.vs
 span sha256:cd87f0e4be7c34e694b72ccb05940303dd7161073aa4b9e8ca6a369a5c42226e 1051
-order 410
 module fn fn.wasm sha256:867f062e349f853a680ba29f5be9141a1669b038ea4b652732bb66c584bb6e08 5037 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 ""

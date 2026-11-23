@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/case-check-dupes
 source src/vs/macros.vs
 span sha256:57aa03cf7da30dbe23ee5383916bf90929e8d772b886528047a19cbb2f3e4cc1 388
-order 117
 module fn fn.wasm sha256:03fb6b5597ad9b787aa22b9f77cce7754eb5d91060e59ca9527f76dea226dbf7 2232 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"

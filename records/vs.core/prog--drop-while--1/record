@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--drop-while--1
 source src/vs/core.vs
 span sha256:44bd13be023774cb5e2bc8b3653d6e17bb2a163b320b0b23957dca89a3fe9173 63
-order 238
 module fn fn.wasm sha256:32e31988b25a4af5f4c69c9c15d275ec384f71cfb6da19ec679348a3136c9cc9 384 kind=1
 leaf fn 0 "vs.core/rt-xf-new"
 leaf fn 1 "vs.core/prog-h-xf-face"

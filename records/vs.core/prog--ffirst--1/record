@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--ffirst--1
 source src/vs/core.vs
 span sha256:07e52f13467dae384aa18dc72295989ecc39df8bde7498f4bde946b1d77268ac 56
-order 121
 module fn fn.wasm sha256:c6761dfb5d4e38dccb2336b9b5a0a8fc49b056214116b759fc5873123cb45ab9 354 kind=1
 leaf fn 0 "vs.core/prog--first"
 layout none

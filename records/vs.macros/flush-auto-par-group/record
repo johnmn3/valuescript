@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/flush-auto-par-group
 source src/vs/macros.vs
 span sha256:a4a2fbb0a7abbbde25bcb6efb535cacd557665693f6ddcf934e412692ce5af5e 423
-order 275
 module fn fn.wasm sha256:a3a76d9808887189b1ade69bd19bd09dc6500a8b6d472e3b633d0204a974c7cb 3138 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"

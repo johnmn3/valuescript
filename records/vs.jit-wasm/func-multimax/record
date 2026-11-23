@@ -2,9 +2,8 @@ vs-record 1
 name vs.jit-wasm/func-multimax
 source src/vs/jit_wasm.vs
 span sha256:8bf879616dd8fbe605a618efb6c94fbf0fdb5a4dc2adef59b38d648455cd62f0 197
-order 1050
-module fn fn.wasm sha256:5298174828e9077481e226845a18c1447b1bfff50b8aac65dff35af0a29b0cb6 969 kind=1
+module fn fn.wasm sha256:1618967ca0c2af9e71824bc94c6b1aaa26ca2c073481ba358cab255bab6bc6f1 1335 kind=1
 leaf fn 0 "_funcMultiMax"
 leaf fn 1 "aget"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

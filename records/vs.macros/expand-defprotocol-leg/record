@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-defprotocol-leg
 source src/vs/macros.vs
 span sha256:8ebaa7ffe3eb9ae4cc2122f972904877bb99c14e669454aea2b028dd57c1d10c 8493
-order 229
 module fn fn.wasm sha256:8bef9ac0f31dae571f797f87d2557846356ee6ba6b76d390d7abd994cbe45d18 17300 kind=1
 leaf fn 0 "vs.macros/-tail-of"
 leaf fn 1 "--vs-fn"

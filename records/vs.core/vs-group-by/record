@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-group-by
 source src/vs/core.vs
 span sha256:7ec02f9e7fc22760b6221304550330b61b6c8b837d2f08366d54f5f473fdc1b5 685
-order 21
 module fn fn.wasm sha256:ec8771333952e04c89aa7288ee87031f8320ddc3e12917726f4843bee2c52fa3 974 kind=1
 leaf fn 0 "vs.core/eve-hamt-empty"
 leaf fn 1 "vs.core/vs-seq"

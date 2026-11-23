@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/def-store-funcidx
 source src/vs/jit_wasm.vs
 span sha256:6b23547b0242c738c5bc064af6c027bd8176820fba74f2b95efc558035758a97 92
-order 61
 module fn fn.wasm sha256:49932fa172ae9c404e27974dfc06811b5f7f2ac84930ffcc5140c58e5fec1fe3 512 kind=1
 leaf fn 0 "_defStoreFuncIdx"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

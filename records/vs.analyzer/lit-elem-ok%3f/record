@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/lit-elem-ok?
 source src/vs/analyzer.vs
 span sha256:e7c7579c1fcc7f134cfb768d232b70231959ea6c4489d91319944307210b170d 214
-order 102
 module fn fn.wasm sha256:8173d526884e7e3d070019cd32f564e496ca393736947a9fbe2602f26a338a0f 1022 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.analyzer/__vs-isNumberForm"

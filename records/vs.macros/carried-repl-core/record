@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/carried-repl-core
 source src/vs/macros.vs
 span sha256:1affbf97ec7ffac31be53cd4c65eb0552512889f9ea0da6741257f72339b2aaf 118
-order 399
 module fn fn.wasm sha256:2eaecf6f5147c49ab70f1ff6d04a0f71a68de432eebcef59f26ce6d2d615f469 1436 kind=1
 leaf fn 0 "vs.core"
 leaf fn 1 "vs.reader-host/sym"

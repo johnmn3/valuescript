@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/num-literal-node
 source src/vs/analyzer.vs
 span sha256:167e220ed8a9b220555aecf48f836ada89a05085d67986e278af30f77c64b399 705
-order 9
 module fn fn.wasm sha256:e1e425c43bca330c9cc276a97addcb49dfb62a74b9d124c4e169c297c9ba4dd3 1524 kind=1
 leaf fn 0 "vs.analyzer/text-chars-ns?"
 leaf fn 1 "vs.analyzer/cljs-lowering?"

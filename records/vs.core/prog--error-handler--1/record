@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--error-handler--1
 source src/vs/core.vs
 span sha256:e7eb98ef4435ae007e9b795fb340583a262ba114f077d9e153492a29c2aa7758 84
-order 856
 module fn fn.wasm sha256:73fc16f59f7f9af27fcdb9c05950a86be7903b1bddbde84bd2d4ce5093e92a6a 795 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"

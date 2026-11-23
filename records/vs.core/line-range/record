@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/line-range
 source src/vs/core.vs
 span sha256:56a283ed338e7a6e257c3bcc897985b255fcfad542aa94556c7aa017aeb843f4 305
-order 1001
 module fn fn.wasm sha256:4a5d95b9bc583e05aecbb3e318b627a0936fc8839c47e6dcc370b749a6d20993 571 kind=1
 leaf fn 0 "vs.core/line-range-shape"
 leaf fn 1 " vs-line-range-word"

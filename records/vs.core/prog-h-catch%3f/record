@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-catch?
 source src/vs/core.vs
 span sha256:f206f11345b5afb6ea5b63550c0fcc5e11e9503e213c5f2410cd76f17b2e2c73 333
-order 1265
 module fn fn.wasm sha256:e8820dae11aa0bc87a5f4e56b2b0a662154c697a67a6332b5f3d12164230d049 1319 kind=1
 leaf fn 0 "java.lang.Object"
 leaf fn 1 "values-equal"

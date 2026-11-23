@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/async-iterable
 source src/vs/core.vs
 span sha256:c2d4d5df4e1b9436f9a1023b9023136d2225a68b1658d0e0f11de7ebc0b4709f 172
-order 29
 module fn fn.wasm sha256:1254ce4d1f7da92aa329e7de4c9e4b6d883d4489fefaeb3d725defc0868e3726 382 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/prog-h-aiter-seq"

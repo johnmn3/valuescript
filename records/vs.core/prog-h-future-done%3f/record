@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-future-done?
 source src/vs/core.vs
 span sha256:5f59ef783cd61e151327f5df125b46a1df331931c41aba1628a6c00b326eb0f7 494
-order 679
 module fn fn.wasm sha256:ded122f921640eaff6bca9c81869d6826ba350ed9ccffc73cc03295392547312 1746 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

@@ -1,15 +1,11 @@
 == fn
 vs-pos 1 relative
-348 2 4 11 4 21 vs.wasm.backend/w6k-s
+348 2 -6 28 -6 74 vs.wasm.backend/w6k-s
 395 2 4 3 10 29
 397 2 5 5 10 28
 402 2 5 28 5 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
 478 2 6 11 10 27
 493 2 6 42 6 74 vs.wasm.backend/d-w6k-emit-lo-eq
-539 2 -87 20 -87 48
-543 2 6 42 6 74 vs.wasm.backend/d-w6k-emit-lo-eq
-557 2 -87 24 -87 45
-934 2 6 42 6 74 vs.wasm.backend/d-w6k-emit-lo-eq
 980 2 6 11 10 27
 982 2 8 17 10 26
 997 2 8 48 8 80 vs.wasm.backend/d-w6k-emit-lo-eq

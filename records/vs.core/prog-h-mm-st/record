@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-mm-st
 source src/vs/core.vs
 span sha256:d1222f3e7ef25a954b7762f05401b9ed2f45d5d40d1a4e05e7a917e557ab7b00 52
-order 1168
 module fn fn.wasm sha256:31ee3c3440c5ca8248a557edd933346d066774ab3459b32b3e91e7853e412488 376 kind=1
 leaf fn 0 "vs.core/rt-mfn-methods"
 leaf fn 1 "vs.core/deref"

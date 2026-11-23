@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-state-notify-w
 source src/vs/core.vs
 span sha256:3b162d1661b4dd3ca1fd72157cbf85b81569a668a5a3d7bbe740fcb250c38e76 269
-order 495
 module fn fn.wasm sha256:e497c6aba0ce0546303d5bae0dab4e54eb1183ef771cee840b38db7db73dd57c 1103 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-seqat"

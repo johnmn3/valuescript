@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-xf-stage-spell
 source src/vs/macros.vs
 span sha256:ea3494f1988e98552030131e029022ad90369e5ca1d1c63406f15b886cc6da9b 1991
-order 370
 module fn fn.wasm sha256:0c1a135c63ae764bc509b34a1ef8be11c9381ebaad16f5b3f1b451087c746bc9 13731 kind=1
 leaf fn 0 "map"
 leaf fn 1 "vs.macros/-strict-eq"

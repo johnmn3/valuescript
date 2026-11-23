@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/auto-kw?
 source src/vs/analyzer.vs
 span sha256:d42351b47fcebc1944b840c13c02c0389dcde894d6a5a70531bf8e92e518c78d 131
-order 10
 module fn fn.wasm sha256:784a94c4db8a3cbbb6debd0de65ca42b6a6469053c53e800c5bae94946824907 785 kind=1
 leaf fn 0 "vs.reader/keyword-ns"
 leaf fn 1 ":"

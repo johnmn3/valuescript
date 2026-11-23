@@ -2,14 +2,17 @@ vs-record 1
 name vs.core/prog--set-error-handler!--2
 source src/vs/core.vs
 span sha256:385513803630435c5ed87165d21f2ee8476cc5459f37e465af7628ade7ad0318 74
-order 620
-module fn fn.wasm sha256:6d6a6954e631dcb8dbaf5c373e86fd49fbb03b508dec7fecf255bad24575bd6d 578 kind=1
-leaf fn 0 "agent"
-leaf fn 1 "vs.core/prog-h-kind?"
-leaf fn 2 "vs.core/prog-h-cast-error"
-leaf fn 3 "handler"
-leaf fn 4 "vs.core/prog-h-atom-meta-assoc!"
-leaf fn 5 "vs.core/rt-nil"
+module fn fn.wasm sha256:ed5f3952e37242d9618dd8335be962414c106b8e3e476e991fb950d201e8458d 863 kind=1
+leaf fn 0 "vs.core/-atom?"
+leaf fn 1 "kind"
+leaf fn 2 "vs.core/rt-atom-meta-get"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "agent"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/prog-h-cast-error"
+leaf fn 7 "handler"
+leaf fn 8 "vs.core/prog-h-atom-meta-assoc!"
+leaf fn 9 "vs.core/rt-nil"
 inline vs.core/prog-h-agent-opt!
 layout value
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

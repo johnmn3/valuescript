@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w6-emit-uni-map
 source src/vs/jit_wasm.vs
 span sha256:d08020ed245918f278a4ad1a92f150b94d3cbe8ffaf2279fa77f80801644486b 2379
-order 793
 module fn fn.wasm sha256:e7b1e634fd219881bd61690863d26c88a105b81c0555b358e0d64b36463f235f 1588 kind=1
 leaf fn 0 "vs.jit-wasm/uni-map-kind"
 leaf fn 1 "target"
@@ -27,4 +26,4 @@ inline vs.jit-wasm/wu-fi-map1
 inline vs.jit-wasm/wu-fi-mapcap
 inline vs.jit-wasm/wu-fi-mapprop
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

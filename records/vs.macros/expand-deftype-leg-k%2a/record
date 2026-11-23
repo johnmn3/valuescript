@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-deftype-leg-k*
 source src/vs/macros.vs
 span sha256:91e6d82375e4a03cb62ae6c519f988ece569f96c38234219e07f6d7d61f3f8af 135
-order 218
 module fn fn.wasm sha256:902d57d5ee27773c4ccc7eab4d025158f12e65f1cfcee860968ebbb0ed1411c0 1042 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"

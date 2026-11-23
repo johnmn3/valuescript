@@ -2,7 +2,6 @@
 vs-pos 1 relative
 327 2 1 52 1 66
 338 2 1 33 1 67 vs.core/prog-h-trampoline
-340 2 -5 39 -5 62
-454 2 -32 17 -32 40
-463 2 -5 39 -5 62
+484 2 -19 17 -14 23
+494 2 1 33 1 67 vs.core/prog-h-trampoline
 496 0 0 0 0 0

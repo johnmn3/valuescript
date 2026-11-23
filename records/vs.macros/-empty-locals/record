@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-empty-locals
 source src/vs/macros.vs
 span sha256:44402bd42ec92ed1b9d54acc3c039a9a299079f9566554b8b168f956a3e83d25 32
-order 414
 module fn fn.wasm sha256:50b4d4fc609bf08f57e93a4b0c27dbdd09d6c6890f90411ae5f43d193f4d0e0c 949 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"

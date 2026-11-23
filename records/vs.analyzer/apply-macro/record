@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/apply-macro
 source src/vs/analyzer.vs
 span sha256:55b7d93500bd172075d6f8175b54eda4557abb043ffb937e8378a4de4dee8d1b 126
-order 144
 module fn fn.wasm sha256:6a43908d98ff430dc3cc5ef6488aee61b343eee2552d670796368bb74bfb16e8 431 kind=1
 leaf fn 0 "vs.macros/builtin-expander"
 leaf fn 1 "vs.analyzer/rt-macro-edge"

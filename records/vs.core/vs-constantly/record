@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/vs-constantly
 source src/vs/core.vs
 span sha256:fce8f888a9866ba97118660e971103391a4f8f765c17be0ec25bb020aa291522 99
-order 165
 module fn fn.wasm sha256:a456a3623ea8318283dd2ac0f9aba8175335163fd45d42b304b3f1ee4ea36c8c 416 kind=1
 module clo-f43a097262076f24 clo-f43a097262076f24.wasm sha256:eea1c8ed5596a89a9f6fd6c5bc2f0eb1421c3f3a71d0f8c51f00aa99bf878ef2 313 kind=1 cid=clo-f43a097262076f24 capc=1 argc=1
 leaf fn 0 "clo-f43a097262076f24"
 leaf fn 1 "make-variadic-fn"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

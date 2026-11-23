@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit.runtime-abi/wu-d2
 source src/vs/jit/runtime_abi.vs
 span sha256:9cf43a3e396e40ea3c989c21b0f064645cb479c6aba682632cdb4cd983d0d2dd 27
-order 114
 module fn fn.wasm sha256:054677f960e73bcc80a73fea63cbfe2ec938e54ccb4a6ca6bfc8dec6d4ccf492 334 kind=1
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

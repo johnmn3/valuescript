@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/array-map-conj-rest
 source src/vs/core.vs
 span sha256:c98984f214870e4f75d374fd75a7ab9cd57b9c3dfe58ccd5104b2c678ae228bd 550
-order 35
 module fn fn.wasm sha256:82c41cf588b1f6c7e3d012f41a7286897a2870b28e9f24079dec372e02fc9c63 1048 kind=1
 leaf fn 0 "vs.core/vs-count"
 leaf fn 1 "vs.core/-c2-nth2"

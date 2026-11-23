@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--rseq--1
 source src/vs/core.vs
 span sha256:c9d5829651db73c8cbc672c909ce1ff96b4aab898ebd90b511b828189fd10678 754
-order 228
 module fn fn.wasm sha256:724abffc6a521c6d7b59a0669ee9493ca7533fd219da8d19045f6480b5ead8c3 1566 kind=1
 module clo-f38c56e84553d771 clo-f38c56e84553d771.wasm sha256:66a79846b32f85b9d2de0e9929b3ce38bbb10b5b84e7e7bc9cc2465ac98d7afb 942 kind=1 cid=clo-f38c56e84553d771 capc=1 argc=0
 leaf fn 0 "clojure.lang.Reversible"

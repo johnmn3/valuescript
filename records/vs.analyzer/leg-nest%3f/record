@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/leg-nest?
 source src/vs/analyzer.vs
 span sha256:61d8d09887826f57cc7aa610f57d7d4ebe6210c6e606b8075d9aea7d72526d83 312
-order 188
 module fn fn.wasm sha256:b7c3151ecfa5d0a6421e6f7ce9f1ea9df943e9b087b031f5461e196366c5e612 2258 kind=1
 leaf fn 0 "assoc"
 leaf fn 1 "values-equal"

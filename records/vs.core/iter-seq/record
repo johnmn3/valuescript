@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/iter-seq
 source src/vs/core.vs
 span sha256:22bca00736988f79d82ed730f0f747aef5c9f7f8f8711ee27084818b005b1f4b 463
-order 40
 module fn fn.wasm sha256:99b8112853880280b505d92c48c71efc99ba67db6adac56aa01b3d5313233bf4 429 kind=1
 module clo-d841b25712c7415c clo-d841b25712c7415c.wasm sha256:18d108373a247fb5e2211aa3dc3cf93163217f7e1760b15c55f3db3f840f8fca 879 kind=1 cid=clo-d841b25712c7415c capc=1 argc=0
 leaf fn 0 "clo-d841b25712c7415c"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/file-range-size
 source src/vs/core.vs
 span sha256:3d974dc04de1301b188439aae600a42c9baa562b1565929aa81a3adfec92a741 63
-order 1444
 module fn fn.wasm sha256:cc9fe7e04e8654811e8515a629f0d32767045581882388bb3e3a7778c9ffc941 390 kind=1
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "vs.core/prog--nth--2"

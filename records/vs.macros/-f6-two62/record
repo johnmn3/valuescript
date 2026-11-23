@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-f6-two62
 source src/vs/macros.vs
 span sha256:15277a03a8d50a57312cd39822ac33f830ecf285ebea59799ba2372ab626ac99 58
-order 356
 module fn fn.wasm sha256:15816e1f0beeb521274baae89abcdec1c70ae2c0c28c4f34f3d626e91fb36d7c 1025 kind=1
 leaf fn 0 "bit-shift-left"
 leaf fn 1 "vs.reader-host/sym"

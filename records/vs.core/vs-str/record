@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-str
 source src/vs/core.vs
 span sha256:1fddb18e9398d9c5c889ac837c964c5963ff8401c3222f1a4aa834525655d03c 799
-order 55
 module fn fn.wasm sha256:7bba7d5ed67d48b67110f8c2aaf85a3c49985236eae1ceab944dfc5b359647e4 1123 kind=1
 leaf fn 0 ""
 leaf fn 1 "alength"

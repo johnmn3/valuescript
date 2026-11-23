@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/wit-run-end
 source src/vs/analyzer.vs
 span sha256:daa2f81846ff74f9bff0c42c478e806be10615bd94cac7080bc9dfd3afd803ac 236
-order 910
 module fn fn.wasm sha256:a1736ac6a5dbcb9e5aa1b597333c328277fffc46622568fd9a4dc9ac53f8d7d8 961 kind=1
 leaf fn 0 "length"
 leaf fn 1 "less-than"

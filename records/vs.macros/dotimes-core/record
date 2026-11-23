@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/dotimes-core
 source src/vs/macros.vs
 span sha256:cb4eca6ebe3700c1097f69b7705db8ff8eb5bdeea61ce0d3d71186d98bbe12fc 588
-order 149
 module fn fn.wasm sha256:7d4f14f938cab88e4eb6173bd24ca6ecf8a126df066fc433571c0d8dd3a1d79e 5509 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/formCount"

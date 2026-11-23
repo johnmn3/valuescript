@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-throw
 source src/vs/analyzer.vs
 span sha256:c907f366f79fdaecd7db5b573982d3ba29f58b2b1fed152955e51838844795f3 149
-order 153
 module fn fn.wasm sha256:9666fe0676793570af1e08483fb6f156ece4e17108b89fcf2f7e13b9c40fe465 534 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/vs-child-opts"

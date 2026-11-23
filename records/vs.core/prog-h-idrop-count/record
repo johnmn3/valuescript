@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-idrop-count
 source src/vs/core.vs
 span sha256:b9149d6e3cf9549dfcb144af1d5d9f065db3ae6f05d441e4b2912ba2c009ff99 102
-order 1250
 module fn fn.wasm sha256:7e5f966834939d6bb55051fe1a8214a2b38d31e7708627883274e51227008bed 1224 kind=1
 leaf fn 0 "vs.core/rt-finite?"
 leaf fn 1 "vs.core/rt-floor-div"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-binds-map
 source src/vs/analyzer.vs
 span sha256:7e4b6ddfef6f72c90aabf7e57a8a139d8d3a5efe69453179735c42d3128bb028 704
-order 492
 module fn fn.wasm sha256:84f9eb4ecfbb4b83238cea11bc6802f8862f287989313ab9b5d7dfe320c12315 2409 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"

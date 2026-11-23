@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-async-next
 source src/vs/core.vs
 span sha256:6d2cac5760e16ed824f0d4fee146dca6bb90c0353f3e8c30ab8295e85774c805 64
-order 74
 module fn fn.wasm sha256:77f20f6d1af4ad32a04605631ff8fce7a63c0a5164ac0833737626ddf6f395e1 385 kind=1
 leaf fn 0 "\x02:next"
 leaf fn 1 "vs.core/rt-nil"

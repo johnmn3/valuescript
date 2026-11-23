@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/case-const-text
 source src/vs/macros.vs
 span sha256:4dcda08e51393bd772733a5c3447ba49d383f44876e9ce4fb0c7f7490a895d44 292
-order 115
 module fn fn.wasm sha256:c548fe87bdeafeae21d6eb21d16166aae900fa9a384f5cea27a278de51bba8be 1077 kind=1
 leaf fn 0 ":"
 leaf fn 1 "vs.reader/keyword-ns"

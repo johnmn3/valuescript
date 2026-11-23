@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-size
 source src/vs/macros.vs
 span sha256:4dd37111d6cdb29a88e87f39aa04b10fd4d223583cf427a2d2c6c749d550e63f 116
-order 215
 module fn fn.wasm sha256:ec07638ec52bd2c31d33f713422a71f2a2a86ac1f9308c20f82143ab86febf54 763 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-extcid-core"

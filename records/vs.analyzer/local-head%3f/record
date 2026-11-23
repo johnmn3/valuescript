@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/local-head?
 source src/vs/analyzer.vs
 span sha256:7fdcab88da69b8b5906a7d97a56b51f6ab30f41ce8b1bf85aae35816a2a5331f 105
-order 147
 module fn fn.wasm sha256:5914156eceda24ac36b8c6b9ad13eb6958c979080f3a2349bc08d867ca5c3089 657 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-lookup"
 layout value

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-core-extra-pure?
 source src/vs/analyzer.vs
 span sha256:cb2ad9bb86655457b73ad00e4bfed58313db12cf937e679eea58c66e117d115c 828
-order 253
 module fn fn.wasm sha256:819d85a96e394e9537e6fbf2f11f42d1adc5e4a9702e2751ee529005637515cc 4953 kind=1
 leaf fn 0 "parse-long"
 leaf fn 1 "values-equal"

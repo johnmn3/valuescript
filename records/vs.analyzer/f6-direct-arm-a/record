@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6-direct-arm-a
 source src/vs/analyzer.vs
 span sha256:2ddf86deed463478a97e3aa926aed24a933140302d6c7f11b26d5e81cc0ab41c 1633
-order 591
 module fn fn.wasm sha256:325c97ae162445fa24bc9b2c294efa7897922512d5524978409498a0e795d5da 6790 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--dissoc!--2
 source src/vs/core.vs
 span sha256:8a75136e71626ce760492fd1df72bf17a5e65955d52d91193efa25a5b91f741f 344
-order 1135
 module fn fn.wasm sha256:6472abdb74263082b228b3d0d39254baa89efdda2f83eb19a24784024ee5d7f8 1036 kind=1
 leaf fn 0 "vs.core/rt-transient?"
 leaf fn 1 "vs.core/rt-set?"

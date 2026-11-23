@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/assoc-in-at
 source src/vs/core.vs
 span sha256:5053744f2a475a3d5f770504ebe892bcfb1c13efbf416126bdd01c5a187a64b4 273
-order 66
 module fn fn.wasm sha256:43a07ad1b50140d968752685286a2422a8976b824c4afe4e7ccce447b588b68c 926 kind=1
 leaf fn 0 "vs.core/-c2-nth2"
 leaf fn 1 "values-equal"

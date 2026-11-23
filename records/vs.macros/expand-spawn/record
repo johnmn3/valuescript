@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-spawn
 source src/vs/macros.vs
 span sha256:b1636f90bddab7737102b111dee7b952167903651b267d24a05aa6a346250e1d 46
-order 246
 module fn fn.wasm sha256:feb03f6d356c46f3c48dd9094f4388ced38ccf9be3aeed6cf1e63a958b8430a0 351 kind=1
 leaf fn 0 "vs.macros/spawn-core"
 layout none

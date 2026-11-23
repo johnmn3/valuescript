@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-strict-eq
 source src/vs/macros.vs
 span sha256:86ee37c6f15d90b8499ca7693c490609300cda6a30ca2956c3050e94feb82d0c 287
-order 48
 module fn fn.wasm sha256:d2125a0b687ed7cdd10f95846af868271a94b700cb84686982e9138bfb64af8b 909 kind=1
 leaf fn 0 "js/Object.is"
 leaf fn 1 "js/Number.isNaN"

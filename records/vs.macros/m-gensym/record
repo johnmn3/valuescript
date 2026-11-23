@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/m-gensym
 source src/vs/macros.vs
 span sha256:6d5a21aaadd0a59c887f8c70f7bcd5a8eefcd19e811e1130442f402a5b163cae 317
-order 62
 module fn fn.wasm sha256:a46c1594d0cd3b6987b8396f39d0118e69e2a36f9ebfc564dc18867d0627d229 630 kind=1
 module clo-540c89f4068e52ed clo-540c89f4068e52ed.wasm sha256:610c659cea17aaa20c47cce2f7d369e2ac125a740fa440f3fe96e225c2497886 675 kind=1 cid=clo-540c89f4068e52ed capc=0 argc=1
 leaf fn 0 "vs.core/runtime-atom"

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/literal-dup-node
 source src/vs/analyzer.vs
 span sha256:c87a0e0b0bbbf8e4657faaf669cb677b6766915396cf280b087a4436657df10d 312
-order 27
 module fn fn.wasm sha256:9fccfc39380aa294c966d779bbdb9bc5e4020977a91aa917d4b87e3d567f01e8 1720 kind=1
 leaf fn 0 "vs.analyzer/cljs-lowering?"
 leaf fn 1 "vs.analyzer/user-def-meta?"

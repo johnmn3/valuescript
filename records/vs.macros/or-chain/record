@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/or-chain
 source src/vs/macros.vs
 span sha256:183b1bf38ac741616a8df1a1a2c1b7908ff313df361def34b1b80898e0cefec9 310
-order 123
 module fn fn.wasm sha256:7a51d368224590e5e357b90dcf8802cc3eebe26e949d9691f56cdacff60bbe59 2696 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"

@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/all-map-or-nil?
 source src/vs/core.vs
 span sha256:205c1190168d44880c1c5aee61aa5c88232f154863ce715fda5e55625434695f 500
-order 32
-module fn fn.wasm sha256:5e7c1d0bcf408079ca66fb64cd763f4acb4ca20645f81a9716851ff45d7204ae 1142 kind=1
+module fn fn.wasm sha256:3e46860162577aa358b4740e7f2de20d01b0d8314ebe5209711a471bd50f89a1 1325 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "aget"
 inline vs.core/map-arg?
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

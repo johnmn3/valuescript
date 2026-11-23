@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/agg-census-text
 source src/vs/analyzer.vs
 span sha256:94824aa90677b49fe3e61011cc2e70dcde09b66015376e218c85ac5fcb472190 960
-order 197
 module fn fn.wasm sha256:0f325d63f6646890a0edd1a40a176c1070a973464ad6865badc0b30c7b6db4eb 2925 kind=1
 leaf fn 0 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 1 ""

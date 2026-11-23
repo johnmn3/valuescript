@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/special-head-replaced?
 source src/vs/analyzer.vs
 span sha256:4bed046d11460e8db05834261300c517a764f53aafaed41865af972224b94ef1 326
-order 150
 module fn fn.wasm sha256:a8a39c68098acbd5ec79777198bbbb0bd2cb8af44dcca25577f0a3e484affbf2 3256 kind=1
 leaf fn 0 "vs.analyzer/head-never-shadowed?"
 leaf fn 1 "syntax-quote"

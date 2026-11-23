@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-thread-form?
 source src/vs/analyzer.vs
 span sha256:b7a77a979c8d4d3f22da552c463f74f8aa03b36b47def59180b555ecf1dcc5c2 151
-order 282
 module fn fn.wasm sha256:67dc1afdef9e4bea6197547f3d271b7eff6837aeaec3ee4f0398986d50e136e7 772 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

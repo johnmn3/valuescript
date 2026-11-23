@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/core-dyn-applies?
 source src/vs/analyzer.vs
 span sha256:50cb14471e4fcd261d05b32afb92ac89266f1716cc1174ba64befd8814b771f4 116
-order 72
 module fn fn.wasm sha256:9c0d1fadf97d92cec4ddacc2bbdfbd2491ce57d482bf2b0a07fe5a34ecf9ef07 838 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 layout value

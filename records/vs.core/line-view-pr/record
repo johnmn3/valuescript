@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/line-view-pr
 source src/vs/core.vs
 span sha256:4d6629ffd2051b9a3e8a4a7ed2241d04536e03ce6570bc6f23da3eec74dab114 388
-order 1520
 module fn fn.wasm sha256:2a8548421291028a97aaa5c05e9258595d938bbe1e57d085faf682c8010bcea6 828 kind=1
 leaf fn 0 "vs.core/line-view-count"
 leaf fn 1 "values-equal"

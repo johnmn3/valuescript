@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--wait-any--1
 source src/vs/core.vs
 span sha256:401b48d9c03e9d73059e6f322a7985641eda6f7b2c3046393c65e957d264258b 218
-order 951
 module fn fn.wasm sha256:e20b9cc8ea5ccaef269b7dc7453f6b668d8d05275c23d8f0890a258ee5542b8b 1100 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
