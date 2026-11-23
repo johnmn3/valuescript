@@ -12,7 +12,7 @@ CC=${CC:-cc}
 $CC -O2 -Wall -DVS_AOT_TOOLCHAIN="\"$ID\"" -DVS_AOT_BUILD_DEFAULT="\"$HERE/vs-aot-build\"" \
   -o "$OUT/vs-aot" "$HERE/vs-aot.c" 2> "$OUT/cc.log" || { cat "$OUT/cc.log" >&2; exit 1; }
 # -rdynamic: the loader's vs_* functions (vsmod.h) are what every module's object links against at dlopen
-$CC -O2 -Wall -rdynamic -o "$OUT/vs-load" "$HERE/vs-load.c" -ldl 2> "$OUT/cc-load.log" \
+$CC -O2 -Wall -rdynamic -o "$OUT/vs-load" "$HERE/vs-load.c" -ldl -lpthread 2> "$OUT/cc-load.log" \
   || { cat "$OUT/cc-load.log" >&2; exit 1; }
 size() { stat -c %s "$1" 2>/dev/null || wc -c < "$1"; }
 echo "aot/build: $OUT/vs-aot ($(size "$OUT/vs-aot") B), $OUT/vs-load ($(size "$OUT/vs-load") B), toolchain $ID"

@@ -222,6 +222,13 @@ static void self_dir(char *out, size_t n, const char *argv0) {
  * this, so a different CC or recipe is a different artifact, never a stale one (the compiler's version is not in
  * it: an upgraded cc under the same name reuses the old object). */
 typedef struct { char comp[1024], link[1024], libs[256]; } recipe_t;
+/* VS_GUARD (vsmod.h): on a 64-bit POSIX host the loader reserves each memory's whole address window, so loads and
+ * stores go unchecked and the guard pages trap */
+#if UINTPTR_MAX > 0xffffffffu
+#define VS_AOT_GUARD " -DVS_GUARD"
+#else
+#define VS_AOT_GUARD ""
+#endif
 static void recipe(recipe_t *r) {
   const char *cc = getenv("CC");
 #if defined(_WIN32)
@@ -231,12 +238,12 @@ static void recipe(recipe_t *r) {
   r->libs[0] = 0;
 #elif defined(__APPLE__)
   cc = cc && *cc ? cc : "cc";
-  snprintf(r->comp, sizeof r->comp, "%s -O2 -fPIC -c", cc);
+  snprintf(r->comp, sizeof r->comp, "%s -O2 -fPIC -fvisibility=hidden%s -c", cc, VS_AOT_GUARD);
   snprintf(r->link, sizeof r->link, "%s -shared -undefined dynamic_lookup", cc); /* vs_* come from the loader */
   snprintf(r->libs, sizeof r->libs, "-lm");
 #else
   cc = cc && *cc ? cc : "cc";
-  snprintf(r->comp, sizeof r->comp, "%s -O2 -fPIC -c", cc);
+  snprintf(r->comp, sizeof r->comp, "%s -O2 -fPIC -fvisibility=hidden%s -c", cc, VS_AOT_GUARD);
   snprintf(r->link, sizeof r->link, "%s -shared", cc);
   snprintf(r->libs, sizeof r->libs, "-lm");
 #endif

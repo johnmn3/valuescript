@@ -30,6 +30,7 @@
 #include <dirent.h>
 #include <fcntl.h>
 #include <sys/stat.h>
+#include <sys/mman.h>
 #if defined(__linux__) || defined(__APPLE__)
 #include <sys/random.h>
 #endif
@@ -40,37 +41,85 @@ enum { E_SUCCESS = 0, E_BADF = 8, E_INVAL = 28, E_IO = 29, E_NOSYS = 52 };
 typedef struct {
   int argc;
   char **argv;
-  jmp_buf exit_frame;
-  int exit_code;
 } host;
-
 static host H;
+
+/* per guest thread: where a trap or proc_exit unwinds to, and the code it leaves */
+typedef struct { jmp_buf exit_frame; int exit_code; } thost;
+static void thread_exit(vs_inst *I, int code) __attribute__((noreturn));
+static void thread_exit(vs_inst *I, int code) {
+  thost *t = (thost *) I->thr->host;
+  t->exit_code = code;
+  longjmp(t->exit_frame, 1);
+}
 
 /* ---- the loader's exports to modules (vsmod.h) ---- */
 __attribute__((visibility("default"))) void vs_trap(vs_inst *I, const char *what) {
-  (void) I;
   fflush(stdout);
   fprintf(stderr, "vs-load: trap: %s\n", what);
-  H.exit_code = 134;
-  longjmp(H.exit_frame, 1);
+  thread_exit(I, 134);
+}
+
+/* Memories: each one an address window of VSMOD_WINDOW bytes reserved up front (PROT_NONE, no backing), its
+ * committed prefix made readable and writable by a grow. The base never moves, so every instance that imports the
+ * memory - and every thread - holds the same pointer for the memory's life; fresh anonymous pages are zero, as
+ * memory.grow promises; an access past the committed size faults inside the window and is reported as Wasm's trap. */
+typedef struct { uint8_t *lo, *hi; } window;
+static window WIN[64];
+static int NWIN;
+static pthread_mutex_t MEM_MU = PTHREAD_MUTEX_INITIALIZER;
+
+static vs_memory *memory_new(uint32_t initial, uint32_t max, int shared) {
+  vs_memory *m = calloc(1, sizeof *m);
+  if (!m) return 0;
+  void *p = mmap(0, VSMOD_WINDOW, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
+  if (p == MAP_FAILED) { free(m); return 0; }
+  uint64_t size = (uint64_t) initial * VSMOD_PAGE;
+  if (size && mprotect(p, size, PROT_READ | PROT_WRITE) != 0) { munmap(p, VSMOD_WINDOW); free(m); return 0; }
+  m->base = p;
+  m->size = size;
+  m->pages = initial;
+  m->max = max > 65536 ? 65536 : max;
+  m->shared = shared;
+  pthread_mutex_lock(&MEM_MU);
+  if (NWIN < 64) WIN[NWIN++] = (window) {(uint8_t *) p, (uint8_t *) p + VSMOD_WINDOW};
+  pthread_mutex_unlock(&MEM_MU);
+  return m;
 }
 
 __attribute__((visibility("default"))) int32_t vs_memory_grow(vs_inst *I, uint32_t delta) {
-  uint32_t prev = I->mem_pages;
+  vs_memory *m = I->memory;
+  pthread_mutex_lock(&MEM_MU);
+  uint32_t prev = m->pages;
+  int32_t r = (int32_t) prev;
+  if (delta) {
+    uint64_t size = ((uint64_t) prev + delta) * VSMOD_PAGE;
+    if ((uint64_t) prev + delta > m->max || mprotect(m->base + m->size, size - m->size, PROT_READ | PROT_WRITE) != 0) r = -1;
+    else {
+      m->pages = prev + delta;
+      __atomic_store_n(&m->size, size, __ATOMIC_SEQ_CST);
+    }
+  }
+  pthread_mutex_unlock(&MEM_MU);
+  return r;
+}
+
+__attribute__((visibility("default"))) int32_t vs_table_grow(vs_inst *I, vs_table *t, uint32_t delta, const vs_ref *init) {
+  (void) I;
+  uint32_t prev = t->size;
+  if ((uint64_t) prev + delta > t->max) return -1;
   if (delta == 0) return (int32_t) prev;
-  if ((uint64_t) prev + delta > I->mem_max) return -1;
-  uint64_t size = ((uint64_t) prev + delta) * VSMOD_PAGE;
-  uint8_t *m = realloc(I->mem, size ? size : 1);
-  if (!m) return -1;
-  memset(m + I->mem_size, 0, size - I->mem_size); /* Wasm's memory.grow promises zero pages; realloc does not */
-  I->mem = m;
-  I->mem_size = size;
-  I->mem_pages = prev + delta;
+  const vs_ref **e = realloc((void *) t->e, ((size_t) prev + delta) * sizeof *e);
+  if (!e) return -1;
+  for (uint32_t k = 0; k < delta; k++) e[prev + k] = init;
+  t->e = e;
+  t->size = prev + delta;
   return (int32_t) prev;
 }
 
-/* Exceptions: an exception is allocated per throw and never freed (an exnref may outlive its catch; M2 keeps the
- * simplest owner). A throw with no handler is a trap, as an uncaught Wasm exception ends the program. */
+/* Exceptions: an exception is allocated per throw and never freed (an exnref may outlive its catch; the simplest
+ * owner). The try_table chain is the thread's, so a throw reaches the innermost handler whatever module set it; a
+ * throw with no handler is a trap, as an uncaught Wasm exception ends the program. */
 __attribute__((visibility("default"))) vs_exn *vs_exn_new(vs_inst *I, const vs_tag *tag, uint32_t n) {
   vs_exn *e = malloc(sizeof(vs_exn) + (size_t) n * sizeof(uint64_t));
   if (!e) vs_trap(I, "out of memory allocating an exception");
@@ -80,14 +129,13 @@ __attribute__((visibility("default"))) vs_exn *vs_exn_new(vs_inst *I, const vs_t
 }
 
 __attribute__((visibility("default"))) void vs_throw(vs_inst *I, vs_exn *e) {
-  vs_handler *h = I->handlers;
+  vs_handler *h = I->thr->handlers;
   if (!h) {
     fflush(stdout);
-    fprintf(stderr, "vs-load: uncaught exception (tag %s)\n", e->tag && e->tag->name ? e->tag->name : "?");
-    H.exit_code = 134;
-    longjmp(H.exit_frame, 1);
+    fprintf(stderr, "vs-load: uncaught exception\n");
+    thread_exit(I, 134);
   }
-  I->exn = e;
+  I->thr->exn = e;
   longjmp(h->jb, 1);
 }
 
@@ -155,7 +203,7 @@ __attribute__((visibility("default"))) int32_t vs_atomic_notify(vs_inst *I, void
 }
 
 /* ---- guest memory helpers for the WASI calls ---- */
-static int span(vs_inst *I, uint32_t a, uint64_t n) { return (uint64_t) a + n <= I->mem_size; }
+static int span(vs_inst *I, uint32_t a, uint64_t n) { return I->memory && (uint64_t) a + n <= I->memory->size; }
 static void put32(vs_inst *I, uint32_t a, uint32_t v) { memcpy(I->mem + a, &v, 4); }
 static void put64(vs_inst *I, uint32_t a, uint64_t v) { memcpy(I->mem + a, &v, 8); }
 static uint32_t get32(vs_inst *I, uint32_t a) { uint32_t v; memcpy(&v, I->mem + a, 4); return v; }
@@ -192,11 +240,7 @@ static int32_t w_environ_sizes_get(vs_inst *I, int32_t count_p, int32_t size_p) 
 
 static int32_t w_environ_get(vs_inst *I, int32_t a, int32_t b) { (void) I; (void) a; (void) b; return E_SUCCESS; }
 
-static void w_proc_exit(vs_inst *I, int32_t code) {
-  (void) I;
-  H.exit_code = code;
-  longjmp(H.exit_frame, 1);
-}
+static void w_proc_exit(vs_inst *I, int32_t code) { thread_exit(I, code); }
 
 static int32_t w_random_get(vs_inst *I, int32_t buf, int32_t len) {
   if (!span(I, (uint32_t) buf, (uint32_t) len)) return E_INVAL;
@@ -585,7 +629,63 @@ static const binding NOSYS[] = {
   {0, "iiiiillii:i", (void *) nosys_iiiiillii},
 };
 
-static void *bind(const vsmod_import *im) {
+/* ---- modules and instances (ABI 3) ---- */
+typedef struct module {
+  const char *path;
+  void *so;
+  const vsmod_desc *d;
+  uint32_t *hx, hcap;              /* export names, open-addressed: index + 1 into d->exports, 0 empty */
+} module;
+
+static uint32_t strhash(const char *s) {
+  uint32_t h = 2166136261u;
+  for (; *s; s++) h = (h ^ (uint8_t) *s) * 16777619u;
+  return h;
+}
+
+static module *module_open(const char *path) {
+  void *so = dlopen(path, RTLD_NOW | RTLD_LOCAL);
+  if (!so) { fprintf(stderr, "vs-load: dlopen: %s\n", dlerror()); return 0; }
+  vsmod_describe_fn describe = (vsmod_describe_fn) dlsym(so, "vsmod_describe");
+  if (!describe) { fprintf(stderr, "vs-load: %s exports no vsmod_describe\n", path); return 0; }
+  const vsmod_desc *d = describe();
+  if (d->abi != VSMOD_ABI) { fprintf(stderr, "vs-load: %s: module ABI %u, loader ABI %u\n", path, d->abi, VSMOD_ABI); return 0; }
+  module *m = calloc(1, sizeof *m);
+  m->path = path;
+  m->so = so;
+  m->d = d;
+  m->hcap = 16;
+  while (m->hcap < 2 * d->nexports + 2) m->hcap <<= 1;
+  m->hx = calloc(m->hcap, sizeof *m->hx);
+  for (uint32_t k = 0; k < d->nexports; k++)
+    for (uint32_t h = strhash(d->exports[k].name) & (m->hcap - 1);; h = (h + 1) & (m->hcap - 1))
+      if (!m->hx[h]) { m->hx[h] = k + 1; break; }
+  return m;
+}
+
+static const vsmod_export *export_find(const module *m, const char *name) {
+  for (uint32_t h = strhash(name) & (m->hcap - 1); m->hx[h]; h = (h + 1) & (m->hcap - 1))
+    if (!strcmp(m->d->exports[m->hx[h] - 1].name, name)) return &m->d->exports[m->hx[h] - 1];
+  return 0;
+}
+
+/* a function of an instance, by index, as a ref */
+static const vs_ref *func_ref(const module *m, const vs_inst *I, uint32_t f) {
+  return f < m->d->nfuncs_imported ? &I->fimp[f] : &I->frefs[f - m->d->nfuncs_imported];
+}
+
+/* The instances imports may name: a module name -> (module, instance). Resolution by exact (module, name, kind,
+ * signature); the dynamic-link ABI's further classes (§3: c.<name>, leg rows, leaf globals) are the resolver's. */
+typedef struct { const char *name; module *m; vs_inst *I; } provider;
+static provider PROV[64];
+static int NPROV;
+
+static const provider *provider_of(const char *name) {
+  for (int k = 0; k < NPROV; k++) if (!strcmp(PROV[k].name, name)) return &PROV[k];
+  return 0;
+}
+
+static void *wasi_fn(const vsmod_import *im) {
   if (strcmp(im->module, WASI) != 0) return 0;
   for (size_t k = 0; k < sizeof WASI_FNS / sizeof *WASI_FNS; k++)
     if (!strcmp(WASI_FNS[k].name, im->name)) return strcmp(WASI_FNS[k].sig, im->sig) ? 0 : WASI_FNS[k].fn;
@@ -594,8 +694,95 @@ static void *bind(const vsmod_import *im) {
   return 0;
 }
 
-typedef struct { const vsmod_desc *d; vs_inst *I; void (*start)(vs_inst *); } run_args;
+static int bind_import(const module *m, vs_inst *I, const vsmod_import *im, uint32_t kidx) {
+  const provider *p = provider_of(im->module);
+  const vsmod_export *ex = p ? export_find(p->m, im->name) : 0;
+  if (ex && ex->kind != im->kind) ex = 0;
+  switch (im->kind) {
+    case VSMOD_FUNC: {
+      uint64_t code = vs_sigcode(im->sig);
+      if (ex) {
+        const vs_ref *r = func_ref(p->m, p->I, ex->index);
+        if (r->sig != code) { fprintf(stderr, "vs-load: %s.%s: signature mismatch\n", im->module, im->name); return 0; }
+        I->fimp[kidx] = *r;
+        return 1;
+      }
+      void *fn = wasi_fn(im);
+      if (!fn) return 0;
+      I->fimp[kidx] = (vs_ref) {code, fn, I};
+      return 1;
+    }
+    case VSMOD_GLOBAL:
+      if (!ex) return 0;
+      I->gimp[kidx] = ex->index < p->m->d->nglobals_imported ? p->I->gimp[ex->index]
+                                                            : p->I->globals + (ex->index - p->m->d->nglobals_imported);
+      return 1;
+    case VSMOD_TABLE:
+      if (!ex) return 0;
+      I->tables[kidx] = p->I->tables[ex->index];
+      return 1;
+    case VSMOD_TAG:
+      if (!ex) return 0;
+      I->tags[kidx] = p->I->tags[ex->index];
+      return 1;
+    case VSMOD_MEMORY:
+      if (ex) { I->memory = p->I->memory; return 1; }
+      /* no provider: the embedder creates the memory with the import's own limits (the session copy's case,
+       * dynamic-link ABI §5) */
+      I->memory = memory_new(m->d->mem_initial, m->d->mem_max, m->d->mem_shared);
+      return I->memory != 0;
+  }
+  return 0;
+}
+
+static void *zalloc(size_t n, size_t sz) { return calloc(n ? n : 1, sz); }
+
+static vs_inst *instantiate(const module *m, vs_thread *thr) {
+  const vsmod_desc *d = m->d;
+  vs_inst *I = zalloc(1, sizeof *I);
+  I->thr = thr;
+  uint32_t nfi = d->nfuncs_imported, ngi = d->nglobals_imported;
+  I->fimp = zalloc(nfi, sizeof *I->fimp);
+  I->frefs = zalloc(d->nfuncs - nfi, sizeof *I->frefs);
+  for (uint32_t i = 0; i < d->nfuncs - nfi; i++) I->frefs[i] = (vs_ref) {d->fsigs[nfi + i], d->funcs[i], I};
+  I->globals = zalloc(d->nglobals - ngi, sizeof *I->globals);
+  I->gimp = zalloc(ngi, sizeof *I->gimp);
+  I->tables = zalloc(d->ntables, sizeof *I->tables);
+  for (uint32_t t = d->ntables_imported; t < d->ntables; t++) {
+    vs_table *tb = zalloc(1, sizeof *tb);
+    tb->size = d->table_min[t];
+    tb->max = d->table_max[t];
+    tb->e = zalloc(tb->size, sizeof *tb->e);
+    I->tables[t] = tb;
+  }
+  I->tags = zalloc(d->ntags, sizeof *I->tags);
+  for (uint32_t t = d->ntags_imported; t < d->ntags; t++) {
+    vs_tag *tg = zalloc(1, sizeof *tg);
+    tg->nvals = d->tag_nvals[t];
+    I->tags[t] = tg;
+  }
+  I->dropped = zalloc(d->ndata, 1);
+  if (d->has_memory && !d->memory_imported && !(I->memory = memory_new(d->mem_initial, d->mem_max, d->mem_shared))) {
+    fprintf(stderr, "vs-load: %s: cannot reserve its memory\n", m->path);
+    return 0;
+  }
+  uint32_t kix[5] = {0, 0, 0, 0, 0};
+  for (uint32_t k = 0; k < d->nimports; k++) {
+    const vsmod_import *im = &d->imports[k];
+    if (!bind_import(m, I, im, kix[im->kind]++)) {
+      fprintf(stderr, "vs-load: unresolved import %s.%s (%s)\n", im->module, im->name, im->sig);
+      return 0;
+    }
+  }
+  I->mem = I->memory ? I->memory->base : 0;
+  I->host = &H;
+  return I;
+}
+
+typedef struct { const module *m; vs_inst *I; } run_args;
 static run_args RUN;
+static vs_thread MAIN_THR;
+static thost MAIN_TH;
 
 static double now_ms(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1e3 + t.tv_nsec / 1e6; }
 static double T0, T_DL, T_INIT, T_END;
@@ -606,22 +793,38 @@ static void *run_guest(void *unused) {
   static uint8_t gstack[1 << 16];
   stack_t ss = { .ss_sp = gstack, .ss_size = sizeof gstack, .ss_flags = 0 };
   sigaltstack(&ss, 0);
-  if (setjmp(H.exit_frame) == 0) {
-    if (RUN.d->init) RUN.d->init(RUN.I);
+  const vsmod_desc *d = RUN.m->d;
+  vs_inst *I = RUN.I;
+  if (setjmp(MAIN_TH.exit_frame) == 0) {
+    if (d->init) d->init(I);
     T_INIT = now_ms();
-    if (RUN.d->start) RUN.d->start(RUN.I);
-    if (RUN.start) RUN.start(RUN.I);
-    H.exit_code = 0;
+    if (d->start >= 0) {
+      const vs_ref *r = func_ref(RUN.m, I, (uint32_t) d->start);
+      ((void (*)(vs_inst *)) r->fn)(r->inst);
+    }
+    const vsmod_export *ex = export_find(RUN.m, "_start");
+    if (ex && ex->kind == VSMOD_FUNC) {
+      const vs_ref *r = func_ref(RUN.m, I, ex->index);
+      if (r->sig == vs_sigcode(":")) ((void (*)(vs_inst *)) r->fn)(r->inst);
+    }
+    MAIN_TH.exit_code = 0;
   }
   T_END = now_ms();
   return 0;
 }
 
-static void on_segv(int sig) {
+/* A fault inside a memory's window is a guest access past its committed size: Wasm's out-of-bounds trap. Any other
+ * is the guest's stack overflowing onto its guard page (or a native fault): reported as wasmtime names it. */
+static void on_segv(int sig, siginfo_t *si, void *uc) {
   (void) sig;
-  static const char m[] = "vs-load: trap: call stack exhausted (or a native fault)\n";
+  (void) uc;
+  const uint8_t *a = (const uint8_t *) si->si_addr;
+  int oob = 0;
+  for (int k = 0; k < NWIN; k++) if (a >= WIN[k].lo && a < WIN[k].hi) oob = 1;
+  static const char m1[] = "vs-load: trap: out of bounds memory access\n";
+  static const char m2[] = "vs-load: trap: call stack exhausted (or a native fault)\n";
   fflush(stdout);
-  if (write(2, m, sizeof m - 1) < 0) {}
+  if (oob ? write(2, m1, sizeof m1 - 1) : write(2, m2, sizeof m2 - 1)) {}
   _exit(134);
 }
 
@@ -645,42 +848,15 @@ int main(int argc, char **argv) {
   argv += a - 1;
   argc -= a - 1;
   T0 = now_ms();
-  void *so = dlopen(argv[1], RTLD_NOW | RTLD_LOCAL);
+  module *m = module_open(argv[1]);
   T_DL = now_ms();
-  if (!so) { fprintf(stderr, "vs-load: dlopen: %s\n", dlerror()); return 70; }
-  vsmod_describe_fn describe = (vsmod_describe_fn) dlsym(so, "vsmod_describe");
-  if (!describe) { fprintf(stderr, "vs-load: %s exports no vsmod_describe\n", argv[1]); return 70; }
-  const vsmod_desc *d = describe();
-  if (d->abi != VSMOD_ABI) { fprintf(stderr, "vs-load: module ABI %u, loader ABI %u\n", d->abi, VSMOD_ABI); return 70; }
-
-  vs_inst I;
-  memset(&I, 0, sizeof I);
-  I.imports = calloc(d->nimports ? d->nimports : 1, sizeof(void *));
-  for (uint32_t k = 0; k < d->nimports; k++) {
-    I.imports[k] = bind(&d->imports[k]);
-    if (!I.imports[k]) {
-      fprintf(stderr, "vs-load: unresolved import %s.%s (%s)\n", d->imports[k].module, d->imports[k].name,
-              d->imports[k].sig);
-      return 71;
-    }
-  }
-  if (d->has_memory) {
-    I.mem_max = d->mem_max;
-    I.mem_size = (uint64_t) d->mem_initial * VSMOD_PAGE;
-    I.mem = calloc(I.mem_size ? I.mem_size : 1, 1);
-    I.mem_pages = d->mem_initial;
-    if (!I.mem) { fprintf(stderr, "vs-load: cannot allocate %u pages\n", d->mem_initial); return 70; }
-  }
-  I.globals = calloc(d->nglobals ? d->nglobals : 1, sizeof(uint64_t));
-  I.host = &H;
+  if (!m) return 70;
   H.argc = argc - 2;
   H.argv = argv + 2;
-
-  void (*start)(vs_inst *) = 0;
-  for (uint32_t k = 0; k < d->nexports; k++)
-    if (!strcmp(d->exports[k].name, "_start") && !strcmp(d->exports[k].sig, ":")) start = (void (*)(vs_inst *)) d->exports[k].fn;
-
-  RUN = (run_args) {d, &I, start};
+  MAIN_THR.host = &MAIN_TH;
+  vs_inst *I = instantiate(m, &MAIN_THR);
+  if (!I) return 71;
+  RUN = (run_args) {m, I};
   /* The guest runs on a thread of its own with a large stack (VS_LOAD_STACK_MB, default 1024, reserved not committed):
    * wasmtime gives VS a 64 MiB Wasm stack (-W max-wasm-stack) and a native frame is larger than a Wasm one. An
    * overflow lands on the guard page; the SIGSEGV handler, on its own stack, reports it as the trap wasmtime names. */
@@ -689,8 +865,8 @@ int main(int argc, char **argv) {
   sigaltstack(&ss, 0);
   struct sigaction sa;
   memset(&sa, 0, sizeof sa);
-  sa.sa_handler = on_segv;
-  sa.sa_flags = SA_ONSTACK;
+  sa.sa_sigaction = on_segv;
+  sa.sa_flags = SA_ONSTACK | SA_SIGINFO;
   sigaction(SIGSEGV, &sa, 0);
   sigaction(SIGBUS, &sa, 0);
   const char *mb = getenv("VS_LOAD_STACK_MB");
@@ -701,10 +877,10 @@ int main(int argc, char **argv) {
   pthread_t th;
   if (pthread_create(&th, &at, run_guest, 0) != 0) { fprintf(stderr, "vs-load: cannot start the guest thread\n"); return 70; }
   pthread_join(th, 0);
-  if (!T_END) T_END = now_ms(); /* exited through proc_exit: the guest thread's frame unwound by longjmp */
+  if (!T_END) T_END = now_ms();
   fflush(stdout);
   if (getenv("VS_LOAD_TIMES"))
     fprintf(stderr, "vs-load: dlopen %.1f ms, init %.1f ms, run %.1f ms\n", T_DL - T0, T_INIT ? T_INIT - T_DL : 0,
             T_END - (T_INIT ? T_INIT : T_DL));
-  return H.exit_code;
+  return MAIN_TH.exit_code;
 }

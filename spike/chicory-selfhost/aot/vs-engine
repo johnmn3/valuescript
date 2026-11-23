@@ -31,7 +31,7 @@ WT=${VS_ENGINE_WASMTIME:-$(command -v wasmtime || true)}
 JOBS=${VS_ENGINE_JOBS:-$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)}
 SPLIT=${VS_ENGINE_SPLIT:-$((JOBS * 2))}
 CC=${CC:-cc}
-CFLAGS="-O2 -fPIC -fvisibility=hidden -w"
+CFLAGS="-O2 -fPIC -fvisibility=hidden -w -DVS_GUARD"   # 64-bit hosts: the loader reserves each memory window
 JAVA="env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS java"
 JAVAC="env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS javac -nowarn -encoding UTF-8"
 
@@ -56,21 +56,26 @@ jars() {
   (cd "$LIB" && grep -E ' (wasm|runtime)-1\.2\.0\.jar$' "$SPIKE/pins.sha256" | sha256sum -c --quiet) || die "pinned jars fail their sha256"
 }
 
+# the inputs of a module's shared object, except the module: the emitter, the ABI header, the C recipe (CFLAGS and
+# SPLIT's absence: a split changes no behaviour, so it is not in the key), the pinned jars, the cc and the host. The
+# loader is not an input of the .so (it is built and keyed apart, LID), nor is this script's run path.
 toolchain_id() {
   {
-    for f in "$HERE/vs-engine" "$SPIKE/emit-c/spike/modc/ModC.java" "$HERE/vsmod.h" "$HERE/vs-load.c"; do
+    for f in "$SPIKE/emit-c/spike/modc/ModC.java" "$HERE/vsmod.h"; do
       printf '%s  %s\n' "$(sha "$f")" "${f#"$SPIKE"/}"
     done
+    printf 'cflags %s\n' "$CFLAGS"
     grep -E ' (wasm|runtime)-1\.2\.0\.jar$' "$SPIKE/pins.sha256"
     "$CC" --version 2>/dev/null | head -1
     uname -sm
   } | sha256sum | cut -c1-64
 }
+loader_id() { { sha "$HERE/vs-load.c"; sha "$HERE/vsmod.h"; "$CC" --version 2>/dev/null | head -1; uname -sm; } | sha256sum | cut -c1-64; }
 
-# the emitter and the loader, built once per toolchain id
+# the emitter and the loader, built once per id
 tools() {
   TID=$(toolchain_id)
-  MODC="$TC/modc-$TID"; LOADER="$TC/vs-load-$TID"
+  MODC="$TC/modc-$TID"; LOADER="$TC/vs-load-$(loader_id)"
   if [ ! -x "$LOADER" ]; then
     mkdir -p "$TC"
     "$CC" -O2 -rdynamic -I"$HERE" -o "$LOADER.$$" "$HERE/vs-load.c" -ldl -lpthread || die "cannot build the loader"
@@ -99,14 +104,17 @@ build() {
   mkdir "$lock" 2>/dev/null || { echo "vs-engine: $dir is being built (lock $lock)" >&2; return 75; }
   tmp="$dir.tmp.$$"; rm -rf "$tmp"; mkdir -p "$tmp"; log="$tmp/build.log"
   t0=$(date +%s)
-  if (
+  # the steps run in a plain subshell with errexit and its status is tested after: bash ignores set -e inside a
+  # subshell that is an `if` condition (found in vs-aot-build, d01c1243fd: a refused module was published)
+  (
     set -e
     jars
     $JAVA -Xss64m -Xmx6g -cp "$MODC:$LIB/wasm-1.2.0.jar:$LIB/runtime-1.2.0.jar" spike.modc.ModC "$wasm" "$tmp/m.c" --split "$SPLIT"
     ls "$tmp"/m.c "$tmp"/m.p*.c | xargs -P "$JOBS" -I{} sh -c 's=$(date +%s); '"$CC $CFLAGS"' -I"'"$HERE"'" -c "{}" -o "{}.o" && echo "cc {} $(( $(date +%s)-s ))s"'
     "$CC" -shared -o "$tmp/m.so" "$tmp"/*.o -lm
     rm -f "$tmp"/*.o "$tmp"/m.c "$tmp"/m.h "$tmp"/m.p*.c
-  ) > "$log" 2>&1; then
+  ) > "$log" 2>&1
+  if [ $? -eq 0 ] && [ -f "$tmp/m.so" ]; then
     echo "built in $(( $(date +%s) - t0 ))s" >> "$log"
     rm -rf "$dir"; mv "$tmp" "$dir"; rmdir "$lock"
     echo "$dir"
