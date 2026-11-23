@@ -1,2 +1,9 @@
-Three commits on atom.broker lane-m/teavm-u-repl-j6-wip25 (base b4ff5be), made by lane D1 on 2026-11-23 in a local clone with no remote.
-Apply in atom.broker: git checkout <branch based on b4ff5be> && git am specs/sister/atom-broker-patches/*.patch (from this repo).
+Five commits on atom.broker lane-m/teavm-u-repl-j6-wip25 (base b4ff5be), made by lane D1 on 2026-11-23 in a local clone with no remote.
+Apply in atom.broker: git checkout <branch based on b4ff5be> && git am specs/sister/atom-broker-patches/000{1,2,3,4}-*.patch (from this repo).
+  0001 GenBridges bridge-group keys — reverted by 0004 (it breaks the cohost seat's in-image boot: battery 166/221).
+  0002 fork: shared vtable caller wrappers (333,312 -> 123,792 functions; wasmtime compiles the image).
+  0003 OpenReflectionSupplier: classlib callees (Long/Integer radix formatters reflectable).
+  0004 revert of 0001 — the clone's state (eb5b792): battery 221/221, PREFLIGHT-COHOST 1692/1699 (pin25's red).
+  0005 NOT TO APPLY YET: the late-compiler rule that makes PREFLIGHT-COHOST 1699/1699 — it lets EveBackedVector compile
+       in-image, which breaks the cohost boot (battery 166/221) until that in-image defect is fixed
+       (specs/fold-fix/cohost-parfuse/LOG.md, 2026-11-23 1:30 PM ET entry, open item 1).

@@ -2022,3 +2022,71 @@ Next, in order:
    seven compiler files' records harvested, the eve family re-minted (records.py's --forms homing changes its records).
 
 Probe and proof scripts: `/home/user/w/gT/tools/` (probeT.sh, proofT.sh, meter.py, clean.py).
+
+## 2026-11-23 1:30 PM ET — stream 6 (D1, sister runtimes) handed over
+
+Lane D1 (worktree `vs/.claude/worktrees/lane-d1`) stops here; everything is on its branch at the commit carrying this
+entry, merged with `claude/pensive-einstein-3n121g` at `00c077868a`. The atom.broker TeaVM work lives in a local clone
+with no remote (`/home/user/w/d1-wip25/repo`, branch `d1/sister-unit2` at `eb5b792`, base `b4ff5be` on
+`lane-m/teavm-u-repl-j6-wip25`); its commits are banked as `specs/sister/atom-broker-patches/0001`–`0005`.
+
+**State.**
+
+- **The TeaVM sister inside the VS module — GREEN.** `test-hosts/sister/inmodule_test.py`:
+  `HOST-TEST: sister-inmodule checks=5 pass=5 fail=0` — one process (`hosts/teavm-sister/vs_host.py`), the sister
+  booted by the first pump of VS's await and serving on the second, `VS-CALL "101010"` = JVM Clojure 1.12.0's
+  `(Long/toBinaryString 42)` (`6730b3df5e`). The process binding too: `test-hosts/sister/slice_test.py` 4/4
+  (`9461ea7f82`). The Python embedder is `hosts/teavm-sister/` (gcwasm.py adapter, late.py, region.py, sister.py).
+- **vs.eve-disk join! — GREEN** (`2029ef1b59`): `test-hosts/eve-mmap/registry_test.py` 9/9.
+- **eve.host defcore on the macro route — GREEN** (`test/vs/eve_host_macro_route_test.vs` 9/9, `d314859f32`).
+- **wip25 gate on `91795e1`** (patches 0001–0003, full run 09:07–09:14 ET): MINI 168, FNSIZES x3, EVEFILL 13/13,
+  OPEN 40/40, EXC 28/28, DIVCHECK x2, COHOST-PAST-NS-EVAL YES, PREFLIGHT-COHOST 1699/1699, PREFLIGHT-REPL 1372/1372;
+  red COHOST-EVAL 3/4, BATTERY 166/221. With 0004 (the clone's state, `eb5b792`): the cohost mini's battery 221/221,
+  COHOST-EVAL 4/4, and PREFLIGHT-COHOST back to its pin25 red 1692/1699 (measured 10:02 and 10:44 ET; the full gate
+  was not re-run at `eb5b792`).
+- **basilisp on CPython-WASI — runs** (`f40053f50c`): CPython 3.13.18 (python.org source, its own
+  `Tools/wasm/wasi.py build`, wasi-sdk 24 as its CI pins) + basilisp 0.5.1 and deps from PyPI (sha256-verified):
+  `LPY 42 <class 'int'>`. Every URL + sha256: `specs/sister/lpy/SOURCES`.
+
+**Open, in order.**
+
+1. **EveBackedVector in-image on the TeaVM seat.** Both ways of resolving the preflight's last refusal (patch 0001's
+   Comparator.reversed bridge key; patch 0005's late-compiler rule, which adds no key) let cohost.memory-eve's
+   EveBackedVector COMPILE in-image, and then the cohost seat's boot breaks: battery 166/221,
+   `COHOST-BOOT-ERR destructure "Unable to resolve symbol: quote"`, 139 boot errors. Keys that leave it refused
+   (List/SequencedCollection only) stay 221/221. The JVM seat is 221/221 with it. Find what the in-image EveBackedVector
+   does differently (its reversed() bridges dispatch through Comparator; start there), fix it, then apply 0005: that
+   gives PREFLIGHT-COHOST 1699/1699 with battery 221/221.
+2. Re-run the full wip25 gate end to end on the result; rebuild the sister image from it (the kept image below was
+   built WITH 0001) and re-run both sister tests on it.
+3. **basilisp mailbox leg:** eve's `:lpy` adapters need what WASI CPython lacks — region (ctypes, mmap), process
+   (mmap, threading), thread (ctypes, threading), journal-file (fcntl), crypto (ctypes libcrypto). A WASI adapter set
+   (region over os.pread/os.pwrite — sound under the one-thread binding's alternation), then the same
+   cohost.bodies call shape as the TeaVM sister, checked against JVM/basilisp.
+
+**Kept on the box.** The sister image `/home/user/w/d1-wip25/build-narrow/out-sister/classes.wasm` (+
+`classes.wasm.py.cwasm`, the embedder's serialized compile); `/home/user/w/d1-call1.wasm`, `/home/user/w/d1-call2.wasm`
+(the slice programs, compiled at CP17's landing records); the clone with its built fork jars; CPython-WASI at
+`/home/user/w/d1-lpy` (`run.sh`, `lpy.sh`, `site/`, `pypi/` + MANIFEST).
+
+**Next commands.**
+
+```
+# the TeaVM tree from the patches (no remote: a fresh clone of the base, then the patches)
+git -C <atom.broker> fetch origin lane-m/teavm-u-repl-j6-wip25          # b4ff5be
+git clone --branch lane-m/teavm-u-repl-j6-wip25 --depth 1 file://<atom.broker> $W/repo   # or reuse /home/user/w/d1-wip25/repo
+git -C $W/repo am <vs>/specs/sister/atom-broker-patches/000{1,2,3,4}-*.patch            # 0005 only with open item 1 fixed
+# the gate (JDK 21, node 24 on PATH; prep builds the fork jars when absent)
+/home/user/w/heavy-run env WORK=$W PIN=$(git -C $W/repo rev-parse --short HEAD) BRANCH=x bash $W/repo/multi-bodied/teavm/late/jobs/wip25.sh
+# the sister image (seed build.sh's lib set first: its own fetch omits jzlib)
+mkdir -p $W/build-narrow/w-sister/lib && cp $W/libsrc/*.jar $W/build-narrow/w-sister/lib/ && touch $W/build-narrow/w-sister/lib/.done
+/home/user/w/heavy-run env OUTLINE=1 bash $W/repo/multi-bodied/teavm/jobs/p3-sister/build-p3.sh $W narrow
+/home/user/w/timed-run python3 -I hosts/teavm-sister/sister.py $W/build-narrow/out-sister/classes.wasm --precompile
+# the slice programs: compile at the landing's records (HEAD's lane-A records read STALE): check out 28dc8f141f's
+# src/vs/{analyzer,core,interop}.vs + records (delete records files absent there), then with
+# VS_CLI_SESSION_IMAGE=~/.cache/vs-hosts/dev-image/9556c54e4560cc06-366658fcb03191dd/byform.wasm:
+bin/vs compile specs/sister/probes/call2.vs -o /home/user/w/d1-call2.wasm     # and call1.vs; restore HEAD after
+# the tests
+SISTER_IMAGE=$W/build-narrow/out-sister/classes.wasm CALL2_WASM=/home/user/w/d1-call2.wasm python3 test-hosts/sister/inmodule_test.py
+SISTER_IMAGE=$W/build-narrow/out-sister/classes.wasm CALL1_WASM=/home/user/w/d1-call1.wasm python3 test-hosts/sister/slice_test.py
+```
