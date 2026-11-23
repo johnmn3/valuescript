@@ -2213,3 +2213,40 @@ parse-tenths docstring deleted) under `VS_ROW=0 VS_F6_LINES=1 VS_BYTEROW=trace`,
   no scope a row).
 - Not explained, recorded: one wasmtime instance (no mesh) folds in 4,477 ms; the same program with a probe root form
   before stats (calling the cutter) folds in 15,358–15,447 ms, with no BYTEROW line either.
+
+### Nov 23, 5:00–5:25 PM ET — stream 4 item 1: the builder is not the boot's slowdown (CP11 vs CP17, measured alone)
+
+The REPL's evaluator and cohost's codemod are compiled code built from a handful of runtime operations, so a builder
+that made the boot 10x slower would make some of them slower. `specs/fold-fix/probes/s4/repl_ops.vs` times them (200,000
+passes each, ns a pass), compiled by CP11 (33b6de76, boot18's builder; worktree at f1276a986c) and CP17 (9556c54e), run
+alone and alternating, two rounds each, load 0.8–2.1:
+
+| op (ns a pass)          | CP11 r1 / r2  | CP17 r1 / r2  |
+| ----------------------- | ------------- | ------------- |
+| env chain lookup, 10    | 5,607 / 6,064 | 2,877 / 2,777 |
+| env extend, 2           | 10,569/11,676 | 10,592/10,242 |
+| atom swap!              | 9,461 / 9,637 | 8,918 / 8,841 |
+| map assoc (10 keys)     | 16,472/15,594 | 15,663/15,786 |
+| map get (10 keys)       | 7,622 / 7,818 | 7,378 / 7,788 |
+| 2-vector                | 5,035 / 5,181 | 4,710 / 4,666 |
+| try around a call       | 3,800 / 4,022 | 3,348 / 3,428 |
+| apply over [a b]        | 8,788 / 9,507 | 8,516 / 8,237 |
+| binding 2 vars + read   | 46,241/45,755 | 43,186/47,553 |
+| with-meta (a list)      | 44,447/42,859 | 42,648/46,076 |
+| into {} of 2 pairs      | 29,482/28,559 | 28,897/29,818 |
+| a defn form's walk (x1) | ~1.0 ms       | ~1.0–1.3 ms   |
+
+Every op equal or faster on CP17. The same inside a future (a unit, `repl_ops_unit.vs`): unchanged (map get 6,770,
+assoc 15,004), so the run's scope is not the cost either. And beside a large live heap (`repl_ops_big.vs`: a million
+small maps held and read first — built in 44,450 / 44,419 ms on CP11, 43,388 / 43,477 on CP17): every op unchanged on
+both. The builder is cleared. The REPL engine changed by 20 lines between boot19's tree (0914734840) and
+4fcb6d4795 (`src/vs/repl/session.vs`). What remains is to re-derive the baseline itself: the boot program in boot19's
+configuration (CP11 builder, the tree at 0914734840, cohost 7b35acd) is building (5:25 PM ET), to run
+record-emit11 alone.
+
+Recorded beside it, not this item's: every one of these ops costs microseconds on both builders (a map get ~7 us, a
+2-vector ~5 us, a bare loop pass with a string compare ~0.8 us, a small map built in a `for` ~44 us) — the general
+cost of code the rung does not type.
+
+The guest profiler (`wasmtime run --profile=guest`) wrote no profile on this box for any of these modules, a normally
+exiting one included; `perf` is not installed.
