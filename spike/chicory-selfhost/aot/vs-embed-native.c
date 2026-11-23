@@ -1022,6 +1022,7 @@ static void load_on(thr_t *th, int id, int ri) {
   long long t1 = now_ns();
   th->have[ri] = 1;
   int filled = recs[ri].kernel ? kern_fill(th, id, ri) : table_fill(th, id, ri);
+  long long t2 = now_ns();
   const char *st = "held";
   char *tw = NULL;
   if (recs[ri].nparams == 0 && recs[ri].kind != 1 && recs[ri].kind != 5 && th->tid == 0 && !recs[ri].kernel) {
@@ -1038,6 +1039,12 @@ static void load_on(thr_t *th, int id, int ri) {
       if ((uint32_t) last_exn_word > 65535) { last_form_value = (int32_t) ((uint32_t) last_exn_word | 0x80000000u); last_form_ran = 1; }
     }
   }
+  /* VS_EMBED_NATIVE_TIMES=1: each load's phases on stderr — instantiate (+ init), fill (row, table, registry), run */
+  static int times = -1;
+  if (times < 0) times = getenv("VS_EMBED_NATIVE_TIMES") && !strcmp(getenv("VS_EMBED_NATIVE_TIMES"), "1");
+  if (times)
+    fprintf(stderr, "vs-embed-native: load %d thread %d k %d instantiate %lld us fill %lld us run %lld us\n", id, th->tid,
+            recs[ri].k, (t1 - t0) / 1000, (t2 - t1) / 1000, (now_ns() - t2) / 1000);
   char rw[40] = "";
   if (filled) snprintf(rw, sizeof rw, " row=%d%s", recs[ri].row, recs[ri].kernel ? " kernel" : "");
   row("L %d %d %d %lld %lld %d %d:%s%s%s%s", id, th->tid, recs[ri].k, recs[ri].compile_ns / 1000, (t1 - t0) / 1000, nstub,

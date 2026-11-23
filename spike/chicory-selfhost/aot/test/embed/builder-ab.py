@@ -39,6 +39,11 @@ def stream():
         rid += 1
     return out, rid
 
+# --mode exec: THE SESSION under `session exec lazy print` answers each eval with a delta frame the embedder serves by
+# the ABI (--exec-load abi: the request's records loaded by its stream, a def published by its form record)
+EVALS = ['(defn te [x] x)', '(te 5)', '(def v (te [1 2 3]))', '(count v)', '(defn sq [x] (* x x))', '(sq 12)',
+         '(map inc [1 2 3])', '(str "a" "b" "c" "d")', '(+ 1 2 3 4 5)', '(reduce + (range 10))']
+
 def norm(line):
     f = line.split(' ')
     if not f or len(f[0]) != 1 or not f[0].isupper():
@@ -53,7 +58,32 @@ def norm(line):
     elif t == 'V' and len(f) > 6: f[6] = '_'
     elif t == 'T' and len(f) > 5: f[3:6] = ['_'] * 3
     elif t == 'D' and len(f) > 7 and f[-1] == '-': f[5] = '_'
+    elif t == 'Q' and len(f) > 3: f[3] = '_'                       # the delta's load µs
     return ' '.join(f)
+
+def run_exec(side, o, w):
+    """all evals in one stream, then quit; the rows read to the end"""
+    d = os.path.join(w, side)
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+    data = b''.join(req('eval', i + 1, s) for i, s in enumerate(EVALS)) + req('quit', len(EVALS) + 1)
+    args = ['--exec-load', 'abi', '--dir', d + '::/', o.image, 'session', 'exec', 'lazy', 'print', 'session.vs']
+    if side == 'wasmtime':
+        cmd = [o.vs_embed] + (['--cwasm', o.cwasm] if o.cwasm else []) + args
+    else:
+        cmd = [o.native, '--so', o.so] + (['--engine', o.engine] if o.engine else []) + args
+    if o.cpus:
+        cmd = ['taskset', '-c', o.cpus] + cmd
+    t0 = time.time()
+    p = subprocess.run(cmd, input=data, capture_output=True, timeout=600)
+    open(os.path.join(w, side + '.rows'), 'wb').write(p.stdout)
+    open(os.path.join(w, side + '.err'), 'wb').write(p.stderr)
+    lines = p.stdout.decode(errors='replace').splitlines()
+    for l in lines:
+        if l.startswith(('Q ', 'R ', 'E ')) and not l.startswith('E 0 '):
+            print(f'{side}: {l}', flush=True)
+    print(f'{side}: exit {p.returncode}, {len(lines)} rows, {time.time() - t0:.1f} s wall', flush=True)
+    return [norm(l) for l in lines]
 
 def run_side(side, o, w):
     d = os.path.join(w, side)
@@ -112,6 +142,7 @@ def run_side(side, o, w):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--side', default='both')
+    ap.add_argument('--mode', default='ecall', choices=('ecall', 'exec'))
     for a in ('--vs-embed', '--native', '--so', '--cwasm', '--cpus', '--engine'):
         ap.add_argument(a)
     ap.add_argument('--image', required=True)
@@ -120,7 +151,7 @@ def main():
     w = os.path.abspath(o.work)
     os.makedirs(w, exist_ok=True)
     sides = ['wasmtime', 'native'] if o.side == 'both' else [o.side]
-    out = {s: run_side(s, o, w) for s in sides}
+    out = {s: (run_side if o.mode == 'ecall' else run_exec)(s, o, w) for s in sides}
     if len(sides) == 2:
         a, b = out['wasmtime'], out['native']
         for i in range(max(len(a), len(b))):
