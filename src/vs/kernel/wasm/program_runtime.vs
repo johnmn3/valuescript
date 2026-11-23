@@ -2747,25 +2747,33 @@
      ;; ── UP1 A2 — the EXACT numbers a program holds: a BIGINT 'bign', a RATIO 'rato', a BIGDEC 'bdec' ──────────
      ;; a value of the integer category whose value is a long: a raw scalar, an INT32, a FLOAT64 holding an integral value
      ;; below 2^63 in magnitude (the program's own integral FLOAT64s are integers), a BIGINT that fits
+     ;; by number category ($ncat), not by block typekey: a Long past 2^53 is a FLOAT64 box marked as a Long
+     ;; ($mk_lngm: its exact i64 at +24), which the typekey reads as a Double — its f64 rounds, and 2^63 - 2 rounded to
+     ;; 2^63 failed the range test. MEASURED before (lane D4, pair 9556c54e, door_tuple_test long-field-round-trip):
+     ;; `(HintPair. 9223372036854775807 0.0)` and `(HintPair. -9223372036854775808 0.0)` threw ClassCastException (any
+     ;; long past 2^63 - 2^10 did; 2^62 stored); and lngv read such a Long through its rounded f64. A Double is
+     ;; integral and in [-2^63, 2^63) — Long.MIN_VALUE as a double is a long.
      (wasm/defn- lngp [x]
-       (wasm/let [tk 0 v :- :f64 0]
+       (wasm/let [c 0 v :- :f64 0]
          (wasm/when (wasm/zero? x) (wasm/return 0))
          (wasm/when (wasm/<u x 65536) (wasm/return 1))
          (wasm/when (wasm/>=u x (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
-         (wasm/set! tk (wasm/i32-load x))
-         (wasm/when (wasm/= tk -791621423) (wasm/return 1))
-         (wasm/when (wasm/= tk -151587082)
+         (wasm/set! c (ncat x))
+         (wasm/when (wasm/= c 0) (wasm/return 1))
+         (wasm/when (wasm/= c 4)
            (wasm/set! v (wasm/f64-load x :offset 16))
            (wasm/return
-             (wasm/bit-and (wasm/= (wasm/f64-trunc v) v) (wasm/< (wasm/f64-abs v) (wasm/f64-const "9223372036854775808")))))
-         (wasm/when (wasm/= tk 1651074926) (wasm/return (xb_fits x)))
+             (wasm/bit-and (wasm/= (wasm/f64-trunc v) v)
+                           (wasm/bit-and (wasm/>= v (wasm/f64-const "-9223372036854775808"))
+                                         (wasm/< v (wasm/f64-const "9223372036854775808"))))))
+         (wasm/when (wasm/= c 1) (wasm/return (xb_fits x)))
          0))
      (wasm/defn- lngv {:return :i64} [x]
-       (wasm/let [tk 0]
+       (wasm/let [c 0]
          (wasm/when (wasm/<u x 65536) (wasm/return (wasm/i64-extend-i32-u x)))
-         (wasm/set! tk (wasm/i32-load x))
-         (wasm/when (wasm/= tk -791621423) (wasm/return (wasm/i64-extend-i32-s (wasm/i32-load x :offset 16))))
-         (wasm/when (wasm/= tk -151587082) (wasm/return (wasm/i64-trunc-f64 (wasm/f64-load x :offset 16))))
+         (wasm/set! c (ncat x))
+         (wasm/when (wasm/= c 0) (wasm/return (lng_v x)))
+         (wasm/when (wasm/= c 4) (wasm/return (wasm/i64-trunc-f64 (wasm/f64-load x :offset 16))))
          (xb_i64 x)))
      ;; `=` when either side is exact: same class and value, or a BIGINT and a long of the same value
      (wasm/defn- xnum_eq [a b]

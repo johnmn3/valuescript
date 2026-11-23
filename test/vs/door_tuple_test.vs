@@ -86,7 +86,7 @@
   (is (= -1 (compare ^Stats [1.5 2 3 4] [1.5 2 3 5])) "compare walks the fields against a vector's")
   (is (= 0 (compare ^Stats [1.5 2 3 4] [1.5 2 3 4])))
   (is (= [[1.5 2 3 4] [1.5 2 3 9]] (sort [^Stats [1.5 2 3 9] ^Stats [1.5 2 3 4]])) "sort orders tuples as vectors")
-  (is (= [1.5 2 3 4] (get {[1.5 2 3 4] :v} ^Stats [1.5 2 3 4]))) "a vector key is found by the equal tuple")
+  (is (= :v (get {[1.5 2 3 4] :v} ^Stats [1.5 2 3 4])) "a vector key is found by the equal tuple"))
 
 ;; ── ^long store: the checked door throws (TUP-3 default) ────────────────────────────────────────────
 (deftest long-field-overflow-throws

@@ -1847,6 +1847,12 @@
     (or (= c 4) (= c 0)) true
     :else false))
 
+;; the fields of struct type qname (namespace tns) as [names codes], from leg-fields, else nil. An entry's ak is
+;; (offset * 8 + code): its code the low three bits. The layout id is a keyword FORM, compared by its text. MEASURED
+;; before (lane D4, THE SESSION on CP17's dev image): `(- ak (* 8 (bit-or (/ ak 8) 0)))` — `/` of two longs is a Ratio,
+;; and bit-or refuses one — and `=` of the stored lid and the recomputed one (two keyword forms of one text) false, so
+;; no ^T vector literal ever took the typed-tuple arm: `(meta ^Stats [1.5 2 3 4])` read {:tag Stats}
+;; (door_tuple_test, TUP-2)
 (defn lit-typed-fields [qname tns]
   (let [cur (deref leg-fields)]
     (if (nil? cur)
@@ -1868,19 +1874,13 @@
                                     (recur (+ j 1)
                                            (reader-accum-push names
                                                               (form-nth e2 0))
-                                           (reader-accum-push codes
-                                                              (- ak
-                                                                 (* 8
-                                                                    (bit-or (/ ak
-                                                                               8)
-                                                                            0))))))
+                                           (reader-accum-push codes (bit-and ak 7))))
                                   [(make-vector names) (make-vector codes) j]))
                               [(make-vector names) (make-vector codes) j]))
                       names (js-nth run 0)
                       codes (js-nth run 1)]
-                  (if (= (form-nth (vs.macros/-leg-layout qname names
-                                                          (lit-hints-of codes))
-                                   0) lid)
+                  (if (= (vs-kw-text (form-nth (vs.macros/-leg-layout qname names (lit-hints-of codes)) 0))
+                         (vs-kw-text lid))
                     [names codes]
                     (recur (js-nth run 2))))
                 (recur (+ i 1))))
