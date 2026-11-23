@@ -19,6 +19,17 @@ P16="$(sha256sum < "$PAIR" | cut -c1-16)"
 R16="$(git -C "$VS" rev-parse HEAD:records | cut -c1-16)"
 IMG="${VS_CLI_SESSION_IMAGE:-$HOME/.cache/vs-hosts/dev-image/$P16-$R16/byform.wasm}"
 [ -f "$IMG" ] || { echo "eve-mint: no macro image at $IMG (run any \`vs run\` of a macro-defining file once, or set VS_CLI_SESSION_IMAGE)" >&2; exit 2; }
+# the minter is the builder whose image runs the session: the shipped pair's, or — VS_CLI_SESSION_IMAGE naming another
+# pair's dev image (<cache>/dev-image/<pair16>-<records16>/) — EVE_MINT_MINTER, that pair's full sha256, held to the
+# image directory's <pair16> (E15b, 2026-11-22: a NEW source's records minted by the tree's builder of record, so
+# records.py's provenance rule — which judges a file by records of the same source — can hold them)
+MINTER="$(sha256sum < "$PAIR" | cut -d' ' -f1)"
+ID16="$(basename "$(dirname "$IMG")" | cut -c1-16)"
+if [ "$ID16" != "${MINTER:0:16}" ]; then
+  [ "${EVE_MINT_MINTER:0:16}" = "$ID16" ] && [ ${#EVE_MINT_MINTER} = 64 ] || {
+    echo "eve-mint: the image $IMG is pair $ID16's, not the shipped pair's: set EVE_MINT_MINTER to its full sha256" >&2; exit 2; }
+  MINTER="$EVE_MINT_MINTER"
+fi
 CW="$HOME/.cache/vs-hosts/vs-embed/$(sha256sum < "$IMG" | cut -c1-16).cwasm"
 CWA=(); [ -f "$CW" ] && CWA=(--cwasm "$CW")   # the CLI's precompiled image when there is one; else vs-embed compiles it
 SES="$W/r0"; mkdir -p "$SES"; : > "$W/reqs"; : > "$W/rows"
@@ -52,6 +63,5 @@ t0=$(date +%s)
 echo "eve-mint: session rc $rc · $(( $(date +%s)-t0 )) s · V $(grep -cE '^V ' "$W/rows") · E $(grep -cE '^E ' "$W/rows")" >&2
 if grep -qE '^E ' "$W/rows"; then grep -E '^E ' "$W/rows" | head -20 >&2; echo "eve-mint: REFUSED (E rows)" >&2; exit 1; fi
 grep -qE "^D $DUMP " "$W/rows" && [ -s "$SES/p.rec" ] || { echo "eve-mint: the dump did not answer (no D $DUMP / p.rec)" >&2; exit 1; }
-MINTER="$(sha256sum < "$PAIR" | cut -d' ' -f1)"
 python3 "$VS/toolchain/records.py" write "$SES" "$W/rows" "$OUT" "${map[@]}" --forms "--minter=$MINTER" && \
 python3 "$VS/toolchain/records.py" stamps "$OUT" && python3 "$VS/toolchain/records.py" check "$OUT"

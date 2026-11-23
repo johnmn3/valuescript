@@ -51,6 +51,9 @@ matmul.js / brainfuck.js) is the fallback if no historical copy surfaces.
   n=100 correct in 51.50s (compile-dominated); n=500 did not finish in
   240s (rc=124) while vanilla JS does 500 in 2.85s. Compile-vs-run split
   not yet isolated; full-size (1500) runs are venue-owed regardless.
+  2026-11-22: the cause is memory, not time — every aset run-kept its overwritten box (pstore -> tally_release old 1,
+  ~50 B a store; n=200 maxrss 540 MB on CP17 9556c54e; n=500 traps unreachable after ~4 min). THE READ FLOOR
+  (tally.vs bottom 2) narrows it to the scope of the task; source landed, effective at the next kernel landing.
 - **F3 — VS DEFECT (measured, reproduced at miniature): nested `#()`
   anonymous-fn literals break.** `#( ... #(* % %) ... )` throws
   `clojure.lang.ArityException "Wrong number of args (0) passed to a fn"`.

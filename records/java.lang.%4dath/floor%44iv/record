@@ -1,0 +1,22 @@
+vs-record 1
+name java.lang.Math/floorDiv
+source src/java/lang/Math.vs
+span sha256:e224d207be6b455f74d9a9b6b831f6c7486c630a566a56b3bf9b336b39d61589 39
+order 1000477
+module fn fn.wasm sha256:2e370e544bac4929dda594b3cd0a1ec61fdb126936e5189944c77b81cf6a8e7d 1399 kind=1 arity=66
+leaf fn 0 "floorDiv"
+leaf fn 1 "java.lang.StrictMath/-longs!"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.lang.ArithmeticException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "/ by zero"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "less-or-equal"
+leaf fn 11 "quot"
+leaf fn 12 "less-than"
+leaf fn 13 "values-not-equal"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

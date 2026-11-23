@@ -1,0 +1,12 @@
+vs-record 1
+name java.lang.StrictMath/__form0
+source src/java/lang/StrictMath.vs
+span sha256:4436f3dc5d17655111896e4f1cc52bf74d5cc0c852c85db95a8ab2298c5e11cd 1987
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:b0a10886c9f4e7380827a2ea6130abe231acd393b23031644cbadce5c8ac6700 490 kind=0
+leaf meta.1 0 "java.lang.StrictMath"
+leaf meta.1 1 "i vs.interop"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

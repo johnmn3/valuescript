@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.StrictMath/-npio2-hw
+source src/java/lang/StrictMath.vs
+span sha256:dcb05e3ac085f056bed9efb87cb71402fdaa3da3f25849b417921197c62fd664 380
+module value value.wasm sha256:7c0d3adf8e80156eb0b4c14e92b52c718e78f3fb0de45556312f43d9b81a1adb 788 kind=2
+leaf value 0 "java.lang.StrictMath/-npio2-hw"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

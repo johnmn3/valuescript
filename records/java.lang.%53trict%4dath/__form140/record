@@ -1,0 +1,13 @@
+vs-record 1
+name java.lang.StrictMath/__form140
+source src/java/lang/StrictMath.vs
+span sha256:5d84e3dfb626914d7a0a1fd2d0cef84b4720ef6aa603ddee2cc40efcb8dd93b4 85
+module meta meta.wasm sha256:1f8d111d4cb5be7ded63b144a4a9f74cb4a67b59bf7415f79e7290f0b8b0a02f 472 kind=0
+leaf meta 0 "java.lang.StrictMath"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.Object"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout none
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

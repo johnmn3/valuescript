@@ -1307,22 +1307,60 @@ def cmd_linkstream(root, outd):
         for n in unmatched: print(f'RECORDS-LINKSTREAM-STALE {n} (span matches no form of the current source)')
         raise SystemExit(f'linkstream: {len(unmatched)} stale records — re-mint their files before linking')
 
-def cmd_evestream(root, outd):
+def cmd_evestream(root, outd, srcs=None):
     """eve's vendored records as ONE run, a program link's run 0 (EVE-IN-LANDING-PLAN E4; toolchain/served-stream's
     stream directory: p.rec + m<k>.wasm): EVE_ORDER's sources in closure order, each source's records by their form's
     position in the CURRENT source (linkstream's rule), every definition its own form number so the statements run in
     load order. Nothing is compiled. A record whose span matches no form of its current source is refused, as at
     linkstream. Also writes `names` (the definitions, one a line) and `macros` (a definition one of whose leaves is the
-    :macro keyword, prog-h-def-meta!'s map — the served-stream manifest's rule)"""
+    :macro keyword, prog-h-def-meta!'s map — the served-stream manifest's rule). `srcs`: a SUBSET of the closure, in
+    closure order (THE JAVA PRELUDE SERVED: toolchain/served-stream java-closure), else the whole closure"""
+    srcs = srcs or EVE_ORDER
+    if any(s_ not in EVE_ORDER for s_ in srcs): raise SystemExit('evestream: a source outside the closure list')
     os.makedirs(outd, exist_ok=True)
-    by_src = {}
+    by_src = {}; prov = {}
     for _, _, d in all_defs(root):
         r = read_record(d)
-        if r['source'] in EVE_ORDER and r['link'] not in KERNEL_LINKS: by_src.setdefault(r['source'], []).append((d, r))
-    missing = [s for s in EVE_ORDER if s not in by_src]
+        if r['source'] in EVE_ORDER and r['link'] not in KERNEL_LINKS:
+            for m in r['mods']:
+                if m.get('cid'): prov.setdefault(m['cid'], (d, r))
+        if r['source'] in srcs and r['link'] not in KERNEL_LINKS: by_src.setdefault(r['source'], []).append((d, r))
+    missing = [s for s in srcs if s not in by_src]
     if missing: raise SystemExit(f'evestream: no records for {len(missing)} closure sources (first {missing[0]}) — eve-mint them')
     rec = bytearray(); k = 0; form = 0; clos = []; unmatched = []; names = []; macros = []
-    for src in EVE_ORDER:
+    # A SUBSET's lifted closures: a closure module is carried by the record of whichever unit of the mint first named its
+    # cid (`write`: one module a cid), not always one of the subset's own — MEASURED (the Java prelude of a `Long/`
+    # program): vs.interop/register-class! names clo-e5ce8de6f62b11f5, whose module eve.atom/mark-stale-workers! carries,
+    # and the subset's run 0 tripped at java.util.AbstractMap's first register-class! statement. So every cid the subset's
+    # modules name and none of them carries is linked from its carrier — that module alone, ahead of the subset's forms
+    # (transitively: a carried closure's own leaves may name another)
+    extra = []
+    if srcs is not EVE_ORDER:
+        have = set(); want = []
+        for src in srcs:
+            for d, r in by_src[src]:
+                for m in r['mods']:
+                    if m.get('cid'): have.add(m['cid'])
+                for lv in r['leaves'].values():
+                    want += [x.decode('latin1') for x in lv if x.startswith(b'clo-')]
+        while want:
+            cid = want.pop()
+            if cid in have: continue
+            if cid not in prov: raise SystemExit(f'evestream: no closure record carries {cid}')
+            d, r = prov[cid]
+            for m, mod, lv, sites in def_modules(d, r):
+                if m.get('cid') != cid: continue
+                extra.append((m, mod, lv, r)); have.add(cid)
+                want += [x.decode('latin1') for x in lv if x.startswith(b'clo-')]
+    for m, mod, lv, r in extra:
+        nm = mod_name(m, r).encode('latin1')
+        rec += enc_u(1) + enc_u(form) + enc_u(mod_kind(m)) + enc_u(len(nm)) + nm + enc_u(len(lv))
+        for g, leaf in enumerate(lv): rec += enc_u(PLACEHOLDER + 8 * g) + enc_u(len(leaf)) + leaf
+        rec += enc_u(len(mod))
+        open(os.path.join(outd, f'm{k}.wasm'), 'wb').write(mod); k += 1
+        clos.append((m['cid'], m['capc'], m['argc']))
+        form += 1
+    for src in srcs:
         defs = by_src[src]
         order = {sha(f): i for i, f in enumerate(split_forms(open(os.path.join(VSDIR, src), 'rb').read()))}
         def dig_of(r): return r['span'].split(':', 1)[1] if r['span'] else None
@@ -1358,7 +1396,7 @@ def cmd_evestream(root, outd):
     open(os.path.join(outd, 'names'), 'w').write(''.join(n + '\n' for n in names))
     open(os.path.join(outd, 'macros'), 'w').write(''.join(n + '\n' for n in macros))
     open(os.path.join(outd, 'forms'), 'w').write(f'{form}\n')
-    print(f'RECORDS-EVESTREAM: {outd} · sources {len(EVE_ORDER)} · {form} definitions · {k} modules · '
+    print(f'RECORDS-EVESTREAM: {outd} · sources {len(srcs)} · {form} definitions · {k} modules · '
           f'closures {len(clos)} · macros {len(macros)} · p.rec {len(rec)} B')
 
 def resolve_dep(root, text):
@@ -1706,7 +1744,7 @@ if __name__ == '__main__':
         names = [l.strip() for l in open(rest[0][1:])] if rest and rest[0].startswith('@') else rest
         cmd_stream(a[1], a[2], names, ex)
     elif a[0] == 'linkstream': cmd_linkstream(a[1], a[2])
-    elif a[0] == 'evestream': cmd_evestream(a[1], a[2])
+    elif a[0] == 'evestream': cmd_evestream(a[1], a[2], [l.strip() for l in open(a[3]) if l.strip()] if len(a) > 3 else None)
     elif a[0] in ('closure', 'keepset'): cmd_keepset(a[1], a[2], a[4] if len(a) > 4 and a[3] == '--out' else None)
     elif a[0] == 'restream': cmd_restream(a[1], a[2], a[3], *(a[4:5]))
     elif a[0] == 'seal': sys.exit(cmd_seal(a[1], a[2], a[3], a[4], a[5] if len(a) > 5 else None))

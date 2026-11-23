@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Math/multiplyHigh
+source src/java/lang/Math.vs
+span sha256:24ce261154e3c918055f8b88f53b06142aa6902423f4027669c3383d47d53522 47
+order 1000476
+module fn fn.wasm sha256:52287370645e2c8fe62b50430830e83fc51f7ac2351c698cc64aed27df101051 366 kind=1 arity=66
+leaf fn 0 "java.lang.StrictMath/multiplyHigh"
+layout none
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

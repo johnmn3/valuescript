@@ -21,6 +21,13 @@ A stream directory holds
                                                               evestream: toolchain/eve-closure.txt's sources, nothing
                                                               compiled), then files.sha256, namespaces and eve.vsrb
                                                               (the same records as THE SESSION's install bundle)
+  served-stream records <records root> <stream dir> <tree root> <srcs>
+                                                              the same over a SUBSET of the closure (a file, one source a
+                                                              line, in closure order: java-closure's answer)
+  served-stream java-closure <records root> <tree root> <src>...
+                                                              THE JAVA PRELUDE SERVED: the closure sources a Java prelude
+                                                              links against, in closure order (its sources and every
+                                                              source their records reference, transitively)
   served-stream calls-macro <stream dir> <file>...            rc 0 when a file's code calls a served macro through an
                                                               alias or a refer of its namespace (the files named on
                                                               stdout), rc 1 when none does
@@ -111,12 +118,13 @@ def cmd_manifest(sdir, root, premap):
     return 0
 
 
-def cmd_records(rroot, sdir, root):
+def cmd_records(rroot, sdir, root, srcs=None):
     R = records()
-    R.cmd_evestream(rroot, sdir)
+    R.cmd_evestream(rroot, sdir, srcs)
+    srcs = srcs or R.EVE_ORDER
     nss = []
     with open(os.path.join(sdir, 'files.sha256'), 'w', encoding='utf-8') as f:
-        for src in R.EVE_ORDER:
+        for src in srcs:
             b = open(os.path.join(root, src), 'rb').read()
             f.write(f'{hashlib.sha256(b).hexdigest()}  {src}\n')
             for n in ns_names(b.decode('utf-8', 'replace')):
@@ -151,7 +159,54 @@ def cmd_records(rroot, sdir, root):
     # bundle, the stream's load order kept), `inst`-ed first under THE MACROS POSTURE, which runs them (boot.vs inst)
     names = [l.rstrip('\n') for l in open(os.path.join(sdir, 'names'), encoding='latin1') if l.strip()]
     R.cmd_bundle(rroot, os.path.join(sdir, 'eve.vsrb'), names, keep_order=True, keep_drophc=True)
-    print(f'SERVED-STREAM: {sdir} · from records · files {len(R.EVE_ORDER)} · namespaces {len(nss)}')
+    print(f'SERVED-STREAM: {sdir} · from records · files {len(srcs)} · namespaces {len(nss)}')
+    return 0
+
+
+def cmd_java_closure(rroot, root, files):
+    """THE JAVA PRELUDE SERVED (E15b): the closure sources a Java prelude needs at its link, in closure order — the
+    given ones (scripts/vs-wasm-leg java_libs: interop, the class files) and, transitively, every closure source that
+    defines a name their RECORDS reference (a leaf `<ns>/<name>`: eve-mint compiled each in the closure's context, so a
+    class file's record may call another class file it never requires). rc 1, the reason on stderr, when a given source
+    is outside the closure (the prelude is then compiled in front, as before)"""
+    R = records()
+    order = R.EVE_ORDER
+    want = []
+    for f in files:
+        rel = os.path.relpath(f, root) if os.path.isabs(f) else f
+        if rel not in order:
+            sys.stderr.write(f'java-closure: {rel} is outside the closure\n')
+            return 1
+        want.append(rel)
+    ns_src = {}
+    for src in order:
+        for n in ns_names(open(os.path.join(root, src), 'rb').read().decode('utf-8', 'replace')):
+            ns_src.setdefault(n, src)
+    # the graph: a source -> the sources and closure cids its records' leaves name; a cid -> those its carrier's module
+    # names (records.py evestream links a cid a subset names from whichever record carries it)
+    refs = {}
+
+    def edges(out, names):
+        for nm in names:
+            if isinstance(nm, bytes): nm = nm.decode('latin1')
+            if nm.startswith('\x01va'): nm = nm[3:]
+            if nm.startswith('clo-'): out.add(nm)
+            elif '/' in nm[1:] and nm.split('/', 1)[0] in ns_src: out.add(ns_src[nm.split('/', 1)[0]])
+    for _, _, d in R.all_defs(rroot):
+        r = R.read_record(d)
+        if r['source'] not in order or r['link'] in R.KERNEL_LINKS: continue
+        out = refs.setdefault(r['source'], set())
+        for names in r['leaves'].values(): edges(out, names)
+        for m in r['mods']:
+            if m.get('cid') and m['cid'] not in refs:
+                edges(refs.setdefault(m['cid'], set()), r['leaves'].get(m['role'], []))
+    seen = set(); todo = list(want)
+    while todo:
+        x = todo.pop()
+        if x in seen: continue
+        seen.add(x); todo.extend(refs.get(x, ()))
+    for src in order:
+        if src in seen: print(src)
     return 0
 
 
@@ -252,7 +307,10 @@ def main(argv):
     if len(argv) >= 5 and argv[1] == 'manifest':
         return cmd_manifest(argv[2], argv[3], argv[4])
     if len(argv) >= 5 and argv[1] == 'records':
-        return cmd_records(argv[2], argv[3], argv[4])
+        return cmd_records(argv[2], argv[3], argv[4],
+                           [l.strip() for l in open(argv[5]) if l.strip()] if len(argv) >= 6 else None)
+    if len(argv) >= 4 and argv[1] == 'java-closure':
+        return cmd_java_closure(argv[2], argv[3], argv[4:])
     if len(argv) >= 4 and argv[1] == 'join':
         a = argv[4:]; nstub = 0
         if a and a[0].startswith('--drop-forms='): nstub = int(a[0].split('=', 1)[1]); a = a[1:]

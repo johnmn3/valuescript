@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.StrictMath/-dmax
+source src/java/lang/StrictMath.vs
+span sha256:500063c03bc8e9b3e11bed693e8ba96376d6b8980109eec9bc2932ce40aa8a17 179
+order 1000328
+module fn fn.wasm sha256:e2b83f476f3bd752c420eddbaaaf3211af41873b0ee17a2bfe398aad36152970 1053 kind=1 arity=66
+leaf fn 0 "NaN?"
+leaf fn 1 "values-equal"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

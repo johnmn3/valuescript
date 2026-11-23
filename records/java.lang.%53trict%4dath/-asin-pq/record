@@ -1,0 +1,8 @@
+vs-record 1
+name java.lang.StrictMath/-asin-pq
+source src/java/lang/StrictMath.vs
+span sha256:0618d05161b003d5bd545e91232c3041d5b9c492085e230b523c2a0201c66cf3 517
+order 1000346
+module fn fn.wasm sha256:457de4f1e7e1a7b752225f145259b96c9255987122862812fbe21192d0e632ce 839 kind=1 arity=65
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

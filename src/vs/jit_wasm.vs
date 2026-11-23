@@ -5866,6 +5866,7 @@
   (if (< (numbox-scratch mb) 0)
     false
     (and (w5-f3j?) (= (ir-call-argc node) 2) (w5-aget-name? (uni-callee-name node)) (>= (-wcoff node) 0)
+         (>= (wasm-intern-str "vs.core/rt-floor-mark") 0)
          (w5-arr-local? mb (call-arg node 0) env) (= (-vcount (w5-ah-locals mb node env)) 0))))
 (defn w5-aset? [mb node env]
   (if (< (numbox-scratch mb) 0)
@@ -5928,7 +5929,10 @@
     (vs.jit.wasm-builder/i32-const mb 0)
     (vs.jit.wasm-builder/wasm-buffer-end mb)
     (vs.jit.wasm-builder/if-result-i32 mb)
-    ;; its slot, in place
+    ;; its slot, in place — handed out uncounted, so its depth is marked first (THE READ FLOOR, tally.vs tl_floor_rel:
+    ;; pstore's release keeps an overwritten value until the toss of the lowest depth a frame read such a slot at)
+    (w5-emit-dcall mb (wasm-intern-str "vs.core/rt-floor-mark") (wu-fi-d0))
+    (vs.jit.wasm-builder/wasm-buffer-drop mb)
     (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 24)
     (if rung-ix (do (vs.jit.wasm-builder/local-get mb s0) (w5-op mb 0xa7)) (w5-emit-aidx mb t))
     (vs.jit.wasm-builder/i32-const mb 2) (vs.jit.wasm-builder/i32-shl mb) (vs.jit.wasm-builder/i32-add mb)

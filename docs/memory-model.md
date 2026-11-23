@@ -242,7 +242,11 @@ block it logged that no holder took, so every holder that keeps a block past its
   direct-mapped memos). The registry holds a new row's key. A raw table's own blocks are noted by no log.
 - **Release, not drop, at a raw holder.** A raw holder that lets go of a value the program may still hold uncounted (a
   var's replaced root, a binding popped, a replaced meta map, an evicted cache entry) RELEASES it, so the thread's
-  scope keeps it first.
+  scope keeps it first. An in-place store's old value (pstore: an `aset`, a stream slot) is released to THE READ FLOOR
+  (`tally.vs` `tl_floor_rel`, bottom 2; 2026-11-22, under the ruling of 2026-11-21 above): every read that hands such a
+  slot out uncounted marks the depth it runs at, and old is kept until the toss of the lowest marked depth still open —
+  the run's only when that depth is 0 or a worker instance exists. Before, the run kept every overwritten value (~50 B a
+  store; `bench/plb2/matmul.vs` 500 trapped on it).
 - **A value handed out is kept by the scope it is handed out in** (a deref, the swap protocol's marks): one keep per
   distinct newest value. An atom's committed write drops the version it replaced at once, and the flush frees it unless
   a reader's scope kept it. The flush on the write path is GATED: it frees what is two epochs behind the oldest pinned

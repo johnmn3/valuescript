@@ -1196,10 +1196,13 @@
         j (if rung-ix (cu/dsl-list2 'wasm/i32-wrap-i64 s0) (d-aidx t))]
     (cu/pair (cu/dsl-list3 'wasm/do set-ix
                            (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lw) ok 0)
-                                         (cu/dsl-list4 'wasm/i32-load
-                                                       (cu/dsl-list3 'wasm/+ (cu/dsl-list4 'wasm/i32-load lw :offset 24)
-                                                                     (cu/dsl-list3 'wasm/shl j 2))
-                                                       :offset 24)
+                                         (cu/dsl-list3 'wasm/do
+                                                       ;; THE READ FLOOR: the slot's depth marked (w5-emit-aget's twin)
+                                                       (cu/dsl-list2 'wasm/drop (dcall-form cx (cu/dsl-list0) (jw/wasm-intern-str "vs.core/rt-floor-mark") (jw/wu-fi-d0)))
+                                                       (cu/dsl-list4 'wasm/i32-load
+                                                                     (cu/dsl-list3 'wasm/+ (cu/dsl-list4 'wasm/i32-load lw :offset 24)
+                                                                                   (cu/dsl-list3 'wasm/shl j 2))
+                                                                     :offset 24))
                                          (dcall-form cx (cu/dsl-list2 lw (if rung-ix (d-box-local cx s0 0xF2) t))
                                                      (jw/-wcoff node) (jw/wu-fi-d2))))
              host-type)))

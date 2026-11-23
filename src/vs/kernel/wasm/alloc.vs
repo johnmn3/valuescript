@@ -3605,6 +3605,9 @@
              (eh1_stamp (wasm/global-get ThreadUnsafe_ALLOC_EH1) tid))
            (wasm/when (wasm/not= tid 0)
              (rebuild_owner_state tid)))
+         ;; THE READ FLOOR's gate (tally.vs tl_floor_rel, header-map row 924): a worker instance exists on this slab —
+         ;; pstore's release keeps the run's bottom from now on (another thread's frames hold what this one reads uncounted)
+         (wasm/when (wasm/>=u tid 2) (wasm/atomic-store :i32 924 1))
          tid))
 
      ;; alloc_current_thread_id() -> i32: this instance's allocator id

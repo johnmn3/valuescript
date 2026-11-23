@@ -471,6 +471,7 @@
          (wasm/set! i (ec_lng k))
          (wasm/set! n (wasm/i32-load (wasm/+ x 28)))
          (wasm/when (wasm/bit-or (wasm/< i 0N) (wasm/>= i (wasm/i64-extend-i32-u n))) (wasm/unreachable))
+         (wasm/drop (tally_floor_mark))   ;; THE READ FLOOR (tally.vs): a builder's slot handed out uncounted
          (wasm/i32-load (wasm/+ (wasm/+ (wasm/i32-load (wasm/+ x 24)) 24) (wasm/shl (wasm/i32-wrap-i64 i) 2)))))
      (wasm/defn ec_alength [x]
        (wasm/when (wasm/zero? (ec_accp x)) (wasm/unreachable))
