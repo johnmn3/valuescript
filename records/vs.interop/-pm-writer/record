@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-pm-writer
 source src/vs/interop.vs
 span sha256:8121fa962cacfdb2107792ebe67ffb1b2425e69a17e3dccaa25934546561bebd 233
-order 124
+order 126
 module fn fn.wasm sha256:bec1d78714bc2f46f7c5b126bc6a3c39c3995dacd60cc22b17f838aa5ede6c27 1444 kind=1
 module clo-656ff4976206d8b7 clo-656ff4976206d8b7.wasm sha256:2e3090c2a6a77175e15e57e6f4d49624c37b6963bbf1faaf1523c2e075a93be2 377 kind=1 cid=clo-656ff4976206d8b7 capc=0 argc=1
 leaf fn 0 "vs.interop/-builtin"

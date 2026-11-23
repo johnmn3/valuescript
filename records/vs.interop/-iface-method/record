@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-iface-method
 source src/vs/interop.vs
 span sha256:f46c12adc3aac078dccea6167888de8dd31d4238d4a5c634cd06766cc0d18650 124
-order 80
+order 82
 module fn fn.wasm sha256:5e1b381bcb2e6278d5439d302e83dd7244f50255f574ca26b0843f5222f03d4b 936 kind=1
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "values-equal"

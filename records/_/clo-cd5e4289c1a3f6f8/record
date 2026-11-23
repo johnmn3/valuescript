@@ -1,7 +1,7 @@
 vs-record 1
 name clo-cd5e4289c1a3f6f8
 source src/vs/interop.vs
-order 83
+order 85
 module clo-cd5e4289c1a3f6f8 clo-cd5e4289c1a3f6f8.wasm sha256:901559a8a2b0b03600106f223418bccb903786a9c67bd30125813545fb3491f0 1154 kind=1 cid=clo-cd5e4289c1a3f6f8 capc=0 argc=1
 leaf clo-cd5e4289c1a3f6f8 0 "vs.interop/class-name-of"
 leaf clo-cd5e4289c1a3f6f8 1 "clojure.lang.Counted"

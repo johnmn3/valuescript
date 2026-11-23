@@ -1,7 +1,7 @@
 vs-record 1
 name clo-2038f3ac7f43acb6
 source src/vs/interop.vs
-order 99
+order 101
 module clo-2038f3ac7f43acb6 clo-2038f3ac7f43acb6.wasm sha256:b106d31b84b7131ada07b33f426bfa89236ac33bf8e749cfc75dd3f365c04c17 1566 kind=1 cid=clo-2038f3ac7f43acb6 capc=0 argc=1
 leaf clo-2038f3ac7f43acb6 0 "vs.interop/class-name-of"
 leaf clo-2038f3ac7f43acb6 1 "clojure.lang.Seqable"

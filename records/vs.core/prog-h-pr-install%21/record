@@ -35,6 +35,5 @@ leaf clo-5273dffe4b2b3584 13 "\x02:data"
 leaf clo-5273dffe4b2b3584 14 "vs.core/vs-pr-str"
 leaf clo-e670864565fae023 0 "vs.core/prog-h-rec-class"
 leaf clo-e670864565fae023 1 "vs.core/prog-h-rec-entries"
-inline vs.core/prog-h-throwable-str
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

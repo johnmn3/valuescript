@@ -13868,7 +13868,14 @@
 ;; rows bind before the alias `vs-println` (boot.vs st_resolve step 0b), which reaches program-runtime's `vsprintln`
 ;; sink and rendered a nested string quoted: MEASURED before, `(println ["a" "b"])` wrote `["a" "b"]` (JVM `[a b]`).
 (defn prog--println--0 [] (rt-write (rt-scat (prog-h-pr-join (rt-nil) true) "\n")))
-(defn prog--println--1 [a] (rt-write (rt-scat (prog-h-pr-join [a] true) "\n")))
+;; a STRING's line goes to the sink as it is (lane D2, 2026-11-23): println-cap writes its one item and the newline in one
+;; write ($vsprintx over [a], nl 1 — a string printed raw, as print's rendering prints it; *out* in force), with no
+;; rendering joined and no "\n" concatenated. MEASURED on pair 9556c54e (vs run --workers 1, 1,000 vs 2,000 lines of
+;; 16 B): (println l) 3,904 B a line; (vs.core/println-cap [l]) 1,280 B, the same bytes written
+(defn prog--println--1 [a]
+  (if (rt-str? a)
+    (println-cap [a])
+    (rt-write (rt-scat (prog-h-pr-join [a] true) "\n"))))
 (defn prog--println--2 [a b] (rt-write (rt-scat (prog-h-pr-join [a b] true) "\n")))
 (defn prog--println--3 [a b c] (rt-write (rt-scat (prog-h-pr-join [a b c] true) "\n")))
 (defn prog--println--4 [a b c d] (rt-write (rt-scat (prog-h-pr-join [a b c d] true) "\n")))

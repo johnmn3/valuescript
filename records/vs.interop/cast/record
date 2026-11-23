@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/cast
 source src/vs/interop.vs
 span sha256:e8e00e892e2ff9f81423522f27b8cd00ffe84795f0eeef8e7416cb1509ae5296 290
-order 36
+order 37
 module fn fn.wasm sha256:ee6cd05c77c9720e2627e20d767499907f7894d4dda2d070baa8d331a78b0546 1781 kind=1
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
@@ -23,4 +23,4 @@ leaf fn 15 "vs.interop/throw!"
 inline vs.interop/class?*
 inline vs.interop/instance-of?
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

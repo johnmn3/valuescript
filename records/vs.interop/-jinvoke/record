@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-jinvoke
 source src/vs/interop.vs
 span sha256:39eb4dba4db8aa3ee1be136b3a831be93e0fb8fb2192c7759ad09392dc25cd93 246
-order 89
+order 91
 module fn fn.wasm sha256:5742d5d6f69d3a930a13a3b49bce59d0197727e3f63de722ecb1b17b87f470bd 1374 kind=1
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "clojure.lang.IFn"

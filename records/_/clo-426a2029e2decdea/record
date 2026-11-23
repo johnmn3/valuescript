@@ -1,7 +1,7 @@
 vs-record 1
 name clo-426a2029e2decdea
 source src/vs/interop.vs
-order 88
+order 90
 module clo-426a2029e2decdea clo-426a2029e2decdea.wasm sha256:08a57260fe229f30002d3b72ffd792381770b8a4165ca52f17855cfe55f569ac 1392 kind=1 cid=clo-426a2029e2decdea capc=0 argc=1
 leaf clo-426a2029e2decdea 0 "vs.core/rt-tuple?"
 leaf clo-426a2029e2decdea 1 "vs.interop/class-name-of"

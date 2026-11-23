@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/for-name
 source src/vs/interop.vs
 span sha256:7a0a5e41b229c3d47b386aa6a3fe3dc09cdcbfaaf6cd41acb2a74785fc7b5d5f 696
-order 24
+order 25
 module fn fn.wasm sha256:fe2f0e73b07bf3b4f48c881cb5389220df73db98029ad384636f0408c487beff 1795 kind=1
 leaf fn 0 "java.lang.NullPointerException"
 leaf fn 1 ""
@@ -26,4 +26,4 @@ leaf fn 18 "str"
 inline vs.interop/class-for
 inline vs.interop/known-class?
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/object-method
 source src/vs/interop.vs
 span sha256:f41109fdc44b4ab8d3712c6766925bc85f165b3475ce84474318320adcfe4cd1 1244
-order 56
+order 57
 module fn fn.wasm sha256:6ae8b38496aee2addda512b80b79ef15396d71f4016fa54fe081e3d302e65779 1556 kind=1
 module clo-889fd891c48fcc67 clo-889fd891c48fcc67.wasm sha256:dd7786b9b91215101e451d9a6c413dba3703fcfd303284746820f569ddbd075d 1198 kind=1 cid=clo-889fd891c48fcc67 capc=0 argc=1
 module clo-5440b1f599d3c6e6 clo-5440b1f599d3c6e6.wasm sha256:bfdd566aee7085a8e2c7de00ed2ca8dd0f8ba7e49410aa406d51bd7bd7776072 345 kind=1 cid=clo-5440b1f599d3c6e6 capc=0 argc=2
@@ -45,4 +45,4 @@ leaf clo-626b13be1e8031e4 0 "ex-message"
 leaf clo-378285155d0a63b6 0 "ex-cause"
 inline vs.interop/class-of
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

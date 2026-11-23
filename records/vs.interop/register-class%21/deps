@@ -11,6 +11,7 @@ vs.core/rt-kvmap-own
 vs.core/rt-win-open
 vs.core/rt-win-q1
 vs.core/rt-win-q2
+vs.interop/-calls
 vs.interop/-chains
 vs.interop/-methods
 vs.interop/registry

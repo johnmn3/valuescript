@@ -1,7 +1,7 @@
 vs-record 1
 name clo-6ec95eabd59843f4
 source src/vs/interop.vs
-order 32
+order 33
 module clo-6ec95eabd59843f4 clo-6ec95eabd59843f4.wasm sha256:6eed4300d1e8457787b76fa6e8178aa3bfa659dc4f219980c8ab0bd6f272c3ed 577 kind=1 cid=clo-6ec95eabd59843f4 capc=0 argc=1
 leaf clo-6ec95eabd59843f4 0 "vs.interop/class-name-of"
 leaf clo-6ec95eabd59843f4 1 "vs.interop/linearize"

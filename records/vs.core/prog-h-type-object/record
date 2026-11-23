@@ -40,7 +40,5 @@ leaf clo-923ab03c7d6f6bd6 8 "vs.core/rt-ssub"
 leaf clo-923ab03c7d6f6bd6 9 "."
 leaf clo-923ab03c7d6f6bd6 10 "vs.core/rt-scat"
 leaf clo-923ab03c7d6f6bd6 11 "vs.core/rt-strlen"
-inline vs.core/prog--swap!--2
-inline vs.core/prog-h-make-type-object
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
