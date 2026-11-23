@@ -193,15 +193,28 @@
 
 (declare var-mark-meta reset-var-mark-meta!)
 
+(declare cnode)
+
+(defn- ns-key-literal? [k] (and (= "literal" (.-op k)) (= :ns (form-val (.-value k)))))
+
 (defn meta-map-nodes
   "the map literals a def's metadata node merges (analyzer.vs vs-def: `(merge {:ns … :name …} <name meta> {:doc …}
-   <defn's (merge {:arglists …} <attr-map>)> …)`; defmacro's adds {:macro true}), the {:ns … :name …} one left out —
-   its :ns calls a runtime row the evaluator does not serve (MEASURED: evaluating the whole node, every defn in a
-   load-string threw `Unable to resolve symbol: vs.core/rt-ns-of`)"
+   <defn's (merge {:arglists …} <attr-map>)> …)`; defmacro's adds {:macro true}), each as a fn of the env answering the
+   map; the {:ns … :name …} one left out — its :ns calls a runtime row the evaluator does not serve (MEASURED:
+   evaluating the whole node, every defn in a load-string threw `Unable to resolve symbol: vs.core/rt-ns-of`). A map
+   literal reaches here as a map node, or as `(vs.core/rt-kvmap-own [k v …])` (MEASURED, scratchpad probe3/mprobe4.vs:
+   a defn's {:arglists …} and its attr-map {:inline (fn [x] x) :zz 5} are that call), whose pairs are built here"
   [n]
   (let [op (.-op n)]
     (cond
-      (= op "map") (if (some (fn [k] (and (= "literal" (.-op k)) (= :ns (form-val (.-value k))))) (kids (.-keys n))) [] [n])
+      (= op "map") (if (some ns-key-literal? (kids (.-keys n))) [] [(cnode n)])
+      (and (= op "call") (= "var" (.-op (.-fn n))) (= (.-name (.-fn n)) "vs.core/rt-kvmap-own")
+           (= 1 (count (kids (.-args n)))) (= "vector" (.-op (nth (kids (.-args n)) 0))))
+      (let [items (kids (.-items (nth (kids (.-args n)) 0)))]
+        (if (and (seq items) (ns-key-literal? (nth items 0)))
+          []
+          (let [cs (mapv cnode items)]
+            [(fn [env] (apply hash-map (map (fn [c] (c env)) cs)))])))
       (= op "call") (vec (mapcat meta-map-nodes (kids (.-args n))))
       :else [])))
 
@@ -420,7 +433,7 @@
       ;; var the attr-map, so `(:inline (meta (var f)))` reads its :inline (c0292, JVM: 7; MEASURED before: nil)
       (and (= "var" (.-op f)) (= (.-name f) "vs.core/prog-h-def-meta!") a0)
       (let [c (c-var-row-var a0)
-            ms (if (> (count as) 1) (mapv cnode (meta-map-nodes (nth as 1))) [])]
+            ms (if (> (count as) 1) (meta-map-nodes (nth as 1)) [])]
         (if (empty? ms)
           c
           (fn [env]
@@ -431,9 +444,12 @@
                   _ (when (and qn (get m :macro)) (mirror-def! qn (get @globals qn)))
                   pv (if qn (program-var-any qn) v)]
               (cond
-                ;; the def's metadata replaces the var's (Var.setMeta), its :ns and :name kept
-                (and pv (not (var-mark? pv))) (vs.core/rt-var-meta! pv (merge (select-keys (or (meta pv) {}) [:ns :name]) m))
-                qn (reset-var-mark-meta! v (merge (select-keys (var-mark-meta v) [:ns :name]) m)))
+                ;; the def's metadata over the var's (its :macro only as this def says), and a :dynamic def's var made
+                ;; bindable — what vs.core/prog-h-def-meta! does for a compiled def (flags bit 8, the kernel's bcheck)
+                (and pv (not (var-mark? pv)))
+                (do (vs.core/rt-var-meta! pv (merge (dissoc (or (meta pv) {}) :macro) m))
+                    (when (get m :dynamic) (vs.core/rt-var-dynamic! pv)))
+                qn (reset-var-mark-meta! v (merge (dissoc (var-mark-meta v) :macro) m)))
               (if qn (or pv v) v)))))
       ;; a def with no metadata of its own is `(do <def> (vs.core/prog-h-def-var! (var name)))` (analyzer.vs vs-def, UP1
       ;; D1: the runtime's row interns the var in its namespace and runs its watches); the REPL's vars are its own — the
