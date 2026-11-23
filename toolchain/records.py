@@ -1364,10 +1364,14 @@ def cmd_evestream(root, outd, srcs=None):
         defs = by_src[src]
         order = {sha(f): i for i, f in enumerate(split_forms(open(os.path.join(VSDIR, src), 'rb').read()))}
         def dig_of(r): return r['span'].split(':', 1)[1] if r['span'] else None
+        # A LIFTED CLOSURE'S OWN RECORD (`<cid>`, no span: a harvest writes one when no unit of its own form carried the
+        # module — MEASURED at c1119b8084: vs.interop's ten, minted by the C11 lane's harvest, refused the whole stream as
+        # `span matches no form`) is a module, not a form: linked ahead of its source's forms, never stale for its span
+        def lifted(r): return r['span'] is None and r['name'].startswith('clo-')
         defs.sort(key=lambda dr: (0, order[dig_of(dr[1])], dr[1].get('order', 0), dr[1]['name']) if dig_of(dr[1]) in order
-                  else (1, 0, 0, dr[1]['name']))
+                  else ((-1, 0, 0, dr[1]['name']) if lifted(dr[1]) else (1, 0, 0, dr[1]['name'])))
         for d, r in defs:
-            if dig_of(r) not in order: unmatched.append(r['name'])
+            if dig_of(r) not in order and not lifted(r): unmatched.append(r['name'])
             mac = False
             for m, mod, lv, sites in def_modules(d, r):
                 nm = mod_name(m, r).encode('latin1')
