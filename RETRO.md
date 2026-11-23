@@ -66,8 +66,12 @@ is `bin/vs test`; `.vs` edits go through the fast loop only.
 - Coal-mine corpus (censused, excluded as fixture data with the
   reason in CENSUS.md): kondo 45,749; Splint 20,461 warnings +
   2 errors (Splint's own reader failures on generated data
-  literals) over 100 of 102 files. Carve and cljfmt legs are
-  amended into CENSUS.md as they land.
+  literals) over 100 of 102 files; Carve 29 vars over the four
+  of six chunks that completed (whole-corpus carve aborts with
+  no report); the cljfmt corpus check does not complete on
+  this box (killed on one run, still crawling on a second —
+  every file it reached is unformatted). All three legs are
+  amended into CENSUS.md with their measured states.
 - Vendor (219 files, byte-synced): censused (kondo 1,632) and
   excluded with the reason written, as in Phase 1.
 

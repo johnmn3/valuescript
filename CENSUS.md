@@ -166,7 +166,14 @@ libs: `sp1.lib/e1..e5,c3`, `t/f`, `t/g`), test-kernels 8
 name), test/cljs 1 (`replicant-test/logged`). Triage per var in
 the fix campaign; entry points and by-name fixtures are the
 `.carve/ignore`-with-reason shape, never silent deletion.
-(Coal-mine Carve: with the Splint run above.)
+(Coal-mine Carve, by amendment 2026-11-23: a whole-corpus
+carve run aborts with no report (exit 1, no output — measured
+twice). Run in six chunks of ~17 files, four chunks completed
+with 29 vars reported (8 + 13 + 8 + 0); the last two chunks
+were still running on the lane's box at amendment time, so 29
+is a floor, not the corpus total. Census-only, like the
+Splint count: the corpus is excluded from the gate either
+way.)
 
 ## 5. cljfmt census
 
@@ -174,10 +181,16 @@ the fix campaign; entry points and by-name fixtures are the
 bench 19/20, test/cljs 14/14, test-xfail 10/17, test-kernels 8/8,
 test/eve-kernel 4/4, hosts 2/3, test/vs 2/6, specs 2/6,
 test-browser 2/2, ex 1/1, test-cljs-thread 1/1, bb.edn 1/1,
-test-fixtures 0/5, deps.edn 0/1). Coal-mine: the check run is
-still in flight at census commit (the corpus is ~386k lines and
-nearly every file is unformatted, so the check computes full
-diffs); appended by amendment.
+test-fixtures 0/5, deps.edn 0/1). Coal-mine (by amendment
+2026-11-23): the whole-corpus check does not complete on this
+box — the first run was killed (exit 143) after ~15 minutes,
+and a second run had emitted full diffs for only the first 5
+of 102 files after ~35 minutes under load, every one of them
+unformatted (the diffs run to hundreds of KB per file: the
+corpus's layout is nowhere near the fleet format). The exact
+unformatted count is therefore not measured; the census-era
+observation stands — nearly every corpus file is unformatted.
+Census-only: the corpus is excluded from the gate either way.
 
 ## 6. Vendor — the named exception, with its census
 
