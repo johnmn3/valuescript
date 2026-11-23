@@ -61,6 +61,7 @@ public final class ModC {
     private final StringBuilder hdr = new StringBuilder();  // prelude, import trampolines, prototypes (+ externs: split)
     private final StringBuilder defs = new StringBuilder(); // data segments, tags, tables
     private final List<String> bodies = new ArrayList<>();
+    int files; // written by write()
     int split = 1; // > 1: functions are hidden-visibility symbols shared through a header, bodies across files
     String fq() { return split > 1 ? "VS_HIDDEN " : "static "; }
     String dq() { return split > 1 ? "VS_HIDDEN " : "static "; }
@@ -148,21 +149,48 @@ public final class ModC {
         long total = mc.write(Path.of(a[1]));
         System.err.printf(
                 "emit-c: %s %d B -> %s (%d file%s) %d B; parse+validate %.1f ms, emit %.1f ms%n",
-                a[0], bytes.length, a[1], split > 1 ? split + 2 : 1, split > 1 ? "s" : "", total, (t1 - t0) / 1e6,
+                a[0], bytes.length, a[1], mc.files, mc.files > 1 ? "s" : "", total, (t1 - t0) / 1e6,
                 (t2 - t1) / 1e6);
     }
 
-    // single: <out.c>. split K: <base>.h, <base>.c (definitions + tail) and <base>.p<k>.c (bodies, balanced by size)
+    // A giant function (over BIG_LINES lines of C) is compiled with its own options. GCC's passes over a function's
+    // whole flow graph are superlinear in its size; MEASURED on the builder's two giants (this box, 2026-11-23, -ftime-
+    // report): `pl:init` (89,916 lines) 552 s at -O2, 267 s at -O1 (156 s "tree PTA"); `invoke/d1` (134,780 lines) 205 s
+    // at -O2, 169 s at -O1 (115 s "dominator optimization"), and with points-to off at -O2 the value-range passes took
+    // 880 s of 1,144. At -O1 with dominator opts and points-to off: `invoke/d1` 27 s, `pl:init` 36 s — under an ordinary
+    // part's 40-64 s. So the body is wrapped in a GCC-only pragma setting exactly that, for it alone, and under --split
+    // it gets a part file of its own. The policy is in the C, so every recipe stays one set of flags and the emitter's
+    // hash (the cache key) carries it; clang never sees it.
+    static final int BIG_LINES = 40000;
+    static final String BIG_OPT = "\"O1\", \"no-tree-dominator-opts\", \"no-tree-pta\"";
+
+    static boolean big(String body) {
+        int n = 0;
+        for (int i = 0; i < body.length() && n <= BIG_LINES; i++) if (body.charAt(i) == '\n') n++;
+        return n > BIG_LINES;
+    }
+
+    static String wrapBig(String body) {
+        return "#if defined(__GNUC__) && !defined(__clang__)\n#pragma GCC push_options\n#pragma GCC optimize (" + BIG_OPT
+                + ")\n#endif\n" + body + "#if defined(__GNUC__) && !defined(__clang__)\n#pragma GCC pop_options\n#endif\n";
+    }
+
+    // single: <out.c>. split K: <base>.h, <base>.c (definitions + tail), <base>.p<k>.c (bodies, balanced by size)
+    // and <base>.big<k>.c (one giant function each)
     long write(Path outC) throws IOException {
         if (split <= 1) {
-            String c = hdr.toString() + defs + String.join("", bodies) + out;
+            StringBuilder all = new StringBuilder();
+            for (String b : bodies) all.append(big(b) ? wrapBig(b) : b);
+            String c = hdr.toString() + defs + all + out;
             Files.write(outC, c.getBytes(StandardCharsets.UTF_8));
+            files = 1;
             return c.length();
         }
         String base = outC.getFileName().toString().replaceFirst("\\.c$", "");
         Path dir = outC.toAbsolutePath().getParent();
         long total = 0;
         Files.write(dir.resolve(base + ".h"), hdr.toString().getBytes(StandardCharsets.UTF_8));
+        files = 2; // the header and the main file
         total += hdr.length();
         String main = "#include \"" + base + ".h\"\n" + defs + out;
         Files.write(outC, main.getBytes(StandardCharsets.UTF_8));
@@ -170,7 +198,15 @@ public final class ModC {
         StringBuilder[] parts = new StringBuilder[split];
         long[] sizes = new long[split];
         for (int k = 0; k < split; k++) parts[k] = new StringBuilder("#include \"" + base + ".h\"\n");
-        List<String> order = new ArrayList<>(bodies);
+        List<String> order = new ArrayList<>();
+        int nbig = 0;
+        for (String b : bodies) {
+            if (!big(b)) { order.add(b); continue; }
+            String bc = "#include \"" + base + ".h\"\n" + wrapBig(b);
+            Files.write(dir.resolve(base + ".big" + (nbig++) + ".c"), bc.getBytes(StandardCharsets.UTF_8));
+            files++;
+            total += bc.length();
+        }
         order.sort((x, y) -> Integer.compare(y.length(), x.length())); // largest first, to the lightest part
         for (String b : order) {
             int k = 0;
@@ -184,6 +220,7 @@ public final class ModC {
         for (int k = 0; k < split; k++) {
             if (sizes[k] == 0) continue;
             Files.write(dir.resolve(base + ".p" + (w++) + ".c"), parts[k].toString().getBytes(StandardCharsets.UTF_8));
+            files++;
             total += parts[k].length();
         }
         return total;

@@ -9,6 +9,8 @@
 #   vs-engine build <module.wasm>       build (or find) the module's native build; print its directory
 #   vs-engine key <module.wasm>         print the module's cache key
 #   vs-engine --toolchain-id            print the toolchain id
+#   vs-engine install <dir>             make <dir>/wasmtime this script (put <dir> first on PATH: every `vs` verb and
+#                                       the fast loop's session then run their modules natively when built)
 #   anything else                       exec wasmtime unchanged (compile, --version, an unmodelled flag)
 #
 # A module with no native build runs under wasmtime, unchanged, unless VS_ENGINE_BUILD=1 (build it first, then run
@@ -25,9 +27,20 @@
 # env: VS_ENGINE_CACHE (default ~/.cache/vs-native), VS_ENGINE_WASMTIME (default: wasmtime on PATH),
 #      VS_ENGINE_JOBS (parallel cc, default nproc), VS_ENGINE_SPLIT (parts, default 2x jobs).
 set -u
-HERE=$(cd "$(dirname "$0")" && pwd); SPIKE=$(cd "$HERE/.." && pwd)
+# installed as `wasmtime` (a symlink early on PATH: the CLI and session-start.py both find their engine there), so its
+# own directory is found through the link, and the wasmtime it hands calls to is the first one on PATH that is not
+# this script (else a miss would exec itself forever)
+SELF=$(readlink -f "$0" 2>/dev/null || echo "$0")
+HERE=$(cd "$(dirname "$SELF")" && pwd); SPIKE=$(cd "$HERE/.." && pwd)
 CACHE=${VS_ENGINE_CACHE:-$HOME/.cache/vs-native}
-WT=${VS_ENGINE_WASMTIME:-$(command -v wasmtime || true)}
+real_wasmtime() {
+  local d c IFS=:
+  for d in $PATH; do
+    c="$d/wasmtime"
+    [ -x "$c" ] && [ "$(readlink -f "$c" 2>/dev/null || echo "$c")" != "$SELF" ] && { echo "$c"; return; }
+  done
+}
+WT=${VS_ENGINE_WASMTIME:-$(real_wasmtime)}
 JOBS=${VS_ENGINE_JOBS:-$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)}
 SPLIT=${VS_ENGINE_SPLIT:-$((JOBS * 2))}
 CC=${CC:-cc}
@@ -130,9 +143,9 @@ build() {
     set -e
     jars
     $JAVA -Xss64m -Xmx6g -cp "$MODC:$LIB/wasm-1.2.0.jar:$LIB/runtime-1.2.0.jar" spike.modc.ModC "$wasm" "$tmp/m.c" --split "$SPLIT"
-    ls "$tmp"/m.c "$tmp"/m.p*.c | xargs -P "$JOBS" -I{} sh -c 's=$(date +%s); '"$CC $CFLAGS"' -I"'"$HERE"'" -c "{}" -o "{}.o" && echo "cc {} $(( $(date +%s)-s ))s"'
+    ls "$tmp"/m.big*.c "$tmp"/m.c "$tmp"/m.p*.c 2>/dev/null | xargs -P "$JOBS" -I{} sh -c 's=$(date +%s); '"$CC $CFLAGS"' -I"'"$HERE"'" -c "{}" -o "{}.o" && echo "cc {} $(( $(date +%s)-s ))s"'
     "$CC" -shared -o "$tmp/m.so" "$tmp"/*.o -lm
-    rm -f "$tmp"/*.o "$tmp"/m.c "$tmp"/m.h "$tmp"/m.p*.c
+    rm -f "$tmp"/*.o "$tmp"/m.c "$tmp"/m.h "$tmp"/m.p*.c "$tmp"/m.big*.c
   ) > "$log" 2>&1
   if [ $? -eq 0 ] && [ -f "$tmp/m.so" ]; then
     echo "built in $(( $(date +%s) - t0 ))s" >> "$log"
@@ -147,6 +160,7 @@ build() {
 
 case "${1:-}" in
   --toolchain-id) tools; echo "$TID"; exit 0 ;;
+  install) [ $# -eq 2 ] || die "usage: vs-engine install <dir>" 64; mkdir -p "$2" && ln -sf "$SELF" "$2/wasmtime" && echo "$2/wasmtime"; exit $? ;;
   key) [ $# -eq 2 ] || die "usage: vs-engine key <module.wasm>" 64; tools; key_of "$2"; exit 0 ;;
   build) [ $# -eq 2 ] || die "usage: vs-engine build <module.wasm>" 64; tools; build "$2"; exit $? ;;
   run) ;;
