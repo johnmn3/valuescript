@@ -1577,3 +1577,22 @@ Next, named: why -agg-splice-of refuses vanilla's stage — its gates in order: 
 -agg-splice-forbidden?, the reserved names, -agg-splice-scope-ok?, then the barrier (-agg-splice-barrier?). Read it with
 agg_stage_splice_test's positive-control stage spelled at vanilla's site, then fix the gate that refuses a semantically
 equal stage.
+
+### Nov 23, ~4:00 AM ET — C11 lane A, unit 6: the splice refuses EVERY stage in a real compile, the test's control included
+Bisection from agg_stage_splice_test's known-good stages toward vanilla's parse-line, at a real site in a compiled program
+(probes/c11/spl2.vs, splv.vs; CP17, one worker, 20,000 rows, bytes exact; the stats already in the PSCR table, so a
+spliced stage leaves ~49 B a row and an unspliced one builds [name t], 2 class-7 a row):
+| stage at `(map g …)` | B a row | class-7 a row |
+|---|---|---|
+| none (pre-built pairs, `pair-id`) | 49 | 0.04 |
+| `(defn rowr [r] [(nth r 0) (nth r 1)])` — the test's first positive control | 1,201 | 2.04 |
+| `(defn row1 [line] [(subs line 0 1) 1])` — the test's barrier vehicle | 1,188 | 2.00 |
+| parse-long inline, no user call | 1,308 | 2.04 |
+| vanilla's parse-line | 1,348 | 2.05 |
+So the refusal is not in parse-line's body: no stage splices at a real site. agg_stage_splice_test passes because its walk
+rows hand vs.macros/agg-walk-form hand-built inputs (every def noted "pure", a synthetic census — walk-sc / census-of),
+never the analyzer's. The refusing gate is in what analyzer.vs feeds the walk at a real compile — the stage entry's
+verdict (agg-note-def! stores (agg-verdict-of q) from f1-verdicts), its flags, the census / shifts, or the poison — not
+in -agg-splice-of's shape checks. Naming which needs the compiler instrumented: -agg-splice-of is a private, direct-linked
+callee in the shipped builder, so a session redefinition does not reach it; the vehicle is THE SESSION on a :redef dev
+image (one link, price row link-redef 524 s), then the fix, then the probe pair. No fix made; no build run.
