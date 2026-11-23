@@ -1052,8 +1052,9 @@ java_stream_mint() {   # <dir> <prelude source>… — built in a scratch direct
 # <cache>/vs-hosts/lib-stream/<key>/{r<j>/, p.rec, runs, forms, namespaces, shapes.vs, shapes.forms, macros}
 # (served-stream lib-mint: the shapes read from the text as the compile reads it). Every later compile whose library
 # part is the same bytes composes only the shapes and its own tail, compiles only its own forms, and links the stream's
-# runs first (served-stream join). The key: the builder, THE COMPILER'S SWITCHES, the library part's bytes and the
-# minting tool. Not served: THE SESSION's route (a macro), a served eve or Java stream, a library part under
+# runs first (served-stream join). The key: the stream format's version (lib-v<n>: bump it when lib-mint's output or
+# the cut changes), the builder, THE COMPILER'S SWITCHES and the library part's bytes — not the tool file's bytes, which
+# a change to the join alone would have made a re-mint. Not served: THE SESSION's route (a macro), a served eve or Java stream, a library part under
 # VS_LIB_STREAM_MIN bytes (default 65536), VS_LIB_STREAM=0 (the A/B switch).
 lib_stream_bytes() {   # <pre.vs> -> the library part's byte count (pre.lib, at most the file), rc 1 under the minimum
   local b s; b="$(cat "$(dirname "$1")/pre.lib" 2>/dev/null)"; s="$(wc -c < "$1")"
@@ -1065,8 +1066,7 @@ lib_stream_bytes() {   # <pre.vs> -> the library part's byte count (pre.lib, at 
 lib_stream_dir() {   # <pre.vs> <bytes> -> the stream's directory (present or not)
   local n sw=""; for n in "${GUEST_SWITCHES[@]}"; do sw="$sw ${n}=${!n:-}"; done
   printf '%s/vs-hosts/lib-stream/%s\n' "${XDG_CACHE_HOME:-$HOME/.cache}" \
-    "$( { echo lib-v1; sha256sum < "$ARTIFACT"; printf '%s\n' "$sw"; head -c "$2" "$1" | sha256sum
-          sha256sum < "$VSROOT/toolchain/served-stream"; } | sha256sum | cut -c1-24)"
+    "$( { echo lib-v1; sha256sum < "$ARTIFACT"; printf '%s\n' "$sw"; head -c "$2" "$1" | sha256sum; } | sha256sum | cut -c1-24)"
 }
 lib_stream_ready() {   # <dir> -> rc 0 when the stream stands whole
   [ -s "$1/p.rec" ] && [ -s "$1/runs" ] && [ -s "$1/forms" ] && [ -f "$1/shapes.vs" ] && [ -s "$1/shapes.forms" ] \
@@ -2477,12 +2477,12 @@ mesh_link_outputs() {
 # layout, matched frames by index into the wrong functions; and its `python3 -I -` was the trap path's one python3 call).
 # A map the tool cannot attach leaves the module as linked (no frames read); never changes rc.
 mesh_link_map() {
-  [ -n "${LIB_STREAM_RUNS:-}" ] && return 0   # THE LIBRARY STREAM: no map (attach_begin)
   local lk="$1" stem="$2" i args=() tool tmod=() l
   [ "${VS_SOURCEMAP:-1}" = 0 ] && return 0
   [ -d "$lk/r0" ] && [ -f "$lk/$stem.threads.names" ] || return 0
   args=("$lk/$stem.threads.wasm" "$lk/$stem.threads.names" "${VS_SOURCEMAP_SOURCE:-$stem.vs}" -o "$lk/$stem.threads.sm.wasm")
   i=0; [ -n "${VS_EVE_STREAM_USE:-}" ] && [ -f "$lk/r0/names" ] && [ -s "$lk/r0/forms" ] && { i=1; args+=(--form-base "$(cat "$lk/r0/forms")"); }
+  [ -n "${LIB_STREAM_RUNS:-}" ] && { i=$LIB_STREAM_RUNS; args+=(--form-base "$LIB_STREAM_FORMS"); }   # attach_begin's rule
   for ((; ; i++)); do [ -d "$lk/r$i" ] || break; args+=("$lk/r$i"); done
   tool="$(vs_tool attach-sourcemap < /dev/null)" || return 0
   while IFS= read -r l; do tmod+=("$l"); done < <(mod_args "$tool")   # THE IMAGE
@@ -2596,9 +2596,6 @@ vs_tool_stamp() {
 # the attach only what it does with the linked module follows the link. attach_end <dir> <stem> 0 (the link failed)
 # ends the tool with end of input instead, nothing written.
 attach_begin() {
-  # a compile THE LIBRARY STREAM serves attaches no map. MEASURED (2026-11-23, up1_compiler_macro_test served, 5 stream
-  # runs then the program's 2): the tool, given the program's runs after --form-base, spun at full CPU past 10 min
-  [ -n "${LIB_STREAM_RUNS:-}" ] && return 0
   local lk="$1" stem="$2" file="$3" pre="${4:-}" i args=()
   ATTACH_PID=""
   [ "${VS_SOURCEMAP:-1}" = 0 ] && return 0
@@ -2611,6 +2608,10 @@ attach_begin() {
   # MEASURED before (at.vs served from records, 2026-11-19): with r0 among the windows the tool trapped `unreachable`
   # and the compile failed after its link
   i=0; [ -n "${VS_EVE_STREAM_USE:-}" ] && [ -f "$lk/r0/names" ] && [ -s "$lk/r0/forms" ] && { i=1; args+=(--form-base "$(cat "$lk/r0/forms")"); }
+  # THE LIBRARY STREAM: its runs are mapped by the compile that minted them, not walked again — the tool reads the
+  # program's runs, numbered after the stream's forms as served-stream join numbers them (ONE base; a base grown run by
+  # run left every label of a second program window unmatched, and the tool spun > 10 min, 2026-11-23)
+  [ -n "${LIB_STREAM_RUNS:-}" ] && { i=$LIB_STREAM_RUNS; args+=(--form-base "$LIB_STREAM_FORMS"); }
   for ((; ; i++)); do [ -d "$lk/r$i" ] || break; args+=("$lk/r$i"); done
   mkfifo "$lk/attach.go" || { echo "vs: compile: the source map's tool has no FIFO in $lk" >&2; return 1; }
   exec {ATTACH_GO}<>"$lk/attach.go"   # read-write: this open does not block, and the FIFO's pipe exists from here

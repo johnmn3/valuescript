@@ -625,6 +625,8 @@
     (swap! ev/ctx assoc :*e e)
     (if (and (vs.core/rt-thrown? r) (ev/output-limit-abort? e)) (assoc res :abort true) res)))
 
+(declare read-forms form-text)
+
 (defn eval-form
   "one reader form -> a result map"
   [f]
@@ -632,6 +634,14 @@
   (let [v (ev/form-val f)
         h (head-name v)
         res (cond
+              ;; a top-level (do …): its forms one by one, as Clojure's Compiler.eval (eval1, below) — the first
+              ;; failure is the result
+              (= h "do")
+              (loop [xs (rest v) r {:value nil :printed "nil"}]
+                (if (seq xs)
+                  (let [r2 (eval-form (nth (read-forms (form-text (first xs))) 0))]
+                    (if (:error r2) r2 (recur (rest xs) r2)))
+                  r))
               (= h "ns")
               (let [r (vs.core/rt-try-any (fn [] (eval-ns-form! f v)))]
                 (if (caught? r) (failed :eval r) {:value nil :printed "nil"}))
@@ -771,9 +781,18 @@
    compiler's analyzer, then the evaluator), a failure raised"
   [f]
   (let [v (ev/form-val f)]
-    (if (= (head-name v) "ns")
+    (cond
+      ;; a top-level (do …) is its forms evaluated one by one (Clojure's Compiler.eval), so a require or a defmacro
+      ;; in it is in effect for the forms after it. MEASURED before (up1_compiler_macro_test, JVM Clojure 1.12.0 answers
+      ;; "A" "A" 7 :defined [true true]): the do analyzed whole — `No such namespace: st9`, and a macro called in the
+      ;; do that defines it compiled as a call, `Syntax error`
+      (= (head-name v) "do")
+      (loop [xs (rest v) r nil]
+        (if (seq xs) (recur (rest xs) (eval1 (nth (read-forms (form-text (first xs))) 0))) r))
+      (= (head-name v) "ns")
       (let [r (vs.core/rt-try-any (fn [] (eval-ns-form! f v)))]
         (if (caught? r) (raise! :eval r) nil))
+      :else
       (let [node (vs.core/rt-try-any
                    (fn [] (vs.analyzer/vs-analyze f (vs.analyzer-scope/sc-new) (nsc-for (ev/current-ns)) -analyze-opts)))]
         (if (caught? node)
