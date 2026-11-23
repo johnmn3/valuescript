@@ -44,7 +44,22 @@ quota-truncated first checkout was restored with `git reset --hard`).
       after the spike, step 2); bb.edn created with the fleet tasks
       adapted to the real lint paths above + the Splint pin task
       (narcis wiring). Commit.
-- [ ] 2. Spike (.vs parse coverage) + census → CENSUS.md. Commit.
+- [x] 2. Spike (.vs parse coverage) + census → CENSUS.md. Commit.
+      SPIKE DONE: clj-kondo 2026.10.26 reader parses 2,221 of 2,236
+      .vs files (99.3%); 15 parse-fail, classified in CENSUS.md.
+      Method: whole-tree passes OOM-killed twice on this loaded box
+      (kondo holds the full cross-file analysis; RSS passed 2.9 GB),
+      so the measurement ran as 20 per-directory passes over a
+      path-preserving .vs→.cljc copy tree; chunk summaries sum to
+      exactly 2,236 files linted. CENSUS DONE: kondo non-coal-mine
+      175 findings; Splint 280; Carve 27; cljfmt 66/88 unformatted;
+      coal-mine censused (45,749 kondo) and excluded from gate paths
+      as a fixture corpus with the reason written; vendor censused
+      (1,632) and excluded as byte-synced trees, reason written.
+      bb.edn lint paths now name the gate set exactly; AGENTS.md
+      gained the repo-specific .vs coverage paragraph. Coal-mine
+      cljfmt/Splint/Carve runs still in flight at this commit —
+      CENSUS.md says so and is amended when they land.
 - [ ] 3. Baseline gate before formatting (named `vs test` subset).
 - [ ] 4. Format pass, own commit; gate again.
 - [ ] 5. Fix campaign by rule class, pipeline edits, gate per batch.
@@ -54,6 +69,14 @@ quota-truncated first checkout was restored with `git reset --hard`).
 
 ## Log
 
+- 2026-11-22 ~19:40 ET — BOX INCIDENT (not a repo defect): writes
+  to /home/hatch failed with EDQUOT for ~25 minutes (device showed
+  27G free; /home/hatch is a btrfs subvolume — a subvolume qgroup
+  cap hit by the aggregate of all seats' work; even appends to
+  existing files failed, /tmp unaffected). Writes recovered on
+  their own; device usage had dropped ~1G at recovery. Census v1's
+  test/ chunk had already been killed pre-incident for OOM-climbing
+  (2.3 GB RSS — chunked finer in census v2, by subdirectory).
 - 2026-11-22 ~18:35 ET — FLEET TEMPLATE CORRECTION applied:
   templates/cljfmt.edn now sets `:sort-ns-references? false`
   (Phase 1 media retro: sorting :require lists reorders namespace

@@ -3,9 +3,12 @@
 ;; This repo's product sources are .vs (src/, test/, specs/, bench/ —
 ;; see AGENTS.md for the .vs coverage law). The Clojure-family sources
 ;; the fleet syntax gate covers are the toolchain's test/bench/fixture
-;; trees listed in LINT-PATHS below; vendor/ carries byte-synced
-;; vendored trees (vendor/eve, vendor/cljs) whose home repos run
-;; their own gates — the named exception is written in CENSUS.md.
+;; trees listed in LINT-PATHS below. Two measured exclusions, with
+;; the full census and reasons in CENSUS.md: test/src-editing (the
+;; coal-mine fixture corpus — problem/solution test data whose
+;; checker namespace is supplied by the test harness, not this repo)
+;; and vendor/ (byte-synced vendored trees whose home repos run
+;; their own gates).
 ;;
 ;; --- Fleet syntax-formalization tasks (syntax/formalization-1) ---
 ;; Identical task names in every adopted repo; the fleet templates
@@ -17,8 +20,9 @@
  {:init
   (do
     (def lint-paths
-      ["test" "bench" "specs" "test-xfail" "test-kernels"
-       "test-fixtures" "hosts" "test-browser" "test-cljs-thread"
+      ["test/cljs" "test/eve-kernel" "test/vs" "bench" "specs"
+       "test-xfail" "test-kernels" "test-fixtures" "hosts"
+       "test-browser" "test-cljs-thread"
        "ex" "deps.edn" "bb.edn"])
     (def lint-paths-str (clojure.string/join " " lint-paths)))
 

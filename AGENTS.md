@@ -48,3 +48,18 @@ file's header, named, with the reason written.
 - Tool versions are pinned (clj-kondo 2026.10.26 · cljfmt 0.16.6 ·
   Splint 1.25.0 · clojure-mcp-light 0.2.2); Splint needs babashka
   ≥ 1.12.205 on PATH.
+
+## This repo: the .vs coverage law
+
+ValueScript sources (`.vs`, 2,236 files) are not Clojure-reader
+text. Measured Nov 22 2026 (CENSUS.md §1): clj-kondo's reader
+parses **2,221 of 2,236**; the 15 failures are named in CENSUS.md
+with their causes (multi-segment qualified symbols, VS reader
+extensions, reader-test fixtures, two genuinely unbalanced bench
+files). `.vs` files are NOT in the `bb lint` gate — parse coverage
+is not semantic coverage: 20,244 semantic findings stand between
+the fleet config and a `.vs` gate, and closing them needs a
+VS-core kondo model, a project of its own. The `.vs` gate is VS's
+own: `bin/vs test` and the conformance legs. Any change to a `.vs`
+source goes through the fast loop only (docs/procedure.md §1) —
+never a lint-driven edit, never a relink-per-change.
