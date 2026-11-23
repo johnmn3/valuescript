@@ -605,7 +605,7 @@
               cxf    (and sc rec? (vs.jit-wasm/w5-fn-cx? mb fenv0 (vs.jit-wasm/-vcount ps)))
               fenv   (vs.jit-wasm/w5-fn-sc-env fenv0 sc cxf pslots ps)
               positions (vs.jit-wasm/w5-code-begin-wide mb (vs.jit-wasm/wext-sc-local-bytes lb k))]
-          (when sc (vs.jit-wasm/w5-emit-sc-open mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0)))
+          (when sc (vs.jit-wasm/w5-emit-sc-open-for mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0) (ir-body fn)))
           (when cxf (vs.jit-wasm/w5-emit-cx-keep-ps mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0) pslots ps))
           ;; A FN-LEVEL recur (tail (recur …) to the fn head) needs the body
           ;; wrapped in a wasm loop/br-0 frame (params reused as loop locals),
@@ -621,7 +621,7 @@
           (if rec?
             (do (vs.jit-wasm/mark-recur-counter mb)
                 (vs.jit-wasm/w5-loop-open mb (vs.jit-wasm/w6-valtype (vs.jit-wasm/w6-mt-host)))
-                (when cxf (vs.jit-wasm/w5-emit-sc-open mb fenv0 (+ (vs.jit-wasm/w5-sc-base mb fenv0) 1)))
+                (when cxf (vs.jit-wasm/w5-emit-sc-open-for mb fenv0 (+ (vs.jit-wasm/w5-sc-base mb fenv0) 1) (ir-body fn)))
                 (vs.jit-wasm/w5-emit-tail mb (ir-body fn) fenv (vs.jit-wasm/w6-mt-host) 0 pslots)
                 (vs.jit.wasm-builder/wasm-buffer-end mb))
             (vs.jit-wasm/w5-emit-as mb (ir-body fn) fenv (vs.jit-wasm/w6-mt-host)))
@@ -756,7 +756,7 @@
               sc    (and scf (vs.jit-wasm/w5-sc-room? mb fenv0) (not (vs.jit-wasm/w5-sc-pure? (ir-body fn) fenv0)))
               fenv  (vs.jit-wasm/w5-fn-sc-env fenv0 sc false (vs.jit-wasm/-vempty) (vs.jit-wasm/-vempty))
               positions (vs.jit-wasm/w5-code-begin-wide mb (vs.jit-wasm/wext-sc-local-bytes lb k))]
-          (when sc (vs.jit-wasm/w5-emit-sc-open mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0)))
+          (when sc (vs.jit-wasm/w5-emit-sc-open-for mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0) (ir-body fn)))
           (vs.jit-wasm/w5-emit-as mb (ir-body fn) fenv (vs.jit-wasm/w6-mt-host))
           (when sc (vs.jit-wasm/w5-emit-sc-close-all mb fenv 1 0 (vs.jit-wasm/w6-mt-host)))
           (vs.jit-wasm/code-end-wide mb positions)
@@ -1181,14 +1181,14 @@
                 ps (if (and sc rec?) (vs.jit-wasm/w5-fn-cx-positions fenv0 pslots) (vs.jit-wasm/-vempty))
                 cxf (and sc rec? (vs.jit-wasm/w5-fn-cx? mb fenv0 (vs.jit-wasm/-vcount ps)))
                 fenv (vs.jit-wasm/w5-fn-sc-env fenv0 sc cxf pslots ps)]
-            (when sc (vs.jit-wasm/w5-emit-sc-open mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0)))
+            (when sc (vs.jit-wasm/w5-emit-sc-open-for mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0) (ir-body fn)))
             (when cxf (vs.jit-wasm/w5-emit-cx-keep-ps mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0) pslots ps))
             (if rec?
               ;; loop RESULT byte = a real wasm valtype (offsets are i32 0x7f); the
               ;; tail-walk's rmt stays the w6-mt-host SEMANTIC tag (so branch values
               ;; type+coerce as offsets). w6-valtype maps 0xF0 → 0x7f.
               (do (vs.jit-wasm/w5-loop-open mb (vs.jit-wasm/w6-valtype (vs.jit-wasm/w6-mt-host)))
-                  (when cxf (vs.jit-wasm/w5-emit-sc-open mb fenv0 (+ (vs.jit-wasm/w5-sc-base mb fenv0) 1)))
+                  (when cxf (vs.jit-wasm/w5-emit-sc-open-for mb fenv0 (+ (vs.jit-wasm/w5-sc-base mb fenv0) 1) (ir-body fn)))
                   (vs.jit-wasm/w5-emit-tail mb (ir-body fn) fenv (vs.jit-wasm/w6-mt-host) 0 pslots)
                   (vs.jit.wasm-builder/wasm-buffer-end mb))
               ;; sentinel'd env: calls type as offsets; + the getvar/cursor/eq funcidx channels
@@ -1372,7 +1372,7 @@
       (let [env0 (vs.jit-wasm/wext-sc-env (vs.jit-wasm/w5-eq-arm-env (vs.jit-wasm/w5-cursor-env (vs.jit-wasm/w5-getvar-env (vs.jit-wasm/-wuni-param-env-compute arity) gvfi) curfi) eqfi) hfi k scb)
             sc   (and (vs.jit-wasm/w5-sc-room? mb env0) (not (vs.jit-wasm/w5-sc-pure? (ir-body arity) env0)))
             env  (vs.jit-wasm/w5-fn-sc-env env0 sc false (vs.jit-wasm/-vempty) (vs.jit-wasm/-vempty))]
-        (when sc (vs.jit-wasm/w5-emit-sc-open mb env0 (vs.jit-wasm/w5-sc-base mb env0)))
+        (when sc (vs.jit-wasm/w5-emit-sc-open-for mb env0 (vs.jit-wasm/w5-sc-base mb env0) (ir-body arity)))
         (vs.jit-wasm/w5-emit-as mb (ir-body arity) env (vs.jit-wasm/w6-mt-host))
         (when sc (vs.jit-wasm/w5-emit-sc-close-all mb env 1 0 (vs.jit-wasm/w6-mt-host))))
       (vs.jit.wasm-builder/wasm-buffer-else mb)
