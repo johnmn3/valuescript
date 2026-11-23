@@ -76,17 +76,22 @@
      (wasm/defn thw_read_mark_set {:export true :return :none} [on]
        (wasm/global-set ThreadUnsafe_THW_READ_MARK (wasm/not= on 0)))
      ;; this thread's memo table k (0 $bdm · 1 DOUBLE · 2 LONG · 3 $fnval), 0 when not made yet · set once its maker has
-     ;; written every entry; k 4 is THE KEY SCRATCH's block (program_runtime.vs), no memo: rule 12's per-thread scratch
+     ;; written every entry; k 4 is THE KEY SCRATCH's block, k 5 THE CAS SCRATCH's, k 6 THE PIN STACK's (program_runtime.vs),
+     ;; no memo: rule 12's per-thread scratch
      (wasm/defn thw_memo {:export true} [k]
        (wasm/if (wasm/= k 0) (wasm/global-get ThreadUnsafe_THW_MEMO_BDM)
          (wasm/if (wasm/= k 1) (wasm/global-get ThreadUnsafe_THW_MEMO_DBL)
            (wasm/if (wasm/= k 2) (wasm/global-get ThreadUnsafe_THW_MEMO_LNG)
-             (wasm/if (wasm/= k 4) (wasm/global-get ThreadUnsafe_THW_KEY_SCRATCH) (wasm/global-get ThreadUnsafe_THW_MEMO_FNV))))))
+             (wasm/if (wasm/= k 4) (wasm/global-get ThreadUnsafe_THW_KEY_SCRATCH)
+               (wasm/if (wasm/= k 5) (wasm/global-get ThreadUnsafe_THW_CAS_SCRATCH)
+                 (wasm/if (wasm/= k 6) (wasm/global-get ThreadUnsafe_THW_PIN_TAB) (wasm/global-get ThreadUnsafe_THW_MEMO_FNV))))))))
      (wasm/defn thw_memo_set {:export true :return :none} [k t]
        (wasm/if (wasm/= k 0) (wasm/global-set ThreadUnsafe_THW_MEMO_BDM t)
          (wasm/if (wasm/= k 1) (wasm/global-set ThreadUnsafe_THW_MEMO_DBL t)
            (wasm/if (wasm/= k 2) (wasm/global-set ThreadUnsafe_THW_MEMO_LNG t)
-             (wasm/if (wasm/= k 4) (wasm/global-set ThreadUnsafe_THW_KEY_SCRATCH t) (wasm/global-set ThreadUnsafe_THW_MEMO_FNV t))))))
+             (wasm/if (wasm/= k 4) (wasm/global-set ThreadUnsafe_THW_KEY_SCRATCH t)
+               (wasm/if (wasm/= k 5) (wasm/global-set ThreadUnsafe_THW_CAS_SCRATCH t)
+                 (wasm/if (wasm/= k 6) (wasm/global-set ThreadUnsafe_THW_PIN_TAB t) (wasm/global-set ThreadUnsafe_THW_MEMO_FNV t))))))))
 
      ;; THE PERSISTENT SCRATCH'S PER-THREAD STATE (c-speed U2.1 K6e; PLAN.md §2.A "Per-thread state",
      ;; vs/bench/runs-2026-11-05/cspeed/PLAN.md:85-183): the vs.ThreadUnsafePscr rows' words — the head run (its first
@@ -108,6 +113,17 @@
      (wasm/global ThreadUnsafe_THW_PSCR_PEAK {:mut :i32} 0)      ;; stats: the peak of TOP − the run's base, in bytes
      (wasm/global ThreadUnsafe_THW_PSCR_WINROWS {:mut :i32} 0)   ;; stats: rows landed through add-row-w! on this thread (Landing C, W3 C8) — appended last, as every word here
      (wasm/global ThreadUnsafe_THW_KEY_SCRATCH {:mut :i32} 0)    ;; k 4 of thw_memo: program_runtime.vs THE KEY SCRATCH (2 KB, never zeroed), 0 = not made yet (lane D2) — appended last
+     ;; THE ATOM SCRATCH and THE PIN STACK (stream 7, 2026-11-23) — appended last, so no global index moves. Rule 12's
+     ;; four clauses, each held where the block is used (program_runtime.vs THE CAS SCRATCH / THE PIN STACK, atom.vs
+     ;; atom_cas_x): (a) ThreadUnsafe_ globals of this instance, one instance a thread; (b) the blocks hold copies of 64-B
+     ;; slot images and epoch tokens — no reader, slot or count names a block, no value word is ever one of their
+     ;; addresses; (c) every word is written by its use before that use reads it, never zeroed; (d) made once by the
+     ;; thread with the tally quiet, kept for the instance's life, freed by nothing — the tally and the free lists never
+     ;; learn of them.
+     (wasm/global ThreadUnsafe_THW_CAS_SCRATCH {:mut :i32} 0)    ;; k 5 of thw_memo: program_runtime.vs THE CAS SCRATCH (256 B), 0 = not made yet
+     (wasm/global ThreadUnsafe_THW_PIN_TAB {:mut :i32} 0)        ;; k 6 of thw_memo: program_runtime.vs THE PIN STACK's tokens (16 KB), 0 = not made yet
+     (wasm/global ThreadUnsafe_THW_PIN_TOP {:mut :i32} 0)        ;; THE PIN STACK's depth on this thread, 0 = no protocol pin held
+     (wasm/global ThreadUnsafe_THW_ATOM_SCRATCH {:mut :i32} 0)   ;; atom.vs atom_cas_x's two prepared copies (128 B), 0 = not made yet
 
      (wasm/defn thw_pscr_head {:export true} []
        (wasm/global-get ThreadUnsafe_THW_PSCR_HEAD))
@@ -141,4 +157,23 @@
        (wasm/global-get ThreadUnsafe_THW_PSCR_WINROWS))
      (wasm/defn thw_pscr_winrows_set {:export true :return :none} [n]
        (wasm/global-set ThreadUnsafe_THW_PSCR_WINROWS n))
+
+     ;; THE PIN STACK's depth (program_runtime.vs rk_ep_pin / rk_ep_unpin) — appended last, as every function here
+     (wasm/defn thw_pin_top {:export true} []
+       (wasm/global-get ThreadUnsafe_THW_PIN_TOP))
+     (wasm/defn thw_pin_top_set {:export true :return :none} [n]
+       (wasm/global-set ThreadUnsafe_THW_PIN_TOP n))
+     ;; THE ATOM SCRATCH (atom.vs atom_cas_x): this thread's 128-B block of the CAS's two prepared slot copies, made on
+     ;; its first CAS with the tally quiet (no open log notes it, so no scope's toss frees it) and kept for the
+     ;; instance's life; -1 when the allocator refused (the caller answers a lost CAS, as its own allocation did)
+     (wasm/defn thw_atom_scratch {:export true} []
+       (wasm/let [b :- :i32 0]
+         (wasm/set! b (wasm/global-get ThreadUnsafe_THW_ATOM_SCRATCH))
+         (wasm/when (wasm/zero? b)
+           (wasm/drop (tally_quiet_begin))
+           (wasm/set! b (alloc_block 5))   ;; class 5, 128 B: the current slot's copy @0, the expected slot's @64
+           (wasm/drop (tally_quiet_end))
+           (wasm/when (wasm/< b 0) (wasm/return -1))
+           (wasm/global-set ThreadUnsafe_THW_ATOM_SCRATCH b))
+         b))
    ])

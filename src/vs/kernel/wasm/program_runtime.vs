@@ -717,6 +717,8 @@
      (wasm/import kernel/thw_read_mark_set [:i32] :- :none)
      (wasm/import kernel/thw_memo [:i32])
      (wasm/import kernel/thw_memo_set [:i32 :i32] :- :none)
+     (wasm/import kernel/thw_pin_top [])                    ;; THE PIN STACK's depth on this thread (stream 7)
+     (wasm/import kernel/thw_pin_top_set [:i32] :- :none)
      ;; the boot's $gap shape (param i32) — the bake's single-tag merge binds this module's tag 0 to it
      (wasm/tag f1gap [:i32])
      ;; ── helpers ───────────────────────────────────────────────────────────
@@ -20358,14 +20360,43 @@
      ;; audited (D6-13's readers list) — all 29 rt-atom-write! sites in core.vs and $kreset here use the
      ;; write in statement position and return the new value themselves, so none reads this answer; the
      ;; setters that DO answer the replaced value ($pm_tier_set, $pm_policy_set) now take it from here.
+     ;; THE CAS SCRATCH (stream 7, 2026-11-23; root CLAUDE.md rule 12's per-thread scratch, docs/memory-model.md): the three
+     ;; 64-B slot images a write stages — the expected slot @0 (kcas: old's image; kwrite: atom_deref's copy), the new
+     ;; value's slot @64, the displaced slot @128 (atom_cas_x's out) — in this thread's 256-B block instead of three class-4
+     ;; blocks allocated and freed per write. MEASURED before (pair 9556c54e, a compiled program, 20,000 calls): a won CAS
+     ;; (js/kr.runtime_cas_BANG) 320 B a call, five class-4 blocks (three here, two in atom_cas_x's prepared copies — now
+     ;; kernel thread_word.vs THE ATOM SCRATCH). The rule's four:
+     ;; (a) A `ThreadUnsafe…` GLOBAL OF THE INSTANCE: the block's only name is thread_word.vs ThreadUnsafe_THW_CAS_SCRATCH
+     ;;     (thw_memo k 5), one per wasm instance — one instance a thread (rule 11) — never stored in the slab, never shared.
+     ;; (b) IT HOLDS NO VALUE AND NO VALUE REACHES IT: atom_cas_x COPIES the new image into the atom's slot and the
+     ;;     displaced slot into @128; the expected image is only compared. A value's offset is written into the images as
+     ;;     the slot writer writes it, but no reader, slot, count or epoch names the block, and the answer is a value read
+     ;;     out of it (@128+16), never the block.
+     ;; (c) FULLY OVERWRITTEN BEFORE EACH READ, NEVER ZEROED: k_extcid_at / atom_deref write the whole 64 B of their slot,
+     ;;     atom_cas_x writes @128 whole before the caller reads +16 (and only on a win, when it wrote it); between the
+     ;;     writes and the reads only kernel code runs on this thread (the hold, the CAS, the epoch) — no serve, no program
+     ;;     code — so no reentrant write rewrites them.
+     ;; (d) NEVER ADOPTED: made once by its thread with the tally quiet (key_scratch's maker), freed by nothing, walked by
+     ;;     nothing.
+     (wasm/defn- cas_scratch []
+       (wasm/let [b 0]
+         (wasm/set! b (kernel/thw_memo 5))
+         (wasm/when (wasm/zero? b)
+           (wasm/drop (kernel/tally_quiet_begin))
+           (wasm/set! b (alloc_sized 256))
+           (wasm/drop (kernel/tally_quiet_end))
+           (wasm/when (wasm/< b 0) (oom_atom))
+           (kernel/thw_memo_set 5 b))
+         b))
+     ;; one 64-B slot naming $v written at $s (k_extcid's slot writer, into the caller's scratch slot)
+     (wasm/defn- k_extcid_at {:return :none} [s v]
+       (kernel/slot_store_root s v))
      (wasm/defn- kwrite [a v]
        (wasm/let [e 0 n 0 d 0 old 0]
-         (wasm/set! n (k_extcid v))
-         (wasm/when (wasm/< n 0) (oom_atom))
-         (wasm/set! e (kernel/alloc_block 4))   ;; 64 B: atom_deref's copy of the atom's slot
-         (wasm/set! d (kernel/alloc_block 4))   ;; D57 E4: the displaced slot's staging (atom_cas_x's out)
-         (wasm/when (wasm/< d 0) (oom_atom))
-         (wasm/when (wasm/< e 0) (oom_atom))
+         (wasm/set! e (cas_scratch))   ;; @0: atom_deref's copy of the atom's slot
+         (wasm/set! n (wasm/+ e 64))   ;; @64: the new value's slot
+         (wasm/set! d (wasm/+ e 128))  ;; @128: D57 E4, the displaced slot's staging (atom_cas_x's out)
+         (k_extcid_at n v)
          ;; the hold ledger (C10): v is held BEFORE the CAS that publishes it, so a retire on another thread cannot
          ;; slip between the publish and the hold; the first write of an atom the ledger has not seen registers
          ;; the holder with the value it holds now
@@ -20377,16 +20408,13 @@
              ;; a won CAS advances the epoch exactly once (VSv1 incrementEpoch,
              ;; epoch.js:144-146 -- RE-M4); the retire stamps with the new epoch
              (wasm/when (kernel/atom_cas_x a e n d)
+               (wasm/set! old (wasm/i32-load d :offset 16))   ;; D57 E4: the value the winning CAS DISPLACED (was: e's pre-CAS copy), read before anything else runs
                (eek_issue (kernel/retire_epoch_inc))
-               (wasm/set! old (wasm/i32-load d :offset 16))   ;; D57 E4: the value the winning CAS DISPLACED (was: e's pre-CAS copy)
                ;; the value the write replaced is released, on the write's own epoch
                (wasm/drop (kernel/tally_drop old))
                (wasm/br d))
              (wasm/br l)))
-         (wasm/drop (kernel/free_block_off e))
-         (wasm/drop (kernel/free_block_off d))
-         (wasm/drop (kernel/free_block_off n))
-         (store_bump)
+         (store_bump)   ;; the scratch is the thread's: nothing to free
          old))
      ;; one 64-B slot naming $v in a fresh class-4 block (runtime.vs's mint shape)
      (wasm/defn- k_extcid [v]
@@ -20405,18 +20433,14 @@
      ;; hands out (core.vs), after the retire of the version this write replaced.
      (wasm/defn kcas [a old new]
        (wasm/let [e 0 n 0 d 0 dw 0 r 0]
-         (wasm/set! e (k_extcid old))
-         (wasm/when (wasm/< e 0) (wasm/return (cbox_i32 0)))
-         (wasm/set! n (k_extcid new))
-         (wasm/when (wasm/< n 0) (wasm/return (cbox_i32 0)))
+         (wasm/set! e (cas_scratch))   ;; THE CAS SCRATCH: old's image @0, new's @64, the displaced slot @128
+         (wasm/set! n (wasm/+ e 64))
+         (wasm/set! d (wasm/+ e 128))
+         (k_extcid_at e old)
+         (k_extcid_at n new)
          (wasm/drop (kernel/tally_hold new))   ;; THE TALLY: the slot's hold, BEFORE the CAS publishes `new`
-         (wasm/set! d (kernel/alloc_block 4))   ;; D57 E3: the displaced slot's staging
-         (wasm/when (wasm/< d 0) (wasm/return (cbox_i32 0)))
          (wasm/set! r (kernel/atom_cas_x a e n d))
          (wasm/when r (wasm/set! dw (wasm/i32-load d :offset 16)))   ;; the DISPLACED block (E1's report)
-         (wasm/drop (kernel/free_block_off e))
-         (wasm/drop (kernel/free_block_off n))
-         (wasm/drop (kernel/free_block_off d))
          ;; won: the replaced version loses the slot's hold (a reader that was handed it is kept by its scope); lost: the
          ;; candidate did not land — a swap loop retries, compare-and-set!'s caller still holds it: released into the scope
          (wasm/if r
@@ -20439,18 +20463,14 @@
      ;; no corpus-level identical? pre-check (that would reopen a check->CAS window for a content-equal stranger).
      (wasm/defn kcas_id [a old new]
        (wasm/let [e 0 n 0 d 0 dw 0 r 0]
-         (wasm/set! e (k_extcid old))
-         (wasm/when (wasm/< e 0) (wasm/return (cbox_i32 0)))
-         (wasm/set! n (k_extcid new))
-         (wasm/when (wasm/< n 0) (wasm/return (cbox_i32 0)))
-         (wasm/set! d (kernel/alloc_block 4))
-         (wasm/when (wasm/< d 0) (wasm/return (cbox_i32 0)))
+         (wasm/set! e (cas_scratch))   ;; THE CAS SCRATCH, as kcas
+         (wasm/set! n (wasm/+ e 64))
+         (wasm/set! d (wasm/+ e 128))
+         (k_extcid_at e old)
+         (k_extcid_at n new)
          (wasm/drop (kernel/tally_hold new))   ;; THE TALLY: the slot's hold, BEFORE the CAS publishes `new`
          (wasm/set! r (kernel/atom_cas_id a e n d))
          (wasm/when r (wasm/set! dw (wasm/i32-load d :offset 16)))
-         (wasm/drop (kernel/free_block_off e))
-         (wasm/drop (kernel/free_block_off n))
-         (wasm/drop (kernel/free_block_off d))
          (wasm/if r
            (wasm/drop (kernel/tally_drop dw))
            (wasm/drop (kernel/tally_release new 0)))
@@ -20464,13 +20484,11 @@
        ;; L04 C6: no pin of its own -- the pin that protects nothing (the unpin
        ;; used to precede the hand-out). kderef pins its read+mark; the write
        ;; protocol pins its whole window from core.vs.
-       (wasm/let [s 0 v 0]
-         (wasm/set! s (kernel/alloc_block 4))   ;; 64 B: one slot
-         (wasm/when (wasm/< s 0) (oom_atom))
-         (wasm/when (wasm/zero? (kernel/atom_deref a s)) (deref_wedged s))   ;; L04 deref-answer: refuse the unwritten block
-         (wasm/set! v (wasm/i32-load s :offset 16))
-         (wasm/drop (kernel/free_block_off s))
-         v))
+       ;; stream 7 (2026-11-23): the slot's INNER_OFFSET read as ONE word under the atom's seqlock (kernel tally_atom_now,
+       ;; R20's read: atom_deref's protocol over that word alone, the same wedge backstop) — no 64-B staging block
+       ;; allocated and freed per read. MEASURED before (pair 9556c54e, a compiled program, 20,000 calls):
+       ;; (vs.core/rt-atom-peek a) 64 B a call, one class-4 block; every swap!, reset!, lazy-force and realized? peeks
+       (kernel/tally_atom_now a))
      ;; the ATOMS rows' operand (core.vs swap! reset! compare-and-set! set-validator! add-watch …, and the volatile rows,
      ;; which read through the same peek): an ATOM or a VOLATILE block, else the JVM's refusal ($pthrow_cast: nil a
      ;; NullPointerException, anything else a ClassCastException), taken by the three reads every such row starts with
@@ -29569,15 +29587,55 @@
      ;; ring slot AND frees the cell, so a pin is an alloc and a free and leaves nothing. A pin is the protocol's alone: the cell is read
      ;; by `(>= e 0)` and handed back to rt-epoch-unpin (exactly once, as the pair's callers are written), never kept. A failed ring (-1)
      ;; is a cell holding -1: the callers' (>= e 0) test skips the release, as for the public pair.
+     ;; THE PIN STACK (stream 7, 2026-11-23): the cell above was an alloc and a free on every protocol pin — MEASURED (pair
+     ;; 9556c54e, a compiled program, 20,000 pins): rt-epoch-pin + rt-epoch-unpin 32 B a pin, one class-3 block; every
+     ;; swap!, reset!, deref, lazy-force and realized? takes one. Now the token waits in THIS THREAD's table and the pin
+     ;; answers its DEPTH d (1..4,095): (cbox_i32 d) is the constant table's box (no block made), read by `(>= e 0)` as
+     ;; before and handed back to rt-epoch-unpin, which reads the token at d and drops the stack below d. The protocol's
+     ;; pins nest as calls do — every site pins and unpins in one frame (core.vs: the swap loops, lazy-force / lazy-cas! /
+     ;; lazy-realized?, the deref and array reads), a pin taken inside another's window (a swap fn, a validator, a watch)
+     ;; is that inner call's and is released before the outer continues — so the depth names one open pin at a time; a
+     ;; pin an exception left open is never handed back (as its cell was never freed) and its depth is reused once the
+     ;; pin below it is released. A handle is told from a cell by identity: it IS the constant table's box for its
+     ;; payload; a cell (made past 4,095 open pins, the old shape) never is. A failed ring (-1) answers the permanent -1
+     ;; box: the callers' (>= e 0) skips the release, as for the cell holding -1. Rule 12's four for the table (16 KB,
+     ;; thw_memo k 6): (a) ThreadUnsafe_THW_PIN_TAB, one instance a thread; (b) it holds epoch tokens, no value; (c) the
+     ;; pin writes the word at d before any unpin reads it, never zeroed; (d) made once with the tally quiet, never freed.
+     (wasm/defn- pin_tab []
+       (wasm/let [b 0]
+         (wasm/set! b (kernel/thw_memo 6))
+         (wasm/when (wasm/zero? b)
+           (wasm/drop (kernel/tally_quiet_begin))
+           (wasm/set! b (alloc_sized 16384))   ;; 4,096 tokens of 4 B
+           (wasm/drop (kernel/tally_quiet_end))
+           (wasm/when (wasm/< b 0) (wasm/return 0))
+           (kernel/thw_memo_set 6 b))
+         b))
      (wasm/defn rk_ep_pin {:export "prog:vs.core/rt-epoch-pin"} []
-       (wasm/drop (kernel/tally_pin_enter))   ;; THE TALLY: the writer's pin, counted per thread (tally_handout reads it)
-       (runtime/runtime_box_i32 (kernel/retire_begin_read)))
+       (wasm/let [t 0 d 0 b 0]
+         (wasm/drop (kernel/tally_pin_enter))   ;; THE TALLY: the writer's pin, counted per thread (tally_handout reads it)
+         (wasm/set! t (kernel/retire_begin_read))
+         (wasm/when (wasm/< t 0) (wasm/return (cbox_i32 -1)))   ;; THE FAILED RING
+         (wasm/set! d (wasm/+ (kernel/thw_pin_top) 1))
+         (wasm/when (wasm/<u d 4096)
+           (wasm/set! b (pin_tab))
+           (wasm/when (wasm/>u b 0)
+             (wasm/i32-store (wasm/+ b (wasm/shl d 2)) t)
+             (kernel/thw_pin_top_set d)
+             (wasm/return (cbox_i32 d))))
+         (runtime/runtime_box_i32 t)))   ;; past the table: a cell of its own, freed by its unpin
      (wasm/defn rk_ep_unpin {:export "prog:vs.core/rt-epoch-unpin"} [e]
        (wasm/drop (kernel/tally_pin_leave))
-       (wasm/let [t 0]
-         (wasm/set! t (wasm/i32-load (wasm/+ e 16)))
-         (wasm/when (wasm/>= t 0) (wasm/drop (kernel/retire_end_read t)))
-         (wasm/drop (kernel/free_block_off e))
+       (wasm/let [t 0 d 0]
+         (wasm/set! d (wasm/i32-load (wasm/+ e 16)))
+         (wasm/if (wasm/bit-and (wasm/bit-and (wasm/> d 0) (wasm/<u d 4096)) (wasm/= e (cbox_i32 d)))
+           (wasm/do
+             (wasm/set! t (wasm/i32-load (wasm/+ (kernel/thw_memo 6) (wasm/shl d 2))))
+             (kernel/thw_pin_top_set (wasm/- d 1))
+             (wasm/drop (kernel/retire_end_read t)))
+           (wasm/do
+             (wasm/when (wasm/>= d 0) (wasm/drop (kernel/retire_end_read d)))
+             (wasm/drop (kernel/free_block_off e))))
          (cbox_i32 1)))
      (wasm/defn rk_ep_readers {:export "prog:vs.core/rt-epoch-readers"} [e]
        (cbox_i32 (kernel/retire_readers (uzp e))))
