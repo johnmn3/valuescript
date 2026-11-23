@@ -7442,19 +7442,23 @@
 ;; records landing; the tolerant read belongs here, at the walk's use site.
 (defn- -agg-sym-meta [s] (vs.core/rt-reader-meta-form s))
 
-;; B2: g's def form is EXACTLY (defn g [p] body) / (defn- g [p] body) / (def g (fn [p] body)) /
-;; (def g (fn g [p] body)) -- form count exact (a docstring or attr map refuses), no metadata on the name
-;; symbol (-agg-sym-meta). Metadata on the def form / params vector is the analyzer's :spine-meta
-;; flag (agg-spine-meta?), checked in -agg-splice-barrier?.
+;; B2: g's def form is EXACTLY (defn g [p] body) / (defn g "doc" [p] body) / (defn- …) / (def g (fn [p] body)) /
+;; (def g (fn g [p] body)) -- form count exact (an attr map refuses), no metadata on the name symbol
+;; (-agg-sym-meta). Metadata on the def form / params vector is the analyzer's :spine-meta flag
+;; (agg-spine-meta?), checked in -agg-splice-barrier?. A DOCSTRING IS ADMITTED (stream 2, 2026-11-23): it is the var's
+;; :doc and nothing of the fn, and every reader of the spliced form skips it (-agg-defn-parts, -wc-closure). MEASURED
+;; on probe pair 4 (vanilla_main.vs under VS_ROW=0 VS_F6_LINES=1 VS_BYTEROW=1): parse-tenths' docstring refused it as
+;; a closure name of parse-line's body (-agg-splice-heads-ok?), so the stage never spliced and no __bloop was emitted;
+;; the same program with the docstring deleted compiled parse-line__bloop1.
 (defn- -agg-splice-spine-ok? [form]
   (let [hn (-agg-head form)
         n (vs.form-runtime/formCount form)]
     (cond
       (or (-val-eq hn "defn") (-val-eq hn "defn-"))
-        (and (= n 4)
-             (reader-symbol? (-fnth form 1))
+        (and (reader-symbol? (-fnth form 1))
              (not (-truthy? (-agg-sym-meta (-fnth form 1))))
-             (vs.form-runtime/isVector (-fnth form 2)))
+             (or (and (= n 4) (vs.form-runtime/isVector (-fnth form 2)))
+                 (and (= n 5) (-docstring-form? (-fnth form 2)) (vs.form-runtime/isVector (-fnth form 3)))))
       (-val-eq hn "def")
         (and (= n 3)
              (reader-symbol? (-fnth form 1))
