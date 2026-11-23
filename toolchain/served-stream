@@ -314,7 +314,151 @@ def cmd_calls_macro(sdir, files):
     return 0 if hit else 1
 
 
+FEATURES = {'vs': {'vs', 'default'}, 'clj': {'clj', 'vs', 'default'}, 'cljs': {'cljs', 'vs', 'default'}}
+DELIM = ' \t\r\n,()[]{}";'
+
+
+def read_forms(text, dialect='clj'):
+    """THE LIBRARY STREAM's reader (lib-mint): the top-level forms of a composed library text as the compile reads them —
+    nested lists ('(' / '[' / '{' + items), strings ('"', text), tokens (str) — with comments, `#_` discards and
+    character literals dropped, metadata (`^x`) dropped, a `#?`/`#?@` conditional resolved by the first arm whose
+    feature the current dialect selects (vs.reader rc-feature?), and `#vs/dialect "d"` switching the dialect for the
+    forms after it (the launcher writes one in front of each library). Enough to see defn heads; not a Clojure reader."""
+    n = len(text); i = 0; feats = FEATURES.get(dialect, FEATURES['clj'])
+
+    def ws(i):
+        while i < n:
+            c = text[i]
+            if c in ' \t\r\n,': i += 1
+            elif c == ';':
+                while i < n and text[i] != '\n': i += 1
+            else: break
+        return i
+
+    def form(i):
+        """-> (value, next i); value None for a form that reads as nothing (a discard, an unselected conditional)"""
+        nonlocal feats
+        i = ws(i)
+        if i >= n: return None, n
+        c = text[i]
+        if c in '([{':
+            close = {'(': ')', '[': ']', '{': '}'}[c]; items = [c]; i += 1
+            while True:
+                i = ws(i)
+                if i >= n: return items, n
+                if text[i] == close: return items, i + 1
+                if text[i] in ')]}': return items, i + 1
+                v, i = form(i)
+                if v is not None: items.extend(v[1] if isinstance(v, tuple) and v[0] == '@splice' else [v])
+        if c in ')]}': return None, i + 1
+        if c == '"':
+            j = i + 1
+            while j < n and text[j] != '"': j += 2 if text[j] == '\\' else 1
+            return ('"', text[i + 1:j]), j + 1
+        if c == '\\':
+            j = i + 2
+            while j < n and text[j] not in DELIM: j += 1
+            return None, j
+        if c == '^':
+            _, i = form(i + 1)          # the metadata
+            return form(i)
+        if c in "'`~@":
+            if c == '~' and i + 1 < n and text[i + 1] == '@': i += 1
+            return form(i + 1)
+        if c == '#':
+            d = text[i + 1] if i + 1 < n else ''
+            if d == '_':
+                _, i = form(i + 2); return None, i
+            if d == '"':
+                j = i + 2
+                while j < n and text[j] != '"': j += 2 if text[j] == '\\' else 1
+                return ('"', text[i + 2:j]), j + 1
+            if d == '?':
+                j = i + 2; splice = j < n and text[j] == '@'
+                if splice: j += 1
+                body, j = form(j)
+                pick = None
+                if isinstance(body, list):
+                    k = 1
+                    while k + 1 < len(body):
+                        f = body[k]
+                        if isinstance(f, str) and f.lstrip(':') in feats: pick = body[k + 1]; break
+                        k += 2
+                if pick is None: return None, j
+                if splice and isinstance(pick, list): return ('@splice', pick[1:]), j
+                return pick, j
+            if d in '({': return form(i + 1)
+            if d == "'": return form(i + 2)
+            if d == '#':                    # ##Inf ##NaN: a symbolic value, one token
+                j = i + 2
+                while j < n and text[j] not in DELIM: j += 1
+                return text[i:j], j
+            j = i + 1
+            while j < n and text[j] not in DELIM: j += 1
+            tag = text[i + 1:j]
+            v, j = form(j)
+            if tag == 'vs/dialect' and isinstance(v, tuple):
+                feats = FEATURES.get(v[1], FEATURES['clj'])
+                return None, j
+            return v, j
+        j = i
+        while j < n and text[j] not in DELIM: j += 1
+        return text[i:j], max(j, i + 1)
+
+    out = []
+    while True:
+        i = ws(i)
+        if i >= n: break
+        v, i = form(i)
+        if isinstance(v, tuple) and v[0] == '@splice': out.extend(v[1])
+        elif v is not None: out.append(v)
+    return out
+
+
+def cmd_lib_mint(sdir, pre, libbytes):
+    """THE LIBRARY STREAM (scripts/vs-wasm-leg lib_stream_*): a composed prelude's library part, compiled once by the
+    windowed compile into the runs r0 … r<k-1> of <sdir> and their record streams concatenated as <sdir>/p.rec, made
+    servable: `forms` (the stream's root count: a program's forms are numbered after it), `namespaces` (what the text
+    defines), `macros` (none: a library that defines one is never served — the macro route), and THE SHAPES — a stub
+    `(defn <name> [p1 … & r] nil)` under its `(ns …)` for every single-arity rest defn of the text, read as the compile
+    reads it (read_forms), composed first in a served program's prelude so its calls pack their rest as a compiled
+    caller's do; the join drops their records (`shapes.forms`)."""
+    R = records()
+    recs, _ = R.parse_prec(open(os.path.join(sdir, 'p.rec'), 'rb').read())
+    open(os.path.join(sdir, 'forms'), 'w').write(f'{max((r["form"] for r in recs), default=-1) + 1}\n')
+    text = open(pre, 'rb').read()[:int(libbytes)].decode('utf-8', 'replace')
+    ns = 'user'; nss = []; by_ns = {}
+    for f in read_forms(text):
+        if not (isinstance(f, list) and f[0] == '(' and len(f) > 2 and isinstance(f[1], str)): continue
+        if f[1] == 'ns' and isinstance(f[2], str):
+            ns = f[2]
+            if ns not in nss: nss.append(ns)
+            continue
+        if f[1] not in ('defn', 'defn-') or not isinstance(f[2], str): continue
+        k = 3
+        while k < len(f) and (isinstance(f[k], tuple) or (isinstance(f[k], list) and f[k][0] == '{')): k += 1
+        if k >= len(f) or not (isinstance(f[k], list) and f[k][0] == '['): continue   # a multi-arity defn: the link's
+        ps = [p for p in f[k][1:] if isinstance(p, str) or isinstance(p, list)]
+        if '&' not in ps: continue
+        by_ns.setdefault(ns, []).append((f[2], ps.index('&')))
+    open(os.path.join(sdir, 'namespaces'), 'w', encoding='utf-8').write(''.join(n + '\n' for n in nss))
+    open(os.path.join(sdir, 'macros'), 'w').write('')
+    nforms = 0
+    with open(os.path.join(sdir, 'shapes.vs'), 'w', encoding='utf-8') as fo:
+        for n, defs in by_ns.items():
+            fo.write(f'(ns {n})\n'); nforms += 1
+            for nm, c in defs:
+                fo.write(f'(defn {nm} [' + ' '.join(f'p{i}' for i in range(1, c + 1)) + (' ' if c else '') + '& r] nil)\n')
+                nforms += 1
+    open(os.path.join(sdir, 'shapes.forms'), 'w').write(f'{nforms}\n')
+    print(f'LIB-STREAM: {sdir} · records {len(recs)} · forms {open(os.path.join(sdir, "forms")).read().strip()} · '
+          f'namespaces {len(nss)} · rest shapes {sum(len(v) for v in by_ns.values())}')
+    return 0
+
+
 def main(argv):
+    if len(argv) >= 5 and argv[1] == 'lib-mint':
+        return cmd_lib_mint(argv[2], argv[3], argv[4])
     if len(argv) >= 5 and argv[1] == 'manifest':
         return cmd_manifest(argv[2], argv[3], argv[4])
     if len(argv) >= 5 and argv[1] == 'records':
