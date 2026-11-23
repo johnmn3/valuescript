@@ -1,0 +1,7 @@
+user f9 45
+user f11 66
+open true
+add-row! 9 0
+add-row-w! 11 0
+RUN-TRIP form 9 vs.ThreadUnsafePscr/promote
+rc=1

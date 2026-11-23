@@ -120,10 +120,11 @@
      ;; addresses; (c) every word is written by its use before that use reads it, never zeroed; (d) made once by the
      ;; thread with the tally quiet, kept for the instance's life, freed by nothing — the tally and the free lists never
      ;; learn of them.
-     (wasm/global ThreadUnsafe_THW_CAS_SCRATCH {:mut :i32} 0)    ;; k 5 of thw_memo: program_runtime.vs THE CAS SCRATCH (256 B), 0 = not made yet
+     (wasm/global ThreadUnsafe_THW_CAS_SCRATCH {:mut :i32} 0)    ;; k 5 of thw_memo: program_runtime.vs THE CAS SCRATCH (512 B), 0 = not made yet
      (wasm/global ThreadUnsafe_THW_PIN_TAB {:mut :i32} 0)        ;; k 6 of thw_memo: program_runtime.vs THE PIN STACK's tokens (16 KB), 0 = not made yet
      (wasm/global ThreadUnsafe_THW_PIN_TOP {:mut :i32} 0)        ;; THE PIN STACK's depth on this thread, 0 = no protocol pin held
      (wasm/global ThreadUnsafe_THW_ATOM_SCRATCH {:mut :i32} 0)   ;; atom.vs atom_cas_x's two prepared copies (128 B), 0 = not made yet
+     (wasm/global ThreadUnsafe_THW_HM_SCRATCH {:mut :i32} 0)     ;; hamt.vs hm_get_or_off's cookie and key hash (64 B), 0 = not made yet
 
      (wasm/defn thw_pscr_head {:export true} []
        (wasm/global-get ThreadUnsafe_THW_PSCR_HEAD))
@@ -175,5 +176,17 @@
            (wasm/drop (tally_quiet_end))
            (wasm/when (wasm/< b 0) (wasm/return -1))
            (wasm/global-set ThreadUnsafe_THW_ATOM_SCRATCH b))
+         b))
+     ;; THE HAMT GET SCRATCH (hamt.vs hm_get_or_off): this thread's 64-B block of a lookup's 8-B cookie and 16-B key hash,
+     ;; made as THE ATOM SCRATCH is; -1 when the allocator refused (the caller answers that, as its own allocation did)
+     (wasm/defn thw_hm_scratch {:export true} []
+       (wasm/let [b :- :i32 0]
+         (wasm/set! b (wasm/global-get ThreadUnsafe_THW_HM_SCRATCH))
+         (wasm/when (wasm/zero? b)
+           (wasm/drop (tally_quiet_begin))
+           (wasm/set! b (alloc_block 4))
+           (wasm/drop (tally_quiet_end))
+           (wasm/when (wasm/< b 0) (wasm/return -1))
+           (wasm/global-set ThreadUnsafe_THW_HM_SCRATCH b))
          b))
    ])

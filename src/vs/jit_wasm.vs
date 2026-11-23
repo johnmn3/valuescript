@@ -10725,7 +10725,11 @@
                        (fn [i] (w5-holds? (call-arg node i)
                                           (not (w5-any-n? (fn [j] (call-arg node (+ i 1 j))) (fn [a] (not (w5-rel-free? a))) (- n (+ i 1)))) lh))
                        n)
-            :else (w5-any-n? (fn [i] (call-arg node i)) (fn [a] (w5-holds? a false lh)) n)))
+            ;; the callee too (stream 3, 2026-11-23): ((aget fs i) x) invokes the value an inline aget read, uncounted, and
+            ;; the call may store into fs — it holds that value across the release like an argument. A named callee (a var
+            ;; ref, a local, a fn literal) answers false at once
+            :else (or (w5-holds? (ir-get node "fn") false lh)
+                      (w5-any-n? (fn [i] (call-arg node i)) (fn [a] (w5-holds? a false lh)) n))))
         (= tn 0x4e4c4554) (or (w5-any-n? (fn [i] (bind-init node i)) (fn [a] (w5-holds? a false lh)) (nbinds node)) (w5-holds? (ir-body node) c lh))
         ;; a loop local is COUNTED in a frame that holds its loop locals (lh: leg r.hs, a tally hold — program_runtime.vs
         ;; THE BINDING HOLD COUNTS — or the carry scope's keep; a scalar-typed slot holds a raw number): its init and a

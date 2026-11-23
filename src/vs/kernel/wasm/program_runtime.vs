@@ -20360,7 +20360,8 @@
      ;; audited (D6-13's readers list) — all 29 rt-atom-write! sites in core.vs and $kreset here use the
      ;; write in statement position and return the new value themselves, so none reads this answer; the
      ;; setters that DO answer the replaced value ($pm_tier_set, $pm_policy_set) now take it from here.
-     ;; THE CAS SCRATCH (stream 7, 2026-11-23; root CLAUDE.md rule 12's per-thread scratch, docs/memory-model.md): the three
+     ;; THE CAS SCRATCH (stream 7, 2026-11-23; root CLAUDE.md rule 12's per-thread scratch, docs/memory-model.md; 512 B — its
+     ;; upper half is vr_find_user's probe leaf, which never runs inside a write): the three
      ;; 64-B slot images a write stages — the expected slot @0 (kcas: old's image; kwrite: atom_deref's copy), the new
      ;; value's slot @64, the displaced slot @128 (atom_cas_x's out) — in this thread's 256-B block instead of three class-4
      ;; blocks allocated and freed per write. MEASURED before (pair 9556c54e, a compiled program, 20,000 calls): a won CAS
@@ -20383,7 +20384,7 @@
          (wasm/set! b (kernel/thw_memo 5))
          (wasm/when (wasm/zero? b)
            (wasm/drop (kernel/tally_quiet_begin))
-           (wasm/set! b (alloc_sized 256))
+           (wasm/set! b (alloc_sized 512))   ;; @0..191 a write's three images, @256..511 vr_find_user's probe leaf
            (wasm/drop (kernel/tally_quiet_end))
            (wasm/when (wasm/< b 0) (oom_atom))
            (kernel/thw_memo_set 5 b))
@@ -88934,9 +88935,22 @@
      ;; vr-set stored and the symbol table's rows build from their own bytes, so nothing holds the probe. MEASURED (D1
      ;; follow-up): the $mklit "user/" leaf and the $scat result it replaced stayed allocated on every unqualified miss —
      ;; 64-96 B of each read of a core fn as a value
+     ;; stream 7 (2026-11-23): a probe of at most 256 B is built in THE CAS SCRATCH's upper half (@256, rule 12: written
+     ;; whole — header and bytes — before vr-find-str reads it; vr-find-str only compares and hashes it, keeps nothing of
+     ;; it, and runs no CAS or second probe on this thread meanwhile); a longer name keeps the per-call block
      (wasm/defn- vr_find_user [name]
        (wasm/let [n 0 p 0 v 0]
          (wasm/set! n (kernel/string_length name))
+         (wasm/when (wasm/<=u (wasm/+ n 29) 256)
+           (wasm/set! p (wasm/+ (cas_scratch) 256))
+           (wasm/i64-store p (wasm/i64-const "-7523094288207667918"))   ;; STRING_LEAF_CID_LO
+           (wasm/i64-store p (wasm/i64-const "-6148914691236517206") :offset 8)   ;; STRING_LEAF_CID_HI
+           (wasm/i32-store p (wasm/+ n 5) :offset 16)
+           (wasm/i32-store p 0 :offset 20)
+           (wasm/i32-store p 1919251317 :offset 24)   ;; "user"
+           (wasm/i32-store8 p 47 :offset 28)   ;; "/"
+           (wasm/drop (put_str (wasm/+ p 29) 0 name n))
+           (wasm/return (vars/vr-find-str p)))
          (wasm/set! p (alloc_sized (wasm/+ n 29)))
          (wasm/i64-store p (wasm/i64-const "-7523094288207667918"))   ;; STRING_LEAF_CID_LO
          (wasm/i64-store p (wasm/i64-const "-6148914691236517206") :offset 8)   ;; STRING_LEAF_CID_HI
