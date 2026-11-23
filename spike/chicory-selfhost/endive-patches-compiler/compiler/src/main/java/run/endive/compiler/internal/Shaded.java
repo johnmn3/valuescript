@@ -1,13 +1,11 @@
 package run.endive.compiler.internal;
 
-import static run.endive.runtime.MemCopyWorkaround.shouldUseMemWorkaround;
 import static run.endive.wasm.types.Value.REF_NULL_VALUE;
 
 import java.util.Arrays;
 import run.endive.runtime.CallResult;
 import run.endive.runtime.ConstantEvaluators;
 import run.endive.runtime.Instance;
-import run.endive.runtime.MemCopyWorkaround;
 import run.endive.runtime.Memory;
 import run.endive.runtime.OpcodeImpl;
 import run.endive.runtime.TableInstance;
@@ -243,44 +241,21 @@ public final class Shaded {
         OpcodeImpl.TABLE_INIT(instance, tableidx, elementidx, size, elemidx, offset);
     }
 
+    // spike patch (docs/chicory-selfhost/STATUS.md, native runner): Endive's memCopyWorkaround guards a JIT bug of
+    // HotSpot <= 17 (MemCopyWorkaround.shouldUseMemWorkaround) and gave this class a static initializer, so every
+    // comparison here carried a class-initialization check in a TeaVM image. This toolchain runs generated code only
+    // in TeaVM images and on HotSpot 21, so the original implementations are used, as Endive's comment intends
+    // "once that bug is no longer an issue". Do not run code generated with this Shaded on HotSpot <= 17.
     public static int i32_ge_u(int a, int b) {
-        if (memCopyWorkaround) {
-            // Use this workaround to avoid a bug in some JVMs (Temurin 17)
-            return MemCopyWorkaround.i32_ge_u(a, b);
-        } else {
-            // Go back to the original implementation, once that bug is no longer an issue:
-            return OpcodeImpl.I32_GE_U(a, b);
-        }
+        return OpcodeImpl.I32_GE_U(a, b);
     }
 
     public static int i32_lt_u(int a, int b) {
-        if (memCopyWorkaround) {
-            return MemCopyWorkaround.i32_lt_u(a, b);
-        } else {
-            return OpcodeImpl.I32_LT_U(a, b);
-        }
-    }
-
-    private static final boolean memCopyWorkaround;
-
-    static {
-        var prop = System.getProperty("endive.memCopyWorkaround");
-
-        if (prop != null) {
-            memCopyWorkaround = Boolean.parseBoolean(prop);
-        } else {
-            memCopyWorkaround = shouldUseMemWorkaround();
-        }
+        return OpcodeImpl.I32_LT_U(a, b);
     }
 
     public static void memoryCopy(int destination, int offset, int size, Memory memory) {
-        if (memCopyWorkaround) {
-            // Use this workaround to avoid a bug in some JVMs (Temurin 17)
-            MemCopyWorkaround.memoryCopy(destination, offset, size, memory);
-        } else {
-            // Go back to the original implementation, once that bug is no longer an issue:
-            memory.copy(destination, offset, size);
-        }
+        memory.copy(destination, offset, size); // spike patch: see i32_ge_u
     }
 
     public static void memoryCopy(

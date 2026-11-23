@@ -8,7 +8,7 @@
  * TeaVM sister's C backend (-> C, with Endive and the runner), then this host's C compiler. The launcher finds
  * the module's artifacts by key = sha256("toolchain:<id>\nmodule:<sha256 of the module>\n"), the toolchain id
  * compiled in by aot/build, and takes the cheapest tier present:
- *   1. <cache>/<key>/<host>/runner  the native program: exec it (POSIX execv; Windows _spawnv).
+ *   1. <cache>/<key>/<host>.<recipe>/runner  the native program: exec it (POSIX execv; Windows _spawnv).
  *   2. <cache>/<key>/c/all.c        the universal C: compile it with this host's C compiler (no JVM), publish 1.
  *   3. neither                      run the build system (VS_AOT_BUILD, default compiled in) to make 2.
  * cache: $VS_AOT_CACHE, else $XDG_CACHE_HOME/vs/aot, else $HOME/.cache/vs/aot (Windows: %LOCALAPPDATA%\vs\aot).
@@ -157,19 +157,29 @@ static int run(const char *cmd) { /* a shell command line; its exit status */
   return rc;
 }
 
-/* tier 2: the universal C -> this host's native program, published by rename */
-static void compile_native(const char *cdir, const char *hostdir, const char *runner) {
-  char cmd[16384], tmp[4096];
+/* tier 2's compile recipe, without its paths. The native program's directory is named by the host and a hash of
+ * this, so a different CC or recipe is a different artifact, never a stale one (the compiler's version is not in
+ * it: an upgraded cc under the same name reuses the old artifact). */
+static void recipe(char *out, size_t n) {
   const char *cc = getenv("CC");
+#if defined(_WIN32)
+  snprintf(out, n, "%s /nologo /O2 all.c bcrypt.lib", cc && *cc ? cc : "cl");
+#elif defined(__APPLE__)
+  snprintf(out, n, "%s -O2 all.c -lm -pthread", cc && *cc ? cc : "cc");
+#else
+  snprintf(out, n, "%s -O2 all.c -lm -lrt -pthread", cc && *cc ? cc : "cc");
+#endif
+}
+
+/* tier 2: the universal C -> this host's native program, published by rename */
+static void compile_native(const char *cdir, const char *hostdir, const char *runner, const char *rcp) {
+  char cmd[16384], tmp[4096];
   mkdirs(hostdir);
   snprintf(tmp, sizeof tmp, "%s" SEP "runner.tmp%ld" EXE, hostdir, (long) getpid());
 #if defined(_WIN32)
-  snprintf(cmd, sizeof cmd, "cd /d \"%s\" && %s /nologo /O2 all.c /Fe\"%s\" bcrypt.lib",
-           cdir, cc && *cc ? cc : "cl", tmp);
-#elif defined(__APPLE__)
-  snprintf(cmd, sizeof cmd, "cd '%s' && %s -O2 -o '%s' all.c -lm -pthread", cdir, cc && *cc ? cc : "cc", tmp);
+  snprintf(cmd, sizeof cmd, "cd /d \"%s\" && %s /Fe\"%s\"", cdir, rcp, tmp);
 #else
-  snprintf(cmd, sizeof cmd, "cd '%s' && %s -O2 -o '%s' all.c -lm -lrt -pthread", cdir, cc && *cc ? cc : "cc", tmp);
+  snprintf(cmd, sizeof cmd, "cd '%s' && %s -o '%s'", cdir, rcp, tmp);
 #endif
   fprintf(stderr, "vs-aot: compiling the module's C for " HOST " (once per module and host)\n");
   if (run(cmd) != 0) { remove(tmp); die(73, "compile", cmd); }
@@ -180,7 +190,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ru
 
 int main(int argc, char **argv) {
   char cache[4096], keydir[4096], cdir[4096], allc[4096], hostdir[4096], runner[4096], mhex[65], key[65];
-  char line[512], cmd[16384];
+  char line[512], cmd[16384], rcp[1024], rhex[65];
   unsigned char buf[65536];
   size_t n;
   FILE *f;
@@ -215,7 +225,11 @@ int main(int argc, char **argv) {
   snprintf(keydir, sizeof keydir, "%s" SEP "%s", cache, key);
   snprintf(cdir, sizeof cdir, "%s" SEP "c", keydir);
   snprintf(allc, sizeof allc, "%s" SEP "all.c", cdir);
-  snprintf(hostdir, sizeof hostdir, "%s" SEP HOST, keydir);
+  recipe(rcp, sizeof rcp);
+  sha_init(&s);
+  sha_update(&s, rcp, strlen(rcp));
+  sha_hex(&s, rhex);
+  snprintf(hostdir, sizeof hostdir, "%s" SEP HOST ".%.8s", keydir, rhex);
   snprintf(runner, sizeof runner, "%s" SEP "runner" EXE, hostdir);
 
   if (!exists(runner)) {
@@ -226,7 +240,7 @@ int main(int argc, char **argv) {
       fprintf(stderr, "vs-aot: building module %.12s (key %.12s) ahead of time\n", mhex, key);
       if (run(cmd) != 0 || !exists(allc)) die(72, "build", cmd);
     }
-    compile_native(cdir, hostdir, runner); /* tier 2 */
+    compile_native(cdir, hostdir, runner, rcp); /* tier 2 */
   }
   /* tier 1 */
   argv[1] = runner;
