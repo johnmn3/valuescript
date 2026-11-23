@@ -11,4 +11,9 @@
  ;; C function; its return/layout forms are FFM layout values, not
  ;; bindings, so it is not defn-shaped and is taught by the
  ;; analyze-call hook in .clj-kondo/hooks/vs_host_wasmtime.cljc.
+ ;; eve.deftype/eve-deftype IS deftype-shaped (same grammar: name,
+ ;; fields, protocol impls), so it is taught by :lint-as. (Eve
+ ;; shipping clj-kondo exports for eve.deftype would retire this
+ ;; line; that is the Eve Phase 2 lane's question, noted in RETRO.)
+ :lint-as {eve.deftype/eve-deftype clojure.core/deftype}
  :hooks {:analyze-call {vs.host.wasmtime/defc hooks.vs-host-wasmtime/defc}}}

@@ -13,7 +13,10 @@
              (fruit [_] [:apple n label]))
 
 (def cases
-     [(fn [] Apple-type-id)
+     ;; clj-kondo/ignore reason: Apple-type-id is defined by eve-deftype itself
+     ;; (Eve's type layer mints a <Type>-type-id var per deftype); stock deftype,
+     ;; which kondo is taught eve-deftype as, has no such product.
+     [(fn [] #_{:clj-kondo/ignore [:unresolved-symbol]} Apple-type-id)
       (fn [] (fruit (->Apple 1 "one")))])
 
 (defn run [i] ((nth cases i)))

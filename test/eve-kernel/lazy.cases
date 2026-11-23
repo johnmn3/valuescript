@@ -22,7 +22,7 @@
 (take 4 (rest (iterate inc 0)))
 (map (fn [p] [(first p) (second p)]) (partition 2 (take 6 (iterate inc 0))))
 [(= (map inc [1 2]) [2 3]) (= (list 1 2) [1 2]) (= (take 2 (iterate inc 0)) (list 0 1)) (= [1] [1.0])]
-(into [] (take 3 (map (fn [x] (* 10 x)) (iterate inc 1))))
+#_{:splint/disable [lint/into-literal]} (into [] (take 3 (map (fn [x] (* 10 x)) (iterate inc 1))))
 (seq (take 0 (iterate inc 0)))
 (keys {:a 1})
 [(seq? (keys {:a 1})) (list? (list 1)) (list? (reverse [1])) (list? (map inc [1]))]

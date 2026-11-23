@@ -31,10 +31,7 @@
       (fn [] (take 4 (rest (iterate inc 0))))
       (fn [] (map (fn [p] [(first p) (second p)]) (partition 2 (take 6 (iterate inc 0)))))
       (fn [] [(= (map inc [1 2]) [2 3]) (= (list 1 2) [1 2]) (= (take 2 (iterate inc 0)) (list 0 1)) (= [1] [1.0])])
-      ;; splint/disable reason: this case's subject is `into` itself — rewriting it
-      ;; to `vec` would change the kernel behavior under test.
-      #_{:splint/disable [lint/into-literal]}
-      (fn [] (into [] (take 3 (map (fn [x] (* 10 x)) (iterate inc 1)))))
+      (fn [] #_{:splint/disable [lint/into-literal]} (into [] (take 3 (map (fn [x] (* 10 x)) (iterate inc 1)))))
       (fn [] (seq (take 0 (iterate inc 0))))
       (fn [] (keys {:a 1}))
       (fn [] [(seq? (keys {:a 1})) (list? (list 1)) (list? (reverse [1])) (list? (map inc [1]))])

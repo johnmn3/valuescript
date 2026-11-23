@@ -17,10 +17,7 @@
       (fn [] (vec (map first (sort-by (fn [p] [(- (second p)) (first p)]) [["b" 2] ["a" 2] ["c" 3]]))))
       (fn [] (vec (sort ["b" "a" "ab" "B" "é" "e"])))
       (fn [] (doall (map inc [1 2])))
-      ;; splint/disable reason: this case's subject is dorun's laziness contract —
-      ;; rewriting it to run! would change the kernel behavior under test.
-      #_{:splint/disable [lint/dorun-map]}
-      (fn [] [(dorun (map inc [1 2]))])
+      (fn [] #_{:splint/disable [lint/dorun-map]} [(dorun (map inc [1 2]))])
       (fn [] ((fn [& {:keys [a b]}] [a b]) :a 1 :b 2))
       (fn [] ((fn [& {:keys [a] :or {a 9}}] [a])))
       (fn [] [(reduce + [1 2 3]) (reduce + []) (reduce + [5]) (reduce (fn [a b] (* a b)) (list 2 3 4))])
