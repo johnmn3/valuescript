@@ -1,11 +1,12 @@
 vs-record 1
 name vs.interop/__form61
 source src/vs/interop.vs
-span sha256:bfe81f32fc640255cbd5ed329924c05d2f72dfc41e6109d84d8d501ca803b33a 189
-order 85
-module meta meta.wasm sha256:5f0e8635ebf975e4b33f95d34a2d775af80bc9248700fd1ac1a87ff99c08a640 445 kind=0
-leaf meta 0 " vs-jequiv"
-leaf meta 1 "clo-afc5e1239637ca95"
+span sha256:6a1f3735978ebd8f98d3d37e85044e89c131830549d29c1b21cc1d49bdff8fca 128
+order 84
+module meta meta.wasm sha256:10024c029d900cc31062460a9ab6002c144b9c0e36f15720fb65a155b3392a82 473 kind=0
+leaf meta 0 " vs-jcount"
+leaf meta 1 "clo-cd5e4289c1a3f6f8"
 leaf meta 2 "vs.core/rt-var-set!"
+inline vs.interop/-iface-method
 layout none
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

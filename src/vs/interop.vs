@@ -40,6 +40,14 @@
 ;; only place a class's supers or methods change
 (def -chains (atom {}))
 (def -methods (atom {}))
+;; THE CALL CACHE (lane D2, 2026-11-23): {class {method {argument-count fn}}}, a registered method's fn once a call of
+;; that count has run through -call-method (its arity proven) — read by `invoke`'s fixed arities with three map reads
+;; and called with the arguments as they came: no "<class>#<method>" key string, no argument vector, no apply. Before
+;; (read from invoke* below): every (.write w l) built the key string and the argument vector and applied the method
+;; through them, and a line written through a BufferedWriter is two such calls (.write, then -writeStr inside it).
+;; Only a fn the registry answers is kept (a protocol method or java.lang.Object's is asked again each call, as before).
+;; Emptied by register-class! with the other two.
+(def -calls (atom {}))
 (def -object-ids (atom 0))
 
 (def builtin-text
@@ -229,6 +237,7 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
                              :interfaces (vec (distinct (concat (get old :interfaces) (get info :interfaces))))))))))
   (reset! -chains {})
   (reset! -methods {})
+  (reset! -calls {})
   {:vs-type "java.lang.Class" :name fqcn})
 
 ;; ── Class values ─────────────────────────────────────────────────────────────────────────────────────
@@ -662,7 +671,8 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
             (str "Cannot invoke \"" mname "()\" because the receiver is null"))
     (let [cn (class-name-of obj)
           k  (str cn "#" mname)
-          f  (or (-find-method-k k cn mname) (object-method obj mname args))]
+          f0 (-find-method-k k cn mname)
+          f  (or f0 (object-method obj mname args))]
       (if (nil? f)
         ;; a protocol method of obj's type (UP1 host-surface, c6252): on the JVM a deftype's protocol methods
         ;; are its class's methods, so the reflective call finds the impl the protocol call dispatches to.
@@ -675,7 +685,13 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
             (let [fv (if (= 0 (count args)) (-instance-field obj mname) :vs-no-field)]
               (if (= fv :vs-no-field) (-no-method! mname cn args) fv))
             (-call-method pf obj mname cn args k)))
-        (-call-method f obj mname cn args k)))))
+        (let [r (-call-method f obj mname cn args k)]
+          (if (nil? f0) nil (swap! -calls assoc-in [cn mname (count args)] f0))
+          r)))))
+
+;; the fn of a registered method of obj's class proven at n arguments (the call cache above), or nil
+(defn -call-f [obj mname n]
+  (if (nil? obj) nil (get (get (get (deref -calls) (class-name-of obj)) mname) n)))
 
 ;; the method dispatch, for vs.core's own reads of a shim instance (UP1 C1): core.vs `format`'s %t reads a
 ;; java.util.Calendar through its methods (getTimeInMillis, get, getTimeZone) — under a var-registry key no program
@@ -684,10 +700,10 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 
 (defn invoke
   "`(.mname obj arg…)` — the compiler's lowering of a method call (the arities: `construct`'s note above)"
-  ([obj mname] (invoke* obj mname []))
-  ([obj mname a] (invoke* obj mname [a]))
-  ([obj mname a b] (invoke* obj mname [a b]))
-  ([obj mname a b c] (invoke* obj mname [a b c]))
+  ([obj mname] (let [f (-call-f obj mname 0)] (if (nil? f) (invoke* obj mname []) (f obj))))
+  ([obj mname a] (let [f (-call-f obj mname 1)] (if (nil? f) (invoke* obj mname [a]) (f obj a))))
+  ([obj mname a b] (let [f (-call-f obj mname 2)] (if (nil? f) (invoke* obj mname [a b]) (f obj a b))))
+  ([obj mname a b c] (let [f (-call-f obj mname 3)] (if (nil? f) (invoke* obj mname [a b c]) (f obj a b c))))
   ([obj mname a b c d] (invoke* obj mname [a b c d]))
   ([obj mname a b c d e & more] (invoke* obj mname (into [a b c d e] more))))
 

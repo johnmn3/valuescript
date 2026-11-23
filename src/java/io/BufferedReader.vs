@@ -7,7 +7,8 @@
    :mslf markedSkipLF :cap cb.length :closed." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.Reader :as r]
-            [java.nio.charset.Charset :as cs]))
+            [java.nio.charset.Charset :as cs]
+            [clojure.string :as str]))
 
 (defn -state
   "a BufferedReader's fields over the reader `in`, buffer size `sz`"
@@ -179,23 +180,68 @@
           (reset! (r/-st this) (assoc s :closed true :cb []))
           nil))))
 
+;; ── THE TEXT MODE (lane D2, 2026-11-23): a window over decoded text, no buffer ───────────────────────────────────────
+;; A BufferedReader clojure.java.io makes over a file (-of-text) holds the file's decoded text and reads its lines as
+;; WINDOWS of it: readLine is vs.core's read-line over a StringReader stream (vs.core/prog-h-read-line — a byte search
+;; for the next \n, the line's bytes as its string, the position moved), so a line costs its own string and nothing
+;; else: no code-point buffer refilled, no state map rebuilt, no vector of the line's characters. MEASURED before (pair
+;; 9556c54e, 2026-11-23, 1,000 vs 2,000 lines of 16 B): (doseq [l (line-seq (io/reader f))] (println l)) allocated
+;; 158,533 B a line, the reader's code-point vectors and its state maps. The mode is taken only for a text with no \r:
+;; BufferedReader ends a line at a lone \r, read-line does not. Any other method leaves the mode first (-demote!): the
+;; state becomes the buffered state over a StringReader at the same byte of the same text — what this reader holds
+;; once its buffer is drained — and the method runs as before, so read, mark, reset, skip, ready and close answer as
+;; they always did.
+;; The mode's state IS the stream: the instance's state atom holds the StringReader stream itself (its text, its byte
+;; position, and in its third field, which a StringReader stream leaves unused, the buffer size a demotion needs), so a
+;; readLine reads the atom and the stream and nothing else — MEASURED (pair 9556c54e, 2026-11-23, a compiled program,
+;; per call): a map `get` 600-800 B, an atom deref 192 B, prog-h-read-line over such a stream 0 B beyond its line.
+(defn- tm-stream [text sz]
+  (let [r (vs.core/rt-stream-new 5)]
+    (vs.core/rt-stream-set! r 1 text)
+    (vs.core/rt-stream-set! r 2 0)
+    (vs.core/rt-stream-set! r 3 sz)
+    r))
+
+(defn -of-text
+  "a BufferedReader of buffer size `sz` over the decoded string `text`, reading its lines in the text mode"
+  [text sz]
+  (if (<= sz 0) (i/throw! "java.lang.IllegalArgumentException" "Buffer size <= 0"))
+  (if (str/includes? text "\r")
+    (i/construct "java.io.BufferedReader" (i/construct "java.io.StringReader" text) sz)
+    (i/new-object "java.io.BufferedReader" {:st (atom (tm-stream text sz))})))
+
+(defn- demote! [this]
+  (let [st (r/-st this) tm @st]
+    (if (vs.core/rt-stream? tm)
+      (let [sr (i/construct "java.io.StringReader" (vs.core/prog-h-rd-text tm))]
+        (swap! (r/-st sr) assoc :pos (vs.core/prog-h-rd-pos tm))
+        (reset! st (-state sr (vs.core/rt-stream-ref tm 3)))
+        nil)
+      nil)))
+
+(defn- read-line* [this]
+  (let [tm @(r/-st this)]
+    (if (vs.core/rt-stream? tm) (vs.core/prog-h-read-line tm) (first (-read-line this false)))))
+
+(defn- dm [f] (fn [this & args] (demote! this) (apply f this args)))
+
 (defn -lines
   "BufferedReader.lines: the remaining lines, a lazy seq (the JDK answers a Stream)"
   [this]
-  (lazy-seq (let [l (first (-read-line this false))] (if (nil? l) nil (cons l (-lines this))))))
+  (lazy-seq (let [l (read-line* this)] (if (nil? l) nil (cons l (-lines this))))))
 
 (i/register-class! "java.io.BufferedReader"
   {:super "java.io.Reader" :interfaces []
    :ctor (fn ([in] (i/new-object "java.io.BufferedReader" {:st (atom (-state in 8192))}))
              ([in sz] (i/new-object "java.io.BufferedReader" {:st (atom (-state in sz))})))
-   :methods {"-readChars"    -read-chars
-             "-ready"        -ready
-             "read"          -read
-             "readLine"      (fn [this] (first (-read-line this false)))
-             "ready"         -ready
-             "skip"          -skip
+   :methods {"-readChars"    (dm -read-chars)
+             "-ready"        (dm -ready)
+             "read"          (dm -read)
+             "readLine"      read-line*
+             "ready"         (dm -ready)
+             "skip"          (dm -skip)
              "markSupported" (fn [this] true)
-             "mark"          -mark
-             "reset"         -reset
-             "close"         -close
+             "mark"          (dm -mark)
+             "reset"         (dm -reset)
+             "close"         (dm -close)
              "lines"         -lines}})

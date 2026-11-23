@@ -1,4 +1,6 @@
+vs.core/println-cap
 vs.core/prog-h-pr-join
 vs.core/rt-scat
+vs.core/rt-str?
 vs.core/rt-write
 vs.macros/defn-core

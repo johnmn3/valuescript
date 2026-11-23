@@ -1,7 +1,7 @@
 vs-record 1
 name clo-e5a2efa681a5003d
 source src/vs/interop.vs
-order 97
+order 99
 module clo-e5a2efa681a5003d clo-e5a2efa681a5003d.wasm sha256:e7ff12ad48968856af24af2d864f122c16cceca8275d3c761ce8d21df43519e6 845 kind=1 cid=clo-e5a2efa681a5003d capc=0 argc=1
 leaf clo-e5a2efa681a5003d 0 "vs.interop/class-name-of"
 leaf clo-e5a2efa681a5003d 1 "clojure.lang.IPersistentMap"

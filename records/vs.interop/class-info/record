@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/class-info
 source src/vs/interop.vs
 span sha256:531ad2ee1cec06e643952325a3bc5f67cbad7afed48ce3b5d723e3ce64fadb33 266
-order 11
+order 12
 module fn fn.wasm sha256:60babdd7b175e3b651d23dfc96ff6f49dfa091879ee0f811988ba8d58a87cbfd 967 kind=1
 leaf fn 0 "vs.interop/-builtin"
 leaf fn 1 "lookup-value"
@@ -14,4 +14,4 @@ leaf fn 6 "vs.interop/registry"
 leaf fn 7 "merge"
 inline vs.interop/builtin
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

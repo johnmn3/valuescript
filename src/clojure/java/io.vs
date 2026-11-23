@@ -136,6 +136,39 @@
     (string? x) (make-output-stream (url-or-file x) opts)
     :else (cannot-open x "an OutputStream")))
 
+;; ── THE FILE DOORS (lane D2, 2026-11-23) ─────────────────────────────────────────────────────────────────
+;; A reader or writer over a FILE in UTF-8 — a File, a file: URL, a string naming either, as make-input-stream /
+;; make-output-stream open them — is made as the buffered reader's text mode (java.io.BufferedReader/-of-text: the
+;; file's text decoded once, its lines windows of it) and the buffered writer's file mode (java.io.BufferedWriter/
+;; -of-file: the written strings kept as pieces, appended once per buffer), not the four-layer stack of a buffered
+;; reader over a decoding reader over a buffered stream over a file stream, each keeping its own state map, which
+;; allocated 158,533 B a line read and 41,018 B a line written (MEASURED, pair 9556c54e, 2026-11-23). What either
+;; answers is the stack's: the file opened, read or created at the same moment, the same exceptions, the same text.
+(defn- file-of
+  "the java.io.File a file source names — a File, a file: URL, a string naming either — else nil"
+  [x]
+  (cond (is? "java.io.File" x) x
+        (is? "java.net.URL" x) (if (= "file" (i/invoke x "getProtocol")) (as-file x) nil)
+        (string? x) (let [u (url-or-file x)] (if (string? u) nil (file-of u)))
+        :else nil))
+
+(defn- utf8? [opts] (= "UTF-8" (encoding opts)))
+
+(defn- file-reader [x opts]
+  (let [fl (if (utf8? opts) (file-of x) nil)]
+    (if (nil? fl)
+      nil
+      (let [p (java.io.File/-stream-path fl)
+            r (java.io.File/-hread p)]
+        (if (number? r) (java.io.File/-fnf p r))
+        (java.io.BufferedReader/-of-text (java.nio.charset.Charset/-decode "UTF-8" r) 8192)))))
+
+(defn- file-writer [x opts]
+  (let [fl (if (utf8? opts) (file-of x) nil)]
+    (if (nil? fl)
+      nil
+      (java.io.BufferedWriter/-of-file (java.io.File/-stream-path fl) (append? opts) 8192))))
+
 (defn make-reader
   "Creates a BufferedReader. See also IOFactory docs."
   [x opts]
@@ -145,7 +178,7 @@
     (is? "java.io.InputStream" x) (make-reader (i/construct "java.io.InputStreamReader" x (encoding opts)) opts)
     (nil? x) (cannot-open x "a Reader")
     (char-array? x) (make-reader (i/construct "java.io.CharArrayReader" x) opts)
-    :else (make-reader (make-input-stream x opts) opts)))
+    :else (or (file-reader x opts) (make-reader (make-input-stream x opts) opts))))
 
 (defn make-writer
   "Creates a BufferedWriter. See also IOFactory docs."
@@ -155,7 +188,7 @@
     (is? "java.io.Writer" x) (i/construct "java.io.BufferedWriter" x)
     (is? "java.io.OutputStream" x) (make-writer (i/construct "java.io.OutputStreamWriter" x (encoding opts)) opts)
     (nil? x) (cannot-open x "a Writer")
-    :else (make-writer (make-output-stream x opts) opts)))
+    :else (or (file-writer x opts) (make-writer (make-output-stream x opts) opts))))
 
 (defn- opts-map [opts] (if (nil? opts) nil (apply hash-map opts)))
 

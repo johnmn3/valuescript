@@ -1,7 +1,7 @@
 vs-record 1
 name clo-f66aa7bed540713c
 source src/vs/interop.vs
-order 95
+order 97
 module clo-f66aa7bed540713c clo-f66aa7bed540713c.wasm sha256:06b2fbb4872bd4f3cbe55550dcc75819d281685d13c6039a2c132e4ed59a61fd 812 kind=1 cid=clo-f66aa7bed540713c capc=0 argc=2
 leaf clo-f66aa7bed540713c 0 "vs.interop/class-name-of"
 leaf clo-f66aa7bed540713c 1 "values-equal"

@@ -1,0 +1,6 @@
+deref
+get
+nil?
+vs.interop/-calls
+vs.interop/class-name-of
+vs.macros/defn-core

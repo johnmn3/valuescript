@@ -1,9 +1,15 @@
 =
+assoc-in
 count
 nil?
 str
+vs.core/prog-h-state-swap-stmt4
 vs.core/rt-var-find
+vs.core/rt-win-open
+vs.core/rt-win-q1
+vs.core/rt-win-q2
 vs.interop/-call-method
+vs.interop/-calls
 vs.interop/-find-method-k
 vs.interop/-instance-field
 vs.interop/-no-method!

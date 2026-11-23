@@ -1,0 +1,10 @@
+vs-record 1
+name vs.interop/-calls
+source src/vs/interop.vs
+span sha256:e71c24d7fc5151e34c08520a12090fab2c9c81bdb2f84abfad9f66dd879f486c 22
+order 4
+module value value.wasm sha256:128e0f93fb9991b974e51181974d4d72f22f04746fd95d24bc260039592e670a 381 kind=2
+leaf value 0 "vs.core/rt-kvmap-own"
+leaf value 1 "atom"
+layout none
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
