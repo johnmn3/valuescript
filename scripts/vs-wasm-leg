@@ -2298,6 +2298,7 @@ mesh_link() {
   if [ "$rc" = 0 ] && [ -s "$lk/$stem.wasm" ] && grep -q '^MESH ' "$lk/link-mesh.err"; then
     mv -f "$lk/$stem.wasm" "$lk/$stem.threads.wasm"
     [ ! -f "$lk/$stem.names" ] || mv -f "$lk/$stem.names" "$lk/$stem.threads.names"
+    mesh_link_map "$lk" "$stem"
   else
     rm -f "$lk/$stem.wasm" "$lk/$stem.names"
     [ "$rc" = 0 ] || echo "vs: the mesh link stopped (rc $rc: $(tail -1 "$lk/link-mesh.err" | cut -c1-160)): the thread transform runs instead" >&2
@@ -2336,13 +2337,39 @@ mesh_link_outputs() {
   json="$json, \"header_size\": ${M[header_size]}, \"region_size\": ${M[region_size]}}"
   printf '%s' "$json" > "$d/$s.threads.wasm.tcb.json"
 }
+# mesh_link_map <dir> <stem> — THE SOURCE MAP of the threads module, its own: the attach tool (attach_begin's, run once,
+# without --wait) over <stem>.threads.wasm and .threads.names and the same windows, so a trapping meshed run's frames
+# are read through the module that ran (cli_mesh: trap_frames on it), never rebased onto the plain module's layout —
+# the mesh link lays its functions out over the builder, not as the plain link did (MEASURED before, CP17 self-test:
+# `FAIL trap frames: rc=134 [  0: - · TRIP!_boxBoolFi …` — mesh_trace_rebase, written for the transform's appended
+# layout, matched frames by index into the wrong functions; and its `python3 -I -` was the trap path's one python3 call).
+# A map the tool cannot attach leaves the module as linked (no frames read); never changes rc.
+mesh_link_map() {
+  local lk="$1" stem="$2" i args=() tool tmod=() l
+  [ "${VS_SOURCEMAP:-1}" = 0 ] && return 0
+  [ -d "$lk/r0" ] && [ -f "$lk/$stem.threads.names" ] || return 0
+  args=("$lk/$stem.threads.wasm" "$lk/$stem.threads.names" "${VS_SOURCEMAP_SOURCE:-$stem.vs}" -o "$lk/$stem.threads.sm.wasm")
+  i=0; [ -n "${VS_EVE_STREAM_USE:-}" ] && [ -f "$lk/r0/names" ] && [ -s "$lk/r0/forms" ] && { i=1; args+=(--form-base "$(cat "$lk/r0/forms")"); }
+  for ((; ; i++)); do [ -d "$lk/r$i" ] || break; args+=("$lk/r$i"); done
+  tool="$(vs_tool attach-sourcemap < /dev/null)" || return 0
+  while IFS= read -r l; do tmod+=("$l"); done < <(mod_args "$tool")   # THE IMAGE
+  if "$WASMTIME" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir /::/ \
+       "${tmod[@]}" "${args[@]}" < /dev/null > "$lk/attach-mesh.out" 2>&1 && [ -s "$lk/$stem.threads.sm.wasm" ]; then
+    mv -f "$lk/$stem.threads.sm.wasm" "$lk/$stem.threads.wasm"
+  else
+    rm -f "$lk/$stem.threads.sm.wasm"
+    echo "vs: the mesh link's source map was not attached: $(tail -1 "$lk/attach-mesh.out" 2>/dev/null | cut -c1-160)" >&2
+  fi
+  return 0
+}
 # mesh_move <from.wasm> <to.wasm> — the mesh link's outputs travel with the module they were linked beside: <stem>.threads.wasm
 # and its .tcb.json, both or neither (a stale pair beside <to> is removed, so no older threads module is run for a newer one)
 mesh_move() {
   local f="${1%.wasm}.threads.wasm" t="${2%.wasm}.threads.wasm"
   if [ -f "$f" ] && [ -f "$f.tcb.json" ]; then
-    [ "$f" = "$t" ] || { mv -f "$f" "$t" && mv -f "$f.tcb.json" "$t.tcb.json"; }
-  else rm -f "$t" "$t.tcb.json"; fi
+    [ "$f" = "$t" ] || { mv -f "$f" "$t" && mv -f "$f.tcb.json" "$t.tcb.json"
+                         if [ -f "${f%.wasm}.names" ]; then mv -f "${f%.wasm}.names" "${t%.wasm}.names"; else rm -f "${t%.wasm}.names"; fi; }
+  else rm -f "$t" "$t.tcb.json" "${t%.wasm}.names"; fi
 }
 # vs_tool <name> — the toolchain program toolchain/<name>.vs compiled once per build into the tool cache (the key: the
 # program, the sources lib_chain compiles in front of it, the builder, the core, this launcher — the editor's inputs,
@@ -3262,7 +3289,9 @@ compile_cache_get() {
   if [ -f "$root/$1/out.threads.wasm" ] && [ -f "$root/$1/out.threads.wasm.tcb.json" ]; then
     cp -f "$root/$1/out.threads.wasm" "${2%.wasm}.threads.wasm" && cp -f "$root/$1/out.threads.wasm.tcb.json" "${2%.wasm}.threads.wasm.tcb.json" \
       || return 1
-  else rm -f "${2%.wasm}.threads.wasm" "${2%.wasm}.threads.wasm.tcb.json"; fi
+    if [ -f "$root/$1/out.threads.names" ]; then cp -f "$root/$1/out.threads.names" "${2%.wasm}.threads.names" || return 1
+    else rm -f "${2%.wasm}.threads.names"; fi
+  else rm -f "${2%.wasm}.threads.wasm" "${2%.wasm}.threads.wasm.tcb.json" "${2%.wasm}.threads.names"; fi
   touch "$root/$1" 2>/dev/null
   return 0
 }
@@ -3278,6 +3307,7 @@ compile_cache_put() {
   if [ -f "${2%.wasm}.threads.wasm" ] && [ -f "${2%.wasm}.threads.wasm.tcb.json" ]; then
     cp -f "${2%.wasm}.threads.wasm" "$tmp/out.threads.wasm" && cp -f "${2%.wasm}.threads.wasm.tcb.json" "$tmp/out.threads.wasm.tcb.json" \
       || { rm -rf "$tmp"; return 0; }
+    [ ! -f "${2%.wasm}.threads.names" ] || cp -f "${2%.wasm}.threads.names" "$tmp/out.threads.names" 2>/dev/null
   fi
   mv -f "$tmp" "$root/$1" 2>/dev/null || { rm -rf "$tmp"; return 0; }
   compile_cache_trim "$root"
@@ -4131,8 +4161,14 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
       ${args[@]+-- "${args[@]}"} 2> >(tee "$t/run.err" >&2)
     rc=$?
     wait $! 2>/dev/null
-    [ "$rc" = 0 ] || { mesh_trace_rebase "$t/$stem.threads.wasm" "$t/$stem.wasm" "$t/run.err" > "$t/run.rebased.err"
-                       trap_frames "$t/$stem.wasm" "$t/run.rebased.err" "$t/$stem.names"; }
+    # the frames: through the threads module's own map when it carries one (THE MESH LINK, mesh_link_map — no rebase, no
+    # python3), else rebased onto the plain module (the transform keeps every function's index: mesh_trace_rebase)
+    if [ "$rc" != 0 ] && grep -aq 'sourceMappingURL' "$t/$stem.threads.wasm" 2>/dev/null; then
+      trap_frames "$t/$stem.threads.wasm" "$t/run.err" "$t/$stem.threads.names"
+    elif [ "$rc" != 0 ]; then
+      mesh_trace_rebase "$t/$stem.threads.wasm" "$t/$stem.wasm" "$t/run.err" > "$t/run.rebased.err"
+      trap_frames "$t/$stem.wasm" "$t/run.rebased.err" "$t/$stem.names"
+    fi
     # a run that trapped keeps no mesh-run entry: the next run takes this path again, and its frames are read (the
     # cached fast path runs the embedder alone)
     [ "$rc" = 0 ] || ! grep -q 'wasm backtrace' "$t/run.err" 2>/dev/null || [ -z "${md:-}" ] || rm -rf "$md"
