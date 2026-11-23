@@ -15,3 +15,9 @@
   already ride that layout as own typekeys -> binary = new typekey 'byte' 0x62797465 (D1).
   bytes? is taken (byte-array kind 1) -> predicate is binary? (FORK 4). Prices named in SPEC §5.
   Next: Phase 2 kernel investigation (leaf construction path: kernel/string_create, leaf_seal).
+- 2026-11-23 ~12:0x ET: Phase 1 pushed (remote spike/binary-native e4b4a35809, ls-remote-verified).
+  Phase 2 investigation: leaf = 16B type-CID @0 (low i32 = typekey) + len @16 + index word @20 +
+  bytes @24; string_create in src/vs/kernel/wasm/string.vs stamps STRING_LEAF_CID. Binary path:
+  binary_create mirroring it with BINARY_LEAF_CID (low word 'byte' 0x62797465) + program_runtime
+  exports rt-bin-of / rt-bin-str / rt-bin? + core.vs wiring. string_is_string compares CID ->
+  binary automatically not-a-string. Next: base test subsets at the shipped pair, then implement.
