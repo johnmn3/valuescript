@@ -26,87 +26,87 @@
 (defn- make-doubles [n]
   ;; values in (-2^31, 2^31) with a fractional part; n only seeds the spread so
   ;; the array content depends on the run, not on the source
-  (let [a (double-array width)
-        step (/ 4294967290.0 width)]
-    (dotimes [i width]
-      (aset a i (+ -2147483645.0 (* i step) (/ (mod (+ i n) 7) 8.0))))
-    a))
+       (let [a (double-array width)
+             step (/ 4294967290.0 width)]
+            (dotimes [i width]
+                     (aset a i (+ -2147483645.0 (* i step) (/ (mod (+ i n) 7) 8.0))))
+            a))
 
 (defn- make-longs []
-  (let [a (long-array width)]
-    (dotimes [i width] (aset a i (- (* i 4194303) 2147483645)))
-    a))
+       (let [a (long-array width)]
+            (dotimes [i width] (aset a i (- (* i 4194303) 2147483645)))
+            a))
 
 (def ^:private dbl-arr (atom nil))
 (def ^:private lng-arr (atom nil))
 
 (defn- long-of-double [n]
-  (let [^doubles a @dbl-arr]
-    (loop [i 0 acc 0]
-      (if (< i n)
-        (recur (inc i) (+ acc (long (aget a (rem i width)))))
-        acc))))
+       (let [^doubles a @dbl-arr]
+            (loop [i 0 acc 0]
+                  (if (< i n)
+                      (recur (inc i) (+ acc (long (aget a (rem i width)))))
+                      acc))))
 
 (defn- int-of-double [n]
-  (let [^doubles a @dbl-arr]
-    (loop [i 0 acc 0]
-      (if (< i n)
-        (recur (inc i) (+ acc (int (aget a (rem i width)))))
-        acc))))
+       (let [^doubles a @dbl-arr]
+            (loop [i 0 acc 0]
+                  (if (< i n)
+                      (recur (inc i) (+ acc (int (aget a (rem i width)))))
+                      acc))))
 
 (defn- unchecked-long-of-double [n]
-  (let [^doubles a @dbl-arr]
-    (loop [i 0 acc 0]
-      (if (< i n)
-        (recur (inc i) (+ acc (unchecked-long (aget a (rem i width)))))
-        acc))))
+       (let [^doubles a @dbl-arr]
+            (loop [i 0 acc 0]
+                  (if (< i n)
+                      (recur (inc i) (+ acc (unchecked-long (aget a (rem i width)))))
+                      acc))))
 
 (defn- unchecked-int-of-double [n]
-  (let [^doubles a @dbl-arr]
-    (loop [i 0 acc 0]
-      (if (< i n)
-        (recur (inc i) (+ acc (unchecked-int (aget a (rem i width)))))
-        acc))))
+       (let [^doubles a @dbl-arr]
+            (loop [i 0 acc 0]
+                  (if (< i n)
+                      (recur (inc i) (+ acc (unchecked-int (aget a (rem i width)))))
+                      acc))))
 
 (defn- long-of-fixnum [n]
-  (let [^longs a @lng-arr]
-    (loop [i 0 acc 0]
-      (if (< i n)
-        (recur (inc i) (+ acc (long (aget a (rem i width)))))
-        acc))))
+       (let [^longs a @lng-arr]
+            (loop [i 0 acc 0]
+                  (if (< i n)
+                      (recur (inc i) (+ acc (long (aget a (rem i width)))))
+                      acc))))
 
 (def ^:private phases
-  [["long-of-double" long-of-double]
-   ["int-of-double" int-of-double]
-   ["unchecked-long-of-double" unchecked-long-of-double]
-   ["unchecked-int-of-double" unchecked-int-of-double]
-   ["long-of-fixnum" long-of-fixnum]])
+     [["long-of-double" long-of-double]
+      ["int-of-double" int-of-double]
+      ["unchecked-long-of-double" unchecked-long-of-double]
+      ["unchecked-int-of-double" unchecked-int-of-double]
+      ["long-of-fixnum" long-of-fixnum]])
 
 (defn run [n]
-  (reduce (fn [acc [_ f]] (+ acc (f n))) 0 phases))
+      (reduce (fn [acc [_ f]] (+ acc (f n))) 0 phases))
 
 (defn- ms-since [t0] (/ (- (System/nanoTime) t0) 1000000.0))
 (defn- r1 [x] (/ (Math/round (* x 10.0)) 10.0))
 
 (defn -main [& args]
-  (let [n (if (seq args) (Integer/parseInt (first args)) 2000000)]
-    (reset! dbl-arr (make-doubles n))
-    (reset! lng-arr (make-longs))
-    (dotimes [_ 2] (run (quot n 4)))                     ; warmup
-    (let [runs 5
+      (let [n (if (seq args) (Integer/parseInt (first args)) 2000000)]
+           (reset! dbl-arr (make-doubles n))
+           (reset! lng-arr (make-longs))
+           (dotimes [_ 2] (run (quot n 4)))                     ; warmup
+           (let [runs 5
           ;; the phase split, for reading by hand; `mean:` below is the row
-          split (mapv (fn [[nm f]] (let [t0 (System/nanoTime)] (f n) [nm (ms-since t0)])) phases)
-          times (mapv (fn [_]
-                        (let [t0 (System/nanoTime)
-                              r (run n)]
-                          [(ms-since t0) r]))
-                      (range runs))
-          mss (mapv first times)
-          mean (/ (reduce + mss) runs)]
-      (println "num-casts n" n "result" (second (first times)))
-      (println "phases:" (apply str (interpose "  " (map (fn [[nm ms]] (str nm " " (r1 ms) " ms")) split))))
-      (println "runs:" (mapv r1 mss))
-      (println "mean:" (r1 mean) "ms"))))
+                 split (mapv (fn [[nm f]] (let [t0 (System/nanoTime)] (f n) [nm (ms-since t0)])) phases)
+                 times (mapv (fn [_]
+                                 (let [t0 (System/nanoTime)
+                                       r (run n)]
+                                      [(ms-since t0) r]))
+                             (range runs))
+                 mss (mapv first times)
+                 mean (/ (reduce + mss) runs)]
+                (println "num-casts n" n "result" (second (first times)))
+                (println "phases:" (apply str (interpose "  " (map (fn [[nm ms]] (str nm " " (r1 ms) " ms")) split))))
+                (println "runs:" (mapv r1 mss))
+                (println "mean:" (r1 mean) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

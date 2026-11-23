@@ -32,47 +32,47 @@
 ;; Portable Clojure (jolt + JVM Clojure).
 ;;   bench/run.sh host-io 200
 (ns host-io
-  (:require [clojure.string :as str]))
+    (:require [clojure.string :as str]))
 
 ;; A source file's worth of forms — the shape ns-scanning tools actually read.
 (def ^:private one-form
-  "(defn some-function-name\n  \"A docstring that is long enough to matter when it is walked one character at a time.\"\n  [a b c]\n  (let [x (+ a b) y (* x c)]\n    {:sum x :product y :label \"result\"}))\n")
+     "(defn some-function-name\n  \"A docstring that is long enough to matter when it is walked one character at a time.\"\n  [a b c]\n  (let [x (+ a b) y (* x c)]\n    {:sum x :product y :label \"result\"}))\n")
 
 (def ^:private source-text
-  (str "(ns bench.sample\n  \"Namespace docstring.\"\n  (:require [clojure.string :as str]))\n"
-       (apply str (repeat 40 one-form))))
+     (str "(ns bench.sample\n  \"Namespace docstring.\"\n  (:require [clojure.string :as str]))\n"
+          (apply str (repeat 40 one-form))))
 
 ;; ~1 MB of line-oriented text, the chunked-read workload
 (def ^:private payload
-  (let [line (str "{\"role\":\"assistant\",\"content\":\"" (apply str (repeat 40 "abcdefghij")) "\"}")]
-    (str/join "\n" (repeat 2400 line))))
+     (let [line (str "{\"role\":\"assistant\",\"content\":\"" (apply str (repeat 40 "abcdefghij")) "\"}")]
+          (str/join "\n" (repeat 2400 line))))
 
 (def ^:private tmp-path
-  (str (System/getProperty "java.io.tmpdir") "/jolt-bench-host-io.txt"))
+     (str (System/getProperty "java.io.tmpdir") "/jolt-bench-host-io.txt"))
 
 (defn- pushback-over-stream [path]
-  (java.io.PushbackReader.
-   (java.io.InputStreamReader.
-    (java.io.FileInputStream. path))))
+       (java.io.PushbackReader.
+        (java.io.InputStreamReader.
+         (java.io.FileInputStream. path))))
 
 ;; --- a form read off a STREAM-backed reader (the 69x shape) -------------------
 (defn read-form-from-stream [path]
-  (with-open [r (pushback-over-stream path)]
-    (let [form (read r)]
-      (if (and (list? form) (= 'ns (first form))) 1 0))))
+      (with-open [r (pushback-over-stream path)]
+                 (let [form (read r)]
+                      (if (and (list? form) (= 'ns (first form))) 1 0))))
 
 ;; --- the control: the same parse with the text already in hand ----------------
 (defn read-form-from-string [text]
-  (let [form (read-string text)]
-    (if (and (list? form) (= 'ns (first form))) 1 0)))
+      (let [form (read-string text)]
+           (if (and (list? form) (= 'ns (first form))) 1 0)))
 
 ;; --- chunked char[] drain (the 30x shape) -------------------------------------
 (defn drain-chunked [path ^long bufsize]
-  (with-open [r (java.io.InputStreamReader. (java.io.FileInputStream. path) "UTF-8")]
-    (let [cbuf (char-array bufsize)]
-      (loop [total 0]
-        (let [n (.read r cbuf)]
-          (if (neg? n) total (recur (+ total n))))))))
+      (with-open [r (java.io.InputStreamReader. (java.io.FileInputStream. path) "UTF-8")]
+                 (let [cbuf (char-array bufsize)]
+                      (loop [total 0]
+                            (let [n (.read r cbuf)]
+                                 (if (neg? n) total (recur (+ total n))))))))
 
 ;; --- MANY SMALL slurps ---------------------------------------------------------
 ;; The arm every other row here misses. Each one above uses a large payload, and
@@ -83,7 +83,7 @@
 ;; caught it (a 900 ms group of namespaces went to 1.8 s). Small-and-many is a
 ;; different regime from large-and-once, so it gets its own row.
 (defn slurp-many-small [paths]
-  (reduce (fn [acc p] (+ acc (count (slurp p)))) 0 paths))
+      (reduce (fn [acc p] (+ acc (count (slurp p)))) 0 paths))
 
 ;; --- String <-> char[] round trip (the two 20x shapes) ------------------------
 ;; Both ends of this are now one block move: a char array is backed by a Chez
@@ -91,9 +91,9 @@
 ;; the backing. They used to be a cons per character and a second walk over the
 ;; list, in both directions.
 (defn char-array-round-trip [^String s]
-  (let [ca (.toCharArray s)]
-    (+ (count (String. ca))
-       (count (String. ca 0 (quot (alength ca) 2))))))
+      (let [ca (.toCharArray s)]
+           (+ (count (String. ca))
+              (count (String. ca 0 (quot (alength ca) 2))))))
 
 ;; --- ALLOCATING a char array --------------------------------------------------
 ;; Its own row because it is the one cost here with no decode, no copy and no
@@ -103,8 +103,8 @@
 ;; the difference, because every other row is dominated by what it then does
 ;; with the array.
 (defn alloc-char-arrays [^long n ^long size]
-  (loop [i 0 acc 0]
-    (if (< i n) (recur (inc i) (unchecked-add acc (alength (char-array size)))) acc)))
+      (loop [i 0 acc 0]
+            (if (< i n) (recur (inc i) (unchecked-add acc (alength (char-array size)))) acc)))
 
 ;; --- slurp, by PATH -----------------------------------------------------------
 ;; A different code path from every reader row above: slurping a path decodes
@@ -115,46 +115,46 @@
 (defn slurp-by-path [path] (count (slurp path)))
 
 (defn run [iters src-path small-paths]
-  (loop [i 0 acc 0]
-    (if (< i iters)
-      (recur (inc i)
-             (unchecked-add
-              acc
-              (unchecked-add
-               (unchecked-add (read-form-from-stream src-path)
-                              (read-form-from-string source-text))
-               (unchecked-add
-                (unchecked-add (drain-chunked tmp-path 65536)
-                               (unchecked-add (alloc-char-arrays 4 65536)
-                                              (slurp-by-path tmp-path)))
-                (unchecked-add (char-array-round-trip payload)
-                               (slurp-many-small small-paths))))))
-      acc)))
+      (loop [i 0 acc 0]
+            (if (< i iters)
+                (recur (inc i)
+                       (unchecked-add
+                        acc
+                        (unchecked-add
+                         (unchecked-add (read-form-from-stream src-path)
+                                        (read-form-from-string source-text))
+                         (unchecked-add
+                          (unchecked-add (drain-chunked tmp-path 65536)
+                                         (unchecked-add (alloc-char-arrays 4 65536)
+                                                        (slurp-by-path tmp-path)))
+                          (unchecked-add (char-array-round-trip payload)
+                                         (slurp-many-small small-paths))))))
+                acc)))
 
 (defn -main [& args]
-  (let [iters (if (seq args) (Integer/parseInt (first args)) 200)
-        src-path (str (System/getProperty "java.io.tmpdir") "/jolt-bench-host-io-src.clj")
+      (let [iters (if (seq args) (Integer/parseInt (first args)) 200)
+            src-path (str (System/getProperty "java.io.tmpdir") "/jolt-bench-host-io-src.clj")
         ;; 24 files of a few hundred bytes: a config, a fixture, a small source
-        small-paths (mapv (fn [i] (str (System/getProperty "java.io.tmpdir")
-                                       "/jolt-bench-host-io-small-" i ".txt"))
-                          (range 24))]
-    (spit tmp-path payload)
-    (spit src-path source-text)
-    (doseq [p small-paths] (spit p one-form))
-    (dotimes [_ 2] (run (max 1 (quot iters 4)) src-path small-paths))   ; warmup
-    (let [runs 3
-          ts (mapv (fn [_]
-                     (let [t0 (System/currentTimeMillis)
-                           r (run iters src-path small-paths)
-                           el (- (System/currentTimeMillis) t0)]
-                       (when (zero? r) (println "unexpected zero"))
-                       el))
-                   (range runs))]
-      (println "runs:" ts)
-      (println "mean:" (quot (reduce + ts) runs) "ms"))
-    (.delete (java.io.File. tmp-path))
-    (.delete (java.io.File. src-path))
-    (doseq [p small-paths] (.delete (java.io.File. p)))))
+            small-paths (mapv (fn [i] (str (System/getProperty "java.io.tmpdir")
+                                           "/jolt-bench-host-io-small-" i ".txt"))
+                              (range 24))]
+           (spit tmp-path payload)
+           (spit src-path source-text)
+           (doseq [p small-paths] (spit p one-form))
+           (dotimes [_ 2] (run (max 1 (quot iters 4)) src-path small-paths))   ; warmup
+           (let [runs 3
+                 ts (mapv (fn [_]
+                              (let [t0 (System/currentTimeMillis)
+                                    r (run iters src-path small-paths)
+                                    el (- (System/currentTimeMillis) t0)]
+                                   (when (zero? r) (println "unexpected zero"))
+                                   el))
+                          (range runs))]
+                (println "runs:" ts)
+                (println "mean:" (quot (reduce + ts) runs) "ms"))
+           (.delete (java.io.File. tmp-path))
+           (.delete (java.io.File. src-path))
+           (doseq [p small-paths] (.delete (java.io.File. p)))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

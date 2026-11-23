@@ -21,6 +21,9 @@
 (defn item-check [^Node node]
       (if (nil? (.-left node))
           1
+          ;; bench/jolt/binary_trees.clj also declares ns `binary-trees` (jolt's runner builds it by that name, membench
+          ;; runs this file by path); clj-kondo merges the two, and jolt's copy has no item-check. It is defined right here
+          #_{:clj-kondo/ignore [:unresolved-var]}
           (+ 1 (item-check (.-left node)) (item-check (.-right node)))))
 
 (defn -main [& _]

@@ -28,74 +28,74 @@
 ;; 92 keys, honeysql's clause-order count, so the miss-heavy walk below has a
 ;; realistic ratio of misses to hits.
 (def clause-keys
-  (mapv (fn [i] (keyword (str "clause-" i))) (range 92)))
+     (mapv (fn [i] (keyword (str "clause-" i))) (range 92)))
 
 ;; the "statement map": a handful of the keys are present, the rest miss
 (def statement
-  {:clause-3 [:*] :clause-17 [:table] :clause-41 [:= :id 7]})
+     {:clause-3 [:*] :clause-17 [:table] :clause-41 [:= :id 7]})
 
 (defn kw->sym
-  "honeysql's kw->sym, the branch jolt takes: a keyword to a symbol, retaining the
+      "honeysql's kw->sym, the branch jolt takes: a keyword to a symbol, retaining the
   namespace. Allocates a symbol per call by construction."
-  [k]
-  (if-let [n (namespace k)]
-    (symbol n (name k))
-    (symbol (name k))))
+      [k]
+      (if-let [n (namespace k)]
+              (symbol n (name k))
+              (symbol (name k))))
 
 ;; --- the walk: keyword hit, then symbol fallback on a miss -------------------
 ;; (k m) puts a keyword-valued LOCAL in head position; (get m sym) uses a
 ;; freshly built symbol as the key. Both are the shapes that were slow.
 (defn clause-walk [m ks]
-  (reduce (fn [acc k]
-            (if-some [v (if-some [v (k m)] v (get m (kw->sym k)))]
-              (inc acc)
-              acc))
-          0 ks))
+      (reduce (fn [acc k]
+                  (if-some [_ (if-some [v (k m)] v (get m (kw->sym k)))]
+                           (inc acc)
+                           acc))
+              0 ks))
 
 ;; --- key operations in isolation --------------------------------------------
 (defn hash-keywords [ks]
-  (reduce (fn [acc k] (unchecked-add acc (hash k))) 0 ks))
+      (reduce (fn [acc k] (unchecked-add acc (hash k))) 0 ks))
 
 (defn hash-fresh-symbols [ks]
-  (reduce (fn [acc k] (unchecked-add acc (hash (kw->sym k)))) 0 ks))
+      (reduce (fn [acc k] (unchecked-add acc (hash (kw->sym k)))) 0 ks))
 
 (defn compare-symbols [ks]
-  (reduce (fn [acc k]
-            (let [a (kw->sym k) b (kw->sym k)]
-              (if (= a b) (inc acc) acc)))
-          0 ks))
+      (reduce (fn [acc k]
+                  (let [a (kw->sym k) b (kw->sym k)]
+                       (if (= a b) (inc acc) acc)))
+              0 ks))
 
 ;; a MAP in head position, and a keyword-valued local — not the literal (:k m)
 (defn invoke-collections [m ks]
-  (reduce (fn [acc k] (if (m k) (inc acc) (if (k m) (inc acc) acc))) 0 ks))
+      (reduce (fn [acc k] (if (m k) (inc acc) (if (k m) (inc acc) acc))) 0 ks))
 
 (defn run [iters]
-  (let [ks clause-keys m statement]
-    (loop [i 0 acc 0]
-      (if (< i iters)
-        (recur (inc i)
-               (unchecked-add
-                acc
-                (unchecked-add
-                 (unchecked-add (clause-walk m ks) (hash-keywords ks))
-                 (unchecked-add (unchecked-add (hash-fresh-symbols ks)
-                                               (compare-symbols ks))
-                                (invoke-collections m ks)))))
-        acc))))
+      (let [ks clause-keys m statement]
+           (loop [i 0 acc 0]
+                 (if (< i iters)
+                     (recur (inc i)
+                            (unchecked-add
+                             acc
+                             (unchecked-add
+                              (unchecked-add (clause-walk m ks) (hash-keywords ks))
+                              (unchecked-add (unchecked-add (hash-fresh-symbols ks)
+                                                            (compare-symbols ks))
+                                             (invoke-collections m ks)))))
+                     acc))))
 
 (defn -main [& args]
-  (let [iters (if (seq args) (Integer/parseInt (first args)) 3000)]
-    (dotimes [_ 2] (run (quot iters 4)))                 ; warmup
-    (let [runs 3
-          ts (mapv (fn [_]
-                     (let [t0 (System/currentTimeMillis)
-                           r (run iters)
-                           el (- (System/currentTimeMillis) t0)]
-                       (when (zero? r) (println "unexpected zero"))
-                       el))
-                   (range runs))]
-      (println "runs:" ts)
-      (println "mean:" (quot (reduce + ts) runs) "ms"))))
+      (let [iters (if (seq args) (Integer/parseInt (first args)) 3000)]
+           (dotimes [_ 2] (run (quot iters 4)))                 ; warmup
+           (let [runs 3
+                 ts (mapv (fn [_]
+                              (let [t0 (System/currentTimeMillis)
+                                    r (run iters)
+                                    el (- (System/currentTimeMillis) t0)]
+                                   (when (zero? r) (println "unexpected zero"))
+                                   el))
+                          (range runs))]
+                (println "runs:" ts)
+                (println "mean:" (quot (reduce + ts) runs) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.
