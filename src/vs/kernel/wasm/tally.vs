@@ -3427,9 +3427,7 @@
      (wasm/defn- tl_floor_toss {:return :none} [d]
        (wasm/let [f :- :i32 (wasm/global-get ThreadUnsafe_TALLY_FLR)
                b :- :i32 0]
-         (wasm/when (wasm/<=u d 31)
-           (wasm/global-set ThreadUnsafe_TALLY_RMASK
-             (wasm/bit-and (wasm/global-get ThreadUnsafe_TALLY_RMASK) (wasm/- (wasm/shl 1 d) 1))))
+         ;; (the marks at d and up were cleared by the toss, inline)
          (wasm/when (wasm/zero? f) (wasm/return))
          (wasm/when (wasm/<u (wasm/i32-load (wasm/+ f 8) :memory data) d) (wasm/return))
          ;; b: the newest block below d (0 none) — reached through each tossed block's link (+4; the same block its slot 0
@@ -3498,13 +3496,16 @@
                kb :- :i32 0
                freed :- :i32 0]
          (wasm/when (wasm/bit-or (wasm/< d 1) (wasm/> d (wasm/global-get ThreadUnsafe_TALLY_DEPTH))) (wasm/return 0))
-         ;; THE READ FLOOR: the closing depths' marks, and what the floor chain kept for them, go — tested inline first, so a
-         ;; toss with an empty chain and no mark at d or above calls nothing (d <= 31: the bits d.. ; above 31 only the chain)
-         (wasm/when (wasm/bit-or (wasm/not= (wasm/global-get ThreadUnsafe_TALLY_FLR) 0)
-                                 (wasm/bit-and (wasm/<=u d 31)
-                                               (wasm/not= (wasm/bit-and (wasm/global-get ThreadUnsafe_TALLY_RMASK)
-                                                                        (wasm/bit-xor (wasm/- (wasm/shl 1 d) 1) -1)) 0)))
-           (tl_floor_toss d))
+         ;; THE READ FLOOR, inline (CP18's speed gate: every marked scope's toss called tl_floor_toss, 96 instructions): the
+         ;; closing depths' marks go — a load and a branch when none is set (d <= 31: bits d and up; above 31, bit 31 stays) —
+         ;; and the chain is dropped down to d only when its newest block's depth is d or more (a load and a branch when empty)
+         (wasm/when (wasm/not= (wasm/global-get ThreadUnsafe_TALLY_RMASK) 0)
+           (wasm/when (wasm/<=u d 31)
+             (wasm/global-set ThreadUnsafe_TALLY_RMASK
+               (wasm/bit-and (wasm/global-get ThreadUnsafe_TALLY_RMASK) (wasm/- (wasm/shl 1 d) 1)))))
+         (wasm/when (wasm/not= (wasm/global-get ThreadUnsafe_TALLY_FLR) 0)
+           (wasm/when (wasm/>=u (wasm/i32-load (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_FLR) 8) :memory data) d)
+             (tl_floor_toss d)))
          (wasm/when (wasm/>= (wasm/global-get ThreadUnsafe_TALLY_SDEPTH) d)
            (wasm/set! low (wasm/global-get ThreadUnsafe_TALLY_SCOPE))
            (wasm/block found
