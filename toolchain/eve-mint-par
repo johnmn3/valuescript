@@ -325,10 +325,10 @@ def main():
                     clo_best[rel] = (k, d)
                 continue
             if slices:   # the copy its slice FRAMED (a `module fn` line); else the first, every session's the same
-                if src in loaded:
-                    isf = '\nmodule fn ' in open(os.path.join(d, 'record'), encoding='latin1').read()
-                    if rel not in framed or (isf and not framed[rel][0]):
-                        framed[rel] = (isf, d)
+                if src in loaded:   # the session that framed it holds the most modules (a reach-framed arity is in all)
+                    nmod = open(os.path.join(d, 'record'), encoding='latin1').read().count('\nmodule ')
+                    if rel not in framed or nmod > framed[rel][0]:
+                        framed[rel] = (nmod, d)
                 continue
             if src in own:
                 # a definition two groups file (one framed by reach goes to the earliest file NAMING it, records.py, and a
