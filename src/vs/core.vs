@@ -11089,8 +11089,12 @@
 ;; reaches one of two loops, which take the operands themselves: no closure is minted per call and no vector is built
 ;; on the path that answers the new value (C4: a swap! win allocates what a reset! of the same value does not).
 ;; Each attempt reads `old` (rt-atom-peek: it marks nothing), applies f, runs the validator on THIS attempt's candidate
-;; (C9: a retry's candidate is validated too), and CASes `old` -> candidate (`js/kr.runtime_cas_BANG`, kernel kcas: ONE
-;; attempt, 1 iff the atom's version is still `old`; a won CAS advances the retire epoch exactly once, C10). A lost
+;; (C9: a retry's candidate is validated too), and CASes `old` -> candidate (rt-atom-cas-id!, kernel kcas_id: ONE
+;; attempt, 1 iff the atom's version is still `old` BY IDENTITY — Clojure's Atom.swap / resetVals compareAndSet, an
+;; AtomicReference compare; stream 7, 2026-11-23: it was the content compare of js/kr.runtime_cas_BANG (kcas), under which
+;; a swap fn that wrote a content-equal fresh value won where Clojure retries — MEASURED on CP17, kcas_displaced_old_test
+;; c: the fn ran 1 time, Clojure 2; a: +2,015 live blocks over 2,000 such rounds; a won CAS advances the retire epoch
+;; exactly once, C10). A lost
 ;; CAS re-reads and re-applies, up to 1000 retries after the first attempt -- 1001 attempts, then the IllegalStateException
 ;; below (C2: the cap is the pair leg's; a hang, which Clojure's loop gives these shapes, is not a contract here). The
 ;; lost attempt's candidate is left exactly as it is, unpublished and unreleased (C3: RE-6, js-parity X1). Every attempt
@@ -11175,7 +11179,7 @@
     (let [e (rt-epoch-pin)
           old (rt-atom-peek a)
           nv (do (rt-atom-mark! a old) (prog-h-state-pinned-apply e a f old x y n))]
-      (if (= 1 (js/kr.runtime_cas_BANG a old nv))
+      (if (= 1 (rt-atom-cas-id! a old nv))
         (do (rt-atom-mark! a nv)
             (rt-atom-retire! a old nv)
             (prog-h-state-tail e a old nv true)
@@ -11194,7 +11198,7 @@
     (let [e (rt-epoch-pin)
           old (rt-atom-peek a)
           nv (prog-h-state-pinned-apply e a f old x y n)]
-      (if (= 1 (js/kr.runtime_cas_BANG a old nv))
+      (if (= 1 (rt-atom-cas-id! a old nv))
         (do (rt-atom-retire! a old nv)
             (when (not own) (rt-atom-mark! a nv))
             (prog-h-state-tail e a old nv own))
@@ -11211,7 +11215,7 @@
           old (rt-atom-peek a)
           nv (prog-h-state-pinned-apply e a f old x y n)
           own (prog-h-state-own? f old x y q0 q1 q2)]
-      (if (= 1 (js/kr.runtime_cas_BANG a old nv))
+      (if (= 1 (rt-atom-cas-id! a old nv))
         (do (rt-atom-retire! a old nv)
             (when (not own) (rt-atom-mark! a nv))
             (prog-h-state-tail e a old nv own))
@@ -12118,7 +12122,7 @@
   (prog-h-state-validate a v)
   (loop [i 0]
     (let [old (prog-h-state-take a)]
-      (if (= 1 (js/kr.runtime_cas_BANG a old v))
+      (if (= 1 (rt-atom-cas-id! a old v))
         (do (rt-atom-mark! a v)
             (rt-atom-retire! a old v)
             (prog-h-state-notify a old v)
