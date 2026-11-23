@@ -1,7 +1,7 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-23, 2:54 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+Last updated 2026-11-23, 3:29 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
@@ -124,22 +124,39 @@ the patch is the one-word `cls.itemType`.
 | direct runner, `INLINE_SMALL=12` (`8402247b1`'s tree)* | 167–222 ms ×7 | 2,245,594,283 | cc 190 s |
 | via `vs-aot`, same switches (`e5030fd51`)* | 203–251 ms ×7 | — | 249 s |
 | + no class-init checks, `INLINE_SMALL=16 INLINE_LARGE=1` (`ddd75dba9`)* | 124–234 ms ×7 | 1,399,955,278 | 568 s |
-| + `Instance.global` inlinable, the clone fix (`6209673d9`) | **116–133 ms ×7** | 1,098,756,053 | 785 s (385 s → 209 MB of C, then cc) |
-| wasmtime 45.0.1, precompiled, VS flags, same hour | **32–40 ms ×5** | — | compile 2.6 s (earlier measure) |
+| + `Instance.global` inlinable, the clone fix (`6209673d9`) | 116–133 ms ×7 | 1,098,756,053 | 785 s (385 s → 209 MB of C, then cc) |
+| + `readGlobal`/`writeGlobal`/`memory*` always inlined, 64 MiB start heap (`fd7463949`) | 108–134 ms ×7 | 982,125,372 | 785 s |
+| + `Instance.global`, `LinearMemory.readInt`/`read` always inlined (`db9e04ba8`) | **103–131 ms ×7** (median 108) | 773,537,032 | 816 s (396 s → 221 MB of C, then cc) |
+| wasmtime 45.0.1, precompiled, VS flags, same minutes as the last row | **32–67 ms ×5** (steady 32–35) | not measurable¹ | compile 2.6 s (earlier measure) |
 
 \* Ran with the clone overrun present; the output was correct because the overrun landed in free heap.
+¹ wasmtime exits 1 under valgrind (inside its own backtrace symbolizer), so its instruction count is not known.
 
 The contract module `aot/test/args-exit.wat` (argv echo, exit argc; not a VS program), `vs-aot args-exit.wasm a b`:
 exit 3, argv = the module path as written, `a`, `b`; cold 53,736 ms (20 s → 18 MB of C, then cc), warm 6–7 ms ×3.
 wasmtime: exit 3, the same argv layout, 7–9 ms ×3. At this size the launcher's floor is at wasmtime's.
 
-**Where the 3.3× goes now** (callgrind, self cost): `Shaded.readGlobal` 22.4% (with `Instance.global` inlined into it,
-it outgrew the small cap and stays a call), the guest's own functions (`func_198` 17.6%, `func_190` 5.8%, …),
-`Shaded.memoryRead*` 5.2%, collection ~4.3% inclusive (40 collections from a 4 MiB start), the resource decode ~5%.
-The build after `fd7463949` always-inlines `Shaded.readGlobal`/`writeGlobal`/`memory*` and starts the heap at 64 MiB.
+**Where the remaining ~3× goes** (callgrind on the last row, self cost): no Endive or runner helper is a call any
+more. The guest's own functions are most of it (`func_198` 25.1%, `func_190` 9.1%, `func_759` 5.7%, …). `memset`
+(8.1%) is the guest's own `memory.fill` (its callers are guest functions): work wasmtime does too. The sister's
+resource table decodes the 328 KB `.meta` from string constants (`ByteArrayInputStream.read`, `ByteArrayOutputStream
+.write`, `Arrays.copyOf`, `String.charAt`, `teavm_registerString`: 8.4%). Whether the guest code itself is slower
+than wasmtime's, instruction for instruction, is not known (¹).
 
-**Cold cost is the weak side of the shape.** Inlining grew the C from 111 MB to 209 MB, the build system's TeaVM
-step from 57 s to 385 s, and the first launch of p.wasm to 785 s. It is paid once per module (the C) and once per
+How the always-inline list got there, measured: `readGlobal`/`writeGlobal`/`memory*` first (`fd7463949`) moved the
+cost into `Instance.global` (19.2%, judged small-only once `readGlobal` was inlined) and left `LinearMemory`'s loads
+calls (4.4%); the 64 MiB start heap changed nothing measurable. Adding `Instance.global` and `LinearMemory.read*`
+/`write*` by prefix (`3dc07e4f7`) ran TeaVM out of its 12 GB heap after 272 s (`OutOfMemoryError` in `PhiUpdater`):
+the prefixes took the bulk methods too. Exact names (`db9e04ba8`) built. The failed build also exposed a launcher
+defect: each later launch of the module started the same failing build again. A key with a `.failed/build.log` now
+stops at once (exit 72, naming the log); `VS_AOT_RETRY=1` builds it again.
+
+**Config A on the current tree** (WasmGC under Node, `LinearMemory` on its per-target allocators, the new `Runner`):
+7/7 print `add3 42` / `kerr 7` / `exit 0`; 404–565 ms wall, `_start` 209–258 ms; as before the move (best 448 ms,
+`_start` 240 ms).
+
+**Cold cost is the weak side of the shape.** Inlining grew the C from 111 MB to 221 MB, the build system's TeaVM
+step from 57 s to 396 s, and the first launch of p.wasm to 816 s. It is paid once per module (the C) and once per
 host (the cc), but it is paid.
 
 ## Runner speed — 107.7 s → ~0.45 s; plateaued about 9× short of wasmtime under Node (operator, 2026-11-23)
