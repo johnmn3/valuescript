@@ -35,7 +35,9 @@ public class DefaultInliningStrategy implements InliningStrategy {
     // spike patch: also into callers past the total budget (-Dteavm.inline.smallIntoLarge=true)
     static final boolean SMALL_INTO_LARGE = Boolean.getBoolean("teavm.inline.smallIntoLarge");
     // spike patch (docs/chicory-selfhost/STATUS.md, native runner): methods that always inline, whatever their size,
-    // into any caller the inliner visits (depth still bounded): -Dteavm.inline.always=<ClassSuffix>.<methodPrefix>,...
+    // into any caller the inliner visits (depth still bounded): -Dteavm.inline.always=<ClassSuffix>.<method>,...
+    // where <method> is an exact name, or a prefix when it ends in '*'. (Prefix-only matching took LinearMemory's
+    // bulk read/write methods along with its hot loads, and TeaVM ran out of a 12 GB heap.)
     // For Endive's per-program helpers (spike.aot.<P>MachineShaded.readGlobal, .memory*): with Instance.global
     // inlined into it, readGlobal outgrew the small-method cap and stayed a call on every global read — 22.4% of the
     // native p.wasm run's instructions.
@@ -45,8 +47,11 @@ public class DefaultInliningStrategy implements InliningStrategy {
     static boolean isAlways(MethodReference method) {
         for (var entry : ALWAYS) {
             int dot = entry.lastIndexOf('.');
-            if (method.getClassName().endsWith(entry.substring(0, dot))
-                    && method.getName().startsWith(entry.substring(dot + 1))) {
+            String name = entry.substring(dot + 1);
+            boolean match = name.endsWith("*")
+                    ? method.getName().startsWith(name.substring(0, name.length() - 1))
+                    : method.getName().equals(name);
+            if (match && method.getClassName().endsWith(entry.substring(0, dot))) {
                 return true;
             }
         }

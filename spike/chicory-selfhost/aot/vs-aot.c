@@ -234,6 +234,15 @@ int main(int argc, char **argv) {
 
   if (!exists(runner)) {
     if (!exists(allc)) { /* tier 3: the build system makes the universal C */
+      char failed[4200];
+      const char *retry = getenv("VS_AOT_RETRY");
+      snprintf(failed, sizeof failed, "%s.failed" SEP "build.log", keydir);
+      if (exists(failed) && !(retry && !strcmp(retry, "1"))) {
+        /* a build of this module with this toolchain failed: deterministic, so not re-run on every launch */
+        fprintf(stderr, "vs-aot: this module's build failed earlier (log %s); VS_AOT_RETRY=1 builds it again\n",
+                failed);
+        return 72;
+      }
       build = getenv("VS_AOT_BUILD");
       if (!build || !*build) build = VS_AOT_BUILD_DEFAULT;
       snprintf(cmd, sizeof cmd, "\"%s\" \"%s\" \"%s\"", build, argv[1], keydir);
