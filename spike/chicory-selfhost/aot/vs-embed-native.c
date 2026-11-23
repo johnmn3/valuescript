@@ -1345,8 +1345,18 @@ static char *serve_frame(char *json) {
 
 /* THE READ POINT: the image's fd_read. fd 0 is this embedder's — the session waits here for its next request, and
  * loads and calls run here, on the image's thread, between two requests; every other fd is WASI's own (vs-load's) */
+static int32_t img_fd_read0(vs_inst *I, int32_t iovs_p, int32_t niov, int32_t pn);
 static int32_t img_fd_read(vs_inst *I, int32_t fd, int32_t iovs_p, int32_t niov, int32_t pn) {
   if (fd != 0) return w_fd_read(I, fd, iovs_p, niov, pn);
+  /* the read point is the embedder's own code: a fault here is the embedder's, never a guest trap (each guest call
+   * from here re-arms under pcall) */
+  int was = session_thr.host.armed;
+  session_thr.host.armed = 0;
+  int32_t r = img_fd_read0(I, iovs_p, niov, pn);
+  session_thr.host.armed = was;
+  return r;
+}
+static int32_t img_fd_read0(vs_inst *I, int32_t iovs_p, int32_t niov, int32_t pn) {
   if (pending_frame) {
     char *fr = pending_frame;
     pending_frame = NULL;
@@ -1722,8 +1732,8 @@ int main(int argc, char **argv) {
   if (!img_I->memory || !img_I->memory->shared) die("the image defines no shared memory");
   img_mem = img_I->memory;
   long long t3 = now_ns();
-  fprintf(stderr, "vs-embed-native: image ready: toolchain %lld ms, dlopen %lld ms, instantiate %lld ms (%u functions)\n",
-          (t1 - t0) / 1000000, (t2 - t1) / 1000000, (t3 - t2) / 1000000, img_mod->d->nfuncs);
+  fprintf(stderr, "vs-embed-native: image ready: toolchain %lld us, dlopen %lld us, instantiate %lld us (%u functions)\n",
+          (t1 - t0) / 1000, (t2 - t1) / 1000, (t3 - t2) / 1000, img_mod->d->nfuncs);
   struct sigaction sa;
   memset(&sa, 0, sizeof sa);
   sa.sa_sigaction = on_fault;
