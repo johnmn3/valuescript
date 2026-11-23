@@ -17980,6 +17980,16 @@
      ;; byte of an immediate). Then the publish / adopt bodies over what is left (image global k <-> TCB + IMAGE + 4k).
      ;; MEASURED before (probe pair 3, 692d8e45): the image read before the trim held 8,906 globals for hello (transform.py
      ;; 899) and scope_threads_test answered 6 of 14 tests wrong at 1 and 4 workers (nil / 0 future results)
+     ;; is linked funcidx f one of THE BOOT SNAPSHOT's three functions (M+64 / +68 / +72, -1 when none)? They are `_start`
+     ;; again — vs_boot its relocations, vs_run its run, vs_restore every global it set, from the snapshot area, on main —
+     ;; so the image test reads them as it reads the driver: not "another reached body". MEASURED before (probe pair over
+     ;; d5862b0a49, D4's 3314983067 in): a mesh link's sidecar read "image_globals": 0 (CP17 1,237; the same tree relinked
+     ;; with CP17's boot records 1,241): vs_restore sets every mutable global, so every image global read as per-thread
+     ;; state and left the image, workers adopted none of main's globals, and a core fn value invoked on a worker tripped —
+     ;; (pmap inc …), (fold 50 + + …), vanilla 1BRC on the mesh (RUN-TRIP form 17 / worker trapped)
+     (wasm/defn- lk_mesh_snapf {:raw-memory true} [M f]
+       (wasm/bit-or (wasm/= f (wasm/i32-load M :offset 64))
+         (wasm/bit-or (wasm/= f (wasm/i32-load M :offset 68)) (wasm/= f (wasm/i32-load M :offset 72)))))
      (wasm/defn- lk_mesh_image {:return :none :raw-memory true} [L drv]
        (wasm/let [M 0 tb 0 nimp 0 nt 0 nd 0 i 0 p 0 e 0 x 0 g 0 bm 0 ng 0 arr 0 n 0 k 0 j 0 b 0 q 0 a 0 mf 0]
          (wasm/set! M (wasm/i32-load L :offset 1004))
@@ -17995,7 +18005,8 @@
          (wasm/block fd
            (wasm/loop fl
              (wasm/br-if fd (wasm/>=u i nd))
-             (wasm/when (wasm/bit-and (lk_live_f L i) (wasm/not= (wasm/+ i nimp) drv))
+             (wasm/when (wasm/bit-and (lk_live_f L i)
+                          (wasm/bit-and (wasm/not= (wasm/+ i nimp) drv) (wasm/zero? (lk_mesh_snapf M (wasm/+ i nimp)))))
                (wasm/set! p (lk_optr L i))
                (wasm/set! e (wasm/+ p (lk_olen L i)))
                (wasm/set! x (lk_rdu L p))   ;; past the locals: (count, type) x n
