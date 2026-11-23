@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ctor-class-name
 source src/vs/analyzer.vs
 span sha256:053594ca349b4c2a9c800273a05ad3a2ed9e187c03d78b1fd55aede27551982e 525
-order 734
+order 739
 module fn fn.wasm sha256:542fb31005b124bddf370a2982ee003db9ea39afb65cf95e6c3b5a3e90c11b20 1403 kind=1
 leaf fn 0 "/"
 leaf fn 1 "str"

@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 341 2 2 11 2 20
-350 2 -2 9 0 34
+350 2 2 3 3 44
 352 2 3 9 3 30 vs.core/prog-h-derefable?
 926 2 3 5 3 43
 928 2 3 31 3 40

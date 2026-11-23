@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/try-default-catch?
 source src/vs/analyzer.vs
 span sha256:32fd35f2d1678a9b519ce5005a10a6fff16c274d3fe6567b90f0bba905886970 433
-order 1077
+order 1082
 module fn fn.wasm sha256:772d140a4e120fc1c31da483c5a58d644f58a60e87252c28ef3df26cfd4f6245 1620 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

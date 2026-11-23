@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-type-part
 source src/vs/analyzer.vs
 span sha256:5a27ec93d29959fb9e728956edebfcc1151b7902e2fc40e35bda9423e8fd6cde 937
-order 1036
+order 1041
 module fn fn.wasm sha256:841df5a33f769e5a03068d1b3e160ccda3ef742422b3ac1852e6a650d2aa2fa9 2653 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "less-than"

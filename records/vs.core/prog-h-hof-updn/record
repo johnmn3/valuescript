@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-updn
 source src/vs/core.vs
 span sha256:7fe4fe39ea93d24d0b49fb9f962410aa861b357295649b65b6100375f59c84a9 1049
-order 426
+order 319
 module fn fn.wasm sha256:84fe472555e6a2335670461129d3e5bf064244f818c969345333c9a8ec1906bf 1241 kind=1
 module clo-df04a611ad01995f clo-df04a611ad01995f.wasm sha256:730261f614a654d1f0378948a46a37e3e5b5a0aa907427c1372c95e3585470b3 882 kind=1 cid=clo-df04a611ad01995f capc=2 argc=1
 leaf fn 0 "values-equal"

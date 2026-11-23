@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-swap-stmt4
 source src/vs/core.vs
 span sha256:86d47c328ace0703286db2ca79f3b1f639648fbeb964b975096592afcefd2e57 182
-order 719
+order 525
 module fn fn.wasm sha256:59ad2b0e1be40818734bd06a23fe09ea76df01bfab255a9609d74baf987133b1 1211 kind=1
 leaf fn 0 "vs.core/rt-known-swap-fn?"
 leaf fn 1 "vs.core/rt-clo-name"

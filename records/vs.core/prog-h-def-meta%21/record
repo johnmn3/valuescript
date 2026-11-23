@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-def-meta!
 source src/vs/core.vs
 span sha256:2107723d9f7ffef836b4012540d05a1f08c2d2ce81851305799733c71bcf6caa 147
-order 612
+order 445
 module fn fn.wasm sha256:7058e4b2ee98be60540a7f53c19642731a9075c38f52c995c50e673fb250feb0 622 kind=1
 leaf fn 0 "vs.core/rt-var-meta!"
 leaf fn 1 "\x02:dynamic"

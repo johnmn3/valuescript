@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-defmacro-expansion
 source src/vs/analyzer.vs
 span sha256:620bcf9ecb3f0da1e28b48e80a2ae054827c66d7399f72a666a14e9746734dd4 1177
-order 1136
+order 1141
 module fn fn.wasm sha256:6dedbf8ae1401c43dba8b90620316be75795455459b917ee6d2012b5725eecbb 3542 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

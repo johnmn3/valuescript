@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/deferred-text-of
 source src/vs/core.vs
 span sha256:ca64811c26ef72e24d9946c21096a4c3ef9c7987f7c47a1d79e139aa66ab71be 162
-order 1451
+order 1025
 module fn fn.wasm sha256:982d111b10ed8dcb8d4a6abcbdd843c818c5c6d13339fec47af98fdc24e19b89 817 kind=1
 leaf fn 0 "vs.core/file-range-of"
 leaf fn 1 "vs.core/rt-nil?"

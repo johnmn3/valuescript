@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--chars--1
 source src/vs/core.vs
 span sha256:44d855eff764c8aa27c02b8aa2df33cb0d932e09b25b5fa35a44b8bc1d3edcdd 234
-order 1242
+order 887
 module fn fn.wasm sha256:919634456e6b19d7ac10cbc7acd93b5150e859a52eb981e1d311b7256a9535d1 928 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"

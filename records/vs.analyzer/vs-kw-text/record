@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-kw-text
 source src/vs/analyzer.vs
 span sha256:7cb94728650319d63b4a2fab44e92189e0a554e558349e0113fea6d4a7c88f54 126
-order 825
+order 830
 module fn fn.wasm sha256:543b9f297f9bcfe44929c15940a0be7f2bfca0c5a55c81200794d5ac2306868f 695 kind=1
 leaf fn 0 "name"
 leaf fn 1 "vs.analyzer/vs-form-to-string"

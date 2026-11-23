@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/compare-and-set!
 source src/vs/core.vs
 span sha256:106eea38182a4070ffe287a837aed9e3fc3a3f1987538c2f36690568a2b7e074 472
-order 27
+order 9
 module fn fn.wasm sha256:490ea92d69a130bb3896636ab18c063ac26a69049ea00d06ce474f3223a443c6 422 kind=1
 leaf fn 0 "compare-and-set!"
 leaf fn 1 "vs.core/-atom-check!"

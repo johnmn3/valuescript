@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-prim-size
 source src/vs/analyzer.vs
 span sha256:7462f14dedd356c627244d84c26a640c936bf5aaad0936594541fef4226794fc 62
-order 636
+order 641
 module fn fn.wasm sha256:93387eb459dc0d5c209825f5b2b4cee1fdae85e0d85183997ade285493c6f8f2 444 kind=1
 leaf fn 0 "f64"
 leaf fn 1 "values-equal"

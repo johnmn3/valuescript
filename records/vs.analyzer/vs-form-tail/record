@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-form-tail
 source src/vs/analyzer.vs
 span sha256:4b7bcca24efe37a6987f5d9a35f536638394d2623a44cf5f4d35589d1ec1ee52 187
-order 821
+order 826
 module fn fn.wasm sha256:47eb5d1517a640db486904be585917ca0a6b29ca83464c8e0e9e037cfbe013df 724 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

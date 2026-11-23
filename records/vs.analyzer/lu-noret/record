@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-noret
 source src/vs/analyzer.vs
 span sha256:81580c9c180b984e733c455bd960936fa98d789f0d25e78e384f7fc7dd54d330 25
-order 1211
+order 1216
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
 leaf value 0 "atom"
 layout none

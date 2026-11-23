@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-synth-unsupported-stub
 source src/vs/analyzer.vs
 span sha256:a627f51dbc404ea36b16321aa2db65be741d7fd80fe6cb026cb31835ddfbe29d 651
-order 746
+order 751
 module fn fn.wasm sha256:a6ce35cb4a1eb8c8b0912e388b0412dec749f050fa28fa768267fec99fb80fef 1085 kind=1
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"

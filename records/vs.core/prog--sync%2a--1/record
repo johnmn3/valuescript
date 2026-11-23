@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--sync*--1
 source src/vs/core.vs
 span sha256:57eb93aa1aee8003ff91ff99da395ee96b620ce641d24e9aaaf7226a3727d205 371
-order 813
+order 588
 module fn fn.wasm sha256:fdcdc0f976ddbdaab963a665a62538c33dd0f895d4cc64ca39850123356a6d3c 951 kind=1
 module clo-55c97f8fd903bad8 clo-55c97f8fd903bad8.wasm sha256:abe1f17bb228451d0784964d8d7b1f65cb1fa820a17d5c0c44fe086a21bb94e2 356 kind=1 cid=clo-55c97f8fd903bad8 capc=1 argc=0
 leaf fn 0 "vs.core/rt-txn"

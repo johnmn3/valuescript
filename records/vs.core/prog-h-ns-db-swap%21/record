@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ns-db-swap!
 source src/vs/core.vs
 span sha256:e00f20a297dd01ae533ee2ca6c0c2b5c11ec9c459aa839f85bd8706d76281a27 70
-order 893
+order 643
 module fn fn.wasm sha256:af82ffa76ab7ca3e526d292b9a2db0cd5f52edc1b99a0a3e935f8aadf6dd4b83 722 kind=1
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "nss"

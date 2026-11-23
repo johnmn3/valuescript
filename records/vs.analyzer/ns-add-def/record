@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-add-def
 source src/vs/analyzer.vs
 span sha256:8abc96b7d9797f9fa74d8917a643dd4c9d7422072671d32d71513ec43c55bfa1 873
-order 727
+order 732
 module fn fn.wasm sha256:b2475f4e0304a5a0a7d6d99044bef90965f1beb72a42f7709aa21a8770efa53d 728 kind=1
 leaf fn 0 "vs.analyzer/check-reserved-name"
 leaf fn 1 "--vs-m0use/"

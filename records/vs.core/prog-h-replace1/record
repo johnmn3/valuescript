@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-replace1
 source src/vs/core.vs
 span sha256:34c75316e3e5064beb8c6bfb1aee7cdeaebe95b6cdaa6795aefbcdbf80325030 96
-order 1158
+order 830
 module fn fn.wasm sha256:055bf85d59d07083b749cd725f4883853fe02053fa3504ca4d6570c411719ae5 1106 kind=1
 leaf fn 0 "vs.core/prog--find--2"
 leaf fn 1 "vs.core/rt-nil?"

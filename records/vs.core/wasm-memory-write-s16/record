@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/wasm-memory-write-s16
 source src/vs/core.vs
 span sha256:fae199a689d6c2112098cf384ff83697e940d842e552fbde310c48eae4f0bdfb 88
-order 1777
+order 1275
 module fn fn.wasm sha256:4f5f4391bf9e456ca9edb27764f9ad79bc547a65e9036efc30a8f68603c576df 488 kind=1
 leaf fn 0 "vs.core/wasm-mem-base"
 leaf fn 1 "mmap/u16!"

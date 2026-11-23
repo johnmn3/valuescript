@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-sync-form
 source src/vs/analyzer.vs
 span sha256:c2acb5ed4401e58d9af701b77bbf2658b1e3b938b077fd00cff75c5e1c1fe7d7 854
-order 1005
+order 1010
 module fn fn.wasm sha256:f8ff194c67399cf8b76dbe42500956e913c4e0819724fb42a0c29ac9cdc0f6d1 2643 kind=1
 leaf fn 0 "locking"
 leaf fn 1 "values-equal"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wm-valtypes
 source src/vs/analyzer.vs
 span sha256:b192357abb2a417d4bd5e989fa7a169a3ab9b95bd18845c01143b1314013c120 215
-order 755
+order 760
 module fn fn.wasm sha256:7e3039714511744212fe9ef58c6f39cb2e066f18dcf2c8e4a2cf7baf199d86a5 1331 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.reader/cursor-peek-byte"

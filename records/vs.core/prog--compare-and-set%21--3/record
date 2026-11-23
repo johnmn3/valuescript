@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--compare-and-set!--3
 source src/vs/core.vs
 span sha256:2855f3b14cb0e090ada852154841b8aec49b1d5c86ff7b2173c7737c9c5071eb 203
-order 722
+order 528
 module fn fn.wasm sha256:b2176ace60398fad0227f99fede42b2b0a63fc445544846d54c2b8ea0f2b26c8 658 kind=1
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/prog-h-state-cas-fn"

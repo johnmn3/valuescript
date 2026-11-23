@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/catch-class-name
 source src/vs/analyzer.vs
 span sha256:196236fead67d8dd35410169e7bfa5b2e0a36588d57829abd126562a19872bb1 525
-order 1081
+order 1086
 module fn fn.wasm sha256:2107de238f464e133615234194076748632e65fc7d002d82a8dedec325fcad34 1671 kind=1
 leaf fn 0 "js"
 leaf fn 1 "values-equal"

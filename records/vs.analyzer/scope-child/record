@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/scope-child
 source src/vs/analyzer.vs
 span sha256:f1699987923cff48727522fd2d122e5541ea66f0fd7e355a0e522a84a4da1bf3 53
-order 721
+order 726
 module fn fn.wasm sha256:bf41ecdfed5627f9ad8a6c0387a39624c9a53b66acf34ba5dc855e03b9894936 357 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-child"
 layout none

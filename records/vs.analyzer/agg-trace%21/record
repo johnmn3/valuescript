@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-trace!
 source src/vs/analyzer.vs
 span sha256:c2cad04e04ae81b3efd1a9c45e00d78f42fecf086b5250e1fac5f9afcf46b5fc 441
-order 343
+order 348
 module fn fn.wasm sha256:43835c1c4fcb3387d5d3218c01151070df96f5bf997f163edde2be4c0c3c36dd 1035 kind=1
 leaf fn 0 "VS_F5_TRACE"
 leaf fn 1 "System/getenv"

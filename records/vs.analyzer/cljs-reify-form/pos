@@ -1,18 +1,13 @@
 == fn
 vs-pos 1 relative
 329 2 2 13 2 34 vs.analyzer/java-reify-site!
-334 2 -96 54 -96 69
 340 2 -3 40 -3 63
-490 2 -96 54 -96 69
-521 2 -185 97 -185 112
-540 2 -96 54 -96 69
+490 2 2 13 2 34 vs.analyzer/java-reify-site!
 596 2 -5 26 -4 85 vs.analyzer/__vs-jsConcat
 598 2 3 13 3 44
 607 2 -5 26 -4 85 vs.analyzer/__vs-jsConcat
-609 2 -94 76 -94 92
+609 2 4 38 4 60
 672 2 4 61 4 83
-702 2 -91 56 -91 76
-714 2 4 61 4 83
 735 2 5 38 5 66
 754 2 -4 41 -4 84 vs.analyzer/form-slice
 773 2 -5 56 -5 73

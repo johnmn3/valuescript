@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--interleave--6
 source src/vs/core.vs
 span sha256:1852d898f2f01c73d564ff121bcfe40c5bdfde87daa9e7595132e6fae49b1add 90
-order 544
+order 398
 module fn fn.wasm sha256:9d07568d6f42ec799df285a4975807e1082ba41bceedeba62ed1efbd1a7c4475 441 kind=1
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-vconj-lin"

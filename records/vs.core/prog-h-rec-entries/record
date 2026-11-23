@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-rec-entries
 source src/vs/core.vs
 span sha256:9ec3b18876030d202b301b3dec53c9f2c6c6e4efe09f4ea1cce8c4053287eec8 548
-order 1023
+order 712
 module fn fn.wasm sha256:1aaee71ff6f049c88343c85a23003b8c52f8ad0f6709d76f809323db609913e6 1731 kind=1
 leaf fn 0 "vs.core/rt-vec-in?"
 leaf fn 1 "vs.core/-c2-nth2"

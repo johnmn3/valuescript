@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-use-op-form
 source src/vs/analyzer.vs
 span sha256:b0df0bde9ee5b81612cd0ca27fb00ab8abdd56c2fea6ad681ca4d96702c53298 750
-order 1175
+order 1180
 module fn fn.wasm sha256:e0be89698bc85cd15477110285db1b9fb8293b6229d8fdc787aae544f300e706 3576 kind=1
 leaf fn 0 "vs.analyzer-scope/ns-qual-name"
 leaf fn 1 "form-count"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-pa-cap!
 source src/vs/analyzer.vs
 span sha256:2419b3c349d7ca9101b18fd1ea399809373bdd5483b6f3c5a61d4db3bdab81fe 1362
-order 306
+order 311
 module fn fn.wasm sha256:87112d598593aac4e595e392eb72e496d494df236629cd457f4088500ba55cc4 2118 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "/"

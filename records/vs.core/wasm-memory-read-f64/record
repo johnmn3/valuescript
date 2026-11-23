@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/wasm-memory-read-f64
 source src/vs/core.vs
 span sha256:09ebe1b3a24a6d7bb362751568a7a843c454ffc0f6b2e9f7ddb465479302bd88 78
-order 1788
+order 1286
 module fn fn.wasm sha256:fe9ace3ea41a51cc80d91ad6fb99464d93a2732fd5d10df13af34dad5bdd4e61 480 kind=1
 leaf fn 0 "vs.core/wasm-mem-base"
 leaf fn 1 "mmap/f64"

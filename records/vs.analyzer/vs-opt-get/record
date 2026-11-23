@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-opt-get
 source src/vs/analyzer.vs
 span sha256:3cbb68b03f8428731c010f21f632226a66a09ec13da07d46b25e145d2ce6384e 441
-order 826
+order 831
 module fn fn.wasm sha256:92a4659b714fc9ce54ef49ec61361c9448d5ee74e1e3c81dfec894ee3b199404 1878 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "less-than"

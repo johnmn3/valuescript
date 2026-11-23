@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-reduce-educ
 source src/vs/core.vs
 span sha256:5fd4016a2b2fc7e2b84a356acb89288c56e4e4eb093f732f548a2bba8f529c62 251
-order 378
+order 272
 module fn fn.wasm sha256:c0131589a4d131c030d7b8b77f464fcb24d60c64c13563f296e295b6fb8fcd08 712 kind=1
 leaf fn 0 "vs.core/prog--completing--1"
 leaf fn 1 "vs.core/prog--transduce--4"

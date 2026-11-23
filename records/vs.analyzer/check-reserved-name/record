@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/check-reserved-name
 source src/vs/analyzer.vs
 span sha256:62ee0ed21dfd70c84dab40fe26c7dabbbe6a6efb881f91d24608fd025941ff8d 318
-order 958
+order 963
 module fn fn.wasm sha256:867988861d4b97ab91de68751a6b1f76cab05ed60cf6e558bbe76e37aa610915 2814 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs.analyzer/reserved-name-message"

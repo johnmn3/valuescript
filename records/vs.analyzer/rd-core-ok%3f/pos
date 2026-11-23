@@ -1,6 +1,12 @@
 == fn
 vs-pos 1 relative
 339 2 2 7 2 26 vs.analyzer/rd-binders-ok?
+450 2 -58 82 -58 117
+577 2 -148 41 -148 99 vs.analyzer/f6-direct-is-sym?
+584 2 -58 82 -58 117
+591 2 -155 33 -155 50
+642 2 -58 82 -58 117
+891 2 2 7 2 26 vs.analyzer/rd-binders-ok?
 977 2 2 3 28 11
 979 2 -2 3 -2 76
 1088 2 3 5 27 13

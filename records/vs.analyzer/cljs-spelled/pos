@@ -1,13 +1,29 @@
 == fn
 vs-pos 1 relative
-391 2 -15 49 -15 67 vs.analyzer/cljs-lowering?
+391 2 2 12 2 31 vs.analyzer/cljs-lowering?
+496 2 -141 56 -141 76
+505 2 2 12 2 31 vs.analyzer/cljs-lowering?
 597 2 2 7 2 87 and
-683 2 -14 9 -14 25
+652 2 -143 24 -143 40
+657 2 2 7 2 87 and
+683 2 2 51 2 82
 692 2 2 32 2 86 vs.analyzer/cljs-reserved-in?
-694 2 -16 9 -16 24
-699 2 2 32 2 86 vs.analyzer/cljs-reserved-in?
+759 2 -143 41 -143 66
+761 2 -144 40 -144 60
+771 2 -143 41 -143 66
+772 2 2 32 2 86 vs.analyzer/cljs-reserved-in?
+862 2 -139 56 -139 67
+874 2 2 32 2 86 vs.analyzer/cljs-reserved-in?
+887 2 -145 49 -145 67
+912 2 2 32 2 86 vs.analyzer/cljs-reserved-in?
+918 2 -154 33 -154 82
+1008 2 2 32 2 86 vs.analyzer/cljs-reserved-in?
+1094 2 -146 70 -146 86
+2013 2 2 32 2 86 vs.analyzer/cljs-reserved-in?
+2281 2 -147 85 -147 106
+2516 2 2 32 2 86 vs.analyzer/cljs-reserved-in?
 2524 2 2 7 2 87 and
-2608 2 2 3 2 109
+2608 2 -146 21 -146 39
 2610 2 2 88 2 105
-2624 2 2 3 2 109
+2624 2 -146 21 -146 39
 2628 0 0 0 0 0

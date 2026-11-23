@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog-h-tuple-lit5
 source src/vs/core.vs
 span sha256:0ddbc9b60c3fa42bcbcaa4cb929681edead181f227eb80a265f7b10347527a12 526
-order 1404
-module fn fn.wasm sha256:de272257b1146e8b2cfa1fc793374e08e52eca31172d20497212cf51bf3e62db 3976 kind=1
+order 984
+module fn fn.wasm sha256:65568d1a85e9d66fb3faea00453caec5e5b967a27d6ee358fb18b44c8b832d66 3085 kind=1
 leaf fn 0 "vs.core/rt-nkind"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-vec0"

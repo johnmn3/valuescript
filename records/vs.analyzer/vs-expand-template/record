@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-expand-template
 source src/vs/analyzer.vs
 span sha256:ffa7712171170aedbac41874c02a38f9463c8176a0e47e5353c99e8ed067b0bf 1436
-order 718
+order 723
 module fn fn.wasm sha256:eac4c06250466f744a99a85e378d3c98caac18fec70b5d14ed6e35b241e1c03f 2784 kind=1
 module clo-9297d01e7f082ea7 clo-9297d01e7f082ea7.wasm sha256:16259ffc50dd9ea452a2a7b19314a224162fc8f68c11aeb6c5279027d3cdd461 363 kind=1 cid=clo-9297d01e7f082ea7 capc=1 argc=1
 leaf fn 0 "vs.analyzer/template-bindings-has?"

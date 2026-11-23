@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-find-reduce
 source src/vs/analyzer.vs
 span sha256:69068b2176b76348dfafd0a9860f444133bc8cd8288b29797962a5d5fcaaf33c 707
-order 351
+order 356
 module fn fn.wasm sha256:ce7f29a6608c1e49b38f7179196c9ecc68087d8b85c144ddd7ad992f363ebae2 2067 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

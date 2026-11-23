@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-type-or-bare
 source src/vs/analyzer.vs
 span sha256:3cb56e0ddee08d7e3ffeaadc9131aa46b93689a970726aaec7bc29270bc64072 90
-order 890
+order 895
 module fn fn.wasm sha256:211c062a74036bc5b2b422bb5a8aa0901d2bbff38430dc2930aeff95c0ef0813 682 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "param"

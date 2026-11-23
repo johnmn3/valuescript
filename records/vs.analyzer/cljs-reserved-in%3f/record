@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-reserved-in?
 source src/vs/analyzer.vs
 span sha256:a6c1629fab463a6805bfd363351ca0d6748dc622d0d090bff4ec333088a1de0e 177
-order 1044
+order 1049
 module fn fn.wasm sha256:b6796fae30c4a9b1a48e56708a29c88d45250f5446876853938bb864dd4f8adb 2289 kind=1
 leaf fn 0 "vs."
 leaf fn 1 "syntax-quote"

@@ -42,8 +42,6 @@ vs-pos 1 relative
 3588 2 -25 11 -25 39 vs.analyzer/vs-with-loc
 3590 2 25 61 25 83
 3599 2 -25 11 -25 39 vs.analyzer/vs-with-loc
-4108 2 -38 96 -38 110
-4110 2 -25 11 -25 39 vs.analyzer/vs-with-loc
 4207 2 4 5 31 34 cond
 4208 2 -24 13 -24 48
 4324 2 4 5 31 34 cond
@@ -51,8 +49,6 @@ vs-pos 1 relative
 4676 2 27 9 27 86 vs.analyzer/vs-with-loc
 4678 2 27 58 27 80
 4687 2 27 9 27 86 vs.analyzer/vs-with-loc
-4693 2 -102 11 -102 28
-4783 2 27 9 27 86 vs.analyzer/vs-with-loc
 5295 2 4 5 31 34 cond
 5296 2 28 7 28 23
 5423 2 4 5 31 34 cond
@@ -62,7 +58,5 @@ vs-pos 1 relative
 5786 2 29 9 29 86 vs.analyzer/vs-with-loc
 6394 2 4 5 31 34 cond
 6395 2 31 9 31 33 vs.analyzer/vs-unported-throw
-6400 2 -39 45 -39 59
-6433 2 31 9 31 33 vs.analyzer/vs-unported-throw
 6738 2 4 5 31 34 cond
 6747 0 0 0 0 0

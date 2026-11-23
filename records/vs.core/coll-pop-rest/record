@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/coll-pop-rest
 source src/vs/core.vs
 span sha256:1ca083f381ce3cd4c688de096f145b01c2aeb6c7d64163625de530ff1f404930 998
-order 155
+order 84
 module fn fn.wasm sha256:120075cac719befb68a1ec985179f107313f50db9fcee4f26c50dcce999e6460 2641 kind=1
 leaf fn 0 "js/Array.isArray"
 leaf fn 1 "_type"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--with-redefs-fn--2
 source src/vs/core.vs
 span sha256:b902d85021ca436d47015d10ccbfbbe0996f45fb83acb027c85c2d44b170a18a 371
-order 627
+order 451
 module fn fn.wasm sha256:d654e9d0c34c1ab630baac34e15536017904ef4672136ae9824de8588ea48448 1401 kind=1
 module clo-ee2983d5dcad2f34 clo-ee2983d5dcad2f34.wasm sha256:8f1a229bcd2537b880ab779375e78b2b9d9c5687b293b5a1cfb439331c6c1c80 347 kind=1 cid=clo-ee2983d5dcad2f34 capc=1 argc=0
 module clo-52924f9b060b7c44 clo-52924f9b060b7c44.wasm sha256:b5ca734e3a527970979a9c7000167027482bbbbaca0bce6c6a78e2ce2381f2c6 738 kind=1 cid=clo-52924f9b060b7c44 capc=3 argc=0

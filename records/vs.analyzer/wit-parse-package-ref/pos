@@ -22,9 +22,9 @@ vs-pos 1 relative
 897 2 6 7 12 40 cond
 898 2 9 14 9 27
 912 2 9 9 9 45 and
-914 2 -15 30 -15 118
+914 2 -25 70 -25 89 vs.analyzer/wit-parse-node
 998 2 9 28 9 44 vs.analyzer/wit-keyword?
-1324 2 -15 30 -15 118
+1324 2 -25 70 -25 89 vs.analyzer/wit-parse-node
 1328 2 9 9 9 45 and
 1408 2 6 7 12 40 cond
 1410 2 9 46 9 70 vs.analyzer/wit-parse-result

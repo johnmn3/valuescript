@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--make-array--&
 source src/vs/core.vs
 span sha256:068a3b1e3f121b611c9e296a6471c20b90bbf49cd1fc085a5000ced9244a852b 126
-order 574
+order 413
 module fn fn.wasm sha256:70b02c9d8442a6f90f8bbd984f7e7f80d1dc403593a5bb080e865ea5cb56b94e 552 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-num?"

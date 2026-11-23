@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--nnext
 source src/vs/core.vs
 span sha256:6b81895e51f0f2792fc2333967ebee92ca4dac07a4f9968ebabb7b38d704b3a0 50
-order 172
+order 94
 module fn fn.wasm sha256:5eb9fe8a96b80c673433d7ede55d633219fe3a8c18c22617b17f8820a2c61c61 353 kind=1
 leaf fn 0 "vs.core/prog--next"
 layout none

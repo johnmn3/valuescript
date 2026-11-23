@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--interpose--2
 source src/vs/core.vs
 span sha256:fcb2917c51ee66766f9cfc9c829334b15b58cb7cc23d227a43570fe96d86d0c0 65
-order 404
+order 297
 module fn fn.wasm sha256:16f9181969cf9a69deb2dfaaf2aaaf2c5236b4d31991246faf3be4699b7e51e1 377 kind=1
 leaf fn 0 "vs.core/prog-h-lzinterpose"
 layout none

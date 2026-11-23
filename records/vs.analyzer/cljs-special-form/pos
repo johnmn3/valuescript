@@ -63,7 +63,7 @@ vs-pos 1 relative
 3562 2 16 62 16 85
 3575 2 16 5 16 119 and
 3669 2 16 92 16 117 vs.analyzer/scope-local
-3954 2 16 86 16 118
+3954 2 -39 3 -6 18
 4013 2 16 5 16 119 and
 4109 2 2 3 52 15 cond
 4111 2 17 15 17 32
@@ -126,16 +126,18 @@ vs-pos 1 relative
 6222 2 26 111 26 128
 6257 2 26 91 26 129
 6260 2 26 80 26 130 vs.analyzer/cljs-dots
+6784 2 -37 19 -37 31
+6914 2 26 80 26 130 vs.analyzer/cljs-dots
 6980 2 -7 37 -7 80 vs.analyzer/cljs-strings-vector
 7191 2 26 18 26 132 vs.analyzer/accumulator-2
 7218 2 26 7 26 133
 7225 2 2 3 52 15 cond
 7226 2 27 10 27 29
 7240 2 27 5 29 47 and
-7243 2 -14 22 -13 57 vs.analyzer/__vs-jsConcat
 7334 2 27 33 27 50
 7427 2 27 30 27 53
-7440 2 -14 22 -13 57 vs.analyzer/__vs-jsConcat
+7440 2 27 5 29 47 and
+7443 2 -14 22 -13 57 vs.analyzer/__vs-jsConcat
 7534 2 27 70 27 87
 7569 2 27 54 27 88
 7585 2 27 70 27 87
@@ -145,9 +147,9 @@ vs-pos 1 relative
 7672 2 27 70 27 87
 7707 2 27 54 27 88
 7717 2 -14 22 -13 57 vs.analyzer/__vs-jsConcat
-7811 2 28 47 28 64
+7811 2 -14 11 -13 58
 7846 2 28 29 28 65
-7862 2 28 47 28 64
+7862 2 -14 11 -13 58
 7897 2 28 29 28 65
 7900 2 28 86 28 103
 7935 2 28 66 28 104
@@ -158,7 +160,7 @@ vs-pos 1 relative
 8090 2 29 16 29 45 vs.analyzer/scope-local
 8378 2 29 10 29 46
 8437 2 -14 22 -13 57 vs.analyzer/__vs-jsConcat
-8457 2 27 5 29 47 and
+8452 2 27 5 29 47 and
 8543 2 2 3 52 15 cond
 8545 2 30 33 30 58 vs.analyzer/cljs-sym
 8562 2 30 18 31 125 vs.analyzer/accumulator-2
@@ -166,7 +168,7 @@ vs-pos 1 relative
 8599 2 31 81 31 119
 8615 2 31 101 31 118
 8650 2 31 81 31 119
-8653 2 31 65 31 122
+8653 2 -10 52 -10 74 vs.analyzer/cljs-sym
 8664 2 31 54 31 123 vs.analyzer/cljs-dots
 9384 2 31 33 31 124 vs.analyzer/cljs-strings-vector
 9595 2 30 18 31 125 vs.analyzer/accumulator-2
@@ -206,6 +208,8 @@ vs-pos 1 relative
 11535 2 38 9 51 106 cond
 11537 2 40 35 40 57
 11562 2 40 24 40 58 vs.analyzer/cljs-dots
+11609 2 -17 12 -17 40
+12281 2 40 24 40 58 vs.analyzer/cljs-dots
 12282 2 40 13 42 63
 12285 2 41 56 41 78 vs.analyzer/cljs-sym
 12302 2 41 41 41 114 vs.analyzer/accumulator-2
@@ -215,6 +219,8 @@ vs-pos 1 relative
 12647 2 41 26 42 61 vs.analyzer/__vs-jsConcat
 12649 2 42 41 42 60 vs.analyzer/form-slice
 13083 2 41 26 42 61 vs.analyzer/__vs-jsConcat
+13226 2 -27 39 -27 58 vs.analyzer/form-slice
+13323 2 41 26 42 61 vs.analyzer/__vs-jsConcat
 13632 2 41 15 42 62
 13639 2 38 9 51 106 cond
 13640 2 43 16 43 34
@@ -230,7 +236,7 @@ vs-pos 1 relative
 14122 2 45 35 45 76
 14133 2 45 24 45 77 vs.analyzer/cljs-dots
 14853 2 45 13 47 63
-14856 2 46 56 46 78 vs.analyzer/cljs-sym
+14856 2 -45 11 -45 37
 14873 2 46 41 46 114 vs.analyzer/accumulator-2
 14875 2 46 100 46 112
 14885 2 46 79 46 113 vs.analyzer/cljs-path-form

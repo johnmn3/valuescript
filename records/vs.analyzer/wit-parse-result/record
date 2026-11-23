@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-parse-result
 source src/vs/analyzer.vs
 span sha256:4caf32cb791d18b02ce027ebdb84eacd0b44867adcd6ffd3790dd2475bb82356 59
-order 909
+order 914
 module fn fn.wasm sha256:b97a1ee66342f43ea7316769a88a7629e834b6584842a13f99f3b204999b0aad 404 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/reader-accum-push"

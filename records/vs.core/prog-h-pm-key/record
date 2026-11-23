@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pm-key
 source src/vs/core.vs
 span sha256:252e4d24d92a17b2356ed8a411010a06ea49ebd66699989e79eb50c72638d8fc 461
-order 1036
+order 723
 module fn fn.wasm sha256:4b0fe4318ab653a97549f255c844e77610fb3281f9a8c4dd0dd7b9e2505b7697 1906 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"

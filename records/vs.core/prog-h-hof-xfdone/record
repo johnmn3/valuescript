@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-xfdone
 source src/vs/core.vs
 span sha256:3d0a8d27fb32f38273eaac543f105ff1585cd1d85dcab8a5f2d731cffcdbcd03 481
-order 356
+order 250
 module fn fn.wasm sha256:85f9197404fbc52a963d8cc0b8b9271313b5685f908e85050a23c826728be31b 1613 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/rt-seqat"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-rec-extmap
 source src/vs/core.vs
 span sha256:e627c50dd52d03b802b6ffb865f4d4f98fffa9b5ef1963bae17331bb15ad70d4 420
-order 1717
+order 1223
 module fn fn.wasm sha256:b9c881058981e96bfc6b51fab7f001ecf9a0cc9ca3a5bc4121aa1f5cd52cb63d 3088 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ses-file-defs
 source src/vs/analyzer.vs
 span sha256:78a67b792ba2cc4a68cf46a544b5e1a47a7ee4d94309af3df9ac5ccce2d53022 29
-order 1125
+order 1130
 module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
 leaf value 0 "atom"
 layout none

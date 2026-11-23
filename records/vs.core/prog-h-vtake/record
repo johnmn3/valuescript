@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-vtake
 source src/vs/core.vs
 span sha256:4b37de14ad19f63cba6ec8b28bd72bcfc66cc9762a88cdae7db236caca9783b6 60
-order 1532
+order 1086
 module fn fn.wasm sha256:0fa954337ac81d61ae764e8015af1a31b5fc0719dca17f6cf753663c13796bb9 384 kind=1
 leaf fn 0 "vs.core/prog--take--2"
 leaf fn 1 "vs.core/prog--vec--1"

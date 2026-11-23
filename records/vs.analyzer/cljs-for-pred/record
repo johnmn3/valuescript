@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-for-pred
 source src/vs/analyzer.vs
 span sha256:ba5667b74bbcc8cfc9dfa21f2b6fcae3823d99d470d7d3649c40815c255f603f 536
-order 1065
+order 1070
 module fn fn.wasm sha256:907118c096df3d21a47fe0413ddf096f3c38a709cfe25a7f81d77a43a3605dc9 1514 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "fn"

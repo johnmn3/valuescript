@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/async-to-array
 source src/vs/core.vs
 span sha256:017dbdfbdf3f97c38a6399d06068ccbcd38b7186572b66dbd9b0146a3f193591 232
-order 137
+order 78
 module fn fn.wasm sha256:e695cef5d457afd97c942b2496c0aa00ecdb94340ed22708e5a2e52cd366f60b 938 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

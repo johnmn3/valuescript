@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-core-macro?
 source src/vs/analyzer.vs
 span sha256:020875c2b4d50ef37d41baff4dde1b34daf089566991ae6187899c837572bde4 515
-order 1149
+order 1154
 module fn fn.wasm sha256:8f628bf369f7acfaef9b47e0e531b27f4d87789512deff15a38465487870bd55 3370 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "values-equal"

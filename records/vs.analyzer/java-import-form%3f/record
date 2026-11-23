@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-import-form?
 source src/vs/analyzer.vs
 span sha256:767004a852b61e6592f4b2ad26c90a451cd598ae236f8c9d7e5027e2ff5d5a36 235
-order 983
+order 988
 module fn fn.wasm sha256:5faf34b8e77d85766fd7bec2a140859b1c40d1f4200eca3b4f834b19901efb11 1429 kind=1
 leaf fn 0 "import"
 leaf fn 1 "values-equal"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/reader-map
 source src/vs/analyzer.vs
 span sha256:28caad9c12053a25bee0b494accc13ee5126410c29c11c69e3012e5f95338d69 54
-order 650
+order 655
 module fn fn.wasm sha256:4110fc58d98adfde62de0a03facb0e4f60ae38c3e56bce95e19e2743d9079f1e 353 kind=1
 leaf fn 0 "vs.reader-host/makeMap"
 layout none

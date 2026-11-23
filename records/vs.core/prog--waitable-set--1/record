@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--waitable-set--1
 source src/vs/core.vs
 span sha256:da53e74f7c44b2c397f51965b103b6a8af1e2d36ecb8ba357338ff11043cdabe 338
-order 1346
+order 947
 module fn fn.wasm sha256:2e0a9384cff3c1dff2d7ad049c6d4ae7bb05bc3daf642b44eb18cdb4f24f864c 1418 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-lazy?"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-params-variadic?
 source src/vs/analyzer.vs
 span sha256:fc346d6a812d0b4fde539619a792a25006bde8bd66be972e29aecdb06722d965 253
-order 1071
+order 1076
 module fn fn.wasm sha256:90e1c1be09fbc74ebd206d61631c3b0ea8658c87b568b3e8291a7267936ab806 1401 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

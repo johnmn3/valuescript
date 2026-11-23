@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--interpose--1
 source src/vs/core.vs
 span sha256:fa3e565ebe7f298541f0e8ec41d810805b11e0b4c2e1118be9af34aad415bbb2 67
-order 414
+order 307
 module fn fn.wasm sha256:ff8ea5e4a8ad766a3ea8947c53ca62aa6b0647e5eefcb60ec5c0b2ae8505a2f8 384 kind=1
 leaf fn 0 "vs.core/rt-xf-new"
 leaf fn 1 "vs.core/prog-h-xf-face"

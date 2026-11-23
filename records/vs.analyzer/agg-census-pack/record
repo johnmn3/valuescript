@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-census-pack
 source src/vs/analyzer.vs
 span sha256:b4b8006293db66671940e8f4b2b46a2e01460e3fdd495118e29997f50f564cec 496
-order 338
+order 343
 module fn fn.wasm sha256:1b8a550d0fa4f38f01d5f9b4c76c6a51b8310e9bdccb9d268b76ee805d7d93d4 1225 kind=1
 leaf fn 0 "vs.analyzer/agg-census"
 leaf fn 1 "lookup-value"

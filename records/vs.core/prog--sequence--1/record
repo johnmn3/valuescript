@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--sequence--1
 source src/vs/core.vs
 span sha256:7b50aa350db107933331661e8503fabbeea7ac7738f2d366508f21437133d32c 120
-order 405
+order 298
 module fn fn.wasm sha256:4b03d42b9c47b329cc3f47029faafec447f895275b7a7130be4ddddc1a429a9b 976 kind=1
 leaf fn 0 "vs.core/rt-klist?"
 leaf fn 1 "vs.core/rt-seqview?"

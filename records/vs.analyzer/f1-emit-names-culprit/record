@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-emit-names-culprit
 source src/vs/analyzer.vs
 span sha256:dbef8231e6a7dceaae263059edab19f50a2eec09c90d62ce188338d07b132316 649
-order 303
+order 308
 module fn fn.wasm sha256:923efc87593589b1f423a07e524f28feefa0b9b78ddb29852e0ac60e1de89c7d 2936 kind=1
 leaf fn 0 "<"
 leaf fn 1 "vs.reader-host/sym"

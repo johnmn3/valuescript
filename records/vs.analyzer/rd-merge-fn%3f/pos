@@ -74,34 +74,20 @@ vs-pos 1 relative
 3988 2 20 53 20 67
 4074 2 20 50 20 70
 4087 2 20 31 20 77
-4088 2 -65 60 -65 74
-4092 2 20 31 20 77
 4173 2 20 27 31 35
 4175 2 21 33 21 58 vs.analyzer/f6-row-call?
-4179 2 -65 75 -65 98
-4186 2 21 33 21 58 vs.analyzer/f6-row-call?
-4528 2 -65 41 -65 99 vs.analyzer/f6-direct-is-sym?
-4533 2 21 33 21 58 vs.analyzer/f6-row-call?
 4680 2 21 29 30 37
 4682 2 22 54 22 68
 4717 2 22 35 22 92 vs.analyzer/f6-direct-is-sym?
 4719 2 22 69 22 91
-4721 2 -63 41 -63 75
-4723 2 22 69 22 91
-4737 2 -69 37 -69 55
-4741 2 22 69 22 91
 4742 2 22 35 22 92 vs.analyzer/f6-direct-is-sym?
-5081 2 -69 60 -69 84 vs.analyzer/rd-distinct3?
-5084 2 22 35 22 92 vs.analyzer/f6-direct-is-sym?
-5089 2 -69 93 -69 115
-5160 2 22 35 22 92 vs.analyzer/f6-direct-is-sym?
+4877 2 -11 25 -11 78
+4900 2 22 35 22 92 vs.analyzer/f6-direct-is-sym?
 5161 2 22 31 29 39
 5163 2 23 56 23 70
 5198 2 23 37 23 94 vs.analyzer/f6-direct-is-sym?
 5200 2 23 71 23 93
 5223 2 23 37 23 94 vs.analyzer/f6-direct-is-sym?
-5358 2 -11 39 -11 60 vs.analyzer/rd-row-slot
-5556 2 23 37 23 94 vs.analyzer/f6-direct-is-sym?
 5642 2 23 33 28 41
 5644 2 24 57 24 76
 5655 2 24 44 24 77

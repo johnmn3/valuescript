@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-qualify
 source src/vs/analyzer.vs
 span sha256:b6b2424f6f6acddc1646b713aef723852458bd67bcd4f40afaf6ffe118958430 607
-order 1153
+order 1158
 module fn fn.wasm sha256:1f372bbca83ab9dcc4e98dcf5d2eba2139d57bedda0047249d027c86bbec14f1 3889 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 1 "vs.analyzer-scope/nsc-name"

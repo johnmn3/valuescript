@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-apar-uses
 source src/vs/analyzer.vs
 span sha256:b29ac2aa94ae8c0b1ee68b5d3d7e101df24f3d4df8b4be2a5ce9eafebb075924 763
-order 389
+order 394
 module fn fn.wasm sha256:3f062d823266d944361489f2244327ad8afa8da768b10ffe30ccc7b26bfbb173 3401 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.analyzer/f6-direct-head"

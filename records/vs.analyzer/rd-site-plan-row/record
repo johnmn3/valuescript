@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-site-plan-row
 source src/vs/analyzer.vs
 span sha256:0b084309125627cbab732f4356bf98b24646d18701a5e497b63ed5ab250eb52a 1391
-order 519
+order 524
 module fn fn.wasm sha256:a30bb2cb6b39017da0dcdcab729c4439f794fe3a4eba69aaf95258ac86143ebe 8306 kind=1
 leaf fn 0 "vs.analyzer/f6-direct-unit-def"
 leaf fn 1 "vs.analyzer/f6-row-defn-parts"

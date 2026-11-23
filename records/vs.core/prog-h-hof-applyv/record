@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-applyv
 source src/vs/core.vs
 span sha256:30bc0032ecf9b6cb042531946b8e6be2441c2a850ed5128e5c487f58376e0f7c 247
-order 436
+order 329
 module fn fn.wasm sha256:8ed29ca200cbf9f23d81cb9d9af4413936a68e2425c3c448c2354a713e331785 1589 kind=1
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "vs.core/rt-var?"

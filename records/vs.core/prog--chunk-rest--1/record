@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--chunk-rest--1
 source src/vs/core.vs
 span sha256:3d2ad6674e769e5e60f74d46f257025f6735514ce242624c205aa4a7b9c00343 264
-order 317
+order 214
 module fn fn.wasm sha256:aaf893afb31ad64e70ab1ea2712482450a449e984539a486ff266ed33569b181 1387 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"

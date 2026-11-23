@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pp-formatter-out
 source src/vs/core.vs
 span sha256:a01b1c590ea8f7e6a383c3006f91d9313c61ecc696816de0968bbd714f78c0be 107
-order 1636
+order 1166
 module fn fn.wasm sha256:a0a6bfc6627025aa55294910ee7054a00b7253b2941988aa0d0b5fa7c3bbf09e 414 kind=1
 module clo-d189221be8ed97ab clo-d189221be8ed97ab.wasm sha256:da6e153d2bb6e136b0ed0e9c3845063e5e2d302e78212e06dfdf8f4471674b38 518 kind=1 cid=clo-d189221be8ed97ab capc=1 argc=1
 leaf fn 0 "clo-d189221be8ed97ab"

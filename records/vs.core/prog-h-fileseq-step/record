@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fileseq-step
 source src/vs/core.vs
 span sha256:96341cd33098a44b87278cdfe3323bf294198d588792761cbaf41afde54fea4c 261
-order 1790
+order 1288
 module fn fn.wasm sha256:43ee7d7176f44817be3a240376d6ece5a4788215368997c6e762e454687e43f4 894 kind=1
 module clo-49733a9e48aa9dc2 clo-49733a9e48aa9dc2.wasm sha256:ba021c2c83a2411e8e695dd9c871fbcc32e9fb1730def73b9e68724f1c83bb67 462 kind=1 cid=clo-49733a9e48aa9dc2 capc=2 argc=0
 leaf fn 0 "vs.core/prog--seq"

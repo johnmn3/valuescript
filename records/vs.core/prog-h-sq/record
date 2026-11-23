@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-sq
 source src/vs/core.vs
 span sha256:858071b5b88fe5bafd0e024f4095eb2b0545ca2fb6aa60900a5761b8e050b7a8 393
-order 1691
+order 1205
 module fn fn.wasm sha256:ec09843dcb6411ca24af0f798cb1894f55fe66ab97eb7517af52412af92835ea 1689 kind=1
 leaf fn 0 "vs.core/prog-h-sq0"
 leaf fn 1 "vs.core/rt-sym?"

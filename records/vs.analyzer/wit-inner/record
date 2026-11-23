@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-inner
 source src/vs/analyzer.vs
 span sha256:1f38baab68d2432557f6e1cab0640d2e702d2dd544d9f007881bcd71ea34cf13 35
-order 861
+order 866
 module fn fn.wasm sha256:3e18a443d88bb75906956080f43f82ca7914fda3fc2666c9b6ac28e66397a6db 370 kind=1
 leaf fn 0 "js-nth"
 layout value

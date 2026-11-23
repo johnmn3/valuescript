@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-let-defs?
 source src/vs/analyzer.vs
 span sha256:04ba2a8cc5aa5c518a8ae0e3d8b4fbc66082b219ce19a538230d95433cda57a5 219
-order 1054
+order 1059
 module fn fn.wasm sha256:3af1f7d62e76386e61bc3e780d83b2646232d51475740abbf0196d43d9bc6228 963 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

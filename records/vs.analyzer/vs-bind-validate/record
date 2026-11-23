@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-bind-validate
 source src/vs/analyzer.vs
 span sha256:f79b95362dcdded9e4bc12c78478c8fe86dec8b47ca7983aa2c8003ea87bc676 1855
-order 780
+order 785
 module fn fn.wasm sha256:630d40370b902cdda5d125f83c36b3b90ae7f83310e80f82911c89dfcd8d4673 6461 kind=1
 leaf fn 0 "vs.analyzer-scope/nsmod-ns"
 leaf fn 1 "vs.analyzer-scope/nsmod-alias"

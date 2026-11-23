@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-reads-sq?
 source src/vs/analyzer.vs
 span sha256:9b37677a75fad45dacfd8bc6c55c8b6bc3dbfecac16093990fc04902791678c1 425
-order 496
+order 501
 module fn fn.wasm sha256:af755d8680ed9a19ba719ec45f4852adfd11c13a37a714ca8c4814f3ee428497 1978 kind=1
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "vs.analyzer/f6-row-hn"

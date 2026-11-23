@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-let-form
 source src/vs/analyzer.vs
 span sha256:2b898c2705aeb569db41ee3055bb7af6286e3bd67814ec601027a781c531a0df 3192
-order 1239
+order 1244
 module fn fn.wasm sha256:112e357901d28c36fa64644f5a8452f9f76d8c59d67242ae5477274aed76502e 9179 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-reduce-cycle
 source src/vs/core.vs
 span sha256:86e56c36560c042b3643adb0e240e135f201e669c8b2f3c8c4f27d982e122c43 316
-order 320
+order 217
 module fn fn.wasm sha256:19384f7d285cfda59a0934d8bb20052b1260d47bb9665b0b44bd370d01d06962 1156 kind=1
 leaf fn 0 "vs.core/prog--next"
 leaf fn 1 "vs.core/rt-nil?"

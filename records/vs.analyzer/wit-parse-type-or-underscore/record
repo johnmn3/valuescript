@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-parse-type-or-underscore
 source src/vs/analyzer.vs
 span sha256:b45812c7c60013ea0ffface5164fef9c3c43f65f25704f04fa4e87809e1e7da7 159
-order 920
+order 925
 module fn fn.wasm sha256:ba86b11ebd56a1c94bf74bb40bd7554e913543eb99cebb7d4de622c68280518c 1174 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "ident"

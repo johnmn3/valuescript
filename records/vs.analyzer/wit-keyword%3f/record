@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-keyword?
 source src/vs/analyzer.vs
 span sha256:b068566900c5283a7fbddd41e2df828be387da77b87d5a42f048000bab28d91d 88
-order 917
+order 922
 module fn fn.wasm sha256:c89ac2832f4fffd45bbd083094db5c7f3a2f953070646e8ef36efa70a96adbfd 691 kind=1
 leaf fn 0 "interface"
 leaf fn 1 "values-equal"

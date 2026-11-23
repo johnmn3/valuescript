@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/materialise-text!
 source src/vs/core.vs
 span sha256:9f1f6d8e4457eea6995e826e261deb4b1a94a5678cb69fa766213210d2ae7641 365
-order 1472
+order 1040
 module fn fn.wasm sha256:a4a72e60095c0b386fc40bcba37f5ae4542429097218f1264e8f70f2228fb4bb 2229 kind=1
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "vs.core/rt-atom-peek"

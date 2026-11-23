@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzxfpull
 source src/vs/core.vs
 span sha256:6a66c7c9bbf0cdd6863df77c006eeda1465cd340649239b0bbea56465ef009a1 586
-order 367
+order 261
 module fn fn.wasm sha256:75bb99902946a905e050121c7b0d566bcae1ef4b7e2b9ea63a753b07d9bac65c 1775 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/rt-lzv"

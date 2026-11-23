@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-atom-alter-meta!
 source src/vs/core.vs
 span sha256:1817c0f2c68f874ac37928612e83de15cef0e0cbfebbbf4f503798a1dbb1fea9 255
-order 604
+order 437
 module fn fn.wasm sha256:0a3fda3772eddc909a0a6bf9294152a6284df90bb54d8e054fbea8594d40515e 512 kind=1
 module clo-c350ef1bd7eda228 clo-c350ef1bd7eda228.wasm sha256:834dde353c664d38bcd5d103acaf6f8425e5eff1eb42f6e458377fe85ae429da 903 kind=1 cid=clo-c350ef1bd7eda228 capc=0 argc=3
 leaf fn 0 "clo-c350ef1bd7eda228"

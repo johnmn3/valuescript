@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--long-array--1
 source src/vs/core.vs
 span sha256:44e26f26d96442bfae5bc396cfdd100bbbecfe0026432e6894ab5504c08248fa 49
-order 577
+order 416
 module fn fn.wasm sha256:aac023d7bc6e928d1e0a83122a9fe8b16a0ba22b3ee20277906e37353e54ffc3 355 kind=1
 leaf fn 0 "vs.core/prog-h-arr-1"
 layout none

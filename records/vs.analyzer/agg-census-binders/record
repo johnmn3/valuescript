@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-census-binders
 source src/vs/analyzer.vs
 span sha256:667b3286dec453e3036c0164ed4b0ad7e6a7434bece43e9506d1e1d3b3ea470a 917
-order 335
+order 340
 module fn fn.wasm sha256:37707b3d703a9fead44e49d45666a5061c298627b06d7a4f616d7f326d54970d 3958 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

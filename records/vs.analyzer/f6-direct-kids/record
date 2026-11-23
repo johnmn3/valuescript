@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-kids
 source src/vs/analyzer.vs
 span sha256:686ab4bf99c407e71a206bb8d2c80e138c4d438f0b352fd54d002674ff08c39d 406
-order 600
+order 605
 module fn fn.wasm sha256:461be091e4f0bb5f0da215ebceab81a9b6fca067b8db679f94c8a2827beb1bc9 1576 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/f1-form-locals"

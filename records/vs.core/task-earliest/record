@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/task-earliest
 source src/vs/core.vs
 span sha256:b30b990db1563e1fc29d673e1013f633ba3b6b7df11a60d00519d3260c5e73d8 286
-order 650
+order 464
 module fn fn.wasm sha256:da68063ebd84aad093c5c433ff2173bc40f93b626d1d217933862ef1fad4d205 1229 kind=1
 leaf fn 0 " vs-task-timers"
 leaf fn 1 "vs.core/rt-var-find"

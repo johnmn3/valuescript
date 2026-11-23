@@ -1,22 +1,23 @@
 == fn
 vs-pos 1 relative
 341 2 1 24 1 37
-350 2 1 20 1 110 or
-352 2 -3 92 -3 106
-434 2 1 20 1 110 or
-439 2 -3 7 -3 26 vs.analyzer/lookup-macro
-533 2 -10 45 -10 60
-537 2 -3 7 -3 26 vs.analyzer/lookup-macro
+350 2 -56 56 -56 70
+352 2 1 1 1 111 defn
+434 2 -56 56 -56 70
+439 2 1 49 1 65 vs.analyzer/lookup-macro
+533 2 -4 85 -4 100
+537 2 1 49 1 65 vs.analyzer/lookup-macro
 538 2 1 43 1 66
 593 2 1 38 1 67
-674 2 -4 101 -4 120
+674 2 -56 56 -56 70
 763 2 1 68 1 90 vs.analyzer/special-form-name?
-1524 2 -1 7 -1 28
-1582 2 1 68 1 90 vs.analyzer/special-form-name?
-1749 2 -2 46 -2 65
-1761 2 1 68 1 90 vs.analyzer/special-form-name?
-1867 2 -4 101 -4 120
+1149 2 -80 24 -80 44
+1160 2 1 68 1 90 vs.analyzer/special-form-name?
+1168 2 -82 42 -82 62
+1192 2 -91 128 -91 142
+1201 2 -82 42 -82 62
+1206 2 1 68 1 90 vs.analyzer/special-form-name?
+1867 2 -56 56 -56 70
 1956 2 1 91 1 109
-1965 2 -4 101 -4 120
-1967 2 1 20 1 110 or
+1965 2 -56 56 -56 70
 1968 0 0 0 0 0

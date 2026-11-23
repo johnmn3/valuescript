@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-type-def
 source src/vs/analyzer.vs
 span sha256:4ca189b2e8c53b430bc648db6ea80a1656862c7805387eef94792d22329eeba9 264
-order 891
+order 896
 module fn fn.wasm sha256:4ece8adf592fc8eb491367fb7b2f55be0ada90d1dfc579d8b583f4d1a2be019e 1056 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

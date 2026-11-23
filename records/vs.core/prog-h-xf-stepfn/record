@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xf-stepfn
 source src/vs/core.vs
 span sha256:e19ca7844aa9539fbefc7fc388183a72ce1c40b4e0a6114e6b685740a62f2ead 199
-order 359
+order 253
 module fn fn.wasm sha256:08449733ae53dcb9d31a8b814dacd35c80eb3129be91e26ca4e8fa52f5549c52 511 kind=1
 leaf fn 0 "vs.core/prog-h-xf-run"
 leaf fn 1 "vs.core/rt-hof-len"

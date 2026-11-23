@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/opt-allow-unresolved
 source src/vs/analyzer.vs
 span sha256:93e9d5a1e9117a4a17ec90624f20fdc79b38cb5b5e747aeef38059bc506ab83d 108
-order 730
+order 735
 module fn fn.wasm sha256:388c753332f678ff57a171b008497885acac712b38e799ae1b8698a80dc67f77 599 kind=1
 leaf fn 0 "allowUnresolved"
 layout value

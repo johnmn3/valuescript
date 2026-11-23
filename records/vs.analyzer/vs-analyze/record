@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-analyze
 source src/vs/analyzer.vs
 span sha256:8118bed16624fab11260a1293a6f72613cd104630cae2a52b6defefc8470a427 1644
-order 630
+order 635
 module fn fn.wasm sha256:ab2e603bbdbf1457079efce96d39ef663e7733cfc0b2d3c4f7a97e41fe45520b 7328 kind=1
 leaf fn 0 "vs.analyzer/lit-meta-wrap"
 leaf fn 1 "vs.analyzer/vs-analyze-literal"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--merge--7
 source src/vs/core.vs
 span sha256:e01e73efb905599ef549c262af5be9804114e7385de86ba1a2b83072f6e8b88b 102
-order 532
+order 388
 module fn fn.wasm sha256:3530315dff8f4a21e2bccfc50d5fad8a128d326f7500f771f8668b961e547678 385 kind=1
 leaf fn 0 "vs.core/prog--merge--2"
 inline vs.core/prog--merge--5

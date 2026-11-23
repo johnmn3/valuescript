@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--conj
 source src/vs/core.vs
 span sha256:2d03b1f723abc92e58ff687c9724dc31cc8a7b2458790d447311077473efc97e 695
-order 175
+order 97
 module fn fn.wasm sha256:b62e899fac3a0e8d5c2f042fc71ee9630ac86339c33001a5af07168fc63c5bb6 2662 kind=1
 leaf fn 0 "clojure.lang.IPersistentCollection"
 leaf fn 1 "cons"

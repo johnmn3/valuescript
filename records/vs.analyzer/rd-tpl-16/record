@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-tpl-16
 source src/vs/analyzer.vs
 span sha256:b8c1914bfa0640b561670f56f3ff4b6f49c73866a0b0b6dbbb9d9b443f2c6fb6 616
-order 425
+order 430
 module value value.wasm sha256:6ea1373d627782da14b4010bad317b83342db50aae3832e95746cf34f3f9b75d 918 kind=2
 leaf value 0 "(vs.core/fr-restamp! fr fd) r) (finally (wasi/close fd))))) (defn __row-merge [dst src] (let [dtb (+ dst 128) stb (+ src 128) mask (mmap/i64 dst) ecap (mmap/i64 (+ dst 24)) ncap (mmap/i64 (+ dst 32)) dents (+ dst (mmap/i64 (+ dst 40))) dnames (+ dst (mmap/i64 (+ dst 48))) sents (+ src (mmap/i64 (+ src 40))) snames (+ src (mmap/i64 (+ src 48))) n (mmap/i64 (+ src 16)) cmax (bit-shift-left 1 31)] (loop [j 0] (if (< j n) (let [ss (+ stb (* 32 (mmap/i32 (+ sents (* 4 j))))) h (mmap/i32 ss) len (mmap/i32 (+ ss 16)) sn (+ snames (mmap/i32 (+ ss 20))) di (loop [i (bit-and h mask)] (if (= (mmap/i32 "
 layout none

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-list-read-fn
 source src/vs/analyzer.vs
 span sha256:662f79166e233fe414c60630b6cecaea5931faa54f3abc6988387fc77000e800 241
-order 638
+order 643
 module fn fn.wasm sha256:3923a145057534468556cfb93389267e0a4754fc0c1b21f69fe778543f8e894d 746 kind=1
 leaf fn 0 "u32"
 leaf fn 1 "values-equal"

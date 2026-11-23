@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-binders-ok?
 source src/vs/analyzer.vs
 span sha256:ae0ff3add34031dd4151f05f6cb2764f87a3053fa228fca40e8ff0feeb2a78cc 102
-order 482
+order 487
 module fn fn.wasm sha256:aac95072af6426284af7447d83cca7a834a16af83512ba4ba2de778fca9d6525 1098 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "defn"

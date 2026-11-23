@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-rd-post
 source src/vs/core.vs
 span sha256:abbf8a2b91090d1db12786db4bc534ef17fa7cd1593258fea376741486602920 937
-order 1673
+order 1198
 module fn fn.wasm sha256:face40f4031b6f443803c815f05d21f329f8bed42bce561d6c8e40cd1d92c16e 6554 kind=1
 leaf fn 0 "vs.core/rt-klist?"
 leaf fn 1 "vs.core/prog--first"

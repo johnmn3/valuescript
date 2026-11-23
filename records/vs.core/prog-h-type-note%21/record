@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-type-note!
 source src/vs/core.vs
 span sha256:92c6c164399cbcb8322647fb61341e64fdfd1c8cdfb9e47bc3460dbc463e0e00 264
-order 1407
+order 987
 module fn fn.wasm sha256:da37ab563fffb6a05e7008a71c2112ce2fadb83af04c7d8d8fa10556889bc4d0 985 kind=1
 module clo-bcd4e725bcbc2fa5 clo-bcd4e725bcbc2fa5.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-bcd4e725bcbc2fa5 capc=2 argc=1
 leaf fn 0 " vs-struct-types"

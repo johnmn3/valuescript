@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-after
 source src/vs/analyzer.vs
 span sha256:2a26dd5bea11c08e111c0ff85d84fdad961c4ba6a15d4483558daa18735fd6b9 186
-order 1231
+order 1236
 module fn fn.wasm sha256:17cea15de269e9c24c75759ff9b7966c9908c60df581779ea2560d1cd27088d6 960 kind=1
 leaf fn 0 "lu__ret"
 leaf fn 1 "str"

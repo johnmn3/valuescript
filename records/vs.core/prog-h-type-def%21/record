@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-type-def!
 source src/vs/core.vs
 span sha256:51ba7760d44ec69bb6fb1ca5588bdc4e028e84ecfc386addf9550b418c4183a7 89
-order 1706
+order 1215
 module fn fn.wasm sha256:e365c2d4ee379b73131141292ad172f034cfde93272ed64381ca793e047097a8 396 kind=1
 leaf fn 0 "vs.core/prog-h-type-claim!"
 leaf fn 1 "vs.core/prog-h-type-object"

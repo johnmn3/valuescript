@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lznthrest
 source src/vs/core.vs
 span sha256:87c69273de43bb2fb375bc78e6f7ab9cc2e4fa984038d02ad56f91bfaac0167f 160
-order 393
+order 286
 module fn fn.wasm sha256:ebbfb1a7ad3eb73ad49c561005847982e3e37db2a81a37a258db308c9d8dbd20 649 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"

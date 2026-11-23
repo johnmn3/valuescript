@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-pinned-apply
 source src/vs/core.vs
 span sha256:56cbb1fea0d9a6a5eda080bdce5a4dd45a4f016078a30fa49d0af6719c1d5ee1 381
-order 704
+order 510
 module fn fn.wasm sha256:22dd16c64711e5701cefd28af414a9f5f707a5b00dc075ea1893080a21433dee 941 kind=1
 leaf fn 0 "vs.core/prog-h-state-guarded-apply"
 leaf fn 1 "vs.core/rt-thrown?"

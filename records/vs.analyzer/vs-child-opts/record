@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-child-opts
 source src/vs/analyzer.vs
 span sha256:e307813a134ed7c9b3e165b1747b16838920fb3d344d0026ede3b3136933e16d 671
-order 716
+order 721
 module fn fn.wasm sha256:93819453eef0fa3afad0c084da7ab8b837c3806293562558b826454c693a882b 923 kind=1
 leaf fn 0 "_defName"
 leaf fn 1 "_structPath"

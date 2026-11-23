@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fxpull
 source src/vs/core.vs
 span sha256:8fe3a029ab50bf71b96b8bf8a9b38d82413c3d3ba2b65abb4e8f4fc48bac79a6 493
-order 406
+order 299
 module fn fn.wasm sha256:63896bc2d65c7228ee1d3ac0c282da8bb4e58b132b187921cde70ce90a3ebe13 1867 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/rt-lzv"

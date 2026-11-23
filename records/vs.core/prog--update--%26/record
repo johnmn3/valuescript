@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--update--&
 source src/vs/core.vs
 span sha256:c1da63e9ee66a9e2fe8b51552834571dd55118b24146574874f183a9f123ae19 66
-order 464
+order 348
 module fn fn.wasm sha256:5b2d55159b8599169d4ea519c2dfe353804ddbee114d5955aa130cb9c01662ce 390 kind=1
 leaf fn 0 "vs.core/prog-h-sr-args"
 leaf fn 1 "vs.core/prog-h-hof-updn"

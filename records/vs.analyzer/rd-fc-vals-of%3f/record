@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-fc-vals-of?
 source src/vs/analyzer.vs
 span sha256:deb49fee75a9bce42ddbc8d8bd27cd5816b643fd0a77328407be1e8c8a680bc5 188
-order 571
+order 576
 module fn fn.wasm sha256:82bcb7c2a19f6abe59c5dddf38b776892ae04d20c5bbed9cc890edc2f89359b9 1743 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

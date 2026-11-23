@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-macro-ref
 source src/vs/analyzer.vs
 span sha256:e47dc8a133fdbb46828e1c107ae258408b23016963194eb2e498bd3e46250340 427
-order 1116
+order 1121
 module fn fn.wasm sha256:d0bd0195ed739b00a77cef86768b1545e389f6dd5c1e55fc65fa70c4c1e227b3 2582 kind=1
 leaf fn 0 "vs.analyzer/mx-var-of"
 leaf fn 1 "vs.analyzer/mx-table"

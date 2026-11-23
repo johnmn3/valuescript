@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-special?
 source src/vs/analyzer.vs
 span sha256:074c4fab23b96884634d65d067fd08a3485cd8e19174aa5960cb9606dbd39943 393
-order 1148
+order 1153
 module fn fn.wasm sha256:d2a93c6c5edbe3297166d71e8b0854b97eb2dd506ef12c59754f014dd71753c9 2972 kind=1
 leaf fn 0 "def"
 leaf fn 1 "values-equal"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-tr-conj
 source src/vs/core.vs
 span sha256:6f808798dd71e0061ab2a3159f6d98e8d900872f9a136c321e990db971424cf0 1644
-order 1130
+order 814
 module fn fn.wasm sha256:89164a4f6d574c05a509d587674adfebaa93c94f2c50bae17533a334e7084a31 2612 kind=1
 leaf fn 0 "vs.core/rt-set?"
 leaf fn 1 "vs.core/rt-transient-assoc"

@@ -39,8 +39,6 @@ vs-pos 1 relative
 2139 2 14 11 14 19
 2146 2 11 7 21 71
 2148 2 15 13 15 55 vs.core/prog-h-hier-has?
-2155 2 -29 38 -29 60
-2162 2 15 13 15 55 vs.core/prog-h-hier-has?
 2375 2 11 7 21 71
 2377 2 16 18 16 173
 2382 2 16 132 16 170 vs.core/prog--print-str--2

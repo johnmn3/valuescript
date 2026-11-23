@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-classify-variant-param
 source src/vs/analyzer.vs
 span sha256:cd793c6773ac6460dfe8d617f5da4ec95e0ec9aaa9468489c1c1a0c1963a23f9 1154
-order 667
+order 672
 module fn fn.wasm sha256:33acc6870b6a26f2ca7b0bf83cf47ab27979d042d5cbd19de687e87b537add1e 2148 kind=1
 module clo-df1de7e84a9300df clo-df1de7e84a9300df.wasm sha256:a20ea2647ed7ea7cf4055eb202da72787e0e67713e36709e75bfabdcc76a6ec9 1539 kind=1 cid=clo-df1de7e84a9300df capc=0 argc=1
 module clo-697a993c7ec84d30 clo-697a993c7ec84d30.wasm sha256:3da43ac4a312be6c4b4cd4d8f19eec003563e99e52dbc6554f193a2d2c655e5b 1046 kind=1 cid=clo-697a993c7ec84d30 capc=0 argc=1

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-c9-chain
 source src/vs/analyzer.vs
 span sha256:9469ca2f386a7abfda16643561b0d0abdd3afbb559df5f12c7c6c5c17573f912 1383
-order 593
+order 598
 module fn fn.wasm sha256:aa3fd330c04ae66b7cf5f3552dad8b5fc9fff0894d90294a963616a1648af9c3 3487 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "js-nth"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-verdict-of
 source src/vs/analyzer.vs
 span sha256:eea90db3a7b4e36f5af55dbf99ad62a274022073af2d25aad380a18c831c06b6 304
-order 321
+order 326
 module fn fn.wasm sha256:bcd8397d08bc222d76fcdb84f8861b29105db366f0239bece026fc1b36d42456 1351 kind=1
 leaf fn 0 "vs.analyzer/f1-verdicts"
 leaf fn 1 "lookup-value"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/coll-nth-total
 source src/vs/core.vs
 span sha256:f824ba04f484b32996b03bda3821babac5e5900fa55a0a7fe9e72c47977d89a1 1652
-order 153
+order 83
 module fn fn.wasm sha256:b0c85271bf1793e91a417d71c3972e24f5d3e4f443e8eec7b217504e64e1a0e9 4502 kind=1
 leaf fn 0 "vs.core/js-typeof"
 leaf fn 1 "number"

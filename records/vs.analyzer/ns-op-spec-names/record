@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-op-spec-names
 source src/vs/analyzer.vs
 span sha256:fcbcd094c4d93f66f8bfeab93ba4f28157bae753a6345a98cc14237361ea58ab 872
-order 1170
+order 1175
 module fn fn.wasm sha256:f35d999341954eabbf1e14a039552ca83b18bc40a8cc82bf04a816fa92129215 2911 kind=1
 leaf fn 0 "vs.analyzer-scope/ns-qual-name"
 leaf fn 1 "form-count"

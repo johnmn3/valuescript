@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-var-of
 source src/vs/analyzer.vs
 span sha256:b9ab716c3dc14c4944fd1f91330e09d711d6e819081727cfe5321a0a5e96f194 542
-order 1112
+order 1117
 module fn fn.wasm sha256:c6416cf64ad8962ecf3e408e5a2ce69038ad7664bd9b66cbb07d06b9cf2755a6 1349 kind=1
 leaf fn 0 "/"
 leaf fn 1 "subs"

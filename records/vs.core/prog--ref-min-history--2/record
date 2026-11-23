@@ -2,17 +2,13 @@ vs-record 1
 name vs.core/prog--ref-min-history--2
 source src/vs/core.vs
 span sha256:7aca1d104f9cabc32ebd13ceb7fc3d87f1461c0fbe0bbbc67cfdac1dc965a159 66
-order 819
-module fn fn.wasm sha256:facbc98c0b687443ea294782d1ea30f87144ffa39776367bf1981adca0959b21 835 kind=1
-leaf fn 0 "vs.core/-atom?"
-leaf fn 1 "kind"
-leaf fn 2 "vs.core/rt-atom-meta-get"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "ref"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.core/prog-h-cast-error"
-leaf fn 7 "min"
-leaf fn 8 "vs.core/prog-h-atom-meta-assoc!"
+order 591
+module fn fn.wasm sha256:93aba3b3a03f0a651195efa6756db31f7834c8694b29116257ce81caacfc942c 550 kind=1
+leaf fn 0 "ref"
+leaf fn 1 "vs.core/prog-h-kind?"
+leaf fn 2 "vs.core/prog-h-cast-error"
+leaf fn 3 "min"
+leaf fn 4 "vs.core/prog-h-atom-meta-assoc!"
 inline vs.core/prog-h-ref-hist!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-op-lib-names
 source src/vs/analyzer.vs
 span sha256:8e0648c8440730686912e5231df795b30dc12f1bfe3e1393fde2bf476b2442fa 629
-order 1171
+order 1176
 module fn fn.wasm sha256:1a9c7f96c28ecabb8171e4cb0851e7f398d473b59733c8ee286749a2ebfa0ce8 1228 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

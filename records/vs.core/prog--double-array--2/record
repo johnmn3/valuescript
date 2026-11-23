@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--double-array--2
 source src/vs/core.vs
 span sha256:316b6c6e774a02a511f503c41852fd58d1a1dad5fad22c602aafeaa621492616 55
-order 1734
+order 1235
 module fn fn.wasm sha256:7e15dbaa64cc80974e3c706b70b9f03b78ec67f424bd45cc56fbc5d2076df5a9 357 kind=1
 leaf fn 0 "vs.core/prog-h-arr-2"
 layout none

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-classify-kw-param
 source src/vs/analyzer.vs
 span sha256:daa46dad1041180bb43ea7608cb0bb1f8745a46fa705a7cb73051b981181a2b6 546
-order 664
+order 669
 module fn fn.wasm sha256:d0194a8b40abecf301a0031566ce7f028848b3098834894a1546c767cc809982 1962 kind=1
 leaf fn 0 "void"
 leaf fn 1 "vs.analyzer/accumulator-1"

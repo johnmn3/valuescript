@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/add-watch
 source src/vs/core.vs
 span sha256:4e1cf2053b7341a707e5abf57e1790bdb538cee308de5645fd66445d917eac54 335
-order 28
+order 10
 module fn fn.wasm sha256:b464841274e756b1370bd907a525803caf02bd7567faae23bd385ac8e281165f 408 kind=1
 leaf fn 0 "add-watch"
 leaf fn 1 "vs.core/-atom-check!"

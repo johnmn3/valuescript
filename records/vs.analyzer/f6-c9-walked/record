@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-c9-walked
 source src/vs/analyzer.vs
 span sha256:6228000a6681de807da2b0ea890b96731b7b10899e4f68a31632458344896932 78
-order 595
+order 600
 module fn fn.wasm sha256:b607c509614e9c7e6de8af77e4b27e0fe3f6d6ddbe253409d82579bca5a2ef45 524 kind=1
 leaf fn 0 "vs.analyzer/f6-direct-walk"
 layout value

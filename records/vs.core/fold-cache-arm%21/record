@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/fold-cache-arm!
 source src/vs/core.vs
 span sha256:b013df8f0170f2fb3771e00e5ba3595c0cd06c9f17efdb4951c862f06d4810a3 276
-order 280
+order 177
 module fn fn.wasm sha256:d90d9522ff9b38031b5ed8eb57c65594e2467a38da510b6637695994b013821f 485 kind=1
 module clo-f4e0600457dc527c clo-f4e0600457dc527c.wasm sha256:2b12e6dd6494a9715251d5f507f9ebd81c42bb285008e775073f737af0bcb193 367 kind=1 cid=clo-f4e0600457dc527c capc=0 argc=1
 module fn.1 fn.1.wasm sha256:8cbce217e443a09629ba3c0bd0c02520ec1c56bbc5a998e7039100eb2098c566 487 kind=1

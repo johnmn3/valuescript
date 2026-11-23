@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-rw-recur
 source src/vs/analyzer.vs
 span sha256:f51059753c4581e71c17a5a405a2b7a7d8eca387cac8300e3992bc0a044831b2 1017
-order 1240
+order 1245
 module fn fn.wasm sha256:f3bedfa0f4bc67afa4c3cdeb3e546052d9f4351c7faea7faeee6c7a4e40f570a 5409 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

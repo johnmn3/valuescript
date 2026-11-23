@@ -2,16 +2,12 @@ vs-record 1
 name vs.core/prog-h-ref-hist!
 source src/vs/core.vs
 span sha256:cec26e63b6290c5f040bfe173d04f2ccf3c6d82a3efdf134e8d12456bba4ba11 108
-order 818
-module fn fn.wasm sha256:46ba6d99ff1b52a2163b30a96e7a840d631aa1c27e70ff8fdaddf11187b61a8c 826 kind=1
-leaf fn 0 "vs.core/-atom?"
-leaf fn 1 "kind"
-leaf fn 2 "vs.core/rt-atom-meta-get"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "ref"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.core/prog-h-cast-error"
-leaf fn 7 "vs.core/prog-h-atom-meta-assoc!"
+order 590
+module fn fn.wasm sha256:f60f4b46d67f3f31d36824980a85b1567d8eb9c465b9e96c22e28eeec0efa017 541 kind=1
+leaf fn 0 "ref"
+leaf fn 1 "vs.core/prog-h-kind?"
+leaf fn 2 "vs.core/prog-h-cast-error"
+leaf fn 3 "vs.core/prog-h-atom-meta-assoc!"
 inline vs.core/prog-h-ref-cast
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

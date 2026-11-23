@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-wide8?
 source src/vs/analyzer.vs
 span sha256:67033c7fb359189f552ad1feddfc22933078d54d6fa3a6d5080b2de18bed7845 356
-order 1069
+order 1074
 module fn fn.wasm sha256:a67a67bb3fe3664f697a10752f6433ad2c376f73a6baf529543d6e1d43a43f5a 2162 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "less-than"

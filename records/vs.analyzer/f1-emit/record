@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-emit
 source src/vs/analyzer.vs
 span sha256:a4ed9cf60fdbc45c2ea976247ec66686a0c017e068a9f49e98a6570a19255745 3968
-order 314
+order 319
 module fn fn.wasm sha256:260b4438d3546364d57e5ecde7d41b031637d8572ba2535d96e3abdf06395c88 6111 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/f1-walk"

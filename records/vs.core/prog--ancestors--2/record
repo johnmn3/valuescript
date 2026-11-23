@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--ancestors--2
 source src/vs/core.vs
 span sha256:5b8a76e3c274656c3cf16f02db41da292d38633d6e8f8b27097b5474e2777334 87
-order 1185
+order 846
 module fn fn.wasm sha256:8967f6ed1d66baa31046899d9dce6ab2cfb8af56e141e36ed08c6b3c71aa8b3d 642 kind=1
 leaf fn 0 "\x02:ancestors"
 leaf fn 1 "vs.core/rt-nil"

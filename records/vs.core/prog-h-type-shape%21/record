@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-type-shape!
 source src/vs/core.vs
 span sha256:23fa5c406c0c1f4d33b24a9084743887c7882a4ef1905bbe3e7d7f2e90be1a7e 202
-order 1418
+order 994
 module fn fn.wasm sha256:c4eacb6466417e801961c419d13ba475cdc89469ce1276db01c4344367b7ca59 1230 kind=1
 leaf fn 0 "vs.core/rt-count"
 leaf fn 1 "|"

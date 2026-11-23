@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/native-cell-set-form
 source src/vs/analyzer.vs
 span sha256:86e42c6d0c19ededf15f7b11cb4238212a0071d8000d9c23c532cc7319ede5fe 497
-order 1032
+order 1037
 module fn fn.wasm sha256:2dbf5187b8b3c9547871d18d23e4946034fc129acad28266337455be013d2d8c 1196 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/native-cell-local"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fold-site
 source src/vs/core.vs
 span sha256:c9c485edf405bf8b6d2e7e738e1eda1e4a740e99705b10d78d3ea12dd24e41b5 1715
-order 1430
+order 1005
 module fn fn.wasm sha256:efcfda513bc29eee77dccaa177cf591368731229f471409ad47ab3b4de60efbc 1698 kind=1
 module clo-28c8901af02825a9 clo-28c8901af02825a9.wasm sha256:0df7693a0a588f54ac3c700ef4714a021a75e0441ced57acca0d0b7e0f8b30e7 485 kind=1 cid=clo-28c8901af02825a9 capc=1 argc=1
 module clo-2cf8bce5e31ddba1 clo-2cf8bce5e31ddba1.wasm sha256:8291a7a0dd7e634c66f41edb2100fb296e132871e001468ed9de5b60033f1f0c 363 kind=1 cid=clo-2cf8bce5e31ddba1 capc=2 argc=0

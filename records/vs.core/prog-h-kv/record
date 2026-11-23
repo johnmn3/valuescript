@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-kv
 source src/vs/core.vs
 span sha256:81a85d8b02e3f145c800d57fd667a749b7813eac535807866bce05dcfe843ed0 1207
-order 1223
+order 872
 module fn fn.wasm sha256:fe3d8c45f180b7970c135453ac2822933e4a603df6a5101adeef6f698c4e070a 3523 kind=1
 module clo-66ef824775c02bd0 clo-66ef824775c02bd0.wasm sha256:092f796e5642b7ba2238c3b1ad458b428f7f093c53703565962599fc2cdf48a2 1014 kind=1 cid=clo-66ef824775c02bd0 capc=0 argc=1
 module clo-85d701b95df9bee8 clo-85d701b95df9bee8.wasm sha256:ce0b3252a5d2904d0a03c142e098ddffed36853f2ff11dcace167d4e3609caef 1014 kind=1 cid=clo-85d701b95df9bee8 capc=0 argc=1

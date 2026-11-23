@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--extenders--1
 source src/vs/core.vs
 span sha256:74ce3e186be5ad3f56c6e10b4e512ec3b696bdf798302b6d2be45fec5d1c846a 181
-order 1715
+order 1221
 module fn fn.wasm sha256:20301502140dd8e24b2650bf9885fdffd9220a47d38f5be6005167e4d1668816 901 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"

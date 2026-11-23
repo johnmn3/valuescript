@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-pick-interface
 source src/vs/analyzer.vs
 span sha256:9c96b99ee5589335a5f2048786ec4c02715e77121c1a9c573b55d41606b6dba9 316
-order 713
+order 718
 module fn fn.wasm sha256:44bb805f636c1ee87e66a0fd02ea425a417273abb6b5ebe042ff6e963644e681 992 kind=1
 module clo-fea01e5b1a8bd762 clo-fea01e5b1a8bd762.wasm sha256:170bd394a02f896c17b427a699d260b5ca1fd3ffae4427aa45c20bbd82de6481 418 kind=1 cid=clo-fea01e5b1a8bd762 capc=1 argc=1
 leaf fn 0 "vs.analyzer/wit-interfaces"

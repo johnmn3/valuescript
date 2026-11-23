@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-core-var-node
 source src/vs/analyzer.vs
 span sha256:0d1df09a2c5919e212f754ccdd700a9d93e5f73ee75a78cef8a4d159f261c9b4 134
-order 1023
+order 1028
 module fn fn.wasm sha256:2a55c9ab4c9cdbcfdbd5c91095efa36c38e833411c73e363db8d13f197e390d0 647 kind=1
 leaf fn 0 "vs.analyzer/cljs-core-name"
 leaf fn 1 "vs.analyzer/__vs-internId"

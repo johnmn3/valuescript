@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-vfuture-deref-timeout
 source src/vs/core.vs
 span sha256:22baf8c6a9eb48877bb797e0e09d81519e9f1e805ce3f2ea9aaff5c399036729 1451
-order 678
+order 490
 module fn fn.wasm sha256:a7157d2cf780cb50a83810f04da68770be711ed424395982e911bc30d8c67b25 2978 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

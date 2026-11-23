@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-def-name
 source src/vs/analyzer.vs
 span sha256:3c6ca2d1cdcc90d11db355c6877339db177bba0790634cbb3381449f9f5888f1 415
-order 1162
+order 1167
 module fn fn.wasm sha256:457dd91f8db40555b509d03f2fdffeab2e9541ab2dbbf0b3594994d587ea345e 1962 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-or-equal"

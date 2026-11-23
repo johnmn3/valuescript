@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--aset-short--3
 source src/vs/core.vs
 span sha256:1e14d992b262a01fd20f3b3b65965614c562a01bb0dca03cd3dc987b657e4b9c 75
-order 1745
+order 1245
 module fn fn.wasm sha256:4c786fde6bdee4a56bdaf3bf706b6708514b342b33bf9b8f3909d0be5a2d8665 1783 kind=1
 leaf fn 0 "vs.core/rt-char?"
 leaf fn 1 "vs.core/rt-ch-code"

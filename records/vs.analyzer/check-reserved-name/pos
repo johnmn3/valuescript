@@ -6,38 +6,8 @@ vs-pos 1 relative
 361 2 3 13 3 21
 418 2 3 9 5 63 or
 507 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
-517 2 -71 5 -71 28
-530 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
-615 2 -54 5 -54 24
-640 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
-749 2 -82 5 -82 27
-757 2 -78 5 -78 26
-774 2 -82 5 -82 27
-904 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
-912 2 -145 13 -145 34
-927 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
-954 2 -76 5 -76 30
-978 2 -76 5 -76 30
-987 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
-992 2 -74 5 -74 32
-997 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
-1000 2 -55 5 -55 27
-1005 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
-1039 2 -44 5 -44 29
-1044 2 -83 5 -83 27
-1047 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
-1070 2 -53 5 -53 26
-1075 2 -43 5 -43 29
-1094 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
-1136 2 -57 5 -57 30
-1144 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
-1295 2 -47 5 -47 24
-1303 2 -151 74 -151 105
-1321 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
 1652 2 -11 75 -11 108
 1734 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
-1801 2 -75 5 -75 28
-1813 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
 2120 2 4 13 5 62 and
 2206 2 4 58 4 84
 2215 2 4 52 4 85
@@ -46,9 +16,9 @@ vs-pos 1 relative
 2365 2 5 18 5 61
 2446 2 4 13 5 62 and
 2454 2 3 9 5 63 or
-2535 2 -57 5 -57 30
+2535 2 -7 78 -7 93
 2537 2 4 13 5 62 and
-2541 2 -57 5 -57 30
+2541 2 -7 78 -7 93
 2542 2 7 7 7 27
-2551 2 -57 5 -57 30
+2551 2 -7 78 -7 93
 2552 0 0 0 0 0

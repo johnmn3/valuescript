@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-slash-at
 source src/vs/analyzer.vs
 span sha256:487260bd7d4da9412078355a2e39e987a7a7a89427cc670f22d2617cc6dfb8b0 180
-order 1046
+order 1051
 module fn fn.wasm sha256:825bda082f31495953bc989d26b876d412ab0844d218de3044c60b1db6a953eb 719 kind=1
 leaf fn 0 "subs"
 leaf fn 1 "/"

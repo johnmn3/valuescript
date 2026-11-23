@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-has-redefs?
 source src/vs/analyzer.vs
 span sha256:b97804fbb86d71e2e0d3c7d9f55e731b2887e5d59de5858c84ec4b686db92113 658
-order 349
+order 354
 module fn fn.wasm sha256:b51e785f0de151c2418264881318460beaa52b8b7ccff9dde3933676c5c4867b 3379 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

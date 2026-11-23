@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pp-items
 source src/vs/core.vs
 span sha256:865b7baf7610f03e1ad5caa5e95b958b902faa4d33ed169835d52ca5b48a9f48 665
-order 1598
+order 1131
 module fn fn.wasm sha256:438d6e7dcdbc5d7833dda8fb36b2cbfdf477e58489616b7948bb0dc930337c53 1911 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-accnew"

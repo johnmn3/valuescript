@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-plain-vec?
 source src/vs/analyzer.vs
 span sha256:f52d83dce97664b1cdde82b7c86fb928169020555b06504076235adef0873680 272
-order 1228
+order 1233
 module fn fn.wasm sha256:22ac739e73aa4de601327b531bd3ba67e56253e5b5283c65de4b006b45749a48 1110 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

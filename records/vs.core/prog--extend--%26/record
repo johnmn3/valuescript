@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--extend--&
 source src/vs/core.vs
 span sha256:90ccf05b423f441fdddc8390011759003d68ef4d5fae4d53ba98a89bc9a7a986 322
-order 1713
+order 1220
 module fn fn.wasm sha256:92b5f4e73d769b681be940015e0ffec3b8a8b25729e5ef90bd23439d37436a5b 754 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog-h-type-key"

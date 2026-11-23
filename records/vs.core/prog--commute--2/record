@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--commute--2
 source src/vs/core.vs
 span sha256:02c1472220815fd4287fcc6e2625b41b06d47b2d2886e15870a9bfa4dbb9c6f2 51
-order 806
+order 582
 module fn fn.wasm sha256:1907600b57c9bce9f33683281dfc4fcf496225aa687026ac7d5461c218dabd55 355 kind=1
 leaf fn 0 "vs.core/prog-h-alter"
 layout none

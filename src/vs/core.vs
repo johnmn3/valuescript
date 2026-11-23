@@ -7600,20 +7600,24 @@
 ;; THE RUN'S RECORD r is its stages' five slots each (prog-h-hof-xfprep) and then, in its LAST slot, the reducing fn the
 ;; run feeds (prog-h-xf-run): a step closure over r captures r alone — MEASURED in THE SESSION over the dev image
 ;; 5402ddae60e45ed8, a closure whose captures and params pass three traps `unreachable` there (.work/core-lane/w8: two
-;; captures and one param answered, three and one did not), and the pair's 4-8-arg closures ride a pack besides
-(defn prog-h-hof-xfstep [r i0 acc x0]
+;; captures and one param answered, three and one did not), and the pair's 4-8-arg closures ride a pack besides.
+;; The stages are walked by a call a stage, not a loop (lane D3): a loop whose carried local is a slab offset (x here)
+;; opens a carry scope and mints its 128-B keep block on every entry (L24 K7, jit_wasm.vs) — this fn is entered once an
+;; element, so that was a block allocated and freed per element of every transducer the runner reads. MEASURED on CP17
+;; 9556c54e: transduce over a held xf 1,000,017 class-5 blocks at 10^6 (td-map / td-filter / td-comp alike); a 3-step
+;; loop carrying an offset 100,007 class-5 at 10^5 calls against 7 for the same walk by self-calls (scratchpad carry.vs)
+(defn prog-h-hof-xfstep [r i acc x]
   (let [m (- (rt-hof-len r) 1)]
-  (loop [i i0 x x0]
     (if (< (* 5 i) m)
       (let [b (* 5 i)
             kd (rt-seqat r 3 b)
             a (rt-seqat r 3 (+ b 1))]
         (if (< kd 4)
           (if (< kd 2)
-            (recur (+ i 1) (rt-call1 a x))
+            (prog-h-hof-xfstep r (+ i 1) acc (rt-call1 a x))
             (if (rt-truthy? (rt-call1 a x))
-              (if (< kd 3) (recur (+ i 1) x) acc)
-              (if (< kd 3) acc (recur (+ i 1) x))))
+              (if (< kd 3) (prog-h-hof-xfstep r (+ i 1) acc x) acc)
+              (if (< kd 3) acc (prog-h-hof-xfstep r (+ i 1) acc x))))
           (if (< kd 6)
             (let [lo (rt-seqat r 3 (+ b 3))
                   hi (rt-seqat r 3 (+ b 4))]
@@ -7629,22 +7633,22 @@
                         (if (>= (+ (+ (* 4096 hi) lo) 1) a) (prog--ensure-reduced--1 r2) r2))))
                 (if (< (+ (* 4096 hi) lo) a)
                   (do (prog-h-hof-bump r b lo hi) acc)
-                  (recur (+ i 1) x))))
+                  (prog-h-hof-xfstep r (+ i 1) acc x))))
             (if (< kd 8)
               (if (< kd 7)
                 (let [y (rt-call1 a x)]
-                  (if (rt-nil? y) acc (recur (+ i 1) y)))
+                  (if (rt-nil? y) acc (prog-h-hof-xfstep r (+ i 1) acc y)))
                 (prog-h-hof-xfcat r (+ i 1) acc (rt-call1 a x)))
               (if (< kd 9)
-                (if (rt-truthy? (rt-call1 a x)) (recur (+ i 1) x) (prog--reduced--1 acc))
+                (if (rt-truthy? (rt-call1 a x)) (prog-h-hof-xfstep r (+ i 1) acc x) (prog--reduced--1 acc))
                 (if (< kd 10)
                   (if (rt-nil? (rt-seqat r 3 (+ b 2)))
                     (if (rt-truthy? (rt-call1 a x))
                       acc
-                      (do (rt-acc-set r (+ b 2) true) (recur (+ i 1) x)))
-                    (recur (+ i 1) x))
+                      (do (rt-acc-set r (+ b 2) true) (prog-h-hof-xfstep r (+ i 1) acc x)))
+                    (prog-h-hof-xfstep r (+ i 1) acc x))
                   (if (< kd 11)
-                    (recur (+ i 1) x)
+                    (prog-h-hof-xfstep r (+ i 1) acc x)
                     (if (< 11 kd)
                       (if (< 12 kd)
                         (if (< kd 16)
@@ -7656,7 +7660,7 @@
                         (let [lo (rt-seqat r 3 (+ b 3))
                               hi (rt-seqat r 3 (+ b 4))]
                           (prog-h-hof-bump r b lo hi)
-                          (recur (+ i 1) (rt-call2 a (+ (* 4096 hi) lo) x))))
+                          (prog-h-hof-xfstep r (+ i 1) acc (rt-call2 a (+ (* 4096 hi) lo) x))))
                     (let [ch0 (rt-seqat r 3 (+ b 2))
                           ch (if (rt-nil? ch0) (rt-acc-set r (+ b 2) (rt-accnew)) ch0)
                           lo (rt-seqat r 3 (+ b 3))
@@ -7668,8 +7672,8 @@
                         (do (rt-acc-set r (+ b 2) (rt-nil))
                             (rt-acc-set r (+ b 3) 0)
                             (rt-acc-set r (+ b 4) 0)
-                            (recur (+ i 1) (rt-accvec ch)))))))))))))
-      (rt-call2 (rt-seqat r 3 m) acc x)))))
+                            (prog-h-hof-xfstep r (+ i 1) acc (rt-accvec ch)))))))))))))
+      (rt-call2 (rt-seqat r 3 m) acc x))))
 ;; mapcat's stage (Clojure's (comp (map f) cat)): y's items through the stages i.., reduced as cat reduces its input —
 ;; natively, so an unbounded y is read only as far as the run takes (before, y was realized whole first); a reduced
 ;; result ends it and stays reduced (preserving-reduced: prog--reduce--3 unwraps the one level added here)

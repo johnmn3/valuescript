@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-table
 source src/vs/analyzer.vs
 span sha256:5f2ed121f22c8edb7e443b784e678ddb5dd8d147799ebdf8da49a0c09324d736 25
-order 1087
+order 1092
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
 leaf value 0 "atom"
 layout none

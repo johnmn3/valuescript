@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--prn-str--8
 source src/vs/core.vs
 span sha256:42001709584e3efeae602695de57ae1e1d14d7fbfce8416793fd7189f38ab0a2 97
-order 1073
+order 759
 module fn fn.wasm sha256:bb698d65fd92233fe8af5cb60bdacb7364dc09a29058f494ee3f1e825e7a6c01 462 kind=1
 leaf fn 0 "vs.core/prog-h-pr-join"
 leaf fn 1 "\x0a"

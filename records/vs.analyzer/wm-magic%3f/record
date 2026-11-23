@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wm-magic?
 source src/vs/analyzer.vs
 span sha256:36323ff37d1b78e4174774424c8aa6a8528e8816f1381665f38c3cbb458f37f8 344
-order 759
+order 764
 module fn fn.wasm sha256:43d6ca9a4a65cd33101459852a12cc1d2a3ba9994ba9827d4adc889a9ccc1272 1294 kind=1
 leaf fn 0 "vs.reader/cursor-peek-byte"
 leaf fn 1 "values-equal"

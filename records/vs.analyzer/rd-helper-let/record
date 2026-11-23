@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-helper-let
 source src/vs/analyzer.vs
 span sha256:f4bd9dc1dc807becde256caebc1a006ac28a00ddfd6ee22ac5002ab869d18718 789
-order 528
+order 533
 module fn fn.wasm sha256:5f1b4f5ab5071896a9fa6183087ad822d194ce07f70006fa08453c6580d9196d 1645 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

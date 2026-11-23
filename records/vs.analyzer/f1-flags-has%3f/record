@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-flags-has?
 source src/vs/analyzer.vs
 span sha256:5f1249882c146941917063c8aadd07b584fa55e78b9e1b188acd6be4f7be7768 172
-order 298
+order 303
 module fn fn.wasm sha256:6a280b54a55788e2187f57f214f0affb61c3084ea0eaa5c962332e9e5212dbcd 698 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

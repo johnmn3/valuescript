@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--take-nth--2
 source src/vs/core.vs
 span sha256:a04d04e0137503df4c8871c0745fddcd6a455b7010fa3fe9d4313a7fd4ad48a5 70
-order 305
+order 202
 module fn fn.wasm sha256:681f9fe7c24cffbed22eca60f71f2437bd481c5fb045bc164bfc1de0f5b3fe82 1060 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/num-float?"

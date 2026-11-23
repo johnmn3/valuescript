@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--not-empty--1
 source src/vs/core.vs
 span sha256:d0978d0e83d551233b07f424423eea2de774a277dadcb1d9e8add7699edb39ad 65
-order 212
+order 130
 module fn fn.wasm sha256:b43be7df2add927631b6c6fae0e78082cc188ae4fe4461872d02ff1471278e0b 464 kind=1
 leaf fn 0 "vs.core/prog--empty?--1"
 leaf fn 1 "vs.core/rt-nil"

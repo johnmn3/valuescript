@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--thread-spawn
 source src/vs/core.vs
 span sha256:bb28dc06d03cbc9eda75bb8aa87c19fbc3b933d2ee0d8dec53df875a5f47d289 499
-order 1379
+order 965
 module fn fn.wasm sha256:4c00025dfe08bb2210b774dad52baa82ceb56b8df7ff197250d4fa0cbe570711 1765 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/prog-h-mesh-active?"

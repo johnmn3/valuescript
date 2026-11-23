@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-concat-async-wasm
 source src/vs/core.vs
 span sha256:906b4a7fba6794ec6019b9f3572551f7239b62139a53cebb2e3a92bd74523c60 296
-order 507
+order 371
 module fn fn.wasm sha256:c45d9aa1e350ad3a9ce2013c1d7624fca5934595be0be4166c38202d94ef5ecd 512 kind=1
 module clo-2cb46dc1b6cf966a clo-2cb46dc1b6cf966a.wasm sha256:e30c60fab2b939bdd298bd1c9767eddb4bfbda2ecc2b603a3837ac39aad5f8c8 1251 kind=1 cid=clo-2cb46dc1b6cf966a capc=2 argc=0
 leaf fn 0 "clo-2cb46dc1b6cf966a"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-par-slices
 source src/vs/core.vs
 span sha256:3f9d9fc7a8a19ee1efdb9eb653e49455d761d1179b97081262a0d815a43f18d6 304
-order 261
+order 158
 module fn fn.wasm sha256:1b62fb3ec9109e0a922cb42ce9de4f5f79a013832bfac9f7aa5c752ff9cb2cfd 2216 kind=1
 leaf fn 0 "vs.core/prog--available-processors--0"
 leaf fn 1 "vs.core/rt-num"

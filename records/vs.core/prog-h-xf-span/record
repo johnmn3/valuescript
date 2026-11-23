@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xf-span
 source src/vs/core.vs
 span sha256:398a2efd067c985192a3e96b623b0b32c17caf2d5e042f1803ed26f05792f417 387
-order 1810
+order 1298
 module fn fn.wasm sha256:93b60ae8ce0f54c7cc4aa8b82865604c14f709bcbd1eb41937f781cb1cabca1d 689 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-seqat"

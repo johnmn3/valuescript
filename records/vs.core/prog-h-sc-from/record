@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-sc-from
 source src/vs/core.vs
 span sha256:0365c6ed03b1316dae6650272b895c5080ef012c3424a7c6d919b340f23b8b7e 376
-order 1757
+order 1255
 module fn fn.wasm sha256:00c4d6c50386a14cca437fa209778a8cbe3fdfd3f81afa55c9a449a0224f14bc 417 kind=1
 leaf fn 0 "vs.core/rt-sorted-seek"
 leaf fn 1 "vs.core/prog--drop--2"

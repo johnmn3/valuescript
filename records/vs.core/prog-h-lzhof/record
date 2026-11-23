@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzhof
 source src/vs/core.vs
 span sha256:8b0fadafcc27fbd6805ba30cb1d6e2a5503ada532188a8d987c0fab8851fc854 78
-order 245
+order 144
 module fn fn.wasm sha256:51a57920a738a05992c5c36d1e610589e499f1f094d6f9cab6df7ce2176dff35 419 kind=1
 module clo-46d3a438020986f1 clo-46d3a438020986f1.wasm sha256:71c145bcb42916c61d42288282615c79e98e03154497e19ca27e91090b2072d9 361 kind=1 cid=clo-46d3a438020986f1 capc=4 argc=0
 leaf fn 0 "clo-46d3a438020986f1"

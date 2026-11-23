@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/array
 source src/vs/core.vs
 span sha256:31ffa490325b82c2f3d1e82966f67f670d6c071a2dc6445dbfcb0d6b23d0c55c 52
-order 1809
+order 1297
 module fn fn.wasm sha256:759d388192d570c2bf8e4ff4bdfab307d2a4f2f4f4aa21f2d3d5c834ac2a9b6e 696 kind=1
 leaf fn 0 "vs.core/prog--vec--1"
 leaf fn 1 "vs.core/rt-vcount"

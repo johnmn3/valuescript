@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xv-pull
 source src/vs/core.vs
 span sha256:cefc6087d664a393000cd66216cd04b6de2537b12a51923741352b29844a4ebd 326
-order 370
+order 264
 module fn fn.wasm sha256:af5e5e14d5ff05bea7b8af6044acf26a365d26d8ad365f84e1b9d68def01d9c7 766 kind=1
 leaf fn 0 "vs.core/rt-hof-at"
 leaf fn 1 "vs.core/rt-acc-set"

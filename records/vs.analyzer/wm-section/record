@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wm-section
 source src/vs/analyzer.vs
 span sha256:17a755050f05381fbcbab98e20060a98574f230f38bdfd61c578e45b7cb1d1b8 342
-order 751
+order 756
 module fn fn.wasm sha256:d2dcd12d57584e31c4f68d273e1dd9614168a19bfd815a109ed32e4cc96ebe1a 1283 kind=1
 leaf fn 0 "vs.reader/cursor-peek-byte"
 leaf fn 1 "vs.analyzer/accumulator-2"

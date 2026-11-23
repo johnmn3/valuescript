@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-noret-push!
 source src/vs/analyzer.vs
 span sha256:d668f078db810449ed865023961fe0dab1a8115c3ba4104410909e7458f39967 130
-order 1215
+order 1220
 module fn fn.wasm sha256:348b2941ccc572aa2f533e310c683940ad973d434aba80c1b8dd15e2f6f61a18 656 kind=1
 leaf fn 0 "vs.analyzer/lu-noret"
 leaf fn 1 "lookup-value"

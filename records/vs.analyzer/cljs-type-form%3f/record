@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-type-form?
 source src/vs/analyzer.vs
 span sha256:942d3cdb4d2c101e7c139bff5c9b64defbaf37cd018c222eba5c781f39ccd28e 114
-order 1039
+order 1044
 module fn fn.wasm sha256:3d0b75d9e34b9cce94f22a229043f53bd6ed8ce57e389d0e03d058cb69cfc29c 644 kind=1
 leaf fn 0 "vs.analyzer/cljs-mutable-fields"
 leaf fn 1 "form-count"

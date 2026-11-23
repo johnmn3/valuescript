@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--js--kr-free_blocks--1
 source src/vs/core.vs
 span sha256:a1ee6ea9d4070d7ff41b00a3adfca51b99fc12ac8eb0ec852adcca8341019663 116
-order 581
+order 419
 module fn fn.wasm sha256:4841e994d64690aca8bb693168a631def6287ec00dacf78641b2c121014e9aad 424 kind=1
 leaf fn 0 "vs.core/prog--vec--1"
 leaf fn 1 "vs.core/rt-vcount"

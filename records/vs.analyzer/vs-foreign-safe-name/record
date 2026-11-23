@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-safe-name
 source src/vs/analyzer.vs
 span sha256:a2a03a5633e86a47d571c3244ce10e139e543a204a7c34f126976f75fb465180 467
-order 768
+order 773
 module fn fn.wasm sha256:faf8c6b2cc2b48d75fc24fc6dbf07611749bfc5321a3e7b44604bc54e53afda5 2380 kind=1
 leaf fn 0 "vs.reader/make-reader"
 leaf fn 1 ""

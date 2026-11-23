@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/vs-apply
 source src/vs/core.vs
 span sha256:2e3bb4ad7cafcc59f3fa895d3ae80d150018953f04aaee79927d5904021cdb36 302
-order 65
+order 19
 module fn fn.wasm sha256:9cdc89cf8bf90d8dd9f283f24722654793ea5d6701ac6bf61a072dd0b4ae3ce4 506 kind=1
 leaf fn 0 "vs.core/prog-h-hof-bitfn?"
 leaf fn 1 "vs.core/prog--apply--2"

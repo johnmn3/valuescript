@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-mm-prefers?
 source src/vs/core.vs
 span sha256:7856624ed2e33601ba8840c2f37551a8545072ee5a2394901abc486c502908c8 316
-order 1644
+order 1171
 module fn fn.wasm sha256:56d64e0bec8b421a42f4e5fdaa9740c2798c063bea861717ff26714a95db1431 3548 kind=1
 module clo-db25cc2a30b19b98 clo-db25cc2a30b19b98.wasm sha256:a2009ae1c439abe1533900ad2e85bc71d3bc2676e2fd694bbb2f339c0a0a60cb 361 kind=1 cid=clo-db25cc2a30b19b98 capc=2 argc=1
 module clo-52d5ec9438888a1f clo-52d5ec9438888a1f.wasm sha256:bdbc157b02a9b22387673711ec73dfe3bc33721c5d31a6a0ff080d755a692746 361 kind=1 cid=clo-52d5ec9438888a1f capc=2 argc=1

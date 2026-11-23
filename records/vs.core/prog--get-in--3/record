@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--get-in--3
 source src/vs/core.vs
 span sha256:22a94fc6effdc6a062142f6158459a6256922517b325edaacd0e1d0dea22b524 60
-order 562
+order 405
 module fn fn.wasm sha256:9e90d914ecdb4b9ce659799a67c043f6c259d7281a7149a6fd153051e3f7dc87 360 kind=1
 leaf fn 0 "vs.core/prog-h-coll-getin"
 layout none

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-read-string
 source src/vs/analyzer.vs
 span sha256:52ec7611ed93f682dbf341e54137caec69b7f1cc2d680b6f7f4ddc5ed7f39882 780
-order 906
+order 911
 module fn fn.wasm sha256:a1beb8c2b48cd5390d49738e9bcf3d9ba023d32aec2b40137560fb4987f1d07b 2275 kind=1
 leaf fn 0 "length"
 leaf fn 1 ""

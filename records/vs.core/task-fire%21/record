@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/task-fire!
 source src/vs/core.vs
 span sha256:354626c3d65502df21543ac670cb737d2686443704c29c35924d8ff6afcea516 386
-order 651
+order 465
 module fn fn.wasm sha256:44f7400572fbe0ce5b640715b789ce26cd8d35162da0ca057aa11d2780a09746 1400 kind=1
 leaf fn 0 " vs-task-timers"
 leaf fn 1 "vs.core/rt-var-find"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-body
 source src/vs/analyzer.vs
 span sha256:26ff7e91afeb000553bfd833a00b58e6fc57423b9a8966aeedb6bb5d41913893 171
-order 770
+order 775
 module fn fn.wasm sha256:a6ad95131ebd137f92f42c8326198219794b27266337ce3deb68cf97eefb142b 584 kind=1
 leaf fn 0 "do"
 leaf fn 1 "vs.analyzer/reader-symbol"

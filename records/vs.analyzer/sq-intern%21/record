@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-intern!
 source src/vs/analyzer.vs
 span sha256:ce83216fdc5a5f67ce3f3c2a09ff106f15b8afe6e4fc03ef455558aafbeca1c6 167
-order 1163
+order 1168
 module fn fn.wasm sha256:ce25169659cdf4dd31536208849b31437e2a176356cdba195c5dbfc503cfff48 760 kind=1
 leaf fn 0 "vs.analyzer/sq-def-name"
 leaf fn 1 "vs.analyzer-scope/nsc-name"

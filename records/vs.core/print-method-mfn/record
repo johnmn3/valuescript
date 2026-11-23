@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/print-method-mfn
 source src/vs/core.vs
 span sha256:e41366c7acd3a995e54a73ddf69c6552e7fc2545efe34a344c5d73a57c646540 76
-order 1041
+order 728
 module fn fn.wasm sha256:b8851fcafd2434c1fc20c5f46fe4d7c2d227b699234ad4a10e4fe7bc2bef00d4 394 kind=1
 leaf fn 0 " vs-print-method"
 leaf fn 1 "print-method"

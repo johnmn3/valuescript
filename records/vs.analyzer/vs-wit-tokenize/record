@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wit-tokenize
 source src/vs/analyzer.vs
 span sha256:b3282fad1e5765f8b31bb909759e3cd0ad10b816946c0cfedb2810bdb7b8b2f6 2178
-order 908
+order 913
 module fn fn.wasm sha256:d291db95788653888bf9e791487dd74ddf642fb71a5b2196678389f9fbf8dcce 6059 kind=1
 leaf fn 0 "vs.reader/make-reader"
 leaf fn 1 "<wit>"

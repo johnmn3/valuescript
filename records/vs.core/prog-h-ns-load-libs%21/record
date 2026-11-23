@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ns-load-libs!
 source src/vs/core.vs
 span sha256:8cf121dc9bd1c2b55ea154b13fbab9b692c63107263a531c2cae7e621ab7ab83 268
-order 939
+order 678
 module fn fn.wasm sha256:c28d6e7a95d46219c9037dccf24905178c419d4d1c867dc4ae3d071dcc26b224 766 kind=1
 leaf fn 0 " "
 leaf fn 1 "vs.core/rt-cs-split"

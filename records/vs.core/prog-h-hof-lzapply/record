@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-lzapply
 source src/vs/core.vs
 span sha256:94a276fbe403b46898db5cef5acabb137064da44fe4d5b0b25569c18231ce283 1118
-order 433
+order 326
 module fn fn.wasm sha256:c54583c3f58b5939da07f2a2b02fdd70c6121ed5b8aa692fe29c781e3159ee29 2192 kind=1
 leaf fn 0 "vs.core/rt-clo-name"
 leaf fn 1 "vs.core/rt-str?"

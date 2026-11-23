@@ -1,9 +1,9 @@
 vs-record 1
 name vs.analyzer/f1-site
 source src/vs/analyzer.vs
-span sha256:18720253d321c70d596216ee21f9c4ef8ee8df70a36f0f4a1a8ac5139436772f 3916
-order 293
-module fn fn.wasm sha256:500c3feb8b3dfdc60ff7e3403ccd5ec6a3d8f2f786d4c1e6b79899a6f96e0f6b 8827 kind=1
+span sha256:ef03b12416ee0d4655bc0903387f446da960c1c84eef34ec19cce1249fb3f511 4063
+order 298
+module fn fn.wasm sha256:88db23410a5f83090e69aca2328aac377dc895f7fac865b49ebddc385e621c25 9222 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 ""
@@ -24,27 +24,29 @@ leaf fn 16 "F1-OFF"
 leaf fn 17 "?"
 leaf fn 18 "head"
 leaf fn 19 "println"
-leaf fn 20 "vs.analyzer/reader-accum-new"
-leaf fn 21 "greater-than"
-leaf fn 22 "->>"
-leaf fn 23 "vs.analyzer/f1-thread-last-expand"
-leaf fn 24 "vs.analyzer/f1-step-kind"
-leaf fn 25 "vs.analyzer/make-vector"
-leaf fn 26 "vs.analyzer/accumulator-4"
-leaf fn 27 "vs.analyzer/reader-accum-push"
-leaf fn 28 "fn"
-leaf fn 29 "fn*"
-leaf fn 30 "vs.analyzer/f1-purity"
-leaf fn 31 "pure"
-leaf fn 32 "vs.analyzer/f1-arg-purity"
-leaf fn 33 "vs.analyzer/accumulator-6"
-leaf fn 34 "purity"
-leaf fn 35 "comp"
-leaf fn 36 "vs.analyzer/f1-why-step-off!"
-leaf fn 37 "vs.analyzer/accumulator-2"
-leaf fn 38 "identity"
-leaf fn 39 "vs.analyzer/accumulator-1"
-leaf fn 40 "vs.analyzer/f1-why-off!"
+leaf fn 20 "vs.analyzer/f1-view-call?"
+leaf fn 21 "vs.analyzer/f1-view-site"
+leaf fn 22 "vs.analyzer/reader-accum-new"
+leaf fn 23 "greater-than"
+leaf fn 24 "->>"
+leaf fn 25 "vs.analyzer/f1-thread-last-expand"
+leaf fn 26 "vs.analyzer/f1-step-kind"
+leaf fn 27 "vs.analyzer/make-vector"
+leaf fn 28 "vs.analyzer/accumulator-4"
+leaf fn 29 "vs.analyzer/reader-accum-push"
+leaf fn 30 "fn"
+leaf fn 31 "fn*"
+leaf fn 32 "vs.analyzer/f1-purity"
+leaf fn 33 "pure"
+leaf fn 34 "vs.analyzer/f1-arg-purity"
+leaf fn 35 "vs.analyzer/accumulator-6"
+leaf fn 36 "purity"
+leaf fn 37 "comp"
+leaf fn 38 "vs.analyzer/f1-why-step-off!"
+leaf fn 39 "vs.analyzer/accumulator-2"
+leaf fn 40 "identity"
+leaf fn 41 "vs.analyzer/accumulator-1"
+leaf fn 42 "vs.analyzer/f1-why-off!"
 inline vs.analyzer/f1-fn-name
 inline vs.analyzer/f1-rev
 inline vs.analyzer/f1-step-pure?
@@ -53,4 +55,4 @@ inline vs.analyzer/f1-why-off!
 inline vs.analyzer/f1-why-xs-off!
 inline vs.analyzer/f1-why?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

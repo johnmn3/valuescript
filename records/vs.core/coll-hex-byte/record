@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/coll-hex-byte
 source src/vs/core.vs
 span sha256:5f704f7cc75309f1242162307c4b361e39ca4756315570b40b77a08797ecc7ec 271
-order 150
+order 81
 module fn fn.wasm sha256:aa54feb0fcb0b40c7738f576ee3d11950e1883199e143d3d7278eb32e8b06904 750 kind=1
 leaf fn 0 "0123456789abcdef"
 leaf fn 1 "charAt"

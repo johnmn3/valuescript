@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-note-def!
 source src/vs/analyzer.vs
 span sha256:15b5487554659217a558937ac6fc2f2e93c4e87444316eeaa03c7013d4d52327 5336
-order 328
+order 333
 module fn fn.wasm sha256:d0b09845e3233b5331f13fa96c5edd7228188440eb23c5073cdcd41b21a4834a 6823 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

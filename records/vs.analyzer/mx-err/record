@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-err
 source src/vs/analyzer.vs
 span sha256:69b799fcb0c375a4ac84f69edde72476898e9df01eda42e49d07674280214231 65
-order 1090
+order 1095
 module fn fn.wasm sha256:679b61fd9e6ec2cf65c4feceb606bc6d22611ffd7896c9ceb957e1613ff176f8 412 kind=1
 leaf fn 0 "macroexpand: "
 leaf fn 1 "str"

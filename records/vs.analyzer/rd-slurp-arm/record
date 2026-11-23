@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-slurp-arm
 source src/vs/analyzer.vs
 span sha256:2c335258522e7e000af8dd2ee1c8d9405ec92cb316330f61fe5e691897138b11 31
-order 442
+order 447
 module value value.wasm sha256:ada3040e45cbbaeb997be49ab5af9ce3fbadcf5e0087b070953355d2374de9b9 351 kind=2
 leaf value 0 "atom"
 layout none

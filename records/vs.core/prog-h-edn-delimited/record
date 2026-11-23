@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-delimited
 source src/vs/core.vs
 span sha256:288239c06441794c0d73fb735a215fa720b0ebb4eb9873e6ff8cae4d9dffe312 334
-order 1316
+order 929
 module fn fn.wasm sha256:a5ab5ed8f884c3b86334591be0f37a8e9b3e0ae6f6966485dda69ca99b1aa542 781 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-nil"

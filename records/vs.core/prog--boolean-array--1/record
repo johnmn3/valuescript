@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--boolean-array--1
 source src/vs/core.vs
 span sha256:a88abbd7eebdf4907bfc20c98ef55170a7f10707c6b74f5b7a5866c69923ad15 52
-order 1737
+order 1238
 module fn fn.wasm sha256:adbdf5c3ea90d2c5475aba4041566f8d8a5adfd17b67a074acf0f9030da4f911 859 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/prog-h-arr-sized"

@@ -4802,7 +4802,7 @@
           hn (if (if (nil? h) false (reader-symbol? h)) (reader-symbol-name h) nil)]
       (if (if (= hn "->>") (> n 1) false)
         (f1-has? (f1-thread-last-expand form))
-        (if (if (nil? hn) false (if (> n 3) (or (= hn "reduce") (= hn "transduce")) false))
+        (if (if (nil? hn) false (if (> n 3) (or (= hn "reduce") (= hn "transduce") (= hn "into")) false))
           true
           (if (if (nil? hn) false (if (nil? (reader-symbol-ns h)) (or (auto-walk-skip-head? hn) (= hn "comment")) false))
             false
@@ -4889,6 +4889,95 @@
 (defn f1-rev [v]
   (let [n (form-count v)]
     (make-vector (loop [i (- n 1) a (reader-accum-new)] (if (< i 0) a (recur (- i 1) (reader-accum-push a (form-nth v i))))))))
+;; TATWD U3 (lane D3): a transducer form's steps [kinds fns] in the order an element meets them — one step (… f) of
+;; map / filter / remove / keep, or (comp step…) of them, every head clojure.core's — else nil (the transduce arm's own
+;; reading of its XF)
+(defn f1-xf-steps [xf locals ns]
+  (let [one (f1-step-kind xf 2 locals ns)]
+    (if (nil? one)
+      (if (if (form-list? xf) (if (> (form-count xf) 1) (f1-core-head? (form-nth xf 0) "comp" locals ns) false) false)
+        (let [nx (form-count xf)]
+          (loop [i 1 ks (reader-accum-new) gs (reader-accum-new)]
+            (if (< i nx)
+              (let [kd (f1-step-kind (form-nth xf i) 2 locals ns)]
+                (if (nil? kd)
+                  nil
+                  (recur (+ i 1) (reader-accum-push ks kd) (reader-accum-push gs (form-nth (form-nth xf i) 1)))))
+              (make-vector (accumulator-2 (make-vector ks) (make-vector gs))))))
+        nil)
+      (make-vector (accumulator-2 (make-vector (accumulator-1 one)) (make-vector (accumulator-1 (form-nth xf 1))))))))
+;; accumulator a with every element of the form v pushed onto it, in order
+(defn f1-acc-into [a v]
+  (let [n (form-count v)]
+    (loop [i 0 a a] (if (< i n) (recur (+ i 1) (reader-accum-push a (form-nth v i))) a))))
+;; is c (eduction XF… X) or (sequence XF X), spelled through clojure.core's names
+(defn f1-view-call? [c locals ns]
+  (if (form-list? c)
+    (let [nc (form-count c)
+          h (if (> nc 0) (form-nth c 0) nil)
+          hn (if (if (nil? h) false (reader-symbol? h)) (reader-symbol-name h) "")]
+      (if (if (= hn "eduction") (> nc 2) false)
+        (f1-core-head? h "eduction" locals ns)
+        (if (if (= hn "sequence") (= nc 3) false) (f1-core-head? h "sequence" locals ns) false)))
+    false))
+;; (reduce F INIT (eduction XF… X)) and (reduce F INIT (sequence XF X)): the reduce mode's site over the view's own
+;; steps and source — [\"reduce\" F INIT kinds fns X], else nil. The reduce of an eduction IS Clojure's
+;; (transduce (comp XF…) (completing F) INIT X) (Eduction.reduce): one element at a time, F's completion never called —
+;; exactly the fused loop, so no gate. A sequence reduced as a temporary is the same fold, but the view realizes a chunk of
+;; 32 outputs ahead of F, so fusing reorders the steps against F: the reduce arm's purity gate (f1-step-pure?) applies.
+;; Before: both ran the stage runner a call per stage and element under a 2-3x slower reduce than the transduce row the
+;; U3 bar compares it with (MEASURED on CP17 9556c54e, lane D3: sequence 14,026 ms, eduction 15,366 ms against transduce's
+;; 5,667 at 10^6)
+(defn f1-view-site [f locals ns]
+  (let [c (form-nth f 3)
+        nc (form-count c)
+        sq (= (reader-symbol-name (form-nth c 0)) "sequence")
+        parts (loop [i 1 ks (reader-accum-new) gs (reader-accum-new)]
+                (if (< i (- nc 1))
+                  (let [p (f1-xf-steps (form-nth c i) locals ns)]
+                    (if (nil? p)
+                      nil
+                      (recur (+ i 1)
+                             (f1-acc-into ks (form-nth p 0))
+                             (f1-acc-into gs (form-nth p 1)))))
+                  (make-vector (accumulator-2 (make-vector ks) (make-vector gs)))))]
+    (if (nil? parts)
+      (do (f1-why-xs-off! (form-nth c 1) locals ns) nil)
+      (let [gs (form-nth parts 1)
+            m (form-count gs)
+            bad (if sq
+                  (loop [i 0] (if (< i m) (if (f1-step-pure? (form-nth gs i) locals ns) (recur (+ i 1)) i) nil))
+                  nil)]
+        (if (= m 0)
+          nil
+          (if (nil? bad)
+            (make-vector (accumulator-6 "reduce" (form-nth f 1) (form-nth f 2) (form-nth parts 0) gs (form-nth c (- nc 1))))
+            (do (f1-why-off! "purity" (f1-fn-name (form-nth gs bad))) nil)))))))
+;; (into [] XF X) as Clojure 1.12's into/3 defines it for an IEditableCollection target — (persistent! (transduce XF
+;; conj! (transient []) X)), the empty literal carrying no metadata (into keeps a target's, the rewrite would not) — when XF is a step or a comp of steps (f1-xf-steps), else
+;; nil; f1-walk walks the rewritten form, so its transduce is an ordinary F1 site (no gate); a refusal there walks the
+;; into as written. TATWD U3's into-xf row: before, the stage runner a call per stage and element and a conj! call an
+;; output, 15,155 ms at 10^6 against filterv-mapv's 4,268 (MEASURED on CP17 9556c54e, lane D3; the bar <= 1.3x)
+(defn f1-into-form [f locals ns]
+  (if (= (form-count f) 4)
+    (let [h (form-nth f 0)
+          t (form-nth f 1)]
+      (if (if (reader-symbol? h) (= (reader-symbol-name h) "into") false)
+        (if (if (form-vector? t) (if (= (form-count t) 0) (nil? (reader-form-meta-form t)) false) false)
+          (if (f1-core-head? h "into" locals ns)
+            (if (nil? (f1-xf-steps (form-nth f 2) locals ns))
+              nil
+              (make-list (accumulator-2
+                           (vs.reader-host/sym "persistent!" "clojure.core")
+                           (make-list (accumulator-5 (vs.reader-host/sym "transduce" "clojure.core")
+                                                     (form-nth f 2)
+                                                     (vs.reader-host/sym "conj!" "clojure.core")
+                                                     (make-list (accumulator-2 (vs.reader-host/sym "transient" "clojure.core") t))
+                                                     (form-nth f 3))))))
+            nil)
+          nil)
+        nil))
+    nil))
 ;; a site: [mode F INIT kinds fns X] (kinds / fns in the order an element meets them), else nil
 (defn f1-site [f locals ns]
   (let [n (form-count f)
@@ -4910,6 +4999,8 @@
         nil)
       nil)
     (cond
+      (if (= n 4) (if (f1-core-head? h "reduce" locals ns) (f1-view-call? (form-nth f 3) locals ns) false) false)
+      (f1-view-site f locals ns)
       (if (= n 4) (f1-core-head? h "reduce" locals ns) false)
       (let [ch (loop [c (form-nth f 3)
                       ks (reader-accum-new)
@@ -5394,7 +5485,8 @@
                 (not (nil? (mx-macro-for-head h ns)))
                 false))
         nil
-        (let [site0 (f1-site f locals ns)
+        (let [fi (f1-into-form f locals ns)
+              site0 (if (nil? fi) (f1-site f locals ns) nil)
               site (if (nil? site0)
                      nil
                      (if (f1-emit-names-ok? locals ns)
@@ -5404,11 +5496,19 @@
                                       (f1-emit-names-culprit locals ns))
                          nil)))]
           (if (nil? site)
+            (if (not (nil? fi))
+              ;; (into [] XF X) read as Clojure's own into/3 (lane D3, f1-into-form): its transduce is the site; when
+              ;; that site refuses, the into is walked as any call is (its arguments may hold sites)
+              (let [w (f1-walk fi locals ns top)]
+                (if (nil? w)
+                  (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
+                    (if (nil? acc) nil (make-list acc)))
+                  w))
             (if (f1-thread-form? f locals ns)
               ;; the threaded shape: walk the expansion; nil (no site in it) leaves the form as written
               (f1-walk (f1-thread-last-expand f) locals ns top)
               (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
-                (if (nil? acc) nil (make-list acc))))
+                (if (nil? acc) nil (make-list acc)))))
             (f1-emit site locals ns top f)))))
     (form-vector? f)
     (let [acc (f1-walk-kids f locals ns top)]

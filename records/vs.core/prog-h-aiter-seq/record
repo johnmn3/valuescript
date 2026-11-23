@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-aiter-seq
 source src/vs/core.vs
 span sha256:b38cc42447bb727fe5cf0df4dc93520b54af42486679c85dccc0d34af36ca97f 184
-order 86
+order 27
 module fn fn.wasm sha256:15bb9087c0f28c8494f1d2c752409c582d5cc028062a52aae364f70e1242f981 510 kind=1
 module clo-d18f1d6d05a21c10 clo-d18f1d6d05a21c10.wasm sha256:d38e99583725aa0513d9fa43bb3fafc997581696904a4b12bb754d40d2837970 675 kind=1 cid=clo-d18f1d6d05a21c10 capc=1 argc=0
 leaf fn 0 "clo-d18f1d6d05a21c10"

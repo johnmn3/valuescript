@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-take-async-wasm
 source src/vs/core.vs
 span sha256:ce3b4e7c18e66ca079235d5d0176e13190437c44c1458ef05b3161c92a279b65 322
-order 93
+order 34
 module fn fn.wasm sha256:b0c057811677069c0e17b93f87b8c5a2e507560b1a0cda787e2ca248a934ab7c 526 kind=1
 module clo-2b6d4f732f6e9c28 clo-2b6d4f732f6e9c28.wasm sha256:b6c11418d2953252ca052f79ed942d5197c8f69f687d46bd08dc12c23d8130fa 942 kind=1 cid=clo-2b6d4f732f6e9c28 capc=2 argc=0
 leaf fn 0 "clo-2b6d4f732f6e9c28"

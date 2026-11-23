@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-ident-char?
 source src/vs/analyzer.vs
 span sha256:3da93a6d8a545636ebcae424f5e15b5eef977fb11b8fb18cb0e92af5d7c6940e 70
-order 901
+order 906
 module fn fn.wasm sha256:a83c960dd963b80f16962d8263bef92d0ce1776c73c621fe4fb96a6205e23e61 1097 kind=1
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-or-equal"

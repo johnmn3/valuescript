@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/purity-fn-form?
 source src/vs/analyzer.vs
 span sha256:3fea4d2bfb643cd333cb88d07639fb360048a398a5c5889f7009a42f9874c158 230
-order 843
+order 848
 module fn fn.wasm sha256:58c1670dcac27de62722ce1d806767730b09abcc87719e3f5a88ee1c7c09509e 1214 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "greater-or-equal"

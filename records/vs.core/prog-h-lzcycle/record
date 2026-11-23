@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzcycle
 source src/vs/core.vs
 span sha256:25e39b0c840336d8f1c6c1fc8d7b9ed2f20980157eca29b0619aadd9b44974d6 225
-order 514
+order 378
 module fn fn.wasm sha256:3e75991a330cc6e58b12e6955068eedd7fa36e8986bdc6d0c99c736adb2b6ab2 446 kind=1
 module clo-761bee270099b5f3 clo-761bee270099b5f3.wasm sha256:23884170dfcca69cf5174c112aa4677500c3e447ddf7f4ccf6218d32f4e5e4d0 822 kind=1 cid=clo-761bee270099b5f3 capc=2 argc=0
 leaf fn 0 "clo-761bee270099b5f3"

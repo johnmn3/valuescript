@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--byte-array--2
 source src/vs/core.vs
 span sha256:575005fef5c75a847928da82d9ff10dc3eda1be999d0b2c8c5e3e7c495c96fe6 53
-order 1727
+order 1228
 module fn fn.wasm sha256:fc4ac4601da19e6f6569bd666a71a6686c5c552adabbfec8dd07e45d42d281e1 357 kind=1
 leaf fn 0 "vs.core/prog-h-arr-2"
 layout none

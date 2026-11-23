@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/accumulator-every?
 source src/vs/analyzer.vs
 span sha256:d0585ec034a472eefd88c102e5b4865a9aa54d1579069d8f89aae044213aa409 168
-order 932
+order 937
 module fn fn.wasm sha256:230d9af7f6686c958cb282be10fd0dcbdc8354b86178d58d5a81529221bf9be2 849 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

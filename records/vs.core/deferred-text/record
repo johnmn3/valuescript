@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/deferred-text
 source src/vs/core.vs
 span sha256:e75e4b4b4a270901531c0bc13c5021b32b569f9df080086b4b97f1023eb31c38 291
-order 1450
+order 1024
 module fn fn.wasm sha256:7824d4f17c5c9aef7ad9e634eafafb40f20783f516722c6e80dc768616393917 567 kind=1
 leaf fn 0 "vs.core/deferred-text-shape"
 leaf fn 1 " vs-deferred-text-word"

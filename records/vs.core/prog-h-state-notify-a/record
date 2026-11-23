@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-notify-a
 source src/vs/core.vs
 span sha256:dc54ef0fc651e32a78b02076bc6abc26e34eae7ac694669593408c7821ae13af 140
-order 699
+order 505
 module fn fn.wasm sha256:7e4180be32c69d25fc19727da6978dd845671563ac190b4a04171fa3bf2747b7 440 kind=1
 leaf fn 0 "watches"
 leaf fn 1 "vs.core/rt-atom-meta-get"

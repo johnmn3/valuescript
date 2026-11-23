@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-call-loaded
 source src/vs/analyzer.vs
 span sha256:972f616fde85b46ec0cd4a215987b36cc3948eab591dd1e0332835454476edb6 484
-order 1134
+order 1139
 module fn fn.wasm sha256:c598f62b5ff3fd2879b1436e66bdf52331cc67b8c8f955eeef1dd9aa587219d5 1130 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/prog-h-misc-form-val"

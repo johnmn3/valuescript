@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-kw-lower-form
 source src/vs/analyzer.vs
 span sha256:12b055b4641d33aa58187cfed9922578acba6dc1249ab8dea385d4f109186ed3 1167
-order 657
+order 662
 module fn fn.wasm sha256:b7b8623b47a76cbff95b3356f187b22163d543d05daa1b3bff3d275af7b8b73e 2147 kind=1
 leaf fn 0 "vs.analyzer/wit-kind"
 leaf fn 1 "prim"

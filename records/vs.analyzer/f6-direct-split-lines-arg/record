@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-split-lines-arg
 source src/vs/analyzer.vs
 span sha256:311cc2900ef31b22f02fac6bf7d0b93d6ba76445fbf1ecf99391e9fb18530733 457
-order 377
+order 382
 module fn fn.wasm sha256:7e46750f144d7e2998db7a57b1457cfc840d51b8d25a08b16e991d93daea5b1b 1841 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

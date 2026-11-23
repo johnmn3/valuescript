@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--fold--3
 source src/vs/core.vs
 span sha256:50e56a414077b97e6aef3c7c70d334ad5b06c43229409dc9714d9747e43a2821 93
-order 294
+order 191
 module fn fn.wasm sha256:f464211b59a154710e358e2c145c093d37beaf4562b0f18979d18bca48e5389e 380 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog--fold--4"

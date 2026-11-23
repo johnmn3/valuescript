@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/prog-h-tup-class
 source src/vs/core.vs
-span sha256:50c910efc34786c52a3d299e278f476ef49f1ecbeebc8d4176a3630be3a6bf16 183
-order 1396
-module fn fn.wasm sha256:dcab0e24d89c4eff67672b57da4ba9819f1c2930de2cbc04511cfbaa2e8ebb13 736 kind=1
+span sha256:16a869a13e225d8ee62da1a1015eb5b78a6abe116647d687528bf70fb1ae5255 347
+order 978
+module fn fn.wasm sha256:ba862956cf645a99078b52a2f5d09daf27636c3e875f9d405fe42378d49f8013 567 kind=1
 leaf fn 0 "vs.core/rt-nkind"
 leaf fn 1 "values-equal"
 layout value

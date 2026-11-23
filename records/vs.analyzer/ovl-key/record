@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ovl-key
 source src/vs/analyzer.vs
 span sha256:5782ddaf76c97fdd86417b196110acd73671d4c6da3f4f7df1ab422a76227aae 92
-order 991
+order 996
 module fn fn.wasm sha256:eb1e87267216669b6874b9c6a1c381f789ce449ba70df6bae272c849ca8898b5 664 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "/"

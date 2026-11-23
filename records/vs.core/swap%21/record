@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/swap!
 source src/vs/core.vs
 span sha256:aa9595e8f8903abd2b446f51d1212637e043a29a8815ca89bcdcda4c5393361a 404
-order 26
+order 8
 module fn fn.wasm sha256:b555b374b8c4bee4d5462b3f436d94cd01f46f87948bd64202b00172ba0e6525 586 kind=1
 leaf fn 0 "swap!"
 leaf fn 1 "vs.core/-atom-check!"

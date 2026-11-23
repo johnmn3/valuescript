@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--vector-of--1
 source src/vs/core.vs
 span sha256:788ce65f1c9a1282e0df5564f80c34701bad568e68e5d9eb37e8abecc70f4370 59
-order 1754
+order 1253
 module fn fn.wasm sha256:90582c06171232d968ba859d44abe893e41b827905181723a787eeda4067cc2c 766 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-vof-kind"

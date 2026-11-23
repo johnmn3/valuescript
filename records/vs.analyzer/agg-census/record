@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-census
 source src/vs/analyzer.vs
 span sha256:33f70e817693748061186ca3a64b12530a0dd0a40f2139ef40a0fc2a671ef6e5 27
-order 330
+order 335
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
 leaf value 0 "atom"
 layout none

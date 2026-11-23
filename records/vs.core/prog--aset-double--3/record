@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--aset-double--3
 source src/vs/core.vs
 span sha256:1429f565364d6abf9f1f3be4aaa932554a55a267ca9b462e79aae9a80381e92a 77
-order 1749
+order 1249
 module fn fn.wasm sha256:68bc3b2abf7cdf4b166f1f6bf7195f636c3f5e9664cb4c40fb18521deb9f559f 1128 kind=1
 leaf fn 0 "vs.core/num-double"
 leaf fn 1 "vs.core/rt-acc?"

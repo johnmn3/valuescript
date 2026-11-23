@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--apply--7
 source src/vs/core.vs
 span sha256:814166ddfdcb145382ea8925b57dbe9dc6f7eff0b3088402a210484bdf847ffe 160
-order 442
+order 335
 module fn fn.wasm sha256:c78a668fae6b5a879060df118ffbf52ff95231f221ffd0a8b9f7a0ea47625d8e 439 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-accpush"

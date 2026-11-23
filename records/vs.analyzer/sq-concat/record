@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-concat
 source src/vs/analyzer.vs
 span sha256:35bab7b2be56e04ee52638299fceb1ff19e4c07b939a32e83e1a408bca501f81 328
-order 1161
+order 1166
 module fn fn.wasm sha256:d1ba478a0c85e9d3623610fcbfc65b1fdc734496faf173dcebd7aa382f691280 883 kind=1
 leaf fn 0 "seq"
 leaf fn 1 "clojure.core"

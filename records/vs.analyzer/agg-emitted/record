@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-emitted
 source src/vs/analyzer.vs
 span sha256:2e8a9cdbc14f872406e4a5d61ef866b332e1947777cd07b7c74569a85cfad225 28
-order 320
+order 325
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
 leaf value 0 "atom"
 layout none

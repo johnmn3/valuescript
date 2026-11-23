@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-guarded-apply
 source src/vs/core.vs
 span sha256:012c4cee8bba8d68e7abae34c677cae9e647a6661f6ec344327528bfe925a546 228
-order 702
+order 508
 module fn fn.wasm sha256:af17fd317cb83217c804c4f519652dae7c1c8eacf2561ac037ec24af2f80cc0b 824 kind=1
 module clo-b0e5ef6cb8690b3a clo-b0e5ef6cb8690b3a.wasm sha256:4e0352dfb2881c83f020bc13ab3ec9bc5263978b2c6e891015c916f4e93c6076 804 kind=1 cid=clo-b0e5ef6cb8690b3a capc=3 argc=0
 leaf fn 0 "values-equal"
