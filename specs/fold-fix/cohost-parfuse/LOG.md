@@ -1979,3 +1979,7 @@ pass, pass). Then jolt `compile-forms` end to end.
 
 Provenance: steps 2–5 are assembled from the tools' own headers (`kernel-census`, `kernel-records`, `records.py`,
 `byform-link`) and procedure.md §3. This lane has not executed them on this tree.
+
+**Coordinator correction to the stream 8 handover above (2026-11-23):** its "Splint (HTTP 429) and Carve (not
+installed)" open item is resolved — both installed on this box, and `bb lint` passes end to end on the branch at
+`150a8e19e6` (kondo 0/0, Splint 0 over 140 files, Carve, cljfmt, dprint).
