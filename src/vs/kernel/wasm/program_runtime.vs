@@ -535,6 +535,7 @@
      (wasm/import kernel/tally_unit_enter [])   ;; THE READ FLOOR's gate: a unit opens on this thread
      (wasm/import kernel/tally_unit_leave [])   ;; … and closes
      (wasm/import kernel/tally_floor_main [])   ;; … and this thread began the run
+     (wasm/import kernel/tally_mt_spawn [])   ;; … and a task is about to be posted to another thread (the spawner raises cell 928)
      (wasm/import kernel/tally_floor_mark [])   ;; THE READ FLOOR: a store-ruled slot handed out uncounted at the open depth
      (wasm/import kernel/tally_scope_open_mark [])   ;; … and a scope opened with its depth marked (THE READ FLOOR AT THE SCOPE)
      (wasm/import kernel/tally_floor_reset [])   ;; THE READ FLOOR: a top-level form ended (core.vs vs/form-end)
@@ -30946,7 +30947,14 @@
      ;; before the joiner reads the result slot, so the result SLOT holds the value before the toss (rt-mesh-hold, the
      ;; store rule for the slot) and the joiner's open scope keeps it as the slot lets go (rt-mesh-take). MEASURED before
      ;; (L24 S1 P6, `vs mesh … --workers 2`): every delivered value freed, four of eight corrupted by the time main read
-     (wasm/defn pm_mesh_hold {:export "prog:vs.core/rt-mesh-hold"} [v] (wasm/drop (kernel/tally_hold v)) v)
+     ;; THE READ FLOOR's gate, AT THE SPAWNER (tally.vs tally_mt_spawn): the spawn path holds the closure it posts here
+     ;; (transform.py $vs_thread_spawn_to's clo_hold, mesh.vs vs_thread_spawn_to) BEFORE the task's state store publishes
+     ;; it, so the spawning thread raises TALLY_MT_OFF first — with or without a worker's alloc id. nil (core.vs's run-begin
+     ;; rooting call) raises nothing
+     (wasm/defn pm_mesh_hold {:export "prog:vs.core/rt-mesh-hold"} [v]
+       (wasm/when (wasm/not= v 0) (wasm/drop (kernel/tally_mt_spawn)))
+       (wasm/drop (kernel/tally_hold v))
+       v)
      (wasm/defn pm_mesh_take {:export "prog:vs.core/rt-mesh-take"} [v]
        (wasm/drop (kernel/tally_scope_keep v))
        (wasm/drop (kernel/tally_drop v))
