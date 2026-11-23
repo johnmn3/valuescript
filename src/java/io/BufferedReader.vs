@@ -213,9 +213,11 @@
 (defn- demote! [this]
   (let [st (r/-st this) tm @st]
     (if (vs.core/rt-stream? tm)
-      (let [sr (i/construct "java.io.StringReader" (vs.core/prog-h-rd-text tm))]
+      (let [sr (i/construct "java.io.StringReader" (vs.core/prog-h-rd-text tm))
+            cap (vs.core/rt-stream-ref tm 3)]
         (swap! (r/-st sr) assoc :pos (vs.core/prog-h-rd-pos tm))
-        (reset! st (-state sr (vs.core/rt-stream-ref tm 3)))
+        (vs.core/rt-stream-set! tm 3 -1)   ;; left: a line source over this stream reads on through readLine (core.vs)
+        (reset! st (-state sr cap))
         nil)
       nil)))
 

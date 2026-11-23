@@ -4173,6 +4173,49 @@
       (and (core-sync-name? nm) (> (form-count form) 1))
       (vs-analyze (java-sync-form (form-nth bf 0) bf) scope ns opts)
       :else (vs-analyze bf scope ns opts))))
+;; ── THE LINE SOURCE (lane D2, 2026-11-23; docs/transducers-from-the-ground-up.md §5.2) ─────────────────────────────
+;; A `(line-seq x)` written as the collection of a reduce (2 or 3 args), transduce (3 or 4), into (2 or 3), run! or a
+;; one-binding doseq is a seq no program can name: the call consumes it and nothing else holds it. There it is
+;; `(vs.interop/line-source x)` — the reader's lines reduced straight off its stream (core.vs THE LINE SOURCE: no Cons, no
+;; LazySeq a line) — and a doseq is `(run! (fn [b] body…) (vs.interop/line-source x))`, the same values in the same
+;; order, nil answered. Clojure's answers are unchanged because nothing observes the seq; into/2 becomes
+;; (reduce conj to …), which Clojure's into/2 is for every target (its transient only a speed). In a user namespace only
+;; (java-lowering?), and only where each head is the core's: no local, refer or def of this namespace spells reduce,
+;; transduce, into, run!, doseq or line-seq. MEASURED before (pair 9556c54e, a compiled program, per line):
+;; (reduce f 0 (line-seq *in*)) 2,240 B and (doseq [l (line-seq *in*)] l) 2,197 B, of which the line is 159 B.
+(defn ls-core-name? [nm scope ns]
+  (and (nil? (scope-local scope nm)) (nil? (vs.analyzer-scope/nsc-resolve ns nm))
+       (not (vs.analyzer-scope/nsc-defs-has? ns nm))))
+(defn ls-lines-arg? [x scope ns]
+  (if (form-list? x)
+    (if (= (form-count x) 2)
+      (let [h (form-nth x 0)]
+        (and (reader-symbol? h) (nil? (reader-symbol-ns h)) (= (reader-symbol-name h) "line-seq")
+             (ls-core-name? "line-seq" scope ns)))
+      false)
+    false))
+(defn ls-source [x] (make-list (accumulator-2 (vs.reader-host/sym "line-source" "vs.interop") (form-nth x 1))))
+(defn line-src-form [form uname scope ns]
+  (if (if uname (java-lowering? ns) false)
+    (let [n (form-count form)
+          lst (form-nth form (- n 1))]
+      (cond
+        (and (or (and (= uname "reduce") (or (= n 3) (= n 4))) (and (= uname "transduce") (or (= n 4) (= n 5)))
+                 (and (= uname "into") (= n 4)) (and (= uname "run!") (= n 3)))
+             (ls-lines-arg? lst scope ns) (ls-core-name? uname scope ns))
+        (make-list (accumulator-push (mx-acc-onto (reader-accum-new) form 0 (- n 1)) (ls-source lst)))
+        (and (= uname "into") (= n 3) (ls-lines-arg? lst scope ns) (ls-core-name? "into" scope ns))
+        (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") (vs.reader-host/sym "conj" "clojure.core")
+                                  (form-nth form 1) (ls-source lst)))
+        (and (= uname "doseq") (>= n 3) (form-vector? (form-nth form 1)) (= (form-count (form-nth form 1)) 2)
+             (ls-lines-arg? (form-nth (form-nth form 1) 1) scope ns) (ls-core-name? "doseq" scope ns))
+        (make-list (accumulator-3 (vs.reader-host/sym "run!" "clojure.core")
+                                  (make-list (mx-acc-onto (accumulator-2 (vs.reader-host/sym "fn" nil)
+                                                                         (make-vector (accumulator-1 (form-nth (form-nth form 1) 0))))
+                                                          form 2 n))
+                                  (ls-source (form-nth (form-nth form 1) 1))))
+        :else nil))
+    nil))
 (defn vs-analyze-list [form scope ns opts]
   (do
     (if (= (form-count form) 0)
@@ -4196,8 +4239,10 @@
             cq (if (and (nil? qm) (reader-symbol? head) (reader-symbol-ns head))
                  (carried-macro-qname head ns scope)
                  nil)
-            iife (if (form-list? head) (iife-let-form form scope) nil)]  ;; L12 C7: ((fn [p …] body) a …) as a let, when exact
+            iife (if (form-list? head) (iife-let-form form scope) nil)  ;; L12 C7: ((fn [p …] body) a …) as a let, when exact
+            ls (line-src-form form uname scope ns)]   ;; THE LINE SOURCE: a reduced (line-seq x), its reader's own walk
         (cond
+          ls (vs-analyze ls scope ns opts)
           (nil? head) (vs-compile-error! "Can't call nil")  ;; Clojure's compiler refuses a nil head: `(nil 1)` (L12 C3, JIT-04)
           iife (vs-analyze iife scope ns opts)
           (dialect-directive? head) (dialect-directive! form)  ;; (--vs-dialect "cljs"): CLJS INTEROP's dialect (end of file)

@@ -832,6 +832,19 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     (let [line (invoke rdr "readLine")]
       (if (nil? line) nil (cons line (lazy-seq (line-seq rdr)))))))
 
+;; THE LINE SOURCE (lane D2, 2026-11-23): `(line-seq rdr)` where the compiler proved the seq is only reduced — the
+;; collection of a reduce, transduce, into, run! or doseq (analyzer.vs THE LINE SOURCE). A stream (*in*, a with-in-str
+;; reader) and a java.io.BufferedReader in its text mode (its state atom holding its StringReader stream) reduce their
+;; lines straight off the stream (vs.core/prog-h-lines-source, kind 8: no Cons, no LazySeq a line); any other reader is
+;; line-seq as written
+(defn line-source [rdr]
+  (cond (vs.core/rt-stream? rdr) (vs.core/prog-h-lines-source rdr nil)
+        (and (map? rdr) (= "java.io.BufferedReader" (get rdr :vs-type)) (vs.core/-atom? (get rdr :st))
+             (vs.core/rt-stream? (deref (get rdr :st))))
+        (vs.core/prog-h-lines-source (deref (get rdr :st)) rdr)
+        :else (line-seq rdr)))
+(vs.core/rt-var-set! " vs-line-seq" line-seq)
+
 ;; slurp / spit of a source that is not a path string, or with options (analyzer.vs java-io-form): clojure.java.io's
 ;; -slurp / -spit, which clojure/java/io.vs installs here when it loads (register-io!). vs.interop names no namespace it
 ;; does not carry — MEASURED: a call to an unbound name outside `vs.` links the whole by-name dispatcher (+350 KB) —
