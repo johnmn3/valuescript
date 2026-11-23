@@ -1470,3 +1470,44 @@ edit; no core.vs form on this path was found whose change moves more than the re
 entry, ~14 MB of the merge's ~90 MB). Next units, by size: the stats vector (a small-vector layout or the emitter
 writing a transient's replaced value in place), the merge's persistent path copy, the serial split (lines as
 partition-all windows over the text, as prog-h-line-chunks cuts them).
+
+### Nov 23, ~1:00 AM ET — C11 lane A, unit 2: THE SMALL VECTOR (the stats vector as one block) — the change list (rule 22)
+Frozen before the probe pair. Measured first on CP17 through user-level copies (specs/fold-fix/probes/c11/tup*.vs,
+door.vs): a uniform tuple (U2.2's TUP rows, already landed) answers vector?, nth, get, count, assoc, conj, seq, str,
+vec, rest, peek, pop, into, destructuring, map, reduce, empty, subvec, compare, sort, set, meta and a transient map value
+as a vector — and `=` / `hash` / invoke / `type` recursed to "call stack exhausted" (vs.interop's deftype hooks read a
+tuple as a PersistentVector instance), and a tuple map key trapped `unreachable` in the emitter's inline get arm (core's
+-c2-get3 / frequencies). The hooks fixed at user level, = / hash / invoke answered. The build carries, and nothing else:
+1. core.vs — prog-h-tup-class / -join / -key / -new and prog-h-tuple-lit1..6: the literal's door (one uniform tuple, int32
+   fields when every Long fits — 6 fields in the 288-B class — else long or double fields; any other element, `vector`);
+   a tuple key reads through rt-hm-get3 / rt-coll-map-has? (the kernel's own mint) at -c2-get3, vs-contains?,
+   merge-with-map-get, map-get, map-has and the map printers, where the inline arms classify no struct block.
+2. interop.vs — " vs-jequiv" / " vs-jhash" answer nil for a tuple, " vs-jinvoke1/2" its nth, class-name-of
+   "clojure.lang.PersistentVector" before the struct arm.
+3. analyzer.vs — tuple-lit?: a vector literal of 1..6 elements in a user namespace, every element a number literal, a
+   numeric clojure.core call or a bare symbol, one at least of the first two, lowers to (vs.core/prog-h-tuple-lit<n> …);
+   VS_TUPLE=0 off. [name t] (bare locals) stays IRVector for the scalar replacement.
+4. test/vs/small_vector_tuple_test.vs.
+No kernel or emitter edit (the emitter's key arm is avoided at core's call sites, so no record is emitted differently
+and no universe re-mint is owed). Records: harvest of the three files (session-start.py, the shipped builder); the probe
+pair = linkstream + one byform-link, alone, background, logged.
+**Outcome (~1:45 AM ET): the fast-path gate refused the build; no probe pair was run.** The door, copied to user level
+with the shape cached as the core door caches it (probes/c11/door3.vs, door4.vs; one worker, chunk 20,000 of v500k,
+two rounds, bytes exact, ns at load 11–15): the fused fold with the stats vector 1,343 B a row (9.3–16 µs); with the
+stats tuple 3,138–3,147 B (32–46 µs). Per class: the tuple is one 288-B block where the VEC was 2 × 576 B, as designed,
+but (a) any CALL in the literal's place takes the fold out of the fused walk's 1BRC shape — `[name t]` is built again
+(2 class-7 a row); the same fold with `(vector …)` for the stats literal costs 3,396 B, so this is the call, not the
+tuple; (b) the tuple's reads box — nth ×4 of a tuple 485–506 B against a vector's 229 (door2.vs), ~19 more 32-B boxes a
+row in the fold (fold-tuple-inline, no `[name t]` at all: 1,853 B). So the analyzer lowering ships OPT-IN (VS_TUPLE=lit),
+not default. The real unit, named: the emitter builds the tuple in place of the IRVector AFTER the fused walk's
+recognition (emit-wat-vector + backend.vs d-* twin: a struct alloc and field stores when the elements are proven Longs),
+and tuple field reads that hand back a raw Long (an emitter nth arm for kind 4) — an emitter change, so the records it
+emits differently are re-minted at its landing.
+**Kept (correctness, measured):** a tuple — VS_TUPLE=force's and the typed ^T literal's, U2.2 — crashed `=` / `hash` /
+invoke / `type` ("call stack exhausted": vs.interop's deftype hooks), trapped as a map key (`unreachable`, the inline
+get arm), and answered nil for rseq, all on CP17 (probes/c11/tup2.vs, tup4.vs, tup7.vs). Fixed at the producers:
+interop.vs (the hooks answer nil / nth for a tuple; class-name-of PersistentVector first), core.vs (a tuple key through
+rt-hm-get3 / rt-coll-map-has?; rseq of a tuple). The harvest of the three files ran (17 min, session-start.py through a
+vs/ layout) and was NOT kept: it left 82 records STALE by provenance (vs.interop's records minted by 9556c54e with no
+record showing it reproduce the tree's builder of record 3535c2e5) and deleted vavs.interop/construct and /invoke.
+The sources are committed STALE; their records are owed at the landing's re-mint.
