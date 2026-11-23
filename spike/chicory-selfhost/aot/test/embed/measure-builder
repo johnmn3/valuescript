@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# measure-builder — the builder's own session, the same ecall stream (builder-ab.py) three times on the same cores:
+# vs-embed (wasmtime 45.0.1), vs-embed-native with a cold record cache (a fresh cache dir that shares only the
+# emitter's toolchain), vs-embed-native again with that cache warm. Then the three row sets compared, normalized.
+#   measure-builder <vs-embed> <vs-embed-native> <builder m.so> <builder.cwasm> <work> [<taskset cpus>, default 2,3]
+# Rows and logs: <work>/{w,cold,warm}/; the summary: <work>/log.
+set -eu
+HERE=$(cd "$(dirname "$0")" && pwd); AOT=$(cd "$HERE/../.." && pwd); REPO=$(cd "$AOT/../../.." && pwd)
+EMBED=$1 NATIVE=$2 SO=$3 CWASM=$4 W=$5 CPUS=${6:-2,3}
+rm -rf "$W"; mkdir -p "$W/cache"
+ln -s "${VS_ENGINE_CACHE:-$HOME/.cache/vs-native}/.toolchain" "$W/cache/.toolchain"
+B=(python3 "$HERE/builder-ab.py" --cpus "$CPUS" --image "$REPO/src/vs/kernel/wasm/valuescript.wasm")
+{
+  echo "start $(TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET')"
+  ps aux --sort=-%cpu | awk 'NR>1 && NR<=4 {print "busy:", $3 "%", substr($11, 1, 60)}'
+  "${B[@]}" --side wasmtime --vs-embed "$EMBED" --cwasm "$CWASM" --work "$W/w"
+  VS_ENGINE_CACHE=$W/cache VS_EMBED_NATIVE_TIMES=1 "${B[@]}" --side native --native "$NATIVE" --so "$SO" --engine "$AOT/vs-engine" --work "$W/cold"
+  VS_ENGINE_CACHE=$W/cache VS_EMBED_NATIVE_TIMES=1 "${B[@]}" --side native --native "$NATIVE" --so "$SO" --engine "$AOT/vs-engine" --work "$W/warm"
+  echo "end $(TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET')"
+  python3 - "$HERE/builder-ab.py" "$W" <<'EOF'
+import importlib.util, sys
+spec = importlib.util.spec_from_file_location('b', sys.argv[1]); b = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
+rows = lambda p: [b.norm(l) for l in open(p).read().splitlines()]
+w = rows(f'{sys.argv[2]}/w/wasmtime.rows')
+for side in ('cold', 'warm'):
+    n = rows(f'{sys.argv[2]}/{side}/native.rows')
+    print(f'{side}: {len(w)} wasmtime rows, {len(n)} native rows, {sum(x != y for x, y in zip(w, n)) + abs(len(w) - len(n))} differ')
+EOF
+} > "$W/log" 2>&1
+cat "$W/log"

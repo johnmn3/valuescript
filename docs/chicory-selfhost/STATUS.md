@@ -5,6 +5,62 @@ Last updated 2026-11-23, 5:14 PM ET (the section below); before it, 4:21 PM ET. 
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## Native modules — M3: the dynamic-link ABI's dev protocol served natively; the builder's session row-for-row with vs-embed
+
+`aot/vs-embed-native.c` (built by `aot/build`) is vs/term/hosts/c/vs-embed.c's protocol (dynamic-link-abi.md §6) with
+wasmtime replaced by vs-load.c's ABI-3 runtime (`VSRT_NO_MAIN`). The image is the builder's native .so (vs-engine's
+cache, or `--so`); its `fd_read(0)` is the read point, its fd 1 the rows. Each record a request emits is built at its
+load by vs-engine's cache law (sha256 key, the same cc flags): a miss is emitted by a **resident emitter** — the same
+binary as `--emitd`, a child process hosting Endive's parser + ModC in one JVM through JNI (no Java source added, no
+JVM per record) — and compiled by cc; a request's records compile side by side, then load in order. Imports resolve by
+§3 (env.memory; `c.<name>`; the exact-name export; the symtab's leg row → `f<i>`; leaf interning when the image exports
+`ThreadUnsafeLoadScratch` + `vs.load.intern`; named `LEG!` stubs), rows fill by §4 (`vr-row-alloc` through the symtab's
+function row, `tbl` grown and set, `vr-row-record`), form records run at load. A trap or an uncaught throw in a load or
+a call is a row: each guest call at the read point runs under its own exit frame and a base exception handler, and a
+guard-page fault in guest code is Wasm's trap on that thread. Ops: the pass-through six, `ecall call spawn xcall kload
+kcall kecall`, and the delta frame under `--exec-load abi` (not the pairlink flavor).
+
+**Rows against vs-embed on wasmtime 45.0.1** (`aot/test/embed/`, normalized: timing fields blanked, nothing else):
+
+| A/B | rows | differ |
+|---|---|---|
+| `ab.py`: a small image + 13 records + a kernel record — every §3 class, §4 fill (rows 2, 3, 4), form at load, unreachable / divide / out-of-bounds / stub traps, a throw caught across modules and one uncaught, spawn + xcall, kload/kcall (i64 param), a refused second kload (5:33 PM ET) | 78 | **0** |
+| `builder-ab.py`, the builder's `session session.vs`: T-edit's 8 edits + 4 defs, call, spawn, xcall (5:39 PM ET; again cold and warm 5:42 PM ET) | 252 | **0** |
+| `builder-ab.py --mode exec`, `session exec lazy print` + `--exec-load abi`: 10 evals, 13 rows filled by the builder's own `vr-row-alloc`/`vr-row-record` (5:40 PM ET) | 100 | **0** |
+
+Controls: two wasmtime runs of each builder stream differ in 0 rows (the session is deterministic, so a native
+difference would be real). vs-embed needs `VS_EMBED_NO_SIGNALS=1` for the small A/B: an out-of-bounds trap in a call
+made from its read point ends wasmtime 45.0.1 in its own assertion `fault.is_none()` (MEASURED, request 7).
+
+**T-edit** (`test/embed/measure-builder`, idle box, both embedders on cores 2–3, 5:41:57–5:42:01 PM ET; D rows, ms):
+
+| per ecall | wasmtime (vs-embed, .cwasm) | native, records built (cold cache) | native, records cached |
+|---|---|---|---|
+| first request (the image's start + first compile) | 452 | 399 | 364 |
+| edits 2–11, end to end | 86–119 | 118–152 (69–70 where the record's bytes repeat) | **69–107** |
+| of which compile in THE SESSION (median) | 83–114 (100.3) | 68–89 (76.7) | 68–106 (82.0) |
+| of which load (2 records) | 2.5–4.9 | 41–70 | 0.37–0.86 |
+
+Per record (24 loads per run, `VS_EMBED_NATIVE_TIMES=1`): emit 1.4–29 ms (median 3.1), cc 37–58 ms (median 47), dlopen
+39–74 µs (a cache hit: 2–156 µs), instantiate 75–318 µs (median 109; a worker without an image: 6–23 µs), fill 0–17 µs
+(no row) and 87–334 µs with a row (exec mode, median 226), a form record's run 0–100 µs. The image: dlopen 0.9–1.2 ms,
+instantiate 0.2–0.3 ms (18,847 functions); the emitter: JVM 36–85 ms, warm-up 283–464 ms, overlapped with the
+session's first compile (the emitter runs at nice 10). So a new record costs 37–58 ms of cc (an edit's two side by
+side: 41–70 ms of load) where wasmtime compiles one in 0.8–3.1 ms (its L rows), and a cached record loads in under
+1 ms where wasmtime compiles again; THE SESSION's own compile is 18–24% shorter natively (medians 76.7 and 82.0 ms
+against 100.3). Every edit is under the 1 s T-edit bar.
+
+**Not done / gaps, named:**
+- A global import is bound without a type or mutability check: vsmod.h's descriptor carries no type for a *defined*
+  global, so a mismatch wasmtime refuses (`global types incompatible: expected immutable global, found mutable global`,
+  MEASURED with the kernel fixture's first draft) binds natively. Memory and table import limits are not checked either
+  (the descriptor has them; not implemented). Records the session emits never hit these.
+- The delta frame's link flavor (pairlink child) is not served: `--exec-load abi` only.
+- Workers (spawn) get no image instance, as vs-embed with today's builder (§5): legs are stubs there, `c.*` imports
+  refuse the load, rows are not filled.
+- `--repl`, `--cli`, `mesh`, `bench`, `--template` of vs-embed are not ported.
+- `kcall` of a function with an f32/f64 parameter is refused (`unsupported-type`); vs-embed converts the word.
+
 ## The builder runs native; ABI 3 (modules that link to modules); the CLI's engine seam (operator: "knock these out")
 
 **The builder image itself** (`src/vs/kernel/wasm/valuescript.wasm`, 17,175,363 B, 18,826 functions, 9,622 globals,

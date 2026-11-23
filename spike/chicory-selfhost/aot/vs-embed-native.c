@@ -38,6 +38,7 @@
 #include <jni.h>
 #include <spawn.h>
 #include <stdarg.h>
+#include <sys/resource.h>
 #include <sys/wait.h>
 
 #ifndef VSEN_AOT_DIR
@@ -472,6 +473,9 @@ static int emitd_main(const char *cp, const char *jvm) {
   unsetenv("JAVA_TOOL_OPTIONS");
   unsetenv("_JAVA_OPTIONS");
   unsetenv("JDK_JAVA_OPTIONS");
+  /* below the session's priority (nice 10, inherited by the JVM's threads): its warm-up must not slow the session's
+   * own first requests; a record's emit runs while the session waits at its read point */
+  if (setpriority(PRIO_PROCESS, 0, 10)) {}
   emitd_args A = {cp, jvm, 70};
   pthread_attr_t at;
   pthread_attr_init(&at);
