@@ -148,6 +148,7 @@
      (wasm/global TALLY_FLUSH_MODE_OFF      960)  ;; the toss flush: 0 strict (default) · 1 batched
      (wasm/global TALLY_FLUSH_T_OFF         964)  ;; the batched mode's T (further zeros before a flush), default 1024
      (wasm/global TALLY_UNITS_OFF           924)  ;; header-map row 924: the units open on every thread (tally_unit_enter / _leave) — THE READ FLOOR's gate
+     (wasm/global TALLY_MT_OFF              928)  ;; header-map row 928: 1 once a worker set its id or a non-main thread opened a unit — the gate's CAS only then
      ;; THE SPIKE (1BRC Unit 1 leave-one-out; operator 2026-11-05 "spike out that plan" -> "measure each piece"): U1_OFF,
      ;; a bitmask of the Unit 1 items switched OFF for the run. boot.vs enc-policy! writes it on every boot (0, then
      ;; VS_U1_OFF=<names>) before the first top-level form and before any worker; nothing writes it after, so every
@@ -3326,21 +3327,42 @@
      ;; RMW; a worker's enter is an atomic RMW on the same word before its task reads anything. The two RMWs are ordered:
      ;; main's first — the worker's later reads see the new value, never old; the worker's first — main reads more than
      ;; its own and the run keeps old. A unit an exception skipped the end of leaves the count high: the run keeps.
+     ;; THE CHEAP ARMS (2026-11-23, CP18's speed gate: one aget + one aset an iteration 1.08x CP17 — the CAS, the chain
+     ;; append and the toss's walk on every release). In order:
+     ;;   - not the run's main: the run keeps v, as before;
+     ;;   - THE GATE's cross-thread test only when another thread ever opened a unit or set its id (TALLY_MT_OFF, one plain
+     ;;     atomic load; the CAS of the handshake only then);
+     ;;   - NO MARK open on this thread (RMASK 0): nothing was handed out uncounted in any open scope, so no frame of this
+     ;;     thread holds v by a read — a PLAIN release: nothing kept, the holder's drop is the whole release (cheaper than
+     ;;     CP17's run keep, and v is freed);
+     ;;   - the lowest mark at the innermost depth: the innermost scope keeps v (tally_scope_keep: the frame's inline slot
+     ;;     for a first keep, no block), dropped by that scope's own toss — no chain, no walk;
+     ;;   - a lower mark: the floor chain (tl_floor_keep), dropped at that depth's toss (tl_floor_toss);
+     ;;   - the run's mark (bit 0): the run keeps v.
      (wasm/defn- tl_floor_rel [v]
        (wasm/let [d :- :i32 (wasm/global-get ThreadUnsafe_TALLY_DEPTH)
-               t :- :i32 (wasm/i32-ctz (wasm/global-get ThreadUnsafe_TALLY_RMASK))]   ;; 32: no mark
-         (wasm/when (wasm/>u t d) (wasm/set! t d))
+               m :- :i32 (wasm/global-get ThreadUnsafe_TALLY_RMASK)
+               t :- :i32 0]
          ;; (a value no holder counted never comes here: tally_release's uncounted arm keeps it for the run)
-         (wasm/when (wasm/bit-or (wasm/zero? t) (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_MAIN)))
-           (wasm/return (tl_keep_run v)))
-         (wasm/when (wasm/not= (wasm/atomic-rmw-cas :i32 (wasm/global-get TALLY_UNITS_OFF) 0 0)
-                               (wasm/global-get ThreadUnsafe_TALLY_OWNU))
-           (wasm/return (tl_keep_run v)))
+         (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_MAIN)) (wasm/return (tl_keep_run v)))
+         (wasm/when (wasm/not= (wasm/atomic-load :i32 (wasm/global-get TALLY_MT_OFF)) 0)
+           (wasm/when (wasm/not= (wasm/atomic-rmw-cas :i32 (wasm/global-get TALLY_UNITS_OFF) 0 0)
+                                 (wasm/global-get ThreadUnsafe_TALLY_OWNU))
+             (wasm/return (tl_keep_run v))))
+         (wasm/when (wasm/zero? m) (wasm/return v))
+         (wasm/set! t (wasm/i32-ctz m))
+         (wasm/when (wasm/>u t d) (wasm/set! t d))
+         (wasm/when (wasm/zero? t) (wasm/return (tl_keep_run v)))
+         (wasm/when (wasm/= t d) (wasm/return (tally_scope_keep v)))
          (tl_floor_keep v t)))
 
      ;; a unit opens / closes on this thread (program_runtime.vs rt-unit-begin / rt-unit-end): counted on the slab and on
-     ;; the thread (THE GATE above). Answer 0
+     ;; the thread (THE GATE above); a thread that is not the run's main also raises TALLY_MT_OFF (once: a plain load
+     ;; first). Answer 0
      (wasm/defn tally_unit_enter {:export true} []
+       (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_MAIN))
+         (wasm/when (wasm/zero? (wasm/atomic-load :i32 (wasm/global-get TALLY_MT_OFF)))
+           (wasm/atomic-store :i32 (wasm/global-get TALLY_MT_OFF) 1)))
        (wasm/global-set ThreadUnsafe_TALLY_OWNU (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_OWNU) 1))
        (wasm/drop (wasm/atomic-rmw-add :i32 (wasm/global-get TALLY_UNITS_OFF) 1))
        0)
@@ -3467,7 +3489,13 @@
                kb :- :i32 0
                freed :- :i32 0]
          (wasm/when (wasm/bit-or (wasm/< d 1) (wasm/> d (wasm/global-get ThreadUnsafe_TALLY_DEPTH))) (wasm/return 0))
-         (tl_floor_toss d)   ;; THE READ FLOOR: the closing depths' marks, and what the floor kept for them, go
+         ;; THE READ FLOOR: the closing depths' marks, and what the floor chain kept for them, go — tested inline first, so a
+         ;; toss with an empty chain and no mark at d or above calls nothing (d <= 31: the bits d.. ; above 31 only the chain)
+         (wasm/when (wasm/bit-or (wasm/not= (wasm/global-get ThreadUnsafe_TALLY_FLR) 0)
+                                 (wasm/bit-and (wasm/<=u d 31)
+                                               (wasm/not= (wasm/bit-and (wasm/global-get ThreadUnsafe_TALLY_RMASK)
+                                                                        (wasm/bit-xor (wasm/- (wasm/shl 1 d) 1) -1)) 0)))
+           (tl_floor_toss d))
          (wasm/when (wasm/>= (wasm/global-get ThreadUnsafe_TALLY_SDEPTH) d)
            (wasm/set! low (wasm/global-get ThreadUnsafe_TALLY_SCOPE))
            (wasm/block found
