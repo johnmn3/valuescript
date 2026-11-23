@@ -17036,6 +17036,15 @@
                    (wasm/set! prj (wasm/+ prj 1))
                    (wasm/br el)))
                (wasm/set! pfi (wasm/+ pfi 1))
+               ;; `pair` with a window end: the walk stops once the window's last root is emitted. Roots after the
+               ;; window are never emitted (above) and stage 4 flows strictly forward, so their stages 2-3 wrote nothing
+               ;; this window's stream holds. MEASURED before (2026-11-23, the emitted cohost 1BRC program, 4,121 roots,
+               ;; 13 windows of ~300, CP17): every window analyzed and IR'd the whole file — window w0:275 emitted its
+               ;; last module ~3 min in and ran ~12 min more over the 3,846 forms after it. The last window (open-ended
+               ;; count) still walks every form, so a trip in any form's analyze or IR still stops the compile.
+               (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load stg :offset 4036) 0)
+                            (wasm/bit-and (wasm/>= e4to 0) (wasm/>= prc e4to)))
+                 (wasm/set! pstop 1))
                (wasm/when pstop (wasm/br fd))
                (wasm/br fl)))
            (program/unrchk)   ;; F15: the ledger's end-of-unit check (empty under the at-form rule)

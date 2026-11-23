@@ -2517,7 +2517,10 @@ compile_windowed() {
   todo=("${wins[@]}")
   while [ ${#todo[@]} -gt 0 ]; do
     running=0
-    for wc in "${todo[@]}"; do
+    # the LAST window first: a window walks the forms up to its own end (boot.vs stops it there, 2026-11-23), so the
+    # later a window, the longer it runs; started first, the longest overlap the shortest instead of trailing them
+    for ((x = ${#todo[@]} - 1; x >= 0; x--)); do
+      wc="${todo[x]}"
       if [ "$running" -ge "$jobs" ]; then wait -n; running=$((running - 1)); fi
       IFS=: read -r s e l <<< "$wc"; run_window "$s" "$e" "$l" &
       running=$((running + 1))
@@ -2555,7 +2558,9 @@ compile_windowed() {
   # and receipt 2 (jit_wasm.vs w5-why-line): the receipts are read from the numeric lines only, and the why lines go to
   # stderr whole (c-speed U2.1 review, k8: positional reads took the why lines for receipts and dropped all after the second)
   grep -hE '^(RUNG-OFF|SCOPE-OPEN|UNI-GAP) ' "${outs[@]}" >&2
-  grep -E '^[0-9]+$' "${outs[0]}" | sed -n '1,3p'
+  # read · analyze · ir from the LAST window: a window stops its walk at its window's end (boot.vs, 2026-11-23), so only
+  # the last (open-ended) one IRs every form and counts every root
+  grep -E '^[0-9]+$' "${outs[${#outs[@]}-1]}" | sed -n '1,3p'
   grep -h '^V ' "${errs[@]}" > "$lk/v.txt"
   # a gapped form links nothing, exactly as in-process: the V rows through the first gap, `L 0 1 0 0`, rc 77
   local gap; gap="$(awk '$3 == 0 { print NR; exit }' "$lk/v.txt")"
