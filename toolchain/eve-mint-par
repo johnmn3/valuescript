@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""eve-mint-par — the eve family's records minted by PARALLEL SESSIONS split along eve's require graph (plan item G).
+
+  eve-mint-par <list> <out-root> <work> [--groups K] [--jobs N] [--weights <serial-work>] [--root <vs-tree>]
+               [--minter <sha256>] [--plan-only]
+
+toolchain/eve-mint runs ONE session over <list> (toolchain/eve-closure.txt), one source form a request, in the list's
+order, so each file's macros are loaded when a later file expands them. A file's compile can only read what loaded
+before it, and of that only what its ns form names (its requires) and theirs: its CLOSURE. This tool owns each file to
+one of K groups; a group's session loads the union of its owned files' closures, in the list's order, with the same
+requests eve-mint sends (one form a request, file names e<i>_f<j>_<base> with i the file's place in the WHOLE list,
+`emit`, `dump`), on the same image and posture (vs-embed --exec-load abi, `session lazy macros`). Groups run --jobs
+at a time.
+
+THE WRITE IS eve-mint's: each group's session is written by records.py write --forms, every request mapped, into its
+OWN copy of <out-root> (so home_of, the early cutoff and mark_divergence read the tree the serial write reads, and a
+definition's dependencies are written beside it); then only the records whose `source` is a file the group OWNS move
+into <out-root>. A file loaded by several groups is cross-checked: its other copies are compared with its owner's
+(XCHECK lines; informational — the proof is the serial tree). Then records.py stamps and check, as eve-mint.
+
+GROUPS: closures from the ns forms (a token naming an earlier list file's namespace inside the file's ns form), every
+file also requiring the list's first (vs.interop, the base). Files are owned largest closure first, each to the group
+whose loaded set grows the makespan least. Cost = the file's weight: its share of the serial session's T rows when
+--weights names an eve-mint work dir (reqs + rows), else its bytes. --plan-only prints the plan and stops.
+
+MEASURED 2026-11-23 (builder 3535c2e5's records, image w19, docs/build-as-library.md §4): NOT the serial tree. Two
+groups formed (eve.atom's closure is 92% of the serial's T rows); 0 E rows, but 794 files differ from the serial
+write's tree — auto-gensym numbers (`this__134__auto__`), closure cids and `order` lines depend on everything the
+session compiled before the form, not only its requires. A split session's records therefore differ until the
+compiler numbers gensyms and cids per form; until then this tool is a measuring instrument and eve-mint stays THE
+eve mint. Its rows.t (each row's arrival) is the per-request wall profile.
+
+<root>: the tree holding the sources and toolchain/records.py (default: this tool's own tree). <minter>: the minter the
+records name (default: sha256 of <root>/src/vs/kernel/wasm/valuescript.wasm, as eve-mint). The image:
+VS_CLI_SESSION_IMAGE (required). Exit: 1 on any E row or unanswered dump, else the check's rc.
+"""
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOLTREE = os.path.abspath(os.path.join(HERE, '..'))
+B = r'[\w\-*+!?<>=$]'
+
+
+def sha_file(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for c in iter(lambda: f.read(1 << 20), b''):
+            h.update(c)
+    return h.hexdigest()
+
+
+def ns_form(t):
+    i = t.find('(ns ')
+    if i < 0:
+        return ''
+    d = 0; j = i; instr = False
+    while j < len(t):
+        c = t[j]
+        if instr:
+            if c == '\\':
+                j += 2; continue
+            if c == '"':
+                instr = False
+        elif c == '"':
+            instr = True
+        elif c == ';':
+            j = t.find('\n', j)
+            if j < 0:
+                break
+            continue
+        elif c in '([{':
+            d += 1
+        elif c in ')]}':
+            d -= 1
+            if d == 0:
+                return t[i:j + 1]
+        j += 1
+    return t[i:]
+
+
+def closures(root, L):
+    txt = [open(os.path.join(root, p), encoding='latin1').read() for p in L]
+    ns = [(re.search(r'\(ns\s+([^\s()\[\]{}]+)', t) or [None, None])[1] for t in txt]
+    clos = []
+    for i, t in enumerate(txt):
+        f = ns_form(t)
+        c = {i, 0}
+        for j in range(i):
+            if ns[j] and re.search(r'(?<!' + B + r'|\.)' + re.escape(ns[j]) + r'(?!' + B + r')', f):
+                c |= clos[j]
+        clos.append(c)
+    return clos, [len(t.encode('latin1')) for t in txt]
+
+
+def serial_weights(wdir, n):
+    """each list file's share of a serial eve-mint session's T rows (analysis + emit counters), by request"""
+    data = open(os.path.join(wdir, 'reqs'), 'rb').read(); p = 0; fof = {}
+    while p < len(data):
+        nl = data.index(b'\n', p); _op, i, k = data[p:nl].split(); k = int(k)
+        m = re.match(rb'e(\d+)_f\d+_', data[nl + 1:nl + 1 + k]); p = nl + 1 + k
+        if m:
+            fof[int(i)] = int(m.group(1)) - 1
+    w = [0] * n
+    for l in open(os.path.join(wdir, 'rows'), encoding='latin1'):
+        if l.startswith('T '):
+            f = l.split()
+            if int(f[1]) in fof:
+                w[fof[int(f[1])]] += int(f[3]) + int(f[5])
+    return w
+
+
+def plan(clos, w, k):
+    cost = lambda s: sum(w[j] for j in s)
+    loads = [set() for _ in range(k)]; owned = [[] for _ in range(k)]
+    for i in sorted(range(len(clos)), key=lambda i: (-cost(clos[i]), -i)):
+        best = None
+        for g in range(k):
+            new = cost(loads[g] | clos[i])
+            span = max([new] + [cost(loads[h]) for h in range(k) if h != g])
+            key = (span, new - cost(loads[g]), g)
+            if best is None or key < best[0]:
+                best = (key, g)
+        g = best[1]; loads[g] |= clos[i]; owned[g].append(i)
+    return [(sorted(owned[g]), sorted(loads[g])) for g in range(k) if owned[g]]
+
+
+def main():
+    a = sys.argv[1:]
+    if len(a) < 3:
+        print(__doc__); return 2
+    lst, out, work = (os.path.abspath(x) for x in a[:3])
+    opts = {'--groups': '4', '--jobs': '4', '--weights': None, '--root': TOOLTREE, '--minter': None}
+    plan_only = False; i = 3
+    while i < len(a):
+        if a[i] == '--plan-only':
+            plan_only = True; i += 1
+        elif a[i] in opts:
+            opts[a[i]] = a[i + 1]; i += 2
+        else:
+            raise SystemExit(f'eve-mint-par: unknown option {a[i]}')
+    root = os.path.abspath(opts['--root']); k = int(opts['--groups']); jobs = int(opts['--jobs'])
+    sys.path.insert(0, os.path.join(root, 'toolchain'))
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('records', os.path.join(root, 'toolchain', 'records.py'))
+    R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
+    L = [l.strip() for l in open(lst) if l.strip()]
+    clos, w = closures(root, L)
+    if opts['--weights']:
+        w = serial_weights(opts['--weights'], len(L))
+    tot = sum(w)
+    groups = plan(clos, w, k)
+    for g, (own, load) in enumerate(groups):
+        print(f'EVE-PAR plan g{g}: owns {len(own)} files · loads {len(load)} · cost {sum(w[j] for j in load) / tot:.3f} '
+              f'of the serial · owns {[os.path.basename(L[j]) for j in own][:6]}{"…" if len(own) > 6 else ""}', flush=True)
+    span = max(sum(w[j] for j in load) for _, load in groups) / tot
+    work_sum = sum(sum(w[j] for j in load) for _, load in groups) / tot
+    print(f'EVE-PAR plan: {len(groups)} groups · critical group {span:.3f} of the serial · total work {work_sum:.2f}x',
+          flush=True)
+    if plan_only:
+        return 0
+    img = os.environ.get('VS_CLI_SESSION_IMAGE')
+    if not img or not os.path.isfile(img):
+        raise SystemExit('eve-mint-par: set VS_CLI_SESSION_IMAGE to the macro image (as eve-mint)')
+    minter = opts['--minter'] or sha_file(os.path.join(root, 'src', 'vs', 'kernel', 'wasm', 'valuescript.wasm'))
+    embed = os.path.join(TOOLTREE, 'term', 'hosts', 'c', 'vs-embed')
+    cw = os.path.expanduser(f'~/.cache/vs-hosts/vs-embed/{sha_file(img)[:16]}.cwasm')
+    cwa = ['--cwasm', cw] if os.path.isfile(cw) else []
+    os.makedirs(work, exist_ok=True)
+    json.dump(dict(groups=groups, list=L), open(os.path.join(work, 'plan.json'), 'w'))
+
+    def stage(g):
+        own, load = groups[g]
+        gd = os.path.join(work, f'g{g}'); ses = os.path.join(gd, 'r0')
+        shutil.rmtree(gd, ignore_errors=True); os.makedirs(ses)
+        reqs = bytearray(); mp = []; rid = 0
+        for j in load:
+            src = L[j]
+            for fi, f in enumerate(R.split_forms(open(os.path.join(root, src), 'rb').read())):
+                name = f'e{j + 1:03d}_f{fi:04d}_{os.path.basename(src)}'
+                open(os.path.join(ses, name), 'wb').write(f)
+                rid += 1; nb = name.encode()
+                reqs += b'load %d %d\n' % (rid, len(nb)) + nb; mp.append(f'{rid}={src}:{name}')
+        rid += 1; reqs += b'emit %d 0\n' % rid
+        rid += 1; reqs += b'dump %d 0\n' % rid
+        open(os.path.join(gd, 'reqs'), 'wb').write(bytes(reqs))
+        return gd, ses, mp, rid
+
+    def session(g):
+        gd, ses, mp, dump = stage(g)
+        t0 = time.time()
+        # rows.t: each row's arrival, seconds from the session's start — the per-request wall profile
+        with open(os.path.join(gd, 'reqs'), 'rb') as fi, open(os.path.join(gd, 'rows'), 'wb') as fo, \
+                open(os.path.join(gd, 'rows.t'), 'w') as ft, open(os.path.join(gd, 'err'), 'wb') as fe:
+            pr = subprocess.Popen([embed, '--exec-load', 'abi'] + cwa + ['--dir', ses + '::/', img, 'session', 'lazy',
+                                                                        'macros', 'e000.vs'],
+                                  stdin=fi, stdout=subprocess.PIPE, stderr=fe)
+            for line in pr.stdout:
+                fo.write(line); ft.write(f'{time.time() - t0:.2f} {" ".join(line[:24].decode("latin1").split(" ")[:2])}\n')
+            rc = pr.wait()
+        wall = time.time() - t0
+        rows = open(os.path.join(gd, 'rows'), encoding='latin1').read().splitlines()
+        e = [r for r in rows if r.startswith('E ')]
+        dumped = any(r.startswith(f'D {dump} ') for r in rows) and os.path.getsize(os.path.join(ses, 'p.rec')) > 0 \
+            if os.path.exists(os.path.join(ses, 'p.rec')) else False
+        print(f'EVE-PAR g{g}: session rc {rc} · {wall:.0f} s · {len(mp)} requests · E {len(e)} · dump '
+              f'{"ok" if dumped else "MISSING"}', flush=True)
+        for r in e[:10]:
+            print(f'EVE-PAR g{g}: {r[:200]}', flush=True)
+        return dict(g=g, rc=rc, wall=wall, e=len(e), dumped=dumped, gd=gd, ses=ses, mp=mp)
+
+    t_all = time.time()
+    order = sorted(range(len(groups)), key=lambda g: -sum(w[j] for j in groups[g][1]))
+    with ThreadPoolExecutor(max_workers=jobs) as ex:
+        res = sorted(ex.map(session, order), key=lambda r: r['g'])
+    t_ses = time.time() - t_all
+    if any(r['e'] or r['rc'] or not r['dumped'] for r in res):
+        print('EVE-PAR: REFUSED (E rows, a failed session or an unanswered dump)', flush=True); return 1
+    # the write: each group into its own copy of the tree, then its owned sources' records into <out-root>
+    t0 = time.time()
+    taken = {}
+    for r in res:
+        own = {L[j] for j in groups[r['g']][0]}
+        groot = os.path.join(r['gd'], 'root')
+        shutil.rmtree(groot, ignore_errors=True); shutil.copytree(out, groot, symlinks=True)
+        lg = open(os.path.join(r['gd'], 'write.log'), 'w')
+        rc = subprocess.run([sys.executable, os.path.join(root, 'toolchain', 'records.py'), 'write', r['ses'],
+                             os.path.join(r['gd'], 'rows'), groot] + r['mp'] + ['--forms', f'--minter={minter}'],
+                            stdout=lg, stderr=subprocess.STDOUT).returncode
+        lg.close()
+        tail = open(os.path.join(r['gd'], 'write.log')).read()
+        m = re.search(r'RECORDS-WRITE:.*', tail)
+        print(f'EVE-PAR g{r["g"]}: write rc {rc} · {m.group(0) if m else "?"}', flush=True)
+        if rc:
+            return rc
+        for _ns, _n, d in R.all_defs(groot):
+            rec = R.read_record(d)
+            src = rec.get('source')
+            if src in own:
+                taken[os.path.relpath(d, groot)] = d
+            elif src in {L[j] for j in groups[r['g']][1]}:
+                r.setdefault('copies', []).append(os.path.relpath(d, groot))
+    for rel, d in taken.items():
+        dst = os.path.join(out, rel)
+        if os.path.isdir(dst):
+            shutil.rmtree(dst)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copytree(d, dst, symlinks=True)
+    # cross-check: a non-owned copy against its owner's (the owner's copy is now in <out-root>)
+    import filecmp
+    xd = 0; xn = 0
+    for r in res:
+        for rel in r.get('copies', []):
+            xn += 1
+            a_, b_ = os.path.join(r['gd'], 'root', rel), os.path.join(out, rel)
+            cmp = filecmp.dircmp(a_, b_)
+            if cmp.left_only or cmp.right_only or cmp.diff_files or cmp.funny_files:
+                xd += 1
+    print(f'EVE-PAR XCHECK: {xn} non-owned copies compared with their owners\' · {xd} differ', flush=True)
+    t_write = time.time() - t0
+    rc1 = subprocess.run([sys.executable, os.path.join(root, 'toolchain', 'records.py'), 'stamps', out]).returncode
+    rc2 = subprocess.run([sys.executable, os.path.join(root, 'toolchain', 'records.py'), 'check', out]).returncode
+    print(f'EVE-PAR: wall {time.time() - t_all:.0f} s (sessions {t_ses:.0f} s, longest '
+          f'{max(r["wall"] for r in res):.0f} s, summed {sum(r["wall"] for r in res):.0f} s · writes '
+          f'{t_write:.0f} s) · {len(taken)} records taken', flush=True)
+    return rc1 or rc2
+
+
+if __name__ == '__main__':
+    sys.exit(main())

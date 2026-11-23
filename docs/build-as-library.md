@@ -70,9 +70,9 @@ One graph whose nodes are content-addressed units and whose edges are the record
 - **Early cutoff.** A unit recompiled to the same bytes keeps its stamps (`records.carry_provenance`); its dependents
   are not re-run. Today a new builder changes every record's minter, so every landing is a cold re-mint: the design
   keeps the minter in the key but lets byte-equal output carry (already true per def at the merge).
-- **The eve family is the same graph.** eve's files form a require DAG; independent subtrees go to separate
-  sessions, each loading only its required namespaces' macros. The serial eve mint stays the reference until a
-  parallel one is verified record-for-record against it (the round-1 mint's discipline).
+- **The eve family is the same graph — after the compiler numbers per form (§4).** Today a split eve session
+  writes other records than the serial one, and eve's require graph is one chain into eve.atom, so a file split
+  cannot cut it. The eve mint's lever is its deferred `emit` (56% of its wall), run across cores.
 - **The dev image, the link and the land are nodes, not tools.** The dev image is the link's output under
   `:redef`; it is needed only by the eve stage and rebuilt only when a universe record it serves changed. Inside the
   link, `unresolved callees` and `arm check` read only `byform.wasm` and run beside each other; inside the land, the
@@ -84,8 +84,9 @@ One graph whose nodes are content-addressed units and whose edges are the record
 
 1. `pmint2.reaches` fixpoint (done, §2). 2. `mint-records` file-parallel + incremental default; `--partition`
    opt-in until a split file can carry its serial `order` (done, §2).
-3. `eve-mint`: split `eve-closure.txt` by its require DAG into independent chains; one session per chain; verify the
-   merged records against the serial eve tree. 4. `byform-link`: run unresolved-callees and arm-check concurrently.
+3. The compiler (a corpus change, so a landing): auto-gensym numbers and closure cids per form, not per session
+   (§4); then the eve `emit` split across sessions by owner (`toolchain/eve-mint-par` is the harness), verified
+   against the serial eve tree. 4. `byform-link`: run unresolved-callees and arm-check concurrently.
 5. `byform-land`: run speed gate, symtab verifies, core-modules and primes concurrently after the manifest.
 6. `vs build`: one driver over 1-5 reading `records.py check`'s stale set; the chain scripts retire into it.
 7. Named tests run `--jobs 4`.
@@ -99,11 +100,32 @@ COMPUTED, uncontended 4-core box, from the rows above; "today" is §1's chain.
 | universe mint, cold (new builder) | 1,426 s | ~575 s | LPT of the 13 session walls on 4 = 342 s × 1.68 (probe2's 4-job slowdown, mint-records) |
 | re-mint of changed files | 262 s (1 file) | ~max file × 1.03 | J3: two files in one file's wall |
 | dev image | 396 s | 396 s | unchanged; rebuilt only when a record it serves changed |
-| eve mint | 5,081 s | ~1,880 s | the require DAG's critical path is 37% of eve's 1.71 MB of source (a regex read of the ns forms; time taken ∝ bytes) |
+| eve mint | 5,081 s | 5,081 s (unknown after item 3) | §4: a require-graph split is not identical, and its best is 0.92 of the serial |
 | link | 391 s | ~372 s | unresolved callees (19 s) beside arm check (47 s) |
 | land | 322 s | ~197 s | tool cache 85 + manifest 18 + max(core-modules 94, primes 72, speed gate 30, symtabs 22) |
 | named tests | ~380 s | ~170 s | LPT of the 11 test walls on 4 × 1.68 |
-| **chain** | **~6,900 s** | **~3,300 s** (cold builder: ~3,600 s) | the sum along the critical path |
+| **chain** | **~6,900 s** | **~6,500 s** (cold builder: ~6,800 s) | the sum along the critical path |
 
-The eve mint stays the critical path after G (57%). Its parallel form is the next unit, and it needs the per-file
-verification first.
+CORRECTION (2026-11-23): this table first put the eve mint at ~1,880 s after G, from a "37%" critical path read by a
+regex over each file's first bytes. Measured: eve.atom's closure is 84% of eve's source bytes and 92% of the serial
+session's T rows. That estimate overstated the gain. The eve mint remains 78% of the chain until item 3.
+
+## 4. The eve mint split by its require graph (measured 2026-11-23)
+
+`toolchain/eve-mint-par` over the serial mint's own inputs: the sources at 8dfb10c8b3 (the session's 3,372 form files
+byte-equal), image `w19/link/byform.wasm`, minter 3535c2e5, written into the pre-mint tree (records 8dfb10c8b3 + the
+universe re-mint). That tree is checked: replaying the serial session's rows into it gives `/home/user/w/um/root3`
+except the 7 orphan closures deleted after the mint (14 files). Logs: `/home/user/w/gE/par.log`, `verify-par.log`.
+
+- The plan: eve.atom's ns-form closure holds 70 of 128 files, 92% of the serial T rows. Two groups formed: g0 (atom's
+  closure) and g1 (58 files, 8%).
+- g0: 2,516 requests, 5,227 s; g1: 944 requests, 635 s; E rows 0 · 0; whole run 5,576 s wall, 4,986 s CPU (0.89
+  cores); load average beside it 5.5-7 (another lane's eve mint and others).
+- **The deferred `emit` is 56% of a session:** g0 answered its last load at 2,280 s and the `emit` at 5,227 s
+  (2,944 s); g1 364 of 635 s (`par/g*/rows.t`, each row's arrival).
+- **Not identical:** 794 files differ from the serial tree (check: stale 43, 15,161 definitions against 15,130), in
+  both groups. Discriminator: `%01vaeve.flat.chunk/defmaphandle` carries `this__134__auto__` serially and another
+  number here, and `order 7` against `order 8`; 342 files exist in one tree only (closures under other cids). Auto-gensym numbers, closure
+  cids and orders count everything the session compiled before the form, not only the form's requires. The same
+  family as the known prefix-sensitive cid of `vs.analyzer/mx-fn-value`.
+
