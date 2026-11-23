@@ -159,10 +159,13 @@ public class DefaultInliningStrategy implements InliningStrategy {
         // (Instance.global, GlobalInstance.getValue, Shaded's memory and global helpers, LinearMemory's loads and
         // stores, OpcodeImpl's integer ops) — the frame, not the body, is the cost, as for valueOf above. Behind
         // -Dteavm.inline.smallMethodMax=<complexity> and -Dteavm.inline.smallMethodPrefixes=<a,b,...> (class-name
-        // prefixes), such methods inline when call-free of once-used methods and no more complex than the max,
-        // still bounded by the per-caller total below. Unset: the sister's policy, unchanged.
+        // prefixes), such methods inline when no more complex than the max, still bounded by the per-caller total
+        // below. Unset: the sister's policy, unchanged. A call to a once-used method does not disqualify one (it
+        // did until the native runner's profile): such a call is a cold fallback (Instance.global's globalSlow),
+        // which then stays a call instead of being inlined into its one caller; keeping the rule left
+        // Instance.global, 39.9% of the native p.wasm run's instructions, a call on every global read.
         private boolean isSmallSpikeMethod(MethodReference method, Complexity complexity) {
-            if (SMALL_MAX <= 0 || complexity.callsToUsedOnceMethods || complexity.score > SMALL_MAX) {
+            if (SMALL_MAX <= 0 || complexity.score > SMALL_MAX) {
                 return false;
             }
             return hasSmallPrefix(method.getClassName());

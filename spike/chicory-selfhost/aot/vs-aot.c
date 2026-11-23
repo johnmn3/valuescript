@@ -242,17 +242,18 @@ int main(int argc, char **argv) {
     }
     compile_native(cdir, hostdir, runner, rcp); /* tier 2 */
   }
-  /* tier 1 */
-  argv[1] = runner;
+  /* tier 1: the runner's argv is [runner, module path as given, args...]; AotMain makes the module path the
+   * guest's argv[0], as wasmtime does */
+  argv[0] = runner;
   fflush(stdout); fflush(stderr);
 #if defined(_WIN32)
   {
-    intptr_t rc = _spawnv(_P_WAIT, runner, (const char *const *) (argv + 1));
+    intptr_t rc = _spawnv(_P_WAIT, runner, (const char *const *) argv);
     if (rc == -1) die(74, "exec", runner);
     return (int) rc;
   }
 #else
-  execv(runner, argv + 1);
+  execv(runner, argv);
   die(74, "exec", runner);
   return 74;
 #endif

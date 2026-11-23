@@ -73,13 +73,26 @@ public final class Runner {
             throw new IOException("resource not found: " + name);
         }
         try {
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            byte[] buf = new byte[65536];
+            // sized first: a compiled-in resource (the image) or a class-path one (the JVM) reports its full length
+            // as available(), so the bytes are read once into their array instead of copied through a growing
+            // buffer (Arrays.copyOf + ByteArrayInputStream.read + ByteArrayOutputStream.write: 3.9% of the native
+            // p.wasm run, STATUS.md native runner); a short count falls back to the loop
+            byte[] all = new byte[Math.max(in.available(), 0)];
+            int got = 0;
             int n;
+            while (got < all.length && (n = in.read(all, got, all.length - got)) > 0) {
+                got += n;
+            }
+            ByteArrayOutputStream out = new ByteArrayOutputStream(Math.max(got, 32));
+            out.write(all, 0, got);
+            if (got < all.length) {
+                return java.util.Arrays.copyOf(all, got);
+            }
+            byte[] buf = new byte[65536];
             while ((n = in.read(buf)) > 0) {
                 out.write(buf, 0, n);
             }
-            return out.toByteArray();
+            return out.size() == all.length ? all : out.toByteArray();
         } finally {
             in.close();
         }
