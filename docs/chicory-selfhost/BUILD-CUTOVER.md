@@ -7,26 +7,31 @@ main and we can get the rest of the agents on their lanes building on this new f
 Every figure below is a receipt (the file it was read from) or labelled COMPUTED with its basis. Paths are
 valuescript-relative; `docs/procedure.md` writes the same tools with a `vs/` prefix (the nested layout).
 
-## 1. Status, plainly
+## 1. Status, plainly (corrected 2026-11-23, ~4:45 PM ET)
 
-**Update, 2026-11-23 ~4:30 PM ET: M2's core is green.** p.wasm through Endive's parser + the C emitter runs at
-wasmtime's speed (median ~35 ms against ~35 ms, stdout identical) and builds cold in 22 s (split, parallel) to
-69 s (one file), against the TeaVM route's 816 s (STATUS.md, "Native modules — M2 core"). C3's bar for p.wasm holds,
-and on this program the speed bar C7 waits on is met. What follows in this section is the 4:08 PM ET status.
+**Built and measured** (STATUS.md, "Native modules — M1" and "M2 core"):
 
-**This lane has nothing yet that makes VS's own build faster.** What it has, measured (STATUS.md):
+- **The module compiler**: Endive's parser + the C emitter (`emit-c/spike/modc/ModC.java`). One `.wasm` → C (one file,
+  or `--split K` files for parallel `cc`) → one native object. It covers p.wasm's whole instruction set: numeric ops,
+  memory, atomics, `call_indirect`, exceptions (exnref), references, data and element segments.
+- **The native loader for one module** (`aot/vs-load.c`): runs a standalone module with WASI (args, stdio, exit,
+  random, clock; ENOSYS for the rest), traps and uncaught exceptions as exit 134.
+- **The result**: p.wasm natively at wasmtime's speed — median ~35 ms against wasmtime's ~35 ms, stdout identical —
+  built cold in 22 s (4 parts in parallel) to 69 s (one file), against the TeaVM route's 816 s.
 
-- A native runner and a universal launcher (`aot/vs-aot`, `aot/vs-aot-build`): any `.wasm` runs as native code, no
-  wasmtime, Node or JVM at run time. Warm p.wasm **103–131 ms** against wasmtime 45.0.1 precompiled **32–35 ms**
-  (~3× slower); a 324 B WASI module 6–7 ms (wasmtime 7–9 ms); p.wasm's first launch **816,334 ms** (396 s → 221 MB of
-  C, then `cc`). The VS build runs inside the VS compiler; ~3× slower execution would make it slower, not faster.
-- Endive's interpreter on HotSpot: p.wasm `_start` 6,654–7,051 ms, ~13× Endive's AOT on the same JVM.
+**Not built** — everything that makes VS a library of itself rather than one compiled program:
 
-**Designed, not built** (MODULES-SCOPE.md): the module compiler (one Wasm module → one C file → one object), the
-native loader, the run-time and build-time link, the per-module interpreter tier and its HotSpot-style JIT (M1–M6′).
-M1 is done (STATUS.md, "Native modules — M1"): the contract module, compiled by the C emitter to its own object and
-run by the native loader, prints byte-identical output to wasmtime and exits 3; Endive parse + validate 81.6 ms, emit
-11.9 ms, 236 ms wall with the JVM's start; `cc -O2` to a shared object 494 ms; the loader built once in 200 ms.
+- **M3, a record loaded into a running image.** `vs-load` runs one module; it cannot load a second module and link it
+  to the first: no `vs.load.module`, no resolving a record's imports against the image's exports, no table rows or
+  def publication (dynamic-link ABI §3–§4), no one memory shared by several instances or threads (§5). The emitter
+  also still refuses what records need: imported globals (the `l.*` leaves), imported tables and tags, table ops
+  other than `call_indirect`, `memory.atomic.wait/notify`, multi-result functions.
+- **C2, the image as a module set.** VS still ships one relinked 17 MB module per landing.
+- **M4, a landing on modules**; **M5, static outputs** (a program's reachable records only); **M6/M6′, the
+  interpreter tier and the hot-function JIT**.
+- **The launcher** (`aot/vs-aot`, `aot/vs-aot-build`) still builds through the TeaVM route; switching it to the C
+  emitter is the next step. **The `vs` CLI** still runs every verb under wasmtime (C7).
+- Per-record compile time is measured only on the 324 B contract module (~0.7 s, mostly fixed JVM and C-prelude cost).
 
 **What already makes the build faster is stream 5's**, measured in `docs/build-as-library.md` on
 `claude/zealous-lamport-t99phl` (tip `08de13021c`): the parallel whole-file mint (J3: two changed files in one file's
