@@ -49,12 +49,12 @@
                    dz (- (aget bi 2) (aget bj 2))
                    d2 (+ (* dx dx) (* dy dy) (* dz dz))
                    mag (/ dt (* d2 (Math/sqrt d2)))]
-                  (aset bi 3 (- (aget bi 3) (* (* dx (aget bj 6)) mag)))
-                  (aset bi 4 (- (aget bi 4) (* (* dy (aget bj 6)) mag)))
-                  (aset bi 5 (- (aget bi 5) (* (* dz (aget bj 6)) mag)))
-                  (aset bj 3 (+ (aget bj 3) (* (* dx (aget bi 6)) mag)))
-                  (aset bj 4 (+ (aget bj 4) (* (* dy (aget bi 6)) mag)))
-                  (aset bj 5 (+ (aget bj 5) (* (* dz (aget bi 6)) mag)))))
+                  (aset bi 3 (- (aget bi 3) (* dx (aget bj 6) mag)))
+                  (aset bi 4 (- (aget bi 4) (* dy (aget bj 6) mag)))
+                  (aset bi 5 (- (aget bi 5) (* dz (aget bj 6) mag)))
+                  (aset bj 3 (+ (aget bj 3) (* dx (aget bi 6) mag)))
+                  (aset bj 4 (+ (aget bj 4) (* dy (aget bi 6) mag)))
+                  (aset bj 5 (+ (aget bj 5) (* dz (aget bi 6) mag)))))
       (doseq [i (range 5)]
              (let [^doubles body (nth b i)]
                   (aset body 0 (+ (aget body 0) (* dt (aget body 3))))

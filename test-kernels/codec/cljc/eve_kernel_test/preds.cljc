@@ -5,6 +5,9 @@
    inside it — where eve.net.codec/encode images what it answers. (run i) is case i's value.")
 
 (def cases
+  ;; Case rows are test data: a coercion applied to a value already of the target type
+  ;; ((double 2.5), (boolean false), (char \z), (unchecked-int \b)) is a case the kernel must answer,
+  ;; not redundant code — the per-form kondo ignores below carry that reason.
      [(fn [] [(nil? nil) (nil? false) (nil? 0) (nil? []) (some? nil) (some? false) (some? [])])
       (fn [] [(boolean? true) (boolean? false) (boolean? nil) (boolean? 0) (boolean? "true")])
       (fn [] [(fn? inc) (fn? (fn [x] x)) (fn? :k) (fn? {}) (fn? nil) (fn? "f") (fn? [])])
@@ -15,6 +18,6 @@
       (fn [] [(reduced? (reduced 1)) (reduced? 1) (reduce (fn [a x] (if (> a 5) (reduced a) (+ a x))) 0 (range 10)) (reduce (fn [a x] (reduced x)) 0 [7 8])])
       (fn [] [(uuid? (parse-uuid "00000000-0000-0000-0000-000000000000")) (uuid? "x") (str (parse-uuid "123e4567-e89b-12d3-a456-426614174000")) (= (parse-uuid "123e4567-e89b-12d3-a456-426614174000") (parse-uuid "123E4567-E89B-12D3-A456-426614174000"))])
       (fn [] [(instance? java.util.regex.Pattern "a") (instance? java.util.regex.Pattern nil) (instance? java.util.regex.Pattern 1)])
-      (fn [] [(boolean nil) (boolean false) (boolean 0) (boolean "") (boolean [])])])
+      (fn [] [(boolean nil) #_{:clj-kondo/ignore [:redundant-primitive-coercion]} (boolean false) (boolean 0) (boolean "") (boolean [])])])
 
 (defn run [i] ((nth cases i)))

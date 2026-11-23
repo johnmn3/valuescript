@@ -17,7 +17,7 @@
                      (recur (inc i)
                             (-> acc
                                 (+ (inc (rem i 100)))          ; small int add
-                                (+ (+ i 100000))                ; large int add
+                                (+ i 100000)                ; large int add
                                 (+ (long (* (+ i 1.5) 2)))      ; double add
                                 (+ (count (str "a" i)))         ; short string
                                 (+ (count (assoc m11 :parent i))))) ; small map assoc

@@ -31,7 +31,7 @@
 
 (defn -main [& args]
       (let [n (if (seq args) (Integer/parseInt (first args)) 5500)
-            u (double-array n (double 1.0))
+            u (double-array n 1.0)
             v (double-array n)
             tmp (double-array n)]
            (dotimes [_ 10]

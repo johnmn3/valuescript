@@ -50,8 +50,8 @@
                       (loop [j 1]
                             (when (<= j m)
                                   (let [cost (if (= (.charAt a (dec j)) (.charAt b (dec i))) 0 1)]
-                                       (aset curr j (min (min (+ (aget prev j) 1)
-                                                              (+ (aget curr (dec j)) 1))
+                                       (aset curr j (min (+ (aget prev j) 1)
+                                                         (+ (aget curr (dec j)) 1)
                                                          (+ (aget prev (dec j)) cost))))
                                   (recur (inc j))))
                       (recur (inc i) curr prev))))))
