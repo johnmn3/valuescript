@@ -5,6 +5,122 @@ Last updated 2026-11-23, 4:21 PM ET. Run times are the logs' own: the Chicory 1.
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## Interpreter tier (M6) — a module runs at once, interpreted; its hot functions are swapped to native code
+
+Lane `wip/m6-interp` (from `spike/chicory-selfhost` `6937fee02d`; commits `e156af7291`, `ca1837573a` and this one).
+Measured on this box 2026-11-23, 5:20–6:05 PM ET: gcc 13.3.0, OpenJDK 21.0.13, wasmtime 45.0.1, Endive 1.2.0, four
+cores shared with other lanes (cc jobs capped at 2, `VS_ENGINE_JOBS=2`). Every output below was `cmp`'d against
+wasmtime's and every exit code compared; times are wall clock unless marked `--stats` (the interpreter's own clock).
+
+**The pieces** (all new; `vsmod.h`, `vs-load.c`, `ModC.java` and `vs-engine` are unchanged):
+- `emit-c/spike/modc/ModI.java` — the front end. Endive parses and validates; ModC's one pass per function (type stack,
+  control stack) writes a register bytecode instead of C: each local and each operand-stack depth is a 64-bit frame
+  slot, an instruction names its slots (destination first). `local.get` and constants push no code (the stack entry
+  names the slot or holds the constant until something needs it in its own slot); a result feeding `local.set` is
+  written to the local directly; i32/i64 ops with a 32-bit constant have immediate forms; an i32 compare, `i32.eqz`
+  or `global.get` feeding a branch fuses into it; immutable constant globals are constants; a block keeps an entry
+  lazy unless its body writes the local it names. `ModI <m.wasm> <m.vsi> [--dis <f>]`. A function it cannot translate
+  is written refused with its reason (none in p.wasm).
+- `aot/vs-interp.c` — the interpreter (computed-goto dispatch) on vs-load.c's runtime (`VSRT_NO_MAIN`): memories and
+  their guard windows, tables, the exception chain, wait/notify, WASI, `instantiate()` over a descriptor built from the
+  IR. A `try_table` runs its body in a nested loop under a handler on the thread's `vs_thread` chain, so a throw from
+  compiled code reaches an interpreted catch and the other way. Options: `--so`, `--compiled <spec>`, `--promote N`,
+  `--wasm`, `--engine`, `--link name=<m.vsi|m.so>` (wasmtime's `--preload`), `--stats`, `--dir`.
+- `aot/vs-interp-adapters` (Python) + `aot/vs-interp.sigs` — one ENTRY adapter (compiled code → interpreter) and one
+  CALLOUT adapter (interpreter → compiled code or a host import) per signature: the 83 function types of
+  `valuescript.wasm` and p.wasm, plus 4 the test cases add. A function whose signature has no pair, or that calls
+  one, is not interpretable: the loader names it and takes it from the compiled build, or refuses the load.
+- `aot/build` builds `out/vs-interp`; `aot/test/run` runs 9 new `aot/test/*.wat` modules and the existing `args-exit.wat`.
+
+**How the tiers meet, ABI 3 unchanged.** An interpreted function's `vs_ref` is `{sig, ENTRY adapter of its
+signature, its context}`, and the context begins with a copy of the finished `vs_inst` (every field of an instance is
+a pointer fixed at instantiation), so compiled code handed the context as its instance runs exactly as with the
+instance. Mixed mode is therefore only a choice of code per ref, and promotion is one word: a hot function's ref keeps
+its context and gets the compiled function (`__atomic_store_n`, release) in its `frefs` entry — which every table
+entry holding it points at — and in every import slot of another instance bound to it (recorded at instantiation). A
+caller reading the ref mid-swap sees the old code or the new, both correct. The interpreter calls an interpreted
+callee directly (no adapter) when the ref still holds that signature's ENTRY adapter.
+
+**M1 — p.wasm interpreted end to end: green.** stdout `add3 42\nkerr 7\n` `cmp`-identical, exit 0.
+
+| p.wasm (7 alternating rounds, 6:00 PM ET) | wall | |
+|---|---|---|
+| interpreted (`vs-interp p.vsi`) | 203–288 ms, median 249 | `--stats`: first instruction at 1.7–2.3 ms (IR map + parse + instantiate ~1.8 ms, init 0.2 ms), run ~245 ms |
+| native (`vs-load` + m.so) | 21–40 ms, median 24 | |
+| wasmtime, precompiled | 32–62 ms, median 34 | |
+
+The run executes 136.9 M bytecode instructions and 3.53 M interpreted calls (p.wasm's startup is SHA-256-heavy: add,
+xor, rotr, and). The IR: 5,150,208 B, 1,125,455 code words, widest frame 123 slots. Getting it: ModI 1.31–1.36 s
+(JVM start + parse/validate ~0.62 s + translate ~0.59 s), against emit-c + cc 37 s for the native build (2 cc jobs,
+5:21 PM ET) and `wasmtime compile` 0.52–0.58 s. The first version ran 175.6 M instructions in ~363 ms; fused branches,
+constant globals, rotate immediates and the write-set rule for block entries took it to 136.9 M / ~245 ms. Call cost:
+fib(32) (7.05 M calls) runs in 122–151 ms interpreted, ~17 ns a call with its body.
+
+**M2 — mixed mode: green.** p.wasm with part of its functions compiled (`--so m.so --compiled <spec>`), all
+`cmp`-identical, exit 0 (`--stats` run times):
+
+| compiled at load | run | interp→interp | interp→compiled/host | compiled→interp |
+|---|---|---|---|---|
+| none (9,575 interpreted) | 282 ms | 3,529,461 | 6 | 1 |
+| every 4th (`3%4=0`, 2,393) | 48 ms | 413,535 | 188,951 | 13 |
+| odd indices (4,788) | 20 ms | 541 | 522 | 17 |
+| even indices (4,787) | 19 ms | 4,377 | 9,579 | 4 |
+| all | 18 ms | 0 | 0 | 0 |
+
+Compiled code calls its own module's functions as C calls (ModC), so inside one module the compiled → interpreted
+crossings are the ones through `call_indirect`, exports and imports; the two-module case (`link-lib` + `link-app`)
+crosses through imports both ways — every interpreted/compiled pairing passes (M4).
+
+**M3 — promotion: green.** Calls and loop back-edges are counted per function; at the threshold the function's ref
+is swapped at once when the compiled build is loaded (`--so`), else a background thread runs `vs-engine build
+<m.wasm>` (Endive + emit-c + cc, cached by content), dlopens the result, checks its signatures against the IR and
+swaps every function that crossed meanwhile. `hot-loop.wasm 200000` (one function, 1000 xorshift rounds a call; 5:58
+PM ET, 3 rounds):
+
+| hot-loop 200000 | wall |
+|---|---|
+| wasmtime | 377–413 ms |
+| native (`vs-load`) | 364–399 ms |
+| interpreted | 2,392–2,628 ms |
+| promoted, cold module cache (threshold 1000) | 669–682 ms: hot at 0.2 ms; vs-engine (JVM + emit + cc) 344–352 ms; swapped at 344–352 ms |
+| promoted, warm cache | 337–411 ms: vs-engine's cache hit 26–30 ms, swapped at 27–30 ms |
+| promoted, `--so` preloaded | 369–392 ms: swap latency 0.001 ms |
+
+Speed before and after the swap, from the cold run: 24,734,128 calls + back-edges (24.7 k calls) interpreted in
+348 ms, 14.1 µs a call; the remaining 175 k calls in ~330 ms, ~1.9 µs a call (native and wasmtime: 1.8–2.0 µs).
+p.wasm (threshold 1000): with `--so` 22.6–48 ms (177–279 functions swapped; thresholds 100/1,000/10,000/100,000 give
+23/34/82/231 ms); warm cache 62–80 ms (192 swapped, ready at 28–33 ms); cold cache 304 ms — the program ends before
+its 37 s build, and the `vs-engine` child finishes on its own and publishes 34 s later under the same content key, so
+the next run is the warm one. Not done: on-stack replacement (a swapped function's running invocation finishes
+interpreted — hot-loop's `_start` is swapped while its loop runs and stays interpreted for that call), and per-function
+compilation (the build is the module's).
+
+**M4 — conformance cases: the interpreter tier green; the compiled tier has three defects.** `aot/test/run` (6:00–6:01 PM
+ET): 106 passed, 5 failed, 1 skipped. By tier: interpreted 27/27, native (`vs-load`) 23/26, mixed 25/26, promoted
+(threshold 2) 25/26, two-module pairings 6/6 (one promoted run swapped lib's `$twice` and the import slot in app's
+instance). Cases: `ops` (every i32/i64 op over 8×8 inputs, f64 16×16, f32 12×12, every conversion), `ctl` (multi-value
+blocks and loops, `br_table`, recursion, `call_indirect`, table and memory ops), `exn` (every catch kind, `throw_ref`,
+a catch to the function, throws through frames and `call_indirect`), `atomics`, `traps` (20 endings: each trap kind,
+`call_indirect` mismatch/null/out of range, out-of-bounds load/store/fill/copy/init, stack exhaustion, an uncaught
+exception, a trap inside `try_table`, `proc_exit`), `args-exit`, `hot-loop`, `tablecopy` (interpreter only: emit-c
+refuses `table.copy`), `link-lib` + `link-app`. The five failures are all on the compiled tier, re-derived at this
+tree (ModC.java, vs-load.c and vs-engine identical to `6937fee02d`), fresh builds in a fresh cache, and each fixed by
+a diff verified on patched copies (the diffs are in the lane's report; not applied here, the files are another lane's):
+1. **ModC: unsigned trapping truncations go through a signed C type.** `i32.trunc_f64_u(3000000000.5)` and
+   `i32.trunc_f32_u(3e9)` give `0x80000000` (wasmtime `0xb2d05e00`); `i64.trunc_f64_u(9.3e18)` gives
+   `0x8000000000000000` (wasmtime `0x81103cb9fb220000`). The `TRUNC` macro returns `(R) x` with `R` signed; the fix
+   converts through the unsigned type, as `TSAT` already does. Fails ops native and ops mixed.
+2. **The compiled tier turns a recursion without end into a loop without end.** traps `p` runs forever natively
+   (killed at the 30 s limit) where wasmtime traps "call stack exhausted" (134): GCC's tail-recursion elimination
+   (accumulator included) at `-O2`. With `-fno-optimize-sibling-calls` in vs-engine's CFLAGS it traps in 478 ms.
+   Fails traps-p native and traps-p promoted (its `$deep` is swapped to the compiled loop).
+3. **vs-load ends an uncaught exception with 134; wasmtime 45 with 1.** vs-interp installs an outermost handler that
+   ends the run with 1, so interpreted, mixed and promoted runs match; `vs-load` itself does not. Fails traps-q native.
+
+**Limits, named.** Interpreted p.wasm is ~7× wasmtime (it is the startup the compiled tier exists for). The IR is a
+separate step (ModI, a JVM) and is not cached by content yet. One guest thread, as vs-load. A build that the program
+outlives is left to finish as its own process.
+
 ## Native modules — M2 core green: p.wasm at wasmtime's speed, cold 22–69 s instead of 816 s
 
 p.wasm (1,434,639 B, 9,575 functions: exceptions, atomics, call_indirect, shared memory) through Endive's parser +
