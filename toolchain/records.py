@@ -615,14 +615,26 @@ def units_of(sdir, out, reqsrc, every=False):
                 continue
             u['idxs'] = (u.get('idxs') or list(range(u['r0'], u['r0'] + u['nr']))) + idx
             if dps: u['deps'] = (u['deps'] or []) + dps
+        # THE ORDER IN ITS FORM: the unit's place among the units of ITS OWN FORM, by their first records — the order a
+        # form's definitions and statements ran in (a deftype's expansion: its statements before a value that reads
+        # what they registered). MEASURED before: eve.vec/EveVector-type-key ran ahead of eve.vec/__form43 (by name)
+        # and at.vs tripped a NullPointerException at its load. A RANK, not a record index: the index counted every
+        # record the session wrote before the unit in its request — another form's lazily framed bodies, the forms a
+        # split shard blanked — so the same form read `order 7` in the serial eve mint and `order 8` in a split one, and
+        # a partitioned mint's shard wrote `order 4` for the serial's 12 (MEASURED 2026-11-22/23,
+        # docs/build-as-library.md §2, §4). A body framed outside its request (THE DEFERRED EMIT) ranks after the
+        # form's own units, by name — where the session framed it is the session's history, not the form's.
+        groups = {}
         for u in units:
             u['inline'] = js.get(u['r0'], [])
-            # THE ORDER IN ITS FORM: the unit's first record's place in the session's run of this request — the order a
-            # form's definitions and statements ran in (a deftype's expansion: its statements before a value that reads
-            # what they registered). MEASURED before: eve.vec/EveVector-type-key ran ahead of eve.vec/__form43 (by name)
-            # and at.vs tripped a NullPointerException at its load
             first = (u.get('idxs') or [u['r0']])[0]
-            u['seq'] = first - lo if lo <= first < hi else 1000000 + first
+            key = ('own', recs[first]['form']) if lo <= first < hi else ('late',)
+            groups.setdefault(key, []).append((first, u))
+        for key, us in groups.items():
+            us.sort(key=(lambda fu: fu[0]) if key[0] == 'own' else (lambda fu: fu[1]['name'] or ''))
+            base = 0 if key[0] == 'own' else 1000000
+            for rank, (_, u) in enumerate(us):
+                u['seq'] = base + rank
         result.setdefault(src, []).extend(units)
     return result, recs, clos
 
@@ -682,6 +694,17 @@ def write_unit(root, u, recs, clos, sdir, srcbytes):
     span = srcbytes[u['s']:u['e']] if (u['s'] is not None and srcbytes is not None) else None
     form_line = srcbytes[:u['s']].count(b'\n') + 1 if span is not None else None
     raw_mods = [open(os.path.join(sdir, f'm{i}.wasm'), 'rb').read() for i in idxs]
+    # ONE COPY OF A CLOSURE: the same lifted closure (its cid) framed again with the same bytes is the same module. How
+    # often the session framed it is its history (a pending body reached from several forms): MEASURED 2026-11-23, the
+    # serial eve mint wrote clo-019f6e97ddcc703b three times (.1, .2 the same sha256), a split session once
+    seen = set(); keep = []
+    for i, raw in zip(idxs, raw_mods):
+        if recs[i]['name'].startswith('clo-'):
+            k = (recs[i]['name'], sha(raw))
+            if k in seen: continue
+            seen.add(k)
+        keep.append((i, raw))
+    idxs = [i for i, _ in keep]; raw_mods = [raw for _, raw in keep]
     if name is None:
         name = '_top/' + sha(b''.join(raw_mods))[:12]   # a form that defines nothing (an ns form, a side effect)
     drop_hc = any(calls_to(m, {'h.c0', 'h.c1', 'h.c2'}) for m in raw_mods if m)
