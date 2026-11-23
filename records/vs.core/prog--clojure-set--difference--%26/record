@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-set--difference--&
 source src/vs/core.vs
 span sha256:8e3112bc9cfccb7453835494d8393a2b22e1f049d1d2b58dd862a782527a3162 218
-order 2341
+order 1290
 module fn fn.wasm sha256:53d47ea462df4032b67b17fe00319a6a6548a46dc590a355649d95aa88d10d5e 1091 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-map?"
@@ -17,4 +17,4 @@ leaf fn 9 "vs.core/prog--nth--3"
 leaf fn 10 "vs.core/prog-h-cset-filter"
 inline vs.core/prog-h-cset-count
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

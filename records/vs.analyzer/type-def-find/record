@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/type-def-find
 source src/vs/analyzer.vs
 span sha256:e9209821c4bad3ac7569f61ce8a0d62d2956617b0741253543a80f33dcdb8a60 201
-order 931
+order 935
 module fn fn.wasm sha256:f59a872e182a5c881130b2c1202e81431c79f928a8da77b4b1b116176d25d13e 877 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
@@ -10,4 +10,4 @@ leaf fn 2 "values-equal"
 inline vs.analyzer/accumulator-count
 inline vs.analyzer/wit-name
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

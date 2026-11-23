@@ -2,13 +2,13 @@
 vs-pos 1 relative
 396 2 2 16 2 41
 419 2 2 3 21 103
-421 2 -11 16 -11 61
+421 2 3 16 3 33
 507 2 2 3 21 103
 509 2 4 16 4 45
 521 2 2 3 21 103
 523 2 5 16 5 45
 535 2 2 3 21 103
-537 2 -5 21 -5 35
+537 2 6 40 6 54
 631 2 6 36 6 72
 645 2 6 16 6 86
 657 2 2 3 21 103
@@ -19,7 +19,7 @@ vs-pos 1 relative
 858 2 8 5 21 102
 860 2 9 33 9 54
 872 2 9 18 16 145 vs.analyzer/accumulator-3
-874 2 10 50 10 64
+874 2 -5 36 -5 56
 968 2 10 46 12 104
 970 2 11 65 11 82
 1005 2 11 48 11 83 vs.analyzer/accumulator-2
@@ -29,32 +29,32 @@ vs-pos 1 relative
 1070 2 12 85 12 102
 1105 2 12 48 12 103 vs.analyzer/accumulator-4
 1150 2 10 46 12 104
-1151 2 -7 53 -7 95
+1151 2 10 33 12 105
 1158 2 9 18 16 145 vs.analyzer/accumulator-3
 1160 2 13 59 13 79
-1172 2 13 44 16 143 vs.analyzer/accumulator-4
+1172 2 -7 53 -7 95 vs.analyzer/accumulator-4
 1174 2 14 85 14 110
 1186 2 14 70 14 113 vs.analyzer/accumulator-2
-1213 2 -14 50 -14 78 and
-1220 2 13 44 16 143 vs.analyzer/accumulator-4
+1213 2 14 59 14 114
+1220 2 -7 53 -7 95 vs.analyzer/accumulator-4
 1222 2 15 74 15 88
-1316 2 -14 11 -11 62 and
+1316 2 15 70 15 153
 1318 2 15 104 15 124 vs.analyzer/rd-slurp-head
 1464 2 15 89 15 127 vs.analyzer/accumulator-2
-1491 2 -14 11 -11 62 and
+1491 2 15 70 15 153
 1492 2 15 128 15 152 vs.analyzer/accumulator-3
-1526 2 -14 11 -11 62 and
+1526 2 15 70 15 153
 1527 2 15 59 15 154
-1534 2 13 44 16 143 vs.analyzer/accumulator-4
+1534 2 -7 53 -7 95 vs.analyzer/accumulator-4
 1536 2 16 74 16 88
 1630 2 16 70 16 141
 1632 2 16 89 16 113 vs.analyzer/accumulator-2
 1657 2 16 70 16 141
 1658 2 16 114 16 140 vs.analyzer/accumulator-3
 1692 2 16 70 16 141
-1693 2 -9 21 -9 56
-1700 2 13 44 16 143 vs.analyzer/accumulator-4
-1745 2 13 33 16 144
+1693 2 -16 14 -16 39
+1700 2 -7 53 -7 95 vs.analyzer/accumulator-4
+1745 2 -8 15 -8 35
 1752 2 9 18 16 145 vs.analyzer/accumulator-3
 1788 2 9 7 16 146
 1795 2 8 5 21 102
@@ -77,6 +77,6 @@ vs-pos 1 relative
 3008 2 20 48 21 98
 3015 2 20 33 21 99 vs.analyzer/accumulator-1
 3033 2 17 18 21 100 vs.analyzer/__vs-jsConcat
-3540 2 17 7 21 101
+3540 2 -14 50 -14 78 and
 3547 2 8 5 21 102
 3548 0 0 0 0 0

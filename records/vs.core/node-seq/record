@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/node-seq
 source src/vs/core.vs
 span sha256:9a12cd555bf4a7f56b41685fdf5c6582659ce4387690c5e42825bd423ff17f1d 695
-order 104
+order 42
 module fn fn.wasm sha256:a2b37b376da299fa744ba603730e1aeb97ee274322a964257a4d62cc517b76c7 1172 kind=1
 leaf fn 0 "vs.core/vs-seq"
 leaf fn 1 "vs.core/rt-var?"
@@ -16,4 +16,4 @@ leaf fn 8 "vs.core/strict-equal?"
 leaf fn 9 "vs.core/iter-seq"
 leaf fn 10 "vs.core/coll-node?"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

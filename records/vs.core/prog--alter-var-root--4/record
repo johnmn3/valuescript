@@ -2,11 +2,11 @@ vs-record 1
 name vs.core/prog--alter-var-root--4
 source src/vs/core.vs
 span sha256:2958282026002db28c8ec90a681dcf2d6687e67529ed0fad4eabfa8264f76f8e 88
-order 1328
+order 623
 module fn fn.wasm sha256:8ae56fb99b576131b0288886ffece046164919fc985109469ecee037c106ae87 514 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-cast-error"
 leaf fn 2 "vs.core/prog-h-var-swap!"
 inline vs.core/prog-h-var-check
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

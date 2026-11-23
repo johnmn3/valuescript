@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-undefer-all!
 source src/vs/core.vs
 span sha256:aa7d5451a0bd0fb32958e49fe445f5eddfa2ab07cbaa197329b70602ae383055 210
-order 2566
+order 1456
 module fn fn.wasm sha256:d87d3eca05ee4e459d17c4238d9ab211d96c9e8d4d57535089f1a617a115485b 473 kind=1
 module clo-926b2b642848dc92 clo-926b2b642848dc92.wasm sha256:d1a29af04133c067fefaced9ae4c93118c15f9f74a5481279e024f74351c6f9c 511 kind=1 cid=clo-926b2b642848dc92 capc=0 argc=2
 module clo-8303a2a9bd31b37f clo-8303a2a9bd31b37f.wasm sha256:35bb4f31bf87e4a186c0f28e6eb16bf538e18724e9f613f2034036fff261ca94 379 kind=1 cid=clo-8303a2a9bd31b37f capc=0 argc=2
@@ -16,4 +16,4 @@ leaf clo-926b2b642848dc92 3 "vs.core/prog--reduce--3"
 leaf clo-8303a2a9bd31b37f 0 "vs.core/prog-h-var-get-forced"
 inline vs.core/prog--vals--1
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

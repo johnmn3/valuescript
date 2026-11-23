@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--thread-pmap--2
 source src/vs/core.vs
 span sha256:6d85ec53691596ea5b7ebbbee274454bd29de17ff83fa69230d4c61d164ad6a2 1298
-order 708
+order 271
 module fn fn.wasm sha256:21a71070a8dda3c5ba9a4bf1e787e10fee2c3260f41dd2d295d78bf783d8d080 2566 kind=1
 module clo-b9b10f1d27e05901 clo-b9b10f1d27e05901.wasm sha256:23d996f2090cc90c5a495551e678aed3c817e4a7823bdecf310d09871e410e1f 679 kind=1 cid=clo-b9b10f1d27e05901 capc=1 argc=1
 leaf fn 0 "vs.core/line-view?"
@@ -37,4 +37,4 @@ inline vs.core/prog--quot--2
 inline vs.core/prog-h-pmap-count
 inline vs.core/prog-h-pmap-run
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

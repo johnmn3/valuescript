@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-into-rf
 source src/vs/core.vs
 span sha256:56d1414e32efdaaea4d33eecc4ab818baec4ae43d2887132da7b947fdb73c8ef 176
-order 874
+order 384
 module fn fn.wasm sha256:4c85e6516aff6809ff662facba40d6a949c20303ebf0ead2ccec2c25d2801949 458 kind=1
 module clo-29ed1e985611a12d clo-29ed1e985611a12d.wasm sha256:a2a2c8a1da7874e10f083e84d4c782a9610dc4a9301634aa0f920e198446f516 516 kind=1 cid=clo-29ed1e985611a12d capc=1 argc=1
 module clo-37613b175edf38f7 clo-37613b175edf38f7.wasm sha256:a99b89eff6ea8a7008c69287e2d88610f440b435e4db5a9ca0fd1f91ef58cc1b 355 kind=1 cid=clo-37613b175edf38f7 capc=0 argc=2
@@ -14,4 +14,4 @@ leaf clo-29ed1e985611a12d 1 "vs.core/rt-nil?"
 leaf clo-29ed1e985611a12d 2 "vs.core/prog--with-meta--2"
 leaf clo-37613b175edf38f7 0 "vs.core/prog--conj!--2"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

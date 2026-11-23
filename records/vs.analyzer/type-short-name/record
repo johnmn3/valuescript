@@ -2,10 +2,10 @@ vs-record 1
 name vs.analyzer/type-short-name
 source src/vs/analyzer.vs
 span sha256:89448b8bc9679f11dc3fc2d004f526012a1cb71c5c736014d9388f4dffa0aa1d 211
-order 950
+order 954
 module fn fn.wasm sha256:1371dfe7f17dc79eccfd3021889e5ae4945d5275e40aaa15cd9eff97faa66ec8 720 kind=1
 leaf fn 0 "subs"
 leaf fn 1 "."
 leaf fn 2 "values-equal"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

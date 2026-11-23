@@ -10,10 +10,6 @@ vs-pos 1 relative
 486 2 4 5 4 115
 490 2 4 74 4 105
 499 2 4 51 4 106 vs.analyzer/dashes-to-underscores
-582 2 -47 63 -47 78
-603 2 -71 56 -71 108 vs.analyzer/vs-analyze-child
-612 2 -47 63 -47 78
-614 2 4 51 4 106 vs.analyzer/dashes-to-underscores
 844 2 4 46 4 114
 858 2 4 5 4 115
 865 0 0 0 0 0

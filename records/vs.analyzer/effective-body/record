@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/effective-body
 source src/vs/analyzer.vs
 span sha256:c7fdef8680dd177944afb43a19e1697a76426cdd4368e93c4e0b739089f42a1f 732
-order 202
+order 206
 module fn fn.wasm sha256:22f84ff07d083cba6395adff472b4a67c1c0c89e3925582749f9f85c555c6b18 1392 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "values-equal"
@@ -18,4 +18,4 @@ leaf fn 10 "vs.analyzer/make-list"
 leaf fn 11 "let*"
 leaf fn 12 "vs.analyzer/accumulator-3"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-type-part
 source src/vs/analyzer.vs
 span sha256:dde23dcfb2a93784d58b99e011230e025dc8a2059b0e66ce5d8420a7128fd42f 1064
-order 985
+order 989
 module fn fn.wasm sha256:35ed3479559e80a6811b27e432033804496866cbd1a0495e9367dbe445aa3663 3955 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "less-than"
@@ -19,4 +19,4 @@ leaf fn 11 "vs.analyzer/reader-accum-push"
 leaf fn 12 "java.lang.Object"
 inline vs.analyzer/java-block-class
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--poll-any--1
 source src/vs/core.vs
 span sha256:bab94190c2560d6b92f401b5698277ed624b4464402386ed8af3eaa15feb3419 404
-order 2419
+order 1348
 module fn fn.wasm sha256:1305b60039017b0c08d094a30f8e8020bcb0ab985dc4d8f02df0484c670e9f4e 1289 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
@@ -25,4 +25,4 @@ leaf fn 17 "vs.core/prog-h-ws-settled?"
 leaf fn 18 "vs.core/prog-h-future-deref"
 inline vs.core/prog-h-ws-members
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

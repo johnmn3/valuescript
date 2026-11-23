@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-vfuture-catch
 source src/vs/core.vs
 span sha256:fadf86e222deedc3cae40d7cb47a125cdc53d1dbd3a037947587b4198bba7208 212
-order 216
+order 80
 module fn fn.wasm sha256:f9f64264f8d5e0812142984fae8bbcb934c8294d67e6ec0f515eda82325f80f7 439 kind=1
 module clo-e64c2aff99976aa1 clo-e64c2aff99976aa1.wasm sha256:e6ad670eafc47cc7947ead55ac61d529159dc6f8ce7cb26a6deb966753bbf990 457 kind=1 cid=clo-e64c2aff99976aa1 capc=2 argc=0
 module clo-56e5786cd3e60bf1 clo-56e5786cd3e60bf1.wasm sha256:2570d04ea6b2dd5b60f2322817a5abdc679e7467cb2e82b96014a3212e8abdc8 358 kind=1 cid=clo-56e5786cd3e60bf1 capc=1 argc=0
@@ -15,4 +15,4 @@ leaf clo-e64c2aff99976aa1 2 "try-runtime"
 leaf clo-56e5786cd3e60bf1 0 "vs.core/prog-h-future-deref"
 leaf clo-7f2406bd17595785 0 "vs.core/rt-call1"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/task-set!
 source src/vs/core.vs
 span sha256:9899ee3020078c29c650e0e28840487c48253b7dfcb3a237aa10ef67521260f7 275
-order 1364
+order 647
 module fn fn.wasm sha256:af0c7f6d54cdad768043989cf61991e1c7dfecb707837937ce4f0753d696dd13 1809 kind=1
 leaf fn 0 " vs-task-seq"
 leaf fn 1 "vs.core/rt-var-find"
@@ -25,4 +25,4 @@ inline vs.core/task-next-id!
 inline vs.core/task-now
 inline vs.core/task-timers
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

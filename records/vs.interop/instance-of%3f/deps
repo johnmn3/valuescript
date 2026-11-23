@@ -1,0 +1,6 @@
+get
+nil?
+vs.interop/class-name-of
+vs.interop/class?*
+vs.interop/subclass?
+vs.macros/defn-core

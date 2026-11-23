@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-parse-alias
 source src/vs/analyzer.vs
 span sha256:267dbbff95dc4471e48048e8521b9cb112e5096c20b252db2f03e99a5f2e53fa 355
-order 920
+order 924
 module fn fn.wasm sha256:66c640e5914cc11eed404cc767af4a33c730e7dd5805abcc4251061011595d2f 1485 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "ident"
@@ -23,4 +23,4 @@ inline vs.analyzer/wit-parse-result
 inline vs.analyzer/wit-token
 inline vs.analyzer/wit-token-text
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

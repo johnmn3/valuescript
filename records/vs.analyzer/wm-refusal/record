@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wm-refusal
 source src/vs/analyzer.vs
 span sha256:d727117c3593a4b39b1bb10f2160888adf04dd1443232a24050b1e2bc63667d1 457
-order 756
+order 760
 module fn fn.wasm sha256:10e7db9b6f67503b39b733efaaad0be5d94e51204e74936046c7e320f980357c 2362 kind=1
 leaf fn 0 "vs.reader/make-reader"
 leaf fn 1 "vs.reader/cursor-peek-byte"
@@ -17,4 +17,4 @@ leaf fn 9 "it has more than one memory"
 inline vs.analyzer/wm-cursor
 inline vs.analyzer/wm-magic?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-view-line-at
 source src/vs/core.vs
 span sha256:ca4f660251206a70c33722a87131b33707df8b8c24ce54c0bcef07d6f497b4f4 612
-order 2663
+order 1512
 module fn fn.wasm sha256:8ed60d8b81d349ed8cb58fc2ab878662b61b3b5ecfe7067cd0dfacbd670f2f38 1908 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-struct-get"
@@ -22,4 +22,4 @@ leaf fn 14 "vs.core/lazy-cas!"
 inline vs.core/line-range-eol
 inline vs.core/line-range-line
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

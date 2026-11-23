@@ -24,8 +24,6 @@ vs-pos 1 relative
 1334 2 -3 5 -3 34
 1423 2 8 63 8 77 vs.analyzer/vs-mem-op
 1525 2 2 3 12 16 cond
-2161 2 5 9 8 80 or
-2163 2 2 3 12 16 cond
 2250 2 8 63 8 77 vs.analyzer/vs-mem-op
 2251 2 8 57 8 78
 2306 2 8 52 8 79

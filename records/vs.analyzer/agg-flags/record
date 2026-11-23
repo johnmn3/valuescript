@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-flags
 source src/vs/analyzer.vs
 span sha256:e4df63b751394ce4a2bd3002453268ca4cb97131235311c2f07b0c3b7c5fba9a 673
-order 320
+order 324
 module fn fn.wasm sha256:8c0a1a59bc4c37dc18660a971aa1dbf4c3aa0fee1537953820849586f93a2216 1506 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/reader-symbol-meta-form"
@@ -20,4 +20,4 @@ leaf fn 12 "vs.analyzer/agg-spine-meta?"
 leaf fn 13 "\x02:spine-meta"
 leaf fn 14 "vs.analyzer/make-vector"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

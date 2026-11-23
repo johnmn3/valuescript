@@ -2,9 +2,9 @@ vs-record 1
 name vs.core/wasm-memory-read-s8
 source src/vs/core.vs
 span sha256:e4c9db688ffce16e734843898347015042ee6784966e7238165a4721d7fec1e2 118
-order 3019
+order 1772
 module fn fn.wasm sha256:5138503ee9cde4b89b52bcb6ae1053184f0dd4c43e9f0dfa12d54113cd80b0c2 704 kind=1
 leaf fn 0 "vs.core/wasm-mem-base"
 leaf fn 1 "mmap/u8"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/catch-class-name
 source src/vs/analyzer.vs
 span sha256:196236fead67d8dd35410169e7bfa5b2e0a36588d57829abd126562a19872bb1 525
-order 1077
+order 1081
 module fn fn.wasm sha256:2107de238f464e133615234194076748632e65fc7d002d82a8dedec325fcad34 1671 kind=1
 leaf fn 0 "js"
 leaf fn 1 "values-equal"
@@ -18,4 +18,4 @@ leaf fn 10 "URIError"
 leaf fn 11 "java.lang.Throwable"
 leaf fn 12 "vs.analyzer-scope/class-name-for"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

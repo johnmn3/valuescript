@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lztakenth
 source src/vs/core.vs
 span sha256:813d7d4de7199692fb10c2b85ca421b4b885bd0967e0aa23abe7317b17a27b62 232
-order 744
+order 302
 module fn fn.wasm sha256:117a6cad4f5c61c80ac7a2fa9cf369c3d669a5b06c46f64be89f6ff069af905c 415 kind=1
 module clo-ba73385d02ce1ddf clo-ba73385d02ce1ddf.wasm sha256:cae61ededa535c807fd58ee4c2e58f3e93699094ccdb35594f5d07ec96986969 930 kind=1 cid=clo-ba73385d02ce1ddf capc=2 argc=0
 module clo-543710f21e3ee9d9 clo-543710f21e3ee9d9.wasm sha256:3118c5e479c8b9134ecc778ebff8b1fa7b33123c097cec6c63668d978ff03861 702 kind=1 cid=clo-543710f21e3ee9d9 capc=2 argc=0
@@ -23,4 +23,4 @@ leaf clo-543710f21e3ee9d9 2 "vs.core/prog--rest"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-lzdropstep
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

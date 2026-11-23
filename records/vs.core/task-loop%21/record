@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/task-loop!
 source src/vs/core.vs
 span sha256:1425317a78e3d6e53bea1b5f7aabd513056192d87c52ae3fa8523fb41dbe048a 650
-order 1372
+order 654
 module fn fn.wasm sha256:033db40d8389be84c24a007d43281481f776e66c5b03a1ebaa4c0051ba74a421 2643 kind=1
 leaf fn 0 "vs.core/task-run-micro!"
 leaf fn 1 "vs.core/rt-nil?"
@@ -32,4 +32,4 @@ inline vs.core/task-now
 inline vs.core/task-sleep!
 inline vs.core/task-timers
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

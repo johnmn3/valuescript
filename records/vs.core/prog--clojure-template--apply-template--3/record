@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-template--apply-template--3
 source src/vs/core.vs
 span sha256:061315edebadf8fb78456285a6f6126831e5d30d7a69ac21206e08979644042b 513
-order 2739
+order 1576
 module fn fn.wasm sha256:a50f1ed79fbaef8683b6eaf77f1777a1a93e3f78d8f0ca73e9d3cf4f95a2fca6 2326 kind=1
 module clo-38e513515e26d12e clo-38e513515e26d12e.wasm sha256:cd6c9f5cb8235dfa944e8eecada68b0f12e09bd28bf158613e5029697180a36a 346 kind=1 cid=clo-38e513515e26d12e capc=0 argc=1
 leaf fn 0 "clo-38e513515e26d12e"
@@ -33,4 +33,4 @@ inline vs.core/prog--clojure-walk--postwalk-replace
 inline vs.core/prog--every?
 inline vs.core/prog-h-throwable
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

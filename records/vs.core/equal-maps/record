@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/equal-maps
 source src/vs/core.vs
 span sha256:7eee67bb7b5dd07f65f80dcf4a7942991349bcbf9944aa28c4a3936368794097 1194
-order 134
-module fn fn.wasm sha256:29e453ab86f70b222e782efa6c72167a98e442d797a6e145a4fe4fd13c4708b8 5100 kind=1
+order 58
+module fn fn.wasm sha256:29ab9e98407106786c4d6ed70d0c26b773003eb474903adab6a2f0c94b3513b7 5666 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/__vs-amCount"
 leaf fn 2 "vs.core/hash-map-count"
@@ -13,13 +13,16 @@ leaf fn 5 "vs.core/__vs-hmKeysArm"
 leaf fn 6 "alength"
 leaf fn 7 "aget"
 leaf fn 8 "vs.core/__vs-amContains"
-leaf fn 9 "vs.core/hash-map-has-arm"
-leaf fn 10 "vs.core/__vs-amGetArm"
-leaf fn 11 "vs.core/hash-map-get-arm"
-leaf fn 12 "vs.core/vs-equal"
+leaf fn 9 "vs.core/prog-h-tuple?"
+leaf fn 10 "vs.core/rt-coll-map-has?"
+leaf fn 11 "vs.core/hash-map-has-arm"
+leaf fn 12 "vs.core/__vs-amGetArm"
+leaf fn 13 "vs.core/rt-hm-get3"
+leaf fn 14 "vs.core/hash-map-get-arm"
+leaf fn 15 "vs.core/vs-equal"
 inline vs.core/map-count
 inline vs.core/map-get
 inline vs.core/map-has
 inline vs.core/map-keys
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

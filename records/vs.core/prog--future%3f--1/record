@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--future?--1
 source src/vs/core.vs
 span sha256:fa9855aeedc0d270d6e4b22cb2fadce12d639e4b7cd089654d49cc9212b7193a 46
-order 2408
+order 1337
 module fn fn.wasm sha256:ff911e74c628caf76a6fa012e33480a9491a050b1054f4adecd0691cf1116a81 1337 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
@@ -20,4 +20,4 @@ leaf fn 12 "\x02:vs-future"
 leaf fn 13 "vs.core/rt-truthy?"
 inline vs.core/prog-h-future?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

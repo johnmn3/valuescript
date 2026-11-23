@@ -2,10 +2,10 @@ vs-record 1
 name vs.core/prog-h-struct-keys
 source src/vs/core.vs
 span sha256:36887fc0499c0050b0895673b70894edb166040e3b562cd355399e4ac76aa182 58
-order 2715
+order 1555
 module fn fn.wasm sha256:417f08e10144c23e6d58c82760688c39f25ea1519459b123484f4f85d7e1d40c 386 kind=1
 leaf fn 0 "\x02:keys"
 leaf fn 1 "vs.core/rt-vec0"
 leaf fn 2 "vs.core/-c2-get3"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

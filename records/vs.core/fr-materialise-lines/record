@@ -2,10 +2,10 @@ vs-record 1
 name vs.core/fr-materialise-lines
 source src/vs/core.vs
 span sha256:3cd293b76974138d4dfe709f610b64960743600c351a1b53efbbbbb0b692b4b3 86
-order 2608
+order 1471
 module fn fn.wasm sha256:a5b4b79371fd0b40ddcdcb1556837f1202d5dbc8d0bcaa0cf45122efb9de3f03 400 kind=1
 leaf fn 0 "vs.core/fr-materialise-text"
 leaf fn 1 "\x0a"
 leaf fn 2 "vs.core/rt-cs-split"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--agent--&
 source src/vs/core.vs
 span sha256:f7450bd2ec7521110c168c8a41715fd7d79d870221fe29191f421cfd56d10efe 78
-order 1610
+order 827
 module fn fn.wasm sha256:bea0c3fb70887333a6dff11870d3bf79af8f71fd618ee59ac887295e1585122e 1174 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"
@@ -17,4 +17,4 @@ leaf fn 9 "throw-error"
 leaf fn 10 "vs.core/prog-h-agent-new"
 inline vs.core/prog-h-kvs
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

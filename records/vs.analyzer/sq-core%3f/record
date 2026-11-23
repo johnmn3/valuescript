@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-core?
 source src/vs/analyzer.vs
 span sha256:97fbb606c96dc0447b1a2ecb02e999b8723a13da6d67664899a36b20fee6d982 110
-order 1146
+order 1150
 module fn fn.wasm sha256:4bf477a7a7acdd7bd5b6d5f40ca752ca2331afb53022b7d85f4a5bda3ee96ddc 2079 kind=1
 leaf fn 0 "vs.analyzer/core-var?"
 leaf fn 1 "vs.macros/builtin-macro-name?"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.analyzer/sq-core-macro?"
 inline vs.analyzer/lookup-macro
 inline vs.analyzer/special-form-name?
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

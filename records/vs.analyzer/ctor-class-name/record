@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ctor-class-name
 source src/vs/analyzer.vs
 span sha256:053594ca349b4c2a9c800273a05ad3a2ed9e187c03d78b1fd55aede27551982e 525
-order 730
+order 734
 module fn fn.wasm sha256:542fb31005b124bddf370a2982ee003db9ea39afb65cf95e6c3b5a3e90c11b20 1403 kind=1
 leaf fn 0 "/"
 leaf fn 1 "str"
@@ -16,4 +16,4 @@ leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 9 "vs.analyzer-scope/nsc-name"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

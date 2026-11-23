@@ -3,6 +3,8 @@ type-byte
 vs.core/__vs-amContains
 vs.core/coll-contains-rest
 vs.core/hash-map-has-arm
+vs.core/prog-h-tuple?
+vs.core/rt-coll-map-has?
 vs.core/set-has-arm
 vs.core/vector-has-index-arm
 vs.macros/defn-core

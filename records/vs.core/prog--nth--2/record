@@ -1,47 +1,51 @@
 vs-record 1
 name vs.core/prog--nth--2
 source src/vs/core.vs
-span sha256:274d1a01f61eb69c27c6e4cc7b3cbdc8dee8eb2951cc9593ef11bf33408d02f4 2021
-order 384
-module fn fn.wasm sha256:6502e461662ca3870bbf9079bd6b21c7c02ca4a3698107c2cccbf8c11dbb7698 4253 kind=1
+span sha256:96e826d723882a0c27f03dead274c368251a562d353024a4457f306deb2c70c8 2425
+order 190
+module fn fn.wasm sha256:994265d44ea45dd227d02bdcf8dd67a6d2112e7a9a6a6b9a641737f444a7d6c5 4998 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-int32?"
 leaf fn 2 "vs.core/vector-nth2"
-leaf fn 3 "vs.core/rt-num?"
-leaf fn 4 "vs.core/rt-bigint?"
-leaf fn 5 "vs.core/rt-nil?"
-leaf fn 6 "java.lang.NullPointerException"
-leaf fn 7 "java.lang.ClassCastException"
-leaf fn 8 "nth: index must be a number, got "
-leaf fn 9 "vs.core/rt-jstype"
-leaf fn 10 "vs.core/__vs-strConcat"
-leaf fn 11 "vs.core/prog-h-throwable"
-leaf fn 12 "throw-error"
-leaf fn 13 "vs.core/rt-text?"
-leaf fn 14 "vs.core/rt-nan?"
-leaf fn 15 "vs.core/rt-finite?"
-leaf fn 16 "java.lang.IndexOutOfBoundsException"
-leaf fn 17 "nth: index out of bounds: "
-leaf fn 18 "vs.core/rt-nil"
-leaf fn 19 "vs.core/rt-str-char-at"
-leaf fn 20 "vs.core/rt-trunc"
-leaf fn 21 "vs.core/rt-text-count"
-leaf fn 22 "vs.core/prog-h-sioobe"
-leaf fn 23 "vs.core/line-view?"
-leaf fn 24 "vs.core/line-view-nth"
-leaf fn 25 "vs.core/lazy-nth"
-leaf fn 26 "vs.core/prog-h-tuple?"
-leaf fn 27 "vs.core/rt-seqn"
-leaf fn 28 "vs.core/rt-idx"
-leaf fn 29 "vs.core/rt-seqat"
-leaf fn 30 "vs.core/prog-h-ea?"
-leaf fn 31 "vs.core/prog-h-ea-nth"
-leaf fn 32 "vs.core/prog-h-nth-method"
-leaf fn 33 "vs.core/coll-nth-checked"
-leaf fn 34 "vs.core/rt-call2"
+leaf fn 3 "vs.core/prog-h-tuple?"
+leaf fn 4 "vs.core/rt-trunc"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "vs.core/rt-seqn"
+leaf fn 7 "less-than"
+leaf fn 8 "vs.core/rt-seqat"
+leaf fn 9 "vs.core/coll-nth-oob"
+leaf fn 10 "vs.core/rt-num?"
+leaf fn 11 "vs.core/rt-bigint?"
+leaf fn 12 "vs.core/rt-nil?"
+leaf fn 13 "java.lang.NullPointerException"
+leaf fn 14 "java.lang.ClassCastException"
+leaf fn 15 "nth: index must be a number, got "
+leaf fn 16 "vs.core/rt-jstype"
+leaf fn 17 "vs.core/__vs-strConcat"
+leaf fn 18 "vs.core/prog-h-throwable"
+leaf fn 19 "throw-error"
+leaf fn 20 "vs.core/rt-text?"
+leaf fn 21 "vs.core/rt-nan?"
+leaf fn 22 "vs.core/rt-finite?"
+leaf fn 23 "java.lang.IndexOutOfBoundsException"
+leaf fn 24 "nth: index out of bounds: "
+leaf fn 25 "vs.core/rt-nil"
+leaf fn 26 "vs.core/rt-str-char-at"
+leaf fn 27 "vs.core/rt-text-count"
+leaf fn 28 "vs.core/prog-h-sioobe"
+leaf fn 29 "vs.core/line-view?"
+leaf fn 30 "vs.core/line-view-nth"
+leaf fn 31 "vs.core/lazy-nth"
+leaf fn 32 "vs.core/rt-idx"
+leaf fn 33 "vs.core/prog-h-ea?"
+leaf fn 34 "vs.core/prog-h-ea-nth"
+leaf fn 35 "vs.core/prog-h-nth-method"
+leaf fn 36 "vs.core/coll-nth-checked"
+leaf fn 37 "vs.core/rt-call2"
 inline vs.core/coll-nth-index-error
 inline vs.core/coll-nth-oob
 inline vs.core/lazy-cell?
 inline vs.core/lazy-seq?
+inline vs.core/tuple-nth
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

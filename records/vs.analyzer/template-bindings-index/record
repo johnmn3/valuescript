@@ -2,11 +2,11 @@ vs-record 1
 name vs.analyzer/template-bindings-index
 source src/vs/analyzer.vs
 span sha256:9f03eec3830f847167f002a009673c9e34b02d0d20f8ffcc5a7778faba6a77d0 170
-order 941
+order 945
 module fn fn.wasm sha256:a5103eb3b230d7a1704d2aedffdedd2303f8d091524cec5339cc7c55b9cff1b5 886 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
 inline vs.analyzer/accumulator-count
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

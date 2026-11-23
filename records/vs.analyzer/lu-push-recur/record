@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-push-recur
 source src/vs/analyzer.vs
 span sha256:6c51cf39f29600e859da952c44dc12495baa05a45778f5dc4c8ebe28a8bda62f 864
-order 1229
+order 1233
 module fn fn.wasm sha256:a27f018050fe26cdfca4decfedc317ab8c7bd489d115ef301fcc0e001c7d5eb6 2520 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
@@ -32,4 +32,4 @@ inline vs.analyzer/lu-mentions-any?
 inline vs.analyzer/lu-sym
 inline vs.analyzer/mx-next-n
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

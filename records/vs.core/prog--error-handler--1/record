@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--error-handler--1
 source src/vs/core.vs
 span sha256:e7eb98ef4435ae007e9b795fb340583a262ba114f077d9e153492a29c2aa7758 84
-order 1648
+order 856
 module fn fn.wasm sha256:73fc16f59f7f9af27fcdb9c05950a86be7903b1bddbde84bd2d4ce5093e92a6a 795 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
@@ -14,4 +14,4 @@ leaf fn 6 "vs.core/prog-h-cast-error"
 leaf fn 7 "handler"
 inline vs.core/prog-h-agent-cast
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

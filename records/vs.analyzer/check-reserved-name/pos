@@ -4,48 +4,51 @@ vs-pos 1 relative
 350 2 2 11 2 72
 359 2 2 3 7 29
 361 2 3 13 3 21
-389 2 -57 5 -57 30
-394 2 3 13 3 21
 418 2 3 9 5 63 or
-507 2 4 18 4 51 vs.analyzer/special-name-excluded?
-517 2 -78 5 -78 26
-530 2 4 18 4 51 vs.analyzer/special-name-excluded?
-572 2 -81 5 -81 28
-615 2 -48 5 -48 25
-620 2 -81 5 -81 28
-642 2 4 18 4 51 vs.analyzer/special-name-excluded?
-700 2 -79 5 -79 26
-712 2 -54 5 -54 24
-717 2 -80 5 -80 33
-724 2 -79 5 -79 26
-725 2 4 18 4 51 vs.analyzer/special-name-excluded?
-749 2 -53 5 -53 26
-757 2 -80 5 -80 33
-768 2 -38 5 -38 38
-774 2 -53 5 -53 26
-808 2 -56 5 -56 21
-819 2 -53 5 -53 26
-887 2 -55 5 -55 27
-897 2 -53 5 -53 26
-912 2 -55 5 -55 27
-927 2 -53 5 -53 26
-992 2 4 18 4 51 vs.analyzer/special-name-excluded?
-1039 2 -84 5 -84 28
-1047 2 4 18 4 51 vs.analyzer/special-name-excluded?
-1788 2 -45 5 -45 31
-1793 2 4 18 4 51 vs.analyzer/special-name-excluded?
+507 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+517 2 -71 5 -71 28
+530 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+615 2 -54 5 -54 24
+640 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+749 2 -82 5 -82 27
+757 2 -78 5 -78 26
+774 2 -82 5 -82 27
+904 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+912 2 -145 13 -145 34
+927 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+954 2 -76 5 -76 30
+978 2 -76 5 -76 30
+987 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+992 2 -74 5 -74 32
+997 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+1000 2 -55 5 -55 27
+1005 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+1039 2 -44 5 -44 29
+1044 2 -83 5 -83 27
+1047 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+1070 2 -53 5 -53 26
+1075 2 -43 5 -43 29
+1094 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+1136 2 -57 5 -57 30
+1144 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+1295 2 -47 5 -47 24
+1303 2 -151 74 -151 105
+1321 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+1652 2 -11 75 -11 108
+1734 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
+1801 2 -75 5 -75 28
+1813 2 -7 57 -7 71 vs.analyzer/special-name-excluded?
 2120 2 4 13 5 62 and
-2122 2 -74 5 -74 32
 2206 2 4 58 4 84
 2215 2 4 52 4 85
-2270 2 -74 5 -74 32
+2270 2 4 13 5 62 and
 2356 2 5 23 5 60
 2365 2 5 18 5 61
-2446 2 -74 5 -74 32
+2446 2 4 13 5 62 and
 2454 2 3 9 5 63 or
-2535 2 3 5 7 28
+2535 2 -57 5 -57 30
 2537 2 4 13 5 62 and
-2541 2 3 5 7 28
+2541 2 -57 5 -57 30
 2542 2 7 7 7 27
-2551 2 3 5 7 28
+2551 2 -57 5 -57 30
 2552 0 0 0 0 0

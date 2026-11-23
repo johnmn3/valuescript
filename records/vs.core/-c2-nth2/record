@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/-c2-nth2
 source src/vs/core.vs
 span sha256:ca80cd21dfbaf608773db9de0fe6cc61e32e7c95d958feb42542c93bec31122b 476
-order 190
+order 70
 module fn fn.wasm sha256:4d13d3b659755d03dbcad212e800440a4354de9fc6e13e145d8aa0f847b981ff 2379 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/rt-num?"
@@ -23,4 +23,4 @@ inline vs.core/lazy-cell?
 inline vs.core/lazy-seq?
 inline vs.core/tuple-nth
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/task-host-wait!
 source src/vs/core.vs
 span sha256:81aad963eee138ba062b55faabdb1147ff696f14424434ed1060786e80e04751 89
-order 1370
+order 653
 module fn fn.wasm sha256:0dcd41cbc281131424e693b4925fc7eb016cf21935d3c4660d6943260d305ef2 674 kind=1
 leaf fn 0 " vs-task-host"
 leaf fn 1 "vs.core/rt-var-find"
@@ -16,4 +16,4 @@ leaf fn 8 "vs.core/-c2-get3"
 leaf fn 9 "vs.core/rt-call1"
 inline vs.core/task-host
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/stmt-swap-head?
 source src/vs/analyzer.vs
 span sha256:01f1575e23cb83c960d3fff54723e01c96a4893502bae1324cd9e657a73da3ea 433
-order 29
+order 33
 module fn fn.wasm sha256:cfa71f2a2171c084622d62765bf3561e1d37ca628c169107c251b9137139cca3 1296 kind=1
 leaf fn 0 "swap!"
 leaf fn 1 "values-equal"
@@ -13,4 +13,4 @@ leaf fn 5 "vs.analyzer/local-head?"
 leaf fn 6 "vs.analyzer-scope/nsc-resolve"
 leaf fn 7 "vs.analyzer/core-var?"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

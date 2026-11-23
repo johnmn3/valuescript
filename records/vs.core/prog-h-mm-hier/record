@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-mm-hier
 source src/vs/core.vs
 span sha256:21063be734f4758a9b30cb8a7f633f749274cefe721c410ae7f40dd82d8280f7 140
-order 2857
+order 1643
 module fn fn.wasm sha256:5126a158e3ef28452198437c5ddf6292b62e71e6fb65e4083ee8218be0440053 987 kind=1
 leaf fn 0 "vs.core/prog--nth--2"
 leaf fn 1 "vs.core/rt-nil?"
@@ -20,4 +20,4 @@ leaf fn 12 "vs.core/rt-var?"
 leaf fn 13 "vs.core/rt-var-get"
 inline vs.core/prog-h-hier-global
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

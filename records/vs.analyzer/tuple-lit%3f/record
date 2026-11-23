@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/tuple-lit?
+source src/vs/analyzer.vs
+span sha256:ba31cce90a600d3762f85575a28b7f13fde88fce5ba496eaac63610093b17cf5 474
+order 23
+module fn fn.wasm sha256:6aa33b1cda28a1f3e41574aed964fd76e206f8a8307261f0d3586668b5d0d254 1986 kind=1
+leaf fn 0 "VS_TUPLE"
+leaf fn 1 "System/getenv"
+leaf fn 2 "lit"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/tuple-force-skip"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "vs.analyzer/user-def-meta?"
+leaf fn 8 "vs.analyzer/reader-form-meta-form"
+leaf fn 9 "form-count"
+leaf fn 10 "less-than"
+leaf fn 11 "less-or-equal"
+leaf fn 12 "js-nth"
+leaf fn 13 "vs.analyzer/tuple-elt-kind"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

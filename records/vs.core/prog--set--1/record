@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--set--1
 source src/vs/core.vs
 span sha256:178673dd8b259caca35598adfbabaa42cfac4d75d31db38d2b6261068d476ccf 492
-order 2171
+order 1230
 module fn fn.wasm sha256:c393d558c4ca2662cf6af247d7f634c201d3624e8b1580b096643a81969eda5a 895 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-set?"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.core/rt-root-with-meta"
 leaf fn 5 "vs.core/prog-h-lzitems"
 leaf fn 6 "vs.core/rt-setof"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/do-wrap
 source src/vs/analyzer.vs
 span sha256:68c9d379a6e035b4aaf89ac5fd6890272c0e05b6405b7969961e438c8af30ee1 231
-order 946
+order 950
 module fn fn.wasm sha256:6b40cda26923405038713e183df1c3b4416f07598a6a89a3383892b868f31c15 1465 kind=1
 leaf fn 0 "vs.analyzer/js-number?"
 leaf fn 1 "form-count"
@@ -11,4 +11,4 @@ leaf fn 3 "js-nth"
 leaf fn 4 "vs.analyzer/form-vec"
 inline vs.analyzer/accumulator-count
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

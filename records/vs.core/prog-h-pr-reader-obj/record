@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pr-reader-obj
 source src/vs/core.vs
 span sha256:c83a6c960e3a1cffbc2077aec01538499013db43cd0f1cdd8f57210ac7a433f3 428
-order 2894
+order 1677
 module fn fn.wasm sha256:ef4aa8cb99da141f79962037052d6a38015f536529e2d72081812e3c04607b3b 979 kind=1
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "vs.core/rt-nil"
@@ -21,4 +21,4 @@ leaf fn 13 "vs.core/rt-truthy?"
 leaf fn 14 "#?@"
 leaf fn 15 "#?"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

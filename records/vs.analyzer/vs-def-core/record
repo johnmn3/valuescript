@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-def-core
 source src/vs/analyzer.vs
 span sha256:a680f38831c1bab21810cf6f5d41fb240b4bb0bff551201567c518b5d17cc3f6 6191
-order 77
+order 81
 module fn fn.wasm sha256:37997c30d8b3130cab3c108cb921d8acd44f2a9089d0880ab999127354407f19 4460 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/cljs-spelled"
@@ -51,4 +51,4 @@ leaf fn 43 "vs.analyzer/accumulator-3"
 leaf fn 44 "prog-h-def-var!"
 leaf fn 45 "vs.analyzer/form-vec"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

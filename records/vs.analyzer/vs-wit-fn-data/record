@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wit-fn-data
 source src/vs/analyzer.vs
 span sha256:4a14ec6b4e7293553098c8fc464195eedbd081bd47ac76a5d396a4b3f5273424 502
-order 799
+order 803
 module fn fn.wasm sha256:5d4259a8bbd2bfcaed59a3a79f0af7abbfc7f446990b078de7bff3a912806dfb 1491 kind=1
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"
@@ -25,4 +25,4 @@ leaf fn 17 "vs.reader-host/makeMap"
 inline vs.analyzer/reader-map
 inline vs.analyzer/vs-kw
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--ns-aliases--1
 source src/vs/core.vs
 span sha256:21cce799025332535e4b6417d96dac94b98877680938bbfda19c9610ba5da2d9 73
-order 1788
+order 953
 module fn fn.wasm sha256:642c302948499115b4beaf548eb5cad4b1a59f2f871167516f0d45a9fd43c985 771 kind=1
 leaf fn 0 "vs.core/prog--the-ns--1"
 leaf fn 1 "vs.core/rt-ns-name"
@@ -17,4 +17,4 @@ leaf fn 9 "vs.core/rt-map?"
 inline vs.core/prog-h-ns-get
 inline vs.core/prog-h-ns-of
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

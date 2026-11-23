@@ -2,10 +2,10 @@ vs-record 1
 name vs.core/prog--js--kr-free_blocks--1
 source src/vs/core.vs
 span sha256:a1ee6ea9d4070d7ff41b00a3adfca51b99fc12ac8eb0ec852adcca8341019663 116
-order 1258
+order 581
 module fn fn.wasm sha256:4841e994d64690aca8bb693168a631def6287ec00dacf78641b2c121014e9aad 424 kind=1
 leaf fn 0 "vs.core/prog--vec--1"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/rt-alloc-free-blocks"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

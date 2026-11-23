@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-letfn-fn
 source src/vs/analyzer.vs
 span sha256:1e4e009b6ae7a71c0b48d325a4f6ef128dad1d0f215cdcc5af4e34cd2c1f9744 132
-order 1045
+order 1049
 module fn fn.wasm sha256:cb2aed1210c1fb036467d29c2feb87d3f57d31b6590ed478a1ae79932ff32e7d 1460 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.analyzer/reader-symbol"
@@ -15,4 +15,4 @@ inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/form-slice
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

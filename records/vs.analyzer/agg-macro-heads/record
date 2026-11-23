@@ -2,10 +2,10 @@ vs-record 1
 name vs.analyzer/agg-macro-heads
 source src/vs/analyzer.vs
 span sha256:e1b974d9ca7d2cd49abbfca9d83b6d7ecac198d0998d56552e40aaad37a4c721 98
-order 337
+order 341
 module fn fn.wasm sha256:0f274b4cd6b5b3c0c6507d551163d9d422db7f29547ff6900012f510e22045ff 436 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/agg-macro-heads-into"
 leaf fn 2 "vs.analyzer/make-vector"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

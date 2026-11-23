@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/def-meta-macro?
 source src/vs/analyzer.vs
 span sha256:a47688851c77243dc876646066e6d1187d4c85e2a0acd5ede545194455130bf8 96
-order 85
+order 89
 module fn fn.wasm sha256:b8d1ea436f5d688126b4290b232cbca5e1af4cd7f043e8d0be893a0aab61a17f 691 kind=1
 leaf fn 0 "defn"
 leaf fn 1 "values-equal"
@@ -10,4 +10,4 @@ leaf fn 2 "defn-"
 leaf fn 3 "declare"
 leaf fn 4 "defmulti"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

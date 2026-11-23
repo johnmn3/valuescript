@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-idents
 source src/vs/analyzer.vs
 span sha256:2e38d8cb37fd644ebfa8f338172b8e010412c4804d55aac47985b523cde8d638 237
-order 520
+order 524
 module fn fn.wasm sha256:0b79c0ff57e5835aa5d17713d618fe1f58ed1e800a5d4134127bddf0104f50c9 1166 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
@@ -22,4 +22,4 @@ inline vs.analyzer/f6-direct-ident
 inline vs.analyzer/f6-direct-l4
 inline vs.analyzer/f6-direct-sym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

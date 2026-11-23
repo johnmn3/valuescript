@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--resolve--1
 source src/vs/core.vs
 span sha256:47d067b8c8046798dbc6ef0e06f99b8c7cfb8062190f072f41406012e851b52a 91
-order 1805
+order 970
 module fn fn.wasm sha256:c9ec4c85eaacb9d7b1706065cc34ce855e1aa925b335aab62265c2c700a771f6 1041 kind=1
 leaf fn 0 " vs-load-ns"
 leaf fn 1 "vs.core/rt-var-find"
@@ -19,4 +19,4 @@ leaf fn 11 "vs.core/prog-h-cast-error"
 inline vs.core/prog-h-load-ns
 inline vs.core/prog-h-ns-resolve
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

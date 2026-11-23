@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-noret?
 source src/vs/analyzer.vs
 span sha256:46723f6b21c658c5eedde8c59bf6edbfb31c991eb612c6072ae4ebe6ff23f618 374
-order 1210
+order 1214
 module fn fn.wasm sha256:21fc07464b6e664964cd94284c20cf36730a187c7852cd7c87cec555fb9bac39 1066 kind=1
 leaf fn 0 "vs.analyzer/lu-noret"
 leaf fn 1 "lookup-value"
@@ -15,4 +15,4 @@ leaf fn 7 "js-nth"
 leaf fn 8 "values-equal"
 inline vs.analyzer/lu-noret-key
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

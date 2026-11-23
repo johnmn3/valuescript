@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/special-head-replaced?
 source src/vs/analyzer.vs
 span sha256:4bed046d11460e8db05834261300c517a764f53aafaed41865af972224b94ef1 326
-order 146
+order 150
 module fn fn.wasm sha256:a8a39c68098acbd5ec79777198bbbb0bd2cb8af44dcca25577f0a3e484affbf2 3256 kind=1
 leaf fn 0 "vs.analyzer/head-never-shadowed?"
 leaf fn 1 "syntax-quote"
@@ -15,4 +15,4 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "deref"
 inline vs.analyzer/special-name-excluded?
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

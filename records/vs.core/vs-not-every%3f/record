@@ -2,11 +2,11 @@ vs-record 1
 name vs.core/vs-not-every?
 source src/vs/core.vs
 span sha256:f2ab2fb06d76d42e96522515b4fc1e08c9177a543ff630fb947131f965f063b0 62
-order 110
+order 45
 module fn fn.wasm sha256:74b289b3c6c511a4dc1c810030c71e0375a789ce4193f4b166bc64ea3f57ecd3 1058 kind=1
 leaf fn 0 "vs.core/vs-seq"
 leaf fn 1 "vs.core/vs-first"
 leaf fn 2 "vs.core/cons-rest"
 inline vs.core/vs-every?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

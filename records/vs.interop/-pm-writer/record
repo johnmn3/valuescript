@@ -2,9 +2,9 @@ vs-record 1
 name vs.interop/-pm-writer
 source src/vs/interop.vs
 span sha256:8121fa962cacfdb2107792ebe67ffb1b2425e69a17e3dccaa25934546561bebd 233
-order 1006696
-module fn fn.wasm sha256:bec1d78714bc2f46f7c5b126bc6a3c39c3995dacd60cc22b17f838aa5ede6c27 1444 kind=1 arity=64
-module clo-7863716997b52407 clo-7863716997b52407.wasm sha256:aafc57e7061acd5d0cec49fbfe490d522b1d0cac1046b9637b34bc24a04948b4 363 kind=1 cid=clo-7863716997b52407 capc=0 argc=2 arity=66
+order 124
+module fn fn.wasm sha256:bec1d78714bc2f46f7c5b126bc6a3c39c3995dacd60cc22b17f838aa5ede6c27 1444 kind=1
+module clo-656ff4976206d8b7 clo-656ff4976206d8b7.wasm sha256:2e3090c2a6a77175e15e57e6f4d49624c37b6963bbf1faaf1523c2e075a93be2 377 kind=1 cid=clo-656ff4976206d8b7 capc=0 argc=1
 leaf fn 0 "vs.interop/-builtin"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -25,7 +25,10 @@ leaf fn 16 "\x02:vs-type"
 leaf fn 17 "assoc"
 leaf fn 18 "identity"
 leaf fn 19 "clo-656ff4976206d8b7"
-leaf clo-7863716997b52407 0 "write"
-leaf clo-7863716997b52407 1 "vs.interop/invoke"
+leaf clo-656ff4976206d8b7 0 "toString"
+leaf clo-656ff4976206d8b7 1 "vs.interop/invoke"
+leaf clo-656ff4976206d8b7 2 "str"
+inline vs.interop/class-info
+inline vs.interop/new-object
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

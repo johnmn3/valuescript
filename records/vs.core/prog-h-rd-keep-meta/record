@@ -2,10 +2,10 @@ vs-record 1
 name vs.core/prog-h-rd-keep-meta
 source src/vs/core.vs
 span sha256:abef1f4ca2c03848de9238f0d388fa2d187e30b2698dcfb45957028c84ced0d5 106
-order 2884
+order 1669
 module fn fn.wasm sha256:626802ff056207735b911f31258745359f92998d022df4992b7c449d8946a6b9 509 kind=1
 leaf fn 0 "vs.core/prog--meta--1"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--with-meta--2"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

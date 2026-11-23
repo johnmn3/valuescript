@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--repeatedly--2
 source src/vs/core.vs
 span sha256:af14e3a20fadff4ed47a0258a68280702002edd9c43e0cbf64c8c1089fbb130a 89
-order 758
+order 314
 module fn fn.wasm sha256:9b77140a4bebc6214f23820a7e8cea673933bfb019e34628b7b9290cae8d212a 1092 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/num-float?"
@@ -14,4 +14,4 @@ leaf fn 6 "vs.core/prog--repeatedly--1"
 leaf fn 7 "vs.core/prog-h-lztk"
 inline vs.core/prog-h-lzcount
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

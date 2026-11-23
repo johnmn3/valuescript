@@ -1,0 +1,13 @@
+<
+clojure.string/includes?
+nil?
+string?
+vs.core/prog-h-struct?
+vs.core/prog-h-type-object
+vs.core/prog-h-vs-type
+vs.core/rt-typed-kind
+vs.interop/class-for
+vs.interop/class-name-of
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

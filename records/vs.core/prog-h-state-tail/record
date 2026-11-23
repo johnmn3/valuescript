@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-tail
 source src/vs/core.vs
 span sha256:8dbf320d98d3835b6cef8e15ea42a6c86d4c5403bb1356eaf83b98c3b2304044 930
-order 1444
+order 705
 module fn fn.wasm sha256:63182099eb31a46e3221af4e06888c965a4a8973794864d251a1487585edf8b3 1118 kind=1
 leaf fn 0 "watches"
 leaf fn 1 "vs.core/rt-atom-meta-get"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.core/rt-rethrow"
 leaf fn 8 "vs.core/rt-atom-peek"
 leaf fn 9 "vs.core/rt-atom-mark!"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

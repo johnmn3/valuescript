@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/core-macro-var-name?
 source src/vs/analyzer.vs
 span sha256:07ef1a8afdefd46fe5c4b32a98121dc2464d7b97c58f29cbb388615c77d055e7 572
-order 61
+order 65
 module fn fn.wasm sha256:aa1a8b4cdeb1274258af759f31150ec2ef2814d618c31773246403919dbd7c0e 3537 kind=1
 leaf fn 0 "vs.analyzer/lookup-macro"
 leaf fn 1 "let"
@@ -34,4 +34,4 @@ leaf fn 26 "while"
 leaf fn 27 "with-loading-context"
 leaf fn 28 ".."
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

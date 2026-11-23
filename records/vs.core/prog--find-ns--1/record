@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--find-ns--1
 source src/vs/core.vs
 span sha256:694b1e700c9bdccc847ef05bb084f88e3c139129de1edd0ffc406b29872590d3 106
-order 1776
+order 941
 module fn fn.wasm sha256:ff17eae387134d0dcb13dc1736e31770ab44a92205e3c367fb83e28a7d76b115 1550 kind=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog--namespace--1"
@@ -26,4 +26,4 @@ leaf fn 18 "vs.core/rt-ns-of"
 inline vs.core/prog-h-ns-known?
 inline vs.core/prog-h-ns-sym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

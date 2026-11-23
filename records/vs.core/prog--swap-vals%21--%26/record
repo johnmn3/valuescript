@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--swap-vals!--&
 source src/vs/core.vs
 span sha256:c0158f805a1617cc8995cf90afed3e3c36362f890832f294f771e070c5b40729 138
-order 1666
+order 867
 module fn fn.wasm sha256:9f9ae1c0ca44b41e7a314750d5ac003139d8ec87c4266c8d0577334dbcde59bc 518 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"
@@ -10,4 +10,4 @@ leaf fn 2 "vs.core/rt-vslice"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/prog-h-state-swap-loop!"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

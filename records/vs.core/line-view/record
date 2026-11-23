@@ -2,11 +2,11 @@ vs-record 1
 name vs.core/line-view
 source src/vs/core.vs
 span sha256:b38356395627a567f6cb6f21d68370a95bc993642269c81f9bf42d344cd80d7c 280
-order 2653
+order 1510
 module fn fn.wasm sha256:0058a49a367b7f9191c81295a38b6eebda6337bd25a178ce7cb3e3842a3f20dc 549 kind=1
 leaf fn 0 "vs.core/line-view-bundle"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-struct-alloc-t"
 leaf fn 3 "vs.core/rt-struct-set-mut"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/print-seq-items
 source src/vs/core.vs
-span sha256:ece14566a62d03cbb11d0bbef8f540a090cb531838e86ca519bb58a26fe176d5 1365
-order 120
-module fn fn.wasm sha256:766cb10e0da3dbc75fda2245041e7d3a4f4d3d7e71ee40abfeb00dbb3c98c0df 5289 kind=1
+span sha256:9a1a9c226c072870019f463b873032493def0f317e53bffb1b40d448e6b779e9 1409
+order 53
+module fn fn.wasm sha256:147fa2a5338251bd52a331d100f663f031fd4bb37fdc0de9a00d90c19e9dbe66 6174 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/vector-count"
 leaf fn 2 ""
@@ -17,11 +17,13 @@ leaf fn 9 "aget"
 leaf fn 10 "vs.core/__vs-setSeqArm"
 leaf fn 11 "vs.core/__vs-hmKeysArm"
 leaf fn 12 "["
-leaf fn 13 "vs.core/hash-map-get-arm"
-leaf fn 14 "]"
-leaf fn 15 "vs.core/line-view?"
-leaf fn 16 "vs.core/line-view-print-items"
-leaf fn 17 "js-array?"
+leaf fn 13 "vs.core/prog-h-tuple?"
+leaf fn 14 "vs.core/rt-hm-get3"
+leaf fn 15 "vs.core/hash-map-get-arm"
+leaf fn 16 "]"
+leaf fn 17 "vs.core/line-view?"
+leaf fn 18 "vs.core/line-view-print-items"
+leaf fn 19 "js-array?"
 inline vs.core/print-array-items
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

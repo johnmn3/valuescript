@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-meta
 source src/vs/core.vs
 span sha256:5338a13d8756a5a3f2c858ed90ba69d244226dd7deafec79c57123fd2fa8c6ae 866
-order 2383
+order 1319
 module fn fn.wasm sha256:f06733cfd8db1dc0929e956551f2a73ca076cfe234187d955aab47242f774984 3534 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-edn-read"
@@ -47,4 +47,4 @@ inline vs.core/prog--string?--1
 inline vs.core/prog--vector--3
 inline vs.core/prog-h-throwable
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

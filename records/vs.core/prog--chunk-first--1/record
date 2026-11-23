@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--chunk-first--1
 source src/vs/core.vs
 span sha256:51d509c3a1e92886e8be548977cebf033f95590d7787409e61fddaafc9a0d589 295
-order 761
+order 316
 module fn fn.wasm sha256:f138052c1d32433b51c62dcfeb3a9c8609696cec498a151193c50c05e1ae448e 1291 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
@@ -19,4 +19,4 @@ inline vs.core/prog-h-chunk-head
 inline vs.core/prog-h-lzcopy
 inline vs.core/prog-h-lzk
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

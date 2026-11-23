@@ -2,10 +2,10 @@ vs-record 1
 name vs.core/vs-assoc-in
 source src/vs/core.vs
 span sha256:ebc417be7cfa6f64ab759354146de63fac837fb4961c6d06bee56de3247b3785 417
-order 26
+order 11
 module fn fn.wasm sha256:06bcd9a8a03c0c51029c6226c18a8edd452a6ff112f7a07b132652bca22fbe84 423 kind=1
 leaf fn 0 "vs.core/as-host-array"
 leaf fn 1 "vs.core/vs-count"
 leaf fn 2 "vs.core/assoc-in-at"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

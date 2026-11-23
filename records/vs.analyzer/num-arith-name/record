@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/num-arith-name
 source src/vs/analyzer.vs
 span sha256:554ac79f6a9d870ffb3d92ec3bb88f0f2070586d3947db82339b79743394e827 1466
-order 964
+order 968
 module fn fn.wasm sha256:355c3a939956f1362407e93fa32550353b4c26942b802664dd34dfd3f529cc03 4606 kind=1
 leaf fn 0 "+"
 leaf fn 1 "values-equal"
@@ -72,4 +72,4 @@ leaf fn 64 "unchecked-"
 leaf fn 65 "vs.analyzer/num-unchecked-name"
 leaf fn 66 "vs.analyzer/num-cmpbit-name"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

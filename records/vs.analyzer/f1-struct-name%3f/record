@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-struct-name?
 source src/vs/analyzer.vs
 span sha256:730b5b9a0525d94af07718c60ca3e94d5cb4e9a8c5aa2dcb015924f0e552195d 440
-order 256
+order 260
 module fn fn.wasm sha256:fb7ed765a3d03172ec760067d6038b2f8f7b2fbde5b6a1b9f73992493d04a49e 3083 kind=1
 leaf fn 0 "quote"
 leaf fn 1 "values-equal"
@@ -32,4 +32,4 @@ leaf fn 24 "try"
 leaf fn 25 "catch"
 leaf fn 26 "finally"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

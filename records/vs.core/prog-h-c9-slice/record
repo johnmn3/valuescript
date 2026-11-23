@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-c9-slice
 source src/vs/core.vs
 span sha256:b12bd58af3f8ff37f5ce979963145e8629a5e3e213765850e4cb06fe666f97e5 561
-order 2639
+order 1498
 module fn fn.wasm sha256:e6cbb2f111d41f171a47e7fe3cecd75840eefe6ae5fd96dfaa438c7070a0ac5b 2821 kind=1
 leaf fn 0 "vs.core/prog-h-c9-step"
 leaf fn 1 "vs.core/rt-nil?"
@@ -28,4 +28,4 @@ inline vs.core/prog--vector--1
 inline vs.core/prog-h-c9-seed
 inline vs.core/prog-h-reduced?
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,8 +2,9 @@ vs-record 1
 name vs.interop/line-seq
 source src/vs/interop.vs
 span sha256:c17e4e93627daaafad92ef09db3fc20e70e45f109f5ad3981e214f0dfe4bc73d 401
-order 1006689
-module fn fn.wasm sha256:7de424498e72657c8c408f7d1c075c28c6012045abc6cee264f1842cbb5fa1ef 784 kind=1 arity=65
+order 104
+module fn fn.wasm sha256:7de424498e72657c8c408f7d1c075c28c6012045abc6cee264f1842cbb5fa1ef 784 kind=1
+module clo-0bd21a470aad969d clo-0bd21a470aad969d.wasm sha256:310bf96ba06c37b575e87698b8aeda4984d8efe73e59b1748cef42f3269563f9 350 kind=1 cid=clo-0bd21a470aad969d capc=1 argc=0
 leaf fn 0 "vs.core/rt-stream?"
 leaf fn 1 "vs.core/prog-h-stream-lines"
 leaf fn 2 "readLine"
@@ -11,5 +12,6 @@ leaf fn 3 "vs.interop/invoke"
 leaf fn 4 "clo-0bd21a470aad969d"
 leaf fn 5 "lazy-seq*"
 leaf fn 6 "cons"
+leaf clo-0bd21a470aad969d 0 "vs.interop/line-seq"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

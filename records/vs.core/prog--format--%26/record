@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--format--&
 source src/vs/core.vs
 span sha256:ae6e1c8830ba83b137ee102bac81051449ea8c10bc5e290550759ec7550408b8 406
-order 2285
+order 1256
 module fn fn.wasm sha256:c1a3152c5a0bf761af9288efa82f0e2de7d538dc5f6ad9b9a6d0f855c39abffb 1359 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-raw?"
@@ -22,4 +22,4 @@ leaf fn 14 "vs.core/rt-scat"
 leaf fn 15 " cannot be cast to class java.lang.String"
 inline vs.core/prog--string?--1
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -1,6 +1,5 @@
 == fn
 vs-pos 1 relative
 327 2 1 50 1 58
-334 2 -3 11 -3 22 vs.core/prog-h-vector-of
-336 2 -5 11 -5 22
+334 2 1 30 1 59 vs.core/prog-h-vector-of
 554 0 0 0 0 0

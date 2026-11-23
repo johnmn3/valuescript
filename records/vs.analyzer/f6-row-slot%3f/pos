@@ -21,8 +21,7 @@ vs-pos 1 relative
 1545 2 6 28 6 48
 1558 2 6 9 6 55
 1644 2 6 5 12 13
-1646 2 -15 50 -15 70
-1946 2 7 11 7 33 vs.analyzer/f6-row-call?
+1646 2 7 11 7 33 vs.analyzer/f6-row-call?
 2148 2 7 7 11 15
 2150 2 8 32 8 46
 2185 2 8 13 8 70 vs.analyzer/f6-direct-is-sym?

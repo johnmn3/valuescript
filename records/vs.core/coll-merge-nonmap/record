@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/coll-merge-nonmap
 source src/vs/core.vs
 span sha256:1e7a180c7f36c1c3573e2ca8b3b7dcbaa4be14a40244c16edb4b589143447140 3265
-order 311
-module fn fn.wasm sha256:5d61edc4313eb7eaeac585035d356adb026839c17bac0c94484d7cff90011453 5184 kind=1
+order 152
+module fn fn.wasm sha256:30a0673808d3df25fb098fbcf0d929581f2dc48644733b770334929bcf71aaf2 6648 kind=1
 leaf fn 0 "alength"
 leaf fn 1 "values-equal"
 leaf fn 2 "aget"
@@ -39,4 +39,4 @@ leaf fn 31 "Don't know how to merge onto "
 inline vs.core/consish?
 inline vs.core/map-arg?
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-op-with-load
 source src/vs/analyzer.vs
 span sha256:a64881ec851b919f19e25265bc560a33e86f53cfc3cd92170154e05f5489d5fd 1790
-order 1173
+order 1177
 module fn fn.wasm sha256:29c1b443126092efa8fce4ac807f24d94f4503f5bbb02bd0e10ca86bbe8c178a 2646 kind=1
 leaf fn 0 "vs.analyzer/ns-op-form"
 leaf fn 1 "vs.analyzer-scope/sc-parent"
@@ -37,4 +37,4 @@ inline vs.analyzer/accumulator-3
 inline vs.analyzer/accumulator-4
 inline vs.analyzer/ns-libs-form
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

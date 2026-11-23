@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/set-disj-deep
 source src/vs/core.vs
 span sha256:7c4fc73c577a6ef89ec630fb6e14e72ded6d2c181e483771a6fa815617f54e09 130
-order 17
-module fn fn.wasm sha256:7e07d53f4b29fb5e3a2e5d3a642d75803d586fa09a632cace98b66583df88825 1477 kind=1
+order 6
+module fn fn.wasm sha256:cdf917bee53e1bd34f17010106ffe4507931c4a5758d6a33fb0abd1b50358e48 1843 kind=1
 leaf fn 0 "alength"
 leaf fn 1 "aget"
 leaf fn 2 "vs.core/__vs-setSeqArm"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.core/conj-slab-arm"
 leaf fn 8 "vs.core/set-disj-deep"
 inline vs.core/set-disj-deep-one
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

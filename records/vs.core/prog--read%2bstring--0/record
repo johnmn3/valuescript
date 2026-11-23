@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--read+string--0
 source src/vs/core.vs
 span sha256:c62af8b89aae49e466d2096180ee4ea49d02f22f61af46261fa8ab2f551eb21d 92
-order 1555
+order 784
 module fn fn.wasm sha256:e955bb2793853b94890e2ec69dec2176aa971443a06fd73a0008a7e2d0801614 554 kind=1
 leaf fn 0 "*in*"
 leaf fn 1 "vs.core/rt-stream-std"
@@ -14,4 +14,4 @@ leaf fn 6 "vs.core/prog-h-trim-ws"
 inline vs.core/prog-h-in
 inline vs.core/prog-h-read+string
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

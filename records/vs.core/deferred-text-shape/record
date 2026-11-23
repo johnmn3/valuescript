@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/deferred-text-shape
 source src/vs/core.vs
 span sha256:936cdc75f0c4f19843e5f8cb1973b0b7bfebf9b4835bd1f444c26d8a5cc64562 640
-order 2555
+order 1448
 module fn fn.wasm sha256:3dded1bc67500756a3f50dbc974fd007221f91ceb9ef219b667fb6f706913539 2712 kind=1
 module clo-1a5d0dd7e32281b0 clo-1a5d0dd7e32281b0.wasm sha256:3d053398bf3ec66ed2bcf3d801462862a35f9cd422ae008b6a2198e92f6f6806 378 kind=1 cid=clo-1a5d0dd7e32281b0 capc=1 argc=1
 leaf fn 0 " vs-deferred-text-shape"
@@ -48,4 +48,4 @@ inline vs.core/prog--keyword--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-shape-sig
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

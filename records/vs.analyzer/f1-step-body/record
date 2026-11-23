@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-step-body
 source src/vs/analyzer.vs
 span sha256:18f66290d6f24639a2e67786a9715cae75d8beb697744e567bb79456b070a1a9 1309
-order 297
+order 301
 module fn fn.wasm sha256:49d3e9b600a6dac2910a2c90e394b1d6288459eb06408884b7e6b6812091c071 5333 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "clojure.core"
@@ -30,4 +30,4 @@ leaf fn 22 "vs.analyzer/f1-defn-shape-ok?"
 inline vs.analyzer/f1-core-ns-name?
 inline vs.analyzer/f1-flags-has?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

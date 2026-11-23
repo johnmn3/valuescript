@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-declare-lang
 source src/vs/analyzer.vs
 span sha256:91a027d89e5cf3c5fbad360e817101d5a80c83171d5438ffb33cae0864cb5fa4 457
-order 87
+order 91
 module fn fn.wasm sha256:1de38b228008410cec1712ca5ca287ba0e0338a8054a2c9314d051fdb986bc36 1128 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.analyzer/__vs-internId"
 leaf fn 8 "vs.analyzer/reader-accum-new"
 leaf fn 9 "vs.analyzer/form-vec"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/check-reserved-name
 source src/vs/analyzer.vs
 span sha256:62ee0ed21dfd70c84dab40fe26c7dabbbe6a6efb881f91d24608fd025941ff8d 318
-order 954
+order 958
 module fn fn.wasm sha256:867988861d4b97ab91de68751a6b1f76cab05ed60cf6e558bbe76e37aa610915 2814 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs.analyzer/reserved-name-message"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.jit-wasm/w5-intrinsic-callee?"
 leaf fn 8 "vs.analyzer/host-throw-error"
 inline vs.analyzer/special-name-excluded?
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

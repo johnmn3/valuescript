@@ -1,0 +1,35 @@
+vs-record 1
+name vs.analyzer/tuple-num-head?
+source src/vs/analyzer.vs
+span sha256:06dccb2b8de0786d94abb81778286d88e9624d54c8cfec857583d4f7be7cd26a 512
+order 21
+module fn fn.wasm sha256:504abdd90e18b73a150603403dd1a4357b6b51f2880a88219f55f6648dfbdd22 3149 kind=1
+leaf fn 0 "+"
+leaf fn 1 "values-equal"
+leaf fn 2 "-"
+leaf fn 3 "*"
+leaf fn 4 "inc"
+leaf fn 5 "dec"
+leaf fn 6 "min"
+leaf fn 7 "max"
+leaf fn 8 "quot"
+leaf fn 9 "rem"
+leaf fn 10 "mod"
+leaf fn 11 "abs"
+leaf fn 12 "long"
+leaf fn 13 "int"
+leaf fn 14 "double"
+leaf fn 15 "count"
+leaf fn 16 "unchecked-add"
+leaf fn 17 "unchecked-subtract"
+leaf fn 18 "unchecked-multiply"
+leaf fn 19 "unchecked-inc"
+leaf fn 20 "unchecked-dec"
+leaf fn 21 "bit-and"
+leaf fn 22 "bit-or"
+leaf fn 23 "bit-xor"
+leaf fn 24 "bit-shift-left"
+leaf fn 25 "bit-shift-right"
+leaf fn 26 "unsigned-bit-shift-right"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-core-head?
 source src/vs/analyzer.vs
 span sha256:d2fd1200a83cc57fc8f5a8bdb2a03f13d19d387746c6a3f9ef55248790503c3c 265
-order 1020
+order 1024
 module fn fn.wasm sha256:53898a993d60a46e022bb01fb24651b9fb953556a0e03085282e6906b138f8a4 2668 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "cljs.core"
@@ -14,4 +14,4 @@ inline vs.analyzer/cljs-core-alias?
 inline vs.analyzer/lookup-macro
 inline vs.analyzer/special-form-name?
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

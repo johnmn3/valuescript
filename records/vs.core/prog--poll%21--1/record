@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--poll!--1
 source src/vs/core.vs
 span sha256:788116012448480eb49daa9eac9413a4ebf749d3db3a40e89ecdd0656e746bea 520
-order 2443
+order 1367
 module fn fn.wasm sha256:9a16461dd979d77e7ce33026cdba655d371a3d0dfe1e9b8db29f2251fb29dc2c 1404 kind=1
 module clo-7a632784362a17d9 clo-7a632784362a17d9.wasm sha256:98aa6d001ab08fe065c2aeb4cd05056d4173cd525b9d7565cc4ce7f98b3e426f 832 kind=1 cid=clo-7a632784362a17d9 capc=0 argc=1
 leaf fn 0 "vs.core/rt-map?"
@@ -45,4 +45,4 @@ inline vs.core/prog-h-stream-closed?
 inline vs.core/prog-h-stream-pop-putter
 inline vs.core/prog-h-stream-putters
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

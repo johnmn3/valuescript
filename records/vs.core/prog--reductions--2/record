@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--reductions--2
 source src/vs/core.vs
 span sha256:646e5575d99d6aa77224d61925cce3584be534173cc82e81413badae0f3eb360 247
-order 2062
+order 1149
 module fn fn.wasm sha256:2f3af89e0b9db75b173e954432ca0c609baa8419835106ef6bc0b2e0ae8e3d1d 415 kind=1
 module clo-7a72d4b7ababa700 clo-7a72d4b7ababa700.wasm sha256:91b497f5d974289f939404baa7826e161b5c0415109ed834f36ffdee331c6f7b 678 kind=1 cid=clo-7a72d4b7ababa700 capc=2 argc=0
 leaf fn 0 "clo-7a72d4b7ababa700"
@@ -18,4 +18,4 @@ leaf clo-7a72d4b7ababa700 7 "vs.core/prog--rest"
 leaf clo-7a72d4b7ababa700 8 "vs.core/prog-h-reductions"
 inline vs.core/prog--list--1
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

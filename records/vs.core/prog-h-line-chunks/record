@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-line-chunks
 source src/vs/core.vs
 span sha256:56e7a1f9d21c66b242ae17d31c5657fcdc5f40fc561c9a9ecc55353f0b16d4a0 361
-order 2529
+order 1428
 module fn fn.wasm sha256:ea50ac5a0c91ba8770d72e1b4f7b3eeb93d672f81ea2c06174765051606aaa10 2189 kind=1
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "vs.core/rt-vec0"
@@ -22,4 +22,4 @@ inline vs.core/line-range
 inline vs.core/prog--min--2
 inline vs.core/prog-h-line-skip
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

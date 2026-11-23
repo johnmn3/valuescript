@@ -1,11 +1,13 @@
 vs-record 1
 name vs.core/map-has
 source src/vs/core.vs
-span sha256:c3c4e9a69f21496ad30f791f68a48ccdbd7233f39365854b537b3201ade46236 138
-order 133
-module fn fn.wasm sha256:159fd452d08fa8e75f02161372104e9c5e8b28407cade05ddd3e6b36488c39e4 1140 kind=1
+span sha256:e0dbfdebeb1547adc6a4fbf3df5cf92fed5cbef3df938380a27e943931249b01 184
+order 57
+module fn fn.wasm sha256:cfe8974f3e068d3d7a3add6bea9bd5b83b02d4ed34753fbbb149ad8b12a111a2 1295 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/__vs-amContains"
-leaf fn 2 "vs.core/hash-map-has-arm"
+leaf fn 2 "vs.core/prog-h-tuple?"
+leaf fn 3 "vs.core/rt-coll-map-has?"
+leaf fn 4 "vs.core/hash-map-has-arm"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

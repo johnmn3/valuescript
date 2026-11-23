@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-fc-tpl-reduce
 source src/vs/analyzer.vs
 span sha256:f78c1c0f66b4a2fcf97922097d8aea9c282ad1df4c313d9f9fe897c75ffedeb4 397
-order 560
+order 564
 module fn fn.wasm sha256:35caa7ff69351514b264fe0fe5044cd79d2a44004a1e4e19ed68cf1089750d65 1138 kind=1
 leaf fn 0 "(let [f__fc F__fc init__fc INIT__fc c__fc M__fc] (if (vs.core/flat-map? c__fc) (let ["
 leaf fn 1 "vs.analyzer/rd-fc-rt"
@@ -20,4 +20,4 @@ leaf fn 12 " V__fc ROW__fc r__fc (f__fc acc__fc X__fc)] "
 leaf fn 13 "(if (reduced? r__fc) (deref r__fc) (recur (unchecked-inc j__fc) r__fc))) acc__fc))) (reduce f__fc init__fc COLL__fc)))"
 inline vs.analyzer/rd-fc-geo
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

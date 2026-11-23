@@ -1,0 +1,21 @@
+vs-record 1
+name clo-2038f3ac7f43acb6
+source src/vs/interop.vs
+order 99
+module clo-2038f3ac7f43acb6 clo-2038f3ac7f43acb6.wasm sha256:b106d31b84b7131ada07b33f426bfa89236ac33bf8e749cfc75dd3f365c04c17 1566 kind=1 cid=clo-2038f3ac7f43acb6 capc=0 argc=1
+leaf clo-2038f3ac7f43acb6 0 "vs.interop/class-name-of"
+leaf clo-2038f3ac7f43acb6 1 "clojure.lang.Seqable"
+leaf clo-2038f3ac7f43acb6 2 "values-equal"
+leaf clo-2038f3ac7f43acb6 3 "vs.interop/linearize"
+leaf clo-2038f3ac7f43acb6 4 "empty?"
+leaf clo-2038f3ac7f43acb6 5 "first"
+leaf clo-2038f3ac7f43acb6 6 "rest"
+leaf clo-2038f3ac7f43acb6 7 "seq"
+leaf clo-2038f3ac7f43acb6 8 "vs.interop/-own-method"
+leaf clo-2038f3ac7f43acb6 9 "identical?"
+leaf clo-2038f3ac7f43acb6 10 "next"
+leaf clo-2038f3ac7f43acb6 11 "conj"
+leaf clo-2038f3ac7f43acb6 12 "vs.core/rt-supersede"
+leaf clo-2038f3ac7f43acb6 13 "vec"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
