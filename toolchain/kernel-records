@@ -5,7 +5,8 @@
 # and one context record, `<ns>/module-form`, for the module items every defn's body is written against. In the record
 # format of toolchain/records.py: `vs-record 1` · name · source · span (the defn's bytes in the port, as wat-port.vs
 # `plan --defns` spans them: UTF-8 byte offsets; the context's text from `plan --context`) · `module kbody k1.body … mode=k1`
-# `link kernel` · `minter <sha16>` (the builder whose encode wrote the body); the context record carries its text as
+# `link kernel` · `minter <sha256>` (the builder whose encode wrote the body: its FULL sha256 — records.py check reads a
+# shorter minter as `kernel minter … is no builder sha256`, MEASURED 2026-11-23: 480 boot records stale from a sha16); the context record carries its text as
 # `context` (`module kcontext context …`, U4.4-S2), so the port module is assembled from records alone. A kernel record is
 # placed by the bake (toolchain/kernel-assemble builds the port module from them), never by the pair link:
 # records.py linkstream leaves records of those two link kinds out of the stream.
@@ -18,6 +19,8 @@ spec = importlib.util.spec_from_file_location('records', os.path.join(HERE, 'rec
 R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
 
 port, ns, plan, bodies, minter, root = sys.argv[1:7]
+if not re.fullmatch(r'[0-9a-f]{64}', minter):
+    sys.exit('kernel-records: <minter-sha> must be the builder\'s full sha256 (64 hex), not %r' % minter)
 src = open(port, 'rb').read()
 spans = [tuple(map(int, l.split())) for l in open(os.path.join(plan, 'defns'))]
 ctx = open(os.path.join(plan, 'context'), 'rb').read()
