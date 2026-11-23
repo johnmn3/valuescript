@@ -987,7 +987,8 @@ eve_stream_decide() {
 java_stream_decide() {
   local file="$1" l d libs=() rest=()
   [ "$(file_dialect "$file")" = clj ] || return 0
-  while IFS= read -r l; do [ -n "$l" ] && libs+=("$l"); done < <(VS_EVE_STREAM_USE="" java_libs "$file" 2>/dev/null)
+  # (java_libs' last line NS says the program has an ns form — compose_argv's, no source)
+  while IFS= read -r l; do [ -n "$l" ] && [ "$l" != NS ] && libs+=("$l"); done < <(VS_EVE_STREAM_USE="" java_libs "$file" 2>/dev/null)
   [ ${#libs[@]} -gt 0 ] || return 0
   for l in "${libs[@]}"; do
     case "$l" in "$VSROOT"/*) grep -qxF -- "${l#"$VSROOT"/}" "$EVE_STREAM_LIST" || return 0 ;; *) return 0 ;; esac
