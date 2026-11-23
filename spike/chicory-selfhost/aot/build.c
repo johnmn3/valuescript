@@ -10,6 +10,7 @@
  *   vs-interp        the interpreter tier (vs-interp.c + one adapter pair per signature of vs-interp.sigs, generated
  *                    by the module compiler: java spike.modc.Adapters emit)
  *   vs-embed-native  the dynamic-link ABI's dev protocol over native modules (vs-embed-native.c; JNI: a JDK's headers)
+ *   vs-boot          C2: a native session from a manifest of record modules (vs-boot.c, over vs-embed-native.c)
  *   test-run         the native tiers' conformance cases (test/run.c), against wasmtime
  *   embed-ab         the dev protocol's A/B, vs-embed-native against vs-embed (test/embed/ab.c)
  *   builder-ab       the builder's own session, both embedders, rows compared; --measure (test/embed/builder-ab.c)
@@ -218,6 +219,7 @@ int main(int argc, char **argv) {
     snprintf(vsendef, sizeof vsendef, "-DVSEN_AOT_DIR=\"%s\"", AOT);
     char *x[] = {"-rdynamic", "-Wno-unused-function", "-Wno-unused-variable", "-Wno-format-truncation", jinc, jinco, vsendef};
     cc("vs-embed-native", x, 7);
+    cc("vs-boot", x, 7);   /* C2: a native session from a manifest of record modules (it includes vs-embed-native.c) */
   }
 
   /* the tests' drivers: the tiers' conformance cases and the dev protocol's A/B against vs-embed (wasmtime) */
