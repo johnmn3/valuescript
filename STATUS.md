@@ -104,10 +104,35 @@ quota-truncated first checkout was restored with `git reset --hard`).
   that canonicalizes npm: specs as paths — 0.65.0 is now
   installed in ~/.local/bin. Full `bb lint` cold-cache run:
   see the log entry below.
-- [ ]7. RETRO.md; push branch; final report.
+- [x]7. RETRO.md; push branch; final report. RETRO.md written
+  (fleet proposals: prefer-method-values and
+  single-segment-namespace exceptions, the Splint 1.25
+  config-shape correction, the dprint ≥0.55 pin correction,
+  the kondo teaching cookbook; findings: the numbers.cases ↔
+  numbers.cljc content divergence, the two unbalanced bench
+  .vs files). Branch pushed at the tip recorded in the final
+  report to the coordinator.
 
 ## Log
 
+- 2026-11-23 ~03:00 ET — FULL GATE GREEN: `bb lint` cold-cache
+  exits 0 (all five legs). The first full run caught 3
+  shared-user-namespace duplicate-require warnings the
+  per-chunk recounts could not see (levenshtein.clj, replay.clj)
+  — fixed with the established reasoned ignores; the second
+  full run reached lint-docs and failed on this file's own
+  post-format-pass edit (STATUS.md itself), formatted; the
+  third run is the green one. Post-format VS subsets re-run:
+  reader files=4 walled=4, burndown files=5 walled=5 —
+  verdict-for-verdict identical to the step-3 baseline.
+  Coal-mine census amendments: Splint landed (20,461 warnings
+  - 2 errors over 100 of 102 files, CENSUS.md §3); the Carve
+    and cljfmt whole-corpus runs die on this box (carve aborts
+    with no report; cljfmt check killed, exit 143) and are
+    running per-file — CENSUS.md §§4–5 amended as they land.
+    Environment: dprint 0.65.0 installed in ~/.local/bin (the
+    box's 0.50.2 cannot resolve npm: plugin specifiers; kept at
+    vs-spike/dprint-0.50.2.bak).
 - 2026-11-22 ~19:40 ET — BOX INCIDENT (not a repo defect): writes
   to /home/hatch failed with EDQUOT for ~25 minutes (device showed
   27G free; /home/hatch is a btrfs subvolume — a subvolume qgroup

@@ -145,9 +145,16 @@ lint/catch-throwable 2, and 1 each: style/not-some-pred,
 style/minus-one, style/is-eq-order, style/first-first,
 style/eq-false, lint/redundant-str-call, lint/no-op-assignment,
 lint/let-when, lint/if-else-nil, lint/dorun-map.
-(Coal-mine Splint: still running at census commit — the corpus
-is excluded from the gate either way; the count is appended by
-amendment when the run lands.)
+(Coal-mine Splint, by amendment 2026-11-23: 20,461 warnings and
+2 errors over 100 of the corpus's 102 files — the 2 errors are
+Splint's own unknown-error on problem_61.cljc and problem_97.cljc
+(reader literals "1%2" and "1N" in generated data), and the 2
+unchecked files are those same files. By rule the mass is
+style/eq-zero 3,512, style/apply-str 1,531, lint/into-literal
+1,395, lint/if-else-nil 1,312, style/plus-one 1,246,
+style/minus-one 1,038, lint/fn-wrapper 1,002,
+style/prefer-clj-math 648, and a long tail. Census-only: the
+corpus is excluded from the gate either way, per §2.)
 
 ## 4. Carve census (non-coal-mine)
 
