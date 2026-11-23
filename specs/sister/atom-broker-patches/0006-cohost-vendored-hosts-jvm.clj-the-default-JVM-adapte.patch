@@ -1,0 +1,96 @@
+From 8dec2a769a410f7d0e69fd987b14766886c3195e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 23 Nov 2026 21:22:55 +0000
+Subject: [PATCH] cohost (vendored hosts/jvm.clj): the default JVM adapter no
+ longer retakes a seat adapter installed before it
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+cohost.shim requires cohost.hosts.auto, which on a :clj reader loads cohost.hosts.jvm, whose top-level install!
+reset the adapter: a seat running JVM Clojure under its own adapter (cohost.hosts.teavm in the TeaVM image, required
+by route2/body.clj and the mini's cohost arm before cohost.boot pulls the shim in) was silently retaken as :clj —
+route2/body.clj's own comment names the hazard. As :clj, boot! wants the Eve fill and requires cohost.memory-eve.
+
+MEASURED (stream 6, cohost mini = wip25 step 3, fork jars from this branch, 2026-11-23 ET):
+  V0  (0004 state)            ADAPTER= :clj    battery 221/221  COHOST-EVAL 4/4  (EveBackedVector LATE-REFUSE -> fill off)
+  V5  (+ LateCompiler 0005)   ADAPTER= :clj    battery 166/221  COHOST-EVAL 3/4  139 boot errors (EveBackedVector compiles -> fill on)
+  VP  (static Map.of only)    ADAPTER= :clj    battery 221/221  (image-perturbation hypothesis refuted)
+  VR  (Comparator.reversed reachable only)     battery 221/221
+  VF0 (0004 + this)           ADAPTER= :teavm  battery 221/221  COHOST-EVAL 4/4  0 boot errors
+  VF5 (0005 + this)           ADAPTER= :teavm  battery 221/221  COHOST-EVAL 4/4  0 boot errors
+The JVM cohost preflight runs the body's seat too, so it was retaken as well: with this fix it censuses the seat's own
+load, PREFLIGHT-PASS classes=1422 compiled=1422 refused=0 (battery 221/221); pin25's 1699 was the retaken seat's.
+Requiring cohost.memory-eve explicitly in the preflight keeps EveBackedVector censused: 1525/1525 refused 0 with 0005,
+1518/1525 refused 7 without it. The wip25 gate's 1699 literal is left as written: changing the gate is the operator's
+decision. Full wip25 on 0005 + this: MINI 168, EVEFILL 13/13, OPEN 40/40, EXC 28/28, FNSIZES x3, DIVCHECK x2,
+COHOST-PAST-NS-EVAL YES, COHOST-EVAL 4/4, BATTERY 221/221, PREFLIGHT-REPL 1372/1372; PREFLIGHT-COHOST FAIL on 1699.
+
+cljfmt fix (whitespace elsewhere in the file) and clj-kondo run; kondo's one warning (line 89, clojure.string) predates
+this change.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SZEb4DiNdm2yNQoZYGhMoR
+---
+ .../route2-teavm/vendor/cohost/hosts/jvm.clj  | 34 ++++++++++++-------
+ 1 file changed, 21 insertions(+), 13 deletions(-)
+
+diff --git a/multi-bodied/route2-teavm/vendor/cohost/hosts/jvm.clj b/multi-bodied/route2-teavm/vendor/cohost/hosts/jvm.clj
+index 8b916c8a7..b911592f2 100644
+--- a/multi-bodied/route2-teavm/vendor/cohost/hosts/jvm.clj
++++ b/multi-bodied/route2-teavm/vendor/cohost/hosts/jvm.clj
+@@ -106,22 +106,22 @@
+                (if-not (instance? Throwable e)
+                  []
+                  (let [ctor-frame? (fn [^StackTraceElement el]
+-                                   (let [c (.getClassName el)]
+-                                     (or (.startsWith c "cohost.shim$")
+-                                         (.startsWith c "cohost.adapter$")
+-                                         (.startsWith c "cohost.core$ex_info")
++                                     (let [c (.getClassName el)]
++                                       (or (.startsWith c "cohost.shim$")
++                                           (.startsWith c "cohost.adapter$")
++                                           (.startsWith c "cohost.core$ex_info")
+                                          ;; the apply machinery the construction
+                                          ;; was reached through (a directly
+                                          ;; constructed exception's trace starts
+                                          ;; at its caller instead)
+-                                         (= c "clojure.lang.AFn")
+-                                         (= c "clojure.lang.RestFn")
+-                                         (= c "clojure.lang.Var")
+-                                         (.startsWith c "clojure.core$apply"))))]
+-                 (mapv (fn [^StackTraceElement el]
+-                         [(symbol (.getClassName el)) (symbol (.getMethodName el))
+-                          (.getFileName el) (.getLineNumber el)])
+-                       (drop-while ctor-frame? (.getStackTrace ^Throwable e))))))
++                                           (= c "clojure.lang.AFn")
++                                           (= c "clojure.lang.RestFn")
++                                           (= c "clojure.lang.Var")
++                                           (.startsWith c "clojure.core$apply"))))]
++                   (mapv (fn [^StackTraceElement el]
++                           [(symbol (.getClassName el)) (symbol (.getMethodName el))
++                            (.getFileName el) (.getLineNumber el)])
++                         (drop-while ctor-frame? (.getStackTrace ^Throwable e))))))
+    ;; the thread leaves under cohost.thread (Eve's thread layer): a real
+    ;; java.lang.Thread runs the thunk; workers are daemons so a process
+    ;; whose work is done can exit (stock Clojure holds the process open
+@@ -238,7 +238,15 @@
+                               method? (clojure.lang.Reflector/invokeNoArgInstanceMember x nm false)
+                               :else absent))))})
+ 
+-(adapter/install! (merge java/capabilities adapter))
++;; The default seat's adapter yields to a seat adapter installed before it. cohost.shim requires
++;; cohost.hosts.auto, which on a :clj reader loads this namespace — so a seat running JVM Clojure under
++;; its own adapter (cohost.hosts.teavm in the TeaVM image), whose boot loads the shim AFTER that adapter,
++;; was retaken by this one: install! resets (route2/body.clj's warning). MEASURED (the TeaVM cohost mini,
++;; 2026-11-23): ADAPTER= :clj where hosts/teavm.clj had installed :teavm, so boot! wanted the Eve fill,
++;; required cohost.memory-eve in-image and, once it compiled there, booted core over Eve collections
++;; (battery 166/221). A seat that wants the JVM adapter installs it before anything else, as before.
++(when-not (adapter/installed?)
++  (adapter/install! (merge java/capabilities adapter)))
+ 
+ ;; NOTE (Lane R, family 2): the io layer's record classes stand for the
+ ;; java.io classes on this seat too, but a record class does not EXTEND
+-- 
+2.43.0
+
