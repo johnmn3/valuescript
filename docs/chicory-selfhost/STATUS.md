@@ -11,7 +11,7 @@ Last updated 2026-11-23, 5:14 PM ET (the section below); before it, 4:21 PM ET. 
 21 WASI imports) emits to C with no refusal — 8.7 s, 184 MB of C in 16 parts + header + main — once the emitter
 learned `memory.atomic.wait32/64`/`notify` (its last two unsupported opcodes) and exporting its re-exported imports.
 Built and run by the native loader, its verbs are byte-identical to wasmtime 45.0.1 (this box, 2026-11-23,
-4:50–5:05 PM ET):
+~4:50–5:06 PM ET — reconstructed from the build timeline, not logged):
 
 | builder verb, p.vs | native | wasmtime 45.0.1 (its module cache warm) | output |
 |---|---|---|---|
@@ -24,7 +24,18 @@ rest is the guest's own work. The first build's stack slots were `volatile` in e
 written between setjmp and longjmp (C 7.13.2.1) and one above it is dead — and dropping that is the 1.6× in the
 table.
 
-**The build's cost is two functions.** At -O2 the 16 parts take 40–64 s each except two: `invoke/d1` (the 1-argument
+**The builder's cached native build: 204 s wall** (`aot/vs-engine build`, 5:36–5:39:27 PM ET logged, box load
+2.8 with two agents running; split 16, 4 cc jobs, key `e7f1252f…`): emit 6.2 s (20 files, 185 MB of C), the main
+file 18 s, the 16 parts 34–47 s each, the two giant functions 32 s and 44 s, a 33,904,536 B shared object. Through
+the engine seam (`vs-engine run …`, the bash front included) the builder's `count` on p.vs ran 264–384 ms against
+wasmtime's 539–617 ms, alternating, output identical (5:40 PM ET, load 3.4).
+
+**A small module's price** (`args-exit.wasm`, 324 B, `aot/vs-engine`, scratch cache, 5:0x PM ET): miss → wasmtime
+1,898 ms (the first call also builds the emitter and the loader); `VS_ENGINE_BUILD=1` emit + cc + run **351 ms**;
+a cached hit 29–30 ms, of which vs-load's own run is 4–6 ms and the rest the bash front.
+
+**The build's cost was two functions** (fixed in `d453ee8268`: each giant gets its own file and its own level —
+`invoke/d1` 205 s → 27 s, `pl:init` 552 s → 36 s at -O1 without dominator opts and points-to, measured alone). At -O2 the 16 parts take 40–64 s each except two: `invoke/d1` (the 1-argument
 dynamic dispatcher, 134,780 lines of C) 205 s, and `pl:init` (the image's one-time init, 89,916 lines: ~27k
 constants, ~9k calls, ~9k `memory.init`s) **552 s** — the build's whole wall. `pl:init`'s part at -O0: 32 s (6.9 s of
 it parsing). CORRECTION, banked: an "-O1: 241 s, 235 s in the parser" figure taken at 5:05 PM ET was a compile of
