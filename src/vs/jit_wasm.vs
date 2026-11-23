@@ -10683,8 +10683,10 @@
         (= tn 0x4e524543) (w5-any-n? (fn [i] (w5-recur-arg node i)) w5-ci? (recur-argc node))
         :else true))))
 ;; a numeric consumer: its operands are read into a number and let go — + - * (two or more operands: a lone operand of + or
-;; * is answered as it is), the comparisons, the bit ops, inc, dec, / (jit_wasm.vs w5-ah-numeric-callee?, whose callees
-;; hold no argument either)
+;; * is answered as it is), the NUMERIC comparisons < > <= >= (w5-compare?), the bit ops, inc, dec, / (jit_wasm.vs
+;; w5-ah-numeric-callee?, whose callees hold no argument either). None dispatches to user code: = not= compare and
+;; identical? are not in the set (= on a deftype or record can run a user equiv / compareTo that does an aset — a release
+;; inside the window), so an aget they read marks its scope
 (defn w5-num-consumer? [node]
   (let [nm (call-core-name node)]
     (and (w5-ah-numeric-callee? node)
