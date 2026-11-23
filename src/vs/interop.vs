@@ -263,6 +263,9 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     "[Ljava.lang.Object;"  ; an eventually-linear array (L09 C11): an atom of kind "array" (core.vs prog-h-ea?; spelled over rows every builder has) -- first: the arms below read an atom's value
     (vs.core/rt-var? x) "clojure.lang.Var"  ; a var, a namespace (UP1 A5 values; UP1 D1)
     (vs.core/rt-ns? x) "clojure.lang.Namespace"
+    ;; a tuple (core.vs prog-h-tuple-lit<n>: a small vector as one struct block) is a vector — asked before the struct
+    ;; arm below, whose deftype readers recursed for it (MEASURED CP17, 2026-11-23: (type t) "call stack exhausted")
+    (vs.core/rt-tuple? x) "clojure.lang.PersistentVector"
     (vs.core/prog-h-reduced? x) "clojure.lang.Reduced"  ; the RDCD one-slot frame (U2.1 K3c, reduced-census interop.vs:256): one typekey load; no :vs-type map stand-in any more; class-info's Reduced row gives it IDeref for instance? / supers
     ;; :vs-type read raw (-c2-get3's map arms): `get` of a deftype implementing ILookup asks its valAt through a hook
     ;; that asks this fn — the re-entrancy of 2026-11-18 by another door
@@ -728,23 +731,30 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 ;; the kernel's = / not= (num-equals/2), hash and fn call of a deftype instance (program-runtime $jdt_p decides who asks),
 ;; as Clojure's Util.equiv / Util.hasheq / IFn read one — MEASURED before (2026-11-18, the landed pair 80bd638cb, a map
 ;; deftype H over {:a 1 :b 2}): (= h m) false, (hash h) another number than (hash m), (h :b) nil
+;; A TUPLE (program-runtime tupp: a small vector as one struct block, core.vs prog-h-tuple-lit<n>) is a vector, never a
+;; deftype instance: each hook below answers nil for it (an invoke, its nth), so the kernel takes its vector paths.
+;; MEASURED before (CP17, 2026-11-23, specs/fold-fix/probes/c11): (= t [-3 7 9 1]) and (t 2) of a uniform tuple —
+;; "call stack exhausted" (class-name-of a tuple is clojure.lang.PersistentVector, whose registered equiv / invoke
+;; re-entered = and the call)
 (defn -jequals [x o]
   (let [cn (class-name-of x)
         e  (or (-iface-method x "clojure.lang.IPersistentCollection" "equiv") (-own-method cn "equals"))]
     (if (nil? e) nil (boolean (e x o)))))
 (vs.core/rt-var-set! " vs-jequiv"
-  (fn [a b] (let [r (-jequals a b)] (if (nil? r) (-jequals b a) r))))
+  (fn [a b] (if (or (vs.core/rt-tuple? a) (vs.core/rt-tuple? b))
+              nil
+              (let [r (-jequals a b)] (if (nil? r) (-jequals b a) r)))))
 (vs.core/rt-var-set! " vs-jhash"
-  (fn [x] (let [cn (class-name-of x)
+  (fn [x] (if (vs.core/rt-tuple? x) nil (let [cn (class-name-of x)
                 f  (or (-iface-method x "clojure.lang.IHashEq" "hasheq") (-own-method cn "hashCode"))]
-            (if (nil? f) nil (f x)))))
+            (if (nil? f) nil (f x))))))
 (defn -jinvoke [f args]
   (let [m (-iface-method f "clojure.lang.IFn" "invoke")]
     (if (nil? m)
       (throw! "java.lang.ClassCastException" (str "class " (class-name-of f) " cannot be cast to class clojure.lang.IFn"))
       (apply m f args))))
-(vs.core/rt-var-set! " vs-jinvoke1" (fn [f a] (-jinvoke f [a])))
-(vs.core/rt-var-set! " vs-jinvoke2" (fn [f a b] (-jinvoke f [a b])))
+(vs.core/rt-var-set! " vs-jinvoke1" (fn [f a] (if (vs.core/rt-tuple? f) (nth f a) (-jinvoke f [a]))))
+(vs.core/rt-var-set! " vs-jinvoke2" (fn [f a b] (if (vs.core/rt-tuple? f) (nth f a b) (-jinvoke f [a b]))))
 ;; core.vs's collection predicates of a deftype instance: does its class implement iface (coll? IPersistentCollection,
 ;; associative? Associative, counted? Counted, seqable? Seqable, ifn? IFn, sequential? Sequential, map? IPersistentMap)
 (vs.core/rt-var-set! " vs-implements?" (fn [x iface] (subclass? iface (class-name-of x))))

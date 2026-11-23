@@ -255,7 +255,7 @@
 (declare prog-h-rgx-text prog-h-sioobe prog-h-sq prog-h-sr-args prog-h-sr-nokv prog-h-state-aset-body)
 (declare prog-h-state-bsnap prog-h-state-cas-once prog-h-state-meta prog-h-state-notify-a prog-h-state-reset-vals-once prog-h-state-swapn)
 (declare prog-h-str-object prog-h-str1 prog-h-struct-call prog-h-struct? prog-h-takedrop prog-h-takedrop-finite)
-(declare prog-h-tuple? prog-h-tuple-pr prog-h-tuple-shape prog-h-tuple-build prog-h-force-tuple)
+(declare prog-h-tuple? prog-h-tuple-pr prog-h-tuple-shape prog-h-tuple-build prog-h-force-tuple prog-h-tup-class prog-h-tup-join prog-h-tup-key prog-h-tup-new prog-h-tuple-lit1 prog-h-tuple-lit2 prog-h-tuple-lit3 prog-h-tuple-lit4 prog-h-tuple-lit5 prog-h-tuple-lit6)
 (declare prog-h-throwable prog-h-throwable? prog-h-tr-check prog-h-trampoline prog-h-txn-deref prog-h-type-kind)
 (declare prog-h-typed-cname prog-h-unbound? prog-h-uncell prog-h-uuid? prog-h-var-add-watch prog-h-var-local? prog-h-var-ns prog-h-var-sym)
 (declare prog-h-var-field-miss! prog-h-var-remove-watch prog-h-var-root! prog-h-var-set-check prog-h-var-set-validator prog-h-var-state prog-h-var-validate)
@@ -565,9 +565,11 @@
   ;; map-key / set-membership (incl. the content-equal deep scan) /
   ;; vec-index arms; every other rep → `coll-contains-rest`.
   (let [tb (type-byte coll)]
-    (if (= tb 237) (hash-map-has-arm coll k)
+    ;; a TUPLE key (prog-h-tuple-lit<n>, C11) reads through the kernel's own key mint ($k7tokey keys it by its fields): the
+    ;; emitter's inline arms classify no struct block (MEASURED CP17, 2026-11-23: (get {[1 2] :g} t) trapped `unreachable`)
+    (if (= tb 237) (if (prog-h-tuple? k) (rt-coll-map-has? coll k) (hash-map-has-arm coll k))
       (if (= tb 22) (__vs-amContains coll k)   ;; 0x16 T_ARRAYMAP
-        (if (= tb 238) (set-has-arm coll k)
+        (if (= tb 238) (if (prog-h-tuple? k) (rt-coll-map-has? coll k) (set-has-arm coll k))
           (if (= tb 18) (vector-has-index-arm coll k)
             (coll-contains-rest coll k)))))))
 
@@ -934,7 +936,7 @@
   ;; `hash-map-get-arm` (nil not-found; k is present so unused).
   (if (= (type-byte m) 22)
     (__vs-amGetArm m k)
-    (hash-map-get-arm m k nil)))
+    (if (prog-h-tuple? k) (rt-hm-get3 m k nil) (hash-map-get-arm m k nil))))   ;; a tuple key: vs-contains?'s note
 
 (defn merge-with-into [f acc m]
   ;; Merge every entry of map `m` into HAMT accumulator `acc`. The
@@ -2392,13 +2394,13 @@
   (loop [i 1
          acc (let [k (aget ks 0)]
                (__vs-strConcat (__vs-strConcat (vs-pr-str k) " ")
-                               (vs-pr-str (hash-map-get-arm x k nil))))]
+                               (vs-pr-str (if (prog-h-tuple? k) (rt-hm-get3 x k nil) (hash-map-get-arm x k nil)))))]
     (if (>= i (alength ks))
       (__vs-strConcat "{" (__vs-strConcat acc "}"))
       (recur (+ i 1)
              (let [k (aget ks i)
                    pair (__vs-strConcat (__vs-strConcat (vs-pr-str k) " ")
-                                        (vs-pr-str (hash-map-get-arm x k nil)))]
+                                        (vs-pr-str (if (prog-h-tuple? k) (rt-hm-get3 x k nil) (hash-map-get-arm x k nil))))]
                (__vs-strConcat (__vs-strConcat acc ", ") pair))))))
 
 (defn print-array-map
@@ -2578,7 +2580,7 @@
                              (__vs-strConcat (__vs-strConcat acc (if (= i 0) sep " "))
                                              (__vs-strConcat
                                               (__vs-strConcat (__vs-strConcat "[" (vs-pr-str k)) " ")
-                                              (__vs-strConcat (vs-pr-str (hash-map-get-arm t k nil)) "]")))))))))
+                                              (__vs-strConcat (vs-pr-str (if (prog-h-tuple? k) (rt-hm-get3 t k nil) (hash-map-get-arm t k nil))) "]")))))))))
             (if (line-view? t)
               (line-view-print-items t sep)
               (if (js-array? t)
@@ -2727,9 +2729,9 @@
 (defn map-keys "Wrapped key array for AM (0x16) or HAMT (0xED)." [x tb]
   (if (= tb 22) (__vs-amKeysArm x) (__vs-hmKeysArm x)))
 (defn map-get "Value for key `k` in AM (0x16) or HAMT (0xED)." [x tb k]
-  (if (= tb 22) (__vs-amGetArm x k) (hash-map-get-arm x k nil)))
+  (if (= tb 22) (__vs-amGetArm x k) (if (prog-h-tuple? k) (rt-hm-get3 x k nil) (hash-map-get-arm x k nil))))
 (defn map-has "Membership of key `k` in AM (0x16) or HAMT (0xED)." [x tb k]
-  (if (= tb 22) (__vs-amContains x k) (hash-map-has-arm x k)))
+  (if (= tb 22) (__vs-amContains x k) (if (prog-h-tuple? k) (rt-coll-map-has? x k) (hash-map-has-arm x k))))
 
 (defn equal-maps
   "Order-independent map equality (any AM/HAMT mix). Equal counts, then
@@ -3329,7 +3331,8 @@
     (let [tb (type-byte coll)]
      ;; a text key over a kernel hash map: one probe, its mint freed (program-runtime rt-hm-get3); MEASURED before (the
      ;; vanilla 1BRC fold): the inline arm's contains? + get, two probes and two key mints a `get`, 17 % of the process
-     (if (= tb 237) (if (rt-text? k) (rt-hm-get3 coll k not-found) (if (prog-h-ident-key? k)
+     ;; a TUPLE key too (C11): the kernel's mint keys it by its fields, where the inline arm below classifies no struct
+     (if (= tb 237) (if (if (rt-text? k) true (prog-h-tuple? k)) (rt-hm-get3 coll k not-found) (if (prog-h-ident-key? k)
                       ;; a key by identity (a fn, an atom, a Java array; UP1 finish unit 9) is read through the map's own
                       ;; lookup: the emitter's inline arm classifies no such key (MEASURED on bake 6: (get {f 1} f) trapped)
                       (if (__vs-amContains coll k) (__vs-amGetArm coll k) not-found)
@@ -7431,9 +7434,12 @@
      (do
   (if (line-view? c)
     (prog--rseq--1 (line-view-vec c))
-    (if (if (or (rt-vec? c) (prog-h-tuple? c)) true (rt-sorted? c))
+    ;; a tuple as the vector of its fields (C11; MEASURED CP17 2026-11-23: (rseq t) of a uniform tuple answered nil)
+    (if (prog-h-tuple? c)
+    (prog--rseq--1 (prog--vec--1 c))
+    (if (if (rt-vec? c) true (rt-sorted? c))
     (if (= (rt-count c) 0) (rt-nil) (lazy-seq-named (fn [] (prog-h-reversed c)) "clojure.lang.APersistentVector$RSeq"))
-    (throw (prog-h-throwable "java.lang.ClassCastException" "rseq: not a vector or a sorted collection")))))
+    (throw (prog-h-throwable "java.lang.ClassCastException" "rseq: not a vector or a sorted collection"))))))
      (rt-call1 jm-- c))))
 
 ;; THE TRANSDUCERS — map/1 filter/1 remove/1 take/1 drop/1 keep/1 mapcat/1 take-while/1 drop-while/1
@@ -17392,6 +17398,68 @@
         (if (= c 0)
           v
           (prog-h-tuple-build (prog-h-tuple-shape n c) (+ 128 n) v))))))
+;; THE SMALL VECTOR (C11, wave 3 lane A, 2026-11-23): a vector literal of 1 to 6 numeric elements in a user namespace
+;; (analyzer.vs tuple-lit?) is built here, ONE block, never a vector first: a uniform tuple of int32 fields when every
+;; element is a Long in the int range (6 fields fit the 288-B class), of long fields (code 5) when every element is a
+;; Long and one is past it; any other element — a Double, a ratio, a BigInt, nil, a string — and the elements are
+;; `vector`'s, unchanged. Doubles stay vectors: a code-2 field reads back through mk_dbl, and an integral one came back a
+;; Long (MEASURED CP17 2026-11-23: (nth t 1) of a double tuple over [1.5 2.0] printed 2, and (= t [1.5 2]) true). A tuple IS a vector (vector?,
+;; =, hash, nth, print, compare: the TUPc arms and program-runtime's kind 4), its fields read back as the numbers stored.
+;; MEASURED before (CP17, specs/fold-fix/probes/c11, 2026-11-23): `[a b c d]` of Longs is a kernel VEC root (576 B) and
+;; a leaf (576 B) — 1,181 B, 88 % of the vanilla 1BRC row's allocation (its stats vector) and ~2.6 µs a build.
+;; prog-h-tup-class: an element's field class (1 int32-range Long · 5 Long · 0 anything else); -join the narrowest
+;; class holding both (1 and 5 join to 5; any 0 is 0)
+(defn prog-h-tup-class [e]
+  (if (= (rt-nkind e) 0)
+    (if (< e -2147483648) 5 (if (< 2147483647 e) 5 1))
+    0))
+(defn prog-h-tup-join [a b]
+  (if (= a b) a (if (= a 0) 0 (if (= b 0) 0 5))))
+;; the uniform shape of arity n, class c, through prog-h-tuple-shape's own cell — the key a constant (no key string is
+;; built per construction); a fresh tuple block of it, flags 0x80|n (program-runtime tupp: a uniform tuple)
+(defn prog-h-tup-key [n c]
+  (if (= c 1)
+    (if (= n 1) " vs-tuple-shape-1/1" (if (= n 2) " vs-tuple-shape-2/1" (if (= n 3) " vs-tuple-shape-3/1"
+      (if (= n 4) " vs-tuple-shape-4/1" (if (= n 5) " vs-tuple-shape-5/1" " vs-tuple-shape-6/1")))))
+    (if (= n 1) " vs-tuple-shape-1/5" (if (= n 2) " vs-tuple-shape-2/5" (if (= n 3) " vs-tuple-shape-3/5"
+      (if (= n 4) " vs-tuple-shape-4/5" (if (= n 5) " vs-tuple-shape-5/5" " vs-tuple-shape-6/5")))))))
+(defn prog-h-tup-new [n c]
+  (let [id (rt-var-find (prog-h-tup-key n c))]
+    (rt-struct-alloc-t (if (rt-nil? id) (prog-h-tuple-shape n c) id) 0 0 (+ 128 n))))
+(defn prog-h-tuple-lit1 [a]
+  (let [k (prog-h-tup-class a)]
+    (if (= k 0) (prog--vector--1 a)
+      (let [t (prog-h-tup-new 1 k)] (rt-struct-set-mut t 0 a) t))))
+(defn prog-h-tuple-lit2 [a b]
+  (let [k (prog-h-tup-join (prog-h-tup-class a) (prog-h-tup-class b))]
+    (if (= k 0) (prog--vector--2 a b)
+      (let [t (prog-h-tup-new 2 k)] (rt-struct-set-mut t 0 a) (rt-struct-set-mut t 1 b) t))))
+(defn prog-h-tuple-lit3 [a b c]
+  (let [k (prog-h-tup-join (prog-h-tup-join (prog-h-tup-class a) (prog-h-tup-class b)) (prog-h-tup-class c))]
+    (if (= k 0) (prog--vector--3 a b c)
+      (let [t (prog-h-tup-new 3 k)] (rt-struct-set-mut t 0 a) (rt-struct-set-mut t 1 b) (rt-struct-set-mut t 2 c) t))))
+(defn prog-h-tuple-lit4 [a b c d]
+  (let [k (prog-h-tup-join (prog-h-tup-join (prog-h-tup-class a) (prog-h-tup-class b))
+                           (prog-h-tup-join (prog-h-tup-class c) (prog-h-tup-class d)))]
+    (if (= k 0) (prog--vector--4 a b c d)
+      (let [t (prog-h-tup-new 4 k)]
+        (rt-struct-set-mut t 0 a) (rt-struct-set-mut t 1 b) (rt-struct-set-mut t 2 c) (rt-struct-set-mut t 3 d) t))))
+(defn prog-h-tuple-lit5 [a b c d e]
+  (let [k (prog-h-tup-join (prog-h-tup-join (prog-h-tup-join (prog-h-tup-class a) (prog-h-tup-class b))
+                                            (prog-h-tup-join (prog-h-tup-class c) (prog-h-tup-class d)))
+                           (prog-h-tup-class e))]
+    (if (= k 0) (prog--vector--5 a b c d e)
+      (let [t (prog-h-tup-new 5 k)]
+        (rt-struct-set-mut t 0 a) (rt-struct-set-mut t 1 b) (rt-struct-set-mut t 2 c) (rt-struct-set-mut t 3 d)
+        (rt-struct-set-mut t 4 e) t))))
+(defn prog-h-tuple-lit6 [a b c d e f]
+  (let [k (prog-h-tup-join (prog-h-tup-join (prog-h-tup-join (prog-h-tup-class a) (prog-h-tup-class b))
+                                            (prog-h-tup-join (prog-h-tup-class c) (prog-h-tup-class d)))
+                           (prog-h-tup-join (prog-h-tup-class e) (prog-h-tup-class f)))]
+    (if (= k 0) (prog--vector--6 a b c d e f)
+      (let [t (prog-h-tup-new 6 k)]
+        (rt-struct-set-mut t 0 a) (rt-struct-set-mut t 1 b) (rt-struct-set-mut t 2 c) (rt-struct-set-mut t 3 d)
+        (rt-struct-set-mut t 4 e) (rt-struct-set-mut t 5 f) t))))
 ;; a value `(.-f x)` / `(set! (.-f x) v)` reads as an instance of a deftype: a map instance or a struct block (analyzer.vs)
 (defn prog-h-fieldable? [x] (if (rt-map? x) true (prog-h-struct? x)))
 ;; the hook var nm applied to x: nil when no fixed-layout type was ever defined (the var is unset)

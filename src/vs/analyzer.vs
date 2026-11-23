@@ -470,7 +470,62 @@
        (< 0 (form-count form))
        (<= (form-count form) 127)))
 
+;; ── THE SMALL VECTOR (C11, wave 3 lane A, 2026-11-23): a vector literal of 1 to 6 elements in a user namespace whose
+;; elements read as numbers — each a number literal, a call of a numeric clojure.core fn (tuple-num-head?) or a bare
+;; symbol, and at least one of the first two — is built by vs.core/prog-h-tuple-lit<n> over its elements: ONE block (a
+;; uniform tuple, a vector to every reader) when every element is a number of one class at run time, else `vector`'s.
+;; The door decides at run time; this test only picks the literals worth the call, and leaves the rest — [name t], a
+;; pair of bare locals the scalar replacement (program-runtime sr_root) takes apart — as IRVector. OPT-IN, VS_TUPLE=lit:
+;; MEASURED 2026-11-23 on CP17 (user-level copies, specs/fold-fix/probes/c11/door*.vs, 20,000 rows) the door saves the
+;; 1,152-B VEC but costs more than it saves — the stats tuple in the fold 3,138 B a row against 1,343 B today: a call in
+;; the literal's place takes the fold out of the fused walk's 1BRC shape ([name t] built again, +1,152 B; the same with
+;; `vector`: 3,396 B), and the tuple's field reads box (~19 more 32-B boxes a row). The default waits on the emitter
+;; building the tuple in place of IRVector after that recognition, and on unboxed tuple reads.
+;; MEASURED before (CP17, specs/fold-fix/probes/c11): the vanilla 1BRC row's [min sum max count] is a VEC root and leaf,
+;; 1,181 B of the row's 1,348 B.
+(defn tuple-num-head? [nm]
+  (or (= nm "+") (= nm "-") (= nm "*") (= nm "inc") (= nm "dec") (= nm "min") (= nm "max") (= nm "quot")
+      (= nm "rem") (= nm "mod") (= nm "abs") (= nm "long") (= nm "int") (= nm "double") (= nm "count")
+      (= nm "unchecked-add") (= nm "unchecked-subtract") (= nm "unchecked-multiply") (= nm "unchecked-inc")
+      (= nm "unchecked-dec") (= nm "bit-and") (= nm "bit-or") (= nm "bit-xor") (= nm "bit-shift-left")
+      (= nm "bit-shift-right") (= nm "unsigned-bit-shift-right")))
+;; an element's reading: 2 a number (a literal, a numeric call), 1 a bare symbol, 0 anything else
+(defn tuple-elt-kind [f]
+  (cond
+    (__vs-isNumberForm f) 2
+    (symbol-form? f) (if (nil? (reader-symbol-ns f)) 1 0)
+    (form-list? f) (if (< 0 (form-count f))
+                     (let [h (form-nth f 0)]
+                       (if (symbol-form? h)
+                         (let [hn (reader-symbol-ns h)]
+                           (if (if (nil? hn) true (= hn "clojure.core")) (if (tuple-num-head? (reader-symbol-name h)) 2 0) 0))
+                         0))
+                     0)
+    :else 0))
+(defn tuple-lit? [form ns]
+  (and (= (System/getenv "VS_TUPLE") "lit")
+       (not @tuple-force-skip)
+       (user-def-meta? ns)
+       (nil? (reader-form-meta-form form))
+       (< 0 (form-count form))
+       (<= (form-count form) 6)
+       (let [n (form-count form)]
+         (loop [i 0 num false]
+           (if (< i n)
+             (let [k (tuple-elt-kind (form-nth form i))]
+               (if (= k 0) false (recur (+ i 1) (if num true (= k 2)))))
+             num)))))
+(defn tuple-lit-form [form]
+  (let [n (form-count form)
+        acc (accumulator-1 (vs.reader-host/sym (str "prog-h-tuple-lit" n) "vs.core"))]
+    (loop [i 0]
+      (if (< i n)
+        (do (reader-accum-push acc (form-nth form i)) (recur (+ i 1)))
+        (make-list acc)))))
+
 (defn vs-analyze-vector [form scope ns opts]
+  (if (if (tuple-force? form ns) false (tuple-lit? form ns))
+    (vs-analyze (tuple-lit-form form) scope ns opts)
   (if (tuple-force? form ns)
     (do (reset! tuple-force-skip true)
         (let [node (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "prog-h-force-tuple" "vs.core") form)) scope ns opts)]
@@ -490,7 +545,7 @@
         ;; vs-analyze-children does) so the `items` operand reaches
         ;; make-vector-node as a slab FORM_VEC offset (not a handle) — the
         ;; native ANODE_VECTOR ctor arm.
-        (make-vector-node (form-vec items))))))))
+        (make-vector-node (form-vec items)))))))))
 
 ;; a map or set literal holding two equal keys is refused, as Clojure's reader refuses it (PersistentHashMap /
 ;; PersistentHashSet createWithCheck: "Duplicate key: <k>") — keys equal as forms (mx=), as the reader's read objects are
