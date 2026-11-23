@@ -373,33 +373,26 @@ public class TObject {
 
     private native TObject cloneObject();
 
-    // spike patch (docs/chicory-selfhost/STATUS.md, native runner): the clone's source, a GC root across the
-    // allocation of the copy. cloneLowLevel holds `self` as an unmanaged pointer (NativePointerFinder: no shadow-stack
-    // root), and the copy's allocation can collect: the defragmenting collector moves or frees an object no root
-    // names, and the copy then read freed memory (native p.wasm, rc 139: memmove from past the heap's end in
-    // DataSegment.<init>'s data.clone()). A static reference field is a root the collector updates when it moves
-    // the object (GC.updatePointersFromStaticRoots), so the source is re-read from it after the allocation.
-    private static Object cloneSource;
-
     @SuppressWarnings("unused")
     private static RuntimeObject cloneLowLevel(RuntimeObject self) {
         RuntimeClass cls = RuntimeClass.getClass(self);
         int skip = Structure.sizeOf(RuntimeObject.class);
         int size;
         RuntimeObject copy;
-        cloneSource = self;
         if (cls.itemType == null) {
             copy = Allocator.allocate(cls).toStructure();
             size = cls.size;
         } else {
-            int length = ((RuntimeArray) self).size;
-            copy = Allocator.allocateArray(cls, length).toStructure();
-            int itemSize = RuntimeClass.isPrimitive(cls) ? cls.itemType.size : Address.sizeOf();
+            RuntimeArray array = (RuntimeArray) self;
+            copy = Allocator.allocateArray(cls, array.size).toStructure();
+            // spike patch (docs/chicory-selfhost/STATUS.md, native runner): the item type decides the element size,
+            // as in Allocator.allocateArray and the GC (isPrimitive(cls.itemType)). isPrimitive(cls) asked the array
+            // class, never primitive, so every primitive-array clone on C copied 8 bytes per element: a heap overrun
+            // past source and copy (native p.wasm rc 139 in DataSegment.<init>'s data.clone(); mini/clonegc).
+            int itemSize = RuntimeClass.isPrimitive(cls.itemType) ? cls.itemType.size : Address.sizeOf();
             Address headerSize = Address.align(Address.fromInt(Structure.sizeOf(RuntimeArray.class)), itemSize);
-            size = itemSize * length + headerSize.toInt();
+            size = itemSize * array.size + headerSize.toInt();
         }
-        self = Address.ofObject(cloneSource).toStructure();
-        cloneSource = null;
         if (size > skip) {
             Address.moveMemoryBlock(self.toAddress().add(skip), copy.toAddress().add(skip), size - skip);
         }
