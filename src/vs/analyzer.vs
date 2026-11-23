@@ -4216,6 +4216,21 @@
                                   (ls-source (form-nth (form-nth form 1) 1))))
         :else nil))
     nil))
+;; (clojure.test/deftest …), (t/is …), (clojure.test/testing …), (clojure.test/are …): a macro of clojure.test (or
+;; cljs.test) named through its namespace, spelled out or through an alias, is that macro — its built-in expander
+;; applied to the bare form (macros.vs deftest-core, m08-report …), as Clojure resolves a qualified macro name to the
+;; macro whatever the namespace binds bare. MEASURED before (lane D4, pair 9556c54e): `(clojure.test/deftest q (clojure.test/is
+;; (= 1 1)))` and `(t/deftest q (t/is …))` analyzed as calls, `X 2 0 … Unable to resolve symbol: q in this context`;
+;; jolt/compile-forms, whose load-string text spells clojure.test/deftest, could not run
+(defn clj-test-head? [head ns]
+  (if (and (reader-symbol? head) (not (nil? (reader-symbol-ns head))))
+    (let [sn (reader-symbol-ns head)
+          r (if (nil? ns) nil (vs.analyzer-scope/nsc-resolve-alias ns sn))
+          t (if (nil? r) sn r)
+          nm (reader-symbol-name head)]
+      (and (or (= t "clojure.test") (= t "cljs.test"))
+           (or (= nm "deftest") (= nm "is") (= nm "testing") (= nm "are"))))
+    false))
 (defn vs-analyze-list [form scope ns opts]
   (do
     (if (= (form-count form) 0)
@@ -4256,6 +4271,9 @@
           (vs-analyze (rt-loc-macro (apply-macro cq form) form cq) scope ns opts)
           (clj-core-head? head ns)
           (core-head-form form scope ns opts)  ;; (clojure.core/let …), (clojure.core/when …) (UP1 D3)
+          (clj-test-head? head ns)             ;; (clojure.test/is …), (t/deftest …): clojure.test's macro
+          (let [nm (reader-symbol-name head)]
+            (vs-analyze (rt-loc-macro (apply-macro nm (cljs-bare-head form)) form nm) scope ns opts))
           (threading-dots? form)
           (vs-analyze (dots-form form scope ns) scope ns opts)
           (and uname (special-form-name? uname) (special-head-replaced? uname head ns))
