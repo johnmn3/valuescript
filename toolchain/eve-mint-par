@@ -305,6 +305,16 @@ def main():
             formix[src] = {R.sha(f): i for i, f in enumerate(R.split_forms(open(os.path.join(root, src), 'rb').read()))}
         sp = (rec.get('span') or '').split(':', 1)[-1].split(' ')[0]
         return (L.index(src), formix[src].get(sp, 1 << 30))
+    # THE REST ARMS OF EVERY SESSION (records.py RECORDS_VANAMES): a split defn's rest arm is framed in one session,
+    # its fixed arms in all — each session's write is told every rest arm any session dumped
+    van = os.path.join(work, 'vanames')
+    with open(van, 'w', encoding='latin1') as fv:
+        for r in res:
+            pr = os.path.join(r['ses'], 'p.rec')
+            if os.path.exists(pr):
+                for rec in R.parse_prec(open(pr, 'rb').read())[0]:
+                    if rec['name'].startswith('\x01va'): fv.write(rec['name'] + '\n')
+    os.environ['RECORDS_VANAMES'] = van
     for r in res:
         own = {L[j] for j in groups[r['g']][0]}
         groot = os.path.join(r['gd'], 'root')

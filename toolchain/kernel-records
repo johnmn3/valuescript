@@ -12,7 +12,7 @@
 # records.py linkstream leaves records of those two link kinds out of the stream.
 # Writes <out-root>/<esc ns>/<esc name>/{record,k1.body}; prints `KERNEL-RECORDS: <ns> <n> defns + context · <root>`.
 # hashlib digests here are record metadata, as records.py's are: no byte of a body comes from this script.
-import hashlib, importlib.util, os, re, sys
+import hashlib, importlib.util, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('records', os.path.join(HERE, 'records.py'))
@@ -161,4 +161,9 @@ for k, (s, e) in enumerate(spans):
 srct = src.decode('utf-8')
 write('module-form', ctx, None, 'link kernel-context   # the module items every defn body of this port is written against', ctx,
       data=table_lines(srct) + (roster_lines() if ns == 'vs.kernel.wasm.vars' else []))
-print('KERNEL-RECORDS: %s %d defns + context · %s' % (ns, len(spans), root))
+# a defn the port no longer has leaves the tree with it: its record was the port's alone. MEASURED before (2026-11-23):
+# ses_vaname removed from boot.vs, its record kept, records.py check stale 1 (span matches no form)
+nsd = os.path.join(root, R.esc(ns)); keep = {R.esc(lines[k][0]) for k in range(len(spans))} | {R.esc('module-form')}
+gone = sorted(x for x in os.listdir(nsd) if x not in keep and os.path.isfile(os.path.join(nsd, x, 'record')))
+for x in gone: shutil.rmtree(os.path.join(nsd, x))
+print('KERNEL-RECORDS: %s %d defns + context · %s%s' % (ns, len(spans), root, ' · removed %d: %s' % (len(gone), ' '.join(gone)) if gone else ''))

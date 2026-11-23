@@ -1079,6 +1079,13 @@ def cmd_write(sdir, out, root, pairs):
     units, recs, clos = units_of(sdir, out, reqsrc, every=forms)
     ARITY.clear(); ARITY.update({int(f[2]): int(f[3]) for f in parse_rows(out) if f[0] == 'A'})   # count + 64, | 65536 rest
     VANAMES.clear(); VANAMES.update(r['name'] for r in recs if r['name'].startswith('\x01va'))
+    # a split defn's REST ARM is the definition's, not the session's: a sliced emit frames it in ONE session while every
+    # session holds the defn's fixed arms (a reach-framed arity is in all), and a session without the rest arm wrote them
+    # rest-shaped — MEASURED (eve 1-75, 4 slices): vs.interop/invoke's and construct's five fixed arms `rest=1` from the
+    # slice whose copy the merge kept. RECORDS_VANAMES names a file of the rest-arm names every session dumped
+    # (toolchain/eve-mint-par writes it), one a line, added here
+    if os.environ.get('RECORDS_VANAMES'):
+        VANAMES.update(l.rstrip('\n') for l in open(os.environ['RECORDS_VANAMES'], encoding='latin1') if l.strip())
     for _, (s_, _) in reqsrc.items():
         if s_ not in STMT_NS:
             sp = os.path.join(VSDIR, s_)

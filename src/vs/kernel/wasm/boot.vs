@@ -15452,13 +15452,7 @@
              ;; `emit` with no payload, `wasm trap: integer divide by zero`)
              (wasm/set! h i)
              (wasm/set! d0 (wasm/i32-load e :offset 8))
-             ;; a REST ARM (`\x01va<ns>/<name>`, a split defn's variadic arm) slices with its defn's own name: records.py
-             ;; writes a fixed arm rest-shaped unless its session's dump names the rest arm too — MEASURED (eve 1-75, 4
-             ;; slices): vs.interop/invoke and construct's fixed arms `rest=1` in the slice without `\x01va…`, 10 records
-             (wasm/when (wasm/>u d0 65535)
-               (wasm/set! h (wasm/if (ses_vaname d0)
-                              (six_hash (wasm/+ d0 27) (wasm/- (wasm/i32-load d0 :offset 16) 3))
-                              (six_hash (wasm/+ d0 24) (wasm/i32-load d0 :offset 16)))))
+             (wasm/when (wasm/>u d0 65535) (wasm/set! h (six_hash (wasm/+ d0 24) (wasm/i32-load d0 :offset 16))))
              (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load e) 0)
                           (wasm/if (wasm/zero? sm) 1
                             (wasm/if (wasm/>=u i n0) 1 (wasm/= (wasm/rem-u h sm) sk))))
@@ -15470,15 +15464,6 @@
          (wasm/when (wasm/zero? (ses_npend stg))
            (wasm/drop (compiler/vs.ir/vs-clear-ir-source-positions)))
          k))
-     ;; 1 when the name block nm (its bytes at +24, its length at +16) is a rest arm's, `\x01va` then the defn's name
-     (wasm/defn- ses_vaname [nm]
-       (wasm/if (wasm/>u (wasm/i32-load nm :offset 16) 3)
-         (wasm/if (wasm/= (wasm/i32-load8-u nm :offset 24) 1)
-           (wasm/if (wasm/= (wasm/i32-load8-u nm :offset 25) 118)
-             (wasm/= (wasm/i32-load8-u nm :offset 26) 97)
-             0)
-           0)
-         0))
      ;; the pending roots still unframed (THE DEFERRED EMIT's table, stg+4144: an entry's first word is 0 once framed)
      (wasm/defn- ses_npend [stg]
        (wasm/let [t 0 i 0 k 0]
