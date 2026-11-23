@@ -1749,7 +1749,7 @@
    THE READ FLOOR AT THE SCOPE), vs.core/rt-scope-open-mark's"
   [cx env li body]
   (cu/dsl-list3 'wasm/set! (lsym li)
-                (if (jw/w5-sc-open-mark? (cx-mb cx) body)
+                (if (jw/w5-sc-open-mark? (cx-mb cx) env body)
                   (dcall-form cx (cu/dsl-list0) (jw/w5-floor-row) (jw/wu-fi-d0))
                   (call-fi cx (jw/w5-sc-fi-open env) (cu/dsl-list0)))))
 (defn d-sc-close-pass

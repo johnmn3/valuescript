@@ -74,6 +74,7 @@
 (declare w5-rng w5-rng-env w5-rng-loop-env w5-loop-rngs w5-rng-carried-env w5-collect-recur-rngs w5-rng-env-get w5-rngs-put w5-rng-union w5-rng-narrow w5-rng-let-env)
 
 (declare w1-emit-interned)              ;; slice-strings: string/keyword slab-intern leaf
+(declare w5-floor-row)                  ;; THE READ FLOOR AT THE SCOPE: w5-aget? asks it before its defn (the mint, MEASURED)
 
 ;; ── spine node-accessors — pure .vs over the kernel reads ir-get / ir-nth /
 ;; ir-count. Same-name defns SHADOW any host registration of the same
@@ -10681,25 +10682,62 @@
                                                     (w5-ci? (ir-body node)))
         (= tn 0x4e524543) (w5-any-n? (fn [i] (w5-recur-arg node i)) w5-ci? (recur-argc node))
         :else true))))
-(defn w5-scope-reads? [node]                             ;; the region holds an aget (unknown node kinds: yes)
+;; a numeric consumer: its operands are read into a number and let go — + - * (two or more operands: a lone operand of + or
+;; * is answered as it is), the NUMERIC comparisons < > <= >= (w5-compare?), the bit ops, inc, dec, / (jit_wasm.vs
+;; w5-ah-numeric-callee?, whose callees hold no argument either). None dispatches to user code: = not= compare and
+;; identical? are not in the set (= on a deftype or record can run a user equiv / compareTo that does an aset — a release
+;; inside the window), so an aget they read marks its scope
+(defn w5-num-consumer? [node]
+  (let [nm (call-core-name node)]
+    (and (w5-ah-numeric-callee? node)
+         (or (>= (ir-call-argc node) 2) (not (or (= nm "+") (= nm "*")))))))
+(defn w5-rel-free? [node]                               ;; no release point inside: numeric ops, agets, locals, literals
+  (if (nil? node)
+    true
+    (let [tn (ir-type-key node)]
+      (cond
+        (or (= tn 0x4e4c4954) (= tn 0x4e4c4f43)) true
+        (= tn 0x4e494620) (and (w5-rel-free? (ir-if-test node)) (w5-rel-free? (ir-if-then node)) (w5-rel-free? (ir-if-else node)))
+        (= tn 0x4e43414c) (and (or (w5-ah-numeric-callee? node) (w5-aget-name? (uni-callee-name node)))
+                               (not (w5-any-n? (fn [i] (call-arg node i)) (fn [a] (not (w5-rel-free? a))) (ir-call-argc node))))
+        :else false))))
+;; the region HOLDS an aget's value past a point that may release it: an aget whose value is not consumed at once — bound
+;; by a let or a loop, a recur's operand, an argument of any call but a numeric consumer, or an operand of one with a
+;; release point evaluated after it (THE READ FLOOR's T3: a callee's store under its caller's uncounted read). Consumed
+;; (c true): a numeric consumer's operand with nothing but numeric ops and agets after it, an `if` test, a statement's
+;; value, an aget's index, the region's own value (its close keeps it in the parent scope, tally_scope_close)
+(defn w5-holds? [node c lh]
   (if (nil? node)
     false
     (let [tn (ir-type-key node)]
       (cond
         (or (= tn 0x4e4c4954) (= tn 0x4e4c4f43)) false
-        (= tn 0x4e494620) (or (w5-scope-reads? (ir-if-test node)) (w5-scope-reads? (ir-if-then node)) (w5-scope-reads? (ir-if-else node)))
-        (= tn 0x4e444f20) (w5-any-n? (fn [i] (forms-nth node i)) w5-scope-reads? (forms-count node))
-        (= tn 0x4e43414c) (or (w5-aget-name? (uni-callee-name node))
-                              (w5-any-n? (fn [i] (call-arg node i)) w5-scope-reads? (ir-call-argc node)))
-        (= tn 0x4e4c4554) (or (w5-any-n? (fn [i] (bind-init node i)) w5-scope-reads? (nbinds node)) (w5-scope-reads? (ir-body node)))
-        (= tn 0x4e4c5020) (or (w5-any-n? (fn [i] (bind-init node i)) w5-scope-reads? (nbinds node))   ;; inits run at our depth
-                              (and (not (w5-ci? node)) (w5-scope-reads? (ir-body node))))         ;; a body in a scope of its own: its own
-        (= tn 0x4e524543) (w5-any-n? (fn [i] (w5-recur-arg node i)) w5-scope-reads? (recur-argc node))
+        (= tn 0x4e494620) (or (w5-holds? (ir-if-test node) true lh) (w5-holds? (ir-if-then node) c lh) (w5-holds? (ir-if-else node) c lh))
+        (= tn 0x4e444f20) (let [n (forms-count node)]
+                            (w5-any-n? (fn [i] i) (fn [i] (w5-holds? (forms-nth node i) (if (< i (- n 1)) true c) lh)) n))
+        (= tn 0x4e43414c)
+        (let [n (ir-call-argc node)]
+          (cond
+            (w5-aget-name? (uni-callee-name node)) (or (not c) (w5-any-n? (fn [i] (call-arg node i)) (fn [a] (w5-holds? a true lh)) n))
+            (w5-num-consumer? node)
+            (w5-any-n? (fn [i] i)
+                       (fn [i] (w5-holds? (call-arg node i)
+                                          (not (w5-any-n? (fn [j] (call-arg node (+ i 1 j))) (fn [a] (not (w5-rel-free? a))) (- n (+ i 1)))) lh))
+                       n)
+            :else (w5-any-n? (fn [i] (call-arg node i)) (fn [a] (w5-holds? a false lh)) n)))
+        (= tn 0x4e4c4554) (or (w5-any-n? (fn [i] (bind-init node i)) (fn [a] (w5-holds? a false lh)) (nbinds node)) (w5-holds? (ir-body node) c lh))
+        ;; a loop local is COUNTED in a frame that holds its loop locals (lh: leg r.hs, a tally hold — program_runtime.vs
+        ;; THE BINDING HOLD COUNTS — or the carry scope's keep; a scalar-typed slot holds a raw number): its init and a
+        ;; recur's operand are consumed there
+        (= tn 0x4e4c5020) (or (w5-any-n? (fn [i] (bind-init node i)) (fn [a] (w5-holds? a lh lh)) (nbinds node))   ;; inits run at our depth
+                              (and (not (w5-ci? node)) (w5-holds? (ir-body node) c lh)))                       ;; a body in a scope of its own: its own
+        (= tn 0x4e524543) (w5-any-n? (fn [i] (w5-recur-arg node i)) (fn [a] (w5-holds? a lh lh)) (recur-argc node))
         :else true))))
-(defn w5-sc-open-mark? [mb body]
-  (and (not (nil? body)) (>= (numbox-scratch mb) 0) (>= (w5-floor-row) 0) (w5-scope-reads? body)))
+(defn w5-scope-reads? [node lh] (w5-holds? node true lh))      ;; the region marks its scope when an aget's value may be held
+(defn w5-sc-open-mark? [mb env body]
+  (and (not (nil? body)) (>= (numbox-scratch mb) 0) (>= (w5-floor-row) 0) (w5-scope-reads? body (>= (w5-hold-fi env) 0))))
 (defn w5-emit-sc-open-for [mb env li body]         ;; → the handle in local li; a region that reads opens marking
-  (if (w5-sc-open-mark? mb body)
+  (if (w5-sc-open-mark? mb env body)
     (w5-emit-dcall mb (w5-floor-row) (wu-fi-d0))
     (vs.jit.wasm-builder/wasm-buffer-call mb (w5-sc-fi-open env)))
   (vs.jit.wasm-builder/local-set mb li))
