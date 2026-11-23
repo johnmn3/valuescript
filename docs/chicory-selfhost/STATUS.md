@@ -8,7 +8,7 @@ Last updated 2026-11-23, 5:14 PM ET (the section below); before it, 4:21 PM ET. 
 ## The native toolchain in C and Java only — no bash, no Python (operator ruling, 2026-11-23 ~6:00 PM ET); M6 merged
 
 The ruling ("I don't want any bash or python in our pipeline") applied to this lane's own tools first. MEASURED at
-this merge (~6:30–6:45 PM ET):
+this merge (before 6:32 PM ET, its commit):
 - **`aot/build.c`** replaces the bash `aot/build`: `cc -o aot/out/build aot/build.c && aot/out/build` builds vs-load,
   vs-aot, vs-interp, vs-embed-native, the module compiler's classes and the two test drivers in **5.5–5.6 s** — the
   pinned Endive jar fetched into a fresh cache and its pin checked within that. No shell runs: every child (cc, javac,
