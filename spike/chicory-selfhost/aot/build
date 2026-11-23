@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
-# Build the universal launcher (docs/chicory-selfhost/STATUS.md, native runner):
-#   aot/build [<out-dir>, default aot/out]     env: VS_AOT_SISTER (required), CC (default cc)
-# The launcher gets the toolchain id (vs-aot-build --toolchain-id), the build system's path and the sister's path
-# compiled in; a changed toolchain input is a new id, so rebuild the launcher after changing one.
+# Build the universal launcher (docs/chicory-selfhost/STATUS.md, "Native modules"):
+#   aot/build [<out-dir>, default aot/out]     env: CC (default cc)
+# Makes <out-dir>/vs-aot and, beside it, <out-dir>/vs-load, the native loader vs-aot execs (the two travel
+# together: vs-aot finds the loader as its sibling). The launcher gets the toolchain id (vs-aot-build --toolchain-id)
+# and the build system's path compiled in; a changed toolchain input is a new id, so rebuild the launcher after
+# changing one.
 set -eu
-HERE=$(cd "$(dirname "$0")" && pwd); OUT=${1:-$HERE/out}; mkdir -p "$OUT"
-SIS=$(cd "${VS_AOT_SISTER:?aot/build: set VS_AOT_SISTER to the TeaVM sister}" && pwd)
-ID=$(VS_AOT_SISTER=$SIS "$HERE/vs-aot-build" --toolchain-id)
-${CC:-cc} -O2 -Wall -DVS_AOT_TOOLCHAIN="\"$ID\"" -DVS_AOT_BUILD_DEFAULT="\"$HERE/vs-aot-build\"" \
-  -DVS_AOT_SISTER_DEFAULT="\"$SIS\"" -o "$OUT/vs-aot" "$HERE/vs-aot.c" 2> "$OUT/cc.log" || { cat "$OUT/cc.log" >&2; exit 1; }
-echo "aot/build: $OUT/vs-aot ($(stat -c %s "$OUT/vs-aot" 2>/dev/null || wc -c < "$OUT/vs-aot") B), toolchain $ID"
+HERE=$(cd "$(dirname "$0")" && pwd); OUT=${1:-$HERE/out}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
+ID=$("$HERE/vs-aot-build" --toolchain-id)
+CC=${CC:-cc}
+$CC -O2 -Wall -DVS_AOT_TOOLCHAIN="\"$ID\"" -DVS_AOT_BUILD_DEFAULT="\"$HERE/vs-aot-build\"" \
+  -o "$OUT/vs-aot" "$HERE/vs-aot.c" 2> "$OUT/cc.log" || { cat "$OUT/cc.log" >&2; exit 1; }
+# -rdynamic: the loader's vs_* functions (vsmod.h) are what every module's object links against at dlopen
+$CC -O2 -Wall -rdynamic -o "$OUT/vs-load" "$HERE/vs-load.c" -ldl 2> "$OUT/cc-load.log" \
+  || { cat "$OUT/cc-load.log" >&2; exit 1; }
+size() { stat -c %s "$1" 2>/dev/null || wc -c < "$1"; }
+echo "aot/build: $OUT/vs-aot ($(size "$OUT/vs-aot") B), $OUT/vs-load ($(size "$OUT/vs-load") B), toolchain $ID"
