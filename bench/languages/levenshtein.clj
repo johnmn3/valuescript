@@ -1,6 +1,11 @@
 ;;; bddicken/languages — levenshtein benchmark
 ;;; Wagner-Fischer edit distance, pairwise over word list.
 
+;; Standalone script (run alone). The duplicate-require ignore covers an analyzer
+;; artifact: ns-less scripts are analyzed as one shared user namespace, so this
+;; file's own require reads as a duplicate of a sibling script's in the full gate
+;; run. This require is this file's own.
+#_{:clj-kondo/ignore [:duplicate-require]}
 (require '[clojure.string :as str])
 
 ;; --- Benchmark harness (inlined for zero-overhead startup) ---

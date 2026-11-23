@@ -71,10 +71,39 @@ quota-truncated first checkout was restored with `git reset --hard`).
   is not a verdict: the baseline is "no file measured", and the
   post-format gate is the identical subsets compared
   verdict-for-verdict. Logs: vs-spike/baseline-gate*.log.
-- [ ]4. Format pass, own commit; gate again.
-- [ ]5. Fix campaign by rule class, pipeline edits, gate per batch.
-- [ ]6. Gates on: dprint.json (own commit), .githooks/pre-commit,
-  fmt twice no-op, `bb lint` exit 0.
+- [x]4. Format pass, own commit; gate again. DONE: `bb fmt`
+  reformatted exactly 66 files (the census count), pure
+  formatting; post-format gate identical to baseline (4 walled
+  - 5 walled, verdict-for-verdict).
+- [x]5. Fix campaign by rule class, pipeline edits, gate per
+  batch. DONE, one commit per class: A (eve-kernel ns-less
+  script artifacts + real unused-require fixes), B (redundant
+  nested calls/coercions), C (bench ns-less harness artifacts),
+  D (unused bindings → _-forms), E (sp1 probe fixture), K1/K2
+  (Splint faithful rewrites + reasoned disables), F
+  (unresolved-namespace: 3 real requires + runtime-namespace
+  ignores), G/M (defc kondo hook + FFI constant naming), H
+  (eve-deftype :lint-as + generated-case ignores in the .cases
+  sources), I (namespace-name-mismatch: one file renamed to the
+  underscore convention, one fixture ignore), N (Splint
+  :excludes exceptions for prefer-method-values and
+  single-segment-namespace, every file named in .splint.edn),
+  O (Carve: 26 kept by name in .carve/ignore, 2 dead vars
+  deleted). Every chunk recounts to kondo 0/0 and Splint 0;
+  carve-report exits 0. Findings banked along the way: kondo's
+  verdicts on the ns-less scripts are cache/visit-order
+  dependent (the final recount runs cold-cache); numbers.cases
+  and the committed numbers.cljc diverge in content at base
+  (left untouched, reported in RETRO).
+- [x]6. Gates on: dprint.json (own commit), .githooks/pre-commit,
+  fmt twice no-op, `bb lint` exit 0. dprint.json pinned
+  byte-identical to the Phase 1 repos'; docs format pass
+  formatted exactly the 236 files the check flagged. NOTE: the
+  docs leg needs dprint ≥ 0.55 for npm: plugin specifiers
+  (Phase 1 used 0.65.0); this box's dprint was a 0.50.2 install
+  that canonicalizes npm: specs as paths — 0.65.0 is now
+  installed in ~/.local/bin. Full `bb lint` cold-cache run:
+  see the log entry below.
 - [ ]7. RETRO.md; push branch; final report.
 
 ## Log

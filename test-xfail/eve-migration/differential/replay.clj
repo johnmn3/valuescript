@@ -3,6 +3,11 @@
 ;; trace compared step by step. Prints one line a seed and impl — CLEAN, or DIFF with the first step that differs —
 ;; then the counts. Runs on the JVM (clojure, eve's :jvm roots + differential/src) and on babashka (bb -cp, the :bb
 ;; roots). usage: <host> replay.clj <fixtures/kernel-traces.edn> [eve|host|both]
+;; Standalone script (run alone). The duplicate-require ignore covers an analyzer
+;; artifact: ns-less scripts are analyzed as one shared user namespace, so this
+;; file's own requires read as duplicates of sibling scripts' in the full gate
+;; run. These requires are this file's own.
+#_{:clj-kondo/ignore [:duplicate-require]}
 (require '[clojure.edn :as edn] '[clojure.string :as str] '[em4.differential :as d])
 (def path (first *command-line-args*))
 (def which (or (second *command-line-args*) "both"))
