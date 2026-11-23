@@ -1,0 +1,8 @@
+== probe batched
+j-loop shape           [0 0 0 10000 1 100 0 0 0 0 0 0 0 0 100]
+j-loop shape + 2 sweep [0 0 0 9998 -3 98 0 0 0 0 0 0 0 0 -100]
+x20 the shape, no sweep [0 0 0 -3006 -13 -37 -3 0 0 0 0 0 0 0 -30]
+== probe VS_TALLY_FLUSH=strict
+j-loop shape           [0 0 0 10000 1 100 0 0 0 0 0 0 0 0 100]
+j-loop shape + 2 sweep [0 0 0 9998 -3 98 0 0 0 0 0 0 0 0 -100]
+x20 the shape, no sweep [0 0 0 -3006 -13 -37 -3 0 0 0 0 0 0 0 -30]
