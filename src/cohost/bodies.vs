@@ -63,3 +63,26 @@
         (throw (ex-info (str "cohost.bodies: timeout waiting for body " (:to ticket))
                         {:body-timeout true :body (:to ticket) :id (:id ticket)}))
         :else (do (pump) (recur (inc n)))))))
+
+;; ── the one-thread binding's pump (TOPOLOGY D-T1): the embedder's co-hosted bodies take one turn ─────────────────────
+;; A request on the doorbell page the eve-mmap hosts announce (VS_EVE_DOORBELL; vs.mmap's protocol: claim the page 0 -> 3,
+;; write the op, state 1, wait for 2, release 0), op 14 PUMP, which hosts/teavm-sister/vs_host.py serves by running one
+;; turn of the sister it instantiated in this program's process. Under a host that serves no PUMP (vs-eve-host answers
+;; ENOSYS) the turn is a sleep — the process binding, where the sister runs on its own.
+
+(def ^:private OP_PUMP 14)
+
+(defn pump!
+  "One turn of the co-hosted sister; the host's turn count back, or nil where the host has no co-hosted body."
+  []
+  (let [d (parse-long (System/getenv "VS_EVE_DOORBELL"))]
+    (loop []
+      (let [w (mmap/cas-i32! d 0 3)]
+        (when (not= 0 w) (mmap/wait-i32 d w 0.05) (recur))))
+    (mmap/store-i32! (+ d 4) OP_PUMP)
+    (mmap/store-i32! (+ d 48) 0)
+    (mmap/store-i32! d 1)
+    (loop [] (when (not= 2 (mmap/load-i32 d)) (mmap/wait-i32 d 1 0.05) (recur)))
+    (let [r (mmap/load-i32 (+ d 32)) n (mmap/i64 (+ d 40))]
+      (mmap/store-i32! d 0)
+      (if (= r 0) n (do (Thread/sleep 50) nil)))))
