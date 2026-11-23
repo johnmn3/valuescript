@@ -128,7 +128,19 @@ records tree, no `link` or `land` leg sized by VS.
   and against stream 5's dev-image + link + land legs (396 + 391 + 322 s).
 - **M5 — the static output.** A program's reachable records linked into one executable; its size against p.wasm's
   native 62,652,288 B.
-- **M6 — lazy tiers.** A module runs on the interpreter until its object lands.
+- **M6 — lazy tiers.** A module runs on the interpreter until its object lands. Operator, 2026-11-23, verbatim: "We
+  should be able to make the interpreter go faster too, with the precached assets, right? Only uncached stuff gets
+  full reinterpretation, right?" Yes, by the module boundary: the tier is per module, so every cached module (VS
+  core, the kernel, each unchanged record) runs native and only an uncached one is interpreted — after a one-form
+  edit, that form's body and any dependents re-minted with it (stream 5's early cutoff keeps that set small). Calls
+  cross the boundary through one interface either way: an interpreted function gets a native trampoline entry, an
+  interpreted module's imports bind straight to native functions. The cached assets speed the interpreter's setup
+  too: a module's pre-validated form (no parse, no validation; the AOT `.meta` measured 12–34 ms to parse) and its
+  import bindings are cached with it. They do not speed the interpreted code itself: the one interpreter figure
+  here is all of p.wasm on HotSpot, 108 s against ~0.1 s native (~1,000×), so the tier is right for a form until its
+  object lands and wrong for a hot loop; the interpreter's speed in the native engine is not measured. Done: an
+  edited record runs at once, interpreted, its calls into cached modules native; its object lands and replaces it
+  without a restart; both times measured.
 
 The expected deltas are named per stage in the SPEC once M1 has measured a record's compile time; this scope
 states none it has not measured.
