@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-s1-top
 source src/vs/analyzer.vs
 span sha256:687a86e750d5950b79d2ccca204c8b1ef440d7e3f358d6a6b98d502ad7a441d0 1891
-order 343
+order 347
 module fn fn.wasm sha256:a9290756f367b26d51e2dc98cdff342a7e1538da36d6c01792fd5b1e8f9d851c 3989 kind=1
 leaf fn 0 "vs.macros/f6-on?"
 leaf fn 1 "vs.macros/f6-site-rf"
@@ -28,4 +28,4 @@ leaf fn 20 "vs.macros/f6-cap-defn"
 leaf fn 21 "vs.analyzer/make-list"
 inline vs.analyzer/agg-join-defs
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/core-dyn-ns-form
 source src/vs/analyzer.vs
 span sha256:c489902fb776146c2a38c998a6737c6992ff2a6733ba0f3c7519e647902a40b9 205
-order 64
+order 68
 module fn fn.wasm sha256:046feb3774adbe5d2b55e106f373d4f1393409581ebdda72b4e7b751b50f4a31 512 kind=1
 leaf fn 0 "rt-ns-cur"
 leaf fn 1 "vs.core"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.analyzer/accumulator-1"
 leaf fn 5 "vs.analyzer/make-list"
 leaf fn 6 "vs.analyzer/accumulator-2"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

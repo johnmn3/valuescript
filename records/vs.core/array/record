@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/array
 source src/vs/core.vs
 span sha256:31ffa490325b82c2f3d1e82966f67f670d6c071a2dc6445dbfcb0d6b23d0c55c 52
-order 3086
+order 1809
 module fn fn.wasm sha256:759d388192d570c2bf8e4ff4bdfab307d2a4f2f4f4aa21f2d3d5c834ac2a9b6e 696 kind=1
 leaf fn 0 "vs.core/prog--vec--1"
 leaf fn 1 "vs.core/rt-vcount"
@@ -20,4 +20,4 @@ leaf fn 12 "vs.core/rt-seqn"
 leaf fn 13 "vs.core/rt-atom-meta-set!"
 inline vs.core/prog-h-ea-of
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

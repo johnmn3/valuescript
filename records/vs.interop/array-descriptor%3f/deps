@@ -1,0 +1,11 @@
+=
+>
+contains?
+count
+dec
+string?
+subs
+vs.interop/known-class?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

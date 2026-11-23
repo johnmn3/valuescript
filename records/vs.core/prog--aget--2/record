@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--aget--2
 source src/vs/core.vs
 span sha256:c0647a493282c4815b63fb188d591f73a59d838d60644d16c2237c2552901309 209
-order 1196
+order 545
 module fn fn.wasm sha256:37559b175098621d1b6ff1ebd3630a04b404431ceb3031b71db6b90ddb48e30d 837 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-nil"
@@ -10,4 +10,4 @@ leaf fn 2 "vs.core/-c2-get3"
 leaf fn 3 "vs.core/rt-aget1"
 leaf fn 4 "vs.core/prog-h-aget-nil"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

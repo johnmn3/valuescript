@@ -1,0 +1,7 @@
+=
+vs.core/prog--vector--4
+vs.core/prog-h-tup-class
+vs.core/prog-h-tup-join
+vs.core/prog-h-tup-new
+vs.core/rt-struct-set-mut
+vs.macros/defn-core

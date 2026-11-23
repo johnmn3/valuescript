@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-build-single-arity
 source src/vs/analyzer.vs
 span sha256:45a029a3899bc7a660c7fad832e356013a8db8e415a09b515416bf700e77f669 368
-order 834
+order 838
 module fn fn.wasm sha256:995ee035797b84a58543b25af34348497007b4971c8c5b0149a538f0c13d376c 905 kind=1
 module clo-9d520c6f881a5165 clo-9d520c6f881a5165.wasm sha256:98f7d51d7bfccde01f758d7c2bfeb54c592abf99741d90407fe6df0d6f7d0ae0 655 kind=1 cid=clo-9d520c6f881a5165 capc=1 argc=1
 leaf fn 0 "vs.analyzer/single-arity-shape"
@@ -23,4 +23,4 @@ leaf clo-9d520c6f881a5165 4 "vs.analyzer/form-slice"
 leaf clo-9d520c6f881a5165 5 "vs.analyzer/expand-with-shape"
 inline vs.analyzer/accumulator-from-args
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

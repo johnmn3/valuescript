@@ -1,34 +1,41 @@
 == fn
 vs-pos 1 relative
-376 2 -15 3 0 73
-465 2 2 20 2 42 vs.core/prog-h-named?
-562 2 2 16 2 80
+376 2 -8 58 -8 138 vs.core/prog--print-str--3
+465 2 -5 58 -5 172 vs.core/prog--print-str--3
+562 2 -8 96 -8 137 vs.core/prog--print-str--2
 564 2 2 43 2 70
-573 2 2 16 2 80
-574 2 -19 7 -19 27 vs.core/prog--=
-581 2 2 16 2 80
+573 2 -8 96 -8 137 vs.core/prog--print-str--2
+574 2 2 71 2 79
+581 2 -8 96 -8 137 vs.core/prog--print-str--2
 582 2 2 7 2 81
 669 0 0 0 0 0
-709 2 -2 86 -2 130 vs.core/prog-h-hier-set
+709 2 2 124 2 132
 716 0 0 0 0 0
-718 2 0 33 0 69 vs.core/prog-h-hier-class?
-1026 2 -6 13 -6 55 vs.core/prog-h-hier-has?
-1028 2 -3 20 -1 79
-1032 2 -6 13 -6 55 vs.core/prog-h-hier-has?
-1033 2 -16 7 -16 29 vs.core/prog-h-named?
-1219 2 3 41 3 122
-1221 2 -8 58 -8 138 vs.core/prog--print-str--3
-1230 2 -18 7 -18 61
-1317 2 3 65 3 115
-1329 2 3 41 3 122
-1335 2 -6 13 -6 55 vs.core/prog-h-hier-has?
-1416 0 0 0 0 0
-1418 2 4 5 4 13
-1425 0 0 0 0 0
-1465 2 6 19 6 37 vs.core/prog-h-hier-atom
-1660 2 -13 35 -13 43 vs.core/prog--swap!--4
-1662 2 -2 51 -2 139 vs.core/prog--assoc--3
-1670 2 -13 35 -13 43 vs.core/prog--swap!--4
-2317 0 0 0 0 0
-2318 2 -18 7 -18 61
-2325 0 0 0 0 0
+718 2 3 11 3 35 vs.core/prog-h-hier-class?
+940 2 -18 41 -18 60 vs.core/prog-h-named?
+944 2 3 11 3 35 vs.core/prog-h-hier-class?
+1025 2 3 7 3 123
+1032 2 3 45 3 64 vs.core/prog-h-named?
+1218 2 3 41 3 122
+1220 2 3 78 3 102
+1229 2 3 69 3 103
+1316 2 3 65 3 115
+1328 2 3 41 3 122
+1334 2 3 7 3 123
+1415 0 0 0 0 0
+1417 2 4 5 4 13
+1424 0 0 0 0 0
+1464 2 6 19 6 37 vs.core/prog-h-hier-atom
+1574 2 -16 30 -16 38
+1600 2 -12 9 -12 49 vs.core/prog-h-hier-has?
+1619 2 -14 12 -14 46
+1624 2 -18 7 -18 61
+1631 2 -14 12 -14 46
+1638 2 6 19 6 37 vs.core/prog-h-hier-atom
+1656 2 6 3 6 86 vs.core/prog--swap!--4
+1658 2 6 38 6 74
+1666 2 6 3 6 86 vs.core/prog--swap!--4
+1668 2 -15 3 0 73
+2313 0 0 0 0 0
+2314 2 7 3 7 11
+2321 0 0 0 0 0

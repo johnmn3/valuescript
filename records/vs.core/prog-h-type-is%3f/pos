@@ -1,10 +1,27 @@
 == fn
 vs-pos 1 relative
 341 2 1 33 1 53 vs.core/prog-h-host-obj?
-1343 2 1 29 1 97
-1345 2 1 57 1 87
-1353 2 1 78 1 86
-1360 2 1 57 1 87
-1367 2 1 54 1 90
-1376 2 1 29 1 97
-1382 0 0 0 0 0
+432 2 -21 5 -21 43 vs.core/prog-h-rd-head?
+523 2 -16 26 -16 44
+527 2 -21 5 -21 43 vs.core/prog-h-rd-head?
+528 2 -15 19 -15 78 vs.core/prog-h-rd-keep-meta
+617 2 -21 5 -21 43 vs.core/prog-h-rd-head?
+738 2 -16 7 -16 81
+742 2 -21 5 -21 43 vs.core/prog-h-rd-head?
+743 2 -20 37 -20 55
+832 2 -17 5 -17 54 vs.core/prog-h-rd-head?
+930 2 -19 5 -19 47 vs.core/prog-h-rd-head?
+1019 2 -18 7 -18 80
+1031 2 -17 5 -17 54 vs.core/prog-h-rd-head?
+1038 2 -21 5 -21 43 vs.core/prog-h-rd-head?
+1121 2 -20 7 -20 76
+1139 2 -22 54 -22 81
+1226 2 -21 5 -21 43 vs.core/prog-h-rd-head?
+1256 2 1 33 1 53 vs.core/prog-h-host-obj?
+1342 2 -13 5 -13 16
+1344 2 1 57 1 87
+1351 2 1 78 1 86
+1358 2 1 57 1 87
+1365 2 1 54 1 90
+1374 2 -13 5 -13 16
+1380 0 0 0 0 0

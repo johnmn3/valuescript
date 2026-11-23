@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/-c2-get3
 source src/vs/core.vs
-span sha256:7612c8b4e118dde008ab66c3d86cbc4198f816a7ac7a29d4316f3f23a5006979 2554
-order 189
-module fn fn.wasm sha256:6729cdff1b00535c8a2ced956c54629ebd8edc7ac68a0d112823f6f922fca383 4598 kind=1
+span sha256:08f1cb083cfacf28526a8c10c6e9b94eef9e43cad2262753cab64ad721290d47 2702
+order 69
+module fn fn.wasm sha256:2c10aea6150628435dc33fd39288b00399512ecd8abfbdcb5945d896c28701a2 4706 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/line-view-get"
 leaf fn 2 "vs.core/prog-h-tuple?"
@@ -34,4 +34,4 @@ leaf fn 26 "vs.core/rt-call3"
 leaf fn 27 "vs.core/coll-get-rest"
 inline vs.core/tuple-get
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

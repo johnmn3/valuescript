@@ -2,9 +2,9 @@ vs-record 1
 name vs.analyzer/f1-bare-ok?
 source src/vs/analyzer.vs
 span sha256:6867d9ef775f2f202b48e1a4279fad4254db911fa89d083c46b0829714901bea 90
-order 298
+order 302
 module fn fn.wasm sha256:10e2cda563d3fb78be2b6bd69eb986d20883fa7261680eef96e3d8d568a5465d 408 kind=1
 leaf fn 0 "vs.reader-host/sym"
 leaf fn 1 "vs.analyzer/f1-core-head?"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

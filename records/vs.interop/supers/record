@@ -2,8 +2,8 @@ vs-record 1
 name vs.interop/supers
 source src/vs/interop.vs
 span sha256:bf788025a3b6576d1572c32210ebf80a036c2c40d6bbd069b2179d468defb82b 247
-order 1006661
-module fn fn.wasm sha256:b1b7809fcdf4607b57ce8a95d4a164487e3af8e690271737e0379049329a19c5 876 kind=1 arity=65
+order 35
+module fn fn.wasm sha256:b1b7809fcdf4607b57ce8a95d4a164487e3af8e690271737e0379049329a19c5 876 kind=1
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -18,5 +18,7 @@ leaf fn 10 "vs.interop/class-for"
 leaf fn 11 "make-fn-value"
 leaf fn 12 "map"
 leaf fn 13 "set"
+inline vs.interop/class?*
+inline vs.interop/supers-of
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

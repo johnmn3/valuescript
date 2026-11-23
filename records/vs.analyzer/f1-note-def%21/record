@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-note-def!
 source src/vs/analyzer.vs
 span sha256:72bc360d392b9820b5ca1f0b60c30b2689cd3f3457b4ded0a05b973fbf8b1122 1741
-order 276
+order 280
 module fn fn.wasm sha256:6abda4ec33d03715d53d7dc92b9bb47c547e8a29f52e7351778fac3cfd522cee 4666 kind=1
 leaf fn 0 "vs.analyzer/f1-mode"
 leaf fn 1 "lookup-value"
@@ -37,4 +37,4 @@ inline vs.analyzer/f1-fn-literal?
 inline vs.analyzer/f1-locals0
 inline vs.analyzer/f1-on?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

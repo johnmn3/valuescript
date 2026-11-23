@@ -2,10 +2,10 @@ vs-record 1
 name vs.core/prog-h-vfuture-cell
 source src/vs/core.vs
 span sha256:d1ff1ca0affaad814ca2c161fdb39dd90ae7412bc6b05a6655ac0da6bbc95eca 60
-order 1341
+order 634
 module fn fn.wasm sha256:20d662ff3b8b09397d297c11f3aa6d5782fa847c75fe265e5473e35e35b27142 385 kind=1
 leaf fn 0 "\x02:cell"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

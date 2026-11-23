@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/catch-binding
 source src/vs/analyzer.vs
 span sha256:38efa956acd659492e72e0c1e0d3b67498aa53f736bea8b1cb25c9af958db9c9 327
-order 1080
+order 1084
 module fn fn.wasm sha256:a20d766da9494b1b73f6055dc34324bac9d55e877fcbe96974ffc52088356a26 2475 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
@@ -17,4 +17,4 @@ leaf fn 9 "Can't bind qualified name:"
 inline vs.analyzer/try-show
 inline vs.analyzer/vs-compile-error!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

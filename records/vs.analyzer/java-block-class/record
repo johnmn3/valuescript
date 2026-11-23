@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-block-class
 source src/vs/analyzer.vs
 span sha256:99c521b056842d749cea5bd795499307a16cd47bb39b4a3487420e8deab55beb 259
-order 984
+order 988
 module fn fn.wasm sha256:dfefdc17fdca656edf722618786c802bc16da4e65fdf92ce712afab4e72a28b5 1429 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs."
@@ -11,4 +11,4 @@ leaf fn 3 "vs.analyzer-scope/nsc-resolve"
 leaf fn 4 "vs.analyzer-scope/class-name-for"
 inline vs.analyzer/java-lowering?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

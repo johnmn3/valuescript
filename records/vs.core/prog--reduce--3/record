@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--reduce--3
 source src/vs/core.vs
 span sha256:dace0bf87ad99d50181a66d2bff90ffb9a03fbcf51cc80b0bfac2c970b89f901 2763
-order 778
+order 322
 module fn fn.wasm sha256:224c33d528ed4c323456846882ae7cf2a59d9d64eaa35e49f8dfc486571d4e36 4296 kind=1
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "seq"
@@ -47,4 +47,4 @@ inline vs.core/prog-h-gen-kind
 inline vs.core/prog-h-jview
 inline vs.core/prog-h-lzk
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

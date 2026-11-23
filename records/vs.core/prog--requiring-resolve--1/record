@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--requiring-resolve--1
 source src/vs/core.vs
 span sha256:f2fad263573a2642d68f7c1a2b1460fc54b3eb43d3f6196b5509b69057111845 255
-order 2722
+order 1562
 module fn fn.wasm sha256:0d15052ccf0fa85b0f44c2fd6ec9a191cff96533a6b06008c8532a7e8729d18a 1506 kind=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog--namespace--1"
@@ -29,4 +29,4 @@ leaf fn 21 "vs.core/prog-h-cast-error"
 inline vs.core/prog--resolve--1
 inline vs.core/prog-h-throwable
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

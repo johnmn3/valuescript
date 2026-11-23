@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-clf-plain
 source src/vs/core.vs
 span sha256:5900d036969ff6d33673a85312a23c9d0b156464366c6f07b5dde457c26bb9b7 884
-order 2810
+order 1627
 module fn fn.wasm sha256:a5d18531d9f8b401e6b07e0202d9a8d183799b4e1b817a4bee305d04be7e67b0 2232 kind=1
 leaf fn 0 "vs.core/num-double"
 leaf fn 1 "vs.core/prog-h-str1"
@@ -33,4 +33,4 @@ inline vs.core/prog--double--1
 inline vs.core/prog-h-clf-rep
 inline vs.core/prog-h-misc-read1
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

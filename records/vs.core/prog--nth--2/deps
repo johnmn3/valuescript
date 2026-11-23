@@ -30,5 +30,6 @@ vs.core/rt-str-char-at
 vs.core/rt-text-count
 vs.core/rt-text?
 vs.core/rt-trunc
+vs.core/tuple-nth
 vs.core/vector-nth2
 vs.macros/defn-core

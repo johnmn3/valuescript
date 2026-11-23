@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-core-ok?
 source src/vs/analyzer.vs
 span sha256:74db72d36485d87af13b4758be8c1ea165a04f5271b26ae558f25d12bc68f9f0 1293
-order 479
+order 483
 module fn fn.wasm sha256:a51ce87cd5e8222bae891204dda87a8b0af906a1e91bf070f3c3b681c9caf2f4 3151 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "defn"
@@ -64,4 +64,4 @@ leaf fn 56 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 57 "wasi"
 inline vs.analyzer/rd-binders-ok?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/clause-pair
 source src/vs/analyzer.vs
 span sha256:f3af0d0f299987b3400f8d28b2bb554cb1367e65c77ad558f92dbcb910961e33 58
-order 199
+order 203
 module fn fn.wasm sha256:0e848ff57026b2943e31a996df48c868c4d4c097c2e861814027de02135bb58c 358 kind=1
 leaf fn 0 "vs.analyzer/accumulator-2"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

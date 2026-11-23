@@ -2,10 +2,10 @@ vs-record 1
 name vs.core/prog--partition-all--1
 source src/vs/core.vs
 span sha256:2f361c8ccc4ab92b610e51e903ccaf7aa56cf51223878a29fd51440efdb67027 84
-order 818
+order 345
 module fn fn.wasm sha256:19d3ead46596b726413d91ec68fc3e2c9f74e50427ec28c010b24a884f1f89c1 416 kind=1
 leaf fn 0 "vs.core/prog-h-pa-long"
 leaf fn 1 "vs.core/rt-xf-new"
 leaf fn 2 "vs.core/prog-h-xf-face"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

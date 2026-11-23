@@ -1511,3 +1511,20 @@ rt-hm-get3 / rt-coll-map-has?; rseq of a tuple). The harvest of the three files 
 vs/ layout) and was NOT kept: it left 82 records STALE by provenance (vs.interop's records minted by 9556c54e with no
 record showing it reproduce the tree's builder of record 3535c2e5) and deleted vavs.interop/construct and /invoke.
 The sources are committed STALE; their records are owed at the landing's re-mint.
+
+### Nov 23, ~2:10 AM ET — C11 lane A, unit 3: the tuple at the literal, measured on one probe pair — the change list (rule 22)
+Where the literal becomes a tuple: the 1BRC shape is recognised at MACRO time (macros.vs -agg-row / -agg-splice-of read
+the stats literal and splice away `[name t]`), the scalar replacement at IR time (sr_root, after analysis). So unit 2's
+door-in-source copies (door3/door4.vs: the call written in the source) took the fold out of that shape, while
+analyzer.vs tuple-lit? lowers the literal AFTER macroexpansion and leaves bare-local pairs as IRVector — the same
+"after recognition" point the emitter would be, with the namespace in hand (the emitter has none: jit_wasm.vs /
+backend.vs carry no user-namespace test). The unit uses that lowering, under its switch, and measures both arms on ONE
+pair (VS_TUPLE is a guest switch: the mesh cache keys it). The build carries, and nothing else:
+1. core.vs prog-h-tup-class: the int range by the sign word (bit-shift-right e 31 ∈ {0, -1}), no wide constant.
+2. core.vs prog--nth--2: a tuple at an INT32 index right after the VEC arm (tuple-nth), not down the text / view / lazy
+   arms (door2.vs: 4 nth of a tuple 485–506 B, 17–32 µs a row, against a vector's 229 B).
+3. unit 2's sources as committed (431044a2a5): the doors, the tuple key / rseq / interop fixes, tuple-lit? (VS_TUPLE=lit).
+Records: harvest core.vs, interop.vs, analyzer.vs (the deleted vavs.interop/construct, /invoke restored from HEAD —
+their source is unchanged); then linkstream, one byform-link, byform-land; the nine files copied into the worktree for
+the runs only (not committed). Measured: vanilla_main VS_F6=0 fold-ms 1 and 4 workers, VS_TUPLE unset vs lit, load
+beside; attr3.vs fold-full B/row both arms; small_vector_tuple_test, door_tuple_test.

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-future-failed
 source src/vs/core.vs
 span sha256:b8f8c87c0acbd8039fcd2e89e1876ecfa061f888ad3551866f8bb3fc1f8e5a11 427
-order 2191
+order 1246
 module fn fn.wasm sha256:1b75cbb35319adfba77224029c7c830ae054958378633c4ae37ceafc68f7eb68 1328 kind=1
 module clo-8e848403f841c772 clo-8e848403f841c772.wasm sha256:27e77b0822b231a68f5a4a07e204847bed1fd29c5e3b98219ae312995e98aa45 342 kind=1 cid=clo-8e848403f841c772 capc=1 argc=0
 leaf fn 0 "java.util.concurrent.ExecutionException"
@@ -33,4 +33,4 @@ leaf fn 24 "\x02:vs-future"
 leaf clo-8e848403f841c772 0 "throw-error"
 inline vs.core/prog-h-exc-tostring
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mark-redef-vars!
 source src/vs/analyzer.vs
 span sha256:9447a56e30e988cad995e98457673c9384ea4bffaa7b86e4c6eeb30f556ddb9e 1051
-order 194
+order 198
 module fn fn.wasm sha256:8c84de9f702b2bef2bf256d32e11c3d29cfec324a883bb63aaf6a85aa3d84d61 3454 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
@@ -27,4 +27,4 @@ leaf fn 19 "vs.analyzer-scope/nsc-add-def!"
 leaf fn 20 "vs.analyzer/mark-redef-vars!"
 inline vs.analyzer/agg-vec-append
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

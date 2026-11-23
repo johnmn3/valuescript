@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-synth-string-fn
 source src/vs/analyzer.vs
 span sha256:31a1c6ca1986ece597239419c9d6f5140870d7e7e705726c65ac6363ae853907 904
-order 645
+order 649
 module fn fn.wasm sha256:1d6c554280b6ea62572bf1489fd346afb2158e68d3dae4dca9de02b4a4dd3051 1120 kind=1
 leaf fn 0 "a0"
 leaf fn 1 "_inst"
@@ -28,4 +28,4 @@ leaf fn 20 "vs.analyzer/accumulator-3"
 leaf fn 21 "defn"
 leaf fn 22 "vs.analyzer/accumulator-1"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

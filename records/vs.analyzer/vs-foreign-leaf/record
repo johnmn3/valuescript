@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-leaf
 source src/vs/analyzer.vs
 span sha256:62e169077b213e22cdbee2b50b095285b3ccc12d64a1dfbb1b706698c3cbc700 123
-order 765
+order 769
 module fn fn.wasm sha256:6002a53f1e99400da3340b88bc892cfd883c8a0b50e0119e77a71db309c03fc4 718 kind=1
 leaf fn 0 "/"
 leaf fn 1 "str"
@@ -10,4 +10,4 @@ leaf fn 2 "wasm:"
 leaf fn 3 "vs.reader-host/sym"
 inline vs.analyzer/vs-str-index
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

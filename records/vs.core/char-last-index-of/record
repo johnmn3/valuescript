@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/char-last-index-of
 source src/vs/core.vs
 span sha256:be201b29d96dd465412c58d897a063239cbf9a37436d4ad1b73c99e65f155460 92
-order 1848
+order 988
 module fn fn.wasm sha256:b8902a94ff005183a294c907529a5d7af78be3a7fd48803f26c1ae1ccf551dfe 886 kind=1
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-str-find-last"
@@ -14,4 +14,4 @@ leaf fn 6 "vs.core/rt-str-cidx"
 inline vs.core/prog--clojure-string--last-index-of
 inline vs.core/prog-h-cs-cidx
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

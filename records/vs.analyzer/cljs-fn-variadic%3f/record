@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-fn-variadic?
 source src/vs/analyzer.vs
 span sha256:94e5c9d53a9ba95875d250e36dff8f04dc3cb93a56566997c99ee660bb6f409e 357
-order 1068
+order 1072
 module fn fn.wasm sha256:1f45975f331e01366e804d280a516e1dd86c489e6eef922e4928f0a304d8920e 3193 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
@@ -11,4 +11,4 @@ leaf fn 3 "values-equal"
 leaf fn 4 "greater-than"
 inline vs.analyzer/cljs-params-variadic?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

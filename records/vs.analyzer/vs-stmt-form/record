@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-stmt-form
 source src/vs/analyzer.vs
 span sha256:17ee0928b04d81366261e04fa356c624b63a01d5bbced9455c9848b468c4bb7f 1091
-order 34
+order 38
 module fn fn.wasm sha256:3c645819121855c3decb9c4806c12b765b8be528182ad113aae3b1826482a3e9 8288 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
@@ -38,4 +38,4 @@ inline vs.analyzer/stmt-macro-ok?
 inline vs.analyzer/stmt-rebuild
 inline vs.analyzer/stmt-swap-head?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

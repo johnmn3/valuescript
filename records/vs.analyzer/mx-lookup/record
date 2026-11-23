@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-lookup
 source src/vs/analyzer.vs
 span sha256:1bb337b1b91623efb85ee51efb1e5cf927256e8182bf12e191152d7a8d8feae5 349
-order 1106
+order 1110
 module fn fn.wasm sha256:19e1336dd0b1ffe61d5774651d6508622dedba22438184824572299d3ff6d317 976 kind=1
 leaf fn 0 "vs.analyzer/mx-table"
 leaf fn 1 "lookup-value"
@@ -11,4 +11,4 @@ leaf fn 3 "form-count"
 leaf fn 4 "js-nth"
 leaf fn 5 "values-equal"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--chars--1
 source src/vs/core.vs
 span sha256:44d855eff764c8aa27c02b8aa2df33cb0d932e09b25b5fa35a44b8bc1d3edcdd 234
-order 2183
+order 1242
 module fn fn.wasm sha256:919634456e6b19d7ac10cbc7acd93b5150e859a52eb981e1d311b7256a9535d1 928 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
@@ -16,4 +16,4 @@ leaf fn 8 "vs.core/rt-accpush"
 leaf fn 9 "vs.core/prog--next"
 inline vs.core/prog--char--1
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

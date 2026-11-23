@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ea-aset
 source src/vs/core.vs
 span sha256:ee3cf551ca45449822e68d07dcc7a028cb3a90dfea93520b0ee6e6a5b8c77054 1231
-order 3059
+order 1801
 module fn fn.wasm sha256:ec11bd6859ea4ea114dcd46fe1d17bf88675121467ebd9b6ecfe4e716d16d2e1 3454 kind=1
 leaf fn 0 "vs.core/rt-idx"
 leaf fn 1 "vs.core/rt-win-open"
@@ -49,4 +49,4 @@ inline vs.core/prog-h-ea-fill!
 inline vs.core/prog-h-ea-limit
 inline vs.core/prog-h-ea-n
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

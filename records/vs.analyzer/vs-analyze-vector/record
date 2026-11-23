@@ -1,9 +1,9 @@
 vs-record 1
 name vs.analyzer/vs-analyze-vector
 source src/vs/analyzer.vs
-span sha256:598d7b0c650d9b5fce5363b9774b13d88b8791235a78fe0e4870a89e0b739f3a 936
-order 21
-module fn fn.wasm sha256:99ec80a24cfbbea13e2753586997be416b174988383575cd9b37811fca6dafc2 2304 kind=1
+span sha256:3345aaca472b8d7ac93fce689570bdd13d5685d744fc060746f94f55a033cdad 1051
+order 25
+module fn fn.wasm sha256:7e0f2774892b4d1ca93143c235d80af913c3714f58535becd1e1e01d8302f309 3636 kind=1
 leaf fn 0 "VS_TUPLE"
 leaf fn 1 "System/getenv"
 leaf fn 2 "force"
@@ -16,19 +16,24 @@ leaf fn 8 "vs.analyzer/reader-form-meta-form"
 leaf fn 9 "form-count"
 leaf fn 10 "less-than"
 leaf fn 11 "less-or-equal"
-leaf fn 12 "reset!"
-leaf fn 13 "prog-h-force-tuple"
-leaf fn 14 "vs.core"
-leaf fn 15 "vs.reader-host/sym"
-leaf fn 16 "vs.analyzer/accumulator-2"
-leaf fn 17 "vs.analyzer/make-list"
-leaf fn 18 "vs.analyzer/vs-analyze"
-leaf fn 19 "vs.analyzer/reader-accum-new"
-leaf fn 20 "vs.analyzer/rtail"
-leaf fn 21 "js-nth"
-leaf fn 22 "vs.analyzer/vs-analyze-child"
-leaf fn 23 "vs.analyzer/reader-accum-push"
-leaf fn 24 "vs.analyzer/form-vec"
+leaf fn 12 "vs.analyzer/tuple-lit?"
+leaf fn 13 "prog-h-tuple-lit"
+leaf fn 14 "str"
+leaf fn 15 "vs.core"
+leaf fn 16 "vs.reader-host/sym"
+leaf fn 17 "vs.analyzer/accumulator-1"
+leaf fn 18 "js-nth"
+leaf fn 19 "vs.analyzer/reader-accum-push"
+leaf fn 20 "vs.analyzer/make-list"
+leaf fn 21 "vs.analyzer/vs-analyze"
+leaf fn 22 "reset!"
+leaf fn 23 "prog-h-force-tuple"
+leaf fn 24 "vs.analyzer/accumulator-2"
+leaf fn 25 "vs.analyzer/reader-accum-new"
+leaf fn 26 "vs.analyzer/rtail"
+leaf fn 27 "vs.analyzer/vs-analyze-child"
+leaf fn 28 "vs.analyzer/form-vec"
 inline vs.analyzer/tuple-force?
+inline vs.analyzer/tuple-lit-form
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/wasm-memory-write-s64
 source src/vs/core.vs
 span sha256:fd845452a25939e90c84c9d474d0775f2584d8cc82807611c52ce35a2ab9f080 106
-order 3034
+order 1785
 module fn fn.wasm sha256:f6639a44278c82a33570dd203ceb4a43bcd89b22d53e694396d06a84f194d24d 989 kind=1
 leaf fn 0 "vs.core/wasm-mem-base"
 leaf fn 1 "vs.core/rt-bigint?"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.core/num-long"
 leaf fn 8 "mmap/i64!"
 inline vs.core/wasm-mem-bits64
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

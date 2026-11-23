@@ -1,0 +1,9 @@
+vs-record 1
+name vs.core/prog-h-tup-join
+source src/vs/core.vs
+span sha256:71fa7b4327198af98b59a3f93c9ed987f5031fe6e5ad5d89cd6631a30675ba8d 77
+order 1397
+module fn fn.wasm sha256:de7eb73f6e551b2d4b0eaccf21a65cf68f5a7c6e98c03cbade927f8402d78662 629 kind=1
+leaf fn 0 "values-equal"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

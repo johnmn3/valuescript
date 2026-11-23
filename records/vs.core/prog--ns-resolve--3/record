@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--ns-resolve--3
 source src/vs/core.vs
 span sha256:093cc7369f031d1ac678890632605640d81a4d5dd6ab35a52f1f49bf35492beb 68
-order 1804
+order 969
 module fn fn.wasm sha256:b69bb80dc7c5aeaa48d748f39e8f726ba94d90ba0025cf1ffa1e88bf2a06b5ae 852 kind=1
 leaf fn 0 "vs.core/prog--the-ns--1"
 leaf fn 1 "vs.core/rt-ns-name"
@@ -14,4 +14,4 @@ leaf fn 6 "vs.core/prog-h-resolve-in"
 leaf fn 7 "vs.core/prog-h-cast-error"
 inline vs.core/prog-h-ns-resolve
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

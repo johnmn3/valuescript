@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-synth-type-companions
 source src/vs/analyzer.vs
 span sha256:38dfceabc69299b50ce8d6e1d8c2e22006a10187f57a486031705014ef93b769 1801
-order 701
+order 705
 module fn fn.wasm sha256:a250f53df671e1050f97bb8c7ed6e72452bfa47ec349f96c6a65d77beddfd9a7 2375 kind=1
 module clo-f5e77e65392d0300 clo-f5e77e65392d0300.wasm sha256:f98b91a1a82ecb0f6a9188fd83347292dda6c61cac59912fdd2906437455df11 1081 kind=1 cid=clo-f5e77e65392d0300 capc=0 argc=1
 leaf fn 0 "vs.analyzer/wit-kind"
@@ -40,4 +40,4 @@ leaf clo-f5e77e65392d0300 4 "vs.analyzer/wit-name"
 inline vs.analyzer/vs-is-wit-primitive
 inline vs.analyzer/vs-kw
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

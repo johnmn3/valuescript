@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-has-recur?
 source src/vs/analyzer.vs
 span sha256:7634066825876587135e64bdbcd63796dc9d52ef8d07711897171908f11cc353 554
-order 1221
+order 1225
 module fn fn.wasm sha256:e82c0acf0d9d3bcaa2c5fa6d66d27c8a7548be9147b05b0cc314120a1ae1e7eb 3296 kind=1
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "form-count"
@@ -20,4 +20,4 @@ leaf fn 12 "quote"
 inline vs.analyzer/lu-coll?
 inline vs.analyzer/lu-hn
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

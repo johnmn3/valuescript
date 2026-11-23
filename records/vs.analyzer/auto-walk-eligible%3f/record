@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/auto-walk-eligible?
 source src/vs/analyzer.vs
 span sha256:071784aeeae658b94d42c3025b35ff8c6249e1d85375d661483771005aa1fe1f 1450
-order 623
+order 627
 module fn fn.wasm sha256:5d45af741f0404a81ea63fae30bb6e2d475e496af2175b7b355c287c7d4108d6 2958 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-parent"
 leaf fn 1 "vs.analyzer/opt-allow-unresolved"
@@ -33,4 +33,4 @@ leaf fn 25 "vs.analyzer/auto-walk-off?"
 inline vs.analyzer/f1-on?
 inline vs.analyzer/f5-on?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

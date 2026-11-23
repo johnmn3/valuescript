@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-helper-text
 source src/vs/analyzer.vs
 span sha256:74f8e40fffe8890d2b5fcf09bca92d6b30dd350300fdd772be544d521f6a4486 421
-order 433
+order 437
 module fn fn.wasm sha256:a3b85fb9a9bb92db41b0d7f30eea8f1d4451efb0d184921696f0bc4d770df4b2 1521 kind=1
 leaf fn 0 "vs.analyzer/rd-fc-on"
 leaf fn 1 "lookup-value"
@@ -37,4 +37,4 @@ leaf fn 29 "vs.analyzer/rd-tpl-22"
 leaf fn 30 ""
 inline vs.analyzer/rd-cat4
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

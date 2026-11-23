@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-par-stat!
 source src/vs/core.vs
 span sha256:85f1a70c003140e4414af219e5a85afdc10cadf8039391a07c77b2e1db9f313c 128
-order 1713
+order 891
 module fn fn.wasm sha256:87dc5bd548352920caa467c0e6c25476df010f5d71d9265a5db04976d4dc943e 730 kind=1
 module clo-20f0692088c3e679 clo-20f0692088c3e679.wasm sha256:61037bb0a77cde89ec2a623878cbf60cc96c14543a065137144dcf69376ed5b3 1494 kind=1 cid=clo-20f0692088c3e679 capc=1 argc=1
 leaf fn 0 " vs-par-stats"
@@ -36,4 +36,4 @@ leaf clo-20f0692088c3e679 18 "vs.core/rt-call3"
 inline vs.core/prog--assoc--3
 inline vs.core/prog-h-par-place
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

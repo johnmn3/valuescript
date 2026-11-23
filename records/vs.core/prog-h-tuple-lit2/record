@@ -1,0 +1,22 @@
+vs-record 1
+name vs.core/prog-h-tuple-lit2
+source src/vs/core.vs
+span sha256:cfaa73116d5f1d83b5c27687756cf3c9d223992b1b11ac4c1306a049d087ce0f 232
+order 1401
+module fn fn.wasm sha256:46062a9061f2817b42ba4e07648e666a1954f67d496573c46c9a9a8ec94ecf20 1906 kind=1
+leaf fn 0 "vs.core/rt-nkind"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/rt-vec0"
+leaf fn 3 "vs.core/rt-vconj-lin"
+leaf fn 4 "vs.core/prog-h-tup-key"
+leaf fn 5 "vs.core/rt-var-find"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/prog-h-tuple-shape"
+leaf fn 8 "vs.core/rt-struct-alloc-t"
+leaf fn 9 "vs.core/rt-struct-set-mut"
+inline vs.core/prog--vector--2
+inline vs.core/prog-h-tup-class
+inline vs.core/prog-h-tup-join
+inline vs.core/prog-h-tup-new
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

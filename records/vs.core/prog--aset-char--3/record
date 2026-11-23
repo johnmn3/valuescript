@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--aset-char--3
 source src/vs/core.vs
 span sha256:ade4eadf145da34558338997bc979916d6cea4dfef10057e1d75822c3be5ba03 73
-order 2986
+order 1750
 module fn fn.wasm sha256:1bd193d49c0c0561852db47a37ff4abb5068b051fa4e5da235cdc0bb7073eb8e 1247 kind=1
 leaf fn 0 "vs.core/rt-char?"
 leaf fn 1 "vs.core/rt-char-of-code"
@@ -24,4 +24,4 @@ leaf fn 16 "throw-error"
 inline vs.core/prog--aset--3
 inline vs.core/prog--char--1
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

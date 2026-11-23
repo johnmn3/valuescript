@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-atom-meta-swap!
 source src/vs/core.vs
 span sha256:ab442a296eed25c0d58d405a58eedfd58abe25c37a6e6fab2af5aef46e677105 735
-order 1465
+order 723
 module fn fn.wasm sha256:f6077f54a22d39575c5125885bbada4c0d66ba424ce3240d1a7b95d60cea479c 1590 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
@@ -24,4 +24,4 @@ leaf fn 16 "throw-error"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-state-cap-exhausted
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

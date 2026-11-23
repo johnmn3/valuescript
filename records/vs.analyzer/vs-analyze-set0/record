@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-analyze-set0
 source src/vs/analyzer.vs
 span sha256:c1b64f9826f566d9f748479ffe6ed5e6d68e62beb9973de8e3506117a87bc14c 561
-order 27
+order 31
 module fn fn.wasm sha256:1008209196015324911d7617acf510b3081c217ff3c6ef33f1fbe6051d8334f6 999 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.analyzer/vs-analyze-child"
 leaf fn 8 "vs.analyzer/reader-accum-push"
 leaf fn 9 "vs.analyzer/form-vec"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

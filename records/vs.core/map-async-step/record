@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/map-async-step
 source src/vs/core.vs
 span sha256:a5b05464be85bc70d510fe74605ac6134ed562cdcfdb21963de6834fb1bb6011 260
-order 259
+order 119
 module fn fn.wasm sha256:08fafec8806a1c03f514037208e098467d2d691bbfc9c44df164243b57e805bb 472 kind=1
 module clo-6cf38fa4c62b3796 clo-6cf38fa4c62b3796.wasm sha256:a848f601bccbf376daeae6f25656faf03e329734fcf7560d7b58a7e8bbdb2dd4 1793 kind=1 cid=clo-6cf38fa4c62b3796 capc=1 argc=1
 leaf fn 0 "vs.core/async-iter-next"
@@ -24,4 +24,4 @@ leaf clo-6cf38fa4c62b3796 12 "vs.core/async-iter-yield"
 inline vs.core/async-iter-end
 inline vs.core/strict-equal?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

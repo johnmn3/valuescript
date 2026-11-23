@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/native-cell-read
 source src/vs/analyzer.vs
 span sha256:3627c7e39b4fc282683b2bcd188d5bf376dd08429b7580b2d76392cc3cc4459c 144
-order 1027
+order 1031
 module fn fn.wasm sha256:263c9288a75a643f685b343c89b9c7cf356e463f19dc2a7f19bf966bfcaeb1dd 574 kind=1
 leaf fn 0 "prog-h-cell-get"
 leaf fn 1 "vs.core"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.analyzer/reader-accum-push"
 leaf fn 8 "vs.analyzer/make-list"
 inline vs.analyzer/accumulator-2
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

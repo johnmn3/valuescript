@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-fc-ok?
 source src/vs/analyzer.vs
 span sha256:772b651c8aa1882d72b79ad87a219da623a674aaeb67c3cef3c058b6edaa26e8 155
-order 536
+order 540
 module fn fn.wasm sha256:9807600a95d8a6999ac0468fed25573526d6b522a3c66bd163a0119b65c5d96e 682 kind=1
 leaf fn 0 "vs.analyzer/rd-core-ok?"
 leaf fn 1 "conj!"
@@ -15,4 +15,4 @@ leaf fn 7 "reduced?"
 leaf fn 8 "map"
 leaf fn 9 "if"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

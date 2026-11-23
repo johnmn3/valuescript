@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-self-cell-fn?
 source src/vs/analyzer.vs
 span sha256:d9338650378b121cedfc0a858c478d785f4a15c3850c24ec76ea586df828b428 177
-order 1070
+order 1074
 module fn fn.wasm sha256:57d7c874368e6706b98c49dc39a60e53af90ea031b8cadd5747d4281b3620dba 1333 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.analyzer-scope/sc-fn?"
 leaf fn 5 "vs.analyzer-scope/sc-parent"
 inline vs.analyzer/cljs-scope-in-fn?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

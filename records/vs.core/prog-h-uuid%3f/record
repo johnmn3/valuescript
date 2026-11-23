@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-uuid?
 source src/vs/core.vs
 span sha256:eb71011f04e1d8810bb0b1ba2673b4cb8d421797e61fb29142d37414041d9abc 124
-order 2088
+order 1170
 module fn fn.wasm sha256:3c9eb0f5a40be0e9009cd24d5b93a6a2bcbb8bf35a0264efc9ff2eb0da62f434 681 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "java.util.UUID"
 leaf fn 6 "values-equal"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

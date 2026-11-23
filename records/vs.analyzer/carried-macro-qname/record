@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/carried-macro-qname
 source src/vs/analyzer.vs
 span sha256:caa8313e9d3690bfb5fd2ba3ab4d249d429da814b5f3d9d72478e2a318afea3b 455
-order 147
+order 151
 module fn fn.wasm sha256:c72e298fb272053673587f23e7a89be4e7ae7bab34ed300c75d6498891e5758c 1958 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-lookup"
 leaf fn 1 "vs.analyzer-scope/nsc-resolve-refer"
@@ -12,4 +12,4 @@ leaf fn 4 "str"
 leaf fn 5 "vs.macros/carried-macro?"
 inline vs.analyzer/local-head?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

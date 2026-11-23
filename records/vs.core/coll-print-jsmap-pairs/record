@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/coll-print-jsmap-pairs
 source src/vs/core.vs
 span sha256:94b4beb40a45eb879d3697cb706feadcfd2be309a12387fa2c85b192c30a1468 375
-order 322
-module fn fn.wasm sha256:a757e1900d47515a71095d74d3f9df2e72cb1a6f49ab5ff5877e9a39d4731359 870 kind=1
+order 159
+module fn fn.wasm sha256:3029254902a0bcd0e0bd383d126c57049f2d69748f38f688463270f0064332c1 1236 kind=1
 leaf fn 0 ""
 leaf fn 1 "alength"
 leaf fn 2 "aget"
@@ -13,4 +13,4 @@ leaf fn 5 "vs.core/__vs-strConcat"
 leaf fn 6 "values-equal"
 leaf fn 7 ", "
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

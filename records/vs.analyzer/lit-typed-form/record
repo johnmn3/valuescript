@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lit-typed-form
 source src/vs/analyzer.vs
 span sha256:86c6861176697e6681abbf83fe90fcc6f35e40007fc0ae7a822a41cbce57e256 1058
-order 96
+order 100
 module fn fn.wasm sha256:b6332eb30171575a0f5081aee74d902dc16ed0f48237614f4616cc164cf7580e 2392 kind=1
 leaf fn 0 "vs.analyzer/reader-form-meta-form"
 leaf fn 1 "vs.analyzer/lit-tag-sym"
@@ -17,4 +17,4 @@ leaf fn 9 "values-equal"
 leaf fn 10 "vs.analyzer/lit-elem-ok?"
 leaf fn 11 "vs.analyzer/lit-typed-build"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

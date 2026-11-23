@@ -2,10 +2,10 @@ vs-record 1
 name vs.analyzer/num-param-hint-conv
 source src/vs/analyzer.vs
 span sha256:a03244a888aa14e749f31de1703b80f778ec6a95b7251a42019b5c394f45c27c 186
-order 116
+order 120
 module fn fn.wasm sha256:6846d2a83eb131b0920100eaf4dfc9af3137480e94b034f45091739a4a8a5bc4 880 kind=1
 leaf fn 0 "long"
 leaf fn 1 "values-equal"
 leaf fn 2 "double"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

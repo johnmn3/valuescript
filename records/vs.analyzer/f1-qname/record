@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-qname
 source src/vs/analyzer.vs
 span sha256:829c1e1f9ce7fc35849de756ad49a5d93929c89f3250d2f8d22ce479c00dbe2d 591
-order 247
+order 251
 module fn fn.wasm sha256:0de6dc42a6b4401151ab5a8eb2a4af52433d4a54c0ae7e9d4ce7af5bc6bdfb7b 2367 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
@@ -26,4 +26,4 @@ leaf fn 18 "clojure.string"
 inline vs.analyzer/f1-core-qnorm
 inline vs.analyzer/f1-stock-ns
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

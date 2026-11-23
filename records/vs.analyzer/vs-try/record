@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-try
 source src/vs/analyzer.vs
 span sha256:0475637812fe85db3c42aa05fa0f0d6dc080e8eac58c901f20a4ad7ac422da7f 210
-order 150
+order 154
 module fn fn.wasm sha256:4ffe64958e6ca9b231d24276690ef8758ad2456319382673d6194ed394b0bd32 606 kind=1
 leaf fn 0 "vs.analyzer/try-refusal"
 leaf fn 1 "java.lang.IllegalArgumentException"
@@ -10,4 +10,4 @@ leaf fn 2 "vs.analyzer/ns-op-throw"
 leaf fn 3 "vs.analyzer/vs-analyze"
 leaf fn 4 "vs.analyzer/vs-try-core"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

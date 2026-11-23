@@ -1,0 +1,8 @@
+empty?
+get
+map
+seq
+vs.interop/class-for
+vs.interop/class?*
+vs.interop/direct-supers
+vs.macros/defn-core

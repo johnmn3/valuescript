@@ -9,8 +9,8 @@ vs-pos 1 relative
 1337 2 3 5 3 37
 1347 2 2 3 4 91
 1348 2 4 12 4 89 vs.core/prog-h-throwable
-1391 2 2 3 4 91
-1399 0 0 0 0 0
+1389 2 2 3 4 91
+1397 0 0 0 0 0
 == clo-fe2e7137833f0e32
 vs-pos 1 relative
 325 2 2 48 2 70 vs.core/prog-h-struct-keys

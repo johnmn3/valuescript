@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-after
 source src/vs/analyzer.vs
 span sha256:2a26dd5bea11c08e111c0ff85d84fdad961c4ba6a15d4483558daa18735fd6b9 186
-order 1227
+order 1231
 module fn fn.wasm sha256:17cea15de269e9c24c75759ff9b7966c9908c60df581779ea2560d1cd27088d6 960 kind=1
 leaf fn 0 "lu__ret"
 leaf fn 1 "str"
@@ -20,4 +20,4 @@ inline vs.analyzer/accumulator-2
 inline vs.analyzer/lu-drops-onto
 inline vs.analyzer/lu-sym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-for-expand
 source src/vs/analyzer.vs
 span sha256:82aa458825c92438f1a6990679c3f862f42f20711643f68fd4868990b159351b 558
-order 1063
+order 1067
 module fn fn.wasm sha256:504327ba48e97095f8f2eed3a5b526a88d7f465cd327ce17a837f8595645560c 1861 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "vs.analyzer/reader-accum-new"
@@ -26,4 +26,4 @@ inline vs.analyzer/accumulator-3
 inline vs.analyzer/cljs-for-coll
 inline vs.analyzer/cljs-seq-sym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

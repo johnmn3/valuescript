@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-takedrop-nonfinite
 source src/vs/core.vs
 span sha256:dbc51890a8ebc58990323765637c4d0a246698c6d9d3ed0f9829dc977dad2fdd 202
-order 371
+order 180
 module fn fn.wasm sha256:6810767ad32ce6618badf2f7152caf33e13400d084939424cee8d8a19abf10fd 849 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
@@ -10,4 +10,4 @@ leaf fn 2 "vs.core/rt-list0"
 leaf fn 3 "vs.core/rt-num"
 inline vs.core/prog--pos?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

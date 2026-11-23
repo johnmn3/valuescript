@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wasm-module-forms
 source src/vs/analyzer.vs
 span sha256:d1b7c7e880fe2dc65e314dcf5b5d2c0acc0f5079da2a26f0b2e69e16fb9bf3f5 1032
-order 777
+order 781
 module fn fn.wasm sha256:fa737149e0a63df285504654b81e620aedff9b90f4dcc85164e5e681817c62d2 11623 kind=1
 leaf fn 0 "vs.analyzer-scope/nsmod-from"
 leaf fn 1 "vs.analyzer-scope/nsmod-ns"
@@ -40,4 +40,4 @@ inline vs.analyzer/vs-foreign-bytes
 inline vs.analyzer/wm-export-names
 inline vs.analyzer/wm-sig
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@
 vs-pos 1 relative
 376 2 2 12 2 37
 399 2 2 3 6 83
-401 2 3 13 3 30 vs.analyzer/leg-nest-cut
+401 2 -4 13 -4 42 vs.analyzer/leg-nest-cut
 903 2 2 3 6 83
 905 2 4 15 4 38
 928 2 4 10 4 39

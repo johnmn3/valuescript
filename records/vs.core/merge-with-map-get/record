@@ -1,11 +1,13 @@
 vs-record 1
 name vs.core/merge-with-map-get
 source src/vs/core.vs
-span sha256:4942b29c5270b167ed076731a533a84f149966b99e3fb2371e86e5d8a6cceeaf 309
-order 35
-module fn fn.wasm sha256:ce1eeb0d4d946335cb08b07eb7814ec2d62deed50d0365f093e00b4ac2a95cbf 1813 kind=1
+span sha256:f70af8068d627e5263d34baeffb000d156ae94170b38a93f7e884e716afe80b0 353
+order 17
+module fn fn.wasm sha256:3dc6af7e87b9807e3b6550b20158e897c25160ce3a1e593b244d07a85a3aff6e 1966 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/__vs-amGetArm"
-leaf fn 2 "vs.core/hash-map-get-arm"
+leaf fn 2 "vs.core/prog-h-tuple?"
+leaf fn 3 "vs.core/rt-hm-get3"
+leaf fn 4 "vs.core/hash-map-get-arm"
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

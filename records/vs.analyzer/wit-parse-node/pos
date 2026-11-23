@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-332 2 -25 23 -25 54
-353 2 -21 13 -21 27
-366 2 -25 23 -25 54
+332 2 -5 15 -4 88 vs.analyzer/vs-compile-error!
+338 2 -21 13 -21 27
+352 2 -5 15 -4 88 vs.analyzer/vs-compile-error!
 367 0 0 0 0 0

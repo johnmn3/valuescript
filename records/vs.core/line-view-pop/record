@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-view-pop
 source src/vs/core.vs
 span sha256:1f66077b3e0230971bda2f0ad878dd7e158301a8881ec8bb687480b45bb63112 199
-order 2676
+order 1522
 module fn fn.wasm sha256:c782e102f4b6b0401c549d6b513cec5c0e2e0f94ecd9c081c7e845ba42d6077d 966 kind=1
 leaf fn 0 "vs.core/line-view-count"
 leaf fn 1 "values-equal"
@@ -22,4 +22,4 @@ leaf fn 14 "vs.core/rt-vpop"
 inline vs.core/line-view-vec
 inline vs.core/prog-h-throwable
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

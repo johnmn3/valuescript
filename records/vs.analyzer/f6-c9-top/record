@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-c9-top
 source src/vs/analyzer.vs
 span sha256:44a18a2c5e0a2598c05461773a160ac35c994817ec3afcbfd0ee0e15ce6da653 125
-order 622
+order 626
 module fn fn.wasm sha256:3a7386138f42b0b13ecf96044913b42ab35165a0d1e5bb537355ebd12915adee 626 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/make-vector"
@@ -11,4 +11,4 @@ leaf fn 3 "vs.analyzer/f6-direct-top"
 leaf fn 4 "js-nth"
 inline vs.analyzer/f1-locals0
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

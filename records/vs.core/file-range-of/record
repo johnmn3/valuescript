@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/file-range-of
 source src/vs/core.vs
 span sha256:07f83af771a857dcc3231ed096ea1c2577021f7c9a39351062e02e5403954558 344
-order 2551
+order 1445
 module fn fn.wasm sha256:b12063ddcfd96a9abe11bf7ec4340aa0c0c6930c7eeb71624009979235c4a2c2 639 kind=1
 module clo-fdb7ac5aabbe8f83 clo-fdb7ac5aabbe8f83.wasm sha256:6682b9b9de242759727f8d543fa7af5f2b5765fbde04ee51f2d1601e53967951 928 kind=1 cid=clo-fdb7ac5aabbe8f83 capc=2 argc=0
 module clo-598455a52ce57f93 clo-598455a52ce57f93.wasm sha256:847da22d77f3c82165644757dee0afa8be7573356a5629619172851bf0cc14ea 341 kind=1 cid=clo-598455a52ce57f93 capc=1 argc=0
@@ -28,4 +28,4 @@ leaf clo-fdb7ac5aabbe8f83 11 "vs.core/rt-struct-set-mut"
 leaf clo-598455a52ce57f93 0 "wasi/close"
 inline vs.core/file-range
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

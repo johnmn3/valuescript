@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-analyze-defmacro
 source src/vs/analyzer.vs
 span sha256:3b748f77a8f5b705f1e2bb0bfe3866e8f23d4ebeb25dea87fe6c5cf0b6e7dae7 1706
-order 86
+order 90
 module fn fn.wasm sha256:0ac47dd723e73743eb6d2517907817c43ca1a621a5d2b16c429b09302242972f 1623 kind=1
 leaf fn 0 "vs.analyzer/ses-saw-defmacro"
 leaf fn 1 "lookup-value"
@@ -31,4 +31,4 @@ leaf fn 23 "vs.analyzer/vs-analyze"
 inline vs.analyzer/kw-map-form
 inline vs.analyzer/user-def-meta?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

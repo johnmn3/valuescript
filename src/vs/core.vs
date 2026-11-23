@@ -5242,6 +5242,11 @@
   ;; string tests ahead of the vector arm, MEASURED ~4 % of the vanilla 1BRC fold)
   (if (if (= (type-byte c) 18) (rt-int32? i) false)
    (vector-nth2 c i)
+  ;; a tuple at an INT32 index next (C11: a small vector as one block, prog-h-tuple-lit<n>): its field, no walk down the
+  ;; text / view / lazy arms (MEASURED CP17 2026-11-23: 4 nth of a tuple 485-506 B and 17-32 us a row against a vector's
+  ;; 229 B and 11-13 us, specs/fold-fix/probes/c11/door2.vs)
+  (if (if (= (type-byte c) 26) (if (rt-int32? i) (prog-h-tuple? c) false) false)
+   (tuple-nth c i)
   (if (if (rt-num? i) (rt-bigint? i) true)
     (coll-nth-index-error i)
     (if (rt-text? c)
@@ -5269,7 +5274,7 @@
           (if (prog-h-ea? c)
             (prog-h-ea-nth c i (rt-nil) false)   ;; an eventually-linear array (L09 C11)
             (let [f (prog-h-nth-method c)]
-              (if (rt-nil? f) (coll-nth-checked c i nil) (rt-call2 f c i))))))))))))   ;; an Indexed deftype: its own nth (prog-h-nth-method)
+              (if (rt-nil? f) (coll-nth-checked c i nil) (rt-call2 f c i)))))))))))))   ;; an Indexed deftype: its own nth (prog-h-nth-method)
 (defn prog--nth--3 [c i d]
   (if (if (= (type-byte c) 18) (rt-int32? i) false)   ;; a kernel VEC at an INT32 index first (as prog--nth--2)
    (if (if (< i 0) true (if (< i (rt-vcount c)) false true)) d (vector-nth2 c i))
@@ -17411,7 +17416,7 @@
 ;; class holding both (1 and 5 join to 5; any 0 is 0)
 (defn prog-h-tup-class [e]
   (if (= (rt-nkind e) 0)
-    (if (< e -2147483648) 5 (if (< 2147483647 e) 5 1))
+    (let [h (bit-shift-right e 31)] (if (= h 0) 1 (if (= h -1) 1 5)))   ;; the int range by its sign word: no wide constant
     0))
 (defn prog-h-tup-join [a b]
   (if (= a b) a (if (= a 0) 0 (if (= b 0) 0 5))))

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-string--re-quote-replacement
 source src/vs/core.vs
 span sha256:e709f6eb75df4654264a0beac401ccb68e4fb064109a53cdf57907a0a6e87c1c 405
-order 2335
+order 1285
 module fn fn.wasm sha256:3b555d63605fe077bc4b601688052219cfb9ea56e85ef293ecede82fb7146595 1357 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"
@@ -21,4 +21,4 @@ leaf fn 13 "vs.core/rt-str-all"
 inline vs.core/prog-h-cs-acc-str
 inline vs.core/prog-h-cs-char-at
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

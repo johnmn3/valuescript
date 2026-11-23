@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--peek--1
 source src/vs/core.vs
 span sha256:fdb3817a777880d67bcce2c3e28608f74ff67c2c6bb352064a3d691a2d2ea553 671
-order 417
+order 215
 module fn fn.wasm sha256:360676d4d37f76ca66af25cc8a62d8ebfd6d098539926e75218360ced53ee6d8 2217 kind=1
 leaf fn 0 "clojure.lang.IPersistentStack"
 leaf fn 1 "peek"
@@ -32,4 +32,4 @@ leaf fn 24 "vs.core/rt-seqat"
 leaf fn 25 "vs.core/rt-call1"
 inline vs.core/prog-h-not-stack
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

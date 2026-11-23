@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/auto-walk-analyze
 source src/vs/analyzer.vs
 span sha256:ab4bc37a4400e18e3737d8fae223dc83ec3b10e553c9214b1c14c482a8aec5aa 1149
-order 625
+order 629
 module fn fn.wasm sha256:471e6342e6e3043fdecb9c66d4eade4b74424aa99102a36cc7c3a5fe263b33a6 3438 kind=1
 leaf fn 0 "vs.analyzer/auto-walk-busy"
 leaf fn 1 "lookup-value"
@@ -39,4 +39,4 @@ inline vs.analyzer/f1-on?
 inline vs.analyzer/f5-on?
 inline vs.analyzer/f6-c9-top
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

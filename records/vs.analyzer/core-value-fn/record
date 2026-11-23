@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/core-value-fn
 source src/vs/analyzer.vs
 span sha256:095d69e3a651ed0c035c2e55b9e346c3667bb9b458327b0cafde87396cc021d5 227
-order 67
+order 71
 module fn fn.wasm sha256:20f039d508df96707222d90796098b2372af3bf0e8c42e2e6f432f6bf0ecf156 892 kind=1
 leaf fn 0 "print-method"
 leaf fn 1 "values-equal"
@@ -14,4 +14,4 @@ leaf fn 6 "default-data-readers-map"
 leaf fn 7 "Inst"
 leaf fn 8 "inst-protocol"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

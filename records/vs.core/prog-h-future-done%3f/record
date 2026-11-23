@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-future-done?
 source src/vs/core.vs
 span sha256:5f59ef783cd61e151327f5df125b46a1df331931c41aba1628a6c00b326eb0f7 494
-order 1401
+order 679
 module fn fn.wasm sha256:ded122f921640eaff6bca9c81869d6826ba350ed9ccffc73cc03295392547312 1746 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
@@ -19,4 +19,4 @@ inline vs.core/prog-h-slot-settled?
 inline vs.core/prog-h-vfuture-slot
 inline vs.core/prog-h-vfuture?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

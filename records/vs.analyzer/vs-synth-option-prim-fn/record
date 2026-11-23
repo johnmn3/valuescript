@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-synth-option-prim-fn
 source src/vs/analyzer.vs
 span sha256:c71daf7d6d59eb0dfe984d942321615cd4225f0d110be2a0d1a5fe747cc399a0 1241
-order 648
+order 652
 module fn fn.wasm sha256:bdcc2cbf33b522eeefd408dd6401419f893f5ed418aace6190d6a5354f9a1850 1519 kind=1
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"
@@ -34,4 +34,4 @@ leaf fn 26 "vs.analyzer/accumulator-4"
 leaf fn 27 "let"
 leaf fn 28 "defn"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

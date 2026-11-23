@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-set--rename
 source src/vs/core.vs
 span sha256:53ce4524d0f298f01edb21c118b8746047bc86369cc761dffa5338ee00552ec2 265
-order 2345
+order 1294
 module fn fn.wasm sha256:17873b13387d63aad5bb43575c3de2e5fd2e0820b3c4be9551f57e7162a6f8e3 797 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil"
@@ -16,4 +16,4 @@ leaf fn 8 "vs.core/prog--clojure-set--rename-keys"
 leaf fn 9 "vs.core/prog--conj"
 inline vs.core/prog--hash-set--0
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

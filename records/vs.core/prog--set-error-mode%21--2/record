@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--set-error-mode!--2
 source src/vs/core.vs
 span sha256:314f641ef5e952ac7ecc47dd136f52c11ae17f3bcb976dfe1c1608e0a878dce0 68
-order 1649
+order 857
 module fn fn.wasm sha256:4898e205a272919862bdd19cdb583bd0fb680c2a6723de476c49acd47649f2d3 860 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
@@ -16,4 +16,4 @@ leaf fn 8 "vs.core/prog-h-atom-meta-assoc!"
 leaf fn 9 "vs.core/rt-nil"
 inline vs.core/prog-h-agent-opt!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

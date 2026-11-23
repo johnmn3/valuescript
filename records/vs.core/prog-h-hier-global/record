@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hier-global
 source src/vs/core.vs
 span sha256:755d88578d293b4e1326a299216264688a34c2492b64c836de8fd3b93d781913 55
-order 2101
+order 1174
 module fn fn.wasm sha256:9816aa06a5139cd98f3c2d9ae751df36191b17d791f59d4bfcb8d971d506aeab 712 kind=1
 leaf fn 0 " vs-hierarchy-atom"
 leaf fn 1 "vs.core/rt-var-find"
@@ -17,4 +17,4 @@ leaf fn 9 "vs.core/rt-var-put-absent!"
 leaf fn 10 "vs.core/deref"
 inline vs.core/prog-h-hier-atom
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

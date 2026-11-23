@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-eager?
 source src/vs/analyzer.vs
 span sha256:47c2aacf222575f8eb29b4b445e751c10ae89f88fcf935cf8992ed26d19ee8ad 175
-order 1195
+order 1199
 module fn fn.wasm sha256:add20b85455367810cd95b30fe393a529d0abf42452f86a141f9bc46b17dd76f 1438 kind=1
 leaf fn 0 "do"
 leaf fn 1 "values-equal"
@@ -17,4 +17,4 @@ leaf fn 9 "not"
 leaf fn 10 "case"
 leaf fn 11 "throw"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

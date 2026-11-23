@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--future-call--1
 source src/vs/core.vs
 span sha256:0c85f18d5ea9ba27e7e2a59fa8a13d45e56bde783fa5778cef0d7a09a10e81c6 55
-order 2412
+order 1341
 module fn fn.wasm sha256:c3710cf6ea49c28019adc881a3a177bc6d07b39d3be9d80c30f8c2749c12a3ba 1244 kind=1
 leaf fn 0 "vs.core/prog-h-pool-closed?"
 leaf fn 1 "java.util.concurrent.RejectedExecutionException"
@@ -20,4 +20,4 @@ leaf fn 12 "vs.core/prog-h-vfuture-from-slot"
 leaf fn 13 "vs.core/prog-h-vfuture-force"
 inline vs.core/prog--thread-future
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,9 +2,9 @@ vs-record 1
 name vs.core/char-upper-case
 source src/vs/core.vs
 span sha256:22b737f48729c189b7d99becffa9441e79f45407c56a77e193861310a570dc64 69
-order 2319
+order 1269
 module fn fn.wasm sha256:c7b4c5494750035da7796325eef89ba79efc4d625ca5a4f061833d1d780c5176 407 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/prog-h-cs-case"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

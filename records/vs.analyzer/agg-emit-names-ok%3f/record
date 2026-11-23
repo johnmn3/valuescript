@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-emit-names-ok?
 source src/vs/analyzer.vs
 span sha256:e53cd642f9df27bcf9eb650a36bf1419f0ff0f9ba70080539f968e271288f03c 349
-order 338
+order 342
 module fn fn.wasm sha256:4d805341a5baab7cba4a20a873038f785791fa72368c822a3e04369c0e4cb0dc 1379 kind=1
 leaf fn 0 "let"
 leaf fn 1 "vs.reader-host/sym"
@@ -17,4 +17,4 @@ leaf fn 9 "def"
 leaf fn 10 "fn"
 inline vs.analyzer/f1-bare-ok?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

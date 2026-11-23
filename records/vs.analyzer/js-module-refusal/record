@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/js-module-refusal
 source src/vs/analyzer.vs
 span sha256:f1daa711a346e5805c55e404b1247f73270d4ffe9097df482c2c206a9ed1c178 453
-order 155
+order 159
 module fn fn.wasm sha256:64c56495a6eac0b184e043b1370875702c2f35784957efa4846b70f6868c34d1 976 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-js-modules"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
@@ -17,4 +17,4 @@ leaf fn 9 " (vs/docs/architecture.md)"
 leaf fn 10 "str"
 leaf fn 11 "vs.analyzer/ns-op-throw"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

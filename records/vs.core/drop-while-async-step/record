@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/drop-while-async-step
 source src/vs/core.vs
 span sha256:b7ef8e4d1179f6d9a6705dd0dba873c4cd0e8e5ffd485c5acaede21e078646b3 499
-order 255
+order 115
 module fn fn.wasm sha256:56b317c7dc1d158e99a45026561878c6c849b41413264fa1bb144f3aa4af1b30 472 kind=1
 module clo-16e0edea1c7b41c9 clo-16e0edea1c7b41c9.wasm sha256:44acea399bc8abc7b940ed70b0fc6ce3dce32842a1e4afa5d39100ae4c594ed3 4099 kind=1 cid=clo-16e0edea1c7b41c9 capc=1 argc=1
 leaf fn 0 "vs.core/async-iter-next"
@@ -29,4 +29,4 @@ inline vs.core/async-iter-end
 inline vs.core/js-falsy?
 inline vs.core/strict-equal?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

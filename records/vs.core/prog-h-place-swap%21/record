@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-place-swap!
 source src/vs/core.vs
 span sha256:f2f41858fe4bfb98a028c3fdc78a0708df7fc033c78f7b3c7fee65532f314c2a 408
-order 1711
+order 890
 module fn fn.wasm sha256:74acb174af93ce9dce5d9408298674d60fc934c84b57928305df4b66829596d1 1391 kind=1
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-atom-peek"
@@ -23,4 +23,4 @@ leaf fn 15 "vs.core/rt-atom-retire!"
 leaf fn 16 "vs.core/prog-h-state-tail"
 inline vs.core/prog-h-state-pinned-apply
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

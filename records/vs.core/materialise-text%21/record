@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/materialise-text!
 source src/vs/core.vs
 span sha256:9f1f6d8e4457eea6995e826e261deb4b1a94a5678cb69fa766213210d2ae7641 365
-order 2609
+order 1472
 module fn fn.wasm sha256:a4a72e60095c0b386fc40bcba37f5ae4542429097218f1264e8f70f2228fb4bb 2229 kind=1
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "vs.core/rt-atom-peek"
@@ -29,4 +29,4 @@ inline vs.core/deferred-text-range
 inline vs.core/prog--compare-and-set!--3
 inline vs.core/prog--string?--1
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

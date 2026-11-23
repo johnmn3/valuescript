@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-shift-root!
 source src/vs/analyzer.vs
 span sha256:bcae3975fa62665c6b40f91c589e5565e578f76061e3b751e0d02d64bc281335 597
-order 325
+order 329
 module fn fn.wasm sha256:4f021f36bd17158ee3c5f505a37cb3efe9761c25930e5897080ab6cbbe90c8c1 2056 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
@@ -13,4 +13,4 @@ leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 6 "vs.analyzer/agg-shift-note!"
 leaf fn 7 "ns"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

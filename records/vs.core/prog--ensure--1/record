@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--ensure--1
 source src/vs/core.vs
 span sha256:43eba67254d43f65b7a4f7eaf8799e4d7af7fd3de9e44d79cdfe53b44fc915f1 96
-order 1591
+order 811
 module fn fn.wasm sha256:a703273107b029776d8b0dad41d153e2a6f4b94eb54564f447f443d4cc969c31 1052 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
@@ -20,4 +20,4 @@ leaf fn 12 "vs.core/prog-h-txn-val"
 inline vs.core/prog-h-ref-cast
 inline vs.core/prog-h-txn-check
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

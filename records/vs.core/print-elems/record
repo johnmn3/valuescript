@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/print-elems
 source src/vs/core.vs
 span sha256:263ce5c587ce4368d7429b75a5d150bef7919d2e087c52d6fdc541029971f093 396
-order 115
-module fn fn.wasm sha256:6678f8207564b879f30d336ea431f7de192a46bb4f91812ffc45974428fedaa2 730 kind=1
+order 49
+module fn fn.wasm sha256:bacfe26153599f8c02b9a8dbf5e29f85e78a8b14508a41992c48aae173bb07b6 1096 kind=1
 leaf fn 0 "alength"
 leaf fn 1 "values-equal"
 leaf fn 2 ""
@@ -11,4 +11,4 @@ leaf fn 3 "aget"
 leaf fn 4 "vs.core/vs-pr-str"
 leaf fn 5 "vs.core/__vs-strConcat"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

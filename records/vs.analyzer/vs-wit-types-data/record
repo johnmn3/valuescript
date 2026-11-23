@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wit-types-data
 source src/vs/analyzer.vs
 span sha256:a220713c2a764da2611ff5f45ec7b90e5cee61991c0ca9471ac929ff2951a49a 258
-order 795
+order 799
 module fn fn.wasm sha256:e88cb3809d3ea8ff7273604969342cf3b217ebfece6d60c38699c29d529ec68d 741 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
@@ -11,4 +11,4 @@ leaf fn 3 "vs.analyzer/vs-wit-type-data"
 leaf fn 4 "vs.analyzer/accumulator-push"
 leaf fn 5 "vs.analyzer/make-vector"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

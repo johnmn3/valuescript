@@ -20,7 +20,7 @@ vs-pos 1 relative
 677 2 -8 20 -8 108
 685 2 6 7 8 25 when
 686 2 5 5 8 26
-687 2 -6 7 -6 21
+687 2 2 3 10 117
 688 2 -12 11 -12 41 vs.analyzer/vs-kw
 818 2 -11 5 -1 95 cond
 827 2 -8 82 -8 95 vs.analyzer/vs-kw
@@ -30,6 +30,6 @@ vs-pos 1 relative
 1103 2 -6 50 -6 67 vs.analyzer/vs-kw
 1112 2 10 70 10 113
 1123 2 -7 68 -7 110
-1130 2 9 17 10 115
-1137 2 9 5 10 116 vs.analyzer/reader-map
+1130 2 -9 7 -9 19
+1137 2 -9 20 -9 50 vs.analyzer/reader-map
 1148 0 0 0 0 0

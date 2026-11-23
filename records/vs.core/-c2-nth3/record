@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/-c2-nth3
 source src/vs/core.vs
 span sha256:d15d36603ba835494fda75f53b8600ac4c43308459757170557e420dce2ab3eb 576
-order 191
-module fn fn.wasm sha256:f928a9c017368bf8cfe2b3d487c3623a8753bcf7e0af2f713fd7ca119fb7f0a9 3009 kind=1
+order 71
+module fn fn.wasm sha256:3ef1e712bb6ddcee8282fb3addf3e61930d322bb43ead78b5c28e28939791045 3192 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/rt-num?"
 leaf fn 2 "vs.core/rt-nan?"
@@ -27,4 +27,4 @@ leaf fn 19 "aget"
 inline vs.core/nth-list
 inline vs.core/tuple-nth3
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

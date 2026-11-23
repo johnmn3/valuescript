@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--first
 source src/vs/core.vs
 span sha256:3034e33c1b719fd17d9daaca6565b92f13df5c89d452258e81df46e58649dc1e 984
-order 359
+order 169
 module fn fn.wasm sha256:a8277fefe0ec752f9fe1ebc399e36302e1358fc5614b7599c966e09881495a3f 2975 kind=1
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "seq"
@@ -42,4 +42,4 @@ leaf fn 34 "vs.core/prog--first"
 leaf fn 35 "vs.core/vs-first"
 inline vs.core/prog-h-jview
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

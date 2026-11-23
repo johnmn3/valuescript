@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-row-prelude
 source src/vs/analyzer.vs
 span sha256:8262df203b9bb8fe0bcf4c2c6bcbcb99a06081dfb9951b5fcab3e1c506251624 196
-order 521
+order 525
 module fn fn.wasm sha256:24136fe12da6ef08c6fcc7a734b137589fb9a507bee3700bc194e7bcf6f809de 697 kind=1
 leaf fn 0 "(def __row-tk nil) (def __row-mk (fn [a b c d] [a b c d])) "
 leaf fn 1 "(def __row-tk \""
@@ -11,4 +11,4 @@ leaf fn 3 "\") (def __row-mk "
 leaf fn 4 ") "
 leaf fn 5 "str"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

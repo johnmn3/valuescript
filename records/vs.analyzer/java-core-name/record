@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-core-name
 source src/vs/analyzer.vs
 span sha256:9ea170f40042ee648a63f734974302fc11ba465f2cbccf93f067b13083eba21c 791
-order 958
+order 962
 module fn fn.wasm sha256:3c99cf169d0599c7d8506bca28f7f8adfdc55d9f367c9cb12b5091ab8f510508 2655 kind=1
 leaf fn 0 "class"
 leaf fn 1 "values-equal"
@@ -32,4 +32,4 @@ leaf fn 24 "vs."
 leaf fn 25 "vs.analyzer/cljs-lowering?"
 inline vs.analyzer/java-lowering?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

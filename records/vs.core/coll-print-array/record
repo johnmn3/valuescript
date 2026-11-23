@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/coll-print-array
 source src/vs/core.vs
 span sha256:7e1ac950f12aa1b60c0ab3e4823ba64c8d3e6b2693178ba6ad2483a495c4a775 580
-order 323
-module fn fn.wasm sha256:ad75eb99e9cd3cbc6c9f02f1828f08d27a780bda6b83f99e221b529e8443b035 3065 kind=1
+order 160
+module fn fn.wasm sha256:3f0364b468ab3777778837afe5d5a4056a9b5fcd9df55762ec967484cfc48f99 5444 kind=1
 leaf fn 0 "_type"
 leaf fn 1 "aget"
 leaf fn 2 "vector"
@@ -33,4 +33,4 @@ inline vs.core/coll-jsset-tagged?
 inline vs.core/coll-print-jsmap-pairs
 inline vs.core/print-elems
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-cs-text
 source src/vs/core.vs
 span sha256:8ede2bd4467fd7b456070937cee7ec449e832f757fc95b23ff08a0f772d85575 1462
-order 2317
+order 1268
 module fn fn.wasm sha256:d519a3ec4807c1ea4361b4b7344b31a5b0e09f5e528497aa1cc179139658ce24 2634 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "values-equal"
@@ -38,4 +38,4 @@ leaf fn 30 "java.lang.ClassCastException"
 inline vs.core/prog--string?--1
 inline vs.core/prog-h-throwable
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

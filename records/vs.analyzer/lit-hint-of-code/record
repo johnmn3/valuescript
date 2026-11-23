@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lit-hint-of-code
 source src/vs/analyzer.vs
 span sha256:2895d51ab2254fb1d97de72594ecdea710b23d16d76d16f6353ceaa3a8206826 136
-order 102
+order 106
 module fn fn.wasm sha256:1762bf1ed446e2f9177d0405665e19a729cbc36abaea6257cf6ef27d6745ac06 782 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "int32"
@@ -11,4 +11,4 @@ leaf fn 3 "boolean"
 leaf fn 4 "int64"
 leaf fn 5 "ref"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

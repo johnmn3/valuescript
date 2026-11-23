@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--sorted-map--&
 source src/vs/core.vs
 span sha256:96ba2f3462158730b37e65581d763c077815c75a4e146f036ffd9663fe00891e 150
-order 987
+order 459
 module fn fn.wasm sha256:5aaa0fcb5d83ba45d4317b7eade9df2cd28ac629e628cc25a42c0e71fe594eda 664 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/prog--even?"
@@ -10,4 +10,4 @@ leaf fn 2 "vs.core/prog-h-coll-sorted-map"
 leaf fn 3 "vs.core/rt-seqat"
 leaf fn 4 "vs.core/prog-h-coll-sorted-odd"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-fresh-at?
 source src/vs/analyzer.vs
 span sha256:90d11ef746bcc9acdae106a3625a96e0de8400404164b23cca22e599d7c129a6 175
-order 1234
+order 1238
 module fn fn.wasm sha256:91e43381500cd92d097358633e7fc322f0cb9612f5dd2279ab359537d36c1baf 1957 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.analyzer/lu-mentions?"
 inline vs.analyzer/lu-bound-before?
 inline vs.analyzer/lu-hn
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
