@@ -126,7 +126,9 @@
 
 ;; lane D3 unit 2 — THE PULL'S QUOTA (core.vs prog-h-xv-resume): a view's mapcat stage stops its inner reduce at the
 ;; chunk's quota and the next pull resumes it, so one output of an expanding step costs one chunk, not the expansion.
-;; MEASURED before on CP17: 59,165,408 B for the first output below (its bar 1 MB)
+;; MEASURED before on CP17: 59,165,408 B for the first output below (its bar 1 MB). Every answer here is JVM Clojure 1.12.0's
+;; (bench/runs-2026-11-23/d3/unit2/bars-jvm.txt); an unbounded inner input is not pinned — the JVM's step buffers a
+;; whole inner expansion, so (take 5 (sequence (mapcat repeat) [1 2])) never returns there
 (deftest a-view-mapcat-stops-at-the-quota
   (let [n 100000
         [r a] (alloc-bytes (fn [] (first (sequence (mapcat (fn [_] (range n))) [1 2 3]))))]
@@ -136,7 +138,6 @@
     (is (= (concat (range 40) (range 40) (range 40)) (sequence (mapcat (fn [_] (range 40))) [1 2 3])))
     (is (= [0 0 1 0 1 2] (vec (sequence (mapcat range) [1 2 3]))))
     (is (= 300 (count (sequence (mapcat (fn [x] (repeat 100 x))) [1 2 3]))))
-    (is (= [1 1 1 1 1] (vec (take 5 (sequence (mapcat (fn [x] (repeat x))) [1 2])))))
     (is (= [[0 1] [2 0] [1 2]] (vec (sequence (comp (mapcat (fn [_] (range 3))) (partition-all 2)) [1 2]))))
     (is (= [0 0 1 0 1 2 0 1 2 3] (vec (sequence (comp (mapcat range) (mapcat (fn [x] [x]))) [1 2 3 4]))))
     (is (= [0 1 2] (vec (sequence (comp (mapcat (fn [_] (range 100))) (take 3)) [1 2]))))
