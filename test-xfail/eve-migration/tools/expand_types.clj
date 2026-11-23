@@ -10,8 +10,7 @@
 ;;
 ;; usage (mktree.sh runs it): clojure -Sdeps '{:paths [<roots>]}' -M expand_types.clj <src-dir> <ns> ...
 (ns expand-types
-    (:require [clojure.string :as str]
-              [clojure.walk :as walk]))
+    (:require [clojure.walk :as walk]))
 
 (def src-dir (first *command-line-args*))
 (def namespaces (map symbol (rest *command-line-args*)))

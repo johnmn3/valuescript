@@ -6,7 +6,12 @@
 ;; arm), two non-numbers as `=` — and `-` (recorded by kernel_values.py, not graded) for any other pair holding a number
 ;; and for every collection pair. A line `intern <name>` answers `(identical? <name made> <name made again>)`.
 ;;   clojure -M vs/test/eve-kernel/jvm_values.clj < vs/test/eve-kernel/ke2/values.cases > vs/test/eve-kernel/ke2/values.expected
+;; Standalone script (run alone: clojure -M <this file>). The two ignores below cover analyzer artifacts:
+;; ns-less scripts are analyzed as one shared namespace, so a sibling script's requires read as duplicates
+;; of this file's, and jvm_codec.clj's own (def out ...) reads as a redefinition of this file's.
+#_{:clj-kondo/ignore [:duplicate-require]}
 (require '[clojure.edn :as edn] '[clojure.string :as str])
+#_{:clj-kondo/ignore [:redefined-var]}
 (def out (java.io.PrintStream. (java.io.FileOutputStream. java.io.FileDescriptor/out) true "UTF-8"))
 ;; the generators: #gen/vec N, #gen/list N — 0 … N-1; #map/<k> N, #set/<k> N — key i :k<i> (kw), "k<i>" (str), i (num),
 ;; [i] (coll), a map's value i; the -rev forms built in reverse insertion order (equal, built otherwise)

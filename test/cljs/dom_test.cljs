@@ -38,7 +38,7 @@
               (.appendChild app box)
     ;; the button's two attributes are not compared as text: a map's entries come in its own order here, not the
     ;; insertion order of ClojureScript's array maps (docs/cljs-compat/design.md, the measured defects)
-              (is (= (str "<div class=\"box\"><p>hello <b>world</b></p><ul><li>1</li><li>2</li><li>3</li></ul>")
+              (is (= "<div class=\"box\"><p>hello <b>world</b></p><ul><li>1</li><li>2</li><li>3</li></ul>"
                      (subs (.-innerHTML app) 0 (count "<div class=\"box\"><p>hello <b>world</b></p><ul><li>1</li><li>2</li><li>3</li></ul>"))))
               (is (= ["b" "primary" "Go"] [(.getAttribute btn "id") (.getAttribute btn "class") (.-textContent btn)]))
               (is (= 2 (.-length (.-attributes btn))))

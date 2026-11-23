@@ -4,8 +4,7 @@
 ;;
 ;; Run: clojure -M regex_redux.clj < input
 
-(ns regex-redux
-    (:require [clojure.string :as str]))
+(ns regex-redux)
 
 (def patterns
      ["agggtaaa|tttaccct"

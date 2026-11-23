@@ -6,8 +6,7 @@
 ;;
 ;; Run: clojure -M json_roundtrip.clj <input.json>
 
-(ns json-roundtrip
-    (:require [clojure.string :as str]))
+(ns json-roundtrip)
 
 (defn parse-all [s]
       (let [n (count s)
