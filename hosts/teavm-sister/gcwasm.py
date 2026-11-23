@@ -339,13 +339,29 @@ ARRAY_SPECIALS = {("wasm:js-string", "fromCharCodeArray"), ("wasm:js-string", "i
 NOOP_SPECIALS = {("teavm", "decorateException")}
 
 
-def build_adapter(base, adapt, extra_exports=()):
+def js_callable_types(base, max_params=8):
+    """{n: [type indices]} — the image's function types a JavaScript caller can call with n arguments: every param an
+    extern ref (nullable), the result none or one nullable extern ref (JSO's exported functions, defineFunction's)"""
+    out = {}
+    ext = lambda v: (v[0] == "prim" and v[1] == EXTERNREF) or (v[0] == "ref" and v[1] == 0x63 and v[2] == -0x11)
+    for ti, t in enumerate(base["types"]):
+        c = t["c"]
+        if c["k"] != 0x60 or len(c["ps"]) > max_params:
+            continue
+        if all(ext(v) for v in c["ps"]) and (not c["rs"] or (len(c["rs"]) == 1 and ext(c["rs"][0]))):
+            out.setdefault(len(c["ps"]), []).append(ti)
+    return out
+
+
+def build_adapter(base, adapt, extra_exports=(), js_types=None):
     """adapt: [(module, name, typeidx)] — the base's imports to give wasm bodies.
     Returns (adapter wasm bytes, host_imports [(py_name, (params), (results))], export names {(module, name): export})
     Every relayed import calls host function "<module>.<name>" of the converted signature. The adapter also exports
     hold_any / get_any (the anyref handle table), and run_fn1 (call a held one-arg typed function ref on a held object),
     for the host's pump."""
     roots = set(t for _, _, t in adapt)
+    for ts_ in (js_types or {}).values():
+        roots.update(ts_)
     for _, _, t in adapt:
         c = functype_of(base, t)
         for v in c["ps"] + c["rs"]:
@@ -472,6 +488,29 @@ def build_adapter(base, adapt, extra_exports=()):
         uleb(cl.R(fti), body)
         body.append(0x0B)
         funcs.append((own_type([I32, I32], []), [], body, nm))
+
+    # call<n>(f funcref, a0..an-1 externref) -> externref: the image's JS-callable functions called from the host.
+    # wasmtime 45's C API aborts type-checking a host call of a function whose type sits in the image's rec groups
+    # (crates/environ/src/types.rs:1264, measured 04:12 ET); here the call is wasm's: ref.test each candidate type,
+    # ref.cast, call_ref. A function of no candidate type traps (unreachable).
+    for n, cands in sorted((js_types or {}).items()):
+        body = []
+        for ti in cands:
+            body += [0x20, 0, 0xFB, 0x14]
+            sleb(cl.R(ti), body)
+            body += [0x04, 0x40]                     # if
+            for i in range(n):
+                body.append(0x20)
+                uleb(i + 1, body)
+            body += [0x20, 0, 0xFB, 0x16]
+            sleb(cl.R(ti), body)
+            body.append(0x14)
+            uleb(cl.R(ti), body)
+            if not functype_of(base, ti)["rs"]:
+                body += [0xD0, 0x6F]                 # ref.null extern
+            body += [0x0F, 0x0B]                     # return, end
+        body += [0x00, 0x0B]                         # unreachable
+        funcs.append((own_type([FUNCREF] + [EXTERNREF] * n, [EXTERNREF]), [], body, "call%d" % n))
 
     m = bytearray(b"\0asm\x01\0\0\0")
     ts = []
