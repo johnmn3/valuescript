@@ -299,12 +299,30 @@ public final class ModC {
             out.append("  {").append(cstr(fimports.get(i).module())).append(", ").append(cstr(fimports.get(i).name()))
                     .append(", \"").append(sig(ftype(i))).append("\"},\n");
         }
-        out.append("  {0, 0, 0}\n};\nstatic const vsmod_export EXPORTS[] = {\n");
+        out.append("  {0, 0, 0}\n};\n");
+        // an exported import (a re-export) has no address until the load binds it: it is exported as a thunk that
+        // calls through the instance's import slot
+        java.util.Set<Integer> thunked = new java.util.HashSet<>();
+        for (int e = 0; e < m.exportSection().exportCount(); e++) {
+            var ex = m.exportSection().getExport(e);
+            int f = (int) ex.index();
+            if (ex.exportType() != ExternalType.FUNCTION || f >= fimports.size() || !thunked.add(f)) continue;
+            FunctionType t = ftype(f);
+            StringBuilder ps = new StringBuilder(), as = new StringBuilder();
+            for (int k = 0; k < t.params().size(); k++) {
+                ps.append(", ").append(ctype(letter(t.params().get(k)))).append(" a").append(k);
+                as.append(", a").append(k);
+            }
+            out.append("static ").append(ret(t)).append(" xf").append(f).append("(vs_inst *I").append(ps).append(") { ")
+                    .append(t.returns().isEmpty() ? "" : "return ").append(fname(f)).append("(I").append(as).append("); }\n");
+        }
+        out.append("static const vsmod_export EXPORTS[] = {\n");
         int nexp = 0;
         for (int e = 0; e < m.exportSection().exportCount(); e++) {
             var ex = m.exportSection().getExport(e);
             if (ex.exportType() == ExternalType.FUNCTION) {
-                out.append("  {").append(cstr(ex.name())).append(", (void *) ").append(fname(ex.index()))
+                out.append("  {").append(cstr(ex.name())).append(", (void *) ")
+                        .append(ex.index() < fimports.size() ? "x" + fname((int) ex.index()) : fname((int) ex.index()))
                         .append(", \"").append(sig(ftype(ex.index()))).append("\"},\n");
                 nexp++;
             }
@@ -579,10 +597,14 @@ public final class ModC {
             for (int l = type.params().size(); l < locals.size(); l++) {
                 fo.append("  ").append(vol).append(ctype(locals.get(l))).append(" l").append(l).append(" = 0;\n");
             }
+            // Stack slots are never volatile: a catch truncates the operand stack to its try_table's entry height, so a
+            // slot below that height is not written between the setjmp and a longjmp to it (Wasm validation keeps the
+            // body above its entry height), which C 7.13.2.1 makes determinate, and a slot above it is dead after the
+            // catch, which writes its payload there. Only the locals can change inside the body and be read after it.
             for (int ki = 0; ki < 5; ki++) {
                 char k = "ilfdr".charAt(ki);
                 for (int d = 0; d < maxSlot[0][ki]; d++) {
-                    fo.append("  ").append(vol).append(ctype(k)).append(" s").append(k).append(d).append(";\n");
+                    fo.append("  ").append(ctype(k)).append(" s").append(k).append(d).append(";\n");
                 }
             }
             fo.append(code).append("}\n\n");
@@ -922,6 +944,25 @@ public final class ModC {
         // consistent __atomic builtins on the guest's memory, aligned or trapping; narrow results zero-extended
         boolean atomic(OpCode op, AnnotatedInstruction in) {
             String n = op.name();
+            if (n.equals("MEM_ATOMIC_WAIT32") || n.equals("MEM_ATOMIC_WAIT64")) {
+                boolean w64 = n.endsWith("64");
+                String to = top(0), exp = top(1), a = top(2);
+                pop();
+                pop();
+                pop();
+                line(push('i') + " = vs_atomic_wait" + (w64 ? "64" : "32") + "(I, aea(I, (uint32_t) " + a + ", "
+                        + Long.toUnsignedString(in.operand(1)) + "u, " + (w64 ? 8 : 4) + "), (" + (w64 ? "uint64_t" : "uint32_t")
+                        + ") " + exp + ", (int64_t) " + to + ");");
+                return true;
+            }
+            if (n.equals("MEM_ATOMIC_NOTIFY")) {
+                String c = top(0), a = top(1);
+                pop();
+                pop();
+                line(push('i') + " = vs_atomic_notify(I, aea(I, (uint32_t) " + a + ", " + Long.toUnsignedString(in.operand(1))
+                        + "u, 4), (uint32_t) " + c + ");");
+                return true;
+            }
             java.util.regex.Matcher mm = java.util.regex.Pattern
                     .compile("(I32|I64)_ATOMIC_(LOAD|STORE|RMW)(8|16|32)?(?:_(ADD|SUB|AND|OR|XOR|XCHG|CMPXCHG))?(_U)?").matcher(n);
             if (!mm.matches()) return false;

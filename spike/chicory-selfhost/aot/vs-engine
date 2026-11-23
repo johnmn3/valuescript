@@ -1,0 +1,151 @@
+#!/usr/bin/env bash
+# vs-engine — a wasmtime-compatible engine front over native modules (docs/chicory-selfhost/MODULES-SCOPE.md, the
+# CLI cutover). vs-wasm-leg runs every module it touches (the builder, the core image's link, its tools, the program)
+# through "$WASMTIME_BIN run -W … --dir … <module.wasm> args…". With WASMTIME_BIN=vs-engine each such module runs as
+# its native build — Endive's parser + the C emitter (emit-c), the host's cc, one shared object cached by content —
+# under the loader vs-load, with the same preopens and the same argv. Nothing a program means is decided here.
+#
+#   vs-engine run [-W <k>=<v>]... [--dir <host>[::<guest>]]... <module.wasm> [args...]
+#   vs-engine build <module.wasm>       build (or find) the module's native build; print its directory
+#   vs-engine key <module.wasm>         print the module's cache key
+#   vs-engine --toolchain-id            print the toolchain id
+#   anything else                       exec wasmtime unchanged (compile, --version, an unmodelled flag)
+#
+# A module with no native build runs under wasmtime, unchanged, unless VS_ENGINE_BUILD=1 (build it first, then run
+# native). VS_ENGINE=wasmtime forces wasmtime for every call (the A/B arm). The -W switches are accepted as wasmtime's
+# meaning of them for these modules: threads, shared-memory and exceptions are always on natively, and
+# max-wasm-stack is the loader's thread stack (VS_LOAD_STACK_MB, default 1024 MiB reserved).
+#
+# The cache law (PROVIDER-SPEC P2): a build lives at <cache>/<key>, key = sha256("toolchain:<id>\nmodule:<sha256>\n");
+# the toolchain id hashes every input of the C and of the .so except the module (this script, the emitter's source,
+# vsmod.h, the loader's source, the pinned jars, the cc's version line), so a changed input is a new key, never a stale
+# hit. A build runs in <key>.tmp.<pid> under the lock <key>.lock and publishes by one rename; a failed one is kept at
+# <key>.failed with its log and is not retried unless VS_ENGINE_RETRY=1.
+#
+# env: VS_ENGINE_CACHE (default ~/.cache/vs-native), VS_ENGINE_WASMTIME (default: wasmtime on PATH),
+#      VS_ENGINE_JOBS (parallel cc, default nproc), VS_ENGINE_SPLIT (parts, default 2x jobs).
+set -u
+HERE=$(cd "$(dirname "$0")" && pwd); SPIKE=$(cd "$HERE/.." && pwd)
+CACHE=${VS_ENGINE_CACHE:-$HOME/.cache/vs-native}
+WT=${VS_ENGINE_WASMTIME:-$(command -v wasmtime || true)}
+JOBS=${VS_ENGINE_JOBS:-$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)}
+SPLIT=${VS_ENGINE_SPLIT:-$((JOBS * 2))}
+CC=${CC:-cc}
+CFLAGS="-O2 -fPIC -fvisibility=hidden -w"
+JAVA="env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS java"
+JAVAC="env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS javac -nowarn -encoding UTF-8"
+
+die() { echo "vs-engine: $1" >&2; exit "${2:-70}"; }
+to_wasmtime() { [ -n "$WT" ] || die "no wasmtime for a call vs-engine does not run natively (VS_ENGINE_WASMTIME)" 127; exec "$WT" "$@"; }
+sha() { sha256sum "$1" | cut -c1-64; }
+
+TC="$CACHE/.toolchain"; LIB="$TC/lib"
+fetch() {
+  local path=$1 dest=$LIB/$(basename "$1") base
+  [ -f "$dest" ] && return 0
+  mkdir -p "$LIB"
+  for base in https://maven-central.storage-download.googleapis.com/maven2 https://repo1.maven.org/maven2; do
+    curl -fsSL -o "$dest.part" "$base/$path" && mv "$dest.part" "$dest" && return 0
+    rm -f "$dest.part"
+  done
+  die "cannot fetch $path"
+}
+jars() {
+  fetch run/endive/wasm/1.2.0/wasm-1.2.0.jar
+  fetch run/endive/runtime/1.2.0/runtime-1.2.0.jar
+  (cd "$LIB" && grep -E ' (wasm|runtime)-1\.2\.0\.jar$' "$SPIKE/pins.sha256" | sha256sum -c --quiet) || die "pinned jars fail their sha256"
+}
+
+toolchain_id() {
+  {
+    for f in "$HERE/vs-engine" "$SPIKE/emit-c/spike/modc/ModC.java" "$HERE/vsmod.h" "$HERE/vs-load.c"; do
+      printf '%s  %s\n' "$(sha "$f")" "${f#"$SPIKE"/}"
+    done
+    grep -E ' (wasm|runtime)-1\.2\.0\.jar$' "$SPIKE/pins.sha256"
+    "$CC" --version 2>/dev/null | head -1
+    uname -sm
+  } | sha256sum | cut -c1-64
+}
+
+# the emitter and the loader, built once per toolchain id
+tools() {
+  TID=$(toolchain_id)
+  MODC="$TC/modc-$TID"; LOADER="$TC/vs-load-$TID"
+  if [ ! -x "$LOADER" ]; then
+    mkdir -p "$TC"
+    "$CC" -O2 -rdynamic -I"$HERE" -o "$LOADER.$$" "$HERE/vs-load.c" -ldl -lpthread || die "cannot build the loader"
+    mv "$LOADER.$$" "$LOADER"
+  fi
+  if [ ! -f "$MODC/spike/modc/ModC.class" ]; then
+    jars
+    rm -rf "$MODC.$$" && mkdir -p "$MODC.$$"
+    $JAVAC -cp "$LIB/wasm-1.2.0.jar:$LIB/runtime-1.2.0.jar" -d "$MODC.$$" "$SPIKE/emit-c/spike/modc/ModC.java" \
+      || die "cannot build the emitter"
+    rm -rf "$MODC" && mv "$MODC.$$" "$MODC"
+  fi
+}
+
+key_of() { printf 'toolchain:%s\nmodule:%s\n' "$TID" "$(sha "$1")" | sha256sum | cut -c1-64; }
+
+build() {
+  local wasm=$1 key dir tmp lock log t0
+  key=$(key_of "$wasm"); dir="$CACHE/$key"
+  [ -f "$dir/m.so" ] && { echo "$dir"; return 0; }
+  if [ -d "$dir.failed" ] && [ "${VS_ENGINE_RETRY:-0}" != 1 ]; then
+    echo "vs-engine: $wasm failed to build before ($dir.failed/build.log); VS_ENGINE_RETRY=1 retries" >&2; return 72
+  fi
+  lock="$dir.lock"
+  mkdir -p "$CACHE"
+  mkdir "$lock" 2>/dev/null || { echo "vs-engine: $dir is being built (lock $lock)" >&2; return 75; }
+  tmp="$dir.tmp.$$"; rm -rf "$tmp"; mkdir -p "$tmp"; log="$tmp/build.log"
+  t0=$(date +%s)
+  if (
+    set -e
+    jars
+    $JAVA -Xss64m -Xmx6g -cp "$MODC:$LIB/wasm-1.2.0.jar:$LIB/runtime-1.2.0.jar" spike.modc.ModC "$wasm" "$tmp/m.c" --split "$SPLIT"
+    ls "$tmp"/m.c "$tmp"/m.p*.c | xargs -P "$JOBS" -I{} sh -c 's=$(date +%s); '"$CC $CFLAGS"' -I"'"$HERE"'" -c "{}" -o "{}.o" && echo "cc {} $(( $(date +%s)-s ))s"'
+    "$CC" -shared -o "$tmp/m.so" "$tmp"/*.o -lm
+    rm -f "$tmp"/*.o "$tmp"/m.c "$tmp"/m.h "$tmp"/m.p*.c
+  ) > "$log" 2>&1; then
+    echo "built in $(( $(date +%s) - t0 ))s" >> "$log"
+    rm -rf "$dir"; mv "$tmp" "$dir"; rmdir "$lock"
+    echo "$dir"
+  else
+    rm -rf "$dir.failed"; mv "$tmp" "$dir.failed"; rmdir "$lock"
+    echo "vs-engine: build of $wasm failed ($dir.failed/build.log)" >&2; tail -5 "$dir.failed/build.log" >&2
+    return 72
+  fi
+}
+
+case "${1:-}" in
+  --toolchain-id) tools; echo "$TID"; exit 0 ;;
+  key) [ $# -eq 2 ] || die "usage: vs-engine key <module.wasm>" 64; tools; key_of "$2"; exit 0 ;;
+  build) [ $# -eq 2 ] || die "usage: vs-engine build <module.wasm>" 64; tools; build "$2"; exit $? ;;
+  run) ;;
+  *) to_wasmtime "$@" ;;
+esac
+[ "${VS_ENGINE:-native}" = wasmtime ] && to_wasmtime "$@"
+
+# wasmtime run's flags, as vs-wasm-leg writes them; anything else goes to wasmtime unchanged
+orig=("$@"); shift
+dirs=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -W) case "${2:-}" in threads=y|shared-memory=y|exceptions=y|max-wasm-stack=*) shift 2 ;; *) to_wasmtime "${orig[@]}" ;; esac ;;
+    --dir) dirs+=(--dir "$2"); shift 2 ;;
+    --dir=*) dirs+=(--dir "${1#--dir=}"); shift ;;
+    --) shift; break ;;
+    -*) to_wasmtime "${orig[@]}" ;;
+    *) break ;;
+  esac
+done
+[ $# -ge 1 ] || to_wasmtime "${orig[@]}"
+wasm=$1; shift
+[ -f "$wasm" ] || to_wasmtime "${orig[@]}"
+tools
+dir="$CACHE/$(key_of "$wasm")"
+if [ ! -f "$dir/m.so" ]; then
+  [ "${VS_ENGINE_BUILD:-0}" = 1 ] || to_wasmtime "${orig[@]}"
+  dir=$(build "$wasm") || to_wasmtime "${orig[@]}"
+fi
+exec "$LOADER" ${dirs[@]+"${dirs[@]}"} "$dir/m.so" "$wasm" "$@"

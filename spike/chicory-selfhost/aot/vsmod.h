@@ -73,6 +73,11 @@ void vs_trap(vs_inst *I, const char *what) __attribute__((noreturn));
 int32_t vs_memory_grow(vs_inst *I, uint32_t delta);
 vs_exn *vs_exn_new(vs_inst *I, const vs_tag *tag, uint32_t n);
 void vs_throw(vs_inst *I, vs_exn *e) __attribute__((noreturn));
+/* memory.atomic.wait32/64 and notify on an already bounds- and alignment-checked address: 0 woken, 1 not-equal,
+ * 2 timed out (timeout < 0: forever); notify returns the number of waiters woken. */
+int32_t vs_atomic_wait32(vs_inst *I, void *p, uint32_t expected, int64_t timeout_ns);
+int32_t vs_atomic_wait64(vs_inst *I, void *p, uint64_t expected, int64_t timeout_ns);
+int32_t vs_atomic_notify(vs_inst *I, void *p, uint32_t count);
 
 typedef const vsmod_desc *(*vsmod_describe_fn)(void);
 
