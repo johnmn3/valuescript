@@ -13991,9 +13991,29 @@
 (defn prog--println--8 [a b c d e f g h] (rt-write (rt-scat (prog-h-pr-join [a b c d e f g h] true) "\n")))
 
 ;; GENSYM: a fresh symbol — `(gensym)` G__<n>, `(gensym prefix)` <prefix><n> (the prefix as `str` renders
-;; it) — n from the program's one counter (`rt-gensym-next`: a private registry key, from 1, one more per call)
-(defn prog--gensym--0 [] (rt-mksym2 (rt-nil) (rt-scat "G__" (rt-str1 (rt-gensym-next)))))
-(defn prog--gensym--1 [p] (rt-mksym2 (rt-nil) (rt-scat (rt-str1 p) (rt-str1 (rt-gensym-next)))))
+;; it) — n from the program's one counter (`rt-gensym-next`: a private registry key, from 1, one more per call).
+;; THE FORM'S GENSYMS (plan item G, 2026-11-23): while THE SESSION compiles a top-level form it names the form
+;; (vs.analyzer/mx-gensym-form!: a tag from the form's own text) and n is then <tag><k>, k counting from 0 in that
+;; form — so a macro's expansion names the same symbols whatever the session compiled before the form. MEASURED before:
+;; the serial eve mint and a split one wrote the same form's records with other gensym numbers (this__134__auto__
+;; against this__100__auto__), 794 files of difference (docs/build-as-library.md §4). With no tag (a program's run
+;; outside a session's compile) n is the program's counter, as before.
+(defn prog-h-gsym-tag [] (let [c (rt-var-find " vs-gensym-tag")] (if (rt-nil? c) (rt-var-put-absent! " vs-gensym-tag" (rt-atom-new (rt-nil))) c)))
+(defn prog-h-gsym-k [] (let [c (rt-var-find " vs-gensym-k")] (if (rt-nil? c) (rt-var-put-absent! " vs-gensym-k" (rt-atom-new 0)) c)))
+(defn prog-h-gensym-form! [t]
+  (rt-atom-write! (prog-h-gsym-k) 0)
+  (rt-atom-write! (prog-h-gsym-tag) t)
+  t)
+(defn prog-h-gensym-label []
+  (let [t (rt-atom-peek (prog-h-gsym-tag))]
+    (if (rt-nil? t)
+      (rt-str1 (rt-gensym-next))
+      (let [c (prog-h-gsym-k)
+            k (rt-atom-peek c)]
+        (rt-atom-write! c (+ k 1))
+        (rt-scat t (rt-str1 k))))))
+(defn prog--gensym--0 [] (rt-mksym2 (rt-nil) (rt-scat "G__" (prog-h-gensym-label))))
+(defn prog--gensym--1 [p] (rt-mksym2 (rt-nil) (rt-scat (rt-str1 p) (prog-h-gensym-label))))
 
 ;; TRANSIENTS. A vector's transient is a fresh BUILDER of its items (the runtime's growable array): `conj!` pushes in
 ;; place, `assoc!` sets a slot (at the end, pushes), `pop!` drops the last, `persistent!` answers one kernel vector of
@@ -20494,7 +20514,7 @@
   (let [m (rt-atom-peek env)
         hit (-c2-get3 m n (rt-nil))]
     (if (rt-nil? hit)
-      (let [g (rt-mksym2 (rt-nil) (rt-scat (rt-scat (rt-scat (rt-ssub n 0 (- (rt-strlen n) 1)) "__") (prog-h-str1 (rt-gensym-next)))
+      (let [g (rt-mksym2 (rt-nil) (rt-scat (rt-scat (rt-scat (rt-ssub n 0 (- (rt-strlen n) 1)) "__") (prog-h-gensym-label))
                                            "__auto__"))]
         (rt-atom-write! env (rt-passoc m n g))
         g)

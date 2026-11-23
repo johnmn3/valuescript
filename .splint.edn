@@ -32,8 +32,18 @@
 ; library namespaces — does not apply to leaf namespaces nothing
 ; requires as a library; the repo's source namespaces (vs.host.*,
 ; eve-kernel-test.*, em4.*) are all segmented and keep the rule.
+;
+; bench/jolt/ (whole tree, every rule that fires there — 343 findings
+; across 18 rules, measured 2026-11-23): an upstream copy of jolt's
+; benchmark suite (bench/jolt/UPSTREAM-README.md). Each file is a
+; measurement; the Java interop forms the rules would rewrite
+; (Math/sqrt, .toString, method calls, single-segment bench ns) are
+; what the bench times against JVM Clojure, so rewriting them changes
+; the measurement. Excepted by directory, not per file, because the
+; tree is synced from upstream as a whole.
 {
  lint/prefer-method-values {:excludes [
+   "bench/jolt/"
    "bench/languages/benchmark\\.clj$"
    "bench/languages/fibonacci\\.clj$"
    "bench/languages/levenshtein\\.clj$"
@@ -53,6 +63,7 @@
    "test/eve-kernel/jvm_codec\\.clj$"
    "test/eve-kernel/jvm_values\\.clj$"]}
  naming/single-segment-namespace {:excludes [
+   "bench/jolt/"
    "bench/membench/workloads/binary-trees/clojure/binary_trees\\.clj$"
    "bench/membench/workloads/fannkuch-redux/clojure/fannkuch\\.clj$"
    "bench/membench/workloads/fasta/clojure/fasta\\.clj$"
@@ -96,4 +107,20 @@
    "test/cljs/secretary_test\\.cljs$"
    "test/cljs/test_check_test\\.cljs$"
    "test/vs/java_static_load_lib\\.clj$"
-   "test/vs/register_class_load_lib\\.clj$"]}}
+   "test/vs/register_class_load_lib\\.clj$"]}
+ style/prefer-clj-math {:excludes ["bench/jolt/"]}
+ style/prefer-clj-string {:excludes ["bench/jolt/"]}
+ style/plus-one {:excludes ["bench/jolt/"]}
+ style/apply-str {:excludes ["bench/jolt/"]}
+ naming/lisp-case {:excludes ["bench/jolt/"]}
+ style/minus-one {:excludes ["bench/jolt/"]}
+ style/tostring {:excludes ["bench/jolt/"]}
+ lint/identical-branches {:excludes ["bench/jolt/"]}
+ style/apply-str-interpose {:excludes ["bench/jolt/"]}
+ style/redundant-nested-call {:excludes ["bench/jolt/"]}
+ lint/let-when {:excludes ["bench/jolt/"]}
+ style/neg-checks {:excludes ["bench/jolt/"]}
+ style/eq-zero {:excludes ["bench/jolt/"]}
+ lint/catch-throwable {:excludes ["bench/jolt/"]}
+ style/nested-multiply {:excludes ["bench/jolt/"]}
+ lint/into-literal {:excludes ["bench/jolt/"]}}

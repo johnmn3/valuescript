@@ -10,11 +10,11 @@ repo launcher `bin/vs` → `scripts/vs-wasm-leg --cli`. Current CLI shape:
 
 ## Census (2026-11-20, against spring list in atom.broker `vs/bench/INVENTORY.md`, 2026-04-27)
 
-| Suite | Spring list | On valuescript main @5e76f093be | State |
-|---|---|---|---|
-| plb2 | matmul, nqueen, sudoku, bedcov, auto_bench, run.sh | all present | complete; run.sh drifted (see below) |
-| kostya | base64, brainfuck, json, matmul, primes, generate_data, compare, run_all, README, data/ | json.js, primes.js MISSING; rest present | restore owed |
-| languages | fibonacci, loops, levenshtein, hello_world, benchmark.clj, run.sh, setup.sh, compare.sh, RESULTS.md, ANALYSIS.md | all present | complete; run.sh drifted (see below) |
+| Suite     | Spring list                                                                                                      | On valuescript main @5e76f093be          | State                                |
+| --------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------ |
+| plb2      | matmul, nqueen, sudoku, bedcov, auto_bench, run.sh                                                               | all present                              | complete; run.sh drifted (see below) |
+| kostya    | base64, brainfuck, json, matmul, primes, generate_data, compare, run_all, README, data/                          | json.js, primes.js MISSING; rest present | restore owed                         |
+| languages | fibonacci, loops, levenshtein, hello_world, benchmark.clj, run.sh, setup.sh, compare.sh, RESULTS.md, ANALYSIS.md | all present                              | complete; run.sh drifted (see below) |
 
 Restore provenance for kostya json.js/primes.js: absent from the atom.broker
 working tree, absent from valuescript history (bench tree arrived in one seed
@@ -126,9 +126,9 @@ bedcov (compile+run wall) and jolt fib, transients (self-timed). The kostya entr
 `node bench/kostya/<x>.js`, no VS on its path, so the "kostya ×0.66" above measures Node. A before/after compares VS
 ms against VS ms, never ratios (the plb2 reference is re-timed every sitting).
 
-| landing | change | measured |
-|---|---|---|
-| CP15 (`cbb4d14fac`, builder 59fb28bf) | wide int-box table (-1024..65535 permanent) + tally lost-update fix | VS-ms delta 0.990 vs CP14 over 5 rows — flat; nqueen's masks pass 65,535, so 11,530 → 11,435 ms |
+| landing                               | change                                                                   | measured                                                                                                                                                                                                                    |
+| ------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CP15 (`cbb4d14fac`, builder 59fb28bf) | wide int-box table (-1024..65535 permanent) + tally lost-update fix      | VS-ms delta 0.990 vs CP14 over 5 rows — flat; nqueen's masks pass 65,535, so 11,530 → 11,435 ms                                                                                                                             |
 | CP16 (`bbf0b1b482`, builder 3535c2e5) | THE BIT DOOR: a bit op over an untyped operand (an `aget`) stays unboxed | VS-ms delta **0.889** vs CP15 over 6 rows, back to back; the three benches with bit ops nqueen 0.86 · sudoku 0.87 · bedcov 0.90; the three without (matmul 1.11, fib 0.62, transients 1.07) are this box's run-to-run noise |
 
 Mechanism (CP16): an `aget`'s answer has no static type, so the bit ops over it went to the boxed num-* rows and
@@ -141,6 +141,7 @@ bit op forces a Long, arithmetic does not — a Double is legal there). Open: pk
 compile bound on CP15 and CP16 alike (pre-existing).
 
 ### CP17 (wave 2, builder 9556c54e) — quick smoke against CP16, same box, fresh runs (compile + run)
+
 VS-ms delta 0.959 over 6 (transients 0.74, bedcov 0.87, sudoku 1.00, nqueen 1.03, matmul 1.05, fib 1.14 — fib and the
 nqueen/matmul rows inside this box's run-to-run noise). The runtime wins show WARM: nqueen 12 with the aget/aset inline
 3,182 ms against 5,418 ms with it off (VS_F3j=0), the same CP17 pair, cached mesh runs. A FRESH run's wall is now

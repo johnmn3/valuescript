@@ -14259,6 +14259,28 @@
          (wasm/i32-store r 1836606721 :offset 24)
          (wasm/i32-store r 4 :offset 16)
          (wasm/drop (vars/vr-set r (runtime/runtime_box_i32 v)))))
+     ;; 01 "exm"'s value now (0 when unset): ses_framex puts it back as it found it
+     (wasm/defn- ses_exm_get [stg ss]
+       (wasm/let [r 0 v 0]
+         (wasm/set! r (ses_leaf stg ss 4))
+         (wasm/i32-store r 1836606721 :offset 24)
+         (wasm/i32-store r 4 :offset 16)
+         (wasm/set! v (vars/vr-find-root r))
+         (wasm/if v (program/uzp1 v) 0)))
+     ;; A PENDING DEFINITION IS FRAMED IN ONE FLAVOR (plan item G, 2026-11-23): under THE MACROS POSTURE (ss+1504) every
+     ;; pending fn root THE DEFERRED EMIT frames — reached by a macro's load, by a later form's leaf, or by `emit` — is framed
+     ;; in the loader's flavor (01 "exm"), the flavor a macro load framed it in, so its record does not depend on WHICH of
+     ;; those reached it first. MEASURED before: java.lang.Boolean/compare framed by a later file's macro load carried
+     ;; invoke.d0-d3 (650 B); framed by `emit` in a session without that file, none (525 B) — eve's first 60 files, serial
+     ;; against a 4-group split (docs/build-as-library.md §5). Outside the posture, ses_frame as it was
+     (wasm/defn- ses_framex [stg ss e]
+       (wasm/let [r 0 old 0]
+         (wasm/when (wasm/zero? (wasm/i32-load ss :offset 1504)) (wasm/return (ses_frame stg e)))
+         (wasm/set! old (ses_exm_get stg ss))
+         (ses_exm stg ss 1)
+         (wasm/set! r (ses_frame stg e))
+         (ses_exm stg ss old)
+         r))
      ;; v (a value word) as Clojure's truth: nil and false are false, every other value true
      (wasm/defn- ses_truthy [v]
        (wasm/when (wasm/zero? v) (wasm/return 0))
@@ -15408,8 +15430,11 @@
          (clo_root stg)
          (e4_frames nd stg 0)))
      ;; `emit`: every pending root framed, in definition order (the deferred emit's fixed-point check: `emit` then `dump`
-     ;; writes the stream an eager session writes, record for record) -> the count framed
-     (wasm/defn- ses_emitall [stg]
+     ;; writes the stream an eager session writes, record for record) -> the count framed.
+     ;; THE SLICED EMIT (plan item G, 2026-11-23): `emit <id> <n>` with payload `<k> <m>` frames only the pending roots
+     ;; whose table index is k mod m — m sessions over the same requests, one slice each, frame every root once between
+     ;; them (the table is the same in each: the same loads made it); m 0 frames them all
+     (wasm/defn- ses_emitall [stg ss sk sm]
        (wasm/let [t 0 i 0 k 0 e 0]
          (wasm/set! t (wasm/i32-load stg :offset 4144))
          (wasm/when (wasm/zero? t) (wasm/return 0))
@@ -15417,8 +15442,11 @@
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i (wasm/i32-load t)))
              (wasm/set! e (wasm/+ t (wasm/+ 16 (wasm/shl i 4))))
-             (wasm/when (wasm/i32-load e)
-               (wasm/drop (ses_frame stg e))
+             ;; (an `if`, not `bit-or`: both operands of bit-or run, and rem-u by m 0 traps — MEASURED on the probe image:
+             ;; `emit` with no payload, `wasm trap: integer divide by zero`)
+             (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load e) 0)
+                          (wasm/if (wasm/zero? sm) 1 (wasm/= (wasm/rem-u i sm) sk)))
+               (wasm/drop (ses_framex stg ss e))
                (wasm/set! k (wasm/+ k 1)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
@@ -15558,7 +15586,7 @@
                (wasm/set! e (wasm/+ t (wasm/+ 16 (wasm/shl i 4))))
                (wasm/when (wasm/i32-load e)
                  (wasm/when (wasm/bit-or (ses_instp stg ss (wasm/i32-load e :offset 8)) (ses_imgp (wasm/i32-load e :offset 8)))
-                   (wasm/when (wasm/> (ses_frame stg e) 0)
+                   (wasm/when (wasm/> (ses_framex stg ss e) 0)
                      (wasm/set! r (wasm/i32-load stg :offset 4024))
                      (ses_flat stg ss (wasm/- (wasm/i32-load r) 1))
                      (lk_bset incb (wasm/- (wasm/i32-load r) 1)))))
@@ -15628,7 +15656,7 @@
                  (wasm/set! d (wasm/i32-load e :offset 8))
                  (wasm/when (wasm/>u d 65535)
                    (wasm/when (wasm/if exact (lk_leq d v) (ses_nmatch d v))
-                     (wasm/when (wasm/> (ses_frame stg e) 0)
+                     (wasm/when (wasm/> (ses_framex stg ss e) 0)
                        (wasm/set! r (wasm/i32-load stg :offset 4024))
                        (ses_flat stg ss (wasm/- (wasm/i32-load r) 1))   ;; its record one leaf, as the request's are
                        (lk_bset (wasm/i32-load ss :offset 1464) (wasm/- (wasm/i32-load r) 1))))))
@@ -16251,7 +16279,7 @@
      ;; (THE DEFERRED EMIT, $e4_emit) a fn definition is analyzed, IR'd and prepared, and framed only when a request first
      ;; reaches it (ses_inc); the `emit` op frames every pending one.
      (wasm/defn- session {:return :none} [stg path]
-       (wasm/let [ss 0 n 0 op 0 id 0 len 0 p 0 fd 0 got 0 i 0 a1 0 units 0 pg 0 r 0 exec 0 lazy 0 macros 0]
+       (wasm/let [ss 0 n 0 op 0 id 0 len 0 p 0 fd 0 got 0 i 0 a1 0 units 0 pg 0 r 0 exec 0 lazy 0 macros 0 sk 0 sm 0]
          (wasm/drop (boot-init))
          (wasm/set! ss (alloc_or_die 4096))
          (wasm/i32-store stg 1 :offset 4036)   ;; `pair`
@@ -16498,8 +16526,24 @@
                  (ses_nrec stg) 0)
                (wasm/br done))
              ;; "emit": every pending definition framed (`lazy`), in definition order — `D <id> <framed> 0 <pages> 0 <records>`
+             ;; … with n bytes `<k> <m>`: THE SLICED EMIT, the roots of index k mod m (ses_emitall)
              (wasm/when (wasm/= op 1953066341)
-               (ses_row ss 68 id (ses_emitall stg) 0 (wasm/memory-size) 0 (ses_nrec stg) 0)
+               (wasm/set! sk 0) (wasm/set! sm 0)
+               (wasm/when (wasm/bit-and (wasm/>u len 0) (wasm/<=u len 1000))
+                 (wasm/set! got 0)
+                 (wasm/block ed
+                   (wasm/loop el
+                     (wasm/br-if ed (wasm/>=u got len))
+                     (wasm/i32-store ss (wasm/+ (wasm/+ ss 1536) got) :offset 1280)
+                     (wasm/i32-store ss (wasm/- len got) :offset 1284)
+                     (wasm/br-if ed (wasi_snapshot_preview1/fd_read 0 (wasm/+ ss 1280) 1 (wasm/+ ss 1288)))
+                     (wasm/br-if ed (wasm/zero? (wasm/i32-load ss :offset 1288)))
+                     (wasm/set! got (wasm/+ got (wasm/i32-load ss :offset 1288)))
+                     (wasm/br el)))
+                 (wasm/i32-store8 (wasm/+ (wasm/+ ss 1536) len) 0)
+                 (wasm/set! sk (dec_at (wasm/+ ss 1536)))
+                 (wasm/set! sm (dec_at (wasm/+ (dec_end (wasm/+ ss 1536)) 1))))
+               (ses_row ss 68 id (ses_emitall stg ss sk sm) 0 (wasm/memory-size) 0 (ses_nrec stg) 0)
                (ses_pub stg ss)
                (wasm/br L))
              ;; "quit"

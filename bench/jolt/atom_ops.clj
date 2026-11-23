@@ -17,64 +17,64 @@
 (defn- big-map [] (zipmap big-keys (range 1000)))
 
 (defn counter-swap [n]
-  (let [c (atom 0)]
-    (dotimes [_ n] (swap! c inc))
-    @c))
+      (let [c (atom 0)]
+           (dotimes [_ n] (swap! c inc))
+           @c))
 
 (defn deref-small [n]
-  (let [a (atom {:x 1 :y 2 :z 3})]
-    (loop [i 0 acc 0]
-      (if (< i n)
-        (let [m @a] (recur (inc i) (+ acc (:x m) (:y m) (:z m))))
-        acc))))
+      (let [a (atom {:x 1 :y 2 :z 3})]
+           (loop [i 0 acc 0]
+                 (if (< i n)
+                     (let [m @a] (recur (inc i) (+ acc (:x m) (:y m) (:z m))))
+                     acc))))
 
 (defn swap-1k [n]
-  (let [a (atom (big-map))]
-    (dotimes [i n] (swap! a assoc (nth big-keys (rem i 1000)) i))
-    (count @a)))
+      (let [a (atom (big-map))]
+           (dotimes [i n] (swap! a assoc (nth big-keys (rem i 1000)) i))
+           (count @a)))
 
 (defn get-1k [n]
-  (let [a (atom (big-map))]
-    (loop [i 0 acc 0]
-      (if (< i n)
-        (recur (inc i) (+ acc (get @a (nth big-keys (rem i 1000)))))
-        acc))))
+      (let [a (atom (big-map))]
+           (loop [i 0 acc 0]
+                 (if (< i n)
+                     (recur (inc i) (+ acc (get @a (nth big-keys (rem i 1000)))))
+                     acc))))
 
 ;; whole-value read: n/100 derefs, each walked across its 1000 entries
 (defn deref-1k [n]
-  (let [a (atom (big-map))]
-    (loop [i 0 acc 0]
-      (if (< i (quot n 100))
-        (recur (inc i) (+ acc (reduce-kv (fn [s _ v] (+ s v)) 0 @a)))
-        acc))))
+      (let [a (atom (big-map))]
+           (loop [i 0 acc 0]
+                 (if (< i (quot n 100))
+                     (recur (inc i) (+ acc (reduce-kv (fn [s _ v] (+ s v)) 0 @a)))
+                     acc))))
 
 (def ^:private phases
-  [["counter-swap" counter-swap] ["deref-small" deref-small] ["swap-1k" swap-1k]
-   ["get-1k" get-1k] ["deref-1k" deref-1k]])
+     [["counter-swap" counter-swap] ["deref-small" deref-small] ["swap-1k" swap-1k]
+      ["get-1k" get-1k] ["deref-1k" deref-1k]])
 
 (defn run [n]
-  (reduce (fn [acc [_ f]] (+ acc (f n))) 0 phases))
+      (reduce (fn [acc [_ f]] (+ acc (f n))) 0 phases))
 
 (defn- ms-since [t0] (/ (- (System/nanoTime) t0) 1000000.0))
 (defn- r1 [x] (/ (Math/round (* x 10.0)) 10.0))
 
 (defn -main [& args]
-  (let [n (if (seq args) (Integer/parseInt (first args)) 200000)]
-    (dotimes [_ 2] (run (quot n 4)))                     ; warmup
-    (let [runs 3
+      (let [n (if (seq args) (Integer/parseInt (first args)) 200000)]
+           (dotimes [_ 2] (run (quot n 4)))                     ; warmup
+           (let [runs 3
           ;; the phase split, for reading by hand — `mean:` below is the row
-          split (mapv (fn [[nm f]] (let [t0 (System/nanoTime)] (f n) [nm (ms-since t0)])) phases)
-          times (mapv (fn [_]
-                        (let [t0 (System/nanoTime)
-                              r (run n)]
-                          [(ms-since t0) r]))
-                      (range runs))
-          mss (mapv first times)
-          mean (/ (reduce + mss) runs)]
-      (println "atom-ops n" n "result" (second (first times)))
-      (println "phases:" (apply str (interpose "  " (map (fn [[nm ms]] (str nm " " (r1 ms) " ms")) split))))
-      (println "runs:" (mapv r1 mss))
-      (println "mean:" (r1 mean) "ms"))))
+                 split (mapv (fn [[nm f]] (let [t0 (System/nanoTime)] (f n) [nm (ms-since t0)])) phases)
+                 times (mapv (fn [_]
+                                 (let [t0 (System/nanoTime)
+                                       r (run n)]
+                                      [(ms-since t0) r]))
+                             (range runs))
+                 mss (mapv first times)
+                 mean (/ (reduce + mss) runs)]
+                (println "atom-ops n" n "result" (second (first times)))
+                (println "phases:" (apply str (interpose "  " (map (fn [[nm ms]] (str nm " " (r1 ms) " ms")) split))))
+                (println "runs:" (mapv r1 mss))
+                (println "mean:" (r1 mean) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

@@ -20,43 +20,43 @@
 
 ;; many short lazy chains: a few cells per iteration, allocated and dropped
 (defn- cells [n]
-  (loop [i 0 acc 0]
-    (if (< i n)
-      (recur (inc i) (+ acc (count (vec (map inc (take 3 (iterate inc i)))))))
-      acc)))
+       (loop [i 0 acc 0]
+             (if (< i n)
+                 (recur (inc i) (+ acc (count (vec (map inc (take 3 (iterate inc i)))))))
+                 acc)))
 
 ;; one long chain, every stage a fresh lazy seq with a per-element closure call
 (defn- pipeline [n]
-  (reduce (fn [a x] (mod (+ a x) MOD)) 0
-          (map (fn [x] (mod (* x 7) MOD))
-               (filter odd? (map inc (range n))))))
+       (reduce (fn [a x] (mod (+ a x) MOD)) 0
+               (map (fn [x] (mod (* x 7) MOD))
+                    (filter odd? (map inc (range n))))))
 
 ;; a user lazy-seq body per element: the node a `lazy-seq` form makes
 (defn- user-lazy [n]
-  (letfn [(gen [i] (lazy-seq (when (< i n) (cons i (gen (inc i))))))]
-    (reduce (fn [a x] (mod (+ a x) MOD)) 0 (gen 0))))
+       (letfn [(gen [i] (lazy-seq (when (< i n) (cons i (gen (inc i))))))]
+              (reduce (fn [a x] (mod (+ a x) MOD)) 0 (gen 0))))
 
 (defn run [n]
-  (+ (cells n) (pipeline (* 4 n)) (user-lazy (* 4 n))))
+      (+ (cells n) (pipeline (* 4 n)) (user-lazy (* 4 n))))
 
 (defn -main [& args]
-  (let [n (if (seq args) (Integer/parseInt (first args)) 100000)]
+      (let [n (if (seq args) (Integer/parseInt (first args)) 100000)]
     ;; the point of this benchmark: a thread has EXISTED before anything is
     ;; timed, warmup included
-    (let [t (Thread. (fn [] nil))] (.start t) (.join t))
-    (dotimes [_ 2] (run (quot n 4)))                     ; warmup
-    (let [runs 3
-          times (mapv (fn [_]
-                        (let [t0 (System/nanoTime)
-                              r (run n)
-                              ms (/ (- (System/nanoTime) t0) 1000000.0)]
-                          [ms r]))
-                      (range runs))
-          mss (mapv first times)
-          mean (/ (reduce + mss) runs)]
-      (println "lazy-threads n" n "result" (second (first times)))
-      (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
-      (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
+           (let [t (Thread. (fn [] nil))] (.start t) (.join t))
+           (dotimes [_ 2] (run (quot n 4)))                     ; warmup
+           (let [runs 3
+                 times (mapv (fn [_]
+                                 (let [t0 (System/nanoTime)
+                                       r (run n)
+                                       ms (/ (- (System/nanoTime) t0) 1000000.0)]
+                                      [ms r]))
+                             (range runs))
+                 mss (mapv first times)
+                 mean (/ (reduce + mss) runs)]
+                (println "lazy-threads n" n "result" (second (first times)))
+                (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
+                (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

@@ -25,49 +25,49 @@
 (def threads 8)
 
 (defn work [iters seed]
-  (let [a (atom 0)
-        m0 {:tag :node :line seed :col 4 :depth 1}
-        v0 [1 2 3 4]
-        pos {:line seed :col 1}]
-    (loop [i 0 acc 0]
-      (if (< i iters)
-        (let [m (assoc m0 :line i)
-              v (conj v0 i)
-              s (str (unchecked-add seed i))
-              h (hash (str "k" i))
-              r (if (re-find #"[0-9]+" s) 1 0)
-              w (with-meta v pos)]
-          (swap! a unchecked-add i)
-          (recur (inc i)
-                 (unchecked-add acc
-                                (unchecked-add (unchecked-add (get m :line) (count v))
-                                               (unchecked-add (unchecked-add (count s) (bit-and h 1))
-                                                              (unchecked-add r (:line (meta w))))))))
-        (unchecked-add acc @a)))))
+      (let [a (atom 0)
+            m0 {:tag :node :line seed :col 4 :depth 1}
+            v0 [1 2 3 4]
+            pos {:line seed :col 1}]
+           (loop [i 0 acc 0]
+                 (if (< i iters)
+                     (let [m (assoc m0 :line i)
+                           v (conj v0 i)
+                           s (str (unchecked-add seed i))
+                           h (hash (str "k" i))
+                           r (if (re-find #"[0-9]+" s) 1 0)
+                           w (with-meta v pos)]
+                          (swap! a unchecked-add i)
+                          (recur (inc i)
+                                 (unchecked-add acc
+                                                (unchecked-add (unchecked-add (get m :line) (count v))
+                                                               (unchecked-add (unchecked-add (count s) (bit-and h 1))
+                                                                              (unchecked-add r (:line (meta w))))))))
+                     (unchecked-add acc @a)))))
 
 (defn run-threads [n iters]
-  (let [fs (mapv (fn [t] (future (work iters t))) (range n))]
-    (reduce (fn [acc f] (unchecked-add acc @f)) 0 fs)))
+      (let [fs (mapv (fn [t] (future (work iters t))) (range n))]
+           (reduce (fn [acc f] (unchecked-add acc @f)) 0 fs)))
 
 (defn timed [f]
-  (let [t0 (System/currentTimeMillis)
-        r (f)
-        el (- (System/currentTimeMillis) t0)]
-    (when (zero? r) (println "unexpected zero"))
-    el))
+      (let [t0 (System/currentTimeMillis)
+            r (f)
+            el (- (System/currentTimeMillis) t0)]
+           (when (zero? r) (println "unexpected zero"))
+           el))
 
 (defn -main [& args]
-  (let [iters (if (seq args) (Integer/parseInt (first args)) 200000)]
-    (dotimes [_ 2] (run-threads threads (quot iters 4)))  ; warmup
-    (let [one (timed #(run-threads 1 iters))
-          runs 3
-          ts (mapv (fn [_] (timed #(run-threads threads iters))) (range runs))
-          mean (quot (reduce + ts) runs)]
-      (println "one thread:" one "ms; per-thread slowdown at" threads "threads:"
-               (format "%.2fx" (/ (double mean) (max one 1))))
-      (println "runs:" ts)
-      (println "mean:" mean "ms")
-      (shutdown-agents))))
+      (let [iters (if (seq args) (Integer/parseInt (first args)) 200000)]
+           (dotimes [_ 2] (run-threads threads (quot iters 4)))  ; warmup
+           (let [one (timed #(run-threads 1 iters))
+                 runs 3
+                 ts (mapv (fn [_] (timed #(run-threads threads iters))) (range runs))
+                 mean (quot (reduce + ts) runs)]
+                (println "one thread:" one "ms; per-thread slowdown at" threads "threads:"
+                         (format "%.2fx" (/ (double mean) (max one 1))))
+                (println "runs:" ts)
+                (println "mean:" mean "ms")
+                (shutdown-agents))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

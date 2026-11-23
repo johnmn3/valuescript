@@ -46,61 +46,61 @@
 (def cells (* 8 1024 1024))   ; elements in the live array
 
 (defn pause-ns ^long [^long collects]
-  (let [t0 (System/nanoTime)]
-    (loop [i 0]
-      (when (< i collects)
-        (System/gc)
-        (recur (inc i))))
-    (- (System/nanoTime) t0)))
+      (let [t0 (System/nanoTime)]
+           (loop [i 0]
+                 (when (< i collects)
+                       (System/gc)
+                       (recur (inc i))))
+           (- (System/nanoTime) t0)))
 
 (defn floor-phase ^long [^long collects]
-  (pause-ns collects))
+      (pause-ns collects))
 
 (defn longs-phase ^long [^long n ^long collects]
-  (let [a (long-array n 7)
-        el (pause-ns collects)]
-    (when (zero? (aget ^longs a (dec n))) (println "unexpected zero"))
-    el))
+      (let [a (long-array n 7)
+            el (pause-ns collects)]
+           (when (zero? (aget ^longs a (dec n))) (println "unexpected zero"))
+           el))
 
 (defn bytes-phase ^long [^long n ^long collects]
-  (let [a (byte-array n (byte 7))
-        el (pause-ns collects)]
-    (when (zero? (aget ^bytes a (dec n))) (println "unexpected zero"))
-    el))
+      (let [a (byte-array n (byte 7))
+            el (pause-ns collects)]
+           (when (zero? (aget ^bytes a (dec n))) (println "unexpected zero"))
+           el))
 
 (defn boxed-phase ^long [^long n ^long collects]
-  (let [shared (Object.)
-        a (object-array n)]
-    (loop [i 0]
-      (when (< i n)
-        (aset a i shared)
-        (recur (inc i))))
-    (let [el (pause-ns collects)]
-      (when (nil? (aget ^objects a (dec n))) (println "unexpected nil"))
-      el)))
+      (let [shared (Object.)
+            a (object-array n)]
+           (loop [i 0]
+                 (when (< i n)
+                       (aset a i shared)
+                       (recur (inc i))))
+           (let [el (pause-ns collects)]
+                (when (nil? (aget ^objects a (dec n))) (println "unexpected nil"))
+                el)))
 
 (defn us-each [^long nanos ^long collects] (/ (Math/round (/ nanos collects 100.0)) 10.0))
 
 (defn -main [& args]
-  (let [collects (if (seq args) (Integer/parseInt (first args)) 150)
+      (let [collects (if (seq args) (Integer/parseInt (first args)) 150)
         ;; the control is a per-collect figure and each of its collections costs
         ;; two orders of magnitude more than the phases being gated, so it runs a
         ;; tenth as many rather than dominating the bench's wall time.
-        ctl (max 1 (quot collects 10))
-        warm (max 1 (quot collects 10))
-        reps 3]
-    (floor-phase warm)                                   ; warmup
-    (longs-phase 1024 warm)
-    (let [flr (floor-phase collects)
-          pairs (mapv (fn [_] [(longs-phase cells collects)
-                               (bytes-phase cells collects)])
-                      (range reps))
-          box (boxed-phase cells ctl)
-          lng (long (/ (reduce + (mapv (fn [p] (nth p 0)) pairs)) reps))
-          byt (long (/ (reduce + (mapv (fn [p] (nth p 1)) pairs)) reps))
-          means (mapv (fn [p] (/ (+ (nth p 0) (nth p 1)) 2.0)) pairs)
-          mean (/ (reduce + means) reps)]
-      (println "gc-arrays collects" collects "cells" cells "control collects" ctl)
+            ctl (max 1 (quot collects 10))
+            warm (max 1 (quot collects 10))
+            reps 3]
+           (floor-phase warm)                                   ; warmup
+           (longs-phase 1024 warm)
+           (let [flr (floor-phase collects)
+                 pairs (mapv (fn [_] [(longs-phase cells collects)
+                                      (bytes-phase cells collects)])
+                             (range reps))
+                 box (boxed-phase cells ctl)
+                 lng (long (/ (reduce + (mapv (fn [p] (nth p 0)) pairs)) reps))
+                 byt (long (/ (reduce + (mapv (fn [p] (nth p 1)) pairs)) reps))
+                 means (mapv (fn [p] (/ (+ (nth p 0) (nth p 1)) 2.0)) pairs)
+                 mean (/ (reduce + means) reps)]
+                (println "gc-arrays collects" collects "cells" cells "control collects" ctl)
       ;; Sanity check on the measurement itself, as a ratio inside this one run: the
       ;; control's collection walks `cells` slots, so it MUST cost measurably more
       ;; than the floor's. When it does not, no collection is being timed — Chez refuses
@@ -128,19 +128,19 @@
       ;; near 1 ms — while a no-op call is well under 1 us (0.5 us measured). A real
       ;; collector's control is milliseconds (jolt about 33 ms, the JVM more), so the
       ;; second test only ever refuses a run that timed no collection.
-      (if (or (<= (/ box ctl) (* 1.25 (/ flr collects)))
-              (< (/ box ctl) 100000.0))
-        (println "no collection was timed: the boxed control cost no more per"
-                 "collect than the floor, or less than any walk of its" cells
-                 "slots can cost (System/gc a no-op, or a collector that no"
-                 "longer walks a boxed vector)")
-        (do
-          (println "per-collect us: floor" (us-each flr collects)
-                   " longs" (us-each lng collects)
-                   " bytes" (us-each byt collects)
-                   " boxed" (us-each box ctl))
-          (println "runs:" (mapv (fn [m] (/ (Math/round (/ m 100000.0)) 10.0)) means))
-          (println "mean:" (/ (Math/round (/ mean 100000.0)) 10.0) "ms"))))))
+                (if (or (<= (/ box ctl) (* 1.25 (/ flr collects)))
+                        (< (/ box ctl) 100000.0))
+                    (println "no collection was timed: the boxed control cost no more per"
+                             "collect than the floor, or less than any walk of its" cells
+                             "slots can cost (System/gc a no-op, or a collector that no"
+                             "longer walks a boxed vector)")
+                    (do
+                     (println "per-collect us: floor" (us-each flr collects)
+                              " longs" (us-each lng collects)
+                              " bytes" (us-each byt collects)
+                              " boxed" (us-each box ctl))
+                     (println "runs:" (mapv (fn [m] (/ (Math/round (/ m 100000.0)) 10.0)) means))
+                     (println "mean:" (/ (Math/round (/ mean 100000.0)) 10.0) "ms"))))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

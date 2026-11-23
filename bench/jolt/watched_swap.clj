@@ -12,30 +12,30 @@
 (ns watched-swap)
 
 (def ^:private path
-  (str (System/getProperty "java.io.tmpdir") "/jolt-bench-watched-swap.edn"))
+     (str (System/getProperty "java.io.tmpdir") "/jolt-bench-watched-swap.edn"))
 
 (defn run [n]
-  (let [a (atom {:count 0 :user {:name "ada" :roles #{:admin :dev}} :items [1 2 3]})]
-    (add-watch a :persist (fn [_ _ _ new] (spit path (pr-str new))))
-    (dotimes [i n] (swap! a update :count + i))
-    (remove-watch a :persist)
-    (+ (:count @a) (count (slurp path)))))
+      (let [a (atom {:count 0 :user {:name "ada" :roles #{:admin :dev}} :items [1 2 3]})]
+           (add-watch a :persist (fn [_ _ _ new] (spit path (pr-str new))))
+           (dotimes [i n] (swap! a update :count + i))
+           (remove-watch a :persist)
+           (+ (:count @a) (count (slurp path)))))
 
 (defn -main [& args]
-  (let [n (if (seq args) (Integer/parseInt (first args)) 4000)]
-    (dotimes [_ 2] (run (quot n 4)))                     ; warmup
-    (let [runs 3
-          times (mapv (fn [_]
-                        (let [t0 (System/nanoTime)
-                              r (run n)
-                              ms (/ (- (System/nanoTime) t0) 1000000.0)]
-                          [ms r]))
-                      (range runs))
-          mss (mapv first times)
-          mean (/ (reduce + mss) runs)]
-      (println "watched-swap n" n "result" (second (first times)))
-      (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
-      (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
+      (let [n (if (seq args) (Integer/parseInt (first args)) 4000)]
+           (dotimes [_ 2] (run (quot n 4)))                     ; warmup
+           (let [runs 3
+                 times (mapv (fn [_]
+                                 (let [t0 (System/nanoTime)
+                                       r (run n)
+                                       ms (/ (- (System/nanoTime) t0) 1000000.0)]
+                                      [ms r]))
+                             (range runs))
+                 mss (mapv first times)
+                 mean (/ (reduce + mss) runs)]
+                (println "watched-swap n" n "result" (second (first times)))
+                (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
+                (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

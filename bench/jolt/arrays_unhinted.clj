@@ -27,75 +27,75 @@
 (ns arrays-unhinted)
 
 (defn fill! [a n]
-  (loop [i 0]
-    (when (< i n)
-      (aset a i (double (+ (* i 0.5) 1.0)))
-      (recur (inc i))))
-  a)
+      (loop [i 0]
+            (when (< i n)
+                  (aset a i (double (+ (* i 0.5) 1.0)))
+                  (recur (inc i))))
+      a)
 
 (defn dot [a b n]
-  (loop [i 0 acc 0.0]
-    (if (< i n)
-      (recur (inc i) (+ acc (* (aget a i) (aget b i))))
-      acc)))
+      (loop [i 0 acc 0.0]
+            (if (< i n)
+                (recur (inc i) (+ acc (* (aget a i) (aget b i))))
+                acc)))
 
 ;; --- reference arrays --------------------------------------------------------
 (defn ofill! [a n]
-  (loop [i 0]
-    (when (< i n)
-      (aset a i (inc i))
-      (recur (inc i))))
-  a)
+      (loop [i 0]
+            (when (< i n)
+                  (aset a i (inc i))
+                  (recur (inc i))))
+      a)
 
 (defn osum [a n]
-  (loop [i 0 acc 0]
-    (if (< i n)
-      (recur (inc i) (unchecked-add acc (aget a i)))
-      acc)))
+      (loop [i 0 acc 0]
+            (if (< i n)
+                (recur (inc i) (unchecked-add acc (aget a i)))
+                acc)))
 
 (defn lfill! [a n]
-  (loop [i 0]
-    (when (< i n)
-      (aset a i (* i 3))
-      (recur (inc i))))
-  a)
+      (loop [i 0]
+            (when (< i n)
+                  (aset a i (* i 3))
+                  (recur (inc i))))
+      a)
 
 (defn lsum [a n]
-  (loop [i 0 acc 0]
-    (if (< i n)
-      (recur (inc i) (unchecked-add acc (aget a i)))
-      acc)))
+      (loop [i 0 acc 0]
+            (if (< i n)
+                (recur (inc i) (unchecked-add acc (aget a i)))
+                acc)))
 
 ;; Same shape as the hinted twin: the arrays are filled once (the aset path) then
 ;; read every pass (the aget path), and the reference arrays are walked the same
 ;; number of times.
 (defn run [passes]
-  (let [n 1000
-        a (fill! (double-array n) n)
-        b (fill! (double-array n) n)
-        o (ofill! (object-array n) n)
-        l (lfill! (long-array n) n)]
-    (loop [p 0 acc 0.0]
-      (if (< p passes)
-        (recur (inc p) (+ acc (dot a b n)
-                          (* 1.0e-9 (unchecked-add (osum o n) (lsum l n)))))
-        acc))))
+      (let [n 1000
+            a (fill! (double-array n) n)
+            b (fill! (double-array n) n)
+            o (ofill! (object-array n) n)
+            l (lfill! (long-array n) n)]
+           (loop [p 0 acc 0.0]
+                 (if (< p passes)
+                     (recur (inc p) (+ acc (dot a b n)
+                                       (* 1.0e-9 (unchecked-add (osum o n) (lsum l n)))))
+                     acc))))
 
 (defn -main [& args]
-  (let [passes (if (seq args) (Integer/parseInt (first args)) 40000)]
-    (dotimes [_ 2] (run (quot passes 2)))                ; warmup
-    (let [runs 3
-          times (mapv (fn [_]
-                        (let [t0 (System/nanoTime)
-                              r (run passes)
-                              ms (/ (- (System/nanoTime) t0) 1000000.0)]
-                          [ms r]))
-                      (range runs))
-          mss (mapv first times)
-          mean (/ (reduce + mss) runs)]
-      (println "arrays-unhinted passes" passes "result" (second (first times)))
-      (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
-      (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
+      (let [passes (if (seq args) (Integer/parseInt (first args)) 40000)]
+           (dotimes [_ 2] (run (quot passes 2)))                ; warmup
+           (let [runs 3
+                 times (mapv (fn [_]
+                                 (let [t0 (System/nanoTime)
+                                       r (run passes)
+                                       ms (/ (- (System/nanoTime) t0) 1000000.0)]
+                                      [ms r]))
+                             (range runs))
+                 mss (mapv first times)
+                 mean (/ (reduce + mss) runs)]
+                (println "arrays-unhinted passes" passes "result" (second (first times)))
+                (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
+                (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

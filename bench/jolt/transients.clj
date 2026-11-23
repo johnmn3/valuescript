@@ -33,32 +33,32 @@
 
 ;; --- into: the transducing bulk build ---------------------------------------
 (defn into-map [n]
-  (count (into {} (map (fn [i] [i (* i 2)])) (range n))))
+      (count (into {} (map (fn [i] [i (* i 2)])) (range n))))
 
 (defn into-set [n]
-  (count (into #{} (map (fn [i] (mod i (quot (inc n) 2)))) (range n))))
+      (count (into #{} (map (fn [i] (mod i (quot (inc n) 2)))) (range n))))
 
 ;; the control: a transient vector build over the same source
 (defn into-vec [n]
-  (count (into [] (map (fn [i] (* i 2))) (range n))))
+      (count (into [] (map (fn [i] (* i 2))) (range n))))
 
 ;; --- explicit transient loops ------------------------------------------------
 (defn assoc-loop [ks]
-  (count (persistent!
-          (reduce (fn [t k] (assoc! t k 1)) (transient {}) ks))))
+      (count (persistent!
+              (reduce (fn [t k] (assoc! t k 1)) (transient {}) ks))))
 
 (defn conj-loop [ks]
-  (count (persistent!
-          (reduce (fn [t k] (conj! t k)) (transient #{}) ks))))
+      (count (persistent!
+              (reduce (fn [t k] (conj! t k)) (transient #{}) ks))))
 
 ;; --- the removal side --------------------------------------------------------
 (defn dissoc-loop [m ks]
-  (count (persistent!
-          (reduce (fn [t k] (dissoc! t k)) (transient m) ks))))
+      (count (persistent!
+              (reduce (fn [t k] (dissoc! t k)) (transient m) ks))))
 
 (defn disj-loop [s ks]
-  (count (persistent!
-          (reduce (fn [t k] (disj! t k)) (transient s) ks))))
+      (count (persistent!
+              (reduce (fn [t k] (disj! t k)) (transient s) ks))))
 
 ;; --- core fns that are transient-backed in the reference ---------------------
 (defn build-zipmap [ks] (count (zipmap ks ks)))
@@ -66,33 +66,33 @@
 (defn build-groups [n] (count (group-by (fn [i] (mod i 512)) (range n))))
 
 (defn run [n]
-  (let [ks (take-kws n)
-        half (subvec ks 0 (quot (count ks) 2))
-        m (zipmap ks ks)
-        s (set ks)]
-    (unchecked-add
-     (unchecked-add
-      (unchecked-add (into-map n) (into-set n))
-      (unchecked-add (into-vec n) (assoc-loop ks)))
-     (unchecked-add
-      (unchecked-add (conj-loop ks) (dissoc-loop m half))
-      (unchecked-add
-       (unchecked-add (disj-loop s half) (build-zipmap ks))
-       (unchecked-add (build-freqs n) (build-groups n)))))))
+      (let [ks (take-kws n)
+            half (subvec ks 0 (quot (count ks) 2))
+            m (zipmap ks ks)
+            s (set ks)]
+           (unchecked-add
+            (unchecked-add
+             (unchecked-add (into-map n) (into-set n))
+             (unchecked-add (into-vec n) (assoc-loop ks)))
+            (unchecked-add
+             (unchecked-add (conj-loop ks) (dissoc-loop m half))
+             (unchecked-add
+              (unchecked-add (disj-loop s half) (build-zipmap ks))
+              (unchecked-add (build-freqs n) (build-groups n)))))))
 
 (defn -main [& args]
-  (let [n (if (seq args) (Integer/parseInt (first args)) 50000)]
-    (dotimes [_ 2] (run (quot n 4)))                     ; warmup
-    (let [runs 3
-          ts (mapv (fn [_]
-                     (let [t0 (System/currentTimeMillis)
-                           r (run n)
-                           el (- (System/currentTimeMillis) t0)]
-                       (when (zero? r) (println "unexpected zero"))
-                       el))
-                   (range runs))]
-      (println "runs:" ts)
-      (println "mean:" (quot (reduce + ts) runs) "ms"))))
+      (let [n (if (seq args) (Integer/parseInt (first args)) 50000)]
+           (dotimes [_ 2] (run (quot n 4)))                     ; warmup
+           (let [runs 3
+                 ts (mapv (fn [_]
+                              (let [t0 (System/currentTimeMillis)
+                                    r (run n)
+                                    el (- (System/currentTimeMillis) t0)]
+                                   (when (zero? r) (println "unexpected zero"))
+                                   el))
+                          (range runs))]
+                (println "runs:" ts)
+                (println "mean:" (quot (reduce + ts) runs) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

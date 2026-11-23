@@ -15,48 +15,48 @@
 (def MOD 1000000007)
 
 (def xform
-  (comp (map inc)
-        (filter odd?)
-        (map (fn [x] (mod (* x 7) MOD)))))
+     (comp (map inc)
+           (filter odd?)
+           (map (fn [x] (mod (* x 7) MOD)))))
 
 ;; transduce: fold the composed xform straight into an accumulator, no seq built.
 (defn td [n]
-  (transduce xform
-             (fn ([a] a) ([a x] (mod (+ a x) MOD)))
-             0
-             (range n)))
+      (transduce xform
+                 (fn ([a] a) ([a x] (mod (+ a x) MOD)))
+                 0
+                 (range n)))
 
 ;; into with a transducer (incl. take): build a vector through the xform, which
 ;; runs transient-backed, then reduce it.
 (defn into-xf [n]
-  (reduce + 0 (into [] (comp xform (take (quot n 2))) (range n))))
+      (reduce + 0 (into [] (comp xform (take (quot n 2))) (range n))))
 
 ;; eduction: a reducible/seqable view over the xform, realized by reduce.
 (defn edu [n]
-  (reduce (fn [a x] (mod (+ a x) MOD)) 0
-          (eduction xform (range n))))
+      (reduce (fn [a x] (mod (+ a x) MOD)) 0
+              (eduction xform (range n))))
 
 (defn run [n]
-  (mod (+ (td (* n 40))
-          (into-xf (* n 20))
-          (edu (* n 40)))
-       MOD))
+      (mod (+ (td (* n 40))
+              (into-xf (* n 20))
+              (edu (* n 40)))
+           MOD))
 
 (defn -main [& args]
-  (let [n (if (seq args) (Integer/parseInt (first args)) 20000)]
-    (dotimes [_ 2] (run (quot n 4)))                        ; warmup
-    (let [runs 3
-          times (mapv (fn [_]
-                        (let [t0 (System/nanoTime)
-                              r (run n)
-                              ms (/ (- (System/nanoTime) t0) 1000000.0)]
-                          [ms r]))
-                      (range runs))
-          mss (mapv first times)
-          mean (/ (reduce + mss) runs)]
-      (println "transducers n" n "result" (second (first times)))
-      (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
-      (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
+      (let [n (if (seq args) (Integer/parseInt (first args)) 20000)]
+           (dotimes [_ 2] (run (quot n 4)))                        ; warmup
+           (let [runs 3
+                 times (mapv (fn [_]
+                                 (let [t0 (System/nanoTime)
+                                       r (run n)
+                                       ms (/ (- (System/nanoTime) t0) 1000000.0)]
+                                      [ms r]))
+                             (range runs))
+                 mss (mapv first times)
+                 mean (/ (reduce + mss) runs)]
+                (println "transducers n" n "result" (second (first times)))
+                (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
+                (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

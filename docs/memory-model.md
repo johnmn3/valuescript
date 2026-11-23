@@ -168,16 +168,16 @@ value word (the scratch backstop traps one that reaches a counted store).
 
 Verbatim:
 
-1. *"We want to do that for nearly everything in the heap area, going from io to atom, io to disk, atom to atom, atom
+1. _"We want to do that for nearly everything in the heap area, going from io to atom, io to disk, atom to atom, atom
    to disk, and everything in between, we want it to pervasively use that method of allocating nothing and reclaiming
    nothing and only putting in the pathway of execution those dependencies required from the scope of the task in its
-   execution."*
-2. *"Exactly. If a stream is going from io to disk, disk to io, io to io, or disk to disk, then there's nothing stateful
-   and no atoms to get involved and nothing to allocate. Right?"*
-3. *"Is there we can do a system of allocationless, reclaimless, transducer window/chunk views over virtual data that
+   execution."_
+2. _"Exactly. If a stream is going from io to disk, disk to io, io to io, or disk to disk, then there's nothing stateful
+   and no atoms to get involved and nothing to allocate. Right?"_
+3. _"Is there we can do a system of allocationless, reclaimless, transducer window/chunk views over virtual data that
    has no allocation, it's just a logical type, and transduce those? And do that pervasively? We have the TWATWD work
    that got integrated. We want to use the allocationless/reclaimless work done in the 1brc example and do that
-   everywhere for io/disk/etc that it can be exploited."*
+   everywhere for io/disk/etc that it can be exploited."_
 
 In this model that is the case the tally already leaves alone: a form the analyzer proves allocates nothing opens no
 scope (§THE TALLY, L24), and a window over virtual data that is no block — or rule 12's per-thread scratch, clauses

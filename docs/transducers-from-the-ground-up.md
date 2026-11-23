@@ -855,16 +855,16 @@ deletes what it supersedes in its own change (rule 13).
 where it is corpus code.** Receipts: `vs/bench/runs-2026-11-23/d3/` (`before/`, `after/`); pins:
 `vs/test/vs/tatwd_d3_bars_test.vs` (on CP17: 33 passed, 4 failed — the four bars below it moves).
 
-| row | bar | the record | re-derived on CP17 | producer, change |
-|---|---|---|---|---|
-| K7: `transduce` kept, 10^6 | < 4 B / el | 106 B (U2.1-RESULT) | **2.12 B**, live blocks after the row in a fresh process | none: a CORRECTION — the 106 B was a lap's flow across rows (the next row's deferred frees land in it: the same lap reads −8.4 B here); `transduce` is F1-fused |
-| `sequence` ≤ 1.1× `transduce`, 10^6 | 1.1× | 2.0–3.1× (U3's commit) | 14,026 / 5,667 ms = 2.47×; kept 34.6 against 2.12 B | `analyzer.vs` F1: `(reduce F INIT (sequence XF X))` is a site (the purity gate kept); F6 C9, which reads every reduce first and rebinds its source, reads the view as its chain (`f1-view-chain`) — without it the probe pair compiled the site unfused unless `VS_F5=0` or `VS_F6=0` |
-| `eduction` | (U3's view) | — | 15,366 ms = 2.71× | F1: `(reduce F INIT (eduction XF… X))` is a site (no gate: Eduction.reduce is transduce) |
-| `into-xf` ≤ 1.3× `filterv-mapv` | 1.3× | — | 15,155 / 4,268 ms = 3.55× | F1: `(into [] XF X)` read as into/3's own `(persistent! (transduce XF conj! (transient []) X))` |
-| the stage runner, a held xf | — | — | 1,000,017 class-5 blocks at 10^6 | `core.vs` `prog-h-hof-xfstep` walks stages by self-calls: a loop carrying an offset minted its carry scope's 128-B keep block every entry |
-| `map-reduce-kv` / `-entries` | < 1,024 B / entry | 2,109 / 3,258 | 2,087 / 3,236: the key vector 1,523, the value vector 480, a MapEntry 1,155 | open — kernel port rows (`pg_hm_keys` / `pg_hm_vals` / `hamt_enum` build whole vectors; a MapEntry is a 2-slot kernel vector) |
-| the local multi-arity call | ≤ 2× defn-as-value | 2.06× | 1,022 / 462 ns = 2.21×, 0 B a call | open — kernel port (`afn_pick`'s list walk; `sv_alam`'s cons list) |
-| `juxt-first-sequence-mapcat` | ≤ 1 MB | — | 59 MB | open — the view's pull does not stop an inner reduce at its quota |
+| row                                 | bar                | the record             | re-derived on CP17                                                          | producer, change                                                                                                                                                                                                                                                                      |
+| ----------------------------------- | ------------------ | ---------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| K7: `transduce` kept, 10^6          | < 4 B / el         | 106 B (U2.1-RESULT)    | **2.12 B**, live blocks after the row in a fresh process                    | none: a CORRECTION — the 106 B was a lap's flow across rows (the next row's deferred frees land in it: the same lap reads −8.4 B here); `transduce` is F1-fused                                                                                                                       |
+| `sequence` ≤ 1.1× `transduce`, 10^6 | 1.1×               | 2.0–3.1× (U3's commit) | 14,026 / 5,667 ms = 2.47×; kept 34.6 against 2.12 B                         | `analyzer.vs` F1: `(reduce F INIT (sequence XF X))` is a site (the purity gate kept); F6 C9, which reads every reduce first and rebinds its source, reads the view as its chain (`f1-view-chain`) — without it the probe pair compiled the site unfused unless `VS_F5=0` or `VS_F6=0` |
+| `eduction`                          | (U3's view)        | —                      | 15,366 ms = 2.71×                                                           | F1: `(reduce F INIT (eduction XF… X))` is a site (no gate: Eduction.reduce is transduce)                                                                                                                                                                                              |
+| `into-xf` ≤ 1.3× `filterv-mapv`     | 1.3×               | —                      | 15,155 / 4,268 ms = 3.55×                                                   | F1: `(into [] XF X)` read as into/3's own `(persistent! (transduce XF conj! (transient []) X))`                                                                                                                                                                                       |
+| the stage runner, a held xf         | —                  | —                      | 1,000,017 class-5 blocks at 10^6                                            | `core.vs` `prog-h-hof-xfstep` walks stages by self-calls: a loop carrying an offset minted its carry scope's 128-B keep block every entry                                                                                                                                             |
+| `map-reduce-kv` / `-entries`        | < 1,024 B / entry  | 2,109 / 3,258          | 2,087 / 3,236: the key vector 1,523, the value vector 480, a MapEntry 1,155 | open — kernel port rows (`pg_hm_keys` / `pg_hm_vals` / `hamt_enum` build whole vectors; a MapEntry is a 2-slot kernel vector)                                                                                                                                                         |
+| the local multi-arity call          | ≤ 2× defn-as-value | 2.06×                  | 1,022 / 462 ns = 2.21×, 0 B a call                                          | open — kernel port (`afn_pick`'s list walk; `sv_alam`'s cons list)                                                                                                                                                                                                                    |
+| `juxt-first-sequence-mapcat`        | ≤ 1 MB             | —                      | 59 MB                                                                       | open — the view's pull does not stop an inner reduce at its quota                                                                                                                                                                                                                     |
 
 ### 7.1 The pins, by contract
 
@@ -899,10 +899,10 @@ words; the multiple-choice answers named as picked:
 - (c) **retire the hook** (picked): no `->>` macroexpand-time rewrite.
 - (a) and (n) **Clojure's, both** (picked): `eduction` re-runs its transducer on every reduce; `re-seq` is a lazy cursor
   over the matcher.
-- (g), (g2), (h), answered by correcting the question: *"Your directions somehow forgot that programs never ask to be
+- (g), (g2), (h), answered by correcting the question: _"Your directions somehow forgot that programs never ask to be
   parallelized. That's why it's "auto-par-fuse". It's auto. When you read a program, are you able to tell whether or
   not it is parallelizable? Of course you are. And I've explained to agents 100 times how scanning and optimizing code
-  works. Do you not understand how to find code that can be parallized automatically?"* So: no parallel spelling at
+  works. Do you not understand how to find code that can be parallized automatically?"_ So: no parallel spelling at
   all — not `fold`, not `^{:combiner}`, not `=>>` as a request. The analyzer proves a reduction splittable (a
   splittable source; every stage and the step pure by `purity-infer` and the `^:pure`/`^:impure` marks; a combiner it
   derives from the accumulation — `+` `*` `max` `min`, set `conj`, order-kept `into`/`concat`, `merge-with` over such an

@@ -1385,15 +1385,18 @@ a789ccf271096893 (d927c93e35).
   atoms; only the task's scope dependencies on the execution path.
 
 ### Nov 21, 9:25–10:30 PM ET — the generic-path "regression", measured like for like: two corrections, both downward
+
 Program: specs/fold-fix/probes/vanilla_main.vs (main's per-line vanilla, the 2026-11-14 ladder's program), v500k,
 chunk 20,000 (25 chunks), VS_MESH_FOLD=0, VS_F6=0 (row fold off; older trees ignore it); each commit's own tree,
 launcher and pair (git worktree, /home/user/w/bis/one.sh); fold-ms from the program's phase line.
-| commit (builder) | 1 worker | 4 workers |
-|---|---|---|
-| seed 040cea4ba5 (d96a5aa5, 11-14 7:47 PM) | 39,663–40,436 | 19,766–19,796 |
-| a5889e8d08 (981a7da1, 11-16) | 38,676–39,965 | 20,232–20,294 |
-| R12 bd15e5ff37 (ee83717d, 11-20, the first committed pair carrying the race lineage) | 5,140–5,513 | 2,402–2,847 |
-| HEAD CP14 6b3cda03e7 (9d4bc660) | 5,071–5,986 | 2,476–2,899 |
+
+| commit (builder)                                                                     | 1 worker      | 4 workers     |
+| ------------------------------------------------------------------------------------ | ------------- | ------------- |
+| seed 040cea4ba5 (d96a5aa5, 11-14 7:47 PM)                                            | 39,663–40,436 | 19,766–19,796 |
+| a5889e8d08 (981a7da1, 11-16)                                                         | 38,676–39,965 | 20,232–20,294 |
+| R12 bd15e5ff37 (ee83717d, 11-20, the first committed pair carrying the race lineage) | 5,140–5,513   | 2,402–2,847   |
+| HEAD CP14 6b3cda03e7 (9d4bc660)                                                      | 5,071–5,986   | 2,476–2,899   |
+
 - R12 against HEAD, interleaved (5 rounds at 1 worker, 3 at 4): 1 worker R12 5,140–5,513 / HEAD 5,263–5,986; 4 workers
   R12 2,694–2,847 / HEAD 2,490–2,554 — mixed, inside the box's spread: no regression R12 -> HEAD.
 - Pair 6 (fff078ba, 11-14, never committed; STATUS.md ladder on the lane's box of the same class): 4,228–4,481 /
@@ -1408,7 +1411,9 @@ launcher and pair (git worktree, /home/user/w/bis/one.sh); fold-ms from the prog
   6 repeats clean; a 30 + 30 soak is running with every failure's output kept.
 
 ### Nov 22, 12:15–1:20 AM ET — the second 4-worker race (CP14, the VECTOR path): where it stands
+
 Tree: claude/pensive-einstein-3n121g at 03edcbac20, CP14 pair. Program specs/fold-fix/probes/vanilla_main.vs, VS_F6=0.
+
 - **Measured on CP14:** a 30 + 30 soak, 4 workers 4/30 wrong or thrown (page not resident; nth of an object; a main
   trap), 1 worker 0/30. My earlier "vector path clean" (9/9, 6/6, 6/6) was too few runs for a ~10–13 % rate.
 - **Not this:** tl_hold_one_d's publish arm loses a holder's k when another thread's take-back lands between its
@@ -1427,9 +1432,11 @@ Tree: claude/pensive-einstein-3n121g at 03edcbac20, CP14 pair. Program specs/fol
   concurrent flush of the other parent can leave the shared node with one hold.
 
 ### Nov 22, ~11:20 AM ET — TATWD re-planned on the operator's rulings (auto-parallel, no spelling)
+
 Rulings recorded in docs/transducers-from-the-ground-up.md (08e2b1b0cb): (b) the chunk chain; (c) retire the ->> hook;
 (a)/(n) Clojure's eduction and re-seq; (g)/(g2)/(h) parallelism is automatic — the analyzer proves a reduction
 splittable and the code splits at run time; no spelling. Measured state (a read-only map of the tree, this session):
+
 - The ->> hook's parallel rewrite is already deleted (U2.2 HOOK: auto-par>>, the cost gate, -estimate-seed-size); the
   walk emits only the sequential auto>>. Dead beside it: macros.vs transducify-auto-par and its five helpers
   (2688-2815), purity-infer / inferPurity (7574-7742, so ^:pure / ^:impure reach no live gate), analyzer.vs
@@ -1440,25 +1447,28 @@ splittable and the code splits at run time; no spelling. Measured state (a read-
   (-f6-pure-fn?) not F1's inference; the combiner table is + * min max conj.
 - `vs run` has W = 1 (prog--available-processors--0 answers 1 unless the program is meshed), so no split runs
   parallel there; making it the default (#10) waits on the 4-worker race (#15: 4/30 on CP14).
-Order: #15 (re-derived on CP16 first) -> #10 -> U4 (any source, the bare reduce over a table combiner, F1's purity,
-the wider combiner table, the dead hook code deleted, §5.5 corrected) -> U2's open rows -> U3 -> U6.
+  Order: #15 (re-derived on CP16 first) -> #10 -> U4 (any source, the bare reduce over a table combiner, F1's purity,
+  the wider combiner table, the dead hook code deleted, §5.5 corrected) -> U2's open rows -> U3 -> U6.
 
 ### Nov 22, ~12:10 PM ET — CORRECTION: the mesh-run cache served one tree's module to every tree (launcher defect, fixed)
+
 The mesh-run cache keyed an entry by the PROGRAM PATH alone and validated a hit by stat-ing the files the entry itself
 recorded. vanilla_main's entry was written at 02:22 by the R12 worktree (bd15e5ff37; its `paths` name that tree's
 builder, core and launcher, which never changed), so every later `vs mesh` of that program — from the main tree on
 CP14, CP15 and CP16, and from every bisect worktree — was served R12's compiled module. Consequences, each re-derived
 or withdrawn:
+
 - The CP16 soak at ~11:30 AM (2/30 failed) ran R12's module: WITHDRAWN as a CP16 measurement. The race at CP16 is
   unknown until the soak re-runs (now).
 - The R12 -> HEAD bisect of Nov 21 9:25-10:30 PM ("no regression"): its runs alternated worktrees over one program
   path after the first entry was written — UNVERIFIED until re-run per tree.
 - The CP14 soak (4/30, Nov 22 12:15-1:20 AM) ran before 02:22; which entry it read is not recorded: UNVERIFIED.
-Fix (scripts/mesh-fast, scripts/vs-wasm-leg): the key is the VS root (canonical, `cd -P`) then the program; a tree
-never reads another tree's entry. Checked: a miss then a hit (22 ms; 12 ms from another cwd), the entry named
-`%home%user%valuescript@@<program>`. The old entries are set aside (~/.cache/vs/mesh-run.stale-2026-11-22).
+  Fix (scripts/mesh-fast, scripts/vs-wasm-leg): the key is the VS root (canonical, `cd -P`) then the program; a tree
+  never reads another tree's entry. Checked: a miss then a hit (22 ms; 12 ms from another cwd), the entry named
+  `%home%user%valuescript@@<program>`. The old entries are set aside (~/.cache/vs/mesh-run.stale-2026-11-22).
 
 ### Nov 22, ~1:00 PM ET — #15 closed on its bar; the mesh transform 1.9x faster
+
 - **The 4-worker race, re-derived on CP16 with the keyed cache** (builder 3535c2e5 now in the entry's `paths`):
   vanilla_main VS_F6=0, v500k, chunk 20,000, two soaks of 30 at 4 workers: **0/30 and 0/30** (every answer digest equal
   to the 1-worker reference). The same program compiled by R12 (the stale entry's module): 2/30 (one throw, one silent
@@ -1470,6 +1480,7 @@ never reads another tree's entry. Checked: a miss then a hit (22 ms; 12 ms from 
   .tcb.json byte-identical to the old transform's.
 
 ### Nov 22, ~1:40 PM ET — #10: `vs run` / `vs <file>` multi-threaded by default (THE DEFAULT MESH)
+
 Operator (Nov 21): "Nobody wants a single threaded thing that for multi threaded requires `clj mesh`." Done in
 scripts/vs-wasm-leg (run_default_mesh, cli_mesh's fallback, the mesh verb's fallback) and bin/vs (the `run` / `*.vs`
 fast path): workers = `--workers N` before the file, else VS_WORKERS, else the online CPUs; 1 is the one-thread run; a
@@ -1487,6 +1498,7 @@ Kept, not deleted (operator, Nov 22): the dead auto-par code (macros.vs transduc
 inferPurity) stays as reference until its behaviour is rebuilt globally.
 
 ### Nov 22 — PLAN ITEM G: the build is the library compiling itself (operator direction, recorded verbatim)
+
 Operator, 2026-11-22: "Now that we've folded the linking in, we should probably fold the minting and everything else
 in, and parallelize everything. This waiting loop is for the birds. VS is a library of itself, and is selfhosted, so
 should compile like a library of itself."
@@ -1504,6 +1516,7 @@ Placement: after wave 2's landing (G needs the landed mesh link and a fixed pmin
 measurement (which stages share inputs, the critical path) and the pmint2 IndexError fix; it runs beside wave 3.
 
 ### Nov 22, 5:40-6:30 PM ET — CP17 LANDED: wave 2 (builder 9556c54e, speed gate 0.82)
+
 Records: the universe re-minted by the CP16 builder 3535c2e5 (the re-mint CP16 owed: my miss), the eve family re-minted
 through THE SESSION on a dev image of those records — 0 E rows (17 before: a range's reduce handed out float boxes,
 8c958a3a14; a computed def in a macro-less namespace never loaded, 1546e41f2b) — and 7 orphan closure records of the old
@@ -1520,48 +1533,52 @@ against every match's (< 1/10); PASS. The reader's message for a bare combining 
 Tools on this box: no rsync, no xxd (the chain used cp -a; python for bytes).
 
 ### Nov 23, ~12:05 AM ET — C11 (wave 3 lane A): the generic path against the row fold on CP17, measured and attributed
+
 Tree c14533952c, pair CP17 (valuescript.wasm sha256 9556c54e4560cc06). Program specs/fold-fix/probes/vanilla_main.vs,
 v500k, chunk 20,000. Box shared with other lanes: load average 7.2–11.4 on 4 cores through every run (printed beside
 each); timings are this box's, not a quiet box's. Probes: specs/fold-fix/probes/c11/ (gap2.sh is the table's driver).
 **The gap** (fold-ms; `vs mesh --workers N`, cached module; 3 runs each):
-| workers | default (ROW) | VS_F6=0 (generic) |
-|---|---|---|
-| 1 | 44 · 28 · 100 | 7,485 · 7,042 · 7,351 |
-| 4 | 32 · 55 · 36 | 5,685 · 7,943 · 5,328 |
-`vs run --workers 1` (the one-thread run, no mesh, compiles every run): default 236, VS_F6=0 7,101 (one run each). The
-row fold also defers slurp and split; under VS_F6=0 the forced split is inside fold-ms.
-**Where the generic path's time goes** (van_split.vs forces the lines before the timer; scale2.vs / merge.vs):
-split 1,201–1,521 ms (serial, rt-cs-split via fr-materialise-lines: 646 B and ~2.8 µs a row); the per-chunk folds
-4.7–5.3 s on one thread, 2.6–4.0 s on four (25 chunks, 13 futures spawned); the merge `(reduce merge-stats {} …)`
-926 ms serial on main (10,175 steps, ~91 µs each). 4 workers barely move the total because split and merge are serial
-and the box gives the workers ~1.5 cores.
-**Per row inside a chunk's fold** (vs.memstat laps, one worker; bytes are exact, ns load-noisy): the fused fold-chunk
-allocates 1,343–1,348 B a row — 2.05 class-7 blocks (1,181 B: the stats vector `[min sum max count]`, a 576-B root plus
-a 576-B leaf, each carrying the 257-B ExtCID header: vec.vs VEC_TAIL_OFF 273 / VEC_NODE_CHILDREN_OFF 265, EXTCID_CORE 64
-a slot) = 88 %; 3.8 class-3 boxes (122 B: negative temperatures and sums outside the raw-scalar range) = 9 %; 0.37
-class-4 strings (24 B: the fused walk's window already keeps the names unmaterialised). The `[name t]` tuple is
-elided in that shape; written as a separate reducing fn it costs another 1,152 B a row (fold-parse 1,491 B). Time: a
-4-element vector literal ~2.6 µs (vec.vs: 4,881 ns a row against an empty reduce's 2,291), the reducing-fn call
-~1.8–2.7 µs (the empty reduce itself), the rest parse, get and assoc!.
-**Per merge step:** a persistent `assoc` on the 407-entry map 7,142–7,177 B and 33–73 µs (one class-12 3,200-B HAMT
-node a path copy, plus class 10/11), against a transient `assoc!` 1,016 B; `get` 508 B; `reduce-kv` over the map
-1,386 B an entry (its keys and values vectors).
-**Not changed — the producers are not in core.vs.** The largest item, the stats vector, is the kernel's vector layout
-(vec.vs root + leaf, each a class-7 block) built by the emitter's IRVector arm (jit_wasm.vs emit-wat-vector); the
-merge's is hamt.vs's persistent path copy; the split's is program_runtime's cs_split; the per-call cost is the frame's
-scope (L24). Removing any of them is a kernel layout or emitter change (a probe pair and a landing), not a core.vs
-edit; no core.vs form on this path was found whose change moves more than the reduce-kv entry vectors (~1.4 KB an
-entry, ~14 MB of the merge's ~90 MB). Next units, by size: the stats vector (a small-vector layout or the emitter
-writing a transient's replaced value in place), the merge's persistent path copy, the serial split (lines as
-partition-all windows over the text, as prog-h-line-chunks cuts them).
+
+| workers                                                                                                                  | default (ROW) | VS_F6=0 (generic)     |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------- | --------------------- |
+| 1                                                                                                                        | 44 · 28 · 100 | 7,485 · 7,042 · 7,351 |
+| 4                                                                                                                        | 32 · 55 · 36  | 5,685 · 7,943 · 5,328 |
+| `vs run --workers 1` (the one-thread run, no mesh, compiles every run): default 236, VS_F6=0 7,101 (one run each). The   |               |                       |
+| row fold also defers slurp and split; under VS_F6=0 the forced split is inside fold-ms.                                  |               |                       |
+| **Where the generic path's time goes** (van_split.vs forces the lines before the timer; scale2.vs / merge.vs):           |               |                       |
+| split 1,201–1,521 ms (serial, rt-cs-split via fr-materialise-lines: 646 B and ~2.8 µs a row); the per-chunk folds        |               |                       |
+| 4.7–5.3 s on one thread, 2.6–4.0 s on four (25 chunks, 13 futures spawned); the merge `(reduce merge-stats {} …)`        |               |                       |
+| 926 ms serial on main (10,175 steps, ~91 µs each). 4 workers barely move the total because split and merge are serial    |               |                       |
+| and the box gives the workers ~1.5 cores.                                                                                |               |                       |
+| **Per row inside a chunk's fold** (vs.memstat laps, one worker; bytes are exact, ns load-noisy): the fused fold-chunk    |               |                       |
+| allocates 1,343–1,348 B a row — 2.05 class-7 blocks (1,181 B: the stats vector `[min sum max count]`, a 576-B root plus  |               |                       |
+| a 576-B leaf, each carrying the 257-B ExtCID header: vec.vs VEC_TAIL_OFF 273 / VEC_NODE_CHILDREN_OFF 265, EXTCID_CORE 64 |               |                       |
+| a slot) = 88 %; 3.8 class-3 boxes (122 B: negative temperatures and sums outside the raw-scalar range) = 9 %; 0.37       |               |                       |
+| class-4 strings (24 B: the fused walk's window already keeps the names unmaterialised). The `[name t]` tuple is          |               |                       |
+| elided in that shape; written as a separate reducing fn it costs another 1,152 B a row (fold-parse 1,491 B). Time: a     |               |                       |
+| 4-element vector literal ~2.6 µs (vec.vs: 4,881 ns a row against an empty reduce's 2,291), the reducing-fn call          |               |                       |
+| ~1.8–2.7 µs (the empty reduce itself), the rest parse, get and assoc!.                                                   |               |                       |
+| **Per merge step:** a persistent `assoc` on the 407-entry map 7,142–7,177 B and 33–73 µs (one class-12 3,200-B HAMT      |               |                       |
+| node a path copy, plus class 10/11), against a transient `assoc!` 1,016 B; `get` 508 B; `reduce-kv` over the map         |               |                       |
+| 1,386 B an entry (its keys and values vectors).                                                                          |               |                       |
+| **Not changed — the producers are not in core.vs.** The largest item, the stats vector, is the kernel's vector layout    |               |                       |
+| (vec.vs root + leaf, each a class-7 block) built by the emitter's IRVector arm (jit_wasm.vs emit-wat-vector); the        |               |                       |
+| merge's is hamt.vs's persistent path copy; the split's is program_runtime's cs_split; the per-call cost is the frame's   |               |                       |
+| scope (L24). Removing any of them is a kernel layout or emitter change (a probe pair and a landing), not a core.vs       |               |                       |
+| edit; no core.vs form on this path was found whose change moves more than the reduce-kv entry vectors (~1.4 KB an        |               |                       |
+| entry, ~14 MB of the merge's ~90 MB). Next units, by size: the stats vector (a small-vector layout or the emitter        |               |                       |
+| writing a transient's replaced value in place), the merge's persistent path copy, the serial split (lines as             |               |                       |
+| partition-all windows over the text, as prog-h-line-chunks cuts them).                                                   |               |                       |
 
 ### Nov 23, ~1:00 AM ET — C11 lane A, unit 2: THE SMALL VECTOR (the stats vector as one block) — the change list (rule 22)
+
 Frozen before the probe pair. Measured first on CP17 through user-level copies (specs/fold-fix/probes/c11/tup*.vs,
 door.vs): a uniform tuple (U2.2's TUP rows, already landed) answers vector?, nth, get, count, assoc, conj, seq, str,
 vec, rest, peek, pop, into, destructuring, map, reduce, empty, subvec, compare, sort, set, meta and a transient map value
 as a vector — and `=` / `hash` / invoke / `type` recursed to "call stack exhausted" (vs.interop's deftype hooks read a
 tuple as a PersistentVector instance), and a tuple map key trapped `unreachable` in the emitter's inline get arm (core's
 -c2-get3 / frequencies). The hooks fixed at user level, = / hash / invoke answered. The build carries, and nothing else:
+
 1. core.vs — prog-h-tup-class / -join / -key / -new and prog-h-tuple-lit1..6: the literal's door (one uniform tuple, int32
    fields when every Long fits — 6 fields in the 288-B class — else long or double fields; any other element, `vector`);
    a tuple key reads through rt-hm-get3 / rt-coll-map-has? (the kernel's own mint) at -c2-get3, vs-contains?,
@@ -1572,31 +1589,32 @@ tuple as a PersistentVector instance), and a tuple map key trapped `unreachable`
    numeric clojure.core call or a bare symbol, one at least of the first two, lowers to (vs.core/prog-h-tuple-lit<n> …);
    VS_TUPLE=0 off. [name t] (bare locals) stays IRVector for the scalar replacement.
 4. test/vs/small_vector_tuple_test.vs.
-No kernel or emitter edit (the emitter's key arm is avoided at core's call sites, so no record is emitted differently
-and no universe re-mint is owed). Records: harvest of the three files (session-start.py, the shipped builder); the probe
-pair = linkstream + one byform-link, alone, background, logged.
-**Outcome (~1:45 AM ET): the fast-path gate refused the build; no probe pair was run.** The door, copied to user level
-with the shape cached as the core door caches it (probes/c11/door3.vs, door4.vs; one worker, chunk 20,000 of v500k,
-two rounds, bytes exact, ns at load 11–15): the fused fold with the stats vector 1,343 B a row (9.3–16 µs); with the
-stats tuple 3,138–3,147 B (32–46 µs). Per class: the tuple is one 288-B block where the VEC was 2 × 576 B, as designed,
-but (a) any CALL in the literal's place takes the fold out of the fused walk's 1BRC shape — `[name t]` is built again
-(2 class-7 a row); the same fold with `(vector …)` for the stats literal costs 3,396 B, so this is the call, not the
-tuple; (b) the tuple's reads box — nth ×4 of a tuple 485–506 B against a vector's 229 (door2.vs), ~19 more 32-B boxes a
-row in the fold (fold-tuple-inline, no `[name t]` at all: 1,853 B). So the analyzer lowering ships OPT-IN (VS_TUPLE=lit),
-not default. The real unit, named: the emitter builds the tuple in place of the IRVector AFTER the fused walk's
-recognition (emit-wat-vector + backend.vs d-* twin: a struct alloc and field stores when the elements are proven Longs),
-and tuple field reads that hand back a raw Long (an emitter nth arm for kind 4) — an emitter change, so the records it
-emits differently are re-minted at its landing.
-**Kept (correctness, measured):** a tuple — VS_TUPLE=force's and the typed ^T literal's, U2.2 — crashed `=` / `hash` /
-invoke / `type` ("call stack exhausted": vs.interop's deftype hooks), trapped as a map key (`unreachable`, the inline
-get arm), and answered nil for rseq, all on CP17 (probes/c11/tup2.vs, tup4.vs, tup7.vs). Fixed at the producers:
-interop.vs (the hooks answer nil / nth for a tuple; class-name-of PersistentVector first), core.vs (a tuple key through
-rt-hm-get3 / rt-coll-map-has?; rseq of a tuple). The harvest of the three files ran (17 min, session-start.py through a
-vs/ layout) and was NOT kept: it left 82 records STALE by provenance (vs.interop's records minted by 9556c54e with no
-record showing it reproduce the tree's builder of record 3535c2e5) and deleted vavs.interop/construct and /invoke.
-The sources are committed STALE; their records are owed at the landing's re-mint.
+   No kernel or emitter edit (the emitter's key arm is avoided at core's call sites, so no record is emitted differently
+   and no universe re-mint is owed). Records: harvest of the three files (session-start.py, the shipped builder); the probe
+   pair = linkstream + one byform-link, alone, background, logged.
+   **Outcome (~1:45 AM ET): the fast-path gate refused the build; no probe pair was run.** The door, copied to user level
+   with the shape cached as the core door caches it (probes/c11/door3.vs, door4.vs; one worker, chunk 20,000 of v500k,
+   two rounds, bytes exact, ns at load 11–15): the fused fold with the stats vector 1,343 B a row (9.3–16 µs); with the
+   stats tuple 3,138–3,147 B (32–46 µs). Per class: the tuple is one 288-B block where the VEC was 2 × 576 B, as designed,
+   but (a) any CALL in the literal's place takes the fold out of the fused walk's 1BRC shape — `[name t]` is built again
+   (2 class-7 a row); the same fold with `(vector …)` for the stats literal costs 3,396 B, so this is the call, not the
+   tuple; (b) the tuple's reads box — nth ×4 of a tuple 485–506 B against a vector's 229 (door2.vs), ~19 more 32-B boxes a
+   row in the fold (fold-tuple-inline, no `[name t]` at all: 1,853 B). So the analyzer lowering ships OPT-IN (VS_TUPLE=lit),
+   not default. The real unit, named: the emitter builds the tuple in place of the IRVector AFTER the fused walk's
+   recognition (emit-wat-vector + backend.vs d-* twin: a struct alloc and field stores when the elements are proven Longs),
+   and tuple field reads that hand back a raw Long (an emitter nth arm for kind 4) — an emitter change, so the records it
+   emits differently are re-minted at its landing.
+   **Kept (correctness, measured):** a tuple — VS_TUPLE=force's and the typed ^T literal's, U2.2 — crashed `=` / `hash` /
+   invoke / `type` ("call stack exhausted": vs.interop's deftype hooks), trapped as a map key (`unreachable`, the inline
+   get arm), and answered nil for rseq, all on CP17 (probes/c11/tup2.vs, tup4.vs, tup7.vs). Fixed at the producers:
+   interop.vs (the hooks answer nil / nth for a tuple; class-name-of PersistentVector first), core.vs (a tuple key through
+   rt-hm-get3 / rt-coll-map-has?; rseq of a tuple). The harvest of the three files ran (17 min, session-start.py through a
+   vs/ layout) and was NOT kept: it left 82 records STALE by provenance (vs.interop's records minted by 9556c54e with no
+   record showing it reproduce the tree's builder of record 3535c2e5) and deleted vavs.interop/construct and /invoke.
+   The sources are committed STALE; their records are owed at the landing's re-mint.
 
 ### Nov 23, ~2:10 AM ET — C11 lane A, unit 3: the tuple at the literal, measured on one probe pair — the change list (rule 22)
+
 Where the literal becomes a tuple: the 1BRC shape is recognised at MACRO time (macros.vs -agg-row / -agg-splice-of read
 the stats literal and splice away `[name t]`), the scalar replacement at IR time (sr_root, after analysis). So unit 2's
 door-in-source copies (door3/door4.vs: the call written in the source) took the fold out of that shape, while
@@ -1604,35 +1622,36 @@ analyzer.vs tuple-lit? lowers the literal AFTER macroexpansion and leaves bare-l
 "after recognition" point the emitter would be, with the namespace in hand (the emitter has none: jit_wasm.vs /
 backend.vs carry no user-namespace test). The unit uses that lowering, under its switch, and measures both arms on ONE
 pair (VS_TUPLE is a guest switch: the mesh cache keys it). The build carries, and nothing else:
+
 1. core.vs prog-h-tup-class: the int range by the sign word (bit-shift-right e 31 ∈ {0, -1}), no wide constant.
 2. core.vs prog--nth--2: a tuple at an INT32 index right after the VEC arm (tuple-nth), not down the text / view / lazy
    arms (door2.vs: 4 nth of a tuple 485–506 B, 17–32 µs a row, against a vector's 229 B).
 3. unit 2's sources as committed (431044a2a5): the doors, the tuple key / rseq / interop fixes, tuple-lit? (VS_TUPLE=lit).
-Records: harvest core.vs, interop.vs, analyzer.vs (the deleted vavs.interop/construct, /invoke restored from HEAD —
-their source is unchanged); then linkstream, one byform-link, byform-land; the nine files copied into the worktree for
-the runs only (not committed). Measured: vanilla_main VS_F6=0 fold-ms 1 and 4 workers, VS_TUPLE unset vs lit, load
-beside; attr3.vs fold-full B/row both arms; small_vector_tuple_test, door_tuple_test.
-**Outcome (~2:40 AM ET).** Probe pair b8e877961a6c3560 (core 50989eb5b322ac89), built from e2df753b4e: linkstream 5 s, byform-link
-9:50 (byform VALID, arm check CLEAN), byform-land 4:44 — its SPEED-GATE read 6.62 s against CP17's 6.35 s, ratio 1.04
-over the 1.034 tolerance, at load 6 (a probe is not a landing; the gate's STOP is recorded, not chased). The nine files
-were copied into the worktree for the runs only and restored to CP17 after. vanilla_main VS_F6=0, v500k, chunk 20,000,
-`vs mesh`, fold-ms (load beside):
-| pair · VS_TUPLE | 1 worker | 4 workers |
-|---|---|---|
-| CP17 | 5,835 · 5,893 (5.6–6.1) | 5,476 · 4,391 (5.8–6.0) |
-| probe, unset | 5,227 · 5,250 (6.1–6.8) | 3,552 · 4,424 (6.5–6.8) |
-| probe, lit | 5,438 · 5,252 (6.6–6.7) | 4,702 · 4,134 (6.8) |
-attr3.vs fold-full: 1,343 B a row on all three; the per-class allocations IDENTICAL (2 class-7 a row, 0 class-6) — the
-door never runs in this fold. The lowering fires (VS_TUPLE=lit, `(defn f [a] [(+ a 0) 2])` → rt-tuple? true), but the
-fused fold does not build its stats from add-row's literal: F5's row machinery (macros.vs -agg-row-step, tier 1's helper
-/ tier 2's inlined probe machine over the PSCR table, PLAN §2.D) carries the row's values itself — so the 1,152 B a row is
-that machinery's, and the next unit is there (the helper's / promotion's value build), not at the literal.
-Tests on the probe pair: small_vector_tuple_test 61 passed, 2 failed — the long tuple: (bit-shift-right e 31) reads the
-low 32 bits only, so 4294967296 classed int32 and stored 0 (fixed in source: the compares, STALE); door_tuple_test 38
-passed, 4 failed — the same 38 / 4 on CP17 (pre-existing; one shown: `(= [1.5 2 3 4] :v)`, a misplaced paren in the
-test's own last assertion).
+   Records: harvest core.vs, interop.vs, analyzer.vs (the deleted vavs.interop/construct, /invoke restored from HEAD —
+   their source is unchanged); then linkstream, one byform-link, byform-land; the nine files copied into the worktree for
+   the runs only (not committed). Measured: vanilla_main VS_F6=0 fold-ms 1 and 4 workers, VS_TUPLE unset vs lit, load
+   beside; attr3.vs fold-full B/row both arms; small_vector_tuple_test, door_tuple_test.
+   **Outcome (~2:40 AM ET).** Probe pair b8e877961a6c3560 (core 50989eb5b322ac89), built from e2df753b4e: linkstream 5 s, byform-link
+   9:50 (byform VALID, arm check CLEAN), byform-land 4:44 — its SPEED-GATE read 6.62 s against CP17's 6.35 s, ratio 1.04
+   over the 1.034 tolerance, at load 6 (a probe is not a landing; the gate's STOP is recorded, not chased). The nine files
+   were copied into the worktree for the runs only and restored to CP17 after. vanilla_main VS_F6=0, v500k, chunk 20,000,
+   `vs mesh`, fold-ms (load beside):
+   | pair · VS_TUPLE | 1 worker | 4 workers | |---|---|---|
+   | CP17 | 5,835 · 5,893 (5.6–6.1) | 5,476 · 4,391 (5.8–6.0) |
+   | probe, unset | 5,227 · 5,250 (6.1–6.8) | 3,552 · 4,424 (6.5–6.8) |
+   | probe, lit | 5,438 · 5,252 (6.6–6.7) | 4,702 · 4,134 (6.8) |
+   attr3.vs fold-full: 1,343 B a row on all three; the per-class allocations IDENTICAL (2 class-7 a row, 0 class-6) — the
+   door never runs in this fold. The lowering fires (VS_TUPLE=lit, `(defn f [a] [(+ a 0) 2])` → rt-tuple? true), but the
+   fused fold does not build its stats from add-row's literal: F5's row machinery (macros.vs -agg-row-step, tier 1's helper
+   / tier 2's inlined probe machine over the PSCR table, PLAN §2.D) carries the row's values itself — so the 1,152 B a row is
+   that machinery's, and the next unit is there (the helper's / promotion's value build), not at the literal.
+   Tests on the probe pair: small_vector_tuple_test 61 passed, 2 failed — the long tuple: (bit-shift-right e 31) reads the
+   low 32 bits only, so 4294967296 classed int32 and stored 0 (fixed in source: the compares, STALE); door_tuple_test 38
+   passed, 4 failed — the same 38 / 4 on CP17 (pre-existing; one shown: `(= [1.5 2 3 4] :v)`, a misplaced paren in the
+   test's own last assertion).
 
 ### Nov 23, ~3:00 AM ET — C11 lane A, unit 4 (the row machinery): re-derived before any change — the producer is a REFUSED site
+
 macros.vs's row machinery for this shape already IS the in-place accumulator the ruling asks for: F5's PSCR table
 (vs.ThreadUnsafePscr open! / add-row! / probe / ld64 / st64!, -agg-row-step tier 1 or tier 2), per-key fields as slots,
 promoted to the persistent map once — in the CP17 pair (20 ThreadUnsafePscr rows in valuescript.names). But on CP17 the
@@ -1646,7 +1665,9 @@ producer, or the deopt at the helper's door, and measure the table's B/row. Unkn
 verdict (:step-shape, :init-shape, …) or tier 1's per-row deopt (the rt-int32? / rt-long? door on t).
 
 ### Nov 23, ~3:30 AM ET — C11 lane A, unit 5: the verdict read — CORRECTION (direction: misattributed producer)
+
 Read on CP17 (probes/c11/vrun.vs, pairs.vs, splv.vs, dop.vs; one worker, 20,000 rows, bytes exact):
+
 - The site is RECOGNISED, tier 1: the session compile of vanilla's forms (session-start.py exec, VS_F5_TRACE=1)
   prints `VS_F5_TRACE vanilla-1brc/add-row tier 1`, and fold-chunk's lowering names vs.ThreadUnsafePscr/open!,
   add-row__agg, to-persistent!. Run as a program: open! answers a table, add-row__agg answers 0 (no deopt) for -15 / 20 /
@@ -1656,30 +1677,32 @@ Read on CP17 (probes/c11/vrun.vs, pairs.vs, splv.vs, dop.vs; one worker, 20,000 
   splice (-agg-splice-of) does not take the stage. Not parse-tenths: a parse-line with no user call (parse-long inline)
   builds it too (1,308 B a row, 2 class-7), and so does one calling a trivial user fn. The CORRECTION: units 2–3's tuple
   work aimed at the wrong vector; its correctness fixes stand.
-Next, named: why -agg-splice-of refuses vanilla's stage — its gates in order: the stage entry's verdict "pure"
-(-fnth ent 3), the flags (:dynamic :twice-defined :macro :prim-hint), one plain parameter, -agg-splice-tails-ok?,
--agg-splice-forbidden?, the reserved names, -agg-splice-scope-ok?, then the barrier (-agg-splice-barrier?). Read it with
-agg_stage_splice_test's positive-control stage spelled at vanilla's site, then fix the gate that refuses a semantically
-equal stage.
+  Next, named: why -agg-splice-of refuses vanilla's stage — its gates in order: the stage entry's verdict "pure"
+  (-fnth ent 3), the flags (:dynamic :twice-defined :macro :prim-hint), one plain parameter, -agg-splice-tails-ok?,
+  -agg-splice-forbidden?, the reserved names, -agg-splice-scope-ok?, then the barrier (-agg-splice-barrier?). Read it with
+  agg_stage_splice_test's positive-control stage spelled at vanilla's site, then fix the gate that refuses a semantically
+  equal stage.
 
 ### Nov 23, ~4:00 AM ET — C11 lane A, unit 6: the splice refuses EVERY stage in a real compile, the test's control included
+
 Bisection from agg_stage_splice_test's known-good stages toward vanilla's parse-line, at a real site in a compiled program
 (probes/c11/spl2.vs, splv.vs; CP17, one worker, 20,000 rows, bytes exact; the stats already in the PSCR table, so a
 spliced stage leaves ~49 B a row and an unspliced one builds [name t], 2 class-7 a row):
-| stage at `(map g …)` | B a row | class-7 a row |
-|---|---|---|
-| none (pre-built pairs, `pair-id`) | 49 | 0.04 |
-| `(defn rowr [r] [(nth r 0) (nth r 1)])` — the test's first positive control | 1,201 | 2.04 |
-| `(defn row1 [line] [(subs line 0 1) 1])` — the test's barrier vehicle | 1,188 | 2.00 |
-| parse-long inline, no user call | 1,308 | 2.04 |
-| vanilla's parse-line | 1,348 | 2.05 |
-So the refusal is not in parse-line's body: no stage splices at a real site. agg_stage_splice_test passes because its walk
-rows hand vs.macros/agg-walk-form hand-built inputs (every def noted "pure", a synthetic census — walk-sc / census-of),
-never the analyzer's. The refusing gate is in what analyzer.vs feeds the walk at a real compile — the stage entry's
-verdict (agg-note-def! stores (agg-verdict-of q) from f1-verdicts), its flags, the census / shifts, or the poison — not
-in -agg-splice-of's shape checks. Naming which needs the compiler instrumented: -agg-splice-of is a private, direct-linked
-callee in the shipped builder, so a session redefinition does not reach it; the vehicle is THE SESSION on a :redef dev
-image (one link, price row link-redef 524 s), then the fix, then the probe pair. No fix made; no build run.
+
+| stage at `(map g …)`                                                                                                       | B a row | class-7 a row |
+| -------------------------------------------------------------------------------------------------------------------------- | ------- | ------------- |
+| none (pre-built pairs, `pair-id`)                                                                                          | 49      | 0.04          |
+| `(defn rowr [r] [(nth r 0) (nth r 1)])` — the test's first positive control                                                | 1,201   | 2.04          |
+| `(defn row1 [line] [(subs line 0 1) 1])` — the test's barrier vehicle                                                      | 1,188   | 2.00          |
+| parse-long inline, no user call                                                                                            | 1,308   | 2.04          |
+| vanilla's parse-line                                                                                                       | 1,348   | 2.05          |
+| So the refusal is not in parse-line's body: no stage splices at a real site. agg_stage_splice_test passes because its walk |         |               |
+| rows hand vs.macros/agg-walk-form hand-built inputs (every def noted "pure", a synthetic census — walk-sc / census-of),    |         |               |
+| never the analyzer's. The refusing gate is in what analyzer.vs feeds the walk at a real compile — the stage entry's        |         |               |
+| verdict (agg-note-def! stores (agg-verdict-of q) from f1-verdicts), its flags, the census / shifts, or the poison — not    |         |               |
+| in -agg-splice-of's shape checks. Naming which needs the compiler instrumented: -agg-splice-of is a private, direct-linked |         |               |
+| callee in the shipped builder, so a session redefinition does not reach it; the vehicle is THE SESSION on a :redef dev     |         |               |
+| image (one link, price row link-redef 524 s), then the fix, then the probe pair. No fix made; no build run.                |         |               |
 
 ## 2026-11-22 9:10 PM ET — every request of this session, nothing dropped
 
@@ -1687,35 +1710,37 @@ Operator, 2026-11-22 9:03 PM ET: "Well there's definitely no dropping shit. Undr
 this session (114, read from the transcript) against the tree at b80d5f3837. DROPPED marks an ask that fell out of my
 11-22 sixteen-item list or was narrowed inside it. Owned by Claude.
 
-| # | ask (source) | state | carried by |
-|---|---|---|---|
-| 1 | emitted cohost 1BRC program, measured on the mesh, made fast (handoff step 4) | open | W3-C (running) |
-| 2 | **sister runtime: TeaVM inside the VS module for JVM-only calls, the shared-memory mailbox (cohost.bodies over Eve), basilisp** (handoff "after that") | **DROPPED** from the 11-22 list | wave 4, after 1 |
-| 3 | land, then get it all merged to main (11-21) | main at CP13 169080da95; the push to main was refused by the session's permission check | operator approval of the push |
-| 4 | **allocate nothing / reclaim nothing on every stream: io→disk, disk→io, io→io, disk→disk, io→atom, atom→atom, atom→disk** (11-22) | **DROPPED (narrowed)**: only string/list/re-seq cursors and the sequence/eduction view were built | wave 4 unit |
-| 5 | **U2 open rows: K7 transduce retention (106 B/elt, bar 4), map rows (2.1-3.2 KB/entry, bar 1 KB), the multi-arity call** | **DROPPED**: not worked since 11-22 | wave 4 unit |
-| 6 | U3 view meets its speed bars (sequence at 2-3x transduce today) | open defect | wave 4 unit |
-| 7 | automatic parallelism over real programs (U4); the splice's purity verdicts at real sites | U4 landed CP17; verdict "unknown" for add-row & helpers found | W3-A (running) |
-| 8 | keep reference code until replaced (11-22) | the hook U2.2 deleted is restored as docs/reference/auto-par-hook.vs | done this entry |
-| 9 | U5+U6 retire the ->> hook and dead families, only after replacements exist | open | after 7 |
-| 10 | delete the hand-written row fold once the generic path matches it | open | after 7 |
-| 11 | **perf brief findings: jolt/compile-forms exits 1, jolt/gc-arrays reads 0 ms** | **DROPPED**: never worked | wave 4 unit |
-| 12 | F2 matmul n=500 memory; the java.lang prelude compile (~85 s per jolt bench) | open | W3-B (running) |
-| 13 | reds: pkt_a2_numbers compile wall; door_tuple_test 38/42; threading_qualified_heads_test "page not resident"; self-test core link + user macro breadcrumb; mesh-link sidecars FAIL x6 (item 9, the boot snapshot); reader message for a bare combining mark | open (rule 25: bugs are the work) | wave 4 unit |
-| 14 | build as a library of itself: parallel everything AND folded into VS, no Python (11-22) | step 3 running; 4-7 open; **step 8 (the Python half) was DROPPED until b80d5f3837** | W3-D, then wave 4 |
-| 15 | partitioned mint cannot merge a split file (order line) | open | W3-D |
-| 16 | bank bench/STATUS.md with every landing | CP15-CP17 banked | each landing |
-| 17 | wave 3 landing: re-mint STALE sources, link, land, named tests, quick smoke | open | after W3 lanes |
-| 18 | fleet lint `bb lint` | valuescript not adopted (PSA: no hand-adoption ahead of the formalization lane); cohost checked in W3-C | — |
+| #  | ask (source)                                                                                                                                                                                                                                                | state                                                                                                   | carried by                    |
+| -- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| 1  | emitted cohost 1BRC program, measured on the mesh, made fast (handoff step 4)                                                                                                                                                                               | open                                                                                                    | W3-C (running)                |
+| 2  | **sister runtime: TeaVM inside the VS module for JVM-only calls, the shared-memory mailbox (cohost.bodies over Eve), basilisp** (handoff "after that")                                                                                                      | **DROPPED** from the 11-22 list                                                                         | wave 4, after 1               |
+| 3  | land, then get it all merged to main (11-21)                                                                                                                                                                                                                | main at CP13 169080da95; the push to main was refused by the session's permission check                 | operator approval of the push |
+| 4  | **allocate nothing / reclaim nothing on every stream: io→disk, disk→io, io→io, disk→disk, io→atom, atom→atom, atom→disk** (11-22)                                                                                                                           | **DROPPED (narrowed)**: only string/list/re-seq cursors and the sequence/eduction view were built       | wave 4 unit                   |
+| 5  | **U2 open rows: K7 transduce retention (106 B/elt, bar 4), map rows (2.1-3.2 KB/entry, bar 1 KB), the multi-arity call**                                                                                                                                    | **DROPPED**: not worked since 11-22                                                                     | wave 4 unit                   |
+| 6  | U3 view meets its speed bars (sequence at 2-3x transduce today)                                                                                                                                                                                             | open defect                                                                                             | wave 4 unit                   |
+| 7  | automatic parallelism over real programs (U4); the splice's purity verdicts at real sites                                                                                                                                                                   | U4 landed CP17; verdict "unknown" for add-row & helpers found                                           | W3-A (running)                |
+| 8  | keep reference code until replaced (11-22)                                                                                                                                                                                                                  | the hook U2.2 deleted is restored as docs/reference/auto-par-hook.vs                                    | done this entry               |
+| 9  | U5+U6 retire the ->> hook and dead families, only after replacements exist                                                                                                                                                                                  | open                                                                                                    | after 7                       |
+| 10 | delete the hand-written row fold once the generic path matches it                                                                                                                                                                                           | open                                                                                                    | after 7                       |
+| 11 | **perf brief findings: jolt/compile-forms exits 1, jolt/gc-arrays reads 0 ms**                                                                                                                                                                              | **DROPPED**: never worked                                                                               | wave 4 unit                   |
+| 12 | F2 matmul n=500 memory; the java.lang prelude compile (~85 s per jolt bench)                                                                                                                                                                                | open                                                                                                    | W3-B (running)                |
+| 13 | reds: pkt_a2_numbers compile wall; door_tuple_test 38/42; threading_qualified_heads_test "page not resident"; self-test core link + user macro breadcrumb; mesh-link sidecars FAIL x6 (item 9, the boot snapshot); reader message for a bare combining mark | open (rule 25: bugs are the work)                                                                       | wave 4 unit                   |
+| 14 | build as a library of itself: parallel everything AND folded into VS, no Python (11-22)                                                                                                                                                                     | step 3 running; 4-7 open; **step 8 (the Python half) was DROPPED until b80d5f3837**                     | W3-D, then wave 4             |
+| 15 | partitioned mint cannot merge a split file (order line)                                                                                                                                                                                                     | open                                                                                                    | W3-D                          |
+| 16 | bank bench/STATUS.md with every landing                                                                                                                                                                                                                     | CP15-CP17 banked                                                                                        | each landing                  |
+| 17 | wave 3 landing: re-mint STALE sources, link, land, named tests, quick smoke                                                                                                                                                                                 | open                                                                                                    | after W3 lanes                |
+| 18 | fleet lint `bb lint`                                                                                                                                                                                                                                        | valuescript not adopted (PSA: no hand-adoption ahead of the formalization lane); cohost checked in W3-C | —                             |
 
 Done this session, with receipts in the entries above: boot program, core.clj 0 errors, JVM check, defonce,
 alter-meta!/meta semantics, 20 fixed params, runtime undefer spike (CP13), multi-threaded `vs run` by default with no
 Python on the run path (CP17), 4-worker race, retire_class15, check-js, the eve mint (E 2852), ruling recorded verbatim.
 
 ### Nov 23, ~5:00 AM ET — C11 lane A, unit 7: why no stage splices at a real site — three producers, read in THE SESSION
+
 Vehicle: THE SESSION (vs-embed --exec-load abi, `session exec lazy`) on the :redef dev image of CP17's records
 (/home/user/valuescript/.work/dev-image/w19/link/byform.wasm), vs.macros/agg-walk-form called over the analyzer's real
 inputs against agg_stage_splice_test's hand-built ones, one input swapped at a time (driver .work/ses/drive.py):
+
 1. THE DEFN'S NAME META. agg-defs' entry of (defn rowr [r] …) holds a name symbol carrying {:arglists ([r])}: macros.vs
    defn-name-meta attaches it onto the SOURCE's symbol (vs.reader/__vs-attachMeta), after agg-note-def! noted the form —
    (defn q2 [x] x) read nil name meta before expand-defn and the arglists after. -agg-splice-spine-ok? then refuses
@@ -1726,9 +1751,10 @@ inputs against agg_stage_splice_test's hand-built ones, one input swapped at a t
 3. CLAUSE D. -agg-barrier-interval-ok? refuses ANY def in a root between the stage's and the site's, so a stage defined
    above its step (vanilla: parse-line, add-row, fold-chunk) never splices: (defn pc …) with parse-line's body, written
    after add-row, spliced at its site; parse-line above add-row did not.
-With all three changed in the session (clause D's session copy kept at its 3-arity, the image's caller being direct), a
-fresh namespace of vanilla's forms compiles parse-line__aggcap (and rowr's, pa's … pd's) — every stage splices.
-The change list (rule 22), the build carries this and nothing else:
+   With all three changed in the session (clause D's session copy kept at its 3-arity, the image's caller being direct), a
+   fresh namespace of vanilla's forms compiles parse-line__aggcap (and rowr's, pa's … pd's) — every stage splices.
+   The change list (rule 22), the build carries this and nothing else:
+
 - macros.vs defn-name-meta / defn-core: the meta on a fresh symbol of the name (the source's own reader meta copied
   first), the expansion written with it; the source form untouched.
 - analyzer.vs agg-census-expansion? / agg-census-root!: the defn's own expansion adds no census event (its root counts).
@@ -1738,20 +1764,20 @@ The change list (rule 22), the build carries this and nothing else:
 - core.vs prog-h-tup-class's compares (934faa9295, STALE) ride the same harvest.
 - test/vs/splice_real_site_test.vs: a REAL site (stage above its step): the capture def exists, the answer equals the
   generic fold's, and class-7 blocks over 4,000 rows stay under 400 (kept: ~8,000).
-**Outcome (~6:30 AM ET).** Probe pair 38eb2ee80d2321b0 (core 23dfb9c09440db8b) from a6a18ff424: link 6:57 (byform VALID,
-arm check CLEAN), land 3:53 (SPEED-GATE 7.28 s against 6.98, ratio 1.04 over 1.034 at load 6.4 — a probe, recorded).
-Its nine files copied into the worktree for the runs only, CP17 restored after. attr3.vs fold-full (one worker,
-20,000 rows, bytes exact): **1,343 -> 191 B a row** (class-7 40,893 -> 893). vanilla_main VS_F6=0, v500k, chunk 20,000:
-| pair | 1 worker fold-ms (load) | 4 workers fold-ms (load) |
-|---|---|---|
-| probe 38eb2ee8 | 9,042 (7.7) · 7,520 (8.3) | 8,366 (7.6) · 6,749 (8.5) |
-| CP17, right after | 12,910 (15.1) · 14,627 (15.9) | 8,977 (15.1) · 11,355 (16.9) |
-The box's load doubled between the two sets, so the ms are not a like-for-like ratio; the bytes are. Every run's answer
-(the two output lines) hashes 9259dd6c5f12 on both pairs. Tests on the probe pair: splice_real_site_test,
-agg_stage_splice_test, fold_par_test, fold_site_test PASS; pscr_agg_test WALLED (form 34, ClassCastException "cannot
-cast object") — identically on CP17 (pre-existing, the 2026-11-14 note's "stops at a ClassCastException in one form").
+  **Outcome (~6:30 AM ET).** Probe pair 38eb2ee80d2321b0 (core 23dfb9c09440db8b) from a6a18ff424: link 6:57 (byform VALID,
+  arm check CLEAN), land 3:53 (SPEED-GATE 7.28 s against 6.98, ratio 1.04 over 1.034 at load 6.4 — a probe, recorded).
+  Its nine files copied into the worktree for the runs only, CP17 restored after. attr3.vs fold-full (one worker,
+  20,000 rows, bytes exact): **1,343 -> 191 B a row** (class-7 40,893 -> 893). vanilla_main VS_F6=0, v500k, chunk 20,000:
+  | pair | 1 worker fold-ms (load) | 4 workers fold-ms (load) | |---|---|---|
+  | probe 38eb2ee8 | 9,042 (7.7) · 7,520 (8.3) | 8,366 (7.6) · 6,749 (8.5) |
+  | CP17, right after | 12,910 (15.1) · 14,627 (15.9) | 8,977 (15.1) · 11,355 (16.9) |
+  The box's load doubled between the two sets, so the ms are not a like-for-like ratio; the bytes are. Every run's answer
+  (the two output lines) hashes 9259dd6c5f12 on both pairs. Tests on the probe pair: splice_real_site_test,
+  agg_stage_splice_test, fold_par_test, fold_site_test PASS; pscr_agg_test WALLED (form 34, ClassCastException "cannot
+  cast object") — identically on CP17 (pre-existing, the 2026-11-14 note's "stops at a ClassCastException in one form").
 
 ### Nov 23, ~7:30 AM ET — C11 lane A, unit 8: pscr_agg_test's wall, and the generic path's time on probe pair 38eb2ee8
+
 **pscr_agg_test (rule 25).** Re-derived on CP17: the file walled at load ("RUN-TRIP form 34 … ClassCastException cannot
 cast object"; deftests run as they load). Form-boundary bisection (prefixes of 16 / 20 / 25 forms load, 30 walls), then
 the two deftests apart: deopt-and-keys. Its "deopt after 413 keys" row folded (concat (lines-of 413) [["oslo" 12.0]])
@@ -1765,16 +1791,19 @@ check does see the redefinition and runs the original form, but the original (re
 defect of direct binding, not F5's. 164 passed, 1 failed after the fix (2cb6b627b1).
 **The breakdown on 38eb2ee8** (brk.sh: van_split + scale2, VS_F6=0, v500k, chunk 20,000; box load 15.5–17.2 on 4 cores,
 so every ms is inflated against the 6–8-load figures of unit 1 — the ratios hold, the absolutes do not):
-| workers | split (serial) | chunk folds (doall-pmap) | fold + merge | merge alone (serial) |
-|---|---|---|---|---|
-| 1 | 2,507 | 7,251 | 8,217 | 1,216 |
-| 4 | 2,277 | 5,584 | 6,578 | 1,326 |
-The chunk folds stay the largest even at 191 B a row; the serial split is second. No change made in this unit: at this
-load a per-row change is not measurable against the noise, and the row fold's 40 ms is a byte-level SWAR scan the
-generic per-line path is two orders from.
+
+| workers                                                                                                                | split (serial) | chunk folds (doall-pmap) | fold + merge | merge alone (serial) |
+| ---------------------------------------------------------------------------------------------------------------------- | -------------- | ------------------------ | ------------ | -------------------- |
+| 1                                                                                                                      | 2,507          | 7,251                    | 8,217        | 1,216                |
+| 4                                                                                                                      | 2,277          | 5,584                    | 6,578        | 1,326                |
+| The chunk folds stay the largest even at 191 B a row; the serial split is second. No change made in this unit: at this |                |                          |              |                      |
+| load a per-row change is not measurable against the noise, and the row fold's 40 ms is a byte-level SWAR scan the      |                |                          |              |                      |
+| generic per-line path is two orders from.                                                                              |                |                          |              |                      |
 
 ### Nov 22-23, 6:54 PM-11:05 PM ET — F17 (wave 3 lane C): the cohost 1BRC program on CP17, its compile cut 4,008 -> 1,247 s
+
 Tree: detached c14533952c (CP17, builder 9556c54e4560cc06), cohost-main 7b35acd (boot19.wasm), wasmtime 45.0.1, NK1 v500k.
+
 - **Re-record + re-emit** (boot19, record-emit10.repl pointed at /w/f17): 248 s, 833 events, emit failures 0; the program is
   byte-identical to CP12/CP13's (83bc522d35777dc1). Reference vanilla_main: w1 fold 26 ms, w4 30 ms, hash 9259dd6c5f124c92.
 - **Before, CP17 as shipped:** `vs mesh` compile + first run 4,008 s (load 6-9): THE SESSION (one process, 3,304 prelude +
@@ -1789,7 +1818,9 @@ Tree: detached c14533952c (CP17, builder 9556c54e4560cc06), cohost-main 7b35acd 
 - **Cause 3 — `vs run --workers N` skipped the run cache:** fix 7ed64258a2 (bin/vs): 1.40-1.51 s.
 
 ### Nov 23, 12:00-12:10 AM ET — F17 unit 2: the bar, up1_compiler_macro, and where the cohost compile goes (measured)
+
 Tree 78196f6f4b (CP17 9556c54e), every compile alone under /home/user/w/heavy.lock, VS_COMPILE_CACHE=0.
+
 - **The bar:** vanilla_main cold `vs compile` 83 s (load 1.4, one window).
 - **up1_compiler_macro_test: slow, not hung.** Its ^:vs/repl ns composes the REPL engine in front of it: 1,008 forms,
   586,999 B, 5 windows. Compile 196 s at load 1.8 on CP17 (compose 28 s · windows 138 s · link 11 s · source map 16 s),
@@ -1806,7 +1837,9 @@ Tree 78196f6f4b (CP17 9556c54e), every compile alone under /home/user/w/heavy.lo
   src) minted once per builder + source digest from a dump. Not built in this round.
 
 ### Nov 23, 12:44-2:50 AM ET — F17 unit 3: THE LIBRARY STREAM (31f3d05ddb) and the compose memo (21e12e9e5e)
+
 CP17 builder 9556c54e (installed; the boot.vs window stop is not landed), every compile under the heavy lock.
+
 - **up1_compiler_macro_test:** compile cold 237 s (mints 5 runs, 1,015 forms) -> served 61 s (2 windows, 30 forms);
   `vs test` 62 s, inside its 240 s bound (was walled). Run output identical cold vs served: 11 passed, 5 failed — the
   same 5 in the unserved build (load-string `require … :as` "No such namespace: st8/st9"; three defmacro-in-load-string
@@ -1819,8 +1852,10 @@ CP17 builder 9556c54e (installed; the boot.vs window stop is not landed), every 
   builder (the window stop needs the landing), plus ~33 s of composing. A served compile attaches no source map.
 
 ### Nov 23, 2:56-6:00 AM ET — F17 unit 4: served source maps, up1's rows, the served cohost compile re-measured
+
 CP17 builder 9556c54e, heavy lock. Commits 4fcb6d4795 (join's one base, attach on for served compiles, do unrolled in
 load-string, the stream key without the tool's sha) and 6c5e379e31 (REPL defmacro's Var :macro, `resolve`).
+
 - **Source map on a served compile:** the attach spun because served-stream join grew its base per program run while
   windows carry whole-file form indices (the second window's labels form1051..1070 past the last, 1044). One base now;
   the served cohost compile attaches its map (map-attached), its answer 9259dd6c5f124c92.
@@ -1835,6 +1870,7 @@ load-string, the stream key without the tool's sha) and 6c5e379e31 (REPL defmacr
   too (a static artifact's load-string).
 
 ### Nov 22, 10:15 PM – Nov 23, 6:30 AM ET — C11 lane A2: THE BYTE ROW built, correct, and measured SLOWER — gated off
+
 Tree 8a4df47b17 + this lane's commits; old arm = probe pair 38eb2ee8 (the splice), CP17 builder for every harvest.
 **Built (macros.vs, "THE BYTE ROW"):** a spliced site whose ONE stage reads its line only through str/index-of (one
 ASCII char), subs (a literal start over an ASCII prefix, or an index of the same window), parse-long, first, =, not and
@@ -1847,27 +1883,28 @@ offset, `+`, >18 digits, no `.`, a `:`-led key, a value past int32). Anything el
 (dev image w19) and both probe pairs equal the no-fuse reference on v40k, multibyte and edge rows; vanilla_main's output
 hashes 9259dd6c5f12 in every run below.
 **Measured (specs/fold-fix/probes/a2/lr1.vs / lr2.vs, one worker, chunk 20,000 of v500k, bytes exact):**
-| pair | vector arm B/row · µs/row | LineRange arm B/row · µs/row |
-|---|---|---|
-| 38eb2ee8 (old, spliced row) | 190 · 5.6–5.9 | 318 · 8.2–8.5 |
-| ead13b7e (byte row, ld64/st64! calls) | 1,659 · 24.6–28.9 | 3,164 · 59–65 |
-| 28e7c53d (byte row, no numeric if, slot words inline) | 2,204 · 31.0 | 3,699 · 64.2 |
-Per class on 28e7c53d: 51.3 class-3 (INT32 box) blocks a row, 0.05 class-7 — the row runs (no [k v], no deopt) but every
-byte read, offset and digit is a box: the fused fold's frame is not a rung frame (jit_wasm.vs w5-why-veto: a frame holding
-a numeric call the rung cannot class is boxed whole), so no form-level spelling unboxes it. The row fold's __row-scan is its
-own defn of long-cast operands — a rung frame.
-**vanilla_main fold-ms, 4 workers, interleaved 5 rounds (load 1.4–2.3, 5:38–5:41 AM ET), best · median:** old 38eb2ee8
-VS_F6=0 2,371 · 2,538 · new 28e7c53d VS_F6=0 2,415 · 2,495 · VS_ROW=0 (F6 on, arm A' on) 2,391 · 2,535 · VS_ROW=0
-VS_F6_LINES=0 2,439 · 2,514 · default (the row fold) 22 · 24. No generic configuration moved (within noise); gap to the row
-fold ~105x. Not measured here: whether vanilla's chunks reach the byte row at all under the mesh (its rows may not be flat
-leaves — line-range-leaf? — so the window arm keeps the old row); lr2's per-row cost says it would not help if they did.
-**Also found:** vs.ThreadUnsafePscr/add-row-w! (11 args) and add-row! (9) are not callable from a compiled program — the
-session answers `E … add-row-w!` / `E … add-row!`, pair 38eb2ee8 `RUN-TRIP form 13 vs.ThreadUnsafePscr/add-row-w!`
-(bytewin_test's §8 rows call it). VS_ROW=0 added (rd-row-on?: the row fold's A/B switch, a guest switch).
-**Kept:** the byte row OFF unless VS_BYTEROW=1 (macros.vs byterow-on?), arm A' back to off. Lost time (rule 22): two probe
-pairs (~16 min of builds each, plus ~1 h queue each on the shared lock) — the first carried the uncallable add-row-w!
-(found only on a pair), the second the boxing (found only on a pair). Next unit, named: the byte row as its own defn — a
-rung frame whose operands are long-cast, its kernel answers cast to long — checked with VS_RUNG=why before any pair.
+
+| pair                                                                                                                         | vector arm B/row · µs/row | LineRange arm B/row · µs/row |
+| ---------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ---------------------------- |
+| 38eb2ee8 (old, spliced row)                                                                                                  | 190 · 5.6–5.9             | 318 · 8.2–8.5                |
+| ead13b7e (byte row, ld64/st64! calls)                                                                                        | 1,659 · 24.6–28.9         | 3,164 · 59–65                |
+| 28e7c53d (byte row, no numeric if, slot words inline)                                                                        | 2,204 · 31.0              | 3,699 · 64.2                 |
+| Per class on 28e7c53d: 51.3 class-3 (INT32 box) blocks a row, 0.05 class-7 — the row runs (no [k v], no deopt) but every     |                           |                              |
+| byte read, offset and digit is a box: the fused fold's frame is not a rung frame (jit_wasm.vs w5-why-veto: a frame holding   |                           |                              |
+| a numeric call the rung cannot class is boxed whole), so no form-level spelling unboxes it. The row fold's __row-scan is its |                           |                              |
+| own defn of long-cast operands — a rung frame.                                                                               |                           |                              |
+| **vanilla_main fold-ms, 4 workers, interleaved 5 rounds (load 1.4–2.3, 5:38–5:41 AM ET), best · median:** old 38eb2ee8       |                           |                              |
+| VS_F6=0 2,371 · 2,538 · new 28e7c53d VS_F6=0 2,415 · 2,495 · VS_ROW=0 (F6 on, arm A' on) 2,391 · 2,535 · VS_ROW=0            |                           |                              |
+| VS_F6_LINES=0 2,439 · 2,514 · default (the row fold) 22 · 24. No generic configuration moved (within noise); gap to the row  |                           |                              |
+| fold ~105x. Not measured here: whether vanilla's chunks reach the byte row at all under the mesh (its rows may not be flat   |                           |                              |
+| leaves — line-range-leaf? — so the window arm keeps the old row); lr2's per-row cost says it would not help if they did.     |                           |                              |
+| **Also found:** vs.ThreadUnsafePscr/add-row-w! (11 args) and add-row! (9) are not callable from a compiled program — the     |                           |                              |
+| session answers `E … add-row-w!` / `E … add-row!`, pair 38eb2ee8 `RUN-TRIP form 13 vs.ThreadUnsafePscr/add-row-w!`           |                           |                              |
+| (bytewin_test's §8 rows call it). VS_ROW=0 added (rd-row-on?: the row fold's A/B switch, a guest switch).                    |                           |                              |
+| **Kept:** the byte row OFF unless VS_BYTEROW=1 (macros.vs byterow-on?), arm A' back to off. Lost time (rule 22): two probe   |                           |                              |
+| pairs (~16 min of builds each, plus ~1 h queue each on the shared lock) — the first carried the uncallable add-row-w!        |                           |                              |
+| (found only on a pair), the second the boxing (found only on a pair). Next unit, named: the byte row as its own defn — a     |                           |                              |
+| rung frame whose operands are long-cast, its kernel answers cast to long — checked with VS_RUNG=why before any pair.         |                           |                              |
 
 ## 2026-11-23 9:10 AM ET — streams 2, 3, 7 handed to one agent (handoff WIP)
 

@@ -26,46 +26,46 @@
 (defrecord Order [id qty price status])
 
 (def orders
-  (mapv (fn [i] (if (even? i)
-                  (->Order i (inc (mod i 7)) (* 1.25 i) :open)
-                  (map->Order {:id i :qty 1 :price 2.5 :status :held :note "x"})))
-        (range 64)))
+     (mapv (fn [i] (if (even? i)
+                       (->Order i (inc (mod i 7)) (* 1.25 i) :open)
+                       (map->Order {:id i :qty 1 :price 2.5 :status :held :note "x"})))
+           (range 64)))
 
 (defn- order-work ^long [o]
-  (let [{:keys [id qty status]} o                      ; map destructuring
-        o2 (-> o (assoc :qty (inc qty)) (update :id inc)) ; assoc/update a field
-        o3 (assoc o2 :seen true)                          ; ...and a non-field key
-        o4 (Order. id qty 1.0 status)]                    ; the class constructor
-    (+ (count o3)
-       (if (contains? o3 :note) 1 0)
-       (reduce-kv (fn [^long a k v] (if (number? v) (inc a) a)) 0 o2)
-       (count (into {} o3))
-       (count (keys o))
-       (if (= o4 (Order. id qty 1.0 status)) 1 0)
-       (if (= :open (:status (merge o4 {:status :open}))) 1 0)
-       (bit-and (hash o4) 1))))
+       (let [{:keys [id qty status]} o                      ; map destructuring
+             o2 (-> o (assoc :qty (inc qty)) (update :id inc)) ; assoc/update a field
+             o3 (assoc o2 :seen true)                          ; ...and a non-field key
+             o4 (Order. id qty 1.0 status)]                    ; the class constructor
+            (+ (count o3)
+               (if (contains? o3 :note) 1 0)
+               (reduce-kv (fn [^long a _k v] (if (number? v) (inc a) a)) 0 o2)
+               (count (into {} o3))
+               (count (keys o))
+               (if (= o4 (Order. id qty 1.0 status)) 1 0)
+               (if (= :open (:status (merge o4 {:status :open}))) 1 0)
+               (bit-and (hash o4) 1))))
 
 (defn run ^long [^long n]
-  (loop [p 0 acc 0]
-    (if (< p n)
-      (recur (inc p) (+ acc (reduce (fn [^long a o] (+ a (order-work o))) 0 orders)))
-      acc)))
+      (loop [p 0 acc 0]
+            (if (< p n)
+                (recur (inc p) (+ acc (reduce (fn [^long a o] (+ a (order-work o))) 0 orders)))
+                acc)))
 
 (defn -main [& args]
-  (let [n (if (seq args) (Integer/parseInt (first args)) 2000)]
-    (dotimes [_ 2] (run (quot n 4)))                     ; warmup
-    (let [runs 3
-          times (mapv (fn [_]
-                        (let [t0 (System/nanoTime)
-                              r (run n)
-                              ms (/ (- (System/nanoTime) t0) 1000000.0)]
-                          [ms r]))
-                      (range runs))
-          mss (mapv first times)
-          mean (/ (reduce + mss) runs)]
-      (println "record-ops n" n "result" (second (first times)))
-      (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
-      (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
+      (let [n (if (seq args) (Integer/parseInt (first args)) 2000)]
+           (dotimes [_ 2] (run (quot n 4)))                     ; warmup
+           (let [runs 3
+                 times (mapv (fn [_]
+                                 (let [t0 (System/nanoTime)
+                                       r (run n)
+                                       ms (/ (- (System/nanoTime) t0) 1000000.0)]
+                                      [ms r]))
+                             (range runs))
+                 mss (mapv first times)
+                 mean (/ (reduce + mss) runs)]
+                (println "record-ops n" n "result" (second (first times)))
+                (println "runs:" (mapv (fn [t] (/ (Math/round (* t 10.0)) 10.0)) mss))
+                (println "mean:" (/ (Math/round (* mean 10.0)) 10.0) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

@@ -58,7 +58,7 @@
 ;; instaparse's msg-cache shape: a small vector key holding a scalar and a
 ;; keyword, hashed and compared on every cache probe.
 (def composite-keys
-  (vec (for [i (range 256)] [i (keyword (str "p" (mod i 8)))])))
+     (vec (for [i (range 256)] [i (keyword (str "p" (mod i 8)))])))
 (def composite-map (zipmap composite-keys (range 256)))
 (def composite-set (set composite-keys))
 
@@ -71,71 +71,71 @@
 
 ;; --- 1. repeat hash: the hasheq cache ---------------------------------------
 (defn hash-colls [colls]
-  (reduce (fn [acc c] (unchecked-add acc (hash c))) 0 colls))
+      (reduce (fn [acc c] (unchecked-add acc (hash c))) 0 colls))
 
 ;; --- 2. composite keys: vector keys in a map and a set ----------------------
 (defn lookup-composite [m ks]
-  (reduce (fn [acc k] (unchecked-add acc (long (get m k 0)))) 0 ks))
+      (reduce (fn [acc k] (unchecked-add acc (long (get m k 0)))) 0 ks))
 
 (defn probe-composite [s ks]
-  (reduce (fn [acc k] (if (contains? s k) (inc acc) acc)) 0 ks))
+      (reduce (fn [acc k] (if (contains? s k) (inc acc) acc)) 0 ks))
 
 ;; --- 3. record keys: hash, lookup, and building a record-keyed map ----------
 (defn hash-records [rs]
-  (reduce (fn [acc r] (unchecked-add acc (hash r))) 0 rs))
+      (reduce (fn [acc r] (unchecked-add acc (hash r))) 0 rs))
 
 (defn lookup-records [m rs]
-  (reduce (fn [acc r] (unchecked-add acc (long (get m r 0)))) 0 rs))
+      (reduce (fn [acc r] (unchecked-add acc (long (get m r 0)))) 0 rs))
 
 ;; --- 4. fn keys -------------------------------------------------------------
 (defn lookup-fns [m ks]
-  (reduce (fn [acc k] (unchecked-add acc (long (get m k 0)))) 0 ks))
+      (reduce (fn [acc k] (unchecked-add acc (long (get m k 0)))) 0 ks))
 
 ;; --- 5. equality: the walking case and the hash-reject case -----------------
 ;; `a` vs `b` are equal and distinct objects, so this is the structural compare;
 ;; `a` vs `c` differ, and both carry a cached hasheq, so it answers on the hash.
 (defn compare-pairs [a b c]
-  (unchecked-add (if (= a b) 1 0) (if (= a c) 0 1)))
+      (unchecked-add (if (= a b) 1 0) (if (= a c) 0 1)))
 
 ;; --- 6. hash-heavy collection ops over composite keys -----------------------
 (defn set-of [ks] (count (set ks)))
 (defn distinct-of [ks] (count (distinct ks)))
 
 (defn run [iters]
-  (loop [i 0 acc 0]
-    (if (< i iters)
-      (recur (inc i)
-             (unchecked-add
-              acc
-              (unchecked-add
-               (unchecked-add
-                (unchecked-add (hash-colls hashables)
-                               (lookup-composite composite-map composite-keys))
-                (unchecked-add (probe-composite composite-set composite-keys)
-                               (hash-records records)))
-               (unchecked-add
-                (unchecked-add (lookup-records record-map records)
-                               (lookup-fns fn-map fns))
-                (unchecked-add
-                 (unchecked-add (compare-pairs big-vec big-vec-eq big-vec-ne)
-                                (compare-pairs big-map big-map-eq big-map-ne))
-                 (unchecked-add (set-of composite-keys)
-                                (distinct-of composite-keys)))))))
-      acc)))
+      (loop [i 0 acc 0]
+            (if (< i iters)
+                (recur (inc i)
+                       (unchecked-add
+                        acc
+                        (unchecked-add
+                         (unchecked-add
+                          (unchecked-add (hash-colls hashables)
+                                         (lookup-composite composite-map composite-keys))
+                          (unchecked-add (probe-composite composite-set composite-keys)
+                                         (hash-records records)))
+                         (unchecked-add
+                          (unchecked-add (lookup-records record-map records)
+                                         (lookup-fns fn-map fns))
+                          (unchecked-add
+                           (unchecked-add (compare-pairs big-vec big-vec-eq big-vec-ne)
+                                          (compare-pairs big-map big-map-eq big-map-ne))
+                           (unchecked-add (set-of composite-keys)
+                                          (distinct-of composite-keys)))))))
+                acc)))
 
 (defn -main [& args]
-  (let [iters (if (seq args) (Integer/parseInt (first args)) 2000)]
-    (dotimes [_ 2] (run (quot iters 4)))                 ; warmup
-    (let [runs 3
-          ts (mapv (fn [_]
-                     (let [t0 (System/currentTimeMillis)
-                           r (run iters)
-                           el (- (System/currentTimeMillis) t0)]
-                       (when (zero? r) (println "unexpected zero"))
-                       el))
-                   (range runs))]
-      (println "runs:" ts)
-      (println "mean:" (quot (reduce + ts) runs) "ms"))))
+      (let [iters (if (seq args) (Integer/parseInt (first args)) 2000)]
+           (dotimes [_ 2] (run (quot iters 4)))                 ; warmup
+           (let [runs 3
+                 ts (mapv (fn [_]
+                              (let [t0 (System/currentTimeMillis)
+                                    r (run iters)
+                                    el (- (System/currentTimeMillis) t0)]
+                                   (when (zero? r) (println "unexpected zero"))
+                                   el))
+                          (range runs))]
+                (println "runs:" ts)
+                (println "mean:" (quot (reduce + ts) runs) "ms"))))
 
 ;; --- ported entry (bench/language-suites-port, 2026-11-20): present-day VS
 ;; runs top-level forms and does not call -main itself; forward the args.

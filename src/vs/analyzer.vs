@@ -15384,10 +15384,23 @@
 (def mx-table (atom nil))      ;; the user macros: a list form of (qname arities) entries, the newest last
 (def mx-gensym-n (atom 0))     ;; the counter `gensym` and the auto-gensyms number from
 
+(def mx-gensym-tag (atom ""))  ;; the top-level form's tag, mx-gensym-form!'s
 (defn mx-next-n []
   (let [n (deref mx-gensym-n)]
     (reset! mx-gensym-n (+ n 1))
-    n))
+    (str (deref mx-gensym-tag) n)))
+;; THE FORM'S GENSYMS (plan item G, 2026-11-23): a top-level form's auto-gensyms (foo# -> foo__<tag><k>__auto__), its
+;; loop and let-unwind temps, and the runtime `gensym` its macros call while it expands (vs.core/prog-h-gensym-form!)
+;; are numbered from 0 IN THE FORM, after a tag of the form's own text — not by a counter over everything the session
+;; compiled before it. So a form's records are the same in any session that compiles it: a split mint, a partition, the
+;; serial mint. MEASURED before: eve.flat.chunk's defmaphandle carried this__134__auto__ in the serial eve mint and
+;; this__100__auto__ in a split one (docs/build-as-library.md §4). THE SESSION calls this before each top-level form
+;; (ses-top-forms, which ses-top-unroll asks first), a spliced `do` form and a macro's expansion included.
+(defn mx-gensym-form! [form]
+  (let [t (str "f" (bit-and (vs.core/rt-str-hash32 (vs-form-to-string form)) 2147483647) "_")]
+    (reset! mx-gensym-n 0)
+    (reset! mx-gensym-tag t)
+    (vs.core/prog-h-gensym-form! (str t "r"))))   ;; the runtime's own range: G__f<h>_r<k>, never a compiler name
 
 (defn mx-err [msg] (vs-compile-error! (str "macroexpand: " msg)))
 
@@ -15756,6 +15769,7 @@
 ;; (println (t1)))` stopped `macroexpand: the macro sem.top1/t1 is not loaded`; boot.vs loaded a block of defmacros only
 ;; after the whole form compiled, by its IR's shape (ses_fnblock_p, removed with this).
 (defn ses-top-forms [form scope ns]
+  (mx-gensym-form! form)   ;; THE FORM'S GENSYMS: numbered in this form, whatever the session compiled before it
   (if (and (form-list? form) (> (form-count form) 0) (reader-symbol? (form-nth form 0)))
     (let [h (form-nth form 0)
           hn (reader-symbol-name h)

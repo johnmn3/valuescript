@@ -7,16 +7,16 @@ other lanes (load average 8-9), so walls measured that evening are contended and
 
 ## 1. The graph as it runs today (the CP17 landing chain, 2026-11-22)
 
-| stage | inputs | outputs | wall | cores used | receipt |
-|---|---|---|---|---|---|
-| universe mint, serial | builder `valuescript.wasm`, 13 corpus files | universe records (6,880 defs) | 1,426 s; sessions sum 1,349 s | 1 (jobs 1: one session at a time) | LOG.md PLAN ITEM G; `w/um/work/serial-rows.json` |
-| one-file re-mint (analyzer.vs) | builder, 1 file, banked dumps | its records + re-stamp + check | 262.5 s (session 248.4 s) | 1 | `w/um/mint3.log` |
-| dev image (`:redef` link) | records tree | `byform.wasm` macro image | 396-628 s (log: 450-747 s) | 1 (a sequential script; `pairlink` is one process) | `w/um/chain.log`, `eve.log` |
-| eve mint | dev image, 128 eve files in order | eve records (4,835 units) | 5,081 s session + write/stamps/check | 1 (one resident session) | `w/um/eve3.log` |
-| linkstream | records tree | stream (7,392 modules) | 6 s | 1 | `resume.log` |
-| byform-link | stream, kernel.wasm | builder pair `byform.wasm` | 391 s = template 43 · pairlink 263 · VALID 18 · unresolved callees 19 · arm check 47 | 1 | `w/cp17/link/byform-link.log` |
-| byform-land | byform.wasm, source commit | nine landed files | 322 s = tool cache 85 · manifest 18 · core-modules 89 · core 5 · symtab verifies 22 · speed gate 30 · primes 72 | 1 | `w/cp17/link/byform-land.log` |
-| named tests | landed pair | VS-TEST lines | ~380 s (11 tests, serial) | 1 | `resume.log` |
+| stage                          | inputs                                      | outputs                        | wall                                                                                                            | cores used                                         | receipt                                          |
+| ------------------------------ | ------------------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------ |
+| universe mint, serial          | builder `valuescript.wasm`, 13 corpus files | universe records (6,880 defs)  | 1,426 s; sessions sum 1,349 s                                                                                   | 1 (jobs 1: one session at a time)                  | LOG.md PLAN ITEM G; `w/um/work/serial-rows.json` |
+| one-file re-mint (analyzer.vs) | builder, 1 file, banked dumps               | its records + re-stamp + check | 262.5 s (session 248.4 s)                                                                                       | 1                                                  | `w/um/mint3.log`                                 |
+| dev image (`:redef` link)      | records tree                                | `byform.wasm` macro image      | 396-628 s (log: 450-747 s)                                                                                      | 1 (a sequential script; `pairlink` is one process) | `w/um/chain.log`, `eve.log`                      |
+| eve mint                       | dev image, 128 eve files in order           | eve records (4,835 units)      | 5,081 s session + write/stamps/check                                                                            | 1 (one resident session)                           | `w/um/eve3.log`                                  |
+| linkstream                     | records tree                                | stream (7,392 modules)         | 6 s                                                                                                             | 1                                                  | `resume.log`                                     |
+| byform-link                    | stream, kernel.wasm                         | builder pair `byform.wasm`     | 391 s = template 43 · pairlink 263 · VALID 18 · unresolved callees 19 · arm check 47                            | 1                                                  | `w/cp17/link/byform-link.log`                    |
+| byform-land                    | byform.wasm, source commit                  | nine landed files              | 322 s = tool cache 85 · manifest 18 · core-modules 89 · core 5 · symtab verifies 22 · speed gate 30 · primes 72 | 1                                                  | `w/cp17/link/byform-land.log`                    |
+| named tests                    | landed pair                                 | VS-TEST lines                  | ~380 s (11 tests, serial)                                                                                       | 1                                                  | `resume.log`                                     |
 
 The chain (`w/um/chain.sh`) runs these strictly in turn. Its critical path for this landing, from `chain.log` +
 `resume.log`: re-mint 294 s → dev image 396 s → eve mint 5,127 s → linkstream 6 s → link 391 s → land 322 s → tests
@@ -47,10 +47,10 @@ files anyway. merge2 refused correctly: no wrong tree shipped.
 **The mint is one core of four.** The serial mint's session walls sum to 1,349 s and a universe's sessions take
 1,365-1,386 s of CPU: a session is one core, and `--jobs 1` runs one session at a time.
 
-| run (builder 3535c2e5) | wall (contended) | CPU | identical to the serial tree |
-|---|---|---|---|
-| J2 cold universe, file-parallel jobs 4 (new default) | 1,895 s | 1,365 s | 59,465 files, 0 differ; check stale 0 · doubled 0 |
-| J3 two changed files (core.vs, analyzer.vs), 11 reused | 404 s (sessions 379 s) | 548 s | 59,465 files, 0 differ |
+| run (builder 3535c2e5)                                 | wall (contended)       | CPU     | identical to the serial tree                      |
+| ------------------------------------------------------ | ---------------------- | ------- | ------------------------------------------------- |
+| J2 cold universe, file-parallel jobs 4 (new default)   | 1,895 s                | 1,365 s | 59,465 files, 0 differ; check stale 0 · doubled 0 |
+| J3 two changed files (core.vs, analyzer.vs), 11 reused | 404 s (sessions 379 s) | 548 s   | 59,465 files, 0 differ                            |
 
 J3's serial cost is 248 + 299 = 547 s of sessions; the 11 unchanged files cost nothing (builder sha + source bytes).
 J2's wall is the box's, not the design's: its process tree held 0.72 cores of a saturated box.
@@ -82,11 +82,13 @@ One graph whose nodes are content-addressed units and whose edges are the record
 
 ### Change list (rule 22: every edit before any long build)
 
-1. `pmint2.reaches` fixpoint (done, §2). 2. `mint-records` file-parallel + incremental default; `--partition`
+1. `pmint2.reaches` fixpoint (done, §2).
+2. `mint-records` file-parallel + incremental default; `--partition`
    opt-in until a split file can carry its serial `order` (done, §2).
 3. The compiler (a corpus change, so a landing): auto-gensym numbers and closure cids per form, not per session
    (§4); then the eve `emit` split across sessions by owner (`toolchain/eve-mint-par` is the harness), verified
-   against the serial eve tree. 4. `byform-link`: run unresolved-callees and arm-check concurrently.
+   against the serial eve tree.
+4. `byform-link`: run unresolved-callees and arm-check concurrently.
 5. `byform-land`: run speed gate, symtab verifies, core-modules and primes concurrently after the manifest.
 6. `vs build`: one driver over 1-5 reading `records.py check`'s stale set; the chain scripts retire into it.
 7. Named tests run `--jobs 4`.
@@ -101,16 +103,16 @@ One graph whose nodes are content-addressed units and whose edges are the record
 
 COMPUTED, uncontended 4-core box, from the rows above; "today" is §1's chain.
 
-| stage | today | after G | basis |
-|---|---|---|---|
-| universe mint, cold (new builder) | 1,426 s | ~575 s | LPT of the 13 session walls on 4 = 342 s × 1.68 (probe2's 4-job slowdown, mint-records) |
-| re-mint of changed files | 262 s (1 file) | ~max file × 1.03 | J3: two files in one file's wall |
-| dev image | 396 s | 396 s | unchanged; rebuilt only when a record it serves changed |
-| eve mint | 5,081 s | 5,081 s (unknown after item 3) | §4: a require-graph split is not identical, and its best is 0.92 of the serial |
-| link | 391 s | ~372 s | unresolved callees (19 s) beside arm check (47 s) |
-| land | 322 s | ~197 s | tool cache 85 + manifest 18 + max(core-modules 94, primes 72, speed gate 30, symtabs 22) |
-| named tests | ~380 s | ~170 s | LPT of the 11 test walls on 4 × 1.68 |
-| **chain** | **~6,900 s** | **~6,500 s** (cold builder: ~6,800 s) | the sum along the critical path |
+| stage                             | today          | after G                               | basis                                                                                    |
+| --------------------------------- | -------------- | ------------------------------------- | ---------------------------------------------------------------------------------------- |
+| universe mint, cold (new builder) | 1,426 s        | ~575 s                                | LPT of the 13 session walls on 4 = 342 s × 1.68 (probe2's 4-job slowdown, mint-records)  |
+| re-mint of changed files          | 262 s (1 file) | ~max file × 1.03                      | J3: two files in one file's wall                                                         |
+| dev image                         | 396 s          | 396 s                                 | unchanged; rebuilt only when a record it serves changed                                  |
+| eve mint                          | 5,081 s        | 5,081 s (unknown after item 3)        | §4: a require-graph split is not identical, and its best is 0.92 of the serial           |
+| link                              | 391 s          | ~372 s                                | unresolved callees (19 s) beside arm check (47 s)                                        |
+| land                              | 322 s          | ~197 s                                | tool cache 85 + manifest 18 + max(core-modules 94, primes 72, speed gate 30, symtabs 22) |
+| named tests                       | ~380 s         | ~170 s                                | LPT of the 11 test walls on 4 × 1.68                                                     |
+| **chain**                         | **~6,900 s**   | **~6,500 s** (cold builder: ~6,800 s) | the sum along the critical path                                                          |
 
 CORRECTION (2026-11-23): this table first put the eve mint at ~1,880 s after G, from a "37%" critical path read by a
 regex over each file's first bytes. Measured: eve.atom's closure is 84% of eve's source bytes and 92% of the serial
@@ -118,32 +120,33 @@ session's T rows. That estimate overstated the gain. The eve mint remains 78% of
 
 ## 4. The eve mint split by its require graph (measured 2026-11-23)
 
-`toolchain/eve-mint-par` over the serial mint's own inputs: the sources at 8dfb10c8b3 (the session's 3,372 form files
-byte-equal), image `w19/link/byform.wasm`, minter 3535c2e5, written into the pre-mint tree (records 8dfb10c8b3 + the
-universe re-mint). That tree is checked: replaying the serial session's rows into it gives `/home/user/w/um/root3`
-except the 7 orphan closures deleted after the mint (14 files). Logs: `/home/user/w/gE/par.log`, `verify-par.log`.
+`toolchain/eve-mint-par` over the serial mint's inputs (sources 8dfb10c8b3, image w19, minter 3535c2e5), into the
+pre-mint tree — checked: the serial rows replayed into it give `/home/user/w/um/root3` less 7 orphans. `/home/user/w/gE`.
 
-- The plan: eve.atom's ns-form closure holds 70 of 128 files, 92% of the serial T rows. Two groups formed: g0 (atom's
-  closure) and g1 (58 files, 8%).
-- g0: 2,516 requests, 5,227 s; g1: 944 requests, 635 s; E rows 0 · 0; whole run 5,576 s wall, 4,986 s CPU (0.89
-  cores); load average beside it 5.5-7 (another lane's eve mint and others).
+- eve.atom's ns-form closure holds 70 of 128 files (92% of the serial T rows): two groups, g0 2,516 requests 5,227 s,
+  g1 944 requests 635 s; E 0 · 0; 5,576 s wall, 4,986 s CPU (0.89 cores), load average 5.5-7 beside it.
 - **The deferred `emit` is 56% of a session:** g0 answered its last load at 2,280 s and the `emit` at 5,227 s
   (2,944 s); g1 364 of 635 s (`par/g*/rows.t`, each row's arrival).
-- **Not identical:** 794 files differ from the serial tree (check: stale 43, 15,161 definitions against 15,130), in
-  both groups. Discriminator: `%01vaeve.flat.chunk/defmaphandle` carries `this__134__auto__` serially and another
-  number here, and `order 7` against `order 8`; 342 files exist in one tree only (closures under other cids). Auto-gensym numbers, closure
-  cids and orders count everything the session compiled before the form, not only the form's requires. The same
-  family as the known prefix-sensitive cid of `vs.analyzer/mx-fn-value`.
+- **Not identical:** 794 files differed from the serial tree — gensym numbers (`this__134__auto__`), closure cids and
+  `order` lines counting the session's whole prefix (§5 fixes them).
 
 ## 5. The determinism fix (2026-11-23)
 
-records.py: `order` is a unit's rank in its form; a closure framed again (same cid, canonical bytes, leaves) is written
-once; under `write --forms` every closure is its own record, filed under the earliest request that holds or names it
-(eve-mint-par's merge keeps the earliest file's copy). The planner adds the serial session's template edges (J rows)
-to each group's closure. Compiler 4eb1eceea1: gensyms per top-level form. Probe image under the box lock (410 s,
-VALID 24b00516). Eve's first 60 files, serial against a 4-group split, base without their records
-(`/home/user/w/gS/proof/{before3,after4}.verify`): **523 -> 224 files differ, cross-copies 459 -> 26**, 0 E rows; split
-359 s wall against 497 s serial. What remains is one producer, the kernel's deferred emit (boot.vs): what a pending
-definition's frame inlines and reaches depends on what the session loaded before `emit` — 18 fn bodies differ
-(`java.lang.Boolean/compare` 650 B serially with arity arms, 525 B split; `vs.interop/construct` framed only split),
-and their closures, stamps and pos follow (206). The J-row edges did not cover them.
+Probe image `/home/user/w/gS/L2/link/byform.wasm` (VALID 8f222b30): 4eb1eceea1's per-form gensyms + boot.vs (every
+pending root framed in the loader's flavor; `emit <k> <m>` frames slice k of m). records.py under `write --forms`:
+`order` a rank in the form; one closure copy by canonical bytes; every closure its own record, homed at the earliest
+request whose definition names it; a definition framed by reach homed in its namespace's file (its root's request);
+pos marks by canonical offset and none written (their presence followed the framing request); the merge keeps the
+earliest home. Bases without the lists' records (`/home/user/w/gS/proof5/p*.verify7`):
+
+| eve files 1-60 / 1-75, serial against split | files differing | cross-copies | E rows | wall serial / split         |
+| ------------------------------------------- | --------------- | ------------ | ------ | --------------------------- |
+| before (w19, old records.py)                | 523 / —         | 459 / —      | 0      | 497 / 359 s                 |
+| after                                       | **0 / 0**       | **0 / 0**    | 0      | 556 / 294 s · 1,410 / 613 s |
+
+The 75 hold a gensym leaf: eve.core/caching-hash's `h__f1272908738_0__auto__`, byte-identical in both trees
+(4eb1eceea1 holds). The sliced emit (60 files, 4 slices: 0 E, longest session 404 s against 528 s) is NOT identical
+yet — 370 files: slicing by table index sends one defn's arity roots to different sessions (fn / fn.1 apart) and the
+merge keeps one copy. Next: slice by the entry's name in boot.vs, merge a record's modules as a union. Full-eve
+serial-vs-sliced wall not measured (the exclusive slot was a landing's); COMPUTED from §4's 56% emit share at 4 slices:
+~0.44 + 0.56/4 = 0.58 of the serial, ~2,950 s against 5,081 s.
