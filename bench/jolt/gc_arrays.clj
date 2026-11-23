@@ -114,10 +114,26 @@
       ;; dev image's own live heap puts the floor at 29ms and this reads 1.9x, where
       ;; a built binary reads about 1600x. A no-op run reads 1.0x, since both phases
       ;; then time the same empty loop.
-      (if (<= (/ box ctl) (* 1.25 (/ flr collects)))
+      ;; --- port note (bench/language-suites-port, lane D4, 2026-11-22 ET): that last
+      ;; sentence holds only while the timer's own cost is small beside a call. On a
+      ;; host whose System/gc is a no-op (ValueScript: no collector exists — memory is
+      ;; reclaimed at the write, vs/docs/memory-model.md THE TALLY — and System/gc is
+      ;; `(defn gc [] nil)`), the control's loop of `ctl` calls and the floor's of
+      ;; `collects` calls are both a few microseconds, the two nanoTime reads dominate,
+      ;; and the shorter loop reads several times dearer per call. MEASURED (pair
+      ;; 9556c54e, vs run): floor 28,251 ns / 150, control 7,062 ns / 15 -> 2.5x, so the
+      ;; ratio passed and `mean: 0.0 ms` was printed over 150 no-op calls. So the
+      ;; control must also cost what a walk of `cells` slots can cost: no collector
+      ;; walks 8 Mi slots (64 MiB) in under 100 us — memory bandwidth alone puts it
+      ;; near 1 ms — while a no-op call is well under 1 us (0.5 us measured). A real
+      ;; collector's control is milliseconds (jolt about 33 ms, the JVM more), so the
+      ;; second test only ever refuses a run that timed no collection.
+      (if (or (<= (/ box ctl) (* 1.25 (/ flr collects)))
+              (< (/ box ctl) 100000.0))
         (println "no collection was timed: the boxed control cost no more per"
-                 "collect than the floor (System/gc a no-op, or a collector that"
-                 "no longer walks a boxed vector)")
+                 "collect than the floor, or less than any walk of its" cells
+                 "slots can cost (System/gc a no-op, or a collector that no"
+                 "longer walks a boxed vector)")
         (do
           (println "per-collect us: floor" (us-each flr collects)
                    " longs" (us-each lng collects)
