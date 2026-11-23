@@ -1596,3 +1596,34 @@ verdict (agg-note-def! stores (agg-verdict-of q) from f1-verdicts), its flags, t
 in -agg-splice-of's shape checks. Naming which needs the compiler instrumented: -agg-splice-of is a private, direct-linked
 callee in the shipped builder, so a session redefinition does not reach it; the vehicle is THE SESSION on a :redef dev
 image (one link, price row link-redef 524 s), then the fix, then the probe pair. No fix made; no build run.
+
+## 2026-11-23 9:15 PM ET (2026-11-22 local) — every request of this session, nothing dropped
+
+Operator, 2026-11-23: "Well there's definitely no dropping shit. Undrop everything." Audit: every operator message of
+this session (114, read from the transcript) against the tree at b80d5f3837. DROPPED marks an ask that fell out of my
+11-22 sixteen-item list or was narrowed inside it. Owned by Claude.
+
+| # | ask (source) | state | carried by |
+|---|---|---|---|
+| 1 | emitted cohost 1BRC program, measured on the mesh, made fast (handoff step 4) | open | W3-C (running) |
+| 2 | **sister runtime: TeaVM inside the VS module for JVM-only calls, the shared-memory mailbox (cohost.bodies over Eve), basilisp** (handoff "after that") | **DROPPED** from the 11-22 list | wave 4, after 1 |
+| 3 | land, then get it all merged to main (11-21) | main at CP13 169080da95; the push to main was refused by the session's permission check | operator approval of the push |
+| 4 | **allocate nothing / reclaim nothing on every stream: io→disk, disk→io, io→io, disk→disk, io→atom, atom→atom, atom→disk** (11-22) | **DROPPED (narrowed)**: only string/list/re-seq cursors and the sequence/eduction view were built | wave 4 unit |
+| 5 | **U2 open rows: K7 transduce retention (106 B/elt, bar 4), map rows (2.1-3.2 KB/entry, bar 1 KB), the multi-arity call** | **DROPPED**: not worked since 11-22 | wave 4 unit |
+| 6 | U3 view meets its speed bars (sequence at 2-3x transduce today) | open defect | wave 4 unit |
+| 7 | automatic parallelism over real programs (U4); the splice's purity verdicts at real sites | U4 landed CP17; verdict "unknown" for add-row & helpers found | W3-A (running) |
+| 8 | keep reference code until replaced (11-22) | the hook U2.2 deleted is restored as docs/reference/auto-par-hook.vs | done this entry |
+| 9 | U5+U6 retire the ->> hook and dead families, only after replacements exist | open | after 7 |
+| 10 | delete the hand-written row fold once the generic path matches it | open | after 7 |
+| 11 | **perf brief findings: jolt/compile-forms exits 1, jolt/gc-arrays reads 0 ms** | **DROPPED**: never worked | wave 4 unit |
+| 12 | F2 matmul n=500 memory; the java.lang prelude compile (~85 s per jolt bench) | open | W3-B (running) |
+| 13 | reds: pkt_a2_numbers compile wall; door_tuple_test 38/42; threading_qualified_heads_test "page not resident"; self-test core link + user macro breadcrumb; mesh-link sidecars FAIL x6 (item 9, the boot snapshot); reader message for a bare combining mark | open (rule 25: bugs are the work) | wave 4 unit |
+| 14 | build as a library of itself: parallel everything AND folded into VS, no Python (11-22) | step 3 running; 4-7 open; **step 8 (the Python half) was DROPPED until b80d5f3837** | W3-D, then wave 4 |
+| 15 | partitioned mint cannot merge a split file (order line) | open | W3-D |
+| 16 | bank bench/STATUS.md with every landing | CP15-CP17 banked | each landing |
+| 17 | wave 3 landing: re-mint STALE sources, link, land, named tests, quick smoke | open | after W3 lanes |
+| 18 | fleet lint `bb lint` | valuescript not adopted (PSA: no hand-adoption ahead of the formalization lane); cohost checked in W3-C | — |
+
+Done this session, with receipts in the entries above: boot program, core.clj 0 errors, JVM check, defonce,
+alter-meta!/meta semantics, 20 fixed params, runtime undefer spike (CP13), multi-threaded `vs run` by default with no
+Python on the run path (CP17), 4-worker race, retire_class15, check-js, the eve mint (E 2852), ruling recorded verbatim.
