@@ -52,6 +52,12 @@ def main():
     t0 = time.time()
     vs = subprocess.Popen([HOST, "--env", "SISTER_ROOT=" + root, "--eve-root", root, wasm],
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    # the VS seat creates the domain and posts first; the sister starts on its VS-POSTED line (one creator per domain)
+    head = []
+    for line in iter(vs.stdout.readline, b""):
+        head.append(line)
+        if line.startswith(b"VS-POSTED"):
+            break
     body = '{:dir "mb" :body :teavm :peer :vs :role "sister" :tag 42 :expect 1}'
     sis = subprocess.Popen([sys.executable, "-I", SISTER, img, "--file-root", root, "--body", body,
                             "--turns", os.environ.get("SISTER_TURNS", "2400"), "--pause-ms", "50"],
@@ -66,7 +72,7 @@ def main():
     except subprocess.TimeoutExpired:
         sis.kill()
         so, _ = sis.communicate()
-    vo = vo.decode("utf-8", "replace")
+    vo = (b"".join(head) + vo).decode("utf-8", "replace")
     so = so.decode("utf-8", "replace")
     print("--- VS seat (rc %s)\n%s\n--- sister seat (rc %s)\n%s" % (vs.returncode, vo[-3000:], sis.returncode, so[-6000:]))
     call = [l for l in vo.splitlines() if l.startswith("VS-CALL ")]

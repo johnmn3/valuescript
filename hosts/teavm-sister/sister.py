@@ -371,6 +371,8 @@ class Sister:
             "py.sb_take": lambda: ("".join(st.sb), st.sb.clear())[0],
             "py.str_len": lambda s: len(s),
             "py.str_char": lambda s, i: ord(s[i]),
+            "py.nomatch": lambda n: print("SISTER-REFUSE call%d: the function ref is of no JS-callable type of the image"
+                                          % n, flush=True),
             # strong refs (the image's string weak refs never clear here: named, one-turn sister)
             "teavm.createStringWeakRef": lambda s, held: ("strref", s),
             "teavm.stringDeref": lambda r: r[1],
@@ -458,6 +460,7 @@ class Sister:
         say("adapter: %d relayed imports, %d host functions, %d bytes; linked in %.1fs"
             % (len(adapt), len(host), len(abytes), time.time() - t0))
         t1 = time.time()
+        self.import_args = args
         self.inst = w.Instance(self.store, self.module, args)
         say("instantiated in %.1fs" % (time.time() - t1))
         self.ex = self.inst.exports(self.store)
@@ -489,7 +492,10 @@ class Sister:
         return n
 
 
-GLOBALS = {}
+# The JavaScript globals an image reads (teavmJso.global): each the host's own meaning, added as an image asks.
+GLOBALS = {
+    "performance": {"now": lambda: (time.perf_counter() - T0) * 1000.0},   # ms since this host started
+}
 # The @JSBody sources a TeaVM image passes to createFunction<n> (its string table, read from the image: every
 # "return …;" body of the Eve-fill and route2 sister images, 2026-11-23). This host is not a JavaScript engine: each
 # body is its meaning over this file's JS value model; any other body refuses by name.

@@ -298,7 +298,9 @@ def functype_of(base, ti):
 
 
 def heap_kind(base, v):
-    """'func' for a typed function ref (stored in the funcref table), 'any' for a GC object ref, None otherwise"""
+    """'func' for a function ref (stored in the funcref table), 'any' for a GC object ref, None otherwise"""
+    if v[0] == "prim" and v[1] == FUNCREF:
+        return "func"
     if v[0] != "ref":
         return None
     ht = v[2]
@@ -321,15 +323,23 @@ def needs_adapter(base, ti):
     for v in c["ps"] + c["rs"]:
         if v[0] == "ref" and (is_gc_ref(v) or v[1] == 0x64):
             return True
+    # a function ref handed to the host: kept in the adapter's funcref table, the host given its handle. A funcref
+    # that crossed into Python and back no longer tests as its own type (measured 2026-11-23: defineFunction's
+    # ref.func 8594, type 11211 = (func (param externref)), ref.test'ed -1 against every type of the image)
+    for v in c["ps"]:
+        if (v[0] == "prim" and v[1] == FUNCREF) or (v[0] == "ref" and v[2] in (-0x10,)):
+            return True
     return False
 
 
 def host_valtype(base, v):
     """the C-API type a relayed value crosses as: GC object refs and typed function refs as i32 handles, extern refs
     as externref (nullable), numbers as themselves"""
+    hk = heap_kind(base, v)
+    if hk == "func":
+        return I32
     if v[0] == "prim":
         return v[1]
-    hk = heap_kind(base, v)
     if hk in ("any", "func"):
         return I32
     return EXTERNREF
@@ -390,7 +400,7 @@ def build_adapter(base, adapt, extra_exports=(), js_types=None):
 
     # the helpers' host functions first (their indices are fixed before any relay's)
     for nm, ps, rs in [("sb_push", [I32], []), ("sb_take", [], [EXTERNREF]), ("str_len", [EXTERNREF], [I32]),
-                       ("str_char", [EXTERNREF, I32], [I32])]:
+                       ("str_char", [EXTERNREF, I32], [I32]), ("nomatch", [I32], [])]:
         host_fn("py." + nm, ps, rs)
     for mod, nm, t in adapt:
         if (mod, nm) in ARRAY_SPECIALS or (mod, nm) in NOOP_SPECIALS:
@@ -489,28 +499,32 @@ def build_adapter(base, adapt, extra_exports=(), js_types=None):
         body.append(0x0B)
         funcs.append((own_type([I32, I32], []), [], body, nm))
 
-    # call<n>(f funcref, a0..an-1 externref) -> externref: the image's JS-callable functions called from the host.
+    # call<n>(f handle, a0..an-1 externref) -> externref: the image's JS-callable functions called from the host.
     # wasmtime 45's C API aborts type-checking a host call of a function whose type sits in the image's rec groups
     # (crates/environ/src/types.rs:1264, measured 04:12 ET); here the call is wasm's: ref.test each candidate type,
     # ref.cast, call_ref. A function of no candidate type traps (unreachable).
     for n, cands in sorted((js_types or {}).items()):
-        body = []
+        body = [0x20, 0, 0x25, 1, 0x21, n + 1]       # the held function ref (handle -> funcref table) into a local
         for ti in cands:
-            body += [0x20, 0, 0xFB, 0x14]
+            body += [0x20, n + 1, 0xFB, 0x14]
             sleb(cl.R(ti), body)
             body += [0x04, 0x40]                     # if
             for i in range(n):
                 body.append(0x20)
                 uleb(i + 1, body)
-            body += [0x20, 0, 0xFB, 0x16]
+            body += [0x20, n + 1, 0xFB, 0x16]
             sleb(cl.R(ti), body)
             body.append(0x14)
             uleb(cl.R(ti), body)
             if not functype_of(base, ti)["rs"]:
                 body += [0xD0, 0x6F]                 # ref.null extern
             body += [0x0F, 0x0B]                     # return, end
+        body += [0x41]
+        sleb(n, body)
+        body += [0x10]
+        uleb(host_idx["py.nomatch"], body)          # the host names it, then
         body += [0x00, 0x0B]                         # unreachable
-        funcs.append((own_type([FUNCREF] + [EXTERNREF] * n, [EXTERNREF]), [], body, "call%d" % n))
+        funcs.append((own_type([I32] + [EXTERNREF] * n, [EXTERNREF]), [(1, FUNCREF)], body, "call%d" % n))
 
     m = bytearray(b"\0asm\x01\0\0\0")
     ts = []
