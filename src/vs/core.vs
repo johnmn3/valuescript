@@ -7738,16 +7738,20 @@
 ;; before a pull of a view run: each pause cell's quota set to want, then the parked remainders drained, the latest
 ;; stage first (its outputs come before any later input of an earlier stage) — answers true when the run ended (a stage
 ;; or the reducing fn answered reduced: the completion is flushed into items), else false (the chunk may be full)
+;; The stages are COUNTED by the quota loop, not divided out of the record's length: `(quot (- (rt-hof-len r) 1) 5)`
+;; over the runtime's raw length trapped in `quot` on the first pull of every view (MEASURED, the probe pair over
+;; d5862b0a49: `(def s (sequence (comp (map g) (take 3)) [1 2 3 4 5 6]))` RUN-TRIP form 3 quot; fold_par_test and
+;; tatwd_u3_view_test walled the same way; CP17, which predates this fn, answers [10 20 30] with g called on 1 2 3)
 (defn prog-h-xv-resume [r items want]
-  (let [m (- (rt-hof-len r) 1)]
-    (loop [b 0]
-      (if (< b m)
-        (do (if (= 7 (rt-seqat r 3 b))
-              (let [pc (rt-seqat r 3 (+ b 2))] (if (rt-nil? pc) nil (rt-acc-set pc 0 want)))
-              nil)
-            (recur (+ b 5)))
-        nil)))
-  (loop [st (- (quot (- (rt-hof-len r) 1) 5) 1)]
+  (let [m (- (rt-hof-len r) 1)
+        k (loop [b 0 k 0]
+            (if (< b m)
+              (do (if (= 7 (rt-seqat r 3 b))
+                    (let [pc (rt-seqat r 3 (+ b 2))] (if (rt-nil? pc) nil (rt-acc-set pc 0 want)))
+                    nil)
+                  (recur (+ b 5) (+ k 1)))
+              k))]
+  (loop [st (- k 1)]
     (if (< st 0)
       false
       (let [b (* 5 st)
@@ -7763,7 +7767,7 @@
                     (prog-h-xv-cat-ix r (+ st 1) items payload j pc))]
             (if (prog-h-reduced? a)
               (do (prog-h-hof-xfdone r items) true)
-              (if (= 0 (rt-hof-at pc 0 1)) (recur (- st 1)) false))))))))
+              (if (= 0 (rt-hof-at pc 0 1)) (recur (- st 1)) false)))))))))
 ;; completion: each partition-all stage's open chunk (a partition-by's open run), in stage order, through the stages
 ;; after it into the run's reducing fn — the result unreduced after each, as Clojure's partition-all completion is
 ;; (unreduced (rf result v)) — answers the result (the caller then calls the reducing fn's own completion)
