@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/purity-infer
 source src/vs/macros.vs
 span sha256:72bc2790e33655ed460ae4d9a6a0101e220558b409ee9703c0d0099fd6709039 330
-order 570
+order 572
 module fn fn.wasm sha256:91e20ec03997b553104f275b0d37390aab43a3b7e63052874b925605c82b7da5 2787 kind=1
 leaf fn 0 "vs.macros/readFusionFlags"
 leaf fn 1 "pure"

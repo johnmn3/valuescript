@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/agg-walk-form
 source src/vs/macros.vs
 span sha256:e74e053777f4892867768192c42e7b097d9dfd33f95ae2e9568eda6d2a0c592a 597
-order 559
+order 561
 module fn fn.wasm sha256:53d76f7dab319a11bd0b584c65a36a984897b867e67910a55e485b0d3075f9b4 3888 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"

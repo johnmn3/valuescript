@@ -3,7 +3,7 @@ name vs.analyzer/f6-direct-emit-a
 source src/vs/analyzer.vs
 span sha256:6cb06b9c345bd7798580d7c59b01e859c501ada2ff019df465ce05fd695e17b3 2162
 order 590
-module fn fn.wasm sha256:54236210d026ac3910deb3a26fdcc8b551688b70c8b2ce99f5bed4fc44e8bf06 3242 kind=1
+module fn fn.wasm sha256:9513d5a3a06193ede88b5a73a3b06759f568c1e52d0d45e31becf17708bb29b5 3161 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "n__f6"
 leaf fn 2 "vs.reader-host/sym"
@@ -17,7 +17,7 @@ leaf fn 9 "deref"
 leaf fn 10 "values-equal"
 leaf fn 11 "VS_F6_LINES"
 leaf fn 12 "System/getenv"
-leaf fn 13 "0"
+leaf fn 13 "1"
 leaf fn 14 "reset!"
 leaf fn 15 "vs.analyzer/f6-direct-lines-of"
 leaf fn 16 "vs.analyzer/f6-direct-unit-def"

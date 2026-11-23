@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/f5-splice-on?
 source src/vs/macros.vs
 span sha256:7c7323c5efde2e0d1c8ef242c1803d36d14cff57ba23ade016cc1e7d8fe1f4ae 203
-order 531
+order 533
 module fn fn.wasm sha256:b3dda92ca77f5d05b160c6bfa72542a658fe8c4081af4992b0826f0723ffdde7 786 kind=1
 leaf fn 0 "vs.macros/f5-splice-mode"
 leaf fn 1 "lookup-value"

@@ -1,9 +1,10 @@
 == fn
 vs-pos 1 relative
-341 2 -38 32 -36 47
 345 2 1 50 1 67 vs.macros/-as-accum
 356 2 -4 63 -4 85
 438 2 1 50 1 67 vs.macros/-as-accum
+479 2 -34 54 -34 68
+531 2 1 50 1 67 vs.macros/-as-accum
 618 2 -4 49 -4 86 vs.macros/arr-push
 624 2 -4 26 -4 91
 691 2 1 50 1 67 vs.macros/-as-accum

@@ -3,8 +3,6 @@ vs-pos 1 relative
 360 2 2 15 2 46
 369 2 2 3 9 140
 371 2 3 15 3 42 vs.analyzer/deftype-kind
-445 2 -3 57 -3 72 vs.analyzer/ovl-simple?
-470 2 3 15 3 42 vs.analyzer/deftype-kind
 482 2 2 3 9 140
 484 2 4 56 4 73
 519 2 4 41 4 110 vs.analyzer/accumulator-3
@@ -15,13 +13,7 @@ vs-pos 1 relative
 629 2 4 26 5 85 vs.analyzer/__vs-jsConcat
 631 2 5 53 5 81
 650 2 5 41 5 84 vs.analyzer/form-slice
-717 2 -3 73 -3 90
-730 2 5 41 5 84 vs.analyzer/form-slice
 1055 2 4 26 5 85 vs.analyzer/__vs-jsConcat
-1092 2 -55 87 -55 101
-1145 2 -55 57 -55 70
-1150 2 -55 87 -55 101
-1179 2 4 26 5 85 vs.analyzer/__vs-jsConcat
 1562 2 -3 92 -3 115
 1569 2 2 3 9 140
 1571 2 -20 11 -20 29

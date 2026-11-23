@@ -9,7 +9,9 @@ vs-pos 1 relative
 649 2 4 5 20 44
 651 2 5 7 5 22
 667 2 4 5 20 44
-668 2 -6 13 -6 96 vs.macros/-agg-defs-name?
+668 2 -74 44 -74 62 vs.macros/-kw
+1322 2 -30 19 -30 32 vs.macros/-agg-sym?
+1334 2 -74 44 -74 62 vs.macros/-kw
 1500 2 6 7 20 43
 1502 2 7 9 7 25
 1513 2 6 7 20 43

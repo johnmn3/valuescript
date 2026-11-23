@@ -20,11 +20,9 @@ vs-pos 1 relative
 975 2 8 7 8 37 and
 979 2 4 5 20 15 cond
 980 2 10 7 10 53 and
-1068 2 -21 9 -21 35 vs.macros/f6-sym-named?
 1156 2 10 28 10 51 vs.macros/-val-eq
 1457 2 10 23 10 52
-1538 2 -21 9 -21 35 vs.macros/f6-sym-named?
-1542 2 10 7 10 53 and
+1538 2 10 7 10 53 and
 1626 2 4 5 20 15 cond
 1628 2 10 7 10 53 and
 1632 2 4 5 20 15 cond

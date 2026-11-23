@@ -3,6 +3,8 @@ vs-pos 1 relative
 435 2 2 11 2 33 vs.analyzer/tuple-force?
 461 2 -9 49 -9 70
 465 2 2 11 2 33 vs.analyzer/tuple-force?
+700 2 -35 7 -35 29
+705 2 2 11 2 33 vs.analyzer/tuple-force?
 945 2 -9 20 -9 27
 970 2 2 11 2 33 vs.analyzer/tuple-force?
 1361 2 2 7 2 61
@@ -13,14 +15,6 @@ vs-pos 1 relative
 1732 2 3 5 3 53
 1745 2 2 3 23 50
 1746 2 4 7 4 29 vs.analyzer/tuple-force?
-2303 2 -37 60 -37 72
-2314 2 4 7 4 29 vs.analyzer/tuple-force?
-2388 2 -37 73 -37 88
-2393 2 4 7 4 29 vs.analyzer/tuple-force?
-2545 2 -36 7 -36 29
-2551 2 4 7 4 29 vs.analyzer/tuple-force?
-2592 2 -36 58 -36 85
-2594 2 4 7 4 29 vs.analyzer/tuple-force?
 2672 2 4 3 23 49
 2674 2 5 9 5 39
 2686 2 -5 48 -5 74
@@ -47,8 +41,6 @@ vs-pos 1 relative
 2932 2 14 7 23 46
 2934 2 16 11 16 89
 2936 2 16 54 16 71
-2983 2 -9 41 -9 48
-2995 2 16 54 16 71
 3017 2 16 36 16 88
 3079 2 16 11 16 89
 3086 2 15 9 17 27

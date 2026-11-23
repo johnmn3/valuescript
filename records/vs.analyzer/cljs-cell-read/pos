@@ -5,7 +5,7 @@ vs-pos 1 relative
 346 2 2 66 2 86
 360 2 2 51 2 87
 367 2 2 14 2 88 vs.analyzer/accumulator-2
-369 2 -94 35 -94 49
+369 2 0 37 0 77 vs.analyzer/scope-local
 376 2 2 14 2 88 vs.analyzer/accumulator-2
-394 2 -101 36 -101 65
+394 2 2 3 2 89
 401 0 0 0 0 0

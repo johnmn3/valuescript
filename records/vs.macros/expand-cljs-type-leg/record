@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/expand-cljs-type-leg
 source src/vs/macros.vs
 span sha256:e35416f05489bacce882a0c5a14bc7766b3aea6377cb7c89c2f5669d4107ce2c 199
-order 603
+order 605
 module fn fn.wasm sha256:8ebdd47352e0e810438286e98e2fe312fed0569a9e08e60e6e40d94dc20d614a 1159 kind=1
 leaf fn 0 "register-type!"
 leaf fn 1 "vs.cljs"

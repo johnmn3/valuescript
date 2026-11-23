@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-head-core-ok?
 source src/vs/macros.vs
 span sha256:108556de4684f15ad6438e12a6b0dd58ac87c9b80a3c9877024d68e5b5ba04b1 245
-order 515
+order 517
 module fn fn.wasm sha256:8e5aab06526118d2e6562a9c4873e3433656e079da07da1125955bf550030301 1076 kind=1
 leaf fn 0 "vs.macros/-agg-core-ok?"
 leaf fn 1 "clojure.core"

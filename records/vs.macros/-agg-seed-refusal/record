@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-seed-refusal
 source src/vs/macros.vs
 span sha256:13fe5588ac15673e687fafd5fcca3b0838b7374bbcf2d2af4070844cea3f265d 1260
-order 556
+order 558
 module fn fn.wasm sha256:5e2b99599356ad682fa7c456f7f693324f1fe7b57bb80e55f026c00fc26f710f 2907 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "held-source"

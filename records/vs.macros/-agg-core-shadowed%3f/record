@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-core-shadowed?
 source src/vs/macros.vs
 span sha256:0ea4169672773f0083b9ce84b1eb17a1d1c23983b35490ec77943d42a49d2134 423
-order 516
+order 518
 module fn fn.wasm sha256:eedf17770a022a7afb3e4d044161b55f154e8fd7c2d3e484fbbe874d291b2dd1 1736 kind=1
 leaf fn 0 "min"
 leaf fn 1 "max"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-reify-delegate
 source src/vs/macros.vs
 span sha256:fb2900238dd8056f77445ae6e06a0eff2364ca3673ea16bbeff7f8e4af28252f 234
-order 601
+order 603
 module fn fn.wasm sha256:4ba38863ab4ba06b815937d174725c9547f37f1bfca6fd613f2af123fab307b4 2829 kind=1
 leaf fn 0 "this"
 leaf fn 1 "vs.reader-host/sym"

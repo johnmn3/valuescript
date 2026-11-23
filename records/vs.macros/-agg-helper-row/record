@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-helper-row
 source src/vs/macros.vs
 span sha256:17d7bc44eb828e66f1cbd6a48ffbb11e15f82b74e109ed54b50b8ef893140928 359
-order 501
+order 503
 module fn fn.wasm sha256:735274991c0bd6e188debbdfa959f73fc8d50d2f4a04078ea1f4270693b54cdb 2247 kind=1
 leaf fn 0 "add!"
 leaf fn 1 "vs.ThreadUnsafePscr"

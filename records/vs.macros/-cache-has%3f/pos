@@ -1,14 +1,10 @@
 == fn
 vs-pos 1 relative
 341 2 2 24 2 34
-435 2 -36 59 -36 70
-440 2 2 24 2 34
 535 2 2 13 2 35
 542 2 2 3 2 36 vs.macros/-truthy?
-558 2 -50 36 -50 52
-565 2 2 3 2 36 vs.macros/-truthy?
-652 2 -39 31 -37 38
-664 2 2 3 2 36 vs.macros/-truthy?
-688 2 -4 87 -4 117 vs.macros/-vec1
-1003 2 2 3 2 36 vs.macros/-truthy?
+584 2 -18 100 -18 107 vs.macros/-acc0
+589 2 2 3 2 36 vs.macros/-truthy?
+609 2 -16 30 -15 81 vs.macros/-acc-push
+680 2 2 3 2 36 vs.macros/-truthy?
 1004 0 0 0 0 0

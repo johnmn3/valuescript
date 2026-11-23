@@ -4,25 +4,18 @@ vs-pos 1 relative
 362 2 2 3 7 18
 364 2 4 7 7 16
 369 2 4 22 4 29 vs.macros/-vec0
-389 2 -2 18 -2 25
-486 2 4 22 4 29 vs.macros/-vec0
 770 2 4 7 7 16
 791 2 5 13 5 20
 824 2 5 9 7 15
-826 2 6 18 6 25
-832 2 -38 45 -38 59
+826 2 -9 45 -9 87
+832 2 6 52 6 66
 890 2 6 40 6 72
 899 2 6 26 6 73 vs.macros/arr-push
-901 2 -3 13 -3 20
 912 2 5 9 7 15
 946 2 4 7 7 16
 947 2 3 5 7 17 vs.macros/-make-list
-1139 2 -4 22 -4 72 vs.macros/-vec2
-1146 2 3 5 7 17 vs.macros/-make-list
-1222 2 -4 7 -1 16
-1228 2 3 5 7 17 vs.macros/-make-list
-1230 2 -33 23 -33 65
+1148 2 -13 24 -7 30
+1157 2 3 5 7 17 vs.macros/-make-list
+1230 2 -6 11 -6 43
 1288 2 3 5 7 17 vs.macros/-make-list
-1318 2 -5 5 -1 17 vs.macros/-make-list
-1328 2 3 5 7 17 vs.macros/-make-list
 1341 0 0 0 0 0

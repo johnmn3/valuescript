@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-line-byte
 source src/vs/macros.vs
 span sha256:7ab5cf01062255245a3e92c4e7d21d48806905031696e04efd504ea8874bd64d 106
-order 497
+order 499
 module fn fn.wasm sha256:260f68cce9b6da8ea0af7abca2f667c84a7c5b27d47cfb7de61dc2e7b2cc62b6 1431 kind=1
 leaf fn 0 "u8"
 leaf fn 1 "mmap"

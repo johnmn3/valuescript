@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-cache-get
 source src/vs/macros.vs
 span sha256:26d96f9b98eb3c60d8a2c10955af21dbfc8162a0f69550180274c59556684b33 100
-order 562
+order 564
 module fn fn.wasm sha256:69227c7621c0f1d923ee22548b2ecc604637ba48e2aaab59d2a7dad9dda998e0 1471 kind=1
 leaf fn 0 "get"
 leaf fn 1 "aget"

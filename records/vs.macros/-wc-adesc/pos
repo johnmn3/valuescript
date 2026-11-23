@@ -3,7 +3,7 @@ vs-pos 1 relative
 397 2 3 5 3 13
 534 2 2 3 11 15 cond
 536 2 3 21 3 32 vs.macros/-kw
-552 2 3 14 3 33 vs.macros/-vec1
+552 2 -51 9 -44 91 vs.macros/-vec1
 964 2 2 3 11 15 cond
 965 2 4 5 4 24
 967 2 -4 9 -4 16
@@ -16,8 +16,8 @@ vs-pos 1 relative
 1593 2 2 3 11 15 cond
 1595 2 5 33 5 42 vs.macros/-kw
 1611 2 5 26 5 49 vs.macros/-vec2
-1852 2 -18 41 -18 98 vs.macros/-vec4
-2023 2 5 26 5 49 vs.macros/-vec2
+1642 2 -30 13 -30 30 vs.macros/-val-eq
+1651 2 5 26 5 49 vs.macros/-vec2
 2034 2 2 3 11 15 cond
 2035 2 6 5 6 23
 2166 2 2 3 11 15 cond
@@ -26,8 +26,6 @@ vs-pos 1 relative
 2326 2 6 24 6 100
 2328 2 6 72 6 94
 2351 2 6 56 6 95 vs.macros/-wc-lookup
-2481 2 -12 72 -12 83
-2877 2 6 56 6 95 vs.macros/-wc-lookup
 2917 2 6 24 6 100
 2923 2 2 3 11 15 cond
 2924 2 7 5 7 24
@@ -40,6 +38,8 @@ vs-pos 1 relative
 3181 2 8 59 8 100
 3183 2 8 81 8 91 vs.macros/-kw
 3200 2 8 74 8 95 vs.macros/-vec2
+3229 2 -28 26 -28 65
+3417 2 8 74 8 95 vs.macros/-vec2
 3621 2 8 59 8 100
 3627 2 2 3 11 15 cond
 3628 2 9 5 9 25

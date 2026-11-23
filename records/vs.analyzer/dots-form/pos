@@ -10,7 +10,7 @@ vs-pos 1 relative
 739 2 4 40 4 67
 794 2 4 16 4 118 and
 880 2 4 93 4 115
-903 2 -65 20 -65 35 vs.analyzer/scope-local
+903 2 4 74 4 116 vs.analyzer/scope-local
 1174 2 4 68 4 117
 1229 2 4 16 4 118 and
 1317 2 4 12 6 18

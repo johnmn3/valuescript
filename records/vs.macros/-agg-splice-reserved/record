@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-splice-reserved
 source src/vs/macros.vs
 span sha256:b9f58faf0dfb8cd2fddb5d4b95fa0727c53744143f42a5af6cbd630a7dd459e7 528
-order 524
+order 526
 module fn fn.wasm sha256:d928042a9ef8b0a15cd14dadc3bab05322d3edb276d21f1de635ef1c737f74a5 1722 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

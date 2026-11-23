@@ -46,8 +46,6 @@ vs-pos 1 relative
 2679 2 13 42 13 59 vs.analyzer/wit-parse-pos
 2714 2 13 60 13 104
 2716 2 13 85 13 103 vs.analyzer/wit-parse-node
-2739 2 -63 31 -63 68
-2743 2 13 85 13 103 vs.analyzer/wit-parse-node
 2751 2 13 60 13 104
 2758 2 12 33 13 116
 2802 2 11 15 23 117 cond

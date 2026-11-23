@@ -81,13 +81,13 @@ vs-pos 1 relative
 4717 2 22 35 22 92 vs.analyzer/f6-direct-is-sym?
 4719 2 22 69 22 91
 4742 2 22 35 22 92 vs.analyzer/f6-direct-is-sym?
-4877 2 -11 25 -11 78
-4900 2 22 35 22 92 vs.analyzer/f6-direct-is-sym?
 5161 2 22 31 29 39
 5163 2 23 56 23 70
 5198 2 23 37 23 94 vs.analyzer/f6-direct-is-sym?
 5200 2 23 71 23 93
 5223 2 23 37 23 94 vs.analyzer/f6-direct-is-sym?
+5225 2 -11 39 -11 60 vs.analyzer/rd-row-slot
+5356 2 23 37 23 94 vs.analyzer/f6-direct-is-sym?
 5642 2 23 33 28 41
 5644 2 24 57 24 76
 5655 2 24 44 24 77

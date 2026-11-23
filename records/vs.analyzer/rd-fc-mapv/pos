@@ -42,18 +42,33 @@ vs-pos 1 relative
 1596 2 9 19 9 47
 1608 2 8 11 15 20
 1610 2 10 21 10 37 vs.analyzer/rd-fc-plain?
-2026 2 -78 101 -78 139 vs.analyzer/f6-direct-is-sym?
-2030 2 10 21 10 37 vs.analyzer/rd-fc-plain?
+1649 2 -60 33 -60 62
+1654 2 10 21 10 37 vs.analyzer/rd-fc-plain?
+1743 2 -62 53 -62 75
+1766 2 10 21 10 37 vs.analyzer/rd-fc-plain?
+1859 2 -62 76 -62 99
+1871 2 10 21 10 37 vs.analyzer/rd-fc-plain?
+1884 2 -61 7 -61 30
+1889 2 10 21 10 37 vs.analyzer/rd-fc-plain?
 2111 2 10 17 10 95
 2113 2 10 42 10 58 vs.analyzer/rd-fc-plain?
+2467 2 -85 12 -85 26
+2472 2 10 42 10 58 vs.analyzer/rd-fc-plain?
+2560 2 -78 61 -78 76 vs.analyzer/rd-fc-qh
+2565 2 10 42 10 58 vs.analyzer/rd-fc-plain?
 2614 2 10 38 10 88
-2616 2 10 59 10 81 vs.analyzer/rd-fc-clean?
+2616 2 -78 19 -78 28
+2641 2 10 59 10 81 vs.analyzer/rd-fc-clean?
+2664 2 -80 111 -80 126
+2676 2 10 59 10 81 vs.analyzer/rd-fc-clean?
+2780 2 -78 36 -78 50
+2792 2 10 59 10 81 vs.analyzer/rd-fc-clean?
 2816 2 10 38 10 88
 2822 2 10 17 10 95
 2908 2 10 13 15 19
 2910 2 11 24 11 50 vs.analyzer/rd-fc-row-body
 3195 2 11 15 14 97
-3197 2 12 42 12 58 vs.analyzer/rd-fc-tpl-mapv
+3197 2 -60 88 -60 113
 3484 2 12 30 12 59 vs.analyzer/rd-fc-read
 3554 2 13 40 14 94
 3563 2 13 49 13 63

@@ -6543,8 +6543,24 @@
 ;; THE BYTE ROW of a site, or nil: rg = -agg-loop's [detail kinds fns tab k tier splice]; lb = [leaf base ws we helper] —
 ;; the leaf, its byte base (a Long), the line's window, tier 1's helper (the miss path). Taken when the site splices its ONE stage (a map); the row is the
 ;; stage body compiled with its parameter bound to the window.
+;; VS_BYTEROW: "1" turns THE BYTE ROW on; anything else, unset included, leaves every site its row of before. OFF by
+;; measurement — probe pair 28e7c53d (2026-11-23, lane A2; specs/fold-fix/probes/a2/lr2.vs, one worker, chunk 20,000 of
+;; v500k): the byte row allocates 2,204 B a row (51 class-3 INT32 boxes a row) against the spliced row's 190, 31 us a row
+;; against 5.9: inside the fused fold's frame no numeric temporary is unboxed (jit_wasm.vs's rung refuses a frame holding
+;; a numeric call it cannot class — w5-why-veto, `RUNG-OFF … not-numeric-frame`), so every byte read, offset and digit
+;; is a box. It comes back on when the row is a rung frame of its own (a defn whose operands are proven longs, as the row
+;; fold's __row-scan is). Read once a process, as f5-splice-on? reads VS_F5_SPLICE.
+(def byterow-mode (atom 0))
+(defn byterow-on? []
+  (let [m (deref byterow-mode)]
+    (if (= m 0)
+      (let [b (= (System/getenv "VS_BYTEROW") "1")]
+        (reset! byterow-mode (if b 2 1))
+        b)
+      (= m 2))))
+
 (defn- -agg-byte-row [rg lb]
-  (let [sd (-fnth rg 6)
+  (let [sd (if (byterow-on?) (-fnth rg 6) nil)
         kinds (-fnth rg 1)
         k (-fnth rg 4)]
     (if (if (nil? sd) false (if (= (vs.form-runtime/formCount kinds) 1) (> (vs.form-runtime/formCount sd) 5) false))

@@ -13,4 +13,5 @@ vs.macros/-vec3
 vs.macros/-vec4
 vs.macros/-wc-comp
 vs.macros/-wc-norm
+vs.macros/byterow-on?
 vs.macros/defn-core

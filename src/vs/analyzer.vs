@@ -6818,7 +6818,7 @@
 (defn f6-lines-on? []
   (let [m (deref f6-lines-mode)]
     (if (= m 0)
-      (let [b (not (= (System/getenv "VS_F6_LINES") "0"))]
+      (let [b (= (System/getenv "VS_F6_LINES") "1")]
         (reset! f6-lines-mode (if b 2 1))
         b)
       (= m 2))))

@@ -1,9 +1,7 @@
 == fn
 vs-pos 1 relative
-335 2 -8 5 -8 28 vs.macros/f6-sym-named?
 339 2 2 7 2 14
 373 2 2 3 2 25
 375 2 2 15 2 22
 409 2 2 3 2 25
-460 2 -8 5 -8 28 vs.macros/f6-sym-named?
-464 0 0 0 0 0
+460 0 0 0 0 0

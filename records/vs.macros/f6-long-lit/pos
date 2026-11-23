@@ -2,21 +2,17 @@
 vs-pos 1 relative
 325 2 2 7 2 39
 385 2 -4 5 -4 28 vs.macros/f6-sym-named?
-410 2 2 7 2 39
+390 2 2 7 2 39
+397 2 -62 68 -62 90
+402 2 2 7 2 39
 414 2 2 3 4 18
-416 2 -6 5 -6 26 vs.macros/f6-sym-named?
-425 2 -3 5 -3 28 vs.macros/f6-sym-named?
-429 2 3 9 3 37
-436 2 -4 5 -4 28 vs.macros/f6-sym-named?
-438 2 3 9 3 37
-444 2 -67 40 -67 47 vs.macros/-acc0
-474 2 -5 5 -5 26 vs.macros/f6-sym-named?
-486 2 -67 40 -67 47 vs.macros/-acc0
-487 2 -6 5 -6 26 vs.macros/f6-sym-named?
-492 2 -67 40 -67 47 vs.macros/-acc0
-499 2 -7 3 -1 15 cond
-504 2 -67 40 -67 47 vs.macros/-acc0
-515 2 3 9 3 37
+416 2 -3 5 -3 28 vs.macros/f6-sym-named?
+425 2 3 9 3 37
+444 2 -5 5 -5 26 vs.macros/f6-sym-named?
+457 2 3 9 3 37
+462 2 -6 5 -6 26 vs.macros/f6-sym-named?
+474 2 -7 3 -1 15 cond
+486 2 3 9 3 37
 516 2 3 5 3 53
 534 2 2 3 4 18
 548 0 0 0 0 0

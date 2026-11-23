@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-splice-heads-ok?
 source src/vs/macros.vs
 span sha256:8f89edd2c0d4983fad821be724fd8565140b61584fa92eb7652b0558e6515d5f 2256
-order 536
+order 538
 module fn fn.wasm sha256:f9602bde3be9c1d2ed4535bae21128b82cb19c6f50518b86fe280ec72acc2409 8697 kind=1
 leaf fn 0 "var"
 leaf fn 1 "vs.macros/-strict-eq"

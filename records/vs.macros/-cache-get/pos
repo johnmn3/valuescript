@@ -1,24 +1,11 @@
 == fn
 vs-pos 1 relative
-341 2 2 26 2 43 vs.macros/-js-get
-564 2 -70 26 -70 62
-577 2 2 26 2 43 vs.macros/-js-get
-582 2 -52 24 -52 53 vs.macros/-make-list
-587 2 2 26 2 43 vs.macros/-js-get
+341 2 -20 100 -20 107 vs.macros/-js-get
 683 2 2 17 2 44 vs.macros/-js-fn?
 694 2 2 7 2 45 vs.macros/-truthy?
-696 2 -81 21 -71 33 vs.macros/-acc0
-700 2 -248 11 -247 61 and
-755 2 2 7 2 45 vs.macros/-truthy?
-763 2 -55 39 -55 66 vs.macros/-acc-push
-765 2 2 7 2 45 vs.macros/-truthy?
-840 2 -58 43 -58 79
-933 2 2 7 2 45 vs.macros/-truthy?
 1236 2 0 24 0 34
 1238 2 3 5 3 15
 1249 2 0 24 0 34
 1250 2 4 5 4 15
-1328 2 -20 86 -20 108 vs.macros/-make-vector
-1338 2 4 5 4 15
 1444 2 0 24 0 34
 1445 0 0 0 0 0

@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/with-open-core
 source src/vs/macros.vs
 span sha256:465da6808717eed52a2bb1b52f527c3a3d2766c1acbd7fd65c735deaa9c169e8 551
-order 598
+order 600
 module fn fn.wasm sha256:72901f37fdb3893ecc82000da577313f7fde66753acab4e494e1804ad1747b3d 6210 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "do"

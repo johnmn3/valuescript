@@ -1,12 +1,10 @@
 == fn
 vs-pos 1 relative
 341 2 2 11 2 26
-350 2 2 3 6 10
+350 2 -18 11 -18 49 vs.analyzer/wit-at?
 352 2 3 9 3 17
 489 2 3 5 6 9
 491 2 4 26 5 97
-517 2 4 7 5 98 vs.analyzer/vs-compile-error!
-519 2 -11 11 -11 45 vs.analyzer/wit-at?
-523 2 4 7 5 98 vs.analyzer/vs-compile-error!
+517 2 -5 15 -5 78 vs.analyzer/vs-compile-error!
 532 2 3 5 6 9
 536 0 0 0 0 0

@@ -4,7 +4,7 @@
 #
 # THE COMPILER'S SWITCHES (env words the guest reads: they change the emitted module) — one definition, read by
 # guest_env_args, compile_cache_key and THE MESH RUN CACHE
-GUEST_SWITCHES=(VS_ROW_TRACE VS_F1 VS_F3a VS_F3b VS_F3c VS_F3d VS_F3e VS_F3f VS_F3h VS_F3r VS_F3j VS_RUNG VS_F2 VS_F4 VS_F5 VS_F5_TRACE VS_F5_SPLICE VS_TUPLE VS_STAB_VEC VS_LINEVIEW VS_F6 VS_F6_FWD VS_F6_LINES VS_ROW)
+GUEST_SWITCHES=(VS_ROW_TRACE VS_F1 VS_F3a VS_F3b VS_F3c VS_F3d VS_F3e VS_F3f VS_F3h VS_F3r VS_F3j VS_RUNG VS_F2 VS_F4 VS_F5 VS_F5_TRACE VS_F5_SPLICE VS_TUPLE VS_STAB_VEC VS_LINEVIEW VS_F6 VS_F6_FWD VS_F6_LINES VS_ROW VS_BYTEROW)
 # _session_image_id <vs root> <builder path> — THE IMAGE A SESSION COMPILE RUNS IN, named as macro_image (vs-wasm-leg) finds it:
 # VS_CLI_SESSION_IMAGE's path, else the landed <pair dir>/valuescript-dev.wasm by content, else the builder's sha16 and the
 # records tree's git id — the dev-image cache dir. A program that compiles in THE SESSION is compiled by that image's
