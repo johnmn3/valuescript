@@ -1,0 +1,1236 @@
+package spike.modc;
+
+// The module compiler's C emitter (docs/chicory-selfhost/MODULES-SCOPE.md, M1): one Wasm module in, one C file out,
+// against aot/vsmod.h. Endive is the front end — its parser decodes and validates the module and gives each
+// function's instructions with their operands resolved — and this class is the back end: one pass per function
+// over those instructions, with a type stack (each operand-stack depth is a typed C local, s<type><depth>) and a
+// control stack (blocks, loops and ifs become labels and gotos; a branch copies its arity of values down to its
+// target's height). Unreachable code after a branch is skipped to its block's end, as Wasm's typing allows.
+//
+// Scope (M1 + M2): numeric ops, memory (defined or imported), atomics, locals and globals, structured control, calls,
+// call_indirect over funcref tables filled by active element segments, exceptions (exnref: tags, throw, throw_ref,
+// try_table with all four catch kinds), references (ref.null, ref.is_null, ref.func), select/drop, data segments,
+// the start function, function imports and exports. Refused, named: SIMD, GC types, table ops other than
+// call_indirect, imported globals/tables/tags, multi-result functions, memory.atomic.wait/notify. A module this class
+// cannot compile stays on the interpreter tier.
+//
+//   ModC <module.wasm> <out.c>
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import run.endive.wasm.Parser;
+import run.endive.wasm.WasmModule;
+import run.endive.wasm.types.ActiveDataSegment;
+import run.endive.wasm.types.ActiveElement;
+import run.endive.wasm.types.CatchOpCode;
+import run.endive.wasm.types.Element;
+import run.endive.wasm.types.MemoryImport;
+import run.endive.wasm.types.AnnotatedInstruction;
+import run.endive.wasm.types.BlockType;
+import run.endive.wasm.types.DataSegment;
+import run.endive.wasm.types.ExternalType;
+import run.endive.wasm.types.FunctionBody;
+import run.endive.wasm.types.FunctionImport;
+import run.endive.wasm.types.FunctionType;
+import run.endive.wasm.types.Global;
+import run.endive.wasm.types.Import;
+import run.endive.wasm.types.Instruction;
+import run.endive.wasm.types.MemoryLimits;
+import run.endive.wasm.types.OpCode;
+import run.endive.wasm.types.PassiveDataSegment;
+import run.endive.wasm.types.ValType;
+
+public final class ModC {
+    static final class Unsupported extends RuntimeException {
+        Unsupported(String what) {
+            super(what);
+        }
+    }
+
+    private final WasmModule m;
+    private final StringBuilder out = new StringBuilder();  // the tail: init, start, import/export tables, descriptor
+    private final StringBuilder hdr = new StringBuilder();  // prelude, import trampolines, prototypes (+ externs: split)
+    private final StringBuilder defs = new StringBuilder(); // data segments, tags, tables
+    private final List<String> bodies = new ArrayList<>();
+    int split = 1; // > 1: functions are hidden-visibility symbols shared through a header, bodies across files
+    String fq() { return split > 1 ? "VS_HIDDEN " : "static "; }
+    String dq() { return split > 1 ? "VS_HIDDEN " : "static "; }
+    private final List<FunctionImport> fimports = new ArrayList<>();
+    private MemoryLimits importedMemory;
+    private final java.util.Map<String, Integer> sigIds = new java.util.LinkedHashMap<>();
+
+    int sigId(String sig) {
+        return sigIds.computeIfAbsent(sig, k -> sigIds.size());
+    }
+
+    ModC(WasmModule m) {
+        this.m = m;
+        for (int i = 0; i < m.importSection().importCount(); i++) {
+            Import im = m.importSection().getImport(i);
+            if (im.importType() == ExternalType.FUNCTION) {
+                fimports.add((FunctionImport) im);
+            } else if (im.importType() == ExternalType.MEMORY) {
+                importedMemory = ((MemoryImport) im).limits();
+            } else {
+                throw new Unsupported("import of a " + im.importType() + " (" + im.module() + "." + im.name() + ")");
+            }
+        }
+    }
+
+    public static void main(String[] a) throws IOException {
+        long t0 = System.nanoTime();
+        byte[] bytes = Files.readAllBytes(Path.of(a[0]));
+        WasmModule module = Parser.parse(bytes);
+        long t1 = System.nanoTime();
+        int split = a.length > 3 && a[2].equals("--split") ? Integer.parseInt(a[3]) : 1;
+        ModC mc;
+        try {
+            mc = new ModC(module);
+            mc.split = split;
+            mc.emit();
+        } catch (Unsupported e) {
+            System.err.println("emit-c: not compiled: " + e.getMessage());
+            System.exit(3);
+            return;
+        }
+        long t2 = System.nanoTime();
+        long total = mc.write(Path.of(a[1]));
+        System.err.printf(
+                "emit-c: %s %d B -> %s (%d file%s) %d B; parse+validate %.1f ms, emit %.1f ms%n",
+                a[0], bytes.length, a[1], split > 1 ? split + 2 : 1, split > 1 ? "s" : "", total, (t1 - t0) / 1e6,
+                (t2 - t1) / 1e6);
+    }
+
+    // single: <out.c>. split K: <base>.h, <base>.c (definitions + tail) and <base>.p<k>.c (bodies, balanced by size)
+    long write(Path outC) throws IOException {
+        if (split <= 1) {
+            String c = hdr.toString() + defs + String.join("", bodies) + out;
+            Files.write(outC, c.getBytes(StandardCharsets.UTF_8));
+            return c.length();
+        }
+        String base = outC.getFileName().toString().replaceFirst("\\.c$", "");
+        Path dir = outC.toAbsolutePath().getParent();
+        long total = 0;
+        Files.write(dir.resolve(base + ".h"), hdr.toString().getBytes(StandardCharsets.UTF_8));
+        total += hdr.length();
+        String main = "#include \"" + base + ".h\"\n" + defs + out;
+        Files.write(outC, main.getBytes(StandardCharsets.UTF_8));
+        total += main.length();
+        StringBuilder[] parts = new StringBuilder[split];
+        long[] sizes = new long[split];
+        for (int k = 0; k < split; k++) parts[k] = new StringBuilder("#include \"" + base + ".h\"\n");
+        List<String> order = new ArrayList<>(bodies);
+        order.sort((x, y) -> Integer.compare(y.length(), x.length())); // largest first, to the lightest part
+        for (String b : order) {
+            int k = 0;
+            for (int j = 1; j < split; j++) if (sizes[j] < sizes[k]) k = j;
+            parts[k].append(b);
+            sizes[k] += b.length();
+        }
+        for (int k = 0; k < split; k++) {
+            Files.write(dir.resolve(base + ".p" + k + ".c"), parts[k].toString().getBytes(StandardCharsets.UTF_8));
+            total += parts[k].length();
+        }
+        return total;
+    }
+
+    // ---- types ----
+
+    static char letter(ValType t) {
+        if (t.isReference()) return 'r';
+        if (t.equals(ValType.I32)) return 'i';
+        if (t.equals(ValType.I64)) return 'l';
+        if (t.equals(ValType.F32)) return 'f';
+        if (t.equals(ValType.F64)) return 'd';
+        throw new Unsupported("value type " + t);
+    }
+
+    static String ctype(char k) {
+        switch (k) {
+            case 'i': return "int32_t";
+            case 'l': return "int64_t";
+            case 'f': return "float";
+            case 'd': return "double";
+            case 'r': return "void *";
+            default: throw new Unsupported("value letter " + k);
+        }
+    }
+
+    static String sig(FunctionType t) {
+        StringBuilder s = new StringBuilder();
+        for (ValType p : t.params()) s.append(letter(p));
+        s.append(':');
+        for (ValType r : t.returns()) s.append(letter(r));
+        return s.toString();
+    }
+
+    static String ret(FunctionType t) {
+        if (t.returns().size() > 1) throw new Unsupported("a function with " + t.returns().size() + " results");
+        return t.returns().isEmpty() ? "void" : ctype(letter(t.returns().get(0)));
+    }
+
+    FunctionType ftype(int funcIdx) {
+        if (funcIdx < fimports.size()) return m.typeSection().getType(fimports.get(funcIdx).typeIndex());
+        return m.typeSection().getType(m.functionSection().getFunctionType(funcIdx - fimports.size()));
+    }
+
+    String fname(int funcIdx) {
+        return "f" + funcIdx;
+    }
+
+    // ---- the module ----
+
+    String emit() {
+        hdr.append("/* emitted by emit-c (spike.modc.ModC) — docs/chicory-selfhost/MODULES-SCOPE.md */\n");
+        hdr.append("#include \"vsmod.h\"\n#include <math.h>\n#define VS_HIDDEN __attribute__((visibility(\"hidden\")))\n\n");
+        prelude();
+        int nf = m.functionSection().functionCount();
+        // import trampolines and forward declarations
+        for (int i = 0; i < fimports.size(); i++) {
+            FunctionType t = ftype(i);
+            hdr.append("#define ").append(fname(i)).append("(I, ...) ((").append(ret(t)).append(" (*)(vs_inst *");
+            for (ValType p : t.params()) hdr.append(", ").append(ctype(letter(p)));
+            hdr.append(")) (I)->imports[").append(i).append("])(I, ##__VA_ARGS__)\n");
+        }
+        for (int i = 0; i < nf; i++) {
+            int idx = fimports.size() + i;
+            hdr.append(fq()).append(decl(idx)).append(";\n");
+        }
+        hdr.append('\n');
+        // globals: one 64-bit slot each
+        int ng = m.globalSection().globalCount();
+        for (int g = 0; g < ng; g++) letter(m.globalSection().getGlobal(g).valueType()); // refuse non-numeric
+        // data segments
+        DataSegment[] segs = m.dataSection().dataSegments();
+        for (int s = 0; s < segs.length; s++) {
+            byte[] d = segs[s].data();
+            int dl = Math.max(d.length, 1);
+            (split > 1 ? defs : hdr).append(dq()).append("const uint8_t data").append(s).append("[").append(dl).append("] = {");
+            StringBuilder db = split > 1 ? defs : hdr;
+            for (int k = 0; k < d.length; k++) {
+                if (k % 24 == 0) db.append("\n  ");
+                db.append(d[k] & 0xff).append(',');
+            }
+            db.append("\n};\n").append(dq()).append("int data").append(s).append("_dropped;\n");
+            if (split > 1) hdr.append("extern VS_HIDDEN const uint8_t data").append(s).append("[").append(dl).append("];\nextern VS_HIDDEN int data").append(s).append("_dropped;\n");
+        }
+        // tags: one vs_tag each, its address the tag's identity (vsmod.h)
+        int ntags = m.tagSection().isPresent() ? m.tagSection().get().tagCount() : 0;
+        for (int t = 0; t < ntags; t++) {
+            FunctionType tt = m.typeSection().getType(m.tagSection().get().getTag(t).typeIdx());
+            for (ValType v : tt.params()) letter(v);
+            (split > 1 ? defs : hdr).append(dq()).append("const vs_tag TAG").append(t).append(" = {\"").append(t).append("\", ")
+                    .append(tt.params().size()).append("};\n");
+            if (split > 1) hdr.append("extern VS_HIDDEN const vs_tag TAG").append(t).append(";\n");
+        }
+        // tables: funcref arrays of {signature id, function}; call_indirect checks bounds, null and the signature
+        for (int t = 0; t < m.tableSection().tableCount(); t++) {
+            var tb = m.tableSection().getTable(t);
+            if (!tb.elementType().equals(ValType.FuncRef)) throw new Unsupported("a table of " + tb.elementType());
+            long n = tb.limits().min();
+            if (n > (1L << 24)) throw new Unsupported("a table of " + n + " entries");
+            (split > 1 ? defs : hdr).append(dq()).append("vs_tblent T").append(t).append("[").append(Math.max(n, 1)).append("];\n")
+                    .append(dq()).append("const uint32_t T").append(t).append("_size = ").append(n).append("u;\n");
+            if (split > 1) hdr.append("extern VS_HIDDEN vs_tblent T").append(t).append("[").append(Math.max(n, 1))
+                    .append("];\nextern VS_HIDDEN const uint32_t T").append(t).append("_size;\n");
+        }
+        // bodies
+        for (int i = 0; i < nf; i++) {
+            int idx = fimports.size() + i;
+            new Fn(idx, ftype(idx), m.codeSection().getFunctionBody(i)).emit();
+        }
+        // init: globals, then active data segments
+        out.append("static void vsmod_init(vs_inst *I) {\n");
+        for (int g = 0; g < ng; g++) {
+            Global gl = m.globalSection().getGlobal(g);
+            out.append("  gset_").append(letter(gl.valueType())).append("(I, ").append(g).append(", ")
+                    .append(constExpr(gl.initInstructions(), letter(gl.valueType()))).append(");\n");
+        }
+        for (int e = 0; e < m.elementSection().elementCount(); e++) {
+            Element el = m.elementSection().getElement(e);
+            if (!(el instanceof ActiveElement)) {
+                if (el.getClass().getSimpleName().contains("Declarative")) continue;
+                throw new Unsupported("element segment kind " + el.getClass().getSimpleName());
+            }
+            ActiveElement ae = (ActiveElement) el;
+            int t = ae.tableIndex();
+            out.append("  { uint32_t o = (uint32_t) ").append(constExpr(ae.offset(), 'i')).append("; if ((uint64_t) o + ")
+                    .append(ae.initializers().size()).append(" > T").append(t)
+                    .append("_size) vs_trap(I, \"out of bounds table access\");\n");
+            for (int k = 0; k < ae.initializers().size(); k++) {
+                Instruction init = ae.initializers().get(k).get(0);
+                if (init.opcode() == OpCode.REF_FUNC) {
+                    int f = (int) init.operand(0);
+                    String fn = f < fimports.size() ? "I->imports[" + f + "]" : "(void *) " + fname(f);
+                    out.append("    T").append(t).append("[o + ").append(k).append("] = (vs_tblent) {")
+                            .append(sigId(sig(ftype(f)))).append(", ").append(fn).append("};\n");
+                } else if (init.opcode() != OpCode.REF_NULL) {
+                    throw new Unsupported("element initializer " + init.opcode());
+                }
+            }
+            out.append("  }\n");
+        }
+        for (int s = 0; s < segs.length; s++) {
+            if (segs[s] instanceof ActiveDataSegment) {
+                ActiveDataSegment a = (ActiveDataSegment) segs[s];
+                out.append("  { uint64_t o = (uint32_t) ").append(constExpr(a.offsetInstructions(), 'i'))
+                        .append("; VS_CHECK(I, o, ").append(a.data().length).append("); memcpy(I->mem + o, data")
+                        .append(s).append(", ").append(a.data().length).append("); data").append(s)
+                        .append("_dropped = 1; }\n");
+            } else if (!(segs[s] instanceof PassiveDataSegment)) {
+                throw new Unsupported("data segment kind " + segs[s].getClass().getSimpleName());
+            }
+        }
+        out.append("}\n\n");
+        // start
+        String start = "0";
+        if (m.startSection().isPresent()) {
+            int si = (int) m.startSection().get().startIndex();
+            out.append("static void vsmod_start(vs_inst *I) { ").append(fname(si)).append("(I); }\n");
+            start = "vsmod_start";
+        }
+        // imports and exports tables
+        out.append("static const vsmod_import IMPORTS[] = {\n");
+        for (int i = 0; i < fimports.size(); i++) {
+            out.append("  {").append(cstr(fimports.get(i).module())).append(", ").append(cstr(fimports.get(i).name()))
+                    .append(", \"").append(sig(ftype(i))).append("\"},\n");
+        }
+        out.append("  {0, 0, 0}\n};\nstatic const vsmod_export EXPORTS[] = {\n");
+        int nexp = 0;
+        for (int e = 0; e < m.exportSection().exportCount(); e++) {
+            var ex = m.exportSection().getExport(e);
+            if (ex.exportType() == ExternalType.FUNCTION) {
+                out.append("  {").append(cstr(ex.name())).append(", (void *) ").append(fname(ex.index()))
+                        .append(", \"").append(sig(ftype(ex.index()))).append("\"},\n");
+                nexp++;
+            }
+        }
+        out.append("  {0, 0, 0}\n};\n");
+        int hasMem = 0;
+        int memInit = 0;
+        int memMax = 65536;
+        int shared = 0;
+        MemoryLimits lim = importedMemory;
+        if (lim == null && m.memorySection().isPresent() && m.memorySection().get().memoryCount() > 0) {
+            lim = m.memorySection().get().getMemory(0).limits();
+        }
+        if (lim != null) {
+            hasMem = 1;
+            memInit = lim.initialPages();
+            memMax = lim.maximumPages();
+            shared = lim.shared() ? 1 : 0;
+        }
+        out.append("static const vsmod_desc DESC = {VSMOD_ABI, ").append(fimports.size()).append(", IMPORTS, ")
+                .append(nexp).append(", EXPORTS, ").append(hasMem).append(", ").append(memInit).append("u, ")
+                .append(memMax).append("u, ").append(shared).append(", ").append(ng).append(", vsmod_init, ")
+                .append(start).append("};\n");
+        out.append("__attribute__((visibility(\"default\"))) const vsmod_desc *vsmod_describe(void) { return &DESC; }\n");
+        return out.toString();
+    }
+
+    String decl(int idx) {
+        FunctionType t = ftype(idx);
+        StringBuilder s = new StringBuilder(ret(t)).append(' ').append(fname(idx)).append("(vs_inst *I");
+        for (int p = 0; p < t.params().size(); p++) s.append(", ").append(ctype(letter(t.params().get(p)))).append(" l").append(p);
+        return s.append(')').toString();
+    }
+
+    static String cstr(String s) {
+        StringBuilder b = new StringBuilder("\"");
+        for (byte x : s.getBytes(StandardCharsets.UTF_8)) {
+            int c = x & 0xff;
+            if (c == '"' || c == '\\') b.append('\\').append((char) c);
+            else if (c >= 32 && c < 127) b.append((char) c);
+            else b.append(String.format("\\%03o", c));
+        }
+        return b.append('"').toString();
+    }
+
+    String constExpr(List<Instruction> ins, char k) {
+        if (ins.size() < 1) throw new Unsupported("empty constant expression");
+        Instruction i = ins.get(0);
+        switch (i.opcode()) {
+            case I32_CONST: return lit('i', i.operand(0));
+            case I64_CONST: return lit('l', i.operand(0));
+            case F32_CONST: return lit('f', i.operand(0));
+            case F64_CONST: return lit('d', i.operand(0));
+            case GLOBAL_GET: return "gget_" + k + "(I, " + i.operand(0) + ")";
+            default: throw new Unsupported("constant expression " + i.opcode());
+        }
+    }
+
+    static String lit(char k, long bits) {
+        switch (k) {
+            case 'i': return "((int32_t) 0x" + Integer.toHexString((int) bits) + "u)";
+            case 'l': return "((int64_t) 0x" + Long.toHexString(bits) + "ull)";
+            case 'f': return "f32_bits(0x" + Integer.toHexString((int) bits) + "u)";
+            case 'd': return "f64_bits(0x" + Long.toHexString(bits) + "ull)";
+            case 'r': return "((void *) 0)";
+            default: throw new Unsupported("literal " + k);
+        }
+    }
+
+    // ---- one function ----
+
+    final class Fn {
+        final int idx;
+        final FunctionType type;
+        final FunctionBody body;
+        final List<Character> locals = new ArrayList<>();
+        final List<Character> stack = new ArrayList<>();
+        final List<Ctrl> ctrls = new ArrayList<>();
+        final StringBuilder code = new StringBuilder();
+        final int[][] maxSlot = new int[1][5];
+        int labels;
+        boolean hasTry;
+        int handlers;
+
+        Fn(int idx, FunctionType type, FunctionBody body) {
+            this.idx = idx;
+            this.type = type;
+            this.body = body;
+            for (ValType p : type.params()) locals.add(letter(p));
+            for (ValType l : body.localTypes()) locals.add(letter(l));
+            for (AnnotatedInstruction in : body.instructions()) {
+                if (in.opcode() == OpCode.TRY_TABLE) hasTry = true;
+            }
+        }
+
+        final class Ctrl {
+            final String kind; // func, block, loop, if
+            final int height;
+            final List<Character> params;
+            final List<Character> results;
+            final String endLabel;
+            final String loopLabel;
+            String elseLabel;
+            String handler; // try: its vs_handler variable
+            List<CatchOpCode.Catch> catches;
+            boolean unreachable;
+            boolean sawElse;
+
+            Ctrl(String kind, int height, List<Character> params, List<Character> results) {
+                this.kind = kind;
+                this.height = height;
+                this.params = params;
+                this.results = results;
+                this.endLabel = "L" + (labels++);
+                this.loopLabel = kind.equals("loop") ? "L" + (labels++) : null;
+            }
+
+            List<Character> branchTypes() {
+                return kind.equals("loop") ? params : results;
+            }
+
+            String branchLabel() {
+                return kind.equals("loop") ? loopLabel : endLabel;
+            }
+        }
+
+        String slot(int depth, char k) {
+            int ki = "ilfdr".indexOf(k);
+            if (depth + 1 > maxSlot[0][ki]) maxSlot[0][ki] = depth + 1;
+            return "s" + k + depth;
+        }
+
+        String top(int fromTop) { // 0 = top
+            int d = stack.size() - 1 - fromTop;
+            return slot(d, stack.get(d));
+        }
+
+        String push(char k) {
+            stack.add(k);
+            return slot(stack.size() - 1, k);
+        }
+
+        char pop() {
+            return stack.remove(stack.size() - 1);
+        }
+
+        void line(String s) {
+            code.append("  ").append(s).append('\n');
+        }
+
+        Ctrl cur() {
+            return ctrls.get(ctrls.size() - 1);
+        }
+
+        List<Character> letters(List<ValType> ts) {
+            List<Character> r = new ArrayList<>();
+            for (ValType t : ts) r.add(letter(t));
+            return r;
+        }
+
+        List<Character>[] blockSig(long bt) {
+            @SuppressWarnings("unchecked")
+            List<Character>[] r = new List[] {new ArrayList<Character>(), new ArrayList<Character>()};
+            if (BlockType.isEmpty(bt)) return r;
+            if (BlockType.isValueType(bt)) {
+                r[1].add(letter(ValType.builder().fromId(BlockType.valueTypeId(bt)).build()));
+                return r;
+            }
+            FunctionType t = m.typeSection().getType((int) BlockType.typeIndex(bt));
+            r[0] = letters(t.params());
+            r[1] = letters(t.returns());
+            return r;
+        }
+
+        // copy the top n values (types ts) down to depths base..base+n-1
+        void moveDown(List<Character> ts, int base) {
+            int n = ts.size();
+            int from = stack.size() - n;
+            if (from == base) return;
+            for (int i = 0; i < n; i++) line(slot(base + i, ts.get(i)) + " = " + slot(from + i, ts.get(i)) + ";");
+        }
+
+        // the try_tables a branch to ctrls[target] leaves: every try above it, and the target itself when it is a try
+        // (its label is its end, outside its body)
+        void popHandlers(int target) {
+            for (int c = ctrls.size() - 1; c >= target; c--) {
+                Ctrl k = ctrls.get(c);
+                if (k.kind.equals("try") && (c > target || !k.kind.equals("loop"))) line("I->handlers = " + k.handler + ".prev;");
+            }
+        }
+
+        void branchTo(int depth) {
+            int ti = ctrls.size() - 1 - depth;
+            Ctrl t = ctrls.get(ti);
+            if (t.kind.equals("func")) {
+                emitReturn();
+                return;
+            }
+            moveDown(t.branchTypes(), t.height);
+            popHandlers(ti);
+            line("goto " + t.branchLabel() + ";");
+        }
+
+        // a branch carrying given values (a catch clause's payload), from outside any try still on the chain
+        void branchWith(int depth, List<String> vals, List<Character> ks) {
+            int ti = ctrls.size() - 1 - depth;
+            Ctrl t = ctrls.get(ti);
+            if (t.kind.equals("func")) {
+                if (hasTry) line("I->handlers = hsave;");
+                if (vals.isEmpty()) line("return;");
+                else line("return " + vals.get(0) + ";");
+                return;
+            }
+            for (int i = 0; i < vals.size(); i++) line(slot(t.height + i, ks.get(i)) + " = " + vals.get(i) + ";");
+            popHandlers(ti);
+            line("goto " + t.branchLabel() + ";");
+        }
+
+        void emitReturn() {
+            if (hasTry) line("I->handlers = hsave;");
+            if (type.returns().isEmpty()) line("return;");
+            else line("return " + top(0) + ";");
+        }
+
+        String encode(char k, String v) {
+            switch (k) {
+                case 'i': return "(uint64_t) (uint32_t) " + v;
+                case 'l': return "(uint64_t) " + v;
+                case 'f': return "(uint64_t) f32_to_bits(" + v + ")";
+                case 'd': return "f64_to_bits(" + v + ")";
+                default: return "(uint64_t) (uintptr_t) " + v;
+            }
+        }
+
+        String decode(char k, String v) {
+            switch (k) {
+                case 'i': return "(int32_t) (uint32_t) " + v;
+                case 'l': return "(int64_t) " + v;
+                case 'f': return "f32_bits((uint32_t) " + v + ")";
+                case 'd': return "f64_bits(" + v + ")";
+                default: return "(void *) (uintptr_t) " + v;
+            }
+        }
+
+        List<Character> tagTypes(int tag) {
+            return letters(m.typeSection().getType(m.tagSection().get().getTag(tag).typeIdx()).params());
+        }
+
+        void unreachableNow() {
+            cur().unreachable = true;
+        }
+
+        void emit() {
+            ctrls.add(new Ctrl("func", 0, new ArrayList<>(), letters(type.returns())));
+            for (AnnotatedInstruction in : body.instructions()) {
+                step(in);
+            }
+            String vol = hasTry ? "volatile " : ""; // C: locals live across setjmp must be volatile
+            String head = decl(idx);
+            if (hasTry) {
+                for (int p = 0; p < type.params().size(); p++) head = head.replace(" l" + p + ",", " p" + p + ",").replace(" l" + p + ")", " p" + p + ")");
+            }
+            StringBuilder fo = new StringBuilder();
+            fo.append(fq()).append(head).append(" {\n");
+            if (hasTry) {
+                fo.append("  vs_handler *const hsave = I->handlers;\n");
+                for (int p = 0; p < type.params().size(); p++) {
+                    fo.append("  ").append(vol).append(ctype(locals.get(p))).append(" l").append(p).append(" = p").append(p).append(";\n");
+                }
+                for (int h = 0; h < handlers; h++) fo.append("  vs_handler h").append(h).append(";\n");
+            }
+            for (int l = type.params().size(); l < locals.size(); l++) {
+                fo.append("  ").append(vol).append(ctype(locals.get(l))).append(" l").append(l).append(" = 0;\n");
+            }
+            for (int ki = 0; ki < 5; ki++) {
+                char k = "ilfdr".charAt(ki);
+                for (int d = 0; d < maxSlot[0][ki]; d++) {
+                    fo.append("  ").append(vol).append(ctype(k)).append(" s").append(k).append(d).append(";\n");
+                }
+            }
+            fo.append(code).append("}\n\n");
+            bodies.add(fo.toString());
+        }
+
+        void step(AnnotatedInstruction in) {
+            OpCode op = in.opcode();
+            Ctrl c = cur();
+            if (c.unreachable) { // skip to this block's end, keeping nested structure balanced
+                switch (op) {
+                    case BLOCK:
+                    case LOOP:
+                    case IF:
+                    case TRY_TABLE:
+                        Ctrl dead = new Ctrl("block", stack.size(), new ArrayList<>(), new ArrayList<>());
+                        dead.unreachable = true;
+                        ctrls.add(dead);
+                        return;
+                    case ELSE:
+                        if (!c.kind.equals("if")) return;
+                        break; // the else arm is reachable again
+                    case END:
+                        break;
+                    default:
+                        return;
+                }
+            }
+            switch (op) {
+                case NOP: return;
+                case UNREACHABLE:
+                    line("vs_trap(I, \"unreachable\");");
+                    unreachableNow();
+                    return;
+                case BLOCK:
+                case LOOP:
+                case IF: {
+                    List<Character>[] s = blockSig(in.operand(0));
+                    String cond = null;
+                    if (op == OpCode.IF) {
+                        cond = top(0);
+                        pop();
+                    }
+                    Ctrl b = new Ctrl(op == OpCode.BLOCK ? "block" : op == OpCode.LOOP ? "loop" : "if",
+                            stack.size() - s[0].size(), s[0], s[1]);
+                    ctrls.add(b);
+                    if (op == OpCode.LOOP) line(b.loopLabel + ": ;");
+                    if (op == OpCode.IF) {
+                        b.elseLabel = "L" + (labels++);
+                        line("if (!" + cond + ") goto " + b.elseLabel + ";");
+                    }
+                    return;
+                }
+                case ELSE: {
+                    Ctrl b = cur();
+                    if (!b.unreachable) line("goto " + b.endLabel + ";");
+                    line(b.elseLabel + ": ;");
+                    b.sawElse = true;
+                    b.unreachable = false;
+                    while (stack.size() > b.height) pop();
+                    stack.addAll(b.params);
+                    return;
+                }
+                case END: {
+                    Ctrl b = ctrls.remove(ctrls.size() - 1);
+                    if (b.kind.equals("try")) {
+                        if (!b.unreachable) {
+                            line("I->handlers = " + b.handler + ".prev;");
+                            line("goto " + b.endLabel + ";");
+                        }
+                        line(b.elseLabel + ": ;"); // the catch dispatch, entered from setjmp's second return
+                        line("I->handlers = " + b.handler + ".prev;");
+                        line("{ vs_exn *const ex = I->exn;");
+                        for (CatchOpCode.Catch k : b.catches) {
+                            boolean all = k.opcode() == CatchOpCode.CATCH_ALL || k.opcode() == CatchOpCode.CATCH_ALL_REF;
+                            boolean ref = k.opcode() == CatchOpCode.CATCH_REF || k.opcode() == CatchOpCode.CATCH_ALL_REF;
+                            List<String> vals = new ArrayList<>();
+                            List<Character> ks = new ArrayList<>();
+                            if (!all) {
+                                List<Character> tt = tagTypes(k.tag());
+                                for (int v = 0; v < tt.size(); v++) {
+                                    vals.add(decode(tt.get(v), "ex->v[" + v + "]"));
+                                    ks.add(tt.get(v));
+                                }
+                            }
+                            if (ref) {
+                                vals.add("(void *) ex");
+                                ks.add('r');
+                            }
+                            code.append("  if (").append(all ? "1" : "ex->tag == &TAG" + k.tag()).append(") {\n");
+                            branchWith(k.label(), vals, ks);
+                            code.append("  }\n");
+                        }
+                        line("vs_throw(I, ex); }");
+                        while (stack.size() > b.height) pop();
+                        stack.addAll(b.results);
+                        line(b.endLabel + ": ;");
+                        return;
+                    }
+                    if (b.kind.equals("if") && !b.sawElse) line(b.elseLabel + ": ;");
+                    while (stack.size() > b.height) pop();
+                    stack.addAll(b.results);
+                    if (b.kind.equals("func")) {
+                        line(b.endLabel + ": ;");
+                        emitReturn();
+                        return;
+                    }
+                    line(b.endLabel + ": ;");
+                    return;
+                }
+                case BR:
+                    branchTo((int) in.operand(0));
+                    unreachableNow();
+                    return;
+                case BR_IF: {
+                    String cond = top(0);
+                    pop();
+                    code.append("  if (").append(cond).append(") {\n");
+                    branchTo((int) in.operand(0));
+                    code.append("  }\n");
+                    return;
+                }
+                case BR_TABLE: {
+                    String idxv = top(0);
+                    pop();
+                    long[] ops = in.operands(); // targets..., default last
+                    line("switch ((uint32_t) " + idxv + ") {");
+                    for (int k = 0; k < ops.length - 1; k++) {
+                        line("case " + k + "u: {");
+                        branchTo((int) ops[k]);
+                        line("}");
+                    }
+                    line("default: {");
+                    branchTo((int) ops[ops.length - 1]);
+                    line("}");
+                    line("}");
+                    unreachableNow();
+                    return;
+                }
+                case RETURN:
+                    emitReturn();
+                    unreachableNow();
+                    return;
+                case CALL: {
+                    int f = (int) in.operand(0);
+                    FunctionType t = ftype(f);
+                    int n = t.params().size();
+                    StringBuilder args = new StringBuilder();
+                    for (int p = 0; p < n; p++) args.append(", ").append(top(n - 1 - p));
+                    for (int p = 0; p < n; p++) pop();
+                    String call = fname(f) + "(I" + args + ")";
+                    if (t.returns().isEmpty()) line(call + ";");
+                    else if (t.returns().size() == 1) line(push(letter(t.returns().get(0))) + " = " + call + ";");
+                    else throw new Unsupported("a call with " + t.returns().size() + " results");
+                    return;
+                }
+                case DROP:
+                    pop();
+                    return;
+                case TRY_TABLE: {
+                    List<Character>[] sg = blockSig(in.operand(0));
+                    Ctrl b = new Ctrl("try", stack.size() - sg[0].size(), sg[0], sg[1]);
+                    b.handler = "h" + (handlers++);
+                    b.elseLabel = "L" + (labels++);
+                    b.catches = in.catches();
+                    ctrls.add(b);
+                    line(b.handler + ".prev = I->handlers; I->handlers = &" + b.handler + ";");
+                    line("if (setjmp(" + b.handler + ".jb)) goto " + b.elseLabel + ";");
+                    return;
+                }
+                case THROW: {
+                    int tag = (int) in.operand(0);
+                    List<Character> tt = tagTypes(tag);
+                    int n = tt.size();
+                    StringBuilder b = new StringBuilder("{ vs_exn *const ex = vs_exn_new(I, &TAG" + tag + ", " + n + ");");
+                    for (int v = 0; v < n; v++) b.append(" ex->v[").append(v).append("] = ").append(encode(tt.get(v), top(n - 1 - v))).append(';');
+                    for (int v = 0; v < n; v++) pop();
+                    line(b.append(" vs_throw(I, ex); }").toString());
+                    unreachableNow();
+                    return;
+                }
+                case THROW_REF: {
+                    String e = top(0);
+                    pop();
+                    line("if (!" + e + ") vs_trap(I, \"null exception reference\"); vs_throw(I, (vs_exn *) " + e + ");");
+                    unreachableNow();
+                    return;
+                }
+                case CALL_INDIRECT: {
+                    int ti = (int) in.operand(0);
+                    int tb = (int) in.operand(1);
+                    FunctionType t = m.typeSection().getType(ti);
+                    String ix = top(0);
+                    pop();
+                    int n = t.params().size();
+                    StringBuilder args = new StringBuilder();
+                    StringBuilder ptype = new StringBuilder(ret(t) + " (*)(vs_inst *");
+                    for (int q = 0; q < n; q++) {
+                        args.append(", ").append(top(n - 1 - q));
+                        ptype.append(", ").append(ctype(letter(t.params().get(q))));
+                    }
+                    ptype.append(')');
+                    for (int q = 0; q < n; q++) pop();
+                    line("{ uint32_t ci = (uint32_t) " + ix + "; if (ci >= T" + tb + "_size) vs_trap(I, \"undefined element\"); "
+                            + "if (!T" + tb + "[ci].fn) vs_trap(I, \"uninitialized element\"); if (T" + tb + "[ci].sig != "
+                            + sigId(sig(t)) + ") vs_trap(I, \"indirect call type mismatch\");");
+                    String call = "((" + ptype + ") T" + tb + "[ci].fn)(I" + args + ")";
+                    if (t.returns().isEmpty()) line("  " + call + "; }");
+                    else if (t.returns().size() == 1) line("  " + push(letter(t.returns().get(0))) + " = " + call + "; }");
+                    else throw new Unsupported("call_indirect with " + t.returns().size() + " results");
+                    return;
+                }
+                case REF_NULL:
+                    line(push('r') + " = (void *) 0;");
+                    return;
+                case REF_IS_NULL: {
+                    String r = top(0);
+                    pop();
+                    line(push('i') + " = (" + r + " == 0);");
+                    return;
+                }
+                case REF_FUNC: {
+                    int f = (int) in.operand(0);
+                    line(push('r') + " = " + (f < fimports.size() ? "I->imports[" + f + "]" : "(void *) " + fname(f)) + ";");
+                    return;
+                }
+                case ATOMIC_FENCE:
+                    line("__atomic_thread_fence(__ATOMIC_SEQ_CST);");
+                    return;
+                case SELECT:
+                case SELECT_T: {
+                    String cond = top(0);
+                    pop();
+                    String b = top(0);
+                    pop();
+                    String a = top(0);
+                    line(a + " = " + cond + " ? " + a + " : " + b + ";");
+                    return;
+                }
+                case LOCAL_GET: {
+                    int l = (int) in.operand(0);
+                    line(push(locals.get(l)) + " = l" + l + ";");
+                    return;
+                }
+                case LOCAL_SET: {
+                    int l = (int) in.operand(0);
+                    line("l" + l + " = " + top(0) + ";");
+                    pop();
+                    return;
+                }
+                case LOCAL_TEE: {
+                    int l = (int) in.operand(0);
+                    line("l" + l + " = " + top(0) + ";");
+                    return;
+                }
+                case GLOBAL_GET: {
+                    int g = (int) in.operand(0);
+                    char k = letter(m.globalSection().getGlobal(g).valueType());
+                    line(push(k) + " = gget_" + k + "(I, " + g + ");");
+                    return;
+                }
+                case GLOBAL_SET: {
+                    int g = (int) in.operand(0);
+                    char k = letter(m.globalSection().getGlobal(g).valueType());
+                    line("gset_" + k + "(I, " + g + ", " + top(0) + ");");
+                    pop();
+                    return;
+                }
+                case I32_CONST: line(push('i') + " = " + lit('i', in.operand(0)) + ";"); return;
+                case I64_CONST: line(push('l') + " = " + lit('l', in.operand(0)) + ";"); return;
+                case F32_CONST: line(push('f') + " = " + lit('f', in.operand(0)) + ";"); return;
+                case F64_CONST: line(push('d') + " = " + lit('d', in.operand(0)) + ";"); return;
+                case MEMORY_SIZE: line(push('i') + " = (int32_t) I->mem_pages;"); return;
+                case MEMORY_GROW: line(top(0) + " = vs_memory_grow(I, (uint32_t) " + top(0) + ");"); return;
+                case MEMORY_FILL: {
+                    String n = top(0), v = top(1), d = top(2);
+                    pop(); pop(); pop();
+                    line("VS_CHECK(I, (uint32_t) " + d + ", (uint32_t) " + n + "); memset(I->mem + (uint32_t) " + d
+                            + ", (int) " + v + ", (uint32_t) " + n + ");");
+                    return;
+                }
+                case MEMORY_COPY: {
+                    String n = top(0), s = top(1), d = top(2);
+                    pop(); pop(); pop();
+                    line("VS_CHECK(I, (uint32_t) " + s + ", (uint32_t) " + n + "); VS_CHECK(I, (uint32_t) " + d
+                            + ", (uint32_t) " + n + "); memmove(I->mem + (uint32_t) " + d + ", I->mem + (uint32_t) "
+                            + s + ", (uint32_t) " + n + ");");
+                    return;
+                }
+                case MEMORY_INIT: {
+                    int seg = (int) in.operand(0);
+                    String n = top(0), s = top(1), d = top(2);
+                    pop(); pop(); pop();
+                    int len = m.dataSection().getDataSegment(seg).data().length;
+                    line("{ uint32_t sl = data" + seg + "_dropped ? 0u : " + len + "u; if ((uint64_t)(uint32_t) " + s
+                            + " + (uint32_t) " + n + " > sl) vs_trap(I, \"out of bounds memory access\"); VS_CHECK(I, "
+                            + "(uint32_t) " + d + ", (uint32_t) " + n + "); memcpy(I->mem + (uint32_t) " + d
+                            + ", data" + seg + " + (uint32_t) " + s + ", (uint32_t) " + n + "); }");
+                    return;
+                }
+                case DATA_DROP:
+                    line("data" + in.operand(0) + "_dropped = 1;");
+                    return;
+                default:
+                    if (load(op, in) || store(op, in) || numeric(op) || atomic(op, in)) return;
+                    throw new Unsupported("opcode " + op + " in function " + idx);
+            }
+        }
+
+        boolean load(OpCode op, AnnotatedInstruction in) {
+            String fn;
+            char k;
+            switch (op) {
+                case I32_LOAD: fn = "ld_i32"; k = 'i'; break;
+                case I64_LOAD: fn = "ld_i64"; k = 'l'; break;
+                case F32_LOAD: fn = "ld_f32"; k = 'f'; break;
+                case F64_LOAD: fn = "ld_f64"; k = 'd'; break;
+                case I32_LOAD8_S: fn = "ld_i32_8s"; k = 'i'; break;
+                case I32_LOAD8_U: fn = "ld_i32_8u"; k = 'i'; break;
+                case I32_LOAD16_S: fn = "ld_i32_16s"; k = 'i'; break;
+                case I32_LOAD16_U: fn = "ld_i32_16u"; k = 'i'; break;
+                case I64_LOAD8_S: fn = "ld_i64_8s"; k = 'l'; break;
+                case I64_LOAD8_U: fn = "ld_i64_8u"; k = 'l'; break;
+                case I64_LOAD16_S: fn = "ld_i64_16s"; k = 'l'; break;
+                case I64_LOAD16_U: fn = "ld_i64_16u"; k = 'l'; break;
+                case I64_LOAD32_S: fn = "ld_i64_32s"; k = 'l'; break;
+                case I64_LOAD32_U: fn = "ld_i64_32u"; k = 'l'; break;
+                default: return false;
+            }
+            String a = top(0);
+            pop();
+            line(push(k) + " = " + fn + "(I, (uint32_t) " + a + ", " + Long.toUnsignedString(in.operand(1)) + "u);");
+            return true;
+        }
+
+        // (I32|I64)_ATOMIC_(LOAD|STORE)(8|16|32)?(_U)? and (I32|I64)_ATOMIC_RMW(8|16|32)?_<OP>(_U)?: sequentially
+        // consistent __atomic builtins on the guest's memory, aligned or trapping; narrow results zero-extended
+        boolean atomic(OpCode op, AnnotatedInstruction in) {
+            String n = op.name();
+            java.util.regex.Matcher mm = java.util.regex.Pattern
+                    .compile("(I32|I64)_ATOMIC_(LOAD|STORE|RMW)(8|16|32)?(?:_(ADD|SUB|AND|OR|XOR|XCHG|CMPXCHG))?(_U)?").matcher(n);
+            if (!mm.matches()) return false;
+            boolean wide = mm.group(1).equals("I64");
+            int w = mm.group(3) != null ? Integer.parseInt(mm.group(3)) / 8 : wide ? 8 : 4;
+            String ut = w == 1 ? "uint8_t" : w == 2 ? "uint16_t" : w == 4 ? "uint32_t" : "uint64_t";
+            char rk = wide ? 'l' : 'i';
+            String res = wide ? "(int64_t) (uint64_t) " : "(int32_t) (uint32_t) ";
+            String off = Long.toUnsignedString(in.operand(1)) + "u";
+            switch (mm.group(2)) {
+                case "LOAD": {
+                    String a = top(0);
+                    pop();
+                    line(push(rk) + " = " + res + "__atomic_load_n((" + ut + " *) aea(I, (uint32_t) " + a + ", " + off + ", " + w
+                            + "), __ATOMIC_SEQ_CST);");
+                    return true;
+                }
+                case "STORE": {
+                    String v = top(0), a = top(1);
+                    pop();
+                    pop();
+                    line("__atomic_store_n((" + ut + " *) aea(I, (uint32_t) " + a + ", " + off + ", " + w + "), (" + ut + ") " + v
+                            + ", __ATOMIC_SEQ_CST);");
+                    return true;
+                }
+                default: {
+                    String rmw = mm.group(4);
+                    if (rmw.equals("CMPXCHG")) {
+                        String repl = top(0), exp = top(1), a = top(2);
+                        pop();
+                        pop();
+                        pop();
+                        String dst = push(rk);
+                        line("{ " + ut + " ex = (" + ut + ") " + exp + "; __atomic_compare_exchange_n((" + ut + " *) aea(I, (uint32_t) "
+                                + a + ", " + off + ", " + w + "), &ex, (" + ut + ") " + repl
+                                + ", 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); " + dst + " = " + res + "ex; }");
+                        return true;
+                    }
+                    String fn = rmw.equals("XCHG") ? "__atomic_exchange_n" : "__atomic_fetch_" + rmw.toLowerCase();
+                    String v = top(0), a = top(1);
+                    pop();
+                    pop();
+                    line(push(rk) + " = " + res + fn + "((" + ut + " *) aea(I, (uint32_t) " + a + ", " + off + ", " + w + "), ("
+                            + ut + ") " + v + ", __ATOMIC_SEQ_CST);");
+                    return true;
+                }
+            }
+        }
+
+        boolean store(OpCode op, AnnotatedInstruction in) {
+            String fn;
+            switch (op) {
+                case I32_STORE: fn = "st_i32"; break;
+                case I64_STORE: fn = "st_i64"; break;
+                case F32_STORE: fn = "st_f32"; break;
+                case F64_STORE: fn = "st_f64"; break;
+                case I32_STORE8: fn = "st_i32_8"; break;
+                case I32_STORE16: fn = "st_i32_16"; break;
+                case I64_STORE8: fn = "st_i64_8"; break;
+                case I64_STORE16: fn = "st_i64_16"; break;
+                case I64_STORE32: fn = "st_i64_32"; break;
+                default: return false;
+            }
+            String v = top(0), a = top(1);
+            pop();
+            pop();
+            line(fn + "(I, (uint32_t) " + a + ", " + Long.toUnsignedString(in.operand(1)) + "u, " + v + ");");
+            return true;
+        }
+
+        // numeric ops: name -> (operand letters, result letter, C expression over a/b)
+        boolean numeric(OpCode op) {
+            String[] r = NUM.get(op);
+            if (r == null) return false;
+            String in = r[0];
+            char res = r[1].charAt(0);
+            String expr = r[2];
+            if (in.length() == 1) {
+                String a = top(0);
+                pop();
+                line(push(res) + " = " + expr.replace("$a", a) + ";");
+            } else {
+                String b = top(0), a = top(1);
+                pop();
+                pop();
+                line(push(res) + " = " + expr.replace("$a", a).replace("$b", b) + ";");
+            }
+            return true;
+        }
+    }
+
+    static final java.util.EnumMap<OpCode, String[]> NUM = new java.util.EnumMap<>(OpCode.class);
+
+    static void num(OpCode op, String in, String res, String expr) {
+        NUM.put(op, new String[] {in, res, expr});
+    }
+
+    static {
+        String[][] cmp = {{"EQ", "=="}, {"NE", "!="}};
+        // i32
+        num(OpCode.I32_EQZ, "i", "i", "($a == 0)");
+        num(OpCode.I32_EQ, "ii", "i", "($a == $b)");
+        num(OpCode.I32_NE, "ii", "i", "($a != $b)");
+        num(OpCode.I32_LT_S, "ii", "i", "($a < $b)");
+        num(OpCode.I32_LT_U, "ii", "i", "((uint32_t) $a < (uint32_t) $b)");
+        num(OpCode.I32_GT_S, "ii", "i", "($a > $b)");
+        num(OpCode.I32_GT_U, "ii", "i", "((uint32_t) $a > (uint32_t) $b)");
+        num(OpCode.I32_LE_S, "ii", "i", "($a <= $b)");
+        num(OpCode.I32_LE_U, "ii", "i", "((uint32_t) $a <= (uint32_t) $b)");
+        num(OpCode.I32_GE_S, "ii", "i", "($a >= $b)");
+        num(OpCode.I32_GE_U, "ii", "i", "((uint32_t) $a >= (uint32_t) $b)");
+        num(OpCode.I32_CLZ, "i", "i", "i32_clz($a)");
+        num(OpCode.I32_CTZ, "i", "i", "i32_ctz($a)");
+        num(OpCode.I32_POPCNT, "i", "i", "__builtin_popcount((uint32_t) $a)");
+        num(OpCode.I32_ADD, "ii", "i", "(int32_t) ((uint32_t) $a + (uint32_t) $b)");
+        num(OpCode.I32_SUB, "ii", "i", "(int32_t) ((uint32_t) $a - (uint32_t) $b)");
+        num(OpCode.I32_MUL, "ii", "i", "(int32_t) ((uint32_t) $a * (uint32_t) $b)");
+        num(OpCode.I32_DIV_S, "ii", "i", "i32_div_s(I, $a, $b)");
+        num(OpCode.I32_DIV_U, "ii", "i", "i32_div_u(I, $a, $b)");
+        num(OpCode.I32_REM_S, "ii", "i", "i32_rem_s(I, $a, $b)");
+        num(OpCode.I32_REM_U, "ii", "i", "i32_rem_u(I, $a, $b)");
+        num(OpCode.I32_AND, "ii", "i", "($a & $b)");
+        num(OpCode.I32_OR, "ii", "i", "($a | $b)");
+        num(OpCode.I32_XOR, "ii", "i", "($a ^ $b)");
+        num(OpCode.I32_SHL, "ii", "i", "(int32_t) ((uint32_t) $a << ((uint32_t) $b & 31))");
+        num(OpCode.I32_SHR_S, "ii", "i", "($a >> ((uint32_t) $b & 31))");
+        num(OpCode.I32_SHR_U, "ii", "i", "(int32_t) ((uint32_t) $a >> ((uint32_t) $b & 31))");
+        num(OpCode.I32_ROTL, "ii", "i", "i32_rotl($a, $b)");
+        num(OpCode.I32_ROTR, "ii", "i", "i32_rotr($a, $b)");
+        // i64
+        num(OpCode.I64_EQZ, "l", "i", "($a == 0)");
+        num(OpCode.I64_EQ, "ll", "i", "($a == $b)");
+        num(OpCode.I64_NE, "ll", "i", "($a != $b)");
+        num(OpCode.I64_LT_S, "ll", "i", "($a < $b)");
+        num(OpCode.I64_LT_U, "ll", "i", "((uint64_t) $a < (uint64_t) $b)");
+        num(OpCode.I64_GT_S, "ll", "i", "($a > $b)");
+        num(OpCode.I64_GT_U, "ll", "i", "((uint64_t) $a > (uint64_t) $b)");
+        num(OpCode.I64_LE_S, "ll", "i", "($a <= $b)");
+        num(OpCode.I64_LE_U, "ll", "i", "((uint64_t) $a <= (uint64_t) $b)");
+        num(OpCode.I64_GE_S, "ll", "i", "($a >= $b)");
+        num(OpCode.I64_GE_U, "ll", "i", "((uint64_t) $a >= (uint64_t) $b)");
+        num(OpCode.I64_CLZ, "l", "l", "i64_clz($a)");
+        num(OpCode.I64_CTZ, "l", "l", "i64_ctz($a)");
+        num(OpCode.I64_POPCNT, "l", "l", "(int64_t) __builtin_popcountll((uint64_t) $a)");
+        num(OpCode.I64_ADD, "ll", "l", "(int64_t) ((uint64_t) $a + (uint64_t) $b)");
+        num(OpCode.I64_SUB, "ll", "l", "(int64_t) ((uint64_t) $a - (uint64_t) $b)");
+        num(OpCode.I64_MUL, "ll", "l", "(int64_t) ((uint64_t) $a * (uint64_t) $b)");
+        num(OpCode.I64_DIV_S, "ll", "l", "i64_div_s(I, $a, $b)");
+        num(OpCode.I64_DIV_U, "ll", "l", "i64_div_u(I, $a, $b)");
+        num(OpCode.I64_REM_S, "ll", "l", "i64_rem_s(I, $a, $b)");
+        num(OpCode.I64_REM_U, "ll", "l", "i64_rem_u(I, $a, $b)");
+        num(OpCode.I64_AND, "ll", "l", "($a & $b)");
+        num(OpCode.I64_OR, "ll", "l", "($a | $b)");
+        num(OpCode.I64_XOR, "ll", "l", "($a ^ $b)");
+        num(OpCode.I64_SHL, "ll", "l", "(int64_t) ((uint64_t) $a << ((uint64_t) $b & 63))");
+        num(OpCode.I64_SHR_S, "ll", "l", "($a >> ((uint64_t) $b & 63))");
+        num(OpCode.I64_SHR_U, "ll", "l", "(int64_t) ((uint64_t) $a >> ((uint64_t) $b & 63))");
+        num(OpCode.I64_ROTL, "ll", "l", "i64_rotl($a, $b)");
+        num(OpCode.I64_ROTR, "ll", "l", "i64_rotr($a, $b)");
+        // floats
+        for (String[] w : new String[][] {{"F32", "f", "f"}, {"F64", "d", ""}}) {
+            String P = w[0];
+            String k = w[1];
+            String sfx = w[2];
+            for (String[] c : cmp) num(OpCode.valueOf(P + "_" + c[0]), k + k, "i", "($a " + c[1] + " $b)");
+            num(OpCode.valueOf(P + "_LT"), k + k, "i", "($a < $b)");
+            num(OpCode.valueOf(P + "_GT"), k + k, "i", "($a > $b)");
+            num(OpCode.valueOf(P + "_LE"), k + k, "i", "($a <= $b)");
+            num(OpCode.valueOf(P + "_GE"), k + k, "i", "($a >= $b)");
+            num(OpCode.valueOf(P + "_ABS"), k, k, "fabs" + sfx + "($a)");
+            num(OpCode.valueOf(P + "_NEG"), k, k, "(-$a)");
+            num(OpCode.valueOf(P + "_CEIL"), k, k, "ceil" + sfx + "($a)");
+            num(OpCode.valueOf(P + "_FLOOR"), k, k, "floor" + sfx + "($a)");
+            num(OpCode.valueOf(P + "_TRUNC"), k, k, "trunc" + sfx + "($a)");
+            num(OpCode.valueOf(P + "_NEAREST"), k, k, "nearbyint" + sfx + "($a)");
+            num(OpCode.valueOf(P + "_SQRT"), k, k, "sqrt" + sfx + "($a)");
+            num(OpCode.valueOf(P + "_ADD"), k + k, k, "($a + $b)");
+            num(OpCode.valueOf(P + "_SUB"), k + k, k, "($a - $b)");
+            num(OpCode.valueOf(P + "_MUL"), k + k, k, "($a * $b)");
+            num(OpCode.valueOf(P + "_DIV"), k + k, k, "($a / $b)");
+            num(OpCode.valueOf(P + "_MIN"), k + k, k, (k.equals("f") ? "f32" : "f64") + "_min($a, $b)");
+            num(OpCode.valueOf(P + "_MAX"), k + k, k, (k.equals("f") ? "f32" : "f64") + "_max($a, $b)");
+            num(OpCode.valueOf(P + "_COPYSIGN"), k + k, k, "copysign" + sfx + "($a, $b)");
+        }
+        // conversions
+        num(OpCode.I32_WRAP_I64, "l", "i", "(int32_t) (uint32_t) (uint64_t) $a");
+        num(OpCode.I64_EXTEND_I32_S, "i", "l", "(int64_t) $a");
+        num(OpCode.I64_EXTEND_I32_U, "i", "l", "(int64_t) (uint32_t) $a");
+        num(OpCode.I32_EXTEND_8_S, "i", "i", "(int32_t) (int8_t) $a");
+        num(OpCode.I32_EXTEND_16_S, "i", "i", "(int32_t) (int16_t) $a");
+        num(OpCode.I64_EXTEND_8_S, "l", "l", "(int64_t) (int8_t) $a");
+        num(OpCode.I64_EXTEND_16_S, "l", "l", "(int64_t) (int16_t) $a");
+        num(OpCode.I64_EXTEND_32_S, "l", "l", "(int64_t) (int32_t) $a");
+        for (String t : new String[] {"I32", "I64"}) {
+            String rk = t.equals("I32") ? "i" : "l";
+            String rl = t.toLowerCase();
+            for (String f : new String[] {"F32", "F64"}) {
+                String fk = f.equals("F32") ? "f" : "d";
+                String fl = f.toLowerCase();
+                for (String sg : new String[] {"S", "U"}) {
+                    String s = sg.toLowerCase();
+                    num(OpCode.valueOf(t + "_TRUNC_" + f + "_" + sg), fk, rk, rl + "_trunc_" + fl + "_" + s + "(I, $a)");
+                    num(OpCode.valueOf(t + "_TRUNC_SAT_" + f + "_" + sg), fk, rk, rl + "_trunc_sat_" + fl + "_" + s + "($a)");
+                    num(OpCode.valueOf(f + "_CONVERT_" + t + "_" + sg), rk, fk,
+                            "(" + (fk.equals("f") ? "float" : "double") + ") (" + (sg.equals("U") ? "u" : "")
+                                    + "int" + (t.equals("I32") ? "32" : "64") + "_t) $a");
+                }
+            }
+        }
+        num(OpCode.F32_DEMOTE_F64, "d", "f", "(float) $a");
+        num(OpCode.F64_PROMOTE_F32, "f", "d", "(double) $a");
+        num(OpCode.I32_REINTERPRET_F32, "f", "i", "(int32_t) f32_to_bits($a)");
+        num(OpCode.I64_REINTERPRET_F64, "d", "l", "(int64_t) f64_to_bits($a)");
+        num(OpCode.F32_REINTERPRET_I32, "i", "f", "f32_bits((uint32_t) $a)");
+        num(OpCode.F64_REINTERPRET_I64, "l", "d", "f64_bits((uint64_t) $a)");
+    }
+
+    void prelude() {
+        hdr.append(PRELUDE);
+    }
+
+    static final String PRELUDE = String.join("\n",
+            "typedef struct { int32_t sig; void *fn; } vs_tblent;",
+            "static inline void *aea(vs_inst *I, uint32_t a, uint32_t off, uint32_t w) { uint64_t e = (uint64_t) a + off; "
+                    + "VS_CHECK(I, e, w); if (e & (w - 1)) vs_trap(I, \"unaligned atomic\"); return I->mem + e; }",
+            "static inline float f32_bits(uint32_t b) { float f; memcpy(&f, &b, 4); return f; }",
+            "static inline double f64_bits(uint64_t b) { double d; memcpy(&d, &b, 8); return d; }",
+            "static inline uint32_t f32_to_bits(float f) { uint32_t b; memcpy(&b, &f, 4); return b; }",
+            "static inline uint64_t f64_to_bits(double d) { uint64_t b; memcpy(&b, &d, 8); return b; }",
+            "#define LDF(name, T, W, CAST) static inline CAST name(vs_inst *I, uint32_t a, uint32_t off) { "
+                    + "uint64_t e = (uint64_t) a + off; VS_CHECK(I, e, W); T v; memcpy(&v, I->mem + e, W); return (CAST) v; }",
+            "LDF(ld_i32, int32_t, 4, int32_t) LDF(ld_i64, int64_t, 8, int64_t) LDF(ld_f32, float, 4, float)",
+            "LDF(ld_f64, double, 8, double) LDF(ld_i32_8s, int8_t, 1, int32_t) LDF(ld_i32_8u, uint8_t, 1, int32_t)",
+            "LDF(ld_i32_16s, int16_t, 2, int32_t) LDF(ld_i32_16u, uint16_t, 2, int32_t)",
+            "LDF(ld_i64_8s, int8_t, 1, int64_t) LDF(ld_i64_8u, uint8_t, 1, int64_t) LDF(ld_i64_16s, int16_t, 2, int64_t)",
+            "LDF(ld_i64_16u, uint16_t, 2, int64_t) LDF(ld_i64_32s, int32_t, 4, int64_t) LDF(ld_i64_32u, uint32_t, 4, int64_t)",
+            "#define STF(name, T, W, ARG) static inline void name(vs_inst *I, uint32_t a, uint32_t off, ARG x) { "
+                    + "uint64_t e = (uint64_t) a + off; VS_CHECK(I, e, W); T v = (T) x; memcpy(I->mem + e, &v, W); }",
+            "STF(st_i32, int32_t, 4, int32_t) STF(st_i64, int64_t, 8, int64_t) STF(st_f32, float, 4, float)",
+            "STF(st_f64, double, 8, double) STF(st_i32_8, uint8_t, 1, int32_t) STF(st_i32_16, uint16_t, 2, int32_t)",
+            "STF(st_i64_8, uint8_t, 1, int64_t) STF(st_i64_16, uint16_t, 2, int64_t) STF(st_i64_32, uint32_t, 4, int64_t)",
+            "#define GSLOT(I, g) ((I)->globals + (g))",
+            "static inline int32_t gget_i(vs_inst *I, int g) { int32_t v; memcpy(&v, GSLOT(I, g), 4); return v; }",
+            "static inline int64_t gget_l(vs_inst *I, int g) { int64_t v; memcpy(&v, GSLOT(I, g), 8); return v; }",
+            "static inline float gget_f(vs_inst *I, int g) { float v; memcpy(&v, GSLOT(I, g), 4); return v; }",
+            "static inline double gget_d(vs_inst *I, int g) { double v; memcpy(&v, GSLOT(I, g), 8); return v; }",
+            "static inline void gset_i(vs_inst *I, int g, int32_t v) { memcpy(GSLOT(I, g), &v, 4); }",
+            "static inline void gset_l(vs_inst *I, int g, int64_t v) { memcpy(GSLOT(I, g), &v, 8); }",
+            "static inline void gset_f(vs_inst *I, int g, float v) { memcpy(GSLOT(I, g), &v, 4); }",
+            "static inline void gset_d(vs_inst *I, int g, double v) { memcpy(GSLOT(I, g), &v, 8); }",
+            "static inline int32_t i32_clz(int32_t a) { return a ? __builtin_clz((uint32_t) a) : 32; }",
+            "static inline int32_t i32_ctz(int32_t a) { return a ? __builtin_ctz((uint32_t) a) : 32; }",
+            "static inline int64_t i64_clz(int64_t a) { return a ? __builtin_clzll((uint64_t) a) : 64; }",
+            "static inline int64_t i64_ctz(int64_t a) { return a ? __builtin_ctzll((uint64_t) a) : 64; }",
+            "static inline int32_t i32_rotl(int32_t a, int32_t b) { uint32_t x = (uint32_t) a, n = (uint32_t) b & 31; "
+                    + "return (int32_t) ((x << n) | (x >> ((32 - n) & 31))); }",
+            "static inline int32_t i32_rotr(int32_t a, int32_t b) { uint32_t x = (uint32_t) a, n = (uint32_t) b & 31; "
+                    + "return (int32_t) ((x >> n) | (x << ((32 - n) & 31))); }",
+            "static inline int64_t i64_rotl(int64_t a, int64_t b) { uint64_t x = (uint64_t) a, n = (uint64_t) b & 63; "
+                    + "return (int64_t) ((x << n) | (x >> ((64 - n) & 63))); }",
+            "static inline int64_t i64_rotr(int64_t a, int64_t b) { uint64_t x = (uint64_t) a, n = (uint64_t) b & 63; "
+                    + "return (int64_t) ((x >> n) | (x << ((64 - n) & 63))); }",
+            "static inline int32_t i32_div_s(vs_inst *I, int32_t a, int32_t b) { if (!b) vs_trap(I, \"integer divide by zero\"); "
+                    + "if (a == INT32_MIN && b == -1) vs_trap(I, \"integer overflow\"); return a / b; }",
+            "static inline int32_t i32_div_u(vs_inst *I, int32_t a, int32_t b) { if (!b) vs_trap(I, \"integer divide by zero\"); "
+                    + "return (int32_t) ((uint32_t) a / (uint32_t) b); }",
+            "static inline int32_t i32_rem_s(vs_inst *I, int32_t a, int32_t b) { if (!b) vs_trap(I, \"integer divide by zero\"); "
+                    + "return b == -1 ? 0 : a % b; }",
+            "static inline int32_t i32_rem_u(vs_inst *I, int32_t a, int32_t b) { if (!b) vs_trap(I, \"integer divide by zero\"); "
+                    + "return (int32_t) ((uint32_t) a % (uint32_t) b); }",
+            "static inline int64_t i64_div_s(vs_inst *I, int64_t a, int64_t b) { if (!b) vs_trap(I, \"integer divide by zero\"); "
+                    + "if (a == INT64_MIN && b == -1) vs_trap(I, \"integer overflow\"); return a / b; }",
+            "static inline int64_t i64_div_u(vs_inst *I, int64_t a, int64_t b) { if (!b) vs_trap(I, \"integer divide by zero\"); "
+                    + "return (int64_t) ((uint64_t) a / (uint64_t) b); }",
+            "static inline int64_t i64_rem_s(vs_inst *I, int64_t a, int64_t b) { if (!b) vs_trap(I, \"integer divide by zero\"); "
+                    + "return b == -1 ? 0 : a % b; }",
+            "static inline int64_t i64_rem_u(vs_inst *I, int64_t a, int64_t b) { if (!b) vs_trap(I, \"integer divide by zero\"); "
+                    + "return (int64_t) ((uint64_t) a % (uint64_t) b); }",
+            "#define FMINMAX(name, T, SB) static inline T name(T a, T b) { if (a != a || b != b) return a + b; "
+                    + "if (a == b) return SB; return CMP ? a : b; }",
+            "static inline float f32_min(float a, float b) { if (a != a || b != b) return a + b; "
+                    + "if (a == b) return signbit(a) ? a : b; return a < b ? a : b; }",
+            "static inline float f32_max(float a, float b) { if (a != a || b != b) return a + b; "
+                    + "if (a == b) return signbit(a) ? b : a; return a > b ? a : b; }",
+            "static inline double f64_min(double a, double b) { if (a != a || b != b) return a + b; "
+                    + "if (a == b) return signbit(a) ? a : b; return a < b ? a : b; }",
+            "static inline double f64_max(double a, double b) { if (a != a || b != b) return a + b; "
+                    + "if (a == b) return signbit(a) ? b : a; return a > b ? a : b; }",
+            "#define TRUNC(name, R, F, LO_OK, HI) static inline R name(vs_inst *I, F x) { if (x != x) "
+                    + "vs_trap(I, \"invalid conversion to integer\"); if (!(LO_OK) || !(x < HI)) "
+                    + "vs_trap(I, \"integer overflow\"); return (R) x; }",
+            "TRUNC(i32_trunc_f32_s, int32_t, float, x >= -2147483648.0f, 2147483648.0f)",
+            "TRUNC(i32_trunc_f32_u, int32_t, float, x > -1.0f, 4294967296.0f)",
+            "TRUNC(i32_trunc_f64_s, int32_t, double, x > -2147483649.0, 2147483648.0)",
+            "TRUNC(i32_trunc_f64_u, int32_t, double, x > -1.0, 4294967296.0)",
+            "TRUNC(i64_trunc_f32_s, int64_t, float, x >= -9223372036854775808.0f, 9223372036854775808.0f)",
+            "TRUNC(i64_trunc_f32_u, int64_t, float, x > -1.0f, 18446744073709551616.0f)",
+            "TRUNC(i64_trunc_f64_s, int64_t, double, x >= -9223372036854775808.0, 9223372036854775808.0)",
+            "TRUNC(i64_trunc_f64_u, int64_t, double, x > -1.0, 18446744073709551616.0)",
+            "#define TSAT(name, R, U, F, LO, HI, RMIN, RMAX) static inline R name(F x) { if (x != x) return 0; "
+                    + "if (x <= LO) return (R) RMIN; if (x >= HI) return (R) RMAX; return (R) (U) x; }",
+            "TSAT(i32_trunc_sat_f32_s, int32_t, int32_t, float, -2147483648.0f, 2147483648.0f, INT32_MIN, INT32_MAX)",
+            "TSAT(i32_trunc_sat_f32_u, int32_t, uint32_t, float, -1.0f, 4294967296.0f, 0, UINT32_MAX)",
+            "TSAT(i32_trunc_sat_f64_s, int32_t, int32_t, double, -2147483649.0, 2147483648.0, INT32_MIN, INT32_MAX)",
+            "TSAT(i32_trunc_sat_f64_u, int32_t, uint32_t, double, -1.0, 4294967296.0, 0, UINT32_MAX)",
+            "TSAT(i64_trunc_sat_f32_s, int64_t, int64_t, float, -9223372036854775808.0f, 9223372036854775808.0f, INT64_MIN, INT64_MAX)",
+            "TSAT(i64_trunc_sat_f32_u, int64_t, uint64_t, float, -1.0f, 18446744073709551616.0f, 0, UINT64_MAX)",
+            "TSAT(i64_trunc_sat_f64_s, int64_t, int64_t, double, -9223372036854775808.0, 9223372036854775808.0, INT64_MIN, INT64_MAX)",
+            "TSAT(i64_trunc_sat_f64_u, int64_t, uint64_t, double, -1.0, 18446744073709551616.0, 0, UINT64_MAX)",
+            "",
+            "");
+}

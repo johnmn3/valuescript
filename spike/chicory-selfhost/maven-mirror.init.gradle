@@ -1,0 +1,25 @@
+// Artifact source only: put Google's Maven Central mirror ahead of Maven
+// Central for every build (the fork, its included build-logic, their plugin
+// resolution). Same artifacts, same checksums. Exists because Maven Central
+// answers bursts from this box's egress with 429 (measured 2026-11-23,
+// docs/chicory-selfhost/STATUS.md; the sister's build.sh notes the same).
+def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def CENTRALS = ['https://repo.maven.apache.org/maven2', 'https://repo1.maven.org/maven2']
+def rewrite = { repos ->
+    repos.configureEach { r ->
+        if (r instanceof MavenArtifactRepository && CENTRALS.any { r.url.toString().startsWith(it) }) {
+            r.url = MIRROR
+        }
+    }
+}
+beforeSettings { s ->
+    s.pluginManagement.repositories.maven { url MIRROR; name 'centralMirrorFirst' }
+}
+settingsEvaluated { s ->
+    rewrite(s.pluginManagement.repositories)
+    rewrite(s.dependencyResolutionManagement.repositories)
+}
+allprojects {
+    buildscript { rewrite(repositories) }
+    rewrite(repositories)
+}

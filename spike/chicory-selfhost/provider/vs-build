@@ -1,0 +1,360 @@
+#!/usr/bin/env python3
+"""vs-build — the build provider of docs/chicory-selfhost/PROVIDER-SPEC.md, as spike tooling.
+
+  vs-build types   <deps.edn>          each dep's coordinate type (P1; tools.deps' rule + the :build procurer)
+  vs-build stamp   <deps.edn> <lib>    a build dep's stamp and its inputs (P2), resolving only its source
+  vs-build resolve <deps.edn> [<lib>]  materialize build deps (P2 cache law, P3 :bazel); print
+                                       `<lib> <output> <HIT|BUILT> <path>` per output
+  vs-build path    <deps.edn> <lib> <output>   the cached output's path; a miss is an error (P5: no build)
+
+Not wired into `vs` (PROVIDER-SPEC FP1). Cache root: ${VS_BUILD_CACHE:-${XDG_CACHE_HOME:-~/.cache}/vs/builds}.
+Run with python3 -I.
+"""
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+
+PROVIDER_IMPL = "vs-build/0.1"
+
+
+# ── EDN, the subset a deps map uses ─────────────────────────────────────────────────────────────────────────────────
+class Kw(str):
+    """A keyword, held without its colon."""
+
+
+class Sym(str):
+    pass
+
+
+TOKEN = re.compile(r'\s+|,|;[^\n]*|"(?:\\.|[^"\\])*"|[{}\[\]()]|[^\s,{}\[\]()";]+')
+
+
+def read_edn(text):
+    toks = [t for t in TOKEN.findall(text) if t.strip() and t != "," and not t.startswith(";")]
+    pos = 0
+
+    def form():
+        nonlocal pos
+        t = toks[pos]; pos += 1
+        if t in ("{", "[", "("):
+            close = {"{": "}", "[": "]", "(": ")"}[t]
+            items = []
+            while toks[pos] != close:
+                items.append(form())
+            pos += 1
+            if t == "{":
+                if len(items) % 2:
+                    raise ValueError("odd map")
+                return dict(zip(items[0::2], items[1::2]))
+            return items
+        if t.startswith('"'):
+            return json.loads(t)
+        if t.startswith(":"):
+            return Kw(t[1:])
+        if t in ("nil", "true", "false"):
+            return {"nil": None, "true": True, "false": False}[t]
+        if re.fullmatch(r"-?\d+", t):
+            return int(t)
+        return Sym(t)
+
+    return form()
+
+
+def edn(x):
+    """Canonical EDN: map keys sorted by their printed form, no whitespace variance (P2)."""
+    if isinstance(x, Kw):
+        return ":" + x
+    if isinstance(x, Sym):
+        return str(x)
+    if isinstance(x, str):
+        return json.dumps(x, ensure_ascii=False)
+    if x is None:
+        return "nil"
+    if x is True:
+        return "true"
+    if x is False:
+        return "false"
+    if isinstance(x, int):
+        return str(x)
+    if isinstance(x, dict):
+        kv = sorted((edn(k), edn(v)) for k, v in x.items())
+        return "{" + ",".join(k + " " + v for k, v in kv) + "}"
+    if isinstance(x, list):
+        return "[" + " ".join(edn(v) for v in x) + "]"
+    raise TypeError(type(x))
+
+
+def sha256(b):
+    return hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdigest()
+
+
+def sha256_file(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+# ── P1: coordinate typing — tools.deps' coord-type (extensions.clj:49-64) plus the :build procurer ─────────────────
+PROCURERS = {
+    "mvn": {"mvn/version"},
+    "git": {"git/url", "git/sha", "git/tag", "sha"},
+    "local": {"local/root"},
+    "build": {"build/provider"},
+}
+
+
+def coord_type(coord):
+    keys = {str(k) for k in coord}
+    matches = [t for t, ks in PROCURERS.items() if ks & keys]
+    if not matches:
+        raise SystemExit(f"Coord of unknown type: {edn(coord)}")
+    if len(matches) > 1:
+        raise SystemExit(f"Coord type is ambiguous: {edn(coord)}")
+    return matches[0]
+
+
+def get(m, k, default=None):
+    return m.get(Kw(k), default)
+
+
+# ── source resolution: the shipped resolver's gitlibs layout (vs-wasm-leg git_fetch_root) ─────────────────────────
+def resolve_source(src):
+    t = coord_type(src)
+    if t == "git":
+        url, pin = get(src, "git/url"), get(src, "git/sha") or get(src, "sha")
+        if not (url and pin and re.fullmatch(r"[0-9a-f]{40}", pin)):
+            raise SystemExit(f"build source must pin a full :git/sha: {edn(src)}")
+        home = os.environ.get("VS_HOME", os.path.join(os.environ.get("HOME", "/tmp"), ".valuescript"))
+        name = re.sub(r"[^A-Za-z0-9._-]", "_", os.path.basename(url.rstrip("/")).removesuffix(".git"))
+        d = os.path.join(home, "gitlibs", f"{name}-{sha256(url)[:8]}", pin)
+        if not os.path.isfile(os.path.join(d, ".vs-fetched")):
+            tmp = f"{d}.tmp.{os.getpid()}"
+            shutil.rmtree(tmp, ignore_errors=True)
+            os.makedirs(tmp)
+            env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+            for cmd in (["git", "init", "-q"], ["git", "fetch", "-q", "--depth", "1", url, pin],
+                        ["git", "checkout", "-q", "FETCH_HEAD"]):
+                subprocess.run(cmd, cwd=tmp, env=env, check=True)
+            shutil.rmtree(os.path.join(tmp, ".git"))
+            open(os.path.join(tmp, ".vs-fetched"), "w").close()
+            shutil.rmtree(d, ignore_errors=True)
+            os.makedirs(os.path.dirname(d), exist_ok=True)
+            os.rename(tmp, d)
+        return d, f"git {url} {pin}"
+    if t == "local":
+        root = os.path.abspath(get(src, "local/root"))
+        h = hashlib.sha256()
+        for dp, dns, fns in sorted(os.walk(root)):
+            dns.sort()
+            for fn in sorted(fns):
+                p = os.path.join(dp, fn)
+                h.update(("\n" + os.path.relpath(p, root) + "\n").encode())
+                h.update(open(p, "rb").read())
+        return root, f"local {h.hexdigest()}"
+    raise SystemExit(f"unsupported :build/source type {t}")
+
+
+def cache_root():
+    return os.environ.get("VS_BUILD_CACHE") or os.path.join(
+        os.environ.get("XDG_CACHE_HOME", os.path.join(os.environ.get("HOME", "/tmp"), ".cache")), "vs", "builds")
+
+
+# ── P3: the :bazel provider ─────────────────────────────────────────────────────────────────────────────────────────
+def bazel_binary(version):
+    """A pinned Bazel: the release binary, checked against the release's own .sha256 (P3 step 2)."""
+    d = os.path.join(cache_root(), "_tools", "bazel", version)
+    exe = os.path.join(d, "bazel")
+    if not os.path.isfile(exe):
+        os.makedirs(d, exist_ok=True)
+        base = f"https://github.com/bazelbuild/bazel/releases/download/{version}/bazel-{version}-linux-x86_64"
+        want = urllib.request.urlopen(base + ".sha256", timeout=60).read().decode().split()[0]
+        tmp = exe + f".tmp.{os.getpid()}"
+        with urllib.request.urlopen(base, timeout=600) as r, open(tmp, "wb") as f:
+            shutil.copyfileobj(r, f)
+        got = sha256_file(tmp)
+        if got != want:
+            os.remove(tmp)
+            raise SystemExit(f"bazel {version}: sha256 {got} != published {want}")
+        os.chmod(tmp, 0o755)
+        os.rename(tmp, exe)
+    return exe, sha256_file(exe)
+
+
+def bazel_provider_version(spec):
+    version = get(spec, "bazel")
+    if not version:
+        raise SystemExit(":bazel spec needs :bazel <exact version>")
+    exe, binsha = bazel_binary(version)
+    return exe, f"{PROVIDER_IMPL} bazel/{version} sha256:{binsha}"
+
+
+def bazel_build(exe, src_dir, spec, outputs, work, log):
+    ws = os.path.join(src_dir, get(spec, "root", "."))
+    targets = list(get(spec, "targets", []))
+    flags = list(get(spec, "flags", [])) + ["--experimental_convenience_symlinks=ignore"]
+    startup = list(get(spec, "startup", [])) + [f"--output_base={os.path.join(work, 'ob')}"]
+    repo_cache = os.path.join(cache_root(), "_tools", "bazel-repository-cache")
+
+    def bz(args, capture=False):
+        cmd = [exe] + startup + args
+        log.write(("$ " + " ".join(cmd) + "\n").encode()); log.flush()
+        r = subprocess.run(cmd, cwd=ws, stdout=subprocess.PIPE if capture else log, stderr=log)
+        if r.returncode != 0:
+            raise RuntimeError(f"bazel {args[0]} exited {r.returncode}")
+        return r.stdout.decode() if capture else None
+
+    try:
+        bz(["build", f"--repository_cache={repo_cache}"] + flags + targets)
+        files = bz(["cquery", f"--repository_cache={repo_cache}", "--output=files"] + flags + targets,
+                   capture=True).split()
+        execroot = bz(["info", "execution_root"] + flags, capture=True).strip()
+    finally:
+        subprocess.run([exe] + startup + ["shutdown"], cwd=ws, stdout=log, stderr=log)
+    found = {}
+    for name, o in outputs.items():
+        want = "/" + get(o, "path")
+        hits = [f for f in files if f.endswith(want)]
+        if len(hits) != 1:
+            raise RuntimeError(f"output {name}: {len(hits)} of the targets' files end with {want} ({files})")
+        found[name] = os.path.join(execroot, hits[0])
+    return found
+
+
+# ── P2: stamp, cache law, publication ───────────────────────────────────────────────────────────────────────────────
+def plan(coord):
+    provider = get(coord, "build/provider")
+    spec, outputs = get(coord, "build/spec"), get(coord, "build/outputs")
+    if not (provider and spec is not None and outputs):
+        raise SystemExit(f"build dep needs :build/provider :build/source :build/spec :build/outputs: {edn(coord)}")
+    src_dir, source_id = resolve_source(get(coord, "build/source"))
+    if provider != "bazel":
+        raise SystemExit(f"provider :{provider}: not implemented in this spike tool (PROVIDER-SPEC P4 is specified)")
+    exe, pver = bazel_provider_version(spec)
+    host = f"{os.uname().sysname}-{os.uname().machine}"
+    inputs = {"provider": provider, "version": pver, "spec": sha256(edn(spec)),
+              "outputs": sha256(edn(outputs)), "source": source_id, "host": host}
+    stamp = sha256("provider:{provider}\nversion:{version}\nspec:{spec}\noutputs:{outputs}\nsource:{source}\n"
+                   "host:{host}\n".format(**inputs))
+    return dict(provider=provider, spec=spec, outputs=outputs, src_dir=src_dir, exe=exe, inputs=inputs,
+                stamp=stamp, dir=os.path.join(cache_root(), provider, stamp))
+
+
+def verified(p):
+    """The manifest of a published artifact, if every output's sha256 still verifies (P2.1)."""
+    mf = os.path.join(p["dir"], "manifest.json")
+    if not os.path.isfile(mf):
+        return None
+    m = json.load(open(mf))
+    for name, o in m["outputs"].items():
+        f = os.path.join(p["dir"], o["file"])
+        if not os.path.isfile(f) or sha256_file(f) != o["sha256"]:
+            raise SystemExit(f"cache entry {p['dir']}: output {name} fails its sha256: refusing it")
+    return m
+
+
+def build(p, lib):
+    os.makedirs(os.path.dirname(p["dir"]), exist_ok=True)
+    lock = p["dir"] + ".lock"
+    t0 = time.time()
+    while True:
+        m = verified(p)
+        if m:
+            return m, "HIT"
+        try:
+            os.mkdir(lock)
+            break
+        except FileExistsError:
+            if time.time() - os.path.getmtime(lock) > 1800:
+                shutil.rmtree(lock, ignore_errors=True)
+            elif time.time() - t0 > 1800:
+                raise SystemExit(f"{lib}: timed out on build lock {lock}")
+            time.sleep(0.5)
+    tmp = f"{p['dir']}.tmp.{os.getpid()}"
+    shutil.rmtree(tmp, ignore_errors=True)
+    os.makedirs(tmp)
+    work = tmp + ".work"
+    log_path = os.path.join(tmp, "build.log")
+    try:
+        with open(log_path, "wb") as log:
+            log.write(f"vs-build {lib} stamp {p['stamp']}\n{json.dumps(p['inputs'], indent=1)}\n".encode())
+            started = time.time()
+            try:
+                found = bazel_build(p["exe"], p["src_dir"], p["spec"], p["outputs"], work, log)
+            except (RuntimeError, OSError) as e:
+                log.write(f"FAILED: {e}\n".encode())
+                failed = p["dir"] + ".failed"
+                shutil.rmtree(failed, ignore_errors=True)
+                os.makedirs(failed)
+                log.close()
+                shutil.copy(log_path, os.path.join(failed, "build.log"))
+                raise SystemExit(f"{lib}: build failed ({e}); log {failed}/build.log")
+            log.write(f"build wall {time.time() - started:.1f} s\n".encode())
+        outs = {}
+        for name, src in found.items():
+            rel = os.path.join("outputs", str(name), os.path.basename(src))
+            os.makedirs(os.path.join(tmp, os.path.dirname(rel)), exist_ok=True)
+            shutil.copyfile(src, os.path.join(tmp, rel))
+            o = p["outputs"][name]
+            outs[str(name)] = {"file": rel, "sha256": sha256_file(os.path.join(tmp, rel)),
+                               "size": os.path.getsize(os.path.join(tmp, rel)), "door": str(get(o, "door", "file"))}
+        manifest = {"lib": lib, "stamp": p["stamp"], "inputs": p["inputs"], "outputs": outs,
+                    "log_sha256": sha256_file(log_path), "built_at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+        with open(os.path.join(tmp, "manifest.json"), "w") as f:      # written last: its presence marks completion
+            json.dump(manifest, f, indent=1, sort_keys=True)
+        os.rename(tmp, p["dir"])                                    # atomic publication (P2.2)
+        return manifest, "BUILT"
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+        shutil.rmtree(tmp, ignore_errors=True)
+        shutil.rmtree(lock, ignore_errors=True)
+
+
+def build_deps(path):
+    deps = get(read_edn(open(path).read()), "deps", {})
+    return {str(lib): c for lib, c in deps.items()}
+
+
+def main(argv):
+    if len(argv) < 3 or argv[1] not in ("types", "stamp", "resolve", "path"):
+        print(__doc__, file=sys.stderr)
+        return 2
+    cmd, deps = argv[1], build_deps(argv[2])
+    if cmd == "types":
+        for lib, c in deps.items():
+            print(f"{lib} {coord_type(c)}")
+        return 0
+    libs = [argv[3]] if len(argv) > 3 else [lib for lib, c in deps.items() if coord_type(c) == "build"]
+    for lib in libs:
+        c = deps[lib]
+        if coord_type(c) != "build":
+            raise SystemExit(f"{lib} is not a build dep")
+        p = plan(c)
+        if cmd == "stamp":
+            print(p["stamp"])
+            print(json.dumps(p["inputs"], indent=1, sort_keys=True))
+            continue
+        if cmd == "path":
+            m = verified(p)
+            if not m:
+                raise SystemExit(f"{lib}: not resolved (no cache entry for stamp {p['stamp']}); "
+                                 "run `vs-build resolve` first — a load never builds (PROVIDER-SPEC P5)")
+            print(os.path.join(p["dir"], m["outputs"][argv[4]]["file"]))
+            continue
+        t0 = time.time()
+        m, how = build(p, lib)
+        for name, o in m["outputs"].items():
+            print(f"{lib} {name} {how} {os.path.join(p['dir'], o['file'])} sha256:{o['sha256']} "
+                  f"{o['size']} B ({time.time() - t0:.2f} s)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
