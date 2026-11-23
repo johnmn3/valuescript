@@ -28,6 +28,7 @@ import run.endive.wasm.types.ValType;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.util.ArrayList;
@@ -38,6 +39,7 @@ public final class Runner {
     static final String WASI = "wasi_snapshot_preview1";
     static final int ERRNO_SUCCESS = 0;
     static final int ERRNO_BADF = 8;
+    static final int ERRNO_IO = 29;
 
     // proc_exit: a plain RuntimeException, never a WasmException, so it
     // unwinds past every guest try_table (SCOPE §1(d)).
@@ -119,7 +121,9 @@ public final class Runner {
         WasmModule module =
                 fastParse ? fastParser().parse(() -> new java.io.ByteArrayInputStream(bytes)) : Parser.parse(bytes);
         long t1 = System.currentTimeMillis();
-        Wasi wasi = new Wasi();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        ByteArrayOutputStream err = new ByteArrayOutputStream();
+        Wasi wasi = new Wasi(out, err, new String[] {name});
         ImportValues imports = wasi.bind(module);
         // withStart(false): Chicory otherwise calls the "_start" export from
         // build() (Instance.java:214-221); the runner calls it below so the
@@ -141,8 +145,8 @@ public final class Runner {
             code = e.code;
         }
         long t3 = System.currentTimeMillis();
-        System.out.print(new String(wasi.out.toByteArray(), StandardCharsets.UTF_8));
-        System.out.print(new String(wasi.err.toByteArray(), StandardCharsets.UTF_8));
+        System.out.print(new String(out.toByteArray(), StandardCharsets.UTF_8));
+        System.out.print(new String(err.toByteArray(), StandardCharsets.UTF_8));
         System.out.println("exit " + code);
         System.err.println(
                 "runner: "
@@ -158,13 +162,53 @@ public final class Runner {
                         + " ms");
     }
 
+    // The launcher's path (AotMain, STATUS.md native runner): the guest's stdout and stderr go straight to the
+    // process's, its argv is the given one (argv[0] the program's name), and the result is the guest's exit code
+    // (0 when _start returns). No timing line: the launcher is timed from outside.
+    static int runStreaming(
+            String name,
+            Function<Instance, Machine> factory,
+            Function<MemoryLimits, Memory> memory,
+            String[] argv,
+            OutputStream out,
+            OutputStream err)
+            throws IOException {
+        byte[] bytes = resource(name);
+        WasmModule module = fastParser().parse(() -> new java.io.ByteArrayInputStream(bytes));
+        Wasi wasi = new Wasi(out, err, argv);
+        Instance.Builder builder = Instance.builder(module)
+                .withImportValues(wasi.bind(module))
+                .withStart(false)
+                .withMachineFactory(factory);
+        if (memory != null) {
+            builder = builder.withMemoryFactory(memory);
+        }
+        Instance instance = builder.build();
+        try {
+            instance.export("_start").apply();
+            return 0;
+        } catch (ProcExit e) {
+            return e.code;
+        }
+    }
+
     // D3: every wasi_snapshot_preview1 import is bound with the type the
     // module declares (Chicory checks it structurally, Instance.java:570-602);
     // the five the contract program calls behave, the rest refuse by name.
     static final class Wasi {
-        final ByteArrayOutputStream out = new ByteArrayOutputStream();
-        final ByteArrayOutputStream err = new ByteArrayOutputStream();
+        final OutputStream out;
+        final OutputStream err;
+        final byte[][] argv; // UTF-8, without the NUL args_get appends
         final SecureRandom random = new SecureRandom();
+
+        Wasi(OutputStream out, OutputStream err, String[] argv) {
+            this.out = out;
+            this.err = err;
+            this.argv = new byte[argv.length][];
+            for (int i = 0; i < argv.length; i++) {
+                this.argv[i] = argv[i].getBytes(StandardCharsets.UTF_8);
+            }
+        }
 
         ImportValues bind(WasmModule module) {
             List<HostFunction> fns = new ArrayList<>();
@@ -212,16 +256,20 @@ public final class Runner {
                                 int iovs = (int) a[1];
                                 int len = (int) a[2];
                                 int nwritten = (int) a[3];
-                                ByteArrayOutputStream sink = fd == 1 ? out : fd == 2 ? err : null;
+                                OutputStream sink = fd == 1 ? out : fd == 2 ? err : null;
                                 if (sink == null) {
                                     return new long[] {ERRNO_BADF};
                                 }
                                 int total = 0;
-                                for (int k = 0; k < len; k++) {
-                                    int ptr = mem.readInt(iovs + 8 * k);
-                                    int sz = mem.readInt(iovs + 8 * k + 4);
-                                    sink.write(mem.readBytes(ptr, sz), 0, sz);
-                                    total += sz;
+                                try {
+                                    for (int k = 0; k < len; k++) {
+                                        int ptr = mem.readInt(iovs + 8 * k);
+                                        int sz = mem.readInt(iovs + 8 * k + 4);
+                                        sink.write(mem.readBytes(ptr, sz), 0, sz);
+                                        total += sz;
+                                    }
+                                } catch (IOException e) {
+                                    return new long[] {ERRNO_IO};
                                 }
                                 mem.writeI32(nwritten, total);
                                 return new long[] {ERRNO_SUCCESS};
@@ -234,6 +282,38 @@ public final class Runner {
                             type,
                             (inst, a) -> {
                                 throw new ProcExit((int) a[0]);
+                            });
+                case "args_sizes_get": // argc, then the bytes of all args with their NULs
+                    expect(name, type, i32s(2, true));
+                    return new HostFunction(
+                            WASI,
+                            name,
+                            type,
+                            (inst, a) -> {
+                                int size = 0;
+                                for (byte[] arg : argv) {
+                                    size += arg.length + 1;
+                                }
+                                inst.memory().writeI32((int) a[0], argv.length);
+                                inst.memory().writeI32((int) a[1], size);
+                                return new long[] {ERRNO_SUCCESS};
+                            });
+                case "args_get": // argv pointers at a[0], the NUL-terminated bytes from a[1]
+                    expect(name, type, i32s(2, true));
+                    return new HostFunction(
+                            WASI,
+                            name,
+                            type,
+                            (inst, a) -> {
+                                int ptrs = (int) a[0];
+                                int buf = (int) a[1];
+                                for (int i = 0; i < argv.length; i++) {
+                                    inst.memory().writeI32(ptrs + 4 * i, buf);
+                                    inst.memory().write(buf, argv[i]);
+                                    inst.memory().writeByte(buf + argv[i].length, (byte) 0);
+                                    buf += argv[i].length + 1;
+                                }
+                                return new long[] {ERRNO_SUCCESS};
                             });
                 case "environ_sizes_get":
                     expect(name, type, i32s(2, true));

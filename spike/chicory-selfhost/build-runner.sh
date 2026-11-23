@@ -8,7 +8,9 @@
 #               built (the sister's build.sh step 1b; STATUS.md has the exact
 #               gradle line this spike ran).
 # <p.wasm>      the contract program (SCOPE §0.4), compiled into the image as
-#               a class-path resource with add.wasm (D5).
+#               a class-path resource with add.wasm (D5). "none": neither (the
+#               launcher's build, aot/vs-aot-build, whose image holds one AOT
+#               program's .meta via EXTRA_RES; wasm-tools is then not needed).
 # env: OPT=1|2|3 (default 2, as build.sh), HEAP (default 4g), MAIN, SRCDIR, PREBUILT
 #
 # The sister's build.sh steps, minus the Clojure-only ones (3 AOT, 4 INITS
@@ -22,7 +24,7 @@
 # needs: java 21 (javac), unzip, curl, sha256sum; wasm-tools for add.wat
 set -eu
 SIS=$(cd "$1" && pwd); WORK=$(mkdir -p "$2" && cd "$2" && pwd); OUT=$(mkdir -p "$3" && cd "$3" && pwd)
-PWASM=$(cd "$(dirname "$4")" && pwd)/$(basename "$4")
+if [ "$4" = none ]; then PWASM=none; else PWASM=$(cd "$(dirname "$4")" && pwd)/$(basename "$4"); fi
 HERE=$(cd "$(dirname "$0")" && pwd)
 FORK="$SIS/fork"
 OPT=${OPT:-2}; HEAP=${HEAP:-4g}
@@ -119,12 +121,15 @@ if [ "${ENDIVE_IMAGE_PATCHES:-}" = 1 ] && [ -d "$HERE/endive-patches-image" ]; t
 fi
 
 # the two modules the runner loads, as class-path resources (D5)
-mkdir -p "$WORK/resroot"
-"$WASM_TOOLS" parse "$HERE/add.wat" -o "$WORK/resroot/add.wasm"
-cp "$PWASM" "$WORK/resroot/p.wasm"
+rm -rf "$WORK/resroot" && mkdir -p "$WORK/resroot"
+RES_NAMES=()
+if [ "$PWASM" != none ]; then
+  "$WASM_TOOLS" parse "$HERE/add.wat" -o "$WORK/resroot/add.wasm"
+  cp "$PWASM" "$WORK/resroot/p.wasm"
+  RES_NAMES=(add.wasm p.wasm)
+fi
 # EXTRA_RES="<name>=<path> ...": more modules compiled in under <name> — the :runner door of a build dep's
 # materialized output (PROVIDER-SPEC P3; the miniature, P6)
-RES_NAMES=(add.wasm p.wasm)
 for kv in ${EXTRA_RES:-}; do
   mkdir -p "$WORK/resroot/$(dirname "${kv%%=*}")"
   cp "${kv#*=}" "$WORK/resroot/${kv%%=*}"
@@ -136,7 +141,7 @@ done
 : > "$WORK/inits.txt"
 $J -cp "$WORK/c/gen:$L/asm-9.8.jar" spike.GenNsTable "$WORK/c/table" "$WORK/inits.txt" "$WORK/c/app" "$WORK/c/stubs" "$FORK_CLASSLIB"
 rm -rf "$WORK/ressrc" && mkdir -p "$WORK/ressrc"
-$J -cp "$WORK/c/gen:$WORK/resroot" spike.GenResources "$WORK/ressrc" "${RES_NAMES[@]}"
+$J -cp "$WORK/c/gen:$WORK/resroot" spike.GenResources "$WORK/ressrc" ${RES_NAMES[@]+"${RES_NAMES[@]}"}
 $JC -d "$WORK/c/res" "$WORK/ressrc/spike/Resources.java"
 $JC -d "$WORK/c/plugin" -cp "$FORK_CP:$L/asm-9.8.jar:$WORK/c/table:$WORK/c/res" $(find "$SIS/plugin" -name '*.java')
 cp -r "$SIS/plugin/META-INF" "$WORK/c/plugin/"
@@ -175,7 +180,12 @@ set -e
 say "spike.Build rc=$rc"
 [ "$rc" = 0 ] || exit "$rc"
 
-# 7c. TARGET=c: one C compiler call, no runtime glue (CC, CFLAGS; TeaVM's runtime needs libm and, on Linux, librt)
+# 7c. TARGET=c: one C compiler call, no runtime glue (CC, CFLAGS; TeaVM's runtime needs libm and, on Linux, librt).
+# C_ONLY=1 stops at the C: the universal artifact (aot/vs-aot-build), compiled per host by the launcher.
+if [ "${TARGET:-}" = c ] && [ "${C_ONLY:-}" = 1 ]; then
+  say "done: $OUT/all.c ($(du -sh "$OUT" | cut -f1) of C; C_ONLY)"
+  exit 0
+fi
 if [ "${TARGET:-}" = c ]; then
   CC=${CC:-cc}; CFLAGS=${CFLAGS:--O2}
   say "C compile: $CC $CFLAGS all.c ($(du -sh "$OUT" | cut -f1) of C)"
