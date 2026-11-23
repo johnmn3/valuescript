@@ -1,7 +1,9 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-23, 12:22 PM ET.
+Last updated 2026-11-23, 12:17 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
+12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
 ## Re-pinned to Endive 1.2.0 — steps 1–3 GREEN again (operator correction, 2026-11-23)
 
