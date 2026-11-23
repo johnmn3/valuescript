@@ -1547,3 +1547,16 @@ Tests on the probe pair: small_vector_tuple_test 61 passed, 2 failed — the lon
 low 32 bits only, so 4294967296 classed int32 and stored 0 (fixed in source: the compares, STALE); door_tuple_test 38
 passed, 4 failed — the same 38 / 4 on CP17 (pre-existing; one shown: `(= [1.5 2 3 4] :v)`, a misplaced paren in the
 test's own last assertion).
+
+### Nov 23, ~3:00 AM ET — C11 lane A, unit 4 (the row machinery): re-derived before any change — the producer is a REFUSED site
+macros.vs's row machinery for this shape already IS the in-place accumulator the ruling asks for: F5's PSCR table
+(vs.ThreadUnsafePscr open! / add-row! / probe / ld64 / st64!, -agg-row-step tier 1 or tier 2), per-key fields as slots,
+promoted to the persistent map once — in the CP17 pair (20 ThreadUnsafePscr rows in valuescript.names). But on CP17 the
+vanilla fold does not take it: `VS_F5_TRACE=1` compiles of vanilla_main (VS_F6=0) and attr3.vs print no tier line, and
+the fold allocates exactly what the as-written fold does — 1,343–1,348 B a row, 2.05 class-7 blocks a row (the stats VEC),
+0 class-6 — for attr3's fold-full, which is pscr_agg_test.vs's own add-row / fold-chunk shape (parse-tenths in place of
+parse-long). So the 1,152 B a row is the site as written, after F5 refused (or deopted) it; no macros.vs change was
+made. The next step, named: read the site's verdict — vs.macros/agg-recognise / agg-explain over vanilla's site (the
+L-AGG-STATUS session probes, lagg-probes/agg-probe2.vs / agg-probe3.vs) — in THE SESSION; then fix the refusal at its
+producer, or the deopt at the helper's door, and measure the table's B/row. Unknown until read: whether it is the
+verdict (:step-shape, :init-shape, …) or tier 1's per-row deopt (the rt-int32? / rt-long? door on t).
