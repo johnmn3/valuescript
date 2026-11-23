@@ -280,6 +280,8 @@ def main():
         for rel in r.get('copies', []):
             xn += 1
             a_, b_ = os.path.join(r['gd'], 'root', rel), os.path.join(out, rel)
+            if not os.path.isdir(b_):   # the owner's session placed it elsewhere (a closure's home: its first user)
+                xd += 1; continue
             cmp = filecmp.dircmp(a_, b_)
             if cmp.left_only or cmp.right_only or cmp.diff_files or cmp.funny_files:
                 xd += 1

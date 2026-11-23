@@ -136,15 +136,13 @@ except the 7 orphan closures deleted after the mint (14 files). Logs: `/home/use
   family as the known prefix-sensitive cid of `vs.analyzer/mx-fn-value`.
 
 
-## 5. The determinism fix (2026-11-23, in progress)
+## 5. The determinism fix (2026-11-23)
 
-- **records.py (toolchain, done):** `order` is the unit's rank among its own form's units (a body framed outside its
-  request ranks after them, by name), and a closure framed again with the same bytes is written once. Re-writing the
-  §4 sessions with it: 794 → 776 files differ, cross-copies 60 → 8 differ (`/home/user/w/gE/verify1.log`). What
-  remains is the compiler's: gensym numbers and the closure cids that hash them.
-- **The compiler (analyzer.vs + core.vs, written, NOT PROVEN):** auto-gensyms, loop/let-unwind temps and the runtime
-  `gensym` numbered from 0 in each top-level form after a tag of the form's text (`mx-gensym-form!`, called from
-  `ses-top-forms`). Harvested by the builder into a records copy (E 0, 23 records). Not yet shown on an image: the
-  probe image's link stopped at its 2x price (1,048 s; load 15-23 beside it, the link held 0.45 cores, its template
-  step 625 s against CP17's 43 s), and the fast loop cannot carry it — the running image kept `x__0__auto__` after
-  `mx-next-n`, `sq-gensym` and `ses-top-forms` were redefined in the session (`/home/user/w/gS/smoke.log`).
+records.py: `order` is a unit's rank in its own form; a closure framed again (same cid, canonical bytes and leaves) is
+written once. The compiler (4eb1eceea1): gensyms numbered per top-level form. Probe image linked under the box lock
+(410 s, VALID 24b00516); eve's first 60 files, serial against a 4-group split, from a base with their records removed
+(`/home/user/w/gS/proof/{before3,after3}.verify`): **523 -> 479 files differ, cross-copies 459 -> 44**, 0 E rows;
+split 359 s against serial 497 s wall (CPU 914 / 512 s). What remains: a shared closure's HOME — the unit of its first
+user, so another load order files it elsewhere (282 files); fn bodies that inlined a template from a file outside the
+form's ns requires (18: `java.lang.Boolean/compare` 650 B serial, 525 B split, same leaves); their stamps and pos
+(144). Next: a closure always its own unit; a group's closure taken over the template edges (J rows), not ns forms.

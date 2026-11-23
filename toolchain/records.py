@@ -697,10 +697,14 @@ def write_unit(root, u, recs, clos, sdir, srcbytes):
     # ONE COPY OF A CLOSURE: the same lifted closure (its cid) framed again with the same bytes is the same module. How
     # often the session framed it is its history (a pending body reached from several forms): MEASURED 2026-11-23, the
     # serial eve mint wrote clo-019f6e97ddcc703b three times (.1, .2 the same sha256), a split session once
+    # — compared CANONICAL (the raw module holds its leaves as i32.const addresses, so two framings of one closure differ
+    # raw: MEASURED 2026-11-23, a split session wrote clo-ace59c53e86c727e eleven times, one canonical sha256)
     seen = set(); keep = []
     for i, raw in zip(idxs, raw_mods):
-        if recs[i]['name'].startswith('clo-'):
-            k = (recs[i]['name'], sha(raw))
+        if recs[i]['name'].startswith('clo-') and raw:
+            canon, order, _ = canonical(raw, recs[i]['leaves'])
+            lb = dict(recs[i]['leaves'])
+            k = (recs[i]['name'], sha(canon), tuple(lb[a] for a in order))
             if k in seen: continue
             seen.add(k)
         keep.append((i, raw))
