@@ -5,6 +5,35 @@ Last updated 2026-11-23, 5:14 PM ET (the section below); before it, 4:21 PM ET. 
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## vs.cli — tools.cli's contract written in VS, the `vs` front's first module (BUILD-CUTOVER §3; 6:42 PM ET)
+
+Branch `wip/vs-cli` (from `26b6da15a4`). `src/vs/cli.vs`, ns `vs.cli`: `parse-opts`, `summarize`, `format-lines`,
+`make-summary-part`, `get-default-options` with clojure.tools.cli 1.2.245's contract (the release cohost's
+`dev/cli-demo` resolves): `-abc` clusters, `-p80`, `--long=value` / `--long value`, `--[no-]flag`, `--`, every spec key,
+`:in-order` `:strict` `:no-defaults` `:summary-fn`, the error strings, the summary's columns, the spec list's
+AssertionErrors in tools.cli's order. A user namespace (Clojure's model: widths in characters); requires
+`clojure.string` only, and composes no Java prelude. Not carried: the deprecated legacy `cli` fn; master's unreleased
+`:subcommand`.
+
+`test/vs/cli_test.vs`: 131 assertions; every expected value is JVM tools.cli 1.2.245's own answer (Clojure 1.12.0,
+OpenJDK 21, jars from Maven Central): each form was evaluated there and its value written beside it — cohost's demo
+options included. `vs test cli_test`: **`VS-TEST: files=1 pass=1 fail=0 walled=0`** (131 passed, 0 failed), 28.8 s
+wall, 6:42:20–6:42:49 PM ET, load 2.3. No landing: `cli.vs` is not one of the thirteen corpus files (docs/build.md);
+a program that requires `vs.cli` has `src/vs/cli.vs` compiled in front of it (`vs-wasm-leg --help`, THE PRELUDE).
+
+Gaps of the shipped pair met on the way, unfixed here (none is in this lane's files). The first two are tools.cli's own
+spellings (`(comp not …)` in its :post, `(apply distinct? …)`, `(apply format fmt part)`): vs.cli is written around
+them, tools.cli's observable result unchanged, each named in the code beside it; a caller's `:parse-fn not` (tools.cli's
+docstring example) still trips. The other three sit beside vs.cli. Repro is `vs run <file>` on wasmtime 45.0.1:
+
+| gap | file body | output |
+|---|---|---|
+| `not` as a value | `(ns n1) (def f not) (println (f true))` | `RUN-TRIP form 2 not`, rc 1 (same with `VS_LINK_CORE=0`; `(mapv not …)`, `(comp not …)` alike) |
+| `apply` of `distinct?` / `format` past 3 arguments | `(apply distinct? [1 2 3 4])` · `(apply format "%s%s%s" [1 2 3])` | `clojure.lang.ArityException: Wrong number of args (4) passed to a fn`; the direct calls answer `true` / `"123"` |
+| `pr-str` of 9 arguments | `(println (pr-str 1 2 3 4 5 6 7 8 9))` | `RUN-TRIP form 1 pr-str &9` (rows `pr-str--0`…`--8`, no `&`) |
+| `str` of a throwable whose class shim the Java prelude loaded | `(def named "java.util.MissingFormatArgumentException") (println (try (format "%s") (catch Throwable e (str e))))` | `#error {…}`; without the string, `java.util.MissingFormatArgumentException: Format specifier '%s'` |
+| `vs run` drops every `--` after the file | `(println (pr-str *command-line-args*))`, run `… a -- -- b` | `("a" "b")` (the JVM passes `("a" "--" "--" "b")`): tools.cli's `--` cannot reach a `vs run` program |
+
 ## The CLI on the native engine — vs run and a vs test slice, A/B against wasmtime (5:42–5:47 PM ET)
 
 `WASMTIME_BIN` = `aot/vs-engine` (the CLI's own engine variable), the real wasmtime 45.0.1 behind it for misses;
