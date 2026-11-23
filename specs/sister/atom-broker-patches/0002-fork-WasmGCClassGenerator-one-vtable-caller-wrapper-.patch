@@ -1,0 +1,77 @@
+From 2d8f7511f31f37e05034ee1339236ef6a7a7d3df Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 23 Nov 2026 06:36:52 +0000
+Subject: [PATCH 2/3] =?UTF-8?q?fork=20(WasmGCClassGenerator):=20one=20vtab?=
+ =?UTF-8?q?le=20caller=20wrapper=20per=20(slot=20type,=20implementor),=20s?=
+ =?UTF-8?q?hared=20=E2=80=94=20the=20Eve-fill=20mini=20333,312=20->=20123,?=
+ =?UTF-8?q?792=20functions?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+PRODUCER of the sister seat's wasmtime OOM: fillVirtualTableEntry minted a fresh '@caller' wrapper for every class's
+vtable slot whose implementation is inherited, though the wrapper's body never depended on the class (cast the receiver
+to the implementor's struct, call it) and a function's param types are its type's (WasmBinaryRenderer takes them from
+getType()). MEASURED at pin25 before: 264,966 of the Eve-fill mini's 333,311 functions were these
+(AFn::invoke@caller 107,046; Comparator::thenComparing@caller 16,836; RestFn::invoke@caller 10,225; ...), and wasmtime
+45 could not compile the image in 11.5 GB (peak 10,935 MB, allocation failure).
+
+Change: a map (slot function type, implementor) -> wrapper; the first class builds it, every later class's vtable
+references it. The wrapper's receiver local is declared with the slot type's own first parameter, so the cast to the
+implementor is always present.
+
+MEASURED (2026-11-23 ET, gate step 2's build and checks on the new jars, build-mini.sh EVEFILL=1 strict, FORK_CP):
+MINI-IMAGE 62,498,522 -> 46,393,007 bytes; functions 333,312 -> 123,792; code 33.2 -> 28.0 MB; max body 34,533 B;
+EVEFILL-DONE ok=13/13, OPEN-MINI 40/40, FORMS-MINI 28/28 (exc-forms), FN-SIZES PASS, DIVCHECK PASS — under node 24.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SZEb4CXgvZmRE88zjQLu3G
+---
+ .../classes/WasmGCClassGenerator.java         | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/multi-bodied/teavm/fork/core/src/main/java/org/teavm/backend/wasm/generate/classes/WasmGCClassGenerator.java b/multi-bodied/teavm/fork/core/src/main/java/org/teavm/backend/wasm/generate/classes/WasmGCClassGenerator.java
+index 9017220..9058c9a 100644
+--- a/multi-bodied/teavm/fork/core/src/main/java/org/teavm/backend/wasm/generate/classes/WasmGCClassGenerator.java
++++ b/multi-bodied/teavm/fork/core/src/main/java/org/teavm/backend/wasm/generate/classes/WasmGCClassGenerator.java
+@@ -1096,11 +1096,26 @@ public class WasmGCClassGenerator implements WasmGCClassInfoProvider, WasmGCInit
+             var function = functionProvider.forInstanceMethod(implementor);
+             if (!entry.getOrigin().getClassName().equals(implementor.getClassName())
+                     || expectedFunctionType != function.getType()) {
++                // D1 (sister on wasmtime): one wrapper per (slot type, implementor), shared by every class whose
++                // vtable inherits the same implementation. Its body never depended on the vtable's class (cast the
++                // receiver to the implementor, call it), and a function's param types are its type's. MEASURED at
++                // pin25 before: 264,966 of the Eve-fill mini's 333,311 functions were these, one per class per
++                // inherited slot (AFn::invoke@caller 107,046; Comparator::thenComparing@caller 16,836) — the code
++                // wasmtime 45 could not compile in 11 GB.
++                var wrapperKey = List.<Object>of(expectedFunctionType, implementor);
++                var shared = callerWrappers.get(wrapperKey);
++                if (shared != null) {
++                    shared.setReferenced(true);
++                    target.add(new WasmStructSet(structure, vtInstance.get(), fieldIndex,
++                            new WasmFunctionReference(shared)));
++                    return;
++                }
+                 var wrapperFunction = new WasmFunction(expectedFunctionType);
+                 wrapperFunction.setName(names.topLevel(names.suggestForMethod(implementor) + "@caller"));
+                 module.functions.add(wrapperFunction);
++                callerWrappers.put(wrapperKey, wrapperFunction);
+                 var call = new WasmCall(function);
+-                var instanceParam = new WasmLocal(getClassInfo(virtualTable.getClassName()).getType());
++                var instanceParam = new WasmLocal(expectedFunctionType.getParameterTypes().get(0));
+                 wrapperFunction.add(instanceParam);
+                 var castTarget = getClassInfo(implementor.getClassName()).getStructure().getReference();
+                 call.getArguments().add(new WasmCast(new WasmGetLocal(instanceParam), castTarget));
+@@ -1119,6 +1134,9 @@ public class WasmGCClassGenerator implements WasmGCClassInfoProvider, WasmGCInit
+         }
+     }
+ 
++    /** the shared vtable wrappers, by (slot function type, implementor) — fillVirtualTableEntry */
++    private final Map<List<Object>, WasmFunction> callerWrappers = new HashMap<>();
++
+     private WasmFunction generateArrayCloneMethod(WasmStructure objectStructure, ValueType itemType) {
+         var arrayTypeRef = (WasmType.CompositeReference) objectStructure.getFields().get(
+                 WasmGCClassInfoProvider.ARRAY_DATA_FIELD_OFFSET).getUnpackedType();
+-- 
+2.43.0
+
