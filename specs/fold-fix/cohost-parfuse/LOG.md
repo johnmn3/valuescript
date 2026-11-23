@@ -1688,3 +1688,38 @@ so every ms is inflated against the 6–8-load figures of unit 1 — the ratios 
 The chunk folds stay the largest even at 191 B a row; the serial split is second. No change made in this unit: at this
 load a per-row change is not measurable against the noise, and the row fold's 40 ms is a byte-level SWAR scan the
 generic per-line path is two orders from.
+
+### Nov 22, 10:15 PM – Nov 23, 6:30 AM ET — C11 lane A2: THE BYTE ROW built, correct, and measured SLOWER — gated off
+Tree 8a4df47b17 + this lane's commits; old arm = probe pair 38eb2ee8 (the splice), CP17 builder for every harvest.
+**Built (macros.vs, "THE BYTE ROW"):** a spliced site whose ONE stage reads its line only through str/index-of (one
+ASCII char), subs (a literal start over an ASCII prefix, or an index of the same window), parse-long, first, =, not and
+Long arithmetic — its closure defns (sd item 5, each under the site's C-9 guard) inlined — is compiled at macro time to
+byte reads of the line's own bytes: pass 1 -wc-norm (A-normal form, binders renamed, numeric ifs pushed to tails), pass 2
+-wc-comp (window / index / Long descriptors; rt-scan16 for index-of; an 18-digit loop for parse-long), the key probed by
+its bytes (vs.ThreadUnsafePscr/probe), the fields read and written as the slot's own words, the key string made once a
+key on a miss (tier 1's helper). Every row it does not model DEOPTs from that row (a non-ASCII byte before a literal
+offset, `+`, >18 digits, no `.`, a `:`-led key, a value past int32). Anything else keeps today's row. Answers: the session
+(dev image w19) and both probe pairs equal the no-fuse reference on v40k, multibyte and edge rows; vanilla_main's output
+hashes 9259dd6c5f12 in every run below.
+**Measured (specs/fold-fix/probes/a2/lr1.vs / lr2.vs, one worker, chunk 20,000 of v500k, bytes exact):**
+| pair | vector arm B/row · µs/row | LineRange arm B/row · µs/row |
+|---|---|---|
+| 38eb2ee8 (old, spliced row) | 190 · 5.6–5.9 | 318 · 8.2–8.5 |
+| ead13b7e (byte row, ld64/st64! calls) | 1,659 · 24.6–28.9 | 3,164 · 59–65 |
+| 28e7c53d (byte row, no numeric if, slot words inline) | 2,204 · 31.0 | 3,699 · 64.2 |
+Per class on 28e7c53d: 51.3 class-3 (INT32 box) blocks a row, 0.05 class-7 — the row runs (no [k v], no deopt) but every
+byte read, offset and digit is a box: the fused fold's frame is not a rung frame (jit_wasm.vs w5-why-veto: a frame holding
+a numeric call the rung cannot class is boxed whole), so no form-level spelling unboxes it. The row fold's __row-scan is its
+own defn of long-cast operands — a rung frame.
+**vanilla_main fold-ms, 4 workers, interleaved 5 rounds (load 1.4–2.3, 5:38–5:41 AM ET), best · median:** old 38eb2ee8
+VS_F6=0 2,371 · 2,538 · new 28e7c53d VS_F6=0 2,415 · 2,495 · VS_ROW=0 (F6 on, arm A' on) 2,391 · 2,535 · VS_ROW=0
+VS_F6_LINES=0 2,439 · 2,514 · default (the row fold) 22 · 24. No generic configuration moved (within noise); gap to the row
+fold ~105x. Not measured here: whether vanilla's chunks reach the byte row at all under the mesh (its rows may not be flat
+leaves — line-range-leaf? — so the window arm keeps the old row); lr2's per-row cost says it would not help if they did.
+**Also found:** vs.ThreadUnsafePscr/add-row-w! (11 args) and add-row! (9) are not callable from a compiled program — the
+session answers `E … add-row-w!` / `E … add-row!`, pair 38eb2ee8 `RUN-TRIP form 13 vs.ThreadUnsafePscr/add-row-w!`
+(bytewin_test's §8 rows call it). VS_ROW=0 added (rd-row-on?: the row fold's A/B switch, a guest switch).
+**Kept:** the byte row OFF unless VS_BYTEROW=1 (macros.vs byterow-on?), arm A' back to off. Lost time (rule 22): two probe
+pairs (~16 min of builds each, plus ~1 h queue each on the shared lock) — the first carried the uncallable add-row-w!
+(found only on a pair), the second the boxing (found only on a pair). Next unit, named: the byte row as its own defn — a
+rung frame whose operands are long-cast, its kernel answers cast to long — checked with VS_RUNG=why before any pair.
