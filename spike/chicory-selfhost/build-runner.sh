@@ -9,7 +9,7 @@
 #               gradle line this spike ran).
 # <p.wasm>      the contract program (SCOPE §0.4), compiled into the image as
 #               a class-path resource with add.wasm (D5).
-# env: OPT=1|2|3 (default 2, as build.sh), HEAP (default 4g)
+# env: OPT=1|2|3 (default 2, as build.sh), HEAP (default 4g), MAIN, SRCDIR
 #
 # The sister's build.sh steps, minus the Clojure-only ones (3 AOT, 4 INITS
 # recording: there is no Clojure in the runner), each marked with its
@@ -26,6 +26,9 @@ PWASM=$(cd "$(dirname "$4")" && pwd)/$(basename "$4")
 HERE=$(cd "$(dirname "$0")" && pwd)
 FORK="$SIS/fork"
 OPT=${OPT:-2}; HEAP=${HEAP:-4g}
+# MAIN / SRCDIR: the entry class and its sources (default: the runner; the
+# miniatures in mini/ set them, STATUS.md step 1)
+MAIN=${MAIN:-spike.chicory.Runner}; SRCDIR=${SRCDIR:-$HERE/src}
 WASM_TOOLS=${WASM_TOOLS:-wasm-tools}
 J="env -u JAVA_TOOL_OPTIONS java"; JC="env -u JAVA_TOOL_OPTIONS javac -nowarn -encoding UTF-8"
 say() { echo "[runner $(TZ=America/New_York date '+%I:%M:%S %p ET')] $*"; }
@@ -68,7 +71,7 @@ $JC -d "$WORK/c/gen" -cp "$L/asm-9.8.jar" $(find "$SIS/gen" -name '*.java')
 # (module-info.class and META-INF are not classes anything reaches; both jars
 # carry a root module-info.class, so unpacking both would overwrite one)
 say "app root: runner + Chicory 1.7.5 classes"
-$JC --release 11 -d "$WORK/c/app" -cp "$CHICORY" $(find "$HERE/src" -name '*.java')
+$JC --release 11 -d "$WORK/c/app" -cp "$CHICORY" $(find "$SRCDIR" -name '*.java')
 for jar in "$L/runtime-1.7.5.jar" "$L/wasm-1.7.5.jar"; do
   unzip -o -q "$jar" -d "$WORK/c/app" -x 'module-info.class' 'META-INF/*'
 done
@@ -93,7 +96,7 @@ say "TeaVM build (OPT=$OPT)"
 CP="$WORK/c/driver:$WORK/c/stubs:$WORK/c/plugin:$WORK/c/table:$WORK/c/res:$WORK/c/app:$FORK_CP:$L/asm-9.8.jar:$L/jzlib-1.1.3.jar"
 rm -rf "$OUT" && mkdir -p "$OUT"
 set +e
-$J -Xmx$HEAP -XX:+UseParallelGC -Dteavm.spike.optWithFast=true -cp "$CP" spike.Build spike.chicory.Runner "$OUT" true "$OPT"
+$J -Xmx$HEAP -XX:+UseParallelGC -Dteavm.spike.optWithFast=true -cp "$CP" spike.Build "$MAIN" "$OUT" true "$OPT"
 rc=$?
 set -e
 say "spike.Build rc=$rc"

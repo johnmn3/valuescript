@@ -1,0 +1,144 @@
+# Chicory self-hosting spike — Stage 3: STATUS
+
+Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
+Last updated 2026-11-23, 11:50 AM ET.
+
+## Verdict
+
+**Step 1: KILLED, measured.** Chicory 1.7.5's interpreter core does not compile through the TeaVM sister at
+`8023e82ae`. TeaVM reports **3 severe problems**, and the sister's driver exits 2 (`driver/spike/Build.java:92`):
+
+| # | missing in the sister | reached from | SCOPE row |
+|---|---|---|---|
+| 1 | `java.security.DigestInputStream` | `Parser.parse` (`Parser.java:265`) — every module parse | R3 |
+| 2 | `java.lang.invoke.VarHandle` | `OpcodeImpl.<clinit>` (`OpcodeImpl.java:913`) — the interpreter's opcode library | R1 |
+| 3 | `java.lang.invoke.VarHandle` | `ByteBufferMemory.getAtomicFenceImpl` (`ByteBufferMemory.java:680`) ← `<clinit>` ← the default memory factory in `Instance$Builder.build` | R1 |
+
+**Discriminator:** two JDK classes, `java.lang.invoke.VarHandle` and `java.security.DigestInputStream`, are absent from
+the sister's classlib and `stubs/`. Both are reachable from any parse and any instantiation in Chicory 1.7.5. Nothing
+else among the 776 reachable classes failed analysis.
+
+**Steps 2, 3 and 4: not attempted.** Per SPEC D9, each step needs the previous one green. Nothing was stubbed, patched
+or configured around the kill. **Fork F1** (SPEC) is what reopens it: either the sister's `stubs/` gains a no-op
+`VarHandle.fullFence` (exact on a one-thread body) and a pass-through `DigestInputStream`, or Chicory gains a pluggable
+fence and a digest-free parse. Both are changes outside the spike.
+
+The JVM control (below) shows the runner and Chicory themselves already run the contract program, EH and shared
+memory included. What is missing is two JDK classes in the sister, not a capability of Chicory.
+
+## Step 1 — the runner build (the kill)
+
+- **Inputs:**
+  - valuescript `spike/chicory-selfhost` @ `6926cca0b` (`spike/chicory-selfhost/build-runner.sh`, `src/spike/chicory/Runner.java`);
+  - the sister at atom.broker `8023e82ae:multi-bodied/teavm` with its fork jars built;
+  - Chicory `runtime` and `wasm` 1.7.5 (sha256 in `spike/chicory-selfhost/chicory.sha256`);
+  - `p.wasm` from SCOPE §0.4.
+- **Command:**
+
+  ```bash
+  bash spike/chicory-selfhost/build-runner.sh <sister> <work> <out> <p.wasm>
+  ```
+
+- **Result:** `BUILD-MS 5723 classes 776 severe 3`, then `ASYNC-CLOSURE roots 2 async 77 reachable 4924`, then
+  `spike.Build rc=2`. Script wall time 17 s, with TeaVM's own run at 5.7 s. Run at 11:46:59 AM ET. No `classes.wasm`
+  was written.
+- **Every other SCOPE §1(c) row on the path passed TeaVM's dependency analysis.** That covers:
+  - R4 SHA-256 `MessageDigest`, R5 `ByteBuffer` LE access, R6 `ConcurrentHashMap`;
+  - R7 `synchronized` / `Object.wait` / `notifyAll`, R8 `Thread.isInterrupted`;
+  - R11 the error-message reflection, R13 lambdas and string concatenation;
+  - the runner's own `SecureRandom` and resource read.
+
+  This is analysis, not execution: none of it ran in a TeaVM image.
+- **R7's cost is visible in the analysis:** 2 coroutine roots (async primitives) are reachable, and 77 methods would go
+  through TeaVM's coroutine transform. The driver prints counts only, so which methods is not known.
+- **Shadowed by the kill.** TeaVM turns a reference to a missing class into a throw, and analyses nothing after it in
+  that block — the miniature below showed this. In the runner, what sits after the three references is:
+  - in both `VarHandle` sites, R2's `sun.misc.Unsafe` reflection fallback (`OpcodeImpl.java:916-936`,
+    `ByteBufferMemory.java:681-700`);
+  - in `Parser`, the digest branch only. The core `parse(InputStream, …)` after it stays reachable and was analysed.
+
+  R2 is therefore the one row whose analysis is still owed, once F1 is resolved.
+- **Aside:** the sister's own class-by-name gate (`GenNsTable`) flagged R1 before TeaVM ran:
+  `NSTABLE-DROP … com/dylibso/chicory/runtime/OpcodeImpl references unresolvable class java/lang/invoke/VarHandle`
+  (132 drops, 1,473 names kept). That gate only shapes the `Class.forName` table; the verdict is TeaVM's.
+
+## Conviction — miniatures through the same pipeline
+
+Each miniature is a plain Java entry, built by the same `build-runner.sh` (`MAIN` / `SRCDIR` set), into fresh work and
+out directories.
+
+| miniature | what it holds | result |
+|---|---|---|
+| `spike/chicory-selfhost/mini/gaps` (`spike.mini.Gaps`) | the two gaps only, each in its own method on its own branch | `BUILD-MS 1078 classes 74 severe 2`: `Class java.security.DigestInputStream was not found` at `Gaps.java:27`; `Class java.lang.invoke.VarHandle was not found` at `Gaps.java:21`. rc 2, 9 s. |
+| `spike/chicory-selfhost/mini/control` (`spike.mini.Control`) | the facilities the census passed: SHA-256 `MessageDigest`, LE `ByteBuffer`, `ConcurrentHashMap`, `synchronized`, `Thread.isInterrupted` | `BUILD-MS 1703 classes 119 severe 0`, `classes.wasm` 63,389 B, 10 s. `node run-gc.js classes.wasm` prints `control sha256[0]=3 le-byte0=4 interrupted=false` — identical to the stock JVM — with `load 47.5ms main 2.0ms`, exit 0. |
+
+The control shows that the Java-entry composition of the sister's pipeline (SPEC D6) builds and runs. The kill is
+therefore not an artefact of skipping the Clojure steps.
+
+**Correction (my miniature, not a finding):** the first `Gaps.java` held both gaps in one straight-line `main` and
+reported `severe 1` (`VarHandle` only). TeaVM truncates analysis after the first missing reference, so the
+`DigestInputStream` line was dead. The split version above is the one that counts. The same truncation is why the
+runner census has a "shadowed" line.
+
+**Provenance line:**
+- Tree: valuescript `spike/chicory-selfhost` @ `6926cca0b` plus the miniature sources in this commit; sister
+  atom.broker `lane-m/teavm-c1-j6` @ `8023e82ae`; Chicory 1.7.5 (`181f6175`).
+- Tools: openjdk 21.0.13; the fork built by its wrapper's Gradle 9.3.1; node v22.23.5.
+- Fresh-repro result: the fork jars were built fresh in this session. All three builds were then rerun into new,
+  empty work and out directories (`rep-work-*` / `rep-out-*`, 11:50 AM ET):
+
+  | rerun | result |
+  |---|---|
+  | runner | `classes 776 severe 3` (2× `VarHandle`, 1× `DigestInputStream`), rc 2, 13 s (TeaVM 4.6 s) |
+  | gaps | `classes 74 severe 2`, rc 2, 10 s |
+  | control | `classes 119 severe 0`, rc 0, 11 s; Node prints the same `control sha256[0]=3 le-byte0=4 interrupted=false`, `load 38.4ms main 1.3ms` |
+
+  Same census each time.
+
+## JVM control — the runner logic is sound
+
+Stock JDK 21 (openjdk 21.0.13), the same `Runner.java` and the same two Chicory jars, with modules read from the class
+path:
+
+- `java … spike.chicory.Runner add` → `add 42`, exit 0.
+- `java … spike.chicory.Runner vs p.wasm` → `add3 42`, `kerr 7`, `exit 0`, matching the wasmtime contract run
+  (SCOPE §0.4) byte for byte. Timings: parse 612 ms, instantiate 52 ms, `_start` 7,326 ms; 8.1 s wall at `-Xss64m`,
+  and the same output at the default thread stack.
+
+That run executes the guest's exnref EH (`kerr` throws through `try_table`) and its shared-memory atomics in Chicory's
+interpreter. It also proves the D3 WASI binding (21 imports bound by declared type, five with behavior) instantiates
+against the real program. Found along the way: Chicory's `Instance.build()` calls a `_start` export by default
+(`Instance.java:214-221`). The runner sets `withStart(false)` and calls `_start` itself.
+
+## Environment notes (not product findings)
+
+- **Maven Central answers bursts from this box's egress with HTTP 429.** The fork's first Gradle build failed at
+  dependency resolution with "Received status code 429 from server: Too Many Requests" (64 identical failures, 79 s).
+  The sister's `build.sh:52-53` notes the same at its venue.
+  Fix, artifact source only: `spike/chicory-selfhost/maven-mirror.init.gradle` puts Google's Central mirror first,
+  run with `-Dorg.gradle.internal.repository.max.retries=10 -Dorg.gradle.internal.repository.initial.backoff=3000`.
+  `build-runner.sh` fetches through the mirror too; every jar is sha256-checked.
+- **Fork jars, the exact line run** (from `multi-bodied/teavm/fork`, after `fetch-fork-upstream.sh` restored the
+  wrapper jar and the CLDR and tzdata zips from upstream tag 0.14.0):
+
+  ```bash
+  ./gradlew --init-script <spike>/maven-mirror.init.gradle -Dorg.gradle.internal.repository.max.retries=10 -Dorg.gradle.internal.repository.initial.backoff=3000 <build.sh:88-94's 18 :relocateJar tasks> -Pteavm.localNodeJS=true --no-daemon
+  ```
+
+  `BUILD SUCCESSFUL in 2m 27s`, 148 s wall, 11:43:40 to 11:46:08 AM ET. `core-0.14.1-c1.jar` is 3,006,675 B and
+  `classlib-0.14.1-c1.jar` is 17,731,323 B.
+- **Lost time, charged:** one `build-runner.sh` run died at 1 s on a 429 in its own fetch. That was foreseeable after
+  the Gradle 429, and the fix is in `6926cca0b`.
+
+## Spike numbers
+
+All measured on this session box: 4 cores, 15 GiB, 2026-11-23. Spike numbers, not extrapolated.
+
+| what | number |
+|---|---|
+| VS compile of `p.vs` → `p.wasm` (1,434,639 B) | 62 s |
+| `wasmtime run` of `p.wasm` (contract) | 656 ms |
+| Chicory 1.7.5 on stock JDK 21: parse / instantiate / `_start` | 612 ms / 52 ms / 7,326 ms |
+| fork jars (Gradle, cold caches, via mirror) | 148 s |
+| runner build to the kill (TeaVM 5.7 s) | 17 s |
+| control miniature image | 63,389 B; Node load 47.5 ms, main 2.0 ms |
