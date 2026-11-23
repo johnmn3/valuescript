@@ -14,5 +14,11 @@ $CC -O2 -Wall -DVS_AOT_TOOLCHAIN="\"$ID\"" -DVS_AOT_BUILD_DEFAULT="\"$HERE/vs-ao
 # -rdynamic: the loader's vs_* functions (vsmod.h) are what every module's object links against at dlopen
 $CC -O2 -Wall -rdynamic -o "$OUT/vs-load" "$HERE/vs-load.c" -ldl -lpthread 2> "$OUT/cc-load.log" \
   || { cat "$OUT/cc-load.log" >&2; exit 1; }
+# vs-embed-native (dynamic-link ABI §6 over native modules): vs-load.c's runtime + the dev protocol; its resident
+# emitter is the same binary (--emitd) hosting ModC in a JVM through JNI, so the build needs a JDK's jni.h
+JDK=$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")
+$CC -O2 -Wall -Wno-unused-function -Wno-unused-variable -rdynamic -I"$HERE" -I"$JDK/include" -I"$JDK/include/linux" \
+  -DVSEN_AOT_DIR="\"$HERE\"" -o "$OUT/vs-embed-native" "$HERE/vs-embed-native.c" -ldl -lpthread -lm \
+  2> "$OUT/cc-embed.log" || { cat "$OUT/cc-embed.log" >&2; exit 1; }
 size() { stat -c %s "$1" 2>/dev/null || wc -c < "$1"; }
-echo "aot/build: $OUT/vs-aot ($(size "$OUT/vs-aot") B), $OUT/vs-load ($(size "$OUT/vs-load") B), toolchain $ID"
+echo "aot/build: $OUT/vs-aot ($(size "$OUT/vs-aot") B), $OUT/vs-load ($(size "$OUT/vs-load") B), $OUT/vs-embed-native ($(size "$OUT/vs-embed-native") B), toolchain $ID"

@@ -1,0 +1,1637 @@
+/*
+ * vs-embed-native — the dynamic-link ABI's dev protocol (docs/dynamic-link-abi.md §6) served by NATIVE modules:
+ * the C embedder vs/term/hosts/c/vs-embed.c with wasmtime replaced by the ABI-3 module runtime (vsmod.h, vs-load.c).
+ *
+ *   vs-embed-native [--so <image.so>] [--symtab <file>] [--exec-load abi] --dir <host>::<guest> [--dir …]
+ *                   <image.wasm> <argv…>
+ *
+ * The image is the native shared object of <image.wasm> — `vs-engine build <image.wasm>`'s, found by the engine's
+ * cache law (vs-engine key; --so names one instead). It runs on its own OS thread (the session thread) under vs-load's
+ * WASI, its fd 0 this embedder's: the READ POINT (ABI §1). A request on our stdin is `<op> <id> <n>\n` + n bytes;
+ * `eval load inst stat dump quit` are moved to the image's fd 0 unchanged and its rows to our stdout unchanged; the
+ * loader's ops are this embedder's (ABI §6): ecall, call, spawn, xcall, kload, kcall, kecall — rows L, R, X, D, the
+ * same text as vs-embed's (timing fields aside).
+ *
+ * A record (a session module m<k>.wasm, or a kernel record) is compiled natively at its load: the bytes' sha256 and the
+ * toolchain id give the vs-engine cache key; a miss is emitted to C by the resident emitter (a child process of this
+ * binary, `--emitd`, hosting Endive's parser + ModC in one JVM through JNI — no JVM start per record), compiled by cc
+ * with vs-engine's flags into <cache>/<key>/m.so, then dlopen'd. Each import resolves by ABI §3's rule, in order:
+ * env.memory the image's memory; `c.<name>` the image's export <name>; any other `<mod>.<name>` the image's export of
+ * that whole name, else its leg row in the sealed symtab → the image's `f<index>`; a leaf global `l.<leaf>` through the
+ * image's ThreadUnsafeLoadScratch and vs.load.intern when it has them; a function nothing supplies a named trap stub
+ * (LEG!<mod>.<name>); anything else refuses the load. A fn record's row comes from the image's vr-row-alloc(base) and
+ * fills tbl 4R…4R+3 with its invoke.d0–d3 (§4); a form record runs once at load.
+ *
+ * It decides nothing a program means: every name is resolved by the exact-name rule, every word it passes it was
+ * handed, and the only things it reads from a program's memory are the bytes and words a request names. Traps and
+ * uncaught exceptions in a load or a call are rows (X, L … ran-trapped), never the end of the session: each call
+ * into the image's or a record's code at the read point runs under its own trap frame and a base exception handler.
+ *
+ * Native runtime: `#define VSRT_NO_MAIN` + `#include "vs-load.c"` (its WASI, memories, tables, exceptions, wait/notify,
+ * module_open). Its vs_trap is renamed here and replaced by one that records the cause for a row before it unwinds.
+ */
+#define _GNU_SOURCE
+#define VSRT_NO_MAIN
+#define vs_trap vsrt_trap_base
+#include "vs-load.c"
+#undef vs_trap
+#include <jni.h>
+#include <spawn.h>
+#include <stdarg.h>
+#include <sys/wait.h>
+
+#ifndef VSEN_AOT_DIR
+#define VSEN_AOT_DIR "."
+#endif
+#define MAXREC 16384
+#define MAXTHR 16
+#define MAXARG 16
+extern char **environ;
+
+/* ── per-thread state: the loader's thost first (vs-load's thread_exit casts I->thr->host to it), then the cause of
+ * the last trap, written by vs_trap or the fault handler before they unwind to the thread's current exit frame ── */
+typedef struct {
+  thost t;
+  char trap[600];
+  int trapped;
+  volatile int armed;          /* the thread is inside guest code under a live exit frame */
+} ehost;
+typedef struct thr {
+  int tid;
+  vs_thread vt;
+  ehost host;
+  int has_image;               /* the session thread: the image instance runs here */
+  vs_inst *inst[MAXREC];
+  char have[MAXREC];
+} thr_t;
+static __thread thr_t *cur_thr;
+
+__attribute__((visibility("default"), noreturn)) void vs_trap(vs_inst *I, const char *what);
+__attribute__((visibility("default"))) void vs_trap(vs_inst *I, const char *what) {
+  ehost *h = (ehost *) I->thr->host;
+  snprintf(h->trap, sizeof h->trap, "%s", what);
+  h->trapped = 1;
+  thread_exit(I, 134);
+}
+
+/* ── rows ──────────────────────────────────────────────────────────────────────────────────────────────────── */
+static pthread_mutex_t out_mu = PTHREAD_MUTEX_INITIALIZER;
+static void row(const char *fmt, ...) {
+  va_list ap;
+  pthread_mutex_lock(&out_mu);
+  va_start(ap, fmt);
+  vfprintf(stdout, fmt, ap);
+  va_end(ap);
+  fputc('\n', stdout);
+  fflush(stdout);
+  pthread_mutex_unlock(&out_mu);
+}
+static long long now_ns(void) {
+  struct timespec t;
+  clock_gettime(CLOCK_MONOTONIC, &t);
+  return (long long) t.tv_sec * 1000000000LL + t.tv_nsec;
+}
+static void die(const char *what) {
+  fprintf(stderr, "vs-embed-native: %s\n", what);
+  exit(1);
+}
+static uint8_t *read_file(const char *path, size_t *n) {
+  FILE *f = fopen(path, "rb");
+  if (!f) return NULL;
+  fseek(f, 0, SEEK_END);
+  long sz = ftell(f);
+  fseek(f, 0, SEEK_SET);
+  uint8_t *b = malloc(sz > 0 ? sz : 1);
+  *n = fread(b, 1, sz > 0 ? sz : 0, f);
+  fclose(f);
+  return b;
+}
+
+/* ── SHA-256 (FIPS 180-4), for the vs-engine cache key of a record's bytes ─────────────────────────────────────── */
+typedef struct { uint32_t h[8]; uint64_t len; uint8_t buf[64]; size_t n; } sha256_t;
+static const uint32_t SHA_K[64] = {
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01,
+  0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc,
+  0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147,
+  0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08,
+  0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
+  0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2};
+#define ROR(x, n) (((x) >> (n)) | ((x) << (32 - (n))))
+static void sha_block(sha256_t *s, const uint8_t *p) {
+  uint32_t w[64], a, b, c, d, e, f, g, h;
+  for (int i = 0; i < 16; i++) w[i] = (uint32_t) p[4 * i] << 24 | (uint32_t) p[4 * i + 1] << 16 | (uint32_t) p[4 * i + 2] << 8 | p[4 * i + 3];
+  for (int i = 16; i < 64; i++) {
+    uint32_t s0 = ROR(w[i - 15], 7) ^ ROR(w[i - 15], 18) ^ (w[i - 15] >> 3), s1 = ROR(w[i - 2], 17) ^ ROR(w[i - 2], 19) ^ (w[i - 2] >> 10);
+    w[i] = w[i - 16] + s0 + w[i - 7] + s1;
+  }
+  a = s->h[0]; b = s->h[1]; c = s->h[2]; d = s->h[3]; e = s->h[4]; f = s->h[5]; g = s->h[6]; h = s->h[7];
+  for (int i = 0; i < 64; i++) {
+    uint32_t t1 = h + (ROR(e, 6) ^ ROR(e, 11) ^ ROR(e, 25)) + ((e & f) ^ (~e & g)) + SHA_K[i] + w[i];
+    uint32_t t2 = (ROR(a, 2) ^ ROR(a, 13) ^ ROR(a, 22)) + ((a & b) ^ (a & c) ^ (b & c));
+    h = g; g = f; f = e; e = d + t1; d = c; c = b; b = a; a = t1 + t2;
+  }
+  s->h[0] += a; s->h[1] += b; s->h[2] += c; s->h[3] += d; s->h[4] += e; s->h[5] += f; s->h[6] += g; s->h[7] += h;
+}
+static void sha_init(sha256_t *s) {
+  static const uint32_t H0[8] = {0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19};
+  memcpy(s->h, H0, sizeof H0);
+  s->len = 0;
+  s->n = 0;
+}
+static void sha_add(sha256_t *s, const void *data, size_t n) {
+  const uint8_t *p = data;
+  s->len += n;
+  while (n) {
+    size_t k = 64 - s->n < n ? 64 - s->n : n;
+    memcpy(s->buf + s->n, p, k);
+    s->n += k; p += k; n -= k;
+    if (s->n == 64) { sha_block(s, s->buf); s->n = 0; }
+  }
+}
+static void sha_hex(sha256_t *s, char out[65]) {
+  uint64_t bits = s->len * 8;
+  uint8_t pad = 0x80, z = 0, l[8];
+  sha_add(s, &pad, 1);
+  while (s->n != 56) sha_add(s, &z, 1);
+  for (int i = 0; i < 8; i++) l[i] = (uint8_t) (bits >> (56 - 8 * i));
+  sha_add(s, l, 8);
+  for (int i = 0; i < 8; i++) sprintf(out + 8 * i, "%08x", s->h[i]);
+  out[64] = 0;
+}
+
+/* ── the toolchain: vs-engine's cache law and its emitter, kept resident ─────────────────────────────────────────── */
+static char engine_path[4096];            /* vs-engine (default: the one beside this source, VSEN_AOT_DIR) */
+static char aot_dir[4096];                /* its directory: vsmod.h, for cc -I */
+static char cache_dir[4096];              /* VS_ENGINE_CACHE, else ~/.cache/vs-native */
+static char tid[80];                      /* the toolchain id (vs-engine --toolchain-id) */
+static const char *cc_bin;
+static pid_t emitd_pid;
+static FILE *emitd_in, *emitd_out;
+static pthread_mutex_t emit_mu = PTHREAD_MUTEX_INITIALIZER;
+static long build_seq;
+
+static int run_capture(const char *cmd, char *out, size_t cap) {
+  FILE *p = popen(cmd, "r");
+  if (!p) return -1;
+  size_t n = fread(out, 1, cap - 1, p);
+  out[n] = 0;
+  while (n && (out[n - 1] == '\n' || out[n - 1] == ' ')) out[--n] = 0;
+  return pclose(p);
+}
+static int find_on_path(const char *name, char *out, size_t cap) {
+  const char *p = getenv("PATH");
+  if (!p) return 0;
+  char dir[4096];
+  while (*p) {
+    const char *e = strchr(p, ':');
+    size_t l = e ? (size_t) (e - p) : strlen(p);
+    snprintf(dir, sizeof dir, "%.*s/%s", (int) l, p, name);
+    if (access(dir, X_OK) == 0) { snprintf(out, cap, "%s", dir); return 1; }
+    p += l + (e ? 1 : 0);
+  }
+  return 0;
+}
+static int libjvm_path(char *out, size_t cap) {
+  char j[4096], *rp;
+  const char *jh = getenv("JAVA_HOME");
+  if (jh) { snprintf(out, cap, "%s/lib/server/libjvm.so", jh); if (access(out, R_OK) == 0) return 1; }
+  if (!find_on_path("java", j, sizeof j) || !(rp = realpath(j, NULL))) return 0;
+  char *s = strrchr(rp, '/');
+  if (s) *s = 0;                          /* …/bin */
+  s = strrchr(rp, '/');
+  if (s) *s = 0;                          /* the JDK home */
+  snprintf(out, cap, "%s/lib/server/libjvm.so", rp);
+  free(rp);
+  return access(out, R_OK) == 0;
+}
+static void toolchain_init(const char *self) {
+  if (!engine_path[0]) snprintf(engine_path, sizeof engine_path, "%s/vs-engine", VSEN_AOT_DIR);
+  snprintf(aot_dir, sizeof aot_dir, "%s", engine_path);
+  char *s = strrchr(aot_dir, '/');
+  if (s) *s = 0; else snprintf(aot_dir, sizeof aot_dir, ".");
+  const char *c = getenv("VS_ENGINE_CACHE");
+  if (c && *c) snprintf(cache_dir, sizeof cache_dir, "%s", c);
+  else snprintf(cache_dir, sizeof cache_dir, "%s/.cache/vs-native", getenv("HOME") ? getenv("HOME") : "/tmp");
+  cc_bin = getenv("CC") && *getenv("CC") ? getenv("CC") : "cc";
+  char cmd[8400];
+  snprintf(cmd, sizeof cmd, "'%s' --toolchain-id", engine_path);
+  if (run_capture(cmd, tid, sizeof tid) != 0 || strlen(tid) != 64) die("vs-engine --toolchain-id failed (the record toolchain)");
+  /* the resident emitter: this binary again, `--emitd <classpath> <libjvm>`, a JVM hosting ModC through JNI */
+  char cp[16384], jvm[4096];
+  snprintf(cp, sizeof cp, "%s/.toolchain/modc-%s:%s/.toolchain/lib/wasm-1.2.0.jar:%s/.toolchain/lib/runtime-1.2.0.jar",
+           cache_dir, tid, cache_dir, cache_dir);
+  if (!libjvm_path(jvm, sizeof jvm)) die("no libjvm.so (JAVA_HOME, or java on PATH) for the resident emitter");
+  int pin[2], pout[2];
+  if (pipe(pin) || pipe(pout)) die("pipe");
+  posix_spawn_file_actions_t fa;
+  posix_spawn_file_actions_init(&fa);
+  posix_spawn_file_actions_adddup2(&fa, pin[0], 0);
+  posix_spawn_file_actions_adddup2(&fa, pout[1], 1);
+  posix_spawn_file_actions_addclose(&fa, pin[1]);
+  posix_spawn_file_actions_addclose(&fa, pout[0]);
+  char *av[] = {(char *) self, "--emitd", cp, jvm, NULL};
+  if (posix_spawn(&emitd_pid, "/proc/self/exe", &fa, NULL, av, environ)) die("cannot start the resident emitter");
+  posix_spawn_file_actions_destroy(&fa);
+  close(pin[0]);
+  close(pout[1]);
+  emitd_in = fdopen(pin[1], "w");
+  emitd_out = fdopen(pout[0], "r");
+}
+
+/* the record's native build: its .so path (cache hit, or emitted + compiled now); times in ns; -> 0 ok, else why */
+typedef struct { long long emit_ns, cc_ns; int hit; char sha[65]; } build_t;
+static char *rec_build(const uint8_t *b, size_t n, char *so, size_t socap, build_t *bt) {
+  sha256_t s;
+  char key_in[256], key[65];
+  sha_init(&s);
+  sha_add(&s, b, n);
+  sha_hex(&s, bt->sha);
+  snprintf(key_in, sizeof key_in, "toolchain:%s\nmodule:%s\n", tid, bt->sha);
+  sha_init(&s);
+  sha_add(&s, key_in, strlen(key_in));
+  sha_hex(&s, key);
+  snprintf(so, socap, "%s/%s/m.so", cache_dir, key);
+  bt->emit_ns = bt->cc_ns = 0;
+  bt->hit = access(so, R_OK) == 0;
+  if (bt->hit) return NULL;
+  char tmp[4400], in[4500], cfile[4500], tso[4500];
+  pthread_mutex_lock(&emit_mu);
+  snprintf(tmp, sizeof tmp, "%s/%s.tmp.%d.%ld", cache_dir, key, (int) getpid(), ++build_seq);
+  pthread_mutex_unlock(&emit_mu);
+  mkdir(cache_dir, 0777);
+  if (mkdir(tmp, 0777) && errno != EEXIST) return strdup("build: cannot make its directory");
+  snprintf(in, sizeof in, "%s/m.wasm", tmp);
+  snprintf(cfile, sizeof cfile, "%s/m.c", tmp);
+  snprintf(tso, sizeof tso, "%s/m.so", tmp);
+  FILE *f = fopen(in, "wb");
+  if (!f || fwrite(b, 1, n, f) != n) { if (f) fclose(f); return strdup("build: cannot write the module"); }
+  fclose(f);
+  /* the emitter: one line out, one line back (`ok …` / `refused <why>` / `failed <why>`) */
+  char ans[2048];
+  long long t0 = now_ns();
+  pthread_mutex_lock(&emit_mu);
+  int okw = fprintf(emitd_in, "%s %s\n", in, cfile) > 0 && fflush(emitd_in) == 0;
+  char *got = okw ? fgets(ans, sizeof ans, emitd_out) : NULL;
+  pthread_mutex_unlock(&emit_mu);
+  long long t1 = now_ns();
+  bt->emit_ns = t1 - t0;
+  if (!got) return strdup("build: the resident emitter is gone");
+  for (char *p = ans; *p; p++) if (*p == '\n') *p = 0;
+  if (strncmp(ans, "ok", 2)) { char *w; if (asprintf(&w, "emit: %s", ans) < 0) w = strdup("emit"); return w; }
+  /* cc, vs-engine's recipe (CFLAGS, -lm) in one invocation: compile and link */
+  char inc[4200];
+  snprintf(inc, sizeof inc, "-I%s", aot_dir);
+  char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-o", tso, cfile, "-lm", NULL};
+  pid_t pid;
+  int st = -1;
+  if (posix_spawnp(&pid, cc_bin, NULL, NULL, av, environ)) return strdup("build: cannot run cc");
+  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  bt->cc_ns = now_ns() - t1;
+  if (!WIFEXITED(st) || WEXITSTATUS(st)) return strdup("build: cc failed");
+  unlink(cfile);
+  unlink(in);
+  char dir[4400];
+  snprintf(dir, sizeof dir, "%s/%s", cache_dir, key);
+  if (rename(tmp, dir)) { unlink(tso); rmdir(tmp); }   /* another build published first: its .so is the same */
+  return access(so, R_OK) == 0 ? NULL : strdup("build: no shared object");
+}
+
+/* ── the resident emitter (`--emitd <classpath> <libjvm>`): Endive's parser + ModC in one JVM, driven through JNI.
+ * Each request `<in.wasm> <out.c>` is exactly ModC.main's work — parse, a fresh ModC (split 1), emit(), write() — so a
+ * record's C is byte-identical to `ModC <in> <out>`'s. Its own process: the JVM's signal handlers never meet the
+ * embedder's guard-page handler. ── */
+typedef jint (JNICALL *create_vm_fn)(JavaVM **, void **, void *);
+typedef struct { const char *cp, *jvm; int rc; } emitd_args;
+static const uint8_t WARM[] = {   /* (module (func (export "f") (param i32) (result i32) local.get 0 i32.const 1 i32.add)) */
+  0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00, 0x01, 0x06, 0x01, 0x60, 0x01, 0x7f, 0x01, 0x7f, 0x03, 0x02, 0x01, 0x00,
+  0x07, 0x05, 0x01, 0x01, 0x66, 0x00, 0x00, 0x0a, 0x09, 0x01, 0x07, 0x00, 0x20, 0x00, 0x41, 0x01, 0x6a, 0x0b};
+static char *jexc(JNIEnv *e, jclass unsupported, int *refused) {
+  jthrowable x = (*e)->ExceptionOccurred(e);
+  (*e)->ExceptionClear(e);
+  *refused = unsupported && (*e)->IsInstanceOf(e, x, unsupported);
+  jclass tc = (*e)->FindClass(e, "java/lang/Throwable");
+  jmethodID ts = (*e)->GetMethodID(e, tc, "toString", "()Ljava/lang/String;");
+  jstring s = (jstring) (*e)->CallObjectMethod(e, x, ts);
+  char *out = NULL;
+  if (s) {
+    const char *u = (*e)->GetStringUTFChars(e, s, NULL);
+    out = strdup(u);
+    (*e)->ReleaseStringUTFChars(e, s, u);
+  } else out = strdup("exception");
+  (*e)->ExceptionClear(e);
+  for (char *p = out; *p; p++) if (*p == '\n') *p = ' ';
+  return out;
+}
+static void *emitd_thread(void *arg) {
+  emitd_args *A = arg;
+  void *h = dlopen(A->jvm, RTLD_NOW | RTLD_GLOBAL);
+  if (!h) { fprintf(stderr, "vs-embed-native emitd: %s\n", dlerror()); A->rc = 70; return NULL; }
+  create_vm_fn create = (create_vm_fn) dlsym(h, "JNI_CreateJavaVM");
+  char cpo[16500];
+  snprintf(cpo, sizeof cpo, "-Djava.class.path=%s", A->cp);
+  /* the VM's own messages to stderr: stdout is the reply pipe */
+  JavaVMOption o[4] = {{.optionString = cpo}, {.optionString = "-Xmx2g"}, {.optionString = "-XX:+UseSerialGC"},
+                       {.optionString = "-XX:+DisplayVMOutputToStderr"}};
+  JavaVMInitArgs va = {.version = JNI_VERSION_1_8, .nOptions = 4, .options = o, .ignoreUnrecognized = JNI_FALSE};
+  JavaVM *vm;
+  JNIEnv *e;
+  if (!create || create(&vm, (void **) &e, &va) != JNI_OK) { fprintf(stderr, "vs-embed-native emitd: no JVM\n"); A->rc = 70; return NULL; }
+  jclass parser = (*e)->FindClass(e, "run/endive/wasm/Parser");
+  jclass modc = (*e)->FindClass(e, "spike/modc/ModC");
+  jclass uns = (*e)->FindClass(e, "spike/modc/ModC$Unsupported");
+  jclass paths = (*e)->FindClass(e, "java/nio/file/Paths");
+  jclass str = (*e)->FindClass(e, "java/lang/String");
+  if (!parser || !modc || !uns || !paths || !str) { fprintf(stderr, "vs-embed-native emitd: classes missing (%s)\n", A->cp); A->rc = 70; return NULL; }
+  parser = (*e)->NewGlobalRef(e, parser); modc = (*e)->NewGlobalRef(e, modc); uns = (*e)->NewGlobalRef(e, uns);
+  paths = (*e)->NewGlobalRef(e, paths); str = (*e)->NewGlobalRef(e, str);
+  jmethodID parse = (*e)->GetStaticMethodID(e, parser, "parse", "([B)Lrun/endive/wasm/WasmModule;");
+  jmethodID ctor = (*e)->GetMethodID(e, modc, "<init>", "(Lrun/endive/wasm/WasmModule;)V");
+  jfieldID split = (*e)->GetFieldID(e, modc, "split", "I");
+  jmethodID emit = (*e)->GetMethodID(e, modc, "emit", "()Ljava/lang/String;");
+  jmethodID write = (*e)->GetMethodID(e, modc, "write", "(Ljava/nio/file/Path;)J");
+  jmethodID get = (*e)->GetStaticMethodID(e, paths, "get", "(Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;");
+  if (!parse || !ctor || !split || !emit || !write || !get) { fprintf(stderr, "vs-embed-native emitd: methods missing\n"); A->rc = 70; return NULL; }
+  /* warm-up: the parser's and the emitter's first runs pay class loading and the JIT's first tiers */
+  for (int w = 0; w < 50; w++) {
+    (*e)->PushLocalFrame(e, 16);
+    jbyteArray a = (*e)->NewByteArray(e, sizeof WARM);
+    (*e)->SetByteArrayRegion(e, a, 0, sizeof WARM, (const jbyte *) WARM);
+    jobject wm = (*e)->CallStaticObjectMethod(e, parser, parse, a);
+    jobject mc = wm ? (*e)->NewObject(e, modc, ctor, wm) : NULL;
+    if (mc) (*e)->CallObjectMethod(e, mc, emit);
+    if ((*e)->ExceptionCheck(e)) (*e)->ExceptionClear(e);
+    (*e)->PopLocalFrame(e, NULL);
+  }
+  char line[9000], in[4500], outc[4500];
+  while (fgets(line, sizeof line, stdin)) {
+    if (sscanf(line, "%4499s %4499s", in, outc) != 2) { printf("failed bad-request\n"); fflush(stdout); continue; }
+    size_t n;
+    uint8_t *b = read_file(in, &n);
+    if (!b) { printf("failed cannot-read %s\n", in); fflush(stdout); continue; }
+    (*e)->PushLocalFrame(e, 32);
+    long long t0 = now_ns();
+    jbyteArray a = (*e)->NewByteArray(e, (jsize) n);
+    (*e)->SetByteArrayRegion(e, a, 0, (jsize) n, (const jbyte *) b);
+    free(b);
+    int refused = 0;
+    char *why = NULL;
+    long long t1 = 0, t2 = 0, t3 = 0;
+    jobject wm = (*e)->CallStaticObjectMethod(e, parser, parse, a);
+    if ((*e)->ExceptionCheck(e)) why = jexc(e, uns, &refused);
+    else {
+      t1 = now_ns();
+      jobject mc = (*e)->NewObject(e, modc, ctor, wm);
+      if ((*e)->ExceptionCheck(e)) why = jexc(e, uns, &refused);
+      else {
+        (*e)->SetIntField(e, mc, split, 1);
+        (*e)->CallObjectMethod(e, mc, emit);
+        if ((*e)->ExceptionCheck(e)) why = jexc(e, uns, &refused);
+        else {
+          t2 = now_ns();
+          jstring ps = (*e)->NewStringUTF(e, outc);
+          jobjectArray none = (*e)->NewObjectArray(e, 0, str, NULL);
+          jobject p = (*e)->CallStaticObjectMethod(e, paths, get, ps, none);
+          if (!(*e)->ExceptionCheck(e)) (*e)->CallLongMethod(e, mc, write, p);
+          if ((*e)->ExceptionCheck(e)) why = jexc(e, uns, &refused);
+          t3 = now_ns();
+        }
+      }
+    }
+    (*e)->PopLocalFrame(e, NULL);
+    if (why) printf("%s %s\n", refused ? "refused" : "failed", why);
+    else printf("ok %lld %lld %lld\n", (t1 - t0) / 1000, (t2 - t1) / 1000, (t3 - t2) / 1000);
+    fflush(stdout);
+    free(why);
+  }
+  (*vm)->DestroyJavaVM(vm);
+  A->rc = 0;
+  return NULL;
+}
+static int emitd_main(const char *cp, const char *jvm) {
+  /* the session's JVM options are the session's (proxy settings, diagnostics): ModC is run as vs-engine runs it */
+  unsetenv("JAVA_TOOL_OPTIONS");
+  unsetenv("_JAVA_OPTIONS");
+  unsetenv("JDK_JAVA_OPTIONS");
+  emitd_args A = {cp, jvm, 70};
+  pthread_attr_t at;
+  pthread_attr_init(&at);
+  pthread_attr_setstacksize(&at, 64u << 20);
+  pthread_t t;
+  if (pthread_create(&t, &at, emitd_thread, &A)) return 70;
+  pthread_join(t, NULL);
+  return A.rc;
+}
+
+/* ── signatures: a vs_sigcode of up to 20 letters is exact (3 bits each after a leading 1) and decodes back ────── */
+static int sig_decode(uint64_t c, char *out, size_t cap) {
+  if (!c || (c >> 63)) return 0;
+  int top = 63 - __builtin_clzll(c);
+  if (top % 3 || (size_t) (top / 3) + 1 > cap) return 0;
+  int n = top / 3;
+  for (int i = 0; i < n; i++) out[i] = "?ilfdr:?"[(c >> (3 * (n - 1 - i))) & 7];
+  out[n] = 0;
+  return 1;
+}
+/* A call of a function whose parameters are all integers (i32, i64) with any result but a float: the words passed as
+ * 64-bit integers to a function pointer typed with sixteen of them. Exact on the two hosts vsmod.h supports (x86-64
+ * SysV, AArch64 AAPCS64): integer parameters travel in integer registers and then 8-byte stack slots in order, an i32
+ * parameter reads the low half of its slot, extra arguments are the caller's to drop, and an i32 result is the low half
+ * of the result register. */
+typedef uint64_t (*gen16)(vs_inst *, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t,
+                          int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t);
+static uint64_t gcall(const vs_ref *r, const int64_t *a) {
+  return ((gen16) r->fn)(r->inst, a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8], a[9], a[10], a[11], a[12],
+                         a[13], a[14], a[15]);
+}
+/* -> the number of parameters of an integer-only signature (results: none, i or l), else -1 */
+static int sig_ints(uint64_t code, char *res) {
+  char s[32];
+  if (!sig_decode(code, s, sizeof s)) return -1;
+  char *c = strchr(s, ':');
+  if (!c) return -1;
+  for (char *p = s; p < c; p++) if (*p != 'i' && *p != 'l') return -1;
+  if (strlen(c + 1) > 1 || (c[1] && c[1] != 'i' && c[1] != 'l')) return -1;
+  *res = c[1];
+  return (int) (c - s);
+}
+
+/* ── the image ─────────────────────────────────────────────────────────────────────────────────────────────── */
+static module *img_mod;
+static vs_inst *img_I;
+static vs_memory *img_mem;                /* THE SESSION's memory: the image's own (today's builder defines it) */
+static char host_dir[4096];               /* the first preopen: where the image writes m<k>.wasm */
+typedef struct { char key[32]; int fi; } leg_t;
+static leg_t legs[512];
+static int nlegs;
+typedef struct { char *key; int fi; } fnrow_t;
+static fnrow_t *fnrows;
+static int nfnrows;
+/* the image's sealed symbol table (ABI §3; vs-embed.c read_symtab, the same reading): leg rows (kind 5) and the
+ * defined-function rows (kind 3) of members the cut exports only by index */
+static void read_symtab(const char *path) {
+  size_t n = 0;
+  uint8_t *d = read_file(path, &n);
+  if (!d) return;
+  size_t o = (n >= 8 && !memcmp(d, "VSYMSEAL", 8)) ? 52 : 0;
+  uint8_t *img = d + o;
+  if (n < o + 36 || memcmp(img, "VSYM", 4)) { free(d); return; }
+  uint32_t nrows, roff, poff;
+  memcpy(&nrows, img + 16, 4);
+  memcpy(&roff, img + 20, 4);
+  memcpy(&poff, img + 32, 4);
+  for (uint32_t i = 0; i < nrows; i++) {
+    const uint8_t *r = img + roff + 24 * i;
+    if ((size_t) (r - d) + 24 > n) continue;
+    uint32_t ko;
+    uint16_t kl;
+    int32_t fi;
+    memcpy(&ko, r, 4);
+    memcpy(&kl, r + 4, 2);
+    memcpy(&fi, r + 8, 4);
+    if (r[6] == 3) {
+      if (fi >= 0) {
+        fnrows = realloc(fnrows, sizeof *fnrows * (nfnrows + 1));
+        fnrows[nfnrows].key = strndup((const char *) img + poff + ko, kl);
+        fnrows[nfnrows++].fi = fi;
+      }
+      continue;
+    }
+    if (r[6] != 5 || fi < 0 || kl >= sizeof legs[0].key || nlegs == 512) continue;
+    memcpy(legs[nlegs].key, img + poff + ko, kl);
+    legs[nlegs].key[kl] = 0;
+    legs[nlegs++].fi = fi;
+  }
+  free(d);
+}
+static int leg_index(const char *full) {
+  for (int i = 0; i < nlegs; i++) if (!strcmp(legs[i].key, full)) return legs[i].fi;
+  return -1;
+}
+/* an export of the image: the exact name, else the defined-function row keyed by it → its export f<index> */
+static const vsmod_export *img_find(const char *name) {
+  const vsmod_export *x = export_find(img_mod, name);
+  if (x) return x;
+  for (int i = 0; i < nfnrows; i++)
+    if (!strcmp(fnrows[i].key, name)) {
+      char f[24];
+      snprintf(f, sizeof f, "f%d", fnrows[i].fi);
+      return export_find(img_mod, f);
+    }
+  return NULL;
+}
+static const vs_ref *img_func(const char *name) {
+  const vsmod_export *x = img_find(name);
+  return x && x->kind == VSMOD_FUNC ? func_ref(img_mod, img_I, x->index) : NULL;
+}
+static int32_t slot_i32(const uint64_t *p) { int32_t v; memcpy(&v, p, 4); return v; }
+static void slot_set_i32(uint64_t *p, int32_t v) { memcpy(p, &v, 4); }
+static uint64_t *global_slot(const module *m, vs_inst *I, uint32_t g) {
+  return g < m->d->nglobals_imported ? I->gimp[g] : I->globals + (g - m->d->nglobals_imported);
+}
+
+/* ── instances: vs-load's instantiate with each import bound by a binder (the image's WASI, a record's ABI §3) ── */
+typedef int (*binder_fn)(void *ctx, const module *m, vs_inst *I, const vsmod_import *im, uint32_t kidx, char **why);
+static vs_inst *inst_new(const module *m, vs_thread *thr, binder_fn bind, void *ctx, char **why) {
+  const vsmod_desc *d = m->d;
+  vs_inst *I = zalloc(1, sizeof *I);
+  I->thr = thr;
+  uint32_t nfi = d->nfuncs_imported, ngi = d->nglobals_imported;
+  I->fimp = zalloc(nfi, sizeof *I->fimp);
+  I->frefs = zalloc(d->nfuncs - nfi, sizeof *I->frefs);
+  for (uint32_t i = 0; i < d->nfuncs - nfi; i++) I->frefs[i] = (vs_ref) {d->fsigs[nfi + i], d->funcs[i], I};
+  I->globals = zalloc(d->nglobals - ngi, sizeof *I->globals);
+  I->gimp = zalloc(ngi, sizeof *I->gimp);
+  I->tables = zalloc(d->ntables, sizeof *I->tables);
+  for (uint32_t t = d->ntables_imported; t < d->ntables; t++) {
+    vs_table *tb = zalloc(1, sizeof *tb);
+    tb->size = d->table_min[t];
+    tb->max = d->table_max[t];
+    tb->e = zalloc(tb->size, sizeof *tb->e);
+    I->tables[t] = tb;
+  }
+  I->tags = zalloc(d->ntags, sizeof *I->tags);
+  for (uint32_t t = d->ntags_imported; t < d->ntags; t++) {
+    vs_tag *tg = zalloc(1, sizeof *tg);
+    tg->nvals = d->tag_nvals[t];
+    I->tags[t] = tg;
+  }
+  I->dropped = zalloc(d->ndata, 1);
+  if (d->has_memory && !d->memory_imported && !(I->memory = memory_new(d->mem_initial, d->mem_max, d->mem_shared))) {
+    *why = strdup("cannot reserve its memory");
+    return NULL;
+  }
+  uint32_t kix[5] = {0, 0, 0, 0, 0};
+  for (uint32_t k = 0; k < d->nimports; k++) {
+    const vsmod_import *im = &d->imports[k];
+    if (!bind(ctx, m, I, im, kix[im->kind]++, why)) return NULL;   /* (an instance refused is not freed: a dev host) */
+  }
+  I->mem = I->memory ? I->memory->base : 0;
+  I->host = &H;
+  return I;
+}
+
+/* ── protected calls: every entry into guest code at the read point or on a worker runs under its own exit frame
+ * (a trap: vs_trap, the fault handler, proc_exit) and a base handler (an exception nothing caught), restoring the
+ * thread's handler chain after either — a trap or a throw is a row, never the end of the session ── */
+static int32_t last_exn_word;
+static char *exn_text(vs_exn *x) {
+  /* the word a VS throw carries (the image's tag t0, one i32); when its bytes read as a string leaf (length @16, bytes
+   * @24, printable), its text — vs-embed's with_exn diagnostic, the same reading */
+  char tx[420] = "", *o = NULL;
+  if (x && x->n > 0) {
+    uint32_t w = (uint32_t) x->v[0], len;
+    const uint8_t *mem = img_mem ? img_mem->base : NULL;
+    size_t msz = img_mem ? img_mem->size : 0;
+    if (mem && w > 65535 && (size_t) w + 24 <= msz) {
+      memcpy(&len, mem + w + 16, 4);
+      int ok = len > 0 && len <= 400 && (size_t) w + 24 + len <= msz;
+      for (uint32_t i = 0; ok && i < len; i++) ok = mem[w + 24 + i] >= 32 && mem[w + 24 + i] < 127;
+      if (ok) { memcpy(tx, " text=", 6); memcpy(tx + 6, mem + w + 24, len); tx[6 + len] = 0; }
+    }
+    last_exn_word = (int32_t) w;
+    if (asprintf(&o, "thrown Wasm exception word=%d%s", (int32_t) w, tx) < 0) o = NULL;
+  }
+  return o ? o : strdup("thrown Wasm exception");
+}
+/* the trap's text as a wasmtime trap names it (its message's last line), so rows read the same on both engines */
+static char *trap_text(const char *t) {
+  static const char *const MAP[][2] = {
+    {"unreachable", "wasm trap: wasm `unreachable` instruction executed"},
+    {"undefined element", "wasm trap: undefined element: out of bounds table access"},
+    {"out of bounds table access", "wasm trap: undefined element: out of bounds table access"},
+    {"unaligned atomic", "wasm trap: unaligned atomic"},
+  };
+  if (!strncmp(t, "LEG!", 4)) return strdup(t);
+  for (size_t i = 0; i < sizeof MAP / sizeof *MAP; i++) if (!strcmp(t, MAP[i][0])) return strdup(MAP[i][1]);
+  char *o;
+  if (asprintf(&o, "wasm trap: %s", t) < 0) o = strdup(t);
+  return o;
+}
+static int pcall(thr_t *th, const vs_ref *r, const int64_t *a, uint64_t *out, char **why) {
+  vs_thread *T = &th->vt;
+  ehost *h = &th->host;
+  vs_handler *volatile hsave = T->handlers;
+  jmp_buf esave;
+  memcpy(esave, h->t.exit_frame, sizeof esave);
+  int was_armed = h->armed;
+  vs_handler base;
+  base.prev = hsave;
+  volatile int ok = 1;
+  h->trapped = 0;
+  if (setjmp(h->t.exit_frame)) {
+    ok = 0;
+    if (h->trapped) *why = trap_text(h->trap);
+    else if (asprintf(why, "Exited with i32 exit status %d", h->t.exit_code) < 0) *why = strdup("exit");
+  } else if (setjmp(base.jb)) {
+    ok = 0;
+    *why = exn_text(T->exn);
+  } else {
+    T->handlers = &base;
+    h->armed = 1;
+    uint64_t v = gcall(r, a);
+    if (out) *out = v;
+  }
+  h->armed = was_armed;
+  T->handlers = hsave;
+  memcpy(h->t.exit_frame, esave, sizeof esave);
+  return ok;
+}
+/* a guest fault: inside a memory's window it is Wasm's out-of-bounds trap, else the guest stack overflowing onto its
+ * guard (or a native fault) — on a thread with a live exit frame, a trap of that thread; elsewhere the end, named */
+static void on_fault(int sig, siginfo_t *si, void *uc) {
+  (void) sig;
+  (void) uc;
+  thr_t *th = cur_thr;
+  const uint8_t *a = (const uint8_t *) si->si_addr;
+  int oob = 0;
+  for (int k = 0; k < NWIN; k++) if (a >= WIN[k].lo && a < WIN[k].hi) oob = 1;
+  if (th && th->host.armed) {
+    snprintf(th->host.trap, sizeof th->host.trap, "%s", oob ? "out of bounds memory access" : "call stack exhausted");
+    th->host.trapped = 1;
+    th->host.t.exit_code = 134;
+    longjmp(th->host.t.exit_frame, 1);
+  }
+  static const char m1[] = "vs-embed-native: fault outside guest code\n";
+  if (write(2, m1, sizeof m1 - 1)) {}
+  _exit(134);
+}
+static void thread_enter(thr_t *th) {
+  cur_thr = th;
+  th->vt.host = &th->host;
+  stack_t ss = {.ss_sp = malloc(1 << 16), .ss_size = 1 << 16, .ss_flags = 0};
+  sigaltstack(&ss, 0);
+}
+
+/* ── the loaded records (ABI §2): built once, instantiated once per thread ──────────────────────────────────────── */
+typedef struct {
+  int k;                       /* the image's module index: m<k>.wasm (or a kernel record's k) */
+  module *mod;
+  int nparams;                 /* its $entry's parameter count; 0 = run at load */
+  long long compile_ns;        /* emit + cc + dlopen (a cache hit: dlopen only) — the L row's compile column */
+  build_t bt;
+  long long dl_ns;
+  int row, recorded, kernel, kind;
+} rec_t;
+static rec_t recs[MAXREC];
+static int nrecs;
+static pthread_mutex_t rec_mu = PTHREAD_MUTEX_INITIALIZER;
+
+static int entry_params(const module *m) {
+  const vsmod_export *x = export_find(m, "$entry");
+  if (!x || x->kind != VSMOD_FUNC) return -1;
+  char s[32];
+  if (!sig_decode(m->d->fsigs[x->index], s, sizeof s)) return -1;
+  return (int) (strchr(s, ':') - s);
+}
+static void build_note(int k, size_t n, const rec_t *r) {
+  fprintf(stderr, "vs-embed-native: record %d %zu B %.12s %s emit %lld us cc %lld us dlopen %lld us\n", k, n, r->bt.sha,
+          r->bt.hit ? "cache-hit" : "built", r->bt.emit_ns / 1000, r->bt.cc_ns / 1000, r->dl_ns / 1000);
+}
+static int rec_add(int k, const uint8_t *b, size_t n, int kernel, char **why) {
+  char so[4500];
+  build_t bt;
+  long long t0 = now_ns();
+  char *w = rec_build(b, n, so, sizeof so, &bt);
+  if (w) { *why = w; return -1; }
+  long long t1 = now_ns();
+  module *m = module_open(strdup(so));
+  long long t2 = now_ns();
+  if (!m) { *why = strdup("dlopen"); return -1; }
+  int np = -1;
+  if (kernel) {
+    int nf = 0;
+    for (uint32_t i = 0; i < m->d->nexports; i++) if (m->d->exports[i].kind == VSMOD_FUNC) nf++;
+    if (nf != 1) { *why = strdup("not-one-function-export"); return -1; }
+  } else np = entry_params(m);
+  pthread_mutex_lock(&rec_mu);
+  if (nrecs == MAXREC) { pthread_mutex_unlock(&rec_mu); *why = strdup("too-many-records"); return -1; }
+  int i = nrecs++;
+  recs[i] = (rec_t) {k, m, np, t2 - t0, bt, t2 - t1, -1, 0, kernel, -1};
+  pthread_mutex_unlock(&rec_mu);
+  build_note(k, n, &recs[i]);
+  (void) t1;
+  return i;
+}
+/* record k from the bytes the image wrote (moved, never read for meaning); -> its slot or -1 */
+static int rec_compile(int k, char **why) {
+  pthread_mutex_lock(&rec_mu);
+  for (int i = 0; i < nrecs; i++) if (recs[i].k == k) { pthread_mutex_unlock(&rec_mu); return i; }
+  pthread_mutex_unlock(&rec_mu);
+  char path[4200];
+  snprintf(path, sizeof path, "%s/m%d.wasm", host_dir, k);
+  size_t n = 0;
+  uint8_t *b = read_file(path, &n);
+  if (!b) { *why = strdup("no-module-file"); return -1; }
+  int i = rec_add(k, b, n, 0, why);
+  free(b);
+  return i;
+}
+/* THE KERNEL RECORD (U4.4b item 4; vs-embed.c kern_compile): the one-defn module at <file> as record k, held */
+static int kern_compile(const char *file, int k, char **why) {
+  pthread_mutex_lock(&rec_mu);
+  for (int i = 0; i < nrecs; i++) if (recs[i].k == k) { pthread_mutex_unlock(&rec_mu); *why = strdup("k-in-use"); return -1; }
+  pthread_mutex_unlock(&rec_mu);
+  char path[8300];
+  snprintf(path, sizeof path, "%s/%s", host_dir, file);
+  size_t n = 0;
+  uint8_t *b = read_file(path, &n);
+  if (!b) { *why = strdup("no-module-file"); return -1; }
+  int i = rec_add(k, b, n, 1, why);
+  free(b);
+  return i;
+}
+
+/* ── a record's imports (ABI §3), in order: env.memory; the image's export (c.<name>: the field; else the whole
+ * name); a kernel record's names (g:/t:/the field); the leg row → f<index>; a leaf global by intern; a function nothing
+ * supplies a named trap stub; anything else refuses the load. A worker has no image instance: only env.memory. ── */
+typedef struct { thr_t *th; rec_t *rc; int nstub; } rbind_ctx;
+static void stub_fn(vs_inst *I) {
+  char m[320];
+  snprintf(m, sizeof m, "LEG!%s", (const char *) I->host);
+  vs_trap(I, m);
+}
+static const char *kind_name(int k) {
+  return k == VSMOD_FUNC ? "func" : k == VSMOD_GLOBAL ? "global" : k == VSMOD_TABLE ? "table" : k == VSMOD_MEMORY ? "memory" : "tag";
+}
+static int bind_from_image(vs_inst *I, const vsmod_import *im, uint32_t kidx, const vsmod_export *x, char **why) {
+  if (x->kind != im->kind) {
+    if (asprintf(why, "incompatible import type for `%s::%s`: expected %s, found %s", im->module, im->name, kind_name(im->kind),
+                 kind_name(x->kind)) < 0) *why = strdup("incompatible import type");
+    return 0;
+  }
+  switch (im->kind) {
+    case VSMOD_FUNC: {
+      const vs_ref *r = func_ref(img_mod, img_I, x->index);
+      if (r->sig != vs_sigcode(im->sig)) {
+        if (asprintf(why, "incompatible import type for `%s::%s`: function types incompatible", im->module, im->name) < 0)
+          *why = strdup("incompatible import type");
+        return 0;
+      }
+      I->fimp[kidx] = *r;
+      return 1;
+    }
+    case VSMOD_GLOBAL: I->gimp[kidx] = global_slot(img_mod, img_I, x->index); return 1;
+    case VSMOD_TABLE: I->tables[kidx] = img_I->tables[x->index]; return 1;
+    case VSMOD_TAG: I->tags[kidx] = img_I->tags[x->index]; return 1;
+    case VSMOD_MEMORY: I->memory = img_I->memory; return 1;
+  }
+  return 0;
+}
+static int rec_bind(void *ctx, const module *m, vs_inst *I, const vsmod_import *im, uint32_t kidx, char **why) {
+  (void) m;
+  rbind_ctx *c = ctx;
+  char full[600];
+  snprintf(full, sizeof full, "%s.%s", im->module, im->name);
+  if (im->kind == VSMOD_MEMORY && !strcmp(full, "env.memory")) { I->memory = img_mem; return 1; }
+  if (c->th->has_image) {
+    const char *look = !strcmp(im->module, "c") ? im->name : full;
+    const vsmod_export *x = img_find(look);
+    if (x) return bind_from_image(I, im, kidx, x, why);
+    if (c->rc->kernel) {
+      char alt[610];
+      const char *pick = NULL;
+      if (im->kind == VSMOD_GLOBAL && !strcmp(im->module, "g")) { snprintf(alt, sizeof alt, "g:%s", im->name); pick = alt; }
+      else if (im->kind == VSMOD_TAG && !strcmp(im->module, "t")) { snprintf(alt, sizeof alt, "t:%s", im->name); pick = alt; }
+      else if (im->kind == VSMOD_TABLE || im->kind == VSMOD_FUNC) pick = im->name;
+      if (pick && (x = img_find(pick))) return bind_from_image(I, im, kidx, x, why);
+    }
+    int fi = leg_index(full);
+    char fn[24];
+    snprintf(fn, sizeof fn, "f%d", fi);
+    if (fi >= 0 && (x = export_find(img_mod, fn))) return bind_from_image(I, im, kidx, x, why);
+    /* a leaf global (THE LEAF RELOCATION): its text, the import's field name, interned by the image itself */
+    if (im->kind == VSMOD_GLOBAL && !strcmp(im->module, "l")) {
+      const vsmod_export *sx = img_find("ThreadUnsafeLoadScratch");
+      const vs_ref *intern = img_func("vs.load.intern");
+      if (sx && sx->kind == VSMOD_GLOBAL && intern) {
+        uint32_t at = (uint32_t) slot_i32(global_slot(img_mod, img_I, sx->index)), len = (uint32_t) strlen(im->name);
+        if ((uint64_t) at + len > img_mem->size) { *why = strdup("ThreadUnsafeLoadScratch out of bounds"); return 0; }
+        memcpy(img_mem->base + at, im->name, len);
+        int64_t a[MAXARG] = {len};
+        uint64_t v = 0;
+        char *w = NULL;
+        if (!pcall(c->th, intern, a, &v, &w)) { *why = w; return 0; }
+        uint64_t *slot = zalloc(1, sizeof *slot);
+        slot_set_i32(slot, (int32_t) v);
+        I->gimp[kidx] = slot;
+        return 1;
+      }
+    }
+  }
+  if (im->kind == VSMOD_FUNC) {
+    vs_inst *s = zalloc(1, sizeof *s);
+    s->thr = I->thr;
+    s->memory = img_mem;
+    s->mem = img_mem ? img_mem->base : NULL;
+    s->host = strdup(full);
+    I->fimp[kidx] = (vs_ref) {vs_sigcode(im->sig), (void *) stub_fn, s};
+    c->nstub++;
+    return 1;
+  }
+  if (asprintf(why, "UNRESOLVED!%s", full) < 0) *why = strdup("UNRESOLVED");
+  return 0;
+}
+/* instantiate record ri on thread th and run its init (globals, element and data segments) and start, as wasmtime's
+ * instantiation does; -> 1 */
+static int rec_instantiate(thr_t *th, int ri, int *nstub, char **why) {
+  rbind_ctx c = {th, &recs[ri], 0};
+  vs_inst *I = inst_new(recs[ri].mod, &th->vt, rec_bind, &c, why);
+  *nstub = c.nstub;
+  if (!I) return 0;
+  const vsmod_desc *d = recs[ri].mod->d;
+  if (d->init || d->start >= 0) {
+    /* the init runs under the same frame as a call: a trap in a segment's bounds is the load's, named */
+    jmp_buf esave;
+    memcpy(esave, th->host.t.exit_frame, sizeof esave);
+    int was = th->host.armed;
+    volatile int ok = 1;
+    th->host.trapped = 0;
+    if (setjmp(th->host.t.exit_frame)) { ok = 0; *why = trap_text(th->host.trapped ? th->host.trap : "init"); }
+    else {
+      th->host.armed = 1;
+      if (d->init) d->init(I);
+    }
+    th->host.armed = was;
+    memcpy(th->host.t.exit_frame, esave, sizeof esave);
+    if (!ok) return 0;
+    if (d->start >= 0) {
+      int64_t a[MAXARG] = {0};
+      if (!pcall(th, func_ref(recs[ri].mod, I, (uint32_t) d->start), a, NULL, why)) return 0;
+    }
+  }
+  th->inst[ri] = I;
+  return 1;
+}
+
+/* ── a def's publication (ABI §4) ────────────────────────────────────────────────────────────────────────────── */
+static const vsmod_export *tbl_export(thr_t *th) {
+  if (!th->has_image) return NULL;
+  const vsmod_export *x = img_find("tbl");
+  return x && x->kind == VSMOD_TABLE ? x : NULL;
+}
+/* its row R, once (on the loading thread): the image's vr-row-alloc(base), base = tbl's declared minimum / 4 */
+static int row_alloc(thr_t *th, int ri, const vsmod_export *tx) {
+  pthread_mutex_lock(&rec_mu);
+  if (recs[ri].row < 0) {
+    const vs_ref *alloc = img_func("vr-row-alloc");
+    if (alloc) {
+      int64_t a[MAXARG] = {(int32_t) (img_mod->d->table_min[tx->index] / 4)};
+      uint64_t v = 0;
+      char *w = NULL;
+      if (pcall(th, alloc, a, &v, &w)) recs[ri].row = (int32_t) v;
+      free(w);
+    }
+  }
+  int R = recs[ri].row;
+  pthread_mutex_unlock(&rec_mu);
+  return R;
+}
+static int tbl_reach(thr_t *th, int id, int ri, vs_table *t, int R) {
+  uint64_t need = 4 * (uint64_t) R + 4;
+  if (t->size < need && vs_table_grow(img_I, t, (uint32_t) (need - t->size), NULL) < 0) {
+    row("X %d %d %d 0 0 0 load grow failed to grow table by `%llu`", id, th->tid, recs[ri].k, (unsigned long long) (need - t->size));
+    return 0;
+  }
+  return 1;
+}
+/* THE LOADED-RECORD REGISTRY's entry: vr-row-record(k, R) once, on the loading thread (vs-embed.c table_fill) */
+static void row_record(thr_t *th, int id, int ri, int R, int quiet_absent) {
+  if (recs[ri].recorded) return;
+  recs[ri].recorded = 1;
+  const vs_ref *rr = img_func("vr-row-record");
+  if (!rr) {
+    static int said;
+    if (!said && !quiet_absent) { said = 1; fprintf(stderr, "vs-embed-native: image exports no vr-row-record — loaded rows unrecorded (producer 8 (a) off)\n"); }
+    return;
+  }
+  int64_t a[MAXARG] = {recs[ri].k, R};
+  uint64_t v = 0;
+  char *w = NULL;
+  if (!pcall(th, rr, a, &v, &w)) { row("X %d %d %d 0 0 0 load row-record %s", id, th->tid, recs[ri].k, w); free(w); }
+  else if ((int32_t) v != R) row("X %d %d %d 0 0 0 load row-record %d", id, th->tid, recs[ri].k, (int32_t) v);
+}
+static int table_fill(thr_t *th, int id, int ri) {
+  const vsmod_export *d0 = export_find(recs[ri].mod, "invoke.d0");
+  if (!d0 || d0->kind != VSMOD_FUNC) return 0;
+  const vsmod_export *tx = tbl_export(th);
+  if (!tx) { row("X %d %d %d 0 0 0 load no-tbl", id, th->tid, recs[ri].k); return 0; }
+  int R = row_alloc(th, ri, tx);
+  if (R < 0) { row("X %d %d %d 0 0 0 load no-row", id, th->tid, recs[ri].k); return 0; }
+  vs_table *t = img_I->tables[tx->index];
+  if (!tbl_reach(th, id, ri, t, R)) return 0;
+  for (int j = 0; j < 4; j++) {
+    char nm[16];
+    snprintf(nm, sizeof nm, "invoke.d%d", j);
+    const vsmod_export *x = export_find(recs[ri].mod, nm);
+    if (!x || x->kind != VSMOD_FUNC) continue;
+    t->e[4 * (uint64_t) R + j] = func_ref(recs[ri].mod, th->inst[ri], x->index);
+  }
+  row_record(th, id, ri, R, 0);
+  return 1;
+}
+/* THE KERNEL ROW (vs-embed.c kern_fill): 4R+0 the defn at its own type; 4R+1..3 stay null */
+static int kern_fill(thr_t *th, int id, int ri) {
+  const vsmod_export *fx = NULL;
+  for (uint32_t i = 0; i < recs[ri].mod->d->nexports && !fx; i++)
+    if (recs[ri].mod->d->exports[i].kind == VSMOD_FUNC) fx = &recs[ri].mod->d->exports[i];
+  if (!fx) { row("X %d %d %d 0 0 0 load no-function-export", id, th->tid, recs[ri].k); return 0; }
+  const vsmod_export *tx = tbl_export(th);
+  if (!tx) { row("X %d %d %d 0 0 0 load no-tbl", id, th->tid, recs[ri].k); return 0; }
+  int R = row_alloc(th, ri, tx);
+  if (R < 0) { row("X %d %d %d 0 0 0 load no-row", id, th->tid, recs[ri].k); return 0; }
+  vs_table *t = img_I->tables[tx->index];
+  if (!tbl_reach(th, id, ri, t, R)) return 0;
+  t->e[4 * (uint64_t) R] = func_ref(recs[ri].mod, th->inst[ri], fx->index);
+  if (th->tid == 0) row_record(th, id, ri, R, 1);
+  return 1;
+}
+static int32_t last_form_value;
+static int last_form_ran;
+/* a load on one thread (vs-embed.c load_on): instantiate, fill the row, run a form record once on the loading thread */
+static void load_on(thr_t *th, int id, int ri) {
+  if (th->have[ri]) return;
+  int nstub = 0;
+  char *why = NULL;
+  long long t0 = now_ns();
+  if (!rec_instantiate(th, ri, &nstub, &why)) {
+    row("X %d %d %d 0 0 0 load %s", id, th->tid, recs[ri].k, why);
+    free(why);
+    return;
+  }
+  long long t1 = now_ns();
+  th->have[ri] = 1;
+  int filled = recs[ri].kernel ? kern_fill(th, id, ri) : table_fill(th, id, ri);
+  const char *st = "held";
+  char *tw = NULL;
+  if (recs[ri].nparams == 0 && recs[ri].kind != 1 && recs[ri].kind != 5 && th->tid == 0 && !recs[ri].kernel) {
+    const vsmod_export *x = export_find(recs[ri].mod, "$entry");
+    int64_t a[MAXARG] = {0};
+    uint64_t v = 0;
+    last_exn_word = 0;
+    if (pcall(th, func_ref(recs[ri].mod, th->inst[ri], x->index), a, &v, &tw)) {
+      st = "ran";
+      last_form_value = (int32_t) v;
+      last_form_ran = 1;
+    } else {
+      st = "ran-trapped";
+      if ((uint32_t) last_exn_word > 65535) { last_form_value = (int32_t) ((uint32_t) last_exn_word | 0x80000000u); last_form_ran = 1; }
+    }
+  }
+  char rw[40] = "";
+  if (filled) snprintf(rw, sizeof rw, " row=%d%s", recs[ri].row, recs[ri].kernel ? " kernel" : "");
+  row("L %d %d %d %lld %lld %d %d:%s%s%s%s", id, th->tid, recs[ri].k, recs[ri].compile_ns / 1000, (t1 - t0) / 1000, nstub,
+      recs[ri].nparams, st, tw ? " " : "", tw ? tw : "", rw);
+  free(tw);
+}
+static void call_on(thr_t *th, int id, int ri, int argc, const int32_t *argv) {
+  if (!th->have[ri]) { row("X %d %d %d 0 0 0 call not-loaded-on-thread", id, th->tid, recs[ri].k); return; }
+  const vsmod_export *x = export_find(recs[ri].mod, "$entry");
+  if (!x || x->kind != VSMOD_FUNC) { row("X %d %d %d 0 0 0 call no-$entry", id, th->tid, recs[ri].k); return; }
+  const vs_ref *r = func_ref(recs[ri].mod, th->inst[ri], x->index);
+  char res = 0;
+  int np = sig_ints(r->sig, &res);
+  if (np != argc) {
+    /* wasmtime refuses a call with the wrong number of arguments before it runs */
+    row("X %d %d %d 0 0 0 call expected %d arguments, got %d", id, th->tid, recs[ri].k, np, argc);
+    return;
+  }
+  int64_t a[MAXARG] = {0};
+  for (int i = 0; i < argc; i++) a[i] = argv[i];
+  uint64_t v = 0;
+  char *w = NULL;
+  long long t0 = now_ns();
+  int ok = pcall(th, r, a, &v, &w);
+  long long t1 = now_ns();
+  if (!ok) { row("X %d %d %d %lld 0 0 call %s", id, th->tid, recs[ri].k, t1 - t0, w); free(w); return; }
+  row("R %d %d %d %d %lld 0 -", id, th->tid, recs[ri].k, (int32_t) v, t1 - t0);
+}
+/* a call of kernel record ri THROUGH ITS ROW: tbl[4R+0] at its own type (an i64 parameter takes the word sign-extended) */
+static void kcall_on(thr_t *th, int id, int ri, int argc, const int32_t *argv) {
+  if (!th->have[ri] || recs[ri].row < 0) { row("X %d %d %d 0 0 0 kcall not-loaded-on-thread", id, th->tid, recs[ri].k); return; }
+  const vsmod_export *tx = tbl_export(th);
+  if (!tx) { row("X %d %d %d 0 0 0 kcall no-tbl", id, th->tid, recs[ri].k); return; }
+  vs_table *t = img_I->tables[tx->index];
+  uint64_t e = 4 * (uint64_t) recs[ri].row;
+  const vs_ref *r = e < t->size ? t->e[e] : NULL;
+  if (!r) { row("X %d %d %d 0 0 0 kcall empty-row %d", id, th->tid, recs[ri].k, recs[ri].row); return; }
+  char res = 0;
+  int np = sig_ints(r->sig, &res);
+  if (np < 0) { row("X %d %d %d 0 0 0 kcall unsupported-type", id, th->tid, recs[ri].k); return; }
+  if (np != argc || np > MAXARG) { row("X %d %d %d 0 0 0 kcall arity %d", id, th->tid, recs[ri].k, np); return; }
+  int64_t a[MAXARG] = {0};
+  for (int i = 0; i < np; i++) a[i] = argv[i];
+  uint64_t v = 0;
+  char *w = NULL;
+  long long t0 = now_ns();
+  int ok = pcall(th, r, a, &v, &w);
+  long long t1 = now_ns();
+  if (!ok) { row("X %d %d %d %lld 0 0 kcall %s", id, th->tid, recs[ri].k, t1 - t0, w); free(w); return; }
+  long long word = res == 'i' ? (long long) (int32_t) v : res == 'l' ? (long long) (int64_t) v : 0;
+  row("R %d %d %d %lld %lld %d kernel", id, th->tid, recs[ri].k, word, t1 - t0, recs[ri].row);
+}
+
+/* ── jobs: work a thread runs on itself (the session thread: at its read point) ──────────────────────────────── */
+typedef struct job {
+  int op;                      /* 1 load · 2 call · 3 quit · 5 kcall */
+  int id, ri, argc;
+  int32_t argv[MAXARG];
+  int done;
+  struct job *next;
+} job_t;
+typedef struct {
+  pthread_mutex_t mu;
+  pthread_cond_t cv, done_cv;
+  job_t *head, *tail;
+} jq_t;
+static void jq_init(jq_t *q) {
+  pthread_mutex_init(&q->mu, NULL);
+  pthread_cond_init(&q->cv, NULL);
+  pthread_cond_init(&q->done_cv, NULL);
+  q->head = q->tail = NULL;
+}
+static void jq_push_wait(jq_t *q, job_t *j) {
+  pthread_mutex_lock(&q->mu);
+  j->next = NULL;
+  if (q->tail) q->tail->next = j; else q->head = j;
+  q->tail = j;
+  pthread_cond_broadcast(&q->cv);
+  while (!j->done) pthread_cond_wait(&q->done_cv, &q->mu);
+  pthread_mutex_unlock(&q->mu);
+}
+static job_t *jq_take_locked(jq_t *q) {
+  job_t *j = q->head;
+  if (j) { q->head = j->next; if (!q->head) q->tail = NULL; }
+  return j;
+}
+
+/* ── the session thread: the image, its fd 0, its fd 1 ──────────────────────────────────────────────────────── */
+static thr_t session_thr;
+static jq_t sjq;                              /* session jobs; its mutex also guards the input buffer */
+static uint8_t *inbuf;
+static size_t in_len, in_cap, in_off;
+static int in_closed;
+static int image_exit = -1;
+static pthread_mutex_t rows_mu = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t rows_cv = PTHREAD_COND_INITIALIZER;
+static char linebuf[1 << 16];
+static size_t linelen;
+static int want_id = -1, got_term;
+static char want_tags[4];
+static int last_nrec, cur_first_k = -1;
+static int req_fed, exec_load_abi, req_nrec0;
+static void line_byte(unsigned char c) {
+  if (c != '\n') { if (linelen < sizeof linebuf - 1) linebuf[linelen++] = c; return; }
+  linebuf[linelen] = 0;
+  row("%s", linebuf);
+  pthread_mutex_lock(&rows_mu);
+  int f[7] = {0};
+  char tag = linebuf[0];
+  if (linelen > 2) sscanf(linebuf + 2, "%d %d %d %d %d %d", &f[0], &f[1], &f[2], &f[3], &f[4], &f[5]);
+  if (tag == 'V' && f[0] == want_id && cur_first_k < 0) cur_first_k = f[3];
+  if (f[0] == want_id && (tag == 'D' || tag == 'I') && strchr(want_tags, tag)) last_nrec = f[5];
+  pthread_mutex_unlock(&rows_mu);
+  linelen = 0;
+}
+/* THE BRIDGE FRAME (vs.host, boot.vs ses_exec): `ESC _ vshost SP <json> ESC \` on fd 1, held for the next read of fd 0 */
+static unsigned char framebuf[1 << 16];
+static size_t framelen;
+static int in_frame;
+static char *pending_frame;
+static void stdout_bytes(const unsigned char *b, size_t n) {
+  for (size_t i = 0; i < n; i++) {
+    if (!in_frame && b[i] != 0x1b) { line_byte(b[i]); continue; }
+    if (!in_frame) { in_frame = 1; framelen = 0; }
+    if (framelen < sizeof framebuf) framebuf[framelen++] = b[i];
+    int full = framelen == sizeof framebuf;
+    if (!full && !(framelen >= 2 && framebuf[framelen - 2] == 0x1b && framebuf[framelen - 1] == '\\')) continue;
+    in_frame = 0;
+    if (!full && framelen > 11 && !memcmp(framebuf, "\x1b_vshost ", 9)) {
+      free(pending_frame);
+      pending_frame = strndup((const char *) framebuf + 9, framelen - 11);
+    } else for (size_t k = 0; k < framelen; k++) line_byte(framebuf[k]);
+  }
+}
+/* the image's fd_write: fd 1 is the rows (above), every other fd WASI's own (vs-load's) */
+static int32_t img_fd_write(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t done_p) {
+  if (fd != 1) return w_fd_write(I, fd, iov, n, done_p);
+  uint32_t total = 0;
+  for (int32_t k = 0; k < n; k++) {
+    uint32_t v = (uint32_t) iov + 8u * (uint32_t) k;
+    if (!span(I, v, 8)) return E_INVAL;
+    uint32_t p = get32(I, v), l = get32(I, v + 4);
+    if (!span(I, p, l)) return E_INVAL;
+    stdout_bytes(I->mem + p, l);
+    total += l;
+  }
+  if (!span(I, (uint32_t) done_p, 4)) return E_INVAL;
+  put32(I, (uint32_t) done_p, total);
+  return E_SUCCESS;
+}
+/* the image's environment: the embedder's own (vs-embed inherits it: wasi_config_inherit_env) */
+static int32_t img_environ_sizes_get(vs_inst *I, int32_t count_p, int32_t size_p) {
+  uint32_t c = 0, s = 0;
+  for (char **e = environ; *e; e++) { c++; s += (uint32_t) strlen(*e) + 1; }
+  if (!span(I, (uint32_t) count_p, 4) || !span(I, (uint32_t) size_p, 4)) return E_INVAL;
+  put32(I, (uint32_t) count_p, c);
+  put32(I, (uint32_t) size_p, s);
+  return E_SUCCESS;
+}
+static int32_t img_environ_get(vs_inst *I, int32_t ptrs, int32_t buf) {
+  uint32_t p = (uint32_t) ptrs, b = (uint32_t) buf;
+  for (char **e = environ; *e; e++) {
+    uint32_t n = (uint32_t) strlen(*e) + 1;
+    if (!span(I, p, 4) || !span(I, b, n)) return E_INVAL;
+    put32(I, p, b);
+    memcpy(I->mem + b, *e, n);
+    p += 4;
+    b += n;
+  }
+  return E_SUCCESS;
+}
+
+/* ── the delta frame under --exec-load abi (vs-embed.c serve_frame, the abi flavor): the request's records loaded by
+ * the ABI, record by record, in THE LINK's order; the answer the last form record's word ── */
+static char *delta_error(const char *rid, const char *why) {
+  char *w = strdup(why);
+  for (char *s = w; *s; s++) if (*s == '"' || *s == '\\' || *s == '\n') *s = ' ';
+  row("Q %s 0 0 0 0 0 delta-error %s", rid, w);
+  char *a = NULL;
+  if (asprintf(&a, "{\"t\":\"ans\",\"r\":%s,\"error\":\"%s\"}\n", rid, w) < 0) a = NULL;
+  free(w);
+  return a;
+}
+static int rec_uleb(const uint8_t *b, size_t n, size_t *o, uint32_t *v) {
+  uint32_t r = 0;
+  int sh = 0;
+  while (*o < n && sh < 35) {
+    uint8_t x = b[(*o)++];
+    r |= (uint32_t) (x & 0x7f) << sh;
+    sh += 7;
+    if (!(x & 0x80)) { *v = r; return 1; }
+  }
+  return 0;
+}
+static int stream_records(const char *stream, int *ks, int *kinds, int max) {
+  char path[8192];
+  snprintf(path, sizeof path, "%s/%s", host_dir, stream);
+  size_t n;
+  uint8_t *b = read_file(path, &n);
+  if (!b) return -1;
+  size_t o = 0;
+  int cnt = 0;
+  uint32_t tag = 0, v, l;
+  while (rec_uleb(b, n, &o, &tag) && tag == 5) {
+    uint32_t i, kind;
+    if (!rec_uleb(b, n, &o, &i) || !rec_uleb(b, n, &o, &tag) || tag != 1 || !rec_uleb(b, n, &o, &v) || !rec_uleb(b, n, &o, &kind) ||
+        !rec_uleb(b, n, &o, &l) || (o += l) > n || !rec_uleb(b, n, &o, &v)) { free(b); return -1; }
+    for (uint32_t j = 0, nl = v; j < nl; j++)
+      if (!rec_uleb(b, n, &o, &v) || !rec_uleb(b, n, &o, &l) || (o += l) > n) { free(b); return -1; }
+    if (!rec_uleb(b, n, &o, &v)) { free(b); return -1; }
+    if (cnt < max) { kinds[cnt] = (int) kind; ks[cnt++] = (int) i; }
+  }
+  free(b);
+  return tag == 2 ? cnt : -1;
+}
+static char *serve_frame(char *json) {
+  char *tok[8] = {0};
+  int nt = 0;
+  char *s = json;
+  if (*s == '[') s++;
+  char *e = strrchr(s, ']');
+  if (e) *e = 0;
+  for (char *t = strtok(s, ","); t && nt < 8; t = strtok(NULL, ",")) {
+    while (*t == ' ') t++;
+    size_t l = strlen(t);
+    if (l >= 2 && t[0] == '"' && t[l - 1] == '"') { t[l - 1] = 0; t++; }
+    tok[nt++] = t;
+  }
+  const char *rid = nt > 0 ? tok[0] : "0";
+  if (nt < 6 || strcmp(tok[1], "session") || strcmp(tok[2], "delta")) {
+    char w[160];
+    snprintf(w, sizeof w, "no host serves op %s/%s", nt > 1 ? tok[1] : "", nt > 2 ? tok[2] : "");
+    return delta_error(rid, w);
+  }
+  if (!exec_load_abi) return delta_error(rid, "the native embedder serves the delta by the ABI only (--exec-load abi)");
+  const char *stream = tok[3];
+  long long t0 = now_ns();
+  static int ks[MAXREC], kinds[MAXREC];
+  int id = atoi(rid), cnt = stream_records(stream, ks, kinds, MAXREC), from = cnt >= 0;
+  if (cnt < 0) {
+    int k0 = cur_first_k;
+    cnt = k0 >= 0 ? last_nrec - req_nrec0 : 0;
+    for (int j = 0; j < cnt && j < MAXREC; j++) { ks[j] = k0 + j; kinds[j] = -1; }
+  }
+  last_form_ran = 0;
+  for (int pass = 0; pass < 2; pass++)
+    for (int j = 0; j < cnt; j++) {
+      if ((kinds[j] == 1 || kinds[j] == 5) != (pass == 0) && kinds[j] >= 0) continue;
+      if (kinds[j] < 0 && pass == 0) continue;
+      char *w = NULL;
+      int ri = rec_compile(ks[j], &w);
+      if (ri < 0) { char *a = delta_error(rid, w ? w : "compile"); free(w); return a; }
+      if (kinds[j] >= 0) recs[ri].kind = kinds[j];
+      load_on(&session_thr, id, ri);
+    }
+  long long t1 = now_ns();
+  const vsmod_export *tx = tbl_export(&session_thr);
+  uint64_t tsz = tx ? img_I->tables[tx->index]->size : 0;
+  uint32_t v = last_form_ran ? (uint32_t) last_form_value : 0;
+  row("Q %s 0 %lld 0 0 %u abi modules %d %s", rid, (t1 - t0) / 1000, v, cnt, from ? "stream" : "window");
+  char *a = NULL;
+  if (asprintf(&a, "{\"t\":\"ans\",\"r\":%s,\"v\":[%u,%llu]}\n", rid, v, (unsigned long long) tsz) < 0) a = NULL;
+  return a;
+}
+
+/* THE READ POINT: the image's fd_read. fd 0 is this embedder's — the session waits here for its next request, and
+ * loads and calls run here, on the image's thread, between two requests; every other fd is WASI's own (vs-load's) */
+static int32_t img_fd_read(vs_inst *I, int32_t fd, int32_t iovs_p, int32_t niov, int32_t pn) {
+  if (fd != 0) return w_fd_read(I, fd, iovs_p, niov, pn);
+  if (pending_frame) {
+    char *fr = pending_frame;
+    pending_frame = NULL;
+    char *ans = serve_frame(fr);
+    free(fr);
+    if (!ans) ans = strdup("{\"t\":\"ans\",\"r\":0,\"error\":\"the host ran out of memory\"}\n");
+    size_t an = strlen(ans);
+    pthread_mutex_lock(&sjq.mu);
+    size_t rest = in_len - in_off;
+    uint8_t *nb = malloc(an + rest + 4096);
+    memcpy(nb, ans, an);
+    if (rest) memcpy(nb + an, inbuf + in_off, rest);
+    free(inbuf);
+    inbuf = nb;
+    in_off = 0;
+    in_len = an + rest;
+    in_cap = an + rest + 4096;
+    pthread_mutex_unlock(&sjq.mu);
+    free(ans);
+  }
+  pthread_mutex_lock(&sjq.mu);
+  for (;;) {
+    job_t *j;
+    while ((j = jq_take_locked(&sjq))) {
+      pthread_mutex_unlock(&sjq.mu);
+      if (j->op == 1) load_on(&session_thr, j->id, j->ri);
+      else if (j->op == 2) call_on(&session_thr, j->id, j->ri, j->argc, j->argv);
+      else if (j->op == 5) kcall_on(&session_thr, j->id, j->ri, j->argc, j->argv);
+      pthread_mutex_lock(&sjq.mu);
+      j->done = 1;
+      pthread_cond_broadcast(&sjq.done_cv);
+    }
+    if (in_off < in_len || in_closed) break;
+    if (req_fed) {
+      req_fed = 0;
+      pthread_mutex_lock(&rows_mu);
+      got_term = 1;
+      pthread_cond_broadcast(&rows_cv);
+      pthread_mutex_unlock(&rows_mu);
+    }
+    pthread_cond_wait(&sjq.cv, &sjq.mu);
+  }
+  uint32_t total = 0;
+  for (int32_t i = 0; i < niov && in_off < in_len; i++) {
+    uint32_t v = (uint32_t) iovs_p + 8u * (uint32_t) i;
+    if (!span(I, v, 8)) break;
+    uint32_t p = get32(I, v), l = get32(I, v + 4);
+    if (!span(I, p, l)) break;
+    size_t take = in_len - in_off < l ? in_len - in_off : l;
+    memcpy(I->mem + p, inbuf + in_off, take);
+    in_off += take;
+    total += (uint32_t) take;
+  }
+  pthread_mutex_unlock(&sjq.mu);
+  if (!span(I, (uint32_t) pn, 4)) return E_INVAL;
+  put32(I, (uint32_t) pn, total);
+  return E_SUCCESS;
+}
+static void feed(const void *b, size_t n, int close_after) {
+  pthread_mutex_lock(&sjq.mu);
+  if (in_len + n > in_cap) { in_cap = (in_len + n) * 2 + 4096; inbuf = realloc(inbuf, in_cap); }
+  if (n) memcpy(inbuf + in_len, b, n);
+  in_len += n;
+  if (close_after) in_closed = 1;
+  pthread_cond_broadcast(&sjq.cv);
+  pthread_mutex_unlock(&sjq.mu);
+}
+/* the image's imports: WASI (vs-load's), with fd_read, fd_write and the environment shadowed (above) */
+static int img_bind(void *ctx, const module *m, vs_inst *I, const vsmod_import *im, uint32_t kidx, char **why) {
+  (void) ctx;
+  (void) m;
+  if (im->kind == VSMOD_FUNC && !strcmp(im->module, WASI)) {
+    void *fn = NULL;
+    if (!strcmp(im->name, "fd_read") && !strcmp(im->sig, "iiii:i")) fn = (void *) img_fd_read;
+    else if (!strcmp(im->name, "fd_write") && !strcmp(im->sig, "iiii:i")) fn = (void *) img_fd_write;
+    else if (!strcmp(im->name, "environ_sizes_get") && !strcmp(im->sig, "ii:i")) fn = (void *) img_environ_sizes_get;
+    else if (!strcmp(im->name, "environ_get") && !strcmp(im->sig, "ii:i")) fn = (void *) img_environ_get;
+    else fn = wasi_fn(im);
+    if (fn) { I->fimp[kidx] = (vs_ref) {vs_sigcode(im->sig), fn, I}; return 1; }
+  }
+  if (asprintf(why, "the image's import %s.%s (%s) has no binding", im->module, im->name, im->sig) < 0) *why = strdup("unbound import");
+  return 0;
+}
+static void *session_main(void *arg) {
+  (void) arg;
+  thr_t *th = &session_thr;
+  thread_enter(th);
+  int code = 0;
+  if (setjmp(th->host.t.exit_frame) == 0) {
+    th->host.armed = 1;
+    if (img_mod->d->init) img_mod->d->init(img_I);
+    if (img_mod->d->start >= 0) {
+      const vs_ref *r = func_ref(img_mod, img_I, (uint32_t) img_mod->d->start);
+      ((void (*)(vs_inst *)) r->fn)(r->inst);
+    }
+    const vs_ref *st = img_func("_start");
+    if (st) ((void (*)(vs_inst *)) st->fn)(st->inst);
+    th->host.t.exit_code = 0;
+  } else if (th->host.trapped) {
+    char *t = trap_text(th->host.trap);
+    fprintf(stderr, "vs-embed-native: image trapped: %s\n", t);
+    free(t);
+  }
+  th->host.armed = 0;
+  code = th->host.t.exit_code;
+  pthread_mutex_lock(&rows_mu);
+  image_exit = code;
+  got_term = 1;
+  pthread_cond_broadcast(&rows_cv);
+  pthread_mutex_unlock(&rows_mu);
+  return NULL;
+}
+static size_t guest_stack(void) {
+  const char *mb = getenv("VS_LOAD_STACK_MB");
+  return (size_t) (mb ? strtoul(mb, 0, 10) : 1024) << 20;
+}
+static pthread_t spawn_big(void *(*fn)(void *), void *arg) {
+  pthread_attr_t at;
+  pthread_attr_init(&at);
+  pthread_attr_setstacksize(&at, guest_stack());
+  pthread_t t;
+  if (pthread_create(&t, &at, fn, arg)) die("pthread_create");
+  pthread_attr_destroy(&at);
+  return t;
+}
+
+/* ── worker threads (ABI §5): today's builder defines its memory, so a worker has no image instance — it instantiates
+ * the loaded records over the one memory (their legs stubs), as vs-embed's workers do ── */
+typedef struct { thr_t th; jq_t q; pthread_t pt; } worker_t;
+static worker_t *workers[MAXTHR];
+static int nworkers;
+static void *worker_main(void *arg) {
+  worker_t *w = arg;
+  thread_enter(&w->th);
+  pthread_mutex_lock(&w->q.mu);
+  for (;;) {
+    job_t *j;
+    while (!(j = jq_take_locked(&w->q))) pthread_cond_wait(&w->q.cv, &w->q.mu);
+    pthread_mutex_unlock(&w->q.mu);
+    int quit = j->op == 3;
+    if (j->op == 1) load_on(&w->th, j->id, j->ri);
+    else if (j->op == 2) call_on(&w->th, j->id, j->ri, j->argc, j->argv);
+    else if (j->op == 5) kcall_on(&w->th, j->id, j->ri, j->argc, j->argv);
+    pthread_mutex_lock(&w->q.mu);
+    j->done = 1;
+    pthread_cond_broadcast(&w->q.done_cv);
+    if (quit) break;
+  }
+  pthread_mutex_unlock(&w->q.mu);
+  return NULL;
+}
+static void run_job(int t, job_t *j) {
+  j->done = 0;
+  jq_push_wait(t == 0 ? &sjq : &workers[t - 1]->q, j);
+}
+
+/* ── the request loop (vs-embed.c serve) ─────────────────────────────────────────────────────────────────────── */
+static int read_full(FILE *f, void *b, size_t n) { return fread(b, 1, n, f) == n; }
+static int session_request(const char *op, int id, const char *payload, size_t n, const char *term) {
+  char hdr[128];
+  int hn = snprintf(hdr, sizeof hdr, "%s %d %zu\n", op, id, n);
+  pthread_mutex_lock(&rows_mu);
+  want_id = id;
+  got_term = 0;
+  cur_first_k = -1;
+  snprintf(want_tags, sizeof want_tags, "%s", term);
+  pthread_mutex_unlock(&rows_mu);
+  int nrec0 = last_nrec;
+  req_nrec0 = nrec0;
+  pthread_mutex_lock(&sjq.mu);
+  if (in_len + hn + n > in_cap) { in_cap = (in_len + hn + n) * 2 + 4096; inbuf = realloc(inbuf, in_cap); }
+  memcpy(inbuf + in_len, hdr, hn);
+  if (n) memcpy(inbuf + in_len + hn, payload, n);
+  in_len += hn + n;
+  if (!strcmp(op, "quit")) in_closed = 1;
+  req_fed = 1;
+  pthread_cond_broadcast(&sjq.cv);
+  pthread_mutex_unlock(&sjq.mu);
+  pthread_mutex_lock(&rows_mu);
+  while (!got_term) pthread_cond_wait(&rows_cv, &rows_mu);
+  pthread_mutex_unlock(&rows_mu);
+  return nrec0;
+}
+static int parse_words(const char *s, int32_t *w, int max) {
+  int n = 0;
+  char *e;
+  while (n < max) {
+    long v = strtol(s, &e, 10);
+    if (e == s) break;
+    w[n++] = (int32_t) v;
+    s = e;
+  }
+  return n;
+}
+static void load_everywhere(int id, int ri) {
+  job_t j = {.op = 1, .id = id, .ri = ri};
+  run_job(0, &j);
+  for (int t = 0; t < nworkers; t++) { job_t w = {.op = 1, .id = id, .ri = ri}; run_job(t + 1, &w); }
+}
+static void serve(void) {
+  char line[256];
+  while (fgets(line, sizeof line, stdin)) {
+    char op[16];
+    int id = 0;
+    size_t n = 0;
+    if (sscanf(line, "%15s %d %zu", op, &id, &n) != 3) { fprintf(stderr, "vs-embed-native: bad request line\n"); continue; }
+    char *p = malloc(n + 1);
+    if (n && !read_full(stdin, p, n)) { free(p); break; }
+    p[n] = 0;
+    long long t0 = now_ns();
+    if (!strcmp(op, "ecall")) {
+      int32_t a[MAXARG];
+      char *nl = strchr(p, '\n');
+      if (!nl) { row("X %d 0 0 0 0 0 ecall no-source", id); free(p); continue; }
+      *nl = 0;
+      int got = parse_words(p, a, MAXARG);
+      int argc = got > 0 ? a[0] : 0;
+      if (argc > MAXARG - 1) argc = MAXARG - 1;
+      const char *src = nl + 1;
+      int k0 = session_request("eval", id, src, n - (src - p), "DE");
+      long long t1 = now_ns();
+      int cnt = last_nrec - k0, last = -1;
+      k0 = cur_first_k >= 0 ? cur_first_k : k0;
+      int k1 = k0 + (cnt > 0 ? cnt : 0);
+      for (int k = k0; k < k1; k++) {
+        char *why = NULL;
+        int ri = rec_compile(k, &why);
+        if (ri < 0) { row("X %d 0 %d 0 0 0 load %s", id, k, why); free(why); continue; }
+        load_everywhere(id, ri);
+        if (recs[ri].nparams == argc) last = ri;
+      }
+      long long t2 = now_ns();
+      if (last >= 0) { job_t j = {.op = 2, .id = id, .ri = last, .argc = argc}; memcpy(j.argv, a + 1, argc * 4); run_job(0, &j); }
+      long long t3 = now_ns();
+      row("D %d %d %lld %lld %lld %lld ecall", id, k1 - k0, (t1 - t0) / 1000, (t2 - t1) / 1000, (t3 - t2) / 1000, (t3 - t0) / 1000);
+    } else if (!strcmp(op, "kload") || !strcmp(op, "kecall")) {
+      int ec = !strcmp(op, "kecall");
+      char *nl = ec ? strchr(p, '\n') : NULL;
+      if (ec && !nl) { row("X %d 0 0 0 0 0 kecall no-source", id); free(p); continue; }
+      if (nl) *nl = 0;
+      char file[4096];
+      int off = 0;
+      if (sscanf(p, "%4095s%n", file, &off) != 1) { row("X %d 0 0 0 0 0 %s no-file", id, op); free(p); continue; }
+      int32_t a[MAXARG + 2];
+      int got = parse_words(p + off, a, MAXARG + 2);
+      int k = got > 0 ? a[0] : -1, argc = got > 1 ? a[1] : 0;
+      long long t1 = t0;
+      if (ec) { const char *src = nl + 1; session_request("eval", id, src, n - (src - p), "DE"); t1 = now_ns(); }
+      char *why = NULL;
+      int ri = got > 0 ? kern_compile(file, k, &why) : -1;
+      if (ri < 0) { row("X %d 0 %d 0 0 0 load %s", id, k, why ? why : "no-k"); free(why); }
+      else load_everywhere(id, ri);
+      long long t2 = now_ns();
+      if (ec && ri >= 0) {
+        job_t j = {.op = 5, .id = id, .ri = ri, .argc = argc < MAXARG ? argc : MAXARG};
+        memcpy(j.argv, a + 2, j.argc * 4);
+        run_job(0, &j);
+      }
+      long long t3 = now_ns();
+      row("D %d %d %lld %lld %lld %lld %s", id, ri >= 0, (t1 - t0) / 1000, (t2 - t1) / 1000, (t3 - t2) / 1000, (t3 - t0) / 1000, op);
+    } else if (!strcmp(op, "kcall")) {
+      int32_t a[MAXARG + 1];
+      int got = parse_words(p, a, MAXARG + 1);
+      int ri = -1;
+      for (int i = 0; i < nrecs; i++) if (recs[i].k == (got > 0 ? a[0] : -1) && recs[i].kernel) ri = i;
+      if (ri < 0) row("X %d 0 %d 0 0 0 kcall no-such-kernel-record", id, got > 0 ? a[0] : -1);
+      else { job_t j = {.op = 5, .id = id, .ri = ri, .argc = got - 1}; memcpy(j.argv, a + 1, j.argc * 4); run_job(0, &j); }
+      row("D %d 0 0 0 0 %lld kcall", id, (now_ns() - t0) / 1000);
+    } else if (!strcmp(op, "call") || !strcmp(op, "xcall")) {
+      int32_t a[MAXARG + 2];
+      int got = parse_words(p, a, MAXARG + 2), x = !strcmp(op, "xcall");
+      int t = x ? a[0] : 0, k = a[x];
+      int ri = -1;
+      for (int i = 0; i < nrecs; i++) if (recs[i].k == k) ri = i;
+      if (ri < 0 || t < 0 || t > nworkers) row("X %d %d %d 0 0 0 %s no-such-record-or-thread", id, t, k, op);
+      else { job_t j = {.op = 2, .id = id, .ri = ri, .argc = got - 1 - x}; memcpy(j.argv, a + 1 + x, j.argc * 4); run_job(t, &j); }
+      row("D %d 0 0 0 0 %lld %s", id, (now_ns() - t0) / 1000, op);
+    } else if (!strcmp(op, "spawn")) {
+      if (nworkers == MAXTHR) { row("X %d 0 0 0 0 0 spawn too-many-threads", id); free(p); continue; }
+      worker_t *w = calloc(1, sizeof *w);
+      w->th.tid = nworkers + 1;
+      jq_init(&w->q);
+      workers[nworkers++] = w;
+      w->pt = spawn_big(worker_main, w);
+      for (int i = 0; i < nrecs; i++) { job_t j = {.op = 1, .id = id, .ri = i}; run_job(w->th.tid, &j); }
+      row("D %d %d 0 0 0 %lld spawn", id, w->th.tid, (now_ns() - t0) / 1000);
+    } else {
+      const char *term = !strcmp(op, "stat") ? "S" : !strcmp(op, "inst") ? "IE" : "D";
+      session_request(op, id, p, n, term);
+      if (!strcmp(op, "quit")) { free(p); break; }
+    }
+    free(p);
+    if (image_exit >= 0) break;
+  }
+}
+
+int main(int argc, char **argv) {
+  if (argc == 4 && !strcmp(argv[1], "--emitd")) return emitd_main(argv[2], argv[3]);
+  const char *so = getenv("VS_EMBED_NATIVE_SO"), *symtab = NULL;
+  const char *dirs[64];
+  int ndirs = 0, i = 1;
+  for (; i < argc; i++) {
+    if (!strcmp(argv[i], "--so") && i + 1 < argc) so = argv[++i];
+    else if (!strcmp(argv[i], "--symtab") && i + 1 < argc) symtab = argv[++i];
+    else if (!strcmp(argv[i], "--engine") && i + 1 < argc) snprintf(engine_path, sizeof engine_path, "%s", argv[++i]);
+    else if (!strcmp(argv[i], "--exec-load") && i + 1 < argc) exec_load_abi = !strcmp(argv[++i], "abi");
+    else if (!strcmp(argv[i], "--dir") && i + 1 < argc) { if (ndirs < 64) dirs[ndirs++] = argv[++i]; else ++i; }
+    else if (!strcmp(argv[i], "-W") && i + 1 < argc) ++i;   /* wasmtime's engine flags: natively always on */
+    else break;
+  }
+  if (i >= argc || !ndirs) {
+    fprintf(stderr, "usage: vs-embed-native [--so <image.so>] [--symtab <file>] [--engine <vs-engine>] [--exec-load abi]"
+                    " --dir <host>::<guest> [--dir …] <image.wasm> <argv…>\n");
+    return 2;
+  }
+  const char *image = argv[i];
+  long long t0 = now_ns();
+  toolchain_init(argv[0]);
+  /* the image's native build: --so, else the engine's cache law for <image.wasm> */
+  char sop[4500];
+  if (!so) {
+    char cmd[9000], key[200];
+    snprintf(cmd, sizeof cmd, "'%s' key '%s'", engine_path, image);
+    if (run_capture(cmd, key, sizeof key) != 0 || strlen(key) != 64) die("vs-engine key failed for the image");
+    snprintf(sop, sizeof sop, "%s/%s/m.so", cache_dir, key);
+    if (access(sop, R_OK)) {
+      fprintf(stderr, "vs-embed-native: no native build of %s at %s (vs-engine build %s, or --so)\n", image, sop, image);
+      return 1;
+    }
+    so = sop;
+  }
+  char st[4200];
+  if (!symtab) {
+    size_t l = strlen(image);
+    snprintf(st, sizeof st, "%.*s.symtab", (int) (l > 5 && !strcmp(image + l - 5, ".wasm") ? l - 5 : l), image);
+    symtab = st;
+  }
+  read_symtab(symtab);
+  fprintf(stderr, "vs-embed-native: %d leg rows, %d function rows from %s\n", nlegs, nfnrows, symtab);
+  /* WASI: stdio, then every --dir preopened in order (vs-load's fd table); the first is the loader's */
+  for (int k = 0; k < 3; k++) FD[k] = (wfd) {1, k, 0, 0};
+  for (int k = 0; k < ndirs; k++) {
+    char *spec = strdup(dirs[k]), *sep = strstr(spec, "::");
+    const char *guest = sep ? sep + 2 : spec;
+    if (sep) *sep = 0;
+    if (k == 0) snprintf(host_dir, sizeof host_dir, "%s", spec);
+    int h = open(spec, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (h < 0) { fprintf(stderr, "vs-embed-native: --dir %s: %s\n", spec, strerror(errno)); return 66; }
+    FD[fdnew(h, 1)].pre = guest;
+  }
+  int iargc = argc - i;
+  char **iav = malloc(sizeof(char *) * (iargc + 1));
+  iav[0] = "valuescript.wasm";
+  for (int k = 1; k < iargc; k++) iav[k] = argv[i + k];
+  iav[iargc] = NULL;
+  H.argc = iargc;
+  H.argv = iav;
+  long long t1 = now_ns();
+  img_mod = module_open(so);
+  if (!img_mod) return 70;
+  long long t2 = now_ns();
+  session_thr.tid = 0;
+  session_thr.has_image = 1;
+  session_thr.vt.host = &session_thr.host;
+  char *why = NULL;
+  img_I = inst_new(img_mod, &session_thr.vt, img_bind, NULL, &why);
+  if (!img_I) { fprintf(stderr, "vs-embed-native: instantiate image: %s\n", why); return 71; }
+  if (!img_I->memory || !img_I->memory->shared) die("the image defines no shared memory");
+  img_mem = img_I->memory;
+  long long t3 = now_ns();
+  fprintf(stderr, "vs-embed-native: image ready: toolchain %lld ms, dlopen %lld ms, instantiate %lld ms (%u functions)\n",
+          (t1 - t0) / 1000000, (t2 - t1) / 1000000, (t3 - t2) / 1000000, img_mod->d->nfuncs);
+  struct sigaction sa;
+  memset(&sa, 0, sizeof sa);
+  sa.sa_sigaction = on_fault;
+  sa.sa_flags = SA_ONSTACK | SA_SIGINFO | SA_NODEFER;
+  sigaction(SIGSEGV, &sa, 0);
+  sigaction(SIGBUS, &sa, 0);
+  jq_init(&sjq);
+  pthread_t sth = spawn_big(session_main, NULL);
+  serve();
+  feed("", 0, 1);
+  pthread_join(sth, NULL);
+  for (int t = 0; t < nworkers; t++) { job_t q = {.op = 3}; run_job(t + 1, &q); pthread_join(workers[t]->pt, NULL); }
+  if (emitd_in) fclose(emitd_in);
+  if (emitd_pid > 0) waitpid(emitd_pid, NULL, 0);
+  return image_exit < 0 ? 0 : image_exit;
+}
