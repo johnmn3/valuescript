@@ -2418,3 +2418,68 @@ their bounds on CP17 either; receipts /home/user/w/cp18/keep/meas-cp17.log, meas
    ~/.cache/vs-hosts/dev-image/a1e26109de831770-* and 9556c54e4560cc06-366658fcb03191dd. Drivers:
    specs/fold-fix/cohost-parfuse/cp8/land-cp18.sh, cp18-tests.sh, cp18-provenance.py, cp18-attr/. dprint: no config in this
    tree (it comes with the branch's lint merge, item 1), so this LOG is not dprint-formatted.
+
+## 2026-11-23 2:40–4:25 PM ET — streams 6 and 8 (one agent): stream 6 item 1 root-caused; stream 8's probe pair P8 measured
+
+Provenance: valuescript `claude/blissful-ritchie-cp130i` from `db433ce18`; atom.broker `claude/blissful-ritchie-cp130i`
+= b4ff5be + patches 0001–0006; JDK 21.0.13, node 24.22.3, wasmtime 45.0.1, wabt 1.0.39; a fresh box (nothing from the
+handovers' kept files survived).
+
+### Stream 6 — item 1 CLOSED at its producer (CORRECTION: not EveBackedVector's in-image behaviour)
+
+The in-image cohost seat was **retaken as `:clj`**: `cohost.shim` requires `cohost.hosts.auto`, which on a `:clj` reader
+loads `cohost.hosts.jvm`, whose top-level `install!` reset the `:teavm` adapter `hosts.teavm` had installed. As `:clj`,
+`boot!` wants the Eve fill and requires `cohost.memory-eve`; with 0004 EveBackedVector refused, the require failed inside
+`try-all` and the fill stayed off (221); with 0005 it compiled and core booted over Eve collections (166, 139 errors).
+Fix: `hosts/jvm.clj` installs only when no adapter is installed (atom.broker `8dec2a769` = patch 0006; cohost.cljc
+`af4b1be`). Cohost mini (wip25 step 3) per variant — `specs/sister/d1-cohost-mini.sh`:
+
+| variant                     | ADAPTER | battery | COHOST-EVAL | boot errors |
+| --------------------------- | ------- | ------- | ----------- | ----------- |
+| V0 0004                     | :clj    | 221/221 | 4/4         | 0           |
+| V5 0004+0005                | :clj    | 166/221 | 3/4         | 139         |
+| VP static Map.of only       | :clj    | 221/221 | 4/4         | 0           |
+| VR Comparator.reversed only | :clj    | 221/221 | 4/4         | 0           |
+| VF0 0004+0006               | :teavm  | 221/221 | 4/4         | 0           |
+| VF5 0004+0005+0006          | :teavm  | 221/221 | 4/4         | 0           |
+
+The JVM cohost preflight runs the body's own seat, so it was retaken too. With 0006 it censuses the seat's load:
+1422/1422 refused 0 (battery 221). With `cohost.memory-eve` required explicitly: 1525/1525 refused 0 with 0005,
+1518/1525 refused 7 without (the seven 0005 resolves). Full wip25 on 0005+0006: MINI 168, EVEFILL 13/13, OPEN 40/40,
+EXC 28/28, FNSIZES x3, DIVCHECK x2, COHOST-PAST-NS-EVAL YES, COHOST-EVAL 4/4, BATTERY 221/221, PREFLIGHT-REPL
+1372/1372; PREFLIGHT-COHOST FAIL only on its `1699` literal. **Open (operator):** the gate's target — 1525 with the
+explicit memory-eve require (recommended), or 1422 as written. Not edited. Item 2's sister image + sister tests: next.
+
+### Stream 8 — probe pair P8 (`specs/fold-fix/cohost-parfuse/cp8/probe-s8.sh`)
+
+The tip held 67 stale records (F2, A2, D3, W3-D and stream 8's edits over CP18's records) and kernel inputs past
+CP17's kernel, so P8 carries them all: kernel-rebuild K1 `cc4bbbed80e69ea2` (282 s; runtime.wasm = CP18's `cba89232`),
+ports re-encoded (boot 472→480, program_runtime 3017→3032, parity 3031/3031), harvest of seven corpus files (stale 0),
+records.py check 15,258 definitions · stale 0 · doubled 0, link 628 s, land: builder `d348c7de9fc30869`, core
+`0e45dc54ab27f5d9`, SPEED-GATE ratio 1.13 STOP (the tip's F2; CP18 measured 1.12 with F2) — pair complete, not installable.
+
+| check                       | CP18           | P8                                  |
+| --------------------------- | -------------- | ----------------------------------- |
+| with_redefs_reaches_callers | —              | pass                                |
+| analyzer_nonascii_name      | —              | pass                                |
+| qualified_macro_heads       | —              | pass                                |
+| pscr_agg (with-redefs row)  | 166/1          | pass                                |
+| door_tuple                  | 38/42          | 41/42 (meta :tag row, below)        |
+| pkt_a2_numbers              | 240/4          | walls 60 s; 240/4 at a 1800 s bound |
+| self-test                   | 87 ok · 1 FAIL | 84 ok · 4 FAIL (below)              |
+
+- **self-test**: `core link` ok on both. `user macro breadcrumb`: CP18 rc 3; P8 compiles, but the map carries only
+  `um.vs:7:*`, not `um.vs:5:3 inc2` — still open. `eval def / nil` and `test summary drift`: NEW on P8 — `(println "a")`
+  printed no newline: D2's `f_wline` gave fd_write two iovecs once, and wasmtime 45.0.1 writes one iovec a call
+  (`nwritten` 1, /home/user/w/iov/t.wat). Fixed (`a25f879ab`, loop on nwritten; logic checked as WAT) — proof rides the
+  next probe pair. `windowed compile`: ok on CP18 and P8's first run, FAIL once under load — not a defect claim.
+- **door_tuple** `(nil? (meta ^Stats [1.5 2 3 4]))` (TUP-2): JVM 1.12.0 answers `{:tag user.Stats}` (the :tag
+  evaluated: `(= Stats (:tag m))` true); VS answers `{:tag Stats}` (a symbol: analyzer.vs lit-meta-wrap's
+  meta-tag-quoted), and the typed-tuple arm does not fire on P8. Other literal meta matches JVM. Open (operator): TUP-2
+  and the :tag quoting both depart from the 2026-10-04 ruling "expression metadata as in Clojure".
+- **pkt_a2_numbers**' four rows are `hash` of numbers: the test expects Clojure's hasheq (= JVM); VS hashes by eve's
+  scheme (program_runtime.vs:4288, 13364: "Merkle Phase 2 … plan §1b", identical across VS / eve-JVM / eve-CLJS). Not a
+  slip — two decisions disagree; no persisted layout depends on it. core.vs:21039's header still claims Clojure's hash
+  (stale). Open (operator).
+- kernel-rebuild sourced no `art_sha_prime` (`87b11d636`): its symtab check died silently every rebuild.
+- Not yet run on P8: check-mesh-link (running), jolt compile_forms.
