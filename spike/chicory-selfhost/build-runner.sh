@@ -9,7 +9,7 @@
 #               gradle line this spike ran).
 # <p.wasm>      the contract program (SCOPE §0.4), compiled into the image as
 #               a class-path resource with add.wasm (D5).
-# env: OPT=1|2|3 (default 2, as build.sh), HEAP (default 4g), MAIN, SRCDIR
+# env: OPT=1|2|3 (default 2, as build.sh), HEAP (default 4g), MAIN, SRCDIR, PREBUILT
 #
 # The sister's build.sh steps, minus the Clojure-only ones (3 AOT, 4 INITS
 # recording: there is no Clojure in the runner), each marked with its
@@ -82,10 +82,37 @@ $JC -d "$WORK/c/gen" -cp "$L/asm-9.8.jar" $(find "$SIS/gen" -name '*.java')
 # (module-info.class and META-INF are not classes anything reaches; both jars
 # carry a root module-info.class, so unpacking both would overwrite one)
 say "app root: runner + Endive 1.2.0 classes"
-$JC --release 11 -d "$WORK/c/app" -cp "$CHICORY" $(find "$SRCDIR" -name '*.java')
+# PREBUILT=<dir>: classes copied into the app root before the sources compile against them (build.sh:123-131's
+# PREBUILT): here, a guest module that Endive's build-time compiler turned into JVM bytecode (STATUS.md, speed)
+if [ -n "${PREBUILT:-}" ]; then
+  say "copying prebuilt classes from $PREBUILT"
+  cp -r "$PREBUILT"/. "$WORK/c/app/"
+fi
+SRCS=()
+for d in $SRCDIR; do mapfile -t -O "${#SRCS[@]}" SRCS < <(find "$d" -name '*.java'); done
+$JC --release 11 -d "$WORK/c/app" -cp "$CHICORY:$WORK/c/app:$FORK_CP" "${SRCS[@]}"   # FORK_CP: org.teavm.interop for image-only sources
 for jar in "$L/runtime-1.2.0.jar" "$L/wasm-1.2.0.jar"; do
   unzip -o -q "$jar" -d "$WORK/c/app" -x 'module-info.class' 'META-INF/*'
 done
+# Endive patches (endive-patches/<module>/src/main/java/**, files at their Endive 1.2.0 paths): compiled against
+# the pinned jars and laid over their classes in the app root, the way the sister's fix/ shadows TeaVM's
+# (STATUS.md, speed). ENDIVE_PATCHES=0 builds Endive as released.
+if [ "${ENDIVE_PATCHES:-1}" = 1 ] && [ -d "$HERE/endive-patches" ]; then
+  rm -rf "$WORK/c/endive-patched" && mkdir -p "$WORK/c/endive-patched"
+  mapfile -t EP < <(find "$HERE/endive-patches" -name '*.java')
+  $JC --release 11 -d "$WORK/c/endive-patched" -cp "$CHICORY" "${EP[@]}"
+  cp -r "$WORK/c/endive-patched"/. "$WORK/c/app/"
+  say "endive patches: ${#EP[@]}"
+fi
+# ENDIVE_IMAGE_PATCHES=1: endive-patches-image/ laid over those (image-only variants, e.g. a MemoryDefaults that
+# keeps ByteBufferMemory unreachable so TeaVM can devirtualize Memory)
+if [ "${ENDIVE_IMAGE_PATCHES:-}" = 1 ] && [ -d "$HERE/endive-patches-image" ]; then
+  rm -rf "$WORK/c/endive-image-patched" && mkdir -p "$WORK/c/endive-image-patched"
+  mapfile -t EIP < <(find "$HERE/endive-patches-image" -name '*.java')
+  $JC --release 11 -d "$WORK/c/endive-image-patched" -cp "$CHICORY:$WORK/c/endive-patched" "${EIP[@]}"
+  cp -r "$WORK/c/endive-image-patched"/. "$WORK/c/app/"
+  say "endive image patches: ${#EIP[@]}"
+fi
 
 # the two modules the runner loads, as class-path resources (D5)
 mkdir -p "$WORK/resroot"
@@ -115,7 +142,18 @@ say "TeaVM build (OPT=$OPT)"
 CP="$WORK/c/driver:$WORK/c/stubs:$WORK/c/plugin:$WORK/c/table:$WORK/c/res:$WORK/c/app:$FORK_CP:$L/asm-9.8.jar:$L/jzlib-1.1.3.jar"
 rm -rf "$OUT" && mkdir -p "$OUT"
 set +e
-$J -Xmx$HEAP -XX:+UseParallelGC -Dteavm.spike.optWithFast=true -cp "$CP" spike.Build "$MAIN" "$OUT" true "$OPT"
+# the sister's own knobs, as build.sh passes them (build.sh:200-203): OUTLINE=1 arms the fork's outlining of
+# functions over its 64 KiB body cap (WasmFunctionBodyLimit); DESYNC_ALL=1 the all-desync arm
+KNOBS=()
+[ "${OUTLINE:-}" = 1 ] && KNOBS+=(-Dteavm.wasm.outlineOversized=true)
+[ "${DESYNC_ALL:-}" = 1 ] && KNOBS+=(-Dspike.desyncAll=true)
+# MAX_BODY=<bytes>: the fork's function-body cap, a property since the spike's fork patch
+# (sister-patches/fork/.../WasmFunctionBodyLimit.java; default 64 KiB, the wasmtime host's)
+[ -n "${MAX_BODY:-}" ] && KNOBS+=(-Dteavm.wasm.maxFunctionBodyBytes="$MAX_BODY")
+# BUFFERS_HEAP=1: upstream's linear-memory heap (org.teavm.runtime.heap.Heap), restored by the spike's fork patch
+# (sister-patches/fork/.../WasmGCTarget.java); image code may then own linear memory via Address
+[ "${BUFFERS_HEAP:-}" = 1 ] && KNOBS+=(-Dteavm.wasm.buffersHeap=true)
+$J -Xmx$HEAP -XX:+UseParallelGC -Dteavm.spike.optWithFast=true ${KNOBS[@]+"${KNOBS[@]}"} -cp "$CP" spike.Build "$MAIN" "$OUT" true "$OPT"
 rc=$?
 set -e
 say "spike.Build rc=$rc"

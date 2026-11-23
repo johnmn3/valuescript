@@ -8,18 +8,22 @@ package spike.chicory;
 //
 //   add          load add.wasm, call add(40, 2), print "add <result>"
 //   vs <name>    load <name> (a linked VS program), bind its 21
-//                (wasi <name>: the same, for any WASI command module)
 //                wasi_snapshot_preview1 imports (D3), run _start, print
 //                the guest's stdout, its stderr, then "exit <code>"
+//   wasi <name>  the same, for any WASI command module
+// AotRunner runs the same path over a module Endive's build-time compiler
+// turned into JVM bytecode (runModule's machine factory).
 
 import run.endive.runtime.HostFunction;
 import run.endive.runtime.ImportValues;
 import run.endive.runtime.Instance;
+import run.endive.runtime.Machine;
 import run.endive.runtime.Memory;
 import run.endive.wasm.Parser;
 import run.endive.wasm.WasmModule;
 import run.endive.wasm.types.FunctionImport;
 import run.endive.wasm.types.FunctionType;
+import run.endive.wasm.types.MemoryLimits;
 import run.endive.wasm.types.ValType;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -28,6 +32,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 
 public final class Runner {
     static final String WASI = "wasi_snapshot_preview1";
@@ -78,6 +83,13 @@ public final class Runner {
         }
     }
 
+    // The AOT .meta's parse: no validation (Endive's build-time compiler validated the module). The code section
+    // stays: Endive's module builder refuses a function section without it ("function and code section have
+    // inconsistent lengths", Validator.java:511, run even with validation off), STATUS.md speed
+    static Parser fastParser() {
+        return Parser.builder().withValidation(false).build();
+    }
+
     static void runAdd() throws IOException {
         WasmModule module = Parser.parse(resource("add.wasm"));
         Instance instance = Instance.builder(module).build();
@@ -86,17 +98,40 @@ public final class Runner {
     }
 
     static void runVs(String name) throws IOException {
+        runModule(name, null);
+    }
+
+    // factory null: Endive's interpreter; else the compiled machine (AotRunner)
+    static void runModule(String name, Function<Instance, Machine> factory) throws IOException {
+        runModule(name, factory, null, false);
+    }
+
+    // memory null: Endive's default (ByteBufferMemory); fastParse: no digest, no validation — for a module
+    // Endive's build-time compiler already validated (the AOT .meta)
+    static void runModule(
+            String name,
+            Function<Instance, Machine> factory,
+            Function<MemoryLimits, Memory> memory,
+            boolean fastParse)
+            throws IOException {
         long t0 = System.currentTimeMillis();
         byte[] bytes = resource(name);
-        WasmModule module = Parser.parse(bytes);
+        WasmModule module =
+                fastParse ? fastParser().parse(() -> new java.io.ByteArrayInputStream(bytes)) : Parser.parse(bytes);
         long t1 = System.currentTimeMillis();
         Wasi wasi = new Wasi();
         ImportValues imports = wasi.bind(module);
         // withStart(false): Chicory otherwise calls the "_start" export from
         // build() (Instance.java:214-221); the runner calls it below so the
         // instantiate and run times are separate and proc_exit is caught here.
-        Instance instance =
-                Instance.builder(module).withImportValues(imports).withStart(false).build();
+        Instance.Builder builder = Instance.builder(module).withImportValues(imports).withStart(false);
+        if (factory != null) {
+            builder = builder.withMachineFactory(factory);
+        }
+        if (memory != null) {
+            builder = builder.withMemoryFactory(memory);
+        }
+        Instance instance = builder.build();
         long t2 = System.currentTimeMillis();
         int code;
         try {
