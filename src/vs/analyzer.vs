@@ -4978,6 +4978,29 @@
           nil)
         nil))
     nil))
+;; a view call (f1-view-call?) of plain steps spelled as the lazy chain it reduces like — (eduction (filter p) (map g) X)
+;; as (map g (filter p X)), the stages clojure.core's — else nil. F6 C9 (f6-c9-chain) reads a reduce's source as such a
+;; chain: it runs ahead of F1 and rebinds the source the chain sits on, so a view it read as an opaque base reached F1
+;; as (reduce F INIT b) and was never fused (MEASURED on the lane's probe pair 3a8527fe: with f1-view-site in place,
+;; (reduce + 0 (eduction …)) compiled with no fused loop unless VS_F5=0 or VS_F6=0). C9 proves the stages pure before
+;; it takes them; for pure stages the chain, the eduction and the sequence reduce to the same value in the same order
+(defn f1-view-chain [c locals ns]
+  (if (f1-view-call? c locals ns)
+    (let [nc (form-count c)]
+      (loop [i 1 acc (form-nth c (- nc 1))]
+        (if (< i (- nc 1))
+          (let [p (f1-xf-steps (form-nth c i) locals ns)]
+            (if (nil? p)
+              nil
+              (recur (+ i 1)
+                     (let [ks (form-nth p 0) gs (form-nth p 1) m (form-count ks)]
+                       (loop [j 0 a acc]
+                         (if (< j m)
+                           (recur (+ j 1) (make-list (accumulator-3 (vs.reader-host/sym (form-nth ks j) "clojure.core")
+                                                                    (form-nth gs j) a)))
+                           a))))))
+          acc)))
+    nil))
 ;; a site: [mode F INIT kinds fns X] (kinds / fns in the order an element meets them), else nil
 (defn f1-site [f locals ns]
   (let [n (form-count f)
@@ -9100,9 +9123,11 @@
 ;; first, each the written list), xf their transducer in meet order (nil for none); nil when a stage's fn is not proven
 ;; pure or names `reduced`
 (defn f6-c9-chain [src cx]
-  (loop [s src
+  (loop [s0 src
          acc (reader-accum-new)]
-    (let [kd (f1-step-kind s 3 (form-nth cx 0) (form-nth cx 5))]
+    (let [v (f1-view-chain s0 (form-nth cx 0) (form-nth cx 5))   ;; an eduction / sequence of steps read as its chain
+          s (if (nil? v) s0 v)
+          kd (f1-step-kind s 3 (form-nth cx 0) (form-nth cx 5))]
       (if (nil? kd)
         (let [stages (make-vector acc)
               n (form-count stages)

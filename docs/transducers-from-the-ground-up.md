@@ -858,7 +858,7 @@ where it is corpus code.** Receipts: `vs/bench/runs-2026-11-23/d3/` (`before/`, 
 | row | bar | the record | re-derived on CP17 | producer, change |
 |---|---|---|---|---|
 | K7: `transduce` kept, 10^6 | < 4 B / el | 106 B (U2.1-RESULT) | **2.12 B**, live blocks after the row in a fresh process | none: a CORRECTION — the 106 B was a lap's flow across rows (the next row's deferred frees land in it: the same lap reads −8.4 B here); `transduce` is F1-fused |
-| `sequence` ≤ 1.1× `transduce`, 10^6 | 1.1× | 2.0–3.1× (U3's commit) | 14,026 / 5,667 ms = 2.47×; kept 34.6 against 2.12 B | `analyzer.vs` F1: `(reduce F INIT (sequence XF X))` is a site (the purity gate kept) |
+| `sequence` ≤ 1.1× `transduce`, 10^6 | 1.1× | 2.0–3.1× (U3's commit) | 14,026 / 5,667 ms = 2.47×; kept 34.6 against 2.12 B | `analyzer.vs` F1: `(reduce F INIT (sequence XF X))` is a site (the purity gate kept); F6 C9, which reads every reduce first and rebinds its source, reads the view as its chain (`f1-view-chain`) — without it the probe pair compiled the site unfused unless `VS_F5=0` or `VS_F6=0` |
 | `eduction` | (U3's view) | — | 15,366 ms = 2.71× | F1: `(reduce F INIT (eduction XF… X))` is a site (no gate: Eduction.reduce is transduce) |
 | `into-xf` ≤ 1.3× `filterv-mapv` | 1.3× | — | 15,155 / 4,268 ms = 3.55× | F1: `(into [] XF X)` read as into/3's own `(persistent! (transduce XF conj! (transient []) X))` |
 | the stage runner, a held xf | — | — | 1,000,017 class-5 blocks at 10^6 | `core.vs` `prog-h-hof-xfstep` walks stages by self-calls: a loop carrying an offset minted its carry scope's 128-B keep block every entry |
