@@ -636,6 +636,49 @@ def units_of(sdir, out, reqsrc, every=False):
             for rank, (_, u) in enumerate(us):
                 u['seq'] = base + rank
         result.setdefault(src, []).extend(units)
+    if every:
+        # A CLOSURE IS ITS OWN RECORD (`write --forms`, eve's mint): a lifted closure is content-keyed (its cid), and the
+        # unit it was framed in is the session's history — the first form that reached it. MEASURED 2026-11-23 (eve's
+        # first 60 files, serial against a 4-group split): 282 files differed by where a shared closure was filed. So
+        # every closure leaves the unit it was framed in for `_/<cid>`, filed under the EARLIEST request that holds it
+        # (request order is the list's order: a split mint's merge keeps the copy of the earliest file across groups)
+        # — the earliest request that HOLDS it or NAMES it: the session frames a closure once, at the first framing that
+        # reaches it (THE DEFERRED EMIT's order, not the list's), so a later file's framing can hold the only copy while
+        # an earlier file's definition names it (MEASURED: clo-00850263c1c55517 held by src/vs/thread.vs serially, by
+        # src/java/lang/String.vs in a split group — String.vs names it in both)
+        pool = {}; where = {}
+        for src, us in result.items():
+            for u in us:
+                for i in (u.get('idxs') or list(range(u['r0'], u['r0'] + u['nr']))):
+                    where[i] = (u.get('req') if isinstance(u.get('req'), int) else 1 << 30, src)
+        named = {}
+        for j, (rq, src) in where.items():
+            for _, lb in recs[j]['leaves']:
+                if lb.startswith(b'clo-'):
+                    t = lb.decode('latin1')
+                    if t not in named or rq < named[t][0]: named[t] = (rq, src)
+        for src, us in result.items():
+            for u in us:
+                if u.get('held'): continue
+                idxs = u.get('idxs') or list(range(u['r0'], u['r0'] + u['nr']))
+                clo = [i for i in idxs if recs[i]['name'].startswith('clo-')]
+                if not clo: continue
+                for i in clo:
+                    nm = recs[i]['name']
+                    rq = u.get('req') if isinstance(u.get('req'), int) else 1 << 30
+                    home = (rq, src)
+                    if nm in named and named[nm][0] < rq: home = named[nm]
+                    key = (home[0], i)
+                    if nm not in pool or key < pool[nm][0]:
+                        pool[nm] = (key, home[1], i, home[0] if home[0] != 1 << 30 else u.get('req'))
+                rest = [i for i in idxs if not recs[i]['name'].startswith('clo-')]
+                if rest: u['idxs'] = rest; u['r0'] = rest[0]; u['nr'] = len(rest)
+                else: u['drop'] = True
+        for src in list(result):
+            result[src] = [u for u in result[src] if not u.get('drop')]
+        for nm, (_, src, i, rid) in sorted(pool.items()):
+            result.setdefault(src, []).append(dict(name=nm, r0=i, nr=1, idxs=[i], s=None, e=None, deps=None, source=src,
+                                                   req=rid, seq=0, inline=[]))
     return result, recs, clos
 
 # ── write ──────────────────────────────────────────────────────────────────────────────────────────────────────────

@@ -135,14 +135,15 @@ except the 7 orphan closures deleted after the mint (14 files). Logs: `/home/use
   cids and orders count everything the session compiled before the form, not only the form's requires. The same
   family as the known prefix-sensitive cid of `vs.analyzer/mx-fn-value`.
 
-
 ## 5. The determinism fix (2026-11-23)
 
-records.py: `order` is a unit's rank in its own form; a closure framed again (same cid, canonical bytes and leaves) is
-written once. The compiler (4eb1eceea1): gensyms numbered per top-level form. Probe image linked under the box lock
-(410 s, VALID 24b00516); eve's first 60 files, serial against a 4-group split, from a base with their records removed
-(`/home/user/w/gS/proof/{before3,after3}.verify`): **523 -> 479 files differ, cross-copies 459 -> 44**, 0 E rows;
-split 359 s against serial 497 s wall (CPU 914 / 512 s). What remains: a shared closure's HOME — the unit of its first
-user, so another load order files it elsewhere (282 files); fn bodies that inlined a template from a file outside the
-form's ns requires (18: `java.lang.Boolean/compare` 650 B serial, 525 B split, same leaves); their stamps and pos
-(144). Next: a closure always its own unit; a group's closure taken over the template edges (J rows), not ns forms.
+records.py: `order` is a unit's rank in its form; a closure framed again (same cid, canonical bytes, leaves) is written
+once; under `write --forms` every closure is its own record, filed under the earliest request that holds or names it
+(eve-mint-par's merge keeps the earliest file's copy). The planner adds the serial session's template edges (J rows)
+to each group's closure. Compiler 4eb1eceea1: gensyms per top-level form. Probe image under the box lock (410 s,
+VALID 24b00516). Eve's first 60 files, serial against a 4-group split, base without their records
+(`/home/user/w/gS/proof/{before3,after4}.verify`): **523 -> 224 files differ, cross-copies 459 -> 26**, 0 E rows; split
+359 s wall against 497 s serial. What remains is one producer, the kernel's deferred emit (boot.vs): what a pending
+definition's frame inlines and reaches depends on what the session loaded before `emit` — 18 fn bodies differ
+(`java.lang.Boolean/compare` 650 B serially with arity arms, 525 B split; `vs.interop/construct` framed only split),
+and their closures, stamps and pos follow (206). The J-row edges did not cover them.

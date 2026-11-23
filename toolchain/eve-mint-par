@@ -87,7 +87,41 @@ def ns_form(t):
     return t[i:]
 
 
-def closures(root, L):
+def template_edges(wdir, n):
+    """THE TEMPLATE EDGES of a serial eve-mint session (its reqs + rows): file i -> the files whose definitions a form of
+    i INLINED (J rows: a unit's inlined template, by name; V rows: the request that defined the name). A form compiles
+    against the templates registered before it, not only its requires' — MEASURED 2026-11-23: java.lang.Boolean/compare
+    650 B serially, 525 B in a group without the file whose template it inlined (docs/build-as-library.md §5)"""
+    data = open(os.path.join(wdir, 'reqs'), 'rb').read(); p = 0; fof = {}
+    while p < len(data):
+        nl = data.index(b'\n', p); _op, i, k = data[p:nl].split(); k = int(k)
+        m = re.match(rb'e(\d+)_f\d+_', data[nl + 1:nl + 1 + k]); p = nl + 1 + k
+        if m:
+            fof[int(i)] = int(m.group(1)) - 1
+    ends = []; vdef = {}; js = []
+    for l in open(os.path.join(wdir, 'rows'), encoding='latin1'):
+        f = l.rstrip('\n').split(' ')
+        if f[0] == 'D' and len(f) > 6:
+            ends.append((int(f[6]), int(f[1])))
+        elif f[0] == 'V' and len(f) > 7 and f[7].startswith("#'"):
+            vdef[f[7][2:]] = int(f[1])
+        elif f[0] == 'J' and len(f) > 7:
+            js.append((int(f[1]), f[7]))
+    ends.sort()
+    import bisect
+    keys = [e for e, _ in ends]
+    edges = {}
+    for r0, name in js:
+        j = bisect.bisect_right(keys, r0)
+        if j >= len(ends) or name not in vdef:
+            continue
+        a, b = fof.get(ends[j][1]), fof.get(vdef[name])
+        if a is not None and b is not None and b < a < n:
+            edges.setdefault(a, set()).add(b)
+    return edges
+
+
+def closures(root, L, edges=None):
     txt = [open(os.path.join(root, p), encoding='latin1').read() for p in L]
     ns = [(re.search(r'\(ns\s+([^\s()\[\]{}]+)', t) or [None, None])[1] for t in txt]
     clos = []
@@ -97,6 +131,8 @@ def closures(root, L):
         for j in range(i):
             if ns[j] and re.search(r'(?<!' + B + r'|\.)' + re.escape(ns[j]) + r'(?!' + B + r')', f):
                 c |= clos[j]
+        for j in (edges or {}).get(i, ()):
+            c |= clos[j]
         clos.append(c)
     return clos, [len(t.encode('latin1')) for t in txt]
 
@@ -155,7 +191,7 @@ def main():
     spec = importlib.util.spec_from_file_location('records', os.path.join(root, 'toolchain', 'records.py'))
     R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
     L = [l.strip() for l in open(lst) if l.strip()]
-    clos, w = closures(root, L)
+    clos, w = closures(root, L, template_edges(opts['--weights'], len(L)) if opts['--weights'] else None)
     if opts['--weights']:
         w = serial_weights(opts['--weights'], len(L))
     tot = sum(w)
@@ -245,7 +281,7 @@ def main():
         print('EVE-PAR: REFUSED (E rows, a failed session or an unanswered dump)', flush=True); return 1
     # the write: each group into its own copy of the tree, then its owned sources' records into <out-root>
     t0 = time.time()
-    taken = {}
+    taken = {}; clo_best = {}
     for r in res:
         own = {L[j] for j in groups[r['g']][0]}
         groot = os.path.join(r['gd'], 'root')
@@ -260,13 +296,24 @@ def main():
         print(f'EVE-PAR g{r["g"]}: write rc {rc} · {m.group(0) if m else "?"}', flush=True)
         if rc:
             return rc
+        loaded = {L[j] for j in groups[r['g']][1]}
         for _ns, _n, d in R.all_defs(groot):
             rec = R.read_record(d)
             src = rec.get('source')
+            rel = os.path.relpath(d, groot)
+            if rec.get('name', '').startswith('clo-') and src in loaded:
+                # A CLOSURE IS ITS OWN RECORD, filed under the earliest file that holds it (records.py units_of): across
+                # groups the copy of the earliest list file wins — the serial session's own choice
+                k = L.index(src)
+                if rel not in clo_best or k < clo_best[rel][0]:
+                    clo_best[rel] = (k, d)
+                continue
             if src in own:
-                taken[os.path.relpath(d, groot)] = d
-            elif src in {L[j] for j in groups[r['g']][1]}:
-                r.setdefault('copies', []).append(os.path.relpath(d, groot))
+                taken[rel] = d
+            elif src in loaded:
+                r.setdefault('copies', []).append(rel)
+    for rel, (_, d) in clo_best.items():
+        taken[rel] = d
     for rel, d in taken.items():
         dst = os.path.join(out, rel)
         if os.path.isdir(dst):
