@@ -7,7 +7,7 @@ main and we can get the rest of the agents on their lanes building on this new f
 Every figure below is a receipt (the file it was read from) or labelled COMPUTED with its basis. Paths are
 valuescript-relative; `docs/procedure.md` writes the same tools with a `vs/` prefix (the nested layout).
 
-## 1. Status, plainly (updated 2026-11-23, 5:20 PM ET; the 4:45 PM ET text is in git)
+## 1. Status, plainly (updated 2026-11-23, ~5:15 PM ET; the 4:45 PM ET text is in git)
 
 **Built and measured** (STATUS.md, "The builder runs native", "M2 core", "M1"):
 
