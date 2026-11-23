@@ -2,10 +2,15 @@
 ;;; 10k outer × 10k inner array mutation with random offset.
 
 ;; --- Benchmark harness (inlined for zero-overhead startup) ---
+;; The redefined-var ignores on bench-run/format-results below cover an analyzer artifact:
+;; each bench/languages file is a standalone script (run alone) with the same harness inlined,
+;; and ns-less scripts are analyzed as one shared namespace, so each file's harness defs read
+;; as redefinitions of the previous file's. Each file defines them exactly once.
+#_{:clj-kondo/ignore [:redefined-var]}
 (defn bench-run [f run-ms]
       (when-not (zero? run-ms)
                 (let [run-ns (* 1000000 run-ms)]
-                     (loop [times [] total 0 last-result nil]
+                     (loop [times [] total 0 _last-result nil]
                            (let [t0 (System/nanoTime) result (f) t1 (System/nanoTime)
                                  elapsed (- t1 t0) new-total (+ total elapsed)
                                  new-times (conj times elapsed)]
@@ -21,6 +26,7 @@
                                           :min-ms (/ min-t 1000000.0) :max-ms (/ max-t 1000000.0)
                                           :runs n :result result})))))))
 
+#_{:clj-kondo/ignore [:redefined-var]}
 (defn format-results [m]
       (str (.toFixed (:mean-ms m) 6) "," (.toFixed (:std-dev-ms m) 6) ","
            (.toFixed (:min-ms m) 6) "," (.toFixed (:max-ms m) 6) ","

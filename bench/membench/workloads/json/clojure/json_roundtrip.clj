@@ -78,7 +78,7 @@
       (unchecked-multiply (bit-xor h b) 1099511628211))
 
 (defn serialize [node emit]
-      (let [[kind x y] node]
+      (let [[kind x _y] node]
            (case kind
                  :null (emit "null")
                  :bool (emit (if x "true" "false"))

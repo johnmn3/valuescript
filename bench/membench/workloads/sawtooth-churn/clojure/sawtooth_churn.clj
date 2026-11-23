@@ -54,7 +54,7 @@
       (let [args *command-line-args*
             rounds (if (first args) (Long/parseLong (first args)) 24)
             burst (if (second args) (Long/parseLong (second args)) 200000)]
-           (loop [r 0 s 0x9E3779B9 prev nil]
+           (loop [r 0 s 0x9E3779B9 _prev nil]
                  (if (< r rounds)
                      (let [[s' retained total-words]
                            (loop [s s i 0 ret [] tw 0]

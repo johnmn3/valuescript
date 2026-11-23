@@ -8,7 +8,7 @@
       [f run-ms]
       (when-not (zero? run-ms)
                 (let [run-ns (* 1000000 run-ms)]
-                     (loop [times [] total 0 last-result nil]
+                     (loop [times [] total 0 _last-result nil]
                            (let [t0 (System/nanoTime)
                                  result (f)
                                  t1 (System/nanoTime)
