@@ -2122,3 +2122,50 @@ once (12:53 PM ET) to carry macros.vs (rule 22's restart, not a rebuild). Checks
   a second peeked-and-marked version per round, and both survive the round. Open, named: where the swap loop's
   keeps land (a scope that never tosses per round); the leak itself predates this branch (CP17's ~1 a round).
 - The land's speed gate: 0.90 (8.83 s vs 9.77 s, PASS) at load ~2.2 beside the cohost boot profile — reruns alone.
+
+### Nov 23, 1:48–1:55 PM ET — stream 2 on pair 3: the byte loop runs in the rung (bdf5375edc proven)
+
+lr2.vs on pair 3 (/home/user/w/lr2-p3.log; 1 worker, 20,000 rows, load 5–6 — the cohost baseline build beside it):
+VS_UNI_FRAME=why prints no gap for the byte loop (the two left are the ns forms, `NNS `); its frame now carries a rung
+body — 21,658 i64 ops in 116,237 instructions, where pair 1's had none. The byte loop: **115 B / 1,676 ns a row**
+(pair 1: 3,886 B / 80,860 ns), answers equal (407 stations); the line arm 318 B / 7,608 ns; the vector arm 192 B /
+5,718 ns. Left a row: one scope open (SCOPE-OPEN fn/6 first-impure=call:vs.ThreadUnsafePscr/probe, 31 sites) and ~2
+class-3 boxes — `probe`'s boxed call. Next unit: `probe` as a raw-typed leg import the frame appends when its body calls
+it (the r.pb / r.qe block pattern, runtime_abi.vs), lowered as a pure rung op — no box, no scope.
+
+### Nov 23, 1:31–3:45 PM ET — stream 4 item 1: CORRECTION — the boot's slowdown is not 6c5e379e31; probe pair 4; matmul re-derived
+
+**CORRECTION (direction: misattributed producer).** The handoff attributed "core.clj boot 279 s vs 47 s, eval-str 31 s
+vs 4.6 s" to the defmacro-Var change (6c5e379e31). Re-derived with two boot programs built on one tree (c98e77a65), one
+builder (CP17 9556c54e), one cohost (7b35acd), one script (`specs/fold-fix/cohost-parfuse/boot/record-emit11.repl`:
+record-emit10 with cohost's boot profiler on):
+
+| boot program                                                  | core.clj boot | eval phase | codemod | eval-str | emit     |
+| ------------------------------------------------------------- | ------------- | ---------- | ------- | -------- | -------- |
+| the tree (src/vs/repl at c98e77a65), load 2–3 (a link beside) | 350 s         | 251 s      | 84 s    | 37.6 s   | > 33 min |
+| REPL before 6c5e379e31 (src/vs/repl at 4fcb6d4795), alone     | 282 s         | 199 s      | 71 s    | 33.3 s   | ~ 45 min |
+
+Both: 0 errors, 833 events, emit failures 0, the same 230,284-B program. The three REPL commits cost at most the load
+difference; the regression lies between boot19 (the F17 measurement: record + emit 248 s, built on the CP11/CP12-era
+builder before THE LIBRARY STREAM) and 4fcb6d4795 — its builder or its compile route (the library stream, 31f3d05ddb).
+The discriminating build (the same tree, VS_LIB_STREAM=0) is running. Side finding: the whole-program compile cache's
+key carries no VS_LIB_STREAM (a VS_LIB_STREAM=0 build was served boot-cur's module in 38 s), so the A/B needs
+VS_COMPILE_CACHE=0. What runs slow is REPL-evaluated code generally — the stock forms' eval, the vanilla program inside
+eval-str (2,000 rows: fold 2.6 s), and emit-cp.repl (minutes for what was seconds) — not one REPL arm. 21a7b4fdd8's
+library-stream mint fix is proven by these builds: "libraries kept for the next compile" (it was never kept before).
+
+**Probe pair 4 (builder 1033535f, core 779dd846; /home/user/w/build-p4.sh)** = pair 3 + 5089b01c91 (THE LAZY MARK in every
+emitter: 3996d91fdf had reached only the byte emitter's lets, so pair 3's mm3 census was unchanged and its form4 still
+opened marking). Its land gate read 1.17 at load 2.5–5; pair 3's 0.90 under like load — the gate probe's two functions
+(hex, msg-byte) compile byte-identically on both pairs (10,919 and 582 instructions, the same opens and calls), so both
+readings are load; the gate reruns alone. matmul on pair 4 (memory, load-independent):
+
+- mm3.vs (n=150, census after matmul): 120,988 live class-3 (pair 3: 3,429,690), 349 floor blocks (1,366): the lazy
+  mark took (form2 / form4 open plain, their reads through the row).
+- bench/plb2/matmul.vs n=300: peak 1,496 MB (pair 3: 1,497); n=500 still traps (2,040 MB, 126 s). Its first binding,
+  `(if (seq *command-line-args*) (js/parseInt (first *command-line-args*)) …)`, reads an acc-backed list (pargv's
+  plist_acc) through acc_slot, which marks the let's depth at that read — before matmul runs. mmlit.vs (n a literal):
+  872 MB.
+- A second producer, open: mm3's shape at n=300 keeps 14,632,345 live class-3 values after matmul (~54 % of its 27M
+  stores; c5 48,355, floor blocks 565) where n=150 keeps none, the epoch advancing and min-safe = current (no reader
+  pinned) — mm5.vs (a census inside matmul) shows it growing ~48,000 a row of i. Not found here.
