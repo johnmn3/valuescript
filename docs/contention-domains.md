@@ -2,7 +2,7 @@
 
 Read this alongside [`memory-model.md`](memory-model.md). That page gives
 the reclamation model — the tally, the epochs, the protocol, and VSv1's
-walk it came from — as the thing to implement. This page gives the *frame of mind* the model lives inside:
+walk it came from — as the thing to implement. This page gives the _frame of mind_ the model lives inside:
 what an atom's boundary is, what may cross it, and how to recognize a
 design that has quietly left the frame. Most expensive mistakes in this
 codebase have not been mechanism bugs; they have been designs that
@@ -44,7 +44,7 @@ There are exactly two doors, and you can see both in the source text:
   old, installed by CAS; a lost CAS frees its own tree.
 
 Everything else in this document is a consequence of keeping those two
-doors the *only* doors. The boundary is the load-bearing idea — not any
+doors the _only_ doors. The boundary is the load-bearing idea — not any
 naming scheme, not any particular representation.
 
 ## 2. What travels: pointer-values
@@ -71,7 +71,7 @@ ambient capability.
 Two everyday forms:
 
 - **Atom reference** — unpinned. It names the atom; deref resolves it
-  to the atom's *current* value. Storing one is understood by everyone
+  to the atom's _current_ value. Storing one is understood by everyone
   to be a moving target: you get whatever the atom holds when you look.
 - **Lens** — version-pinned. It names one fixed subtree of one fixed
   version. At that version the path denotes that subtree forever; the
@@ -137,7 +137,7 @@ runtime itself — compiler and analyzer state, and each form's
 environment, bindings, and temporaries. There is no unowned data in the
 model; all of that lives there.
 
-Its *internals* may be lax: heap-like mechanics for form working data
+Its _internals_ may be lax: heap-like mechanics for form working data
 are permitted inside it. The reason is asymmetry between the two hosts
 of this design. Eve-the-library runs on a host (the JVM) that provides a
 managed heap and a collector; materialization there targets the heap and
@@ -166,7 +166,7 @@ every other boundary: in by deref, out by materialization.
 - **By pointer-value.** Atom references and lenses travel freely as
   data, inert until deref'd. This is how a registry atom can name a
   hundred data atoms without holding a single foreign subtree.
-- **By co-location.** Genuinely shared *mutable* state lives in **one**
+- **By co-location.** Genuinely shared _mutable_ state lives in **one**
   atom, and everyone transacts with that atom. Data that must change
   together lives together; changes are arbitrated by swap. Watches are
   the reactive form: a watch receives old and new values, materialized
@@ -219,20 +219,20 @@ principle:
   epoch retire queue (the model and the walk:
   [`memory-model.md`](memory-model.md)). No hold ledger, no settle
   scan, no per-write reachability question. The walk is sound
-  *because* the wall holds: a diff within one domain can see
+  _because_ the wall holds: a diff within one domain can see
   everything that domain's value can reach.
 
 ## 9. Two failure taxonomies
 
-| | Porous wall | Walled |
-|---|---|---|
-| A reference outlives its referent | reads whatever now occupies the page — plausible garbage, silently | impossible: interiors don't cross |
-| A stored pointer-value's target is gone | — | the deref fails, loudly, at the use site |
-| A pinned version is retired early | — | the deref reports the version is no longer retained |
-| An unpinned reference is followed | — | you get the atom's current value — which is what the reference means |
-| Debugging the failure | the wrong read happened somewhere, sometime | the failure is at the deref that asked, when it asked |
+|                                         | Porous wall                                                        | Walled                                                               |
+| --------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| A reference outlives its referent       | reads whatever now occupies the page — plausible garbage, silently | impossible: interiors don't cross                                    |
+| A stored pointer-value's target is gone | —                                                                  | the deref fails, loudly, at the use site                             |
+| A pinned version is retired early       | —                                                                  | the deref reports the version is no longer retained                  |
+| An unpinned reference is followed       | —                                                                  | you get the atom's current value — which is what the reference means |
+| Debugging the failure                   | the wrong read happened somewhere, sometime                        | the failure is at the deref that asked, when it asked                |
 
-The walled world's failures are all *misses*: visible, local, and
+The walled world's failures are all _misses_: visible, local, and
 attributable. The porous world's signature failure is a wrong answer
 that looks right. This system chooses misses.
 

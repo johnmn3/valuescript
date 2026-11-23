@@ -10,7 +10,7 @@
 (vec (map first (sort-by (fn [p] [(- (second p)) (first p)]) [["b" 2] ["a" 2] ["c" 3]])))
 (vec (sort ["b" "a" "ab" "B" "é" "e"]))
 (doall (map inc [1 2]))
-[(dorun (map inc [1 2]))]
+#_{:splint/disable [lint/dorun-map]} [(dorun (map inc [1 2]))]
 ((fn [& {:keys [a b]}] [a b]) :a 1 :b 2)
 ((fn [& {:keys [a] :or {a 9}}] [a]))
 [(reduce + [1 2 3]) (reduce + []) (reduce + [5]) (reduce (fn [a b] (* a b)) (list 2 3 4))]

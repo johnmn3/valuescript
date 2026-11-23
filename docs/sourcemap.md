@@ -14,38 +14,38 @@ inside the URL instead of beside the module.
 
 The JSON is a [source map v3](https://sourcemaps.info/spec.html):
 
-| field | what it holds |
-|---|---|
-| `version` | 3 |
-| `file` | none — a module's bytes never depend on the name it is written under (`vs compile p.vs -o q.wasm` and `-o r.wasm` write the same bytes); the tool's `--file` adds one |
-| `sources` | the compiled file first, by its path from the output's directory (`p.vs`, `../src/p.vs`); then each prelude piece a mapping names — a required library by its path under `vs/` (`src/vs/wasm/parse.vs`), clojure.test's runtime (`src/vs/kernel/wasm/vs1_clojure_test.vs`), `<prelude>` for the carried namespaces' defs and the `(ns user)` the launcher adds |
-| `sourcesContent` | with `--sourcemap` only: the compiled file's text, byte for byte, then `null` for each prelude piece |
-| `names` | the macros whose expansions mapped code came from (a mapping's fifth field: the breadcrumb, below) |
-| `mappings` | one generated line (a module has no lines); a segment's generated column is a **byte offset into the module**. Segments ascend; a four- or five-field segment says the code from its offset on came from `source:line:col` (0-based in the encoding); a one-field segment says the code from there on maps to no source (a function's prologue, the code between two functions) |
-| `x_vs_funcs` | an extension: `[funcidx, code offset, name]` for each of the program's functions (the template's are not listed) — the code offset is past the locals; the name is THE LINK's (`user/fib`, a def's qualified name; `form3`, a top-level form's module). A tool reads a mapping as *(funcidx, offset in the function)* through it whatever bytes precede the function |
+| field            | what it holds                                                                                                                                                                                                                                                                                                                                                                   |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `version`        | 3                                                                                                                                                                                                                                                                                                                                                                               |
+| `file`           | none — a module's bytes never depend on the name it is written under (`vs compile p.vs -o q.wasm` and `-o r.wasm` write the same bytes); the tool's `--file` adds one                                                                                                                                                                                                           |
+| `sources`        | the compiled file first, by its path from the output's directory (`p.vs`, `../src/p.vs`); then each prelude piece a mapping names — a required library by its path under `vs/` (`src/vs/wasm/parse.vs`), clojure.test's runtime (`src/vs/kernel/wasm/vs1_clojure_test.vs`), `<prelude>` for the carried namespaces' defs and the `(ns user)` the launcher adds                  |
+| `sourcesContent` | with `--sourcemap` only: the compiled file's text, byte for byte, then `null` for each prelude piece                                                                                                                                                                                                                                                                            |
+| `names`          | the macros whose expansions mapped code came from (a mapping's fifth field: the breadcrumb, below)                                                                                                                                                                                                                                                                              |
+| `mappings`       | one generated line (a module has no lines); a segment's generated column is a **byte offset into the module**. Segments ascend; a four- or five-field segment says the code from its offset on came from `source:line:col` (0-based in the encoding); a one-field segment says the code from there on maps to no source (a function's prologue, the code between two functions) |
+| `x_vs_funcs`     | an extension: `[funcidx, code offset, name]` for each of the program's functions (the template's are not listed) — the code offset is past the locals; the name is THE LINK's (`user/fib`, a def's qualified name; `form3`, a top-level form's module). A tool reads a mapping as _(funcidx, offset in the function)_ through it whatever bytes precede the function            |
 
 Two tiers, as ruled:
 
-* **the mappings** — always: every compile THE WINDOWED COMPILE or THE MINIMAL CORE links (`vs compile`, `vs run`,
+- **the mappings** — always: every compile THE WINDOWED COMPILE or THE MINIMAL CORE links (`vs compile`, `vs run`,
   `vs eval`, `-e`, `vs test`), so a trap in any program can be read back to its line. A map that cannot be attached
   fails the compile, named; `VS_SOURCEMAP=0` attaches none. The in-process compile (an artifact with no core beside it)
   writes no windows, so its module carries no map.
-* **the text** — `vs compile --sourcemap`: the compiled file's text as `sourcesContent`, so `vs detranspile` gives the
-  source back. The text is the file as it was compiled, byte for byte (below, *Gaps*, on the canonical form).
+- **the text** — `vs compile --sourcemap`: the compiled file's text as `sourcesContent`, so `vs detranspile` gives the
+  source back. The text is the file as it was compiled, byte for byte (below, _Gaps_, on the canonical form).
 
 The builder, the core and every generation carry no custom section (vs/docs/abi.md, I2); only a program does.
 
 ## How a position reaches the map
 
-| stage | what happens | where |
-|---|---|---|
-| read | the reader places every collection form it reads — list, vector, map, set, and the reader macros that read as one (`'x`, `` `x ``, `~x`, `~@x`, `@x`, `^m x`, `#(…)`) — in THE SOURCE-LOCATION TABLE: line, column, end line, end column (from 1), and which file (the prelude or the source; a line is the file's own) | `reader.vs` `vs-read-form` → `attach-loc` → program-runtime `$al` |
-| analyze | the analyzed node takes its form's record; a macro's expansion that the reader never placed takes the macro call's record and the macro's name | `analyzer.vs` `vs-with-loc` → `rt-loc-link`; `vs-analyze-macro-call` → `rt-loc-macro` |
-| IR | each IR node takes its analyzed node's record | `ir.vs` `vs-record-ir-pos` → `__vs-srcPosSet`; read in-module by `vs-get-ir-source-positions` |
-| emit | where an IR node's code begins, a mark: the module's byte length and the node's record; where it ends, a mark putting the enclosing node's record back | `jit_wasm.vs` `w5-emit-typed` · `w5-emit-test` · `w5-emit-tail` · `emit-ir-node` → `rt-pos-enter` / `rt-pos-leave` |
-| module | the module's marks appended to it as its `vs.pos` section | `boot.vs` `$e4_emit` → program-runtime `$srcflush` |
-| link | THE LINK copies each module's functions into the program and no custom section — it re-encodes call, type and global immediates, relocates a leaf constant to its global, and turns a direct call's `i32.const <name> · call` into one `call` | `boot.vs` `$lk_prog`, `$lk_rewrite`, `$lk_dpatch` |
-| map | each record module's marks carried into the program by walking the module's function bodies beside the program's, instruction by instruction (never by arithmetic), and the map appended | `toolchain/attach-sourcemap.vs`, started by `vs-wasm-leg` `attach_begin` beside the link (it reads the windows' records, then waits on its stdin); `attach_end` says `go` once the link is done |
+| stage   | what happens                                                                                                                                                                                                                                                                                                            | where                                                                                                                                                                                           |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| read    | the reader places every collection form it reads — list, vector, map, set, and the reader macros that read as one (`'x`, `` `x ``, `~x`, `~@x`, `@x`, `^m x`, `#(…)`) — in THE SOURCE-LOCATION TABLE: line, column, end line, end column (from 1), and which file (the prelude or the source; a line is the file's own) | `reader.vs` `vs-read-form` → `attach-loc` → program-runtime `$al`                                                                                                                               |
+| analyze | the analyzed node takes its form's record; a macro's expansion that the reader never placed takes the macro call's record and the macro's name                                                                                                                                                                          | `analyzer.vs` `vs-with-loc` → `rt-loc-link`; `vs-analyze-macro-call` → `rt-loc-macro`                                                                                                           |
+| IR      | each IR node takes its analyzed node's record                                                                                                                                                                                                                                                                           | `ir.vs` `vs-record-ir-pos` → `__vs-srcPosSet`; read in-module by `vs-get-ir-source-positions`                                                                                                   |
+| emit    | where an IR node's code begins, a mark: the module's byte length and the node's record; where it ends, a mark putting the enclosing node's record back                                                                                                                                                                  | `jit_wasm.vs` `w5-emit-typed` · `w5-emit-test` · `w5-emit-tail` · `emit-ir-node` → `rt-pos-enter` / `rt-pos-leave`                                                                              |
+| module  | the module's marks appended to it as its `vs.pos` section                                                                                                                                                                                                                                                               | `boot.vs` `$e4_emit` → program-runtime `$srcflush`                                                                                                                                              |
+| link    | THE LINK copies each module's functions into the program and no custom section — it re-encodes call, type and global immediates, relocates a leaf constant to its global, and turns a direct call's `i32.const <name> · call` into one `call`                                                                           | `boot.vs` `$lk_prog`, `$lk_rewrite`, `$lk_dpatch`                                                                                                                                               |
+| map     | each record module's marks carried into the program by walking the module's function bodies beside the program's, instruction by instruction (never by arithmetic), and the map appended                                                                                                                                | `toolchain/attach-sourcemap.vs`, started by `vs-wasm-leg` `attach_begin` beside the link (it reads the windows' records, then waits on its stdin); `attach_end` says `go` once the link is done |
 
 The table is an identity hash over block offsets — a form, an analyzed node and an IR node are distinct blocks — rooted
 at slab-header cell 144 (`alloc.vs` and `eve.vs` leave 132..191 free). Recording is on only inside a compile verb
@@ -93,7 +93,7 @@ vs detranspile foreign.wasm           # a module with no embedded text: wasm DSL
 ```
 
 A module with no map is refused for `--map` / `--mappings` (exit 1, named); a module whose map embeds no text — or
-any module, with `--dsl` — reads back as wasm DSL (below, *A module that embeds no text*).
+any module, with `--dsl` — reads back as wasm DSL (below, _A module that embeds no text_).
 
 **The round trip.** `vs compile --sourcemap p.vs -o p.wasm`, then `vs detranspile p.wasm -o back/p.vs`, then
 `vs compile --sourcemap back/p.vs -o back/p.wasm`: `back/p.wasm` is `p.wasm`, byte for byte — the compile is
@@ -143,12 +143,12 @@ sections. MEASURED (2026-10-05, headless Chromium 141 — Playwright's chromium-
 over the DevTools protocol, and DevTools itself — the front end Chromium bundles (`/devtools/inspector.html`), opened
 against the page and asked, through its own modules, what its Sources panel holds:
 
-| module | V8's `Debugger.scriptParsed` | DevTools' Sources panel |
-|---|---|---|
-| `p.wasm`, `--sourcemap` | `debugSymbols: [{type: SourceMap, externalURL: data:application/json;base64,…}]`, `sourceMapURL` the same data URL | `wasm › p.vs` in the navigator, its text the embedded text; a breakpoint on line 2 is set at byte 119218 (DevTools' own `uiLocationToRawLocations`); `_start` pauses there, in `$func5032` (`user/fib`), and DevTools shows the pause at `p.vs:2:3` |
-| `p.wasm`, the default (mappings only) | the same; the map has no `sourcesContent` | `wasm › p.vs` listed, the breakpoint and the pause the same (byte 119218, `p.vs:2:3`); the file's text "Could not load content" — `p.vs` resolves against the module's `wasm://wasm/` URL, which nothing serves |
-| `p.dwarf.wasm` (`vs dwarf`) | `debugSymbols: [{type: SourceMap, …}, {type: EmbeddedDWARF}]` | as `p.wasm`: DevTools reads the map. `llvm-dwarfdump --verify`: no errors; the line table is the map's 25 rows |
-| `p.dwarf.wasm` without its `sourceMappingURL` section (DWARF only) | `debugSymbols: [{type: EmbeddedDWARF}]` | the module's disassembly, no `p.vs`: DevTools shows DWARF through the C/C++ DevTools Support (DWARF) extension, which the headless run does not have |
+| module                                                             | V8's `Debugger.scriptParsed`                                                                                       | DevTools' Sources panel                                                                                                                                                                                                                             |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `p.wasm`, `--sourcemap`                                            | `debugSymbols: [{type: SourceMap, externalURL: data:application/json;base64,…}]`, `sourceMapURL` the same data URL | `wasm › p.vs` in the navigator, its text the embedded text; a breakpoint on line 2 is set at byte 119218 (DevTools' own `uiLocationToRawLocations`); `_start` pauses there, in `$func5032` (`user/fib`), and DevTools shows the pause at `p.vs:2:3` |
+| `p.wasm`, the default (mappings only)                              | the same; the map has no `sourcesContent`                                                                          | `wasm › p.vs` listed, the breakpoint and the pause the same (byte 119218, `p.vs:2:3`); the file's text "Could not load content" — `p.vs` resolves against the module's `wasm://wasm/` URL, which nothing serves                                     |
+| `p.dwarf.wasm` (`vs dwarf`)                                        | `debugSymbols: [{type: SourceMap, …}, {type: EmbeddedDWARF}]`                                                      | as `p.wasm`: DevTools reads the map. `llvm-dwarfdump --verify`: no errors; the line table is the map's 25 rows                                                                                                                                      |
+| `p.dwarf.wasm` without its `sourceMappingURL` section (DWARF only) | `debugSymbols: [{type: EmbeddedDWARF}]`                                                                            | the module's disassembly, no `p.vs`: DevTools shows DWARF through the C/C++ DevTools Support (DWARF) extension, which the headless run does not have                                                                                                |
 
 So source mapping works in DevTools itself, at both tiers. `vs dwarf`'s DWARF is valid and V8 hands it to DevTools;
 showing it in the Sources panel takes that extension (the gap below).
@@ -160,48 +160,48 @@ reads it back as wasm DSL: `wasm2wat --generate-names --fold-exprs` (wabt, on PA
 `vs.wasm.parse/wat->vs` (toolchain/detranspile-wasm.vs) into one `(wasm/module …)`, a form a paragraph. The reader
 was hardened for it:
 
-| defect, before | now |
-|---|---|
+| defect, before                                                                                                                            | now                                                                                                                                                                                                                                                                                                                                 |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | a form the reader did not know threw (`wat->vs: unhandled body form`, `… does not count: call`, an import or global kind it did not read) | in the best-effort reading (`wat->vs` given `{:best-effort? true}`, `vs detranspile`'s), the instruction, the sequence, the func or the module field stays where it was as `(unknown-op "<its WAT>")`; vs2wat writes that text back. `wat->vs` without it and the faithful ingest (`wat->vs-raw`, the kernel ports) still refuse it |
-| `(result T1 T2)` read as `T1` — a multi-value result's other types dropped (funcs, types, imports, blocks) | `{:return [T1 T2]}` / `:- [T1 T2]`, the body's last values as `(wasm/values …)`; vs2wat writes `(result T1 T2)` and the values with no drop. A multi-value operand (`(i32.add (call $two))`) stays as `(unknown-op …)` |
-| `(data …)` dropped — a C module's `.rodata` / `.data` gone | `(wasm/data name? {:memory m :offset <expr>}? "bytes"…)`, active or passive, the strings as written; vs2wat writes `(data …)` |
-| `(start $f)` dropped | `(wasm/start f)`; vs2wat writes `(start $f)` |
-| a module past one process's slab (tree-sitter.wasm, 205 KB → 3.7 MB of WAT) ran out of memory | past `VS_DETRANSPILE_WINDOW` bytes it is read in windows, one process each: the fields once, then the funcs — lifted, else read without the lift's post-passes, else kept as their WAT |
-| a module without a name section (`call 1`, `global.set 0`) did not read | `--generate-names` names every function, global, type, label and local; the lifted reading renames the synthesized `p<N>` / `l<N>` / `B<N>` to short names |
+| `(result T1 T2)` read as `T1` — a multi-value result's other types dropped (funcs, types, imports, blocks)                                | `{:return [T1 T2]}` / `:- [T1 T2]`, the body's last values as `(wasm/values …)`; vs2wat writes `(result T1 T2)` and the values with no drop. A multi-value operand (`(i32.add (call $two))`) stays as `(unknown-op …)`                                                                                                              |
+| `(data …)` dropped — a C module's `.rodata` / `.data` gone                                                                                | `(wasm/data name? {:memory m :offset <expr>}? "bytes"…)`, active or passive, the strings as written; vs2wat writes `(data …)`                                                                                                                                                                                                       |
+| `(start $f)` dropped                                                                                                                      | `(wasm/start f)`; vs2wat writes `(start $f)`                                                                                                                                                                                                                                                                                        |
+| a module past one process's slab (tree-sitter.wasm, 205 KB → 3.7 MB of WAT) ran out of memory                                             | past `VS_DETRANSPILE_WINDOW` bytes it is read in windows, one process each: the fields once, then the funcs — lifted, else read without the lift's post-passes, else kept as their WAT                                                                                                                                              |
+| a module without a name section (`call 1`, `global.set 0`) did not read                                                                   | `--generate-names` names every function, global, type, label and local; the lifted reading renames the synthesized `p<N>` / `l<N>` / `B<N>` to short names                                                                                                                                                                          |
 
 Pinned by `vs/test/vs/wasm/phase_w4_roundtrip_test.vs` (`g-dt-*`: both directions, the four checks of P1's fixtures)
 and `vs/test/vs/wasm/detranspile_foreign_test.vs` (clang 18's `fib.wasm`, `vs/test/vs/wasm/foreign/`).
 
 ## Gaps
 
-* **The canonical text.** The ruling is that the embedded text be `vsfmt`-canonicalized. `vs.vsfmt` (and the
+- **The canonical text.** The ruling is that the embedded text be `vsfmt`-canonicalized. `vs.vsfmt` (and the
   `vs.cst` grammar it walks) are JS-era sources: compiled hostless, `vs.vsfmt/format-string` stops at its first
   `js/` call (`RUN-TRIP form 30 js/Object.create`; the two files hold 115 `js/` sites). Until they are ported, the
   embedded text is the file as compiled — which is also what the mappings' lines and columns index, so nothing maps
   into a reformatted text.
-* **The cost of the post-link writer.** The map is attached by a process of its own (the prompt's post-link writer),
+- **The cost of the post-link writer.** The map is attached by a process of its own (the prompt's post-link writer),
   started beside THE LINK: it finds itself in the tool cache, starts, and reads the windows' records and modules while
   the link runs (~120 ms here), then waits on its stdin; once the link is done only what it does with the linked
   module follows it — the code section read, the walk, the write (~35 ms on `nqueen.vs`; the tool's start alone is
   ~44 ms). MEASURED (2026-10-05, idle box, `test/up1-conformance/perf/perf-check` gate tier, interleaved runs; each
   figure a `vs compile`, the median of three, ms):
 
-  | | base 54bb8b91 | the attach after the link | `VS_SOURCEMAP=0` | the attach beside the link |
-  |---|---|---|---|---|
-  | `hello.vs` | 817 · 870 · 883 · 885 | 913 · 1027 | 853 | 853 · 865 · 921 |
-  | `nqueen.vs` | 842 · 882 · 907 · 910 | 1005 · 1139 | 891 | 925 · 927 · 937 |
+  |             | base 54bb8b91         | the attach after the link | `VS_SOURCEMAP=0` | the attach beside the link |
+  | ----------- | --------------------- | ------------------------- | ---------------- | -------------------------- |
+  | `hello.vs`  | 817 · 870 · 883 · 885 | 913 · 1027                | 853              | 853 · 865 · 921            |
+  | `nqueen.vs` | 842 · 882 · 907 · 910 | 1005 · 1139               | 891              | 925 · 927 · 937            |
 
   Beside the link the map costs nothing measurable on `hello.vs` and ~3–5% on `nqueen.vs`. The gate's own verdict on
   this box is red for base 54bb8b91 too: its compiles run ~50% over `HIGH_WATER.json`'s banked 579 / 603 ms (an
   older artifact's figures). Writing the mappings inside THE LINK, which already walks every instruction it copies,
   would remove the rest — a kernel change this work did not make.
-* **Nodes a kernel pre-pass rebuilds.** Besides the inliner's copies (mapped, above), the link posture's pre-pass
+- **Nodes a kernel pre-pass rebuilds.** Besides the inliner's copies (mapped, above), the link posture's pre-pass
   builds nodes of its own — hoisted literals, boxed captures (`$clobox`'s `$sv_walk` / `$cb_walk`); their code maps to
   the nearest enclosing form that has a record.
-* **The in-process compile** (an artifact with no core beside it) writes no windows, so its module carries no map.
-* **A multi-value operand** (`(i32.add (call $two))`, two values one instruction's operands) reads back as
+- **The in-process compile** (an artifact with no core beside it) writes no windows, so its module carries no map.
+- **A multi-value operand** (`(i32.add (call $two))`, two values one instruction's operands) reads back as
   `(unknown-op …)`; the DSL has no form for it.
-* **The lifted reading's memory.** Every intermediate form of its fixpoint is kept until the process exits: a window
+- **The lifted reading's memory.** Every intermediate form of its fixpoint is kept until the process exits: a window
   holding a large function runs out of slab, and its functions fall back to the plain reading, then to their WAT.
   MEASURED (2026-10-05, 9:18 PM ET): tree-sitter.wasm (205 KB, 277 functions, 3.7 MB of WAT) reads back whole in
   272 s, 46 windows four at a time — 273 functions as `defn`s, 4 kept as their WAT: `$ts_query_new` (212,500 B of
@@ -212,9 +212,9 @@ and `vs/test/vs/wasm/detranspile_foreign_test.vs` (clang 18's `fib.wasm`, `vs/te
   "out of memory": `unreachable` in `nth` under the lift's `count-reads`, or
   `memory fault at wasm address 0xfff10000 in linear memory of size 0x7ff10000` inside the kernel. The fallback is the
   same.
-* **DWARF in DevTools' Sources panel** needs the C/C++ DevTools Support (DWARF) extension; without it DevTools shows
+- **DWARF in DevTools' Sources panel** needs the C/C++ DevTools Support (DWARF) extension; without it DevTools shows
   a DWARF-only module's disassembly (measured above) — with the map beside the DWARF, as `vs dwarf` leaves it,
   DevTools reads the map.
-* **The default tier's text in DevTools.** A map without `sourcesContent` names `p.vs`, which DevTools resolves
+- **The default tier's text in DevTools.** A map without `sourcesContent` names `p.vs`, which DevTools resolves
   against the module's `wasm://wasm/` URL: it lists the file, sets a breakpoint by line and shows a pause at its line,
   and has no text to show ("Could not load content"). `--sourcemap` embeds the text.

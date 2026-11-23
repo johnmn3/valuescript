@@ -25,10 +25,10 @@ Run from `vs/`:
 VS_TEST_DIR=test-xfail/validator-install VS_TEST_TIMEOUT=900 bin/vs test
 ```
 
-| file | what |
-|---|---|
+| file                              | what                                                                                                                                                                                                                                                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `validator_install_repro_test.vs` | the minimal cases: rejecting install throws and installs nothing (atom, `false` verdict, second-install-over-rejected — the pins row's shape), the accepting-install control with the existing `reset!` rejection shape, and the var / ref / volatile install paths |
-| `pins_cb91_scratch_test.vs` | `retire_oracle_pins_test.vs` as corrected on `fix-oracle-pins` @ `cb91bc500`; its named row must go green with no other row weakened (the file in `vs/test/vs/` is the same content at this base) |
+| `pins_cb91_scratch_test.vs`       | `retire_oracle_pins_test.vs` as corrected on `fix-oracle-pins` @ `cb91bc500`; its named row must go green with no other row weakened (the file in `vs/test/vs/` is the same content at this base)                                                                   |
 
 These files move to `vs/test/vs/` when green on the landed builder
 (L16/L17 do the moves).
@@ -60,7 +60,7 @@ any agent's say-so:
    `valuescript.wasm` + `valuescript-core.wasm` were landed by
    `d4528686a` (2026-10-13 09:26 UTC) from source `1572a3ec1`. At
    `1572a3ec1`, `prog--set-validator!--2` was the broken first cut: on
-   rejection it ran `prog-h-state-validate` — the validator *in force* —
+   rejection it ran `prog-h-state-validate` — the validator _in force_ —
    on the current value, then installed the new validator anyway. That
    is exactly the pins row's "the atom ok, the model threw". The var arm
    at `1572a3ec1` is byte-identical to HEAD's — the var case passes even

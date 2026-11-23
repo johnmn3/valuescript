@@ -17,14 +17,14 @@ at n=9: `checksum = 8629`, `Pfannkuchen(9) = 30`
 (n=7: 228/16; n=8: 1616/22 — all three match the published
 sequence).
 
-| Column | State |
-|---|---|
-| C (reference) | 8629 / 30 |
-| Rust | MATCH |
-| Go | MATCH |
-| Java | MATCH |
-| Node | MATCH |
-| Clojure | MATCH |
+| Column          | State                        |
+| --------------- | ---------------------------- |
+| C (reference)   | 8629 / 30                    |
+| Rust            | MATCH                        |
+| Go              | MATCH                        |
+| Java            | MATCH                        |
+| Node            | MATCH                        |
+| Clojure         | MATCH                        |
 | VS (both hosts) | in STATUS when the runs land |
 
 Variant: rules-faithful everywhere (int-arrays for the

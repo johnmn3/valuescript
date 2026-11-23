@@ -11,6 +11,7 @@
   vs/docs/procedure.md (prices from vs/toolchain/prices.tsv only).
 
 ## Rows
+
 1. SW switches — DONE (code). Nine names appended after VS_RUNG in
    `GUEST_SWITCHES` (:1557) + header doc list (:377-381) extended;
    SW-CACHEKEY verified statically: `compile_cache_key` :2516 iterates the

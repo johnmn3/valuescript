@@ -1,6 +1,7 @@
 # IMPL-PLAN — user macros in ValueScript: handoff after session 3
 
 > **STANDING ORDERS for whoever picks this up (added 2026-11-17 10:20 AM ET — read this block first).**
+>
 > 1. **Proceed without asking.** Once the tree is on your box, run §4.0, then the units of §5 in their order, one
 >    after another. Do not ask the operator whether to go on, whether to start the next unit, or whether to build:
 >    the order of this plan IS the instruction. Report results (numbers first), not requests.
@@ -32,13 +33,13 @@ Goal (the lane's): a program or library that defines and uses its own macros com
 `eve.host/defcore`, `eve-deftype`), **with Clojure 1.12.0's macro semantics** (the operator, session 3: macros on
 Vars, `&env`, syntax-quote, macros that define and name each other: "these core semantics have to match").
 
-| # | acceptance | status |
-|---|---|---|
-| 1 | `probes/s1.vs` prints `S1 1 3 5 3` under plain `bin/vs run` | [M] PASS with the image named by env on `013a4daf`; the launcher's automatic image pick was last verified on an older image — unit U8 |
-| 2 | `probes/flat1.vs` (requires `eve.flat.chunk`) compiles and runs to `equal? true` | [M] **NOT MET**, moved: on dev25 (`6b2f7ccc`, tree `28715e5e`) the session compiles eve with 0 E rows and no panic (U2, U3, U4 fixed — RESULTS.md session 4); the LINKED program traps before its first output (163 unresolved callees, 149 of them eve.flat.chunk's own) |
-| 3 | eve's `:vs` row flips (atom.broker `release/eve-0.9.3.2`, `test/eve/flat/host_suite.cljc` `no-suite :vs`; `bb test:vs`) | not started — unit U11 |
-| 4 | no regression: the shipped pair's land SPEED-GATE passes; `vs test` suites touching the compile route stay green | not started (needs a landing: the operator's word) — unit U10 |
-| S | the semantic probes `sem/*.vs` equal JVM Clojure 1.12.0 | [M] **7 of 12** on `013a4daf` — units U1 (4 probes), U5 (1 probe) |
+| # | acceptance                                                                                                              | status                                                                                                                                                                                                                                                                    |
+| - | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 | `probes/s1.vs` prints `S1 1 3 5 3` under plain `bin/vs run`                                                             | [M] PASS with the image named by env on `013a4daf`; the launcher's automatic image pick was last verified on an older image — unit U8                                                                                                                                     |
+| 2 | `probes/flat1.vs` (requires `eve.flat.chunk`) compiles and runs to `equal? true`                                        | [M] **NOT MET**, moved: on dev25 (`6b2f7ccc`, tree `28715e5e`) the session compiles eve with 0 E rows and no panic (U2, U3, U4 fixed — RESULTS.md session 4); the LINKED program traps before its first output (163 unresolved callees, 149 of them eve.flat.chunk's own) |
+| 3 | eve's `:vs` row flips (atom.broker `release/eve-0.9.3.2`, `test/eve/flat/host_suite.cljc` `no-suite :vs`; `bb test:vs`) | not started — unit U11                                                                                                                                                                                                                                                    |
+| 4 | no regression: the shipped pair's land SPEED-GATE passes; `vs test` suites touching the compile route stay green        | not started (needs a landing: the operator's word) — unit U10                                                                                                                                                                                                             |
+| S | the semantic probes `sem/*.vs` equal JVM Clojure 1.12.0                                                                 | [M] **7 of 12** on `013a4daf` — units U1 (4 probes), U5 (1 probe)                                                                                                                                                                                                         |
 
 ## 2. State at handoff
 
@@ -47,30 +48,30 @@ Vars, `&env`, syntax-quote, macros that define and name each other: "these core 
 **Dev images on the box** (`/home/user/w/dev<N>/work/byform.wasm`, `.symtab` and `.names` beside each; NOT in the
 repository — the box is ephemeral, §4.3 rebuilds one in ~6 min):
 
-| dir | image sha (8) | linked from tree | note |
-|---|---|---|---|
-| dev9 | `ae8b9e05` | `bb6eac12` | session 2's final |
-| dev10 | `69c49c56` | `84a74493` | syntax-quote, `&env` |
-| dev11 | `1bce21e3` | `cd6654ce` | produced empty programs (the analyzer answered nil across to boot) |
-| dev12 | `d0c716d0` | `adf2ed4b` | the Var + top-level rule, neither working yet |
-| dev13 | `b3a0f9db` | `0670b7fe` | the four defects of §2.1 fixed |
-| **dev14** | **`013a4daf`** | **`ee676160`** | **current**; `1ee38885` after it changes comments only (bodies byte-equal by control) |
+| dir       | image sha (8)  | linked from tree | note                                                                                  |
+| --------- | -------------- | ---------------- | ------------------------------------------------------------------------------------- |
+| dev9      | `ae8b9e05`     | `bb6eac12`       | session 2's final                                                                     |
+| dev10     | `69c49c56`     | `84a74493`       | syntax-quote, `&env`                                                                  |
+| dev11     | `1bce21e3`     | `cd6654ce`       | produced empty programs (the analyzer answered nil across to boot)                    |
+| dev12     | `d0c716d0`     | `adf2ed4b`       | the Var + top-level rule, neither working yet                                         |
+| dev13     | `b3a0f9db`     | `0670b7fe`       | the four defects of §2.1 fixed                                                        |
+| **dev14** | **`013a4daf`** | **`ee676160`**   | **current**; `1ee38885` after it changes comments only (bodies byte-equal by control) |
 
 **Scoreboard** [M] (`sem.sh vs` on `013a4daf`, each probe in a fresh directory, reference `clojure -M` 1.12.0):
 
-| probe | what it asks | result |
-|---|---|---|
-| `sq1` `sq2` | syntax-quote's reader forms; lists past five parts | OK |
-| `env1` | `&env`: nil without locals, else local symbol -> binding; a fn's own name is no local | OK |
-| `top1` | `(do (defmacro …) (use))`, a macro writing two macros + a defn using them, `ev?`/`od?` naming each other, `(let [] (defmacro …))`, a macro expanding to a `defmacro` | OK |
-| `var1` | the Var's `:macro`, `(@#'m nil nil)`, `macroexpand-1`, `defn` over a macro, `&form`, a local over a macro | OK |
-| `var2` | `(def ^:macro m4 (fn [form env x] …))` | OK |
-| `lit1` | a fn called by a macro AND by the program; a def's keyword keys read by a macro; a Var's metadata read by a macro; 10- and 11-argument calls | OK |
-| `state1` | a macro reads state an earlier top-level CALL made (`swap!`, `defmethod`) | DIFF — U1 |
-| `alt1` | `(alter-meta! #'f assoc :macro true)` then `(f 1)` | DIFF — U1 |
-| `arity1` | wrong macro arity: the error is equal to Clojure's; the `SEM` line before it is not printed | DIFF — U1 |
-| `priv1` | private macro across namespaces: the error is equal; two `SEM` lines before it not printed | DIFF — U1 |
-| `spec1` | `(defmacro if …)`: Clojure allows it, the special form still wins | DIFF — U5 |
+| probe       | what it asks                                                                                                                                                         | result    |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| `sq1` `sq2` | syntax-quote's reader forms; lists past five parts                                                                                                                   | OK        |
+| `env1`      | `&env`: nil without locals, else local symbol -> binding; a fn's own name is no local                                                                                | OK        |
+| `top1`      | `(do (defmacro …) (use))`, a macro writing two macros + a defn using them, `ev?`/`od?` naming each other, `(let [] (defmacro …))`, a macro expanding to a `defmacro` | OK        |
+| `var1`      | the Var's `:macro`, `(@#'m nil nil)`, `macroexpand-1`, `defn` over a macro, `&form`, a local over a macro                                                            | OK        |
+| `var2`      | `(def ^:macro m4 (fn [form env x] …))`                                                                                                                               | OK        |
+| `lit1`      | a fn called by a macro AND by the program; a def's keyword keys read by a macro; a Var's metadata read by a macro; 10- and 11-argument calls                         | OK        |
+| `state1`    | a macro reads state an earlier top-level CALL made (`swap!`, `defmethod`)                                                                                            | DIFF — U1 |
+| `alt1`      | `(alter-meta! #'f assoc :macro true)` then `(f 1)`                                                                                                                   | DIFF — U1 |
+| `arity1`    | wrong macro arity: the error is equal to Clojure's; the `SEM` line before it is not printed                                                                          | DIFF — U1 |
+| `priv1`     | private macro across namespaces: the error is equal; two `SEM` lines before it not printed                                                                           | DIFF — U1 |
+| `spec1`     | `(defmacro if …)`: Clojure allows it, the special form still wins                                                                                                    | DIFF — U5 |
 
 **Regression on `013a4daf`** [M]: `mt.sh` macro-body table 52 OK of 53 (+ `try`: VS answers 9, the reference tool
 cannot read the case — unchanged since session 2); `cases-value.tsv` 20 of 20; `s1` `c4` `u1` `mwm1` as before.
@@ -79,15 +80,15 @@ its timing bar — U7.
 
 ### 2.1 What session 3 fixed (commit · producer · the receipt that found it)
 
-| commit | fix | receipt (before) |
-|---|---|---|
-| `84a74493` | syntax-quote writes Clojure's reader forms; `&env` | `sq1`, `env1` |
-| `cd6654ce`, `adf2ed4b` | macro-ness read from the Var (`mx-macro-ref`); Clojure's top-level rule (`ses-top-unroll`), boot tells "stands" by identity | `top1`, `var1`; image `1bce21e3` produced empty programs when the analyzer answered nil |
-| `1dae7212` boot `ses_unit` | a form the posture loads is emitted in the loader's flavor for its statements too | `d0c716d0`: `(def p (keyword? :a))` loaded false; a Var's meta keyed `"\u0002:macro"`; every macro call compiled as a fn call |
-| `1dae7212` boot `pair_dump`, `lk_note` | the stream writer names a canonical keyword/char constant as the marked leaf the link takes | `69c49c56`: a fn the macro load framed, called at run time, answered `[false "#object[]"]` |
-| `1dae7212` boot `ses_unit` | the form index handed to the analyzer is boxed | `d0c716d0`, `top1`: the splice re-spliced until 32,753 of 32,768 pages |
-| `1dae7212` runtime `redef_var`, `leg_W1`, `ld_spr*` | THE SPREAD BY NAME: a 9+-argument call in loaded code | `d0c716d0`: `println &9` trapped |
-| `0670b7fe`, `ee676160` analyzer | a def that makes or unmakes a macro loads before the next form, and reads its own name so its fn installs | `b3a0f9db`: `(def ^:macro m4 (fn …))` — `E … vb.main/m4` |
+| commit                                              | fix                                                                                                                         | receipt (before)                                                                                                              |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `84a74493`                                          | syntax-quote writes Clojure's reader forms; `&env`                                                                          | `sq1`, `env1`                                                                                                                 |
+| `cd6654ce`, `adf2ed4b`                              | macro-ness read from the Var (`mx-macro-ref`); Clojure's top-level rule (`ses-top-unroll`), boot tells "stands" by identity | `top1`, `var1`; image `1bce21e3` produced empty programs when the analyzer answered nil                                       |
+| `1dae7212` boot `ses_unit`                          | a form the posture loads is emitted in the loader's flavor for its statements too                                           | `d0c716d0`: `(def p (keyword? :a))` loaded false; a Var's meta keyed `"\u0002:macro"`; every macro call compiled as a fn call |
+| `1dae7212` boot `pair_dump`, `lk_note`              | the stream writer names a canonical keyword/char constant as the marked leaf the link takes                                 | `69c49c56`: a fn the macro load framed, called at run time, answered `[false "#object[]"]`                                    |
+| `1dae7212` boot `ses_unit`                          | the form index handed to the analyzer is boxed                                                                              | `d0c716d0`, `top1`: the splice re-spliced until 32,753 of 32,768 pages                                                        |
+| `1dae7212` runtime `redef_var`, `leg_W1`, `ld_spr*` | THE SPREAD BY NAME: a 9+-argument call in loaded code                                                                       | `d0c716d0`: `println &9` trapped                                                                                              |
+| `0670b7fe`, `ee676160` analyzer                     | a def that makes or unmakes a macro loads before the next form, and reads its own name so its fn installs                   | `b3a0f9db`: `(def ^:macro m4 (fn …))` — `E … vb.main/m4`                                                                      |
 
 ---
 
@@ -97,13 +98,14 @@ Line numbers are at `05daedb4`; trust the function names, re-grep the lines.
 
 ### 3.1 Two worlds — the fact that shapes every fix
 
-| | the SESSION (compile time) | the PROGRAM (run time) |
-|---|---|---|
-| what runs | the **dev image**: a `:redef` link of THIS TREE's records (compiler + runtime) under the C embedder `term/hosts/c/vs-embed.c` | a standalone wasm linked by the **shipped builder over the shipped core** (pair `ce1145cd`, `src/vs/kernel/wasm/valuescript.wasm`) from the session's dump `p.rec` |
-| how user code gets in | each record's module is instantiated as-is (`--exec-load abi`): imports bound by name to image exports, constants valid as they stand | THE LINK relocates leaf constants, binds calls, strips nothing it was not told |
-| what you can change | anything in the tree: analyzer, emitter, boot, program_runtime (mint/encode, re-link the image, ~6 min) | **nothing without a landing** (the operator's word): the shipped builder's link and the shipped runtime are fixed |
+|                       | the SESSION (compile time)                                                                                                            | the PROGRAM (run time)                                                                                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| what runs             | the **dev image**: a `:redef` link of THIS TREE's records (compiler + runtime) under the C embedder `term/hosts/c/vs-embed.c`         | a standalone wasm linked by the **shipped builder over the shipped core** (pair `ce1145cd`, `src/vs/kernel/wasm/valuescript.wasm`) from the session's dump `p.rec` |
+| how user code gets in | each record's module is instantiated as-is (`--exec-load abi`): imports bound by name to image exports, constants valid as they stand | THE LINK relocates leaf constants, binds calls, strips nothing it was not told                                                                                     |
+| what you can change   | anything in the tree: analyzer, emitter, boot, program_runtime (mint/encode, re-link the image, ~6 min)                               | **nothing without a landing** (the operator's word): the shipped builder's link and the shipped runtime are fixed                                                  |
 
 Consequences [M]:
+
 - A record must be correct in BOTH worlds from one emission. The dump writer (`pair_dump`, tree-side) is the one
   place a record can be described differently to the link without changing its code.
 - A fix that needs a new function in the linked program's runtime or core is a landing. A fix in the session's
@@ -161,6 +163,7 @@ and included. The delta `d<id>.rec` is written (`ses_wrec` 15334) and the embedd
 def becomes a table row (`L … N:held row=<row>`), a statement runs (`L … 0:ran`, or `0:ran-trapped … text=<name>`).
 
 Two idioms follow from "installed only when a leaf names it" [M]:
+
 - `vs-analyze-defmacro` compiles `(do <def> name (var name))`: the bare read of `name` is the leaf that pulls the
   macro's fn in. `vs-def-core` (1347) now does the same for a def `mx-def-loads-now!` marked.
 - A def nothing names stays pending; calling it by VALUE through its Var (`@#'f`) then trips with the def's own
@@ -194,6 +197,7 @@ A loaded record's call-direct import `u.d<n>` binds to the member `DIRECT/redef-
    asked first — `vs.core/prog--S`, ground, alias), then the pair's name-first dispatcher (a miss throws the name).
 
 Built on that this lane:
+
 - `ld_value` (`prog:lookup-value/L`, 86968): a core fn read as a VALUE by loaded code is `clo1(name, name)`,
   memoized; `closures.vs clo_invoke0..3` send a closure whose one capture equals its cid to the chain's service arm
   (boot `lk_clofill` 3699) and so back to `DIRECT/redef-<k>`.
@@ -258,25 +262,30 @@ git clone <the clone command the attach gives you> /home/user/valuescript
 cd /home/user/valuescript && git fetch origin claude/tender-cori-vvq56x \
   && git checkout -B <your session's branch> FETCH_HEAD
 ```
+
 ```bash
 # 2. the layout the toolchain names its files in (a RELATIVE link), and the scratch root
 mkdir -p /home/user/vsroot /home/user/w/probes && ln -s ../valuescript /home/user/vsroot/vs
 ```
+
 ```bash
 # 3. the tree reads clean before anything is built on it
 (cd /home/user/vsroot && python3 vs/toolchain/records.py check vs/records | tail -1)   # stale 0 · doubled 0
 ```
+
 ```bash
 # 4. eve at the pin the probes were measured on: a detached worktree of atom.broker
 git -C /home/user/atom.broker fetch origin release/eve-0.9.3.2 \
   && git -C /home/user/atom.broker worktree add --detach /home/user/w/eve-rel FETCH_HEAD
 git -C /home/user/w/eve-rel rev-parse --short HEAD      # 84bfc7c81 last session; a newer head moves U3's rows
 ```
+
 ```bash
 # 5. one dev image (§4.2 step 4), then the scoreboard (§4.3) — it must read the 7 OK of §2 before any edit
 ```
 
 What a fresh box builds on first use, and what that needs:
+
 - **`term/hosts/c/vs-embed`** is gitignored; the launcher runs `term/hosts/c/build` the first time
   `VS_CLI_HOST=embed` is used. It downloads the prebuilt wasmtime 45.0.1 C API from the wasmtime GitHub release
   (sha256-checked) into `~/.cache/vs-hosts/` and compiles with `cc` — it needs that download to be reachable.
@@ -316,14 +325,17 @@ bash specs/macro/tools/ndefn.sh program_runtime vs.kernel.wasm.program-runtime <
 bash specs/macro/tools/ndefn.sh boot vs.kernel.wasm.boot <edited defn>… --control <unedited defn>…
 python3 -I specs/macro/tools/ndefn.py install /home/user/valuescript /home/user/valuescript/.work/kc/<port> <ns>
 ```
+
 ```bash
 # 2. corpus files (analyzer.vs, analyzer_scope.vs, core.vs, wasm/backend.vs …): ALL edited files in ONE mint
 MINT_W=/home/user/w/mintN bash specs/macro/tools/mint1.sh src/vs/analyzer.vs [more files] [--drop <ns>/<removed def>]
 ```
+
 ```bash
 # 3. the tree must read stale 0 · doubled 0, then commit SOURCE WITH RECORDS and push
 (cd /home/user/vsroot && python3 vs/toolchain/records.py check vs/records | tail -1)
 ```
+
 ```bash
 # 4. the image (one per unit — freeze the change list first)
 w=/home/user/w/devN; mkdir -p $w; cd /home/user/vsroot
@@ -332,6 +344,7 @@ python3 vs/toolchain/records.py linkstream vs/records $w/stream > $w/link.out 2>
 ```
 
 Rules of the loop, each paid for:
+
 - **Kernel records go into the tree before a corpus mint.** The mint checks the whole tree it writes; a port edited
   but not re-encoded reads stale and the mint is refused (`serial tree check failed`) [M: one mint lost].
 - **Do not install `ndefn` records while a mint is running**: `mint1.sh`'s last step copies everything that differs
@@ -356,20 +369,25 @@ IMG=/home/user/w/dev14/work/byform.wasm; cd /home/user/valuescript
 SEM_ENV="VS_CLI_SESSION_IMAGE=$IMG VS_CLI_HOST=embed VS_CLI_COMPILE=session" SEM_DIR=/home/user/w/semN \
   bash specs/macro/sem/sem.sh vs [probe…]            # OK / DIFF per probe against <probe>.want
 ```
+
 ```bash
 bash specs/macro/sem/sem.sh ref <probe>               # (re)write <probe>.want from clojure -M — only for a new or edited probe
 ```
+
 ```bash
 MT_IMG=$IMG MT_DIR=/home/user/w/mtN  bash specs/macro/tools/mt.sh                              # 53 macro bodies
 MT_IMG=$IMG MT_DIR=/home/user/w/mtNv bash specs/macro/tools/mt.sh specs/macro/tools/cases-value.tsv   # 20 value reads
 ```
+
 ```bash
 for p in s1 c4 u1 mwm1 fwd1 cc1; do bash specs/macro/tools/run1.sh $p specs/macro/probes/$p.vs 120 \
   VS_CLI_SESSION_IMAGE=$IMG VS_CLI_HOST=embed; done
 ```
+
 ```bash
 (cd /home/user/vsroot && vs/toolchain/fast-loop $IMG /home/user/w/flN)     # the image argument is required
 ```
+
 ```bash
 bash specs/macro/tools/run1.sh flat1w specs/macro/probes/flat1.vs 900 VS_SESSION_PRELUDE=whole \
   VS_EVE_ROOT=/home/user/w/eve-rel VS_CLI_SESSION_IMAGE=$IMG VS_CLI_HOST=embed VS_SESSION_KEEP=1 VS_EMBED_TRAP_TRACE=1
@@ -438,6 +456,7 @@ Size: unknown until items 1–4 are read and measured.
 
 **Corrected 2026-11-17 ~9:55 AM ET — the hypothesis first written here was wrong.** [M] with
 `tools/symtab.py` on `013a4daf`'s table (8,828 rows; kind 5 = leg: 141 rows, 127 bound):
+
 - the leg `h.c1` IS in the table and bound — to image function 4633, `leg:host.method-call-1`, the pair's own
   dispatcher for that wire code. No leg row is missing; "127 against 475" compared a count of leg rows with a
   grep over two tables.
@@ -451,6 +470,7 @@ Size: unknown until items 1–4 are read and measured.
 **The root cause, measured (10:00–10:20 AM ET, image `013a4daf`):** the method dispatcher matches the method's
 NAME BY LEAF IDENTITY against the template's baked leaves, and a loaded record passes a different leaf of the same
 text.
+
 - [M] `probes/cc3.vs` under `SEM_ENV`: in loaded defs `.indexOf`, `.toLowerCase`, `.startsWith` (and `cc1`'s
   `.charCodeAt`) each throw their own name; `.substring` with two arguments runs. `probes/cc2.vs` on the shipped
   builder: all of them run in a linked program (`CC2 98 122 2 el`).
@@ -470,6 +490,7 @@ text.
 
 Fix candidates, none built — choose after reading the generator; all are consumer-side, so one record stays right
 in both worlds (§3.1):
+
 1. **The dispatcher's miss canonicalizes the name by text and dispatches again.** The arms are generated in
    `src/vs/toolchain/bake.vs` (~1498, `ground-arms`; the dispatcher bodies near 1601). A toolchain file: [H] it
    takes effect at the next image link with no mint — verify that `byform-link`'s template build runs it. The miss
@@ -489,6 +510,7 @@ Steps: (a) read `bake.vs` 1394–1610 (how arms and the miss stub are written); 
 `charCodeAt` rows are gone, `mt.sh` and the sem scoreboard unchanged.
 
 Steps:
+
 1. List the image's 127 keys (the table's format is in `vs-embed.c` 276–279: `VSYMSEAL` + 44 bytes + `VSYM`; nrows
    @16, rows @20, pool @32; a row is 24 B: key offset u32, key length u16, kind u8, n u8, function index i32) and
    diff against `leg-names`. That is the full list of what loaded code cannot call — likely far more than
@@ -505,23 +527,24 @@ rows are gone. Size: unknown until step 2 is read.
 
 [M] on `b3a0f9db` (rc 1 after 479 s; 1,913 `V` rows; the last is form 1915 `eve.flat.chunk/pg-map-conj`):
 
-| form | def | stage | message | count |
-|---|---|---|---|---|
-| 1754 | `eve.flat.chunk/buf` | 2 | `Unable to resolve symbol: IBuf in this context` | 2 |
-| 1790 | `eve.flat.chunk/utf8-bytes` | 2 | `vs-analyze: unsupported form ?` | 1 |
-| 1808 | `eve.flat.chunk/write-offsets-node!` | 2 | `unsupported form ?` | 1 |
-| 1813 | `eve.flat.chunk/write-symtab!` | 2 | `unsupported form catch` | 1 |
-| 1821 | `eve.flat.chunk/pack-all` | 2 | `unsupported form ?` | 1 |
-| 1890 | `eve.flat.chunk/row-digest-of` | 2 | `unsupported form ?` | 1 |
-| 1906 | (no `V` row) | 2 | `unsupported form ?` | 4 |
-| 1912 | `eve.flat.chunk/unpack` | 2 | `unsupported form ?` ×2 · `Unable to resolve symbol: t` ×3 | 5 |
-| records 2279, 2281, 2288 | — | 5 | `charCodeAt` (U2) | 3 |
+| form                     | def                                  | stage | message                                                    | count |
+| ------------------------ | ------------------------------------ | ----- | ---------------------------------------------------------- | ----- |
+| 1754                     | `eve.flat.chunk/buf`                 | 2     | `Unable to resolve symbol: IBuf in this context`           | 2     |
+| 1790                     | `eve.flat.chunk/utf8-bytes`          | 2     | `vs-analyze: unsupported form ?`                           | 1     |
+| 1808                     | `eve.flat.chunk/write-offsets-node!` | 2     | `unsupported form ?`                                       | 1     |
+| 1813                     | `eve.flat.chunk/write-symtab!`       | 2     | `unsupported form catch`                                   | 1     |
+| 1821                     | `eve.flat.chunk/pack-all`            | 2     | `unsupported form ?`                                       | 1     |
+| 1890                     | `eve.flat.chunk/row-digest-of`       | 2     | `unsupported form ?`                                       | 1     |
+| 1906                     | (no `V` row)                         | 2     | `unsupported form ?`                                       | 4     |
+| 1912                     | `eve.flat.chunk/unpack`              | 2     | `unsupported form ?` ×2 · `Unable to resolve symbol: t` ×3 | 5     |
+| records 2279, 2281, 2288 | —                                    | 5     | `charCodeAt` (U2)                                          | 3     |
 
 Form numbers move with every unroll change; re-run and re-read them. The method: `VS_SESSION_KEEP=1`, find the `E`
 row in `<kept>/rows`, the `V` row of the same form names the def, open that def in `chunk.cljc`, cut it to the
 smallest file that reproduces the row under `SEM_ENV`, keep the cut in `probes/`, fix at the producer, re-run eve.
 
 Leads, each [H]:
+
 - `IBuf`: `chunk.cljc` 175–200 defines it under `#?@(:jank … :bb … :glj … :clj (definterface IBuf …))` — there is
   **no arm a ValueScript read takes**. That is an EVE-side gap (acceptance 3's "eve-side changes on an atom.broker
   branch off release/eve-0.9.3.2, never on it"), or the reader's feature set needs to select an existing arm. Read

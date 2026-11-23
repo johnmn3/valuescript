@@ -40,8 +40,7 @@ drafted set (draft banked at `L-SEQPORT-DRAFT.md`):
   banked constant). L-CORE's landed contract verified firsthand against
   their core.vs (96297310b6b9): qname `vs.core/LineView`, fields
   [leaf lo hi lim] types [4 1 1 1], hooks `" vs-line-view-line"` =
-  `(fn [x i] (line-view-nth-d x i (rt-nil)))` and `" vs-line-view-count"`
-  = `(fn [x] (line-view-count x))` — matches the port arms exactly.
+  `(fn [x i] (line-view-nth-d x i (rt-nil)))` and `" vs-line-view-count"` = `(fn [x] (line-view-count x))` — matches the port arms exactly.
   `preflight-mint.py` over the edit: **0 findings** (forms 1 · defs 0 ·
   new 0 · arity-changed 0 · deleted 0 for the base→edit preflight of the
   module; the six new defs are additions inside the one edited file —

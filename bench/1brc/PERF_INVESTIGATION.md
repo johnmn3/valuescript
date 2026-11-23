@@ -24,13 +24,13 @@ The auto-par-fuse compiler pass is doing exactly what it should
 
 ## Microbench (1000 iterations, single thread)
 
-| Allocation | Time | Per-op |
-|------------|------|--------|
-| `(js/Array. i j)` | 12 ms | **12 µs** |
-| `(list i j)` | 77 ms | 77 µs |
-| `{:a i :b j}` | 59 ms | 59 µs |
-| `(vector i j)` | **1762 ms** | **1.8 ms** |
-| `[i j]` literal | **3605 ms** | **3.6 ms** |
+| Allocation        | Time        | Per-op     |
+| ----------------- | ----------- | ---------- |
+| `(js/Array. i j)` | 12 ms       | **12 µs**  |
+| `(list i j)`      | 77 ms       | 77 µs      |
+| `{:a i :b j}`     | 59 ms       | 59 µs      |
+| `(vector i j)`    | **1762 ms** | **1.8 ms** |
+| `[i j]` literal   | **3605 ms** | **3.6 ms** |
 
 Lists, maps, and JS arrays allocate in tens of µs. Vector allocation
 is **23–290× slower than peer collections.**
@@ -98,6 +98,7 @@ that bumps a cursor without the linear scan.
 ## Why it's super-linear over a workload
 
 Each overflow allocation:
+
 1. Linear-scans the descriptor table for `STATUS_FREE` (`coalescAlloc`).
 2. Linear-scans for `STATUS_ZEROED_UNUSED` to host a split remainder
    (`findZeroedSlot`).
@@ -215,11 +216,11 @@ foreign frees on a low-index page don't get permanently masked out.
 
 ### Measured impact (idiomatic_1brc.vs)
 
-| Rows  | Before    | After     | Speedup |
-|-------|-----------|-----------|---------|
-| 1k    |  1741 ms  |   479 ms  | **3.6×** |
-| 10k   | 81487 ms  |  4065 ms  | **20×**  |
-| 100k  | (~8000 s) | 55221 ms  | (huge)  |
+| Rows | Before    | After    | Speedup  |
+| ---- | --------- | -------- | -------- |
+| 1k   | 1741 ms   | 479 ms   | **3.6×** |
+| 10k  | 81487 ms  | 4065 ms  | **20×**  |
+| 100k | (~8000 s) | 55221 ms | (huge)   |
 
 Scaling went from quadratic (1k→10k = 47×) to **near-linear**
 (1k→100k = 100× data → 115× time). Output remains bit-identical to
@@ -229,10 +230,10 @@ reference.js at every scale.
 
 Per-vector `coalescAlloc` instrumentation, 1000 vector literals:
 
-| | calls | total iters | avg iters/call |
-|---|---|---|---|
-| Before | 7,713 | 11,917,743 | **1545** |
-| After  | 1,354 |     20,054 | **15** |
+|        | calls | total iters | avg iters/call |
+| ------ | ----- | ----------- | -------------- |
+| Before | 7,713 | 11,917,743  | **1545**       |
+| After  | 1,354 | 20,054      | **15**         |
 
 Pre-fix, every alloc rescanned every full page's descriptor table
 looking for free space (and never finding any). Post-fix the cursor

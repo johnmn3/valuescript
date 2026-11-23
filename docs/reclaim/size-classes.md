@@ -49,24 +49,24 @@ an atom past one, HAMT collision nodes — existing rows only: **53 passed, 0 fa
 class 15 a coalescing page of variable descriptors. What a program puts in each — by reading the allocation sites,
 and measured per write (§3.2):
 
-| class | block | what a linked program allocates there | the retire |
-|---:|---:|---|---|
-| 0 | 4 B | nothing — no site asks for ≤ 4 B (every block carries a 16-B type-CID, invariant B; `$alloc_sized` rounds every size ≤ 64 B up to class 4, `program-runtime.wat:366`) | — |
-| 1 | 8 B | nothing a program reaches — the one size-to-class caller that can ask for 8 B is `boot.wat:538` `$print_str` of an empty string, the builder's own printer | — |
-| 2 | 16 B | nothing a program reaches — the kernel readers' NIL miss blocks (`hamt.vs:522` `hm_get_off_nil`, `vec.vs:354`, `list.vs:269`, `runtime.vs`) and the boot evaluator (`eval.vs:759`); the program runtime tests presence and bounds before those readers (`$k7_hmget`: `kk_kp` first). MEASURED: no class-0, -1 or -2 region ever claimed in any program of this slice (both test files, the epoch test, every probe of this slice, and a mix of 36 read/build operations ×100 — verified here 4:06 PM) | — |
-| 3 | 32 B | INT32 / FLOAT64 boxes (`runtime_box_i32`: cached below 4,096, memoized direct-mapped past it, `program-runtime.wat:12239`); a keyword's map-key leaf (24 + 1 + text ≤ 7 B); the kernel's per-call staging (`hm_get_off` / `hm_assoc_off` hash and flag blocks — freed); a builder handle | a value: never |
-| 4 | 64 B | strings ≤ 40 B; a number's map-key leaf (24 + 9 B: `kmap.vs` `tkn` `[0][f64]`) and the key codec's staging; CLO blocks; the retire's own sink (`RT_SINK_CLASS`, freed) | a value: never |
-| 5 | 128 B | strings of 41-104 B; `tkr`'s staging (composite keys) | a value: never |
-| 6 | 288 B | strings of 105-264 B; `hm_assoc_off`'s value-ExtCID staging and `vec_conj_off`'s (both freed); `$pvassoc`'s (kept — §3.3) | a value: never |
-| 7 | 576 B | map / set / list roots (517 B); a 1-entry map node (558 B); a list node (517 B + a number); a 1-slot vector tail (521 B); the one-child node above a collision node (525 B) | **released** |
-| 8 | 832 B | vector roots (785 B); 2-slot tails (777 B) | **released** |
-| 9 | 1,088 B | 2-entry map nodes (847 B); 3-slot tails (1,033 B) | **released** |
-| 10 | 1,600 B | 3-4-entry nodes; 4-5-slot tails | **released** |
-| 11 | 2,112 B | ~5-6-entry nodes; 6-7-slot tails | **released** |
-| 12 | 3,200 B | ~7-10-entry nodes; 8-11-slot tails; a 2-entry collision node of 800-B keys (2,421 B) | **released** |
-| 13 | 4,224 B | ~11-13-entry nodes (a 16-entry map's top node, a 16-keyword map's); 12-15-slot tails | **released** |
-| 14 | 10,240 B | 16-32-slot tails, full trie leaves and interiors (8,457 B); 32-child HAMT nodes (8,461 B) and nodes of 14+ inline entries; the retire's candidate table (`RT_CAND_CLASS`, freed) | **released** |
-| 15 | > 10,240 B | strings past 10,216 B (owned blobs); the runtime's own tables (`$bcache` 32,796 B, `$bdm` 512 KB — made once) | **owned blobs released** |
+| class |      block | what a linked program allocates there                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | the retire               |
+| ----: | ---------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+|     0 |        4 B | nothing — no site asks for ≤ 4 B (every block carries a 16-B type-CID, invariant B; `$alloc_sized` rounds every size ≤ 64 B up to class 4, `program-runtime.wat:366`)                                                                                                                                                                                                                                                                                                                                 | —                        |
+|     1 |        8 B | nothing a program reaches — the one size-to-class caller that can ask for 8 B is `boot.wat:538` `$print_str` of an empty string, the builder's own printer                                                                                                                                                                                                                                                                                                                                            | —                        |
+|     2 |       16 B | nothing a program reaches — the kernel readers' NIL miss blocks (`hamt.vs:522` `hm_get_off_nil`, `vec.vs:354`, `list.vs:269`, `runtime.vs`) and the boot evaluator (`eval.vs:759`); the program runtime tests presence and bounds before those readers (`$k7_hmget`: `kk_kp` first). MEASURED: no class-0, -1 or -2 region ever claimed in any program of this slice (both test files, the epoch test, every probe of this slice, and a mix of 36 read/build operations ×100 — verified here 4:06 PM) | —                        |
+|     3 |       32 B | INT32 / FLOAT64 boxes (`runtime_box_i32`: cached below 4,096, memoized direct-mapped past it, `program-runtime.wat:12239`); a keyword's map-key leaf (24 + 1 + text ≤ 7 B); the kernel's per-call staging (`hm_get_off` / `hm_assoc_off` hash and flag blocks — freed); a builder handle                                                                                                                                                                                                              | a value: never           |
+|     4 |       64 B | strings ≤ 40 B; a number's map-key leaf (24 + 9 B: `kmap.vs` `tkn` `[0][f64]`) and the key codec's staging; CLO blocks; the retire's own sink (`RT_SINK_CLASS`, freed)                                                                                                                                                                                                                                                                                                                                | a value: never           |
+|     5 |      128 B | strings of 41-104 B; `tkr`'s staging (composite keys)                                                                                                                                                                                                                                                                                                                                                                                                                                                 | a value: never           |
+|     6 |      288 B | strings of 105-264 B; `hm_assoc_off`'s value-ExtCID staging and `vec_conj_off`'s (both freed); `$pvassoc`'s (kept — §3.3)                                                                                                                                                                                                                                                                                                                                                                             | a value: never           |
+|     7 |      576 B | map / set / list roots (517 B); a 1-entry map node (558 B); a list node (517 B + a number); a 1-slot vector tail (521 B); the one-child node above a collision node (525 B)                                                                                                                                                                                                                                                                                                                           | **released**             |
+|     8 |      832 B | vector roots (785 B); 2-slot tails (777 B)                                                                                                                                                                                                                                                                                                                                                                                                                                                            | **released**             |
+|     9 |    1,088 B | 2-entry map nodes (847 B); 3-slot tails (1,033 B)                                                                                                                                                                                                                                                                                                                                                                                                                                                     | **released**             |
+|    10 |    1,600 B | 3-4-entry nodes; 4-5-slot tails                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | **released**             |
+|    11 |    2,112 B | ~5-6-entry nodes; 6-7-slot tails                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | **released**             |
+|    12 |    3,200 B | ~7-10-entry nodes; 8-11-slot tails; a 2-entry collision node of 800-B keys (2,421 B)                                                                                                                                                                                                                                                                                                                                                                                                                  | **released**             |
+|    13 |    4,224 B | ~11-13-entry nodes (a 16-entry map's top node, a 16-keyword map's); 12-15-slot tails                                                                                                                                                                                                                                                                                                                                                                                                                  | **released**             |
+|    14 |   10,240 B | 16-32-slot tails, full trie leaves and interiors (8,457 B); 32-child HAMT nodes (8,461 B) and nodes of 14+ inline entries; the retire's candidate table (`RT_CAND_CLASS`, freed)                                                                                                                                                                                                                                                                                                                      | **released**             |
+|    15 | > 10,240 B | strings past 10,216 B (owned blobs); the runtime's own tables (`$bcache` 32,796 B, `$bdm` 512 KB — made once)                                                                                                                                                                                                                                                                                                                                                                                         | **owned blobs released** |
 
 A map node is `269 + 256·children + 16·entries + Σ(8 + key + value)` B (`hamt.vs` header), a program's value one
 256-B ExtCID and a number key 9 B, so an inline entry costs 289 B; which class a map of `n` keys lands in depends on
@@ -78,17 +78,17 @@ a literal) has doubling tails (`$vjl`: 1, 2, 4, 8, 16, 32 slots).
 
 `retire_size_class_test.vs`, each after a warm-up and one unmeasured pass (§3.1):
 
-| deftest | the atom | what one write allocates (§3.2) | released by the retire | kept, by design | leaked by the write path |
-|---|---|---|---|---|---|
-| `a-vector-refill-walks-its-tail-through-classes-7-to-14` | a vector refilled 0 → 40 by `conj`, then `(reset! a base)`; values from a held pool: class-3 boxes, class-4 short strings and keywords, class-5 and class-6 strings | root (8) + a tail of n + 1 slots: classes 7, 8, 9, 10, 11, 12, 13, 14 as n grows; at 32 the tail becomes the trie leaf (14) | all of it | the pool's values | nothing |
-| `map-nodes-of-every-class-under-assoc-churn` | maps of 1, 2, 4, 6, 9, 16, 24, 200, 1,000 numbers | root (7) + the path: classes 7, 9, 10, 11, 12, 13, 14, 11+14, 14+14 | root and path | values | 2 × class 4 (the key) |
-| `a-vector-trie-under-assoc-churn` | 1,100 elements | root (8) + 3 × class 14 (two interiors and the leaf) | root and path | values | 1 × class 6 (`$pvassoc`) |
-| `a-set-under-conj-disj-churn` | 12 numbers, `conj`/`disj` of a 13th | root (7) + node (12; sometimes a class-9 child) | root and path | — | 2 × class 4 |
-| `big-strings-are-released-and-their-pages-reused` | 8 keys → fresh 12,000-B strings | root (7) + node (12) + the blob (15) | root, path, the replaced blob | — | 2 × class 4 (key) |
-| `a-nested-map-releases-its-outer-path-only` | 16 keys → vectors of 3 maps `{:n :t}`, `assoc-in` | outer root (7) + 1-2 outer nodes; inner vector root (8) + its 4-slot tail (10); inner map root (7) + node (9) | the outer root and nodes | the inner versions (values of the outer node): classes 7, 8, 9, 10, one each | 1 × class 6, the keys |
-| `a-list-atom-releases-nothing` | a 3-element list, `conj` then `pop` | conj: root + node (7, 7); pop: root (7) | nothing — the scan cannot read a list | every version | 1 × class 3 per `pop` |
-| `a-collision-node-under-churn` | 2 colliding 799-B string keys → fresh blobs | root (7) + one-child node (7) + collision node (12) + the blob (15) | all of it | — | 2 × class 8 (the 800-B key) |
-| `classes-0-to-2-hold-no-region` | — | — | — | — | — |
+| deftest                                                  | the atom                                                                                                                                                            | what one write allocates (§3.2)                                                                                             | released by the retire                | kept, by design                                                              | leaked by the write path    |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------- | --------------------------- |
+| `a-vector-refill-walks-its-tail-through-classes-7-to-14` | a vector refilled 0 → 40 by `conj`, then `(reset! a base)`; values from a held pool: class-3 boxes, class-4 short strings and keywords, class-5 and class-6 strings | root (8) + a tail of n + 1 slots: classes 7, 8, 9, 10, 11, 12, 13, 14 as n grows; at 32 the tail becomes the trie leaf (14) | all of it                             | the pool's values                                                            | nothing                     |
+| `map-nodes-of-every-class-under-assoc-churn`             | maps of 1, 2, 4, 6, 9, 16, 24, 200, 1,000 numbers                                                                                                                   | root (7) + the path: classes 7, 9, 10, 11, 12, 13, 14, 11+14, 14+14                                                         | root and path                         | values                                                                       | 2 × class 4 (the key)       |
+| `a-vector-trie-under-assoc-churn`                        | 1,100 elements                                                                                                                                                      | root (8) + 3 × class 14 (two interiors and the leaf)                                                                        | root and path                         | values                                                                       | 1 × class 6 (`$pvassoc`)    |
+| `a-set-under-conj-disj-churn`                            | 12 numbers, `conj`/`disj` of a 13th                                                                                                                                 | root (7) + node (12; sometimes a class-9 child)                                                                             | root and path                         | —                                                                            | 2 × class 4                 |
+| `big-strings-are-released-and-their-pages-reused`        | 8 keys → fresh 12,000-B strings                                                                                                                                     | root (7) + node (12) + the blob (15)                                                                                        | root, path, the replaced blob         | —                                                                            | 2 × class 4 (key)           |
+| `a-nested-map-releases-its-outer-path-only`              | 16 keys → vectors of 3 maps `{:n :t}`, `assoc-in`                                                                                                                   | outer root (7) + 1-2 outer nodes; inner vector root (8) + its 4-slot tail (10); inner map root (7) + node (9)               | the outer root and nodes              | the inner versions (values of the outer node): classes 7, 8, 9, 10, one each | 1 × class 6, the keys       |
+| `a-list-atom-releases-nothing`                           | a 3-element list, `conj` then `pop`                                                                                                                                 | conj: root + node (7, 7); pop: root (7)                                                                                     | nothing — the scan cannot read a list | every version                                                                | 1 × class 3 per `pop`       |
+| `a-collision-node-under-churn`                           | 2 colliding 799-B string keys → fresh blobs                                                                                                                         | root (7) + one-child node (7) + collision node (12) + the blob (15)                                                         | all of it                             | —                                                                            | 2 × class 8 (the 800-B key) |
+| `classes-0-to-2-hold-no-region`                          | —                                                                                                                                                                   | —                                                                                                                           | —                                     | —                                                                            | —                           |
 
 `retire_size_class_line_test.vs` covers the lines (§4), an atom just below and just above one, and the collision
 construction (§5).
@@ -119,35 +119,36 @@ write (`rem` does not); and the small-int box cache boxes each number below 4,09
 
 200 writes of one held base, results dropped (nothing reclaims them), less a control loop; blocks per write:
 
-| write | classes (blocks) |
-|---|---|
+| write                                                                  | classes (blocks)                                                  |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | `(assoc v 0 x)`, v of 1 / 2 / 3 / 4 / 6 / 8 / 12 / 16 / 32 (tail only) | 6 + 8 + one tail of class 7 / 8 / 9 / 10 / 11 / 12 / 13 / 14 / 14 |
-| `(assoc v 0 x)`, v of 100 / 1,100 | 6 + 8 + 2 × 14 / 3 × 14 |
-| `(conj v x)`, v of 0 / 1 / 2 / 3-4 / 5-6 / 7-8 / 11-12 / 15-31 | 8 + a tail of class 7 / 8 / 9 / 10 / 11 / 12 / 13 / 14 |
-| `(conj v x)`, v of 32 / 33 | 8 + 7 (the full tail becomes the trie leaf) / 8 + 8 |
-| `(pop v)`, v of 12 | 8 + 13 + one class-3 block |
-| `(assoc m 0 x)`, m of 1 / 2 / 3-4 / 6 / 9-13 / 14-18 / 20-24 numbers | 4, 4 + 7 + a node of class 7 / 9 / 10 / 11 / 12 / 13 / 14 |
-| `(assoc m 0 x)`, m of 200 / 1,000 | 4, 4 + 7 + 11 + 14 / 4, 4 + 7 + 14 + 14 |
-| `(dissoc m 0)`, m of 1 | 4, 4 + 7 |
-| `(conj s x)`, s of 12 | 4, 4 + 7 + 12 (+ 9 in 29 % of writes: a split) |
-| `(assoc m k x)`, 16 keywords | 3 + 4 + 7 + 13 (+ 9 / 10 in some writes) |
-| `(conj l x)` / `(pop l)`, a list of 3 | 7 + 7 / 7 + one class-3 block |
+| `(assoc v 0 x)`, v of 100 / 1,100                                      | 6 + 8 + 2 × 14 / 3 × 14                                           |
+| `(conj v x)`, v of 0 / 1 / 2 / 3-4 / 5-6 / 7-8 / 11-12 / 15-31         | 8 + a tail of class 7 / 8 / 9 / 10 / 11 / 12 / 13 / 14            |
+| `(conj v x)`, v of 32 / 33                                             | 8 + 7 (the full tail becomes the trie leaf) / 8 + 8               |
+| `(pop v)`, v of 12                                                     | 8 + 13 + one class-3 block                                        |
+| `(assoc m 0 x)`, m of 1 / 2 / 3-4 / 6 / 9-13 / 14-18 / 20-24 numbers   | 4, 4 + 7 + a node of class 7 / 9 / 10 / 11 / 12 / 13 / 14         |
+| `(assoc m 0 x)`, m of 200 / 1,000                                      | 4, 4 + 7 + 11 + 14 / 4, 4 + 7 + 14 + 14                           |
+| `(dissoc m 0)`, m of 1                                                 | 4, 4 + 7                                                          |
+| `(conj s x)`, s of 12                                                  | 4, 4 + 7 + 12 (+ 9 in 29 % of writes: a split)                    |
+| `(assoc m k x)`, 16 keywords                                           | 3 + 4 + 7 + 13 (+ 9 / 10 in some writes)                          |
+| `(conj l x)` / `(pop l)`, a list of 3                                  | 7 + 7 / 7 + one class-3 block                                     |
 
 ### 3.3 Churn, the census before and after (verified here, 4:14:00-4:14:07 PM; `retire_size_class_test.vs` on the
+
 diagnostic copy, 135 passed, 0 failed)
 
 Live-block growth per class 0-14 over the measured pass, less one audit's own blocks:
 
-| scenario (writes) | 3 | 4 | 6 | 7 | 8 | 9 | 10 | 11-14 | regions claimed |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| vector refill, 100 rounds (4,100) | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | none |
-| maps of 1 … 1,000 (2,000 each) | 1 | 4,000 | 0 | 0 | 0 | 0 | 0 | 0 | none, but one class-4 region (the map of 2) |
-| 1,100-element vector (2,000) | 0 | 0 | 2,000 | 0 | 0 | 0 | 0 | 0 | one class-6, one class-14 (transient) |
-| set (2,000) | 0 | 4,000 | 0 | 0 | 0 | 0 | 0 | 0 | none |
-| 8 big strings (2,000) | 4,000 | 8,000 | 0 | 0 | 0 | 0 | 0 | 0 | none (class 15 none) |
-| nested map (1,000) | 4,000 | 7,000 | 1,000 | 1,000 | 1,000 | 1,000 | 1,000 | 0 | classes 3, 6-10 |
-| list (1,000 writes) | 501 | 0 | 0 | 1,500 | 0 | 0 | 0 | 0 | class 7 |
-| collision node (2,000) | 4,000 | 4,000 | 0 | 0 | 4,000 (class 8) | 0 | 0 | 0 | class 8 ×3; class 15 none |
+| scenario (writes)                 |     3 |     4 |     6 |     7 |               8 |     9 |    10 | 11-14 | regions claimed                             |
+| --------------------------------- | ----: | ----: | ----: | ----: | --------------: | ----: | ----: | ----: | ------------------------------------------- |
+| vector refill, 100 rounds (4,100) |     1 |     0 |     0 |     0 |               0 |     0 |     0 |     0 | none                                        |
+| maps of 1 … 1,000 (2,000 each)    |     1 | 4,000 |     0 |     0 |               0 |     0 |     0 |     0 | none, but one class-4 region (the map of 2) |
+| 1,100-element vector (2,000)      |     0 |     0 | 2,000 |     0 |               0 |     0 |     0 |     0 | one class-6, one class-14 (transient)       |
+| set (2,000)                       |     0 | 4,000 |     0 |     0 |               0 |     0 |     0 |     0 | none                                        |
+| 8 big strings (2,000)             | 4,000 | 8,000 |     0 |     0 |               0 |     0 |     0 |     0 | none (class 15 none)                        |
+| nested map (1,000)                | 4,000 | 7,000 | 1,000 | 1,000 |           1,000 | 1,000 | 1,000 |     0 | classes 3, 6-10                             |
+| list (1,000 writes)               |   501 |     0 |     0 | 1,500 |               0 |     0 |     0 |     0 | class 7                                     |
+| collision node (2,000)            | 4,000 | 4,000 |     0 |     0 | 4,000 (class 8) |     0 |     0 |     0 | class 8 ×3; class 15 none                   |
 
 Read: the retire's classes (7-14 and 15) stay flat wherever the design releases them; the nested map's classes 7-10
 grow by its inner versions (one block a class a write — VALUE OWNERSHIP); the list keeps every version (§4). Every
@@ -157,11 +158,11 @@ whole regions, one per growing class), and reads its atom back in full (every in
 
 **The write path's leaks (outside this slice's files; each needs a kernel / runtime change and a rebuild):**
 
-| leak | site (by reading, BASE) | measured | the fix it needs |
-|---|---|---|---|
-| a map write's key, 2 blocks | `kmap.vs:22-26` `tkn` / `tks` copy their `km_alloc_sized` staging into `string_create`'s leaf and never free it; `program-runtime.wat:14617` `$passoc` and `:16876` `rt-coll-map-dissoc` mint the key (`$k7tokey`) and never free it after `hm_assoc_off` / `hm_dissoc_off` copied its bytes into the node (`hamt.vs` `make_single_entry_node`: `memory-copy` of the key bytes; the `$zipmap` comment at `:12499`, "the block stays live in the map", misreads this) | 2 class-4 blocks a number-key write; class 3 + class 4 for a short keyword; 2 × class 8 for an 800-B string key | free the staging in `tkn` / `tks` after `string_create` (a read leaks it too: `$k7_hmget` frees its key leaf, not the codec's staging); `$kk_free` the minted key after the kernel write in `$passoc` and `rt-coll-map-dissoc`, as `$k7_hmget` does |
-| a vector `assoc`'s staging, 288 B | `program-runtime.wat:14638` `$pvassoc` stages the value's ExtCID in a fresh class-6 block for `vec_assoc_n`, which copies it (`vec.vs:1584`), and never frees it — the twin of FIXES-sf3-f22.md D1 §4 defect 1 (`vec_conj_off`, fixed) | 1 class-6 block a write | `$kk_free` the staging after `vec_assoc_n` |
-| a `pop`, 32 B | not traced (`core.vs:5805` `prog--pop--1` → `rt-vpop` / `rt-seq-from`); vectors and lists alike. The same one block a call: `peek`, `next`, a program's `(count v)`; none: `subvec`, `rest`, `(= 1 0)` (verified here 4:14 PM) — so not the kernel pop | 1 class-3 block a `pop` | don't know until traced |
+| leak                              | site (by reading, BASE)                                                                                                                                                                                                                                                                                                                                                                                                                                              | measured                                                                                                        | the fix it needs                                                                                                                                                                                                                                    |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| a map write's key, 2 blocks       | `kmap.vs:22-26` `tkn` / `tks` copy their `km_alloc_sized` staging into `string_create`'s leaf and never free it; `program-runtime.wat:14617` `$passoc` and `:16876` `rt-coll-map-dissoc` mint the key (`$k7tokey`) and never free it after `hm_assoc_off` / `hm_dissoc_off` copied its bytes into the node (`hamt.vs` `make_single_entry_node`: `memory-copy` of the key bytes; the `$zipmap` comment at `:12499`, "the block stays live in the map", misreads this) | 2 class-4 blocks a number-key write; class 3 + class 4 for a short keyword; 2 × class 8 for an 800-B string key | free the staging in `tkn` / `tks` after `string_create` (a read leaks it too: `$k7_hmget` frees its key leaf, not the codec's staging); `$kk_free` the minted key after the kernel write in `$passoc` and `rt-coll-map-dissoc`, as `$k7_hmget` does |
+| a vector `assoc`'s staging, 288 B | `program-runtime.wat:14638` `$pvassoc` stages the value's ExtCID in a fresh class-6 block for `vec_assoc_n`, which copies it (`vec.vs:1584`), and never frees it — the twin of FIXES-sf3-f22.md D1 §4 defect 1 (`vec_conj_off`, fixed)                                                                                                                                                                                                                               | 1 class-6 block a write                                                                                         | `$kk_free` the staging after `vec_assoc_n`                                                                                                                                                                                                          |
+| a `pop`, 32 B                     | not traced (`core.vs:5805` `prog--pop--1` → `rt-vpop` / `rt-seq-from`); vectors and lists alike. The same one block a call: `peek`, `next`, a program's `(count v)`; none: `subvec`, `rest`, `(= 1 0)` (verified here 4:14 PM) — so not the kernel pop                                                                                                                                                                                                               | 1 class-3 block a `pop`                                                                                         | don't know until traced                                                                                                                                                                                                                             |
 
 ## 4. The scan-budget line, per shape
 
@@ -172,19 +173,19 @@ D1 §10.5's trade-off (`retire.vs:250-258`). A visit is a node, a collection val
 is the first size whose write is inconclusive, measured by the receipt of one write on a fresh path copy
 (`retire_diff_stats`, field 3), verified here 3:36-3:54 PM:
 
-| shape | line | at the line |
-|---|---:|---|
-| vector of numbers | **7,935** (7,934 conclusive) | 1 root + 248 leaves + 9 interiors + 7,934 elements = 8,192 visits |
-| vector of numbers, a same-size mark | 3,967 | the two scans share one budget |
-| map of numbers | 6,585 (step 5: in (6,580, 6,585]) | ~1.24 visits an entry (its value, ~0.24 nodes) |
-| map of numbers, a same-size mark | 3,100 (in (3,095, 3,100]) | |
-| map of keyword keys | 6,530 (in (6,525, 6,530]) | keys cost no visit |
-| set of numbers | 6,600 (in (6,575, 6,600]) | a program set is a map root flagged @+517 — scanned as a map |
-| map of `[n n]` | 1,886 (in (1,884, 1,886]) | root + tail + 2 elements a value |
-| map of `{:a n}` | 2,456 (in (2,454, 2,456]) | root + node + 1 value a value |
-| vector of `{:a n}` | 2,702 (in (2,700, 2,702]) | |
-| list | 0 — always | the scan cannot read a list (inline value copies): `[0 0 1 1 0 0]` for a conj on 3 elements |
-| a value holding a fn | 0 — always | a CLO block is not walked (FIXES-sf3-f22.md D1 §10.5) |
+| shape                               |                              line | at the line                                                                                 |
+| ----------------------------------- | --------------------------------: | ------------------------------------------------------------------------------------------- |
+| vector of numbers                   |      **7,935** (7,934 conclusive) | 1 root + 248 leaves + 9 interiors + 7,934 elements = 8,192 visits                           |
+| vector of numbers, a same-size mark |                             3,967 | the two scans share one budget                                                              |
+| map of numbers                      | 6,585 (step 5: in (6,580, 6,585]) | ~1.24 visits an entry (its value, ~0.24 nodes)                                              |
+| map of numbers, a same-size mark    |         3,100 (in (3,095, 3,100]) |                                                                                             |
+| map of keyword keys                 |         6,530 (in (6,525, 6,530]) | keys cost no visit                                                                          |
+| set of numbers                      |         6,600 (in (6,575, 6,600]) | a program set is a map root flagged @+517 — scanned as a map                                |
+| map of `[n n]`                      |         1,886 (in (1,884, 1,886]) | root + tail + 2 elements a value                                                            |
+| map of `{:a n}`                     |         2,456 (in (2,454, 2,456]) | root + node + 1 value a value                                                               |
+| vector of `{:a n}`                  |         2,702 (in (2,700, 2,702]) |                                                                                             |
+| list                                |                        0 — always | the scan cannot read a list (inline value copies): `[0 0 1 1 0 0]` for a conj on 3 elements |
+| a value holding a fn                |                        0 — always | a CLO block is not walked (FIXES-sf3-f22.md D1 §10.5)                                       |
 
 Through an atom (the value built by statement `conj`-swaps so the mark stays the initial `[]` — an atom marks its
 initial value, and a same-size mark halves the line): 400 `assoc`-swaps on a 7,800-element vector grow the memory
@@ -255,13 +256,13 @@ misnamed function.
 **The arithmetic** (verified here, 3:44:11-3:44:32 PM, an instrumented copy printing the pages and the per-class census
 after each test):
 
-| point | pages | regions by class (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15) |
-|---|---:|---|
-| start | 513 | 1 each, 14: 3 |
-| after test 1 (5,000 `large-swap`s) | 9,745 (+9,232 = 577 MiB, 118 KiB a swap) | 6 8 1 6 65 62 15 38 6 9 13 362 1 |
-| after test 2 (10,000 `assoc`s) | 22,065 (+12,320 = 770 MiB, 79 KiB a write) | 11 14 4 12 123 138 32 49 16 30 30 902 1 |
-| after test 3 (4,000 `large-swap`s) | 28,961 (+6,896 = 431 MiB, 110 KiB a swap) | 15 19 4 16 172 187 43 80 20 38 39 1,159 1 |
-| test 4, swap 2,000 | 32,465 (1.86 pages = 119 KiB a swap) | 17 22 5 18 212 216 49 101 22 40 41 1,268 1 |
+| point                              |                                      pages | regions by class (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15) |
+| ---------------------------------- | -----------------------------------------: | -------------------------------------------------------------- |
+| start                              |                                        513 | 1 each, 14: 3                                                  |
+| after test 1 (5,000 `large-swap`s) |   9,745 (+9,232 = 577 MiB, 118 KiB a swap) | 6 8 1 6 65 62 15 38 6 9 13 362 1                               |
+| after test 2 (10,000 `assoc`s)     | 22,065 (+12,320 = 770 MiB, 79 KiB a write) | 11 14 4 12 123 138 32 49 16 30 30 902 1                        |
+| after test 3 (4,000 `large-swap`s) |  28,961 (+6,896 = 431 MiB, 110 KiB a swap) | 15 19 4 16 172 187 43 80 20 38 39 1,159 1                      |
+| test 4, swap 2,000                 |       32,465 (1.86 pages = 119 KiB a swap) | 17 22 5 18 212 216 49 101 22 40 41 1,268 1                     |
 
 Test 4 needs 3,000 × 1.86 ≈ 5,570 pages and tests 1-3 leave 32,753 − 28,961 = 3,792: it walls at swap ~2,050. The
 whole file needs ≈ 34,530 pages — 5 % over the ceiling. At the wall class 14 holds 1,268 of the 2,047 regions
@@ -269,16 +270,16 @@ whole file needs ≈ 34,530 pages — 5 % over the ceiling. At the wall class 14
 
 **Where a swap's bytes go** (verified here, 3:45:50-3:46:55 PM; KiB an iteration, `Δpages × 64 / n`):
 
-| measured | KiB |
-|---|---:|
-| E3 — a new keyword `(keyword (str "w7-" i))` alone: the keyword-intern table's path copy, never freed | 14.8 |
-| E2 — test 1's `entry` literal alone (`$zipmap` path copies per key, the strings, `[:x :y :z]`) | 31.2 |
-| E1 — keyword + entry (`large-swap`'s `let`, no map write) | 56.3 |
-| E4 — `(swap! a large-swap PAD 2 i)` at 5,000 entries | 101.4 |
-| E5 — the same entry written by KNOWN fns `(swap! a assoc k e) (swap! a update :count inc)` at 6,000 entries | 81.9 |
-| E6 — the same two writes on a plain value, no atom | 81.9 |
-| test 2's value `{:val i :data …}` alone / its keyword alone | 10.8 / 14.8 |
-| test 2's write below its line (0-1,000 entries) / past it (2,000-10,000) | 33.8 / 57.3 |
+| measured                                                                                                    |         KiB |
+| ----------------------------------------------------------------------------------------------------------- | ----------: |
+| E3 — a new keyword `(keyword (str "w7-" i))` alone: the keyword-intern table's path copy, never freed       |        14.8 |
+| E2 — test 1's `entry` literal alone (`$zipmap` path copies per key, the strings, `[:x :y :z]`)              |        31.2 |
+| E1 — keyword + entry (`large-swap`'s `let`, no map write)                                                   |        56.3 |
+| E4 — `(swap! a large-swap PAD 2 i)` at 5,000 entries                                                        |       101.4 |
+| E5 — the same entry written by KNOWN fns `(swap! a assoc k e) (swap! a update :count inc)` at 6,000 entries |        81.9 |
+| E6 — the same two writes on a plain value, no atom                                                          |        81.9 |
+| test 2's value `{:val i :data …}` alone / its keyword alone                                                 | 10.8 / 14.8 |
+| test 2's write below its line (0-1,000 entries) / past it (2,000-10,000)                                    | 33.8 / 57.3 |
 
 So of a large swap's ~101 KiB, ~45 KiB (E4 − E1) is the two path copies of the 5,000-entry map that the atom keeps
 and ~56 KiB is non-atom temporaries; of a test-2 write past its line, ~23.5 KiB is the kept path copy.

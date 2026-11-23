@@ -1,17 +1,17 @@
 # U2.2 LV-0 — the line view's representation: DECIDED (slab struct)
 
-*Decided 2026-11-07 by the successor lane, on the LV map's settling probe run on the installed
+_Decided 2026-11-07 by the successor lane, on the LV map's settling probe run on the installed
 pair `61a516ab` (verified by sha before the compile) plus the tally/code reading the LV map
 banked. Probe: `lv0_probe.vs`, output `probe-out/lv0_probe.out`, data `probe-data/v500k.txt`
 (500,000 lines, 6,407,294 bytes — a generated stand-in in measurements format; the decision
-turns on per-build costs and freeing behaviour, not on the canonical file's bytes).*
+turns on per-build costs and freeing behaviour, not on the canonical file's bytes)._
 
 ## The probe's numbers
 
-| candidate | build ×1 | build ×1000 | readback |
-|---|---|---|---|
-| frame — `(frame-create 'LV01 6)` + 6 slot stores | 34 µs | 25 µs/build (25 ms) | leaf identical?, hi = byte count: true/true |
-| struct — `vs.core/line-range-of` (the struct genus as it exists today) | ~115 ms | ~345 ms/build (345 s) | first line correct |
+| candidate                                                              | build ×1 | build ×1000           | readback                                    |
+| ---------------------------------------------------------------------- | -------- | --------------------- | ------------------------------------------- |
+| frame — `(frame-create 'LV01 6)` + 6 slot stores                       | 34 µs    | 25 µs/build (25 ms)   | leaf identical?, hi = byte count: true/true |
+| struct — `vs.core/line-range-of` (the struct genus as it exists today) | ~115 ms  | ~345 ms/build (345 s) | first line correct                          |
 
 Box load was ~30 throughout; the frame's 25 µs and the struct's ≥115 ms were read minutes
 apart in the same run, so load is common to both and cannot explain a >4,000× gap. U1's

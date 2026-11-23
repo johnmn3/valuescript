@@ -8,6 +8,7 @@ LOG entries "EVE IN VS, first measurements" (2026-11-16 ~6:10 PM ET) and the two
 `doc/flat/FLAT-IO.md` + `doc/flat/lanes/status/COLLATION.md`.
 
 ## Where it stands
+
 - **Eve does not yet run on VS.** Measured 2026-11-16 (LOG): `flat1.vs` (requires eve.flat.chunk; a 720 KB prelude of 69
   namespaces) compiled in THE SESSION in the R4 `:redef` dev image (`/home/user/w/wt/dev4`; the route needs
   `VS_CLI_HOST=embed VS_CLI_COMPILE=session VS_COMPILE_WINDOW_BYTES=1`, `VALUESCRIPT_PATH` = the dev image) loads 746
@@ -23,6 +24,7 @@ LOG entries "EVE IN VS, first measurements" (2026-11-16 ~6:10 PM ET) and the two
   the FlatMap (a full citizen since R8 — U1's arms).
 
 ## The work, in order
+
 1. **Re-derive (a) and (b) on the R8 dev image** (TREE, TOOLS, FRESHNESS: fresh scratch, the printed wasmtime and pair
    shas). A defect that does not reproduce is banked as a CORRECTION with its discriminator.
 2. **Fix (a) at its producer.** Find the eve forms that reach the by-name cons (a defn past eight params, or a variadic
@@ -43,6 +45,7 @@ LOG entries "EVE IN VS, first measurements" (2026-11-16 ~6:10 PM ET) and the two
    flat-map-count), and a FlatMap VS's ROW fold made reads through eve's `fc/` reader on VS — the same value both ways.
 
 ## Done bar (gate lines)
+
 - (a) and (b) fixed: flat1.vs compiles in the session on the R8 dev image with 0 E rows and no trap, every prelude form
   loaded (the count printed).
 - The conformance test, chunk-test and contract-test on VS: N tests / M assertions, 0 failures (the same N/M as bb's
@@ -54,5 +57,6 @@ LOG entries "EVE IN VS, first measurements" (2026-11-16 ~6:10 PM ET) and the two
   your ledger `status/U3.md` (valuescript worktree) with every measurement's provenance.
 
 ## Not this lane
+
 The ROW fold's helpers (`__row-*`, `rt-row-map`) are the other race lane's (COOP rule 2) — read, do not edit. U4b owns
 the record-valued flat fold; U4a owns eve's sisters on the JVM / JS / bb.

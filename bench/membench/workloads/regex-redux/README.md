@@ -32,6 +32,6 @@ the stripped sequence length, and the replaced length.
 
 ## Verification (sha256 of stdout)
 
-| input | result |
-|---|---|
+| input                             | result                                                                                        |
+| --------------------------------- | --------------------------------------------------------------------------------------------- |
 | fasta n=1000 output (`62d1e8d0…`) | **all 8 cells identical:** `d6333a2656388ab24372a0453725bd25cd03d6c510e5877ddeb2715dceb7bf7c` |

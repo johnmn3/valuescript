@@ -26,15 +26,15 @@ whose traces close items 2 and 6 below.
 
 ## The landing, with its receipts (prices.tsv rows in brackets)
 
-| leg | relink 1 (`u1/relink/driver.log`) | relink 2 (`u1/relink2/driver.log`) | row |
-|---|---|---|---|
-| mint (one call) | jit_wasm.vs 161 s (records: 26 new, 113 changed, 15 deleted) | jit_wasm.vs + wasm/backend.vs 181 s (records changed 0: relink 1's universe re-mint had already minted the fixed sources) | mint-file 234.5 (core.vs) |
-| records.py check | 4.8 s, stale 0 · doubled 0 | 4.7 s, stale 0 · doubled 0 | — |
-| linkstream | 3.1 s | 3.6 s | 4 |
-| byform-link (template built from records) | 497.6 s (template 212 s) | 487.7 s | 347 |
-| byform-land | 268 s, SPEED-GATE 1.01 PASS | 216 s STOP at SPEED-GATE 1.037 (tolerance 1.034) → diagnosed as the box's spread (`relink2/speed-gate-diagnosis.md`: probes byte-equivalent, 7-round re-measure 0.993) → re-run 189 s, PASS 1.03 | 435 |
-| check-unresolved-callees | CLEAN, 31 s | CLEAN, 31 s | — |
-| universe re-mint (RULINGS §5 Q2) | 667 s; stopped on `vs.core/prog--rand-nth--1` `layout value other=8,12` → records.py now prices F3f's door words 8 and 12 into the value family (3cc8636a9), tree adopted, check clean | 673 s, records changed 0, check clean | mint-universe 469 |
+| leg                                       | relink 1 (`u1/relink/driver.log`)                                                                                                                                                      | relink 2 (`u1/relink2/driver.log`)                                                                                                                                                               | row                       |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------- |
+| mint (one call)                           | jit_wasm.vs 161 s (records: 26 new, 113 changed, 15 deleted)                                                                                                                           | jit_wasm.vs + wasm/backend.vs 181 s (records changed 0: relink 1's universe re-mint had already minted the fixed sources)                                                                        | mint-file 234.5 (core.vs) |
+| records.py check                          | 4.8 s, stale 0 · doubled 0                                                                                                                                                             | 4.7 s, stale 0 · doubled 0                                                                                                                                                                       | —                         |
+| linkstream                                | 3.1 s                                                                                                                                                                                  | 3.6 s                                                                                                                                                                                            | 4                         |
+| byform-link (template built from records) | 497.6 s (template 212 s)                                                                                                                                                               | 487.7 s                                                                                                                                                                                          | 347                       |
+| byform-land                               | 268 s, SPEED-GATE 1.01 PASS                                                                                                                                                            | 216 s STOP at SPEED-GATE 1.037 (tolerance 1.034) → diagnosed as the box's spread (`relink2/speed-gate-diagnosis.md`: probes byte-equivalent, 7-round re-measure 0.993) → re-run 189 s, PASS 1.03 | 435                       |
+| check-unresolved-callees                  | CLEAN, 31 s                                                                                                                                                                            | CLEAN, 31 s                                                                                                                                                                                      | —                         |
+| universe re-mint (RULINGS §5 Q2)          | 667 s; stopped on `vs.core/prog--rand-nth--1` `layout value other=8,12` → records.py now prices F3f's door words 8 and 12 into the value family (3cc8636a9), tree adopted, check clean | 673 s, records changed 0, check clean                                                                                                                                                            | mint-universe 469         |
 
 Both links read 40% above the ledger's link row on this box (under the two-times stop); the rows move with these receipts
 (prices.tsv, this change).
@@ -42,6 +42,7 @@ Both links read 40% above the ledger's link row on this box (under the two-times
 ### The §2 tests on the landed pair, before install (relink 2; `u1/relink2/tests/`)
 
 34 files: 29 green, 5 red, none new.
+
 - Green: fold_fusion, rung_minmax, **rung_range (33 + the new `shifted-bounds-stay-sound`)**, rung_store_spill, rung_door_long,
   rung_scope_elide, rung_undemote, **gap_value_def (9 + the new `an-inlined-let-bound-boolean-is-a-boolean`)**,
   partition_all_slice, pmap_release, fin_u6_semantics, pkt_a4_lazy, transient_owner, lazy_map_filter, core-census/par_xf_apply,
@@ -83,12 +84,12 @@ Medians of 3 unless marked; the F3 leave-one-out rows are single runs (the plan'
 
 **1. Vanilla 500k / 1 worker, fold ms with VS_F1 on and off.**
 
-| | wall | fold | maxrss | runs |
-|---|---|---|---|---|
-| VS_F1 on (the default) | **10,597 ms** | **9,244** | 193 MiB | 10,377 / 10,597 / 10,623; fold 9,106 / 9,244 / 9,383 |
-| VS_F1=0 | 23,481 | 22,175 | 607 MiB | 23,158 / 23,481 / 24,019 |
-| `vanilla_fuseonly` (hand fusion, u0's basis for F1) | 10,934 | 9,705 | 192 MiB | 10,729 / 10,934 / 11,044 |
-| `line_fold_probe` (arm 1 over a LineRange, `ARM1 true`) | 8,887 | 8,688 | **53 MiB** | split-ms 34 (no lines made) |
+|                                                         | wall          | fold      | maxrss     | runs                                                 |
+| ------------------------------------------------------- | ------------- | --------- | ---------- | ---------------------------------------------------- |
+| VS_F1 on (the default)                                  | **10,597 ms** | **9,244** | 193 MiB    | 10,377 / 10,597 / 10,623; fold 9,106 / 9,244 / 9,383 |
+| VS_F1=0                                                 | 23,481        | 22,175    | 607 MiB    | 23,158 / 23,481 / 24,019                             |
+| `vanilla_fuseonly` (hand fusion, u0's basis for F1)     | 10,934        | 9,705     | 192 MiB    | 10,729 / 10,934 / 11,044                             |
+| `line_fold_probe` (arm 1 over a LineRange, `ARM1 true`) | 8,887         | 8,688     | **53 MiB** | split-ms 34 (no lines made)                          |
 
 F1 takes 58% off the fold (22,175 → 9,244) and 68% off the residency; its generated step runs 4.7% faster than the hand-written
 shape on the same box. The §0.3 restate rule of the Unit 2 brief ("differs from fuseonly's 10,299 ms by more than 10%") does not
@@ -97,15 +98,15 @@ fire. Against Unit 0's previous-box figures (wall 27,275, fold 26,174): −61% /
 
 Leave-one-out at 500k / 1 worker (one run each; the default's three runs span 9,106–9,383 fold):
 
-| switch at 0 | wall | fold | maxrss |
-|---|---|---|---|
-| VS_F3a (scope elision) | 11,146 | 9,242 | 271 MiB |
+| switch at 0                 | wall   | fold  | maxrss  |
+| --------------------------- | ------ | ----- | ------- |
+| VS_F3a (scope elision)      | 11,146 | 9,242 | 271 MiB |
 | VS_F3b (hold a scalar node) | 10,850 | 9,107 | 275 MiB |
-| VS_F3c (store spill) | 10,315 | 9,072 | 193 MiB |
-| VS_F3d (min / max) | 10,432 | 9,163 | 193 MiB |
-| VS_F3f (the long door) | 11,195 | 9,346 | 280 MiB |
-| VS_F3h (the length read) | 10,465 | 9,157 | 193 MiB |
-| VS_F3r (the range proof) | 10,669 | 9,344 | 192 MiB |
+| VS_F3c (store spill)        | 10,315 | 9,072 | 193 MiB |
+| VS_F3d (min / max)          | 10,432 | 9,163 | 193 MiB |
+| VS_F3f (the long door)      | 11,195 | 9,346 | 280 MiB |
+| VS_F3h (the length read)    | 10,465 | 9,157 | 193 MiB |
+| VS_F3r (the range proof)    | 10,669 | 9,344 | 192 MiB |
 
 No single F3 rule moves vanilla's fold outside the default's own spread at this size: the fold is the parse, the tuple and the
 map, not the arithmetic. What F3a, F3b and F3f buy here is memory — each about 80 MiB of residency at 500k.
@@ -131,13 +132,13 @@ the 25 collision stations. Per the Unit 2 brief (U2.0 item 1): F3r's loop-carrie
 
 **5. Static `num-*` calls (wasm2wat of the `--debug` build; per function, not per row).**
 
-| function | instrs | calls | `num-*` | `box-i32` | `leg:r.so` |
-|---|---|---|---|---|---|
-| `fold-chunk` (the site: arms 2 / 3 and the dispatch) | 884 | 158 | 22 (inc×7 add×4 equals×2 mul×2 sub×2 min×2 max×2 lt×1) | 23 | 5 |
-| `fold-chunk__line-fold1` (arm 1's generated defn) | 2,925 | 309 | 36 (add×10 inc×10 dec×4 long×2 equals×2 mul×2 sub×2 min×2 max×2) | 108 | 5 |
-| `add-row` | 119 | 35 | 4 (min add max inc) | 7 | 1 |
-| `parse-tenths` | 127 | 18 | 5 | 3 | 1 |
-| `parse-line` | 150 | 28 | 6 | 4 | 1 |
+| function                                             | instrs | calls | `num-*`                                                          | `box-i32` | `leg:r.so` |
+| ---------------------------------------------------- | ------ | ----- | ---------------------------------------------------------------- | --------- | ---------- |
+| `fold-chunk` (the site: arms 2 / 3 and the dispatch) | 884    | 158   | 22 (inc×7 add×4 equals×2 mul×2 sub×2 min×2 max×2 lt×1)           | 23        | 5          |
+| `fold-chunk__line-fold1` (arm 1's generated defn)    | 2,925  | 309   | 36 (add×10 inc×10 dec×4 long×2 equals×2 mul×2 sub×2 min×2 max×2) | 108       | 5          |
+| `add-row`                                            | 119    | 35    | 4 (min add max inc)                                              | 7         | 1          |
+| `parse-tenths`                                       | 127    | 18    | 5                                                                | 3         | 1          |
+| `parse-line`                                         | 150    | 28    | 6                                                                | 4         | 1          |
 
 The arm-1 frame still calls the numeric rows and boxes: `[name t]` is a tuple (F2 is Unit 2's) and the stats vector's `nth`
 reads are boxed (the typed door is Unit 2's). `line_fold_probe`'s `fold-text__line-fold1` is the same 2,925 / 309 / 36 / 108.
@@ -146,20 +147,20 @@ reads are boxed (the typed door is Unit 2's). `line_fold_probe`'s `fold-text__li
 
 ## The scoreboard rows the Unit 2 brief grades against (§0, "After Unit 1")
 
-| row | Unit 0 [M, previous box] | brief's [E] after Unit 1 | **measured here** | `cfast` here |
-|---|---|---|---|---|
-| vanilla 500k, 1 worker, wall (fold) | 27,275 (26,174) | ≈ 11.3 s | **10,597 (9,244)** | 12 |
-| vanilla 500k, 4 workers, wall (fold) | 22,173 (21,053) | unknown | **7,303 (5,992)** — two chunks fold at 250k chunk-lines | 17 |
-| vanilla 5M, 1 worker | rc 134, out of slab | completes | **104,108 ms, fold 92,435, maxrss 1,516 MiB, IDENTICAL** (n=1) | 92 |
-| vanilla 5M, 4 workers | rc 134 | unknown | **56,635, fold 45,377, 1,530 MiB** (n=1) | 34 |
-| marginal ns/row, 1 worker (5M − 500k) ÷ 4.5M | not measurable (stand-in 54,234) | fuseonly's 22,395 | **20,780** (fuseonly here 21,186; line_fold_probe 17,813) | 17.8 |
-| marginal ns/row, 4 workers | not measurable | — | **10,963** | 3.8 |
-| `bench_mmap` with the compare, marginal 1w / 4w | 34,222 / 13,228 (boxed) | the grading target once ≤ 2 × `bench_mmap_p` | **56.7 / 15.1** — 1.22× and 1.15× the control: a grading target now | |
-| `bench_mmap_p` (no compare; not a correct program), marginal 1w / 4w | 40.0 / 22.7 | the [E] basis | **46.4 / 13.1** | |
-| the compare term (`bench_mmap` − `bench_mmap_p`) | unknown | [E] 5.9 / 3.3 ns | **10.3 ns (1w) / 2.0 ns (4w)** — §0.3's restate fires: the 1-worker term is 1.7× the estimate | |
-| `bench_mmap_plain`, marginal 1w / 4w | — | ≤ 1.10 × `bench_mmap` | 68.7 / 19.6 (1.21 / 1.30) | |
-| `scripts/check-scaling` (100k rows, best of 3) | — | ≥ 1.6 | **serial 3,680 ms, mesh 4w 1,938 ms, ratio 1.9 PASS** | |
-| output | IDENTICAL | IDENTICAL | IDENTICAL on every row (the control's known DIFFERS at 1k/4w and on `collide.txt` reproduce u0's) | |
+| row                                                                  | Unit 0 [M, previous box]         | brief's [E] after Unit 1                     | **measured here**                                                                                 | `cfast` here |
+| -------------------------------------------------------------------- | -------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------ |
+| vanilla 500k, 1 worker, wall (fold)                                  | 27,275 (26,174)                  | ≈ 11.3 s                                     | **10,597 (9,244)**                                                                                | 12           |
+| vanilla 500k, 4 workers, wall (fold)                                 | 22,173 (21,053)                  | unknown                                      | **7,303 (5,992)** — two chunks fold at 250k chunk-lines                                           | 17           |
+| vanilla 5M, 1 worker                                                 | rc 134, out of slab              | completes                                    | **104,108 ms, fold 92,435, maxrss 1,516 MiB, IDENTICAL** (n=1)                                    | 92           |
+| vanilla 5M, 4 workers                                                | rc 134                           | unknown                                      | **56,635, fold 45,377, 1,530 MiB** (n=1)                                                          | 34           |
+| marginal ns/row, 1 worker (5M − 500k) ÷ 4.5M                         | not measurable (stand-in 54,234) | fuseonly's 22,395                            | **20,780** (fuseonly here 21,186; line_fold_probe 17,813)                                         | 17.8         |
+| marginal ns/row, 4 workers                                           | not measurable                   | —                                            | **10,963**                                                                                        | 3.8          |
+| `bench_mmap` with the compare, marginal 1w / 4w                      | 34,222 / 13,228 (boxed)          | the grading target once ≤ 2 × `bench_mmap_p` | **56.7 / 15.1** — 1.22× and 1.15× the control: a grading target now                               |              |
+| `bench_mmap_p` (no compare; not a correct program), marginal 1w / 4w | 40.0 / 22.7                      | the [E] basis                                | **46.4 / 13.1**                                                                                   |              |
+| the compare term (`bench_mmap` − `bench_mmap_p`)                     | unknown                          | [E] 5.9 / 3.3 ns                             | **10.3 ns (1w) / 2.0 ns (4w)** — §0.3's restate fires: the 1-worker term is 1.7× the estimate     |              |
+| `bench_mmap_plain`, marginal 1w / 4w                                 | —                                | ≤ 1.10 × `bench_mmap`                        | 68.7 / 19.6 (1.21 / 1.30)                                                                         |              |
+| `scripts/check-scaling` (100k rows, best of 3)                       | —                                | ≥ 1.6                                        | **serial 3,680 ms, mesh 4w 1,938 ms, ratio 1.9 PASS**                                             |              |
+| output                                                               | IDENTICAL                        | IDENTICAL                                    | IDENTICAL on every row (the control's known DIFFERS at 1k/4w and on `collide.txt` reproduce u0's) |              |
 
 Start-up (the 1k rows, 1 worker): wall 153 ms, of which the four phases are 43 (fold) + 45 (format) + 1 + 0 → about 64 ms
 before the first phase (Unit 0: 91). At 4 workers 201 ms (phases 41 + 45 + 1 + 1). The first run after a build (cold
@@ -208,11 +209,11 @@ rides the next landing.
 
 **SCOPE-OPEN (a rung loop that still opens an iteration scope), by first impurity:**
 
-| program | lines | the first impurity named (count) |
-|---|---|---|
-| vanilla | 5 | `call:seq` ×2, `call:vs.core/num-lt` ×2, `call:vs.core/rt-field` ×1 |
-| `line_fold_probe` | 8 | `call:seq` ×3, `call:vs.core/num-lt` ×3, `call:vs.core/rt-field` ×2 |
-| `bench_mmap` (= `bench_mmap_plain`, identical sets) | 28 | `call:mmap/cas-i32!` ×7, `boxed-arm:mmap/load-i32` ×7, `call:vs.core/num-ge` ×3, `node-key:1314276675` (an interop node) ×3, `boxed-arm:mmap/i32`, `call:vs.core/rt-lng-bits`, `call:vs.core/num-dec`, `call:throw-error`, `call:seq`, `call:vs.core/num-lt`, `call:lookup-value`, `call:identity` ×1 each |
+| program                                             | lines | the first impurity named (count)                                                                                                                                                                                                                                                                           |
+| --------------------------------------------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| vanilla                                             | 5     | `call:seq` ×2, `call:vs.core/num-lt` ×2, `call:vs.core/rt-field` ×1                                                                                                                                                                                                                                        |
+| `line_fold_probe`                                   | 8     | `call:seq` ×3, `call:vs.core/num-lt` ×3, `call:vs.core/rt-field` ×2                                                                                                                                                                                                                                        |
+| `bench_mmap` (= `bench_mmap_plain`, identical sets) | 28    | `call:mmap/cas-i32!` ×7, `boxed-arm:mmap/load-i32` ×7, `call:vs.core/num-ge` ×3, `node-key:1314276675` (an interop node) ×3, `boxed-arm:mmap/i32`, `call:vs.core/rt-lng-bits`, `call:vs.core/num-dec`, `call:throw-error`, `call:seq`, `call:vs.core/num-lt`, `call:lookup-value`, `call:identity` ×1 each |
 
 So the "no SCOPE-OPEN for scan-rows" half of item 2 cannot be read by name: **every frame prints as `fn/<arity>`** — the
 def name `w5-why-def-set!` reads from 'WBUF' slot 49 (CHANGES row 10) resolves to nil on this pair, a second defect of the

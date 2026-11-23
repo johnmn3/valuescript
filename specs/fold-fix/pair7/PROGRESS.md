@@ -33,6 +33,7 @@ against 6K's 2,815 (11x). 7e 4w: RUN-TRIP form 17 (`(def stats (reduce merge-sta
 NullPointerException. That is the same failure as 7d, so there is no 7f mint.
 
 WHY 7e AT 1 WORKER IS 11x SLOWER (measured with probes/p7e ph.vs at 1w on v500k):
+
 - `slurp` returns vs.core.DeferredText and `split-lines` returns vs.core.FileRange, which is why split-ms is 0. Both are deferred by design.
 - `(partition-all 250000 lines)` takes 4,333 ms (6K: 0 ms). fr-partition-bounds counts newlines over the whole 6.3 MB
   in a VS loop that makes one `mmap/u8` call per byte, about 0.7 us/byte, just to find one cut.
@@ -51,49 +52,55 @@ WHY 7e AT 1 WORKER IS 11x SLOWER (measured with probes/p7e ph.vs at 1w on v500k)
   fragments/countfr/README.md and NOT minted.
 
 FORM-17 NPE AT 4 WORKERS, producer NOT found. Evidence so far:
+
 - The same FileRange ops on worker threads work at 4w (wf.vs: first, the map/reduce walk), so a worker can open and pread its range.
 - The failure signature varies: 7c gave eve-vector-raw and 7d/7e gave an NPE, all at 4w only.
 - FRRANGE hands each worker a FileRange whose lines are realized as LAZY MAP CELLS on that worker. 6K instead hands a
   kind-5 window, which reduce reads by index with no cells.
 - Worker-side lazy-cell realization is exactly what corrupts in the race probes (below).
-Best hypothesis, unproven: the form-17 NPE is the lazy-realization race, surfacing on the path that makes the most cells.
-Next test: van7 v500k/4w N times. A varying trip site would confirm the race.
+  Best hypothesis, unproven: the form-17 NPE is the lazy-realization race, surfacing on the path that makes the most cells.
+  Next test: van7 v500k/4w N times. A varying trip site would confirm the race.
 
 THE RACE (moved to venue cedar, DISPATCH #8). race6 (chunk vec'd on the worker before any lazy walk) ran 20/20 clean.
 race7 (a plain lazy-seq over a subvec made on main and forced on the worker) corrupts, and so does race8 (the worker
 builds its OWN lazy seq). The bug is therefore not partition-specific and not a cross-thread hand-off; it is lazy
 realization whenever 2+ workers realize at once.
+
 - Minimal box repro, lzB: each of 4 tasks realizes `(lazy-seq (cons i (my-range ...)))` over 1000 items at 2 workers.
   BAD 2/20 and 1/30, with CCE / "create ISeq from AFunction", i.e. a thunk read as a value.
 - Controls at 2 workers: 1 worker 0/20; `(doall (map inc (range n)))` 0/20; eager vector 0/20; thread-local atoms 0/20; delay 0/20.
 - VS_U1_OFF=lazy (pre-Unit-1 vector state) gave 0/30. At m5 scale (race8), no VS_U1_OFF item (lazy, handover, logstage,
   derive, flushgate) cures it.
 - Trap sites: vs.core/prog-h-lzhofix -> prog-h-lzpush (map's f "not callable"); lazy-force -> lazy-run -> lzhofix (OOB).
-The producer is not yet named. Cedar's 100-run rows (lzB default vs VS_U1_OFF=lazy, plus the lzM str/split/subs ingredient
-ladder) decide between the LZST frame state and the shared tally/retire path.
+  The producer is not yet named. Cedar's 100-run rows (lzB default vs VS_U1_OFF=lazy, plus the lzM str/split/subs ingredient
+  ladder) decide between the LZST frame state and the shared tally/retire path.
 
 ### 2026-11-15 05:06 PM ET — bars moved to a venue; 7e 4w wrong-answer evidence
+
 - Box load1 115 (other agents): no box timing counts. 7e bar run stopped (7e 1w known-slow, 4w crashes). 6K four bars dispatched to kind-hypatia, DISPATCH #54 (payload `dispatches/bars-6k/` on lane-m/kind-hypatia-mailbox @ 5b231a9a68: prebuilt van6k/bs6k, cfast, the same v500k/m5 inputs sha-checked, plus an m5/4w ×10 hash regression).
 - Evidence for the 2+-worker slab-reclaim race: 7e van7-v500k-4w exited rc=0 with answer hash 01a1f2d4e2040f27, not cfast's 0dbaefdd9d9be356 (1w on the same file: 0dbaefdd). A silent wrong answer, no RUN-TRIP, so the race corrupts data, it doesn't only trap.
 
 ### 2026-11-15 05:32 PM ET — the 6K baseline was pair 6 after every battery; fixed at the battery
+
 - Producer: pair7-battery-linux.sh's ctime-v4 consumer symlinked $D/ctime/repo to base-tree; run-ctime5.sh installs pair 6 into its repo, so each battery's end put pair 6 (builder fff078ba, kernel 2a4912a5) over base-tree's 6K (53fdfd67 / b8e2bf4c). The 5:15-5:25 PM ET bar rows were pair 6 and are labeled pair 6 in RUNLOG.
 - Fix: ctime gets its own copy (e03c023c84). Bars now run from a pinned, read-only 6K copy (w6k/bars6k-tree) behind a preflight that refuses any other builder/kernel hash.
 
 ### 2026-11-15 05:47 PM ET — four bars, pair 6K (pinned tree, preflight-asserted, on the box behind the calm gate)
-| bar | target | 6K measured (hash = cfast on every completed row) | verdict |
-|---|---|---|---|
-| 1 | vanilla <=113 ns/row 1w, <=30 4w | 1w: v500k 7,894 wall / 5,378 fold ns/row; m5 6,918 / 5,393. 4w: v500k 4,802 / 2,974; m5 3,447 / 1,893 (first m5/4w run: form-17 RUN-TRIP, the race) | FAIL |
-| 2 | vanilla fold <=1.1x bench_stream fold | v500k 1w 2,689 vs 32 ms (84x); 4w 1,487 vs 10 (149x); m5 1w 26,963 vs 220 (123x); 4w 9,465 vs 65 (146x) | FAIL |
-| 3 | C parity at 5M+ | vanilla m5 1w 34.6 s vs cfast 0.19 s (182x). bench_stream m5 1w 0.372 s vs 0.190 s (1.96x), 4w 0.22 s vs 0.043 s | FAIL |
-| 4 | past C cold, content-addressed repeats | repeats r2/r3 no faster than cold (v500k 1w 7,278/7,336 vs 7,894 ns/row): no content-addressed reuse is in effect on 6K | FAIL |
-Pair 7 side-by-side: 7e is not comparable (1w on the slow FileRange path, 31.5 s fold at v500k; 4w crashes or answers wrong, 01a1f2d4 vs 0dbaefdd), so its column is "not measured" per the stop report.
+
+| bar                                                                                                                                                                                                      | target                                 | 6K measured (hash = cfast on every completed row)                                                                                                   | verdict |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| 1                                                                                                                                                                                                        | vanilla <=113 ns/row 1w, <=30 4w       | 1w: v500k 7,894 wall / 5,378 fold ns/row; m5 6,918 / 5,393. 4w: v500k 4,802 / 2,974; m5 3,447 / 1,893 (first m5/4w run: form-17 RUN-TRIP, the race) | FAIL    |
+| 2                                                                                                                                                                                                        | vanilla fold <=1.1x bench_stream fold  | v500k 1w 2,689 vs 32 ms (84x); 4w 1,487 vs 10 (149x); m5 1w 26,963 vs 220 (123x); 4w 9,465 vs 65 (146x)                                             | FAIL    |
+| 3                                                                                                                                                                                                        | C parity at 5M+                        | vanilla m5 1w 34.6 s vs cfast 0.19 s (182x). bench_stream m5 1w 0.372 s vs 0.190 s (1.96x), 4w 0.22 s vs 0.043 s                                    | FAIL    |
+| 4                                                                                                                                                                                                        | past C cold, content-addressed repeats | repeats r2/r3 no faster than cold (v500k 1w 7,278/7,336 vs 7,894 ns/row): no content-addressed reuse is in effect on 6K                             | FAIL    |
+| Pair 7 side-by-side: 7e is not comparable (1w on the slow FileRange path, 31.5 s fold at v500k; 4w crashes or answers wrong, 01a1f2d4 vs 0dbaefdd), so its column is "not measured" per the stop report. |                                        |                                                                                                                                                     |         |
 
 2026-11-15 6:17 PM ET. ROW (arm R) lever audit on vanilla_main.vs, 7a build (c287ac62, no FRRANGE): NOT FIRED. Evidence: van7a's wasm data carries the same vanilla-1brc/ var set as 6K, no __row-* helpers and no *__f6cap caps (VS_F6_LINES=1 control shows lines__f6cap / text__f6cap / fold-chunk__f6cap, so the method sees caps when they exist). Clause-by-clause probe (builder template, real ns + agg-note-def!/agg-census-root! per root form, cx as f6-direct-top builds it, at the def stats site): lines-of, site-of, unit defs, simple n, reduced scans, cfn?, tenths?, step?, no-collide?, no-shift? all pass; three producers refuse:
+
 - f6-row-plan always nil: the 11:41 PM paren move ("plan's tail has one fewer") took the close from the wrong place. The reduced-scan if lost its else, and its nil became a second body form of (let [site rf cfn n rfd cfd] ...), so the let answers nil for every unit. ROW cannot have fired on any input since that mint.
 - f6-row-parse? always nil: same slip. (let [l (form-nth ps 0)] (if ...) nil): the params-check else is a trailing let body.
 - f6-row-single-use? refuses vanilla_main: (defn fold-chunk [lines] ...) rebinds lines and f6-apar-uses answers -1. New f6-row-def-uses: a single-arity defn whose params bind the name counts 0; anything else still goes through f6-apar-uses (-1 still refuses).
-Fix at the producer (fragments/row/fragments/analyzer_row.vs): closes moved in plan and parse?, plus def-uses. A structural lint (no 3-arm if, no let with a stray nil body) over the fragment is now clean except f6-row-emit's intended 3-form let. The probe running the fixed plan/parse?/single-use? copies over unchanged vanilla_main returns the plan (lines text merge-stats fold-chunk add-row parse-line). Next: re-mint 7a with the fixed fragment (PAIR7_FRRANGE=0, base 6K) and check that the __row vars appear in van7a, the hash matches cfast, and the 1w time.
+  Fix at the producer (fragments/row/fragments/analyzer_row.vs): closes moved in plan and parse?, plus def-uses. A structural lint (no 3-arm if, no let with a stray nil body) over the fragment is now clean except f6-row-emit's intended 3-form let. The probe running the fixed plan/parse?/single-use? copies over unchanged vanilla_main returns the plan (lines text merge-stats fold-chunk add-row parse-line). Next: re-mint 7a with the fixed fragment (PAIR7_FRRANGE=0, base 6K) and check that the __row vars appear in van7a, the hash matches cfast, and the 1w time.
 
 2026-11-15 6:47 PM ET. 7a-R landed: builder e7cf32d3, core d866169c, kernel b8e2bf4c. This is the 6K base with every lane except FRRANGE, plus the ROW fix 47b78df085. The mint had E rows 0 on all four units, the records check passed, and the land finished at 6:43 PM ET. **ROW now reaches its emitter on vanilla_main, and the compile dies at form 17 (def stats, the ROW site)**: rc 75, "page 2953010000000060f753010000000000 is not resident and no tier serves it". That is deterministic: same page on 2 of 2 compiles, so it is not the program race. Called alone in the probe on the same builder, f6-row-emit answers a well-formed site rewrite (line-range-lim, __row-skip ranges, prog-h-fold-site over __row-chunk with the original as the rerun thunk), and the caps hold the five *__f6cap defs and the __row-* helpers. So the fault is downstream of the emitter: compiling the emitted form and helpers (agg-fresh-defs joining the caps) touches a freed block. This is the emitter's first execution ever, because the plan was always nil before. This is the first failure of this kind. The next step is to bisect which emitted def or helper trips it.
 Target profile: results-box/target-profile/README.md. Under 113 ns/row at 1w needs a zero-copy slurp (≤40 ms, from 410–507), a byte-offset split (0, from ~155), a window-domain merge (<1 ms per chunk, from 14–24) and a byte fold of ≤40 ns/row (from 77.7, through unchecked range-proven arithmetic plus SWAR scanning). The estimate is about 400 ms ≈ 80 ns/row. Underneath both programs: a generic loop iteration costs ~456 ns, and core map/vector ops cost µs (assoc on a 407-map 23–31 µs, assoc! 5.7 µs, get 3–4.5 µs).

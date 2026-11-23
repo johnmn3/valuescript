@@ -11,6 +11,7 @@ The four problems, the plan for each, and the effect we can expect:
 5. **Combined effect.** First, one measurement unit that needs no build. Then one kernel landing, costed at about 2,617 s plus the runtime leg, which has no price row. The gross upper bounds add up to about 46% of the profiled run, but they overlap a lot. The firm part is the seal: 11.84% of the run is about 6.3–6.6 s of the 53–56 s serial run. The rest is mostly call and atomic overhead. Its net effect has to be measured against a baseline with the inliner on before anyone quotes a number.
 
 Conventions used below:
+
 - Paths are relative to `/home/user/wt-1brc/vs` unless stated otherwise.
 - Percentages are shares of the profiled run: 71.28 s, 62,517 samples, inliner off (`bench/runs-2026-11-05/b1/ANALYSIS.md`, `attr-named.txt`, `callers.txt`).
 - Seconds are converted with the unprofiled 53–56 s serial run.
@@ -32,6 +33,7 @@ The plan rests on these corrections:
 ## Area 1: Lazy carriers as atoms
 
 **What it costs (measured):**
+
 - `kcas` is 16.35% inclusive (`program_runtime.vs:17831-17856`). It is reached from `lazy-force` (8.48%) and from `lazy-cas!` (7.86%).
 - `katom` is 7.03% (`program_runtime.vs:17580-17595`).
 - `vec_seal_pending` (SHA-256 over the state vector) costs 7.84% under `kcas` and 4.00% under the `katom` that `lazy-seq*` calls. The other 1.11% belongs to the vars path, which this plan does not touch.
@@ -41,12 +43,14 @@ The plan rests on these corrections:
 - The carrier count is inferred at one per row, from the unchunked list segment (`src/vs/core.vs:8273-8278`, `:7041`, `:7143`, `program_runtime.vs:23028-23088`). It has not been counted.
 
 **What it protects:**
+
 - **Realize-once across mesh workers.** The measured failure without it was `runs= 4892 agree= 1108 of 3000` (`core.vs:1409-1414`).
 - **Operator ruling D5-62.** Lazy cells and similar objects are mutated only through atom swap (`../docs/port-gap-closure/coordination/reports/model-migration-act5-COORDINATOR.md:75`).
 - **The `[0 f] → [1 tid f] → [2 v]` protocol.** It runs inside the writer's pin (`core.vs:1488-1539`).
 - **One epoch advance per won CAS.** This drives the flush gate (`docs/memory-model.md:51-55`).
 
 **What is redundant:**
+
 - `atom_cas` compares the digest band (`src/vs/kernel/wasm/atom.vs:285-317`). That compare is the seal's only consumer on this path.
 - Every protocol CAS passes as `old` the exact block it peeked under its own pin, or the claim block it installed itself. So an identity compare decides the same races.
 - **Why identity is safe:** no published state can be freed and reused while a racer is pinned.
@@ -74,18 +78,21 @@ Change list, with the amendments from both reviews folded in:
 6. **Dropped from this landing:** the `fcre` bytes +12..15 hygiene item (`program_runtime.vs:9583-9598`). CAS correctness does not need it, it changes the tier-4 image of every frame, and `mkblk` (`:5730-5737`) has the same gap.
 
 Correctness:
+
 - `kcas`, `katom` and `atom_cas` are unchanged.
 - Realize-once, the throw-restores-pending path, the self-force exception and the single publish keep their meaning.
 - One correctness gain: today a stale racer can win by content against a restored, content-equal `[0 f]`. The restored state then leaks together with `f`. Under identity that racer fails and re-reads.
 - Open exposure, the same as LZSQ has today: at depth 0 or inside a quiet window, `pg_frame_store` may hold an edge twice (`program_runtime.vs:27433-27439`, `tally.vs:1157-1197`). That would be a leak, not a use-after-free. It is checked before the freeze (Unit 0).
 
 Saving:
+
 - Gross 16.8% (seal 11.84 + vector build 4.99), about 8.9–9.4 s of 53–56 s.
 - From that, subtract the added `frame-create` and the `r.ss`/`tally_store` work of the three slot stores. That cost is unmeasured.
 - The seal is real SHA-256 work, not call overhead, so the inliner does not shrink it.
 - RSS should fall (a 36-B frame replaces a root of 288 B or more plus a leaf). Not measured.
 
 Validation:
+
 - Tests: `test/vs/lazy_atom_test.vs` (all five deftests), `test/vs/lazy_seq_test.vs`, `test/vs/pkt_a4_lazy_test.vs`, `test/vs/lazy_map_filter_test.vs`, `test/vs/aset_retention_test.vs`.
 - Mesh: `wasm-threads/tests/progs/g1_y5_lazy_contention_direct.vs` must read `agree= 3000 of 3000`.
 - New deftests:
@@ -114,6 +121,7 @@ Validation:
 - Upper bound 4.53%. The real saving is unknown until counted. If the cause is (2), the Area 2 flush gate is the fix, and this saving must not be counted twice.
 
 **Rejected in Area 1:**
+
 - **B, identity images for all ephemeral atoms.** Some slot writers ignore the mark: `runtime_cas_BANG` (`src/vs/kernel/wasm/runtime.vs:2588-2599`) and `tally_atom_new`/`atom_alloc_root` (`tally.vs:1690-1699`). A mixed-image CAS never matches, so `lazy-force` recurs forever or throws a spurious self-force exception, and `kwrite`'s unbounded retry hangs. For lazy seqs, A also does strictly more.
 - **D, chunked partition-all segments.** This changes observable Clojure semantics (32-ahead realization, the answer of `chunked-seq?`). `core.vs:6972-6990` requires Clojure-faithful chunking.
 
@@ -122,30 +130,33 @@ Validation:
 ## Area 2: Scope close and the toss flush
 
 **What it costs (measured):**
+
 - `r.sc` is 38.70% inclusive and `tally_scope_close` 38.14% (`attr-named.txt:73-74`).
 - The `r.sc` subtree breaks down as:
 
-| Part | Share of run |
-|---|---|
-| flush | 14.78% |
-| LOST log close (`tl_close_to` → `tally_log_close`) | 7.77% |
-| keep into parent | 4.99% |
-| `tl_free_private` | 3.63% |
-| hold of v | 3.21% |
-| other toss work | 1.61% |
-| drop of v | 1.45% |
-| rest | 1.28% |
+| Part                                               | Share of run |
+| -------------------------------------------------- | ------------ |
+| flush                                              | 14.78%       |
+| LOST log close (`tl_close_to` → `tally_log_close`) | 7.77%        |
+| keep into parent                                   | 4.99%        |
+| `tl_free_private`                                  | 3.63%        |
+| hold of v                                          | 3.21%        |
+| other toss work                                    | 1.61%        |
+| drop of v                                          | 1.45%        |
+| rest                                               | 1.28%        |
 
 - Top sites: `lazy-force` 4.86, `add-row` 4.58, `parse-line` 3.55, `lzhofix` 3.39, `char-subs--3` 3.34.
 - Inside the flush, the non-round part of `tl_flush_run` is 1.18% (`attr-named.txt:14`, `:88`). Per-block work (`free_block_off` 3.48, `tl_edges` 2.79, `tl_drop_child` 2.42, `tl_flushable` 0.61) is about 9.4%. Those blocks really died, so batching moves that work but does not remove it.
 
 **What it protects:**
+
 - THE TALLY's deferred release: still-zero CAS, 2-epoch margin, TAKEN and the park epoch, all checked inside `tl_flush_round` (`tally.vs:1311-1398`).
 - L24 per-form promptness (`docs/memory-model.md:180-183`; `tally.vs:2205-2212`).
 - The LOST log close, which frees never-held intermediates (`tally.vs:1605-1611`).
 - The close's hold across the toss, which protects the form's value (`program_runtime.vs:27407-27416`).
 
 **What is redundant:**
+
 - Running the flush at every materialized toss. Its safety does not depend on when it runs, and the write path already uses a non-advancing flush (`tally.vs:1446-1453`).
 - The close's count churn on a counted v: +1 at the close, +1 at the keep, −1 at the drop.
 - Taking LOGGED and LOGHELD with two separate atomics.
@@ -190,6 +201,7 @@ Scope-flush C and tally-bookkeeping T2 describe the same change. It is presented
 Saving: at most 1.5% (`tl_take_flag` 1.09% under the log close, plus an unseparable share of the chunk frees).
 
 **Rejected in Area 2:**
+
 - **E, merged close of small scopes.**
   - It makes uncounted call results eligible for the analyzer's mode-2 `rt-drop-own` frees (`src/vs/analyzer.vs:10221-10232`), a possible use-after-free.
   - It allocates before taking the hold, which widens the take-back window.
@@ -204,20 +216,21 @@ Saving: at most 1.5% (`tl_take_flag` 1.09% under the log close, plus an unsepara
 
 **What it costs (measured, self time):**
 
-| Function | Self |
-|---|---|
-| `tl_cnt` | 2.36% |
-| `tl_col` | 2.02% |
-| `tl_page_of_desc` | 2.39% (1.05 of it under `tl_forget`) |
-| `tl_word` | 2.01% |
-| `tl_count_word` | 1.96% |
-| `tl_ccas` | 1.11% |
-| `tl_set_flag` | 0.60% |
-| `tl_desc` | 1.50% |
-| `region_in_foreign_run` | 2.38% (2.03 under `tl_desc`) |
-| `tl_push_ref` | 0.80% |
+| Function                | Self                                 |
+| ----------------------- | ------------------------------------ |
+| `tl_cnt`                | 2.36%                                |
+| `tl_col`                | 2.02%                                |
+| `tl_page_of_desc`       | 2.39% (1.05 of it under `tl_forget`) |
+| `tl_word`               | 2.01%                                |
+| `tl_count_word`         | 1.96%                                |
+| `tl_ccas`               | 1.11%                                |
+| `tl_set_flag`           | 0.60%                                |
+| `tl_desc`               | 1.50%                                |
+| `region_in_foreign_run` | 2.38% (2.03 under `tl_desc`)         |
+| `tl_push_ref`           | 0.80%                                |
 
 **What it protects:**
+
 - THE TALLY's counts and flags (`docs/memory-model.md:151-162`).
 - THE LOG'S HOLD (`tally.vs:31-36`).
 - THE REFUSED HOLD (`:1031-1038`).
@@ -227,6 +240,7 @@ Saving: at most 1.5% (`tl_take_flag` 1.09% under the log close, plus an unsepara
 The statistics counters protect nothing. No control decision reads them. The rigs do gate pass/fail on UNHELD (`kernel_direct_refused_hold.py:104-109`, `:147-156`; `kernel_direct_tally.py:239`, `:320`, `:354`, `:417`), on FREED (`:766`) and on entries/queued (`:447`).
 
 **What is redundant:**
+
 - Re-deriving the page for a descriptor already in hand. Its inputs never change while the page exists (`tally.vs:20-23`; `TOTAL_BLOCKS` is written only at mint, `alloc.vs:1351`, `:2995`, `:4672`).
 - The second `tl_desc` in `tl_enqueue`.
 - The extra `tl_keep_skip` calls (now in Area 2's handover).
@@ -248,17 +262,20 @@ The statistics counters protect nothing. No control decision reads them. The rig
 6. **Excluded:** item 8 (`alloc_block` passing the descriptor). That is allocator territory.
 
 Saving:
+
 - Upper bound about 15% (the self family above).
 - Before the inliner, about 7% is the defensible estimate.
 - Most of it is call overhead, which the inliner (Unit 0) also removes, so the net is unknown until measured over the inlined baseline.
 
 Validation:
+
 - Run with stats armed.
 - On workloads without lazy carriers (the kernel rigs `kernel_direct_tally.py` T1–T9 including the freed-set equality, `kernel_direct_refused_hold.py` 5/5): ZEROS, FREED, TAKEN, PUBLISHED, LOSTFREE and UNHELD must be unchanged. HOLDS and DROPS may move only by the handover's equal delta.
 - Tests: `test/vs/retire_escape_test.vs`, `gap_coll_parity_transients_test`, `retire_oracle_*`.
 - 1BRC through the mesh leg.
 
 **Rejected in Area 3:**
+
 - **T3, pstore uses the store rule.** It allows a concrete use-after-free that changes output:
   - Program: `(+ (aget a 0) (bump! a) (* 2.0 (aget a 0)))`. The emitter holds no arguments for a core-arithmetic callee (`src/vs/jit_wasm.vs:16068`, `:16094-16096`), nor in wext/wxc/wmulti/def-store frames (`:16071`, `:16076-16079`).
   - Inside `bump!`, the new drop frees the first box. The third argument reuses its address, and the result is 7.0 instead of 5.0. Today's run-scope release (`program_runtime.vs:25245-25250`) keeps the program correct.
@@ -277,6 +294,7 @@ Validation:
 ## Area 4: Allocator, keystream shims, debug trace
 
 **What it costs (measured):**
+
 - `free_block_off` 14.34% inclusive. About 6.8% of it arrives through the tally flush and log close (`callers.txt`).
 - `alloc_block` 8.97% inclusive.
 - `page_has_queue` 3.75% inclusive.
@@ -285,6 +303,7 @@ Validation:
 - `eek_pool_fill` 4.15% self.
 
 **What it protects:**
+
 - `tl_forget` first in every free (`alloc.vs:3352`).
 - The foreign-region and static-constant refusals (`alloc.vs:3364-3381`).
 - The owner/queue choice between plain and atomic bitmap clears (M9c, `alloc.vs:202-214`).
@@ -293,6 +312,7 @@ Validation:
 - The keystream's ON arm (`ks.vs:1-30`, `:79-118`).
 
 **What is redundant:**
+
 - `page_of` + `read_class_idx` feeding `track_free_bump` while tracking is off (`alloc.vs:3353-3356`, `:2559-2562`, default `:468`).
 - The second `page_of` in the dispatch (`alloc.vs:3393`/`:3396`).
 - The re-read class in `free_on_owned_page` (`:3685`).
@@ -317,6 +337,7 @@ Validation:
 Saving: at most 4.9%, shrinking with the inliner and with whatever the tally changes remove from the number of frees.
 
 Validation:
+
 - Tests: `test/vs/aset_retention_test.vs`, `scalar_blocks_test.vs`, `l07_c4_swap_win_allocation_test.vs`, `ks_enable_flip_test.vs`, `ks_migration_test.vs`.
 - Trace equivalence with the trace armed, and tracking equivalence.
 - A new **unarmed** `fl_pop` check: popped blocks read as allocated, and no two live handles are equal. The armed-trace test cannot catch a lost re-mark, because the armed path never had the bug.
@@ -345,6 +366,7 @@ Validation:
 ### O3-C2(i) (survives, conditional and separate): give `runtime.wasm` and the port modules the inline flag test by importing the kernel's `KS_ON_G`
 
 Run it only after two open questions are answered:
+
 - Does `byform-link`/bake bind a wasm global import **per instance, per thread**?
 - Does `kernel-rebuild` take `vs.wasm.transpile` from source or from the artifact (`art_has_ns`)?
 
@@ -355,6 +377,7 @@ It needs a records landing of `transpile.vs` before the kernel landing, so two u
 The 2026-10-12 and 2026-10-19 rulings stand (`program_runtime.vs:17675-17695`; `enc.vs:336-345`). The likely cause of its cost, pool misses from non-CAS epoch advances, is handed to Area 1 C and to Area 2 A. "No change" describes the default: Unit 1 also builds an opt-in skip of the key draw while the keystream is off (`VS_EEK=skip-when-ks-off`; see Unit 1, "Switches as built" (a)), so the tradeoff can be measured.
 
 **Rejected in Area 4:**
+
 - **O3-C2(ii), port modules read header cell 480.** A worker attached before its `ks_sync` would see kernel and port code disagree inside one instance, giving a torn keyed value (`runtime_module.vs:36-41`).
 - **Gating `eek_issue` at its call site** (an O4(a) sketch). The epoch advance is the argument there, so the gate would stop reclamation.
 
@@ -396,22 +419,24 @@ Ranked first: the information is high, nothing is built, and it fixes the baseli
 
 Frozen list, ranked by saving × confidence:
 
-| Rank | Change | Gross bound | Confidence |
-|---|---|---|---|
-| 1 | Area 1 A: LZST carrier (`core.vs` records + `tally.vs` + `retire.vs`) | ≤ 16.8% (seal 11.84 is real work) | high |
-| 2 | Area 3 T1, items 1–3, 4-narrowed, 6, 7 (+ `header-map.vs` row) | ≤ ~15%, mostly call overhead | medium (inliner overlap) |
-| 3 | Area 4 O1 (a–d) | ≤ 4.9% | medium (inliner overlap) |
-| 4 | Area 2 C ∪ T2 handover (+ close-path `_d` from T1 item 5) | ≤ 3.5% | medium |
-| 5 | Area 2 A flush gate (strict default; T trigger disarmed) | ≤ 2.5% (+ EEK if linked) | medium |
-| 6 | Area 2 D log-chunk staging + single CAS | ≤ 1.5% | medium |
-| 7 | Area 4 O3-C1 | ≤ 1.87% | low (likely free under inliner) |
+| Rank | Change                                                                | Gross bound                       | Confidence                      |
+| ---- | --------------------------------------------------------------------- | --------------------------------- | ------------------------------- |
+| 1    | Area 1 A: LZST carrier (`core.vs` records + `tally.vs` + `retire.vs`) | ≤ 16.8% (seal 11.84 is real work) | high                            |
+| 2    | Area 3 T1, items 1–3, 4-narrowed, 6, 7 (+ `header-map.vs` row)        | ≤ ~15%, mostly call overhead      | medium (inliner overlap)        |
+| 3    | Area 4 O1 (a–d)                                                       | ≤ 4.9%                            | medium (inliner overlap)        |
+| 4    | Area 2 C ∪ T2 handover (+ close-path `_d` from T1 item 5)             | ≤ 3.5%                            | medium                          |
+| 5    | Area 2 A flush gate (strict default; T trigger disarmed)              | ≤ 2.5% (+ EEK if linked)          | medium                          |
+| 6    | Area 2 D log-chunk staging + single CAS                               | ≤ 1.5%                            | medium                          |
+| 7    | Area 4 O3-C1                                                          | ≤ 1.87%                           | low (likely free under inliner) |
 
 Switches as built. These are part of the frozen list; the code differs from the area sections above in the ways stated here:
+
 - **(a) The EEK switch.** `VS_EEK=skip-when-ks-off` makes `boot.vs` `switch-env!` store 1 at `EEK_MODE_OFF` 968 (`boot.vs:13624`, `:13667-13668`; `header-map.vs:174`). It is opt-in, for measurement. The default is 0, which draws as today (`boot.vs:13702`). The gate is inside `eek_issue`, after the ring-wrap drain and before `eek_pool_issue` (`program_runtime.vs:17722-17736`). It skips the key draw only while `ks_enabled` (the shared header slot 480) reads 0. The epoch advance is never skipped, because it is the argument `kcas`/`kwrite` pass in, so this is not the rejected call-site gate of Area 4. Each skip adds 1 to `EEK_CNT_SKIPPED` 920 (`program_runtime.vs:17734`; `header-map.vs:171`). It was added because the user asked "try it and let me know the tradeoffs", which builds the measurement behind operator question 2 instead of leaving it open. O4's "no change" still describes the default.
 - **(b) Strict trigger (the default, `TALLY_FLUSH_MODE_OFF` 960 = 0).** Besides `d = 1` and the CAP/2 pressure, a toss flushes when this thread has parked any zero since its last advancing flush (`ThreadUnsafe_TALLY_ZPEND` ≠ 0; `tally.vs:1622-1630`, `:1639-1640`). This is a superset of Area 2 A's "this toss itself parked a block" (`:159` above). The reason is given at `tally.vs:1627-1630`: that trigger alone lets zeros parked by `r.ls` and `kcas` wait for an unrelated toss's park, which is the batched relaxation. An advancing flush resets the count to 0, or to 1 when entries remain queued (`tally.vs:1661`, `:1696-1698`).
 - **(c) Batched trigger (`VS_TALLY_FLUSH=batched`, cell 960 = 1).** A toss flushes when it is the unit's toss (`d = 1`), when the CAP/2 pressure holds (both modes, `tally.vs:1621-1622`, `:1644-1645`), or when `ZPEND ≥ T`. T is cell 964 (`TALLY_FLUSH_T_OFF`), default 1024 (`boot.vs:13623`, `:13666`, `:13701`); a stored 0 reads as 1 (`tally.vs:1641-1642`).
 
 Counters and readouts in the same build:
+
 - flush calls, and flush calls that freed nothing;
 - `eek_issue` calls, which equal won CASes and confirm the carrier count;
 - `eek_pool_fill` calls, ACTIVE/DRAINING branch entries, and no-key returns;
@@ -421,11 +446,13 @@ Counters and readouts in the same build:
 Doc edits in the same build: `core.vs` protocol comments, `tally.vs:507-509`, `runtime.vs:2580-2584`, the `pstore` comment.
 
 Conditional items. Each is decided **before** the freeze from Unit 0's numbers, or else it waits for a later unit:
+
 - O2 (if `page_has_queue` is at 2% or more on both rows);
 - a producer fix for Area 1 C, if Unit 0's zero-build evidence names one;
 - the fixes for findings 1–3, if their deftests reproduce.
 
 Cost:
+
 - `kernel-rebuild` 1,236 s;
 - the runtime leg (`docs/procedure.md:104`), which has no price row;
 - `mint-file` 234.5 s (`core.vs`);
@@ -435,6 +462,7 @@ Cost:
 Total about 2,617 s plus the runtime leg. The probe reuses the rebuilt kernel and the landing reuses it again. A second `kernel-rebuild` of the same sources is charged as lost time, and each step is killed at twice its price. `scripts/dsl-port-gate program-runtime` must read EMITTED; the WAT mirrors were deleted per D10-39 (`scripts/dsl-port-gate:4-6`), so no step re-mirrors anything.
 
 Validation:
+
 - All the named tests above:
   - `aset_retention_test`, below 1,000 live blocks;
   - the lazy tests and `g1_y5` with 3000/3000;
@@ -446,6 +474,7 @@ Validation:
 - 1BRC 500k serial: output byte-identical to `/home/user/b1work/ref.txt` (the C reference), 3 timed runs, maxrss, and a guest profile cut with the B1 tools (`tools/sub.py`, `tools/inc2.py`), on both inliner rows.
 
 Done-bar (measured numbers):
+
 - 0 samples of `vec_seal_pending` under `kcas` or `katom`;
 - 0 samples of `w7dbg_trace`, and no `page_of`/`read_class_idx` under `free_block_off`;
 - `tl_cnt` self at about 0 when unarmed;
@@ -460,6 +489,7 @@ The expected delta is stated up front as at least about 5 s. That comes from the
 ### Unit 2: follow-up kernel unit (only if Unit 1's counters justify it)
 
 Possible contents:
+
 - an EEK producer fix named by Unit 1's counters;
 - O2, if it was deferred;
 - T2b with its own reviewed change list;
@@ -485,6 +515,7 @@ Two landings: `transpile.vs` records (`landing-records` 786 s plus its mint, who
 ## Raised by one reviewer only (not part of this plan)
 
 None of these has been reviewed by both skeptics:
+
 - Advance the epoch in `tl_flush_run` only when an entry is within the margin.
 - Per-thread statistics counters folded into the header at toss.
 - Pushing `d` alongside `x` in worklists.

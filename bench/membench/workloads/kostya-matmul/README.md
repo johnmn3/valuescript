@@ -11,11 +11,11 @@ The TCP timing harness is stripped.
 
 ## Verification
 
-| parameters | result |
-|---|---|
-| n=101 (→100) | **all 8 cells identical** — center `-18.6716666000` (satisfies the original's own check: within 0.1 of −18.67) |
-| n=500 | C, Rust, Go, Node identical on both lines. **Java and Clojure: center identical; the sum differs in the last ulps** (`…8400` vs `…8415`, relative ≈ 7e-14) — the JVM JIT reassociates the long sequential sum reduction at this size. Within the row's float tolerance (the center — the value the original prints — is bit-identical in every cell). |
-| n=200 (VS spot) | VS identical to C on both lines |
+| parameters      | result                                                                                                                                                                                                                                                                                                                                                |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| n=101 (→100)    | **all 8 cells identical** — center `-18.6716666000` (satisfies the original's own check: within 0.1 of −18.67)                                                                                                                                                                                                                                        |
+| n=500           | C, Rust, Go, Node identical on both lines. **Java and Clojure: center identical; the sum differs in the last ulps** (`…8400` vs `…8415`, relative ≈ 7e-14) — the JVM JIT reassociates the long sequential sum reduction at this size. Within the row's float tolerance (the center — the value the original prints — is bit-identical in every cell). |
+| n=200 (VS spot) | VS identical to C on both lines                                                                                                                                                                                                                                                                                                                       |
 
 **VS size boundary (measured):** the VS port (double arrays)
 is verified at n=101 and n=200 on both hosts. At n=400 and
