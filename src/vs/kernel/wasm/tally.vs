@@ -101,6 +101,7 @@
 ;;   tally_unit_enter [] / tally_unit_leave [] -> 0 (a unit opens / closes on this thread: THE READ FLOOR's gate)
 ;;   tally_floor_main []       -> 0 (this thread began the program's run: THE READ FLOOR's gate)
 ;;   tally_floor_mark []        -> 0 (a store-ruled slot was handed out uncounted at this thread's open depth: THE READ FLOOR)
+;;   tally_scope_open_mark []   -> the scope's depth (tally_scope_open, its depth marked: THE READ FLOOR AT THE SCOPE)
 ;;   tally_floor_reset [] -> 0 (a top-level form ended: the run's mark goes, at depth 0 only)
 ;;   tally_keep_set [d j v]    -> v (scope d's keep slot j holds v, the old dropped: a loop's carry, L24 K7)
 ;;   tally_scope_open []       -> the scope's depth (THE LAZY SCOPE)     tally_scope_keep [v] -> v (held by the scope)
@@ -2783,6 +2784,14 @@
      (wasm/defn tally_scope_open {:export true} []
        (wasm/global-set ThreadUnsafe_TALLY_DEPTH (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_DEPTH) 1))
        (wasm/global-get ThreadUnsafe_TALLY_DEPTH))
+     ;; THE READ FLOOR AT THE SCOPE (jit_wasm.vs w5-emit-sc-open-for): the open, and the new depth marked as a read there
+     ;; would mark it (tally_floor_mark) — for a scope whose region holds an inline aget, so the read itself pays nothing
+     (wasm/defn tally_scope_open_mark {:export true} []
+       (wasm/let [d :- :i32 (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_DEPTH) 1)]
+         (wasm/global-set ThreadUnsafe_TALLY_DEPTH d)
+         (wasm/global-set ThreadUnsafe_TALLY_RMASK
+           (wasm/bit-or (wasm/global-get ThreadUnsafe_TALLY_RMASK) (wasm/shl 1 (wasm/select d 31 (wasm/<u d 31)))))
+         d))
 
      ;; materialize the innermost scope when it is not: its record, its log opened
      (wasm/defn- tl_scope_mat_cur {:return :none} []
@@ -3269,7 +3278,9 @@
          (wasm/when (wasm/zero? (tl_counted v)) (wasm/return 0)))
        ;; a value no holder ever counted (stored by a path the store rule did not see) is only kept: a drop would free it
        (wasm/when (wasm/zero? (tl_counted v))
-         (wasm/drop (tl_keep_rel v bottom))
+         ;; THE READ FLOOR: whoever holds a value no holder counted is unknown — bottom 2 keeps it for the run here, so
+         ;; tl_floor_rel needs no count test of its own
+         (wasm/drop (tl_keep_rel v (wasm/select 1 bottom (wasm/= bottom 2))))
          (wasm/return 0))
        (wasm/drop (tl_keep_rel v bottom))
        (tally_drop v))
@@ -3286,7 +3297,8 @@
      ;; read of that slot handed it out with no keep (an aget, an nth, a seq step). Such a frame read it while some depth k
      ;; was this thread's innermost scope, and it holds it no longer than that scope is open — a value leaving a scope
      ;; leaves through its close, which keeps it in the parent (tally_scope_close), or through a counted store. Every such
-     ;; read marks its depth (tally_floor_mark: RMASK bit min(k, 31)). So old is kept until the toss of depth
+     ;; read marks its depth (RMASK bit min(k, 31)): a runtime row's read through tally_floor_mark, an inline aget's at its
+     ;; scope's open (tally_scope_open_mark, THE READ FLOOR AT THE SCOPE: the open marks the depth the read will run at). So old is kept until the toss of depth
      ;;   t = min(DEPTH, the lowest marked depth still open)
      ;; and no later: every frame that read a store-ruled slot uncounted and is still running is inside scope t (a scope
      ;; at depth k < t that is open now was open, untouched, for the whole of scope t — a frame below it never ran while t
@@ -3318,10 +3330,8 @@
        (wasm/let [d :- :i32 (wasm/global-get ThreadUnsafe_TALLY_DEPTH)
                t :- :i32 (wasm/i32-ctz (wasm/global-get ThreadUnsafe_TALLY_RMASK))]   ;; 32: no mark
          (wasm/when (wasm/>u t d) (wasm/set! t d))
-         ;; a value no holder counted reached the slot by a path the store rule did not see: whoever holds it is unknown,
-         ;; so the run keeps it, as before (tally_release's uncounted arm comes here too)
-         (wasm/when (wasm/bit-or (wasm/bit-or (wasm/zero? t) (wasm/zero? (tl_counted v)))
-                                 (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_MAIN)))
+         ;; (a value no holder counted never comes here: tally_release's uncounted arm keeps it for the run)
+         (wasm/when (wasm/bit-or (wasm/zero? t) (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_MAIN)))
            (wasm/return (tl_keep_run v)))
          (wasm/when (wasm/not= (wasm/atomic-rmw-cas :i32 (wasm/global-get TALLY_UNITS_OFF) 0 0)
                                (wasm/global-get ThreadUnsafe_TALLY_OWNU))
@@ -3428,9 +3438,11 @@
      ;; store (it was run-kept at its first overwrite before THE READ FLOOR; now at the store — a value stored once and never
      ;; overwritten is the one change: kept where its container's free would have dropped it, a leak, never a free)
      (wasm/defn tally_store_rel {:export true} [c a old new]
-       (wasm/let [run :- :i32 0]
-         (wasm/when (tl_is_block new)
-           (wasm/when (wasm/bit-and (wasm/zero? (tl_counted new)) (wasm/zero? (tl_is_logged new)))
+       (wasm/let [run :- :i32 0
+               d :- :i32 (tl_desc new)]
+         ;; ONE descriptor and ONE flags word (CP18's speed gate: three derivations here cost an aset loop 2-10%)
+         (wasm/when (wasm/not= d 0)
+           (wasm/when (wasm/zero? (wasm/bit-and (tl_word d) (wasm/bit-or (wasm/global-get TALLY_F_PUB) (wasm/global-get TALLY_F_LOGGED))))
              (wasm/set! run 1)))
          ;; old passed 0, as pstore's tally_store call: c holds new and drops nothing — old's release is below
          (wasm/when (wasm/zero? (tally_store c 0 new)) (wasm/return 0))

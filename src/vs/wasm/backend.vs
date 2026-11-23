@@ -373,14 +373,14 @@
                     rec?
                     (let [lbl (cu/fresh-label "L")
                           tl (d-emit-tail cx (jw/ir-body irfn) env host-type lbl pslots)]
-                      (loop-form lbl host-type (if cxf (cu/dsl-list3 'wasm/do (d-sc-open cx env0 (+ (jw/w5-sc-base mb env0) 1)) tl) tl)))
+                      (loop-form lbl host-type (if cxf (cu/dsl-list3 'wasm/do (d-sc-open cx env0 (+ (jw/w5-sc-base mb env0) 1) (jw/ir-body irfn)) tl) tl)))
                     ;; THE PARAMETER EDGE (L12 C4-1b): a frame whose env carries a guard mask is the tag test over the rung body and the boxed body
                     (jw/w5-guarded? env) (d-guarded-body cx irfn env)
                     :else (cu/pair-form (d-emit-as cx (jw/ir-body irfn) env host-type)))
             body (if sc
                    (cu/dsl-list* 'wasm/do
                                  (cu/form-conj (d-cx-keep-ps cx env0 (jw/w5-sc-base mb env0) pslots (if cxf ps (jw/-vempty))
-                                                             (cu/dsl-list1 (d-sc-open cx env0 (jw/w5-sc-base mb env0))))
+                                                             (cu/dsl-list1 (d-sc-open cx env0 (jw/w5-sc-base mb env0) (jw/ir-body irfn))))
                                                (d-sc-close-all cx env 1 0 body0 host-type)))
                    body0)
             ;; [l<arity+i> :- <type> 0 …] — the let's zero-initialized locals; [l<i> :- :i32 …] — the params: vector forms
@@ -1196,13 +1196,10 @@
         j (if rung-ix (cu/dsl-list2 'wasm/i32-wrap-i64 s0) (d-aidx t))]
     (cu/pair (cu/dsl-list3 'wasm/do set-ix
                            (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lw) ok 0)
-                                         (cu/dsl-list3 'wasm/do
-                                                       ;; THE READ FLOOR: the slot's depth marked (w5-emit-aget's twin)
-                                                       (cu/dsl-list2 'wasm/drop (dcall-form cx (cu/dsl-list0) (jw/wasm-intern-str "vs.core/rt-floor-mark") (jw/wu-fi-d0)))
-                                                       (cu/dsl-list4 'wasm/i32-load
-                                                                     (cu/dsl-list3 'wasm/+ (cu/dsl-list4 'wasm/i32-load lw :offset 24)
-                                                                                   (cu/dsl-list3 'wasm/shl j 2))
-                                                                     :offset 24))
+                                         (cu/dsl-list4 'wasm/i32-load
+                                                       (cu/dsl-list3 'wasm/+ (cu/dsl-list4 'wasm/i32-load lw :offset 24)
+                                                                     (cu/dsl-list3 'wasm/shl j 2))
+                                                       :offset 24)
                                          (dcall-form cx (cu/dsl-list2 lw (if rung-ix (d-box-local cx s0 0xF2) t))
                                                      (jw/-wcoff node) (jw/wu-fi-d2))))
              host-type)))
@@ -1748,9 +1745,13 @@
 
 ;; ══ THE SCOPE PER FORM (L24) — the mirrors of jit_wasm.vs's w5-emit-sc-* (every decision is jw/w5-sc-*'s) ══
 (defn d-sc-open
-  "jw/w5-emit-sc-open: the form's scope opens — r.so's handle into scope local li"
-  [cx env li]
-  (cu/dsl-list3 'wasm/set! (lsym li) (call-fi cx (jw/w5-sc-fi-open env) (cu/dsl-list0))))
+  "jw/w5-emit-sc-open-for: the form's scope opens — r.so's handle into scope local li, or, a region that reads (jw/w5-sc-open-mark?:
+   THE READ FLOOR AT THE SCOPE), vs.core/rt-scope-open-mark's"
+  [cx env li body]
+  (cu/dsl-list3 'wasm/set! (lsym li)
+                (if (jw/w5-sc-open-mark? (cx-mb cx) body)
+                  (dcall-form cx (cu/dsl-list0) (jw/w5-floor-row) (jw/wu-fi-d0))
+                  (call-fi cx (jw/w5-sc-fi-open env) (cu/dsl-list0)))))
 (defn d-sc-close-pass
   "jw/w5-emit-sc-close-pass: v passes through r.sc (v, s) → v, the scope in li closed (v kept into its parent)"
   [cx env v li]
@@ -1817,7 +1818,7 @@
         d0 (jw/w5-sc-depth env)
         li (+ (jw/w5-sc-base mb env) d0)
         env (if sc (jw/w5-sc-open-env env) env)]
-    (loop [i 0 e env sets (if sc (cu/dsl-list1 (d-sc-open cx env li)) (cu/dsl-list0)) held (jw/-vempty)]
+    (loop [i 0 e env sets (if sc (cu/dsl-list1 (d-sc-open cx env li node)) (cu/dsl-list0)) held (jw/-vempty)]
       (if (< i nb)
         (let [slot (jw/ir-bind-slot node i) init (jw/bind-init node i)
               mt (jw/w5-binding-mt init slot e)
@@ -1988,7 +1989,7 @@
         ;; L24 K7: the carry scope opens at the loop's depth, each carried local kept at its slot
         sets (if cxl
                (d-cx-keep-ps cx env (+ (jw/w5-sc-base mb env) d0) slots ps
-                             (cu/form-conj sets (d-sc-open cx env (+ (jw/w5-sc-base mb env) d0))))
+                             (cu/form-conj sets (d-sc-open cx env (+ (jw/w5-sc-base mb env) d0) (jw/ir-body node))))
                sets)
         eb (if (>= hf 0)
              (loop [i 0 ee (jw/w5-hold-loop-env e2 lid)]
@@ -2005,7 +2006,7 @@
         eb (if sc (jw/w5-sc-loop-env (jw/w5-sc-open-env eb) lid d0) eb)
         lbl (cu/fresh-label "L")
         tl (d-emit-tail cx (jw/ir-body node) eb rmt lbl slots)
-        lp (loop-form lbl rmt (if sc (cu/dsl-list3 'wasm/do (d-sc-open cx env (+ (jw/w5-sc-base mb env) d1)) tl) tl))]
+        lp (loop-form lbl rmt (if sc (cu/dsl-list3 'wasm/do (d-sc-open cx env (+ (jw/w5-sc-base mb env) d1) (jw/ir-body node)) tl) tl))]
     (cu/pair (if (= (cu/form-count sets) 0) lp (cu/dsl-list* 'wasm/do (cu/form-conj sets lp))) rmt)))
 
 (defn- d-w6-emit-self-name
@@ -2285,7 +2286,7 @@
             sc (jw/w5-sc-open? mb node env)                                   ;; L24: a tail let opens; a leaf or a recur closes it
             li (+ (jw/w5-sc-base mb env) (jw/w5-sc-depth env))
             env (if sc (jw/w5-sc-open-env env) env)]
-        (loop [i 0 e env sets (if sc (cu/dsl-list1 (d-sc-open cx env li)) (cu/dsl-list0))]
+        (loop [i 0 e env sets (if sc (cu/dsl-list1 (d-sc-open cx env li node)) (cu/dsl-list0))]
           (if (< i nb)
             (let [slot (jw/ir-bind-slot node i) init (jw/bind-init node i)
                   mt (jw/w5-binding-mt init slot e)

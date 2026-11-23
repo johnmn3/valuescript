@@ -536,6 +536,7 @@
      (wasm/import kernel/tally_unit_leave [])   ;; … and closes
      (wasm/import kernel/tally_floor_main [])   ;; … and this thread began the run
      (wasm/import kernel/tally_floor_mark [])   ;; THE READ FLOOR: a store-ruled slot handed out uncounted at the open depth
+     (wasm/import kernel/tally_scope_open_mark [])   ;; … and a scope opened with its depth marked (THE READ FLOOR AT THE SCOPE)
      (wasm/import kernel/tally_floor_reset [])   ;; THE READ FLOOR: a top-level form ended (core.vs vs/form-end)
      (wasm/import kernel/tally_drop_ruled [:i32])   ;; arm (C): an overwrite gives back the hold the uncounted store rule recorded
      (wasm/import kernel/tally_permanent [:i32])
@@ -28932,10 +28933,10 @@
      (wasm/defn f1158 {:export "prog:vs.core/rt-seq-mark"} [h]
        (wasm/i32-store h 542197075 :offset 20)
        h)
-     ;; THE READ FLOOR (tally.vs tl_floor_rel): the emitter's inline aget (jit_wasm.vs w5-emit-aget, backend.vs d-emit-aget)
-     ;; hands a builder's slot out uncounted with no row of its own — this row marks the read's depth; and a program's
-     ;; top-level form end (core.vs prog--vs--form-end--0) lets the run's mark go. Each answers nil
-     (wasm/defn fflrmark {:export "prog:vs.core/rt-floor-mark"} [] (kernel/tally_floor_mark))
+     ;; THE READ FLOOR (tally.vs tl_floor_rel): a scope whose region holds an inline aget opens through this row (jit_wasm.vs
+     ;; w5-emit-sc-open-for, THE READ FLOOR AT THE SCOPE) — the open and its depth's mark in one call, answering the raw handle
+     ;; as r.so does; and a program's top-level form end (core.vs prog--vs--form-end--0) lets the run's mark go (nil)
+     (wasm/defn fflropen {:export "prog:vs.core/rt-scope-open-mark"} [] (kernel/tally_scope_open_mark))
      (wasm/defn fflrreset {:export "prog:vs.core/rt-floor-reset"} [] (kernel/tally_floor_reset))
      ;; … and the run's main thread is the one that runs core.vs prog--vs--run-begin--0 (THE READ FLOOR's gate)
      (wasm/defn fflrmain {:export "prog:vs.core/rt-floor-main"} [] (kernel/tally_floor_main))

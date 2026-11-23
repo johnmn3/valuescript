@@ -5866,7 +5866,7 @@
   (if (< (numbox-scratch mb) 0)
     false
     (and (w5-f3j?) (= (ir-call-argc node) 2) (w5-aget-name? (uni-callee-name node)) (>= (-wcoff node) 0)
-         (>= (wasm-intern-str "vs.core/rt-floor-mark") 0)
+         (> (w5-sc-depth env) 0) (>= (w5-floor-row) 0)   ;; THE READ FLOOR AT THE SCOPE: inside a scope of this frame, opened marking
          (w5-arr-local? mb (call-arg node 0) env) (= (-vcount (w5-ah-locals mb node env)) 0))))
 (defn w5-aset? [mb node env]
   (if (< (numbox-scratch mb) 0)
@@ -5929,10 +5929,8 @@
     (vs.jit.wasm-builder/i32-const mb 0)
     (vs.jit.wasm-builder/wasm-buffer-end mb)
     (vs.jit.wasm-builder/if-result-i32 mb)
-    ;; its slot, in place — handed out uncounted, so its depth is marked first (THE READ FLOOR, tally.vs tl_floor_rel:
-    ;; pstore's release keeps an overwritten value until the toss of the lowest depth a frame read such a slot at)
-    (w5-emit-dcall mb (wasm-intern-str "vs.core/rt-floor-mark") (wu-fi-d0))
-    (vs.jit.wasm-builder/wasm-buffer-drop mb)
+    ;; its slot, in place — handed out uncounted; the scope it is read in was opened marking (THE READ FLOOR AT THE SCOPE,
+    ;; w5-emit-sc-open-for), so the read itself pays nothing
     (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 24)
     (if rung-ix (do (vs.jit.wasm-builder/local-get mb s0) (w5-op mb 0xa7)) (w5-emit-aidx mb t))
     (vs.jit.wasm-builder/i32-const mb 2) (vs.jit.wasm-builder/i32-shl mb) (vs.jit.wasm-builder/i32-add mb)
@@ -10656,6 +10654,55 @@
 (defn w5-emit-sc-open [mb env li]                  ;; → the handle in local li
   (vs.jit.wasm-builder/wasm-buffer-call mb (w5-sc-fi-open env))
   (vs.jit.wasm-builder/local-set mb li))
+;; ── THE READ FLOOR AT THE SCOPE (tally.vs tl_floor_rel; 2026-11-23, CP18's speed gate: a mark per inline aget —
+;; rt-floor-mark -> tally_floor_mark, ~5 ns — cost +11% on an aget-only loop). A read must not pay for the release design,
+;; so the mark moves to the scope: a scope whose own region (its body, less the nested loops that certainly open scopes of
+;; their own, less fn literals — other frames) holds an `aget` opens through the row vs.core/rt-scope-open-mark (kernel
+;; tally_scope_open_mark: the open, and its depth marked) INSTEAD of r.so — the same one call, the mark folded in. An inline
+;; aget is emitted only inside a scope of its frame (w5-aget?: w5-sc-depth > 0), and the innermost such scope's region
+;; holds it, so its depth is marked before the read — the soundness the per-read mark had. A loop is CERTAIN to open when
+;; its inits or body hold a node w5-sc-pure? refuses in every env (w5-ci?: any call but a numeric or memory op, any node
+;; kind it does not list); else the walk goes into it (its reads may run at our depth). Over-marking costs nothing at run
+;; time (the open is one call either way) and only keeps a released value longer
+(defn w5-floor-row [] (wasm-intern-str "vs.core/rt-scope-open-mark"))
+(defn w5-mem-op? [node] (let [op (w5-rung-op node)] (or (and (>= op 40) (<= op 45)) (and (>= op 50) (<= op 55)))))
+(defn w5-any-n? [f pred n] (loop [i 0] (if (< i n) (if (pred (f i)) true (recur (inc i))) false)))
+(defn w5-ci? [node]                                      ;; certainly impure: w5-sc-pure? refuses it in every env
+  (if (nil? node)
+    false
+    (let [tn (ir-type-key node)]
+      (cond
+        (or (= tn 0x4e4c4954) (= tn 0x4e4c4f43)) false
+        (= tn 0x4e494620) (or (w5-ci? (ir-if-test node)) (w5-ci? (ir-if-then node)) (w5-ci? (ir-if-else node)))
+        (= tn 0x4e444f20) (w5-any-n? (fn [i] (forms-nth node i)) w5-ci? (forms-count node))
+        (= tn 0x4e43414c) (or (not (or (w5-sc-numeric-call? node) (w5-mem-op? node)))
+                              (w5-any-n? (fn [i] (call-arg node i)) w5-ci? (ir-call-argc node)))
+        (or (= tn 0x4e4c4554) (= tn 0x4e4c5020)) (or (w5-any-n? (fn [i] (bind-init node i)) w5-ci? (nbinds node))
+                                                    (w5-ci? (ir-body node)))
+        (= tn 0x4e524543) (w5-any-n? (fn [i] (w5-recur-arg node i)) w5-ci? (recur-argc node))
+        :else true))))
+(defn w5-scope-reads? [node]                             ;; the region holds an aget (unknown node kinds: yes)
+  (if (nil? node)
+    false
+    (let [tn (ir-type-key node)]
+      (cond
+        (or (= tn 0x4e4c4954) (= tn 0x4e4c4f43)) false
+        (= tn 0x4e494620) (or (w5-scope-reads? (ir-if-test node)) (w5-scope-reads? (ir-if-then node)) (w5-scope-reads? (ir-if-else node)))
+        (= tn 0x4e444f20) (w5-any-n? (fn [i] (forms-nth node i)) w5-scope-reads? (forms-count node))
+        (= tn 0x4e43414c) (or (w5-aget-name? (uni-callee-name node))
+                              (w5-any-n? (fn [i] (call-arg node i)) w5-scope-reads? (ir-call-argc node)))
+        (= tn 0x4e4c4554) (or (w5-any-n? (fn [i] (bind-init node i)) w5-scope-reads? (nbinds node)) (w5-scope-reads? (ir-body node)))
+        (= tn 0x4e4c5020) (or (w5-any-n? (fn [i] (bind-init node i)) w5-scope-reads? (nbinds node))   ;; inits run at our depth
+                              (and (not (w5-ci? node)) (w5-scope-reads? (ir-body node))))         ;; a body in a scope of its own: its own
+        (= tn 0x4e524543) (w5-any-n? (fn [i] (w5-recur-arg node i)) w5-scope-reads? (recur-argc node))
+        :else true))))
+(defn w5-sc-open-mark? [mb body]
+  (and (not (nil? body)) (>= (numbox-scratch mb) 0) (>= (w5-floor-row) 0) (w5-scope-reads? body)))
+(defn w5-emit-sc-open-for [mb env li body]         ;; → the handle in local li; a region that reads opens marking
+  (if (w5-sc-open-mark? mb body)
+    (w5-emit-dcall mb (w5-floor-row) (wu-fi-d0))
+    (vs.jit.wasm-builder/wasm-buffer-call mb (w5-sc-fi-open env)))
+  (vs.jit.wasm-builder/local-set mb li))
 (defn w5-emit-sc-close-pass [mb env li]            ;; v on the stack → v, the scope in li closed (v kept into its parent)
   (vs.jit.wasm-builder/local-get mb li)
   (vs.jit.wasm-builder/wasm-buffer-call mb (w5-sc-fi-close env)))
@@ -10728,7 +10775,7 @@
   (let [nb (nbinds node)
         sc (w5-sc-open? mb node env)                                   ;; L24: this let opens a scope (not elided)
         d0 (w5-sc-depth env)
-        env (if sc (do (w5-emit-sc-open mb env (+ (w5-sc-base mb env) d0)) (w5-sc-open-env env)) env)]
+        env (if sc (do (w5-emit-sc-open-for mb env (+ (w5-sc-base mb env) d0) node) (w5-sc-open-env env)) env)]
     (loop [i 0 e env held (-vempty)]
       (if (< i nb)
         (let [slot (ir-bind-slot node i) init (bind-init node i)
@@ -10789,7 +10836,7 @@
         :ok))
     ;; L24 K7: the carry scope opens at the loop's depth, each carried local kept at its slot
     (when cx
-      (w5-emit-sc-open mb env (+ (w5-sc-base mb env) d0))
+      (w5-emit-sc-open-for mb env (+ (w5-sc-base mb env) d0) (ir-body node))
       (w5-emit-cx-keep-ps mb env (+ (w5-sc-base mb env) d0) slots ps))
     (w5-loop-open mb (w6-valtype rmt))             ;; loop (result rmt) — w6-valtype maps an offset/FLOAT-box rmt → i32; identity for scalars
     ;; L24: the ITERATION's scope opens at the loop head (re-entered by every recur's br), one above the carry scope when
@@ -10797,7 +10844,7 @@
     (let [envi (if cx (w5-sc-open-env env) env)
           sc (w5-sc-open-loop? mb node envi)                   ;; VS_RUNG=why names a rung loop that still opens
           d1 (w5-sc-depth envi)]
-      (when sc (w5-emit-sc-open mb env (+ (w5-sc-base mb env) d1)))
+      (when sc (w5-emit-sc-open-for mb env (+ (w5-sc-base mb env) d1) (ir-body node)))
       ;; the body's env: the loop's depth and a mark on each held loop local (a leaf releases them, a recur replaces them)
       ;; — or, when the loop carries, the carry scope's depth and each carried local's keep index
       (w5-emit-tail mb (ir-body node)
@@ -10848,7 +10895,7 @@
       (let [nb (nbinds node)
             lid (w5-hold-loop-id env)
             sc (w5-sc-open? mb node env)                                 ;; L24: a tail let opens; a leaf or a recur closes it
-            env (if sc (do (w5-emit-sc-open mb env (+ (w5-sc-base mb env) (w5-sc-depth env))) (w5-sc-open-env env)) env)
+            env (if sc (do (w5-emit-sc-open-for mb env (+ (w5-sc-base mb env) (w5-sc-depth env)) node) (w5-sc-open-env env)) env)
             e2 (loop [i 0 e env]
                  (if (< i nb)
                    (let [slot (ir-bind-slot node i) init (bind-init node i)
