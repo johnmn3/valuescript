@@ -118,15 +118,11 @@ session's T rows. That estimate overstated the gain. The eve mint remains 78% of
 
 ## 4. The eve mint split by its require graph (measured 2026-11-23)
 
-`toolchain/eve-mint-par` over the serial mint's own inputs: the sources at 8dfb10c8b3 (the session's 3,372 form files
-byte-equal), image `w19/link/byform.wasm`, minter 3535c2e5, written into the pre-mint tree (records 8dfb10c8b3 + the
-universe re-mint). That tree is checked: replaying the serial session's rows into it gives `/home/user/w/um/root3`
-except the 7 orphan closures deleted after the mint (14 files). Logs: `/home/user/w/gE/par.log`, `verify-par.log`.
+`toolchain/eve-mint-par` over the serial mint's inputs (sources 8dfb10c8b3, image w19, minter 3535c2e5), into the
+pre-mint tree — checked: the serial rows replayed into it give `/home/user/w/um/root3` less 7 orphans. `/home/user/w/gE`.
 
-- The plan: eve.atom's ns-form closure holds 70 of 128 files, 92% of the serial T rows. Two groups formed: g0 (atom's
-  closure) and g1 (58 files, 8%).
-- g0: 2,516 requests, 5,227 s; g1: 944 requests, 635 s; E rows 0 · 0; whole run 5,576 s wall, 4,986 s CPU (0.89
-  cores); load average beside it 5.5-7 (another lane's eve mint and others).
+- eve.atom's ns-form closure holds 70 of 128 files (92% of the serial T rows): two groups, g0 2,516 requests 5,227 s,
+  g1 944 requests 635 s; E 0 · 0; 5,576 s wall, 4,986 s CPU (0.89 cores), load average 5.5-7 beside it.
 - **The deferred `emit` is 56% of a session:** g0 answered its last load at 2,280 s and the `emit` at 5,227 s
   (2,944 s); g1 364 of 635 s (`par/g*/rows.t`, each row's arrival).
 - **Not identical:** 794 files differ from the serial tree (check: stale 43, 15,161 definitions against 15,130), in
@@ -137,13 +133,17 @@ except the 7 orphan closures deleted after the mint (14 files). Logs: `/home/use
 
 ## 5. The determinism fix (2026-11-23)
 
-records.py: `order` is a unit's rank in its form; a closure framed again (same cid, canonical bytes, leaves) is written
-once; under `write --forms` every closure is its own record, filed under the earliest request that holds or names it
-(eve-mint-par's merge keeps the earliest file's copy). The planner adds the serial session's template edges (J rows)
-to each group's closure. Compiler 4eb1eceea1: gensyms per top-level form. Probe image under the box lock (410 s,
-VALID 24b00516). Eve's first 60 files, serial against a 4-group split, base without their records
-(`/home/user/w/gS/proof/{before3,after4}.verify`): **523 -> 224 files differ, cross-copies 459 -> 26**, 0 E rows; split
-359 s wall against 497 s serial. What remains is one producer, the kernel's deferred emit (boot.vs): what a pending
-definition's frame inlines and reaches depends on what the session loaded before `emit` — 18 fn bodies differ
-(`java.lang.Boolean/compare` 650 B serially with arity arms, 525 B split; `vs.interop/construct` framed only split),
-and their closures, stamps and pos follow (206). The J-row edges did not cover them.
+Probe image `/home/user/w/gS/L2/link/byform.wasm` (VALID 8f222b30): 4eb1eceea1's per-form gensyms + boot.vs (every
+pending root framed in the loader's flavor; `emit <k> <m>` frames slice k of m). records.py under `write --forms`:
+`order` a rank in the form; one closure copy by canonical bytes; every closure its own record, homed at the earliest
+request whose definition names it; a definition framed by reach homed in its namespace's file (its root's request);
+pos marks by canonical offset and none written (their presence followed the framing request); the merge keeps the
+earliest home. Bases without the lists' records (`/home/user/w/gS/proof5/p*.verify7`):
+
+| eve files 1-60 / 1-75, serial against split | files differing | cross-copies | E rows | wall serial / split |
+|---|---|---|---|---|
+| before (w19, old records.py) | 523 / — | 459 / — | 0 | 497 / 359 s |
+| after | **0 / 0** | **0 / 0** | 0 | 556 / 294 s · 1,410 / 613 s |
+
+The 75 hold a gensym leaf: eve.core/caching-hash's `h__f1272908738_0__auto__`, byte-identical in both trees
+(4eb1eceea1 holds). The sliced emit is built; its full-eve wall against serial waits on the box's exclusive slot.
