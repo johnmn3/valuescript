@@ -18,13 +18,13 @@
 (def messages? (contains? #{"messages" "run"} (first *command-line-args*)))
 ;; `run`: case i's value is (eve-kernel-test.lazy/run i) — the lazy set's thunks (vs/test-kernels/codec/cljc on the path)
 (def run (when (= "run" (first *command-line-args*))
-           (let [n (symbol (or (second *command-line-args*) "eve-kernel-test.lazy"))] (require n) (resolve (symbol (name n) "run")))))
+               (let [n (symbol (or (second *command-line-args*) "eve-kernel-test.lazy"))] (require n) (resolve (symbol (name n) "run")))))
 (doseq [[i line] (map-indexed vector (remove str/blank? (line-seq (java.io.BufferedReader. (java.io.InputStreamReader. System/in "UTF-8")))))]
-  (.println out (str line " => "
-                     (try (let [r (c/encode (if run (run i) (edn/read-string line)))] (str (:root r) " " (count (:blocks r))))
-                          (catch Throwable e
-                            (cond (= :unencodable (:type (ex-data e)))
-                                  (if messages? (str "UNENCODABLE " (esc (ex-message e))) "UNENCODABLE")
+       (.println out (str line " => "
+                          (try (let [r (c/encode (if run (run i) (edn/read-string line)))] (str (:root r) " " (count (:blocks r))))
+                               (catch Throwable e
+                                      (cond (= :unencodable (:type (ex-data e)))
+                                            (if messages? (str "UNENCODABLE " (esc (ex-message e))) "UNENCODABLE")
                                   ;; any other throw: its class and message (the throwables set: a JDK class's raise, an ex-info)
-                                  messages? (str "THROWN " (.getName (class e)) ": " (esc (ex-message e)))
-                                  :else (throw e)))))))
+                                            messages? (str "THROWN " (.getName (class e)) ": " (esc (ex-message e)))
+                                            :else (throw e)))))))

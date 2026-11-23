@@ -7,6 +7,6 @@
 (require '[eve.net.xxh3 :as x] '[clojure.string :as str])
 (doseq [line (line-seq (java.io.BufferedReader. *in*))
         :when (not (str/blank? line))]
-  (let [[n seed] (mapv #(Long/parseLong %) (str/split line #" "))
-        bs (mapv (fn [i] (mod (+ (* i 167) (* seed 13) 7) 256)) (range n))]
-    (println line "=>" (apply str (map #(format "%02x" %) (x/xxh3-128 bs))))))
+       (let [[n seed] (mapv #(Long/parseLong %) (str/split line #" "))
+             bs (mapv (fn [i] (mod (+ (* i 167) (* seed 13) 7) 256)) (range n))]
+            (println line "=>" (apply str (map #(format "%02x" %) (x/xxh3-128 bs))))))

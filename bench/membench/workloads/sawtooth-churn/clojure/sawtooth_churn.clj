@@ -16,58 +16,58 @@
 (def mask32 0xFFFFFFFF)
 
 (defn xs-step [s]
-  (let [s (bit-xor s (bit-and mask32 (bit-shift-left s 13)))
-        s (bit-xor s (unsigned-bit-shift-right s 17))
-        s (bit-xor s (bit-and mask32 (bit-shift-left s 5)))]
-    s))
+      (let [s (bit-xor s (bit-and mask32 (bit-shift-left s 13)))
+            s (bit-xor s (unsigned-bit-shift-right s 17))
+            s (bit-xor s (bit-and mask32 (bit-shift-left s 5)))]
+           s))
 
 (defn word-count [u]
-  (let [c (mod u 100)
-        hi (unsigned-bit-shift-right u 8)]
-    (cond (< c 70) (+ 2 (mod hi 3))
-          (< c 95) (+ 8 (mod hi 24))
-          :else (+ 64 (mod hi 64)))))
+      (let [c (mod u 100)
+            hi (unsigned-bit-shift-right u 8)]
+           (cond (< c 70) (+ 2 (mod hi 3))
+                 (< c 95) (+ 8 (mod hi 24))
+                 :else (+ 64 (mod hi 64)))))
 
 (defn build-object
-  "One burst object. Returns [state' payload keep?] — the stream
+      "One burst object. Returns [state' payload keep?] — the stream
   state after the keep draw is the keep draw itself (each draw's
   value IS the new state, exactly as in the C reference)."
-  [s]
-  (let [u (xs-step s)
-        w (word-count u)
-        [s' payload] (loop [s u i 0 v []]
-                       (if (< i w)
-                         (let [x (xs-step s)]
-                           (recur x (inc i) (conj v x)))
-                         [s v]))
-        k (xs-step s')]
-    [k payload (< (mod k 16) 3)]))
+      [s]
+      (let [u (xs-step s)
+            w (word-count u)
+            [s' payload] (loop [s u i 0 v []]
+                               (if (< i w)
+                                   (let [x (xs-step s)]
+                                        (recur x (inc i) (conj v x)))
+                                   [s v]))
+            k (xs-step s')]
+           [k payload (< (mod k 16) 3)]))
 
 (defn checksum [retained]
-  (reduce (fn [h obj]
-            (reduce (fn [h w]
-                      (bit-and mask32 (* (bit-xor h w) 16777619)))
-                    h obj))
-          2166136261 retained))
+      (reduce (fn [h obj]
+                  (reduce (fn [h w]
+                              (bit-and mask32 (* (bit-xor h w) 16777619)))
+                          h obj))
+              2166136261 retained))
 
 (defn -main [& _]
-  (let [args *command-line-args*
-        rounds (if (first args) (Long/parseLong (first args)) 24)
-        burst (if (second args) (Long/parseLong (second args)) 200000)]
-    (loop [r 0 s 0x9E3779B9 prev nil]
-      (if (< r rounds)
-        (let [[s' retained total-words]
-              (loop [s s i 0 ret [] tw 0]
-                (if (< i burst)
-                  (let [[s2 obj keep?] (build-object s)]
-                    (recur s2 (inc i)
-                           (if keep? (conj ret obj) ret)
-                           (if keep? (+ tw (count obj)) tw)))
-                  [s ret tw]))]
-          (printf "round %d retained %d words %d checksum %08x\n"
-                  r (count retained) total-words (checksum retained))
-          (recur (inc r) s' retained))
-        (printf "done rounds=%d objects=%d\n" rounds (* rounds burst))))
-    (flush)))
+      (let [args *command-line-args*
+            rounds (if (first args) (Long/parseLong (first args)) 24)
+            burst (if (second args) (Long/parseLong (second args)) 200000)]
+           (loop [r 0 s 0x9E3779B9 prev nil]
+                 (if (< r rounds)
+                     (let [[s' retained total-words]
+                           (loop [s s i 0 ret [] tw 0]
+                                 (if (< i burst)
+                                     (let [[s2 obj keep?] (build-object s)]
+                                          (recur s2 (inc i)
+                                                 (if keep? (conj ret obj) ret)
+                                                 (if keep? (+ tw (count obj)) tw)))
+                                     [s ret tw]))]
+                          (printf "round %d retained %d words %d checksum %08x\n"
+                                  r (count retained) total-words (checksum retained))
+                          (recur (inc r) s' retained))
+                     (printf "done rounds=%d objects=%d\n" rounds (* rounds burst))))
+           (flush)))
 
 (-main)

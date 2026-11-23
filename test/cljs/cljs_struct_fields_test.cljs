@@ -6,16 +6,16 @@
 ;; walled on a parked put met by a take! ("No implementation of method: :active?"). ClojureScript compiles a field to an
 ;; own property, so each assertion is its answer.
 (ns cljs-struct-fields-test
-  (:require [clojure.test :refer [deftest is]]
-            [cljs.core.async.impl.protocols :as impl]))
+    (:require [clojure.test :refer [deftest is]]
+              [cljs.core.async.impl.protocols :as impl]))
 
 (defn handler [f] (reify impl/Handler (active? [_] true) (blockable? [_] true) (commit [_] f)))
 (deftype PB [handler val])
 
 (deftest a-struct-deftypes-fields-read-through-vs-cljs
-  (let [h (handler identity)
-        pb (PB. h :v)]
-    (is (= :v (.-val pb)))
-    (is (identical? h (.-handler pb)))
-    (is (= true (impl/active? (.-handler pb))))
-    (is (= true (js-in "val" pb)))))
+         (let [h (handler identity)
+               pb (PB. h :v)]
+              (is (= :v (.-val pb)))
+              (is (identical? h (.-handler pb)))
+              (is (= true (impl/active? (.-handler pb))))
+              (is (= true (js-in "val" pb)))))

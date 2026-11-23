@@ -13,32 +13,32 @@
 (defn- k-of [kind] (case kind "kw" #(keyword (str "k" %)) "str" #(str "k" %) "num" identity "coll" vector))
 (defn- order [rev? n] (if rev? (reverse (range n)) (range n)))
 (def readers
-  (into {'gen/vec (fn [n] (vec (range n))) 'gen/list (fn [n] (apply list (range n)))}
-        (for [coll ["map" "set"] kind ["kw" "str" "num" "coll"] rev? [false true]]
-          [(symbol coll (str kind (when rev? "-rev")))
-           (let [k (k-of kind)]
-             (if (= coll "map")
-               (fn [n] (reduce (fn [m i] (assoc m (k i) i)) {} (order rev? n)))
-               (fn [n] (reduce (fn [s i] (conj s (k i))) #{} (order rev? n)))))])))
+     (into {'gen/vec (fn [n] (vec (range n))) 'gen/list (fn [n] (apply list (range n)))}
+           (for [coll ["map" "set"] kind ["kw" "str" "num" "coll"] rev? [false true]]
+                [(symbol coll (str kind (when rev? "-rev")))
+                 (let [k (k-of kind)]
+                      (if (= coll "map")
+                          (fn [n] (reduce (fn [m i] (assoc m (k i) i)) {} (order rev? n)))
+                          (fn [n] (reduce (fn [s i] (conj s (k i))) #{} (order rev? n)))))])))
 (defn- small? [x] (or (instance? Double x) (and (instance? Long x) (<= -9007199254740992 (long x) 9007199254740992))))
 (defn- lang-eq [a b]
-  (cond (and (number? a) (number? b)) (if (and (small? a) (small? b)) (== a b) "-")
-        (or (number? a) (number? b)) (if (and (or (not (number? a)) (small? a)) (or (not (number? b)) (small? b))) (= a b) "-")
-        (or (coll? a) (coll? b)) "-"
-        :else (= a b)))
+       (cond (and (number? a) (number? b)) (if (and (small? a) (small? b)) (== a b) "-")
+             (or (number? a) (number? b)) (if (and (or (not (number? a)) (small? a)) (or (not (number? b)) (small? b))) (= a b) "-")
+             (or (coll? a) (coll? b)) "-"
+             :else (= a b)))
 (defn- two [line]   ;; the two values, each its own object: EDN reads ##NaN as one shared Double, so b is re-boxed
-  (let [r (java.io.PushbackReader. (java.io.StringReader. line))
-        o {:readers readers :eof ::eof}
-        a (edn/read o r) b (edn/read o r)]
-    [a (if (instance? Double b) (Double. (double b)) b)]))
+       (let [r (java.io.PushbackReader. (java.io.StringReader. line))
+             o {:readers readers :eof ::eof}
+             a (edn/read o r) b (edn/read o r)]
+            [a (if (instance? Double b) (Double. (double b)) b)]))
 (defn- made [s]   ;; a name made at run time, as the kernel and the language arm make it
-  (let [v (edn/read-string s)]
-    (if (keyword? v) (keyword (namespace v) (name v)) (symbol (namespace v) (name v)))))
+       (let [v (edn/read-string s)]
+            (if (keyword? v) (keyword (namespace v) (name v)) (symbol (namespace v) (name v)))))
 (doseq [line (remove #(or (str/blank? %) (str/starts-with? % ";"))
                      (line-seq (java.io.BufferedReader. (java.io.InputStreamReader. System/in "UTF-8"))))]
-  (.println out
-            (str line " => "
-                 (if (str/starts-with? line "intern ")
-                   (let [s (subs line 7)] (str (identical? (made s) (made s))))
-                   (let [[a b] (two line)]
-                     (str (= a b) " " (hash a) " " (hash b) " " (lang-eq a b)))))))
+       (.println out
+                 (str line " => "
+                      (if (str/starts-with? line "intern ")
+                          (let [s (subs line 7)] (str (identical? (made s) (made s))))
+                          (let [[a b] (two line)]
+                               (str (= a b) " " (hash a) " " (hash b) " " (lang-eq a b)))))))

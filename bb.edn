@@ -19,12 +19,12 @@
 {:tasks
  {:init
   (do
-    (def lint-paths
-      ["test/cljs" "test/eve-kernel" "test/vs" "bench" "specs"
-       "test-xfail" "test-kernels" "test-fixtures" "hosts"
-       "test-browser" "test-cljs-thread"
-       "ex" "deps.edn" "bb.edn"])
-    (def lint-paths-str (clojure.string/join " " lint-paths)))
+   (def lint-paths
+        ["test/cljs" "test/eve-kernel" "test/vs" "bench" "specs"
+         "test-xfail" "test-kernels" "test-fixtures" "hosts"
+         "test-browser" "test-cljs-thread"
+         "ex" "deps.edn" "bb.edn"])
+   (def lint-paths-str (clojure.string/join " " lint-paths)))
 
   splint
   {:doc "Run the Splint linter (fleet pin 1.25.0): bb splint [paths]"
@@ -43,9 +43,9 @@
   {:doc "fail if any unused var is reported"
    :task (shell (str "carve --opts '{:paths ["
                      (clojure.string/join " "
-                       (map (fn [p] (str "\"" p "\""))
-                            (filter (fn [p] (.isDirectory (java.io.File. p)))
-                                    lint-paths)))
+                                          (map (fn [p] (str "\"" p "\""))
+                                               (filter (fn [p] (.isDirectory (java.io.File. p)))
+                                                       lint-paths)))
                      "] :report {:format :text}}'"))}
 
   fmt-check

@@ -3,9 +3,9 @@
 (ns flatx (:require [eve.flat.chunk :as fc]))
 (defn now [] (System/nanoTime))
 (defn tm [label f]
-  (let [a (now) r (f) first-us (quot (- (now) a) 1000)
-        best (loop [i 0 b Long/MAX_VALUE] (if (< i 20) (let [t (now) _ (f) d (- (now) t)] (recur (inc i) (min b d))) b))]
-    (println "X" label "first-us" first-us "best-us" (quot best 1000)) r))
+      (let [a (now) r (f) first-us (quot (- (now) a) 1000)
+            best (loop [i 0 b Long/MAX_VALUE] (if (< i 20) (let [t (now) _ (f) d (- (now) t)] (recur (inc i) (min b d))) b))]
+           (println "X" label "first-us" first-us "best-us" (quot best 1000)) r))
 (def ks (vec (for [i (range 407)] (str "Station-" i))))
 (def vs* (vec (for [i (range 407)] [(- i) (* 1000 i) (+ i 50) (+ i 7)])))
 (def m (tm "persistent-map-x407" (fn [] (loop [i 0 m (transient {})] (if (< i 407) (recur (inc i) (assoc! m (nth ks i) (nth vs* i))) (persistent! m))))))
