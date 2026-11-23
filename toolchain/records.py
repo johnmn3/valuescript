@@ -228,7 +228,8 @@ def record_digest(raw):
 # THE PROVENANCE RULE (`check`): a record is valid while its span digest is a form of its source, its built/ stamps
 # (var, macro and template edges alike) name its dependencies' current records, its layout tag is the family its
 # modules bake, and its minter is the tree's builder of record B or a builder Y SHOWN equivalent to B FOR ITS FILE:
-# some record of the same source carries both (minted by one, `cutoff=` the other: a byte-equal re-mint), and NO
+# some record of the same source carries both (minted by one, `cutoff=` the other: a byte-equal re-mint; or both as
+# `cutoff=`s of one record: each reproduced the same bytes), and NO
 # record anywhere carries a divergence between them (`diverged=`: evidence refutes equivalence). Evidence is per
 # file because an emitter difference is per form: equality shown on one file says nothing about another, and a file
 # whose records were copied from a fresh-root mint (no history, so no cutoff) reads UNVERIFIED until re-minted into
@@ -1669,7 +1670,14 @@ def cmd_check(root, builder_of_record=None, quiet=False):
     size = {}; cutf = set(); div = {}
     for n, ((p, cut, dv), src) in minted.items():
         if p != 'unknown': size[p] = size.get(p, 0) + 1
-        for c in cut: cutf.add((src, frozenset((p, c))))
+        # every two builders one record names produced its bytes: the minter and each cutoff, AND two cutoffs with each
+        # other (each re-mint reproduced the same bytes, so the two re-mints equal each other). MEASURED before (CP18,
+        # 2026-11-23): vs.interop/__form0 reads `minter a5e9… cutoff=3535…,9556…` — 3535c2e5 and 9556c54e each reproduced
+        # it — yet every 9556-minted vs.interop record read `unverified` against 3535c2e5: only minter-cutoff pairs counted
+        ms = [p] + cut
+        for i in range(len(ms)):
+            for j in range(i + 1, len(ms)):
+                if ms[i] != ms[j]: cutf.add((src, frozenset((ms[i], ms[j]))))
         for x in dv: div.setdefault(frozenset((p, x)), n)
     bor = builder_of_record or (max(sorted(size), key=lambda b: size[b]) if size else None)
     nbor = 0; equiv = set()

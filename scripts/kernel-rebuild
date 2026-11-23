@@ -55,7 +55,10 @@ echo "kernel-rebuild: KERNEL_KEYSTREAM=$KERNEL_KEYSTREAM (kernel leg — $([ "$K
 # skips a carried one). MEASURED without them: `requires_of: command not found`, an empty prelude, and the driver's
 # first fragment `RUN-TRIP form 2 vs.wasm.transpile/build-module-ctx`. (This line once also sourced a function the
 # launcher deleted in 3126566a3 — the sed range matched nothing; every ns form is read by scripts/cljs-ns now.)
-source <(sed -n '/^ns_requires()/,/^}/p;/^ns_requires_raw()/,/^}/p;/^lib_roots()/,/^}/p;/^lib_path()/,/^}/p;/^file_dialect()/,/^}/p;/^requires_of()/,/^}/p;/^lib_chain()/,/^}/p;/^art_table()/,/^}/p;/^art_has_ns()/,/^}/p;/^code_text()/,/^}/p;/^eve_vs_roots()/,/^}/p' "$VS/scripts/vs-wasm-leg")
+# read_dialect and ns_read (L3 wave 2, a9fa7bee3f: the ns reader moved to awk, ns_requires reads the dialect through
+# them; eve_stream_has_ns / eve_stream_has_file, lib_path's served-stream probes): MEASURED without them at CP18 (2026-11-23), `read_dialect: command not found` · `ns_read: command not found`
+# and the same `RUN-TRIP form 2 vs.wasm.transpile/build-module-ctx` — no kernel rebuilt since CP15 had met it.
+source <(sed -n '/^ns_read()/,/^}/p;/^read_dialect()/,/^}/p;/^eve_stream_has_ns()/,/^}/p;/^eve_stream_has_file()/,/^}/p;/^ns_requires()/,/^}/p;/^ns_requires_raw()/,/^}/p;/^lib_roots()/,/^}/p;/^lib_path()/,/^}/p;/^file_dialect()/,/^}/p;/^requires_of()/,/^}/p;/^lib_chain()/,/^}/p;/^art_table()/,/^}/p;/^art_has_ns()/,/^}/p;/^code_text()/,/^}/p;/^eve_vs_roots()/,/^}/p' "$VS/scripts/vs-wasm-leg")
 # LIBS_DIR is lib_roots' (the launcher sets it at vs-wasm-leg:345). MEASURED without it (2026-10-18): `LIBS_DIR: unbound
 # variable` under set -u at every lib_roots call of the prelude walk — harmless here (every kernel require resolves under
 # $VSROOT/src, the root before the libraries), but the walk's root list was cut short.
