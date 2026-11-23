@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-clf-f
 source src/vs/core.vs
 span sha256:1d27ce5e71e6132703155ab5ef9300c996cea3dda5351c7d9dbeeee80940ec55 739
-order 1628
+order 1158
 module fn fn.wasm sha256:3ccc3c6827888230a9108ee2121647073d04bf6b61f62cbf3ace64ce22b5727f 4101 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-vcount"

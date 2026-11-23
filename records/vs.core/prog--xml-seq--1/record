@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--xml-seq--1
 source src/vs/core.vs
 span sha256:2d6db57adef57d10dc89f980be49a2803ce7bdcaac25d3e2635a9902e374e52c 139
-order 1155
+order 827
 module fn fn.wasm sha256:c60c1e4e52ad9348958754ac456fe67466f2c4998378de91c38d0417e0668c4a 464 kind=1
 module clo-af0655d8a8393925 clo-af0655d8a8393925.wasm sha256:ae41140d1f4df357caa62b9334b3cd845e53651eadb25ebd73415ff9bb5849f5 879 kind=1 cid=clo-af0655d8a8393925 capc=0 argc=1
 module clo-2f248c9dee7dd3eb clo-2f248c9dee7dd3eb.wasm sha256:1a03038df9fede123b7f7407e470966d67879c2c2eee528c4c71c000b9df284e 796 kind=1 cid=clo-2f248c9dee7dd3eb capc=0 argc=1

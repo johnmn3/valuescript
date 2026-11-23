@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-repl
 source src/vs/core.vs
 span sha256:5be38ab91a30aa53382aee6425e0af158e8b61bcfb9fa438771f498969003b08 565
-order 1325
+order 938
 module fn fn.wasm sha256:7a0bd65e90e9a3aab13a0fc456113bb3511402e2c28185cbf3f4d582759a6976 821 kind=1
 leaf fn 0 " vs-repl"
 leaf fn 1 "vs.core/rt-var-find"

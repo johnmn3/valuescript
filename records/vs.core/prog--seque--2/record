@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--seque--2
 source src/vs/core.vs
 span sha256:6d45153e7342a2f7a1e5ded1eaf06ba54f3daed24bf7c547c0f83c2806b33bad 46
-order 1551
+order 1101
 module fn fn.wasm sha256:b5752c233397997007851b6ab8930eb2d3bddb7cba1fc8294646b188879597a4 353 kind=1
 leaf fn 0 "vs.core/prog--seque--1"
 layout none

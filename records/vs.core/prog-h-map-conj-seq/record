@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-map-conj-seq
 source src/vs/core.vs
 span sha256:d2848f710a0b9cf176f341b69c6524b6af48a152f6df979d2d86fda63ba7349a 539
-order 1244
+order 889
 module fn fn.wasm sha256:2089317d6af516835d57c123973843873074a1817e2d60fa3d441e98e08a63d2 1306 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"

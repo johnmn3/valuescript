@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xf-segfn
 source src/vs/core.vs
 span sha256:de9c61995a97f09981207da546d043a389647d59728eb68dce988993349e4b53 343
-order 360
+order 254
 module fn fn.wasm sha256:2159a4996aa8ecf7e55d9945bdc0e9bf6c239c34169f2742d30010ff6d7458f8 568 kind=1
 module clo-6f17d59c7c7a6ede clo-6f17d59c7c7a6ede.wasm sha256:4e96f65499f4bd70b473c9a188a764bf8e8704b0c785762d6b21cdb7e040c882 488 kind=1 cid=clo-6f17d59c7c7a6ede capc=1 argc=0
 module clo-2c89384140fda10f clo-2c89384140fda10f.wasm sha256:8184cf1044c01f721b2c03762b1fad26bc380d53ff04e84559cb18c4d0f572fe 527 kind=1 cid=clo-2c89384140fda10f capc=1 argc=1

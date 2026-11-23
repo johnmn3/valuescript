@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-cpr-items
 source src/vs/core.vs
 span sha256:97c7754e45c97bf2acb40b9b010a71e5e35f41913be76006edc51c0b98f7910f 566
-order 1049
+order 735
 module fn fn.wasm sha256:5e3d54d75d147e61d664d090895e33ee4dd06e8ffffda5895f9b2dc0b3ec70ed 1216 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 ""

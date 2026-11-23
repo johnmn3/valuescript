@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--distinct?--&
 source src/vs/core.vs
 span sha256:65685c1ace9630b7b8a96c5356de96b40f208bbecce32a8536250e2c594bee6a 237
-order 210
+order 128
 module fn fn.wasm sha256:f66ac473e752a86191b93eced2904abd1449ddca83880f2f6e4dbe1930ea4bea 836 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil"

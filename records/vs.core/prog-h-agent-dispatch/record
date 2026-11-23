@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-agent-dispatch
 source src/vs/core.vs
 span sha256:9f5e7727e97bbbc6d181da509b11c0aeabbe2bdb2950a7ab64676a06fee30b7c 216
-order 833
+order 600
 module fn fn.wasm sha256:b75339c80525e35edbe3293a3d0ed23777a5439327e6256e9eed4e39c2a85b93 685 kind=1
 leaf fn 0 "vs.core/rt-seqn"
 leaf fn 1 "vs.core/rt-seqat"

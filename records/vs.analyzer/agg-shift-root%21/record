@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-shift-root!
 source src/vs/analyzer.vs
 span sha256:bcae3975fa62665c6b40f91c589e5565e578f76061e3b751e0d02d64bc281335 597
-order 329
+order 335
 module fn fn.wasm sha256:4f021f36bd17158ee3c5f505a37cb3efe9761c25930e5897080ab6cbbe90c8c1 2056 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

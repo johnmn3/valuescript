@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--underive--2
 source src/vs/core.vs
 span sha256:d403c33f0e7252aea93e5f6f3127e9c1a0b64473f96f0cdbd3f38128e445c07c 175
-order 1195
+order 856
 module fn fn.wasm sha256:5001bdcd0aa232126aee1a598245e03f83d43d46c4e433dcfa25496d321bfef4 1628 kind=1
 module clo-11f6291faba5a25c clo-11f6291faba5a25c.wasm sha256:825d96033cb546023c17f185812a8996ab254b28909cd6b6599ec34d225e5a3a 360 kind=1 cid=clo-11f6291faba5a25c capc=0 argc=3
 leaf fn 0 " vs-hierarchy-atom"

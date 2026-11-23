@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-string--split-lines
 source src/vs/core.vs
 span sha256:04053e1666225cabd3060ef911dd7e2454ea41dba05c72497becc069d18d960e 148
-order 986
+order 697
 module fn fn.wasm sha256:c200569bb6cbffc8dc6cbeef86d6a7efca5ec8ae247f6a6d905b1fdf54fe733f 639 kind=1
 leaf fn 0 "vs.core/deferred-text?"
 leaf fn 1 "vs.core/deferred-text-range"

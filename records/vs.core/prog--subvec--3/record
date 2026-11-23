@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--subvec--3
 source src/vs/core.vs
 span sha256:e02b0eab1a803bda29f71c84aae87f9728c1a2d8c79e8e613be521de9609de0e 123
-order 569
+order 410
 module fn fn.wasm sha256:6786dd63128ea19ef6f382d460246840a62401d9bcfbba73f5cc147573662ef8 1183 kind=1
 leaf fn 0 "vs.core/prog-h-int-cast"
 leaf fn 1 "vs.core/line-view?"

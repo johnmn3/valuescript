@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--add-watch--3
 source src/vs/core.vs
 span sha256:332cbdb748033c2593ad8c9d57a89f0a4f10aaa45fd7c1640ad5558de4c1a156 797
-order 734
+order 533
 module fn fn.wasm sha256:f7077f62c5f22086cb2e7547e9f52a749156d9899ee57b3260c40c4c04d713f8 933 kind=1
 module clo-86852395c369cdf7 clo-86852395c369cdf7.wasm sha256:5aab91e338893cb034778793d9d8209710513e29b022d4d6940a805329e225e3 1869 kind=1 cid=clo-86852395c369cdf7 capc=0 argc=3
 leaf fn 0 "vs.core/rt-var?"

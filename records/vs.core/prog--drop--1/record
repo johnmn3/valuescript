@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--drop--1
 source src/vs/core.vs
 span sha256:aa8bd42179aab8f4e5ec8c9ce4d02d02888d40a136ebeb8fa92c935575ba33d7 59
-order 340
+order 234
 module fn fn.wasm sha256:1ae56d07e39ba606ab0000c19280f3625c3cadbb266a079bd636f2d7001b4b7a 386 kind=1
 leaf fn 0 "vs.core/rt-xf-new-n"
 leaf fn 1 "vs.core/prog-h-xf-face"

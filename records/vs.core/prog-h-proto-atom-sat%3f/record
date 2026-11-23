@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-proto-atom-sat?
 source src/vs/core.vs
 span sha256:9bffc5a305ac18524c0b19f24df9860a8c43ac8eb4658f6629da14e20a394611 466
-order 1014
+order 709
 module fn fn.wasm sha256:f8360c6897a458837f543711beb708a5ef62f1518ad57aa9b6f7c69ebf31aa16 1156 kind=1
 leaf fn 0 "vs.core/prog-h-proto-key"
 leaf fn 1 "vs.core/deref"

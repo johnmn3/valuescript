@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--poll-all--1
 source src/vs/core.vs
 span sha256:3b72bedf7cefb73fd4b991111f2f127d3ec84a19ae7a1c84c312caefe38fd9d3 407
-order 1349
+order 949
 module fn fn.wasm sha256:7db9275ac57a1dd3b25d0d5fbba62a6f4328e5a671fc1142b468c98ca372257e 1358 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"

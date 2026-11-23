@@ -63,7 +63,9 @@ vs-pos 1 relative
 5102 2 17 24 17 46 vs.analyzer/local-head?
 5394 2 17 13 17 47 and
 5478 2 14 11 23 53 cond
-5480 2 17 48 17 79 vs.analyzer/lu-use-from
+5480 2 -32 106 -32 113
+5598 2 -25 52 -25 72
+5817 2 -32 106 -32 113
 5818 2 14 11 23 53 cond
 5819 2 18 13 18 74 and
 5907 2 18 24 18 40
@@ -72,6 +74,7 @@ vs-pos 1 relative
 6017 2 18 13 18 74 and
 6103 2 18 56 18 70
 6138 2 18 49 18 73 vs.analyzer/lu-x?
+6140 2 -37 116 -37 129
 6481 2 18 13 18 74 and
 6573 2 14 11 23 53 cond
 6575 2 18 85 18 116 vs.analyzer/lu-use-from
@@ -91,6 +94,8 @@ vs-pos 1 relative
 7369 2 14 11 23 53 cond
 7370 2 21 13 21 48 and
 7458 2 21 24 21 47 vs.analyzer/special-form-name?
+8463 2 -25 64 -25 71
+8558 2 21 24 21 47 vs.analyzer/special-form-name?
 8562 2 21 13 21 48 and
 8646 2 14 11 23 53 cond
 8648 2 21 53 21 71

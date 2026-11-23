@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--methods--1
 source src/vs/core.vs
 span sha256:c82f8c575f1a6e42a6cc3be8c12ed8c4d1d7211a58a68aeeae469487e656479a 70
-order 1233
+order 880
 module fn fn.wasm sha256:fb09447103a00f9a3e96e2501320046e6e81aede4999996c19d45342ad07c214 693 kind=1
 leaf fn 0 "vs.core/rt-mfn?"
 leaf fn 1 "java.lang.ClassCastException"

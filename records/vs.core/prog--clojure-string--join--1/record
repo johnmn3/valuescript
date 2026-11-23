@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-string--join--1
 source src/vs/core.vs
 span sha256:f16d7962ac13da54aa8020ec828c6e374b8c775dc53409b849efe2d47ce80b8b 229
-order 1284
+order 899
 module fn fn.wasm sha256:3d4a26e9c88a7e1e8c998786884bdb06a3853763a03aec985a322d3f2d660975 880 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/prog--seq"

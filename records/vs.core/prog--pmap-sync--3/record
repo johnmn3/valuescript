@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--pmap-sync--3
 source src/vs/core.vs
 span sha256:bef73fb399dea8953b3c72681bfccdaf3e803eba9cd2e8f12da85fb00caa3ebc 65
-order 275
+order 172
 module fn fn.wasm sha256:44ef168b412543ac8655283d8976cdc35b716248ca2936c690dad7c4bd504fcc 358 kind=1
 leaf fn 0 "vs.core/prog-h-pmap-eager"
 layout none

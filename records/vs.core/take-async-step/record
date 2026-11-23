@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/take-async-step
 source src/vs/core.vs
 span sha256:f39b4b795f081d04433da1f6bd302c8b42b633bbbedd857164b54d1043094b64 481
-order 127
+order 68
 module fn fn.wasm sha256:2ae0a252a87810cd44c9a71bcf6a2b20a9535519c79376e05044b4f8f7b6d87e 472 kind=1
 module clo-43b3da58ff0f7a43 clo-43b3da58ff0f7a43.wasm sha256:bc7f940f51a3cc01a87744ac0b606d183f317e085ebcc39d02ec596fb9828c0a 1988 kind=1 cid=clo-43b3da58ff0f7a43 capc=1 argc=1
 leaf fn 0 "vs.core/async-iter-next"

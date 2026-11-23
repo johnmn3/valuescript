@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--nfirst--1
 source src/vs/core.vs
 span sha256:11e1249aad13e7a371327d4a265a52b072f40e7632a91a43b040ae475829bc54 55
-order 205
+order 123
 module fn fn.wasm sha256:ca235cfc518679601964737d078f2f8a910e2c52ebac0469b5dd0c14c2d2ad41 378 kind=1
 leaf fn 0 "vs.core/prog--first"
 leaf fn 1 "vs.core/prog--next"

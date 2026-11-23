@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ds-bes
 source src/vs/core.vs
 span sha256:0b0229ed6275dd4b63f68db56b478ae0bafdf53c440bf09df02e36c046d4f6a0 569
-order 1569
+order 1111
 module fn fn.wasm sha256:3dbc5fbe28c9c23d77645a5adae1707773ac3f872b20c71db85386008ca5dada 1062 kind=1
 leaf fn 0 "vs.core/prog-h-ds-transforms"
 leaf fn 1 "vs.core/prog--seq"

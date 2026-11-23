@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-comp
 source src/vs/core.vs
 span sha256:d80402c01d408f7384b59a713b17b4d04b63a2ea54480a5e25c720b2dfff094f 255
-order 349
+order 243
 module fn fn.wasm sha256:3064e93a1e49f385586fc6f74031075634dfd43cb21fb78ade2576e305a53e07 2013 kind=1
 leaf fn 0 "vs.core/rt-xf?"
 leaf fn 1 "vs.core/rt-accnew"

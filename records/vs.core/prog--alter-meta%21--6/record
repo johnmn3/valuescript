@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--alter-meta!--6
 source src/vs/core.vs
 span sha256:c87ddd2ab076f03fc4be711ca26359cd03b7ce54bc6b1c21c683972c2e4064b6 256
-order 610
+order 443
 module fn fn.wasm sha256:128d00194c61fc42ada83ea56acb33c5cc49a698a733920d2aa99a01d854dd0d 2074 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/rt-nil"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--swap-vals!--2
 source src/vs/core.vs
 span sha256:8e5b6c595a9bb8c157a1257781586e18b5624be95f248fe2f9a76f5a5a1aec3b 87
-order 864
+order 627
 module fn fn.wasm sha256:c21e4033c2d3fc2177639d3ac5c6e08d314b2ba6fd8e80604d8103e056dde2a0 414 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-state-swap-loop!"

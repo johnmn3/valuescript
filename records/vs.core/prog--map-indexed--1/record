@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--map-indexed--1
 source src/vs/core.vs
 span sha256:905d8ab19eae712422cdd3ad5a65eaea0dd91bd901c8842f0fd9b7af98d6278d 65
-order 346
+order 240
 module fn fn.wasm sha256:0cf63e5d99420687b97198acf15ce3aa24fcb667297e57930c0c4a512c1d9608 384 kind=1
 leaf fn 0 "vs.core/rt-xf-new"
 leaf fn 1 "vs.core/prog-h-xf-face"

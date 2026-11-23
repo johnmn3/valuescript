@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-vfuture-await-one
 source src/vs/core.vs
 span sha256:20332dea9d1ec81accce1fb695745e1d32f68894f34e8d0e248052fa2a12c2a7 679
-order 1334
+order 945
 module fn fn.wasm sha256:c87bf4eb5f6c7c3680d7113f18903c146b73c18ca72bce9d6c71029a9de0529f 2030 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"

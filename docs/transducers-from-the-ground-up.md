@@ -851,6 +851,21 @@ deletes what it supersedes in its own change (rule 13).
 | U5 | the hook per decision (c): sequential fusion only, or retired; the cost gate and the `auto-par>>` shape deleted; the `test-xfail/auto-parallel` pins re-pinned under rule 13 | `analyzer.vs:3804-3869`, `3881-3882`; `macros.vs:547-556`, `2635-2766`, `2771-2935`; `test/vs/auto_par_fuse_test.vs:43-57`; `test-xfail/auto-parallel/*` | the three probes of `xf_bench.vs`'s header answer the fused sequential form or the plain form; no `->>` expansion contains `pmap-sync` or `partition-all`; `grep -c 'estimate-seed-size' vs/src/vs/macros.vs` = 0; `vs test auto_par_fuse tl_04a_transducible_classification` green | the probes; the greps; the tests |
 | U6 | what no earlier unit supersedes: VSv1's `vs-*` family and the unreachable async family deleted by name (`vs-map`, `vs-filter`, `vs-take`, `vs-drop`, `vs-concat`, `vs-interleave`, `vs-map-lazy`, `vs-filter-lazy`, `vs-doall`, `vs-lazy-seq`, `make-async-iterator`, the `*-async` steps, `map-transducer`, `filter-transducer`, `take-transducer`, `drop-transducer`, `vs-isReduced`, `print-lazy`, `print-seq-items`; `node-seq`, `vs-seq`, `vs-cons`, `vs-first`, `vs-next` kept, they have callers); `kernel/wasm/lazy.vs` per decision (f); the block comment (`6968-6990`) and `docs/semantics.md` §Parallel dispatch rewritten | `core.vs:1857-3291`, `3458-3619`, `4480-4830`; `kernel/wasm/lazy.vs`, `runtime.vs:4000-4007`, `serial.vs:94-117`; the docs | each name at 0 by grep; `grep -c 'js/Array.of' vs/src/vs/core.vs` from 10 to at most 8; `grep -c chunk vs/src/vs/core.vs` under 60 (case-sensitive); `scripts/check-import-dag` green | the greps; the gate |
 
+**Lane D3 (2026-11-23 ET): the bars the plan dropped, re-derived on CP17 (pair 9556c54e) and fixed at their producer
+where it is corpus code.** Receipts: `vs/bench/runs-2026-11-23/d3/` (`before/`, `after/`); pins:
+`vs/test/vs/tatwd_d3_bars_test.vs` (on CP17: 33 passed, 4 failed — the four bars below it moves).
+
+| row | bar | the record | re-derived on CP17 | producer, change |
+|---|---|---|---|---|
+| K7: `transduce` kept, 10^6 | < 4 B / el | 106 B (U2.1-RESULT) | **2.12 B**, live blocks after the row in a fresh process | none: a CORRECTION — the 106 B was a lap's flow across rows (the next row's deferred frees land in it: the same lap reads −8.4 B here); `transduce` is F1-fused |
+| `sequence` ≤ 1.1× `transduce`, 10^6 | 1.1× | 2.0–3.1× (U3's commit) | 14,026 / 5,667 ms = 2.47×; kept 34.6 against 2.12 B | `analyzer.vs` F1: `(reduce F INIT (sequence XF X))` is a site (the purity gate kept); F6 C9, which reads every reduce first and rebinds its source, reads the view as its chain (`f1-view-chain`) — without it the probe pair compiled the site unfused unless `VS_F5=0` or `VS_F6=0` |
+| `eduction` | (U3's view) | — | 15,366 ms = 2.71× | F1: `(reduce F INIT (eduction XF… X))` is a site (no gate: Eduction.reduce is transduce) |
+| `into-xf` ≤ 1.3× `filterv-mapv` | 1.3× | — | 15,155 / 4,268 ms = 3.55× | F1: `(into [] XF X)` read as into/3's own `(persistent! (transduce XF conj! (transient []) X))` |
+| the stage runner, a held xf | — | — | 1,000,017 class-5 blocks at 10^6 | `core.vs` `prog-h-hof-xfstep` walks stages by self-calls: a loop carrying an offset minted its carry scope's 128-B keep block every entry |
+| `map-reduce-kv` / `-entries` | < 1,024 B / entry | 2,109 / 3,258 | 2,087 / 3,236: the key vector 1,523, the value vector 480, a MapEntry 1,155 | open — kernel port rows (`pg_hm_keys` / `pg_hm_vals` / `hamt_enum` build whole vectors; a MapEntry is a 2-slot kernel vector) |
+| the local multi-arity call | ≤ 2× defn-as-value | 2.06× | 1,022 / 462 ns = 2.21×, 0 B a call | open — kernel port (`afn_pick`'s list walk; `sv_alam`'s cons list) |
+| `juxt-first-sequence-mapcat` | ≤ 1 MB | — | 59 MB | open — the view's pull does not stop an inner reduce at its quota |
+
 ### 7.1 The pins, by contract
 
 The rosters a unit's bar names, with the search that produced each (over `vs/test`, 2026-11-05):

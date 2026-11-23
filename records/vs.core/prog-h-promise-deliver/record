@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-promise-deliver
 source src/vs/core.vs
 span sha256:8b9424218257d1d348ad7bb0d76ec06e225a372bc06cfb0ddd72876c38837785 275
-order 859
+order 622
 module fn fn.wasm sha256:7591e985eae288372796e37af2636fcc27ba7303cafb98a009173346829368e6 1154 kind=1
 leaf fn 0 "js/kr.runtime_deref"
 leaf fn 1 "vs.core/rt-seqat"

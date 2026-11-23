@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-apply-eager
 source src/vs/core.vs
 span sha256:3fedf6c2d3f6e94697ad31d402ff50e932185693ea2adb822589cdf6be9fed31 744
-order 432
+order 325
 module fn fn.wasm sha256:1df5fac6d1c90d383c5134507cbebdcfac201aaf605be9365e3e20799c3c98de 2842 kind=1
 leaf fn 0 "vs.core/rt-items"
 leaf fn 1 "vs.core/rt-lix"

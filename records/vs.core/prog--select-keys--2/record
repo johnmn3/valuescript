@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--select-keys--2
 source src/vs/core.vs
 span sha256:3f103b3c5e4f016692938eabc2a92a3eb5e26bdb1d4464e4081f7f41d0c39f42 135
-order 565
+order 406
 module fn fn.wasm sha256:8ddd0a568c1a48ff8931edae6d378cc3487fb79393a9a506cf8784385e944d3b 548 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/flat-promote"

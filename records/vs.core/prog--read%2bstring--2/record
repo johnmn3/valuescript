@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--read+string--2
 source src/vs/core.vs
 span sha256:ab4e14b483451b1cff5818c72b84667ee826ffae7a08d1d05e1b4fa62392cff7 140
-order 786
+order 570
 module fn fn.wasm sha256:bfa2aaa5cbf5d9f644986b0dff2ff53a239a89ce2c70484ce202aca6ffdf9326 760 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:eof"

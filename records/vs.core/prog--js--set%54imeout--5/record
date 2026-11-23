@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--js--setTimeout--5
 source src/vs/core.vs
 span sha256:6841199886d8f694739f100a2e64777b5db50661be3ce1f206068dc96cabe5bf 74
-order 664
+order 478
 module fn fn.wasm sha256:65aba48d5299824121e15e6d9b3931eb370e3761ec0672d52be1d0f20bbaad95 382 kind=1
 leaf fn 0 "vs.core/task-set!"
 layout none

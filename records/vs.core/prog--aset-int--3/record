@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--aset-int--3
 source src/vs/core.vs
 span sha256:20690cb6b7e3ea5cdfd5c7deb6eff1c93908b9264a5551ba88422658e143dbbd 66
-order 1746
+order 1246
 module fn fn.wasm sha256:85c4f874d8085bd236d4f5833f580fe3c2730996eb363ca70530686bb80d7560 1125 kind=1
 leaf fn 0 "vs.core/num-int"
 leaf fn 1 "vs.core/rt-acc?"

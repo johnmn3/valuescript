@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pr-object
 source src/vs/core.vs
 span sha256:9cf2e3d7bd331e61610c3a5952a7f67db8007de2d4b570959fb9879fab1dcb74 622
-order 1025
+order 714
 module fn fn.wasm sha256:7ff64e44a91b987c38395444b9cf0039ed822c3d170fe7a2e7fe6b8b761f2cb8 2584 kind=1
 leaf fn 0 "vs.core/rt-sorted?"
 leaf fn 1 "vs.core/rt-nil"

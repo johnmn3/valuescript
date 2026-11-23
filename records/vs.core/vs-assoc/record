@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/vs-assoc
 source src/vs/core.vs
 span sha256:46586c4585186c60c03dccd97f69da6db166b96cf823360144611a1bb9c0623e 291
-order 8
+order 3
 module fn fn.wasm sha256:4d434c8e0c38396ed8594915f7da993858bc5c737ee79dfbaa75fc637fb2e8e1 656 kind=1
 leaf fn 0 "vs.core/prog--assoc--3"
 leaf fn 1 "vs.core/prog--seq"

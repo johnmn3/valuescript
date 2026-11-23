@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzstep
 source src/vs/core.vs
 span sha256:306310f82fb8cd2423689e92b14678d2596d71fab3edf6e90457e5f9e21ef6a3 224
-order 243
+order 142
 module fn fn.wasm sha256:21febe37bb553621c9449cc40073d6ab100ccff9e4c93104a0ca53b54fee4081 1071 kind=1
 leaf fn 0 "vs.core/rt-lzv"
 leaf fn 1 "vs.core/rt-nil?"

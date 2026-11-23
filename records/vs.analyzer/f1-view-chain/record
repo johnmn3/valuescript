@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/f1-view-chain
+source src/vs/analyzer.vs
+span sha256:9ee98b3432c315f19ba1e0a5a5e00dc383984a180ad78237f227e47e05e25e00 728
+order 298
+module fn fn.wasm sha256:467a469221c619a387cdce7297d4a85e476e3f251e2b9ed98263c6662668a7d0 1533 kind=1
+leaf fn 0 "vs.analyzer/f1-view-call?"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/f1-xf-steps"
+leaf fn 4 "clojure.core"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "vs.analyzer/accumulator-3"
+leaf fn 7 "vs.analyzer/make-list"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

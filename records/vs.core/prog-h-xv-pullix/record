@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xv-pullix
 source src/vs/core.vs
 span sha256:d585b0d2bac3f8e3b29251d69afaa13659c7c2dc50643414a1d2a957afabbc3c 700
-order 372
+order 266
 module fn fn.wasm sha256:57ad2a1a2027cae8d27377017805ad3053742e9e8bac267d2149b6fa8aa6b9a0 2081 kind=1
 leaf fn 0 "vs.core/rt-hof-at"
 leaf fn 1 "vs.core/rt-hof-len"

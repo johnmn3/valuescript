@@ -23,6 +23,10 @@ vs-pos 1 relative
 2223 2 7 17 7 36 vs.analyzer/rd-row-val?
 3026 2 7 13 15 21
 3028 2 -8 7 -8 53 vs.analyzer/rd-row-slot
+3181 2 -66 47 -66 91
+3186 2 -8 7 -8 53 vs.analyzer/rd-row-slot
+3339 2 -66 47 -66 91
+3344 2 -8 7 -8 53 vs.analyzer/rd-row-slot
 3355 2 8 19 8 73
 3459 2 8 15 14 23
 3461 2 9 34 9 55 vs.analyzer/rd-row-slot

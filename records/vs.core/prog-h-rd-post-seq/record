@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-rd-post-seq
 source src/vs/core.vs
 span sha256:c601d2a4ef0d1216a516d155ebd89c883180471b0d28716051716cb17c5cba7e 298
-order 1670
+order 1195
 module fn fn.wasm sha256:d7c5eb399c6ee4d56ef05534d6ffd94d9fcd9a26e04c30d282181fe4a005ea2d 668 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/prog--seq"

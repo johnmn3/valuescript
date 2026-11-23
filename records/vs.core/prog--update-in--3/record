@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--update-in--3
 source src/vs/core.vs
 span sha256:c46597c1b1aaa40e8269ea7f44ad38feff7a4039c4a42dd42cd0fa4c8b48a38d 126
-order 556
+order 400
 module fn fn.wasm sha256:bf8b206888c419b95468842fad7c4069e232c58349b3ed497d6915fcbfbddb0e 1134 kind=1
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "vs.core/rt-items"

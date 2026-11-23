@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--partition--4
 source src/vs/core.vs
 span sha256:d1c80c82702cdcbafb7fcfea6adf18ee399ff7cb121e49491a87f93563b8b8db 106
-order 399
+order 292
 module fn fn.wasm sha256:8dd5005697229b351dfd6ec2bdb057f15be78439fa9eb5634bac9937be4537c7 1612 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/num-float?"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pool-join
 source src/vs/core.vs
 span sha256:66b4dd95c1399681d67952e9c8ee0c501c679a0324d8981501234ac74f61ea24 244
-order 894
+order 644
 module fn fn.wasm sha256:b76bebdcd265a020e1842978f84c67f89ea321aa98ed78453467316863a79c8e 842 kind=1
 module clo-56e5786cd3e60bf1 clo-56e5786cd3e60bf1.wasm sha256:2570d04ea6b2dd5b60f2322817a5abdc679e7467cb2e82b96014a3212e8abdc8 358 kind=1 cid=clo-56e5786cd3e60bf1 capc=1 argc=0
 leaf fn 0 "clo-56e5786cd3e60bf1"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--prefer-method--3
 source src/vs/core.vs
 span sha256:1a735d2d1b1919d33f347adbaad604fca348b5009f8926943bce1b754119da55 143
-order 1656
+order 1182
 module fn fn.wasm sha256:4ec86684ad5dd80203e82ac3c5a432864af2b1daa1156fdd8179e67de92a2458 1613 kind=1
 module clo-9d4621e31bf3d2e7 clo-9d4621e31bf3d2e7.wasm sha256:011d004fc44f0e26e3e45ad8c7b73ddfb0a4cbad963bf4828a5534f446f01fdd 359 kind=1 cid=clo-9d4621e31bf3d2e7 capc=0 argc=3
 leaf fn 0 "vs.core/rt-mfn?"

@@ -3,5 +3,9 @@ vs-pos 1 relative
 339 2 2 7 2 45
 448 2 2 3 2 76
 450 2 2 46 2 69 vs.analyzer/rd-name-ok?
+652 2 -145 39 -145 98 vs.analyzer/f6-direct-is-sym?
+801 2 2 46 2 69 vs.analyzer/rd-name-ok?
+866 2 -90 39 -90 60 vs.analyzer/rd-row-slot
+878 2 2 46 2 69 vs.analyzer/rd-name-ok?
 891 2 2 3 2 76
 897 0 0 0 0 0

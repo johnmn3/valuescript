@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--with-out-str*--1
 source src/vs/core.vs
 span sha256:879e7001c08cbb6c5bc6e0495a65cc8c4fd8b879b02d2407ef1f70fbd92aa6ba 169
-order 770
+order 558
 module fn fn.wasm sha256:49a9750ec7319ea1962b012ba3342996d44ef288fa0793c539f4e91df729db14 597 kind=1
 leaf fn 0 "vs.core/rt-stream-new"
 leaf fn 1 "vs.core/rt-map0"

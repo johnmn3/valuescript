@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/async-iter-yield
 source src/vs/core.vs
 span sha256:68837f6ae5e12f4181c38596828420ce9753ee9096f0b37ea0e33ab583c7a4a8 117
-order 104
+order 45
 module fn fn.wasm sha256:186f93cc38b219d3da3e7db2eec3be2c8922343e796c83eb30117a5878f21e57 668 kind=1
 module clo-9f760ee7a0b542bd clo-9f760ee7a0b542bd.wasm sha256:e7eb1ca2cccbcc6ad93fe129527d0fa42cb24369e2d97d02bb15bd79ea2b8833 424 kind=1 cid=clo-9f760ee7a0b542bd capc=0 argc=1
 leaf fn 0 "vs.core/prog-h-vfuture?"

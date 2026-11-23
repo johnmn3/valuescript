@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--pr--7
 source src/vs/core.vs
 span sha256:8ef797690c3346c9fdbf0f031e3e881942f8ef6bb30b4f0f05c929442a2cd8bf 84
-order 1099
+order 785
 module fn fn.wasm sha256:05d2cabd15713fb5cbd20b139689dac2a6a6457031703421deff86166bdce49a 425 kind=1
 leaf fn 0 "vs.core/prog-h-pr-join"
 leaf fn 1 "vs.core/rt-write"

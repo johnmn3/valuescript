@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--dorun--2
 source src/vs/core.vs
 span sha256:4b5216237e63a360b7e566182298d9b354c68f5be32ea0de6e69146941e3930f 111
-order 491
+order 361
 module fn fn.wasm sha256:aed6694556b69c10d8116ff7f0b6c2393f2d13cc661744e3b06b2565fb5ea7ae 1063 kind=1
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "vs.core/rt-idx"

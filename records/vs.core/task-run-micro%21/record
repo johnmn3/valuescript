@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/task-run-micro!
 source src/vs/core.vs
 span sha256:78712b805e439ce513bc20c21030378bfeb8a9beab142c03deec271a02c93096 350
-order 645
+order 459
 module fn fn.wasm sha256:f4e94d7a5fa5302048d99ab0e34f5b13db9bf15394c2c099ee82e73ff16044cb 1142 kind=1
 leaf fn 0 " vs-task-micro"
 leaf fn 1 "vs.core/rt-var-find"

@@ -1,11 +1,11 @@
 == fn
 vs-pos 1 relative
-341 2 -3 9 -3 23
+341 2 9 7 9 22
 430 2 9 3 21 89
 432 2 10 13 10 29
-527 2 10 9 10 58
+527 2 -13 7 -13 31 vs.core/prog-h-worker-handle
 534 2 10 35 10 57
-549 2 10 9 10 58
+549 2 -13 7 -13 31 vs.core/prog-h-worker-handle
 630 2 10 5 17 41
 632 2 11 7 11 30 vs.core/prog--thread-future
 1058 2 10 5 17 41

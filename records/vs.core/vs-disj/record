@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/vs-disj
 source src/vs/core.vs
 span sha256:c22781dcd1eb42acaf7a56bca00e114b75a7f6de63b4aec05089d263261af3b0 141
-order 7
+order 2
 module fn fn.wasm sha256:4ed1d524756a0d81707d485d60bb10b215470c1da1e15c1cc6e57f2484ec934c 633 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"

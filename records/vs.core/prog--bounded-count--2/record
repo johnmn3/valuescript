@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--bounded-count--2
 source src/vs/core.vs
 span sha256:9f611cbf061c00ebd92c61c968872ebb560720ec227fb208e6d4717bfb1c3964 198
-order 1145
+order 817
 module fn fn.wasm sha256:a053ea3006ced73a8599b1629b4054cffebc949ec0ed82bb071bb70efa2c501a 1327 kind=1
 leaf fn 0 "vs.core/prog--counted?--1"
 leaf fn 1 "vs.core/rt-cell?"

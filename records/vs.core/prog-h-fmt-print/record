@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-print
 source src/vs/core.vs
 span sha256:e51945fe9cf3890dbf2b33abf74269199b926dec7edd49521ce737f797f4c304 1460
-order 1254
+order 891
 module fn fn.wasm sha256:fa0731cce29afbceffe123595809ace7bfdd36c9c070b7855d3721154caa810d 7986 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog--bit-and--2"

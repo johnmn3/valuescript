@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-cpr-coll
 source src/vs/core.vs
 span sha256:064be34bff28d5d6b77e653bc2a433ef6d4adb2628177223f656ce6ca30c1529 1447
-order 1050
+order 736
 module fn fn.wasm sha256:8c563795027cc76fd21b9cfda53da2fd4f0d9ebc8301913b4ae42e8d89512cf7 4383 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-map?"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-rd-string
 source src/vs/core.vs
 span sha256:b26fe67c9274aa8fa6797ca8080f3ceabe1354a39c1ea77956c818b700ec9e68 326
-order 1667
+order 1192
 module fn fn.wasm sha256:6c52d26cfe9c1d5af8edc64c8dced44813d954af3d337f1473fb59f7232f11fc 2665 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:read-cond"

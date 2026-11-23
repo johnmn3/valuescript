@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--remove-method--2
 source src/vs/core.vs
 span sha256:6db3ed805c88200bbeccc708448d82ee1c5ec2ffe529a4f2df07ad806875ad5d 131
-order 1234
+order 881
 module fn fn.wasm sha256:83fd72b0536d01b0c4382bf545f781d247dd75261c5ad67684615d3024953b9d 1039 kind=1
 module clo-f07695ef9805fc80 clo-f07695ef9805fc80.wasm sha256:49e83638274db6e8e936da4d2a727274cafdabf789420b3f5a97869689db7950 353 kind=1 cid=clo-f07695ef9805fc80 capc=0 argc=2
 leaf fn 0 "vs.core/rt-mfn?"

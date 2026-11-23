@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--doall--2
 source src/vs/core.vs
 span sha256:0120f2e0ff2b17e8e66e8147986585e9f70d7f5a1bb51ac1e0b62ac7cbf3c770 97
-order 490
+order 360
 module fn fn.wasm sha256:818d71356fd2a9d5fcd3b1bf46cf107f32ee78760853203ffd8c57d3ddc8f54a 1059 kind=1
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "vs.core/rt-idx"

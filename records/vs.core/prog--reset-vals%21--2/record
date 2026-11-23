@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--reset-vals!--2
 source src/vs/core.vs
 span sha256:af1649e4123514061d6fefd1d8561fcc32824add2aacafabbd6e9135e97b3c12 193
-order 869
+order 632
 module fn fn.wasm sha256:4fb9eccf894e946db3112d6f7c5e890f31b1a0b77c8469def4d1c3fde21e43ee 663 kind=1
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/prog-h-state-reset-vals-fn"

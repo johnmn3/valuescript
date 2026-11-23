@@ -39,6 +39,10 @@ vs-pos 1 relative
 2835 2 23 9 23 87 vs.analyzer/vs-with-loc
 2837 2 23 59 23 81
 2846 2 23 9 23 87 vs.analyzer/vs-with-loc
+2848 2 -38 59 -38 111
+2917 2 -39 29 -39 60
+2922 2 -38 59 -38 111
+2945 2 23 9 23 87 vs.analyzer/vs-with-loc
 3454 2 4 5 31 34 cond
 3455 2 24 7 24 26
 3571 2 4 5 31 34 cond

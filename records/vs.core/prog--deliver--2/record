@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--deliver--2
 source src/vs/core.vs
 span sha256:f08a5b531cdf07c6b680403af54af3e5f36619fc936f153a1bcb5d87e87ab445 170
-order 862
+order 625
 module fn fn.wasm sha256:9f31ff25736a84562c1ecc5aeac15daeefaee75f3fba29aca102ff3462a4d25d 1096 kind=1
 leaf fn 0 "vs.core/rt-vfn?"
 leaf fn 1 "vs.core/rt-clo?"

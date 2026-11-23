@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-applyn
 source src/vs/core.vs
 span sha256:5cf8a6d5441a0fd15a4819be41062a4a3a74a7794a9f1ae9e574e540bc7fad09 729
-order 424
+order 317
 module fn fn.wasm sha256:472a3134dcdaa9674125a9584e2215c7008da9a1782aef3712b21891dcfe673d 2867 kind=1
 leaf fn 0 "vs.core/rt-call1"
 leaf fn 1 "vs.core/rt-hof-at"

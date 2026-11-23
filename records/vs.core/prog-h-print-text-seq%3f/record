@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-print-text-seq?
 source src/vs/core.vs
 span sha256:33165d1b455ae61075f345d7b32c27bb85ca80129049ed73d5c91e5101005935 147
-order 1004
+order 707
 module fn fn.wasm sha256:e4b12072673fc058a8cdcbd4e95a7bb4d5449c8b84f813732707311ec12ac86d 697 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/prog--first"

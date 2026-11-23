@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--list*--2
 source src/vs/core.vs
 span sha256:f089fee2b39f7f46d028c0d050a337d8052e45ff31327ae084c371ea0f293c9d 44
-order 444
+order 337
 module fn fn.wasm sha256:082020923fb18cf421688dd7acbc79747692556d54e09b7d83ca86ea0e6fbc52 351 kind=1
 leaf fn 0 "vs.core/prog--cons"
 layout none

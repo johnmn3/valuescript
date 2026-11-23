@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--alter-meta!--&
 source src/vs/core.vs
 span sha256:22c4091ec6027fb5f7335a5f244286b4edd711817436f342fbd80a913f974650 312
-order 611
+order 444
 module fn fn.wasm sha256:2687595ba4aba61fe3f50f8c319add9e76ccf6fe6cf980cb70d09d031b3a5921 2140 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"

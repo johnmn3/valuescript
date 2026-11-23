@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/make-async-iterator
 source src/vs/core.vs
 span sha256:a3b02ad529dcaa17ec0cc81337543630d87e96f41ff19e58ee641b2fecb1e40b 1101
-order 106
+order 47
 module fn fn.wasm sha256:3f922dbd509521e321d4041509644c0ff0641e1f2bb5017f5f7457495dface06 719 kind=1
 module clo-f629c0dbd3924da0 clo-f629c0dbd3924da0.wasm sha256:1b105e3ae3dfff2b2a1208beb63b87ae1997dc0f121411d4c679f04bc96b4910 2024 kind=1 cid=clo-f629c0dbd3924da0 capc=3 argc=0
 module clo-0a27298892d2d9cd clo-0a27298892d2d9cd.wasm sha256:0de66289f5c6373d3331f6c325508ecd63dbea6e4618b1dc6a3219ae7cd0529a 351 kind=1 cid=clo-0a27298892d2d9cd capc=1 argc=1

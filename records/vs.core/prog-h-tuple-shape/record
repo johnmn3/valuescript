@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-tuple-shape
 source src/vs/core.vs
 span sha256:e2cb44a0f14f1249afdce67c91d5a57859ad7b1fdf651cf2cf93ef0925a8ee95 512
-order 1394
+order 976
 module fn fn.wasm sha256:e0d27fc14c44139f4c6f0bbc72fc0ec92b1e691f3aeafea1bc34918c64d9cd05 3687 kind=1
 leaf fn 0 "/"
 leaf fn 1 "vs.core/rt-text?"

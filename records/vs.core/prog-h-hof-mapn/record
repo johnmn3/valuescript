@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-mapn
 source src/vs/core.vs
 span sha256:e3e5f3aad325250b33744a3f619c7e7b62fcaf01d054b05fecf8efbc48aab785 906
-order 425
+order 318
 module fn fn.wasm sha256:51227474873285907bc4606ee2db09228612def93262cc21d9d74fd3b388eb78 1784 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-hof-at"

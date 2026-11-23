@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-swap!
 source src/vs/core.vs
 span sha256:52fb0456cc4b9ec428b2087190be43a10837ed4a64db2c147daf64e0691fcf7a 617
-order 878
+order 636
 module fn fn.wasm sha256:37bfcf73e53f6f4709b86df6e30dcbcaaaff57bc6027f89e39fb87e565fa8f88 1313 kind=1
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-var-root"

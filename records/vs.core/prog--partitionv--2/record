@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--partitionv--2
 source src/vs/core.vs
 span sha256:b01f6cff612294c522db8702ea72c5a6c5e7e54ce7e19759c5bc33f5cdd2709f 67
-order 1535
+order 1089
 module fn fn.wasm sha256:34b4806e73b79c1b02420e7cf8e0dd664182af8ea15c952a0005487ce822d94e 384 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-partitionv"

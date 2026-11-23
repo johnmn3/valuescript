@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/remove-watch
 source src/vs/core.vs
 span sha256:99c429965ff6e374ba83d5edde92ac8d4bd550c958fd300ed2c121dc14caf093 145
-order 29
+order 11
 module fn fn.wasm sha256:8e4f43ebc16b436184eaebe6954602907ce423ad3cd5c03da50159317ab1febf 412 kind=1
 leaf fn 0 "remove-watch"
 leaf fn 1 "vs.core/-atom-check!"

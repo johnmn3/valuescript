@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--split-at--2
 source src/vs/core.vs
 span sha256:cb74bb4e3a2d0ab1a2793448a0d4dee8e1a500d184685be802d37e3e8077cb1c 102
-order 211
+order 129
 module fn fn.wasm sha256:8b79bda57b93c645451069dd24978ebb17e0ca0bc78ed4152330433478c0061a 444 kind=1
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/prog--take--2"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-mapnx
 source src/vs/core.vs
 span sha256:157a810345b2207096faf3dbea83076389f6211fd5ccff56dc3bcf0a3480d4aa 297
-order 455
+order 343
 module fn fn.wasm sha256:cff67987695f859d68d02511278cdb2d7746d3785e72389375f7a82ab2eaa81c 1071 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-hof-at"

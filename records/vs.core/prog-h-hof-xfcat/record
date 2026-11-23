@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-xfcat
 source src/vs/core.vs
 span sha256:2a5f5a3f7fbd44b1196cd0f27f507019e1c86e3a4e3e3425517c5e29eaa9c92d 587
-order 355
+order 249
 module fn fn.wasm sha256:68e9f700eff6536fe113ff42f3c2d3a927f1b242dbae3003942c23a9d8e0004a 2189 kind=1
 leaf fn 0 "vs.core/rt-seqkind"
 leaf fn 1 "values-equal"

@@ -1,0 +1,16 @@
+;; lane D3: one row alone in a fresh process at n = 1,000,000 — retention as LIVE blocks (classes 0-14 by block size)
+;; before the call, right after it, and after four settles (each a small reduce, so a deferred free has epochs to land)
+(ns iso
+  (:require [vs.memstat :as m]))
+(defn live [] (:live (m/classes)))
+(defn settle [] (dotimes [_ 4] (reduce + 0 (range 64))))
+(defn kb [la lb] (let [bs (m/block-sizes)] (loop [c 0 s 0] (if (< c 15) (recur (inc c) (+ s (* (- (nth lb c) (nth la c)) (nth bs c)))) s))))
+(defn v-transduce [n] (transduce (comp (filter even?) (map inc)) + 0 (range n)))
+(defn v-sequence [n] (reduce + 0 (sequence (comp (filter even?) (map inc)) (range n))))
+(defn v-lazy-nested [n] (reduce + 0 (map inc (filter even? (range n)))))
+(defn v-hold-head [n] (let [s (map inc (filter even? (range n)))] (+ (reduce + 0 s) (reduce + 0 s))))
+(let [n 1000000 _ (settle) l0 (live) t0 (System/nanoTime) r (v-transduce n) t (/ (- (System/nanoTime) t0) 1000000.0)
+      l1 (live) _ (settle) l2 (live) _ (settle) l3 (live)]
+  (println (str "ISO transduce n=" n " result=" r " ms=" (long t) " liveB/el after=" (/ (long (* 100 (/ (kb l0 l1) n))) 100.0)
+                " settled=" (/ (long (* 100 (/ (kb l0 l2) n))) 100.0) " settled2=" (/ (long (* 100 (/ (kb l0 l3) n))) 100.0)
+                " live-delta-by-class=" (mapv - l3 l0))))

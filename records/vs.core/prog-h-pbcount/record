@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pbcount
 source src/vs/core.vs
 span sha256:671b20b11790da5021ed185f1cc48f1c3326963842846f33c9cd0a6b176bab25 110
-order 329
+order 223
 module fn fn.wasm sha256:f3acaf4844d6e74b6f1dbd40749681741e0ff17e4906ca89621a942c20e4fdb6 615 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"

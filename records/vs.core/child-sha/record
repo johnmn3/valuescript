@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/child-sha
 source src/vs/core.vs
 span sha256:51b16f505f4072baaf8f0cf42ca2f15b1f23e9684b0cf42c1061f22288a331b4 669
-order 1815
+order 1303
 module fn fn.wasm sha256:d7e39a9833681fb9221d007617983275dea32e7d27547caf6637cfcd9ffd37b7 2345 kind=1
 module clo-27cbe8a1537a6bf7 clo-27cbe8a1537a6bf7.wasm sha256:8bdbeac86f1edb8a1e9066f4b9b4c8e4e358a3fcc9d3af6c28332b725311e039 375 kind=1 cid=clo-27cbe8a1537a6bf7 capc=2 argc=1
 leaf fn 0 "vs.core/rt-extcid-core"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--reduce-kv
 source src/vs/core.vs
 span sha256:517d39b0fcec8ba71155425131630a0c500bfdaff66c4c33cfb3f96a513796d4 2210
-order 500
+order 370
 module fn fn.wasm sha256:e0c3456bd1b68ad261243152e7ea62b94d2bd01131f1a7ce74a86e7641e4f3e8 4431 kind=1
 leaf fn 0 "clojure.lang.IKVReduce"
 leaf fn 1 "kvreduce"

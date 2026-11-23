@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/vs-dissoc
 source src/vs/core.vs
 span sha256:b4566fb6687548ddf0244d45f7e41932b38d02426e28b877ab02613cc8b9868d 205
-order 9
+order 4
 module fn fn.wasm sha256:40d7ab4f28452bac7a42391034b4381afb677146ca57ba99d56ad53a3948c1d7 635 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"

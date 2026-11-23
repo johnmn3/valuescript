@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-xfb3
 source src/vs/core.vs
 span sha256:9643998b8b5b0ac7a20c6e371ad4672c056e2bcb4714dde05166e2da957ade57 1619
-order 419
+order 312
 module fn fn.wasm sha256:589955b45dfeca3894a68e02cc0d1e3c6939b8c2516a0bfff2b54b843eac4246 4014 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-acc-set"
