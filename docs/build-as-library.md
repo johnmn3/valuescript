@@ -86,9 +86,8 @@ One graph whose nodes are content-addressed units and whose edges are the record
 2. `mint-records` file-parallel + incremental default; `--partition`
    opt-in until a split file can carry its serial `order` (done, §2).
 3. The compiler (a corpus change, so a landing): auto-gensym numbers and closure cids per form, not per session
-   (§4); then the eve `emit` split across sessions by owner (`toolchain/eve-mint-par` is the harness), verified
-   against the serial eve tree.
-4. `byform-link`: run unresolved-callees and arm-check concurrently.
+   (done, §5: split = serial, 0 files on eve 1-75); then the eve `emit` split across sessions by name (§5, open).
+4. `byform-link`: run unresolved-callees and arm-check concurrently (done, abcee0a11d; not yet timed alone).
 5. `byform-land`: run speed gate, symtab verifies, core-modules and primes concurrently after the manifest.
 6. `vs build`: one driver over 1-5 reading `records.py check`'s stale set; the chain scripts retire into it.
 7. Named tests run `--jobs 4`.
@@ -146,7 +145,9 @@ earliest home. Bases without the lists' records (`/home/user/w/gS/proof5/p*.veri
 
 The 75 hold a gensym leaf: eve.core/caching-hash's `h__f1272908738_0__auto__`, byte-identical in both trees
 (4eb1eceea1 holds). The sliced emit (60 files, 4 slices: 0 E, longest session 404 s against 528 s) is NOT identical
-yet — 370 files: slicing by table index sends one defn's arity roots to different sessions (fn / fn.1 apart) and the
-merge keeps one copy. Next: slice by the entry's name in boot.vs, merge a record's modules as a union. Full-eve
+yet — 370 files: slicing by table index sends one defn's arity roots to different sessions (fn / fn.1 apart) and a
+root a session's framing adds is framed by none (309 closures). abcee0a11d slices by name and frames the roots a
+session's own framing adds; its probe is the tip's (`/home/user/w/gT/L/link/byform.wasm`, VALID 4f383a04), its proof
+the handover's (LOG.md, 2026-11-23 stream 5). Full-eve
 serial-vs-sliced wall not measured (the exclusive slot was a landing's); COMPUTED from §4's 56% emit share at 4 slices:
 ~0.44 + 0.56/4 = 0.58 of the serial, ~2,950 s against 5,081 s.

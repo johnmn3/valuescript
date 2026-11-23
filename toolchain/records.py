@@ -957,7 +957,8 @@ def write_unit(root, u, recs, clos, sdir, srcbytes):
     # 2026-11-23: eve.codec/flat-vec->eve-bytes and clo-8d01a18447cffcbb wrote a pos serially and none in a split group.
     # The pos file is debug text no tool reads (the link takes the modules and the record); the kernel keeping a pending
     # root's marks with it is the fix that would bring it back
-    pt = '' if FORMS_WRITE else ''.join(f'== {role}\n{p}' for role, p in poss if p)
+    pt = '' if FORMS_WRITE and os.environ.get('RECORDS_FORMS_POS') != '1' else \
+        ''.join(f'== {role}\n{p}' for role, p in poss if p)
     pp = os.path.join(d, 'pos')
     if pt: open(pp, 'w').write(pt)
     elif FORMS_WRITE and os.path.exists(pp): os.remove(pp)

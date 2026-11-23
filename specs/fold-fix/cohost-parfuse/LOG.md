@@ -1983,3 +1983,42 @@ Provenance: steps 2–5 are assembled from the tools' own headers (`kernel-censu
 **Coordinator correction to the stream 8 handover above (2026-11-23):** its "Splint (HTTP 429) and Carve (not
 installed)" open item is resolved — both installed on this box, and `bb lint` passes end to end on the branch at
 `150a8e19e6` (kondo 0/0, Splint 0 over 140 files, Carve, cljfmt, dprint).
+
+## 2026-11-23 12:55 PM ET — stream 5 (plan item G, the build as a library) handed over
+
+State on claude/pensive-einstein-3n121g at or after this entry, the worktree's last commits:
+
+- **Determinism, proven:** a split eve mint equals the serial mint byte for byte. eve files 1-60 and 1-75, serial
+  against a 4-group split, bases without their records: **0 files differ, 0 cross-copy disagreements, 0 E rows** (before:
+  523 files, 459 cross-copies). Walls: 556 / 294 s (60), 1,410 / 613 s (75). The 75 hold eve.core/caching-hash's gensym
+  `h__f1272908738_0__auto__`, byte-identical: the per-form gensym numbering holds. Commits f03f88fbb1 (compiler gensyms),
+  635fffd0c1 (boot.vs one-flavor framing), 9b7559a59d (records.py --forms homing), merged at 95802b37ed. Receipts:
+  `/home/user/w/gS/proof5/p60.verify7`, `p75.verify7` (logs only; the trees were cleaned).
+- **Lever 2, the sliced emit, OPEN:** 185638e464 (core.vs declares prog-h-hof-xfdone — the tip did not compile from
+  source: harvest `E … Unable to resolve symbol: prog-h-hof-xfdone`), abcee0a11d (boot.vs slices by six_hash of the
+  entry's name and frames the roots its own framing added; eve-mint-par keeps a record's fullest copy; byform-link's two
+  checks side by side; records.py `RECORDS_FORMS_POS=1`). Its probe, built at the tip (harvest of the seven compiler
+  files whose records were stale there, boot re-encoded K1 479 defns parity clean, one :redef link 622 s): VALID
+  4f383a04, `/home/user/w/gT/L/link/byform.wasm`, tree `/home/user/w/gT/t`. The proof on it (serial / sliced / split,
+  eve 1-75, pos ON) was QUEUED behind a timed measurement at handover: `/home/user/w/gT/proof.log`, outputs
+  `/home/user/w/gT/proof/`. The index-sliced first version measured 370 files apart (60 files).
+- **Position files, OPEN:** D4's ses_npend (5d5a919d20) is in the probe; the proof above writes pos (RECORDS_FORMS_POS=1).
+  If `sliced.verify` and `split.verify` read 0 with pos, drop the --forms pos suppression in records.py write_unit.
+- **Full eve wall, NOT measured:** the exclusive slot was held by landings. COMPUTED: ~0.58 of serial at 4 slices.
+
+Next, in order:
+
+1. The proof (one heavy slot): `/home/user/w/heavy-run bash /home/user/w/gT/tools/proofT.sh > /home/user/w/gT/proof.log
+   2>&1` (if the queued one died) — bar: `sliced vs serial` and `split vs serial` VERIFY 0 differ. A miss: write again
+   without re-running sessions, `eve-mint-par <list> <out> <work> --root /home/user/w/gT/t --slices 4 --write-only …`.
+2. Full eve wall: `/home/user/w/timed-run` over `proofT.sh`'s runner with `full` = `/home/user/w/gT/t/toolchain/eve-closure.txt`,
+   serial (`--groups 1`) then `--slices 4`; the serial eve mint was 5,081 s on CP16's image.
+3. Position files: as above.
+4. build-as-library.md change list steps 5-8: byform-land's concurrent checks (the speed gate stays alone), `vs build`
+   over records.py check's stale set, named tests `--jobs 4`, and step 8 — the build in `.vs`
+   (records.py / session-start.py / pmint2.py / mint-records into `src/vs/toolchain/`, each deleted at byte-identical
+   records).
+   The landing owes: boot's K1 records re-encoded on the tree (the probe's live in `/home/user/w/gT/t/records`), the
+   seven compiler files' records harvested, the eve family re-minted (records.py's --forms homing changes its records).
+
+Probe and proof scripts: `/home/user/w/gT/tools/` (probeT.sh, proofT.sh, meter.py, clean.py).

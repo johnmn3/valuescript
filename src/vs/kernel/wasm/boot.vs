@@ -15434,18 +15434,28 @@
      ;; THE SLICED EMIT (plan item G, 2026-11-23): `emit <id> <n>` with payload `<k> <m>` frames only the pending roots
      ;; whose table index is k mod m — m sessions over the same requests, one slice each, frame every root once between
      ;; them (the table is the same in each: the same loads made it); m 0 frames them all
+     ;; THE SLICE IS THE NAME'S (2026-11-23): a root's slice is its NAME's hash mod m — a defn's arity roots (masplit: one
+     ;; entry an arity, one name) frame in one session; by table index they parted (fn in one session, fn.1 in another:
+     ;; 370 files apart on eve's first 60 files). A root added WHILE this emit frames (a nested defn its framing deferred)
+     ;; is this session's whatever its name — the other sessions never framed its parent, so never made it (MEASURED:
+     ;; 309 closures no slice framed). A root with no name leaf slices by its index
      (wasm/defn- ses_emitall [stg ss sk sm]
-       (wasm/let [t 0 i 0 k 0 e 0]
+       (wasm/let [t 0 i 0 k 0 e 0 n0 0 d0 0 h 0]
          (wasm/set! t (wasm/i32-load stg :offset 4144))
          (wasm/when (wasm/zero? t) (wasm/return 0))
+         (wasm/set! n0 (wasm/i32-load t))
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i (wasm/i32-load t)))
              (wasm/set! e (wasm/+ t (wasm/+ 16 (wasm/shl i 4))))
              ;; (an `if`, not `bit-or`: both operands of bit-or run, and rem-u by m 0 traps — MEASURED on the probe image:
              ;; `emit` with no payload, `wasm trap: integer divide by zero`)
+             (wasm/set! h i)
+             (wasm/set! d0 (wasm/i32-load e :offset 8))
+             (wasm/when (wasm/>u d0 65535) (wasm/set! h (six_hash (wasm/+ d0 24) (wasm/i32-load d0 :offset 16))))
              (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load e) 0)
-                          (wasm/if (wasm/zero? sm) 1 (wasm/= (wasm/rem-u i sm) sk)))
+                          (wasm/if (wasm/zero? sm) 1
+                            (wasm/if (wasm/>=u i n0) 1 (wasm/= (wasm/rem-u h sm) sk))))
                (wasm/drop (ses_framex stg ss e))
                (wasm/set! k (wasm/+ k 1)))
              (wasm/set! i (wasm/+ i 1))
