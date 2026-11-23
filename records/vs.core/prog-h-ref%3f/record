@@ -2,13 +2,16 @@ vs-record 1
 name vs.core/prog-h-ref?
 source src/vs/core.vs
 span sha256:a65d04c809e37f85629591d232cb746486f461cb10c095f62d508b1875451c37 45
-order 1563
-module fn fn.wasm sha256:0452fe724f4ce2350da11ac70e9eb668ab70150867ee68395f1f1d708eb7a748 651 kind=1
-leaf fn 0 "vs.core/-atom?"
-leaf fn 1 "kind"
-leaf fn 2 "vs.core/rt-atom-meta-get"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "ref"
-leaf fn 5 "values-equal"
+order 16
+module fn fn.wasm sha256:65d1cd2fbd53cb0e3e0bf67748d7aa252c1832ad7919da344085e2a17fc2e8fd 362 kind=1
+module fn.1 fn.1.wasm sha256:0452fe724f4ce2350da11ac70e9eb668ab70150867ee68395f1f1d708eb7a748 651 kind=1
+leaf fn 0 "ref"
+leaf fn 1 "vs.core/prog-h-kind?"
+leaf fn.1 0 "vs.core/-atom?"
+leaf fn.1 1 "kind"
+leaf fn.1 2 "vs.core/rt-atom-meta-get"
+leaf fn.1 3 "vs.core/rt-nil?"
+leaf fn.1 4 "ref"
+leaf fn.1 5 "values-equal"
 layout value
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

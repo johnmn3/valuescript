@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-fc-rewrite
 source src/vs/analyzer.vs
 span sha256:5167fd67639079af7578bad5d417e39880ae216ec82e55f155c6aa6c9de204a9 171
-order 578
+order 579
 module fn fn.wasm sha256:8f8d0ccc144ce35601b9ee35b2e7db050defeeaa57ee231cf909e1db6c13b511 610 kind=1
 leaf fn 0 "atom"
 leaf fn 1 "vs.analyzer/rd-fc-walk"

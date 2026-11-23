@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-lines-on?
 source src/vs/analyzer.vs
 span sha256:202118fcb4ed1395e6339448da27bfbc50bddbe11186e65baa917a881b83db0b 193
-order 408
+order 409
 module fn fn.wasm sha256:f7e5fa3f1c813762cfd8a3ad67994fb9066864a63ab1eb559a3cfb74f4c1a354 691 kind=1
 leaf fn 0 "vs.analyzer/f6-lines-mode"
 leaf fn 1 "lookup-value"

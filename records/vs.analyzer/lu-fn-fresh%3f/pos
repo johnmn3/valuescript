@@ -27,7 +27,7 @@ vs-pos 1 relative
 1018 2 6 56 6 64
 1025 2 6 38 6 79 vs.analyzer/lu-last-fresh?
 1397 2 4 5 13 24 cond
-1398 2 -19 21 -19 55 vs.analyzer/lu-last-fresh?
+1398 2 -35 25 -35 39 vs.analyzer/lu-last-fresh?
 1409 2 8 19 8 26
 1415 2 8 15 13 22
 1417 2 9 25 9 39
@@ -50,6 +50,6 @@ vs-pos 1 relative
 2455 2 11 28 11 35
 2461 2 10 19 12 27
 2482 2 8 15 13 22
-2492 2 -19 21 -19 55 vs.analyzer/lu-last-fresh?
+2492 2 -35 25 -35 39 vs.analyzer/lu-last-fresh?
 2493 2 4 5 13 24 cond
 2495 0 0 0 0 0

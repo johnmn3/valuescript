@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-parse-alias
 source src/vs/analyzer.vs
 span sha256:267dbbff95dc4471e48048e8521b9cb112e5096c20b252db2f03e99a5f2e53fa 355
-order 924
+order 925
 module fn fn.wasm sha256:66c640e5914cc11eed404cc767af4a33c730e7dd5805abcc4251061011595d2f 1485 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "ident"

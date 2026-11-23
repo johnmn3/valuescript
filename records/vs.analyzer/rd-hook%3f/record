@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-hook?
 source src/vs/analyzer.vs
 span sha256:fb11b6189157e99ed68281701971d88ffcbfba1359c27d58b33dcb809c9cf00f 645
-order 583
+order 584
 module fn fn.wasm sha256:cabbec434c088fe4e78f2c4d14a9d1488308353b626a4496b219c8b4adec292d 2089 kind=1
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "vs.analyzer-scope/sc-parent"

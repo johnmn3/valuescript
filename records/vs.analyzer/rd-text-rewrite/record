@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-text-rewrite
 source src/vs/analyzer.vs
 span sha256:ba34ec469c6a73452ed2937b794d87ba40d15dd5a14d4aca081cce50a9575736 1063
-order 509
+order 510
 module fn fn.wasm sha256:075a8af2846f9658aaf1a6e6f18ab47201657d1f67660d31f39b82ae430d8f8f 6172 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer-scope/nsc-defs-has?"

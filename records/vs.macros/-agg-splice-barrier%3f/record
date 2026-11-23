@@ -1,9 +1,9 @@
 vs-record 1
 name vs.macros/-agg-splice-barrier?
 source src/vs/macros.vs
-span sha256:c467844b69545ca5919ca2a57bfbb09e91e027f6eb9c7d5e97e8ca2b19f9ab9d 1143
-order 519
-module fn fn.wasm sha256:71dd33b3640d4c5dbfae1abb906b0fa0da467b4496353b5fb45d9a0a4d9ee2a2 3135 kind=1
+span sha256:a6a45a9a476c868fd488e812168524ce5851ec17922bb42ca63baa9ee0ccbccb 1159
+order 520
+module fn fn.wasm sha256:ca0f56a035e567e7e8673a753491020b458e73b4dda57e9260f06ba7b3a46960 3139 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "str"
 leaf fn 2 "def"
@@ -24,4 +24,4 @@ leaf fn 16 "vs.macros/-agg-barrier-value-ok?"
 inline vs.macros/-agg-epochs-lookup
 inline vs.macros/-kw
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

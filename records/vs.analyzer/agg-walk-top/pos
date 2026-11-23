@@ -30,9 +30,9 @@ vs-pos 1 relative
 1566 2 10 17 12 39
 1567 2 3 5 30 61
 1569 2 13 60 13 74
-1604 2 -41 5 -22 25 vs.analyzer/agg-join-defs
+1604 2 -13 12 -13 30 vs.analyzer/agg-join-defs
 1606 2 13 75 13 89
-1641 2 -41 5 -22 25 vs.analyzer/agg-join-defs
+1641 2 -13 12 -13 30 vs.analyzer/agg-join-defs
 2167 2 13 30 13 107 vs.analyzer/agg-join-defs
 2169 2 13 91 13 106
 2204 2 13 30 13 107 vs.analyzer/agg-join-defs

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-parse-type-args
 source src/vs/analyzer.vs
 span sha256:cdd5ac5aefea836c82ea5f31006f613905e25f1da3898abff839abb94f172e00 497
-order 919
+order 920
 module fn fn.wasm sha256:50ff8301e4e8f8c22c7a58032e844bf128ae935ec1c8dfec261adfe16fa2bc2d 2013 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "punct"

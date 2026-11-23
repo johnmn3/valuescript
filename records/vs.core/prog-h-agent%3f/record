@@ -2,13 +2,16 @@ vs-record 1
 name vs.core/prog-h-agent?
 source src/vs/core.vs
 span sha256:a84414a322c4e5f538a127c156452b5e66c7546a03485cd0f18ae674c4564ba6 49
-order 1604
-module fn fn.wasm sha256:b464b9136dc85619dc5c07bde80e0d20e510478bf746aa7d7f0072fe400ef739 653 kind=1
-leaf fn 0 "vs.core/-atom?"
-leaf fn 1 "kind"
-leaf fn 2 "vs.core/rt-atom-meta-get"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "agent"
-leaf fn 5 "values-equal"
+order 17
+module fn fn.wasm sha256:24313fdcbd88584d031d2d1867be03889e2f8e1f9385013d4dacadbf1d8c8264 364 kind=1
+module fn.1 fn.1.wasm sha256:b464b9136dc85619dc5c07bde80e0d20e510478bf746aa7d7f0072fe400ef739 653 kind=1
+leaf fn 0 "agent"
+leaf fn 1 "vs.core/prog-h-kind?"
+leaf fn.1 0 "vs.core/-atom?"
+leaf fn.1 1 "kind"
+leaf fn.1 2 "vs.core/rt-atom-meta-get"
+leaf fn.1 3 "vs.core/rt-nil?"
+leaf fn.1 4 "agent"
+leaf fn.1 5 "values-equal"
 layout value
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

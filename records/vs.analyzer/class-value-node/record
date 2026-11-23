@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/class-value-node
 source src/vs/analyzer.vs
 span sha256:1aa58c7a37b3e9a569d7ab37ac18e6df5a0aa7694f08377fc5a80fb870f1a400 387
-order 978
+order 979
 module fn fn.wasm sha256:da9039092aec3c8acaf35df837173286629b5f0db688e1d9266c920cd3e381f0 1011 kind=1
 leaf fn 0 "vs.analyzer-scope/-last-dot"
 leaf fn 1 "subs"

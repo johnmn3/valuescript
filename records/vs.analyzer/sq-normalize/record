@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-normalize
 source src/vs/analyzer.vs
 span sha256:380a61268fda28034cb253661d73b15e8f0926f7c6b3d49e6d13faccbe51c2dc 359
-order 1166
+order 1167
 module fn fn.wasm sha256:3dcfdc3d7470abffa580e6bf7c6b29c41f5113c87049a89f4b942f1bb859193e 2233 kind=1
 leaf fn 0 "vs.analyzer/sq-has?"
 leaf fn 1 "form-count"

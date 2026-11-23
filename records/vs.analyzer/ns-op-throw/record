@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-op-throw
 source src/vs/analyzer.vs
 span sha256:2bc8017237fbac86f6bd7523e991117a4b5f2a6dd27569330b7c1d0ad75eed10 196
-order 1182
+order 1183
 module fn fn.wasm sha256:766b0babc9870e3382334a2276a0687d9f4285a4cfe3b3d0b4ab196bde927fda 584 kind=1
 leaf fn 0 "throw"
 leaf fn 1 "vs.analyzer/reader-symbol"

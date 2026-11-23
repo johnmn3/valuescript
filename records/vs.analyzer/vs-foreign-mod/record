@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-mod
 source src/vs/analyzer.vs
 span sha256:016c8299995a7103b41edc4be5c969b23749373bb2c14bb52514378507c2e026 185
-order 816
+order 817
 module fn fn.wasm sha256:8260727db5550f6f938c1eb5c7dbab24ee63e91e7d97fa85271d3f88c81c9704 1184 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-wasm-modules"
 leaf fn 1 "vs.analyzer-scope/nsmod-count"

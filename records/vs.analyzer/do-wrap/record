@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/do-wrap
 source src/vs/analyzer.vs
 span sha256:68c9d379a6e035b4aaf89ac5fd6890272c0e05b6405b7969961e438c8af30ee1 231
-order 950
+order 951
 module fn fn.wasm sha256:6b40cda26923405038713e183df1c3b4416f07598a6a89a3383892b868f31c15 1465 kind=1
 leaf fn 0 "vs.analyzer/js-number?"
 leaf fn 1 "form-count"

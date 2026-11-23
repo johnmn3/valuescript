@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-multi-variadic-form
 source src/vs/analyzer.vs
 span sha256:515132cc0779be58a166a4303035018efa4d90ab27279ce8e278605e3e816ded 2946
-order 1061
+order 1062
 module fn fn.wasm sha256:c4924aa0e5362c1f8d71d9ee0713a80c69ff05d7bd224896b7b6d9c36e362ff3 4542 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "args--vs-ar"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-record!
 source src/vs/analyzer.vs
 span sha256:94c35adb6fd96b7486733187aff204ca9c67d75d024015345827fc4e5e16dc99 95
-order 503
+order 504
 module fn fn.wasm sha256:f7d64ee6fdbe882309fa4d3b9e298e0a12bf4d35da89f123814e31ffb79ba5ee 431 kind=1
 leaf fn 0 "vs.analyzer/accumulator-3"
 leaf fn 1 "vs.analyzer/make-vector"

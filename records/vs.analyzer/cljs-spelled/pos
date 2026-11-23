@@ -4,8 +4,6 @@ vs-pos 1 relative
 597 2 2 7 2 87 and
 683 2 -14 9 -14 25
 692 2 2 32 2 86 vs.analyzer/cljs-reserved-in?
-694 2 -16 9 -16 24
-699 2 2 32 2 86 vs.analyzer/cljs-reserved-in?
 2524 2 2 7 2 87 and
 2608 2 2 3 2 109
 2610 2 2 88 2 105

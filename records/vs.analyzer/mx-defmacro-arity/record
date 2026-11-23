@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-defmacro-arity
 source src/vs/analyzer.vs
 span sha256:faf1b05111fdbeb72f7ed53fd3ebb74245f038c78ce41e4c95a4794e221ac624 513
-order 1135
+order 1136
 module fn fn.wasm sha256:640d392b500aaf8e6204d42c89791318a1ecd94b205176e23248868c9810ddc0 1140 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "&form"

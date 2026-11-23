@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-var-fn
 source src/vs/analyzer.vs
 span sha256:e77971dcc6635779932d337776ec640e7b9168be5c04e83c56d7d3830bbbeb79 134
-order 1133
+order 1134
 module fn fn.wasm sha256:1312be27ed9faa542cd7c640178391682ae9db45caf84993153d623aaa4a4147 660 kind=1
 leaf fn 0 "vs.analyzer/mx-var-of"
 leaf fn 1 "vs.core/prog--var-get--1"

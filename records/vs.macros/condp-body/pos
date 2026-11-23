@@ -4,8 +4,12 @@ vs-pos 1 relative
 435 2 2 3 16 50 cond
 437 2 3 14 3 34
 446 2 2 3 16 50 cond
-447 2 4 16 4 23
+447 2 -58 7 -58 103
 481 2 4 5 4 24 vs.macros/-val-eq
+515 2 -58 17 -58 52
+524 2 4 5 4 24 vs.macros/-val-eq
+589 2 -54 15 -54 37 vs.macros/tmp-sym
+595 2 4 5 4 24 vs.macros/-val-eq
 998 2 2 3 16 50 cond
 1000 2 4 25 4 42
 1011 2 2 3 16 50 cond
@@ -13,7 +17,7 @@ vs-pos 1 relative
 1046 2 5 10 5 23
 1109 2 5 5 5 65 and
 1201 2 5 35 5 58
-1203 2 -5 5 -4 54 vs.macros/-list3
+1203 2 -5 13 -5 62
 1237 2 5 35 5 58
 1298 2 5 24 5 64
 1310 2 5 5 5 65 and
@@ -24,25 +28,51 @@ vs-pos 1 relative
 1450 2 7 9 11 54 vs.macros/-list3
 1452 2 8 33 8 50
 1463 2 8 20 8 55 vs.macros/-list3
+1465 2 -51 17 -51 28 vs.macros/-sym
+1481 2 8 20 8 55 vs.macros/-list3
+1528 2 -50 11 -48 17
+1535 2 8 20 8 55 vs.macros/-list3
+1542 2 -52 20 -52 38
+1555 2 -49 21 -49 35 vs.macros/-sym
+1568 2 8 20 8 55 vs.macros/-list3
 1919 2 8 11 8 56 vs.macros/-vec2
+2053 2 -53 7 -44 17 vs.macros/-list3
+2062 2 8 11 8 56 vs.macros/-vec2
+2091 2 -58 3 -44 19
+2131 2 -54 5 -44 18
+2144 2 -58 3 -44 19
+2146 2 8 11 8 56 vs.macros/-vec2
 2367 2 7 9 11 54 vs.macros/-list3
 2369 2 9 19 9 30 vs.macros/-sym
 2385 2 9 11 11 53 vs.macros/-list4
 2387 2 10 21 10 44
 2389 2 10 36 10 43
 2423 2 10 21 10 44
+2426 2 -49 13 -49 40 vs.macros/-list2
+2477 2 10 21 10 44
 2484 2 10 13 10 47 vs.macros/-list2
+2486 2 -52 9 -52 39 vs.macros/-vec2
+2502 2 10 13 10 47 vs.macros/-list2
+2514 2 -58 62 -58 98
+2525 2 -58 53 -58 101 vs.macros/-val-eq
+2531 2 10 13 10 47 vs.macros/-list2
+2783 2 -47 11 -45 18 vs.macros/-list3
+2791 2 10 13 10 47 vs.macros/-list2
 2932 2 9 11 11 53 vs.macros/-list4
 2934 2 11 13 11 52
 2940 2 11 42 11 49
 2974 2 11 13 11 52
 3037 2 9 11 11 53 vs.macros/-list4
+3126 2 -51 9 -44 16 vs.macros/-list4
+3182 2 9 11 11 53 vs.macros/-list4
 3503 2 7 9 11 54 vs.macros/-list3
 3959 2 2 3 16 50 cond
 3960 2 13 15 13 26 vs.macros/-sym
 3976 2 13 7 16 49 vs.macros/-list4
 3978 2 14 22 14 39
 3989 2 14 9 14 44 vs.macros/-list3
+4052 2 -46 13 -46 43 vs.macros/-vec2
+4062 2 14 9 14 44 vs.macros/-list3
 4445 2 13 7 16 49 vs.macros/-list4
 4447 2 15 9 15 32
 4449 2 15 24 15 31

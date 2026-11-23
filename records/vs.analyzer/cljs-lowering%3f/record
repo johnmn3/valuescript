@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-lowering?
 source src/vs/analyzer.vs
 span sha256:7bd39d133f38e263ce0f12a2f168af180b8a1652d77c47ef496d89af64802171 121
-order 1007
+order 1008
 module fn fn.wasm sha256:cd8db451972ca8021e39ebb7d42aa8d0ea6441cce261624705f8b0e1a228c9dd 678 kind=1
 leaf fn 0 "vs.analyzer/cljs-dialect"
 leaf fn 1 "lookup-value"

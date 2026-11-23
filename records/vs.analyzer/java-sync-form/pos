@@ -3,22 +3,25 @@ vs-pos 1 relative
 396 2 2 15 2 40
 419 2 2 12 2 51
 431 2 2 7 2 76 and
-433 2 -19 40 -19 59 vs.analyzer/form-slice
-437 2 -1 57 -1 77
+433 2 -1 57 -1 77
+486 2 -13 62 -13 90
+498 2 -1 57 -1 77
 517 2 2 55 2 72
-590 2 -18 94 -18 116
-595 2 2 55 2 72
 603 2 2 52 2 75
 616 2 -1 57 -1 77
 620 2 2 7 2 76 and
-658 2 -17 15 -17 60 vs.analyzer/java-class-symbol
-670 2 2 7 2 76 and
+630 2 -13 36 -13 94
+640 2 2 7 2 76 and
+646 2 -18 17 -18 119 and
+697 2 2 7 2 76 and
 700 2 -1 19 -1 34
 702 2 3 31 3 52
 714 2 3 16 7 151 vs.analyzer/accumulator-3
 716 2 4 59 4 85
 728 2 4 44 4 104 vs.analyzer/accumulator-2
 730 2 4 86 4 103
+736 2 -23 12 -23 29
+747 2 4 86 4 103
 765 2 4 44 4 104 vs.analyzer/accumulator-2
 792 2 -2 16 -2 41
 799 2 3 16 7 151 vs.analyzer/accumulator-3
@@ -26,30 +29,33 @@ vs-pos 1 relative
 813 2 5 57 5 94 vs.analyzer/accumulator-1
 831 2 5 42 7 149 vs.analyzer/__vs-jsConcat
 833 2 6 72 6 91 vs.analyzer/form-slice
-941 2 -19 22 -19 39 vs.analyzer/form-slice
-953 2 6 72 6 91 vs.analyzer/form-slice
-1078 2 -18 13 -16 19
-1080 2 6 72 6 91 vs.analyzer/form-slice
-1147 2 -23 12 -23 29
+1097 2 -29 36 -29 59
+1103 2 6 72 6 91 vs.analyzer/form-slice
+1113 2 -15 5 -12 93 cond
+1117 2 6 72 6 91 vs.analyzer/form-slice
+1147 2 -14 24 -14 100
 1159 2 6 72 6 91 vs.analyzer/form-slice
-1236 2 -3 8 -3 29 vs.analyzer/__vs-jsConcat
-1238 2 -14 7 -14 23
+1175 2 -19 22 -19 39 vs.analyzer/form-slice
+1180 2 6 72 6 91 vs.analyzer/form-slice
+1236 2 -12 39 -12 85 vs.analyzer/accumulator-2
+1238 2 7 113 7 138
 1250 2 7 98 7 145 vs.analyzer/accumulator-2
 1279 2 7 87 7 146
 1286 2 7 72 7 147 vs.analyzer/accumulator-1
-1304 2 -3 8 -3 29 vs.analyzer/__vs-jsConcat
-1333 2 -12 54 -12 82
-1531 2 -12 69 -12 81
-1539 2 -12 54 -12 82
-1550 2 -13 47 -13 93 vs.analyzer/accumulator-2
-1555 2 -12 54 -12 82
-1592 2 -27 16 -27 33
-1665 2 -12 54 -12 82
-1727 2 -18 47 -18 67
-1736 2 -12 54 -12 82
+1304 2 -12 39 -12 85 vs.analyzer/accumulator-2
+1463 2 -17 15 -17 60 vs.analyzer/java-class-symbol
+1467 2 -12 39 -12 85 vs.analyzer/accumulator-2
+1578 2 -18 47 -18 67
+1580 2 -12 69 -12 81
+1584 2 -18 47 -18 67
+1592 2 -18 75 -18 117 vs.analyzer/scope-local
+1603 2 -18 47 -18 67
+1708 2 -36 8 -36 59
+1711 2 -18 47 -18 67
+1800 2 -12 39 -12 85 vs.analyzer/accumulator-2
 1811 2 5 42 7 149 vs.analyzer/__vs-jsConcat
-1974 2 -14 50 -14 93 vs.analyzer/accumulator-1
-1980 2 5 42 7 149 vs.analyzer/__vs-jsConcat
+2099 2 -13 7 -13 35
+2108 2 5 42 7 149 vs.analyzer/__vs-jsConcat
 2318 2 5 31 7 150
 2325 2 3 16 7 151 vs.analyzer/accumulator-3
 2361 2 0 44 0 87
@@ -62,7 +68,7 @@ vs-pos 1 relative
 2432 2 9 44 9 104 vs.analyzer/accumulator-2
 2459 2 9 31 9 105
 2466 2 8 16 10 92 vs.analyzer/accumulator-3
-2468 2 -17 37 -17 59
+2468 2 10 57 10 77
 2480 2 10 42 10 90 vs.analyzer/accumulator-3
 2520 2 10 31 10 91
 2527 2 8 16 10 92 vs.analyzer/accumulator-3

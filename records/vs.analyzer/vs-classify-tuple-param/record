@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-classify-tuple-param
 source src/vs/analyzer.vs
 span sha256:8f051daef47a22de3c0fdf5b21aeb446b6e26fd4c7ed90388efeac7b192fd1e2 981
-order 670
+order 671
 module fn fn.wasm sha256:2ce83b7ad98765ae37e22b22879163d277be7ab26766896a529c6b96d710768c 2789 kind=1
 module clo-4a590bd8c7fe2aa3 clo-4a590bd8c7fe2aa3.wasm sha256:81119b8dc2ca931cb2f0baef02db4d08916ba0d2b8fb96f546523d824d557ecc 1047 kind=1 cid=clo-4a590bd8c7fe2aa3 capc=0 argc=1
 module clo-19c9837b6a4cd4db clo-19c9837b6a4cd4db.wasm sha256:e1683e424a417d9f6438bbecbf7c619ac2b327d4dc81e22bdb30b52235bfdb9c 351 kind=1 cid=clo-19c9837b6a4cd4db capc=0 argc=1

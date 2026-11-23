@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/coll-node-first
 source src/vs/core.vs
 span sha256:6de0a7794c48792e4b8ad9312312e201f0274474b0ef1211ab581925f60db5e3 134
-order 149
+order 2
 module fn fn.wasm sha256:229eba210a266e07af7c7eba00aea4525d30ac79fe5df7954a40db8c6b6191cd 1397 kind=1
 leaf fn 0 "_isChunked"
 leaf fn 1 "aget"

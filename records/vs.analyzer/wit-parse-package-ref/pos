@@ -31,8 +31,6 @@ vs-pos 1 relative
 1443 2 6 7 12 40 cond
 1444 2 10 13 10 26
 1458 2 10 9 10 42 or
-1460 2 -22 30 -22 50 vs.analyzer/wit-token
-1542 2 10 9 10 42 or
 1547 2 -22 14 -22 51 vs.analyzer/wit-token-text
 1561 2 10 9 10 42 or
 1642 2 -9 60 -9 104

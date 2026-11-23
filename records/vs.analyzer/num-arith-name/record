@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/num-arith-name
 source src/vs/analyzer.vs
 span sha256:554ac79f6a9d870ffb3d92ec3bb88f0f2070586d3947db82339b79743394e827 1466
-order 968
+order 969
 module fn fn.wasm sha256:355c3a939956f1362407e93fa32550353b4c26942b802664dd34dfd3f529cc03 4606 kind=1
 leaf fn 0 "+"
 leaf fn 1 "values-equal"

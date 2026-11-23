@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 339 2 -18 19 -12 30 vs.analyzer/f1-bare-ok?
-371 2 1 1 16 16 defn
+371 2 3 5 3 38
 532 2 2 3 16 15 cond
 540 2 4 10 4 37 vs.analyzer/f1-bare-ok?
 572 2 4 5 4 38

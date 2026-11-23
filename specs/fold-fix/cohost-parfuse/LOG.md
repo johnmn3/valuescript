@@ -1627,3 +1627,42 @@ this session (114, read from the transcript) against the tree at b80d5f3837. DRO
 Done this session, with receipts in the entries above: boot program, core.clj 0 errors, JVM check, defonce,
 alter-meta!/meta semantics, 20 fixed params, runtime undefer spike (CP13), multi-threaded `vs run` by default with no
 Python on the run path (CP17), 4-worker race, retire_class15, check-js, the eve mint (E 2852), ruling recorded verbatim.
+
+### Nov 23, ~5:00 AM ET — C11 lane A, unit 7: why no stage splices at a real site — three producers, read in THE SESSION
+Vehicle: THE SESSION (vs-embed --exec-load abi, `session exec lazy`) on the :redef dev image of CP17's records
+(/home/user/valuescript/.work/dev-image/w19/link/byform.wasm), vs.macros/agg-walk-form called over the analyzer's real
+inputs against agg_stage_splice_test's hand-built ones, one input swapped at a time (driver .work/ses/drive.py):
+1. THE DEFN'S NAME META. agg-defs' entry of (defn rowr [r] …) holds a name symbol carrying {:arglists ([r])}: macros.vs
+   defn-name-meta attaches it onto the SOURCE's symbol (vs.reader/__vs-attachMeta), after agg-note-def! noted the form —
+   (defn q2 [x] x) read nil name meta before expand-defn and the arglists after. -agg-splice-spine-ok? then refuses
+   every defn as one written with name metadata. Swapping only that entry's form for the read one: KEPT -> SPLICED.
+2. THE CENSUS'S SECOND :DEF. agg-census-root! walks the (def name (fn name …)) expansion as another root: two :def
+   events of the name, so clause C (exactly one census :def per closure name) refuses. Hand-built census + the expansion's
+   event: SPLICED -> KEPT.
+3. CLAUSE D. -agg-barrier-interval-ok? refuses ANY def in a root between the stage's and the site's, so a stage defined
+   above its step (vanilla: parse-line, add-row, fold-chunk) never splices: (defn pc …) with parse-line's body, written
+   after add-row, spliced at its site; parse-line above add-row did not.
+With all three changed in the session (clause D's session copy kept at its 3-arity, the image's caller being direct), a
+fresh namespace of vanilla's forms compiles parse-line__aggcap (and rowr's, pa's … pd's) — every stage splices.
+The change list (rule 22), the build carries this and nothing else:
+- macros.vs defn-name-meta / defn-core: the meta on a fresh symbol of the name (the source's own reader meta copied
+  first), the expansion written with it; the source form untouched.
+- analyzer.vs agg-census-expansion? / agg-census-root!: the defn's own expansion adds no census event (its root counts).
+- macros.vs -agg-closure-names? / -agg-barrier-interval-ok? / -agg-splice-barrier?: clause D refuses a def between
+  only of a name the inlined body can mean (a closure name: the unit's def of it or the qualified name it spells);
+  shifts and macros still refuse.
+- core.vs prog-h-tup-class's compares (934faa9295, STALE) ride the same harvest.
+- test/vs/splice_real_site_test.vs: a REAL site (stage above its step): the capture def exists, the answer equals the
+  generic fold's, and class-7 blocks over 4,000 rows stay under 400 (kept: ~8,000).
+**Outcome (~6:30 AM ET).** Probe pair 38eb2ee80d2321b0 (core 23dfb9c09440db8b) from a6a18ff424: link 6:57 (byform VALID,
+arm check CLEAN), land 3:53 (SPEED-GATE 7.28 s against 6.98, ratio 1.04 over 1.034 at load 6.4 — a probe, recorded).
+Its nine files copied into the worktree for the runs only, CP17 restored after. attr3.vs fold-full (one worker,
+20,000 rows, bytes exact): **1,343 -> 191 B a row** (class-7 40,893 -> 893). vanilla_main VS_F6=0, v500k, chunk 20,000:
+| pair | 1 worker fold-ms (load) | 4 workers fold-ms (load) |
+|---|---|---|
+| probe 38eb2ee8 | 9,042 (7.7) · 7,520 (8.3) | 8,366 (7.6) · 6,749 (8.5) |
+| CP17, right after | 12,910 (15.1) · 14,627 (15.9) | 8,977 (15.1) · 11,355 (16.9) |
+The box's load doubled between the two sets, so the ms are not a like-for-like ratio; the bytes are. Every run's answer
+(the two output lines) hashes 9259dd6c5f12 on both pairs. Tests on the probe pair: splice_real_site_test,
+agg_stage_splice_test, fold_par_test, fold_site_test PASS; pscr_agg_test WALLED (form 34, ClassCastException "cannot
+cast object") — identically on CP17 (pre-existing, the 2026-11-14 note's "stops at a ClassCastException in one form").

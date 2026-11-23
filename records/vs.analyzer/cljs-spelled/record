@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-spelled
 source src/vs/analyzer.vs
 span sha256:11ca1cd37bb2ee30ba2b890ecb59bf249fbf20b184b2405b8a5d49043046cbdd 136
-order 1045
+order 1046
 module fn fn.wasm sha256:21b9cf0839f1dd4c1ddee52870911330a4717058ecbb07492661595dc5298566 2784 kind=1
 leaf fn 0 "vs.analyzer/cljs-dialect"
 leaf fn 1 "lookup-value"

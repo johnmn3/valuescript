@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-c9-stage-head?
 source src/vs/analyzer.vs
 span sha256:330bfb4ad3ea5cb715906de8487e24a34a9a5aaca79861abd7a04d49ddf6e7ad 271
-order 624
+order 625
 module fn fn.wasm sha256:f5b4d1aa7910e329ac878dc870c5c42ba6d0b546d705e44b8b6223b2c71a3284 1281 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

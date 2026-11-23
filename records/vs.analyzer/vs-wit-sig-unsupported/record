@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wit-sig-unsupported
 source src/vs/analyzer.vs
 span sha256:6e6e8b82887e4d875127c9c328ea833242a2682fce89fb508ad27734440e4b3d 488
-order 643
+order 644
 module fn fn.wasm sha256:a2c93927988ee33692c7367c308b6f73ac12b1bf968bc4a3e343aaec93fc53e0 1114 kind=1
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"

@@ -3,7 +3,7 @@ name vs.macros/f6-source-reduce-fused
 source src/vs/macros.vs
 span sha256:e24dd50d22be6762297e5218abbfad7a9e5126450892b2fff1338bbb70cf4eef 984
 order 373
-module fn fn.wasm sha256:f9cdb0e0fa7e5981519c916435b522a526b00a7ccf39c41694ac312c14a0c96b 2080 kind=1
+module fn fn.wasm sha256:da2f8edba797c14130e947ce8b4f11ae0aa119334f6276ff2567fecc6a76b699 2263 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "rt-reduce"
 leaf fn 2 "vs.reader-host/sym"
@@ -24,4 +24,4 @@ inline vs.macros/-kw
 inline vs.macros/-obj-set
 inline vs.macros/-sym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

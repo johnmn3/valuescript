@@ -29,7 +29,5 @@ leaf fn 21 "\""
 leaf fn 22 "vs.core/vs-pr-str"
 leaf fn 23 "vs.core/rt-char?"
 leaf fn 24 "vs.core/prog-h-print1"
-inline vs.core/prog-h-cpr-leaf
-inline vs.core/prog-h-cpr-meta
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

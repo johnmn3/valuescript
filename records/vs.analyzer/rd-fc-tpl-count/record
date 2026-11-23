@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-fc-tpl-count
 source src/vs/analyzer.vs
 span sha256:5bedb14e0b6642f3b689c70689e576ffdd3ba5675b38a95ffc32151cdcb6dd50 119
-order 565
+order 566
 module value value.wasm sha256:3e734f124c8fcbfafc950346400b294a39c9fc3204d34f30d37af61adc42f541 414 kind=2
 leaf value 0 "(let [c__fc M__fc] (if (vs.core/flat-map? c__fc) (vs.core/flat-map-count c__fc) (count c__fc)))"
 layout none

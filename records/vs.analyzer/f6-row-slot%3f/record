@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-row-slot?
 source src/vs/analyzer.vs
 span sha256:bb38012fd9d68a4c17191362db69faaaab926bf46d3d9353d6998c537a828b8a 460
-order 468
+order 469
 module fn fn.wasm sha256:01e4f06ffac012a5625caa584e824998fdae4f067a6aa68770238007fca24b5b 2754 kind=1
 leaf fn 0 "inc"
 leaf fn 1 "values-equal"

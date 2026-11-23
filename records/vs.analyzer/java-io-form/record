@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-io-form
 source src/vs/analyzer.vs
 span sha256:db7576a126dfea51054bd07cc49481e108919b7958b196256f8f8b6d2e154143 1578
-order 975
+order 976
 module fn fn.wasm sha256:213926d6560db460cca8a03448354606a042986527b8dbc2eb4b8478b6ab2607 3654 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "java-io-f__"

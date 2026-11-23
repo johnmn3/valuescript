@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-nodes
 source src/vs/analyzer.vs
 span sha256:840a10b6e223ba22bac86f0dd972d333009be5e5793e10f4e93ee7f4b01139ba 700
-order 814
+order 815
 module fn fn.wasm sha256:7d314f227be84ef7cad2bda93956cda84dcac343f18b9a1d73557510be343b47 1769 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer-scope/nsc-wasm-modules"

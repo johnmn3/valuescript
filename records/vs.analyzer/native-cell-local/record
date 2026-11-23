@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/native-cell-local
 source src/vs/analyzer.vs
 span sha256:e11aa3403045614dbcab5d5badfdb25f00ae126b7c51d0751d3c1cd0a50e3d49 261
-order 1030
+order 1031
 module fn fn.wasm sha256:15ac18c3e4cc2265281f188740342154758306e19a0304ab1fd060dfde058f19 1643 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-lookup"
 leaf fn 1 "vs.analyzer-scope/bind-scope"

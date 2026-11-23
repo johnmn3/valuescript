@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-lower-list
 source src/vs/analyzer.vs
 span sha256:10064aefb178476c5871d8990df84b6ac815d0e82d01eb6f20ebe0d6be5ccd5e 893
-order 785
+order 786
 module fn fn.wasm sha256:d3600db48b1575e2265d517735c1b2dcf326d500fb0712918d3041579358aa9e 4353 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

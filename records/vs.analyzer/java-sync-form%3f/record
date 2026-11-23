@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-sync-form?
 source src/vs/analyzer.vs
 span sha256:f5687063b3cbb3b3339b6e0192b98b56761400ce001989c825e4a9ac7082ffba 337
-order 1004
+order 1005
 module fn fn.wasm sha256:8dd9ebdd26d96870f7129c86247b69e80b94a239b5dd234684ac91e92452590c 1863 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/coll-first-rest
 source src/vs/core.vs
 span sha256:6d1e01ad384dc5826f67423fd395aa30d9691ce0671fddab9d6381a1b4ef6dae 1148
-order 156
+order 7
 module fn fn.wasm sha256:4a8f32cb842fa08abf98a0d6b0009bae396f7f7b6685c72203e5c09b17261e8e 2766 kind=1
 leaf fn 0 "js/undefined"
 leaf fn 1 "lookup-value"

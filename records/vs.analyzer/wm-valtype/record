@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wm-valtype
 source src/vs/analyzer.vs
 span sha256:b15cbe4969f3e5e7eb7fd955c4d36a110b9f72fdb0df4f65656d46ad27c0c380 104
-order 754
+order 755
 module fn fn.wasm sha256:4188587482afa900b740914d8b794d1f3f41b650a75eba7950321f1119c911f8 772 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "i32"

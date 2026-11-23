@@ -2,8 +2,8 @@ vs-record 1
 name vs.macros/purity-infer
 source src/vs/macros.vs
 span sha256:72bc2790e33655ed460ae4d9a6a0101e220558b409ee9703c0d0099fd6709039 330
-order 540
-module fn fn.wasm sha256:fa771fb2b4ef7dfa1283b97489c474db946805c8456959720028e0e1080124ef 2421 kind=1
+order 541
+module fn fn.wasm sha256:91e20ec03997b553104f275b0d37390aab43a3b7e63052874b925605c82b7da5 2787 kind=1
 leaf fn 0 "vs.macros/readFusionFlags"
 leaf fn 1 "pure"
 leaf fn 2 "aget"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.macros/purity-infer2"
 inline vs.macros/-js-get
 inline vs.macros/-truthy?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-types-eq?
 source src/vs/analyzer.vs
 span sha256:d7e09aa12e26e28143b2cd0fc6a9de9934a5158e3cd84a13a5ffebb303910e25 192
-order 776
+order 777
 module fn fn.wasm sha256:96d8ec87ff8c81ba0bd31d3d1cbd3c21eff3eadb5d80220dc6c86fc33315b08b 955 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-site-plan
 source src/vs/analyzer.vs
 span sha256:58659d744745161523e2ce05b672d1194b476d76f2fa341ab2c457f7310513fa 837
-order 523
+order 524
 module fn fn.wasm sha256:7f414a6ae6546be923463eceacc19376f0320a95c24b7bb0466aa1b22f4efdeb 6554 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

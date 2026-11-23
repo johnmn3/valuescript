@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-let
 source src/vs/analyzer.vs
 span sha256:5a228b1c8cd43359cb2044ee215b8df4821c727285892fa9cdc1df091e622c8c 654
-order 396
+order 397
 module fn fn.wasm sha256:67b84b11dd100ada7ee026601acea46e6f34f4d250cca56fe4d7805c1650897c 3191 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

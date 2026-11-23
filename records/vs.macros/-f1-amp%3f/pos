@@ -19,8 +19,6 @@ vs-pos 1 relative
 865 2 5 77 5 89
 923 2 5 57 5 90
 926 2 5 48 5 95 vs.macros/-val-eq
-1168 2 -67 32 -67 85 vs.macros/-acc-push
-1228 2 5 48 5 95 vs.macros/-val-eq
 1229 2 -5 5 -5 84
 1233 2 5 48 5 95 vs.macros/-val-eq
 1235 2 5 13 5 96 and

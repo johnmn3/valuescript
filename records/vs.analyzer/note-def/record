@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/note-def
 source src/vs/analyzer.vs
 span sha256:58cb19ccb7191ad05a571bd0e5172e9883b66ab144264e607ebef2abd791aa52 168
-order 728
+order 729
 module fn fn.wasm sha256:12eb74624b2cc258be1513ce25998ee1ddf7d9560d2c78a25606ff38f15609c5 581 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs."

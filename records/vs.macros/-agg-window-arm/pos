@@ -30,12 +30,12 @@ vs-pos 1 relative
 842 2 2 3 45 30
 844 2 5 67 5 82 vs.macros/-agg-t
 878 2 2 3 45 30
-880 2 -87 11 -87 39 vs.macros/-val-eq
+880 2 6 16 6 93
 970 2 6 28 6 51 vs.macros/-agg-promote-form
-1434 2 -87 11 -87 39 vs.macros/-val-eq
+1434 2 6 16 6 93
 1435 2 6 60 6 87 vs.macros/-agg-pscr
 1452 2 6 52 6 92 vs.macros/-list2
-1899 2 -87 11 -87 39 vs.macros/-val-eq
+1899 2 6 16 6 93
 1900 2 2 3 45 30
 1902 2 7 13 14 27
 1904 2 8 30 11 59

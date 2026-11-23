@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-definline
 source src/vs/analyzer.vs
 span sha256:52c6682c7712d436c752c87cfdf74daf684a50d8b3ba6bf0645a4d22fab1007b 987
-order 1137
+order 1138
 module fn fn.wasm sha256:a0efefcc92ac80d395554cfabfdd24667e434a5e15258370fe2a3d6f9a242ecc 2178 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "less-than"

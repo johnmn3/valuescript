@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-339 2 3 5 3 23 vs.macros/-val-eq
+339 2 -33 9 -33 22 vs.macros/-val-eq
 726 2 2 3 6 17 cond
 733 2 3 33 3 52 vs.macros/-val-eq
 1120 2 2 3 6 17 cond

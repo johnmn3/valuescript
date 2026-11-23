@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-row-vars
 source src/vs/analyzer.vs
 span sha256:94544f3b7db848b13707f9348f12dcc3e36b8995ef36bac95e481673378398d7 118
-order 512
+order 513
 module fn fn.wasm sha256:f9a582f1f2e2152ce4d29aca3d035d56b6e45ffa9220145a610e667ad223a79d 641 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.reader-host/sym"

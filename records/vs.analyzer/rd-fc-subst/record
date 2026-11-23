@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-fc-subst
 source src/vs/analyzer.vs
 span sha256:f1deceb60a513fa008dbd55f0675ee39c1b1eb05683e29a433c15ad65a310aac 390
-order 567
+order 568
 module fn fn.wasm sha256:e17b2a640dcf0fdc6ee84dc7b1315e667e3444f7831cd532f66437af8bd81481 2019 kind=1
 module clo-8a4efb199f6c6e7b clo-8a4efb199f6c6e7b.wasm sha256:ae74c95de1fce1dc7ed78e56debd9607cb35b51ba0da07eeac9709e571b59cf1 356 kind=1 cid=clo-8a4efb199f6c6e7b capc=1 argc=1
 leaf fn 0 "form-count"

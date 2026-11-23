@@ -1,20 +1,21 @@
 vs-record 1
 name vs.macros/-agg-barrier-interval-ok?
 source src/vs/macros.vs
-span sha256:1456fa0399447dfb2cc68eb1e96b7f7b0d260941c34c0e73fe114584ee7a27ce 443
-order 516
-module fn fn.wasm sha256:cb1837d87bd0e6e88cbc695ab841a271711289f072ad524a7ccee6b19519eea1 2389 kind=1
+span sha256:260fd240caa2621d3d3b68588c1bff31fd760227ea6d14fe085b7f21ae474f05 549
+order 517
+module fn fn.wasm sha256:3f2e3d23e8db7973737f10e955db8c0c0a2026be93d432ed04c6ab4419d93601 2534 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "greater-than"
 leaf fn 3 "less-than"
-leaf fn 4 "def"
+leaf fn 4 "shift"
 leaf fn 5 "vs.macros/-kw-is?"
 leaf fn 6 "str"
 leaf fn 7 ":"
 leaf fn 8 "vs.macros/-strict-eq"
-leaf fn 9 "shift"
-leaf fn 10 "macro"
+leaf fn 9 "macro"
+leaf fn 10 "def"
+leaf fn 11 "vs.macros/-agg-closure-names?"
 inline vs.macros/-agg-kind-is?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

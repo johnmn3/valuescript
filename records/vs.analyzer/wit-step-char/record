@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-step-char
 source src/vs/analyzer.vs
 span sha256:d4479b8d0c88bedd7a2730adc81655420861148970169dd3e689b2d7762620a8 155
-order 903
+order 904
 module fn fn.wasm sha256:6d3002567fa6290d56d5d0ba9b0201582ced25c6cb1a15c9f6418d3f01891e7f 910 kind=1
 leaf fn 0 "charCodeAt"
 leaf fn 1 "values-equal"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-seq-sym
 source src/vs/analyzer.vs
 span sha256:df04baa3ef8ea642c0f9a6535b088fb3ccc3d16be7a4a1bd928d2976369c5a2d 62
-order 1062
+order 1063
 module fn fn.wasm sha256:1203998231d2595ea6c33ea419c65aae2212bb41753c22391497670aecff2083 368 kind=1
 leaf fn 0 "vs.cljs.seq"
 leaf fn 1 "vs.reader-host/sym"

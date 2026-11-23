@@ -45,9 +45,11 @@ vs-pos 1 relative
 2540 2 16 17 16 57
 2547 2 9 9 30 27
 2549 2 17 17 17 50 and
+2553 2 -48 65 -48 79
 2725 2 17 36 17 48
 2736 2 17 31 17 49
-2817 2 17 17 17 50 and
+2817 2 -48 65 -48 79
+2825 2 17 17 17 50 and
 2905 2 9 9 30 27
 2907 2 18 32 19 71
 2942 2 18 13 19 72 vs.analyzer/vs-compile-error!
@@ -59,8 +61,6 @@ vs-pos 1 relative
 3127 2 21 32 23 89
 3146 2 23 52 23 79 vs.analyzer/wm-export-names
 3575 2 23 37 23 84 vs.analyzer/vs-join-names
-4014 2 -47 26 -47 33
-4024 2 23 37 23 84 vs.analyzer/vs-join-names
 4026 2 21 32 23 89
 4045 2 21 13 23 90 vs.analyzer/vs-compile-error!
 4060 2 9 9 30 27
@@ -68,12 +68,8 @@ vs-pos 1 relative
 4076 2 9 9 30 27
 4077 2 25 41 25 55
 4112 2 25 27 25 73 vs.analyzer/vs-types-eq?
-4114 2 25 56 25 72
+4114 2 -47 34 -47 83
 4149 2 25 27 25 73 vs.analyzer/vs-types-eq?
-4708 2 -47 41 -47 78
-4716 2 25 27 25 73 vs.analyzer/vs-types-eq?
-4718 2 -47 34 -47 83
-4726 2 25 27 25 73 vs.analyzer/vs-types-eq?
 4741 2 25 22 25 121 and
 4827 2 25 88 25 102
 4862 2 25 74 25 120 vs.analyzer/vs-types-eq?

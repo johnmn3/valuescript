@@ -3,7 +3,7 @@ vs-pos 1 relative
 347 2 2 3 3 89
 352 2 2 18 2 25 vs.macros/-acc0
 359 2 2 3 3 89
-380 2 0 11 0 90
+380 2 -17 37 -17 56 vs.macros/-val-eq
 413 2 3 5 3 88
 415 2 3 24 3 31
 421 2 3 47 3 66 vs.macros/-leg-code

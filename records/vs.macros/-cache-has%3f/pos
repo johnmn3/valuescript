@@ -1,6 +1,12 @@
 == fn
 vs-pos 1 relative
 341 2 2 24 2 34
-352 2 2 13 2 35
-359 2 2 3 2 36 vs.macros/-truthy?
-821 0 0 0 0 0
+535 2 2 13 2 35
+542 2 2 3 2 36 vs.macros/-truthy?
+611 2 -15 67 -15 80
+613 2 2 3 2 36 vs.macros/-truthy?
+783 2 -4 142 -4 164 vs.macros/-make-vector
+787 2 2 3 2 36 vs.macros/-truthy?
+788 2 -4 75 -4 141
+1002 2 2 3 2 36 vs.macros/-truthy?
+1004 0 0 0 0 0

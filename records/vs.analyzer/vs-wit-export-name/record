@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wit-export-name
 source src/vs/analyzer.vs
 span sha256:f90af2963826cfcbc21c03c0a5afaa153bb70e1d74840aead7857df8f21187b5 555
-order 796
+order 797
 module fn fn.wasm sha256:9d52098147a08efa6bdd5efdcf11f1154082ab3f0fead5d874028aaefb485aca 3880 kind=1
 leaf fn 0 "@"
 leaf fn 1 "identity"

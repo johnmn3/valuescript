@@ -1,23 +1,17 @@
 == fn
 vs-pos 1 relative
 339 2 2 7 2 25 vs.analyzer/rd-name-ok?
-535 2 -140 41 -140 99 vs.analyzer/f6-direct-is-sym?
-546 2 2 7 2 25 vs.analyzer/rd-name-ok?
 848 2 2 3 2 111
 850 2 2 30 2 48 vs.analyzer/rd-name-ok?
 1359 2 -3 11 -3 61
 1361 2 2 53 2 71 vs.analyzer/rd-name-ok?
 1870 2 2 49 2 97
 1872 2 2 72 2 90 vs.analyzer/rd-name-ok?
-2063 2 -63 24 -63 40
-2067 2 2 72 2 90 vs.analyzer/rd-name-ok?
-2068 2 -20 23 -20 84 vs.analyzer/f6-direct-is-sym?
-2079 2 2 72 2 90 vs.analyzer/rd-name-ok?
-2218 2 -21 21 -21 55 vs.analyzer/f6-row-call?
-2222 2 2 72 2 90 vs.analyzer/rd-name-ok?
+1970 2 -69 13 -69 63
+2218 2 -27 17 -27 38
+2222 2 -69 13 -69 63
+2300 2 2 72 2 90 vs.analyzer/rd-name-ok?
 2301 2 2 49 2 97
 2307 2 -3 11 -3 61
 2313 2 2 3 2 111
-2314 2 -31 5 -13 19
-2318 2 2 3 2 111
 2319 0 0 0 0 0

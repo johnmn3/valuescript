@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-syntax-quote-expand
 source src/vs/analyzer.vs
 span sha256:88aa1ff1151fd8dd98afd8914ba7741df4ce90e34083e214adcbc0f8f4a21b14 97
-order 707
+order 708
 module fn fn.wasm sha256:80c25c1a98899f54d31aa3d8727ec105a048c6398e9c0c2c5093308b1f7ab8aa 394 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/sq-expand"

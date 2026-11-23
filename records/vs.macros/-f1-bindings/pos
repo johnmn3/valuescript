@@ -13,14 +13,12 @@ vs-pos 1 relative
 819 2 5 42 5 93
 821 2 5 61 5 68
 827 2 5 69 5 87 vs.macros/-f1-put
-978 2 -10 69 -10 99
-991 2 5 69 5 87 vs.macros/-f1-put
 1036 2 5 42 5 93
 1070 2 5 18 5 94
 1071 2 5 9 6 95
 1073 2 6 55 6 72 vs.macros/-f1-put
-1088 2 -9 66 -9 94
-1177 2 6 55 6 72 vs.macros/-f1-put
+1179 2 -12 34 -12 83 vs.macros/-make-vector
+1192 2 6 55 6 72 vs.macros/-f1-put
 1237 2 6 44 6 80 vs.macros/-acc-push
 1250 2 6 33 6 86 vs.macros/-acc-push
 1263 2 6 22 6 91 vs.macros/-acc-push

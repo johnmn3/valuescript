@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-bound-text
 source src/vs/analyzer.vs
 span sha256:2c12ca56c3974aa0e76f257d25cdb2b6ace6aedfc9ebb60be0207b69d1b38773 237
-order 766
+order 767
 module fn fn.wasm sha256:4259c177da207bf416ce6c8f534d085e0a355b49817a7e5969b53f9ebab48d81 772 kind=1
 leaf fn 0 ""
 leaf fn 1 "subs"
