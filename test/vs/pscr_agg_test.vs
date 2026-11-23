@@ -184,9 +184,13 @@
       (is (= 103 (count m2)))
       (is (= (get m2 "oslo") [-2 12 9 3]))))
   (testing "deopt after 413 keys, then 100 generic assoc! on the promoted nodes, flush, ="
-    (let [lines (concat (lines-of 413) [["oslo" 12.0]])
-          promoted (fold-chunk lines)
-          generic (generic-fold lines)
+    ;; the rows as PAIRS (fold-pairs / generic-pairs): the 414th row is the pair ["oslo" 12.0], which row-of cannot read —
+    ;; written over (concat (lines-of 413) [["oslo" 12.0]]) with fold-chunk, row-of met that vector and
+    ;; (str/index-of ["oslo" 12.0] ";") threw ClassCastException "cannot cast object", as Clojure's .indexOf of a
+    ;; non-CharSequence does — the wall of this file on CP17 (C11, 2026-11-23: form-boundary bisection, then the row alone)
+    (let [lines (concat (map row-of (lines-of 413)) [["oslo" 12.0]])
+          promoted (fold-pairs lines)
+          generic (generic-pairs lines)
           touched (reduce (fn [mm i] (assoc mm (str "k" i) [0 0 0 0])) promoted (range 100))
           gtouched (reduce (fn [mm i] (assoc mm (str "k" i) [0 0 0 0])) generic (range 100))]
       (is (= generic promoted) "the mid-fold deopt promotes what the table holds")
@@ -206,8 +210,14 @@
     (assoc! acc name [t t t 1])))
 (defn perm-fold [lines] (persistent! (reduce perm-step (transient {}) (map row-of lines))))
 (deftest permuted-operand-upd
-  (is (= {"oslo" [12 -2 9 3]} (perm-fold sample-lines))
-      "fields swap cleanly: operands were all read before any store"))
+  ;; the answer Clojure gives: oslo 5 → [5 5 5 1]; 9 → [5 5 9 2] (fields 0 and 1 swap, both 5); -2 → [5 5 9 3]. The row
+  ;; before (C11, 2026-11-23) expected {"oslo" [12 -2 9 3]} — a min/sum answer, and one key of three — where the fold
+  ;; answered exactly this map, as the generic spelling does
+  (is (= {"oslo" [5 5 9 3] "bergen" [3 3 7 2] "troms" [0 0 0 1]} (perm-fold sample-lines))
+      "fields swap cleanly: operands were all read before any store")
+  (is (= (persistent! (reduce (fn [a r] (perm-step a r)) (transient {}) (map row-of sample-lines)))
+         (perm-fold sample-lines))
+      "the fused fold answers the generic spelling's map"))
 
 ;; an overflowing operand inside try: checked + throws, and the fold's
 ;; frame is closed by the finally — a later fold is unaffected, and the
