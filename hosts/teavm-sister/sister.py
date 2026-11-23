@@ -141,14 +141,9 @@ class Sister:
         c.wasm_reference_types = True
         c.wasm_tail_call = True
         c.wasm_multi_memory = True
-        c.max_wasm_stack = 64 * 2 ** 20
+        c.max_wasm_stack = 2 * 2 ** 20   # the C API caps it at its async stack (2 MiB); 64 MiB panicked in engine creation
         if os.environ.get("SISTER_SERIAL_COMPILE"):
             c.parallel_compilation = False
-        if os.environ.get("SISTER_CACHE", "1") != "0":
-            try:
-                c.cache = True
-            except Exception as e:  # noqa: BLE001
-                say("cache off:", e)
         return w.Engine(c)
 
     def load(self):
@@ -158,8 +153,18 @@ class Sister:
         say("read", len(b), "bytes;", len(self.base["types"]), "types;", self.base["imported_funcs"], "imported funcs")
         self.eng = self.engine()
         self.store = w.Store(self.eng)
-        self.module = w.Module(self.eng, b)
-        say("compiled in %.1fs" % (time.time() - t))
+        # the image compiled once, serialized beside it (<image>.py.cwasm, this engine's config): wasmtime's compile of
+        # a TeaVM image is minutes and gigabytes — a run deserializes it in seconds
+        cw = self.path + ".py.cwasm"
+        if os.path.exists(cw) and os.path.getmtime(cw) >= os.path.getmtime(self.path):
+            self.module = w.Module.deserialize_file(self.eng, cw)
+            say("deserialized %s in %.1fs" % (cw, time.time() - t))
+        else:
+            self.module = w.Module(self.eng, b)
+            say("compiled in %.1fs" % (time.time() - t))
+            open(cw + ".tmp", "wb").write(self.module.serialize())
+            os.rename(cw + ".tmp", cw)
+            say("serialized to " + cw)
         self.req = self._mem_requirements(b)
 
     def _mem_requirements(self, b):
@@ -472,8 +477,16 @@ def main(argv):
         if argv[i] == "--":
             rest = argv[i + 1:]
             break
+        if argv[i] == "--precompile":
+            opts["--precompile"] = "1"
+            i += 1
+            continue
         opts[argv[i]] = argv[i + 1]
         i += 2
+    if opts.get("--precompile"):
+        s = Sister(os.path.abspath(path))
+        s.load()
+        return 0
     s = Sister(os.path.abspath(path), int(opts["--region-mb"]), opts["--snap"], opts["--body"],
                os.path.abspath(opts["--file-root"]) if opts["--file-root"] else None)
     s.load()
