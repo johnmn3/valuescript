@@ -5,17 +5,17 @@
  *   vs-embed-native [--so <image.so>] [--symtab <file>] [--exec-load abi] --dir <host>::<guest> [--dir …]
  *                   <image.wasm> <argv…>
  *
- * The image is the native shared object of <image.wasm> — `vs-engine build <image.wasm>`'s, found by the engine's
- * cache law (vs-engine key; --so names one instead). It runs on its own OS thread (the session thread) under vs-load's
+ * The image is the native shared object of <image.wasm> — `vs-aot --build <image.wasm>`'s, found (or built) by the
+ * launcher's cache law (--so names one instead). It runs on its own OS thread (the session thread) under vs-load's
  * WASI, its fd 0 this embedder's: the READ POINT (ABI §1). A request on our stdin is `<op> <id> <n>\n` + n bytes;
  * `eval load inst stat dump quit` are moved to the image's fd 0 unchanged and its rows to our stdout unchanged; the
  * loader's ops are this embedder's (ABI §6): ecall, call, spawn, xcall, kload, kcall, kecall — rows L, R, X, D, the
  * same text as vs-embed's (timing fields aside).
  *
  * A record (a session module m<k>.wasm, or a kernel record) is compiled natively at its load: the bytes' sha256 and the
- * toolchain id give the vs-engine cache key; a miss is emitted to C by the resident emitter (a child process of this
+ * toolchain id give vs-aot's cache key; a miss is emitted to C by the resident emitter (a child process of this
  * binary, `--emitd`, hosting Endive's parser + ModC in one JVM through JNI — no JVM start per record), compiled by cc
- * with vs-engine's flags into <cache>/<key>/m.so, then dlopen'd. Each import resolves by ABI §3's rule, in order:
+ * with vs-aot's flags into <cache>/<key>/<host>.<recipe8>/module.so, then dlopen'd. Each import resolves by ABI §3's rule, in order:
  * env.memory the image's memory; `c.<name>` the image's export <name>; any other `<mod>.<name>` the image's export of
  * that whole name, else its leg row in the sealed symtab → the image's `f<index>`; a leaf global `l.<leaf>` through the
  * image's ThreadUnsafeLoadScratch and vs.load.intern when it has them; a function nothing supplies a named trap stub
@@ -108,7 +108,7 @@ static uint8_t *read_file(const char *path, size_t *n) {
   return b;
 }
 
-/* ── SHA-256 (FIPS 180-4), for the vs-engine cache key of a record's bytes ─────────────────────────────────────── */
+/* ── SHA-256 (FIPS 180-4), for vs-aot's cache key of a record's bytes ─────────────────────────────────────── */
 typedef struct { uint32_t h[8]; uint64_t len; uint8_t buf[64]; size_t n; } sha256_t;
 static const uint32_t SHA_K[64] = {
   0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01,
@@ -161,24 +161,42 @@ static void sha_hex(sha256_t *s, char out[65]) {
   out[64] = 0;
 }
 
-/* ── the toolchain: vs-engine's cache law and its emitter, kept resident ─────────────────────────────────────────── */
-static char engine_path[4096];            /* vs-engine (default: the one beside this source, VSEN_AOT_DIR) */
-static char aot_dir[4096];                /* its directory: vsmod.h, for cc -I */
-static char cache_dir[4096];              /* VS_ENGINE_CACHE, else ~/.cache/vs-native */
-static char tid[80];                      /* the toolchain id (vs-engine --toolchain-id) */
+/* ── the toolchain: vs-aot's cache law (`vs-aot --law`) and the module compiler, kept resident ─────────────────── */
+static char engine_path[4096];            /* vs-aot (default: beside this executable; aot/build.c makes both) */
+static char self_dir[4096];               /* this executable's directory: vs-aot, modc/, jar.path (aot/build.c) */
+static char aot_dir[4096];                /* the sources: vsmod.h, for cc -I (VSEN_AOT_DIR) */
+static char cache_dir[4096];              /* vs-aot's cache */
+static char hostrecipe[160];              /* <host>.<recipe8>: where an object lives under its key */
+static char tid[80];                      /* the toolchain id */
 static const char *cc_bin;
 static pid_t emitd_pid;
 static FILE *emitd_in, *emitd_out;
 static pthread_mutex_t emit_mu = PTHREAD_MUTEX_INITIALIZER;
 static long build_seq;
 
-static int run_capture(const char *cmd, char *out, size_t cap) {
-  FILE *p = popen(cmd, "r");
-  if (!p) return -1;
-  size_t n = fread(out, 1, cap - 1, p);
+/* run argv (no shell), its stdout into out (trailing newlines and spaces trimmed); its exit status, -1 when it
+ * cannot start; stderr is inherited (vs-aot reports a build's progress there) */
+static int run_capture(char *const argv[], char *out, size_t cap) {
+  int pfd[2];
+  pid_t pid;
+  if (pipe(pfd)) return -1;
+  posix_spawn_file_actions_t fa;
+  posix_spawn_file_actions_init(&fa);
+  posix_spawn_file_actions_adddup2(&fa, pfd[1], 1);
+  posix_spawn_file_actions_addclose(&fa, pfd[0]);
+  int rc = posix_spawnp(&pid, argv[0], &fa, NULL, argv, environ);
+  posix_spawn_file_actions_destroy(&fa);
+  close(pfd[1]);
+  if (rc) { close(pfd[0]); return -1; }
+  size_t n = 0;
+  ssize_t r;
+  while (n < cap - 1 && (r = read(pfd[0], out + n, cap - 1 - n)) > 0) n += (size_t) r;
+  close(pfd[0]);
   out[n] = 0;
   while (n && (out[n - 1] == '\n' || out[n - 1] == ' ')) out[--n] = 0;
-  return pclose(p);
+  int st = -1;
+  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  return WIFEXITED(st) ? WEXITSTATUS(st) : -1;
 }
 static int find_on_path(const char *name, char *out, size_t cap) {
   const char *p = getenv("PATH");
@@ -207,21 +225,36 @@ static int libjvm_path(char *out, size_t cap) {
   return access(out, R_OK) == 0;
 }
 static void toolchain_init(const char *self) {
-  if (!engine_path[0]) snprintf(engine_path, sizeof engine_path, "%s/vs-engine", VSEN_AOT_DIR);
-  snprintf(aot_dir, sizeof aot_dir, "%s", engine_path);
-  char *s = strrchr(aot_dir, '/');
-  if (s) *s = 0; else snprintf(aot_dir, sizeof aot_dir, ".");
-  const char *c = getenv("VS_ENGINE_CACHE");
-  if (c && *c) snprintf(cache_dir, sizeof cache_dir, "%s", c);
-  else snprintf(cache_dir, sizeof cache_dir, "%s/.cache/vs-native", getenv("HOME") ? getenv("HOME") : "/tmp");
+  {
+    ssize_t k = readlink("/proc/self/exe", self_dir, sizeof self_dir - 1);
+    if (k <= 0) die("cannot find this executable's directory");
+    self_dir[k] = 0;
+    char *sl = strrchr(self_dir, '/');
+    if (sl) *sl = 0;
+  }
+  if (!engine_path[0]) snprintf(engine_path, sizeof engine_path, "%s/vs-aot", self_dir);
+  snprintf(aot_dir, sizeof aot_dir, "%s", VSEN_AOT_DIR);
   cc_bin = getenv("CC") && *getenv("CC") ? getenv("CC") : "cc";
-  char cmd[8400];
-  snprintf(cmd, sizeof cmd, "'%s' --toolchain-id", engine_path);
-  if (run_capture(cmd, tid, sizeof tid) != 0 || strlen(tid) != 64) die("vs-engine --toolchain-id failed (the record toolchain)");
-  /* the resident emitter: this binary again, `--emitd <classpath> <libjvm>`, a JVM hosting ModC through JNI */
-  char cp[16384], jvm[4096];
-  snprintf(cp, sizeof cp, "%s/.toolchain/modc-%s:%s/.toolchain/lib/wasm-1.2.0.jar:%s/.toolchain/lib/runtime-1.2.0.jar",
-           cache_dir, tid, cache_dir, cache_dir);
+  /* the cache law, vs-aot's own: so a record this embedder builds is the object vs-aot would find, and back */
+  char law[8400], *a1, *a2;
+  char *lav[] = {engine_path, "--law", NULL};
+  if (run_capture(lav, law, sizeof law) != 0 || !(a1 = strchr(law, '\n')) || !(a2 = strchr(a1 + 1, '\n')))
+    die("vs-aot --law failed (the record toolchain)");
+  *a1 = 0;
+  *a2 = 0;
+  snprintf(tid, sizeof tid, "%s", law);
+  snprintf(cache_dir, sizeof cache_dir, "%s", a1 + 1);
+  snprintf(hostrecipe, sizeof hostrecipe, "%s", a2 + 1);
+  if (strlen(tid) != 64) die("vs-aot --law gave no toolchain id");
+  /* the resident emitter: this binary again, `--emitd <classpath> <libjvm>`, a JVM hosting ModC through JNI; the
+   * module compiler's classes and the pinned jar are aot/build.c's, beside this executable */
+  char cp[16384], jvm[4096], jarp[4200], jar[4096] = "";
+  snprintf(jarp, sizeof jarp, "%s/jar.path", self_dir);
+  FILE *jf = fopen(jarp, "r");
+  if (!jf || !fgets(jar, sizeof jar, jf)) die("no jar.path beside this executable (aot/build.c writes it)");
+  fclose(jf);
+  jar[strcspn(jar, "\r\n")] = 0;
+  snprintf(cp, sizeof cp, "%s/modc:%s", self_dir, jar);
   if (!libjvm_path(jvm, sizeof jvm)) die("no libjvm.so (JAVA_HOME, or java on PATH) for the resident emitter");
   int pin[2], pout[2];
   if (pipe(pin) || pipe(pout)) die("pipe");
@@ -241,8 +274,10 @@ static void toolchain_init(const char *self) {
 }
 
 /* A record's native build, in two halves so a request's records compile side by side: the begin hashes the bytes
- * (the cache key: sha256("toolchain:<id>\nmodule:<sha256>\n"), vs-engine's), and on a miss emits the C through the
- * resident emitter and starts cc; the end waits for cc and publishes <cache>/<key>/m.so by one rename. Times in ns. */
+ * (the cache key: sha256("toolchain:<id>\nmodule:<sha256>\n"), vs-aot's), and on a miss emits the C through the
+ * resident emitter and starts cc; the end waits for cc and publishes <cache>/<key>/<host>.<recipe8>/module.so — the
+ * object vs-aot would build and find — by one rename. (The C is one file here, split 8 in vs-aot: the object's
+ * behaviour is the same; the universal C directory <key>/c is vs-aot's alone.) Times in ns. */
 typedef struct { long long emit_ns, cc_ns; int hit; char sha[65]; } build_t;
 typedef struct {
   build_t bt;
@@ -262,8 +297,8 @@ static void rb_begin(const uint8_t *b, size_t n, bjob_t *j) {
   sha_init(&s);
   sha_add(&s, key_in, strlen(key_in));
   sha_hex(&s, key);
-  snprintf(j->dir, sizeof j->dir, "%s/%s", cache_dir, key);
-  snprintf(j->so, sizeof j->so, "%s/m.so", j->dir);
+  snprintf(j->dir, sizeof j->dir, "%s/%s/%s", cache_dir, key, hostrecipe);
+  snprintf(j->so, sizeof j->so, "%s/module.so", j->dir);
   j->bt.hit = access(j->so, R_OK) == 0;
   if (j->bt.hit) return;
   pthread_mutex_lock(&emit_mu);
@@ -273,7 +308,7 @@ static void rb_begin(const uint8_t *b, size_t n, bjob_t *j) {
   if (mkdir(j->tmp, 0777) && errno != EEXIST) { j->why = strdup("build: cannot make its directory"); return; }
   snprintf(in, sizeof in, "%s/m.wasm", j->tmp);
   snprintf(cfile, sizeof cfile, "%s/m.c", j->tmp);
-  snprintf(j->tso, sizeof j->tso, "%s/m.so", j->tmp);
+  snprintf(j->tso, sizeof j->tso, "%s/module.so", j->tmp);
   FILE *f = fopen(in, "wb");
   if (!f || fwrite(b, 1, n, f) != n) { if (f) fclose(f); j->why = strdup("build: cannot write the module"); return; }
   fclose(f);
@@ -290,7 +325,7 @@ static void rb_begin(const uint8_t *b, size_t n, bjob_t *j) {
   for (char *p = ans; *p; p++) if (*p == '\n') *p = 0;
   if (strncmp(ans, "ok", 2)) { if (asprintf(&j->why, "emit: %s", ans) < 0) j->why = strdup("emit"); return; }
   unlink(in);
-  /* cc, vs-engine's recipe (its CFLAGS, -lm) in one invocation: compile and link */
+  /* cc, vs-aot's recipe (its compile flags, -shared, -lm) in one invocation: compile and link */
   char inc[4200];
   snprintf(inc, sizeof inc, "-I%s", aot_dir);
   char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-o", j->tso, cfile, "-lm", NULL};
@@ -307,6 +342,12 @@ static char *rb_end(bjob_t *j) {
   char cfile[4500];
   snprintf(cfile, sizeof cfile, "%s/m.c", j->tmp);
   unlink(cfile);
+  {
+    char kd[4500];
+    snprintf(kd, sizeof kd, "%s", j->dir);
+    char *sl = strrchr(kd, '/');
+    if (sl) { *sl = 0; mkdir(kd, 0777); }   /* <cache>/<key> */
+  }
   if (rename(j->tmp, j->dir)) { unlink(j->tso); rmdir(j->tmp); }   /* another build published first: the same .so */
   return access(j->so, R_OK) == 0 ? NULL : strdup("build: no shared object");
 }
@@ -469,7 +510,7 @@ static void *emitd_thread(void *arg) {
   return NULL;
 }
 static int emitd_main(const char *cp, const char *jvm) {
-  /* the session's JVM options are the session's (proxy settings, diagnostics): ModC is run as vs-engine runs it */
+  /* the session's JVM options are the session's (proxy settings, diagnostics): ModC is run as vs-aot runs it */
   unsetenv("JAVA_TOOL_OPTIONS");
   unsetenv("_JAVA_OPTIONS");
   unsetenv("JDK_JAVA_OPTIONS");
@@ -1647,22 +1688,19 @@ int main(int argc, char **argv) {
     else break;
   }
   if (i >= argc || !ndirs) {
-    fprintf(stderr, "usage: vs-embed-native [--so <image.so>] [--symtab <file>] [--engine <vs-engine>] [--exec-load abi]"
+    fprintf(stderr, "usage: vs-embed-native [--so <image.so>] [--symtab <file>] [--engine <vs-aot>] [--exec-load abi]"
                     " --dir <host>::<guest> [--dir …] <image.wasm> <argv…>\n");
     return 2;
   }
   const char *image = argv[i];
   long long t0 = now_ns();
   toolchain_init(argv[0]);
-  /* the image's native build: --so, else the engine's cache law for <image.wasm> */
+  /* the image's native build: --so, else vs-aot --build <image.wasm> (found, or built: the builder's is 204 s) */
   char sop[4500];
   if (!so) {
-    char cmd[9000], key[200];
-    snprintf(cmd, sizeof cmd, "'%s' key '%s'", engine_path, image);
-    if (run_capture(cmd, key, sizeof key) != 0 || strlen(key) != 64) die("vs-engine key failed for the image");
-    snprintf(sop, sizeof sop, "%s/%s/m.so", cache_dir, key);
-    if (access(sop, R_OK)) {
-      fprintf(stderr, "vs-embed-native: no native build of %s at %s (vs-engine build %s, or --so)\n", image, sop, image);
+    char *bav[] = {engine_path, "--build", (char *) image, NULL};
+    if (run_capture(bav, sop, sizeof sop) != 0 || access(sop, R_OK)) {
+      fprintf(stderr, "vs-embed-native: no native build of %s (vs-aot --build failed; or name one with --so)\n", image);
       return 1;
     }
     so = sop;

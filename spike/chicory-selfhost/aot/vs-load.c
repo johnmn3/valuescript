@@ -877,7 +877,7 @@ int main(int argc, char **argv) {
   for (int k = 0; k < 3; k++) FD[k] = (wfd) {1, k, 0, 0};
   int a = 1;
   /* --or-exec <argv...> --: a refusal before the guest's first instruction execs that argv in this process's place
-   * (vs-engine passes the wasmtime call it was given), so a module the native tier cannot load still runs — one
+   * (a launcher passes the wasmtime call it was given), so a module the native tier cannot load still runs — one
    * process, its exit code and signals the caller's, nothing of the guest run twice */
   char **or_exec = 0;
   if (a < argc && !strcmp(argv[a], "--or-exec")) {

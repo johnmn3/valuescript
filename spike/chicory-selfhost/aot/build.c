@@ -1,0 +1,227 @@
+/*
+ * aot/build.c — builds the native toolchain's executables, in C (operator, 2026-11-23: "I don't want any bash or
+ * python in our pipeline"; it replaces the bash aot/build). No shell runs: every child is spawned with its own argv.
+ *
+ *   cc -o <aot>/out/build <aot>/build.c && <aot>/out/build
+ *
+ * The executable finds the sources as its own directory's parent (<aot>/out/build → <aot>), and writes beside itself:
+ *   vs-load          the native loader (vs-load.c, -rdynamic: modules link against its vs_* at dlopen)
+ *   vs-aot           the universal launcher and the native build (vs-aot.c; the sources' path compiled in)
+ *   vs-interp        the interpreter tier (vs-interp.c + one adapter pair per signature of vs-interp.sigs, generated
+ *                    by the module compiler: java spike.modc.Adapters emit)
+ *   vs-embed-native  the dynamic-link ABI's dev protocol over native modules (vs-embed-native.c; JNI: a JDK's headers)
+ *   test-run         the native tiers' conformance cases (test/run.c), against wasmtime
+ *   embed-ab         the dev protocol's A/B, vs-embed-native against vs-embed (test/embed/ab.c)
+ *   modc/            the module compiler's classes (every .java in emit-c/spike/modc), compiled against the pinned Endive jar
+ *                    (`vs-aot --jar` fetches and checks it once)
+ * CC (default cc), JAVA, JAVAC (default java, javac on PATH). A step that fails prints its log and exits 1.
+ */
+#define _GNU_SOURCE
+#include <dirent.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <limits.h>
+#include <spawn.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#if defined(__APPLE__)
+  #include <mach-o/dyld.h>
+  #define JNI_OS "darwin"
+#else
+  #define JNI_OS "linux"
+#endif
+
+extern char **environ;
+static char AOT[PATH_MAX], OUT[PATH_MAX];
+
+static const char *env_or(const char *k, const char *d) { const char *v = getenv(k); return v && *v ? v : d; }
+
+/* spawn argv; its stdout to `out_path` when given (else inherited), its stderr to `log` (truncated first) */
+static int run(char *const argv[], const char *log, const char *out_path, int without_java_opts) {
+  posix_spawn_file_actions_t fa;
+  pid_t pid;
+  int st;
+  char **env = environ;
+  posix_spawn_file_actions_init(&fa);
+  posix_spawn_file_actions_addopen(&fa, 2, log, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+  if (out_path) posix_spawn_file_actions_addopen(&fa, 1, out_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+  if (without_java_opts) {
+    size_t n = 0, k = 0;
+    while (environ[n]) n++;
+    env = calloc(n + 1, sizeof *env);
+    for (size_t i = 0; i < n; i++)
+      if (strncmp(environ[i], "JAVA_TOOL_OPTIONS=", 18) && strncmp(environ[i], "_JAVA_OPTIONS=", 14)) env[k++] = environ[i];
+  }
+  fflush(stdout);
+  if (posix_spawnp(&pid, argv[0], &fa, 0, argv, env) != 0) {
+    fprintf(stderr, "build: cannot run %s\n", argv[0]);
+    return 0;
+  }
+  posix_spawn_file_actions_destroy(&fa);
+  while (waitpid(pid, &st, 0) < 0)
+    if (errno != EINTR) return 0;
+  if (env != environ) free(env);
+  return WIFEXITED(st) && WEXITSTATUS(st) == 0;
+}
+
+static void fail(const char *what, const char *log) {
+  char b[4096];
+  size_t n;
+  FILE *f = fopen(log, "r");
+  fprintf(stderr, "build: %s failed; %s:\n", what, log);
+  if (f) {
+    while ((n = fread(b, 1, sizeof b, f)) > 0) fwrite(b, 1, n, stderr);
+    fclose(f);
+  }
+  exit(1);
+}
+
+/* cc <AOT>/<srcrel>.c into <OUT>/<name> */
+static void cc_as(const char *name, const char *srcrel, char *const extra[], int nextra) {
+  char outp[PATH_MAX + 32], src[PATH_MAX + 64], log[PATH_MAX + 32], inc[PATH_MAX + 8], inco[PATH_MAX + 8];
+  char *argv[48];
+  int a = 0;
+  snprintf(outp, sizeof outp, "%s/%s", OUT, name);
+  snprintf(src, sizeof src, "%s/%s.c", AOT, srcrel);
+  snprintf(log, sizeof log, "%s/cc-%s.log", OUT, name);
+  snprintf(inc, sizeof inc, "-I%s", AOT);
+  snprintf(inco, sizeof inco, "-I%s", OUT);
+  argv[a++] = (char *) env_or("CC", "cc");
+  argv[a++] = "-O2";
+  argv[a++] = "-Wall";
+  argv[a++] = inc;
+  argv[a++] = inco;
+  for (int k = 0; k < nextra; k++) argv[a++] = extra[k];
+  argv[a++] = "-o";
+  argv[a++] = outp;
+  argv[a++] = src;
+  argv[a++] = "-ldl";
+  argv[a++] = "-lpthread";
+  argv[a++] = "-lm";
+  argv[a] = 0;
+  if (!run(argv, log, 0, 0)) fail(name, log);
+}
+static void cc(const char *name, char *const extra[], int nextra) { cc_as(name, name, extra, nextra); }
+
+static long size_of(const char *name) {
+  char p[PATH_MAX + 32];
+  struct stat st;
+  snprintf(p, sizeof p, "%s/%s", OUT, name);
+  return stat(p, &st) == 0 ? (long) st.st_size : -1;
+}
+
+int main(int argc, char **argv) {
+  char self[PATH_MAX], *slash, log[PATH_MAX + 32], jar[PATH_MAX], jarfile[PATH_MAX + 32], aotdef[PATH_MAX + 32],
+       vsendef[PATH_MAX + 32], modc[PATH_MAX + 32], modcsrc[PATH_MAX + 32], sigs[PATH_MAX + 32], hdr[PATH_MAX + 32];
+  (void) argc;
+#if defined(__APPLE__)
+  { char q[PATH_MAX]; uint32_t sz = sizeof q; if (_NSGetExecutablePath(q, &sz) != 0 || !realpath(q, self)) return 1; }
+#else
+  { ssize_t r = readlink("/proc/self/exe", self, sizeof self - 1); if (r <= 0) { perror("build: /proc/self/exe"); return 1; } self[r] = 0; }
+#endif
+  (void) argv;
+  slash = strrchr(self, '/');
+  *slash = 0;
+  snprintf(OUT, sizeof OUT, "%s", self);
+  slash = strrchr(self, '/');
+  *slash = 0;
+  snprintf(AOT, sizeof AOT, "%s", self);
+
+  /* the loader, then the launcher (its sources' path compiled in) */
+  { char *x[] = {"-rdynamic"}; cc("vs-load", x, 1); }
+  snprintf(aotdef, sizeof aotdef, "-DVS_AOT_DIR=\"%s\"", AOT);
+  { char *x[] = {aotdef, "-Wno-format-truncation"}; cc("vs-aot", x, 2); }
+
+  /* the pinned Endive jar, through the launcher (one fetch and pin check for every tool) */
+  {
+    char va[PATH_MAX + 32];
+    snprintf(va, sizeof va, "%s/vs-aot", OUT);
+    snprintf(log, sizeof log, "%s/jar.log", OUT);
+    snprintf(jarfile, sizeof jarfile, "%s/jar.path", OUT);
+    char *x[] = {va, "--jar", 0};
+    if (!run(x, log, jarfile, 0)) fail("vs-aot --jar", log);
+    FILE *f = fopen(jarfile, "r");
+    if (!f || !fgets(jar, sizeof jar, f)) fail("reading the jar's path", jarfile);
+    fclose(f);
+    jar[strcspn(jar, "\r\n")] = 0;
+  }
+
+  /* the module compiler's classes */
+  {
+    char *x[64];
+    int a = 0;
+    DIR *d;
+    struct dirent *e;
+    snprintf(modc, sizeof modc, "%s/modc", OUT);
+    snprintf(modcsrc, sizeof modcsrc, "%s/../emit-c/spike/modc", AOT);
+    mkdir(modc, 0755);
+    x[a++] = (char *) env_or("JAVAC", "javac");
+    x[a++] = "-nowarn";
+    x[a++] = "-encoding";
+    x[a++] = "UTF-8";
+    x[a++] = "-cp";
+    x[a++] = jar;
+    x[a++] = "-d";
+    x[a++] = modc;
+    d = opendir(modcsrc);
+    if (!d) { perror(modcsrc); return 1; }
+    while ((e = readdir(d)) != 0 && a < 62) {
+      size_t L = strlen(e->d_name);
+      if (L > 5 && !strcmp(e->d_name + L - 5, ".java")) {
+        char *p = malloc(strlen(modcsrc) + L + 2);
+        sprintf(p, "%s/%s", modcsrc, e->d_name);
+        x[a++] = p;
+      }
+    }
+    closedir(d);
+    x[a] = 0;
+    snprintf(log, sizeof log, "%s/javac.log", OUT);
+    if (!run(x, log, 0, 1)) fail("javac of the module compiler", log);
+  }
+
+  /* the interpreter tier: its adapters from the module compiler, then the C */
+  {
+    char cp[2 * PATH_MAX + 8];
+    snprintf(cp, sizeof cp, "%s:%s", modc, jar);
+    snprintf(sigs, sizeof sigs, "%s/vs-interp.sigs", AOT);
+    snprintf(hdr, sizeof hdr, "%s/vs-interp-adapters.h", OUT);
+    snprintf(log, sizeof log, "%s/adapters.log", OUT);
+    char *x[] = {(char *) env_or("JAVA", "java"), "-cp", cp, "spike.modc.Adapters", "emit", sigs, hdr, 0};
+    if (!run(x, log, 0, 1)) fail("Adapters emit", log);
+    char *y[] = {"-rdynamic", "-Wno-unused-function", "-Wno-unused-variable"};   /* vs-load.c's runtime, its main unused */
+    cc("vs-interp", y, 3);
+  }
+
+  /* the native embedder: JNI headers from the JDK whose javac is on PATH */
+  {
+    char javac[PATH_MAX], real[PATH_MAX], jinc[PATH_MAX + 16], jinco[PATH_MAX + 32];
+    const char *path = getenv("PATH");
+    int found = 0;
+    const char *jc = env_or("JAVAC", "javac");
+    if (strchr(jc, '/')) { snprintf(javac, sizeof javac, "%s", jc); found = access(javac, X_OK) == 0; }
+    for (const char *p = path; p && *p && !found;) {
+      const char *c = strchr(p, ':');
+      size_t L = c ? (size_t) (c - p) : strlen(p);
+      snprintf(javac, sizeof javac, "%.*s/%s", (int) L, p, jc);
+      if (access(javac, X_OK) == 0) found = 1;
+      p = c ? c + 1 : 0;
+    }
+    if (!found || !realpath(javac, real)) { fprintf(stderr, "build: no javac on PATH (the embedder needs a JDK's jni.h)\n"); return 1; }
+    for (int k = 0; k < 2; k++) { char *s = strrchr(real, '/'); if (s) *s = 0; } /* <jdk>/bin/javac -> <jdk> */
+    snprintf(jinc, sizeof jinc, "-I%s/include", real);
+    snprintf(jinco, sizeof jinco, "-I%s/include/" JNI_OS, real);
+    snprintf(vsendef, sizeof vsendef, "-DVSEN_AOT_DIR=\"%s\"", AOT);
+    char *x[] = {"-rdynamic", "-Wno-unused-function", "-Wno-unused-variable", "-Wno-format-truncation", jinc, jinco, vsendef};
+    cc("vs-embed-native", x, 7);
+  }
+
+  /* the tests' drivers: the tiers' conformance cases and the dev protocol's A/B against vs-embed (wasmtime) */
+  { char *x[] = {"-Wno-format-truncation"}; cc_as("test-run", "test/run", x, 1); cc_as("embed-ab", "test/embed/ab", x, 1); }
+  printf("build: %s: vs-load %ld B, vs-aot %ld B, vs-interp %ld B, vs-embed-native %ld B, test-run, embed-ab, modc/ "
+         "(Endive %s)\n", OUT, size_of("vs-load"), size_of("vs-aot"), size_of("vs-interp"), size_of("vs-embed-native"), jar);
+  return 0;
+}
