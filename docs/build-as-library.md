@@ -89,6 +89,12 @@ One graph whose nodes are content-addressed units and whose edges are the record
 5. `byform-land`: run speed gate, symtab verifies, core-modules and primes concurrently after the manifest.
 6. `vs build`: one driver over 1-5 reading `records.py check`'s stale set; the chain scripts retire into it.
 7. Named tests run `--jobs 4`.
+8. **The build is VS, not Python** (operator, 2026-11-22: "fold the minting and everything else in"). `vs build` is a
+   `.vs` program run by the shipped CLI: the records staleness check, the per-form scheduler, the harvest and the
+   merge move out of `records.py` (1,722 lines), `session-start.py` (728), `pmint2.py` (694) and `mint-records` (417)
+   into `src/vs/toolchain/`, beside the 7,412 lines of toolchain already in `.vs`. Compiles run inside the resident
+   image on its workers, so a landing stops starting the compiler afresh per stage and per file. Each Python file is
+   deleted when its `.vs` twin produces byte-identical records.
 
 ### Expected wall (COMPUTED from §1-§2)
 
