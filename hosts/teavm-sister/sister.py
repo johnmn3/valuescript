@@ -14,10 +14,13 @@ source text) answers only for the bodies listed in JS_BODIES; any other refuses 
 
 Prints SISTER-HOST lines (phases, times) and relays the image's stdout/stderr."""
 
+import faulthandler
 import math
 import os
 import sys
 import time
+
+faulthandler.enable()   # a wasmtime C-API panic aborts the process: the Python stack is printed at the abort
 
 import wasmtime as w
 
@@ -58,9 +61,39 @@ class JSFunction:
 
     def call(self, this, args):
         xs = ([this] if self.this_arg else []) + list(args)
-        n = len(self.fn.type(self.host.store).params)
-        xs = (xs + [UNDEF] * n)[:n] if not self.vararg else xs
-        return self.fn(self.host.store, *[None if x is UNDEF else x for x in xs])
+        return self.host.call_js(self.fn, [None if x is UNDEF else x for x in xs])
+
+
+def call_raw(store, fn, xs):
+    """Call a function ref of the image with JavaScript values (externref arguments). wasmtime-py's Func.__call__
+    reads the function's type first, and wasmtime 45's C API PANICS building a type that names a concrete GC type
+    (crates/environ/src/types.rs:1264, measured 03:45 ET on the route2 sister image) — so the call is made raw:
+    externref arguments, wasmtime_func_call typing them (a mismatch is an error, not a panic), and the result count
+    found by asking for one result, then none."""
+    from wasmtime import _ffi as ffi
+    from wasmtime._value import Val
+    import ctypes as ct
+    ps = (ffi.wasmtime_val_t * len(xs))()
+    for i, x in enumerate(xs):
+        ps[i] = Val.externref(x)._new_raw(store)
+    last = None
+    try:
+        for nres in (1, 0):
+            rs = (ffi.wasmtime_val_t * max(nres, 1))()
+            trap = ct.POINTER(ffi.wasm_trap_t)()
+            err = ffi.wasmtime_func_call(store._context(), ct.byref(fn._func), ps, len(xs), rs, nres, ct.byref(trap))
+            if err:
+                last = w.WasmtimeError._from_ptr(err)
+                if "results" in str(last) or "result" in str(last):
+                    continue
+                raise last
+            if trap:
+                raise w.Trap._from_ptr(trap)
+            return Val._from_raw(store, rs[0]).value if nres else None
+        raise last
+    finally:
+        for i in range(len(xs)):
+            ffi.wasmtime_val_unroot(ct.byref(ps[i]))
 
 
 class JSClass:
@@ -141,14 +174,9 @@ class Sister:
         c.wasm_reference_types = True
         c.wasm_tail_call = True
         c.wasm_multi_memory = True
-        c.max_wasm_stack = 64 * 2 ** 20
+        c.max_wasm_stack = 2 * 2 ** 20   # the C API caps it at its async stack (2 MiB); 64 MiB panicked in engine creation
         if os.environ.get("SISTER_SERIAL_COMPILE"):
             c.parallel_compilation = False
-        if os.environ.get("SISTER_CACHE", "1") != "0":
-            try:
-                c.cache = True
-            except Exception as e:  # noqa: BLE001
-                say("cache off:", e)
         return w.Engine(c)
 
     def load(self):
@@ -158,8 +186,18 @@ class Sister:
         say("read", len(b), "bytes;", len(self.base["types"]), "types;", self.base["imported_funcs"], "imported funcs")
         self.eng = self.engine()
         self.store = w.Store(self.eng)
-        self.module = w.Module(self.eng, b)
-        say("compiled in %.1fs" % (time.time() - t))
+        # the image compiled once, serialized beside it (<image>.py.cwasm, this engine's config): wasmtime's compile of
+        # a TeaVM image is minutes and gigabytes — a run deserializes it in seconds
+        cw = self.path + ".py.cwasm"
+        if os.path.exists(cw) and os.path.getmtime(cw) >= os.path.getmtime(self.path):
+            self.module = w.Module.deserialize_file(self.eng, cw)
+            say("deserialized %s in %.1fs" % (cw, time.time() - t))
+        else:
+            self.module = w.Module(self.eng, b)
+            say("compiled in %.1fs" % (time.time() - t))
+            open(cw + ".tmp", "wb").write(self.module.serialize())
+            os.rename(cw + ".tmp", cw)
+            say("serialized to " + cw)
         self.req = self._mem_requirements(b)
 
     def _mem_requirements(self, b):
@@ -304,6 +342,7 @@ class Sister:
             "defineFunction": wrap_fn,
             "asFunction": lambda inst, p: js_get(inst, p),
             "instanceOf": lambda v, cls: 1 if isinstance(v, JSObject) and v.cls is cls else 0,
+            "instanceOfOrNull": lambda v, cls: 1 if v is None or (isinstance(v, JSObject) and v.cls is cls) else 0,
             "sameRef": lambda a, b: 1 if a is b else 0,
             "hashCode": hash_code,
             "isPrimitive": lambda v, ty: 1,
@@ -332,6 +371,8 @@ class Sister:
             "py.sb_take": lambda: ("".join(st.sb), st.sb.clear())[0],
             "py.str_len": lambda s: len(s),
             "py.str_char": lambda s, i: ord(s[i]),
+            "py.nomatch": lambda n: print("SISTER-REFUSE call%d: the function ref is of no JS-callable type of the image"
+                                          % n, flush=True),
             # strong refs (the image's string weak refs never clear here: named, one-turn sister)
             "teavm.createStringWeakRef": lambda s, held: ("strref", s),
             "teavm.stringDeref": lambda r: r[1],
@@ -370,10 +411,16 @@ class Sister:
         for mod, nm, kind, desc in self.base["imports"]:
             if (mod, nm) == ("teavmAsync", "offer"):
                 extra.append(("run_offer", self.base["types"][desc]["c"]["ps"][1][2]))
-        abytes, host, exports = gcwasm.build_adapter(self.base, adapt, extra)
+        self.js_types = gcwasm.js_callable_types(self.base)
+        abytes, host, exports = gcwasm.build_adapter(self.base, adapt, extra, self.js_types)
         if os.environ.get("SISTER_DUMP_ADAPTER"):
             open(os.environ["SISTER_DUMP_ADAPTER"], "wb").write(abytes)
         amod = w.Module(self.eng, abytes)
+        # a relayed import with no handle-specific body is the plain host function (non-null extern results, e.g.
+        # wasm:js-string.fromCharCode: the adapter's ref.as_non_null is the only difference)
+        for mod_, nm_, _ in adapt:
+            if mod_ + "." + nm_ not in relays and nm_ in cons.get(mod_, {}):
+                relays[mod_ + "." + nm_] = cons[mod_][nm_]
         ah = []
         for (nm, ps, rs) in host:
             ft = w.FuncType([_vt(p) for p in ps], [_vt(x) for x in rs])
@@ -413,6 +460,7 @@ class Sister:
         say("adapter: %d relayed imports, %d host functions, %d bytes; linked in %.1fs"
             % (len(adapt), len(host), len(abytes), time.time() - t0))
         t1 = time.time()
+        self.import_args = args
         self.inst = w.Instance(self.store, self.module, args)
         say("instantiated in %.1fs" % (time.time() - t1))
         self.ex = self.inst.exports(self.store)
@@ -423,7 +471,16 @@ class Sister:
         f = m.value(self.store) if isinstance(m, w.Global) else m
         if isinstance(f, JSFunction):
             return f.call(None, [list(argv)])
-        return f(self.store, list(argv))
+        return self.call_js(f, [list(argv)])
+
+    def call_js(self, fn, xs):
+        """call an image function ref with JS values through the adapter's call<n> (its own standalone type)"""
+        ex = self.adapter.exports(self.store)
+        name = "call%d" % len(xs)
+        if name not in ex:
+            refuse("no JS-callable function type of %d params in the image" % len(xs))
+        r = ex[name](self.store, fn, *xs)
+        return r
 
     def pump(self, limit=100000):
         """run queued teavmAsync offers (the image's scheduler) until none is left"""
@@ -435,8 +492,20 @@ class Sister:
         return n
 
 
-GLOBALS = {}
-JS_BODIES = {}
+# The JavaScript globals an image reads (teavmJso.global): each the host's own meaning, added as an image asks.
+GLOBALS = {
+    "performance": {"now": lambda: (time.perf_counter() - T0) * 1000.0},   # ms since this host started
+}
+# The @JSBody sources a TeaVM image passes to createFunction<n> (its string table, read from the image: every
+# "return …;" body of the Eve-fill and route2 sister images, 2026-11-23). This host is not a JavaScript engine: each
+# body is its meaning over this file's JS value model; any other body refuses by name.
+JS_BODIES = {
+    "return str;": lambda s: s,
+    "return crypto!=null;": lambda: False,                   # no Web Crypto here: Java's own entropy path
+    "return navigator.hardwareConcurrency;": lambda: 1,      # one thread: the one-thread binding
+    "return object.toString();": lambda o: o if isinstance(o, str) else ("undefined" if o is UNDEF else str(o)),
+    "return typeof obj=='undefined';": lambda o: o is UNDEF,
+}
 
 
 def _vt(b):
@@ -472,8 +541,16 @@ def main(argv):
         if argv[i] == "--":
             rest = argv[i + 1:]
             break
+        if argv[i] == "--precompile":
+            opts["--precompile"] = "1"
+            i += 1
+            continue
         opts[argv[i]] = argv[i + 1]
         i += 2
+    if opts.get("--precompile"):
+        s = Sister(os.path.abspath(path))
+        s.load()
+        return 0
     s = Sister(os.path.abspath(path), int(opts["--region-mb"]), opts["--snap"], opts["--body"],
                os.path.abspath(opts["--file-root"]) if opts["--file-root"] else None)
     s.load()

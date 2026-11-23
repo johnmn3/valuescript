@@ -12,6 +12,11 @@ The process binding of TOPOLOGY.md (two processes, one domain): the one-thread b
 VS seat's embedder, pumped from VS's await — is the next step and is not this driver's.
 
   SISTER_IMAGE=<route2 body classes.wasm> python3 test-hosts/sister/slice_test.py
+
+MEASURED 2026-11-23 06:32 ET (CP17 pair 9556c54e at its landing's records; the sister image: atom.broker
+lane-m/teavm-u-repl-j6-wip25 b4ff5be + d9f8944 / 2d8f751 / 91795e1, build-p3.sh narrow OUTLINE=1; wasmtime 45.0.1):
+  VS-POSTED vs-1-514215535 · teavm SISTER-TURN served= 1 · VS-CALL "101010"
+  HOST-TEST: sister checks=4 pass=4 fail=0 (32s)
 """
 import os
 import subprocess
@@ -52,6 +57,12 @@ def main():
     t0 = time.time()
     vs = subprocess.Popen([HOST, "--env", "SISTER_ROOT=" + root, "--eve-root", root, wasm],
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    # the VS seat creates the domain and posts first; the sister starts on its VS-POSTED line (one creator per domain)
+    head = []
+    for line in iter(vs.stdout.readline, b""):
+        head.append(line)
+        if line.startswith(b"VS-POSTED"):
+            break
     body = '{:dir "mb" :body :teavm :peer :vs :role "sister" :tag 42 :expect 1}'
     sis = subprocess.Popen([sys.executable, "-I", SISTER, img, "--file-root", root, "--body", body,
                             "--turns", os.environ.get("SISTER_TURNS", "2400"), "--pause-ms", "50"],
@@ -66,7 +77,7 @@ def main():
     except subprocess.TimeoutExpired:
         sis.kill()
         so, _ = sis.communicate()
-    vo = vo.decode("utf-8", "replace")
+    vo = (b"".join(head) + vo).decode("utf-8", "replace")
     so = so.decode("utf-8", "replace")
     print("--- VS seat (rc %s)\n%s\n--- sister seat (rc %s)\n%s" % (vs.returncode, vo[-3000:], sis.returncode, so[-6000:]))
     call = [l for l in vo.splitlines() if l.startswith("VS-CALL ")]
