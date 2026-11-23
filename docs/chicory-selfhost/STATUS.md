@@ -1,9 +1,146 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-23, 1:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+Last updated 2026-11-23, 2:54 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## Native runner — Endive is the engine: one C compile, no wasmtime, no Node, no Rust (operator, 2026-11-23)
+
+Operator, verbatim: "Why does it have to be a cargo thing? Can't we just have a small, universal c launcher, that runs
+on all platforms, macos, windows, linux, etc., that can launch our pre-compiled, aot'd endive? … Can't our endive act
+as the wasmtime? With a small c loader?"
+
+**Why the sister used cargo.** One reason, in its own words (`host/wasmtime_host.sh:37-42`): the official prebuilt
+wasmtime C API has only the DRC collector, and the sister's 6,113,316 B Clojure core under DRC was killed at
+4,220 MB / 57 s. Cargo bought the copying collector. Nothing in that reason is about wasmtime being needed.
+
+**What was built instead.** The TeaVM fork already carries a C backend (`TeaVMTargetType.C`,
+`org.teavm.backend.c`). With `TARGET=c`, the build emits Endive + the runner (+ the AOT-compiled guest) as C, and one
+`cc -O2 all.c -lm -lrt -pthread` makes a native executable. TeaVM writes the `main`; its C runtime has Unix (GCC/clang:
+Linux, macOS) and Windows (MSVC) paths (`definitions.h`). Only Linux is measured here.
+
+TeaVM C-backend defects fixed at the producer (`sister-patches/fork/core/.../backend/c`), each a compile failure
+measured on the add runner at this pin:
+- `ClassReflectionInfo.methodCount` etc. had no C intrinsic (`IllegalArgumentException("methodCount")`); the C backend
+  generates no method metadata, so the counts are 0 and the element accessors stop loudly (`UnreflectedIntrinsic`,
+  `teavm_unreflected`).
+- `ClassInfo.rewind/hasNext/next` (Class.forName's class walk) had none (`"rewind"`): they walk the runtime's own class
+  list. `newInstance` answers no instance, so `Class.newInstance` throws `InstantiationException`.
+- `FieldInfo.reflection` had none: NULL, which `TField` checks.
+- The string pool wrote U+0080..U+009F as `\u0080`, which C11 §6.4.3 forbids: three-digit octal instead.
+- Annotation data structs dropped members their implementor and initializer use (`has no member named 'fld_value'`):
+  every member is declared, as the WasmGC backend's `AnnotationDataStruct` does.
+
+Runner: `LinearMemory` keeps the guest's base as an `Address` (an i32 on WasmGC, as before; a pointer on C), and its
+pages come from `GuestPagesGC` (TeaVM's buffers heap, unchanged) or `GuestPagesC` (calloc/realloc), picked by
+`PlatformDetector.isC()`, which TeaVM folds at build time.
+
+TeaVM classlib defects fixed the same way:
+- `SecureRandom.nextBytes` never returned on C (rc 139 at ~50 ms; gdb: ~40,000 frames of
+  `meth_js_SecureRandom_nextBytes` under the guest's WASI `random_get`): its C branch fell back to `super.nextBytes`
+  → `nextInt` → `TRandom.next`, which `TSecureRandom` overrides to call `nextBytes`. Miniature `mini/securerandom`:
+  rc 139 before, `securerandom 64 bytes, nonzero 63|64` after. Now the OS's CSPRNG (`core.c teavm_randomBytes`:
+  getentropy, /dev/urandom, BCryptGenRandom on Windows; no source is an abort).
+- `Runtime.exit` was a no-op everywhere, so a native program could not report an exit code: on C it calls C's
+  `exit`.
+
+**p.wasm natively** (fresh build at `8402247b1`'s tree, gcc 13.3.0 `-O2` single translation unit, 111 MB of C,
+cc 190 s, 45,999,072 B executable; TeaVM `INLINE_SMALL=12` as config A): 7/7 print `add3 42` / `kerr 7` / `exit 0`.
+
+| p.wasm, this box | wall | `_start` |
+|---|---|---|
+| Node, config A (WasmGC) | best 448 ms | best 240 ms |
+| **native, TeaVM C** | **167–222 ms** | 119–165 ms (parse 12–19, instantiate 11–18) |
+| wasmtime 45.0.1 precompiled | 49 ms | — |
+
+**Where the native run's time goes** (callgrind, 2,245,594,283 instructions, self cost): `Instance.global` 24.9%,
+`OpcodeImpl.I32_ROTR` 20.2%, `Shaded.readGlobal` 9.6%, guest `func_198` 8.1%, `Shaded.memoryReadInt` 5.9%. The C
+TeaVM emits for each of those one-liners pushes a GC shadow-stack frame and, for a class with a static
+initializer (`OpcodeImpl`'s fence lookup, `Shaded`'s HotSpot-17 workaround flag), calls `teavm_initializeClass`
+on every call; neither TeaVM (no `INLINE_LARGE`) nor gcc (`large-function-growth`) inlines into the guest's huge
+functions.
+
+### The shape: one universal launcher, a build system that outputs universal AOT
+
+Operator, verbatim: "Yes. Impl that. That's the shape we want for our aot... One universal launcher with a build
+system that outputs universal aot. That runs at native speed."
+
+- **`aot/vs-aot`** (one portable C file, POSIX and Windows branches; 21 KB on Linux): `vs-aot <module.wasm>
+  [args]`. It hashes the module (SHA-256, FIPS 180-4) and looks up key = sha256("toolchain:<id>\nmodule:<sha>\n"),
+  then takes the cheapest tier present:
+  1. `<cache>/<key>/<host>.<recipe>/runner`: the native program; exec it.
+  2. `<cache>/<key>/c/all.c`: the universal C; compile it with the host's C compiler (no JVM), publish 1.
+  3. Neither: run the build system, which makes 2.
+- **`aot/vs-aot-build`** (bash): Wasm → Endive's build-time compiler → the TeaVM sister's C backend, with Endive and
+  the runner (`spike.chicory.AotMain`: argv → WASI argv, streamed stdio, the guest's exit code) → `<key>/c`. Cache
+  law as PROVIDER-SPEC P2: build in `<key>.tmp.<pid>` under `<key>.lock`, publish by one rename, keep a failure's
+  log at `<key>.failed`. The toolchain id hashes every input of the C except the module: this script (its switches
+  are fixed in it, never taken from the environment), the spike's build scripts, pins, patches and runner sources,
+  the sister's sources and fork jars. The native directory is named by host and a hash of the compile recipe
+  (CC included).
+- **`aot/build`** compiles the launcher with the toolchain id, the build system's path and the sister's path.
+
+What a target machine needs, by tier: 1 nothing but the launcher and the cached binary; 2 a C compiler; 3 the JVM
+toolchain (Java 21, the sister with its patches applied, Maven for Endive's compiler).
+
+**First end-to-end run** (p.wasm, launcher at `e5030fd51`'s tree, `INLINE_SMALL=12`): cold 249,013 ms (build
+system 57 s → 106 MB of C; then `cc -O2` of it); warm ×7: 203–251 ms, each printing `add3 42` / `kerr 7`.
+
+**A TeaVM defect the inlining exposed** (re-derived at `45cc148c7`, gcc 13.3.0, fresh build and fresh cache key):
+with `Instance.global` inlined, every native p.wasm run died rc 139 at 35–40 ms, in `Parser.parseDataSection` →
+`DataSegment.<init>` (`data.clone()`) → `Object.cloneLowLevel` → `memcpy`, reading past the end of TeaVM's heap
+mapping. The cause is one word in the classlib's `TObject.cloneLowLevel`: the element size comes from
+`RuntimeClass.isPrimitive(cls)`, the *array* class, which is never primitive, so every primitive-array clone on
+C copied 8 bytes per element, overrunning both source and copy. Everywhere else TeaVM asks
+`isPrimitive(cls.itemType)` (`Allocator.java:37`, `GC.java:497`, `:1162`, `:1527`). The earlier native runs
+survived the same overrun by luck: it landed in free heap. Miniature `mini/clonegc` (400 clones of byte arrays
+under allocation pressure): rc 139 ×3 before the fix, in the same `memcpy`.
+
+*Correction, banked:* I first framed this as a GC-rooting defect (the source held as an unmanaged pointer across
+the copy's allocation) and committed a static-root fix for it (`000f48f83`). The miniature still crashed 3/3 with
+that fix in. A gdb trace of every `cloneLowLevel` entry showed the discriminator: the crashing source's header was
+intact and unmoved (`size` 239,003), while the copy length was 1,912,032 = 8 × 239,003. The root fix was reverted;
+the patch is the one-word `cls.itemType`.
+
+**Speed, fixed at the producers** (each found by callgrind on the native p.wasm run):
+- Endive `OpcodeImpl` (`endive-patches/runtime`): the fence lookup moves into a holder class, so `OpcodeImpl` has no
+  static initializer and its one-line ops carry no class-initialization check.
+- Endive `Shaded` (`endive-patches-compiler`): the HotSpot ≤ 17 `memCopyWorkaround` flag, and with it `Shaded`'s
+  static initializer, which was checked inside every unsigned compare, is gone. Endive's own comment intends the
+  original implementations "once that bug is no longer an issue". This toolchain runs generated code only in TeaVM
+  images and on HotSpot 21 (`openjdk 21.0.13`); **code generated with it must not run on HotSpot ≤ 17.**
+- TeaVM inliner (`sister-patches/fork/core/.../DefaultInliningStrategy`): `INLINE_SMALL=16 INLINE_LARGE=1` inline
+  small Endive/spike methods into the guest's huge functions. Small methods may now call once-used methods (cold
+  fallbacks such as `Instance.global`'s `globalSlow`, which stay calls); the old rule kept `Instance.global`,
+  39.9% of a run, a call on every global read.
+- `Runner.resource` reads a resource at its reported size. In the native image the sister's resource stream still
+  goes through the copy loop, and decoding its string-constant resource table is ~5% of a run: not fixed.
+
+**Ledger** (p.wasm, this 4-core box; correct output, `add3 42` / `kerr 7`, on every row):
+
+| native build | warm wall | instructions | cold (once per module and host) |
+|---|---|---|---|
+| direct runner, `INLINE_SMALL=12` (`8402247b1`'s tree)* | 167–222 ms ×7 | 2,245,594,283 | cc 190 s |
+| via `vs-aot`, same switches (`e5030fd51`)* | 203–251 ms ×7 | — | 249 s |
+| + no class-init checks, `INLINE_SMALL=16 INLINE_LARGE=1` (`ddd75dba9`)* | 124–234 ms ×7 | 1,399,955,278 | 568 s |
+| + `Instance.global` inlinable, the clone fix (`6209673d9`) | **116–133 ms ×7** | 1,098,756,053 | 785 s (385 s → 209 MB of C, then cc) |
+| wasmtime 45.0.1, precompiled, VS flags, same hour | **32–40 ms ×5** | — | compile 2.6 s (earlier measure) |
+
+\* Ran with the clone overrun present; the output was correct because the overrun landed in free heap.
+
+The contract module `aot/test/args-exit.wat` (argv echo, exit argc; not a VS program), `vs-aot args-exit.wasm a b`:
+exit 3, argv = the module path as written, `a`, `b`; cold 53,736 ms (20 s → 18 MB of C, then cc), warm 6–7 ms ×3.
+wasmtime: exit 3, the same argv layout, 7–9 ms ×3. At this size the launcher's floor is at wasmtime's.
+
+**Where the 3.3× goes now** (callgrind, self cost): `Shaded.readGlobal` 22.4% (with `Instance.global` inlined into it,
+it outgrew the small cap and stays a call), the guest's own functions (`func_198` 17.6%, `func_190` 5.8%, …),
+`Shaded.memoryRead*` 5.2%, collection ~4.3% inclusive (40 collections from a 4 MiB start), the resource decode ~5%.
+The build after `fd7463949` always-inlines `Shaded.readGlobal`/`writeGlobal`/`memory*` and starts the heap at 64 MiB.
+
+**Cold cost is the weak side of the shape.** Inlining grew the C from 111 MB to 209 MB, the build system's TeaVM
+step from 57 s to 385 s, and the first launch of p.wasm to 785 s. It is paid once per module (the C) and once per
+host (the cc), but it is paid.
 
 ## Runner speed — 107.7 s → ~0.45 s; plateaued about 9× short of wasmtime under Node (operator, 2026-11-23)
 
