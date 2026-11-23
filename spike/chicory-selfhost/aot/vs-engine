@@ -5,7 +5,7 @@
 # its native build — Endive's parser + the C emitter (emit-c), the host's cc, one shared object cached by content —
 # under the loader vs-load, with the same preopens and the same argv. Nothing a program means is decided here.
 #
-#   vs-engine run [-W <k>=<v>]... [--dir <host>[::<guest>]]... <module.wasm> [args...]
+#   vs-engine run [-W <k>=<v>]... [--dir <host>[::<guest>]]... [--allow-precompiled] <module.wasm|image.cwasm> [args...]
 #   vs-engine build <module.wasm>       build (or find) the module's native build; print its directory
 #   vs-engine key <module.wasm>         print the module's cache key
 #   vs-engine --toolchain-id            print the toolchain id
@@ -38,6 +38,17 @@ JAVAC="env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS javac -nowarn -encoding UTF-8"
 die() { echo "vs-engine: $1" >&2; exit "${2:-70}"; }
 to_wasmtime() { [ -n "$WT" ] || die "no wasmtime for a call vs-engine does not run natively (VS_ENGINE_WASMTIME)" 127; exec "$WT" "$@"; }
 sha() { sha256sum "$1" | cut -c1-64; }
+# THE DIGEST MEMO (scripts/wasm-image's rule): a module's sha256 remembered under its stat (device, inode, size,
+# mtime in ns), so a launch is one stat, not a hash of the 17 MB builder (~40 ms); a rewritten file is a new key
+fstat() { stat -L -c '%d.%i.%s.%.9Y' "$1" 2>/dev/null || stat -L -f '%d.%i.%z.%Fm' "$1" 2>/dev/null; }
+msha() {
+  local st m
+  st=$(fstat "$1") || { sha "$1"; return; }
+  m="$CACHE/.memo/$st"
+  if [ -f "$m" ]; then cat "$m"; return; fi
+  mkdir -p "$CACHE/.memo"
+  sha "$1" | tee "$m.$$" && mv -f "$m.$$" "$m"
+}
 
 TC="$CACHE/.toolchain"; LIB="$TC/lib"
 fetch() {
@@ -74,8 +85,16 @@ loader_id() { { sha "$HERE/vs-load.c"; sha "$HERE/vsmod.h"; "$CC" --version 2>/d
 
 # the emitter and the loader, built once per id
 tools() {
-  TID=$(toolchain_id)
-  MODC="$TC/modc-$TID"; LOADER="$TC/vs-load-$(loader_id)"
+  # both ids, memoized under their inputs' stats (the emitter, the header, the loader, the cc binary) and the recipe
+  local im lid
+  im="$TC/.ids/$(printf '%s|' "$(fstat "$SPIKE/emit-c/spike/modc/ModC.java")" "$(fstat "$HERE/vsmod.h")" \
+        "$(fstat "$HERE/vs-load.c")" "$(fstat "$SPIKE/pins.sha256")" "$(fstat "$(command -v "$CC")")" "$CFLAGS" | sha256sum | cut -c1-32)"
+  if [ -f "$im" ]; then read -r TID lid < "$im"
+  else
+    TID=$(toolchain_id); lid=$(loader_id)
+    mkdir -p "$TC/.ids" && printf '%s %s\n' "$TID" "$lid" > "$im.$$" && mv -f "$im.$$" "$im"
+  fi
+  MODC="$TC/modc-$TID"; LOADER="$TC/vs-load-$lid"
   if [ ! -x "$LOADER" ]; then
     mkdir -p "$TC"
     "$CC" -O2 -rdynamic -I"$HERE" -o "$LOADER.$$" "$HERE/vs-load.c" -ldl -lpthread || die "cannot build the loader"
@@ -90,7 +109,8 @@ tools() {
   fi
 }
 
-key_of() { printf 'toolchain:%s\nmodule:%s\n' "$TID" "$(sha "$1")" | sha256sum | cut -c1-64; }
+key_sha() { printf 'toolchain:%s\nmodule:%s\n' "$TID" "$1" | sha256sum | cut -c1-64; }
+key_of() { key_sha "$(msha "$1")"; }
 
 build() {
   local wasm=$1 key dir tmp lock log t0
@@ -136,9 +156,10 @@ esac
 
 # wasmtime run's flags, as vs-wasm-leg writes them; anything else goes to wasmtime unchanged
 orig=("$@"); shift
-dirs=()
+dirs=(); pre=0
 while [ $# -gt 0 ]; do
   case "$1" in
+    --allow-precompiled) pre=1; shift ;;
     -W) case "${2:-}" in threads=y|shared-memory=y|exceptions=y|max-wasm-stack=*) shift 2 ;; *) to_wasmtime "${orig[@]}" ;; esac ;;
     --dir) dirs+=(--dir "$2"); shift 2 ;;
     --dir=*) dirs+=(--dir "${1#--dir=}"); shift ;;
@@ -151,6 +172,13 @@ done
 wasm=$1; shift
 [ -f "$wasm" ] || to_wasmtime "${orig[@]}"
 tools
+if [ "$pre" = 1 ]; then
+  # THE IMAGE (scripts/wasm-image): a .cwasm with <image>.key beside it naming its module's sha256 runs that
+  # module's native build; with none, wasmtime runs the image as asked
+  msh=$(sed -n 's/^module //p' "$wasm.key" 2>/dev/null)
+  [ -n "$msh" ] && [ -f "$CACHE/$(key_sha "$msh")/m.so" ] || to_wasmtime "${orig[@]}"
+  exec "$LOADER" ${dirs[@]+"${dirs[@]}"} "$CACHE/$(key_sha "$msh")/m.so" "$wasm" "$@"
+fi
 dir="$CACHE/$(key_of "$wasm")"
 if [ ! -f "$dir/m.so" ]; then
   [ "${VS_ENGINE_BUILD:-0}" = 1 ] || to_wasmtime "${orig[@]}"
