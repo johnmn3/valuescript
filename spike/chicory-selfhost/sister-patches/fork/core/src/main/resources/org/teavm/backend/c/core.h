@@ -250,6 +250,8 @@ extern TeaVM_Class* teavm_firstClass;
 extern TeaVM_Class* teavm_classCursor;
 extern TeaVM_Class* teavm_classCursorPrev;
 extern void teavm_unreflected(const char* what);
+// spike patch: SecureRandom's source on C (core.c; TSecureRandom.nextBytes)
+extern void teavm_randomBytes(void* buffer, int32_t count);
 extern TeaVM_Class* teavm_classClass;
 extern TeaVM_Class* teavm_objectClass;
 extern TeaVM_Class* teavm_stringClass;

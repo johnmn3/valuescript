@@ -24,6 +24,44 @@
     #include <Windows.h>
 #endif
 
+// spike patch (docs/chicory-selfhost/STATUS.md, native runner): java.security.SecureRandom's source on C. Before it,
+// TSecureRandom.nextBytes on C fell back to super.nextBytes -> nextInt -> TRandom.next, which TSecureRandom overrides
+// to call nextBytes: unbounded recursion (TeaVM's own TODO there: "Implement proper randomness source in C backend
+// (/dev/urandom, etc.)"). The OS's CSPRNG: getentropy (Linux glibc >= 2.25, macOS >= 10.12; 256 bytes per call),
+// /dev/urandom if it fails; BCryptGenRandom on Windows. No source is a stop, never weaker bytes.
+#if TEAVM_UNIX
+    #include <sys/random.h>
+#endif
+#if TEAVM_WINDOWS
+    #include <bcrypt.h>
+    #pragma comment(lib, "bcrypt")
+#endif
+
+void teavm_randomBytes(void* buffer, int32_t count) {
+    unsigned char* p = (unsigned char*) buffer;
+    #if TEAVM_WINDOWS
+        if (count > 0 && BCryptGenRandom(NULL, p, (ULONG) count, BCRYPT_USE_SYSTEM_PREFERRED_RNG) != 0) {
+            fprintf(stderr, "TeaVM C backend: SecureRandom: BCryptGenRandom failed\n");
+            abort();
+        }
+    #else
+        while (count > 0) {
+            int32_t n = count < 256 ? count : 256;
+            if (getentropy(p, (size_t) n) != 0) {
+                FILE* f = fopen("/dev/urandom", "rb");
+                if (f == NULL || fread(p, 1, (size_t) count, f) != (size_t) count) {
+                    fprintf(stderr, "TeaVM C backend: SecureRandom: no entropy source (getentropy, /dev/urandom)\n");
+                    abort();
+                }
+                fclose(f);
+                return;
+            }
+            p += n;
+            count -= n;
+        }
+    #endif
+}
+
 char *teavm_beforeClasses;
 
 double teavm_rand() {
