@@ -139,13 +139,26 @@ def do_serial2(work, out_root, builder, jobs, files):
 
 # ── planner ───────────────────────────────────────────────────────────
 def reaches(names, deps12):
+    """reach[i] = bitset of def i's transitive in-file kind-1/2 closure (itself included).
+    Most edges point backward in source order, so one in-order pass settles them; a SELF edge
+    (a recursive def's row names itself — vs.macros/defn-core under the CP16 builder) and a
+    FORWARD edge (a def calling a later, declared one) do not: the old one-pass form indexed
+    reach[] past its end on them (IndexError, the 2026-11-22 incremental re-mint). Self edges
+    add nothing; forward edges are settled by re-passing until no set grows (a fixpoint — the
+    same closure closure_of() computes for run2's compile sets)."""
     idx = {n: i for i, n in enumerate(names)}
-    reach = []
-    for i, n in enumerate(names):
-        bits = 1 << i
-        for d in deps12[n]:
-            bits |= reach[idx[d]]
-        reach.append(bits)
+    reach = [1 << i for i in range(len(names))]
+    edges = [[idx[d] for d in deps12[n] if idx[d] != i] for i, n in enumerate(names)]
+    changed = True
+    while changed:
+        changed = False
+        for i, ds in enumerate(edges):
+            bits = reach[i]
+            for j in ds:
+                bits |= reach[j]
+            if bits != reach[i]:
+                reach[i] = bits
+                changed = True
     return reach
 
 
