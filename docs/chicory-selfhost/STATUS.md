@@ -40,9 +40,11 @@ R′, the runner's own image, is not a WASI program. Its imports (wasm-tools 1.2
 Its entry point `main` is an exported **global** holding an `externref` to a JS function object the guest builds
 through that model (`host/wasmtime_host.c:1525-1545`).
 
-`spike/chicory-selfhost/probe/spike/chicory/NestProbe.java` runs on HotSpot over Chicory 1.7.5 and binds every import
-to a stub that refuses by name:
-- **parse + validate pass**: 3,888,777 B, 8,210 functions, 2,725 types, 703 ms. Chicory reads TeaVM's WasmGC output.
+`spike/chicory-selfhost/probe/spike/chicory/NestProbe.java` runs on HotSpot and binds every import to a stub that
+refuses by name:
+- **parse + validate pass.** Chicory 1.7.5 over its runner: 3,888,777 B, 8,210 functions, 2,725 types, 703 ms. Endive
+  1.2.0 over its runner (the committed probe): 3,927,672 B, 8,573 functions, 2,810 types, 683 ms. The interpreter reads
+  TeaVM's WasmGC output.
 - **Instantiation stops in the module's start section** at the first host call,
   `teavmJso.stringBuiltinsSupported`. The image cannot even initialize without the host surface.
 
