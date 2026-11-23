@@ -125,14 +125,10 @@ pre-mint tree — checked: the serial rows replayed into it give `/home/user/w/u
   g1 944 requests 635 s; E 0 · 0; 5,576 s wall, 4,986 s CPU (0.89 cores), load average 5.5-7 beside it.
 - **The deferred `emit` is 56% of a session:** g0 answered its last load at 2,280 s and the `emit` at 5,227 s
   (2,944 s); g1 364 of 635 s (`par/g*/rows.t`, each row's arrival).
-- **Not identical:** 794 files differ from the serial tree (check: stale 43, 15,161 definitions against 15,130), in
-  both groups. Discriminator: `%01vaeve.flat.chunk/defmaphandle` carries `this__134__auto__` serially and another
-  number here, and `order 7` against `order 8`; 342 files exist in one tree only (closures under other cids). Auto-gensym numbers, closure
-  cids and orders count everything the session compiled before the form, not only the form's requires. The same
-  family as the known prefix-sensitive cid of `vs.analyzer/mx-fn-value`.
+- **Not identical:** 794 files differed from the serial tree — gensym numbers (`this__134__auto__`), closure cids and
+  `order` lines counting the session's whole prefix (§5 fixes them).
 
 ## 5. The determinism fix (2026-11-23)
-
 Probe image `/home/user/w/gS/L2/link/byform.wasm` (VALID 8f222b30): 4eb1eceea1's per-form gensyms + boot.vs (every
 pending root framed in the loader's flavor; `emit <k> <m>` frames slice k of m). records.py under `write --forms`:
 `order` a rank in the form; one closure copy by canonical bytes; every closure its own record, homed at the earliest
@@ -146,4 +142,8 @@ earliest home. Bases without the lists' records (`/home/user/w/gS/proof5/p*.veri
 | after | **0 / 0** | **0 / 0** | 0 | 556 / 294 s · 1,410 / 613 s |
 
 The 75 hold a gensym leaf: eve.core/caching-hash's `h__f1272908738_0__auto__`, byte-identical in both trees
-(4eb1eceea1 holds). The sliced emit is built; its full-eve wall against serial waits on the box's exclusive slot.
+(4eb1eceea1 holds). The sliced emit (60 files, 4 slices: 0 E, longest session 404 s against 528 s) is NOT identical
+yet — 370 files: slicing by table index sends one defn's arity roots to different sessions (fn / fn.1 apart) and the
+merge keeps one copy. Next: slice by the entry's name in boot.vs, merge a record's modules as a union. Full-eve
+serial-vs-sliced wall not measured (the exclusive slot was a landing's); COMPUTED from §4's 56% emit share at 4 slices:
+~0.44 + 0.56/4 = 0.58 of the serial, ~2,950 s against 5,081 s.
