@@ -31734,8 +31734,14 @@
      ;; compiled program, per line): (println s) 3,904 B; (println-cap [s]) 1,280 B, of which the one-item vector [s]
      ;; 1,152 B. A StringWriter, a rope, a keyword or a symbol (the 0x01-marked string: $vsprintx prints its ns/name)
      ;; takes $vsprintx over [s] as before — the same bytes in every case.
+     ;; WASI's fd_write may write fewer bytes than its iovecs hold and says how many in nwritten. MEASURED (wasmtime 45.0.1,
+     ;; stream 8's probe pair, 2026-11-23): it writes ONE iovec a call (two iovecs "a" "\n" -> nwritten 1, pipe or file),
+     ;; so a single fd_write here printed `(println "a")` with no newline — the self-test's `eval def / nil` ([a|nil] read
+     ;; `anil`) and `test summary drift` rows, green on CP18. The loop below writes until both iovecs are out: a short count
+     ;; inside the leaf advances iov 0; past it, iov 0 empties and the next call writes the newline. A call that writes
+     ;; nothing (a closed fd, an error) ends the loop, as the one call did before.
      (wasm/defn f_wline {:export "prog:vs.core/rt-write-line"} [s]
-       (wasm/let [w 0 fd 0 io 0]
+       (wasm/let [w 0 fd 0 io 0 n 0 k 0]
          (wasm/when (wasm/<=u s 65535) (wasm/return (vsprintx (vjl (vec_create) s) 1)))
          (wasm/when (wasm/not= (wasm/i64-load s) (wasm/i64-const "-7523094288207667918"))   ;; STRING_LEAF_CID_LO
            (wasm/return (vsprintx (vjl (vec_create) s) 1)))
@@ -31752,7 +31758,19 @@
          (wasm/i32-store io 1 :offset 12)
          (wasm/i32-store io 0 :offset 16)                                    ;; nwritten
          (wasm/i32-store8 io 10 :offset 20)
-         (wasm/drop (wasi_snapshot_preview1/fd_write fd io 2 (wasm/+ io 16)))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/drop (wasi_snapshot_preview1/fd_write fd io 2 (wasm/+ io 16)))
+             (wasm/set! n (wasm/i32-load io :offset 16))
+             (wasm/when (wasm/zero? n) (wasm/br d))
+             (wasm/set! k (wasm/i32-load io :offset 4))
+             (wasm/when (wasm/<u n k)
+               (wasm/i32-store io (wasm/+ (wasm/i32-load io) n))
+               (wasm/i32-store io (wasm/- k n) :offset 4)
+               (wasm/br l))
+             (wasm/i32-store io 0 :offset 4)
+             (wasm/when (wasm/>u (wasm/- n k) 0) (wasm/br d))
+             (wasm/br l)))
          (free_sized io 24)
          0))
      ;; ── NUMPRINT boundary rows: compare, sort, gensym, write ── end
