@@ -32,6 +32,16 @@
      (wasm/global STRING_LEAF_CID_LO :- :i64 -7523094288207667918N)   ;; 0x9798999A9B9C9D32
      (wasm/global STRING_LEAF_CID_HI :- :i64 -6148914691236517206N)   ;; 0xAAAA...
 
+     ;; BINARY_LEAF (binary-native spike, docs/binary-native-spike/SPEC.md D1): a flat-bytes
+     ;; leaf with the STRING_LEAF layout (off 16 length, off 20 index word, off 24 payload)
+     ;; under its own type-CID. The CID's low i32 is the typekey 'byte' (0x62797465), the
+     ;; discriminant every leaf classifier reads. Placeholder-bogus patterns in the family
+     ;; style (0xC1C2C3C4… / 0xC8C8…), not real SHA-256 digests — same status as
+     ;; STRING_LEAF_CID. A binary leaf is not a string, keyword or symbol: string_is_string
+     ;; and friends compare the LO word, and this LO is none of theirs.
+     (wasm/global BINARY_LEAF_CID_LO :- :i64 -4484807030674459547N)   ;; 0xC1C2C3C462797465
+     (wasm/global BINARY_LEAF_CID_HI :- :i64 -3978709506094217016N)   ;; 0xC8C8...
+
      (wasm/global STRING_LEN_OFF    16)
      (wasm/global STRING_IX_OFF     20)
      (wasm/global STRING_BYTES_OFF  24)
@@ -72,6 +82,41 @@
              (wasm/memory-copy (wasm/+ block (wasm/global-get STRING_BYTES_OFF))
                             src_off len :memory data))
            block)))
+
+     ;; write_binary_leaf_cid — stamps the 16-byte BINARY_LEAF type-CID at block offset 0.
+     (wasm/defn- write_binary_leaf_cid {:return :none} [block]
+       (wasm/i64-store (wasm/+ block 0)
+                    (wasm/global-get BINARY_LEAF_CID_LO) :memory data)
+       (wasm/i64-store (wasm/+ block 8)
+                    (wasm/global-get BINARY_LEAF_CID_HI) :memory data))
+
+     ;; binary_create — intern-less allocation of a fresh BINARY_LEAF: string_create's body
+     ;; under the binary CID. Copies `len` bytes from `src_off`; returns the new block offset,
+     ;; or -1 past the largest single-class cap, or alloc_block's negative sentinel on OOM.
+     ;; Longer binaries (ropes) are out of the spike slice — SPEC §4.
+     (wasm/defn binary_create [src_off len]
+       (wasm/let [need :- :i32 (wasm/+ (wasm/global-get STRING_BYTES_OFF) len)
+               class_idx :- :i32 (size_to_class need)]
+         (wasm/when (wasm/< class_idx 0) (wasm/return -1))
+         (wasm/let [block :- :i32 (alloc_block class_idx)]
+           (wasm/when (wasm/< block 0) (wasm/return block))
+           (write_binary_leaf_cid block)
+           (wasm/i32-store (wasm/+ block (wasm/global-get STRING_LEN_OFF))
+                        len :memory data)
+           (wasm/i32-store (wasm/+ block (wasm/global-get STRING_IX_OFF))
+                        0 :memory data)
+           (wasm/when len
+             (wasm/memory-copy (wasm/+ block (wasm/global-get STRING_BYTES_OFF))
+                            src_off len :memory data))
+           block)))
+
+     ;; binary_is_binary(block) → 1 iff block's first CID i64 is BINARY_LEAF_CID_LO.
+     ;; Single-word discriminant, the analogue of string_is_keyword / string_is_symbol.
+     ;; VOID-tail convention (explicit return then terminal unreachable).
+     (wasm/defn binary_is_binary {:return :i32} [block]
+       (wasm/return (wasm/= (wasm/i64-load block :memory data)
+                      (wasm/global-get BINARY_LEAF_CID_LO)))
+       (wasm/unreachable))
 
      ;; string_length — read the i32 length field. Expects `block`
      ;; to be a STRING_LEAF or STRING_ROPE (both keep the length at

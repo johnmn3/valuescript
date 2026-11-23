@@ -364,6 +364,10 @@
 ;;    ───────────────────────────────────────────────────────────────────
 (def typekey-int32      -791621423)    ;; 0xd0d0d0d1
 (def typekey-string     -1684234958)   ;; 0x9b9c9d32
+;; binary-native spike (docs/binary-native-spike/SPEC.md D1): the native binary leaf —
+;; the flat-bytes layout (@+0 type-key · @+16 byte-length · @+24 content) under its own
+;; type-key, 'byte'. The kernel CID is BINARY_LEAF_CID (string.vs), whose low i32 is this.
+(def typekey-bytes      1652126821)    ;; 'byte' 0x62797465
 (def typekey-bool-true  -1414812757)   ;; 0xabababab
 (def typekey-bool-false -2004318072)   ;; 0x88888888
 (def typekey-nil        -353703190)    ;; 0xeaeaeaea

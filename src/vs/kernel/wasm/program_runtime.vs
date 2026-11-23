@@ -84,6 +84,9 @@
      (wasm/import kernel/string_length [:i32])
      (wasm/import kernel/string_byte_at [:i32 :i32] :as k_string_byte_at)
      (wasm/import kernel/string_is_string [:i32])
+     ;; binary-native spike (docs/binary-native-spike/SPEC.md D1): the BINARY_LEAF kernel rows
+     (wasm/import kernel/binary_create [:i32 :i32])
+     (wasm/import kernel/binary_is_binary [:i32])
      ;; L16 C6/C7 (TL-03): the kernel's own SHA-256 (sha256.vs), AES-256 key schedule + generic-IV CTR (aes.vs) and
      ;; AES-256-GCM (gcm.vs, spliced into kernel.vs by the same unit) — the rt-crypto-* rows below call them
      (wasm/import kernel/sha256 [:i32 :i32 :i32] :- :none)
@@ -2014,6 +2017,12 @@
          ;; CID-dispatched, so symbol leaves ride the same walk; their canonical
          ;; lead byte participates, which is exactly the JS marker-string comparison).
          (wasm/when (wasm/bit-and (kernel/string_is_string a) (kernel/string_is_string b))
+           (wasm/return (str_content_eq a b)))
+         ;; BINARY leaves (binary-native spike, SPEC D5): content compare between two binaries
+         ;; (str_content_eq's walk is layout-only — string_length + string_byte_at read a binary
+         ;; leaf's payload unchanged); a binary and a string never reach an arm together, so
+         ;; identical bytes under the two CIDs compare unequal, as the spec requires.
+         (wasm/when (wasm/bit-and (kernel/binary_is_binary a) (kernel/binary_is_binary b))
            (wasm/return (str_content_eq a b)))
          ;; KEYWORDS (UP1 A1): by their text — a list node's inline copy is not the interned block; a keyword is no string
          (wasm/when (wasm/bit-and (pkwp a) (pkwp b))
@@ -26967,7 +26976,10 @@
            (wasm/return r))
          (leaf_seal r)))
      ;; ── BYTES (vs/docs/abi.md, BINARY): a binary value is an ordinary string — byte-addressed, `count`
-     ;; bytes long, no new leaf kind (a STRING_LEAF is length-prefixed raw bytes). core.vs `prog--byte--1` and
+     ;; bytes long, no new leaf kind (a STRING_LEAF is length-prefixed raw bytes). [binary-native spike:
+     ;; docs/binary-native-spike/SPEC.md moves binary to its own leaf kind — the rt-bin-* rows after
+     ;; rt-bytes-all below; this section's rows keep building the string the new rows re-stamp.]
+     ;; core.vs `prog--byte--1` and
      ;; `prog--bytes--0..8` reach the two rows below, core.vs's `apply` the third; `spit` writes a string verbatim.
      ;; `(byte n)`'s byte: the low 8 bits of an integral number n — a raw sub-64K scalar is its value, an INT32 / FLOAT64
      ;; box its number — masked, never range-checked; a magnitude of 2^63 or more reads 0 (such a double is a multiple of
@@ -26988,9 +27000,15 @@
      (wasm/defn f1012 {:export "prog:vs.core/rt-byte"} [n]
        (mklit (wasm/i64-extend-i32-u (byte_of n)) 0 1))
      ;; a `bytes` piece: a string answers itself (a 0x01-led one too — nothing is rendered); anything else is refused
+     ;; (binary-native spike, SPEC D3): a BINARY piece answers a fresh string leaf over its bytes —
+     ;; the join is done on strings, and core.vs re-stamps the result with rt-bin-of.
      (wasm/defn- byte_string [x]
        (wasm/when (wasm/bit-and (wasm/>u x 65535) (kernel/string_is_string x))
          (wasm/return x))
+       (wasm/when (wasm/bit-and (wasm/>u x 65535) (kernel/binary_is_binary x))
+         (wasm/let [r :- :i32 (kernel/string_create (kernel/string_bytes_off x) (kernel/string_length x))]
+           (wasm/when (wasm/< r 0) (oom_str))
+           (wasm/return r)))
        (pthrow_cast x)
        x)
      ;; `(bytes a b)`: the two pieces' bytes one after the other — $scat's copy (both are strings: it coerces nothing);
@@ -27017,6 +27035,45 @@
          r))
      (wasm/defn f1016 {:export "prog:vs.core/rt-bytes-all"} [it k n]
        (pbytes_all it (uzp k) (uzp n)))
+     ;; ── BINARY LEAVES (binary-native spike, docs/binary-native-spike/SPEC.md D1/D3): the rows
+     ;; below give the flat-bytes leaf family its second class. rt-bin-of re-stamps a STRING
+     ;; leaf's bytes under the BINARY_LEAF CID (a fresh leaf, re-sealed by construction, so its
+     ;; content address is a binary's, never the string's); rt-bin-str is the mirror bridge back
+     ;; (spit, wasm/parse and the text view ride it); rt-bin? is the class test. Slice limits,
+     ;; named in the spike CENSUS: leaf inputs only — a STRING_ROPE's length exceeds the
+     ;; single-leaf cap (10216 payload) in every path that reaches here (the `bytes` rows above
+     ;; build leaves or die in string_create; wasi/path-read answers a leaf for a small file),
+     ;; and an over-cap input traps instead of copying a rope's header span.
+     (wasm/defn f1013 {:export "prog:vs.core/rt-bin-of"} [x]
+       (wasm/when (kernel/binary_is_binary x) (wasm/return x))
+       (wasm/when (wasm/zero? (kernel/string_is_string x)) (wasm/unreachable))
+       (wasm/when (wasm/> (kernel/string_length x) 10216) (wasm/unreachable))
+       (wasm/let [r :- :i32 (kernel/binary_create (kernel/string_bytes_off x) (kernel/string_length x))]
+         (wasm/when (wasm/< r 0) (oom_str))
+         r))
+     (wasm/defn f1015 {:export "prog:vs.core/rt-bin-str"} [x]
+       (wasm/when (wasm/zero? (kernel/binary_is_binary x)) (wasm/unreachable))
+       (wasm/let [r :- :i32 (kernel/string_create (kernel/string_bytes_off x) (kernel/string_length x))]
+         (wasm/when (wasm/< r 0) (oom_str))
+         r))
+     (wasm/defn f1017 {:export "prog:vs.core/rt-bin?"} [x] (box_bool (kernel/binary_is_binary x)))
+     ;; the byte view over a binary leaf (SPEC §4 item 2): length / byte-at / slice, served by
+     ;; the same layout reads the string arms use (string_length, pg_string_byte_at). The
+     ;; host-method spellings (.-length, .charCodeAt, .substring) on a binary receiver are JIT
+     ;; teaching, located but not in this slice — see the spike CENSUS.
+     (wasm/defn f1011 {:export "prog:vs.core/rt-bin-len"} [x]
+       (wasm/when (wasm/zero? (kernel/binary_is_binary x)) (wasm/unreachable))
+       (cbox_i32 (kernel/string_length x)))
+     (wasm/defn f1021 {:export "prog:vs.core/rt-bin-byte"} [x i]
+       (wasm/when (wasm/zero? (kernel/binary_is_binary x)) (wasm/unreachable))
+       (cbox_i32 (pg_string_byte_at x (uzp i))))
+     (wasm/defn f1023 {:export "prog:vs.core/rt-bin-slice"} [x a b]
+       (wasm/let [lo :- :i32 (uzp a) hi :- :i32 (uzp b) r :- :i32 0]
+         (wasm/when (wasm/zero? (kernel/binary_is_binary x)) (wasm/unreachable))
+         (wasm/when (wasm/bit-or (wasm/< lo 0) (wasm/< hi lo) (wasm/> hi (kernel/string_length x))) (wasm/unreachable))
+         (wasm/set! r (kernel/binary_create (wasm/+ (kernel/string_bytes_off x) lo) (wasm/- hi lo)))
+         (wasm/when (wasm/< r 0) (oom_str))
+         r))
      ;; the parts of `s` between matches of the string `sep` [from, to), as a kernel vector with Java's
      ;; String.split trailing-empty rule: no match -> [s]; else trailing empty parts dropped
      ;; SPEED-UNIT-2 item L (split F2): cs_split's LEAF arm — s and sep both leaves: every scan is $lf_find
@@ -89883,9 +89940,12 @@
          ;; a string is written VERBATIM (vs/docs/abi.md): its bytes, whatever they are — $pstr1 would render a
          ;; 0x01-led one as a symbol (MEASURED on the base: `(spit f (char 1))` wrote 0 bytes); anything else as $pstr1
          ;; renders it. A STRING_LEAF's payload is written in place; any other string is copied out first.
-         (wasm/set! s (wasm/if (wasm/bit-and (wasm/>u x 65535) (kernel/string_is_string x)) x (pstr1 x)))
+         ;; A BINARY leaf (binary-native spike, SPEC D3) is written verbatim the same way: its payload
+         ;; in place — spit of a binary is the byte-faithful write slurp-bytes pairs with.
+         (wasm/set! s (wasm/if (wasm/bit-and (wasm/>u x 65535) (wasm/bit-or (kernel/string_is_string x) (kernel/binary_is_binary x))) x (pstr1 x)))
          (wasm/set! n (kernel/string_length s))
-         (wasm/if (wasm/= (wasm/i64-load s) (wasm/i64-const "-7523094288207667918"))   ;; STRING_LEAF_CID_LO
+         (wasm/if (wasm/bit-or (wasm/= (wasm/i64-load s) (wasm/i64-const "-7523094288207667918"))   ;; STRING_LEAF_CID_LO
+                      (wasm/= (wasm/i64-load s) (wasm/i64-const "-4484807030674459547")))   ;; BINARY_LEAF_CID_LO
            (wasm/set! buf (wasm/+ s 24))
            (wasm/do
              (wasm/set! buf (alloc_sized (wasm/+ n 24)))

@@ -52,11 +52,14 @@ Named hot spots:
 - **The bake reads wasm through strings.** toolchain/core-modules.vs:145:
   `(wasm/parse (slurp bpath))` — a wasm module parsed straight out of slurp's answer;
   toolchain counts/subs/charCodeAt over module bytes: 204 `charCodeAt` sites in toolchain alone.
-- **The symbol carrier.** A symbol is a string leaf whose first byte is 0x01
-  (`\x01[ns\0]name`); a keyword a `:`-led string. `string?` (core.vs `prog--string?--1`) is
-  `rt-str? ∧ ¬rt-sym? ∧ ¬rt-kw?` — symbols and keywords are distinguished from strings by
-  *content*, not by type-key. `bytes`, `spit`, `.-length`, `.charCodeAt`, `.substring` and `=`
-  "never interpret it" (abi.md §Bytes).
+- **The symbol carrier.** At the program layer a symbol is a string leaf whose first byte is
+  0x01 (`\x01[ns\0]name`); a keyword a `:`-led string. `string?` (core.vs `prog--string?--1`) is
+  `rt-str? ∧ ¬rt-sym? ∧ ¬rt-kw?` — at that layer symbols and keywords are distinguished from
+  strings by *content*, not by type-key. `bytes`, `spit`, `.-length`, `.charCodeAt`,
+  `.substring` and `=` "never interpret it" (abi.md §Bytes). (Layer note, Phase 2 reading:
+  the Eve kernel's own blocks give keywords/symbols their own CIDs — KEYWORD_CID / SYMBOL_CID
+  in string.vs, byte-identical layout, distinct 16-byte type-CID. The marker-string encoding
+  is the compiler/JIT layer's rep for *program* symbols. D4 is stated against both layers.)
 - **Equality / hash / content addressing.** `=` on strings compares bytes. The merkle layer
   (src/vs/merkle.vs:26) images a value as `[1][text]` a string, `[1][':' text]` a keyword,
   `[1][0x01 text]` a symbol — text-led values are discriminated by their first byte inside one
@@ -146,7 +149,12 @@ Target contract (the migration's end state; the spike implements the starred sli
   UTF-8 bytes), a number (one byte, `byte_of`'s current rule), or a byte array (copied out).
   The 0x01-led-piece caveat disappears: pieces are never interpreted, and a binary whose first
   byte is 0x01 is not a symbol, because it is not a string.
-- `(.getBytes s)` / `(.getBytes s "UTF-8")` answers a **binary** (today: a byte seq view).
+- `(.getBytes s)` / `(.getBytes s "UTF-8")` stays a **byte array** — it is a Java method
+  (src/java/lang/String.vs), its byte[] answer is the Java contract Clojure programs expect,
+  and it does not move. The VS-native spelling of "a string's bytes as a binary" is
+  `(bytes s)`: one piece, bridged. (Corrected in Phase 2: the first draft of this section
+  assigned .getBytes to binary; the shim's contract is Java's, and `(bytes s)` already
+  covers the need.)
 
 **FORK 3 — keep `slurp` byte-faithful and add `slurp-text`. Rejected.** It preserves the trap:
 the default read of a file would still hand text tools a byte bag, and every text consumer would

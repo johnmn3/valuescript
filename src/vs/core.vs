@@ -66,7 +66,7 @@
 (declare prog--bit-xor--3 prog--bit-xor--4 prog--bit-xor--5 prog--bit-xor--6 prog--bit-xor--7 prog--bit-xor--8)
 (declare prog--boolean--1 prog--boolean-array--1 prog--boolean-array--2 prog--boolean?--1 prog--bound-fn*--1 prog--bound?--1)
 (declare prog--bound?--2 prog--bound?--3 prog--bounded-count--2 prog--butlast--1 prog--byte--1 prog--byte-array--1)
-(declare prog--byte-array--2 prog--bytes--0 prog--bytes--1 prog--bytes--2 prog--bytes--3 prog--bytes--4)
+(declare prog--binary?--1 prog--byte-array--2 prog--bytes--0 prog--bytes--1 prog--bytes--2 prog--bytes--3 prog--bytes--4)
 (declare prog--bytes--5 prog--bytes--6 prog--bytes--7 prog--bytes--8 prog--bytes?--1 prog--cat--1)
 (declare prog--char--1 prog--char-array--1 prog--char-array--2 prog--char-escape-string--1 prog--char-name-string--1 prog--char?--1)
 (declare prog--chunk--1 prog--chunk-append--2 prog--chunk-buffer--1 prog--chunk-cons--2 prog--chunk-first--1 prog--chunk-next--1)
@@ -270,7 +270,7 @@
 (declare rt-atom-new rt-atom-peek rt-atom-retire! rt-atom-write! rt-bfn-new rt-bigdec?)
 (declare rt-hm-get3)
 (declare rt-bigint? rt-bind-fid rt-bind-pop rt-bind-push rt-bind-stack rt-blob-off rt-bool?)
-(declare rt-byte rt-bytes rt-bytes-all rt-call0 rt-call1 rt-call2)
+(declare rt-bin-byte rt-bin-len rt-bin-of rt-bin-slice rt-bin-str rt-bin? rt-byte rt-bytes rt-bytes-all rt-call0 rt-call1 rt-call2)
 (declare rt-call3 rt-calln rt-cell-first rt-cell-rest rt-cell? rt-ch-code)
 (declare rt-ch-pr rt-char-code rt-char-of-code rt-char? rt-child-image rt-class-block-size)
 (declare rt-clo-mk0 rt-clo-mk1 rt-clo-mk2 rt-clo-mk3 rt-clo-mk4 rt-clo-name)
@@ -8417,7 +8417,7 @@
         (rt-vfn-call f (prog-h-hof-pushn o it n)))
       (if (prog-h-hof-bytes? f)
         (let [b (rt-bytes-all it (rt-seqkind it) n)]
-          (if pre? (rt-bytes pre b) b))
+          (rt-bin-of (if pre? (rt-bytes pre b) b)))
         (let [w (prog-h-hof-applycoll f pre pre? it n)]
           (if (rt-nil? w)
             (let [k (prog-h-hof-spreadkind f)]
@@ -12722,21 +12722,29 @@
     (if (= c "clojure.lang.ExceptionInfo")
       (rt-scat (rt-scat s " ") (vs-pr-str (-c2-get3 t :data (rt-nil))))
       s)))
-;; BYTES: a binary value is an ordinary string, byte-addressed and `count` bytes long.
-;; `byte` [n]: the one-byte string of n's low 8 bits, for any integer (masked, never range-checked); anything else is
-;; refused. `bytes` [& pieces]: the pieces' bytes one after another, each piece a string, nothing rendered — a 0x01-led
-;; piece is data (`str` renders it as a symbol). Up to eight pieces a call; `(apply bytes pieces)` takes any number.
-(defn prog--byte--1 [n] (rt-byte n))
-(defn prog--bytes--0 [] "")
+;; BYTES (binary-native spike, docs/binary-native-spike/SPEC.md D1/D3): a binary value is its
+;; own leaf kind (typekey 'byte'), NOT an ordinary string. The rows below keep building the
+;; joined STRING through rt-bytes (whose piece check, byte_string, bridges a binary piece back
+;; to a string leaf over its bytes) and re-stamp the result with rt-bin-of, so `bytes` answers
+;; a binary at every arity and through apply. A piece may be a string, a binary, or (arity 1)
+;; a byte array, whose elements are copied out. `byte` [n] answers the one-byte BINARY of n's
+;; low 8 bits. `binary?` is the class test (bytes? stays Clojure's: a byte-array kind test).
+;; A string and a binary of identical bytes are not = (SPEC D5).
+(defn prog--byte--1 [n] (rt-bin-of (rt-byte n)))
+(defn prog-h-arr-bytes-str [a]
+  (let [n (prog--alength--1 a)]
+    (loop [i 0 acc ""]
+      (if (< i n) (recur (+ i 1) (rt-bytes acc (rt-byte (prog--aget--2 a i)))) acc))))
+(defn prog--bytes--0 [] (rt-bin-of ""))
 (defn prog--bytes--1 [a]
-  (if (= (rt-arr-kind a) 1) a (rt-bytes "" a)))
-(defn prog--bytes--2 [a b] (rt-bytes a b))
-(defn prog--bytes--3 [a b c] (rt-bytes (prog--bytes--2 a b) c))
-(defn prog--bytes--4 [a b c d] (rt-bytes (prog--bytes--3 a b c) d))
-(defn prog--bytes--5 [a b c d e] (rt-bytes (prog--bytes--4 a b c d) e))
-(defn prog--bytes--6 [a b c d e f] (rt-bytes (prog--bytes--5 a b c d e) f))
-(defn prog--bytes--7 [a b c d e f g] (rt-bytes (prog--bytes--6 a b c d e f) g))
-(defn prog--bytes--8 [a b c d e f g h] (rt-bytes (prog--bytes--7 a b c d e f g) h))
+  (if (= (rt-arr-kind a) 1) (rt-bin-of (prog-h-arr-bytes-str a)) (rt-bin-of (rt-bytes "" a))))
+(defn prog--bytes--2 [a b] (rt-bin-of (rt-bytes a b)))
+(defn prog--bytes--3 [a b c] (rt-bin-of (rt-bytes (prog--bytes--2 a b) c)))
+(defn prog--bytes--4 [a b c d] (rt-bin-of (rt-bytes (prog--bytes--3 a b c) d)))
+(defn prog--bytes--5 [a b c d e] (rt-bin-of (rt-bytes (prog--bytes--4 a b c d) e)))
+(defn prog--bytes--6 [a b c d e f] (rt-bin-of (rt-bytes (prog--bytes--5 a b c d e) f)))
+(defn prog--bytes--7 [a b c d e f g] (rt-bin-of (rt-bytes (prog--bytes--6 a b c d e f) g)))
+(defn prog--bytes--8 [a b c d e f g h] (rt-bin-of (rt-bytes (prog--bytes--7 a b c d e f g) h)))
 
 ;; keywords — the rows `keyword/1` `keyword/2` (UP1 A1): a program keyword is a value class of its own
 ;; (program-runtime.wat 'kwlf', its text ":name" / ":ns/name"), never a string — `rt-kw-of` answers the canonical keyword
@@ -18152,6 +18160,19 @@
                       ls)
                     (finally (wasi/close fd)))]
         (prog-h-fold-reduce reducef seed lines)))))
+;; slurp-bytes over a path string (binary-native spike, SPEC D3): the file's bytes as a
+;; BINARY, byte-identical, no decode — the byte-faithful read spit pairs with for the
+;; round-trip contract. Eager (wasi/path-read, slurp's own fallback arm) with slurp's
+;; error contract: 44 a FileNotFoundException, any other errno an IOException.
+(defn prog--slurp-bytes--1 [f]
+  (let [p (prog--str--1 f)
+        r (wasi/path-read p)]
+    (if (rt-num? r)
+      (throw (if (= r 44)
+               (prog-h-throwable "java.io.FileNotFoundException" (prog--str--2 p " (No such file or directory)"))
+               (prog-h-throwable "java.io.IOException" (prog--str--4 "slurp-bytes: " p ": errno " r))))
+      (rt-bin-of r))))
+
 ;; slurp over a path string: a regular file answers its deferred text (open + stamp, no
 ;; read — the string rows materialise it, stamp-checked); anything else keeps the byte
 ;; string wasi/path-read answers, with file-bytes' error contract
@@ -20482,6 +20503,9 @@
           (do (rt-accpush b (rt-aget1 a i)) (recur (+ i 1)))
           (rt-arr-kind! b k))))))
 (defn prog--bytes?--1 [x] (= (rt-arr-kind x) 1))
+;; binary? (binary-native spike, SPEC D3/FORK 4): the native binary leaf class test.
+;; bytes? above stays Clojure's byte-array test; this is the new value class's predicate.
+(defn prog--binary?--1 [x] (rt-bin? x))
 (defn prog--aset-byte--3 [a i v] (prog--aset--3 a i (num-byte v)) v)
 (defn prog--aset-short--3 [a i v] (prog--aset--3 a i (prog--short--1 v)) v)
 (defn prog--aset-int--3 [a i v] (prog--aset--3 a i (num-int v)) v)

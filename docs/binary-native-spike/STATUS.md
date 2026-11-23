@@ -21,3 +21,17 @@
   binary_create mirroring it with BINARY_LEAF_CID (low word 'byte' 0x62797465) + program_runtime
   exports rt-bin-of / rt-bin-str / rt-bin? + core.vs wiring. string_is_string compares CID ->
   binary automatically not-a-string. Next: base test subsets at the shipped pair, then implement.
+- 2026-11-23 ~12:2x ET: Phase 2 implementation written (not yet built):
+  * kernel string.vs: BINARY_LEAF_CID (low word 'byte' 0x62797465), binary_create, binary_is_binary.
+  * program_runtime.vs: kernel/binary_create + binary_is_binary imports; exports rt-bin-of
+    (f1013), rt-bin-str (f1015), rt-bin? (f1017), rt-bin-len (f1011), rt-bin-byte (f1021),
+    rt-bin-slice (f1023); eq_raw binary arm (content eq between binaries; string<->binary
+    never equal); byte_string bridges binary pieces; f900_in (spit) writes binary verbatim.
+  * core.vs: bytes/byte answer binaries at all arities + apply path; byte-array piece copied
+    out (prog-h-arr-bytes-str); binary?; slurp-bytes (wasi/path-read + rt-bin-of, slurp's
+    error contract). kernel_collections.vs: typekey-bytes. kval.vs: fvk arm 21.
+  * SPEC corrections banked: symbol-carrier layering (kernel CIDs vs JIT marker strings);
+    .getBytes stays byte[] (Java shim contract) — (bytes s) is the binary spelling.
+  * Local test execution WALLED: bin/vs test compile times out at 120 s under box load
+    13.7 (5.9 s user CPU in 153 s wall) — base subsets cannot run locally now. Build + proofs
+    + base/tip subsets go to J as ONE job-agent filing (driver modeled on bench j-smoke.sh).
