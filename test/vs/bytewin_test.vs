@@ -148,25 +148,33 @@
     (is (= (parse-long (subs "oslo;5" 5)) (win-temp "oslo;5")))))
 
 ;; ── §8: the mixed table — one station keyed by window and by string ───────
+;; Retargeted 2026-11-23 (stream 2) to the PSCR rows this tree has: open! [nf shape flags slo shi] — the [min + max +]
+;; fields' combiner bytes packed in slo (0 · 1<<8 · 2<<16 · 1<<24 = 16908544; macros.vs -agg-pack), shape and flags as
+;; the macro's -agg-open-call writes them; add-row! [tab name v0..v6] and add-row-w! [tab leaf ws we v0..v6] at their
+;; full arity (slots past nf ignored); to-persistent! in place of the retired `promote`, and the string row in place of
+;; the retired `probe-and-update!`. MEASURED before (pair 9556c54e): §8 stopped at `RUN-TRIP … open!` — the 4-argument
+;; open! of a surface the tree no longer has (specs/fold-fix/probes/s2/arity9.vs: the 9- and 11-argument rows answer 0).
+(defn- mixed-open [] (vs.ThreadUnsafePscr/open! 4 (vs.core/prog-h-tuple-shape 4 5) 2 16908544 0))
 (deftest mixed-table-one-entry
-  (let [tab (vs.ThreadUnsafePscr/open! 16908544 0 4 [0 0 0 0 0 0 1 1])]
+  (let [tab (mixed-open)
+        w0 (vs.ThreadUnsafePscr/win-rows)]
     (try
       (is (not= 0 tab) "the frame claims")
       ;; the window row first: "oslo" is bytes [2, 6) of "xxosloyy"
-      (is (= 0 (vs.ThreadUnsafePscr/add-row-w! tab "xxosloyy" 2 6 5 5 5 1))
+      (is (= 0 (vs.ThreadUnsafePscr/add-row-w! tab "xxosloyy" 2 6 5 5 5 1 0 0 0))
           "the window row lands")
-      (is (= 1 (vs.ThreadUnsafePscr/win-rows)) "the C8 counter read the landing")
-      ;; the same key by its materialised string must find the same entry
-      (is (not= :miss (vs.ThreadUnsafePscr/probe-and-update! tab "oslo" 9))
-          "the string probe finds the window-keyed entry")
-      (is (= 1 (count (vs.ThreadUnsafePscr/promote tab)))
+      (is (= 1 (- (vs.ThreadUnsafePscr/win-rows) w0)) "the C8 counter read the landing")
+      ;; the same key by its materialised string must land in the same entry
+      (is (= 0 (vs.ThreadUnsafePscr/add-row! tab "oslo" 9 9 9 1 0 0 0))
+          "the string row lands")
+      (is (= {"oslo" [5 14 9 2]} (vs.ThreadUnsafePscr/to-persistent! tab))
           "one entry for the station, keyed once by window and once by string")
       (finally (vs.ThreadUnsafePscr/close! tab))))
-  (let [tab (vs.ThreadUnsafePscr/open! 16908544 0 4 [0 0 0 0 0 0 1 1])]
+  (let [tab (mixed-open)]
     (try
       ;; and the other order: string first, then the window over its bytes
-      (is (= 0 (vs.ThreadUnsafePscr/add-row! tab "oslo" 5 5 5 1)))
-      (is (= 0 (vs.ThreadUnsafePscr/add-row-w! tab "xxosloyy" 2 6 9 9 9 1)))
-      (is (= 1 (count (vs.ThreadUnsafePscr/promote tab)))
+      (is (= 0 (vs.ThreadUnsafePscr/add-row! tab "oslo" 5 5 5 1 0 0 0)))
+      (is (= 0 (vs.ThreadUnsafePscr/add-row-w! tab "xxosloyy" 2 6 9 9 9 1 0 0 0)))
+      (is (= {"oslo" [5 14 9 2]} (vs.ThreadUnsafePscr/to-persistent! tab))
           "the window row merges into the string-keyed entry")
       (finally (vs.ThreadUnsafePscr/close! tab)))))
