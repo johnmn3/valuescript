@@ -15,7 +15,7 @@
 ;;
 ;; Portable Clojure (jolt + JVM Clojure).
 ;;   bench/run.sh compile-forms 200
-(ns compile-forms
+(ns ^{:vs/repl true} compile-forms
   (:require [clojure.string :as str]
             [clojure.test]))
 
