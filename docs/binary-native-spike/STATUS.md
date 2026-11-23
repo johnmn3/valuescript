@@ -35,3 +35,15 @@
   * Local test execution WALLED: bin/vs test compile times out at 120 s under box load
     13.7 (5.9 s user CPU in 153 s wall) — base subsets cannot run locally now. Build + proofs
     + base/tip subsets go to J as ONE job-agent filing (driver modeled on bench j-smoke.sh).
+- 2026-11-23 ~12:4x ET: proofs + driver committed (a9c3f90e1f, ls-remote verified).
+  Job filed via the job agent (~/workspace/job-agent/inbox/binary-native-spike-j.json,
+  consumed by the router): ONE heavy job to J running docs/binary-native-spike/run-on-j.sh —
+  base subsets on the shipped pair -> kernel-rebuild + wat2wasm + runtime leg -> mint
+  core.vs + kernel_collections.vs -> records check -> linkstream -> byform-link ->
+  byform-land -> copy nine files -> check-unresolved-callees -> tip subsets + proofs +
+  sha256 witness for proof (a). Results land in $HOME/binary-native-J/ on J
+  (base-tests.log / build.log / tip-tests.log); DONE marker BINARY-NATIVE-JOB-DONE.
+  SSH spot-checks to J are failing this hour ("Connection closed by UNKNOWN") — egress
+  flakiness, the same that broke direct clones; the router files over its own route.
+  NEXT (on job completion): collect the three logs, classify tip-vs-base deltas into
+  CENSUS.md (Phase 3), bank proof outputs under proofs/, push, final report.
