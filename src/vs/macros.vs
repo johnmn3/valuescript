@@ -1446,15 +1446,59 @@
         ;; so the head falls through to unknown like any unexpanded call.
         (-vec2 "unknown" nil)))))
 
+;; THE CANONICAL FORM's context (U2.2 CF; canonical_form_test.vs ctx-in-auto-explain): every reduce-shaped spelling names
+;; its CTX — reduce :reduce, transduce :transduce, into / mapv / filterv :into, run! / doseq :run — else nil
+(defn- -explain-ctx [e]
+  (let [head (-form-head-name e)
+        n (if (vs.form-runtime/isList e) (vs.form-runtime/formCount e) 0)]
+    (cond
+      (and (-val-eq head "reduce") (or (= n 3) (= n 4))) "reduce"
+      (and (-val-eq head "transduce") (or (= n 4) (= n 5))) "transduce"
+      (and (-val-eq head "into") (or (= n 3) (= n 4))) "into"
+      (and (or (-val-eq head "mapv") (-val-eq head "filterv")) (>= n 3)) "into"
+      (and (-val-eq head "run!") (= n 3)) "run"
+      (-val-eq head "doseq") "run"
+      :else nil)))
+;; a step (map|filter|remove|keep f C) of a reduce's source chain, else false
+(defn- -explain-step? [c]
+  (let [h (-form-head-name c)]
+    (if (and (vs.form-runtime/isList c) (= (vs.form-runtime/formCount c) 3))
+      (or (-val-eq h "map") (-val-eq h "filter") (-val-eq h "remove") (-val-eq h "keep"))
+      false)))
+;; the canonical form itself, (rt-reduce CTX SRC XF RF INIT), for the two spellings that carry all five parts: a
+;; seeded reduce over a chain of at least one step (XF their (comp …) in the order an element meets them, SRC the
+;; chain's base) and a seeded transduce (XF as written); else nil (the form prints as before, its CTX in the meta)
+(defn- -explain-cf [e ctx]
+  (let [n (vs.form-runtime/formCount e)]
+    (cond
+      (and (-val-eq ctx "reduce") (= n 4))
+      (loop [c (-fnth e 3) steps (-acc0) k 0]
+        (if (-explain-step? c)
+          (recur (-fnth c 2) (-acc-push steps (-list2 (-fnth c 0) (-fnth c 1))) (+ k 1))
+          (if (= k 0)
+            nil
+            (let [sl (-make-list steps)
+                  xf (loop [i (- k 1) a (-acc1 (-sym "comp"))]
+                       (if (< i 0) a (recur (- i 1) (-acc-push a (-fnth sl i)))))]
+              (-list6 (-sym "rt-reduce") (-kw "reduce") c (-make-list xf) (-fnth e 1) (-fnth e 2))))))
+      (and (-val-eq ctx "transduce") (= n 5))
+      (-list6 (-sym "rt-reduce") (-kw "transduce") (-fnth e 4) (-fnth e 1) (-fnth e 2) (-fnth e 3))
+      :else nil)))
+
 (defn expand-auto-explain [e]
   (let [head (-form-head-name e)
-        rewritten (if (and (-truthy? head) (builtin-macro-name? head) (builtin-macro-form? head e))
-                    (expand-by-name head e)
-                    e)
+        ctx (-explain-ctx e)
+        cf (if (nil? ctx) nil (-explain-cf e ctx))
+        rewritten (if (not (nil? cf))
+                    cf
+                    (if (and (-truthy? head) (builtin-macro-name? head) (builtin-macro-form? head e))
+                      (expand-by-name head e)
+                      e))
         q (-list2 (-sym "quote") rewritten)]
     (if (or (vs.form-runtime/isList rewritten) (vs.form-runtime/isVector rewritten)
             (form-map? rewritten) (vs.reader-host/isSet rewritten))
-      (let [dm (-explain-meta e)]
+      (let [dm0 (-explain-meta e)
+            dm (if (and (-val-eq (-fnth dm0 0) "unknown") (not (nil? ctx))) (-vec2 ctx nil) dm0)]
         (-list3 (vs.reader-host/sym "with-meta" "clojure.core") q
                 (-make-map (-vec4 (vs.reader-host/keyword "dispatch" "vs") (-kw (-fnth dm 0))
                                   (vs.reader-host/keyword "warning" "vs") (-fnth dm 1)))))
