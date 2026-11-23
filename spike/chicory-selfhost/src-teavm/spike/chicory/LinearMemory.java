@@ -3,8 +3,7 @@ package spike.chicory;
 import static run.endive.runtime.ConstantEvaluators.computeConstantValue;
 
 import org.teavm.interop.Address;
-import org.teavm.runtime.heap.Heap;
-import org.teavm.runtime.heap.SpikeHeapEnd;
+import org.teavm.classlib.PlatformDetector;
 import run.endive.runtime.Instance;
 import run.endive.runtime.Memory;
 import run.endive.runtime.WasmRuntimeException;
@@ -16,9 +15,10 @@ import run.endive.wasm.types.MemoryLimits;
 import run.endive.wasm.types.PassiveDataSegment;
 
 // The guest's memory for the TeaVM image (STATUS.md, speed): one contiguous region of the runner's OWN linear
-// memory, owned through TeaVM's buffers heap (org.teavm.runtime.heap.Heap; the spike's fork patch restores its
-// init) and reached by TeaVM's Address intrinsics, so each guest load or store is one wasm load or store on the
-// runner's memory (little-endian, as wasm's) after one bounds check. It replaces Endive's ByteBufferMemory, whose
+// memory (GuestPagesGC: TeaVM's buffers heap) or, on the native runner, one calloc'd block (GuestPagesC), reached
+// by TeaVM's Address intrinsics, so each guest load or store is one load or store on the runner's memory
+// (little-endian, as wasm's) after one bounds check. The target is chosen by TeaVM's platform marker
+// (PlatformDetector.isC), folded at build time: each image holds one allocator. It replaces Endive's ByteBufferMemory, whose
 // 64 KiB GC-heap pages cost a ByteBuffer call chain per access, zeroed GC arrays per page, and a monitor per atomic.
 //
 // Semantics follow ByteBufferMemory (Endive 1.2.0) exactly: the same page limits, grow result, data-segment
@@ -29,7 +29,7 @@ public final class LinearMemory implements Memory {
     private static final int PAGE = 65536;
 
     private final MemoryLimits limits;
-    private int base; // address of the guest's byte 0 in the runner's linear memory
+    private Address base; // the guest's byte 0 (an i32 on WasmGC, a pointer on C)
     private int nPages;
     private int size; // bytes
     // the last valid address for an access of each width; negative when none is valid
@@ -42,13 +42,11 @@ public final class LinearMemory implements Memory {
     public LinearMemory(MemoryLimits limits) {
         this.limits = limits;
         int pages = limits.initialPages();
-        int heapEnd = SpikeHeapEnd.end();
-        Address a = Heap.alloc(Math.max(pages * PAGE, 8));
+        Address a = PlatformDetector.isC() ? GuestPagesC.alloc(pages * PAGE) : GuestPagesGC.alloc(pages * PAGE);
         if (a == null) {
             throw new WasmEngineException("linear memory: cannot allocate " + pages + " pages");
         }
-        base = a.toInt();
-        zeroStale(0, pages * PAGE, heapEnd);
+        base = a;
         setPages(pages);
     }
 
@@ -59,23 +57,6 @@ public final class LinearMemory implements Memory {
         lim2 = size - 2;
         lim4 = size - 4;
         lim8 = size - 8;
-    }
-
-    // Heap writes node metadata only at a node's start: at most this many bytes
-    private static final int HEAP_META = 64;
-
-    // Zero guest bytes [from, to) that can hold stale data. Linear memory at or beyond heapEnd (the heap's end
-    // before the alloc/realloc that produced this range) came from memory.grow, which the wasm spec zero-fills;
-    // Heap's only writes there are node headers at the old end (an extension record) or at the range start. So
-    // the stale bytes are those below heapEnd and the first HEAP_META bytes past heapEnd or past from — one
-    // memory.fill (Address.fillZero, registered for the GC backend by the spike's TeaVM patch) over that prefix.
-    // Measured: zeroing all 17 MB cost 23 ms at instantiation and 22 ms per guest memory.grow (STATUS.md, speed).
-    private void zeroStale(int from, int to, int heapEnd) {
-        int start = base + from;
-        int stop = Math.min(base + to, Math.max(heapEnd, start) + HEAP_META);
-        if (stop > start) {
-            Address.fillZero(Address.fromInt(start), stop - start);
-        }
     }
 
     private RuntimeException oob(int addr, int width) {
@@ -114,13 +95,13 @@ public final class LinearMemory implements Memory {
         if (n == 0) {
             return prev;
         }
-        int heapEnd = SpikeHeapEnd.end();
-        Address moved = Heap.realloc(Address.fromInt(base), next * PAGE);
+        Address moved = PlatformDetector.isC()
+                ? GuestPagesC.grow(base, prev * PAGE, next * PAGE)
+                : GuestPagesGC.grow(base, prev * PAGE, next * PAGE);
         if (moved == null) {
             return -1;
         }
-        base = moved.toInt();
-        zeroStale(prev * PAGE, next * PAGE, heapEnd);
+        base = moved;
         setPages(next);
         return prev;
     }
@@ -229,9 +210,9 @@ public final class LinearMemory implements Memory {
     @Override
     public void write(int addr, byte[] data, int offset, int len) {
         check(addr, len);
-        int p = base + addr;
+        Address p = base.add(addr);
         for (int i = 0; i < len; i++) {
-            Address.fromInt(p + i).putByte(data[offset + i]);
+            p.add(i).putByte(data[offset + i]);
         }
     }
 
@@ -240,16 +221,16 @@ public final class LinearMemory implements Memory {
         if ((addr | (lim1 - addr)) < 0) {
             throw oob(addr, 1);
         }
-        return Address.fromInt(base + addr).getByte();
+        return base.add(addr).getByte();
     }
 
     @Override
     public byte[] readBytes(int addr, int len) {
         check(addr, len);
         byte[] out = new byte[len];
-        int p = base + addr;
+        Address p = base.add(addr);
         for (int i = 0; i < len; i++) {
-            out[i] = Address.fromInt(p + i).getByte();
+            out[i] = p.add(i).getByte();
         }
         return out;
     }
@@ -259,7 +240,7 @@ public final class LinearMemory implements Memory {
         if ((addr | (lim4 - addr)) < 0) {
             throw oob(addr, 4);
         }
-        Address.fromInt(base + addr).putInt(data);
+        base.add(addr).putInt(data);
     }
 
     @Override
@@ -267,7 +248,7 @@ public final class LinearMemory implements Memory {
         if ((addr | (lim4 - addr)) < 0) {
             throw oob(addr, 4);
         }
-        return Address.fromInt(base + addr).getInt();
+        return base.add(addr).getInt();
     }
 
     @Override
@@ -275,7 +256,7 @@ public final class LinearMemory implements Memory {
         if ((addr | (lim8 - addr)) < 0) {
             throw oob(addr, 8);
         }
-        Address.fromInt(base + addr).putLong(data);
+        base.add(addr).putLong(data);
     }
 
     @Override
@@ -283,7 +264,7 @@ public final class LinearMemory implements Memory {
         if ((addr | (lim8 - addr)) < 0) {
             throw oob(addr, 8);
         }
-        return Address.fromInt(base + addr).getLong();
+        return base.add(addr).getLong();
     }
 
     @Override
@@ -291,7 +272,7 @@ public final class LinearMemory implements Memory {
         if ((addr | (lim2 - addr)) < 0) {
             throw oob(addr, 2);
         }
-        Address.fromInt(base + addr).putShort(data);
+        base.add(addr).putShort(data);
     }
 
     @Override
@@ -299,7 +280,7 @@ public final class LinearMemory implements Memory {
         if ((addr | (lim2 - addr)) < 0) {
             throw oob(addr, 2);
         }
-        return Address.fromInt(base + addr).getShort();
+        return base.add(addr).getShort();
     }
 
     @Override
@@ -312,7 +293,7 @@ public final class LinearMemory implements Memory {
         if ((addr | (lim1 - addr)) < 0) {
             throw oob(addr, 1);
         }
-        Address.fromInt(base + addr).putByte(data);
+        base.add(addr).putByte(data);
     }
 
     @Override
@@ -354,7 +335,7 @@ public final class LinearMemory implements Memory {
     public void fill(byte value, int fromIndex, int toIndex) {
         int len = toIndex - fromIndex;
         check(fromIndex, len);
-        Address.fill(Address.fromInt(base + fromIndex), value, len); // one memory.fill
+        Address.fill(base.add(fromIndex), value, len); // one memory.fill
     }
 
     @Override
@@ -362,7 +343,7 @@ public final class LinearMemory implements Memory {
         check(dest, len);
         check(src, len);
         // one memory.copy, which is memmove (overlap-safe) by the wasm spec
-        Address.moveMemoryBlock(Address.fromInt(base + src), Address.fromInt(base + dest), len);
+        Address.moveMemoryBlock(base.add(src), base.add(dest), len);
     }
 
     // ── atomics: the same operations without the interface defaults' lock (one agent) ──────────────────────
