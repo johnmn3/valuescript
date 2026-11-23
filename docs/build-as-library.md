@@ -158,6 +158,29 @@ the handover's (LOG.md, 2026-11-23 stream 5). Full-eve
 serial-vs-sliced wall not measured (the exclusive slot was a landing's); COMPUTED from §4's 56% emit share at 4 slices:
 ~0.44 + 0.56/4 = 0.58 of the serial, ~2,950 s against 5,081 s.
 
+**PROVEN (2026-11-23, 5:15-6:20 PM ET).** Probe 2 (`/home/user/R/probe2/link/byform.wasm`, VALID 68fdc7689570d17e: the
+tree at 818449a892 — the corpus harvested on CP18's builder, boot and program_runtime K1 re-encoded, the kernel rebuilt K1
+for program_runtime's new exports), eve files 1-75, position files off (`write --forms` writes none), records written by
+records.py at 5cb7bcc3aa (`/home/user/w/proof2`, logs `probe2.log`, `rw/sliced.verify`):
+
+| eve files 1-75, against serial | files differing | XCHECK | E rows | wall (load)                                |
+| ------------------------------ | --------------- | ------ | ------ | ------------------------------------------ |
+| serial (1 session)             | —               | —      | 0      | 1,186 s, session 1,157 s (~1.0)            |
+| sliced emit, 4 slices          | **0**           | 0      | 0      | 788 s, sessions 642-733 s (1.5-3.2) — 0.66 |
+| split by require graph, 4      | **0**           | 0      | 0      | 546 s, groups 328-498 s (1.4-3.4) — 0.46   |
+
+The three producers it took, each measured on the first proof (probe 1, 4015a349, `/home/user/w/proof`) and fixed where made:
+a late body's `order` was its rank among the late units its session framed (records.py: one value, 1000000 — sliced 157
+→ 58); a split defn's fixed arms are in every slice but its rest arm in one, and records.py judged `rest` per session
+(eve-mint-par hands every write the rest arms all sessions dumped, RECORDS_VANAMES — sliced 54 → 0); a file's closure
+missed a namespace its body calls by full name (eve.slab-io → eve.encoding/bytes=, inlined serially, called by name in the
+group that never loaded it: eve-mint-par adds body-qualified references to earlier files — split 8 → 0). Position files
+ON keep 4 (sliced) and 75 (split) files apart, so they stay off. CORRECTION (direction: a wrong mechanism, not a wrong
+number): a first fix keyed the slice of a rest arm `\x01va<name>` by its defn's name (46f9f221dc); the measurement showed
+the fixed arms are in every slice, so it fixed nothing and was reverted. The sliced sessions above ran on probe 2's image
+with that edit; with the union in place, which slice frames a rest arm no longer reaches a record — the full-eve run at CP19
+(serial and split, the family's loader-flavor re-mint) is the full-scale proof and the measured wall.
+
 ## 6. Joint order with the native-module lane (2026-11-23)
 
 `docs/chicory-selfhost/BUILD-CUTOVER.md` §5 is the joint cutover order; this file's change list maps onto it:

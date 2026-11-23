@@ -2418,3 +2418,62 @@ their bounds on CP17 either; receipts /home/user/w/cp18/keep/meas-cp17.log, meas
    ~/.cache/vs-hosts/dev-image/a1e26109de831770-* and 9556c54e4560cc06-366658fcb03191dd. Drivers:
    specs/fold-fix/cohost-parfuse/cp8/land-cp18.sh, cp18-tests.sh, cp18-provenance.py, cp18-attr/. dprint: no config in this
    tree (it comes with the branch's lint merge, item 1), so this LOG is not dprint-formatted.
+
+## 2026-11-23 2:30-6:30 PM ET — streams 1 and 5 (one agent, fresh box): the tree at stale 0, the sliced and split eve mints PROVEN, eve's install traps root-caused
+
+Branch `claude/zealous-lamport-t99phl` (from `claude/pensive-einstein-3n121g` db433ce18d; main 2ff1489375 merged at
+e486259671). Box: 4 cores, 16 GB, fresh (`term/hosts/c/build`, the pinned lint tools; `bb lint` rc 0).
+
+### The tree
+
+- `records.py check records` at the start: 15,164 definitions · stale 67 · doubled 0 (re-derived). Now: 15,258 · stale
+  0 · doubled 0 (5cb7bcc3aa). The seven stale compiler files harvested on CP18's builder (1,105 s, 0 E); boot and
+  program_runtime re-encoded K1 (parity 479/479 and 3,031/3,031 equal). These records carry F2 (the sources do).
+- The tree's program_runtime records need kernel exports CP18's kernel lacks (`bake: kernel.hm_cur_init not a kernel
+  export`): every pair from this tree needs the kernel leg (K1 rebuild: 288 s here; cc4bbbed80e69ea2, 402,859 B).
+- Fixed on the way, each at its producer: `kernel-records` took a sha16 minter that check rejects (480 boot records
+  stale; 08de13021c); `byform-link`'s side-by-side checks raced on a cold `$TOOLS` (`Bus error`, THE ARM CHECK FATAL
+  over a VALID pair; 09622c68da); `kernel-census` reused a stale span plan after a port edit (56 of 479 defns failed;
+  354a2c88f2) and now runs its chunks on N jobs (boot 332 → 70 s, encode.out byte-identical; 0b131180f); `kernel-records`
+  kept a removed defn's record (5cb7bcc3aa).
+
+### Item 1 — PROVEN: sliced and split eve mints equal the serial mint
+
+Probe 2 (68fdc7689570d17e), eve files 1-75, position files off: sliced vs serial 0 files differ, split vs serial 0;
+E 0 everywhere; walls serial 1,186 s · sliced 788 s · split 546 s. Three producers fixed (late-body `order`; a rest arm
+judged per session → RECORDS_VANAMES; body-qualified closures in eve-mint-par). Details and the correction of a wrong
+first mechanism: `docs/build-as-library.md` §5. Full-eve serial vs split: at CP19 (below).
+
+### Item 2 — eve's install traps: ROOT-CAUSED
+
+Re-derived on the probe: 547 of eve's 2,045 install statements trap, 97 in `vs.interop/register-class!`; every thrown
+name is a record loaded without a row. Producer: link-flavored fn records (no invoke.d0-d3) — 58 of vs.interop's 60, 102
+of eve.atom's 134 — from fast-loop harvests (a2ba00de61) and mints before 635fffd0c1; the ABI loader gives them no row,
+their Var never publishes. After the install `vs.interop/registry` is an empty atom. Math/StrictMath only exposed it: the
+embedder answered a request with its LAST form, and Math.vs's register-class! was the stream's final module — moved off
+the end, the same 549 traps read E 0. Fixed (c0612ab479): the harvest refuses eve-closure sources; eve's bundle refuses a
+link-flavored fn module; vs-embed answers the FIRST trapped form. (A macro-time "hang" I reported was a phantom: the
+second defmacro's compile, > 5 min at 99% CPU, is the eve compile wall — item 3, unexplained.) The bisect: a delegated
+session, 4 installs; census reproduced here.
+
+### CP19 — change list (rule 22), and the one open input
+
+1. Kernel leg (K1): stream 7's kernel exports the tree's program_runtime records need; with F2's kernel edits.
+2. The records at 5cb7bcc3aa (the corpus incl. small_vector_tuple's fix cae6a6460 and stream 8's fixes; boot,
+   program_runtime).
+3. `.unresolved-callees`: delete `vs.analyzer-scope/char-code-at-0` (the probe link: 1 STALE).
+4. `toolchain/eve-closure.txt`: java/lang/StrictMath.vs and Math.vs back at 129-130; the eve family re-minted on CP19's
+   dev image (loader flavor) — serial and split, diffed and timed (the full-scale proof of item 1).
+5. Validation: SPEED-GATE; named tests on `--jobs 4` (CP18's 14 + small_vector_tuple, door_tuple,
+   with_redefs_reaches_callers, analyzer_nonascii_name, qualified_macro_heads); stream 8's self-test breadcrumb row and
+   `check-mesh-link`; eve's install 0 traps; blob_enc / shape_list; quick smoke; vanilla hashes at 1 and 4 workers.
+6. Landed through `toolchain/vs-build --land <work> <commit> --kernel --tests …` (BUILD-CUTOVER.md C1's receipt).
+
+**Open: F2.** The tree carries it (six commits 805abc582f…05062b22e9; its owner measured 1.08 / 1.13 / 1.11 alone, STOP at
+1.034). A revert for CP19 conflicts in jit_wasm.vs (three hunks: w5-holds? / w5-num-consumer? / w5-rel-free? are built
+on it) — a semantic conflict in the F2 owner's in-flight code (procedure.md §2: reported, not resolved here). CP19 waits on
+the F2 owner (claude/gracious-babbage-0odvl3, streams 2/3/4/7) for either F2 passing its gate alone or their revert, and
+merges their handover in the same build.
+
+Kept for the next agent: `/home/user/w/{probe.sh,probe2.sh,kleg.sh,proof.sh,rewrite.sh,ab-install.sh}`, probe images
+`/home/user/R/probe/link` (4015a349) and `/home/user/R/probe2/link` (68fdc768), proof logs `/home/user/w/proof2`.
