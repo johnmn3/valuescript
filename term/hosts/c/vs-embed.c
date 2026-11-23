@@ -667,6 +667,11 @@ static void kcall_on(thr_t *th, wasmtime_context_t *cx, wasmtime_caller_t *calle
 }
 static int32_t last_form_value;          /* the last form record's $entry answer on the session thread */
 static int last_form_ran;
+/* the request's FIRST trapped form record: the answer, so a throw early in a stream is not hidden by later forms that
+ * ran (MEASURED 2026-11-23: eve's install ran 547 trapped statements and answered E only when the LAST module trapped —
+ * java/lang/Math.vs at the closure's end, its register-class! the stream's final form) */
+static int32_t first_trap_value;
+static int first_trapped;
 /* a load on one thread: instantiate, then run a zero-parameter $entry (THE LINK's _start order: a def's publication
  * runs at load; a fn's module is held, never run) */
 static void load_on(thr_t *th, wasmtime_context_t *cx, wasmtime_caller_t *caller, int id, int ri) {
@@ -707,7 +712,10 @@ static void load_on(thr_t *th, wasmtime_context_t *cx, wasmtime_caller_t *caller
        * a caught throw so (serve_frame's link flavor), and THE SESSION writes it as an E row of stage 5 with the image's
        * own report of it (boot.vs ses_exec, program/tripstr). A trap that carries no word (unreachable, a stack
        * overflow) answers as before. */
-      if (last_exn_word > 65535) { last_form_value = (int32_t)((uint32_t)last_exn_word | 0x80000000u); last_form_ran = 1; }
+      if (last_exn_word > 65535) {
+        last_form_value = (int32_t)((uint32_t)last_exn_word | 0x80000000u); last_form_ran = 1;
+        if (!first_trapped) { first_trapped = 1; first_trap_value = last_form_value; }
+      }
     }
     else { st = "ran"; last_form_value = res[0].of.i32; last_form_ran = 1; }
     if (err) wasmtime_error_delete(err);
@@ -957,6 +965,7 @@ static char *serve_frame(wasmtime_context_t *cx, wasmtime_caller_t *caller, char
      * before the deferred definition it reaches (d3.rec: the call form m1, then user/te's m2). The window (no stream)
      * keeps the request's own order. */
     last_form_ran = 0;
+    first_trapped = 0;
     for (int pass = 0; pass < 2; pass++)
       for (int j = 0; j < cnt; j++) {
         /* kind 5 (EVE-IN-LANDING-PLAN E4): a fn definition whose last param is a packed rest — a fn definition here */
@@ -972,7 +981,7 @@ static char *serve_frame(wasmtime_context_t *cx, wasmtime_caller_t *caller, char
     long long t1 = now_ns();
     wasmtime_extern_t tbl;
     uint64_t tsz = img_export(&session_thr, cx, caller, "tbl", &tbl) && tbl.kind == WASMTIME_EXTERN_TABLE ? wasmtime_table_size(cx, &tbl.of.table) : 0;
-    uint32_t v = last_form_ran ? (uint32_t)last_form_value : 0;
+    uint32_t v = first_trapped ? (uint32_t)first_trap_value : last_form_ran ? (uint32_t)last_form_value : 0;
     row("Q %s 0 %lld 0 0 %u abi modules %d %s", rid, (t1 - t0) / 1000, v, cnt, k0 ? "stream" : "window");
     char *a = NULL;
     if (asprintf(&a, "{\"t\":\"ans\",\"r\":%s,\"v\":[%u,%llu]}\n", rid, v, (unsigned long long)tsz) < 0) a = NULL;

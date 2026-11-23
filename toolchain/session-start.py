@@ -601,6 +601,16 @@ def duplicate_defs(forms):
 def mode_harvest(opts, specs):
     """THE LANE LOOP: <path>=<logical> per edited file — the records a file mint of it would write, by the session"""
     report = {}
+    # eve's family is minted by toolchain/eve-mint only: THE SESSION here runs without the macros posture, so it writes
+    # every fn module in the LINK flavor (no invoke.d0-d3: backend.vs invoke-defns), and the ABI loader gives such a record
+    # no row — its Var never publishes and every by-name call throws its name. MEASURED 2026-11-23: vs.interop's
+    # register-class! harvested so (a2ba00de61) threw at all 97 of eve's install statements calling it (547 traps, each a
+    # name loaded without a row), and an eve install's E row named only the stream's LAST module (vs-embed)
+    eve = {l.strip() for l in open(os.path.join(HERE, 'eve-closure.txt')) if l.strip()}
+    bad = [sp.split('=', 1)[1] for sp in specs if sp.split('=', 1)[1] in eve]
+    if bad:
+        raise SystemExit(f'harvest: {", ".join(bad)} — eve-closure sources; mint them with toolchain/eve-mint (the whole '
+                         'closure, on the dev image), which writes the loader flavor the install needs')
     # every file the closure reaches is harvested too: a caller left out would keep its old record and be re-stamped
     _, _, _, _, closure_files, _ = partition(opts.records, opts.ns, cache_dir(opts.cache), True)
     named = [sp.split('=', 1)[1] for sp in specs]

@@ -1310,7 +1310,7 @@ def cmd_bundle(root, outp, names, templates=False, keep_order=False, keep_drophc
     """templates: after a definition's cache entry (tag 8), tag 9 · namelen · name when the tree inlines it, so THE
     SESSION's cache hit on its source stores its template (boot.vs ses_tmpl); only for a builder whose boot reads tag 9
     (session-start.py asks its .names sidecar for program/iltmpl — an older boot answers an unknown tag with an E row)"""
-    b = bytearray(b'VSRB\x01'); nrec = nleaf = 0; nent = 0; ntpl = 0
+    b = bytearray(b'VSRB\x01'); nrec = nleaf = 0; nent = 0; ntpl = 0; lf = []
     tset = template_names(root) if templates else set()
     for form, n in enumerate(names if keep_order else order_defs(root, names)):
         d = def_dir(root, n); r = read_record(d)
@@ -1319,6 +1319,11 @@ def cmd_bundle(root, outp, names, templates=False, keep_order=False, keep_drophc
         # at.vs's session link 172 unresolved callees and a missing closure)
         if r['link'] == 'drop-hc' and not keep_drophc: continue
         mods = def_modules(d, r)
+        # THE INSTALL BUNDLE (keep_drophc: eve's, run by the ABI loader): a fn module without invoke.d0-d3 (the link
+        # flavor) gets no row there, its Var never publishes and every by-name call throws its name (vs-embed
+        # table_fill; backend.vs invoke-defns). Refused here, loudly, instead of 547 silent install traps (2026-11-23)
+        if keep_drophc:
+            lf += [mod_name(m, r) or r['name'] for m, mod, _, _ in mods if mod_kind(m) in (1, 5) and b'invoke.d0' not in mod]
         for m, mod, lv, sites in mods:
             nm = mod_name(m, r).encode('latin1')
             b += enc_u(1) + enc_u(form) + enc_u(mod_kind(m)) + enc_u(len(nm)) + nm + enc_u(len(lv))
@@ -1339,6 +1344,9 @@ def cmd_bundle(root, outp, names, templates=False, keep_order=False, keep_drophc
                 for dep in deps: x = dep.encode('latin1'); b += enc_u(len(x)) + x
                 nent += 1
                 if r['name'] in tset: b += enc_u(9) + enc_u(len(nm)) + nm; ntpl += 1
+    if lf:
+        raise SystemExit(f'RECORDS-BUNDLE: {len(lf)} link-flavored fn modules (first {lf[0]}) — re-mint their sources with '
+                         'toolchain/eve-mint (loader flavor: invoke.d0-d3)')
     b += enc_u(0)
     open(outp, 'wb').write(b)
     print(f'RECORDS-BUNDLE: {outp} {len(b)} B · records {nrec} · leaves {nleaf} · entries {nent}'
