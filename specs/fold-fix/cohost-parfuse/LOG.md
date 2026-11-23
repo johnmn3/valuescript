@@ -2179,3 +2179,37 @@ stores and every k-iteration after keeps all n of its releases and one 128-B blo
 epoch advancing and no reader pinned. Something counted per i-row with room for ~145 k-iterations (a keep chain, a
 scope's records) overflows and then holds instead of releasing. Not fixed here; the next unit's first measurement is that
 count's owner (a census of keep blocks and floor blocks per k-iteration at n=146 vs 150 vs 160).
+
+### Nov 23, 4:30–6:15 PM ET — stream 2: why vanilla's generic fold never reaches the byte loop (probe pair 4, measured)
+
+Probe pair 4 (builder 1033535f, /home/user/w/bt3), `vanilla_main.vs` and `probes/s2/vanilla_nodoc.vs` (its
+parse-tenths docstring deleted) under `VS_ROW=0 VS_F6_LINES=1 VS_BYTEROW=trace`, v500k, chunk 20,000:
+
+- **Under the mesh, 4 workers** (load 0.9): answer 3b3841e5f97b = cfast's, fold-ms 1,985 and 1,897, **no BYTEROW
+  line** — no chunk reached the byte loop.
+- **The loop itself works:** `fold-chunk` called directly on one LineRange chunk (`prog-h-fold-line-chunks text 20000`:
+  25 chunks, text a flat leaf) ran 35 ms — 1.75 us a row, one BYTEROW line answering -1 (every row in the table) —
+  against 108 ms on a 20,000-line vector.
+- **Three producers stand between the site and the loop:**
+  - parse-tenths' docstring refused parse-line's splice as a closure name of its body (`-agg-splice-spine-ok?`);
+    admitted in 286b2eeac1, UNPROVEN until the next pair.
+  - The windowed compile dropped every `VS_ROW_TRACE` / `VS_F5_TRACE` line (only RUNG-OFF / SCOPE-OPEN / UNI-GAP were
+    forwarded); fixed in 8a81a6ac67 (bash, proven by this entry's trace). The trace then reads: `text def text:
+    deferred` · `lines def lines: the file-range of text` · `site: VS_F6=0 or VS_ROW=0, the site stays as written` ·
+    `force vanilla-1brc/lines before a form that may read it`.
+  - **That force refuses arm A'.** It is `(alter-var-root (var lines) (fn [x__row] …))` in stats' own root form
+    (analyzer.vs rd-rewrite / rd-force-form). The census (agg-census-root!) reads alter-var-root as a meaning shift
+    after lines' def, so `f6-direct-lines-of` refuses lines as a line source and A' is not emitted: the module holds no
+    `__f6cap` var (a runtime `resolve` of text / lines / fold-chunk `__f6cap`: none, while add-row / parse-line /
+    parse-tenths `__aggcap` exist). The site runs over partition-all windows — the 1.9 s. Exempting the force from the
+    census is not enough: A''s caps are prepended to the walked root form, before the force, so `lines__f6cap` would
+    hold the file-range and the forced var the materialised vector, and A''s identity check would send every run to the
+    written form.
+- **Next unit (named, not built): the defer hook and arm A' agree on lines.** Either the hook leaves lines unforced
+  where the site takes A' (A' reads text, never lines), or the census and the cap placement read rd's force as no
+  shift and capture after it. Measured inputs for what A' would then cost: the cutter 22 ms (its byte loop), a chunk 35
+  ms in the loop; 25 chunks over 4 workers is ~220 ms plus the cut, still ~10x the row fold's 22 ms. The rest is the
+  row: 1.75 us against the row fold's ~0.18 us (500,000 rows in 22 ms at 4 workers) — the raw probe leg unit (no box,
+  no scope a row).
+- Not explained, recorded: one wasmtime instance (no mesh) folds in 4,477 ms; the same program with a probe root form
+  before stats (calling the cutter) folds in 15,358–15,447 ms, with no BYTEROW line either.
