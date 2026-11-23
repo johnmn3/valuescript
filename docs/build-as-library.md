@@ -87,9 +87,15 @@ One graph whose nodes are content-addressed units and whose edges are the record
    opt-in until a split file can carry its serial `order` (done, §2).
 3. The compiler (a corpus change, so a landing): auto-gensym numbers and closure cids per form, not per session
    (done, §5: split = serial, 0 files on eve 1-75); then the eve `emit` split across sessions by name (§5, open).
-4. `byform-link`: run unresolved-callees and arm-check concurrently (done, abcee0a11d; not yet timed alone).
-5. `byform-land`: run speed gate, symtab verifies, core-modules and primes concurrently after the manifest.
-6. `vs build`: one driver over 1-5 reading `records.py check`'s stale set; the chain scripts retire into it.
+4. `byform-link`: run unresolved-callees and arm-check concurrently (done, abcee0a11d; its cold-`$TOOLS` race —
+   both branches compiled `unresolved` onto one file, `Bus error` — fixed 09622c68da; not yet timed alone).
+5. `byform-land`: run speed gate, symtab verifies, core-modules and primes concurrently after the manifest (written
+   cae6a6460: tools compiled side by side, the core chain beside the builder's sidecar verify, the speed gate alone
+   after them, `land-prime`'s three primes side by side; first run at CP19). `kernel-census` chunks on N jobs
+   (0b131180f: boot 332 → 70 s, encode.out byte-identical).
+6. `vs build`: one driver over 1-5 reading `records.py check`'s stale set; the chain scripts retire into it
+   (`toolchain/vs-build`, 08de13021c: kernel ports beside the corpus harvest, then check, `--link`, `--land`,
+   `--kernel`; CP19 lands through it — BUILD-CUTOVER.md C1's receipt).
 7. Named tests run `--jobs 4`.
 8. **The build is VS, not Python** (operator, 2026-11-22: "fold the minting and everything else in"). `vs build` is a
    `.vs` program run by the shipped CLI: the records staleness check, the per-form scheduler, the harvest and the
@@ -151,3 +157,11 @@ session's own framing adds; its probe is the tip's (`/home/user/w/gT/L/link/byfo
 the handover's (LOG.md, 2026-11-23 stream 5). Full-eve
 serial-vs-sliced wall not measured (the exclusive slot was a landing's); COMPUTED from §4's 56% emit share at 4 slices:
 ~0.44 + 0.56/4 = 0.58 of the serial, ~2,950 s against 5,081 s.
+
+## 6. Joint order with the native-module lane (2026-11-23)
+
+`docs/chicory-selfhost/BUILD-CUTOVER.md` §5 is the joint cutover order; this file's change list maps onto it:
+items 4-7 are its **C1** (done bar: `toolchain/vs-build --land` makes the same nine files as linkstream + link + land
+on one tree, byte-equal), **C2** (the image as a module set on `vs-embed`'s loader — no dev-image link, no landing
+link) is owned jointly, and item 8 is its **C9**. main's `spike/chicory-selfhost/` is merged into this branch
+(e486259671).

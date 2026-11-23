@@ -10,12 +10,12 @@ Last updated 2026-11-23, 4:21 PM ET. Run times are the logs' own: the Chicory 1.
 p.wasm (1,434,639 B, 9,575 functions: exceptions, atomics, call_indirect, shared memory) through Endive's parser +
 the C emitter (`16a730961f`, `90f0be754b`) → `cc -O2` → `vs-load`, this box, 2026-11-23 ~4:20–4:30 PM ET:
 
-| p.wasm | warm wall (7 alternating rounds) | cold, from the .wasm |
-|---|---|---|
-| C emitter, one file | **30–62 ms, median ~35** | emit 1.1 s + cc 69–72 s |
-| C emitter, `--split 4`, parts compiled side by side | 34–72 ms, median ~42 | emit 1.4 s + cc **22 s** |
-| wasmtime 45.0.1, precompiled, VS flags | 33–47 ms, median ~35 | (compile 2.6 s, earlier measure) |
-| TeaVM route, all fixes (`db9e04ba8`) | 103–131 ms | 816 s |
+| p.wasm                                              | warm wall (7 alternating rounds) | cold, from the .wasm             |
+| --------------------------------------------------- | -------------------------------- | -------------------------------- |
+| C emitter, one file                                 | **30–62 ms, median ~35**         | emit 1.1 s + cc 69–72 s          |
+| C emitter, `--split 4`, parts compiled side by side | 34–72 ms, median ~42             | emit 1.4 s + cc **22 s**         |
+| wasmtime 45.0.1, precompiled, VS flags              | 33–47 ms, median ~35             | (compile 2.6 s, earlier measure) |
+| TeaVM route, all fixes (`db9e04ba8`)                | 103–131 ms                       | 816 s                            |
 
 Output: stdout `cmp`-identical to wasmtime's, exit 0 on both. Size: 15,415,575 B of C (the TeaVM route: 221 MB),
 a 3,046,840 B shared object. The split build gives up some cross-file inlining (median ~42 against ~35 ms) for a
@@ -38,6 +38,7 @@ named.
 ## Native modules — M1 green: one module, its own object, run by the native loader (operator: "Proceed with those impls")
 
 MODULES-SCOPE M1's done bar holds. The pieces, all new (`spike/chicory-selfhost/`):
+
 - `aot/vsmod.h`: the C interface. A compiled module exports one `vsmod_describe` giving its imports by
   (module, name, signature), its exports, its memory limits, its init and start functions; every compiled function
   takes the instance first.
@@ -71,12 +72,12 @@ this file's step-3 row, 108.4 s, which ran Endive's interpreter TeaVM-compiled t
 resource, 2026-11-23 ~3:55 PM ET): `_start` 6,654–7,051 ms ×3 (6,968 ms in the JFR run), parse 542–696 ms with
 validation and digest, `add3 42` / `kerr 7` / `exit 0` each.
 
-| p.wasm `_start`, this box | ms | ratio |
-|---|---|---|
-| Endive interpreter, HotSpot 21 | 6,654–7,051 | 1 |
-| Endive AOT, HotSpot 21 (speed ledger) | 476–556 | ~13× faster |
-| native, vs-aot (wall) | 103–131 | ~60× faster |
-| wasmtime 45.0.1 precompiled (wall) | 32–35 | ~200× faster |
+| p.wasm `_start`, this box             | ms          | ratio        |
+| ------------------------------------- | ----------- | ------------ |
+| Endive interpreter, HotSpot 21        | 6,654–7,051 | 1            |
+| Endive AOT, HotSpot 21 (speed ledger) | 476–556     | ~13× faster  |
+| native, vs-aot (wall)                 | 103–131     | ~60× faster  |
+| wasmtime 45.0.1 precompiled (wall)    | 32–35       | ~200× faster |
 
 **A second correction, banked.** JFR (settings=profile, 527 samples) put 44.0% of the samples in
 `DirectMethodHandle.allocateInstance` under `InterpreterMachine.eval`: the `instruction::operand` method reference
@@ -108,6 +109,7 @@ Linux, macOS) and Windows (MSVC) paths (`definitions.h`). Only Linux is measured
 
 TeaVM C-backend defects fixed at the producer (`sister-patches/fork/core/.../backend/c`), each a compile failure
 measured on the add runner at this pin:
+
 - `ClassReflectionInfo.methodCount` etc. had no C intrinsic (`IllegalArgumentException("methodCount")`); the C backend
   generates no method metadata, so the counts are 0 and the element accessors stop loudly (`UnreflectedIntrinsic`,
   `teavm_unreflected`).
@@ -123,6 +125,7 @@ pages come from `GuestPagesGC` (TeaVM's buffers heap, unchanged) or `GuestPagesC
 `PlatformDetector.isC()`, which TeaVM folds at build time.
 
 TeaVM classlib defects fixed the same way:
+
 - `SecureRandom.nextBytes` never returned on C (rc 139 at ~50 ms; gdb: ~40,000 frames of
   `meth_js_SecureRandom_nextBytes` under the guest's WASI `random_get`): its C branch fell back to `super.nextBytes`
   → `nextInt` → `TRandom.next`, which `TSecureRandom` overrides to call `nextBytes`. Miniature `mini/securerandom`:
@@ -134,11 +137,11 @@ TeaVM classlib defects fixed the same way:
 **p.wasm natively** (fresh build at `8402247b1`'s tree, gcc 13.3.0 `-O2` single translation unit, 111 MB of C,
 cc 190 s, 45,999,072 B executable; TeaVM `INLINE_SMALL=12` as config A): 7/7 print `add3 42` / `kerr 7` / `exit 0`.
 
-| p.wasm, this box | wall | `_start` |
-|---|---|---|
-| Node, config A (WasmGC) | best 448 ms | best 240 ms |
-| **native, TeaVM C** | **167–222 ms** | 119–165 ms (parse 12–19, instantiate 11–18) |
-| wasmtime 45.0.1 precompiled | 49 ms | — |
+| p.wasm, this box            | wall           | `_start`                                    |
+| --------------------------- | -------------- | ------------------------------------------- |
+| Node, config A (WasmGC)     | best 448 ms    | best 240 ms                                 |
+| **native, TeaVM C**         | **167–222 ms** | 119–165 ms (parse 12–19, instantiate 11–18) |
+| wasmtime 45.0.1 precompiled | 49 ms          | —                                           |
 
 **Where the native run's time goes** (callgrind, 2,245,594,283 instructions, self cost): `Instance.global` 24.9%,
 `OpcodeImpl.I32_ROTR` 20.2%, `Shaded.readGlobal` 9.6%, guest `func_198` 8.1%, `Shaded.memoryReadInt` 5.9%. The C
@@ -177,19 +180,20 @@ system 57 s → 106 MB of C; then `cc -O2` of it); warm ×7: 203–251 ms, each 
 with `Instance.global` inlined, every native p.wasm run died rc 139 at 35–40 ms, in `Parser.parseDataSection` →
 `DataSegment.<init>` (`data.clone()`) → `Object.cloneLowLevel` → `memcpy`, reading past the end of TeaVM's heap
 mapping. The cause is one word in the classlib's `TObject.cloneLowLevel`: the element size comes from
-`RuntimeClass.isPrimitive(cls)`, the *array* class, which is never primitive, so every primitive-array clone on
+`RuntimeClass.isPrimitive(cls)`, the _array_ class, which is never primitive, so every primitive-array clone on
 C copied 8 bytes per element, overrunning both source and copy. Everywhere else TeaVM asks
 `isPrimitive(cls.itemType)` (`Allocator.java:37`, `GC.java:497`, `:1162`, `:1527`). The earlier native runs
 survived the same overrun by luck: it landed in free heap. Miniature `mini/clonegc` (400 clones of byte arrays
 under allocation pressure): rc 139 ×3 before the fix, in the same `memcpy`.
 
-*Correction, banked:* I first framed this as a GC-rooting defect (the source held as an unmanaged pointer across
+_Correction, banked:_ I first framed this as a GC-rooting defect (the source held as an unmanaged pointer across
 the copy's allocation) and committed a static-root fix for it (`000f48f83`). The miniature still crashed 3/3 with
 that fix in. A gdb trace of every `cloneLowLevel` entry showed the discriminator: the crashing source's header was
 intact and unmoved (`size` 239,003), while the copy length was 1,912,032 = 8 × 239,003. The root fix was reverted;
 the patch is the one-word `cls.itemType`.
 
 **Speed, fixed at the producers** (each found by callgrind on the native p.wasm run):
+
 - Endive `OpcodeImpl` (`endive-patches/runtime`): the fence lookup moves into a holder class, so `OpcodeImpl` has no
   static initializer and its one-line ops carry no class-initialization check.
 - Endive `Shaded` (`endive-patches-compiler`): the HotSpot ≤ 17 `memCopyWorkaround` flag, and with it `Shaded`'s
@@ -205,15 +209,15 @@ the patch is the one-word `cls.itemType`.
 
 **Ledger** (p.wasm, this 4-core box; correct output, `add3 42` / `kerr 7`, on every row):
 
-| native build | warm wall | instructions | cold (once per module and host) |
-|---|---|---|---|
-| direct runner, `INLINE_SMALL=12` (`8402247b1`'s tree)* | 167–222 ms ×7 | 2,245,594,283 | cc 190 s |
-| via `vs-aot`, same switches (`e5030fd51`)* | 203–251 ms ×7 | — | 249 s |
-| + no class-init checks, `INLINE_SMALL=16 INLINE_LARGE=1` (`ddd75dba9`)* | 124–234 ms ×7 | 1,399,955,278 | 568 s |
-| + `Instance.global` inlinable, the clone fix (`6209673d9`) | 116–133 ms ×7 | 1,098,756,053 | 785 s (385 s → 209 MB of C, then cc) |
-| + `readGlobal`/`writeGlobal`/`memory*` always inlined, 64 MiB start heap (`fd7463949`) | 108–134 ms ×7 | 982,125,372 | 785 s |
-| + `Instance.global`, `LinearMemory.readInt`/`read` always inlined (`db9e04ba8`) | **103–131 ms ×7** (median 108) | 773,537,032 | 816 s (396 s → 221 MB of C, then cc) |
-| wasmtime 45.0.1, precompiled, VS flags, same minutes as the last row | **32–67 ms ×5** (steady 32–35) | not measurable¹ | compile 2.6 s (earlier measure) |
+| native build                                                                           | warm wall                      | instructions    | cold (once per module and host)      |
+| -------------------------------------------------------------------------------------- | ------------------------------ | --------------- | ------------------------------------ |
+| direct runner, `INLINE_SMALL=12` (`8402247b1`'s tree)*                                 | 167–222 ms ×7                  | 2,245,594,283   | cc 190 s                             |
+| via `vs-aot`, same switches (`e5030fd51`)*                                             | 203–251 ms ×7                  | —               | 249 s                                |
+| + no class-init checks, `INLINE_SMALL=16 INLINE_LARGE=1` (`ddd75dba9`)*                | 124–234 ms ×7                  | 1,399,955,278   | 568 s                                |
+| + `Instance.global` inlinable, the clone fix (`6209673d9`)                             | 116–133 ms ×7                  | 1,098,756,053   | 785 s (385 s → 209 MB of C, then cc) |
+| + `readGlobal`/`writeGlobal`/`memory*` always inlined, 64 MiB start heap (`fd7463949`) | 108–134 ms ×7                  | 982,125,372     | 785 s                                |
+| + `Instance.global`, `LinearMemory.readInt`/`read` always inlined (`db9e04ba8`)        | **103–131 ms ×7** (median 108) | 773,537,032     | 816 s (396 s → 221 MB of C, then cc) |
+| wasmtime 45.0.1, precompiled, VS flags, same minutes as the last row                   | **32–67 ms ×5** (steady 32–35) | not measurable¹ | compile 2.6 s (earlier measure)      |
 
 \* Ran with the clone overrun present; the output was correct because the overrun landed in free heap.
 ¹ wasmtime exits 1 under valgrind (inside its own backtrace symbolizer), so its instruction count is not known.
@@ -252,6 +256,7 @@ like I told you, but you ignored, to make it go at VS on wasmtime speed." The ea
 (faster to implement) was mine and wrong. Owned.
 
 **The route:** stop interpreting.
+
 - Endive's build-time compiler turns the guest module into JVM bytecode (`aot-compile.sh`).
 - That bytecode goes through the sister's TeaVM like any Java, so the image carries compiled guest code
   (`src-aot/`, `src-teavm/AotRunnerTeaVM`).
@@ -260,6 +265,7 @@ like I told you, but you ignored, to make it go at VS on wasmtime speed." The ea
 **Patches.** All are files at their upstream paths. All are gated so the released or pinned behavior is the default.
 
 TeaVM (`sister-patches/fork/`, rebuilt by `apply-sister-patches.sh`):
+
 1. `WasmFunctionBodyLimit`: the 64 KiB body cap (the wasmtime host's, per its own comment) becomes a property;
    Endive's dispatchers exceed it.
 2. `WasmGCTarget`: upstream 0.14.0's buffers heap restored (`Heap.init`, `teavmMemory` imports), so image code can
@@ -272,6 +278,7 @@ TeaVM (`sister-patches/fork/`, rebuilt by `apply-sister-patches.sh`):
    refusal, a TeaVM codegen defect seen at OPT=3 and with wider inlining.
 
 Endive (`endive-patches/`, laid over the 1.2.0 jars):
+
 - `Instance.global` uses one resolved array, final, with a tiny hot path.
 - `WasmModule.Builder.build` constructs no `Validator` when validation is off.
 - `Parser` skips an AOT `.meta`'s stub bodies (behind a property).
@@ -281,6 +288,7 @@ Endive (`endive-patches/`, laid over the 1.2.0 jars):
 
 Runner (`src-teavm/LinearMemory`): the guest memory lives in the runner's own linear memory, reached by TeaVM
 `Address` intrinsics.
+
 - One Wasm load or store per access, after one bounds check.
 - Bulk ops as `memory.fill` / `memory.copy`.
 - No locks (one thread).
@@ -288,31 +296,32 @@ Runner (`src-teavm/LinearMemory`): the guest memory lives in the runner's own li
 
 **Ledger** (`p.wasm`, node v22.23.5, this 4-core box). Every row prints `add3 42` / `kerr 7` / `exit 0`:
 
-| build | image | wall | `_start` |
-|---|---|---|---|
-| interpreter (steps 1–3) | 3,927,672 B | 108.4 s | 107,681 ms |
-| AOT + body cap (`async 4621` coroutine methods) | 15,024,544 B | 960–1,090 ms | 430–501 ms |
-| + `DESYNC_ALL` + `LinearMemory` + fast parse | 7,152,905 B | 540–554 ms | 267–277 ms |
-| + globals array, bulk intrinsics, no `Validator`, stale-only zeroing | 7,151,292 B | 490–578 ms | 256–320 ms |
-| + devirtualized `Memory`, small-method inlining, no `checkInterruption` | 6,637,559 B | best 416 ms | best 183 ms |
-| A: + stub bodies skipped, `global` final (1:17 PM ET) | 6,635,905 B | best 448 ms, 7/7 correct | best 240 ms (parse 31 ms) |
-| B: A + inlining into big callers + nullable locals (1:20 PM ET) | 10,850,900 B | best 450 ms, 7/7 correct | best 195 ms (parse 34 ms) |
+| build                                                                   | image        | wall                     | `_start`                  |
+| ----------------------------------------------------------------------- | ------------ | ------------------------ | ------------------------- |
+| interpreter (steps 1–3)                                                 | 3,927,672 B  | 108.4 s                  | 107,681 ms                |
+| AOT + body cap (`async 4621` coroutine methods)                         | 15,024,544 B | 960–1,090 ms             | 430–501 ms                |
+| + `DESYNC_ALL` + `LinearMemory` + fast parse                            | 7,152,905 B  | 540–554 ms               | 267–277 ms                |
+| + globals array, bulk intrinsics, no `Validator`, stale-only zeroing    | 7,151,292 B  | 490–578 ms               | 256–320 ms                |
+| + devirtualized `Memory`, small-method inlining, no `checkInterruption` | 6,637,559 B  | best 416 ms              | best 183 ms               |
+| A: + stub bodies skipped, `global` final (1:17 PM ET)                   | 6,635,905 B  | best 448 ms, 7/7 correct | best 240 ms (parse 31 ms) |
+| B: A + inlining into big callers + nullable locals (1:20 PM ET)         | 10,850,900 B | best 450 ms, 7/7 correct | best 195 ms (parse 34 ms) |
 
 Run-to-run noise on this box is about ±50 ms, comparable to the last rows' differences.
 
 **References, same program, same box:**
 
-| what | time |
-|---|---|
-| wasmtime 45.0.1, precompiled whole run | **49 ms** |
-| wasmtime from `.wasm`, cache warm | 71 ms |
-| wasmtime first cold run | 656 ms |
-| wasmtime compile alone | 2,579 ms |
-| Endive AOT on HotSpot, `_start` | 476–556 ms |
-| `node -e 0` | 25–28 ms |
-| a trivial TeaVM image under Node | 63–73 ms |
+| what                                   | time       |
+| -------------------------------------- | ---------- |
+| wasmtime 45.0.1, precompiled whole run | **49 ms**  |
+| wasmtime from `.wasm`, cache warm      | 71 ms      |
+| wasmtime first cold run                | 656 ms     |
+| wasmtime compile alone                 | 2,579 ms   |
+| Endive AOT on HotSpot, `_start`        | 476–556 ms |
+| `node -e 0`                            | 25–28 ms   |
+| a trivial TeaVM image under Node       | 63–73 ms   |
 
 **Where it stands, measured.** About 0.45 s wall, against wasmtime's 49 ms: roughly 9× short. The profile splits it:
+
 - **Image load, ≈120–140 ms:** Node, plus V8's baseline compile of 6.6 MB, plus TeaVM init. This happens on every run;
   Node keeps no persistent Wasm code cache.
 - **Parse ≈31 ms, instantiate ≈20 ms.**
@@ -322,6 +331,7 @@ Run-to-run noise on this box is about ±50 ms, comparable to the last rows' diff
 V8 flags did not help: lower tier-up budgets cost more compile than they save; `--no-liftoff` took 5 s.
 
 **What parity needs — operator decisions, not more micro-patches:**
+
 1. **Guest code at native speed.** An Endive machine that hands the validated guest module to the host's own Wasm
    compiler (V8 under Node), keeping Endive's parse, validation, import binding and WASI host functions in Java.
    That is JS at the Node host boundary, which the 2026-10-12 ruling allows for Node. But the guest's instructions
@@ -333,6 +343,7 @@ V8 flags did not help: lower tier-up budgets cost more compile than they save; `
 ## Stage 4 — build provider: design banked; miniature BLOCKED by this session's GitHub access policy
 
 **Banked:**
+
 - `PROVIDER-SCOPE.md` (`4f9abccfe`).
 - `PROVIDER-SPEC.md` (`2c367534c`).
 - The provider tool `spike/chicory-selfhost/provider/vs-build`, its `deps.edn`, and the runner's `:runner` door
@@ -340,21 +351,23 @@ V8 flags did not help: lower tier-up budgets cost more compile than they save; `
 
 **Miniature (PROVIDER-SPEC P6), measured on this box 2026-11-23:**
 
-| check | result |
-|---|---|
-| P1 typing | `vs-build types deps.edn` → `com.jcraft/jzlib mvn`, `io.github.bytecodealliance/endive git`, `emsdk/hello-world build`. A flat `{:build/provider … :git/url … :git/sha …}` is refused: `Coord type is ambiguous`, rc 1. |
-| P2 stamp | `b3a14a0c056511551e789f27ed27131827a36fa36c451c96a139a1069ebf678f`. To compute it the tool fetched emsdk @ `a7c80883` into the gitlibs layout, and downloaded Bazel 9.3.3 itself, sha256 `24f30faa…1334` = the release's published `.sha256`. |
+| check            | result                                                                                                                                                                                                                                         |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P1 typing        | `vs-build types deps.edn` → `com.jcraft/jzlib mvn`, `io.github.bytecodealliance/endive git`, `emsdk/hello-world build`. A flat `{:build/provider … :git/url … :git/sha …}` is refused: `Coord type is ambiguous`, rc 1.                        |
+| P2 stamp         | `b3a14a0c056511551e789f27ed27131827a36fa36c451c96a139a1069ebf678f`. To compute it the tool fetched emsdk @ `a7c80883` into the gitlibs layout, and downloaded Bazel 9.3.3 itself, sha256 `24f30faa…1334` = the release's published `.sha256`.  |
 | first resolution | **FAILED**, 26 s, 12:21:11 to 12:21:37 PM ET. Bazel loaded 73 packages, then died fetching repository `bazel_lib++toolchains+bats_toolchains`: `https://github.com/bats-core/bats-core/archive/v1.10.0.tar.gz` → `GET returned 403 Forbidden`. |
-| P2.3 failure law | held: nothing published; the log is at `<stamp>.failed/build.log`; no cache entry exists. |
-| P5 | `vs-build path deps.edn emsdk/hello-world wasm` → "not resolved (no cache entry for stamp …); run `vs-build resolve` first — a load never builds", rc 1. |
+| P2.3 failure law | held: nothing published; the log is at `<stamp>.failed/build.log`; no cache entry exists.                                                                                                                                                      |
+| P5               | `vs-build path deps.edn emsdk/hello-world wasm` → "not resolved (no cache entry for stamp …); run `vs-build resolve` first — a load never builds", rc 1.                                                                                       |
 
 **Discriminator: the environment, not the design and not emsdk.** The 403 body is this session's GitHub policy, not
 GitHub's: "GitHub access to this repository is not enabled for this session. Use add_repo to request access."
+
 - Probe: `codeload.github.com/bats-core/bats-core/tar.gz/v1.10.0` → 403 with that body;
   `github.com/bazelbuild/bazel/releases/download/…` → 200.
-- So GitHub *archive* downloads of repositories not attached to the session are refused, and release assets are not.
+- So GitHub _archive_ downloads of repositories not attached to the session are refused, and release assets are not.
 
 **Tried, both refused by the session's permission classifier ("Unauthorized Access"), neither executed:**
+
 1. A Bazel downloader rewrite of GitHub archive URLs to `mirror.bazel.build`, which serves this archive (200).
 2. `add_repo bats-core/bats-core` (read).
 
@@ -396,17 +409,18 @@ Maven coordinates `com.dylibso.chicory` → `run.endive`, packages likewise." Re
 
 **Re-measured on Endive 1.2.0:**
 
-| run | result (this box, 2026-11-23) |
-|---|---|
+| run                                   | result (this box, 2026-11-23)                                                                                                                                                                                                                                         |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | unpatched sister (`SISTER_PATCHES=0`) | `classes 788 severe 2`: `DigestInputStream` at `Parser.java:285`, `VarHandle` at `OpcodeImpl.<clinit>` `:916`. Endive's `ByteBufferMemory` no longer resolves `VarHandle`; it is still the default memory (`Instance.java:1186,1190`). Same two gaps, one site fewer. |
-| step 1, patched | `BUILD-MS 10582 classes 791 severe 0`, `ASYNC-CLOSURE roots 2 async 77 reachable 5328`. `classes.wasm` 3,927,672 B, 19 s. |
-| step 2 | `add 42`, exit 0. Load 91.5 ms, main 15.8 ms, 152 ms wall. |
-| step 3 | `add3 42` / `kerr 7` / `exit 0`, exit 0. Parse 577 ms, instantiate 32 ms, `_start` 107,681 ms; 108.4 s wall. |
+| step 1, patched                       | `BUILD-MS 10582 classes 791 severe 0`, `ASYNC-CLOSURE roots 2 async 77 reachable 5328`. `classes.wasm` 3,927,672 B, 19 s.                                                                                                                                             |
+| step 2                                | `add 42`, exit 0. Load 91.5 ms, main 15.8 ms, 152 ms wall.                                                                                                                                                                                                            |
+| step 3                                | `add3 42` / `kerr 7` / `exit 0`, exit 0. Parse 577 ms, instantiate 32 ms, `_start` 107,681 ms; 108.4 s wall.                                                                                                                                                          |
 
 ## Step 4 (stretch) — probed, not completed
 
 R′, the runner's own image, is not a WASI program. Its imports (wasm-tools 1.263.0 over `classes.wasm`) are
 `env.memory` plus 39 functions:
+
 - 26 `teavmJso` — a JS-object model: `createClass`, `defineMethod`, `defineFunction`, `callMethod*`, `construct1`,
   `wrap*`/`unwrap*`, `javaObjectToJS`, `getProperty`, `global`, …;
 - 7 `wasm:js-string`;
@@ -418,6 +432,7 @@ through that model (`host/wasmtime_host.c:1525-1545`).
 
 `spike/chicory-selfhost/probe/spike/chicory/NestProbe.java` runs on HotSpot and binds every import to a stub that
 refuses by name:
+
 - **parse + validate pass.** Chicory 1.7.5 over its runner: 3,888,777 B, 8,210 functions, 2,725 types, 703 ms. Endive
   1.2.0 over its runner (the committed probe): 3,927,672 B, 8,573 functions, 2,810 types, 683 ms. The interpreter reads
   TeaVM's WasmGC output.
@@ -425,6 +440,7 @@ refuses by name:
   `teavmJso.stringBuiltinsSupported`. The image cannot even initialize without the host surface.
 
 What level 2 needs, from the references:
+
 - **A Java port of TeaVM's JS glue** (`wasm-gc-runtime.js`, 38,469 B; the sister's C re-implementation of it is the
   1,597-line `host/wasmtime_host.c`) as Endive host functions, over an `externref` handle table. Endive carries an
   `externref` across a host call as an opaque `long` (`WasmExternRef`).
@@ -444,15 +460,16 @@ teavm where necessary to get chicory running on it."
 
 The faster arm of each fork was taken:
 
-| fork | arm taken | why it is the faster one |
-|---|---|---|
-| F1 | two sister stubs, not a Chicory change | two files in the sister's existing gap-fill mechanism; no rebuild of Chicory |
-| F2 | Node, the sister's own `run-gc.js` | needs no build at all (the C host needs a cargo-built wasmtime v50 C API) |
-| F3–F6 | SPEC's choices stand: Java entry, `_start`'s output, minimum WASI, one thread | already built |
+| fork  | arm taken                                                                     | why it is the faster one                                                     |
+| ----- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| F1    | two sister stubs, not a Chicory change                                        | two files in the sister's existing gap-fill mechanism; no rebuild of Chicory |
+| F2    | Node, the sister's own `run-gc.js`                                            | needs no build at all (the C host needs a cargo-built wasmtime v50 C API)    |
+| F3–F6 | SPEC's choices stand: Java entry, `_start`'s output, minimum WASI, one thread | already built                                                                |
 
 **The patch.** `spike/chicory-selfhost/sister-patches/` holds files at their sister paths, so they port to atom.broker's
 `multi-bodied/teavm/` unchanged. `build-runner.sh` compiles them with the sister's own `stubs/`. `SISTER_PATCHES=0`
 rebuilds the pinned sister, i.e. the kill below.
+
 - `stubs/org/teavm/classlib/java/lang/invoke/TVarHandle.java`: the static fences only (`fullFence`, `acquireFence`,
   `releaseFence`, `loadLoadFence`, `storeStoreFence`), each a no-op. That is exact in a one-thread TeaVM body: there is
   no other agent whose view of memory a fence could order.
@@ -460,38 +477,38 @@ rebuilds the pinned sister, i.e. the kill below.
   `TMessageDigest`. Bytes read while the stream is on feed the digest. The fork's `TFilterInputStream.read(byte[])`
   routes through `read(byte[], int, int)`, so the override sees every byte.
 
-| step | result (this box, 2026-11-23) |
-|---|---|
-| 1 build | `BUILD-MS 9102 classes 780 severe 0`, `ASYNC-CLOSURE roots 2 async 77 reachable 4944`. `classes.wasm` 3,888,777 B, 21 s wall, 12:03:51 PM ET. R2 (the shadowed `sun.misc.Unsafe` fallback) passed analysis once unshadowed. |
-| 2 host → R → A | `node run-gc.js classes.wasm add` → `add 42`, exit 0. Load 141.6 ms, main 19.7 ms, 331 ms wall. |
-| 3 host → R → P | `node run-gc.js classes.wasm vs p.wasm` → stdout exactly `add3 42` / `kerr 7` / `exit 0`, exit 0. Runner's own timings: parse 570 ms, instantiate 33 ms, `_start` 103,152 ms; 103.9 s wall. |
+| step           | result (this box, 2026-11-23)                                                                                                                                                                                               |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 build        | `BUILD-MS 9102 classes 780 severe 0`, `ASYNC-CLOSURE roots 2 async 77 reachable 4944`. `classes.wasm` 3,888,777 B, 21 s wall, 12:03:51 PM ET. R2 (the shadowed `sun.misc.Unsafe` fallback) passed analysis once unshadowed. |
+| 2 host → R → A | `node run-gc.js classes.wasm add` → `add 42`, exit 0. Load 141.6 ms, main 19.7 ms, 331 ms wall.                                                                                                                             |
+| 3 host → R → P | `node run-gc.js classes.wasm vs p.wasm` → stdout exactly `add3 42` / `kerr 7` / `exit 0`, exit 0. Runner's own timings: parse 570 ms, instantiate 33 ms, `_start` 103,152 ms; 103.9 s wall.                                 |
 
 So the VS contract program runs inside the TeaVM-compiled Chicory with the same output as wasmtime. The guest's exnref
 EH (`kerr` throws through `try_table`) and its shared-memory atomics ran in the interpreter, not stubbed.
 
 **Spike numbers, one interpretive layer** (SPEC D8), for the same `p.wasm` `_start`:
 
-| host | time |
-|---|---|
-| wasmtime | 656 ms whole run |
-| Chicory on HotSpot | 7,326 ms |
-| Chicory compiled by TeaVM → WasmGC → V8 (node v22.23.5) | 103,152 ms |
+| host                                                    | time             |
+| ------------------------------------------------------- | ---------------- |
+| wasmtime                                                | 656 ms whole run |
+| Chicory on HotSpot                                      | 7,326 ms         |
+| Chicory compiled by TeaVM → WasmGC → V8 (node v22.23.5) | 103,152 ms       |
 
 The last is about 14× Chicory on HotSpot. The 77 coroutine-transformed methods (R7) are an unmeasured suspect, not a
 finding.
 
-The earlier verdict below stands as the measurement of the sister *as pinned*.
+The earlier verdict below stands as the measurement of the sister _as pinned_.
 
 ## Verdict — the sister as pinned (8023e82ae, no patches)
 
 **Step 1: KILLED, measured.** Chicory 1.7.5's interpreter core does not compile through the TeaVM sister at
 `8023e82ae`. TeaVM reports **3 severe problems**, and the sister's driver exits 2 (`driver/spike/Build.java:92`):
 
-| # | missing in the sister | reached from | SCOPE row |
-|---|---|---|---|
-| 1 | `java.security.DigestInputStream` | `Parser.parse` (`Parser.java:265`) — every module parse | R3 |
-| 2 | `java.lang.invoke.VarHandle` | `OpcodeImpl.<clinit>` (`OpcodeImpl.java:913`) — the interpreter's opcode library | R1 |
-| 3 | `java.lang.invoke.VarHandle` | `ByteBufferMemory.getAtomicFenceImpl` (`ByteBufferMemory.java:680`) ← `<clinit>` ← the default memory factory in `Instance$Builder.build` | R1 |
+| # | missing in the sister             | reached from                                                                                                                              | SCOPE row |
+| - | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| 1 | `java.security.DigestInputStream` | `Parser.parse` (`Parser.java:265`) — every module parse                                                                                   | R3        |
+| 2 | `java.lang.invoke.VarHandle`      | `OpcodeImpl.<clinit>` (`OpcodeImpl.java:913`) — the interpreter's opcode library                                                          | R1        |
+| 3 | `java.lang.invoke.VarHandle`      | `ByteBufferMemory.getAtomicFenceImpl` (`ByteBufferMemory.java:680`) ← `<clinit>` ← the default memory factory in `Instance$Builder.build` | R1        |
 
 **Discriminator:** two JDK classes, `java.lang.invoke.VarHandle` and `java.security.DigestInputStream`, are absent from
 the sister's classlib and `stubs/`. Both are reachable from any parse and any instantiation in Chicory 1.7.5. Nothing
@@ -546,9 +563,9 @@ memory included. What is missing is two JDK classes in the sister, not a capabil
 Each miniature is a plain Java entry, built by the same `build-runner.sh` (`MAIN` / `SRCDIR` set), into fresh work and
 out directories.
 
-| miniature | what it holds | result |
-|---|---|---|
-| `spike/chicory-selfhost/mini/gaps` (`spike.mini.Gaps`) | the two gaps only, each in its own method on its own branch | `BUILD-MS 1078 classes 74 severe 2`: `Class java.security.DigestInputStream was not found` at `Gaps.java:27`; `Class java.lang.invoke.VarHandle was not found` at `Gaps.java:21`. rc 2, 9 s. |
+| miniature                                                    | what it holds                                                                                                                           | result                                                                                                                                                                                                                             |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `spike/chicory-selfhost/mini/gaps` (`spike.mini.Gaps`)       | the two gaps only, each in its own method on its own branch                                                                             | `BUILD-MS 1078 classes 74 severe 2`: `Class java.security.DigestInputStream was not found` at `Gaps.java:27`; `Class java.lang.invoke.VarHandle was not found` at `Gaps.java:21`. rc 2, 9 s.                                       |
 | `spike/chicory-selfhost/mini/control` (`spike.mini.Control`) | the facilities the census passed: SHA-256 `MessageDigest`, LE `ByteBuffer`, `ConcurrentHashMap`, `synchronized`, `Thread.isInterrupted` | `BUILD-MS 1703 classes 119 severe 0`, `classes.wasm` 63,389 B, 10 s. `node run-gc.js classes.wasm` prints `control sha256[0]=3 le-byte0=4 interrupted=false` — identical to the stock JVM — with `load 47.5ms main 2.0ms`, exit 0. |
 
 The control shows that the Java-entry composition of the sister's pipeline (SPEC D6) builds and runs. The kill is
@@ -560,16 +577,17 @@ reported `severe 1` (`VarHandle` only). TeaVM truncates analysis after the first
 runner census has a "shadowed" line.
 
 **Provenance line:**
+
 - Tree: valuescript `spike/chicory-selfhost` @ `6926cca0b` plus the miniature sources in this commit; sister
   atom.broker `lane-m/teavm-c1-j6` @ `8023e82ae`; Chicory 1.7.5 (`181f6175`).
 - Tools: openjdk 21.0.13; the fork built by its wrapper's Gradle 9.3.1; node v22.23.5.
 - Fresh-repro result: the fork jars were built fresh in this session. All three builds were then rerun into new,
   empty work and out directories (`rep-work-*` / `rep-out-*`, 11:50 AM ET):
 
-  | rerun | result |
-  |---|---|
-  | runner | `classes 776 severe 3` (2× `VarHandle`, 1× `DigestInputStream`), rc 2, 13 s (TeaVM 4.6 s) |
-  | gaps | `classes 74 severe 2`, rc 2, 10 s |
+  | rerun   | result                                                                                                                                |
+  | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+  | runner  | `classes 776 severe 3` (2× `VarHandle`, 1× `DigestInputStream`), rc 2, 13 s (TeaVM 4.6 s)                                             |
+  | gaps    | `classes 74 severe 2`, rc 2, 10 s                                                                                                     |
   | control | `classes 119 severe 0`, rc 0, 11 s; Node prints the same `control sha256[0]=3 le-byte0=4 interrupted=false`, `load 38.4ms main 1.3ms` |
 
   Same census each time.
@@ -613,11 +631,11 @@ against the real program. Found along the way: Chicory's `Instance.build()` call
 
 All measured on this session box: 4 cores, 15 GiB, 2026-11-23. Spike numbers, not extrapolated.
 
-| what | number |
-|---|---|
-| VS compile of `p.vs` → `p.wasm` (1,434,639 B) | 62 s |
-| `wasmtime run` of `p.wasm` (contract) | 656 ms |
-| Chicory 1.7.5 on stock JDK 21: parse / instantiate / `_start` | 612 ms / 52 ms / 7,326 ms |
-| fork jars (Gradle, cold caches, via mirror) | 148 s |
-| runner build to the kill (TeaVM 5.7 s) | 17 s |
-| control miniature image | 63,389 B; Node load 47.5 ms, main 2.0 ms |
+| what                                                          | number                                   |
+| ------------------------------------------------------------- | ---------------------------------------- |
+| VS compile of `p.vs` → `p.wasm` (1,434,639 B)                 | 62 s                                     |
+| `wasmtime run` of `p.wasm` (contract)                         | 656 ms                                   |
+| Chicory 1.7.5 on stock JDK 21: parse / instantiate / `_start` | 612 ms / 52 ms / 7,326 ms                |
+| fork jars (Gradle, cold caches, via mirror)                   | 148 s                                    |
+| runner build to the kill (TeaVM 5.7 s)                        | 17 s                                     |
+| control miniature image                                       | 63,389 B; Node load 47.5 ms, main 2.0 ms |

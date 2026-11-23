@@ -30,16 +30,17 @@ carries **only `:build/*` keys at top level**. The source is an ordinary coordin
                            :door :runner}}}}}
 ```
 
-| key | meaning |
-|---|---|
-| `:build/provider` | **required.** `:bazel` or `:chicory`. This key is the procurer's key set (`coord-type-keys :build → #{:build/provider}`), so the coordinate types as `:build` and as nothing else. |
-| `:build/source` | **required.** An ordinary coordinate: `{:git/url :git/sha}` (or `:git/tag` resolved once to a sha), or `{:local/root}`. It is resolved by that procurer's own rules; for git that is the shipped resolver's fetch, §1. |
-| `:build/spec` | **required.** The provider's target spec, an EDN map; its keys are per provider (P3, P4). |
-| `:build/outputs` | **required.** Named outputs: `{<name> {:path <rel> :door <door>}}`. Only declared outputs are materialized. |
-| `:build/expect` | optional. `{<name> "sha256:<hex>"}`: pins an output's content, as a lockfile pins an artifact (fork FP6). |
+| key               | meaning                                                                                                                                                                                                                |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `:build/provider` | **required.** `:bazel` or `:chicory`. This key is the procurer's key set (`coord-type-keys :build → #{:build/provider}`), so the coordinate types as `:build` and as nothing else.                                     |
+| `:build/source`   | **required.** An ordinary coordinate: `{:git/url :git/sha}` (or `:git/tag` resolved once to a sha), or `{:local/root}`. It is resolved by that procurer's own rules; for git that is the shipped resolver's fetch, §1. |
+| `:build/spec`     | **required.** The provider's target spec, an EDN map; its keys are per provider (P3, P4).                                                                                                                              |
+| `:build/outputs`  | **required.** Named outputs: `{<name> {:path <rel> :door <door>}}`. Only declared outputs are materialized.                                                                                                            |
+| `:build/expect`   | optional. `{<name> "sha256:<hex>"}`: pins an output's content, as a lockfile pins an artifact (fork FP6).                                                                                                              |
 
 **Why nested, and why there is no ambiguity** (§2). tools.deps types a coordinate by which procurer's keys it carries,
 and throws on 0 matches ("unknown type") or 2+ ("ambiguous") (`extensions.clj:49-64`).
+
 - A **top-level** `:git/sha` beside `:build/provider` would make a build-aware resolver throw "ambiguous". Worse, a
   resolver **without** the build procurer would read the coordinate as a plain git dep and silently materialize the
   source tree where the outputs belong.
@@ -54,6 +55,7 @@ dep is a namespace. Declaring build deps in a deps map that `vs` reads is a chan
 ## P2 — The provider protocol and the cache law
 
 **Inputs** (all canonicalized before hashing):
+
 1. **source identity**: for git, the full commit sha (a tag or branch is resolved to a sha once, then recorded); for
    `:local/root`, a content hash of the tree in sorted path order (cohost's rule: "mtimes lie … content is the
    identity", §3).
@@ -72,6 +74,7 @@ stamp = sha256( "provider:" id "\nversion:" provider-version "\nspec:" spec-hash
 ```
 
 **Outputs**, published at `${XDG_CACHE_HOME:-~/.cache}/vs/builds/<provider>/<stamp>/`:
+
 - **`outputs/<name>/<file>`**: content-addressed. The manifest records each file's `sha256` and size, and resolution
   verifies them on every hit.
 - **`build.log`**: the provider's full output; its sha256 goes in the manifest.
@@ -79,6 +82,7 @@ stamp = sha256( "provider:" id "\nversion:" provider-version "\nspec:" spec-hash
   :outputs {<name> {:file :sha256 :size :door}} :log-sha256 :built-at}`. Its presence marks the artifact complete.
 
 **The cache law:**
+
 1. A stamp builds **at most once per cache**. Resolution looks up `<stamp>/manifest.edn` first. If it is present and
    every output's sha256 verifies, that is a **cache hit**: no source fetch, no provider run.
 2. **Publication is atomic.** The build runs in `<stamp>.tmp.<pid>/`, and the directory is renamed into place only
@@ -91,6 +95,7 @@ stamp = sha256( "provider:" id "\nversion:" provider-version "\nspec:" spec-hash
    names both hashes.
 
 This is the platform's basis-keyed AOT cache applied to builds:
+
 - the "basis" is (source, provider, spec, outputs, host), with content as identity;
 - the cache is per user, never per checkout;
 - the same stamp yields the same artifact, whoever asks.
@@ -104,15 +109,16 @@ the shipped resolver drives a host `git` (§1).
 
 `:build/spec` keys:
 
-| key | meaning |
-|---|---|
-| `:bazel` | required: an exact Bazel version |
-| `:root` | the Bazel module directory inside the source (default `"."`) |
-| `:targets` | the labels to build |
-| `:flags` | build flags, passed verbatim (e.g. `--features=…`, `--platforms=…`) |
-| `:startup` | optional startup options |
+| key        | meaning                                                             |
+| ---------- | ------------------------------------------------------------------- |
+| `:bazel`   | required: an exact Bazel version                                    |
+| `:root`    | the Bazel module directory inside the source (default `"."`)        |
+| `:targets` | the labels to build                                                 |
+| `:flags`   | build flags, passed verbatim (e.g. `--features=…`, `--platforms=…`) |
+| `:startup` | optional startup options                                            |
 
 The algorithm, for a build-dep entry on a cache miss:
+
 1. Resolve `:build/source` by its own procurer. For git that is a tree at the sha, without `.git`, in the gitlibs
    cache (§1).
 2. Obtain Bazel `<version>` as a pinned artifact: download it, check it against the release's `.sha256`, and cache it.
@@ -127,12 +133,14 @@ The algorithm, for a build-dep entry on a cache miss:
 6. `bazel --output_base=… shutdown`; the work directory is removed.
 
 **Doors** (§6), named per output by `:door`:
+
 - **`:sister`** (a jar): the materialized jar joins the TeaVM sister's classpath, as jzlib does (`build.sh:78,194`).
 - **`:runner`** (a `.wasm`): the materialized module becomes a class-path resource of the runner under the name
   `<lib>/<output>` (e.g. `emsdk/hello-world/wasm`), compiled in by the sister's `GenResources` (SPEC D5).
 - **`:file`**: the artifact's path is returned for host-side consumers.
 
 **Limits named, not solved:**
+
 - A host build can read host state the stamp does not capture: host compilers, environment variables, the network
   during repository fetches. The stamp covers Bazel's version, the spec and the host OS and architecture, not the
   host's toolchains.
@@ -147,15 +155,16 @@ demonstrated precedent: javac compiled to Wasm by GraalVM WebImage, run on Endiv
 
 `:build/spec` keys:
 
-| key | meaning |
-|---|---|
-| `:module` | required: the build module itself, as a coordinate. It is a dep like any other — an artifact dep or itself a build dep — and its sha256 is the provider version. |
-| `:args` | an EDN value handed to the module verbatim |
-| `:memory-limit` | default 64 MiB, as Bazel's (§4) |
-| `:timeout` | default 600 s, as Bazel's (§4) |
+| key             | meaning                                                                                                                                                          |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `:module`       | required: the build module itself, as a coordinate. It is a dep like any other — an artifact dep or itself a build dep — and its sha256 is the provider version. |
+| `:args`         | an EDN value handed to the module verbatim                                                                                                                       |
+| `:memory-limit` | default 64 MiB, as Bazel's (§4)                                                                                                                                  |
+| `:timeout`      | default 600 s, as Bazel's (§4)                                                                                                                                   |
 
 **What a build module receives and returns: Bazel's `execute_wasm` ABI exactly** (§4), so modules written for Bazel's
 repository rules run here unchanged:
+
 - Exports `allocate(size: u32, align: u32) -> *u8` and `build(input_ptr: *u8, input_len: u32, output_ptr_ptr: **u8,
   output_len_ptr: *u32) -> u32`.
 - **Input bytes:** one archive. Each entry is a `u32` length-prefixed path followed by a `u32` length-prefixed body, in
@@ -170,6 +179,7 @@ A module that, like the WebImage javac, expects file reads and writes through ho
 filesystem (fork FP7).
 
 **What the sandbox buys over a subprocess:**
+
 1. **No ambient authority.** The module sees exactly its input bytes. It can produce exactly its output bytes. It
    has no filesystem, network, clock, environment or process.
 2. **The stamp is complete by construction.** Every input is in the archive or the spec, so the cache law (P2) is
@@ -189,6 +199,7 @@ over HotSpot and about 108 s in the TeaVM image, against 656 ms under wasmtime. 
 ## P5 — What consuming code sees
 
 **Rule: a build is a resolution-time fact, never a load-time escape hatch.**
+
 - **What consuming code names.** Only the dep and its output names. What it receives is the materialized artifact —
   bytes or a path in the cache — exactly as for a downloaded dep. The provider, the source coordinate, the spec and
   the stamp are not visible to it.
@@ -198,6 +209,7 @@ over HotSpot and about 108 s in the TeaVM image, against 656 ms under wasmtime. 
   resolution first. Resolution happens before the program's first form loads; a load only reads the cache.
 
 **The failure mode this prevents.** If loading could build, every start of a program would depend on:
+
 - the network (fetching source and toolchains);
 - the build host's state (compilers, environment);
 - minutes of build latency.
@@ -205,6 +217,7 @@ over HotSpot and about 108 s in the TeaVM image, against 656 ms under wasmtime. 
 A build failure would surface as a runtime failure in production. Two machines running the "same" program could
 load different artifacts. A dep's build step — arbitrary code from its author — would execute on every machine that
 merely starts the program, with that user's authority. Keeping builds at resolution confines them:
+
 - to one step;
 - under one cache law;
 - keyed by a stamp;

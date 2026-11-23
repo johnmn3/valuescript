@@ -9,17 +9,20 @@
 #     needs the dev image of the pair the rest of this build links (VS_CLI_SESSION_IMAGE).
 # Kernel ports and the harvest run beside each other (each reads the shipped builder only). Then `records.py check` must
 # read `stale 0 · doubled 0`; --link runs linkstream + byform-link (KERNEL_KEYSTREAM=1, the :direct pair) into <work>;
-# --land runs byform-land over it. The minter is the shipped builder (src/vs/kernel/wasm/valuescript.wasm). --plan prints
+# --land runs byform-land over it. --kernel (with --link/--land, when a kernel source changed: procedure.md §3's first two
+# rows) first rebuilds kernel.wasm K1 in a fresh dir, censuses `ks_lowered`, installs it in src/vs/kernel/wasm (the
+# template's committed input) and runs the runtime leg — the landing commits both. The minter is the shipped builder (src/vs/kernel/wasm/valuescript.wasm). --plan prints
 # the stale set by file and the steps, and stops. Logs: <tree>/.work/vs-build/. Exit: the first failing step's rc.
 set -uo pipefail
 VS="$(cd "$(dirname "$0")/.." && pwd)"
-PLAN=0 JOBS=$(nproc) LINK="" LAND="" SRC=""
+PLAN=0 JOBS=$(nproc) LINK="" LAND="" SRC="" KERNEL=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --plan) PLAN=1; shift;;
     --jobs) JOBS="$2"; shift 2;;
     --link) LINK="$2"; shift 2;;
     --land) LINK="$2"; LAND=1; SRC="$3"; shift 3;;
+    --kernel) KERNEL=1; shift;;
     *) echo "vs-build: unknown argument $1" >&2; exit 2;;
   esac
 done
@@ -103,6 +106,19 @@ if ! grep -q 'stale 0 · doubled 0' "$W/check.log"; then
   exit 1
 fi
 [ -n "$LINK" ] || exit 0
+if [ "$KERNEL" = 1 ]; then
+  K="$VS/src/vs/kernel/wasm"; rm -rf "$W/krb"; mkdir -p "$W/krb"
+  KERNEL_KEYSTREAM=1 KERNEL_REBUILD_DIR="$W/krb" bash scripts/kernel-rebuild "$W/kernel.wat" 160 > "$W/kernel-rebuild.log" 2>&1 \
+    && wat2wasm --enable-threads --enable-exceptions --enable-multi-memory "$W/kernel.wat" -o "$W/kernel.wasm" \
+    || { say "kernel-rebuild FAILED ($W/kernel-rebuild.log)"; exit 1; }
+  wasm-objdump -x -j Export "$W/kernel.wasm" > "$W/kernel.exports" 2>/dev/null   # to a file: grep -q on a pipe SIGPIPEs objdump
+  grep -q '"ks_lowered"' "$W/kernel.exports" || { say "census: the rebuilt kernel.wasm is not K1 — refused"; exit 1; }
+  cp "$W/kernel.wasm" "$K/kernel.wasm"
+  KERNEL_KEYSTREAM=1 bash scripts/kernel-module-build runtime > "$W/runtime-leg.log" 2>&1 || { say "runtime leg FAILED ($W/runtime-leg.log)"; exit 1; }
+  wasm-objdump -x -j Export "$K/runtime.wasm" > "$W/runtime.exports" 2>/dev/null
+  grep -q '"ks_lowered"' "$W/runtime.exports" || { say "census: runtime.wasm is not K1 — refused"; exit 1; }
+  say "kernel K1 $(sha256sum < "$K/kernel.wasm" | cut -c1-16) $(stat -c %s "$K/kernel.wasm") B · runtime K1 $(sha256sum < "$K/runtime.wasm" | cut -c1-16) (census ks_lowered: both)"
+fi
 mkdir -p "$LINK"; LINK="$(cd "$LINK" && pwd)"
 ( cd "$ROOT" && python3 vs/toolchain/records.py linkstream vs/records "$LINK/stream" ) > "$W/linkstream.log" 2>&1 \
   || { say "linkstream FAILED ($W/linkstream.log)"; exit 1; }
