@@ -6093,18 +6093,7 @@
                                         (-list3 (-core-sym "+") (-list3 (-core-sym "*") 4096 h) l)
                                         hi))
         wnext (-list2 (-sym "recur") (-list2 (-core-sym "inc") l))
-        row0 (-agg-row rg (-vec3 wdeopt wnext helper) 0 x)
-        ;; THE BYTE ROW (-agg-byte-row) over a row that is a flat string leaf: the window [0, its byte length)
-        xb (-agg-t "wxb" k) xe (-agg-t "wxe" k)
-        brow (-agg-byte-row rg (-make-vector (-acc5 x xb 0 xe helper)))
-        row (if (nil? brow)
-              row0
-              (-list4 (-sym "if") (-list2 (vs.reader-host/sym "line-range-leaf?" "vs.core") x)
-                      (-list3 (-sym "let")
-                              (-vec4 xb (-list2 (-sym "long") (-list3 (-sym "+") (-list2 (vs.reader-host/sym "rt-addr" "vs.core") x) 24))
-                                     xe (-list2 (-sym "long") (-list2 (vs.reader-host/sym "rt-strlen" "vs.core") x)))
-                              (-list4 (-sym "if") brow wdeopt wnext))
-                      row0))
+        row (-agg-row rg (-vec3 wdeopt wnext helper) 0 x)
         inner (-list3 (-sym "loop") (-vec2 l (-list4 (-sym "if") (-list3 (-core-sym "=") h h0)
                                                     (-list3 (-core-sym "bit-and") lo 4095) 0))
                       (-list4 (-sym "if") (-list3 (-core-sym "<") l l1)
@@ -6396,8 +6385,10 @@
         (let [b (-wc-lit-byte d1)]
           (if (if (-kw-is? (-wc-kw d0) "w") (>= b 0) false)
             (let [ws (-fnth d0 1) we (-fnth d0 2)]
-              (-wc-r (-acc2 (-wc-bl x (-list5 (vs.reader-host/sym "rt-scan16" "vs.core") base ws we b))
-                            (-wc-bc (-list3 (-sym "<") x we)))
+              ;; a [:scan]: the byte loop with the rest of the row at the hit (not found DEOPTs) — no call in the loop
+              ;; (THE SESSION, VS_RUNG=why over the byte loop: rt-scan16 here read `SCOPE-OPEN … first-impure=call:
+              ;; vs.core/rt-scan16`, a scope opened each iteration)
+              (-wc-r (-acc1 (-make-vector (-acc6 (-kw "scan") x ws we b base)))
                      (-vec3 (-kw "i") x ws)))
             nil))
         (not coreq) nil
@@ -6431,7 +6422,7 @@
                 xc (-wc-sub x "c") xs (-wc-sub x "s") xm (-wc-sub x "m")]
             (-wc-r (-acc4 (-wc-bc (-list3 (-sym "<") ws we))
                           (-wc-bl xc (-wc-u8 base ws))
-                          (-wc-bc (-list2 (-core-sym "not") (-list3 (-sym "=") xc 43)))
+                          (-vec2 (-kw "bail") (-list3 (-sym "=") xc 43))
                           (-vec4 (-kw "case") (-list3 (-sym "=") xc 45)
                                  (-make-vector (-acc5 (-wc-bl xs (-list3 (-sym "+") ws 1))
                                                       (-wc-bc (-list3 (-sym "<") xs we))
@@ -6478,6 +6469,8 @@
         :else nil))))
 
 ;; the binds around body: [:let x f] → (let [x f] …); [:chk f] → (if f … true) — true is the row's DEOPT answer;
+;; [:bail f] → (if f true …); [:scan x from to byte base] → the byte loop, the rest at the first hit with x bound, DEOPT
+;; when there is none;
 ;; [:case c A B] → (if c <A, then the rest> <B, then the rest>) — the rest written into both arms; [:parse x from to base]
 ;; → the digit loop over [from, to), the rest of the row at its exit with x bound to the magnitude (a non-digit DEOPTs)
 (defn- -wc-emit [binds body]
@@ -6492,6 +6485,15 @@
                  (-kw-is? kb "let") (-list3 (-sym "let") (-vec2 (-fnth b 1) (-fnth b 2)) acc)
                  (-kw-is? kb "chk") (-list4 (-sym "if") (-fnth b 1) acc true)
                  (-kw-is? kb "case") (-list4 (-sym "if") (-fnth b 1) (-wc-emit (-fnth b 2) acc) (-wc-emit (-fnth b 3) acc))
+                 (-kw-is? kb "bail") (-list4 (-sym "if") (-fnth b 1) true acc)
+                 (-kw-is? kb "scan")
+                 (let [x (-fnth b 1) q (-wc-sub x "q")]
+                   (-list3 (-sym "loop") (-vec2 q (-fnth b 2))
+                           (-list4 (-sym "if") (-list3 (-sym "<") q (-fnth b 3))
+                                   (-list4 (-sym "if") (-list3 (-sym "=") (-wc-u8 (-fnth b 5) q) (-fnth b 4))
+                                           (-list3 (-sym "let") (-vec2 x q) acc)
+                                           (-list2 (-sym "recur") (-list3 (-sym "+") q 1)))
+                                   true)))
                  :else
                  (let [x (-fnth b 1) q (-wc-sub x "q") v (-wc-sub x "v") d (-wc-sub x "d") to (-fnth b 3)]
                    (-list3 (-sym "loop") (-vec4 q (-fnth b 2) v 0)
@@ -6535,7 +6537,7 @@
               slot (-agg-t "bslot" k)
               sa (-agg-t "bsa" k)
               ws (loop [i 0
-                        a (-acc2 sa (-list2 (-sym "long") slot))]
+                        a (-acc2 sa slot)]
                    (if (< i nf)
                      (recur (+ i 1)
                             (-acc-push (-acc-push a (-sym (str "bw__agg" k "_" i)))
@@ -6549,14 +6551,16 @@
                                 (-list3 (-sym "do") (-list3 (vs.reader-host/sym "i64!" "mmap") (-wc-fa sa i) (-sym (str "bw__agg" k "_" i)))
                                         acc))))]
           (-list3 (-sym "let")
-                  (-vec2 slot (-list4 (-agg-pscr "probe") tab (-list3 (-sym "+") base ks) (-list3 (-sym "-") ke ks)))
+                  (-vec2 slot (-list2 (-sym "long")
+                                      (-list4 (-agg-pscr "probe") tab (-list3 (-sym "+") base ks) (-list3 (-sym "-") ke ks))))
                   (-list4 (-sym "if") (-list3 (-core-sym "=") slot 2)
                           true
                           (-list4 (-sym "if") (-list3 (-core-sym "<") slot 0)
                                   (-list3 (-core-sym "=") 2
-                                          (-list4 (-fnth cx2 5) tab
-                                                  (-list4 (vs.reader-host/sym "bw-view" "vs.core") (-fnth cx2 2) ks ke)
-                                                  v))
+                                          (-list2 (-sym "long")
+                                                  (-list4 (-fnth cx2 5) tab
+                                                          (-list4 (vs.reader-host/sym "bw-view" "vs.core") (-fnth cx2 2) ks ke)
+                                                          v)))
                                   (-list3 (-sym "let") (-make-vector ws) stores)))))
         nil))
     (-val-eq (-agg-head T) "let")
@@ -6598,10 +6602,12 @@
 (defn byterow-on? []
   (let [m (deref byterow-mode)]
     (if (= m 0)
-      (let [b (= (System/getenv "VS_BYTEROW") "1")]
-        (reset! byterow-mode (if b 2 1))
+      (let [e (System/getenv "VS_BYTEROW")
+            b (if (= e "1") true (= e "trace"))]
+        (reset! byterow-mode (if b (if (= e "trace") 3 2) 1))
         b)
-      (= m 2))))
+      (>= m 2))))
+(defn byterow-trace? [] (if (byterow-on?) (= (deref byterow-mode) 3) false))
 
 (defn- -agg-byte-row [rg lb]
   (let [sd (if (byterow-on?) (-fnth rg 6) nil)
@@ -6616,6 +6622,60 @@
                     (-vec1 (-vec2 (reader-symbol-name p) (-vec3 (-kw "w") (-fnth lb 2) (-fnth lb 3))))
                     (-make-vector (-acc6 k (-fnth lb 1) (-fnth lb 0) (-fnth (-fnth rg 0) 8) (-fnth rg 3) (-fnth lb 4))))))
       nil)))
+
+;; THE BYTE LOOP (C11 lane A2 unit 2, 2026-11-23): the byte row runs in a frame of its OWN. Inside the fused fold's frame
+;; every numeric temporary of the row was a box (probe pair 28e7c53d: 51 class-3 blocks a row, 2,204 B, 31 us — the fold's
+;; frame holds numeric calls the rung cannot class, jit_wasm.vs w5-why-veto, so the rung refuses the whole frame). The
+;; row fold's __row-scan is the shape that is unboxed: a defn of long-cast operands whose loop walks the bytes. So a
+;; LineRange chunk's rows are walked by one generated defn a site, <stage>__bloop<k> [tab leaf base lo hi lim]: lines as
+;; the line arm cuts them (rt-scan16 for the \n, the \r rule as two arms), each the byte row; it answers -1 when every
+;; row is in the table, else the start of the row the byte row handed back. Every value that crosses a call is cast to
+;; long at once (probe's slot, the helper's answer), so no numeric call reaches the rung unclassed. Emitted by
+;; -agg-try-site beside the step's helper, called by -agg-line-arm; both decide by -agg-byte-loop-name, so the defn exists
+;; exactly when the arm names it. VS_BYTEROW=trace also prints one BYTEROW line a chunk (the arm's witness under a mesh).
+(defn- -agg-byte-loop-name [rg]
+  (let [sd (-fnth rg 6)]
+    (if (nil? sd)
+      nil
+      (if (nil? (-agg-byte-row rg (-make-vector (-acc5 (-sym "leaf") (-sym "base") (-sym "p") (-sym "ce") (-sym "h")))))
+        nil
+        (str (-fnth sd 3) "__bloop" (-fnth rg 4))))))
+
+(defn- -agg-byte-loop-defn [rg helper]
+  (let [nm (-agg-byte-loop-name rg)]
+    (if (nil? nm)
+      nil
+      (let [tab (-sym "tab") leaf (-sym "leaf") base (-sym "base") p (-sym "p") le (-sym "le") ce (-sym "ce")
+            hi (-sym "hi") lim (-sym "lim")
+            rg2 (-make-vector (-acc-push (-acc6 (-fnth rg 0) (-fnth rg 1) (-fnth rg 2) tab (-fnth rg 4) (-fnth rg 5))
+                                         (-fnth rg 6)))
+            row (-agg-byte-row rg2 (-make-vector (-acc5 leaf base p ce helper)))
+            body (-list4 (-sym "if") row p (-list2 (-sym "recur") (-list3 (-sym "+") le 1)))]
+        (-list4 (-sym "defn") (-sym nm)
+                (-make-vector (-acc6 tab leaf (-sym "base0") (-sym "lo0") (-sym "hi0") (-sym "lim0")))
+                (-list3 (-sym "let")
+                        (-make-vector (-acc6 base (-list2 (-sym "long") (-sym "base0"))
+                                             hi (-list2 (-sym "long") (-sym "hi0"))
+                                             lim (-list2 (-sym "long") (-sym "lim0"))))
+                        (-list3 (-sym "loop") (-vec2 p (-list2 (-sym "long") (-sym "lo0")))
+                                (-list4 (-sym "if") (-list3 (-sym "<") p lim)
+                                        (-list3 (-sym "let")
+                                                (-vec2 le (-list5 (vs.reader-host/sym "rt-scan16" "vs.core") base p hi 10))
+                                                (-list4 (-sym "if")
+                                                        (-list4 (-sym "if") (-list3 (-sym "<") le hi)
+                                                                (-list4 (-sym "if") (-list3 (-sym "<") p le)
+                                                                        (-list3 (-sym "=") (-wc-u8 base (-list3 (-sym "-") le 1)) 13)
+                                                                        false)
+                                                                false)
+                                                        (-list3 (-sym "let") (-vec2 ce (-list3 (-sym "-") le 1)) body)
+                                                        (-list3 (-sym "let") (-vec2 ce le) body)))
+                                        -1))))))))
+
+;; VS_BYTEROW=trace: the arm's answer wrapped in one BYTEROW line a chunk — the loop's name and where it stopped
+(defn- -agg-byte-trace [bname p form]
+  (if (byterow-trace?)
+    (-list3 (-sym "do") (-list4 (-core-sym "println") "BYTEROW" bname p) form)
+    form))
 
 ;; THE LINE ARM (the direct fold walk's arm A', 2026-11-14): a source that is a LineRange — a chunk the fold engine cut
 ;; from a text's ONE leaf (core.vs prog-h-line-chunks), reached through vs.core/prog-h-line-parts' door — is walked by
@@ -6658,7 +6718,7 @@
         ldeopt (-agg-deopt-form site kinds fns tab wrapped
                                 (-list5 (vs.reader-host/sym "line-range" "vs.core") lf p lhi llim))
         row (-agg-row rg (-vec3 ldeopt (-list2 (-sym "recur") (-list2 (-sym "inc") le)) helper) 0 x)
-        brow (-agg-byte-row rg (-make-vector (-acc5 lf base p ce helper)))]
+        bname (-agg-byte-loop-name rg)]
     (-list3 (-sym "let")
             (-make-vector
               (-acc-push (-acc-push (-acc6 lf (-list3 (-core-sym "nth") lp 0)
@@ -6669,27 +6729,24 @@
                                            lhi (-list2 (-sym "long") (-list3 (-core-sym "nth") lp 2)))
                                     llim)
                          (-list2 (-sym "long") (-list3 (-core-sym "nth") lp 3))))
-            (-list3 (-sym "loop") (-vec2 p (-list2 (-core-sym "long") (-list3 (-core-sym "nth") lp 1)))
-                    (-list4 (-sym "if") (-list3 (-core-sym "<") p llim)
-                            (if (nil? brow)
+            (if (nil? bname)
+              (-list3 (-sym "loop") (-vec2 p (-list2 (-core-sym "long") (-list3 (-core-sym "nth") lp 1)))
+                      (-list4 (-sym "if") (-list3 (-core-sym "<") p llim)
                               (-list3 (-sym "let")
                                       (-vec6 le scan ce cr x (-list4 (vs.reader-host/sym "bw-view" "vs.core") lf p ce))
                                       row)
-                              ;; THE BYTE ROW (-agg-byte-row): the line is the window [p, ce) of the leaf, never made
-                              ;; its end by rt-scan16 (the first \n at or past p before lhi, else lhi — the scan's rule;
-                              ;; in a proven-long frame the rung emits it as the 16-byte vector scan); the \r rule as two
-                              ;; arms that bind ce, never a numeric `if` (a merged number leaves the rung: -wc-simple)
-                              (let [body (-list4 (-sym "if") brow ldeopt (-list2 (-sym "recur") (-list3 (-sym "+") le 1)))]
-                                (-list3 (-sym "let") (-vec2 le (-list5 (vs.reader-host/sym "rt-scan16" "vs.core") base p lhi 10))
-                                        (-list4 (-sym "if")
-                                                (-list4 (-sym "if") (-list3 (-sym "<") le lhi)
-                                                        (-list4 (-sym "if") (-list3 (-sym "<") p le)
-                                                                (-list3 (-sym "=") (-agg-line-byte base (-list3 (-sym "-") le 1)) 13)
-                                                                false)
-                                                        false)
-                                                (-list3 (-sym "let") (-vec2 ce (-list3 (-sym "-") le 1)) body)
-                                                (-list3 (-sym "let") (-vec2 ce le) body)))))
-                            finish)))))
+                              finish))
+              ;; THE BYTE LOOP (-agg-byte-loop-defn): the chunk's rows walked by one call of the site's own defn, a rung
+              ;; frame; it answers -1 (every row in the table) or the start of the row it hands back — the deopt
+              ;; continues from there, as the per-row arm's does
+              (-list3 (-sym "let")
+                      (-vec2 p (-list2 (-sym "long")
+                                       (-make-list (-acc-push (-acc6 (-sym bname) tab lf base
+                                                                     (-list2 (-core-sym "long") (-list3 (-core-sym "nth") lp 1))
+                                                                     lhi)
+                                                              llim))))
+                      (-agg-byte-trace bname p
+                                       (-list4 (-sym "if") (-list3 (-sym "<") p 0) finish ldeopt)))))))
 
 ;; the P1 loop over the site's source: the LINE arm (a LineRange chunk, -agg-line-arm above), the WINDOW arm (O2.2,
 ;; -agg-window-arm above: a partition-all chunk over a vector or a kernel VEC, through vs.core/rt-window-parts),
@@ -8001,13 +8058,19 @@
                               hname (str step-name
                                          (if is-p1 "__agg" "__aggmerge"))
                               cname (str step-name "__aggcap")
-                              helpers2 (if (-agg-in-strs? hnames hname)
+                              helpers1 (if (-agg-in-strs? hnames hname)
                                          helpers
                                          (-agg-vec-push helpers
                                                         (if is-p1
                                                           (-agg-helper-defn step-name detail)
                                                           (-agg-merge-defn step-name
                                                                            detail))))
+                              ;; THE BYTE LOOP (-agg-byte-loop-defn): the site's own rung defn, after the helper it calls
+                              bloop (if (if is-p1 (if (byterow-on?) (not (nil? sd)) false) false)
+                                      (-agg-byte-loop-defn (-make-vector (-acc-push (-acc6 detail kinds fns (-sym "tab") k tier) sd))
+                                                           (-sym hname))
+                                      nil)
+                              helpers2 (if (nil? bloop) helpers1 (-agg-vec-push helpers1 bloop))
                               caps2 (if (-agg-in-strs? cnames cname)
                                       caps
                                       (-agg-vec-push caps
