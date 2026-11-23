@@ -56,6 +56,10 @@
               (is (= [2 3] [(impl/remove! s) (impl/remove! s)]))
               (is (= [1 2] [(impl/remove! d) (impl/remove! d)]))))
 
+;; clj-kondo/ignore reason: vs.cljs is a ValueScript runtime namespace (implemented
+;; in .vs, loaded by the VS cljs test harness before this file); it is not a source
+;; namespace in this repo and cannot be required from here.
+#_{:clj-kondo/ignore [:unresolved-namespace]}
 (vs.cljs/run-loop!)
 
 (deftest dispatched-callbacks

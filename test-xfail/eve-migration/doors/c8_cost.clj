@@ -46,7 +46,11 @@
                        reps (cond (> n 10000) 3 (> n 100) 50 :else 2000)]
                       (println "C8 R-10" n "entries:"
                                "eve deref" (ns-per-call #(deref a) reps) "ns;"
-                               "eve $ (get one key)" (ns-per-call #(ea/$ a (fn [m] (get m :k1))) reps) "ns;"
+                               ;; clj-kondo/ignore reason: ea is eve.atom, resolved against Eve's
+                               ;; tree when this EM4 script runs; kondo's verdict on ea/$ is
+                               ;; cache-dependent (measured both ways in the Phase 2 census) --
+                               ;; the var exists in Eve's eve.atom.
+                               "eve $ (get one key)" (ns-per-call #(#_{:clj-kondo/ignore [:unresolved-symbol]} ea/$ a (fn [m] (get m :k1))) reps) "ns;"
                                "clojure deref" (ns-per-call #(deref h) reps) "ns"))))
 
 (shutdown-agents)

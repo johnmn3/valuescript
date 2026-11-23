@@ -41,6 +41,10 @@
          (is (= "/users/9" (rfh/href history ::user {:id 9})))
          (.back js/history))                                 ; the popstate is a task: it runs after this code, in the loop
 
+;; clj-kondo/ignore reason: vs.dom is a ValueScript runtime namespace (implemented
+;; in .vs, loaded by the VS cljs test harness before this file); it is not a source
+;; namespace in this repo and cannot be required from here.
+#_{:clj-kondo/ignore [:unresolved-namespace]}
 (vs.dom/run!)
 
 (deftest after-back

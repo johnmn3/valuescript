@@ -8,7 +8,8 @@
               [reitit.frontend.history :as rfh]
               [ajax.simple :as ajax]
               [ajax.formats :as f]
-              [ajax.xml-http-request]))
+              [ajax.xml-http-request]
+              [clojure.string]))
 
 (defn el [id] (.getElementById js/document id))
 (defn set-text! [id s] (set! (.-textContent (el id)) s))
@@ -64,4 +65,8 @@
 
 (println "READY")
 
+;; clj-kondo/ignore reason: vs.dom is a ValueScript runtime namespace (implemented
+;; in .vs, loaded by the VS cljs test harness before this file); it is not a source
+;; namespace in this repo and cannot be required from here.
+#_{:clj-kondo/ignore [:unresolved-namespace]}
 (vs.dom/run!)

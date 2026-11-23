@@ -14,7 +14,8 @@
      and every other run is compared against them (replay.clj on the JVM and babashka; vs_differential.vs on VS).
 
    Kinds: :map :vec :set :list :sorted-map :sorted-set :atom. Sizes: an op sequence of n ops over a key domain sized
-   to collide (assoc over existing keys, dissoc hits and misses).")
+   to collide (assoc over existing keys, dissoc hits and misses)."
+    (:require [clojure.string]))
 
 ;; ── the generator: eve.net.run's xorshift32 ─────────────────────────────────────────────────────────────────────
 ;; (inlined, not required: eve.net.run's ns pulls the network atom's platform into a VS kernel program)

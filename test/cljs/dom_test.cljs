@@ -3,7 +3,8 @@
    page (the shadow document is the document; docs/cljs-compat/design.md §4.4). Hiccup rendered to nodes, listeners
    firing through dispatch (bubbling, stopPropagation), attributes, classList, style, text, removal; history
    pushState / back with popstate on the virtual location stack."
-    (:require [clojure.test :refer [deftest is]]))
+    (:require [clojure.string]
+              [clojure.test :refer [deftest is]]))
 
 (defn render
       "hiccup -> a DOM node: [:tag {attrs, :on-<event> fn} children…], strings and numbers as text nodes"
@@ -108,6 +109,10 @@
          (.back js/history)
          (is (= [] @pops)))                       ; popstate is a task: it runs after this code, in the loop
 
+;; clj-kondo/ignore reason: vs.dom is a ValueScript runtime namespace (implemented
+;; in .vs, loaded by the VS cljs test harness before this file); it is not a source
+;; namespace in this repo and cannot be required from here.
+#_{:clj-kondo/ignore [:unresolved-namespace]}
 (vs.dom/run!)
 
 (deftest after-the-loop

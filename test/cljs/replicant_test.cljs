@@ -122,6 +122,10 @@
          (r/render app [:div [:p#m {:style {:opacity 1} :replicant/mounting {:style {:opacity 0}}} "fade"]])
          (is (= "0" (.. (el "m") -style -opacity))))           ; the mounting attributes first
 
+;; clj-kondo/ignore reason: vs.dom is a ValueScript runtime namespace (implemented
+;; in .vs, loaded by the VS cljs test harness before this file); it is not a source
+;; namespace in this repo and cannot be required from here.
+#_{:clj-kondo/ignore [:unresolved-namespace]}
 (vs.dom/run!)                                           ; the next frame: the real attributes
 
 (deftest after-the-frame

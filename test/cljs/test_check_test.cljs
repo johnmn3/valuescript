@@ -12,6 +12,9 @@
 
 (defn words [l] [(.getHighBits l) (.getLowBits l)])
 
+;; clj-kondo/ignore reason: the test's name is its label in the suite's reports;
+;; cljs.core/longs (the shadowed referred var) is never called in this namespace.
+#_{:clj-kondo/ignore [:redefined-var]}
 (deftest longs
          (is (= [-1084733587 484763065] (words (long/fromString "bf58476d1ce4e5b9" 16))))
          (is (= [1121248276 1825122771] (words (.multiply (long/fromString "bf58476d1ce4e5b9" 16)
