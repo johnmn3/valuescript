@@ -28805,11 +28805,47 @@
          ;; the two legs free the mint they are handed (leg:r.cp / leg:r.g), so each gets its own
          (wasm/when (wasm/zero? (wasm/bit-and (wasm/bit-and (k7_kncrootp m) (wasm/= (k7_tag m) 237)) (wasm/zero? (sortedp m))))
            (wasm/return (wasm/if (wasm/= (f760 m (k7tokey k)) (box_bool 1)) (f742 m (k7tokey k)) nf)))
+         ;; a program KEYWORD probes with its key built in this thread's KEY SCRATCH (below): no mint, nothing to free
+         (wasm/when (wasm/bit-and (wasm/>u k 65535) (wasm/= (wasm/i32-load k) 1802988646))
+           (wasm/when (wasm/<=u (wasm/i32-load k :offset 16) 2000)
+             (wasm/return (pg_hm_get_kw m k nf))))
          (wasm/set! x (k7tokey k))
          (wasm/when (wasm/< x 0) (oom_map))
          (wasm/set! r (pg_hm_get_or m x nf))
          (wasm/drop (kernel/free_block_off x))
          r))
+     ;; THE KEY SCRATCH (lane D2, 2026-11-23; root CLAUDE.md rule 12's per-thread scratch): a keyword's map key — the
+     ;; STRING_LEAF [1][":ns/name"] its $kw_key mints (kmap.vs tks: a staging block, a fresh leaf, the staging freed) —
+     ;; written into this thread's own 2,048-B block ($tmemo 4), every field it is read by written before the probe reads it
+     ;; (the leaf's cid, its length, its index word, the tag byte, the text), the probe the only reader. The rule's four:
+     ;; (a) the block is this instance's ($tmemo: a per-thread word, kernel thw_memo), never shared, never published;
+     ;; (b) it holds no value and nothing names it — hm_get_or_off reads the key's bytes and keeps none of it; (c) each use
+     ;; overwrites every byte the probe reads, never zeroed between uses; (d) it is this thread's for the run, adopted by no
+     ;; lifetime the allocator, the tally or an epoch keeps. A probe that waits on a serve (pm_serve_g, which may run a get
+     ;; of its own on this thread) rebuilds the key before it retries. MEASURED before (pair 9556c54e, a compiled program):
+     ;; (vs.core/rt-hm-get3 m :k nil) 288 B a call, the mint; a keyword's text past 2,000 B keeps the mint.
+     (wasm/defn- kw_scratch [k]
+       (wasm/let [n 0 b 0]
+         (wasm/set! n (wasm/i32-load k :offset 16))
+         (wasm/set! b (tmemo 4 2048))
+         (wasm/i64-store b (wasm/i64-const "-7523094288207667918"))              ;; STRING_LEAF_CID_LO
+         (wasm/i64-store b (wasm/i64-const "-6148914691236517206") :offset 8)    ;; STRING_LEAF_CID_HI
+         (wasm/i32-store b (wasm/+ n 1) :offset 16)                             ;; the key's length: the tag and the text
+         (wasm/i32-store b 0 :offset 20)                                        ;; the index word: not classified
+         (wasm/i32-store8 b 1 :offset 24)                                       ;; tks's string-kind tag
+         (wasm/memory-copy (wasm/+ b 25) (wasm/+ k 24) n)
+         b))
+     (wasm/defn- pg_hm_get_kw [a0 k a2]
+       (wasm/let [p 0 tk 0 g 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hmgo a0 (kw_scratch k) a2))))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/br again)))
+         (wasm/unreachable)))
      (wasm/defn- pg_hm_get_or [a0 a1 a2]
        (wasm/let [p 0 tk 0 g 0]
          (wasm/set! g (pm_enter))
@@ -31520,6 +31556,33 @@
      ;; printing rows' writer (`pr` `prn` `print`): each call one fd_write, so a line is written whole
      (wasm/defn f1233 {:export "prog:vs.core/rt-write"} [s]
        (vsprintx (vjl (vec_create) s) 0))
+     ;; WRITE-LINE (lane D2, 2026-11-23): one STRING and a newline to *out* in force — `println` of one string (core.vs
+     ;; prog--println--1) — with no vector made: a STRING_LEAF's bytes are written where they lie, the two iovecs, the count
+     ;; and the newline byte in one 24-B staging block freed at the call (Unit C's rule). MEASURED before (pair 9556c54e, a
+     ;; compiled program, per line): (println s) 3,904 B; (println-cap [s]) 1,280 B, of which the one-item vector [s]
+     ;; 1,152 B. A StringWriter, a rope, a keyword or a symbol (the 0x01-marked string: $vsprintx prints its ns/name)
+     ;; takes $vsprintx over [s] as before — the same bytes in every case.
+     (wasm/defn f_wline {:export "prog:vs.core/rt-write-line"} [s]
+       (wasm/let [w 0 fd 0 io 0]
+         (wasm/when (wasm/<=u s 65535) (wasm/return (vsprintx (vjl (vec_create) s) 1)))
+         (wasm/when (wasm/not= (wasm/i64-load s) (wasm/i64-const "-7523094288207667918"))   ;; STRING_LEAF_CID_LO
+           (wasm/return (vsprintx (vjl (vec_create) s) 1)))
+         (wasm/when (sym_named s) (wasm/return (vsprintx (vjl (vec_create) s) 1)))
+         (wasm/set! fd 1)
+         (wasm/set! w (out_cur))
+         (wasm/when w
+           (wasm/when (wasm/= (wasm/i32-load w :offset 24) 3) (wasm/return (vsprintx (vjl (vec_create) s) 1)))
+           (wasm/when (wasm/= (wasm/i32-load w :offset 24) 2) (wasm/set! fd 2)))
+         (wasm/set! io (alloc_sized 24))
+         (wasm/i32-store io (wasm/+ s 24))                                   ;; iov 0: the leaf's bytes
+         (wasm/i32-store io (kernel/string_length s) :offset 4)
+         (wasm/i32-store io (wasm/+ io 20) :offset 8)                        ;; iov 1: the newline byte @+20
+         (wasm/i32-store io 1 :offset 12)
+         (wasm/i32-store io 0 :offset 16)                                    ;; nwritten
+         (wasm/i32-store8 io 10 :offset 20)
+         (wasm/drop (wasi_snapshot_preview1/fd_write fd io 2 (wasm/+ io 16)))
+         (free_sized io 24)
+         0))
      ;; ── NUMPRINT boundary rows: compare, sort, gensym, write ── end
      ;; ── REGEX: java.util.regex as the JVM runs it (UP1 C4) — `re-pattern` `re-find` `re-matches` `re-seq` `re-matcher`
      ;; `re-groups` and the regex arms of clojure.string's `split` `replace` `replace-first`. The oracle is JDK 21's
