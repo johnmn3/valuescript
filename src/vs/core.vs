@@ -13908,13 +13908,14 @@
 ;; rows bind before the alias `vs-println` (boot.vs st_resolve step 0b), which reaches program-runtime's `vsprintln`
 ;; sink and rendered a nested string quoted: MEASURED before, `(println ["a" "b"])` wrote `["a" "b"]` (JVM `[a b]`).
 (defn prog--println--0 [] (rt-write (rt-scat (prog-h-pr-join (rt-nil) true) "\n")))
-;; a STRING's line goes to the sink as it is (lane D2, 2026-11-23): println-cap writes its one item and the newline in one
-;; write ($vsprintx over [a], nl 1 — a string printed raw, as print's rendering prints it; *out* in force), with no
-;; rendering joined and no "\n" concatenated. MEASURED on pair 9556c54e (vs run --workers 1, 1,000 vs 2,000 lines of
-;; 16 B): (println l) 3,904 B a line; (vs.core/println-cap [l]) 1,280 B, the same bytes written
+;; a STRING's line goes to the sink as it is (lane D2, 2026-11-23): one write of its bytes and the newline, with no
+;; rendering joined, no "\n" concatenated and (unit 3) no one-item vector made. MEASURED on pair 9556c54e (vs run
+;; --workers 1, 1,000 vs 2,000 lines of 16 B): (println l) 3,904 B a line; (vs.core/println-cap [l]) 1,280 B, of which
+;; the vector [l] 1,152 B — rt-write-line writes the leaf's bytes where they lie
+(declare rt-write-line)
 (defn prog--println--1 [a]
   (if (rt-str? a)
-    (println-cap [a])
+    (rt-write-line a)   ;; the kernel's write of one string and a newline, no vector (program_runtime.vs WRITE-LINE)
     (rt-write (rt-scat (prog-h-pr-join [a] true) "\n"))))
 (defn prog--println--2 [a b] (rt-write (rt-scat (prog-h-pr-join [a b] true) "\n")))
 (defn prog--println--3 [a b c] (rt-write (rt-scat (prog-h-pr-join [a b c] true) "\n")))
