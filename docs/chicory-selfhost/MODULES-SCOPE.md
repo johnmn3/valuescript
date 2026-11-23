@@ -123,11 +123,57 @@ records tree, no `link` or `land` leg sized by VS.
   against it. Done: `add3 42` / `kerr 7`, warm time against wasmtime's 32–35 ms, cold time against 816 s.
 - **M3 — records loaded at run time.** `vs.load.module` natively: one record compiled alone, loaded into the running
   image, its def published, called. Done: the dynamic-link ABI's own measurements (§8) reproduce natively.
-- **M4 — a landing on modules.** A one-form change: the stale records recompiled, the new set published, measured
-  against `landing-records` (972 s).
+- **M4 — a landing on modules.** A one-form change through stream 5's driver: its stale records re-minted (theirs),
+  their objects compiled and loaded (this stage), the new set published; measured against `landing-records` (972 s)
+  and against stream 5's dev-image + link + land legs (396 + 391 + 322 s).
 - **M5 — the static output.** A program's reachable records linked into one executable; its size against p.wasm's
   native 62,652,288 B.
 - **M6 — lazy tiers.** A module runs on the interpreter until its object lands.
 
 The expected deltas are named per stage in the SPEC once M1 has measured a record's compile time; this scope
 states none it has not measured.
+
+## 6. The engine split: TeaVM and Endive as dependencies, compiled once, loaded when needed
+
+Operator, 2026-11-23, verbatim: "Yeah, if possible, teavm and endive can be separately compiled, aot deps, that are
+JIT compiled only when needed by certain programs."
+
+So the engine of §2 is not one blob. It is three dependencies, each precompiled once per toolchain and host,
+cached like any module, and loaded only by a program that needs it:
+
+| dependency | what it is | which programs load it |
+|---|---|---|
+| **the loader** | instantiate, resolve imports by exact name, tables and rows, WASI, the `vs.load` group, threads | every program; the only part a static output carries |
+| **the module compiler** | Endive's analyzer + C emitter (Java → TeaVM C → native), driving the host's `cc` | a program that compiles modules at run time (a VS that keeps `eval`, the dev session, a landing): its "JIT", run on a cache miss only |
+| **the JVM sister** | TeaVM's classlib and a program's JVM-only classes | a program that makes JVM calls (stream 6's sister, below) |
+
+A static VS output loads the loader and its own reachable records, nothing else; a dynamic one adds the module
+compiler; a cohost program adds the sister.
+
+## 7. The parallel lanes, and where this stage sits (read 2026-11-23, 3:42 PM ET)
+
+`docs/handoff/streams-2026-11-23.md` on `claude/zealous-lamport-t99phl` (tip `08de13021c`) and
+`claude/gracious-babbage-0odvl3` (tip `66815deeae`) lists eight streams; two meet this stage. The third branch the
+operator named, `claude/blissful-ritchie-cp130i`, is on none of the four remotes this session reaches
+(valuescript, atom.broker, cohost.cljc, eve) and was not read.
+
+- **Stream 5, build as a library of itself (plan item G, `docs/build-as-library.md`).** The compile side: one form is
+  the unit, keyed by (source span bytes, its dependencies' keys, the minter) — `records.py check`'s staleness; ready
+  forms scheduled over the DAG on every core; early cutoff on byte-equal output; one `vs build` driver written in
+  `.vs` (step 8). Measured there: the CP17 landing chain ~6,900 s, the eve mint 74% of it, the dev image 396 s, the
+  link 391 s, the land 322 s, every stage on one core of four. Its link still makes one pair per landing.
+- **Stream 6, the sister runtime.** TeaVM as a wasm image (123,792 functions; wasmtime compiles it in 136 s)
+  instantiated inside the VS module for JVM-only calls over the cohost.bodies mailbox: the JVM sister of §6, at the
+  wasm level.
+
+**What this stage takes from them, and does not redo:** stream 5's unit and key are this stage's module and its
+cache key (a record's native object is keyed by the record's own key, plus the module compiler's toolchain id and
+the host's compile recipe); its `vs build` is the driver that asks for native objects. This stage does not build a
+scheduler, a mint, or a driver.
+
+**What this stage adds that no stream covers:** the module compiler (Wasm → C → object, per record), the loader
+(records loaded as native modules at run time, the dynamic-link ABI natively), and the link at build time. Against
+stream 5's chain these replace the legs sized by VS rather than by the change: the dev image (396 s) and the link +
+land (391 + 322 s) become loads of the stale records' objects and a new manifest (FM2). The eve mint (74%) is
+compile work inside the VS compiler; native execution helps it only once native code beats wasmtime's, which it
+does not yet (103–131 ms against 32–35 ms on p.wasm).
