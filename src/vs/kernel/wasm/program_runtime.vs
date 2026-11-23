@@ -25079,10 +25079,23 @@
      ;; a MULTI-ARITY fn value — 'afn ' [the items of $sv_alam's `(cons <count> (cons
      ;; <fn> …))`: count, fn pairs]. A call of n args runs the arity whose count is n, else the variadic arity (count -1 -
      ;; its fixed params) whose fixed params n covers; no such arity throws Clojure's arity error ($arity_throw)
+     ;; THE PICKED ARMS (lane D3, 2026-11-23): the block also carries, in slots 1-4 (@+28 … @+40), the arm a call of 0, 1, 2
+     ;; and 3 args runs — $afn_walk's answer over the items, resolved ONCE here (0 where none) — so $afn_pick of such a call
+     ;; is one load. MEASURED on CP17 9556c54e (scratchpad afnrep2.vs, 10^6 calls, load ~3): a local multi-arity fn 441 ns
+     ;; a call for its 2nd arm and 354-400 for its 1st against a plain local fn's 200 and a 'cst ' object's 57 — the pick's
+     ;; guarded walk (pg_list_head / pg_list_next, a pm_enter/try-table/pm_leave each) was the difference; an 'afn ' over a
+     ;; VECTOR of arms (rt-afn) read by $seqat measured no faster (473-557 ns). Every slot is a value or 0: the tally walks
+     ;; them as the FORM arm walks any slot (tl_edges, a hold on the first hold and a drop on the free, symmetric), so an
+     ;; arm both the items and a slot name is held once per edge and released once per edge
      (wasm/defn f940 {:export "prog:make-arity-fn/1"} [ar]
-       (wasm/let [b 0]
-         (wasm/set! b (mkblk 544106081 1))   ;; 'afn ' [arities]
-         (wasm/i32-store b (pitems ar) :offset 24)
+       (wasm/let [b 0 it 0]
+         (wasm/set! it (pitems ar))
+         (wasm/set! b (mkblk 544106081 5))   ;; 'afn ' [arities, arm/0, arm/1, arm/2, arm/3]
+         (wasm/i32-store b it :offset 24)
+         (wasm/i32-store b (afn_walk it 0) :offset 28)
+         (wasm/i32-store b (afn_walk it 1) :offset 32)
+         (wasm/i32-store b (afn_walk it 2) :offset 36)
+         (wasm/i32-store b (afn_walk it 3) :offset 40)
          b))
      ;; (vs.core/rt-afn ar) — the same 'afn ' for core.vs's rows (c-speed U2.1, the step protocol's fixed-arity reducing
      ;; fns): `make-arity-fn` resolves only as the lowering of a multi-arity fn passed as a value (analyzer.vs:8063), so a
@@ -25091,9 +25104,9 @@
      ;; (count fn count fn …) list, a variadic arity's count -1 - its fixed params ($afn_pick)
      (wasm/defn f940a {:export "prog:vs.core/rt-afn"} [ar]
        (f940 ar))
-     (wasm/defn- afn_pick [b n]
-       (wasm/let [it 0 k 0 m 0 i 0 c 0 v 0 nd 0]
-         (wasm/set! it (wasm/i32-load b :offset 24))
+     ;; the arm an n-arg call runs over the arm items it (a list or a vector of count, fn pairs), else 0
+     (wasm/defn- afn_walk [it n]
+       (wasm/let [k 0 m 0 i 0 c 0 v 0 nd 0]
          (wasm/set! k (seqkind it))
          ;; K8 (c-speed U2.1): a kernel LIST of arms — $sv_alam's `(cons <count> (cons <fn> …))`, the lowering of a LOCAL
          ;; multi-arity fn — is walked by its nodes, once, as $lix walks one: $seqat of a list is runtime_nth from the head
@@ -25119,7 +25132,6 @@
                (wasm/set! nd (pg_list_next nd))
                (wasm/set! i (wasm/+ i 2))
                (wasm/br ll)))
-           (wasm/when (wasm/zero? v) (wasm/drop (arity_throw n)))
            (wasm/return v))
          (wasm/set! m (wasm/if k (seqn it k) 0))
          (wasm/block d
@@ -25132,6 +25144,14 @@
                (wasm/set! v (seqat it k (wasm/+ i 1))))
              (wasm/set! i (wasm/+ i 2))
              (wasm/br l)))
+         v))
+     ;; the arm a call of n args runs: a picked slot for 0-3 args (f940's THE PICKED ARMS), the walk past them; no arm is
+     ;; Clojure's arity error ($arity_throw)
+     (wasm/defn- afn_pick [b n]
+       (wasm/let [v 0]
+         (wasm/if (wasm/bit-and (wasm/<u n 4) (wasm/>=u (wasm/i32-load b :offset 16) 5))
+           (wasm/set! v (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl n 2))))
+           (wasm/set! v (afn_walk (wasm/i32-load b :offset 24) n)))
          (wasm/when (wasm/zero? v) (wasm/drop (arity_throw n)))
          v))
      ;; Clojure's arity error as a PROGRAM throw (prog:throw-error's 'vsx ' marker — catchable; uncaught, `RUN-TRIP form

@@ -7687,20 +7687,88 @@
 ;; seq, a list, a map, a set, a string, an array, a value seq refuses) through prog--seq — before, a non-lazy input went
 ;; to rt-items, which iterates an ExceptionInfo's or a map-form deftype's own entries where seq throws, and throws on an
 ;; eventually-linear array seq reads (MEASURED, u2/u2.1/probe/review1.vs on 8ce22d33; the U2.1 review, sp-run)
+;; THE PULL'S QUOTA (lane D3, TATWD U3's `mapcat` bounded by the quota; docs/transducers-from-the-ground-up.md §5.4): a
+;; view's run (prog--sequence--2's descriptor arm) gives each mapcat stage a PAUSE CELL in its state slot, a builder
+;; [quota kind payload index]: the stage stops its inner reduce once the chunk it fills holds the quota — the remainder
+;; parked in the cell (kind 1 a seq left, kind 2 an indexed input and its next index) — and the next pull drains the
+;; parked remainders, the latest stage first, before it reads the source again; so the buffer is the chunk plus one
+;; inner step, never a whole inner input. MEASURED before on CP17 9556c54e: (first (sequence (mapcat (fn [_] (range
+;; 100000))) [1 2 3])) allocated 59,165,408 B (its bar 1 MB) — the construction's one buffered output reduced the whole
+;; inner range into the chunk. Any other run (transduce, into, a fn transducer's view) has no cell and reduces whole, as
+;; Clojure's step does
+(defn prog-h-xv-full? [pc a]
+  (if (rt-nil? pc) false (if (prog-h-reduced? a) false (>= (rt-hof-len a) (rt-hof-at pc 0 0)))))
+(defn prog-h-xv-park [pc kind payload j]
+  (rt-acc-set pc 1 kind)
+  (rt-acc-set pc 2 payload)
+  (rt-acc-set pc 3 j))
+;; a seq s's items through stages i.. from acc: the result, reduced or parked (pc) as above
+(defn prog-h-xv-cat-seq [r i acc s0 pc]
+  (loop [s s0 a acc]
+    (if (rt-nil? s)
+      a
+      (let [a2 (prog-h-hof-xfstep r i a (prog--first s))]
+        (if (prog-h-reduced? a2)
+          a2
+          (if (prog-h-xv-full? pc a2)
+            (do (prog-h-xv-park pc 1 (prog--next s) 0) a2)
+            (recur (prog--next s) a2)))))))
+;; an indexed input's items it[j0..) through stages i.. from acc, as prog-h-xv-cat-seq
+(defn prog-h-xv-cat-ix [r i acc it j0 pc]
+  (let [m (rt-hof-len it)]
+    (loop [j j0 a acc]
+      (if (< j m)
+        (let [a2 (prog-h-hof-xfstep r i a (rt-hof-at it (bit-shift-right j 12) (bit-and j 4095)))]
+          (if (prog-h-reduced? a2)
+            a2
+            (if (prog-h-xv-full? pc a2)
+              (do (prog-h-xv-park pc 2 it (+ j 1)) a2)
+              (recur (+ j 1) a2))))
+        a))))
 (defn prog-h-hof-xfcat [r i acc y]
-  (if (not (prog-h-lzchunked? y))
-    (loop [s (prog--seq y) a acc]
-      (if (rt-nil? s)
-        a
-        (let [a2 (prog-h-hof-xfstep r i a (prog--first s))]
-          (if (prog-h-reduced? a2) a2 (recur (prog--next s) a2)))))
-    (let [it (rt-lix (rt-items y))
-          m (rt-hof-len it)]
-      (loop [hi 0 lo 0 a acc]
-        (if (< (+ (* 4096 hi) lo) m)
-          (let [a2 (prog-h-hof-xfstep r i a (rt-hof-at it hi lo))]
-            (if (prog-h-reduced? a2) a2 (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) a2)))
-          a)))))
+  (let [pc (rt-seqat r 3 (+ (* 5 (- i 1)) 2))]
+    (if (not (prog-h-lzchunked? y))
+      (prog-h-xv-cat-seq r i acc (prog--seq y) pc)
+      (prog-h-xv-cat-ix r i acc (rt-lix (rt-items y)) 0 pc))))
+;; the view run's pause cells: one builder [0 0 nil 0] in each mapcat stage's state slot; answers r
+(defn prog-h-xv-cells! [r]
+  (let [m (- (rt-hof-len r) 1)]
+    (loop [b 0]
+      (if (< b m)
+        (do (if (= 7 (rt-seqat r 3 b))
+              (rt-acc-set r (+ b 2) (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) 0) 0) (rt-nil)) 0))
+              nil)
+            (recur (+ b 5)))
+        r))))
+;; before a pull of a view run: each pause cell's quota set to want, then the parked remainders drained, the latest
+;; stage first (its outputs come before any later input of an earlier stage) — answers true when the run ended (a stage
+;; or the reducing fn answered reduced: the completion is flushed into items), else false (the chunk may be full)
+(defn prog-h-xv-resume [r items want]
+  (let [m (- (rt-hof-len r) 1)]
+    (loop [b 0]
+      (if (< b m)
+        (do (if (= 7 (rt-seqat r 3 b))
+              (let [pc (rt-seqat r 3 (+ b 2))] (if (rt-nil? pc) nil (rt-acc-set pc 0 want)))
+              nil)
+            (recur (+ b 5)))
+        nil)))
+  (loop [st (- (quot (- (rt-hof-len r) 1) 5) 1)]
+    (if (< st 0)
+      false
+      (let [b (* 5 st)
+            pc (if (= 7 (rt-seqat r 3 b)) (rt-seqat r 3 (+ b 2)) (rt-nil))
+            kind (if (rt-nil? pc) 0 (rt-hof-at pc 0 1))]
+        (if (= kind 0)
+          (recur (- st 1))
+          (let [payload (rt-hof-at pc 0 2)
+                j (rt-hof-at pc 0 3)
+                _ (prog-h-xv-park pc 0 (rt-nil) 0)
+                a (if (= kind 1)
+                    (prog-h-xv-cat-seq r (+ st 1) items payload pc)
+                    (prog-h-xv-cat-ix r (+ st 1) items payload j pc))]
+            (if (prog-h-reduced? a)
+              (do (prog-h-hof-xfdone r items) true)
+              (if (= 0 (rt-hof-at pc 0 1)) (recur (- st 1)) false))))))))
 ;; completion: each partition-all stage's open chunk (a partition-by's open run), in stage order, through the stages
 ;; after it into the run's reducing fn — the result unreduced after each, as Clojure's partition-all completion is
 ;; (unreduced (rf result v)) — answers the result (the caller then calls the reducing fn's own completion)
@@ -7850,14 +7918,19 @@
 ;; pointed at items first). cur nil: the source is a seq read one step at a time (prog-h-lzxfpull / prog-h-fxpull), x
 ;; the seq left. cur a CURSOR (prog-h-xv-cursor): the source read by index, x the next index — no cell a source item
 ;; (the step a seq walk pays: a realized cell of the source per item, MEASURED the larger part of the view's cost)
-(declare prog-h-xv-pullix)
+(declare prog-h-xv-pullix prog-h-xv-resume)
 (defn prog-h-xv-pull [st x items want]
   (let [r (rt-hof-at st 0 0)
         n (rt-hof-at st 0 1)]
     (if (< n 0) (rt-acc-set (rt-hof-at st 0 2) 0 items) nil)
-    (if (rt-nil? (rt-hof-at st 0 3))
-      (if (< n 0) (prog-h-fxpull r n x items want) (prog-h-lzxfpull r n x items want))
-      (prog-h-xv-pullix st x items want))))
+    ;; a descriptor run's parked mapcat remainders first (THE PULL'S QUOTA, prog-h-xv-resume)
+    (if (if (< n 0) false (prog-h-xv-resume r items want))
+      false
+      (if (if (< n 0) false (>= (rt-hof-len items) want))
+        x
+        (if (rt-nil? (rt-hof-at st 0 3))
+          (if (< n 0) (prog-h-fxpull r n x items want) (prog-h-lzxfpull r n x items want))
+          (prog-h-xv-pullix st x items want))))))
 ;; a source's cursor, or nil: a Long range carrier not yet walked (kind 1: [1 count start step], each item start + i·step,
 ;; as prog-h-reduce-range makes it) or a vector ([0 count v], each item by index) — the representations whose reduce is
 ;; already an index loop (U2 §5.2); any other source is stepped as a seq
@@ -7965,7 +8038,7 @@
 (defn prog--sequence--2 [xf c]
   (if (prog-h-xf-plain? xf)
     (let [n (rt-seqn (prog-h-hof-stages xf) 3)
-          r (prog-h-xf-run xf (fn [o y] (rt-accpush o y)))]   ;; the run feeds a push onto the chunk it fills (U2.1 SP)
+          r (prog-h-xv-cells! (prog-h-xf-run xf (fn [o y] (rt-accpush o y))))]   ;; the run feeds a push onto the chunk it fills (U2.1 SP); its mapcat stages pause at the pull's quota
       (prog-h-xv-start (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) r) n) (rt-nil)) (prog-h-xv-cursor c)) c))
     (let [cell (rt-accpush (rt-accnew) (rt-nil))
           rf (rt-call1 (if (rt-xf? xf) (fn [rf] (prog-h-xf-stepfn xf rf)) xf) (prog-h-xv-rb cell))]

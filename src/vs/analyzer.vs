@@ -4315,7 +4315,11 @@
 (def auto-walk-busy (atom false))
 (defn auto-walk-skip-head? [nm]
   (or (= nm "ns") (= nm "in-ns") (= nm "require") (= nm "use") (= nm "refer") (= nm "alias") (= nm "refer-clojure")
-      (= nm "import") (= nm "defmacro") (= nm "quote") (= nm "syntax-quote") (= nm "no-fuse")))
+      (= nm "import") (= nm "defmacro") (= nm "quote") (= nm "syntax-quote") (= nm "no-fuse")
+      ;; auto-explain QUOTES its argument (vs.macros/expand-auto-explain prints the canonical form of the form AS WRITTEN):
+      ;; no walk may rewrite it first. MEASURED (lane D3, CP17 and probe pair 3a8527fe alike): F6 C9 entered it and
+      ;; (auto-explain (reduce + 0 (map inc [1 2 3]))) answered C9's (let [i--vs-c9 0 …] (vs.core/prog-h-c9-site …))
+      (= nm "auto-explain")))
 ;; does the form hold a `->>` or `->` call outside a quoted / no-fuse form
 (defn auto-walk-has? [form]
   (if (form-list? form)

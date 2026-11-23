@@ -123,3 +123,47 @@
     (is (= 22500000000 r))
     ;; the box memo (65,536 entries) is full after the first run: what the second keeps is per element
     (is (< k (* 4 300000)))))
+
+;; lane D3 unit 2 — THE PULL'S QUOTA (core.vs prog-h-xv-resume): a view's mapcat stage stops its inner reduce at the
+;; chunk's quota and the next pull resumes it, so one output of an expanding step costs one chunk, not the expansion.
+;; MEASURED before on CP17: 59,165,408 B for the first output below (its bar 1 MB)
+(deftest a-view-mapcat-stops-at-the-quota
+  (let [n 100000
+        [r a] (alloc-bytes (fn [] (first (sequence (mapcat (fn [_] (range n))) [1 2 3]))))]
+    (is (= 0 r))
+    (is (< a (* 1024 1024))))
+  (testing "the outputs, in order, through every pause"
+    (is (= (concat (range 40) (range 40) (range 40)) (sequence (mapcat (fn [_] (range 40))) [1 2 3])))
+    (is (= [0 0 1 0 1 2] (vec (sequence (mapcat range) [1 2 3]))))
+    (is (= 300 (count (sequence (mapcat (fn [x] (repeat 100 x))) [1 2 3]))))
+    (is (= [1 1 1 1 1] (vec (take 5 (sequence (mapcat (fn [x] (repeat x))) [1 2])))))
+    (is (= [[0 1] [2 0] [1 2]] (vec (sequence (comp (mapcat (fn [_] (range 3))) (partition-all 2)) [1 2]))))
+    (is (= [0 0 1 0 1 2 0 1 2 3] (vec (sequence (comp (mapcat range) (mapcat (fn [x] [x]))) [1 2 3 4]))))
+    (is (= [0 1 2] (vec (sequence (comp (mapcat (fn [_] (range 100))) (take 3)) [1 2]))))
+    (is (= 5870 (reduce + 0 (sequence (comp (mapcat (fn [x] (range x))) (map inc)) [100 0 40]))))
+    (is (= 100 (nth (sequence (mapcat (fn [x] [x (* 10 x)])) (range 100)) 21)))))
+
+;; lane D3 unit 2 — THE PICKED ARMS (program_runtime.vs f940 / afn_pick): a multi-arity fn value's arm for 0-3 args is
+;; resolved once when the value is made. Every pick answers as before
+(deftest a-multi-arity-value-picks-its-arm
+  (let [f (fn ([] :zero) ([a] [:one a]) ([a b] [:two a b]) ([a b c] [:three a b c]) ([a b c d & more] [:many a d more]))
+        g (fn ([a] [:one a]) ([a b & more] [:rest a b more]))
+        h (fn ([a b] (+ a b)) ([a] a))]
+    (is (= :zero (f)))
+    (is (= [:one 1] (f 1)))
+    (is (= [:two 1 2] (f 1 2)))
+    (is (= [:three 1 2 3] (f 1 2 3)))
+    (is (= [:many 1 4 '(5 6)] (f 1 2 3 4 5 6)))
+    (is (= [:one 1] (g 1)))
+    (is (= [:rest 1 2 nil] (g 1 2)))
+    (is (= [:rest 1 2 '(3)] (g 1 2 3)))
+    (is (= 5 (h 2 3)))
+    (is (= 2 (h 2)))
+    (is (= [1 3 5] (mapv h [1 3 5])))
+    (is (= 9 (reduce h [2 3 4])))
+    (is (thrown? Exception (g)))
+    (is (thrown? Exception (h 1 2 3))))
+  (let [h (fn ([a] a) ([a x] (+ a x)))
+        [r a] (alloc-bytes (fn [] (loop [i 0 acc 0] (if (< i 10000) (recur (inc i) (h (bit-and i 63) 1)) acc))))]
+    (is (= 16 r))
+    (is (< a 65536))))
