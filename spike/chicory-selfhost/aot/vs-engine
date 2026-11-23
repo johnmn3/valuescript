@@ -49,7 +49,13 @@ JAVA="env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS java"
 JAVAC="env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS javac -nowarn -encoding UTF-8"
 
 die() { echo "vs-engine: $1" >&2; exit "${2:-70}"; }
-to_wasmtime() { [ -n "$WT" ] || die "no wasmtime for a call vs-engine does not run natively (VS_ENGINE_WASMTIME)" 127; exec "$WT" "$@"; }
+# VS_ENGINE_LOG=<file>: one line per call — which engine served it and why (the A/B's evidence)
+elog() { [ -n "${VS_ENGINE_LOG:-}" ] && printf '%s\n' "$*" >> "$VS_ENGINE_LOG"; return 0; }
+to_wasmtime() {
+  [ -n "$WT" ] || die "no wasmtime for a call vs-engine does not run natively (VS_ENGINE_WASMTIME)" 127
+  elog "wasmtime ${WHY:-other} ${MOD:-$*}"
+  exec "$WT" "$@"
+}
 sha() { sha256sum "$1" | cut -c1-64; }
 # THE DIGEST MEMO (scripts/wasm-image's rule): a module's sha256 remembered under its stat (device, inode, size,
 # mtime in ns), so a launch is one stat, not a hash of the 17 MB builder (~40 ms); a rewritten file is a new key
@@ -184,18 +190,21 @@ while [ $# -gt 0 ]; do
 done
 [ $# -ge 1 ] || to_wasmtime "${orig[@]}"
 wasm=$1; shift
-[ -f "$wasm" ] || to_wasmtime "${orig[@]}"
+MOD=$wasm
+[ -f "$wasm" ] || WHY=no-file to_wasmtime "${orig[@]}"
 tools
 if [ "$pre" = 1 ]; then
   # THE IMAGE (scripts/wasm-image): a .cwasm with <image>.key beside it naming its module's sha256 runs that
   # module's native build; with none, wasmtime runs the image as asked
   msh=$(sed -n 's/^module //p' "$wasm.key" 2>/dev/null)
   [ -n "$msh" ] && [ -f "$CACHE/$(key_sha "$msh")/m.so" ] || to_wasmtime "${orig[@]}"
+  elog "native image $wasm"
   exec "$LOADER" ${dirs[@]+"${dirs[@]}"} "$CACHE/$(key_sha "$msh")/m.so" "$wasm" "$@"
 fi
 dir="$CACHE/$(key_of "$wasm")"
 if [ ! -f "$dir/m.so" ]; then
-  [ "${VS_ENGINE_BUILD:-0}" = 1 ] || to_wasmtime "${orig[@]}"
+  [ "${VS_ENGINE_BUILD:-0}" = 1 ] || WHY=miss to_wasmtime "${orig[@]}"
   dir=$(build "$wasm") || to_wasmtime "${orig[@]}"
 fi
+elog "native $wasm"
 exec "$LOADER" ${dirs[@]+"${dirs[@]}"} "$dir/m.so" "$wasm" "$@"
