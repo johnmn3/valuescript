@@ -1597,9 +1597,9 @@ in -agg-splice-of's shape checks. Naming which needs the compiler instrumented: 
 callee in the shipped builder, so a session redefinition does not reach it; the vehicle is THE SESSION on a :redef dev
 image (one link, price row link-redef 524 s), then the fix, then the probe pair. No fix made; no build run.
 
-## 2026-11-23 9:15 PM ET (2026-11-22 local) — every request of this session, nothing dropped
+## 2026-11-22 9:10 PM ET — every request of this session, nothing dropped
 
-Operator, 2026-11-23: "Well there's definitely no dropping shit. Undrop everything." Audit: every operator message of
+Operator, 2026-11-22 9:03 PM ET: "Well there's definitely no dropping shit. Undrop everything." Audit: every operator message of
 this session (114, read from the transcript) against the tree at b80d5f3837. DROPPED marks an ask that fell out of my
 11-22 sixteen-item list or was narrowed inside it. Owned by Claude.
 
