@@ -631,11 +631,16 @@ def units_of(sdir, out, reqsrc, every=False):
             first = (u.get('idxs') or [u['r0']])[0]
             key = ('own', recs[first]['form']) if lo <= first < hi else ('late',)
             groups.setdefault(key, []).append((first, u))
+        # A LATE BODY'S ORDER IS ONE VALUE, 1000000 (2026-11-23): its rank among the request's late units counted the
+        # bodies THIS session framed there, and a sliced emit's session frames a subset — MEASURED (eve's first 75 files,
+        # serial against 4 slices): 101 records apart, `order 1000001` against `order 1000000`, nothing else. Every
+        # consumer sorts a form's units by (order, name) (evestream), so one value for every late unit is the same
+        # load order the name-sorted rank gave, whatever session framed which body; a body re-homed by reach (below)
+        # was already written 1000000
         for key, us in groups.items():
             us.sort(key=(lambda fu: fu[0]) if key[0] == 'own' else (lambda fu: fu[1]['name'] or ''))
-            base = 0 if key[0] == 'own' else 1000000
             for rank, (_, u) in enumerate(us):
-                u['seq'] = base + rank
+                u['seq'] = rank if key[0] == 'own' else 1000000
         result.setdefault(src, []).extend(units)
     if every:
         # A DEFINITION FRAMED BY REACH GOES HOME (`write --forms`): a pending root THE DEFERRED EMIT framed in another
