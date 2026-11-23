@@ -95,6 +95,15 @@ MODULES-SCOPE §2, §6. The unit is one form's record; a record is one Wasm modu
   "the embedder … simple and non turing complete", 2026-11-09); the build-time link (a static output = the reachable
   records' objects, MODULES-SCOPE M5); the per-module interpreter tier and its JIT that keeps compiled hot functions
   (M6, M6′).
+- **The CLI is VS code, loaded early in the chain** (operator, 2026-11-23 ~6:10 PM ET, verbatim: "The cli front should
+  be mostly handlable and extendable via stuff like https://github.com/clojure/tools.cli … So we can have that be one
+  of the earlier modules in the load chain, after the launcher." then "Well, maybe we should make it vs code, below the
+  cohost level"). The chain: the native launcher (C) → the image's kernel and core records → `vs.cli`, option parsing
+  with tools.cli's `parse-opts` contract and option-spec format, written in `.vs` (VS sits below cohost, so the CLI
+  depends on neither cohost nor a Maven fetch; MEASURED: cohost resolves `org.clojure/tools.cli` as a Maven
+  dependency — `dev/cli-demo/deps.edn` 1.2.245 — and this tree holds no copy) → `vs.main`, the `vs` command:
+  argv through `vs.cli`, each verb a VS function in a module loaded when asked for (compile, run, test, src, …).
+  Retires `scripts/vs-wasm-leg` (4,724 lines of bash) and `bin/vs` (the launcher is the executable).
 - **Dependencies loaded when needed** (MODULES-SCOPE §6): the loader always; the module compiler only for a program
   that compiles at run time; the JVM sister (stream 6) only for JVM calls.
 
