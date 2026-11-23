@@ -18,7 +18,8 @@
 
    Exit: the program's WASI exit code; 134 when it traps (the trap's message on stderr); 2 usage; 1 a host failure
    before the program ran."
-    (:require [clojure.string :as str]
+    (:require [clojure.java.io]
+              [clojure.string :as str]
               [vs.host.wasmtime :as w])
     (:import [java.lang.foreign MemorySegment ValueLayout]
              [java.io FileDescriptor FileOutputStream]
@@ -82,7 +83,7 @@
        [cx inst]
        (let [ex (w/alloc 32)]
             (when-not (and (w/wasmtime_instance_export_get cx inst (w/cstr "_start") 6 ex)
-                           (= w/EXTERN_FUNC (.get ^MemorySegment ex ValueLayout/JAVA_BYTE 0)))
+                           (= w/extern-func (.get ^MemorySegment ex ValueLayout/JAVA_BYTE 0)))
                       (die 1 "the program exports no _start"))
             (let [fn* (.asSlice ^MemorySegment ex 8 16)
                   trap (w/alloc 8)
@@ -141,7 +142,7 @@
              tbl (ext "tbl")
              ^MemorySegment tbl* (.asSlice ^MemorySegment tbl 8 24)
              _ (doseq [{:keys [kind type]} imps]
-                      (when (= kind w/KIND_TABLE)
+                      (when (= kind w/kind-table)
                             (let [lim (.reinterpret ^MemorySegment (w/wasm_tabletype_limits (w/wasm_externtype_as_tabletype_const type)) 8)
                                   mn (Integer/toUnsignedLong (.get lim ValueLayout/JAVA_INT 0))
                                   sz (w/wasmtime_table_size cx tbl*)]
@@ -200,7 +201,7 @@
              sm (w/deref-ptr smo)
              ^MemorySegment mem (.reinterpret ^MemorySegment (w/wasmtime_sharedmemory_data sm) 2147483648)
              ^MemorySegment mext (w/alloc 32)
-             _ (do (.fill mext (byte 0)) (.set mext ValueLayout/JAVA_BYTE 0 (byte w/EXTERN_SHAREDMEMORY))
+             _ (do (.fill mext (byte 0)) (.set mext ValueLayout/JAVA_BYTE 0 (byte w/extern-sharedmemory))
                    (.set mext ValueLayout/ADDRESS 8 ^MemorySegment sm))
              err (w/wasmtime_linker_define lk cx (w/cstr "env") 3 (w/cstr "memory") 6 mext)
              _ (when-not (w/null? err) (fail "defining env.memory" err nil))
@@ -231,7 +232,7 @@
                                                                      (doseq [b (bytes-of ans)] (.addLast answers b)))
                                                                 (recur))))))))))
                       (.flush stdout))
-             out-fn (fn [env* caller args nargs results nresults]
+             out-fn (fn [_env* caller args _nargs results _nresults]
                         (let [^MemorySegment a (.reinterpret ^MemorySegment args (* 32 4))
                               iovs (Integer/toUnsignedLong (.get a ValueLayout/JAVA_INT 40))
                               n (Integer/toUnsignedLong (.get a ValueLayout/JAVA_INT 72))
@@ -244,7 +245,7 @@
                              (let [^MemorySegment r (.reinterpret ^MemorySegment results 32)]
                                   (.set r ValueLayout/JAVA_BYTE 0 (byte 0)) (.set r ValueLayout/JAVA_INT 8 (int 0)))
                              w/NULL))
-             in-fn (fn [env* caller args nargs results nresults]
+             in-fn (fn [_env* _caller args _nargs results _nresults]
                        (let [^MemorySegment a (.reinterpret ^MemorySegment args (* 32 4))
                              iovs (Integer/toUnsignedLong (.get a ValueLayout/JAVA_INT 40))
                              n (Integer/toUnsignedLong (.get a ValueLayout/JAVA_INT 72))
@@ -308,7 +309,7 @@
            (let [engine (w/wasm_engine_new_with_config cfg)
                  [module merr] (compile-module engine (read-bytes program))
                  _ (when merr (die 1 "compiling the program: " merr))
-                 mem (first (filter (fn [{:keys [module name kind]}] (and (= module "env") (= name "memory") (= kind w/KIND_MEMORY)))
+                 mem (first (filter (fn [{:keys [module name kind]}] (and (= module "env") (= name "memory") (= kind w/kind-memory)))
                                     (w/imports module)))]
                 (if mem
                     (run-session {:engine engine :dirs dirs :envs envs :template template :rest rest} module

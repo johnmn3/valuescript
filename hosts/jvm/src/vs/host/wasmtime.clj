@@ -90,8 +90,8 @@
 (defc wasmtime_store_delete nil ptr)
 
 ;; ── memory helpers ──
-(def EXTERN_FUNC 0)
-(def EXTERN_SHAREDMEMORY 4)
+(def extern-func 0)
+(def extern-sharedmemory 4)
 (def NULL MemorySegment/NULL)
 
 (defn alloc ^MemorySegment [n] (.allocate arena (long n) 8))
@@ -103,11 +103,10 @@
            (doseq [[k s] (map-indexed vector ss)] (.setAtIndex v ValueLayout/ADDRESS (long k) (cstr s)))
            v))
 (defn deref-ptr ^MemorySegment [^MemorySegment p] (.get p ValueLayout/ADDRESS 0))
-(defn null? [^MemorySegment p] (= 0 (.address p)))
+(defn null? [^MemorySegment p] (zero? (.address p)))
 
-(def EXTERN_TABLE 2)
-(def KIND_MEMORY 3)   ; wasm_externkind_t of an import
-(def KIND_TABLE 2)
+(def kind-memory 3)   ; wasm_externkind_t of an import
+(def kind-table 2)
 
 (defn name-of
       "a wasm_name_t's bytes as a string (UTF-8)"

@@ -5,4 +5,10 @@
 ; default gate. Linter levels are never demoted to make a repo pass;
 ; off-by-default idiom linters are enabled in deliberate fleet-wide
 ; batches, recorded here.
-{:min-clj-kondo-version "2026.10.26"}
+{:min-clj-kondo-version "2026.10.26"
+ ;; Repo-local addition (proposed to the fleet in RETRO.md): teach
+ ;; kondo vs.host.wasmtime/defc. A defc form defines one FFI var per
+ ;; C function; its return/layout forms are FFM layout values, not
+ ;; bindings, so it is not defn-shaped and is taught by the
+ ;; analyze-call hook in .clj-kondo/hooks/vs_host_wasmtime.cljc.
+ :hooks {:analyze-call {vs.host.wasmtime/defc hooks.vs-host-wasmtime/defc}}}
