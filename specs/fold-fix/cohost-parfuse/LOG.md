@@ -1703,3 +1703,20 @@ Tree: detached c14533952c (CP17, builder 9556c54e4560cc06), cohost-main 7b35acd 
   f83dbb0251ff3b38: window outputs byte-identical to CP17's (vanilla_main, 2 windows). Cohost compile **1,247 s** (lock held,
   mean load 7.3), windows 79-693 s; answer 9259dd6c5f124c92, fold 32 ms. Not landed: the boot.vs change needs a landing.
 - **Cause 3 — `vs run --workers N` skipped the run cache:** fix 7ed64258a2 (bin/vs): 1.40-1.51 s.
+
+### Nov 23, 12:00-12:10 AM ET — F17 unit 2: the bar, up1_compiler_macro, and where the cohost compile goes (measured)
+Tree 78196f6f4b (CP17 9556c54e), every compile alone under /home/user/w/heavy.lock, VS_COMPILE_CACHE=0.
+- **The bar:** vanilla_main cold `vs compile` 83 s (load 1.4, one window).
+- **up1_compiler_macro_test: slow, not hung.** Its ^:vs/repl ns composes the REPL engine in front of it: 1,008 forms,
+  586,999 B, 5 windows. Compile 196 s at load 1.8 on CP17 (compose 28 s · windows 138 s · link 11 s · source map 16 s),
+  151 s on the probe builder (6ce9f63ef8: windows walk 238/542/703/772/1008 roots instead of 1008 each). The 240 s
+  bound walls it at load ≥ 5 on either route. Its prelude — src/java/io/*, clojure/java/io, java.util.Date/TimeZone,
+  vs.cljs.json, vs.host, vs.fetch, vs.term.io, vs.repl.* — is outside toolchain/eve-closure.txt, so no served stream
+  covers it (E15b serves only the Java math prelude).
+- **The cohost compile, per namespace** (THE SESSION's T rows of the 4,008 s run; µs summed, 1,464 s in all): the
+  composed libraries 1,259 s (86 %) — cohost.shim 612 s / 1,179 forms, cohost.adapter 114, cohost.io 90,
+  unicode-ranges 54, thread 48, http 47, atom 36, memory 28, VS's java.* shims ~150 — against the program's own 205 s
+  (stock core.clj as cohost.core 136 s / 762 forms, vanilla-1brc 41 s). The stock core.clj forms are not the cost.
+- **The cut both need:** serve the library prelude as a record stream instead of compiling it per program — (a) the REPL
+  engine and its java.io prelude joining the vendored closure (eve-mint), (b) an external root's libraries (cohost's
+  src) minted once per builder + source digest from a dump. Not built in this round.
