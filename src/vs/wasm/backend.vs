@@ -368,7 +368,7 @@
             pslots (jw/w4-param-slots arity)
             ps (if (and sc rec?) (jw/w5-fn-cx-positions env0 pslots) (jw/-vempty))
             cxf (and sc rec? (jw/w5-fn-cx? mb env0 (jw/-vcount ps)))
-            env (jw/w5-fn-sc-env env0 sc cxf pslots ps)
+            env (jw/w5-fn-sc-env-for mb env0 sc cxf pslots ps (jw/ir-body irfn))   ;; THE LAZY MARK: d-sc-open below decides alike
             body0 (cond
                     rec?
                     (let [lbl (cu/fresh-label "L")
@@ -1749,7 +1749,7 @@
    THE READ FLOOR AT THE SCOPE), vs.core/rt-scope-open-mark's"
   [cx env li body]
   (cu/dsl-list3 'wasm/set! (lsym li)
-                (if (jw/w5-sc-open-mark? (cx-mb cx) env body)
+                (if (and (jw/w5-sc-open-mark? (cx-mb cx) env body) (not (jw/w5-sc-let-lazy? (cx-mb cx) env body)))
                   (dcall-form cx (cu/dsl-list0) (jw/w5-floor-row) (jw/wu-fi-d0))
                   (call-fi cx (jw/w5-sc-fi-open env) (cu/dsl-list0)))))
 (defn d-sc-close-pass
@@ -1817,7 +1817,7 @@
         sc (jw/w5-sc-open? mb node env)                                 ;; L24: this let opens a scope (not elided)
         d0 (jw/w5-sc-depth env)
         li (+ (jw/w5-sc-base mb env) d0)
-        env (if sc (jw/w5-sc-open-env env) env)]
+        env (if sc (jw/w5-sc-open-env-for mb env node) env)]   ;; THE LAZY MARK (jit_wasm.vs w5-emit-sc-open-let)
     (loop [i 0 e env sets (if sc (cu/dsl-list1 (d-sc-open cx env li node)) (cu/dsl-list0)) held (jw/-vempty)]
       (if (< i nb)
         (let [slot (jw/ir-bind-slot node i) init (jw/bind-init node i)
@@ -2285,7 +2285,7 @@
       (let [nb (jw/nbinds node) lid (jw/w5-hold-loop-id env)
             sc (jw/w5-sc-open? mb node env)                                   ;; L24: a tail let opens; a leaf or a recur closes it
             li (+ (jw/w5-sc-base mb env) (jw/w5-sc-depth env))
-            env (if sc (jw/w5-sc-open-env env) env)]
+            env (if sc (jw/w5-sc-open-env-for mb env node) env)]   ;; THE LAZY MARK
         (loop [i 0 e env sets (if sc (cu/dsl-list1 (d-sc-open cx env li node)) (cu/dsl-list0))]
           (if (< i nb)
             (let [slot (jw/ir-bind-slot node i) init (jw/bind-init node i)

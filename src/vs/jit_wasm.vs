@@ -74,7 +74,7 @@
 (declare w5-rng w5-rng-env w5-rng-loop-env w5-loop-rngs w5-rng-carried-env w5-collect-recur-rngs w5-rng-env-get w5-rngs-put w5-rng-union w5-rng-narrow w5-rng-let-env)
 
 (declare w1-emit-interned)              ;; slice-strings: string/keyword slab-intern leaf
-(declare w5-floor-row w5-sc-lazy?)      ;; THE READ FLOOR AT THE SCOPE: w5-aget? asks them before their defns (the mint, MEASURED)
+(declare w5-floor-row w5-sc-lazy? w5-sc-let-lazy?)   ;; THE READ FLOOR AT THE SCOPE: asked before their defns (the mint, MEASURED)
 (declare w5-holds-kids?)                ;; w5-holds?'s fallback arm, defined after it
 
 ;; ── spine node-accessors — pure .vs over the kernel reads ir-get / ir-nth /
@@ -10526,6 +10526,12 @@
       (w5-cx-marks (w5-cx-env (w5-sc-loop-env (w5-sc-open-env (w5-sc-open-env env0)) 0 1) 0 0) pslots ps)
       (w5-sc-loop-env (w5-sc-open-env env0) 0 1))
     env0))
+;; … and over the fn's body: the body's scope level lazy as THE LAZY MARK decides (a carry frame — a fn-level recur — is
+;; a loop, never lazy); every frame that opens the body's scope through w5-emit-sc-open-for over that body uses this
+(defn w5-fn-sc-env-for [mb env0 sc cx pslots ps body]
+  (if (and sc (not cx) (w5-sc-let-lazy? mb env0 body))
+    (w5-sc-loop-env (w5-sc-open-env-lazy env0) 0 1)
+    (w5-fn-sc-env env0 sc cx pslots ps)))
 ;; r.cy (C, j, slot) · drop — stack-neutral: carried local `slot` kept at keep slot j of the carry scope in local cl
 (defn w5-emit-cx-keep [mb env cl j slot]
   (vs.jit.wasm-builder/local-get mb cl)
@@ -10758,8 +10764,8 @@
 (defn w5-scope-reads? [node lh] (w5-holds? node true lh))      ;; the region marks its scope when an aget's value may be held
 (defn w5-sc-open-mark? [mb env body]
   (and (not (nil? body)) (>= (numbox-scratch mb) 0) (>= (w5-floor-row) 0) (w5-scope-reads? body (>= (w5-hold-fi env) 0))))
-(defn w5-emit-sc-open-for [mb env li body]         ;; → the handle in local li; a region that reads opens marking
-  (if (w5-sc-open-mark? mb env body)
+(defn w5-emit-sc-open-for [mb env li body]         ;; → the handle in local li; a region that reads opens marking, unless lazy
+  (if (and (w5-sc-open-mark? mb env body) (not (w5-sc-let-lazy? mb env body)))
     (w5-emit-dcall mb (w5-floor-row) (wu-fi-d0))
     (vs.jit.wasm-builder/wasm-buffer-call mb (w5-sc-fi-open env)))
   (vs.jit.wasm-builder/local-set mb li))
@@ -10787,17 +10793,26 @@
                   (w5-any-n? (fn [i] (ir-get node (w7i-seq-ref tn i)))
                              (fn [s] (and (not (nil? s)) (w5-any-n? (fn [j] (ir-nth s j)) w5-soft-loop? (ir-count s))))
                              (w7i-seq-ref-count tn)))))))
+;; the region's shape: a let whose binding inits may run user code, or a do whose first form is one (a top-level form's
+;; body). The decision is made once, here, for every emitter: the open (w5-emit-sc-open-for, vs.wasm.backend d-sc-open)
+;; and the scope's env level (w5-sc-open-env-for, w5-fn-sc-env-for) read the same predicate
+(defn w5-sc-lazy-shape? [node]
+  (if (nil? node)
+    false
+    (let [tn (ir-type-key node)]
+      (cond
+        (= tn 0x4e4c4554) (w5-any-n? (fn [i] (bind-init node i)) w5-ci? (nbinds node))
+        (= tn 0x4e444f20) (and (> (forms-count node) 0) (w5-sc-lazy-shape? (forms-nth node 0)))
+        :else false))))
 (defn w5-sc-let-lazy? [mb env node]
-  (and (= (ir-type-key node) 0x4e4c4554)
-       (w5-any-n? (fn [i] (bind-init node i)) w5-ci? (nbinds node))
+  (and (w5-sc-lazy-shape? node)
        (not (w5-soft-loop? node))
        (w5-sc-open-mark? mb env node)))
+;; the env for a scope opened over region body: its level lazy (2) when the open above left the mark to the reads
+(defn w5-sc-open-env-for [mb env body]
+  (if (w5-sc-let-lazy? mb env body) (w5-sc-open-env-lazy env) (w5-sc-open-env env)))
 (defn w5-emit-sc-open-let [mb env li node]   ;; → env with the let's scope open (handle in li), lazy or marking as above
-  (if (w5-sc-let-lazy? mb env node)
-    (do (vs.jit.wasm-builder/wasm-buffer-call mb (w5-sc-fi-open env))
-        (vs.jit.wasm-builder/local-set mb li)
-        (w5-sc-open-env-lazy env))
-    (do (w5-emit-sc-open-for mb env li node) (w5-sc-open-env env))))
+  (do (w5-emit-sc-open-for mb env li node) (w5-sc-open-env-for mb env node)))
 (defn w5-emit-sc-close-pass [mb env li]            ;; v on the stack → v, the scope in li closed (v kept into its parent)
   (vs.jit.wasm-builder/local-get mb li)
   (vs.jit.wasm-builder/wasm-buffer-call mb (w5-sc-fi-close env)))

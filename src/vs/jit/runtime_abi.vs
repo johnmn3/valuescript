@@ -603,7 +603,7 @@
               pslots (vs.jit-wasm/w4-param-slots arity)
               ps     (if (and sc rec?) (vs.jit-wasm/w5-fn-cx-positions fenv0 pslots) (vs.jit-wasm/-vempty))
               cxf    (and sc rec? (vs.jit-wasm/w5-fn-cx? mb fenv0 (vs.jit-wasm/-vcount ps)))
-              fenv   (vs.jit-wasm/w5-fn-sc-env fenv0 sc cxf pslots ps)
+              fenv   (vs.jit-wasm/w5-fn-sc-env-for mb fenv0 sc cxf pslots ps (ir-body fn))   ;; THE LAZY MARK: the open below decides alike
               positions (vs.jit-wasm/w5-code-begin-wide mb (vs.jit-wasm/wext-sc-local-bytes lb k))]
           (when sc (vs.jit-wasm/w5-emit-sc-open-for mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0) (ir-body fn)))
           (when cxf (vs.jit-wasm/w5-emit-cx-keep-ps mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0) pslots ps))
@@ -754,7 +754,7 @@
                       (vs.jit-wasm/wext-sc-env (vs.jit-wasm/wext-param-env mb fn) hfi k (+ arity (vs.jit-wasm/-vcount lb)))
                       (vs.jit-wasm/w5-hold-env (vs.jit-wasm/wext-param-env mb fn) hfi))
               sc    (and scf (vs.jit-wasm/w5-sc-room? mb fenv0) (not (vs.jit-wasm/w5-sc-pure? (ir-body fn) fenv0)))
-              fenv  (vs.jit-wasm/w5-fn-sc-env fenv0 sc false (vs.jit-wasm/-vempty) (vs.jit-wasm/-vempty))
+              fenv  (vs.jit-wasm/w5-fn-sc-env-for mb fenv0 sc false (vs.jit-wasm/-vempty) (vs.jit-wasm/-vempty) (ir-body fn))
               positions (vs.jit-wasm/w5-code-begin-wide mb (vs.jit-wasm/wext-sc-local-bytes lb k))]
           (when sc (vs.jit-wasm/w5-emit-sc-open-for mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0) (ir-body fn)))
           (vs.jit-wasm/w5-emit-as mb (ir-body fn) fenv (vs.jit-wasm/w6-mt-host))
@@ -1180,7 +1180,7 @@
                 pslots (vs.jit-wasm/w4-param-slots arity)
                 ps (if (and sc rec?) (vs.jit-wasm/w5-fn-cx-positions fenv0 pslots) (vs.jit-wasm/-vempty))
                 cxf (and sc rec? (vs.jit-wasm/w5-fn-cx? mb fenv0 (vs.jit-wasm/-vcount ps)))
-                fenv (vs.jit-wasm/w5-fn-sc-env fenv0 sc cxf pslots ps)]
+                fenv (vs.jit-wasm/w5-fn-sc-env-for mb fenv0 sc cxf pslots ps (ir-body fn))]
             (when sc (vs.jit-wasm/w5-emit-sc-open-for mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0) (ir-body fn)))
             (when cxf (vs.jit-wasm/w5-emit-cx-keep-ps mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0) pslots ps))
             (if rec?
@@ -1371,7 +1371,7 @@
       ;; closes it with its value, as a fixed-arity frame's fn body (the frame's scope block at scb, K handles)
       (let [env0 (vs.jit-wasm/wext-sc-env (vs.jit-wasm/w5-eq-arm-env (vs.jit-wasm/w5-cursor-env (vs.jit-wasm/w5-getvar-env (vs.jit-wasm/-wuni-param-env-compute arity) gvfi) curfi) eqfi) hfi k scb)
             sc   (and (vs.jit-wasm/w5-sc-room? mb env0) (not (vs.jit-wasm/w5-sc-pure? (ir-body arity) env0)))
-            env  (vs.jit-wasm/w5-fn-sc-env env0 sc false (vs.jit-wasm/-vempty) (vs.jit-wasm/-vempty))]
+            env  (vs.jit-wasm/w5-fn-sc-env-for mb env0 sc false (vs.jit-wasm/-vempty) (vs.jit-wasm/-vempty) (ir-body arity))]
         (when sc (vs.jit-wasm/w5-emit-sc-open-for mb env0 (vs.jit-wasm/w5-sc-base mb env0) (ir-body arity)))
         (vs.jit-wasm/w5-emit-as mb (ir-body arity) env (vs.jit-wasm/w6-mt-host))
         (when sc (vs.jit-wasm/w5-emit-sc-close-all mb env 1 0 (vs.jit-wasm/w6-mt-host))))
