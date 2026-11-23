@@ -1804,7 +1804,7 @@ claude/pensive-einstein-3n121g. The receiving agent starts from the branch tip a
   mint jit_wasm.vs, one probe pair, the 5-round gate alone, micro loops, matmul 200/500 at 1 and 4 workers.
 - **Stream 7 (D2, D3):** nothing local; D2's temporary probe-rows commit is `specs/handoff/patches/`.
 
-## 2026-11-23 ~10:05 AM ET — streams 2, 3, 7 (one agent): the probe pair's change list, frozen (rule 22)
+## 2026-11-23 ~9:33 AM ET — streams 2, 3, 7 (one agent): the probe pair's change list, frozen (rule 22)
 Tree 35e18f91bd (branch claude/gracious-babbage-0odvl3 over 5708556a81), shipped pair CP17 (builder 9556c54e, kernel
 ad3b0e7f). Box: 4 cores, 15 GB, this agent's alone (load ~1). Built in a worktree (/home/user/w/bt) so the tree's
 records/ stay as committed; the pair's files are never committed.
