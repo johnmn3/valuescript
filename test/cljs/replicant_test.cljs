@@ -85,7 +85,7 @@
          (.click (el "go"))
          (is (= [[[:action/greet "world"] true :replicant.trigger/dom-event]] @dispatched))
          (let [clicks (atom 0)]
-              (r/render app [:div [:button#go {:on {:click (fn [e] (swap! clicks inc))}} "Hi"]])
+              (r/render app [:div [:button#go {:on {:click (fn [_e] (swap! clicks inc))}} "Hi"]])
               (.click (el "go"))
               (.click (el "go"))
               (is (= 2 @clicks))

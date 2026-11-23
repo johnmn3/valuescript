@@ -9,8 +9,8 @@
    second test pins the leg's own documented contract, not ClojureScript's refusal (vs/docs/semantics.md \"Deftype fields\")."
     (:require [clojure.test :refer [deftest is]]))
 
-(deftype T22 [^:mutable a] Object (bump [this] (set! a (inc a)) a))
-(deftype S [n] Object (bump [this] (set! n (inc n)) n))
+(deftype T22 [^:mutable a] Object (bump [_this] (set! a (inc a)) a))
+(deftype S [n] Object (bump [_this] (set! n (inc n)) n))
 
 (deftest cljs-mutable-field-persists-and-reads-through-dot
          (let [t (T22. 1)] (is (= [2 3 3] [(.bump t) (.bump t) (.-a t)]))))

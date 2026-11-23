@@ -90,7 +90,7 @@
                                      (assert (= \( (.charAt ^String s i)) (str file ":" line ":" col " is not a form"))
                                      [i (form-end s i) exp])))
                        (sort-by first))
-            outer (reduce (fn [acc [i e :as sp]]
+            outer (reduce (fn [acc [i _e :as sp]]
                               (if (and (seq acc) (< i (second (peek acc)))) acc (conj acc sp)))
                           [] spans)
             out (loop [pos 0 [[i e exp] & more] outer sb (StringBuilder.)]

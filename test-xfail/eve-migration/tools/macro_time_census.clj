@@ -83,7 +83,7 @@
                                eve-deps (for [[_ v] resolved :let [vn (ns-name (.ns ^clojure.lang.Var v))]
                                               :when (not (contains? core-ns vn))]
                                              (symbol (name vn) (name (.sym ^clojure.lang.Var v))))
-                               core-uses (for [[s v] resolved :let [vn (ns-name (.ns ^clojure.lang.Var v))]
+                               core-uses (for [[_s v] resolved :let [vn (ns-name (.ns ^clojure.lang.Var v))]
                                                :when (contains? core-ns vn)]
                                               [(symbol (name vn) (name (.sym ^clojure.lang.Var v))) (boolean (:macro (meta v)))])
                                st (for [s syms :when (contains? '#{swap! reset! vswap! vreset! atom volatile! deref} s)] [q s])]

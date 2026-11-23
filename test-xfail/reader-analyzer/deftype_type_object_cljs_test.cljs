@@ -14,12 +14,12 @@
 (deftype Foo [a])
 (deftype Baz [a])
 (def Bar Foo)                       ; a var of this ns holding a deftype's class
-(extend-type Bar P (hi [this] :bar))
+(extend-type Bar P (hi [_this] :bar))
 
 (deftest extend-type-of-a-var-holding-a-deftype
          (is (= :bar (hi (Foo. 1))))
-         (is (= :threw (try (hi (Baz. 1)) (catch :default e :threw))))
-         (is (= :threw (try (hi 42) (catch :default e :threw)))))
+         (is (= :threw (try (hi (Baz. 1)) (catch :default _e :threw))))
+         (is (= :threw (try (hi 42) (catch :default _e :threw)))))
 
 ;; a class VALUE reaching instance? at run time (a local, a fn argument): the CLJS lowering, vs.cljs/instance-of?
 (deftest instance-of-a-runtime-class-value
