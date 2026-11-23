@@ -2610,7 +2610,10 @@ compile_windowed() {
   todo=("${wins[@]}")
   while [ ${#todo[@]} -gt 0 ]; do
     running=0
-    for wc in "${todo[@]}"; do
+    # the LAST window first: a window walks the forms up to its own end (boot.vs stops it there, 2026-11-23), so the
+    # later a window, the longer it runs; started first, the longest overlap the shortest instead of trailing them
+    for ((x = ${#todo[@]} - 1; x >= 0; x--)); do
+      wc="${todo[x]}"
       if [ "$running" -ge "$jobs" ]; then wait -n; running=$((running - 1)); fi
       IFS=: read -r s e l <<< "$wc"; run_window "$s" "$e" "$l" &
       running=$((running + 1))
@@ -2648,7 +2651,9 @@ compile_windowed() {
   # and receipt 2 (jit_wasm.vs w5-why-line): the receipts are read from the numeric lines only, and the why lines go to
   # stderr whole (c-speed U2.1 review, k8: positional reads took the why lines for receipts and dropped all after the second)
   grep -hE '^(RUNG-OFF|SCOPE-OPEN|UNI-GAP) ' "${outs[@]}" >&2
-  grep -E '^[0-9]+$' "${outs[0]}" | sed -n '1,3p'
+  # read · analyze · ir from the LAST window: a window stops its walk at its window's end (boot.vs, 2026-11-23), so only
+  # the last (open-ended) one IRs every form and counts every root
+  grep -E '^[0-9]+$' "${outs[${#outs[@]}-1]}" | sed -n '1,3p'
   grep -h '^V ' "${errs[@]}" > "$lk/v.txt"
   # a gapped form links nothing, exactly as in-process: the V rows through the first gap, `L 0 1 0 0`, rc 77
   local gap; gap="$(awk '$3 == 0 { print NR; exit }' "$lk/v.txt")"
@@ -2808,19 +2813,85 @@ macro_source() {
   # def-head reader spells it so). MEASURED before (2026-11-17, the macro lane's first landing): that string sent the
   # manifest tool through THE SESSION, whose program trips `vs.file/read-file` at run time (the base commit 378a5041's
   # tool the same), and byform-land stopped `FATAL members vs/src/vs/reader.vs`; the last landing predates the route
+  # The grep only finds candidates; macro_live reads each candidate file as the compile reads it (comments, strings and
+  # the #? arms its dialect drops are no form). MEASURED before (2026-11-23, the emitted cohost 1BRC program, CP17): it
+  # defines no macro, yet two lines of its require chain sent it here — a comment in src/java/lang/Double.vs
+  # (`;; … (defmacro def-nan …)`) and cohost/io.cljc's `#?(:clj (do (defmacro ^:private on-frame-host …)))`, an arm
+  # the :vs read drops — so it compiled serially in THE SESSION (one process for 4,000-odd forms) instead of in the
+  # windowed compile's parallel windows.
   local f re='(^|[^"])\(defmacro([[:space:]]|$)'
-  grep -qE "$re" "$1" 2>/dev/null && return 0
+  grep -qE "$re" "$1" 2>/dev/null && macro_live "$1" && return 0
   while IFS= read -r f; do
-    [ -n "$f" ] && grep -qE "$re" "$f" 2>/dev/null && return 0
+    [ -n "$f" ] && grep -qE "$re" "$f" 2>/dev/null && macro_live "$f" && return 0
   done < <(lib_chain "$1" 2>/dev/null)
   return 1
 }
+# macro_live <file> — rc 0 when <file> holds a `(defmacro` form its read keeps: not in a `;` comment, a string or a regex
+# literal, and in no #? / #?@ arm whose feature the file's dialect (read_dialect) does not select (vs.reader rc-feature?:
+# :default and :vs always, then the dialect's own — vs selects nothing more, never :clj). Conservative where the read is
+# not followed exactly (a #_ discard, a `(comment …)`, an arm a selected earlier arm already decided): such a defmacro
+# counts as kept, which is the old answer. Line by line, the open strings, conditionals and depth carried across lines.
+macro_live() {
+  local d; d="$(read_dialect "$1" 2>/dev/null)"
+  LC_ALL=C awk -v dialect="$d" '
+    function sel(ft) { return ft == "default" || ft == "vs" || ft == dialect }
+    function live(   k) { for (k = 1; k <= nc; k++) if (!sel(carm[k])) return 0; return 1 }
+    function formdone() {   # a form ended at the conditional body level of frame nc
+      if (nc > 0 && depth == cdep[nc]) {
+        if (cskip[nc]) { cskip[nc] = 0; return }
+        if (!cexp[nc]) cexp[nc] = 1
+      }
+    }
+    {
+      line = $0; n = length(line); i = 1
+      while (i <= n) {
+        c = substr(line, i, 1)
+        if (instr) {
+          if (c == "\\") { i += 2; continue }
+          if (c == "\"") { instr = 0; formdone() }
+          i++; continue
+        }
+        if (c == ";") break
+        if (c == " " || c == "\t" || c == "," || c == "\r") { i++; continue }
+        if (c == "\"") { instr = 1; i++; continue }
+        if (c == "\\") { i += 2; while (i <= n && index(" \t,()[]{}\";", substr(line, i, 1)) == 0) i++; formdone(); continue }
+        if (c == "#" && substr(line, i + 1, 1) == "?") {
+          j = i + 2; if (substr(line, j, 1) == "@") j++
+          if (substr(line, j, 1) == "(") { depth++; nc++; cdep[nc] = depth; cexp[nc] = 1; carm[nc] = ""; cskip[nc] = 0; i = j + 1; continue }
+        }
+        if (c == "#" && substr(line, i + 1, 1) == "\"") { instr = 1; i += 2; continue }
+        if (c == "#" && substr(line, i + 1, 1) == "_") { if (nc > 0 && depth == cdep[nc]) cskip[nc] = 1; i += 2; continue }
+        if (c == "^") { if (nc > 0 && depth == cdep[nc] && !cexp[nc]) cskip[nc] = 1; i++; continue }
+        if (c == "#" || c == "'\''" || c == "`" || c == "~" || c == "@") { i++; continue }
+        if (c == "(" || c == "[" || c == "{") {
+          if (nc > 0 && depth == cdep[nc] && cexp[nc]) cexp[nc] = 0
+          if (c == "(" && substr(line, i + 1, 8) == "defmacro") {
+            t = substr(line, i + 9, 1)
+            if ((t == "" || t == " " || t == "\t" || t == ")") && live()) { found = 1; exit }
+          }
+          depth++; i++; continue
+        }
+        if (c == ")" || c == "]" || c == "}") {
+          if (nc > 0 && depth == cdep[nc]) { nc--; depth--; formdone(); i++; continue }
+          depth--; formdone(); i++; continue
+        }
+        j = i; while (j <= n && index(" \t,()[]{}\";", substr(line, j, 1)) == 0) j++
+        tok = substr(line, i, j - i); i = j
+        if (nc > 0 && depth == cdep[nc] && cexp[nc]) {
+          if (cskip[nc]) { cskip[nc] = 0; continue }
+          carm[nc] = substr(tok, 1, 1) == ":" ? substr(tok, 2) : tok; cexp[nc] = 0; continue
+        }
+        formdone()
+      }
+    }
+    END { exit found ? 0 : 1 }' "$1"
+}
 session_route() {
-  # VS_CLI_COMPILE=windowed: the windowed compile whatever macro_source reads. macro_source greps a `(defmacro` FORM with
-  # no reader-conditional arms in view, so a defmacro inside an arm the file's read drops still sends the source here.
-  # MEASURED (2026-11-20, the cohost boot program): its one defmacro is cohost/io.cljc's on-frame-host, inside
-  # #?(:clj (do …)) — read as :vs (VS_HOST_ROOTS) the program defines no macro, yet it took THE SESSION, whose link
-  # wrote every "" literal as a raw `i32.const 3418` (1,117 sites; m2 / m2r, the same libraries' head, 0) and trapped at start.
+  # VS_CLI_COMPILE=windowed: the windowed compile whatever macro_source reads. MEASURED (2026-11-20, the cohost boot
+  # program): its one defmacro is cohost/io.cljc's on-frame-host, inside #?(:clj (do …)) — read as :vs (VS_HOST_ROOTS)
+  # the program defines no macro, yet it took THE SESSION, whose link wrote every "" literal as a raw `i32.const 3418`
+  # (1,117 sites; m2 / m2r, the same libraries' head, 0) and trapped at start. macro_live now reads the #? arms
+  # (2026-11-23), so such a source takes the windowed compile without being told.
   [ "${VS_CLI_COMPILE:-}" = windowed ] && return 1
   [ "${VS_CLI_HOST:-}" = embed ] && [ "${VS_CLI_COMPILE:-}" = session ] && return 0
   [ -n "${VS_EVE_STREAM_SESSION:-}" ] && [ -n "${VS_EVE_STREAM_USE:-}" ] && return 0   # an eve macro expanded (eve_stream_decide)
