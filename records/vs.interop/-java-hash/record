@@ -2,9 +2,8 @@ vs-record 1
 name vs.interop/-java-hash
 source src/vs/interop.vs
 span sha256:9332f2288a8b10579d046e8ad93e33fa97527c2c9a671686a887f0fc2e247ec6 921
-order 53
-module fn fn.wasm sha256:0e975303e74bc2622ac5fd1e81acff64f00fad68610e640c19f2cc38486a98d0 1636 kind=1
-module clo-88f4e1a3dbfb5c72 clo-88f4e1a3dbfb5c72.wasm sha256:9d53ff9a1237e4c3d6fd0ce3e37fae6dd6329a2f2ea352d89fe29d3064bf2295 759 kind=1 cid=clo-88f4e1a3dbfb5c72 capc=0 argc=2
+order 1000076
+module fn fn.wasm sha256:0e975303e74bc2622ac5fd1e81acff64f00fad68610e640c19f2cc38486a98d0 1636 kind=1 arity=65
 leaf fn 0 "boolean?"
 leaf fn 1 "keyword?"
 leaf fn 2 "symbol?"
@@ -18,7 +17,5 @@ leaf fn 9 "reduce"
 leaf fn 10 "vs.core/num-integer?"
 leaf fn 11 "less-than"
 leaf fn 12 "number-negative?"
-leaf clo-88f4e1a3dbfb5c72 0 "quot"
-leaf clo-88f4e1a3dbfb5c72 1 "rem"
 layout value
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

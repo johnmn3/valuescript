@@ -2,9 +2,8 @@ vs-record 1
 name vs.interop/-pm-append
 source src/vs/interop.vs
 span sha256:23e7c84abc0ab27104b5964a6691d377fc3ad267c0b8985dac06a41cee79034a 95
-order 118
-module fn fn.wasm sha256:3384e0d31a1be1b04c6c9744431f44125a4ab89e2591b08d641a37712fc938d0 556 kind=1
-module clo-34454dc0b20439e7 clo-34454dc0b20439e7.wasm sha256:01bf233ebfa4cde0ae652b4f29be8b4b2feefab73745f97232ed35e865f061ea 403 kind=1 cid=clo-34454dc0b20439e7 capc=1 argc=1
+order 1000026
+module fn fn.wasm sha256:f173886848f9ebda806f00645668be4884a8203f71ba656eaadfff8240c28c02 706 kind=1 arity=66
 leaf fn 0 "vs.core/rt-win-open"
 leaf fn 1 "vs.core/rt-win-q1"
 leaf fn 2 "vs.core/rt-win-q2"
@@ -12,9 +11,5 @@ leaf fn 3 "\x02:st"
 leaf fn 4 "get"
 leaf fn 5 "clo-34454dc0b20439e7"
 leaf fn 6 "vs.core/prog-h-state-swap-stmt2"
-leaf clo-34454dc0b20439e7 0 "\x02:parts"
-leaf clo-34454dc0b20439e7 1 "get"
-leaf clo-34454dc0b20439e7 2 "conj"
-leaf clo-34454dc0b20439e7 3 "vs.core/rt-kvmap-own"
-layout none
+layout value
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

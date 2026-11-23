@@ -1,10 +1,9 @@
 vs-record 1
 name vs.interop/register-class!
 source src/vs/interop.vs
-span sha256:ebe790efa37f85d342f2096fa3d699cdcdfa646c1221f08dbc2172b9b31d4cc1 879
-order 13
-module fn fn.wasm sha256:e1f1f0a5359dde717082103562ea82a48686a6216360144aa52ef429d79e2c5b 813 kind=1
-module clo-e5ce8de6f62b11f5 clo-e5ce8de6f62b11f5.wasm sha256:c380285bd6568ba1e158b5ba964639d141a76f55520e5c1d2dc284a0e6642ffd 661 kind=1 cid=clo-e5ce8de6f62b11f5 capc=2 argc=1
+span sha256:26daef02c76d62ea7be30ae3ce30be47a3589edaefe180bebe44d62eaff6fd36 858
+order 1000039
+module fn fn.wasm sha256:77c5ca37e8f0dfd3dd227db3606538464232b6596247cc22b32531fa6d741b07 771 kind=1 arity=66
 leaf fn 0 "vs.core/rt-win-open"
 leaf fn 1 "vs.core/rt-win-q1"
 leaf fn 2 "vs.core/rt-win-q2"
@@ -16,17 +15,8 @@ leaf fn 7 "vs.interop/-chains"
 leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "reset!"
 leaf fn 10 "vs.interop/-methods"
-leaf fn 11 "vs.interop/-calls"
-leaf fn 12 "\x02:vs-type"
-leaf fn 13 "java.lang.Class"
-leaf fn 14 "\x02:name"
-leaf clo-e5ce8de6f62b11f5 0 "get"
-leaf clo-e5ce8de6f62b11f5 1 "merge"
-leaf clo-e5ce8de6f62b11f5 2 "\x02:methods"
-leaf clo-e5ce8de6f62b11f5 3 "\x02:interfaces"
-leaf clo-e5ce8de6f62b11f5 4 "concat"
-leaf clo-e5ce8de6f62b11f5 5 "distinct"
-leaf clo-e5ce8de6f62b11f5 6 "vec"
-leaf clo-e5ce8de6f62b11f5 7 "assoc"
-layout value
+leaf fn 11 "\x02:vs-type"
+leaf fn 12 "java.lang.Class"
+leaf fn 13 "\x02:name"
+layout none
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

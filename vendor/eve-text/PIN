@@ -1,0 +1,8 @@
+# vendor/eve-text/PIN — eve.text (the rope document src/vs/src_api.vs holds an entry's buffer in), copied 2026-11-23
+# from atom.broker libs/eve-text (the parent repository; vendor/eve's pin, eve e6cddc90 0.9.3.2, carries no eve.text, so
+# every requirer of vs.src-api — test/vs/src_registry_test.vs, src_cmd, src_eval, watcher — failed `Could not locate
+# eve/text.vs, eve/text.clj, eve/text.cljc or eve/text.cljs` on CP17 too). sha256 of each file:
+a54d275b8231452686716c15b0c0d02e1bea26c325830d890010c4ac1122b795  README.md
+9be74b1373bcba69f3f6c42fb5f0132a7010509e5335d5b0393c168debe14668  src/eve/text.cljc
+cee1103b65097af8b3a698cd08b99178f8b935e410346c6f8bffaec729a93154  src/eve/text/store.cljc
+090e49bc9c632838e386f518ff9a9f529c48556bdcda74a4298001624b1defa6  src/eve/text/store.vs

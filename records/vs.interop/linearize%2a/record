@@ -2,8 +2,8 @@ vs-record 1
 name vs.interop/linearize*
 source src/vs/interop.vs
 span sha256:86052a6647fd8f5f04fe7a252188bc3f65a8deb59d4062d5feaabf0d03219027 457
-order 27
-module fn fn.wasm sha256:73556291571626b55e2b67004a469d2cbdba6340549f7dbeca4ed99fe5f0c128 904 kind=1
+order 1000052
+module fn fn.wasm sha256:73556291571626b55e2b67004a469d2cbdba6340549f7dbeca4ed99fe5f0c128 904 kind=1 arity=65
 leaf fn 0 "vs.core/rt-setof-own"
 leaf fn 1 "empty?"
 leaf fn 2 "first"

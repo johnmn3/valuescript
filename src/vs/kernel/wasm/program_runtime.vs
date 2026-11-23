@@ -531,7 +531,10 @@
      (wasm/import kernel/tally_drop [:i32])
      (wasm/import kernel/tally_store [:i32 :i32 :i32])
      (wasm/import kernel/tally_release [:i32 :i32])
-     (wasm/import kernel/tally_store_rel [:i32 :i32 :i32])   ;; pstore's applied path: the store rule, old released with bottom 2 (THE READ FLOOR)
+     (wasm/import kernel/tally_store_rel [:i32 :i32 :i32 :i32])   ;; pstore's applied path: the store rule, the slot written, old released with bottom 2 (THE READ FLOOR)
+     (wasm/import kernel/tally_unit_enter [])   ;; THE READ FLOOR's gate: a unit opens on this thread
+     (wasm/import kernel/tally_unit_leave [])   ;; … and closes
+     (wasm/import kernel/tally_floor_main [])   ;; … and this thread began the run
      (wasm/import kernel/tally_floor_mark [])   ;; THE READ FLOOR: a store-ruled slot handed out uncounted at the open depth
      (wasm/import kernel/tally_floor_reset [])   ;; THE READ FLOOR: a top-level form ended (core.vs vs/form-end)
      (wasm/import kernel/tally_drop_ruled [:i32])   ;; arm (C): an overwrite gives back the hold the uncounted store rule recorded
@@ -28572,8 +28575,8 @@
                  (scat (mklit (wasm/i64-const "0x20666f2074756f20") (wasm/i64-const "0x662073646e756f62") 16)
                    (mklit (wasm/i64-const "0x74676e656c20726f") 8296 10)))
                (pstr1 (cbox_i32 (acc_len b))))))
-         (pstore (acc_data b) (wasm/i32-load (wasm/+ (wasm/+ (acc_data b) 24) (wasm/shl j 2))) x)
-         (wasm/i32-store (wasm/+ (wasm/+ (acc_data b) 24) (wasm/shl j 2)) x)
+         (pstore (acc_data b) (wasm/+ (wasm/+ (acc_data b) 24) (wasm/shl j 2))
+                 (wasm/i32-load (wasm/+ (wasm/+ (acc_data b) 24) (wasm/shl j 2))) x)
          x))
      ;; THE STORE RULE for an in-place store into a slot a program may have read (tally.vs): when c is counted it holds
      ;; new, and old, which the program may still hold uncounted, is released with bottom 2 — THE READ FLOOR (tally.vs
@@ -28587,10 +28590,14 @@
      ;; When c is uncounted and unlogged (tally_store answers 0: a frame's local array) the store's hold on new is recorded,
      ;; and an overwrite gives back exactly the hold the store that placed old took (arm (C), DO-7; tally_drop_ruled does
      ;; nothing when no such record stands, so a slot filled by no store keeps its occupant's holds)
-     (wasm/defn- pstore {:return :none} [c old new]
-       (wasm/when (wasm/not= old new)
-         (wasm/when (wasm/zero? (kernel/tally_store_rel c old new))
-           (wasm/drop (kernel/tally_drop_ruled old)))))
+     ;; pstore WRITES the slot at a (THE READ FLOOR's handshake, tally.vs tl_floor_rel: the write before the release reads
+     ;; the worker count); arm (C) gives old's ruled hold back and writes, as before
+     (wasm/defn- pstore {:return :none} [c a old new]
+       (wasm/if (wasm/= old new)
+         (wasm/i32-store a new)
+         (wasm/when (wasm/zero? (kernel/tally_store_rel c a old new))
+           (wasm/drop (kernel/tally_drop_ruled old))
+           (wasm/i32-store a new))))
      ;; THE FN OBJECTS `constantly` and `juxt` answer ($fobjp's blocks, which $fobj_call invokes): 'cst ' [x] · 'jxt '
      ;; [a vector of the fns]
      (wasm/defn f1132 {:export "prog:vs.core/rt-fobj-cst"} [x]
@@ -28930,6 +28937,8 @@
      ;; top-level form end (core.vs prog--vs--form-end--0) lets the run's mark go. Each answers nil
      (wasm/defn fflrmark {:export "prog:vs.core/rt-floor-mark"} [] (kernel/tally_floor_mark))
      (wasm/defn fflrreset {:export "prog:vs.core/rt-floor-reset"} [] (kernel/tally_floor_reset))
+     ;; … and the run's main thread is the one that runs core.vs prog--vs--run-begin--0 (THE READ FLOOR's gate)
+     (wasm/defn fflrmain {:export "prog:vs.core/rt-floor-main"} [] (kernel/tally_floor_main))
      ;; ── F1 RETIREMENT boundary rows, family COLL ── end
      ;; ── F1 RETIREMENT boundary rows, family STATE ── begin
      ;; THE KERNEL STATS: the linear memory's size in 64 KB pages (memory.size), boxed · the kernel's retire receipt
@@ -30768,6 +30777,7 @@
        ;; inside the new scope (rt-unit-end reads it back before the toss): the scope @+16, this thread's region-hold mark
        ;; @+20 (kernel eve_hold_mark — the binding-site holds of adopted pages a unit releases at its end: residency)
        (wasm/let [hm 0 s 0 b 0]
+         (wasm/drop (kernel/tally_unit_enter))   ;; THE READ FLOOR's gate: before the task reads anything
          (wasm/set! hm (kernel/eve_hold_mark))
          (wasm/set! s (kernel/tally_scope_open))
          (wasm/set! b (runtime/runtime_box_i32 s))
@@ -30787,7 +30797,8 @@
          (wasm/if s
            (wasm/do
              (wasm/drop (kernel/eve_hold_release_to (wasm/i32-load m :offset 20)))
-             (wasm/drop (kernel/tally_scope_toss s)))
+             (wasm/drop (kernel/tally_scope_toss s))
+             (wasm/drop (kernel/tally_unit_leave)))   ;; THE READ FLOOR's gate: after the toss (its frames are done)
            (wasm/drop (kernel/eve_hold_release_to 0)))
          0))
      ;; (vs.core/rt-tally-store! c old v) — THE STORE RULE applied by a program's in-place store into container c (kernel
@@ -89578,8 +89589,8 @@
        (wasm/drop (kernel/tally_floor_mark))   ;; THE READ FLOOR: a stream's slot handed out uncounted (rt-stream-set! is pstore's)
        (wasm/i32-load (wasm/+ s (wasm/shl (uzp i) 2)) :offset 24))
      (wasm/defn f1323 {:export "prog:vs.core/rt-stream-set!"} [s i v]
-       (pstore s (wasm/i32-load (wasm/+ s (wasm/shl (uzp i) 2)) :offset 24) v)   ;; THE TALLY: the store rule
-       (wasm/i32-store (wasm/+ s (wasm/shl (uzp i) 2)) v :offset 24)
+       (pstore s (wasm/+ (wasm/+ s (wasm/shl (uzp i) 2)) 24)
+               (wasm/i32-load (wasm/+ s (wasm/shl (uzp i) 2)) :offset 24) v)   ;; THE TALLY: the store rule (it writes the slot)
        (store_bump)
        v)
      ;; ── UP1 C6 STREAMS ── end

@@ -2,8 +2,8 @@ vs-record 1
 name vs.interop/-str1
 source src/vs/interop.vs
 span sha256:64b5330d0d9b24b3fff935da17ab54d4dacebf0fd03f0d6e90ca9dfa15bf1803 445
-order 103
-module fn fn.wasm sha256:6db183f71e4595ca71e4f6de6349612f51473aa3f356a2fddd74a0acf59f1a66 1780 kind=1
+order 1000104
+module fn fn.wasm sha256:6db183f71e4595ca71e4f6de6349612f51473aa3f356a2fddd74a0acf59f1a66 1780 kind=1 arity=65
 leaf fn 0 "vs.core/rt-typed-kind"
 leaf fn 1 "less-than"
 leaf fn 2 "map?"
@@ -21,7 +21,5 @@ leaf fn 13 "empty?"
 leaf fn 14 "first"
 leaf fn 15 "rest"
 leaf fn 16 "vs.interop/-java-to-string"
-inline vs.interop/-object?
-inline vs.interop/subclass?
 layout value
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

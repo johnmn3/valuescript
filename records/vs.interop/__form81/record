@@ -1,12 +1,11 @@
 vs-record 1
 name vs.interop/__form81
 source src/vs/interop.vs
-span sha256:8a66c2c004518426e4e398badeae02accb362bcef467f5f895c49fd3e267533a 54
-order 115
-module meta meta.wasm sha256:66882d048b093912506db2629fc3dc91610fc824963673d1c3964cc95f615a2a 427 kind=0
-leaf meta 0 " vs-print-object"
-leaf meta 1 "vs.interop/-print-object"
+span sha256:0bca2b499ed6d1c7cf3c35add5c3541704a6d97b80399cc4f6fd5acfb91d74dd 44
+module meta meta.wasm sha256:334e613f40e38fd9021b46928cceb353f4534e50b032f5e8b9d8b56f10a10008 417 kind=0
+leaf meta 0 " vs-str-object"
+leaf meta 1 "vs.interop/-str1"
 leaf meta 2 "make-fn-value"
 leaf meta 3 "vs.core/rt-var-set!"
 layout none
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404,9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

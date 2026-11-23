@@ -1,8 +1,0 @@
-=
-clojure.string/includes?
-clojure.string/replace
-get
-keyword
-string?
-vs.macros/and-core
-vs.macros/defn-core

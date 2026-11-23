@@ -2,10 +2,8 @@ vs-record 1
 name vs.interop/-call-method
 source src/vs/interop.vs
 span sha256:cbab9157f9e8d07a36009f0513c63992d88d963a78147f2d4606896f3c57c62e 684
-order 66
-module fn fn.wasm sha256:851fe507d30d4e3fb4f5f1cf8365bc8be4c80e757267a5d6018a93cf486f1a4f 1486 kind=1
-module clo-6c842d67371234f6 clo-6c842d67371234f6.wasm sha256:8506bfb8df61529a4c2c29b75964f20b2fc7bc30a50c70b0951e873e9f485417 364 kind=1 cid=clo-6c842d67371234f6 capc=3 argc=0
-module clo-d6c550c202344f05 clo-d6c550c202344f05.wasm sha256:fec4e7204b76f4a7dac2643b507348bcf778daa8e48b491d344a44fb8ff47344 877 kind=1 cid=clo-d6c550c202344f05 capc=1 argc=1
+order 1000081
+module fn fn.wasm sha256:851fe507d30d4e3fb4f5f1cf8365bc8be4c80e757267a5d6018a93cf486f1a4f 1486 kind=1 arity=70
 leaf fn 0 "count"
 leaf fn 1 "identity"
 leaf fn 2 "vs.interop/-arity-ok"
@@ -35,17 +33,5 @@ leaf fn 25 "throw-error"
 leaf fn 26 "No matching method "
 leaf fn 27 " found taking "
 leaf fn 28 " args for class "
-leaf clo-6c842d67371234f6 0 "apply"
-leaf clo-d6c550c202344f05 0 "clojure.lang.ArityException"
-leaf clo-d6c550c202344f05 1 "\x02:vs-type"
-leaf clo-d6c550c202344f05 2 "get"
-leaf clo-d6c550c202344f05 3 "values-equal"
-leaf clo-d6c550c202344f05 4 "ex-message"
-leaf clo-d6c550c202344f05 5 "Wrong number of args ("
-leaf clo-d6c550c202344f05 6 "> 20"
-leaf clo-d6c550c202344f05 7 ") passed to a fn"
-leaf clo-d6c550c202344f05 8 "str"
-leaf clo-d6c550c202344f05 9 "throw-error"
-inline vs.interop/-no-method!
 layout value
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

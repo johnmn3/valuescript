@@ -2,8 +2,8 @@ vs-record 1
 name vs.interop/-object?
 source src/vs/interop.vs
 span sha256:474fac363193906ad9aa1082d6a1e6e8c2ab06073e4435df98d53f82a84dfa0c 464
-order 102
-module fn fn.wasm sha256:e57c1c9c69ef7b92a7e8fd1012389b53bb976658dc72b9b71834ab0afb7d3675 748 kind=1
+order 1000103
+module fn fn.wasm sha256:e57c1c9c69ef7b92a7e8fd1012389b53bb976658dc72b9b71834ab0afb7d3675 748 kind=1 arity=65
 leaf fn 0 "vs.core/rt-typed-kind"
 leaf fn 1 "less-than"
 leaf fn 2 "map?"
@@ -11,6 +11,5 @@ leaf fn 3 "\x02:vs-type"
 leaf fn 4 "get"
 leaf fn 5 "string?"
 leaf fn 6 "vs.core/prog-h-struct?"
-inline vs.interop/-typed-host?
 layout value
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

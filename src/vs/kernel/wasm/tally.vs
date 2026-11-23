@@ -96,7 +96,10 @@
 ;;   tally_reg_settle [n prev] -> the registry's atom: n kept for the run when its set-once CAS found 0, else n let go, prev
 ;;   tally_store [c old new]   -> 1 applied (c counted, or logged: published under its log — holds new, drops old) | 0 (c
 ;;                                uncounted and unlogged: the store holds new; c's publish counts c itself)
-;;   tally_store_rel [c old new] -> tally_store's answer; when 1, old released with bottom 2 (THE READ FLOOR: pstore's path)
+;;   tally_store_rel [c a old new] -> tally_store's answer; when 1, new written at a, then old released with bottom 2 (THE
+;;                                READ FLOOR: pstore's path)
+;;   tally_unit_enter [] / tally_unit_leave [] -> 0 (a unit opens / closes on this thread: THE READ FLOOR's gate)
+;;   tally_floor_main []       -> 0 (this thread began the program's run: THE READ FLOOR's gate)
 ;;   tally_floor_mark []        -> 0 (a store-ruled slot was handed out uncounted at this thread's open depth: THE READ FLOOR)
 ;;   tally_floor_reset [] -> 0 (a top-level form ended: the run's mark goes, at depth 0 only)
 ;;   tally_keep_set [d j v]    -> v (scope d's keep slot j holds v, the old dropped: a loop's carry, L24 K7)
@@ -143,7 +146,7 @@
      (wasm/global TALLY_CNT_FLUSH_EMPTY_OFF 900)  ;; of them, calls that freed nothing
      (wasm/global TALLY_FLUSH_MODE_OFF      960)  ;; the toss flush: 0 strict (default) · 1 batched
      (wasm/global TALLY_FLUSH_T_OFF         964)  ;; the batched mode's T (further zeros before a flush), default 1024
-     (wasm/global TALLY_MT_SEEN_OFF         924)  ;; header-map row 924: 1 once a worker instance set its thread id (alloc.vs) — THE READ FLOOR's gate
+     (wasm/global TALLY_UNITS_OFF           924)  ;; header-map row 924: the units open on every thread (tally_unit_enter / _leave) — THE READ FLOOR's gate
      ;; THE SPIKE (1BRC Unit 1 leave-one-out; operator 2026-11-05 "spike out that plan" -> "measure each piece"): U1_OFF,
      ;; a bitmask of the Unit 1 items switched OFF for the run. boot.vs enc-policy! writes it on every boot (0, then
      ;; VS_U1_OFF=<names>) before the first top-level form and before any worker; nothing writes it after, so every
@@ -257,6 +260,10 @@
      ;; depth whose toss drops it and whose +4 word links the next older block (raw; the same block its slot 0 holds),
      ;; their depths never above a newer one's
      (wasm/global ThreadUnsafe_TALLY_FLR {:mut :i32} 0)
+     ;; THE READ FLOOR's gate, this thread's part: 1 on the thread that began the program's run (tally_floor_main, from
+     ;; core.vs's run-begin hook — a worker instance never runs it), and the units open on this thread
+     (wasm/global ThreadUnsafe_TALLY_MAIN {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TALLY_OWNU {:mut :i32} 0)
      (wasm/global ThreadUnsafe_TALLY_PINS  {:mut :i32} 0)   ;; the writer pins this thread holds (tally_pin_enter / _leave)
      (wasm/global ThreadUnsafe_TALLY_REQ   {:mut :i32} 0)   ;; the children a flush round queued (tl_flush_round -> tl_flush_run; before: a 4-B cell allocated and freed per flush run)
      ;; THE TOSS'S FLUSH GATE (1BRC Unit 1, PLANS.md Area 2 Option A): the zeros THIS thread parked (tl_drop_yd's 1 -> 0,
@@ -2943,6 +2950,7 @@
          ;; nothing it kept is freed)
          (wasm/global-set ThreadUnsafe_TALLY_RMASK 0)
          (wasm/global-set ThreadUnsafe_TALLY_FLR 0)
+         (wasm/global-set ThreadUnsafe_TALLY_MAIN 0)
          freed))
 
      ;; a materialized scope's parent (+4), depth (+8) and log marker (+12)
@@ -3291,9 +3299,21 @@
      ;; The chain is ordered: a block's depth is never above a newer one's (a keep at t needs every scope above t, and
      ;; with it every block kept deeper, tossed — tl_floor_toss — or a read below t, which needs the same). So a keep at t
      ;; appends to the newest block when its depth is t, else starts a block of depth t over it.
-     ;; THE GATE: on one thread only. A worker reads its own marks; once any worker instance has set its thread id
-     ;; (alloc.vs alloc_set_current_thread_id writes TALLY_MT_SEEN_OFF, never boot, so no boot clears it), bottom 2 is
-     ;; bottom 1 for the rest of the slab's life (an adopted slab carries the 1: conservative).
+     ;; THE GATE — PER THREAD (2026-11-23; before, any worker instance turned bottom 2 into bottom 1 for the slab's life,
+     ;; and `vs run`'s default mesh has workers, so matmul at 4 workers kept every release). The marks and the chain are
+     ;; this thread's (ThreadUnsafe_). A value read uncounted on ANOTHER thread is the case: its reader's marks are not
+     ;; ours. Another thread runs program code only inside a unit (a mesh task, a future on the mesh: vs_run_task opens
+     ;; one, rt-unit-begin -> tally_unit_enter), and the program's main thread may hold, in a frame suspended in a join,
+     ;; what it read before it handed a container over. So:
+     ;;   - a thread that is not the run's MAIN (ThreadUnsafe_TALLY_MAIN 0: a worker, a session, a compile) releases to
+     ;;     the run, as before;
+     ;;   - MAIN releases to its own floor only while every open unit is its own (TALLY_UNITS_OFF equals its own count,
+     ;;     ThreadUnsafe_TALLY_OWNU), else to the run. No thread id is read: a worker set up without
+     ;;     alloc_set_current_thread_id (vs-mesh --no-alloc-id) is still no main.
+     ;; The handshake (pstore, program_runtime.vs): main WRITES the slot first and then reads the count with an atomic
+     ;; RMW; a worker's enter is an atomic RMW on the same word before its task reads anything. The two RMWs are ordered:
+     ;; main's first — the worker's later reads see the new value, never old; the worker's first — main reads more than
+     ;; its own and the run keeps old. A unit an exception skipped the end of leaves the count high: the run keeps.
      (wasm/defn- tl_floor_rel [v]
        (wasm/let [d :- :i32 (wasm/global-get ThreadUnsafe_TALLY_DEPTH)
                t :- :i32 (wasm/i32-ctz (wasm/global-get ThreadUnsafe_TALLY_RMASK))]   ;; 32: no mark
@@ -3301,9 +3321,28 @@
          ;; a value no holder counted reached the slot by a path the store rule did not see: whoever holds it is unknown,
          ;; so the run keeps it, as before (tally_release's uncounted arm comes here too)
          (wasm/when (wasm/bit-or (wasm/bit-or (wasm/zero? t) (wasm/zero? (tl_counted v)))
-                                 (wasm/not= (wasm/atomic-load :i32 (wasm/global-get TALLY_MT_SEEN_OFF)) 0))
+                                 (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_MAIN)))
+           (wasm/return (tl_keep_run v)))
+         (wasm/when (wasm/not= (wasm/atomic-rmw-cas :i32 (wasm/global-get TALLY_UNITS_OFF) 0 0)
+                               (wasm/global-get ThreadUnsafe_TALLY_OWNU))
            (wasm/return (tl_keep_run v)))
          (tl_floor_keep v t)))
+
+     ;; a unit opens / closes on this thread (program_runtime.vs rt-unit-begin / rt-unit-end): counted on the slab and on
+     ;; the thread (THE GATE above). Answer 0
+     (wasm/defn tally_unit_enter {:export true} []
+       (wasm/global-set ThreadUnsafe_TALLY_OWNU (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_OWNU) 1))
+       (wasm/drop (wasm/atomic-rmw-add :i32 (wasm/global-get TALLY_UNITS_OFF) 1))
+       0)
+     (wasm/defn tally_unit_leave {:export true} []
+       (wasm/when (wasm/>u (wasm/global-get ThreadUnsafe_TALLY_OWNU) 0)
+         (wasm/drop (wasm/atomic-rmw-sub :i32 (wasm/global-get TALLY_UNITS_OFF) 1))
+         (wasm/global-set ThreadUnsafe_TALLY_OWNU (wasm/- (wasm/global-get ThreadUnsafe_TALLY_OWNU) 1)))
+       0)
+     ;; this thread began the program's run (core.vs prog--vs--run-begin--0, before the first top-level form). Answer 0
+     (wasm/defn tally_floor_main {:export true} []
+       (wasm/global-set ThreadUnsafe_TALLY_MAIN 1)
+       0)
 
      ;; the floor chain keeps v until the toss of depth t (answers v); a refused hold keeps nothing, as tl_keep_in
      (wasm/defn- tl_floor_keep [v t]
@@ -3381,19 +3420,21 @@
            (wasm/bit-and (wasm/global-get ThreadUnsafe_TALLY_RMASK) -2)))
        0)
 
-     ;; pstore's applied path (program_runtime.vs) in one call — the store rule, then old's release with bottom 2. Answers
-     ;; tally_store's answer: 0 (c uncounted and unlogged: arm (C), the caller's; nothing released). A new that is a block no
+     ;; pstore's applied path (program_runtime.vs) in one call — the store rule, the slot written (at a, THE GATE's
+     ;; handshake: the write before the release reads the worker count), then old's release with bottom 2. Answers
+     ;; tally_store's answer: 0 (c uncounted and unlogged: arm (C), the caller's; nothing written or released). A new that is a block no
      ;; holder counted and no open log noted is RUN-LEVEL data (made at the run's depth, in a quiet window, a manual
      ;; lifetime: tl_log_note notes none of them) that a frame below every open scope may hold: the run keeps it at its
      ;; store (it was run-kept at its first overwrite before THE READ FLOOR; now at the store — a value stored once and never
      ;; overwritten is the one change: kept where its container's free would have dropped it, a leak, never a free)
-     (wasm/defn tally_store_rel {:export true} [c old new]
+     (wasm/defn tally_store_rel {:export true} [c a old new]
        (wasm/let [run :- :i32 0]
          (wasm/when (tl_is_block new)
            (wasm/when (wasm/bit-and (wasm/zero? (tl_counted new)) (wasm/zero? (tl_is_logged new)))
              (wasm/set! run 1)))
          ;; old passed 0, as pstore's tally_store call: c holds new and drops nothing — old's release is below
          (wasm/when (wasm/zero? (tally_store c 0 new)) (wasm/return 0))
+         (wasm/i32-store a new :memory data)
          (wasm/when run (wasm/drop (tl_keep_run new)))
          (wasm/drop (tally_release old 2))
          1))

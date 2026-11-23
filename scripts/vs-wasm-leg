@@ -852,6 +852,8 @@ eve_vs_roots() {   # eve's src and its hosts.edn :vs adapter roots, absolute, on
   local eve="${VS_EVE_ROOT:-$VSROOT/vendor/eve}" r
   [ -f "$eve/hosts.edn" ] || return 0
   [ -d "$eve/src" ] && printf '%s\n' "$(cd "$eve" && pwd)/src"
+  # eve.text (vendor/eve-text/PIN: the rope vs.src-api holds a buffer in; eve's own pin carries none)
+  [ -d "$VSROOT/vendor/eve-text/src" ] && printf '%s\n' "$(cd "$VSROOT/vendor/eve-text" && pwd)/src"
   while IFS= read -r r; do
     [ -n "$r" ] && [ -d "$eve/$r" ] && printf '%s\n' "$(cd "$eve/$r" && pwd)"
   done < <(sed -n '/^ *:vs /,/\]/p' "$eve/hosts.edn" | grep -o '"[^"]*"' | tr -d '"')
@@ -871,7 +873,7 @@ eve_internal_requirer() {   # <file> -> rc 0 when it may require eve.*
   # `vs run`'s own copy of the program (run_mode: RUN_TMP) is read where the program lives — VS_SOURCE_DIR, its directory
   [ -n "${VS_RUN_COPY:-}" ] && [ -n "${VS_SOURCE_DIR:-}" ] && [ "$f" = "$VS_RUN_COPY" ] && f="$VS_SOURCE_DIR/$(basename "$f")"
   f="$(realpath -m "$f" 2>/dev/null || printf '%s' "$f")"
-  for d in "$VSROOT/src" "$VSROOT/test" "$VSROOT/test-hosts" "$VSROOT/specs" "$e"; do
+  for d in "$VSROOT/src" "$VSROOT/test" "$VSROOT/test-hosts" "$VSROOT/specs" "$e" "$VSROOT/vendor/eve-text"; do
     [ -d "$d" ] || continue
     d="$(cd "$d" && pwd -P)"
     case "$f" in "$d"/*) return 0 ;; esac

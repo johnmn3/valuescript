@@ -1,8 +1,0 @@
-cons
-lazy-seq*
-nil?
-vs.core/prog-h-stream-lines
-vs.core/rt-stream?
-vs.interop/invoke
-vs.macros/defn-core
-vs.macros/lazy-seq-core

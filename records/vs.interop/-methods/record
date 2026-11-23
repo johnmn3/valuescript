@@ -2,9 +2,10 @@ vs-record 1
 name vs.interop/-methods
 source src/vs/interop.vs
 span sha256:4f2df3d26684f1d8cae2b31257b435f8b1b512b75dfb898a779e3a2287788769 24
-order 3
-module value value.wasm sha256:128e0f93fb9991b974e51181974d4d72f22f04746fd95d24bc260039592e670a 381 kind=2
-leaf value 0 "vs.core/rt-kvmap-own"
-leaf value 1 "atom"
-layout none
+module value value.wasm sha256:481852241010b5a48c9c1fbe65c90cf78793c188a43a1b38670bff6e8485507c 515 kind=2
+leaf value 0 "vs.interop/-methods"
+leaf value 1 "vs.core/rt-kvmap-own"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+layout value
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

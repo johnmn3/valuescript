@@ -1,9 +1,0 @@
-=
-empty?
-first
-get
-nil?
-rest
-vs.interop/class-info
-vs.interop/linearize
-vs.macros/defn-core
