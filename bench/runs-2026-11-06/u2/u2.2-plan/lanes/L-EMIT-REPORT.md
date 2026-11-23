@@ -8,6 +8,7 @@ OP68 (pair 2) and F3r′ (pair 3) were not touched. No other lane's worktree was
 no foreign commits appeared on this branch (duplicate-instance check: clean).
 
 ## What landed on this branch
+
 - `u2.2-plan/lanes/L-EMIT-STATUS.md` — the lane STATUS (base, study, experiment,
   baselines, queue position; NEXT lines at every stage).
 - **EMIT-6 experiment, banked with its route decision** (below; logs in
@@ -25,6 +26,7 @@ no foreign commits appeared on this branch (duplicate-instance check: clean).
   why-*.err, probe-split*.vs).
 
 ## The EMIT-6 experiment's reading (installed pair 61a516ab, firsthand)
+
 `VS_RUNG=why` compiles (scripts/vs-wasm-leg, no edits): bench_mmap rc=0, wall 96.2 s —
 28 SCOPE-OPEN, 0 RUNG-OFF, **every frame `fn/<arity>`**; vanilla_1brc rc=0, wall 32.5 s —
 5 SCOPE-OPEN (seq ×2, num-lt ×2, rt-field ×1 — U1's tables exactly), 0 RUNG-OFF, every
@@ -56,6 +58,7 @@ slot-49 stamp keeps its gates; the routed frame's `wuni-param-env` prints after 
 prologue, so every print site and `w5-why-cur` see the def being framed).
 
 ## F3e emitter-half verification — baselines as printed (installed pair)
+
 Why-compiles (compiles, honestly labelled — not `vs test` runs): split test 59.1 s rc=0,
 21 SCOPE-OPEN, 0 RUNG-OFF; undemote test 44.9 s rc=0, 11 SCOPE-OPEN, 0 RUNG-OFF; six
 arity-tagged probe shapes (verbatim Unit 1 shape; long/double, long/string under
@@ -72,6 +75,7 @@ that decides it: value pins green under uq_root's rewritten IR + the why corpus
 keeps it as fallback, named.
 
 ## What remains, and its owner
+
 1. **J residency (owner: this lane, queued)** — J firsthand 2026-11-07 14:08 UTC:
    CAP 5, slots 5/5 held (cohostinstall, flagship4, u22-lseqport, u22-ltool,
    wakesleep); WAITING ahead of u22-lemit: u22-lwalk, u22-lportpass, u22-lcore

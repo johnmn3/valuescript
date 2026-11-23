@@ -1,8 +1,8 @@
 # U2.1 lane CORE-2 — PD, U6, K3c (interop), K7 (core.vs, interop.vs)
 
-*Written 2026-11-06, 9:50 PM ET, working tree on `claude/vs-1brc-o4c` over lane CORE's state (core.vs 20,139 lines at
+_Written 2026-11-06, 9:50 PM ET, working tree on `claude/vs-1brc-o4c` over lane CORE's state (core.vs 20,139 lines at
 the start). Nothing committed, nothing built. Proofs are THE SESSION's over dev image 5402ddae60e45ed8
-(`u2/tools/ses.sh`, wasmtime 45.0.1); receipts beside this file in `core2/`.*
+(`u2/tools/ses.sh`, wasmtime 45.0.1); receipts beside this file in `core2/`._
 
 **Ratchet (rule 16):** `scripts/check-wasm-ratchet` -> `OK: 0 JavaScript files and 0 __vs_* bridges` before and after (no
 JavaScript written; the helper scripts in `core2/` are Python tooling).
@@ -20,14 +20,14 @@ the later batches (never spawned). Receipts: `core2/pd.req` / `pd.out` (new body
 requests on HEAD's body). The session has no mesh, so a counting double of `prog-h-future-join` (session `defn`, reached
 through its Var) counts joins and throws at a result below zero:
 
-| case | before (HEAD body) | after |
-|---|---|---|
-| 4 units, unit 0 throws at its join | `J-1 joins=1` | `J-1 joins=4` |
-| 4 units, units 1 and 3 throw | `J-2 joins=2` (units 1's) | `J-2 joins=4` (the first, unit 1's) |
-| 70 units, unit 5 throws (batches of 32) | `J-1 joins=6` | `J-1 joins=32`; batches 2-3 never started |
-| 70 units, none throws | `70 joins=70` | `70 joins=70` |
-| a fold after a throw in the same session | `[10 12 14]` | `[10 12 14]` |
-| a throw inside f itself (one thread: raised at the spawn), then a fold | `F [7 8]` | `F [7 8]` |
+| case                                                                   | before (HEAD body)        | after                                     |
+| ---------------------------------------------------------------------- | ------------------------- | ----------------------------------------- |
+| 4 units, unit 0 throws at its join                                     | `J-1 joins=1`             | `J-1 joins=4`                             |
+| 4 units, units 1 and 3 throw                                           | `J-2 joins=2` (units 1's) | `J-2 joins=4` (the first, unit 1's)       |
+| 70 units, unit 5 throws (batches of 32)                                | `J-1 joins=6`             | `J-1 joins=32`; batches 2-3 never started |
+| 70 units, none throws                                                  | `70 joins=70`             | `70 joins=70`                             |
+| a fold after a throw in the same session                               | `[10 12 14]`              | `[10 12 14]`                              |
+| a throw inside f itself (one thread: raised at the spawn), then a fold | `F [7 8]`                 | `F [7 8]`                                 |
 
 `pd2.req` / `pd2.out`: `prog--thread-pmap-chunks--2` and `prog--pmap-sync--2` over the new body: `unit-0 [0 2 4 6]` and
 `unit-0 100`. `test/vs/par_dispatch_drain_test.vs` (new; ns requires no vs.thread) pins what holds on every leg: the first
@@ -65,13 +65,13 @@ Kept as the row says: `node-seq`, `vs-seq`, `vs-cons`, `vs-first`, `vs-next`.
 
 **Row names that STAY, each with its live caller:**
 
-| name | live caller |
-|---|---|
-| `vs-lazy-seq` | `iter-seq` (called by the kept `node-seq`), `interleave-append-lazy`, `interleave-lazy-cursors` |
-| `print-lazy`, `print-seq-items` | `print-scalar` calls `print-lazy`; it calls `print-seq-items` |
-| `make-async-iterator` | `map-async`, `filter-async`, `take-async`, `drop-async`, `take-while-async`, `drop-while-async` (and the `*-async-step` rows under them) |
+| name                                                                                                      | live caller                                                                                                                                                                                                                               |
+| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vs-lazy-seq`                                                                                             | `iter-seq` (called by the kept `node-seq`), `interleave-append-lazy`, `interleave-lazy-cursors`                                                                                                                                           |
+| `print-lazy`, `print-seq-items`                                                                           | `print-scalar` calls `print-lazy`; it calls `print-seq-items`                                                                                                                                                                             |
+| `make-async-iterator`                                                                                     | `map-async`, `filter-async`, `take-async`, `drop-async`, `take-while-async`, `drop-while-async` (and the `*-async-step` rows under them)                                                                                                  |
 | the `*-async` steps (`map-async-step` ... `drop-while-async-step`) and `map-async` ... `drop-while-async` | `test/vs/async_protocol_pins_test.vs:34-39` calls `vs.core/map-async`, `filter-async`, `take-async`, `drop-async`, `take-while-async`, `drop-while-async` by name (and `prog-h-vfuture-catch` / `-resolve` / `-then` / `-done` at :21-30) |
-| `vs-pop` | `src/vs/toolchain/bake.vs:627` `value-stub-members` names `vs.core/vs-pop` (arity 1, "every one has a stream record"); also `vs-conj` (:627, :632; `toolchain_bake_test.vs:52`), kept for the same reason |
+| `vs-pop`                                                                                                  | `src/vs/toolchain/bake.vs:627` `value-stub-members` names `vs.core/vs-pop` (arity 1, "every one has a stream record"); also `vs-conj` (:627, :632; `toolchain_bake_test.vs:52`), kept for the same reason                                 |
 
 The async test is the only thing between the `*-async` steps and deletion: it pins VSv1 helpers directly while the live
 path is `prog-h-*-async-wasm`. Retargeting it to `(async-to-array (map inc (async-iterable [1 2 3])))` shape and
@@ -123,11 +123,11 @@ of `prog--reduce--3` runs it; `k7-scoped` the same loop with a scope per chunk,
 scope, its box was freed at the toss and the sum came out 12,244,403 — a use-after-free by my own text, not a kernel
 fact; any carried counter must leave the scope the same way).
 
-| arm (n = 10^5) | time, three runs each | vs plain |
-|---|---|---|
-| plain | 1,488 / 1,487 / 1,465 ms (14.7-14.9 us a step) | 1.00 |
-| scope per 32 steps | 3,409 / 3,353 / 3,333 ms | **2.25x (+125%)** |
-| chunk 256 / 1,024 / 4,096 / 32,768 (one run each) | 3,232 / 3,145 / 3,209 / 3,182 ms | 2.1-2.2x |
+| arm (n = 10^5)                                    | time, three runs each                          | vs plain          |
+| ------------------------------------------------- | ---------------------------------------------- | ----------------- |
+| plain                                             | 1,488 / 1,487 / 1,465 ms (14.7-14.9 us a step) | 1.00              |
+| scope per 32 steps                                | 3,409 / 3,353 / 3,333 ms                       | **2.25x (+125%)** |
+| chunk 256 / 1,024 / 4,096 / 32,768 (one run each) | 3,232 / 3,145 / 3,209 / 3,182 ms               | 2.1-2.2x          |
 
 The cost does not fall with the chunk size (3 scopes cost as much as 3,125), so it is not the scope's open/toss: it is the
 step inside a scope (a box minted in a scope is logged, never memoised) against the depth-0 path. Why the in-scope mint

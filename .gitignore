@@ -39,3 +39,7 @@ __pycache__/
 # Vendored deps (deps.edn declarations, materialized by scripts/vendor_eve.py)
 /eve/
 /vendor/cohost/
+
+# clj-kondo analysis cache is machine-local state (and its contents change
+# analyzer verdicts for the ns-less scripts); never tracked.
+.clj-kondo/.cache/

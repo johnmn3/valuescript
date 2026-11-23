@@ -9,6 +9,7 @@
   `vs/src/vs/kernel/wasm/valuescript.wasm` verified `61a516abcfb768a3…`.
 
 ## Read (all at HEAD, lines re-grepped)
+
 PLAN.md §1 L-WALK, §2 pair 1, §3 C-1/C-2/C-10/C-13, §8.2 (CF-D1 compile-time-only +
 acc-unset in auto-walk-fold; CF-D2 kinds 13/14 IN, 17 OUT; CF-D4 purity gate extends
 to :into/:run; CF-D8 doseq pre-expansion exception at f1-has?/f1-walk);
@@ -20,6 +21,7 @@ prog-h-hof-xfstep/xfb3/xfb4/xfdone (the semantics ST mirrors), THE LINE RANGE
 (16186-16340).
 
 ## Design as coded (SPEC v2, one two-file handshake)
+
 - SPEC: `[ctx F INIT kinds args X direct k helper temp noinit rng]`
   ctx ∈ {"transduce" "reduce" "into" "run"} (C-1, compile-time-only per CF-D1 —
   no core.vs row); kinds are descriptor NUMBERS (C-10's table: 1 map · 2 filter ·
@@ -56,6 +58,7 @@ prog-h-hof-xfstep/xfb3/xfb4/xfdone (the semantics ST mirrors), THE LINE RANGE
   that delayed it (loop head re-enters below that stage).
 
 ## Cross-lane seams / dependencies (named, not blocking)
+
 - `vs.core/rt-lineview?` is L-CORE/L-SEQPORT's pair-1 door name per
   lineview-census.tsv:66,109 — L-WALK emits the call; if the landed name differs
   it is a one-line fix at pair assembly. Owner: L-CORE (name), coordinator (check).
@@ -69,6 +72,7 @@ prog-h-hof-xfstep/xfb3/xfb4/xfdone (the semantics ST mirrors), THE LINE RANGE
   precedent: the walk already emits vs.core/line-range?, rt-indexed?, bw-view.
 
 ## Log
+
 - 06:17 ET lane opened; worktree created at 5869fd311e49 (checkout of 71,898
   files took ~8 min under fleet load — environment, not a leg).
 - Reads complete; design above fixed before any edit (map first-step 2's
@@ -79,6 +83,7 @@ NEXT: session baselines (map probes 1-5) on the installed pair 61a516ab via
 compiled probe programs; then the analyzer.vs edit via file-scoped vs src!.
 
 ## Baselines (probe1.vs on installed pair 61a516ab, `vs run`, 175 s wall under fleet load)
+
 - `(auto-explain (reduce + 0 (map inc (filter odd? [1 2 3]))))` → the fused let
   (arm 2/3 only; the seed is a literal), meta `{:vs/dispatch :unknown}` — no CTX
   anywhere today. The F1 walk rewrites the site INSIDE auto-explain before the
@@ -223,6 +228,7 @@ draft-analyzer.txt's forms into analyzer.vs via file-scoped `vs src!`
 create canonical_form_test.vs from draft-test.txt.
 
 ## Update — Sat 2026-11-07 ~13:00 ET (post-compaction session)
+
 - canonical_form_test.vs WRITTEN (vs/test/vs/canonical_form_test.vs): CTX-in-auto-explain
   rows for all 8 spellings + printed canonical forms; §2.1 completion fixtures with
   completions counted (transduce exactly-once incl. after reduced; :reduce user-fn
@@ -259,6 +265,7 @@ create canonical_form_test.vs from draft-test.txt.
 Pickup verified firsthand: local branch tip b4b984793fd4 (STATUS + full
 drafts + canonical_form_test.vs written, NOT yet run). State the STATUS
 above left implicit, made explicit here:
+
 - analyzer.vs: the src-program bootstrap DID land locally (src-compile2.log
   EXIT 0; ~/.cache/vs-src/src-0a40f3e9bdae57cb.cwasm present). A prior local
   session then fed PART of batch 1: working-tree analyzer.vs already carries
@@ -273,6 +280,7 @@ above left implicit, made explicit here:
   feeding; the staging set is the finer-grained one.
 
 ### Slot claimed
+
 - slot.u22-lwalk CLAIMED on J per protocol: was FIRST in WAITING, slots
   4/5 (cohostinstall, flagship4, u22-ltool, wakesleep), J load 2.07 < 10.
   Name removed from WAITING (head is now u22-lportpass). NOTE: slot.u22-ltool
@@ -280,6 +288,7 @@ above left implicit, made explicit here:
   coordinator (its J legs may still be live; not mine to clear).
 
 ### BLOCKER (banked, fleet-level): J's root disk is 100% FULL
+
 - df on J: /dev/root 96G, 96G used, 79M avail, 100%.
 - Consequence: `git worktree add ~/lwalk-wt origin/claude/vs-1brc-o4c-lwalk`
   FAILED mid-checkout ("No space left on device" writing

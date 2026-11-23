@@ -20,22 +20,22 @@
 ;;
 ;; ANCHOR (verbatim, occurs once):
 ;;
-;;   "fold"
-;;   "split"
-;;   ;; CC-STREAM / CC-WAIT (2026-10-11): the stream and waitable-set names are rostered once, in the UP1 FINISH
+;; "fold"
+;; "split"
+;; ;; CC-STREAM / CC-WAIT (2026-10-11): the stream and waitable-set names are rostered once, in the UP1 FINISH
 ;;
 ;; REPLACEMENT:
 ;;
-;;   "fold"
-;;   "split"
-;;   ;; W12 (2026-11-13, roster row landed via W12FIX2): the content cache's arming
-;;   ;; root. `fold-cache-arm!` is defined in core.vs (with prog-h-fold-cache and
-;;   ;; the consult inside prog-h-fold-slices) but was never rostered, so no
-;;   ;; compiled program could resolve it and the production core image dropped
-;;   ;; the whole surface (pair-6 core names: fold-cache-arm! 0 hits, measured
-;;   ;; W12FIX 2026-11-14). Roster-only name: not in intern.vs's band.
-;;   "fold-cache-arm!"
-;;   ;; CC-STREAM / CC-WAIT (2026-10-11): the stream and waitable-set names are rostered once, in the UP1 FINISH
+;; "fold"
+;; "split"
+;; ;; W12 (2026-11-13, roster row landed via W12FIX2): the content cache's arming
+;; ;; root. `fold-cache-arm!` is defined in core.vs (with prog-h-fold-cache and
+;; ;; the consult inside prog-h-fold-slices) but was never rostered, so no
+;; ;; compiled program could resolve it and the production core image dropped
+;; ;; the whole surface (pair-6 core names: fold-cache-arm! 0 hits, measured
+;; ;; W12FIX 2026-11-14). Roster-only name: not in intern.vs's band.
+;; "fold-cache-arm!"
+;; ;; CC-STREAM / CC-WAIT (2026-10-11): the stream and waitable-set names are rostered once, in the UP1 FINISH
 ;;
 ;; VERIFY after applying: grep -c '"fold-cache-arm!"' core_vars.vs == 1 and
 ;; scripts/check-intern-table passes on the roster extracts (the bake's own

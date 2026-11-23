@@ -28,7 +28,7 @@ user=> (map sq (range 5))
 user=>
 ```
 
-***1 and *2 (a var is a value)**
+***1 and _2 (a var is a value)_*
 
 ```
 user=> (defn sq "Square." [n] (* n n))

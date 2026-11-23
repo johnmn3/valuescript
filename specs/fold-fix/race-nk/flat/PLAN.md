@@ -25,21 +25,22 @@ low level features in CLJ/JVM and CLJS/JS. And try to get it going fast on all 3
 ## The design: one flat implementation (eve's), host primitives plugged under it
 
 ```
-  eve.flat.chunk / column / sister   ← shared, written ONCE over eve.flat-io (no byte-level host branches)
-  ───────────────────────────────────────────────────────────────────────────────
-  eve.flat-io  (NEW adapter feature)  chunk bytes · reads · in-place key compare · writer · typed tuples · cursors
-     flat-io/portable   byte arrays, plain arithmetic (today's :default arms, moved)       every host, inbuilt
-     flat-io/jvm        byteArrayViewVarHandle LE loads, Arrays.mismatch compares,         JVM, bb (fast)
-                        a tuple = a vector type over the chunk's bytes (no copy)
-     flat-io/js         DataView / Uint8Array.subarray, TextDecoder, a tuple = a           ClojureScript, nbb (fast)
-                        typed-array view
-     flat-io/vs         a chunk = a VS string leaf; reads = mmap loads at rt-blob-off;     ValueScript (fast)
-                        the writer = rt-strleaf + stores (R7's builder); a tuple = VS's
-                        row (core's flat-map-row / the U2.2 tuple); the cursor = the
-                        compiler's lowering (R7's rd-fc sites, generalized)
+eve.flat.chunk / column / sister   ← shared, written ONCE over eve.flat-io (no byte-level host branches)
+───────────────────────────────────────────────────────────────────────────────
+eve.flat-io  (NEW adapter feature)  chunk bytes · reads · in-place key compare · writer · typed tuples · cursors
+   flat-io/portable   byte arrays, plain arithmetic (today's :default arms, moved)       every host, inbuilt
+   flat-io/jvm        byteArrayViewVarHandle LE loads, Arrays.mismatch compares,         JVM, bb (fast)
+                      a tuple = a vector type over the chunk's bytes (no copy)
+   flat-io/js         DataView / Uint8Array.subarray, TextDecoder, a tuple = a           ClojureScript, nbb (fast)
+                      typed-array view
+   flat-io/vs         a chunk = a VS string leaf; reads = mmap loads at rt-blob-off;     ValueScript (fast)
+                      the writer = rt-strleaf + stores (R7's builder); a tuple = VS's
+                      row (core's flat-map-row / the U2.2 tuple); the cursor = the
+                      compiler's lowering (R7's rd-fc sites, generalized)
 ```
 
 The contract of `eve.flat-io` (first cut; the conformance test fixes it byte for byte):
+
 - **chunk:** `(chunk bs)` the host's chunk of bytes · `(chunk-len c)`.
 - **reads:** `u8 u16 u32 i32 i64 f32 f64` at an absolute offset (little-endian) · `varint` → `[v next]` ·
   `utf8 c off len` → the host's string · `scalar c off` (eve's scalar bytes at off → the value).

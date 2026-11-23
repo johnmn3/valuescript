@@ -13,13 +13,13 @@ python3 vs/ex/reagami_counter/check.py   # the same page in Chromium, end to end
 
 ## What it is made of
 
-| piece | where |
-|---|---|
-| the demo | `core.cljs` (this directory) |
-| reagami (borkdude/reagami v0.0.36) | `vs/src/reagami/core.vs` — the renderer ported onto vs.dom; tests `vs/test/vs/reagami_test.vs` |
-| cljs-thread's API (`t/atom`, `spawn`, `in`, `future`, `add-watch`) | `vs/src/cljs_thread/core.vs` (the P3 work); battery `vs/test-cljs-thread/run.sh` |
-| d3 and canvas-confetti | the page's libraries (`index.html`, jsdelivr), called through vs.dom's proxy executor (`px-global`, `px-call`; the P1 work) |
-| the page | `index.html` over the browser page host; `serve.py --page` serves it |
+| piece                                                              | where                                                                                                                       |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| the demo                                                           | `core.cljs` (this directory)                                                                                                |
+| reagami (borkdude/reagami v0.0.36)                                 | `vs/src/reagami/core.vs` — the renderer ported onto vs.dom; tests `vs/test/vs/reagami_test.vs`                              |
+| cljs-thread's API (`t/atom`, `spawn`, `in`, `future`, `add-watch`) | `vs/src/cljs_thread/core.vs` (the P3 work); battery `vs/test-cljs-thread/run.sh`                                            |
+| d3 and canvas-confetti                                             | the page's libraries (`index.html`, jsdelivr), called through vs.dom's proxy executor (`px-global`, `px-call`; the P1 work) |
+| the page                                                           | `index.html` over the browser page host; `serve.py --page` serves it                                                        |
 
 ## Changes from the original, each forced by the platform
 

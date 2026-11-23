@@ -6,6 +6,7 @@ amendment to the WebAssembly execution semantics ([`spec/runtime.mkd`](https://g
 it extends the execution model, and it does not prescribe how an implementation realizes the extension. The injector
 that realizes it in a module is `vs.toolchain.meter` (metering brief unit MW-1). The plan, the evidence and the brief
 are under `docs/metering/`:
+
 - plan §2.1–2.2: the field;
 - plan §4.1–4.2: the design;
 - plan §7: the amendment that makes admission profiling the purpose.
@@ -14,14 +15,15 @@ are under `docs/metering/`:
 
 σ has four tiers and an identity.
 
-| tier | covers | σ v1 |
-|---|---|---|
-| **S0** operators | every operator σ defines: 278 rows, keyed by opcode (a prefixed operator is `prefix × 65536 + sub-opcode`) | wasmtime 45's default fuel weights: **0** for `nop drop block loop unreachable return else end`, **1** for every other operator |
-| **S1** variable operators | `memory.grow` per page; `memory.fill` / `memory.copy` / `memory.init` per byte; `table.init` / `table.copy` / `table.fill` / `table.grow` per element | the count is the operand on top of the stack; rate **0** per unit (wasmtime 45 charges these flat) |
-| **S2** calls | the entry fee; the frame rule of the logical stack | entry fee **1**; a frame is 64 activation bytes + its params' and locals' bytes + its maximum operand stack's bytes, at i32 / f32 4 B, i64 / f64 / ref 8 B, v128 16 B |
-| **S3** host imports | the 20 `wasi_snapshot_preview1` functions the shipped artifacts import (`scripts/check-imports`); the 13 op families the `vs.host` bridge writes (`src/vs/host.vs`) | each row names its unit and where its count comes from; every row `:uncalibrated`, `:charge nil` |
+| tier                      | covers                                                                                                                                                              | σ v1                                                                                                                                                                  |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **S0** operators          | every operator σ defines: 278 rows, keyed by opcode (a prefixed operator is `prefix × 65536 + sub-opcode`)                                                          | wasmtime 45's default fuel weights: **0** for `nop drop block loop unreachable return else end`, **1** for every other operator                                       |
+| **S1** variable operators | `memory.grow` per page; `memory.fill` / `memory.copy` / `memory.init` per byte; `table.init` / `table.copy` / `table.fill` / `table.grow` per element               | the count is the operand on top of the stack; rate **0** per unit (wasmtime 45 charges these flat)                                                                    |
+| **S2** calls              | the entry fee; the frame rule of the logical stack                                                                                                                  | entry fee **1**; a frame is 64 activation bytes + its params' and locals' bytes + its maximum operand stack's bytes, at i32 / f32 4 B, i64 / f64 / ref 8 B, v128 16 B |
+| **S3** host imports       | the 20 `wasi_snapshot_preview1` functions the shipped artifacts import (`scripts/check-imports`); the 13 op families the `vs.host` bridge writes (`src/vs/host.vs`) | each row names its unit and where its count comes from; every row `:uncalibrated`, `:charge nil`                                                                      |
 
 **The operator set.**
+
 - **What v1 covers.** The core instruction set of Wasm 3.0 less SIMD (`0xfd`) and GC (`0xfb`), plus threads (`0xfe`).
   - The legacy exception operators (`try catch catch_all delegate rethrow`) are not in it; the exnref ones (`throw`,
     `throw_ref`, `try_table`) are.
@@ -32,6 +34,7 @@ are under `docs/metering/`:
   an S0 row (`test/vs/meter_schedule_test.vs` reads them off the encoder's source).
 
 **The identity.** `schedule-id = "sha256:" ‖ hex(sha256(canonical(σ) ‖ "\n" ‖ injector-version))`.
+
 - **Canonical text.** `canonical` writes each kind of value one way:
   - `nil`, `true`, `false`;
   - an integer in decimal;
@@ -72,6 +75,7 @@ The instance's values are per instance. The mesh hosts run one instance set per 
 
 **What a metered block is.** A function body is divided into metered blocks. A block starts at the function's first
 instruction, and after every instruction that can transfer control or leave the frame:
+
 - `block`, `loop`, `if`, `else`, `end`;
 - `br`, `br_if`, `br_table`, `br_on_null`, `br_on_non_null`, `return`, `unreachable`;
 - every call: `call`, `call_indirect`, `call_ref` and the `return_call` forms. A callee can throw.
@@ -91,6 +95,7 @@ throw out of a callee), the fee already charged stays charged.
 
 **When it happens.** Decreasing `meter_left` by a fee would take it below 0, or the fee itself overflows a signed
 64-bit integer. Then:
+
 - `meter_left` is set to 0;
 - execution ends with exit code **`VS_METER_EXHAUSTED` = 96**;
 - none of the block's instructions runs.
@@ -107,7 +112,8 @@ module ends the run with it (`proc_exit`, or a trap the host maps to it) is the 
 ### Variable operators
 
 **The rule.** An S1 operator charges from its operand before it executes. Immediately before it is reduced:
-1. The count *n* is read from the operand stack at the row's `:operand` position (0, the top, for every v1 row).
+
+1. The count _n_ is read from the operand stack at the row's `:operand` position (0, the top, for every v1 row).
 2. `meter_left` is decreased by `per-unit × n`, under the exhaustion rule above.
 
 The operator's S0 cost is already in its block's fee.
@@ -148,6 +154,7 @@ export. It is wasmtime's per-function minimum (`fuel_consumed: 1` at function en
   - Labels are not counted.
 
 **The rules for the stack:**
+
 1. **Entry.** On entry to a defined function f, if `stack_height + frame(f) > stack_limit`, execution ends with exit
    code **`VS_METER_STACK_EXHAUSTED` = 97**, before f's first block is charged. Otherwise `stack_height` increases by
    `frame(f)`.
@@ -167,14 +174,16 @@ and architecture, and the logical stack does not.
 
 **S3 names what each import is measured by.** The unit is `:byte` or `:subscription`, or nil for a call measured by
 its count alone. The source is one of:
-- `[:param i]`: the *i*-th operand, read before the call;
-- `[:u32-at i]`: the u32 the host wrote at the address in operand *i*, read when the call returns. That is the bytes
+
+- `[:param i]`: the _i_-th operand, read before the call;
+- `[:u32-at i]`: the u32 the host wrote at the address in operand _i_, read when the call returns. That is the bytes
   `fd_read`, `fd_write` and `fd_readdir` actually moved.
 
 A profile run reports, per row, the calls and the units counted (plan §7: S3 is reported as measured calls and bytes,
 `charge: null`).
 
 **`vs.host` frames.** Each family is measured in bytes:
+
 - the frame on fd 1 and its answer line on fd 0;
 - for `http` and `worker`, also each event line the host pushes.
 
@@ -187,6 +196,7 @@ prices them (brief MW-7, optional since plan §7).
 ## σ v1 and wasmtime 45 fuel
 
 σ v1 is wasmtime 45's fuel definition, as data.
+
 - **On a completed run,** the v1 counter equals wasmtime 45.0.x's default fuel consumed, to the unit. That counter is
   `budget − meter_left`, entry fees included.
 - **The evidence.** It is plan §7's measured identity, `fuel = σ-v1 S0 counter + 1 per function entry`, exact on every
@@ -217,6 +227,7 @@ Closing it means setting an S1 rate, which is a v2 schedule with its own id. It 
 ```
 
 **What the namespace provides:**
+
 - `instructions` / `mnemonics`: the operator table and its text-format names.
 - `sigma-v1`: σ itself.
 - `canonical`: the text the id hashes.

@@ -12,17 +12,18 @@ system and peer server; this build runs eve's network — `bb net:local` from ev
 dashboard is a VS program, the dashboard server (launch.py) the Python host that starts them. It needs babashka
 (`bb`) on PATH and eve's tree (`VS_INSPECT_EVE`, default the `eve/` beside `vs/`).
 
-| node | what runs | where |
-|---|---|---|
-| browser | the dashboard, `dashboard.vs`, in dom.js's Web Worker; it reads and writes the atoms itself (the network atom, every block direct from the store by a presigned URL) | the page |
-| dashboard server | `launch.py`: the page, its program, and `/api/topology` · `/api/store` · `/api/broker-log` · `/api/eval` · `/api/job` | this process |
-| atom broker | `eve.net.broker` (passive: deref, cas-root, presign) | `bb net:local` |
-| blob store | `eve.net.store` | `bb net:local` |
-| thread servers 0–2 | `eve.thread.server`, each with a `:work` pool; thread server 0 is also the app host (eve's page) | one process each |
-| atoms | `counter`, `app-state`, made by the page at boot | the broker, blocks in the store |
+| node               | what runs                                                                                                                                                            | where                           |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| browser            | the dashboard, `dashboard.vs`, in dom.js's Web Worker; it reads and writes the atoms itself (the network atom, every block direct from the store by a presigned URL) | the page                        |
+| dashboard server   | `launch.py`: the page, its program, and `/api/topology` · `/api/store` · `/api/broker-log` · `/api/eval` · `/api/job`                                                | this process                    |
+| atom broker        | `eve.net.broker` (passive: deref, cas-root, presign)                                                                                                                 | `bb net:local`                  |
+| blob store         | `eve.net.store`                                                                                                                                                      | `bb net:local`                  |
+| thread servers 0–2 | `eve.thread.server`, each with a `:work` pool; thread server 0 is also the app host (eve's page)                                                                     | one process each                |
+| atoms              | `counter`, `app-state`, made by the page at boot                                                                                                                     | the broker, blocks in the store |
 
 The map polls every 2 s. Each node shows its state (green up, red down) and its latency. Selecting a node shows what
 it holds:
+
 - **the store:** its PUT count;
 - **the broker:** the atoms' epochs and roots, and the network's own output (`bb net:local`'s lines);
 - **a thread server:** its rid, pool, threads and the jobs it ran, and a button that submits `eve.thread.probe/who` to

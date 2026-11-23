@@ -19,22 +19,22 @@ best of 9 interleaved, every hash equal to cfast's. Re-derive anything before yo
 - What it moved here (best walls, ms; R4 alone vs R4 with the snapshot):
 
   | input | 1w before | 1w after | 4w before | 4w after |
-  |---|---|---|---|---|
-  | v500k | 79.1 | 57.2 | 72.5 | 54.2 |
-  | m5 | 204.7 | 175.7 | 108.2 | 92.0 |
+  | ----- | --------- | -------- | --------- | -------- |
+  | v500k | 79.1      | 57.2     | 72.5      | 54.2     |
+  | m5    | 204.7     | 175.7    | 108.2     | 92.0     |
 
   For hello, main_end went from 24.3 ms to 4.6–4.9 ms.
 - Your "~29 ms of module load, boot and mesh setup" at v500k is a pre-snapshot figure. With the snapshot, a typical
   v500k 1w run (58 ms wall) breaks down like this (`VS_MESH_STATS=1`, 6 runs, lane log 7:42 PM ET):
 
-  | span | ms |
-  |---|---|
-  | `bin/vs` → `vs-wasm-leg` → run-cache check → host starts | ~12 |
-  | module map + instantiate + snapshot map | ~2 |
-  | slurp + split | 2–3 |
-  | fold | 21–23 |
-  | format | 12–15 (also 12 at m5) |
-  | inside main, outside the named phases | ~8 |
+  | span                                                     | ms                    |
+  | -------------------------------------------------------- | --------------------- |
+  | `bin/vs` → `vs-wasm-leg` → run-cache check → host starts | ~12                   |
+  | module map + instantiate + snapshot map                  | ~2                    |
+  | slurp + split                                            | 2–3                   |
+  | fold                                                     | 21–23                 |
+  | format                                                   | 12–15 (also 12 at m5) |
+  | inside main, outside the named phases                    | ~8                    |
 
 ## Who does what
 

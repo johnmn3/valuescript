@@ -10,11 +10,13 @@ FINISHER's (branch claude/vs-1brc-u22-finish); this branch stays mergeable, smal
 commits.
 
 ## Contract (PLAN.md §1 L-HOOKFWD; maps/canonical-form.md HOOK + FWD — the operative
+
 ## plan-areas copy; U2.2-CHANGES rows HOOK/FWD)
 
 Rows: HOOK, FWD. FWD has exactly one owner: this lane.
 
 Done-when (PLAN §1):
+
 1. No `->>` expansion contains `pmap-sync`/`partition-all` (done-bar grep over expansions).
 2. `grep -c 'estimate-seed-size' vs/src/vs/macros.vs` = 0.
 3. Hostless `thread-last` ≤ 1.1 × `transduce` (pair-3 measurement).
@@ -24,9 +26,10 @@ Done-when (PLAN §1):
    live blocks across the def ≤ +1; split-ms ≤ 1 ms; later `eval`/`var-get`/`resolve`/
    `alter-var-root` each see the vector of lines; a redefined `lines` refuses;
    `VS_F6_FWD=0` silent and equal.
-validate_in: probe-pair (pair 3) for both rows.
+   validate_in: probe-pair (pair 3) for both rows.
 
 Decisions of record this lane works under:
+
 - **CF-D3** (PLAN §8.2): FWD lives **analyzer-side** — post-pass over recorded edges,
   `f1-note-def!` precedent; C-11 fixes edge recording in the analyzer hook, first per
   root form (FWD edge recording → F1/CF sites → arrow walk → agg arm).
@@ -79,10 +82,10 @@ Decisions of record this lane works under:
 
 ## Log
 
-- ~16:10 ET — lane opened. Base recorded (above). Plan + operative CF map + CHANGES
+- ~~16:10 ET — lane opened. Base recorded (above). Plan + operative CF map + CHANGES
   rows read in full. Base-state inventory done (above). Worktree checkout arrived
   incomplete (72,287 tracked files missing — the `worktree add` checkout was cut
-  short); full restore running detached (~/workspace/lhookfwd-restore.log).
+  short); full restore running detached (~~/workspace/lhookfwd-restore.log).
   NEXT: verify restore; macros-side deletion edit.
 - Restore completed: 72,287 files restored, 0 deletions pending.
 - **HOOK macros side DONE — commit `eda16ea962da`, push-verified.** Deleted:

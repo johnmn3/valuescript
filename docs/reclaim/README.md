@@ -33,13 +33,13 @@ or by `new`. The header's argument ("versions evolve by path copy") rests on thr
 
 ## 2. Measured at BASE (verified here, 2026-10-06 ~3:10 PM ET, the committed builder)
 
-| probe | sequence | read after churn |
-|---|---|---|
-| P1 | FIXES-sf3-f22.md §10.6 verbatim: `s @a`, two conj, `m2 @a`, `(swap! a (fn [_] s))`, `(swap! a conj 1)`, churn | `s` whole (40) — **closed at BASE** |
-| P2 | validator installed; `s @a`; `(swap! a assoc 0 :x)`; churn | reading `s` throws (`#object[]`) — **UAF** |
-| P3 | `set-validator!` with a validator that keeps the version it is handed; churn | the kept version reads as an object — **UAF** |
-| P4 | `s @a`, churn, `m2 @a`, churn, `(reset! a s)`, churn | `s` whole — closed at BASE |
-| P5 | validator rejects a `conj`; `s @a` held; `(swap! a pop)`; churn | `s` reads count 0 — **UAF** |
+| probe | sequence                                                                                                      | read after churn                              |
+| ----- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| P1    | FIXES-sf3-f22.md §10.6 verbatim: `s @a`, two conj, `m2 @a`, `(swap! a (fn [_] s))`, `(swap! a conj 1)`, churn | `s` whole (40) — **closed at BASE**           |
+| P2    | validator installed; `s @a`; `(swap! a assoc 0 :x)`; churn                                                    | reading `s` throws (`#object[]`) — **UAF**    |
+| P3    | `set-validator!` with a validator that keeps the version it is handed; churn                                  | the kept version reads as an object — **UAF** |
+| P4    | `s @a`, churn, `m2 @a`, churn, `(reset! a s)`, churn                                                          | `s` whole — closed at BASE                    |
+| P5    | validator rejects a `conj`; `s @a` held; `(swap! a pop)`; churn                                               | `s` reads count 0 — **UAF**                   |
 
 §10.6 was measured on 10-04 at 2:26 and 3:29 PM ET, before the Phase 2 swap-protocol marking landed (`613a3c5`,
 4:46 PM ET that day):
@@ -65,7 +65,7 @@ class — one mark naming one hand-out — through the VALIDATOR:
 
 **The kernel holds I2 itself (program-runtime, no kernel.wasm change).** The escape-mark slot @284 keeps the mark in
 bits 0–30 (block offsets are below 2^31, alloc.vs B4 — the same fact retire.vs's own RT_MARK bit uses) and one
-**PENDING** bit, bit 31: *a value derived from the atom was handed out before it was the atom's value*.
+**PENDING** bit, bit 31: _a value derived from the atom was handed out before it was the atom's value_.
 
 - `rt-atom-mark!` (f1173) compares the value with the atom's current value (`$katom_now`): equal — the fast path,
   the mark is set to it; different (a candidate) — the mark is set to the CURRENT version and PENDING is set. The
@@ -100,13 +100,13 @@ A known predicate validator costs nothing.
 
 Reachable from `.vs` tests as `js/kr.*`, beside the existing `memory_pages`, `retire_diff_stats`, `alloc_c15_audit`:
 
-| row | answers |
-|---|---|
-| `(js/kr.retire_collect old new)` | the number of blocks a retire of `old` against `new` would release (`retire_tree_collect`, mode 1: nothing is freed) |
-| `(js/kr.alloc_class_audit)` | a 32-element vector: live blocks of size classes 0–14 by bitmap count (index 15 = 0, see `alloc_c15_audit`), then the regions each class 0–15 owns; the census counts one block of its own, in class 6 (the answer it writes), and the vector the row builds from it is a program value like any other |
-| `(js/kr.retire_epoch_current)` · `(js/kr.retire_epoch_inc)` | the epoch · the epoch after an increment |
-| `(js/kr.retire_begin_read)` · `(js/kr.retire_end_read e)` · `(js/kr.retire_readers e)` | pin (answers the pinned epoch) · unpin · readers pinned at `e` |
-| `(js/kr.retire_min_safe_epoch)` · `(js/kr.retire_set_last_swept e)` | the lowest pinned epoch, or the current one · the sweep floor |
+| row                                                                                    | answers                                                                                                                                                                                                                                                                                                |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `(js/kr.retire_collect old new)`                                                       | the number of blocks a retire of `old` against `new` would release (`retire_tree_collect`, mode 1: nothing is freed)                                                                                                                                                                                   |
+| `(js/kr.alloc_class_audit)`                                                            | a 32-element vector: live blocks of size classes 0–14 by bitmap count (index 15 = 0, see `alloc_c15_audit`), then the regions each class 0–15 owns; the census counts one block of its own, in class 6 (the answer it writes), and the vector the row builds from it is a program value like any other |
+| `(js/kr.retire_epoch_current)` · `(js/kr.retire_epoch_inc)`                            | the epoch · the epoch after an increment                                                                                                                                                                                                                                                               |
+| `(js/kr.retire_begin_read)` · `(js/kr.retire_end_read e)` · `(js/kr.retire_readers e)` | pin (answers the pinned epoch) · unpin · readers pinned at `e`                                                                                                                                                                                                                                         |
+| `(js/kr.retire_min_safe_epoch)` · `(js/kr.retire_set_last_swept e)`                    | the lowest pinned epoch, or the current one · the sweep floor                                                                                                                                                                                                                                          |
 
 ## 5a. What the slices found
 
@@ -160,19 +160,19 @@ Reachable from `.vs` tests as `js/kr.*`, beside the existing `memory_pages`, `re
 Every step was judged by its own lines; every artifact the runs used (the rebuilt `kernel.wasm`, the chains' lands)
 was restored with `git checkout` afterwards and none is committed.
 
-| step | when (ET) | result |
-|---|---|---|
-| gate battery, committed tree | 4:39–4:40 PM | 10/10 PASS, `RESULT: GREEN`; freshness `STALE` (corpus drift: `core.vs` — printed, not gated) |
-| whole suite, BASE builder | 4:41–4:58 PM | `files=223 pass=217 fail=0 walled=6`: the old files' only wall is `epoch_large_scale_test`; the work's five BASE walls are the three files needing §4's rows and the two UAF pins |
-| `retire_reentry_test.vs`, BASE builder | 4:59 PM | the six re-entry deftests pass; `a-one-shot-watch-keeps-old` FAILS (`old` prints `#object[]`); P2's deftest trips the run reading a freed block (`count not supported on this type: object`) |
-| `scripts/kernel-rebuild` | 5:00–5:02 PM | after the tool fix (`837589c0`: it was broken on main since `822cb5f5`): 1,020 bodies, 26 windows; 156,929 B vs the committed 156,916 B — `wasm2wat` diff confined to function 868, `retire_min_safe_epoch` |
-| chain #1 (HEAD `837589c0`) | 5:03–5:14 PM | `FIXED POINT: gen3 == gen2 (3,131,355 B)`, core walk `E 1512 50180 0 0`, both `SYMTAB-VERIFY … OK` |
-| work files + suite on land #1 | 5:14–5:36 PM | `files=223 pass=221 fail=1 walled=1` — two defects of this work's own, fixed in `e3bc55d6`: the class census counted its own 16-B block in class 2, and a deftest miscounted `set-validator!`'s check |
-| `dsl-port-gate program-runtime` | 5:36–5:37 PM | `IDENTICAL 138531 B` |
-| chain #2 (HEAD `e3bc55d6`) | 5:37–5:48 PM | `FIXED POINT: gen3 == gen2 (3,131,337 B, sha d50f6aa416755ada)`, core 958,683 B (`b47441b52c691887`), walk `E 1512 50180 0 0`, both `SYMTAB-VERIFY … OK` |
-| **whole suite, land #2** | 5:48–6:05 PM | **`files=223 pass=222 fail=0 walled=1`** — the wall is `epoch_large_scale_test` (as at BASE); `retire_reentry_test` 40/0, `retire_oracle_pins_test` 31/0 (trapped at BASE), `retire_oracle_rows_test` 92/0, `retire_parity_test` 67/0, `retire_size_class_test` 135/0, every retire / escape test as before |
-| gate battery, land #2 in place | 6:05–6:07 PM | 10/10 PASS, `RESULT: GREEN` |
-| `epoch_large_scale_test`, land #2, alone | 6:08 PM | tests 1–3 PASS; test 4 `out of memory: no memory left in the slab, building a map` — as at BASE (§5a) |
+| step                                     | when (ET)    | result                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| gate battery, committed tree             | 4:39–4:40 PM | 10/10 PASS, `RESULT: GREEN`; freshness `STALE` (corpus drift: `core.vs` — printed, not gated)                                                                                                                                                                                                               |
+| whole suite, BASE builder                | 4:41–4:58 PM | `files=223 pass=217 fail=0 walled=6`: the old files' only wall is `epoch_large_scale_test`; the work's five BASE walls are the three files needing §4's rows and the two UAF pins                                                                                                                           |
+| `retire_reentry_test.vs`, BASE builder   | 4:59 PM      | the six re-entry deftests pass; `a-one-shot-watch-keeps-old` FAILS (`old` prints `#object[]`); P2's deftest trips the run reading a freed block (`count not supported on this type: object`)                                                                                                                |
+| `scripts/kernel-rebuild`                 | 5:00–5:02 PM | after the tool fix (`837589c0`: it was broken on main since `822cb5f5`): 1,020 bodies, 26 windows; 156,929 B vs the committed 156,916 B — `wasm2wat` diff confined to function 868, `retire_min_safe_epoch`                                                                                                 |
+| chain #1 (HEAD `837589c0`)               | 5:03–5:14 PM | `FIXED POINT: gen3 == gen2 (3,131,355 B)`, core walk `E 1512 50180 0 0`, both `SYMTAB-VERIFY … OK`                                                                                                                                                                                                          |
+| work files + suite on land #1            | 5:14–5:36 PM | `files=223 pass=221 fail=1 walled=1` — two defects of this work's own, fixed in `e3bc55d6`: the class census counted its own 16-B block in class 2, and a deftest miscounted `set-validator!`'s check                                                                                                       |
+| `dsl-port-gate program-runtime`          | 5:36–5:37 PM | `IDENTICAL 138531 B`                                                                                                                                                                                                                                                                                        |
+| chain #2 (HEAD `e3bc55d6`)               | 5:37–5:48 PM | `FIXED POINT: gen3 == gen2 (3,131,337 B, sha d50f6aa416755ada)`, core 958,683 B (`b47441b52c691887`), walk `E 1512 50180 0 0`, both `SYMTAB-VERIFY … OK`                                                                                                                                                    |
+| **whole suite, land #2**                 | 5:48–6:05 PM | **`files=223 pass=222 fail=0 walled=1`** — the wall is `epoch_large_scale_test` (as at BASE); `retire_reentry_test` 40/0, `retire_oracle_pins_test` 31/0 (trapped at BASE), `retire_oracle_rows_test` 92/0, `retire_parity_test` 67/0, `retire_size_class_test` 135/0, every retire / escape test as before |
+| gate battery, land #2 in place           | 6:05–6:07 PM | 10/10 PASS, `RESULT: GREEN`                                                                                                                                                                                                                                                                                 |
+| `epoch_large_scale_test`, land #2, alone | 6:08 PM      | tests 1–3 PASS; test 4 `out of memory: no memory left in the slab, building a map` — as at BASE (§5a)                                                                                                                                                                                                       |
 
 **Landing this branch** needs the same two builds: `scripts/kernel-rebuild` + `wat2wasm` (the `retire_min_safe_epoch`
 change) into `kernel.wasm`, then the chain with `CHAIN_SOURCE_COMMIT` at the landing commit, copying the eight files.
