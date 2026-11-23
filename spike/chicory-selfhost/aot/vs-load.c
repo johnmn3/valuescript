@@ -828,6 +828,9 @@ static void on_segv(int sig, siginfo_t *si, void *uc) {
   _exit(134);
 }
 
+/* VSRT_NO_MAIN: another host (the native embedder, the interpreter tier) includes this file for its runtime —
+ * memories, tables, exceptions, wait/notify, WASI, instantiation — and brings its own main */
+#ifndef VSRT_NO_MAIN
 int main(int argc, char **argv) {
   for (int k = 0; k < 3; k++) FD[k] = (wfd) {1, k, 0, 0};
   int a = 1;
@@ -884,3 +887,4 @@ int main(int argc, char **argv) {
             T_END - (T_INIT ? T_INIT : T_DL));
   return MAIN_TH.exit_code;
 }
+#endif /* VSRT_NO_MAIN */
