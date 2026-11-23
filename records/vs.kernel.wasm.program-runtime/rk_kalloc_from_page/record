@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_kalloc_from_page
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:89e8b0cbb0d58193c5f3637af3a7b0c3853607c87abf897f156b3feddc801a79 158
-module kbody k1.body sha256:f289f4a7172988836003cce0fa2d7de0a9e87738dca80cd1453f5d5575f258a5 18 mode=k1
+module kbody k1.body sha256:8a7698f8ec1a4d8ef1b0c7007ba5c6fc9271bc0dfd7f2928b96652a73f364519 18 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-alloc-from-page"
 layout kernel
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

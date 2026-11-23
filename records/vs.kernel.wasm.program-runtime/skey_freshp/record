@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/skey_freshp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:1ffe01a156990aa548b5dc03e4f3e0f379cfba29ace568e29f8c03f3d2881883 1252
-module kbody k1.body sha256:5efa89a1be346e0bee4d01b579bf8d9783315f75ab42c290e4e0f097ec77c3d3 212 mode=k1
+module kbody k1.body sha256:d3e8690d2a64029d11019d2a0dccbb240b8862506d2238f994adaeb95b3e1cc8 212 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/loc_fswap_held
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b784dce9bea843e29f0b621e08997f7e7d58d3d8a3d21307dd2f0be34233ccaa 678
-module kbody k1.body sha256:428520946cb5ee29b4ea98839ac4f50c39e329034aad285236d5ef19dd4caa39 98 mode=k1
+module kbody k1.body sha256:2c55a5ec04d49e23a36e1a4940de3a1ae4443749d751cb655e1a60b9362587bc 98 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
