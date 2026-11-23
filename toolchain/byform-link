@@ -159,6 +159,10 @@ say "byform VALID: $(stat -c %s $WORK/byform.wasm) B sha $(sha256sum < $WORK/byf
 # ── the unresolved-callees read (the chain reports it; strict only under CHAIN_UNRESOLVED=strict) ──
 # … run BESIDE the arm check below (plan item G step 4, docs/build-as-library.md): both read only byform.wasm and its names,
 # each one process; MEASURED in the CP17 link: 19 s and 47 s back to back
+# the tool compiled ONCE before the two branches: both run `unresolved`, and on a cold $TOOLS both compiled it and `cp`'d it
+# onto the same file — the second copy truncated the module the first wasmtime had mapped. MEASURED 2026-11-23 (the
+# first link on a fresh box after this step): `Bus error … $wasm`, THE ARM CHECK FATAL on a VALID pair
+tool unresolved > /dev/null
 run unresolved $WORK/byform.wasm $WORK/byform.names $VS/.unresolved-callees > $WORK/logs/byform-unresolved.log 2>&1 &
 upid=$!
 # ── THE ARM CHECK (D9-32 / D6-112, the link's rot check): every name a site sends BY NAME to a u.f<n> dispatcher (a
