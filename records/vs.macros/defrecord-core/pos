@@ -5,8 +5,6 @@ vs-pos 1 relative
 674 2 2 3 41 114
 701 2 4 14 4 47
 710 2 4 9 4 48
-865 2 -114 22 -104 89 vs.macros/-list3
-871 2 4 9 4 48
 883 2 4 5 41 113
 910 2 6 23 6 48
 933 2 6 7 41 112
@@ -14,13 +12,17 @@ vs-pos 1 relative
 944 2 6 7 41 112
 946 2 8 23 8 56
 955 2 6 7 41 112
-957 2 -11 49 -11 65 vs.macros/arr-push
+957 2 -11 30 -11 48
 971 2 9 23 9 49 vs.macros/-sym
 986 2 6 7 41 112
 988 2 10 23 10 40 vs.macros/tmp-sym
 1019 2 6 7 41 112
 1021 2 11 23 16 32
 1026 2 11 38 11 45 vs.macros/-vec0
+1177 2 -115 58 -115 78 vs.macros/-sym
+1204 2 11 38 11 45 vs.macros/-vec0
+1428 2 -114 22 -104 89 vs.macros/-list3
+1440 2 11 38 11 45 vs.macros/-vec0
 1453 2 11 23 16 32
 1477 2 12 29 12 37
 1510 2 12 25 16 31
@@ -28,12 +30,8 @@ vs-pos 1 relative
 1518 2 14 37 14 54 vs.macros/-core-sym
 1535 2 14 29 15 74 vs.macros/-list3
 1537 2 15 56 15 71
-1544 2 -29 63 -29 93 vs.macros/-list2
-1580 2 15 56 15 71
 1602 2 15 36 15 72
 1618 2 15 56 15 71
-1625 2 -29 63 -29 93 vs.macros/-list2
-1661 2 15 56 15 71
 1683 2 15 36 15 72
 1686 2 15 31 15 73 vs.macros/-kw
 1701 2 14 29 15 74 vs.macros/-list3
@@ -62,8 +60,6 @@ vs-pos 1 relative
 2970 2 25 35 25 76 vs.macros/-vec3
 3426 2 25 23 25 82
 3435 2 25 11 25 83 vs.macros/-make-list
-3748 2 -115 28 -115 40 vs.macros/-sym
-3761 2 25 11 25 83 vs.macros/-make-list
 3855 2 24 9 41 111 vs.macros/-list4
 3858 2 28 19 28 30 vs.macros/-sym
 3874 2 28 11 33 80 vs.macros/-list3
@@ -81,8 +77,6 @@ vs-pos 1 relative
 5341 2 33 27 33 78
 5358 2 33 19 33 79 vs.macros/-list1
 5824 2 28 11 33 80 vs.macros/-list3
-6132 2 -106 56 -106 81 vs.macros/-list2
-6169 2 28 11 33 80 vs.macros/-list3
 6310 2 24 9 41 111 vs.macros/-list4
 6313 2 37 19 37 32 vs.macros/-sym
 6329 2 37 11 41 110 vs.macros/-list4
@@ -96,6 +90,8 @@ vs-pos 1 relative
 6851 2 40 44 40 56 vs.macros/-acc1
 6867 2 40 33 40 66 vs.macros/-acc-into
 7084 2 40 21 40 67 vs.macros/-make-list
+7391 2 -29 63 -29 93 vs.macros/-list2
+7502 2 40 21 40 67 vs.macros/-make-list
 7530 2 39 13 41 109 vs.macros/-list3
 7533 2 41 51 41 95
 7550 2 41 44 41 101 vs.macros/-acc2

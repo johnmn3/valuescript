@@ -7,6 +7,8 @@ vs-pos 1 relative
 1127 2 2 59 2 75 vs.macros/-val-eq
 1514 2 2 55 4 56
 1521 2 2 85 2 103 vs.macros/-val-eq
+1622 2 -10 89 -10 127
+1759 2 2 85 2 103 vs.macros/-val-eq
 1908 2 2 81 4 55
 1915 2 3 7 3 25 vs.macros/-val-eq
 2302 2 3 3 4 54

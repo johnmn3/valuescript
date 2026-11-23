@@ -1,9 +1,9 @@
 vs-record 1
 name vs.macros/-agg-byte-row
 source src/vs/macros.vs
-span sha256:f4b20128c0ede92939790a1472d14df6b3bc119c52b0a6aa1869230c12e4e2b6 640
+span sha256:ba2763a5f4c9b83350013c3d271bb32599e0142274ef86693852543f26232fa4 653
 order 495
-module fn fn.wasm sha256:13d459d4e0461aaa19dc0c1e0df86f1e34bd845d74370aca192de508dddabc05 3842 kind=1
+module fn fn.wasm sha256:5c4f690f3593e4b41ede1fc27c8aaae8dcb32963a1bc89d563d65fcd159a5b06 3860 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "values-equal"
@@ -18,7 +18,7 @@ leaf fn 10 "vs.form-runtime/makeVector"
 leaf fn 11 "vs.macros/-wc-norm"
 leaf fn 12 "w"
 leaf fn 13 "vs.macros/-wc-comp"
-inline vs.macros/-acc5
+inline vs.macros/-acc6
 inline vs.macros/-kw
 inline vs.macros/-make-vector
 inline vs.macros/-vec1

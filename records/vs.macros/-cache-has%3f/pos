@@ -3,6 +3,5 @@ vs-pos 1 relative
 341 2 2 24 2 34
 535 2 2 13 2 35
 542 2 2 3 2 36 vs.macros/-truthy?
-888 2 -14 30 -14 43
-982 2 2 3 2 36 vs.macros/-truthy?
+544 2 -4 118 -4 140 vs.macros/-make-vector
 1004 0 0 0 0 0

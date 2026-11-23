@@ -1,15 +1,19 @@
 == fn
 vs-pos 1 relative
-321 2 -73 14 -73 47
 325 2 2 7 2 39
-334 2 -4 5 -4 28 vs.macros/f6-sym-named?
-337 2 -10 36 -10 74 vs.macros/f6-sym-named?
-385 2 -5 5 -5 26 vs.macros/f6-sym-named?
-410 2 -10 36 -10 74 vs.macros/f6-sym-named?
+360 2 -4 5 -4 28 vs.macros/f6-sym-named?
+372 2 2 7 2 39
 414 2 2 3 4 18
 416 2 3 12 3 34
-425 2 -5 5 -5 26 vs.macros/f6-sym-named?
-429 2 3 9 3 37
+425 2 3 9 3 37
+436 2 -5 5 -5 26 vs.macros/f6-sym-named?
+439 2 3 9 3 37
+444 2 -7 3 -1 15 cond
+446 2 -6 5 -6 26 vs.macros/f6-sym-named?
+456 2 -7 3 -1 15 cond
+457 2 3 9 3 37
+499 2 -60 30 -60 46 vs.macros/-f1-tj
+504 2 3 9 3 37
 516 2 3 5 3 53
 534 2 2 3 4 18
 548 0 0 0 0 0

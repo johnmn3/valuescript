@@ -22,7 +22,7 @@ vs-pos 1 relative
 2021 2 10 37 10 44
 2055 2 10 16 10 60
 2180 2 9 14 10 61 vs.macros/-list3
-2229 2 0 11 0 115 vs.macros/-list3
+2229 2 -17 9 -11 54
 2234 2 9 14 10 61 vs.macros/-list3
 2636 2 3 3 35 48
 2638 2 11 18 11 25
@@ -72,7 +72,7 @@ vs-pos 1 relative
 7256 2 24 40 24 52 vs.macros/-sym
 7272 2 24 32 25 78 vs.macros/-list3
 7275 2 24 73 24 90 vs.macros/-core-sym
-7292 2 24 65 24 96 vs.macros/-list3
+7292 2 -5 80 -5 87 vs.macros/-list3
 7776 2 24 53 24 97 vs.macros/-vec2
 8251 2 24 32 25 78 vs.macros/-list3
 8254 2 25 34 25 77

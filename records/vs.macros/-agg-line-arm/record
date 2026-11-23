@@ -1,9 +1,9 @@
 vs-record 1
 name vs.macros/-agg-line-arm
 source src/vs/macros.vs
-span sha256:e8e6570ffb2b26c5642dc3442d89d752a5044e0e3fecac4df9ea08ee5e198bc3 3022
+span sha256:066c6f8b45f5f4b4baaca249fa2430af4df17fc77c291a3576b5247010cc3bb1 3330
 order 497
-module fn fn.wasm sha256:5fe99f382176e00c8ced607a7ae10dd7c155b8fed60a24748587b92c5b921de3 15086 kind=1
+module fn fn.wasm sha256:cc58c5d0fd6c870e1f0a111dde022a219d0e5925bc8dab41456ff8ed4f30e02e 15125 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "lf"
 leaf fn 2 "__agg"
@@ -46,18 +46,20 @@ leaf fn 38 "clojure.core"
 leaf fn 39 "long"
 leaf fn 40 "+"
 leaf fn 41 "rt-addr"
-leaf fn 42 "vs.macros/-list3"
-leaf fn 43 "vs.macros/-list2"
-leaf fn 44 "vs.macros/-acc-push"
-leaf fn 45 "vs.macros/-make-vector"
-leaf fn 46 "vs.macros/-sym"
-leaf fn 47 "vs.macros/-core-sym"
+leaf fn 42 "vs.macros/-core-sym"
+leaf fn 43 "vs.macros/-list3"
+leaf fn 44 "vs.macros/-list2"
+leaf fn 45 "vs.macros/-acc-push"
+leaf fn 46 "vs.macros/-make-vector"
+leaf fn 47 "vs.macros/-sym"
 leaf fn 48 "vs.macros/-vec2"
 leaf fn 49 "bw-view"
 leaf fn 50 "vs.macros/-list4"
 leaf fn 51 "vs.macros/-vec6"
-leaf fn 52 "vs.macros/-vec4"
+leaf fn 52 "rt-scan16"
+leaf fn 53 "vs.macros/-vec4"
 inline vs.macros/-acc-push
+inline vs.macros/-acc5
 inline vs.macros/-acc6
 inline vs.macros/-agg-promote-form
 inline vs.macros/-agg-pscr
@@ -66,9 +68,9 @@ inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-list4
+inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/-vec2
 inline vs.macros/-vec3
-inline vs.macros/-vec4
 layout value
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

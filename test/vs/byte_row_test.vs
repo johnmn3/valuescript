@@ -1,13 +1,15 @@
 ;; byte_row_test.vs — THE BYTE ROW (C11 lane A2, 2026-11-23; macros.vs -agg-byte-row): a spliced line fold whose stage
 ;; reads its line only through str/index-of, subs, parse-long, first, = and Long arithmetic — the stage's closure defns
-;; inlined — is compiled to byte reads of the line's own bytes, its key handed to the table as a window
-;; (vs.ThreadUnsafePscr/add-row-w!, whose landed rows win-rows counts). Nothing is spelled by the program. A stage that
-;; reads its line any other way keeps today's row (win-rows unmoved), and every row the byte row does not model — a
+;; inlined — is compiled to byte reads of the line's own bytes, its key probed in the table by its bytes
+;; (vs.ThreadUnsafePscr/probe). Nothing is spelled by the program. The witness is the allocation a row: no line, key or
+;; field string is made (vs.memstat). A stage that reads its line any other way keeps today's row, and every row the
+;; byte row does not model — a
 ;; non-ASCII char before a literal subs offset, a parse-long it does not take, a key the table refuses — deopts to the
 ;; generic step from that row, so the answers are the generic fold's.
 (ns byte-row-test
   (:require [clojure.test :refer [deftest is testing]]
-            [clojure.string :as str]))
+            [clojure.string :as str]
+            [vs.memstat :as ms]))
 
 (defn parse-tenths [s]
   (let [neg (= (first s) \-)
@@ -46,17 +48,23 @@
 
 (defn text-of [ls] (str (str/join "\n" ls) "\n"))
 
+;; bytes a row the byte row stays under (today's spliced row: 190 B a row on pair 38eb2ee8, lr1.vs)
+(def byterow-bound 100)
+
+(defn bytes-of [f x]
+  (ms/lap!)
+  (f x)
+  (nth (ms/lap-bytes (ms/lap!)) 0))
+
 (deftest the-line-fold-takes-the-byte-row
-  (let [w0 (vs.ThreadUnsafePscr/win-rows) a (fold-chunk lines) w1 (vs.ThreadUnsafePscr/win-rows)]
-    (is (= (generic parse-line lines) a) "the byte row answers the generic fold's map")
-    (is (= 4000 (- w1 w0)) "every row landed through the window-keyed row")))
+  (is (= (generic parse-line lines) (fold-chunk lines)) "the byte row answers the generic fold's map")
+  (is (< (bytes-of fold-chunk lines) (* 4000 byterow-bound)) "no string a row: the byte row ran"))
 
 (deftest the-line-range-chunk-takes-the-byte-row
-  (let [lr (first (vs.core/prog-h-fold-line-chunks (text-of lines) 100000))
-        w0 (vs.ThreadUnsafePscr/win-rows) a (fold-chunk lr) w1 (vs.ThreadUnsafePscr/win-rows)]
+  (let [lr (first (vs.core/prog-h-fold-line-chunks (text-of lines) 100000))]
     (is (vs.core/line-range? lr))
-    (is (= (generic parse-line lines) a) "a LineRange chunk: the generic fold's map, no line made")
-    (is (= 4000 (- w1 w0)))))
+    (is (= (generic parse-line lines) (fold-chunk lr)) "a LineRange chunk: the generic fold's map, no line made")
+    (is (< (bytes-of fold-chunk lr) (* 4000 byterow-bound)) "no string a row: the byte row ran")))
 
 (deftest rows-it-does-not-model-deopt
   (is (= (generic parse-line odd-lines) (fold-chunk odd-lines)))
@@ -64,6 +72,5 @@
          (fold-chunk (first (vs.core/prog-h-fold-line-chunks (text-of odd-lines) 100))))))
 
 (deftest an-unserved-stage-falls-back
-  (let [w0 (vs.ThreadUnsafePscr/win-rows) a (fold-upper lines) w1 (vs.ThreadUnsafePscr/win-rows)]
-    (is (= (generic parse-upper lines) a))
-    (is (= 0 (- w1 w0)) "upper-case is not served: today's row, no window row")))
+  (is (= (generic parse-upper lines) (fold-upper lines)))
+  (is (> (bytes-of fold-upper lines) (* 4000 byterow-bound)) "upper-case is not served: today's row, its strings made"))

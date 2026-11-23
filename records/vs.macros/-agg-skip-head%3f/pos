@@ -1,32 +1,31 @@
 == fn
 vs-pos 1 relative
 341 2 2 7 2 27 vs.macros/-val-eq
-509 2 -46 19 -46 48
-511 2 2 7 2 27 vs.macros/-val-eq
-562 2 -44 25 -44 49
-567 2 2 7 2 27 vs.macros/-val-eq
+452 2 -42 23 -42 53 vs.macros/-agg-in-strs?
+465 2 2 7 2 27 vs.macros/-val-eq
 648 2 2 3 4 48 or
-650 2 -40 30 -40 73
-654 2 2 3 4 48 or
-660 2 -38 75 -37 125 vs.macros/-acc6
-731 2 2 3 4 48 or
+664 2 -46 19 -46 48
+671 2 2 3 4 48 or
+690 2 -44 25 -44 49
+695 2 2 3 4 48 or
 737 2 2 28 2 50 vs.macros/-val-eq
-763 2 -38 50 -36 91 vs.macros/-make-vector
-770 2 2 28 2 50 vs.macros/-val-eq
-833 2 -37 82 -37 115
-837 2 2 28 2 50 vs.macros/-val-eq
+838 2 -38 75 -37 125 vs.macros/-acc6
+975 2 2 28 2 50 vs.macros/-val-eq
+1020 2 -36 75 -36 89
+1032 2 2 28 2 50 vs.macros/-val-eq
 1044 2 2 3 4 48 or
-1046 2 -3 36 -3 45
-1086 2 -40 53 -40 66 vs.macros/-vec1
-1091 2 -3 36 -3 45
+1046 2 -38 64 -36 90 vs.macros/-acc-push
 1128 2 2 3 4 48 or
 1133 2 2 51 2 78 vs.macros/-val-eq
+1234 2 -40 53 -40 66 vs.macros/-vec1
+1439 2 2 51 2 78 vs.macros/-val-eq
 1440 2 2 3 4 48 or
-1529 2 -4 43 -4 59
-1546 2 3 7 3 29 vs.macros/-val-eq
-1670 2 -4 35 -4 60
-1682 2 3 7 3 29 vs.macros/-val-eq
+1529 2 3 7 3 29 vs.macros/-val-eq
+1725 2 -5 29 -5 38
+1737 2 3 7 3 29 vs.macros/-val-eq
 1836 2 2 3 4 48 or
+1838 2 -4 43 -4 59
+1843 2 2 3 4 48 or
 1925 2 -19 12 -19 35 vs.macros/-val-eq
 2232 2 -6 30 -6 44
 2234 2 -19 3 -1 45

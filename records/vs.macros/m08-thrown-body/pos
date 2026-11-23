@@ -3,15 +3,15 @@ vs-pos 1 relative
 406 2 2 56 2 67 vs.macros/-sym
 422 2 2 49 2 68 vs.macros/-acc1
 440 2 2 38 2 74 vs.macros/-acc-into
-453 2 -120 9 -120 20
 638 2 2 27 3 106 vs.macros/-acc-push
 640 2 3 46 3 67 vs.macros/-sym
 656 2 3 38 3 105 vs.macros/-list2
-658 2 -120 29 -120 49 vs.macros/-sym
-688 2 -117 21 -117 54 vs.macros/-list2
-888 2 -120 29 -120 49 vs.macros/-sym
 1106 2 2 27 3 106 vs.macros/-acc-push
 1119 2 2 15 3 107 vs.macros/-make-list
+1121 2 -122 29 -122 48 vs.macros/-sym
+1130 2 2 15 3 107 vs.macros/-make-list
+1132 2 -117 29 -117 50 vs.macros/-sym
+1220 2 2 15 3 107 vs.macros/-make-list
 1539 2 2 3 12 59
 1541 2 4 23 4 37 vs.macros/-sym
 1557 2 4 15 4 90 vs.macros/-list4
@@ -19,17 +19,15 @@ vs-pos 1 relative
 1575 2 4 15 4 90 vs.macros/-list4
 1577 2 4 67 4 88 vs.macros/-sym
 1593 2 4 59 4 89 vs.macros/-list1
-1595 2 -117 9 -117 20
-1611 2 4 59 4 89 vs.macros/-list1
 2031 2 4 15 4 90 vs.macros/-list4
+2201 2 -121 21 -121 55 vs.macros/-list2
+2215 2 4 15 4 90 vs.macros/-list4
 2496 2 2 3 12 59
 2498 2 5 14 5 32
 2549 2 5 9 5 33
 2722 2 5 5 12 58
 2724 2 6 15 6 27 vs.macros/-sym
 2740 2 6 7 6 38 vs.macros/-list3
-2778 2 -115 9 -115 20
-3189 2 6 7 6 38 vs.macros/-list3
 3196 2 5 5 12 58
 3197 2 8 15 8 27 vs.macros/-sym
 3213 2 8 7 12 57 vs.macros/-list4
@@ -37,7 +35,7 @@ vs-pos 1 relative
 3232 2 9 9 12 56 vs.macros/-list4
 3234 2 9 32 9 47 vs.macros/-kw
 3250 2 9 9 12 56 vs.macros/-list4
-3252 2 9 48 9 66 vs.macros/-sym
+3252 2 -114 9 -114 20 vs.macros/-sym
 3268 2 9 9 12 56 vs.macros/-list4
 3270 2 10 19 10 40 vs.macros/-sym
 3286 2 10 11 12 55 vs.macros/-list2

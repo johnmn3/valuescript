@@ -1,5 +1,6 @@
 nil?
 vs.macros/-acc-push
+vs.macros/-acc5
 vs.macros/-acc6
 vs.macros/-agg-byte-row
 vs.macros/-agg-deopt-form

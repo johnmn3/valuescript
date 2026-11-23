@@ -6052,7 +6052,7 @@
         row0 (-agg-row rg (-vec3 wdeopt wnext helper) 0 x)
         ;; THE BYTE ROW (-agg-byte-row) over a row that is a flat string leaf: the window [0, its byte length)
         xb (-agg-t "wxb" k) xe (-agg-t "wxe" k)
-        brow (-agg-byte-row rg (-vec4 x xb 0 xe))
+        brow (-agg-byte-row rg (-make-vector (-acc5 x xb 0 xe helper)))
         row (if (nil? brow)
               row0
               (-list4 (-sym "if") (-list2 (vs.reader-host/sym "line-range-leaf?" "vs.core") x)
@@ -6113,12 +6113,12 @@
 ;;      escape of a window to a call, a non-window key, a non-Long value — answers nil: the site keeps today's row.
 ;; SEMANTICS. The compiled row answers true to DEOPT: a byte it does not model (a non-ASCII char where a char index
 ;; would differ from a byte index, a parse-long the 18-digit loop does not take, an index-of that finds nothing, a subs
-;; out of order, a key add-row-w! refuses) sends the arm's deopt continuation from THIS row — the rows before it are in
+;; out of order, a key the table's probe refuses) sends the arm's deopt continuation from THIS row — the rows before it are in
 ;; the table, the generic step runs this row and the rest, so every answer and every exception is the generic path's.
 ;; Indices are byte offsets; an index only ever reaches a subs of the window it was found in, at an ASCII char's own
 ;; offset or one past it, so a byte offset and the char offset Clojure's subs reads cut the same substring.
-;; The key reaches the table through add-row-w! (program_runtime.vs pscr_add_row_w: the window's bytes probed, copied
-;; once per distinct key; a window key and its string key are one entry — W3 C8's mixed-table invariant).
+;; The key reaches the table by its bytes (vs.ThreadUnsafePscr/probe, tier 2's own door — -wc-comp's tail), made a string
+;; once per distinct key; a window key and its string key are one entry (W3 C8's mixed-table invariant).
 (defn- -wc-sym [k c] (-sym (str "wc" c "__agg" k)))
 (defn- -wc-sub [x suffix] (-sym (str (reader-symbol-name x) suffix)))
 (defn- -wc-kw [d] (-fnth d 0))
@@ -6450,27 +6450,54 @@
                  (-list4 (-sym "if") (-fnth b 1) acc true)))))))
 
 ;; T compiled under env: a form answering true (deopt this row) or false (the row is in the table); nil when refused.
-;; cx2 = [k base leaf ops tab]
+;; cx2 = [k base leaf ops tab helper]. The tail [key value] is tier 2's machine over the key's bytes (-agg-machine-inline's
+;; shape): probe the window's bytes in place (vs.ThreadUnsafePscr/probe: the key's address and length — the hash and the
+;; compare are the table's own, so a window key and its string key are one entry); a hit combines every field inline
+;; (ld64 / the site's combiner / st64!, all new values bound before the first store — a checked + throws with nothing
+;; stored); a miss materialises the key ONCE for its entry (bw-view: a station's string is made once a chunk, not once a
+;; row) and runs tier 1's helper, which inserts it (or answers 2: deopt). MEASURED in THE SESSION on the dev image of
+;; CP17's records, 2026-11-23: the window-keyed row add-row-w! is not callable from a compiled program (its call
+;; answers `E … add-row-w!`, as add-row!'s 9-argument call does; on pair 38eb2ee8 `RUN-TRIP … add-row-w!`), while
+;; probe, ld64 and st64! answer.
 (defn- -wc-comp [T env cx2]
   (cond
     (vs.form-runtime/isVector T)
     (let [dk (-wc-adesc (-fnth T 0) env)
           dv (-wc-adesc (-fnth T 1) env)
           v (if (nil? dv) nil (-wc-long dv))]
-      ;; at most 4 fields: add-row-w! takes its field operands up to nf (bytewin_test's call), and a call of more than
-      ;; 8 arguments is not served (the session answered `E … add-row-w! &11` for an 11-argument call)
-      (if (if (nil? dk) false (if (-kw-is? (-wc-kw dk) "w") (if (nil? v) false (<= (vs.form-runtime/formCount (-fnth cx2 3)) 4)) false))
+      (if (if (nil? dk) false (if (-kw-is? (-wc-kw dk) "w") (not (nil? v)) false))
         (let [ops (-fnth cx2 3)
               nf (vs.form-runtime/formCount ops)
-              args (loop [i 0
-                          a (-acc-push (-acc-push (-acc-push (-acc-push (-acc1 (-agg-pscr "add-row-w!")) (-fnth cx2 4))
-                                                            (-fnth cx2 2))
-                                                  (-fnth dk 1))
-                                       (-fnth dk 2))]
-                     (if (< i nf)
-                       (recur (+ i 1) (-acc-push a (let [o (-fnth (-fnth ops i) 1)] (if (reader-keyword? o) v o))))
-                       a))]
-          (-list3 (-core-sym "=") 2 (-make-list args)))
+              k (-fnth cx2 0)
+              base (-fnth cx2 1)
+              tab (-fnth cx2 4)
+              ks (-fnth dk 1)
+              ke (-fnth dk 2)
+              slot (-agg-t "bslot" k)
+              ws (loop [i 0
+                        a (-acc0)]
+                   (if (< i nf)
+                     (recur (+ i 1)
+                            (-acc-push (-acc-push a (-sym (str "bw__agg" k "_" i)))
+                                       (-agg-combine (-fnth ops i) (-list4 (-agg-pscr "ld64") tab slot i) v)))
+                     a))
+              stores (loop [i (- nf 1)
+                            acc false]
+                       (if (< i 0)
+                         acc
+                         (recur (- i 1)
+                                (-list3 (-sym "do") (-list5 (-agg-pscr "st64!") tab slot i (-sym (str "bw__agg" k "_" i)))
+                                        acc))))]
+          (-list3 (-sym "let")
+                  (-vec2 slot (-list4 (-agg-pscr "probe") tab (-list3 (-sym "+") base ks) (-list3 (-sym "-") ke ks)))
+                  (-list4 (-sym "if") (-list3 (-core-sym "=") slot 2)
+                          true
+                          (-list4 (-sym "if") (-list3 (-core-sym "<") slot 0)
+                                  (-list3 (-core-sym "=") 2
+                                          (-list4 (-fnth cx2 5) tab
+                                                  (-list4 (vs.reader-host/sym "bw-view" "vs.core") (-fnth cx2 2) ks ke)
+                                                  v))
+                                  (-list3 (-sym "let") (-make-vector ws) stores)))))
         nil))
     (-val-eq (-agg-head T) "let")
     (let [bs (-fnth T 1)
@@ -6497,8 +6524,8 @@
         :else (-wc-comp (-fnth T 2) env cx2)))
     :else nil))
 
-;; THE BYTE ROW of a site, or nil: rg = -agg-loop's [detail kinds fns tab k tier splice]; lb = [leaf base ws we] — the
-;; leaf, its byte base (a Long), the line's window. Taken when the site splices its ONE stage (a map); the row is the
+;; THE BYTE ROW of a site, or nil: rg = -agg-loop's [detail kinds fns tab k tier splice]; lb = [leaf base ws we helper] —
+;; the leaf, its byte base (a Long), the line's window, tier 1's helper (the miss path). Taken when the site splices its ONE stage (a map); the row is the
 ;; stage body compiled with its parameter bound to the window.
 (defn- -agg-byte-row [rg lb]
   (let [sd (-fnth rg 6)
@@ -6511,7 +6538,7 @@
           nil
           (-wc-comp (-fnth r 0)
                     (-vec1 (-vec2 (reader-symbol-name p) (-vec3 (-kw "w") (-fnth lb 2) (-fnth lb 3))))
-                    (-make-vector (-acc5 k (-fnth lb 1) (-fnth lb 0) (-fnth (-fnth rg 0) 8) (-fnth rg 3))))))
+                    (-make-vector (-acc6 k (-fnth lb 1) (-fnth lb 0) (-fnth (-fnth rg 0) 8) (-fnth rg 3) (-fnth lb 4))))))
       nil)))
 
 ;; THE LINE ARM (the direct fold walk's arm A', 2026-11-14): a source that is a LineRange — a chunk the fold engine cut
@@ -6555,7 +6582,7 @@
         ldeopt (-agg-deopt-form site kinds fns tab wrapped
                                 (-list5 (vs.reader-host/sym "line-range" "vs.core") lf p lhi llim))
         row (-agg-row rg (-vec3 ldeopt (-list2 (-sym "recur") (-list2 (-sym "inc") le)) helper) 0 x)
-        brow (-agg-byte-row rg (-vec4 lf base p ce))]
+        brow (-agg-byte-row rg (-make-vector (-acc5 lf base p ce helper)))]
     (-list3 (-sym "let")
             (-make-vector
               (-acc-push (-acc-push (-acc6 lf (-list3 (-core-sym "nth") lp 0)
@@ -6573,7 +6600,9 @@
                                       (-vec6 le scan ce cr x (-list4 (vs.reader-host/sym "bw-view" "vs.core") lf p ce))
                                       row)
                               ;; THE BYTE ROW (-agg-byte-row): the line is the window [p, ce) of the leaf, never made
-                              (-list3 (-sym "let") (-vec4 le scan ce cr)
+                              ;; its end by rt-scan16 (the first \n at or past p before lhi, else lhi — the scan's rule;
+                              ;; in a proven-long frame the rung emits it as the 16-byte vector scan)
+                              (-list3 (-sym "let") (-vec4 le (-list5 (vs.reader-host/sym "rt-scan16" "vs.core") base p lhi 10) ce cr)
                                       (-list4 (-sym "if") brow ldeopt (-list2 (-sym "recur") (-list2 (-sym "inc") le)))))
                             finish)))))
 

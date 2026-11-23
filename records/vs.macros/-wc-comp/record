@@ -1,9 +1,9 @@
 vs-record 1
 name vs.macros/-wc-comp
 source src/vs/macros.vs
-span sha256:ab2c24cfd513fdccb971f65b9b19f7c57ba456278f6b747cb18513b388b884b6 2277
+span sha256:4794549638834ba4536c791a83552f8c47773b7d065e714c2a6c2e47c0fdce5a 3035
 order 494
-module fn fn.wasm sha256:2eb7b547c4ef59c5e0afb26be628841100b2e16e05febbac17d77c955a9d25b9 8803 kind=1
+module fn fn.wasm sha256:d31d18c590f9b4e5fa2335e207c8170561018ec186eb6e672b196080c0f000ea 15818 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-wc-adesc"
@@ -12,36 +12,51 @@ leaf fn 4 "vs.macros/-kw-is?"
 leaf fn 5 "n"
 leaf fn 6 "w"
 leaf fn 7 "vs.form-runtime/formCount"
-leaf fn 8 "less-or-equal"
-leaf fn 9 "add-row-w!"
-leaf fn 10 "vs.ThreadUnsafePscr"
+leaf fn 8 "bslot"
+leaf fn 9 "__agg"
+leaf fn 10 "str"
 leaf fn 11 "vs.reader-host/sym"
 leaf fn 12 "vs.kernel-collections/reader_accum_new"
-leaf fn 13 "vs.kernel-collections/reader_accum_push"
-leaf fn 14 "="
-leaf fn 15 "clojure.core"
-leaf fn 16 "vs.form-runtime/isList"
-leaf fn 17 "vs.form-runtime/makeList"
-leaf fn 18 "let"
-leaf fn 19 "vs.macros/-strict-eq"
-leaf fn 20 "vs.macros/-wc-simple"
-leaf fn 21 "vs.form-runtime/makeVector"
-leaf fn 22 "vs.macros/-form-conj"
-leaf fn 23 "vs.macros/-wc-comp"
-leaf fn 24 "vs.macros/-wc-emit"
-leaf fn 25 "if"
-leaf fn 26 "b"
-leaf fn 27 "nil"
-leaf fn 28 "c"
-leaf fn 29 ">="
+leaf fn 13 "bw__agg"
+leaf fn 14 "_"
+leaf fn 15 "vs.kernel-collections/reader_accum_push"
+leaf fn 16 "ld64"
+leaf fn 17 "vs.ThreadUnsafePscr"
+leaf fn 18 "vs.form-runtime/isList"
+leaf fn 19 "vs.form-runtime/makeList"
+leaf fn 20 "vs.macros/-agg-combine"
+leaf fn 21 "do"
+leaf fn 22 "st64!"
+leaf fn 23 "vs.macros/-list5"
+leaf fn 24 "let"
+leaf fn 25 "probe"
+leaf fn 26 "+"
+leaf fn 27 "-"
+leaf fn 28 "vs.form-runtime/makeVector"
+leaf fn 29 "if"
+leaf fn 30 "="
+leaf fn 31 "clojure.core"
+leaf fn 32 "<"
+leaf fn 33 "bw-view"
+leaf fn 34 "vs.core"
+leaf fn 35 "vs.macros/-strict-eq"
+leaf fn 36 "vs.macros/-wc-simple"
+leaf fn 37 "vs.macros/-form-conj"
+leaf fn 38 "vs.macros/-wc-comp"
+leaf fn 39 "vs.macros/-wc-emit"
+leaf fn 40 "b"
+leaf fn 41 "nil"
+leaf fn 42 "c"
+leaf fn 43 ">="
 inline vs.macros/-acc-push
-inline vs.macros/-acc1
+inline vs.macros/-acc0
 inline vs.macros/-agg-head
 inline vs.macros/-agg-pscr
+inline vs.macros/-agg-t
 inline vs.macros/-core-sym
 inline vs.macros/-list3
 inline vs.macros/-list4
-inline vs.macros/-make-list
+inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 inline vs.macros/-vec2

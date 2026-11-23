@@ -1,9 +1,9 @@
 vs-record 1
 name vs.macros/-agg-window-arm
 source src/vs/macros.vs
-span sha256:d29eb0afc970b1f0c3b2ae5931ea5b53604890028127aff5aa23709f41f9fe4d 3917
+span sha256:250ac9908fc6362dabff37909da282643dd5d04c9eb1e3f36554440495888bc6 3939
 order 468
-module fn fn.wasm sha256:674de453ddd5333b4723b583668f538cc83ed6a3f923ee6896004ed5a88dc241 16167 kind=1
+module fn fn.wasm sha256:0a3dfc2af8f1559abaefa11923d972c04f9e93422268ee7d2d055fdcd65534f8 16171 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "wv"
 leaf fn 2 "__agg"
@@ -64,6 +64,7 @@ leaf fn 56 "vs.macros/-acc-push"
 leaf fn 57 "bit-shift-right"
 leaf fn 58 "vs.macros/-make-vector"
 leaf fn 59 "<="
+inline vs.macros/-acc5
 inline vs.macros/-agg-promote-form
 inline vs.macros/-agg-pscr
 inline vs.macros/-agg-t
@@ -71,6 +72,7 @@ inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-list4
+inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/-vec2
 inline vs.macros/-vec3
