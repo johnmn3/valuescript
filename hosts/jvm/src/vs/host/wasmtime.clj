@@ -21,7 +21,6 @@
      (SymbolLookup/libraryLookup (Path/of ^String (lib-path) (into-array String [])) arena))
 
 (def ^ValueLayout ptr ValueLayout/ADDRESS)
-(def ^ValueLayout i32 ValueLayout/JAVA_INT)
 (def ^ValueLayout i64 ValueLayout/JAVA_LONG)
 (def ^ValueLayout bool* ValueLayout/JAVA_BOOLEAN)
 

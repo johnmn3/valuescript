@@ -33,7 +33,6 @@
               (is (= li1 (.-firstChild ul)))))
 
 (def log (volatile! []))
-(def logged (el "log"))
 
 (deftest minimal-mutations
          (let [host (.createElement js/document "div")]
