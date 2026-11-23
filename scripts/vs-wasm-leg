@@ -1033,6 +1033,54 @@ java_stream_mint() {   # <dir> <prelude source>… — built in a scratch direct
   rm -rf "$w"
   java_stream_ready "$d"
 }
+# ── THE LIBRARY STREAM (2026-11-23, F17: VS compiles like a library of itself, applied to a program's libraries) ─────
+# A composed prelude's library part (compose_argv's `lp`: clojure.test's runtime, the libraries and their Java prelude,
+# each behind its dialect) was compiled in front of the program on EVERY compile. MEASURED before (CP17 9556c54e, the
+# emitted cohost 1BRC program): of THE SESSION's 1,464 s of form compiles, 1,259 s were cohost's libraries and VS's java.*
+# shims, 205 s the program; a ^:vs/repl test (up1_compiler_macro_test) composed the REPL engine — 1,008 forms — in
+# front of six deftests and walled its 240 s bound. Now the windowed compile serves that part from a stream: the
+# first compile cuts its windows where the libraries end and keeps the windows before the cut — runs whose records
+# depend on the library text alone (a window emits its own roots over its prefix) — as
+# <cache>/vs-hosts/lib-stream/<key>/{r<j>/, p.rec, runs, forms, namespaces, shapes.vs, shapes.forms, macros}
+# (served-stream lib-mint: the shapes read from the text as the compile reads it). Every later compile whose library
+# part is the same bytes composes only the shapes and its own tail, compiles only its own forms, and links the stream's
+# runs first (served-stream join). The key: the builder, THE COMPILER'S SWITCHES, the library part's bytes and the
+# minting tool. Not served: THE SESSION's route (a macro), a served eve or Java stream, a library part under
+# VS_LIB_STREAM_MIN bytes (default 65536), VS_LIB_STREAM=0 (the A/B switch).
+lib_stream_bytes() {   # <pre.vs> -> the library part's byte count (pre.lib, at most the file), rc 1 under the minimum
+  local b s; b="$(cat "$(dirname "$1")/pre.lib" 2>/dev/null)"; s="$(wc -c < "$1")"
+  case "$b" in ''|*[!0-9]*) return 1 ;; esac
+  [ "$b" -le "$s" ] || b="$s"
+  [ "$b" -ge "${VS_LIB_STREAM_MIN:-65536}" ] || return 1
+  printf '%s\n' "$b"
+}
+lib_stream_dir() {   # <pre.vs> <bytes> -> the stream's directory (present or not)
+  local n sw=""; for n in "${GUEST_SWITCHES[@]}"; do sw="$sw ${n}=${!n:-}"; done
+  printf '%s/vs-hosts/lib-stream/%s\n' "${XDG_CACHE_HOME:-$HOME/.cache}" \
+    "$( { echo lib-v1; sha256sum < "$ARTIFACT"; printf '%s\n' "$sw"; head -c "$2" "$1" | sha256sum
+          sha256sum < "$VSROOT/toolchain/served-stream"; } | sha256sum | cut -c1-24)"
+}
+lib_stream_ready() {   # <dir> -> rc 0 when the stream stands whole
+  [ -s "$1/p.rec" ] && [ -s "$1/runs" ] && [ -s "$1/forms" ] && [ -f "$1/shapes.vs" ] && [ -s "$1/shapes.forms" ] \
+    && [ -d "$1/r$(( $(cat "$1/runs") - 1 ))" ]
+}
+lib_stream_mint() {   # <dir> <windows dir> <k> <pre.vs> <bytes> — runs r0 … r<k-1> of a linked compile kept as the stream,
+  # built beside its place and moved in whole (two compiles minting at once both end with one); never fails the compile
+  local d="$1" lk="$2" k="$3" w j
+  mkdir -p "$(dirname "$d")" && w="$(mktemp -d "$d.mint.XXXXXX")" || return 0
+  for ((j = 0; j < k; j++)); do
+    mkdir -p "$w/r$j" && cp -al "$lk/r$j/p.rec" "$lk/r$j"/m*.wasm "$w/r$j/" 2>/dev/null \
+      || cp -a "$lk/r$j/p.rec" "$lk/r$j"/m*.wasm "$w/r$j/" || { rm -rf "$w"; return 0; }
+    cat "$lk/r$j/p.rec" >> "$w/p.rec"
+  done
+  printf '%s\n' "$k" > "$w/runs"
+  if ! python3 "$VSROOT/toolchain/served-stream" lib-mint "$w" "$4" "$5" > "$w/mint.log" 2>&1; then
+    echo "vs: compile: the library stream was not kept: $(tail -1 "$w/mint.log")" >&2; rm -rf "$w"; return 0
+  fi
+  mv -T "$w" "$d" 2>/dev/null || rm -rf "$w"
+  echo "vs: compile: libraries kept for the next compile: $d ($(tail -1 "$d/mint.log" 2>/dev/null | cut -c1-120))" >&2
+  return 0
+}
 eve_stream_has_ns() {   # <ns> -> rc 0 when the compile in hand is served and the stream carries <ns>
   [ -n "${VS_EVE_STREAM_USE:-}" ] && grep -qxF -- "$1" "$VS_EVE_STREAM_USE/namespaces" 2>/dev/null || return 1
   # eve_stream_decide's probe: only an eve.* namespace makes a program one the stream serves — the stream also carries
@@ -2038,18 +2086,25 @@ compose_argv() {
       # runtime when the file names it — one prelude, composed once per content; then the value defs
       # of the carried namespaces it requires (carried_data); then THE REPL MODE's start; then, when the
       # file has no `ns` form, `(ns user)`: its forms stay in `user`, not in the last library's ns
-      pre="$( { [ -n "$shp" ] && cat "$shp"
+      # THE LIBRARY PART (lp: the shapes, clojure.test's runtime and the libraries — what THE LIBRARY STREAM serves) and
+      # the program's own tail (its carried data, THE REPL MODE's start, `(ns user)`, its dialect); `pre` is the two
+      # together exactly as one composition wrote it, and <dir>/pre.lib the library part's byte count
+      local lp tl lpb
+      lp="$( { [ -n "$shp" ] && cat "$shp"
                 if grep -q 'clojure\.test' "$file"; then cat "$VSROOT/src/vs/kernel/wasm/vs1_clojure_test.vs"; fi
                 for l in "${libs[@]}"; do
                   [ "$dial" = 1 ] && printf '#vs/dialect "%s"\n' "$(read_dialect "$l")"
                   cat "$l"; printf '\n'
-                done
-                [ -n "$data" ] && printf '%s\n' "$data"
+                done; printf x; } )"; lp="${lp%x}"
+      tl="$( { [ -n "$data" ] && printf '%s\n' "$data"
                 [ -n "$rstart" ] && printf '%s\n' "$rstart"
                 [ "$nsuser" = 1 ] && printf '(ns user)\n'
                 [ "$dial" = 1 ] && printf '#vs/dialect "%s"\n' "$(read_dialect "$file")"; } )"
+      pre="$(printf '%s%s' "$lp" "$tl")"
+      lpb="$(printf '%s' "$lp" | wc -c)"
       d="${TMPDIR:-/tmp}/vs1-prelude-$(printf '%s' "$pre" | cksum | cut -d' ' -f1)"
       [ -f "$d/pre.vs" ] || { mkdir -p "$d" && printf '%s\n' "$pre" > "$d/pre.vs.$$" && mv "$d/pre.vs.$$" "$d/pre.vs"; }
+      [ -f "$d/pre.lib" ] || { printf '%s\n' "$lpb" > "$d/pre.lib.$$" && mv "$d/pre.lib.$$" "$d/pre.lib"; }
       # the prelude's pieces, `<first line>\t<label>` a line (THE SOURCE MAP reads a prelude line through them): each
       # piece's first line as the composition above lays the pieces out, a library by its path under <vsroot>
       [ -f "$d/pre.map" ] || {
@@ -2411,6 +2466,7 @@ mesh_link_outputs() {
 # layout, matched frames by index into the wrong functions; and its `python3 -I -` was the trap path's one python3 call).
 # A map the tool cannot attach leaves the module as linked (no frames read); never changes rc.
 mesh_link_map() {
+  [ -n "${LIB_STREAM_RUNS:-}" ] && return 0   # THE LIBRARY STREAM: no map (attach_begin)
   local lk="$1" stem="$2" i args=() tool tmod=() l
   [ "${VS_SOURCEMAP:-1}" = 0 ] && return 0
   [ -d "$lk/r0" ] && [ -f "$lk/$stem.threads.names" ] || return 0
@@ -2529,6 +2585,9 @@ vs_tool_stamp() {
 # the attach only what it does with the linked module follows the link. attach_end <dir> <stem> 0 (the link failed)
 # ends the tool with end of input instead, nothing written.
 attach_begin() {
+  # a compile THE LIBRARY STREAM serves attaches no map. MEASURED (2026-11-23, up1_compiler_macro_test served, 5 stream
+  # runs then the program's 2): the tool, given the program's runs after --form-base, spun at full CPU past 10 min
+  [ -n "${LIB_STREAM_RUNS:-}" ] && return 0
   local lk="$1" stem="$2" file="$3" pre="${4:-}" i args=()
   ATTACH_PID=""
   [ "${VS_SOURCEMAP:-1}" = 0 ] && return 0
@@ -2583,6 +2642,26 @@ compile_windowed() {
   missing_ns_row "$file" || return 75   # THE ABSENT NAMESPACE: refused, named, no module
   while IFS= read -r w; do argv+=("$w"); done < <(compose_argv compile "$file")
   pre="$(prelude_of "${argv[@]}")"
+  # THE LIBRARY STREAM (below): served — the prelude is the stream's shapes and the program's own tail, the libraries
+  # link from the stream's runs — or minted by this compile, its windows cut at the libraries' end
+  local lsd="" lsmint="" lsserve="" lslb=0 lsP=0 lsk=0 lsn=0
+  LIB_STREAM_RUNS=""; LIB_STREAM_FORMS=""
+  if [ -n "$pre" ] && [ "$single" != 1 ] && [ "${VS_LIB_STREAM:-1}" != 0 ] && [ -z "${VS_EVE_STREAM_USE:-}" ] \
+     && lslb="$(lib_stream_bytes "$pre")"; then
+    lsd="$(lib_stream_dir "$pre" "$lslb")"
+    if lib_stream_ready "$lsd"; then
+      local spd; spd="$(mktemp -d "${TMPDIR:-/tmp}/vs-libserved.XXXXXX")" || die "compile: no scratch directory for the served prelude" 1
+      { cat "$lsd/shapes.vs"; tail -c +$(( lslb + 1 )) "$pre"; } > "$spd/pre.vs"
+      [ -s "$spd/pre.vs" ] || printf '(ns user)\n' > "$spd/pre.vs"
+      local pdm="$(dirname "$pre")::/vs1-lib" ai
+      for ai in "${!argv[@]}"; do [ "${argv[ai]}" = "$pdm" ] && argv[ai]="$spd::/vs1-lib"; done
+      pre="$spd/pre.vs"; lsserve=1; lsn="$(cat "$lsd/shapes.forms")"
+      LIB_STREAM_RUNS="$(cat "$lsd/runs")"; LIB_STREAM_FORMS="$(cat "$lsd/forms")"
+      echo "vs: compile: libraries served: $lsd ($LIB_STREAM_RUNS runs, $LIB_STREAM_FORMS forms)" >&2
+    else
+      lsmint=1
+    fi
+  fi
   [ -z "$pre" ] || pb=$(( $(wc -c < "$pre") + 1 ))
   total=$(( pb + $(wc -c < "$file") ))
   lk="$(mktemp -d "${TMPDIR:-/tmp}/vs-windows.XXXXXX")" || die "compile: no scratch directory for the windows" 1
@@ -2595,6 +2674,16 @@ compile_windowed() {
   nf=$( { [ -z "$pre" ] || form_starts 0 "$pre"; form_starts "$pb" "$file"; } | tee "$lk/starts" | wc -l)
   [ "$single" = 1 ] || while IFS= read -r b; do cuts+=("$b"); done < <(window_cuts "$total" "$WINDOW_SLICE" < "$lk/starts")
   cuts+=("$nf")
+  # THE LIBRARY STREAM: minting, a cut where the libraries end (every window before it is the libraries' alone);
+  # served, no cut inside the shapes (the join drops them from the first run)
+  if [ -n "$lsmint" ]; then
+    lsP=$(awk -v b="$lslb" '$1 < b' "$lk/starts" | wc -l)
+    if [ "$lsP" -gt 0 ] && [ "$lsP" -lt "$nf" ]; then
+      mapfile -t cuts < <(printf '%s\n' "${cuts[@]}" "$lsP" | sort -n | uniq)
+    else lsmint=""; fi
+  elif [ -n "$lsserve" ] && [ "$lsn" -gt 0 ]; then
+    local kc=() c; for c in "${cuts[@]}"; do { [ "$c" = 0 ] || [ "$c" -gt "$lsn" ]; } && kc+=("$c"); done; cuts=("${kc[@]}")
+  fi
   local jobs="${VS_COMPILE_JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)}"
   [ "$jobs" -ge 1 ] 2>/dev/null || jobs=1
   run_window() {   # <S> <E> <last?> — one `compile pair` process in $lk/s<S>; its rc in rc.txt
@@ -2678,12 +2767,26 @@ compile_windowed() {
     local dropf=0; [ -s "$VS_EVE_STREAM_USE/shapes.forms" ] && dropf="$(cat "$VS_EVE_STREAM_USE/shapes.forms")"
     python3 "$VSROOT/toolchain/served-stream" join "$lk/$stem.rec" "$VS_EVE_STREAM_USE" "--drop-forms=$dropf" "${precs[@]}" \
       || die "compile: cannot join the served stream with the program's runs" 1
+  elif [ -n "$lsserve" ]; then
+    # THE LIBRARY STREAM's runs r0 … r<k-1> (hard-linked; copied where the cache is another filesystem), the program's after
+    local precs=() j
+    for ((j = 0; j < LIB_STREAM_RUNS; j++)); do
+      cp -al "$lsd/r$j" "$lk/r$j" 2>/dev/null || cp -a "$lsd/r$j" "$lk/r$j" || die "compile: cannot stage the library stream $lsd" 1
+    done
+    i=$LIB_STREAM_RUNS
+    for wc in "${wins[@]}"; do mv "$lk/s${wc%%:*}" "$lk/r$i"; precs+=("$lk/r$i/p.rec"); i=$((i + 1)); done
+    python3 "$VSROOT/toolchain/served-stream" join "$lk/$stem.rec" "$lsd" "--drop-forms=$lsn" "${precs[@]}" \
+      || die "compile: cannot join the library stream with the program's runs" 1
   else
-    for wc in "${wins[@]}"; do mv "$lk/s${wc%%:*}" "$lk/r$i"; cat "$lk/r$i/p.rec" >> "$lk/$stem.rec"; i=$((i + 1)); done
+    for wc in "${wins[@]}"; do
+      mv "$lk/s${wc%%:*}" "$lk/r$i"; cat "$lk/r$i/p.rec" >> "$lk/$stem.rec"; i=$((i + 1))
+      [ -n "$lsmint" ] && [ "$(echo "$wc" | cut -d: -f2)" -le "$lsP" ] && lsk=$i
+    done
   fi
   attach_begin "$lk" "$stem" "$file" "$pre" || return 1
   link_stream "$lk" "$stem"; rc=$?
   [ "$rc" = 0 ] || { attach_end "$lk" "$stem" 0; return "$rc"; }
+  [ -n "$lsmint" ] && [ "$lsk" -gt 0 ] && lib_stream_mint "$lsd" "$lk" "$lsk" "$pre" "$lslb"
   # a PAIR link's receipts (`R …` after the re-point) mean an artifact whose pairlink has no program flavor linked a
   # compiler generation, not this program: refuse it rather than hand it on as <stem>.wasm
   ! grep -q '^R ' "$lk/link.err" && [ -f "$lk/$stem.wasm" ] \
