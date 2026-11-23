@@ -91,13 +91,21 @@ done
 mkdir -p "$WORK/resroot"
 "$WASM_TOOLS" parse "$HERE/add.wat" -o "$WORK/resroot/add.wasm"
 cp "$PWASM" "$WORK/resroot/p.wasm"
+# EXTRA_RES="<name>=<path> ...": more modules compiled in under <name> — the :runner door of a build dep's
+# materialized output (PROVIDER-SPEC P3; the miniature, P6)
+RES_NAMES=(add.wasm p.wasm)
+for kv in ${EXTRA_RES:-}; do
+  mkdir -p "$WORK/resroot/$(dirname "${kv%%=*}")"
+  cp "${kv#*=}" "$WORK/resroot/${kv%%=*}"
+  RES_NAMES+=("${kv%%=*}")
+done
 
 # 5. class-by-name table (no Clojure namespaces: an empty inits list),
 # compiled-in resources, the plugin (build.sh:185-190)
 : > "$WORK/inits.txt"
 $J -cp "$WORK/c/gen:$L/asm-9.8.jar" spike.GenNsTable "$WORK/c/table" "$WORK/inits.txt" "$WORK/c/app" "$WORK/c/stubs" "$FORK_CLASSLIB"
 rm -rf "$WORK/ressrc" && mkdir -p "$WORK/ressrc"
-$J -cp "$WORK/c/gen:$WORK/resroot" spike.GenResources "$WORK/ressrc" add.wasm p.wasm
+$J -cp "$WORK/c/gen:$WORK/resroot" spike.GenResources "$WORK/ressrc" "${RES_NAMES[@]}"
 $JC -d "$WORK/c/res" "$WORK/ressrc/spike/Resources.java"
 $JC -d "$WORK/c/plugin" -cp "$FORK_CP:$L/asm-9.8.jar:$WORK/c/table:$WORK/c/res" $(find "$SIS/plugin" -name '*.java')
 cp -r "$SIS/plugin/META-INF" "$WORK/c/plugin/"

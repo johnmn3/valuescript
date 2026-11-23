@@ -1,0 +1,19 @@
+;; The stage-4 miniature's deps map (docs/chicory-selfhost/PROVIDER-SPEC.md P1, P6): a build dep beside ordinary
+;; artifact and source coordinates in one map. `vs-build types` shows each coordinate typing to exactly one procurer
+;; by tools.deps' rule; only emsdk/hello-world is a build dep.
+{:deps
+ {com.jcraft/jzlib {:mvn/version "1.1.3"}
+
+  io.github.bytecodealliance/endive {:git/url "https://github.com/bytecodealliance/endive"
+                                     :git/sha "9e7aee0e645c8e5bef3e5cee329f848e0062af07"}
+
+  emsdk/hello-world
+  {:build/provider :bazel
+   :build/source   {:git/url "https://github.com/emscripten-core/emsdk"
+                    :git/sha "a7c808831a666cc903fedb906c171a718cd97341"}
+   :build/spec     {:bazel   "9.3.3"
+                    :root    "bazel"
+                    :targets ["//hello-world:hello-world-wasm"]
+                    :flags   ["--features=wasm_standalone"]}
+   :build/outputs  {:wasm {:path "hello-world-wasm/hello-world.wasm"
+                           :door :runner}}}}}

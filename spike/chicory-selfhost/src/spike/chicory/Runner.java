@@ -8,6 +8,7 @@ package spike.chicory;
 //
 //   add          load add.wasm, call add(40, 2), print "add <result>"
 //   vs <name>    load <name> (a linked VS program), bind its 21
+//                (wasi <name>: the same, for any WASI command module)
 //                wasi_snapshot_preview1 imports (D3), run _start, print
 //                the guest's stdout, its stderr, then "exit <code>"
 
@@ -51,6 +52,7 @@ public final class Runner {
                 runAdd();
                 break;
             case "vs":
+            case "wasi": // any WASI command module: _start under the D3 binding
                 runVs(args.length > 1 ? args[1] : "p.wasm");
                 break;
             default:
