@@ -829,7 +829,14 @@ static int bind_from_image(vs_inst *I, const vsmod_import *im, uint32_t kidx, co
       I->fimp[kidx] = *r;
       return 1;
     }
-    case VSMOD_GLOBAL: I->gimp[kidx] = global_slot(img_mod, img_I, x->index); return 1;
+    case VSMOD_GLOBAL:
+      if (strcmp(img_mod->d->gsigs[x->index], im->sig) != 0) {   /* ABI 4: type and mutability, as wasmtime checks */
+        if (asprintf(why, "incompatible import type for `%s::%s`: global types incompatible", im->module, im->name) < 0)
+          *why = strdup("incompatible import type");
+        return 0;
+      }
+      I->gimp[kidx] = global_slot(img_mod, img_I, x->index);
+      return 1;
     case VSMOD_TABLE: I->tables[kidx] = img_I->tables[x->index]; return 1;
     case VSMOD_TAG: I->tags[kidx] = img_I->tags[x->index]; return 1;
     case VSMOD_MEMORY: I->memory = img_I->memory; return 1;

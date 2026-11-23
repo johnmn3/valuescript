@@ -96,6 +96,9 @@ public final class ModC {
 
     // the index spaces: imports first
     int ngi() { return gimports.size(); }
+    static String gsig(ValType t, run.endive.wasm.types.MutabilityType mu) {
+        return "" + letter(t) + (mu == run.endive.wasm.types.MutabilityType.Var ? "m" : "");
+    }
     ValType gtype(int g) { return g < ngi() ? gimports.get(g).type() : m.globalSection().getGlobal(g - ngi()).valueType(); }
     String gslot(int g) { return g < ngi() ? "I->gimp[" + g + "]" : "(I->globals + " + (g - ngi()) + ")"; }
     String fref(int f) { return "(&I->" + (f < fimports.size() ? "fimp[" + f + "]" : "frefs[" + (f - fimports.size()) + "]") + ")"; }
@@ -369,7 +372,7 @@ public final class ModC {
                 case GLOBAL: {
                     GlobalImport g = gimports.get(gi++);
                     kind = "VSMOD_GLOBAL";
-                    sg = "" + letter(g.type()) + (g.mutabilityType().name().startsWith("Var") || g.mutabilityType().id() == 1 ? "m" : "");
+                    sg = gsig(g.type(), g.mutabilityType());
                     break;
                 }
                 case TABLE: kind = "VSMOD_TABLE"; sg = ""; ti++; break;
@@ -406,7 +409,13 @@ public final class ModC {
         for (int i = 0; i < nfd; i++) out.append(i % 8 == 0 ? "\n  " : " ").append("(void *) ").append(fname(nfi + i)).append(',');
         out.append(nfd == 0 ? "0" : "").append("\n};\nstatic const uint64_t FSIGS[] = {");
         for (int i = 0; i < nfi + nfd; i++) out.append(i % 8 == 0 ? "\n  " : " ").append(sigLit(sig(ftype(i)))).append(',');
-        out.append(nfi + nfd == 0 ? "0" : "").append("\n};\n");
+        out.append(nfi + nfd == 0 ? "0" : "").append("\n};\nstatic const char *const GSIGS[] = {");
+        for (GlobalImport g : gimports) out.append('"').append(gsig(g.type(), g.mutabilityType())).append("\", ");
+        for (int g = 0; g < ng; g++) {
+            Global gl = m.globalSection().getGlobal(g);
+            out.append('"').append(gsig(gl.valueType(), gl.mutabilityType())).append("\", ");
+        }
+        out.append("0};\n");
         StringBuilder tmin = new StringBuilder(), tmax = new StringBuilder();
         for (TableImport t : timports) {
             tmin.append(t.limits().min()).append("u, ");
@@ -436,7 +445,7 @@ public final class ModC {
         }
         out.append("static const vsmod_desc DESC = {VSMOD_ABI, ").append(allImports.size()).append(", IMPORTS, ")
                 .append(nexp).append(", EXPORTS, ").append(nfi).append(", ").append(nfi + nfd).append(", FUNCS, FSIGS, ")
-                .append(ngi()).append(", ").append(ngi() + ng).append(", ").append(timports.size()).append(", ")
+                .append(ngi()).append(", ").append(ngi() + ng).append(", GSIGS, ").append(timports.size()).append(", ")
                 .append(ntables()).append(", TMIN, TMAX, ").append(tagimports.size()).append(", ").append(ntags())
                 .append(", TAGN, ").append(hasMem).append(", ").append(memImported).append(", ").append(memInit)
                 .append("u, ").append(memMax).append("u, ").append(shared).append(", ").append(segs.length)
@@ -629,6 +638,7 @@ public final class ModC {
             Ctrl t = ctrls.get(ti);
             if (t.kind.equals("func")) {
                 if (hasTry) line("I->thr->handlers = hsave;");
+                line("VS_NOTAIL;");
                 if (vals.isEmpty()) line("return;");
                 else line("return " + vals.get(0) + ";");
                 return;
@@ -640,6 +650,7 @@ public final class ModC {
 
         void emitReturn() {
             if (hasTry) line("I->thr->handlers = hsave;");
+            line("VS_NOTAIL;");
             if (type.returns().isEmpty()) line("return;");
             else line("return " + top(0) + ";");
         }
@@ -1321,6 +1332,12 @@ public final class ModC {
     }
 
     static final String PRELUDE = String.join("\n",
+            // VS_NOTAIL, before every return: a call is never the function's last act, so the C compiler cannot make it
+            // a jump. Wasm has no tail calls (wasmtime exhausts the stack and traps on a recursion without end); GCC's
+            // sibling-call and tail-recursion passes (accumulators included) made one a loop without end — MEASURED
+            // (the M6 agent's traps case p, re-derived 2026-11-23): wasmtime rc 134, native killed after its timeout.
+            // An empty volatile asm emits nothing; it only keeps the call from being last.
+            "#define VS_NOTAIL __asm__ __volatile__(\"\")",
             "static inline void *aea(vs_inst *I, uint32_t a, uint32_t off, uint32_t w) { uint64_t e = (uint64_t) a + off; "
                     + "VS_BCHECK(I, e, w); if (e & (w - 1)) vs_trap(I, \"unaligned atomic\"); return I->mem + e; }",
             "static inline float f32_bits(uint32_t b) { float f; memcpy(&f, &b, 4); return f; }",
@@ -1399,17 +1416,19 @@ public final class ModC {
                     + "if (a == b) return signbit(a) ? a : b; return a < b ? a : b; }",
             "static inline double f64_max(double a, double b) { if (a != a || b != b) return a + b; "
                     + "if (a == b) return signbit(a) ? b : a; return a > b ? a : b; }",
-            "#define TRUNC(name, R, F, LO_OK, HI) static inline R name(vs_inst *I, F x) { if (x != x) "
+            // the value converts through the unsigned type of its width (U): `(int32_t) 3e9` is out of int32_t's range
+            // (MEASURED: 80000000 where Wasm gives b2d05e00; found by the M6 agent's ops case, re-derived 2026-11-23)
+            "#define TRUNC(name, R, U, F, LO_OK, HI) static inline R name(vs_inst *I, F x) { if (x != x) "
                     + "vs_trap(I, \"invalid conversion to integer\"); if (!(LO_OK) || !(x < HI)) "
-                    + "vs_trap(I, \"integer overflow\"); return (R) x; }",
-            "TRUNC(i32_trunc_f32_s, int32_t, float, x >= -2147483648.0f, 2147483648.0f)",
-            "TRUNC(i32_trunc_f32_u, int32_t, float, x > -1.0f, 4294967296.0f)",
-            "TRUNC(i32_trunc_f64_s, int32_t, double, x > -2147483649.0, 2147483648.0)",
-            "TRUNC(i32_trunc_f64_u, int32_t, double, x > -1.0, 4294967296.0)",
-            "TRUNC(i64_trunc_f32_s, int64_t, float, x >= -9223372036854775808.0f, 9223372036854775808.0f)",
-            "TRUNC(i64_trunc_f32_u, int64_t, float, x > -1.0f, 18446744073709551616.0f)",
-            "TRUNC(i64_trunc_f64_s, int64_t, double, x >= -9223372036854775808.0, 9223372036854775808.0)",
-            "TRUNC(i64_trunc_f64_u, int64_t, double, x > -1.0, 18446744073709551616.0)",
+                    + "vs_trap(I, \"integer overflow\"); return (R) (U) x; }",
+            "TRUNC(i32_trunc_f32_s, int32_t, int32_t, float, x >= -2147483648.0f, 2147483648.0f)",
+            "TRUNC(i32_trunc_f32_u, int32_t, uint32_t, float, x > -1.0f, 4294967296.0f)",
+            "TRUNC(i32_trunc_f64_s, int32_t, int32_t, double, x > -2147483649.0, 2147483648.0)",
+            "TRUNC(i32_trunc_f64_u, int32_t, uint32_t, double, x > -1.0, 4294967296.0)",
+            "TRUNC(i64_trunc_f32_s, int64_t, int64_t, float, x >= -9223372036854775808.0f, 9223372036854775808.0f)",
+            "TRUNC(i64_trunc_f32_u, int64_t, uint64_t, float, x > -1.0f, 18446744073709551616.0f)",
+            "TRUNC(i64_trunc_f64_s, int64_t, int64_t, double, x >= -9223372036854775808.0, 9223372036854775808.0)",
+            "TRUNC(i64_trunc_f64_u, int64_t, uint64_t, double, x > -1.0, 18446744073709551616.0)",
             "#define TSAT(name, R, U, F, LO, HI, RMIN, RMAX) static inline R name(F x) { if (x != x) return 0; "
                     + "if (x <= LO) return (R) RMIN; if (x >= HI) return (R) RMAX; return (R) (U) x; }",
             "TSAT(i32_trunc_sat_f32_s, int32_t, int32_t, float, -2147483648.0f, 2147483648.0f, INT32_MIN, INT32_MAX)",

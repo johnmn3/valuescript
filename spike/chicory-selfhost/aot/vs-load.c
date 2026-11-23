@@ -140,8 +140,8 @@ __attribute__((visibility("default"))) void vs_throw(vs_inst *I, vs_exn *e) {
   vs_handler *h = I->thr->handlers;
   if (!h) {
     fflush(stdout);
-    fprintf(stderr, "vs-load: uncaught exception\n");
-    thread_exit(I, 134);
+    if (!QUIET_TRAPS) fprintf(stderr, "vs-load: uncaught exception\n");
+    thread_exit(I, 1);   /* wasmtime 45 ends a run whose exception nothing caught with 1 (a trap: 134) — MEASURED */
   }
   I->thr->exn = e;
   longjmp(h->jb, 1);
@@ -737,6 +737,8 @@ static int bind_import(const module *m, vs_inst *I, const vsmod_import *im, uint
     }
     case VSMOD_GLOBAL:
       if (!ex) return 0;
+      /* a global binds only to its own type and mutability, as wasmtime refuses "global types incompatible" */
+      if (strcmp(p->m->d->gsigs[ex->index], im->sig) != 0) return 0;
       I->gimp[kidx] = ex->index < p->m->d->nglobals_imported ? p->I->gimp[ex->index]
                                                             : p->I->globals + (ex->index - p->m->d->nglobals_imported);
       return 1;

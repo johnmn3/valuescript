@@ -25,7 +25,7 @@
 #include <stdint.h>
 #include <string.h>
 
-#define VSMOD_ABI 3u
+#define VSMOD_ABI 4u /* 4: every global's type and mutability (gsigs), checked at binding */
 #define VSMOD_PAGE 65536u
 /* The address window reserved for every memory on 64-bit hosts: any i32 address plus any u32 offset plus the widest
  * access lands inside it, so a module built with VS_GUARD needs no explicit bounds check on a load or store — an
@@ -87,6 +87,7 @@ typedef struct {
   void *const *funcs;                                /* defined functions: funcs[i - nfuncs_imported] */
   const uint64_t *fsigs;                             /* every function's signature code, by index */
   uint32_t nglobals_imported, nglobals;
+  const char *const *gsigs;                          /* every global by index: its letter, then 'm' when mutable */
   uint32_t ntables_imported, ntables;
   const uint32_t *table_min, *table_max;             /* every table, by index */
   uint32_t ntags_imported, ntags;
