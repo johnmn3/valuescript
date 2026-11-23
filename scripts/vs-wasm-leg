@@ -479,9 +479,15 @@ core_usable() {
 # table the artifact prints itself (`symtab -`, one more wasmtime boot, cached by the artifact's sha256 — an artifact
 # named by VALUESCRIPT_PATH often has no sidecar). The table's pool holds every row's key as raw UTF-8, so the
 # namespace grep stays a byte grep — over the table, not over whatever bytes the binary happens to carry.
+# art_sha_prime — the artifact's sha256 computed once into _ART_SHA for the shell it runs in and every subshell it then
+# forks (art_table reads it there). MEASURED before (2026-11-23, the emitted cohost program's compose, `--print-argv
+# compile`, 44.5 s at load 5.7): art_table hashed the 15 MB builder on every call, ~336 calls, 12.5 s of the 44.5
+_ART_SHA=""; _ART_SHA_OF=""
+art_sha_prime() { [ "$_ART_SHA_OF" = "$ARTIFACT" ] && [ -n "$_ART_SHA" ] && return 0
+  _ART_SHA="$(sha256sum < "$ARTIFACT" | cut -d' ' -f1)"; _ART_SHA_OF="$ARTIFACT"; }
 art_table() {
   local sc="${ARTIFACT%.wasm}.symtab" got cache
-  got="$(sha256sum < "$ARTIFACT" | cut -d' ' -f1)"
+  if [ "$_ART_SHA_OF" = "$ARTIFACT" ] && [ -n "$_ART_SHA" ]; then got="$_ART_SHA"; else got="$(sha256sum < "$ARTIFACT" | cut -d' ' -f1)"; fi
   if [ -f "$sc" ] && [ "$(od -An -tx1 -j16 -N32 "$sc" | tr -d ' \n')" = "$got" ]; then printf '%s' "$sc"; return; fi
   cache="${TMPDIR:-/tmp}/vs-wasm-leg-symtab-${got:0:16}"
   if [ ! -s "$cache" ]; then
@@ -1163,6 +1169,7 @@ requires_of() {   # <file> -> the namespaces its ns form requires (via ns_requir
 # (clojure.test, clojure.string) is not a library here. LIB_CHAIN_SKIP (space-separated namespaces) is not entered: THE
 # REPL MODE's vs.fetch over an older link (link_core_first).
 lib_chain() {
+  art_sha_prime
   local seen=" " out=()
   _lc() {
     local ns p
@@ -1845,6 +1852,7 @@ function ftok(   t) {
 # them, and vs.interop's object-method answers a value no loaded file does; else they take the rule as any method.
 # One walk serves every root (one `seen`), and the artifact's symbol table is found once.
 java_libs() {
+  art_sha_prime
   local kind x seen=" " out=() hasns=0 meths=() tbl carried=" " named=" "
   _jl_carried() {   # <ns>: a namespace the artifact carries (it links by name; its source is never compiled in front), or
                     # THE SERVED STREAM of this compile does (run 0 of its link: THE JAVA PRELUDE SERVED, eve_stream_decide)
@@ -1953,6 +1961,7 @@ guest_env_args() {
 # template); a source with a prelude (COMPILE CONTRACT above) preopens the prelude's directory as well and reads it
 # as `test <name>`; then foreign_dirs.
 compose_argv() {
+  art_sha_prime
   local mode="$1" file="$2" extra=() toks=() libs=() pre d l
   if [ "$mode" = compile ]; then
     extra=(--dir "$(cd "$(dirname "$ARTIFACT")" && pwd)::/vs1")
