@@ -60,7 +60,17 @@ quota-truncated first checkout was restored with `git reset --hard`).
       gained the repo-specific .vs coverage paragraph. Coal-mine
       cljfmt/Splint/Carve runs still in flight at this commit —
       CENSUS.md says so and is amended when they land.
-- [ ] 3. Baseline gate before formatting (named `vs test` subset).
+- [x] 3. Baseline gate before formatting (named `vs test` subset).
+      BASELINE (this box, measured 2026-11-22): `bin/vs test
+      'test/vs/reader'` → files=4 pass=0 fail=0 walled=4;
+      `bin/vs test 'burndown_probe'` → files=5 pass=0 fail=0
+      walled=5; a direct `bin/vs compile` of one small reader test
+      did not finish in 240 s. Every compile walls at the harness's
+      60 s/file timeout on hatch's 1.5 shared CPUs — the known
+      hatch shape (cf. the Nov suite baseline's 21 walled). WALLED
+      is not a verdict: the baseline is "no file measured", and the
+      post-format gate is the identical subsets compared
+      verdict-for-verdict. Logs: vs-spike/baseline-gate*.log.
 - [ ] 4. Format pass, own commit; gate again.
 - [ ] 5. Fix campaign by rule class, pipeline edits, gate per batch.
 - [ ] 6. Gates on: dprint.json (own commit), .githooks/pre-commit,
