@@ -1,9 +1,39 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-23, 3:29 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+Last updated 2026-11-23, 3:57 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## Interpreter — not broken: ~13× Endive's AOT on the same JVM (operator question, 2026-11-23)
+
+Operator, verbatim: "Well, is the interpreter broken? Should it really be 1000x slow?"
+
+**Correction, banked (direction: overstated).** The "1,000×" I gave (and wrote into MODULES-SCOPE M6) came from
+this file's step-3 row, 108.4 s, which ran Endive's interpreter TeaVM-compiled to WasmGC under Node (image
+3,927,672 B), not on HotSpot. On HotSpot (Endive 1.2.0 as released, `Runner vs p.wasm`, `p.wasm` a class-path
+resource, 2026-11-23 ~3:55 PM ET): `_start` 6,654–7,051 ms ×3 (6,968 ms in the JFR run), parse 542–696 ms with
+validation and digest, `add3 42` / `kerr 7` / `exit 0` each.
+
+| p.wasm `_start`, this box | ms | ratio |
+|---|---|---|
+| Endive interpreter, HotSpot 21 | 6,654–7,051 | 1 |
+| Endive AOT, HotSpot 21 (speed ledger) | 476–556 | ~13× faster |
+| native, vs-aot (wall) | 103–131 | ~60× faster |
+| wasmtime 45.0.1 precompiled (wall) | 32–35 | ~200× faster |
+
+**A second correction, banked.** JFR (settings=profile, 527 samples) put 44.0% of the samples in
+`DirectMethodHandle.allocateInstance` under `InterpreterMachine.eval`: the `instruction::operand` method reference
+`eval` creates per executed instruction. Removing it (one reusable operand view per `eval`) measured no change —
+before 6,720 / 6,654 / 7,051 ms, after 6,548 / 6,775 / 7,842 ms, alternating runs — so the attribution was not a
+cost (C2 compiles `eval`, 4,085 bytes, from ~1.8 s in; `-XX:+PrintCompilation` shows it, and six deopt/recompile
+cycles as new paths are reached). The patch was reverted; nothing ships from it.
+
+What the interpreter is, measured: a straightforward one (instruction objects, an enum switch, a control-frame
+object per block, a `StackFrame` per call, `ValType.sizeOf` walking an immutable list several times per call,
+~5% of samples). It is the right tier for a form until its object lands (MODULES-SCOPE M6); faster interpreter
+designs exist and would need their own measurement. The interpreter's speed inside the native engine (TeaVM C) is
+not measured.
 
 ## Native runner — Endive is the engine: one C compile, no wasmtime, no Node, no Rust (operator, 2026-11-23)
 

@@ -136,9 +136,13 @@ records tree, no `link` or `land` leg sized by VS.
   cross the boundary through one interface either way: an interpreted function gets a native trampoline entry, an
   interpreted module's imports bind straight to native functions. The cached assets speed the interpreter's setup
   too: a module's pre-validated form (no parse, no validation; the AOT `.meta` measured 12–34 ms to parse) and its
-  import bindings are cached with it. They do not speed the interpreted code itself: the one interpreter figure
-  here is all of p.wasm on HotSpot, 108 s against ~0.1 s native (~1,000×), so the tier is right for a form until its
-  object lands and wrong for a hot loop; the interpreter's speed in the native engine is not measured. Done: an
+  import bindings are cached with it. They do not speed the interpreted code itself: on HotSpot, Endive's interpreter
+  runs p.wasm's `_start` in 6,968 ms (JFR run, 2026-11-23 3:55 PM ET), against 103–131 ms native (~60×) and wasmtime's
+  32–35 ms (~200×), so the tier fits a form until its object lands, not a hot loop; its speed in the native engine
+  is not measured. *Correction, banked:* this item first said "108 s on HotSpot, ~1,000×". That figure is STATUS's
+  step-3 row, which ran the same interpreter TeaVM-compiled to WasmGC under Node (image 3,927,672 B), not HotSpot:
+  the error overstated the interpreter's cost about 15×. On the same JVM the interpreter is ~13× Endive's own AOT
+  code (`_start` 476–556 ms): an ordinary ratio for an interpreter of this design (STATUS.md, "Interpreter"). Done: an
   edited record runs at once, interpreted, its calls into cached modules native; its object lands and replaces it
   without a restart; both times measured.
 
