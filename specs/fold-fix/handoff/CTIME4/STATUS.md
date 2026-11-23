@@ -9,6 +9,7 @@ lane-m/heron-mailbox dispatches. Times America/New_York. Base: pair-6 sources
 ## 2026-11-14 ~16:57 ET — lane stood up; three predecessor records read in full
 
 Inherited (CTIME + CTIME2 + CTIME3 STATUS.md, read whole):
+
 - (b) ex-info blowup is DEAD (hv1 ≈ vanilla_main on every axis; the "425
   windows" figure belongs to the hand-def shape).
 - (a) the poison is fold-chunk__aggl. Heron round 2 (RESULT #9, receipts at
@@ -44,6 +45,7 @@ whole: SUMMARY, TAILS, run.log, all 10 .log.txt + .vrows.txt, .names for
 vanilla_main/a6/a11.
 
 The discrimination the brief asked for, from the V rows themselves:
+
 - NOT a halving cascade: gaps ($3==0) = 0 in every probe; ranges do not
   shrink; window indices run consecutively 0..429 (two unprinted, 1 and 378).
 - NOT slab-bound emit: $4 (peak pages) is never pinned — it creeps ~2
@@ -113,6 +115,7 @@ the two rule lines at leg lines 1313-1314 (pair-6 pin c04105272ddd…);
 patched leg sha256 9a2511db0134….
 
 prove_fix.py — PROOF PASS (19/19):
+
 - splice: apply rc=0; second apply idempotent (no change); --reverse
   restores the pin byte-for-byte; bash -n clean on both legs. (First run
   caught a real defect in my own fragment: an apostrophe in the awk
@@ -125,9 +128,9 @@ prove_fix.py — PROOF PASS (19/19):
   under the fixed leg (orig: 1-2 root files + chains); vanilla_main
   composes nothing under either; j1 (File. ctor), j2 (Class/forName
   string), j3 (slurp + genuine File.) compose IDENTICALLY under both legs.
-Scanner evidence (the leg's own --java-scan): a6/a11 carry
-"F vs.ThreadUnsafePscr" x4; vanilla carries none (S System nanoTime =
-JAVA_ARMS arm; O slurp inert at interop=0).
+  Scanner evidence (the leg's own --java-scan): a6/a11 carry
+  "F vs.ThreadUnsafePscr" x4; vanilla carries none (S System nanoTime =
+  JAVA_ARMS arm; O slurp inert at interop=0).
 
 ## 2026-11-14 ~17:50 ET — step 4: acceptance filed to heron as DISPATCH #15
 

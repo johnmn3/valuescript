@@ -21,11 +21,11 @@ own editing — mode `:tty`).
    --env COLUMNS=<c> --env LINES=<r> --dir … <program>` with stdin a pipe and stdout/stderr the terminal.
 3. Loop on `select` over the terminal, the child's stdin (non-blocking writes from a queue, so a busy guest never
    blocks the loop) and a signal self-pipe:
-   * terminal bytes → the queue, unchanged;
-   * SIGWINCH → `ESC [ 8 ; rows ; cols t` (TIOCGWINSZ on stdout), SIGINT/SIGQUIT → `0x03` — each held until the
+   - terminal bytes → the queue, unchanged;
+   - SIGWINCH → `ESC [ 8 ; rows ; cols t` (TIOCGWINSZ on stdout), SIGINT/SIGQUIT → `0x03` — each held until the
      forwarded bytes are at a key boundary (not inside `ESC`, `ESC [ …`, `ESC O`, or a bracketed paste), at most 100 ms;
-   * the terminal hangs up → the child's stdin is closed (end of input);
-   * the child exits → its code is the wrapper's (128 + n for a signal n).
+   - the terminal hangs up → the child's stdin is closed (end of input);
+   - the child exits → its code is the wrapper's (128 + n for a signal n).
 4. Restore on every path (`finally`): the saved termios (TCSAFLUSH) and `ESC [ ? 2004 l`. SIGTERM/SIGHUP restore,
    terminate the child and exit 128 + n; SIGTSTP restores and stops; SIGCONT re-arms raw mode and reports the size.
 
@@ -71,9 +71,9 @@ wasmtime's own stdin over a pipe answers each write as it arrives — keystroke 
 
 ## Limits
 
-* POSIX only: no termios on Windows. A Windows host is the embedder's (ConPTY), or a port of this file.
-* One terminal per session; job control (C-z) is not served — fork is ENOSYS in the guest anyway.
-* The guest cannot change the terminal's mode; the contract is host-always-raw (decision 2).
+- POSIX only: no termios on Windows. A Windows host is the embedder's (ConPTY), or a port of this file.
+- One terminal per session; job control (C-z) is not served — fork is ENOSYS in the guest anyway.
+- The guest cannot change the terminal's mode; the contract is host-always-raw (decision 2).
 
 ## `--bridge`: the vs.host bridge (L18 C2, C4)
 

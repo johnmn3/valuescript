@@ -24,15 +24,15 @@ One session in the landing's dev image, for the whole lane:
 
 ## What it costs — measured
 
-| step | price | source |
-|---|---|---|
-| one fast-loop edit (compile + load + call) | **0.556 s** | `toolchain/prices.tsv` `t-edit` (`toolchain/fast-loop` receipt) |
-| the same, on tonight's landed pair (`ca4b4b5cd`, its dev image) | **0.09–0.95 s, typically ~0.22 s** | `toolchain/fast-loop`, 2026-11-18 11:25 PM ET: `FAST-LOOP: 30/30 right · T-edit max 952 ms · 30 under 1000 ms · 0 traps/X rows -> GREEN`, the whole 30-edit run 31 s with session start (measured while another job ran) |
-| a dependent recompiled | 0.039 s | `prices.tsv` `t-dep` |
-| relinking a dev image (the old flow, per change) | 347 s | `prices.tsv` `link` |
-| minting a whole file (`core.vs`) | 227.5–247 s | measured 2026-11-18 on this box (`mint1.sh`), `prices.tsv` `mint-file` 234.5 s |
-| harvest through the session (`core.vs`) | **22.3 s** | measured 2026-11-18: the edited form's record and stamps byte-equal to the file mint's; check stale 0 · doubled 0. The mint also rewrites 2,570 `cutoff=` evidence lines and 18 `pos` tables of forms nobody edited; the harvest leaves unchanged records as they are |
-| a records-only landing | 786 s | `prices.tsv` `landing-records` |
+| step                                                            | price                              | source                                                                                                                                                                                                                                                                |
+| --------------------------------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| one fast-loop edit (compile + load + call)                      | **0.556 s**                        | `toolchain/prices.tsv` `t-edit` (`toolchain/fast-loop` receipt)                                                                                                                                                                                                       |
+| the same, on tonight's landed pair (`ca4b4b5cd`, its dev image) | **0.09–0.95 s, typically ~0.22 s** | `toolchain/fast-loop`, 2026-11-18 11:25 PM ET: `FAST-LOOP: 30/30 right · T-edit max 952 ms · 30 under 1000 ms · 0 traps/X rows -> GREEN`, the whole 30-edit run 31 s with session start (measured while another job ran)                                              |
+| a dependent recompiled                                          | 0.039 s                            | `prices.tsv` `t-dep`                                                                                                                                                                                                                                                  |
+| relinking a dev image (the old flow, per change)                | 347 s                              | `prices.tsv` `link`                                                                                                                                                                                                                                                   |
+| minting a whole file (`core.vs`)                                | 227.5–247 s                        | measured 2026-11-18 on this box (`mint1.sh`), `prices.tsv` `mint-file` 234.5 s                                                                                                                                                                                        |
+| harvest through the session (`core.vs`)                         | **22.3 s**                         | measured 2026-11-18: the edited form's record and stamps byte-equal to the file mint's; check stale 0 · doubled 0. The mint also rewrites 2,570 `cutoff=` evidence lines and 18 `pos` tables of forms nobody edited; the harvest leaves unchanged records as they are |
+| a records-only landing                                          | 786 s                              | `prices.tsv` `landing-records`                                                                                                                                                                                                                                        |
 
 The macro lane (2026-11-17/18) is the cautionary tale: twelve dev-image relinks (~70 minutes of linking) and about
 nine 23-minute whole-program runs, where the fast loop's answer per edit is under a second.

@@ -26,6 +26,6 @@ checksummed file by path.
 
 ## Verification (sha256 of stdout)
 
-| input | result |
-|---|---|
+| input                                       | result                                                                                        |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | fasta n=1000 output (`62d1e8d0…`, 10,245 B) | **all 8 cells identical:** `3d3780f31103056ce386f0637dce6c80b1e43fa085aced0e5ca297b80765667e` |

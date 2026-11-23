@@ -13,20 +13,20 @@ within. `scripts/check-import-dag` enforces all four, and `scripts/gate-battery`
 the memory ← kernel.wasm ← runtime.wasm ← the kernel WATs ← the corpus ← the driver
 ```
 
-`A ← B` reads *B imports from A*. A module imports from the layers below it; the five kernel WATs also import from each
+`A ← B` reads _B imports from A_. A module imports from the layers below it; the five kernel WATs also import from each
 other, because the bake links them as one unit. An import that resolves above its importer's layer — or, below layer 3,
 into its own — is **upward**.
 
-| layer | modules | what they import | how the bake resolves it |
-|---:|---|---|---|
-| 0 | the memory | — (`env.memory` is what every module imports) | the cut defines the memory itself, so no artifact imports one |
-| 1 | `kernel.wasm`, built from the kernel's `.vs` sources by `scripts/kernel-rebuild` | the memory, and no function | `load-inputs` refuses a `kernel.wasm` with a function import |
-| 2 | `runtime.wasm`, committed | `kernel.wasm`'s functions, under the kernel's `.vs` module names (`alloc`, `atom`, …); `host.*` functions | `plan-closures-linked` resolves each by its name alone, against `kernel.wasm`'s exports, and refuses a body of the cut that reaches a `host.*` |
-| 3 | the kernel WATs: `slab-io` `vars` `program-runtime` `closures` (`.wat`), assembled by `toolchain/bake-cut` | layers 0–2; each other, through `program` `vars` `closures` (`slab-io` has no namespace, so nothing imports it); WASI; `bake.*`, a bake-time constant — an interned name's offset, no code. No function of the corpus: the closure chains are `closures.wat`'s dispatch table, and `core.vs` members are reached as values by name (below) | `resolve-one`; a namespace it does not know is a link error |
-| 4 | the corpus — the ten `.vs` files; in the cut, the frozen pair `vs1_node.wasm` | the memory, and the pair's host legs (`u.*` `h.*` `k.*`; `r` is the fourth leg module) | `map-vs1-func`, through `leg-names.json` and `ground.json`: a layer 1–3 body, a synthesized dispatcher, or a named trap stub |
-| 5 | the driver: `boot.wat` (`_start` and `core-main`), assembled by `toolchain/bake-cut` with the five | layers 0–4: `kernel.*`, `program.*`, WASI, and `compiler.*` — the reader, analyzer, IR, emitter and runtime-ABI members whose stages the `compile` verb drives | `resolve-one`; nothing imports `boot.wat` — it has no namespace, and every host leg of the pair grounds into `program-runtime` (`ground.json`'s targets), never into it |
+| layer | modules                                                                                                    | what they import                                                                                                                                                                                                                                                                                                                           | how the bake resolves it                                                                                                                                                |
+| ----: | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|     0 | the memory                                                                                                 | — (`env.memory` is what every module imports)                                                                                                                                                                                                                                                                                              | the cut defines the memory itself, so no artifact imports one                                                                                                           |
+|     1 | `kernel.wasm`, built from the kernel's `.vs` sources by `scripts/kernel-rebuild`                           | the memory, and no function                                                                                                                                                                                                                                                                                                                | `load-inputs` refuses a `kernel.wasm` with a function import                                                                                                            |
+|     2 | `runtime.wasm`, committed                                                                                  | `kernel.wasm`'s functions, under the kernel's `.vs` module names (`alloc`, `atom`, …); `host.*` functions                                                                                                                                                                                                                                  | `plan-closures-linked` resolves each by its name alone, against `kernel.wasm`'s exports, and refuses a body of the cut that reaches a `host.*`                          |
+|     3 | the kernel WATs: `slab-io` `vars` `program-runtime` `closures` (`.wat`), assembled by `toolchain/bake-cut` | layers 0–2; each other, through `program` `vars` `closures` (`slab-io` has no namespace, so nothing imports it); WASI; `bake.*`, a bake-time constant — an interned name's offset, no code. No function of the corpus: the closure chains are `closures.wat`'s dispatch table, and `core.vs` members are reached as values by name (below) | `resolve-one`; a namespace it does not know is a link error                                                                                                             |
+|     4 | the corpus — the ten `.vs` files; in the cut, the frozen pair `vs1_node.wasm`                              | the memory, and the pair's host legs (`u.*` `h.*` `k.*`; `r` is the fourth leg module)                                                                                                                                                                                                                                                     | `map-vs1-func`, through `leg-names.json` and `ground.json`: a layer 1–3 body, a synthesized dispatcher, or a named trap stub                                            |
+|     5 | the driver: `boot.wat` (`_start` and `core-main`), assembled by `toolchain/bake-cut` with the five         | layers 0–4: `kernel.*`, `program.*`, WASI, and `compiler.*` — the reader, analyzer, IR, emitter and runtime-ABI members whose stages the `compile` verb drives                                                                                                                                                                             | `resolve-one`; nothing imports `boot.wat` — it has no namespace, and every host leg of the pair grounds into `program-runtime` (`ground.json`'s targets), never into it |
 
-The rule as first written — *memory ← kernel.wasm ← six modules ← corpus* — leaves out `runtime.wasm` and puts `boot`
+The rule as first written — _memory ← kernel.wasm ← six modules ← corpus_ — leaves out `runtime.wasm` and puts `boot`
 among the kernel. The measurement puts `runtime.wasm` between `kernel.wasm` and the kernel WATs (it imports from the
 one, and their `runtime.*` imports resolve to it), and `boot` above the corpus: it calls the compiler's stages by name
 and nothing calls it, so it is the driver, not a kernel module — its `compiler.*` imports point down.
@@ -40,40 +40,42 @@ the direction and the provider's layer: `↓` below, `→` the same layer, `↑`
 differs from it; after an edge changes, `--write-doc` rewrites the block.
 
 <!-- check-import-dag --table: begin -->
-| layer | module | namespace | resolves to | |
-|---:|---|---|---|---|
-| 1 | `kernel.wasm` | `env` | the memory | ↓ 0 |
-| 2 | `runtime.wasm` | `env` | the memory | ↓ 0 |
-| 2 | `runtime.wasm` | `alloc` `atom` `eve` `hamt` `kernel` `list` `string` `vec` | `kernel.wasm`, by name | ↓ 1 |
-| 2 | `runtime.wasm` | `host` | the host: no body of the cut may reach it | host |
-| 3 | `slab-io.wat` | `env` | the memory | ↓ 0 |
-| 3 | `slab-io.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
-| 3 | `vars.wat` | `env` | the memory | ↓ 0 |
-| 3 | `vars.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
-| 3 | `vars.wat` | `runtime` | `runtime.wasm` | ↓ 2 |
-| 3 | `vars.wat` | `closures` | `closures.wat` | → 3 |
-| 3 | `vars.wat` | `program` | `program-runtime.wat` | → 3 |
-| 3 | `program-runtime.wat` | `env` | the memory | ↓ 0 |
-| 3 | `program-runtime.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
-| 3 | `program-runtime.wat` | `runtime` | `runtime.wasm` | ↓ 2 |
-| 3 | `program-runtime.wat` | `closures` | `closures.wat` | → 3 |
-| 3 | `program-runtime.wat` | `vars` | `vars.wat` | → 3 |
-| 3 | `program-runtime.wat` | `wasi_snapshot_preview1` | WASI | host |
-| 3 | `program-runtime.wat` | `bake` | bake-time constants: interned names' offsets | const |
-| 3 | `closures.wat` | `env` | the memory | ↓ 0 |
-| 3 | `closures.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
-| 5 | `boot.wat` | `env` | the memory | ↓ 0 |
-| 5 | `boot.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
-| 5 | `boot.wat` | `runtime` | `runtime.wasm` | ↓ 2 |
-| 5 | `boot.wat` | `program` | `program-runtime.wat` | ↓ 3 |
-| 5 | `boot.wat` | `vars` | `vars.wat` | ↓ 3 |
-| 5 | `boot.wat` | `compiler` | corpus members, by name | ↓ 4 |
-| 5 | `boot.wat` | `wasi_snapshot_preview1` | WASI | host |
-| 5 | `boot.wat` | `bake` | bake-time constants: interned names' offsets | const |
+
+| layer | module                | namespace                                                  | resolves to                                  |       |
+| ----: | --------------------- | ---------------------------------------------------------- | -------------------------------------------- | ----- |
+|     1 | `kernel.wasm`         | `env`                                                      | the memory                                   | ↓ 0   |
+|     2 | `runtime.wasm`        | `env`                                                      | the memory                                   | ↓ 0   |
+|     2 | `runtime.wasm`        | `alloc` `atom` `eve` `hamt` `kernel` `list` `string` `vec` | `kernel.wasm`, by name                       | ↓ 1   |
+|     2 | `runtime.wasm`        | `host`                                                     | the host: no body of the cut may reach it    | host  |
+|     3 | `slab-io.wat`         | `env`                                                      | the memory                                   | ↓ 0   |
+|     3 | `slab-io.wat`         | `kernel`                                                   | `kernel.wasm`                                | ↓ 1   |
+|     3 | `vars.wat`            | `env`                                                      | the memory                                   | ↓ 0   |
+|     3 | `vars.wat`            | `kernel`                                                   | `kernel.wasm`                                | ↓ 1   |
+|     3 | `vars.wat`            | `runtime`                                                  | `runtime.wasm`                               | ↓ 2   |
+|     3 | `vars.wat`            | `closures`                                                 | `closures.wat`                               | → 3   |
+|     3 | `vars.wat`            | `program`                                                  | `program-runtime.wat`                        | → 3   |
+|     3 | `program-runtime.wat` | `env`                                                      | the memory                                   | ↓ 0   |
+|     3 | `program-runtime.wat` | `kernel`                                                   | `kernel.wasm`                                | ↓ 1   |
+|     3 | `program-runtime.wat` | `runtime`                                                  | `runtime.wasm`                               | ↓ 2   |
+|     3 | `program-runtime.wat` | `closures`                                                 | `closures.wat`                               | → 3   |
+|     3 | `program-runtime.wat` | `vars`                                                     | `vars.wat`                                   | → 3   |
+|     3 | `program-runtime.wat` | `wasi_snapshot_preview1`                                   | WASI                                         | host  |
+|     3 | `program-runtime.wat` | `bake`                                                     | bake-time constants: interned names' offsets | const |
+|     3 | `closures.wat`        | `env`                                                      | the memory                                   | ↓ 0   |
+|     3 | `closures.wat`        | `kernel`                                                   | `kernel.wasm`                                | ↓ 1   |
+|     5 | `boot.wat`            | `env`                                                      | the memory                                   | ↓ 0   |
+|     5 | `boot.wat`            | `kernel`                                                   | `kernel.wasm`                                | ↓ 1   |
+|     5 | `boot.wat`            | `runtime`                                                  | `runtime.wasm`                               | ↓ 2   |
+|     5 | `boot.wat`            | `program`                                                  | `program-runtime.wat`                        | ↓ 3   |
+|     5 | `boot.wat`            | `vars`                                                     | `vars.wat`                                   | ↓ 3   |
+|     5 | `boot.wat`            | `compiler`                                                 | corpus members, by name                      | ↓ 4   |
+|     5 | `boot.wat`            | `wasi_snapshot_preview1`                                   | WASI                                         | host  |
+|     5 | `boot.wat`            | `bake`                                                     | bake-time constants: interned names' offsets | const |
 
 The upward imports (0): none — no kernel WAT imports from the corpus, and `vs/.import-dag-upcalls` keeps no line.
 
 Inside layer 3: `vars` → `closures`, `program-runtime` · `program-runtime` → `closures`, `vars` — both ways: `program-runtime` ↔ `vars` · imported by none: `slab-io`.
+
 <!-- check-import-dag --table: end -->
 
 The pair stands for the corpus. A generation's own records are linked by THE LINK over the cut's symbol table — each
@@ -136,10 +138,10 @@ The tree once made 37 upward imports. They went five ways:
 
 Every module of the DAG and both shipped artifacts stay inside the pinned toolchain, under the flags of record:
 
-| tool | version | runs | flags of record |
-|---|---|---|---|
-| wabt | 1.0.39 | `wat2wasm` over each WAT; `wasm-validate` over every module | `--enable-threads --enable-exceptions` — `toolchain/bake-cut`'s |
-| wasmtime | 45.0.1 | `wasmtime compile` over every module | `-W threads=y -W shared-memory=y -W exceptions=y` — `scripts/vs-wasm-leg`'s (`max-wasm-stack` is a limit, not a feature) |
+| tool     | version | runs                                                        | flags of record                                                                                                          |
+| -------- | ------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| wabt     | 1.0.39  | `wat2wasm` over each WAT; `wasm-validate` over every module | `--enable-threads --enable-exceptions` — `toolchain/bake-cut`'s                                                          |
+| wasmtime | 45.0.1  | `wasmtime compile` over every module                        | `-W threads=y -W shared-memory=y -W exceptions=y` — `scripts/vs-wasm-leg`'s (`max-wasm-stack` is a limit, not a feature) |
 
 A module passes when both tools accept it, and the three steps are not redundant. Measured on the pinned tools:
 `wat2wasm` assembles a 64-bit memory without `--enable-memory64`, and only `wasm-validate` refuses it; a legacy
@@ -167,15 +169,15 @@ wasmtime 45.0.1 (`WASMTIME_BIN`, else `PATH`). Another version is not the pinned
 judging. It prints one line per module — its imports by direction — and a summary ending `-> OK` or
 `-> FAILED (<tags>)`, then each failure on its own line:
 
-| tag | what failed |
-|---|---|
-| `UPWARD` | an import resolves above its importer's layer (or, below layer 3, into its own) and is not a line of `vs/.import-dag-upcalls` |
-| `UNRESOLVED` | an import that no provider exports, or a namespace the bake does not resolve: the bake would refuse the cut |
-| `STALE` | a line of `vs/.import-dag-upcalls` the tree no longer makes, or no list at all |
-| `KEPT` | a line of `vs/.import-dag-upcalls` that does not say why the upcall is kept |
-| `DOC` | this page's measured block differs from the tree |
-| `FEATURE` | the pinned wabt or wasmtime refuses a module under the flags of record |
-| `FLAGS` | bake-cut, the chain or the launcher passes other flags than the floor's, or bake-cut assembles other modules |
+| tag          | what failed                                                                                                                   |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `UPWARD`     | an import resolves above its importer's layer (or, below layer 3, into its own) and is not a line of `vs/.import-dag-upcalls` |
+| `UNRESOLVED` | an import that no provider exports, or a namespace the bake does not resolve: the bake would refuse the cut                   |
+| `STALE`      | a line of `vs/.import-dag-upcalls` the tree no longer makes, or no list at all                                                |
+| `KEPT`       | a line of `vs/.import-dag-upcalls` that does not say why the upcall is kept                                                   |
+| `DOC`        | this page's measured block differs from the tree                                                                              |
+| `FEATURE`    | the pinned wabt or wasmtime refuses a module under the flags of record                                                        |
+| `FLAGS`      | bake-cut, the chain or the launcher passes other flags than the floor's, or bake-cut assembles other modules                  |
 
 The self-test runs the tree, which must pass, and then one mutation per check, each of which must fail with the tag it
 targets: an upcall added to `slab-io.wat`; a function import in a stand-in `kernel.wasm`, and in a stand-in

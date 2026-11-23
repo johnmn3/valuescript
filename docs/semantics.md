@@ -18,7 +18,7 @@ The marker is the whole rule; the namespace's name decides nothing, so a user ma
 `js.mylib` and gets Clojure's model. The CLJS dialect (`--vs-dialect "cljs"`) is a third, orthogonal choice and routes
 as it always has. `vs/test/vs/ns_marker_*_test.vs` hold the contract.
 
-## Compile-time refusals of a user namespace 
+## Compile-time refusals of a user namespace
 
 A user namespace gets Clojure's compile-time contract where JVM Clojure 1.12.0 refuses a form (measured 2026-10-14,
 `clojure-1.12.0.jar` + spec.alpha 0.5.238 + core.specs.alpha 0.4.74, `java -cp … clojure.main`), with Clojure's own words and
@@ -75,17 +75,17 @@ no `N` suffix (`2r10N` is an error; `36rZZN` is 46643, the N being the digit 23)
 
 **The ruling (2026-10-11).** ValueScript's platform feature for `#?` and `#?@` is **`:clj`**, then `:default`; only a
 `.cljs` file and the `#vs/dialect "cljs"` directive select `:cljs`. The operator ruled it in the port-gap analysis (G2 and
-NF2, 2026-10-11, `:clj` over VSv1's `{:val :cljs :default}`). *Provenance, rule 8:* **verbatim not recovered.** His
+NF2, 2026-10-11, `:clj` over VSv1's `{:val :cljs :default}`). _Provenance, rule 8:_ **verbatim not recovered.** His
 message is not in this repository; what is here is two commit messages that carry it, and they are not a quotation of
 him: `140990bde` ("Johns ruling 2026-10-11 (port-gap-analysis): a .cljc file gets :clj reader features - Clojure reads
 .cljc with the host platforms features, and VSs are :clj (prefer CLJ when easy)") and `a7864e0b2` ("reader-conditional
 tests assert :clj per the ruling Oct 11").
 
-| source | features, in order |
-|---|---|
-| a `.vs`, `.clj` or `.cljc` file (the file's dialect, default `clj`) | `:clj`, `:default` |
-| a `.cljs` file, or a file under a `VS_CLJS_ROOTS` directory, or one headed `#vs/dialect "cljs"` | `:cljs`, `:default` |
-| a run-time `read` / `read-string` with `:read-cond :allow` | `:clj`, then the call's `:features`, then `:default` |
+| source                                                                                          | features, in order                                   |
+| ----------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| a `.vs`, `.clj` or `.cljc` file (the file's dialect, default `clj`)                             | `:clj`, `:default`                                   |
+| a `.cljs` file, or a file under a `VS_CLJS_ROOTS` directory, or one headed `#vs/dialect "cljs"` | `:cljs`, `:default`                                  |
+| a run-time `read` / `read-string` with `:read-cond :allow`                                      | `:clj`, then the call's `:features`, then `:default` |
 
 A `.cljc` file is `:clj` wherever it lies (the extension wins over the `VS_CLJS_ROOTS` directory rule). A file under a
 `VS_CLJ_ROOTS` directory is `:clj` even beneath a `VS_CLJS_ROOTS` one. The compile-time read is `vs.reader`
@@ -197,11 +197,11 @@ are not checked; a call through a fn value, `apply` or `reduce` throws `bit oper
 `transient` answers a collection that is edited in place; `persistent!` turns it back into a value. A program must use
 the value each `!` operation answers, as in Clojure.
 
-| collection | its transient | `persistent!` |
-|---|---|---|
-| vector | a builder (the runtime's growable array) holding its items: `conj!` pushes, `assoc!` sets a slot (at the end, pushes), `pop!` drops the last | one vector of the items |
-| map, set | the collection's root, edited under the kernel's transient discipline (`src/vs/kernel/wasm/hamt.vs`: `hm_transient`, `hm_assoc_mut_off`, `hm_persistent`): `assoc!` / `conj!` write into the nodes the transient owns and copy any other, so the collection it came from is never changed; `dissoc!` / `disj!` remove in place | the same root, re-sealed: an ordinary map or set, equal to and hashed like one built with `assoc` / `conj` |
-| sorted map, sorted set | a transient of its own, as a map's or set's: edited in place under the kernel's transient discipline, carrying the collection's comparator and its key class — a key of another class throws `Cannot compare`, as the persistent write does (Clojure's sorted collections are not editable; VSv2's are) | the same root, re-sealed as a sorted collection: equal to, and ordered like, one built with `assoc` / `conj` |
+| collection             | its transient                                                                                                                                                                                                                                                                                                                  | `persistent!`                                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| vector                 | a builder (the runtime's growable array) holding its items: `conj!` pushes, `assoc!` sets a slot (at the end, pushes), `pop!` drops the last                                                                                                                                                                                   | one vector of the items                                                                                      |
+| map, set               | the collection's root, edited under the kernel's transient discipline (`src/vs/kernel/wasm/hamt.vs`: `hm_transient`, `hm_assoc_mut_off`, `hm_persistent`): `assoc!` / `conj!` write into the nodes the transient owns and copy any other, so the collection it came from is never changed; `dissoc!` / `disj!` remove in place | the same root, re-sealed: an ordinary map or set, equal to and hashed like one built with `assoc` / `conj`   |
+| sorted map, sorted set | a transient of its own, as a map's or set's: edited in place under the kernel's transient discipline, carrying the collection's comparator and its key class — a key of another class throws `Cannot compare`, as the persistent write does (Clojure's sorted collections are not editable; VSv2's are)                        | the same root, re-sealed as a sorted collection: equal to, and ordered like, one built with `assoc` / `conj` |
 
 Reads — `get`, `count`, `contains?`, a lookup with the transient as a fn or a keyword — read a transient map or set
 as they read the collection. `(transient t)` of a live transient throws.
@@ -235,12 +235,12 @@ and a big string (past 10,216 bytes, the one value kind released) it dropped (`s
 sound only for blocks no program code can still reach, so the atom keeps one ESCAPE MARK — the last version it handed
 out — and never releases what the mark reaches. Everything the write protocol hands a program is marked first:
 
-| hand-out | marked |
-|---|---|
-| `deref` / `@a`, a watch's `old` and `new`, the value `reset!` and `compare-and-set!` were given, `atom`'s initial value | always |
-| `swap!`'s value | when a caller takes it. A `swap!` whose value is discarded — a non-final form of a `do`, a `let` / `loop` body or a fn body, and the tails of `do` / `let` / `if` / `when` / `when-not` in that position — is compiled to a statement entry that does not mark it |
-| the value a validator is handed | always, before the validator runs (it may keep it, even a value it rejects) |
-| the version a swap fn is handed, and what it answers | when the swap fn is one the protocol does not know |
+| hand-out                                                                                                                | marked                                                                                                                                                                                                                                                            |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `deref` / `@a`, a watch's `old` and `new`, the value `reset!` and `compare-and-set!` were given, `atom`'s initial value | always                                                                                                                                                                                                                                                            |
+| `swap!`'s value                                                                                                         | when a caller takes it. A `swap!` whose value is discarded — a non-final form of a `do`, a `let` / `loop` body or a fn body, and the tails of `do` / `let` / `if` / `when` / `when-not` in that position — is compiled to a statement entry that does not mark it |
+| the value a validator is handed                                                                                         | always, before the validator runs (it may keep it, even a value it rejects)                                                                                                                                                                                       |
+| the version a swap fn is handed, and what it answers                                                                    | when the swap fn is one the protocol does not know                                                                                                                                                                                                                |
 
 The swap fns the protocol knows are core fns that build the new version from the old one by path copy and keep none of
 it: `assoc` `assoc-in` `dissoc` `conj` `disj` `pop` `inc` `dec` `+` `-` `*` `max` `min`, and `update` / `update-in`
@@ -380,11 +380,11 @@ A string is read in three units, and an index pairs with its own unit. Clojure a
 differences below are the price of keeping a binary value an ordinary string (`vs/docs/abi.md` §Bytes: a file read and
 written back is the same file).
 
-| unit | what reads it | `"héllo"` |
-|---|---|---|
-| **chars** (code points, UP1 A1) | `count`, `nth`, `get`, `seq`, `subs`, `clojure.string/index-of`, `last-index-of` in a user namespace; `.charAt` | `(count s)` 5, `(clojure.string/index-of s "l")` 2, `(subs s 1 3)` "él" |
-| **UTF-8 bytes** | the host methods `.-length`, `.charCodeAt`, `.indexOf`, `.lastIndexOf`, `.substring`, `.slice`, in every namespace | `(.-length s)` 6, `(.indexOf s "l")` 3, `(.substring s 1 3)` "é", `(.charCodeAt s 1)` 195 (the first byte of é) |
-| the language's own `count` and `subs` | a namespace marked `{:vs/lang true}` reads them in bytes, as the host methods do | `(count s)` 6 |
+| unit                                  | what reads it                                                                                                      | `"héllo"`                                                                                                       |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| **chars** (code points, UP1 A1)       | `count`, `nth`, `get`, `seq`, `subs`, `clojure.string/index-of`, `last-index-of` in a user namespace; `.charAt`    | `(count s)` 5, `(clojure.string/index-of s "l")` 2, `(subs s 1 3)` "él"                                         |
+| **UTF-8 bytes**                       | the host methods `.-length`, `.charCodeAt`, `.indexOf`, `.lastIndexOf`, `.substring`, `.slice`, in every namespace | `(.-length s)` 6, `(.indexOf s "l")` 3, `(.substring s 1 3)` "é", `(.charCodeAt s 1)` 195 (the first byte of é) |
+| the language's own `count` and `subs` | a namespace marked `{:vs/lang true}` reads them in bytes, as the host methods do                                   | `(count s)` 6                                                                                                   |
 
 **The pairing rule.** An index pairs with the view that produced it: `subs` with `clojure.string/index-of`, and
 `.substring` / `.slice` with `.indexOf`. Both pairings answer Clojure's value, `"llo"`, for `s` = "héllo" and "l". The
@@ -469,7 +469,6 @@ child's image on demand, so values seal — and compare, and key maps — exactl
 
 The knobs keep VSv1's names: the slab directory `cachePath` (`--cache-path` / `VS_CACHE_PATH`), the working-set bound
 `heapCapacity` in bytes (`VS_HEAP_CAPACITY`), the warm-start root `runtime-atom` (VSv1's runtime atom).
-
 
 ### The working set: what stays resident under a bound, and where a policy's exception goes
 

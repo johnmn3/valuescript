@@ -8,21 +8,21 @@ once, in the guest.
 vs/term/hosts/wasmtime/vs-term vs/term/demo/repl.vs        # try it: arrows, history, Tab, multi-line, C-c, C-d
 ```
 
-| | |
-|---|---|
-| [`SCOPE-DECISIONS.md`](SCOPE-DECISIONS.md) | the six scoping decisions and the Phase-2 ones, with reasons and measurements |
-| [`ARCHITECTURE.md`](ARCHITECTURE.md) | the guest/host split, the byte-pump contract, in-band resize and interrupt, the editor's internals, keys |
-| [`vs-term.wit`](vs-term.wit) | the interface, with its WASI preview1 encoding (what hosts do today) |
-| `../src/vs/term/io.vs` | `vs.term.io` — the guest's only host edge (four kernel arms) |
-| `../src/vs/term/lineedit.vs` | `vs.term.lineedit` — the editor: IO-free core + `read-line!` driver |
-| [`hosts/wasmtime/`](hosts/wasmtime/NOTES.md) | `vs-term`, the wasmtime CLI host (Python 3 stdlib) — working |
-| [`hosts/node/`](hosts/node/NOTES.md) | `vs-term-node.mjs`, the Node host — working (JavaScript: a recorded exception, decision 3) |
-| [`hosts/browser/`](hosts/browser/NOTES.md) | the browser host: xterm.js + a worker, `serve.py` — working (JavaScript: a recorded exception) |
-| [`../veil/`](../veil/README.md) | `vs edit` — Veil, the code editor, as a program on this layer (both hosts; decision 7: the browser host's file edge); `--dom` serves Veil's page in the browser host's `vs.dom` page instead, which runs out of memory within a few keystrokes (decision 9) |
-| [`demo/repl.vs`](demo/repl.vs) | read a line with full editing → respond (echo) → print · [`demo/TRANSCRIPT.md`](demo/TRANSCRIPT.md) |
-| `test/lineedit_test.vs` | the editor core: `VS_TEST_DIR=vs/term/test vs/bin/vs test -v` |
-| `test/pty_test.py` | end to end on real ptys: `python3 vs/term/test/pty_test.py -v` (`HOST=<cmd>` for another host) |
-| `test/browser_test.cjs` | the browser host in headless Chromium: `node vs/term/test/browser_test.cjs` |
+|                                              |                                                                                                                                                                                                                                                             |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`SCOPE-DECISIONS.md`](SCOPE-DECISIONS.md)   | the six scoping decisions and the Phase-2 ones, with reasons and measurements                                                                                                                                                                               |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md)         | the guest/host split, the byte-pump contract, in-band resize and interrupt, the editor's internals, keys                                                                                                                                                    |
+| [`vs-term.wit`](vs-term.wit)                 | the interface, with its WASI preview1 encoding (what hosts do today)                                                                                                                                                                                        |
+| `../src/vs/term/io.vs`                       | `vs.term.io` — the guest's only host edge (four kernel arms)                                                                                                                                                                                                |
+| `../src/vs/term/lineedit.vs`                 | `vs.term.lineedit` — the editor: IO-free core + `read-line!` driver                                                                                                                                                                                         |
+| [`hosts/wasmtime/`](hosts/wasmtime/NOTES.md) | `vs-term`, the wasmtime CLI host (Python 3 stdlib) — working                                                                                                                                                                                                |
+| [`hosts/node/`](hosts/node/NOTES.md)         | `vs-term-node.mjs`, the Node host — working (JavaScript: a recorded exception, decision 3)                                                                                                                                                                  |
+| [`hosts/browser/`](hosts/browser/NOTES.md)   | the browser host: xterm.js + a worker, `serve.py` — working (JavaScript: a recorded exception)                                                                                                                                                              |
+| [`../veil/`](../veil/README.md)              | `vs edit` — Veil, the code editor, as a program on this layer (both hosts; decision 7: the browser host's file edge); `--dom` serves Veil's page in the browser host's `vs.dom` page instead, which runs out of memory within a few keystrokes (decision 9) |
+| [`demo/repl.vs`](demo/repl.vs)               | read a line with full editing → respond (echo) → print · [`demo/TRANSCRIPT.md`](demo/TRANSCRIPT.md)                                                                                                                                                         |
+| `test/lineedit_test.vs`                      | the editor core: `VS_TEST_DIR=vs/term/test vs/bin/vs test -v`                                                                                                                                                                                               |
+| `test/pty_test.py`                           | end to end on real ptys: `python3 vs/term/test/pty_test.py -v` (`HOST=<cmd>` for another host)                                                                                                                                                              |
+| `test/browser_test.cjs`                      | the browser host in headless Chromium: `node vs/term/test/browser_test.cjs`                                                                                                                                                                                 |
 
 A program uses it like this:
 

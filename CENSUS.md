@@ -22,26 +22,26 @@ finding in it. Chunk summaries sum to 2,236 files linted.
 
 Per directory:
 
-| dir | files | parse-ok | parse-fail |
-|---|---|---|---|
-| test | 745 | 741 | 4 |
-| src | 405 | 403 | 2 |
-| specs | 309 | 306 | 3 |
-| bench | 282 | 279 | 3 |
-| test-xfail | 168 | 167 | 1 |
-| wasm-threads | 114 | 114 | 0 |
-| toolchain | 83 | 81 | 2 |
-| veil | 46 | 46 | 0 |
-| scripts | 17 | 17 | 0 |
-| test-hosts | 14 | 14 | 0 |
-| spike | 12 | 12 | 0 |
-| vendor | 11 | 11 | 0 |
-| repl | 11 | 11 | 0 |
-| test-kernels | 5 | 5 | 0 |
-| test-cljs-thread | 5 | 5 | 0 |
-| test-browser | 4 | 4 | 0 |
-| term | 2 | 2 | 0 |
-| cohost-boot, inspect, test-fixtures | 3 | 3 | 0 |
+| dir                                 | files | parse-ok | parse-fail |
+| ----------------------------------- | ----- | -------- | ---------- |
+| test                                | 745   | 741      | 4          |
+| src                                 | 405   | 403      | 2          |
+| specs                               | 309   | 306      | 3          |
+| bench                               | 282   | 279      | 3          |
+| test-xfail                          | 168   | 167      | 1          |
+| wasm-threads                        | 114   | 114      | 0          |
+| toolchain                           | 83    | 81       | 2          |
+| veil                                | 46    | 46       | 0          |
+| scripts                             | 17    | 17       | 0          |
+| test-hosts                          | 14    | 14       | 0          |
+| spike                               | 12    | 12       | 0          |
+| vendor                              | 11    | 11       | 0          |
+| repl                                | 11    | 11       | 0          |
+| test-kernels                        | 5     | 5        | 0          |
+| test-cljs-thread                    | 5     | 5        | 0          |
+| test-browser                        | 4     | 4        | 0          |
+| term                                | 2     | 2        | 0          |
+| cohost-boot, inspect, test-fixtures | 3     | 3        | 0          |
 
 The 15 parse-fail files, by measured cause:
 
@@ -96,19 +96,19 @@ the fast loop only (docs/procedure.md §1).
 191 files (the repo's 190 non-vendor Clojure-family files + the
 bb.edn this campaign adds). Findings by chunk:
 
-| chunk | files | errors | warnings | info |
-|---|---|---|---|---|
-| test/src-editing (coal-mine) | 102 | 41,579 | 4,080 | 90 |
-| hosts | 3 | 49 | 49 | 0 |
-| test-kernels | 8 | 14 | 1 | 3 |
-| specs | 6 | 1 | 9 | 0 |
-| test-cljs-thread | 1 | 1 | 0 | 0 |
-| test/cljs | 14 | 0 | 7 | 1 |
-| test/eve-kernel | 4 | 0 | 5 | 0 |
-| test-xfail | 17 | 0 | 9 | 0 |
-| bench | 20 | 0 | 14 | 9 |
-| test-browser | 2 | 0 | 3 | 0 |
-| test/vs, test-fixtures, ex, deps.edn, bb.edn | 14 | 0 | 0 | 0 |
+| chunk                                        | files | errors | warnings | info |
+| -------------------------------------------- | ----- | ------ | -------- | ---- |
+| test/src-editing (coal-mine)                 | 102   | 41,579 | 4,080    | 90   |
+| hosts                                        | 3     | 49     | 49       | 0    |
+| test-kernels                                 | 8     | 14     | 1        | 3    |
+| specs                                        | 6     | 1      | 9        | 0    |
+| test-cljs-thread                             | 1     | 1      | 0        | 0    |
+| test/cljs                                    | 14    | 0      | 7        | 1    |
+| test/eve-kernel                              | 4     | 0      | 5        | 0    |
+| test-xfail                                   | 17    | 0      | 9        | 0    |
+| bench                                        | 20    | 0      | 14       | 9    |
+| test-browser                                 | 2     | 0      | 3        | 0    |
+| test/vs, test-fixtures, ex, deps.edn, bb.edn | 14    | 0      | 0        | 0    |
 
 **Non-coal-mine total: 175 findings.** By type: unresolved-symbol
 61, unresolved-var 41, unused-binding 22, unresolved-namespace 10,

@@ -131,12 +131,12 @@ window — contention inflates absolutes on both columns; the
 ratios are the reading). Checksums identical across pairs on
 every row.
 
-| shape | elements | pair 1 (arm d) | probe pair (arm c) | ratio |
-|---|---|---|---|---|
-| (reduce + 0 (map inc (range n))), n=200k ×20 | 4.0M | 99,480 ms (24.9 µs/el) | 28,181 ms (7.0 µs/el) | **3.53×** |
-| same, n=1M ×5 | 5.0M | 99,665 ms (19.9 µs/el) | 38,656 ms (7.7 µs/el) | **2.58×** |
-| (reduce + 0 (filter odd? (range 2 n 3))), n=200k ×20 | ~1.33M | 20,878 ms (15.7 µs/el) | 5,674 ms (4.3 µs/el) | **3.68×** |
-| (reduce + 0 (range n)), n=1M ×5 — not a walk site | 5.0M | 30,333 ms | 32,372 ms | 0.94× (shared core path) |
+| shape                                                | elements | pair 1 (arm d)         | probe pair (arm c)    | ratio                    |
+| ---------------------------------------------------- | -------- | ---------------------- | --------------------- | ------------------------ |
+| (reduce + 0 (map inc (range n))), n=200k ×20         | 4.0M     | 99,480 ms (24.9 µs/el) | 28,181 ms (7.0 µs/el) | **3.53×**                |
+| same, n=1M ×5                                        | 5.0M     | 99,665 ms (19.9 µs/el) | 38,656 ms (7.7 µs/el) | **2.58×**                |
+| (reduce + 0 (filter odd? (range 2 n 3))), n=200k ×20 | ~1.33M   | 20,878 ms (15.7 µs/el) | 5,674 ms (4.3 µs/el)  | **3.68×**                |
+| (reduce + 0 (range n)), n=1M ×5 — not a walk site    | 5.0M     | 30,333 ms              | 32,372 ms             | 0.94× (shared core path) |
 
 Floor reference (probe3.vs, probe pair): the same chain over a
 **vector** (arm 2) costs 35,436 ms for the 200k×20 shape —

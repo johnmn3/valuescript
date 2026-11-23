@@ -25,9 +25,9 @@ language's plain string/byte building.
 
 ## Verification (sha256 of stdout)
 
-| parameters | result |
-|---|---|
-| n=1000 | **all 8 cells identical:** `62d1e8d0df7938d2aefda9a37887e0389231ea72c099c29a51afb6edca1bdc73` (10,245 bytes) |
+| parameters | result                                                                                                       |
+| ---------- | ------------------------------------------------------------------------------------------------------------ |
+| n=1000     | **all 8 cells identical:** `62d1e8d0df7938d2aefda9a37887e0389231ea72c099c29a51afb6edca1bdc73` (10,245 bytes) |
 
 Input checksums for downstream rows (this program's output):
 n=1000 → `62d1e8d0…` above.

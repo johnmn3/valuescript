@@ -10,31 +10,36 @@ Branch `claude/magical-gauss-0qufu3` (this session's branch; the dispatch's `coh
 `clojure.core` (core.clj) onto VS today. The pieces, with evidence:
 
 ### 1. The `vs` shell refuses a clj-shaped `.clj` run by name (MEASURED here)
+
 Trees: valuescript race-nk 19549a869 (pair R2: builder 61c3612f89efe992) and release/vs 1138a72d3 — same code.
 
-| command (race-nk `bin/vs`) | rc | wall | output |
-|---|---|---|---|
-| `vs -M hello.clj` | 2 | 0.05 s | `parity row P27: a .clj script is the sister's code — .clj execution from vs is the execution family's row (Phase 3)` |
-| `vs -M -m hello` | 2 | 0.03 s | `parity row P22: a main namespace is clj code and runs through the sister — the execution family owns it (Phase 3)` |
-| `vs run hello.clj` | 0 | 65.0 s (cold compile) | `HELLO 55` — VS's OWN core (core.vs), not cohost's |
+| command (race-nk `bin/vs`) | rc | wall                  | output                                                                                                                |
+| -------------------------- | -- | --------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `vs -M hello.clj`          | 2  | 0.05 s                | `parity row P27: a .clj script is the sister's code — .clj execution from vs is the execution family's row (Phase 3)` |
+| `vs -M -m hello`           | 2  | 0.03 s                | `parity row P22: a main namespace is clj code and runs through the sister — the execution family owns it (Phase 3)`   |
+| `vs run hello.clj`         | 0  | 65.0 s (cold compile) | `HELLO 55` — VS's OWN core (core.vs), not cohost's                                                                    |
 
 `hello.clj` = `(ns hello) (println "HELLO" (reduce + (map inc (range 10))))`.
+
 - Refusals: race-nk `scripts/vs-wasm-leg:3749` (P27) and `:3705` (P22); release/vs `scripts/vs-wasm-leg:3511` / `:3467`.
 - `vs run <file>` (the native verb) compiles any Clojure-family file with VS's analyzer over VS's own `clojure.core`
   (core.vs). That is VS-native Clojure, and the ROW fold already applies to it: the analyzer is the same.
 
 ### 2. VS vendors cohost, but nothing on the run path reads it
+
 release/vs `deps.edn:44-45` pins `cohost/cohost` f0961074; `scripts/vendor.py:3-21` uses it only to fetch cohost's
 vendoring machinery (`tools/vendoring.py`). `git grep cohost` over release/vs's scripts/src: three comment lines in
 `scripts/vs-wasm-leg` (`:3366`, `:3372`, `:3465` — the clj exit-code table "cohost's measured table"), nothing else.
 
 ### 3. cohost main has no VS host
+
 cohost.cljc main f096107: `src/cohost/hosts/` = auto, basilisp, basilisp_prime, cljrs, cljs, cljs_eve, cljs_realm, cljw,
 clojerl, clojuredart, glj, jank_host, jank_runtime, java, jolt, jvm, lg, phel, phel_host, squint, teavm — no VS.
 `grep ':vs'` in `bin/cohost`, `src/cohost/{run,scan,policy,cli}.cljc`: 0 hits. `src/cohost/hosts/teavm.clj:8-15`:
 the TeaVM seat is "sister-only … VS is the primary at all times … no :cohost/target story and no launch path".
 
 ### 4. The only cohost-on-VS implementation lives off-line, as patch files on atom.broker lanes
+
 - `claude/brave-davinci-qpb4s4` → `lane-m/cohost-vs-standing` @ 4682b3a23 (2026-11-14):
   `docs/vs-cohost/cohost-patches/0001-0021` = `cohost.hosts.vs` (the VS adapter), policy `:vs`, boot/rewrite fixes.
   Never pushed to cohost.cljc (that session's push was denied — `docs/vs-cohost/STATUS.md:13-16`); no `vs-host`
@@ -49,6 +54,7 @@ the TeaVM seat is "sister-only … VS is the primary at all times … no :cohost
   Clojure compiled to WasmGC), squashed from atom.broker `lane-m/teavm-u-repl-j6-pin25`; not on release/vs or race-nk.
 
 ### 5. The prior lane mapped this exact conjunction (read, not re-derived)
+
 `docs/vs-cohost/SPIKE-U22-CONJUNCTION.md` (lane-m/cohost-vs-standing): the F1 walk refuses every fold site in
 cohost-loaded code at two gates — `f1-core-head?` (the head must resolve to clojure.core's) and
 `f1-emit-names-ok?` (the helper's eleven bare names must pass the same check at the site). Their staged fix
@@ -57,9 +63,11 @@ booting stock's, and the codemod spells them `clojure.core/<name>`. Operator dir
 "Fusion happens below the seam or not at all; nothing … changes what the lazy surface promises."
 
 ### 6. Re-derivation of the twin at the current pin (MEASURED, 4:02-4:17 PM ET)
+
 `vs run stock_core.vs` (the twin of record, `perf/stock_core.vs` at lane-m/cohost-vs-standing, sha256 a91ee7f9…,
 367 KB, 1,704 top-level forms) on race-nk 19549a869 (builder 61c3612f), `VS_CLJ_ROOTS` = cohost 5f58f3a + replayed
 patches 0001-0018 (0b1d74ab1), box idle (load 0.16 at start), one run:
+
 - compile: windowed over 4,612 form starts, 4 windows at a time, ~13.5 min of the 875.1 s wall (the prior lane's
   6-7 min was another box); compiled, linked, ran.
 - boot: 510 stock core.clj forms in 1.31 s (`STAGE form 0` 967.6 ms → `STAGE form 509` 2,279.2 ms, nanoTime).
@@ -73,6 +81,7 @@ patches 0001-0018 (0b1d74ab1), box idle (load 0.16 at start), one run:
   `"alter-meta!" alter-meta!` (1 hit). If the miniature confirms, the pin regressed 0013 4/4.
 
 ### 7. The cohost side rebases cheaply (MEASURED)
+
 Patch files 0001-0012, 0014-0018 (`git am -3`) onto cohost main f096107: 16 of 17 apply clean (17 commits);
 0002 (adapter `:refer!` calls `refer` by name) conflicts on context only (main added a `:cljd` arm on the same line).
 0013 is a 4-patch mbox that overlaps 0006/0012/0014 (its 2/4-4/4 do not apply on 5f58f3a either).
@@ -86,6 +95,7 @@ the host core's symbol). It is valuescript vs-cohost's pin (ffe13a7d7 `deps.edn`
 `git grep ':vs'` over f1e6ade's `bin/cohost`, `src/cohost/{run,scan,cli}.cljc` = 0 hits.
 
 ## 2026-11-16 4:15 PM ET — PULLED vs-cohost (operator: "fixes landed on the vs-cohost branch. Pull those.")
+
 - origin/vs-cohost d3ae4b383 → ffe13a7d7 (17 new commits: release/vs merged in, cohost pin → f1e6ade6, Eve pin →
   62711d4b, TeaVM late-compiler/outliner work, `src/cohost/{vs_legs,bodies_client}.vs` = the VS side of the SISTER
   binding (Phase 3 leg table + escalation client), not a cohost-on-VS run path).
@@ -103,6 +113,7 @@ clojure.core's `nm`" — taught that the namespace cohost boots Clojure's own co
 Everything below that predicate (ROWK1 units, the scan, ROWMMAP's doorbell, the merge, rt-row-map) is reused as is.
 
 Why not a runtime seam in core.clj or beneath it:
+
 - `reduce` (core.clj:6947-6965) dispatches on the coll VALUE (`IReduceInit`, else `coll-reduce`); cohost routes
   `coll-reduce` to the host's reduce, values in (`shim.cljc:1292`, `protocols-coll-reduce` → `host-reduce`). What
   arrives is core.clj `map`'s LazySeq (core.clj:2763-2787) over `partition-all`'s (core.clj:7417): opaque thunks.
@@ -114,6 +125,7 @@ Why not a runtime seam in core.clj or beneath it:
   `f1-tl-coll-purity`) — an input to the analysis, not a place for it.
 
 Why the identity predicate (and not the prior lane's 0019/0020 takes):
+
 - The analysis is general already and keys on resolution, not spelling: `f1-site` (analyzer.vs:4740) walks
   `(reduce F INIT CHAIN)` / `(transduce …)`, each head through `f1-core-head?` (:4249) — bare: not local, not a def
   of the ns, core-referred (analyzer_scope.vs:391), no user macro; qualified: `mx-core-ns?` (:13856) — and each
@@ -135,6 +147,7 @@ Change list candidate (frozen only after the census): F1's own identity — `f1-
 must stay cohost's. One analyzer-only pair (race-nk's R2 shape: re-mint, link ~6 min, land).
 
 ## The gating probes (cheap first; the pair build waits on them — rule 22)
+
 - **P1 — the identity gate in miniature (MEASURING AID, ~1 min a compile, no build).** `p1/cohost/core.vs` stands in
   for cohost's core ns (three defs naming clojure.core's); `probe_q.vs` folds through `cohost.core/reduce|map|range`,
   `probe_c.vs` is the same spelled `clojure.core/`. `vs compile` both under `VS_RUNG=why`. Today's expectation:
@@ -152,7 +165,9 @@ the project's namespaces); that boot's compile is the prior lane's open Gate 0 (
 (§6) says whether cohost's stock core still compiles and runs at race-nk's pin at all.
 
 ## 2026-11-16 4:20 PM ET — MINIATURES (race-nk 19549a869, builder 61c3612f, wasmtime 45.0.1, idle box, one run each)
+
 Sources: `probes/` beside this log (run.sh, p1_cohost_core.vs, probe_c.vs, probe_q.vs, amprobe.vs).
+
 - **alter-meta! through its value — DEFECT RE-DERIVED, REAL at this pin.** `amprobe.vs`: `(alter-meta! a assoc
   :direct 4)` → `{:direct 4}`; `(def f alter-meta!) (f a assoc :value 4)` → `RUN-TRIP form 5 throw {:vs-type
   "clojure.lang.ArityException", :message "Wrong number of args (4) passed to a fn"}`, rc 1, 2.9 s. This is the
@@ -166,6 +181,7 @@ Sources: `probes/` beside this log (run.sh, p1_cohost_core.vs, probe_c.vs, probe
   is silent today. The gate is exactly the identity predicate; nothing else differs between the two files.
 
 ## 2026-11-16 ~8:00 PM ET — vs-cohost re-checked (operator: "check the vs-cohost branch again")
+
 origin/vs-cohost ffe13a7d7 → 7524121ba: 6 commits (11-16 9:05-9:25 PM), all TeaVM sister work under
 `multi-bodied/teavm/` (wasmtime_host.c, build.sh, base-compare.sh, late/Coverage.java, late/GenHosts.java). No change
 to `deps.edn` (cohost f1e6ade6, Eve 62711d4b), `scripts/`, `src/cohost/` or `src/vs/`: nothing new for this lane to
@@ -174,6 +190,7 @@ its `vs_core_fns.vs` still carries the `"alter-meta!"` row behind the twin's tri
 (Heading corrected: that re-check ran 2026-11-16 ~8:00 PM ET; the first draft carried the UTC date.)
 
 ## 2026-11-16 ~8:10 PM ET — 1brc + race-nk re-checked (operator: "and the 1brc branch again"); merged race-nk
+
 - `1brc` 4b90c246c → c756b5b7e: pairs 14, 15, 16 (pair 16 = builder e818d4d4, core 49fd72fe, kernel 533eb891,
   runtime 7173432c) and COOP.md — the two 1BRC lanes' split: 1brc owns inside the fold (`__row-*` helpers, rt-row-map,
   the parse/hash/assoc fns), race-nk owns outside it (CLI/host fixed cost, format, Bar 4); forms are posted in a lane's
@@ -194,11 +211,13 @@ its `vs_core_fns.vs` still carries the `"alter-meta!"` row behind the twin's tri
   one commit: the `"alter-meta!"` row left out again (0013 4/4's end state). Pushed; no force.
 
 ## COOP posting (this lane mints nothing in the 1brc lanes' lists; forms it will mint, posted before any mint)
+
 analyzer.vs: `f1-core-head?`, `f1-qname`, a new `f1-core-ns-name?` / `f1-core-ns?` beside them, `f6-direct-head`,
 `rd-text-def?` — F1's and the ROW site's identity checks, none a `__row-*` helper. Final list after the P3 census.
 Checked 8:15 PM ET: none of these names appears in 1brc PROGRESS.md / COOP.md or race-nk LOG.md.
 
 ## 2026-11-16 ~8:30 PM ET — U1 written; the records refresh; CP1 frozen and launched
+
 - cohost's codemod spells a stock reference `cohost.core/<name>` (rewrite.cljc `restock`) and, on `:vs`, a host-taken
   name `clojure.core/<name>` (f1e6ade's take-aliases, 25 names). So the qualified arm is the one cohost-loaded code
   reaches; the bare-referred arm covers cohost's other emission shape (a namespace referring cohost.core, jank's
@@ -226,15 +245,17 @@ Checked 8:15 PM ET: none of these names appears in 1brc PROGRESS.md / COOP.md or
   on the cohost path: sites spelled `cohost.core/…` arm (P1), measured once the recorder exists.
 
 ## 2026-11-16 ~8:40 PM ET — the alter-meta! value defect: locus read (static, rule 6), not in CP1
-`(def f alter-meta!) (f a assoc :k 4)`: a core fn used as a VALUE is a name-leaf closure ($fnval's clo0(name)); its
-invoke chains span 0..3 arguments for a name cid, and `$calln`'s name-leaf arm raises the arity error at 4+ BY DESIGN
+
+``(def f alter-meta!) (f a assoc :k 4)``: a core fn used as a VALUE is a name-leaf closure ($fnval's clo0(name)); its
+invoke chains span 0..3 arguments for a name cid, and `$calln``'s name-leaf arm raises the arity error at 4+ BY DESIGN
 — program_runtime.vs:13106-13111 says so in as many words ("a core fn is served by name, through prog-h-hof-applyall"),
-and :14012-14017 records the same wall for session values (`(let [g pf4] (g 5 6 7 8))`). The fix's locus is that arm
-(program_runtime.vs `calln`, line 25064): a name-leaf callee at 4+ args dispatched by (name, argc) through the core's
+and :14012-14017 records the same wall for session values (``(let [g pf4] (g 5 6 7 8))``). The fix's locus is that arm
+(program_runtime.vs ``calln``, line 25064): a name-leaf callee at 4+ args dispatched by (name, argc) through the core's
 by-name apply instead of the arity error — a kernel-port edit (re-encode + landing), its own unit with its own probe
-(amprobe), NOT in CP1 (frozen). Until then cohost leaves the `alter-meta!` row out (4cfcdb788), as on 11-07.
+(amprobe), NOT in CP1 (frozen). Until then cohost leaves the ``alter-meta!` row out (4cfcdb788), as on 11-07.
 
 ## 2026-11-16 8:33 PM ET — P3 DIED at compile (rc 75); CP1 stopped 40 s into its mint and re-frozen
+
 - P3 (twin core + vanilla body in cohost.core, cohost 4cfcdb788 = f1e6ade + the alter-meta! drop, pair 16, VS_RUNG=why):
   `COMPILE rc=75 wall=737.5s`, `X 2 0 6737 Unable to resolve symbol: refer in this context`. Cause read at the source:
   f1e6ade moved patch 0002's fix into a `#?(:vs …)` arm of adapter.cljc `:refer!`, and pair 16's reader selects no
@@ -257,6 +278,7 @@ by-name apply instead of the arity error — a kernel-port edit (re-encode + lan
   the gate lifted. A boot.vs + program_runtime.vs unit (two kernel ports, re-encoded) with amprobe as its probe. Open.
 
 ## 2026-11-16 8:34-8:59 PM ET — CP1: the lineage's records refreshed (banked c327685f9); link running
+
 - universe mint (serial, builder e818d4d4, U1 + f484f35dd in the sources, core_vars at repro-pair6): 6,678 definitions ·
   stale 0 · doubled 0 · one minter; wall 839.4 s (race-nk's pair-13 mint: 1,178 s).
 - kernel ports re-encoded: boot 442 records (census 81 s), program_runtime 2,988 (census 6.5 min), vars 36; every parity
@@ -266,31 +288,33 @@ by-name apply instead of the arity error — a kernel-port edit (re-encode + lan
   since the seed is gone from this branch (c327685f9, 20,449 files). The 1BRC lanes can take it by merging records.
 
 ## 2026-11-16 9:11 PM ET — PAIR CP1 LANDED; U1 PROVEN on P1
+
 - byform-link rc 0 in 7 min 39 s (unresolved callees CLEAN, arm check CLEAN); byform-land SPEED-GATE new 1a796d99 5.74 s ·
   previous e818d4d4 6.19 s · ratio 0.93 PASS (load 1.09 at start). **CP1 = builder 1a796d99619a1675, core
   2f9ff7fbd48fd866, kernel 533eb89131d4cc57, runtime 7173432cf1c34fae** (cp1/pair in the scratch work dir; installed in the
   build clone; this branch's records are its lineage, c327685f9).
 - Gate on CP1 (wasmtime 45.0.1, load 0.93):
-  | probe | pair 16 (e818d4d4) | CP1 (1a796d99) |
-  |---|---|---|
-  | P1 probe_c (`clojure.core/` heads) | fold helpers 2, SUM 500500 | fold helpers 2, SUM 500500 (3.2 s compile) |
-  | P1 probe_q (`cohost.core/` heads) | fold helpers 0, SUM 500500 | **fold helpers 2, SUM 500500** (4.1 s) |
-  | amprobe | ArityException (4) via the value | unchanged (not in CP1) |
+  | probe                              | pair 16 (e818d4d4)               | CP1 (1a796d99)                             |
+  | ---------------------------------- | -------------------------------- | ------------------------------------------ |
+  | P1 probe_c (`clojure.core/` heads) | fold helpers 2, SUM 500500       | fold helpers 2, SUM 500500 (3.2 s compile) |
+  | P1 probe_q (`cohost.core/` heads)  | fold helpers 0, SUM 500500       | **fold helpers 2, SUM 500500** (4.1 s)     |
+  | amprobe                            | ArityException (4) via the value | unchanged (not in CP1)                     |
 - The vanilla no-regression rows: the first gate run died on a harness defect — every `vs mesh` run on BOTH pairs rc 1
   (`wasm-threads/transform.py` runs native `wasm2wat`, not on the gate's PATH; and `vs mesh` reads the data path as given,
   so it is passed absolute). Fixed in cp1-gate.sh; miniature on CP1: 2,000 rows, stations=405. Re-run in progress.
 - **CP1 GATE PASS (9:14 PM ET).** vanilla_stream.vs (a1ff1a59…) through `vs mesh` on NK1, CP1 and pair 16 interleaved,
   best of 5, load1 0.66-0.71, EVERY hash = cfast's (no DIE):
-  | row | CP1 best / median wall · fold | pair 16 best / median wall · fold |
-  |---|---|---|
-  | v500k 1w | 54.5 / 56.1 ms · 20 / 22 | 51.5 / 58.2 ms · 18 / 22 |
-  | v500k 4w | 53.3 / 57.7 ms · 18 / 21 | 57.0 / 59.5 ms · 18 / 19 |
-  | m5 1w | 166.8 / 175.8 ms · 130 / 137 | 163.4 / 177.3 ms · 126 / 134 |
-  | m5 4w | 84.2 / 89.2 ms · 47 / 49 | 84.9 / 94.5 ms · 48 / 59 |
-  No regression (every median within the other's spread). CP1 installed on this branch (valuescript.wasm 1a796d99,
-  valuescript-core.wasm 2f9ff7fb; cp1/pair/MANIFEST.sha256).
+  | row                                                                                                              | CP1 best / median wall · fold | pair 16 best / median wall · fold |
+  | ---------------------------------------------------------------------------------------------------------------- | ----------------------------- | --------------------------------- |
+  | v500k 1w                                                                                                         | 54.5 / 56.1 ms · 20 / 22      | 51.5 / 58.2 ms · 18 / 22          |
+  | v500k 4w                                                                                                         | 53.3 / 57.7 ms · 18 / 21      | 57.0 / 59.5 ms · 18 / 19          |
+  | m5 1w                                                                                                            | 166.8 / 175.8 ms · 130 / 137  | 163.4 / 177.3 ms · 126 / 134      |
+  | m5 4w                                                                                                            | 84.2 / 89.2 ms · 47 / 49      | 84.9 / 94.5 ms · 48 / 59          |
+  | No regression (every median within the other's spread). CP1 installed on this branch (valuescript.wasm 1a796d99, |                               |                                   |
+  | valuescript-core.wasm 2f9ff7fb; cp1/pair/MANIFEST.sha256).                                                       |                               |                                   |
 
 ## 2026-11-16 9:38-9:55 PM ET — the boot route, step 1: the boot program's compile; CP2 frozen
+
 - Miniature on CP1 (one cohost ns, REPL attached): BUILD rc 0 in 359 s (15.9 MB); run: `VS-COHOST-MINI: policy true`,
   the attached session's `SESSION 3 true`. The route runs on CP1.
 - The boot program (vs_cohost_repl.vs: cohost.hosts.vs, adapter, policy, rewrite, shim, boot, vs.reader; cohost
@@ -309,11 +333,13 @@ by-name apply instead of the arity error — a kernel-port edit (re-encode + lan
   boot.sh now exports VS_HOST_ROOTS=<cohost src>.
 
 ## 2026-11-16 9:57 PM ET — PAIR CP2 LANDED (CP1 + the reader's vs dialect)
+
 mint reader.vs 21.0 s · records check 10,166 definitions stale 0 doubled 0 · byform-link 9 min 4 s · SPEED-GATE new 6fa537d0
 5.22 s · previous 1a796d99 5.77 s · ratio 0.90 PASS. **CP2 = builder 6fa537d001dfd69c, core 1d9c3f5ee18635ff** (kernel
 533eb891, runtime 7173432c unchanged). Installed on this branch (cp2/pair/MANIFEST.sha256).
 
 ## 2026-11-16 9:58-10:20 PM ET — the boot program on CP2: past cohost.io; the next wall is eve.host/defcore
+
 `boot.sh build` on CP2 (VS_HOST_ROOTS=cohost src): `BUILD rc=75 1340s`, `X 2 0 7841 macroexpand: the macro eve.host/defcore
 is not loaded` (the previous wall was row 7105: the :vs dialect held). eve.host is the cohost-vs lane's Gate 0 wall (11-08
 onward): a user macro, which a plain compile refuses by design. No cohost namespace requires Eve (their ns forms, read with
@@ -325,6 +351,7 @@ the launcher's eve_vs_roots reads VS_EVE_ROOT else $VSROOT/../eve = /home/user/e
 0.9.3.1), not the vendored eve/ (atom.broker 62711d4b).
 
 ## 2026-11-16 ~10:30 PM ET — the eve.host wall's cause, and its producer fix (the launcher)
+
 - `vs-wasm-leg --print-argv compile vs_cohost_repl.vs` (87 s): one prelude of 3,057,143 B; after cohost.shim it composes
   vs.thread, eve.host … 60-odd Eve namespaces … eve.atom, then **cohost.memory-eve** (cohost/memory_eve.clj, "JVM-only
   (.clj) … loaded only where Eve's CLJC sources are on the classpath"), then cohost.boot. Nothing requires
@@ -337,6 +364,7 @@ the launcher's eve_vs_roots reads VS_EVE_ROOT else $VSROOT/../eve = /home/user/e
   require in a fn body still compose).
 
 ## 2026-11-16 10:47 PM ET — COHOST ON VS RUNS AGAIN (CP2 + the launcher fix)
+
 - Composition with the quoted-require fix: prelude 1,887,713 B (was 3,057,143), Eve namespaces 0, cohost.memory-eve 0.
 - `boot.sh build` (vs_cohost_repl.vs, REPL attached, VS_HOST_ROOTS=cohost src, cohost 4cfcdb788, CP2 6fa537d0,
   tree abcd9bb8c): **BUILD rc=0 1219 s, 24,332,285 B**.
@@ -349,6 +377,7 @@ the launcher's eve_vs_roots reads VS_EVE_ROOT else $VSROOT/../eve = /home/user/e
   vanilla_stream.vs through cohost.boot/eval-str on NK1's first 2,000 rows.
 
 ## 2026-11-16 10:49-11:00 PM ET — stock core.clj boots whole through cohost on VS; vanilla's load stops on ns metadata
+
 - record-vanilla.repl on the CP2 boot program: **`BOOT: clojure-1.12.0 {:ok 500, :replaced 61, :host 111, :native 0,
   :skipped 138, :error 0} ms 27063`**, rewrite-misses {} (the 11-07 build22 count: ok 525 · replaced 41 · host 85; the
   difference is f1e6ade's takes); `(reduce + (map inc (range 10)))` → 55 through cohost.core. 782 events recorded.
@@ -366,6 +395,7 @@ the launcher's eve_vs_roots reads VS_EVE_ROOT else $VSROOT/../eve = /home/user/e
   {:k 1} · READ 1 · RESET {:doc "d"} d · CAUGHT caught java.lang.ClassCastException; then bisect-ns.repl again.
 
 ## 2026-11-16 10:52-10:59 PM ET — CP3 building; the emitter proven on the core recording
+
 - record-emit.repl on the CP2 boot program: boot 28.4 s, 0 errors; vanilla's eval-str stops on the ns-metadata string
   throw (CP3's fix), which escapes even a `try`; the emit in that SAME session produced 0 forms (an `if-let` expansion
   threw — that session had just been broken by the escaped string).
@@ -376,12 +406,14 @@ the launcher's eve_vs_roots reads VS_EVE_ROOT else $VSROOT/../eve = /home/user/e
   now names each failing form (EMIT-FAIL, cause chain) instead of hiding it.
 
 ## 2026-11-16 11:08 PM ET — PAIR CP3 LANDED (CP2 + a namespace is a reference)
+
 mint core.vs ~3 min · records check stale 0 doubled 0 · byform-link 8 min 27 s · SPEED-GATE new 6b1f181a 5.49 s · previous
 6fa537d0 5.38 s · ratio 1.02 (tolerance 1.034) PASS. **CP3 = builder 6b1f181abbe7b849, core 8dc5c17d841d004b** (kernel,
 runtime unchanged). Installed on this branch (cp3/pair/MANIFEST.sha256). Its gate (probes/nsmeta.vs) and the boot program
 rebuilt on it run in chain-cp3.sh.
 
 ## 2026-11-16 11:09 PM-11:59 PM ET — CP3 gate passed; vanilla through cohost reaches its ns form; the doseq defect
+
 - CP3 gate (probes/nsmeta.vs): `ALTER {:k 1} · READ 1 · RESET {:doc "d"} d · CAUGHT caught java.lang.ClassCastException`.
 - Boot program on CP3: BUILD rc 0 1185 s. record-emit3: core boot 0 errors (29.0 s); vanilla's eval-str THREW "Don't know how
   to create ISeq from: clojure.lang.Keyword" at 1567 ms; emitted modules cohost.core 657 + "vanilla-1brc" 21 — but those 21
@@ -403,15 +435,18 @@ rebuilt on it run in chain-cp3.sh.
   function"; Clojure's Var is an IFn).
 
 ## 2026-11-17 12:19 AM ET — PAIR CP4 LANDED (CP3 + doseq hygiene)
+
 mint macros.vs · records check 10,166 definitions stale 0 doubled 0 (no dependent stale) · byform-link 8 min 33 s ·
 SPEED-GATE new 7176f6ca 5.34 s · previous 6b1f181a 6.02 s · ratio 0.89 PASS. **CP4 = builder 7176f6ca8b50be82, core
 b6b3d699c7c99ba9.** Installed on this branch (cp4/pair/MANIFEST.sha256). Its gate (probes/doseq_destr.vs) and the boot
 program on it run in chain-cp4.sh.
+
 - 12:19:43 AM ET — **CP4 gate PASS** (probes/doseq_destr.vs on CP4, rc 0): rows A–F all answer the right value, none
   THREW — A `doseq [[k & a]]` over a list of lists `[[:a (1 2)] [:b (3)]]` (on CP3: "Don't know how to create ISeq from:
   Keyword"), C the same over vectors, D/E/F the let/for controls. The boot program builds on CP4 next (chain-cp4.sh).
 
 ## 2026-11-17 12:42 AM ET — cohost on VS (CP4): the ns forms load; the next wall is regex
+
 chain-cp4 (one log, scratch boot/chain4.log): boot program on CP4 rc 0 in 1222 s (24,339,122 B). Stock core.clj boot
 {:ok 500 :replaced 61 :host 111 :native 0 :skipped 138 :error 0} in 29.1 s, rewrite-misses {}. vanilla_stream through
 cohost.boot/eval-str (v2k, 2,000 rows): the ns forms load now (CP4's doseq fix) — modules recorded cohost.core 657,
@@ -428,6 +463,7 @@ clojure.core's re-* (as the seq verbs). Proven first in miniature (record-emit5.
 session on boot4.wasm), then the source edit + boot rebuild.
 
 ## 2026-11-17 12:50 AM ET — "Rebase on the latest claude/pensive-einstein-3n121g": cohost merged; VS measured, not merged
+
 - **cohost.cljc:** merged 45aa6bc (81fc434 + 45aa6bc: the Eve hosting require names its lib at run time) into the lane
   branch → **2e031aa**, pushed. Clean (their side: boot.cljc only). Merged, not rebased: the lane branch is pushed, and a
   rebase is a force-push.
@@ -445,8 +481,10 @@ session on boot4.wasm), then the source edit + boot rebuild.
   line without the collation.
 
 ## 2026-11-17 12:51 AM–1:01 AM ET — vanilla runs through cohost on VS; two defects found and fixed at their producers
+
 Tree: lane d2e878e82+ (pair CP4, builder 7176f6ca8b50be82), cohost 2e031aa → a56c62e → 45b2b36; boot program boot4.wasm
 (built from cohost 4cfcdb788 + session patches where named). Fresh session per run.
+
 - **Regex surface (cohost a56c62e).** record-emit5.repl (the four clojure.string natives + policy :vs :host re-* patched in
   the session): boot {:ok 495 :replaced 61 :host 116 :native 0 :skipped 138 :error 0} 30.0 s; vanilla_stream through
   eval-str (v2k) **finishes** — 16.4 s, value nil, `stations=405`, `MAIN rows 2000`; 4 natives recorded; emit 0 failures,
@@ -474,8 +512,10 @@ Tree: lane d2e878e82+ (pair CP4, builder 7176f6ca8b50be82), cohost 2e031aa → a
   45b2b36, so the SB fix rides it — then the fold census and `vs mesh` on NK1.
 
 ## 2026-11-17 1:01–2:05 AM ET — compiling the emitted program: three emitter defects, each fixed at the emitter
+
 Pair CP4 (builder 7176f6ca8b50be82), cohost 45b2b36, `compile-emitted.sh` (VS_RUNG=why, VS_HOST_ROOTS=cohost src,
 window bytes 120000, 4 jobs). Each attempt is one re-emit (record-emit5 on boot4.wasm, fresh session) + one compile.
+
 1. **Snap-takes composed the codemod into the program.** Composition 1.71 MB (prelude 1.44 MB: java.* 361 KB, cohost.shim
    300, cohost.rewrite 184, cohost.boot 109, …) because the 116 `(cohost.boot/snap-take! 'nm)` lines required cohost.boot.
    The compile ran past the 30-min background cap (killed 1:30 AM, nothing written). Fix (8250b7be2): each take a static
@@ -491,10 +531,12 @@ window bytes 120000, 4 jobs). Each attempt is one re-emit (record-emit5 on boot4
    multi-arity spec VS's letfn rule refuses. Fix (ce3c53fd0): the shape kept. Run 3 launched 2:05 AM ET.
 
 ## 2026-11-17 ~11:30 AM ET — the integration: 1brc × nice-keller × pensive-einstein on the lane branch
+
 Operator (11:4x AM ET, verbatim): "Pull the latest from claude/nice-keller-r7n2fz and 1brc branches and the vs-cohost and
 claude/pensive-einstein-3n121g branches. vs-cohost has the fixes for macros at the cohost level. They pretty much have the
 vs cohost surface working now. Your job is to get the faster 1brc work now working on vs cohost. Also, notice that there
 are new flat values in the 1brc example."
+
 - Run 3 of last night's emitted-program compile was stopped at its 90-min background cap (2:05 → ~3:35 AM ET, no
   result in its log) — superseded by this integration (the emitted program re-records on the new pair).
 - Merged (no rebase: the branch is pushed): origin/1brc 059032f0e (1c9fa6822: clean but the nine pair files),
@@ -508,9 +550,11 @@ are new flat values in the 1brc example."
   91ddfe81, unverified), ports program-runtime / vars / boot (their sources changed: re-encode).
 
 ### CP5 — the integration landing, CHANGE LIST FROZEN (rule 22)
+
 Tree: the lane head (cfbf63446 + this entry). Minter/encoder: pair 16's builder e818d4d4 (the records' builder of
 record, from 4953ad42a), installed in the build clone for steps 1-4; the branch's R8 pair (8b8f1407) re-installed
 for the link and land (SPEED-GATE against R8).
+
 1. kernel-rebuild (ARTIFACT = e818d4d4, KERNEL_KEYSTREAM=1, fresh KERNEL_REBUILD_DIR, window 160) → wat2wasm → the
    ks_lowered census (K1 or stop). Its sources against R8's kernel: attest.vs, eve.vs (FLAGS in the plaintext domain),
    sstruct.vs (ss_shape_seal). Then the runtime leg (kernel-module-build runtime, KERNEL_KEYSTREAM=1).
@@ -519,19 +563,21 @@ for the link and land (SPEED-GATE against R8).
 4. records check: stale 0 · doubled 0 (corpus and ports).
 5. Local commit; linkstream; byform-link (KERNEL_KEYSTREAM=1); byform-land.
 6. Install: the nine pair files + kernel.wasm + runtime.wasm + kernel-provenance.json (flags + census).
-Tests the change names (after the land): struct_value_test, struct_value_digest_test, reader_cond_vs_feature_test,
-swap_non_atom_pin_test (`vs test`); probes/doseq_destr.vs (CP4's gate); vanilla_stream on v500k through vs mesh,
-1 and 4 workers, hash = cfast (the 1brc fold unchanged); then the cohost boot program on CP5.
-Prices (prices.tsv): kernel-rebuild 1,236 s · mint core 234.5 s (R4's analyzer+core 7:42) · re-encode program_runtime
-12:30 (R1 receipt) · link 533 s · land 435 s — about 75 min; leashes at 2x.
+   Tests the change names (after the land): struct_value_test, struct_value_digest_test, reader_cond_vs_feature_test,
+   swap_non_atom_pin_test (`vs test`); probes/doseq_destr.vs (CP4's gate); vanilla_stream on v500k through vs mesh,
+   1 and 4 workers, hash = cfast (the 1brc fold unchanged); then the cohost boot program on CP5.
+   Prices (prices.tsv): kernel-rebuild 1,236 s · mint core 234.5 s (R4's analyzer+core 7:42) · re-encode program_runtime
+   12:30 (R1 receipt) · link 533 s · land 435 s — about 75 min; leashes at 2x.
 
 ## 2026-11-17 12:01 PM ET — CP5 run 4: the land's `core` verb traps; the kernel half deferred, the sentinel order kept
+
 Run 4 (reuse through the check: 10,267 definitions, stale 0, doubled 0 · link 666 s, ARM-CHECK CLEAN): byform-land FATAL
 `the core verb` — the landed builder 5f30602d traps `memory fault at wasm address 0x64656b63` (ASCII "cked": string bytes
 taken for a pointer), every frame a kernel function (the first named in the kernel's name section: shape_field_type),
 called from the entry. Re-derived in miniature (scratch t5, both builders, the same 2-form file): 5f30602d answers
 `symtab` and compiles both forms (V 0, V 1) and traps at the next stage (S, the link, rc 134); R8's 8b8f1407 runs the same
 compile with no trap. So the reading works and the image's link walk dies in the kernel.
+
 - Found while re-deriving, an inconsistency of mine: e32dcdb50 (the vs-cohost line: the runtime stops negating the
   reader's sentinels) is the SECOND of a two-landing sequence — its line first landed eba8a8af1's emitter arm, re-minted
   the reader with that builder, then dropped the negation. Here every record is pair 16's builder's (the old arm, which
@@ -639,6 +685,7 @@ compile with no trap. So the reading works and the image's link walk dies in the
   4-7, probes A-I) — which of the four is to be settled by a probe pair before R9 lands.
 
 ## 2026-11-17 4:31 PM ET — PAIR CP5c LANDED (the integration: 1brc's R8 × the vs-cohost line × this lane)
+
 Speed gate re-derived first (7 interleaved runs: new fastest 6.51 · R8 6.40 · ratio 1.02 PASS; medians 6.66 / 6.64), then
 the land re-run over the same link and source commit (0c9b66d56): the core's walk E 7584 293691 0 0 (no coarse fallback)
 · SYMTAB-VERIFY builder 808b22d4b21c8a9e 9,574 rows OK · core 50db8eca5d81974f 4,072 rows OK · SPEED-GATE new 6.60 s ·
@@ -652,9 +699,11 @@ race-nk's R9) and the vs-cohost line's kernel fixes (FLAGS keystream, shape seal
 Next: the tests the change names, then cohost on CP5c.
 
 ## 2026-11-17 4:36–4:45 PM ET — CP5c's named tests
+
 Harness defects fixed first (mine): term/hosts/c/vs-embed was a pre-merge binary (built 1:21 AM) without `vs-embed mesh
 --cache-entry`, which the launcher's mesh run cache calls — every `vs mesh` exited 2 in ~6 ms (no answer, not a wrong one);
 rebuilt from the current sources (term/hosts/c/build). probe_q needs its cohost.core stub beside it (cp1-gate.sh copies it).
+
 - swap_non_atom_pin_test PASS · struct_value_digest_test PASS · CP4's doseq gate rows A-F right · **U1 probe_q: F1 arms on
   cohost.core's spelling — fold-helpers 2, SUM 500500 OK.**
 - **vanilla_stream through vs mesh, every answer hash = cfast's:** v500k w1 best 35 / median 40 ms, w4 33 / 33; m5 w1 33 / 34,
@@ -669,6 +718,7 @@ rebuilt from the current sources (term/hosts/c/build). probe_q needs its cohost.
   full of #?(:vs …): the boot program would meet it.
 
 ### CP6 — the second half of the sentinel sequence, CHANGE LIST FROZEN (rule 22)
+
 CP5c's builder already carries eba8a8af1's emitter arm in both emitters (the first half, the vs-cohost line's 6235484725
 landing). CP6: (1) program_runtime.vs drops the negation (e32dcdb50's $sbox: the plain offset); (2) the port re-encoded,
 CP5c's builder 808b22d4 installed; (3) the UNIVERSE re-minted by CP5c's builder into a fresh root seeded with the kernel
@@ -677,10 +727,12 @@ re-mint would record `diverged=` against e818d4d4 and read STALE); (4) check, li
 Tests: reader_cond_vs_feature_test, reader_skip_runtime_test, the doseq gate, U1's probe, vanilla mesh = cfast.
 
 ## 2026-11-17 4:40–4:45 PM ET — CORRECTION: reader_cond's wall is not the reader sentinel; localized
+
 The 4:45 entry attributed reader_cond_vs_feature_test's wall to e32dcdb50's sentinel defect. That died under RECONCILE:
 CP4's tree (14256f303) carries the same `sbox` negation (program_runtime.vs:1689) and the same tally.vs, and CP4 passes. The
 discriminator is elsewhere. CP6 as frozen at 4:45 is WITHDRAWN (it would fix a defect this test does not show).
 Localized on CP5c (builder 808b22d4, `vs run`, VS_COMPILE_CACHE=0, ~2 s each; probes in scratchpad rc-probe/):
+
 - every #? / #?@ form alone answers right: `#?(:vs …)` :vs · `#?(:clj :clj :vs :vs)` :clj · `[1 #?@(:vs [2 3] :default [9])]`
   [1 2 3] · read-string :allow :vs · `'[1 #?@(:vs [2 3])]` [1 2 3] · `'(a [1 #?@(:vs [2 3])])` (a [1 2 3]).
 - **traps (rc 134, wasm unreachable):** a QUOTED list whose earlier child is a collection and whose later child holds a #?@
@@ -694,6 +746,7 @@ Localized on CP5c (builder 808b22d4, `vs run`, VS_COMPILE_CACHE=0, ~2 s each; pr
   Not yet root-caused; it is off the cohost path unless a quoted form of this shape appears in what cohost compiles.
 
 ## 2026-11-17 4:47–4:52 PM ET — routes for the emitted program on CP5c
+
 - **The session compile does not fit a program.** `VS_CLI_HOST=embed VS_CLI_COMPILE=session vs compile vanilla_stream.vs`
   (a1ff1a59, CP5c): rc 1 in 92 s — E at form 23 `java.io.FileNotFoundException: session`, then three casts: the session
   LOADS top-level defs, so `(def text (slurp file))` ran at compile time with the session's own argv. The emitted cohost
@@ -708,6 +761,7 @@ Localized on CP5c (builder 808b22d4, `vs run`, VS_COMPILE_CACHE=0, ~2 s each; pr
   on plain vanilla_stream.vs — the baseline the cohost program is compared to.
 
 ## 2026-11-17 4:50–4:56 PM ET — the plain baseline, cold, through vs mesh; the re-emit; a correction
+
 - **Plain vanilla_stream.vs (a1ff1a59) on CP5c, cold (VS_MESH_FOLD=0), through `vs mesh`, N=3, every hash = cfast:**
   v500k w1 best 46 / median 50 ms (fold-ms 20–23), w4 46 / 47; m5 w1 158 / 165 (fold-ms 131–142), w4 92 / 95 (fold-ms
   64–67); load 0.97–2.90. Warm call (compile + first run) 76 s. For scale, race-nk's R9D cold bars (their seat, N=9):
@@ -723,6 +777,7 @@ Localized on CP5c (builder 808b22d4, `vs run`, VS_COMPILE_CACHE=0, ~2 s each; pr
   emitter keeps the guarded line for a recording where the program does read cohost's var; its comment now says so.
 
 ## 2026-11-17 4:56–5:13 PM ET — the emitted program's first compile on CP5c: a private refer; the emitter fixed
+
 - `vs mesh cohost_vanilla6.vs` (warm call, census switches): composition 4,342 forms in 11 windows; **every window rc 1**,
   each ending `RUN-TRIP form 0 throw … "*loaded-libs* does not exist" {:type :reader-exception}`. Cause read: the library
   and program ns forms `:refer` every cohost.core def, and stock core.clj keeps privates (`*loaded-libs*` re-def'd by its
@@ -736,6 +791,7 @@ Localized on CP5c (builder 808b22d4, `vs run`, VS_COMPILE_CACHE=0, ~2 s each; pr
   one-session emit. Re-recorded instead: record-emit8.repl (record + emit in one session) → /w/cp6/cohost_vanilla8.vs.
 
 ## 2026-11-17 5:16–5:2x PM ET — STOOD DOWN (operator: "Stand down until the new macro fixes land.")
+
 State at stand-down: cohost_vanilla8.vs (274,644 B; one-session record + emit on boot4.wasm, public-only refers; bodies =
 cohost_vanilla6.vs) under `cp6/mesh-run.sh` on CP5c — its warm compile's first 4 of 11 windows (s0 s275 s694 s1074)
 returned rc 0 (the private-refer failure is gone); the run was stopped mid-compile, no timing rows. Plain vanilla's cold
@@ -745,6 +801,7 @@ plain baseline re-measured on the same pair. Open on that path: pensive's #?@ sp
 program_runtime splw) is in no landed pair yet.
 
 ## 2026-11-20 — rebased onto 1brc 1ba7bb79ee (operator order); stood down until R12
+
 - 3f829aa00: a merge whose tree is 1ba7bb79ee's (main a0b1b4a8dc + R11 + pair 21; no force-push), then U1 re-applied
   (fe2e2a544 + 770fc7da4, analyzer.vs, 59 lines, clean). Every other source file, records/ and the installed pair are the
   target's; the lane's CP5c pair / struct arms / launcher / REPL edits are superseded by its final source.
@@ -754,6 +811,7 @@ program_runtime splw) is in no landed pair yet.
   vanilla_stream.vs (same pair, cold, NK1) — the emitted program is source and needs no re-record unless the boot changes.
 
 ## 2026-11-20 ~1:00 AM ET — rebased onto main 5e76f093be (R12); U1's records NOT landed (stopped)
+
 - Merge of 5e76f093be (= 1brc; R12 pair: builder ee83717d, core 72eb6f74) into the lane: clean. Tree = 5e76f093be + U1
   (analyzer.vs, 59 lines) + this lane's specs/.
 - U1's harvest (`python3 vs/toolchain/session-start.py harvest src/vs/analyzer.vs=src/vs/analyzer.vs`, R12's builder,
@@ -769,6 +827,7 @@ program_runtime splw) is in no landed pair yet.
   check stale 0, then cp7/land-u1.sh, then cp6/mesh-run.sh on cohost_vanilla8.vs and plain vanilla_stream.vs.
 
 ## 2026-11-20 1:10–2:00 AM ET — U1 minted and LANDED over R12 (pair CP7); plain vanilla measured; cohost program stopped
+
 - analyzer.vs file-minted by R12's builder (operator: "proceed with the file mint"; VS_DECOMMISSIONED_FLOW=1): 3 m 22 s,
   check stale 0 · doubled 0, linkstream rc 0, no vs.core record changed. Landing (cp7/land-u1.sh): linkstream 4 s ·
   byform-link 551 s · byform-land 285 s; SYMTAB-VERIFY OK; SPEED-GATE 5.38 s vs R12's 5.38 s, ratio 1.00 PASS.
@@ -881,6 +940,7 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   on no branch of valuescript, cohost.cljc or atom.broker this session can read.
 
 ### 1:20 PM ET — item 1 localized: the session link writes every "" literal as a raw `i32.const 3418`
+
 - The boot program rebuilt on the session route (boot.sh build, session kept: /home/user/w/boot10, 12:35–1:13 PM ET,
   23,405,239 B) traps the same way: form90 -> prog-h-ns-load! -> rt-cs-split -> kernel cs_str -> pthrow_cast, whose
   print traps. Session form 90 of the prelude request is `(ns java.lang.Object … (:require [vs.interop :as i]))` — the
@@ -901,6 +961,7 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   (/home/user/w/boot11, 1:20 PM ET), as the lane's working boot4 was built.
 
 ### 1:45–1:58 PM ET — item 1 DONE on the windowed route; item 2's real blocker: cohost registered a stamp where the analyzer reads arities
+
 - **The boot program runs.** boot11.wasm (VS_CLI_COMPILE=windowed, 15 windows, 4,224 forms, 1:20–1:45 PM ET, 23,824,079 B,
   module a7e3c8fb6e446a09): `VS-COHOST: host :vs core-ns clojure.core`, the REPL answers, rc 0 in 26 s.
 - **Booting stock core.clj with the seam: {:ok 100 :replaced 57 :host 190 :skipped 135 :error 328}.** 327 of 328 are
@@ -915,6 +976,7 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   (windowed, 1:58 PM ET). The first chain10 run (on the broken boot: a 47 KB program, 10 EMIT-FAILs on macros) was stopped.
 
 ### 2:21–2:30 PM ET — boot with the macro fix: 328 -> 27 errors; the rest are a VS REPL defmacro defect and one policy entry
+
 - **boot12** (cohost hosts/vs.vs mark-macro! registering an any-count arity; windowed, 1,683 s, 24,665,223 B): stock
   core.clj through the seam boots **{:ok 397 :replaced 61 :host 190 :skipped 135 :error 27}**.
 - 26 of the 27: every macro stock `defmacro` made (add-doc-and-meta ×18, def-aset ×8) is called as a fn (its args
@@ -928,6 +990,7 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   the skip list drops. load is a host name (as before the seam): removed from :stock (cohost policy.cljc).
 
 ### 3:00 PM ET — CORRECTION: the REPL mark-defmacro! (d828e1f7b0) made the boot worse; reverted, the fix moved into cohost
+
 - boot13 (with vs/repl/session.vs mark-defmacro!): **{:ok 364 … :error 58}** — worse than boot12's 27. Stock defmacros'
   own definitions now fail (if-let, when-let, binding, doseq, for, …: `Wrong number of args (8) passed to a fn` while
   expanding assert-args), and their uses read `the macro cohost.core/when-let is not loaded`. Marking :macro at the
@@ -942,6 +1005,7 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   boot14 rebuilding (3:00 PM ET).
 
 ### 3:28 PM ET — CORRECTION of the 3:00 entry: :macro on these vars breaks the boot whoever sets it
+
 - boot14 (REPL change reverted; cohost scan-macros! marking host-known macro vars :macro, 4729a88): **58 errors**, the
   same set as boot13. So the 3:00 entry's attribution to the REPL change was wrong: setting :macro at all — at the
   defmacro's eval or in cohost's scan — sends every stock macro call to the analyzer as a user macro. In boot12 (no
@@ -955,6 +1019,7 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   program reads none of them. chain10 runs on boot12 (3:30 PM ET).
 
 ### 3:30–3:45 PM ET — item 4 started on boot12: the row path is the host's; the program did not load (ns metadata)
+
 - chain10 on boot12 (+ load as a host name): BOOT **{:ok 396 :replaced 61 :host 190 :skipped 137 :error 26}**, and
   every row-path name is cohost.core's HOST value — subs parse-long min max get assoc! inc = - persistent! transient
   conj! + < count nth — except `*` (STOCK).
@@ -967,6 +1032,7 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   could not reach it: the boot's dispatchers hold the fn). boot15 building with it (3:43 PM ET).
 
 ### 4:01–4:10 PM ET — boot15: the shim fix works; the namespace-metadata write is the loader's too
+
 - boot15 (cohost c23f617: shim -resetMeta keeps no metadata on a :vs namespace): `(eval-str "(ns zz-probe)")` loads, and
   `(cohost.shim/-resetMeta (find-ns 'user) {:a 1})` answers. The vanilla program still stops with "reset-meta!: not a
   reference": its `(:require [clojure.string :as str])` boots stock string.clj, whose ns form carries :doc / :author,
@@ -975,6 +1041,7 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   :vs writes no namespace metadata. boot16 building (4:10 PM ET).
 
 ### 4:15–4:30 PM ET — VS: meta / reset-meta! / alter-meta! to Clojure 1.12.0's semantics (sources + records; landing next)
+
 - **core.vs:** a NAMESPACE is a reference (clojure.lang.Namespace extends AReference): `meta` reads, `reset-meta!` and
   `alter-meta!` replace, its "meta" entry in the namespace database (prog-h-ns-state; one swap of the database), nil
   until set. A non-reference refuses as Clojure's IReference cast — nil a NullPointerException, else a
@@ -990,6 +1057,7 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
 - Next: commit, then cp8/land-cp8.sh (kernel leg for sstruct.vs + the records), then ref_meta_test / struct_value_test.
 
 ### 4:35–4:55 PM ET — boot16 loads past ns metadata; the next stop is a VS doseq hygiene bug (fixed in source)
+
 - boot16 (cohost cc3cd8a, ns! writes no namespace metadata on :vs): vanilla's clojure.string LOADS (lib-end, 14
   natives); eval-str then throws a catchable IllegalArgumentException `Don't know how to create ISeq from:
   clojure.lang.Keyword` at the ns form. Narrowed: `(ns z (:require [clojure.string]))` loads; `(:require clojure.set)`
@@ -1007,6 +1075,7 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   runtime.wasm byte-identical, linking (4:41 PM ET).
 
 ### 4:56–5:33 PM ET — CP9 and CP10 LANDED: reference meta, doseq, get/contains?, struct seal
+
 - CP8's land refused (macros.vs edited in the tree mid-landing — my edit; the land checks the tree against the source
   commit). CP9 re-landed over f3f936c82e with CP8's kernel committed: **builder 9b1200c669e68946, core 288f52d2089a4c1e,
   kernel K1 a1dfd2dd9bd1a009**; link CLEAN, SPEED-GATE 5.50 / 5.52 s PASS. ref_meta_test, struct_value_test (1 of 119
@@ -1020,6 +1089,7 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
 - boot17 building on CP10 with cohost's namespace-metadata workarounds reverted (VS holds namespace meta now), 5:35 PM ET.
 
 ### 6:03–6:30 PM ET — boot17: item 2 at 26; item 4 recorded and emitted; the arity-8 cause found and fixed
+
 - **boot17** (CP10, cohost ba9ee6a): stock core.clj boots **{:ok 396 :replaced 61 :host 190 :skipped 137 :error 26}**;
   every row-path name is HOST except `*`; vanilla through eval-str: STAGE eval-str 3,132 ms, 825 events, three modules.
   **EMITTED** /w/cp10/cohost_vanilla10.vs 192,246 B sha 18d14098e17e48d5 (host defonces 1, expanded defonce shapes 0,
@@ -1041,18 +1111,20 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   apply); 9 args through apply answer `[8 (9)]`.
 
 ### 6:28–6:40 PM ET — chain10's warm compile failed; both causes named; boot18 building
+
 - WARM rc=1 after 1,439 s (the emitted program's compile through `vs mesh`, the session route). Two failures:
   (1) E rows `Unable to resolve symbol: maybe-min-hash` — maybe-min-hash is one of the 35 emit failures, and all 35
   (if-let when-let if-some when-some binding doseq for … maybe-min-hash …) are the same arity-8 cascade: their stock
   definitions expand assert-args, whose syntax-quote calls the REPL's concat with 8+ args (above; fixed in
-  00bf83a907). (2) `RUN-TRIP form 0 … "*loaded-libs* does not exist"`: the emitted ns forms refer *loaded-libs*,
+  00bf83a907). (2) `RUN-TRIP form 0 … "*loaded-libs* does not exist"`: the emitted ns forms refer _loaded-libs_,
   whose last def in cohost.core is now `(clojure.core/defonce ^{:private true …} *loaded-libs* …)` (item 5's defonce
   emit) and the emitter's privacy scan matched `(def ` only. **Fix: emit-cp.repl core-private counts defonce heads**
-  (on cohost_vanilla10's text: 35 -> 36 privates, the one added *loaded-libs*).
+  (on cohost_vanilla10's text: 35 -> 36 privates, the one added _loaded-libs_).
 - boot18 building (6:40 PM ET): valuescript 00bf83a907 (repl vocab) + cohost ba9ee6a with the scan-macros! :macro
   marking (uncommitted in cohost: the commit was refused at the time; the worktree carries the same diff).
 
 ### 6:45–7:35 PM ET — CP11 LANDED: a variadic fn of 8+ fixed params (operator: "we need to cover down on 20")
+
 - Re-derived on CP10 (`vs run` and a compiled program alike, a20.vs): every FIXED arity to 20 answers — direct, through
   a value and through apply, closure and defn (wide_def / wide_lam, D10-60). The variadic half did not: a variadic fn
   value of 8/12/19 fixed params threw `Wrong number of args (n)` through apply (wide_lam returned for a rest param, so
@@ -1076,10 +1148,11 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   build now defaults to the windowed route (4243793584). boot18 rebuilding windowed on CP11 + cohost 7cd7a8a (7:37 PM ET).
 
 ### 8:02–9:05 PM ET — item 2 at 0 errors; item 4 runs end to end, correct, ~250x off the bar; the cause measured
+
 - **boot18** (windowed, CP11 builder 33b6de76, cohost 7cd7a8a): stock core.clj boots **{:ok 422 :replaced 61 :host 190
   :skipped 137 :error 0}** — the 26 (add-doc-and-meta ×18, def-aset ×8) gone with the vocab fix + scan-macros! :macro.
 - **chain10 on boot18:** eval-str 2,950 ms; **EMIT failures 0** (35 on boot17: the same arity-8 cascade); EMITTED
-  /w/cp10/cohost_vanilla10.vs 243,627 B sha f3c2612869b95d35; 38 privates (*loaded-libs* among them); row path HOST
+  /w/cp10/cohost_vanilla10.vs 243,627 B sha f3c2612869b95d35; 38 privates (_loaded-libs_ among them); row path HOST
   for every name but `*`. Warm compile through `vs mesh` 2,289 s, first v500k run fold-ms 8,446, hash 9259dd6c5f124c92.
 - **THE GRID** (cp6/mesh-run.sh, cold, N=3, CP11, wasmtime 45.0.1, load 1.0–1.9), every hash equal to cfast's:
   v500k w1 best 9,760 / median 9,775 ms · w4 9,864 / 9,907 · m5 w1 91,725 / 92,299 · w4 91,827 / 93,061.
@@ -1099,6 +1172,7 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   cannot change (not ^:dynamic / ^:redef, not redefined) — an analyzer change, its own unit.
 
 ### 9:20 PM – 1:25 AM ET — the slow fold's cause found in VS's row fold; CP12 landed; the full program still refused
+
 - boot19 (cohost "*" row, 7b35acd): ROW-PATH `*` HOST, boot :error 0, emit failures 0, the program spells
   clojure.string/index-of. Its chain10 grid (10:22–10:37 PM ET) is CONTAMINATED — my own `vs run` bisection ran beside it
   (rule: heavy jobs alone); its numbers (v500k w1 15,007 ms …) are not comparable and not used. A container restart
@@ -1136,6 +1210,7 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
 - OPEN, measured: a call through a value def (`(def f clojure.core/+)`) ~1,000x a direct call (above).
 
 ### 1:25–2:50 AM ET — why the FULL cohost program still misses the row fold: rd-earlier-reads?'s dyn-name rule
+
 - The windowed-compiled full program (/w/trace12/prog.wasm, VS_ROW_TRACE=1: the trace prints on no route — not the cause)
   folds in 12,834–13,813 ms, split eager ~1,100 ms, slurp 53 ms (the fast slurp is 1 ms): the route is not the cause.
 - Reduced to em.vs (27 ms alone) behind one more namespace, compiled with `vs compile`, run directly, v500k,
@@ -1161,10 +1236,12 @@ race-nk/tools/gen1brc.py (v500k e1c7fc016af44afe, m5 d425d2ec90812415 — both =
   ClassCastException String -> Number`, 5 of 6); pscr_agg_test walls on CP11 and CP12 (form 34); value-def call ~1,000x.
 
 ### Nov 21, 8:50 AM – 4:55 PM ET — the RUNTIME UNDEFER SPIKE (operator: "spike out this do-it-at-runtime bit")
+
 Spike branch spike/runtime-undefer in /home/user/wt/vs-spike (LOCAL, not pushed); its diff over e7f4850e2f is
 runtime-undefer-spike.patch beside this LOG; the semantics probe is undefer_probe.vs (vanilla 1BRC + four fns defined
 ABOVE the deferred defs that read them only by run-time lookup: eval, @(resolve …), var-get of ns-resolve, @ of
 ns-interns; a mode arg picks the path). Every number below: v500k, VS_MESH_FOLD=0, the pair named.
+
 - **What the deferral is.** analyzer.vs §ROW v2 + DEFER (:6749): `(def text (slurp f))` / `(def lines (split-lines
   text))` hold stand-ins (a deferred-text, a file-range; a flat-map for the site) until something reads them; the analyzer
   inserts a force before every LATER root form that may read them, and refuses the deferral when an EARLIER form may
@@ -1196,6 +1273,7 @@ ns-interns; a mode arg picks the path). Every number below: v500k, VS_MESH_FOLD=
   ClassCastException on CP12 is unexamined.
 
 ### Nov 21, 4:00–5:15 PM ET — the runtime undefer LANDED (CP13) and merged to main
+
 - Source 3d36db0157 (core.vs + analyzer.vs from the spike, comments made permanent; records harvested together, stale 0;
   pin test/vs/runtime_undefer_test.vs, 6/6 on JVM Clojure 1.12.0). **CP13: builder 77077c91dd84f4df, core
   f69c16de48393156** (638058130e) — the builder byte-identical to spike 5's. SPEED-GATE: the land's own reading 1.07 STOP
@@ -1208,6 +1286,7 @@ ns-interns; a mode arg picks the path). Every number below: v500k, VS_MESH_FOLD=
   w1/w4, and the 4-worker ClassCastException (CP12, form 929) — unexamined.
 
 ### Nov 21, 4:58–6:32 PM ET — the stale compile cache; `vs mesh` on CP13: the cohost program fast and right on 4 workers
+
 - The first `vs mesh` of the emitted cohost program on CP13 folded in 11.5 s: the compile cache served spike 5's module,
   compiled in THE SESSION's image linked from pre-CP13 records (same builder bytes), and neither cache key named the image.
   Fixed (8ee710e35a): scripts/mesh-fast _session_image_id in the compile cache key and the mesh run cache's switches for a
@@ -1224,7 +1303,9 @@ ns-interns; a mode arg picks the path). Every number below: v500k, VS_MESH_FOLD=
   `vs run` (operator, 2026-11-21: "Nobody wants a single threaded thing that for multi threaded requires `clj mesh`").
 
 ### Nov 21, 6:35–7:05 PM ET — the latent 4-worker defect: a 23-line plain-VS reproducer; blocks reclaimed under live references
+
 Tree: claude/pensive-einstein-3n121g at 3c0675b86c, the CP13 pair; `vs mesh`, VS_MESH_FOLD=0, v500k, chunks of 50,000.
+
 - **Reproducer, no cohost** (w4bug/plE.vs, w4bug/run.sh): vanilla 1BRC with add-row's count written
   `(+ (nth s 3) 1)`. The ROW fold refuses that spelling, so the stats site runs the fused LINE fold
   (fold-chunk__line-fold1) over LineRange chunks on the workers. 1 worker: right every time. 4 workers: 3–5 of every 6
@@ -1248,6 +1329,7 @@ Tree: claude/pensive-einstein-3n121g at 3c0675b86c, the CP13 pair; `vs mesh`, VS
 - Next: the vector path under strict flush — is the free general to a worker's result handoff, or the line path's?
 
 ### Nov 21, 7:05–7:25 PM ET — the defect located: the tally's UNHELD counter, and a backtrace at its first tick
+
 - **The vector path under VS_TALLY_FLUSH=strict: 6/6 right** (fold 12.5–13.4 s). The early free is the LINE path's.
 - **THE COUNTER** (w4bug: header cell 840, TALLY_CNT_UNHELD_OFF — "a drop of a hold never taken, a hold of a freed
   block", counted always — read from the program with mmap/u8 before and after the fold): **1 worker 0 and 0; 4
@@ -1269,8 +1351,10 @@ Tree: claude/pensive-einstein-3n121g at 3c0675b86c, the CP13 pair; `vs mesh`, VS
   task_open/task_close) read against THE STORER'S PIN (tally.vs:68-70).
 
 ### Nov 21, 7:25–9:20 PM ET — the 4-worker defect FIXED and LANDED (CP14): the flush round's claim was a check-then-act
+
 Tree: claude/pensive-einstein-3n121g; CP14 = kernel 126a64acc3e17ea5 (K1), builder 9d4bc660559926e8, core
 a789ccf271096893 (d927c93e35).
+
 - **The block's identity** (the trap patch extended to print it, plC on 4 workers): the over-dropped blocks are INT32
   sum boxes, string leaves, map nodes — on pages of OTHER workers as often as the trapping one's (allocator id = mesh
   worker + 1); flags PUB|QUEUED|PENDED, count 0. The bug is not the pending path: a 64-entry zero queue (pending on

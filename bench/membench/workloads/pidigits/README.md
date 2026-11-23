@@ -28,7 +28,7 @@ bigint operands promote across `*`, `quot`, `+`, `-`).
 
 ## Verification (sha256 of stdout)
 
-| parameters | result |
-|---|---|
-| n=1000 | **all 8 cells identical:** `fffa76efea29ad89ff0bfe661f469218fffa154a1ed8774a7a75dd5e488c6ea1` |
-| n=27 spot check (C) | partial-row padding exact: `6264338   \t:27` |
+| parameters          | result                                                                                        |
+| ------------------- | --------------------------------------------------------------------------------------------- |
+| n=1000              | **all 8 cells identical:** `fffa76efea29ad89ff0bfe661f469218fffa154a1ed8774a7a75dd5e488c6ea1` |
+| n=27 spot check (C) | partial-row padding exact: `6264338   \t:27`                                                  |

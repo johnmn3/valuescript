@@ -1,11 +1,11 @@
 # K1 coverage — does fix (i) cover each measured red? (c-speed U2.0, product 4-K1)
 
-*Written 2026-11-06, 3:15 PM ET, at `39cf8f9a2` on `claude/vs-1brc-o4c` (e202678a3 or later, as the lane brief
+_Written 2026-11-06, 3:15 PM ET, at `39cf8f9a2` on `claude/vs-1brc-o4c` (e202678a3 or later, as the lane brief
 requires). Read from the sources at this commit; measured on the installed kernel `vs/src/vs/kernel/wasm/kernel.wasm`
 (Nov 6 17:06) with the bake-cut program runtime `vs/.work/bake-cut/wat/program-runtime.wasm` (Nov 6 19:20) through the
 kernel-direct rig `u2/rigs/k1_first_push_rig.py` (its log `u2/rigs/k1_first_push_rig.log`, 4/4 PASS, 03:11:08 PM ET).
 The c1b rows are read from `vs/bench/runs-2026-11-06/retention/c1b/*.out` as they are (compiled on the pair of that run;
-not re-run here). The brief: `docs/vs-in-vs/closing-briefs/c-speed-unit2-transducer-core.md` §3 K1 (lines 678-728).*
+not re-run here). The brief: `docs/vs-in-vs/closing-briefs/c-speed-unit2-transducer-core.md` §3 K1 (lines 678-728)._
 
 ## 0. The answer
 
@@ -17,17 +17,17 @@ is allocated through `kernel/alloc_block` (`program_runtime.vs:17115-17123` `acc
 `:2012`, `:2445-2447`). So wherever a log is open the block already carries LOGGED, and `tally_store` already takes the
 logged K6 arm at the first push (`tally.vs:1558`, `:1580-1582`).
 
-**The red is the K6 arm itself, not the U4 arm the brief names.** `acc_append` writes slot *n* and fill *n*+1
-(`program_runtime.vs:17158-17159`) *before* it calls `tally_store d 0 x` (`:17160`). The K6 arm then publishes `d`
+**The red is the K6 arm itself, not the U4 arm the brief names.** `acc_append` writes slot _n_ and fill _n_+1
+(`program_runtime.vs:17158-17159`) _before_ it calls `tally_store d 0 x` (`:17160`). The K6 arm then publishes `d`
 (`tally.vs:1580` `tally_hold c`): a publish holds the block's edges (`:1242-1251`), and for a `'vec '` data block the edges
 are its fill slots (`tl_edges` `:970-973` → `retire.vs:758-769` `rt_form_n`: "A 'vec ' data block's count is its FILL"),
-so the just-written `x` is held once there — and then held *again* by `:1584` `tally_hold new`. The data block's own
+so the just-written `x` is held once there — and then held _again_ by `:1584` `tally_hold new`. The data block's own
 free (the log's close takes the log's count, the flush frees it and drops its fill slots once) gives one of the two back.
 **Net: the first element pushed into every fresh data block keeps one count for ever** — at `accnew` and again at every
 doubling copy (`acc_data_copy` `:17138-17150` + `acc_append` on the copy: elements 1, 11, 21, 41, …).
 
 Measured on the real kernel (rig cases A-D, §3): with a log open the first push reads count 2 and survives the scope
-close with count 1 while the second push reads 1 and is freed; with no log open *every* push is held and RULEHELD (the
+close with count 1 while the second push reads 1 and is freed; with no log open _every_ push is held and RULEHELD (the
 U4 arm). The c1b rows carry the K6 signature, not U4's: one partition retained where five were pushed (§2).
 
 **So no out-of-band record is drafted** (§5): the per-(container, slot) record of rule holds is an alternative for
@@ -36,12 +36,12 @@ operations (§4), not a new structure.
 
 ## 1. The table
 
-| red (`p12_pmap.vs`) | where the `accnew` runs (frame / unit / top-level form) | log open? | arm at the first push | covered by (i)? |
-|---|---|---|---|---|
-| **p12-b1** (`:128`): `(let [o (rt-accnew)] (rt-accpush o (first P)) nil)` | the user's own `rt-accnew`, inside the top-level `(def result (case exp …))` (`:84`). Under `link` a def root whose init is a value is framed as `(fn [] init)` under the UNI frame (`boot.vs:558-575`); the UNI frame opens the fn body's scope when the body allocates (`backend.vs:354`, `jit_wasm.vs:9667-9676`) and this `let` opens its own (`backend.vs:1615`). Main thread, no unit. | **yes** (source + measured: b1 = b2, §2) | K6 | yes in the brief's sense — vacuous: the block is already logged and the red is the K6 arm's double count |
-| **n-vec-count1** (`:116`): `(vec (pa-new 10000 lines))` | `core.vs:9320` `prog--vec--1` → `:7129` `prog-h-lzitems` → `rt-items` → `program_runtime.vs:19974` `pitems` → `:19979` `lzall` → `:23180-23192` `lzall`'s `accnew` (`:23182`). Corpus frames under the same top-level form's scope; main thread, no unit. First push = the first partition carrier X1. | **yes** (source + measured: count4 control keeps nothing, §2) | K6 | same |
-| **n-mapv-direct** (`:114`): `(mapv count (pa-new 10000 lines))` | `core.vs:7261` `prog--mapv` → `:7040-7043` `prog-h-hof-each`: `(rt-items c)` → `pitems` → `lzall`'s `accnew` (first push X1); then its own `o (rt-accnew)` (`:7042`, first push a boxed count — one 64-B box). Same frames; main thread, no unit. | **yes** | K6 | same |
-| **e-count** (`:118`): `(count P)` then `(reduce + 0 (map count P))` | `core.vs:19969` `prog--count--1` → `count` → `program_runtime.vs:8845-8848` `cnt`: a lazy carrier counts "its items, realized whole" — `(acc_len (lzall x))` → `lzall`'s `accnew` (first push X1). Main thread, no unit. | **yes** (source + measured: e-items = e-count, e-seqcount keeps nothing, §2) | K6 | same |
+| red (`p12_pmap.vs`)                                                       | where the `accnew` runs (frame / unit / top-level form)                                                                                                                                                                                                                                                                                                                                      | log open?                                                                    | arm at the first push | covered by (i)?                                                                                          |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------- |
+| **p12-b1** (`:128`): `(let [o (rt-accnew)] (rt-accpush o (first P)) nil)` | the user's own `rt-accnew`, inside the top-level `(def result (case exp …))` (`:84`). Under `link` a def root whose init is a value is framed as `(fn [] init)` under the UNI frame (`boot.vs:558-575`); the UNI frame opens the fn body's scope when the body allocates (`backend.vs:354`, `jit_wasm.vs:9667-9676`) and this `let` opens its own (`backend.vs:1615`). Main thread, no unit. | **yes** (source + measured: b1 = b2, §2)                                     | K6                    | yes in the brief's sense — vacuous: the block is already logged and the red is the K6 arm's double count |
+| **n-vec-count1** (`:116`): `(vec (pa-new 10000 lines))`                   | `core.vs:9320` `prog--vec--1` → `:7129` `prog-h-lzitems` → `rt-items` → `program_runtime.vs:19974` `pitems` → `:19979` `lzall` → `:23180-23192` `lzall`'s `accnew` (`:23182`). Corpus frames under the same top-level form's scope; main thread, no unit. First push = the first partition carrier X1.                                                                                       | **yes** (source + measured: count4 control keeps nothing, §2)                | K6                    | same                                                                                                     |
+| **n-mapv-direct** (`:114`): `(mapv count (pa-new 10000 lines))`           | `core.vs:7261` `prog--mapv` → `:7040-7043` `prog-h-hof-each`: `(rt-items c)` → `pitems` → `lzall`'s `accnew` (first push X1); then its own `o (rt-accnew)` (`:7042`, first push a boxed count — one 64-B box). Same frames; main thread, no unit.                                                                                                                                            | **yes**                                                                      | K6                    | same                                                                                                     |
+| **e-count** (`:118`): `(count P)` then `(reduce + 0 (map count P))`       | `core.vs:19969` `prog--count--1` → `count` → `program_runtime.vs:8845-8848` `cnt`: a lazy carrier counts "its items, realized whole" — `(acc_len (lzall x))` → `lzall`'s `accnew` (first push X1). Main thread, no unit.                                                                                                                                                                     | **yes** (source + measured: e-items = e-count, e-seqcount keeps nothing, §2) | K6                    | same                                                                                                     |
 
 "Log open" here means: `ThreadUnsafe_TALLY_DEPTH` > 0 on the thread (a scope open, materialized by this very allocation
 if it was not yet: `tally.vs:2430-2447`), no quiet window (`:2004-2008`; the quiet callers in `program_runtime.vs` are
@@ -55,16 +55,16 @@ Under the U4 arm the container stays uncounted, so **every** push holds its elem
 fresh data block is over-counted (§0). The rows (class-4 live blocks, `split` → `after-<exp>`; one partition is 10,000
 cells of 64 B):
 
-| row | pushes into the builder | class-4 delta | reading |
-|---|---|---|---|
-| b1 (`:128`) | 1 (X1) | 52,562 → 63,553 = **+10,991** | one partition's realized cells kept |
-| b2 (`:129`) | 2 (X1, X2) | 52,562 → 63,553 = **+10,991**, identical to b1 | the second push keeps nothing: U4 would have kept X2's partition too |
-| n-vec-count1 (`:116`) | 5 (X1..X5, `lzall`) | 52,471 → 63,442 = **+10,971** | X1's partition (the one `count` realizes) kept |
-| n-vec-count4 (`:117`) control | 5 | 52,471 → 52,504 = **+33** | X5's partition realized and freed: under U4 X5 would be RULEHELD and kept |
-| n-mapv-direct (`:114`) | 5 + 5 counts | 52,471 → 63,443 = **+10,972** | X1's partition kept, X2..X5's freed after their counts |
-| e-count (`:118`) | 5 (`cnt` → `lzall`) | 52,516 → 63,496 = **+10,980** | X1's partition kept, X2..X5's freed |
-| e-items (`:119`) | 5 (`rt-items` → `lzall`) | 52,516 → 63,496 = **+10,980**, identical to e-count | the same builder |
-| e-seqcount (`:120`) control | 0 (a `seq`/`next` loop, no builder) | 52,517 → 52,555 = **+38** | no builder, nothing kept |
+| row                           | pushes into the builder             | class-4 delta                                       | reading                                                                   |
+| ----------------------------- | ----------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------- |
+| b1 (`:128`)                   | 1 (X1)                              | 52,562 → 63,553 = **+10,991**                       | one partition's realized cells kept                                       |
+| b2 (`:129`)                   | 2 (X1, X2)                          | 52,562 → 63,553 = **+10,991**, identical to b1      | the second push keeps nothing: U4 would have kept X2's partition too      |
+| n-vec-count1 (`:116`)         | 5 (X1..X5, `lzall`)                 | 52,471 → 63,442 = **+10,971**                       | X1's partition (the one `count` realizes) kept                            |
+| n-vec-count4 (`:117`) control | 5                                   | 52,471 → 52,504 = **+33**                           | X5's partition realized and freed: under U4 X5 would be RULEHELD and kept |
+| n-mapv-direct (`:114`)        | 5 + 5 counts                        | 52,471 → 63,443 = **+10,972**                       | X1's partition kept, X2..X5's freed after their counts                    |
+| e-count (`:118`)              | 5 (`cnt` → `lzall`)                 | 52,516 → 63,496 = **+10,980**                       | X1's partition kept, X2..X5's freed                                       |
+| e-items (`:119`)              | 5 (`rt-items` → `lzall`)            | 52,516 → 63,496 = **+10,980**, identical to e-count | the same builder                                                          |
+| e-seqcount (`:120`) control   | 0 (a `seq`/`next` loop, no builder) | 52,517 → 52,555 = **+38**                           | no builder, nothing kept                                                  |
 
 Every row that pushes five carriers and then realizes all five keeps exactly one partition. That is the K6 signature
 (first push only); the U4 signature (every push) would keep five. The brief's "[V here]" mechanism was read from the
@@ -113,10 +113,10 @@ K1-RIG: 4/4 PASS
   that is the carrier case the brief already names as not covered (the U4 arm `tally.vs:1558-1579`, its widening `:1567-1577`). None of the four reds runs
   there.
 - **The producer fix for the four reds, a port edit in `program_runtime.vs` (no kernel source):** `acc_append` must
-  take the store rule *before* it writes the slot — `(kernel/tally_store d 0 x)` ahead of the `i32-store`s at
+  take the store rule _before_ it writes the slot — `(kernel/tally_store d 0 x)` ahead of the `i32-store`s at
   `:17158-17159` — as the in-place put already does (`:25260-25261`: `pstore` first, then the `i32-store`; and
   `tally.vs:1545-1546`: "the store rule — c holds new, then lets old go"). With the slot unwritten, the K6 publish walks
-  only the *n* slots already present and the explicit hold counts `x` exactly once; the counted and U4 arms are
+  only the _n_ slots already present and the explicit hold counts `x` exactly once; the counted and U4 arms are
   unchanged by the order. The same ordering is what rig C shows from the other side (a container counted before the
   write stores cleanly). Under the brief's build rules this rides U2.1's probe pair as the brief already planned for (i)
   (§0.2, §3 "kernel ports … need only a probe pair"); it is one defn, no record beyond `acc_append`'s.
@@ -140,7 +140,7 @@ The brief's clause (`:706-708`) draws the per-(container, slot) record of rule h
 reach because no log is open at its `accnew`. None of the four is such a red (§1), and none of them takes the arm whose
 holds such a record would give back (the U4 arm's RULEHELD; rig A is the only case where `tally_drop_ruled` answers 1).
 A record keyed by (container, slot) would give back one hold per store; the K6 red has one hold too many on the
-*publish*, which no per-store record names. Drafting it here would design for the wrong arm. It stays what the brief
+_publish_, which no per-store record names. Drafting it here would design for the wrong arm. It stays what the brief
 made it: the alternative for the carrier case (the U4 arm `tally.vs:1558-1579`, its widening `:1567-1577`), which this product does not
 measure and which U2.3's bars already depend on by the view's rule (rig C).
 

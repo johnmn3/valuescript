@@ -8,7 +8,7 @@ correctness gate rather than a parsing demo.
 ## Input
 
 One generator (`gen.c`, xorshift32 stream seed `0x12345678`)
-emits an array of N records — 
+emits an array of N records —
 `{"id":I,"name":"S","tags":[...],"score":D.DDD,"active":B,"meta":{"a":I,"b":"C"}}`
 — names/tags from a fixed syllable set (no characters needing
 JSON escapes), scores as integer thousandths at 3 decimals. The

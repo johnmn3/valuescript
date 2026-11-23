@@ -36,46 +36,46 @@ quota-truncated first checkout was restored with `git reset --hard`).
 
 ## Steps
 
-- [x] 0. Clone, verify tip, branch.
-- [x] 1. Fleet templates installed byte-identical (.cljfmt.edn,
-      .clj-kondo/config.edn, .splint.edn — cmp-verified against
-      ~/workspace/syntax-formalization/templates/); AGENTS.md
-      verbatim from template (the .vs coverage paragraph is added
-      after the spike, step 2); bb.edn created with the fleet tasks
-      adapted to the real lint paths above + the Splint pin task
-      (narcis wiring). Commit.
-- [x] 2. Spike (.vs parse coverage) + census → CENSUS.md. Commit.
-      SPIKE DONE: clj-kondo 2026.10.26 reader parses 2,221 of 2,236
-      .vs files (99.3%); 15 parse-fail, classified in CENSUS.md.
-      Method: whole-tree passes OOM-killed twice on this loaded box
-      (kondo holds the full cross-file analysis; RSS passed 2.9 GB),
-      so the measurement ran as 20 per-directory passes over a
-      path-preserving .vs→.cljc copy tree; chunk summaries sum to
-      exactly 2,236 files linted. CENSUS DONE: kondo non-coal-mine
-      175 findings; Splint 280; Carve 27; cljfmt 66/88 unformatted;
-      coal-mine censused (45,749 kondo) and excluded from gate paths
-      as a fixture corpus with the reason written; vendor censused
-      (1,632) and excluded as byte-synced trees, reason written.
-      bb.edn lint paths now name the gate set exactly; AGENTS.md
-      gained the repo-specific .vs coverage paragraph. Coal-mine
-      cljfmt/Splint/Carve runs still in flight at this commit —
-      CENSUS.md says so and is amended when they land.
-- [x] 3. Baseline gate before formatting (named `vs test` subset).
-      BASELINE (this box, measured 2026-11-22): `bin/vs test
-      'test/vs/reader'` → files=4 pass=0 fail=0 walled=4;
-      `bin/vs test 'burndown_probe'` → files=5 pass=0 fail=0
-      walled=5; a direct `bin/vs compile` of one small reader test
-      did not finish in 240 s. Every compile walls at the harness's
-      60 s/file timeout on hatch's 1.5 shared CPUs — the known
-      hatch shape (cf. the Nov suite baseline's 21 walled). WALLED
-      is not a verdict: the baseline is "no file measured", and the
-      post-format gate is the identical subsets compared
-      verdict-for-verdict. Logs: vs-spike/baseline-gate*.log.
-- [ ] 4. Format pass, own commit; gate again.
-- [ ] 5. Fix campaign by rule class, pipeline edits, gate per batch.
-- [ ] 6. Gates on: dprint.json (own commit), .githooks/pre-commit,
-      fmt twice no-op, `bb lint` exit 0.
-- [ ] 7. RETRO.md; push branch; final report.
+- [x]0. Clone, verify tip, branch.
+- [x]1. Fleet templates installed byte-identical (.cljfmt.edn,
+  .clj-kondo/config.edn, .splint.edn — cmp-verified against
+  ~/workspace/syntax-formalization/templates/); AGENTS.md
+  verbatim from template (the .vs coverage paragraph is added
+  after the spike, step 2); bb.edn created with the fleet tasks
+  adapted to the real lint paths above + the Splint pin task
+  (narcis wiring). Commit.
+- [x]2. Spike (.vs parse coverage) + census → CENSUS.md. Commit.
+  SPIKE DONE: clj-kondo 2026.10.26 reader parses 2,221 of 2,236
+  .vs files (99.3%); 15 parse-fail, classified in CENSUS.md.
+  Method: whole-tree passes OOM-killed twice on this loaded box
+  (kondo holds the full cross-file analysis; RSS passed 2.9 GB),
+  so the measurement ran as 20 per-directory passes over a
+  path-preserving .vs→.cljc copy tree; chunk summaries sum to
+  exactly 2,236 files linted. CENSUS DONE: kondo non-coal-mine
+  175 findings; Splint 280; Carve 27; cljfmt 66/88 unformatted;
+  coal-mine censused (45,749 kondo) and excluded from gate paths
+  as a fixture corpus with the reason written; vendor censused
+  (1,632) and excluded as byte-synced trees, reason written.
+  bb.edn lint paths now name the gate set exactly; AGENTS.md
+  gained the repo-specific .vs coverage paragraph. Coal-mine
+  cljfmt/Splint/Carve runs still in flight at this commit —
+  CENSUS.md says so and is amended when they land.
+- [x]3. Baseline gate before formatting (named `vs test` subset).
+  BASELINE (this box, measured 2026-11-22): `bin/vs test
+  'test/vs/reader'` → files=4 pass=0 fail=0 walled=4;
+  `bin/vs test 'burndown_probe'` → files=5 pass=0 fail=0
+  walled=5; a direct `bin/vs compile` of one small reader test
+  did not finish in 240 s. Every compile walls at the harness's
+  60 s/file timeout on hatch's 1.5 shared CPUs — the known
+  hatch shape (cf. the Nov suite baseline's 21 walled). WALLED
+  is not a verdict: the baseline is "no file measured", and the
+  post-format gate is the identical subsets compared
+  verdict-for-verdict. Logs: vs-spike/baseline-gate*.log.
+- [ ]4. Format pass, own commit; gate again.
+- [ ]5. Fix campaign by rule class, pipeline edits, gate per batch.
+- [ ]6. Gates on: dprint.json (own commit), .githooks/pre-commit,
+  fmt twice no-op, `bb lint` exit 0.
+- [ ]7. RETRO.md; push branch; final report.
 
 ## Log
 

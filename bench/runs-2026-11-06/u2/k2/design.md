@@ -1,11 +1,11 @@
 # K2: pstore's release narrowed to a unit (c-speed U2.0, product 5): the design
 
-*Written 2026-11-06, 7:49 PM ET, at df703b60a on `claude/vs-1brc-o4c`, for the brief
+_Written 2026-11-06, 7:49 PM ET, at df703b60a on `claude/vs-1brc-o4c`, for the brief
 `docs/vs-in-vs/closing-briefs/c-speed-unit2-transducer-core.md` §3 K2 (lines 730-757) and `u2/U2.0-CHANGES.md:30`
 (product 5). Every source line cited below was read this session. The pair is 3261508d85821993
 (`vs/src/vs/kernel/wasm/valuescript.wasm`). Measured rows give their receipt (`u2/k2/runs/receipts.txt`, 7:38-7:42 PM ET);
 a claim that was neither measured nor read is labelled **inference**. No source was edited. The edits in §2 are the
-proposal that two skeptics review (`U2.0-CHANGES.md:32`) before K2 can join U2.1's freeze (brief :740-753).*
+proposal that two skeptics review (`U2.0-CHANGES.md:32`) before K2 can join U2.1's freeze (brief :740-753)._
 
 ## 0. The answer in brief
 
@@ -36,12 +36,14 @@ proposal that two skeptics review (`U2.0-CHANGES.md:32`) before K2 can join U2.1
 
 **The release path.** `pstore` (`program_runtime.vs:25273-25277`) runs for `old ≠ new`. It calls
 `(kernel/tally_store c 0 new)` (old passed as 0: hold new, drop nothing, `tally.vs:1583-1585`).
+
 - When that answers 1 (c counted, or logged and published under its log: `tally.vs:1553-1586`, K6's publish
   1580-1582), pstore calls `(kernel/tally_release old 1)`.
 - Otherwise it takes arm (C), `tally_drop_ruled old`. This is the uncounted, unlogged container, U4's arm (1558-1579).
   K2 does not touch arm (C).
 
 **What `tally_release v 1` does** (`tally.vs:2810-2826`), case by case:
+
 - not a block: nothing (2811);
 - a block an open log still notes (THE LOG'S HOLD, 2812-2820): the holder's count goes (2819), or nothing when no holder
   counted it (2820). The noting log keeps it until its close;
@@ -59,12 +61,14 @@ open (2818-2819), for example two stores into one slot inside one scope.
 
 **Why bottom 1 and not the storing form's scope.** The pstore comment gives the reason (`program_runtime.vs:25263-25269`),
 and T3 is the counterexample (`b1/PLANS.md:261-266`; the full program and trace at `b1/plans-raw.json:328`):
+
 - a callee's store lets go of a value its caller holds uncounted across the call;
 - no argument hold is taken for a numeric callee (`jit_wasm.vs:16556-16558`, 16612-16614 for scoped frames), and a let
   takes none in a scoped frame (`jit_wasm.vs:9604-9609`);
 - bottom 0 would keep the value in the callee's innermost scope, which the callee's close tosses (`PLANS.md:497`).
 
 **Measured cost.**
+
 - `b1/ANALYSIS.md:64-71`: 1M asets on the o4c pair take "the counted tail every time"; `tl_keep_run` is 4.8% of the run;
   about 52 B are kept per store.
 - Here (`runs/probe_today.out`, the §4 shapes as a program): 100,000 strings over 100 slots inside a future:
@@ -82,14 +86,15 @@ Today the kernel cannot tell a unit's scope from any other. `pm_unit_begin` open
 
 New per-thread globals, beside `ThreadUnsafe_TALLY_SCOPE` / `_DEPTH` / `_SDEPTH` (`tally.vs:242-244`):
 
-| global | holds |
-|---|---|
-| `ThreadUnsafe_TALLY_UNIT_D` | the depth of this thread's open **outermost** unit (0: none) |
-| `ThreadUnsafe_TALLY_UNIT_F` | that unit's materialized frame (a raw frame address, never an edge) |
-| `ThreadUnsafe_TALLY_UNIT_CUR` | that unit's serial (0: none, or K2 off for it) |
+| global                        | holds                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------- |
+| `ThreadUnsafe_TALLY_UNIT_D`   | the depth of this thread's open **outermost** unit (0: none)                       |
+| `ThreadUnsafe_TALLY_UNIT_F`   | that unit's materialized frame (a raw frame address, never an edge)                |
+| `ThreadUnsafe_TALLY_UNIT_CUR` | that unit's serial (0: none, or K2 off for it)                                     |
 | `ThreadUnsafe_TALLY_UNIT_SER` | the last serial issued on this thread, saturating at −1 (no serial is ever reused) |
 
 New and changed code:
+
 - **`tally_unit_open [] -> d`** (export, after `tally_scope_open` 2440-2442):
   - `d = tally_scope_open`;
   - when `UNIT_D = 0`: `UNIT_D = d`, then `tl_scope_mat_cur` (2445-2447), then `UNIT_F = ThreadUnsafe_TALLY_SCOPE`;
@@ -108,18 +113,20 @@ New and changed code:
 ### 2.2 P2: the container's tag (port, program_runtime.vs; one store in eve_core.vs)
 
 The tag is written into the container itself, in the word at +12 that no FORM layout uses.
+
 - FORM layout: count @+16, slots @+24 (`program_runtime.vs:5720`).
 - `mkblk` writes +0, +4, +8 and +16 (`program_runtime.vs:5732-5739`).
 - `acc_data_new` writes +0, +4, +8, +16 and +20 (17115-17123).
 
-| code point | edit | why |
-|---|---|---|
-| `acc_data_new` (`program_runtime.vs:17115-17123`) | `(wasm/i32-store d 0 :offset 12)` | every builder data block's +12 is written, so it is never stale. Rule 12: "the builder initialises every field it reads" (`memory-model.md:242-248`). A copy (`acc_data_copy` 17138-17149, through `acc_data_new`) is therefore never tagged: its values may predate the unit |
+| code point                                        | edit                                                                                     | why                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `acc_data_new` (`program_runtime.vs:17115-17123`) | `(wasm/i32-store d 0 :offset 12)`                                                        | every builder data block's +12 is written, so it is never stale. Rule 12: "the builder initialises every field it reads" (`memory-model.md:242-248`). A copy (`acc_data_copy` 17138-17149, through `acc_data_new`) is therefore never tagged: its values may predate the unit                                                                |
 | `rt-acc-sized` (`program_runtime.vs:25593-25594`) | after `acc_data_new`: `(wasm/i32-store (acc_data h) (kernel/tally_unit_tag) :offset 12)` | the sized builders, Java arrays among them: `object-array` (`core.vs:19388`) → `prog-h-arr-sized` (19355) → `prog-h-coll-mkarr` (9799) → `(rt-acc-sized n)` (9803). mkarr's n pushes stay under `acc_cap_for n`'s capacity (17110-17112), so no copy replaces the block. Its other users are `core.vs:586`, 5339, 19684, 19812, 19841, 19901 |
-| `ec_arr_new` (`eve_core.vs:2826-2844`) | `(wasm/i32-store (wasm/+ d 12) 0)` | the one other creator of a builder's `'vec '` data block. A grep of 1986356000 over `kernel/wasm` finds it at `eve_core.vs:2834` and `program_runtime.vs:17118`. The rest are FORMs that never become a handle's data: `mkblk` at 6218, `form_from_vec` at 1835, the tally's keep blocks at `tally.vs:2415` |
-| `strm_mk` (`program_runtime.vs:86066-86073`) | `(wasm/i32-store b (kernel/tally_unit_tag) :offset 12)` | the second caller's container. `'strm'` (1836217459) is minted only at `program_runtime.vs:86068`, in `strm_mk` (grep over `kernel/wasm`), whose callers are `rt-stream-new` 86078 and `rt-stream-std` 86101-86120 |
+| `ec_arr_new` (`eve_core.vs:2826-2844`)            | `(wasm/i32-store (wasm/+ d 12) 0)`                                                       | the one other creator of a builder's `'vec '` data block. A grep of 1986356000 over `kernel/wasm` finds it at `eve_core.vs:2834` and `program_runtime.vs:17118`. The rest are FORMs that never become a handle's data: `mkblk` at 6218, `form_from_vec` at 1835, the tally's keep blocks at `tally.vs:2415`                                  |
+| `strm_mk` (`program_runtime.vs:86066-86073`)      | `(wasm/i32-store b (kernel/tally_unit_tag) :offset 12)`                                  | the second caller's container. `'strm'` (1836217459) is minted only at `program_runtime.vs:86068`, in `strm_mk` (grep over `kernel/wasm`), whose callers are `rt-stream-new` 86078 and `rt-stream-std` 86101-86120                                                                                                                           |
 
 **Why +12 is safe to use** (three readings):
+
 - The tally never reads +12 of a `'vec '` block as an edge. Its edges are the fill slots: `tally.vs:970-973` →
   `retire.vs:758-769` `rt_form_n`, count @+16, slots @+24.
 - The tally's own `'vec '` keep blocks already keep a raw marker at +12 (`tally.vs:2421-2422`).
@@ -130,6 +137,7 @@ The tag is written into the container itself, in the word at +12 that no FORM la
 and builder regions of program_runtime.vs found no other +12 read (§8 item 1 is the full census).
 
 **Why provenance lives in the container, not in the block's descriptor.**
+
 - A bitmap-class descriptor is five columns and has no birth column (`alloc.vs:144-148`, :293).
 - The flags word has only bits 10 and 11 free (`tally.vs:190-200`, `TALLY_F_ALL` 5118).
 - A flag "names no log" (`tally.vs:1565-1566`).
@@ -142,6 +150,7 @@ first `aset`. Two bits cannot name a unit instance. The container's word can.
 
 The tag names the outermost open unit, and the release goes to that unit's root. Nested units on the thread (a future
 inside a future, a `task-run!` inside a request) share the outermost unit's tag and root.
+
 - **Why not the innermost.** The innermost would need a per-thread stack of open units, restored on every unit's end
   and on every throw past one. And a container made in an outer unit and overwritten in a nested one must not be freed
   at the nested unit's end: the outer frames still hold its values (fixture `t3_nested_unit.vs`).
@@ -154,6 +163,7 @@ inside a future, a `task-run!` inside a request) share the outermost unit's tag 
 ### 2.4 P4: the single-thread gate
 
 K2 releases into a unit's root only while no worker exists.
+
 - **The cell.** A set-once header cell is proposed: `K2_MT_OFF` at 924, the free word after `EEK_CNT_SKIPPED_OFF` 920
   in the counters' line 896..959 (`header-map.vs:158-171`). The mode line 960..975 stays read-only after boot.
 - **Who writes it.** boot.vs's boot-init writes 0 on every boot with the switches' cells. The map says those are
@@ -175,6 +185,7 @@ noted (2011-2024), so such a value predates the unit, and any frame below the un
 
 When `tally_store_rel` takes bottom 2, it samples `new` before the store: a block, `tl_counted` 0 and not logged. After
 an applied store it keeps such a value for the run (`tl_keep_run new`).
+
 - Today such a value is run-kept at its first overwrite (§1). Under P5 it is run-kept at its store.
 - So the one change is for a value stored once into a tagged container and never overwritten: the run keeps it where
   today the container's free would drop it. That is a leak, never a use after free ("leak over use-after-free": `memory-model.md:197-198`, `tally.vs:2730-2731`).
@@ -216,27 +227,27 @@ an applied store it keeps such a value for the run (`tl_keep_run new`).
 
 ### 2.7 Every code point
 
-| # | file:line | edit | kind |
-|---|---|---|---|
-| 1 | `tally.vs:242-244` | the four `ThreadUnsafe_TALLY_UNIT_*` globals (P1) | kernel |
-| 2 | `tally.vs:2440-2442` | `tally_unit_open`, `tally_unit_tag` after `tally_scope_open` | kernel |
-| 3 | `tally.vs:2895` | `tally_scope_toss`: reset the record when `UNIT_D ≥ d` | kernel |
-| 4 | `tally.vs:2582-2585` | `tally_thread_release`: reset the record | kernel |
-| 5 | `tally.vs:2829-2830` | `tl_keep_rel`: bottom 2 (§2.6) | kernel |
-| 6 | `tally.vs` (after 2830) | `tally_store_rel` (§2.6) | kernel |
-| 7 | `tally.vs:82-108`, 2805-2809 | the EXPORTS list gains the three; the RELEASE header names bottom 2 | kernel (comments) |
-| 8 | `header-map.vs:171` (after) | the row `K2_MT_OFF` 924 (P4) | kernel |
-| 9 | `alloc.vs:3571-3582` | `alloc_set_current_thread_id`: atomic store 1 at 924 when `tid ≥ 2` | kernel |
-| 10 | `eve_core.vs:2826-2844` | `ec_arr_new`: +12 of the data block written 0 | kernel |
-| 11 | boot.vs boot-init (the switches' writer, `header-map.vs:161-164`) | 924 written 0 on every boot | port |
-| 12 | `program_runtime.vs:508-532` | import `kernel/tally_unit_open []`, `tally_unit_tag []`, `tally_store_rel [:i32 :i32 :i32 :i32]` | port |
-| 13 | `program_runtime.vs:27389` | `pm_unit_begin`: `kernel/tally_scope_open` → `kernel/tally_unit_open` | port |
-| 14 | `program_runtime.vs:17115-17123` | `acc_data_new`: +12 written 0 | port |
-| 15 | `program_runtime.vs:25593-25594` | `rt-acc-sized`: +12 written with `tally_unit_tag` | port |
-| 16 | `program_runtime.vs:86066-86073` | `strm_mk`: +12 written with `tally_unit_tag` | port |
-| 17 | `program_runtime.vs:25260` | `rt-acc-set`: `(pstore (acc_data b) (wasm/if (seqp b) 0 (wasm/i32-load (acc_data b) :offset 12)) <old> x)`; a SEQ view's "data" is an interior address (`seq_view` 23038-23044), so it passes 0 (`seqp` 23030-23034) | port |
-| 18 | `program_runtime.vs:86126` | `rt-stream-set!`: `(pstore s (wasm/i32-load s :offset 12) <old> v)` | port |
-| 19 | `program_runtime.vs:25263-25277` | `pstore`'s comment and body (§2.6) | port |
+| #  | file:line                                                         | edit                                                                                                                                                                                                                 | kind              |
+| -- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| 1  | `tally.vs:242-244`                                                | the four `ThreadUnsafe_TALLY_UNIT_*` globals (P1)                                                                                                                                                                    | kernel            |
+| 2  | `tally.vs:2440-2442`                                              | `tally_unit_open`, `tally_unit_tag` after `tally_scope_open`                                                                                                                                                         | kernel            |
+| 3  | `tally.vs:2895`                                                   | `tally_scope_toss`: reset the record when `UNIT_D ≥ d`                                                                                                                                                               | kernel            |
+| 4  | `tally.vs:2582-2585`                                              | `tally_thread_release`: reset the record                                                                                                                                                                             | kernel            |
+| 5  | `tally.vs:2829-2830`                                              | `tl_keep_rel`: bottom 2 (§2.6)                                                                                                                                                                                       | kernel            |
+| 6  | `tally.vs` (after 2830)                                           | `tally_store_rel` (§2.6)                                                                                                                                                                                             | kernel            |
+| 7  | `tally.vs:82-108`, 2805-2809                                      | the EXPORTS list gains the three; the RELEASE header names bottom 2                                                                                                                                                  | kernel (comments) |
+| 8  | `header-map.vs:171` (after)                                       | the row `K2_MT_OFF` 924 (P4)                                                                                                                                                                                         | kernel            |
+| 9  | `alloc.vs:3571-3582`                                              | `alloc_set_current_thread_id`: atomic store 1 at 924 when `tid ≥ 2`                                                                                                                                                  | kernel            |
+| 10 | `eve_core.vs:2826-2844`                                           | `ec_arr_new`: +12 of the data block written 0                                                                                                                                                                        | kernel            |
+| 11 | boot.vs boot-init (the switches' writer, `header-map.vs:161-164`) | 924 written 0 on every boot                                                                                                                                                                                          | port              |
+| 12 | `program_runtime.vs:508-532`                                      | import `kernel/tally_unit_open []`, `tally_unit_tag []`, `tally_store_rel [:i32 :i32 :i32 :i32]`                                                                                                                     | port              |
+| 13 | `program_runtime.vs:27389`                                        | `pm_unit_begin`: `kernel/tally_scope_open` → `kernel/tally_unit_open`                                                                                                                                                | port              |
+| 14 | `program_runtime.vs:17115-17123`                                  | `acc_data_new`: +12 written 0                                                                                                                                                                                        | port              |
+| 15 | `program_runtime.vs:25593-25594`                                  | `rt-acc-sized`: +12 written with `tally_unit_tag`                                                                                                                                                                    | port              |
+| 16 | `program_runtime.vs:86066-86073`                                  | `strm_mk`: +12 written with `tally_unit_tag`                                                                                                                                                                         | port              |
+| 17 | `program_runtime.vs:25260`                                        | `rt-acc-set`: `(pstore (acc_data b) (wasm/if (seqp b) 0 (wasm/i32-load (acc_data b) :offset 12)) <old> x)`; a SEQ view's "data" is an interior address (`seq_view` 23038-23044), so it passes 0 (`seqp` 23030-23034) | port              |
+| 18 | `program_runtime.vs:86126`                                        | `rt-stream-set!`: `(pstore s (wasm/i32-load s :offset 12) <old> v)`                                                                                                                                                  | port              |
+| 19 | `program_runtime.vs:25263-25277`                                  | `pstore`'s comment and body (§2.6)                                                                                                                                                                                   | port              |
 
 The port gate for 12-19 is `scripts/dsl-port-gate program-runtime`. It checks the emitted WAT, assembled, exporting
 every declared name (`dsl-port-gate:2-6`). The hand-WAT mirrors that `vs/CLAUDE.md:36-40` still tells an editor to
@@ -249,12 +260,12 @@ re-mirror were deleted (D10-39, `dsl-port-gate:4-6`).
 A release into the innermost unit's root on every store frees old at the unit's end. Four readers hold old with no
 count across that end:
 
-| reader | shape | naive result | design |
-|---|---|---|---|
-| **main**, outside the unit | `(+ (aget a 0) @(future (bump! a)) (* 2.0 (aget a 0)))`, `a` main's. B1 is read before the unit, uncounted on the stack (§1), and freed at the future's end; the third argument can take its address (the reviewer's step 4, `plans-raw.json:328`) | 7.0 instead of 5.0 | `a`'s tag is 0 (made outside every unit), so bottom 1, today's release. `main_reader.vs` (1) is this shape with strings and a churn |
-| **an outer unit's frame** | `t3_nested_unit.vs`: `a` made in an outer future, overwritten in a nested one, read by the outer `+` | 7.0 once B1's address is reused | P3: the tag and the root are the outermost unit's, whose root outlives the nested unit and the outer frame |
-| **another worker** | `mesh_reader.vs`: the writer's unit frees "main-slot-0" while a reader on another worker still holds it. That reader has no count (a let takes no hold in a scoped frame, `jit_wasm.vs:9604-9609`) and no pin ("Compiled frames never pin", `plans-raw.json:328` step 3). The same reviewer: "a pmap worker that reads a slot while another thread overwrites it gets a stale but valid value today" | memory corruption | P4: K2 is off while any worker exists |
-| **a frame below the unit holding a run-level value** | a value with no count and no log is stored into a unit-made container and overwritten; the unit's toss frees it | use after free | P5: such a value is kept by the run at its store |
+| reader                                               | shape                                                                                                                                                                                                                                                                                                                                                                                                | naive result                    | design                                                                                                                              |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **main**, outside the unit                           | `(+ (aget a 0) @(future (bump! a)) (* 2.0 (aget a 0)))`, `a` main's. B1 is read before the unit, uncounted on the stack (§1), and freed at the future's end; the third argument can take its address (the reviewer's step 4, `plans-raw.json:328`)                                                                                                                                                   | 7.0 instead of 5.0              | `a`'s tag is 0 (made outside every unit), so bottom 1, today's release. `main_reader.vs` (1) is this shape with strings and a churn |
+| **an outer unit's frame**                            | `t3_nested_unit.vs`: `a` made in an outer future, overwritten in a nested one, read by the outer `+`                                                                                                                                                                                                                                                                                                 | 7.0 once B1's address is reused | P3: the tag and the root are the outermost unit's, whose root outlives the nested unit and the outer frame                          |
+| **another worker**                                   | `mesh_reader.vs`: the writer's unit frees "main-slot-0" while a reader on another worker still holds it. That reader has no count (a let takes no hold in a scoped frame, `jit_wasm.vs:9604-9609`) and no pin ("Compiled frames never pin", `plans-raw.json:328` step 3). The same reviewer: "a pmap worker that reads a slot while another thread overwrites it gets a stale but valid value today" | memory corruption               | P4: K2 is off while any worker exists                                                                                               |
+| **a frame below the unit holding a run-level value** | a value with no count and no log is stored into a unit-made container and overwritten; the unit's toss frees it                                                                                                                                                                                                                                                                                      | use after free                  | P5: such a value is kept by the run at its store                                                                                    |
 
 The "naive result" column is the reviewer's trace (`plans-raw.json:328`) and this design's reading: **inference**. No
 naive build exists to run. T3 itself was "read from the source, not run" (`program_runtime.vs:25268`). Today's pair
@@ -264,6 +275,7 @@ answers every fixture correctly (§5).
 
 Take a frame F holding a value V uncounted when V is released with bottom 2. That means V left a slot of a container c
 whose tag is the open outermost unit U's.
+
 - **F runs inside U.** U's root keeps V until U's toss. F finishes before that.
 - **F runs below U.** F was suspended for all of U, so it got V before U began. c was made inside U, so F never read V
   out of c; V was put into c during U. Before U, V was alive in one of four ways:
@@ -303,6 +315,7 @@ whose tag is the open outermost unit U's.
 ## 4. The failing command (d)
 
 **The file:** `u2/k2/pstore_unit_release_test.vs`, 72 lines. It is two deftests of 100,000 `aset`s each:
+
 - strings (`(str "pstore-unit-release-string-" i)`, :26);
 - two-string vectors (:27);
 - into ONE `object-array` of 100 slots, made by the store loop's own fn inside a future (:34-39, :47, :51), so its data
@@ -311,6 +324,7 @@ whose tag is the open outermost unit U's.
 There are no numbers, so K7's box table cannot keep anything here (brief :737-738).
 
 **The measurements** are taken between top-level forms (:44-52), as `vs/test/vs/pmap_release_test.vs:21-22` reads them.
+
 - Each store row is bounded against its control (:58-59, :68-69). The control makes the same values in the same kind of
   future and holds them only in a loop local (:30-31, :45, :49).
 - So a retention the store rule does not cause, such as K1's first-push count (`u2/k1-coverage.md` §0), cannot move the
@@ -323,13 +337,13 @@ was not run under `vs test` (lane constraint).
 **Red today, measured.** The same rows run as a program (`probe_today.vs`, `runs/probe_today.out`), which is not
 `vs test`:
 
-| row | live blocks after, minus before | store minus control | the test's bound | today |
-|---|---|---|---|---|
-| strings, control | +33 | | < 1,000 | pass |
-| strings, store | +100,022 | **+99,989** | < 2,000 | **red** |
-| vectors, control | +25 | | < 1,000 | pass |
-| vectors, store | +400,023 | **+399,998** | < 2,000 | **red** |
-| last slots read right | `true true` | | | pass |
+| row                   | live blocks after, minus before | store minus control | the test's bound | today   |
+| --------------------- | ------------------------------- | ------------------- | ---------------- | ------- |
+| strings, control      | +33                             |                     | < 1,000          | pass    |
+| strings, store        | +100,022                        | **+99,989**         | < 2,000          | **red** |
+| vectors, control      | +25                             |                     | < 1,000          | pass    |
+| vectors, store        | +400,023                        | **+399,998**        | < 2,000          | **red** |
+| last slots read right | `true true`                     |                     |                  | pass    |
 
 **It can move.** Under K2 every superseded string or vector goes to U's root and is freed at U's toss: `tl_free_private`
 drops each kept slot (`tally.vs:2902-2927`), and the toss's flush frees what reaches zero (`tally.vs:31-34`, 2891-2894).
@@ -346,19 +360,20 @@ run's scope.
 
 Each is a short program under `u2/k2/`, run once on today's pair. Receipts: `runs/receipts.txt`.
 
-| fixture | what it pins | today (measured) | under K2 |
-|---|---|---|---|
-| `t3_top.vs` | **T3's program verbatim** (`plans-raw.json:328`; `PLANS.md:262-265`), `a` made at the top level: tag 0, bottom 1 | `5.0` (`runs/t3_top.out`) | `5.0`, unchanged path |
-| `t3_in_unit.vs` | T3 inside a future, `a` made there: the K2 path, B1 released into U's root while `+` (inside U) holds it | `5.0` | `5.0`: B1 lives until U's end |
-| `t3_nested_unit.vs` | `a` made in an outer future, `bump!` in a nested one, `+` in the outer: why P3 says outermost | `5.0` | `5.0`; an innermost-unit release could read 7.0 |
-| `main_reader.vs` | **a reader on main.** (1) main holds its array across a future's unit that overwrites every slot, holds slot 0's old string uncounted across it (`str`'s first argument), churns 2,000 strings, reads it. (2) every slot after. (3) and (4): an array (strings, then vectors) made, overwritten and returned by the future, every slot read after | `true true true true` | the same: (1) and (2) take bottom 1; (3) and (4) release only superseded values |
-| `mesh_reader.vs` | **a reader on another worker under vs-mesh** (3 workers): it reads slot 0 while the writer's future is not yet done, holds it across the writer's unit end, churns, then reads every slot | `[true true true] :w true`, 3 runs out of 3 (overlap confirmed by the first `true`) | the same: P4 turns K2 off on the mesh |
-| `second_caller_stream.vs` | **the second pstore caller**, `rt-stream-set!` at `program_runtime.vs:86123-86129`, its `pstore` at :86126 (`PLANS.md:265` named :86076-86077 on the older pair). `prog-h-read-line` reads the position p, stores the next one, then reads p again (`core.vs:11550`, 11557-11558): the T3 shape inside the core. Checks: (1) a StringReader made inside a future, 20,000 `read-line`s, every line checked; (2) a reader made by main, a line held uncounted across a future reading 100 lines from it; (3) the same with the reader made in an outer future and read in a nested one | `true true true` | the same: (1) and (3) keep positions in the outermost unit's root; (2) takes bottom 1 |
+| fixture                   | what it pins                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | today (measured)                                                                    | under K2                                                                              |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `t3_top.vs`               | **T3's program verbatim** (`plans-raw.json:328`; `PLANS.md:262-265`), `a` made at the top level: tag 0, bottom 1                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | `5.0` (`runs/t3_top.out`)                                                           | `5.0`, unchanged path                                                                 |
+| `t3_in_unit.vs`           | T3 inside a future, `a` made there: the K2 path, B1 released into U's root while `+` (inside U) holds it                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | `5.0`                                                                               | `5.0`: B1 lives until U's end                                                         |
+| `t3_nested_unit.vs`       | `a` made in an outer future, `bump!` in a nested one, `+` in the outer: why P3 says outermost                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | `5.0`                                                                               | `5.0`; an innermost-unit release could read 7.0                                       |
+| `main_reader.vs`          | **a reader on main.** (1) main holds its array across a future's unit that overwrites every slot, holds slot 0's old string uncounted across it (`str`'s first argument), churns 2,000 strings, reads it. (2) every slot after. (3) and (4): an array (strings, then vectors) made, overwritten and returned by the future, every slot read after                                                                                                                                                                                                                                    | `true true true true`                                                               | the same: (1) and (2) take bottom 1; (3) and (4) release only superseded values       |
+| `mesh_reader.vs`          | **a reader on another worker under vs-mesh** (3 workers): it reads slot 0 while the writer's future is not yet done, holds it across the writer's unit end, churns, then reads every slot                                                                                                                                                                                                                                                                                                                                                                                            | `[true true true] :w true`, 3 runs out of 3 (overlap confirmed by the first `true`) | the same: P4 turns K2 off on the mesh                                                 |
+| `second_caller_stream.vs` | **the second pstore caller**, `rt-stream-set!` at `program_runtime.vs:86123-86129`, its `pstore` at :86126 (`PLANS.md:265` named :86076-86077 on the older pair). `prog-h-read-line` reads the position p, stores the next one, then reads p again (`core.vs:11550`, 11557-11558): the T3 shape inside the core. Checks: (1) a StringReader made inside a future, 20,000 `read-line`s, every line checked; (2) a reader made by main, a line held uncounted across a future reading 100 lines from it; (3) the same with the reader made in an outer future and read in a nested one | `true true true`                                                                    | the same: (1) and (3) keep positions in the outermost unit's root; (2) takes bottom 1 |
 
 The mesh fixture's commands are in its header, the ones `scripts/check-scaling:31-32, 39` uses: `vs compile` →
 `wasm-threads/transform.py` → `term/hosts/wasmtime/vs-mesh --workers 3`.
 
 The second caller's retention is not measured, by choice:
+
 - a StringReader overwrites only positions, which are numbers; their boxes are K7's (brief :737-738), so a count of them
   cannot tell K2 apart;
 - `*in*`'s chunk refills (`core.vs:11532-11541`) are a string release per 64 KB read, but they need piped standard
@@ -367,6 +382,7 @@ The second caller's retention is not measured, by choice:
 ## 6. (f) Does `tl_keep_rel` need a new bottom? **Yes**: a kernel-source edit (tally.vs)
 
 The reading behind it:
+
 1. `tl_keep_rel` (`tally.vs:2829-2830`) has two arms. Bottom 0 is `tally_scope_keep`: the innermost scope only,
    materialized on demand (2628-2633). Every other bottom is `tl_keep_run`: the run.
 2. No kernel export keeps a value by APPEND into a scope below the innermost. The candidates and why each fails:

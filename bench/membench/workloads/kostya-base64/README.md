@@ -35,6 +35,6 @@ reject BigInt operands and checked `*` throws on overflow).
 
 ## Verification (identical output bytes)
 
-| parameters | result |
-|---|---|
+| parameters          | result                                                                                                                                                      |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | size=131072, reps=3 | **all 8 cells identical** — sums 524292 393216; encoded 174764 bytes, FNV `ee729e1d571226f4`; decoded FNV = input FNV `e969e9b86864d9d5` (round trip exact) |

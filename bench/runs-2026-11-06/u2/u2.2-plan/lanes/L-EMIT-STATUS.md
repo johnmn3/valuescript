@@ -5,6 +5,7 @@ WHY (+ the EMIT-6 pre-wave experiment) and F3e's emitter-half verification.
 OP68 is pair 2, F3r′ is pair 3 — NOT this dispatch.
 
 ## Base (verified firsthand, 2026-11-07 08:57 ET)
+
 - Worktree: ~/workspace/wt/vs-1brc-lemit (fresh, this lane alone), branch
   claude/vs-1brc-o4c-lemit, based on the FETCHED origin tip of claude/vs-1brc-o4c:
   **9bae89c2ef79** ("STATUS 08:3x — L-WALK duplicate-instance stand-down; …"),
@@ -16,6 +17,7 @@ OP68 is pair 2, F3r′ is pair 3 — NOT this dispatch.
   valuescript-core.wasm = **18129d6590733da6** — the DEC EMIT-6 pair, over kernel 1a625b5a.
 
 ## Charter paths — two corrections to the dispatch text (record, not drift)
+
 - No `lanes/` directory exists on the base branch; sibling lane STATUS files live at
   `u2/STATUS-<LANE>.md`. This lane's STATUS/REPORT use the dispatch-named
   `u2.2-plan/lanes/` paths (created here); L-PORTPASS's STATUS was read at
@@ -25,6 +27,7 @@ OP68 is pair 2, F3r′ is pair 3 — NOT this dispatch.
   DEC EMIT-6's experiment target is `vs/bench/1brc/bench_mmap.vs`. Both compiles run.
 
 ## Heavy-queue position (from L-PORTPASS STATUS, latest entries)
+
 - Operator order banked there (~13:38, after local load spiked): NO local compiles for
   that lane; compile legs move to j.slaa.us under its slot. Fleet WAITING order:
   u22-ltool (closed out since), u22-lwalk, u22-lportpass, u22-lseqport, u22-lcore,
@@ -38,6 +41,7 @@ OP68 is pair 2, F3r′ is pair 3 — NOT this dispatch.
   ONCE, bounded (timeout, logged, load noted), and any repeat/validation leg goes to J.
 
 ## Static study at HEAD (jit_wasm.vs, re-grepped 2026-11-07; lines are HEAD lines)
+
 - Why fns: comment :2192-2195, `w5-why-def` :2196, `w5-why-frame` :2197-2199,
   `w5-why-def-set!` :2201-2203 (reads `uni-self-name-off` = 'WBUF' slot 49, defn :14835;
   answers -1 when frame-count ≤ 49 or slot nil/0), `w5-why-line` :2204-2211.
@@ -62,10 +66,12 @@ OP68 is pair 2, F3r′ is pair 3 — NOT this dispatch.
   immediately if the experiment selects (c), per dispatch.
 
 ## EMIT-6 EXPERIMENT — READ (2026-11-07 ~09:05 ET, installed pair 61a516ab, no edits)
+
 Ran `VS_RUNG=why bash scripts/vs-wasm-leg --cli compile` on the installed pair
 (logs: lemit-logs/emit6.log, why-bench_mmap.err, why-vanilla_1brc.err; script
 lemit-logs/run-emit6.sh). bench_mmap rc=0 wall 96.2 s (box load 15.75→11.45),
 vanilla_1brc rc=0 wall 32.5 s; outputs 1,416,855 B / 1,346,692 B.
+
 - bench_mmap: **28 SCOPE-OPEN, 0 RUNG-OFF — every frame `fn/<arity>`**
   (fn/0 ×11, fn/1 ×4, fn/2 ×5, fn/3 ×10, fn/4 ×2, fn/5 ×1 across both programs;
   reasons match U1's bench_mmap table exactly: cas-i32! ×7, load-i32 ×7, num-ge ×3,
@@ -89,6 +95,7 @@ vanilla_1brc rc=0 wall 32.5 s; outputs 1,416,855 B / 1,346,692 B.
   `def-name-id` (jit_wasm.vs:240) reads its "nameId".
 
 ## ROUTE DECISION (EMIT-6): (b) — name from the def's nameId at module framing
+
 - (a) slot-49 repair: OUT within U2.2. The channel is dead on the leg the pair-1
   gate reads, and completing it needs boot.vs stamps in arms (0)/(3) — boot.vs is
   a kernel source and PLAN bars a kernel rebuild in U2.2.
@@ -109,6 +116,7 @@ vanilla_1brc rc=0 wall 32.5 s; outputs 1,416,855 B / 1,346,692 B.
   in the report with boot.vs as its owner (a landing/kernel row, not U2.2 scope).
 
 ## F3e emitter-half verification — test written (baseline next)
+
 `vs/test/vs/rung_demote_split_test.vs` (new, shared with L-PORTPASS): class A
 control (the Unit 1 undemote shape), class B long/double sibling-arm slot,
 class C long/string slot, class D sequential shadowing — each shared-slot frame
@@ -118,7 +126,9 @@ no RUNG-OFF for any frame in the file + rung_undemote_test green ⇒
 `w5-rung-undemote?` retires; any residue keeps it as fallback, named.
 
 ## F3e baselines — READ (2026-11-07 ~09:10-09:20 ET, installed pair 61a516ab)
+
 All `VS_RUNG=why` compiles via scripts/vs-wasm-leg (logs in lemit-logs/):
+
 - rung_demote_split_test.vs: rc=0, 59.1 s — 21 SCOPE-OPEN, **0 RUNG-OFF**.
 - rung_undemote_test.vs: rc=0, 44.9 s — 11 SCOPE-OPEN, **0 RUNG-OFF** (the rescued class, as expected).
 - Probe shapes (lemit-logs/probe-split.vs, probe-split2.vs; arity-tagged): the verbatim
@@ -128,16 +138,18 @@ All `VS_RUNG=why` compiles via scripts/vs-wasm-leg (logs in lemit-logs/):
 - ABLATION (VS_F3e=0, the undemote attempt off): split test rc=0 80.4 s, undemote test
   rc=0 83.0 s, bench_mmap rc=0 195.3 s — **0 RUNG-OFF everywhere, SCOPE-OPEN sets
   identical to F3e-on** (bench_mmap 28 in both modes).
-⇒ Banked diagnosis (two-attempt rule; no third shape hunt): on pair 61a516ab the
-demote-collision branch of `w5-guard-install` is unreachable across the whole measured
-corpus, with or without the emitter half. The test file's header now states the measured
-baseline and the sound pair-1 EMIT-2 procedure (value pins under the pass's rewritten IR
-+ the same why corpus on pair 1, F3e on/off, still 0 RUNG-OFF ⇒ retire by construction;
-any residue keeps the key as fallback, named). Deftest execution itself (`vs test`) is a
-session/heavy leg — it runs in the J residency / on pair 1, not locally; the why-compiles
-above are the session/static baselines, honestly labelled as compiles, not test runs.
+  ⇒ Banked diagnosis (two-attempt rule; no third shape hunt): on pair 61a516ab the
+  demote-collision branch of `w5-guard-install` is unreachable across the whole measured
+  corpus, with or without the emitter half. The test file's header now states the measured
+  baseline and the sound pair-1 EMIT-2 procedure (value pins under the pass's rewritten IR
+
+* the same why corpus on pair 1, F3e on/off, still 0 RUNG-OFF ⇒ retire by construction;
+  any residue keeps the key as fallback, named). Deftest execution itself (`vs test`) is a
+  session/heavy leg — it runs in the J residency / on pair 1, not locally; the why-compiles
+  above are the session/static baselines, honestly labelled as compiles, not test runs.
 
 ## WHY implementation — drafted, queued for the J residency
+
 Draft: lemit-logs/draft-why.txt — Edit 1: new `w5-why-def-set-id!` in jit_wasm.vs after
 `w5-why-def-set!` (:2203); Edit 2: name added to the chain-extension declare list (:70
 segment, preflight FORWARD-NEW arbitrates); Edit 3: `def-module-for` prologue in
@@ -147,6 +159,7 @@ preflight-mint → serial lineage mint of jit_wasm.vs + jit/runtime_abi.vs ONLY)
 listed in the draft. Records to mint: vs.jit-wasm, vs.jit.runtime-abi.
 
 ## J heavy-queue — firsthand (2026-11-07 14:08 UTC, ssh john@j.slaa.us)
+
 CAP 5; slots held 5/5: cohostinstall, flagship4, u22-lseqport, u22-ltool, wakesleep.
 WAITING: u22-lwalk, u22-lportpass, u22-lcore, **u22-lemit (4th)**, u22-lagg, u22-lpscr,
 u22-lhint, u22-lengine, u22-lhookfwd, stm-capability, stm-ants, shootout. J load 1.71 —

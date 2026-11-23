@@ -6,6 +6,7 @@ your worktree), `lanes/README.md` (your rules), `../DESIGN.md` (its "Revised" se
 race-nk LOG entries from "VSF PROBE" onward (`specs/fold-fix/race-nk/LOG.md`).
 
 ## Where it stands (R7)
+
 - `src/vs/core.vs`, section `RACE-NK VSF: THE FLAT MAP` (flat-map? ~line 17456, flat-map->map ~17518): a
   `vs.core/FlatMap` is a struct of two string leaves — CHUNK, an eve EVS1 packed chunk (KMAP root, utf-8 key COL,
   VEC of i64 COL tuples, keys in eve key-byte order), and ORDER, n u32 row indices in the HAMT's own iteration order.
@@ -20,8 +21,10 @@ race-nk LOG entries from "VSF PROBE" onward (`specs/fold-fix/race-nk/LOG.md`).
   (r6-*.out). The R7 landing's own run of them is in `r7/sem/r7-*.out` once the coordinator has run r7-after.sh.
 
 ## The work
+
 Make a FlatMap a full citizen of VS core, so the force is no longer needed for correctness, then drop it for kind
 "flat" (keep the cursor sites — they are the fast path; everything else now reads the FlatMap itself):
+
 1. **Reads, native** (answers equal to the HAMT's, iteration in the ORDER leaf's order so they also equal the HAMT's
    order): count, get (2/3 arity; `-c2-get3` ~3350), contains? (~5488), find (~9118), seq (`prog--seq` ~4927) and so
    first / next / rest / every seq consumer, keys / vals (`prog-h-kv` ~14132, `vs-keys` ~535, `vs-vals` ~546),
@@ -42,6 +45,7 @@ Make a FlatMap a full citizen of VS core, so the force is no longer needed for c
    jit_wasm w6k-emit-key-off) which must be fixed first. Otherwise leave rows as vectors.
 
 ## How to test without a landing (rule 3)
+
 Core changes cannot run until the coordinator links a pair. Test them the way the R7 gate did:
 `specs/fold-fix/race-nk/r7/gen_r7probe.py` builds a program in which core's FlatMap forms are PROGRAM defns (core
 internals called as `vs.core/…`) over the real ROW fold, and runs it with `/home/user/valuescript/bin/vs mesh`
@@ -53,6 +57,7 @@ Watch for JIT-LOOPBOOL (race-nk LOG 2026-11-17; repro `r7/jit-loopbool-repro.vs`
 whose every exit is a comparison answers 0/1 as a Long — spell such exits `(if c true false)`.
 
 ## Done bar
+
 - flatsem extended to every operation in 1–2 (each printed so a difference shows), run as the program reading the
   FlatMap with NO force, and its force-first twin: identical output to each other and to the HAMT program (on R7, the
   twin IS the HAMT program); the three inputs of r7/sem (5 / 50 / 3,000 stations).

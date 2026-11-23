@@ -38,7 +38,7 @@ a call of the new body, is [price:t-edit] (`vs/toolchain/fast-loop` is its recei
    their calls reach the new definition through its Var. `vs/toolchain/fast-loop <dev-image.wasm>` is the loop's receipt
    (a compiler form, a leg-needing compiler form, a leg-needing core form; every answer checked, each edit timed); run it
    when the dev image or the embedder changes. **Not on the fast loop** — take the harvest in step 5 and a probe pair if
-   the change needs a pair: a macro or anything other code is compiled *from* (an inlined fn, a constant, an emitter
+   the change needs a pair: a macro or anything other code is compiled _from_ (an inlined fn, a constant, an emitter
    rule: [price:t-dep] on top), a kernel port (`boot.vs`, `slab_io.vs`, `vars.vs`, `program_runtime.vs`, `closures.vs`),
    and a form the session refuses (`E` row) or the loader refuses (`X` row).
 4. **Run the form's named tests** (`vs test <pattern>`), nothing wider.
@@ -103,15 +103,15 @@ tree or generator file.
 A corpus or kernel change reaches the shipped pair at a landing: the by-form build run once over the merged tree. The
 steps, and nothing else:
 
-| step | when | price |
-|---|---|---|
-| `KERNEL_KEYSTREAM=1 vs/scripts/kernel-rebuild` (the kernel leg; see *The kernel's build mode*) | only when a kernel source changed | [price:kernel-rebuild] |
-| `KERNEL_KEYSTREAM=1 bash vs/scripts/kernel-module-build runtime` (the runtime leg) | when the kernel was rebuilt, or `runtime_module.vs` / `runtime.vs` changed | — |
-| `python3 vs/toolchain/records.py linkstream <root> <stream>` | always | [price:linkstream] |
-| `vs/toolchain/byform-link <work> <stream>` — it builds the template it links over from records first (U4.4 (i): no cut step) | always | [price:link] |
-| `vs/toolchain/byform-land <work> <source-commit>` | always | [price:land] |
-| copy the nine landed files into `vs/src/vs/kernel/wasm/`; settle `vs/.unresolved-callees` (`bash vs/scripts/check-unresolved-callees`) | always | — |
-| `vs test <the change's own test files>` | always | — |
+| step                                                                                                                                   | when                                                                       | price                  |
+| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------- |
+| `KERNEL_KEYSTREAM=1 vs/scripts/kernel-rebuild` (the kernel leg; see _The kernel's build mode_)                                         | only when a kernel source changed                                          | [price:kernel-rebuild] |
+| `KERNEL_KEYSTREAM=1 bash vs/scripts/kernel-module-build runtime` (the runtime leg)                                                     | when the kernel was rebuilt, or `runtime_module.vs` / `runtime.vs` changed | —                      |
+| `python3 vs/toolchain/records.py linkstream <root> <stream>`                                                                           | always                                                                     | [price:linkstream]     |
+| `vs/toolchain/byform-link <work> <stream>` — it builds the template it links over from records first (U4.4 (i): no cut step)           | always                                                                     | [price:link]           |
+| `vs/toolchain/byform-land <work> <source-commit>`                                                                                      | always                                                                     | [price:land]           |
+| copy the nine landed files into `vs/src/vs/kernel/wasm/`; settle `vs/.unresolved-callees` (`bash vs/scripts/check-unresolved-callees`) | always                                                                     | —                      |
+| `vs test <the change's own test files>`                                                                                                | always                                                                     | —                      |
 
 A landing whose change is records only costs [price:landing-records]; one that changes a kernel input costs
 [price:landing-kernel].

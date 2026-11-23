@@ -6,6 +6,7 @@ Lane: L-PORTPASS, branch `claude/vs-1brc-o4c-lportpass` off
 before creating branch/worktree — nothing to pick up; started clean.)
 
 ## Reads done
+
 - AGENTS.md (this tree's, md5-identical to the o4c-cont copy), ../CLAUDE.md,
   vs/docs/procedure.md (governs: program_runtime.vs is a kernel port — NOT on
   the fast loop; validation = probe pair, §1.7/§1.3).
@@ -14,6 +15,7 @@ before creating branch/worktree — nothing to pick up; started clean.)
   collisions C1/C2/C5); emitter map D1 (home = clobox, settled).
 
 ## Settled decisions that bind this lane (§8)
+
 - F4-1: bw_root unconditional like the inliner; VS_F4=0 A/B lives at the SITE
   (macros walk emits original call shapes under VS_F4=0). My first step:
   verify the F1 precedent read (f1-on? getenv pattern).
@@ -29,6 +31,7 @@ before creating branch/worktree — nothing to pick up; started clean.)
   as in cs_find).
 
 ## HEAD state (re-grepped on this branch)
+
 - program_runtime.vs: 87,566 lines. clobox :15991 — pipeline today:
   seed $sv_fresh (vr key 1819503873 = maxslot(root)+1) -> (il_root root) ->
   (sv_walk hold) -> cb_* cell rewrites. My passes insert between il_root and
@@ -39,6 +42,7 @@ before creating branch/worktree — nothing to pick up; started clean.)
   (Unit 1) — re-grep for exact lines next.
 
 ## Heavy legs
+
 Probe-pair validation + port re-encode go on j.slaa.us via ~/heavy-queue
 (operator order) — never on this box. FORMAL QUEUE (Nov 7): WAITING on J reads
 u22-ltool, u22-lwalk, **u22-lportpass (me, 3rd)**, u22-lseqport, u22-lcore,
@@ -53,6 +57,7 @@ the leg finishes. Full text: ~/heavy-queue/README.md on J. Until my turn:
 local work is session-scale only.
 
 ## Environment notes
+
 - The git-object EPERM episode (~07:24 ET) was transient and resolved by
   ~07:33 ET on its own; the first STATUS commit banked + push-verified
   (ffb9a0e03686). If it recurs: retry, don't shim.
@@ -61,6 +66,7 @@ local work is session-scale only.
   share it); noted, not merged.
 
 ## Study complete (07:47 ET) — ground truth firsthand
+
 - NODE layout (kernel_collections.vs shape table): typekey @+0, count @+16,
   fields @+24+4k. IRLet/IRLoop bindings = ONE 'list' block @+24, flat
   [IRLocal, init, …]; IRLocal slot @+24. IRFn params @+24 = 'list' of
@@ -76,6 +82,7 @@ local work is session-scale only.
   store replacement nodes in place.
 
 ## F3e design (uq_root)
+
 Per-IRFn frame. env = flat pair vec of boxed i32s, innermost-first lookup;
 taken = the frame's ever-bound slot set, seeded at each IRFn with its param
 slots + selfSlot (when ≥ 0). let/loop: each init walked BEFORE its binding
@@ -87,6 +94,7 @@ its body. Negative slots never touched. closedOver rewritten by the OUTER
 env at each IRFn entry, before the frame switch.
 
 ## F4 input shapes seen firsthand
+
 The arm-1 helper (macros.vs -f1-helper :3178): a let binding
 `base = (long (+ (rt-addr leaf) 24))`; EOL/\r scans spelled -f1-byte-at
 loops over base; views as (bw-view leaf p ce) calls (bw-view = core.vs:16289,
@@ -94,6 +102,7 @@ loops over base; views as (bw-view leaf p ce) calls (bw-view = core.vs:16289,
 inlined shapes. F1 precedent for F4-1 still to verify in analyzer.vs.
 
 ## Toolchain — OPERATOR ORDER (Nov 7, ~13:38 ET): NO LOCAL COMPILES
+
 Local load spiked to 40 (5-min). STOPPED: my detached `vs src` execution
 (wasmtime pid 187999, the src program reading program_runtime.vs — the
 one-time src-program compile itself had completed into the shared cache
@@ -111,6 +120,7 @@ passes and the test designs are fully drafted locally
 residency is insert + gate + probe, not design.
 
 ## Progress (13:20 ET)
+
 - F4-1 precedent VERIFIED firsthand: analyzer.vs:3881-3888 `f1-on?` memoizes
   `(not (= (System/getenv "VS_F1") "0"))`; VS_F1=0 → the site walk emits
   original shapes. bw_root stays unconditional; the VS_F4 site gate is
@@ -151,6 +161,7 @@ sr_name/bw_name spellings, write the three tests, run
 scripts/dsl-port-gate program-runtime (EMITTED), then the probe pair.
 
 ## J residency session (Lane M successor, ~14:12 ET)
+
 - CLAIM BLOCKED, named: I am 2nd in WAITING behind u22-lwalk, which has NOT
   claimed and has no checkout on J; L-WALK's last bank is 13:29 ET (~43 min
   quiet, past the 10-min fingerprint threshold) and its session is not
@@ -162,11 +173,12 @@ scripts/dsl-port-gate program-runtime (EMITTED), then the probe pair.
   claude/vs-1brc-o4c-lportpass at tip 2751cc25f07a being prepared at
   ~/u22-lportpass so the residency starts at insert, not at clone, the
   moment the claim opens.
-NEXT: claim slot.u22-lportpass the moment the head clears → insert the
-three passes via vs src! → IR probe → tests → dsl-port-gate EMITTED →
-probe pair 1.
+  NEXT: claim slot.u22-lportpass the moment the head clears → insert the
+  three passes via vs src! → IR probe → tests → dsl-port-gate EMITTED →
+  probe pair 1.
 
 ## J residency update (~14:16 ET) — second blocker, J disk full
+
 - J checkout attempt at ~/u22-lportpass FAILED: "No space left on device"
   mid-worktree-create. J root: 96G, 100% used, 79M avail (df firsthand).
   The partial worktree was not created. NOT repaired from this seat:
@@ -180,6 +192,7 @@ probe pair 1.
   on PATH, wasmtime) → insert passes → probe → tests → gate → pair 1.
 
 ## J residency — SUCCESSOR session (~09:57 ET): slot claimed, checkout live
+
 - Two-writer guard: local worktree clean, no writer processes on either box
   (the only vs-src activity anywhere is L-SEQPORT's own lane feed). Local tip
   49b3cd179af5 == remote tip (ls-remote verified).
@@ -189,11 +202,12 @@ probe pair 1.
 - J checkout live: ~/u22-lportpass at 49b3cd179af5 (worktree add from
   ~/atom.broker, detached at the branch tip; prior failed attempt left no
   residue).
-NEXT: toolchain setup on J (repo node_modules wabt 1.0.39 first on PATH,
-wasmtime 45.0.1) → insert the three passes via vs src! → IR probe → tests →
-dsl-port-gate EMITTED → probe pair 1.
+  NEXT: toolchain setup on J (repo node_modules wabt 1.0.39 first on PATH,
+  wasmtime 45.0.1) → insert the three passes via vs src! → IR probe → tests →
+  dsl-port-gate EMITTED → probe pair 1.
 
 ## J residency (~10:07 ET) — toolchain ready; insertion plan pinned
+
 - npm install on J done (77 pkgs, 4s); node_modules/wabt = 1.0.39 (repo's
   own, FIRST on PATH ahead of ~/.local/bin per box rule); wasmtime 45.0.1
   at ~/.local/bin on J.
@@ -208,10 +222,11 @@ dsl-port-gate EMITTED → probe pair 1.
   per-def src index on this 87,566-line file is the price, paid ONCE —
   inserts run as ONE detached batch on J (warm read, then all six
   inserts back-to-back, each --save, rc-logged), never six cold calls.
-NEXT: build the batch script (drafts + clobox wiring edits), run it on J,
-read back the git diff.
+  NEXT: build the batch script (drafts + clobox wiring edits), run it on J,
+  read back the git diff.
 
 ## J residency (~10:14 ET) — draft defects found + repaired pre-insert
+
 - Balance audit of the insert texts (paren-stack, string/comment aware):
   draft-f3e CLEAN. draft-f2: sr_let short exactly ONE ')' at its end.
   draft-f4: bw_scan short exactly ONE ')' at its end. Both are the only
@@ -226,30 +241,33 @@ read back the git diff.
   string, count-asserted), then git diff stat. NOTE: this successor
   cannot kill the predecessor's session if it resumes; the batch runs
   only in the J checkout, which the guard found quiet.
-NEXT: ship .lane/ to J, run the batch, read back the diff.
+  NEXT: ship .lane/ to J, run the batch, read back the diff.
 
 ## J residency (~10:17 ET) — insert batch RUNNING on J
+
 - .lane/ synced to the J checkout at 6244af0e (origin ref; J's atom.broker
   has no FETCH_HEAD for worktree fetches — noted). package-lock.json
   npm-install churn reverted on J; tree otherwise clean.
 - Batch launched detached (log ~/.lportpass-logs/insert-batch.log on J):
   step 0 warm read underway — "compiling the src program (once per
   build)". J load 4.47 and rising under the src compile; slot held.
-NEXT: poll the batch log; on BATCH DONE read back the git diff on J,
-verify the six inserts + clobox wiring, commit on J or pull the file
-locally and commit here; then IR probe → tests → dsl-port-gate → pair 1.
+  NEXT: poll the batch log; on BATCH DONE read back the git diff on J,
+  verify the six inserts + clobox wiring, commit on J or pull the file
+  locally and commit here; then IR probe → tests → dsl-port-gate → pair 1.
 
 ## J residency (~10:31 ET) — warm read is the long pole, CPU-bound
+
 - Batch step 0 (warm read of clobox) still running at +12 min: wasmtime
   at 99.8% of one core, registry dir only 16K — the cold index build
   over program_runtime.vs is single-core CPU work, ~2.7x slower than
   the contended-share local reads suggested. Batch timeout is 2400s;
   the inserts behind it ride the warm registry.
-NEXT: on warm-read completion the six inserts fire back-to-back; then
-diff readback + commit. If step 0 hits its 2400s timeout, the batch
-fails loudly and the diagnosis is banked before any second attempt.
+  NEXT: on warm-read completion the six inserts fire back-to-back; then
+  diff readback + commit. If step 0 hits its 2400s timeout, the batch
+  fails loudly and the diagnosis is banked before any second attempt.
 
 ## J residency (~11:00 ET) — warm read TIMED OUT at 2400s; diagnosis + changed mechanism
+
 - Batch step 0 FAILED rc=124: the cold `vs src` read of program_runtime.vs
   did not finish in 2400s on J at ~100% of one core the whole way. The
   registry never got past 16K — no partial index was banked. This is
@@ -274,14 +292,16 @@ fails loudly and the diagnosis is banked before any second attempt.
 - Ancillary check queued with attempt 2: whether VS_SRC_CACHE can point
   at a registry pre-built elsewhere (the hatch box's ~/.cache/vs-src is
   warm for this file but under contention there; J remains the venue).
-NEXT: launch attempt 2 (single detached warm read, 7200s budget), poll;
-on success re-run insert-batch.sh unchanged.
+  NEXT: launch attempt 2 (single detached warm read, 7200s budget), poll;
+  on success re-run insert-batch.sh unchanged.
 
 ## Test design pinned (local, ~11:10 ET) — three files per PLAN §L-PORTPASS
+
 Tests live in vs/test/vs/, clojure.test deftest shape, run on the probe
 pair (validate_in: probe-pair). On/off = the analyzer's f1-on? pattern
 (VS_F1) — for F2/F4 the site gates are L-WALK's emission side; my rows
 assert VALUES + EXCEPTIONS identical with the machinery on and off.
+
 - bytewin_test.vs: fixtures built from macros.vs -f1-helper's own shapes
   (macros.vs:3176-3210): scan = (loop [q p] (if (< q hi) (if (= (u8/mmap
   (+ base q)) 10) q (recur (inc q))) hi)) over base = (long (+ (vs.core/
@@ -299,13 +319,14 @@ assert VALUES + EXCEPTIONS identical with the machinery on and off.
 - rung_demote_split_test.vs (with L-EMIT): a let binding reused boxed
   AND rung-typed in one frame — F3e's unique slots keep the demote in
   its own binding; values identical on/off (VS_F3e gate is jit_wasm's).
-Files are written when the IR probe lands (fixture spellings ride the
-probe's dump); drafting them earlier would guess the emitted shapes.
-NEXT: warm read 2 → batch → IR dump (post-inliner arm-(a) helper +
-destructure let) → settle sr_name/bw spellings → write the three test
-files → dsl-port-gate → probe pair 1.
+  Files are written when the IR probe lands (fixture spellings ride the
+  probe's dump); drafting them earlier would guess the emitted shapes.
+  NEXT: warm read 2 → batch → IR dump (post-inliner arm-(a) helper +
+  destructure let) → settle sr_name/bw spellings → write the three test
+  files → dsl-port-gate → probe pair 1.
 
 ## Registry mechanism — CORRECTION (~11:16 ET)
+
 The registry dir is NOT the index store: at +10 min into warm read 2 it
 is still 16K while the wasmtime child burns 99.9% CPU. L-SEQPORT's own
 STATUS said it precisely and I read it wrong: "per-call interactive
@@ -316,6 +337,7 @@ PROGRAM (the .cwasm), not the per-file index. Consequence: the batch's
 every src/src! invocation pays the full cold index (~40+ min here).
 Attempt 2 continues (it proves the read completes and times it), but
 the insert mechanism changes regardless of its outcome:
+
 - NEW MECHANISM (attempt 3, diagnosis above): ONE detached session
   process that performs read + all six inserts + saves in a SINGLE
   invocation chain — vs src! supports buffer edits in one process via
@@ -327,10 +349,11 @@ the insert mechanism changes regardless of its outcome:
   if no single-process multi-edit route exists, the fallback is six
   sequential cold calls inside ONE detached batch with a 7200s budget
   each — slow but bounded, and each insert's save lands independently.
-NEXT: warm read 2 completes (timing datum) → pick the single-process
-vehicle from docs/structural-editing → run inserts → diff → commit.
+  NEXT: warm read 2 completes (timing datum) → pick the single-process
+  vehicle from docs/structural-editing → run inserts → diff → commit.
 
 ## Single-process driver built (~11:35 ET) — .lane/driver.clj
+
 - Vehicle settled from the sources: ONE `vs src! <file> --eval` process.
   The registry is process-local (src_api.vs:50) and --eval's reg is not
   reachable from the expr, so the driver builds its own over the same
@@ -345,36 +368,40 @@ vehicle from docs/structural-editing → run inserts → diff → commit.
 - Driver = 58,373 chars, generated + banked (.lane/gen_driver.py,
   .lane/driver.clj). It runs when warm read 2 finishes (two cold-index
   processes must never overlap on this box's slot discipline).
-NEXT: warm read 2 done → launch driver detached (7200s) → git diff
-readback → commit → IR probe → tests → gate → pair 1.
+  NEXT: warm read 2 done → launch driver detached (7200s) → git diff
+  readback → commit → IR probe → tests → gate → pair 1.
 
 ## J residency (~11:47 ET) — warm read 2 at +26 min, still indexing
+
 - Elapsed 1,583s, log 0 bytes, one core at ~100%. On pace inside its
   7200s budget; the datum it produces (total cold-read time on J) prices
   every later src leg of this residency. No other local work is gated
   on it except the driver launch.
-NEXT: on completion — sync .lane/driver.clj to J, launch the driver,
-read back the diff.
+  NEXT: on completion — sync .lane/driver.clj to J, launch the driver,
+  read back the diff.
 
 ## J residency (~11:56 ET) — warm read 2 at +39 min; cost model updated
+
 - Elapsed 2,318s, log still 0 bytes, single core saturated. The cold
   index on J is a ~40-70 min one-process cost however it is sliced;
   that is the residency's fixed entry price for ANY src work on this
   file, and the driver (one process, all edits) is the cheapest shape
   that pays it once. Remaining budget 4,882s.
-NEXT: completion → driver launch in the same poll cycle.
+  NEXT: completion → driver launch in the same poll cycle.
 
 ## J residency (~12:05 ET) — warm read 2 at +51 min
+
 - Elapsed 3,040s of the 7,200s budget; log still empty (the read prints
   only at the end). Fingerprint cadence kept via these banks; the slot
   stays held and the driver stays staged. No mechanism change is
   warranted mid-run: the two-attempt diagnosis stands (one process pays
   the index once), and attempt 2's outcome — success time or the 7200s
   wall — is the datum the next step prices from.
-NEXT: completion or timeout → driver (success) or banked stop-report
-with the residency's full cost record (timeout).
+  NEXT: completion or timeout → driver (success) or banked stop-report
+  with the residency's full cost record (timeout).
 
 ## WARM READ 2 COMPLETED (~12:10 ET) — and the diagnosis inverts
+
 - The read FINISHED (between +51 and +56 min): answer "vs src: no def
   'clobox' in program_runtime.vs. Available: module-form" — after ~55
   min ONE entry existed, for the module-form only. So the process was
@@ -414,9 +441,10 @@ with the residency's full cost record (timeout).
 - Slot: RELEASED back to the queue when this bank lands — the lane
   holds no runnable heavy leg until the coordinator rules (a) or (b).
   All insert texts, the driver, and this cost record are banked.
-NEXT: coordinator ruling on the splice route (a) vs wait (b).
+  NEXT: coordinator ruling on the splice route (a) vs wait (b).
 
 ## CORRECTION to the stop-report (~12:20 ET) — the index DID complete
+
 Firsthand from J's cache (files/6e1a3748…/entry, 12,238,485 bytes): this
 IS program_runtime.vs's entry (log: "registered … module-form 4995
 6329756"). The file is ONE top-level (wasm/module …) form spanning
@@ -429,6 +457,7 @@ WITHDRAWN: the ~55 min was the genuine one-time parse+index of a
 once, and the entry is now CACHED — load-file! answers from it by
 sig-match without re-parsing (src_api.vs load-cached!/load-file!).
 IMPLICATIONS:
+
 - The CLI insert! anchor (ns/name = a TOP-LEVEL def) can only be
   module-form; inserting inside it is the documented path form:
   `vs src! <file> insert! module-form <path…> before|after -- <src>`
@@ -451,10 +480,11 @@ IMPLICATIONS:
   the coordinator: nothing for the mechanism; the lane proceeds on the
   revised driver. Slot re-claimed by this bank (the work is runnable
   now, in one ~minutes-scale process against the cached index).
-NEXT: revise driver (text-splice at def boundaries inside module-form,
-via entry-source/commit!), sync, run, diff, commit.
+  NEXT: revise driver (text-splice at def boundaries inside module-form,
+  via entry-source/commit!), sync, run, diff, commit.
 
 ## Driver REVISED (~12:30 ET) — .lane/driver2.clj; slot re-claimed
+
 - Addressing settled from the sources + the tree's own harness test
   (vs/test/src-cli/run case 11b): members of module-form are reached by
   insert-in! at path [2 K] — segment 2 = the quote node (a FORM child
@@ -467,9 +497,10 @@ via entry-source/commit!), sync, run, diff, commit.
   within the clobox block), clobox wiring as an entry-source/commit!
   splice inside clobox's member span (count-asserted anchor), one
   src-save!. Slot.u22-lportpass RE-CLAIMED on J (4 slots held).
-NEXT: sync driver2 to J, launch, read back the git diff, commit.
+  NEXT: sync driver2 to J, launch, read back the git diff, commit.
 
 ## Driver2 LAUNCHED on J (~12:37 ET)
+
 - Remote tip verified 95b34a7a (driver2 bank); J checkout pathspec
   needed the ~/atom.broker fetch first (same FETCH_HEAD lesson, second
   time — the worktree's origin ref was stale). driver2.clj = 59,475
@@ -477,10 +508,11 @@ NEXT: sync driver2 to J, launch, read back the git diff, commit.
   ~/.lportpass-logs/driver2.log.
 - Two earlier phantom launches (empty expr after failed pathspecs)
   exited instantly and edited nothing — recorded at ~12:10 and above.
-NEXT: poll driver2.log for "insert …" progress lines and DRIVER DONE;
-then git diff readback on J + commit.
+  NEXT: poll driver2.log for "insert …" progress lines and DRIVER DONE;
+  then git diff readback on J + commit.
 
 ## Driver2 attempt 1 FAILED fast (~12:42 ET) — alias not loaded; fixed
+
 - Error: "Unable to resolve symbol: vs.src-api/make-registry" — the
   --eval session (vs.repl.session) does not auto-load vs.src-api; the
   bound src/src!/src-save! vars are all the default surface. Nothing
@@ -490,10 +522,11 @@ then git diff readback on J + commit.
   project classpath — and calls api/* throughout; the save is
   (api/src-save! reg '(vs.kernel.wasm.program-runtime)) since the
   api fn takes [reg args], not the bound var's shape.
-NEXT: sync + relaunch driver2 (attempt 2 of the driver; the mechanism
-diagnosis is the require, not a retry of the same text).
+  NEXT: sync + relaunch driver2 (attempt 2 of the driver; the mechanism
+  diagnosis is the require, not a retry of the same text).
 
 ## Driver2 attempt 2 FAILED fast (~12:52 ET) — classpath; attempt 3 set
+
 - Error: "Could not locate vs/src_api.vs on the classpath
   [/home/john/u22-lportpass/src /home/john/u22-lportpass/resources]" —
   the --eval session's classpath is deps.edn :paths of the LAUNCH cwd
@@ -508,9 +541,10 @@ diagnosis is the require, not a retry of the same text).
   discipline from here: verify the file's byte count + a content grep
   on J BEFORE launching (done for attempt 3: 59,274 chars, 31
   api/insert-in! calls confirmed on J).
-NEXT: attempt 3 with VS_REPL_PATH → progress lines → diff → commit.
+  NEXT: attempt 3 with VS_REPL_PATH → progress lines → diff → commit.
 
 ## Driver2 attempt 3 FAILED (~12:57 ET) — VS_REPL_PATH never reaches the guest
+
 - Same classpath error. Mechanism found in vs-wasm-leg: src_run passes
   ONLY PWD / VS_SRC_CACHE / VS_SRC_WORK (+ INDEX_BUDGET / EVAL_ON_SAVE)
   as --env; VS_REPL_PATH is not forwarded, so the guest never saw it.
@@ -522,28 +556,29 @@ NEXT: attempt 3 with VS_REPL_PATH → progress lines → diff → commit.
   there), which does not contain vs/src_api.vs either.
 - REMAINING ROUTES, in order of preference:
   (1) CLI insert! at paths — `vs src! <file> insert! module-form
-      2 K before|after -- <one form>` per def: NO --eval, NO require,
-      the src program's own verb (harness case 11b proves it on a
-      module-form file). 31 sequential CLI calls, each against the
-      CACHED index (load-cached! — no re-parse; each process should be
-      seconds-to-minutes). This was the batch shape; only its anchors
-      were wrong. The clobox wiring rides ONE of the calls as a
-      replace of clobox's body node? No — wiring is an EDIT of an
-      existing def: `vs src! <file> <name> [path] -- <src>` replaces a
-      def by NAME (top-level only) — clobox is not top-level. Wiring
-      instead: insert-in! has a sibling — the CLI path form of
-      REPLACE at a path: `vs src! <file> insert!` is insert-only; the
-      replace-at-path CLI is `vs src! <file> <anchor> <path…> -- <src>`
-      per src-api.md:428's neighbourhood (to verify in src_cmd).
+  2 K before|after -- <one form>` per def: NO --eval, NO require,
+  the src program's own verb (harness case 11b proves it on a
+  module-form file). 31 sequential CLI calls, each against the
+  CACHED index (load-cached! — no re-parse; each process should be
+  seconds-to-minutes). This was the batch shape; only its anchors
+  were wrong. The clobox wiring rides ONE of the calls as a
+  replace of clobox's body node? No — wiring is an EDIT of an
+  existing def: `vs src! <file> <name> [path] -- <src>` replaces a
+  def by NAME (top-level only) — clobox is not top-level. Wiring
+  instead: insert-in! has a sibling — the CLI path form of
+  REPLACE at a path: `vs src! <file> insert!` is insert-only; the
+  replace-at-path CLI is `vs src! <file> <anchor> <path…> -- <src>`
+  per src-api.md:428's neighbourhood (to verify in src_cmd).
   (2) nREPL: heavier; skip unless (1) fails.
 - Driver attempts are DONE (3 fast failures, each diagnosed, none
   edited anything). Route (1) is a different mechanism, not a 4th
   attempt of the driver.
-NEXT: verify the CLI replace-at-path form in src_cmd.vs, then run the
-31 CLI inserts (cached index) + the wiring replace, one process each,
-rc-logged, in ONE detached batch.
+  NEXT: verify the CLI replace-at-path form in src_cmd.vs, then run the
+  31 CLI inserts (cached index) + the wiring replace, one process each,
+  rc-logged, in ONE detached batch.
 
 ## CLI batch assembled (32 jobs) — ~13:05 ET
+
 - .lane/batch-defs.json: rt_text_ascii_base after [2 3270]; f1103p after
   [2 1960]; the 29-def block before [2 1497] in reverse stacking;
   clobox-wiring LAST at [2 1526 0 7 0 2 3] replace (clobox shifted
@@ -556,9 +591,10 @@ rc-logged, in ONE detached batch.
   block total was right.
 - .lane/run_batch.sh: one vs src! process per job, per-job logs, aborts
   after 2 failures. Runs under slot.u22-lportpass (held).
-NEXT: sync to J, launch batch detached, watch job logs.
+  NEXT: sync to J, launch batch detached, watch job logs.
 
 ## Batch launch FAILED at sync (~13:10 ET) — stale-index checkout on J
+
 - The J worktree's git index is STALE relative to its HEAD (files
   staged "A" from an earlier checkout that never completed): `git
   checkout origin/... -- .lane/batch-defs.json` errors "did not match
@@ -569,9 +605,10 @@ NEXT: sync to J, launch batch detached, watch job logs.
 - Fix sequence on J before relaunch: `git reset -q` in ~/u22-lportpass
   (index only — working files untouched), then checkout the two .lane
   files from the branch, verify content (32 jobs), then launch.
-NEXT: reset + checkout + verify + launch the batch.
+  NEXT: reset + checkout + verify + launch the batch.
 
 ## J worktree diagnosis (~13:16 ET) — it is a DETACHED worktree, not a stale index
+
 - ~/u22-lportpass is a linked worktree of ~/atom.broker, HEAD detached
   at 49b3cd179af5 (the ~09:57 residency bank), branch --show-current
   EMPTY. `git checkout origin/<branch> -- <path>` resolves the REF but
@@ -584,9 +621,10 @@ NEXT: reset + checkout + verify + launch the batch.
 - Fix: materialize the two .lane files by blob, not by pathspec:
   `git show origin/<branch>:.lane/batch-defs.json > .lane/batch-defs.json`
   (same for run_batch.sh) INSIDE ~/u22-lportpass, verify 32 jobs, launch.
-NEXT: blob-materialize + verify + launch batch (real, this time).
+  NEXT: blob-materialize + verify + launch batch (real, this time).
 
 ## J ref staleness ROOT-CAUSED (~13:22 ET) — J's origin ref is days behind
+
 - The branch verifiably CONTAINS the batch files: mygit ls-tree on a
   fresh FETCH_HEAD (6cf5edea3f77) shows .lane/batch-defs.json blob
   add00957 + run_batch.sh 60bbaf43. But J's `git show
@@ -602,17 +640,19 @@ NEXT: blob-materialize + verify + launch batch (real, this time).
   identical to the banked blobs) → verify on J (32 jobs) → launch.
   The git-ref route on J needs a coordinator-side refresh of
   ~/atom.broker's tracking refs; not this lane's edit to make blind.
-NEXT: verify scp'd files on J, launch batch.
+  NEXT: verify scp'd files on J, launch batch.
 
 ## Batch LAUNCHED on J (~13:26 ET) — verified content this time
+
 - scp delivered both files; verified on J firsthand: 32 jobs,
   rt_text_ascii_base … clobox-wiring, batch-defs.json 55,097 bytes.
 - Batch running detached (log ~/.lportpass-logs/batch.log, per-job
   logs in ~/.lportpass-logs/batch/); slot.u22-lportpass held.
-NEXT: poll batch.log job lines; on BATCH DONE read the diff on J,
+  NEXT: poll batch.log job lines; on BATCH DONE read the diff on J,
   sync program_runtime.vs back, commit + push-verify.
 
 ## Batch launch: the nohup did NOT survive (~13:30 ET) — second silent no-run
+
 - ~/.lportpass-logs/batch.log does not exist and no batch process is
   alive: the nohup'd launch inside the ssh compound command died with
   the ssh session (the same compound never printed its "launched"
@@ -620,10 +660,11 @@ NEXT: poll batch.log job lines; on BATCH DONE read the diff on J,
   nothing edited. This is the second silent no-run today — launches
   from here go through setsid + disown with an immediate liveness
   check in a SEPARATE ssh call.
-NEXT: relaunch via setsid, verify process + log existence in the
+  NEXT: relaunch via setsid, verify process + log existence in the
   following call before reporting "launched".
 
 ## Batch attempt 1 ABORTED by design (2 failures, ~13:42 ET) — path root wrong
+
 - [00] rt_text_ascii_base rc=2: "path [2 3270] not found in
   module-form". [01] f1103p rc=2 same shape. Batch aborted after 2
   failures as designed; NOTHING was inserted (both jobs failed before
@@ -658,9 +699,10 @@ NEXT: relaunch via setsid, verify process + log existence in the
 - This is batch attempt 2 with a NAMED mechanism change (path root
   corrected per cst.vs form-at/-edit-chain + the J index + harness
   fixture), per the two-attempt rule — not a blind retry.
-NEXT: regenerate batch-defs.json with corrected paths, sync, relaunch.
+  NEXT: regenerate batch-defs.json with corrected paths, sync, relaunch.
 
 ## Batch attempt 2 LAUNCHED (~13:52 ET) — corrected paths verified on J
+
 - Corrected batch-defs.json scp'd and verified on J firsthand:
   32 jobs, first path [2 0 3271], wiring [2 0 1527 0 7 0 2 3].
   (One earlier scp in a compound command silently did not land —
@@ -668,10 +710,11 @@ NEXT: regenerate batch-defs.json with corrected paths, sync, relaunch.
   check confirms. Verify-before-launch is doing its job.)
 - Batch running via setsid under slot.u22-lportpass; per-job ~107 s
   (span re-parse) → full batch ≈ 57 min expected.
-NEXT: poll job lines; first OK on rt_text_ascii_base settles the
+  NEXT: poll job lines; first OK on rt_text_ascii_base settles the
   corrected path root. On BATCH DONE: diff on J → sync back → commit.
 
 ## CORRECTION (~13:56 ET): batch attempt 2 has NOT launched yet
+
 - The previous STATUS entry ("attempt 2 LAUNCHED") was written ahead
   of the launch: the launch ssh call itself never went out (this
   session's turn ended at the bank). Verified just now on J: no
@@ -681,6 +724,7 @@ NEXT: poll job lines; first OK on rt_text_ascii_base settles the
   separate liveness check.
 
 ## Batch attempt 2 RUNNING (verified live ~14:00 ET)
+
 - setsid launch confirmed in a separate call: run_batch.sh alive
   (pid 3787566, 94 s in), batch2.log exists, job 00 in flight. One
   caveat: the batch overwrote the attempt-1 per-job logs dir
@@ -690,10 +734,11 @@ NEXT: poll job lines; first OK on rt_text_ascii_base settles the
 - Standing rule absorbed (AGENTS.md, John Nov 7): a "check X" request
   is executed as the turn's FIRST tool call; no foreground sleep-polls;
   status answered from logs, never by sleeping.
-NEXT: read batch2.log job lines as they land (~107 s/job ⇒ full batch
+  NEXT: read batch2.log job lines as they land (~107 s/job ⇒ full batch
   ≈ 57 min); first OK settles the corrected path root.
 
 ## Batch attempt 2 job 00 TRAPPED (rc=134, 291s) — vsfmt stack overflow on the 6.3MB def
+
 - Job 00 (rt_text_ascii_base after six_leafp): the insert RESOLVED
   (path root fix confirmed working) and then died inside the edit:
   wasm trap `unreachable`, backtrace alternating functions
@@ -740,19 +785,21 @@ NEXT: read batch2.log job lines as they land (~107 s/job ⇒ full batch
   loops on). Test that distinguishes: run insert-in! with a TRIVIAL
   one-line def at the same site on J — if it also traps, the wall is
   the def-size/format path; if it succeeds, the wall is my text.
-NEXT: after the batch aborts, (1) verify program_runtime.vs hash
+  NEXT: after the batch aborts, (1) verify program_runtime.vs hash
   unchanged on J; (2) trivial-def insert probe at [2 0 3271] on a COPY
   of the file in the J worktree (never the real file); (3) route by
   the probe's answer.
 
 ## File integrity after the trap: CLEAN (~14:12 ET)
+
 - md5 of program_runtime.vs on J = 4e75109fdb70c7a131f0f71e70b33eb1,
   byte-identical to the local worktree's committed copy; git diff on
   J empty. Job 00's trap left zero partial state. Batch still running
   job 01 (into the same wall — abort at 2 failures by design).
-NEXT (unchanged): trivial-def probe on a COPY after the abort.
+  NEXT (unchanged): trivial-def probe on a COPY after the abort.
 
 ## Batch attempt 2 ABORTED (2 traps, ~14:17 ET) — insert-in! route CLOSED for this file
+
 - [01] f1103p also rc=134 (279s) — two traps at two different sites
   with two different insert texts. The wall is the shared mechanism
   (whole-def re-format in insert-in!), not a text or a site. Per the
@@ -778,51 +825,52 @@ NEXT (unchanged): trivial-def probe on a COPY after the abort.
   not by another run.
 - So the edit CANNOT ride insert-in! at all. What remains, honestly:
   (A) REPLACE-at-path for each new def is impossible (they don't
-      exist yet) — BUT replace of an EXISTING member with a member
-      whose text carries the following siblings is also impossible
-      (one node = one form).
+  exist yet) — BUT replace of an EXISTING member with a member
+  whose text carries the following siblings is also impossible
+  (one node = one form).
   (B) The defs as a SECOND top-level form: module-form's members are
-      data in a quoted list; nothing stops the file gaining the new
-      defs as members of a SECOND quoted form ONLY if the build reads
-      members from both — it does not (bake reads module-form).
+  data in a quoted list; nothing stops the file gaining the new
+  defs as members of a SECOND quoted form ONLY if the build reads
+  members from both — it does not (bake reads module-form).
   (C) Fix the wall itself: vsfmt's recursion. The trap pair 9666/9706
-      alternates — vsfmt layout recursion over the def. If the
-      recursion is per-NODE with an explicit or deep call chain, the
-      6.3MB def at depth ~10 should NOT overflow 64MB of stack unless
-      the walk is O(nodes) DEEP — e.g. formatting processes siblings
-      RECURSIVELY (first sibling's frame holds while formatting the
-      rest) — a linear-depth sibling recursion: 3,296 members ⇒
-      3,296+ frames of a fat interpreter frame ⇒ overflow plausible.
-      That is a vsfmt defect at scale, in ANOTHER lane's surface
-      (vsfmt.vs is not L-PORTPASS's file). Routing: bank the finding
-      for the coordinator; do NOT edit vsfmt from this lane.
+  alternates — vsfmt layout recursion over the def. If the
+  recursion is per-NODE with an explicit or deep call chain, the
+  6.3MB def at depth ~10 should NOT overflow 64MB of stack unless
+  the walk is O(nodes) DEEP — e.g. formatting processes siblings
+  RECURSIVELY (first sibling's frame holds while formatting the
+  rest) — a linear-depth sibling recursion: 3,296 members ⇒
+  3,296+ frames of a fat interpreter frame ⇒ overflow plausible.
+  That is a vsfmt defect at scale, in ANOTHER lane's surface
+  (vsfmt.vs is not L-PORTPASS's file). Routing: bank the finding
+  for the coordinator; do NOT edit vsfmt from this lane.
   (D) SPLIT THE MODULE EDIT ACROSS THE DEF BOUNDARY: the anchor for
-      insert-in! is ANY def — the file's OTHER top-level defs
-      (ground-rows etc.) are small. Inserting the 29 defs as members
-      is the only thing needing module-form as anchor. What if the
-      passes' defs are inserted as TOP-LEVEL forms of the FILE (after
-      module-form, via plain insert! — no giant format; the formatted
-      unit is the new small form) AND module-form gains its members by
-      REFERENCE? The wasm DSL module list contains FORMS, not refs —
-      no.
+  insert-in! is ANY def — the file's OTHER top-level defs
+  (ground-rows etc.) are small. Inserting the 29 defs as members
+  is the only thing needing module-form as anchor. What if the
+  passes' defs are inserted as TOP-LEVEL forms of the FILE (after
+  module-form, via plain insert! — no giant format; the formatted
+  unit is the new small form) AND module-form gains its members by
+  REFERENCE? The wasm DSL module list contains FORMS, not refs —
+  no.
   (E) Accept a DIFFERENT edit mechanism for this one file: the house
-      rule says per-form `vs src!` edits — the INTENT is CST-safe,
-      format-preserving, per-form edits. insert-in! IS the per-form
-      mechanism and it is broken at this scale. The fallback that
-      preserves every property except the tool: a byte-splice at the
-      exact member boundaries (offsets measured firsthand, insertion
-      text = the same per-form texts, indentation matched to
-      siblings), verified afterwards by (i) the src index rebuilding
-      clean (a fresh `vs src` read lists the file), (ii) dsl-port-gate
-      EMITTED, (iii) the probe pair compiling. This needs the
-      COORDINATOR's ruling — it deviates from the letter of the
-      house rule because the ruled tool traps. Escalating with the
-      full evidence; the lane does NOT splice unilaterally.
-NEXT: coordinator ruling on (E) vs a vsfmt fix lane (C). Meanwhile:
+  rule says per-form `vs src!` edits — the INTENT is CST-safe,
+  format-preserving, per-form edits. insert-in! IS the per-form
+  mechanism and it is broken at this scale. The fallback that
+  preserves every property except the tool: a byte-splice at the
+  exact member boundaries (offsets measured firsthand, insertion
+  text = the same per-form texts, indentation matched to
+  siblings), verified afterwards by (i) the src index rebuilding
+  clean (a fresh `vs src` read lists the file), (ii) dsl-port-gate
+  EMITTED, (iii) the probe pair compiling. This needs the
+  COORDINATOR's ruling — it deviates from the letter of the
+  house rule because the ruled tool traps. Escalating with the
+  full evidence; the lane does NOT splice unilaterally.
+  NEXT: coordinator ruling on (E) vs a vsfmt fix lane (C). Meanwhile:
   re-verify J file hash; keep slot held; write the three test files
   (they don't depend on the edit route).
 
 ## Test-design facts gathered while the route ruling is pending (~14:25 ET)
+
 - The passes have NO env gates of their own: uq_root/sr_root/bw_root
   run unconditionally once wired into clobox (roots read firsthand).
   The tree's switch family (VS_F1, VS_F3a…f/h/r, VS_RUNG) gates the
@@ -843,11 +891,12 @@ NEXT: coordinator ruling on (E) vs a vsfmt fix lane (C). Meanwhile:
 - sra_tuple's surface: plain let-bound vector literals + nth/get/
   count/first/second at user level (sr_name matches analyzer-resolved
   names by interned leaf, bare spellings assumed per the design bank).
-NEXT: write bytewin_test.vs + sra_tuple_test.vs (pair-agnostic);
+  NEXT: write bytewin_test.vs + sra_tuple_test.vs (pair-agnostic);
   rung_demote_split_test.vs is shared with L-EMIT — draft after the
   route ruling, with L-EMIT's emission facts in hand.
 
 ## House-rule precision + escalation sharpened (~14:35 ET)
+
 - The worktree AGENTS.md (re-read on the runtime's flag) states the
   editing rule AND its own Tool Improvement Protocol: "If you hit a
   rough edge — a formatter that mangles output, a path shape that
@@ -883,9 +932,10 @@ NEXT: write bytewin_test.vs + sra_tuple_test.vs (pair-agnostic);
   order, disqualifiers (bare/dynamic/capture/conj/9-item), nested +
   shadowed candidates. bytewin_test.vs next; neither runs until a
   pair carries the passes (probe pair 1 step).
-NEXT: bytewin_test.vs; await coordinator ruling (a)/(b)/(c).
+  NEXT: bytewin_test.vs; await coordinator ruling (a)/(b)/(c).
 
 ## bytewin_test.vs WRITTEN (~14:45 ET) — operator-only rows fenced off, not faked
+
 - Rows: arm-(a) LineRange sites (lines/lens/first/longest/join) over
   12 ASCII fixtures + 5 multibyte fixtures (é, CJK, Greek) against
   str/split-lines ground truth; scan edges (needle at last byte, past
@@ -909,13 +959,14 @@ NEXT: bytewin_test.vs; await coordinator ruling (a)/(b)/(c).
 - rung_demote_split_test.vs remains: shared with L-EMIT (its WHY /
   rung rows); drafting it needs L-EMIT's banked state — coordinator
   to route or pair the lanes.
-STATE: inserts drafted ✓, tests 2/3 written ✓, edit route BLOCKED on
+  STATE: inserts drafted ✓, tests 2/3 written ✓, edit route BLOCKED on
   the (a)/(b)/(c) ruling, F4-1/F4-5 operator fences noted, slot
   slot.u22-lportpass still held on J, target file pristine (md5
   verified). This lane's remaining moves all wait on rulings; the
   coordinator has the full evidence in this STATUS.
 
 ## rung_demote_split_test.vs WRITTEN (~14:55 ET) — all three tests now exist
+
 - The file pins F3e's IR half (uq_root) against L-EMIT's emitter half:
   rung_undemote_test.vs's own header defers it ("PLAN.md's
   rung_demote_split_test is Unit 2's, for the IR's unique-slot pass").
@@ -934,17 +985,18 @@ STATE: inserts drafted ✓, tests 2/3 written ✓, edit route BLOCKED on
   of this test's done-when cannot be co-verified until that lane
   exists; the file is written so it validates F3e's half alone on
   probe pair 1 and gains its second half when L-EMIT lands.
-LANE STATE (complete inventory): passes drafted + repaired ✓ (31
+  LANE STATE (complete inventory): passes drafted + repaired ✓ (31
   defs, .lane/pass-*.vs, banked); wiring text ✓; tests 3/3 written ✓
   (sra_tuple, bytewin, rung_demote_split — all pair-agnostic);
   member addressing settled firsthand ✓ ([2 0 K+1]); edit route
   BLOCKED on coordinator ruling (a)/(b)/(c) — the vsfmt whole-def
   re-format trap; F4-1/F4-5 operator fences banked; probe pair +
   dsl-port-gate wait on the edit. Slot held; target file pristine.
-NEXT: on the coordinator's ruling, execute it; then IR probe
+  NEXT: on the coordinator's ruling, execute it; then IR probe
   (spellings), port-gate, probe pair 1, release slot, declare.
 
 ## Post-edit sequence pinned from procedure.md (~15:00 ET) — ready to execute on the ruling
+
 - procedure.md §1 step 3 names program_runtime.vs explicitly as NOT
   fast-loop work ("a kernel port … and a form the session refuses"):
   this lane's validation is the probe pair, as the charter said.
@@ -966,6 +1018,7 @@ NEXT: on the coordinator's ruling, execute it; then IR probe
   sequence regardless (the build tools refuse a stale branch).
 
 ## vsfmt mechanism READ (not reproduced, ~15:10 ET) — sharpens option (b)
+
 - format-node (vsfmt.vs:1501) dispatches list → -format-list, quote →
   the wrapping-types arm, which loops ITERATIVELY over children
   calling format-node per child. -format-list (1417) on the def:
@@ -1001,6 +1054,7 @@ NEXT: on the coordinator's ruling, execute it; then IR probe
   31 on J — acceptable, inside the slot.
 
 ## Lane state sweep (~15:20 ET) — everything verified, queue FULL on J
+
 - program_runtime.vs on J: md5 4e75109fdb70c7a131f0f71e70b33eb1 —
   still pristine after both aborted batches.
 - J heavy queue: FIVE slots now held (was 4) — the box is at the
@@ -1018,9 +1072,10 @@ NEXT: on the coordinator's ruling, execute it; then IR probe
   (src-cli case), fix insert-in!'s whole-def format, verify, commit,
   then the batch; (c) byte-splice authorized → splice at the measured
   member offsets, verify by index rebuild + port-gate + probe pair.
-NEXT: execute the ruling the moment it lands; nothing else pending.
+  NEXT: execute the ruling the moment it lands; nothing else pending.
 
 ## CORRECTION to the ~15:00 entry: the branch IS procedure-STALE vs main
+
 - The backgrounded check-procedure-current finished after that entry
   was banked: "PROCEDURE STALE: main changed the build procedure in
   commits this branch has not merged — merge origin/main first.
@@ -1035,6 +1090,7 @@ NEXT: execute the ruling the moment it lands; nothing else pending.
   wording is hereby resolved: STALE, merge owed.
 
 ## RULING RECEIVED: (c) BYTE-SPLICE (~13:43 ET) — second successor session
+
 - The coordinator (Toby) has RULED the (a)/(b)/(c) escalation: **(c)
   BYTE-SPLICE**. Reasoning on record: L-TOOL is closed and already merged
   by the collation lane (reopening it for (a) costs a resurrection; the
@@ -1066,7 +1122,7 @@ NEXT: execute the ruling the moment it lands; nothing else pending.
   logs/check-procedure-step0.log). The earlier STALE reading traced to
   the then-shallow clone (no merge base), exactly as the correction
   suspected; with history deepened, the check reads CURRENT.
-NEXT: build the byte-splice from .lane/batch-defs.json's 31 texts +
+  NEXT: build the byte-splice from .lane/batch-defs.json's 31 texts +
   clobox wiring at the measured member indices; verify byte-identity
   outside splice regions; commit + push-verify; then load + the two
   named tests (sra_tuple_test.vs, bytewin_test.vs).
