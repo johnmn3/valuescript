@@ -3333,11 +3333,14 @@
      ;; a text key over a kernel hash map: one probe, its mint freed (program-runtime rt-hm-get3); MEASURED before (the
      ;; vanilla 1BRC fold): the inline arm's contains? + get, two probes and two key mints a `get`, 17 % of the process
      ;; a TUPLE key too (C11): the kernel's mint keys it by its fields, where the inline arm below classifies no struct
-     (if (= tb 237) (if (if (rt-text? k) true (prog-h-tuple? k)) (rt-hm-get3 coll k not-found) (if (prog-h-ident-key? k)
+     ;; EVERY key but an identity key (lane D2, 2026-11-23): a keyword, a number, a boolean, nil, a collection — the one
+     ;; probe over one mint, as a text key's. MEASURED before (pair 9556c54e, a compiled program, per call): (get m :k)
+     ;; 608 B a hit and 320 B a miss — the inline arm's contains? then get, two mints — against rt-hm-get3's 288 B
+     (if (= tb 237) (if (if (prog-h-tuple? k) false (prog-h-ident-key? k))
                       ;; a key by identity (a fn, an atom, a Java array; UP1 finish unit 9) is read through the map's own
                       ;; lookup: the emitter's inline arm classifies no such key (MEASURED on bake 6: (get {f 1} f) trapped)
                       (if (__vs-amContains coll k) (__vs-amGetArm coll k) not-found)
-                      (hash-map-get-arm coll k not-found)))
+                      (rt-hm-get3 coll k not-found))
        ;; ArrayMap (0x16=22) arm: `__vs-amContains` decides
        ;; present-vs-absent; a present key reads through the pure
        ;; `__vs-amGetArm`, an absent one answers `not-found` (so a
@@ -7177,7 +7180,7 @@
 ;; rows read by index, prog-h-reduce-window); the else arm is kind 4, a cycle, ONLY — a new kind needs its own arm here.
 ;; TATWD U3 (wave 2): kind 6, a `sequence` view, reduced by its chunks' items (prog-h-reduce-xview: no cell made); kind 7,
 ;; an eduction, reduced by running its transformation afresh (prog-h-reduce-educ: Clojure's Eduction.reduce, no cache)
-(declare prog-h-reduce-xview prog-h-reduce-educ)
+(declare prog-h-reduce-xview prog-h-reduce-educ prog-h-reduce-lines)
 (defn prog-h-reduce-gen [f init c seeded]
   (let [g (frame-slot-int c 4)]
     (if (= g 1)
@@ -7192,7 +7195,9 @@
               (prog-h-reduce-xview f init c seeded)
               (if (= g 7)
                 (prog-h-reduce-educ f init c seeded)
-                (prog-h-reduce-cycle f init c seeded)))))))))
+                (if (= g 8)
+                  (prog-h-reduce-lines f init c seeded)
+                  (prog-h-reduce-cycle f init c seeded))))))))))
 (defn prog--reduce--3 [f init c]
   (let [c (prog-h-jview c)]
   (if (rt-lazy? c)
@@ -11670,6 +11675,34 @@
 (defn prog-h-stream-lines [r]
   (let [line (prog-h-read-line r)]
     (if (rt-nil? line) line (prog--cons line (lazy-seq* (fn [] (prog-h-stream-lines r)))))))
+;; THE LINE SOURCE (lane D2, 2026-11-23; docs/transducers-from-the-ground-up.md §5.2, "line-seq a reader position"): a
+;; reader's lines as a GENERATOR carrier, kind 8 [r b] — r the stream read-line reads, b the java.io.BufferedReader it is
+;; the text mode of, or nil. The compiler makes one only where a `(line-seq x)` is the collection of a reduce, transduce,
+;; into, run! or doseq and nothing else can hold it (analyzer.vs THE LINE SOURCE): no program names it, so no program can
+;; walk it again after the reduce. reduce runs read-line straight into the reducing fn (prog-h-reduce-lines): a line's
+;; string and nothing else — no Cons, no LazySeq a line. MEASURED before (pair 9556c54e, a compiled program, per line):
+;; (reduce f 0 (line-seq *in*)) 2,240 B, the line 159 B of it; cons + lazy-seq alone 928 B. Its seq is line-seq's own
+;; (the thunk), should any reader walk it as a seq. A BufferedReader that leaves its text mode mid-reduce (a .read inside
+;; the reducing fn) marks the stream (its third field -1, java/io/BufferedReader.vs demote!) and the walk reads the rest
+;; through the reader's readLine, as line-seq would.
+(defn prog-h-lines-source [r b]
+  (lazy-seq-gen-v (fn [] (if (rt-nil? b) (prog-h-stream-lines r) (rt-call1 (rt-var-find " vs-line-seq") b))) nil 8 r b))
+(defn prog-h-lines-next [r b]
+  (if (rt-nil? b)
+    (prog-h-read-line r)
+    (if (= -1 (rt-stream-ref r 3)) (rt-call3 (rt-var-find " vs-invoke") b "readLine" (rt-vec0)) (prog-h-read-line r))))
+(defn prog-h-reduce-lines [f init c seeded]
+  (let [r (frame-slot-offset c 5)
+        b (frame-slot-offset c 6)
+        l0 (if seeded (rt-nil) (prog-h-lines-next r b))]
+    (if (if seeded false (rt-nil? l0))
+      (rt-call0 f)
+      (loop [acc (if seeded init l0)]
+        (let [l (prog-h-lines-next r b)]
+          (if (rt-nil? l)
+            acc
+            (let [x (rt-call2 f acc l)]
+              (if (prog-h-reduced? x) (frame-slot-offset x 0) (recur x)))))))))
 
 ;; THE STM (UP1 C6) — Clojure's Ref on one thread. A REF is an atom block (deref reads the kernel ATOM block) whose aux
 ;; map holds "kind" "ref", its validator, watches and meta (an atom's own keys: add-watch, set-validator!, meta read
