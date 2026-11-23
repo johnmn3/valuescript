@@ -49,8 +49,10 @@ JAVA="env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS java"
 JAVAC="env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS javac -nowarn -encoding UTF-8"
 
 die() { echo "vs-engine: $1" >&2; exit "${2:-70}"; }
-# VS_ENGINE_LOG=<file>: one line per call — which engine served it and why (the A/B's evidence)
+# VS_ENGINE_LOG=<file>: one line per call — which engine served it and why (the A/B's evidence); a native call the
+# loader then refused adds the loader's own `refused … -> --or-exec` line (VS_LOAD_REFUSAL appends to the same file)
 elog() { [ -n "${VS_ENGINE_LOG:-}" ] && printf '%s\n' "$*" >> "$VS_ENGINE_LOG"; return 0; }
+[ -n "${VS_ENGINE_LOG:-}" ] && export VS_LOAD_REFUSAL="$VS_ENGINE_LOG"
 to_wasmtime() {
   [ -n "$WT" ] || die "no wasmtime for a call vs-engine does not run natively (VS_ENGINE_WASMTIME)" 127
   elog "wasmtime ${WHY:-other} ${MOD:-$*}"
@@ -199,7 +201,7 @@ if [ "$pre" = 1 ]; then
   msh=$(sed -n 's/^module //p' "$wasm.key" 2>/dev/null)
   [ -n "$msh" ] && [ -f "$CACHE/$(key_sha "$msh")/m.so" ] || to_wasmtime "${orig[@]}"
   elog "native image $wasm"
-  exec "$LOADER" ${dirs[@]+"${dirs[@]}"} "$CACHE/$(key_sha "$msh")/m.so" "$wasm" "$@"
+  exec "$LOADER" --or-exec "$WT" "${orig[@]}" -- ${dirs[@]+"${dirs[@]}"} "$CACHE/$(key_sha "$msh")/m.so" "$wasm" "$@"
 fi
 dir="$CACHE/$(key_of "$wasm")"
 if [ ! -f "$dir/m.so" ]; then
@@ -207,4 +209,6 @@ if [ ! -f "$dir/m.so" ]; then
   dir=$(build "$wasm") || to_wasmtime "${orig[@]}"
 fi
 elog "native $wasm"
-exec "$LOADER" ${dirs[@]+"${dirs[@]}"} "$dir/m.so" "$wasm" "$@"
+# a refusal before the guest runs (an import the loader cannot bind: say, a thread-spawn) execs wasmtime with the call
+# as given, in the loader's place; VS_LOAD_REFUSAL (the loader's) names the reason for whoever wants it
+exec "$LOADER" --or-exec "$WT" "${orig[@]}" -- ${dirs[@]+"${dirs[@]}"} "$dir/m.so" "$wasm" "$@"

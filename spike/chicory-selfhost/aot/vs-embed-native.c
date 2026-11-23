@@ -593,46 +593,8 @@ static uint64_t *global_slot(const module *m, vs_inst *I, uint32_t g) {
   return g < m->d->nglobals_imported ? I->gimp[g] : I->globals + (g - m->d->nglobals_imported);
 }
 
-/* ── instances: vs-load's instantiate with each import bound by a binder (the image's WASI, a record's ABI §3) ── */
-typedef int (*binder_fn)(void *ctx, const module *m, vs_inst *I, const vsmod_import *im, uint32_t kidx, char **why);
-static vs_inst *inst_new(const module *m, vs_thread *thr, binder_fn bind, void *ctx, char **why) {
-  const vsmod_desc *d = m->d;
-  vs_inst *I = zalloc(1, sizeof *I);
-  I->thr = thr;
-  uint32_t nfi = d->nfuncs_imported, ngi = d->nglobals_imported;
-  I->fimp = zalloc(nfi, sizeof *I->fimp);
-  I->frefs = zalloc(d->nfuncs - nfi, sizeof *I->frefs);
-  for (uint32_t i = 0; i < d->nfuncs - nfi; i++) I->frefs[i] = (vs_ref) {d->fsigs[nfi + i], d->funcs[i], I};
-  I->globals = zalloc(d->nglobals - ngi, sizeof *I->globals);
-  I->gimp = zalloc(ngi, sizeof *I->gimp);
-  I->tables = zalloc(d->ntables, sizeof *I->tables);
-  for (uint32_t t = d->ntables_imported; t < d->ntables; t++) {
-    vs_table *tb = zalloc(1, sizeof *tb);
-    tb->size = d->table_min[t];
-    tb->max = d->table_max[t];
-    tb->e = zalloc(tb->size, sizeof *tb->e);
-    I->tables[t] = tb;
-  }
-  I->tags = zalloc(d->ntags, sizeof *I->tags);
-  for (uint32_t t = d->ntags_imported; t < d->ntags; t++) {
-    vs_tag *tg = zalloc(1, sizeof *tg);
-    tg->nvals = d->tag_nvals[t];
-    I->tags[t] = tg;
-  }
-  I->dropped = zalloc(d->ndata, 1);
-  if (d->has_memory && !d->memory_imported && !(I->memory = memory_new(d->mem_initial, d->mem_max, d->mem_shared))) {
-    *why = strdup("cannot reserve its memory");
-    return NULL;
-  }
-  uint32_t kix[5] = {0, 0, 0, 0, 0};
-  for (uint32_t k = 0; k < d->nimports; k++) {
-    const vsmod_import *im = &d->imports[k];
-    if (!bind(ctx, m, I, im, kix[im->kind]++, why)) return NULL;   /* (an instance refused is not freed: a dev host) */
-  }
-  I->mem = I->memory ? I->memory->base : 0;
-  I->host = &H;
-  return I;
-}
+/* ── instances: vs-load's instantiate_with, each import bound by a binder (the image's WASI, a record's ABI §3) ── */
+#define inst_new instantiate_with
 
 /* ── protected calls: every entry into guest code at the read point or on a worker runs under its own exit frame
  * (a trap: vs_trap, the fault handler, proc_exit) and a base handler (an exception nothing caught), restoring the
@@ -1663,6 +1625,7 @@ static void serve(void) {
 }
 
 int main(int argc, char **argv) {
+  QUIET_TRAPS = 1; /* traps and refusals are this host's rows, never the loader's stderr lines */
   if (argc == 4 && !strcmp(argv[1], "--emitd")) return emitd_main(argv[2], argv[3]);
   const char *so = getenv("VS_EMBED_NATIVE_SO"), *symtab = NULL;
   const char *dirs[64];

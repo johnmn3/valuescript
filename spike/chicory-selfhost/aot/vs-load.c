@@ -21,6 +21,7 @@
 #include <pthread.h>
 #include <errno.h>
 #include <setjmp.h>
+#include <stdarg.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -45,7 +46,10 @@ typedef struct {
 static host H;
 
 /* per guest thread: where a trap or proc_exit unwinds to, and the code it leaves */
-typedef struct { jmp_buf exit_frame; int exit_code; } thost;
+typedef struct { jmp_buf exit_frame; int exit_code; char trap[256]; } thost;
+/* a host that reports traps and refusals itself (the native embedder: X and L rows) turns the loader's stderr lines off */
+static int QUIET_TRAPS;
+static int QUIET_REFUSALS;   /* --or-exec: a refusal is handled (another engine runs the call), not an error to print */
 static void thread_exit(vs_inst *I, int code) __attribute__((noreturn));
 static void thread_exit(vs_inst *I, int code) {
   thost *t = (thost *) I->thr->host;
@@ -55,8 +59,12 @@ static void thread_exit(vs_inst *I, int code) {
 
 /* ---- the loader's exports to modules (vsmod.h) ---- */
 __attribute__((visibility("default"))) void vs_trap(vs_inst *I, const char *what) {
-  fflush(stdout);
-  fprintf(stderr, "vs-load: trap: %s\n", what);
+  thost *t = (thost *) I->thr->host;
+  snprintf(t->trap, sizeof t->trap, "%s", what);
+  if (!QUIET_TRAPS) {
+    fflush(stdout);
+    fprintf(stderr, "vs-load: trap: %s\n", what);
+  }
   thread_exit(I, 134);
 }
 
@@ -629,6 +637,21 @@ static const binding NOSYS[] = {
   {0, "iiiiillii:i", (void *) nosys_iiiiillii},
 };
 
+/* A load refused before the guest's first instruction — the object will not open, its ABI is another, an import has
+ * no binding, its memory cannot be reserved — is written to the file VS_LOAD_REFUSAL names (when set), so a launcher
+ * can hand the call to another engine with nothing run (an exit code cannot say it: a program may exit 70 or 71). */
+static void refused(const char *fmt, ...) {
+  char b[512];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(b, sizeof b, fmt, ap);
+  va_end(ap);
+  if (!QUIET_TRAPS && !QUIET_REFUSALS) fprintf(stderr, "vs-load: %s\n", b);
+  const char *f = getenv("VS_LOAD_REFUSAL");
+  FILE *o = f && *f ? fopen(f, "a") : 0;
+  if (o) { fprintf(o, "refused %s%s\n", b, QUIET_REFUSALS ? " -> --or-exec" : ""); fclose(o); }
+}
+
 /* ---- modules and instances (ABI 3) ---- */
 typedef struct module {
   const char *path;
@@ -645,11 +668,11 @@ static uint32_t strhash(const char *s) {
 
 static module *module_open(const char *path) {
   void *so = dlopen(path, RTLD_NOW | RTLD_LOCAL);
-  if (!so) { fprintf(stderr, "vs-load: dlopen: %s\n", dlerror()); return 0; }
+  if (!so) { refused("dlopen: %s", dlerror()); return 0; }
   vsmod_describe_fn describe = (vsmod_describe_fn) dlsym(so, "vsmod_describe");
-  if (!describe) { fprintf(stderr, "vs-load: %s exports no vsmod_describe\n", path); return 0; }
+  if (!describe) { refused("%s exports no vsmod_describe", path); return 0; }
   const vsmod_desc *d = describe();
-  if (d->abi != VSMOD_ABI) { fprintf(stderr, "vs-load: %s: module ABI %u, loader ABI %u\n", path, d->abi, VSMOD_ABI); return 0; }
+  if (d->abi != VSMOD_ABI) { refused("%s: module ABI %u, loader ABI %u", path, d->abi, VSMOD_ABI); return 0; }
   module *m = calloc(1, sizeof *m);
   m->path = path;
   m->so = so;
@@ -737,7 +760,17 @@ static int bind_import(const module *m, vs_inst *I, const vsmod_import *im, uint
 
 static void *zalloc(size_t n, size_t sz) { return calloc(n ? n : 1, sz); }
 
-static vs_inst *instantiate(const module *m, vs_thread *thr) {
+/* the binder an instantiation resolves each import with: 1 bound, 0 refused, with the reason in *why when it has one
+ * (the default: bind_import's exact-name rule; a host with more classes of import — the native embedder's §3
+ * resolver — passes its own) */
+typedef int (*binder_fn)(void *ctx, const module *m, vs_inst *I, const vsmod_import *im, uint32_t kidx, char **why);
+static int default_binder(void *ctx, const module *m, vs_inst *I, const vsmod_import *im, uint32_t kidx, char **why) {
+  (void) ctx;
+  (void) why;
+  return bind_import(m, I, im, kidx);
+}
+
+static vs_inst *instantiate_with(const module *m, vs_thread *thr, binder_fn bind, void *ctx, char **why) {
   const vsmod_desc *d = m->d;
   vs_inst *I = zalloc(1, sizeof *I);
   I->thr = thr;
@@ -763,21 +796,28 @@ static vs_inst *instantiate(const module *m, vs_thread *thr) {
   }
   I->dropped = zalloc(d->ndata, 1);
   if (d->has_memory && !d->memory_imported && !(I->memory = memory_new(d->mem_initial, d->mem_max, d->mem_shared))) {
-    fprintf(stderr, "vs-load: %s: cannot reserve its memory\n", m->path);
+    if (why) *why = strdup("cannot reserve its memory");
+    refused("%s: cannot reserve its memory", m->path);
     return 0;
   }
   uint32_t kix[5] = {0, 0, 0, 0, 0};
   for (uint32_t k = 0; k < d->nimports; k++) {
     const vsmod_import *im = &d->imports[k];
-    if (!bind_import(m, I, im, kix[im->kind]++)) {
-      fprintf(stderr, "vs-load: unresolved import %s.%s (%s)\n", im->module, im->name, im->sig);
-      return 0;
+    char *w = 0;
+    if (!bind(ctx, m, I, im, kix[im->kind]++, &w)) {
+      if (w) refused("%s", w);
+      else refused("unresolved import %s.%s (%s)", im->module, im->name, im->sig);
+      if (why) *why = w ? w : strdup("unresolved import");
+      else free(w);
+      return 0;   /* (an instance refused is not freed: its host ends, or reports and goes on) */
     }
   }
   I->mem = I->memory ? I->memory->base : 0;
   I->host = &H;
   return I;
 }
+
+static vs_inst *instantiate(const module *m, vs_thread *thr) { return instantiate_with(m, thr, default_binder, 0, 0); }
 
 typedef struct { const module *m; vs_inst *I; } run_args;
 static run_args RUN;
@@ -834,6 +874,18 @@ static void on_segv(int sig, siginfo_t *si, void *uc) {
 int main(int argc, char **argv) {
   for (int k = 0; k < 3; k++) FD[k] = (wfd) {1, k, 0, 0};
   int a = 1;
+  /* --or-exec <argv...> --: a refusal before the guest's first instruction execs that argv in this process's place
+   * (vs-engine passes the wasmtime call it was given), so a module the native tier cannot load still runs — one
+   * process, its exit code and signals the caller's, nothing of the guest run twice */
+  char **or_exec = 0;
+  if (a < argc && !strcmp(argv[a], "--or-exec")) {
+    or_exec = argv + a + 1;
+    while (a < argc && strcmp(argv[a], "--")) a++;
+    if (a >= argc) { fprintf(stderr, "vs-load: --or-exec needs a closing --\n"); return 64; }
+    argv[a] = 0;   /* terminates the fallback argv */
+    a++;
+    QUIET_REFUSALS = 1;
+  }
   for (; a + 1 < argc && !strcmp(argv[a], "--dir"); a += 2) {
     /* --dir <host>[::<guest>]: a preopened directory, as wasmtime's flag of the same name */
     char *spec = argv[a + 1], *sep = strstr(spec, "::");
@@ -845,7 +897,7 @@ int main(int argc, char **argv) {
     FD[g].pre = guest;
   }
   if (argc - a < 2) {
-    fprintf(stderr, "usage: vs-load [--dir <host>[::<guest>]]... <module.so> <argv0> [args...]\n");
+    fprintf(stderr, "usage: vs-load [--or-exec <argv...> --] [--dir <host>[::<guest>]]... <module.so> <argv0> [args...]\n");
     return 64;
   }
   argv += a - 1;
@@ -853,12 +905,18 @@ int main(int argc, char **argv) {
   T0 = now_ms();
   module *m = module_open(argv[1]);
   T_DL = now_ms();
-  if (!m) return 70;
+  if (!m) {
+    if (or_exec) { execv(or_exec[0], or_exec); perror("vs-load: --or-exec"); }
+    return 70;
+  }
   H.argc = argc - 2;
   H.argv = argv + 2;
   MAIN_THR.host = &MAIN_TH;
   vs_inst *I = instantiate(m, &MAIN_THR);
-  if (!I) return 71;
+  if (!I) {
+    if (or_exec) { fflush(stderr); execv(or_exec[0], or_exec); perror("vs-load: --or-exec"); }
+    return 71;
+  }
   RUN = (run_args) {m, I};
   /* The guest runs on a thread of its own with a large stack (VS_LOAD_STACK_MB, default 1024, reserved not committed):
    * wasmtime gives VS a 64 MiB Wasm stack (-W max-wasm-stack) and a native frame is larger than a Wasm one. An
