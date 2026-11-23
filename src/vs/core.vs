@@ -17547,7 +17547,10 @@
   (if (= (rt-nkind e) 0)
     ;; the int range by compares: a sign-word test (bit-shift-right e 31) reads the low 32 bits only — MEASURED on the
     ;; C11 probe pair b8e87796 (2026-11-23): 4294967296 classed int32 and stored as 0 (small_vector_tuple_test)
-    (if (< e -2147483648) 5 (if (< 2147483647 e) 5 1))
+    ;; class 5 only for what the code-5 field door admits, (rt-long? e) — MEASURED on CP18 (2026-11-23):
+    ;; Long/MIN_VALUE classed 5 and the door threw ClassCastException at load (small_vector_tuple_test form 147);
+    ;; an integer the door refuses is a field of no class (0: the tuple is a vector)
+    (if (< e -2147483648) (if (rt-long? e) 5 0) (if (< 2147483647 e) (if (rt-long? e) 5 0) 1))
     0))
 (defn prog-h-tup-join [a b]
   (if (= a b) a (if (= a 0) 0 (if (= b 0) 0 5))))

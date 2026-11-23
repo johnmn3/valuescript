@@ -13,20 +13,31 @@ set -uo pipefail
 [ $# = 3 ] || { echo "usage: land-prime <land-dir> <builder sha256> <core sha256>" >&2; exit 2; }
 LAND="$(cd "$1" && pwd)"; BSHA="$2"; CSHA="$3"
 VS="$(cd "$(dirname "$0")/.." && pwd)"
-for m in "valuescript.wasm $BSHA" "valuescript-core.wasm $CSHA"; do
-  set -- $m
-  t0=$(date +%s.%N)
+# THE THREE PRIMES SIDE BY SIDE (docs/build-as-library.md change list step 5): each reads only <land-dir>'s files and writes
+# its own cache entry (wasm-image and vs-wasm-leg --tool both write by temp file + rename); each prints into its own file,
+# printed in the fixed order below once all three end
+P="$(mktemp -d "${TMPDIR:-/tmp}/land-prime.XXXXXX")"
+prime_image() {
+  local t0 img; t0=$(date +%s.%N)
   if img=$(bash "$VS/scripts/wasm-image" make "$LAND/$1" "$2" 2>&1); then
     echo "PRIME image $1 -> $img ($(awk -v a="$t0" -v b="$(date +%s.%N)" 'BEGIN{printf "%.1f", b-a}') s)"
   else echo "PRIME image $1 NOT BUILT: $(printf '%s\n' "$img" | tail -1)"; fi
-done
-t0=$(date +%s.%N)
-if tool=$(VALUESCRIPT_PATH="$LAND/valuescript.wasm" VALUESCRIPT_CORE_PATH="$LAND/valuescript-core.wasm" \
-            bash "$VS/scripts/vs-wasm-leg" --tool attach-sourcemap 2>&1); then
-  echo "PRIME tool attach-sourcemap -> $(printf '%s\n' "$tool" | tail -1) ($(awk -v a="$t0" -v b="$(date +%s.%N)" 'BEGIN{printf "%.1f", b-a}') s)"
-  tool="$(printf '%s\n' "$tool" | tail -1)"
-  # the tool is a module wasmtime runs on every compile's link: its image too (keyed by its sha256; not a pair file, so
-  # not THE DIGEST MEMO's — the host digest keys the host cache)
-  img=$(bash "$VS/scripts/wasm-image" make "$tool" "$(sha256sum < "$tool" | cut -d' ' -f1)" 2>&1) \
-    && echo "PRIME image $(basename "$tool") -> $img" || echo "PRIME image $(basename "$tool") NOT BUILT: $(printf '%s\n' "$img" | tail -1)"
-else echo "PRIME tool attach-sourcemap NOT BUILT: $(printf '%s\n' "$tool" | tail -1)"; fi
+}
+prime_tool() {
+  local t0 tool img; t0=$(date +%s.%N)
+  if tool=$(VALUESCRIPT_PATH="$LAND/valuescript.wasm" VALUESCRIPT_CORE_PATH="$LAND/valuescript-core.wasm" \
+              bash "$VS/scripts/vs-wasm-leg" --tool attach-sourcemap 2>&1); then
+    echo "PRIME tool attach-sourcemap -> $(printf '%s\n' "$tool" | tail -1) ($(awk -v a="$t0" -v b="$(date +%s.%N)" 'BEGIN{printf "%.1f", b-a}') s)"
+    tool="$(printf '%s\n' "$tool" | tail -1)"
+    # the tool is a module wasmtime runs on every compile's link: its image too (keyed by its sha256; not a pair file, so
+    # not THE DIGEST MEMO's — the host digest keys the host cache)
+    img=$(bash "$VS/scripts/wasm-image" make "$tool" "$(sha256sum < "$tool" | cut -d' ' -f1)" 2>&1) \
+      && echo "PRIME image $(basename "$tool") -> $img" || echo "PRIME image $(basename "$tool") NOT BUILT: $(printf '%s\n' "$img" | tail -1)"
+  else echo "PRIME tool attach-sourcemap NOT BUILT: $(printf '%s\n' "$tool" | tail -1)"; fi
+}
+prime_image valuescript.wasm "$BSHA" > "$P/1" 2>&1 &
+prime_image valuescript-core.wasm "$CSHA" > "$P/2" 2>&1 &
+prime_tool > "$P/3" 2>&1 &
+wait
+cat "$P/1" "$P/2" "$P/3"
+rm -rf "$P"
