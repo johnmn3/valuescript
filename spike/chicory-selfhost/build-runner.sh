@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# Build the Chicory spike runner through the TeaVM sister's own steps
+# (docs/chicory-selfhost/SPEC.md D6).
+#
+#   build-runner.sh <sister-dir> <work-dir> <out-dir> <p.wasm>
+#
+# <sister-dir>  atom.broker@8023e82ae:multi-bodied/teavm, its fork jars already
+#               built (the sister's build.sh step 1b; STATUS.md has the exact
+#               gradle line this spike ran).
+# <p.wasm>      the contract program (SCOPE §0.4), compiled into the image as
+#               a class-path resource with add.wasm (D5).
+# env: OPT=1|2|3 (default 2, as build.sh), HEAP (default 4g)
+#
+# The sister's build.sh steps, minus the Clojure-only ones (3 AOT, 4 INITS
+# recording: there is no Clojure in the runner), each marked with its
+# build.sh line at 8023e82ae:
+#   2  stubs + driver + generators           build.sh:102-115
+#   3b app root = runner classes + Chicory   build.sh:123-131 (as PREBUILT)
+#   5  NsTable, Resources, plugin            build.sh:185-190
+#   6  spike.Build over the same CP order    build.sh:194, :238
+#   7  wasm-gc-runtime.js + run-gc.js        build.sh:241-243
+# needs: java 21 (javac), unzip, curl, sha256sum; wasm-tools for add.wat
+set -eu
+SIS=$(cd "$1" && pwd); WORK=$(mkdir -p "$2" && cd "$2" && pwd); OUT=$(mkdir -p "$3" && cd "$3" && pwd)
+PWASM=$(cd "$(dirname "$4")" && pwd)/$(basename "$4")
+HERE=$(cd "$(dirname "$0")" && pwd)
+FORK="$SIS/fork"
+OPT=${OPT:-2}; HEAP=${HEAP:-4g}
+WASM_TOOLS=${WASM_TOOLS:-wasm-tools}
+J="env -u JAVA_TOOL_OPTIONS java"; JC="env -u JAVA_TOOL_OPTIONS javac -nowarn -encoding UTF-8"
+say() { echo "[runner $(TZ=America/New_York date '+%I:%M:%S %p ET')] $*"; }
+
+# Maven Central jars, pinned by sha256 (chicory.sha256)
+L="$WORK/lib"; mkdir -p "$L"
+fetch() {
+  local path=$1 dest=$L/$(basename "$1")
+  [ -f "$dest" ] || curl -fsSL -o "$dest" "https://repo1.maven.org/maven2/$path"
+}
+fetch com/dylibso/chicory/runtime/1.7.5/runtime-1.7.5.jar
+fetch com/dylibso/chicory/wasm/1.7.5/wasm-1.7.5.jar
+fetch org/ow2/asm/asm/9.8/asm-9.8.jar
+fetch com/jcraft/jzlib/1.1.3/jzlib-1.1.3.jar
+(cd "$L" && sha256sum -c "$HERE/chicory.sha256")
+CHICORY="$L/runtime-1.7.5.jar:$L/wasm-1.7.5.jar"
+
+FORK_CP=$("$SIS/fork-classpath.sh" "$FORK")
+FORK_CLASSLIB=$(echo "$FORK_CP" | tr ':' '\n' | grep -E 'classlib/build/libs/classlib-[^/]*\.jar$' | head -1)
+test -n "$FORK_CLASSLIB" || { echo "build-runner.sh: fork classlib jar not found in FORK_CP" >&2; exit 1; }
+
+# 2. stubs, driver, generators (build.sh:102-115, verbatim)
+say "compiling stubs, driver, generators"
+rm -rf "$WORK/c" && mkdir -p "$WORK/c"/{stubs,driver,gen,plugin,table,res,app}
+$JC -d "$WORK/c/stubs" -cp "$FORK_CP" $(find "$SIS/stubs" -name '*.java' -not -path '*/org/xml/*')
+$JC -nowarn --release 8 -d "$WORK/c/stubs" -cp "$FORK_CP" $(find "$SIS/stubs/org/xml" -name '*.java')
+mkdir -p "$WORK/c/stubs/META-INF"
+cp "$SIS/stubs/META-INF/teavm.properties" "$WORK/c/stubs/META-INF/teavm.properties"
+$JC -d "$WORK/c/driver" -cp "$FORK_CP" $(find "$SIS/driver" -name '*.java')
+$JC -d "$WORK/c/gen" -cp "$L/asm-9.8.jar" $(find "$SIS/gen" -name '*.java')
+
+# 3b. app root: the runner, compiled against Chicory, and Chicory's classes
+# (module-info.class and META-INF are not classes anything reaches; both jars
+# carry a root module-info.class, so unpacking both would overwrite one)
+say "app root: runner + Chicory 1.7.5 classes"
+$JC --release 11 -d "$WORK/c/app" -cp "$CHICORY" $(find "$HERE/src" -name '*.java')
+for jar in "$L/runtime-1.7.5.jar" "$L/wasm-1.7.5.jar"; do
+  unzip -o -q "$jar" -d "$WORK/c/app" -x 'module-info.class' 'META-INF/*'
+done
+
+# the two modules the runner loads, as class-path resources (D5)
+mkdir -p "$WORK/resroot"
+"$WASM_TOOLS" parse "$HERE/add.wat" -o "$WORK/resroot/add.wasm"
+cp "$PWASM" "$WORK/resroot/p.wasm"
+
+# 5. class-by-name table (no Clojure namespaces: an empty inits list),
+# compiled-in resources, the plugin (build.sh:185-190)
+: > "$WORK/inits.txt"
+$J -cp "$WORK/c/gen:$L/asm-9.8.jar" spike.GenNsTable "$WORK/c/table" "$WORK/inits.txt" "$WORK/c/app" "$WORK/c/stubs" "$FORK_CLASSLIB"
+rm -rf "$WORK/ressrc" && mkdir -p "$WORK/ressrc"
+$J -cp "$WORK/c/gen:$WORK/resroot" spike.GenResources "$WORK/ressrc" add.wasm p.wasm
+$JC -d "$WORK/c/res" "$WORK/ressrc/spike/Resources.java"
+$JC -d "$WORK/c/plugin" -cp "$FORK_CP:$L/asm-9.8.jar:$WORK/c/table:$WORK/c/res" $(find "$SIS/plugin" -name '*.java')
+cp -r "$SIS/plugin/META-INF" "$WORK/c/plugin/"
+
+# 6. TeaVM, the sister's driver, the build.sh CP order without $CLJ (build.sh:194, :238)
+say "TeaVM build (OPT=$OPT)"
+CP="$WORK/c/driver:$WORK/c/stubs:$WORK/c/plugin:$WORK/c/table:$WORK/c/res:$WORK/c/app:$FORK_CP:$L/asm-9.8.jar:$L/jzlib-1.1.3.jar"
+rm -rf "$OUT" && mkdir -p "$OUT"
+set +e
+$J -Xmx$HEAP -XX:+UseParallelGC -Dteavm.spike.optWithFast=true -cp "$CP" spike.Build spike.chicory.Runner "$OUT" true "$OPT"
+rc=$?
+set -e
+say "spike.Build rc=$rc"
+[ "$rc" = 0 ] || exit "$rc"
+
+# 7. the runtime glue (build.sh:241-243)
+CORE_JAR=$(echo "$FORK"/core/build/libs/core-*.jar)
+(cd "$OUT" && unzip -o -q -j "$CORE_JAR" org/teavm/backend/wasm/wasm-gc-runtime.js)
+cp "$SIS/run/run-gc.js" "$OUT/"
+say "done: $OUT/classes.wasm ($(stat -c %s "$OUT/classes.wasm") bytes); run: node $OUT/run-gc.js $OUT/classes.wasm add"
