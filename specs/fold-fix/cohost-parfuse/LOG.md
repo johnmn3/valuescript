@@ -1926,47 +1926,128 @@ claude/pensive-einstein-3n121g. The receiving agent starts from the branch tip a
 - **Stream 7 (D2, D3):** nothing local; D2's temporary probe-rows commit is `specs/handoff/patches/`.
 
 ## 2026-11-23 ~9:33 AM ET — streams 2, 3, 7 (one agent): the probe pair's change list, frozen (rule 22)
+
 Tree 35e18f91bd (branch claude/gracious-babbage-0odvl3 over 5708556a81), shipped pair CP17 (builder 9556c54e, kernel
 ad3b0e7f). Box: 4 cores, 15 GB, this agent's alone (load ~1). Built in a worktree (/home/user/w/bt) so the tree's
 records/ stay as committed; the pair's files are never committed.
 **Measured first, on CP17** (`vs run`, 20,000 ops, specs/fold-fix/probes/s7/*.out, load 1.0–1.3):
-| op | B/op | where (rows lapped alone) |
-|---|---|---|
-| `swap! a + 1` | 673 | the `+` read 256 + the pin's cell 32 + rt-atom-peek's 64-B copy + the CAS's five 64-B copies 320 |
-| `swap! a plus-var 1` (a def'd var) | 417 | the pin 32 + the peek 64 + the CAS 320 |
-| `reset! a i` | 481 | |
-| read `+` as a value | 256 | lookup-value: vr_reg's 64-B registry copy (x2: vr_lookup, vr-get-tail) + hm_get_or_off's 64-B buffer, … |
-| read a user defn as a value | 897 | make-fn-value/1 (not attributed further) |
-**CORRECTION (stream 2):** the "9/11-argument call defect" is a phantom. On CP17 a compiled program's
-`(vs.ThreadUnsafePscr/add-row! tab "oslo" 5 5 5 1 0 0 0)` answers 0 and `add-row-w!` at 11 args answers 0; user defns of
-9 and 11 params answer 45 / 66 (specs/fold-fix/probes/s2/arity9.vs, .out). The failures came from bytewin_test §8, which
-calls a retired PSCR API: `open!` with 4 args (it takes 5), `add-row!` with 6, `add-row-w!` with 8, and `promote` /
-`probe-and-update!`, which exist nowhere in the tree. The producer is the test (retargeted below); no linker change.
-**CORRECTION (session):** THE SESSION on the :redef dev image of CP17's records (69da4cc0) traps (`unreachable`) compiling
-`fold-chunk` once unit 7's census forms make the splice engage (with or without VS_BYTEROW) — cause not found here; a
-suspected `(declare x)` unbinding a value def is disproved ((def zz (atom 5)) (declare zz) @zz → 5, bound? true). So the
-VS_RUNG=why check runs on the probe pair's own compile instead (rule 7: changed tactic after two failures).
-**The build carries, and nothing else:**
-kernel leg (kernel-rebuild, KERNEL_KEYSTREAM=1, fresh dir, window 160):
+
+| op                                                                                                                         | B/op | where (rows lapped alone)                                                                               |
+| -------------------------------------------------------------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------- |
+| `swap! a + 1`                                                                                                              | 673  | the `+` read 256 + the pin's cell 32 + rt-atom-peek's 64-B copy + the CAS's five 64-B copies 320        |
+| `swap! a plus-var 1` (a def'd var)                                                                                         | 417  | the pin 32 + the peek 64 + the CAS 320                                                                  |
+| `reset! a i`                                                                                                               | 481  |                                                                                                         |
+| read `+` as a value                                                                                                        | 256  | lookup-value: vr_reg's 64-B registry copy (x2: vr_lookup, vr-get-tail) + hm_get_or_off's 64-B buffer, … |
+| read a user defn as a value                                                                                                | 897  | make-fn-value/1 (not attributed further)                                                                |
+| **CORRECTION (stream 2):** the "9/11-argument call defect" is a phantom. On CP17 a compiled program's                      |      |                                                                                                         |
+| `(vs.ThreadUnsafePscr/add-row! tab "oslo" 5 5 5 1 0 0 0)` answers 0 and `add-row-w!` at 11 args answers 0; user defns of   |      |                                                                                                         |
+| 9 and 11 params answer 45 / 66 (specs/fold-fix/probes/s2/arity9.vs, .out). The failures came from bytewin_test §8, which   |      |                                                                                                         |
+| calls a retired PSCR API: `open!` with 4 args (it takes 5), `add-row!` with 6, `add-row-w!` with 8, and `promote` /        |      |                                                                                                         |
+| `probe-and-update!`, which exist nowhere in the tree. The producer is the test (retargeted below); no linker change.       |      |                                                                                                         |
+| **CORRECTION (session):** THE SESSION on the :redef dev image of CP17's records (69da4cc0) traps (`unreachable`) compiling |      |                                                                                                         |
+| `fold-chunk` once unit 7's census forms make the splice engage (with or without VS_BYTEROW) — cause not found here; a      |      |                                                                                                         |
+| suspected `(declare x)` unbinding a value def is disproved ((def zz (atom 5)) (declare zz) @zz → 5, bound? true). So the   |      |                                                                                                         |
+| VS_RUNG=why check runs on the probe pair's own compile instead (rule 7: changed tactic after two failures).                |      |                                                                                                         |
+| **The build carries, and nothing else:**                                                                                   |      |                                                                                                         |
+| kernel leg (kernel-rebuild, KERNEL_KEYSTREAM=1, fresh dir, window 160):                                                    |      |                                                                                                         |
+
 1. thread_word.vs — ThreadUnsafe_THW_CAS_SCRATCH / _PIN_TAB / _PIN_TOP / _ATOM_SCRATCH / _HM_SCRATCH appended; thw_memo k 5, 6;
    thw_pin_top(_set), thw_atom_scratch, thw_hm_scratch (stream 7).
 2. atom.vs atom_cas_x — its two prepared copies in THE ATOM SCRATCH (stream 7).
 3. hamt.vs hm_get_or_off — its buffer in THE HAMT GET SCRATCH (stream 7); + D3's map step (d324a671a2).
 4. tally.vs / alloc.vs / eve_core.vs / header-map.vs — F2 as merged (805abc582f … 36c64fd59c, 05062b22e9) (stream 3).
 5. runtime.vs — the unsigned memory-end compare (fde23ec814) (runtime leg).
-kernel ports (specs/macro/tools/ndefn.sh --all, K1 records re-encoded by the CP17 builder's kernel-encode):
+   kernel ports (specs/macro/tools/ndefn.sh --all, K1 records re-encoded by the CP17 builder's kernel-encode):
 6. program_runtime.vs — F2's imports and rows; stream 7: katom_now via tally_atom_now, THE CAS SCRATCH (kcas, kcas_id,
    kwrite), THE PIN STACK (rt-epoch-pin / -unpin), vr_find_user's probe in the scratch; D2's key scratch, write-line;
    D3's map cursor; af332ff172's redef scan.
 7. vars.vs — vr_reg via tally_atom_now (stream 7).
 8. boot.vs — the tree's (D4's breadcrumb + boot snapshot, F17's window stop) — re-encoded because its records are stale.
-corpus (session-start.py harvest, CP17 builder): core.vs, analyzer.vs, analyzer_scope.vs, interop.vs, macros.vs (A2's byte
-loop 1f9eda6e23; unit 7's splice), jit_wasm.vs (F2 + 44ba53b833 w5-holds? + the callee walk), wasm/backend.vs,
-jit/runtime_abi.vs — as the tree has them. Known limit: core's records are emitted by the CP17 emitter (no universe
-re-mint on a probe), so core's own inline agets carry CP17's scope opens.
-Then linkstream · byform-link (K1) · byform-land (its SPEED-GATE vs CP17). No second link.
-**Measured on the pair, each A/B interleaved against CP17 with the load beside it:** speed gate alone (5 rounds);
-matmul 200 peak RSS and 500 at 1 and 4 workers; vanilla_main fold-ms (VS_ROW=0 VS_F6_LINES=1, VS_BYTEROW unset / 1 /
-trace) and lr2.vs B/row, µs/row; the VS_RUNG=why compile of the byte loop; probes/s7 B/op; tests d2_stream_alloc,
-d2_line_source, tatwd_d3_bars, tatwd_u2_kernel_rows, tatwd_u3_view, byte_row, reduced_tag_tally, retire_class15_proof,
-fold_par.
+   corpus (session-start.py harvest, CP17 builder): core.vs, analyzer.vs, analyzer_scope.vs, interop.vs, macros.vs (A2's byte
+   loop 1f9eda6e23; unit 7's splice), jit_wasm.vs (F2 + 44ba53b833 w5-holds? + the callee walk), wasm/backend.vs,
+   jit/runtime_abi.vs — as the tree has them. Known limit: core's records are emitted by the CP17 emitter (no universe
+   re-mint on a probe), so core's own inline agets carry CP17's scope opens.
+   Then linkstream · byform-link (K1) · byform-land (its SPEED-GATE vs CP17). No second link.
+   **Measured on the pair, each A/B interleaved against CP17 with the load beside it:** speed gate alone (5 rounds);
+   matmul 200 peak RSS and 500 at 1 and 4 workers; vanilla_main fold-ms (VS_ROW=0 VS_F6_LINES=1, VS_BYTEROW unset / 1 /
+   trace) and lr2.vs B/row, µs/row; the VS_RUNG=why compile of the byte loop; probes/s7 B/op; tests d2_stream_alloc,
+   d2_line_source, tatwd_d3_bars, tatwd_u2_kernel_rows, tatwd_u3_view, byte_row, reduced_tag_tally, retire_class15_proof,
+   fold_par.
+
+### Nov 23, 9:36–10:46 AM ET — streams 2/3/7: the probe pair built (builder 0d0b694b, core 83d1ca5a, kernel e18ec631)
+
+Tree 44787573b8 + the two build fixes below (local input commit d5862b0a49), built in /home/user/w/bt; nothing of the
+pair is committed. Steps and walls (this box alone, load 0.5–4): K1 kernel-rebuild 467 s (1,811 bodies, 12 windows) ·
+the three ports re-encoded K1 in 3.5 min by batched encodes (`specs/macro/tools/ndefn-batch.sh`; one defn a process
+had done 241 of 3,034 in 631 s) · the corpus harvest 1,341 s (8 files, 0 E rows; `records.py check` stale 510, every one
+provenance — CP17-builder records under the CP16 builder of record — doubled 31 → 0) · runtime leg 97 s · linkstream 6 s ·
+byform-link 690 s (VALID 17,936,905 B, arm check CLEAN) · byform-land 280 s.
+
+**Defects met on the way, fixed at their producers (committed on the branch):**
+
+- `scripts/kernel-rebuild` sourced `art_table` without `art_sha_prime` / `_ART_SHA_OF` (the launcher's 21e12e9e5e): every
+  `art_table` call read `_ART_SHA_OF: unbound variable` under `set -u` (`05bf4515b6`).
+- `core.vs` called `prog-h-hof-xfdone` (D3's ae9d6e990c) above its defn with no declare: the harvest refused
+  (`E … Unable to resolve symbol: prog-h-hof-xfdone`, form 1085) (`dd086231ff`).
+- A layout link `vs -> /abs/path` is not followed under WASI's `/` preopen: the land's sha256 tool read nothing; the link
+  must be relative, as the landing scripts make it (`vs -> ../..`).
+
+**Stream 7 — what a write costs, CP17 → this pair** (`specs/fold-fix/probes/s7/{fnval,swapparts}.vs`, 20,000 ops, one
+worker, bytes exact, load 1.5–2): `swap! a plus-var 1` 417 → **1** B · `reset! a i` 481 → **1** B · `swap! a + 1` 673 →
+129 B (the `+` read's one 128-B block left) · read `+` as a value 256 → 128 B · a user defn read as a value 897 → 641 B ·
+peek + CAS 385 → 1 B (3,049 → 663 ns) · pin + unpin 32 → 0 B (615 → 129 ns) · rt-atom-peek 65 → 1 B. Tests on the pair:
+d2_stream_alloc and d2_line_source pass (CP17: d2_line_source 24 passed, 3 failed); tatwd_u2_kernel_rows, the l07 swap /
+validator / watch set, lazy_atom, lazy_seq, mm_g1_registry_atoms, swap_non_atom_pin, future_pins, deref_semantics,
+reduced_tag_tally, retire_class15_proof pass; kcas_displaced_old 10 passed, 2 failed as on CP17 (its identity-CAS fix,
+f29c7aa841, is not in this pair).
+
+**Stream 3 — F2 on this pair.** Speed gate alone: 1.08 (the land's 3 rounds, 7.62 vs 7.03 s), 1.13 (3 rounds, 7.58 vs
+6.72), 1.11 (5 rounds, 7.40 vs 6.69); load ≤ 1. STOP: 5–10 % over 1.034. Attribution (specs/fold-fix/probes/s3, /home/user/w/s3):
+the probe's `hex` compiles to the same 10,917 instructions on both pairs (4 of its scope opens marking); the micro loops,
+interleaved 3 rounds, load ~1: an `aset` of a boxed int +10.5 %, of a fresh string +16 %, the schedule loop's shape
++17 %, a small-int `aset` +5 %, pin + unpin −23 %. The cost is the overwritten box's release (CP17 run-kept it: a leak);
+the producer is the box itself — `int-array` / `double-array` elements are value words, so every int past the raw range
+and every double is a heap box that a store must release.
+matmul: 500 at one worker still traps on this pair (2,039 MB, 207 s; CP17 2,130 MB, 250 s). What an overwriting `aset`
+leaves live (`release.vs`, the third of three churns): a plain loop CP17 +20,000 → this pair −468 (all released); but
+matmul.vs's own shape at n=150 keeps all 3,429,694 of its stores on BOTH pairs, here in 1,366 full 10-KB floor-chain
+blocks — the read floor files them under a depth that stays open across the whole of `matmul`. Not the depth-0 mark (a
+literal n and no read before `matmul`: unchanged — two of my suspects disproved). Naming that depth needs a row that
+reads the thread's RMASK / DEPTH / FLR, a kernel change: the next build.
+
+**Stream 2 on this pair** (`specs/fold-fix/probes/s2`, /home/user/w/ab-rows.out, 20,000 rows, one worker). The 9- and
+11-argument calls (add-row!, add-row-w!) are a PHANTOM: both compile and answer right on CP17 (`s2/arity9.vs`); the one
+red, bytewin_test §8, was the test calling the retired 4-argument shapes (retargeted, 05bf4515b6). The line arm of `lr2`
+(VS_F6_LINES=1) 318 B / 13.9 µs a row against the vector arm's 192 B / 9.6 µs; the byte loop (VS_BYTEROW=1) 3,886 B /
+80.9 µs a row, ~100 class-3 boxes a row; answers equal (407 stations) on every arm. The producer: the row runs a
+SCOPE-OPEN per row at the `vs.ThreadUnsafePscr/probe` call, and `probe` takes boxed Long arguments and answers `cbox_i32`
+of an address — the row's words are boxed at a call the loop makes per row. Not built: a probe the rung lowers to a raw
+op (no call, no box).
+
+### Nov 23, 11:53 AM–12:10 PM ET — pair 2: the cross-thread trip is the boot port's; println loses its newline (fixed)
+
+- **Pair 1's cross-thread regression.** On pair 1 a core fn value invoked on a worker trips: `(pmap inc …)`,
+  `(fold 50 + + …)`, vanilla on the mesh (`RUN-TRIP form 17 throw {nil nil}`, `worker 1 trapped`); CP17 runs all three.
+  Pair 2 is pair 1's records relinked with ONE change, CP17's `vs.kernel.wasm.boot` records instead of the re-encoded
+  ones (/home/user/w/relink-boot.sh; mine kept in /home/user/w/b237/boot-probe): `pmap` (1 2 3 4), `fold` 4950, `future`
+  45, vanilla w4 runs — the trip is in boot.vs's changes since CP17, which the landing re-encodes: D4's boot snapshot
+  (3314983067) and F17's window stop (6ce9f63ef8). Not yet attributed between them; the next landing must not carry the
+  re-encoded boot port until it is. Pair 2's land: SPEED-GATE 1.09 (7.73 vs 7.09 s) STOP.
+- **println of a string writes no newline** (D2's 904d518d26, stream 7's writer): `/home/user/w/fp/nl.vs`, six
+  printlns, CP17 six lines, pair 2 ONE line of 42,000 B. The leaf and the newline were two iovecs of one `fd_write`;
+  wasmtime 45's preview1 `fd_write` writes only the first non-empty iovec and answers its count (the OOM writer at
+  program_runtime.vs ~89030 records the same). d2_stream_alloc passed because `with-out-str` writes a StringWriter, not
+  this path. Fixed at the producer: the write finishes a short write from where it stopped (c763f64935; the defn
+  encodes K1); it reaches an artifact at the next pair. The vanilla A/B's "DIFF" answers on pair 2 are this defect: the
+  line-1 hash covers the whole run-together output; the station lines themselves equal cfast's.
+- **Vanilla on pair 2** (/home/user/w/ab-van2.out, w4, interleaved, load 1.0–1.6): row 25–33 ms (CP17 24–31); generic
+  3.2–3.5 s; byte loop 3.3–4.0 s. CP17 has no generic switch, so its "gen" runs took the row fold (22–40 ms).
+- **matmul** (`vs run`, compile included; /home/user/w/ab-mm.out): n=200 CP17 28.2–37.8 s / 438 MB, pair 1 37.1–41.4 s /
+  470–562 MB, answers equal (-18.9179166625); n=500 traps on pair 1 at w1 (2,039 MB, 207 s) and w4 (2,356 MB, 184 s).
+
+**Gaps, with the reason named:** stream 3's gate 1.08–1.13 against ≤ 1.034 — the release of the overwritten box in an
+int/double array (CP17 leaked it); matmul 500 still out of memory — its stores park in floor-chain blocks under a depth
+open across `matmul`, not yet named. Stream 2's generic fold 3.2 s against the row fold's 25 ms — a boxed call per row in
+the byte loop. Stream 7: `swap! a + 1` 129 B (the `+` read's block), a user defn read 641 B, the 1,155 B map entry —
+not reached this round. Next build's change list: the newline fix, the swap!/reset-vals! identity CAS (f29c7aa841),
+CP17's boot records (or the trip's producer fixed), a row reading RMASK / DEPTH / FLR.
