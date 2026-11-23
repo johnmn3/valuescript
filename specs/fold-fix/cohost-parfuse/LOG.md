@@ -1434,3 +1434,18 @@ at 100k with a non-boxing reducer): the bars now measure the walk at two lengths
 against every match's (< 1/10); PASS. The reader's message for a bare combining mark is an internal
 `vs.analyzer-scope/char-code-at-0` where Clojure says "Unsupported character" — a reader defect, open.
 Tools on this box: no rsync, no xxd (the chain used cp -a; python for bytes).
+
+### Nov 22-23, 6:54 PM-11:05 PM ET — F17 (wave 3 lane C): the cohost 1BRC program on CP17, its compile cut 4,008 -> 1,247 s
+Tree: detached c14533952c (CP17, builder 9556c54e4560cc06), cohost-main 7b35acd (boot19.wasm), wasmtime 45.0.1, NK1 v500k.
+- **Re-record + re-emit** (boot19, record-emit10.repl pointed at /w/f17): 248 s, 833 events, emit failures 0; the program is
+  byte-identical to CP12/CP13's (83bc522d35777dc1). Reference vanilla_main: w1 fold 26 ms, w4 30 ms, hash 9259dd6c5f124c92.
+- **Before, CP17 as shipped:** `vs mesh` compile + first run 4,008 s (load 6-9): THE SESSION (one process, 3,304 prelude +
+  935 program forms) 3,520 s, renumber ~100, link 93, mesh link 90. Cached: w1 fold 24-33 ms, wall 1.5-2.0 s; `vs run
+  --workers 4` 37-47 s a run (fold 22-37 ms). Path: ROW ("site: stats takes the streamed row fold over lines"). Every hash right.
+- **Cause 1 — a false macro route:** the program defines no macro; a comment in src/java/lang/Double.vs and cohost/io.cljc's
+  #?(:clj …) defmacro sent it to THE SESSION. Fix 7ed64258a2 (macro_live). Windowed instead: 3,324 s, fold 26-47 ms.
+- **Cause 2 — every window walked the whole file:** 11 windows of ~300 roots each analyzed + IR'd all 4,121 (15-16 min a
+  window). Fix 6ce9f63ef8 (boot.vs `start` stops a `pair` window at its end; last window launched first). Probe pair
+  f83dbb0251ff3b38: window outputs byte-identical to CP17's (vanilla_main, 2 windows). Cohost compile **1,247 s** (lock held,
+  mean load 7.3), windows 79-693 s; answer 9259dd6c5f124c92, fold 32 ms. Not landed: the boot.vs change needs a landing.
+- **Cause 3 — `vs run --workers N` skipped the run cache:** fix 7ed64258a2 (bin/vs): 1.40-1.51 s.
