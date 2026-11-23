@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-census-event
 source src/vs/macros.vs
 span sha256:28d859435fe054011d0a4cca891e6a659934159ea10f0df89f997e7090431490 294
-order 540
+order 541
 module fn fn.wasm sha256:2b8485ee5da9d40173330df86d8eadfd55ebdff7e71c26a1fbe646829cd806e5 1511 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

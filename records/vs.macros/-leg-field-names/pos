@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-377 2 2 11 2 45
+377 2 -20 25 -20 62 vs.macros/-acc-into
 386 2 2 3 7 15
 388 2 3 5 7 14
 393 2 3 20 3 27 vs.macros/-vec0

@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-rev
 source src/vs/macros.vs
 span sha256:d56f102fd09bfee4ac747ad846e64737414e9c275cb677a600593f84c0a4a4ac 212
-order 510
+order 511
 module fn fn.wasm sha256:bab17cd4da3738a3d6288f3a1d24107c65ac198249874a7c75a55a86b23f9476 1132 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"

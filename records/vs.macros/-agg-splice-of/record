@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-splice-of
 source src/vs/macros.vs
 span sha256:bf90d73169c7c3b4ff8e654e33bd1e2c1f534033892c1c525e51408268c8dac4 3064
-order 549
+order 550
 module fn fn.wasm sha256:818a64c68bdd40499a818d01002d96958f13cc223248eb601327f213c05726bd 9423 kind=1
 leaf fn 0 "vs.macros/f5-splice-mode"
 leaf fn 1 "lookup-value"

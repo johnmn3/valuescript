@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-poison-head?
 source src/vs/macros.vs
 span sha256:5f9f71a9ba67f4d512fe65d6df7780019ef8a60a281c81521c4fb6a2458eb614 697
-order 507
+order 508
 module fn fn.wasm sha256:9c90f375e0d975673f8af5f905a185be0e4dbae92995337ce6bac6a6547d80e6 9414 kind=1
 leaf fn 0 "with-redefs"
 leaf fn 1 "vs.macros/-strict-eq"

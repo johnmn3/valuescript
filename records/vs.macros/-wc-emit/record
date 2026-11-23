@@ -1,9 +1,9 @@
 vs-record 1
 name vs.macros/-wc-emit
 source src/vs/macros.vs
-span sha256:4a3a95a39745fd315069816c85afe7c58b57a5b841d9ae798db389febdc7ad38 365
+span sha256:2095d4c03ce1a7e5aa83cc1fbde0cd8d9d62ea97428593b31047a4d51f2a9f54 1545
 order 493
-module fn fn.wasm sha256:b0fc9e9568c4ea595cbeb305cc10963920c2f81f7db9de0d07504f2fae1ec087 2196 kind=1
+module fn fn.wasm sha256:cc5e740fc7d130d2efd55d1d34fd62e3c67d86e60e9afb012ea43e976502eca3 11329 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "let"
@@ -15,10 +15,31 @@ leaf fn 7 "vs.form-runtime/isVector"
 leaf fn 8 "vs.form-runtime/isList"
 leaf fn 9 "vs.form-runtime/makeVector"
 leaf fn 10 "vs.form-runtime/makeList"
-leaf fn 11 "if"
+leaf fn 11 "chk"
+leaf fn 12 "if"
+leaf fn 13 "case"
+leaf fn 14 "vs.macros/-wc-emit"
+leaf fn 15 "q"
+leaf fn 16 "str"
+leaf fn 17 "v"
+leaf fn 18 "d"
+leaf fn 19 "loop"
+leaf fn 20 "<"
+leaf fn 21 "-"
+leaf fn 22 "vs.macros/-wc-u8"
+leaf fn 23 ">="
+leaf fn 24 "<="
+leaf fn 25 "recur"
+leaf fn 26 "+"
+leaf fn 27 "unchecked-add"
+leaf fn 28 "clojure.core"
+leaf fn 29 "unchecked-multiply"
+inline vs.macros/-core-sym
 inline vs.macros/-list3
 inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-vec2
+inline vs.macros/-vec4
+inline vs.macros/-wc-sub
 layout value
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

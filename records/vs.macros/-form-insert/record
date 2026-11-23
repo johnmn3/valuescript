@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-form-insert
 source src/vs/macros.vs
 span sha256:cf4b207854c435ceb8461738b758707a205424e5af01baa5a5c88e75db02edf4 215
-order 575
+order 576
 module fn fn.wasm sha256:7430df79df596d6d5d90bfafb0ae7885a40b1b05d4dd5b354aaf9cce3e6c941b 1334 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.macros/-fnth"

@@ -20,8 +20,10 @@ vs-pos 1 relative
 2213 2 8 7 67 80 cond
 2215 2 9 31 9 56 vs.macros/-kw
 2231 2 9 20 9 61 vs.macros/-vec3
-2284 2 -115 31 -115 65
-2372 2 9 20 9 61 vs.macros/-vec3
+2233 2 -122 33 -122 62 vs.macros/-val-eq
+2260 2 9 20 9 61 vs.macros/-vec3
+2666 2 -116 34 -116 63
+2678 2 9 20 9 61 vs.macros/-vec3
 2691 2 8 7 67 80 cond
 2692 2 10 26 10 39
 2705 2 10 40 10 55 vs.macros/-kw
@@ -29,8 +31,6 @@ vs-pos 1 relative
 2814 2 8 7 67 80 cond
 2816 2 11 20 11 40 vs.macros/-kw
 2832 2 11 9 11 45 vs.macros/-vec3
-3267 2 -122 42 -122 55 vs.macros/-agg-head
-3279 2 11 9 11 45 vs.macros/-vec3
 3292 2 8 7 67 80 cond
 3293 2 12 26 12 39
 3306 2 12 40 12 61 vs.macros/-kw
@@ -38,6 +38,8 @@ vs-pos 1 relative
 3415 2 8 7 67 80 cond
 3417 2 13 20 13 41 vs.macros/-kw
 3433 2 13 9 13 46 vs.macros/-vec3
+3475 2 -90 45 -89 69 vs.macros/-agg-sym-is?
+3675 2 13 9 13 46 vs.macros/-vec3
 3893 2 8 7 67 80 cond
 3894 2 14 26 14 39
 3907 2 14 40 14 53 vs.macros/-kw
@@ -45,8 +47,6 @@ vs-pos 1 relative
 4016 2 8 7 67 80 cond
 4018 2 15 20 15 37 vs.macros/-kw
 4034 2 15 9 15 42 vs.macros/-vec3
-4278 2 -98 45 -98 74
-4483 2 15 9 15 42 vs.macros/-vec3
 4494 2 8 7 67 80 cond
 4495 2 16 20 16 41
 4504 2 16 9 67 79
@@ -54,8 +54,6 @@ vs-pos 1 relative
 4919 2 17 11 67 78 cond
 4921 2 18 45 18 63 vs.macros/-kw
 4937 2 18 34 18 68 vs.macros/-vec3
-4939 2 -97 48 -97 80
-4966 2 18 34 18 68 vs.macros/-vec3
 5403 2 17 11 67 78 cond
 5404 2 19 13 19 24
 5551 2 17 11 67 78 cond
@@ -77,10 +75,11 @@ vs-pos 1 relative
 7581 2 27 29 27 62
 7590 2 27 26 27 65
 7601 2 26 21 27 66 and
-7691 2 26 17 67 75
+7691 2 -93 45 -91 77 vs.macros/-val-eq
 7693 2 28 30 28 43 vs.macros/-kw
-7709 2 -132 41 -132 55 vs.macros/-vec3
-8197 2 26 17 67 75
+7709 2 -129 25 -129 56 vs.macros/-vec3
+7712 2 -88 45 -87 69 vs.macros/-agg-sym-is?
+8197 2 -93 45 -91 77 vs.macros/-val-eq
 8198 2 29 48 29 67 vs.macros/-val-eq
 8611 2 29 44 31 73
 8613 2 30 46 30 81
@@ -96,8 +95,8 @@ vs-pos 1 relative
 10218 2 34 46 34 57
 10232 2 34 35 34 58
 10239 2 34 23 67 72
-10241 2 -88 45 -87 69 vs.macros/-agg-sym-is?
-10254 2 -108 37 -108 56 vs.macros/-vec3
+10241 2 -84 54 -79 89 vs.macros/-kw
+10254 2 -128 34 -128 69 vs.macros/-vec3
 10257 2 42 91 43 99 vs.macros/-acc1
 10273 2 41 89 46 96 vs.macros/-acc-push
 10276 2 44 91 46 95
@@ -127,10 +126,10 @@ vs-pos 1 relative
 10542 2 36 46 67 69 vs.macros/-acc-push
 10545 2 67 57 67 68
 10559 2 36 46 67 69 vs.macros/-acc-push
-10575 2 36 32 67 70 vs.macros/-make-vector
-11021 2 -108 37 -108 56 vs.macros/-vec3
+10575 2 -127 34 -127 57 vs.macros/-make-vector
+11021 2 -128 34 -128 69 vs.macros/-vec3
 11508 2 32 21 67 73
-11509 2 26 17 67 75
+11509 2 -93 45 -91 77 vs.macros/-val-eq
 11510 2 22 15 67 76
 11511 2 17 11 67 78 cond
 11513 2 8 7 67 80 cond

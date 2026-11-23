@@ -1,36 +1,42 @@
 == fn
 vs-pos 1 relative
-341 2 2 11 2 31 vs.macros/-val-eq
-381 2 -211 5 -211 27 vs.macros/-val-eq
-386 2 2 11 2 31 vs.macros/-val-eq
-418 2 -26 5 -26 26 vs.macros/-val-eq
-423 2 2 11 2 31 vs.macros/-val-eq
-454 2 -26 5 -26 26 vs.macros/-val-eq
-456 2 2 11 2 31 vs.macros/-val-eq
-511 2 -60 5 -60 29
-518 2 2 11 2 31 vs.macros/-val-eq
+341 2 -240 5 -240 22 vs.macros/-val-eq
 648 2 2 7 2 53 or
+690 2 -28 5 -28 25 vs.macros/-val-eq
+702 2 2 7 2 53 or
+703 2 -25 5 -25 29 vs.macros/-val-eq
+708 2 2 7 2 53 or
 737 2 2 32 2 52 vs.macros/-val-eq
-850 2 -229 5 -229 34 vs.macros/-val-eq
-852 2 2 32 2 52 vs.macros/-val-eq
+838 2 -239 5 -239 24 vs.macros/-val-eq
+893 2 2 32 2 52 vs.macros/-val-eq
+958 2 -25 5 -25 29 vs.macros/-val-eq
+963 2 2 32 2 52 vs.macros/-val-eq
+977 2 -229 5 -229 34 vs.macros/-val-eq
+1037 2 2 32 2 52 vs.macros/-val-eq
 1044 2 2 7 2 53 or
+1045 2 -228 5 -228 35 vs.macros/-val-eq
+1048 2 2 7 2 53 or
 1125 2 2 3 4 76
 1133 2 4 13 4 34 vs.macros/-val-eq
-1246 2 -210 5 -210 28 vs.macros/-val-eq
-1256 2 4 13 4 34 vs.macros/-val-eq
-1373 2 -240 5 -240 22 vs.macros/-val-eq
-1433 2 4 13 4 34 vs.macros/-val-eq
-1440 2 4 9 4 57 or
-1454 2 -232 5 -232 27 vs.macros/-val-eq
-1464 2 4 9 4 57 or
-1529 2 -38 5 -38 26 vs.macros/-val-eq
-1642 2 -239 5 -239 24 vs.macros/-val-eq
-1644 2 -38 5 -38 26 vs.macros/-val-eq
-1836 2 4 9 4 57 or
-1845 2 -167 5 -167 29
-1863 2 -228 5 -228 35 vs.macros/-val-eq
-1915 2 -167 5 -167 29
+1210 2 -210 5 -210 28 vs.macros/-val-eq
+1222 2 4 13 4 34 vs.macros/-val-eq
+1262 2 -68 5 -68 31
+1267 2 4 13 4 34 vs.macros/-val-eq
+1299 2 -68 5 -68 31
+1312 2 4 13 4 34 vs.macros/-val-eq
+1440 2 -183 5 -183 24
+1495 2 -67 5 -67 32
+1520 2 -183 5 -183 24
+1529 2 4 35 4 56 vs.macros/-val-eq
+1630 2 -67 5 -67 32
+1634 2 4 35 4 56 vs.macros/-val-eq
+1800 2 -236 5 -236 21 vs.macros/-val-eq
+1825 2 4 35 4 56 vs.macros/-val-eq
+1836 2 -183 5 -183 24
+1837 2 -30 5 -30 27 vs.macros/-val-eq
+1839 2 4 9 4 57 or
+1845 2 -24 5 -24 27 vs.macros/-val-eq
 1916 2 4 9 4 57 or
-1917 2 4 5 4 75
+1917 2 -139 5 -139 24
 1931 2 2 3 4 76
 1932 0 0 0 0 0

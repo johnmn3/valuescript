@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/areduce-core
 source src/vs/macros.vs
 span sha256:dfec7390d3c1be894b6c2ca3eb2e56a4fadd85322cce826327b8125138e3da81 418
-order 592
+order 593
 module fn fn.wasm sha256:76f217eaea13ebea243f0b6bb9601c482a1d160eca421f4709f8c375dc911257 4881 kind=1
 leaf fn 0 "areduce_a__"
 leaf fn 1 "str"

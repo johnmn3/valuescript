@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/agg-emit-site
 source src/vs/macros.vs
 span sha256:4cdc0b294c906711bcd602840d422fbf10660450d45ab588b888f86d066ad48a 3028
-order 499
+order 500
 module fn fn.wasm sha256:fb5ea1e3586f85883589a1d2714f4d04428f3a9767a4dff665ff3cc2e281fedf 12401 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "__aggcap"

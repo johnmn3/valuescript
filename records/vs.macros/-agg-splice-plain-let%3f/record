@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-splice-plain-let?
 source src/vs/macros.vs
 span sha256:9344b441bbec04c460c1459e1c307df052a91f41b744d73ad8fcbbfc3c8810bb 408
-order 525
+order 526
 module fn fn.wasm sha256:f0307db237072fd63b73c281fe0c54db894fd64da6840b52a37aeb1396fbc5a1 1102 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

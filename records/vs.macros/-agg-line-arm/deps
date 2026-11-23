@@ -19,7 +19,6 @@ vs.macros/-make-vector
 vs.macros/-sym
 vs.macros/-vec2
 vs.macros/-vec3
-vs.macros/-vec4
 vs.macros/-vec6
 vs.macros/defn-core
 vs.reader-host/sym

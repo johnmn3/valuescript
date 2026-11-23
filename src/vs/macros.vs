@@ -6376,39 +6376,35 @@
                                   (-wc-bc (-list3 (-sym "<=") xa xb)))
                        (-vec3 (-kw "w") xa xb)))))
           nil)
+        ;; parse-long: an optional `-`, then 1 to 18 ASCII digits (no overflow), else DEOPT (`+`, an empty window, more
+        ;; digits, a non-digit: the generic step answers those rows). No `if` yields a number: a numeric `if` merges boxed
+        ;; values, and every arithmetic past it leaves the rung (MEASURED on probe pair ead13b7e, specs/fold-fix/probes/a2/
+        ;; lr2.vs: 34.6 class-3 boxes a row, 1,671 B a row, while the same row's control flow branched on booleans only
+        ;; would box none) — the sign is a [:case], the digits a [:parse] loop whose exit is the rest of the row
         (if (-val-eq nm "parse-long") (= n 1) false)
         (if (-kw-is? (-wc-kw d0) "w")
           (let [ws (-fnth d0 1) we (-fnth d0 2)
-                xc (-wc-sub x "c") xs (-wc-sub x "s") xm (-wc-sub x "m") xq (-wc-sub x "q") xv (-wc-sub x "v")
-                xd (-wc-sub x "d")]
-            (-wc-r (-acc5 (-wc-bl xc (-list4 (-sym "if") (-list3 (-sym "<") ws we) (-wc-u8 base ws) -1))
-                          (-wc-bl xs (-list4 (-sym "if") (-list3 (-sym "=") xc 45) (-list3 (-sym "+") ws 1)
-                                             (-list4 (-sym "if") (-list3 (-sym "=") xc 43) (-list3 (-sym "+") ws 1) ws)))
-                          (-wc-bl xm (-list4 (-sym "if")
-                                             (-list4 (-sym "if") (-list3 (-sym "<") xs we)
-                                                     (-list3 (-sym "<=") (-list3 (-sym "-") we xs) 18) false)
-                                             (-list3 (-sym "loop") (-vec4 xq xs xv 0)
-                                                     (-list4 (-sym "if") (-list3 (-sym "<") xq we)
-                                                             (-list3 (-sym "let")
-                                                                     (-vec2 xd (-list3 (-sym "-") (-wc-u8 base xq) 48))
-                                                                     (-list4 (-sym "if")
-                                                                             (-list4 (-sym "if") (-list3 (-sym ">=") xd 0)
-                                                                                     (-list3 (-sym "<=") xd 9) false)
-                                                                             (-list3 (-sym "recur") (-list2 (-sym "inc") xq)
-                                                                                     (-list3 (-core-sym "unchecked-add")
-                                                                                             (-list3 (-core-sym "unchecked-multiply") xv 10)
-                                                                                             xd))
-                                                                             -1))
-                                                             xv))
-                                             -1))
-                          (-wc-bc (-list3 (-sym ">=") xm 0))
-                          (-wc-bl x (-list4 (-sym "if") (-list3 (-sym "=") xc 45) (-list2 (-core-sym "-") xm) xm)))
+                xc (-wc-sub x "c") xs (-wc-sub x "s") xm (-wc-sub x "m")]
+            (-wc-r (-acc4 (-wc-bc (-list3 (-sym "<") ws we))
+                          (-wc-bl xc (-wc-u8 base ws))
+                          (-wc-bc (-list2 (-core-sym "not") (-list3 (-sym "=") xc 43)))
+                          (-vec4 (-kw "case") (-list3 (-sym "=") xc 45)
+                                 (-make-vector (-acc5 (-wc-bl xs (-list3 (-sym "+") ws 1))
+                                                      (-wc-bc (-list3 (-sym "<") xs we))
+                                                      (-wc-bc (-list3 (-sym "<=") (-list3 (-sym "-") we xs) 18))
+                                                      (-make-vector (-acc5 (-kw "parse") xm xs we base))
+                                                      (-wc-bl x (-list3 (-core-sym "-") 0 xm))))
+                                 (-make-vector (-acc3 (-wc-bc (-list3 (-sym "<=") (-list3 (-sym "-") we ws) 18))
+                                                      (-make-vector (-acc5 (-kw "parse") xm ws we base))
+                                                      (-wc-bl x xm)))))
                    (-vec2 (-kw "l") x)))
           nil)
+        ;; first: the first byte, an ASCII char; an empty window or a non-ASCII byte DEOPTs
         (if (-val-eq nm "first") (= n 1) false)
         (if (-kw-is? (-wc-kw d0) "w")
           (let [ws (-fnth d0 1) we (-fnth d0 2)]
-            (-wc-r (-acc2 (-wc-bl x (-list4 (-sym "if") (-list3 (-sym "<") ws we) (-wc-u8 base ws) -1))
+            (-wc-r (-acc3 (-wc-bc (-list3 (-sym "<") ws we))
+                          (-wc-bl x (-wc-u8 base ws))
                           (-wc-bc (-list3 (-sym "<") x 128)))
                    (-vec2 (-kw "c") x)))
           nil)
@@ -6437,17 +6433,36 @@
                                   (-vec2 (-kw "b") x))))
         :else nil))))
 
-;; the binds around body: [:let x f] → (let [x f] …), [:chk f] → (if f … true) — true is the row's DEOPT answer
+;; the binds around body: [:let x f] → (let [x f] …); [:chk f] → (if f … true) — true is the row's DEOPT answer;
+;; [:case c A B] → (if c <A, then the rest> <B, then the rest>) — the rest written into both arms; [:parse x from to base]
+;; → the digit loop over [from, to), the rest of the row at its exit with x bound to the magnitude (a non-digit DEOPTs)
 (defn- -wc-emit [binds body]
   (loop [i (- (vs.form-runtime/formCount binds) 1)
          acc body]
     (if (< i 0)
       acc
-      (let [b (-fnth binds i)]
+      (let [b (-fnth binds i)
+            kb (-fnth b 0)]
         (recur (- i 1)
-               (if (-kw-is? (-fnth b 0) "let")
-                 (-list3 (-sym "let") (-vec2 (-fnth b 1) (-fnth b 2)) acc)
-                 (-list4 (-sym "if") (-fnth b 1) acc true)))))))
+               (cond
+                 (-kw-is? kb "let") (-list3 (-sym "let") (-vec2 (-fnth b 1) (-fnth b 2)) acc)
+                 (-kw-is? kb "chk") (-list4 (-sym "if") (-fnth b 1) acc true)
+                 (-kw-is? kb "case") (-list4 (-sym "if") (-fnth b 1) (-wc-emit (-fnth b 2) acc) (-wc-emit (-fnth b 3) acc))
+                 :else
+                 (let [x (-fnth b 1) q (-wc-sub x "q") v (-wc-sub x "v") d (-wc-sub x "d") to (-fnth b 3)]
+                   (-list3 (-sym "loop") (-vec4 q (-fnth b 2) v 0)
+                           (-list4 (-sym "if") (-list3 (-sym "<") q to)
+                                   (-list3 (-sym "let") (-vec2 d (-list3 (-sym "-") (-wc-u8 (-fnth b 4) q) 48))
+                                           (-list4 (-sym "if")
+                                                   (-list4 (-sym "if") (-list3 (-sym ">=") d 0) (-list3 (-sym "<=") d 9) false)
+                                                   (-list3 (-sym "recur") (-list3 (-sym "+") q 1)
+                                                           (-list3 (-core-sym "unchecked-add")
+                                                                   (-list3 (-core-sym "unchecked-multiply") v 10) d))
+                                                   true))
+                                   (-list3 (-sym "let") (-vec2 x v) acc))))))))))
+
+;; field i's word of a probed slot: the slot's address + 24 + 8i (program_runtime.vs pscr_ld64 / pscr_st64's own address)
+(defn- -wc-fa [sa i] (-list3 (-sym "+") sa (+ 24 (* 8 i))))
 
 ;; T compiled under env: a form answering true (deopt this row) or false (the row is in the table); nil when refused.
 ;; cx2 = [k base leaf ops tab helper]. The tail [key value] is tier 2's machine over the key's bytes (-agg-machine-inline's
@@ -6474,19 +6489,20 @@
               ks (-fnth dk 1)
               ke (-fnth dk 2)
               slot (-agg-t "bslot" k)
+              sa (-agg-t "bsa" k)
               ws (loop [i 0
-                        a (-acc0)]
+                        a (-acc2 sa (-list2 (-sym "long") slot))]
                    (if (< i nf)
                      (recur (+ i 1)
                             (-acc-push (-acc-push a (-sym (str "bw__agg" k "_" i)))
-                                       (-agg-combine (-fnth ops i) (-list4 (-agg-pscr "ld64") tab slot i) v)))
+                                       (-agg-combine (-fnth ops i) (-list2 (vs.reader-host/sym "i64" "mmap") (-wc-fa sa i)) v)))
                      a))
               stores (loop [i (- nf 1)
                             acc false]
                        (if (< i 0)
                          acc
                          (recur (- i 1)
-                                (-list3 (-sym "do") (-list5 (-agg-pscr "st64!") tab slot i (-sym (str "bw__agg" k "_" i)))
+                                (-list3 (-sym "do") (-list3 (vs.reader-host/sym "i64!" "mmap") (-wc-fa sa i) (-sym (str "bw__agg" k "_" i)))
                                         acc))))]
           (-list3 (-sym "let")
                   (-vec2 slot (-list4 (-agg-pscr "probe") tab (-list3 (-sym "+") base ks) (-list3 (-sym "-") ke ks)))
@@ -6601,9 +6617,18 @@
                                       row)
                               ;; THE BYTE ROW (-agg-byte-row): the line is the window [p, ce) of the leaf, never made
                               ;; its end by rt-scan16 (the first \n at or past p before lhi, else lhi — the scan's rule;
-                              ;; in a proven-long frame the rung emits it as the 16-byte vector scan)
-                              (-list3 (-sym "let") (-vec4 le (-list5 (vs.reader-host/sym "rt-scan16" "vs.core") base p lhi 10) ce cr)
-                                      (-list4 (-sym "if") brow ldeopt (-list2 (-sym "recur") (-list2 (-sym "inc") le)))))
+                              ;; in a proven-long frame the rung emits it as the 16-byte vector scan); the \r rule as two
+                              ;; arms that bind ce, never a numeric `if` (a merged number leaves the rung: -wc-simple)
+                              (let [body (-list4 (-sym "if") brow ldeopt (-list2 (-sym "recur") (-list3 (-sym "+") le 1)))]
+                                (-list3 (-sym "let") (-vec2 le (-list5 (vs.reader-host/sym "rt-scan16" "vs.core") base p lhi 10))
+                                        (-list4 (-sym "if")
+                                                (-list4 (-sym "if") (-list3 (-sym "<") le lhi)
+                                                        (-list4 (-sym "if") (-list3 (-sym "<") p le)
+                                                                (-list3 (-sym "=") (-agg-line-byte base (-list3 (-sym "-") le 1)) 13)
+                                                                false)
+                                                        false)
+                                                (-list3 (-sym "let") (-vec2 ce (-list3 (-sym "-") le 1)) body)
+                                                (-list3 (-sym "let") (-vec2 ce le) body)))))
                             finish)))))
 
 ;; the P1 loop over the site's source: the LINE arm (a LineRange chunk, -agg-line-arm above), the WINDOW arm (O2.2,

@@ -1,12 +1,13 @@
 == fn
 vs-pos 1 relative
 353 2 2 13 2 36 vs.macros/-agg-local?
-891 2 2 8 2 37
-972 2 -11 15 -11 62 or
+891 2 -4 3 -4 54
+972 2 2 3 3 48 and
 1058 2 2 43 2 72 vs.macros/-agg-in-strs?
-1596 2 -4 35 -4 51
-1677 2 -11 15 -11 62 or
+1596 2 2 38 2 73
+1677 2 -13 40 -13 59 vs.macros/-val-eq
 1763 2 3 13 3 46 vs.macros/-agg-defs-name?
 2515 2 3 8 3 47
-2596 2 -11 15 -11 62 or
+2596 2 -13 40 -13 59 vs.macros/-val-eq
+2600 2 2 3 3 48 and
 2604 0 0 0 0 0

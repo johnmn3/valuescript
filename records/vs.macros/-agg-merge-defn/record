@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-merge-defn
 source src/vs/macros.vs
 span sha256:fd669a3f1877ab65853420f168e4cfd851e3ede86af93c8642fef31a3874f085 1915
-order 502
+order 503
 module fn fn.wasm sha256:e9d8a87efad50dbaad0858d03fc726171202ec01f8f61886119a1c3accfb7bc9 10678 kind=1
 leaf fn 0 "tab"
 leaf fn 1 "vs.reader-host/sym"

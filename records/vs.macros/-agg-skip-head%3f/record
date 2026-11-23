@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-skip-head?
 source src/vs/macros.vs
 span sha256:968699c7e87e6233ebb763e0643d43f6e6e255c0ae110725ab71b70b088bc6b2 229
-order 551
+order 552
 module fn fn.wasm sha256:cee90f22bcfb2484779054e3d4e026037622032659cf7cb2012e50fcfd1eadd9 3479 kind=1
 leaf fn 0 "quote"
 leaf fn 1 "vs.macros/-strict-eq"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-pmap-head?
 source src/vs/macros.vs
 span sha256:12592907cc3a8f31dab074a694dce9be35e27e3cc9fb5e63e2e98420ad16d97a 409
-order 552
+order 553
 module fn fn.wasm sha256:53013685c2ab440ef773cd7f0af7f765f28bb86b258e62ce7d4fa73637ba0c27 3911 kind=1
 leaf fn 0 "pmap"
 leaf fn 1 "vs.macros/-strict-eq"

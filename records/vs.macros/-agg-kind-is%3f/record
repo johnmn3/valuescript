@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-kind-is?
 source src/vs/macros.vs
 span sha256:c719029cc07dd5c1e4077a6229957422799280279702997069aa186df20d43c0 86
-order 539
+order 540
 module fn fn.wasm sha256:70ec8c97ac2d00a4d3c06da0959f46803ddba25f472ca5846043755757483ad4 814 kind=1
 leaf fn 0 "vs.macros/-kw-is?"
 leaf fn 1 "str"

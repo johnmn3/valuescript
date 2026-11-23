@@ -32,14 +32,14 @@ vs-pos 1 relative
 1784 2 4 83 4 111 vs.macros/-val-eq
 2091 2 4 52 4 112 or
 2093 2 2 7 4 114 and
-2189 2 -7 18 -7 76 vs.macros/-acc-push
+2189 2 2 3 6 7
 2191 2 5 13 5 59
 2208 2 5 5 5 72 vs.macros/-list2
 2210 2 5 60 5 71
 2223 2 5 5 5 72 vs.macros/-list2
-2263 2 -9 22 -9 91 vs.macros/-acc-push
-2267 2 5 5 5 72 vs.macros/-list2
-2316 2 -6 27 -6 34
-2328 2 5 5 5 72 vs.macros/-list2
-2644 2 -7 18 -7 76 vs.macros/-acc-push
+2275 2 -9 22 -9 91 vs.macros/-acc-push
+2285 2 5 5 5 72 vs.macros/-list2
+2291 2 -6 27 -6 34
+2342 2 5 5 5 72 vs.macros/-list2
+2644 2 2 3 6 7
 2648 0 0 0 0 0

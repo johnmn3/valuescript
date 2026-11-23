@@ -3,7 +3,7 @@ vs-pos 1 relative
 345 2 2 12 2 55 vs.macros/expand-deftype-leg*
 381 2 2 3 5 11
 383 2 3 12 3 46
-392 2 3 9 3 49
+392 2 -19 34 -17 81 vs.macros/-acc6
 426 2 3 5 5 10
 428 2 4 15 4 26 vs.macros/-sym
 444 2 4 7 4 84 vs.macros/-list3

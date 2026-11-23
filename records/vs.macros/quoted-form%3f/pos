@@ -4,8 +4,6 @@ vs-pos 1 relative
 378 2 2 3 4 41 and
 464 2 3 17 3 46
 473 2 3 8 3 49 vs.macros/-val-eq
-500 2 -287 39 -287 68 vs.macros/-acc-into
-507 2 3 8 3 49 vs.macros/-val-eq
 780 2 2 3 4 41 and
 866 2 4 20 4 31
 879 2 4 8 4 40 vs.macros/sym-named?

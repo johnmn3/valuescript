@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-byte-row
 source src/vs/macros.vs
 span sha256:ba2763a5f4c9b83350013c3d271bb32599e0142274ef86693852543f26232fa4 653
-order 495
+order 496
 module fn fn.wasm sha256:5c4f690f3593e4b41ede1fc27c8aaae8dcb32963a1bc89d563d65fcd159a5b06 3860 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"

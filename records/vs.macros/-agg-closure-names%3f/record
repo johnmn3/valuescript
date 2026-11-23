@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-closure-names?
 source src/vs/macros.vs
 span sha256:ee2370656f48f418b54a5fa6f4a86a72f05c78421d185310c727f469a2bd7261 273
-order 544
+order 545
 module fn fn.wasm sha256:78b56f5ffaad0c254da1890c32fd52b1a8b8ebab5eda50a1227ff45faf679d1e 1359 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

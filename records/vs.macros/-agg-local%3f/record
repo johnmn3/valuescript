@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-local?
 source src/vs/macros.vs
 span sha256:48cbc017eb2bbf81210d36917145cf6a2dca430ab47f4fedafe736be9704468a 176
-order 509
+order 510
 module fn fn.wasm sha256:7870b5e55626465f7abd8940d31dd734305f480b5b2261dc1cc94591bfa6b67c 948 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
