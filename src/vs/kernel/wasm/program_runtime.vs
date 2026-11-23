@@ -15025,6 +15025,74 @@
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l))))
          nsname))
+     ;; THE REDEF SCAN ($defindex's first pass, each top-level form): a name a `with-redefs` binding vector or a
+     ;; `with-redefs-fn` map's `(var name)` key names anywhere in the unit — inside a defn body or a deftest, before or
+     ;; after its def — is counted once more ($dfcount), so its fn def reads as defined twice and takes the redefinition
+     ;; path ($rp_dup / $rd_mark above): its body lifted under a private name, every call and every value reference of
+     ;; the name through its var. Clojure's with-redefs sets the var's root and every caller reads the var; VS links a
+     ;; call of a defn to its fn, so a caller compiled before the with-redefs — or any value reference, `(reduce f …)` —
+     ;; never saw the redefinition (the analyzer's mark, analyzer.vs mark-redef-vars!, reaches only CALLS analyzed after
+     ;; it). Only the names a unit redefines pay the var read; every other call stays direct. Like Clojure's ^:redef
+     ;; under direct linking, inferred from the unit. MEASURED before (lane D4, 2026-11-23 ET, pair 9556c54e, JVM Clojure
+     ;; 1.12.0 beside it): `(defn run-reduce [] (reduce step [] [1 2]))` / `(defn call-step [] (step [] 2))`, then
+     ;; with-redefs of step: VS [1 2] / [2], JVM [10 20] / [:r 2]; after a with-redefs had marked step, `(reduce step …)`
+     ;; and `step` returned as a value still read the linked fn (VS [1 2] / [3], JVM [10 20] / [30]);
+     ;; pscr_agg_test with-redefs-runs-the-original-form read [5 5 5 1] for [1 1 1 1]. quote, syntax-quote and comment
+     ;; hold data, never a with-redefs that runs: not descended. Only unqualified binders (another namespace's var is
+     ;; not this unit's def).
+     (wasm/defn- dfs_redef_sym {:return :none} [e nsname]
+       (wasm/when (wasm/zero? (is_sym_marker e)) (wasm/return))
+       (wasm/when (wasm/zero? (nilp (runtime/runtime_sym_ns e))) (wasm/return))
+       (wasm/drop (dfcount (dfs_q nsname (runtime/runtime_sym_name e)))))
+     (wasm/defn- dfs_redefs {:return :none} [form nsname]
+       (wasm/let [hn 0 n 0 i 0 b 0 nb 0 e 0]
+         (wasm/when (wasm/zero? (is_form_blk form)) (wasm/return))
+         (wasm/set! n (wasm/i32-load (wasm/+ form 16)))
+         (wasm/when (wasm/= (wasm/i32-load form) 1818850164)   ;; 'list'
+           (wasm/set! hn (dfs_head form))
+           (wasm/when hn
+             (wasm/when (wasm/bit-or (dfs_eq hn (wasm/i64-const "0x65746f7571") (wasm/i64-const "0x0") 5)   ;; "quote"
+                          (wasm/bit-or (dfs_eq hn (wasm/i64-const "0x712d7861746e7973") (wasm/i64-const "0x65746f75") 12)   ;; "syntax-quote"
+                            (dfs_eq hn (wasm/i64-const "0x746e656d6d6f63") (wasm/i64-const "0x0") 7)))   ;; "comment"
+               (wasm/return))
+             ;; (with-redefs [name val …] body…): every even element of the binding vector
+             (wasm/when (wasm/bit-and (wasm/>= n 2)
+                          (dfs_eq hn (wasm/i64-const "0x6465722d68746977") (wasm/i64-const "0x736665") 11))   ;; "with-redefs"
+               (wasm/set! b (fnthr form 1))
+               (wasm/when (wasm/bit-and (is_form_blk b) (wasm/= (wasm/i32-load b) 1986356000))   ;; 'vec '
+                 (wasm/set! nb (wasm/i32-load (wasm/+ b 16)))
+                 (wasm/set! i 0)
+                 (wasm/block d
+                   (wasm/loop l
+                     (wasm/br-if d (wasm/>= i nb))
+                     (dfs_redef_sym (fnthr b i) nsname)
+                     (wasm/set! i (wasm/+ i 2))
+                     (wasm/br l)))))
+             ;; (with-redefs-fn {(var name) val …} f): every (var name) of the map
+             (wasm/when (wasm/bit-and (wasm/>= n 2)
+                          (dfs_eq hn (wasm/i64-const "0x6465722d68746977") (wasm/i64-const "0x6e662d736665") 14))   ;; "with-redefs-fn"
+               (wasm/set! b (fnthr form 1))
+               (wasm/when (wasm/bit-and (is_form_blk b) (wasm/= (wasm/i32-load b) 1835102240))   ;; 'map '
+                 (wasm/set! nb (wasm/i32-load (wasm/+ b 16)))
+                 (wasm/set! i 0)
+                 (wasm/block d
+                   (wasm/loop l
+                     (wasm/br-if d (wasm/>= i nb))
+                     (wasm/set! e (fnthr b i))
+                     (wasm/when (wasm/bit-and (is_form_blk e) (wasm/= (wasm/i32-load e) 1818850164))
+                       (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load (wasm/+ e 16)) 2)
+                                    (dfs_eq (dfs_head e) (wasm/i64-const "0x726176") (wasm/i64-const "0x0") 3))   ;; "var"
+                         (dfs_redef_sym (fnthr e 1) nsname)))
+                     (wasm/set! i (wasm/+ i 1))
+                     (wasm/br l)))))))
+         ;; every element of any form: a with-redefs inside a defn, a fn, a let, a deftest
+         (wasm/set! i 0)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (dfs_redefs (fnthr form i) nsname)
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))))
      ;; $defindex — every def's name marks from the unit's READER forms, two
      ;; passes (count, then mark) so a name defined as a fn twice is counted
      ;; before any of its marks are read. Called by boot's compile arm under
@@ -15042,6 +15110,7 @@
              (wasm/block fd
                (wasm/loop fl
                  (wasm/br-if fd (wasm/>= i n))
+                 (wasm/when (wasm/= pass 1) (dfs_redefs (fnthr raw i) nsname))   ;; THE REDEF SCAN (above)
                  (wasm/set! nsname (dfs_walk (fnthr raw i) nsname pass))
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br fl)))

@@ -565,11 +565,16 @@
           (= (subs s i (+ i 1)) ".") i
           :else (recur (- i 1)))))
 
-;; upper-initial? — s begins with A-Z (a class name's first letter)
+;; upper-initial? — s begins with A-Z (a class name's first letter). The core's char-code-at-0, named through vs.core:
+;; the emitter answers an ASCII lead byte inline and calls the callee BY NAME for any other (backend.vs
+;; d-emit-charcode0's host leg), and spelled bare here that name was vs.analyzer-scope/char-code-at-0, bound by
+;; nothing. MEASURED before (lane D4, pair 9556c54e): every unresolved symbol whose first character is not ASCII —
+;; `(println été)`, a bare U+0301 — stopped `X 2 0 … vs.analyzer-scope/char-code-at-0` where Clojure says
+;; `Unable to resolve symbol: été in this context`
 (defn upper-initial? [s]
   (if (< (string-length s) 1)
     false
-    (let [c (char-code-at-0 s)] (and (>= c 65) (<= c 90)))))
+    (let [c (vs.core/char-code-at-0 s)] (and (>= c 65) (<= c 90)))))
 
 ;; dotted-class-name? — `a.b.C`: a dot after the first letter, the last segment capitalized
 (defn dotted-class-name? [nm]
