@@ -301,7 +301,7 @@
 (declare rt-reader-meta-form rt-regex? rt-region-ctr rt-rethrow rt-rgxl rt-root-meta)
 (declare rt-root-with-meta rt-roster rt-scat rt-seal-eq rt-seq-from rt-seq-from-raw rt-seq-mark)
 (declare rt-scatn)   ;; PAIR12-STRN (box 2026-11-16)
-(declare rt-floor-mark rt-floor-reset)   ;; THE READ FLOOR (tally.vs tl_floor_rel): program_runtime.vs rows of the next kernel landing
+(declare rt-floor-mark rt-floor-reset rt-floor-main)   ;; THE READ FLOOR (tally.vs tl_floor_rel): program_runtime.vs rows of the next kernel landing
 (declare rt-row-map)   ;; RACE-NK-ROWMAP (box 2026-11-16): the ROW helpers' result map (race-nk/r1)
 (declare rt-xxh3-128!)   ;; RACE-NK VSF (box 2026-11-16): the ROW helpers' key hash for the flat map's order (race-nk/r7)
 (declare rt-typed-t)   ;; RACE-NK FLAT U4b (2026-11-17): a typed flat map's row read whole as its record (flat-map-rec)
@@ -10422,6 +10422,7 @@
 ;; the counts live in the free list's region, where no host clears them.
 (defn prog--vs--run-begin--0 []
   (rt-hold-reset)
+  (rt-floor-main)   ;; THE READ FLOOR (tally.vs): this thread is the run's main — its releases may go to its own floor
   ;; THE COMPOSITION (Oct 25 23:24): the spawn-hold row (program-runtime prog:vs.core/rt-mesh-hold) is reachable from
   ;; every program's run-begin hook — a program link keeps only what corpus code reaches, and the mesh transform
   ;; (wasm-threads/transform.py) needs the row in every program it rewires, whichever thread API the program used.
