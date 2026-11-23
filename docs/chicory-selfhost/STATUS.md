@@ -56,6 +56,13 @@ xor, rotr, and). The IR: 5,150,208 B, 1,125,455 code words, widest frame 123 slo
 constant globals, rotate immediates and the write-set rule for block entries took it to 136.9 M / ~245 ms. Call cost:
 fib(32) (7.05 M calls) runs in 122–151 ms interpreted, ~17 ns a call with its body.
 
+The VS image itself runs interpreted too (6:03 PM ET): ModI takes `src/vs/kernel/wasm/valuescript.wasm` (17,175,363 B,
+18,826 functions) in 6.1 s (parse + validate 3.6 s, translate 2.2 s) to a 65,961,032 B IR — 15.8 M code words, no
+function refused, widest frame 639 slots. `count p.vs` prints `5` and `symtab -` 501,280 B, both `cmp`-identical to
+wasmtime's, exit 0: interpreted 3.09 s and 3.27 s (first instruction at 13.6 ms, ~52 M interpreted calls each), where
+`wasmtime run` with its compile cache warm (`~/.cache/wasmtime`) takes 0.51–0.58 s and 0.48 s. Its native build was
+not attempted here (p.wasm's, 12× smaller, takes 37 s).
+
 **M2 — mixed mode: green.** p.wasm with part of its functions compiled (`--so m.so --compiled <spec>`), all
 `cmp`-identical, exit 0 (`--stats` run times):
 
