@@ -5,6 +5,28 @@ Last updated 2026-11-23, 5:14 PM ET (the section below); before it, 4:21 PM ET. 
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## The CLI on the native engine — vs run and a vs test slice, A/B against wasmtime (5:42–5:47 PM ET)
+
+`WASMTIME_BIN` = `aot/vs-engine` (the CLI's own engine variable), the real wasmtime 45.0.1 behind it for misses;
+`VS_ENGINE_LOG` names what served each call. The builder, the core image (`valuescript-core+lib.wasm`, native build
+63 s) and the source-map tool (26 s) native; every test program itself on wasmtime (a miss: programs are not built
+natively by default).
+
+| run | native engine | wasmtime | result |
+|---|---|---|---|
+| `vs run p.vs`, 3 alternating rounds, load 2.2 | 1,580–1,701 ms | 2,078–2,119 ms | stdout identical, rc 0 |
+| `vs test -v` on 10 files (apply, arity, assoc, async, atom, bigint, binary-abi, bit-ops, bool-box, bug1) | 161 s | 174 s | **verdicts identical**: 9 PASS; `binary_abi_test` WALLED on both (compile over its 60 s bound, box loaded by an agent's builds) |
+
+M3 re-derived on the merged tree (`da5d161f91`): `test/embed/ab.py` with the merged build's `vs-embed-native`
+against the agent's vs-embed: `ROWS MATCH`, rc 0 (5:47:10 PM ET).
+
+What the slice says: the engine switch is equivalent on what it ran, and the end-to-end gain is small (~8%) because
+each test's own program still runs on wasmtime and the CLI's bash orchestration is unchanged; the builder's ~2× is
+one leg of five per test. The next gain is the programs: loaded as records into the native image (M3, now merged) or
+run at once by the interpreter tier (M6, running). Queued for the next emitter batch (rule 22: it re-keys every
+module, a 204 s builder rebuild): the M3 agent's ABI-4 request, global type and mutability in the descriptor so a
+mismatched global import is refused as wasmtime refuses it.
+
 ## Native modules — M3: the dynamic-link ABI's dev protocol served natively; the builder's session row-for-row with vs-embed
 
 `aot/vs-embed-native.c` (built by `aot/build`) is vs/term/hosts/c/vs-embed.c's protocol (dynamic-link-abi.md §6) with
