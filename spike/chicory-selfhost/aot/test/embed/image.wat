@@ -9,7 +9,7 @@
   (memory (export "memory") 2 64 shared)
   (table (export "tbl") 8 4096 funcref)          ;; the image's own rows: 8 / 4 = 2
   (tag $t0 (export "t0") (param i32))
-  (global $g0 (export "g0") (mut i32) (i32.const 7))
+  (global $g0 (export "g0") (export "g:p/gg") (mut i32) (i32.const 7))   ;; g:p/gg: a kernel record's g.p/gg
   ;; the script: request n's template at (16384 + 8n): offset, length
   (data (i32.const 16384) "\40\40\00\00\1c\00\00\00\60\40\00\00\1d\00\00\00\80\40\00\00\13\00\00\00\a0\40\00\00\14\00\00\00")
   (data (i32.const 16448) "V @ 0 0 0 0 x\0aD @ 0 0 0 0 2\0a")

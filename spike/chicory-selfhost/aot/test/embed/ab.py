@@ -63,6 +63,12 @@ RECORDS = [
       (func (export "invoke.d0") (param i32) (result i32) (local.get 0)))''',
 ]
 
+# a kernel record (THE KERNEL ROW, ABI §6 kload/kcall): one function at its own type; its global g.p/gg is the image's
+# g:p/gg, its callee kernel.f7 the image's export of the field f7
+KERNEL = '''(module (import "g" "p/gg" (global $g (mut i32))) (import "kernel" "f7" (func $d (param i32) (result i32)))
+  (func (export "kd") (param i64 i32) (result i64)
+    (i64.add (i64.add (i64.extend_i32_s (global.get $g)) (local.get 0)) (i64.extend_i32_s (call $d (local.get 1))))))'''
+
 def req(op, rid, payload=''):
     b = payload.encode()
     return f'{op} {rid} {len(b)}\n'.encode() + b
@@ -77,7 +83,9 @@ STREAM = b''.join([
     req('spawn', 14),
     req('xcall', 15, '1 10 4'), req('xcall', 16, '1 0 5'), req('xcall', 17, '1 5 0'), req('xcall', 18, '1 6 0'),
     req('call', 19, '10 6'),
-    req('quit', 20),
+    req('kload', 20, 'k900.wasm 900'), req('kcall', 21, '900 5 3'), req('kcall', 22, '900 -9 1'),
+    req('kload', 23, 'k900.wasm 900'),                # a k already loaded is refused
+    req('quit', 24),
 ])
 
 def symtab(path, legs, fns):
@@ -112,10 +120,13 @@ def main():
     ap = argparse.ArgumentParser()
     for a in ('--wasm-tools', '--vs-embed', '--native', '--engine', '--work'):
         ap.add_argument(a, required=True)
+    ap.add_argument('--cold', action='store_true', help='a fresh vs-engine cache under <work>: every record built')
     o = ap.parse_args()
     w = os.path.abspath(o.work)
     shutil.rmtree(w, ignore_errors=True)
     os.makedirs(w)
+    if o.cold:
+        os.environ['VS_ENGINE_CACHE'] = os.path.join(w, 'cache')
     img = os.path.join(w, 'image.wasm')
     subprocess.run([o.wasm_tools, 'parse', os.path.join(HERE, 'image.wat'), '-o', img], check=True)
     symtab(os.path.join(w, 'image.symtab'), [('r.inc', 2), ('r.boom', 3)], [('vr-row-alloc', 4), ('vr-row-record', 5)])
@@ -125,6 +136,8 @@ def main():
         for k, src in enumerate(RECORDS):
             open(os.path.join(w, f'r{k}.wat'), 'w').write(src)
             subprocess.run([o.wasm_tools, 'parse', os.path.join(w, f'r{k}.wat'), '-o', os.path.join(d, f'm{k}.wasm')], check=True)
+        open(os.path.join(w, 'k900.wat'), 'w').write(KERNEL)
+        subprocess.run([o.wasm_tools, 'parse', os.path.join(w, 'k900.wat'), '-o', os.path.join(d, 'k900.wasm')], check=True)
     so = subprocess.run([o.engine, 'build', img], check=True, capture_output=True, text=True).stdout.strip() + '/m.so'
     runs = {
         'wasmtime': [o.vs_embed, '--dir', os.path.join(w, 'wasmtime') + '::/', img, 'session'],

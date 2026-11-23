@@ -239,33 +239,42 @@ static void toolchain_init(const char *self) {
   emitd_out = fdopen(pout[0], "r");
 }
 
-/* the record's native build: its .so path (cache hit, or emitted + compiled now); times in ns; -> 0 ok, else why */
+/* A record's native build, in two halves so a request's records compile side by side: the begin hashes the bytes
+ * (the cache key: sha256("toolchain:<id>\nmodule:<sha256>\n"), vs-engine's), and on a miss emits the C through the
+ * resident emitter and starts cc; the end waits for cc and publishes <cache>/<key>/m.so by one rename. Times in ns. */
 typedef struct { long long emit_ns, cc_ns; int hit; char sha[65]; } build_t;
-static char *rec_build(const uint8_t *b, size_t n, char *so, size_t socap, build_t *bt) {
+typedef struct {
+  build_t bt;
+  char so[4500], tmp[4400], dir[4400], tso[4500];
+  pid_t pid;                   /* cc, while it runs */
+  long long t_cc;
+  char *why;
+} bjob_t;
+static void rb_begin(const uint8_t *b, size_t n, bjob_t *j) {
   sha256_t s;
-  char key_in[256], key[65];
+  char key_in[256], key[65], in[4500], cfile[4500];
+  memset(j, 0, sizeof *j);
   sha_init(&s);
   sha_add(&s, b, n);
-  sha_hex(&s, bt->sha);
-  snprintf(key_in, sizeof key_in, "toolchain:%s\nmodule:%s\n", tid, bt->sha);
+  sha_hex(&s, j->bt.sha);
+  snprintf(key_in, sizeof key_in, "toolchain:%s\nmodule:%s\n", tid, j->bt.sha);
   sha_init(&s);
   sha_add(&s, key_in, strlen(key_in));
   sha_hex(&s, key);
-  snprintf(so, socap, "%s/%s/m.so", cache_dir, key);
-  bt->emit_ns = bt->cc_ns = 0;
-  bt->hit = access(so, R_OK) == 0;
-  if (bt->hit) return NULL;
-  char tmp[4400], in[4500], cfile[4500], tso[4500];
+  snprintf(j->dir, sizeof j->dir, "%s/%s", cache_dir, key);
+  snprintf(j->so, sizeof j->so, "%s/m.so", j->dir);
+  j->bt.hit = access(j->so, R_OK) == 0;
+  if (j->bt.hit) return;
   pthread_mutex_lock(&emit_mu);
-  snprintf(tmp, sizeof tmp, "%s/%s.tmp.%d.%ld", cache_dir, key, (int) getpid(), ++build_seq);
+  snprintf(j->tmp, sizeof j->tmp, "%s/%s.tmp.%d.%ld", cache_dir, key, (int) getpid(), ++build_seq);
   pthread_mutex_unlock(&emit_mu);
   mkdir(cache_dir, 0777);
-  if (mkdir(tmp, 0777) && errno != EEXIST) return strdup("build: cannot make its directory");
-  snprintf(in, sizeof in, "%s/m.wasm", tmp);
-  snprintf(cfile, sizeof cfile, "%s/m.c", tmp);
-  snprintf(tso, sizeof tso, "%s/m.so", tmp);
+  if (mkdir(j->tmp, 0777) && errno != EEXIST) { j->why = strdup("build: cannot make its directory"); return; }
+  snprintf(in, sizeof in, "%s/m.wasm", j->tmp);
+  snprintf(cfile, sizeof cfile, "%s/m.c", j->tmp);
+  snprintf(j->tso, sizeof j->tso, "%s/m.so", j->tmp);
   FILE *f = fopen(in, "wb");
-  if (!f || fwrite(b, 1, n, f) != n) { if (f) fclose(f); return strdup("build: cannot write the module"); }
+  if (!f || fwrite(b, 1, n, f) != n) { if (f) fclose(f); j->why = strdup("build: cannot write the module"); return; }
   fclose(f);
   /* the emitter: one line out, one line back (`ok …` / `refused <why>` / `failed <why>`) */
   char ans[2048];
@@ -274,27 +283,45 @@ static char *rec_build(const uint8_t *b, size_t n, char *so, size_t socap, build
   int okw = fprintf(emitd_in, "%s %s\n", in, cfile) > 0 && fflush(emitd_in) == 0;
   char *got = okw ? fgets(ans, sizeof ans, emitd_out) : NULL;
   pthread_mutex_unlock(&emit_mu);
-  long long t1 = now_ns();
-  bt->emit_ns = t1 - t0;
-  if (!got) return strdup("build: the resident emitter is gone");
+  j->t_cc = now_ns();
+  j->bt.emit_ns = j->t_cc - t0;
+  if (!got) { j->why = strdup("build: the resident emitter is gone"); return; }
   for (char *p = ans; *p; p++) if (*p == '\n') *p = 0;
-  if (strncmp(ans, "ok", 2)) { char *w; if (asprintf(&w, "emit: %s", ans) < 0) w = strdup("emit"); return w; }
-  /* cc, vs-engine's recipe (CFLAGS, -lm) in one invocation: compile and link */
+  if (strncmp(ans, "ok", 2)) { if (asprintf(&j->why, "emit: %s", ans) < 0) j->why = strdup("emit"); return; }
+  unlink(in);
+  /* cc, vs-engine's recipe (its CFLAGS, -lm) in one invocation: compile and link */
   char inc[4200];
   snprintf(inc, sizeof inc, "-I%s", aot_dir);
-  char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-o", tso, cfile, "-lm", NULL};
-  pid_t pid;
+  char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-o", j->tso, cfile, "-lm", NULL};
+  if (posix_spawnp(&j->pid, cc_bin, NULL, NULL, av, environ)) { j->pid = 0; j->why = strdup("build: cannot run cc"); }
+}
+static char *rb_end(bjob_t *j) {
+  if (j->why) { char *w = j->why; j->why = NULL; return w; }
+  if (j->bt.hit) return NULL;
   int st = -1;
-  if (posix_spawnp(&pid, cc_bin, NULL, NULL, av, environ)) return strdup("build: cannot run cc");
-  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
-  bt->cc_ns = now_ns() - t1;
+  while (waitpid(j->pid, &st, 0) < 0 && errno == EINTR) {}
+  j->pid = 0;
+  j->bt.cc_ns = now_ns() - j->t_cc;
   if (!WIFEXITED(st) || WEXITSTATUS(st)) return strdup("build: cc failed");
+  char cfile[4500];
+  snprintf(cfile, sizeof cfile, "%s/m.c", j->tmp);
   unlink(cfile);
-  unlink(in);
-  char dir[4400];
-  snprintf(dir, sizeof dir, "%s/%s", cache_dir, key);
-  if (rename(tmp, dir)) { unlink(tso); rmdir(tmp); }   /* another build published first: its .so is the same */
-  return access(so, R_OK) == 0 ? NULL : strdup("build: no shared object");
+  if (rename(j->tmp, j->dir)) { unlink(j->tso); rmdir(j->tmp); }   /* another build published first: the same .so */
+  return access(j->so, R_OK) == 0 ? NULL : strdup("build: no shared object");
+}
+/* the builds a request started ahead of its loads (prebuild), by the bytes' sha: their own costs for the L rows */
+typedef struct { char sha[65]; build_t bt; } done_t;
+static done_t prebuilt[256];
+static int nprebuilt;
+static char *rec_build(const uint8_t *b, size_t n, char *so, size_t socap, build_t *bt) {
+  bjob_t j;
+  rb_begin(b, n, &j);
+  char *w = rb_end(&j);
+  snprintf(so, socap, "%s", j.so);
+  *bt = j.bt;
+  for (int i = 0; i < nprebuilt; i++)
+    if (!strcmp(prebuilt[i].sha, bt->sha)) { *bt = prebuilt[i].bt; prebuilt[i].sha[0] = 0; break; }
+  return w;
 }
 
 /* ── the resident emitter (`--emitd <classpath> <libjvm>`): Endive's parser + ModC in one JVM, driven through JNI.
@@ -701,7 +728,12 @@ static int rec_add(int k, const uint8_t *b, size_t n, int kernel, char **why) {
   int np = -1;
   if (kernel) {
     int nf = 0;
-    for (uint32_t i = 0; i < m->d->nexports; i++) if (m->d->exports[i].kind == VSMOD_FUNC) nf++;
+    for (uint32_t i = 0; i < m->d->nexports; i++)
+      if (m->d->exports[i].kind == VSMOD_FUNC) {
+        char s[32];
+        nf++;
+        np = sig_decode(m->d->fsigs[m->d->exports[i].index], s, sizeof s) ? (int) (strchr(s, ':') - s) : -1;
+      }
     if (nf != 1) { *why = strdup("not-one-function-export"); return -1; }
   } else np = entry_params(m);
   pthread_mutex_lock(&rec_mu);
@@ -726,6 +758,34 @@ static int rec_compile(int k, char **why) {
   int i = rec_add(k, b, n, 0, why);
   free(b);
   return i;
+}
+/* a request's records built ahead of their loads: emitted one after another (one emitter), compiled side by side;
+ * the loads that follow find them in the cache, in the request's order, and report each build's own costs */
+static void prebuild(const int *ks, int cnt) {
+  static bjob_t jobs[256];
+  int nj = 0;
+  nprebuilt = 0;
+  for (int i = 0; i < cnt && nj < 256; i++) {
+    int have = 0;
+    pthread_mutex_lock(&rec_mu);
+    for (int r = 0; r < nrecs && !have; r++) have = recs[r].k == ks[i];
+    pthread_mutex_unlock(&rec_mu);
+    if (have) continue;
+    char path[4200];
+    snprintf(path, sizeof path, "%s/m%d.wasm", host_dir, ks[i]);
+    size_t n = 0;
+    uint8_t *b = read_file(path, &n);
+    if (!b) continue;                          /* the load names it */
+    rb_begin(b, n, &jobs[nj]);
+    free(b);
+    if (!jobs[nj].bt.hit) nj++;
+  }
+  for (int i = 0; i < nj; i++) {
+    char *w = rb_end(&jobs[i]);
+    if (w) { free(w); continue; }              /* its load builds again and names the failure */
+    snprintf(prebuilt[nprebuilt].sha, sizeof prebuilt[nprebuilt].sha, "%s", jobs[i].bt.sha);
+    prebuilt[nprebuilt++].bt = jobs[i].bt;
+  }
 }
 /* THE KERNEL RECORD (U4.4b item 4; vs-embed.c kern_compile): the one-defn module at <file> as record k, held */
 static int kern_compile(const char *file, int k, char **why) {
@@ -1223,6 +1283,7 @@ static char *serve_frame(char *json) {
     for (int j = 0; j < cnt && j < MAXREC; j++) { ks[j] = k0 + j; kinds[j] = -1; }
   }
   last_form_ran = 0;
+  prebuild(ks, cnt < 256 ? cnt : 256);
   for (int pass = 0; pass < 2; pass++)
     for (int j = 0; j < cnt; j++) {
       if ((kinds[j] == 1 || kinds[j] == 5) != (pass == 0) && kinds[j] >= 0) continue;
@@ -1471,6 +1532,11 @@ static void serve(void) {
       int cnt = last_nrec - k0, last = -1;
       k0 = cur_first_k >= 0 ? cur_first_k : k0;
       int k1 = k0 + (cnt > 0 ? cnt : 0);
+      {
+        int ks[256], nk = 0;
+        for (int k = k0; k < k1 && nk < 256; k++) ks[nk++] = k;
+        prebuild(ks, nk);
+      }
       for (int k = k0; k < k1; k++) {
         char *why = NULL;
         int ri = rec_compile(k, &why);
