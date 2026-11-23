@@ -5,6 +5,101 @@ Last updated 2026-11-23, 5:14 PM ET (the section below); before it, 4:21 PM ET. 
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## C2 — the image as a module set, natively: vs-boot built; the boot is blocked at THE LINK's jobs (measured)
+
+Lane `wip/c2-manifest-boot` (from `9fd75c48cc`). This box, 2026-11-23, 6:29–6:52 PM ET: gcc 13.3.0, OpenJDK 21.0.13,
+wasmtime 45.0.1, wasm-tools 1.263.0, Endive 1.2.0 (vs-aot's pinned jar), toolchain id `28120f99…`, a private vs-aot
+cache, cc jobs capped at 2 (other lanes on the box). Not done: no session starts from a manifest. What is built, what
+was measured, and the blockers, each with the job THE LINK does that nothing does at load.
+
+**Built: `aot/vs-boot.c`** (C; vs-embed-native.c included whole, its `main` renamed, nothing in it changed).
+`vs-boot --write-manifest <records-root> <source>...` writes a manifest — one module a line, `<path> <fn|form> <name>`
+— from the records tree's own `record` files; `vs-boot [--measure] --manifest <file> … <image.wasm> <argv…>` builds
+every module by vs-aot's cache law (the resident emitter, then cc, `--jobs` at once), dlopens them all, then either
+binds every import by ABI §3 against the image's instance with no guest code run and tallies the outcome per class
+(`--measure`), or boots: the image's `_start` on the session thread, every manifest module loaded at its FIRST read
+point (L/X rows as vs-embed-native writes them), then the dev protocol. Build line in its header (aot/build.c does not
+build it yet). The manifest's order is the records' (source position, `order` line, name), NOT THE LINK's: that needs
+records.py linkstream's span matching (3,584 of the 6,813 corpus records carry no `order` line) — a manifest
+producer's job (stream 5's `vs build`), not the loader's.
+
+**The minimal image.** The template (`bake-cut`, cold tool compiles, 183 s, 6:29:34–6:32:37 PM ET) is 1,852,496 B, sha
+`298aa351…` — byte-identical to the template the shipped builder was linked over (`valuescript.manifest.json`
+`generation.template`). 5,851 functions (the builder 18,826), 698 globals, 7 data segments (191 KB), exports `memory`
+and `_start` only: kernel.wasm (400,262 B) + runtime.wasm (16,295 B) + the five kernel ports from their 3,520 k1
+records + bake's dispatchers + **255 stub members** (functions 21–275, `unreachable`, one symtab member row each).
+Its table (`template.wasm symtab -`): 2,750 rows (member 255, function 724, leg 141 of which 125 bind a function).
+Natively: emit 4.7 s + cc 28.9 s (2 jobs). THE LINK over an EMPTY stream (`template.wasm pairlink template.wasm
+all.rec`, all.rec = `02 00 00`; rc 0, 0.056 s) is the smallest generation the link makes: 1,918,891 B, 5,896
+functions (+ `DIRECT/dispatch|throw|redef-<n>`, `ROW/miss-0..3`, `pl:init`, `_start`), exports `tbl` and every
+`f<i>`/`g<i>`/`t<i>` (6,598), `u.d0`–`u.d8` rows → `DIRECT/redef-0..8`. **As written it is invalid**: nine adapters
+(`DIRECT/dispatch-0..6`, `throw-7`, `throw-8`) are typed -1 (`wasm-tools validate`: `unknown type 4294967295 … at
+offset 0x2fde`) — boot.vs `$lk_dadapt` takes the type a stream site recorded for `u.d<n>` (L+840 +88+4n) and an empty
+stream records none. Rewritten in scratch (each -1 as the padded LEB of its `redef-<n>` twin's type) it validates and
+builds natively in 23.7 s; the rows below for "the generation" are that file.
+
+**The corpus as a manifest** (`vs-boot --write-manifest records <the 13 corpus files in records.py CORPUS_ORDER>`,
+0.08 s): 6,813 definitions, **7,305 modules**, 10,662,385 B; 129 form modules (the builder's `.names` has 129
+`form<k>`), 7,176 fn.
+
+| corpus manifest, natively | cold (empty cache), 6:37:36–6:42:56 PM ET, load 2.1–3.5 | warm, three runs 6:51:44–6:51:58 PM ET, load 0.25 |
+|---|---|---|
+| build | **315.5 s** wall: 6,832 built, 444 duplicates found cached, 29 refused (below); emit 6.9 s summed, cc 622.7 s summed (2 jobs) | 0.30–0.35 s (key checks) |
+| dlopen + describe | 3.36 s | **2.94–3.20 s** (0.40–0.44 ms an object; read + key 0.23–0.25 s more) |
+| bind every import (§3), no init run | 1.40 s | 0.94–1.21 s |
+| total | 320.3 s | **4.62–4.94 s** |
+
+Against today's start: the shipped builder's native object (vs-aot's cache, 34,382,720 B) dlopens in 0.90–1.13 ms and
+instantiates in 0.22–0.27 ms (vs-embed-native, three runs, 6:49 PM ET); `toolchain/session-start.py` (wasmtime, the
+precompiled builder + the 2,713-record core bundle) reports `startup_total_s` 0.856–1.14 s (6:50 PM ET). So 7,276
+dlopens cost ~3 s where one object costs ~1 ms: per-record objects are the unit of COMPILE, not of LOADING; a warm boot
+wants the stable records packed (many descriptors in one object) and per-record objects for the changed ones.
+
+**What §3 does with every corpus import** (`--measure`, 7,276 modules; 29 not built):
+
+| import class | against the template | against the generation |
+|---|---|---|
+| `env.memory` | 7,276 bound | 7,276 bound |
+| a leg with a leg row → `f<i>` | **175,558 stubbed**: the template exports no `f<i>` | 175,698 bound (u.d7/u.d8 now have rows) |
+| a leg with no leg row (`h.n0-2`, `u.m1`, `u.mp`; also the builder's, ABI §3) | 36,518 stubbed | 36,378 stubbed |
+| a leaf global `l.<text>` | **63,341 refused** (`UNRESOLVED!l.vs.reader/make-reader` first) | **63,341 refused** |
+| modules: every import bound / stubs only / a refused import | 0 / 408 / 6,868 | 0 / 408 / 6,868 |
+
+**The boot** (`vs-boot --exec-load abi --manifest corpus.manifest … <image> session s.vs`, stdin `eval 1 7\n(+ 1 2)`):
+on the template `B 134 0 0 3801 … before-first-read-point wasm trap: wasm \`unreachable\` instruction executed`
+(3.7 s wall, of which the image ran 3.8 ms); on the generation the same (`… 2636 …`). wasmtime names it: function 22
+`vs.analyzer-scope/sc-new` (a stub) called from 1787 ← 1789 (the template's `_start`) [← 5895, the generation's
+`_start`]; `template.wasm count p.vs` traps in function 21 `vs.reader/read-string-all` from `_start`.
+
+**The blockers, each the THE LINK job nothing does at load** (all re-derived on this tree; none fixed here — every
+fix is a VS source change or the module compiler's, named in the lane's report):
+1. **THE RE-POINT.** The boot calls 19 corpus members (boot.vs's `compiler.*` imports; with the value plans and the
+   serving table, 255 stub members) by a static `call` to an `unreachable` stub; only `$lk_repoint` (boot.vs:8160:
+   every template body rewritten through a function map) rebinds them. The session dies before its first read point,
+   so no load can run.
+2. **THE LEAF RELOCATION at load.** 6,897 of 7,305 corpus modules import 63,980 leaf globals (9,380 distinct texts);
+   §3's rule needs the image to export `ThreadUnsafeLoadScratch` and `vs.load.intern` — no source under `src/`
+   defines either and the shipped builder's symtab and `.names` name neither (grep: 0).
+3. **THE PUBLISHED MEMBERS and THE NAME-LAST MEMBERS.** The template exports no `f<i>` and its `u.d0`–`u.d6` rows name
+   the name-FIRST dispatcher `leg:utility.call-by-name-<n>` (functions 4893–4899, the `u.f<n>` rows' own; u.d7/u.d8
+   none) — every corpus module imports `u.d0`–`u.d6`. A pair link makes both (`$lk_ixexp`, `$lk_dredef`, `$st_succ`);
+   the empty-stream generation has them (above).
+4. **THE ROWS.** 0 of 7,305 corpus modules export `invoke.d0`–`d3` (exports: `$entry`, 7,305), so §4 gives none a row
+   and no def can be published as a fn value through its Var; their calls of each other (`u.d<n>` + a leaf name) are
+   resolved only by THE LINK, per site (`$lk_dres`, boot.vs:4966), into direct calls. Under a `:direct` image the
+   name-last member has no by-name route (ABI §3), so a loaded record reaches only Vars and dispatcher arms —
+   MEASURED on the shipped builder itself (vs-embed-native, 6:50 PM ET): `(+ 1 2)` answers `R 1 0 0 22484096`, but
+   `(defn c2f [x] (* x 2))`'s def form throws `vs.core/rt-var-of-fn` and its call `vs.core/num-mul` (`(defn h3 [x]
+   (inc x))`: `vs.core/num-inc`). The done bar's defn + call reference rows therefore come from a `:redef` dev image
+   (not on this box), not from `valuescript.wasm`.
+5. **THE INIT ORDER.** `pl:init` runs the 129 form records in THE LINK's (span-matched) order; the manifest above does
+   not carry it (its producer's job).
+6. **The module compiler refuses 29 valid records** (the 29 of 30 corpus modules with a leaf import name holding a
+   3-byte UTF-8 character, U+2014 or U+2026; the 30th holds only U+00B7 and builds): Endive 1.2.0
+   `Encoding.readName(buf)` = `readName(buf, true)`, which refuses any name with a char ≥ 128 that is not
+   `Character.isUnicodeIdentifierPart` ("malformed UTF-8 encoding"), while Wasm names need only be valid UTF-8 —
+   `wasm-tools validate --features all` rc 0 and `wasmtime compile` rc 0 on `records/vs.core/coll-pop-rest/fn.wasm`.
+
 ## vs.cli — tools.cli's contract written in VS, the `vs` front's first module (BUILD-CUTOVER §3; 6:42 PM ET)
 
 Branch `wip/vs-cli` (from `26b6da15a4`). `src/vs/cli.vs`, ns `vs.cli`: `parse-opts`, `summarize`, `format-lines`,
