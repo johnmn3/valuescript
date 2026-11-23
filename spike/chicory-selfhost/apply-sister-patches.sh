@@ -16,6 +16,6 @@ while IFS= read -r f; do
   fi
   m=$(echo "$rel" | sed -E 's#^fork/([^/]+)/src/.*#\1#')
   case " ${modules[*]-} " in *" :$m:relocateJar "*) ;; *) modules+=(":$m:relocateJar") ;; esac
-done < <(find "$HERE/sister-patches/fork" -type f -name '*.java')
+done < <(find "$HERE/sister-patches/fork" -type f)
 init=(); [ -n "${GRADLE_INIT:-}" ] && init=(--init-script "$GRADLE_INIT")
 (cd "$SIS/fork" && ./gradlew ${init[@]+"${init[@]}"} "${modules[@]}" -Pteavm.localNodeJS=true --no-daemon --console=plain)

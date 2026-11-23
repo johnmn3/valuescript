@@ -76,6 +76,10 @@ $JC -nowarn --release 8 -d "$WORK/c/stubs" -cp "$FORK_CP" $(find "$SIS/stubs/org
 mkdir -p "$WORK/c/stubs/META-INF"
 cp "$SIS/stubs/META-INF/teavm.properties" "$WORK/c/stubs/META-INF/teavm.properties"
 $JC -d "$WORK/c/driver" -cp "$FORK_CP" $(find "$SIS/driver" -name '*.java')
+# driver patches (sister-patches/driver/**): compiled over the sister's driver classes (STATUS.md, native runner)
+if [ "${SISTER_PATCHES:-1}" = 1 ] && [ -d "$HERE/sister-patches/driver" ]; then
+  $JC -d "$WORK/c/driver" -cp "$FORK_CP" $(find "$HERE/sister-patches/driver" -name '*.java')
+fi
 $JC -d "$WORK/c/gen" -cp "$L/asm-9.8.jar" $(find "$SIS/gen" -name '*.java')
 
 # 3b. app root: the runner, compiled against Endive, and Endive's classes
@@ -161,12 +165,26 @@ KNOBS=()
   -Dteavm.inline.smallMethodPrefixes="${INLINE_PREFIXES:-run.endive.,spike.}")
 # INLINE_LARGE=1: the same small methods also into callers past TeaVM's per-caller budget (big guest functions)
 [ "${INLINE_LARGE:-}" = 1 ] && KNOBS+=(-Dteavm.inline.smallIntoLarge=true)
+# TARGET=c: the fork's C backend (the driver patch, sister-patches/driver/spike/Build.java): the image is
+# $OUT/all.c, built below by $CC into $OUT/runner. C_MIN_HEAP / C_MAX_HEAP: the C runtime's GC heap, MiB.
+[ "${TARGET:-}" = c ] && KNOBS+=(-Dspike.target=C -Dspike.c.minHeapMiB="${C_MIN_HEAP:-4}" \
+  -Dspike.c.maxHeapMiB="${C_MAX_HEAP:-128}")
 $J -Xmx$HEAP -XX:+UseParallelGC -Dteavm.spike.optWithFast=true ${KNOBS[@]+"${KNOBS[@]}"} -cp "$CP" spike.Build "$MAIN" "$OUT" true "$OPT"
 rc=$?
 set -e
 say "spike.Build rc=$rc"
 [ "$rc" = 0 ] || exit "$rc"
 
+# 7c. TARGET=c: one C compiler call, no runtime glue (CC, CFLAGS; TeaVM's runtime needs libm and, on Linux, librt)
+if [ "${TARGET:-}" = c ]; then
+  CC=${CC:-cc}; CFLAGS=${CFLAGS:--O2}
+  say "C compile: $CC $CFLAGS all.c ($(du -sh "$OUT" | cut -f1) of C)"
+  t0=$(date +%s)
+  # shellcheck disable=SC2086
+  (cd "$OUT" && $CC $CFLAGS -o runner all.c -lm -lrt -pthread)
+  say "done: $OUT/runner ($(stat -c %s "$OUT/runner") bytes, cc $(( $(date +%s) - t0 )) s); run: $OUT/runner add"
+  exit 0
+fi
 # 7. the runtime glue (build.sh:241-243)
 CORE_JAR=$(echo "$FORK"/core/build/libs/core-*.jar)
 (cd "$OUT" && unzip -o -q -j "$CORE_JAR" org/teavm/backend/wasm/wasm-gc-runtime.js)
