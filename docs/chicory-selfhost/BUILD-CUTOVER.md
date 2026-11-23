@@ -9,6 +9,11 @@ valuescript-relative; `docs/procedure.md` writes the same tools with a `vs/` pre
 
 ## 1. Status, plainly
 
+**Update, 2026-11-23 ~4:30 PM ET: M2's core is green.** p.wasm through Endive's parser + the C emitter runs at
+wasmtime's speed (median ~35 ms against ~35 ms, stdout identical) and builds cold in 22 s (split, parallel) to
+69 s (one file), against the TeaVM route's 816 s (STATUS.md, "Native modules — M2 core"). C3's bar for p.wasm holds,
+and on this program the speed bar C7 waits on is met. What follows in this section is the 4:08 PM ET status.
+
 **This lane has nothing yet that makes VS's own build faster.** What it has, measured (STATUS.md):
 
 - A native runner and a universal launcher (`aot/vs-aot`, `aot/vs-aot-build`): any `.wasm` runs as native code, no

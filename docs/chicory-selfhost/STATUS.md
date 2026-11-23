@@ -1,9 +1,32 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-23, 4:13 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+Last updated 2026-11-23, 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## Native modules — M2 core green: p.wasm at wasmtime's speed, cold 22–69 s instead of 816 s
+
+p.wasm (1,434,639 B, 9,575 functions: exceptions, atomics, call_indirect, shared memory) through Endive's parser +
+the C emitter (`16a730961f`, `90f0be754b`) → `cc -O2` → `vs-load`, this box, 2026-11-23 ~4:20–4:30 PM ET:
+
+| p.wasm | warm wall (7 alternating rounds) | cold, from the .wasm |
+|---|---|---|
+| C emitter, one file | **30–62 ms, median ~35** | emit 1.1 s + cc 69–72 s |
+| C emitter, `--split 4`, parts compiled side by side | 34–72 ms, median ~42 | emit 1.4 s + cc **22 s** |
+| wasmtime 45.0.1, precompiled, VS flags | 33–47 ms, median ~35 | (compile 2.6 s, earlier measure) |
+| TeaVM route, all fixes (`db9e04ba8`) | 103–131 ms | 816 s |
+
+Output: stdout `cmp`-identical to wasmtime's, exit 0 on both. Size: 15,415,575 B of C (the TeaVM route: 221 MB),
+a 3,046,840 B shared object. The split build gives up some cross-file inlining (median ~42 against ~35 ms) for a
+3× shorter cold build; which a cache entry uses is a per-host choice.
+
+What this means for the plan: the guest code is no longer the gap. The ~3× of the TeaVM route was TeaVM's layer
+(shadow stacks, class-init checks, Java semantics in guest code); Wasm → C directly, compiled by the host's C
+compiler, runs at Cranelift's speed on this program. The interpreter of the earlier sections, and the TeaVM image,
+stay out of the hot path entirely. Not yet covered: memory.atomic.wait/notify, imported globals/tables/tags
+(records), table ops other than call_indirect, multi-result functions, SIMD; each is refused at compile time,
+named.
 
 ## Native modules — M1 green: one module, its own object, run by the native loader (operator: "Proceed with those impls")
 
