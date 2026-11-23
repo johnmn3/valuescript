@@ -14,5 +14,10 @@ $CC -O2 -Wall -DVS_AOT_TOOLCHAIN="\"$ID\"" -DVS_AOT_BUILD_DEFAULT="\"$HERE/vs-ao
 # -rdynamic: the loader's vs_* functions (vsmod.h) are what every module's object links against at dlopen
 $CC -O2 -Wall -rdynamic -o "$OUT/vs-load" "$HERE/vs-load.c" -ldl -lpthread 2> "$OUT/cc-load.log" \
   || { cat "$OUT/cc-load.log" >&2; exit 1; }
+# the interpreter tier (STATUS.md, "Interpreter tier (M6)"): vs-load's runtime + the bytecode loop + one adapter pair
+# per signature of aot/vs-interp.sigs; it promotes hot functions through vs-engine (its default path compiled in)
+python3 -I "$HERE/vs-interp-adapters" emit "$HERE/vs-interp.sigs" > "$OUT/vs-interp-adapters.h"
+$CC -O2 -Wall -rdynamic -I"$HERE" -I"$OUT" -DVS_INTERP_ENGINE_DEFAULT="\"$HERE/vs-engine\"" -o "$OUT/vs-interp" \
+  "$HERE/vs-interp.c" -ldl -lpthread -lm 2> "$OUT/cc-interp.log" || { cat "$OUT/cc-interp.log" >&2; exit 1; }
 size() { stat -c %s "$1" 2>/dev/null || wc -c < "$1"; }
-echo "aot/build: $OUT/vs-aot ($(size "$OUT/vs-aot") B), $OUT/vs-load ($(size "$OUT/vs-load") B), toolchain $ID"
+echo "aot/build: $OUT/vs-aot ($(size "$OUT/vs-aot") B), $OUT/vs-load ($(size "$OUT/vs-load") B), $OUT/vs-interp ($(size "$OUT/vs-interp") B), toolchain $ID"
