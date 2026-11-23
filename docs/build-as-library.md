@@ -188,3 +188,12 @@ items 4-7 are its **C1** (done bar: `toolchain/vs-build --land` makes the same n
 on one tree, byte-equal), **C2** (the image as a module set on `vs-embed`'s loader — no dev-image link, no landing
 link) is owned jointly, and item 8 is its **C9**. main's `spike/chicory-selfhost/` is merged into this branch
 (e486259671).
+
+**The ruling that widens item 8 (operator, 2026-11-23 ~6:00 PM ET, verbatim, recorded in BUILD-CUTOVER.md §1):** "I don't
+want any bash or python in our pipeline". Item 8 is therefore every build tool, not only the four Python ones: the
+`.vs` driver replaces `toolchain/vs-build` (bash, written for C1) as well, and where a tool must spawn a process (a
+session, the compiler) the capability is the native launcher's (`spike/chicory-selfhost/aot/`, C), never a bash or
+Python spawner. The split with the native lane (BUILD-CUTOVER.md §3): stream 5 ports the mint, its key (`records.py`),
+the scheduler and the driver (`pmint2.py`, `mint-records`, `vs-build`) and the harvest side of `session-start.py`; the
+native lane owns the session's boot from records (C2), `vs.cli` and `vs.main` (which retire `scripts/vs-wasm-leg`). The
+native lane's branch is merged here at aed77612c0.
