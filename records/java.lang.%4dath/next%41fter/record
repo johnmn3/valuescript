@@ -1,0 +1,22 @@
+vs-record 1
+name java.lang.Math/nextAfter
+source src/java/lang/Math.vs
+span sha256:9749ca8b2666c9fc8807111d81f074c7c1fabc1612b862e63338bbe1af924bb9 65
+order 1000465
+module fn fn.wasm sha256:b13ba196685f445de3806905b08da57322f30654334c50ec4cfbce43410b4d68 917 kind=1 arity=66
+leaf fn 0 "number?"
+leaf fn 1 "No matching method "
+leaf fn 2 "nextAfter"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "java.lang.StrictMath/-nextAfter"
+leaf fn 13 "vs.core/rt-dbl"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

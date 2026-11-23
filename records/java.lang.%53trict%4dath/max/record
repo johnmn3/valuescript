@@ -1,0 +1,24 @@
+vs-record 1
+name java.lang.StrictMath/max
+source src/java/lang/StrictMath.vs
+span sha256:487ec2090a8833d6f07f74b541a48ba550b9016cbdc54ecb9161b127303e5350 266
+order 1000425
+module fn fn.wasm sha256:01f0c1209378560e42e1f13a1ebaf06eac2586086caf052f25a6839a5cc2f88d 1894 kind=1 arity=66
+leaf fn 0 "number?"
+leaf fn 1 "No matching method "
+leaf fn 2 "max"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/num-float?"
+leaf fn 13 "NaN?"
+leaf fn 14 "values-equal"
+leaf fn 15 "vs.core/rt-dbl"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

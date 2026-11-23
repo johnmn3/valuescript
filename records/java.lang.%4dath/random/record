@@ -1,0 +1,125 @@
+vs-record 1
+name java.lang.Math/random
+source src/java/lang/Math.vs
+span sha256:3a2ffb95a21b173df04dd9ed3a811c04398a066befe44cf2076e20a432d61350 252
+order 1000484
+module fn fn.wasm sha256:16841817c38a5fe7bb5d08ce87d928efab975ea19783b60c8b26e9bac88bc658 699 kind=1 arity=64
+module clo-1623d9c323f1dddc clo-1623d9c323f1dddc.wasm sha256:b86d098fd9ddbc9c07124044a8c61feb418ee228acea598af1afbc373a87f33d 494 kind=1 cid=clo-1623d9c323f1dddc capc=0 argc=0 arity=64
+module clo-e5ce8de6f62b11f5 clo-e5ce8de6f62b11f5.wasm sha256:c380285bd6568ba1e158b5ba964639d141a76f55520e5c1d2dc284a0e6642ffd 661 kind=1 cid=clo-e5ce8de6f62b11f5 capc=2 argc=1 arity=67
+module clo-88f4e1a3dbfb5c72 clo-88f4e1a3dbfb5c72.wasm sha256:9d53ff9a1237e4c3d6fd0ce3e37fae6dd6329a2f2ea352d89fe29d3064bf2295 759 kind=1 cid=clo-88f4e1a3dbfb5c72 capc=0 argc=2 arity=66
+module clo-889fd891c48fcc67 clo-889fd891c48fcc67.wasm sha256:dd7786b9b91215101e451d9a6c413dba3703fcfd303284746820f569ddbd075d 1198 kind=1 cid=clo-889fd891c48fcc67 capc=0 argc=1 arity=65
+module clo-5440b1f599d3c6e6 clo-5440b1f599d3c6e6.wasm sha256:bfdd566aee7085a8e2c7de00ed2ca8dd0f8ba7e49410aa406d51bd7bd7776072 345 kind=1 cid=clo-5440b1f599d3c6e6 capc=0 argc=2 arity=66
+module clo-aee03eed9b0557d9 clo-aee03eed9b0557d9.wasm sha256:9887b7d5963f2dda15d878d0c8c762ec361f133cdb0e19590d0be81b8ef5967d 352 kind=1 cid=clo-aee03eed9b0557d9 capc=0 argc=1 arity=65
+module clo-d3ea1438c0ddbdc3 clo-d3ea1438c0ddbdc3.wasm sha256:91cac24ba6249efe7207faed6fd3423877a912469e46d1359b02c2b06ee61a1e 357 kind=1 cid=clo-d3ea1438c0ddbdc3 capc=0 argc=1 arity=65
+module clo-626b13be1e8031e4 clo-626b13be1e8031e4.wasm sha256:18888cb0bf733568fdcff9e56bd1429454cef9c2600c1c3543da1de3c3333dfe 341 kind=1 cid=clo-626b13be1e8031e4 capc=0 argc=1 arity=65
+module clo-378285155d0a63b6 clo-378285155d0a63b6.wasm sha256:b013abba65e3bbf50931bd774e2ad7461b5aa4f280768fce96af825e5a12c22e 339 kind=1 cid=clo-378285155d0a63b6 capc=0 argc=1 arity=65
+module clo-6c842d67371234f6 clo-6c842d67371234f6.wasm sha256:8506bfb8df61529a4c2c29b75964f20b2fc7bc30a50c70b0951e873e9f485417 364 kind=1 cid=clo-6c842d67371234f6 capc=3 argc=0 arity=67
+module clo-d6c550c202344f05 clo-d6c550c202344f05.wasm sha256:fec4e7204b76f4a7dac2643b507348bcf778daa8e48b491d344a44fb8ff47344 877 kind=1 cid=clo-d6c550c202344f05 capc=1 argc=1 arity=66
+module clo-0bd21a470aad969d clo-0bd21a470aad969d.wasm sha256:310bf96ba06c37b575e87698b8aeda4984d8efe73e59b1748cef42f3269563f9 350 kind=1 cid=clo-0bd21a470aad969d capc=1 argc=0 arity=65
+module clo-656ff4976206d8b7 clo-656ff4976206d8b7.wasm sha256:2e3090c2a6a77175e15e57e6f4d49624c37b6963bbf1faaf1523c2e075a93be2 377 kind=1 cid=clo-656ff4976206d8b7 capc=0 argc=1 arity=65
+module clo-3fe199772062f799 clo-3fe199772062f799.wasm sha256:a19dac491ea45ed63f3a48c414c6c03fe14c05588cfd5c4dc4215047ee1255ba 1125 kind=1 cid=clo-3fe199772062f799 capc=1 argc=1 arity=66
+module clo-00850263c1c55517 clo-00850263c1c55517.wasm sha256:258fa37fb9c8a69bb018b73a845529e396e47076e6fbf1a6462716832b400c1f 613 kind=1 cid=clo-00850263c1c55517 capc=1 argc=2 arity=67
+module clo-9a053bd4b3c75272 clo-9a053bd4b3c75272.wasm sha256:3ceb04b9b717cb63a9b5aa8a121f3c6cc3416f4ccb257f924a8b0f4f25a75d6d 496 kind=1 cid=clo-9a053bd4b3c75272 capc=1 argc=1 arity=66
+module clo-2398f662fbe81fdf clo-2398f662fbe81fdf.wasm sha256:94f44c340686491ff4a30e48f609484fe68d58fc5c87e70f60121661e8b4aca7 352 kind=1 cid=clo-2398f662fbe81fdf capc=1 argc=1 arity=66
+module clo-98e2ed0fcf865dea clo-98e2ed0fcf865dea.wasm sha256:2c1b96ad2a30a0d6a507930423b2f84a9297b2aa3994315cc959e51a82fe5617 594 kind=1 cid=clo-98e2ed0fcf865dea capc=0 argc=1 arity=65
+module clo-69c3da2570582722 clo-69c3da2570582722.wasm sha256:96cb5dad625b903d5de0a01d61867e2951c90779423afacfbf4bd9e0c7c6ab64 369 kind=1 cid=clo-69c3da2570582722 capc=0 argc=1 arity=65
+module clo-61d5bbd9fe980e78 clo-61d5bbd9fe980e78.wasm sha256:e0569603ba6dabab6b7824fe5d41de50b133c956701cd603b648515c32ded1f1 461 kind=1 cid=clo-61d5bbd9fe980e78 capc=2 argc=1 arity=67
+module clo-1bbf86875aa16011 clo-1bbf86875aa16011.wasm sha256:383643c1a6ecc612fa1f9548d9f22a54ca7dc12d79f94a637ca72a5e3bc99daa 468 kind=1 cid=clo-1bbf86875aa16011 capc=0 argc=1 arity=65
+leaf fn 0 "java.lang.Math/-rng"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "java.util.Random"
+leaf fn 4 "vs.interop/construct"
+leaf fn 5 "reset!"
+leaf fn 6 "nextDouble"
+leaf fn 7 "vs.interop/invoke"
+leaf fn 8 "vs.core/rt-dbl"
+leaf clo-1623d9c323f1dddc 0 "\x02:vs-type"
+leaf clo-1623d9c323f1dddc 1 "java.lang.Object"
+leaf clo-1623d9c323f1dddc 2 "\x02:id"
+leaf clo-1623d9c323f1dddc 3 "vs.interop/-object-ids"
+leaf clo-1623d9c323f1dddc 4 "lookup-value"
+leaf clo-1623d9c323f1dddc 5 "inc"
+leaf clo-1623d9c323f1dddc 6 "swap!"
+leaf clo-1623d9c323f1dddc 7 "vs.core/rt-kvmap-own"
+leaf clo-e5ce8de6f62b11f5 0 "get"
+leaf clo-e5ce8de6f62b11f5 1 "merge"
+leaf clo-e5ce8de6f62b11f5 2 "\x02:methods"
+leaf clo-e5ce8de6f62b11f5 3 "\x02:interfaces"
+leaf clo-e5ce8de6f62b11f5 4 "concat"
+leaf clo-e5ce8de6f62b11f5 5 "distinct"
+leaf clo-e5ce8de6f62b11f5 6 "vec"
+leaf clo-e5ce8de6f62b11f5 7 "assoc"
+leaf clo-88f4e1a3dbfb5c72 0 "quot"
+leaf clo-88f4e1a3dbfb5c72 1 "rem"
+leaf clo-889fd891c48fcc67 0 "vs.core/prog-h-vs-type"
+leaf clo-889fd891c48fcc67 1 "string?"
+leaf clo-889fd891c48fcc67 2 "/"
+leaf clo-889fd891c48fcc67 3 "clojure.string/includes?"
+leaf clo-889fd891c48fcc67 4 "vs.core/rt-typed-kind"
+leaf clo-889fd891c48fcc67 5 "less-than"
+leaf clo-889fd891c48fcc67 6 "vs.core/prog-h-struct?"
+leaf clo-889fd891c48fcc67 7 "vs.core/prog-h-type-object"
+leaf clo-889fd891c48fcc67 8 "vs.interop/class-name-of"
+leaf clo-889fd891c48fcc67 9 "\x02:vs-type"
+leaf clo-889fd891c48fcc67 10 "java.lang.Class"
+leaf clo-889fd891c48fcc67 11 "\x02:name"
+leaf clo-889fd891c48fcc67 12 "vs.core/rt-kvmap-own"
+leaf clo-5440b1f599d3c6e6 0 "values-equal"
+leaf clo-aee03eed9b0557d9 0 "vs.interop/-java-hash"
+leaf clo-d3ea1438c0ddbdc3 0 "vs.interop/-java-to-string"
+leaf clo-626b13be1e8031e4 0 "ex-message"
+leaf clo-378285155d0a63b6 0 "ex-cause"
+leaf clo-6c842d67371234f6 0 "apply"
+leaf clo-d6c550c202344f05 0 "clojure.lang.ArityException"
+leaf clo-d6c550c202344f05 1 "\x02:vs-type"
+leaf clo-d6c550c202344f05 2 "get"
+leaf clo-d6c550c202344f05 3 "values-equal"
+leaf clo-d6c550c202344f05 4 "ex-message"
+leaf clo-d6c550c202344f05 5 "Wrong number of args ("
+leaf clo-d6c550c202344f05 6 "> 20"
+leaf clo-d6c550c202344f05 7 ") passed to a fn"
+leaf clo-d6c550c202344f05 8 "str"
+leaf clo-d6c550c202344f05 9 "throw-error"
+leaf clo-0bd21a470aad969d 0 "vs.interop/line-seq"
+leaf clo-656ff4976206d8b7 0 "toString"
+leaf clo-656ff4976206d8b7 1 "vs.interop/invoke"
+leaf clo-656ff4976206d8b7 2 "str"
+leaf clo-3fe199772062f799 0 "string?"
+leaf clo-3fe199772062f799 1 "\x02:id"
+leaf clo-3fe199772062f799 2 "get"
+leaf clo-3fe199772062f799 3 "java.util.TimeZone/-zones"
+leaf clo-3fe199772062f799 4 "lookup-value"
+leaf clo-3fe199772062f799 5 "java.util.TimeZone/-fixed"
+leaf clo-3fe199772062f799 6 "java.util.TimeZone/-custom-offset"
+leaf clo-3fe199772062f799 7 "GMT"
+leaf clo-3fe199772062f799 8 "\x02:raw"
+leaf clo-3fe199772062f799 9 "\x02:dst"
+leaf clo-3fe199772062f799 10 "\x02:rule"
+leaf clo-3fe199772062f799 11 "\x02:names"
+leaf clo-3fe199772062f799 12 "vs.core/rt-kvmap-own"
+leaf clo-3fe199772062f799 13 "values-equal"
+leaf clo-00850263c1c55517 0 "Date."
+leaf clo-00850263c1c55517 1 ": a java.util.Date is an immutable value in ValueScript; build a new Date"
+leaf clo-00850263c1c55517 2 "str"
+leaf clo-00850263c1c55517 3 "\x02:vs-type"
+leaf clo-00850263c1c55517 4 "java.lang.UnsupportedOperationException"
+leaf clo-00850263c1c55517 5 "\x02:message"
+leaf clo-00850263c1c55517 6 "\x02:cause"
+leaf clo-00850263c1c55517 7 "vs.core/rt-kvmap-own"
+leaf clo-00850263c1c55517 8 "throw-error"
+leaf clo-9a053bd4b3c75272 0 "conj"
+leaf clo-2398f662fbe81fdf 0 "\x02:seed"
+leaf clo-2398f662fbe81fdf 1 "assoc"
+leaf clo-98e2ed0fcf865dea 0 "number-negative?"
+leaf clo-98e2ed0fcf865dea 1 "java.util.Random/-p32"
+leaf clo-98e2ed0fcf865dea 2 "lookup-value"
+leaf clo-69c3da2570582722 0 "\x02:gauss"
+leaf clo-69c3da2570582722 1 "assoc"
+leaf clo-61d5bbd9fe980e78 0 "\x02:gauss"
+leaf clo-61d5bbd9fe980e78 1 "assoc"
+leaf clo-1bbf86875aa16011 0 "java.util.Random/-p48"
+leaf clo-1bbf86875aa16011 1 "lookup-value"
+leaf clo-1bbf86875aa16011 2 "mod"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

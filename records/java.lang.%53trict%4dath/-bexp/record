@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.StrictMath/-bexp
+source src/java/lang/StrictMath.vs
+span sha256:f5d52e0df6e491ae6ccc3558781c8a0e07d54c4de308201fd1a493e4dc433f54 2030
+order 1000307
+module fn fn.wasm sha256:5ce3209b9578390efa19dc0fcfbafc69ced04b86069e025cef07d044ffc280cb 7741 kind=1 arity=65
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "less-than"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

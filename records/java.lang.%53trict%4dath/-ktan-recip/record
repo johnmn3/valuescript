@@ -1,0 +1,14 @@
+vs-record 1
+name java.lang.StrictMath/-ktan-recip
+source src/java/lang/StrictMath.vs
+span sha256:e91c21e9925ce73b93d99cce038c83cad79c65bb78eec47e4708f70e8aff0b08 245
+order 1000336
+module fn fn.wasm sha256:385322d492cb5f8472ea2b20c8f245b7d67c1cff0085697ee0cbd6b7e06af90d 2905 kind=1 arity=67
+leaf fn 0 "values-equal"
+leaf fn 1 "NaN?"
+leaf fn 2 "quot"
+leaf fn 3 "java.lang.StrictMath/-bexp"
+leaf fn 4 "nth"
+leaf fn 5 "java.lang.StrictMath/-pow2"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

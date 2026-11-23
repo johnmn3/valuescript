@@ -947,14 +947,17 @@ eve_stream_decide() {
   [ -f "$file" ] || return 0
   eve_stream_dir > /dev/null || return 0
   if ! d="$(eve_stream_ready)"; then
-    # no stream yet: mint one when this program composes a source of the eve tree (the walk it pays today)
-    lib_chain "$file" 2>/dev/null | grep -qF -- "$(cd "$VSROOT/vendor/eve" && pwd)/" || return 0
+    # no stream yet: mint one when this program composes a source of the eve tree (the walk it pays today); else the
+    # program is no eve program — its Java prelude may still be served (java_stream_decide)
+    if ! lib_chain "$file" 2>/dev/null | grep -qF -- "$(cd "$VSROOT/vendor/eve" && pwd)/"; then
+      java_stream_decide "$file"; return 0
+    fi
     eve_stream_mint || return 0
     d="$(eve_stream_ready)" || return 0
   fi
   t="$(mktemp "${TMPDIR:-/tmp}/vs-eve-stream-hit.XXXXXX")" || return 0
   while IFS= read -r l; do [ -n "$l" ] && rest+=("$l"); done < <(VS_EVE_STREAM_USE="$d" EVE_STREAM_PROBE="$t" lib_chain "$file" 2>/dev/null)
-  if [ ! -s "$t" ]; then rm -f "$t"; return 0; fi   # its chain reaches no served eve.* namespace: not an eve program
+  if [ ! -s "$t" ]; then rm -f "$t"; java_stream_decide "$file"; return 0; fi   # its chain reaches no served eve.* namespace: not an eve program
   rm -f "$t"
   export VS_EVE_STREAM_USE="$d"
   # A program that defines a macro or calls one of eve's compiles in THE SESSION with eve's records INSTALLED (its
@@ -967,6 +970,67 @@ eve_stream_decide() {
     [ -s "$d/eve.vsrb" ] || { export VS_EVE_STREAM_USE=""; return 0; }
     export VS_EVE_STREAM_SESSION=1
   fi
+}
+# ── THE JAVA PRELUDE SERVED (E15b) ──────────────────────────────────────────────────────────────────────────────────────
+# A Clojure-dialect program that is no eve program but spells Java (Math/…, Long/…) had its Java prelude (java_libs:
+# vs.interop and the class files) compiled in front of it on every compile. MEASURED before (pair 9556c54e, load 9):
+# `(println (str (Math/copySign 2.0 -0.0)))` compiled in 109.8 s; test/vs/pkt_a2_numbers_test.vs walled its 60 s bound.
+# Those sources are closure sources (toolchain/eve-closure.txt: java.lang.Math and StrictMath joined it for this), their
+# records vendored and minted with eve's (toolchain/eve-mint). So the prelude is served from its records as run 0 —
+# a stream of exactly the closure sources the prelude links against (served-stream java-closure: its sources and every
+# source their records name, in closure order), not eve's whole stream. MEASURED: eve's whole stream as run 0 of a
+# `Long/` program — compile 462 s (97.8 s compiled in front), a 25.6 MB module, run 110.7 s (8.1 s). One stream a
+# distinct prelude, cached beside eve's (<cache>/vs-hosts/eve-stream/jp-<key>), built in seconds. Not served — the
+# prelude compiled in front as before — when a prelude source is outside the closure, when the program or a library
+# in front of it defines a macro or calls a served one (THE SESSION's route), or with the eve stream off (VS_EVE_STREAM=0,
+# VS_EVE_ROOT). Every later step reads VS_EVE_STREAM_USE alone (java_libs: _jl_carried; compose_argv; the link)
+java_stream_decide() {
+  local file="$1" l d libs=() rest=()
+  [ "$(file_dialect "$file")" = clj ] || return 0
+  while IFS= read -r l; do [ -n "$l" ] && libs+=("$l"); done < <(VS_EVE_STREAM_USE="" java_libs "$file" 2>/dev/null)
+  [ ${#libs[@]} -gt 0 ] || return 0
+  for l in "${libs[@]}"; do
+    case "$l" in "$VSROOT"/*) grep -qxF -- "${l#"$VSROOT"/}" "$EVE_STREAM_LIST" || return 0 ;; *) return 0 ;; esac
+  done
+  d="$(java_stream_dir "${libs[@]}")" || return 0
+  java_stream_ready "$d" || java_stream_mint "$d" "${libs[@]}" || return 0
+  while IFS= read -r l; do [ -n "$l" ] && rest+=("$l"); done < <(VS_EVE_STREAM_USE="$d" lib_chain "$file" 2>/dev/null)
+  if grep -qE '(^|[^"])\(defmacro([[:space:]]|$)' "$file" "${rest[@]}" 2>/dev/null \
+     || python3 "$VSROOT/toolchain/served-stream" calls-macro "$d" "$file" "${rest[@]}" > /dev/null 2>&1; then
+    return 0
+  fi
+  export VS_EVE_STREAM_USE="$d"
+}
+java_stream_dir() {   # <prelude source>… -> its stream's directory (present or not): eve's key, and the prelude
+  local rid l
+  eve_stream_dir > /dev/null || return 1
+  rid="$(git -C "$VSROOT" rev-parse HEAD:records 2>/dev/null)"
+  printf '%s/vs-hosts/eve-stream/jp-%s\n' "${XDG_CACHE_HOME:-$HOME/.cache}" \
+    "$( { echo java-v1; if [ -n "$rid" ]; then echo "$rid"; else sha256sum < "$ARTIFACT"; fi
+          sha256sum < "$EVE_STREAM_LIST"; sha256sum < "$VSROOT/vendor/eve/PIN"
+          cat "$VSROOT/toolchain/records.py" "$VSROOT/toolchain/served-stream" | sha256sum
+          for l in "$@"; do echo "${l#"$VSROOT"/}"; done; } | sha256sum | cut -c1-24)"
+}
+java_stream_ready() {   # <dir> -> rc 0 when the stream stands and every source it was made from is unchanged
+  [ -s "$1/p.rec" ] && [ -s "$1/files.sha256" ] && [ -s "$1/namespaces" ] && [ -f "$1/macros" ] && [ -s "$1/forms" ] || return 1
+  ( cd "$VSROOT" && sha256sum -c --quiet "$1/files.sha256" > /dev/null 2>&1 )
+}
+java_stream_mint() {   # <dir> <prelude source>… — built in a scratch directory beside its place and moved in whole, as eve's
+  local d="$1" w rc; shift
+  mkdir -p "$(dirname "$d")" && w="$(mktemp -d "$d.mint.XXXXXX")" || return 1
+  python3 "$VSROOT/toolchain/served-stream" java-closure "$VSROOT/records" "$VSROOT" "$@" > "$w/srcs" 2> "$w/mint.log" \
+    && python3 "$VSROOT/toolchain/served-stream" records "$VSROOT/records" "$w/stream" "$VSROOT" "$w/srcs" >> "$w/mint.log" 2>&1
+  rc=$?
+  if [ "$rc" != 0 ]; then
+    cp "$w/mint.log" "$d.log" 2>/dev/null
+    echo "vs: the Java prelude's records make no stream (rc $rc): $d.log" >&2; tail -3 "$w/mint.log" >&2
+    rm -rf "$w"; return 1
+  fi
+  cp "$w/mint.log" "$w/srcs" "$w/stream/"
+  if [ -d "$d" ] && ! java_stream_ready "$d"; then mv -T "$d" "$w/stale" 2>/dev/null; fi
+  mv -T "$w/stream" "$d" 2>/dev/null   # another compile's mint landed first: its stream stands
+  rm -rf "$w"
+  java_stream_ready "$d"
 }
 eve_stream_has_ns() {   # <ns> -> rc 0 when the compile in hand is served and the stream carries <ns>
   [ -n "${VS_EVE_STREAM_USE:-}" ] && grep -qxF -- "$1" "$VS_EVE_STREAM_USE/namespaces" 2>/dev/null || return 1
@@ -1733,9 +1797,10 @@ function ftok(   t) {
 # One walk serves every root (one `seen`), and the artifact's symbol table is found once.
 java_libs() {
   local kind x seen=" " out=() hasns=0 meths=() tbl carried=" " named=" "
-  _jl_carried() {   # <ns>: a namespace the artifact carries (it links by name; its source is never compiled in front)
+  _jl_carried() {   # <ns>: a namespace the artifact carries (it links by name; its source is never compiled in front), or
+                    # THE SERVED STREAM of this compile does (run 0 of its link: THE JAVA PRELUDE SERVED, eve_stream_decide)
     case "$carried" in *" $1 "*) return 0 ;; esac
-    art_has_ns "$1" || return 1
+    art_has_ns "$1" || eve_stream_has_ns "$1" || return 1
     carried="$carried$1 "
   }
   _jl_req() {       # <file>: the sources its requires name, transitively, each after the ones it requires

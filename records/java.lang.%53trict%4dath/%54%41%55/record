@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.StrictMath/TAU
+source src/java/lang/StrictMath.vs
+span sha256:9dca0d8f5f972f1cec86e0b9306a7df27cbfcfe18675c9dd2bc8584a00401d46 27
+module value value.wasm sha256:520861bc86cb355e3ec977fbdafb4f30b05bb5e55ff1d7b2df974aff8dea91d4 514 kind=2
+leaf value 0 "java.lang.StrictMath/TAU"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
