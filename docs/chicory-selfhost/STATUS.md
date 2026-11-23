@@ -17,6 +17,22 @@ natively by default).
 | `vs run p.vs`, 3 alternating rounds, load 2.2 | 1,580–1,701 ms | 2,078–2,119 ms | stdout identical, rc 0 |
 | `vs test -v` on 10 files (apply, arity, assoc, async, atom, bigint, binary-abi, bit-ops, bool-box, bug1) | 161 s | 174 s | **verdicts identical**: 9 PASS; `binary_abi_test` WALLED on both (compile over its 60 s bound, box loaded by an agent's builds) |
 
+**The fast loop's session** (`toolchain/session-start.py exec`, three evals: a `defn`, its call, a lazy seq; the
+shim first on PATH; 5:51–5:55 PM ET, box quiet): rows equal to wasmtime's, timing fields blanked (the only other
+line, `RECORDS-BUNDLE`, is the first run's one-time bundle build).
+
+| baseline | native | wasmtime | evals (D rows), native / wasmtime |
+|---|---|---|---|
+| `--no-cwasm` (both from the .wasm) | 1,619–1,794 ms | 2,096–2,224 ms | 148–163 / 197–284 ms |
+| THE IMAGE (the lanes' setup: wasmtime from the precompiled .cwasm; native through its `.key`) | 1,561–1,687 ms | 1,826–1,933 ms | 144–179 / 170–204 ms |
+
+About 15 % on the session's evals against the lanes' own baseline — less than the builder's ~2× on `count`; where the
+rest of an eval's time goes is not measured yet.
+
+**A module the native tier cannot load runs on wasmtime** (`a65c6da8e9`): `vs-load --or-exec` execs the wasmtime call
+in its place on any refusal before the guest starts (fb.wasm, an import with no native binding: stdout correct, 0
+bytes on stderr, rc 0; the engine log names the refusal).
+
 M3 re-derived on the merged tree (`da5d161f91`): `test/embed/ab.py` with the merged build's `vs-embed-native`
 against the agent's vs-embed: `ROWS MATCH`, rc 0 (5:47:10 PM ET).
 
