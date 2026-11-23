@@ -37,9 +37,19 @@ for s in range(0, len(sp), chunk):
 EOF
 : > "$d/encode.out"
 k1=(); [ "$mode" = k1 ] && k1=(k1)
+# THE CHUNKS SIDE BY SIDE (docs/build-as-library.md, G): each chunk is its own process over its own input, so
+# KERNEL_CENSUS_JOBS of them run at once (default: the box's cores); each writes its own enc<s> (its K/R lines, or the
+# failure line), and encode.out is those files joined in chunk order — the bytes the one-at-a-time loop wrote
+jobs=${KERNEL_CENSUS_JOBS:-$(nproc)}
+one() { local s=$1
+  if run "$enc" "$d/context" "$d/chunk$s.vs" $s "${k1[@]}" > "$d/run$s.out" 2> "$d/run$s.err"; then
+    grep -aE '^[KR] ' "$d/run$s.out" > "$d/enc$s" || true
+  else echo "kernel-census: defns $s.. rc $?: $(tail -c 300 "$d/run$s.err")" | tee "$d/enc$s" >&2; fi
+  rm -f "$d/run$s.out" "$d/run$s.err"; }
 for ((s = 0; s < n; s += chunk)); do
-  run "$enc" "$d/context" "$d/chunk$s.vs" $s "${k1[@]}" > "$d/run.out" 2> "$d/run.err" \
-    || { echo "kernel-census: defns $s.. rc $?: $(tail -c 300 "$d/run.err")" | tee -a "$d/encode.out" >&2; continue; }
-  grep -aE '^[KR] ' "$d/run.out" >> "$d/encode.out" || true
+  while [ "$(jobs -rp | wc -l)" -ge "$jobs" ]; do wait -n; done
+  one $s &
 done
+wait
+for ((s = 0; s < n; s += chunk)); do cat "$d/enc$s" >> "$d/encode.out"; rm -f "$d/enc$s"; done
 echo "KERNEL-CENSUS: $port $mode · defns $n · written $(grep -ac '^K ' "$d/encode.out" || true) · refused $(grep -ac '^R ' "$d/encode.out" || true) · failed $(grep -ac '^kernel-census: ' "$d/encode.out" || true)"
