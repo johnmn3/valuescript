@@ -238,7 +238,7 @@
 (declare prog-h-has-root? prog-h-hexdigit? prog-h-hexval prog-h-hier-class? prog-h-hier-set prog-h-hier-union)
 (declare prog-h-mm-atom prog-h-mm-st prog-h-mm-methods prog-h-mm-state0 prog-h-mm-add prog-h-mm-rm)
 (declare prog-h-hof-apply prog-h-hof-applyv prog-h-hof-bitfn? prog-h-hof-cat prog-h-hof-lzapply-afn prog-h-hof-lzmapn prog-h-hof-lzsrcs)
-(declare prog-h-hof-mapnx prog-h-hof-nth prog-h-hof-xfb3 prog-h-hof-xfb4 prog-h-hof-xfcat prog-h-hof-xfstep prog-h-hof-xfstep-t prog-h-host-obj?)
+(declare prog-h-hof-mapnx prog-h-hof-nth prog-h-hof-xfb3 prog-h-hof-xfb4 prog-h-hof-xfcat prog-h-hof-xfdone prog-h-hof-xfstep prog-h-hof-xfstep-t prog-h-host-obj?)
 (declare prog-h-host-unseqable? prog-h-ident-key? prog-h-idrop-count prog-h-int-cast prog-h-interleave prog-h-jdouble-small)
 (declare prog-h-jnum-str prog-h-kv-entry prog-h-kv-zip prog-h-lift-ns prog-h-lzchunked? prog-h-lzitems)
 (declare prog-h-lzixc prog-h-lzpartpad prog-h-lzrange prog-h-map-conj-seq prog-h-misc-bidx prog-h-misc-form-val)
