@@ -1,0 +1,10 @@
+ROW rt-map-keys B/entry=1523 allocs-by-class=[0 0 0 34465 109374 7 0 18754 9375 0 9375 0 34320 0 82]
+ROW rt-map-vals B/entry=480 allocs-by-class=[0 0 0 1 3126 7 0 6254 3125 0 3125 0 11440 0 0]
+ROW reduce-kv-noop B/entry=2034 allocs-by-class=[0 0 0 134465 112499 7 0 25004 12500 0 12500 0 45760 0 65]
+ROW reduce-kv-sum B/entry=2085 allocs-by-class=[0 0 0 291372 112499 8 0 25004 12500 0 12500 0 45760 0 66]
+ROW reduce-entries-noop B/entry=3185 allocs-by-class=[0 0 0 134468 112501 8 0 225004 12500 0 12500 0 45760 0 64]
+ROW map-entry-x1000 B/entry=1155 allocs-by-class=[0 0 0 0 2 8 0 2004 0 0 0 0 0 0 0]
+ROW kw-keys rt-map-keys B/entry=1676 allocs-by-class=[0 0 0 100001 109374 100007 0 18754 9375 0 9375 0 34320 0 120]
+ROW kw-keys reduce-kv-noop B/entry=2189 allocs-by-class=[0 0 0 200001 112499 100007 0 25004 12500 0 12500 0 45760 0 130]
+DONE
+rc=0

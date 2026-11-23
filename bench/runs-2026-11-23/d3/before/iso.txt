@@ -1,0 +1,6 @@
+start 21:25:52 ET
+ISO transduce n=1000000 result=250000000000 ms=5088 liveB/el after=1.99 settled=2.03 settled2=2.12 live-delta-by-class=[0 0 0 61452 36 9 0 127 20 20 25 0 0 0 0 0]
+ISO sequence n=1000000 result=250000000000 ms=14493 liveB/el after=34.44 settled=34.53 settled2=34.62 live-delta-by-class=[0 0 0 560718 125093 31270 15625 145 24 24 25 0 0 0 0 0]
+ISO lazy-nested n=1000000 result=250000000000 ms=4440 liveB/el after=1.99 settled=2.04 settled2=2.13 live-delta-by-class=[0 0 0 61453 48 9 0 134 23 24 25 0 0 0 0 0]
+ISO hold-head n=1000000 result=500000000000 ms=20773 liveB/el after=131.02 settled=131.11 settled2=131.2 live-delta-by-class=[0 0 0 1463677 1187549 62520 0 145 24 24 25 0 0 0 19 0]
+end 21:29:11 ET load 17.20

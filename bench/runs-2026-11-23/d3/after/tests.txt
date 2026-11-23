@@ -1,0 +1,3 @@
+  FAIL    vs/canonical_form_test.vs  (66 passed, 17 failed)
+  FAIL    vs/tatwd_d3_bars_test.vs  (35 passed, 2 failed)
+VS-TEST: files=15 pass=13 fail=2 walled=0
