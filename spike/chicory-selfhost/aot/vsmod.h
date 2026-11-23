@@ -14,10 +14,11 @@
  */
 #ifndef VSMOD_H
 #define VSMOD_H
+#include <setjmp.h>
 #include <stdint.h>
 #include <string.h>
 
-#define VSMOD_ABI 1u
+#define VSMOD_ABI 2u /* 2: exceptions (vs_handler, vs_exn, vs_throw), atomics, tables (M2) */
 #define VSMOD_PAGE 65536u
 
 typedef struct vs_inst vs_inst;
@@ -48,6 +49,14 @@ typedef struct {
   void (*start)(vs_inst *);        /* the Wasm start function, or 0 */
 } vsmod_desc;
 
+/* Exceptions (Wasm exnref, M2). A tag is the address of a vs_tag the defining module owns (identity, not index, so
+ * a tag can cross modules). An exception is a heap vs_exn: its tag and its payload, each value as 64 bits (i32 and f32
+ * zero-extended bit patterns, references as pointers). try_table pushes a vs_handler on its instance's chain;
+ * vs_throw longjmps to the innermost one, or traps when there is none. */
+typedef struct vs_tag { const char *name; uint32_t nvals; } vs_tag;
+typedef struct vs_exn { const vs_tag *tag; uint32_t n; uint64_t v[]; } vs_exn;
+typedef struct vs_handler { jmp_buf jb; struct vs_handler *prev; } vs_handler;
+
 struct vs_inst {
   uint8_t *mem;                    /* the guest's byte 0 */
   uint64_t mem_size;               /* bytes */
@@ -55,11 +64,15 @@ struct vs_inst {
   void **imports;                  /* resolved import functions, in vsmod_desc.imports order */
   uint64_t *globals;
   void *host;                      /* the loader's own state (WASI argv, the trap frame) */
+  vs_handler *handlers;            /* innermost try_table first */
+  vs_exn *exn;                     /* the exception being delivered to a handler */
 };
 
 /* Provided by the loader (exported from its executable; modules link against them at dlopen). */
 void vs_trap(vs_inst *I, const char *what) __attribute__((noreturn));
 int32_t vs_memory_grow(vs_inst *I, uint32_t delta);
+vs_exn *vs_exn_new(vs_inst *I, const vs_tag *tag, uint32_t n);
+void vs_throw(vs_inst *I, vs_exn *e) __attribute__((noreturn));
 
 typedef const vsmod_desc *(*vsmod_describe_fn)(void);
 

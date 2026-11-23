@@ -7,9 +7,12 @@ package spike.modc;
 // control stack (blocks, loops and ifs become labels and gotos; a branch copies its arity of values down to its
 // target's height). Unreachable code after a branch is skipped to its block's end, as Wasm's typing allows.
 //
-// M1 scope: numeric ops, memory, locals and globals, structured control, calls, select/drop, data segments, the
-// start function, function imports and exports. Tables, call_indirect, exceptions, atomics, SIMD and references are
-// refused here, named (M2 adds them): a module this class cannot compile stays on the interpreter tier.
+// Scope (M1 + M2): numeric ops, memory (defined or imported), atomics, locals and globals, structured control, calls,
+// call_indirect over funcref tables filled by active element segments, exceptions (exnref: tags, throw, throw_ref,
+// try_table with all four catch kinds), references (ref.null, ref.is_null, ref.func), select/drop, data segments,
+// the start function, function imports and exports. Refused, named: SIMD, GC types, table ops other than
+// call_indirect, imported globals/tables/tags, multi-result functions, memory.atomic.wait/notify. A module this class
+// cannot compile stays on the interpreter tier.
 //
 //   ModC <module.wasm> <out.c>
 
@@ -22,6 +25,10 @@ import java.util.List;
 import run.endive.wasm.Parser;
 import run.endive.wasm.WasmModule;
 import run.endive.wasm.types.ActiveDataSegment;
+import run.endive.wasm.types.ActiveElement;
+import run.endive.wasm.types.CatchOpCode;
+import run.endive.wasm.types.Element;
+import run.endive.wasm.types.MemoryImport;
 import run.endive.wasm.types.AnnotatedInstruction;
 import run.endive.wasm.types.BlockType;
 import run.endive.wasm.types.DataSegment;
@@ -47,6 +54,12 @@ public final class ModC {
     private final WasmModule m;
     private final StringBuilder out = new StringBuilder();
     private final List<FunctionImport> fimports = new ArrayList<>();
+    private MemoryLimits importedMemory;
+    private final java.util.Map<String, Integer> sigIds = new java.util.LinkedHashMap<>();
+
+    int sigId(String sig) {
+        return sigIds.computeIfAbsent(sig, k -> sigIds.size());
+    }
 
     ModC(WasmModule m) {
         this.m = m;
@@ -54,6 +67,8 @@ public final class ModC {
             Import im = m.importSection().getImport(i);
             if (im.importType() == ExternalType.FUNCTION) {
                 fimports.add((FunctionImport) im);
+            } else if (im.importType() == ExternalType.MEMORY) {
+                importedMemory = ((MemoryImport) im).limits();
             } else {
                 throw new Unsupported("import of a " + im.importType() + " (" + im.module() + "." + im.name() + ")");
             }
@@ -83,6 +98,7 @@ public final class ModC {
     // ---- types ----
 
     static char letter(ValType t) {
+        if (t.isReference()) return 'r';
         if (t.equals(ValType.I32)) return 'i';
         if (t.equals(ValType.I64)) return 'l';
         if (t.equals(ValType.F32)) return 'f';
@@ -96,6 +112,7 @@ public final class ModC {
             case 'l': return "int64_t";
             case 'f': return "float";
             case 'd': return "double";
+            case 'r': return "void *";
             default: throw new Unsupported("value letter " + k);
         }
     }
@@ -155,6 +172,23 @@ public final class ModC {
             }
             out.append("\n};\nstatic int data").append(s).append("_dropped;\n");
         }
+        // tags: one vs_tag each, its address the tag's identity (vsmod.h)
+        int ntags = m.tagSection().isPresent() ? m.tagSection().get().tagCount() : 0;
+        for (int t = 0; t < ntags; t++) {
+            FunctionType tt = m.typeSection().getType(m.tagSection().get().getTag(t).typeIdx());
+            for (ValType v : tt.params()) letter(v);
+            out.append("static const vs_tag TAG").append(t).append(" = {\"").append(t).append("\", ")
+                    .append(tt.params().size()).append("};\n");
+        }
+        // tables: funcref arrays of {signature id, function}; call_indirect checks bounds, null and the signature
+        for (int t = 0; t < m.tableSection().tableCount(); t++) {
+            var tb = m.tableSection().getTable(t);
+            if (!tb.elementType().equals(ValType.FuncRef)) throw new Unsupported("a table of " + tb.elementType());
+            long n = tb.limits().min();
+            if (n > (1L << 24)) throw new Unsupported("a table of " + n + " entries");
+            out.append("static vs_tblent T").append(t).append("[").append(Math.max(n, 1)).append("];\nstatic const uint32_t T")
+                    .append(t).append("_size = ").append(n).append("u;\n");
+        }
         // bodies
         for (int i = 0; i < nf; i++) {
             int idx = fimports.size() + i;
@@ -166,6 +200,30 @@ public final class ModC {
             Global gl = m.globalSection().getGlobal(g);
             out.append("  gset_").append(letter(gl.valueType())).append("(I, ").append(g).append(", ")
                     .append(constExpr(gl.initInstructions(), letter(gl.valueType()))).append(");\n");
+        }
+        for (int e = 0; e < m.elementSection().elementCount(); e++) {
+            Element el = m.elementSection().getElement(e);
+            if (!(el instanceof ActiveElement)) {
+                if (el.getClass().getSimpleName().contains("Declarative")) continue;
+                throw new Unsupported("element segment kind " + el.getClass().getSimpleName());
+            }
+            ActiveElement ae = (ActiveElement) el;
+            int t = ae.tableIndex();
+            out.append("  { uint32_t o = (uint32_t) ").append(constExpr(ae.offset(), 'i')).append("; if ((uint64_t) o + ")
+                    .append(ae.initializers().size()).append(" > T").append(t)
+                    .append("_size) vs_trap(I, \"out of bounds table access\");\n");
+            for (int k = 0; k < ae.initializers().size(); k++) {
+                Instruction init = ae.initializers().get(k).get(0);
+                if (init.opcode() == OpCode.REF_FUNC) {
+                    int f = (int) init.operand(0);
+                    String fn = f < fimports.size() ? "I->imports[" + f + "]" : "(void *) " + fname(f);
+                    out.append("    T").append(t).append("[o + ").append(k).append("] = (vs_tblent) {")
+                            .append(sigId(sig(ftype(f)))).append(", ").append(fn).append("};\n");
+                } else if (init.opcode() != OpCode.REF_NULL) {
+                    throw new Unsupported("element initializer " + init.opcode());
+                }
+            }
+            out.append("  }\n");
         }
         for (int s = 0; s < segs.length; s++) {
             if (segs[s] instanceof ActiveDataSegment) {
@@ -207,8 +265,11 @@ public final class ModC {
         int memInit = 0;
         int memMax = 65536;
         int shared = 0;
-        if (m.memorySection().isPresent() && m.memorySection().get().memoryCount() > 0) {
-            MemoryLimits lim = m.memorySection().get().getMemory(0).limits();
+        MemoryLimits lim = importedMemory;
+        if (lim == null && m.memorySection().isPresent() && m.memorySection().get().memoryCount() > 0) {
+            lim = m.memorySection().get().getMemory(0).limits();
+        }
+        if (lim != null) {
             hasMem = 1;
             memInit = lim.initialPages();
             memMax = lim.maximumPages();
@@ -259,6 +320,7 @@ public final class ModC {
             case 'l': return "((int64_t) 0x" + Long.toHexString(bits) + "ull)";
             case 'f': return "f32_bits(0x" + Integer.toHexString((int) bits) + "u)";
             case 'd': return "f64_bits(0x" + Long.toHexString(bits) + "ull)";
+            case 'r': return "((void *) 0)";
             default: throw new Unsupported("literal " + k);
         }
     }
@@ -273,8 +335,10 @@ public final class ModC {
         final List<Character> stack = new ArrayList<>();
         final List<Ctrl> ctrls = new ArrayList<>();
         final StringBuilder code = new StringBuilder();
-        final int[][] maxSlot = new int[1][4];
+        final int[][] maxSlot = new int[1][5];
         int labels;
+        boolean hasTry;
+        int handlers;
 
         Fn(int idx, FunctionType type, FunctionBody body) {
             this.idx = idx;
@@ -282,6 +346,9 @@ public final class ModC {
             this.body = body;
             for (ValType p : type.params()) locals.add(letter(p));
             for (ValType l : body.localTypes()) locals.add(letter(l));
+            for (AnnotatedInstruction in : body.instructions()) {
+                if (in.opcode() == OpCode.TRY_TABLE) hasTry = true;
+            }
         }
 
         final class Ctrl {
@@ -292,6 +359,8 @@ public final class ModC {
             final String endLabel;
             final String loopLabel;
             String elseLabel;
+            String handler; // try: its vs_handler variable
+            List<CatchOpCode.Catch> catches;
             boolean unreachable;
             boolean sawElse;
 
@@ -314,7 +383,7 @@ public final class ModC {
         }
 
         String slot(int depth, char k) {
-            int ki = "ilfd".indexOf(k);
+            int ki = "ilfdr".indexOf(k);
             if (depth + 1 > maxSlot[0][ki]) maxSlot[0][ki] = depth + 1;
             return "s" + k + depth;
         }
@@ -369,19 +438,70 @@ public final class ModC {
             for (int i = 0; i < n; i++) line(slot(base + i, ts.get(i)) + " = " + slot(from + i, ts.get(i)) + ";");
         }
 
+        // the try_tables a branch to ctrls[target] leaves: every try above it, and the target itself when it is a try
+        // (its label is its end, outside its body)
+        void popHandlers(int target) {
+            for (int c = ctrls.size() - 1; c >= target; c--) {
+                Ctrl k = ctrls.get(c);
+                if (k.kind.equals("try") && (c > target || !k.kind.equals("loop"))) line("I->handlers = " + k.handler + ".prev;");
+            }
+        }
+
         void branchTo(int depth) {
-            Ctrl t = ctrls.get(ctrls.size() - 1 - depth);
+            int ti = ctrls.size() - 1 - depth;
+            Ctrl t = ctrls.get(ti);
             if (t.kind.equals("func")) {
                 emitReturn();
                 return;
             }
             moveDown(t.branchTypes(), t.height);
+            popHandlers(ti);
+            line("goto " + t.branchLabel() + ";");
+        }
+
+        // a branch carrying given values (a catch clause's payload), from outside any try still on the chain
+        void branchWith(int depth, List<String> vals, List<Character> ks) {
+            int ti = ctrls.size() - 1 - depth;
+            Ctrl t = ctrls.get(ti);
+            if (t.kind.equals("func")) {
+                if (hasTry) line("I->handlers = hsave;");
+                if (vals.isEmpty()) line("return;");
+                else line("return " + vals.get(0) + ";");
+                return;
+            }
+            for (int i = 0; i < vals.size(); i++) line(slot(t.height + i, ks.get(i)) + " = " + vals.get(i) + ";");
+            popHandlers(ti);
             line("goto " + t.branchLabel() + ";");
         }
 
         void emitReturn() {
+            if (hasTry) line("I->handlers = hsave;");
             if (type.returns().isEmpty()) line("return;");
             else line("return " + top(0) + ";");
+        }
+
+        String encode(char k, String v) {
+            switch (k) {
+                case 'i': return "(uint64_t) (uint32_t) " + v;
+                case 'l': return "(uint64_t) " + v;
+                case 'f': return "(uint64_t) f32_to_bits(" + v + ")";
+                case 'd': return "f64_to_bits(" + v + ")";
+                default: return "(uint64_t) (uintptr_t) " + v;
+            }
+        }
+
+        String decode(char k, String v) {
+            switch (k) {
+                case 'i': return "(int32_t) (uint32_t) " + v;
+                case 'l': return "(int64_t) " + v;
+                case 'f': return "f32_bits((uint32_t) " + v + ")";
+                case 'd': return "f64_bits(" + v + ")";
+                default: return "(void *) (uintptr_t) " + v;
+            }
+        }
+
+        List<Character> tagTypes(int tag) {
+            return letters(m.typeSection().getType(m.tagSection().get().getTag(tag).typeIdx()).params());
         }
 
         void unreachableNow() {
@@ -393,14 +513,26 @@ public final class ModC {
             for (AnnotatedInstruction in : body.instructions()) {
                 step(in);
             }
-            out.append("static ").append(decl(idx)).append(" {\n");
-            for (int l = type.params().size(); l < locals.size(); l++) {
-                out.append("  ").append(ctype(locals.get(l))).append(" l").append(l).append(" = 0;\n");
+            String vol = hasTry ? "volatile " : ""; // C: locals live across setjmp must be volatile
+            String head = decl(idx);
+            if (hasTry) {
+                for (int p = 0; p < type.params().size(); p++) head = head.replace(" l" + p + ",", " p" + p + ",").replace(" l" + p + ")", " p" + p + ")");
             }
-            for (int ki = 0; ki < 4; ki++) {
-                char k = "ilfd".charAt(ki);
+            out.append("static ").append(head).append(" {\n");
+            if (hasTry) {
+                out.append("  vs_handler *const hsave = I->handlers;\n");
+                for (int p = 0; p < type.params().size(); p++) {
+                    out.append("  ").append(vol).append(ctype(locals.get(p))).append(" l").append(p).append(" = p").append(p).append(";\n");
+                }
+                for (int h = 0; h < handlers; h++) out.append("  vs_handler h").append(h).append(";\n");
+            }
+            for (int l = type.params().size(); l < locals.size(); l++) {
+                out.append("  ").append(vol).append(ctype(locals.get(l))).append(" l").append(l).append(" = 0;\n");
+            }
+            for (int ki = 0; ki < 5; ki++) {
+                char k = "ilfdr".charAt(ki);
                 for (int d = 0; d < maxSlot[0][ki]; d++) {
-                    out.append("  ").append(ctype(k)).append(" s").append(k).append(d).append(";\n");
+                    out.append("  ").append(vol).append(ctype(k)).append(" s").append(k).append(d).append(";\n");
                 }
             }
             out.append(code).append("}\n\n");
@@ -414,6 +546,7 @@ public final class ModC {
                     case BLOCK:
                     case LOOP:
                     case IF:
+                    case TRY_TABLE:
                         Ctrl dead = new Ctrl("block", stack.size(), new ArrayList<>(), new ArrayList<>());
                         dead.unreachable = true;
                         ctrls.add(dead);
@@ -464,6 +597,40 @@ public final class ModC {
                 }
                 case END: {
                     Ctrl b = ctrls.remove(ctrls.size() - 1);
+                    if (b.kind.equals("try")) {
+                        if (!b.unreachable) {
+                            line("I->handlers = " + b.handler + ".prev;");
+                            line("goto " + b.endLabel + ";");
+                        }
+                        line(b.elseLabel + ": ;"); // the catch dispatch, entered from setjmp's second return
+                        line("I->handlers = " + b.handler + ".prev;");
+                        line("{ vs_exn *const ex = I->exn;");
+                        for (CatchOpCode.Catch k : b.catches) {
+                            boolean all = k.opcode() == CatchOpCode.CATCH_ALL || k.opcode() == CatchOpCode.CATCH_ALL_REF;
+                            boolean ref = k.opcode() == CatchOpCode.CATCH_REF || k.opcode() == CatchOpCode.CATCH_ALL_REF;
+                            List<String> vals = new ArrayList<>();
+                            List<Character> ks = new ArrayList<>();
+                            if (!all) {
+                                List<Character> tt = tagTypes(k.tag());
+                                for (int v = 0; v < tt.size(); v++) {
+                                    vals.add(decode(tt.get(v), "ex->v[" + v + "]"));
+                                    ks.add(tt.get(v));
+                                }
+                            }
+                            if (ref) {
+                                vals.add("(void *) ex");
+                                ks.add('r');
+                            }
+                            code.append("  if (").append(all ? "1" : "ex->tag == &TAG" + k.tag()).append(") {\n");
+                            branchWith(k.label(), vals, ks);
+                            code.append("  }\n");
+                        }
+                        line("vs_throw(I, ex); }");
+                        while (stack.size() > b.height) pop();
+                        stack.addAll(b.results);
+                        line(b.endLabel + ": ;");
+                        return;
+                    }
                     if (b.kind.equals("if") && !b.sawElse) line(b.elseLabel + ": ;");
                     while (stack.size() > b.height) pop();
                     stack.addAll(b.results);
@@ -523,6 +690,76 @@ public final class ModC {
                 }
                 case DROP:
                     pop();
+                    return;
+                case TRY_TABLE: {
+                    List<Character>[] sg = blockSig(in.operand(0));
+                    Ctrl b = new Ctrl("try", stack.size() - sg[0].size(), sg[0], sg[1]);
+                    b.handler = "h" + (handlers++);
+                    b.elseLabel = "L" + (labels++);
+                    b.catches = in.catches();
+                    ctrls.add(b);
+                    line(b.handler + ".prev = I->handlers; I->handlers = &" + b.handler + ";");
+                    line("if (setjmp(" + b.handler + ".jb)) goto " + b.elseLabel + ";");
+                    return;
+                }
+                case THROW: {
+                    int tag = (int) in.operand(0);
+                    List<Character> tt = tagTypes(tag);
+                    int n = tt.size();
+                    StringBuilder b = new StringBuilder("{ vs_exn *const ex = vs_exn_new(I, &TAG" + tag + ", " + n + ");");
+                    for (int v = 0; v < n; v++) b.append(" ex->v[").append(v).append("] = ").append(encode(tt.get(v), top(n - 1 - v))).append(';');
+                    for (int v = 0; v < n; v++) pop();
+                    line(b.append(" vs_throw(I, ex); }").toString());
+                    unreachableNow();
+                    return;
+                }
+                case THROW_REF: {
+                    String e = top(0);
+                    pop();
+                    line("if (!" + e + ") vs_trap(I, \"null exception reference\"); vs_throw(I, (vs_exn *) " + e + ");");
+                    unreachableNow();
+                    return;
+                }
+                case CALL_INDIRECT: {
+                    int ti = (int) in.operand(0);
+                    int tb = (int) in.operand(1);
+                    FunctionType t = m.typeSection().getType(ti);
+                    String ix = top(0);
+                    pop();
+                    int n = t.params().size();
+                    StringBuilder args = new StringBuilder();
+                    StringBuilder ptype = new StringBuilder(ret(t) + " (*)(vs_inst *");
+                    for (int q = 0; q < n; q++) {
+                        args.append(", ").append(top(n - 1 - q));
+                        ptype.append(", ").append(ctype(letter(t.params().get(q))));
+                    }
+                    ptype.append(')');
+                    for (int q = 0; q < n; q++) pop();
+                    line("{ uint32_t ci = (uint32_t) " + ix + "; if (ci >= T" + tb + "_size) vs_trap(I, \"undefined element\"); "
+                            + "if (!T" + tb + "[ci].fn) vs_trap(I, \"uninitialized element\"); if (T" + tb + "[ci].sig != "
+                            + sigId(sig(t)) + ") vs_trap(I, \"indirect call type mismatch\");");
+                    String call = "((" + ptype + ") T" + tb + "[ci].fn)(I" + args + ")";
+                    if (t.returns().isEmpty()) line("  " + call + "; }");
+                    else if (t.returns().size() == 1) line("  " + push(letter(t.returns().get(0))) + " = " + call + "; }");
+                    else throw new Unsupported("call_indirect with " + t.returns().size() + " results");
+                    return;
+                }
+                case REF_NULL:
+                    line(push('r') + " = (void *) 0;");
+                    return;
+                case REF_IS_NULL: {
+                    String r = top(0);
+                    pop();
+                    line(push('i') + " = (" + r + " == 0);");
+                    return;
+                }
+                case REF_FUNC: {
+                    int f = (int) in.operand(0);
+                    line(push('r') + " = " + (f < fimports.size() ? "I->imports[" + f + "]" : "(void *) " + fname(f)) + ";");
+                    return;
+                }
+                case ATOMIC_FENCE:
+                    line("__atomic_thread_fence(__ATOMIC_SEQ_CST);");
                     return;
                 case SELECT:
                 case SELECT_T: {
@@ -599,7 +836,7 @@ public final class ModC {
                     line("data" + in.operand(0) + "_dropped = 1;");
                     return;
                 default:
-                    if (load(op, in) || store(op, in) || numeric(op)) return;
+                    if (load(op, in) || store(op, in) || numeric(op) || atomic(op, in)) return;
                     throw new Unsupported("opcode " + op + " in function " + idx);
             }
         }
@@ -628,6 +865,59 @@ public final class ModC {
             pop();
             line(push(k) + " = " + fn + "(I, (uint32_t) " + a + ", " + Long.toUnsignedString(in.operand(1)) + "u);");
             return true;
+        }
+
+        // (I32|I64)_ATOMIC_(LOAD|STORE)(8|16|32)?(_U)? and (I32|I64)_ATOMIC_RMW(8|16|32)?_<OP>(_U)?: sequentially
+        // consistent __atomic builtins on the guest's memory, aligned or trapping; narrow results zero-extended
+        boolean atomic(OpCode op, AnnotatedInstruction in) {
+            String n = op.name();
+            java.util.regex.Matcher mm = java.util.regex.Pattern
+                    .compile("(I32|I64)_ATOMIC_(LOAD|STORE|RMW)(8|16|32)?(?:_(ADD|SUB|AND|OR|XOR|XCHG|CMPXCHG))?(_U)?").matcher(n);
+            if (!mm.matches()) return false;
+            boolean wide = mm.group(1).equals("I64");
+            int w = mm.group(3) != null ? Integer.parseInt(mm.group(3)) / 8 : wide ? 8 : 4;
+            String ut = w == 1 ? "uint8_t" : w == 2 ? "uint16_t" : w == 4 ? "uint32_t" : "uint64_t";
+            char rk = wide ? 'l' : 'i';
+            String res = wide ? "(int64_t) (uint64_t) " : "(int32_t) (uint32_t) ";
+            String off = Long.toUnsignedString(in.operand(1)) + "u";
+            switch (mm.group(2)) {
+                case "LOAD": {
+                    String a = top(0);
+                    pop();
+                    line(push(rk) + " = " + res + "__atomic_load_n((" + ut + " *) aea(I, (uint32_t) " + a + ", " + off + ", " + w
+                            + "), __ATOMIC_SEQ_CST);");
+                    return true;
+                }
+                case "STORE": {
+                    String v = top(0), a = top(1);
+                    pop();
+                    pop();
+                    line("__atomic_store_n((" + ut + " *) aea(I, (uint32_t) " + a + ", " + off + ", " + w + "), (" + ut + ") " + v
+                            + ", __ATOMIC_SEQ_CST);");
+                    return true;
+                }
+                default: {
+                    String rmw = mm.group(4);
+                    if (rmw.equals("CMPXCHG")) {
+                        String repl = top(0), exp = top(1), a = top(2);
+                        pop();
+                        pop();
+                        pop();
+                        String dst = push(rk);
+                        line("{ " + ut + " ex = (" + ut + ") " + exp + "; __atomic_compare_exchange_n((" + ut + " *) aea(I, (uint32_t) "
+                                + a + ", " + off + ", " + w + "), &ex, (" + ut + ") " + repl
+                                + ", 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); " + dst + " = " + res + "ex; }");
+                        return true;
+                    }
+                    String fn = rmw.equals("XCHG") ? "__atomic_exchange_n" : "__atomic_fetch_" + rmw.toLowerCase();
+                    String v = top(0), a = top(1);
+                    pop();
+                    pop();
+                    line(push(rk) + " = " + res + fn + "((" + ut + " *) aea(I, (uint32_t) " + a + ", " + off + ", " + w + "), ("
+                            + ut + ") " + v + ", __ATOMIC_SEQ_CST);");
+                    return true;
+                }
+            }
         }
 
         boolean store(OpCode op, AnnotatedInstruction in) {
@@ -803,6 +1093,9 @@ public final class ModC {
     }
 
     static final String PRELUDE = String.join("\n",
+            "typedef struct { int32_t sig; void *fn; } vs_tblent;",
+            "static inline void *aea(vs_inst *I, uint32_t a, uint32_t off, uint32_t w) { uint64_t e = (uint64_t) a + off; "
+                    + "VS_CHECK(I, e, w); if (e & (w - 1)) vs_trap(I, \"unaligned atomic\"); return I->mem + e; }",
             "static inline float f32_bits(uint32_t b) { float f; memcpy(&f, &b, 4); return f; }",
             "static inline double f64_bits(uint64_t b) { double d; memcpy(&d, &b, 8); return d; }",
             "static inline uint32_t f32_to_bits(float f) { uint32_t b; memcpy(&b, &f, 4); return b; }",

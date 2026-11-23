@@ -61,6 +61,28 @@ __attribute__((visibility("default"))) int32_t vs_memory_grow(vs_inst *I, uint32
   return (int32_t) prev;
 }
 
+/* Exceptions: an exception is allocated per throw and never freed (an exnref may outlive its catch; M2 keeps the
+ * simplest owner). A throw with no handler is a trap, as an uncaught Wasm exception ends the program. */
+__attribute__((visibility("default"))) vs_exn *vs_exn_new(vs_inst *I, const vs_tag *tag, uint32_t n) {
+  vs_exn *e = malloc(sizeof(vs_exn) + (size_t) n * sizeof(uint64_t));
+  if (!e) vs_trap(I, "out of memory allocating an exception");
+  e->tag = tag;
+  e->n = n;
+  return e;
+}
+
+__attribute__((visibility("default"))) void vs_throw(vs_inst *I, vs_exn *e) {
+  vs_handler *h = I->handlers;
+  if (!h) {
+    fflush(stdout);
+    fprintf(stderr, "vs-load: uncaught exception (tag %s)\n", e->tag && e->tag->name ? e->tag->name : "?");
+    H.exit_code = 134;
+    longjmp(H.exit_frame, 1);
+  }
+  I->exn = e;
+  longjmp(h->jb, 1);
+}
+
 /* ---- guest memory helpers for the WASI calls ---- */
 static int span(vs_inst *I, uint32_t a, uint64_t n) { return (uint64_t) a + n <= I->mem_size; }
 static void put32(vs_inst *I, uint32_t a, uint32_t v) { memcpy(I->mem + a, &v, 4); }
