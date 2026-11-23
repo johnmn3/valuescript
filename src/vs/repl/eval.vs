@@ -181,6 +181,30 @@
       (let [pv (vs.core/prog-h-ns-own nsp base)] (if (or (nil? pv) (vs.core/rt-nil? pv)) nil pv))
       nil)))
 
+(defn program-var-any
+  "the program's own Var named qn whether or not the session mirrors its defs, else nil"
+  [qn]
+  (let [[nsp base] (split-name qn)]
+    (if (and nsp (vs.core/prog-h-ns-known? nsp))
+      (let [pv (vs.core/prog-h-ns-own nsp base)] (if (or (nil? pv) (vs.core/rt-nil? pv)) nil pv))
+      nil)))
+
+(declare mirror-def!)
+
+(declare var-mark-meta reset-var-mark-meta!)
+
+(defn meta-map-nodes
+  "the map literals a def's metadata node merges (analyzer.vs vs-def: `(merge {:ns … :name …} <name meta> {:doc …}
+   <defn's (merge {:arglists …} <attr-map>)> …)`; defmacro's adds {:macro true}), the {:ns … :name …} one left out —
+   its :ns calls a runtime row the evaluator does not serve (MEASURED: evaluating the whole node, every defn in a
+   load-string threw `Unable to resolve symbol: vs.core/rt-ns-of`)"
+  [n]
+  (let [op (.-op n)]
+    (cond
+      (= op "map") (if (some (fn [k] (and (= "literal" (.-op k)) (= :ns (form-val (.-value k))))) (kids (.-keys n))) [] [n])
+      (= op "call") (vec (mapcat meta-map-nodes (kids (.-args n))))
+      :else [])))
+
 (defn program-value
   "the current value of the program's def qn: a defn's fn value; a def's value through the program's own Var when its
    namespace table holds the name (a compiled def — MEASURED before (build17): cohost.shim/Symbol-intern, listed as a
@@ -386,7 +410,31 @@
     (cond
       ;; a def's var metadata (analyzer.vs vs-def, UP1 A5) — the REPL keeps a var's doc and arglists itself
       ;; (vs.repl.session): the var the def answers
-      (and (= "var" (.-op f)) (= (.-name f) "vs.core/prog-h-def-meta!") a0) (c-var-row-var a0)
+      ;; — and a :macro in that metadata reaches the program's Var, the one the analyzer asks whether a head is a macro
+      ;; (analyzer.vs mx-var-of / mx-var-flag?: Clojure's Var.isMacro), the def mirrored there first when the session
+      ;; does not mirror its defs. MEASURED before (up1_compiler_macro_test; JVM Clojure 1.12.0 answers 7, :defined,
+      ;; [true true]): a REPL defmacro's Var had no :macro, so its next use compiled as a fn call — `Wrong number of args
+      ;; (0) passed to: up1-compiler-macro-test/cemit1`, and `Unable to resolve symbol: x` for a macro's unevaluated arg
+      ;; The metadata is the node's map literals evaluated and merged (meta-map-nodes; a map that throws is left out), on
+      ;; the program's Var when there is one, else on the REPL's mark (reset-var-mark-meta!) — Clojure's def gives the
+      ;; var the attr-map, so `(:inline (meta (var f)))` reads its :inline (c0292, JVM: 7; MEASURED before: nil)
+      (and (= "var" (.-op f)) (= (.-name f) "vs.core/prog-h-def-meta!") a0)
+      (let [c (c-var-row-var a0)
+            ms (if (> (count as) 1) (mapv cnode (meta-map-nodes (nth as 1))) [])]
+        (if (empty? ms)
+          c
+          (fn [env]
+            (let [v (c env)
+                  m (reduce (fn [acc mc] (let [r (vs.core/rt-try-any (fn [] (mc env)))] (if (map? r) (merge acc r) acc)))
+                            {} ms)
+                  qn (if (var-mark? v) (var-mark-name v) nil)
+                  _ (when (and qn (get m :macro)) (mirror-def! qn (get @globals qn)))
+                  pv (if qn (program-var-any qn) v)]
+              (cond
+                ;; the def's metadata replaces the var's (Var.setMeta), its :ns and :name kept
+                (and pv (not (var-mark? pv))) (vs.core/rt-var-meta! pv (merge (select-keys (or (meta pv) {}) [:ns :name]) m))
+                qn (reset-var-mark-meta! v (merge (select-keys (var-mark-meta v) [:ns :name]) m)))
+              (if qn (or pv v) v)))))
       ;; a def with no metadata of its own is `(do <def> (vs.core/prog-h-def-var! (var name)))` (analyzer.vs vs-def, UP1
       ;; D1: the runtime's row interns the var in its namespace and runs its watches); the REPL's vars are its own — the
       ;; argument is a var-mark, not a runtime var — so, as for prog-h-def-meta!, the def answers its var. MEASURED

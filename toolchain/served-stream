@@ -251,13 +251,16 @@ def cmd_join(out, sdir, precs, nstub=0):
     base = int(open(os.path.join(sdir, 'forms')).read())
     allrec = bytearray(open(os.path.join(sdir, 'p.rec'), 'rb').read())
     if nstub and precs: drop_forms(R, precs[0], nstub)
+    # every program run's forms are numbered after the stream's by ONE base: a window's records carry their WHOLE-FILE
+    # form index (boot.vs `compile pair w<S>:<C>`), so run k's first form is already past run k-1's last. MEASURED before
+    # (2026-11-23, up1_compiler_macro_test served, program windows w0 and w15): a base that grew by each run's count
+    # labelled the second window's forms 15 past the indices attach-sourcemap reads (--form-base + form), every label
+    # missed, and the tool's backward search restarted per record over a builder-sized names file — > 10 min at full CPU
     for p in precs:
         recs, clos = R.parse_prec(open(p, 'rb').read())
         b = bytearray()
-        mx = -1
         for r in recs:
             nm = r['name'].encode('latin1')
-            mx = max(mx, r['form'])
             b += R.enc_u(1) + R.enc_u(base + r['form']) + R.enc_u(r['kind']) + R.enc_u(len(nm)) + nm + R.enc_u(len(r['leaves']))
             for a, lb in r['leaves']:
                 b += R.enc_u(a) + R.enc_u(len(lb)) + lb
@@ -268,7 +271,6 @@ def cmd_join(out, sdir, precs, nstub=0):
             b += R.enc_u(len(x)) + x + R.enc_u(a) + R.enc_u(c)
         b += R.enc_u(0)
         allrec += b
-        base += mx + 1
     open(out, 'wb').write(allrec)
     return 0
 

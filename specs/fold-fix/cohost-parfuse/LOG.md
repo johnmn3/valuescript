@@ -1733,3 +1733,19 @@ CP17 builder 9556c54e (installed; the boot.vs window stop is not landed), every 
 - **Compose:** 44.5 -> 16.5 s per composition after the memo (a compile composes twice); the served compile not re-measured.
 - Gap to the bar (83 s + the program's 205 s): the served compile's two windows each analyze all 851 forms on this
   builder (the window stop needs the landing), plus ~33 s of composing. A served compile attaches no source map.
+
+### Nov 23, 2:56-6:00 AM ET — F17 unit 4: served source maps, up1's rows, the served cohost compile re-measured
+CP17 builder 9556c54e, heavy lock. Commits 4fcb6d4795 (join's one base, attach on for served compiles, do unrolled in
+load-string, the stream key without the tool's sha) and 6c5e379e31 (REPL defmacro's Var :macro, `resolve`).
+- **Source map on a served compile:** the attach spun because served-stream join grew its base per program run while
+  windows carry whole-file form indices (the second window's labels form1051..1070 past the last, 1044). One base now;
+  the served cohost compile attaches its map (map-attached), its answer 9259dd6c5f124c92.
+- **Served cohost compile end to end (21e12e9e5e in, map on):** `vs compile` 410 s (load 2.4); `vs mesh` w4 compile +
+  run 512 s. Cold mint 1,432 s (load 1.4). Run: fold 23-33 ms.
+- **up1_compiler_macro_test:** 11 -> 14 of 16 (JVM Clojure 1.12.0 answers checked: "A" "A" 7 :defined [true true]).
+  Open: c0174 (:defined) — the template's `~@(map …)` is lazy, realized on the JVM during the second def's analysis after
+  the first def interned the var (`~(…)` answers :undefined on the JVM too); VS prints the expansion at macro return.
+  c0292 (7) — after a REPL defn with an attr-map, (meta (var f)) is {:ns :name} only (scratchpad probe2/mprobe.vs).
+- pkt_c2_eval_repl 29/29, hi_repl_refusals 20/20, hi_repl_methods 32/34 (string `.indexOf`/`.lastIndexOf`: `Unable to
+  resolve symbol: vs.core/prog--string?--1` — not touched by these changes). up1_ns_reflection 0/10 with the stream off
+  too (a static artifact's load-string).
