@@ -2483,3 +2483,54 @@ records.py check 15,258 definitions · stale 0 · doubled 0, link 628 s, land: b
   (stale). Open (operator).
 - kernel-rebuild sourced no `art_sha_prime` (`87b11d636`): its symtab check died silently every rebuild.
 - Not yet run on P8: check-mesh-link (running), jolt compile_forms.
+
+## 2026-11-23 5:20–6:10 PM ET — stream 8: probe pair P9 PROVES the fixes; hand-off to the pipeline agent for CP19. Stream 6 reopened (operator)
+
+Provenance: valuescript `claude/blissful-ritchie-cp130i` at `2be1d6747` (+ test rows `111c9431c`); P9 = P8's records and
+kernel (no kernel input moved) + boot / program_runtime re-encoded + analyzer harvested; records.py check 15,261
+definitions · stale 0 · doubled 0; link 427 s; land: builder `8ffc41a331d08880`, core `a509ab7f9713d1d3`, **SPEED-GATE
+0.97 PASS** (P8 1.13 STOP). Driver `specs/fold-fix/cohost-parfuse/cp8/probe-s8.sh` (P9 parameters in its header).
+
+| check                                 | CP18           | P8             | P9                                       |
+| ------------------------------------- | -------------- | -------------- | ---------------------------------------- |
+| self-test                             | 87 ok · 1 FAIL | 84 ok · 4 FAIL | **87 ok · 1 FAIL** (breadcrumb row only) |
+| door_tuple                            | 38/42          | 41/42          | **pass**                                 |
+| with_redefs_reaches_callers           | —              | pass           | **pass**                                 |
+| analyzer_nonascii_name                | —              | pass           | **pass**                                 |
+| qualified_macro_heads                 | —              | pass           | **pass**                                 |
+| pscr_agg                              | 166/1          | pass           | **pass**                                 |
+| pkt_a2_numbers (VS_TEST_TIMEOUT=1800) | 240/4          | 240/4          | **244/1** (the -0.0 hash row, eve-wide)  |
+| check-mesh-link                       | 29 ok · 7 FAIL | 27 ok · 9 FAIL | 28 ok · 8 FAIL                           |
+
+**For CP19 (proven on P9):** `a25f879ab` println's newline (self-test eval def / nil + test summary drift green;
+thread_smoke answers back), `2be1d6747` literal :tag evaluated (door_tuple 42/42), `111c9431c` hash rows, `87b11d636`
+kernel-rebuild sources art_sha_prime, plus D4's written fixes the earlier entry lists (with_redefs, nonascii, qualified
+heads, door longs, core-link self-test row) — all green on P9. `3dd756f47` (mesh image / TCB) moves image_globals off 0
+but the side files stay 0/6: the link links over the BUILDER template (~9,100 globals: hello image 9,102, snap 9,253)
+where transform.py's input is the plain link (1,762; image 910) — the snapshot must choose its globals after the live
+walk to match (the earlier entry's point (c)); not fixed.
+
+**Still open in stream 8:** `user macro breadcrumb` (P9 compiles; the map carries um.vs:7:* only, not `um.vs:5:3 inc2`);
+pkt_a2's walled 60 s compile at the default bound (stream 1's E15b / Math closure item); the -0.0 hash row (eve's
+canonical bytes keep -0.0's sign on every eve host while (= 0.0 -0.0): an eve-wide decision); jolt compile_forms not run.
+
+**REGRESSION ON THE TIP, not stream 8's (for the pipeline agent / stream 2):** `(println (vec (->> [1 2 3] (map inc))))`
+alone → `RUN-TRIP form 0 quot` on P8 and P9; `(vec (map inc [1 2 3]))`, `(into [] (map inc) …)`, `(quot 7 2)` answer;
+CP18 answers [2 3 4]. Only `->>` trips — the threading macro's expansion path (the tip's macros.vs: A2's byte loop
+1f9eda6e2 "WIP, UNPROVEN", the splice detection). check-mesh-link's burndown_probe_thread_last answers row and
+`vs test burndown_probe_thread_last` (WALLED run: form 9 quot) are this. Must not reach CP19 unfixed.
+
+**Stream 6 — item 1 REOPENED (operator, 2026-11-23: "We want sisters to always be working with the eve memory model in
+which they sit").** 0006 (seat keeps :teavm) is right but, alone, leaves the Eve fill OFF on the seat. Target now: the
+TeaVM seat boots with the fill ON. Measured: JVM seat with `boot!` wanting the fill on :teavm → battery 221/221,
+preflight 1526/1526 refused 0 (memory-eve loads naturally). In-image, three blockers peeled in order: (1) an Eve
+deftype's static getBasis not reflectable (Compiler.emitValue) — FIXED by the supplier opening IType classes;
+(2) Reflector/invokeNoArgInstanceMember on an eve.vec.EveVector ("meta", "count") traps `dereferencing a null pointer`
+in Method.invoke — the generator wrote a NULL caller (ReflectionMetadataGenerator `!reflection.isCalled`) because the
+type never reaches Method.invoke's receiver in build-time analysis (instances meet the Reflector only from run-time
+code); two ReflectionDependencyListener seeds (receiver seed in handleInvoke's consumer; IType Class values forwarded
+from allClasses) left the image byte-size unchanged and the trap in place — next: confirm the listener's consumers fire
+(the image has no eve.vec.EveVector.meta…@caller); (3) an Eve map embedded as a code constant ("Can't embed …
+[Leve.region.TeavmHeap;") — likely downstream of (2). The unproven edits: `specs/sister/experiments/s6-eve-fill-teavm-wip.patch`
+(boot.cljc fill policy, OpenReflectionSupplier IType rule, the listener seeds; three checkstyle LineLength lines in it).
+Item 2 (sister image + sister tests) and item 3 (basilisp's mailbox leg) not started.
