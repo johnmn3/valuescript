@@ -4807,7 +4807,13 @@ self_test() {
     rm -f "$t/p.wasm"
     VS_COMPILE_CACHE=0 "$0" --cli compile "$t/p.vs" > /dev/null 2> "$t/c.err"; rc=$?
     out="$("${wr[@]}" "$t/p.wasm" 2>/dev/null)"; cb=$(stat -c %s "$t/p.wasm" 2>/dev/null)
-    [ "$rc" = 0 ] && grep -qx "LINK-TEMPLATE $(basename "$CORE")" "$t/c.err" && [ "$out" = 3 ] \
+    # the core itself, or THE CORE'S MODULES' variant of it (link_stream: valuescript-core+<mods>.wasm, its receipt naming
+    # the module and the names that need it) — p.vs's println is a lib row the roster leaves out, so on a pair whose core
+    # carries modules this program links over valuescript-core+lib.wasm. MEASURED (lane D4, CP17): the row read only the
+    # bare core's line and failed on `LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out:
+    # lib:println)` while p.wasm ran -> 3
+    [ "$rc" = 0 ] && grep -qE "^LINK-TEMPLATE $(basename "${CORE%.wasm}")(\+[a-z0-9+]+)?\.wasm( \(the [a-z0-9+]+ module the core leaves out: .+\))?$" "$t/c.err" \
+      && [ "$out" = 3 ] \
       && ok "compile links over the core ($(basename "$CORE")): p.wasm $cb B runs -> 3" \
       || no "core link: rc=$rc out=[$out] err=[$(tr '\n' ' ' < "$t/c.err" | cut -c1-240)]"
     VS_COMPILE_CACHE=0 VS_LINK_CORE=0 "$0" --cli compile "$t/p.vs" -o "$t/pb.wasm" > /dev/null 2> "$t/b.err"; rc=$?
