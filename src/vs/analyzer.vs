@@ -8398,9 +8398,21 @@
         (if (nil? r) nil (rd-site-plan-row cx init (form-nth r 0) (form-nth r 1) src (form-nth r 2))))
       :else (do (rd-trace! "ROW-OFF site: F1's source is neither the lines var nor (partition-all N lines)") nil))))
 
+;; VS_ROW: "0" leaves every row site to the generic path (the direct fold walk, F5's aggregation and its byte row) —
+;; the hand-written row fold's A/B switch (C11 lane A2, 2026-11-23: the generic fold measured against it on one pair).
+;; Read once a process, as f6-lines-on? reads VS_F6_LINES.
+(def rd-row-mode (atom 0))
+(defn rd-row-on? []
+  (let [m (deref rd-row-mode)]
+    (if (= m 0)
+      (let [b (not (= (System/getenv "VS_ROW") "0"))]
+        (reset! rd-row-mode (if b 2 1))
+        b)
+      (= m 2))))
+
 (defn rd-site-plan [form ns lnm]
   (if (rd-def-head? form)
-    (if (vs.macros/f6-on?)
+    (if (if (vs.macros/f6-on?) (rd-row-on?) false)
       (let [cx (rd-cx ns)
             init (f6-direct-def-init form)
             wrapped (if (if (form-list? init) (= (form-count init) 2) false) (f6-direct-head? init "persistent!" cx) false)
@@ -8411,7 +8423,7 @@
           (= (reader-symbol-name (form-nth form 1)) lnm) nil
           (not (= (rd-count form lnm) 1)) (do (rd-trace! "ROW-OFF site: the lines var is named more than once") nil)
           :else (rd-site-plan-f1 cx init wrapped x st lnm)))
-      (do (rd-trace! "site: VS_F6=0, the site stays as written") nil))
+      (do (rd-trace! "site: VS_F6=0 or VS_ROW=0, the site stays as written") nil))
     nil))
 
 (defn rd-idents [vars]

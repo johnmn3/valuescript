@@ -1,0 +1,37 @@
+vs-record 1
+name vs.macros/-agg-byte-row
+source src/vs/macros.vs
+span sha256:8fc5045993b2da675fa007934c71e0807a4809ba9b2b197d130f763185f64763 676
+order 498
+module fn fn.wasm sha256:0fac589905e59a9fc6350902eb9dfc98906a60c4c201133541de350f742f6536 4294 kind=1
+leaf fn 0 "vs.macros/byterow-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_BYTEROW"
+leaf fn 5 "System/getenv"
+leaf fn 6 "1"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.macros/-fnth"
+leaf fn 9 "vs.form-runtime/formCount"
+leaf fn 10 "greater-than"
+leaf fn 11 "tail"
+leaf fn 12 "vs.reader-host/keyword"
+leaf fn 13 "vs.kernel-collections/reader_accum_new"
+leaf fn 14 "vs.kernel-collections/reader_accum_push"
+leaf fn 15 "vs.form-runtime/isVector"
+leaf fn 16 "vs.form-runtime/isList"
+leaf fn 17 "vs.form-runtime/makeVector"
+leaf fn 18 "vs.macros/-wc-norm"
+leaf fn 19 "w"
+leaf fn 20 "vs.macros/-wc-comp"
+inline vs.macros/-acc6
+inline vs.macros/-kw
+inline vs.macros/-make-vector
+inline vs.macros/-vec1
+inline vs.macros/-vec2
+inline vs.macros/-vec3
+inline vs.macros/-vec4
+inline vs.macros/byterow-on?
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

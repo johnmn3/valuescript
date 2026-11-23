@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-special-head?
 source src/vs/macros.vs
 span sha256:c7d72edabf312bf5ec67de71d8cd38471eeb8107ecff0272fcca9f388d892f44 546
-order 505
+order 535
 module fn fn.wasm sha256:0b9e26a86d57719efe857ef4a02d8d144214dbf8f9bb9d5f3e7454c87c18e5cd 9829 kind=1
 leaf fn 0 "def"
 leaf fn 1 "vs.macros/-strict-eq"

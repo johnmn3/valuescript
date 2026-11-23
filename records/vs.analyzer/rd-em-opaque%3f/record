@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-em-opaque?
 source src/vs/analyzer.vs
 span sha256:63a268c3a1a05bbacede8932386aba0655327bdadc2f308cd94880d7d8ccf039 441
-order 536
+order 538
 module fn fn.wasm sha256:19a4eeb40fa3fc52798119a412e0e26d6c0d94c459fef4fda5ab8c58b370bd03 1774 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "quote"

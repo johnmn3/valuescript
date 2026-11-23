@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/try-check!
 source src/vs/analyzer.vs
 span sha256:8f70acb3a95350711ba29904519575e4e216b64f0c1477c2e309dfc6852b6adf 623
-order 1080
+order 1082
 module fn fn.wasm sha256:e153d661a0cd1edcb8725ac4fc4f94a7de42cb4fbcc1bf5243e9c6334f327b9d 2560 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

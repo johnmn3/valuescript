@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-synth-list-out-fn
 source src/vs/analyzer.vs
 span sha256:c0aac625d9bdd957d32ffa1096367d0ddc748446dfb966f67ba465e67f7676bf 725
-order 649
+order 651
 module fn fn.wasm sha256:4fae4136588abdf62a49c00b880f3344374c13b6cab1a116e6fe15c76f399db1 1363 kind=1
 leaf fn 0 "a0"
 leaf fn 1 "_inst"

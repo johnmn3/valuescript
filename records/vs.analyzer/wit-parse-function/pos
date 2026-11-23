@@ -17,6 +17,8 @@ vs-pos 1 relative
 575 2 7 35 7 53
 582 2 7 12 14 110
 612 2 8 22 8 52 vs.analyzer/wit-at?
+921 2 -42 31 -42 68
+925 2 8 22 8 52 vs.analyzer/wit-at?
 1122 2 8 18 8 82 or
 1211 2 8 53 8 81 vs.analyzer/wit-at?
 1719 2 8 18 8 82 or
@@ -25,6 +27,7 @@ vs-pos 1 relative
 1835 2 8 14 14 109
 1836 2 10 44 10 64 vs.analyzer/wit-token
 1933 2 10 28 10 65 vs.analyzer/wit-token-text
+1935 2 -43 14 -43 51 vs.analyzer/wit-token-text
 1970 2 10 16 14 108
 1972 2 11 27 11 98
 1974 2 11 44 11 81

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-for-groups
 source src/vs/analyzer.vs
 span sha256:9bcdba807f6c10a258c8f5025eb087b8abe6ba6b215a6a8cb728be9c6ac83170 522
-order 1064
+order 1066
 module fn fn.wasm sha256:4dccc6cc8404ff1312a497bec0a7a1eed041e525b50fb25cda701064d1001dd7 1271 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "form-count"

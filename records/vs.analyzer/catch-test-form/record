@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/catch-test-form
 source src/vs/analyzer.vs
 span sha256:c002c03222188c05f5d6fc0bd81b34f9d6532d97e1b789e00ad0d5f809a29ed8 461
-order 1084
+order 1086
 module fn fn.wasm sha256:7e75b68ad6c69573ce6e494cc06b879cbcdd45c5f86712f356d7eae601c9fe71 2174 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

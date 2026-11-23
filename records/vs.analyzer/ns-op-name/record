@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-op-name
 source src/vs/analyzer.vs
 span sha256:569a8f8d9038f37531f9843b96097d7a00220597c6f79e24cbd1c78d5c39b889 456
-order 1169
+order 1171
 module fn fn.wasm sha256:e5f37643aa166ea8b1eb5caf9791ff8fd7ce4af1b5528b713eec1c78f82deea7 2210 kind=1
 leaf fn 0 "clojure.core"
 leaf fn 1 "values-equal"

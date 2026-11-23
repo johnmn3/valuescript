@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-io-call?
 source src/vs/analyzer.vs
 span sha256:5a5402356418d1088b24ae68dccb53512ddf90966dedbe6f5020a1e0bb64b8a0 983
-order 975
+order 977
 module fn fn.wasm sha256:f57749c3ff33c35d57d84f1a5a14a4726c362956657299e5d21f53e3efe33606 3742 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs."

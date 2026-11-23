@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-premark-redefs!
 source src/vs/analyzer.vs
 span sha256:a5041887bf5c97b9981b633ad4fd1993a8db9b64a5a8ec9cb79ab8c6bf864015 1448
-order 629
+order 631
 module fn fn.wasm sha256:e8f6e0ae012d5c99993aad38cd38dbcc4d2b52a89aa4ce948c507a966c08ef1a 4254 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

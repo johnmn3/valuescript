@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-bind-sig-arity
 source src/vs/analyzer.vs
 span sha256:f4e0e66f077f3a1010db50a330d64b4b99f0907052a81f69afc548f0161a560d 404
-order 674
+order 676
 module fn fn.wasm sha256:df0fa736538406e9a31c73dc0e4e95474784ab83b9ec513345df6651509f7e45 1514 kind=1
 leaf fn 0 "vs.analyzer/js-number?"
 leaf fn 1 "js-array?"

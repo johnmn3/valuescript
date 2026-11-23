@@ -68,10 +68,6 @@ vs-pos 1 relative
 2409 2 33 74 33 92
 2444 2 33 60 33 97 vs.analyzer/f6-direct-l3
 2466 2 33 37 33 103 vs.analyzer/f6-direct-engine
-2486 2 -56 25 -52 113
-2503 2 33 37 33 103 vs.analyzer/f6-direct-engine
-2542 2 -54 31 -54 52 vs.analyzer/rd-flat-var?
-2676 2 33 37 33 103 vs.analyzer/f6-direct-engine
 2779 2 32 23 34 42 vs.analyzer/f6-direct-l4
 2803 2 30 9 34 43 vs.analyzer/f6-direct-l3
 2825 2 14 5 34 45

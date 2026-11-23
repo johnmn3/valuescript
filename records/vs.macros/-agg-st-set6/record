@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-st-set6
 source src/vs/macros.vs
 span sha256:9089b6d023e87c679e55b1c90ada316c0b374ed81ab42602f7858808bee66a06 120
-order 479
+order 509
 module fn fn.wasm sha256:35818e1687f17c361f95c77b8810baff4b6b91861d0de88ac90c27dd19b70fb3 469 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/-agg-st7"

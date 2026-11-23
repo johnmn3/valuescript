@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-splice?
 source src/vs/analyzer.vs
 span sha256:6b0016542029e607b07f1926debea045c7396fa356915e2de8eaf2a6a88560bc 55
-order 1159
+order 1161
 module fn fn.wasm sha256:89400f55133d9135aa8b41b1208bdf978b18e674f36029381fbf174b30d6c0dc 1293 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

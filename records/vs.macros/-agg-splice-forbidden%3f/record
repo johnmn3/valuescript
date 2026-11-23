@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-splice-forbidden?
 source src/vs/macros.vs
 span sha256:96dd4a10c1fa30819ed0156ef04dc1ea043646ae78d3fc69febcc1490fcc53ed 577
-order 494
+order 524
 module fn fn.wasm sha256:b01b95169f7681a1f56835843ebd31a83db197443d1e4b8cf57f7c4c57490c59 5434 kind=1
 leaf fn 0 "recur"
 leaf fn 1 "vs.macros/-strict-eq"

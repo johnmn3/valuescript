@@ -401,7 +401,7 @@
 #                             forwarded to the artifact with wasmtime's --env (an artifact before the flip ignores it);
 #                             `why`: the backend frames as by default and prints `UNI-GAP <why>` at each of its gaps
 #   VS_F1, VS_F3a VS_F3b VS_F3c VS_F3d VS_F3e VS_F3f VS_F3h VS_F3r VS_F3j, VS_RUNG,
-#   VS_F2 VS_F4 VS_F5 VS_F5_TRACE VS_F5_SPLICE VS_TUPLE VS_STAB_VEC VS_LINEVIEW VS_F6 VS_F6_FWD VS_F6_LINES
+#   VS_F2 VS_F4 VS_F5 VS_F5_TRACE VS_F5_SPLICE VS_TUPLE VS_STAB_VEC VS_LINEVIEW VS_F6 VS_F6_FWD VS_F6_LINES VS_ROW VS_BYTEROW
 #                             THE COMPILER'S SWITCHES (VS_F5_SPLICE=0 turns OFF O6.2's F5-site splice, macros.vs
 #                             f5-splice-on?, on by default since the Landing B flip) (c-speed Unit 1; the second line is U2.2 §1e): `0` turns off F1's fused loop (analyzer.vs f1-on?)
 #                             or that F3 rung rule (jit_wasm.vs w5-f3-read-mask); VS_RUNG=why prints RUNG-OFF / SCOPE-OPEN

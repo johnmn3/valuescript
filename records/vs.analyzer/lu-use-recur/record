@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-use-recur
 source src/vs/analyzer.vs
 span sha256:64995de760245d098ebc42ddfb89ef0657813607b69277264e934bdc725a8140 702
-order 1221
+order 1223
 module fn fn.wasm sha256:6db3e112d837f118cee163a1b523e43ce9eeb5cc9e121cacd7f32c28a9d95e0e 6293 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

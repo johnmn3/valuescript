@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-bind-type-name
 source src/vs/analyzer.vs
 span sha256:32071e2903c776ceec94a5e2fe69b8c0bd908b0b3093fca5d97a7c96fc320627 154
-order 774
+order 776
 module fn fn.wasm sha256:038f5cb6fa2187b126058bfec80c8ccb4e5eb7a6c5d7eb87e75dd0f30a9d27f6 695 kind=1
 leaf fn 0 "name"
 leaf fn 1 "vs.analyzer/vs-form-to-string"

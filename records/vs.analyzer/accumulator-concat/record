@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/accumulator-concat
 source src/vs/analyzer.vs
 span sha256:70717902e33204fcfe32d36fd35a5b84b361554ecd4577682eb0d043b92bd390 361
-order 856
+order 858
 module fn fn.wasm sha256:eaf8394be7035101fcf056329e4224ebb254bbfd3faf211eeed530ac96601207 1227 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

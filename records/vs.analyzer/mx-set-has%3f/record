@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-set-has?
 source src/vs/analyzer.vs
 span sha256:bc690ba4117febb19d1912218650f4b787a3bf5dff69bb7735fc2cfc21ba9ae5 136
-order 1100
+order 1102
 module fn fn.wasm sha256:534ab5ced3960493f3ddb01acd832ed4e6390c847bcc9efc658e984e0a040420 701 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

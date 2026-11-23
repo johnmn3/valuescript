@@ -1,0 +1,14 @@
++
+=
+vs.form-runtime/formCount
+vs.form-runtime/isVector
+vs.macros/-fnth
+vs.macros/-kw-is?
+vs.macros/-list3
+vs.macros/-list4
+vs.macros/-sym
+vs.macros/-vec2
+vs.macros/-wc-atom?
+vs.macros/-wc-sym
+vs.macros/cond-core
+vs.macros/defn-core

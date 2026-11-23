@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-macro-get
 source src/vs/analyzer.vs
 span sha256:642b265b1c3248565115b21f0d405b81040f2870fdef8e2800cc2f1475de4869 188
-order 730
+order 732
 module fn fn.wasm sha256:362bf23c79323037ad05730dbd42ee304a0ea3eff7f768de7f59d3a83cd0d687 813 kind=1
 leaf fn 0 "macros"
 leaf fn 1 "get"

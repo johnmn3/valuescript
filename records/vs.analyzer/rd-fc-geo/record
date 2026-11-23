@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-fc-geo
 source src/vs/analyzer.vs
 span sha256:b9b329ef8a97b5eab104a55287736b9248b975c4a990d4e6d6b1d60880b4746f 180
-order 563
+order 565
 module fn fn.wasm sha256:d691d51de8bf4a692c4b7bcf7f0e590d6953c226ae52f9e252f9ea93762b266f 710 kind=1
 leaf fn 0 "vs.analyzer/rd-fc-rt"
 leaf fn 1 "lookup-value"

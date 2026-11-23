@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-forms-text
 source src/vs/analyzer.vs
 span sha256:2cba2d554509b99c0d5d4ce1fa6d1f0e352651388616a59005be6a3b015ad312 233
-order 710
+order 712
 module fn fn.wasm sha256:18fe3e3afbbb8ad1b3f0fc8c5757660b555182daaba3b571bd021fe097a99d04 880 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 ""

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-reify-form
 source src/vs/analyzer.vs
 span sha256:072075aa156ae9bdc2a4128adada73c0889c7224d270c1ffa92fdb2bda8b40f7 485
-order 1001
+order 1003
 module fn fn.wasm sha256:8d33bdcdf51cb493447418f8abdccc9e13f71c41e7315e91471410f033ee8bcd 1159 kind=1
 leaf fn 0 "--vs-reify/"
 leaf fn 1 "str"

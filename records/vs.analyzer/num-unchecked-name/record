@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/num-unchecked-name
 source src/vs/analyzer.vs
 span sha256:b4401bb9eba749c5aa3eb67cf61d0d03a928c55add806f073b7aaf3b1d6e31c8 1217
-order 967
+order 969
 module fn fn.wasm sha256:cd2df85ab283b72f6b04b37fe039f6119c9d0871db4b09c823e71cecde877a76 3286 kind=1
 leaf fn 0 "unchecked-add"
 leaf fn 1 "values-equal"

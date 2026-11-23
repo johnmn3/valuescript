@@ -17,7 +17,5 @@ vs-pos 1 relative
 802 2 4 8 4 32
 811 2 2 3 5 34 and
 897 2 5 8 5 33 vs.analyzer/cljs-scope-in-fn?
-1072 2 -6 81 -6 95
-1161 2 5 8 5 33 vs.analyzer/cljs-scope-in-fn?
 1208 2 2 3 5 34 and
 1220 0 0 0 0 0

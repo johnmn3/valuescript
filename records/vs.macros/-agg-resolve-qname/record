@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-resolve-qname
 source src/vs/macros.vs
 span sha256:4cc87ad821d5979c757b5067865f2ec55a2c4b67696ed66a941181fcdaac5340 736
-order 522
+order 553
 module fn fn.wasm sha256:609b755b255d86238fa3af460c6aad0b4c4bb8461ac04c80000a6bb8530be577 2641 kind=1
 leaf fn 0 "/"
 leaf fn 1 "str"

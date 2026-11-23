@@ -1,9 +1,9 @@
 vs-record 1
 name vs.macros/-agg-line-arm
 source src/vs/macros.vs
-span sha256:cb4607f7ff3b827dd015b19837c6220c314da108b5dff4cb9ab78cfc33c7ee05 2700
-order 470
-module fn fn.wasm sha256:f0c4424acaba24e0aef8f3a241c947ac4c8c44409026e2bf81bd0a8eb47f5f70 14811 kind=1
+span sha256:7cef6978823432c5b6bf24e4ee2ecfd9af03960312787a2c19def33160628af2 4195
+order 500
+module fn fn.wasm sha256:a9365af44a2ca86fea75c784e9f869fcb6c9b48a09a2cdd36e50e3faad7ebada 15272 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "lf"
 leaf fn 2 "__agg"
@@ -39,23 +39,27 @@ leaf fn 31 "vs.core"
 leaf fn 32 "vs.macros/-list5"
 leaf fn 33 "vs.macros/-agg-deopt-form"
 leaf fn 34 "vs.macros/-agg-row"
-leaf fn 35 "let"
-leaf fn 36 "nth"
-leaf fn 37 "clojure.core"
-leaf fn 38 "long"
-leaf fn 39 "+"
-leaf fn 40 "rt-addr"
-leaf fn 41 "vs.macros/-list2"
-leaf fn 42 "vs.macros/-acc-push"
-leaf fn 43 "vs.macros/-make-vector"
-leaf fn 44 "vs.macros/-sym"
-leaf fn 45 "vs.macros/-core-sym"
-leaf fn 46 "vs.macros/-list3"
-leaf fn 47 "vs.macros/-vec2"
-leaf fn 48 "bw-view"
-leaf fn 49 "vs.macros/-list4"
-leaf fn 50 "vs.macros/-vec6"
+leaf fn 35 "vs.macros/-agg-byte-row"
+leaf fn 36 "let"
+leaf fn 37 "nth"
+leaf fn 38 "clojure.core"
+leaf fn 39 "long"
+leaf fn 40 "+"
+leaf fn 41 "rt-addr"
+leaf fn 42 "vs.macros/-core-sym"
+leaf fn 43 "vs.macros/-list3"
+leaf fn 44 "vs.macros/-list2"
+leaf fn 45 "vs.macros/-acc-push"
+leaf fn 46 "vs.macros/-make-vector"
+leaf fn 47 "vs.macros/-sym"
+leaf fn 48 "vs.macros/-vec2"
+leaf fn 49 "bw-view"
+leaf fn 50 "vs.macros/-list4"
+leaf fn 51 "vs.macros/-vec6"
+leaf fn 52 "rt-scan16"
+leaf fn 53 "-"
 inline vs.macros/-acc-push
+inline vs.macros/-acc5
 inline vs.macros/-acc6
 inline vs.macros/-agg-promote-form
 inline vs.macros/-agg-pscr
@@ -64,8 +68,9 @@ inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-list4
+inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/-vec2
 inline vs.macros/-vec3
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

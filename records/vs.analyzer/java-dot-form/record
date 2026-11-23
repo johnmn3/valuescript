@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-dot-form
 source src/vs/analyzer.vs
 span sha256:d74c83714526f1a7cc66b7d6cde645fb8691343e1f1621ce6cf9854dddaa2933 750
-order 1004
+order 1006
 module fn fn.wasm sha256:3c5ae37a8214e0c75aeacba2bee92f45f70294e3c77e9a27c9b08aa7b63282d6 4498 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

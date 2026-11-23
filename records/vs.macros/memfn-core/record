@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/memfn-core
 source src/vs/macros.vs
 span sha256:a2038aea647bafcf895815a77e7a4eb0908eebe77e55a9089618d2fa0e8dec16 226
-order 566
+order 597
 module fn fn.wasm sha256:8ebce74b5c293682dfb82bb308bec78a1dbc69552e3e1f9f00cb7a88f8020124 2314 kind=1
 leaf fn 0 "memfn_target__"
 leaf fn 1 "str"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-cap-defn
 source src/vs/macros.vs
 span sha256:3efef4b477af796a8d32a57a08165712a287b5858a382881d8727033a1d289c7 158
-order 476
+order 506
 module fn fn.wasm sha256:75065e07282c6b77a88b18d8676e3ae6c013b60ad18955a9af6c6cef776eafee 1905 kind=1
 leaf fn 0 "def"
 leaf fn 1 "vs.reader-host/sym"

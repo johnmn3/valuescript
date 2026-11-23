@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/purity-defn
 source src/vs/macros.vs
 span sha256:59a114d9ee4f9f59355d286b0277e66f0a86f221f3cd9818e382459f57279314 458
-order 538
+order 569
 module fn fn.wasm sha256:a9de7b5e87f3fa5ad08bf5ea37d9d392c45a184017266bc6af30a8f16243bacb 2211 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "less-than"

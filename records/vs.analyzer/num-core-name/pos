@@ -3,7 +3,7 @@ vs-pos 1 relative
 341 2 2 12 2 51
 352 2 2 7 2 52
 513 2 2 3 5 9
-515 2 3 13 3 36 vs.analyzer/num-predicate-name
+515 2 -35 9 -35 27 vs.analyzer/num-predicate-name
 1343 2 3 5 4 52
 1345 2 4 7 4 51
 1432 2 -100 9 -100 32

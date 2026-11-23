@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wit-read-file
 source src/vs/analyzer.vs
 span sha256:0dec19084be2679f4c8b67b6db6e4eb54ade069f30056178c109b43c44e1cfcb 262
-order 931
+order 933
 module fn fn.wasm sha256:033e4cbbd7c660022fe12e15d48410a8ee8180368ff3494b400aa29f971a1bfb 692 kind=1
 leaf fn 0 "vs.analyzer/rt-slurp"
 leaf fn 1 ":require-wit "

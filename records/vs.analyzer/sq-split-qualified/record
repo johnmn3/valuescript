@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-split-qualified
 source src/vs/analyzer.vs
 span sha256:a5df8e410263777378c7258cfc3048d0c9958059c31d2cffc8fdd5a6e1521605 217
-order 1152
+order 1154
 module fn fn.wasm sha256:d9c4bc42b63e8eb88241f3a3516d62396659e789f847ec89519f2284b46388a0 831 kind=1
 leaf fn 0 "/"
 leaf fn 1 "subs"

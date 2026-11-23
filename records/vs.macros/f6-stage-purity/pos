@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 373 2 2 11 2 26
-386 2 -41 9 -41 33 vs.macros/f6-sym-named?
+386 2 -13 12 -13 23
 388 2 -13 7 -13 37 and
 439 2 4 7 4 31 vs.macros/f6-sym-named?
 1351 2 -2 15 -2 61 and
@@ -20,7 +20,7 @@ vs-pos 1 relative
 1595 2 -2 15 -2 61 and
 1596 2 10 11 10 34 vs.macros/f6-sym-named?
 2479 2 10 7 12 38 or
-2481 2 -60 44 -60 58 vs.macros/f6-sym-named?
+2481 2 -11 7 -11 53 and
 2563 2 10 7 12 38 or
 2568 2 -15 7 -15 32 vs.macros/f6-sym-named?
 3451 2 10 7 12 38 or
@@ -31,7 +31,7 @@ vs-pos 1 relative
 5484 2 12 11 12 37 vs.macros/f6-sym-named?
 6367 2 10 7 12 38 or
 6451 2 -2 15 -2 61 and
-6453 2 -60 44 -60 58 vs.macros/f6-sym-named?
+6453 2 -11 7 -11 53 and
 6466 2 13 7 13 37
 6473 2 -2 15 -2 61 and
 6480 0 0 0 0 0

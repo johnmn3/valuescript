@@ -3,6 +3,8 @@ vs-pos 1 relative
 435 2 2 11 2 33 vs.analyzer/tuple-force?
 461 2 -9 49 -9 70
 465 2 2 11 2 33 vs.analyzer/tuple-force?
+700 2 -35 7 -35 29
+705 2 2 11 2 33 vs.analyzer/tuple-force?
 945 2 -9 20 -9 27
 970 2 2 11 2 33 vs.analyzer/tuple-force?
 1361 2 2 7 2 61
@@ -37,8 +39,6 @@ vs-pos 1 relative
 2932 2 14 7 23 46
 2934 2 16 11 16 89
 2936 2 16 54 16 71
-2983 2 -9 41 -9 48
-2995 2 16 54 16 71
 3017 2 16 36 16 88
 3079 2 16 11 16 89
 3086 2 15 9 17 27

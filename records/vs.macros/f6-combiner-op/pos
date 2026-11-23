@@ -9,5 +9,13 @@ vs-pos 1 relative
 3282 2 6 5 6 28 vs.macros/f6-sym-named?
 4245 2 2 3 8 15 cond
 4253 2 -1 36 -1 74 vs.macros/f6-sym-named?
+4334 2 -43 26 -43 43 vs.macros/-make-vector
+4386 2 -1 36 -1 74 vs.macros/f6-sym-named?
+4686 2 -53 72 -53 85 vs.macros/-val-eq
+4698 2 -1 36 -1 74 vs.macros/f6-sym-named?
+5136 2 -53 68 -53 90
+5139 2 -1 36 -1 74 vs.macros/f6-sym-named?
+5162 2 -64 14 -64 47
+5174 2 -1 36 -1 74 vs.macros/f6-sym-named?
 5216 2 2 3 8 15 cond
 5233 0 0 0 0 0

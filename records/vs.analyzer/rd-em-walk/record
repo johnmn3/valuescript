@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-em-walk
 source src/vs/analyzer.vs
 span sha256:0b5819248150367c47e9e2290ba44574bd64496529cfb0952551b825f665bdc0 627
-order 539
+order 541
 module fn fn.wasm sha256:97301892658b4d04bee3110185ea3bdea10dc3f4b75ffd4cacc15c191a2215d1 2276 kind=1
 leaf fn 0 "vs.analyzer/rd-em-has?"
 leaf fn 1 "form-count"

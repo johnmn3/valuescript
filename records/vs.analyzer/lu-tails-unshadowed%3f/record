@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-tails-unshadowed?
 source src/vs/analyzer.vs
 span sha256:88816ebbc19d7ed54df8709ede2c33707ebfdeed5911ea73ed3158249bbd6419 424
-order 1211
+order 1213
 module fn fn.wasm sha256:161d6c00559a7638359eff34f06cc1691ba2c5aeb39cb02ab9f0dff55c19308b 3202 kind=1
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "form-count"

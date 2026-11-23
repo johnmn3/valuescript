@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/purity-join-children
 source src/vs/macros.vs
 span sha256:6a852089bd2514949685a1bf48e1e8a9956c8edce9c1b281161a810d2a99823d 292
-order 536
+order 567
 module fn fn.wasm sha256:d24c980f19e3b6826b748cf8b954dcaa944bed515007b77d3aac083d3b11fe20 1098 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "pure"

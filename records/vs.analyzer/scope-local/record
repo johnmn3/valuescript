@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/scope-local
 source src/vs/analyzer.vs
 span sha256:6916d6110fcd5ee621dcc1960d9f2248f339360d1e3cb719c39ffe46665806ec 174
-order 727
+order 729
 module fn fn.wasm sha256:40036b755a78b1d7c9840b622273fc700f1fe588f24fbee1419f37def0376ece 690 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-lookup"
 leaf fn 1 "vs.analyzer-scope/bind-scope"

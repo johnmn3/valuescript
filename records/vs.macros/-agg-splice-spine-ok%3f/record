@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-splice-spine-ok?
 source src/vs/macros.vs
 span sha256:7816b408d64db3f4d7fc30e6508f042ce770e16acdc88342974756ced8602c24 960
-order 507
+order 537
 module fn fn.wasm sha256:2b1e24f37e5690d4bc9eb834ef55833f0c452486234f81764949f729fc7536cc 6468 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"

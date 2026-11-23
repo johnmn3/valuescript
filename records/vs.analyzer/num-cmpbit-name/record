@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/num-cmpbit-name
 source src/vs/analyzer.vs
 span sha256:1453177f6f267f19e1fc7fa70db961bc143eab62a14584df88e273a86b1ea7e2 846
-order 968
+order 970
 module fn fn.wasm sha256:94fc0e88910a650ad2e7e245cfb6d304b5e6be73c5b2d4e0cabbb5db9f429f36 2687 kind=1
 leaf fn 0 "<"
 leaf fn 1 "values-equal"

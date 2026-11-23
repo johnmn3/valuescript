@@ -9,22 +9,16 @@ vs-pos 1 relative
 1781 2 3 18 3 40 vs.macros/-js-get
 2123 2 2 16 4 34
 2124 2 4 18 4 33 vs.macros/-empty-locals
-2412 2 -55 19 -55 54
-2479 2 4 18 4 33 vs.macros/-empty-locals
 2525 2 2 16 4 34
 2526 2 2 3 6 38
 2528 2 5 19 5 33 vs.macros/-truthy?
 2672 2 -49 25 -49 52 vs.macros/-val-eq
-2949 2 -41 35 -41 66 vs.macros/-val-eq
-2954 2 -49 25 -49 52 vs.macros/-val-eq
 2987 2 5 19 5 33 vs.macros/-truthy?
 3068 2 5 15 5 60
 3070 2 5 34 5 55 vs.macros/-js-get
-3209 2 -39 29 -15 57 vs.macros/-truthy?
+3209 2 -9 9 -9 42 vs.macros/-truthy?
 3213 2 5 34 5 55 vs.macros/-js-get
 3214 2 -5 18 -5 40
-3372 2 -16 58 -16 65
-3379 2 -5 18 -5 40
 3411 2 5 34 5 55 vs.macros/-js-get
 3412 2 5 15 5 60
 3418 2 2 3 6 38

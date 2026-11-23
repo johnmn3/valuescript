@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-def-fold-p1?
 source src/vs/macros.vs
 span sha256:cffc58f18018a4d6421aa61e83b4a1201bb1aa9cb11e39b5bcaf355df63c979e 3039
-order 526
+order 557
 module fn fn.wasm sha256:b339fff611065a74911bf9381af74ffe32d567c346281376799aa1bab1defb94 3208 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/-agg-find-site"

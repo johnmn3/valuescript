@@ -19,7 +19,7 @@ vs-pos 1 relative
 2073 2 5 5 5 25
 2234 2 2 3 23 57 cond
 2241 2 6 8 6 22
-2327 2 -4 49 -4 78 vs.analyzer/lu-noret?
+2327 2 6 5 6 25
 2420 2 2 3 23 57 cond
 2427 2 8 13 8 27
 2462 2 8 5 23 56
@@ -36,13 +36,13 @@ vs-pos 1 relative
 3232 2 10 82 10 113 vs.analyzer/lu-use-from
 3570 2 10 72 10 114 vs.analyzer/lu-max
 3616 2 10 29 10 147
-3617 2 -13 20 -13 35 vs.analyzer/lu-use-from
+3617 2 -19 30 -19 73 vs.analyzer/lu-use-from
 3955 2 10 29 10 147
 3956 2 9 7 23 55 cond
 3957 2 11 14 11 32
 4008 2 11 9 11 33
 4169 2 9 7 23 55 cond
-4171 2 11 34 11 65 vs.analyzer/lu-use-from
+4171 2 -8 13 -8 20 vs.analyzer/lu-use-from
 4509 2 9 7 23 55 cond
 4510 2 13 18 13 40
 4533 2 13 9 23 54
@@ -57,7 +57,7 @@ vs-pos 1 relative
 4896 2 16 24 16 38
 4910 2 16 13 16 39 and
 4994 2 14 11 23 53 cond
-4996 2 16 40 16 70
+4996 2 -69 28 -69 42
 5013 2 14 11 23 53 cond
 5014 2 17 13 17 47 and
 5102 2 17 24 17 46 vs.analyzer/local-head?

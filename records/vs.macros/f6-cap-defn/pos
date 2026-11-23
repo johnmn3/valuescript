@@ -12,8 +12,8 @@ vs-pos 1 relative
 486 2 6 39 6 63 vs.macros/-list2
 907 2 6 11 6 64 vs.macros/-list2
 1328 2 -9 9 -9 61 and
-1556 2 -74 9 -74 55 vs.macros/f6-sym-named?
+1556 2 -9 33 -9 60 vs.macros/f6-sym-named?
 1563 2 -9 9 -9 61 and
-1604 2 -8 9 -4 53 and
+1604 2 -34 7 -33 51 and
 1637 2 -9 9 -9 61 and
 1758 0 0 0 0 0

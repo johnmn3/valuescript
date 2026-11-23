@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ses-file-work?
 source src/vs/analyzer.vs
 span sha256:ff6426f0741dafdffc144364dd596dae810b978d049e14561047a410fe0e1b20 430
-order 1128
+order 1130
 module fn fn.wasm sha256:6d3832389b77c0fdbf1c84485732e0717ff9bdfbfbfe7bdda532f1eb11408dc2 1361 kind=1
 leaf fn 0 "vs.analyzer/ses-file-defs"
 leaf fn 1 "lookup-value"

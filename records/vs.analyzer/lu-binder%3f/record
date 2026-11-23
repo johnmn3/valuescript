@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-binder?
 source src/vs/analyzer.vs
 span sha256:b6b55e12181531e34efeae69ddd5ef5041badaf57db4b89a10541793fa80ab3b 152
-order 1201
+order 1203
 module fn fn.wasm sha256:ffa03684c94b9ee060fdd48e9220003e233fce9c54db4afd7f19fe5439859d5d 1129 kind=1
 leaf fn 0 "let"
 leaf fn 1 "values-equal"

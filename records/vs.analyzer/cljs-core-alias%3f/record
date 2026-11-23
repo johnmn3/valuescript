@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-core-alias?
 source src/vs/analyzer.vs
 span sha256:e5512156b5af921848e0e9306332529332a9817bda288e6b92aa668ac649b80c 160
-order 1022
+order 1024
 module fn fn.wasm sha256:b562496cfb25d5dcc471e26c96e301771c1aac315e014e38bec9b9f43950c30b 623 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "cljs.core"

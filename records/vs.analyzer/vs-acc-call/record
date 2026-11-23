@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-acc-call
 source src/vs/analyzer.vs
 span sha256:45cd17a4a55e0898672691e3acb9a0dbfb3560fe6ccc2d740a0d2c11e3a3bc62 142
-order 831
+order 833
 module fn fn.wasm sha256:67ae37ba63dee21ea7b3fd7eedc9cc0301342f9c897dc9b7365d86ceb090faa6 498 kind=1
 leaf fn 0 "@"
 leaf fn 1 "str"

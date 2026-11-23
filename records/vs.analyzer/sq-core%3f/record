@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-core?
 source src/vs/analyzer.vs
 span sha256:97fbb606c96dc0447b1a2ecb02e999b8723a13da6d67664899a36b20fee6d982 110
-order 1151
+order 1153
 module fn fn.wasm sha256:4bf477a7a7acdd7bd5b6d5f40ca752ca2331afb53022b7d85f4a5bda3ee96ddc 2079 kind=1
 leaf fn 0 "vs.analyzer/core-var?"
 leaf fn 1 "vs.macros/builtin-macro-name?"

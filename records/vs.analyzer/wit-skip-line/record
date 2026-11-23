@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-skip-line
 source src/vs/analyzer.vs
 span sha256:767bfcc153657cc5df1cf1972126a18132362699062b9bfab7724ddcfcdeef28 304
-order 905
+order 907
 module fn fn.wasm sha256:b1c0eb091b35b8a9a5c149e713fb6c58d62e9712ff18cedebda1aaef0d05816e 1036 kind=1
 leaf fn 0 "length"
 leaf fn 1 "less-than"

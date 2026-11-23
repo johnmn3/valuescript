@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ovl-merge
 source src/vs/analyzer.vs
 span sha256:52f04e13b10f86cfbce45e89c302fb7be4c0f2fb9b60f2e5aac1e1f27cdfe3e6 772
-order 996
+order 998
 module fn fn.wasm sha256:f6f325d16a5399835c64067a3f8f2da349abdd764e267c7327b3e97d05a5c9bf 2149 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

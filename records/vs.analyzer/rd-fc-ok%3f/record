@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-fc-ok?
 source src/vs/analyzer.vs
 span sha256:772b651c8aa1882d72b79ad87a219da623a674aaeb67c3cef3c058b6edaa26e8 155
-order 541
+order 543
 module fn fn.wasm sha256:9807600a95d8a6999ac0468fed25573526d6b522a3c66bd163a0119b65c5d96e 682 kind=1
 leaf fn 0 "vs.analyzer/rd-core-ok?"
 leaf fn 1 "conj!"

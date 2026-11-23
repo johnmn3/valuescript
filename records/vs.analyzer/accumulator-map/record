@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/accumulator-map
 source src/vs/analyzer.vs
 span sha256:3492788d3feebda32724b7457d49ad0cd84a12b7a737fc9053c504ad3cdb1641 200
-order 932
+order 934
 module fn fn.wasm sha256:99ac20d7fdde6fd65ad16b8b334084dcdec8b1dd7f7dd26bcfb5542f445b33f1 868 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

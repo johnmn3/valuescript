@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-synth-primitive-fn
 source src/vs/analyzer.vs
 span sha256:7a323358d4d65423d86402d35280011cf1ede5589cc11a5cededf384af49aadd 538
-order 647
+order 649
 module fn fn.wasm sha256:f0bebaa47bed63db930757d95d182a0dc429482fecf811b51cb18fa0abed30ac 928 kind=1
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"

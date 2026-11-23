@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-transducible-head?
 source src/vs/macros.vs
 span sha256:50309b95f8f7a2b026e00dfd90af04874a9120315e1f14a93597f31dd72332b9 712
-order 543
+order 574
 module fn fn.wasm sha256:88569fb047934347498b333c5881d8896841ae3319682d2cc7774e782ea0aca3 8360 kind=1
 leaf fn 0 "map"
 leaf fn 1 "vs.macros/-strict-eq"

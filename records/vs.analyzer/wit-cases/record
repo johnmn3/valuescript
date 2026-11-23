@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-cases
 source src/vs/analyzer.vs
 span sha256:b78eed39fd2fcc1946d8c664f1e6ae99adf537177f0a4f86c8a9c302bb5c4c03 35
-order 874
+order 876
 module fn fn.wasm sha256:60f89104fcc4f22239fbf4dd94e1565c7202385675b9f531181f76a4e8eeedd3 370 kind=1
 leaf fn 0 "js-nth"
 layout value

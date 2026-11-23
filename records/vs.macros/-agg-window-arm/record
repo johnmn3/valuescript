@@ -1,9 +1,9 @@
 vs-record 1
 name vs.macros/-agg-window-arm
 source src/vs/macros.vs
-span sha256:aac9d3c80f9cf24d03694a358437eff4ab73547b938a57866992cf0593e9040d 3269
+span sha256:250ac9908fc6362dabff37909da282643dd5d04c9eb1e3f36554440495888bc6 3939
 order 468
-module fn fn.wasm sha256:db25512f4e3e907ac6caf701d906036ec91def0366091255bbaebbf334804232 16156 kind=1
+module fn fn.wasm sha256:0a3dfc2af8f1559abaefa11923d972c04f9e93422268ee7d2d055fdcd65534f8 16171 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "wv"
 leaf fn 2 "__agg"
@@ -36,27 +36,35 @@ leaf fn 28 "recur"
 leaf fn 29 "inc"
 leaf fn 30 "vs.form-runtime/makeVector"
 leaf fn 31 "vs.macros/-agg-row"
-leaf fn 32 "loop"
-leaf fn 33 "if"
-leaf fn 34 "="
-leaf fn 35 "bit-and"
-leaf fn 36 "<"
+leaf fn 32 "wxb"
+leaf fn 33 "wxe"
+leaf fn 34 "vs.macros/-agg-byte-row"
+leaf fn 35 "if"
+leaf fn 36 "line-range-leaf?"
 leaf fn 37 "let"
-leaf fn 38 "rt-hof-at"
-leaf fn 39 "dec"
-leaf fn 40 "nil?"
-leaf fn 41 "nth"
-leaf fn 42 "vs.macros/-core-sym"
-leaf fn 43 "vs.macros/-list3"
-leaf fn 44 "vs.macros/-acc6"
-leaf fn 45 "vs.macros/-acc-push"
-leaf fn 46 "bit-shift-right"
-leaf fn 47 "vs.macros/-list2"
-leaf fn 48 "vs.macros/-make-vector"
-leaf fn 49 "vs.macros/-sym"
-leaf fn 50 "vs.macros/-vec2"
-leaf fn 51 "<="
-leaf fn 52 "vs.macros/-list4"
+leaf fn 38 "long"
+leaf fn 39 "rt-addr"
+leaf fn 40 "rt-strlen"
+leaf fn 41 "loop"
+leaf fn 42 "="
+leaf fn 43 "bit-and"
+leaf fn 44 "<"
+leaf fn 45 "rt-hof-at"
+leaf fn 46 "vs.macros/-core-sym"
+leaf fn 47 "dec"
+leaf fn 48 "vs.macros/-list2"
+leaf fn 49 "vs.macros/-list3"
+leaf fn 50 "vs.macros/-list4"
+leaf fn 51 "vs.macros/-vec2"
+leaf fn 52 "vs.macros/-sym"
+leaf fn 53 "nil?"
+leaf fn 54 "nth"
+leaf fn 55 "vs.macros/-acc6"
+leaf fn 56 "vs.macros/-acc-push"
+leaf fn 57 "bit-shift-right"
+leaf fn 58 "vs.macros/-make-vector"
+leaf fn 59 "<="
+inline vs.macros/-acc5
 inline vs.macros/-agg-promote-form
 inline vs.macros/-agg-pscr
 inline vs.macros/-agg-t
@@ -64,8 +72,10 @@ inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-list4
+inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/-vec2
 inline vs.macros/-vec3
+inline vs.macros/-vec4
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

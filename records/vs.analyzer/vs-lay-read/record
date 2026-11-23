@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-lay-read
 source src/vs/analyzer.vs
 span sha256:a2b7724e1f734d430d1f0a076ff4891dcfb05a129533f0f7f5614ad23672c2b3 1207
-order 832
+order 834
 module fn fn.wasm sha256:6878fb8ff3365e9975ab6dac564757fdefc90d183bf2f0b79b3cabdedb7e3609 2316 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "+"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-args1
 source src/vs/analyzer.vs
 span sha256:f84a5407a4725b723e9b407fb1214a6e8da4b164ad663012b7991c4ae7771bca 49
-order 1105
+order 1107
 module fn fn.wasm sha256:cb30e77312d6ca6c6f5cfd820b35b1e0a02478d89d2946c2b2d24087b2e7be7b 429 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/reader-accum-push"

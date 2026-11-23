@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-invoke-node
 source src/vs/analyzer.vs
 span sha256:b8ab8ba156f92b51c21c4f3d891f7d82463047ae7801f3b167544c83597c69ad 508
-order 981
+order 983
 module fn fn.wasm sha256:bd4f349015a177a8b93abc404a18f9e095da339f3062c829544256d380168f3b 1182 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

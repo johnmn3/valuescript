@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-321 2 -2 15 -2 27 vs.macros/-sym
-325 2 1 42 1 72
+321 2 -1 16 -1 42 vs.macros/tmp-sym
+325 2 0 30 0 54 vs.macros/-vec4
 338 0 0 0 0 0

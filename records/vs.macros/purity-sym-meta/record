@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/purity-sym-meta
 source src/vs/macros.vs
 span sha256:901985ce9e6c767089365c2668da6135e653cb927704901e27729c7e1a6a4b9d 266
-order 534
+order 565
 module fn fn.wasm sha256:a48529ebdcb1cd4e37ee21bf16303c0722632fc4593493141d8b9db0cdf015ed 2851 kind=1
 leaf fn 0 "vs.reader-host/symMeta"
 leaf fn 1 "vs.macros/-strict-eq"

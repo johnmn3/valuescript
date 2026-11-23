@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-use
 source src/vs/analyzer.vs
 span sha256:ed43585da6d484ce0ce1b8743a5a2f84e5858906d5626de1a1ce95169d598ede 1270
-order 1225
+order 1227
 module fn fn.wasm sha256:ad1ef7b886bf908790f9ca6c2a387df44b8eeba79508967f915486d32b89c136 9288 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.analyzer/form-set?"

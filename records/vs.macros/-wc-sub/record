@@ -1,0 +1,11 @@
+vs-record 1
+name vs.macros/-wc-sub
+source src/vs/macros.vs
+span sha256:6b840e2f5353dd97eb91bc0b95217d5a67fdc825f0c547196780eb14025ce71c 69
+order 470
+module fn fn.wasm sha256:e22412901b96c840f7c1eec9fe4a4772dffd77d884847a3f95df5a9631240a9c 437 kind=1
+leaf fn 0 "str"
+leaf fn 1 "vs.reader-host/sym"
+inline vs.macros/-sym
+layout none
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

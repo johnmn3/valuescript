@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-synth-dispatch
 source src/vs/analyzer.vs
 span sha256:e5fc43208e8b2418018751e92fbd1973bc3951176a527af6e3bd5364b45bc530 2130
-order 746
+order 748
 module fn fn.wasm sha256:1152193f3a0f428af4acad78641042710c3906afd35824d37fa583ceb58700d5 3147 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.analyzer/wit-kind"

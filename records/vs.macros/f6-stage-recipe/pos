@@ -7,8 +7,12 @@ vs-pos 1 relative
 479 2 5 9 5 32 vs.macros/f6-sym-named?
 1442 2 4 7 23 28 cond
 1450 2 6 9 6 35 vs.macros/f6-sym-named?
+1612 2 -139 54 -139 67
+1919 2 6 9 6 35 vs.macros/f6-sym-named?
 2413 2 4 7 23 28 cond
-2421 2 -16 15 -16 49 vs.macros/f6-sym-named?
+2421 2 -138 29 -138 48
+2474 2 -138 34 -138 47
+2556 2 -138 29 -138 48
 3384 2 4 7 23 28 cond
 3392 2 8 9 8 33 vs.macros/f6-sym-named?
 4355 2 4 7 23 28 cond

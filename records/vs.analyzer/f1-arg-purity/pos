@@ -50,5 +50,7 @@ vs-pos 1 relative
 2518 2 13 5 13 104
 2604 2 2 3 15 21 cond
 2606 2 14 7 14 42 vs.analyzer/f1-kids-purity
+2645 2 -48 18 -48 42
+2650 2 14 7 14 42 vs.analyzer/f1-kids-purity
 3099 2 2 3 15 21 cond
 3110 0 0 0 0 0
