@@ -36,7 +36,7 @@
 ;; implementation at the file's end, but core's doors reach it from line ~1935
 ;; on — declared here, at the head, per the mint session's
 ;; define-or-declare-before-use rule (the E mints' core rows).
-(declare prog-h-var-get-forced prog-h-undefer-all!)
+(declare prog-h-var-get-forced)
 (declare file-range? deferred-text? file-range file-range-of file-range-shape
          deferred-text deferred-text-of deferred-text-range materialise-text!
          fr-materialise-lines fr-materialise-text fr-tail-end file-slices
@@ -16956,9 +16956,13 @@
     (if (rt-nil? h)
       (throw (prog-h-throwable "java.lang.UnsupportedOperationException"
                                (rt-scat op " needs the REPL: this artifact was compiled without it (vs compile --repl carries the runtime compiler)")))
-      ;; RUNTIME UNDEFER (CP13): code the REPL compiles now reads vars directly, past prog-h-var-get-forced — every
-      ;; deferred var is forced first, as the analyzer forces them before a form holding a dynamic lookup
-      (do (prog-h-undefer-all!) h))))
+      ;; RUNTIME UNDEFER (CP13) is the REPL's own read: its evaluator reads a compiled program var through
+      ;; prog-h-var-get-forced (src/vs/repl/eval.vs program-value), so a deferred root is materialised where the REPL
+      ;; reads it. MEASURED before (2026-11-23, stream 4): this hook forced EVERY var of EVERY namespace on every eval /
+      ;; load-string / load-file / macroexpand (prog-h-undefer-all!: ns-interns of each namespace, every root
+      ;; tested) — (eval '(zz 3)) 95 ms in the cohost boot program against 3 ms without it, the core.clj boot 282 s
+      ;; against 47 s (specs/fold-fix/cohost-parfuse/LOG.md, 2026-11-23)
+      h)))
 (defn prog--eval--1 [form] (rt-call2 (prog-h-repl "eval") :eval form))
 (defn prog--load-string--1 [s] (rt-call2 (prog-h-repl "load-string") :load-string s))
 (defn prog--load-file--1 [p] (rt-call2 (prog-h-repl "load-file") :load-file p))
@@ -18146,11 +18150,6 @@
         (if (flat-map? x)
           (prog-h-var-root! v (flat-map->map x))
           x)))))
-;; RUNTIME UNDEFER (CP13): every namespace's vars read through prog-h-var-get-forced — each deferred root materialised
-(defn prog-h-undefer-all! []
-  (prog--reduce--3 (fn [_ n] (prog--reduce--3 (fn [_ v] (prog-h-var-get-forced v) nil) nil (prog--vals--1 (prog--ns-interns--1 n))))
-                   nil (prog--all-ns--0))
-  nil)
 (defn flat-map-hooks! []
   (rt-var-set! " vs-flat-map-items" (fn [x] (flat-map-items x)))
   (rt-var-set! " vs-flat-map-count" (fn [x] (flat-map-n x)))
