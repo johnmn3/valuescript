@@ -21,6 +21,13 @@ Output: stdout `cmp`-identical to wasmtime's, exit 0 on both. Size: 15,415,575 B
 a 3,046,840 B shared object. The split build gives up some cross-file inlining (median ~42 against ~35 ms) for a
 3× shorter cold build; which a cache entry uses is a per-host choice.
 
+**A known difference from wasmtime, for the native ≡ wasmtime gate** (found by the correctness lane,
+`claude/blissful-ritchie-cp130i` `a25f879ab`, not re-measured here): wasmtime 45.0.1's `fd_write` writes only the
+first iovec of a call; `vs-load`'s writes every iovec (WASI allows either; a program must honour `nwritten`). Before
+that lane's `f_wline` fix, a single-string `println` dropped its newline under wasmtime and kept it natively. The fix
+makes VS correct on both; the gate records any remaining partial-write dependence as a program defect, not a loader
+difference.
+
 What this means for the plan: the guest code is no longer the gap. The ~3× of the TeaVM route was TeaVM's layer
 (shadow stacks, class-init checks, Java semantics in guest code); Wasm → C directly, compiled by the host's C
 compiler, runs at Cranelift's speed on this program. The interpreter of the earlier sections, and the TeaVM image,
