@@ -92,7 +92,21 @@ public final class ModI {
             "I32_ADD I32_MUL I32_AND I32_OR I32_XOR I32_SHL I32_SHR_S I32_SHR_U I32_EQ I32_NE I32_LT_S I32_LT_U "
             + "I32_GT_S I32_GT_U I32_LE_S I32_LE_U I32_GE_S I32_GE_U "
             + "I64_ADD I64_MUL I64_AND I64_OR I64_XOR I64_SHL I64_SHR_S I64_SHR_U I64_EQ I64_NE I64_LT_S I64_LT_U "
-            + "I64_GT_S I64_GT_U I64_LE_S I64_LE_U I64_GE_S I64_GE_U").split(" ");
+            + "I64_GT_S I64_GT_U I64_LE_S I64_LE_U I64_GE_S I64_GE_U I32_ROTL I32_ROTR I64_ROTL I64_ROTR").split(" ");
+    // fused i32 compare-and-branch (a b t, or a imm t: taken when the compare holds) and global-flag branches (g t)
+    static final String[] FUSED = (
+            "BR_EQ BR_NE BR_LT_S BR_LT_U BR_GT_S BR_GT_U BR_LE_S BR_LE_U BR_GE_S BR_GE_U "
+            + "BR_EQ_I BR_NE_I BR_LT_S_I BR_LT_U_I BR_GT_S_I BR_GT_U_I BR_LE_S_I BR_LE_U_I BR_GE_S_I BR_GE_U_I "
+            + "BRG BRGNOT").split(" ");
+    static final Map<String, String> NEG = new HashMap<>();
+
+    static {
+        for (String pr : "EQ:NE NE:EQ LT_S:GE_S LT_U:GE_U GT_S:LE_S GT_U:LE_U LE_S:GT_S LE_U:GT_U GE_S:LT_S GE_U:LT_U".split(" ")) {
+            String[] ab = pr.split(":");
+            NEG.put(ab[0], ab[1]);
+        }
+    }
+
     static final String[] OTHER = (
             // control
             "UNREACHABLE BR BRIF BRIFNOT BRTABLE BROUT RET RET0 LOOP TRY THROW THROWREF CALL CALLI "
@@ -115,6 +129,7 @@ public final class ModI {
         ISA.addAll(Arrays.asList(OTHER));
         ISA.addAll(Arrays.asList(NUMERIC));
         for (String s : IMM) ISA.add(s + "_I");
+        ISA.addAll(Arrays.asList(FUSED));
         for (int k = 0; k < ISA.size(); k++) if (OP.put(ISA.get(k), k) != null) throw new IllegalStateException(ISA.get(k));
     }
 
@@ -147,6 +162,7 @@ public final class ModI {
     private final List<String> sigs = new ArrayList<>();
     private final Map<String, Integer> sigIdx = new HashMap<>();
     int refused, words, slotsMax;
+    static int DIS = -1;
     final List<String> refusals = new ArrayList<>();
 
     ModI(WasmModule m) {
@@ -282,6 +298,7 @@ public final class ModI {
             try {
                 Fn fn = new Fn(idx, ftype(idx), m.codeSection().getFunctionBody(i));
                 fn.translate();
+                if (idx == DIS) fn.dis();
                 fn.write(b);
             } catch (Unsupported e) {
                 b = new Out();
@@ -422,7 +439,8 @@ public final class ModI {
     }
 
     public static void main(String[] a) throws IOException {
-        if (a.length != 2) {
+        if (a.length == 4 && a[2].equals("--dis")) DIS = Integer.parseInt(a[3]);
+        else if (a.length != 2) {
             System.err.println("usage: ModI <module.wasm> <out.vsi>");
             System.exit(64);
         }
@@ -477,6 +495,18 @@ public final class ModI {
         int tryDepth;
         int lastDst = -1; // the code index of the last instruction's destination operand, while it may be retargeted
         final IntList scratch = new IntList(); // operands naming the frame's scratch slot (a void call's result)
+        final IntList starts = new IntList(); // each instruction's first word (the --dis listing)
+
+        // ModI <m.wasm> <out.vsi> --dis <function index>: the function's bytecode on stderr, one instruction a line
+        void dis() {
+            System.err.printf("f%d: %d params, %d locals, %d slots%n", idx, type.params().size(), nloc, nloc + maxDepth + 1);
+            for (int k = 0; k < starts.n; k++) {
+                int a = starts.a[k], b = k + 1 < starts.n ? starts.a[k + 1] : code.n;
+                StringBuilder s = new StringBuilder(String.format("%5d  %-12s", a, ISA.get(code.a[a])));
+                for (int j = a + 1; j < b; j++) s.append(' ').append(code.a[j]);
+                System.err.println(s);
+            }
+        }
 
         Fn(int idx, FunctionType type, FunctionBody body) {
             this.idx = idx;
@@ -567,6 +597,7 @@ public final class ModI {
         // emit an instruction; dstAt: the operand index (0-based) of a retargetable destination, or -1
         void emit(int dstAt, int op, int... operands) {
             int at = code.n;
+            starts.add(at);
             code.add(op);
             for (int v : operands) code.add(v);
             lastDst = dstAt >= 0 ? at + 1 + dstAt : -1;
@@ -598,6 +629,86 @@ public final class ModI {
 
         void materializeAll() {
             for (int d = 0; d < stack.size(); d++) materialize(d);
+        }
+
+        // a block, loop, if or try_table opens: its params go in their own slots; an entry below it that names a local
+        // the construct writes anywhere in its body gets its own slot too (a write on some path inside cannot be
+        // compensated where it happens); every other entry stays lazy — a constant, or a local the body never writes,
+        // holds its value across every label inside
+        void materializeFor(int height) {
+            java.util.BitSet w = writes[insAt];
+            for (int d = 0; d < stack.size(); d++) {
+                int s = src.a[d];
+                if (d >= height || (s >= 0 && s < nloc && (w == null || w.get(s)))) materialize(d);
+            }
+        }
+
+        // the locals each block-like instruction's body writes (local.set / local.tee), nested bodies included
+        java.util.BitSet[] writes;
+        int insAt;
+
+        void writesOf(List<AnnotatedInstruction> ins) {
+            writes = new java.util.BitSet[ins.size()];
+            IntList open = new IntList();
+            for (int i = 0; i < ins.size(); i++) {
+                switch (ins.get(i).opcode()) {
+                    case BLOCK: case LOOP: case IF: case TRY_TABLE:
+                        writes[i] = new java.util.BitSet();
+                        open.add(i);
+                        break;
+                    case LOCAL_SET: case LOCAL_TEE:
+                        if (open.n > 0) writes[open.a[open.n - 1]].set((int) ins.get(i).operand(0));
+                        break;
+                    case END:
+                        if (open.n > 0) {
+                            int b = open.a[--open.n];
+                            if (open.n > 0) writes[open.a[open.n - 1]].or(writes[b]);
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+
+        // a conditional branch on an i32 slot (ifTrue: taken when nonzero), fused with the instruction that computed
+        // the condition when that is the last one emitted and the branch is its only reader: a compare becomes
+        // BR_<cmp>[_I] a b t (negated for ifTrue false), i32.eqz flips the polarity, global.get becomes BRG/BRGNOT.
+        // Returns the code index of the target operand, for its fixup.
+        int condBranch(boolean ifTrue, int cond, int target) {
+            if (cond >= nloc && lastDst >= 0 && code.a[lastDst] == cond) {
+                int st = lastDst - 1;
+                String o = ISA.get(code.a[st]);
+                if (o.equals("I32_EQZ")) {
+                    int a = code.a[st + 2];
+                    dropLast(st);
+                    emit(-1, op(ifTrue ? "BRIFNOT" : "BRIF"), a, target);
+                    return code.n - 1;
+                }
+                boolean imm = o.endsWith("_I");
+                String base = imm ? o.substring(0, o.length() - 2) : o;
+                if (base.startsWith("I32_") && NEG.containsKey(base.substring(4))) {
+                    String c = base.substring(4);
+                    int a = code.a[st + 2], b = code.a[st + 3];
+                    dropLast(st);
+                    emit(-1, op("BR_" + (ifTrue ? c : NEG.get(c)) + (imm ? "_I" : "")), a, b, target);
+                    return code.n - 1;
+                }
+                if (o.equals("GGET")) {
+                    int g = code.a[st + 2];
+                    dropLast(st);
+                    emit(-1, op(ifTrue ? "BRG" : "BRGNOT"), g, target);
+                    return code.n - 1;
+                }
+            }
+            emit(-1, op(ifTrue ? "BRIF" : "BRIFNOT"), cond, target);
+            return code.n - 1;
+        }
+
+        void dropLast(int st) {
+            code.n = st;
+            starts.n--;
+            lastDst = -1;
         }
 
         // a slot holding the entry's value (a constant is put in its own slot)
@@ -682,7 +793,8 @@ public final class ModI {
             Ctrl f = new Ctrl("func", 0, new ArrayList<>(), letters(type.returns()), 0);
             ctrls.add(f);
             List<AnnotatedInstruction> ins = body.instructions();
-            for (AnnotatedInstruction in : ins) step(in);
+            writesOf(ins);
+            for (insAt = 0; insAt < ins.size(); insAt++) step(ins.get(insAt));
             // the return stub: a return from inside a try_table, or a catch whose label is the function, lands here
             // with its value in the first stack slot
             int stub = pc();
@@ -773,17 +885,17 @@ public final class ModI {
                         cond = use(0);
                         pop();
                     }
-                    materializeAll();
+                    int height = stack.size() - s[0].size();
+                    materializeFor(height);
                     Ctrl b = new Ctrl(opc == OpCode.BLOCK ? "block" : opc == OpCode.LOOP ? "loop" : "if",
-                            stack.size() - s[0].size(), s[0], s[1], tryDepth);
+                            height, s[0], s[1], tryDepth);
                     ctrls.add(b);
                     if (opc == OpCode.LOOP) {
                         label();
                         b.loopPc = pc();
                         emit(-1, op("LOOP"));
                     } else if (opc == OpCode.IF) {
-                        emit(-1, op("BRIFNOT"), cond, -1);
-                        b.elseFixup = code.n - 1;
+                        b.elseFixup = condBranch(false, cond, -1);
                     }
                     return;
                 }
@@ -839,20 +951,18 @@ public final class ModI {
                     pop();
                     Ctrl t = target((int) in.operand(0));
                     if (t.kind.equals("func") && tryDepth == 0) {
-                        emit(-1, op("BRIFNOT"), cond, -1);
-                        int skip = code.n - 1;
+                        int skip = condBranch(false, cond, -1);
                         emitReturn();
                         label();
                         code.a[skip] = pc();
                         return;
                     }
                     if (t.labelDepth == tryDepth && inPlace(t.branchTypes(), t.height)) {
-                        emit(-1, op("BRIF"), cond, t.kind.equals("loop") ? t.loopPc : -1);
-                        if (!t.kind.equals("loop")) t.fixups.add(code.n - 1);
+                        int at = condBranch(true, cond, t.kind.equals("loop") ? t.loopPc : -1);
+                        if (!t.kind.equals("loop")) t.fixups.add(at);
                         return;
                     }
-                    emit(-1, op("BRIFNOT"), cond, -1);
-                    int skip = code.n - 1;
+                    int skip = condBranch(false, cond, -1);
                     branchTo((int) in.operand(0));
                     label();
                     code.a[skip] = pc();
@@ -864,6 +974,7 @@ public final class ModI {
                     long[] ops = in.operands(); // targets..., default last
                     int n = ops.length - 1;
                     int at = pc();
+                    starts.add(code.n);
                     code.add(op("BRTABLE"));
                     code.add(ix);
                     code.add(n);
@@ -933,9 +1044,10 @@ public final class ModI {
                     return;
                 case TRY_TABLE: {
                     List<Character>[] sg = blockSig(in.operand(0));
-                    materializeAll();
+                    materializeFor(stack.size() - sg[0].size());
                     List<CatchOpCode.Catch> cs = in.catches();
                     int at = pc();
+                    starts.add(code.n);
                     code.add(op("TRY"));
                     code.add(cs.size());
                     for (CatchOpCode.Catch k : cs) {
@@ -1037,6 +1149,23 @@ public final class ModI {
                 }
                 case GLOBAL_GET: {
                     int g = (int) in.operand(0);
+                    if (g >= ngi()) { // an immutable global with a constant initializer is that constant
+                        Global gl = m.globalSection().getGlobal(g - ngi());
+                        boolean mut = gl.mutabilityType().name().startsWith("Var") || gl.mutabilityType().id() == 1;
+                        Instruction init = gl.initInstructions().isEmpty() ? null : gl.initInstructions().get(0);
+                        if (!mut && init != null) {
+                            switch (init.opcode()) {
+                                case I32_CONST: case F32_CONST:
+                                    pushConst(letter(gl.valueType()), init.operand(0) & 0xffffffffL);
+                                    return;
+                                case I64_CONST: case F64_CONST:
+                                    pushConst(letter(gl.valueType()), init.operand(0));
+                                    return;
+                                default:
+                                    break;
+                            }
+                        }
+                    }
                     int d = canon(stack.size());
                     emit(0, op("GGET"), d, g);
                     pushCanon(letter(gtype(g)));

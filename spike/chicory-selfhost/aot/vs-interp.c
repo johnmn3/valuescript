@@ -1,16 +1,23 @@
 /*
  * vs-interp — the interpreter tier for native modules (docs/chicory-selfhost/STATUS.md, "Interpreter tier (M6)").
  *
- *   vs-interp [options] [--dir <host>[::<guest>]]... <module.vsi> <argv0> [args...]
+ *   vs-interp [options] [--dir <host>[::<guest>]]... <module.vsi|module.so> <argv0> [args...]
  *
  *   --so <m.so>          the module's compiled build (emit-c + cc, ABI 3): its functions may run compiled
  *   --compiled <spec>    which functions start compiled (needs --so): none (default), all, odd, even, k%n=r, or a
  *                        list of function indices and ranges a-b, comma-separated
  *   --promote <N>        promote a function past N calls + loop back-edges: its vs_ref is swapped to the compiled
- *                        build — at once when --so was given, else after a background build (--wasm)
+ *                        build — at once when --so was given, else after a background build (--wasm); a module
+ *                        with neither stays interpreted
  *   --wasm <m.wasm>      the module's .wasm, for the background build (vs-engine build, cached by content)
  *   --engine <path>      vs-engine (default: the one beside this file's source, compiled in)
+ *   --link <name>=<m>    instantiate module m (.vsi interpreted, .so compiled) first and let later modules import
+ *                        it as <name> (wasmtime's --preload); a linked .vsi promotes into <m>.so when that exists,
+ *                        else into a background build of <m>.wasm when that exists
  *   --stats              counts and times on stderr at exit
+ *
+ * An exception no handler catches ends the run with 1, as wasmtime 45 ends it (vs-load's own default is 134); a
+ * trap ends it with 134.
  *
  * A module runs at once from its IR (emit-c/spike/modc/ModI.java: Endive's parser + a register-machine bytecode),
  * under the runtime of vs-load.c (memories, tables, exceptions, wait/notify, WASI, instantiation — included with
@@ -78,8 +85,11 @@ static void interp_entry(ifn *F, const val *A, val *ret);
   X(I32_LE_U_I) X(I32_GE_S_I) X(I32_GE_U_I) \
   X(I64_ADD_I) X(I64_MUL_I) X(I64_AND_I) X(I64_OR_I) X(I64_XOR_I) X(I64_SHL_I) X(I64_SHR_S_I) X(I64_SHR_U_I) \
   X(I64_EQ_I) X(I64_NE_I) X(I64_LT_S_I) X(I64_LT_U_I) X(I64_GT_S_I) X(I64_GT_U_I) X(I64_LE_S_I) X(I64_LE_U_I) \
-  X(I64_GE_S_I) X(I64_GE_U_I)
-#define ISA_ALL(X) ISA_OTHER(X) ISA_NUM(X) ISA_IMM(X)
+  X(I64_GE_S_I) X(I64_GE_U_I) X(I32_ROTL_I) X(I32_ROTR_I) X(I64_ROTL_I) X(I64_ROTR_I)
+#define ISA_FUSED(X) X(BR_EQ) X(BR_NE) X(BR_LT_S) X(BR_LT_U) X(BR_GT_S) X(BR_GT_U) X(BR_LE_S) X(BR_LE_U) X(BR_GE_S) \
+  X(BR_GE_U) X(BR_EQ_I) X(BR_NE_I) X(BR_LT_S_I) X(BR_LT_U_I) X(BR_GT_S_I) X(BR_GT_U_I) X(BR_LE_S_I) X(BR_LE_U_I) \
+  X(BR_GE_S_I) X(BR_GE_U_I) X(BRG) X(BRGNOT)
+#define ISA_ALL(X) ISA_OTHER(X) ISA_NUM(X) ISA_IMM(X) ISA_FUSED(X)
 #define ISA_STR(n) #n,
 static const char *const ISA_NAMES[] = { ISA_ALL(ISA_STR) };
 #define NISA (sizeof ISA_NAMES / sizeof *ISA_NAMES)
@@ -99,6 +109,7 @@ struct ifn {
   uint32_t nparams, nlocals, nslots, fidx;
   uint32_t count;                  /* calls + loop back-edges, for promotion */
   int state;                       /* 0 interpreted, 1 promotion requested, 2 compiled */
+  double t_hot;                    /* when it crossed the threshold */
   vs_ref **slots;                  /* import slots in other instances bound to this function (promotion swaps them) */
   uint32_t nslotrefs;
   const char *why;                 /* not interpretable: the reason */
@@ -137,6 +148,7 @@ struct imod {
   uint32_t *wanted, nwanted, capwanted;
   double t_request, t_ready, t_swapped_last, t_build;
   uint32_t nswapped, ninterp, ncompiled;
+  struct { uint32_t fidx, count, nslotrefs; double t_hot, t; } swaps[8]; /* the first swaps, for --stats */
   /* counts */
   uint64_t n_direct, n_out, n_entry;
 };
@@ -210,18 +222,52 @@ static inline uint8_t *aea(vs_inst *I, uint32_t a, uint32_t off, uint32_t w) {
 }
 
 /* ---- promotion ---- */
+/* one word per ref: the function's frefs entry (which every table entry holding the function points at) and every
+ * import slot bound to it keep their instance (the context) and get the compiled code; a reader sees either */
 static void swap_in(imod *M, uint32_t i) {
   ifn *F = &M->F[i];
   void *cfn = M->sod->funcs[i];
   __atomic_store_n(&M->I->frefs[i].fn, cfn, __ATOMIC_RELEASE);
   for (uint32_t k = 0; k < F->nslotrefs; k++) __atomic_store_n(&F->slots[k]->fn, cfn, __ATOMIC_RELEASE);
   F->state = 2;
+  double t = now_ms();
+  pthread_mutex_lock(&M->mu);
+  if (M->nswapped < 8) {
+    M->swaps[M->nswapped].fidx = F->fidx;
+    M->swaps[M->nswapped].count = F->count;
+    M->swaps[M->nswapped].nslotrefs = F->nslotrefs;
+    M->swaps[M->nswapped].t_hot = F->t_hot;
+    M->swaps[M->nswapped].t = t;
+  }
   M->nswapped++;
-  M->t_swapped_last = now_ms();
+  M->t_swapped_last = t;
+  pthread_mutex_unlock(&M->mu);
+}
+
+/* an import slot of some instance bound to an interpreted function: remembered, so promotion swaps it too */
+static void note_import_slots(vs_inst *I, uint32_t nfi) {
+  for (uint32_t k = 0; k < nfi; k++) {
+    vs_ref *r = &I->fimp[k];
+    const vs_adapter *ad = 0;
+    for (uint32_t a = 0; a < NADAPTERS; a++) if (ADAPTERS[a].entry == r->fn) { ad = &ADAPTERS[a]; break; }
+    if (!ad) continue;
+    ifn *F = (ifn *) r->inst;
+    F->slots = realloc(F->slots, (F->nslotrefs + 1) * sizeof *F->slots);
+    F->slots[F->nslotrefs++] = r;
+  }
+}
+
+/* dlopen reads a name without a slash as a library to search for: a file path is made one */
+static const char *dl_path(const char *p) {
+  if (strchr(p, '/')) return p;
+  char *q = malloc(strlen(p) + 3);
+  strcpy(q, "./");
+  strcat(q, p);
+  return q;
 }
 
 static const vsmod_desc *so_open(imod *M, const char *path) {
-  void *so = dlopen(path, RTLD_NOW | RTLD_LOCAL);
+  void *so = dlopen(dl_path(path), RTLD_NOW | RTLD_LOCAL);
   if (!so) { fprintf(stderr, "vs-interp: dlopen: %s\n", dlerror()); return 0; }
   vsmod_describe_fn describe = (vsmod_describe_fn) dlsym(so, "vsmod_describe");
   if (!describe) { fprintf(stderr, "vs-interp: %s exports no vsmod_describe\n", path); return 0; }
@@ -294,6 +340,7 @@ static void hot(ifn *F) {
   imod *M = F->M;
   if (!M->threshold || F->state || M->build_failed) return;
   uint32_t i = F->fidx - M->nfi;
+  F->t_hot = now_ms();
   pthread_mutex_lock(&M->mu);
   if (M->ready) {
     pthread_mutex_unlock(&M->mu);
@@ -381,7 +428,12 @@ static __attribute__((noinline)) uint32_t do_try(ifn *F, val *R, const uint32_t 
 }
 
 #define OP(n) op_##n:
+#ifdef VS_INTERP_PROFILE /* a measuring aid: count each opcode executed, printed at exit (--stats) */
+static uint64_t PROF[512];
+#define NEXT do { PROF[*pc]++; goto *DT[*pc]; } while (0)
+#else
 #define NEXT goto *DT[*pc]
+#endif
 #define S(k) R[pc[k]]
 #define WI(k, x) (S(k).u = (uint32_t) (x))
 #define WL(k, x) (S(k).u = (uint64_t) (x))
@@ -674,6 +726,20 @@ static uint32_t run(ifn *F, val *R, const uint32_t *pc, int depth, int *odepth, 
   IMML(I64_SHR_U_I, WL, ua >> (ub & 63)) IMML(I64_EQ_I, WI, a == b) IMML(I64_NE_I, WI, a != b)
   IMML(I64_LT_S_I, WI, a < b) IMML(I64_LT_U_I, WI, ua < ub) IMML(I64_GT_S_I, WI, a > b) IMML(I64_GT_U_I, WI, ua > ub)
   IMML(I64_LE_S_I, WI, a <= b) IMML(I64_LE_U_I, WI, ua <= ub) IMML(I64_GE_S_I, WI, a >= b) IMML(I64_GE_U_I, WI, ua >= ub)
+  IMMI(I32_ROTL_I, rotl32(ua, ub)) IMMI(I32_ROTR_I, rotr32(ua, ub))
+  IMML(I64_ROTL_I, WL, rotl64(ua, ub)) IMML(I64_ROTR_I, WL, rotr64(ua, ub))
+  /* ---- fused compare-and-branch: operands a b (or a imm), then the target ---- */
+#define BRC(n, e) OP(n) { const int32_t a = S(1).i, b = S(2).i; const uint32_t ua = (uint32_t) a, ub = (uint32_t) b; \
+  (void) ua; (void) ub; pc = (e) ? code + pc[3] : pc + 4; NEXT; }
+#define BRCI(n, e) OP(n) { const int32_t a = S(1).i, b = (int32_t) pc[2]; const uint32_t ua = (uint32_t) a, ub = pc[2]; \
+  (void) ua; (void) ub; (void) b; pc = (e) ? code + pc[3] : pc + 4; NEXT; }
+  BRC(BR_EQ, a == b) BRC(BR_NE, a != b) BRC(BR_LT_S, a < b) BRC(BR_LT_U, ua < ub) BRC(BR_GT_S, a > b)
+  BRC(BR_GT_U, ua > ub) BRC(BR_LE_S, a <= b) BRC(BR_LE_U, ua <= ub) BRC(BR_GE_S, a >= b) BRC(BR_GE_U, ua >= ub)
+  BRCI(BR_EQ_I, a == b) BRCI(BR_NE_I, a != b) BRCI(BR_LT_S_I, a < b) BRCI(BR_LT_U_I, ua < ub) BRCI(BR_GT_S_I, a > b)
+  BRCI(BR_GT_U_I, ua > ub) BRCI(BR_LE_S_I, a <= b) BRCI(BR_LE_U_I, ua <= ub) BRCI(BR_GE_S_I, a >= b)
+  BRCI(BR_GE_U_I, ua >= ub)
+  OP(BRG) pc = (uint32_t) *M->gp[pc[1]] ? code + pc[2] : pc + 3; NEXT;
+  OP(BRGNOT) pc = (uint32_t) *M->gp[pc[1]] ? pc + 3 : code + pc[2]; NEXT;
 }
 
 /* ---- the IR file ---- */
@@ -942,7 +1008,13 @@ static void ir_init(imod *M) {
 }
 
 /* ---- main ---- */
-static imod *MAIN_M;
+/* The modules of one run, in instantiation order: every --link module (registered under its name as a provider, so
+ * a later module's imports of that name bind to it), then the main module. A module is interpreted (.vsi) or
+ * compiled (.so, run as vs-load runs it). Their initializations and start functions run on the guest thread, in the
+ * same order, then the main module's _start. */
+typedef struct { const char *name; imod *M; module *cm; vs_inst *I; } unit;
+static unit UNITS[32];
+static int NUNITS;
 static double T_LOADED, T_INITED, T_RUN_END;
 
 static void *guest(void *unused) {
@@ -950,17 +1022,34 @@ static void *guest(void *unused) {
   static uint8_t gstack[1 << 16];
   stack_t ss = { .ss_sp = gstack, .ss_size = sizeof gstack, .ss_flags = 0 };
   sigaltstack(&ss, 0);
-  imod *M = MAIN_M;
+  /* the outermost handler: an exception that reaches it was caught by nothing — wasmtime 45 ends that run with 1 */
+  static vs_handler top;
+  top.prev = 0;
+  MAIN_THR.handlers = &top;
+  if (setjmp(top.jb)) {
+    fflush(stdout);
+    fprintf(stderr, "vs-interp: uncaught exception\n");
+    MAIN_TH.exit_code = 1;
+    T_RUN_END = now_ms();
+    return 0;
+  }
   if (setjmp(MAIN_TH.exit_frame) == 0) {
-    ir_init(M);
-    T_INITED = now_ms();
-    if (M->desc.start >= 0) {
-      const vs_ref *r = func_ref(&M->mod, M->I, (uint32_t) M->desc.start);
-      ((void (*)(vs_inst *)) r->fn)(r->inst);
+    for (int u = 0; u < NUNITS; u++) {
+      unit *U = &UNITS[u];
+      const module *mm = U->M ? &U->M->mod : U->cm;
+      if (U->M) ir_init(U->M);
+      else if (U->cm->d->init) U->cm->d->init(U->I);
+      if (u == NUNITS - 1) T_INITED = now_ms();
+      if (mm->d->start >= 0) {
+        const vs_ref *r = func_ref(mm, U->I, (uint32_t) mm->d->start);
+        ((void (*)(vs_inst *)) r->fn)(r->inst);
+      }
     }
-    const vsmod_export *ex = export_find(&M->mod, "_start");
+    unit *U = &UNITS[NUNITS - 1];
+    const module *mm = U->M ? &U->M->mod : U->cm;
+    const vsmod_export *ex = export_find(mm, "_start");
     if (ex && ex->kind == VSMOD_FUNC) {
-      const vs_ref *r = func_ref(&M->mod, M->I, ex->index);
+      const vs_ref *r = func_ref(mm, U->I, ex->index);
       if (r->sig == vs_sigcode(":")) ((void (*)(vs_inst *)) r->fn)(r->inst);
     }
     MAIN_TH.exit_code = 0;
@@ -973,10 +1062,47 @@ static void *guest(void *unused) {
 #define VS_INTERP_ENGINE_DEFAULT "vs-engine"
 #endif
 
+static int ends_with(const char *s, const char *x) {
+  size_t n = strlen(s), k = strlen(x);
+  return n >= k && !strcmp(s + n - k, x);
+}
+
+/* <base>.vsi's siblings: <base>.so (its compiled build) and <base>.wasm (what a background build compiles) */
+static char *sibling(const char *vsi, const char *ext) {
+  size_t n = strlen(vsi) - 4;
+  char *p = malloc(n + strlen(ext) + 1);
+  memcpy(p, vsi, n);
+  strcpy(p + n, ext);
+  if (access(p, R_OK) != 0) { free(p); return 0; }
+  return p;
+}
+
+static void stats_of(const unit *U) {
+  imod *M = U->M;
+  fprintf(stderr, "vs-interp: %s: functions %u interpreted, %u compiled at load; calls interp->interp %llu, "
+                  "interp->compiled/host %llu, compiled->interp %llu\n",
+          U->name, M->ninterp, M->ncompiled, (unsigned long long) M->n_direct, (unsigned long long) M->n_out,
+          (unsigned long long) M->n_entry);
+  if (!M->threshold) return;
+  fprintf(stderr, "vs-interp: %s: promotion at %u calls + back-edges: %u swapped; compiled build %s", U->name,
+          M->threshold, M->nswapped, M->build_started ? "" : M->sod ? "preloaded (--so)\n" : "none\n");
+  if (M->build_started)
+    fprintf(stderr, "built in the background: requested at %.1f ms, %s %.1f ms, loaded at %.1f ms\n",
+            M->t_request - T_MAIN, M->build_failed ? "failed after" : M->ready ? "vs-engine took" : "unfinished at exit after",
+            M->ready || M->build_failed ? M->t_build : T_RUN_END - M->t_request, M->t_ready ? M->t_ready - T_MAIN : -1.0);
+  for (uint32_t k = 0; k < M->nswapped && k < 8; k++)
+    fprintf(stderr, "vs-interp:   swap f%u at %.3f ms: %u calls + back-edges interpreted, hot at %.3f ms (swap latency "
+                    "%.3f ms), %u import slot(s) in other instances\n",
+            M->swaps[k].fidx, M->swaps[k].t - T_MAIN, M->swaps[k].count, M->swaps[k].t_hot - T_MAIN,
+            M->swaps[k].t - M->swaps[k].t_hot, M->swaps[k].nslotrefs);
+}
+
 int main(int argc, char **argv) {
   T_MAIN = now_ms();
   for (int k = 0; k < 3; k++) FD[k] = (wfd) {1, k, 0, 0};
   const char *so = 0, *spec = 0, *wasm = 0, *engine = VS_INTERP_ENGINE_DEFAULT;
+  const char *links[32];
+  int nlinks = 0;
   uint32_t threshold = 0;
   int stats = 0, a = 1;
   for (; a < argc; a++) {
@@ -985,6 +1111,7 @@ int main(int argc, char **argv) {
     else if (!strcmp(argv[a], "--promote") && a + 1 < argc) threshold = (uint32_t) strtoul(argv[++a], 0, 10);
     else if (!strcmp(argv[a], "--wasm") && a + 1 < argc) wasm = argv[++a];
     else if (!strcmp(argv[a], "--engine") && a + 1 < argc) engine = argv[++a];
+    else if (!strcmp(argv[a], "--link") && a + 1 < argc && nlinks < 31) links[nlinks++] = argv[++a];
     else if (!strcmp(argv[a], "--stats")) stats = 1;
     else if (!strcmp(argv[a], "--dir") && a + 1 < argc) {
       char *sp = argv[++a], *sep = strstr(sp, "::");
@@ -997,24 +1124,49 @@ int main(int argc, char **argv) {
     } else break;
   }
   if (argc - a < 2) {
-    fprintf(stderr, "usage: vs-interp [--so m.so] [--compiled spec] [--promote N] [--wasm m.wasm] [--engine path] [--stats] "
-                    "[--dir <host>[::<guest>]]... <module.vsi> <argv0> [args...]\n");
+    fprintf(stderr, "usage: vs-interp [--so m.so] [--compiled spec] [--promote N] [--wasm m.wasm] [--engine path] "
+                    "[--link name=<m.vsi|m.so>]... [--stats] [--dir <host>[::<guest>]]... <module.vsi> <argv0> [args...]\n");
     return 64;
   }
   if (spec && !so) { fprintf(stderr, "vs-interp: --compiled needs --so\n"); return 64; }
-  if (threshold && !so && !wasm) { fprintf(stderr, "vs-interp: --promote needs --so or --wasm\n"); return 64; }
-  imod *M = ir_open(argv[a]);
-  if (so && !(M->sod = so_open(M, so))) return 70;
-  M->threshold = threshold;
-  M->wasm = wasm;
-  M->engine = engine;
-  M->ready = M->sod != 0;
   H.argc = argc - a - 1;
   H.argv = argv + a + 1;
   MAIN_THR.host = &MAIN_TH;
-  vs_inst *I = ir_instantiate(M, &MAIN_THR, spec);
-  if (!I) return 71;
-  MAIN_M = M;
+  for (int k = 0; k <= nlinks; k++) {
+    unit *U = &UNITS[NUNITS];
+    const char *path;
+    if (k < nlinks) {
+      char *eq = strchr(links[k], '=');
+      if (!eq) { fprintf(stderr, "vs-interp: --link %s: expected name=file\n", links[k]); return 64; }
+      *eq = 0;
+      U->name = links[k];
+      path = eq + 1;
+    } else {
+      U->name = "main";
+      path = argv[a];
+    }
+    if (ends_with(path, ".so")) { /* a compiled module, run as vs-load runs it (the main one too: an all-compiled link) */
+      if (!(U->cm = module_open(dl_path(path)))) return 70;
+      if (!(U->I = instantiate(U->cm, &MAIN_THR))) return 71;
+      note_import_slots(U->I, U->cm->d->nfuncs_imported);
+    } else {
+      imod *M = U->M = ir_open(path);
+      const char *mso = k < nlinks ? sibling(path, ".so") : so;
+      if (mso && !(M->sod = so_open(M, mso))) return 70;
+      M->threshold = threshold;
+      M->wasm = k < nlinks ? sibling(path, ".wasm") : wasm;
+      M->engine = engine;
+      M->ready = M->sod != 0;
+      if (threshold && !M->sod && !M->wasm) M->threshold = 0;
+      if (!(U->I = ir_instantiate(M, &MAIN_THR, k < nlinks ? 0 : spec))) return 71;
+      note_import_slots(U->I, M->nfi);
+    }
+    if (k < nlinks) {
+      if (NPROV >= 64) { fprintf(stderr, "vs-interp: too many modules\n"); return 64; }
+      PROV[NPROV++] = (provider) {U->name, U->M ? &U->M->mod : U->cm, U->I};
+    }
+    NUNITS++;
+  }
   T_LOADED = now_ms();
   static uint8_t altstack[1 << 16];
   stack_t ss = { .ss_sp = altstack, .ss_size = sizeof altstack, .ss_flags = 0 };
@@ -1040,16 +1192,28 @@ int main(int argc, char **argv) {
     fprintf(stderr, "vs-interp: load %.1f ms (IR map + parse + instantiate), init %.1f ms, run %.1f ms; first instruction at %.1f ms\n",
             T_LOADED - T_MAIN, T_INITED ? T_INITED - T_LOADED : 0, T_RUN_END - (T_INITED ? T_INITED : T_LOADED),
             (T_INITED ? T_INITED : T_LOADED) - T_MAIN);
-    fprintf(stderr, "vs-interp: functions %u interpreted, %u compiled at load; calls interp->interp %llu, "
-                    "interp->compiled/host %llu, compiled->interp %llu\n",
-            M->ninterp, M->ncompiled, (unsigned long long) M->n_direct, (unsigned long long) M->n_out,
-            (unsigned long long) M->n_entry);
-    if (M->threshold)
-      fprintf(stderr, "vs-interp: promotion threshold %u: %u swapped; first request at %.1f ms, build %s %.1f ms, "
-                      "ready at %.1f ms, last swap at %.1f ms\n",
-              M->threshold, M->nswapped, M->t_request ? M->t_request - T_MAIN : -1.0,
-              M->build_started ? (M->build_failed ? "failed after" : M->ready ? "took" : "unfinished at exit,") : "none,",
-              M->t_build, M->t_ready ? M->t_ready - T_MAIN : -1.0, M->t_swapped_last ? M->t_swapped_last - T_MAIN : -1.0);
+    for (int u = 0; u < NUNITS; u++) if (UNITS[u].M) stats_of(&UNITS[u]);
+#ifdef VS_INTERP_PROFILE
+    imod *M = UNITS[NUNITS - 1].M;
+    uint64_t total = 0;
+    for (uint32_t k = 0; k < NISA; k++) total += PROF[k];
+    fprintf(stderr, "vs-interp: %llu instructions executed; the most frequent:\n", (unsigned long long) total);
+    for (int top = 0; top < 30; top++) {
+      uint32_t best = 0;
+      for (uint32_t k = 1; k < NISA; k++) if (PROF[k] > PROF[best]) best = k;
+      if (!PROF[best]) break;
+      fprintf(stderr, "  %-14s %10llu  %5.2f%%\n", ISA_NAMES[best], (unsigned long long) PROF[best], 100.0 * PROF[best] / total);
+      PROF[best] = 0;
+    }
+    fprintf(stderr, "vs-interp: the most called functions (calls + loop back-edges):\n");
+    for (int top = 0; top < 12; top++) {
+      uint32_t best = 0, nd = M->nf - M->nfi;
+      for (uint32_t k = 1; k < nd; k++) if (M->F[k].count > M->F[best].count) best = k;
+      if (!M->F[best].count) break;
+      fprintf(stderr, "  f%-8u %10u\n", M->F[best].fidx, M->F[best].count);
+      M->F[best].count = 0;
+    }
+#endif
   }
   return MAIN_TH.exit_code;
 }

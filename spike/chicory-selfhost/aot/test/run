@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# aot/test/run — the interpreter tier's conformance cases (docs/chicory-selfhost/STATUS.md, "Interpreter tier (M6)").
+# Every case runs under wasmtime and under each tier; stdout is compared with cmp and the exit code with =:
+#   interp    vs-interp, every function interpreted
+#   native    vs-load + the module's native build (vs-engine build: Endive + the C emitter + cc, cached by content)
+#   mixed     vs-interp with the odd-indexed functions compiled, calls crossing both ways through vs_refs
+#   promoted  vs-interp promoting every function past 2 calls + back-edges into the native build
+# The two-module case (link-lib + link-app) runs every interpreted/compiled pairing, and lib promoted while app,
+# compiled, holds an import slot bound to the promoted function.
+#
+#   aot/test/run [case...]      cases: ops ctl exn atomics traps args-exit hot-loop tablecopy link (default: all)
+#   env: WASMTIME (default wasmtime), WASM_TOOLS (default wasm-tools), OUT (default aot/out, made by aot/build),
+#        VS_ENGINE_CACHE, VS_ENGINE_JOBS (vs-engine's own), LIMIT (seconds per run, default 60)
+set -u
+HERE=$(cd "$(dirname "$0")" && pwd); AOT=$(cd "$HERE/.." && pwd); SPIKE=$(cd "$AOT/.." && pwd)
+OUT=${OUT:-$AOT/out}
+WASMTIME=${WASMTIME:-wasmtime}
+WASM_TOOLS=${WASM_TOOLS:-wasm-tools}
+WT_FLAGS=(-W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
+CACHE=${VS_ENGINE_CACHE:-$HOME/.cache/vs-native}
+LIMIT=${LIMIT:-60}   # seconds per run: a run past it fails with timeout's 124
+JAVA="env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS java"
+JAVAC="env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS javac -nowarn -encoding UTF-8"
+for t in "$OUT/vs-interp" "$OUT/vs-load"; do [ -x "$t" ] || { echo "run: $t is missing (aot/build makes it)" >&2; exit 2; }; done
+W="$OUT/test"; mkdir -p "$W"
+cd "$W" || exit 2
+
+pass=0; fail=0; failed=()
+wasm() { "$WASM_TOOLS" parse "$HERE/$1.wat" -o "$1.wasm" || { echo "run: $1.wat does not assemble" >&2; exit 2; }; }
+REFUSED=""
+native() { # the module's native build, as <m>.so beside it; a module the C emitter refuses has none (REFUSED)
+  local dir log
+  REFUSED=""
+  rm -f "$1.so"
+  if dir=$("$AOT/vs-engine" build "$1.wasm" 2> native.err); then cp "$dir/m.so" "$1.so"; return; fi
+  log=$(sed -n 's/^vs-engine: build of .* failed (\(.*\))$/\1/p' native.err)
+  REFUSED=$(grep -h -m1 'emit-c: not compiled' "$log" "${CACHE}"/*.failed/build.log 2>/dev/null | head -1)
+  [ -n "$REFUSED" ] || { cat native.err >&2; echo "run: vs-engine build $1.wasm failed" >&2; exit 2; }
+}
+modi() { # ModI, compiled once from the jars vs-engine pinned
+  local lib="$CACHE/.toolchain/lib" cls="$OUT/modi"
+  if [ ! -f "$cls/spike/modc/ModI.class" ] || [ "$SPIKE/emit-c/spike/modc/ModI.java" -nt "$cls/spike/modc/ModI.class" ]; then
+    mkdir -p "$cls"
+    $JAVAC -cp "$lib/wasm-1.2.0.jar:$lib/runtime-1.2.0.jar" -d "$cls" "$SPIKE/emit-c/spike/modc/ModI.java" || exit 2
+  fi
+  $JAVA -Xss64m -cp "$cls:$lib/wasm-1.2.0.jar:$lib/runtime-1.2.0.jar" spike.modc.ModI "$1.wasm" "$1.vsi" 2> "$1.modi.log" \
+    || { cat "$1.modi.log" >&2; exit 2; }
+}
+# check <label> <expected-prefix> <command...>: run, compare stdout and exit code with the wasmtime run's
+check() {
+  local label=$1 exp=$2; shift 2
+  timeout "$LIMIT" "$@" > got.out 2> got.err
+  local rc=$?
+  if cmp -s got.out "$exp.out" && [ "$rc" = "$(cat "$exp.rc")" ]; then
+    pass=$((pass + 1)); printf '  pass  %-28s exit %s\n' "$label" "$rc"
+  else
+    fail=$((fail + 1)); failed+=("$label")
+    printf '  FAIL  %-28s exit %s (wasmtime %s), stdout %s; stderr: %s\n' "$label" "$rc" "$(cat "$exp.rc")" \
+      "$(cmp -s got.out "$exp.out" && echo same || echo DIFFERS)" "$(head -c 200 got.err | tr '\n' ' ')"
+  fi
+}
+expect() { # expect <prefix> <command...>: wasmtime's stdout and exit code
+  local p=$1; shift
+  timeout "$LIMIT" "$@" > "$p.out" 2> "$p.err"; echo $? > "$p.rc"
+}
+tiers() { # tiers <case> <label> [args...]
+  local m=$1 l=$2; shift 2
+  expect "$l" "$WASMTIME" run "${WT_FLAGS[@]}" "$m.wasm" "$@"
+  check "$l interp" "$l" "$OUT/vs-interp" "$m.vsi" "$m.wasm" "$@"
+  if [ -n "$REFUSED" ]; then
+    printf '  skip  %-28s no compiled tier: %s\n' "$l native/mixed/promoted" "$REFUSED"
+    return
+  fi
+  check "$l native" "$l" "$OUT/vs-load" "./$m.so" "$m.wasm" "$@"
+  check "$l mixed" "$l" "$OUT/vs-interp" --so "./$m.so" --compiled odd "$m.vsi" "$m.wasm" "$@"
+  check "$l promoted" "$l" "$OUT/vs-interp" --so "./$m.so" --promote 2 "$m.vsi" "$m.wasm" "$@"
+}
+prep() { wasm "$1"; native "$1"; modi "$1"; }
+
+cases=("$@")
+[ ${#cases[@]} -gt 0 ] || cases=(ops ctl exn atomics traps args-exit hot-loop tablecopy link)
+for c in "${cases[@]}"; do
+  echo "== $c"
+  case "$c" in
+    traps)
+      prep traps
+      for k in a b c d e f g h i j k l m n o p q r s t; do tiers traps "traps-$k" "$k"; done ;;
+    args-exit) prep args-exit; tiers args-exit args-exit a b ;;
+    hot-loop) prep hot-loop; tiers hot-loop hot-loop 3000 ;;
+    link)
+      prep link-lib; prep link-app
+      expect link "$WASMTIME" run "${WT_FLAGS[@]}" --preload lib=link-lib.wasm link-app.wasm
+      # a linked .vsi promotes into its sibling .so: keep the interpreted-only pairings free of one
+      mv link-lib.so link-lib.native.so
+      check "link interp+interp" link "$OUT/vs-interp" --link lib=link-lib.vsi link-app.vsi link-app.wasm
+      check "link interp+native" link "$OUT/vs-interp" --link lib=link-lib.vsi link-app.so link-app.wasm
+      check "link native+interp" link "$OUT/vs-interp" --link lib=link-lib.native.so link-app.vsi link-app.wasm
+      check "link native+native" link "$OUT/vs-interp" --link lib=link-lib.native.so link-app.so link-app.wasm
+      cp link-lib.native.so link-lib.so
+      check "link promoted+native" link "$OUT/vs-interp" --stats --promote 100 --link lib=link-lib.vsi link-app.so link-app.wasm
+      grep -E 'swap|promotion' got.err | sed 's/^/        /'
+      check "link promoted+promoted" link "$OUT/vs-interp" --promote 100 --so link-app.so --link lib=link-lib.vsi link-app.vsi link-app.wasm
+      rm -f link-lib.so ;;
+    *) prep "$c"; tiers "$c" "$c" ;;
+  esac
+done
+echo "aot/test/run: $pass passed, $fail failed${failed[*]:+: ${failed[*]}}"
+[ "$fail" = 0 ]
