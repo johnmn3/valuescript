@@ -1720,3 +1720,16 @@ Tree 78196f6f4b (CP17 9556c54e), every compile alone under /home/user/w/heavy.lo
 - **The cut both need:** serve the library prelude as a record stream instead of compiling it per program — (a) the REPL
   engine and its java.io prelude joining the vendored closure (eve-mint), (b) an external root's libraries (cohost's
   src) minted once per builder + source digest from a dump. Not built in this round.
+
+### Nov 23, 12:44-2:50 AM ET — F17 unit 3: THE LIBRARY STREAM (31f3d05ddb) and the compose memo (21e12e9e5e)
+CP17 builder 9556c54e (installed; the boot.vs window stop is not landed), every compile under the heavy lock.
+- **up1_compiler_macro_test:** compile cold 237 s (mints 5 runs, 1,015 forms) -> served 61 s (2 windows, 30 forms);
+  `vs test` 62 s, inside its 240 s bound (was walled). Run output identical cold vs served: 11 passed, 5 failed — the
+  same 5 in the unserved build (load-string `require … :as` "No such namespace: st8/st9"; three defmacro-in-load-string
+  rows "Syntax error"): pre-existing defects, open.
+- **cohost 1BRC program:** cold 2,089 s (mints; 12 windows, last first) -> served 412 s (2 windows, 851 forms: shapes +
+  the program); `vs mesh` w4 served compile + run 513 s. Answers 9259dd6c5f124c92 on cold, served, and 3 cached w4 runs
+  (1.48-1.61 s, fold 33-36 ms).
+- **Compose:** 44.5 -> 16.5 s per composition after the memo (a compile composes twice); the served compile not re-measured.
+- Gap to the bar (83 s + the program's 205 s): the served compile's two windows each analyze all 851 forms on this
+  builder (the window stop needs the landing), plus ~33 s of composing. A served compile attaches no source map.
