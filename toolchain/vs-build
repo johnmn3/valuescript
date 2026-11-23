@@ -15,7 +15,7 @@
 # the stale set by file and the steps, and stops. Logs: <tree>/.work/vs-build/. Exit: the first failing step's rc.
 set -uo pipefail
 VS="$(cd "$(dirname "$0")/.." && pwd)"
-PLAN=0 JOBS=$(nproc) LINK="" LAND="" SRC="" KERNEL=0
+PLAN=0 JOBS=$(nproc) LINK="" LAND="" SRC="" KERNEL=0 TESTS=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --plan) PLAN=1; shift;;
@@ -23,6 +23,7 @@ while [ $# -gt 0 ]; do
     --link) LINK="$2"; shift 2;;
     --land) LINK="$2"; LAND=1; SRC="$3"; shift 3;;
     --kernel) KERNEL=1; shift;;
+    --tests) TESTS="$2"; shift 2;;
     *) echo "vs-build: unknown argument $1" >&2; exit 2;;
   esac
 done
@@ -128,3 +129,14 @@ say "linked $LINK/link/byform.wasm $(sha256sum < "$LINK/link/byform.wasm" | cut 
 [ -n "$LAND" ] || exit 0
 ( cd "$ROOT" && vs/toolchain/byform-land "$LINK/link" "$SRC" ) > "$W/land.log" 2>&1 || { say "byform-land FAILED ($W/land.log)"; exit 1; }
 say "$(grep -E 'SPEED-GATE|BYFORM-LAND DONE' "$W/land.log" | tr '\n' ' ')"
+K="$VS/src/vs/kernel/wasm"
+for f in valuescript.wasm valuescript.symtab valuescript.names valuescript.manifest.json valuescript-core.wasm \
+         valuescript-core.symtab valuescript-core.names valuescript-core.manifest.json valuescript-core.modules; do
+  [ -s "$LINK/link/land/$f" ] || { say "landed $f missing"; exit 1; }
+  cp -a "$LINK/link/land/$f" "$K/$f"
+done
+say "INSTALLED builder $(sha256sum < "$K/valuescript.wasm" | cut -c1-16) core $(sha256sum < "$K/valuescript-core.wasm" | cut -c1-16) kernel $(sha256sum < "$K/kernel.wasm" | cut -c1-16) runtime $(sha256sum < "$K/runtime.wasm" | cut -c1-16)"
+bash scripts/check-unresolved-callees > "$W/callees.log" 2>&1; say "callees: $(tail -1 "$W/callees.log")"
+[ -n "$TESTS" ] || exit 0
+VS_TEST_JOBS=$JOBS bin/vs test --jobs "$JOBS" $TESTS > "$W/tests.log" 2>&1
+say "named tests (--jobs $JOBS): $(grep -E '^VS-TEST:' "$W/tests.log" | tail -1)"
