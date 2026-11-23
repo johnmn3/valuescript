@@ -1,9 +1,94 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-23, 12:23 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+Last updated 2026-11-23, 1:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## Runner speed — 107.7 s → ~0.45 s; plateaued about 9× short of wasmtime under Node (operator, 2026-11-23)
+
+Operator, verbatim: "by fast I meant I wanted the impl to be fast. Not slow. So we need to patch teavm and/or endive,
+like I told you, but you ignored, to make it go at VS on wasmtime speed." The earlier "faster arm" reading
+(faster to implement) was mine and wrong. Owned.
+
+**The route:** stop interpreting.
+- Endive's build-time compiler turns the guest module into JVM bytecode (`aot-compile.sh`).
+- That bytecode goes through the sister's TeaVM like any Java, so the image carries compiled guest code
+  (`src-aot/`, `src-teavm/AotRunnerTeaVM`).
+- The program's `.meta` (its module with stubbed bodies) stays a class-path resource (SPEC D5).
+
+**Patches.** All are files at their upstream paths. All are gated so the released or pinned behavior is the default.
+
+TeaVM (`sister-patches/fork/`, rebuilt by `apply-sister-patches.sh`):
+1. `WasmFunctionBodyLimit`: the 64 KiB body cap (the wasmtime host's, per its own comment) becomes a property;
+   Endive's dispatchers exceed it.
+2. `WasmGCTarget`: upstream 0.14.0's buffers heap restored (`Heap.init`, `teavmMemory` imports), so image code can
+   own linear memory.
+3. `WasmGCIntrinsics`: `Address.fill` / `fillZero` / `moveMemoryBlock` registered for the GC backend.
+4. `DefaultInliningStrategy`: small multiply-used Endive/spike methods inline (cap and prefixes are properties;
+   optionally also into callers past the 300 budget).
+5. `WasmBinaryRenderer` / `WasmBinaryRenderingVisitor`: non-null reference locals are declared nullable, and each
+   `local.get` of one is followed by `ref.as_non_null`. This fixes V8's "uninitialized non-defaultable local"
+   refusal, a TeaVM codegen defect seen at OPT=3 and with wider inlining.
+
+Endive (`endive-patches/`, laid over the 1.2.0 jars):
+- `Instance.global` uses one resolved array, final, with a tiny hot path.
+- `WasmModule.Builder.build` constructs no `Validator` when validation is off.
+- `Parser` skips an AOT `.meta`'s stub bodies (behind a property).
+- The default memory goes through `MemoryDefaults`; the image's variant refuses, so `ByteBufferMemory` is
+  unreachable and `Memory` calls devirtualize.
+- `Shaded.checkInterruption` is a no-op, in the generated code only (`endive-patches-compiler/`).
+
+Runner (`src-teavm/LinearMemory`): the guest memory lives in the runner's own linear memory, reached by TeaVM
+`Address` intrinsics.
+- One Wasm load or store per access, after one bounds check.
+- Bulk ops as `memory.fill` / `memory.copy`.
+- No locks (one thread).
+- Zeroes only bytes that can be stale; memory fresh from `memory.grow` is already zero.
+
+**Ledger** (`p.wasm`, node v22.23.5, this 4-core box). Every row prints `add3 42` / `kerr 7` / `exit 0`:
+
+| build | image | wall | `_start` |
+|---|---|---|---|
+| interpreter (steps 1–3) | 3,927,672 B | 108.4 s | 107,681 ms |
+| AOT + body cap (`async 4621` coroutine methods) | 15,024,544 B | 960–1,090 ms | 430–501 ms |
+| + `DESYNC_ALL` + `LinearMemory` + fast parse | 7,152,905 B | 540–554 ms | 267–277 ms |
+| + globals array, bulk intrinsics, no `Validator`, stale-only zeroing | 7,151,292 B | 490–578 ms | 256–320 ms |
+| + devirtualized `Memory`, small-method inlining, no `checkInterruption` | 6,637,559 B | best 416 ms | best 183 ms |
+| A: + stub bodies skipped, `global` final (1:17 PM ET) | 6,635,905 B | best 448 ms, 7/7 correct | best 240 ms (parse 31 ms) |
+| B: A + inlining into big callers + nullable locals (1:20 PM ET) | 10,850,900 B | best 450 ms, 7/7 correct | best 195 ms (parse 34 ms) |
+
+Run-to-run noise on this box is about ±50 ms, comparable to the last rows' differences.
+
+**References, same program, same box:**
+
+| what | time |
+|---|---|
+| wasmtime 45.0.1, precompiled whole run | **49 ms** |
+| wasmtime from `.wasm`, cache warm | 71 ms |
+| wasmtime first cold run | 656 ms |
+| wasmtime compile alone | 2,579 ms |
+| Endive AOT on HotSpot, `_start` | 476–556 ms |
+| `node -e 0` | 25–28 ms |
+| a trivial TeaVM image under Node | 63–73 ms |
+
+**Where it stands, measured.** About 0.45 s wall, against wasmtime's 49 ms: roughly 9× short. The profile splits it:
+- **Image load, ≈120–140 ms:** Node, plus V8's baseline compile of 6.6 MB, plus TeaVM init. This happens on every run;
+  Node keeps no persistent Wasm code cache.
+- **Parse ≈31 ms, instantiate ≈20 ms.**
+- **`_start` ≈185–240 ms:** guest code compiled Wasm → JVM bytecode → TeaVM → V8, running mostly in V8's baseline
+  tier for a run this short.
+
+V8 flags did not help: lower tier-up budgets cost more compile than they save; `--no-liftoff` took 5 s.
+
+**What parity needs — operator decisions, not more micro-patches:**
+1. **Guest code at native speed.** An Endive machine that hands the validated guest module to the host's own Wasm
+   compiler (V8 under Node), keeping Endive's parse, validation, import binding and WASI host functions in Java.
+   That is JS at the Node host boundary, which the 2026-10-12 ruling allows for Node. But the guest's instructions
+   would no longer be executed by Endive's code, so it changes what "running on Endive" means. Not built.
+2. **Startup.** Under Node the floor is about 65 ms plus the image's compile on every start, already above 49 ms.
+   Parity needs the runner hosted by wasmtime with a precompiled `.cwasm`: the sister's C host over a cargo-built
+   wasmtime v50 C API. That is a Rust build, which the 2026-10-12 ruling declined. Not built.
 
 ## Stage 4 — build provider: design banked; miniature BLOCKED by this session's GitHub access policy
 

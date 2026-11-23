@@ -10,6 +10,10 @@ package spike.chicory;
 public final class AotRunner {
     public static void main(String[] args) throws java.io.IOException {
         boolean fast = args.length > 0 && args[0].equals("--fast"); // the image entry's parse (AotRunnerTeaVM)
+        if (fast) { // as AotRunnerTeaVM: no digest; with the endive patch, the .meta's stub bodies skipped
+            System.setProperty("run.endive.wasm.Parser.DIGEST_ALGORITHM", "none");
+            System.setProperty("run.endive.wasm.Parser.SKIP_CODE_BODIES", "true");
+        }
         String meta = args.length > (fast ? 1 : 0) ? args[fast ? 1 : 0] : "spike/aot/VsProgram.meta";
         Runner.runModule(meta, spike.aot.VsProgram::create, null, fast);
     }

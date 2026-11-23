@@ -153,6 +153,14 @@ KNOBS=()
 # BUFFERS_HEAP=1: upstream's linear-memory heap (org.teavm.runtime.heap.Heap), restored by the spike's fork patch
 # (sister-patches/fork/.../WasmGCTarget.java); image code may then own linear memory via Address
 [ "${BUFFERS_HEAP:-}" = 1 ] && KNOBS+=(-Dteavm.wasm.buffersHeap=true)
+# NULLABLE_LOCALS=1: the spike's renderer patch (non-null ref locals declared nullable + ref.as_non_null on get)
+[ "${NULLABLE_LOCALS:-}" = 1 ] && KNOBS+=(-Dteavm.wasm.nullableLocals=true)
+# INLINE_SMALL=<complexity>: the spike's TeaVM inlining patch (sister-patches/fork/.../DefaultInliningStrategy.java):
+# also inline small multiply-used methods of Endive and the spike (INLINE_PREFIXES, default run.endive.,spike.)
+[ -n "${INLINE_SMALL:-}" ] && KNOBS+=(-Dteavm.inline.smallMethodMax="$INLINE_SMALL" \
+  -Dteavm.inline.smallMethodPrefixes="${INLINE_PREFIXES:-run.endive.,spike.}")
+# INLINE_LARGE=1: the same small methods also into callers past TeaVM's per-caller budget (big guest functions)
+[ "${INLINE_LARGE:-}" = 1 ] && KNOBS+=(-Dteavm.inline.smallIntoLarge=true)
 $J -Xmx$HEAP -XX:+UseParallelGC -Dteavm.spike.optWithFast=true ${KNOBS[@]+"${KNOBS[@]}"} -cp "$CP" spike.Build "$MAIN" "$OUT" true "$OPT"
 rc=$?
 set -e

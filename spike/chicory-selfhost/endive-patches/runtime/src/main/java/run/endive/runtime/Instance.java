@@ -417,11 +417,16 @@ public class Instance implements AutoCloseable {
     // spike patch: see initialize — null until the locals are initialized
     private GlobalInstance[] allGlobals;
 
-    public GlobalInstance global(int idx) {
+    // the hot path is kept tiny so the spike's TeaVM inliner (small-method cap) inlines it into compiled guest code
+    public final GlobalInstance global(int idx) {
         var all = allGlobals;
         if (all != null && idx >= 0 && idx < all.length) {
             return all[idx];
         }
+        return globalSlow(idx);
+    }
+
+    private GlobalInstance globalSlow(int idx) {
         if (idx < imports.globalCount()) {
             return imports.global(idx).instance();
         }

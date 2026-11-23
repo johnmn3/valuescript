@@ -6,6 +6,7 @@ package spike.chicory;
 public final class AotRunnerTeaVM {
     public static void main(String[] args) throws java.io.IOException {
         System.setProperty("run.endive.wasm.Parser.DIGEST_ALGORITHM", "none"); // before Parser's <clinit>
+        System.setProperty("run.endive.wasm.Parser.SKIP_CODE_BODIES", "true"); // the endive patch: stub bodies
         Runner.runModule(
                 args.length > 0 ? args[0] : "spike/aot/VsProgram.meta",
                 spike.aot.VsProgram::create,
