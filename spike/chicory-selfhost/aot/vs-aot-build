@@ -59,7 +59,11 @@ J="env -u JAVA_TOOL_OPTIONS java"; JC="env -u JAVA_TOOL_OPTIONS javac -nowarn -e
 t0=$(date +%s%N)
 ms() { echo $(( ($(date +%s%N) - $1) / 1000000 )); }
 
-if (
+# The steps run in a subshell with errexit, NOT as an `if` condition: bash ignores set -e inside a condition (or an
+# && / || list), so a failing step there would not stop the ones after it (measured: a module the emitter refused,
+# exit 3, was published as an artifact with no C before this was so).
+set +e
+(
   set -e
   # Endive's jar: the given one or the shared copy (fetched once, Google's Central mirror first as build-runner.sh
   # does), checked against its pin either way.
@@ -89,8 +93,12 @@ if (
   t=$(date +%s%N)
   $J -cp "$CLS:$JAR" spike.modc.ModC "$WASM" "$TMP/c/module.c" --split "$SPLIT"
   echo "vs-aot-build: emit-c with the JVM's start, $(ms "$t") ms"
+  [ -f "$TMP/c/module.c" ] || { echo "vs-aot-build: emit-c wrote no module.c" >&2; exit 1; }
   cp "$SPIKE/aot/vsmod.h" "$TMP/c/vsmod.h"
-) > "$LOG" 2>&1; then
+) > "$LOG" 2>&1
+rc=$?
+set -e
+if [ "$rc" = 0 ]; then
   printf 'toolchain %s\nmodule %s\nsplit %s\nbuilt %s, %s ms\n' "$(toolchain_id)" "$(sha256sum < "$WASM" | cut -c1-64)" \
     "$SPLIT" "$(TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET')" "$(ms "$t0")" > "$TMP/c/BUILD"
   cp "$LOG" "$TMP/c/build.log"
