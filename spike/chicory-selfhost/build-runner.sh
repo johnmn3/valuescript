@@ -30,11 +30,18 @@ WASM_TOOLS=${WASM_TOOLS:-wasm-tools}
 J="env -u JAVA_TOOL_OPTIONS java"; JC="env -u JAVA_TOOL_OPTIONS javac -nowarn -encoding UTF-8"
 say() { echo "[runner $(TZ=America/New_York date '+%I:%M:%S %p ET')] $*"; }
 
-# Maven Central jars, pinned by sha256 (chicory.sha256)
+# Maven Central jars, pinned by sha256 (chicory.sha256). Google's Central
+# mirror first: Central answers this box's bursts with 429 (STATUS.md); the
+# sha256 check below makes the source irrelevant.
 L="$WORK/lib"; mkdir -p "$L"
 fetch() {
-  local path=$1 dest=$L/$(basename "$1")
-  [ -f "$dest" ] || curl -fsSL -o "$dest" "https://repo1.maven.org/maven2/$path"
+  local path=$1 dest=$L/$(basename "$1") base
+  [ -f "$dest" ] && return 0
+  for base in https://maven-central.storage-download.googleapis.com/maven2 https://repo1.maven.org/maven2; do
+    curl -fsSL -o "$dest.part" "$base/$path" && mv "$dest.part" "$dest" && return 0
+    rm -f "$dest.part"
+  done
+  echo "build-runner.sh: cannot fetch $path" >&2; return 1
 }
 fetch com/dylibso/chicory/runtime/1.7.5/runtime-1.7.5.jar
 fetch com/dylibso/chicory/wasm/1.7.5/wasm-1.7.5.jar
