@@ -298,6 +298,7 @@
 (declare rt-pint rt-range-n rt-ratio? rt-raw? rt-re-find rt-re-find-m)
 (declare rt-re-groups rt-re-matcher rt-re-matches rt-re-pattern rt-re-seq rt-read-mark)
 (declare rt-reduce-str rt-reduce-list rt-re-seq-from)   ;; TATWD U2 wave 2: program_runtime.vs rows of the next kernel landing
+(declare rt-map-reduce-kv)   ;; lane D3: program_runtime.vs THE MAP'S STEP, a row of the next kernel landing (hamt.vs hm_cur_*)
 (declare rt-reader-meta-form rt-regex? rt-region-ctr rt-rethrow rt-rgxl rt-root-meta)
 (declare rt-root-with-meta rt-roster rt-scat rt-seal-eq rt-seq-from rt-seq-from-raw rt-seq-mark)
 (declare rt-scatn)   ;; PAIR12-STRN (box 2026-11-16)
@@ -7279,15 +7280,9 @@
   (let [n (rt-count m)]
     (if (< n 1)
       (if seeded init (rt-call0 f))
-      (let [ks (rt-map-keys m)
-            vs (rt-map-vals m)]
-        (loop [hi 0 lo (if seeded 0 1) acc (if seeded init (rt-map-entry (rt-hof-at ks 0 0) (rt-hof-at vs 0 0)))]
-          (if (< (+ (* 4096 hi) lo) n)
-            (let [r (rt-call2 f acc (rt-map-entry (rt-hof-at ks hi lo) (rt-hof-at vs hi lo)))]
-              (if (prog-h-reduced? r)
-                (frame-slot-offset r 0)
-                (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-            acc))))))
+      ;; lane D3: the entries a step at a time through the kernel's cursor (rt-map-reduce-kv, mode 1 seeded, 2 reduce/2) —
+      ;; before, the key and value vectors first (rt-map-keys / rt-map-vals: 1,523 + 480 B an entry, CP17)
+      (rt-map-reduce-kv f init m (if seeded 1 2)))))
 
 ;; REDUCED — `reduced` `reduced?` `unreduced` `ensure-reduced` (CLJSJ: core.async's put! asks (reduced? (add! buf
 ;; v)); reitit's trie and cljs-ajax's request interceptors stop a reduce with one). A reduced value is a one-slot FORM
@@ -9109,18 +9104,11 @@
         ;; a plain map by its key and value vectors (U2.1 NR, the brief's §2.2): (f acc k v), NO MapEntry made — before,
         ;; each step read an entry pitems minted for the whole map, then its key and value back out of it (U2.0-RESULT §3
         ;; Table C: map-reduce-kv 13,082 B allocated an entry)
-        (let [n (rt-count m)]
-          (if (< n 1)
-            init
-            (let [ks (rt-map-keys m)
-                  vs (rt-map-vals m)]
-              (loop [hi 0 lo 0 acc init]
-                (if (< (+ (* 4096 hi) lo) n)
-                  (let [r (rt-call3 f acc (rt-hof-at ks hi lo) (rt-hof-at vs hi lo))]
-                    (if (prog-h-reduced? r)
-                      (frame-slot-offset r 0)
-                      (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-                  acc)))))
+        ;; lane D3: a step at a time through the kernel's cursor (rt-map-reduce-kv mode 0) — before, the key and value
+        ;; vectors first: 2,087 B an entry over 100,000 entries on CP17 (bar 1,024)
+        (if (< (rt-count m) 1)
+          init
+          (rt-map-reduce-kv f init m 0))
         (if (flat-map? m)
           (flat-map-reduce-kv f init m)   ;; RACE-NK FLAT U1: a flat map's rows in its order, no entry made
         ;; a record or deftype instance, a seq of entries: the entries its seq walks (pitems leaves :vs-type out)

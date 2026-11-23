@@ -3031,6 +3031,99 @@
          (wasm/unreachable)))
 
      ;; ============================================================
+     ;; hm_cur_init / hm_cur_next — THE MAP'S STEP (lane D3, 2026-11-23): the entries hm_keys and hm_vals collect, one
+     ;; at a time, in their order (node_collect's: a node's inline entries, then its children depth-first), with no
+     ;; vector built. MEASURED on CP17 9556c54e (bench/runs-2026-11-23/d3/mapattr.vs, a 100,000-entry map): the key
+     ;; vector 1,523 B and the value vector 480 B an entry — reduce-kv 2,087 B an entry against its 1,024 B bar.
+     ;;
+     ;; cur is the caller's buffer of HM_CUR_BYTES: @+0 the value of the entry last answered, @+4 the depth d, then d
+     ;; frames of [node:4][next inline entry:4][next child:4] from @+8. A collision bucket (T_HAMT_NODE_COLLISION) is a
+     ;; node whose entries are its bucket's and which has no children (node_dump_kv's reading of one).
+     ;;   hm_cur_init(root, cur) — the cursor at the map's first entry; answers 0
+     ;;   hm_cur_next(cur)       — the next entry's KEY image (a fresh STRING_LEAF of its canonical bytes, as hm_keys
+     ;;                            mints it), its VALUE at cur@+0 (hm_vals' resolution); 0 past the last entry
+     ;; The map's nodes are only read: the caller holds the root across the walk (a persistent map's nodes are
+     ;; immutable), and the buffer is the caller's, written before it is read, never a value.
+     ;; ============================================================
+     (wasm/global HM_CUR_DEPTH_MAX 40)
+     (wasm/defn hm_cur_init [root cur]
+       (wasm/let [rc :- :i32 (read_root_child root)]
+         (wasm/i32-store cur 0 :memory data)
+         (wasm/if (wasm/zero? rc)
+           (wasm/i32-store (wasm/+ cur 4) 0 :memory data)
+           (wasm/do
+             (wasm/i32-store (wasm/+ cur 4) 1 :memory data)
+             (wasm/i32-store (wasm/+ cur 8) rc :memory data)
+             (wasm/i32-store (wasm/+ cur 12) 0 :memory data)
+             (wasm/i32-store (wasm/+ cur 16) 0 :memory data)))
+         (wasm/return 0)
+         (wasm/unreachable)))
+     (wasm/defn hm_cur_next [cur]
+       (wasm/let [d :- :i32 0
+               f :- :i32 0
+               node :- :i32 0
+               i :- :i32 0
+               c :- :i32 0
+               cc :- :i32 0
+               dc :- :i32 0
+               base :- :i32 0
+               kv_off :- :i32 0
+               klen :- :i32 0
+               kbytes :- :i32 0
+               vlen :- :i32 0
+               vbytes :- :i32 0
+               elt :- :i32 0
+               child :- :i32 0]
+         (wasm/block done
+           (wasm/loop step
+             (wasm/set! d (wasm/i32-load (wasm/+ cur 4) :memory data))
+             (wasm/br-if done (wasm/zero? d))
+             (wasm/set! f (wasm/+ (wasm/+ cur 8) (wasm/* (wasm/- d 1) 12)))
+             (wasm/set! node (wasm/i32-load f :memory data))
+             (wasm/set! i (wasm/i32-load (wasm/+ f 4) :memory data))
+             (wasm/set! c (wasm/i32-load (wasm/+ f 8) :memory data))
+             (wasm/if (wasm/= (wasm/i32-load8-u (wasm/+ node 256) :memory data) (wasm/global-get T_HAMT_NODE_COLLISION))
+               (wasm/do
+                 (wasm/set! cc 0)
+                 (wasm/set! dc (wasm/i32-load8-u (wasm/+ node (wasm/global-get HAMTK_COLL_COUNT_OFF)) :memory data))
+                 (wasm/set! base (wasm/+ node (wasm/global-get HAMTK_COLL_ENTRIES_OFF))))
+               (wasm/do
+                 (wasm/set! cc (popcount32 (read_node_bm node)))
+                 (wasm/set! dc (popcount32 (read_data_bm node)))
+                 (wasm/set! base (kv_start node cc dc))))
+             ;; the node's next inline entry: its key minted, its value resolved — node_collect's arms, verbatim
+             (wasm/when (wasm/<u i dc)
+               (wasm/i32-store (wasm/+ f 4) (wasm/+ i 1) :memory data)
+               (wasm/set! kv_off (skip_to_kv base i))
+               (wasm/set! klen (wasm/i32-load kv_off :memory data))
+               (wasm/set! kbytes (wasm/+ kv_off 4))
+               (wasm/set! vlen (wasm/i32-load (wasm/+ kbytes klen) :memory data))
+               (wasm/set! vbytes (wasm/+ (wasm/+ kbytes klen) 4))
+               (wasm/if (wasm/= vlen (wasm/global-get EXTCID_CORE))
+                 (wasm/if (_ser_is_ref vbytes)
+                   (wasm/set! elt (eve_slot_child vbytes))
+                   (wasm/set! elt (string_create vbytes vlen)))
+                 (wasm/set! elt (string_create vbytes vlen)))
+               (wasm/i32-store cur elt :memory data)
+               (wasm/return (string_create kbytes klen)))
+             ;; else the next child, descended into; else this node is done
+             (wasm/if (wasm/<u c cc)
+               (wasm/do
+                 (wasm/i32-store (wasm/+ f 8) (wasm/+ c 1) :memory data)
+                 (wasm/set! child (read_child_off node c))
+                 (wasm/when child
+                   (wasm/when (wasm/>=u d (wasm/global-get HM_CUR_DEPTH_MAX)) (wasm/unreachable))
+                   (wasm/set! f (wasm/+ (wasm/+ cur 8) (wasm/* d 12)))
+                   (wasm/i32-store f child :memory data)
+                   (wasm/i32-store (wasm/+ f 4) 0 :memory data)
+                   (wasm/i32-store (wasm/+ f 8) 0 :memory data)
+                   (wasm/i32-store (wasm/+ cur 4) (wasm/+ d 1) :memory data)))
+               (wasm/i32-store (wasm/+ cur 4) (wasm/- d 1) :memory data))
+             (wasm/br step)))
+         (wasm/return 0)
+         (wasm/unreachable)))
+
+     ;; ============================================================
      ;; hm_build_entries — THE ONE-PASS BUILD (c-speed U2.1 K6c; PLAN.md §3 Unit 2's hamt.vs row, vs/bench/runs-2026-11-05/
      ;; cspeed/PLAN.md): a map made from N entries in one call, never an assoc per entry.
      ;;

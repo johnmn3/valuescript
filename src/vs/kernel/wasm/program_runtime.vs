@@ -370,6 +370,8 @@
      ;; codec kernel_collections.vs dispatches on. Every one a kernel.wasm export.
      (wasm/import kernel/hm_keys [:i32] :as k_hm_keys)
      (wasm/import kernel/hm_vals [:i32] :as k_hm_vals)
+     (wasm/import kernel/hm_cur_init [:i32 :i32] :as k_hm_cur_init)   ;; THE MAP'S STEP (hamt.vs, lane D3): $rt_map_reduce_kv
+     (wasm/import kernel/hm_cur_next [:i32] :as k_hm_cur_next)
      (wasm/import kernel/fkk [:i32])
      (wasm/import kernel/fkn [:i32] :- :f64)
      (wasm/import kernel/fko [:i32])
@@ -30111,6 +30113,28 @@
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hm_vals a0))))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/br again)))
+         (wasm/unreachable)))
+     (wasm/defn- pg_hm_cur_init [a0 a1]
+       (wasm/let [p 0 tk 0 g 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hm_cur_init a0 a1))))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/br again)))
+         (wasm/unreachable)))
+     (wasm/defn- pg_hm_cur_next [a0]
+       (wasm/let [p 0 tk 0 g 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hm_cur_next a0))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
              (wasm/set! tk (pm_serve_g p tk g))
              (wasm/br again)))
@@ -91722,7 +91746,62 @@
              (wasm/set! k (wasm/+ k 1))
              (wasm/br lp)))
          acc))
-     ;; (re-seq re s) as Clojure's lazy cursor over the matcher (decision (n)): the matches from byte pos on, up to k of
+;; THE MAP'S STEP (lane D3, 2026-11-23): reduce over a plain hash map's entries a step at a time through the kernel's
+     ;; cursor (hamt.vs hm_cur_init / hm_cur_next), in the order rt-map-keys / rt-map-vals answer them — no key or value
+     ;; vector. mode 0 is reduce-kv's (f acc k v); mode 1 reduce's (f acc entry) seeded from init; mode 2 reduce/2's, the
+     ;; first entry the accumulator, uncalled (the caller has ruled out the empty map). Each key is the image the cursor
+     ;; mints, decoded as k7keys decodes one ($k7_fromkey); a reduced answer ends the walk with its value. The cursor is a
+     ;; call-local work block (rule 12: written before it is read, freed by this call, never a value). MEASURED before on
+     ;; CP17 9556c54e: reduce-kv 2,087 B and reduce over the entries 3,236 B an entry over 100,000 entries — the key
+     ;; vector 1,523 B, the value vector 480 B, a MapEntry 1,155 B. A map that is not a plain HAMT root (an array map, a
+     ;; sorted map) is the caller's: core.vs routes only prog-h-kv-map? maps here, and k7_enum's other arms stay theirs
+     (wasm/defn rt_map_reduce_kv {:export "prog:vs.core/rt-map-reduce-kv"} [f init m mode]
+       (wasm/let [md 0 cur 0 k 0 acc 0 fst 1 ks 0 vs 0 n 0 i 0 v 0]
+         (wasm/set! md (uzp mode))
+         ;; a sorted map or an array map is not a HAMT root: its key and value vectors, as k7_enum answers them
+         (wasm/when (wasm/bit-or (sortedp m) (aordp m))
+           (wasm/set! ks (k7keys m))
+           (wasm/set! vs (map_vals m))
+           (wasm/set! n (wasm/if ks (kernel/vec_count ks) 0))
+           (wasm/set! acc init)
+           (wasm/block vd
+             (wasm/loop vl
+               (wasm/br-if vd (wasm/>= i n))
+               (wasm/set! k (kk_vnth ks i))
+               (wasm/set! v (kk_vnth vs i))
+               (wasm/if (wasm/zero? md)
+                 (wasm/set! acc (pcall3 f acc k v))
+                 (wasm/if (wasm/bit-and (wasm/= md 2) fst)
+                   (wasm/set! acc (ment k v))
+                   (wasm/set! acc (pcall2 f acc (ment k v)))))
+               (wasm/set! fst 0)
+               (wasm/when (rdcd_p acc)
+                 (wasm/set! acc (wasm/i32-load acc :offset 24))
+                 (wasm/br vd))
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br vl)))
+           (wasm/return acc))
+         (wasm/set! cur (alloc_sized 512))
+         (wasm/drop (pg_hm_cur_init m cur))
+         (wasm/set! acc init)
+         (wasm/block d
+           (wasm/loop lp
+             (wasm/set! k (pg_hm_cur_next cur))
+             (wasm/br-if d (wasm/zero? k))
+             (wasm/set! k (k7_fromkey k))
+             (wasm/if (wasm/zero? md)
+               (wasm/set! acc (pcall3 f acc k (wasm/i32-load cur)))
+               (wasm/if (wasm/bit-and (wasm/= md 2) fst)
+                 (wasm/set! acc (ment k (wasm/i32-load cur)))
+                 (wasm/set! acc (pcall2 f acc (ment k (wasm/i32-load cur))))))
+             (wasm/set! fst 0)
+             (wasm/when (rdcd_p acc)
+               (wasm/set! acc (wasm/i32-load acc :offset 24))
+               (wasm/br d))
+             (wasm/br lp)))
+         (wasm/drop (kernel/free_block_off cur))
+         acc))
+          ;; (re-seq re s) as Clojure's lazy cursor over the matcher (decision (n)): the matches from byte pos on, up to k of
      ;; them, found by ONE compiled program over ONE subject state — the program is kept across those k finds (rt_re_find_m
      ;; compiles and copies the subject per find, so a walk of it is quadratic: wave 1 MEASURED 10,000 matches over 50 KB
      ;; 13.4 s / 57.0 MB against the eager row's 38.8 ms). Answers a builder of the matches; when k were found and the

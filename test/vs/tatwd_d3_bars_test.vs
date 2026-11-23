@@ -168,3 +168,29 @@
         [r a] (alloc-bytes (fn [] (loop [i 0 acc 0] (if (< i 10000) (recur (inc i) (h (bit-and i 63) 1)) acc))))]
     (is (= 16 r))
     (is (< a 65536))))
+
+;; lane D3 unit 2 — THE MAP'S STEP (hamt.vs hm_cur_init / hm_cur_next, program_runtime.vs rt_map_reduce_kv): a hash map's
+;; entries reduced a step at a time, in (seq m)'s order, with no key or value vector. MEASURED before on CP17 over 100,000
+;; entries: reduce-kv 2,087 B and reduce over the entries 3,236 B an entry (bar 1,024; a MapEntry alone is 1,155 B, a
+;; 2-slot kernel vector — its layout is the entries row's remaining gap)
+(deftest a-map-reduces-a-step-at-a-time
+  (let [n 20000
+        mp (into {} (map (fn [i] [i i])) (range n))
+        [s a] (alloc-bytes (fn [] (reduce-kv (fn [acc k v] (+ acc v)) 0 mp)))
+        [s2 a2] (alloc-bytes (fn [] (reduce (fn [acc e] (+ acc (val e))) 0 mp)))]
+    (is (= 199990000 s s2))
+    (is (< a (* 1024 n)))
+    (is (< a2 (* 1400 n))))
+  (testing "the order is (seq m)'s, for every key kind; reduced ends the walk; reduce/2 seeds from the first entry"
+    (let [m (zipmap (concat (range 5000 5040) [:a :b "s" "t" nil 1.5 \c 'sym])
+                    (range 1000))]
+      (is (= (vec (map key (seq m))) (reduce-kv (fn [acc k _] (conj acc k)) [] m)))
+      (is (= (vec (seq m)) (reduce conj [] m)))
+      (is (= (vec (seq m)) (reduce (fn [acc e] (conj (if (map-entry? acc) [acc] acc) e)) m)))
+      (is (= (first (seq m)) (reduce (fn [acc e] (reduced acc)) m)))
+      (is (= 3 (reduce-kv (fn [acc k v] (if (= acc 3) (reduced acc) (inc acc))) 0 m)))
+      (is (every? map-entry? (reduce conj [] m))))
+    (is (= [[1 :a] [2 :b]] (reduce-kv (fn [acc k v] (conj acc [k v])) [] (sorted-map 2 :b 1 :a))))
+    (is (= [[:x 1]] (reduce conj [] (array-map :x 1))))
+    (is (= 6 (reduce-kv (fn [acc k v] (+ acc v)) 0 {:a 1 :b 2 :c 3})))
+    (is (= 0 (reduce-kv (fn [acc k v] (+ acc v)) 0 {})))))

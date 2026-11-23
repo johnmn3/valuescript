@@ -1,25 +1,45 @@
 #!/bin/bash
-# lane D3 unit 2 — ONE heavy sequence under the box lock (rule 22: every input frozen before it starts):
-#  1 harvest core.vs, analyzer.vs, macros.vs through THE SESSION
-#  2 re-encode the program_runtime port's records (dsl-emit K1 reference, kernel-census, encode parity, kernel-records)
-#  3 commit the records
-#  4 the probe pair (linkstream, byform-link, byform-land) — through the relative vs root
-#  5 the named tests and the bars on the probe pair (its nine files in the worktree for the runs only, restored after)
+# lane D3 unit 2 — ONE heavy sequence, run under the box lock AFTER CP18 lands and this branch is rebased onto it:
+#   flock /home/user/w/heavy.lock bash bench/runs-2026-11-23/d3/unit2/heavy2.sh
+# Its inputs are frozen in the commit it starts from (rule 22). Self-contained: every helper is in this tree; work and logs
+# go to $OUT (default /home/user/w/d3u2), never the scratchpad.
+#   0 the kernel leg (hamt.vs THE MAP'S STEP): KERNEL_KEYSTREAM=1 kernel-rebuild in a fresh dir, wat2wasm, the K1 census,
+#     the new exports present; installed as src/vs/kernel/wasm/kernel.wasm
+#   1 harvest core.vs, analyzer.vs, macros.vs through THE SESSION
+#   2 re-encode the program_runtime port's records (dsl-emit K1 reference, kernel-census, encode parity, kernel-records)
+#   3 commit kernel.wasm and the records
+#   4 the probe pair (linkstream, byform-link, byform-land) through a vs root whose `vs` is a RELATIVE link (cap-std
+#     refuses an absolute symlink under the tools' `--dir /::/`, MEASURED in unit 1)
+#   5 the named tests and the bars on the probe pair (its nine files in the worktree for the runs only, restored after)
 set -u -o pipefail
-S=/tmp/claude-0/-home-user/3fe9c832-a4f7-5a9e-bc2c-14cfd3d03c19/scratchpad/d3
-V=/home/user/valuescript/.claude/worktrees/lane-d3
-P=$S/root
-L=$S/heavy2.log
+V=$(cd "$(dirname "$0")/../../../.." && pwd)
+OUT=${OUT:-/home/user/w/d3u2}
+B=$V/bench/runs-2026-11-23/d3
+mkdir -p $OUT; L=$OUT/heavy2.log
 ts(){ TZ=America/New_York date '+%H:%M:%S'; }
 say(){ echo "$(ts) ET $*" | tee -a $L; }
 die(){ say "STOP $*"; exit 1; }
 cd $V || exit 1
+[ -z "$(git status --porcelain -- src records)" ] || die "the tree has uncommitted source or records changes"
 say "BEGIN heavy2 · HEAD $(git rev-parse --short HEAD) · load $(cut -d' ' -f1-3 /proc/loadavg)"
+# the vs root: $OUT/root/vs -> this tree, relative
+mkdir -p $OUT/root; rm -f $OUT/root/vs
+ln -s "$(python3 -c 'import os,sys; print(os.path.relpath(sys.argv[1], sys.argv[2]))' "$V" "$OUT/root")" $OUT/root/vs
+P=$OUT/root; [ -f $P/vs/toolchain/session-start.py ] || die "vs root"
+# 0 the kernel leg
+K=$OUT/krb; rm -rf $K; mkdir -p $K; t0=$(date +%s)
+KERNEL_KEYSTREAM=1 KERNEL_REBUILD_DIR=$K/dir bash scripts/kernel-rebuild $K/kernel.wat 160 > $OUT/kernel-rebuild.log 2>&1 || die "kernel-rebuild ($OUT/kernel-rebuild.log)"
+wat2wasm --enable-threads --enable-exceptions --enable-multi-memory $K/kernel.wat -o $K/kernel.wasm 2> $OUT/kernel-wat2wasm.log || die "kernel wat2wasm"
+ks=$(wasm-objdump -x -j Export $K/kernel.wasm | grep -c '"ks_lowered"')
+cur=$(wasm-objdump -x -j Export $K/kernel.wasm | grep -cE '"hm_cur_(init|next)"')
+say "kernel leg $(( $(date +%s) - t0 )) s · $(stat -c %s $K/kernel.wasm) B · ks_lowered=$ks · hm_cur exports=$cur"
+[ "$ks" -ge 1 ] && [ "$cur" = 2 ] || die "kernel census (K1 and both hm_cur exports required)"
+cp $K/kernel.wasm src/vs/kernel/wasm/kernel.wasm
 # 1 harvest
 t0=$(date +%s)
-( cd $P && python3 $P/vs/toolchain/session-start.py harvest $P/vs/src/vs/core.vs=src/vs/core.vs $P/vs/src/vs/analyzer.vs=src/vs/analyzer.vs $P/vs/src/vs/macros.vs=src/vs/macros.vs ) > $S/h2-harvest.log 2>&1
-say "harvest rc=$? $(( $(date +%s) - t0 )) s · $(grep -E '^HARVEST' $S/h2-harvest.log | tail -1 | cut -c1-200)"
-grep -q '^HARVEST: src' $S/h2-harvest.log || { grep -E '^E |REFUSED' $S/h2-harvest.log | head -5 >> $L; die "harvest"; }
+( cd $P && python3 $P/vs/toolchain/session-start.py harvest $P/vs/src/vs/core.vs=src/vs/core.vs $P/vs/src/vs/analyzer.vs=src/vs/analyzer.vs $P/vs/src/vs/macros.vs=src/vs/macros.vs ) > $OUT/harvest.log 2>&1
+say "harvest $(( $(date +%s) - t0 )) s · $(grep -E '^HARVEST' $OUT/harvest.log | tail -1 | cut -c1-200)"
+grep -q '^HARVEST: src' $OUT/harvest.log || { grep -E '^E |REFUSED' $OUT/harvest.log | head -5 >> $L; die "harvest"; }
 # 2 the port's records
 W=.work/d3-renc; rm -rf $W; mkdir -p $W/out $W/refs
 MINTER=$(sha256sum < src/vs/kernel/wasm/valuescript.wasm | cut -d' ' -f1)
@@ -38,15 +58,15 @@ say "$(tail -1 $W/parity.log)"
 python3 -I toolchain/kernel-records src/vs/kernel/wasm/program_runtime.vs vs.kernel.wasm.program-runtime $d $d/encode.out $MINTER $W/out > $W/records.log 2>&1 || die "kernel-records"
 [ -d $W/out/vs.kernel.wasm.program-runtime ] || die "no program-runtime records written"
 rm -rf records/vs.kernel.wasm.program-runtime && cp -r $W/out/vs.kernel.wasm.program-runtime records/
-python3 toolchain/records.py check records > $S/h2-check.log 2>&1
-say "records check: $(tail -1 $S/h2-check.log | cut -c1-120) · content-stale $(grep RECORDS-STALE $S/h2-check.log | grep -vc 'diverged\|unverified')"
-# 3 commit the records
-git add records src/vs/kernel/wasm/program_runtime.vs >/dev/null 2>&1
-printf 'TATWD lane D3 unit 2 (records): core.vs, analyzer.vs and macros.vs harvested through THE SESSION; the program_runtime port re-encoded (K1 census, encode parity, kernel-records) — the probe pair'"'"'s source\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SZEb4CXgvZmRE88zjQLu3G\n' > $S/msg5.txt
-git commit -q -F $S/msg5.txt > $S/h2-commit.log 2>&1 || { tail -5 $S/h2-commit.log >> $L; die "commit"; }
+python3 toolchain/records.py check records > $OUT/check.log 2>&1
+say "records check: $(tail -1 $OUT/check.log | cut -c1-120) · content-stale $(grep RECORDS-STALE $OUT/check.log | grep -vc 'diverged\|unverified')"
+# 3 commit
+git add records src/vs/kernel/wasm/kernel.wasm >/dev/null 2>&1
+printf 'TATWD lane D3 unit 2 (records + kernel): kernel.wasm rebuilt K1 with hamt.vs THE MAP'"'"'S STEP; core.vs, analyzer.vs, macros.vs harvested; the program_runtime port re-encoded — the probe pair'"'"'s source\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SZEb4CXgvZmRE88zjQLu3G\n' > $OUT/msg.txt
+git commit -q -F $OUT/msg.txt > $OUT/commit.log 2>&1 || { tail -5 $OUT/commit.log >> $L; die "commit"; }
 SRC=$(git rev-parse HEAD); say "committed $(git rev-parse --short HEAD)"
 # 4 the probe pair
-PW=$S/pp2; rm -rf $PW; mkdir -p $PW
+PW=$OUT/pp; rm -rf $PW; mkdir -p $PW
 cd $P/vs || die "root"
 t0=$(date +%s); python3 toolchain/records.py linkstream records $PW/stream > $PW/linkstream.log 2>&1 || die "linkstream"
 say "linkstream $(( $(date +%s) - t0 )) s"
@@ -61,12 +81,13 @@ restore(){ git -C $V checkout -- $(for f in $NINE; do echo src/vs/kernel/wasm/$f
 trap restore EXIT
 for f in $NINE; do cp $PW/link/land/$f src/vs/kernel/wasm/$f || die "install $f"; done
 say "pair $(sha256sum < src/vs/kernel/wasm/valuescript.wasm | cut -c1-16) installed for the runs"
-PAT='^.*/(tatwd_d3_bars|tatwd_u3_view|tatwd_u2_kernel_rows|fold_fusion|native_reduce|pkt_a4_lazy|pkt_c5_misc|pkt_a5_meta|comp_transducers|step_protocol|canonical_form|hof_values|reduce_range_long|tl_04a_transducible_classification|fin_u1_core_names|up1_callpath_apply_multi_arity|direct_core_variadic|core_fn_arity|pkt_b3_arity|lazy_seq|lazy_map_filter|macros_by_name)_test\.vs$'
-VS_TEST_TIMEOUT=240 timeout 3600 bash scripts/vs-wasm-leg --cli test --jobs 3 "$PAT" > $S/h2-tests.log 2>&1
-say "tests $(grep VS-TEST: $S/h2-tests.log)"; grep -vE '^PASS' $S/h2-tests.log | grep -v VS-TEST | head -20 >> $L
+PAT='^.*/(tatwd_d3_bars|tatwd_u3_view|tatwd_u2_kernel_rows|fold_fusion|native_reduce|pkt_a4_lazy|pkt_c5_misc|pkt_a5_meta|comp_transducers|step_protocol|canonical_form|hof_values|reduce_range_long|tl_04a_transducible_classification|fin_u1_core_names|up1_callpath_apply_multi_arity|direct_core_variadic|core_fn_arity|pkt_b3_arity|lazy_seq|lazy_map_filter|macros_by_name|fin_u12_map_entries|collate_a5a2smap)_test\.vs$'
+VS_TEST_TIMEOUT=240 timeout 3600 bash scripts/vs-wasm-leg --cli test --jobs 3 "$PAT" > $OUT/tests.log 2>&1
+say "tests $(grep VS-TEST: $OUT/tests.log)"; grep -vE '^PASS' $OUT/tests.log | grep -v VS-TEST | head -20 >> $L
 WT=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
-for prog in d3_after afnrep2; do
-  bash scripts/vs-wasm-leg --cli compile $S/$prog.vs -o $S/h2-$prog.wasm > $S/h2-$prog.compile.log 2>&1 || say "COMPILE-FAIL $prog"
-  timeout 1800 "${WT[@]}" $S/h2-$prog.wasm > $S/h2-$prog.log 2>&1; say "$prog rc=$?"
+for prog in $B/d3_after.vs $B/mapattr.vs $B/unit2/afnrep2.vs; do
+  n=$(basename $prog .vs)
+  bash scripts/vs-wasm-leg --cli compile $prog -o $OUT/$n.wasm > $OUT/$n.compile.log 2>&1 || say "COMPILE-FAIL $n"
+  timeout 1800 "${WT[@]}" $OUT/$n.wasm > $OUT/$n.log 2>&1; say "$n rc=$?"
 done
 say "END"
