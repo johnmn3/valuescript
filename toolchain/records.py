@@ -638,6 +638,102 @@ def units_of(sdir, out, reqsrc, every=False):
                 u['seq'] = base + rank
         result.setdefault(src, []).extend(units)
     if every:
+        # A DEFINITION FRAMED BY REACH GOES HOME (`write --forms`): a pending root THE DEFERRED EMIT framed in another
+        # request's window — a macro's load reached it, a later form named it — landed in that request's unit, so the same
+        # definition was filed under whichever request framed it first. MEASURED 2026-11-23 (eve's first 75 files, serial
+        # against a split): eve.core/-nth and -lookup's bodies one unit under the caching-hash defmacro's form serially,
+        # -nth under its defprotocol form and -lookup on its own in a split group. So every named fn record a request
+        # did not analyze (no V row there) leaves for its own unit in the request of its V row, else in the earliest
+        # request whose records name it, else where it was framed
+        vreqs = {}
+        for f in rows:
+            if f[0] == 'V' and f[7].startswith("#'"): vreqs.setdefault(f[7][2:], set()).add(int(f[1]))
+        wh0 = {}
+        for src, us in result.items():
+            for u in us:
+                for i in (u.get('idxs') or list(range(u['r0'], u['r0'] + u['nr']))):
+                    wh0[i] = u.get('req') if isinstance(u.get('req'), int) else 1 << 30
+        # … the request that ANALYZED it: a deferred root's records carry its root's form index (ses_frame restores the
+        # pending entry's), and a K record of the same root names that index's request. MEASURED: java.lang.Object/
+        # string-hash has no V row of its own (the defn's root is a `do` whose first def, string-hash__line-fold1, the V
+        # row names); its records carry the form index of fold1's K record, in java/lang/Object.vs's request
+        form2req = {}
+        for r0, k in kinfo.items():
+            if k.get('req') in reqsrc: form2req.setdefault(recs[r0]['form'], k['req'])
+        # … in ITS NAMESPACE'S FILE: a definition lives in the file whose ns is its name's — the request there whose root
+        # framed it (form2req), else the earliest request of that file that names it or analyzed it, else the file's
+        # first; a name whose namespace no mapped file holds goes by its V row, else by the earliest request naming it
+        ns_src = {}
+        for rid, (src_, _) in reqsrc.items():
+            if src_ in ns_src.values(): continue
+            sp = os.path.join(VSDIR, src_)
+            mm = re.search(rb'\(ns\s+([^\s()\[\]{}]+)', open(sp, 'rb').read()) if os.path.exists(sp) else None
+            if mm: ns_src[mm.group(1).decode('latin1')] = src_
+        names_in = {}
+        for j, rq in wh0.items():
+            for _, lb in recs[j]['leaves']:
+                names_in.setdefault(lb.decode('latin1'), set()).add(rq)
+        def home_req(nm, ix):
+            bare = nm[3:] if nm.startswith('\x01va') else nm
+            src_ = ns_src.get(bare.split('/', 1)[0]) if '/' in bare else None
+            if src_ is not None:
+                mine = sorted(r for r, (s2, _) in reqsrc.items() if s2 == src_)
+                for i in ix:
+                    r = form2req.get(recs[i]['form'])
+                    if r is not None and reqsrc[r][0] == src_: return r
+                for r in mine:
+                    if r in vreqs.get(nm, ()) or r in names_in.get(nm, ()): return r
+                return mine[0]
+            if nm in vreqs: return max(vreqs[nm])
+            return first_name.get(nm)
+        first_name = {}
+        for j, rq in wh0.items():
+            for _, lb in recs[j]['leaves']:
+                t = lb.decode('latin1')
+                if '/' in t[1:] and not t.startswith('clo-') and (t not in first_name or rq < first_name[t]):
+                    first_name[t] = rq
+        moved_out = {}   # name -> [record indices]
+        for src in list(result):
+            keep_units = []
+            for u in result[src]:
+                if u.get('held') or not u.get('name') or u['name'].startswith('clo-') or '/__form' in u['name']:
+                    keep_units.append(u); continue
+                idxs = u.get('idxs') or list(range(u['r0'], u['r0'] + u['nr']))
+                own = (u['name'], '\x01va' + u['name'])
+                stay, go = [], {}
+                for i in idxs:
+                    nm = recs[i]['name']
+                    if recs[i]['kind'] in (1, 3, 4) and not nm.startswith('clo-') and nm not in own and '/' in nm[1:] \
+                            and u.get('req') not in vreqs.get(nm, ()):
+                        go.setdefault(nm, []).append(i)
+                    else:
+                        stay.append(i)
+                for nm, ix in go.items(): moved_out.setdefault(nm, []).extend(ix)
+                if go:
+                    if any(not recs[i]['name'].startswith('clo-') for i in stay):
+                        u['idxs'] = stay; u['r0'] = stay[0]; u['nr'] = len(stay)
+                    else:   # nothing of its own left but closures: they travel with the first moved name
+                        moved_out.setdefault(next(iter(go)), []).extend(stay); continue
+                if u.get('req') not in vreqs.get(u['name'], ()) and isinstance(u.get('req'), int):
+                    # the unit's own definition, framed by reach in a request that did not analyze it
+                    tgt = home_req(u['name'], u.get('idxs') or list(range(u['r0'], u['r0'] + u['nr'])))
+                    if tgt is not None and tgt in reqsrc and tgt != u['req']:
+                        moved_out.setdefault(u['name'], []).extend(u.get('idxs') or list(range(u['r0'], u['r0'] + u['nr'])))
+                        continue
+                keep_units.append(u)
+            result[src] = keep_units
+        for nm, ix in sorted(moved_out.items()):
+            tgt = home_req(nm, ix)
+            if tgt is None or tgt not in reqsrc: tgt = min(wh0.get(i, 1 << 30) for i in ix)
+            if tgt not in reqsrc: continue
+            src = reqsrc[tgt][0]
+            ex = next((u for u in result.get(src, []) if u.get('name') == nm), None)
+            if ex is not None:
+                ex['idxs'] = sorted(set((ex.get('idxs') or list(range(ex['r0'], ex['r0'] + ex['nr']))) + ix))
+                ex['r0'] = ex['idxs'][0]; ex['nr'] = len(ex['idxs'])
+            else:
+                result.setdefault(src, []).append(dict(name=nm, r0=min(ix), nr=len(ix), idxs=sorted(set(ix)), s=None,
+                                                       e=None, deps=None, source=src, req=tgt, seq=1000000, inline=[]))
         # A CLOSURE IS ITS OWN RECORD (`write --forms`, eve's mint): a lifted closure is content-keyed (its cid), and the
         # unit it was framed in is the session's history — the first form that reached it. MEASURED 2026-11-23 (eve's
         # first 60 files, serial against a 4-group split): 282 files differed by where a shared closure was filed. So
@@ -652,12 +748,31 @@ def units_of(sdir, out, reqsrc, every=False):
             for u in us:
                 for i in (u.get('idxs') or list(range(u['r0'], u['r0'] + u['nr']))):
                     where[i] = (u.get('req') if isinstance(u.get('req'), int) else 1 << 30, src)
-        named = {}
+        # NAMED FIRST: the request that holds a closure is where the session happened to frame it (a pending root another
+        # request's leaf reached: MEASURED, clo-02cc14bed7d92ebe framed in clojure/lang/RT.vs's request serially and in
+        # Util.vs's in a split group, named by neither — by APersistentMap.vs's __form1 in both). So a closure goes home to
+        # the earliest request whose DEFINITION or statement names it; one named only by closures, to theirs; one named by
+        # nothing, to where it was framed
+        by_def = {}; by_clo = {}
         for j, (rq, src) in where.items():
+            jn = recs[j]['name']
             for _, lb in recs[j]['leaves']:
                 if lb.startswith(b'clo-'):
                     t = lb.decode('latin1')
-                    if t not in named or rq < named[t][0]: named[t] = (rq, src)
+                    if t == jn: continue
+                    if jn.startswith('clo-'): by_clo.setdefault(t, set()).add(jn)
+                    elif t not in by_def or rq < by_def[t][0]: by_def[t] = (rq, src)
+        named = {}
+        def namer(t, depth=0):
+            if t in named: return named[t]
+            if t in by_def: named[t] = by_def[t]; return named[t]
+            if depth > 12: return None
+            best = None
+            for c in sorted(by_clo.get(t, ())):
+                h = namer(c, depth + 1)
+                if h is not None and (best is None or h[0] < best[0]): best = h
+            if best is not None: named[t] = best
+            return best
         for src, us in result.items():
             for u in us:
                 if u.get('held'): continue
@@ -667,8 +782,7 @@ def units_of(sdir, out, reqsrc, every=False):
                 for i in clo:
                     nm = recs[i]['name']
                     rq = u.get('req') if isinstance(u.get('req'), int) else 1 << 30
-                    home = (rq, src)
-                    if nm in named and named[nm][0] < rq: home = named[nm]
+                    home = namer(nm) or (rq, src)
                     key = (home[0], i)
                     if nm not in pool or key < pool[nm][0]:
                         pool[nm] = (key, home[1], i, home[0] if home[0] != 1 << 30 else u.get('req'))
@@ -715,8 +829,46 @@ def record_text(name, source, span, mods, drop_hc, inline=(), seq=None):
     L.append(f'layout {layout_family(offs)}')
     return '\n'.join(L) + '\n'
 
-def rel_pos(pos, form_line):
-    """vs.pos marks, lines made relative to the form's first line (debug only; text)"""
+def pos_map(module, leaves):
+    """THE MARK'S PLACE BY THE CANONICAL BYTES: a vs.pos mark's offset is into the session's RAW module, where each leaf is
+    an i32.const of its address — an address another session gives another LEB width, so the same closure's marks moved
+    by a byte between a serial and a split mint (MEASURED 2026-11-23: clo-24a3c0f64b39f142 `417` against `416`, its
+    canonical bytes equal). -> f(raw offset) = `b<body>+<offset in the canonical body>` (each leaf site `global.get k`,
+    as canonical() writes it), `c+<n>` before the code, `e+<n>` past it"""
+    sites = []   # (raw absolute offset of an instruction, body index, its offset in the canonical body)
+    addrs = {a: k for k, (a, _) in enumerate(leaves)}
+    p = 8; code0 = code1 = None
+    while p < len(module):
+        sid = module[p]; sz, q = uleb(module, p + 1)
+        if sid == 10:
+            code0, code1 = q, q + sz
+            n, r = uleb(module, q)
+            for bi in range(n):
+                bsz, r2 = uleb(module, r); body = module[r2:r2 + bsz]
+                pre, ins = body_split(body); base = r2 + len(pre); new = len(pre)
+                for a, b_, op in walk(ins):
+                    sites.append((base + a, bi, new))
+                    if op == 0x41:
+                        v, _ = sleb(ins, a + 1)
+                        if v in addrs: new += 1 + len(enc_u(addrs[v])); continue
+                    new += b_ - a
+                sites.append((base + len(ins), bi, new))
+                r = r2 + bsz
+        p = q + sz
+    import bisect
+    keys = [x[0] for x in sites]
+    def f(off):
+        if code0 is None or off < code0: return f'c+{off}'
+        if off >= code1: return f'e+{off - code1}'
+        j = bisect.bisect_right(keys, off) - 1
+        if j < 0: return f'c+{off}'
+        a, bi, new = sites[j]
+        return f'b{bi}+{new + off - a}'
+    return f
+
+def rel_pos(pos, form_line, at=None):
+    """vs.pos marks, lines made relative to the form's first line (debug only; text); `at` maps a mark's raw offset
+    (pos_map)"""
     if pos is None: return None
     b = pos; p = 0; ver, p = uleb(b, p); nf, p = uleb(b, p)
     names = []
@@ -728,7 +880,7 @@ def rel_pos(pos, form_line):
         l, p = uleb(b, p); mac = b[p:p + l].decode('latin1', 'replace'); p += l
         off, fl, ln, col, eln, ecol = vals
         if fl == 2 and form_line: ln -= form_line - 1; eln -= form_line - 1
-        L.append(f'{off} {fl} {ln} {col} {eln} {ecol} {mac}'.rstrip())
+        L.append(f'{at(off) if at else off} {fl} {ln} {col} {eln} {ecol} {mac}'.rstrip())
     return '\n'.join(L) + '\n'
 
 def write_unit(root, u, recs, clos, sdir, srcbytes):
@@ -781,7 +933,7 @@ def write_unit(root, u, recs, clos, sdir, srcbytes):
         # link resolves its callers by and the loader publishes it under. MEASURED before (at.vs served from eve's records,
         # 2026-11-19): every such module was exported under its unit's name, 2,733 unresolved callees (eve.mem/-load-i32 …)
         if r['kind'] in (1, 2, 3, 4) and not m.get('cid') and r['name'] and r['name'] != name: m['fname'] = esc(r['name'])
-        mods.append(m); poss.append((role, rel_pos(pos, form_line)))
+        mods.append(m); poss.append((role, rel_pos(pos, form_line, pos_map(raw, r['leaves']))))
     d = def_dir(root, name)
     if os.path.isdir(d):   # rewrite: the modules that went away go
         for f in os.listdir(d):
@@ -800,8 +952,15 @@ def write_unit(root, u, recs, clos, sdir, srcbytes):
     if u['deps'] is not None:
         open(os.path.join(d, 'deps'), 'w').write(''.join(f'{n}\n' for n in sorted({n for n, g in u['deps']})))
     elif os.path.exists(os.path.join(d, 'deps')): os.remove(os.path.join(d, 'deps'))
-    pt = ''.join(f'== {role}\n{p}' for role, p in poss if p)
-    if pt: open(os.path.join(d, 'pos'), 'w').write(pt)
+    # NO POS UNDER `write --forms` (eve's mint): whether a module carries its vs.pos marks depends on WHEN THE DEFERRED
+    # EMIT framed it — in the request that analyzed it, with the request's side table, or later, without — MEASURED
+    # 2026-11-23: eve.codec/flat-vec->eve-bytes and clo-8d01a18447cffcbb wrote a pos serially and none in a split group.
+    # The pos file is debug text no tool reads (the link takes the modules and the record); the kernel keeping a pending
+    # root's marks with it is the fix that would bring it back
+    pt = '' if FORMS_WRITE else ''.join(f'== {role}\n{p}' for role, p in poss if p)
+    pp = os.path.join(d, 'pos')
+    if pt: open(pp, 'w').write(pt)
+    elif FORMS_WRITE and os.path.exists(pp): os.remove(pp)
     return name, d, changed
 
 def stamp_digest(root, dep, memo=None):
@@ -901,7 +1060,7 @@ def cmd_write(sdir, out, root, pairs):
     reqsrc = {}; only = None; forms = False
     for p in pairs:
         if p.startswith('--only=@'): only = {l.strip() for l in open(p[8:]) if l.strip()}; continue
-        if p == '--forms': forms = True; continue
+        if p == '--forms': forms = True; global FORMS_WRITE; FORMS_WRITE = True; continue
         if p.startswith('--minter='): global MINTER; MINTER = p[9:]; continue
         rid, v = p.split('=', 1); src, _, sf = v.partition(':')
         reqsrc[int(rid)] = (src, sf or os.path.basename(src))
@@ -1032,7 +1191,8 @@ def stmt_form_spans(src, us, reqsrc, reqbytes):
             u['name'] = f'{STMT_NS.get(src, os.path.splitext(os.path.basename(src))[0])}/__form{int(m.group(1))}'
         u['s'] = 0; u['e'] = len(rb)
 
-STMT_NS = {}   # source -> its ns name, filled by cmd_write from the source file (stmt_form_spans names statements in it)
+STMT_NS = {}
+FORMS_WRITE = False   # cmd_write --forms: write_unit writes no pos (its note)   # source -> its ns name, filled by cmd_write from the source file (stmt_form_spans names statements in it)
 
 def stmt_named(src, us, recs, reqbytes):
     """THE STATEMENT'S DIRECTORY (EVE-IN-LANDING-PLAN E3): a top-level form of a corpus file outside the compiler's thirteen that defines nothing

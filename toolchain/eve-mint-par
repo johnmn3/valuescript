@@ -174,7 +174,8 @@ def main():
     if len(a) < 3:
         print(__doc__); return 2
     lst, out, work = (os.path.abspath(x) for x in a[:3])
-    opts = {'--groups': '4', '--jobs': '4', '--weights': None, '--root': TOOLTREE, '--minter': None, '--prefix': None}
+    opts = {'--groups': '4', '--jobs': '4', '--weights': None, '--root': TOOLTREE, '--minter': None, '--prefix': None,
+            '--slices': None}
     plan_only = False; write_only = False; i = 3
     while i < len(a):
         if a[i] == '--plan-only':
@@ -196,6 +197,10 @@ def main():
         w = serial_weights(opts['--weights'], len(L))
     tot = sum(w)
     groups = plan(clos, w, k)
+    slices = int(opts['--slices']) if opts['--slices'] else 0
+    if slices:   # THE SLICED EMIT: every session loads the whole list; session k frames the pending roots k mod m
+        allf = list(range(len(L)))
+        groups = [(allf, allf) for _ in range(slices)]
     for g, (own, load) in enumerate(groups):
         print(f'EVE-PAR plan g{g}: owns {len(own)} files · loads {len(load)} · cost {sum(w[j] for j in load) / tot:.3f} '
               f'of the serial · owns {[os.path.basename(L[j]) for j in own][:6]}{"…" if len(own) > 6 else ""}', flush=True)
@@ -233,7 +238,11 @@ def main():
                 open(os.path.join(ses, name), 'wb').write(f)
                 rid += 1; nb = name.encode()
                 reqs += b'load %d %d\n' % (rid, len(nb)) + nb; mp.append(f'{rid}={src}:{name}')
-        rid += 1; reqs += b'emit %d 0\n' % rid
+        if slices:
+            pl = b'%d %d' % (g, slices)
+            rid += 1; reqs += b'emit %d %d\n' % (rid, len(pl)) + pl
+        else:   # `0 1`: every root (the same frames as a bare `emit`; a probe image whose bare emit trapped took this)
+            rid += 1; reqs += b'emit %d 3\n0 1' % rid
         rid += 1; reqs += b'dump %d 0\n' % rid
         open(os.path.join(gd, 'reqs'), 'wb').write(bytes(reqs))
         return gd, ses, mp, rid
@@ -281,7 +290,14 @@ def main():
         print('EVE-PAR: REFUSED (E rows, a failed session or an unanswered dump)', flush=True); return 1
     # the write: each group into its own copy of the tree, then its owned sources' records into <out-root>
     t0 = time.time()
-    taken = {}; clo_best = {}
+    taken = {}; taken_key = {}; clo_best = {}; framed = {}; formix = {}
+
+    def home_key(src, rec):
+        """a closure's home: its file's place in the list, then its form's place in the file (the span's)"""
+        if src not in formix:
+            formix[src] = {R.sha(f): i for i, f in enumerate(R.split_forms(open(os.path.join(root, src), 'rb').read()))}
+        sp = (rec.get('span') or '').split(':', 1)[-1].split(' ')[0]
+        return (L.index(src), formix[src].get(sp, 1 << 30))
     for r in res:
         own = {L[j] for j in groups[r['g']][0]}
         groot = os.path.join(r['gd'], 'root')
@@ -304,15 +320,27 @@ def main():
             if rec.get('name', '').startswith('clo-') and src in loaded:
                 # A CLOSURE IS ITS OWN RECORD, filed under the earliest file that holds it (records.py units_of): across
                 # groups the copy of the earliest list file wins — the serial session's own choice
-                k = L.index(src)
+                k = home_key(src, rec)
                 if rel not in clo_best or k < clo_best[rel][0]:
                     clo_best[rel] = (k, d)
                 continue
+            if slices:   # the copy its slice FRAMED (a `module fn` line); else the first, every session's the same
+                if src in loaded:
+                    isf = '\nmodule fn ' in open(os.path.join(d, 'record'), encoding='latin1').read()
+                    if rel not in framed or (isf and not framed[rel][0]):
+                        framed[rel] = (isf, d)
+                continue
             if src in own:
-                taken[rel] = d
+                # a definition two groups file (one framed by reach goes to the earliest file NAMING it, records.py, and a
+                # group without that file names it later): the earliest home wins, as for a closure
+                k = home_key(src, rec)
+                if rel not in taken_key or k < taken_key[rel]:
+                    taken[rel] = d; taken_key[rel] = k
             elif src in loaded:
                 r.setdefault('copies', []).append(rel)
     for rel, (_, d) in clo_best.items():
+        taken[rel] = d
+    for rel, (_, d) in framed.items():
         taken[rel] = d
     for rel, d in taken.items():
         dst = os.path.join(out, rel)
