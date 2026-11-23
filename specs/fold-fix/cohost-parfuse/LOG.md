@@ -1784,3 +1784,22 @@ session answers `E … add-row-w!` / `E … add-row!`, pair 38eb2ee8 `RUN-TRIP f
 pairs (~16 min of builds each, plus ~1 h queue each on the shared lock) — the first carried the uncallable add-row-w!
 (found only on a pair), the second the boxing (found only on a pair). Next unit, named: the byte row as its own defn — a
 rung frame whose operands are long-cast, its kernel answers cast to long — checked with VS_RUNG=why before any pair.
+
+## 2026-11-23 9:10 AM ET — streams 2, 3, 7 handed to one agent (handoff WIP)
+
+The local lanes for streams 2, 3 and 7 (docs/handoff/streams-2026-11-23.md) are stopped; everything they held is on
+claude/pensive-einstein-3n121g. The receiving agent starts from the branch tip at or after this entry.
+
+- **Stream 2 (A2), WIP `1f9eda6e23`** (merged `13fe8a0ad6`): each line fold gets its own `<stage>__bloop<k>` walking a
+  whole LineRange chunk; the line arm calls it once per chunk; `VS_BYTEROW=trace` prints a BYTEROW line per chunk.
+  Session-checked only: VS_RUNG=why shows no RUNG-OFF for the generated function (a SCOPE-OPEN per iteration at the
+  probe call); answers = reference on v40k + edge rows. Not done: harvest, probe pair, B/row and time, the mesh trace.
+  Next: harvest macros.vs, one probe pair; vanilla with `VS_ROW=0 VS_F6_LINES=1 VS_BYTEROW=trace` (count BYTEROW lines);
+  lr2.vs with `VS_BYTEROW=1` vs unset (B/row, µs/row); interleaved A/B. The 9-arg call defect (`add-row!` ArityException;
+  `add-row-w!` 11 args) is diagnosed, producer likely boot.vs `st_resolve`/`st_callable` — not fixed.
+- **Stream 3 (W3-B), WIP `44ba53b833`** (merged above): w5-holds? no longer answers true for var refs, quotes, nested fns;
+  interop is read like an aget. Static attribution of the 1.06: the gate probe `hex`'s message loop (line 44, 250k
+  iterations) and output loop (line 86) opened marking scopes though neither holds an aget value; smaller costs: the
+  mark's open (22 instructions vs 6), two toss tests, one extra descriptor lookup per store. Unminted, unmeasured. Next:
+  mint jit_wasm.vs, one probe pair, the 5-round gate alone, micro loops, matmul 200/500 at 1 and 4 workers.
+- **Stream 7 (D2, D3):** nothing local; D2's temporary probe-rows commit is `specs/handoff/patches/`.
