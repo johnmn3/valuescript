@@ -37,8 +37,17 @@ valuescript-relative; `docs/procedure.md` writes the same tools with a `vs/` pre
   threads) — in progress, background agent, `wip/m3-native-embed`.
 - **M6/M6′, the interpreter tier and hot-function promotion** — in progress, background agent, `wip/m6-interp`.
 - **C2, the image as a module set**; **M4, a landing on modules**; **M5, static outputs** — after M3.
-- The `vs` CLI's own front (`bin/vs`, `scripts/vs-wasm-leg`) is bash over the engine; it runs native through the
-  seam above, not by being rewritten.
+- **No bash or Python in the pipeline** (operator, 2026-11-23 ~6:00 PM ET, verbatim: "Are those in the plan? I don't
+  want any bash or python in our pipeline... I thought you were making the whole pipeline incremental and fast, such
+  that vs is a library of itself. Is that not ready? We should probably finish that work before doing a 2.7 hour
+  rebuild, if such a rebuild is even necessary at that point."). MEASURED in this tree (shebangs under `scripts/`,
+  `toolchain/`, `bin/`): bash 48 files / 11,211 lines, Python 37 files / 14,786 lines — the CLI front
+  (`scripts/vs-wasm-leg` 4,724 lines) and the build/landing tools (`records.py` 1,717, `session-start.py` 707,
+  `pmint2.py` 622, `mint-records`, `byform-link`/`-land`, …). The plan before this ruling removed only the Python
+  build tools (C9, stream 5's) and — this line's own earlier text, CORRECTED — kept the bash CLI front "not rewritten",
+  running native through an engine seam. That seam (`aot/vs-engine`) is a measuring tool, not the pipeline; the
+  full-suite A/B on it is not run (the ruling's second half). The target is §3 with nothing outside VS but the
+  native launcher/loader (C) and the module compiler.
 
 **What already makes the build faster is stream 5's**, measured in `docs/build-as-library.md` on
 `claude/zealous-lamport-t99phl` (tip `08de13021c`): the parallel whole-file mint (J3: two changed files in one file's
