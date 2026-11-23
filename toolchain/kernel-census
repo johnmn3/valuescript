@@ -21,9 +21,14 @@ if [ ! -s "$d/wat-port.wasm" ]; then
     "$VS/bin/vs" compile src/vs/kernel/wasm/wat-port.vs -o "$d/wat-port.wasm" > "$d/compile-wat-port.log" 2>&1 \
     || { cat "$d/compile-wat-port.log" >&2; exit 1; }
 fi
-if [ ! -s "$d/defns" ] || [ ! -s "$d/context" ]; then
+# the plan (context + defn spans) is the PORT'S: kept only while the port's bytes are the ones it was made from (their
+# sha256 in plan.src). MEASURED before (2026-11-23): boot.vs edited between two censuses into one work dir, the old spans
+# cut the new source — 56 of 479 defns `Unmatched delimiter` from the first defn past the edit
+psha=$(sha256sum < "$port" | cut -d' ' -f1)
+if [ ! -s "$d/defns" ] || [ ! -s "$d/context" ] || [ "$(cat "$d/plan.src" 2>/dev/null)" != "$psha" ]; then
   run "$d/wat-port.wasm" plan "$port" 65536 --context "$d/context" --defns "$d/defns" > "$d/plan" 2> "$d/plan.err" \
     || { tail -c 400 "$d/plan.err" >&2; exit 1; }
+  echo "$psha" > "$d/plan.src"
 fi
 n=$(wc -l < "$d/defns")
 # the defn texts, <chunk> a file, each a vector of the defns' source bytes (UTF-8 byte spans, as `plan --defns` gives them)
