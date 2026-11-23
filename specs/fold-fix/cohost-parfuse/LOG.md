@@ -2051,3 +2051,74 @@ open across `matmul`, not yet named. Stream 2's generic fold 3.2 s against the r
 the byte loop. Stream 7: `swap! a + 1` 129 B (the `+` read's block), a user defn read 641 B, the 1,155 B map entry —
 not reached this round. Next build's change list: the newline fix, the swap!/reset-vals! identity CAS (f29c7aa841),
 CP17's boot records (or the trip's producer fixed), a row reading RMASK / DEPTH / FLR.
+
+### Nov 23, 12:05 PM–1:00 PM ET — streams 2/3/4/7: five producers re-derived from pair 1/2's own outputs; pair 3's change list
+
+Every item below was watched failing at this pin (pair 1/2 over d5862b0a49, CP17 beside it) before its fix was written.
+None is proven on a build yet: pair 3 carries them all.
+
+- **println of a string wrote no newline** (c763f64935). `/home/user/w/fp/nl.vs`, six printlns: CP17 six lines, pair 2
+  one line of 42,000 B. D2's rt-write-line wrote the leaf and the newline as two iovecs of one `fd_write`; wasmtime 45
+  writes only the first non-empty iovec and answers its count (program_runtime.vs's OOM writer records the same). The
+  write now finishes a short write from where it stopped. The vanilla A/B's "DIFF" answers on pair 2 were this.
+- **Every sequence view's first pull trapped in `quot`** (398a8bea37). `(def s (sequence (comp (map g) (take 3)) [1 2
+  3 4 5 6]))` → `RUN-TRIP form 3 quot`, g never called (CP17: [10 20 30], g on 1 2 3); fold_par_test (form 12) and
+  tatwd_u3_view_test (form 151) walled the same way on pair 1 and pair 2. D3's prog-h-xv-resume divided the run record's
+  raw length with `quot`; it now counts the stages in the loop that already walks them.
+- **The cross-thread trip was the boot snapshot emptying the globals image** (49b0586a58). Discriminator: the mesh
+  link's sidecar. Pair 1 (D4's 3314983067): `"image_globals": 0` with a snapshot; CP17 1,237 and pair 2 1,241, no
+  snapshot; the TCB clears the data in both (16,966,048 over 16,949,664). lk_mesh_image keeps a global the driver sets
+  unless another reached body sets it; vs_boot / vs_run / vs_restore set them all, so every image global left and no
+  worker adopted main's. The image test now skips the snapshot's three functions as it skips the driver. F17's window
+  stop (6ce9f63ef8) touches no runtime path.
+- **matmul 500's memory was the top-level let's open mark** (3996d91fdf). Read from the pair's own compile of
+  bench/plb2/matmul.vs (wasm2wat): every loop iteration of matmul opens and closes its own scope, the k and j
+  iterations marking, so their releases are bounded per k iteration. What stays open across matmul is the top-level
+  let: its region holds `(println (aget (aget c mid) mid))`, so it opened marking depth 1 before `(matmul a b n)` ran,
+  and every overwritten box was kept at depth 1 until the let closed (3,429,694 values in full floor blocks at n=150;
+  2,039 MB at n=500). A let whose binding inits may run user code and whose region has no loop the walk enters now opens
+  plain, its reads taking the row (prog--aget--2 → acc_slot → tally_floor_mark), which marks at the read.
+- **The byte loop never ran in the rung** (bdf5375edc, stream 2). lr2/parse-line__bloop1 shipped as the boxed
+  fallback: one body of 9,677 instructions, no i64 op, 873 box-i32 and 475 num-add/2 calls (3,886 B / 80.9 µs a row).
+  VS_UNI_FRAME=why: the rung frame (SCOPE-OPEN fn/6) then `UNI-GAP vs.wasm.encode: local l1145` — rt-scan16's v128
+  needle local, declared only when w5-body-scan16? finds the call, whose walk reads ir-count of a node (0) and never
+  does. VS_UNI_FRAME=bytes: the program link died rc 81 on 0xfd (`R 439 253 15 33`, i8x16.splat; lk_inext has no SIMD
+  arm). The loop now scans for the row's end with the line arm's scalar loop. NAMED, NOT FIXED: w5-body-scan16?'s walk
+  — fixed alone it turns a silent fallback into rc 81 until the program link decodes 0xfd and the hoist keys v128.
+
+Re-derived and left: the speed gate's 5–10 % (1.08–1.13 on pairs 1 and 2) is the release of the boxed int words the
+probe (toolchain/speed-probe.vs, sha256's schedule) overwrites; every F2 commit was already in pair 1 (0c103cc618,
+9645ce9ec8, 805abc582f, 23b155ba3f ancestors of d5862b0a49), so pair 3 is not expected to move it. The producer is the
+representation: int/double array elements are value words. Stream 7: a core fn read by name (`+`, `inc`) allocates
+and frees one 128-B block a read (alloc trace: site 1 then site 3 at one offset; a var holding the same value: none);
+identity holds (`(identical? held-read later-read)` true on CP17 and the pair). Located to lookup-value's bare-name
+miss path (vr-cached → var_or_fnval → var_lookup → vr-find-str / vr_find_user / vr-get-tail → fnval's memo); none of
+those reads allocates on inspection — not found here.
+
+### Nov 23, 12:55 PM–1:55 PM ET — probe pair 3 (builder f5fbecfa, core 60aaf9e9, kernel e18ec631) over bdf5375edc: the fixes proven
+
+Built in /home/user/w/bt3 (/home/user/w/build-p3.sh): pair 1's records and K1 kernel reused (no kernel source changed
+since), the two ports re-encoded (program_runtime 400 s, `f_wline` alone changed; boot 40 s, 369 records), the corpus
+harvested (core, analyzer, jit_wasm, macros: 1,214 s, 0 E rows, 55 records written; its rc 1 is records.py's new
+provenance verdict — 538 records "minted by 9556c54e, which diverged from the tree's builder of record 3535c2e5" — the
+pair-1 situation, not a refusal), linkstream 5 s, byform-link 611 s (CLEAN), byform-land 337 s. The harvest was restarted
+once (12:53 PM ET) to carry macros.vs (rule 22's restart, not a rebuild). Checks, each against CP17 (/home/user/w/m3-*.log):
+
+- nl.vs: 6 lines, lengths 5 100 5000 20000 16890 5 = CP17's (c763f64935 proven).
+- sequence + take: `(10 5 3)`, g called on 1 2 3 only = CP17's (398a8bea37 proven); tatwd_u3_view_test PASS (walled on
+  pairs 1 and 2).
+- 4 workers: `(pmap inc (range 4))` (1 2 3 4), `(fold 50 + + (range 100))` 4950, `@(future (reduce + (range 10)))` 45
+  (all tripped on pair 1), with D4's boot snapshot in the link (49b0586a58 proven). The sidecar now reads
+  "image_globals": 9090 (CP17's vanilla 1,237): vs_boot, cut from the untrimmed `_start` before the trim and saving every
+  mutable global, keeps every boot relocation live. scope_threads_test — the test the comment in lk_mesh_image names
+  for an untrimmed image's wrong answers — PASS, and pmap_release_test PASS. Finding, not fixed: the snapshot should be
+  cut from the trimmed `_start`, as transform.py splits the final module.
+- Tests (two at a time, load 2.7–8.3): d2_stream_alloc, d2_line_source, tatwd_u2_kernel_rows, byte_row, bytewin, l07
+  c10 / c1 / c4, retire_write_leak, lazy_atom, lazy_seq, future_pins, reduced_tag_tally, retire_class15_proof,
+  mm_g1_registry_atoms PASS. fold_par WALLED on its 60 s compile bound at load 2.7 (reruns alone).
+  kcas_displaced_old 11 passed, 1 failed (CP17 and pairs 1–2: 10 / 2): the identity CAS (f29c7aa841) made the
+  identity-contract row pass; the swap! :equal memory row leaks 4,013 live blocks over 2,000 rounds (CP17 2,015) —
+  class 3, the 2-element vectors x / y, ~1 a round on CP17 and ~2 on pair 3: the identity CAS's lost first attempt adds
+  a second peeked-and-marked version per round, and both survive the round. Open, named: where the swap loop's
+  keeps land (a scope that never tosses per round); the leak itself predates this branch (CP17's ~1 a round).
+- The land's speed gate: 0.90 (8.83 s vs 9.77 s, PASS) at load ~2.2 beside the cohost boot profile — reruns alone.
