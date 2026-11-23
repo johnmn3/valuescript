@@ -6628,7 +6628,7 @@
 ;; frame holds numeric calls the rung cannot class, jit_wasm.vs w5-why-veto, so the rung refuses the whole frame). The
 ;; row fold's __row-scan is the shape that is unboxed: a defn of long-cast operands whose loop walks the bytes. So a
 ;; LineRange chunk's rows are walked by one generated defn a site, <stage>__bloop<k> [tab leaf base lo hi lim]: lines as
-;; the line arm cuts them (rt-scan16 for the \n, the \r rule as two arms), each the byte row; it answers -1 when every
+;; the line arm cuts them (a scalar byte scan for the \n, -agg-byte-loop-eol; the \r rule as two arms), each the byte row; it answers -1 when every
 ;; row is in the table, else the start of the row the byte row handed back. Every value that crosses a call is cast to
 ;; long at once (probe's slot, the helper's answer), so no numeric call reaches the rung unclassed. Emitted by
 ;; -agg-try-site beside the step's helper, called by -agg-line-arm; both decide by -agg-byte-loop-name, so the defn exists
@@ -6640,6 +6640,22 @@
       (if (nil? (-agg-byte-row rg (-make-vector (-acc5 (-sym "leaf") (-sym "base") (-sym "p") (-sym "ce") (-sym "h")))))
         nil
         (str (-fnth sd 3) "__bloop" (-fnth rg 4))))))
+
+;; the row's end: the first \n at or past p before hi, else hi — the scalar byte scan the line arm writes (-agg-line-arm's
+;; `scan`), not vs.core/rt-scan16. MEASURED (2026-11-23, probe pair over d5862b0a49, lr2.vs under VS_BYTEROW=1): with
+;; rt-scan16 the loop's rung frame never ran. Its DSL frame gapped (VS_UNI_FRAME=why: `UNI-GAP vs.wasm.encode: local
+;; l1145` — scan16's v128 needle local, which wuni-local-bytes declares only when w5-body-scan16? finds the call, and its
+;; walk reads no node's children) and the byte emitter's frame killed the program link (VS_UNI_FRAME=bytes: rc 81, the
+;; link's decoder has no 0xfd prefix: `R 439 253 15 33`, i8x16.splat). So the loop shipped as the boxed fallback: one
+;; body of 9,677 instructions, no i64 op, 873 box-i32 calls — 3,886 B and 80.9 us a row against the line arm's 318 B
+(defn- -agg-byte-loop-eol [base p hi]
+  (let [q (-sym "q")]
+    (-list3 (-sym "loop") (-vec2 q p)
+            (-list4 (-sym "if") (-list3 (-sym "<") q hi)
+                    (-list4 (-sym "if") (-list3 (-sym "=") (-list2 (vs.reader-host/sym "u8" "mmap") (-list3 (-sym "+") base q)) 10)
+                            q
+                            (-list2 (-sym "recur") (-list2 (-sym "inc") q)))
+                    hi))))
 
 (defn- -agg-byte-loop-defn [rg helper]
   (let [nm (-agg-byte-loop-name rg)]
@@ -6660,7 +6676,7 @@
                         (-list3 (-sym "loop") (-vec2 p (-list2 (-sym "long") (-sym "lo0")))
                                 (-list4 (-sym "if") (-list3 (-sym "<") p lim)
                                         (-list3 (-sym "let")
-                                                (-vec2 le (-list5 (vs.reader-host/sym "rt-scan16" "vs.core") base p hi 10))
+                                                (-vec2 le (-agg-byte-loop-eol base p hi))
                                                 (-list4 (-sym "if")
                                                         (-list4 (-sym "if") (-list3 (-sym "<") le hi)
                                                                 (-list4 (-sym "if") (-list3 (-sym "<") p le)
