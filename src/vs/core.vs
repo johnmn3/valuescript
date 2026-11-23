@@ -301,6 +301,7 @@
 (declare rt-reader-meta-form rt-regex? rt-region-ctr rt-rethrow rt-rgxl rt-root-meta)
 (declare rt-root-with-meta rt-roster rt-scat rt-seal-eq rt-seq-from rt-seq-from-raw rt-seq-mark)
 (declare rt-scatn)   ;; PAIR12-STRN (box 2026-11-16)
+(declare rt-floor-mark rt-floor-reset)   ;; THE READ FLOOR (tally.vs tl_floor_rel): program_runtime.vs rows of the next kernel landing
 (declare rt-row-map)   ;; RACE-NK-ROWMAP (box 2026-11-16): the ROW helpers' result map (race-nk/r1)
 (declare rt-xxh3-128!)   ;; RACE-NK VSF (box 2026-11-16): the ROW helpers' key hash for the flat map's order (race-nk/r7)
 (declare rt-typed-t)   ;; RACE-NK FLAT U4b (2026-11-17): a typed flat map's row read whole as its record (flat-map-rec)
@@ -10402,6 +10403,7 @@
 ;; (rt-unit-end 0: a top-level form is the outermost unit of its thread). A task of the loop (task-run!) and a request
 ;; (vs.http.server/serve) are units of their own, nested: each releases only what it held.
 (defn prog--vs--form-end--0 []
+  (rt-floor-reset)   ;; THE READ FLOOR (tally.vs): no frame of the form holds what it read — the run's mark goes
   (rt-unit-end 0))
 ;; THE RUN'S BEGINNING (L04 MF1 round 2b, M3): THE LINK calls prog--vs--run-begin--0 once, before the first top-level form
 ;; of a program link (boot.vs lk_runbegin, found by name as lk_formend finds the form-end hook): the region hold counts
