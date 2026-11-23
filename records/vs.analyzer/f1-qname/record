@@ -2,27 +2,34 @@ vs-record 1
 name vs.analyzer/f1-qname
 source src/vs/analyzer.vs
 span sha256:829c1e1f9ce7fc35849de756ad49a5d93929c89f3250d2f8d22ce479c00dbe2d 591
-module fn fn.wasm sha256:0de6dc42a6b4401151ab5a8eb2a4af52433d4a54c0ae7e9d4ce7af5bc6bdfb7b 2367 kind=1
+module fn fn.wasm sha256:e368fb722487341aa5d49b9744c2a1e8b4d1d1fa7d58d9b89f9c4a4b7fb91625 3184 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 1 "vs.analyzer-scope/nsc-name"
-leaf fn 2 "/"
-leaf fn 3 "str"
-leaf fn 4 "vs.analyzer-scope/nsc-resolve-refer"
-leaf fn 5 "vs.analyzer-scope/nsc-core-referred?"
-leaf fn 6 "clojure.core/"
-leaf fn 7 "cohost.core/"
-leaf fn 8 "cljs.core/"
-leaf fn 9 "cohost.string/"
-leaf fn 10 "clojure.string/"
-leaf fn 11 "js"
-leaf fn 12 "values-equal"
-leaf fn 13 "vs.analyzer-scope/nsc-resolve-alias"
-leaf fn 14 "clojure.core"
-leaf fn 15 "cljs.core"
-leaf fn 16 "cohost.core"
-leaf fn 17 "cohost.string"
-leaf fn 18 "clojure.string"
+leaf fn 1 "vs.analyzer-scope/ns-context-abs"
+leaf fn 2 "nsc: not an NsContext (no NSCTX)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "/"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 8 "--vs-exclude/"
+leaf fn 9 "--vs-only-restricted"
+leaf fn 10 "--vs-only/"
+leaf fn 11 "clojure.core/"
+leaf fn 12 "cohost.core/"
+leaf fn 13 "cljs.core/"
+leaf fn 14 "cohost.string/"
+leaf fn 15 "clojure.string/"
+leaf fn 16 "js"
+leaf fn 17 "values-equal"
+leaf fn 18 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 19 "clojure.core"
+leaf fn 20 "cljs.core"
+leaf fn 21 "cohost.core"
+leaf fn 22 "cohost.string"
+leaf fn 23 "clojure.string"
+inline vs.analyzer-scope/nsc-core-referred?
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/f1-core-qnorm
 inline vs.analyzer/f1-stock-ns
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

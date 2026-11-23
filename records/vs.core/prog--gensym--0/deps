@@ -1,6 +1,5 @@
-vs.core/rt-gensym-next
+vs.core/prog-h-gensym-label
 vs.core/rt-mksym2
 vs.core/rt-nil
 vs.core/rt-scat
-vs.core/rt-str1
 vs.macros/defn-core

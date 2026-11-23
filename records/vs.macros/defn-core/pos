@@ -1,39 +1,39 @@
 == fn
 vs-pos 1 relative
-361 2 2 14 2 42 vs.macros/defn-strip-doc-meta
-674 2 2 3 14 70
-676 2 3 14 3 25
-689 2 2 3 14 70
-691 2 4 9 4 40
-780 2 4 5 14 69
-782 2 5 34 5 48
-795 2 5 18 5 49
-802 2 5 7 9 57
-804 2 -24 20 -24 51
-815 2 5 7 9 57
-817 2 7 17 7 29 vs.macros/-sym
-833 2 -36 18 -36 67 vs.macros/-list3
-835 2 -26 14 -24 74 vs.macros/-sym
-851 2 8 11 9 55 vs.macros/-list4
-853 2 9 38 9 54
-862 2 8 11 9 55 vs.macros/-list4
-920 2 -21 30 -21 41
-1002 2 8 11 9 55 vs.macros/-list4
-1301 2 -36 18 -36 67 vs.macros/-list3
-1731 2 4 5 14 69
-1732 2 -36 18 -36 67 and
-1821 2 10 7 14 68
-1823 2 11 18 11 46
-1834 2 11 9 13 90
-1836 2 12 21 12 33 vs.macros/-sym
-1852 2 12 13 13 89 vs.macros/-list3
-1854 2 13 45 13 56 vs.macros/-sym
-1870 2 13 38 13 60 vs.macros/-acc2
-1897 2 13 27 13 87 vs.macros/-acc-into
-1899 2 13 61 13 86
-1908 2 13 27 13 87 vs.macros/-acc-into
-2092 2 13 15 13 88 vs.macros/-make-list
-2486 2 12 13 13 89 vs.macros/-list3
-2916 2 10 7 14 68
-2942 2 4 5 14 69
-2943 0 0 0 0 0
+b0+31 2 2 14 2 42 vs.macros/defn-strip-doc-meta
+b0+281 2 -19 59 -19 102 vs.macros/-list2
+b0+293 2 2 14 2 42 vs.macros/defn-strip-doc-meta
+b0+326 2 2 3 14 70
+b0+328 2 3 14 3 25
+b0+338 2 2 3 14 70
+b0+340 2 4 9 4 40
+b0+426 2 4 5 14 69
+b0+428 2 5 34 5 48
+b0+438 2 5 18 5 49
+b0+442 2 5 7 9 57
+b0+444 2 -23 26 -23 33 vs.macros/-acc0
+b0+452 2 5 7 9 57
+b0+454 2 -17 18 -17 36 vs.macros/-sym
+b0+464 2 -8 15 -8 49 vs.macros/-list3
+b0+466 2 -23 16 -17 37 vs.macros/-sym
+b0+476 2 8 11 9 55 vs.macros/-list4
+b0+478 2 9 38 9 54
+b0+484 2 8 11 9 55 vs.macros/-list4
+b0+887 2 -8 15 -8 49 vs.macros/-list3
+b0+1284 2 4 5 14 69
+b0+1285 2 10 11 10 40
+b0+1371 2 10 7 14 68
+b0+1373 2 11 18 11 46
+b0+1381 2 11 9 13 90
+b0+1383 2 12 21 12 33 vs.macros/-sym
+b0+1393 2 12 13 13 89 vs.macros/-list3
+b0+1395 2 13 45 13 56 vs.macros/-sym
+b0+1405 2 13 38 13 60 vs.macros/-acc2
+b0+1423 2 13 27 13 87 vs.macros/-acc-into
+b0+1425 2 13 61 13 86
+b0+1431 2 13 27 13 87 vs.macros/-acc-into
+b0+1606 2 13 15 13 88 vs.macros/-make-list
+b0+1979 2 12 13 13 89 vs.macros/-list3
+b0+2376 2 10 7 14 68
+b0+2390 2 4 5 14 69
+b0+2391 0 0 0 0 0

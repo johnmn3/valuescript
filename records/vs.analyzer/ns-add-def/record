@@ -2,15 +2,22 @@ vs-record 1
 name vs.analyzer/ns-add-def
 source src/vs/analyzer.vs
 span sha256:8abc96b7d9797f9fa74d8917a643dd4c9d7422072671d32d71513ec43c55bfa1 873
-module fn fn.wasm sha256:b2475f4e0304a5a0a7d6d99044bef90965f1beb72a42f7709aa21a8770efa53d 728 kind=1
+module fn fn.wasm sha256:b1733e999b3adf9411909a6639199000828453016214dccdfd764419ba9cab7b 1108 kind=1
 leaf fn 0 "vs.analyzer/check-reserved-name"
 leaf fn 1 "--vs-m0use/"
 leaf fn 2 "str"
 leaf fn 3 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 4 "Unable to resolve symbol: "
 leaf fn 5 " in this context"
-leaf fn 6 "vs.analyzer-scope/sc-throw!"
-leaf fn 7 "vs.analyzer-scope/nsc-add-def!"
-leaf fn 8 "vs.analyzer/note-def"
+leaf fn 6 "vs.reader/reader-error!"
+leaf fn 7 "vs.analyzer-scope/ns-context-abs"
+leaf fn 8 "nsc: not an NsContext (no NSCTX)"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "vs.analyzer-scope/-nameset-add"
+leaf fn 12 "vs.core/rt-drop-own"
+leaf fn 13 "vs.analyzer/note-def"
+inline vs.analyzer-scope/nsc-add-def!
+inline vs.analyzer-scope/sc-throw!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

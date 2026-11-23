@@ -1,0 +1,21 @@
+vs-record 1
+name vs.core/prog-h-reduce-lines
+source src/vs/core.vs
+span sha256:4df9d210f18f683e88016c2100ee0088e60ef38b0a86a68de757535199e9683d 467
+module fn fn.wasm sha256:4e3565bc4832964f0308bed858862b1b83ed8c88c3b53f8e135b7997681c785e 2097 kind=1
+leaf fn 0 "vs.core/rt-nil"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/prog-h-read-line"
+leaf fn 3 "vs.core/rt-stream-ref"
+leaf fn 4 "values-equal"
+leaf fn 5 " vs-invoke"
+leaf fn 6 "vs.core/rt-var-find"
+leaf fn 7 "readLine"
+leaf fn 8 "vs.core/rt-vec0"
+leaf fn 9 "vs.core/rt-call3"
+leaf fn 10 "vs.core/rt-call0"
+leaf fn 11 "vs.core/rt-call2"
+inline vs.core/prog-h-lines-next
+inline vs.core/prog-h-reduced?
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

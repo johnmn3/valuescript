@@ -1,14 +1,11 @@
 == fn
 vs-pos 1 relative
-341 2 2 11 2 28
-350 2 2 3 3 57
-352 2 0 31 0 55
-489 2 3 5 3 56
-496 2 3 38 3 54 vs.jit-wasm/w7i-mc-gname
-635 2 -2 24 -2 43 vs.jit-wasm/w7i-rd-pre-self
-639 2 3 38 3 54 vs.jit-wasm/w7i-mc-gname
-640 2 -2 44 -2 63 vs.jit-wasm/w7i-rd-pre-slot
-834 2 3 38 3 54 vs.jit-wasm/w7i-mc-gname
-1354 2 3 21 3 55
-1361 2 3 5 3 56
-1362 0 0 0 0 0
+b0+11 2 2 11 2 28
+b0+17 2 2 3 3 57
+b0+19 2 3 9 3 17
+b0+156 2 3 5 3 56
+b0+163 2 -3 11 -3 31
+b0+570 2 3 38 3 54 vs.jit-wasm/w7i-mc-gname
+b0+1000 2 3 21 3 55
+b0+1004 2 3 5 3 56
+b0+1005 0 0 0 0 0

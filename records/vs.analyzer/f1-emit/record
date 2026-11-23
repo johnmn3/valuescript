@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-emit
 source src/vs/analyzer.vs
 span sha256:a4ed9cf60fdbc45c2ea976247ec66686a0c017e068a9f49e98a6570a19255745 3968
-module fn fn.wasm sha256:260b4438d3546364d57e5ecde7d41b031637d8572ba2535d96e3abdf06395c88 6111 kind=1
+module fn fn.wasm sha256:3d0bd69f2d1c3717429641a7dfb91290184a181526084ca1b65d6aba623546c6 6461 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/f1-walk"
 leaf fn 2 "form-count"
@@ -20,24 +20,28 @@ leaf fn 13 "__line-fold"
 leaf fn 14 "str"
 leaf fn 15 "vs.reader-host/sym"
 leaf fn 16 "vs.analyzer/accumulator-7"
-leaf fn 17 "vs.macros/f6-on?"
-leaf fn 18 "vs.analyzer/f6-route-u"
-leaf fn 19 "vs.analyzer/accumulator-6"
-leaf fn 20 "vs.analyzer/reader-form-meta-form"
-leaf fn 21 "vs.macros/f6-produce"
-leaf fn 22 "vs.macros/f6-hint"
-leaf fn 23 "vs.macros/f6-combiner-op"
-leaf fn 24 "vs.analyzer/f6-pa-cap!"
-leaf fn 25 "vs.macros/auto-walk-fold"
-leaf fn 26 "vs.macros/f6-descriptor"
-leaf fn 27 "vs.macros/f6-descriptor-u"
-leaf fn 28 "vs.macros/f6-identity-wrap"
-leaf fn 29 "vs.analyzer/accumulator-2"
-leaf fn 30 "vs.analyzer/f1-helpers"
-leaf fn 31 "do"
-leaf fn 32 "identity"
-leaf fn 33 "vs.analyzer/make-list"
+leaf fn 17 "vs.macros/f6-mode"
+leaf fn 18 "VS_F6"
+leaf fn 19 "System/getenv"
+leaf fn 20 "0"
+leaf fn 21 "vs.analyzer/f6-route-u"
+leaf fn 22 "vs.analyzer/accumulator-6"
+leaf fn 23 "vs.analyzer/reader-form-meta-form"
+leaf fn 24 "vs.macros/f6-produce"
+leaf fn 25 "vs.macros/f6-hint"
+leaf fn 26 "vs.macros/f6-combiner-op"
+leaf fn 27 "vs.analyzer/f6-pa-cap!"
+leaf fn 28 "vs.macros/auto-walk-fold"
+leaf fn 29 "vs.macros/f6-descriptor"
+leaf fn 30 "vs.macros/f6-descriptor-u"
+leaf fn 31 "vs.macros/f6-identity-wrap"
+leaf fn 32 "vs.analyzer/accumulator-2"
+leaf fn 33 "vs.analyzer/f1-helpers"
+leaf fn 34 "do"
+leaf fn 35 "identity"
+leaf fn 36 "vs.analyzer/make-list"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/f1-walk-or
+inline vs.macros/f6-on?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

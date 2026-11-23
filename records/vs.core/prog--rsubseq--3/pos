@@ -1,14 +1,14 @@
 == fn
 vs-pos 1 relative
-376 2 2 7 2 27 vs.core/prog-h-sc-up?
-480 2 2 3 4 80
-482 2 3 26 3 64
-496 2 3 5 3 84 vs.core/prog--take-while--2
-498 2 3 65 3 83
-507 2 3 5 3 84 vs.core/prog--take-while--2
-843 2 2 3 4 80
-844 2 4 37 4 55
-853 2 4 21 4 66 vs.core/prog-h-sc-from
-886 2 4 5 4 79 vs.core/prog-h-sc-head
-1237 2 2 3 4 80
-1238 0 0 0 0 0
+b0+11 2 2 7 2 27 vs.core/prog-h-sc-up?
+b0+109 2 2 3 4 80
+b0+111 2 3 26 3 64
+b0+121 2 3 5 3 84 vs.core/prog--take-while--2
+b0+123 2 3 65 3 83
+b0+129 2 3 5 3 84 vs.core/prog--take-while--2
+b0+437 2 2 3 4 80
+b0+438 2 4 37 4 55
+b0+444 2 4 21 4 66 vs.core/prog-h-sc-from
+b0+468 2 4 5 4 79 vs.core/prog-h-sc-head
+b0+792 2 2 3 4 80
+b0+793 0 0 0 0 0

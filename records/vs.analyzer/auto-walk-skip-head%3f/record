@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/auto-walk-skip-head?
 source src/vs/analyzer.vs
-span sha256:4e2c543f2ff72c3a4b954c3c8f283457bc45100fb96a37dd177b7a6488254a93 243
-module fn fn.wasm sha256:2e94bf503c3bcd8217ff3248f950e11f161540f89261d5f87773ddbb9017c187 1577 kind=1
+span sha256:4551e45b027c26269892e9af39c9d428b9cffd4e059e232de8156ce8f54a9aa0 632
+module fn fn.wasm sha256:a34f03fd469979965b455591ffae39a48e4ffe027cd75367c456d1b3c17e8e08 1693 kind=1
 leaf fn 0 "ns"
 leaf fn 1 "values-equal"
 leaf fn 2 "in-ns"
@@ -16,5 +16,6 @@ leaf fn 9 "defmacro"
 leaf fn 10 "quote"
 leaf fn 11 "syntax-quote"
 leaf fn 12 "no-fuse"
+leaf fn 13 "auto-explain"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

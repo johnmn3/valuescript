@@ -1,13 +1,12 @@
 == fn
 vs-pos 1 relative
-341 2 2 12 2 33 vs.jit-wasm/call-self-slot
-357 2 -8 7 -8 23 vs.jit-wasm/w5-hold-mt?
-502 2 -7 5 -1 10
-570 2 2 3 5 35
-572 2 3 9 3 17
-606 2 3 5 5 34
-608 2 4 7 4 38
-621 2 3 5 5 34
-622 2 5 7 5 33 vs.jit-wasm/w5-emit-call
-661 2 3 5 5 34
-662 0 0 0 0 0
+b0+11 2 2 12 2 33 vs.jit-wasm/call-self-slot
+b0+21 2 -8 7 -8 23 vs.jit-wasm/w5-hold-mt?
+b0+225 2 2 3 5 35
+b0+227 2 3 9 3 17
+b0+261 2 3 5 5 34
+b0+263 2 4 7 4 38
+b0+273 2 3 5 5 34
+b0+274 2 -14 13 -14 20 vs.jit-wasm/w5-emit-call
+b0+304 2 3 5 5 34
+b0+305 0 0 0 0 0

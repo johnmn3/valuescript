@@ -1,0 +1,7 @@
+vs-record 1
+name vs.jit-wasm/w5-any-n?
+source src/vs/jit_wasm.vs
+span sha256:fbe8c5c4d3e08ec250bc1ee0331f64b6ba22eadb449a1f501a95f623f19f293a 98
+module fn fn.wasm sha256:73e0967acfdf7008781872d1e6cdbec492cab83e8ea153370aa8af23560249de 592 kind=1
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

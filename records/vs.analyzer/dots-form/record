@@ -2,24 +2,29 @@ vs-record 1
 name vs.analyzer/dots-form
 source src/vs/analyzer.vs
 span sha256:8229a4f9db28a7c0704e150240c31503ecdce9369435af4061e205af1c5bb529 1137
-module fn fn.wasm sha256:83ae187356673a079060f77d6c7993996c1e36f125c8fe532e1c7a6e17f23348 5032 kind=1
+module fn fn.wasm sha256:3fdda52caaa1d0c0861346da2c87e0126e8f426ac867c23b4be15cf2db4ce083 5673 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer-scope/sc-lookup"
-leaf fn 3 "vs.analyzer-scope/bind-scope"
-leaf fn 4 "local"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.analyzer-scope/nsc-name"
-leaf fn 7 "vs."
-leaf fn 8 "vs.analyzer/cljs-lowering?"
-leaf fn 9 "vs.analyzer-scope/class-name-for"
-leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 "vs.analyzer/reader-accum-new"
-leaf fn 12 "vs.analyzer/reader-accum-push"
-leaf fn 13 "vs.analyzer/make-list"
-leaf fn 14 "."
-leaf fn 15 "str"
-leaf fn 16 "vs.analyzer/reader-symbol"
+leaf fn 3 "local"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.analyzer-scope/ns-context-abs"
+leaf fn 6 "nsc: not an NsContext (no NSCTX)"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs."
+leaf fn 10 "vs.analyzer/cljs-lowering?"
+leaf fn 11 "vs.analyzer-scope/nsc-import-get"
+leaf fn 12 "vs.analyzer-scope/dotted-class-name?"
+leaf fn 13 "vs.analyzer-scope/java-implicit-import"
+leaf fn 14 "vs.analyzer-scope/bare-class-name"
+leaf fn 15 "vs.reader-host/sym"
+leaf fn 16 "vs.analyzer/reader-accum-new"
+leaf fn 17 "vs.analyzer/reader-accum-push"
+leaf fn 18 "vs.analyzer/make-list"
+leaf fn 19 "."
+leaf fn 20 "str"
+leaf fn 21 "vs.analyzer/reader-symbol"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
@@ -27,4 +32,4 @@ inline vs.analyzer/form-slice
 inline vs.analyzer/java-class-symbol
 inline vs.analyzer/scope-local
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

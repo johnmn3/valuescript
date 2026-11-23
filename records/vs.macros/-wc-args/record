@@ -1,0 +1,32 @@
+vs-record 1
+name vs.macros/-wc-args
+source src/vs/macros.vs
+span sha256:0495d430786b1cc4c47ff90b3758fbc837247b83ce4845f0d14e5ac51164c041 502
+module fn fn.wasm sha256:749a0214bf3041b1912ce01908be8031cfb8fc2ec25b35238cbe635a3b8146d1 2955 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.form-runtime/isList"
+leaf fn 3 "vs.form-runtime/isVector"
+leaf fn 4 "vs.reader-host/isSet"
+leaf fn 5 "vs.macros/-form-conj"
+leaf fn 6 "vs.macros/-wc-args"
+leaf fn 7 "wc"
+leaf fn 8 "__agg"
+leaf fn 9 "str"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "let"
+leaf fn 12 "vs.reader-host/keyword"
+leaf fn 13 "vs.kernel-collections/reader_accum_new"
+leaf fn 14 "vs.kernel-collections/reader_accum_push"
+leaf fn 15 "vs.form-runtime/makeVector"
+leaf fn 16 "vs.macros/-wc-norm"
+leaf fn 17 "vs.form-runtime/makeList"
+leaf fn 18 "vs.macros/-wc-plug"
+inline vs.macros/-acc-from
+inline vs.macros/-kw
+inline vs.macros/-make-list
+inline vs.macros/-vec3
+inline vs.macros/-wc-atom?
+inline vs.macros/-wc-sym
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,10 +1,8 @@
 == fn
 vs-pos 1 relative
-341 2 2 11 2 23 vs.analyzer-scope/sc-child
-503 2 -95 107 -95 114
-507 2 2 11 2 23 vs.analyzer-scope/sc-child
-1077 2 2 3 4 7
-1079 2 3 25 3 32 vs.analyzer-scope/-sf
-1153 2 3 5 3 40
-1302 2 2 3 4 7
-1305 0 0 0 0 0
+b0+11 2 2 11 2 23 vs.analyzer-scope/sc-child
+b0+726 2 2 3 4 7
+b0+728 2 3 25 3 32 vs.analyzer-scope/-sf
+b0+790 2 3 5 3 40
+b0+939 2 2 3 4 7
+b0+942 0 0 0 0 0

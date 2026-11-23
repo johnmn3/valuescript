@@ -1,39 +1,37 @@
 == fn
 vs-pos 1 relative
-369 2 2 11 2 33 vs.macros/-sym
-385 2 2 3 7 107 vs.macros/-list2
-387 2 3 18 3 50
-396 2 3 9 3 53 vs.macros/-val-eq
-783 2 3 5 7 106
-785 2 4 15 4 26 vs.macros/-sym
-801 2 4 7 4 35 vs.macros/-list2
-803 2 4 27 4 34 vs.macros/-vec0
-812 2 -13 12 -13 24 vs.macros/-truthy?
-821 2 4 27 4 34 vs.macros/-vec0
-1204 2 4 7 4 35 vs.macros/-list2
-1206 2 -11 9 -11 30
-1231 2 4 7 4 35 vs.macros/-list2
-1233 2 -13 7 -13 25
-1242 2 4 7 4 35 vs.macros/-list2
-1423 2 -8 9 -8 59 vs.macros/-list4
-1430 2 4 7 4 35 vs.macros/-list2
-1443 2 -11 9 -11 30
-1512 2 -13 3 -7 53
-1579 2 -11 9 -11 30
-1614 2 4 7 4 35 vs.macros/-list2
-1625 2 3 5 7 106
-1626 2 5 15 5 26 vs.macros/-sym
-1642 2 5 7 7 105 vs.macros/-list3
-1644 2 6 34 6 41 vs.macros/-vec0
-2045 2 5 7 7 105 vs.macros/-list3
-2047 2 7 42 7 54 vs.macros/-sym
-2063 2 7 34 7 104 vs.macros/-list3
-2065 2 7 55 7 71
-2074 2 7 34 7 104 vs.macros/-list3
-2076 2 7 80 7 96 vs.macros/-sym
-2092 2 7 72 7 103 vs.macros/-list2
-2515 2 7 34 7 104 vs.macros/-list3
-2945 2 5 7 7 105 vs.macros/-list3
-3375 2 3 5 7 106
-3376 2 2 3 7 107 vs.macros/-list2
-3797 0 0 0 0 0
+b0+39 2 2 11 2 33 vs.macros/-sym
+b0+49 2 2 3 7 107 vs.macros/-list2
+b0+51 2 3 18 3 50
+b0+57 2 3 9 3 53 vs.macros/-val-eq
+b0+151 2 -100 55 -100 127 vs.macros/-list4
+b0+155 2 3 9 3 53 vs.macros/-val-eq
+b0+441 2 3 5 7 106
+b0+443 2 4 15 4 26 vs.macros/-sym
+b0+453 2 4 7 4 35 vs.macros/-list2
+b0+455 2 4 27 4 34 vs.macros/-vec0
+b0+832 2 4 7 4 35 vs.macros/-list2
+b0+852 2 -8 17 -8 42 vs.macros/-sym
+b0+1050 2 -17 34 -17 72
+b0+1078 2 -9 7 -7 51
+b0+1111 2 -17 34 -17 72
+b0+1203 2 -13 3 -7 53
+b0+1213 2 -17 34 -17 72
+b0+1215 2 -8 17 -8 42 vs.macros/-sym
+b0+1219 2 -23 7 -23 25 vs.macros/-sym
+b0+1223 2 3 5 7 106
+b0+1224 2 5 15 5 26 vs.macros/-sym
+b0+1234 2 5 7 7 105 vs.macros/-list3
+b0+1236 2 6 34 6 41 vs.macros/-vec0
+b0+1613 2 5 7 7 105 vs.macros/-list3
+b0+1615 2 7 42 7 54 vs.macros/-sym
+b0+1625 2 7 34 7 104 vs.macros/-list3
+b0+1627 2 7 55 7 71
+b0+1633 2 7 34 7 104 vs.macros/-list3
+b0+1635 2 7 80 7 96 vs.macros/-sym
+b0+1645 2 7 72 7 103 vs.macros/-list2
+b0+2038 2 7 34 7 104 vs.macros/-list3
+b0+2435 2 5 7 7 105 vs.macros/-list3
+b0+2832 2 3 5 7 106
+b0+2833 2 2 3 7 107 vs.macros/-list2
+b0+3224 0 0 0 0 0

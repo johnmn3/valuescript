@@ -2,25 +2,29 @@ vs-record 1
 name vs.analyzer/f1-verdict!
 source src/vs/analyzer.vs
 span sha256:f1b282cd18fff07344f63b46661b1774e0981dc27b939fc03222433db83f6b6f 450
-module fn fn.wasm sha256:c2c509a4c7ba54541f14c72283726dcbcac1821b94c1cc7dc25428d98d65b62e 2178 kind=1
-leaf fn 0 "vs.analyzer-scope/nsc-name"
-leaf fn 1 "/"
-leaf fn 2 "str"
-leaf fn 3 "vs.analyzer/f1-verdicts"
-leaf fn 4 "lookup-value"
-leaf fn 5 "deref"
-leaf fn 6 "form-count"
-leaf fn 7 "js-nth"
-leaf fn 8 "values-equal"
-leaf fn 9 "identity"
-leaf fn 10 "unknown"
-leaf fn 11 "vs.analyzer/reader-accum-new"
-leaf fn 12 "vs.analyzer/reader-accum-push"
-leaf fn 13 "vs.analyzer/accumulator-2"
-leaf fn 14 "vs.analyzer/make-vector"
-leaf fn 15 "vs.analyzer/make-list"
-leaf fn 16 "reset!"
+module fn fn.wasm sha256:c83dc09bd137cf74f02ce677157d71dba9fe353d46ce6f2eed2b67f02e5f9cbe 2378 kind=1
+leaf fn 0 "vs.analyzer-scope/ns-context-abs"
+leaf fn 1 "nsc: not an NsContext (no NSCTX)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 "/"
+leaf fn 5 "str"
+leaf fn 6 "vs.analyzer/f1-verdicts"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "form-count"
+leaf fn 10 "js-nth"
+leaf fn 11 "values-equal"
+leaf fn 12 "identity"
+leaf fn 13 "unknown"
+leaf fn 14 "vs.analyzer/reader-accum-new"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "vs.analyzer/accumulator-2"
+leaf fn 17 "vs.analyzer/make-vector"
+leaf fn 18 "vs.analyzer/make-list"
+leaf fn 19 "reset!"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/f1-verdict-find
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

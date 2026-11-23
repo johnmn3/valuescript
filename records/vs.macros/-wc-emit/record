@@ -1,0 +1,48 @@
+vs-record 1
+name vs.macros/-wc-emit
+source src/vs/macros.vs
+span sha256:db8bd8a5e23f0b99ae9bad1de160f0ef5ff0cf5dc1f27736fcf9a51096a114b5 2187
+module fn fn.wasm sha256:20d7cd34d2ae98193f9f50638a90be7f578a46f8505b01b4c16971a272888d64 16810 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "let"
+leaf fn 3 "vs.macros/-kw-is?"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "vs.form-runtime/makeList"
+leaf fn 11 "chk"
+leaf fn 12 "if"
+leaf fn 13 "case"
+leaf fn 14 "vs.macros/-wc-emit"
+leaf fn 15 "bail"
+leaf fn 16 "scan"
+leaf fn 17 "q"
+leaf fn 18 "str"
+leaf fn 19 "loop"
+leaf fn 20 "<"
+leaf fn 21 "="
+leaf fn 22 "vs.macros/-wc-u8"
+leaf fn 23 "recur"
+leaf fn 24 "+"
+leaf fn 25 "v"
+leaf fn 26 "d"
+leaf fn 27 "-"
+leaf fn 28 ">="
+leaf fn 29 "<="
+leaf fn 30 "unchecked-add"
+leaf fn 31 "clojure.core"
+leaf fn 32 "unchecked-multiply"
+inline vs.macros/-core-sym
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-vec2
+inline vs.macros/-vec4
+inline vs.macros/-wc-sub
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

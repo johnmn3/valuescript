@@ -1,12 +1,12 @@
 vs-record 1
 name vs.core/prog--gensym--1
 source src/vs/core.vs
-span sha256:3dd7fbbecf7380db93208c254242ff5158ea4e7bc950495291cd7f954cc234bc 96
-module fn fn.wasm sha256:5a67fce4ae2d8df95c86b7abd997bcbdfef0b195ed4604f5bf6a0035ea2e6c74 458 kind=1
+span sha256:71985ce4874a71ca9e73f7a5ef04ef9a3144701e74817b224a7793053780cc36 91
+module fn fn.wasm sha256:81ec1e5d88c5a7bdc07949d986441cbfed7c1e299279e4804e5b59a03382b421 459 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-str1"
-leaf fn 2 "vs.core/rt-gensym-next"
+leaf fn 2 "vs.core/prog-h-gensym-label"
 leaf fn 3 "vs.core/rt-scat"
 leaf fn 4 "vs.core/rt-mksym2"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

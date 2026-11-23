@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--reduce-kv
 source src/vs/core.vs
-span sha256:517d39b0fcec8ba71155425131630a0c500bfdaff66c4c33cfb3f96a513796d4 2210
-module fn fn.wasm sha256:e0c3456bd1b68ad261243152e7ea62b94d2bd01131f1a7ce74a86e7641e4f3e8 4431 kind=1
+span sha256:ddf2bc91a1baea24b2f91a3e705f766cc3ec3d10c4b75a7932aef73c3229db9c 1978
+module fn fn.wasm sha256:72366b8e148033c82bfd1da58987b7cf29d9ec48380b88ed22710b638793f9a8 3647 kind=1
 leaf fn 0 "clojure.lang.IKVReduce"
 leaf fn 1 "kvreduce"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -23,17 +23,16 @@ leaf fn 16 "vs.core/rt-map?"
 leaf fn 17 "vs.core/rt-set?"
 leaf fn 18 "vs.core/rt-typed-kind"
 leaf fn 19 "vs.core/rt-count"
-leaf fn 20 "vs.core/rt-map-keys"
-leaf fn 21 "vs.core/rt-map-vals"
-leaf fn 22 "vs.core/flat-map?"
-leaf fn 23 "vs.core/flat-map-reduce-kv"
-leaf fn 24 "vs.core/prog--seq"
-leaf fn 25 "vs.core/prog--first"
-leaf fn 26 "vs.core/rt-nil"
-leaf fn 27 "vs.core/prog--nth--3"
-leaf fn 28 "vs.core/prog--next"
+leaf fn 20 "vs.core/rt-map-reduce-kv"
+leaf fn 21 "vs.core/flat-map?"
+leaf fn 22 "vs.core/flat-map-reduce-kv"
+leaf fn 23 "vs.core/prog--seq"
+leaf fn 24 "vs.core/prog--first"
+leaf fn 25 "vs.core/rt-nil"
+leaf fn 26 "vs.core/prog--nth--3"
+leaf fn 27 "vs.core/prog--next"
 inline vs.core/prog-h-kv-map?
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-reduced?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

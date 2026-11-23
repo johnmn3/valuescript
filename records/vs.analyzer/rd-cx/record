@@ -2,15 +2,19 @@ vs-record 1
 name vs.analyzer/rd-cx
 source src/vs/analyzer.vs
 span sha256:d404491e019e249ac291e19edbf48f9b494adeb8c3b908cd03d9d96cc71cd685 433
-module fn fn.wasm sha256:c40c34c372d4ca1578982b3d078a615d1b3d6387ede5397a18ed902bdaa21d52 743 kind=1
+module fn fn.wasm sha256:0bc2792a83437be3e7e17da7b07a531a02558b74d99b6d390d8f999a84da784c 943 kind=1
 leaf fn 0 "vs.analyzer/agg-defs"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/reader-accum-new"
 leaf fn 4 "vs.analyzer/make-vector"
-leaf fn 5 "vs.analyzer-scope/nsc-name"
-leaf fn 6 "/"
-leaf fn 7 "str"
-leaf fn 8 "vs.analyzer/accumulator-6"
+leaf fn 5 "vs.analyzer-scope/ns-context-abs"
+leaf fn 6 "nsc: not an NsContext (no NSCTX)"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "/"
+leaf fn 10 "str"
+leaf fn 11 "vs.analyzer/accumulator-6"
+inline vs.analyzer-scope/nsc-name
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

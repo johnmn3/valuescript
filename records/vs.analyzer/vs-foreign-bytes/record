@@ -2,14 +2,14 @@ vs-record 1
 name vs.analyzer/vs-foreign-bytes
 source src/vs/analyzer.vs
 span sha256:af5ee279717274552064c6d60ab756f7f89a73d3d737d64eebf315de7bb2e030 290
-module fn fn.wasm sha256:4aca013c2fbf51623eca8c7ae7373604751ec9bec2ae501aa549609159e7be15 717 kind=1
+module fn fn.wasm sha256:b6186dc235691e989e5c25bcb8c6fa1c3bdef3db0afb3cd6be42e9c6edbaa83a 751 kind=1
 leaf fn 0 "vs.analyzer/rt-slurp"
 leaf fn 1 " "
-leaf fn 2 "vs.analyzer-scope/nsmod-ns"
-leaf fn 3 " \xe2\x80\x94 cannot read \""
-leaf fn 4 "\" (looked from the source's directory and the working directory)"
-leaf fn 5 "str"
-leaf fn 6 "vs.reader/reader-error!"
+leaf fn 2 " \xe2\x80\x94 cannot read \""
+leaf fn 3 "\" (looked from the source's directory and the working directory)"
+leaf fn 4 "str"
+leaf fn 5 "vs.reader/reader-error!"
+inline vs.analyzer-scope/nsmod-ns
 inline vs.analyzer/vs-compile-error!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-test-node
 source src/vs/wasm/backend.vs
 span sha256:b457b6801b562c8d8680aa99c6f579e6435985ce802a444930d9268078336fc9 927
-module fn fn.wasm sha256:b8bbd3fbfe2b85fcde746ee5f4d2aa28a51be152caba0d552ebbcdcf1ea177bb 2425 kind=1
+module fn fn.wasm sha256:1fe0a6cb9fb7ee67b7bf4f64f94d31ba7e7b9136beef30c033a436b7be7cd099 2616 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-rung-test?"
 leaf fn 2 "vs.wasm.backend/d-rung-test"
@@ -10,20 +10,25 @@ leaf fn 3 "vs.jit-wasm/w5-heapclass-test-fusible?"
 leaf fn 4 "vs.wasm.backend/d-emit-heapclass-pred-x"
 leaf fn 5 "vs.compiler-utils/pair-form"
 leaf fn 6 "values-equal"
-leaf fn 7 "vs.jit-wasm/call-core-name"
-leaf fn 8 "="
-leaf fn 9 "not="
-leaf fn 10 "vs.jit-wasm/host-abi"
-leaf fn 11 "vs.jit-wasm/host-call-abi"
-leaf fn 12 "vs.jit-wasm/uni-flag"
-leaf fn 13 "vs.jit-wasm/w5-typename-eq?"
-leaf fn 14 "vs.wasm.backend/d-emit-typename-eq"
-leaf fn 15 "vs.jit-wasm/w5-eq-test-fusible?"
-leaf fn 16 "vs.jit-wasm/-wcnm"
-leaf fn 17 "strict-equal?"
-leaf fn 18 "vs.jit-wasm/w5-eq-test-name-off"
-leaf fn 19 "vs.wasm.backend/d-emit-eq-typekey"
-leaf fn 20 "vs.wasm.backend/d-emit-test-generic"
+leaf fn 7 "args"
+leaf fn 8 "vs.jit-wasm/ir-get"
+leaf fn 9 "vs.jit-wasm/ir-count"
+leaf fn 10 "vs.jit-wasm/-u5-core-name"
+leaf fn 11 "="
+leaf fn 12 "not="
+leaf fn 13 "vs.jit-wasm/host-abi"
+leaf fn 14 "vs.jit-wasm/host-call-abi"
+leaf fn 15 "vs.jit-wasm/uni-flag"
+leaf fn 16 "vs.jit-wasm/w5-typename-eq?"
+leaf fn 17 "vs.wasm.backend/d-emit-typename-eq"
+leaf fn 18 "vs.jit-wasm/w5-eq-test-fusible?"
+leaf fn 19 "vs.jit-wasm/-wcnm"
+leaf fn 20 "strict-equal?"
+leaf fn 21 "vs.jit-wasm/w5-eq-test-name-off"
+leaf fn 22 "vs.wasm.backend/d-emit-eq-typekey"
+leaf fn 23 "vs.wasm.backend/d-emit-test-generic"
+inline vs.jit-wasm/call-core-name
+inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/cx-mb
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

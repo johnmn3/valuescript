@@ -3,7 +3,7 @@ name vs.core/prog-h-xv-node
 source src/vs/core.vs
 span sha256:55f6aa8a24585d19b0c41b3da628207b92f6ddccb4bcab5cc0cab8c435feb69e 230
 module fn fn.wasm sha256:c41e33df828170f20d98ab5b74e8ef13ae533590394fa6d76bef929f6dcfb18e 608 kind=1
-module clo-24b4a05955f66ec7 clo-24b4a05955f66ec7.wasm sha256:1fbfa6b1401fac721ca7909b1f133a575610eba8be68f1ae2e6920da2871e375 353 kind=1 cid=clo-24b4a05955f66ec7 capc=1 argc=0
+module clo-24b4a05955f66ec7 clo-24b4a05955f66ec7.wasm sha256:95f3c078e7f3e8441d7ad2f827c4e482eb4c58203e153f5aa7c8752d3c9b3271 757 kind=1 cid=clo-24b4a05955f66ec7 capc=1 argc=0
 module clo-83c9d462e70f15ad clo-83c9d462e70f15ad.wasm sha256:11215c41c4ef23e9bd3b562b63319cf50ce1c19fe8569e5e17271f5e571080e1 354 kind=1 cid=clo-83c9d462e70f15ad capc=1 argc=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-accpush"
@@ -13,7 +13,14 @@ leaf fn 4 "vs.core/lazy-seq*"
 leaf fn 5 "clo-83c9d462e70f15ad"
 leaf fn 6 "vs.core/rt-nil"
 leaf fn 7 "vs.core/lazy-seq-gen-v"
-leaf clo-24b4a05955f66ec7 0 "vs.core/prog-h-xv-fill"
+leaf clo-24b4a05955f66ec7 0 "vs.core/rt-hof-at"
+leaf clo-24b4a05955f66ec7 1 "false?"
+leaf clo-24b4a05955f66ec7 2 "vs.core/prog-h-xv-pull"
+leaf clo-24b4a05955f66ec7 3 "vs.core/rt-accnew"
+leaf clo-24b4a05955f66ec7 4 "vs.core/rt-accpush"
+leaf clo-24b4a05955f66ec7 5 "vs.core/rt-nil"
+leaf clo-24b4a05955f66ec7 6 "vs.core/prog-h-xv-node"
 leaf clo-83c9d462e70f15ad 0 "vs.core/prog-h-xv-cells"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+inline vs.core/prog-h-xv-fill
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,8 +1,12 @@
 == fn
 vs-pos 1 relative
-369 2 2 7 2 24 vs.macros/sym-named?
-836 2 2 3 2 76 or
-925 2 2 36 2 74
-939 2 2 25 2 75 vs.macros/-val-eq
-1242 2 2 3 2 76 or
-1243 0 0 0 0 0
+b0+11 2 2 7 2 24 vs.macros/sym-named?
+b0+475 2 2 3 2 76 or
+b0+564 2 2 36 2 74
+b0+572 2 2 25 2 75 vs.macros/-val-eq
+b0+808 2 -15 39 -15 54
+b0+865 2 2 25 2 75 vs.macros/-val-eq
+b0+866 2 -18 96 -18 103
+b0+870 2 2 25 2 75 vs.macros/-val-eq
+b0+872 2 2 3 2 76 or
+b0+873 0 0 0 0 0

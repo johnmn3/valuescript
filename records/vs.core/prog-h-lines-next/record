@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/prog-h-lines-next
+source src/vs/core.vs
+span sha256:5b1270a6e07be9854a8da1aea7059638b9f83354ec2fde80cda4a2e7ec4141be 192
+module fn fn.wasm sha256:13800942e22e02209a5b6980b8ae3fad540c2e22902f1ecbc0fae599e9e1f5a5 737 kind=1
+leaf fn 0 "vs.core/rt-nil?"
+leaf fn 1 "vs.core/prog-h-read-line"
+leaf fn 2 "vs.core/rt-stream-ref"
+leaf fn 3 "values-equal"
+leaf fn 4 " vs-invoke"
+leaf fn 5 "vs.core/rt-var-find"
+leaf fn 6 "readLine"
+leaf fn 7 "vs.core/rt-vec0"
+leaf fn 8 "vs.core/rt-call3"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

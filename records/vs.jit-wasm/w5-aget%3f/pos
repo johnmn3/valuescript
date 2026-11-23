@@ -1,27 +1,33 @@
 == fn
 vs-pos 1 relative
-341 2 2 10 2 29
-350 2 2 7 2 32
-384 2 2 3 5 95
-391 2 4 10 4 19 vs.jit-wasm/w5-f3j?
-649 2 -2 5 0 93
-735 2 4 23 4 42 vs.jit-wasm/ir-call-argc
-905 2 4 20 4 45
-916 2 -2 5 0 93
-1002 2 4 61 4 83
-1011 2 4 46 4 84 vs.jit-wasm/w5-aget-name?
-1235 2 -2 5 0 93
-1321 2 4 89 4 102
-1330 2 4 85 4 105
-1341 2 -10 40 -10 100
-1427 2 5 28 5 45 vs.jit-wasm/call-arg
-1484 2 5 10 5 50 vs.jit-wasm/w5-arr-local?
-1775 2 -2 14 -2 31 vs.jit-wasm/w5-rung-op
-1861 2 5 63 5 89
-1874 2 5 54 5 90 vs.jit-wasm/-vcount
-2382 2 5 51 5 93
-2393 2 -2 14 -2 31 vs.jit-wasm/w5-rung-op
-2397 2 -10 40 -10 100
-2401 2 -2 5 0 93
-2413 2 2 3 5 95
-2414 0 0 0 0 0
+b0+11 2 2 10 2 29
+b0+17 2 2 7 2 32
+b0+51 2 2 3 6 95
+b0+58 2 4 10 4 19 vs.jit-wasm/w5-f3j?
+b0+292 2 -1 7 0 92 and
+b0+378 2 4 23 4 42 vs.jit-wasm/ir-call-argc
+b0+539 2 4 20 4 45
+b0+547 2 -1 7 0 92 and
+b0+549 2 -10 86 -10 98 vs.jit-wasm/w5-rung-simple?
+b0+633 2 4 61 4 83
+b0+639 2 4 46 4 84 vs.jit-wasm/w5-aget-name?
+b0+845 2 -10 86 -10 98 vs.jit-wasm/w5-rung-simple?
+b0+931 2 4 89 4 102
+b0+937 2 4 85 4 105
+b0+945 2 -10 86 -10 98 vs.jit-wasm/w5-rung-simple?
+b0+1031 2 5 13 5 30
+b0+1037 2 5 10 5 33
+b0+1045 2 -10 86 -10 98 vs.jit-wasm/w5-rung-simple?
+b0+1131 2 5 38 5 52
+b0+1135 2 5 34 5 55
+b0+1143 2 -10 86 -10 98 vs.jit-wasm/w5-rung-simple?
+b0+1229 2 6 28 6 45 vs.jit-wasm/call-arg
+b0+1274 2 6 10 6 50 vs.jit-wasm/w5-arr-local?
+b0+1544 2 -10 86 -10 98 vs.jit-wasm/w5-rung-simple?
+b0+1630 2 6 63 6 89
+b0+1640 2 6 54 6 90 vs.jit-wasm/-vcount
+b0+2133 2 6 51 6 93
+b0+2141 2 -10 86 -10 98 vs.jit-wasm/w5-rung-simple?
+b0+2165 2 -1 7 0 92 and
+b0+2169 2 2 3 6 95
+b0+2170 0 0 0 0 0

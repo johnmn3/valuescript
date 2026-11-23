@@ -2,10 +2,10 @@ vs-record 1
 name vs.analyzer/vs-foreign-find
 source src/vs/analyzer.vs
 span sha256:4e9bc0e5d96989045576ed612032514fe61cfed351dd9c02650b041e557d23b9 247
-module fn fn.wasm sha256:ea15aa701cea07505bef2928f2426d990ab8f92989ef0683ae163e25ff45d059 699 kind=1
-leaf fn 0 "vs.analyzer-scope/nsmod-count"
-leaf fn 1 "vs.analyzer-scope/nsmod-at"
-leaf fn 2 "vs.analyzer-scope/nsmod-ns"
-leaf fn 3 "values-equal"
+module fn fn.wasm sha256:08b334c396c8fef9f07fa7ec4aaa89cbcea8036bc8e17f7265c478436b9fca76 903 kind=1
+leaf fn 0 "values-equal"
+inline vs.analyzer-scope/nsmod-at
+inline vs.analyzer-scope/nsmod-count
+inline vs.analyzer-scope/nsmod-ns
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

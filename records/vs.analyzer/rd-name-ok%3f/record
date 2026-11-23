@@ -2,12 +2,14 @@ vs-record 1
 name vs.analyzer/rd-name-ok?
 source src/vs/analyzer.vs
 span sha256:723ccb17e168c1256218d6b74b903948f8b10fe15ccdd0d81f06e923353ac6d2 277
-module fn fn.wasm sha256:941cce1e7bf1f8c50ef439f32382855803b0ddd2d9e083fcd563b82d1d1438d8 923 kind=1
+module fn fn.wasm sha256:8cc5648a049f5cdae5ee2868308c5281d0f41e654f4e7592f05304dad0416c17 920 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 1 "vs.analyzer-scope/nsc-excluded?"
-leaf fn 2 "vs.analyzer-scope/nsc-resolve-refer"
-leaf fn 3 "vs.reader-host/sym"
-leaf fn 4 "vs.analyzer/mx-macro-for-head"
+leaf fn 1 "--vs-exclude/"
+leaf fn 2 "str"
+leaf fn 3 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.analyzer/mx-macro-for-head"
+inline vs.analyzer-scope/nsc-excluded?
 inline vs.analyzer/f6-direct-sym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

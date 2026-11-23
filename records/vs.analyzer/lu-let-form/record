@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-let-form
 source src/vs/analyzer.vs
 span sha256:2b898c2705aeb569db41ee3055bb7af6286e3bd67814ec601027a781c531a0df 3192
-module fn fn.wasm sha256:112e357901d28c36fa64644f5a8452f9f76d8c59d67242ae5477274aed76502e 9179 kind=1
+module fn fn.wasm sha256:7e8ec899a9dae25bf03498bd14ce7ffc2c27d0709a7343b21f58627110757f0a 9224 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "less-than"
@@ -11,29 +11,30 @@ leaf fn 4 "vs.analyzer/mx-gensym-n"
 leaf fn 5 "lookup-value"
 leaf fn 6 "deref"
 leaf fn 7 "reset!"
-leaf fn 8 "vs.analyzer/reader-accum-new"
-leaf fn 9 "&"
-leaf fn 10 "values-equal"
-leaf fn 11 "identity"
-leaf fn 12 "lu__d"
-leaf fn 13 "_"
-leaf fn 14 "str"
-leaf fn 15 "vs.reader-host/sym"
-leaf fn 16 "vs.analyzer/reader-accum-push"
-leaf fn 17 "nth"
-leaf fn 18 "clojure.core"
-leaf fn 19 "vs.analyzer/make-list"
-leaf fn 20 "js-length"
-leaf fn 21 "vs.analyzer/lu-encl"
-leaf fn 22 "vs.analyzer/lu-fresh-form?"
-leaf fn 23 "greater-than"
-leaf fn 24 "vs.analyzer/lu-mentions?"
-leaf fn 25 "vs.analyzer/lu-use"
-leaf fn 26 "vs.analyzer/lu-has-recur?"
-leaf fn 27 "vs.analyzer/lu-push"
-leaf fn 28 "do"
-leaf fn 29 "vs.analyzer/lu-after"
-leaf fn 30 "vs.analyzer/make-vector"
+leaf fn 8 "vs.analyzer/mx-gensym-tag"
+leaf fn 9 "str"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "&"
+leaf fn 12 "values-equal"
+leaf fn 13 "identity"
+leaf fn 14 "lu__d"
+leaf fn 15 "_"
+leaf fn 16 "vs.reader-host/sym"
+leaf fn 17 "vs.analyzer/reader-accum-push"
+leaf fn 18 "nth"
+leaf fn 19 "clojure.core"
+leaf fn 20 "vs.analyzer/make-list"
+leaf fn 21 "js-length"
+leaf fn 22 "vs.analyzer/lu-encl"
+leaf fn 23 "vs.analyzer/lu-fresh-form?"
+leaf fn 24 "greater-than"
+leaf fn 25 "vs.analyzer/lu-mentions?"
+leaf fn 26 "vs.analyzer/lu-use"
+leaf fn 27 "vs.analyzer/lu-has-recur?"
+leaf fn 28 "vs.analyzer/lu-push"
+leaf fn 29 "do"
+leaf fn 30 "vs.analyzer/lu-after"
+leaf fn 31 "vs.analyzer/make-vector"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
@@ -48,4 +49,4 @@ inline vs.analyzer/lu-x?
 inline vs.analyzer/mx-acc-onto
 inline vs.analyzer/mx-next-n
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

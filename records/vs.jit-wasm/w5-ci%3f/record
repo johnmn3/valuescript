@@ -1,0 +1,54 @@
+vs-record 1
+name vs.jit-wasm/w5-ci?
+source src/vs/jit_wasm.vs
+span sha256:95db4494daab4618c2eb16e720810b4408253fbc04614323e120da5661bc4d24 936
+module fn fn.wasm sha256:866e9664b31b2c36133688767160fef0f3dd87d1178d8f445300bcb4750b84d9 4759 kind=1
+module clo-2c926a3cfac3375e clo-2c926a3cfac3375e.wasm sha256:a09a2fbd7b191212a3bf8b67cd644be6ef711e5d9ab57ce1d5204c7a2d9e70ff 463 kind=1 cid=clo-2c926a3cfac3375e capc=1 argc=1
+module clo-5fb0e0e3e1b6d0d6 clo-5fb0e0e3e1b6d0d6.wasm sha256:6319c1fa36d7d4757125b0014de6565a901880bb85ad21ac0428b2f40a5ea641 462 kind=1 cid=clo-5fb0e0e3e1b6d0d6 capc=1 argc=1
+module clo-279ff0c149911a5e clo-279ff0c149911a5e.wasm sha256:114bfb85e8a17a02a081a0cb6f00d84ea559097051b79060ce38bbc19b60e0ef 439 kind=1 cid=clo-279ff0c149911a5e capc=1 argc=1
+module clo-8037d39ad36971f2 clo-8037d39ad36971f2.wasm sha256:16789d14e511ea3a660adbbc5e44be097bde9314aa798d1622e6a5f444d13957 357 kind=1 cid=clo-8037d39ad36971f2 capc=1 argc=1
+leaf fn 0 "values-equal"
+leaf fn 1 "test"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w5-ci?"
+leaf fn 4 "then"
+leaf fn 5 "else"
+leaf fn 6 "clo-2c926a3cfac3375e"
+leaf fn 7 "make-fn-value"
+leaf fn 8 "forms"
+leaf fn 9 "vs.jit-wasm/ir-count"
+leaf fn 10 "vs.jit-wasm/w5-sc-numeric-call?"
+leaf fn 11 "vs.jit-wasm/uni-callee-name"
+leaf fn 12 "vs.jit-wasm/w5-rung-opname"
+leaf fn 13 "greater-or-equal"
+leaf fn 14 "less-or-equal"
+leaf fn 15 "clo-5fb0e0e3e1b6d0d6"
+leaf fn 16 "args"
+leaf fn 17 "clo-279ff0c149911a5e"
+leaf fn 18 "bindings"
+leaf fn 19 "body"
+leaf fn 20 "clo-8037d39ad36971f2"
+leaf fn 21 "vs.jit-wasm/-ir-node-block?"
+leaf fn 22 "vs.jit-wasm/-ir-slab-get"
+leaf clo-2c926a3cfac3375e 0 "forms"
+leaf clo-2c926a3cfac3375e 1 "vs.jit-wasm/ir-get"
+leaf clo-5fb0e0e3e1b6d0d6 0 "args"
+leaf clo-5fb0e0e3e1b6d0d6 1 "vs.jit-wasm/ir-get"
+leaf clo-279ff0c149911a5e 0 "bindings"
+leaf clo-279ff0c149911a5e 1 "vs.jit-wasm/ir-get"
+leaf clo-8037d39ad36971f2 0 "vs.jit-wasm/w5-recur-arg"
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/nbinds
+inline vs.jit-wasm/recur-argc
+inline vs.jit-wasm/w5-any-n?
+inline vs.jit-wasm/w5-mem-op?
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

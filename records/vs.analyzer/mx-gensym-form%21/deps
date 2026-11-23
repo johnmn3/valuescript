@@ -1,0 +1,9 @@
+bit-and
+reset!
+str
+vs.analyzer/mx-gensym-n
+vs.analyzer/mx-gensym-tag
+vs.analyzer/vs-form-to-string
+vs.core/prog-h-gensym-form!
+vs.core/rt-str-hash32
+vs.macros/defn-core

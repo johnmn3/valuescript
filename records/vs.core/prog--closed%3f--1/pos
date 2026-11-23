@@ -1,15 +1,15 @@
 == fn
 vs-pos 1 relative
-341 2 2 7 2 25 vs.core/prog-h-stream?
-552 2 2 3 4 11
-554 2 3 36 3 58 vs.core/prog-h-stream-cell
-576 2 3 28 3 129
-578 2 3 64 3 86 vs.core/-atom-or-volatile?
-764 2 3 60 3 128
-766 2 3 87 3 110
-775 2 3 60 3 128
-776 2 3 111 3 127
-785 2 3 60 3 128
-786 2 3 5 3 130 vs.core/prog-h-stream-closed?
-817 2 2 3 4 11
-823 0 0 0 0 0
+b0+11 2 2 7 2 25 vs.core/prog-h-stream?
+b0+203 2 2 3 4 11
+b0+205 2 3 36 3 58 vs.core/prog-h-stream-cell
+b0+217 2 3 28 3 129
+b0+219 2 3 64 3 86 vs.core/-atom-or-volatile?
+b0+399 2 3 60 3 128
+b0+401 2 3 87 3 110
+b0+407 2 3 60 3 128
+b0+408 2 3 111 3 127
+b0+414 2 3 60 3 128
+b0+415 2 3 5 3 130 vs.core/prog-h-stream-closed?
+b0+433 2 2 3 4 11
+b0+439 0 0 0 0 0

@@ -1,20 +1,20 @@
 == fn
 vs-pos 1 relative
-348 2 -6 28 -6 74 vs.wasm.backend/w6k-s
-395 2 4 3 10 29
-397 2 5 5 10 28
-402 2 5 28 5 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
-478 2 6 11 10 27
-493 2 6 42 6 74 vs.wasm.backend/d-w6k-emit-lo-eq
-980 2 6 11 10 27
-982 2 8 17 10 26
-997 2 8 48 8 80 vs.wasm.backend/d-w6k-emit-lo-eq
-1484 2 9 51 9 117
-1489 2 9 91 9 116 vs.wasm.backend/unbox-f64-inline-form
-1519 2 9 51 9 117
-1526 2 -2 23 -2 119 vs.wasm.backend/call-fi
-1533 2 9 23 9 119 vs.wasm.backend/call-fi
-1557 2 8 17 10 26
-1568 2 6 11 10 27
-1575 2 5 5 10 28
-1582 0 0 0 0 0
+b0+11 2 4 11 4 21 vs.wasm.backend/w6k-s
+b0+43 2 4 3 10 29
+b0+45 2 5 5 10 28
+b0+47 2 5 28 5 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
+b0+99 2 6 11 10 27
+b0+105 2 6 42 6 74 vs.wasm.backend/d-w6k-emit-lo-eq
+b0+550 2 6 11 10 27
+b0+552 2 8 17 10 26
+b0+558 2 8 48 8 80 vs.wasm.backend/d-w6k-emit-lo-eq
+b0+1003 2 9 51 9 117
+b0+1005 2 9 91 9 116 vs.wasm.backend/unbox-f64-inline-form
+b0+1023 2 9 51 9 117
+b0+1027 2 -6 5 -1 58
+b0+1031 2 9 23 9 119 vs.wasm.backend/call-fi
+b0+1049 2 8 17 10 26
+b0+1057 2 6 11 10 27
+b0+1061 2 5 5 10 28
+b0+1065 0 0 0 0 0

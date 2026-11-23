@@ -1,0 +1,34 @@
+vs-record 1
+name vs.jit-wasm/w5-rel-free?
+source src/vs/jit_wasm.vs
+span sha256:ad849d8057dbd7080f2b0cab46ccddfbc2ebdc3aabd75fe0062088c3f5248cc4 634
+module fn fn.wasm sha256:539c364ba7a5417c595fc0e0f06d70df8c55129cfe7f9bf1ddd806f3e73d08e2 2430 kind=1
+module clo-5fb0e0e3e1b6d0d6 clo-5fb0e0e3e1b6d0d6.wasm sha256:6319c1fa36d7d4757125b0014de6565a901880bb85ad21ac0428b2f40a5ea641 462 kind=1 cid=clo-5fb0e0e3e1b6d0d6 capc=1 argc=1
+module clo-1e510c53d3dc4d7b clo-1e510c53d3dc4d7b.wasm sha256:8d54a68e61f968879f6a7cf465f095788126e9fad5ae2665d1f09cf9966310c4 450 kind=1 cid=clo-1e510c53d3dc4d7b capc=0 argc=1
+leaf fn 0 "values-equal"
+leaf fn 1 "test"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w5-rel-free?"
+leaf fn 4 "then"
+leaf fn 5 "else"
+leaf fn 6 "vs.jit-wasm/w5-ah-numeric-callee?"
+leaf fn 7 "vs.jit-wasm/uni-callee-name"
+leaf fn 8 "aget"
+leaf fn 9 "clojure.core/aget"
+leaf fn 10 "vs.core/aget"
+leaf fn 11 "clo-5fb0e0e3e1b6d0d6"
+leaf fn 12 "clo-1e510c53d3dc4d7b"
+leaf fn 13 "args"
+leaf fn 14 "vs.jit-wasm/ir-count"
+leaf clo-5fb0e0e3e1b6d0d6 0 "args"
+leaf clo-5fb0e0e3e1b6d0d6 1 "vs.jit-wasm/ir-get"
+leaf clo-1e510c53d3dc4d7b 0 "vs.jit-wasm/w5-rel-free?"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/w5-aget-name?
+inline vs.jit-wasm/w5-any-n?
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

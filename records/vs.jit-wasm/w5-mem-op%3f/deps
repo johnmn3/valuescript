@@ -1,0 +1,6 @@
+<=
+>=
+vs.jit-wasm/w5-rung-op
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

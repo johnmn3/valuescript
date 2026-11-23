@@ -2,13 +2,18 @@ vs-record 1
 name vs.analyzer/vs-foreign-analyze
 source src/vs/analyzer.vs
 span sha256:dcb51bd6d3a8b787d7e8d1db2c3a56794fd9d24c080fa4b7a926e7c5d19fd71d 391
-module fn fn.wasm sha256:758d373520f427749457f57a9aa4cd5c7cffb97b0193afb2cfe61673a887b311 854 kind=1
-leaf fn 0 "vs.analyzer-scope/nsmod-ns"
-leaf fn 1 "vs.analyzer-scope/nsc-new"
-leaf fn 2 "js-nth"
-leaf fn 3 "form-count"
-leaf fn 4 "vs.analyzer-scope/nsmod-set-bound!"
-leaf fn 5 "vs.analyzer/vs-analyze"
-leaf fn 6 "vs.analyzer/accumulator-push"
+module fn fn.wasm sha256:67b0f85feedd1355443ff7e43304df935ee7a1829fffdde3e7121e4e840a0949 1587 kind=1
+leaf fn 0 "vs.analyzer-scope/-NSCTX-TK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.analyzer-scope/frame-create"
+leaf fn 3 "user"
+leaf fn 4 "js-nth"
+leaf fn 5 "form-count"
+leaf fn 6 "vs.core/rt-drop-own"
+leaf fn 7 "vs.analyzer/vs-analyze"
+leaf fn 8 "vs.analyzer/accumulator-push"
+inline vs.analyzer-scope/nsc-new
+inline vs.analyzer-scope/nsmod-ns
+inline vs.analyzer-scope/nsmod-set-bound!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-325 2 -151 89 -151 111
-334 2 2 3 2 73
-341 0 0 0 0 0
+b0+11 2 -11 53 -11 82 vs.analyzer-scope/nsc-wit-modules
+b0+143 2 2 3 2 73 vs.analyzer-scope/nsmod-count
+b0+310 0 0 0 0 0

@@ -13,6 +13,7 @@ vs.analyzer/auto-kw-normalize
 vs.analyzer/make-list
 vs.analyzer/mx-acc-from
 vs.analyzer/mx-expand
+vs.analyzer/mx-gensym-form!
 vs.analyzer/mx-macro-for-head
 vs.analyzer/rt-loc-macro
 vs.macros/and-core

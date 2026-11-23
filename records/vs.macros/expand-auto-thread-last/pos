@@ -1,11 +1,9 @@
 == fn
 vs-pos 1 relative
-345 2 2 18 2 50
-358 2 2 3 2 56 vs.macros/path-thread
-360 2 -29 11 -29 34 vs.macros/-group-par-prefix
-399 2 -12 20 -12 69 vs.macros/arr-push
-432 2 -11 20 -11 27 vs.macros/-vec0
-434 2 -14 20 -14 27
-440 2 -11 20 -11 27 vs.macros/-vec0
-545 2 -29 11 -29 34 vs.macros/-group-par-prefix
-546 0 0 0 0 0
+b0+15 2 2 18 2 50
+b0+25 2 2 3 2 56 vs.macros/path-thread
+b0+35 2 -12 20 -12 69 vs.macros/arr-push
+b0+63 2 -14 20 -14 27
+b0+96 2 -14 35 -14 54 vs.macros/arr-push
+b0+203 2 -12 20 -12 69 vs.macros/arr-push
+b0+204 0 0 0 0 0

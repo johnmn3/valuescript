@@ -2,14 +2,17 @@ vs-record 1
 name vs.wasm.backend/d-emit-str-operand
 source src/vs/wasm/backend.vs
 span sha256:7477802f63a0f7a3500738302f18242067fc5be9657d508f633cc1ce6f11f625 225
-module fn fn.wasm sha256:a0f18d6cb2b0ee564d3940495efd63114b146f040a6ffb68607338055db2990c 776 kind=1
-leaf fn 0 "vs.jit-wasm/w2-str-lit?"
-leaf fn 1 "vs.wasm.backend/d-interned"
-leaf fn 2 "vs.jit-wasm/w5-rung-type?"
-leaf fn 3 "vs.wasm.backend/d-emit-rung"
-leaf fn 4 "vs.compiler-utils/pair"
-leaf fn 5 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 6 "vs.compiler-utils/pair-form"
+module fn fn.wasm sha256:a1ae91d81baf4e4c342799f1487ee267646e28c6edd8e638440bd08b9df4a08b 1167 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "kind"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.wasm.backend/d-interned"
+leaf fn 4 "vs.jit-wasm/w5-rung-type?"
+leaf fn 5 "vs.wasm.backend/d-emit-rung"
+leaf fn 6 "vs.compiler-utils/pair"
+leaf fn 7 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 8 "vs.compiler-utils/pair-form"
+inline vs.jit-wasm/w2-str-lit?
 inline vs.wasm.backend/d-emit-as
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

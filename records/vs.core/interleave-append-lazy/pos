@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-376 2 8 5 12 79
-388 2 7 3 12 80 vs.core/vs-lazy-seq
-399 0 0 0 0 0
+b0+11 2 8 5 12 79
+b0+19 2 7 3 12 80 vs.core/vs-lazy-seq
+b0+27 0 0 0 0 0

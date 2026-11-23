@@ -1,0 +1,11 @@
++
+<
+bit-and
+bit-shift-right
+vs.core/prog-h-hof-xfstep
+vs.core/prog-h-reduced?
+vs.core/prog-h-xv-full?
+vs.core/prog-h-xv-park
+vs.core/rt-hof-at
+vs.core/rt-hof-len
+vs.macros/defn-core

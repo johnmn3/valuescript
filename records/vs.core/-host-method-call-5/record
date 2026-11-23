@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/-host-method-call-5
 source src/vs/core.vs
 span sha256:489ca5c3368f916381bc202707e07d3de581961ea7cc34454df8659d83f59c9f 88
+order 1000002
 module fn fn.wasm sha256:0778044f97abe399de1162c2a83d7ed979e18755dd04d6315f8e6b94635a7ad0 550 kind=1
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "."
@@ -11,6 +12,5 @@ leaf fn 4 "5"
 leaf fn 5 " arguments in a standalone program"
 leaf fn 6 "vs.core/prog-h-throwable"
 leaf fn 7 "throw-error"
-inline vs.core/-host-method-miss
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

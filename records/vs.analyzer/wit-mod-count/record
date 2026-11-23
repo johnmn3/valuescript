@@ -2,8 +2,13 @@ vs-record 1
 name vs.analyzer/wit-mod-count
 source src/vs/analyzer.vs
 span sha256:ce4623e4f494d125be675c3e230e6bfa4152268c2732c63cbded44b2a5c592ce 98
-module fn fn.wasm sha256:7b56244070dee3c715a2caf7d88b0a1519b1b4b0bf4f4ca9585dc3ca9a21f7a0 403 kind=1
-leaf fn 0 "vs.analyzer-scope/nsc-wit-modules"
-leaf fn 1 "vs.analyzer-scope/nsmod-count"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+module fn fn.wasm sha256:7f1cf70ad52d51ca0fb9f26f7c2fdb66be9f8f32e6349f44fe6fbeabb77892da 762 kind=1
+leaf fn 0 "vs.analyzer-scope/ns-context-abs"
+leaf fn 1 "nsc: not an NsContext (no NSCTX)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 "values-equal"
+inline vs.analyzer-scope/nsc-wit-modules
+inline vs.analyzer-scope/nsmod-count
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

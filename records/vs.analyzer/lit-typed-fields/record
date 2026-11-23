@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/lit-typed-fields
 source src/vs/analyzer.vs
-span sha256:b5d6f45e5ec80e1546a5c31670119d6e3dc7bcd528afdaabe73e6d9b27c703cb 1954
-module fn fn.wasm sha256:5f4306759db5b760bbf148f4eda2857cf714e232b66e3d50349c01124009f18d 2147 kind=1
+span sha256:e72bb509e375b4271cf2db8ee0b2496b34ec4d00b817afe34b62e1bd1ec850fc 1544
+module fn fn.wasm sha256:0438bfdbabde6cc89fe9d59785d8bb051d6f6d98f0413eb7ec808a35cd2c2783 2133 kind=1
 leaf fn 0 "vs.analyzer/leg-fields"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -14,5 +14,6 @@ leaf fn 7 "vs.analyzer/reader-accum-push"
 leaf fn 8 "vs.analyzer/make-vector"
 leaf fn 9 "vs.analyzer/lit-hints-of"
 leaf fn 10 "vs.macros/-leg-layout"
+leaf fn 11 "vs.analyzer/vs-kw-text"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,20 +2,21 @@ vs-record 1
 name vs.core/prog-h-tuple-lit4
 source src/vs/core.vs
 span sha256:6aec6081ae6819278cc78e97b3a8e8d44fd4d32271edceee1d821da0f0bc5d51 405
-module fn fn.wasm sha256:ab018e35d738c7e479591f7f14db653435bf2ffbff5cebbbf3cc90a96d280e37 2576 kind=1
+module fn fn.wasm sha256:a7f1588551e19180b2000c6ad059273ec6a69300f17a34eb236117d7eb23fdb8 3334 kind=1
 leaf fn 0 "vs.core/rt-nkind"
 leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-vec0"
-leaf fn 3 "vs.core/rt-vconj-lin"
-leaf fn 4 "vs.core/prog-h-tup-key"
-leaf fn 5 "vs.core/rt-var-find"
-leaf fn 6 "vs.core/rt-nil?"
-leaf fn 7 "vs.core/prog-h-tuple-shape"
-leaf fn 8 "vs.core/rt-struct-alloc-t"
-leaf fn 9 "vs.core/rt-struct-set-mut"
+leaf fn 2 "vs.core/rt-long?"
+leaf fn 3 "vs.core/rt-vec0"
+leaf fn 4 "vs.core/rt-vconj-lin"
+leaf fn 5 "vs.core/prog-h-tup-key"
+leaf fn 6 "vs.core/rt-var-find"
+leaf fn 7 "vs.core/rt-nil?"
+leaf fn 8 "vs.core/prog-h-tuple-shape"
+leaf fn 9 "vs.core/rt-struct-alloc-t"
+leaf fn 10 "vs.core/rt-struct-set-mut"
 inline vs.core/prog--vector--4
 inline vs.core/prog-h-tup-class
 inline vs.core/prog-h-tup-join
 inline vs.core/prog-h-tup-new
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

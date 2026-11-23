@@ -1,11 +1,13 @@
 vs-record 1
 name vs.analyzer/mx-next-n
 source src/vs/analyzer.vs
-span sha256:1611e112119267aa5a924548c2ec0c80a714148aa5614c79f7c4e39887267361 90
-module fn fn.wasm sha256:1dfeb5da3d1a088ead288273d67c8c3b6b67bca878cf23d34ebefc90446a62a9 497 kind=1
+span sha256:246922de55530ff33212abb533368d942bd744fd50606798967952ec68316ee6 118
+module fn fn.wasm sha256:aa88c2eef0e2aaa214d6425b3fa9930039aaaac1e93fefcfa1db39aec73ed1b7 553 kind=1
 leaf fn 0 "vs.analyzer/mx-gensym-n"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "reset!"
+leaf fn 4 "vs.analyzer/mx-gensym-tag"
+leaf fn 5 "str"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

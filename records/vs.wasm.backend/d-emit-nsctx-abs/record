@@ -2,16 +2,21 @@ vs-record 1
 name vs.wasm.backend/d-emit-nsctx-abs
 source src/vs/wasm/backend.vs
 span sha256:2386678456d8503cd619f203b42ed8c6626c0d3ae3a56971c6db62d6d7dcd8c1 315
-module fn fn.wasm sha256:be82d290cc6f3997ad969a0f0f82a35f1b87cc225fd12528656c3326f30cc578 701 kind=1
-leaf fn 0 "vs.wasm.backend/d-host-operand-c"
-leaf fn 1 "vs.compiler-utils/dsl-list1"
-leaf fn 2 "vs.jit-wasm/uni-nsctx-abs-off"
-leaf fn 3 "vs.jit-wasm/wu-fi-d1"
-leaf fn 4 "vs.compiler-utils/form-conj"
-leaf fn 5 "vs.wasm.backend/callee"
-leaf fn 6 "vs.compiler-utils/dsl-list*"
-leaf fn 7 "vs.wasm.backend/unbox-int-form"
+module fn fn.wasm sha256:607656ab232b033f00bb486b5b84cbe09d3e0725b57aaadac7a4ec13a9c8f14a 766 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 3 "vs.compiler-utils/dsl-list1"
+leaf fn 4 "ns-context-abs"
+leaf fn 5 "vs.jit-wasm/wasm-intern-str"
+leaf fn 6 "vs.jit-wasm/wu-fi-d1"
+leaf fn 7 "vs.compiler-utils/form-conj"
+leaf fn 8 "vs.wasm.backend/callee"
+leaf fn 9 "vs.compiler-utils/dsl-list*"
+leaf fn 10 "vs.wasm.backend/unbox-int-form"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/uni-nsctx-abs-off
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

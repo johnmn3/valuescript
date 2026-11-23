@@ -1,16 +1,12 @@
 == fn
 vs-pos 1 relative
-341 2 1 20 1 37 vs.jit-wasm/-w6co-slab
-496 2 -5 9 -5 18
-500 2 1 20 1 37 vs.jit-wasm/-w6co-slab
-501 2 -2 18 -2 29
-510 2 1 20 1 37 vs.jit-wasm/-w6co-slab
-523 2 -191 38 -191 51 vs.jit-wasm/ir-count
-567 2 1 20 1 37 vs.jit-wasm/-w6co-slab
-621 2 -114 42 -114 59 vs.jit-wasm/ir-type-key
-646 2 1 20 1 37 vs.jit-wasm/-w6co-slab
-768 2 -3 11 -3 34
-781 2 1 20 1 37 vs.jit-wasm/-w6co-slab
-783 2 -5 9 -5 18
-892 2 1 20 1 37 vs.jit-wasm/-w6co-slab
-916 0 0 0 0 0
+b0+11 2 1 20 1 37 vs.jit-wasm/-w6co-slab
+b0+160 2 -5 9 -5 18
+b0+164 2 1 20 1 37 vs.jit-wasm/-w6co-slab
+b0+165 2 -2 18 -2 29
+b0+171 2 1 20 1 37 vs.jit-wasm/-w6co-slab
+b0+420 2 -3 11 -3 34
+b0+430 2 1 20 1 37 vs.jit-wasm/-w6co-slab
+b0+432 2 -5 9 -5 18
+b0+532 2 1 20 1 37 vs.jit-wasm/-w6co-slab
+b0+553 0 0 0 0 0

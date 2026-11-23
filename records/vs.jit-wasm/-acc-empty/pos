@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-327 2 1 38 1 63 vs.jit-wasm/-acc-data-new
-600 2 1 21 1 66 vs.jit-wasm/-acc-handle-new
-814 0 0 0 0 0
+b0+11 2 1 38 1 63 vs.jit-wasm/-acc-data-new
+b0+269 2 1 21 1 66 vs.jit-wasm/-acc-handle-new
+b0+474 0 0 0 0 0

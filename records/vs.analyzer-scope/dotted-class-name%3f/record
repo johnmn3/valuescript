@@ -2,16 +2,16 @@ vs-record 1
 name vs.analyzer-scope/dotted-class-name?
 source src/vs/analyzer_scope.vs
 span sha256:0a6f3b1123a9c5cdf197ba741b7b1e858dba03ff9661d78807595166c46f5c48 141
-module fn fn.wasm sha256:78c75168874b530181b8ec4d1cdd76a1cd56ad4cc7ff0c7f28527961ccd4aff5 1430 kind=1
+module fn fn.wasm sha256:4867a59e79d2c273a3f815b76e864a2e0676accc177667e8599518018217f19b 1420 kind=1
 leaf fn 0 "subs"
 leaf fn 1 "."
 leaf fn 2 "values-equal"
 leaf fn 3 "greater-than"
 leaf fn 4 "less-than"
-leaf fn 5 "vs.analyzer-scope/char-code-at-0"
+leaf fn 5 "vs.core/char-code-at-0"
 leaf fn 6 "greater-or-equal"
 leaf fn 7 "less-or-equal"
 inline vs.analyzer-scope/-last-dot
 inline vs.analyzer-scope/upper-initial?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

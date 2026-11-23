@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-374 2 2 23 2 42 vs.core/prog-h-taps-place
-393 2 3 5 7 17
-403 2 2 3 7 18
-410 0 0 0 0 0
+b0+9 2 2 23 2 42 vs.core/prog-h-taps-place
+b0+19 2 3 5 7 17
+b0+25 2 2 3 7 18
+b0+29 0 0 0 0 0

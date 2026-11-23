@@ -1,14 +1,14 @@
 == fn
 vs-pos 1 relative
-341 2 -1 13 -1 38 vs.core/prog-h-thread-providers
-430 2 4 3 9 29
-432 2 5 9 5 30
-519 2 5 5 8 64
-521 2 6 7 6 31 vs.core/prog-h-worker-handle
-596 2 5 5 8 64
-597 2 7 14 8 62 vs.core/prog-h-throwable
-640 2 5 5 8 64
-648 2 4 3 9 29
-649 2 9 5 9 28 vs.core/prog--thread-future
-1075 2 4 3 9 29
-1076 0 0 0 0 0
+b0+11 2 4 7 4 18
+b0+97 2 4 3 9 29
+b0+99 2 5 9 5 30
+b0+183 2 5 5 8 64
+b0+185 2 6 7 6 31 vs.core/prog-h-worker-handle
+b0+223 2 5 5 8 64
+b0+224 2 7 14 8 62 vs.core/prog-h-throwable
+b0+244 2 5 5 8 64
+b0+249 2 4 3 9 29
+b0+250 2 9 5 9 28 vs.core/prog--thread-future
+b0+625 2 4 3 9 29
+b0+626 0 0 0 0 0

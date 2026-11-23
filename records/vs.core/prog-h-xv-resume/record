@@ -1,0 +1,20 @@
+vs-record 1
+name vs.core/prog-h-xv-resume
+source src/vs/core.vs
+span sha256:7071fea9732eae1de1b97b98d1b09eee61724dae6403e104ea7fd215ab24b98a 1046
+module fn fn.wasm sha256:9d2133eba4cbc306222b916b09a1839616e72c138c109030a1c8094544f71d7a 2376 kind=1
+leaf fn 0 "vs.core/rt-hof-len"
+leaf fn 1 "vs.core/rt-seqat"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-acc-set"
+leaf fn 5 "quot"
+leaf fn 6 "vs.core/rt-nil"
+leaf fn 7 "vs.core/rt-hof-at"
+leaf fn 8 "vs.core/prog-h-xv-cat-seq"
+leaf fn 9 "vs.core/prog-h-xv-cat-ix"
+leaf fn 10 "vs.core/prog-h-hof-xfdone"
+inline vs.core/prog-h-reduced?
+inline vs.core/prog-h-xv-park
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

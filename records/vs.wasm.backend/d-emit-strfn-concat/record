@@ -2,17 +2,20 @@ vs-record 1
 name vs.wasm.backend/d-emit-strfn-concat
 source src/vs/wasm/backend.vs
 span sha256:1cc1e8b0a7dc5a97dffcad2431803d51d97a4b7cda40d08c64fbdae59d153065 469
-module fn fn.wasm sha256:13764da0134bbc9e53855080ac264f7ef86fe6291701bd02ea0af85408cf2d67 1177 kind=1
+module fn fn.wasm sha256:94658a0f5fc099b4b90720f818498c1a644e7cf34625eba7228fa8f99e108d43 1237 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/str-fi"
-leaf fn 2 "vs.wasm.backend/d-host-operand-c"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.wasm.backend/d-emit-strfn-concat"
-leaf fn 5 "vs.compiler-utils/dsl-list2"
-leaf fn 6 "vs.wasm.backend/callee"
-leaf fn 7 "vs.compiler-utils/dsl-list*"
+leaf fn 2 "args"
+leaf fn 3 "vs.jit-wasm/ir-get"
+leaf fn 4 "vs.wasm.backend/d-host-operand-c"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.wasm.backend/d-emit-strfn-concat"
+leaf fn 7 "vs.compiler-utils/dsl-list2"
+leaf fn 8 "vs.wasm.backend/callee"
+leaf fn 9 "vs.compiler-utils/dsl-list*"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

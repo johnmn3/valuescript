@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-loaded?
 source src/vs/analyzer.vs
 span sha256:57fbee54b1f2de197c0b6825f600ce7ac2f0b7f26f52309e620c1d8d96deee4d 278
-module fn fn.wasm sha256:5bfcf3c0820a66dd64cbb4810cf0e8483915a73bf2fe8c3d903215e915cd4020 1400 kind=1
+module fn fn.wasm sha256:66f7b9aefe2e6b446fde62ef09130715f5be1fe1f727a058ec55177d71a284c0 1979 kind=1
 leaf fn 0 "clojure.core"
 leaf fn 1 "values-equal"
 leaf fn 2 "user"
@@ -10,6 +10,10 @@ leaf fn 3 "vs.analyzer-scope/carried-publics"
 leaf fn 4 "vs."
 leaf fn 5 "java."
 leaf fn 6 "javax."
-leaf fn 7 "vs.analyzer-scope/nsc-registered"
+leaf fn 7 "vs.analyzer-scope/ns-registry"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "vs.analyzer-scope/nsc-name"
+inline vs.analyzer-scope/nsc-registered
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

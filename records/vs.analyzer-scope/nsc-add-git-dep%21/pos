@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
-366 2 2 3 2 117
-374 2 2 57 2 69 vs.analyzer-scope/-nsmod-new
-397 2 2 44 2 90 vs.analyzer-scope/-nsmod-mid!
-813 2 2 91 2 116 vs.analyzer-scope/-git-pin
-1253 2 2 3 2 117
-1307 0 0 0 0 0
+b0+11 2 2 3 2 117
+b0+19 2 2 57 2 69 vs.analyzer-scope/-nsmod-new
+b0+33 2 2 44 2 90 vs.analyzer-scope/-nsmod-mid!
+b0+449 2 2 91 2 116 vs.analyzer-scope/-git-pin
+b0+889 2 2 3 2 117
+b0+940 0 0 0 0 0

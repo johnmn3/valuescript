@@ -2,20 +2,24 @@ vs-record 1
 name vs.analyzer/agg-census-binders
 source src/vs/analyzer.vs
 span sha256:667b3286dec453e3036c0164ed4b0ad7e6a7434bece43e9506d1e1d3b3ea470a 917
-module fn fn.wasm sha256:37707b3d703a9fead44e49d45666a5061c298627b06d7a4f616d7f326d54970d 3958 kind=1
+module fn fn.wasm sha256:df76e601cfba9169a2bdb8131fbb062ef208deea0495aa7f718348bba015a245 4284 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer-scope/nsc-name"
-leaf fn 3 "/"
-leaf fn 4 "str"
-leaf fn 5 "\x02:binder"
-leaf fn 6 "vs.analyzer/accumulator-5"
-leaf fn 7 "vs.analyzer/make-vector"
-leaf fn 8 "vs.analyzer/reader-accum-new"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "values-equal"
-leaf fn 11 "var"
+leaf fn 2 "vs.analyzer-scope/ns-context-abs"
+leaf fn 3 "nsc: not an NsContext (no NSCTX)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "/"
+leaf fn 7 "str"
+leaf fn 8 "\x02:binder"
+leaf fn 9 "vs.analyzer/accumulator-5"
+leaf fn 10 "vs.analyzer/make-vector"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "values-equal"
+leaf fn 14 "var"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/agg-census-var-sym
 inline vs.analyzer/agg-vec-append
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

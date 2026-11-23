@@ -16,7 +16,7 @@ vs.jit-wasm/w5-emit-as
 vs.jit-wasm/w5-emit-hold
 vs.jit-wasm/w5-emit-rel-all
 vs.jit-wasm/w5-emit-sc-close-all
-vs.jit-wasm/w5-emit-sc-open
+vs.jit-wasm/w5-emit-sc-open-for
 vs.jit-wasm/w5-emit-typed
 vs.jit-wasm/w5-env-put
 vs.jit-wasm/w5-hold-scalar-node?

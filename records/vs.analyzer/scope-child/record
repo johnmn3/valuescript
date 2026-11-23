@@ -2,7 +2,14 @@ vs-record 1
 name vs.analyzer/scope-child
 source src/vs/analyzer.vs
 span sha256:f1699987923cff48727522fd2d122e5541ea66f0fd7e355a0e522a84a4da1bf3 53
-module fn fn.wasm sha256:bf41ecdfed5627f9ad8a6c0387a39624c9a53b66acf34ba5dc855e03b9894936 357 kind=1
-leaf fn 0 "vs.analyzer-scope/sc-child"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+module fn fn.wasm sha256:4d62f111cb17c6cf035bf72357c764103e641b80120dadeed94b1763e3c76419 1242 kind=1
+leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
+leaf fn 1 "sc: not a Scope (no SFRAME)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 "vs.analyzer-scope/-SFRAME-TK"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.analyzer-scope/frame-create"
+inline vs.analyzer-scope/sc-child
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

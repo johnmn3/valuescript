@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-text-rewrite
 source src/vs/analyzer.vs
 span sha256:ba34ec469c6a73452ed2937b794d87ba40d15dd5a14d4aca081cce50a9575736 1063
-module fn fn.wasm sha256:075a8af2846f9658aaf1a6e6f18ab47201657d1f67660d31f39b82ae430d8f8f 6172 kind=1
+module fn fn.wasm sha256:75f6140c750049b1da780ed0edb70c4e6a7d48ddbdd8eab739b30e5b77640e81 6396 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 2 "fn"
@@ -11,19 +11,19 @@ leaf fn 4 "defn-"
 leaf fn 5 "let"
 leaf fn 6 "vs.analyzer/rd-ok4?"
 leaf fn 7 "loop"
-leaf fn 8 "vs.analyzer-scope/nsc-excluded?"
-leaf fn 9 "vs.analyzer-scope/nsc-resolve-refer"
-leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 "vs.analyzer/mx-macro-for-head"
-leaf fn 12 "vs.analyzer/rd-forms"
-leaf fn 13 "lookup-value"
-leaf fn 14 "deref"
-leaf fn 15 "count"
-leaf fn 16 "nth"
-leaf fn 17 "vs.analyzer/rd-reads?"
-leaf fn 18 "text def "
-leaf fn 19 ": read eagerly (an earlier form may read the name, or the name is taken)"
-leaf fn 20 "str"
+leaf fn 8 "--vs-exclude/"
+leaf fn 9 "str"
+leaf fn 10 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "vs.analyzer/mx-macro-for-head"
+leaf fn 13 "vs.analyzer/rd-forms"
+leaf fn 14 "lookup-value"
+leaf fn 15 "deref"
+leaf fn 16 "count"
+leaf fn 17 "nth"
+leaf fn 18 "vs.analyzer/rd-reads?"
+leaf fn 19 "text def "
+leaf fn 20 ": read eagerly (an earlier form may read the name, or the name is taken)"
 leaf fn 21 "vs.analyzer/rd-trace-mode"
 leaf fn 22 "values-equal"
 leaf fn 23 "VS_ROW_TRACE"
@@ -42,17 +42,21 @@ leaf fn 35 " let="
 leaf fn 36 " loop="
 leaf fn 37 " reader="
 leaf fn 38 "vs.analyzer/rd-earlier-reader-desc"
-leaf fn 39 "vs.analyzer-scope/nsc-name"
-leaf fn 40 "text"
-leaf fn 41 "vs.analyzer/accumulator-3"
-leaf fn 42 "vs.analyzer/make-vector"
-leaf fn 43 "vs.analyzer/rd-record-e!"
-leaf fn 44 "vs.analyzer/rd-slurp-arm"
-leaf fn 45 ": deferred"
+leaf fn 39 "vs.analyzer-scope/ns-context-abs"
+leaf fn 40 "nsc: not an NsContext (no NSCTX)"
+leaf fn 41 "ex-info"
+leaf fn 42 "throw-error"
+leaf fn 43 "text"
+leaf fn 44 "vs.analyzer/accumulator-3"
+leaf fn 45 "vs.analyzer/make-vector"
+leaf fn 46 "vs.analyzer/rd-record-e!"
+leaf fn 47 "vs.analyzer/rd-slurp-arm"
+leaf fn 48 ": deferred"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/rd-binders-ok?
 inline vs.analyzer/rd-earlier-reads?
 inline vs.analyzer/rd-name-ok?
 inline vs.analyzer/rd-record!
 inline vs.analyzer/rd-trace!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

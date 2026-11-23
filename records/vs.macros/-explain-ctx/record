@@ -1,0 +1,24 @@
+vs-record 1
+name vs.macros/-explain-ctx
+source src/vs/macros.vs
+span sha256:155cc7d284967ccb584d98b01aaeb44fc418c0e4a2dba4736419284cf2107287 523
+module fn fn.wasm sha256:540e4b900408c666516057a6e16f659a25c114f06c3ea3ef95b95979545d6ba9 4540 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-last-segment"
+leaf fn 3 "vs.form-runtime/formCount"
+leaf fn 4 "reduce"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "values-equal"
+leaf fn 7 "transduce"
+leaf fn 8 "into"
+leaf fn 9 "mapv"
+leaf fn 10 "filterv"
+leaf fn 11 "greater-or-equal"
+leaf fn 12 "run!"
+leaf fn 13 "run"
+leaf fn 14 "doseq"
+inline vs.macros/-form-head-name
+inline vs.macros/-val-eq
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

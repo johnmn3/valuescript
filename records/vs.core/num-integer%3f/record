@@ -2,8 +2,9 @@ vs-record 1
 name vs.core/num-integer?
 source src/vs/core.vs
 span sha256:00a23978a1c93c05a9ac3d2ef49af0b1fb1b47aa190c1cac8388d788ee877803 72
+order 1000003
 module fn fn.wasm sha256:0790cbdc38e459f36924f0d52f80211f4ee740ee6490b504a0d064e5d5b7cd97 493 kind=1
 leaf fn 0 "vs.core/rt-nkind"
 leaf fn 1 "values-equal"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

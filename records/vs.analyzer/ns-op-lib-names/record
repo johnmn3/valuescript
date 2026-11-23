@@ -2,13 +2,16 @@ vs-record 1
 name vs.analyzer/ns-op-lib-names
 source src/vs/analyzer.vs
 span sha256:8e0648c8440730686912e5231df795b30dc12f1bfe3e1393fde2bf476b2442fa 629
-module fn fn.wasm sha256:1a9c7f96c28ecabb8171e4cb0851e7f398d473b59733c8ee286749a2ebfa0ce8 1228 kind=1
+module fn fn.wasm sha256:11d3bc8bcc6b8efcdcd39b2e5503ed9ae6fba021b79c43de217e968bd42fca91 2042 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer-scope/quoted-form"
-leaf fn 3 "vs.analyzer/ns-op-spec-names"
-leaf fn 4 "count"
-leaf fn 5 "nth"
-leaf fn 6 "conj"
+leaf fn 2 "scope-form-count"
+leaf fn 3 "values-equal"
+leaf fn 4 "quote"
+leaf fn 5 "vs.analyzer/ns-op-spec-names"
+leaf fn 6 "count"
+leaf fn 7 "nth"
+leaf fn 8 "conj"
+inline vs.analyzer-scope/quoted-form
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

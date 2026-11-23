@@ -1,39 +1,39 @@
 == fn
 vs-pos 1 relative
-369 2 2 11 2 44
-378 2 2 3 20 50
-380 2 3 12 3 24 vs.macros/-sym
-396 2 2 3 20 50
-398 2 4 13 4 63
-415 2 2 3 20 50
-417 2 5 14 12 38
-422 2 6 25 6 32 vs.macros/-acc0
-429 2 5 14 12 38
-450 2 7 20 7 27
-483 2 7 16 12 37
-485 2 8 25 8 32
-491 2 11 44 11 81
-542 2 11 65 11 80
-600 2 11 44 11 81
-607 2 10 36 11 82 vs.macros/-list4
-1093 2 9 25 11 83 vs.macros/-acc-push
-1106 2 7 16 12 37
-1129 2 12 18 12 36 vs.macros/-acc-push
-1148 2 7 16 12 37
-1149 2 5 14 12 38
-1150 2 2 3 20 50
-1152 2 13 35 13 47 vs.macros/-sym
-1168 2 13 28 19 73 vs.macros/-acc2
-1170 2 15 61 16 91
-1187 2 15 54 19 70 vs.macros/-acc5
-1189 2 17 67 18 85
-1203 2 17 61 18 86 vs.macros/-sym
-1218 2 15 54 19 70 vs.macros/-acc5
-1274 2 15 42 19 71 vs.macros/-make-list
-1668 2 14 35 19 72 vs.macros/-vec2
-2089 2 13 28 19 73 vs.macros/-acc2
-2116 2 13 17 20 48 vs.macros/-acc-into
-2118 2 20 28 20 47 vs.macros/-make-vector
-2510 2 13 17 20 48 vs.macros/-acc-into
-2694 2 13 5 20 49 vs.macros/-make-list
-3088 0 0 0 0 0
+b0+39 2 2 11 2 44
+b0+45 2 2 3 20 50
+b0+47 2 3 12 3 24 vs.macros/-sym
+b0+57 2 2 3 20 50
+b0+59 2 4 13 4 63
+b0+67 2 2 3 20 50
+b0+69 2 5 14 12 38
+b0+74 2 6 25 6 32 vs.macros/-acc0
+b0+78 2 5 14 12 38
+b0+99 2 7 20 7 27
+b0+132 2 7 16 12 37
+b0+134 2 8 25 8 32
+b0+140 2 11 44 11 81
+b0+191 2 11 65 11 80
+b0+246 2 11 44 11 81
+b0+250 2 10 36 11 82 vs.macros/-list4
+b0+700 2 9 25 11 83 vs.macros/-acc-push
+b0+710 2 7 16 12 37
+b0+733 2 12 18 12 36 vs.macros/-acc-push
+b0+749 2 7 16 12 37
+b0+750 2 5 14 12 38
+b0+751 2 2 3 20 50
+b0+753 2 13 35 13 47 vs.macros/-sym
+b0+763 2 13 28 19 73 vs.macros/-acc2
+b0+765 2 15 61 16 91
+b0+773 2 15 54 19 70 vs.macros/-acc5
+b0+775 2 17 67 18 85
+b0+783 2 17 61 18 86 vs.macros/-sym
+b0+795 2 15 54 19 70 vs.macros/-acc5
+b0+833 2 15 42 19 71 vs.macros/-make-list
+b0+1206 2 14 35 19 72 vs.macros/-vec2
+b0+1597 2 13 28 19 73 vs.macros/-acc2
+b0+1615 2 13 17 20 48 vs.macros/-acc-into
+b0+1617 2 20 28 20 47 vs.macros/-make-vector
+b0+1988 2 13 17 20 48 vs.macros/-acc-into
+b0+2163 2 13 5 20 49 vs.macros/-make-list
+b0+2536 0 0 0 0 0

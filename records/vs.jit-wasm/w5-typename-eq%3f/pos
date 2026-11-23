@@ -1,19 +1,19 @@
 == fn
 vs-pos 1 relative
-327 2 2 12 2 29 vs.jit-wasm/call-arg
-384 2 2 3 5 58
-386 2 3 12 3 29 vs.jit-wasm/call-arg
-443 2 2 3 5 58
-445 2 4 14 4 37 vs.jit-wasm/w5-tk-operand?
-1094 2 4 9 4 56 and
-1180 2 4 41 4 52
-1189 2 4 38 4 55
-1200 2 4 9 4 56 and
-1204 2 4 5 5 57 or
-1293 2 5 14 5 37 vs.jit-wasm/w5-tk-operand?
-1942 2 5 9 5 56 and
-2028 2 5 41 5 52
-2037 2 5 38 5 55
-2048 2 5 9 5 56 and
-2052 2 4 5 5 57 or
-2053 0 0 0 0 0
+b0+11 2 2 12 2 29 vs.jit-wasm/call-arg
+b0+56 2 2 3 5 58
+b0+58 2 3 12 3 29 vs.jit-wasm/call-arg
+b0+103 2 2 3 5 58
+b0+105 2 4 14 4 37 vs.jit-wasm/w5-tk-operand?
+b0+721 2 4 9 4 56 and
+b0+807 2 4 41 4 52
+b0+813 2 4 38 4 55
+b0+821 2 4 9 4 56 and
+b0+825 2 4 5 5 57 or
+b0+914 2 5 14 5 37 vs.jit-wasm/w5-tk-operand?
+b0+1530 2 5 9 5 56 and
+b0+1616 2 5 41 5 52
+b0+1622 2 5 38 5 55
+b0+1630 2 5 9 5 56 and
+b0+1634 2 4 5 5 57 or
+b0+1635 0 0 0 0 0

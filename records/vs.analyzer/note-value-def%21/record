@@ -2,15 +2,20 @@ vs-record 1
 name vs.analyzer/note-value-def!
 source src/vs/analyzer.vs
 span sha256:51b4fd6f408c862c0d6a3dd1ad69a93a3e60cbff13d6741a9997ba46bc8fbd18 317
-module fn fn.wasm sha256:369bab4631acb83bfebba26a4910293a9c18d0152c58c179d7eed959c9f8db8f 1219 kind=1
+module fn fn.wasm sha256:39c57ca30692f7ced269cefa590a9b4810ca0dd9ba0cfc55652d0cf7cf48ef05 1662 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/purity-fn-form?"
-leaf fn 4 "vs.analyzer-scope/nsc-name"
-leaf fn 5 "vs."
-leaf fn 6 "--vs-value/"
-leaf fn 7 "str"
-leaf fn 8 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 4 "vs.analyzer-scope/ns-context-abs"
+leaf fn 5 "nsc: not an NsContext (no NSCTX)"
+leaf fn 6 "ex-info"
+leaf fn 7 "throw-error"
+leaf fn 8 "vs."
+leaf fn 9 "--vs-value/"
+leaf fn 10 "str"
+leaf fn 11 "vs.analyzer-scope/-nameset-add"
+inline vs.analyzer-scope/nsc-add-def!
+inline vs.analyzer-scope/nsc-name
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

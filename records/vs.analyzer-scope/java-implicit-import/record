@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer-scope/java-implicit-import
 source src/vs/analyzer_scope.vs
 span sha256:815a9442f3e5f7db017c874775ac1e57bfb6dcfc9ead0e91f711f2e301ed2a3f 340
-module fn fn.wasm sha256:2ae52e49c4b3c1f0a89ad916732339bc9190005a3ad89b24353cdfa44bd811a5 1851 kind=1
-leaf fn 0 "vs.analyzer-scope/char-code-at-0"
+module fn fn.wasm sha256:c75e0f7e6f3728a881a4b7d02904fba489d12bf822f2452c592f6ec6c92f412c 1841 kind=1
+leaf fn 0 "vs.core/char-code-at-0"
 leaf fn 1 "greater-or-equal"
 leaf fn 2 "less-or-equal"
 leaf fn 3 "BigInteger"
@@ -21,4 +21,4 @@ leaf fn 14 "java.lang."
 leaf fn 15 "str"
 inline vs.analyzer-scope/upper-initial?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

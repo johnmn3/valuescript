@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/prog-h-xv-cat-ix
+source src/vs/core.vs
+span sha256:f624beb864a09adc2ddf98fb244662f4469725c99785c082255147ea9798e3b5 403
+module fn fn.wasm sha256:8b2f3a707cc94fb103c074b529840a505dbfb38884ba9ee8004181ba71821e5e 1673 kind=1
+leaf fn 0 "vs.core/rt-hof-len"
+leaf fn 1 "vs.core/rt-hof-at"
+leaf fn 2 "vs.core/prog-h-hof-xfstep"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "vs.core/rt-acc-set"
+inline vs.core/prog-h-reduced?
+inline vs.core/prog-h-xv-full?
+inline vs.core/prog-h-xv-park
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

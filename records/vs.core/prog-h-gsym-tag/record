@@ -1,0 +1,13 @@
+vs-record 1
+name vs.core/prog-h-gsym-tag
+source src/vs/core.vs
+span sha256:7602bed7e0a11ded0748d51ff28c537949d588be74518e6e1e09126fa67babe1 146
+module fn fn.wasm sha256:088d676c9bcd14ac79870d10d444190dc88608243ab32a9f632a281215a823fe 580 kind=1
+leaf fn 0 " vs-gensym-tag"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/rt-atom-new"
+leaf fn 5 "vs.core/rt-var-put-absent!"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

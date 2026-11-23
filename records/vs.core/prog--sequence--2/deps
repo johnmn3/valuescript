@@ -2,6 +2,7 @@ vs.core/prog-h-hof-stages
 vs.core/prog-h-xf-plain?
 vs.core/prog-h-xf-run
 vs.core/prog-h-xf-stepfn
+vs.core/prog-h-xv-cells!
 vs.core/prog-h-xv-cursor
 vs.core/prog-h-xv-rb
 vs.core/prog-h-xv-start

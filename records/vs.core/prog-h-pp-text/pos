@@ -1,12 +1,12 @@
 == fn
 vs-pos 1 relative
-345 2 2 11 2 22
-352 2 2 3 4 38
-354 2 3 23 3 57
-356 2 3 40 3 54 vs.core/prog-h-pp-st
-511 2 3 23 3 57
-522 2 3 5 3 67 vs.core/prog-h-pp-render
-936 2 2 3 4 38
-937 2 4 23 4 36
-946 2 4 5 4 37 vs.core/prog-h-misc-join
-1683 0 0 0 0 0
+b0+15 2 2 11 2 22
+b0+19 2 2 3 4 38
+b0+21 2 3 23 3 57
+b0+23 2 3 40 3 54 vs.core/prog-h-pp-st
+b0+163 2 3 23 3 57
+b0+171 2 3 5 3 67 vs.core/prog-h-pp-render
+b0+564 2 2 3 4 38
+b0+565 2 4 23 4 36
+b0+571 2 4 5 4 37 vs.core/prog-h-misc-join
+b0+1281 0 0 0 0 0

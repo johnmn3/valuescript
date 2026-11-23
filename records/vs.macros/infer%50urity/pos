@@ -1,28 +1,47 @@
 == fn
 vs-pos 1 relative
-345 2 2 25 2 39 vs.macros/-truthy?
-805 2 2 20 2 74 and
-891 2 2 50 2 72 vs.macros/-js-get
-1233 2 2 40 2 73 vs.macros/-truthy?
-1695 2 2 20 2 74 and
-1779 2 2 16 4 34
-1781 2 3 18 3 40 vs.macros/-js-get
-2123 2 2 16 4 34
-2124 2 4 18 4 33 vs.macros/-empty-locals
-2412 2 -55 19 -55 54
-2479 2 4 18 4 33 vs.macros/-empty-locals
-2525 2 2 16 4 34
-2526 2 2 3 6 38
-2528 2 5 19 5 33 vs.macros/-truthy?
-2672 2 -49 25 -49 52 vs.macros/-val-eq
-2987 2 5 19 5 33 vs.macros/-truthy?
-3068 2 5 15 5 60
-3070 2 5 34 5 55 vs.macros/-js-get
-3209 2 -39 29 -15 57 vs.macros/-truthy?
-3213 2 5 34 5 55 vs.macros/-js-get
-3214 2 -5 18 -5 40
-3411 2 5 34 5 55 vs.macros/-js-get
-3412 2 5 15 5 60
-3418 2 2 3 6 38
-3420 2 6 5 6 37
-3433 0 0 0 0 0
+b0+15 2 2 25 2 39 vs.macros/-truthy?
+b0+98 2 -38 62 -38 88 vs.macros/-val-eq
+b0+123 2 2 25 2 39 vs.macros/-truthy?
+b0+161 2 -19 56 -19 114
+b0+165 2 2 25 2 39 vs.macros/-truthy?
+b0+179 2 -34 41 -34 73
+b0+181 2 2 25 2 39 vs.macros/-truthy?
+b0+251 2 -39 62 -39 88 vs.macros/-val-eq
+b0+255 2 2 25 2 39 vs.macros/-truthy?
+b0+276 2 -43 61 -43 87 vs.macros/-val-eq
+b0+278 2 2 25 2 39 vs.macros/-truthy?
+b0+460 2 2 20 2 74 and
+b0+546 2 -63 11 -63 33
+b0+629 2 -39 37 -39 61 vs.macros/-val-eq
+b0+680 2 -63 11 -63 33
+b0+882 2 2 40 2 73 vs.macros/-truthy?
+b0+1173 2 -19 85 -19 99
+b0+1178 2 -39 33 -37 118 or
+b0+1185 2 2 40 2 73 vs.macros/-truthy?
+b0+1256 2 -33 35 -33 77
+b0+1281 2 -33 49 -33 63
+b0+1293 2 -38 37 -38 61 vs.macros/-val-eq
+b0+1305 2 -33 49 -33 63
+b0+1306 2 -33 35 -33 77
+b0+1308 2 2 40 2 73 vs.macros/-truthy?
+b0+1329 2 2 20 2 74 and
+b0+1413 2 2 16 4 34
+b0+1415 2 3 18 3 40 vs.macros/-js-get
+b0+1751 2 2 16 4 34
+b0+1752 2 4 18 4 33 vs.macros/-empty-locals
+b0+2129 2 2 16 4 34
+b0+2130 2 2 3 6 38
+b0+2132 2 -37 37 -37 63 vs.macros/-truthy?
+b0+2160 2 -39 89 -39 119 vs.macros/-val-eq
+b0+2165 2 -37 37 -37 63 vs.macros/-truthy?
+b0+2657 2 5 15 5 60
+b0+2659 2 5 34 5 55 vs.macros/-js-get
+b0+2798 2 -5 18 -5 40
+b0+2802 2 5 34 5 55 vs.macros/-js-get
+b0+2803 2 -2 13 -2 46
+b0+2994 2 5 34 5 55 vs.macros/-js-get
+b0+2995 2 5 15 5 60
+b0+3001 2 2 3 6 38
+b0+3003 2 6 5 6 37
+b0+3013 0 0 0 0 0

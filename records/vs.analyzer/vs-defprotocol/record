@@ -2,12 +2,16 @@ vs-record 1
 name vs.analyzer/vs-defprotocol
 source src/vs/analyzer.vs
 span sha256:144073e48dfd4e441602875e74957567b75560d909cb0c960c7f3a5c7e791bce 500
-module fn fn.wasm sha256:1854271dbe9e267ee8a13e97a09a8809918c37a300ea62a8b0c2e4afa4a11a38 809 kind=1
+module fn fn.wasm sha256:a07315b435e9304bb76ea17a354ac0899a9547c10137f73e56ebc8eedb58378e 1009 kind=1
 leaf fn 0 "js-nth"
-leaf fn 1 "vs.analyzer-scope/nsc-name"
-leaf fn 2 "/"
-leaf fn 3 "str"
-leaf fn 4 "vs.macros/expand-defprotocol-leg"
-leaf fn 5 "vs.analyzer/vs-analyze"
+leaf fn 1 "vs.analyzer-scope/ns-context-abs"
+leaf fn 2 "nsc: not an NsContext (no NSCTX)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "/"
+leaf fn 6 "str"
+leaf fn 7 "vs.macros/expand-defprotocol-leg"
+leaf fn 8 "vs.analyzer/vs-analyze"
+inline vs.analyzer-scope/nsc-name
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

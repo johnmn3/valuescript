@@ -1,21 +1,21 @@
 == fn
 vs-pos 1 relative
-345 2 2 3 2 55
-358 0 0 0 0 0
-359 2 3 11 3 30 vs.jit-wasm/ir-set-count
-380 2 3 3 8 27
-382 2 4 5 8 26
-393 2 5 13 5 20
-426 2 5 7 8 25 when
-428 2 6 34 6 51 vs.jit-wasm/set-item
-486 2 6 9 6 56 vs.jit-wasm/w6-emit-host-operand
-505 2 5 7 8 25 when
-506 2 -13 16 -13 23
-519 2 5 7 8 25 when
-520 2 8 16 8 23
-532 2 5 7 8 25 when
-553 2 4 5 8 26
-554 0 0 0 0 0
-555 2 9 21 9 34 vs.jit-wasm/uni-set-off
-567 2 9 3 9 46 vs.jit-wasm/w5-emit-dcall
-594 0 0 0 0 0
+b0+15 2 2 3 2 55
+b0+25 0 0 0 0 0
+b0+26 2 3 11 3 30 vs.jit-wasm/ir-set-count
+b0+38 2 3 3 8 27
+b0+40 2 4 5 8 26
+b0+51 2 5 13 5 20
+b0+84 2 5 7 8 25 when
+b0+86 2 6 34 6 51 vs.jit-wasm/set-item
+b0+132 2 6 9 6 56 vs.jit-wasm/w6-emit-host-operand
+b0+148 2 5 7 8 25 when
+b0+149 2 -13 16 -13 23
+b0+159 2 5 7 8 25 when
+b0+160 2 8 16 8 23
+b0+172 2 5 7 8 25 when
+b0+193 2 4 5 8 26
+b0+194 0 0 0 0 0
+b0+195 2 9 21 9 34 vs.jit-wasm/uni-set-off
+b0+201 2 9 3 9 46 vs.jit-wasm/w5-emit-dcall
+b0+222 0 0 0 0 0
