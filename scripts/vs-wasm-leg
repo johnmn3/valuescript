@@ -1076,9 +1076,15 @@ lib_stream_mint() {   # <dir> <windows dir> <k> <pre.vs> <bytes> — runs r0 …
   # built beside its place and moved in whole (two compiles minting at once both end with one); never fails the compile
   local d="$1" lk="$2" k="$3" w j
   mkdir -p "$(dirname "$d")" && w="$(mktemp -d "$d.mint.XXXXXX")" || return 0
+  # each run's p.rec and modules — a run may hold no module (a window of ns forms and declares). MEASURED before (the
+  # cohost boot program, 2026-11-23): `cp … r14/m*.wasm: No such file`, and the stream was never kept
+  local x
   for ((j = 0; j < k; j++)); do
-    mkdir -p "$w/r$j" && cp -al "$lk/r$j/p.rec" "$lk/r$j"/m*.wasm "$w/r$j/" 2>/dev/null \
-      || cp -a "$lk/r$j/p.rec" "$lk/r$j"/m*.wasm "$w/r$j/" || { rm -rf "$w"; return 0; }
+    mkdir -p "$w/r$j" || { rm -rf "$w"; return 0; }
+    for x in "$lk/r$j/p.rec" "$lk/r$j"/m*.wasm; do
+      [ -e "$x" ] || continue
+      ln "$x" "$w/r$j/" 2>/dev/null || cp -a "$x" "$w/r$j/" || { rm -rf "$w"; return 0; }
+    done
     cat "$lk/r$j/p.rec" >> "$w/p.rec"
   done
   printf '%s\n' "$k" > "$w/runs"

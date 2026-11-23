@@ -277,19 +277,35 @@
   (throw (vs.core/prog-h-throwable "java.lang.UnsupportedOperationException"
                                    (str "No JavaScript host on this runtime: " nm " (vs/docs/architecture.md)"))))
 
+;; THE RUNTIME'S NAMESPACE DB (core.vs prog-h-ns-load!'s maps: "aliases" sym -> namespace, "refers" sym -> "ns/name"):
+;; what ns-resolve, ns-refers, ns-aliases and resolve read at run time. The session's own require / refer / alias / use
+;; wrote only the analyzer's context, so a run-time reflection of them answered nothing. MEASURED before
+;; (up1_ns_reflection_test under the REPL, CP17): `(ns-resolve 'user 'st6/upper-case)` after `(require '[clojure.string
+;; :as st6])`, `(ns-refers 'user)` after `(refer 'clojure.string)` or `(require '[clojure.set :refer :all])`, and
+;; `(ns dst.xapp (:use [src.xa]))` over run-time interns — each false or a throw
+(declare publics-of)
+
+(defn- rt-alias! [cur a target]
+  (vs.core/prog-h-ns-create! cur)
+  (vs.core/prog-h-ns-assoc-in! cur "aliases" (fn [al] (assoc al (symbol (str a)) (vs.core/rt-ns-of (str target))))))
+(defn- rt-refers! [cur pairs]
+  (when (seq pairs)
+    (vs.core/prog-h-ns-create! cur)
+    (vs.core/prog-h-ns-assoc-in! cur "refers" (fn [rf] (reduce (fn [m [k q]] (assoc m (symbol (str k)) q)) rf pairs)))))
+
 (defn- require-one [spec]
   (when (js-module-spec? spec) (refuse-js-module (str (nth spec 0))))
   (let [[nm opts] (spec-parts spec)
         nsc (nsc-for (ev/current-ns))]
     (load-ns! nm)
-    (when-let [a (:as opts)] (vs.analyzer-scope/nsc-add-alias! nsc (str a) nm))
-    (let [r (:refer opts)]
-      (cond
-        (= r :all) (doseq [k (keys @ev/globals)]
-                     (when (str/starts-with? k (str nm "/"))
-                       (vs.analyzer-scope/nsc-add-refer! nsc (subs k (inc (count nm))) k)))
-        (sequential? r) (doseq [s r] (vs.analyzer-scope/nsc-add-refer! nsc (str s) (str nm "/" s)))
-        :else nil))))
+    (vs.core/prog-h-ns-create! nm)   ;; a required namespace exists at run time (find-ns, ns-name; c2331)
+    (when-let [a (:as opts)]
+      (vs.analyzer-scope/nsc-add-alias! nsc (str a) nm)
+      (rt-alias! (ev/current-ns) a nm))
+    (let [r (:refer opts)
+          names (cond (= r :all) (seq (publics-of nm)) (sequential? r) (map str r) :else nil)]
+      (doseq [s names] (vs.analyzer-scope/nsc-add-refer! nsc s (str nm "/" s)))
+      (rt-refers! (ev/current-ns) (map (fn [s] [s (str nm "/" s)]) names)))))
 
 (defn- r-require [& specs]
   (doseq [s specs] (when-not (keyword? s) (require-one s)))
@@ -321,7 +337,8 @@
           (when-not (contains? exclude s)
             (when-not (or core? (contains? pubs s))
               (throw (vs.core/prog-h-throwable "java.lang.IllegalAccessError" (str s " does not exist"))))
-            (vs.analyzer-scope/nsc-add-refer! nsc (str (get rename (symbol s) s)) (str nm "/" s)))))
+            (vs.analyzer-scope/nsc-add-refer! nsc (str (get rename (symbol s) s)) (str nm "/" s))
+            (rt-refers! (ev/current-ns) [[(str (get rename (symbol s) s)) (str nm "/" s)]]))))
       nil)))
 
 (defn- r-use [& specs]
@@ -339,6 +356,7 @@
       (throw (vs.core/prog-h-throwable "java.lang.IllegalStateException"
                                        (str "Alias " a " already exists in namespace " (ev/current-ns) ", aliasing " cur))))
     (vs.analyzer-scope/nsc-add-alias! nsc (str a) (str target))
+    (rt-alias! (ev/current-ns) a target)
     nil))
 
 (defn- r-in-ns [sym]
@@ -644,7 +662,15 @@
     (doseq [clause (drop 2 v)]
       (when (and (seq? clause) (= :require (first clause)))
         (doseq [spec (rest clause)]
-          (load-ns! (str (if (vector? spec) (first spec) spec))))))
+          (load-ns! (str (if (vector? spec) (first spec) spec)))))
+      ;; :use — each spec's namespace loaded and its run-time interns referred, :only / :exclude honored, as the
+      ;; compiled ns form's (vs.core/prog-h-use!, analyzer.vs ns-use-op-form; c2327 c2328)
+      (when (and (seq? clause) (= :use (first clause)))
+        (doseq [spec (rest clause)]
+          (let [[tn opts] (spec-parts spec)
+                names (fn [k] (str/join " " (map str (get opts k))))]
+            (load-ns! tn)
+            (when-not (= tn "clojure.core") (vs.core/prog-h-use! nm tn (names :only) (names :exclude)))))))
     nil))
 
 (defn- failed
