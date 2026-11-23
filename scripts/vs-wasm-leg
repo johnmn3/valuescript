@@ -3157,7 +3157,20 @@ compile_session() {
   # (base 0: the macro lane's reading, "p.rec's records are positional"), the translation on a delta stream (the race
   # lineage's, MEASURED 2026-11-08 cohost-vs probes 4-6). Kept on both readings: it costs one walk and fails loudly.
   python3 "$VSROOT/scripts/vs-session-renumber" "$lk/$stem.rec" "$ses" || { session_done "$lk"; return 1; }
-  VS_SOURCEMAP=0 link_stream "$lk" "$stem"; rc=$?
+  # THE SOURCE MAP, attached as a windowed compile attaches it: the session's dump is one run (r0: its p.rec and the
+  # m<j>.wasm the renumber placed, each module's `vs.pos` marks), the prelude's piece map beside the staged prelude.
+  # MEASURED before (lane D4, CP17's dev image): every program THE SESSION compiles — every one that defines a macro —
+  # carried no map (this link ran under VS_SOURCEMAP=0), so the self-test's `user macro breadcrumb` failed; and with the
+  # map attached, a deferred fn definition's module had no marks (boot.vs ses_unit emptied the positions before `emit`
+  # framed it — fixed there). A served stream's run 0 (eve's records: no marks) is the windowed compile's case the tool
+  # refuses (attach_begin's note): that compile keeps no map, as before.
+  if [ -z "${VS_EVE_STREAM_USE:-}" ]; then
+    attach_begin "$lk" "$stem" "$src" "$pre" || { session_done "$lk"; return 1; }
+    link_stream "$lk" "$stem"; rc=$?
+    if [ "$rc" = 0 ] && [ -f "$lk/$stem.wasm" ]; then attach_end "$lk" "$stem" || rc=1; else attach_end "$lk" "$stem" 0; fi
+  else
+    VS_SOURCEMAP=0 link_stream "$lk" "$stem"; rc=$?
+  fi
   # the module's .names goes with it, as the windowed compile's does. MEASURED without it (2026-11-20): `vs mesh` of a
   # session-compiled program — "the thread transform refused", FileNotFoundError on <stem>.names beside the module
   if [ "$rc" = 0 ] && [ -f "$lk/$stem.wasm" ] && [ -f "$lk/$stem.names" ]; then mv -f "$lk/$stem.names" "$(dirname "$src")/$stem.names"; fi
