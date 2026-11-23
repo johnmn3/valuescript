@@ -21036,7 +21036,9 @@
 (defn prog--vector-of--1 [t] (prog-h-vector-of t (rt-nil)))
 (defn prog--vector-of--& [v] (prog-h-vector-of (rt-seqat v 1 0) (prog--subvec--2 v 1)))
 
-;; ══ UP1 FINISH, unit 15 — CLOJURE'S HASH (program-runtime $hash_raw: Murmur3 as clojure.lang.Murmur3 / Util.hasheq) ══
+;; ══ UP1 FINISH, unit 15 — THE HASH ROWS. `hash` is eve's scheme since Merkle Phase 2 (program_runtime.vs $hash_raw:
+;; xxh3-128 of a value's canonical eve.codec bytes, folded to 32 bits), not clojure.lang.Murmur3 — the heading this
+;; replaced still named Murmur3 (stream 8, 2026-11-23; operator: "Yes, eve hashes") ══
 ;; MEASURED before (570ba338): hash-ordered-coll, hash-unordered-coll, mix-collection-hash, hash-combine unresolved;
 ;; (hash "hello") an FNV-1a of its bytes, (hash [1 2 3]) a 31-fold with no Murmur3 mix.
 (defn prog--hash-ordered-coll--1 [coll] (rt-hash-ordered coll))
