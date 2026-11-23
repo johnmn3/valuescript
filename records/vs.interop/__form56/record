@@ -2,7 +2,6 @@ vs-record 1
 name vs.interop/__form56
 source src/vs/interop.vs
 span sha256:5638a9f26cff20188fe9090c3052fd0a2d95dc8d7e05c359d30519d714da6613 50
-order 79
 module meta meta.wasm sha256:3cffe8bddd95202fcea82710368eb6d2757f9fb14ee2c6812db34feaa81f908c 423 kind=0
 leaf meta 0 " vs-nth-method"
 leaf meta 1 "vs.interop/-nth-method"

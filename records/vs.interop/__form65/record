@@ -2,7 +2,6 @@ vs-record 1
 name vs.interop/__form65
 source src/vs/interop.vs
 span sha256:35f2ca6f7d821c6c8dcfbb2ab17e44f5b90f1b57f556e78664b414f4441f819c 107
-order 92
 module meta meta.wasm sha256:80f53da44d08612cb0b5e0071e26ee5d486564d332ee34ccfbfce2b8691fa084 433 kind=0
 leaf meta 0 " vs-jinvoke2"
 leaf meta 1 "clo-3693d33367720bfe"

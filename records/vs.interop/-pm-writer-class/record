@@ -2,39 +2,26 @@ vs-record 1
 name vs.interop/-pm-writer-class
 source src/vs/interop.vs
 span sha256:01cd69ee37fcf8761463920d0fb0af75f4c71b0214e1d7ec090026e60e94ccea 408
-order 120
-module value value.wasm sha256:67f7e03d2a1eff0a96716fe0e927816930ac6a9047f4346a0efadbefc2d0be51 798 kind=2
-module clo-506aef7a72433f7a clo-506aef7a72433f7a.wasm sha256:14c02d67c97975144581631fb3a2ceed8458ecb627a2f0df01bc9f24aea9f1da 495 kind=1 cid=clo-506aef7a72433f7a capc=0 argc=2
-module clo-9cb18682d26ce46f clo-9cb18682d26ce46f.wasm sha256:93eb73f309cbd5ba3be15aabe450f00e208499d8976a522e40975628861147c4 428 kind=1 cid=clo-9cb18682d26ce46f capc=0 argc=1
-module clo-fbc315dde97e9c86 clo-fbc315dde97e9c86.wasm sha256:4dc6ca38298c21e4bf2fe9dfc176a140009795723e42307866839dbfbd2e92ee 329 kind=1 cid=clo-fbc315dde97e9c86 capc=0 argc=1
-leaf value 0 "\x02:super"
-leaf value 1 "\x02:interfaces"
-leaf value 2 "\x02:methods"
-leaf value 3 "java.lang.Object"
-leaf value 4 "-writeStr"
-leaf value 5 "vs.interop/-pm-append"
-leaf value 6 "make-fn-value"
-leaf value 7 "write"
-leaf value 8 "vs.interop/-pm-write"
-leaf value 9 "append"
-leaf value 10 "clo-506aef7a72433f7a"
-leaf value 11 "toString"
-leaf value 12 "clo-9cb18682d26ce46f"
-leaf value 13 "flush"
-leaf value 14 "clo-fbc315dde97e9c86"
-leaf value 15 "close"
-leaf value 16 "vs.core/rt-kvmap-own"
-leaf value 17 "zipmap"
-leaf clo-506aef7a72433f7a 0 "number?"
-leaf clo-506aef7a72433f7a 1 "char"
-leaf clo-506aef7a72433f7a 2 "str"
-leaf clo-506aef7a72433f7a 3 "vs.interop/-pm-append"
-leaf clo-9cb18682d26ce46f 0 "str"
-leaf clo-9cb18682d26ce46f 1 "lookup-value"
-leaf clo-9cb18682d26ce46f 2 "\x02:st"
-leaf clo-9cb18682d26ce46f 3 "get"
-leaf clo-9cb18682d26ce46f 4 "deref"
-leaf clo-9cb18682d26ce46f 5 "\x02:parts"
-leaf clo-9cb18682d26ce46f 6 "apply"
+module value value.wasm sha256:ce26bcf73a5f8897538f4e66926b38b693ef5f6bfe83b1425669eaf866dbfc4d 1020 kind=2
+leaf value 0 "vs.interop/-pm-writer-class"
+leaf value 1 "\x02:super"
+leaf value 2 "\x02:interfaces"
+leaf value 3 "\x02:methods"
+leaf value 4 "java.lang.Object"
+leaf value 5 "-writeStr"
+leaf value 6 "vs.interop/-pm-append"
+leaf value 7 "make-fn-value"
+leaf value 8 "write"
+leaf value 9 "vs.interop/-pm-write"
+leaf value 10 "append"
+leaf value 11 "clo-506aef7a72433f7a"
+leaf value 12 "toString"
+leaf value 13 "clo-9cb18682d26ce46f"
+leaf value 14 "flush"
+leaf value 15 "clo-fbc315dde97e9c86"
+leaf value 16 "close"
+leaf value 17 "vs.core/rt-kvmap-own"
+leaf value 18 "zipmap"
+leaf value 19 "vs.core/rt-def-set!"
 layout value
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.interop/__form87
 source src/vs/interop.vs
 span sha256:f369cdd06bc233299e3a00b3eb972a89e571de1d9900f7cc0f9ab88c134408dc 68
-order 127
 module meta meta.wasm sha256:2d1b81b8cc72dcddbd74039674a934baab641a7e38568a24462e1b640dcf5115 433 kind=0
 leaf meta 0 " vs-pm-write"
 leaf meta 1 "clo-7863716997b52407"

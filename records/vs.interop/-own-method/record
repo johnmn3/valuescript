@@ -2,8 +2,8 @@ vs-record 1
 name vs.interop/-own-method
 source src/vs/interop.vs
 span sha256:537796f991d79be3968fd7a5493316b18c98c81c950e5c60be5c7a75340001a4 370
-order 77
-module fn fn.wasm sha256:080a11350e2db0209b5134e78a3879d647cbab92e51ba31710eb07899aa75357 1506 kind=1
+order 1000090
+module fn fn.wasm sha256:080a11350e2db0209b5134e78a3879d647cbab92e51ba31710eb07899aa75357 1506 kind=1 arity=66
 leaf fn 0 "vs.interop/linearize"
 leaf fn 1 "empty?"
 leaf fn 2 "first"
@@ -19,6 +19,5 @@ leaf fn 11 "vs.interop/registry"
 leaf fn 12 "merge"
 leaf fn 13 "\x02:methods"
 leaf fn 14 "rest"
-inline vs.interop/class-info
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

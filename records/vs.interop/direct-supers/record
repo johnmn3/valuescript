@@ -2,8 +2,8 @@ vs-record 1
 name vs.interop/direct-supers
 source src/vs/interop.vs
 span sha256:e6fda2f8003cc8620ed118d31ad5c9148a596a913fa79ec7eb4d4341fc235cd5 390
-order 25
-module fn fn.wasm sha256:d6473d2ce792e0d790a91ac3c3d1b42051974356dbaad90a369ee3f34a7aa4d4 1483 kind=1
+order 1000051
+module fn fn.wasm sha256:d6473d2ce792e0d790a91ac3c3d1b42051974356dbaad90a369ee3f34a7aa4d4 1483 kind=1 arity=65
 leaf fn 0 "vs.interop/-builtin"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -18,6 +18,5 @@ leaf fn 10 "\x02:super"
 leaf fn 11 "\x02:interfaces"
 leaf fn 12 "vec"
 leaf fn 13 "cons"
-inline vs.interop/class-info
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

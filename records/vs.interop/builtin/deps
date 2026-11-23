@@ -1,6 +1,0 @@
-deref
-nil?
-reset!
-vs.interop/-builtin
-vs.interop/-read-builtin
-vs.macros/defn-core

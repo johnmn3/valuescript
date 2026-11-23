@@ -1,8 +1,0 @@
-get
-map?
-string?
-vs.core/prog-h-struct?
-vs.interop/-typed-host?
-vs.macros/and-core
-vs.macros/defn-core
-vs.macros/or-core

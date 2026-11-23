@@ -2,12 +2,12 @@ vs-record 1
 name vs.interop/class?*
 source src/vs/interop.vs
 span sha256:0daabaa420c5c68a5b9979fda2cb2cf1da84c1bd2ed85306056bce6b08fab0d2 306
-order 15
-module fn fn.wasm sha256:2c08d932ee766e2395ff24a478a11b4ff507c9952d5d11e4d69082294095c72e 505 kind=1
+order 1000041
+module fn fn.wasm sha256:2c08d932ee766e2395ff24a478a11b4ff507c9952d5d11e4d69082294095c72e 505 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
 leaf fn 3 "java.lang.Class"
 leaf fn 4 "values-equal"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,9 +2,10 @@ vs-record 1
 name vs.interop/registry
 source src/vs/interop.vs
 span sha256:d9b675e7d6fd083dbe2aef288dd53b7394a27358dd0a9d02644c84088a1559e7 24
-order 1
-module value value.wasm sha256:128e0f93fb9991b974e51181974d4d72f22f04746fd95d24bc260039592e670a 381 kind=2
-leaf value 0 "vs.core/rt-kvmap-own"
-leaf value 1 "atom"
-layout none
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+module value value.wasm sha256:100f45b658f9f0fea509e1bbb5b4730d12e5175d0e69d5d5531d0b6a291687a2 515 kind=2
+leaf value 0 "vs.interop/registry"
+leaf value 1 "vs.core/rt-kvmap-own"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

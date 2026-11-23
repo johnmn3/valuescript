@@ -2,7 +2,6 @@ vs-record 1
 name vs.interop/__form66
 source src/vs/interop.vs
 span sha256:3bd491c14203ab178e8091d2906281902deac0cd99f38e1ba548acfb09263a2d 90
-order 94
 module meta meta.wasm sha256:848932e476e4f6c16cf222538c7b40b16edbb786b02cc0a39bb719cf4f77a340 436 kind=0
 leaf meta 0 " vs-implements?"
 leaf meta 1 "clo-f66aa7bed540713c"

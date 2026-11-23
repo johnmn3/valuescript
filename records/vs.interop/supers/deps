@@ -1,8 +1,0 @@
-empty?
-get
-map
-set
-vs.interop/class-for
-vs.interop/class?*
-vs.interop/supers-of
-vs.macros/defn-core

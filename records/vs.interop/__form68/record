@@ -2,7 +2,6 @@ vs-record 1
 name vs.interop/__form68
 source src/vs/interop.vs
 span sha256:38892d7847f82eb0d6f7c305a4ffd27a88383c2dcf5adca69dcdf047f3869e00 332
-order 98
 module meta meta.wasm sha256:effd6efb63c81226f372eaf14857e9e5b23efe7c3d512671d1a8643720d043a0 471 kind=0
 leaf meta 0 " vs-jseq"
 leaf meta 1 "clo-2038f3ac7f43acb6"

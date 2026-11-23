@@ -1,6 +1,0 @@
-hash
-nil?
-vs.interop/-object?
-vs.interop/-own-method
-vs.interop/class-name-of
-vs.macros/defn-core

@@ -2,19 +2,16 @@ vs-record 1
 name vs.interop/invoke
 source src/vs/interop.vs
 span sha256:2cc99bd2e484b39618ae1e91476fdad0e41b4d56082b893dbe5d48aa6b0040f7 432
-order 71
-module fn fn.wasm sha256:a3a86ddc6f3e2bc39499dc1c64486fe5317cf8d763e015b28337032a9196ce24 353 kind=1
-module fn.1 fn.1.wasm sha256:a678bd180201104db8fac5d911f20520f1307aee33aea96f9445422f04e0ea6a 357 kind=1
-module fn.2 fn.2.wasm sha256:9652ac10807336688a409702dcdf7d3bb6c87201a810d4be2b697bc130baa7f6 361 kind=1
-module fn.3 fn.3.wasm sha256:3273fabddef4c7457502ce0628cb0a82133d8e467da8e95e47c5e1ecf21091c5 365 kind=1
-module fn.4 fn.4.wasm sha256:cafba0caea309757cdef4a433dd93794bcee5045dd636147eefddec58c2a8300 369 kind=1
-module fn.5 fn.5.wasm sha256:b97c2da3d6439dfea196e136e3b89015fb58209dcdbadb415c889d807446cbc5 414 kind=1 fname=%01vavs.interop%2finvoke
+order 1000084
+module fn fn.wasm sha256:a3a86ddc6f3e2bc39499dc1c64486fe5317cf8d763e015b28337032a9196ce24 353 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:a678bd180201104db8fac5d911f20520f1307aee33aea96f9445422f04e0ea6a 357 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:9652ac10807336688a409702dcdf7d3bb6c87201a810d4be2b697bc130baa7f6 361 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:3273fabddef4c7457502ce0628cb0a82133d8e467da8e95e47c5e1ecf21091c5 365 kind=1 arity=69
+module fn.4 fn.4.wasm sha256:cafba0caea309757cdef4a433dd93794bcee5045dd636147eefddec58c2a8300 369 kind=1 arity=70
 leaf fn 0 "vs.interop/invoke*"
 leaf fn.1 0 "vs.interop/invoke*"
 leaf fn.2 0 "vs.interop/invoke*"
 leaf fn.3 0 "vs.interop/invoke*"
 leaf fn.4 0 "vs.interop/invoke*"
-leaf fn.5 0 "into"
-leaf fn.5 1 "vs.interop/invoke*"
 layout none
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,8 +2,8 @@ vs-record 1
 name vs.interop/invoke*
 source src/vs/interop.vs
 span sha256:64b5c9e2e765f4b3a067d4060b3b0ab3381c0f680e516c6e1cf1df9d15d5693b 1557
-order 69
-module fn fn.wasm sha256:cb93e7f74ad16fbf47b81c7528f857438918e8adc47294421ab4fc23d63ed7ce 2948 kind=1
+order 1000083
+module fn fn.wasm sha256:cb93e7f74ad16fbf47b81c7528f857438918e8adc47294421ab4fc23d63ed7ce 2948 kind=1 arity=67
 leaf fn 0 "Cannot invoke \""
 leaf fn 1 "()\" because the receiver is null"
 leaf fn 2 "str"
@@ -46,9 +46,5 @@ leaf fn 38 "No matching method "
 leaf fn 39 " found taking "
 leaf fn 40 " args for class "
 leaf fn 41 "vs.interop/-call-method"
-inline vs.interop/-find-method-k
-inline vs.interop/-instance-field
-inline vs.interop/-no-method!
-inline vs.interop/throw!
 layout value
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

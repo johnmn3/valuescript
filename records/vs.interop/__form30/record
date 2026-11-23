@@ -2,7 +2,6 @@ vs-record 1
 name vs.interop/__form30
 source src/vs/interop.vs
 span sha256:f463f05b2bd21740496fc5a1d7f72258076bf7416f52af6bc7e88a1487fa13de 102
-order 31
 module meta meta.wasm sha256:58039987fb8e1115af54ad48d30cf52aef9cde323a9cfb270603e874893f4c76 445 kind=0
 leaf meta 0 " vs-supers"
 leaf meta 1 "clo-6ec95eabd59843f4"
