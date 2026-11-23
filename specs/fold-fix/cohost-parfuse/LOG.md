@@ -1560,3 +1560,20 @@ made. The next step, named: read the site's verdict — vs.macros/agg-recognise 
 L-AGG-STATUS session probes, lagg-probes/agg-probe2.vs / agg-probe3.vs) — in THE SESSION; then fix the refusal at its
 producer, or the deopt at the helper's door, and measure the table's B/row. Unknown until read: whether it is the
 verdict (:step-shape, :init-shape, …) or tier 1's per-row deopt (the rt-int32? / rt-long? door on t).
+
+### Nov 23, ~3:30 AM ET — C11 lane A, unit 5: the verdict read — CORRECTION (direction: misattributed producer)
+Read on CP17 (probes/c11/vrun.vs, pairs.vs, splv.vs, dop.vs; one worker, 20,000 rows, bytes exact):
+- The site is RECOGNISED, tier 1: the session compile of vanilla's forms (session-start.py exec, VS_F5_TRACE=1)
+  prints `VS_F5_TRACE vanilla-1brc/add-row tier 1`, and fold-chunk's lowering names vs.ThreadUnsafePscr/open!,
+  add-row__agg, to-persistent!. Run as a program: open! answers a table, add-row__agg answers 0 (no deopt) for -15 / 20 /
+  3, rt-int32? true for parse-tenths' values, the C-9 capture holds, fold-chunk's answer is the reference's.
+- The stats are ALREADY in place: the same fold over PRE-BUILT [name t] pairs allocates 49 B a row (0.04 class-7).
+- So the 1,152 B a row this lane attributed to the stats VEC since unit 1 is parse-line's `[name t]` ROW tuple: O6.2's
+  splice (-agg-splice-of) does not take the stage. Not parse-tenths: a parse-line with no user call (parse-long inline)
+  builds it too (1,308 B a row, 2 class-7), and so does one calling a trivial user fn. The CORRECTION: units 2–3's tuple
+  work aimed at the wrong vector; its correctness fixes stand.
+Next, named: why -agg-splice-of refuses vanilla's stage — its gates in order: the stage entry's verdict "pure"
+(-fnth ent 3), the flags (:dynamic :twice-defined :macro :prim-hint), one plain parameter, -agg-splice-tails-ok?,
+-agg-splice-forbidden?, the reserved names, -agg-splice-scope-ok?, then the barrier (-agg-splice-barrier?). Read it with
+agg_stage_splice_test's positive-control stage spelled at vanilla's site, then fix the gate that refuses a semantically
+equal stage.
