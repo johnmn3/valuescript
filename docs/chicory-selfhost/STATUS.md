@@ -1,9 +1,35 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-23, 3:57 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+Last updated 2026-11-23, 4:13 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## Native modules — M1 green: one module, its own object, run by the native loader (operator: "Proceed with those impls")
+
+MODULES-SCOPE M1's done bar holds. The pieces, all new (`spike/chicory-selfhost/`):
+- `aot/vsmod.h`: the C interface. A compiled module exports one `vsmod_describe` giving its imports by
+  (module, name, signature), its exports, its memory limits, its init and start functions; every compiled function
+  takes the instance first.
+- `emit-c/spike/modc/ModC.java`: the module compiler's C emitter. Endive's parser decodes and validates; one pass per
+  function over its instructions with a type stack (each operand depth a typed C local) and a control stack (blocks,
+  loops and ifs to labels and gotos; a branch copies its arity down to its target). M1 scope: numeric ops (with
+  Wasm's trapping division and truncation), memory, locals and globals, control, calls, data segments, start,
+  function imports and exports; anything else is refused at compile time, named.
+- `aot/vs-load.c`: the native loader. dlopen, bind imports by exact name and signature (WASI: args, environ, fd_write
+  /fd_read on 0–2, proc_exit, random_get, clock_time_get, fd_close, fd_fdstat_get, fd_prestat_get; any other WASI
+  call whose signature has a stub returns ENOSYS; an unbound import refuses the load, named), run init, start,
+  `_start`, exit with the guest's code; a trap prints its cause and exits 134.
+
+**Measured** (2026-11-23, gcc 13.3.0, this box): `aot/test/args-exit.wasm a b` through emit-c → `cc -O2 -fPIC -shared`
+→ `vs-load`: stdout `args-exit.wasm\0a\0b\0`, exit 3 — `cmp` IDENTICAL to wasmtime 45.0.1's. Per module: Endive
+parse + validate 81.6 ms, emit 11.9 ms (324 B → 9,072 B of C), 236 ms wall with the JVM's start; `cc` 494 ms. The
+loader is built once: 200 ms. Most of a small module's cost is fixed (JVM start, the C prelude's parse), not its
+code.
+
+**What M2 needs, measured by pointing emit-c at the real targets:** p.wasm and `valuescript-core.wasm` are refused
+at `I32_ATOMIC_RMW_ADD` (shared memory, threads); `kernel.wasm` at its imported memory (`env.memory`), which every
+record imports too. Behind them: tables and `call_indirect`, exceptions (exnref), references.
 
 ## Interpreter — not broken: ~13× Endive's AOT on the same JVM (operator question, 2026-11-23)
 
