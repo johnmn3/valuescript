@@ -85,7 +85,8 @@ STREAM = b''.join([
     req('call', 19, '10 6'),
     req('kload', 20, 'k900.wasm 900'), req('kcall', 21, '900 5 3'), req('kcall', 22, '900 -9 1'),
     req('kload', 23, 'k900.wasm 900'),                # a k already loaded is refused
-    req('quit', 24),
+    req('kecall', 24, 'k901.wasm 901 2 4 1\n(kernel-edit)'),   # eval, kload, kcall through its row: 7 + 4 + 2
+    req('quit', 25),
 ])
 
 def symtab(path, legs, fns):
@@ -138,6 +139,7 @@ def main():
             subprocess.run([o.wasm_tools, 'parse', os.path.join(w, f'r{k}.wat'), '-o', os.path.join(d, f'm{k}.wasm')], check=True)
         open(os.path.join(w, 'k900.wat'), 'w').write(KERNEL)
         subprocess.run([o.wasm_tools, 'parse', os.path.join(w, 'k900.wat'), '-o', os.path.join(d, 'k900.wasm')], check=True)
+        shutil.copy(os.path.join(d, 'k900.wasm'), os.path.join(d, 'k901.wasm'))
     so = subprocess.run([o.engine, 'build', img], check=True, capture_output=True, text=True).stdout.strip() + '/m.so'
     runs = {
         'wasmtime': [o.vs_embed, '--dir', os.path.join(w, 'wasmtime') + '::/', img, 'session'],

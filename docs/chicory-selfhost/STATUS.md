@@ -24,7 +24,7 @@ kcall kecall`, and the delta frame under `--exec-load abi` (not the pairlink fla
 
 | A/B | rows | differ |
 |---|---|---|
-| `ab.py`: a small image + 13 records + a kernel record — every §3 class, §4 fill (rows 2, 3, 4), form at load, unreachable / divide / out-of-bounds / stub traps, a throw caught across modules and one uncaught, spawn + xcall, kload/kcall (i64 param), a refused second kload (5:33 PM ET) | 78 | **0** |
+| `ab.py`: a small image + 13 records + a kernel record — every §3 class, §4 fill (rows 2, 3, 4), form at load, unreachable / divide / out-of-bounds / stub traps, a throw caught across modules and one uncaught, spawn + xcall, kload/kcall (i64 param), a refused second kload, kecall (5:44 PM ET, the `aot/build` binary) | 83 | **0** |
 | `builder-ab.py`, the builder's `session session.vs`: T-edit's 8 edits + 4 defs, call, spawn, xcall (5:39 PM ET; again cold and warm 5:42 PM ET) | 252 | **0** |
 | `builder-ab.py --mode exec`, `session exec lazy print` + `--exec-load abi`: 10 evals, 13 rows filled by the builder's own `vr-row-alloc`/`vr-row-record` (5:40 PM ET) | 100 | **0** |
 

@@ -11,12 +11,13 @@
   (tag $t0 (export "t0") (param i32))
   (global $g0 (export "g0") (export "g:p/gg") (mut i32) (i32.const 7))   ;; g:p/gg: a kernel record's g.p/gg
   ;; the script: request n's template at (16384 + 8n): offset, length
-  (data (i32.const 16384) "\40\40\00\00\1c\00\00\00\60\40\00\00\1d\00\00\00\80\40\00\00\13\00\00\00\a0\40\00\00\14\00\00\00")
+  (data (i32.const 16384) "\40\40\00\00\1c\00\00\00\60\40\00\00\1d\00\00\00\80\40\00\00\13\00\00\00\c0\40\00\00\0f\00\00\00\a0\40\00\00\14\00\00\00")
   (data (i32.const 16448) "V @ 0 0 0 0 x\0aD @ 0 0 0 0 2\0a")
   (data (i32.const 16480) "V @ 0 0 2 0 x\0aD @ 0 0 0 0 13\0a")
   (data (i32.const 16512) "S @ 0 0 0 0 0 stat\0a")
   (data (i32.const 16544) "D @ 0 0 0 0 13 quit\0a")
-  (global $nscript i32 (i32.const 4))
+  (data (i32.const 16576) "D @ 0 0 0 0 13\0a")   ;; a kecall's eval (the kernel arm's emit! is the test's file)
+  (global $nscript i32 (i32.const 5))
   (global $req (mut i32) (i32.const 0))
 
   (func $inc (export "f2") (param i32) (result i32) (i32.add (local.get 0) (i32.const 1)))
