@@ -145,6 +145,17 @@ records tree, no `link` or `land` leg sized by VS.
   code (`_start` 476–556 ms): an ordinary ratio for an interpreter of this design (STATUS.md, "Interpreter"). Done: an
   edited record runs at once, interpreted, its calls into cached modules native; its object lands and replaces it
   without a restart; both times measured.
+- **M6′ — the tier is a JIT with a memory.** Operator, 2026-11-23, verbatim: "Seems like we should be marrying with
+  the hotspot, such that the interpreter automatically compiles hot paths down, to make them go faster." So the
+  interpreter counts per function — at call entry and loop back-edges, never per instruction (Endive's per-instruction
+  `onExecution` hook is the wrong place) — and a function past its threshold is compiled in the background by the
+  module compiler (C emitter + the host's `cc`, one small object, `dlopen`), the precedent being CRuby's MJIT, which
+  used gcc/clang as its JIT backend the same way. The swap is one row: VS already calls through table rows
+  (`invoke.d0–d3`) and funcref tables, so the next call runs native. Unlike HotSpot, which forgets its code at exit,
+  every compiled hot function is cached by content (body hash + toolchain id + compile recipe): the next run, and any
+  host sharing the cache, starts native. Open: a function already inside a long loop gains only from its next call
+  until there is on-stack replacement at loop headers (HotSpot has it; later here); the threshold waits on M1's
+  measured compile time of one function.
 
 The expected deltas are named per stage in the SPEC once M1 has measured a record's compile time; this scope
 states none it has not measured.
