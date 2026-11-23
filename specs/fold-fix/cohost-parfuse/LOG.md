@@ -2250,3 +2250,32 @@ cost of code the rung does not type.
 
 The guest profiler (`wasmtime run --profile=guest`) wrote no profile on this box for any of these modules, a normally
 exiting one included; `perf` is not installed.
+
+### Nov 23, 5:25–7:00 PM ET — stream 4 item 1: FOUND — CP13's runtime undefer swept every var on every eval (4dbb32bdfa)
+
+- **The baseline re-derived** (the phantom rule's first step): the boot program rebuilt in boot19's configuration — CP11
+  builder 33b6de76, the tree at 0914734840, cohost 7b35acd — 2,304 s (`/home/user/w/s4b/build-b19.log`), then
+  record-emit11 run alone (load 1.7): **core.clj boot 47,019 ms**, eval-str 4,125 ms, emit failures 0, the whole run 211 s;
+  the emitted program byte-identical to the current tree's (sha 83bc522d35777dc1). The current tree's: boot 282,432 ms,
+  eval-str 33,306 ms, the run 3,119 s. Phases fast -> slow: codemod 4.2 -> 70.8 s, eval 30.2 -> 198.9 s, reading 3.5 ->
+  3.3 s, scan-macros 5.3 -> 5.1 s.
+- **One script, both programs** (`specs/fold-fix/cohost-parfuse/boot/ops.repl`, alternating, two rounds, load
+  0.6–0.8), us a call: `(eval '(zz 3))` **3,118 / 3,287 fast against 95,260 / 95,867 slow**; eval of a defn 23,877 /
+  22,979 against 115,474 / 123,692; read-string, macroexpand, symbol, keyword, with-meta, binding, assoc, str and an
+  interpreted loop equal within noise.
+- **The producer:** core.vs `prog-h-repl` — the hook every `eval`, `load-string`, `load-file`, `macroexpand` and
+  `macroexpand-1` goes through — called `prog-h-undefer-all!` (CP13, 3d36db0157): `ns-interns` of every namespace and
+  every root tested, on every call. In the boot program that is 93 namespaces and 3,249 vars; `ns-interns` of every
+  namespace alone costs 34 ms there (both programs, measured), the roots' tests the rest of the ~92 ms. The cohost boot
+  evaluates every stock form (and its codemod macroexpands), so every form paid it.
+- **Fix (4dbb32bdfa):** the deferred roots live only in compiled program vars, which the REPL reads in one place,
+  `vs.repl.eval/program-value` (and the mirrored-def fallback); both now read through `prog-h-var-get-forced` — CP13's
+  own per-var rule, one type test a read — and `prog-h-repl` sweeps nothing (`prog-h-undefer-all!` deleted).
+  UNPROVEN: the core half takes effect on the next probe pair; its checks are runtime_undefer_test, the eval path's
+  `undefer_probe.vs`, and the boot timed alone.
+- **Ruled out on the way, measured alone** (`specs/fold-fix/probes/s4/`): the builder — every REPL / codemod runtime op
+  (env chains, atoms, maps, vectors, try, apply, binding, with-meta, into, mapv, a form walk, symbol / keyword making,
+  read-string, gensym) equal or faster on CP17 than CP11, on a small heap, inside a future, beside a million live maps;
+  the two programs' code (cohost 1.03x, core 1.01x, the analyzer 1.00x the bytes). Not this item's: these ops cost
+  microseconds on both builders (a map get ~7 us, a small map ~44 us), and keyword making grows with the table (50 ->
+  66 us over 100,000 new keywords) on both.
