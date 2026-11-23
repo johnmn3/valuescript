@@ -12,6 +12,10 @@
                    (contains? #{"host" "both"} which) (conj (d/impl-host))))
 (def rows (->> (str/split-lines (slurp path)) (filter #(str/starts-with? % "{")) (map edn/read-string)))
 (def tally (atom {}))
+;; splint/disable reason: the replay's measurement IS the throw — a trace step that
+;; throws is recorded as data ([:threw <class> <message>]) and diffed, so the catch
+;; must see every throwable the implementation under test can raise.
+#_{:splint/disable [lint/catch-throwable]}
 (doseq [{:keys [kind n domain seed trace]} rows
         impl impls]
        (let [mine (try (d/trace impl seed kind n domain) (catch Throwable e [[:threw (str (class e)) (ex-message e)]]))

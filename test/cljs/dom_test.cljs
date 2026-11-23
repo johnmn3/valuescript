@@ -59,6 +59,9 @@
          (let [btn (.getElementById js/document "b")]
               (.add (.-classList btn) "active")
               (is (= "primary active" (.getAttribute btn "class")))
+              ;; splint/disable reason: DOMTokenList.contains, not a String method —
+              ;; clojure.string/includes? does not apply to a DOMTokenList.
+              #_{:splint/disable [style/prefer-clj-string]}
               (is (.contains (.-classList btn) "active"))
               (.remove (.-classList btn) "primary")
               (is (= "active" (.-className btn)))

@@ -10,8 +10,16 @@
 ;;
 ;;   cd eve && clojure -M ../vs/test/eve-kernel/jvm_codec.clj < ../vs/test/eve-kernel/codec.cases \
 ;;            > ../vs/test/eve-kernel/codec.expected
+;; Standalone script (run alone: clojure -M <this file>). The duplicate-require and
+;; redefined-var ignores below cover an analyzer artifact: the test/eve-kernel scripts
+;; are ns-less and analyzed as one shared user namespace, so this file's own require
+;; and its `out` def read as duplicates/redefinitions of its sibling scripts'. This
+;; require and this def are this file's own (the analyzer's visit order decides which
+;; sibling reads as the original, so every sibling carries the ignores).
+#_{:clj-kondo/ignore [:duplicate-require]}
 (require '[eve.net.codec :as c] '[clojure.edn :as edn] '[clojure.string :as str])
 ;; the cases are UTF-8 text whatever the platform's encoding: read and written as such
+#_{:clj-kondo/ignore [:redefined-var]}
 (def out (java.io.PrintStream. (java.io.FileOutputStream. java.io.FileDescriptor/out) true "UTF-8"))
 ;; a message on one line: its newlines written \n (assert's message holds the form on a second line)
 (defn esc [m] (when m (str/replace m "\n" "\\n")))
@@ -19,6 +27,10 @@
 ;; `run`: case i's value is (eve-kernel-test.lazy/run i) — the lazy set's thunks (vs/test-kernels/codec/cljc on the path)
 (def run (when (= "run" (first *command-line-args*))
                (let [n (symbol (or (second *command-line-args*) "eve-kernel-test.lazy"))] (require n) (resolve (symbol (name n) "run")))))
+;; splint/disable reason: the catch in this loop must see every throwable a case can
+;; raise — classifying throws (UNENCODABLE vs THROWN vs rethrow) is the script's
+;; contract, and every input line must produce exactly one answer line.
+#_{:splint/disable [lint/catch-throwable]}
 (doseq [[i line] (map-indexed vector (remove str/blank? (line-seq (java.io.BufferedReader. (java.io.InputStreamReader. System/in "UTF-8")))))]
        (.println out (str line " => "
                           (try (let [r (c/encode (if run (run i) (edn/read-string line)))] (str (:root r) " " (count (:blocks r))))

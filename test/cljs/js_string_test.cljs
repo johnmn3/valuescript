@@ -9,6 +9,10 @@
 (def s "héllo=wörld")
 
 (deftest one-view-on-non-ascii-text
+         ;; splint/disable reason: this deftest's subject is JS String method interop
+         ;; itself (.split/.substring/.slice/.indexOf/.charCodeAt on a JS string) —
+         ;; the clojure.string equivalents are covered by other tests.
+         #_{:splint/disable [style/prefer-clj-string]}
          (is (= ["héllo" "wörld"] (vec (.split s "="))))
          (is (= "wörld" (.substring s (inc (.indexOf s "=")))))
          (is (= "héllo" (.slice s 0 (.indexOf s "="))))

@@ -42,8 +42,7 @@
                          (catch Exception e
                                 (println "C8 R-10" n "entries: building the atom threw" (pr-str (ex-message e)) (pr-str (ex-data e)))
                                 nil))]
-                 (let [a a
-                       h (atom (nested n))
+                 (let [h (atom (nested n))
                        reps (cond (> n 10000) 3 (> n 100) 50 :else 2000)]
                       (println "C8 R-10" n "entries:"
                                "eve deref" (ns-per-call #(deref a) reps) "ns;"

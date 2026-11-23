@@ -59,9 +59,7 @@
              (= 'defmacro op) :macro
              (and (seq? init) (contains? '#{fn fn*} (first init))) :fn
              (symbol? init) :alias
-             (and (seq? init) (= 'quote (first init))) :literal
-             (or (number? init) (string? init) (keyword? init) (nil? init) (boolean? init)) :literal
-             (and (coll? init) (not-any? #(or (seq? %) (symbol? %)) (tree-seq coll? seq init))) :literal
+             (or (and (seq? init) (= 'quote (first init))) (number? init) (string? init) (keyword? init) (nil? init) (boolean? init) (and (coll? init) (not-any? #(or (seq? %) (symbol? %)) (tree-seq coll? seq init)))) :literal
              (and (seq? init) (= 'atom (first init))) :atom
              :else :computed)))
 

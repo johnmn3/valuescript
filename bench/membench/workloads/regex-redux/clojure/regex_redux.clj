@@ -25,6 +25,10 @@
       \U "(T)" \u "(T)" \V "(A|C|G)" \v "(A|C|G)"
       \W "(A|T)" \w "(A|T)" \Y "(C|T)" \y "(C|T)"})
 
+;; splint/disable reason: the (= c \>) and in-desc cond clauses are distinct states
+;; of the ported state machine (just saw a header marker vs inside a description)
+;; that happen to share a transition; they stay separate to mirror the reference.
+#_{:splint/disable [lint/identical-branches]}
 (defn strip-input [input]
       (loop [xs (seq input) in-desc false sb (StringBuilder.)]
             (if (nil? xs)
