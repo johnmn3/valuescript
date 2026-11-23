@@ -43,3 +43,6 @@ __pycache__/
 # clj-kondo analysis cache is machine-local state (and its contents change
 # analyzer verdicts for the ns-less scripts); never tracked.
 .clj-kondo/.cache/
+
+# Clojure CLI classpath cache (the Carve / Splint runs make it)
+.cpcache/
