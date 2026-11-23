@@ -1,7 +1,7 @@
 package spike.chicory;
 
 // The Chicory self-hosting spike's runner (docs/chicory-selfhost/SPEC.md).
-// Chicory 1.7.5's interpreter (runtime + wasm) driven through its
+// Endive 1.2.0's interpreter (run.endive runtime + wasm; Chicory renamed) driven through its
 // programmatic API only (D2). Module bytes are class-path resources: a
 // stock JVM reads them from the class path, a TeaVM body from the
 // sister's compiled-in table (D5).
@@ -11,15 +11,15 @@ package spike.chicory;
 //                wasi_snapshot_preview1 imports (D3), run _start, print
 //                the guest's stdout, its stderr, then "exit <code>"
 
-import com.dylibso.chicory.runtime.HostFunction;
-import com.dylibso.chicory.runtime.ImportValues;
-import com.dylibso.chicory.runtime.Instance;
-import com.dylibso.chicory.runtime.Memory;
-import com.dylibso.chicory.wasm.Parser;
-import com.dylibso.chicory.wasm.WasmModule;
-import com.dylibso.chicory.wasm.types.FunctionImport;
-import com.dylibso.chicory.wasm.types.FunctionType;
-import com.dylibso.chicory.wasm.types.ValType;
+import run.endive.runtime.HostFunction;
+import run.endive.runtime.ImportValues;
+import run.endive.runtime.Instance;
+import run.endive.runtime.Memory;
+import run.endive.wasm.Parser;
+import run.endive.wasm.WasmModule;
+import run.endive.wasm.types.FunctionImport;
+import run.endive.wasm.types.FunctionType;
+import run.endive.wasm.types.ValType;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;

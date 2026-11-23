@@ -1,9 +1,65 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-23, 12:12 PM ET.
+Last updated 2026-11-23, 12:22 PM ET.
 
-## Steps 1–3 GREEN with the F1 stub patch (operator ruling, 2026-11-23)
+## Re-pinned to Endive 1.2.0 — steps 1–3 GREEN again (operator correction, 2026-11-23)
+
+Operator correction carried into the step-0 pin: "Chicory has moved under the Bytecode Alliance and is now Endive 1.0 —
+Maven coordinates `com.dylibso.chicory` → `run.endive`, packages likewise." Re-derived from primary sources:
+
+- **Current home: `github.com/bytecodealliance/endive`.** `README.md:8` reads "A Bytecode Alliance hosted project";
+  `:26` reads "Endive is a fork of Chicory by Dylibso, Inc." `github.com/dylibso/chicory` still answers (HEAD
+  `e2e2e405`) but releases nothing past 1.7.5.
+- **Latest stable is 1.2.0, not 1.0.** Tag `1.2.0` = `9e7aee0e`, "Release version update 1.2.0", 2026-10-30. Maven
+  Central `run/endive/runtime/maven-metadata.xml` reads `<release>1.2.0`, versions `0.0.1 1.0.0 1.0.1 1.1.0 1.2.0`.
+- **What the artifacts use:** `run.endive:runtime:1.2.0` and `run.endive:wasm:1.2.0`; packages `run.endive.runtime` /
+  `run.endive.wasm`. SHA-1s match Central's published `.sha1`; sha256 in `spike/chicory-selfhost/pins.sha256`.
+  The runner's API use is unchanged (same builder, host-function, memory and parser calls); only the package moved.
+- The Chicory 1.7.5 measurements below stand as history (code at `17c8c9fdf`).
+
+**Re-measured on Endive 1.2.0:**
+
+| run | result (this box, 2026-11-23) |
+|---|---|
+| unpatched sister (`SISTER_PATCHES=0`) | `classes 788 severe 2`: `DigestInputStream` at `Parser.java:285`, `VarHandle` at `OpcodeImpl.<clinit>` `:916`. Endive's `ByteBufferMemory` no longer resolves `VarHandle`; it is still the default memory (`Instance.java:1186,1190`). Same two gaps, one site fewer. |
+| step 1, patched | `BUILD-MS 10582 classes 791 severe 0`, `ASYNC-CLOSURE roots 2 async 77 reachable 5328`. `classes.wasm` 3,927,672 B, 19 s. |
+| step 2 | `add 42`, exit 0. Load 91.5 ms, main 15.8 ms, 152 ms wall. |
+| step 3 | `add3 42` / `kerr 7` / `exit 0`, exit 0. Parse 577 ms, instantiate 32 ms, `_start` 107,681 ms; 108.4 s wall. |
+
+## Step 4 (stretch) — probed, not completed
+
+R′, the runner's own image, is not a WASI program. Its imports (wasm-tools 1.263.0 over `classes.wasm`) are
+`env.memory` plus 39 functions:
+- 26 `teavmJso` — a JS-object model: `createClass`, `defineMethod`, `defineFunction`, `callMethod*`, `construct1`,
+  `wrap*`/`unwrap*`, `javaObjectToJS`, `getProperty`, `global`, …;
+- 7 `wasm:js-string`;
+- `teavm.takeStackTrace` / `decorateException`, `teavmAsync.offer`, `teavmDate.currentTimeMillis`,
+  `teavmConsole.putcharStdout/Stderr`.
+
+Its entry point `main` is an exported **global** holding an `externref` to a JS function object the guest builds
+through that model (`host/wasmtime_host.c:1525-1545`).
+
+`spike/chicory-selfhost/probe/spike/chicory/NestProbe.java` runs on HotSpot over Chicory 1.7.5 and binds every import
+to a stub that refuses by name:
+- **parse + validate pass**: 3,888,777 B, 8,210 functions, 2,725 types, 703 ms. Chicory reads TeaVM's WasmGC output.
+- **Instantiation stops in the module's start section** at the first host call,
+  `teavmJso.stringBuiltinsSupported`. The image cannot even initialize without the host surface.
+
+What level 2 needs, from the references:
+- **A Java port of TeaVM's JS glue** (`wasm-gc-runtime.js`, 38,469 B; the sister's C re-implementation of it is the
+  1,597-line `host/wasmtime_host.c`) as Endive host functions, over an `externref` handle table. Endive carries an
+  `externref` across a host call as an opaque `long` (`WasmExternRef`).
+- **Answering `stringBuiltinsSupported` with 0** keeps the host away from guest GC arrays: under Node the
+  `fromCharCodeArray` / `intoCharCodeArray` polyfills throw "Not supported" (`wasm-gc-runtime.js:95-100`), so TeaVM
+  has a path without them.
+- **R′ cannot be R byte for byte:** an image cannot embed itself. The proof would be R₁ → R₀ → A, where R₀ is the
+  step-1–3 image and R₁ is R₀'s code plus the Java host and R₀'s bytes as a resource.
+
+That port has not been written. Steps 1–3, the required steps, are green. Stage 4's miniature gate is read as "steps
+1–3 green" (the original dispatch made step 4 "stretch, only if 1–3 are green").
+
+## Steps 1–3 GREEN with the F1 stub patch (operator ruling, 2026-11-23) — Chicory 1.7.5
 
 Operator, verbatim: "Go ahead and try to knock those out. Choose the faster of the options for those questions. Patch
 teavm where necessary to get chicory running on it."

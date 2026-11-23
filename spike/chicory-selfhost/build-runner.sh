@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the Chicory spike runner through the TeaVM sister's own steps
+# Build the Chicory/Endive spike runner through the TeaVM sister's own steps
 # (docs/chicory-selfhost/SPEC.md D6).
 #
 #   build-runner.sh <sister-dir> <work-dir> <out-dir> <p.wasm>
@@ -15,7 +15,7 @@
 # recording: there is no Clojure in the runner), each marked with its
 # build.sh line at 8023e82ae:
 #   2  stubs + driver + generators           build.sh:102-115
-#   3b app root = runner classes + Chicory   build.sh:123-131 (as PREBUILT)
+#   3b app root = runner classes + Endive    build.sh:123-131 (as PREBUILT)
 #   5  NsTable, Resources, plugin            build.sh:185-190
 #   6  spike.Build over the same CP order    build.sh:194, :238
 #   7  wasm-gc-runtime.js + run-gc.js        build.sh:241-243
@@ -33,7 +33,9 @@ WASM_TOOLS=${WASM_TOOLS:-wasm-tools}
 J="env -u JAVA_TOOL_OPTIONS java"; JC="env -u JAVA_TOOL_OPTIONS javac -nowarn -encoding UTF-8"
 say() { echo "[runner $(TZ=America/New_York date '+%I:%M:%S %p ET')] $*"; }
 
-# Maven Central jars, pinned by sha256 (chicory.sha256). Google's Central
+# Maven Central jars, pinned by sha256 (pins.sha256). Endive 1.2.0 is Chicory
+# under its current home (Bytecode Alliance; group run.endive). The Chicory
+# 1.7.5 pin this spike first measured is commit 17c8c9fdf. Google's Central
 # mirror first: Central answers this box's bursts with 429 (STATUS.md); the
 # sha256 check below makes the source irrelevant.
 L="$WORK/lib"; mkdir -p "$L"
@@ -46,12 +48,12 @@ fetch() {
   done
   echo "build-runner.sh: cannot fetch $path" >&2; return 1
 }
-fetch com/dylibso/chicory/runtime/1.7.5/runtime-1.7.5.jar
-fetch com/dylibso/chicory/wasm/1.7.5/wasm-1.7.5.jar
+fetch run/endive/runtime/1.2.0/runtime-1.2.0.jar
+fetch run/endive/wasm/1.2.0/wasm-1.2.0.jar
 fetch org/ow2/asm/asm/9.8/asm-9.8.jar
 fetch com/jcraft/jzlib/1.1.3/jzlib-1.1.3.jar
-(cd "$L" && sha256sum -c "$HERE/chicory.sha256")
-CHICORY="$L/runtime-1.7.5.jar:$L/wasm-1.7.5.jar"
+(cd "$L" && sha256sum -c "$HERE/pins.sha256")
+CHICORY="$L/runtime-1.2.0.jar:$L/wasm-1.2.0.jar"
 
 FORK_CP=$("$SIS/fork-classpath.sh" "$FORK")
 FORK_CLASSLIB=$(echo "$FORK_CP" | tr ':' '\n' | grep -E 'classlib/build/libs/classlib-[^/]*\.jar$' | head -1)
@@ -76,12 +78,12 @@ cp "$SIS/stubs/META-INF/teavm.properties" "$WORK/c/stubs/META-INF/teavm.properti
 $JC -d "$WORK/c/driver" -cp "$FORK_CP" $(find "$SIS/driver" -name '*.java')
 $JC -d "$WORK/c/gen" -cp "$L/asm-9.8.jar" $(find "$SIS/gen" -name '*.java')
 
-# 3b. app root: the runner, compiled against Chicory, and Chicory's classes
+# 3b. app root: the runner, compiled against Endive, and Endive's classes
 # (module-info.class and META-INF are not classes anything reaches; both jars
 # carry a root module-info.class, so unpacking both would overwrite one)
-say "app root: runner + Chicory 1.7.5 classes"
+say "app root: runner + Endive 1.2.0 classes"
 $JC --release 11 -d "$WORK/c/app" -cp "$CHICORY" $(find "$SRCDIR" -name '*.java')
-for jar in "$L/runtime-1.7.5.jar" "$L/wasm-1.7.5.jar"; do
+for jar in "$L/runtime-1.2.0.jar" "$L/wasm-1.2.0.jar"; do
   unzip -o -q "$jar" -d "$WORK/c/app" -x 'module-info.class' 'META-INF/*'
 done
 
