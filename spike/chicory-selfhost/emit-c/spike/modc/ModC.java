@@ -52,7 +52,13 @@ public final class ModC {
     }
 
     private final WasmModule m;
-    private final StringBuilder out = new StringBuilder();
+    private final StringBuilder out = new StringBuilder();  // the tail: init, start, import/export tables, descriptor
+    private final StringBuilder hdr = new StringBuilder();  // prelude, import trampolines, prototypes (+ externs: split)
+    private final StringBuilder defs = new StringBuilder(); // data segments, tags, tables
+    private final List<String> bodies = new ArrayList<>();
+    int split = 1; // > 1: functions are hidden-visibility symbols shared through a header, bodies across files
+    String fq() { return split > 1 ? "VS_HIDDEN " : "static "; }
+    String dq() { return split > 1 ? "VS_HIDDEN " : "static "; }
     private final List<FunctionImport> fimports = new ArrayList<>();
     private MemoryLimits importedMemory;
     private final java.util.Map<String, Integer> sigIds = new java.util.LinkedHashMap<>();
@@ -80,19 +86,56 @@ public final class ModC {
         byte[] bytes = Files.readAllBytes(Path.of(a[0]));
         WasmModule module = Parser.parse(bytes);
         long t1 = System.nanoTime();
-        String c;
+        int split = a.length > 3 && a[2].equals("--split") ? Integer.parseInt(a[3]) : 1;
+        ModC mc;
         try {
-            c = new ModC(module).emit();
+            mc = new ModC(module);
+            mc.split = split;
+            mc.emit();
         } catch (Unsupported e) {
             System.err.println("emit-c: not compiled: " + e.getMessage());
             System.exit(3);
             return;
         }
         long t2 = System.nanoTime();
-        Files.write(Path.of(a[1]), c.getBytes(StandardCharsets.UTF_8));
+        long total = mc.write(Path.of(a[1]));
         System.err.printf(
-                "emit-c: %s %d B -> %s %d B; parse+validate %.1f ms, emit %.1f ms%n",
-                a[0], bytes.length, a[1], c.length(), (t1 - t0) / 1e6, (t2 - t1) / 1e6);
+                "emit-c: %s %d B -> %s (%d file%s) %d B; parse+validate %.1f ms, emit %.1f ms%n",
+                a[0], bytes.length, a[1], split > 1 ? split + 2 : 1, split > 1 ? "s" : "", total, (t1 - t0) / 1e6,
+                (t2 - t1) / 1e6);
+    }
+
+    // single: <out.c>. split K: <base>.h, <base>.c (definitions + tail) and <base>.p<k>.c (bodies, balanced by size)
+    long write(Path outC) throws IOException {
+        if (split <= 1) {
+            String c = hdr.toString() + defs + String.join("", bodies) + out;
+            Files.write(outC, c.getBytes(StandardCharsets.UTF_8));
+            return c.length();
+        }
+        String base = outC.getFileName().toString().replaceFirst("\\.c$", "");
+        Path dir = outC.toAbsolutePath().getParent();
+        long total = 0;
+        Files.write(dir.resolve(base + ".h"), hdr.toString().getBytes(StandardCharsets.UTF_8));
+        total += hdr.length();
+        String main = "#include \"" + base + ".h\"\n" + defs + out;
+        Files.write(outC, main.getBytes(StandardCharsets.UTF_8));
+        total += main.length();
+        StringBuilder[] parts = new StringBuilder[split];
+        long[] sizes = new long[split];
+        for (int k = 0; k < split; k++) parts[k] = new StringBuilder("#include \"" + base + ".h\"\n");
+        List<String> order = new ArrayList<>(bodies);
+        order.sort((x, y) -> Integer.compare(y.length(), x.length())); // largest first, to the lightest part
+        for (String b : order) {
+            int k = 0;
+            for (int j = 1; j < split; j++) if (sizes[j] < sizes[k]) k = j;
+            parts[k].append(b);
+            sizes[k] += b.length();
+        }
+        for (int k = 0; k < split; k++) {
+            Files.write(dir.resolve(base + ".p" + k + ".c"), parts[k].toString().getBytes(StandardCharsets.UTF_8));
+            total += parts[k].length();
+        }
+        return total;
     }
 
     // ---- types ----
@@ -142,22 +185,22 @@ public final class ModC {
     // ---- the module ----
 
     String emit() {
-        out.append("/* emitted by emit-c (spike.modc.ModC) — docs/chicory-selfhost/MODULES-SCOPE.md M1 */\n");
-        out.append("#include \"vsmod.h\"\n#include <math.h>\n\n");
+        hdr.append("/* emitted by emit-c (spike.modc.ModC) — docs/chicory-selfhost/MODULES-SCOPE.md */\n");
+        hdr.append("#include \"vsmod.h\"\n#include <math.h>\n#define VS_HIDDEN __attribute__((visibility(\"hidden\")))\n\n");
         prelude();
         int nf = m.functionSection().functionCount();
         // import trampolines and forward declarations
         for (int i = 0; i < fimports.size(); i++) {
             FunctionType t = ftype(i);
-            out.append("#define ").append(fname(i)).append("(I, ...) ((").append(ret(t)).append(" (*)(vs_inst *");
-            for (ValType p : t.params()) out.append(", ").append(ctype(letter(p)));
-            out.append(")) (I)->imports[").append(i).append("])(I, ##__VA_ARGS__)\n");
+            hdr.append("#define ").append(fname(i)).append("(I, ...) ((").append(ret(t)).append(" (*)(vs_inst *");
+            for (ValType p : t.params()) hdr.append(", ").append(ctype(letter(p)));
+            hdr.append(")) (I)->imports[").append(i).append("])(I, ##__VA_ARGS__)\n");
         }
         for (int i = 0; i < nf; i++) {
             int idx = fimports.size() + i;
-            out.append("static ").append(decl(idx)).append(";\n");
+            hdr.append(fq()).append(decl(idx)).append(";\n");
         }
-        out.append('\n');
+        hdr.append('\n');
         // globals: one 64-bit slot each
         int ng = m.globalSection().globalCount();
         for (int g = 0; g < ng; g++) letter(m.globalSection().getGlobal(g).valueType()); // refuse non-numeric
@@ -165,20 +208,24 @@ public final class ModC {
         DataSegment[] segs = m.dataSection().dataSegments();
         for (int s = 0; s < segs.length; s++) {
             byte[] d = segs[s].data();
-            out.append("static const uint8_t data").append(s).append("[").append(Math.max(d.length, 1)).append("] = {");
+            int dl = Math.max(d.length, 1);
+            (split > 1 ? defs : hdr).append(dq()).append("const uint8_t data").append(s).append("[").append(dl).append("] = {");
+            StringBuilder db = split > 1 ? defs : hdr;
             for (int k = 0; k < d.length; k++) {
-                if (k % 24 == 0) out.append("\n  ");
-                out.append(d[k] & 0xff).append(',');
+                if (k % 24 == 0) db.append("\n  ");
+                db.append(d[k] & 0xff).append(',');
             }
-            out.append("\n};\nstatic int data").append(s).append("_dropped;\n");
+            db.append("\n};\n").append(dq()).append("int data").append(s).append("_dropped;\n");
+            if (split > 1) hdr.append("extern VS_HIDDEN const uint8_t data").append(s).append("[").append(dl).append("];\nextern VS_HIDDEN int data").append(s).append("_dropped;\n");
         }
         // tags: one vs_tag each, its address the tag's identity (vsmod.h)
         int ntags = m.tagSection().isPresent() ? m.tagSection().get().tagCount() : 0;
         for (int t = 0; t < ntags; t++) {
             FunctionType tt = m.typeSection().getType(m.tagSection().get().getTag(t).typeIdx());
             for (ValType v : tt.params()) letter(v);
-            out.append("static const vs_tag TAG").append(t).append(" = {\"").append(t).append("\", ")
+            (split > 1 ? defs : hdr).append(dq()).append("const vs_tag TAG").append(t).append(" = {\"").append(t).append("\", ")
                     .append(tt.params().size()).append("};\n");
+            if (split > 1) hdr.append("extern VS_HIDDEN const vs_tag TAG").append(t).append(";\n");
         }
         // tables: funcref arrays of {signature id, function}; call_indirect checks bounds, null and the signature
         for (int t = 0; t < m.tableSection().tableCount(); t++) {
@@ -186,8 +233,10 @@ public final class ModC {
             if (!tb.elementType().equals(ValType.FuncRef)) throw new Unsupported("a table of " + tb.elementType());
             long n = tb.limits().min();
             if (n > (1L << 24)) throw new Unsupported("a table of " + n + " entries");
-            out.append("static vs_tblent T").append(t).append("[").append(Math.max(n, 1)).append("];\nstatic const uint32_t T")
-                    .append(t).append("_size = ").append(n).append("u;\n");
+            (split > 1 ? defs : hdr).append(dq()).append("vs_tblent T").append(t).append("[").append(Math.max(n, 1)).append("];\n")
+                    .append(dq()).append("const uint32_t T").append(t).append("_size = ").append(n).append("u;\n");
+            if (split > 1) hdr.append("extern VS_HIDDEN vs_tblent T").append(t).append("[").append(Math.max(n, 1))
+                    .append("];\nextern VS_HIDDEN const uint32_t T").append(t).append("_size;\n");
         }
         // bodies
         for (int i = 0; i < nf; i++) {
@@ -518,24 +567,26 @@ public final class ModC {
             if (hasTry) {
                 for (int p = 0; p < type.params().size(); p++) head = head.replace(" l" + p + ",", " p" + p + ",").replace(" l" + p + ")", " p" + p + ")");
             }
-            out.append("static ").append(head).append(" {\n");
+            StringBuilder fo = new StringBuilder();
+            fo.append(fq()).append(head).append(" {\n");
             if (hasTry) {
-                out.append("  vs_handler *const hsave = I->handlers;\n");
+                fo.append("  vs_handler *const hsave = I->handlers;\n");
                 for (int p = 0; p < type.params().size(); p++) {
-                    out.append("  ").append(vol).append(ctype(locals.get(p))).append(" l").append(p).append(" = p").append(p).append(";\n");
+                    fo.append("  ").append(vol).append(ctype(locals.get(p))).append(" l").append(p).append(" = p").append(p).append(";\n");
                 }
-                for (int h = 0; h < handlers; h++) out.append("  vs_handler h").append(h).append(";\n");
+                for (int h = 0; h < handlers; h++) fo.append("  vs_handler h").append(h).append(";\n");
             }
             for (int l = type.params().size(); l < locals.size(); l++) {
-                out.append("  ").append(vol).append(ctype(locals.get(l))).append(" l").append(l).append(" = 0;\n");
+                fo.append("  ").append(vol).append(ctype(locals.get(l))).append(" l").append(l).append(" = 0;\n");
             }
             for (int ki = 0; ki < 5; ki++) {
                 char k = "ilfdr".charAt(ki);
                 for (int d = 0; d < maxSlot[0][ki]; d++) {
-                    out.append("  ").append(vol).append(ctype(k)).append(" s").append(k).append(d).append(";\n");
+                    fo.append("  ").append(vol).append(ctype(k)).append(" s").append(k).append(d).append(";\n");
                 }
             }
-            out.append(code).append("}\n\n");
+            fo.append(code).append("}\n\n");
+            bodies.add(fo.toString());
         }
 
         void step(AnnotatedInstruction in) {
@@ -1089,7 +1140,7 @@ public final class ModC {
     }
 
     void prelude() {
-        out.append(PRELUDE);
+        hdr.append(PRELUDE);
     }
 
     static final String PRELUDE = String.join("\n",
