@@ -1666,3 +1666,25 @@ The box's load doubled between the two sets, so the ms are not a like-for-like r
 (the two output lines) hashes 9259dd6c5f12 on both pairs. Tests on the probe pair: splice_real_site_test,
 agg_stage_splice_test, fold_par_test, fold_site_test PASS; pscr_agg_test WALLED (form 34, ClassCastException "cannot
 cast object") — identically on CP17 (pre-existing, the 2026-11-14 note's "stops at a ClassCastException in one form").
+
+### Nov 23, ~7:30 AM ET — C11 lane A, unit 8: pscr_agg_test's wall, and the generic path's time on probe pair 38eb2ee8
+**pscr_agg_test (rule 25).** Re-derived on CP17: the file walled at load ("RUN-TRIP form 34 … ClassCastException cannot
+cast object"; deftests run as they load). Form-boundary bisection (prefixes of 16 / 20 / 25 forms load, 30 walls), then
+the two deftests apart: deopt-and-keys. Its "deopt after 413 keys" row folded (concat (lines-of 413) [["oslo" 12.0]])
+through fold-chunk, so row-of met the PAIR ["oslo" 12.0] and str/index-of threw — as Clojure's .indexOf of a
+non-CharSequence does. The producer is the test: the row now folds pairs (fold-pairs / generic-pairs). Unwalled, two rows
+failed: permuted-operand-upd expected {"oslo" [12 -2 9 3]} (a min/sum answer, one key of three) where Clojure's answer is
+{"oslo" [5 5 9 3] "bergen" [3 3 7 2] "troms" [0 0 0 1]} — the fold's answer; the row now asserts that and the generic
+spelling's equality. Left: with-redefs-runs-the-original-form ({"oslo" [1 1 1 1]} expected, [5 5 5 1] answered) — the C-9
+check does see the redefinition and runs the original form, but the original (reduce add-row …) binds add-row directly
+(the 2026-11-14 note: "VS binds an already-compiled caller directly"), so with-redefs is invisible to it: a language
+defect of direct binding, not F5's. 164 passed, 1 failed after the fix (2cb6b627b1).
+**The breakdown on 38eb2ee8** (brk.sh: van_split + scale2, VS_F6=0, v500k, chunk 20,000; box load 15.5–17.2 on 4 cores,
+so every ms is inflated against the 6–8-load figures of unit 1 — the ratios hold, the absolutes do not):
+| workers | split (serial) | chunk folds (doall-pmap) | fold + merge | merge alone (serial) |
+|---|---|---|---|---|
+| 1 | 2,507 | 7,251 | 8,217 | 1,216 |
+| 4 | 2,277 | 5,584 | 6,578 | 1,326 |
+The chunk folds stay the largest even at 191 B a row; the serial split is second. No change made in this unit: at this
+load a per-row change is not measurable against the noise, and the row fold's 40 ms is a byte-level SWAR scan the
+generic per-line path is two orders from.
