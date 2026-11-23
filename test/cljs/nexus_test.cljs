@@ -15,7 +15,7 @@
       :nexus/actions {:counter/add (fn [state n] [[:effect/save [:count] (+ (:count state) n)]])
                       :counter/add-twice (fn [_ n] [[:counter/add n] [:counter/add n]])}
       :nexus/effects {:effect/save (fn [_ system path v] (swap! system assoc-in path v))}
-      :nexus/placeholders {:event/value (fn [dispatch-data] (:value dispatch-data))}})
+      :nexus/placeholders {:event/value :value}})
 
 (deftest dispatch-actions
          (nx/dispatch nexus store {} [[:counter/add 2]])

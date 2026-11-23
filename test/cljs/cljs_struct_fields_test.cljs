@@ -17,5 +17,5 @@
                pb (PB. h :v)]
               (is (= :v (.-val pb)))
               (is (identical? h (.-handler pb)))
-              (is (= true (impl/active? (.-handler pb))))
-              (is (= true (js-in "val" pb)))))
+              (is (true? (impl/active? (.-handler pb))))
+              (is (true? (js-in "val" pb)))))

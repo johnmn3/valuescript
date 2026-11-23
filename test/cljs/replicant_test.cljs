@@ -39,7 +39,7 @@
          (let [host (.createElement js/document "div")]
               (.appendChild (.-body js/document) host)
               (r/render host [:div [:p "x"] [:p "y"]] {:renderer (r/logging-renderer (r/dom-renderer) log)})
-              (is (< 0 (count @log)))
+              (is (pos? (count @log)))
               (vreset! log [])
               (r/render host [:div [:p "x"] [:p "y"]])
               (is (= [] @log))                                    ; nothing changed: nothing done
@@ -71,7 +71,7 @@
                          [:div {:replicant/key 1} [:span "aaax"]]
                          [:div {:replicant/key 2} [:span "bbb"]]])
               (is (= [:create-text-node :replace-child] (mapv first @log)))  ; only the changed token's text
-              (is (not (some (fn [m] (= :remove-all-children (first m))) @log)))  ; no child-nuke
+              (is (not-any? (fn [m] (= :remove-all-children (first m))) @log))  ; no child-nuke
               (is (= "<div contenteditable=\"true\"><div><span>aaax</span></div><div><span>bbb</span></div></div>"
                      (.-innerHTML host)))))
 

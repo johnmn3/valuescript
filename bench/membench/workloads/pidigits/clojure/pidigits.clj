@@ -5,7 +5,7 @@
 ;;
 ;; Run: clojure -M pidigits.clj [digits]
 
-(ns pidigits)
+(ns pidigits (:require [clojure.string :as str]))
 
 (defn pow10 [e]
       (loop [s 1N i 0] (if (< i e) (recur (* s 10N) (inc i)) s)))
@@ -31,7 +31,7 @@
                   (let [take (min 10 (- digits i))
                         chunk (subs s i (+ i take))]
                        (println (str chunk
-                                     (apply str (repeat (- 10 take) " "))
+                                     (str/join (repeat (- 10 take) " "))
                                      "\t:" (+ i take)))))))
 
 (apply -main *command-line-args*)

@@ -33,12 +33,12 @@
 (defn pick [t r]
       (loop [xs t]
             (if (or (empty? (rest xs)) (< r (second (first xs))))
-                (first (first xs))
+                (ffirst xs)
                 (recur (rest xs)))))
 
 (defn write-lines [^StringBuilder sb gen count]
       (loop [count count]
-            (when (> count 0)
+            (when (pos? count)
                   (let [take (min count 60)]
                        (dotimes [_ take] (.append sb (gen)))
                        (.append sb "\n")

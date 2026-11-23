@@ -5,9 +5,9 @@
 ;;
 ;; Run: clojure -M n_body.clj [steps]
 
-(ns n-body)
+(ns n-body (:require [clojure.math :as math]))
 
-(def ^:const solar-mass (* 4.0 Math/PI Math/PI))
+(def ^:const solar-mass (* 4.0 math/PI math/PI))
 (def ^:const days-per-year 365.24)
 
 (defn init-bodies []
@@ -48,7 +48,7 @@
                    dy (- (aget bi 1) (aget bj 1))
                    dz (- (aget bi 2) (aget bj 2))
                    d2 (+ (* dx dx) (* dy dy) (* dz dz))
-                   mag (/ dt (* d2 (Math/sqrt d2)))]
+                   mag (/ dt (* d2 (math/sqrt d2)))]
                   (aset bi 3 (- (aget bi 3) (* dx (aget bj 6) mag)))
                   (aset bi 4 (- (aget bi 4) (* dy (aget bj 6) mag)))
                   (aset bi 5 (- (aget bi 5) (* dz (aget bj 6) mag)))
@@ -75,7 +75,7 @@
                                     dy (- (aget bi 1) (aget bj 1))
                                     dz (- (aget bi 2) (aget bj 2))]
                                    (swap! e - (/ (* (aget bi 6) (aget bj 6))
-                                                 (Math/sqrt (+ (* dx dx) (* dy dy) (* dz dz)))))))))
+                                                 (math/sqrt (+ (* dx dx) (* dy dy) (* dz dz)))))))))
            @e))
 
 (defn -main [& args]

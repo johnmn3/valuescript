@@ -126,7 +126,7 @@
       []
       {:name :host
        :empty (fn [kind] (case kind :map {} :vec [] :set #{} :list () :sorted-map (sorted-map) :sorted-set (sorted-set)))
-       :atom (fn [v] (atom v))
+       :atom atom
        :->host identity
        :hash hash
        :count count :seq seq :get get :contains? contains? :find find :assoc assoc :dissoc dissoc :conj conj :disj disj
@@ -144,7 +144,7 @@
                  :dissoc [((f :dissoc) state a) nil]
                  :get [state ((f :get) state a ::absent)]
                  :contains? [state ((f :contains?) state a)]
-                 :find [state (let [e ((f :find) state a)] (when e [(key e) (val e)]))]
+                 :find [state (when-let [e ((f :find) state a)] [(key e) (val e)])]
                  :update [((f :update) state a (fn [x] [x])) nil]
                  :merge [((f :merge) state a) nil]
                  :select-keys [state ((f :select-keys) state a)]

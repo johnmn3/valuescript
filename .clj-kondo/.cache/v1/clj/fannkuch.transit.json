@@ -1,0 +1,1 @@
+["^ ","~$run",["^ ","~:row",11,"~:col",1,"~:fixed-arities",["~#set",[1]],"~:name","^0","~:ns","~$fannkuch","~:top-ns","^7","~:arities",["^ ","~i1",["^ ","~:args",["~:number"]]],"~:type","~:fn"],"~:filename","bench/membench/workloads/fannkuch-redux/clojure/fannkuch.clj"]

@@ -42,7 +42,7 @@
               (= a "--dir") (if b (recur more (conj dirs b) envs tmpl) (die 2 "usage: --dir HOST::GUEST"))
               (= a "--env") (if b (recur more dirs (conj envs b) tmpl) (die 2 "usage: --env NAME=VALUE"))
               (= a "--template") (if b (recur more dirs envs b) (die 2 "usage: --template <builder.wasm>"))
-              (and a (.startsWith ^String a "--")) (die 2 "unknown option " a)
+              (and a (str/starts-with? a "--")) (die 2 "unknown option " a)
               :else {:dirs dirs :envs envs :template tmpl :rest (vec xs)})))
 
 (defn- split-dir [^String d]
@@ -110,7 +110,7 @@
        "the frame's op: THE LINK's delta flavor as a one-shot child, then the delta installed and run -> the answer's json"
        [{:keys [engine dirs envs template]} cx sess-inst rid [stream base fst]]
        (let [[host-dir] (split-dir (first dirs))
-             tfile (.toString (.getFileName (Path/of ^String template (into-array String []))))
+             tfile (str (.getFileName (Path/of ^String template (into-array String []))))
              tdir (str (.getParent (.toAbsolutePath (Path/of ^String template (into-array String [])))))
              [tmod terr] (compile-module engine (read-bytes template))
              _ (when terr (throw (ex-info (str "the template: " terr) {})))
@@ -173,7 +173,7 @@
 (defn- frame-op
        "one frame's json [rid family verb arg …] -> the answer line"
        [env cx sess-inst ^String json]
-       (let [parts (mapv (fn [^String s] (let [t (str/trim s)] (if (.startsWith t "\"") (subs t 1 (dec (count t))) t)))
+       (let [parts (mapv (fn [^String s] (let [t (str/trim s)] (if (str/starts-with? t "\"") (subs t 1 (dec (count t))) t)))
                          (str/split (subs json 1 (dec (count json))) #","))
              [rid family verb & args] parts]
             (try
@@ -212,15 +212,15 @@
                                     (Integer/toUnsignedLong (.get mem ValueLayout/JAVA_INT_UNALIGNED (long (+ iovs (* 8 k) 4))))]))
              pump (fn pump [caller]
                       (loop []
-                            (let [s (.toString acc) i (.indexOf s "\u001b")]
+                            (let [s (str acc) i (.indexOf s "\u001b")]
                                  (cond
                                   (neg? i) (do (.write stdout (bytes-of s)) (.setLength acc 0))
                                   :else
                                   (do (when (pos? i) (.write stdout (bytes-of (subs s 0 i))) (.delete acc 0 i))
-                                      (let [s (.toString acc)]
+                                      (let [s (str acc)]
                                            (cond
-                                            (and (< (count s) (count PREFIX)) (.startsWith ^String PREFIX s)) nil   ; wait for more
-                                            (not (.startsWith s PREFIX)) (do (.write stdout (bytes-of (subs s 0 1))) (.delete acc 0 1) (recur))
+                                            (and (< (count s) (count PREFIX)) (str/starts-with? PREFIX s)) nil   ; wait for more
+                                            (not (str/starts-with? s PREFIX)) (do (.write stdout (bytes-of (subs s 0 1))) (.delete acc 0 1) (recur))
                                             :else
                                             (let [e (.indexOf s ^String TERM (count PREFIX))]
                                                  (when-not (neg? e)

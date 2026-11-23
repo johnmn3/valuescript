@@ -17,7 +17,7 @@
 
 (defn revcomp [seq-str]
   ;; straightforward: complement the reversed sequence, wrap at 60
-      (let [rc (apply str (map (fn [c] (comp-map c c)) (reverse seq-str)))]
+      (let [rc (str/join (map (fn [c] (comp-map c c)) (reverse seq-str)))]
            (loop [i 0 out []]
                  (if (< i (count rc))
                      (recur (+ i 60) (conj out (subs rc i (min (count rc) (+ i 60)))))

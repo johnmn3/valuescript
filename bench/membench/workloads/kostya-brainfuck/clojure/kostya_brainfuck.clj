@@ -35,7 +35,7 @@
                                     (let [bigger (int-array (* 2 (alength @cells)))]
                                          (System/arraycopy @cells 0 bigger 0 (alength @cells))
                                          (reset! cells bigger))))
-                   :loop (while (> (aget @cells @pos) 0)
+                   :loop (while (pos? (aget @cells @pos))
                                 (run-ops v cells pos out sums))
                    :print (let [n (aget @cells @pos)]
                                (.append out (char n))

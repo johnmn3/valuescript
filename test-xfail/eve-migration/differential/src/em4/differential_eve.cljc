@@ -23,7 +23,7 @@
       (let [k (type-key x)]
            (cond
             (= k "eve.map/EveHashMap") (into {} (map (fn [en] [(->host (key en)) (->host (val en))]) (e/seq x)))
-            (= k "eve.set/EveHashSet") (into #{} (map ->host (e/seq x)))
+            (= k "eve.set/EveHashSet") (set (map ->host (e/seq x)))
       ;; a sorted collection in its own order: the host's sorted map / set of the same keys (the suite's sorted keys
       ;; are longs, which compare)
             (= k "eve.sorted/EveSortedMap") (into (sorted-map) (map (fn [en] [(->host (key en)) (->host (val en))]) (e/seq x)))
@@ -31,7 +31,7 @@
             (= k "eve.vec/EveVector") (mapv ->host (e/seq x))
             (= k "eve.list/EveList") (apply list (map ->host (e/seq x)))
             (map? x) (into {} (map (fn [[a b]] [(->host a) (->host b)]) x))
-            (set? x) (into #{} (map ->host x))
+            (set? x) (set (map ->host x))
             (vector? x) (mapv ->host x)
             (seq? x) (apply list (map ->host x))
             :else x)))

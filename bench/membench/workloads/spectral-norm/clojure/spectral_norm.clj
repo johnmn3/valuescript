@@ -5,7 +5,7 @@
 ;;
 ;; Run: clojure -M spectral_norm.clj [n]
 
-(ns spectral-norm)
+(ns spectral-norm (:require [clojure.math :as math]))
 
 (defn a ^double [^long i ^long j]
       (let [ij (+ i j)]
@@ -39,6 +39,6 @@
                     (multiply-av v tmp) (multiply-atv tmp u))
            (let [uv (loop [i 0 s 0.0] (if (< i n) (recur (inc i) (+ s (* (aget u i) (aget v i)))) s))
                  vv (loop [i 0 s 0.0] (if (< i n) (recur (inc i) (+ s (* (aget v i) (aget v i)))) s))]
-                (println (format "%.9f" (Math/sqrt (/ uv vv)))))))
+                (println (format "%.9f" (math/sqrt (/ uv vv)))))))
 
 (apply -main *command-line-args*)

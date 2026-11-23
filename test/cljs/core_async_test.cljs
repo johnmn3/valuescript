@@ -21,15 +21,15 @@
 
 (deftest buffered-round-trip
          (let [c (channels/chan (buffers/fixed-buffer 2))]
-              (is (= true @(impl/put! c :a (handler (note :put-a)))))
-              (is (= true @(impl/put! c :b (handler (note :put-b)))))
+              (is (true? @(impl/put! c :a (handler (note :put-a)))))
+              (is (true? @(impl/put! c :b (handler (note :put-b)))))
               (is (= 2 (count (.-buf c))))
               (is (impl/full? (.-buf c)))
               (is (= :a @(impl/take! c (handler (note :take-1)))))
               (is (= 1 (count (.-buf c))))
               (is (= :b @(impl/take! c (handler (note :take-2)))))
               (is (nil? (impl/take! c (handler (note :parked-take)))))      ; nothing buffered: the taker parks
-              (is (= true @(impl/put! c :c (handler (note :put-c)))))     ; meets the parked taker, delivered by dispatch
+              (is (true? @(impl/put! c :c (handler (note :put-c)))))     ; meets the parked taker, delivered by dispatch
               (is (= [] @log))))
 
 (deftest unbuffered-rendezvous
@@ -39,7 +39,7 @@
               (impl/close! c)
               (is (impl/closed? c))
               (is (nil? @(impl/take! c (handler (note :take-closed)))))
-              (is (= false @(impl/put! c :y (handler (note :put-closed)))))))
+              (is (false? @(impl/put! c :y (handler (note :put-closed)))))))
 
 (deftest ring-buffer
          (let [r (buffers/ring-buffer 2)]

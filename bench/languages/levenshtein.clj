@@ -8,7 +8,15 @@
 ;; each bench/languages file is a standalone script (run alone) with the same harness inlined,
 ;; and ns-less scripts are analyzed as one shared namespace, so each file's harness defs read
 ;; as redefinitions of the previous file's. Each file defines them exactly once.
+;; clojure.math is not auto-loaded on the JVM route: the require is load-bearing
+;; for the clojure.math/sqrt call in bench-run below. Its duplicate-require ignore
+;; covers the shared-namespace analyzer artifact: ns-less scripts are analyzed as one
+;; user namespace, so each file's own require reads as a duplicate of the others'.
+#_{:clj-kondo/ignore [:duplicate-require]}
+(require (quote clojure.math))
+
 #_{:clj-kondo/ignore [:redefined-var]}
+
 (defn bench-run [f run-ms]
       (when-not (zero? run-ms)
                 (let [run-ns (* 1000000 run-ms)]
@@ -23,7 +31,7 @@
                                           min-t (reduce min new-times)
                                           max-t (reduce max new-times)
                                           variance (/ (reduce + (mapv (fn [t] (let [d (- t mean)] (* d d))) new-times)) n)
-                                          std-dev (Math/sqrt (double variance))]
+                                          std-dev (clojure.math/sqrt (double variance))]
                                          {:mean-ms (/ mean 1000000.0) :std-dev-ms (/ std-dev 1000000.0)
                                           :min-ms (/ min-t 1000000.0) :max-ms (/ max-t 1000000.0)
                                           :runs n :result result})))))))
@@ -56,8 +64,8 @@
                       (loop [j 1]
                             (when (<= j m)
                                   (let [cost (if (= (.charAt a (dec j)) (.charAt b (dec i))) 0 1)]
-                                       (aset curr j (min (+ (aget prev j) 1)
-                                                         (+ (aget curr (dec j)) 1)
+                                       (aset curr j (min (inc (aget prev j))
+                                                         (inc (aget curr (dec j)))
                                                          (+ (aget prev (dec j)) cost))))
                                   (recur (inc j))))
                       (recur (inc i) curr prev))))))
@@ -78,6 +86,6 @@
       warmup-ms (parse-long (second *command-line-args*))
       input-path (nth *command-line-args* 2)
       words (filterv (fn [s] (not= s "")) (str/split-lines (slurp input-path)))]
-     (when (> warmup-ms 0)
+     (when (pos? warmup-ms)
            (bench-run (fn [] (levenshtein-distances words)) warmup-ms))
      (println (format-results (bench-run (fn [] (levenshtein-distances words)) run-ms))))

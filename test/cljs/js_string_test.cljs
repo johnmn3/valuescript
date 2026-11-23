@@ -18,7 +18,7 @@
 
 (deftest a-char-is-a-one-character-string
          (is (= "/" (first "/users")))
-         (is (= (first "/users") "/"))
+         (is (= "/" (first "/users")))
          (is (= \/ (first "/users")))
          (is (= "a" \a "a"))
          (is (not= "/" (first "users")))

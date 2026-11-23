@@ -86,7 +86,7 @@
               (.appendChild host (.createTextNode js/document "old"))
               (set! (.-innerHTML host) "")
               (is (= "" (.-innerHTML host)))
-              (is (= 0 (.-length (.-childNodes host))))
+              (is (zero? (.-length (.-childNodes host))))
               (.appendChild host (.createElement js/document "ul"))
               (is (= "<ul></ul>" (.-innerHTML host)))
               (set! (.-innerHTML host) "<b>x</b>")
@@ -94,7 +94,7 @@
 
 (deftest history
          (.addEventListener js/window "popstate"
-                            (fn [e] (swap! pops conj [(.-pathname js/location) (if (.-state e) (.-page (.-state e)) nil)])))
+                            (fn [e] (swap! pops conj [(.-pathname js/location) (when (.-state e) (.-page (.-state e)))])))
          (.pushState js/history #js {:page 1} "" "/a")
          (.pushState js/history #js {:page 2} "" "/b?x=1#top")
          (is (= "/b" (.-pathname js/location)))

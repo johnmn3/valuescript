@@ -16,8 +16,8 @@
          (is (= [-1084733587 484763065] (words (long/fromString "bf58476d1ce4e5b9" 16))))
          (is (= [1121248276 1825122771] (words (.multiply (long/fromString "bf58476d1ce4e5b9" 16)
                                                           (long/fromString "94d049bb133111eb" 16)))))
-         (is (= "-1" (.toString (long/fromNumber -1))))
-         (is (= "12345678901234" (.toString (long/fromString "12345678901234" 10))))
+         (is (= "-1" (str (long/fromNumber -1))))
+         (is (= "12345678901234" (str (long/fromString "12345678901234" 10))))
          (is (= [0 -2147483648] [(.getHighBits (.shiftRightUnsigned (long/fromBits 0 -1) 32)) (.getHighBits (long/fromBits 0 -2147483648))])))
 
 (deftest splittable-random

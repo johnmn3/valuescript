@@ -14,7 +14,7 @@
 
 (defn make-tree [depth]
       (let [node (Node. nil nil)]
-           (if (> depth 0)
+           (if (pos? depth)
                (Node. (make-tree (dec depth)) (make-tree (dec depth)))
                node)))
 
