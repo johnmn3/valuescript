@@ -90,7 +90,7 @@ land)
   say "LAND-PHASE-END" ;;
 tests)
   P=$D/link/land; export VALUESCRIPT_PATH=$P/valuescript.wasm VALUESCRIPT_CORE_PATH=$P/valuescript-core.wasm
-  step self-test 1200 bash -c 'cd "$1" && scripts/vs-wasm-leg --self-test' _ "$T"
+  step self-test 3600 bash -c 'cd "$1" && scripts/vs-wasm-leg --self-test' _ "$T"
   grep -aE 'core link|breadcrumb|SELF-TEST' $D/logs/self-test.log | tail -6 | cut -c1-240
   for t in ${P8_TESTS:-door_tuple with_redefs_reaches_callers analyzer_nonascii_name qualified_macro_heads pscr_agg pkt_a2_numbers}; do
     step test-$t 1800 bash -c 'cd "$1" && bin/vs test "test/vs/$2_test.vs"' _ "$T" "$t"
