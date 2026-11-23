@@ -13,6 +13,9 @@
      (spawn ::renderer
             (t/add-watch state ::render (fn [_ _ _ _] (swap! log conj :rendered)))))
 
+;; splint/disable reason: (+ 1 2) is the demonstrated payload — this file is the
+;; cljs-thread shapes demo, and the future's body is the shape under demonstration.
+#_{:splint/disable [style/plus-one]}
 (println "future" @(future (+ 1 2)))
 (println "in" @(in renderer (+ 3 4)))
 (swap! state update :counter inc)
