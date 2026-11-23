@@ -25,8 +25,9 @@
           (if (not= r 0) (i/throw! "java.io.IOException" (f/-reason r))))))
     nil))
 
-(defn- fm-write [m s]
-  (let [n (+ @(get m :n) (count s))]
+(defn- fm-write [m x]
+  (let [s (if (string? x) x (str x))   ;; Writer.write(int) hands -writeStr a char
+        n (+ @(get m :n) (count s))]
     (vs.core/rt-accpush (vs.core/rt-stream-ref @(get m :w) 1) s)
     (vreset! (get m :n) n)
     (if (>= n (get m :sz)) (fm-flush m))
