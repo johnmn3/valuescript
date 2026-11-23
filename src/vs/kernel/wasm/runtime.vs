@@ -4263,7 +4263,12 @@
                mem_bytes  :- :i32 0]
          (wasm/when (wasm/< cand 65536) (wasm/return 0))
          (wasm/set! mem_bytes (wasm/* (wasm/memory-size) 65536))
-         (wasm/when (wasm/>= (wasm/+ cand 24) mem_bytes) (wasm/return 0))
+         ;; UNSIGNED: at the 2 GiB maximum (32768 pages) mem_bytes wraps to 0x80000000, which a signed >= reads as
+         ;; INT_MIN, so every cand compared past the memory's end and no form was a slab form. MEASURED (lane D4,
+         ;; 2026-11-22): the mesh grows memory to its maximum for the doorbell page (term/hosts/c/mesh.c), and a
+         ;; REPL-mode program's (vs.repl.embed/start!) parse-ns-form answered nil, trapping in nsc-add-def!; this
+         ;; compare as i32.ge_u, patched into the same modules, ran them right on the mesh and at a 2 GiB memory.
+         (wasm/when (wasm/>=u (wasm/+ cand 24) mem_bytes) (wasm/return 0))
          (wasm/set! page_base
            (wasm/+ 65536
                 (wasm/* (wasm/div-u (wasm/- cand 65536) 1048576) 1048576)))

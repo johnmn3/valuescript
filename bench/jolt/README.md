@@ -28,6 +28,14 @@ top-level forms and does not call `-main`, so each file gained a footer:
 (apply -main *command-line-args*)
 ```
 
+One bench needs a second line: `compile_forms.clj` calls `load-string`, which a
+statically compiled VS artifact refuses by ruling (2026-10-06: static artifacts
+carry no runtime compiler; `core.vs` prog-h-repl), so its ns name carries
+`^{:vs/repl true}` — the switch that compiles the program with the REPL engine.
+JVM Clojure reads it as metadata and ignores it; the measured work is unchanged.
+Without it the bench exits 1 at its first `load-string` (`RUN-TRIP … load-string
+needs the REPL`, the Nov 20/21 J sittings).
+
 Bench bodies are otherwise byte-identical to upstream. Known host-surface
 risks, to be confirmed per bench by running (not assumed): `jolt.ffi`
 requires (byte_arrays, ffi_arenas, ffi_typed_arrays), `java.io` host IO
