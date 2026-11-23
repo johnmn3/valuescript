@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-apar-thread-steps
 source src/vs/analyzer.vs
 span sha256:1a4a30ff600ee0d527ad45bb2efa936dd0227d488706131db0423098f016437e 340
-order 384
+order 385
 module fn fn.wasm sha256:15b1eed13eababa7e210d458033a06c1218121518a0de2a91631937a0fcbf559 1003 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "js-nth"

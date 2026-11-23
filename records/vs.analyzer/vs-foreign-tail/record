@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-tail
 source src/vs/analyzer.vs
 span sha256:f77da3649e40f7654e12a947f61626996e9aacea5ea86cb62a384fc71f495468 573
-order 772
+order 773
 module fn fn.wasm sha256:cec169c9f5f7be49527836573e6654c3d7bc7fbc78cfb1bc045c66e04c13de20 1835 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

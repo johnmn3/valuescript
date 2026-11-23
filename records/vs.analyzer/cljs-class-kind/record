@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-class-kind
 source src/vs/analyzer.vs
 span sha256:6b3f77030c01519be9c2ceafb66f061c7f007d425d72f4913df9a90c76f318b7 827
-order 1019
+order 1020
 module fn fn.wasm sha256:714ee99c793e4c1d9f8d2b87cfa20f517da99d994aa885187d8c06f77338c712 4152 kind=1
 leaf fn 0 "PersistentVector"
 leaf fn 1 "values-equal"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/coll-node?
 source src/vs/core.vs
 span sha256:5e71d40ae7bc3d866fd8c9aa82ec6911bf7ccba1474881a1c2ca20c52c35e217 124
-order 148
+order 1
 module fn fn.wasm sha256:fd05aba7eff4dd2ae74ea1aeb16d3c990f30591772ec23ff3798645eed210e41 1516 kind=1
 leaf fn 0 "_isCons"
 leaf fn 1 "aget"

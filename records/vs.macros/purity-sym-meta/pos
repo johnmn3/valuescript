@@ -1,20 +1,36 @@
 == fn
 vs-pos 1 relative
 341 2 2 7 2 28
-472 2 -4 7 -4 45 vs.macros/-truthy?
+472 2 2 3 9 9
 474 2 3 13 3 42
-483 2 3 5 8 14
+483 2 -4 17 -4 44 vs.macros/-js-fn?
 485 2 4 11 4 23 vs.macros/-truthy?
+513 2 -52 29 -52 36 vs.macros/-acc0
+525 2 4 11 4 23 vs.macros/-truthy?
+624 2 -106 5 -106 31
+628 2 4 11 4 23 vs.macros/-truthy?
+729 2 -6 24 -6 34
+822 2 4 11 4 23 vs.macros/-truthy?
+971 2 -29 61 -29 68 vs.macros/-acc0
+983 2 4 11 4 23 vs.macros/-truthy?
 1025 2 4 7 8 13
 1027 2 5 23 5 41 vs.macros/-js-get
-1186 2 5 13 5 42 vs.macros/-truthy?
-1432 2 -13 27 -12 173
-1525 2 5 13 5 42 vs.macros/-truthy?
-1728 2 5 9 7 61
-1736 2 7 25 7 45 vs.macros/-js-get
-1895 2 7 15 7 46 vs.macros/-truthy?
-2437 2 7 11 7 60
-2450 2 5 9 7 61
-2451 2 4 7 8 13
-2457 2 -4 7 -4 45 vs.macros/-truthy?
-2463 0 0 0 0 0
+1193 2 -28 22 -28 44 vs.macros/-make-vector
+1195 2 -106 5 -106 31 vs.macros/-acc0
+1197 2 -28 22 -28 44 vs.macros/-make-vector
+1224 2 5 23 5 41 vs.macros/-js-get
+1356 2 -103 22 -103 36 vs.macros/-vec4
+1367 2 5 23 5 41 vs.macros/-js-get
+1369 2 5 13 5 42 vs.macros/-truthy?
+1767 2 -28 45 -28 67 vs.macros/-make-vector
+1772 2 5 13 5 42 vs.macros/-truthy?
+1911 2 5 9 7 61
+1919 2 7 25 7 45 vs.macros/-js-get
+2261 2 7 15 7 46 vs.macros/-truthy?
+2507 2 -12 94 -12 116 vs.macros/-make-vector
+2600 2 7 15 7 46 vs.macros/-truthy?
+2803 2 7 11 7 60
+2816 2 5 9 7 61
+2817 2 4 7 8 13
+2823 2 2 3 9 9
+2829 0 0 0 0 0

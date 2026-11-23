@@ -5801,9 +5801,31 @@
                a acc]
           (if (< i n) (recur (+ i 1) (agg-census-walk (form-nth x i) ns ridx (+ depth 1) a)) a)))
     :else acc))
+;; THE DEFN'S OWN EXPANSION is no second definition (agg-note-def!'s rule, carried to the census): the
+;; (def name (fn name …)) a root defn expands to is analyzed again as a root-scope form; walked, it entered the census as a
+;; second :def of the name with another text, and the splice barrier (macros.vs -agg-splice-barrier?) read it as a
+;; redefinition between the stage's def and the site — so NO stage spliced at a real site. MEASURED (C11 unit 7,
+;; 2026-11-23, THE SESSION on the :redef dev image of CP17's records, the walk over hand-built inputs): the census with
+;; one :def of rowr — SPLICED; the same plus the expansion's :def event — KEPT; and at real sites every stage, the
+;; agg_stage_splice_test controls included, built its [k v] vector (specs/fold-fix/probes/c11/spl2.vs: 1,201 B a row
+;; against 49 for pre-built pairs). The expansion is recognised exactly as agg-note-def! recognises it, against the
+;; source form the entry keeps; its root still counts.
+(defn agg-census-expansion? [form ns]
+  (if (form-list? form)
+    (if (> (form-count form) 2)
+      (let [nmf (form-nth form 1)]
+        (if (reader-symbol? nmf)
+          (let [e (f6-direct-def-ent (if (nil? (deref agg-defs)) (make-vector (reader-accum-new)) (deref agg-defs))
+                                     (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name nmf)))]
+            (if (nil? e) false (if (nil? (form-nth e 1)) false (agg-defn-expansion? (form-nth e 1) form))))
+          false))
+      false)
+    false))
 (defn agg-census-root! [form ns]
   (let [ridx (deref agg-root-count)
-        walked (agg-census-walk form ns ridx 0 (make-vector (reader-accum-new)))
+        walked (if (agg-census-expansion? form ns)
+                 (make-vector (reader-accum-new))
+                 (agg-census-walk form ns ridx 0 (make-vector (reader-accum-new))))
         cur (deref agg-census)
         n (form-count walked)]
     (reset! agg-census

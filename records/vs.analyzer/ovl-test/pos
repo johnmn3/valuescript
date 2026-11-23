@@ -36,6 +36,7 @@ vs-pos 1 relative
 1313 2 11 62 11 83
 1325 2 11 47 11 84 vs.analyzer/accumulator-1
 1343 2 11 32 11 89 vs.analyzer/__vs-jsConcat
+1345 2 -83 93 -83 115
 1850 2 11 21 11 90
 1865 2 9 9 11 91 cond
 1867 2 4 7 11 92

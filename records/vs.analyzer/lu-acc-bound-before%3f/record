@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-acc-bound-before?
 source src/vs/analyzer.vs
 span sha256:4bd2648c86dd09f7047d5d65840c1813264e8929cec91f782e6c33fb2dd36eff 129
-order 1237
+order 1238
 module fn fn.wasm sha256:6dd1547e73c366b6b0745cab4e5199d9b9a2ff9605e4841dd9c82144089a1313 634 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/lu-mentions?"

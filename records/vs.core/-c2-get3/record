@@ -32,6 +32,5 @@ leaf fn 24 "vs.core/rt-nil?"
 leaf fn 25 "vs.core/struct-get-arm"
 leaf fn 26 "vs.core/rt-call3"
 leaf fn 27 "vs.core/coll-get-rest"
-inline vs.core/tuple-get
 layout value collection
 minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

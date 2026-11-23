@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-dot-form?
 source src/vs/analyzer.vs
 span sha256:0bbddb7a5597fe24a8835983d8619b55a1165d3235bb0290a97c217f38bd085f 338
-order 1002
+order 1003
 module fn fn.wasm sha256:9172fa4ba0cc2076b9888f8ad45dc7e057bcf3f2c272110bbf2e20e2f1f06bb3 2186 kind=1
 leaf fn 0 "."
 leaf fn 1 "values-equal"

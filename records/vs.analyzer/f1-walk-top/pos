@@ -20,9 +20,7 @@ vs-pos 1 relative
 632 2 9 9 9 18
 769 2 9 5 9 92
 774 2 9 70 9 85
-860 2 9 52 9 86 vs.analyzer/f1-acc-from
-903 2 -93 80 -93 119
-909 2 9 52 9 86 vs.analyzer/f1-acc-from
+860 2 -96 108 -96 152 vs.analyzer/f1-acc-from
 1034 2 9 33 9 90
 1043 2 9 22 9 91
 1050 2 9 5 9 92

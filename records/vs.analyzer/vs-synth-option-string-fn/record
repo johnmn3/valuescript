@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-synth-option-string-fn
 source src/vs/analyzer.vs
 span sha256:a95549f717c89932ab234d5f2f8978bdff9780f3c1869c09bb4e93e090c3f552 1325
-order 653
+order 654
 module fn fn.wasm sha256:cb756d986a59feb81723e6ff6bd8a64dc510df11adb6baf7873bd5c49f7691e1 1304 kind=1
 leaf fn 0 "a0"
 leaf fn 1 "_inst"

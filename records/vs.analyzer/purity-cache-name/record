@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/purity-cache-name
 source src/vs/analyzer.vs
 span sha256:7bf6398b84acd7590b5b1affcdf9325180172452f268ee7974f117d84856f705 274
-order 842
+order 843
 module fn fn.wasm sha256:5ebda1821b69bda77b169626c3f1fd9170f1a9569a2cf3db58d1cf39a4cc8f62 892 kind=1
 leaf fn 0 "vs.analyzer/reader-symbol-meta"
 leaf fn 1 "impure"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/coll-vector-nonstorable
 source src/vs/core.vs
 span sha256:1e168fdd90e750302678558fa44b943d45902079b6bf59dff1c3a4160e74dbee 77
-order 151
+order 4
 module fn fn.wasm sha256:2dee7c5417c10277d3f72e44833cb43a6160dab394fc3332ebca16c1286e4abd 380 kind=1
 leaf fn 0 "slice"
 leaf fn 1 "vector"

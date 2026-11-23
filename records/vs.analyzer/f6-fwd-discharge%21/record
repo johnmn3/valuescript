@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-fwd-discharge!
 source src/vs/analyzer.vs
 span sha256:c3ce37b95fed8154621a94a07bd1e3ac61d79c5c57250c25d2dc8fffded69b8a 4379
-order 620
+order 621
 module fn fn.wasm sha256:118015f9392b743047b0362374e77bcbd87f6b0c22df7be6e644e9c500b92424 17193 kind=1
 module clo-e2307ac8f8c4bfa2 clo-e2307ac8f8c4bfa2.wasm sha256:5f674523bcf3f89add50d66d0661151df701936d0570bdd6ae7f2af4ad8514e8 839 kind=1 cid=clo-e2307ac8f8c4bfa2 capc=1 argc=1
 leaf fn 0 "vs.analyzer/f6-fwd-unit"

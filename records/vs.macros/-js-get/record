@@ -3,7 +3,7 @@ name vs.macros/-js-get
 source src/vs/macros.vs
 span sha256:5335c4659a9d30458b5e5b28271e5416a1a841928571d45416412ab070596bfb 50
 order 42
-module fn fn.wasm sha256:8631d8c31b0ab57d50be6af3abe24aeb990b45f4085fe05dfbcaea3fffffabf6 498 kind=1
+module fn fn.wasm sha256:afe056017869fb99e0cfd6d4f7f17017db5a4b7a5123eb49d0ef6e21234ae3c7 681 kind=1
 leaf fn 0 "aget"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

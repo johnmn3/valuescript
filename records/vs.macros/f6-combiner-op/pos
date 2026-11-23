@@ -1,22 +1,13 @@
 == fn
 vs-pos 1 relative
-369 2 -1 25 -1 75 vs.macros/-val-eq
-1332 2 -42 44 -42 61 vs.macros/-make-vector
+369 2 3 5 3 26 vs.macros/f6-sym-named?
+1332 2 2 3 8 15 cond
 1340 2 4 5 4 26 vs.macros/f6-sym-named?
-2303 2 -21 83 -21 90 vs.macros/-acc0
+2303 2 2 3 8 15 cond
 2311 2 5 5 5 28 vs.macros/f6-sym-named?
-2448 2 -38 22 -35 69 vs.macros/-list3
-2780 2 5 5 5 28 vs.macros/f6-sym-named?
-3274 2 -21 83 -21 90 vs.macros/-acc0
+3274 2 2 3 8 15 cond
 3282 2 6 5 6 28 vs.macros/f6-sym-named?
-3961 2 -40 34 -40 91 vs.macros/-list2
-4098 2 6 5 6 28 vs.macros/f6-sym-named?
-4245 2 -43 19 -42 80
-4253 2 7 5 7 29 vs.macros/f6-sym-named?
-5216 2 -22 38 -21 152 vs.macros/-acc-push
-5224 2 -43 19 -42 80
-5228 2 -22 38 -21 152 vs.macros/-acc-push
-5229 2 -43 19 -42 80
-5230 2 -21 83 -21 90 vs.macros/-acc0
-5232 2 -42 44 -42 61 vs.macros/-make-vector
+4245 2 2 3 8 15 cond
+4253 2 -1 36 -1 74 vs.macros/f6-sym-named?
+5216 2 2 3 8 15 cond
 5233 0 0 0 0 0

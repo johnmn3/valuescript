@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/dialect-directive?
 source src/vs/analyzer.vs
 span sha256:d2f46662f02f4bd6d7e5e68a14b2a4e052276adeaec7b441a4170e3398e27112 138
-order 1008
+order 1009
 module fn fn.wasm sha256:8488d0b1886ea0db55e40834d53ac5dd388107ba121a4d53cdaa783a8802dd1e 739 kind=1
 leaf fn 0 "--vs-dialect"
 leaf fn 1 "values-equal"

@@ -3,11 +3,13 @@ name vs.macros/-obj
 source src/vs/macros.vs
 span sha256:c72536ccc628a08f3f2b70feeb0bdb5cd2a15b9217a5b51eb8d1af9b9e897cf8 183
 order 2
-module fn fn.wasm sha256:cf7526e04f419fab1fa0887c12403f29009c18233ceaebdbe22a5a18428ea22d 634 kind=1
+module fn fn.wasm sha256:317d9d9f6cc8551ab24be43d88589179a59a7fd5c75033e150b74b17053a982b 1229 kind=1
 leaf fn 0 "length"
 leaf fn 1 "Object"
 leaf fn 2 "aget"
-leaf fn 3 "aset"
+leaf fn 3 "vs.core/rt-store!"
+leaf fn 4 "vs.core/rt-acc-set"
+leaf fn 5 "aset"
 inline vs.macros/-obj-set
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

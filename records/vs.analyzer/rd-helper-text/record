@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-helper-text
 source src/vs/analyzer.vs
 span sha256:74f8e40fffe8890d2b5fcf09bca92d6b30dd350300fdd772be544d521f6a4486 421
-order 437
+order 438
 module fn fn.wasm sha256:a3b85fb9a9bb92db41b0d7f30eea8f1d4451efb0d184921696f0bc4d770df4b2 1521 kind=1
 leaf fn 0 "vs.analyzer/rd-fc-on"
 leaf fn 1 "lookup-value"

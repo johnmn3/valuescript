@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-lines-of
 source src/vs/analyzer.vs
 span sha256:d579da09edaf8a569ef3ef5117b7139bcaecee9413bfa4cbbfe6e03a43022c93 565
-order 402
+order 403
 module fn fn.wasm sha256:dfc8902cf7b4b4e399009c77a0b5dcb901a7d2bd20a56d6d330393a8d12d1980 2765 kind=1
 leaf fn 0 "vs.analyzer/f6-direct-unit-def"
 leaf fn 1 "form-count"

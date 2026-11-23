@@ -1596,3 +1596,30 @@ verdict (agg-note-def! stores (agg-verdict-of q) from f1-verdicts), its flags, t
 in -agg-splice-of's shape checks. Naming which needs the compiler instrumented: -agg-splice-of is a private, direct-linked
 callee in the shipped builder, so a session redefinition does not reach it; the vehicle is THE SESSION on a :redef dev
 image (one link, price row link-redef 524 s), then the fix, then the probe pair. No fix made; no build run.
+
+### Nov 23, ~5:00 AM ET — C11 lane A, unit 7: why no stage splices at a real site — three producers, read in THE SESSION
+Vehicle: THE SESSION (vs-embed --exec-load abi, `session exec lazy`) on the :redef dev image of CP17's records
+(/home/user/valuescript/.work/dev-image/w19/link/byform.wasm), vs.macros/agg-walk-form called over the analyzer's real
+inputs against agg_stage_splice_test's hand-built ones, one input swapped at a time (driver .work/ses/drive.py):
+1. THE DEFN'S NAME META. agg-defs' entry of (defn rowr [r] …) holds a name symbol carrying {:arglists ([r])}: macros.vs
+   defn-name-meta attaches it onto the SOURCE's symbol (vs.reader/__vs-attachMeta), after agg-note-def! noted the form —
+   (defn q2 [x] x) read nil name meta before expand-defn and the arglists after. -agg-splice-spine-ok? then refuses
+   every defn as one written with name metadata. Swapping only that entry's form for the read one: KEPT -> SPLICED.
+2. THE CENSUS'S SECOND :DEF. agg-census-root! walks the (def name (fn name …)) expansion as another root: two :def
+   events of the name, so clause C (exactly one census :def per closure name) refuses. Hand-built census + the expansion's
+   event: SPLICED -> KEPT.
+3. CLAUSE D. -agg-barrier-interval-ok? refuses ANY def in a root between the stage's and the site's, so a stage defined
+   above its step (vanilla: parse-line, add-row, fold-chunk) never splices: (defn pc …) with parse-line's body, written
+   after add-row, spliced at its site; parse-line above add-row did not.
+With all three changed in the session (clause D's session copy kept at its 3-arity, the image's caller being direct), a
+fresh namespace of vanilla's forms compiles parse-line__aggcap (and rowr's, pa's … pd's) — every stage splices.
+The change list (rule 22), the build carries this and nothing else:
+- macros.vs defn-name-meta / defn-core: the meta on a fresh symbol of the name (the source's own reader meta copied
+  first), the expansion written with it; the source form untouched.
+- analyzer.vs agg-census-expansion? / agg-census-root!: the defn's own expansion adds no census event (its root counts).
+- macros.vs -agg-closure-names? / -agg-barrier-interval-ok? / -agg-splice-barrier?: clause D refuses a def between
+  only of a name the inlined body can mean (a closure name: the unit's def of it or the qualified name it spells);
+  shifts and macros still refuse.
+- core.vs prog-h-tup-class's compares (934faa9295, STALE) ride the same harvest.
+- test/vs/splice_real_site_test.vs: a REAL site (stage above its step): the capture def exists, the answer equals the
+  generic fold's, and class-7 blocks over 4,000 rows stay under 400 (kept: ~8,000).

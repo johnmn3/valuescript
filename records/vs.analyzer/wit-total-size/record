@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-total-size
 source src/vs/analyzer.vs
 span sha256:0be87555d037793bd08fb75f67b4bcdde600aaf2443dd7423e1941a202b9f8f9 40
-order 888
+order 889
 module fn fn.wasm sha256:c5b9aa7da0bc4529324bd4879a4eb3ebc965329f044bbfc9005d35e4c9541780 370 kind=1
 leaf fn 0 "js-nth"
 layout value

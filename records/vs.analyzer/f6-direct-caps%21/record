@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-caps!
 source src/vs/analyzer.vs
 span sha256:436fd48c3ecefe388535ab68d9ab8f2e4c6af7c45f9f9c7898d1211c137159e5 472
-order 404
+order 405
 module fn fn.wasm sha256:a1f83ea7fff684d55ea542e92c6f1e2a708271921f5ab3f8a6f45105bcd1f6fe 1878 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/try-show
 source src/vs/analyzer.vs
 span sha256:72e7513e6b1c4985e2cd10daf30e3b815ba56f0d976d03535fab291de5b39798 308
-order 1078
+order 1079
 module fn fn.wasm sha256:51a43eac5f4bea6815eed827a73225d94c2eb9f086f3f9bb00de6c7e439d4abe 1056 kind=1
 leaf fn 0 "null"
 leaf fn 1 "/"

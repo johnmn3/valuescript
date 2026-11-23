@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-kw-lift-form
 source src/vs/analyzer.vs
 span sha256:329977afa2a8f26263867d1cd03d93368ef72467f29baf141d343efce115bcc4 1291
-order 658
+order 659
 module fn fn.wasm sha256:e941bd896cb5b8ffedfa5721595cd6575e5fc713251458e5c82281f190ef9b7d 2240 kind=1
 leaf fn 0 "vs.analyzer/wit-kind"
 leaf fn 1 "prim"

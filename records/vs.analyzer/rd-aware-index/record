@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-aware-index
 source src/vs/analyzer.vs
 span sha256:6abd0805b6e8660675fdefee351d832bf78c93dee5a50deac5b1f2e2138f8a61 535
-order 532
+order 533
 module fn fn.wasm sha256:65ddc911ab0d44576244c3786d137946ba5639cb35d5231210a06b637c8e682e 2655 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

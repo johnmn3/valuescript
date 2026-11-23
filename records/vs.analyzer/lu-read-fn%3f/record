@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-read-fn?
 source src/vs/analyzer.vs
 span sha256:5de5111ff3b8873e923dbd3ca5457bbf33721957d1a694500ccd148e18d92cd2 292
-order 1198
+order 1199
 module fn fn.wasm sha256:2021479558a1ba35a8af12d5c6771798cb0f765ba7c047765aabbfc0fbad1cd2 2212 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "values-equal"

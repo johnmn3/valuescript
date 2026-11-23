@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-lay-path
 source src/vs/analyzer.vs
 span sha256:92a1cf88865425fa65701de1610be49fb4b5bb1242217d4be62c207839d00ffd 531
-order 833
+order 834
 module fn fn.wasm sha256:45aed990d2d8163a66bc1058563d67a3eb7c57e52a076b80cb569dc9eed228da 1850 kind=1
 leaf fn 0 ""
 leaf fn 1 "vs.analyzer/vs-kw-text"

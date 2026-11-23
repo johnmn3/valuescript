@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/bind-entry-sig
 source src/vs/analyzer.vs
 span sha256:8ffe66a9b58bc92a2a2abd2379bafcaf9dcb3e7ffbddc41baddf6d0fe620ef60 40
-order 938
+order 939
 module fn fn.wasm sha256:60f89104fcc4f22239fbf4dd94e1565c7202385675b9f531181f76a4e8eeedd3 370 kind=1
 leaf fn 0 "js-nth"
 layout value

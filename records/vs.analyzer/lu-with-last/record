@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-with-last
 source src/vs/analyzer.vs
 span sha256:bfd353e13e8f3e4d11c96d8fa0acc0380d357b7036c1bd786ce73f5eaecd17d4 117
-order 1234
+order 1235
 module fn fn.wasm sha256:d46ad1482390b9a6fad2a6032718fa50e8b2d6cd24d18124b0e841eb846a887c 738 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "form-count"

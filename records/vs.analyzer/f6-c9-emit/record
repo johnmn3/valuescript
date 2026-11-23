@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-c9-emit
 source src/vs/analyzer.vs
 span sha256:4eb8f8e74a41dbec5a8a8f27d84d00083a94266f5a635bb86c1f12b7d3036902 1535
-order 596
+order 597
 module fn fn.wasm sha256:15046238a3fada11b438e0b6079bfe48ef15e7f21aa6bc151e61afe3bbf40c45 3282 kind=1
 leaf fn 0 "i--vs-c9"
 leaf fn 1 "vs.reader-host/sym"

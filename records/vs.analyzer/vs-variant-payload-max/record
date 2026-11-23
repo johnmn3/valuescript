@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-variant-payload-max
 source src/vs/analyzer.vs
 span sha256:09643d49468c430a71941d3824d2dd3cedfeaf9b1e3f4a7d1849f8a0fc3dc0d5 451
-order 701
+order 702
 module fn fn.wasm sha256:290c60f72ebe85bb1c2f653e8ccb177a7ed73f2533e013e68abde38c12f417f4 1090 kind=1
 leaf fn 0 "vs.analyzer/wit-cases"
 leaf fn 1 "form-count"

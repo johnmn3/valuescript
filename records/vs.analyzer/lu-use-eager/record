@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-use-eager
 source src/vs/analyzer.vs
 span sha256:89acca26e2f607155319b4a84754fa06724766e48e8198d0f56fed4b29926e73 1168
-order 1222
+order 1223
 module fn fn.wasm sha256:45a68778d53f6586caa3d3c4f46db64d3570ed9fbcf004a11a5be4bdc12fe16c 3971 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "do"

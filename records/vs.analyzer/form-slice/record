@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/form-slice
 source src/vs/analyzer.vs
 span sha256:e05158ac300542d449d182746016e21da081b9740857917c79ffab0453fd1eed 191
-order 948
+order 949
 module fn fn.wasm sha256:6538959399706953de8e2fb5fd0809622774e5c71092e9b6b5376af8d5f7a3cb 867 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

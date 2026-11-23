@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-nth-pair?
 source src/vs/analyzer.vs
 span sha256:11e2ece35ca25386a08c5c5108143bddea7a13bb3d049289002fe601e0d1d7f3 423
-order 476
+order 477
 module fn fn.wasm sha256:0195b5a8acb4a140b99b03cd3372badbe0c689751ef2255ee80771289867556b 1770 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

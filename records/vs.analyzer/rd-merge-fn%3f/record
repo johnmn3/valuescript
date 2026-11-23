@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-merge-fn?
 source src/vs/analyzer.vs
 span sha256:bee93346fbe0986924cd2989c47c88aef8047ebfc15176fb5064aaff6b01c238 2022
-order 478
+order 479
 module fn fn.wasm sha256:780fc82d346eae27b0bedb3d1f861270232452f5d17487418f3b8b266385177f 6063 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

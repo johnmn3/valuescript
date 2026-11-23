@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-core-name
 source src/vs/analyzer.vs
 span sha256:9ea170f40042ee648a63f734974302fc11ba465f2cbccf93f067b13083eba21c 791
-order 962
+order 963
 module fn fn.wasm sha256:3c99cf169d0599c7d8506bca28f7f8adfdc55d9f367c9cb12b5091ab8f510508 2655 kind=1
 leaf fn 0 "class"
 leaf fn 1 "values-equal"

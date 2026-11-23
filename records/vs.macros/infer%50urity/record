@@ -2,8 +2,8 @@ vs-record 1
 name vs.macros/inferPurity
 source src/vs/macros.vs
 span sha256:d57390da06abe655117a75bee357e228fcc1c150793ff362b5ede2fbd9794ba6 276
-order 541
-module fn fn.wasm sha256:5afbe74f9a7a78902ae42fb0687a1684e392477f1d5c9b1eaf17d8ab7c90a747 3114 kind=1
+order 542
+module fn fn.wasm sha256:68210bf89ce716f5f8118726e8bf181e0eb89c4d9975096ed46608a2ab9f72fe 3663 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 ""
 leaf fn 2 "locals"
@@ -21,4 +21,4 @@ inline vs.macros/-empty-locals
 inline vs.macros/-js-get
 inline vs.macros/-truthy?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/__vs-defMeta
 source src/vs/analyzer.vs
 span sha256:3a45a8eb9cab8b0583be5d361e71ee430d0b755b4bf3ef8b4c62e5c0635556f0 520
-order 740
+order 741
 module fn fn.wasm sha256:7958410824a855a8085fdeb2f847b81a1b18f942a004c5c07751ea2f22f81907 999 kind=1
 leaf fn 0 "doc"
 leaf fn 1 "vs.analyzer/js-obj"

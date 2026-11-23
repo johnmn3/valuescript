@@ -20,8 +20,6 @@ vs-pos 1 relative
 720 2 5 16 5 58 and
 806 2 5 41 5 56
 864 2 5 30 5 57
-866 2 -79 36 -79 43 vs.macros/-acc0
-873 2 5 30 5 57
 880 2 5 41 5 56
 938 2 5 30 5 57
 954 2 5 16 5 58 and
@@ -30,25 +28,15 @@ vs-pos 1 relative
 1046 2 5 12 5 71
 1050 2 2 3 9 18
 1052 2 6 14 6 22
-1077 2 -77 108 -77 115 vs.macros/-acc0
-1086 2 6 14 6 22
-1110 2 6 9 6 66 and
-1140 2 -80 36 -80 43 vs.macros/-acc0
-1192 2 6 9 6 66 and
+1110 2 -3 22 -3 29
 1196 2 6 49 6 64
 1254 2 6 23 6 65
-1261 2 6 9 6 66 and
+1261 2 -3 22 -3 29
 1345 2 6 5 9 17
 1347 2 7 36 7 51
 1405 2 7 16 7 59
-1414 2 7 7 8 55
+1414 2 -23 7 -20 11
 1416 2 8 36 8 44
 1422 2 8 9 8 54 vs.macros/purity-join-children
-1681 2 -78 70 -78 92 vs.macros/-make-vector
-1738 2 8 9 8 54 vs.macros/purity-join-children
-1899 2 -76 36 -76 43 vs.macros/-acc0
-1906 2 8 9 8 54 vs.macros/purity-join-children
-1983 2 -81 24 -81 46 vs.macros/-make-vector
-1995 2 8 9 8 54 vs.macros/purity-join-children
 2027 2 6 5 9 17
 2034 0 0 0 0 0

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ovl-test
 source src/vs/analyzer.vs
 span sha256:ca30a71082e7e7b80ad57a5e98a3ecf5e568996323e9a47940bd7ffb6ba285b7 520
-order 993
+order 994
 module fn fn.wasm sha256:69c25e50d5c3a3389fa3cba2a539c4633c3e8da0628a316749dec5591cc93fdf 1997 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

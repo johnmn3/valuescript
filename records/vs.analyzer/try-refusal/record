@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/try-refusal
 source src/vs/analyzer.vs
 span sha256:e9a74ad131af536b0a20f62bbca022c8240b150cfe2615c379270c49b4402ef5 1176
-order 1080
+order 1081
 module fn fn.wasm sha256:2e174776d3ce41236f703982328229b74862b5ad8ad892759f99604915cdc71c 5787 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

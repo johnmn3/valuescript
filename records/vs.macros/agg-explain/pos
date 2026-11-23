@@ -3,12 +3,18 @@ vs-pos 1 relative
 429 2 2 12 4 51
 433 2 2 38 2 45 vs.macros/-acc0
 440 2 2 24 2 46 vs.macros/-make-vector
-860 2 -4 30 -4 43 vs.macros/-acc0
-867 2 -6 30 -5 81 vs.macros/-make-vector
+496 2 -6 41 -5 66 vs.macros/-acc-push
+502 2 2 24 2 46 vs.macros/-make-vector
+510 2 -6 30 -5 81 vs.macros/-acc-push
+523 2 2 24 2 46 vs.macros/-make-vector
+860 2 2 61 2 68 vs.macros/-acc0
+867 2 2 47 2 69 vs.macros/-make-vector
 1287 2 3 36 3 43 vs.macros/-acc0
 1294 2 3 22 3 44 vs.macros/-make-vector
 1714 2 3 59 3 66 vs.macros/-acc0
 1721 2 3 45 3 67 vs.macros/-make-vector
+1745 2 -4 30 -4 43
+1759 2 3 45 3 67 vs.macros/-make-vector
 2141 2 4 36 4 43 vs.macros/-acc0
 2148 2 4 22 4 44 vs.macros/-make-vector
 2568 2 2 12 4 51

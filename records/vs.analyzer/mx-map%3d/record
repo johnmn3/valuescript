@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-map=
 source src/vs/analyzer.vs
 span sha256:ebfb4fb758707dc56d2c504712aa09055b8c967d43cc3a0ccc5768b5ce9e2ad3 298
-order 1101
+order 1102
 module fn fn.wasm sha256:3cbcfc261d0370b82014b7d545071614fd6408d910ed1acacb46072f9c743b3e 1566 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

@@ -14,8 +14,10 @@ vs-pos 1 relative
 744 2 7 11 12 20
 746 2 9 26 9 35
 759 2 9 21 9 65 and
-845 2 -5 9 -5 35 vs.macros/-agg-sym-is?
+845 2 -110 11 -110 49 vs.macros/-agg-sym-is?
 862 2 9 36 9 64 vs.macros/-val-eq
+960 2 -116 13 -114 19
+964 2 9 36 9 64 vs.macros/-val-eq
 1171 2 9 21 9 65 and
 1175 2 9 17 10 71 or
 1177 2 9 21 9 65 and
@@ -31,12 +33,10 @@ vs-pos 1 relative
 1847 2 9 13 12 19
 1849 2 11 29 11 44 vs.macros/-acc-from
 2040 2 11 15 11 45 vs.macros/-make-vector
-2201 2 -4 9 -4 25
-2206 2 11 15 11 45 vs.macros/-make-vector
+2176 2 -4 9 -4 25
+2227 2 11 15 11 45 vs.macros/-make-vector
 2434 2 9 13 12 19
 2440 2 6 9 13 15
-2441 2 10 21 10 70 and
-2445 2 6 9 13 15
 2446 2 4 5 14 11
 2452 2 2 3 14 12
 2453 0 0 0 0 0

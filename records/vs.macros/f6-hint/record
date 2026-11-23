@@ -3,7 +3,7 @@ name vs.macros/f6-hint
 source src/vs/macros.vs
 span sha256:94bea9be303b0342829402a0a36e95d17648eec081a131456ffe5588db8d0e08 1549
 order 348
-module fn fn.wasm sha256:19014bbe0f982c753e96819728b7c23c234a48ba6e16546594b5448b74aed084 3904 kind=1
+module fn fn.wasm sha256:a5dae3ac5a3fd27b43144cc8ee905e31519eb492de02aa4b32c07bdfa73e8b81 4087 kind=1
 leaf fn 0 "vs.core/rt-reader-meta-form"
 leaf fn 1 "vs.macros/-defined?"
 leaf fn 2 "fn?"
@@ -22,4 +22,4 @@ inline vs.macros/-js-get
 inline vs.macros/-js-obj?
 inline vs.macros/-truthy?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

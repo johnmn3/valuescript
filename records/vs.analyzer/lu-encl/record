@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-encl
 source src/vs/analyzer.vs
 span sha256:d7794fc9fdd43eba72d56d09fdeebbeef610513207acc41a7c5707fe31c6ef16 24
-order 1212
+order 1213
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
 leaf value 0 "atom"
 layout none

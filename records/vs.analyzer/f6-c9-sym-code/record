@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-c9-sym-code
 source src/vs/analyzer.vs
 span sha256:03c773c9cdb9340e316dfca940cda12993be4c0e1e7263a60297ef270ede8939 386
-order 590
+order 591
 module fn fn.wasm sha256:c1064f898819c3a2953b2c4393b973010312d6fc9740c71ae304ece06d666a9e 6213 kind=1
 leaf fn 0 "+"
 leaf fn 1 "js-nth"

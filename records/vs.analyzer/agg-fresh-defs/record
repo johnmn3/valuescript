@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-fresh-defs
 source src/vs/analyzer.vs
 span sha256:d372e95d44e82d4adf63cda0c3d23714109f14dcfeaeb8c38384bdc2cc5ce2aa 661
-order 345
+order 346
 module fn fn.wasm sha256:276b16d820591a148ad05f46324f20f68560f65f732cc749fea6ad64c09f89a0 1394 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

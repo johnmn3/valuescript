@@ -2,7 +2,7 @@
 vs-pos 1 relative
 395 2 2 13 2 37 vs.analyzer/wit-file-name
 543 2 2 3 25 83
-545 2 3 14 3 44
+545 2 -17 9 -17 20
 556 2 2 3 25 83
 558 2 -2 39 -2 48 vs.analyzer/wit-at?
 1086 2 4 14 7 41
@@ -24,7 +24,7 @@ vs-pos 1 relative
 2033 2 9 11 9 39 vs.analyzer/wit-at?
 2564 2 9 7 25 81
 2566 2 10 30 10 51 vs.analyzer/wit-parse-node
-2601 2 10 9 10 59 vs.analyzer/accumulator-3
+2601 2 -8 9 -8 55 vs.analyzer/accumulator-3
 2648 2 9 7 25 81
 2649 2 12 11 12 49 vs.analyzer/wit-at?
 3182 2 11 9 25 80 cond
@@ -40,7 +40,7 @@ vs-pos 1 relative
 3380 2 13 13 14 87
 3411 2 11 9 25 80 cond
 3412 2 15 11 15 43 vs.analyzer/wit-at?
-3945 2 -4 15 -4 33 vs.analyzer/wit-token-text
+3945 2 11 9 25 80 cond
 3947 2 16 31 16 40
 3959 2 16 22 17 108
 3967 2 17 32 17 58 vs.analyzer/wit-at?
@@ -54,27 +54,24 @@ vs-pos 1 relative
 5158 2 16 13 18 62
 5160 2 18 22 18 53 vs.analyzer/wit-match
 5746 2 16 13 18 62
-5781 2 -4 15 -4 33 vs.analyzer/wit-token-text
+5781 2 11 9 25 80 cond
 5782 2 19 11 19 45 vs.analyzer/wit-at?
-6315 2 -4 15 -4 33 vs.analyzer/wit-token-text
+6315 2 11 9 25 80 cond
 6317 2 20 38 20 47
 6329 2 20 22 20 60 vs.analyzer/wit-match
-6331 2 -30 17 -30 30
-6903 2 20 22 20 60 vs.analyzer/wit-match
 6915 2 20 13 22 58
 6917 2 21 22 21 58
 6987 2 20 13 22 58
 6989 2 22 22 22 49
 7000 2 20 13 22 58
-7078 2 -4 15 -4 33 vs.analyzer/wit-token-text
+7078 2 11 9 25 80 cond
 7079 2 24 21 24 41 vs.analyzer/wit-token
 7119 2 24 13 25 79
 7121 2 25 32 25 77
 7126 2 25 53 25 71 vs.analyzer/wit-token-text
 7161 2 25 32 25 77
 7173 2 25 15 25 78 vs.analyzer/wit-error
-7299 2 -4 15 -4 33 vs.analyzer/wit-token-text
-7301 2 11 9 25 80 cond
+7299 2 11 9 25 80 cond
 7302 2 9 7 25 81
 7303 2 8 5 25 82
 7304 0 0 0 0 0

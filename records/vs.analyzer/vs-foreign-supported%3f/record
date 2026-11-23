@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-supported?
 source src/vs/analyzer.vs
 span sha256:ef1cad952021b1dd2d53e0363777938ec1f269edcc424015893b1b1bbe484c09 583
-order 783
+order 784
 module fn fn.wasm sha256:dd2979858b6dbc775055ab9d49e73281d322adbe9fd230fa63e8290a1d0bf2d6 3581 kind=1
 leaf fn 0 "wasm-"
 leaf fn 1 "wasm-call"

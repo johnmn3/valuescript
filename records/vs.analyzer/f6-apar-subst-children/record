@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-apar-subst-children
 source src/vs/analyzer.vs
 span sha256:efd531025474118d8d922339f7f086927b0fa2b1f55a734ddcd9b6c6d39e301d 434
-order 390
+order 391
 module fn fn.wasm sha256:e3c05e702da0d256093c3d07d9b4a94db703280116f3458ae1697b42e3890796 1340 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "form-count"

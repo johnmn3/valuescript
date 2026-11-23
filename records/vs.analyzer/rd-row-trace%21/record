@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-row-trace!
 source src/vs/analyzer.vs
 span sha256:ccd1cdf24524d04acddbe23a2f59040d76f409a2329128515ab6508c0c04ad2a 263
-order 513
+order 514
 module fn fn.wasm sha256:4329fcccd55732bef492e23a00cf9b80f61f55ccfd3ccb8e9b439c5bdf2ff66e 1441 kind=1
 leaf fn 0 "U4b: the fold's value is the record "
 leaf fn 1 "js-nth"

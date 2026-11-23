@@ -1,24 +1,24 @@
 == fn
 vs-pos 1 relative
-327 2 -1 9 -1 16 vs.core/prog-h-tup-class
-710 2 2 28 2 87 vs.core/prog-h-tup-join
-712 2 2 66 2 86 vs.core/prog-h-tup-class
-1095 2 2 28 2 87 vs.core/prog-h-tup-join
-1402 2 2 11 2 109 vs.core/prog-h-tup-join
-1404 2 2 88 2 108 vs.core/prog-h-tup-class
-1787 2 2 11 2 109 vs.core/prog-h-tup-join
-2094 2 2 3 4 119
-2096 2 3 9 3 16
-2191 2 3 5 4 118
-2193 2 3 17 3 40 vs.core/prog--vector--3
-2227 2 3 5 4 118
-2228 2 4 15 4 35 vs.core/prog-h-tup-new
-2386 2 4 7 4 117
-2388 2 -1 5 0 92
-2403 2 4 7 4 117
-2404 2 4 63 4 88
-2419 2 4 7 4 117
-2420 2 4 89 4 114
-2435 2 4 7 4 117
-2438 2 3 5 4 118
-2439 0 0 0 0 0
+341 2 2 45 2 65 vs.core/prog-h-tup-class
+537 2 2 28 2 87 vs.core/prog-h-tup-join
+539 2 2 66 2 86 vs.core/prog-h-tup-class
+735 2 2 28 2 87 vs.core/prog-h-tup-join
+1042 2 2 11 2 109 vs.core/prog-h-tup-join
+1044 2 2 88 2 108 vs.core/prog-h-tup-class
+1240 2 2 11 2 109 vs.core/prog-h-tup-join
+1547 2 2 3 4 119
+1549 2 3 9 3 16
+1644 2 3 5 4 118
+1646 2 3 17 3 40 vs.core/prog--vector--3
+1680 2 3 5 4 118
+1681 2 4 15 4 35 vs.core/prog-h-tup-new
+1838 2 4 7 4 117
+1840 2 4 37 4 62
+1855 2 4 7 4 117
+1856 2 4 63 4 88
+1871 2 4 7 4 117
+1872 2 4 89 4 114
+1887 2 4 7 4 117
+1890 2 3 5 4 118
+1891 0 0 0 0 0

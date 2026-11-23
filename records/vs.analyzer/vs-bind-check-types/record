@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-bind-check-types
 source src/vs/analyzer.vs
 span sha256:98f86c78ac2a83b38496441e061d804ec3b3bf525f3151e7e26835f12d2b45cc 538
-order 778
+order 779
 module fn fn.wasm sha256:d91e7959a1a269ee098c39e2178b037e74c66a5a4082b9c1b5ba31368c1108e0 1567 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/accumulator-concat"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-bound-has?
 source src/vs/analyzer.vs
 span sha256:3ae7178b0d44de6eeb10a02c98753aa5da84710fe114deb77f7edd790eeb1492 136
-order 765
+order 766
 module fn fn.wasm sha256:3d1d16987078686580591f7dbccd593387e4901188dae70e5eb4780478d11084 826 kind=1
 leaf fn 0 "|"
 leaf fn 1 "str"

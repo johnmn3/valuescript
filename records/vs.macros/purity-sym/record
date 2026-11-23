@@ -2,8 +2,8 @@ vs-record 1
 name vs.macros/purity-sym
 source src/vs/macros.vs
 span sha256:859568646431bcf3c224a86a0b2cd2585b04c506a61988974946b67fe91bd61b 1019
-order 534
-module fn fn.wasm sha256:421ef137d11ae77899846e869f6434ef645b66dfaddf36a7ea2ef50d0baa21a7 4247 kind=1
+order 535
+module fn fn.wasm sha256:e964c3e9e575f1b9224ea94550a2e6ad1d4d9240e63d57ad7afbfacf667a9a92 4613 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -22,4 +22,4 @@ inline vs.macros/-cache-has?
 inline vs.macros/-in-arr?
 inline vs.macros/-truthy?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

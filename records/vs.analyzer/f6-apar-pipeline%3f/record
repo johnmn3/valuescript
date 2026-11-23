@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-apar-pipeline?
 source src/vs/analyzer.vs
 span sha256:07f74f28ec3608340a1a4afcbe5287b9d7ef7efe460dd1b4ea96483048e10bf4 295
-order 393
+order 394
 module fn fn.wasm sha256:af0d010d86912beafdca680cff707d5aca1aa8c144551d02bd1cfe6e425537d3 1028 kind=1
 leaf fn 0 "vs.analyzer/f6-walk-ns"
 leaf fn 1 "lookup-value"

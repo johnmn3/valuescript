@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-macroexpand
 source src/vs/analyzer.vs
 span sha256:55d0952753b54e23eea7385c57c7ad19d1d0737b2afbea415272f9322ba42676 152
-order 1144
+order 1145
 module fn fn.wasm sha256:de1c899d750cc5184edd298e2bdd8d158c30eb1aca0176812df0e2ac88c79f98 655 kind=1
 leaf fn 0 "vs.analyzer/mx-macroexpand1"
 leaf fn 1 "vs.analyzer/mx-macroexpand"

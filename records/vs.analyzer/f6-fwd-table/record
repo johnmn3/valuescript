@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-fwd-table
 source src/vs/analyzer.vs
 span sha256:d5d7a1d493fa3174f1a41dc48922b01b0a2e77170ebe8905d5b2a28ac0fd3ded 29
-order 608
+order 609
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
 leaf value 0 "atom"
 layout none

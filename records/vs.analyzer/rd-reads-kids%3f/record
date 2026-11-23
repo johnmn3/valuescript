@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-reads-kids?
 source src/vs/analyzer.vs
 span sha256:be7f8f21419530fe95157c71dd301a4972a590ddcb26f38f5e85b21d5d8326ce 167
-order 488
+order 489
 module fn fn.wasm sha256:674d0ac7f9b7354216d4e55e6e719f245f1313e50a869a57d86f61fd33fd24f7 756 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

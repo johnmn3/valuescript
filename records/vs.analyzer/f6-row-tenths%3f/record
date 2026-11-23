@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-row-tenths?
 source src/vs/analyzer.vs
 span sha256:b03df46cbe2a599551c9b0a2cdd7b77a8dedafa412c12b02b90e353033d7529d 3512
-order 460
+order 461
 module fn fn.wasm sha256:53b004176807a94ce6029d1b935736afd07074c3de595174fc8da3ef64fbcef0 15739 kind=1
 leaf fn 0 "vs.analyzer/f6-row-defn-parts"
 leaf fn 1 "js-nth"

@@ -3,7 +3,7 @@ name vs.macros/f6-produce
 source src/vs/macros.vs
 span sha256:078c804ad886c5aa9e5e3052e42d1e3c0cada64cba9db8ec3b332838f256bd32 1075
 order 372
-module fn fn.wasm sha256:77ef6d6f550e087e3c079843ffaeb5c4ce26f1d64f898838a2bb8bc829bbc44d 3223 kind=1
+module fn fn.wasm sha256:20d306d533ea257bcb3119373ba05235c8b047b13855a2e0adf5ae4b9f9eca82 3406 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/f6-xf-spell"
 leaf fn 2 "refuse"
@@ -27,4 +27,4 @@ inline vs.macros/-obj-set
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

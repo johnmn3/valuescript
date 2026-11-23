@@ -2,8 +2,8 @@ vs-record 1
 name vs.macros/-copy-meta
 source src/vs/macros.vs
 span sha256:11f8d18c60448d252ff53cad5fb85bedaf28f89254d11f54e68e81fbe8fcaa02 109
-order 554
-module fn fn.wasm sha256:1a81c036b69f2030005bdb6fae5fb237ea08d1f247dc84cd3c8e85886193e8b6 650 kind=1
+order 555
+module fn fn.wasm sha256:a4b090f664e8641c9d46065c3315a463c2323258f0a3a4c711e8fd2a5b2cba2a 833 kind=1
 leaf fn 0 "js/Array.isArray"
 leaf fn 1 "_meta"
 leaf fn 2 "aget"
@@ -11,4 +11,4 @@ leaf fn 3 "aset"
 inline vs.macros/-js-get
 inline vs.macros/-obj-set
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

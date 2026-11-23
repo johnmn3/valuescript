@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-core-name
 source src/vs/analyzer.vs
 span sha256:fac4a0808c468669ecf0d76cb50f1d880856a0b56b29b799e0986659f6d9bea6 2006
-order 1015
+order 1016
 module fn fn.wasm sha256:7da85b14b14eb13a16712215886cd721630251fed1897f71036da715169410f8 5796 kind=1
 leaf fn 0 "vs.analyzer/cljs-dialect"
 leaf fn 1 "lookup-value"

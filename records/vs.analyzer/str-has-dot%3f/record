@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/str-has-dot?
 source src/vs/analyzer.vs
 span sha256:f4538e6784621f95daa82693ebdfc7aa70d5155e0b3ae3fd03860dfa6a4c8ea8 138
-order 1180
+order 1181
 module fn fn.wasm sha256:b1de5377bee5c07fa6c3937a9691993618c8354612d6e67661eeb4bde004604a 661 kind=1
 leaf fn 0 "subs"
 leaf fn 1 "."

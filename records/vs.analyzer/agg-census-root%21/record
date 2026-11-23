@@ -1,20 +1,21 @@
 vs-record 1
 name vs.analyzer/agg-census-root!
 source src/vs/analyzer.vs
-span sha256:870d0977e48a737abe818b7f30ad6a8ec9b83373156ce32c5c0f679d636fe6d9 467
-order 337
-module fn fn.wasm sha256:3213ca370eb55d2640b5e212faa6d4f107af6ba6b78306b31ff80a90452d45ba 1555 kind=1
+span sha256:8d373fe0057d20e27eeec8fa2522dac04bf58a47b610b6b4a8a8605853523eae 571
+order 338
+module fn fn.wasm sha256:805653a89dcc43276a528e053d4010aa4b8311cc96dfaef3604a0c09eb379b62 1694 kind=1
 leaf fn 0 "vs.analyzer/agg-root-count"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "vs.analyzer/reader-accum-new"
-leaf fn 4 "vs.analyzer/make-vector"
-leaf fn 5 "vs.analyzer/agg-census-walk"
-leaf fn 6 "vs.analyzer/agg-census"
-leaf fn 7 "form-count"
-leaf fn 8 "js-nth"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "reset!"
+leaf fn 3 "vs.analyzer/agg-census-expansion?"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.analyzer/make-vector"
+leaf fn 6 "vs.analyzer/agg-census-walk"
+leaf fn 7 "vs.analyzer/agg-census"
+leaf fn 8 "form-count"
+leaf fn 9 "js-nth"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "reset!"
 inline vs.analyzer/agg-vec-append
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

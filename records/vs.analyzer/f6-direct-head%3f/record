@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-head?
 source src/vs/analyzer.vs
 span sha256:b2cf628436562a0d98c94bfa8ce94f1e964a090cce4ac6f04313021b2d23bc20 166
-order 371
+order 372
 module fn fn.wasm sha256:95afe26578b72be611f9e0ce19594d9945efbb687da6157194f57b7f3eff9624 823 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

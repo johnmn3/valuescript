@@ -1183,8 +1183,19 @@
                                                           (-list2 (-sym "quote") (-make-vector sigs)))))
                      ps4 (if (nil? trail) ps3 (-acc-push ps3 trail))]
                  (-make-vector ps4))]
-    (vs.reader/__vs-attachMeta name (-make-map (defn-meta-entries pieces)))
-    name))
+    ;; THE SOURCE'S NAME IS NOT WRITTEN (C11 unit 7, 2026-11-23): the meta goes on a FRESH symbol of the same name, the
+    ;; source name's own reader meta copied under it first, and the expansion is written with that one. Attaching onto
+    ;; the source's symbol put {:arglists …} on the defn FORM the analyzer had already noted (agg-note-def!), so every
+    ;; defn read afterwards as one written with name metadata — macros.vs -agg-splice-spine-ok? refused it as a stage, and
+    ;; no stage spliced at a real site. MEASURED in THE SESSION on the :redef dev image of CP17's records: (defn q2 [x] x)
+    ;; read nil name meta before expand-defn and ({:arglists ([x])}) after; the agg-defs entry of (defn rowr [r] …)
+    ;; carried it and KEPT its site, the same entry with the read form SPLICED (specs/fold-fix/probes/c11/spl2.vs:
+    ;; 1,201 B a row against 49 for pre-built pairs).
+    (let [own (vs.core/rt-reader-meta-form name)
+          nm (vs.reader-host/sym (reader-symbol-name name) (reader-symbol-ns name))]
+      (if (if (-truthy? own) (form-map? own) false) (vs.reader/__vs-attachMeta nm own) nil)
+      (vs.reader/__vs-attachMeta nm (-make-map (defn-meta-entries pieces)))
+      nm)))
 
 ;; shared by defn and defn- (the var's metadata — :private, :arglists, the
 ;; docstring, the attr-maps — is the analyzer's: analyzer.vs defn-meta-form, UP1 A5;
@@ -1193,15 +1204,15 @@
   (let [b    (defn-strip-doc-meta bodies)
         head (-fnth b 0)]
     (if (vs.form-runtime/isVector head)
-      (let [body (defn-cond-body (-tail-of b 1))]
-        (defn-name-meta name bodies)
-        (-list3 (-sym "def") name
-          (-list4 (-sym "fn") name head
+      (let [body (defn-cond-body (-tail-of b 1))
+            nm (defn-name-meta name bodies)]
+        (-list3 (-sym "def") nm
+          (-list4 (-sym "fn") nm head
                                      (one-or-do body))))
       (if (vs.form-runtime/isList head)
-        (do (defn-name-meta name bodies)
-            (-list3 (-sym "def") name
-              (-make-list (-acc-into (-acc2 (-sym "fn") name) (defn-strip-trail-meta b)))))
+        (let [nm (defn-name-meta name bodies)]
+            (-list3 (-sym "def") nm
+              (-make-list (-acc-into (-acc2 (-sym "fn") nm) (defn-strip-trail-meta b)))))
         (-throw-err "defn expects parameter vector or arity list")))))
 
 ;; a multi-arity defn's trailing attr-map — after its arity lists — is the var's metadata (Clojure's defn), not an
@@ -7018,10 +7029,23 @@
                 false))))
         true))))
 
-;; clause D at census (root) granularity: no def-like / shift / macro event in a root strictly between
-;; g's root and the site's root. Inside the site's own root, ordering is clause E's -- the walk's
-;; prefix-poison, which -agg-splice-of receives as `poison`
-(defn- -agg-barrier-interval-ok? [entries g-root root-idx]
+;; clause D at census (root) granularity: no shift / macro event in a root strictly between g's root and the
+;; site's root, and no def event there of a name the spliced body can mean — a closure name (the stage's free names and
+;; g): the unit's def of it (qprefix + name) or a def of the qualified name it spells. A def of any other name
+;; changes nothing the inlined body resolves: its calls stay var calls, read at the site exactly as the stage's call
+;; reads them. Before (C11 unit 7, 2026-11-23), EVERY def between refused — so a stage defined above its step (vanilla
+;; 1BRC's parse-line, then add-row, then the site: the usual order) never spliced. MEASURED in THE SESSION on the :redef
+;; dev image of CP17's records: (defn pc …) after add-row spliced at its site, the same body as parse-line above add-row
+;; did not. Inside the site's own root, ordering is clause E's -- the walk's prefix-poison, which -agg-splice-of
+;; receives as `poison`
+(defn- -agg-closure-names? [closure qprefix q]
+  (let [n (vs.form-runtime/formCount closure)]
+    (loop [i 0]
+      (if (< i n)
+        (let [nm (str (-fnth closure i))]
+          (if (or (-val-eq q (str qprefix nm)) (-val-eq q nm)) true (recur (+ i 1))))
+        false))))
+(defn- -agg-barrier-interval-ok? [entries g-root root-idx closure qprefix]
   (let [n (vs.form-runtime/formCount entries)]
     (loop [i 0]
       (if (< i n)
@@ -7029,7 +7053,8 @@
               r (-fnth e 1)
               k (-fnth e 4)]
           (if (and (> r g-root) (< r root-idx)
-                   (or (-agg-kind-is? k "def") (-agg-kind-is? k "shift") (-agg-kind-is? k "macro")))
+                   (or (-agg-kind-is? k "shift") (-agg-kind-is? k "macro")
+                       (if (-agg-kind-is? k "def") (-agg-closure-names? closure qprefix (str (-fnth e 0))) false)))
             false
             (recur (+ i 1))))
         true))))
@@ -7083,7 +7108,7 @@
             false
             (if (not (-agg-barrier-census-ok? entries defs qprefix closure gname g-epoch mark-epochs))
               false
-              (if (not (-agg-barrier-interval-ok? entries (-fnth gev 1) root-idx))
+              (if (not (-agg-barrier-interval-ok? entries (-fnth gev 1) root-idx closure qprefix))
                 false
                 (if (not (-agg-barrier-unit-ok? entries root-idx))
                   false

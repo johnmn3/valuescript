@@ -36,8 +36,6 @@ vs-pos 1 relative
 1521 2 11 32 11 73
 1530 2 10 21 11 74 vs.macros/-acc-push
 1543 2 10 9 11 75 vs.macros/-make-list
-1545 2 -25 48 -25 60 vs.macros/-acc1
-1554 2 10 9 11 75 vs.macros/-make-list
 1937 2 9 7 12 14
 1941 2 3 5 12 15
 1942 0 0 0 0 0
