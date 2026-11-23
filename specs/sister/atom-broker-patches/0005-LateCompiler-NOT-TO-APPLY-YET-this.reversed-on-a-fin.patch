@@ -1,0 +1,106 @@
+From 42bfa0371a7454c5f5aa0cd448dd112682951d87 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 23 Nov 2026 18:18:43 +0000
+Subject: [PATCH] =?UTF-8?q?LateCompiler=20(NOT=20TO=20APPLY=20YET):=20this?=
+ =?UTF-8?q?.reversed()=20on=20a=20final=20self=20=E2=80=94=20Comparator's?=
+ =?UTF-8?q?=20JDK=20default=20via=20Collections.reverseOrder;=20own-method?=
+ =?UTF-8?q?=20resolution?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Turns WIP25-PREFLIGHT-COHOST green with no new bridge key: PREFLIGHT-PASS classes=1699 compiled=1699 refused=0
+keys=3391 (2026-11-23 11:56 and 13:16 ET). But the cohost mini's in-image battery goes 221 -> 166/221 (COHOST-BOOT-ERR
+destructure 'Unable to resolve symbol: quote', 139 boot errors) — the SAME red as the Comparator.reversed bridge key
+(d9f8944 'cmp' variant), while the List/SequencedCollection-only keys stayed 221/221. Common factor: both let
+cohost.memory-eve's EveBackedVector COMPILE in-image (before, it was refused and the seat ran without it). So the open
+defect is EveBackedVector's in-image behaviour on the TeaVM seat (the JVM seat's battery is 221/221 with it), not the
+census. Apply only with that defect fixed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SZEb4CXgvZmRE88zjQLu3G
+---
+ .../late/src/spike/late/LateCompiler.java     | 60 ++++++++++++++++++-
+ 1 file changed, 57 insertions(+), 3 deletions(-)
+
+diff --git a/multi-bodied/teavm/late/src/spike/late/LateCompiler.java b/multi-bodied/teavm/late/src/spike/late/LateCompiler.java
+index 45d45cf..a04493b 100644
+--- a/multi-bodied/teavm/late/src/spike/late/LateCompiler.java
++++ b/multi-bodied/teavm/late/src/spike/late/LateCompiler.java
+@@ -793,9 +793,15 @@ final class LateCompiler implements Opcodes {
+       int b = bridge("V " + owner + " " + x.s2 + " " + x.s3);
+       if (b < 0 && x.op == INVOKEVIRTUAL && !owner.equals("clojure/lang/AFn")) b = bridge("V clojure/lang/AFn " + x.s2 + " " + x.s3);
+       if (b < 0 && x.op == INVOKEVIRTUAL) b = bridge("V " + OBJ + " " + x.s2 + " " + x.s3);
+-      if (b < 0) throw refuse(self + ": no base bridge for {V " + owner + " " + x.s2 + " " + x.s3 + "} (contract census miss)");
+-      if (x.op == INVOKESPECIAL) throw refuse(self + ": super call " + x.s1 + "." + x.s2);
+-      call(b);
++      if (b < 0) { String d = jdkDefaultOnSelf(x, pk); if (d != null) b = bridge(d); }
++      M selfImpl = b < 0 ? finalSelfImpl(x, pk) : null;
++      if (selfImpl != null) {
++        call(fn(selfImpl.func));
++      } else {
++        if (b < 0) throw refuse(self + ": no base bridge for {V " + owner + " " + x.s2 + " " + x.s3 + "} (contract census miss)");
++        if (x.op == INVOKESPECIAL) throw refuse(self + ": super call " + x.s1 + "." + x.s2);
++        call(b);
++      }
+     }
+     if (rk >= 0) st.push(rk);
+   }
+@@ -866,6 +872,54 @@ final class LateCompiler implements Opcodes {
+     else if (rk >= 0 && rk != KO) throw refuse(self + ": invokePrim result kind " + KC[rk]);
+   }
+ 
++  /** D1 (pin25 PREFLIGHT-COHOST red): `this.m()` through one of a FINAL class's own direct interfaces, where the class
++   *  declares m with that exact descriptor itself, is the class's own m — the JVM's resolution, with no base bridge.
++   *  The shape is Clojure 1.12's covariant bridge group (a deftype implementing java.util.List AND java.util.Comparator
++   *  on JDK 21: every reversed() calls ONE interface's reversed() on this, the interface reflection lists first — the
++   *  census's AOT compile picked List, the seat's run-time compile Comparator). Adding the interfaces' keys as base
++   *  bridges instead broke the cohost seat's in-image boot (battery 221 -> 166/221, measured), so nothing is added:
++   *  only aload_0; invokeinterface with no arguments, on a final class, to a method it declares, is resolved here. */
++  M finalSelfImpl(Insn x, int[] pk) {
++    if (x.op != INVOKEINTERFACE || pk.length != 0 || cur == null || cur.isStatic || (access & ACC_FINAL) == 0) return null;
++    boolean direct = false;
++    if (itfs != null) for (String i : itfs) if (i.equals(x.s1)) direct = true;
++    if (!direct) return null;
++    M m = byKey.get(x.s2 + x.s3);
++    if (m == null || m.isStatic || m.name.equals("<init>")) return null;
++    int at = cur.ins.indexOf(x);
++    if (at < 1) return null;
++    Insn p = cur.ins.get(at - 1);
++    return p.op == ALOAD && p.a == 0 ? m : null;
++  }
++
++  /** JDK interface default methods by their JDK definition in terms of a static the contract carries, for a call this
++   *  class cannot otherwise resolve. java.util.Comparator.reversed() is, in the JDK, `return
++   *  Collections.reverseOrder(this);` — the receiver becomes the static's one argument, already where the call put it.
++   *  A base bridge for Comparator.reversed itself would make that default a reachable virtual on every Comparator
++   *  implementer — every Clojure fn, through AFn — and that broke the cohost seat's in-image boot (MEASURED: the key alone,
++   *  battery 221 -> 166/221; List / SequencedCollection.reversed keys alone: 221/221). */
++  static String jdkDefault(String key) {
++    // a plain comparison, no static map: the image carries this compiler too, and a static Map.of initializer here
++    // measured the cohost boot red (battery 166/221) where the same rule without it was green
++    return key.equals("java/util/Comparator reversed ()Ljava/util/Comparator;")
++        ? "S java/util/Collections reverseOrder (Ljava/util/Comparator;)Ljava/util/Comparator;" : null;
++  }
++
++  /** the JDK default `this.m()` reaches — through a direct interface of this FINAL class that does not declare m itself
++   *  (the JVM's resolution: the interface's default) — as its contract static, or null */
++  String jdkDefaultOnSelf(Insn x, int[] pk) {
++    if (x.op != INVOKEINTERFACE || pk.length != 0 || cur == null || cur.isStatic || (access & ACC_FINAL) == 0) return null;
++    String d = jdkDefault(x.s1 + " " + x.s2 + " " + x.s3);
++    if (d == null || byKey.get(x.s2 + x.s3) != null) return null;
++    boolean direct = false;
++    if (itfs != null) for (String i : itfs) if (i.equals(x.s1)) direct = true;
++    if (!direct) return null;
++    int at = cur.ins.indexOf(x);
++    if (at < 1) return null;
++    Insn p = cur.ins.get(at - 1);
++    return p.op == ALOAD && p.a == 0 ? d : null;
++  }
++
+   static String sigOf(String desc, boolean paramsOnly) {
+     StringBuilder sb = new StringBuilder();
+     for (int k : paramKinds(desc)) sb.append(KC[k]);
+-- 
+2.43.0
+
