@@ -128,8 +128,15 @@ def closures(root, L, edges=None):
     for i, t in enumerate(txt):
         f = ns_form(t)
         c = {i, 0}
+        # an earlier file is in the closure when the ns form names its namespace OR the body calls into it by a
+        # qualified name (`<ns>/<name>`): a file may call a namespace it cannot require (eve.slab-io calls
+        # eve.encoding/bytes= and eve.deftype-proto.alloc/… by full name — alloc requires slab-io). MEASURED before
+        # (eve 1-75, 4 groups, pos off): the group owning slab_io.vs did not load encoding.vs, so bytes-equal-at? called
+        # eve.encoding/bytes= by name where the serial session INLINED it — 8 files apart, the whole split remainder.
+        # An earlier file only: the serial session had loaded every one of them (an extra one never moves a group away)
         for j in range(i):
-            if ns[j] and re.search(r'(?<!' + B + r'|\.)' + re.escape(ns[j]) + r'(?!' + B + r')', f):
+            if ns[j] and (re.search(r'(?<!' + B + r'|\.)' + re.escape(ns[j]) + r'(?!' + B + r')', f)
+                          or re.search(r'(?<!' + B + r'|\.)' + re.escape(ns[j]) + r'/', t)):
                 c |= clos[j]
         for j in (edges or {}).get(i, ()):
             c |= clos[j]
