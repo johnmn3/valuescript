@@ -2758,6 +2758,10 @@ compile_windowed() {
   # and receipt 2 (jit_wasm.vs w5-why-line): the receipts are read from the numeric lines only, and the why lines go to
   # stderr whole (c-speed U2.1 review, k8: positional reads took the why lines for receipts and dropped all after the second)
   grep -hE '^(RUNG-OFF|SCOPE-OPEN|UNI-GAP) ' "${outs[@]}" >&2
+  # the analyzer's own trace lines (VS_ROW_TRACE: the row / direct fold walk's refusals; VS_F5_TRACE: the aggregation's
+  # tier a site) go to stderr too, each once: every window walks the forms before its own, so one form's line repeats.
+  # MEASURED before (2026-11-23, vanilla_main under VS_ROW_TRACE=1 VS_F5_TRACE=1): the windowed compile printed none.
+  grep -hE '^(VS_ROW_TRACE|VS_F5_TRACE) ' "${outs[@]}" | awk '!seen[$0]++' >&2
   # read · analyze · ir from the LAST window: a window stops its walk at its window's end (boot.vs, 2026-11-23), so only
   # the last (open-ended) one IRs every form and counts every root
   grep -E '^[0-9]+$' "${outs[${#outs[@]}-1]}" | sed -n '1,3p'
