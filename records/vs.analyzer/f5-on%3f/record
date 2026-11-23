@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f5-on?
 source src/vs/analyzer.vs
 span sha256:4e50632974650aead06eec7c1ecc869dc4225b50c5fc9be7824b4a64b265c09e 179
-order 323
+order 324
 module fn fn.wasm sha256:9a87c81591aa163eab2c10db4b120b999998e9dd536668e84ddff97cbb6b1a0d 689 kind=1
 leaf fn 0 "vs.analyzer/f5-mode"
 leaf fn 1 "lookup-value"

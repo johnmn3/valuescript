@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-list-write-fn
 source src/vs/analyzer.vs
 span sha256:0b739b687dd8e463c3d86a960782dfa675582cc72bfeef31d76cc4c0b7a8060f 246
-order 642
+order 643
 module fn fn.wasm sha256:1825fa1181aa5e8f8f84675f022786acccd7772819040b531079d0a897c04d18 749 kind=1
 leaf fn 0 "u32"
 leaf fn 1 "values-equal"

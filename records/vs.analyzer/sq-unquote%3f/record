@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-unquote?
 source src/vs/analyzer.vs
 span sha256:295c21baae1455d66181cdcfe3300a49216403a7c35f62adabdecf2d737e005e 47
-order 1162
+order 1163
 module fn fn.wasm sha256:e8dd349db0e6635b4f6537771120fe9ad8ba5749901de6abd94d3e18a5b36292 1284 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

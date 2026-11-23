@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-binds
 source src/vs/analyzer.vs
 span sha256:ddde9f22c7bea75851d50f89c3958e5ec55c1331bd2ef7100d4f7c2ecd61d417 426
-order 497
+order 498
 module fn fn.wasm sha256:6b198ac28ed10d5e2c466d523b8499204204e17642afa42c9fd50af31c5356a8 1658 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "form-count"

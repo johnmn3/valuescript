@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-walk-shifts
 source src/vs/analyzer.vs
 span sha256:88dc15ff859783e800331d571a5f459e2133216c354b602cb01dadafc6f1b47e 572
-order 355
+order 356
 module fn fn.wasm sha256:bc321cacd04428803483a36885951c00201c6e211809a67ea5a661bd72a78117 1680 kind=1
 leaf fn 0 "vs.analyzer/agg-shifts"
 leaf fn 1 "lookup-value"

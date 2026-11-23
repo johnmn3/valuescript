@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-has-recur?
 source src/vs/analyzer.vs
 span sha256:6b715521c556ec6b6b040ee6bb02e3d2050eff0e9269044c18fe17b5c0fe05b4 773
-order 1073
+order 1074
 module fn fn.wasm sha256:c6f39ab15b30160066596a2c818a984769961fabd115b6094ec18def6ce14c3c 2490 kind=1
 leaf fn 0 "recur"
 leaf fn 1 "values-equal"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-apar-drop-last
 source src/vs/analyzer.vs
 span sha256:9fc96e3037ffa91d04196cdd2864c1833fd1bd748769477a7da941ef0cf4c8ed 325
-order 386
+order 387
 module fn fn.wasm sha256:e0dedb3c26f08c45510acdb6b1e33fc5e837d9ed15864bea3c220e44e0d74ffd 722 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "form-count"

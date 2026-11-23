@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-find
 source src/vs/analyzer.vs
 span sha256:4e9bc0e5d96989045576ed612032514fe61cfed351dd9c02650b041e557d23b9 247
-order 820
+order 821
 module fn fn.wasm sha256:ea15aa701cea07505bef2928f2426d990ab8f92989ef0683ae163e25ff45d059 699 kind=1
 leaf fn 0 "vs.analyzer-scope/nsmod-count"
 leaf fn 1 "vs.analyzer-scope/nsmod-at"

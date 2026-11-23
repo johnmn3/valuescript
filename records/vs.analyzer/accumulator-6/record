@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/accumulator-6
 source src/vs/analyzer.vs
 span sha256:f3ff0119c4b3841d0bdbd974bc9c301cb4231e00eed48d1a14a5082c2234e3c8 82
-order 857
+order 858
 module fn fn.wasm sha256:a11a313bddeed57de98c32e7dc8d984f18b9e93bdd584db39b56ad965a48b9ce 428 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/reader-accum-push"

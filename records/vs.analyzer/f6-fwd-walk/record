@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-fwd-walk
 source src/vs/analyzer.vs
 span sha256:ab1e56281ef749bde9e6256e4aa5dbe8a4fe01a53605f4f8257de268eb0d7690 2032
-order 627
+order 628
 module fn fn.wasm sha256:8a17cc56df35312650311f02b3e5dfff1e7a464edf275d9b77b9250761fbd322 5738 kind=1
 leaf fn 0 "vs.analyzer/f1-qname"
 leaf fn 1 "/"

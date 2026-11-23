@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/try-dispatch-form
 source src/vs/analyzer.vs
 span sha256:013f79198e006781a712682ac5aec266204c56d542b4f3b71d1b56409af9a5f4 1512
-order 1090
+order 1091
 module fn fn.wasm sha256:37aed65a4a841e26d6873cd88155a67c553bc741b6e0bf20b401accff35c9fc7 4032 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "e__vsx"

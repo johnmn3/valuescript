@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-core-ns?
 source src/vs/analyzer.vs
 span sha256:16d6dae5140582c8c3473abf0f80caed4f3b9a12d6ef943e173d5ed1faa330c2 248
-order 1114
+order 1115
 module fn fn.wasm sha256:0c904e0f797eb740c12de46b6e4cbb331d7fa0c14350c428fa542cfd6ee332c0 692 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "clojure.core"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-hn
 source src/vs/analyzer.vs
 span sha256:08bbf8d8f5d88476b62844e3d05daf3b629ca63771dd5d9ab340e9998501d91d 187
-order 1200
+order 1201
 module fn fn.wasm sha256:ce44e2a844daeac34764f92e6dc77e8ae4b905b493f4e88058ea64be84fd2382 1086 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

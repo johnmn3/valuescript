@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-letfn-cell
 source src/vs/analyzer.vs
 span sha256:3f99f297d885eacd3bf88cdb5715ef62e4baba78f6b3946e7ddb5e9fcae8e01c 100
-order 1055
+order 1056
 module fn fn.wasm sha256:6a5335bcefed2360de29e685231f8662166a93b36cfc61ae014f2a1e1009d362 512 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "--vs-lf"

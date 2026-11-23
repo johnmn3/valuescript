@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-is-wit-numeric-list
 source src/vs/analyzer.vs
 span sha256:51b7c649676472e89e17c3fad9cf6c6120015bca79a011bcfb9c2a4249011363 278
-order 646
+order 647
 module fn fn.wasm sha256:786ff2312e094e39de5e8eeb20d05ce8fbc0cdcd296efa03b5eed00a3442587d 1408 kind=1
 leaf fn 0 "vs.analyzer/wit-kind"
 leaf fn 1 "list"

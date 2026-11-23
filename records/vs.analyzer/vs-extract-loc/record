@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-extract-loc
 source src/vs/analyzer.vs
 span sha256:73e2adbbb4b9e5cd5d0feb31b292a886ddaffa8743e636eb053deb9e03c7c669 435
-order 720
+order 721
 module fn fn.wasm sha256:09f083a8a85e1706c0864418a7875f26623a405b6699202ea54c600611eebd6f 1697 kind=1
 leaf fn 0 "_meta"
 leaf fn 1 "\x02:line"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-add-fresh!
 source src/vs/analyzer.vs
 span sha256:ab6bef04e29c94fd11fa85b4856a13615d5947399d9f2dae14720db87ffb3444 129
-order 1196
+order 1197
 module fn fn.wasm sha256:d1c69ca35f55f7cfd5bb4508d6d33935ba4bbd8dd3080df86791bc02d54c8c3d 656 kind=1
 leaf fn 0 "vs.analyzer/lu-fresh"
 leaf fn 1 "lookup-value"

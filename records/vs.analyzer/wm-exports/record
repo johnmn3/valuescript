@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wm-exports
 source src/vs/analyzer.vs
 span sha256:e3ece6344ad8cd2a358f4f56c541437ee0950604fa1e9fa40e4f097ae4875baa 584
-order 763
+order 764
 module fn fn.wasm sha256:ecdbb1c35e669ee61ba63425b197825a709bfe2b0bfe638b5c4a60c67742bac1 3297 kind=1
 leaf fn 0 "vs.reader/make-reader"
 leaf fn 1 "vs.analyzer/wm-section"

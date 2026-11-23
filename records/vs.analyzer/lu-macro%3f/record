@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-macro?
 source src/vs/analyzer.vs
 span sha256:499bdad8e91487535657522967c33c81cfd2d7aad9fe9020678c8cba96a95f1e 456
-order 1207
+order 1208
 module fn fn.wasm sha256:377e6f900c88a908f1a213ed9d6f82b142ddd896cd6fb9bbb78bf68a018e5cfc 3028 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-lookup"
 leaf fn 1 "vs.macros/builtin-macro-name?"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-f1-norm
 source src/vs/analyzer.vs
 span sha256:4026b644340bea6a391f02a7e7c6284b8c3cbb414bfa8d5b769d48f491bba928 480
-order 520
+order 521
 module fn fn.wasm sha256:a03b4158ce7dfecba59acf84f585e3be825fe1c2097baa746ae57b79ee458a17 2427 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

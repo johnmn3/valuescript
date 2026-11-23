@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-form
 source src/vs/analyzer.vs
 span sha256:a6ccd9b561ee1636fe66a48c82c92511a32940b2bf065715b4401ca8292b3380 934
-order 828
+order 829
 module fn fn.wasm sha256:accc1d92bda063da04b370db80d06789d8acf345ab21abb35c73e4d2b087d4ac 3760 kind=1
 leaf fn 0 "."
 leaf fn 1 "vs.analyzer/starts-with"

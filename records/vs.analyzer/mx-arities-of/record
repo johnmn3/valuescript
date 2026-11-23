@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-arities-of
 source src/vs/analyzer.vs
 span sha256:967b461c5a782d35b39755500cc5d6440fda8d38b3008b3b53e2ca95a1377280 761
-order 1124
+order 1125
 module fn fn.wasm sha256:2648ea03eb82cc5bf781870abf9dd92270e4ab26f4ca806f6dd9a834cf2e4fb3 2431 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

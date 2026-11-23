@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-analyze-children
 source src/vs/analyzer.vs
 span sha256:e2221efe90045ce29e6139d86c842e73c013f5b125bb5e9b41a9823b42c39e26 404
-order 636
+order 637
 module fn fn.wasm sha256:4ee0fe539aaedfa4634f2fe5b9db6a34a1de950d3251e1807c870aadc3fc65aa 905 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "vs.analyzer/reader-accum-new"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-synth-variant-result-fn
 source src/vs/analyzer.vs
 span sha256:9e85cb50f076aadddf6313813770a850aac5460079656f13e71434e530e6114d 2745
-order 705
+order 706
 module fn fn.wasm sha256:68ae20785afe8f4d561759907147fad831981388547034749a4f3df002017030 3021 kind=1
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"

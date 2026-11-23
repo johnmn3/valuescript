@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-trace!
 source src/vs/analyzer.vs
 span sha256:04b3aaa58b2d53a1a3abac58d35a9192e65cb799b4c8c3a8129c0bb38eb87c59 81
-order 450
+order 451
 module fn fn.wasm sha256:cc400d83bd2677728bca0038012ce5eba3fdfd03d420209fd9090725adf4b143 847 kind=1
 leaf fn 0 "vs.analyzer/rd-trace-mode"
 leaf fn 1 "lookup-value"

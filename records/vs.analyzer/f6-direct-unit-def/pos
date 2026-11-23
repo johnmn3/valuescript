@@ -4,8 +4,6 @@ vs-pos 1 relative
 519 2 2 3 13 9
 521 2 3 15 3 35
 544 2 3 9 3 36
-637 2 -318 52 -318 80
-642 2 3 9 3 36
 679 2 3 5 12 11
 681 2 4 29 4 44
 716 2 4 11 4 68 vs.analyzer/f6-direct-bound?
@@ -25,8 +23,6 @@ vs-pos 1 relative
 1740 2 7 11 11 31
 1741 2 9 38 9 52
 1776 2 9 21 9 62 vs.analyzer/f6-direct-flag?
-1905 2 -153 29 -153 66
-1954 2 9 21 9 62 vs.analyzer/f6-direct-flag?
 2094 2 9 17 9 103 or
 2183 2 9 80 9 94
 2218 2 9 63 9 102 vs.analyzer/f6-direct-flag?

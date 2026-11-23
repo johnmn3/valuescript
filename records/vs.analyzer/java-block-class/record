@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-block-class
 source src/vs/analyzer.vs
 span sha256:99c521b056842d749cea5bd795499307a16cd47bb39b4a3487420e8deab55beb 259
-order 993
+order 994
 module fn fn.wasm sha256:dfefdc17fdca656edf722618786c802bc16da4e65fdf92ce712afab4e72a28b5 1429 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs."

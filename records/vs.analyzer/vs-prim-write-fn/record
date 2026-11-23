@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-prim-write-fn
 source src/vs/analyzer.vs
 span sha256:c6a29a770a6131c686f5dc0f3eb9bb7e91aef6ad0643df89275206aa3f5c6e47 408
-order 640
+order 641
 module fn fn.wasm sha256:dacfde296dc2358dc3400c600e8b834915d7965b3f8969e4980273be644aa718 1505 kind=1
 leaf fn 0 "u32"
 leaf fn 1 "values-equal"

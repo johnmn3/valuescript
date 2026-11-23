@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/arity-shape-rest-param
 source src/vs/analyzer.vs
 span sha256:1344a0d5de3baca2a86a74d942f933ae91688e1aae81f2fb6329a25cb27649c2 48
-order 946
+order 947
 module fn fn.wasm sha256:c5b9aa7da0bc4529324bd4879a4eb3ebc965329f044bbfc9005d35e4c9541780 370 kind=1
 leaf fn 0 "js-nth"
 layout value

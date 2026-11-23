@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-c9-top
 source src/vs/analyzer.vs
 span sha256:44a18a2c5e0a2598c05461773a160ac35c994817ec3afcbfd0ee0e15ce6da653 125
-order 631
+order 632
 module fn fn.wasm sha256:3a7386138f42b0b13ecf96044913b42ab35165a0d1e5bb537355ebd12915adee 626 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/make-vector"

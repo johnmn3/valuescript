@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-sup-op?
 source src/vs/analyzer.vs
 span sha256:92cc4292b4a967a0080571d6351dcf80426ea140d30376a7f76c4b5d18ef0230 93
-order 1206
+order 1207
 module fn fn.wasm sha256:42d7eb977f470c7ede2ac648c4456e64dd2f86902a7e16ccdb2f14b3649949ba 793 kind=1
 leaf fn 0 "assoc"
 leaf fn 1 "values-equal"

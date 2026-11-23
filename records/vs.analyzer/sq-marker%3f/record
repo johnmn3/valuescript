@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-marker?
 source src/vs/analyzer.vs
 span sha256:92cdbcf064eb44367bad953fb6ec5ad1257bb652ca9d0aa0c7123f5c30637d02 203
-order 1161
+order 1162
 module fn fn.wasm sha256:34b6cd609b65ab6b4e61849159941203e5721151b39506a020b7e6bdd5d72d33 1271 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

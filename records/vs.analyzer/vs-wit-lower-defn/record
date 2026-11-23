@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wit-lower-defn
 source src/vs/analyzer.vs
 span sha256:0459cf6264a1cb71dac9d261149498603320726f9a4e64986f06d2b4b27d6e34 113
-order 793
+order 794
 module fn fn.wasm sha256:19531c72fdf1c1a27e411ee93f26867c164b791d53a0d49173b4dba6ffe150d4 1145 kind=1
 leaf fn 0 "vs.analyzer/vs-foreign-supported?"
 leaf fn 1 "vs.analyzer/vs-foreign-lower"

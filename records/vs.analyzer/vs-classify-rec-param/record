@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-classify-rec-param
 source src/vs/analyzer.vs
 span sha256:f05bc29bad7b8f90375cd2b0af62032177af1cf4c51448bd0eff95767012a871 514
-order 667
+order 668
 module fn fn.wasm sha256:a034c790f238dcd837a4903fdf34aec9679ed4d9c622fbea260579997af9dbde 2073 kind=1
 module clo-f5e77e65392d0300 clo-f5e77e65392d0300.wasm sha256:f98b91a1a82ecb0f6a9188fd83347292dda6c61cac59912fdd2906437455df11 1081 kind=1 cid=clo-f5e77e65392d0300 capc=0 argc=1
 leaf fn 0 "void"

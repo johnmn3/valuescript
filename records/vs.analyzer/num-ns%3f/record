@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/num-ns?
 source src/vs/analyzer.vs
 span sha256:5ab3e2c8413843bc63e4ff8b7606866a596e6a784885ff712a3498ba688c4fe9 71
-order 976
+order 977
 module fn fn.wasm sha256:0b3fc948a585b26b5a24c8c218b000ce5d292f4e2957f5f3f8e2cb09d66641eb 666 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-lang?"
 leaf fn 1 "vs.analyzer/cljs-lowering?"

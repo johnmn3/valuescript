@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-fresh-form?
 source src/vs/analyzer.vs
 span sha256:39f6d226230203b6a901137d4027ad105b3f3e514aa5b57d7422beb4a704a6e1 261
-order 1210
+order 1211
 module fn fn.wasm sha256:4739eea50aa89a5d1bf492b630c5ba03ebb7269aa551828ac78703785628b84b 2844 kind=1
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "form-count"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-row-fn-parts
 source src/vs/analyzer.vs
 span sha256:77df7741ea508e6fcf57d55b7572179e8e6009633f381392fdcecc089f0a5a9e 504
-order 454
+order 455
 module fn fn.wasm sha256:7333935c4b64de10ef0caf2553fe97a0f1563cda7550d17ed390e4cdd74ef6e4 2551 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

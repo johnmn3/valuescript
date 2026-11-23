@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-defn-expansion?
 source src/vs/analyzer.vs
 span sha256:7fc1fb2b0538ab906f5b490ec2a0881fa69485eede4dd69b202482227b41e285 992
-order 332
+order 333
 module fn fn.wasm sha256:22ee5f639ef42ee760110a3a038104b945782f7a8b4d618186885c5054686229 3815 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "defn"

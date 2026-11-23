@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-for-expand
 source src/vs/analyzer.vs
 span sha256:82aa458825c92438f1a6990679c3f862f42f20711643f68fd4868990b159351b 558
-order 1072
+order 1073
 module fn fn.wasm sha256:504327ba48e97095f8f2eed3a5b526a88d7f465cd327ce17a837f8595645560c 1861 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "vs.analyzer/reader-accum-new"

@@ -1,22 +1,12 @@
 == fn
 vs-pos 1 relative
-352 2 -103 3 -84 16
-359 2 -6 21 -5 126 vs.analyzer/mx-acc-onto
-361 2 -8 21 -8 28
-373 2 -62 53 -62 71
-395 2 -8 21 -8 28
-447 2 -2 69 -2 84 vs.analyzer/lu-sym
-452 2 -6 21 -5 126 vs.analyzer/mx-acc-onto
-459 2 -73 38 -73 45
-463 2 -6 21 -5 126 vs.analyzer/mx-acc-onto
-489 2 -70 53 -70 73
-495 2 -13 47 -13 83 vs.analyzer/lu-mentions-any?
-503 2 -61 40 -61 58
-515 2 -13 47 -13 83 vs.analyzer/lu-mentions-any?
-559 2 -62 13 -62 48 and
-564 2 -13 47 -13 83 vs.analyzer/lu-mentions-any?
-585 2 -70 53 -70 73
-607 2 -6 21 -5 126 vs.analyzer/mx-acc-onto
-620 2 -61 40 -61 58
+352 2 1 69 1 87
+359 2 -2 69 -2 84 vs.analyzer/mx-acc-onto
+361 2 1 95 1 109
+447 2 1 92 1 112
+452 2 -2 69 -2 84 vs.analyzer/mx-acc-onto
+608 2 -1 50 -1 62
+618 2 -2 69 -2 84 vs.analyzer/mx-acc-onto
+620 2 1 37 1 116
 629 2 1 26 1 117
 636 0 0 0 0 0

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-walk-top
 source src/vs/analyzer.vs
 span sha256:255ee63809d497eebedfa84a2be9a057c8f4d91327835871cb78434f94ae09b3 336
-order 321
+order 322
 module fn fn.wasm sha256:7f685c98630108f7123dc4f032017ab97734f4eaa1f9c629c44694e43af9f189 1283 kind=1
 leaf fn 0 "vs.analyzer/f1-helpers"
 leaf fn 1 "lookup-value"

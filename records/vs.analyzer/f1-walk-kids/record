@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-walk-kids
 source src/vs/analyzer.vs
 span sha256:66841bac42b9c96819e279d46eb6a2c49749c476de0d758a2f97ffc354922a6e 336
-order 300
+order 301
 module fn fn.wasm sha256:f6b3bd3689d26227f48c7ef0f323634e6c132ef06bd988dd9bc9eaffcfa624f2 1150 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

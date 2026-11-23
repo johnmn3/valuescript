@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-next-n
 source src/vs/analyzer.vs
 span sha256:1611e112119267aa5a924548c2ec0c80a714148aa5614c79f7c4e39887267361 90
-order 1094
+order 1095
 module fn fn.wasm sha256:1dfeb5da3d1a088ead288273d67c8c3b6b67bca878cf23d34ebefc90446a62a9 497 kind=1
 leaf fn 0 "vs.analyzer/mx-gensym-n"
 leaf fn 1 "lookup-value"

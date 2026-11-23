@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-step-rt
 source src/vs/analyzer.vs
 span sha256:9c719cf04e005ff2bff418cd114080eabec3806569100a56884a344dfb033014 316
-order 477
+order 478
 module fn fn.wasm sha256:811d102817f12e20fe6b8810a099b63308e860a494ed3be52570e7d974faf10d 1317 kind=1
 leaf fn 0 "vs.analyzer/f6-row-defn-parts"
 leaf fn 1 "js-nth"

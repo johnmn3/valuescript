@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-rename
 source src/vs/analyzer.vs
 span sha256:6d033609265d3a721cb62d8975b554711a713ce6c5afd234fb2db79f7494c2d5 349
-order 794
+order 795
 module fn fn.wasm sha256:6d6e30fcc1fca5cd80ebf7f5123640f0d467f56ab2c40a307b1c35e9154db89f 915 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

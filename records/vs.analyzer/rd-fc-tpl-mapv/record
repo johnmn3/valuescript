@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-fc-tpl-mapv
 source src/vs/analyzer.vs
 span sha256:d89a5aeb0a73b1ef00a4d9e4c5866b5e57e7ef13b399e73168173566f2fe2f5a 565
-order 568
+order 569
 module fn fn.wasm sha256:82411f2be3609b76d8fb852e10fabe341d16af771c05c0d6a83c75754cba7a3e 1307 kind=1
 leaf fn 0 "(let [c__fc M__fc] (if (vs.core/flat-map? c__fc) (let ["
 leaf fn 1 "vs.analyzer/rd-fc-rt"

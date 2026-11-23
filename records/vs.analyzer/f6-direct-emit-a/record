@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-emit-a
 source src/vs/analyzer.vs
 span sha256:6cb06b9c345bd7798580d7c59b01e859c501ada2ff019df465ce05fd695e17b3 2162
-order 592
+order 593
 module fn fn.wasm sha256:9513d5a3a06193ede88b5a73a3b06759f568c1e52d0d45e31becf17708bb29b5 3161 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "n__f6"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wm-count
 source src/vs/analyzer.vs
 span sha256:54374a3d0f6a3bb3f1f1c587e22f61bd509a1efffce1166a76bd31a711a16200 122
-order 757
+order 758
 module fn fn.wasm sha256:27be935f655aa2c5edecd042960de088678301384cfd0f565663d5abc2353102 1912 kind=1
 leaf fn 0 "vs.analyzer/wm-section"
 leaf fn 1 "js-nth"

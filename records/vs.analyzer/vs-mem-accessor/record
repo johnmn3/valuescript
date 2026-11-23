@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-mem-accessor
 source src/vs/analyzer.vs
 span sha256:719b8d9df294ea3f1892faeb10f79d9d91f5e089b5b1917965c8e25017b07bdf 447
-order 822
+order 823
 module fn fn.wasm sha256:55765fdf2277c20d99428ed0bcbc7dc280e105db117179d6e57acd9bf227d651 2032 kind=1
 leaf fn 0 "mem-read-u8"
 leaf fn 1 "values-equal"

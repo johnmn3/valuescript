@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-op-require
 source src/vs/analyzer.vs
 span sha256:68cfb55029b38427be5981d7e3b5260b0f477d1b0edde12baf24c6bcd8ca0eab 644
-order 1192
+order 1193
 module fn fn.wasm sha256:c36fce7ed853c208e92e655e6e1c8dfe92d4650d3c4ab1f1a6f27a05fa54c965 1622 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer-scope/nsc-register!"

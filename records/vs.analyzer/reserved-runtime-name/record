@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/reserved-runtime-name
 source src/vs/analyzer.vs
 span sha256:ccd2685dc1cc1a23c3423c8be75b1a6b7eb3fec1a8bf60408ddee5a709e4210f 5246
-order 961
+order 962
 module fn fn.wasm sha256:1e9ef1a752634e99582f5c54ea9a0debe067c193930e48e00701209965448c9d 9514 kind=1
 leaf fn 0 "less-than"
 leaf fn 1 "values-equal"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-row-parse?
 source src/vs/analyzer.vs
 span sha256:ccd61d951690f56c7845c3e4e984ea7b354dcdf645abfa26883083c375540fd1 2284
-order 466
+order 467
 module fn fn.wasm sha256:e8c1b9333560a1a05554cdb9fd80deeb25a5427280054fcb8a75e2c9e458a512 4984 kind=1
 leaf fn 0 "vs.analyzer/f6-row-defn-parts"
 leaf fn 1 "js-nth"

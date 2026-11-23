@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-load-form
 source src/vs/analyzer.vs
 span sha256:b7fc47434767f702fc4e24e06a5f7c58bb486c3533527a8a4ad99cf188cd5e49 684
-order 1174
+order 1175
 module fn fn.wasm sha256:15dd0e612dde8af92b7377cbe16d4cfc00920f580693767606900f0253705e52 1466 kind=1
 leaf fn 0 "vs."
 leaf fn 1 "prog-h-ns-load!"

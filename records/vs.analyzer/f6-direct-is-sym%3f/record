@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-is-sym?
 source src/vs/analyzer.vs
 span sha256:6b23ac0b33c3228e8f77c45a5c8f6da0528b0512b743a6c51842b56bbde65e02 132
-order 403
+order 404
 module fn fn.wasm sha256:104f1a411c32cfbfd2898a82aa7602b7ada788d63c15bd94948e54c9c79b6a57 715 kind=1
 leaf fn 0 "values-equal"
 layout value

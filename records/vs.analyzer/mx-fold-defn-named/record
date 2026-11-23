@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-fold-defn-named
 source src/vs/analyzer.vs
 span sha256:1828856c293f8f6c9f54a527d454f8cddc5da3209b928989e08629401f1889f7 1035
-order 1152
+order 1153
 module fn fn.wasm sha256:fc8865d9da8b4c6ca14baabdcbf0dd83c1ee7018d43808a5d8bff49bc8bc9d41 1416 kind=1
 leaf fn 0 "vs.analyzer/defn-meta-form"
 leaf fn 1 "merge"

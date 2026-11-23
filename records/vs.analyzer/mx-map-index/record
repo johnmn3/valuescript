@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-map-index
 source src/vs/analyzer.vs
 span sha256:3a5bba3656b7ce86d2f12616bad231e2783845a5a988e9aca632671c97dbc1e5 217
-order 1105
+order 1106
 module fn fn.wasm sha256:c92bb02bebfa04ae9eb4a924881940547df39d029815a3eca48bc9f1d0ace5d1 759 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

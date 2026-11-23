@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/try-op
 source src/vs/analyzer.vs
 span sha256:822711aae0f7ab868ed0a9089cb7b62b6292ec41ffb7a8dbf1b211d907c13de1 208
-order 1081
+order 1082
 module fn fn.wasm sha256:8430f4750e584e60304c5d6af6de9825af0887630ace3451556d420b1245cba8 1306 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

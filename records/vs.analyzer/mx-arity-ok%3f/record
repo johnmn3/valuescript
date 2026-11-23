@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-arity-ok?
 source src/vs/analyzer.vs
 span sha256:7f697e405790384910188c553c5691e0380d683b2395b98e50a7bbd3ee4edf61 456
-order 1136
+order 1137
 module fn fn.wasm sha256:214b2576001f01127447eff42a4d50f1847253d9315b231df91930577848026e 1665 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

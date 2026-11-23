@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-op-lib
 source src/vs/analyzer.vs
 span sha256:e7a5ea3a44428f70056488db83345f67033ff2492909b2f662606bea5f573ad7 1741
-order 1190
+order 1191
 module fn fn.wasm sha256:334101785d702448a4b47ea415ca77df5009525cb746192032b0af4ca8069d0a 4810 kind=1
 leaf fn 0 "as"
 leaf fn 1 "vs.analyzer-scope/spec-opt"

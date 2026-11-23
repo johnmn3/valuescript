@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-cx
 source src/vs/analyzer.vs
 span sha256:df3324d2e388a3da69c7111c0c507513d89e5996a4bc65e263c66a51952ffb31 148
-order 375
+order 376
 module fn fn.wasm sha256:b771a6936cb5896ed98c912d2077ac9170fe2295b805f6b733711b43b105286b 570 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/accumulator-6"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-dl-fold
 source src/vs/analyzer.vs
 span sha256:59156447997aad74d528a84c95bbb0f0f06dfa08c51ad5f7458cff372957d895 1278
-order 1147
+order 1148
 module fn fn.wasm sha256:67cafef13973bed6d23f9169a3ea910ff0aa42f7b67119777b54d087c20ca218 8966 kind=1
 leaf fn 0 "vs.analyzer/mx-dl-param?"
 leaf fn 1 "vs.analyzer/reader-accum-new"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-ref
 source src/vs/analyzer.vs
 span sha256:b68108781c814c68f88cbdc12bfb1fc5e0a520ea0df1dcd9844f928f86c8ad9b 758
-order 823
+order 824
 module fn fn.wasm sha256:004e10c42fec64d3262f08c1160b72548da0bf9475f61a3af9f0115cae1d7af8 3007 kind=1
 leaf fn 0 "vs.analyzer-scope/nsmod-bound"
 leaf fn 1 "vs.analyzer-scope/nsmod-ns"

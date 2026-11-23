@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/reserved-name-message
 source src/vs/analyzer.vs
 span sha256:fe2cf91a8e24e95e142b132619b9c5b8f978f9db6ec3936e3b76f7cd88006e67 1701
-order 962
+order 963
 module fn fn.wasm sha256:54d20faceab6be8af429ac00b1f6364c75aedc884f666a70ddb68c1748ef8297 3497 kind=1
 leaf fn 0 "vs."
 leaf fn 1 "vs.analyzer/reserved-runtime-name"

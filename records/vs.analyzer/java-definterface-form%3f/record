@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-definterface-form?
 source src/vs/analyzer.vs
 span sha256:67c55be920e913fe75f7daf4ae93ac95be0f2b1d044cff28217cbb89cf65635c 438
-order 989
+order 990
 module fn fn.wasm sha256:4b0dc1a86156cb17d6ef42d53c1204a392ea577e6cdc9684c92a999b1d882c11 2348 kind=1
 leaf fn 0 "definterface"
 leaf fn 1 "values-equal"

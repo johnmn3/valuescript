@@ -28,6 +28,14 @@ vs-pos 1 relative
 1286 2 7 72 7 147 vs.analyzer/accumulator-1
 1304 2 6 57 7 148 vs.analyzer/__vs-jsConcat
 1811 2 5 42 7 149 vs.analyzer/__vs-jsConcat
+1818 2 -18 22 -18 40
+1827 2 5 42 7 149 vs.analyzer/__vs-jsConcat
+2057 2 -29 36 -29 59
+2062 2 5 42 7 149 vs.analyzer/__vs-jsConcat
+2081 2 -17 37 -17 59
+2083 2 5 42 7 149 vs.analyzer/__vs-jsConcat
+2207 2 -18 75 -18 117 vs.analyzer/scope-local
+2265 2 5 42 7 149 vs.analyzer/__vs-jsConcat
 2318 2 5 31 7 150
 2325 2 3 16 7 151 vs.analyzer/accumulator-3
 2361 2 0 44 0 87
@@ -36,7 +44,8 @@ vs-pos 1 relative
 2381 2 8 16 10 92 vs.analyzer/accumulator-3
 2383 2 9 59 9 85
 2395 2 9 44 9 104 vs.analyzer/accumulator-2
-2397 2 9 86 9 103
+2397 2 -14 65 -14 92
+2401 2 9 86 9 103
 2432 2 9 44 9 104 vs.analyzer/accumulator-2
 2459 2 9 31 9 105
 2466 2 8 16 10 92 vs.analyzer/accumulator-3

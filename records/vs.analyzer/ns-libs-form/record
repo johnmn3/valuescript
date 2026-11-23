@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-libs-form
 source src/vs/analyzer.vs
 span sha256:e9955ce42aa4769c06a365ef4a5aa3e038244ca8924e00efde36e88b104ac5f1 345
-order 1177
+order 1178
 module fn fn.wasm sha256:f6d31dcf61a96a7fd12552e63fbf68f98c9b4c3fc3268bd451335c8a9349be62 857 kind=1
 leaf fn 0 "prog-h-ns-load-libs!"
 leaf fn 1 "vs.core"

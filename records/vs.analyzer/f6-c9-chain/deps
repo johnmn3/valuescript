@@ -11,6 +11,7 @@ vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
 vs.analyzer/f1-step-kind
 vs.analyzer/f1-step-pure?
+vs.analyzer/f1-view-chain
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new

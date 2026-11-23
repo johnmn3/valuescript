@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/scope-bind-param
 source src/vs/analyzer.vs
 span sha256:ef11887a753ef4e9c0a51eaf40e15ef822b472d8f4c0f64eceeda29175417ae6 92
-order 741
+order 742
 module fn fn.wasm sha256:bee46febb114d1b3bf0c13ae8399cb9feca673c3201b29c63d923567e37e30bf 390 kind=1
 leaf fn 0 "param"
 leaf fn 1 "vs.analyzer-scope/sc-bind!"

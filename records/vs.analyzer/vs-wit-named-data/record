@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wit-named-data
 source src/vs/analyzer.vs
 span sha256:93b3e02799e737e25a73574b3e7f8ff39ea7cde3b188b905eb118155ee0a6ea0 1688
-order 806
+order 807
 module fn fn.wasm sha256:41a2fa6944c5dd0fc1d8bb198e9989629373aff84847cbdea21565ca685bb1f1 4178 kind=1
 leaf fn 0 "vs.analyzer/wit-kind"
 leaf fn 1 ":require-wit "

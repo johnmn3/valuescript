@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-pb-hinted
 source src/vs/analyzer.vs
 span sha256:bd3c23cb4a9b7e762e763dbdaeed91ba7a12b45f7972f03f5e25715163ff7e0c 89
-order 362
+order 363
 module fn fn.wasm sha256:7dec209ba696f94dbbca7c3b4262516e077261961b02a7317ac1ea07fae1f9d1 564 kind=1
 leaf fn 0 "vs.analyzer/f6-find-hinted-reduce"
 leaf fn 1 "vs.analyzer/f6-subst-hinted-all"

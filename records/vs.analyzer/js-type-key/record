@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/js-type-key
 source src/vs/analyzer.vs
 span sha256:baddcea8df0a8bf595a7593680e375afe9776dce78395910ca16232a362a07e2 1353
-order 960
+order 961
 module fn fn.wasm sha256:8197045a7ce75ebe5f45fb6a4e14083a81b9086eeae6fe9e07b6a396d96fa180 5388 kind=1
 leaf fn 0 "subs"
 leaf fn 1 "."

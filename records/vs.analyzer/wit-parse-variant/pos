@@ -1,6 +1,8 @@
 == fn
 vs-pos 1 relative
 348 2 2 30 2 50 vs.analyzer/wit-token
+359 2 -1 78 -1 97 vs.analyzer/wit-parse-node
+425 2 2 30 2 50 vs.analyzer/wit-token
 445 2 2 14 2 51 vs.analyzer/wit-token-text
 482 2 2 3 15 92
 484 2 3 14 3 85
@@ -11,10 +13,8 @@ vs-pos 1 relative
 533 2 4 27 4 45
 540 2 4 5 15 91
 570 2 5 15 5 45 vs.analyzer/wit-at?
-576 2 -1 78 -1 97 vs.analyzer/wit-parse-node
-651 2 5 15 5 45 vs.analyzer/wit-at?
-915 2 -3 18 -3 48
-927 2 5 15 5 45 vs.analyzer/wit-at?
+899 2 -1 23 -1 99
+901 2 5 15 5 45 vs.analyzer/wit-at?
 1080 2 5 11 5 75 or
 1169 2 5 46 5 74 vs.analyzer/wit-at?
 1677 2 5 11 5 75 or
@@ -25,23 +25,26 @@ vs-pos 1 relative
 1822 2 6 9 6 102 vs.analyzer/wit-parse-result
 1857 2 5 7 15 90
 1858 2 7 37 7 57 vs.analyzer/wit-token
+1923 2 -7 11 -7 75 or
+1929 2 7 37 7 57 vs.analyzer/wit-token
 1955 2 7 21 7 58 vs.analyzer/wit-token-text
+1980 2 -7 46 -7 74 vs.analyzer/wit-at?
+1984 2 7 21 7 58 vs.analyzer/wit-token-text
 1992 2 7 9 15 89
 1994 2 8 20 8 57
 2016 2 7 9 15 89
-2018 2 9 15 9 46 vs.analyzer/wit-at?
-2083 2 -5 9 -1 101
-2089 2 9 15 9 46 vs.analyzer/wit-at?
-2172 2 -1 23 -1 99
-2190 2 -6 9 -6 102 vs.analyzer/wit-parse-result
-2202 2 -1 23 -1 99
-2242 2 9 15 9 46 vs.analyzer/wit-at?
-2257 2 -6 27 -6 63 vs.analyzer/accumulator-3
-2264 2 9 15 9 46 vs.analyzer/wit-at?
-2375 2 -2 36 -2 54 vs.analyzer/wit-parse-pos
-2387 2 9 15 9 46 vs.analyzer/wit-at?
-2404 2 -1 49 -1 98 vs.analyzer/accumulator-3
-2411 2 9 15 9 46 vs.analyzer/wit-at?
+2018 2 -5 37 -5 57 vs.analyzer/wit-token
+2069 2 -6 64 -6 101
+2074 2 -5 37 -5 57 vs.analyzer/wit-token
+2115 2 9 15 9 46 vs.analyzer/wit-at?
+2117 2 -6 27 -6 63 vs.analyzer/accumulator-3
+2138 2 -10 3 -1 104
+2151 2 -6 27 -6 63 vs.analyzer/accumulator-3
+2167 2 9 15 9 46 vs.analyzer/wit-at?
+2296 2 -6 9 -6 102 vs.analyzer/wit-parse-result
+2301 2 9 15 9 46 vs.analyzer/wit-at?
+2400 2 -1 49 -1 98 vs.analyzer/accumulator-3
+2471 2 9 15 9 46 vs.analyzer/wit-at?
 2608 2 9 11 15 88
 2610 2 10 22 10 58
 2612 2 10 43 10 53
@@ -60,11 +63,6 @@ vs-pos 1 relative
 3526 2 10 13 13 103
 3557 2 9 11 15 88
 3558 2 14 24 14 57 vs.analyzer/wit-match
-4078 2 -8 5 -1 103
-4080 2 -4 20 -4 91
-4088 2 14 24 14 57 vs.analyzer/wit-match
-4094 2 -7 11 -7 75 or
-4146 2 14 24 14 57 vs.analyzer/wit-match
 4235 2 14 13 15 87
 4239 2 15 27 15 85
 4241 2 15 52 15 84 vs.analyzer/accumulator-3

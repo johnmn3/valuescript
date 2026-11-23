@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-ok4?
 source src/vs/analyzer.vs
 span sha256:fed08e2d19156a48dbfa636563282355c2db65ee07db4357d5b9abf8c71adcf3 138
-order 486
+order 487
 module fn fn.wasm sha256:57e02b401dca19c813c8ca58b37d583eb3d26614b5474fb256a8d0c3313eb0e2 2429 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 1 "vs.analyzer-scope/nsc-excluded?"

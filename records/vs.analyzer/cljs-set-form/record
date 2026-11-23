@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-set-form
 source src/vs/analyzer.vs
 span sha256:967dc1e7d73353c862bd3afc09e6e110a34e01fd16c94cc8dafa3d45960daa05 2380
-order 1023
+order 1024
 module fn fn.wasm sha256:1c579717fd7df52d0b13b95a2d1bd1d62afe979aa768778a769bcfb51c69e52f 9226 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/cljs-cell-local"

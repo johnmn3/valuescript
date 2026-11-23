@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/try-has-clause?
 source src/vs/analyzer.vs
 span sha256:d0f0daece37c8bc382adeb5a8d6ba2f1cc4a9e85f51ab424cf91658967b48ebe 155
-order 1091
+order 1092
 module fn fn.wasm sha256:ae7cba26877249c9b7d0c052e5eb91d9acf18862399e78884fef68f5863c0c0b 1663 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

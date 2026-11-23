@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-c9-has?
 source src/vs/analyzer.vs
 span sha256:4370a11f24825c48c5780459b1ead00e76cda62589543040305c4e7d7a8107f1 973
-order 630
+order 631
 module fn fn.wasm sha256:4c46cb226c8485e619c5d239bcde0930b342d82a4145fd3b0b7af7eb64b7303b 4470 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

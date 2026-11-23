@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/meta-form-macro?
 source src/vs/analyzer.vs
 span sha256:044d42e7336e46863136fb19e00b41336ccb9283eec4ed7d27946727df38eb65 613
-order 1119
+order 1120
 module fn fn.wasm sha256:88d0ba9928e59789c55ba4ec4cc99f5a238e76ec19dcfe7eeab43df7dea2b720 2208 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

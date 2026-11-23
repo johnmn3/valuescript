@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-earlier-reads?
 source src/vs/analyzer.vs
 span sha256:8fe0e089172e369cb7e98929f98679bd9158ae28f35fb39882b056ba330b9b12 435
-order 506
+order 507
 module fn fn.wasm sha256:af7334ce5440388a39e7cf19f947b8620898ffa097a490df7fbd984051d17ae5 698 kind=1
 leaf fn 0 "vs.analyzer/rd-forms"
 leaf fn 1 "lookup-value"

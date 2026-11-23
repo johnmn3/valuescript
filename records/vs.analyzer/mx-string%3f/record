@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-string?
 source src/vs/analyzer.vs
 span sha256:fa2ed5efee22ce83b62d4cebf4b9cce92fec607fc9c495d139f6c79bc6bb5ed1 124
-order 1099
+order 1100
 module fn fn.wasm sha256:24474833589385eb88a6c2e568111a027b869401c98ab4258f9bbdde69f3a4d5 1055 kind=1
 leaf fn 0 "vs.analyzer/string-form?"
 leaf fn 1 "vs.core/rt-char?"

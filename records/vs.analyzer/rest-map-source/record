@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rest-map-source
 source src/vs/analyzer.vs
 span sha256:1cc8041701a01268adca5a30cce4814127365a9e68c15da3a9f0a462f862c2fe 448
-order 957
+order 958
 module fn fn.wasm sha256:418cf7d35d09b8c5f6821c51dea8e65cfd1b4bab8b3c82fdf2e9ece80f3edb11 695 kind=1
 leaf fn 0 "if"
 leaf fn 1 "vs.analyzer/reader-symbol"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-fc-reduce
 source src/vs/analyzer.vs
 span sha256:c6238b3f1db7b42facde2ba3ff59c937d0c9e6bdd09718c7ec3388282baefcb3 1874
-order 578
+order 579
 module fn fn.wasm sha256:d0ccef55f617ba21c0587e0512b24f927fd84ee79d7c1d397da6c6b67a15c4be 6890 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/rd-count"

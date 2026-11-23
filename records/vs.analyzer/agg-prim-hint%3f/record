@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-prim-hint?
 source src/vs/analyzer.vs
 span sha256:c89d0205daf764dff260d9db4594408533c12ba12200fa24c174f4f5c77177e8 1466
-order 327
+order 328
 module fn fn.wasm sha256:022ed919266b69a083d72a2ed4e4c945d8c1dade5a61c0912ea636f9b7ccf5a4 4260 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "def"

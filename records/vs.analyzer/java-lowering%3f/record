@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-lowering?
 source src/vs/analyzer.vs
 span sha256:fecc33c2a9b2cb33a5d7b9e5a16a552b0e6c3b97027f32b96de2cd25f2357435 351
-order 965
+order 966
 module fn fn.wasm sha256:9ba2c5b8944d3deeb91b9bf5976ee7b726be29f4b31189cefc35652417ed4962 728 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs."

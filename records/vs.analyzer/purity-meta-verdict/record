@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/purity-meta-verdict
 source src/vs/analyzer.vs
 span sha256:258fab2ccf8d638ece23700ad3f15ca6290222ac3c7e594b07fad256ba57c6e7 311
-order 849
+order 850
 module fn fn.wasm sha256:d3a45ee1e19bdedcc7bcc2bcd2976bfb3171fa7fda59c71313ec811830eec206 896 kind=1
 leaf fn 0 "vs.analyzer/reader-symbol-meta"
 leaf fn 1 "pure"

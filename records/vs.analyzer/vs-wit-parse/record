@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wit-parse
 source src/vs/analyzer.vs
 span sha256:2c083fdb4f8809db08a987d4f8a80731aae03da20bc0d0e3c66fa90cddf7967b 1358
-order 934
+order 935
 module fn fn.wasm sha256:09bf5bf3ccd0ae8f6b8bbaf57eca1c800a5ce8536b38eaf0f6bad4b3a5cf3f95 7445 kind=1
 leaf fn 0 "<wit>"
 leaf fn 1 "vs.analyzer/vs-wit-tokenize"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-mem-op
 source src/vs/analyzer.vs
 span sha256:83acc6f1602eace11da230996e2b4e9cd82e7544e7f264353e3b987513747feb 344
-order 787
+order 788
 module fn fn.wasm sha256:62c571207df976dbc735cfc4f0673791bce0cf9c922570e4adb83f8099f3886b 1369 kind=1
 leaf fn 0 "wasm-memory-read-s32"
 leaf fn 1 "values-equal"

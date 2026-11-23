@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wm-sig
 source src/vs/analyzer.vs
 span sha256:ae91aaa2a4f0657b540c9dd1a592d951839ffadb72a39555a4b40ddc56499794 151
-order 767
+order 768
 module fn fn.wasm sha256:9935302a17ad4d2737af7b6aefa7a7a1f516b4165236a96d9cb7fe1ba765fd22 1409 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

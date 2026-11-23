@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-walk-top
 source src/vs/analyzer.vs
 span sha256:daf4b31bb3e1978d2cee3062bb53733d44b63706aee991e290cf4f23030fa9cc 1845
-order 608
+order 609
 module fn fn.wasm sha256:7886bbc2d46e8d84f81d5306dbe9d6f87b1a6c1019bda3430e088feb562178a5 5060 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/make-vector"

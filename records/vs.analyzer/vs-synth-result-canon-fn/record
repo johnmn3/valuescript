@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-synth-result-canon-fn
 source src/vs/analyzer.vs
 span sha256:f116f2e0ad60bf33593aa4c3ff038a6b3d49f6ec4ad38c040e122791754779ac 5901
-order 701
+order 702
 module fn fn.wasm sha256:f284359637e64d735fd59a5e77e9db4a8eaa8b56652b3620b0c43389d24cf44c 3969 kind=1
 module clo-bbb6c1a312d75ef7 clo-bbb6c1a312d75ef7.wasm sha256:642d9dbf96e8ee6255fee27e8893ec923e75d540b02c960315f86581e71c518f 407 kind=1 cid=clo-bbb6c1a312d75ef7 capc=2 argc=1
 module clo-34a2e6f83f927c50 clo-34a2e6f83f927c50.wasm sha256:8dca43ced3991aa65fa3a8345adad2b9b38775a7e63f9a9a2303ce7299a991d5 695 kind=1 cid=clo-34a2e6f83f927c50 capc=3 argc=1

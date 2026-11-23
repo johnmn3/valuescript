@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-engine
 source src/vs/analyzer.vs
 span sha256:eaf9319be565b7de7927ce0a2a99f6392d0ecc0c307eba7a7b861fc9bd581c38 359
-order 411
+order 412
 module fn fn.wasm sha256:2825942aac4c4b80b29f51e57e63208ff2f3e45fc60c7a38f06101fc6ac7300c 835 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.reader-host/sym"

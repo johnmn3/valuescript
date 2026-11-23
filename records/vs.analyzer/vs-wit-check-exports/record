@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wit-check-exports
 source src/vs/analyzer.vs
 span sha256:f1c382e086ea4a67bbf3165012c3e15edc49ddf7c7fd10b8d87046f01fef8a87 340
-order 803
+order 804
 module fn fn.wasm sha256:5f19b3927d433130cf9dd2206d328b4de10d991d3dd497beb9f4239b06f7e286 896 kind=1
 leaf fn 0 "vs.analyzer/wit-functions"
 leaf fn 1 "form-count"

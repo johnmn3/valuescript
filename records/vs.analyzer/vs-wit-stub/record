@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wit-stub
 source src/vs/analyzer.vs
 span sha256:1c919552b1075c773d9c0a993b4b9ab14222f5ef9243fd42e776dd77eb849ce9 568
-order 792
+order 793
 module fn fn.wasm sha256:bfc58d7fd42c76c9f69da40a98a00298af522a62fdcb3c9d8563f136367dba1d 974 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "throw"

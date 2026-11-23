@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-reads?
 source src/vs/analyzer.vs
 span sha256:5a574c204a3743927ffb9757e7ed72db4b9c1a6de17b098c84ef1f1f93f0b460 1360
-order 502
+order 503
 module fn fn.wasm sha256:0536581fcaccb748861b5e4d21b023880cce44737b8895c71784912e4cfd7caa 4085 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.analyzer/f6-row-hn"

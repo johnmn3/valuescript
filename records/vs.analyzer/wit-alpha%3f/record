@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-alpha?
 source src/vs/analyzer.vs
 span sha256:a2a9c8ac01c223a41ae1f98ee4115cccfc0c8b84b8a45f72e9a385a4696f8860 88
-order 905
+order 906
 module fn fn.wasm sha256:56df6644a94663ae7d8b4b5e7abda86fe68af7030b54902a48cb58cdc36fdfc4 797 kind=1
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-or-equal"

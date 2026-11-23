@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-fc-read
 source src/vs/analyzer.vs
 span sha256:a56debc534b97351c98688bf4c778657bb29e02b312d8f00badff553e9db5ef1 68
-order 551
+order 552
 module fn fn.wasm sha256:ee162d5683ee06d967fe69d67545111c2d6884159a285c517c31dcc11a2222ec 439 kind=1
 leaf fn 0 "vs.reader/read-string-all"
 leaf fn 1 "js-nth"

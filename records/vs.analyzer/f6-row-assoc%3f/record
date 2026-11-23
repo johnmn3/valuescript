@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-row-assoc?
 source src/vs/analyzer.vs
 span sha256:0f8646622be29d2cef13c084fc109d5b0019bc707e5c1e006c754c9ea78b88ce 789
-order 475
+order 476
 module fn fn.wasm sha256:ad990a673e4b248fb621ac49aee74e41ca3e8daaf426735c89bd9417cb7fbff8 4839 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

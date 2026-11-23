@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-count
 source src/vs/analyzer.vs
 span sha256:114ea1f8eccb4dc29fe7e14b01462dce6c2802bddcc639c28b209f833ed26f77 300
-order 492
+order 493
 module fn fn.wasm sha256:392734246622940eb09f4c0aa9c351d1afc387c41bc4d470f8ab09efbe925b25 1538 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.analyzer/form-set?"

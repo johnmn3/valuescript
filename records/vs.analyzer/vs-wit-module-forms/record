@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wit-module-forms
 source src/vs/analyzer.vs
 span sha256:33d957d114db242577395d97ed3e7ab05256b3860d64b2ab4848061e9387d4ef 2765
-order 814
+order 815
 module fn fn.wasm sha256:b4d071db20cc46fb8e44bb56b60a2a77a4efbb30f3bcb03acb1f0d9422114f9d 4885 kind=1
 module clo-131aefd9a8912a34 clo-131aefd9a8912a34.wasm sha256:d1f8f619686df3f69e5c0e463e79fa20abd6610353a488bf76a49dbd78fa5d29 367 kind=1 cid=clo-131aefd9a8912a34 capc=3 argc=1
 module clo-1656ece9a4da0c1c clo-1656ece9a4da0c1c.wasm sha256:c90354b6a57813686c123b2724957ce3721a204dc18e8d7ac35307c4cfdc2f77 1409 kind=1 cid=clo-1656ece9a4da0c1c capc=3 argc=1

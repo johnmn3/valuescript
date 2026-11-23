@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-fwd-def?
 source src/vs/analyzer.vs
 span sha256:667896a9aa29f61284969630d5aa1d3228eb7f662ac18737c9338176734ef12d 81
-order 623
+order 624
 module fn fn.wasm sha256:9ef7707690984e40b98ecee81cb1b199c876b76a4b88f75f618c361148add04b 1920 kind=1
 leaf fn 0 "vs.analyzer/f6-fwd-table"
 leaf fn 1 "lookup-value"

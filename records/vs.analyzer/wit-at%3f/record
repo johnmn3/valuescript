@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-at?
 source src/vs/analyzer.vs
 span sha256:b6da1f9b46996acbc7ffd14c975e01bda2c5f0555dc13a2ae1e8a3c331c742ee 179
-order 917
+order 918
 module fn fn.wasm sha256:9418a9af7b3dcaeffaf3be73a8e30f49b6237a2b2284f12c90fa9d1dd7157031 860 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "values-equal"

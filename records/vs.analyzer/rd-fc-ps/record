@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-fc-ps
 source src/vs/analyzer.vs
 span sha256:62eaae2b1e96cb35adc9707e458495d21ff08cbec8f829ad0a21ada2e1bee1c9 144
-order 574
+order 575
 module fn fn.wasm sha256:85bbdadd2ae07f9ac42ae8317c5a8c3be41efb45fb43dff16be78c57488bfc6d 634 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "count"

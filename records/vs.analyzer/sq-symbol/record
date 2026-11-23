@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-symbol
 source src/vs/analyzer.vs
 span sha256:62ffb64c8f7e29bb38f57713e8ba7f8a59c5f82fb3e0776963b22dab80a724c1 835
-order 1160
+order 1161
 module fn fn.wasm sha256:6627ddab0b40859336d43ec216b13898a061f7f8d7e909531ae2faee7708b33c 3630 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "vs.reader-host/sym"

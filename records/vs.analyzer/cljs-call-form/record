@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-call-form
 source src/vs/analyzer.vs
 span sha256:80915c8443b414a3557a3c94f18435953ae799fe03619116bad56ae381a43a43 2352
-order 1021
+order 1022
 module fn fn.wasm sha256:4cb006c0f174dc6e7bab6a4b66f598f45cf12d4ee58eac060b0caaf339715c15 12443 kind=1
 leaf fn 0 "js"
 leaf fn 1 "values-equal"

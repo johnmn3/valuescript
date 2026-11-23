@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/qualified-method-head?
 source src/vs/analyzer.vs
 span sha256:f0f984a4e6b3fc4b369adb2934725d91b40fa1f8cf8a84794a0766e82a44e01d 344
-order 1006
+order 1007
 module fn fn.wasm sha256:ea2d5b135f8d9e80f61f53bb7270b465760b04b1bedfccfee454387fadede5a1 1621 kind=1
 leaf fn 0 "js"
 leaf fn 1 "values-equal"

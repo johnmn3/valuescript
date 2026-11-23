@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-def-kind
 source src/vs/analyzer.vs
 span sha256:2f241e5ae6f10deb5cf67811c840046318748c152ec6ba0a4e709e02bba0bfcd 388
-order 1058
+order 1059
 module fn fn.wasm sha256:454864eb269b100e3900298353170ccce06d41923f01908b16e035f982d2aa4a 2467 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

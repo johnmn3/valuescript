@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wm-export-names
 source src/vs/analyzer.vs
 span sha256:bee07194e6c1573b992f5a39c50a259d6ff95db70f5b0abeabcf91ea86dcf92c 278
-order 768
+order 769
 module fn fn.wasm sha256:e531dfdaed4fbeeb50e035a816e5c14d350fee64e6445d288dbb07e2e0c5cfe6 869 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

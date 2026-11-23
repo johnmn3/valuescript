@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-loop-form
 source src/vs/analyzer.vs
 span sha256:ff0ae2bc35d5ab3211fb8c9b835deae97194fc9aca9553afa04d59fd29e1962a 1575
-order 1246
+order 1247
 module fn fn.wasm sha256:4b524ccf68c6854ed1b27aa07dfd6809a75ed42ca11747c535fb0dbda39d32c3 3866 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

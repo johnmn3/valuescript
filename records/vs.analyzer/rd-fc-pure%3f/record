@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-fc-pure?
 source src/vs/analyzer.vs
 span sha256:a0b544d2763df0c2012baddbe74db13951c06a0691ea7b65a1684a4cf6812edb 886
-order 564
+order 565
 module fn fn.wasm sha256:8243848568e1b41b216cd1e08866436bc125df8618f6ca65ddbbf44517e77c91 3547 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

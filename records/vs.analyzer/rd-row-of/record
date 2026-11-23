@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-row-of
 source src/vs/analyzer.vs
 span sha256:a022cb1fc80ec8fd9b9c1f7394b7bb9200cb4c2fc1d5f8449e78ccb7c2914c83 2271
-order 525
+order 526
 module fn fn.wasm sha256:96f1c5a841aa2b00d897a559c45e5132163e4dbdede2eeeaa97a96e2cc2e7473 10669 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

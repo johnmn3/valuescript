@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-text-def?
 source src/vs/analyzer.vs
 span sha256:a7b60794795e6355be7453c4397e22fe2ed5c423c87a9ddb9ff363f272614ed9 792
-order 512
+order 513
 module fn fn.wasm sha256:2e0743ab04465add123df3f1535d217f92641f8d49f3a3055f8910c814dde8cf 3671 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

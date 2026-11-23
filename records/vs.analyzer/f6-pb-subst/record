@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-pb-subst
 source src/vs/analyzer.vs
 span sha256:ec1994b79629efc9e20dd4830b54222e8fd16873472730768ad8a3ddd523167e 434
-order 363
+order 364
 module fn fn.wasm sha256:61686fbf349b70568bc68664bf39de3ecde64dcf01d60cfec2e8ce767178aeda 1951 kind=1
 leaf fn 0 "vs.macros/f6-on?"
 leaf fn 1 "vs.analyzer/f6-find-reduce"

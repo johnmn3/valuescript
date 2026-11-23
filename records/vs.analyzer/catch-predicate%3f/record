@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/catch-predicate?
 source src/vs/analyzer.vs
 span sha256:9f0b87451eb8600bb9dced9480acc8d538038ddec55e3d44f5fb7f284cff2501 373
-order 1087
+order 1088
 module fn fn.wasm sha256:48b214f11bac07567ed62cadda261a88dad94b9d06adafce3c57ee7e60f51765 1973 kind=1
 leaf fn 0 "js"
 leaf fn 1 "values-equal"

@@ -5,15 +5,9 @@ vs-pos 1 relative
 524 2 3 5 3 28
 536 2 2 3 5 70
 537 2 4 16 4 30 vs.analyzer/cljs-dots
-1014 2 -89 50 -89 93 vs.analyzer/accumulator-1
-1130 2 4 16 4 30 vs.analyzer/cljs-dots
 1192 2 4 5 5 69
 1194 2 -3 18 -3 36
-1203 2 -93 22 -93 40 vs.analyzer/cljs-path-form
-1229 2 -88 47 -88 93 vs.analyzer/accumulator-2
-1242 2 -93 22 -93 40 vs.analyzer/cljs-path-form
-1244 2 -89 7 -89 23
-1251 2 -93 22 -93 40 vs.analyzer/cljs-path-form
-1493 2 -94 14 -94 60
+1203 2 5 19 5 53 vs.analyzer/cljs-path-form
+1493 2 5 7 5 68
 1506 2 2 3 5 70
 1507 0 0 0 0 0

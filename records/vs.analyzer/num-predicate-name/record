@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/num-predicate-name
 source src/vs/analyzer.vs
 span sha256:166eb258061e4385ae30217c9b2b420c7e9f1bccbb7ada7a221227f5352e896d 1055
-order 975
+order 976
 module fn fn.wasm sha256:577aa4d72b0f9745cd114d88f6bd2f3700d41f67a5cb87301124092342c76b36 1392 kind=1
 leaf fn 0 "float?"
 leaf fn 1 "values-equal"
