@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/rd-row-mode
+source src/vs/analyzer.vs
+span sha256:d47ad3e9bc085092aa8b51a55de8b373b5757f7bc2179106c047394997d2607f 26
+order 524
+module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
+leaf value 0 "atom"
+layout none
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

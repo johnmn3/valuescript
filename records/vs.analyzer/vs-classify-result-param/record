@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-classify-result-param
 source src/vs/analyzer.vs
 span sha256:b814fed5b9d4a3edc337a979b53730fdf5343a452319fe0f65b90eb2c671998c 494
-order 667
+order 669
 module fn fn.wasm sha256:62ae4ca3c72c4f1fc6afe97a90720ad9020759ac11fdfc7b705fdbd5fb8c9a3c 3333 kind=1
 leaf fn 0 "vs.analyzer/wit-type-or-bare"
 leaf fn 1 "void"

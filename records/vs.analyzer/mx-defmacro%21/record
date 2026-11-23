@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-defmacro!
 source src/vs/analyzer.vs
 span sha256:5268f886bd21e78b002a0f708f795e90ccf8aa161481991b357a344b9f5398d8 986
-order 1122
+order 1124
 module fn fn.wasm sha256:5aefe6b21e46f493a8fd96499271f600c27fb3ade8eae6b02e495c101f17bffa 1857 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/mx-defmacro-arities"

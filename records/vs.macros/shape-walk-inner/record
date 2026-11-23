@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/shape-walk-inner
 source src/vs/macros.vs
 span sha256:e09ead6fd41413296b1c87cfa013217f929a44bd1f8202012e123322c1f24592 1946
-order 556
+order 584
 module fn fn.wasm sha256:5db6629d91f208bd2bf864e9e794f305960164ba4a40225fad9fbea12e7fa046 10321 kind=1
 leaf fn 0 "vs.macros/-defined?"
 leaf fn 1 "fn?"

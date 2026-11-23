@@ -1,0 +1,36 @@
+vs-record 1
+name vs.macros/-wc-inline
+source src/vs/macros.vs
+span sha256:ad38417a747da035969586982887e2d1a227cae8e7647aa05cca2df1c409d903 768
+order 478
+module fn fn.wasm sha256:a0f88764dc62d101e5bf0b6d87f38bc59ebe9b31be1c91bdf8558fba57513745 3656 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "values-equal"
+leaf fn 3 "less-than"
+leaf fn 4 "vs.kernel-collections/reader_accum_new"
+leaf fn 5 "&"
+leaf fn 6 "vs.macros/-strict-eq"
+leaf fn 7 "wc"
+leaf fn 8 "__agg"
+leaf fn 9 "str"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.kernel-collections/reader_accum_push"
+leaf fn 12 "vs.macros/-agg-subst"
+leaf fn 13 "let"
+leaf fn 14 "vs.form-runtime/isVector"
+leaf fn 15 "vs.form-runtime/isList"
+leaf fn 16 "vs.form-runtime/makeVector"
+leaf fn 17 "vs.form-runtime/makeList"
+leaf fn 18 "vs.macros/-wc-norm"
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-agg-sym?
+inline vs.macros/-list3
+inline vs.macros/-make-vector
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+inline vs.macros/-vec4
+inline vs.macros/-wc-sym
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

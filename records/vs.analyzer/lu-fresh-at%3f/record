@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-fresh-at?
 source src/vs/analyzer.vs
 span sha256:90d11ef746bcc9acdae106a3625a96e0de8400404164b23cca22e599d7c129a6 175
-order 1239
+order 1241
 module fn fn.wasm sha256:91e43381500cd92d097358633e7fc322f0cb9612f5dd2279ab359537d36c1baf 1957 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

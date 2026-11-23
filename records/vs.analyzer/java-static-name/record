@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-static-name
 source src/vs/analyzer.vs
 span sha256:b0ab91396d6854119b9df1bd28cedbad0dfa8c76cf816bde1bdae9604212368a 483
-order 962
+order 964
 module fn fn.wasm sha256:2b8c2e62630eb88c683bc4ef054ebb4c537668861bc28875a4ce7a0df4f143ba 1745 kind=1
 leaf fn 0 "/"
 leaf fn 1 "vs.analyzer-scope/nsc-name"

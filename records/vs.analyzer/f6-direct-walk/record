@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-walk
 source src/vs/analyzer.vs
 span sha256:c826973f11e55654164cce42b78d8978c77363a246b00cd283631c50bc85719d 1126
-order 602
+order 604
 module fn fn.wasm sha256:13ced62fca7eb6ae8873239fe82f1ee03a9106899f2cd4a2b5924d9054f71948 3961 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

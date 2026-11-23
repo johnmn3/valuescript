@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/check-reserved-defmacro
 source src/vs/analyzer.vs
 span sha256:e5bf1f64a821c1d5a8f5abfb183f7b82e3e1f5477a07bcb7b5ae25d1a48f4b95 237
-order 960
+order 962
 module fn fn.wasm sha256:54e483c3a4cfdffa142b797caf71435320a82d321df765999352d1374e035e5e 1240 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

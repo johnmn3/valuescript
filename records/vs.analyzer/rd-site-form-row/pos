@@ -2,11 +2,11 @@
 vs-pos 1 relative
 423 2 2 12 2 29
 458 2 2 3 27 132
-460 2 -66 14 -66 50 vs.analyzer/f6-direct-simple?
+460 2 3 42 3 59
 495 2 -10 75 -10 82
-530 2 3 78 3 95
+530 2 -20 50 -20 64
 565 2 -11 92 -11 112 vs.analyzer/f6-direct-sym
-572 2 3 14 3 100 vs.analyzer/rd-row-vars
+572 2 -12 35 -12 70 vs.analyzer/rd-row-vars
 783 2 2 3 27 132
 785 2 4 11 4 34 vs.analyzer/f6-direct-sym
 801 2 2 3 27 132
@@ -101,8 +101,6 @@ vs-pos 1 relative
 2533 2 26 30 26 68
 2536 2 26 16 26 161
 2564 2 26 5 26 162 vs.analyzer/rd-trace!
-2587 2 -48 16 -48 41
-2837 2 26 5 26 162 vs.analyzer/rd-trace!
 2946 2 2 3 27 132
 2947 2 27 16 27 130
 2949 2 27 65 27 82

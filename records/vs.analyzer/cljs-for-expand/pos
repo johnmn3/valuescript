@@ -30,6 +30,8 @@ vs-pos 1 relative
 875 2 7 18 10 69 vs.analyzer/accumulator-3
 877 2 10 55 10 67
 912 2 10 33 10 68 vs.analyzer/cljs-for-coll
+1243 2 -77 21 -71 43
+1247 2 10 33 10 68 vs.analyzer/cljs-for-coll
 1567 2 7 18 10 69 vs.analyzer/accumulator-3
 1603 2 7 7 10 70
 1610 2 2 3 10 72

@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/builtin-macro-names
 source src/vs/macros.vs
 span sha256:ee8239f816b9541133a6c2daa58f5075b6f6357990d7f465740a179efc6b4632 1366
-order 559
+order 587
 module fn fn.wasm sha256:e5dfa42278d68a27700b82387c58c4f5e5d3c7eaf7b88087a3fc6e65b5368c97 2076 kind=1
 leaf fn 0 "->"
 leaf fn 1 "->>"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-leaf
 source src/vs/analyzer.vs
 span sha256:62e169077b213e22cdbee2b50b095285b3ccc12d64a1dfbb1b706698c3cbc700 123
-order 770
+order 772
 module fn fn.wasm sha256:6002a53f1e99400da3340b88bc892cfd883c8a0b50e0119e77a71db309c03fc4 718 kind=1
 leaf fn 0 "/"
 leaf fn 1 "str"

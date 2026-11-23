@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-idents
 source src/vs/analyzer.vs
 span sha256:2e38d8cb37fd644ebfa8f338172b8e010412c4804d55aac47985b523cde8d638 237
-order 525
+order 527
 module fn fn.wasm sha256:0b79c0ff57e5835aa5d17713d618fe1f58ed1e800a5d4134127bddf0104f50c9 1166 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"

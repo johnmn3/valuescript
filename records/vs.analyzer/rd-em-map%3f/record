@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-em-map?
 source src/vs/analyzer.vs
 span sha256:dc9246df1087990ca9cf60064a93c89effed2678cb55ada7bcdd1d857bea7818 187
-order 535
+order 537
 module fn fn.wasm sha256:86d86ac47a9e1bcd3549db09fba932edf5fa4583caea29eea0b4e301c7cd3a23 1041 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"

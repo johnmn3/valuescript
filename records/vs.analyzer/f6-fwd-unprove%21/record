@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-fwd-unprove!
 source src/vs/analyzer.vs
 span sha256:e5327c4d96580d207ab6f622f96e0d69fbc89f7d91766661a25cb355362bb915 1395
-order 620
+order 622
 module fn fn.wasm sha256:25c913fc82244907f264c560fd07a667a3f92ba0c01aa3c2b01cc85045186838 3137 kind=1
 leaf fn 0 "vs.analyzer/f6-fwd-verdicts"
 leaf fn 1 "lookup-value"

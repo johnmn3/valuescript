@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-analyze-child
 source src/vs/analyzer.vs
 span sha256:e52b818bf73d3b178e965072fbc8f98ca2f5badcedf1a9fd3b48982707ce7b58 98
-order 633
+order 635
 module fn fn.wasm sha256:cef96c170081cc74f69466f3c102bc7275f80b76ed4a82475b6acad024a42536 396 kind=1
 leaf fn 0 "vs.analyzer/vs-child-opts"
 leaf fn 1 "vs.analyzer/vs-analyze"

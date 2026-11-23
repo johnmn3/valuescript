@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-var-flag?
 source src/vs/analyzer.vs
 span sha256:6275109cacd6d3882c4ba1dbece53fa16257974df301c879cc53b7c634b4e399 92
-order 1114
+order 1116
 module fn fn.wasm sha256:89a532ed5fd43bce8448bc042c5c948f5d9d8232a6603c0ab8b9467b9c6464ba 490 kind=1
 leaf fn 0 "vs.core/prog--meta--1"
 leaf fn 1 "vs.core/-c2-get3"

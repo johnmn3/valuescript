@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-decompose
 source src/vs/macros.vs
 span sha256:06ab48e3db2044f70579ce175e2fd9ca0e4cef37c36e3cfb473eff364bb4f375 412
-order 490
+order 517
 module fn fn.wasm sha256:9d494ab2c5d819ce8bdbe7ec87a74735fd470a59ceab973e0458bdb34ae7cb98 2271 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.macros/-agg-stage-kind"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-fold-defn-kind
 source src/vs/analyzer.vs
 span sha256:313515d40535a4cfdcea1395b821e0ad41624f96ea15762dda224c8e037de9a1 411
-order 1147
+order 1149
 module fn fn.wasm sha256:3254613c751929eb46cdfb257cf9f6e4a1380879aaa2033acf26ea3090912985 1897 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"

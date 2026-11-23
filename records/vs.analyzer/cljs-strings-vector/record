@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-strings-vector
 source src/vs/analyzer.vs
 span sha256:3cbdd18ea4371a45f940c695dbc07d396b5667ba87cd5c052bbd5fdc0cd5e959 170
-order 1014
+order 1016
 module fn fn.wasm sha256:9834ae94d1b8e74b84d77922091f71a1ad48439a69c6b91a7e62942796c94dcc 634 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "count"

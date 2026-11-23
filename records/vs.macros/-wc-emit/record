@@ -1,0 +1,24 @@
+vs-record 1
+name vs.macros/-wc-emit
+source src/vs/macros.vs
+span sha256:4a3a95a39745fd315069816c85afe7c58b57a5b841d9ae798db389febdc7ad38 365
+order 493
+module fn fn.wasm sha256:b0fc9e9568c4ea595cbeb305cc10963920c2f81f7db9de0d07504f2fae1ec087 2196 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "let"
+leaf fn 3 "vs.macros/-kw-is?"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "vs.form-runtime/makeList"
+leaf fn 11 "if"
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-vec2
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

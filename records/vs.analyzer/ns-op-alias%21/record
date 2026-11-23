@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-op-alias!
 source src/vs/analyzer.vs
 span sha256:1cf62becc622396b494f60a1cba6a9f0399cbdca6d4550170437ded5b5fa7f9a 384
-order 1185
+order 1187
 module fn fn.wasm sha256:d7237f60c9de4387567e64ae33cd1136865989f46ee1476c21f5dab7af14a9d4 1373 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "values-equal"

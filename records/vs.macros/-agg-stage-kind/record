@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-stage-kind
 source src/vs/macros.vs
 span sha256:2bbf0ce608ec68c574f087f458357e44385490fd528b2c40cb261605d7560633 600
-order 489
+order 516
 module fn fn.wasm sha256:11922991437f6fc219e8088a91bc17bf7d6b35e56c649c318ab0db13b223ca20 5042 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"

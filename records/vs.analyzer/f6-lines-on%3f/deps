@@ -1,6 +1,7 @@
 =
 System/getenv
 deref
+not
 reset!
 vs.analyzer/f6-lines-mode
 vs.macros/defn-core

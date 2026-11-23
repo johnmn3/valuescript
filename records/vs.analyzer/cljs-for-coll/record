@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-for-coll
 source src/vs/analyzer.vs
 span sha256:8ace253dcc391d8a93abbcb33378fd1e628ed0434760c5f927d2f54d7090ee85 285
-order 1067
+order 1069
 module fn fn.wasm sha256:2b506b45b23373a2b534150e4004308b521e26314f037f69d15138a49c90c29d 1192 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"

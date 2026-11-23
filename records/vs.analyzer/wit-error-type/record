@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-error-type
 source src/vs/analyzer.vs
 span sha256:210258c6cc87a52067190493addcb700e46487e7da6e2b6521f2470ec56c81e7 40
-order 878
+order 880
 module fn fn.wasm sha256:60f89104fcc4f22239fbf4dd94e1565c7202385675b9f531181f76a4e8eeedd3 370 kind=1
 leaf fn 0 "js-nth"
 layout value

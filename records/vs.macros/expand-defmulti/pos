@@ -1,7 +1,8 @@
 == fn
 vs-pos 1 relative
-401 2 -60 55 -60 62
 406 2 9 19 9 40
+498 2 -65 32 -65 44 vs.macros/-sym
+504 2 9 19 9 40
 543 2 9 15 9 100
 545 2 9 52 9 77
 568 2 9 47 9 94
@@ -9,8 +10,8 @@ vs-pos 1 relative
 595 2 9 15 9 100
 601 2 9 3 23 99
 603 2 10 19 10 48
-605 2 -57 30 -57 73 vs.macros/-list2
-615 2 10 19 10 48
+664 2 -66 30 -66 42 vs.macros/-sym
+677 2 10 19 10 48
 722 2 10 15 20 29
 724 2 11 25 11 45 vs.macros/-sym
 740 2 11 17 19 97
@@ -20,31 +21,27 @@ vs-pos 1 relative
 776 2 16 19 19 96 vs.macros/-list3
 778 2 16 48 16 58 vs.macros/-sym
 794 2 16 39 16 61 vs.macros/-vec3
-832 2 -56 36 -56 55 vs.macros/-sym
-1243 2 16 39 16 61 vs.macros/-vec3
+1130 2 -67 28 -67 40 vs.macros/-sym
+1135 2 16 39 16 61 vs.macros/-vec3
 1250 2 16 19 19 96 vs.macros/-list3
 1252 2 17 29 17 40 vs.macros/-sym
 1268 2 17 21 19 95 vs.macros/-list4
 1270 2 17 49 17 62 vs.macros/-sym
 1286 2 17 41 17 65 vs.macros/-list2
-1315 2 -58 64 -58 78 vs.macros/-sym
-1726 2 17 41 17 65 vs.macros/-list2
 1733 2 17 21 19 95 vs.macros/-list4
-1735 2 18 23 18 45 vs.macros/-list2
-2103 2 -57 41 -57 72 vs.macros/-list2
-2109 2 18 23 18 45 vs.macros/-list2
+1735 2 -67 41 -67 83 vs.macros/-vec2
 2180 2 17 21 19 95 vs.macros/-list4
 2182 2 19 31 19 48 vs.macros/-core-sym
 2199 2 19 23 19 94 vs.macros/-list4
 2201 2 19 71 19 90 vs.macros/-core-sym
 2218 2 19 63 19 93 vs.macros/-list2
+2389 2 -62 38 -62 49 vs.macros/-sym
+2445 2 19 63 19 93 vs.macros/-list2
 2665 2 19 23 19 94 vs.macros/-list4
-3094 2 -57 49 -57 68 vs.macros/-sym
-3101 2 19 23 19 94 vs.macros/-list4
 3130 2 17 21 19 95 vs.macros/-list4
-3567 2 -56 64 -56 78 vs.macros/-sym
-3569 2 17 21 19 95 vs.macros/-list4
 3595 2 16 19 19 96 vs.macros/-list3
+3788 2 -58 56 -58 81 vs.macros/-list2
+3801 2 16 19 19 96 vs.macros/-list3
 4066 2 10 15 20 29
 4070 2 9 3 23 99
 4073 2 21 9 21 21
@@ -57,6 +54,7 @@ vs-pos 1 relative
 4274 2 23 27 23 59 vs.macros/-list3
 4759 2 23 7 23 97 vs.macros/-list3
 4762 2 23 60 23 96
-4777 2 23 7 23 97 vs.macros/-list3
+4777 2 -64 34 -64 45 vs.macros/-sym
+4780 2 23 7 23 97 vs.macros/-list3
 5263 2 21 5 23 98
 5264 0 0 0 0 0

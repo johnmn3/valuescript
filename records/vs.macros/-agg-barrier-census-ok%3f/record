@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-barrier-census-ok?
 source src/vs/macros.vs
 span sha256:0258338ff78a992458b68f425597c2fd3408c42b0973e0842a9a507df784ad06 1008
-order 515
+order 543
 module fn fn.wasm sha256:1da28a09c3ed7fa5244af104521c97d496235d1ca91946f5179addfabb6024df 5089 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

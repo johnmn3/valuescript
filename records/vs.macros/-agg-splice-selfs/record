@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-splice-selfs
 source src/vs/macros.vs
 span sha256:002c31f9ad3d3de4681e1d93810d93a7dcf732dbff399d9bedd6b61d7ce9af47 362
-order 497
+order 524
 module fn fn.wasm sha256:6f4d8a3b0e93eb0a2d865e1108f7e5cef161ca40d0493d2c218e526cea80eb0c 2884 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 ""

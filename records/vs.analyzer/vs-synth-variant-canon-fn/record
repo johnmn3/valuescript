@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-synth-variant-canon-fn
 source src/vs/analyzer.vs
 span sha256:124e445824bbc9f3be00eb1dcddab2f22b6551e19cc5b7b3e53333df33155993 3714
-order 705
+order 707
 module fn fn.wasm sha256:9c9008676829efdc0fff30b0f42c4f93ce5128723ad2d1676af670b194279cb7 2963 kind=1
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"

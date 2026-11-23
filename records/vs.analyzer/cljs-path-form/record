@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-path-form
 source src/vs/analyzer.vs
 span sha256:52d4929383a84bb47a1d817574b724e14e741d303edc20dd3729fb248f9006e7 226
-order 1013
+order 1015
 module fn fn.wasm sha256:5da237529a306f7f7709846816bad7557798350255edb73d334188b47534afb8 744 kind=1
 leaf fn 0 "global"
 leaf fn 1 "vs.cljs"

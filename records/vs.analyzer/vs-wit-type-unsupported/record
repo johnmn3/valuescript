@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wit-type-unsupported
 source src/vs/analyzer.vs
 span sha256:e6596cd7304f2049d736c75c949d61fa9d68fb629057402835fe63c547dec056 589
-order 643
+order 645
 module fn fn.wasm sha256:eda2b7dbd89e00ffe8c78aa81b6b0b37e33481002f71eedf3e8b0fff69429b41 2214 kind=1
 leaf fn 0 "vs.analyzer/wit-kind"
 leaf fn 1 "prim"

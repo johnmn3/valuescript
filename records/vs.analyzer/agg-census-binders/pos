@@ -27,8 +27,6 @@ vs-pos 1 relative
 1291 2 10 53 10 169
 1312 2 10 40 10 170
 1319 2 10 22 10 171 vs.analyzer/agg-vec-append
-1326 2 -327 17 -327 46 vs.analyzer/f1-thread-form?
-1333 2 10 22 10 171 vs.analyzer/agg-vec-append
 1736 2 9 20 11 24
 1740 2 7 11 12 15
 1774 2 5 9 12 16

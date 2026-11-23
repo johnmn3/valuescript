@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-fc-map-kids
 source src/vs/analyzer.vs
 span sha256:d9fe790352fb4c2d5095600cb7f2f6d54b2578739489bd38dbcbf316149d059f 224
-order 546
+order 548
 module fn fn.wasm sha256:4441ef8d7201a08dcea6c242517faee78640190be3c298a6607b696ff7fa33ae 912 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"

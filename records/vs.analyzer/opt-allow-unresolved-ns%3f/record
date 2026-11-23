@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/opt-allow-unresolved-ns?
 source src/vs/analyzer.vs
 span sha256:c6c7be0cab0b5873cfd97bbc9dd73ee61c226cdb1bfcdeda4484b6d1704b7745 56
-order 1180
+order 1182
 module fn fn.wasm sha256:9eaec7287aa381fec662932a023994597cbd91f879a0661e719d867e9e6ed979 677 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs.analyzer-scope/nsc-lang?"

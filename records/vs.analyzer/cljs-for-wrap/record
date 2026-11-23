@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-for-wrap
 source src/vs/analyzer.vs
 span sha256:ef2da5eff1a360ffd4778a05b01fdbb20a08bc8c4e640ed2c9a77b4e75ad799e 437
-order 1065
+order 1067
 module fn fn.wasm sha256:abebde35cb6fb6522c8560c32c2d33adc2689d46706472bab25a0f7f22630461 1295 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"

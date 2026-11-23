@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-dotted?
 source src/vs/analyzer.vs
 span sha256:06cea291a173732afc565f2d3f227e3856f7356343385c4478beed54d734171d 228
-order 1153
+order 1155
 module fn fn.wasm sha256:75f8962aaa8c7c01c3b7af843bc60ab698fc673faa7a7292d26252ccd4ab6682 633 kind=1
 leaf fn 0 "."
 layout value

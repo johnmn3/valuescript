@@ -12,6 +12,7 @@ vs.analyzer/rd-count
 vs.analyzer/rd-cx
 vs.analyzer/rd-def-head?
 vs.analyzer/rd-f1-site
+vs.analyzer/rd-row-on?
 vs.analyzer/rd-site-plan-f1
 vs.analyzer/rd-trace!
 vs.macros/cond-core

@@ -1,0 +1,19 @@
+vs-record 1
+name vs.macros/-wc-cmp-name?
+source src/vs/macros.vs
+span sha256:5d0abeb3c37850db0d185cf70e68fe15f513ccd3a87d39e84fc182298d99fc46 284
+order 490
+module fn fn.wasm sha256:4af10ffd4de592b809e2cc6b94d25da7a716fa352db80cbc564b8d927b80aaa3 3829 kind=1
+leaf fn 0 "<"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 ">"
+leaf fn 3 "<="
+leaf fn 4 ">="
+leaf fn 5 "zero?"
+leaf fn 6 "pos?"
+leaf fn 7 "neg?"
+leaf fn 8 "even?"
+leaf fn 9 "odd?"
+inline vs.macros/-val-eq
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

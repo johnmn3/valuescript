@@ -1,0 +1,16 @@
+=
+>
+nil?
+reader-symbol-name
+vs.form-runtime/formCount
+vs.macros/-acc5
+vs.macros/-fnth
+vs.macros/-kw
+vs.macros/-make-vector
+vs.macros/-vec1
+vs.macros/-vec2
+vs.macros/-vec3
+vs.macros/-vec4
+vs.macros/-wc-comp
+vs.macros/-wc-norm
+vs.macros/defn-core

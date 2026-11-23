@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-vec-push
 source src/vs/macros.vs
 span sha256:2c4c13635c12485fc764685bf1e0373edcaf20c703d3f35dab69ec1baab7cc1c 74
-order 477
+order 504
 module fn fn.wasm sha256:5ec2fed8bc8020d0433b6b59f6379ab1079b8346b34ce4a9e1328986dfac7cd3 1138 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/formCount"

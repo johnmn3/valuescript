@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-kind?
 source src/vs/analyzer.vs
 span sha256:a3246f963430451696cfb8c3c24c0c28ab614b251f3f5ee13eabcbcc13fe030e 63
-order 859
+order 861
 module fn fn.wasm sha256:fb52ed7985f7cf1f0974eefbd705eeb464a696208772b9c6f6e1fc8e331d143d 555 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "values-equal"

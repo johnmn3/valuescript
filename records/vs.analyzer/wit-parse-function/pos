@@ -7,7 +7,7 @@ vs-pos 1 relative
 486 2 3 31 5 76
 488 2 3 48 4 90
 490 2 3 65 3 102
-499 2 -15 30 -15 50 vs.analyzer/wit-token
+499 2 -1 23 -1 71 vs.analyzer/accumulator-3
 503 2 3 65 3 102
 512 2 3 48 4 90
 531 2 3 31 5 76

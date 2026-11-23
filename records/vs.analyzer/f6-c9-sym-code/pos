@@ -13,16 +13,12 @@ vs-pos 1 relative
 3044 2 5 88 5 115 vs.analyzer/f6-c9-core?
 3495 2 5 5 6 93 or
 3584 2 6 9 6 37 vs.analyzer/f6-c9-core?
-4035 2 -82 26 -82 65
-4124 2 -147 62 -147 79
-4255 2 -37 19 -37 46 vs.analyzer/f6-c9-core?
-4575 2 -46 16 -45 132 vs.analyzer/f6-direct-l4
-4577 2 -41 18 -41 33
-4659 2 -46 16 -45 132 vs.analyzer/f6-direct-l4
+4035 2 5 5 6 93 or
+4124 2 6 38 6 65 vs.analyzer/f6-c9-core?
+4575 2 -89 17 -89 38 vs.analyzer/f6-direct-sym
 4664 2 6 66 6 92 vs.analyzer/f6-c9-core?
-5115 2 -46 16 -45 132 vs.analyzer/f6-direct-l4
-5116 2 -82 26 -82 65
-5117 2 5 5 6 93 or
+5115 2 -89 17 -89 38 vs.analyzer/f6-direct-sym
+5116 2 5 5 6 93 or
 5201 2 2 3 9 15 cond
 5208 2 8 9 8 34 vs.analyzer/f6-c9-core?
 5659 2 8 5 8 61 or

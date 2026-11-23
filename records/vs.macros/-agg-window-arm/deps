@@ -1,5 +1,7 @@
+nil?
 vs.macros/-acc-push
 vs.macros/-acc6
+vs.macros/-agg-byte-row
 vs.macros/-agg-deopt-form
 vs.macros/-agg-promote-form
 vs.macros/-agg-pscr
@@ -14,5 +16,6 @@ vs.macros/-make-vector
 vs.macros/-sym
 vs.macros/-vec2
 vs.macros/-vec3
+vs.macros/-vec4
 vs.macros/defn-core
 vs.reader-host/sym

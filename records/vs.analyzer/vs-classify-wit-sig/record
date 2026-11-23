@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-classify-wit-sig
 source src/vs/analyzer.vs
 span sha256:4688378441d86014232cd45ec0f0d5667832b56fa320d0cde6f637a28c5d46a2 7412
-order 678
+order 680
 module fn fn.wasm sha256:3948e60f93132355e74557617c475a0e3bc373984fcb5bd80d6816d710c24db8 15560 kind=1
 module clo-6dbb2043df79e266 clo-6dbb2043df79e266.wasm sha256:f98b91a1a82ecb0f6a9188fd83347292dda6c61cac59912fdd2906437455df11 1081 kind=1 cid=clo-6dbb2043df79e266 capc=0 argc=1
 module clo-c0ed40b5fbfa8c81 clo-c0ed40b5fbfa8c81.wasm sha256:b2a1e82c57fb748f0f62866780803d068b912b7468bb28138d60ff080238328b 367 kind=1 cid=clo-c0ed40b5fbfa8c81 capc=0 argc=1

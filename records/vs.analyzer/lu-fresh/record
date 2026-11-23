@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-fresh
 source src/vs/analyzer.vs
 span sha256:468d1dd32a8d8f1917afe334155c3087b1acc4efcef8290b08b6c99cd6996268 25
-order 1190
+order 1192
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
 leaf value 0 "atom"
 layout none

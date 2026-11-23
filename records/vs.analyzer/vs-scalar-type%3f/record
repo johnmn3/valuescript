@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-scalar-type?
 source src/vs/analyzer.vs
 span sha256:a5a1fd1e9789e89ecb8a78fe2525ee07684c36fa85df0f3d45fb67420000b9a5 79
-order 778
+order 780
 module fn fn.wasm sha256:94e2f896f35a1c79cb7af493b1c1c858679637e52e15f5ffa15ba924657631df 679 kind=1
 leaf fn 0 "i32"
 leaf fn 1 "values-equal"

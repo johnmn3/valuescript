@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-skip-balanced
 source src/vs/analyzer.vs
 span sha256:ae1ffa18e5de87f08ad4cc8ed36961757c8fd57af55d1ace38c0add2cb7cf537 389
-order 929
+order 931
 module fn fn.wasm sha256:f24d4a3612749d65ed3124127240f098d4150f0861b71dc7c1c91707ccfaf46f 1716 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "eof"

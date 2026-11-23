@@ -1,12 +1,12 @@
 == fn
 vs-pos 1 relative
-385 2 2 11 2 44
+385 2 -12 17 -12 24
 394 2 2 3 11 27
 396 2 3 5 11 26
 401 2 3 20 3 27 vs.macros/-acc0
 408 2 3 5 11 26
 429 2 4 11 4 18
-462 2 4 7 11 25
+462 2 -18 11 -18 47
 464 2 5 20 5 35
 522 2 5 9 10 26
 524 2 6 18 6 25
@@ -23,28 +23,16 @@ vs-pos 1 relative
 715 2 9 43 9 92 vs.macros/-acc-into
 717 2 9 74 9 91
 730 2 9 43 9 92 vs.macros/-acc-into
-820 2 -11 15 -11 110 vs.macros/-make-list
-852 2 9 43 9 92 vs.macros/-acc-into
 914 2 9 31 9 93 vs.macros/-make-list
-955 2 -12 17 -12 24
-967 2 9 31 9 93 vs.macros/-make-list
-1191 2 -11 46 -11 64 vs.macros/-sym
-1194 2 9 31 9 93 vs.macros/-make-list
-1199 2 -10 39 -10 58 vs.macros/-vec1
-1248 2 9 31 9 93 vs.macros/-make-list
+955 2 -11 79 -11 101 vs.macros/-acc-from
+960 2 9 31 9 93 vs.macros/-make-list
 1308 2 8 20 9 94 vs.macros/-acc-push
 1321 2 7 18 10 24
 1325 2 5 9 10 26
-1347 2 4 7 11 25
+1347 2 -18 11 -18 47
 1348 2 11 9 11 24 vs.macros/-make-map
-1412 2 -14 9 -9 67 vs.macros/-list3
-1437 2 11 9 11 24 vs.macros/-make-map
-1482 2 -11 39 -11 103 vs.macros/-vec2
-1507 2 11 9 11 24 vs.macros/-make-map
-1547 2 -13 11 -9 66 vs.macros/-list3
-1558 2 11 9 11 24 vs.macros/-make-map
-1635 2 -10 15 -10 65 vs.macros/-make-list
-1667 2 11 9 11 24 vs.macros/-make-map
-1748 2 4 7 11 25
+1669 2 -11 65 -11 102 vs.macros/-make-vector
+1674 2 11 9 11 24 vs.macros/-make-map
+1748 2 -18 11 -18 47
 1749 2 3 5 11 26
 1750 0 0 0 0 0

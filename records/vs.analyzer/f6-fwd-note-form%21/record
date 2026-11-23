@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-fwd-note-form!
 source src/vs/analyzer.vs
 span sha256:bfa86d8688a88dd31a060069e868b52d4baa7e5a06acda1aa5e3b9fee73b9299 1905
-order 624
+order 626
 module fn fn.wasm sha256:aa409371c19c98038ab27fbaac7427825953aa4b7713c0b3bfa9195b6213b154 4571 kind=1
 leaf fn 0 "vs.analyzer/f6-fwd-mode"
 leaf fn 1 "lookup-value"

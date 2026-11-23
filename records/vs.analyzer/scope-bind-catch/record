@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/scope-bind-catch
 source src/vs/analyzer.vs
 span sha256:3b85343f71e4c66850756598ecc61eae77bfa5c6ba818acd4b9f2acd2388a342 86
-order 739
+order 741
 module fn fn.wasm sha256:df0a232bd44179e2d412c4adc6571fab3069680ef22561c8d67a491ded7c4dd6 390 kind=1
 leaf fn 0 "catch"
 leaf fn 1 "vs.analyzer-scope/sc-bind!"

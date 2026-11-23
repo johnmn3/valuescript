@@ -3,10 +3,14 @@ vs-pos 1 relative
 345 2 2 11 2 39 vs.macros/-agg-pscr
 362 2 2 3 2 44 vs.macros/-list2
 364 2 -27 19 -17 26
-371 2 2 3 2 44 vs.macros/-list2
-525 2 -107 19 -107 31
-550 2 2 3 2 44 vs.macros/-list2
+371 2 -100 48 -100 67 vs.macros/-val-eq
+389 2 2 3 2 44 vs.macros/-list2
+391 2 -103 21 -102 66 and
+400 2 2 3 2 44 vs.macros/-list2
+507 2 -100 27 -98 74 vs.macros/-agg-admit
+578 2 2 3 2 44 vs.macros/-list2
+581 2 -220 54 -220 76 vs.macros/-acc-push
+588 2 2 3 2 44 vs.macros/-list2
 590 2 -18 43 -18 68 vs.macros/-acc-push
-601 2 -137 22 -137 31
 772 2 2 3 2 44 vs.macros/-list2
 783 0 0 0 0 0

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/text-core-name
 source src/vs/analyzer.vs
 span sha256:64722b96c8a4af61b7fb92c8c43c4a45dd3e139a554e1a0ba2f0623a8c3e6581 241
-order 966
+order 968
 module fn fn.wasm sha256:d732e0e4028132274f843c2e9d4359d4d9f5c9b2d450e32e18f30b3089f185b4 1348 kind=1
 leaf fn 0 "count"
 leaf fn 1 "values-equal"

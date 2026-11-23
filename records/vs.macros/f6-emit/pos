@@ -11,5 +11,7 @@ vs-pos 1 relative
 926 2 2 3 4 61
 928 2 4 31 4 44 vs.macros/-sym
 944 2 -5 23 -5 30 vs.macros/-list4
+946 2 -46 13 -46 37 vs.macros/f6-sym-named?
+962 2 -5 23 -5 30 vs.macros/-list4
 1383 2 4 5 4 60 vs.macros/-list3
 1813 0 0 0 0 0

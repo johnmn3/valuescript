@@ -12,8 +12,12 @@ vs-pos 1 relative
 576 2 6 7 14 19
 578 2 7 9 14 18
 583 2 -2 57 -2 96 vs.analyzer/wm-first
-620 2 -129 77 -129 132
-667 2 -2 57 -2 96 vs.analyzer/wm-first
+822 2 -129 77 -129 132
+831 2 -2 57 -2 96 vs.analyzer/wm-first
+1257 2 -129 77 -129 132
+1266 2 -2 57 -2 96 vs.analyzer/wm-first
+1701 2 -129 77 -129 132
+1710 2 -2 57 -2 96 vs.analyzer/wm-first
 1905 2 7 9 14 18
 1907 2 7 44 7 62
 1914 2 7 9 14 18
@@ -21,6 +25,8 @@ vs-pos 1 relative
 1977 2 8 11 14 17
 1979 2 9 33 9 40
 2013 2 9 22 9 41 vs.analyzer/wm-leb
+2035 2 -125 25 -125 66 vs.analyzer/ns-add-def
+2137 2 9 22 9 41 vs.analyzer/wm-leb
 2312 2 9 13 13 119
 2314 2 10 38 10 53
 2349 2 10 22 10 70 vs.analyzer/wm-valtypes

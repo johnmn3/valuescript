@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/shape-walk-fn-arm
 source src/vs/macros.vs
 span sha256:817781d39581886403090b201a5fab728d3eac8bd7847b22175586a35898dbb5 806
-order 552
+order 580
 module fn fn.wasm sha256:2ad5ff0763af2ce1fd990cffeaa132bb27dacc173190a53ae1a3c03bb93bfd88 3759 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "less-than"

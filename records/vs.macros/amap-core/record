@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/amap-core
 source src/vs/macros.vs
 span sha256:1d60001cd0ce2db47548e7fb87aae6a95de53a1a02578ef81e05c92209e229d8 488
-order 565
+order 593
 module fn fn.wasm sha256:61dd39356f02153a04580718825b92958bae97f5a658ae78817c94a0ebb35189 5835 kind=1
 leaf fn 0 "amap_a__"
 leaf fn 1 "str"

@@ -1,22 +1,22 @@
 == fn
 vs-pos 1 relative
 348 2 2 30 2 50 vs.analyzer/wit-token
+354 2 -4 37 -4 74
+359 2 2 30 2 50 vs.analyzer/wit-token
+363 2 -1 78 -1 97 vs.analyzer/wit-parse-node
+365 2 2 30 2 50 vs.analyzer/wit-token
 445 2 2 14 2 51 vs.analyzer/wit-token-text
 482 2 2 3 15 92
 484 2 3 14 3 85
-486 2 -4 20 -4 91
+486 2 3 31 3 68
 508 2 3 14 3 85
 527 2 2 3 15 92
 529 2 4 5 15 91
 533 2 4 27 4 45
 540 2 4 5 15 91
 570 2 5 15 5 45 vs.analyzer/wit-at?
-576 2 -2 20 -2 67 vs.analyzer/wit-match
-651 2 5 15 5 45 vs.analyzer/wit-at?
-823 2 -7 11 -7 75 or
+823 2 -6 64 -6 101
 848 2 5 15 5 45 vs.analyzer/wit-at?
-915 2 -3 18 -3 48
-927 2 5 15 5 45 vs.analyzer/wit-at?
 1080 2 5 11 5 75 or
 1169 2 5 46 5 74 vs.analyzer/wit-at?
 1677 2 5 11 5 75 or
@@ -28,24 +28,22 @@ vs-pos 1 relative
 1857 2 5 7 15 90
 1858 2 7 37 7 57 vs.analyzer/wit-token
 1955 2 7 21 7 58 vs.analyzer/wit-token-text
-1992 2 7 9 15 89
+1992 2 -2 36 -2 54 vs.analyzer/wit-parse-pos
 1994 2 8 20 8 57
 2016 2 7 9 15 89
 2018 2 9 15 9 46 vs.analyzer/wit-at?
-2069 2 -10 3 -1 104
-2074 2 9 15 9 46 vs.analyzer/wit-at?
-2190 2 -6 9 -6 102 vs.analyzer/wit-parse-result
-2202 2 9 15 9 46 vs.analyzer/wit-at?
-2283 2 -7 46 -7 74 vs.analyzer/wit-at?
-2295 2 9 15 9 46 vs.analyzer/wit-at?
-2308 2 -5 37 -5 57 vs.analyzer/wit-token
+2083 2 -10 3 -1 104
+2088 2 9 15 9 46 vs.analyzer/wit-at?
+2128 2 -7 11 -7 75 or
+2133 2 9 15 9 46 vs.analyzer/wit-at?
+2227 2 -9 31 -9 68
+2232 2 9 15 9 46 vs.analyzer/wit-at?
+2253 2 -1 23 -1 99
+2266 2 9 15 9 46 vs.analyzer/wit-at?
+2308 2 -7 7 -1 102
 2320 2 9 15 9 46 vs.analyzer/wit-at?
-2327 2 -2 36 -2 54 vs.analyzer/wit-parse-pos
-2331 2 9 15 9 46 vs.analyzer/wit-at?
-2443 2 -1 49 -1 98 vs.analyzer/accumulator-3
-2455 2 -1 23 -1 99
-2460 2 -1 49 -1 98 vs.analyzer/accumulator-3
-2468 2 9 15 9 46 vs.analyzer/wit-at?
+2402 2 -1 49 -1 98 vs.analyzer/accumulator-3
+2412 2 9 15 9 46 vs.analyzer/wit-at?
 2608 2 9 11 15 88
 2610 2 10 22 10 58
 2612 2 10 43 10 53
@@ -63,9 +61,11 @@ vs-pos 1 relative
 3519 2 13 27 13 101
 3526 2 10 13 13 103
 3557 2 9 11 15 88
-3558 2 14 24 14 57 vs.analyzer/wit-match
-4192 2 -8 5 -1 103
-4204 2 14 24 14 57 vs.analyzer/wit-match
+3558 2 -4 20 -4 91
+4068 2 14 24 14 57 vs.analyzer/wit-match
+4094 2 -5 37 -5 57 vs.analyzer/wit-token
+4099 2 -7 46 -7 74 vs.analyzer/wit-at?
+4146 2 14 24 14 57 vs.analyzer/wit-match
 4235 2 14 13 15 87
 4239 2 15 27 15 85
 4241 2 15 52 15 84 vs.analyzer/accumulator-3

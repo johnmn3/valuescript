@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/is-transducible?
 source src/vs/macros.vs
 span sha256:bacc5e069e8aa81604b8baccc25811b69d3654478fbf9bcb515e3e2bc5bcb780 960
-order 545
+order 573
 module fn fn.wasm sha256:dd3682c087d45e7696e73ba0b8c83233ca5a50cb3c610eb7225552fa2160fcdd 2351 kind=1
 leaf fn 0 "cat"
 leaf fn 1 "vs.macros/-strict-eq"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/builtin-macro-form?
 source src/vs/macros.vs
 span sha256:21b70ddf00fded2eab6707f32b55301b684aad862bf3731abd3ef8f051f2216c 186
-order 562
+order 590
 module fn fn.wasm sha256:ac424413f106737ac8077801b90925bb1f49e6a1216be9802aaee61f7679450c 1526 kind=1
 leaf fn 0 "vs.macros/-cmp-name?"
 leaf fn 1 "vs.form-runtime/formCount"

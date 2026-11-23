@@ -1,0 +1,29 @@
+vs-record 1
+name vs.macros/-agg-byte-row
+source src/vs/macros.vs
+span sha256:f4b20128c0ede92939790a1472d14df6b3bc119c52b0a6aa1869230c12e4e2b6 640
+order 495
+module fn fn.wasm sha256:13d459d4e0461aaa19dc0c1e0df86f1e34bd845d74370aca192de508dddabc05 3842 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "values-equal"
+leaf fn 3 "greater-than"
+leaf fn 4 "tail"
+leaf fn 5 "vs.reader-host/keyword"
+leaf fn 6 "vs.kernel-collections/reader_accum_new"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/isVector"
+leaf fn 9 "vs.form-runtime/isList"
+leaf fn 10 "vs.form-runtime/makeVector"
+leaf fn 11 "vs.macros/-wc-norm"
+leaf fn 12 "w"
+leaf fn 13 "vs.macros/-wc-comp"
+inline vs.macros/-acc5
+inline vs.macros/-kw
+inline vs.macros/-make-vector
+inline vs.macros/-vec1
+inline vs.macros/-vec2
+inline vs.macros/-vec3
+inline vs.macros/-vec4
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

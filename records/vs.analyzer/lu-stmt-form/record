@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-stmt-form
 source src/vs/analyzer.vs
 span sha256:005ba10277867bd4b71a1a984a8cc3f127c0453acacacca280b858c48246e3d7 152
-order 1243
+order 1245
 module fn fn.wasm sha256:51958506b1ca0b1fc18cac277afb7142f1e4d6d7eb2ad8441eb531f4eaabda65 631 kind=1
 leaf fn 0 "vs.analyzer/lu-fresh-form?"
 leaf fn 1 "rt-drop-own"

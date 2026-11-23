@@ -1,0 +1,13 @@
+vs-record 1
+name vs.macros/-wc-long
+source src/vs/macros.vs
+span sha256:dc68dcce221454a074174c0f199ad214337646e1f639ddc1c57316d5b1cefb6c 108
+order 482
+module fn fn.wasm sha256:41bf23180dc30bed7358b1a311b6f7048dad3cfccea3b8e5d1e95f7fd71d36c9 617 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "l"
+leaf fn 2 "vs.macros/-kw-is?"
+leaf fn 3 "n"
+inline vs.macros/-wc-kw
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -6,15 +6,34 @@ vs-pos 1 relative
 513 2 4 11 4 18
 519 2 4 7 23 13
 521 2 5 17 5 34
+543 2 -89 24 -83 100 vs.analyzer/accumulator-4
+601 2 5 17 5 34
 602 2 5 9 22 47
 604 2 6 18 6 28 vs.analyzer/try-op
+639 2 -84 117 -84 140
+644 2 6 18 6 28 vs.analyzer/try-op
+651 2 -85 65 -83 97
+661 2 6 18 6 28 vs.analyzer/try-op
+679 2 -94 29 -94 49
+691 2 6 18 6 28 vs.analyzer/try-op
+824 2 -87 50 -83 98 vs.analyzer/accumulator-3
+828 2 6 18 6 28 vs.analyzer/try-op
+1109 2 -88 39 -88 56
+1111 2 6 18 6 28 vs.analyzer/try-op
+1125 2 -80 74 -80 93 vs.analyzer/form-slice
+1130 2 6 18 6 28 vs.analyzer/try-op
+1150 2 -85 76 -83 96 vs.analyzer/accumulator-3
+1155 2 6 18 6 28 vs.analyzer/try-op
 1486 2 5 9 22 47
 1488 2 7 11 22 46 cond
 1586 2 9 13 9 29
 1680 2 7 11 22 46 cond
 1682 2 9 37 9 44
-1688 2 7 11 22 46 cond
+1688 2 -89 70 -89 97
+1727 2 7 11 22 46 cond
 1728 2 10 13 10 27
+1768 2 -86 65 -86 119
+1819 2 10 13 10 27
 1822 2 7 11 22 46 cond
 1824 2 11 30 11 44
 1910 2 11 27 11 47
@@ -39,6 +58,8 @@ vs-pos 1 relative
 2327 2 15 63 15 86
 2338 2 15 57 15 87
 2393 2 15 52 15 88
+2419 2 -98 8 -98 32
+2431 2 15 52 15 88
 2474 2 15 28 15 89 and
 2478 2 14 24 16 58 or
 2480 2 15 28 15 89 and
@@ -49,6 +70,22 @@ vs-pos 1 relative
 2743 2 13 17 20 50 cond
 2745 2 17 21 17 71
 2750 2 17 58 17 70 vs.analyzer/try-show
+2972 2 -87 39 -83 99
+2997 2 -81 89 -81 109
+3022 2 -87 39 -83 99
+3023 2 17 58 17 70 vs.analyzer/try-show
+3028 2 -81 74 -81 110 vs.analyzer/accumulator-1
+3041 2 -91 22 -91 44
+3053 2 17 58 17 70 vs.analyzer/try-show
+3059 2 -86 93 -86 112
+3072 2 -93 14 -93 45
+3103 2 17 58 17 70 vs.analyzer/try-show
+3157 2 -89 44 -89 105
+3169 2 17 58 17 70 vs.analyzer/try-show
+3188 2 -81 59 -80 94 vs.analyzer/__vs-jsConcat
+3211 2 17 58 17 70 vs.analyzer/try-show
+3331 2 -85 91 -85 114
+3343 2 17 58 17 70 vs.analyzer/try-show
 3421 2 17 21 17 71
 3436 2 13 17 20 50 cond
 3437 2 18 24 18 42

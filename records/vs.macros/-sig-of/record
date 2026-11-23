@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-sig-of
 source src/vs/macros.vs
 span sha256:443ed739df7c7bc8cb730cb64788eccb369bf954065168de1b035cdcdce9e7a6 153
-order 549
+order 577
 module fn fn.wasm sha256:5013c11409d31014ad9a65bbbd524c85e2ee4a27f464641756a78805ed55f6bc 590 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 ""

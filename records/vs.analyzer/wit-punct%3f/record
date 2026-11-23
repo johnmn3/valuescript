@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-punct?
 source src/vs/analyzer.vs
 span sha256:8e1dcefd8216b29fec69977a5e16f22a482b7cf035764e3346d6ff609e1a3c96 162
-order 903
+order 905
 module fn fn.wasm sha256:d9ba3e39c901672fc5e0ba09286bce1ff78c693f03029c2efcc9c9d1cc33f221 1656 kind=1
 leaf fn 0 "values-equal"
 layout value

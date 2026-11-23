@@ -15,6 +15,9 @@ vs-pos 1 relative
 565 2 4 48 4 103 vs.macros/-acc-push
 578 2 4 21 4 109
 612 2 3 19 4 110
-613 2 -94 9 -94 64 and
-615 2 -7 11 -4 41 vs.macros/-make-vector
+613 2 -7 11 -4 41 vs.macros/-make-vector
+923 2 -5 26 -5 61
+932 2 -7 11 -4 41 vs.macros/-make-vector
+974 2 -6 21 -6 34 vs.macros/-f1-amp?
+981 2 -7 11 -4 41 vs.macros/-make-vector
 1007 0 0 0 0 0

@@ -4,17 +4,27 @@ vs-pos 1 relative
 370 2 2 3 22 16
 372 2 3 5 22 15
 383 2 4 11 4 18
+408 2 -48 31 -48 70 vs.macros/-agg-defs-index
+414 2 4 11 4 18
 416 2 4 7 22 14
 418 2 5 18 5 35
+458 2 -48 53 -48 69
+463 2 5 18 5 35
 476 2 5 9 21 26
 478 2 6 17 6 33
 489 2 5 9 21 26
 491 2 7 18 7 42 vs.macros/-agg-defs-index
+681 2 -87 15 -87 22
+686 2 7 18 7 42 vs.macros/-agg-defs-index
+812 2 -97 22 -92 38
+817 2 7 18 7 42 vs.macros/-agg-defs-index
 1051 2 -13 3 -5 18
 1055 2 7 11 21 25
 1057 2 8 20 8 27
 1063 2 7 11 21 25
 1075 2 9 23 9 46 vs.macros/-agg-defs-find
+1157 2 -93 105 -93 116
+1169 2 9 23 9 46 vs.macros/-agg-defs-find
 1678 2 9 13 21 24
 1680 2 10 22 10 57
 1696 2 9 13 21 24
@@ -36,17 +46,37 @@ vs-pos 1 relative
 2578 2 15 24 15 69
 2633 2 11 19 19 61 and
 2719 2 16 28 16 46 vs.macros/-val-eq
-2817 2 -60 90 -60 103
-3019 2 16 28 16 46 vs.macros/-val-eq
+2812 2 -85 49 -85 62
+2816 2 16 28 16 46 vs.macros/-val-eq
+2817 2 -111 45 -111 52 vs.macros/-acc0
+2954 2 16 28 16 46 vs.macros/-val-eq
 3100 2 16 24 19 60
 3102 2 17 32 17 66 vs.macros/-agg-epochs-lookup
+3264 2 -47 32 -47 67 vs.macros/-agg-in-strs?
+3268 2 17 32 17 66 vs.macros/-agg-epochs-lookup
+3309 2 -47 47 -47 63 vs.macros/-make-vector
+3341 2 17 32 17 66 vs.macros/-agg-epochs-lookup
+3395 2 -106 9 -106 35
+3397 2 17 32 17 66 vs.macros/-agg-epochs-lookup
+3467 2 -95 33 -95 40
+3471 2 17 32 17 66 vs.macros/-agg-epochs-lookup
+3763 2 -98 38 -98 60 vs.macros/-make-vector
+3769 2 -85 22 -85 29
+3781 2 -98 38 -98 60 vs.macros/-make-vector
+3808 2 17 32 17 66 vs.macros/-agg-epochs-lookup
 3861 2 17 26 17 67
 3916 2 16 24 19 60
 3917 2 18 35 18 69 vs.macros/-agg-epochs-lookup
+4130 2 -98 61 -98 83 vs.macros/-make-vector
+4142 2 18 35 18 69 vs.macros/-agg-epochs-lookup
+4208 2 -94 104 -94 116
+4279 2 18 35 18 69 vs.macros/-agg-epochs-lookup
+4500 2 -93 33 -93 118 vs.macros/-vec2
+4510 2 18 35 18 69 vs.macros/-agg-epochs-lookup
 4683 2 18 26 19 59
 4685 2 19 32 19 41
 4742 2 19 28 19 58 or
-4831 2 -82 32 -82 77
+4831 2 19 42 19 57
 4842 2 19 28 19 58 or
 4843 2 16 24 19 60
 4844 2 11 19 19 61 and

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-expect
 source src/vs/analyzer.vs
 span sha256:3cdb06c6ccf1e3226977a861c24f3e997ab946fed1d39d76887d3323f57ed255 304
-order 915
+order 917
 module fn fn.wasm sha256:09e53d689ea785a766d2c4bc65c36672ef165e64c39e12d2ad429018008afd7d 1611 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "values-equal"

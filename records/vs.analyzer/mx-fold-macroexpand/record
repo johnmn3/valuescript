@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-fold-macroexpand
 source src/vs/analyzer.vs
 span sha256:d09f4d72f4ed4c7fddc3a143d34c0875409419c7cb4745a1a3b1d1eb5c8d4c4f 926
-order 1146
+order 1148
 module fn fn.wasm sha256:7828c7b13f28114106f827ac28d8905c1fb0b3f1d4fa92adcb51e7499f7db9ea 4376 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"

@@ -7,7 +7,8 @@ vs-pos 1 relative
 776 2 2 12 2 102 and
 780 2 2 7 2 103
 941 2 2 3 16 19
-943 2 3 17 5 60
+943 2 2 12 2 102 and
+1025 2 3 17 5 60
 1039 2 3 5 5 61 vs.macros/-throw-err
 1062 2 2 3 16 19
 1063 2 6 15 6 37 vs.macros/tmp-sym
@@ -30,8 +31,6 @@ vs-pos 1 relative
 2123 2 14 13 14 43 vs.macros/-vec2
 2544 2 13 11 15 18 vs.macros/-list3
 2974 2 9 9 16 16 vs.macros/-list4
-2976 2 -19 9 -19 58 vs.macros/-make-list
-2983 2 9 9 16 16 vs.macros/-list4
 3413 2 7 7 16 17 vs.macros/-list3
 3843 2 2 3 16 19
 3844 0 0 0 0 0

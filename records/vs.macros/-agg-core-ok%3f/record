@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-core-ok?
 source src/vs/macros.vs
 span sha256:27e109cead2c212e9da4d95c0c80fd2c89ee9c83ad66da9317067cb0d9b301e6 178
-order 486
+order 513
 module fn fn.wasm sha256:6ead583eb1e6870b0deeea6f0658d6b0e0673795f47bd535a994c3e6a0be099a 2651 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"

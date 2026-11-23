@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-defn
 source src/vs/analyzer.vs
 span sha256:df006753682ec598c1ed5a2eac351fd30cc1cd2de505b598cac2e1b21e97ca8e 547
-order 768
+order 770
 module fn fn.wasm sha256:e9639798afc95eceebe3b0d13417d353944a17c77867626a12fd6b2afc1ec40a 946 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/vs-foreign-leaf"
