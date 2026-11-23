@@ -1,9 +1,63 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-23, 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+Last updated 2026-11-23, 5:14 PM ET (the section below); before it, 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## The builder runs native; ABI 3 (modules that link to modules); the CLI's engine seam (operator: "knock these out")
+
+**The builder image itself** (`src/vs/kernel/wasm/valuescript.wasm`, 17,175,363 B, 18,826 functions, 9,622 globals,
+21 WASI imports) emits to C with no refusal — 8.7 s, 184 MB of C in 16 parts + header + main — once the emitter
+learned `memory.atomic.wait32/64`/`notify` (its last two unsupported opcodes) and exporting its re-exported imports.
+Built and run by the native loader, its verbs are byte-identical to wasmtime 45.0.1 (this box, 2026-11-23,
+4:50–5:05 PM ET):
+
+| builder verb, p.vs | native | wasmtime 45.0.1 (its module cache warm) | output |
+|---|---|---|---|
+| `count` | 289–318 ms (stack slots non-volatile); 482–500 ms (volatile) | 739–791 ms | `5`, identical |
+| `compile pair w0:1000000` (the CLI's own invocation) | 974 ms (volatile build, `pl:init` at -O0) | 1,034 ms | 12 files, every sha256 identical; stdout identical |
+
+Phases of a native run (`VS_LOAD_TIMES=1`): dlopen 0.6–2.4 ms, init (globals, 8,932 data segments) 0.4–0.6 ms; the
+rest is the guest's own work. The first build's stack slots were `volatile` in every function with a `try_table`
+(setjmp); they need not be — a catch truncates the operand stack to the try's entry height, so a slot below it is not
+written between setjmp and longjmp (C 7.13.2.1) and one above it is dead — and dropping that is the 1.6× in the
+table.
+
+**The build's cost is two functions.** At -O2 the 16 parts take 40–64 s each except two: `invoke/d1` (the 1-argument
+dynamic dispatcher, 134,780 lines of C) 205 s, and `pl:init` (the image's one-time init, 89,916 lines: ~27k
+constants, ~9k calls, ~9k `memory.init`s) **552 s** — the build's whole wall. `pl:init`'s part at -O0: 32 s (6.9 s of
+it parsing). CORRECTION, banked: an "-O1: 241 s, 235 s in the parser" figure taken at 5:05 PM ET was a compile of
+ABI-2 C against the ABI-3 header (the header changed under the queued job; GCC's error recovery is that time) — not a
+measurement of -O1. The giant-function policy (their own part files at their own level) waits on the re-measure.
+
+**ABI 3** (`a774a682a9`, vsmod.h): a function is a `vs_ref {sig, fn, inst}` — an import slot, a table entry and a
+ref.func each carry the instance their function runs in (ABI 2 passed the caller's instance, wrong for any
+cross-module call); one memory per window of 8 GiB + 64 KiB reserved up front, so its base never moves for any
+importer or thread; imported globals, tables and tags are pointers into the exporter; per-instance tables, tags and
+data-dropped flags (one .so, an instance per thread); the try_table chain is the thread's (`vs_thread`), so a throw
+in one module reaches a catch in another; `vs_sigcode` makes call_indirect's check one word. `-DVS_GUARD`: loads
+and stores go unchecked and the guard pages trap — p.wasm then runs in **18.2–18.4 ms** (ABI 2: ~35 ms; wasmtime
+34–182, median 50), stdout identical. A probe (`oob.wasm`: a dropped `i32.load` past the end) first exited 9 instead
+of trapping — the C compiler deletes a dead load and its fault with it; every load now forces its value into a
+register (an empty asm with an `"r"` operand; `"g"` let GCC name the guest location itself and still read nothing),
+and both bounds modes trap with wasmtime's message, rc 134.
+
+**The CLI's engine seam.** `scripts/vs-wasm-leg` runs every module through `$WASMTIME_BIN run …` and
+`toolchain/session-start.py` through the first `wasmtime` on PATH. `aot/vs-engine install <dir>` puts a `wasmtime`
+there that runs each module's native build (keyed by toolchain id + module sha256, the PROVIDER-SPEC P2 law; a
+landed `.cwasm` maps to its module through its `.key`), and hands everything else — a miss, `compile`,
+`--version`, an unmodelled flag — to the real wasmtime unchanged. One `vs run p.vs` is four engine calls: the
+builder's `compile pair`, the core image's `pairlink`, the source-map tool, the program.
+
+**The launcher on emit-c** (launcher agent, `bea248eec7`, `0c227379eb`): `vs-aot p.wasm` builds cold in 31.2 s and
+runs warm in 46–78 ms (box loaded); a refused module lands in `.failed` (exit 72) instead of publishing an artifact
+with no C — a defect that agent found and fixed (`if ( set -e … )` runs without errexit), and which `vs-engine` had
+too (fixed in `a774a682a9`).
+
+Running now (background agents, worktrees): M3 — the dynamic-link ABI's dev protocol served natively
+(`wip/m3-native-embed`); M6 — an interpreter tier sharing the emitter's front end, mixed mode through vs_refs, and
+hot-function promotion (`wip/m6-interp`).
 
 ## Native modules — M2 core green: p.wasm at wasmtime's speed, cold 22–69 s instead of 816 s
 

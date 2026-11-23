@@ -7,31 +7,38 @@ main and we can get the rest of the agents on their lanes building on this new f
 Every figure below is a receipt (the file it was read from) or labelled COMPUTED with its basis. Paths are
 valuescript-relative; `docs/procedure.md` writes the same tools with a `vs/` prefix (the nested layout).
 
-## 1. Status, plainly (corrected 2026-11-23, ~4:45 PM ET)
+## 1. Status, plainly (updated 2026-11-23, 5:20 PM ET; the 4:45 PM ET text is in git)
 
-**Built and measured** (STATUS.md, "Native modules — M1" and "M2 core"):
+**Built and measured** (STATUS.md, "The builder runs native", "M2 core", "M1"):
 
 - **The module compiler**: Endive's parser + the C emitter (`emit-c/spike/modc/ModC.java`). One `.wasm` → C (one file,
-  or `--split K` files for parallel `cc`) → one native object. It covers p.wasm's whole instruction set: numeric ops,
-  memory, atomics, `call_indirect`, exceptions (exnref), references, data and element segments.
-- **The native loader for one module** (`aot/vs-load.c`): runs a standalone module with WASI (args, stdio, exit,
-  random, clock; ENOSYS for the rest), traps and uncaught exceptions as exit 134.
-- **The result**: p.wasm natively at wasmtime's speed — median ~35 ms against wasmtime's ~35 ms, stdout identical —
-  built cold in 22 s (4 parts in parallel) to 69 s (one file), against the TeaVM route's 816 s.
+  or `--split K` parts + giant functions in files of their own) → one native object. It compiles **the builder image
+  itself** (17 MB, 18,826 functions) with no refusal, and since ABI 3 everything records need: imported globals,
+  tables and tags, table.get/set/size/grow/fill, `memory.atomic.wait/notify`, every import and export kind.
+  Refused, named: multi-result functions, table.init/copy, SIMD.
+- **ABI 3** (`aot/vsmod.h`, `a774a682a9`): modules that link to modules — every function a `vs_ref` carrying its own
+  instance, one memory at a base that never moves (guard pages: no bounds checks on loads and stores), per-thread
+  exception chain, per-instance tables/tags/state.
+- **The native loader** (`aot/vs-load.c`): instantiates per descriptor, binds imports by exact name, kind and
+  signature (providers), WASI with real files (`--dir` preopens, path_open, readdir, filestat, pread, …), wait/notify,
+  a 1 GiB guest stack, traps and uncaught exceptions as exit 134. It includes as a library (`VSRT_NO_MAIN`).
+- **The builder runs native, byte-identical to wasmtime**: `count` 289–318 ms against 739–791 ms; `compile pair` (the
+  CLI's own invocation) 12 output files sha256-identical. p.wasm 18.2–18.4 ms against wasmtime's ~35–50.
+- **The launcher on emit-c** (`aot/vs-aot`, `aot/vs-aot-build`): no TeaVM; p.wasm cold 31.2 s, warm 46–78 ms.
+- **The CLI's engine seam** (`aot/vs-engine`): installed as `wasmtime` first on PATH, every `vs` verb's modules and the
+  fast loop's session run their cached native builds; misses and other subcommands go to wasmtime unchanged.
 
-**Not built** — everything that makes VS a library of itself rather than one compiled program:
+**Not built yet:**
 
-- **M3, a record loaded into a running image.** `vs-load` runs one module; it cannot load a second module and link it
-  to the first: no `vs.load.module`, no resolving a record's imports against the image's exports, no table rows or
-  def publication (dynamic-link ABI §3–§4), no one memory shared by several instances or threads (§5). The emitter
-  also still refuses what records need: imported globals (the `l.*` leaves), imported tables and tags, table ops
-  other than `call_indirect`, `memory.atomic.wait/notify`, multi-result functions.
-- **C2, the image as a module set.** VS still ships one relinked 17 MB module per landing.
-- **M4, a landing on modules**; **M5, static outputs** (a program's reachable records only); **M6/M6′, the
-  interpreter tier and the hot-function JIT**.
-- **The launcher** (`aot/vs-aot`, `aot/vs-aot-build`) still builds through the TeaVM route; switching it to the C
-  emitter is the next step. **The `vs` CLI** still runs every verb under wasmtime (C7).
-- Per-record compile time is measured only on the 324 B contract module (~0.7 s, mostly fixed JVM and C-prelude cost).
+- **The builder's cached native build under the final emitter** — its one build waits on the giant-function policy
+  (two functions are the build's wall: `pl:init` 552 s, `invoke/d1` 205 s at -O2; the cause, measured: GCC's
+  points-to pass). Then: the CLI and the fast loop A/B'd native against wasmtime (`vs test`, a harvest).
+- **M3, the dev protocol natively** (records loaded into the running native image: §3 resolution, §4 rows, §5
+  threads) — in progress, background agent, `wip/m3-native-embed`.
+- **M6/M6′, the interpreter tier and hot-function promotion** — in progress, background agent, `wip/m6-interp`.
+- **C2, the image as a module set**; **M4, a landing on modules**; **M5, static outputs** — after M3.
+- The `vs` CLI's own front (`bin/vs`, `scripts/vs-wasm-leg`) is bash over the engine; it runs native through the
+  seam above, not by being rewritten.
 
 **What already makes the build faster is stream 5's**, measured in `docs/build-as-library.md` on
 `claude/zealous-lamport-t99phl` (tip `08de13021c`): the parallel whole-file mint (J3: two changed files in one file's
