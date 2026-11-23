@@ -27693,6 +27693,22 @@
              (wasm/set! lo (wasm/+ lo 1))
              (wasm/br sl2)))
          -1))
+     ;; THE RENAMED VOCABULARY (lane D2, 2026-11-23): program-runtime's `prog:frame-create/2` and `prog:object-assign/3`
+     ;; were `__vs-frameCreate` and `__vs-objAssign`, a prefix-free word step (0)'s `__vs` rule cannot see — boot.vs
+     ;; $lk_vocab_word names them for THE LINK ($st_resolve, $lk_pdef_match), and this by-name route, THE SESSION's (a loaded
+     ;; record's call-direct u.d<n>, docs/dynamic-link-abi.md §3), named neither: a core form calling either compiled in
+     ;; the session and tripped at its first call. MEASURED before (dev image 9556c54e, THE SESSION in vs.core):
+     ;; (frame-count (frame-create 1986356000 3)) -> `E … 5 … vs.core/frame-create`, (object-assign (js-obj) (js-obj)) ->
+     ;; `E … vs.core/object-assign`, while (__vs-strConcat "a" "b") answered "ab". Is the tail [p, p+l) one of the two?
+     (wasm/defn- ffi_vocab [p l]
+       (wasm/when (wasm/= l 12)   ;; "frame-create"
+         (wasm/return (wasm/bit-and (wasm/= (wasm/i64-load p :align 1) (wasm/i64-const "0x72632d656d617266"))
+                                    (wasm/= (wasm/i32-load (wasm/+ p 8) :align 1) 1702125925))))
+       (wasm/when (wasm/= l 13)   ;; "object-assign"
+         (wasm/return (wasm/bit-and (wasm/= (wasm/i64-load p :align 1) (wasm/i64-const "0x612d7463656a626f"))
+                                    (wasm/bit-and (wasm/= (wasm/i32-load (wasm/+ p 8) :align 1) 1734964083)
+                                                  (wasm/= (wasm/i32-load8-u (wasm/+ p 12)) 110)))))
+       0)
      (wasm/defn fn_fi {:export "leg:fn-fi"} [name n]
        (wasm/let [t 0 rows 0 pool 0 kp 0 kl 0 lo 0 hi 0 mid 0 r 0 m -1 g -1 k 0 i 0 q 0 ar 1 x 0 hit -1 nh 0 al 0]
          (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return -1))
@@ -27761,6 +27777,8 @@
              (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ kp i)) 47)
                (wasm/when (wasm/bit-and (wasm/>= (wasm/- (wasm/- kl i) 1) 5)
                             (wasm/= (wasm/i32-load (wasm/+ (wasm/+ kp i) 1) :align 1) 1937137503))   ;; "__vs"
+                 (wasm/set! x (wasm/+ i 1)))
+               (wasm/when (ffi_vocab (wasm/+ (wasm/+ kp i) 1) (wasm/- (wasm/- kl i) 1))   ;; frame-create · object-assign
                  (wasm/set! x (wasm/+ i 1)))
                (wasm/br td))
              (wasm/br tl)))
@@ -28814,34 +28832,58 @@
          (wasm/set! r (pg_hm_get_or m x nf))
          (wasm/drop (kernel/free_block_off x))
          r))
-     ;; THE KEY SCRATCH (lane D2, 2026-11-23; root CLAUDE.md rule 12's per-thread scratch): a keyword's map key — the
-     ;; STRING_LEAF [1][":ns/name"] its $kw_key mints (kmap.vs tks: a staging block, a fresh leaf, the staging freed) —
-     ;; written into this thread's own 2,048-B block ($tmemo 4), every field it is read by written before the probe reads it
-     ;; (the leaf's cid, its length, its index word, the tag byte, the text), the probe the only reader. The rule's four:
-     ;; (a) the block is this instance's ($tmemo: a per-thread word, kernel thw_memo), never shared, never published;
-     ;; (b) it holds no value and nothing names it — hm_get_or_off reads the key's bytes and keeps none of it; (c) each use
-     ;; overwrites every byte the probe reads, never zeroed between uses; (d) it is this thread's for the run, adopted by no
-     ;; lifetime the allocator, the tally or an epoch keeps. A probe that waits on a serve (pm_serve_g, which may run a get
-     ;; of its own on this thread) rebuilds the key before it retries. MEASURED before (pair 9556c54e, a compiled program):
-     ;; (vs.core/rt-hm-get3 m :k nil) 288 B a call, the mint; a keyword's text past 2,000 B keeps the mint.
-     (wasm/defn- kw_scratch [k]
+     ;; THE KEY SCRATCH (lane D2, 2026-11-23; root CLAUDE.md rule 12's per-thread scratch, docs/memory-model.md): a get of a
+     ;; program KEYWORD probes the map with the key's BYTES — [1][":ns/name"], the canonical bytes $kw_key's leaf would hold
+     ;; (kmap.vs tks) — their hash and the probe's 8-B out words, all in this thread's own 2,048-B block, so the probe makes
+     ;; no key leaf, no staging block and no hash block (rt-hm-get3's mint path: tks's staging + the leaf + hm_get_or_off's
+     ;; buf). Layout: out @0 (hm_get's val_off, val_len), the hash @16 (16 B), the key bytes @32 (at most 2,001).
+     ;; The rule's four, each held here:
+     ;; (a) A `ThreadUnsafe…` GLOBAL OF THE INSTANCE: the block's only name is thread_word.vs ThreadUnsafe_THW_KEY_SCRATCH
+     ;;     (thw_memo k 4), one per wasm instance — one instance a thread (rule 11) — never stored in the slab, never shared.
+     ;; (b) IT HOLDS NO VALUE AND NO VALUE REACHES IT: the bytes are copies of the keyword's text; kernel hm_get reads the
+     ;;     key bytes and the hash and writes only the out words (hamt.vs: "No scratch cookie slots … caller allocates + passes
+     ;;     the 8 B out buffer"), and the answer is eve_slot_child of the out word — a value of the map, never the block. The
+     ;;     key never leaves the lookup: pg_hm_get_kw is reached only from rt-hm-get3 (a get), which returns a value or nf; a
+     ;;     caller that assocs after a miss assocs its OWN keyword, minted by $k7tokey on the write path as before (tr_assoc,
+     ;;     the persistent assoc) — no write path reads this block.
+     ;; (c) FULLY OVERWRITTEN BEFORE EACH READ, NEVER ZEROED: each attempt writes the tag and the text, then the hash (xxh3
+     ;;     over exactly those bytes), before hm_get reads them; the out words are read only on a hit, which hm_get writes
+     ;;     first. The block is taken from the allocator unzeroed (alloc_sized, tally quiet) and no byte is ever cleared.
+     ;; (d) NEVER ADOPTED: made once by its thread with the tally quiet (as keep_alloc's memo tables), freed by nothing,
+     ;;     named by no slot, reader, count or epoch — the tally never walks it and no free list holds it.
+     ;; A probe that waits on a serve (pm_serve_g, which may run a get of its own on this thread and so rewrite the block)
+     ;; rewrites the key before it retries. A text past 2,000 B keeps the mint path. MEASURED before (pair 9556c54e, a
+     ;; compiled program): (vs.core/rt-hm-get3 m :k nil) 288 B a call.
+     (wasm/defn- key_scratch []
+       (wasm/let [b 0]
+         (wasm/set! b (kernel/thw_memo 4))
+         (wasm/when (wasm/zero? b)
+           (wasm/drop (kernel/tally_quiet_begin))
+           (wasm/set! b (alloc_sized 2048))
+           (wasm/drop (kernel/tally_quiet_end))
+           (kernel/thw_memo_set 4 b))
+         b))
+     ;; one probe of root m for keyword k's key through the scratch: its val_off on a hit, -1 on a miss
+     (wasm/defn- kw_probe [m k]
        (wasm/let [n 0 b 0]
          (wasm/set! n (wasm/i32-load k :offset 16))
-         (wasm/set! b (tmemo 4 2048))
-         (wasm/i64-store b (wasm/i64-const "-7523094288207667918"))              ;; STRING_LEAF_CID_LO
-         (wasm/i64-store b (wasm/i64-const "-6148914691236517206") :offset 8)    ;; STRING_LEAF_CID_HI
-         (wasm/i32-store b (wasm/+ n 1) :offset 16)                             ;; the key's length: the tag and the text
-         (wasm/i32-store b 0 :offset 20)                                        ;; the index word: not classified
-         (wasm/i32-store8 b 1 :offset 24)                                       ;; tks's string-kind tag
-         (wasm/memory-copy (wasm/+ b 25) (wasm/+ k 24) n)
-         b))
+         (wasm/set! b (key_scratch))
+         (wasm/i32-store8 b 1 :offset 32)                                     ;; tks's string-kind tag
+         (wasm/memory-copy (wasm/+ b 33) (wasm/+ k 24) n)                     ;; the keyword's text
+         (kernel/xxh3_128 (wasm/+ b 32) (wasm/+ n 1) (wasm/+ b 16))           ;; the key's hash, as hm_get_or_off takes it
+         (wasm/if (k_hm_get m (wasm/+ b 16) (wasm/+ b 32) (wasm/+ n 1) b) (wasm/i32-load b) -1)))
+     ;; the value under keyword k in root m (hm_get_or_off's answer: the slot's child on a hit), else nf
+     (wasm/defn- kw_get [m k nf]
+       (wasm/let [o 0]
+         (wasm/set! o (kw_probe m k))
+         (wasm/if (wasm/< o 0) nf (kernel/eve_slot_child o))))
      (wasm/defn- pg_hm_get_kw [a0 k a2]
        (wasm/let [p 0 tk 0 g 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
-                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hmgo a0 (kw_scratch k) a2))))))
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (kw_get a0 k a2))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
              (wasm/set! tk (pm_serve_g p tk g))
              (wasm/br again)))
