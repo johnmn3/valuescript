@@ -1924,3 +1924,58 @@ claude/pensive-einstein-3n121g. The receiving agent starts from the branch tip a
   mark's open (22 instructions vs 6), two toss tests, one extra descriptor lookup per store. Unminted, unmeasured. Next:
   mint jit_wasm.vs, one probe pair, the 5-round gate alone, micro loops, matmul 200/500 at 1 and 4 workers.
 - **Stream 7 (D2, D3):** nothing local; D2's temporary probe-rows commit is `specs/handoff/patches/`.
+
+## 2026-11-23 12:17 PM ET — stream 8 (lane D4) handed over: Clojure-semantics reds
+
+Everything is on the branch through `88ad4dce5a` (lane-d4 worktree clean: nothing uncommitted, build outputs removed). No
+fix below is proven on a pair yet. Each one is a source edit; the corpus edits need their records re-minted and the
+kernel-port edits their kernel records, then ONE probe pair carrying all of them.
+
+### The fixes written
+
+| fix (merge)                                                                                                                                                                                                            | file(s)                                                     | proves it: test → expected                                                                             |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `runtime_is_slab_form` compared signed and wrapped at a 2 GiB memory (every REPL-mode program under the mesh); compile-forms needs `^:vs/repl`; gc-arrays' guard (`e47840dfc2`)                                        | `kernel/wasm/runtime.vs`, bench/jolt                        | ships in CP18; jolt `compile-forms` end to end → exit 0 with a `mean:` line; `gc-arrays` → non-zero ms |
+| qualified/aliased `clojure.test` heads (`clojure.test/is`, `t/is`, `cljs.test/…`) get the built-in expansion (`146d93fb2a`)                                                                                            | `analyzer.vs` (clj-test-head?)                              | `vs test qualified_macro_heads` → all pass (session-checked)                                           |
+| non-ASCII unresolved names give Clojure's "Unable to resolve symbol" (`f4b1475917`)                                                                                                                                    | `analyzer.vs`, `analyzer_scope.vs`                          | `vs test analyzer_nonascii_name` → all pass                                                            |
+| `with-redefs` reaches callers of the names it binds; other calls stay direct (`f4b1475917`)                                                                                                                            | `program_runtime.vs` (dfs_redefs), analyzer                 | `vs test with_redefs_reaches_callers` → 9/9 (= JVM 9/9)                                                |
+| self-test `core link` row accepts the core+lib link (`f4b1475917`)                                                                                                                                                     | `scripts/vs-wasm-leg`                                       | `scripts/vs-wasm-leg --self-test` → no `core link` row                                                 |
+| door_tuple's 4 reds: lngp/lngv read longs exactly past 2^53, lit-typed-fields' Ratio and layout-id comparison, the test's misplaced paren (`4e725276fc`)                                                               | `program_runtime.vs`, `analyzer.vs`, test                   | `vs test door_tuple` → 42/42                                                                           |
+| macro breadcrumb: the session emptied the IR position table while a deferred fn was still pending (measured: root module 3 marks, the deferred `user/inc2` 0); session compiles attach their source map (`5d5a919d20`) | `boot.vs` (ses_npend, ses_unit, ses_emitall), `vs-wasm-leg` | `scripts/vs-wasm-leg --self-test` → no `user macro breadcrumb` row                                     |
+| the boot snapshot (docs/mesh-in-the-link.md item 9): `vs_boot`/`vs_run`/`vs_restore` in the link; TCB placed after the data trim by transform.py's formulas; base/bump inits patched in the output (`5d5a919d20`)      | `boot.vs` (lk_mesh_snap, lk_mesh_final, lk_mesh_patch)      | `scripts/check-mesh-link` → sidecar rows 6/6; `dsl-port-gate boot` already EMITTED 478/478 defns       |
+| fleet lint on this branch's files: cljfmt 63 files (whitespace only), kondo 10 errors + 9 warnings → 0/0 (`88ad4dce5a`)                                                                                                | bench/jolt, bench/runs-2026-11-23, membench binary_trees    | `bb lint-kondo` 0/0, `bb fmt-check` clean, `bb lint-docs` red only on vendor/eve-text/README.md        |
+
+Expected residual on the sidecar check: transform.py's `n_snap` also counts the prims globals it appends itself
+(vs_tid, vs_adopted, vs_cur_task, vs_has_task, …), so the `snap` count can differ by those while `tcb_base`,
+`tcb_size` and the area match. The link's data end is the max over its trimmed runs; merged foreign modules' segments
+are not in it.
+
+### Open
+
+- `pscr_agg_test`'s `with-redefs-runs-the-original-form` (test/vs/pscr_agg_test.vs:86): not re-derived by this lane.
+- `pkt_a2_numbers` 240/4 (as docs/handoff/streams-2026-11-23.md:128 states it): not re-derived by this lane.
+- jolt `compile-forms` end to end, after CP18 (needs CP18's unsigned-compare fix).
+- `bb lint-splint`: not run (Maven Central HTTP 429 on clojure-1.12.5.pom, twice). `bb carve-report`: not run
+  (`carve` is not installed on this box).
+
+### The probe pair (procedure.md §1 step 7 and §3's rows, no land)
+
+Rebase onto CP18 first. Every step runs under `flock /home/user/w/heavy.lock`, one at a time, each with a log. `R` is
+the dev-image root holding `vs -> ../..`.
+
+1. Corpus records: in THE SESSION on CP18's dev image,
+   `python3 vs/toolchain/session-start.py harvest $R/vs/src/vs/analyzer.vs=src/vs/analyzer.vs $R/vs/src/vs/analyzer_scope.vs=src/vs/analyzer_scope.vs`.
+2. Kernel records, for each of `boot` and `program_runtime`:
+   - `vs/bin/vs compile vs/toolchain/kernel-encode.vs -o $W/ke.wasm` (once);
+   - `KERNEL_KEYSTREAM=1 bash vs/toolchain/kernel-census vs/src/vs/kernel/wasm/<port>.vs k1 $W/ke.wasm $W/<port>`;
+   - `python3 vs/toolchain/kernel-records vs/src/vs/kernel/wasm/<port>.vs <its ns> $W/<port> $W/<port>/encode.out <minter sha16> vs/records`.
+3. `python3 vs/toolchain/records.py check`: stale 0.
+4. `python3 vs/toolchain/records.py linkstream vs/records $D/stream` (from `$R`).
+5. `KERNEL_KEYSTREAM=1 vs/toolchain/byform-link $D/link $D/stream` (from `$R`).
+
+Over `$D/link`'s pair, run: `scripts/vs-wasm-leg --self-test` (breadcrumb row), `scripts/check-mesh-link` (sidecars
+6/6), and `vs test door_tuple with_redefs_reaches_callers analyzer_nonascii_name qualified_macro_heads` (42/42, 9/9,
+pass, pass). Then jolt `compile-forms` end to end.
+
+Provenance: steps 2–5 are assembled from the tools' own headers (`kernel-census`, `kernel-records`, `records.py`,
+`byform-link`) and procedure.md §3. This lane has not executed them on this tree.
