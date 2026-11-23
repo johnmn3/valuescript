@@ -16,18 +16,19 @@
 ;; THE BARS, bytes a line, each this file's own measurement with a quarter's headroom. Before the lane (pair 9556c54e,
 ;; `vs run --workers 1`, the same loops at top level): disk -> disk 195,106 · disk -> io 158,533 · atom -> disk 41,018 ·
 ;; io -> io 4,385 · atom -> atom 987 (io -> disk and io -> atom were first read after the reader change: 19,921 · 1,144).
-;; MEASURED here (2026-11-23, this file run on pair 9556c54e with the java.io text / file modes): disk -> disk 22,391 ·
-;; disk -> io 10,279 · io -> io 4,480 · io -> disk 15,275 · io -> atom 797 · atom -> atom 1,949 (closed-over atoms) ·
-;; atom -> disk 15,496. What remains is named in each: vs.interop/invoke's dispatch per .write / .newLine / readLine
-;; (the call cache in vs.interop's records reaches programs at the landing), println's join and concat (prog--println--1
-;; in vs.core's records, the same), the lazy line-seq cell per line, and swap!'s commit protocol per element.
-(def DISK-DISK 28000)
-(def DISK-IO 13000)
+;; MEASURED here (2026-11-23, this file run on pair 9556c54e, the reader's and writer's state the stream itself):
+;; disk -> disk 13,248 · disk -> io 9,671 · io -> io 4,459 · io -> disk 6,755 · io -> atom 797 · atom -> atom 1,949
+;; (closed-over atoms) · atom -> disk 6,977. What remains is named in each: vs.interop/invoke's dispatch per .write /
+;; .newLine / readLine and the map `get` it and the shims make (608 B a keyword lookup, measured), println's join and
+;; concat (prog--println--1 — the println-cap row is in vs.core's records and reaches programs at the landing), the lazy
+;; line-seq cell per line (cons + lazy-seq, 928 B measured), and swap!'s commit protocol per element (672 B measured).
+(def DISK-DISK 16500)
+(def DISK-IO 12000)
 (def IO-IO 5600)
-(def IO-DISK 19000)
+(def IO-DISK 8500)
 (def IO-ATOM 1000)
 (def ATOM-ATOM 2500)
-(def ATOM-DISK 19500)
+(def ATOM-DISK 8700)
 
 (defn- alloc-of
   "[value bytes-allocated] of (thunk)"

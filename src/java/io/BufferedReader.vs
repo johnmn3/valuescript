@@ -191,10 +191,15 @@
 ;; state becomes the buffered state over a StringReader at the same byte of the same text — what this reader holds
 ;; once its buffer is drained — and the method runs as before, so read, mark, reset, skip, ready and close answer as
 ;; they always did.
-(defn- tm-stream [text]
+;; The mode's state IS the stream: the instance's state atom holds the StringReader stream itself (its text, its byte
+;; position, and in its third field, which a StringReader stream leaves unused, the buffer size a demotion needs), so a
+;; readLine reads the atom and the stream and nothing else — MEASURED (pair 9556c54e, 2026-11-23, a compiled program,
+;; per call): a map `get` 600-800 B, an atom deref 192 B, prog-h-read-line over such a stream 0 B beyond its line.
+(defn- tm-stream [text sz]
   (let [r (vs.core/rt-stream-new 5)]
     (vs.core/rt-stream-set! r 1 text)
     (vs.core/rt-stream-set! r 2 0)
+    (vs.core/rt-stream-set! r 3 sz)
     r))
 
 (defn -of-text
@@ -203,20 +208,20 @@
   (if (<= sz 0) (i/throw! "java.lang.IllegalArgumentException" "Buffer size <= 0"))
   (if (str/includes? text "\r")
     (i/construct "java.io.BufferedReader" (i/construct "java.io.StringReader" text) sz)
-    (i/new-object "java.io.BufferedReader" {:st (atom {:tm (tm-stream text) :cap sz})})))
+    (i/new-object "java.io.BufferedReader" {:st (atom (tm-stream text sz))})))
 
 (defn- demote! [this]
-  (let [st (r/-st this) tm (get @st :tm)]
-    (if (nil? tm)
-      nil
+  (let [st (r/-st this) tm @st]
+    (if (vs.core/rt-stream? tm)
       (let [sr (i/construct "java.io.StringReader" (vs.core/prog-h-rd-text tm))]
         (swap! (r/-st sr) assoc :pos (vs.core/prog-h-rd-pos tm))
-        (reset! st (-state sr (get @st :cap)))
-        nil))))
+        (reset! st (-state sr (vs.core/rt-stream-ref tm 3)))
+        nil)
+      nil)))
 
 (defn- read-line* [this]
-  (let [tm (get @(r/-st this) :tm)]
-    (if (nil? tm) (first (-read-line this false)) (vs.core/prog-h-read-line tm))))
+  (let [tm @(r/-st this)]
+    (if (vs.core/rt-stream? tm) (vs.core/prog-h-read-line tm) (first (-read-line this false)))))
 
 (defn- dm [f] (fn [this & args] (demote! this) (apply f this args)))
 
