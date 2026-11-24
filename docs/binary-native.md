@@ -527,6 +527,20 @@ VS (this branch):
     frozen to a chunk → `spit`-ed with `slurp-bytes` back — the scalar's bytes `cmp`-equal at every hop, `=` at every
     hop; and the same domain read by the JVM (the cross-host hop).
 
+#### 7.1.5 Eve items 1-6 landed on eve (2026-11-24 ~7:15 AM ET, the coordinator, in /home/user/eve)
+
+eve `claude/zealous-lamport-t99phl` `af8fd4e` (pushed): `FAST_TAG_BYTES 0x28`; the byte-array codec writes a host
+byte array as `[EE DB 28][len varint][bytes]` in `value->eve-bytes` and `value+sio->eve-bytes` and reads it back as a
+fresh byte array; the js and squint codecs write a `Uint8Array` as `0x28` and read it in both decoders (`0x1B` still
+reads); three `#eve/bytes` rows in `eve-bytes.edn` (`:clj :bb :cljs`); `eve.bytes-scalar-test` (JVM). Item 4 needed no
+code: `scalar-body`'s bytes arm already writes the codec's bytes less the magic, and the test pins the two equal. Item
+7 (the VS flat-io root) moves to the VS side with items 8-11.
+
+MEASURED: `clojure -M:jvm-test` over `eve.bytes-scalar-test`, `eve.eve-bytes-fixture-test`, `eve.flat.chunk-test`: 15
+tests, 402 assertions, 0 failures — a persistent disk atom's `swap! assoc :b <byte[]>` now derefs to the bytes (before:
+a `FlatColVec` i8 column), and the domain's own files hold `eedb28060100ffc32880` verbatim; `bb test:bb
+eve.eve-bytes-fixture-test`: 75 rows, 0 failures. Not run: the Node and squint fixture runs (no `node_modules` here).
+
 #### 7.1.4 State at the end of this round
 
 **Blocked at the first eve edit: this session cannot run git in `/home/user/eve`.** The session is isolated in its VS
