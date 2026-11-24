@@ -1,11 +1,11 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-24, 12:30 AM ET (vs.main groups 3–4, the section below); before it, 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+Last updated 2026-11-24, 12:25 AM ET (vs.main groups 3–4, the section below); before it, 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
-## vs.main groups 3–4 — the compile and the run, natively (BUILD-CUTOVER §5a groups 3–4; 2026-11-24 12:30 AM ET)
+## vs.main groups 3–4 — the compile and the run, natively (BUILD-CUTOVER §5a groups 3–4; 2026-11-24 12:25 AM ET)
 
 Branch `wip/vs-main-3` (from `127152f247`; stream 5's collation `3ad13fb268` merged at `f6dfe01263`, so the bash,
 `bin/vs` and the pair A/B'd against are that tree's: CP18, builder `a1e26109`). This box, 2026-11-23/24: 4 cores shared
