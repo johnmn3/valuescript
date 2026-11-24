@@ -1,9 +1,17 @@
-Five commits on atom.broker lane-m/teavm-u-repl-j6-wip25 (base b4ff5be), made by lane D1 on 2026-11-23 in a local clone with no remote.
-Apply in atom.broker: git checkout <branch based on b4ff5be> && git am specs/sister/atom-broker-patches/000{1,2,3,4}-*.patch (from this repo).
+Seven commits on atom.broker lane-m/teavm-u-repl-j6-wip25 (base b4ff5be): 0001-0005 by lane D1 on 2026-11-23 (a local clone with no
+remote), 0006-0007 by stream 6 on the pushed branch claude/blissful-ritchie-cp130i (atom.broker, b4ff5be + 0001-0007, 2026-11-23).
+Apply in atom.broker: git checkout <branch based on b4ff5be> && git am specs/sister/atom-broker-patches/000{1,2,3,4,5,6,7}-*.patch (from this repo).
   0001 GenBridges bridge-group keys — reverted by 0004 (it breaks the cohost seat's in-image boot: battery 166/221).
   0002 fork: shared vtable caller wrappers (333,312 -> 123,792 functions; wasmtime compiles the image).
   0003 OpenReflectionSupplier: classlib callees (Long/Integer radix formatters reflectable).
   0004 revert of 0001 — the clone's state (eb5b792): battery 221/221, PREFLIGHT-COHOST 1692/1699 (pin25's red).
-  0005 NOT TO APPLY YET: the late-compiler rule that makes PREFLIGHT-COHOST 1699/1699 — it lets EveBackedVector compile
-       in-image, which breaks the cohost boot (battery 166/221) until that in-image defect is fixed
-       (specs/fold-fix/cohost-parfuse/LOG.md, 2026-11-23 1:30 PM ET entry, open item 1).
+  0005 the late-compiler rule that lets EveBackedVector compile (Comparator.reversed on a final self). Its subject still says
+       NOT TO APPLY YET: that was before 0006 found the defect, which was not EveBackedVector's.
+  0006 cohost hosts/jvm.clj: the default JVM adapter no longer retakes the seat's own adapter (:teavm). The in-image seat
+       had been retaken as :clj, so boot! turned the Eve fill on once memory-eve compiled (battery 166/221). With 0005 +
+       0006: battery 221/221, COHOST-EVAL 4/4; preflight 1422/1422 as written, 1525/1525 with memory-eve required
+       explicitly; the wip25 gate's 1699 literal awaits the operator (specs/fold-fix/cohost-parfuse/LOG.md, stream 6).
+  0007 the sister in the Eve memory model (operator: "sisters always ... in the eve memory model"): boot! wants the fill on
+       :teavm; macro expansion flagged (cohost memory/*expanding*: memory-eve's stack-trace test sees nothing on WasmGC);
+       deftype methods + fields reflectable and seeded as receivers (plugin supplier, fork ReflectionDependencyListener).
+       Cohost mini: ADAPTER :teavm, fill on, boot 457/0, COHOST-EVAL 4/4, battery 221/221.

@@ -1764,6 +1764,49 @@
                                       v))))
         (reader-map acc)))))
 
+;; a :tag symbol a collection literal's metadata names resolves here — by vs-analyze-symbol's own tests, in its order
+;; (the ns's defs — a deftype or record is a def —, its refers, the core's java/text/num names, a referred public core
+;; var, a Java class; a qualified one through its alias to a registered ns's def or clojure.core). Clojure evaluates the
+;; tag like any other value: (meta ^Stats [1 2]) is {:tag <the Stats type>}, (meta ^long [1]) {:tag <the long fn>}
+;; (JVM 1.12.0). A tag that resolves to nothing (^js, a class this analyzer does not know) keeps its symbol, as
+;; meta-tag-quoted keeps it, where the JVM refuses the form: a program that compiled before still compiles. Operator,
+;; 2026-11-23: "VS should match clojure. Seems silly to only keep the name". A local tag ((fn [t] ^t [1])) stays quoted:
+;; lit-meta-wrap holds no scope.
+(defn tag-sym-resolves? [ns sym]
+  (let [nm (reader-symbol-name sym)
+        sns (reader-symbol-ns sym)]
+    (if (nil? sns)
+      (or (vs.analyzer-scope/nsc-defs-has? ns (cljs-spelled ns nm))
+          (not (nil? (vs.analyzer-scope/nsc-resolve-refer ns nm)))
+          (not (nil? (java-core-name ns nm)))
+          (not (nil? (text-core-name ns nm)))
+          (not (nil? (num-core-name ns nm)))
+          (and (core-var? nm)
+               (not (vs.analyzer-scope/nsc-core-private? nm))
+               (vs.analyzer-scope/nsc-core-referred? ns nm))
+          (not (nil? (java-class-symbol ns nm))))
+      (let [t (vs.analyzer-scope/nsc-resolve-alias ns sns)
+            tns (if t t sns)
+            c (vs.analyzer-scope/nsc-registered tns)]
+        (or (and (= tns "clojure.core") (core-var? nm))
+            (and c (vs.analyzer-scope/nsc-defs-has? c nm)))))))
+
+;; a collection literal's metadata form: every value evaluated, as Clojure's compiler evaluates it — a :tag symbol too,
+;; when it resolves (tag-sym-resolves?); one that resolves to nothing is quoted, as meta-tag-quoted quotes a def's
+(defn literal-meta-form [m ns]
+  (let [n (form-count m)]
+    (loop [i 0 acc (reader-accum-new)]
+      (if (< (+ i 1) n)
+        (let [k (form-nth m i)
+              v (form-nth m (+ i 1))]
+          (recur (+ i 2)
+                 (reader-accum-push (reader-accum-push acc k)
+                                    (if (and (reader-keyword? k) (= (.-name k) "tag") (reader-symbol? v)
+                                             (not (tag-sym-resolves? ns v)))
+                                      (make-list (accumulator-2 (reader-symbol "quote") v))
+                                      v))))
+        (reader-map acc)))))
+
 ;; EXPRESSION METADATA (UP1 A5 slice 5 — the operator's 2026-10-04 ruling: expression metadata as in Clojure). A
 ;; collection literal read with metadata carries it, evaluated as Clojure's compiler evaluates it: `^{:a (+ 1 2)} [1]`
 ;; is [1] carrying {:a 3}, `^:foo {}` {} carrying {:foo true} — the literal is analyzed as (clojure.core/with-meta
@@ -1922,13 +1965,17 @@
             (reset! lit-meta-skip false)
             nil)
           (let [tf (if (form-vector? form) (lit-typed-form form ns) nil)]
+            ;; the typed tuple too carries the literal's evaluated meta: Clojure keeps it (TUP-2's meta nil is retired, a
+            ;; with-meta of the tuple is its plain vector, prog--with-meta--2); tf holds no meta literal, so no skip flag
             (if (nil? tf)
               (do
                 (reset! lit-meta-skip true)
                 (make-list (accumulator-3 (vs.reader-host/sym "with-meta"
                                                               "clojure.core")
-                                          form (meta-tag-quoted m))))
-              tf)))))
+                                          form (literal-meta-form m ns))))
+              (make-list (accumulator-3 (vs.reader-host/sym "with-meta"
+                                                            "clojure.core")
+                                        tf (literal-meta-form m ns))))))))
     nil))
 
 ;; a QUOTED collection read with metadata keeps it, unevaluated, as Clojure's quote keeps the reader's: '^{:a 1} [7]

@@ -13628,6 +13628,11 @@
            (wasm/when (wasm/i32-load L :offset 1004) (lk_mesh_final L))
            ;; THE MESH LINK's globals image, over the trimmed `_start` ($lk_mesh_image)
            (wasm/when (wasm/i32-load L :offset 1004) (lk_mesh_image L drv))
+           ;; and the TCB re-sized by that image, as transform.py sizes it (image_globals before the split): MEASURED before
+           ;; (stream 8's probe pair P8, check-mesh-link, 2026-11-23) the TCB, the snapshot area and vs_image_n stayed sized
+           ;; by $lk_mesh_sec5's untrimmed bound (~9,100 globals, hello: tcb_size 1,684,872 against the transform's 1,592,200)
+           ;; while the image held fewer. Its base is the trimmed data's, unchanged, so the image's addresses stand.
+           (wasm/when (wasm/i32-load L :offset 1004) (lk_mesh_final L))
            ;; 12 data count (the driver's memory.init needs it) — the successor table's passive segment is the last but
            ;; a program's appended data runs
            (wasm/set! t
@@ -17536,6 +17541,7 @@
                (wasm/set! v (wasm/i32-load (wasm/+ M g)))
                (wasm/when (wasm/= g 32) (wasm/i32-store M (wasm/+ p 3) :offset 92))   ;; vs_tcb_base's LEB ($lk_mesh_final)
                (wasm/when (wasm/= g 40) (wasm/i32-store M (wasm/+ p 3) :offset 96))   ;; vs_tcb_bump's
+               (wasm/when (wasm/= g 44) (wasm/i32-store M (wasm/+ p 3) :offset 104))  ;; vs_image_n's ($lk_mesh_final, after the image)
                (wasm/i32-store8 p (wasm/bit-or (wasm/bit-and v 127) 128) :offset 3)
                (wasm/i32-store8 p (wasm/bit-or (wasm/bit-and (wasm/shr-u v 7) 127) 128) :offset 4)
                (wasm/i32-store8 p (wasm/bit-or (wasm/bit-and (wasm/shr-u v 14) 127) 128) :offset 5)
@@ -17830,7 +17836,15 @@
          (wasm/i32-store M (wasm/+ (wasm/shr-u (wasm/- (wasm/+ base sz) (wasm/+ 1 65536)) 20) 1) :offset 40)
          (wasm/i32-store M (wasm/+ base so) :offset 100)
          (lk_mesh_patch L (wasm/i32-load M :offset 92) base)
-         (lk_mesh_patch L (wasm/i32-load M :offset 96) (wasm/i32-load M :offset 40))))
+         (lk_mesh_patch L (wasm/i32-load M :offset 96) (wasm/i32-load M :offset 40))
+         (lk_mesh_patch L (wasm/i32-load M :offset 104) (wasm/i32-load M :offset 44))))
+     ;; f sets a global as another live body would — the image's candidates are the globals only `_start` sets — unless f is
+     ;; the driver or one of THE BOOT SNAPSHOT's own bodies (vs_boot's relocations, vs_restore's reload of every global:
+     ;; $lk_mesh_snap appends them before the walk, transform.py's split after its image). MEASURED before (P8, every
+     ;; check-mesh-link program): those two marked every candidate, so the link's image_globals read 0 (hello: transform 910)
+     (wasm/defn- lk_mesh_other_setter {:raw-memory true} [M f drv]
+       (wasm/bit-and (wasm/bit-and (wasm/not= f drv) (wasm/not= f (wasm/i32-load M :offset 64)))
+                     (wasm/bit-and (wasm/not= f (wasm/i32-load M :offset 68)) (wasm/not= f (wasm/i32-load M :offset 72)))))
      ;; a 5-byte LEB of v over the output's copy of template address a (section 6, recorded at M+84 / M+88): the bytes
      ;; still in the output buffer rewritten there, the bytes already written by fd_pwrite at their file offset
      (wasm/defn- lk_mesh_patch {:return :none :raw-memory true} [L a v]
@@ -18017,7 +18031,7 @@
          (wasm/block fd
            (wasm/loop fl
              (wasm/br-if fd (wasm/>=u i nd))
-             (wasm/when (wasm/bit-and (lk_live_f L i) (wasm/not= (wasm/+ i nimp) drv))
+             (wasm/when (wasm/bit-and (lk_live_f L i) (lk_mesh_other_setter M (wasm/+ i nimp) drv))
                (wasm/set! p (lk_optr L i))
                (wasm/set! e (wasm/+ p (lk_olen L i)))
                (wasm/set! x (lk_rdu L p))   ;; past the locals: (count, type) x n

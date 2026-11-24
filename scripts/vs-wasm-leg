@@ -2070,7 +2070,13 @@ compose_argv() {
     local rstart=""
     if [ -f "$file" ] && repl_mode "$file"; then
       local udefs nsf
-      udefs="$(program_defs "${libs[@]}" "$file")"
+      # clojure.test's runtime too, when the prelude composes it (the file names clojure.test): `is` expands to bare
+      # report-pass! / report-fail! (macros.vs m08-report), which the REPL reads as user/<name> (vs.repl.eval
+      # resolve-key) — the prelude has no ns form, so its defs are user's. MEASURED before (stream 8, 2026-11-23, probe
+      # pair P9): jolt compile_forms' load-string of a deftest tripped `Unable to resolve symbol: report-fail!` at form
+      # 1321; user/report-pass! was in neither program-vars nor the var registry
+      local ctpre=(); grep -q 'clojure\.test' "$file" && ctpre=("$VSROOT/src/vs/kernel/wasm/vs1_clojure_test.vs")
+      udefs="$(program_defs "${ctpre[@]}" "${libs[@]}" "$file")"
       # vs.fetch, which embed.vs requires (js/fetch at the REPL, C25), only over a link that keeps a bare core name the
       # core's (link_core_first); over an older link it and the libraries only it requires are not composed, and the
       # REPL names the miss: `Unable to resolve symbol: vs.fetch/fetch in this context` (vs.repl.eval c-js-var) — a
