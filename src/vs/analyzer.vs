@@ -6756,10 +6756,24 @@
           (recur (+ i 1) (reader-accum-push a (form-nth r 0)) (= (form-nth r 1) 1))))
       (make-vector (accumulator-2 (if vec? (make-vector a) (make-list a)) (if done 1 0))))))
 
+;; is rhs spelled (split-lines T), T a bare symbol: the lines of a text (f6-apar-lines?, below, judges the head)
+(defn f6-apar-lines-form? [rhs]
+  (if (if (form-list? rhs) (= (form-count rhs) 2) false)
+    (let [h (form-nth rhs 0) t (form-nth rhs 1)]
+      (if (reader-symbol? h)
+        (if (= (reader-symbol-name h) "split-lines")
+          (if (reader-symbol? t) (nil? (reader-symbol-ns t)) false)
+          false)
+        false))
+    false))
+
 (defn f6-apar-subst [x nm rhs]
   ;; [x' status] — rhs replaces the single use of nm, but only in
   ;; a seed slot: the collection argument of a reduce / transduce
-  ;; / stage call, or a thread's seed element. A use anywhere else
+  ;; / stage call, or a thread's seed element — and, for a binding
+  ;; that is a text's lines (f6-apar-lines-form?), the source of
+  ;; clojure.core's (partition-all N nm), where the direct fold
+  ;; walk's arm A reads it (2026-11-24). A use anywhere else
   ;; (or under any binder, or in a map literal) reports 0 and the
   ;; merge refuses. Quoted subtrees are untouched data.
   (cond
@@ -6769,6 +6783,11 @@
           n (form-count x)]
       (cond
         (= hn "quote") (make-vector (accumulator-2 x 0))
+        (and (= n 3) (= hn "partition-all") (form-nth hd 1) (f6-apar-lines-form? rhs)
+             (reader-symbol? (form-nth x 2))
+             (= (reader-symbol-name (form-nth x 2)) nm)
+             (nil? (reader-symbol-ns (form-nth x 2))))
+        (make-vector (accumulator-2 (f6-direct-l3 (form-nth x 0) (form-nth x 1) rhs) 1))
         (and (> n 1) (reader-symbol? (form-nth x (- n 1)))
              (= (reader-symbol-name (form-nth x (- n 1))) nm)
              (nil? (reader-symbol-ns (form-nth x (- n 1))))
@@ -6810,6 +6829,19 @@
             (= (f1-purity rhs bound ns) "pure")
             false))))))
 
+;; is the binding's value the lines of a text at this point: (split-lines T) of clojure.string's (bare through a
+;; refer, or through its alias), T a bare symbol, the whole read pure by F1's gate — so moving its evaluation to its
+;; one use is nothing observable
+(defn f6-apar-lines? [rhs bound]
+  (let [ns (deref f6-walk-ns)]
+    (if (nil? ns)
+      false
+      (if (f6-apar-lines-form? rhs)
+        (if (nil? (f6-direct-split-lines-arg rhs (make-vector (accumulator-6 bound nil nil nil nil ns))))
+          false
+          (= (f1-purity rhs bound ns) "pure"))
+        false))))
+
 (defn f6-apar-merge-once [bv body bound]
   ;; [bv' body' changed?] — one reorganization: a binding whose
   ;; value is a pure pipeline and whose name is used exactly
@@ -6820,14 +6852,17 @@
       (let [nm-form (form-nth bv j)
             rhs (form-nth bv (+ j 1))]
         (if (if (if (reader-symbol? nm-form) (nil? (reader-symbol-ns nm-form)) false)
-              (f6-apar-pipeline? rhs bacc)
+              (if (f6-apar-pipeline? rhs bacc) true (f6-apar-lines? rhs bacc))
               false)
           (let [nm (reader-symbol-name nm-form)
+                ;; a text's lines move past the later bindings: none of those may rebind the text's own name either
+                tnm (if (f6-apar-lines-form? rhs) (reader-symbol-name (form-nth rhs 1)) nm)
                 rebinds (loop [k (+ j 2)]
                           (if (< k (form-count bv))
-                            (if (f6-direct-bound? (make-vector (f6-direct-syms (form-nth bv k) (reader-accum-new))) nm)
-                              true
-                              (recur (+ k 2)))
+                            (let [bs (make-vector (f6-direct-syms (form-nth bv k) (reader-accum-new)))]
+                              (if (if (f6-direct-bound? bs nm) true (f6-direct-bound? bs tnm))
+                                true
+                                (recur (+ k 2))))
                             false))
                 rest (loop [k (+ j 2) a (reader-accum-new)]
                        (if (< (+ k 1) (form-count bv))
@@ -7845,8 +7880,25 @@
         cs (f6-direct-sym "cs__f6")
         let-sym (f6-direct-sym "let")
         if-sym (f6-direct-sym "if")
-        t (f6-direct-aprime-t site cx)
+        ;; A'' (2026-11-24): SRC written (split-lines T) where the site stands — as the let reorganisation leaves a
+        ;; let-bound lines used once here (f6-apar-lines?) — T a bare symbol no def of which is needed: a local cannot
+        ;; change under the site, so no capture and no identity check; the chunk fn as A' asks it (f6-direct-line-fn?)
+        ti (if (form-list? src)
+             (let [a (f6-direct-split-lines-arg src cx)]
+               (if (if (nil? a) false (if (reader-symbol? a) (nil? (reader-symbol-ns a)) false))
+                 (if (f6-direct-line-fn? (f6-direct-unit-def cfn cx)) a nil)
+                 nil))
+             nil)
+        t (if (nil? ti) (f6-direct-aprime-t site cx) nil)
         line? (not (nil? t))]
+    (if (not (nil? ti))
+      ;; (let [n N t T cs (line-chunks t n)] (if cs <engine over cs> <site over (split-lines t)>))
+      (let [tt (f6-direct-sym "t__f6")
+            orig (f6-direct-orig site n (f6-direct-l2 (form-nth src 0) tt))]
+        (f6-direct-l3 let-sym
+                      (make-vector (accumulator-6 n nform tt ti
+                                                  cs (f6-direct-l3 (f6-direct-core "prog-h-fold-line-chunks") tt n)))
+                      (f6-direct-l4 if-sym cs (f6-direct-engine site cs orig) orig)))
     (if line?
       ;; A': (let [n N cs (if <src, text, chunk-fn unchanged> (line-chunks text n) nil)] (if cs <engine over cs> <site>))
       ;; A SRC the defer hook left deferred (rd-lines-var?; rd-rewrite leaves it unforced at this site) is checked by its
@@ -7884,7 +7936,7 @@
                                           orig))]
         (if (if (reader-symbol? src) (rd-lines-var? (reader-symbol-name src) nsn) false)
           (f6-direct-l3 (f6-direct-sym "do") (rd-force-form (reader-symbol-name src) nsn) a)
-          a)))))
+          a))))))
 
 ;; arm A reads F1's site (rd-f1-site), not the literal heads.
 ;; the rewritten form for (reduce RF INIT (pmap CFN (partition-all N SRC))), or nil to leave it as written: reduce,

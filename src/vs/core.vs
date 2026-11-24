@@ -11628,7 +11628,8 @@
       (prog-h-future-done? x)
       (if (if (rt-lazy? x) (not (rt-cell? x)) false)
         (let [g (prog-h-gen-kind x)]
-          (if (= 5 g) true (if (= 6 g) (prog-h-xv-realized? x) (lazy-realized? x))))   ;; 6: a view (TATWD U3)
+          ;; 5 a window and 9 a line chunk are partition-all's segments — Clojure's is (doall (take n s)), realized from its birth
+          (if (if (= 5 g) true (= 9 g)) true (if (= 6 g) (prog-h-xv-realized? x) (lazy-realized? x))))   ;; 6: a view (TATWD U3)
         (if (prog-h-promise? x)
           (not (= (rt-seqat (js/kr.runtime_deref (prog-h-promise-cell x)) 1 0) 0))
           (throw (prog-h-throwable "java.lang.ClassCastException" "realized?: not a delay, a future or a lazy seq"))))))))

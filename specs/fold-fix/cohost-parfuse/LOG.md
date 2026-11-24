@@ -3251,3 +3251,37 @@ runtime_undefer, byte_row, pscr_agg, agg_stage_splice, splice_real_site, par_dis
 FlatMap (its type and its arms in ~25 core rows), THE ROW TYPE, `rt-row-map`, the kernel port's flat rows and
 `rowmap` export (a port re-encode); the deferral's top-level-def spelling dependence (twin_let); the cutter as a
 word-at-a-time scan; the merge.
+
+### 1:58 AM ET — WHY THE REWORDED TWINS ARE SLOW: what one plain operation costs (probes/gen/ops_cost.vs)
+
+CP18 (`vs mesh --workers 1`, the harvest running on another core) against JVM Clojure 1.12.0 (one cold run), ns a call
+over 200,000 calls; every row includes one call of a fn value (the first row is that alone):
+
+| operation                                   | VS (CP18) | JVM | VS / JVM |
+| ------------------------------------------- | --------- | --- | -------- |
+| an empty pass (one call of a fn value)      | 1,870     | 91  | 21x      |
+| index-of / subs / parse-long tenths         | 3,565     | 429 | 8x       |
+| the digit-loop tenths (loop + nth of a str) | 9,509     | 318 | 30x      |
+| `(nth s i)` of a string                     | 2,305     | 64  | 36x      |
+| `subs`                                      | 2,913     | 89  | 33x      |
+| parse a line to `[station t]`               | 7,866     | 119 | 66x      |
+| parse a line to `{:station … :t …}`         | 31,000    | 280 | 111x     |
+| `[a b]` destructure                         | 4,599     | 80  | 57x      |
+| `{:keys [a b]}` destructure                 | 11,720    | 79  | 148x     |
+| a 2-vector literal                          | 3,795     | 36  | 105x     |
+| a 2-key map literal                         | 21,173    | 37  | 572x     |
+| `(nth v 2)` of a 4-vector                   | 3,069     | 16  | 192x     |
+| `(:hi m)` of a 4-key map                    | 9,124     | 19  | 480x     |
+| bump a `[lo sum hi n]` vector               | 4,864     | 124 | 39x      |
+| bump a `{:lo :sum :hi :n}` map              | 50,482    | 181 | 279x     |
+| `get` from a transient map, 400 keys        | 11,318    | 133 | 85x      |
+| `assoc!` a held vector                      | 6,968     | 113 | 62x      |
+| `assoc!` a fresh 4-vector                   | 11,412    | 155 | 74x      |
+| `assoc!` a fresh 4-key map                  | 32,269    | 83  | 389x     |
+| `get` from a persistent map, 400 keys       | 7,276     | 47  | 155x     |
+| persistent `assoc`, 400 keys                | 6,439     | 142 | 45x      |
+
+twin_parse's row is a map literal (21 us), a `{:keys}` destructure (12 us), a map bump (50 us) and an `assoc!` of a
+fresh map (32 us): ~115 us a row a thread, 500,000 rows over 4 workers = 14 s — its measured 14.3–17.9 s. So the
+reworded twins are slow because a plain VS operation is 8–570x the JVM's, and a call of a fn value alone is 1.9 us.
+No fold fusion covers that: it is the runtime's own cost, and it is what the row fold's 17 ms hid.
