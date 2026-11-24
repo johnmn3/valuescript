@@ -17869,13 +17869,19 @@
 ;; before hi, else at hi, and the next starts one past it). A byte loop over the leaf's own bytes (a STRING_LEAF's at
 ;; +24, rt-scan16's read): MEASURED on pair 23818e80 (2026-11-14, 500,000 lines), the first body asked
 ;; line-range-eol once a line and cut the chunks in 1,849 ms on the caller; the same count by a byte loop took 22 ms.
+;; Its operands go through num-long, as prog-h-reduce-range's do (a bare + < = here is the generic call on boxed
+;; operands; num-long is the long door, jit_wasm.vs F3f). MEASURED before (probe pair 7 a943066f, 2026-11-23,
+;; probes/s2/cut_parts.vs): untyped, this loop took 10,037-10,618 ms to cut v500k's 25 chunks of 20,000 lines — 10.5 of
+;; the cutter's 11.1-11.9 s — where the same body as a program's defn took 19-22 ms (probes/s2/line_skip.vs)
 (defn prog-h-line-skip [leaf p hi n]
-  (let [base (+ (rt-addr leaf) 24)]
-    (loop [q p k 0]
-      (if (< k n)
-        (if (< q hi)
+  (let [base (num-long (+ (rt-addr leaf) 24))
+        h (num-long hi)
+        m (num-long n)]
+    (loop [q (num-long p) k 0]
+      (if (< k m)
+        (if (< q h)
           (recur (+ q 1) (if (= (mmap/u8 (+ base q)) 10) (+ k 1) k))
-          (+ hi 1))
+          (+ h 1))
         q))))
 (defn prog-h-line-chunks [lr n]
   (let [leaf (rt-struct-get lr 0)
