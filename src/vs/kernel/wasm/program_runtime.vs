@@ -12697,6 +12697,11 @@
                    (wasm/i32-store a af)
                    (wasm/return)))))
            (sv_ccname v)
+           ;; THE SESSION's WRAPPER flavor ($vp_on): the name's Var holds the complete 'vfn ' — its read is the Var's value,
+           ;; never a second wrap over the by-name fn
+           (wasm/when (wasm/bit-and (wasm/> va 0) (vp_on nm))
+             (wasm/set! c 0)
+             (wasm/set! va 0))
            (wasm/set! f (ppblk 1314085197 1))
            ;; "make-fn-value"
            (wasm/i32-store (wasm/+ f 24)
@@ -14434,6 +14439,7 @@
          (wasm/set! ps (wasm/i32-load (wasm/+ f 24)))
          (wasm/when (wasm/zero? (irlist_p ps)) (wasm/return))   ;; multi-arity: not here
          (wasm/when (wasm/zero? (wasm/i32-load (wasm/+ ps 16))) (wasm/return))
+         (vp_first nm)   ;; THE SESSION: a name marked here for the first time is WRAPPER-flavored
          (wasm/drop
            (vars/vr-set (intern_leaf (va_key nm)) (cbox_i32 (wasm/i32-load (wasm/+ ps 16)))))
          ;; a WIDE single-arity rest defn — `(defn f [p0 … p(n-2) & r] …)`, nine or more params — is $masplit's wide rest
@@ -14514,6 +14520,7 @@
          ;; it passes its args as written; a pack here packed them twice (MEASURED with the var holding the name's read:
          ;; (#'f 1 2) → [:f ((1 2))], (#'g 1) → [:g 1 (nil)], (#'f 1 2 3 4) → [:f ((1 2 3 4))])
          (wasm/when (wasm/zero? (ses_flavor)) (wasm/return 0))
+         (wasm/when (vp_on nm) (wasm/return 0))   ;; WRAPPER flavor: the Var's 'vfn ' packs its own rest
          (uzp1 (vars/vr-find-str (va_key nm)))))
      ;; pack the args of a var call of a single-arity rest defn as va_call packs a by-name call (the rest as the
      ;; `(seq-rest …)` list, nil when none); the callee stays the var. Called from sv_callv (before its four-arg
@@ -14584,6 +14591,10 @@
          ;; to the arm's true count c — the too-few check above already read c, so an
          ;; under-count call was left as written before this point.
          (wasm/set! pk (wasm/if (wasm/> (uzp1 (vars/vr-find-str (vw_key nm))) 0) 7 c))
+         ;; THE SESSION's WRAPPER flavor ($vp_on): the public Var holds the 'vfn ', the raw row its private leaf — the packed
+         ;; call takes the leaf, so it reaches the row the pack is shaped for
+         (wasm/when (wasm/zero? vn)
+           (wasm/when (vp_on nm) (wasm/i32-store (wasm/+ callee 24) (intern_leaf (va_leaf nm)))))
          (wasm/i32-store (wasm/+ x 28) (rest_args as pk))))
      ;; an args list [a0 … a(n-1)] as the c args of a rest-param fn: the first c-1 as they are, the rest as the list
      ;; `(seq-rest (cons a(c-1) (cons … nil)))` — nil when none
@@ -25441,6 +25452,10 @@
          (wasm/when (wasm/= t 544502627) (wasm/return (wasm/i32-load b :offset 24)))   ;; constantly
          (wasm/when (wasm/= t 544106102)   ;; rest-param fn
            (wasm/set! v (accnew))
+           ;; a call of four to eight args reaches here as ONE argument, its CALL PACK ('pak ' — the u.d4-u.d8 members'
+           ;; Var route, apply-value-1 of redef-pack): its args are the call's, as the 'afn ' arm below reads them
+           (wasm/when (wasm/bit-and (wasm/= n 1) (pakp x))
+             (wasm/return (vfn_acc b (pak_acc x))))
            (wasm/when (wasm/> n 0) (wasm/drop (accpush v x)))
            (wasm/when (wasm/> n 1) (wasm/drop (accpush v y)))
            (wasm/when (wasm/> n 2) (wasm/drop (accpush v z)))
@@ -28020,6 +28035,7 @@
            (wasm/drop (vars/vr-set ik it))
            (wasm/drop (vars/vr-set uk (cbox_i32 (us_now))))
            (wasm/when (wasm/> (kernel/vec_count it) 2) (wasm/set! v (f940 it))))
+         (wasm/set! v (vp_publish nm v))   ;; THE SESSION's WRAPPER flavor: the row under its private leaf, a 'vfn ' here
          (wasm/drop (vars/vr-set k v))
          (redef_arm k v)))
      ;; THE SESSION: fn record $k's arity, from its def node $nd (an IRDef whose init is a single-arity IRFn: its params'
@@ -92439,6 +92455,7 @@
                (wasm/br fd))
              (wasm/set! j (wasm/+ j 1))
              (wasm/br fl)))
+         (wasm/when (wasm/bit-or (wasm/>= fixed 0) (wasm/>= c 9)) (vp_first q))   ;; THE SESSION's flavor, at the first mark
          (wasm/if (wasm/>= fixed 0)
            (wasm/do
              (wasm/set! c (wasm/+ fixed 1))   ;; the fixed params and the rest one
@@ -92447,7 +92464,71 @@
                (wasm/drop (vars/vr-set (intern_leaf (vw_key q)) (cbox_i32 c)))))
            (wasm/when (wasm/>= c 9)
              (wasm/drop (vars/vr-set (intern_leaf (va_key q)) (cbox_i32 7)))))))
-     ;; ── THE DEF-INDEX REST MARKS ── end (the module's close follows)
+     ;; ── THE DEF-INDEX REST MARKS ── end
+     ;; ── THE SESSION'S CALLING FLAVOR (a single-arity rest / wide defn's, fixed once a name) ── appended after every
+     ;; function the module had, so no function index moves.
+     ;; Under THE SESSION (`exec`, $ses_flavor) a caller compiled in an earlier request than its callee's defn knew no rest
+     ;; mark ($va_call packs by va:+name) and passes its args raw, while the loader published the defn's RAW row — its last
+     ;; param a packed rest — in the name's Var: `(defn c [] (v2 1 2 3))` then `(defn v2 [a b & xs] …)` answered [1 2 3]
+     ;; for Clojure's [1 2 (3)], and a nine-arg caller of a nine-param defn threw "Wrong number of args (9)" (MEASURED
+     ;; 2026-11-24 on the :redef dev image of /home/user/R/probe3, one request a form). Each name's flavor is fixed ONCE,
+     ;; at its first rest mark, and never changes:
+     ;;   RAW — the name already carried va: (a bundle install's REST bit, an earlier request's def): the raw row in the
+     ;;     public Var and every caller packs, as before; installed callers were compiled packed, so they keep working.
+     ;;   WRAPPER — no mark before this one (vp:+name set, $vp_first): earlier requests may hold raw callers, so the raw row
+     ;;     is published under the private leaf 0x01"va"+name ($vp_publish) and a 'vfn ' over it (six fixed for a wide
+     ;;     defn, c-1 else) in the public Var; a packed call takes the leaf ($va_call), a read of the name is the Var's
+     ;;     value ($sv_fix), a var call is not packed ($va_varc), and the 'vfn ' takes a 4-8-arg call pack ($fobj_call).
+     ;; Outside THE SESSION no name is marked vp:, so a file mint, a harvest and a link emit what they did. 01 "vp:"
+     (wasm/defn- vp_key [nm]
+       (scat (mklit 980448769 0 4) nm))
+     ;; is string $nm a WRAPPER-flavored name under THE SESSION? 1 / 0
+     (wasm/defn- vp_on [nm]
+       (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
+       (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+       (wasm/when (wasm/zero? (ses_flavor)) (wasm/return 0))
+       (wasm/not= (vars/vr-find-str (vp_key nm)) 0))
+     ;; the name's first rest mark under THE SESSION: called just before va:+name is set — no va: yet makes it WRAPPER
+     ;; A LINKED form (a name the running image binds, $fn_fi) carries no va: here — the image's own marks are the build's,
+     ;; not this registry's — and is WRAPPER: its callers expect a complete fn in its Var. MEASURED (2026-11-24, the :redef
+     ;; dev image of /home/user/R/probe3, before this flavor): a session caller `(defn t1 [] (vs.core/vs-disj #{1 2 3} 1
+     ;; 2))` was compiled RAW (u.d3, no pack) and answered #{3} through the image's member, which packs a REST-shaped image
+     ;; fn's raw args; after `(defn vs-disj [coll & ks] …)` in vs.core, a later request, published the raw row, t1
+     ;; trapped `unreachable` — and a :redef image's own callers of a rest def apply its Var's value to raw args (boot.vs
+     ;; $lk_dredef's D10-59 route, redef-apply-rest through $calln)
+     (wasm/defn- vp_first {:return :none} [nm]
+       (wasm/when (wasm/<=u nm 65535) (wasm/return))
+       (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return))
+       (wasm/when (wasm/zero? (ses_flavor)) (wasm/return))
+       (wasm/when (vars/vr-find-str (va_key nm)) (wasm/return))   ;; marked before: RAW, for good
+       (wasm/drop (vars/vr-set (intern_leaf (vp_key nm)) (cbox_i32 1))))
+     ;; $lr_publish's value $v for name $nm: a WRAPPER-flavored single-arity rest defn's row closure is published under its
+     ;; private leaf (and its arm, $redef_arm) and answered as the 'vfn ' the public Var holds; anything else as it is
+     (wasm/defn- vp_publish [nm v]
+       (wasm/let [c 0 lf 0]
+         (wasm/when (wasm/zero? (vp_on nm)) (wasm/return v))
+         (wasm/when (wasm/= (pg_string_byte_at nm 0) 1) (wasm/return v))   ;; a private leaf itself
+         (wasm/when (vars/vr-find-str (vn_key nm)) (wasm/return v))   ;; a split defn: $masplit's own arms
+         (wasm/when (wasm/zero? (closures/clo-is v)) (wasm/return v))
+         (wasm/set! c (uzp1 (vars/vr-find-str (va_key nm))))
+         (wasm/when (wasm/<= c 0) (wasm/return v))
+         (wasm/set! lf (intern_leaf (va_leaf nm)))
+         (wasm/drop (vars/vr-set lf v))
+         (redef_arm lf v)
+         (vfn_new v (cbox_i32 (wasm/if (wasm/> (uzp1 (vars/vr-find-str (vw_key nm))) 0) 6 (wasm/- c 1))))))
+     ;; a call pack's args ('pak ': count @+16, the args raw @+24) as an ACC builder, $vfn_acc's input
+     (wasm/defn- pak_acc [x]
+       (wasm/let [o 0 n 0 i 0]
+         (wasm/set! n (wasm/i32-load x :offset 16))
+         (wasm/set! o (accnew))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/drop (accpush o (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2)))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         o))
+     ;; ── THE SESSION'S CALLING FLAVOR ── end (the module's close follows)
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
