@@ -3285,3 +3285,37 @@ twin_parse's row is a map literal (21 us), a `{:keys}` destructure (12 us), a ma
 fresh map (32 us): ~115 us a row a thread, 500,000 rows over 4 workers = 14 s — its measured 14.3–17.9 s. So the
 reworded twins are slow because a plain VS operation is 8–570x the JVM's, and a call of a fn value alone is 1.9 us.
 No fold fusion covers that: it is the runtime's own cost, and it is what the row fold's 17 ms hid.
+
+### 2:02 AM ET — G1's harvest: 943 s, 0 E rows; the records check's provenance verdict; linking
+
+`session-start.py harvest` of the seven files on the shipped builder a1e26109: 943 s, no E row, 121 records deleted (the
+row fold's 117 definitions and four others the tip had already removed); rc 1 is `records.py check`'s provenance
+verdict — `stale 464 · doubled 0 … diverged 3535c2e5e08b2e71/a1e26109de831770 35` (records minted by the shipped
+builder, which a record shows diverging from the tree's builder of record) — the state probe pairs 3, 5 and 8 linked
+from. linkstream 4 s; byform-link running.
+
+### 2:05 AM ET — THE LANDING'S OBSTACLE, found by reading (no pushed tree holds CP18's sources)
+
+CP18 was linked from a tree with F2 reverted (8a49849654, landed af4b6d1feb, in the worktree `lane-land`, "NOT
+pushed"): neither commit is on any remote branch (`git cat-file -t`: absent here after fetching
+claude/gracious-babbage-0odvl3 and spike/chicory-selfhost). The commit that installed CP18's nine files on the pushed
+line, 10f679cadb, holds tally.vs / alloc.vs / eve_core.vs / header-map.vs byte-identical to this branch's tip — F2 is in
+every pushed tree's sources. So a pair built from this branch carries F2, and every such pair's land read SPEED-GATE
+1.06–1.13 STOP (probe pairs 1, 2, 5, 7, 8 above; limit 1.034): not installable. A dry run of reverting F2's six
+commits on the tip (05062b22e9 first) conflicts in jit_wasm.vs. What I am doing about it: the fold work is proven on
+probe pairs first (G1, then the next); the landing tree then carries the F2 revert redone by hand, a K1 kernel
+rebuild and a full harvest — its own build, its change list frozen before it.
+
+### 2:05 AM ET — THE NEXT BUILD's LIST SO FAR (committed UNPROVEN on the branch; frozen only after G1 is measured)
+
+- analyzer.vs **F6 LIN, THE LINEAR ACCUMULATOR** + core.vs prog-h-lin-*: a `(reduce-kv F INIT M)` / `(reduce F INIT C)`
+  whose fn literal names its accumulator only in `(get ACC …)` reads and in tails that are ACC or `(assoc ACC K V)`
+  writes a plain map in place through a lazy transient (taken at the first write, sealed with the init's metadata at
+  the end; an init that is no plain map is written as before; a loop that writes nothing answers its init, identical).
+  core's `merge-with` writes its result the same way. Reason: a persistent assoc re-seals its path under SHA-256.
+  `test/vs/linear_accumulator_test.vs`: 45 assertions, run on JVM Clojure 1.12.0 first — 0 failures there.
+- analyzer.vs **arm A over an inline `(split-lines T)`** and the let reorganisation inlining a let-bound lines binding
+  used once as `partition-all`'s source (twin_let's spelling: no top-level defs).
+- macros.vs **THE DESTRUCTURING READING**: the aggregation gate reads `(let [[k v] row …] …)` and `(let [[f0 f1 …] s]
+  (assoc! …))` as the parameter destructuring and the `(nth s j)` reads they mean.
+- core.vs: a line chunk answers `realized?` true, as partition-all's segment does.
