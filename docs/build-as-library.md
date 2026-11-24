@@ -238,3 +238,44 @@ finish in 140 s); bounded to the string's own span, all 494 files split in 127 s
 in-process records verbs run far behind Python (the cold-bundle prepare 58.8 s against 1.9 s, 31x; stamps + check
 236 s against 12.4 s, 19x) — measured here, owned by the records port. The harvest partitions once where session-start.py partitioned twice with
 nothing written between.
+
+### records.vs (`toolchain/records.py` → `src/vs/toolchain/records.vs`)
+
+The library `vs.toolchain.records` (each verb a function a `.vs` build program calls in-process) and the tool
+`toolchain/records.vs` (records.py's arguments and stdout), built with `bin/vs compile toolchain/records.vs -o
+records.wasm` and run as `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864
+--env PWD=$PWD --dir /::/ records.wasm <verb> …`. Every receipt is records.py and records.wasm on the same input, run
+from this tree's root at the same commit; "identical" is `diff -r` of the trees or directories they wrote (empty) and
+`cmp` of their stdout (2026-11-24, ~12:35-1:55 AM ET).
+
+| verb         | input                                                                                                                                                         | result                                                                                                                       | records.wasm wall |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| `check`      | this tree; a staled scratch copy (ba4bfe2fbf)                                                                                                                 | stdout identical, both exit 1 on the copy                                                                                    | —                 |
+| `linkstream` | `records`                                                                                                                                                     | all.rec + 7,511 m<k>.wasm identical, stdout identical (6,973 definitions)                                                    | 130 s             |
+| `stamps`     | a hard-linked copy perturbed six ways (a stamp removed, re-dated, a tombstone, a non-dependency, a `built/` dir removed, a vs.macros record edited)           | the two copies identical after each tool, stdout identical (42,275 stamps)                                                   | 97 s              |
+| `family`     | `value`, `collection`                                                                                                                                         | stdout identical (8,426 / 478 records)                                                                                       | ~30 s             |
+| `evestream`  | the whole closure; a 20-source subset                                                                                                                         | p.rec, m<k>.wasm, names, macros, forms identical (4,715 definitions, 11,235 modules; 421, 647)                               | 202 s / 58 s      |
+| `bundle`     | 40 names `--keep-order`; the corpus `--templates`; eve's names `--keep-drophc`                                                                                | the bundles cmp-equal (78,997 B; 16,663,990 B at ba4bfe2fbf's build); the same refusal, exit 1 (4,762 link-flavored modules) | 2 s / 202 s       |
+| `verify`     | a seal records.py `seal` wrote; the same seal edited (artifact sha, a record digest, a module sha, a deleted name, a stale record) against the perturbed copy | stdout and exit identical: VALID 55 · INVALID 58 sealed, 5 problems                                                          | 145 s             |
+| `write`      | two plain copies of `records`, three session dumps (below)                                                                                                    | the two trees identical and stdout identical in each                                                                         | below             |
+
+`write`'s inputs: (a) a harvest of seven corpus files, whole-file (`3=src/vs/analyzer_scope.vs:…` … `15=…backend.vs`,
+5,118 units, 17 re-homed callers, 7 unnamed units skipped); (b) an eve-mint-par group's session `--forms` with
+`RECORDS_VANAMES` (973 requests: 1,362 units, 1,014 changed, 430 diverged, 8 refused); (c) the same session
+whole-file (50 written, 845 deleted, 6 refused, 2 statement-offset reports). records.wasm walls: (a) 554 s against records.py's 18.5 s, (b) 117 s against 3.4 s,
+(c) 394 s against 38.1 s (it was 18 min before the deletion pass kept each record's source instead of re-reading the
+whole tree once a source).
+
+Defects found on the way, fixed in the port: `evestream` compared a record without an `order` line as nil (a
+NullPointerException; records.py reads 0) and read an empty subset file as a subset (records.py: the whole closure);
+`print` drops a string's first byte when it is 0x01, so `family` lost the 0x01 of every rest arm's name (66 lines) —
+`say` writes that byte as the char. records.py's own, kept byte for byte so the outputs stay identical: it reads names
+Latin-1 and writes `deps`, `pos`, `names` and stdout as UTF-8 text, so a name with a byte >= 0x80 is written
+double-encoded (no such name in this tree; `py-text` reproduces it); `verify` reads a sealed record with no modules
+(`record <n> <digest> `, a trailing space) as "modules changed".
+
+Remainder: records.py's `stream`, `closure`/`keepset`, `restream`, `seal`, `stats`, `census`, `layout` and `minter`
+verbs; and its callers, which import it as a Python library — `session-start.py`, `pmint.py`, `pmint2.py`,
+`mint-records`, `eve-mint`, `eve-mint-par`, `served-stream`, `kernel-records`, `fixed-point` — so records.py stays
+until they are `.vs` and call `vs.toolchain.records`. Where a verb's caller spawns a process (a session, the compiler)
+the gap is the native launcher's (`spike/chicory-selfhost/aot/`), not this file's.
