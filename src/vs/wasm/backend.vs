@@ -1325,7 +1325,7 @@
                               (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load lp) -151587082)
                                             (cu/dsl-list3 'wasm/bit-and
                                                           (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lp :offset 8) (int-form 843141205))
-                                                          (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lp :offset 12) (int-form 543908452)))
+                                                          (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lp :offset 12) (int-form 543973988)))   ;; 0x206c6264, the dbl mark's high word
                                             0)
                               0)))
 (defn d-door-arr?

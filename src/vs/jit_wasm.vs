@@ -6238,7 +6238,7 @@
   (vs.jit.wasm-builder/local-get mb lp) (vs.jit.wasm-builder/i32-load mb 2 8)
   (vs.jit.wasm-builder/i32-const-int mb 843141205) (vs.jit.wasm-builder/i32-eq mb)     ;; "UPA2" — the mark's low word
   (vs.jit.wasm-builder/local-get mb lp) (vs.jit.wasm-builder/i32-load mb 2 12)
-  (vs.jit.wasm-builder/i32-const-int mb 543908452) (vs.jit.wasm-builder/i32-eq mb)     ;; "dbl " — its high word
+  (vs.jit.wasm-builder/i32-const-int mb 543973988) (vs.jit.wasm-builder/i32-eq mb)     ;; "dbl " 0x206c6264 — its high word (program_runtime.vs dblmp: 0x206c626432415055)
   (vs.jit.wasm-builder/i32-and mb)
   (vs.jit.wasm-builder/wasm-buffer-else mb)
   (vs.jit.wasm-builder/i32-const mb 0)

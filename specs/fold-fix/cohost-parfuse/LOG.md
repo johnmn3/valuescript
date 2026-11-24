@@ -3506,3 +3506,49 @@ twice — 23 min. The harvest of analyzer / core / macros / runtime-abi stands (
 namespace's interop; toolchain bake.vs slab-io-arm) read a builder's length @+28 and 4-byte slots. A raw array reads
 empty there. No Clojure program reaches it (a Java array has no `.map`); it is the link's arm to teach, not this
 build's.
+
+### 6:41–7:20 AM ET — PROBE PAIR R1: THE SPEED GATE PASSES (0.93 / 0.92 against 1.034); matmul 200 does not — a second defect of this fix, found and fixed
+
+Pair R1 (tree bf35293dce): builder `6296fc041245b10c` · core `7f4a2bd03cca1617` · kernel leg K1 `6cc7602c7d4de711`
+(403,609 B, 248 s) · runtime leg cba89232 (unchanged) · program_runtime re-encoded 184 s · the two emitter files'
+harvest 256 s, 0 E rows · byform-link 330 s VALID (17,727,585 B) · byform-land 180 s.
+
+| measure (this box, load 1.0–1.3)               | CP18 (a1e26109)         | R1                      | ratio    |
+| ---------------------------------------------- | ----------------------- | ----------------------- | -------- |
+| THE SPEED GATE, the land's own                 | 5.83 s                  | 5.45 s                  | **0.93** |
+| THE SPEED GATE, run again alone                | 5.25 s                  | 4.81 s                  | **0.92** |
+| the same branch without this fix (G1, 3:15 AM) | 5.77 s                  | 6.12 s                  | 1.06     |
+| matmul 200, three alternating warm runs        | 20.35 · 20.33 · 20.67 s | 29.54 · 29.69 · 28.74 s | **1.44** |
+
+Tests on the pair: linear_accumulator PASS · pscr_agg PASS · door_tuple PASS · raw_array 85 passed, 3 failed · line_chunk
+183 passed, 1 failed · pkt_a2_numbers walled at its compile (60 s).
+
+**matmul: re-derived, not guessed.** Its inner statement compiled to THE DOUBLE DOOR as written (the disassembly of
+`user/matmul`: the three guards, then `f64.load · f64.load · f64.mul · f64.add · f64.store`). Timed alone
+(`dbg/kern.vs`, `dbg/kern2.vs`, ns an inner iteration, n 1,000):
+
+| shape of `(aset ci j (+ (aget ci j) (* t (aget bk j))))`                     | CP18        | R1          |
+| ---------------------------------------------------------------------------- | ----------- | ----------- |
+| t a literal                                                                  | 3,399       | **38**      |
+| no multiplier (`(+ (aget ci j) (aget bk j))`), arrays out of an Object array | —           | **52**      |
+| t read out of a double array (matmul's)                                      | 2,019–2,340 | 3,264–3,414 |
+
+So the door runs at 38–52 ns where its guard holds, and the guard on the boxed multiplier never held. The box, dumped
+(`dbg/dump.vs`, `mmap/i32` over `rt-addr`): `w0 -151587082 · w8 843141205 · w12 543973988`. The guard compared w12
+with 543908452. The Double mark is 0x206c626432415055; its high word 0x206c6264 is 543,973,988 — I converted it by hand
+and wrote a wrong number. With the guard failing, every iteration took the old arm, which now boxes two raw reads
+(r.bf and a num-double call each): the 1.44.
+
+Fixed: the constant, in both code generators (jit_wasm.vs w5-emit-door-dbl?, wasm/backend.vs d-door-dbl?), checked
+against the dump and against `python3 -c 'print(0x206c6264)'`.
+
+**Charged (rule 22):** a second rebuild for this — the two emitter files' harvest, link, land. A number converted by
+hand and not checked against the block it describes is this lane's mistake; nothing about it was unforeseeable.
+
+**raw_array's 3 failures are one row, and CP18 fails it too:** a seq taken before a store answers the array as it was
+(`int first 1 vec [1 2 3]`, `double rest first 2.0`, `object first 1` on CP18 and R1 alike; the JVM reads the store
+through the seq). Not the array's representation: an Object array, untouched, answers the same. Producer, read:
+core.vs prog-h-seq-plain takes an array down the vector's chunked arm (rt-lix copies its items). Pinned with its
+measurements as `test-xfail/collections/array_seq_live_test.vs` (4 JVM-true rows); `test/vs/raw_array_test.vs` is 85
+assertions, 0 failures on the JVM. Its fix is core's seq (what an array's seq is: its class, its chunking, its
+liveness), with its own JVM rows — not carried by this build.
