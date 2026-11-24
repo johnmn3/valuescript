@@ -303,6 +303,36 @@ static int take_lock(const char *lock, const char *done) {
   }
 }
 
+/* ---- THE C TEXT STORE: an emitted file's bytes kept once per text. Every linked program carries its core, so most of
+ * a module's C is the text of every other module's: MEASURED (2026-11-24 11:20 AM ET, a private cache after the
+ * front's builds and the speed probe, ten modules) 718,371,419 B of C in <key>/c directories, 131,967,923 B of it
+ * unique text (7,075 files, 3,828 texts); one test module's C 27-70 MB beside its 11 MB object — a native whole suite
+ * (745 files, each its own module) would hold tens of GB. Before the publish each file of the C directory is hard-linked
+ * to <cache>/.c-text/<sha256 of its bytes>: a text already stored replaces the file by a link to it (link + rename, so
+ * the name never goes missing), a new text is linked into the store. The directory keeps every name and every byte —
+ * the compile reads the same files — and its bytes exist once on disk. Best effort: a file whose link fails stays as
+ * written. ---- */
+static void c_text_store(const char *cache, const char *cdir) {
+  char store[4300], p[4600], s[4400], t[4700], hex[65];
+  DIR *d = opendir(cdir);
+  struct dirent *e;
+  struct stat st;
+  if (!d) return;
+  snprintf(store, sizeof store, "%s/.c-text", cache);
+  mkdirs(store);
+  while ((e = readdir(d)) != 0) {
+    if (e->d_name[0] == '.' || !strcmp(e->d_name, "BUILD") || !strcmp(e->d_name, "build.log")) continue;
+    snprintf(p, sizeof p, "%s/%s", cdir, e->d_name);
+    if (stat(p, &st) != 0 || !S_ISREG(st.st_mode) || !sha_file(p, hex)) continue;
+    snprintf(s, sizeof s, "%s/%s", store, hex);
+    if (link(p, s) == 0) continue;                  /* a new text: the store now names this file's bytes */
+    snprintf(t, sizeof t, "%s.lnk", p);
+    remove(t);
+    if (link(s, t) == 0 && rename(t, p) != 0) remove(t);   /* a stored text: this name now names the store's bytes */
+  }
+  closedir(d);
+}
+
 /* ---- tier 3: the module compiler (Endive + the C emitter) -> the universal C ---- */
 static void emit_c(const char *wasm, const char *names, const char *cache, const char *keydir, const char *tid) {
   char tc[4200], lib[4300], jar[4400], src[4300], srchex[65], cls[4400], clsclass[4500],
@@ -381,6 +411,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
       fprintf(f, "toolchain %s\nmodule %s\nnames %s\nsplit %s\nbuilt in %.0f ms\n", tid, wasmhex, nhex, SPLIT, now_ms() - t0);
       fclose(f);
     }
+    c_text_store(cache, cdir);
     mkdirs(keydir);
     {
       char final[4400];
