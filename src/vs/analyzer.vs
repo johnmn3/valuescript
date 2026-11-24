@@ -7143,6 +7143,9 @@
 (def rd-vars (atom nil))
 (def rd-forms (atom []))
 (def rd-busy (atom false))
+;; the lines var the direct fold walk's arm A' emitted its site over while the var is deferred (f6-direct-emit-a's dsrc
+;; branch sets it; auto-walk-analyze clears it around each root form): its bare name, else nil. rd-held-index reads it.
+(def rd-walk-held (atom nil))
 (def rd-pending (atom nil))
 (def rd-slurp-arm (atom false))
 (def rd-trace-mode (atom 0))
@@ -7751,14 +7754,44 @@
       false)
     false))
 
+;; THE WALK'S EMISSION, ASKED AGAIN (2026-11-24). A root form the hook answered nil for and the walk then rewrote is
+;; analyzed as the walk's emission, at root scope, with rd-busy off — so the hook is asked about the emission too, and
+;; it reads names: arm A''s emission names its lines var (the raw root check, the capture def, the fallback), which
+;; read as "a form that may read it". MEASURED (probe pair R1b, builder d3a2aa40, vanilla_main, VS_ROW_TRACE):
+;;   site: arm A' cuts the chunks from the text's leaf; lines stays deferred
+;;   force vanilla-1brc/text before a form that may read it
+;;   force vanilla-1brc/lines before a form that may read it
+;; — every line of the file made at the site that exists to never make them: fold-ms 1,613 where the cut, the units
+;; and the merges measured apart sum to ~860 (probes/gen/unit_cost.vs), and 1,528 with ONE chunk.
+;; rd-held-index: the index in vars of the lines var the walk's emission holds deferred, -1 for none — the walk said
+;; so (rd-walk-held), the form is asked while the walk's result is analyzed (auto-walk-busy), and it holds the
+;; emission's own raw capture NAME__f6cap (so a walk result that dropped the emission is forced as before). Every read
+;; of the var in that emission is the walk's: the root as stored (f6-direct-ident-raw, f6-direct-cap-raw!) and the
+;; site as written behind its own force (f6-direct-emit-a's orig) — and the as-written form named the var once, as the
+;; site's source (rd-aware-index, rd-aprime-site?), or the hook would not have answered nil.
+(defn rd-held-index [form vars nsn]
+  (let [h (deref rd-walk-held)]
+    (if (if (nil? h) false (if (deref auto-walk-busy) (< 0 (rd-count form (str h "__f6cap"))) false))
+      (loop [i 0]
+        (if (< i (form-count vars))
+          (let [e (form-nth vars i)]
+            (if (if (= (form-nth e 0) h) (if (= (form-nth e 1) "lines") (= (form-nth e 2) nsn) false) false)
+              (do (rd-trace! (str "site emission: " h " stays deferred (arm A' reads its root raw and forces it before its fallback)"))
+                  i)
+              (recur (+ i 1))))
+          -1))
+      -1)))
+
 ;; THE HOOK'S REWRITE: the root form as it is analyzed, nil when it stands as written and is no aware reader.
 ;; Records a deferred text def and its lines def; forces every deferred var the form may read but the one it is the
 ;; aware reader of — and, where the direct fold walk's arm A' takes the form's site over the lines var
-;; (rd-aprime-site?), not that lines var: A' reads the text, and its fallback forces lines itself.
+;; (rd-aprime-site?), not that lines var: A' reads the text, and its fallback forces lines itself. The walk's own
+;; emission of such a site, asked about in its turn, is left the same way (rd-held-index).
 (defn rd-rewrite [form scope ns]
   (let [vars (rd-vars-vec)
         nv (form-count vars)
         nsn (vs.analyzer-scope/nsc-name ns)
+        hp (if (< 0 nv) (rd-held-index form vars nsn) -1)
         dyn (if (< 0 nv) (rd-dyn? form) false)
         ai0 (if (if (< 0 nv) (not dyn) false) (rd-aware-index form ns vars) -1)
         lines? (if (< ai0 0) false (= (form-nth (form-nth vars ai0) 1) "lines"))
@@ -7776,7 +7809,7 @@
         nf (loop [i 0 k 0]
              (if (< i nv)
                (recur (+ i 1)
-                      (if (if (= i ai) true (= i ap))
+                      (if (if (= i ai) true (if (= i ap) true (= i hp)))
                         k
                         (if (if dyn true (rd-reads? form (form-nth (form-nth vars i) 0) false)) (+ k 1) k)))
                k))
@@ -7792,7 +7825,7 @@
                   (if (< i nv)
                     (let [e (form-nth vars i)]
                       (recur (+ i 1)
-                             (if (if (= i ai) true (= i ap))
+                             (if (if (= i ai) true (if (= i ap) true (= i hp)))
                                a
                                (if (if dyn true (rd-reads? form (form-nth e 0) false))
                                  (do (rd-trace! (str "force " (form-nth e 2) "/" (form-nth e 0) " before a form that may read it"))
@@ -7911,7 +7944,8 @@
                    (f6-direct-l3 (f6-direct-sym "do") (rd-force-form (reader-symbol-name src) nsn) orig0)
                    orig0)]
         (if dsrc
-          (do (f6-direct-cap-raw! src cx)
+          (do (reset! rd-walk-held (reader-symbol-name src))
+              (f6-direct-cap-raw! src cx)
               (f6-direct-caps! (make-vector (accumulator-2 t cfn)) cx))
           (f6-direct-caps! (make-vector (accumulator-3 src t cfn)) cx))
         (f6-direct-l3 let-sym
@@ -8274,7 +8308,8 @@
                       t (f6-lin-tail (form-nth p 1) acc cx2)]
                   (if (if (nil? t) true (f6-lin-acc? t acc))
                     nil
-                    (f6-lin-emit x (f6-direct-l3 (form-nth f 0) ps t) cx)))
+                    (do (rd-trace! (str "LIN: " (if kv "reduce-kv" "reduce") "'s accumulator " acc " is written in place"))   ;; a witness; it changes no path
+                        (f6-lin-emit x (f6-direct-l3 (form-nth f 0) ps t) cx))))
                 nil))
             nil))
         nil))
@@ -8707,7 +8742,14 @@
         false))
     false))
 ;; C9's cheap test (agg-has?'s for the forms F5 does not take): does the form hold a C9 head — a (reduce RF SRC), a
-;; (frequencies SRC), a (group-by F SRC), a (count SRC) or a ->> — outside a quoted / no-fuse form. The walk decides.
+;; (frequencies SRC), a (group-by F SRC), a (count SRC) or a ->> — or F6 LIN's other head, a (reduce-kv F INIT M) —
+;; outside a quoted / no-fuse form. The walk decides.
+;; reduce-kv joined on 2026-11-24. MEASURED before (probe pair R1b, builder d3a2aa40, vanilla_main linked): a root
+;; defn whose one site is a reduce-kv was never walked — no cheap test named the head — so F6 LIN never read
+;; vanilla-1brc/merge-stats: it stood as one vs.core/prog--reduce-kv call over a closure, and vs.core/prog-h-lin-assoc
+;; / -seal / -asis? had no caller in the program. Its 25 merges cost 433-487 ms of the fold
+;; (probes/gen/unit_cost.vs), 45 us a persistent assoc. linear_accumulator_test's reduce-kv rows passed all the same:
+;; they pin the answer, which the written form also gives.
 (defn f6-c9-has? [form]
   (if (form-list? form)
     (let [n (form-count form)
@@ -8717,7 +8759,8 @@
         (nil? hn) (loop [i 0] (if (< i n) (if (f6-c9-has? (form-nth form i)) true (recur (+ i 1))) false))
         (if (nil? (reader-symbol-ns h)) (or (auto-walk-skip-head? hn) (= hn "comment")) false) false
         (or (if (= hn "reduce") (> n 2) false) (if (= hn "frequencies") (= n 2) false) (if (= hn "group-by") (= n 3) false)
-            (if (if (= hn "count") (= n 2) false) (f6-c9-stage-head? (form-nth form 1)) false) (if (= hn "->>") (> n 1) false))
+            (if (if (= hn "count") (= n 2) false) (f6-c9-stage-head? (form-nth form 1)) false) (if (= hn "->>") (> n 1) false)
+            (if (= hn "reduce-kv") (= n 4) false))
         true
         :else (loop [i 0] (if (< i n) (if (f6-c9-has? (form-nth form i)) true (recur (+ i 1))) false))))
     (if (form-vector? form)
@@ -8809,6 +8852,7 @@
       nil)))
 (defn auto-walk-analyze [form scope ns opts]
   (let [_ (reset! auto-walk-busy true)
+        _ (reset! rd-walk-held nil)
         f5w (if (f5-on?) (agg-has? form) false)
         ;; F1's premark only. Premarking under VS_F1=0 (the fix agent's `(or (f1-on?) f5w)`) rerouted a with-redefs'd
         ;; name's EARLIER calls in the root form through var-get — D61's wrong answers for a variadic defn (the fix
@@ -8826,6 +8870,7 @@
         w (if (auto-walk-has? f1) (vs.macros/auto-walk-form f1 true) f1)
         r (vs-analyze w scope ns opts)]
     (reset! auto-walk-busy false)
+    (reset! rd-walk-held nil)
     (reset! f1-walk-q nil)
     r))
 

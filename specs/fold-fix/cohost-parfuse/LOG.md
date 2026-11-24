@@ -3663,3 +3663,59 @@ Read plainly: the general path now folds the vanilla program in 1.6–1.8 s — 
 and twin_parse 9 times slower: the spelling still decides the speed, so the generality bar is not met. vanilla gains
 10 % from four workers, twin_let 25 %, twin_parse 2.4–2.8x: the vanilla units are not running in parallel, or the
 time is on the caller. Next measured: the units and the merges apart (`probes/gen/unit_cost.vs`).
+
+### 8:14–8:30 AM ET — where vanilla_main's 1.6 s goes on pair R1b: two producer defects, both in analyzer.vs
+
+Pair R1b (builder `d3a2aa402bbfdb71`, tree 70fe596fb4), v500k fe8c15df, `vs mesh`, load 0.5–1.3.
+
+**The fold's pieces, measured apart.** `probes/gen/unit_cost.vs` (the program's own fns, its site split by hand), 25
+chunks of 20,000 lines:
+
+| workers | cut | first unit | 25 units, serial | 25 merges | 25 units, pmap | 25 merges again |
+| ------- | --- | ---------- | ---------------- | --------- | -------------- | --------------- |
+| 4       | 144 | 28         | 693              | 487       | 283            | 433             |
+| 1       | 139 | 44         | 712              | 456       | 729            | 396             |
+
+`probes/gen/site_cost.vs` (new: the same pieces as arm A' emits them, and THE SITE'S ENGINE called by name), ms:
+
+| workers · chunks | slurp | text forced | cut | engine | written `(reduce … (pmap …))` | pmap, all | merges | `merge-with` |
+| ---------------- | ----- | ----------- | --- | ------ | ----------------------------- | --------- | ------ | ------------ |
+| 4 · 25           | 3     | 115         | 104 | 669    | 700                           | 281       | 502    | 249          |
+| 1 · 25           | 3     | 109         | 71  | 975    | 893                           | 658       | 462    | 223          |
+| 4 · 1            | 2     | 103         | 95  | 611    | 520                           | 659       | 14     | 8            |
+
+So the pieces sum to ~890 ms at 4 workers (text 115, cut ≤ 104, engine 669) and the program reads 1,572–1,788. The
+chunk size does not explain it: vanilla_main's fold-ms at 4 workers with 1 chunk 1,528 · 5 chunks 1,282 · 25 chunks
+1,737 · 100 chunks 3,208 (1 worker: 1,686 · 1,742 · 1,814 · 3,467) — ~0.7 s is there with ONE chunk.
+
+**Defect 1 — the split-lines var is forced at the site that exists to never make its lines.** `VS_ROW_TRACE` of
+vanilla_main's compile, in order:
+
+    text def text: deferred
+    lines def lines: the file-range of text
+    site: arm A' cuts the chunks from the text's leaf; lines stays deferred
+    force vanilla-1brc/text before a form that may read it
+    force vanilla-1brc/lines before a form that may read it
+
+The hook answers nil for the site's root form (it leaves `lines` deferred for arm A'), so the form goes to the walk;
+the walk's emission — `(do (def lines__f6cap …) (def text__f6cap …) … (def stats (let […] …)))` — is analyzed at root
+scope with rd-busy off, the hook is asked about IT, and it reads names: the emission names `lines` (the raw root
+check, the capture, the fallback), so the hook forces it. Every line of the file is made (500,000 strings, ~0.7 s),
+then the chunks are cut from the leaf anyway. twin_parse traces the same two forces; twin_let, whose lines are
+let-bound (no deferred var), traces none and folds in 639 ms — the 2.5x that read as "the spelling decides" at 8:13.
+Fix (analyzer.vs `rd-held-index`, `rd-walk-held`): arm A''s emitter names the lines var it holds deferred; while the
+walk's result is analyzed, a form holding that var's raw capture `NAME__f6cap` is not forced for it. A walk result
+without the emission is forced as before.
+
+**Defect 2 — THE LINEAR ACCUMULATOR never saw a `reduce-kv` defn.** In the linked vanilla_main,
+`vanilla-1brc/merge-stats` is one `vs.core/prog--reduce-kv` call over a closure and `prog-h-lin-assoc / -seal / -asis?`
+have no caller. A root form reaches the walk only when a cheap test names one of its heads (`auto-walk-eligible?`:
+`auto-walk-has?`, `f1-has?`, `agg-has?`, `f6-c9-has?`), and none names `reduce-kv` — the head F6 LIN was written for.
+`linear_accumulator_test`'s reduce-kv rows passed regardless: they pin the answer, which the written form gives too.
+I reported LIN as covering the merge; for a `reduce-kv` it never ran. Fix: `f6-c9-has?` reads `(reduce-kv F INIT M)`.
+
+**Also read off the tables, not fixed here:** a deferred text costs 103–115 ms to force where a plain `slurp` of the
+same file is 18 ms (phase_cost); core's own `merge-with` — already the lazy transient — still costs 10 ms a 407-entry
+merge (24 µs an entry); 25 units through pmap take 281 ms at 4 workers against 658–693 serial (2.4x of 4); twin_parse
+(rows and stats as maps, a char loop for the number) has no F5 tier line in its trace — its units run as written,
+16.3 s. Next: a function-level profile of one unit and one merge (wasmtime's guest profiler on a one-thread run).
