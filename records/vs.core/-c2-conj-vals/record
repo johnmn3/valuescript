@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/-c2-conj-vals
 source src/vs/core.vs
 span sha256:cf9a17b88655e23a65368c43f33041a8d44673f584a4da6b87a0676cc78a2efb 459
-order 288
 module fn fn.wasm sha256:25820e67fd516bb7279ce3b2b4c574d3dbe28f34fa512ca0aee42daa3fffb066 1970 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/as-host-array"
@@ -13,4 +12,4 @@ leaf fn 5 "vs.core/conj-fallback"
 leaf fn 6 "lookup-value"
 leaf fn 7 "apply"
 layout value collection
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

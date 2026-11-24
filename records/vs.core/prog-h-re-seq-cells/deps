@@ -1,0 +1,14 @@
+*
+-
+<
+>
+bit-and
+bit-shift-right
+vs.core/lazy-cell-cons
+vs.core/prog-h-re-seq-more
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-hof-at
+vs.core/rt-hof-len
+vs.core/rt-nil
+vs.macros/defn-core

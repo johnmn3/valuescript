@@ -2,39 +2,51 @@ vs-record 1
 name vs.analyzer/ns-op-with-load
 source src/vs/analyzer.vs
 span sha256:a64881ec851b919f19e25265bc560a33e86f53cfc3cd92170154e05f5489d5fd 1790
-order 1156
-module fn fn.wasm sha256:29c1b443126092efa8fce4ac807f24d94f4503f5bbb02bd0e10ca86bbe8c178a 2646 kind=1
+module fn fn.wasm sha256:6ea69e013cd77eeb8099ede2dc7ecb722316b7bc87f57f4775b7bddacfa04be0 4874 kind=1
 leaf fn 0 "vs.analyzer/ns-op-form"
-leaf fn 1 "vs.analyzer-scope/sc-parent"
-leaf fn 2 "in-ns"
-leaf fn 3 "values-equal"
-leaf fn 4 "form-count"
-leaf fn 5 "js-nth"
-leaf fn 6 "vs.analyzer-scope/quoted-form"
-leaf fn 7 "vs.analyzer-scope/ns-qual-name"
-leaf fn 8 "do"
-leaf fn 9 "vs.analyzer/reader-symbol"
-leaf fn 10 "vs.analyzer-scope/nsc-registered"
-leaf fn 11 "vs.analyzer/ns-load-form"
-leaf fn 12 "vs.analyzer/reader-accum-new"
-leaf fn 13 "vs.analyzer/reader-accum-push"
-leaf fn 14 "vs.analyzer/make-list"
-leaf fn 15 "require"
-leaf fn 16 "use"
-leaf fn 17 "refer"
-leaf fn 18 "vs.analyzer/ns-op-lib-names"
-leaf fn 19 "count"
-leaf fn 20 "vs.analyzer-scope/nsc-name"
-leaf fn 21 "prog-h-ns-load-libs!"
-leaf fn 22 "vs.core"
-leaf fn 23 "vs.reader-host/sym"
-leaf fn 24 ""
-leaf fn 25 " "
-leaf fn 26 "nth"
-leaf fn 27 "str"
-leaf fn 28 "alias"
+leaf fn 1 "vs.analyzer-scope/scope-frame-abs"
+leaf fn 2 "sc: not a Scope (no SFRAME)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "values-equal"
+leaf fn 6 "in-ns"
+leaf fn 7 "form-count"
+leaf fn 8 "js-nth"
+leaf fn 9 "scope-form-count"
+leaf fn 10 "quote"
+leaf fn 11 "."
+leaf fn 12 "str"
+leaf fn 13 "do"
+leaf fn 14 "vs.analyzer/reader-symbol"
+leaf fn 15 "vs.analyzer-scope/ns-registry"
+leaf fn 16 "lookup-value"
+leaf fn 17 "deref"
+leaf fn 18 "vs.analyzer-scope/nsc-name"
+leaf fn 19 "vs.analyzer/ns-load-form"
+leaf fn 20 "vs.analyzer/reader-accum-new"
+leaf fn 21 "vs.analyzer/reader-accum-push"
+leaf fn 22 "vs.analyzer/make-list"
+leaf fn 23 "require"
+leaf fn 24 "use"
+leaf fn 25 "refer"
+leaf fn 26 "vs.analyzer/ns-op-lib-names"
+leaf fn 27 "count"
+leaf fn 28 "vs.analyzer-scope/ns-context-abs"
+leaf fn 29 "nsc: not an NsContext (no NSCTX)"
+leaf fn 30 "prog-h-ns-load-libs!"
+leaf fn 31 "vs.core"
+leaf fn 32 "vs.reader-host/sym"
+leaf fn 33 ""
+leaf fn 34 " "
+leaf fn 35 "nth"
+leaf fn 36 "alias"
+inline vs.analyzer-scope/ns-qual-name
+inline vs.analyzer-scope/nsc-name
+inline vs.analyzer-scope/nsc-registered
+inline vs.analyzer-scope/quoted-form
+inline vs.analyzer-scope/sc-parent
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/accumulator-4
 inline vs.analyzer/ns-libs-form
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

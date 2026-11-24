@@ -1,0 +1,31 @@
+vs-record 1
+name clo-1e7bda6d04d095b8
+source src/java/util/AbstractMap.vs
+module clo-1e7bda6d04d095b8 clo-1e7bda6d04d095b8.wasm sha256:80f74c61cb26d047736a4b1661d9902e3f466dd7d27eff734a359cd213cd5a0d 2340 kind=1 cid=clo-1e7bda6d04d095b8 capc=1 argc=1 arity=66
+leaf clo-1e7bda6d04d095b8 0 "first"
+leaf clo-1e7bda6d04d095b8 1 "map?"
+leaf clo-1e7bda6d04d095b8 2 "\x02:vs-type"
+leaf clo-1e7bda6d04d095b8 3 "get"
+leaf clo-1e7bda6d04d095b8 4 "string?"
+leaf clo-1e7bda6d04d095b8 5 "containsKey"
+leaf clo-1e7bda6d04d095b8 6 "vs.interop/invoke"
+leaf clo-1e7bda6d04d095b8 7 "true?"
+leaf clo-1e7bda6d04d095b8 8 "contains?"
+leaf clo-1e7bda6d04d095b8 9 "second"
+leaf clo-1e7bda6d04d095b8 10 "vs.interop/class-name-of"
+leaf clo-1e7bda6d04d095b8 11 "#"
+leaf clo-1e7bda6d04d095b8 12 "equals"
+leaf clo-1e7bda6d04d095b8 13 "str"
+leaf clo-1e7bda6d04d095b8 14 "vs.interop/-methods"
+leaf clo-1e7bda6d04d095b8 15 "lookup-value"
+leaf clo-1e7bda6d04d095b8 16 "deref"
+leaf clo-1e7bda6d04d095b8 17 "vs.interop/find-method*"
+leaf clo-1e7bda6d04d095b8 18 "vs.core/rt-win-open"
+leaf clo-1e7bda6d04d095b8 19 "vs.core/rt-win-q1"
+leaf clo-1e7bda6d04d095b8 20 "vs.core/rt-win-q2"
+leaf clo-1e7bda6d04d095b8 21 "assoc"
+leaf clo-1e7bda6d04d095b8 22 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-1e7bda6d04d095b8 23 "values-equal"
+leaf clo-1e7bda6d04d095b8 24 "vs.core/rt-drop-own"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

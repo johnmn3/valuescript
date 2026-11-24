@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
-341 2 1 60 1 76 vs.core/prog-h-load-ns
-455 2 1 49 1 77
-462 2 1 30 1 91 vs.core/prog-h-ns-resolve
-464 2 1 78 1 86
-471 2 1 30 1 91 vs.core/prog-h-ns-resolve
-803 0 0 0 0 0
+b0+11 2 1 60 1 76 vs.core/prog-h-load-ns
+b0+113 2 1 49 1 77
+b0+117 2 1 30 1 91 vs.core/prog-h-ns-resolve
+b0+119 2 1 78 1 86
+b0+123 2 1 30 1 91 vs.core/prog-h-ns-resolve
+b0+431 0 0 0 0 0

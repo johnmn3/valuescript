@@ -1,0 +1,61 @@
+(defn sr [th] (vs.core/ses-run th))
+(defn o3 [f i c] (vs.core/old-reduce3 f i c))
+(defn n3 [f i c] (vs.core/new-reduce3 f i c))
+(defn o2 [f c] (vs.core/old-reduce2 f c))
+(defn n2 [f c] (vs.core/new-reduce2 f c))
+(defn ors [re s] (vs.core/old-re-seq re s))
+(defn nrs [re s] (vs.core/new-re-seq re s))
+(defn cnta [a c] (if (= c \a) (inc a) a))
+(defn cps [a c] (+ a (int c)))
+(def sA (apply str (repeat 100000 "a")))
+(def sM (apply str (repeat 25000 "aé漢😀")))
+(def lL (apply list (range 100000)))
+(pr-str [(count sA) (count sM) (count lL)])
+----
+(pr-str [(o3 cnta 0 "xaay") (n3 cnta 0 "xaay") (o3 str "" "aé漢😀b") (n3 str "" "aé漢😀b") (o2 str "aé漢😀b") (n2 str "aé漢😀b") (o2 + "") (n2 str "") (n2 str "z") (o3 + 7 "") (n3 + 7 "")])
+----
+(pr-str [(o3 + 0 '(1 2 3)) (n3 + 0 '(1 2 3)) (o2 + '(1 2 3)) (n2 + '(1 2 3)) (n2 + '(5)) (n2 + '()) (n3 + 9 '()) (n3 conj [] '(:a "b" [1] nil)) (n3 (fn [a x] (if (> x 2) (reduced a) (+ a x))) 0 '(1 2 3 4)) (n3 (fn [a c] (if (= c \c) (reduced a) (str a c))) "" "abcd") (n3 conj [] (cons 1 '(2 3))) (n3 conj [] (rest '(1 2 3)))])
+----
+(pr-str [(= (o3 cps 0 sM) (n3 cps 0 sM)) (n3 cps 0 sM) (= (o3 conj [] "áé") (n3 conj [] "áé")) (n3 conj [] "áé")])
+----
+(pr-str [(nrs #"\d" "a1b2c3") (nrs #"x" "abc") (nrs #"a*" "baa") (nrs #"(\w)(\d)" "a1 b2") (nrs #"." "éé") (nrs #"\Ga" "aab") (mapv count (nrs #"\X" "éab")) (nrs #"(?m)^" "a\r\nb") (nrs #"[^a]" "a😀b") (nrs #"(a)|b" "ab") (nrs #"(?:a(bb))*a" "aaaaabaabbbbbaba") (seq? (nrs #"\d" "a1b2")) (class (nrs #"\d" "a1b2"))])
+----
+(pr-str [(ors #"\d" "a1b2c3") (ors #"x" "abc") (ors #"a*" "baa") (ors #"(\w)(\d)" "a1 b2") (ors #"." "éé") (ors #"\Ga" "aab") (mapv count (ors #"\X" "éab")) (ors #"(?m)^" "a\r\nb") (ors #"[^a]" "a😀b") (ors #"(a)|b" "ab") (ors #"(?:a(bb))*a" "aaaaabaabbbbbaba") (seq? (ors #"\d" "a1b2")) (class (ors #"\d" "a1b2"))])
+----
+(pr-str [(first (nrs #"\d" (apply str (repeat 1000 "ab12 ")))) (take 2 (nrs #"\d+" "1 22 333")) (try (nrs (str "x") "x") (catch Exception e (str (class e)))) (try (nrs #"x" nil) (catch Exception e (str (class e))))])
+----
+(pr-str [:STR-OLD (sr (fn [] (o3 cnta 0 sA)))])
+----
+(pr-str [:STR-NEW (sr (fn [] (n3 cnta 0 sA)))])
+----
+(pr-str [:STR-OLD (sr (fn [] (o3 cnta 0 sA)))])
+----
+(pr-str [:STR-NEW (sr (fn [] (n3 cnta 0 sA)))])
+----
+(pr-str [:STRM-OLD (sr (fn [] (o3 cps 0 sM)))])
+----
+(pr-str [:STRM-NEW (sr (fn [] (n3 cps 0 sM)))])
+----
+(pr-str [:LIST-OLD (sr (fn [] (o3 + 0 lL)))])
+----
+(pr-str [:LIST-NEW (sr (fn [] (n3 + 0 lL)))])
+----
+(pr-str [:LIST-OLD (sr (fn [] (o3 + 0 lL)))])
+----
+(pr-str [:LIST-NEW (sr (fn [] (n3 + 0 lL)))])
+----
+(def sR1 (apply str (repeat 1000 "ab12 ")))
+(def sR10 (apply str (repeat 10000 "ab12 ")))
+(pr-str [(count sR1) (count sR10)])
+----
+(pr-str [:RE1K-OLD (sr (fn [] (count (ors #"\d+" sR1))))])
+----
+(pr-str [:RE1K-NEW (sr (fn [] (count (nrs #"\d+" sR1))))])
+----
+(pr-str [:RE1K-FIRST-OLD (sr (fn [] (first (ors #"\d+" sR10))))])
+----
+(pr-str [:RE1K-FIRST-NEW (sr (fn [] (first (nrs #"\d+" sR10))))])
+----
+(pr-str [:RE10K-OLD (sr (fn [] (count (ors #"\d+" sR10))))])
+----
+(pr-str [:RE10K-NEW (sr (fn [] (count (nrs #"\d+" sR10))))])

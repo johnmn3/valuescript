@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/ICollection--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:acbf447fea2871d7cc37320e1d757bea5fbd88fcb7fe5fcd6cfdf256754ffdc1 42
-order 1008040
+order 1008049
 module fn fn.wasm sha256:7342d79ab1b855ef771618a18065a9565653d1ddd2231c4132d0a30829dc0b5a 5379 kind=1 arity=66
 leaf fn 0 "eve.core/ICollection"
 leaf fn 1 "lookup-value"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

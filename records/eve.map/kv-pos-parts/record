@@ -3,7 +3,7 @@ name eve.map/kv-pos-parts
 source vendor/eve/src/eve/map.cljc
 span sha256:4f9797dbd6c12fabe5782072cc322ddc630b2fe58c7c245e7c38d0f009798f93 228
 module meta meta.wasm sha256:771cf363b489aa7367bc168dc463c89070b7dbeebcb11db9a94b3fc3bd8dbc0c 911 kind=0
-module fn fn.wasm sha256:25364c14d6f02cbb61c6a45fed15704039c8f8016ef8b5f0c2dc215c7cf74e7d 9317 kind=1 arity=68
+module fn fn.wasm sha256:b90188035daa2478858df48733ff7943d5a4a9844b1d03ad5553ffba80a5c7e1 10781 kind=1 arity=68
 leaf meta 0 "eve.map/kv-pos-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ leaf fn 12 "vs.core/num-ulong"
 leaf fn 13 "vs.core/num-inc"
 inline eve.deftype-proto.alloc/parts-i32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

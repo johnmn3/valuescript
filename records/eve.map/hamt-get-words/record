@@ -3,7 +3,7 @@ name eve.map/hamt-get-words
 source vendor/eve/src/eve/map.cljc
 span sha256:cb5828bca4d82264de8b7953847ce6b06da6ee88daece1520f55c0eb2ed0d9c1 3153
 module meta meta.wasm sha256:9be431f4d1c803e01e4640035eb90110adf610fca1c7ba7275f3d27a041cf0a7 1417 kind=0
-module fn fn.wasm sha256:5909f5a445f9aee37de25a45917365e0ce388c5061e69a41c3025fbde2186bde 33364 kind=1 arity=68
+module fn fn.wasm sha256:4f2fc5e32a5d435e1f74c7fc0c53bb2589b032d332a0763e2efc461fb4b3ee1d 35801 kind=1 arity=68
 leaf meta 0 "eve.map/hamt-get-words"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,7 +38,7 @@ leaf fn 7 "vs.core/num-int"
 leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "eve.deftype-proto.alloc/node-i32"
 leaf fn 10 "vs.core/num-ulong"
-leaf fn 11 "vs.core/num-shl"
+leaf fn 11 "vs.core/num-bnot"
 leaf fn 12 "eve.map/NODE_HEADER_SIZE"
 leaf fn 13 "vs.core/num-dec"
 leaf fn 14 "vs.core/num-sub"
@@ -61,20 +61,18 @@ leaf fn 30 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-bytes"
 leaf fn 31 "vs.core/rt-ptab-fn"
 leaf fn 32 "apply"
 leaf fn 33 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 34 "vs.core/num-ushr"
-leaf fn 35 "\x02:vs-lay--1267614709"
-leaf fn 36 "\x02:regions"
-leaf fn 37 "aget"
-leaf fn 38 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 39 "vs.core/num-band"
-leaf fn 40 "\x02:data-offsets"
-leaf fn 41 "\x02:block-sizes"
-leaf fn 42 "eve.mem/IMemRegion--vs-t--read-bytes"
-leaf fn 43 "vs.core/rt-ptab-call3"
-leaf fn 44 "eve.codec/eve-bytes->value"
-leaf fn 45 "eve.map/COLLISION_HEADER_SIZE"
-leaf fn 46 "vs.core/num-ge"
-leaf fn 47 "vs.core/num-inc"
+leaf fn 34 "\x02:vs-lay--1267614709"
+leaf fn 35 "\x02:regions"
+leaf fn 36 "aget"
+leaf fn 37 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 38 "\x02:data-offsets"
+leaf fn 39 "\x02:block-sizes"
+leaf fn 40 "eve.mem/IMemRegion--vs-t--read-bytes"
+leaf fn 41 "vs.core/rt-ptab-call3"
+leaf fn 42 "eve.codec/eve-bytes->value"
+leaf fn 43 "eve.map/COLLISION_HEADER_SIZE"
+leaf fn 44 "vs.core/num-ge"
+leaf fn 45 "vs.core/num-inc"
 inline eve.deftype-proto.alloc/node-bytes
 inline eve.hamt-util/get-index
 inline eve.hamt-util/has-bit?
@@ -84,4 +82,4 @@ inline eve.map/deserialize-value-bytes
 inline eve.map/hashes-start-off
 inline eve.map/kv-data-start-off
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

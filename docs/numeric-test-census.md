@@ -10,7 +10,7 @@ landing), corpus at `6da1a353`.
 → `:no`; `(if-let [x 0] x :none)` → `:none`; `(when-let [x 0] [:got x])` → nil (all verified here). A host-typed
 (runtime) 0 is already right: `(if (first [0]) :y :n)` → `:y`, `(if (get {:a 0} :a) :y :n)` → `:y`. The producer is
 `vs/src/vs/jit_wasm.vs` `w5-emit-test-generic`: a test typed f64 lowers as `x ≠ 0.0` (`f64.const 0; f64.ne`), a test
-typed i32 is used raw (nonzero ⇒ then), so an i32 or f64 *number* 0 tests false. An i32 is also how this emitter
+typed i32 is used raw (nonzero ⇒ then), so an i32 or f64 _number_ 0 tests false. An i32 is also how this emitter
 carries a boolean (a compare's 0/1) and, outside the uni frame, nil and false (0): the raw use is right for those and
 wrong only for a number.
 
@@ -26,19 +26,19 @@ fix that makes a numeric test always truthy changes the behaviour of exactly tho
    argv `vs/scripts/corpus-emit` runs — keeping every `m<k>.wasm` the process writes (corpus-emit deletes them).
    `W <form> <module> <bytes>` rows on stderr map modules to forms. All ten files `rc 0`, 0 gaps:
 
-   | file | forms | modules | conditions |
-   |---|---:|---:|---:|
-   | reader.vs | 79 | 80 | 1,633 |
-   | ir.vs | 113 | 121 | 1,284 |
-   | analyzer_scope.vs | 111 | 111 | 2,272 |
-   | macros.vs | 285 | 288 | 11,629 |
-   | analyzer.vs | 291 | 325 | 6,489 |
-   | core.vs | 971 | 1,071 | 9,113 |
-   | jit/wasm_numtype.vs | 50 | 50 | 699 |
-   | jit/wasm_builder.vs | 135 | 135 | 938 |
-   | jit_wasm.vs | 825 | 952 | 24,835 |
-   | jit/runtime_abi.vs | 157 | 157 | 1,263 |
-   | **total** | **3,017** | **3,290** | **60,155** |
+   | file                |     forms |   modules | conditions |
+   | ------------------- | --------: | --------: | ---------: |
+   | reader.vs           |        79 |        80 |      1,633 |
+   | ir.vs               |       113 |       121 |      1,284 |
+   | analyzer_scope.vs   |       111 |       111 |      2,272 |
+   | macros.vs           |       285 |       288 |     11,629 |
+   | analyzer.vs         |       291 |       325 |      6,489 |
+   | core.vs             |       971 |     1,071 |      9,113 |
+   | jit/wasm_numtype.vs |        50 |        50 |        699 |
+   | jit/wasm_builder.vs |       135 |       135 |        938 |
+   | jit_wasm.vs         |       825 |       952 |     24,835 |
+   | jit/runtime_abi.vs  |       157 |       157 |      1,263 |
+   | **total**           | **3,017** | **3,290** | **60,155** |
 
 2. **Read back.** Every module disassembled (wabt 1.0.39 `wasm2wat`); every `if` (60,146) and `br_if` (9) — the
    `conditions` column — classified by the instructions that compute its condition. An i32 test leaves the test
@@ -55,19 +55,19 @@ fix that makes a numeric test always truthy changes the behaviour of exactly tho
 
 ## Result
 
-| what computes the condition | sites |
-|---|---:|
-| a compare (`i32.eq`/`ne`/`lt`/…, `i32.eqz`, `f64.lt`/`ge`/`gt`/`le`) | 45,242 (incl. 9 `br_if`) |
-| `i32.and` / `i32.or` of compares (and nested and/or) | 1,794 |
-| `i32.load8_u offset=517; i32.const 1; i32.and` — `w6k-emit-type-byte`'s own KNC_FLAG_SET bit test, inside the `type-byte` intrinsic's lowering (not a source test; 0/1 by construction) | 57 |
-| `i32.and` / `i32.or` with an `r.qe` leaf (the eq-typekey arm's string content-eq, 0/1) | 8 |
-| the uni frame's inline truthiness decode (a host-typed test) | 12,198 |
-| `call u.tr` / `call h.T` (a host-typed test) | 23 |
-| `call r.sf` (`runtime_is_slab_form`, the form-read discriminant guard, 0/1) | 810 |
-| an `if (result i32)` join whose arms are compares / 0 / `u.tr` (the handle-or-native guards) | 23 |
-| **`f64.const 0; f64.ne` — an f64-typed test** | **0** |
-| **an i32 number: `i32.const` ≠ 0/1, `local.get`/`local.tee`, a load, arithmetic, a numeric call or block** | **0** |
-| **total** | **60,155** |
+| what computes the condition                                                                                                                                                             |                    sites |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -----------------------: |
+| a compare (`i32.eq`/`ne`/`lt`/…, `i32.eqz`, `f64.lt`/`ge`/`gt`/`le`)                                                                                                                    | 45,242 (incl. 9 `br_if`) |
+| `i32.and` / `i32.or` of compares (and nested and/or)                                                                                                                                    |                    1,794 |
+| `i32.load8_u offset=517; i32.const 1; i32.and` — `w6k-emit-type-byte`'s own KNC_FLAG_SET bit test, inside the `type-byte` intrinsic's lowering (not a source test; 0/1 by construction) |                       57 |
+| `i32.and` / `i32.or` with an `r.qe` leaf (the eq-typekey arm's string content-eq, 0/1)                                                                                                  |                        8 |
+| the uni frame's inline truthiness decode (a host-typed test)                                                                                                                            |                   12,198 |
+| `call u.tr` / `call h.T` (a host-typed test)                                                                                                                                            |                       23 |
+| `call r.sf` (`runtime_is_slab_form`, the form-read discriminant guard, 0/1)                                                                                                             |                      810 |
+| an `if (result i32)` join whose arms are compares / 0 / `u.tr` (the handle-or-native guards)                                                                                            |                       23 |
+| **`f64.const 0; f64.ne` — an f64-typed test**                                                                                                                                           |                    **0** |
+| **an i32 number: `i32.const` ≠ 0/1, `local.get`/`local.tee`, a load, arithmetic, a numeric call or block**                                                                              |                    **0** |
+| **total**                                                                                                                                                                               |               **60,155** |
 
 **Classification: 0 sites reach the numeric-test lowering with a number.** (a) 0 · (b) 0. Every condition the
 corpus compiles to is a 0/1 boolean or a host-value truthiness decode; no corpus test is a number, so none relies on
@@ -120,9 +120,8 @@ a loop local, a param — their raw i32 may be any rep the frame carries, and th
 
 ## The regression checks (committed builder 34c7769c, before the bake → after it)
 
-| check | now (measured) | after the bake |
-|---|---|---|
-| `vs test numeric_truthiness` | FAIL 15 passed, 25 failed (05:42 PM ET) — every number assertion | 40 passed, 0 failed |
-| `vs/test/host-exception/run` | 29/31 (05:48 PM ET) — case 10's two `(throw nil)` rows | 31/31 |
-| `vs/test/eval-parity/run` | rows 334 same 256 listed 74 diff 4 (05:55–06:00 PM ET) — `if-zero` and `throw-nil`, eval and -e, their pins dropped | diff 0 (those 4 SAME, the bank's `:yes` / `throw nil`) |
-
+| check                        | now (measured)                                                                                                      | after the bake                                         |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `vs test numeric_truthiness` | FAIL 15 passed, 25 failed (05:42 PM ET) — every number assertion                                                    | 40 passed, 0 failed                                    |
+| `vs/test/host-exception/run` | 29/31 (05:48 PM ET) — case 10's two `(throw nil)` rows                                                              | 31/31                                                  |
+| `vs/test/eval-parity/run`    | rows 334 same 256 listed 74 diff 4 (05:55–06:00 PM ET) — `if-zero` and `throw-nil`, eval and -e, their pins dropped | diff 0 (those 4 SAME, the bank's `:yes` / `throw nil`) |

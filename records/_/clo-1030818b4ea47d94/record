@@ -2,7 +2,7 @@ vs-record 1
 name clo-1030818b4ea47d94
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:b301d1e25497ac75f97a5c378aa90064f784f0b1ff04e23d9331a755fec17998 681
-order 1011232
+order 1011247
 module clo-1030818b4ea47d94 clo-1030818b4ea47d94.wasm sha256:91daed9eb23399c31eaa15c5968591fc54fdc95fbd842922fdadb71fab6f0849 1415 kind=1 cid=clo-1030818b4ea47d94 capc=2 argc=1 arity=67
 leaf clo-1030818b4ea47d94 0 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
 leaf clo-1030818b4ea47d94 1 "lookup-value"
@@ -25,4 +25,4 @@ leaf clo-1030818b4ea47d94 17 "vs.core/rt-ptab-call2"
 leaf clo-1030818b4ea47d94 18 "vs.core/rt-kvmap-own"
 leaf clo-1030818b4ea47d94 19 "first"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

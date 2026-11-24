@@ -1,0 +1,10 @@
++
+vs.core/prog-h-gsym-k
+vs.core/prog-h-gsym-tag
+vs.core/rt-atom-peek
+vs.core/rt-atom-write!
+vs.core/rt-gensym-next
+vs.core/rt-nil?
+vs.core/rt-scat
+vs.core/rt-str1
+vs.macros/defn-core

@@ -3,7 +3,7 @@ name eve.encoding/copy-of-range
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:51a450785f74d0ece137ab7499f8df52563868de72b6784f9af8d8345024619f 114
 module meta meta.wasm sha256:41449696a7262f60b8bde9d550cf611eb03b0be7a041ed4a7d31435ce05ac5a5 684 kind=0
-module fn fn.wasm sha256:024940ce919810934ef49234d43d44696da3d7e2910b894cded6dbba8ccdb182 1857 kind=1 arity=67
+module fn fn.wasm sha256:b8b58b5521d1da6e4aef47802f2dfe7232686f1cc21824decc1297a9ba0b2a28 2121 kind=1 arity=67
 leaf meta 0 "eve.encoding/copy-of-range"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 7 "vs.core/rt-drop-own"
 leaf fn 8 "vs.core/num-lt"
 inline eve.encoding/arraycopy
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

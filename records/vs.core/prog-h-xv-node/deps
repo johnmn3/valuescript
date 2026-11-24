@@ -1,0 +1,8 @@
+vs.core/lazy-seq*
+vs.core/lazy-seq-gen-v
+vs.core/prog-h-xv-cells
+vs.core/prog-h-xv-fill
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-nil
+vs.macros/defn-core

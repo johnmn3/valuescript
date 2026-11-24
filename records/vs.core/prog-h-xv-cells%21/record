@@ -1,0 +1,14 @@
+vs-record 1
+name vs.core/prog-h-xv-cells!
+source src/vs/core.vs
+span sha256:35f3b6ffb468b5416851407b31081947f5cb63ac6e9384f53ea9b2af38ff803a 309
+module fn fn.wasm sha256:b5db374990d8d488c7e5fe68b482f7ba59f2eb23d0c056c5779acfbbc6481fa1 823 kind=1
+leaf fn 0 "vs.core/rt-hof-len"
+leaf fn 1 "vs.core/rt-seqat"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-accnew"
+leaf fn 4 "vs.core/rt-accpush"
+leaf fn 5 "vs.core/rt-nil"
+leaf fn 6 "vs.core/rt-acc-set"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/agg-census-expansion?
+source src/vs/analyzer.vs
+span sha256:ef8fa01d1ba033a732d76e537cac8cbfe24d507af7f32232abfb482b3e44bcd3 534
+module fn fn.wasm sha256:f0911d37e4998ac4e751bab82a0fb9f8c149930c34bc1d89686b089d0268a0d7 1792 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/agg-defs"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer-scope/ns-context-abs"
+leaf fn 8 "nsc: not an NsContext (no NSCTX)"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "/"
+leaf fn 12 "str"
+leaf fn 13 "vs.analyzer/f6-direct-def-ent"
+leaf fn 14 "vs.analyzer/agg-defn-expansion?"
+inline vs.analyzer-scope/nsc-name
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

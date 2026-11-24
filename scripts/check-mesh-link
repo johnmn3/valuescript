@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+# check-mesh-link — THE MESH LINK's verification (docs/mesh-in-the-link.md §How it is verified, "The link (after 13)"):
+# the check the landing that carries the change list's items 2–10 runs, once, after the nine files are copied. Tooling;
+# it runs wasm-threads/transform.py as the REFERENCE the linked threads module is compared with (the run path itself must
+# start no python3, which row 6 measures).
+#
+#   scripts/check-mesh-link [--allow-transform] [<program.vs>[::<arg>…]]…
+#
+# For each program (default: hello, vanilla_main over $VS_MESH_CHECK_DATA (default /home/user/work/nk1/v500k.txt, 60,000
+# rows a chunk), and test/vs's thread programs), in a scratch directory of its own:
+#   1 LINK       `vs compile` with VS_LINK_MESH=1 (VS_COMPILE_CACHE=0) leaves <stem>.threads.wasm + .tcb.json — the link's
+#                second output. Absent: FAIL (`this pair predates the mesh link`), or SKIP under --allow-transform (rows
+#                2-5 are then not run; row 6 allows the transform's one python3).
+#   2 REFERENCE  wasm-threads/transform.py over the same <stem>.wasm / .names -> <stem>.xform.wasm; its `rewired` lines.
+#   3 ANSWERS    vs-embed mesh of both modules at --workers 1 and 4: rc and stdout identical across the four runs.
+#   4 SIDECARS   the two .tcb.json agree on tcb_base, tcb_size, mem_initial, mem_maximum, image_globals, setters, snap.
+#   5 RE-POINT   the link's `MESH-REPOINT <member> <sites>` rows (one per mesh: hook, its re-pointed call sites): every
+#                member the transform's `rewired` lines name has >= 1 site; both lists are printed side by side.
+#   6 NO PYTHON  `bin/vs run` (the mesh link the default; VS_MESH_LINK=1 named) of a fresh copy of the program (an uncached compile) under a PATH whose python3 logs and
+#                execs: 0 calls (1, transform.py, under --allow-transform when row 1 skipped).
+# One line a row, `MESH-LINK-CHECK <program> <row> ok|FAIL|SKIP <detail>`; then `MESH-LINK-CHECK: <n> ok, <n> FAIL,
+# <n> SKIP`. Exit 0 when no row failed. Heavy (a compile and four mesh runs a program, the vanilla runs over 500k rows):
+# run it alone, in the background, with a log (vs/CLAUDE.md, heavy jobs run alone).
+set -uo pipefail
+VSROOT="$(cd "$(dirname "$0")/.." && pwd)"
+EMBED="$VSROOT/term/hosts/c/vs-embed"
+allow=0; progs=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --allow-transform) allow=1 ;;
+    -h|--help) sed -n '2,28p' "$0"; exit 0 ;;
+    *) progs+=("$1") ;;
+  esac
+  shift
+done
+DATA="${VS_MESH_CHECK_DATA:-/home/user/work/nk1/v500k.txt}"
+if [ ${#progs[@]} = 0 ]; then
+  progs=("$VSROOT/test/l24-d1/probes/hello.vs")
+  [ -f "$DATA" ] && progs+=("$VSROOT/specs/fold-fix/probes/vanilla_main.vs::$DATA::60000")
+  for f in "$VSROOT"/test/vs/*thread*_test.vs; do [ -f "$f" ] && progs+=("$f"); done
+fi
+[ -x "$EMBED" ] || { echo "check-mesh-link: no $EMBED (term/hosts/c/build)" >&2; exit 4; }
+W="$(mktemp -d "${TMPDIR:-/tmp}/check-mesh-link.XXXXXX")" || exit 1
+trap 'rm -rf "$W"' EXIT
+nok=0 nfail=0 nskip=0
+row() { echo "MESH-LINK-CHECK $1 $2 $3 ${4:-}"; case "$3" in ok) nok=$((nok + 1)) ;; FAIL) nfail=$((nfail + 1)) ;; SKIP) nskip=$((nskip + 1)) ;; esac; }
+# the logging python3 (row 6): every call one line, then the real interpreter
+mkdir -p "$W/pw"
+real_py="$(command -v python3 || true)"
+printf '#!/usr/bin/env bash\necho "python3 $*" >> "%s/pw/log"\nexec "%s" "$@"\n' "$W" "$real_py" > "$W/pw/python3"
+chmod +x "$W/pw/python3"
+sidecar_field() { grep -o "\"$2\": *\(\[[^]]*\]\|{[^}]*}\|[^,}]*\)" "$1" | head -1 | sed 's/^[^:]*: *//'; }
+for spec in "${progs[@]}"; do
+  src="${spec%%::*}"; args=()
+  [ "$src" = "$spec" ] || { rest="${spec#*::}"; IFS=$'\x01' read -r -a args <<< "${rest//::/$'\x01'}"; }
+  stem="$(basename "$src" .vs)"; d="$W/$stem"; mkdir -p "$d"
+  cp "$src" "$d/$stem.vs" || { row "$stem" link FAIL "cannot copy $src"; continue; }
+  # 1 LINK
+  ( cd "$d" && VS_LINK_MESH=1 VS_COMPILE_CACHE=0 "$VSROOT/bin/vs" compile "$stem.vs" -o "$stem.wasm" ) > "$d/compile.log" 2>&1
+  crc=$?
+  if [ "$crc" != 0 ]; then row "$stem" link FAIL "compile rc $crc: $(tail -1 "$d/compile.log" | cut -c1-160)"; continue; fi
+  linked=0
+  if [ -s "$d/$stem.threads.wasm" ] && [ -s "$d/$stem.threads.wasm.tcb.json" ]; then linked=1; row "$stem" link ok "$(wc -c < "$d/$stem.threads.wasm") B"
+  elif [ "$allow" = 1 ]; then row "$stem" link SKIP "this pair predates the mesh link (no $stem.threads.wasm)"
+  else row "$stem" link FAIL "this pair predates the mesh link (no $stem.threads.wasm)"; fi
+  if [ "$linked" = 1 ]; then
+    # 2 REFERENCE
+    if python3 "$VSROOT/wasm-threads/transform.py" "$d/$stem.wasm" "$d/$stem.names" "$d/$stem.xform.wasm" > "$d/xform.log" 2>&1; then
+      row "$stem" reference ok "$(grep -c '^rewired' "$d/xform.log") rewired lines"
+    else row "$stem" reference FAIL "transform.py: $(tail -1 "$d/xform.log" | cut -c1-160)"; fi
+    # 3 ANSWERS
+    ref=""; same=1; detail=""
+    for m in threads xform; do
+      [ -s "$d/$stem.$m.wasm" ] || continue
+      for n in 1 4; do
+        # each run bounded (VS_MESH_CHECK_TIMEOUT s, default 300): a module that hangs reads FAIL rc=124, never a stalled
+        # check (MEASURED before: the first link's scope_threads_test module hung at --workers 1 past 6 min)
+        ( cd "$d" && timeout "${VS_MESH_CHECK_TIMEOUT:-300}" "$EMBED" mesh "$stem.$m.wasm" --workers "$n" ${args[@]+-- "${args[@]}"} ) > "$d/out.$m.$n" 2> "$d/err.$m.$n"
+        r=$?
+        sig="rc=$r sha=$(sha256sum < "$d/out.$m.$n" | cut -c1-16)"
+        detail="$detail $m/w$n:$sig"
+        if [ -z "$ref" ]; then ref="$sig"; elif [ "$sig" != "$ref" ]; then same=0; fi
+      done
+    done
+    if [ "$same" = 1 ] && [ "${ref%% *}" = "rc=0" ]; then row "$stem" answers ok "$detail"; else row "$stem" answers FAIL "$detail"; fi
+    # 4 SIDECARS
+    if [ -s "$d/$stem.xform.wasm.tcb.json" ]; then
+      diffs=""
+      for k in tcb_base tcb_size mem_initial mem_maximum image_globals setters snap; do
+        a="$(sidecar_field "$d/$stem.threads.wasm.tcb.json" "$k")"; b="$(sidecar_field "$d/$stem.xform.wasm.tcb.json" "$k")"
+        [ "$a" = "$b" ] || diffs="$diffs $k:link=$a,transform=$b"
+      done
+      if [ -z "$diffs" ]; then row "$stem" sidecars ok; else row "$stem" sidecars FAIL "$diffs"; fi
+    fi
+    # 5 RE-POINT
+    grep '^MESH-REPOINT ' "$d/compile.log" > "$d/repoint" 2>/dev/null
+    missing=""
+    # the transform's `rewired <target> (func N)` lines whose target has a call site (a line noting none needs none)
+    while IFS= read -r w; do
+      awk -v w="$w" '$1 == "MESH-REPOINT" && length($2) >= length(w) && substr($2, length($2) - length(w) + 1) == w && $3 + 0 > 0 { f = 1 }
+                     END { exit !f }' "$d/repoint" || missing="$missing $w"
+    done < <(grep '^rewired ' "$d/xform.log" | grep -v 'no call site' | awk '$2 !~ /^[0-9]+$/ { print $2 }' | sort -u)
+    if [ -z "$missing" ]; then row "$stem" repoint ok "$(wc -l < "$d/repoint") re-pointed members"
+    else row "$stem" repoint FAIL "rewired by the transform, no re-pointed site in the link:$missing"; fi
+  fi
+  # 6 NO PYTHON — a fresh copy: an uncached compile, a mesh-run cache miss
+  mkdir -p "$d/fresh"; { cat "$src"; printf '\n;; check-mesh-link %s\n' "$(date +%s%N)"; } > "$d/fresh/$stem.vs"
+  # `vs run` preopens the working directory only: a file argument is linked into the fresh directory and passed by its
+  # name (MEASURED before: vanilla_main's absolute data path read FileNotFoundException, and the trap path's frame
+  # rebase was the row's one python3 call)
+  fargs=()
+  for a in ${args[@]+"${args[@]}"}; do
+    if [ -f "$a" ]; then ln -f "$a" "$d/fresh/$(basename "$a")" 2>/dev/null || cp "$a" "$d/fresh/"; fargs+=("$(basename "$a")"); else fargs+=("$a"); fi
+  done
+  : > "$W/pw/log"
+  ( cd "$d/fresh" && VS_MESH_LINK=1 PATH="$W/pw:$PATH" timeout "${VS_MESH_CHECK_TIMEOUT:-300}" "$VSROOT/bin/vs" run "$stem.vs" ${fargs[@]+"${fargs[@]}"} ) > "$d/fresh/out" 2> "$d/fresh/err"
+  n="$(grep -c . "$W/pw/log")"; nt="$(grep -c 'wasm-threads/transform.py' "$W/pw/log")"
+  if [ "$n" = 0 ] || { [ "$linked" = 0 ] && [ "$allow" = 1 ] && [ "$n" = "$nt" ]; }; then row "$stem" no-python ok "$n python3 call(s), $nt transform"
+  else row "$stem" no-python FAIL "$n python3 call(s): $(cut -c1-120 "$W/pw/log" | tr '\n' ';')"; fi
+done
+echo "MESH-LINK-CHECK: $nok ok, $nfail FAIL, $nskip SKIP"
+[ "$nfail" = 0 ]

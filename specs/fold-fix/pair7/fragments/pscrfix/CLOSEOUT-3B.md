@@ -9,7 +9,7 @@ kernel 2a4912a5) via the DEFECTS bisect probe and PSCRFIX2's probes C/D/E.
 There is no ClassCastException in any behaviour form. The stop is the
 OLD-surface 4-arg call
 
-  (vs.ThreadUnsafePscr/open! 16908544 0 4 [0 0 0 0 0 0 1 1])
+(vs.ThreadUnsafePscr/open! 16908544 0 4 [0 0 0 0 0 0 1 1])
 
 itself, hit first by `collision-kept-separate` (probe A: RUN-TRIP form 106
 vs.ThreadUnsafePscr/open!, rc=1, no FORM line) and again by

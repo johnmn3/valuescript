@@ -1,32 +1,28 @@
 == fn
 vs-pos 1 relative
-327 2 -23 28 -23 47 vs.jit.wasm-numtype/env-empty
+327 2 2 28 2 39 vs.jit.wasm-numtype/env-empty
 329 2 2 11 2 40 vs.jit.wasm-numtype/infer-type
-548 2 -40 16 -40 52 vs.jit.wasm-numtype/machine-type
-570 2 2 11 2 40 vs.jit.wasm-numtype/infer-type
-787 2 -47 9 -47 31 vs.jit.wasm-numtype/emit-as
-881 2 2 11 2 40 vs.jit.wasm-numtype/infer-type
-905 2 -75 14 -75 26
+905 2 2 3 14 13
 907 2 3 9 3 26 vs.jit.wasm-numtype/numeric-type?
 1209 2 3 5 14 12
-1211 2 -72 7 -72 28 vs.jit.wasm-numtype/machine-type
-1316 2 -64 7 -64 23 vs.jit.wasm-numtype/bitwise-op?
-1318 2 -76 14 -76 30 vs.jit.wasm-numtype/mt->result-byte
-1430 2 -64 7 -64 23 vs.jit.wasm-numtype/bitwise-op?
-1432 2 -40 30 -40 51
-1441 2 -64 7 -64 23 vs.jit.wasm-numtype/bitwise-op?
-1442 2 -74 5 -29 22 cond
-1453 2 -64 7 -64 23 vs.jit.wasm-numtype/bitwise-op?
-1454 2 -9 5 -9 39 vs.jit.wasm-numtype/emit-as
-1463 2 -64 7 -64 23 vs.jit.wasm-numtype/bitwise-op?
-1464 2 9 9 9 54
-1473 2 -64 7 -64 23 vs.jit.wasm-numtype/bitwise-op?
+1211 2 4 17 4 33 vs.jit.wasm-numtype/machine-type
+1316 2 4 7 13 18
+1318 2 5 17 5 37 vs.jit.wasm-numtype/mt->result-byte
+1430 2 4 7 13 18
+1432 2 6 9 6 40
+1441 2 4 7 13 18
+1442 2 -10 5 -10 46
+1453 2 4 7 13 18
+1454 2 -34 15 -34 53
+1463 2 4 7 13 18
+1464 2 -22 14 -22 28 vs.jit.wasm-numtype/if-test
+1473 2 4 7 13 18
 1474 2 10 25 10 62
 1487 2 10 9 12 55
 1489 2 11 31 11 42 vs.jit.wasm-numtype/env-empty
-1491 2 -21 14 -21 37 vs.jit.wasm-numtype/emit-as
-1817 2 -23 14 -23 48 vs.jit.wasm-numtype/machine-type
+1491 2 11 11 11 43 vs.jit.wasm-numtype/emit-as
+1817 2 10 9 12 55
 1818 2 12 11 12 54
-1829 2 -64 7 -64 23 vs.jit.wasm-numtype/bitwise-op?
+1829 2 4 7 13 18
 1835 2 3 5 14 12
 1842 0 0 0 0 0

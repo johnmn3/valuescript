@@ -1,0 +1,72 @@
+From eb5b792f4ddde13ee8e6220ff05dd42c7c72709a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 23 Nov 2026 15:02:57 +0000
+Subject: [PATCH] Revert GenBridges' covariant bridge-group keys (d9f8944):
+ they break the cohost seat's in-image boot
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+MEASURED 2026-11-23 ET, the gate's step 3 (cohost mini: EVEFILL=1 COHOST=1 strict, the fork's shared vtable wrappers,
+the supplier's classlib callees):
+  with d9f8944:                      battery 166/221, COHOST-EVAL 3/4 — COHOST-BOOT-ERR destructure 'Unable to resolve
+                                     symbol: quote', 139 boot errors after it (full gate 09:07-09:14)
+  d9f8944 narrowed to census-only types: the same 166/221 (10:2x)
+  without it (b4ff5be's GenBridges):  battery 221/221, COHOST-EVAL 4/4, boot :error 0 (09:17-09:19)
+So the reversed() keys of cohost.memory-eve's EveBackedVector (List / SequencedCollection / Comparator), once bridges
+in the image, break the in-image Clojure boot; the mechanism is not isolated here. WIP25-PREFLIGHT-COHOST returns to its
+pin25 red (1692/1699: the Comparator.reversed census miss, the covariant-bridge choice differing between the census's
+AOT compile and the seat's run-time compile) — open, named.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SZEb4CXgvZmRE88zjQLu3G
+---
+ .../teavm/late/gen/spike/late/GenBridges.java | 23 -------------------
+ 1 file changed, 23 deletions(-)
+
+diff --git a/multi-bodied/teavm/late/gen/spike/late/GenBridges.java b/multi-bodied/teavm/late/gen/spike/late/GenBridges.java
+index 3e6b90c..8c5687e 100644
+--- a/multi-bodied/teavm/late/gen/spike/late/GenBridges.java
++++ b/multi-bodied/teavm/late/gen/spike/late/GenBridges.java
+@@ -313,10 +313,8 @@ public class GenBridges {
+     if (!emitted(cr.getClassName()) && !Arrays.asList(cr.getInterfaces()).contains("clojure/lang/IType")) return;
+     scanned++;
+     final String self = cr.getClassName();
+-    final Map<String, Set<String>> returnsByNP = new HashMap<>();   // name + params -> the returns the type declares
+     cr.accept(new ClassVisitor(Opcodes.ASM9) {
+       public MethodVisitor visitMethod(int acc, String n, String d, String s, String[] e) {
+-        returnsByNP.computeIfAbsent(n + d.substring(0, d.indexOf(')') + 1), k -> new HashSet<>()).add(d.substring(d.indexOf(')') + 1));
+         return new MethodVisitor(Opcodes.ASM9) {
+           public void visitMethodInsn(int op, String o, String name, String desc, boolean itf) {
+             if (emitted(o) || o.startsWith("[")) return;
+@@ -339,27 +337,6 @@ public class GenBridges {
+         };
+       }
+     }, ClassReader.SKIP_FRAMES | ClassReader.SKIP_DEBUG);
+-    // D1 (pin25 preflight red): a type declaring one name + params with several returns is Clojure's covariant
+-    // bridge group (deftype implementing java.util.List AND java.util.Comparator on JDK 21: reversed() returns
+-    // List / SequencedCollection / Comparator). Clojure's compiler makes every member of the group call ONE
+-    // interface's method, the one reflection lists first — an order that differs between the census's AOT compile
+-    // (List.reversed, measured) and the seat's run-time compile (Comparator.reversed, measured: rec/000068 of the
+-    // cohost preflight), so the census held the key the image did not need and missed the one it did. Every
+-    // interface of the type that declares the name + params contributes its key, whichever the compiler picks.
+-    for (Map.Entry<String, Set<String>> g : returnsByNP.entrySet()) {
+-      if (g.getValue().size() < 2) continue;
+-      String np = g.getKey(), name = np.substring(0, np.indexOf('(')), params = np.substring(np.indexOf('('));
+-      for (String i : cr.getInterfaces()) {
+-        if (emitted(i)) continue;
+-        try {
+-          for (Method m : cls(i).getMethods()) {
+-            if (Modifier.isStatic(m.getModifiers()) || !m.getName().equals(name)) continue;
+-            String md = Type.getMethodDescriptor(m);
+-            if (md.startsWith(params)) keys.add("V " + Type.getInternalName(m.getDeclaringClass()) + " " + name + " " + md);
+-          }
+-        } catch (Throwable t) { /* an interface this JVM cannot load names no key */ }
+-      }
+-    }
+   }
+ 
+   // ---------------------------------------------------------------- overload closure
+-- 
+2.43.0
+

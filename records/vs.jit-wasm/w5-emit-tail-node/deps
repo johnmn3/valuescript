@@ -21,7 +21,7 @@ vs.jit-wasm/w5-boolmark
 vs.jit-wasm/w5-emit-as
 vs.jit-wasm/w5-emit-hold
 vs.jit-wasm/w5-emit-recur
-vs.jit-wasm/w5-emit-sc-open
+vs.jit-wasm/w5-emit-sc-open-for
 vs.jit-wasm/w5-emit-stmt
 vs.jit-wasm/w5-emit-tail
 vs.jit-wasm/w5-emit-tail-release

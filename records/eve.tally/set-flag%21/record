@@ -3,7 +3,7 @@ name eve.tally/set-flag!
 source vendor/eve/src/eve/tally.cljc
 span sha256:08521ad520a7a6d233c86363a99d461c003ce24c38de6ae16e6e7aa0ec46cbb5 343
 module meta meta.wasm sha256:fb8ca277bb5640875bf6883d536f750faf39685999b1dee543ab32e4398eb43e 905 kind=0
-module fn fn.wasm sha256:e6ccfe532c1ccaa00322877022353c995e10912412a019759f87a98d8eb46bcb 2471 kind=1 arity=66
+module fn fn.wasm sha256:5637ce9e7f31fc7eaeb3df41e22d7bce4c345caef826e64d783589fe3a95f1eb 3484 kind=1 arity=66
 leaf meta 0 "eve.tally/set-flag!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,17 +25,16 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "number?"
 leaf fn 2 "vs.core/num-add"
-leaf fn 3 "vs.core/num-band"
-leaf fn 4 "vs.core/num-zero?"
-leaf fn 5 "mmap/load-i32"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "eve.mem/-load-i32"
-leaf fn 8 "vs.core/num-bor"
-leaf fn 9 "vs.core/num-uint"
-leaf fn 10 "mmap/cas-i32!"
-leaf fn 11 "eve.mem/-cas-i32!"
-leaf fn 12 "=="
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "mmap/load-i32"
+leaf fn 5 "mmap/i32"
+leaf fn 6 "eve.mem/-load-i32"
+leaf fn 7 "vs.core/num-uint"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "mmap/cas-i32!"
+leaf fn 10 "eve.mem/-cas-i32!"
+leaf fn 11 "=="
 inline eve.tally/fcas
 inline eve.tally/flags
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

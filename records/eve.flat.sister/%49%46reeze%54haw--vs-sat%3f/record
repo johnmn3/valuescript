@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.sister/IFreezeThaw--vs-sat?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:59d6d5f06dc78c8307ea532c69c88aed19d9eadfb729ac3fefed023b5e2773a5 519
-order 1009464
+order 1009473
 module fn fn.wasm sha256:482240259c59293b6f1e786e30697b3032d72d9a172d519d4ce5d8a485f40885 2758 kind=1 arity=65
 module clo-92ffc2ceeff8f9d9 clo-92ffc2ceeff8f9d9.wasm sha256:02f70433ce9d30f68b45069574d11c32a553d53d90349122b083ff8d94c3ef8b 5447 kind=1 cid=clo-92ffc2ceeff8f9d9 capc=0 argc=2 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"
@@ -112,4 +112,4 @@ leaf clo-92ffc2ceeff8f9d9 66 "vs.core/prog-h-throwable"
 leaf clo-92ffc2ceeff8f9d9 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

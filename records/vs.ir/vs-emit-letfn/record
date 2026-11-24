@@ -2,11 +2,10 @@ vs-record 1
 name vs.ir/vs-emit-letfn
 source src/vs/ir.vs
 span sha256:d021bf02f0224e6bfa032799b2ac139299403545703c609d4a1344dcbbc03c3a 151
-order 49
 module fn fn.wasm sha256:836a986b39e343ba7f8117757ca2e41a0ca555850b631d7bab768f97ac0230fb 570 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.ir/vs-emit-bindings"
 leaf fn 2 "body"
 leaf fn 3 "vs.ir/vs-emit-ir-inner"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-341 2 1 69 1 77 vs.analyzer-scope/-nx
-415 2 1 50 1 80
-485 2 1 36 1 87 vs.analyzer-scope/-map-get-str
-1326 0 0 0 0 0
+b0+11 2 1 69 1 77 vs.analyzer-scope/-nx
+b0+73 2 1 50 1 80
+b0+143 2 1 36 1 87 vs.analyzer-scope/-map-get-str
+b0+975 0 0 0 0 0

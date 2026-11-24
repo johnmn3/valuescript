@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-345 2 1 63 1 71 vs.analyzer-scope/-nx
-419 2 1 44 1 74
-489 2 1 29 1 78 vs.analyzer-scope/-nameset-has?
-1665 0 0 0 0 0
+b0+15 2 1 63 1 71 vs.analyzer-scope/-nx
+b0+77 2 1 44 1 74
+b0+147 2 1 29 1 78 vs.analyzer-scope/-nameset-has?
+b0+1308 0 0 0 0 0

@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/ITransientMap--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c4d3ed11f23b1650d08ea1b04dc63eb09dc77ceba11fa73885648d1300cc2d56 50
-order 1008140
+order 1008149
 module fn fn.wasm sha256:4ffa4898eea0573bfe058c47c9561e61fdac37582de45a8335394cf2ff6a682d 2753 kind=1 arity=65
 module clo-65ae3de8db52dbdb clo-65ae3de8db52dbdb.wasm sha256:7b2228506d997da3ead76285e59863bee3b951c0edc2419dd752c3998eac9eaa 5433 kind=1 cid=clo-65ae3de8db52dbdb capc=0 argc=2 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"
@@ -112,4 +112,4 @@ leaf clo-65ae3de8db52dbdb 66 "vs.core/prog-h-throwable"
 leaf clo-65ae3de8db52dbdb 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

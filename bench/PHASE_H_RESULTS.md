@@ -6,17 +6,17 @@ VS_WASM_RUNTIME flag (knc / kernel-native) vs flag-off (eve / js).
 
 ## Snapshot (iter=800, 2026-06-09; ns/op, ratio = knc ÷ eve)
 
-| workload                | eve ns/op | knc ns/op | ratio | winner        |
-| ----------------------- | --------: | --------: | ----: | ------------- |
-| map assoc (update m100) |   393,008 |   169,587 |  0.43 | knc ~2.3×     |
-| map assoc (grow m100)   |   388,597 |   165,630 |  0.43 | knc ~2.3×     |
-| map dissoc (m100)       |   377,740 |     8,943 |  0.02 | knc ~42×      |
-| map get (hit, m100)     |    19,829 |    10,946 |  0.55 | knc ~1.8×     |
-| map contains? (m100)    |    27,211 |    20,051 |  0.74 | knc ~1.35×    |
-| into vec (10 from seq)  |   524,982 |   378,384 |  0.72 | knc ~1.4×     |
-| map count (m100)        |       838 |     1,410 |  1.68 | eve (cached)  |
-| vec count (v100)        |       618 |     1,056 |  1.71 | eve (cached)  |
-| set contains? (s100)    |    12,408 |    72,979 |  5.88 | eve           |
+| workload                | eve ns/op | knc ns/op | ratio | winner       |
+| ----------------------- | --------: | --------: | ----: | ------------ |
+| map assoc (update m100) |   393,008 |   169,587 |  0.43 | knc ~2.3×    |
+| map assoc (grow m100)   |   388,597 |   165,630 |  0.43 | knc ~2.3×    |
+| map dissoc (m100)       |   377,740 |     8,943 |  0.02 | knc ~42×     |
+| map get (hit, m100)     |    19,829 |    10,946 |  0.55 | knc ~1.8×    |
+| map contains? (m100)    |    27,211 |    20,051 |  0.74 | knc ~1.35×   |
+| into vec (10 from seq)  |   524,982 |   378,384 |  0.72 | knc ~1.4×    |
+| map count (m100)        |       838 |     1,410 |  1.68 | eve (cached) |
+| vec count (v100)        |       618 |     1,056 |  1.71 | eve (cached) |
+| set contains? (s100)    |    12,408 |    72,979 |  5.88 | eve          |
 
 (Some write workloads show TRAP at small iters — see caveat below; the
 numbers above are from runs where that workload completed.)

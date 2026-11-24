@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--meta--1
 source src/vs/core.vs
 span sha256:8845adc446a0eabb5abb9e93fcbe2d173a9dd9aa073995cc2a76c71b6903dc6f 493
-order 410
 module fn fn.wasm sha256:8dd4f118d87008a36b286fc6bcff094a70f22bda93e708ff1e719fa7abdb25e3 1891 kind=1
 leaf fn 0 "clojure.lang.IMeta"
 leaf fn 1 "meta"
@@ -27,4 +26,4 @@ leaf fn 19 "vs.core/rt-nil"
 leaf fn 20 "vs.core/rt-call1"
 inline vs.core/prog-h-meta-side?
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

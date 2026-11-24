@@ -1,6 +1,6 @@
 (ns vs.eve-disk
   "vs.eve-disk — a ValueScript participant in eve's cross-process disk atoms (github.com/SeniorCareMarket/eve,
-   src/eve/atom.cljc): the files {base}.root .rmap .slab0-.slab5 (+ .slabN.bm, .slabN.desc) .slab6 that eve's JVM, Babashka and
+   src/eve/atom.cljc): the files {base}.root .rmap .slab0-.slab5 (+ .slabN.bm, .slabN.desc-count/-flags/-pointer) .slab6 that eve's JVM, Babashka and
    Node runtimes map and CAS. Everything here is the eve protocol written byte for byte against the mapped pages
    (vs.mmap): the .root worker registry and epochs, the per-class bitmap allocator with lazy growth, the coalescing
    class-6 allocator, the EVE scalar encoding, the HAMT map and set, the vector trie, the linked list, the atom slot
@@ -221,10 +221,15 @@
 (defn- bitmap-bytes [total]
   (* 16 (quot (+ (quot (+ total 7) 8) 15) 16)))
 
-(defn- desc-bytes
-  "eve's descriptor columns for `total` blocks (data.cljc desc-table-byte-size): DESC_COL_BYTES of columns a block, padded to 16"
+(defn- desc-col-bytes
+  "one of a bitmap class's descriptor column files for `total` blocks (eve data.cljc desc-column-byte-size): a flat
+   i32 array, 4 bytes a block"
   [total]
-  (* 16 (quot (+ (* total DESC_COL_BYTES) 15) 16)))
+  (* 4 total))
+
+(def ^:private DESC_COLS
+  "a bitmap class's descriptor column files, in eve's [count flags pointer] order (data.cljc slab-desc-*-path)"
+  [".desc-count" ".desc-flags" ".desc-pointer"])
 
 (defn- hdr-addr [d ci] (:addr (nth (:data d) ci)))
 (defn- bm-addr [d ci] (:addr (nth (:bm d) ci)))
@@ -241,7 +246,7 @@
                            "VS_EVE_WINDOW_MB") {:class ci :total total})))
     (vm/extend-file! (nth (:data d) ci) need)
     (vm/extend-file! (nth (:bm d) ci) (bitmap-bytes total))
-    (vm/extend-file! (nth (:desc d) ci) (desc-bytes total))
+    (doseq [w (nth (:desc d) ci)] (vm/extend-file! w (desc-col-bytes total)))
     (swap! (:totals d) assoc ci total)
     ;; eve's slab context over the same files reads the class's blocks up to its total (alloc ctx-allocated?)
     (when-let [s (:sio d)] (aset (.-total-blocks (slab/domain-ctx s)) ci total))))
@@ -1276,10 +1281,13 @@
      :data (mapv (fn [i] (vm/map-file! (str base ".slab" i) wb (opt (+ 64 (nth INIT_CAPS i))))) (range 6))
      :bm (mapv (fn [i] (vm/map-file! (str base ".slab" i ".bm") 1048576
                                       (opt (bitmap-bytes (quot (nth INIT_CAPS i) (nth SIZES i)))))) (range 6))
-     ;; each class's descriptor table (eve data.cljc: a .slabN.desc beside the .bm, row i block i's), created when a
-     ;; domain written before the tables has none (zero bytes: every row virgin), extended with its class
-     :desc (mapv (fn [i] (vm/map-file! (str base ".slab" i ".desc") (desc-bytes (quot wb (nth SIZES i)))
-                                        {:min (desc-bytes (quot (nth INIT_CAPS i) (nth SIZES i))) :create? true}))
+     ;; each class's descriptor columns (eve data.cljc: COUNT, FLAGS and POINTER, each its own file beside the .bm,
+     ;; {base}.slabN.desc-count / .desc-flags / .desc-pointer, entry i block i's), created when a domain has none
+     ;; (zero bytes: every entry virgin), extended with its class
+     :desc (mapv (fn [i] (mapv (fn [col] (vm/map-file! (str base ".slab" i col) (desc-col-bytes (quot wb (nth SIZES i)))
+                                                       {:min (desc-col-bytes (quot (nth INIT_CAPS i) (nth SIZES i)))
+                                                        :create? true}))
+                               DESC_COLS))
                  (range 6))
      :c6 (vm/map-file! (str base ".slab6") (c6-window-bytes) (opt 1)) }))
 
@@ -1337,7 +1345,9 @@
           d (assoc d :sio (alloc/make-jvm-slab-ctx (conj (mapv :addr (:data f)) (:addr (:c6 f)))
                                                    (conj (mapv :addr (:bm f)) nil)
                                                    nil nil nil
-                                                   (conj (mapv :addr (:desc f)) nil)))
+                                                   ;; eve's [count flags pointer] triple a class (alloc.cljc
+                                                   ;; make-jvm-slab-ctx desc-regions-vec), none for class 6
+                                                   (conj (mapv (fn [t] (mapv :addr t)) (:desc f)) nil)))
           slot (with-write d #(claim-worker-slot! d))]
       (write-heartbeat! d slot)
       (assoc d :slot slot))))

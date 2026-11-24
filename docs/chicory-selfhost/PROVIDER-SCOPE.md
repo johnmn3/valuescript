@@ -47,16 +47,17 @@ logs' own timestamps.
 `clojure/tools.deps` @ `2a09cb86`, `src/main/clojure/clojure/tools/deps/extensions.clj:49-64`. `coord-type`
 intersects a coordinate's keys with each registered procurer's key set:
 
-| procurer | its keys |
-|---|---|
-| `:mvn` | `#{:mvn/version}` (`extensions/maven.clj:36-38`) |
-| `:git` | `#{:git/url :git/sha :git/tag :sha}` (`extensions/git.clj:41-43`) |
-| `:local` | `#{:local/root}` (`extensions/local.clj:27-29`) |
+| procurer | its keys                                                          |
+| -------- | ----------------------------------------------------------------- |
+| `:mvn`   | `#{:mvn/version}` (`extensions/maven.clj:36-38`)                  |
+| `:git`   | `#{:git/url :git/sha :git/tag :sha}` (`extensions/git.clj:41-43`) |
+| `:local` | `#{:local/root}` (`extensions/local.clj:27-29`)                   |
 
 0 matches → `"Coord of unknown type"`. 2 or more → `"Coord type is ambiguous"`. A new procurer registers its own keys
 (`coord-type-keys` is a multimethod, `:36-47`).
 
 **Consequence for the declaration form:**
+
 - A build coordinate that carried a git procurer's keys at its top level would be read as a plain git dep by any
   resolver that lacks the build procurer. That is a **silent** wrong materialization: source instead of outputs.
 - If its only top-level keys are the build procurer's, a resolver without it fails **loudly** ("unknown type"), and a
@@ -67,6 +68,7 @@ intersects a coordinate's keys with each registered procurer's key set:
 `cohost.cljc` @ `1db42b2`, `src/cohost/aot.cljc:1-161`, "the platform's compile cache". Operator's law, 2026-11-14,
 as quoted there: "a sister's compiled form is a function of its BASIS … Same basis, same artifact, whoever asks — the
 cache is per-user (~/.cache/cohost/aot), never per-app or per-checkout."
+
 - **stamp** (`basis-stamp`, `:83-94`): SHA-256 over `sister`, `runtime`, `extra` (e.g. the resolved classpath), then
   every file's path and content in sorted path order ("mtimes lie … content is the identity").
 - **artifact** (`artifact-dir`, `:96-100`): `<cache-root>/aot/<sister>/<stamp>/`.
@@ -152,12 +154,12 @@ inside its repository rules (§4).
 
 ## §9 What depends on the spike's runner, and what does not
 
-| part | depends on the runner? |
-|---|---|
-| declaration form (§1, §2) | no |
-| provider protocol and cache law (§3) | no |
-| `:bazel` provider (§4, §7) | no — it runs on the host |
-| `.wasm` outputs consumed by a VS program through the runner (§6) | yes — green today (steps 2–3) |
-| `:chicory` provider (a build module executed on the runner) | yes — the runner exists and runs WASI modules (steps 2–3). A WebImage-style module also needs its host-interop surface ported (§5; the same class of work as step 4) |
+| part                                                             | depends on the runner?                                                                                                                                               |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| declaration form (§1, §2)                                        | no                                                                                                                                                                   |
+| provider protocol and cache law (§3)                             | no                                                                                                                                                                   |
+| `:bazel` provider (§4, §7)                                       | no — it runs on the host                                                                                                                                             |
+| `.wasm` outputs consumed by a VS program through the runner (§6) | yes — green today (steps 2–3)                                                                                                                                        |
+| `:chicory` provider (a build module executed on the runner)      | yes — the runner exists and runs WASI modules (steps 2–3). A WebImage-style module also needs its host-interop surface ported (§5; the same class of work as step 4) |
 
 The spike did not kill the self-host path: steps 1–3 are green. So no part of the provider design died with it.

@@ -3,7 +3,7 @@ name eve.slab-io/regions-changed!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:b6e2fa30223b40e95d414c6d83d2bfab95481ece8145a9602583ada77daba994 180
 module meta meta.wasm sha256:b4a2f3e8bc267fe7bfeb81f51ca571addb08fd666bfb4b5562590700f0d31d42 772 kind=0
-module fn fn.wasm sha256:50d43434ce21fe6799d9386831143d1f6932391a63b847e07e434b99279bb600 2261 kind=1 arity=65
+module fn fn.wasm sha256:385ecb76124a487772ab66976d28e6e01e2f6b49e54ba05dd99993d7eb70d4d0 2516 kind=1 arity=65
 leaf meta 0 "eve.slab-io/regions-changed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ leaf fn 24 "vs.core/num-inc"
 leaf fn 25 "next"
 inline eve.slab-io/sync-record!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

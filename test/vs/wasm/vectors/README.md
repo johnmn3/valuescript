@@ -3,13 +3,13 @@
 Hand-written WAT, assembled by wabt 1.0.39. Data for `vs/test/vs/wasm_interop_test.vs` and for any work that
 wires `:require-wasm`, `:require-wit` or `deflayout` through the wasm-leg compiler (docs/vs-wasm-interop/).
 
-| file | what |
-|---|---|
-| `counter.wat` → `counter.wasm` | W5 / W8: `inc(i32)->i32` (adds n, answers the count), `reset()`, `count()->i32`; exported `memory` holding `struct counter_state` at the exported constant global `state` (= 16) |
-| `math.wat` → `math.wasm`, `math.wit` | W7: `add(s32,s32)->s32`, `scale(f64,f64)->f64`, `positive(s32)->option<s32>`, `safe-div(s32,s32)->result<s32,s32>`; exported `memory` |
-| `imports.wat` → `imports.wasm` | the refusal fixture: it imports `env.log`, so no program can merge it — the compiler refuses its :require-wasm clause and THE LINK would refuse the module |
-| `wide.wat` → `wide.wasm` | W5 G6, the scalar boundary: `id64` / `add64` / `neg64` over i64, `big` (3000000000), `huge` (2^53 + 1), `max64`, `half32(f32)->f32`, the exported i64 global `g64` (2^32); no memory, no imports — `vs/test/vs/wasm_interop_i64_test.vs` |
-| `check.wat`, `check` | the fixtures' own check, ValueScript not involved |
+| file                                 | what                                                                                                                                                                                                                                     |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `counter.wat` → `counter.wasm`       | W5 / W8: `inc(i32)->i32` (adds n, answers the count), `reset()`, `count()->i32`; exported `memory` holding `struct counter_state` at the exported constant global `state` (= 16)                                                         |
+| `math.wat` → `math.wasm`, `math.wit` | W7: `add(s32,s32)->s32`, `scale(f64,f64)->f64`, `positive(s32)->option<s32>`, `safe-div(s32,s32)->result<s32,s32>`; exported `memory`                                                                                                    |
+| `imports.wat` → `imports.wasm`       | the refusal fixture: it imports `env.log`, so no program can merge it — the compiler refuses its :require-wasm clause and THE LINK would refuse the module                                                                               |
+| `wide.wat` → `wide.wasm`             | W5 G6, the scalar boundary: `id64` / `add64` / `neg64` over i64, `big` (3000000000), `huge` (2^53 + 1), `max64`, `half32(f32)->f32`, the exported i64 global `g64` (2^32); no memory, no imports — `vs/test/vs/wasm_interop_i64_test.vs` |
+| `check.wat`, `check`                 | the fixtures' own check, ValueScript not involved                                                                                                                                                                                        |
 
 `struct counter_state` (sizeof 16, alignof 8): `+0 uint32 magic` = 0x52544e43 (`"CNTR"`), `+4 int32 count`
 (mirrors `count()`), `+8 double last` (the n of the latest `inc`).

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mfm_key_eq
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:7da1e709ba1b2c68529aced8da90e456303b69feff67f264fb0dc3760a639dc2 846
-module kbody k1.body sha256:f294dd34e450a5e31dd007dddcbfa6ce25128c60744ad781d04fe4f08b876454 150 mode=k1
+module kbody k1.body sha256:fba1dcb1db935bfd1a6e4857bc590a4e03d92123292bfa5c540c5591e24bf2d7 150 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

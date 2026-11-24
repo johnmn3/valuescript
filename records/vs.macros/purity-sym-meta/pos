@@ -1,21 +1,59 @@
 == fn
 vs-pos 1 relative
-341 2 2 7 2 28
-472 2 -4 7 -4 45 vs.macros/-truthy?
-474 2 3 13 3 42
-483 2 3 5 8 14
-485 2 4 11 4 23 vs.macros/-truthy?
-1025 2 4 7 8 13
-1027 2 5 23 5 41 vs.macros/-js-get
-1186 2 5 13 5 42 vs.macros/-truthy?
-1728 2 5 9 7 61
-1736 2 -16 47 -16 69 vs.macros/-make-vector
-1873 2 -15 22 -15 44 vs.macros/-make-vector
-1880 2 -13 27 -12 173
-1894 2 -15 22 -15 44 vs.macros/-make-vector
-1895 2 7 15 7 46 vs.macros/-truthy?
-2437 2 7 11 7 60
-2450 2 5 9 7 61
-2451 2 4 7 8 13
-2457 2 -4 7 -4 45 vs.macros/-truthy?
-2463 0 0 0 0 0
+b0+11 2 2 7 2 28
+b0+29 2 -100 22 -100 30
+b0+59 2 2 7 2 28
+b0+142 2 -160 59 -160 94
+b0+144 2 3 13 3 42
+b0+150 2 3 5 8 14
+b0+152 2 4 11 4 23 vs.macros/-truthy?
+b0+296 2 -2 5 -2 15
+b0+332 2 -26 100 -26 107 vs.macros/-acc0
+b0+344 2 -11 36 -11 43 vs.macros/-acc0
+b0+357 2 -2 5 -2 15
+b0+386 2 4 11 4 23 vs.macros/-truthy?
+b0+393 2 -6 13 -6 35
+b0+595 2 4 11 4 23 vs.macros/-truthy?
+b0+677 2 -13 27 -12 173
+b0+679 2 5 23 5 41 vs.macros/-js-get
+b0+762 2 -26 86 -26 108 vs.macros/-make-vector
+b0+813 2 5 23 5 41 vs.macros/-js-get
+b0+842 2 -24 41 -23 66 vs.macros/-acc-push
+b0+855 2 5 23 5 41 vs.macros/-js-get
+b0+857 2 -16 38 -16 45 vs.macros/-acc0
+b0+869 2 5 23 5 41 vs.macros/-js-get
+b0+1015 2 5 13 5 42 vs.macros/-truthy?
+b0+1112 2 -66 49 -66 60
+b0+1117 2 5 13 5 42 vs.macros/-truthy?
+b0+1137 2 -85 28 -85 64
+b0+1149 2 5 13 5 42 vs.macros/-truthy?
+b0+1319 2 -15 59 -15 66 vs.macros/-acc0
+b0+1324 2 5 13 5 42 vs.macros/-truthy?
+b0+1373 2 -12 118 -12 140 vs.macros/-make-vector
+b0+1383 2 5 13 5 42 vs.macros/-truthy?
+b0+1513 2 -89 27 -89 47
+b0+1525 2 5 13 5 42 vs.macros/-truthy?
+b0+1542 2 5 9 7 61
+b0+1547 2 7 25 7 45 vs.macros/-js-get
+b0+1655 2 -99 26 -99 46
+b0+1680 2 7 25 7 45 vs.macros/-js-get
+b0+1804 2 -82 48 -82 69
+b0+1811 2 7 25 7 45 vs.macros/-js-get
+b0+1883 2 7 15 7 46 vs.macros/-truthy?
+b0+1885 2 -145 41 -145 69
+b0+1942 2 7 15 7 46 vs.macros/-truthy?
+b0+1950 2 -59 19 -59 35
+b0+1963 2 7 15 7 46 vs.macros/-truthy?
+b0+1980 2 -82 55 -82 66
+b0+1992 2 7 15 7 46 vs.macros/-truthy?
+b0+2090 2 -82 28 -82 110 vs.macros/-agg-head-core-ok?
+b0+2102 2 -250 27 -250 37
+b0+2107 2 -82 28 -82 110 vs.macros/-agg-head-core-ok?
+b0+2115 2 7 15 7 46 vs.macros/-truthy?
+b0+2269 2 -97 23 -97 31
+b0+2281 2 7 15 7 46 vs.macros/-truthy?
+b0+2410 2 7 11 7 60
+b0+2420 2 5 9 7 61
+b0+2421 2 -13 27 -12 173
+b0+2427 2 -160 59 -160 94
+b0+2433 0 0 0 0 0

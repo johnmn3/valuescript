@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
-339 2 1 26 1 37 vs.jit-wasm/-vnth
-948 2 -67 9 -67 18
-1020 2 1 26 1 37 vs.jit-wasm/-vnth
-1087 2 -68 3 -64 62
-1096 2 1 26 1 37 vs.jit-wasm/-vnth
-1197 0 0 0 0 0
+b0+9 2 1 26 1 37 vs.jit-wasm/-vnth
+b0+739 2 -86 64 -86 76
+b0+748 2 1 26 1 37 vs.jit-wasm/-vnth
+b0+846 0 0 0 0 0

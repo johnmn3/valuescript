@@ -2,6 +2,7 @@
 vs.core/lazy-seq-named
 vs.core/line-view-vec
 vs.core/line-view?
+vs.core/prog--vec--1
 vs.core/prog-h-iface-method
 vs.core/prog-h-reversed
 vs.core/prog-h-throwable
@@ -13,4 +14,3 @@ vs.core/rt-nil?
 vs.core/rt-sorted?
 vs.core/rt-vec?
 vs.macros/defn-core
-vs.macros/or-core

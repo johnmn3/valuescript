@@ -17,7 +17,11 @@ vs.jit-wasm/symref-const-machine-type
 vs.jit-wasm/symref-fnidx
 vs.jit-wasm/uni-flag
 vs.jit-wasm/w1-emit-interned
+vs.jit-wasm/w5-aget?
+vs.jit-wasm/w5-aset?
 vs.jit-wasm/w5-canon-box
+vs.jit-wasm/w5-emit-aget
+vs.jit-wasm/w5-emit-aset
 vs.jit-wasm/w5-emit-box-local
 vs.jit-wasm/w5-emit-call-ah
 vs.jit-wasm/w5-emit-do-value

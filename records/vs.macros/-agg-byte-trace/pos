@@ -1,0 +1,23 @@
+== fn
+vs-pos 1 relative
+b0+19 2 2 7 2 23 vs.macros/byterow-trace?
+b0+131 2 -15 58 -15 71 vs.macros/-sym
+b0+219 2 2 7 2 23 vs.macros/byterow-trace?
+b0+243 2 -7 92 -7 130
+b0+247 2 2 7 2 23 vs.macros/byterow-trace?
+b0+327 2 -21 75 -21 85 vs.macros/-sym
+b0+335 2 2 7 2 23 vs.macros/byterow-trace?
+b0+566 2 -16 57 -16 70 vs.macros/-sym
+b0+573 2 2 7 2 23 vs.macros/byterow-trace?
+b0+634 2 2 3 4 10
+b0+636 2 3 13 3 24 vs.macros/-sym
+b0+646 2 -17 25 -15 88 vs.macros/-list3
+b0+648 2 3 33 3 54 vs.macros/-core-sym
+b0+656 2 3 25 3 73 vs.macros/-list4
+b0+878 2 -7 105 -7 129 vs.macros/-list3
+b0+884 2 3 25 3 73 vs.macros/-list4
+b0+1059 2 -17 25 -15 88 vs.macros/-list3
+b0+1296 2 -4 88 -4 112
+b0+1305 2 -17 25 -15 88 vs.macros/-list3
+b0+1456 2 2 3 4 10
+b0+1460 0 0 0 0 0

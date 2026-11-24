@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/fflrmain
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:42792679b2e10937ff8dd2a96f7414915cad434e269d94ba8b4a93343104bb37 88
+module kbody k1.body sha256:4c2ce3c86cccc90f58b40c0a18d7e4641e97a0ee6385c0cc29b9ac51f32e2dfd 5 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.core/rt-floor-main"
+layout kernel
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

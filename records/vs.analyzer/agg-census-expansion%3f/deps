@@ -1,0 +1,16 @@
+>
+deref
+form-count
+form-list?
+form-nth
+nil?
+reader-symbol-name
+reader-symbol?
+str
+vs.analyzer-scope/nsc-name
+vs.analyzer/agg-defn-expansion?
+vs.analyzer/agg-defs
+vs.analyzer/f6-direct-def-ent
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.macros/defn-core

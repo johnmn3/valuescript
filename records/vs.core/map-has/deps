@@ -1,4 +1,6 @@
 =
 vs.core/__vs-amContains
 vs.core/hash-map-has-arm
+vs.core/prog-h-tuple?
+vs.core/rt-coll-map-has?
 vs.macros/defn-core

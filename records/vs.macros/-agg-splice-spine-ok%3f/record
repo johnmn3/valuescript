@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-splice-spine-ok?
 source src/vs/macros.vs
 span sha256:7816b408d64db3f4d7fc30e6508f042ce770e16acdc88342974756ced8602c24 960
-order 507
 module fn fn.wasm sha256:2b1e24f37e5690d4bc9eb834ef55833f0c452486234f81764949f729fc7536cc 6468 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"
@@ -22,4 +21,4 @@ inline vs.macros/-agg-sym-meta
 inline vs.macros/-truthy?
 inline vs.macros/-val-eq
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

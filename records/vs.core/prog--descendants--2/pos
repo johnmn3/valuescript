@@ -1,10 +1,12 @@
 == fn
 vs-pos 1 relative
-341 2 2 7 2 31 vs.core/prog-h-hier-class?
-648 2 2 3 4 61
-650 2 3 12 3 107
-667 2 2 3 4 61
-675 2 4 23 4 59 vs.core/prog-h-hier-get
-712 2 4 5 4 60 vs.core/prog-h-not-empty
-918 2 2 3 4 61
-919 0 0 0 0 0
+b0+11 2 2 7 2 31 vs.core/prog-h-hier-class?
+b0+143 2 -60 65 -60 77
+b0+155 2 2 7 2 31 vs.core/prog-h-hier-class?
+b0+297 2 2 3 4 61
+b0+299 2 3 12 3 107
+b0+307 2 2 3 4 61
+b0+312 2 4 23 4 59 vs.core/prog-h-hier-get
+b0+334 2 4 5 4 60 vs.core/prog-h-not-empty
+b0+528 2 2 3 4 61
+b0+529 0 0 0 0 0

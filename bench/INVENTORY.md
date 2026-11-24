@@ -33,7 +33,7 @@ live inventory, that section is the audit trail.
   driver and skipping it makes the bench unrunnable.
 
 Status reflects **whether the script can be invoked**, not
-whether the *numbers it produces* meet expectations. Number
+whether the _numbers it produces_ meet expectations. Number
 plausibility is Phase B's job.
 
 ## Reference baselines used
@@ -41,55 +41,55 @@ plausibility is Phase B's job.
 For each bench category, the published / external reference point
 the high-water-mark wants to track against:
 
-| Category                  | Reference baseline                                                  |
-|---------------------------|---------------------------------------------------------------------|
-| 1brc, 1B rows             | Java reference ~1–2 s · Rust optimized ~1–3 s · JVM Clojure ~80 s   |
-| 1brc, ≤100 M rows         | Node naive `baseline.js` (in-tree) — establishes the floor         |
-| plb2 (matmul/nqueen/sudoku/bedcov) | plb2 vanilla JavaScript reference (in-tree alongside `.vs`) |
-| kostya (json/primes/...)  | kostya/benchmarks Xeon E-2236 results, normalized via stock JS local |
-| languages                 | bddicken/languages — Babashka, Python 3.12, Ruby 3.3                 |
-| router                    | ruuter `BENCHMARKS.md` — JVM ~9.8M, CLJS ~1.3M, BB ~1.1M, Jank ~962K |
-| slab allocator            | self-baseline; track ops/sec across commits (no external reference)  |
-| cross-runtime startup     | bb ~10–20 ms, nbb ~200–500 ms, squint ~50–100 ms, clj cold ~1–3 s   |
+| Category                           | Reference baseline                                                   |
+| ---------------------------------- | -------------------------------------------------------------------- |
+| 1brc, 1B rows                      | Java reference ~1–2 s · Rust optimized ~1–3 s · JVM Clojure ~80 s    |
+| 1brc, ≤100 M rows                  | Node naive `baseline.js` (in-tree) — establishes the floor           |
+| plb2 (matmul/nqueen/sudoku/bedcov) | plb2 vanilla JavaScript reference (in-tree alongside `.vs`)          |
+| kostya (json/primes/...)           | kostya/benchmarks Xeon E-2236 results, normalized via stock JS local |
+| languages                          | bddicken/languages — Babashka, Python 3.12, Ruby 3.3                 |
+| router                             | ruuter `BENCHMARKS.md` — JVM ~9.8M, CLJS ~1.3M, BB ~1.1M, Jank ~962K |
+| slab allocator                     | self-baseline; track ops/sec across commits (no external reference)  |
+| cross-runtime startup              | bb ~10–20 ms, nbb ~200–500 ms, squint ~50–100 ms, clj cold ~1–3 s    |
 
 All wall-clock numbers are CPU-relative; see `HIGH_WATER.json`
 metadata for the assumed environment fingerprint.
 
 ## Top-level harness + helpers
 
-| File                        | Purpose                                                                | Driver  | Status      | Baseline       |
-|-----------------------------|------------------------------------------------------------------------|---------|-------------|----------------|
-| `harness.js`                | Lightweight library: warmup + measured iters, hrtime ns precision     | library | ✓           | self           |
-| `_tier_opts.js`             | Helper: `VS_TIER` env knob (flat / heap / tiered) for slab tier mode  | library | ✓           | n/a            |
-| `programs.js`               | Clojure source strings shared by `cross_runtime.js`                   | library | ✓           | n/a            |
-| `run.mjs`                   | Phase C: regression-detection runner. `run / check / seed / threshold-set / list` over `HIGH_WATER.json` | node | ✓ | self (harness) |
+| File            | Purpose                                                                                                  | Driver  | Status | Baseline       |
+| --------------- | -------------------------------------------------------------------------------------------------------- | ------- | ------ | -------------- |
+| `harness.js`    | Lightweight library: warmup + measured iters, hrtime ns precision                                        | library | ✓      | self           |
+| `_tier_opts.js` | Helper: `VS_TIER` env knob (flat / heap / tiered) for slab tier mode                                     | library | ✓      | n/a            |
+| `programs.js`   | Clojure source strings shared by `cross_runtime.js`                                                      | library | ✓      | n/a            |
+| `run.mjs`       | Phase C: regression-detection runner. `run / check / seed / threshold-set / list` over `HIGH_WATER.json` | node    | ✓      | self (harness) |
 
 These are not benches. They are dependencies — `bench/run.mjs`
 imports `harness.js`'s API.
 
 ## Top-level benches
 
-| File                          | Purpose                                                                          | Driver | Status                              | Baseline ref            |
-|-------------------------------|----------------------------------------------------------------------------------|--------|-------------------------------------|-------------------------|
-| `baremetal_compare.js`        | router_bench.vs through baremetal vs full-runtime mode                          | node   | ✓                                   | self (modes A/B)        |
-| `bench_vs_compare.mjs`        | Drives `bench_vs_surface.mjs` under both vs/js + vs/wasm backends sequentially  | node   | ✓                                   | self (cross-backend)    |
-| `bench_vs_surface.mjs`        | Same V.* surface API across vs/js + vs/wasm; flips via `VS_USE_KERNEL_SLAB=1`   | node   | ✓                                   | self (cross-backend)    |
-| `calibrate_gas.js`            | Per-builtin gas calibration: ns/gas across HAMT/vector/list ops                 | node   | ✓                                   | self                    |
-| `cross_runtime.js`            | Cross-runtime startup + eval shootout (ValueScript vs bb/nbb/squint/clj)            | node   | needs-runtime (`bb` ✓; nbb/squint missing) | bb ~15ms, clj ~1–3s |
-| `mem_access_bench.js`         | SAB vs mmap vs ArrayBuffer read/write/CAS/contention costs                      | node   | ✓                                   | self                    |
-| `micro.js`                    | Internal microbench suite: collection ops + reduce/map/filter/atom ops          | node   | ✓                                   | self                    |
-| `persistence.js`              | Cold vs warm mmap-slab startup; key VS differentiator                           | node   | ✓                                   | self (cold/warm ratio)  |
-| `sandbox_fast.js`             | Like `sandbox_nocrypt.js` but with baremetal runtime (cached `$ns`)             | node   | ✓                                   | self                    |
-| `sandbox_nocrypt.js`          | router_bench.vs with normal proxy, slab encryption disabled                     | node   | ✓                                   | self                    |
-| `shared_mem_inject.js`        | Spike: SAB-backed `WebAssembly.Memory` injected into stock quickjs-emscripten   | node   | probe-only                          | n/a                     |
-| `shared_mem_real.js`          | Real custom QuickJS WASM build with imported SAB memory                         | node   | ✓ (needs `wasm-build/dist/quickjs-shared.js` — present) | self            |
-| `shared_mem_spike.js`         | Spike: bulk-copy slab into QJS arraybuffer vs bridge-call reads                 | node   | probe-only                          | n/a                     |
-| `slab_contention_bench.js`    | Multi-worker SAB contention via atom shared-data flow                           | node   | ✓                                   | self                    |
-| `slab_types_bench.js`         | Native JS vs SlabObject vs SlabStruct vs Eve vs SlabArray/Map/Set (read/write) | node   | ✓                                   | self (5+ lanes)         |
-| `startup_breakdown.js`        | Detailed phase-by-phase startup timing (import, init, slab, IR, JIT)            | node   | ✓                                   | self                    |
-| `startup_profile.js`          | Hierarchical startup profile with percentage bars, SAB + mmap variants          | node   | ✓                                   | self                    |
-| `router_bench.vs`             | The router workload: 5 / 52 / 202 routes, ops/sec                               | vs-cli | ✓                                   | ruuter (JVM ~9.8M ops/s) |
-| `run_all.sh`                  | Convenience wrapper to run a curated subset                                     | bash   | ✓                                   | n/a                     |
+| File                       | Purpose                                                                        | Driver | Status                                                  | Baseline ref             |
+| -------------------------- | ------------------------------------------------------------------------------ | ------ | ------------------------------------------------------- | ------------------------ |
+| `baremetal_compare.js`     | router_bench.vs through baremetal vs full-runtime mode                         | node   | ✓                                                       | self (modes A/B)         |
+| `bench_vs_compare.mjs`     | Drives `bench_vs_surface.mjs` under both vs/js + vs/wasm backends sequentially | node   | ✓                                                       | self (cross-backend)     |
+| `bench_vs_surface.mjs`     | Same V.* surface API across vs/js + vs/wasm; flips via `VS_USE_KERNEL_SLAB=1`  | node   | ✓                                                       | self (cross-backend)     |
+| `calibrate_gas.js`         | Per-builtin gas calibration: ns/gas across HAMT/vector/list ops                | node   | ✓                                                       | self                     |
+| `cross_runtime.js`         | Cross-runtime startup + eval shootout (ValueScript vs bb/nbb/squint/clj)       | node   | needs-runtime (`bb` ✓; nbb/squint missing)              | bb ~15ms, clj ~1–3s      |
+| `mem_access_bench.js`      | SAB vs mmap vs ArrayBuffer read/write/CAS/contention costs                     | node   | ✓                                                       | self                     |
+| `micro.js`                 | Internal microbench suite: collection ops + reduce/map/filter/atom ops         | node   | ✓                                                       | self                     |
+| `persistence.js`           | Cold vs warm mmap-slab startup; key VS differentiator                          | node   | ✓                                                       | self (cold/warm ratio)   |
+| `sandbox_fast.js`          | Like `sandbox_nocrypt.js` but with baremetal runtime (cached `$ns`)            | node   | ✓                                                       | self                     |
+| `sandbox_nocrypt.js`       | router_bench.vs with normal proxy, slab encryption disabled                    | node   | ✓                                                       | self                     |
+| `shared_mem_inject.js`     | Spike: SAB-backed `WebAssembly.Memory` injected into stock quickjs-emscripten  | node   | probe-only                                              | n/a                      |
+| `shared_mem_real.js`       | Real custom QuickJS WASM build with imported SAB memory                        | node   | ✓ (needs `wasm-build/dist/quickjs-shared.js` — present) | self                     |
+| `shared_mem_spike.js`      | Spike: bulk-copy slab into QJS arraybuffer vs bridge-call reads                | node   | probe-only                                              | n/a                      |
+| `slab_contention_bench.js` | Multi-worker SAB contention via atom shared-data flow                          | node   | ✓                                                       | self                     |
+| `slab_types_bench.js`      | Native JS vs SlabObject vs SlabStruct vs Eve vs SlabArray/Map/Set (read/write) | node   | ✓                                                       | self (5+ lanes)          |
+| `startup_breakdown.js`     | Detailed phase-by-phase startup timing (import, init, slab, IR, JIT)           | node   | ✓                                                       | self                     |
+| `startup_profile.js`       | Hierarchical startup profile with percentage bars, SAB + mmap variants         | node   | ✓                                                       | self                     |
+| `router_bench.vs`          | The router workload: 5 / 52 / 202 routes, ops/sec                              | vs-cli | ✓                                                       | ruuter (JVM ~9.8M ops/s) |
+| `run_all.sh`               | Convenience wrapper to run a curated subset                                    | bash   | ✓                                                       | n/a                      |
 
 **Probe-only** = exploratory/spike, not a perf bench.
 Excluded from `bench/run.mjs` regression watch.
@@ -113,29 +113,29 @@ deterministic when seeded; it isn't seeded today (see decision
 point — to be locked down by Phase B if seeding is needed for
 reproducibility).
 
-| File                          | Purpose                                                                | Driver  | Status                | Baseline ref                       |
-|-------------------------------|------------------------------------------------------------------------|---------|-----------------------|------------------------------------|
-| `generate.js`                 | Generator: Wikipedia-derived station list, normal-distribution temps  | node    | ✓                     | n/a (data tool)                    |
-| `stations.js`                 | 413 station names + mean temps                                        | library | ✓                     | n/a                                |
-| `reference.js`                | Provably correct, intentionally slow `split('\n') + parseFloat`        | node    | needs-data            | n/a (correctness oracle)           |
-| `baseline.js`                 | Naive single-thread JS Map; readFileSync + byte-walk                   | node    | needs-data            | self (the floor)                   |
-| `parallel.js`                 | Worker-thread parallel mmap; one Map per worker, merge in main         | node    | needs-data            | self (the parallel JS work)        |
-| `parallel_fast.js`            | Optimized parallel: open-addressing table, byte-only hashing           | node    | needs-data            | self (Node parallel ceiling)       |
-| `parallel_swar.js`            | parallel_fast + SWAR semicolon detection + branchless temp parse       | node    | needs-data            | self (Node parallel SOTA)          |
-| `auto_1brc.vs`                | VS idiomatic Clojure (->> map filter reduce); auto-transducify         | vs-cli  | needs-data            | matches `baseline.js`              |
-| `solution.vs`                 | VS flat hash-table via deftype + typed-array (sequential)              | vs-cli  | needs-data            | self (VS sequential)               |
-| `solution_parallel.vs`        | VS thread-future, JS arrays for hash table (workers don't carry deftype) | vs-cli | needs-data            | self (VS parallel v0)              |
-| `solution_slab.vs`            | VS slab-native: deftype + typed-array hash table, int-array sums      | vs-cli  | needs-data            | self (VS parallel v1)              |
-| `bench_parallel.vs`           | VS parallel — configurable worker count, JS-array hash table          | vs-cli  | needs-data            | self                               |
-| `bench_parallel_v1.vs`        | VS parallel — early v of `bench_parallel.vs` with `v/int-array` sums  | vs-cli  | needs-data            | self                               |
-| `bench_parallel_v2.vs`        | VS parallel — deftype Slot, typed-array table, hydrate from slab      | vs-cli  | needs-data            | self                               |
-| `bench_parallel_slab.vs`      | VS parallel — full slab variant of bench_parallel_v2                  | vs-cli  | needs-data            | self                               |
-| `bench_xduce.vs`              | VS transducer fold — chunked seq of [name temp] → reduce into transient | vs-cli | needs-data            | self                               |
-| `xduce_st.vs`                 | Single-thread transducer fold                                          | vs-cli  | needs-data            | self                               |
-| `xduce_par.vs`                | Parallel transducer via thread-pmap                                    | vs-cli  | needs-data            | self                               |
-| `test_future.vs`              | Smoke test for `thread-future`                                         | vs-cli  | probe-only            | n/a                                |
-| `test_parallel_simple.vs`     | Smoke test for parallel chunk processing                               | vs-cli  | probe-only            | n/a                                |
-| `test_parallel_2w.vs`         | Smoke test: 2 workers, smaller-scale validation                        | vs-cli  | probe-only            | n/a                                |
+| File                      | Purpose                                                                  | Driver  | Status     | Baseline ref                 |
+| ------------------------- | ------------------------------------------------------------------------ | ------- | ---------- | ---------------------------- |
+| `generate.js`             | Generator: Wikipedia-derived station list, normal-distribution temps     | node    | ✓          | n/a (data tool)              |
+| `stations.js`             | 413 station names + mean temps                                           | library | ✓          | n/a                          |
+| `reference.js`            | Provably correct, intentionally slow `split('\n') + parseFloat`          | node    | needs-data | n/a (correctness oracle)     |
+| `baseline.js`             | Naive single-thread JS Map; readFileSync + byte-walk                     | node    | needs-data | self (the floor)             |
+| `parallel.js`             | Worker-thread parallel mmap; one Map per worker, merge in main           | node    | needs-data | self (the parallel JS work)  |
+| `parallel_fast.js`        | Optimized parallel: open-addressing table, byte-only hashing             | node    | needs-data | self (Node parallel ceiling) |
+| `parallel_swar.js`        | parallel_fast + SWAR semicolon detection + branchless temp parse         | node    | needs-data | self (Node parallel SOTA)    |
+| `auto_1brc.vs`            | VS idiomatic Clojure (->> map filter reduce); auto-transducify           | vs-cli  | needs-data | matches `baseline.js`        |
+| `solution.vs`             | VS flat hash-table via deftype + typed-array (sequential)                | vs-cli  | needs-data | self (VS sequential)         |
+| `solution_parallel.vs`    | VS thread-future, JS arrays for hash table (workers don't carry deftype) | vs-cli  | needs-data | self (VS parallel v0)        |
+| `solution_slab.vs`        | VS slab-native: deftype + typed-array hash table, int-array sums         | vs-cli  | needs-data | self (VS parallel v1)        |
+| `bench_parallel.vs`       | VS parallel — configurable worker count, JS-array hash table             | vs-cli  | needs-data | self                         |
+| `bench_parallel_v1.vs`    | VS parallel — early v of `bench_parallel.vs` with `v/int-array` sums     | vs-cli  | needs-data | self                         |
+| `bench_parallel_v2.vs`    | VS parallel — deftype Slot, typed-array table, hydrate from slab         | vs-cli  | needs-data | self                         |
+| `bench_parallel_slab.vs`  | VS parallel — full slab variant of bench_parallel_v2                     | vs-cli  | needs-data | self                         |
+| `bench_xduce.vs`          | VS transducer fold — chunked seq of [name temp] → reduce into transient  | vs-cli  | needs-data | self                         |
+| `xduce_st.vs`             | Single-thread transducer fold                                            | vs-cli  | needs-data | self                         |
+| `xduce_par.vs`            | Parallel transducer via thread-pmap                                      | vs-cli  | needs-data | self                         |
+| `test_future.vs`          | Smoke test for `thread-future`                                           | vs-cli  | probe-only | n/a                          |
+| `test_parallel_simple.vs` | Smoke test for parallel chunk processing                                 | vs-cli  | probe-only | n/a                          |
+| `test_parallel_2w.vs`     | Smoke test: 2 workers, smaller-scale validation                          | vs-cli  | probe-only | n/a                          |
 
 **Phase B's must-runs at 1M / 10M / 100M / 1B:**
 `baseline.js`, `auto_1brc.vs`, `parallel_fast.js`, `bench_parallel.vs`.
@@ -153,14 +153,14 @@ is `plb2/src/javascript/<name>.js` upstream — `bench/plb2/run.sh`
 runs both Node vanilla + ValueScript variants and reports wall-clock
 side-by-side.
 
-| File                  | Purpose                                                       | Driver  | Status     | Baseline ref                                |
-|-----------------------|---------------------------------------------------------------|---------|------------|---------------------------------------------|
-| `matmul.vs`           | 1500×1500 Float64 matmul; row-major flat layout              | vs-cli  | ✓          | plb2 vanilla JS reference                   |
-| `nqueen.vs`           | N-Queens with bitwise backtracking                            | vs-cli  | ✓          | plb2 vanilla JS reference                   |
-| `sudoku.vs`           | Hard-puzzle Kudoku exact-cover                                | vs-cli  | ✓          | plb2 vanilla JS reference                   |
-| `bedcov.vs`           | Implicit interval tree; overlap + coverage on int arrays     | vs-cli  | ✓          | plb2 vanilla JS reference                   |
-| `auto_bench.vs`       | `->> vs x>> vs auto>>` — auto-transducify vs explicit        | vs-cli  | ✓          | self (3 lanes)                              |
-| `run.sh`              | Driver: runs Node vanilla + VS, prints side-by-side          | bash    | ✓          | n/a                                         |
+| File            | Purpose                                                  | Driver | Status | Baseline ref              |
+| --------------- | -------------------------------------------------------- | ------ | ------ | ------------------------- |
+| `matmul.vs`     | 1500×1500 Float64 matmul; row-major flat layout          | vs-cli | ✓      | plb2 vanilla JS reference |
+| `nqueen.vs`     | N-Queens with bitwise backtracking                       | vs-cli | ✓      | plb2 vanilla JS reference |
+| `sudoku.vs`     | Hard-puzzle Kudoku exact-cover                           | vs-cli | ✓      | plb2 vanilla JS reference |
+| `bedcov.vs`     | Implicit interval tree; overlap + coverage on int arrays | vs-cli | ✓      | plb2 vanilla JS reference |
+| `auto_bench.vs` | `->> vs x>> vs auto>>` — auto-transducify vs explicit    | vs-cli | ✓      | self (3 lanes)            |
+| `run.sh`        | Driver: runs Node vanilla + VS, prints side-by-side      | bash   | ✓      | n/a                       |
 
 **Standard input sizes** (locked in by the .vs source):
 matmul=1500, nqueen=15, sudoku=24-puzzle batch, bedcov=N=1M intervals.
@@ -174,20 +174,20 @@ E-2236 results from upstream.
 **Generating input data:**
 
 ```bash
-node bench/kostya/generate_data.js   # writes /tmp/1.json (~115 MB)
+node bench/kostya/generate_data.js   # writes /tmp/1.json (63.2 MB as generated 2026-11-20; the "~115 MB" figure in older docs describes the Ruby generator's formatting)
 ```
 
-| File                  | Purpose                                                              | Driver  | Status                          | Baseline ref           |
-|-----------------------|----------------------------------------------------------------------|---------|---------------------------------|------------------------|
-| `generate_data.js`    | Produces /tmp/1.json — 524,288 coord objects                         | node    | ✓                               | n/a (data tool)        |
-| `base64.js`           | Encode + decode a 128 KB buffer × 8192 iters via Node Buffer        | node    | ✓                               | upstream stock JS      |
-| `brainfuck.js`        | Brainfuck interpreter, Int32Array tape (uses `bench/kostya/data/bench.b`) | node | ✓                               | upstream stock JS      |
-| `json.js`             | Parse + aggregate 524,288 objects in heap / slab / typed modes       | node    | needs-data                      | upstream stock JS      |
-| `matmul.js`           | NxN Float64 matmul; flat row-major Float64Array                      | node    | ✓                               | upstream stock JS      |
-| `primes.js`           | Atkin sieve to 5,000,000 + trie of decimal reprs                    | node    | ✓                               | upstream stock JS      |
-| `compare.js`          | Generates ecosystem comparison vs upstream reference                 | node    | needs-data (json), runs the lot | upstream Xeon E-2236   |
-| `run_all.js`          | Standalone runner; wall-clock + peak RSS per bench                  | node    | needs-data (json) for json mode | n/a (driver)           |
-| `data/bench.b`        | Brainfuck source program input                                       | data    | ✓ (in tree)                     | n/a                    |
+| File               | Purpose                                                                   | Driver | Status                          | Baseline ref         |
+| ------------------ | ------------------------------------------------------------------------- | ------ | ------------------------------- | -------------------- |
+| `generate_data.js` | Produces /tmp/1.json — 524,288 coord objects                              | node   | ✓                               | n/a (data tool)      |
+| `base64.js`        | Encode + decode a 128 KB buffer × 8192 iters via Node Buffer              | node   | ✓                               | upstream stock JS    |
+| `brainfuck.js`     | Brainfuck interpreter, Int32Array tape (uses `bench/kostya/data/bench.b`) | node   | ✓                               | upstream stock JS    |
+| `json.js`          | Parse + aggregate 524,288 objects in heap / slab / typed modes            | node   | needs-data                      | upstream stock JS    |
+| `matmul.js`        | NxN Float64 matmul; flat row-major Float64Array                           | node   | ✓                               | upstream stock JS    |
+| `primes.js`        | Atkin sieve to 5,000,000 + trie of decimal reprs                          | node   | ✓                               | upstream stock JS    |
+| `compare.js`       | Generates ecosystem comparison vs upstream reference                      | node   | needs-data (json), runs the lot | upstream Xeon E-2236 |
+| `run_all.js`       | Standalone runner; wall-clock + peak RSS per bench                        | node   | needs-data (json) for json mode | n/a (driver)         |
+| `data/bench.b`     | Brainfuck source program input                                            | data   | ✓ (in tree)                     | n/a                  |
 
 **Honest note** (per `kostya/json.js` docstring): the slab mode of
 the json bench is currently ~100× slower than heap mode due to per-
@@ -196,17 +196,28 @@ target, not a regression. RESULTS will record both heap + slab
 numbers; HIGH_WATER tracks the heap path as the canonical ValueScript
 entry and the slab path as a separate watch line.
 
+**Restoration note (2026-11-20, lane bench/language-suites-port):**
+`json.js` and `primes.js` were missing from this tree (and from the
+atom.broker checkout) although this inventory listed them. Restored
+byte-for-byte from atom.broker history (last live at bb18e8e35088,
+2026-09-11; deleted 2026-10-03 in ba91dce910ea "retire the JS-host
+modules"), with one port: their slab modes imported the retired
+JS-host boot artifacts, so the substrate import is now lazy and slab
+mode reports the retirement instead of crashing at load. Heap/typed
+modes run and verify (see RESULTS-2026-11-20.md). Slab modes of both
+files are BLOCKED on the retired substrate (STATUS.md finding F1).
+
 ## bench/slab/ — Structured allocator microbenches
 
 Internal slab allocator throughput. No external reference — these
 are self-baseline (track ops/sec across commits).
 
-| File                       | Purpose                                                                | Driver | Status | Baseline ref         |
-|----------------------------|------------------------------------------------------------------------|--------|--------|----------------------|
-| `bench_alloc_single.js`    | Single-thread alloc/free hot loop on a plain-SAB structured slab     | node   | ✓      | self                 |
-| `bench_alloc_mixed.js`     | Mixed-size alloc/free 60/40 across the 16 size classes               | node   | ✓      | self                 |
-| `bench_sio_read.js`        | sio2ReadI32 zero-allocation hot path on pre-built BlockAddr           | node   | ✓      | self                 |
-| `bench_all.js`             | Driver: runs all three sequentially                                  | node   | ✓      | n/a                  |
+| File                    | Purpose                                                          | Driver | Status | Baseline ref |
+| ----------------------- | ---------------------------------------------------------------- | ------ | ------ | ------------ |
+| `bench_alloc_single.js` | Single-thread alloc/free hot loop on a plain-SAB structured slab | node   | ✓      | self         |
+| `bench_alloc_mixed.js`  | Mixed-size alloc/free 60/40 across the 16 size classes           | node   | ✓      | self         |
+| `bench_sio_read.js`     | sio2ReadI32 zero-allocation hot path on pre-built BlockAddr      | node   | ✓      | self         |
+| `bench_all.js`          | Driver: runs all three sequentially                              | node   | ✓      | n/a          |
 
 These run quickly (≤30 s each at default sizes), so they're CI-fast-path
 candidates for Phase D.
@@ -217,27 +228,27 @@ Cross-language benchmarks vs Babashka, Python 3.12, Ruby 3.3.
 Already-published RESULTS.md numbers are reproduced here for
 context (Linux x86_64, Node v24.14.1):
 
-| Bench         | ValueScript ms | Python 3.12 | Ruby 3.3 | Babashka  |
-|---------------|-----------:|------------:|---------:|----------:|
-| Fibonacci(37) |        260 |       2,531 |    2,153 |    12,570 |
-| Loops 10k×10k |        262 |       5,031 |    5,586 |     8,328 |
-| Levenshtein   |        668 |      11,024 |    5,881 |    44,910 |
+| Bench         | ValueScript ms | Python 3.12 | Ruby 3.3 | Babashka |
+| ------------- | -------------: | ----------: | -------: | -------: |
+| Fibonacci(37) |            260 |       2,531 |    2,153 |   12,570 |
+| Loops 10k×10k |            262 |       5,031 |    5,586 |    8,328 |
+| Levenshtein   |            668 |      11,024 |    5,881 |   44,910 |
 
 `compare.sh` and `run.sh` need an external `bddicken/languages`
 checkout (commonly `/tmp/languages` or `../languages`).
 
-| File              | Purpose                                                              | Driver | Status                                    | Baseline ref                |
-|-------------------|----------------------------------------------------------------------|--------|-------------------------------------------|-----------------------------|
-| `fibonacci.clj`   | fib(37) recursive                                                    | vs-cli | ✓                                         | bddicken Python 3.12 / Ruby |
-| `loops.clj`       | 10k × 10k array mutation with random offset                          | vs-cli | ✓                                         | bddicken Python / Ruby      |
-| `levenshtein.clj` | Wagner-Fischer pairwise edit distance over 71-word list             | vs-cli | ✓                                         | bddicken Python / Ruby      |
-| `hello_world.clj` | Startup floor                                                        | vs-cli | ✓                                         | self                        |
-| `benchmark.clj`   | Shared harness: `bench-run` measures iters in N ms                  | library| ✓                                         | n/a                         |
-| `compare.sh`      | Drives ValueScript vs bb / Python / Ruby                                 | bash   | needs-checkout (`bddicken/languages`)    | n/a (driver)                |
-| `run.sh`          | Drives ValueScript alone via the bddicken harness                        | bash   | needs-checkout                            | n/a (driver)                |
-| `setup.sh`        | Installs ValueScript entries into a bddicken/languages checkout          | bash   | needs-checkout                            | n/a (driver)                |
-| `RESULTS.md`      | Published numbers (last updated pre-#21.12)                          | doc    | ✓                                         | n/a                         |
-| `ANALYSIS.md`     | V8-profile-based explanation of why ValueScript is slower than Python    | doc    | ✓                                         | n/a                         |
+| File              | Purpose                                                               | Driver  | Status                                | Baseline ref                |
+| ----------------- | --------------------------------------------------------------------- | ------- | ------------------------------------- | --------------------------- |
+| `fibonacci.clj`   | fib(37) recursive                                                     | vs-cli  | ✓                                     | bddicken Python 3.12 / Ruby |
+| `loops.clj`       | 10k × 10k array mutation with random offset                           | vs-cli  | ✓                                     | bddicken Python / Ruby      |
+| `levenshtein.clj` | Wagner-Fischer pairwise edit distance over 71-word list               | vs-cli  | ✓                                     | bddicken Python / Ruby      |
+| `hello_world.clj` | Startup floor                                                         | vs-cli  | ✓                                     | self                        |
+| `benchmark.clj`   | Shared harness: `bench-run` measures iters in N ms                    | library | ✓                                     | n/a                         |
+| `compare.sh`      | Drives ValueScript vs bb / Python / Ruby                              | bash    | needs-checkout (`bddicken/languages`) | n/a (driver)                |
+| `run.sh`          | Drives ValueScript alone via the bddicken harness                     | bash    | needs-checkout                        | n/a (driver)                |
+| `setup.sh`        | Installs ValueScript entries into a bddicken/languages checkout       | bash    | needs-checkout                        | n/a (driver)                |
+| `RESULTS.md`      | Published numbers (last updated pre-#21.12)                           | doc     | ✓                                     | n/a                         |
+| `ANALYSIS.md`     | V8-profile-based explanation of why ValueScript is slower than Python | doc     | ✓                                     | n/a                         |
 
 ## test/ — bench-related tests already in tree
 
@@ -245,13 +256,13 @@ These are the existing perf gates / bench tests; Phase A doesn't
 touch them, but lists them so the close-out tracking knows what's
 already counted in the kernel test gate.
 
-| File                              | Purpose                                                               |
-|-----------------------------------|-----------------------------------------------------------------------|
+| File                                   | Purpose                                                          |
+| -------------------------------------- | ---------------------------------------------------------------- |
 | `test/bench/alloc_throughput_bench.js` | Slab alloc throughput gate                                       |
 | `test/bench/cloud_contention_test.js`  | Multi-worker cloud contention                                    |
-| `test/jit_perf_gate.vs`           | JIT correctness + perf gate                                          |
-| `test/kernel_arity_bench.mjs`     | Per-call FN_CALL dispatch latency (Plan #21.2 Phase F follow-up)     |
-| `test/kernel_pool_pmap_bench.mjs` | Pool pmap throughput                                                  |
+| `test/jit_perf_gate.vs`                | JIT correctness + perf gate                                      |
+| `test/kernel_arity_bench.mjs`          | Per-call FN_CALL dispatch latency (Plan #21.2 Phase F follow-up) |
+| `test/kernel_pool_pmap_bench.mjs`      | Pool pmap throughput                                             |
 
 ## Removed since survey
 
@@ -260,17 +271,17 @@ Recorded 2026-07-28 by the step-6 wave-1 residuals sweep. Every row
 was verified missing on disk, then attributed with
 `git log --diff-filter=D -1 --format='%h %ad %s' --date=short -- <path>`.
 
-| File (was listed in)             | Deleted by  | Date       | Deleting commit's subject                             |
-|----------------------------------|-------------|------------|-------------------------------------------------------|
+| File (was listed in)                            | Deleted by | Date       | Deleting commit's subject                                              |
+| ----------------------------------------------- | ---------- | ---------- | ---------------------------------------------------------------------- |
 | `full_slab_reader_bench.js` (top-level benches) | `3451e263` | 2026-07-28 | sandbox tranche-B: delete the dead QuickJS sandbox chain (1,691 lines) |
 | `router_bench_sandbox.js` (top-level benches)   | `3451e263` | 2026-07-28 | sandbox tranche-B: delete the dead QuickJS sandbox chain (1,691 lines) |
 | `sandbox_bench.js` (top-level benches)          | `3451e263` | 2026-07-28 | sandbox tranche-B: delete the dead QuickJS sandbox chain (1,691 lines) |
 | `sandbox_comparison.js` (top-level benches)     | `3451e263` | 2026-07-28 | sandbox tranche-B: delete the dead QuickJS sandbox chain (1,691 lines) |
-| `sandbox_shared_mem.js` (top-level benches)     | `4d7185ee` | 2026-07-28 | step-6 wave-1 sandbox-tranche-A (2/2)                 |
-| `slab_reader_bench.js` (top-level benches)      | `4d7185ee` | 2026-07-28 | step-6 wave-1 sandbox-tranche-A (2/2)                 |
-| `test/bench/cloud_large_scale_test.js` (test/)  | `338b8f43` | 2026-07-24 | Z6-a: retire test-only net/stdlib surface             |
-| `shared_mem_inject.js` (top-level benches)      | `d89ee972` | 2026-10-19 | vs-js-purge: remove the two dead QuickJS bench spikes |
-| `shared_mem_spike.js` (top-level benches)       | `d89ee972` | 2026-10-19 | vs-js-purge: remove the two dead QuickJS bench spikes |
+| `sandbox_shared_mem.js` (top-level benches)     | `4d7185ee` | 2026-07-28 | step-6 wave-1 sandbox-tranche-A (2/2)                                  |
+| `slab_reader_bench.js` (top-level benches)      | `4d7185ee` | 2026-07-28 | step-6 wave-1 sandbox-tranche-A (2/2)                                  |
+| `test/bench/cloud_large_scale_test.js` (test/)  | `338b8f43` | 2026-07-24 | Z6-a: retire test-only net/stdlib surface                              |
+| `shared_mem_inject.js` (top-level benches)      | `d89ee972` | 2026-10-19 | vs-js-purge: remove the two dead QuickJS bench spikes                  |
+| `shared_mem_spike.js` (top-level benches)       | `d89ee972` | 2026-10-19 | vs-js-purge: remove the two dead QuickJS bench spikes                  |
 
 **Provenance note.** Six of the seven are wave-1 sandbox deletions
 (`4d7185ee` tranche A, `3451e263` tranche B). The seventh —
@@ -349,4 +360,3 @@ bench_vs_surface.vs/js / bench_vs_surface.vs/wasm
 
 Total: ~50 watched lines, each with a per-bench threshold tunable
 in `HIGH_WATER.json`.
-

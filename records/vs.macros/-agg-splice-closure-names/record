@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-splice-closure-names
 source src/vs/macros.vs
 span sha256:4b7e155452a0673f3ef28bd62f2b32aa3979e70065785fb266d0929da5fade44 497
-order 510
 module fn fn.wasm sha256:4f1252ff774c89d23d2285891d456aabd0977263f3b65f8ef18d14cb215e9323 3434 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
@@ -21,4 +20,4 @@ inline vs.macros/-agg-in-strs?
 inline vs.macros/-make-vector
 inline vs.macros/-val-eq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

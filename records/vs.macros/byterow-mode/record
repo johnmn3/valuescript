@@ -1,0 +1,8 @@
+vs-record 1
+name vs.macros/byterow-mode
+source src/vs/macros.vs
+span sha256:07034310b54a26fe49645258831d07912aaefebd763addac7deb8f9d5026e953 27
+module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
+leaf value 0 "atom"
+layout none
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

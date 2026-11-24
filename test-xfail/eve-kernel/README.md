@@ -26,22 +26,22 @@ and VS's (`vs.net.remote-atom/reset!` through a stand-in), served to a fresh rea
 by a broker and object-store stand-in. For the three nested shapes the two writers' root blobs and blocks are the same
 bytes (each file pins it), so one read covers both.
 
-| file | shape | expected |
-|---|---|---|
-| `shape_map_test.vs` | a vector holding a map | `{:v [{:x nil}]}` |
-| `shape_list_test.vs` | a vector holding a list | `{:v [(1 2)]}` |
-| `shape_vector_test.vs` | a vector holding a vector | `{:v [[1]]}` |
-| `shape_int64_test.vs` | an integer past 32 bits | `{:big 4294967296}` — no writer stored it before EM6 (both snapshots refused a long past int32); the snapshot's tag 7 stores it now (eve.net.snapshot, WIRE.md §7): the file holds eve's write of it and writes VS's, held to the same root blob |
+| file                   | shape                     | expected                                                                                                                                                                                                                                         |
+| ---------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `shape_map_test.vs`    | a vector holding a map    | `{:v [{:x nil}]}`                                                                                                                                                                                                                                |
+| `shape_list_test.vs`   | a vector holding a list   | `{:v [(1 2)]}`                                                                                                                                                                                                                                   |
+| `shape_vector_test.vs` | a vector holding a vector | `{:v [[1]]}`                                                                                                                                                                                                                                     |
+| `shape_int64_test.vs`  | an integer past 32 bits   | `{:big 4294967296}` — no writer stored it before EM6 (both snapshots refused a long past int32); the snapshot's tag 7 stores it now (eve.net.snapshot, WIRE.md §7): the file holds eve's write of it and writes VS's, held to the same root blob |
 
 ## Status
 
-| builder | map | list | vector | int64 |
-|---|---|---|---|---|
-| main's committed `valuescript.wasm` (`f1a2454`), 2026-10-17 9:36 PM ET | WALLED | WALLED | WALLED | WALLED |
-| L20 `cf2703b`, BAKE A′'s gen-2 (`cf5d5a29dca2c2a7…`), 9:37 PM ET | WALLED | WALLED | WALLED | WALLED |
-| main's landed builder `3b2cf694` (healthy landing `824e5af`, kernel `10c5b316`), 2026-10-18 12:16 AM ET | WALLED | WALLED | WALLED | WALLED |
-| main's committed builder `4fdc2474` at `281b20e73` with main's libraries, 2026-10-19 8:55 PM ET (EM6 §1) | WALLED | WALLED | WALLED | WALLED |
-| the same builder with EM6's libraries (the reader is eve.net.codec; the int64 file holding eve's write), 2026-10-19 10:15 PM ET | PASS | PASS | PASS | PASS |
+| builder                                                                                                                         | map    | list   | vector | int64  |
+| ------------------------------------------------------------------------------------------------------------------------------- | ------ | ------ | ------ | ------ |
+| main's committed `valuescript.wasm` (`f1a2454`), 2026-10-17 9:36 PM ET                                                          | WALLED | WALLED | WALLED | WALLED |
+| L20 `cf2703b`, BAKE A′'s gen-2 (`cf5d5a29dca2c2a7…`), 9:37 PM ET                                                                | WALLED | WALLED | WALLED | WALLED |
+| main's landed builder `3b2cf694` (healthy landing `824e5af`, kernel `10c5b316`), 2026-10-18 12:16 AM ET                         | WALLED | WALLED | WALLED | WALLED |
+| main's committed builder `4fdc2474` at `281b20e73` with main's libraries, 2026-10-19 8:55 PM ET (EM6 §1)                        | WALLED | WALLED | WALLED | WALLED |
+| the same builder with EM6's libraries (the reader is eve.net.codec; the int64 file holding eve's write), 2026-10-19 10:15 PM ET | PASS   | PASS   | PASS   | PASS   |
 
 The three nested shapes wall on ADAPTERS.md §5's fault: the reader asks the block tier for a block whose "key" is
 eight slab addresses (`block 70b74105d0b84105… is not resident`, main; `50896105308a6105…`, gen-2) — a slot read from

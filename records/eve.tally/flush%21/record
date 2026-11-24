@@ -4,7 +4,7 @@ source vendor/eve/src/eve/tally.cljc
 span sha256:59b2570406f2d56ff1b23d18b4b30360e02e1999527d3c500deb04feb869b583 4577
 module meta meta.wasm sha256:5d5fe7b3a6787a1b76b42a5b8626a65ef05ca315964045b5d78aaf10bb5c60bf 2757 kind=0
 module fn fn.wasm sha256:4d8ae79c63338fb519f8894fb39761361fbb863bcc6f39d50be704196a29976c 2823 kind=1 arity=68
-module clo-5ff9c46becac3e04 clo-5ff9c46becac3e04.wasm sha256:95033bb2f08266bce225a7f2ff4763535f7a2f8ec5482008d489914b9a792151 793 kind=1 cid=clo-5ff9c46becac3e04 capc=0 argc=1 arity=65
+module clo-5ff9c46becac3e04 clo-5ff9c46becac3e04.wasm sha256:f3fbd8cd720cfe91d15fffbe484ffd15602c97f84d50b1b0d3d0417d7ef6ffaa 966 kind=1 cid=clo-5ff9c46becac3e04 capc=0 argc=1 arity=65
 leaf meta 0 "eve.tally/flush!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,9 +49,9 @@ leaf fn 21 "vs.core/prog-h-state-swap-stmt2"
 leaf fn 22 "vs.core/num-pos?"
 leaf fn 23 "vs.core/num-add"
 leaf clo-5ff9c46becac3e04 0 "vs.core/num-long"
-leaf clo-5ff9c46becac3e04 1 "vs.core/rt-lng-bits"
-leaf clo-5ff9c46becac3e04 2 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf clo-5ff9c46becac3e04 3 "lookup-value"
-leaf clo-5ff9c46becac3e04 4 "vs.core/num-ushr"
+leaf clo-5ff9c46becac3e04 1 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf clo-5ff9c46becac3e04 2 "lookup-value"
+leaf clo-5ff9c46becac3e04 3 "vs.core/num-bnot"
+leaf clo-5ff9c46becac3e04 4 "vs.core/rt-lng-bits"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

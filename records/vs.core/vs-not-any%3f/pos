@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-369 2 2 8 2 27 vs.core/vs-some
-849 2 2 3 2 28
-930 0 0 0 0 0
+b0+11 2 2 8 2 27 vs.core/vs-some
+b0+479 2 2 3 2 28
+b0+560 0 0 0 0 0

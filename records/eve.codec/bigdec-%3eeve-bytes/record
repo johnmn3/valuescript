@@ -3,7 +3,7 @@ name eve.codec/bigdec->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:7f93a89d1d0c01a7cdb62a7b31ebd22718f4cdc719d8d84b12836f08c600843d 344
 module meta meta.wasm sha256:a52391ebb8a68574afd25dbfc90bb3ce3a8eb0e49363a24576753ec9d2515c3c 887 kind=0
-module fn fn.wasm sha256:16bcf4423a58fa7e51d6d2218cd74a099b0ee3f0b0442b6ac19405d158797006 2842 kind=1 arity=65
+module fn fn.wasm sha256:9700ab44a773a19201061192c4a4550b74b780b4cacb69f6ab1e012b0e29ade1 3378 kind=1 arity=65
 leaf meta 0 "eve.codec/bigdec->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,11 +41,13 @@ leaf fn 16 "vs.core/num-add"
 leaf fn 17 "byte-array"
 leaf fn 18 "eve.codec/MAGIC-0"
 leaf fn 19 "vs.core/num-ubyte"
-leaf fn 20 "aset"
-leaf fn 21 "eve.codec/MAGIC-1"
-leaf fn 22 "eve.codec/put-twos!"
+leaf fn 20 "vs.core/rt-store!"
+leaf fn 21 "vs.core/rt-acc-set"
+leaf fn 22 "aset"
+leaf fn 23 "eve.codec/MAGIC-1"
+leaf fn 24 "eve.codec/put-twos!"
 inline eve.codec/put-i32-le!
 inline eve.codec/tagged
 inline eve.encoding/integer->twos
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

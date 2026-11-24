@@ -1,0 +1,6 @@
+FAIL: (< c5 100)
+FAIL: (< ea (+ (* 11 (quot ta 10)) 65536))
+FAIL: (< sa (+ (* 11 (quot ta 10)) 65536))
+FAIL: (< va (+ (* 11 (quot ua 10)) 65536))
+33 passed, 4 failed
+rc=0

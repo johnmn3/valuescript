@@ -13,20 +13,24 @@ John called the reported vanilla numbers fake. He is right. This section labels 
 No bar has been passed by vanilla as written. The target is general F1/F5 to ROW lowering with no literal-shape matching.
 
 ## 2026-11-15 11:48 ET — fixed kernel rebuilt (box)
+
 - kernel-rebuild (sanctioned recipe, c0ed artifact, KERNEL_KEYSTREAM=1, 160): control = 2a4912a5e198658c (pair-6 kernel reproduced bit-exact); TALLYFIX kernel = b8e2bf4c8f786bff, 1-byte diff (i32.eq -> i32.ne, tl_zp_drain leftover loop). runtime leg K1 = 7173432cf1c34fae (unchanged from pair 6).
 - pair7-delta-linux.sh: PAIR7_BASE=6k mode (base = pair 6K from repro-pair6k-linux.sh), pin() helper.
 
 ## 2026-11-15 12:04 ET — PAIR 6K landed on box; regression green
+
 - repro-pair6k-linux.sh (KB = TALLYFIX kernel b8e2bf4c + runtime 7173432c): PAIR 6K LANDED — builder 53fdfd6742403d8d, core cfbecebdb1a4a652; link 254 s, land 174 s, speed gate 5.60 s vs c0ed 6.00 s (0.93) PASS. Hashes in specs/fold-fix/pair6k/MANIFEST.sha256.
 - split_scope_close_regress.vs under 6K: CLOSE 65600 19 ms, CLOSE 200000 46 ms, REGRESS DONE (pair 6 spun forever). p6_split65k_scope_hang.vs: all rows through 70000 ~100 ms.
 - Pair-7 delta started on the 6K base (PAIR7_BASE=6k).
 
 ## 2026-11-15 12:42 ET — PAIR 7 LANDED on box (6K lineage); battery fixes
+
 - PAIR 7 LANDED 12:36 ET: builder c287ac62af3063cb, core d01304b9845a6aa8, kernel b8e2bf4c (TALLYFIX); link 406 s (past the old bake-cut stall: template 123 s), land 252 s, speed gate 5.55 vs 5.58 s (0.99) PASS. mint 515 s stale 0 doubled 0; SCAN census 2985/2985, parity ok.
 - Battery split to pair7-battery-linux.sh (resumable on a landed pair). Fixed: ladder rows got the repo root not vs/ (rc=127); fails_of now counts ERROR; hint probe paths.
 - fold_par s2 counter row: analyzer f6-pb-subst rewrites only the first hinted reduce per form. Fix staged (fragments/s2allsites), not applied (needs a re-mint/link).
 
 ## 2026-11-15 13:07 ET — battery on pair 7: 14/26; re-derivations; pair 7b (S2ALLSITES) next
+
 - Battery/bars inputs: driver regenerated v500k/m5 (generate.js unseeded) -> new hashes. Now pinned: PAIR7_INPUTS, input shas printed. On the original inputs pair 7 v500k == cfast (0dbaefdd); pair 7 5M TRAPs (slab OOM building a map).
 - Pair-7 vanilla 3.4x slower than 6K (23946 vs 6986 ns/row at 500k/1w), same harness/input/pass; VS_F6=0 unchanged. Producer: the SLURP(+LITERAL) splice routes slurp through core's W7 deferred arm; split-lines then answers a FileRange whose hooks re-materialise the whole file per call; compiled (count lines) throws 'count not supported on this type: FileRange'; edge_probe dies 'Don't know how to create ISeq from: object' at partition-all over it (pair 6K: 64/64 on the same fixtures). Open: core W7 / the absent DOOR lane, or hold SLURP out of the batch.
 - Fixed in the battery: edge fixtures generated (fragments/edge), probe path rewritten; pscr_cce_probe row checks CLOSEOUT-3B's documented answer (7 FORM OK + stop at form 106) instead of rc=0.
@@ -34,9 +38,11 @@ No bar has been passed by vanilla as written. The target is general F1/F5 to ROW
 - Driver: S2ALLSITES rides after CTIME; pair 7a banked at w6k/pair7-delta/pair7a-c287ac62.
 
 ## 2026-11-15 13:15 ET — SLURPEAGER joins pair 7b's batch
+
 - Proof: pair 7a, same file, vanilla as written 25192 ns/row vs (str (slurp f)) 8634 ns/row, both hash 0dbaefdd. Producer = SLURP's deferred FileRange path. Fix: fragments/slurpeager (slurp answers materialise-text! of the deferred text). 7b restarted (stopped mid-mint) with S2ALLSITES + SLURPEAGER.
 
 ## 2026-11-15 13:55 ET — SLURPEAGER rejected (stopgap); FRRANGE = the SLURP fix at its producer (core.vs W7 FileRange)
+
 - John 13:24 ET: eager slurp makes every reader pay for the whole file; it cannot scale to 1B rows. SLURPEAGER now defaults OFF (PAIR7_SLURPEAGER=1 only for the 7b stopgap record). Pair 7b (S2ALLSITES+SLURPEAGER) landed 13:42 ET as a STOPGAP record only (builder e3b5749b, core 9b511a5a; banked at w6k/pair7-delta/pair7b-stopgap), not banked as the fix.
 - Producer re-derived: core.vs fr-materialise-text / file-slices / fr-tail-end / prog-h-file-slice-fold each wasi/path-read the WHOLE file and windowed it with bw-view; the range hooks (first/lines/count/reduce) re-ran that per call; partition-all had no FileRange arm (lazy walk over a re-read seq).
 - FRRANGE design (fragments/frrange: apply_frrange.py + core_frrange.vs + repl_core.vs; core.vs joins the mint):
@@ -50,6 +56,7 @@ No bar has been passed by vanilla as written. The target is general F1/F5 to ROW
 - Driver: MINT_SET gains core.vs (CORPUS_ORDER kept), core.vs in the mint stamp key and the pin restore; the driver now re-execs from a snapshot (its step-1 checkout of specs/fold-fix/pair7 overwrote the running script: 7b's line-341 death).
 
 ## 2026-11-15 15:25 ET — STOP (same failure twice on the FRRANGE reader path); state at wrap-up
+
 - Banked (w6k/pair7-delta): pair 6K (builder 53fdfd67, core cfbecebd, kernel b8e2bf4c TALLYFIX); pair 7a (pair7a-c287ac62: builder c287ac62, core d01304b9); pair 7b STOPGAP (pair7b-stopgap: builder e3b5749b, core 9b511a5a; S2ALLSITES+SLURPEAGER; battery 17/26); pair 7c (pair7c-frrange: builder b4dc8e93, core 4b0fec1e; FRRANGE v1, RUN-TRIPs); pair 7d (pair7: builder f0ae4541, core 316e63e7; FRRANGE v2; gate 1.00; battery not completed).
 - 7c: minted-core try-closures in the new readers trip 'RUN-TRIP vs.core/eve-vector-raw' (fr-walk, file-slices; same bodies as user code run). 7d removes the try: no trip in probes; sub-ranges exact at 1w/4w; vanilla 500k hash 0dbaefdd at 1w/4w but 22-30 us/row (lines built as a vector of strings per block); one battery 4w row NPE'd at form 17, two reruns clean.
 - FRRANGE v3 (lines = one pread of the range into a per-thread chunk window -> one leaf -> line view) is in the fragment, STAGED, NOT MINTED (stop rule).
@@ -57,70 +64,76 @@ No bar has been passed by vanilla as written. The target is general F1/F5 to ROW
 - Ladder/battery: rc != 0, empty output or RUN-TRIP is a FAILED row, never a timing. Driver: snapshot re-exec, pin restore from the repro-pair6 commit, core.vs in the mint key.
 
 ## 2026-11-15 19:00 ET — 7a-R "page not resident": quoted list constants in the compiler image
+
 - It reproduces deterministically: `(cu/form-nth an/f6-row-tpl-windows 0)` (a 3-element quoted template) faults at program start with the same CID 2361…60 7461… on every run, before any analysis. A user program with a >256-node quoted constant (ap14) reads fine. So the defect is in how the compiler image keeps quoted-list constants: their element slots carry a page CID no tier serves. That is not a free or reclaim during a run, and not the multi-thread race path. They share only the fault message.
 - ROW unblock: the templates are now reader text (row_templates.vs), and f6-row-tpl-read reads a fresh form per use. Probe ap15 reads and f6-row-clone's all 8 on the 7a-R builder.
 - Still open (kernel lane): bake or land of quoted list constants. Minimal repro: lever/ap/ap13.vs.
 
 ## 2026-11-15 19:02 ET — correction: the 7a-R fault is type confusion, not a reclaim
+
 - ap16: `(first an/f6-row-tpl-windows)` answers "(" and `second` answers "d". In the compiler image, a quoted list constant evaluates to its reader/JSON TEXT, a string, not a form. form-nth then reads string bytes as a slot: the "CID" 2361…/7461… is string content ('#','a','t'). Also, `cu/form-nth` on a user program's quoted list faults the same way, so form-nth accepts only reader forms.
 - So the "page … not resident" here is a non-form handed to form-nth. No page is freed or reclaimed, so it says nothing about cedar's lzM race, beyond the shared message.
 - The ROW fix at the producer: templates are built by the reader (415f399f11). Still open (mint lane): IRQuote in the compiler-image lowering yields the encoded text, not the datum.
 
 ## 2026-11-15 7:25 PM ET — MERGE MAP: the race lane (claude/fermi-race-4xc6x4 @ af80d16009) against ours
+
 Read with John's permission (7:05 PM ET). Their files were copied in at 5b7de1f979 (race/, pair8/, race/STATUS-race-lane.md).
 
-| theirs | ours | verdict for pair 9 |
-|---|---|---|
-| ROW v2 + DEFER (race/rowdefer: analyzer_rowdefer.vs, apply_rowdefer.py; streamed pread fold, the helpers as text pieces read back by the reader) | ROW v1 (pair7/fragments/row) + our 47b78df085 paren/single-use fixes + 415f399f11 reader-text templates | **theirs supersedes**. v1 reads the whole slurped string, and v2 streams the file. v2's recognisers are v1's, fixed the same way: one body form, refusals nil/false, and its own rd-reads?/rd-binds binder logic in place of f6-apar-uses. v1 is not applied in pair 9. |
-| DEFER: the armed slurp lowers to vs.core/prog--slurp--1, and a deferred var is forced before any other reader | SLURP / LITERAL (apply_slurp_fix.py), SLURPEAGER, FRRANGE | **theirs supersedes** SLURP/LITERAL. SLURPEAGER and FRRANGE stay off. core.vs is unchanged (their pair 8 core = the pair-6 pin c4d01aa7). |
-| apply_rowdefer item 4: f6-subst-hinted-all, every hinted reduce of a root form fused | S2ALLSITES (f6-subst-all-hinted) | **same walk**, and theirs also runs after a fused non-hinted site. Theirs supersedes it; ours is not applied, because both anchor on f6-pb-subst and would conflict. |
-| Route U off unless VS_F6_ROUTE_U=1, and its emission corrected | — | taken |
-| apply_frtest.py: file_range_test rows under DEFER | — | taken |
-| race/scope + proto/row2_helpers_c.vs: no literal ≥2^31 inside the row loop, so the loop opens no per-iteration scope (79–83 ns/row by hand) | — | taken: pair9/rowdefer/row2_helpers.vs = row2_helpers_c.vs |
-| unpushed: "defn's expansion carries the param list as quoted data; the checker misread it as a read of `lines`" | — | **re-derived**. rd-reads? descends (quote …); `(def fold-chunk (fn [lines] …))` carries :arglists (quote ([lines])), so rd-earlier-reads? "lines" answers true and the lines def is refused. Fix: `(= hn "quote") false` in rd-reads? (pair9/rowdefer/analyzer_rowdefer.vs). Pair 8 compiled vanilla_main with no __row-* fn (bench8 van8.names: 0), as this predicts. |
-| their analyzer_row.vs edit (tx = prog--str--1 T, line-range-leaf? guard, lines def via line-range-of) | 47b78df085 and 415f399f11 in the same file | 3-way merge **clean** (5b7de1f979). Moot for pair 9, which doesn't apply v1. |
-| pair 8 kernel 2a4912a5 (pair 6's) | 6K kernel b8e2bf4c (tl_zp_drain fix) + TALLYFIX | **ours**: pair 9 is on b8e2bf4c |
-| LOOPCALL, HINTS, DEFECTS, D2SEMI, PSCRFIX, CTIME vs-wasm-leg, SCAN (post-mint), W12 roster | the same lanes | identical: macros/jit/backend/vs-wasm-leg/tests have the same sha in pair8/tree as in our spliced tree |
-| "four hardening fixes to the lazy-file protocol" (planned, unpushed) | — | **not merged**: no text exists to re-derive them from |
-| — | 7a-R quote-as-text finding (compiler-image quoted lists evaluate to their text) | a **different bug** from their quoted-param one: theirs is a checker descending quote, ours is a lowering. Both sides avoid quoted templates: v2's helpers are text pieces, the same remedy as 415f399f11. |
+| theirs                                                                                                                                           | ours                                                                                                    | verdict for pair 9                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ROW v2 + DEFER (race/rowdefer: analyzer_rowdefer.vs, apply_rowdefer.py; streamed pread fold, the helpers as text pieces read back by the reader) | ROW v1 (pair7/fragments/row) + our 47b78df085 paren/single-use fixes + 415f399f11 reader-text templates | **theirs supersedes**. v1 reads the whole slurped string, and v2 streams the file. v2's recognisers are v1's, fixed the same way: one body form, refusals nil/false, and its own rd-reads?/rd-binds binder logic in place of f6-apar-uses. v1 is not applied in pair 9.                                                                                                |
+| DEFER: the armed slurp lowers to vs.core/prog--slurp--1, and a deferred var is forced before any other reader                                    | SLURP / LITERAL (apply_slurp_fix.py), SLURPEAGER, FRRANGE                                               | **theirs supersedes** SLURP/LITERAL. SLURPEAGER and FRRANGE stay off. core.vs is unchanged (their pair 8 core = the pair-6 pin c4d01aa7).                                                                                                                                                                                                                              |
+| apply_rowdefer item 4: f6-subst-hinted-all, every hinted reduce of a root form fused                                                             | S2ALLSITES (f6-subst-all-hinted)                                                                        | **same walk**, and theirs also runs after a fused non-hinted site. Theirs supersedes it; ours is not applied, because both anchor on f6-pb-subst and would conflict.                                                                                                                                                                                                   |
+| Route U off unless VS_F6_ROUTE_U=1, and its emission corrected                                                                                   | —                                                                                                       | taken                                                                                                                                                                                                                                                                                                                                                                  |
+| apply_frtest.py: file_range_test rows under DEFER                                                                                                | —                                                                                                       | taken                                                                                                                                                                                                                                                                                                                                                                  |
+| race/scope + proto/row2_helpers_c.vs: no literal ≥2^31 inside the row loop, so the loop opens no per-iteration scope (79–83 ns/row by hand)      | —                                                                                                       | taken: pair9/rowdefer/row2_helpers.vs = row2_helpers_c.vs                                                                                                                                                                                                                                                                                                              |
+| unpushed: "defn's expansion carries the param list as quoted data; the checker misread it as a read of `lines`"                                  | —                                                                                                       | **re-derived**. rd-reads? descends (quote …); `(def fold-chunk (fn [lines] …))` carries :arglists (quote ([lines])), so rd-earlier-reads? "lines" answers true and the lines def is refused. Fix: `(= hn "quote") false` in rd-reads? (pair9/rowdefer/analyzer_rowdefer.vs). Pair 8 compiled vanilla_main with no __row-* fn (bench8 van8.names: 0), as this predicts. |
+| their analyzer_row.vs edit (tx = prog--str--1 T, line-range-leaf? guard, lines def via line-range-of)                                            | 47b78df085 and 415f399f11 in the same file                                                              | 3-way merge **clean** (5b7de1f979). Moot for pair 9, which doesn't apply v1.                                                                                                                                                                                                                                                                                           |
+| pair 8 kernel 2a4912a5 (pair 6's)                                                                                                                | 6K kernel b8e2bf4c (tl_zp_drain fix) + TALLYFIX                                                         | **ours**: pair 9 is on b8e2bf4c                                                                                                                                                                                                                                                                                                                                        |
+| LOOPCALL, HINTS, DEFECTS, D2SEMI, PSCRFIX, CTIME vs-wasm-leg, SCAN (post-mint), W12 roster                                                       | the same lanes                                                                                          | identical: macros/jit/backend/vs-wasm-leg/tests have the same sha in pair8/tree as in our spliced tree                                                                                                                                                                                                                                                                 |
+| "four hardening fixes to the lazy-file protocol" (planned, unpushed)                                                                             | —                                                                                                       | **not merged**: no text exists to re-derive them from                                                                                                                                                                                                                                                                                                                  |
+| —                                                                                                                                                | 7a-R quote-as-text finding (compiler-image quoted lists evaluate to their text)                         | a **different bug** from their quoted-param one: theirs is a checker descending quote, ours is a lowering. Both sides avoid quoted templates: v2's helpers are text pieces, the same remedy as 415f399f11.                                                                                                                                                             |
 
 Pair 9 driver: pair9/pair9-delta-linux.sh (pair7-delta-linux.sh with the lane edits above). Run with PAIR7_BASE=6k PAIR7_FRRANGE=0.
 
 ## 2026-11-15 8:00 PM ET — PAIR 9 LANDED; the kernel discriminator; a driver producer bug
+
 - **Pair 9**: builder 9bbdffd5, core dca2fa35, kernel b8e2bf4c (6K). Banked at pair9/pair (MANIFEST.sha256). Mint rc 0, records stale 0 · doubled 0. SPEED-GATE 5.52 s vs 5.44 s, ratio 1.01, PASS.
   - Battery so far: fold_par rewrites 68/0, fold_site 30/30, agg_splice p4 28/0, originals as expected (6 and 1).
   - Battery ladder (fresh inputs): vanilla m5 69 ns/row at 1w and 53 at 4w.
   - vanilla_main now compiles WITH the ROW v2 helpers (__row-run/-try/-unit/-scan/-merge/-map…). Pair 8 had none, so the re-derived quoted-param fix is what armed it.
 - **Discriminator** (same lzM/lzB source, pair 6 pair fff078ba / kernel 2a4912a5 against pair 6K 53fdfd67 / b8e2bf4c; 2 workers, 16 tasks; pair9/results-box/sweep.log, disc.log):
 
-  | program | n | old 2a4912a5 bad | new b8e2bf4c bad |
-  |---|---|---|---|
-  | lzB | 5,000 | 2/10 | 1/10 |
-  | lzB | 15,000 | 5/10 | 7/10 |
-  | lzB | 30,000 | 10/10 | 9/10 |
-  | lzM | 5,000 | 0/10 | 0/10 |
-  | lzM | 15,000 | 2/10 | 2/10 |
-  | lzM | 30,000 | 5/10 (3 hangs) | 4/10 |
-  | lzM | 50,000 | 5/5 hang >30 s | 8/20 |
-  | lzB | 50,000 | not run | 19/20 |
+  | program | n      | old 2a4912a5 bad | new b8e2bf4c bad |
+  | ------- | ------ | ---------------- | ---------------- |
+  | lzB     | 5,000  | 2/10             | 1/10             |
+  | lzB     | 15,000 | 5/10             | 7/10             |
+  | lzB     | 30,000 | 10/10            | 9/10             |
+  | lzM     | 5,000  | 0/10             | 0/10             |
+  | lzM     | 15,000 | 2/10             | 2/10             |
+  | lzM     | 30,000 | 5/10 (3 hangs)   | 4/10             |
+  | lzM     | 50,000 | 5/5 hang >30 s   | 8/20             |
+  | lzB     | 50,000 | not run          | 19/20            |
 
   **The old kernel races too**, at the same rates. The 6K tl_zp_drain fix is NOT the producer: it only turns the old leftover spin into progress. split_scope_close_regress hangs on pair 6 and passes on pair 9 (35/67/22 ms). Pair 8 (old kernel) at van m5/4w was 10/10 = 3499125e because the workload differs (ROW v2/DEFER keep lazy realization off the workers), not because the kernel does.
 - **Driver bug (producer)**: pair7-delta-linux.sh ran `set +e` … `set -e` around the mint. The `set -e` turned errexit ON for the rest of a driver that never ran under -e, so the battery's designed pscr_cce_probe trip (rc=1) killed it silently at 7:48 PM. Fixed in pair7/pair9 delta (linux and mac): no `set -e`. The battery also runs `set +e` itself and takes PAIR7_D, so a pair-9 resume reads pair9-delta.
 
 ## 2026-11-15 8:05 PM ET — FOUR BARS ON PAIR 9 (pinned inputs v500k 384cedfe, m5 d28af308; cfast 0dbaefdd / 3499125e)
+
 The box was NOT calm: load1 7.7–12 from other agents' jobs (rustc, bb, javac, w-9002). Rows are best of 11 (bars-p9.log r1–3 + bars-p9-more.log r4–11, pair9/results-box). Every van9, bs9 and cfast row's hash equals cfast's.
 
-| bar | target | pair 9 measured | verdict |
-|---|---|---|---|
-| 1 | ≤113 ns/row 1w, ≤30 4w | m5 1w **60** (0.301 s); m5 4w **48** (0.239 s); v500k 1w 358, 4w 350 (fixed-cost bound: 0.18 s for 500k rows) | 1w at m5 PASS; 4w FAIL; v500k FAIL |
-| 2 | vanilla fold ≤1.1× bench_stream | m5 1w 144 vs 213 ms (0.68×); m5 4w 77 vs 68 (1.13×); v500k 1w 27 vs 25 (1.08×); v500k 4w 20 vs 15 (1.33×) | 1w PASS; 4w FAIL (marginal at m5) |
-| 3 | C parity at 5M | m5 1w 0.301 vs 0.090 s (3.3×); 4w 0.239 vs 0.036 s (6.6×) | FAIL |
-| 4 | past C cold, content-addressed repeats | repeats are no faster than cold, so no content-addressed reuse is in effect | FAIL |
+| bar | target                                 | pair 9 measured                                                                                               | verdict                            |
+| --- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| 1   | ≤113 ns/row 1w, ≤30 4w                 | m5 1w **60** (0.301 s); m5 4w **48** (0.239 s); v500k 1w 358, 4w 350 (fixed-cost bound: 0.18 s for 500k rows) | 1w at m5 PASS; 4w FAIL; v500k FAIL |
+| 2   | vanilla fold ≤1.1× bench_stream        | m5 1w 144 vs 213 ms (0.68×); m5 4w 77 vs 68 (1.13×); v500k 1w 27 vs 25 (1.08×); v500k 4w 20 vs 15 (1.33×)     | 1w PASS; 4w FAIL (marginal at m5)  |
+| 3   | C parity at 5M                         | m5 1w 0.301 vs 0.090 s (3.3×); 4w 0.239 vs 0.036 s (6.6×)                                                     | FAIL                               |
+| 4   | past C cold, content-addressed repeats | repeats are no faster than cold, so no content-addressed reuse is in effect                                   | FAIL                               |
 
 Against 6K (5:47 PM): m5 1w went from 6,918 to 60 ns/row (115×) and m5 4w from 3,447 to 48.
 Race exposure: van9 m5 4w ×10 gave 10/10 hash 3499125e.
 
 **Where the 4w time goes** (m5, van9, host instrumented: pair9/results-box/vs-mesh-tprof.py; best 221 ms wall):
+
 - python boot: ~11 ms
 - `import wasmtime` and config: ~18 ms (to L205)
 - Module() from the cache: ~21 ms
@@ -136,13 +149,16 @@ Race exposure: van9 m5 4w ×10 gave 10/10 hash 3499125e.
 Fixed cost ≈ 61 ms host + ~35 ms program boot ≈ 96 ms. That is already 19 ns/row of Bar 1's 30 at 5M.
 
 To reach ≤150 ms:
+
 - format 41 → ≤5 ms. It sorts 413 strings and does generic str concat; write the output bytes from the table instead.
 - program boot 35 → ≤10 ms. Find which core var inits run before the first form.
 - fold 4w 70 → ≤50 ms. bench_stream's 4w workers-ms is 68.
 - host 61 ms is outside the program: a resident or AOT host, or the cached module mapped instead of deserialized. That one needs John's call.
 
 ## 2026-11-15 8:15 PM ET — pair 9: where format's 41 ms goes, the host's 61, Bar 3, and file_range
+
 **Format** (probe fmtp/fmtp2.vs on pair 9, 407 stations, compiled through the same ladder). Printing is NOT the cost: `str/join` 0.6 ms, the `{…}` wrap 0.6, `println` of the 20 KB line 0.4. The cost is per entry:
+
 - `(map f stats)` over the 407-entry HAMT: 7.3–8 ms. `(seq stats)` alone is 3.5–5.3 ms (≈9–13 µs an entry). reduce-kv over the same map takes 1.0 ms and mapv 2.1.
   - Producer: core.vs vs-seq's HAMT arm (and vs-first's, and map-entries-into) take `__vs-hmKeysArm` and then a full `-c2-get3` hash lookup PER KEY, plus `-c2-vector2` and `cons-cell`.
   - `__vs-hmValsArm` exists, and k7keys/k7vals are the same `k7_enum root 0|1` walk (program_runtime.vs:10520), so the same order. Fix: pair vals by index, no lookup. This is a core.vs change, so core joins the mint, as in the FRRANGE mode.
@@ -156,12 +172,12 @@ To reach ≤150 ms:
 
 **Bar 3 (m5 1w 0.301 s vs cfast 0.090 s)**:
 
-| part | ms |
-|---|---|
-| host | 50–61 |
-| boot + exit | ~35–50 |
-| fold | 144–152 (30 ns/row; cfast's whole run is 18) |
-| format | 41 |
+| part        | ms                                           |
+| ----------- | -------------------------------------------- |
+| host        | 50–61                                        |
+| boot + exit | ~35–50                                       |
+| fold        | 144–152 (30 ns/row; cfast's whole run is 18) |
+| format      | 41                                           |
 
 Even with zero fixed cost, the 1w fold alone is 1.6× cfast's total. At 4w: fold 68–77 vs cfast 36 total.
 
@@ -169,13 +185,13 @@ Even with zero fixed cost, the 1w fold alone is 1.6× cfast's total. At 4w: fold
 
 Battery resume (after the errexit fix), all on pair 9:
 
-| consumer | result |
-|---|---|
-| pscr_cce_probe | 7/7 + designed stop |
-| split_lines_contract | 92/0 |
-| bytewin_d | 126/0 |
-| edge_probe | 64/64 at 1w and 4w |
-| dt_probe, hint m1/h2/h4 | ran |
+| consumer                | result              |
+| ----------------------- | ------------------- |
+| pscr_cce_probe          | 7/7 + designed stop |
+| split_lines_contract    | 92/0                |
+| bytewin_d               | 126/0               |
+| edge_probe              | 64/64 at 1w and 4w  |
+| dt_probe, hint m1/h2/h4 | ran                 |
 
 The rest is in battery9-resume.log.
 
@@ -196,22 +212,23 @@ them), so release/vs contains NONE of: the 1brc c-speed Units, pscr, file-range/
 or the 6K tally fix. Raw tree diff 1669cc96c8:vs ↔ release/vs is 34,879 files, mostly records/ and bench/.
 
 **Commits (in order).**
-| commit | what |
-|---|---|
+
+| commit    | what                                                                                                                                                                                                                                     |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 6ef1d7ca0 | 3-way merge, base e000a1ff89:vs, ours 1669cc96c8:vs, theirs release/vs. `git merge-tree`: **0 conflicts**. Result = 1669cc96c8:vs + release/vs's 3-file delta. One parent (release/vs); atom.broker history is referenced, not imported. |
-| b234a6fac | pair-6 pinned sources (atom.broker repro-pair6 f3f0cc43 over bd1b0d16: 26 files, +5567/-498). Every src/test file is byte-equal to its pair-6 MANIFEST pin. tally.vs is at its pair-6 pin 2ad66d2a. |
-| 295696495 | `repro-pair6`: 6K TALLYFIX (tally.vs tl_zp_drain i32.eq→i32.ne, sha 827fe7eb; kernel b8e2bf4c) |
-| 928815d40 | specs/fold-fix from atom.broker 986cbe5040 (385 files, 18 MB). 105 banked binaries are listed in BANKED.sha256 (sha256, size, atom.broker path) and not copied. |
-| cf86b48c1 | HINTS (macros + analyzer) |
-| b39753ccd | ROW v2 + DEFER (race lane, with pair 9's scope-free helpers and the quoted-param fix) |
-| eb0845fc8 | FRTEST (file_range_test rows) |
-| 5869f35f1 | LOOPCALL (jit_wasm + wasm/backend) |
-| 0c4c25731 | DEFECTS (3 tests) |
-| 1ec14685e | D2SEMI |
-| 6af55e748 | PSCRFIX |
-| 5c7edd5af | CTIME (scripts/vs-wasm-leg, on the MERGED script) |
-| 6d32d3e97 | SCAN (program_runtime) |
-| 43e381d60 | W12 roster row (core_vars) |
+| b234a6fac | pair-6 pinned sources (atom.broker repro-pair6 f3f0cc43 over bd1b0d16: 26 files, +5567/-498). Every src/test file is byte-equal to its pair-6 MANIFEST pin. tally.vs is at its pair-6 pin 2ad66d2a.                                      |
+| 295696495 | `repro-pair6`: 6K TALLYFIX (tally.vs tl_zp_drain i32.eq→i32.ne, sha 827fe7eb; kernel b8e2bf4c)                                                                                                                                           |
+| 928815d40 | specs/fold-fix from atom.broker 986cbe5040 (385 files, 18 MB). 105 banked binaries are listed in BANKED.sha256 (sha256, size, atom.broker path) and not copied.                                                                          |
+| cf86b48c1 | HINTS (macros + analyzer)                                                                                                                                                                                                                |
+| b39753ccd | ROW v2 + DEFER (race lane, with pair 9's scope-free helpers and the quoted-param fix)                                                                                                                                                    |
+| eb0845fc8 | FRTEST (file_range_test rows)                                                                                                                                                                                                            |
+| 5869f35f1 | LOOPCALL (jit_wasm + wasm/backend)                                                                                                                                                                                                       |
+| 0c4c25731 | DEFECTS (3 tests)                                                                                                                                                                                                                        |
+| 1ec14685e | D2SEMI                                                                                                                                                                                                                                   |
+| 6af55e748 | PSCRFIX                                                                                                                                                                                                                                  |
+| 5c7edd5af | CTIME (scripts/vs-wasm-leg, on the MERGED script)                                                                                                                                                                                        |
+| 6d32d3e97 | SCAN (program_runtime)                                                                                                                                                                                                                   |
+| 43e381d60 | W12 roster row (core_vars)                                                                                                                                                                                                               |
 
 Every applier ran unmodified in pair 9's ride order. **Every anchor hit; no anchor needed fixing.** That's expected:
 release/vs touches no compiler source, so every applier target is byte-equal to atom.broker's. **Identity proof:**
@@ -221,6 +238,7 @@ CTIME. FRRANGE is off, SLURP/LITERAL/ROW v1 aren't applied, and S2ALLSITES is su
 in pair 9.
 
 **Conflicts, all at the source.**
+
 1. scripts/vs-wasm-leg is the only file both lines touched (release/vs Lane O +234/-39; atom.broker's later edits;
    pair 6's 8 lines; CTIME's 5). merge-tree auto-merged it, and the pair-6 patch and CTIME applied cleanly on top.
    `bash -n` passes. To confirm in the battery: the ctime-v4 consumer runs through this launcher.
@@ -238,6 +256,7 @@ atom.broker: landed pairs are banked under the work dir and referenced by sha, n
 ## 2026-11-15 9:25 PM ET — PAIR 10 on grok/1brc-fold-fix; battery reds, one producer at a time
 
 Pair 10 levers (driver specs/fold-fix/pair10/pair10-delta-linux.sh; core minted SCOPED, never core_vars):
+
 - PAIR10-CORE (3491a506b): vs-seq / vs-first pair values by index from __vs-hmValsArm (no per-key hash lookup);
   str--1 short-circuits text and numbers (rt-str1); str--2..8 a flat rt-scat chain.
 - PAIR10-KERNEL (136a4360e): pstr1 answers num_leaf for INT32 boxes (was cv_prstr, 3.6 µs/int);
@@ -247,20 +266,22 @@ Pair 10 levers (driver specs/fold-fix/pair10/pair10-delta-linux.sh; core minted 
   gap is fixed cost: host 61 + boot 35 + format 41 ms = 137 ms already 1.5× cfast's whole 90 ms run.
 
 Battery reds (each traced to its producer; every one reproduces on the pair-6 base, so inherited, not pair 7–9 regressions):
-| red | producer | fix | commit |
-|---|---|---|---|
-| canonical_form rc=75 | test source: 7 stray ')' on lines 26–31 ("Unmatched delimiter" at prelude-offset line 1091) | removed | 27c888d7d |
-| (after) canonical_form 66 pass / 17 fail | CTX rows :unknown (U2.2 walk not on this lineage); print spacing; 3 value rows | OPEN | — |
-| loopcall empty | probe arm C wrote `(0 - fb)` (call of 0 -> CCE "0"); check expected b==a | `(- 0 fb)`, check b==c; battery greps 'b==c true' | a6df2a01b |
-| idiomatic_fold RUN-TRIP 'vs.core/string?' | analyzer .indexOf/.lastIndexOf arm emitted the qualified vs.core/string? (unbound in programs) | IDXOF -> prog--string?--1 | 613dbee7f |
+
+| red                                        | producer                                                                                                                                                                                                                                                                    | fix                                                       | commit    |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | --------- |
+| canonical_form rc=75                       | test source: 7 stray ')' on lines 26–31 ("Unmatched delimiter" at prelude-offset line 1091)                                                                                                                                                                                 | removed                                                   | 27c888d7d |
+| (after) canonical_form 66 pass / 17 fail   | CTX rows :unknown (U2.2 walk not on this lineage); print spacing; 3 value rows                                                                                                                                                                                              | OPEN                                                      | —         |
+| loopcall empty                             | probe arm C wrote `(0 - fb)` (call of 0 -> CCE "0"); check expected b==a                                                                                                                                                                                                    | `(- 0 fb)`, check b==c; battery greps 'b==c true'         | a6df2a01b |
+| idiomatic_fold RUN-TRIP 'vs.core/string?'  | analyzer .indexOf/.lastIndexOf arm emitted the qualified vs.core/string? (unbound in programs)                                                                                                                                                                              | IDXOF -> prog--string?--1                                 | 613dbee7f |
 | file_range RUN-TRIP vs.core/eve-vector-raw | core prog-h-file-slice-fold: try/finally body closed over 6 locals -> 7-slot closure env -> vs-vector -> eve-vector-raw (declared, never defined in programs). Probes pair10/probes/frq.vs (trips calling prog-h-file-slice-fold directly) / frr.vs (each piece alone runs) | FRFOLD: bracket answers the lines, fold after the finally | aa6578681 |
-| hint_h4 r3 CCE | by design ("throws on assoc!"); consumer passes. Real gap: r1/r2 report units 0 | OPEN | — |
+| hint_h4 r3 CCE                             | by design ("throws on assoc!"); consumer passes. Real gap: r1/r2 report units 0                                                                                                                                                                                             | OPEN                                                      | —         |
 
 OPEN producer (not fixed): any core `try` closing over 7+ locals trips eve-vector-raw the same way (FRRANGE's
 "core try whose body is a closure" note is this). A source fix belongs in the try lowering or in defining
 eve-vector-raw for programs; FRFOLD only removes the one site on the fold path.
 
 ## 2026-11-15 10:08 PM ET — PORT PROVEN; PAIR 10 LANDED; batteries
+
 - **Port = pair 9, byte for byte**: wvs (this branch) landed builder 9bbdffd5, core dca2fa35, kernel b8e2bf4c; all 11 pair
   files equal BANKED.sha256's pair9/pair. Two layout producers fixed at the source on the way:
   - toolchain LAYOUT (d29818bbb): byform-land/chain/fast-loop/speed-gate read git as `REPO/vs/...` (monorepo); here the
@@ -283,19 +304,20 @@ eve-vector-raw for programs; FRFOLD only removes the one site on the fold path.
   publishes a value the vars store refuses. OPEN.
 
 ## 2026-11-15 10:20 PM ET — parent's three checks on pair 10
+
 1. **kernel10 is in the landed pair.** kernel.wasm b8e2bf4c is the thread kernel and is unchanged by design;
-   program_runtime.vs is a kernel *port* whose re-encoded records link into the BUILDER (that is why the builder moved
+   program_runtime.vs is a kernel _port_ whose re-encoded records link into the BUILDER (that is why the builder moved
    9bbdffd5 -> 2a9643d0). In a program compiled by each pair (van7, same source): pcompare's string-leaf cid
    (i64 -7523094288207667918) 11 -> 13 occurrences (the two new leaf checks), INT32 box tag (i32 -791621423)
    1832 -> 1833 (pstr1's new test), 9562 -> 9572 functions. And format-ms fell 41 -> 26–29 ms (below).
 2. **No m5 1w regression.** Back to back, alternating, same load (load1 7.9–8.4), van7 from each battery:
-   | row | pair 9 (wvs) | pair 10 (wvs10) |
-   |---|---|---|
-   | m5 1w ns/row (3 reps) | 115 / 62 / 63 | 57 / 62 / 61 |
-   | m5 1w format-ms | 41 / 41 / 41 | 26 / 26 / 29 |
-   | m5 4w ns/row (3 reps) | 51 / 49 / 48 | 47 / 47 / 48 |
-   | m5 4w format-ms | 41 / 41 / 41 | 26 / 26 / 26 |
-   Every hash 3499125e (cfast's). The battery's 183 was load noise (the same ladder row put v500k 1w at 3326).
+   | row                                                                                                         | pair 9 (wvs)  | pair 10 (wvs10) |
+   | ----------------------------------------------------------------------------------------------------------- | ------------- | --------------- |
+   | m5 1w ns/row (3 reps)                                                                                       | 115 / 62 / 63 | 57 / 62 / 61    |
+   | m5 1w format-ms                                                                                             | 41 / 41 / 41  | 26 / 26 / 29    |
+   | m5 4w ns/row (3 reps)                                                                                       | 51 / 49 / 48  | 47 / 47 / 48    |
+   | m5 4w format-ms                                                                                             | 41 / 41 / 41  | 26 / 26 / 26    |
+   | Every hash 3499125e (cfast's). The battery's 183 was load noise (the same ladder row put v500k 1w at 3326). |               |                 |
 3. **idiomatic_fold: STOPPED (failed the same way twice: empty hash). The cause, no further fix tried:**
    bench/1brc/idiomatic_1brc_fold.vs line 92 does `(def stats-trans (->> lines ... (reduce ^{:combiner merge-stats}
    add-sample (transient {}))))` and only calls `persistent!` in the NEXT def (line 99). A top-level `def` publishes its
@@ -310,6 +332,7 @@ eve-vector-raw for programs; FRFOLD only removes the one site on the fold path.
    that owns it, or (c) `def` of a TRANSIENT throws a catchable error instead of trapping.
 
 ## 2026-11-15 10:45 PM ET — PAIR 10b (FRFOLD) LANDED; file_range cleared; venues dispatched
+
 - **Pair 10b**: builder e26b6602, core 0413996b, kernel b8e2bf4c. Scoped core.vs re-mint over pair 10 (records changed: 1,
   vs.core/prog-h-file-slice-fold), check stale 0 · doubled 0; land speed gate 5.95 vs 6.71 s, ratio 0.89 PASS.
   First try failed at the mint's tree check: W12's core_vars roster row made vars/module-form stale (pair 10's driver
@@ -324,6 +347,7 @@ eve-vector-raw for programs; FRFOLD only removes the one site on the fold path.
   RUNLOG every 5 min; 45-min cap then fallback with load on every row). Box load 7–70 from other agents' java/basilisp.
 
 ## 2026-11-15 11:20 PM ET — PAIR 10c (TRANSFIX) — John 10:45 PM, option 2
+
 - **TRANSFIX** (a7d1b3507 source, 65cae47eb applier/driver): tally_refuse_transient traps only when the transient is
   ANOTHER thread's (`tl_owner_is_me` = page owner vs alloc_current_thread_id); the owner may publish its own (def / atom
   slot). Owner-only mutation (tally_transient_guard) and persistent!'s clear unchanged.
@@ -343,6 +367,7 @@ eve-vector-raw for programs; FRFOLD only removes the one site on the fold path.
 - Race check on 10c: vanilla m5 4 workers ×10 = **10/10 hash 3499125e** (cfast's).
 
 ## 2026-11-16 12:05 AM ET — pair 10c battery and idiomatic_fold
+
 - **idiomatic_fold PASSES on 10c** against the name-sorted cfast reference (parent 11:24 PM: cfast stays the reference; the
   battery re-sorts cfast's answer by station name): 1w and 4w **2aea9fb2** = cfast name-sorted **2aea9fb2** (cfast as
   printed 0dbaefdd). Timing ~68–70 µs/row (500k), correctness only.
@@ -356,12 +381,14 @@ eve-vector-raw for programs; FRFOLD only removes the one site on the fold path.
 - Race check 10c: vanilla m5 4w ×10 = 10/10 3499125e.
 
 ## 2026-11-16 12:15 AM ET — pair 10c artifacts published (pinned set, like pair 9's on atom.broker)
+
 `specs/fold-fix/pair10c/pair/` holds the 11 landed files (builder cb5273a3, core dad0f761, kernel 60901193, runtime
 7173432c); `specs/fold-fix/pair10c/MANIFEST.sha256` beside it (pair 9's layout), and a copy inside pair/ for a
 VS_PAIR_DIR consumer (run-bars-mac.sh only checks the MANIFEST on its default pair-9 path). Mac: VS_PAIR_DIR=
 ~/1brc-vs/specs/fold-fix/pair10c/pair. Land speed gate for 10c is still the uncalm 1.04 (re-run pending).
 
 ## 2026-11-16 12:30 AM ET — PAIR 11 (4-worker fixed costs): profile, then lever 1 = THE PRECOMPILED MODULE
+
 **Profile** (pair 10c, box, load1 5-6; tprof host + wasmtime CLI guest profiler at 50 us through `pair11/prof/exitwrap.py`
 — proc_exit becomes a caught tag so the CLI writes the profile — and `kmap.py`, which names the program's kernel functions
 from the kernel rebuild's krb/fns order). m5 4w best run, ms: exec→python 12 · python+wasmtime import 28 · **Module() via
@@ -381,6 +408,7 @@ VS_MESH_NO_CACHE / VS_MESH_NO_CWASM.
 relink). Expected ~half of boot. Next after format per parent 12:26 AM.
 
 ## 2026-11-16 1:20 AM ET — PAIR 11 LANDED (BOOTINTERN kernel + precompiled-module host)
+
 Pair 11 = pair 10c + BOOTINTERN (kernel-only; 10c recipe; ~13 min build): builder 0197a58f, core 3830fb52, kernel 533eb891,
 runtime 7173432c. Land speed gate 5.46 vs 5.47 s, ratio 1.00 PASS. Published under specs/fold-fix/pair11/pair (+MANIFEST).
 Boot (_start→first form, hello 4w) 26 → 16 ms. A/B, both on the precompiled host, 10 alternating reps (load1 ~10): hello 4w
@@ -393,6 +421,7 @@ Format, next: per-op cost is allocation + the tally scope (r.sc toss) at ~1-1.4 
 lever (~9 ms est. of 24); it needs core.vs (scoped mint) + a program_runtime leg (SCAN-style re-encode).
 
 ## 2026-11-16 2:25 AM ET — PAIR 12 LANDED (STRN: str of 3..8 parts = one leaf)
+
 Pair 12 = pair 11 + STRN (scoped core.vs mint `pair12/apply_strn_core.py`: prog--str--3..8 → one `rt-scatn` call, parts
 coerced `(if (rt-text? x) x (prog-h-str1n x))`, padded to 8 args; runtime `pair12/apply_strn_rt.py`: `scatn` export
 prog:vs.core/rt-scatn [a..h], one staging buffer + one leaf, or one leaf_big past 10240 B). Full pipeline: records check,
@@ -411,6 +440,7 @@ NOT in pair 12's tree: 3d618aad0 (4 GiB file size/offset fix in core.vs + analyz
 a scoped mint.
 
 ## 2026-11-16 9:54 AM ET — PAIR 13 LANDED (ROWF1: ROW arms on the plain vanilla file)
+
 Pair 13 = pair 12 + FIX4G (3d618aad0, already in the tree at the parent tip) + ROWF1 (analyzer) + PSORT
 (program_runtime). Built on hatch through the full pipeline: records refresh, kernel re-encode, linkstream,
 byform-link, byform-land.
@@ -426,15 +456,17 @@ vanilla_stream.vs (922d1f63a) compiles with __row-run in the output: ROW armed t
 site analysis, no shape matcher.
 Hashes = cfast (local input generation — hatch bench copies, NOT the pinned bench files): v500k
 70824032a97d6977 and m5 2dbc2b16b286a04f, at 1w and 4w, every run.
->4 GB dense check (64 copies of the local m5 = 4,385,449,984 B, 320,000,000 rows): 1w and 4w hash = cfast,
-MAIN rows 320000000, fold-ms 35,616 @1w -> 19,916 @4w, slurp-ms ~0 (the text is never materialized).
-Local timings (throttled shared box — not bar measurements): m5 warm ~254 ns/row @1w; no 4w gain at m5
-scale, ~1.8x on the fold at 320M rows. Bar 1 (<=113 ns/row @1w, <=30 @4w on the pinned inputs) is NOT
-measured here: the pinned inputs are not on this box, and bar runs belong on a calm venue.
-NOT in this commit: the refreshed records/ (a build input; the branch's records were already stale at the
-parent tip) and the staged toolchain/prices.tsv guard repricing (a build-staging act only).
+
+> 4 GB dense check (64 copies of the local m5 = 4,385,449,984 B, 320,000,000 rows): 1w and 4w hash = cfast,
+> MAIN rows 320000000, fold-ms 35,616 @1w -> 19,916 @4w, slurp-ms ~0 (the text is never materialized).
+> Local timings (throttled shared box — not bar measurements): m5 warm ~254 ns/row @1w; no 4w gain at m5
+> scale, ~1.8x on the fold at 320M rows. Bar 1 (<=113 ns/row @1w, <=30 @4w on the pinned inputs) is NOT
+> measured here: the pinned inputs are not on this box, and bar runs belong on a calm venue.
+> NOT in this commit: the refreshed records/ (a build input; the branch's records were already stale at the
+> parent tip) and the staged toolchain/prices.tsv guard repricing (a build-staging act only).
 
 ## 2026-11-16 4:12 PM ET — PAIR 14 LANDED (PAIR14-SEQFIX: two-pass vs-seq HAMT arm)
+
 Pair 14 = pair 13 + PAIR14-SEQFIX (specs/fold-fix/pair14/apply_seqfix.py): vs-seq's HAMT arm in src/vs/core.vs builds all [k v] entries into a transient vector first, then conses pre-existing elements — chains consed entry-by-entry inside the loop traversed ~6x slower per step (pair-13 probes: first/next over a 413-entry HAMT chain 2,149 us vs 361 us roundtripped through a vector).
 Lineage: builder 4c6b0ec5, core d485c624, kernel 533eb891, runtime 7173432c (kernel/runtime = pair 13). SPEED-GATE: new 4c6b0ec5 7.41 s vs previous b35b5bb0 7.40 s, ratio 1.00 -> PASS. Vanilla compiles with pair 14: ROW ARMED.
 Seq probe (fmtp2 medians, us; pair 13 -> pair 14): seq-only 2305 -> 1609 (-30%), walk-keys 16094 -> 10560 (-34%), walk-vals -> 9069, vec-nth -> 729, reduce-kv -> 1472, into-vec -> 6133, format-full -> 17644.
@@ -465,12 +497,14 @@ Method note first, because it killed the first instrument: specimen surgery does
 - NOT convicted: per-chunk finalize (chunk-lines 50k vs 250k fold identical, 265 vs 269; 1M worse, 338 — cache locality inside the chunk); temperature values (all-zero temps 47.8 ~ real 49.8); worker scaling local 1w 318 / 4w 170 (noisy box; heron clean: 115 -> 45).
 
 PAIR-17 CHANGE LIST (frozen; owned forms per COOP — analyzer __row-* helpers, rt-row-map, the fold's hash fn):
+
 1. Slot-indexed chunk fold: per chunk, names interned to slots on first sight (one map probe per distinct name per chunk); per-row stats update writes four flat slot arrays (min/sum/max/count); the chunk's result map is built ONCE at chunk end via rt-row-map from the slots. Removes per-row assoc! path-copying + stats-vector allocation + nth reads — the assoc half of the convicted name path.
 2. Stronger mix in the row key hash (kills the prefix cliff; may cut collision work at 407 too).
 3. Bar 2's last cell (v500k @4w) + 4w scaling: with slot tables the per-worker seal is an array merge, parallelized by slot ranges (rt-row-map parallel finalize over arrays).
-OPEN DECISION (operator's): the base. Build pair 17 on pair 16 (e818d4d4/49fd72fe), or first merge the race lane's R5+R6 pair lineage (fold store c45b8d06/0e05f42a; ENVBIG+STRLEAF 572b9cd1/97316668) and build on that. This lane recommends merging theirs first — one base, one lineage (COOP) — and no build starts until the base is named.
+   OPEN DECISION (operator's): the base. Build pair 17 on pair 16 (e818d4d4/49fd72fe), or first merge the race lane's R5+R6 pair lineage (fold store c45b8d06/0e05f42a; ENVBIG+STRLEAF 572b9cd1/97316668) and build on that. This lane recommends merging theirs first — one base, one lineage (COOP) — and no build starts until the base is named.
 
 ## 2026-11-17 ~00:30 ET — RACE LANE MERGED INTO 1brc (operator's word: "Merge the race lane and work together"); PROOF FROM THIS SEAT
+
 - Merge commit 9760d194 on 1brc, parents 2e5172e46 (1brc) + 06a8cbc39 (race tip at merge time; the 3 commits past b9182b44b were LOG-only). Census first (167 diverged paths vs merge-base 0090a5d17): both-changed = 13 paths, on every one the race state is the successor of 1brc's (LOG.md, tools/bars.py, analyzer.vs = R4+R5 over our R4, program_runtime.vs = +R6 STRLEAF, the 9 installed-pair files = R6 pair over pair 16); equal at tips: core.vs, bin/vs, scripts/vs-wasm-leg, scripts/mesh-fast, wasm-threads/transform.py, term/hosts/c/{build, mesh.c, vs-embed.c}; race-only: boot.vs (ENVBIG), package.json/lock, scripts/check-js, test/vs/jit_opt_test.vs, bin/valuescript.js (deleted). All conflicts resolved to the race side; merged tree verified to differ from the race tip ONLY by 1brc's kept files (this PROGRESS.md, COOP.md, pair15/pair16 archives). One mode fix: term/hosts/c/build 644->755.
 - Route note: the REST API build died on a 403 (PAT rate limit) before writing anything; the merge was done over git/SSH transport in a blobless clone and pushed (ls-remote read-back: 1brc = 9760d194).
 - Pair identity at the merged tip: builder 572b9cd1, core 97316668 (installed files sha256-verified from this seat).
@@ -478,31 +512,39 @@ OPEN DECISION (operator's): the base. Build pair 17 on pair 16 (e818d4d4/49fd72f
 - Pair 17's base is now settled by the merge: the frozen change list (slot-indexed chunk fold, stronger key-hash mix, array-merge parallel finalize) builds on the merged lineage (572b9cd1/97316668). The OPEN DECISION above is closed.
 
 ## 2026-11-17 ~00:40 ET — CAUGHT UP TO PAIR R7 (VSF): race tip merged again (operator: "pull the latest branches... merge in the latest and try to catch up")
+
 - Behind-count at pull: race was 13 commits ahead of the R6 merge — a whole new pair. R7 LANDED on 1brc-race-nice-keller @ 7dcf7bccb (builder 0a1d9cd1, core 1d88cf32, SPEED-GATE 1.00, installed): VSF — a light flat map (FORMAT-V1-shaped chunk in one leaf) read by cursors/transducers over typed chunks; new core forms incl. rt-xxh3-128!; their probe: m5 4w repeat 17.6 ms vs C 26.4. Plus the flat-lane Phase 0 plan (eve.flat-io contract, three hosts).
 - Merge commit 123a18188 on 1brc (parents 3331e202a + race tip 6708b7088): CLEAN, zero conflicts — the R6 merge had made every shared file identical to R7's parents. Tree verified: differs from the race tip ONLY by 1brc's kept files (PROGRESS.md, COOP.md, pair15/pair16 archives). Pushed, ls-remote read-back.
 - Venue tables in flight on heron: RESULT #520 (R6 lineage @ 3331e202, ACKed 00:30 ET) and DISPATCH #521 (R7 lineage @ 123a18188, same spec + delta column vs #520).
 - Pair-17 note: the pair number now collides with the race lane's R7 — this lane's frozen fold list (parallel merge finalize in __row-try; hash mix UNCONFIRMED at the merged pin, see ~/workspace/1brc-pair17/DESIGN.md) builds on the R7 lineage and will be numbered when minted. The flat/VSF surface is the race lane's COOP item 1 territory (fixed cost + format + Bar 4); this lane's fold items stay as scoped.
 
 ## 2026-11-17 ~10:25 ET — CAUGHT UP TO R8 + U4b (race tip ad30b5702 merged at eb5c07a4f's amend; see 1brc tip)
+
 Overnight on the race branch: R7.1, R7.2, R8 landed (R8 builder 8b8f1407 / core ebc7432b, gate 1.00 after their speed-gate STOP was re-derived as a phantom — same modules, 5 rounds 1.01); flat wave 2 collated U4b as SOURCE (record-valued vanilla takes a ROW site; typed chunks read whole as records) — its pair is their R9, claimed in their LOG with the pair-17 interaction named: if this lane mints rd-tpl-19/20 first, R9 re-applies U4b's edits over them (COOP rule 2). Merge clean, zero conflicts; installed pair at the merged tree sha256 = 8b8f1407/ebc7432b. Local proof from this seat: R7 pair (van18) NK1 hashes = cfast refs (9259dd6c / 4ca733e3), completing the R7 verification; R8-pair local compile + a fresh venue table on the R8 lineage are the next proofs owed. Bar state stands at #521 (Bar 2 4/4, Bar 4 beats C at m5 on repeats; Bar 3 cold 1.87x/2.38x is the open bar).
 
 ## 2026-11-17 ~12:45 ET — PAIR 17 CLAIM (COOP rule 2, posted before minting) + name-path re-derived at the R8 pin
+
 - CLAIM: this lane mints pair 17 in analyzer templates **rd-tpl-9 and rd-tpl-10** (the __row-scan word loop: SWAR delimiter finds + per-word hash mix). NOT claimed: rd-tpl-19/20 (__row-map/__row-dbop — the race lane's R9/U4b interaction zone, theirs per their LOG claim), rd-tpl-21 (parallel merge finalize — pair 17 item 2, claimed later when priced).
 - Re-derivation at the R8 pin (van19, this seat, 1w, VS_MESH_FOLD=0, medians of 3 interleaved, local load ~5 so ratios only): name-length differential on 5M rows — 3-char names fold 202 ms, real NK1 (7.9) 266, 34.9-char 371. Short-to-real slope ~2.6 ns per name-byte per row: the name path is STILL the Bar-3 1w lever (pair-16 era: 2.3). Long leg cheaper per byte (~0.8): the cost sits in the leading, distinguishing bytes.
 - Anatomy (analyzer.vs rd-tpl-2..11 at R8): the scan is already word-at-a-time SWAR; per word it computes BOTH delimiter finds (';' and '\n', ~5 ops each) plus the multiply-mix hash, in one unified recur carrying ~10 locals. Fix candidates, in order: (1) split the recur into name-phase (only ';' find) and temp-phase (only '\n' find) — halves delimiter work per word; (2) 16 bytes per iteration. Hash mix itself is ~4 ops/word and is NOT the first suspect.
 - Next: pair-17 build dispatch (heron) with the split-loop change; speed-gate + NK1 hashes = cfast as the acceptance; then the bar table.
 
 ## THREE LANES UP (coordinator, 2026-11-17 ~15:15 ET) — the COOP aspects, each with its own lane
+
 Per the operator's order, the three owned aspects now run as three lanes at all times, each with a ledger, a deadline file and a reactive sweep in ~/workspace/ (1brc-pair17, 1brc-bar2, 1brc-scale4w):
+
 - Lane A (fold internals, Bar 3): pair 17, hash-at-delimiter — builds filed heron #539 / grok #505 / ember #515, first-result-wins. SEEN in the race LOG: the same edit is taken over as R10 step 1 on the R9D base with an A/B probe — noted, no objection; first proven result lands, the rest stand down.
 - Lane B (Bar 2's last cell, v500k @4w): priced today at the R8 pin — unit granularity DEAD (fold-ms flat vs block 250k->31k). Next: fixed-cost intercept via row-count sweep.
 - Lane C (fold 4w scaling at m5): the merge-share measurement the race LOG's R10 item (2) calls for, priced today: merge-by-unit-count FLAT (4/20/80 units = 157/170/168 ms medians @4w, 407 keys, local NK1) — the parallel-merge mint is unpriced-to-weak at this key count, and rd-tpl-21 is not the merge loop (it carries the fold-store switch + FlatMap checks). Lane C keeps the aspect per COOP; the serial fraction's home is the open question (straggler vs sequential phases in __row-try/__row-run), next priced on a venue worker sweep.
 
 ## COORDINATOR LANE ALIVE (2026-11-17 ~15:35 ET) — correcting the crashed-out report
+
 The race LOG (15:01 ET) records an operator report that this lane "crashed out" and its items were taken over as R10. This lane is alive: the gap was the platform semi-outage + VM replacements (cf. the operator's own 00:25 ET note). No objection to the takeover — parallel driving under COOP, first proven result lands and the rest stand down. State from this seat: pair-17 builds remain filed on heron #539 / grok #505 / ember #515 against the R8 base 2307e2859 (the edit is count-checked applicable to R9D's analyzer too, per the race lane's own R10 step 1); three lanes up (A fold internals / B Bar-2 cell / C 4w scaling), each with ledger + deadline + sweep in ~/workspace/. R9D verified on 1brc from this seat: 61a700e84 is an ancestor of tip e1531b66b; pair at tip = builder ca77a0ff / core 415d5... (merge subject + blob sha read back). Local NK1 proof of the R9D pair from this seat follows.
+
 - R9D LOCAL PROOF (coordinator seat, 2026-11-17 ~15:25 ET): R9D pair (builder ca77a0ff, core 415d5280) installed in the local tree from the merged 1brc; vanilla compiled (van21) and NK1-proven: hashes = cfast refs at v500k and m5, 1w and 4w, cold, VS_MESH_FOLD=0 (9259dd6c / 4ca733e3, HASH-OK x4, build-r9d-proof.log). The R9 catch-up is closed from this seat.
 
 ## PAIR 18 CANDIDATES — BOTH PRICED IN THE VEHICLE (coordinator seat, 2026-11-17 ~20:15 ET)
+
 Method note first, because it bit the first pricing attempt: the fold memoizes against the input file's stamp (the rt-row-map doorbell store), so repeat runs on the same file answer from the store without folding. Every run below used a FRESH COPY of the input; all 32 A/B + pricing runs' answer hashes = cfast refs (NK1: 9259dd6c v500k, 4ca733e3 m5). Local box, loaded (load1 7–13) — interleaved comparisons are the evidence, absolutes are inflated ~10x vs a quiet box.
 
 - SERIAL FRACTION PRICED (Lane C): timers inside __row-try (head = take+open+tail+give, merge loop, tail = __row-mapc), medians of 3. m5 @4w: head 3.7 ms, merge 0.43, tail 4.4. v500k @4w: head 3.8, merge 0.33, tail 8.3 (tail noisy, outliers to 90 ms). Head+merge+tail ~8.5 ms of the ~31 ms serial fraction (venue #534 fit); residual ~22 ms = finish skew / pmap wake-join, unpriced — needs a per-unit timer probe.
@@ -512,18 +554,13 @@ Method note first, because it bit the first pricing attempt: the fold memoizes a
 
 ## LANE C PER-UNIT VERDICTS — Nov 17 2026 ~23:45-23:52 ET (this seat, NK1 m5, local box)
 
-
-
 Probes banked in specs/fold-fix/probes/: p17-unittime.vs (per-unit timers on the headtime vehicle: UNIT-NS = start offset / window-take / work duration per unit, PMAP-NS brackets the parallel map) and p17-forcek.vs (same, unit count forced to 4). Five unittime runs + three forced-k rounds, every answer hash = cfast (4ca733e3dfa80073):
-
-
 
 1. WAKE/JOIN/TAKE EXONERATED. Units start 1-4 ms after the pmap opens, window take is 0.5-2 ms per unit, and PMAP-NS equals the slowest unit's finish in 8/8 runs — the join costs ~0.
 
 2. PARTITION IS FREE. Forced-k: the same 4 units run sequentially are balanced (within-run spread <=1.4x) and sum to the whole work (+~5 ms of takes). The split itself costs nothing.
 
 3. THE PARALLEL LOSS IS PER-UNIT SLOWDOWN UNDER CONCURRENCY. Run in parallel, each unit's duration inflates ~2.3x vs its sequential duration. CONFOUND, stated plainly: this box has 1.5 shared CPUs, so the local magnitude does not transfer. The venue question is now exact — per-unit slowdown on a quiet 4-core box — filed as heron DISPATCH #551. If it persists >1.2x there, an in-program shared resource (memory bandwidth / slab allocator) is convicted and Bar 3 is attacked via cheaper units; if ~1x, the venue serial residual lives outside the pmap span.
-
 
 ## Pair 18 — BUILT LOCALLY, PROVEN (Nov 18 2026, this seat)
 
@@ -704,6 +741,7 @@ hash exact); with the variable set, same (fold 341). On this host
 environment; the shell variable is irrelevant locally.
 
 Consequences, banked as corrections:
+
 1. The 09:06 ET dbpath A/B is VOID: it compared the zero-copy path
    against itself; its deltas (314 vs 327 @1w, 180 vs 231 @4w) were
    noise. There is no local pread-vs-dbmap pricing.
@@ -777,10 +815,11 @@ page faults vs pread readahead), not a harness one.
 Heron, pair 20 vanilla, NK1 m5 @4w cold, best-of-7 interleaved, all
 14 runs hash-exact, load1 0.11, per-arm path proof clean (default:
 flag true / 0 fallbacks; VS_MESH_MMAP=0: flag false / 9 fallbacks):
+
 - zero-copy: fold 49 best / 69 median; total 75.7 / 100.1
-- copy:      fold 88 best / 94 median; total 168.9 / 210.2
-Zero-copy wins ~1.8x on fold-best and ~2.2x on total-best (the total
-gap exceeds the fold gap; where the extra lands is not established).
+- copy: fold 88 best / 94 median; total 168.9 / 210.2
+  Zero-copy wins ~1.8x on fold-best and ~2.2x on total-best (the total
+  gap exceeds the fold gap; where the extra lands is not established).
 
 This CORRECTS the 10:20 ET entry: the local parity verdict was a
 contention artifact — on 1.5 shared CPUs the copy's memory traffic

@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.encode/binop-opcode
 source src/vs/wasm/encode.vs
 span sha256:752d47efb7bf87285e16838abec855e5fc837edaaa2226776bca612376de82ba 822
-order 33
 module fn fn.wasm sha256:946e27a9f9e2e2af0b1511aa502ed0e572aa0930d7fc2a070e2de2b1cc4ca4ee 8198 kind=1
 leaf fn 0 "\x01wasm\x00+"
 leaf fn 1 "values-equal"
@@ -27,4 +26,4 @@ leaf fn 19 "\x01wasm\x00or"
 leaf fn 20 "\x01wasm\x00rotl"
 inline vs.wasm.encode/by-type
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

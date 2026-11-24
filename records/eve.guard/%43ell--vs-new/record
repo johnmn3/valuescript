@@ -2,13 +2,12 @@ vs-record 1
 name eve.guard/Cell--vs-new
 source vendor/eve/src/eve/guard.clj
 span sha256:4ae96bcca8bc869c31ec4cd9153814428ba977de76a2ff605bd44b09b11a2f50 29
-order 1007911
-module fn fn.wasm sha256:1314aed100e79e5715da75f31823afe4888527b7b8b52cb07e89d25eb5d915b3 561 kind=1 arity=66
+order 1007920
+module fn fn.wasm sha256:bdf313c57b82f89843bf9039131f6b75c35b0e93bd69d84e2cb6fa0d3316bf86 513 kind=1 arity=66
 leaf fn 0 "eve.guard/Cell--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--536323654"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
-leaf fn 4 "vs.core/rt-dbl-bits"
-leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf fn 4 "vs.core/rt-struct-set-mut"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

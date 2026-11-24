@@ -1,16 +1,10 @@
 vs-record 1
 name vs.core/prog-h-reduce-map
 source src/vs/core.vs
-span sha256:4366adaca041e880ec2021bf19d9b9f99b563d966942863e40a7d2890e67fa94 613
-order 781
-module fn fn.wasm sha256:4a8087758002b187876bf406dcfddc6efbcada5a7a4683b3ded8bd9d14866520 1443 kind=1
+span sha256:47b8d4ae543bbfefa7df115b6db91f24a64ca97925d9eea224be12c7bdfed7e7 402
+module fn fn.wasm sha256:a2bbd62ae9d3f97f1c33b877d8b255f495b84813d3a11d8f1eb3905449e18aca 653 kind=1
 leaf fn 0 "vs.core/rt-count"
 leaf fn 1 "vs.core/rt-call0"
-leaf fn 2 "vs.core/rt-map-keys"
-leaf fn 3 "vs.core/rt-map-vals"
-leaf fn 4 "vs.core/rt-hof-at"
-leaf fn 5 "vs.core/rt-map-entry"
-leaf fn 6 "vs.core/rt-call2"
-leaf fn 7 "vs.core/prog-h-reduced?"
+leaf fn 2 "vs.core/rt-map-reduce-kv"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

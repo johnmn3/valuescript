@@ -2,8 +2,8 @@ vs-record 1
 name clo-3e83c6f480c23801
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:5cbd8e8b76583af73cc1f5455f260d1d05ea73d298a39f6d2b521519c86ed8d1 127
-order 1010893
+order 1010904
 module clo-3e83c6f480c23801 clo-3e83c6f480c23801.wasm sha256:6a47e7e36d7ac93b3cdb22677e0a92afde6b2090a06d90dedb12a0b65b098676 356 kind=1 cid=clo-3e83c6f480c23801 capc=1 argc=1 arity=66
 leaf clo-3e83c6f480c23801 0 "vs.core/num-sub"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

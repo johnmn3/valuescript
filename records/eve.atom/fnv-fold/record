@@ -3,7 +3,7 @@ name eve.atom/fnv-fold
 source vendor/eve/src/eve/atom.cljc
 span sha256:77f8697998451561d02ef76007eea86dbb806bd014b78028719d43dc1078931d 68
 module meta meta.wasm sha256:0d1ac39c65952bb17ae57a2f64632b33403843b692979098dd254267eebc0da5 707 kind=0
-module fn fn.wasm sha256:7d964144a3adf63d1788302fc9d100416f69ba53ecfdcaa9e4f02b0e2bc30fa4 847 kind=1 arity=66
+module fn fn.wasm sha256:5696d71020500e777d8c9f1277aea0946fca067a32a72e97272c154e1cc6b893 1286 kind=1 arity=66
 leaf meta 0 "eve.atom/fnv-fold"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,10 +22,10 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-umul-int"
-leaf fn 2 "vs.core/num-uint"
-leaf fn 3 "vs.core/num-long"
-leaf fn 4 "vs.core/num-bxor"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "vs.core/num-uint"
+leaf fn 4 "vs.core/num-long"
 inline eve.int32/i32
 inline eve.int32/imul
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

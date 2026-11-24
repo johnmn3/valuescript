@@ -1,0 +1,11 @@
+<
+not
+vs.core/frame-slot-offset
+vs.core/lazy-realize
+vs.core/prog-h-reduced?
+vs.core/prog-h-xv-walk
+vs.core/rt-call0
+vs.core/rt-hof-at
+vs.core/rt-hof-len
+vs.core/rt-nil?
+vs.macros/defn-core

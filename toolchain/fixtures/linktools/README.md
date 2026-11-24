@@ -1,6 +1,7 @@
 # linktools fixtures — the parity oracle for the `.vs` port of THE LINK's file tools (lane P6-4)
 
 Inputs (every file's sha256 + bytes: `FIXTURES.sha256`):
+
 - `src/fx.vs`, `src/fx2.vs` — the synthetic sources (fx2 = fx with one integer and one string changed).
 - `windows/w0 w3 w6` — `valuescript.wasm compile pair w<S>:3 fx.vs` windows (the committed artifact at f63cad2c8),
   with three injected cases: `w3/m1.wasm` truncated to 20 B (wasm-validate rejects it), `w6/m2.wasm` emptied,
@@ -24,6 +25,7 @@ Inputs (every file's sha256 + bytes: `FIXTURES.sha256`):
   bounds, UTF-8, unknown subsections, a known section after `name`, two `name` sections, object-file custom sections.
 
 Oracle (`oracle/`, the Python tools at f63cad2c8, run from this directory):
+
 - `merge2.stdout.txt` + `merged/` (w0 w3 w6), `merge2-b.stdout.txt` + `merged-b/` (windows2),
   `merge2-dead.stdout.txt` (w0 dead w6: REFUSED, rc 1), `merge2-leaf.stdout.txt` + `merged-leaf/` (w0 w9).
 - `kept*.txt`, `streamdiff*.txt` (wasm-tools absent: the objdump path), `leaflike*.txt`.
@@ -50,9 +52,9 @@ byte (and every linked output's sha256 in `linked-outputs.sha256`) once the corp
 dropdel rows read the live tree and drifted: 9e71c7445's core.vs no longer defines 23 of the template's members, so the
 tree stream dropped 22 (oracle 0) and the deleted / keep / forced streams 27 / 26 / 28 (oracle 5 / 4 / 6). That drift was
 the corpus moving, not a tool; the pin removes it.
+
 - `dropdel-declared` (added 2026-10-15, unit L17-link, second amendment; hand-written expectation like `dropdel-retyped`): the same
-  template, a stream from `src/declared.vs` (the retyped member's def carries the string constant "-finite-num?" as a leaf), `repo-declared/`
-  = `repo-retyped/` plus a corpus defn that binds a PARAMETER named `-finite-num?` (m-auto-par-size-label), so the corpus-token AND
+  template, a stream from `src/declared.vs` (the retyped member's def carries the string constant "-finite-num?" as a leaf), `repo-declared/` = `repo-retyped/` plus a corpus defn that binds a PARAMETER named `-finite-num?` (m-auto-par-size-label), so the corpus-token AND
   stream-leaf guards keep the orphan `vs.macros/-finite-num?` (RED readings, the tool before each step: `dropped 0 · kept by the guard 1`, `KEEP vs.macros/-finite-num?: a corpus token names it (-finite-num?)`, and with the token waived only, `the stream carries a name the link resolves to it (-finite-num?)`), and
   `repo-declared/vs/.dropdel-declared` declares it (`# LOCAL-TOKEN …`: both name guards waived). Expected: the same 2 drops, the same link and verify as
   `dropdel-retyped`, plus ` · declared 1` and `DECLARED vs.macros/-finite-num?: LOCAL-TOKEN …`.

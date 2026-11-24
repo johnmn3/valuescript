@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/IPrintWithWriter--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:53416717313ef7a3da7a0e1c9243fa7655e0a62183b8d60aa5756c17f4cc06fe 59
-order 1008187
+order 1008196
 module fn fn.wasm sha256:93dc66c12c363a39f1f9559a43da0271fb1ababde807b3da4f399b2ada331642 5394 kind=1 arity=66
 leaf fn 0 "eve.core/IPrintWithWriter"
 leaf fn 1 "lookup-value"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

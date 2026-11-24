@@ -3,7 +3,7 @@ name eve.codec/ratio->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:ccbb7f4f778c5a586b7ce722a48046ca870decbf828501da51c91f776eaa2d41 313
 module meta meta.wasm sha256:c3ed2d7fbf84f6324072b1fdf86452ba7854097e1818937f73879b92ad805d8e 821 kind=0
-module fn fn.wasm sha256:5b8104665aa3d5aec734146349c8ef6f28e85236af57378294c5c5a4edebaa2a 2993 kind=1 arity=65
+module fn fn.wasm sha256:12c6e7adf57c7fde5872bf760bd778dbc4f46fb3b5e7d11e7373c72190c6f9b8 3409 kind=1 arity=65
 leaf meta 0 "eve.codec/ratio->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,11 +42,13 @@ leaf fn 17 "vs.core/num-add"
 leaf fn 18 "byte-array"
 leaf fn 19 "eve.codec/MAGIC-0"
 leaf fn 20 "vs.core/num-ubyte"
-leaf fn 21 "aset"
-leaf fn 22 "eve.codec/MAGIC-1"
-leaf fn 23 "eve.codec/put-twos!"
+leaf fn 21 "vs.core/rt-store!"
+leaf fn 22 "vs.core/rt-acc-set"
+leaf fn 23 "aset"
+leaf fn 24 "eve.codec/MAGIC-1"
+leaf fn 25 "eve.codec/put-twos!"
 inline eve.codec/tagged
 inline eve.encoding/integer->twos
 inline eve.encoding/ratio-parts
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

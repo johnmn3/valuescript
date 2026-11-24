@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Float/float-cast!
 source src/java/lang/Float.vs
 span sha256:fe75904454a692b88f4224f9dae47310988deb054fe7a27fdea6fec18ff41a70 323
-order 1007075
+order 1007084
 module fn fn.wasm sha256:912b16d3d91efed1c39090dc4ad1e982805a16c77afee7d467cabbfbe82ccafc 1242 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
@@ -24,4 +24,4 @@ leaf fn 16 "Value out of range for float: "
 leaf fn 17 "java.lang.Double/toString"
 leaf fn 18 "java.lang.IllegalArgumentException"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

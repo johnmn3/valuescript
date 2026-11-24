@@ -3,7 +3,7 @@ name eve.vec/nth-impl
 source vendor/eve/src/eve/vec.cljc
 span sha256:7bd816d6b318e9663c9c0a28b1a4f15c77eb9f2d9d134b9fd031af67a5120fc4 510
 module meta meta.wasm sha256:92bc49eac49d180b0a1fe3863e45c7713898bf69854008e0dedcfa3777db7a66 724 kind=0
-module fn fn.wasm sha256:0f79ca8f2268a25c001952156dfc218b32591c332cd4116e6cde2e928f33ca3f 8144 kind=1 arity=70
+module fn fn.wasm sha256:bf0ed6514437a92bd5de50011e600e2782c19ba730f2245c9d690afa290f83da 12854 kind=1 arity=70
 leaf meta 0 "eve.vec/nth-impl"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,30 +28,30 @@ leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-dec"
 leaf fn 5 "eve.vec/SHIFT_STEP"
-leaf fn 6 "vs.core/num-ushr"
-leaf fn 7 "vs.core/num-shl"
-leaf fn 8 "vs.core/num-ge"
-leaf fn 9 "vs.core/num-sub"
-leaf fn 10 "vs.core/num-long"
-leaf fn 11 "vs.core/num-mul"
-leaf fn 12 "eve.deftype-proto.alloc/node-i32"
-leaf fn 13 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 14 "vs.core/num-not-equals"
-leaf fn 15 "number?"
-leaf fn 16 "vs.core/num-band"
-leaf fn 17 "vs.core/num-add"
-leaf fn 18 "mmap/i32"
-leaf fn 19 "byte-array"
-leaf fn 20 "mmap/u8"
-leaf fn 21 "vs.core/num-ubyte"
-leaf fn 22 "aset"
-leaf fn 23 "vs.core/num-inc"
-leaf fn 24 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 25 "eve.codec/eve-bytes->value"
-leaf fn 26 "eve.vec/MASK"
-leaf fn 27 "vs.core/num-zero?"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "eve.deftype-proto.alloc/node-i32"
+leaf fn 10 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 11 "vs.core/num-not-equals"
+leaf fn 12 "number?"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "byte-array"
+leaf fn 15 "mmap/u8"
+leaf fn 16 "vs.core/num-ubyte"
+leaf fn 17 "vs.core/rt-store!"
+leaf fn 18 "vs.core/rt-acc-set"
+leaf fn 19 "aset"
+leaf fn 20 "vs.core/num-inc"
+leaf fn 21 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 22 "eve.codec/eve-bytes->value"
+leaf fn 23 "eve.vec/MASK"
+leaf fn 24 "vs.core/num-zero?"
+leaf fn 25 "vs.core/num-ge"
+leaf fn 26 "vs.core/num-long"
+leaf fn 27 "mmap/i32"
 inline eve.vec/node-get
 inline eve.vec/read-value-block
 inline eve.vec/tail-offset-calc
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

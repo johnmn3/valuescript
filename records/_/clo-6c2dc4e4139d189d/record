@@ -2,8 +2,8 @@ vs-record 1
 name clo-6c2dc4e4139d189d
 source vendor/eve/src/eve/map.cljc
 span sha256:8d5d762aa6cc945e9ddd34f51c110c328a2bba6a40cdcf3807a7bd99329bd354 1537
-order 1011158
-module clo-6c2dc4e4139d189d clo-6c2dc4e4139d189d.wasm sha256:8a9b4be41dbfc67b6fab2a67383c2404df113c8475a9774a0f90ab2ccd38b9e6 2403 kind=1 cid=clo-6c2dc4e4139d189d capc=2 argc=1 arity=67
+order 1011173
+module clo-6c2dc4e4139d189d clo-6c2dc4e4139d189d.wasm sha256:ca5e9e2d1fc26295cd8211b2381eb81203ffeb59643433c5188d76baebf02336 3159 kind=1 cid=clo-6c2dc4e4139d189d capc=2 argc=1 arity=67
 leaf clo-6c2dc4e4139d189d 0 "eve.map/NODE_HEADER_SIZE"
 leaf clo-6c2dc4e4139d189d 1 "lookup-value"
 leaf clo-6c2dc4e4139d189d 2 "vs.core/num-mul"
@@ -11,10 +11,8 @@ leaf clo-6c2dc4e4139d189d 3 "vs.core/num-add"
 leaf clo-6c2dc4e4139d189d 4 "number?"
 leaf clo-6c2dc4e4139d189d 5 "vs.core/rt-lng-bits"
 leaf clo-6c2dc4e4139d189d 6 "mmap/i32"
-leaf clo-6c2dc4e4139d189d 7 "vs.core/num-band"
-leaf clo-6c2dc4e4139d189d 8 "vs.core/num-zero?"
-leaf clo-6c2dc4e4139d189d 9 "mmap/load-i32"
-leaf clo-6c2dc4e4139d189d 10 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf clo-6c2dc4e4139d189d 11 "vs.core/num-ushr"
+leaf clo-6c2dc4e4139d189d 7 "vs.core/num-bnot"
+leaf clo-6c2dc4e4139d189d 8 "mmap/load-i32"
+leaf clo-6c2dc4e4139d189d 9 "eve.deftype-proto.alloc/-sio-read-i32"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

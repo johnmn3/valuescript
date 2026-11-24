@@ -1,0 +1,3 @@
+vs.core/lazy-seq*
+vs.core/prog-h-re-seq-next
+vs.macros/defn-core

@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit.wasm-builder/wbuf-slot-count
 source src/vs/jit/wasm_builder.vs
 span sha256:f2dc916dffaeab986dab21057ae68ce58bd67d1d915322cb5c895e194849db30 24
-order 9
 module value value.wasm sha256:a6ed24a15c91159e7a0ceea4974c360968f9caafc2a3941490b2c997419dc2f8 315 kind=2
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

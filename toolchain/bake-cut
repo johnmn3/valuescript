@@ -70,7 +70,8 @@ fi
   || { cat "$VS/$work/compile-kernel-assemble.log" >&2; exit 1; }
 run "$VS/$work/wat-port.wasm" generated src/vs/kernel/wasm/program_runtime.vs > "$VS/$work/generated.log" 2>&1 \
   || { cat "$VS/$work/generated.log" >&2; echo "bake-cut: program_runtime.vs's generated NODE section is not current" >&2; exit 1; }
-for w in boot slab-io vars program-runtime closures; do
+# mesh (docs/mesh-in-the-link.md item 2): the worker mesh's primitives, a port with no records — dsl-emit writes it every cut
+for w in boot slab-io vars program-runtime closures mesh; do
   if [ -d "$VS/records/vs.kernel.wasm.$w" ] && [ "$KERNEL_KEYSTREAM" = "1" ]; then
     step "$w: from its records (kernel-assemble k1 records:records/vs.kernel.wasm.$w)"
     run "$VS/$work/kernel-assemble.wasm" k1 records:records/vs.kernel.wasm.$w "$work/wat/$w.wasm" > "$VS/$work/assemble-$w.log" 2>&1 \

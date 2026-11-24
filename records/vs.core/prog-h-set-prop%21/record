@@ -2,8 +2,9 @@ vs-record 1
 name vs.core/prog-h-set-prop!
 source src/vs/core.vs
 span sha256:cbd73c8787c6e5830e1e8e79d06c1638d96cf13b5ca8b9d75789753da2424155 46
-order 2455
-module fn fn.wasm sha256:ff3d2e06128e30cc60d83f5b0240bbecbf5853ebc94d7a93677724be70fe2847 342 kind=1
-leaf fn 0 "aset"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+module fn fn.wasm sha256:38f88fcf290cab0352627cf249ea8ad8fc2f6066e321d35cd7cde99e3c65e610 573 kind=1
+leaf fn 0 "vs.core/rt-store!"
+leaf fn 1 "vs.core/rt-acc-set"
+leaf fn 2 "aset"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

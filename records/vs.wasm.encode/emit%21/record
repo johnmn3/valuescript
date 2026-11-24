@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.encode/emit!
 source src/vs/wasm/encode.vs
 span sha256:160423f6f9c7b1b2a58551a215c1c1485b463f4e3a48eab21d167474f0908059 1179
-order 179
 module fn fn.wasm sha256:ffde7150279caad8b7f80dfdd39103b3f080af3b9e880e8ff5dc4b412a218b07 959 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.reader/read-string"
@@ -18,4 +17,4 @@ leaf fn 10 "vs.core/rt-drop-own"
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/qual
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

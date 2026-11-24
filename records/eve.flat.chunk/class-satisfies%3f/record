@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/class-satisfies?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:04144bce84108b4ce2d6cb6eda7544e78d8bafd32c32a36b9173702c9b0be10c 353
-order 1009106
+order 1009115
 module fn fn.wasm sha256:8d68d94f1ea5e488758adca319639f45a3d9fcd9c8270c796054ac0dfb6982bc 1677 kind=1 arity=67
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "string?"
@@ -31,4 +31,4 @@ leaf fn 23 "vs.core/rt-win-q2"
 leaf fn 24 "assoc"
 leaf fn 25 "vs.core/prog-h-state-swap-stmt4"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

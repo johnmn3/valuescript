@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Character/digit
 source src/java/lang/Character.vs
 span sha256:edf55a9fc375046ae982a7f1f1cbfce24015e998630e797d8224f67c6a1ce389 84
-order 1006950
+order 1006959
 module fn fn.wasm sha256:7aa8b6e4501f1ee5597ba2b415363be9ffab6cfcf3c30f835ce27d3ac10be854 3606 kind=1 arity=66
 leaf fn 0 "char?"
 leaf fn 1 "int"
@@ -29,4 +29,4 @@ leaf fn 21 "nth"
 leaf fn 22 "identity"
 leaf fn 23 "less-than"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

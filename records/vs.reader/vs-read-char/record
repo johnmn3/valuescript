@@ -2,7 +2,6 @@ vs-record 1
 name vs.reader/vs-read-char
 source src/vs/reader.vs
 span sha256:aa6df3c4d1a68fb449247074894f29263cef1aaeca2e4582bfd55cd0441898e4 1489
-order 83
 module fn fn.wasm sha256:bd2efee4fc62ce30358d23e3a8755631c9564aa051176c04e44b4a37af682e36 6118 kind=1
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-at-end?"
@@ -36,4 +35,4 @@ inline vs.reader/vs-octal-char?
 inline vs.reader/vs-read-char-uhex
 inline vs.reader/vs-unicode-char?
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

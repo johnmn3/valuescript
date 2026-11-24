@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-emit-field-read
 source src/vs/jit_wasm.vs
 span sha256:4ba3383dd8d8f7a92ed1aaf8b9095d4f41408f727e3fa2e49c16d14e3b0accd8 539
-order 495
 module fn fn.wasm sha256:ea5633436f85d59a6a356f243f0480e6deca3c2ad0a56765cb19a886e90bfe38 1071 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit.wasm-builder/local-get"
@@ -17,4 +16,4 @@ leaf fn 9 "vs.jit.wasm-builder/i32-add"
 leaf fn 10 "vs.jit-wasm/wu-fi-d1"
 leaf fn 11 "vs.jit-wasm/w5-emit-dcall"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

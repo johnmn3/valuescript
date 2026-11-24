@@ -1,0 +1,11 @@
+vs-record 1
+name vs.interop/__form54
+source src/vs/interop.vs
+span sha256:de0b48199cca7ab66d51094ad65ed1e794f0ff955b743034c46c4f7e2bc6a249 42
+module meta meta.wasm sha256:83f0109d54a57a09cba3ec96e70659ff5bfddebaa267e6b7e7f7d369e57c0cc4 415 kind=0
+leaf meta 0 " vs-invoke"
+leaf meta 1 "vs.interop/invoke*"
+leaf meta 2 "make-fn-value"
+leaf meta 3 "vs.core/rt-var-set!"
+layout none
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

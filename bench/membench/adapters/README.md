@@ -13,11 +13,11 @@ reported bytes must land inside the tolerance stated in that adapter's README.
 An adapter that fails conformance is recorded `adapter_quality: none` with the
 reason — there is no silent middle state.
 
-| Directory | Language | Counter source | Quality |
-|---|---|---|---|
-| `vs/` | VS | `vs.memstat` laps + class census | exact |
-| `java/` | Java | JMH `-prof gc` + JFR allocation events (cross-checked) | exact (cross-validated) |
-| `go/` | Go | `runtime/metrics` | exact |
-| `rust/` | Rust | counting `GlobalAlloc` | exact |
-| `c/` | C | counting allocator (LD_PRELOAD interposition) | exact |
-| `node/` | Node | heap delta across forced GC | **estimate** |
+| Directory | Language | Counter source                                         | Quality                 |
+| --------- | -------- | ------------------------------------------------------ | ----------------------- |
+| `vs/`     | VS       | `vs.memstat` laps + class census                       | exact                   |
+| `java/`   | Java     | JMH `-prof gc` + JFR allocation events (cross-checked) | exact (cross-validated) |
+| `go/`     | Go       | `runtime/metrics`                                      | exact                   |
+| `rust/`   | Rust     | counting `GlobalAlloc`                                 | exact                   |
+| `c/`      | C        | counting allocator (LD_PRELOAD interposition)          | exact                   |
+| `node/`   | Node     | heap delta across forced GC                            | **estimate**            |

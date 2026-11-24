@@ -1,0 +1,8 @@
+clojure-version 1.12.0
+1 (cf-nested [1 2 3 4]) => 8
+2 (cf-transduce [1 2 3 4]) => 6
+3 (reduce conj (partition-all 2 [1 2 3])) => ((3) 1 2) ? = [[1 2] [3]]? false
+4 (transduce (comp (map inc) (partition-all 2)) conj [] [1 2 3]) => [[2 3] [4]]
+5 (gate-printing-run [1 2 3]) => "g 1  g 2  g 3  p 1  p 2  p 3  "
+6 (gate-printing-into [1 2 3]) => "g 1  g 2  g 3  "
+7 (gate-printing-doseq [1 2 3]) => "g 1  g 2  g 3  p 1  p 2  p 3  "

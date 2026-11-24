@@ -1,17 +1,16 @@
 vs-record 1
 name vs.core/prog-h-hof-xfstep
 source src/vs/core.vs
-span sha256:ad57571cc9c70163111dd7ec0520a6a127caf6fe42da52d94651779b5970593b 3602
-order 240
-module fn fn.wasm sha256:6e28b6c7d02b0fcd0f16f2fb867a53cfe1c7445988e3989c5899dcb058ea574a 7082 kind=1
+span sha256:1ac759b8f4a2836e339f40e197cb37f4b8783f6dc90fae37fa8687d30d0589f9 3777
+module fn fn.wasm sha256:22a86b8a59f903949b1f7b25af739ea010ec33459991908f2804a80b1c5d3abe 7440 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-call1"
-leaf fn 3 "vs.core/rt-truthy?"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/frame-create"
-leaf fn 6 "vs.core/rt-acc-set"
-leaf fn 7 "vs.core/prog-h-hof-xfstep"
+leaf fn 3 "vs.core/prog-h-hof-xfstep"
+leaf fn 4 "vs.core/rt-truthy?"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/frame-create"
+leaf fn 7 "vs.core/rt-acc-set"
 leaf fn 8 "vs.core/rt-nil?"
 leaf fn 9 "vs.core/prog-h-hof-xfcat"
 leaf fn 10 "vs.core/prog-h-hof-xfb3"
@@ -26,4 +25,4 @@ inline vs.core/prog--ensure-reduced--1
 inline vs.core/prog--reduced--1
 inline vs.core/prog-h-hof-bump
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

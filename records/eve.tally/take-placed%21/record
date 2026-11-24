@@ -3,7 +3,7 @@ name eve.tally/take-placed!
 source vendor/eve/src/eve/tally.cljc
 span sha256:3b701192d1f78f16b5eaf9945db95ade759e04d75ee28084d7b50b994c57716d 488
 module meta meta.wasm sha256:758822753ef70d26afe13c120001041700efe22b33860ae173a15cc3589348af 843 kind=0
-module fn fn.wasm sha256:e90840bb4a0ef62e4a491dc6bd048f6421cc15efd62f8d2b0673088faaf84a9b 6135 kind=1 arity=66
+module fn fn.wasm sha256:6a080d66b1343316f5ded585cfaed0e10d690be106c98c27e8ff0ba4369afd24 6478 kind=1 arity=66
 leaf meta 0 "eve.tally/take-placed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -83,7 +83,7 @@ leaf fn 57 "mmap/load-i32"
 leaf fn 58 "mmap/cas-i32!"
 leaf fn 59 "vs.core/num-inc"
 leaf fn 60 "vs.core/num-dec"
-leaf fn 61 "vs.core/num-band"
+leaf fn 61 "vs.core/num-bnot"
 leaf fn 62 "vs.thread/worker-id*"
 leaf fn 63 "mmap/i32"
 leaf fn 64 "mmap/i32!"
@@ -95,4 +95,4 @@ leaf fn 69 "try-runtime"
 inline eve.deftype-proto.alloc/domain-root
 inline eve.host/lock!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

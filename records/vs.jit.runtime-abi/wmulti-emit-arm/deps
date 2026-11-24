@@ -7,7 +7,7 @@ vs.jit-wasm/-wuni-param-env-compute
 vs.jit-wasm/w5-cursor-env
 vs.jit-wasm/w5-emit-as
 vs.jit-wasm/w5-emit-sc-close-all
-vs.jit-wasm/w5-emit-sc-open
+vs.jit-wasm/w5-emit-sc-open-for
 vs.jit-wasm/w5-eq-arm-env
 vs.jit-wasm/w5-fn-sc-env
 vs.jit-wasm/w5-getvar-env

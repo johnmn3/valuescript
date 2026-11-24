@@ -10,19 +10,19 @@ python3 vs/term/hosts/browser/serve.py repl.wasm 8765      # then open http://12
 
 ## Design (wasi-sh's Session / ring / worker pattern)
 
-* **The terminal is xterm.js 5.5.0** (`index.html`, from jsdelivr, SRI-pinned) — raw is its natural state: `onData`
+- **The terminal is xterm.js 5.5.0** (`index.html`, from jsdelivr, SRI-pinned) — raw is its natural state: `onData`
   delivers exactly the bytes a terminal would send, a whole key sequence or a whole bracketed paste per call (so an
   injected event can never split one — the contract's key-boundary rule holds by construction). `convertEol: true`
   is the contract's ONLCR.
-* **Main thread** (`host.js`) — `onData` → UTF-8 bytes → a `SharedArrayBuffer` ring + `Atomics.notify`; `onResize` →
+- **Main thread** (`host.js`) — `onData` → UTF-8 bytes → a `SharedArrayBuffer` ring + `Atomics.notify`; `onResize` →
   `ESC [ 8 ; rows ; cols t` into the same ring; the worker's output → `term.write`. The announcement is the guest's
   WASI env: `VS_TERM=raw`, `COLUMNS`, `LINES`.
-* **Worker** (`worker.js`) — the program with a preview1 of the 19 functions every VS artifact imports: args/environ
+- **Worker** (`worker.js`) — the program with a preview1 of the 19 functions every VS artifact imports: args/environ
   from the session, `fd_read(0)` from the ring (`Atomics.wait`), `fd_write(1|2)` → one `postMessage` per call (a
   redraw reaches xterm whole — no tearing), `fd_filestat_get` → 0 for fd 0, 2 for fd 1/2, `poll_oneoff` over the ring
   and a clock, clocks from `Date.now` / `performance.now`, no preopens (`fd_prestat_get` → EBADF, so `slurp` throws),
   `proc_exit` → a thrown exit the page shows as `[exit n]`.
-* **The file edge** (`vs edit --browser`; [`../../SCOPE-DECISIONS.md`](../../SCOPE-DECISIONS.md), decision 7) — when
+- **The file edge** (`vs edit --browser`; [`../../SCOPE-DECISIONS.md`](../../SCOPE-DECISIONS.md), decision 7) — when
   `serve.py --file PATH` serves a file, `GET /file` names it (`X-Veil-File`) and the worker makes that one file the
   whole of a preopened `/` (fd 3) and the program's argument; each write to it is `PUT /file` before `fd_write` returns
   (a failed save is `EIO`, so the program's `spit` throws). Without `--file` the worker preopens nothing, as above.
@@ -30,7 +30,8 @@ python3 vs/term/hosts/browser/serve.py repl.wasm 8765      # then open http://12
 ```
 python3 vs/term/hosts/browser/serve.py edit.wasm 0 --file notes.txt      # what `vs edit --browser notes.txt` runs
 ```
-* **The page host** (`dom.html` + `dom.js`, the `vs.dom` bridge's page; [`../../SCOPE-DECISIONS.md`](../../SCOPE-DECISIONS.md),
+
+- **The page host** (`dom.html` + `dom.js`, the `vs.dom` bridge's page; [`../../SCOPE-DECISIONS.md`](../../SCOPE-DECISIONS.md),
   decision 8) runs a program that renders into the page's own DOM, beside the same `worker.js`. `serve.py --project
   FILE` serves it at `/` with the Veil page's file edge — `/api/init`, `/api/open`, `/api/save` over FILE's directory,
   JSON from the page's own origin only (decision 9). The page also serves `vs.host`'s `timer` op family (L15 C24): it
@@ -44,11 +45,12 @@ python3 vs/term/hosts/browser/serve.py edit.wasm 0 --file notes.txt      # what 
 python3 vs/term/hosts/browser/serve.py veil-page.wasm 0 --project notes.vs --css src/veil/app/veil.css
                                                     # what `vs edit --dom notes.vs` runs (vs/veil/README.md)
 ```
-* **`fetch`** (the network atom on a page — the Clojurians mirror, eve's `doc/network-atoms/IMPL-PLAN.md` §4.7): the page
+
+- **`fetch`** (the network atom on a page — the Clojurians mirror, eve's `doc/network-atoms/IMPL-PLAN.md` §4.7): the page
   announces `fetch` among `VS_HOST_OPS` and answers `fetch get` with one platform `fetch`, in the wasmtime host's shape
   (`{status, headers, body}`, base64 both ways when asked). A cross-origin target answers CORS (the broker's
   `broker.middleware/wrap-cors`; an object store's bucket CORS).
-* **`worker`, `random` and module families** (an app's page).
+- **`worker`, `random` and module families** (an app's page).
   `worker spawn url mode` runs a wasm program in a Web Worker (`worker.js`, its own fd 0 ring and its own frame cutter on
   this thread) and answers its id; host.vs's parent-side calls drive it (`worker-spawn!`, `worker-send!`, `worker-next!`,
   `worker-close!`). Mode `host` is the child side host.vs already declared (`VS_WORKER=1`: a send arrives as
@@ -60,7 +62,7 @@ python3 vs/term/hosts/browser/serve.py veil-page.wasm 0 --project notes.vs --css
   families served by ES modules before `dom.js` loads — `window.vsHostModules = {family: url}` — each imported on its
   first op, a verb being the module's export of the family's name: an app's page names its own
   (a proving library, for example).
-* **Cross-origin isolation** — `SharedArrayBuffer` and the program's shared memory need it: `serve.py` sends
+- **Cross-origin isolation** — `SharedArrayBuffer` and the program's shared memory need it: `serve.py` sends
   `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` (jsdelivr answers with
   `Access-Control-Allow-Origin: *` and `Cross-Origin-Resource-Policy: cross-origin`, so the CDN script loads).
 
@@ -76,9 +78,9 @@ tree's build; `XTERM_DIR` answers the page's CDN requests from a local package (
 
 ## Limits
 
-* A guest that recurses deeply is not measured here: browser worker stacks are smaller than the artifact's 64 MiB
+- A guest that recurses deeply is not measured here: browser worker stacks are smaller than the artifact's 64 MiB
   `max-wasm-stack` (the editor does not recurse deeply).
-* The ring does not apply back-pressure (64 KiB), as in the Node host.
+- The ring does not apply back-pressure (64 KiB), as in the Node host.
 
 ## `jspi.js`: the page's program on the page's own thread (L18 C6)
 

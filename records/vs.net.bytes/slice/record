@@ -2,7 +2,7 @@ vs-record 1
 name vs.net.bytes/slice
 source src/vs/net/bytes.vs
 span sha256:c6ad4266a36ef58b055e4fe176790c2088acbf7d57d948fa6de235c2c87e6bd7 153
-order 1009043
+order 1009052
 module fn fn.wasm sha256:3e576644f465eae2717a0178d5b83a5056e87f8cab3cf3aac77588e8bca505cc 644 kind=1 arity=67
 leaf fn 0 "clo-6f2a6e8327b8214e"
 leaf fn 1 "vs.net.bytes/len"
@@ -14,4 +14,4 @@ leaf fn 6 "vec"
 leaf fn 7 "count"
 leaf fn 8 "vs.net.bytes/join-range"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

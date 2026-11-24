@@ -1,10 +1,10 @@
 == fn
 vs-pos 1 relative
-341 2 2 7 2 27
-430 2 2 3 4 11
-432 2 3 9 3 38 vs.analyzer-scope/git-prefix?
-631 2 3 5 3 74
-638 2 3 44 3 73 vs.analyzer-scope/git-prefix?
-757 2 3 5 3 74
-758 2 2 3 4 11
-764 0 0 0 0 0
+b0+11 2 2 7 2 27
+b0+97 2 2 3 4 11
+b0+99 2 3 9 3 38 vs.analyzer-scope/git-prefix?
+b0+280 2 3 5 3 74
+b0+287 2 3 44 3 73 vs.analyzer-scope/git-prefix?
+b0+388 2 3 5 3 74
+b0+389 2 2 3 4 11
+b0+395 0 0 0 0 0

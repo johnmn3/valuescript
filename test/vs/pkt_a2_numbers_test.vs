@@ -264,13 +264,17 @@
   (is (= [false false false false] [(< 1 ##NaN) (> 1 ##NaN) (<= ##NaN 1) (>= ##NaN ##NaN)]))
   (is (= :cce (try (< 1 "a") (catch ClassCastException _ :cce)))))
 
+;; `hash` is eve's scheme (program_runtime.vs "Merkle Phase 2", operator 2026-11-23: "Yes, eve hashes"), so a value
+;; hashes alike in a VS program and on every eve host — not clojure.lang.Murmur3's numbers. What Clojure promises is
+;; that = values hash alike (its own numbers changed in 1.6); each row below is true on JVM Clojure 1.12.0.
 (deftest hash-across-the-kinds
-  (is (= [1871679806 0 -1703207563 -427027581] [(hash 42) (hash 0) (hash -7) (hash 5000000000000000000)]))
-  (is (= [1073217536 -1075838976 0 0] [(hash 1.5) (hash -0.5) (hash 0.0) (hash -0.0)]))
-  (is (= [3 -2147483648 2147483647] [(hash 1/2) (hash 9223372036854775808N) (hash -9223372036854775809N)]))
+  (is (= (hash 42) (hash 42N)))
+  (is (= (hash -7) (hash -7N)))
+  (is (= (hash 9223372036854775807) (hash 9223372036854775807N)))
+  (is (= (hash 1/2) (hash (/ 2 4))))
+  (is (= (hash 0.0) (hash -0.0)) "(= 0.0 -0.0), so their hashes are equal")
   (is (= (hash 5N) (hash 5)))
-  (is (= (hash 1.5M) (hash 1.50M)))
-  (is (= 466 (hash 1.5M))))
+  (is (= (hash 1.5M) (hash 1.50M))))
 
 ;; The slice-4 fixes and slice 5 (MEASURED on chain s4): a Double key that `get` finds as `assoc` keyed it (the
 ;; emitter's inline key minter keyed a FLOAT64 by its double, $k7tokey by its class); `apply` of the tower's folded fns

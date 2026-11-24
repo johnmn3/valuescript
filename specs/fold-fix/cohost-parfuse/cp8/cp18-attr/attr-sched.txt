@@ -1,0 +1,22 @@
+load 5.99 3.65 2.49 01:41:30 AM ET
+cp17 sched run 1 :: sched 15625 614771968 4929 ms
+cp18 sched run 1 :: sched 15625 614771968 4928 ms
+cp17 sched run 2 :: sched 15625 614771968 5704 ms
+cp18 sched run 2 :: sched 15625 614771968 4981 ms
+cp17 sched run 3 :: sched 15625 614771968 5461 ms
+cp18 sched run 3 :: sched 15625 614771968 4823 ms
+cp17 sched run 4 :: sched 15625 614771968 4736 ms
+cp18 sched run 4 :: sched 15625 614771968 4738 ms
+cp17 sched run 5 :: sched 15625 614771968 4764 ms
+cp18 sched run 5 :: sched 15625 614771968 5001 ms
+cp17 ctrl run 1 :: RUN-TRIP form 1 throw {:vs-type "java.lang.ArithmeticException", :message "integer overflow", :cause nil}
+cp18 ctrl run 1 :: RUN-TRIP form 1 throw {:vs-type "java.lang.ArithmeticException", :message "integer overflow", :cause nil}
+cp17 ctrl run 2 :: RUN-TRIP form 1 throw {:vs-type "java.lang.ArithmeticException", :message "integer overflow", :cause nil}
+cp18 ctrl run 2 :: RUN-TRIP form 1 throw {:vs-type "java.lang.ArithmeticException", :message "integer overflow", :cause nil}
+cp17 ctrl run 3 :: RUN-TRIP form 1 throw {:vs-type "java.lang.ArithmeticException", :message "integer overflow", :cause nil}
+cp18 ctrl run 3 :: RUN-TRIP form 1 throw {:vs-type "java.lang.ArithmeticException", :message "integer overflow", :cause nil}
+cp17 ctrl run 4 :: RUN-TRIP form 1 throw {:vs-type "java.lang.ArithmeticException", :message "integer overflow", :cause nil}
+cp18 ctrl run 4 :: RUN-TRIP form 1 throw {:vs-type "java.lang.ArithmeticException", :message "integer overflow", :cause nil}
+cp17 ctrl run 5 :: RUN-TRIP form 1 throw {:vs-type "java.lang.ArithmeticException", :message "integer overflow", :cause nil}
+cp18 ctrl run 5 :: RUN-TRIP form 1 throw {:vs-type "java.lang.ArithmeticException", :message "integer overflow", :cause nil}
+load 5.44 4.31 2.90

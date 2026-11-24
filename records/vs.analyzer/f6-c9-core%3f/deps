@@ -1,0 +1,7 @@
+form-nth
+not
+reader-symbol?
+str
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer/f1-core-head?
+vs.macros/defn-core

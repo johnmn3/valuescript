@@ -3,7 +3,7 @@ name eve.flat.chunk/scalar-at
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1102e0b11446d5ef143abcd1f987a13d673199c27be9630e91f3d1a5529093f1 483
 module meta meta.wasm sha256:693981882c7d6fbdb54cb9bcda6f3e76877ba5e5071d54c0bc9002a62dcb3bee 813 kind=0
-module fn fn.wasm sha256:c573ba011aff2de5e32704bebbae99b0ab17779d1f8889012834e0a65f00892d 4681 kind=1 arity=66
+module fn fn.wasm sha256:602cce3424d0c96f70a46a8c865c3502320de2555da593b74301524e2368765d 5656 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/scalar-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ inline eve.encoding/make-bytes
 inline eve.flat-io/u8
 inline eve.flat.chunk/bytes-range
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

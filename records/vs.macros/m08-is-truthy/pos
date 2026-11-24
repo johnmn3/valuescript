@@ -1,33 +1,25 @@
 == fn
 vs-pos 1 relative
-365 2 2 3 5 69
-367 2 3 9 3 23 vs.macros/-truthy?
-907 2 3 5 5 68
-909 2 4 15 4 27 vs.macros/-sym
-925 2 4 7 4 75 vs.macros/-list4
-927 2 4 57 4 73 vs.macros/m08-quote
-972 2 -19 21 -19 35 vs.macros/-truthy?
-983 2 -6 29 -6 41 vs.macros/-sym
-1065 2 -19 21 -19 35 vs.macros/-truthy?
-1160 2 4 57 4 73 vs.macros/m08-quote
-1245 2 -6 21 -6 59 vs.macros/-list2
-1251 2 4 57 4 73 vs.macros/m08-quote
-1253 2 -3 7 -3 24 vs.macros/-vec2
-1311 2 4 57 4 73 vs.macros/m08-quote
-1341 2 -18 19 -8 41 vs.macros/-make-list
-1351 2 4 57 4 73 vs.macros/m08-quote
-1364 2 4 45 4 74 vs.macros/m08-pr-str
-1366 2 -4 5 -2 48 vs.macros/-list3
-1382 2 4 45 4 74 vs.macros/m08-pr-str
-1803 2 4 7 4 75 vs.macros/-list4
-2245 2 3 5 5 68
-2246 2 5 15 5 27 vs.macros/-sym
-2262 2 5 7 5 67 vs.macros/-list3
-2264 2 5 49 5 65 vs.macros/m08-quote
-2547 2 -10 40 -10 53 vs.macros/-sym
-2580 2 5 49 5 65 vs.macros/m08-quote
-2701 2 5 37 5 66 vs.macros/m08-pr-str
-3140 2 5 7 5 67 vs.macros/-list3
-3573 2 3 5 5 68
-3574 2 2 3 5 69
-3581 0 0 0 0 0
+b0+35 2 2 3 5 69
+b0+37 2 3 9 3 23 vs.macros/-truthy?
+b0+492 2 -10 32 -10 71 vs.macros/-list2
+b0+494 2 3 9 3 23 vs.macros/-truthy?
+b0+562 2 3 5 5 68
+b0+564 2 4 15 4 27 vs.macros/-sym
+b0+574 2 4 7 4 75 vs.macros/-list4
+b0+576 2 4 57 4 73 vs.macros/m08-quote
+b0+746 2 -11 25 -10 76 vs.macros/-acc5
+b0+751 2 4 57 4 73 vs.macros/m08-quote
+b0+977 2 -31 17 -31 31 vs.macros/m08-pr-str
+b0+1380 2 4 7 4 75 vs.macros/-list4
+b0+1783 2 3 5 5 68
+b0+1784 2 5 15 5 27 vs.macros/-sym
+b0+1794 2 5 7 5 67 vs.macros/-list3
+b0+1796 2 5 49 5 65 vs.macros/m08-quote
+b0+2089 2 -11 32 -11 44 vs.macros/-sym
+b0+2092 2 5 49 5 65 vs.macros/m08-quote
+b0+2197 2 5 37 5 66 vs.macros/m08-pr-str
+b0+2600 2 5 7 5 67 vs.macros/-list3
+b0+2997 2 3 5 5 68
+b0+2998 2 2 3 5 69
+b0+3002 0 0 0 0 0

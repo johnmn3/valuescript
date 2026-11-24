@@ -66,6 +66,7 @@ a data segment gets clobbered on every worker spawn (this was misdiagnosed
 as a V8/Node platform bug — it was a TCB/data collision).
 
 `transform.py` computes per module, dynamically (never hardcoded):
+
 - `E` = max end of ACTIVE data segments (parsed from `wasm-objdump -x`;
   passive segments are ignored — instantiation doesn't write them).
 - `TCB_BASE` = 16-aligned at `max(E, HEADER_SIZE) + 16384`.
@@ -79,6 +80,7 @@ ready → main runs `vs_thread_init()` → main signals go. Main's TCB init
 must happen after the last pre-go instantiation.
 
 TCB layout:
+
 - `+0`: queue head (unused in v1)
 - `+4`: tail (atomic) — next task slot index
 - `+8`: reserved
@@ -90,6 +92,7 @@ TCB layout:
   - `+12`: padding
 
 Protocol:
+
 - **Spawn**: `idx = atomic_add(tail, 1); slot = idx % 4095;` wait for
   `state==0`; write closure; `atomic_store(state, 1)` (release).
 - **Worker**: scan slots; `CAS(state, 1, 2)`; if success, invoke closure
@@ -134,6 +137,7 @@ funcref table are identical across workers. `call_indirect` works.
 ## Language API
 
 `vs/src/vs/thread.vs` additions:
+
 - `(thread-join fut)`: Blocks until the future completes, returns value.
   Serial path: identity (since `thread-future` returns the value directly).
   Threaded path: rewired to `vs_thread_join`.
@@ -142,6 +146,7 @@ funcref table are identical across workers. `call_indirect` works.
 `thread-future` is rewired by the host to spawn instead of executing inline.
 
 `pmap` can be built on `thread-future` + `thread-join`:
+
 ```clojure
 (defn pmap [f coll]
   (let [futs (mapv #(thread-future (fn [] (f %))) coll)]
@@ -151,6 +156,7 @@ funcref table are identical across workers. `call_indirect` works.
 ## Status and Next Steps
 
 **Working**:
+
 - Module transform (memory import, primitives, rewiring).
 - Node.js mesh host (shared memory, worker spawn).
 - TCB and task queue protocol.
@@ -158,6 +164,7 @@ funcref table are identical across workers. `call_indirect` works.
   (vs 46ms serial JS; 23x speedup; results bit-identical).
 
 **In progress**:
+
 - Worker closure dispatch: The worker loop correctly scans and claims
   tasks, but invoking the VS dispatcher from a worker instance throws.
   Root cause under investigation: likely the worker's runtime globals
@@ -167,6 +174,7 @@ funcref table are identical across workers. `call_indirect` works.
   a flag. Alternatively, initialize worker globals by copying from main.
 
 **v2**:
+
 - Generic closure support (currently restricted).
 - `future` macro + `deref` integration.
 - Allocator-aware TCB placement (currently fixed offset).
@@ -178,6 +186,7 @@ The multi-threaded persistent nursery must avoid thread-local arenas
 (a standing constraint) and fit the non-thread-local allocation model.
 
 **Design**: A shared nursery region in shared memory, managed via atomics:
+
 - **Allocation**: Bump pointer with `atomic_rmw_add`. Threads allocate
   short-lived boxes (numeric temporaries, per-assoc garbage) from the
   shared nursery. No thread-locality; the bump is atomic.

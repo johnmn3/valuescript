@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/ls-core-name?
+source src/vs/analyzer.vs
+span sha256:36710d50c73d48bc0d72e6149004547cadedfa2b2fbca07529029120d0ecfb4d 170
+module fn fn.wasm sha256:9ad8147b3fc94c637c8f96b0275f7acad3ae92cc02b2905c9a67c4cf6da1897e 1193 kind=1
+leaf fn 0 "vs.analyzer/scope-local"
+leaf fn 1 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 2 "vs.analyzer-scope/ns-context-abs"
+leaf fn 3 "nsc: not an NsContext (no NSCTX)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "/"
+leaf fn 7 "str"
+leaf fn 8 "vs.analyzer-scope/nsc-resolve-refer"
+inline vs.analyzer-scope/nsc-resolve
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

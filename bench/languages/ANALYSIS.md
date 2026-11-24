@@ -102,6 +102,7 @@ a single memory read, not a Proxy trap → Map lookup chain.
 (let [cost (if (= a b) 0 1)]
   (+ cost x))
 ```
+
 ```javascript
 // Generated:
 (function() { var l5 = ($._valEq(a, b) ? 0 : 1); return (l5 + x); })()
@@ -113,6 +114,7 @@ blocks (from `when`, implicit do in `loop` bodies) do the same:
 ```clojure
 (when (< i n) (aset a i v) (recur (inc i)))
 ```
+
 ```javascript
 // Generated:
 ((l0 < 10000) ? (function() { l_a[l_i] = v; return <recur>; })() : null)
@@ -125,17 +127,20 @@ closures (10k outer × 10k inner × 2 nested when/do blocks).
 ### Fix: Comma expressions and block scoping
 
 **For `let`** — emit as comma expression when the body is a single expression:
+
 ```javascript
 // Instead of: (function() { var l5 = init; return body; })()
 // Emit:       (l5 = init, body)
 ```
 
 For multi-binding `let`, use V8 block scoping:
+
 ```javascript
 { let l5 = init1, l6 = init2; result = body; }
 ```
 
 **For `do`** — emit as comma expression:
+
 ```javascript
 // Instead of: (function() { stmt1; stmt2; return last; })()
 // Emit:       (stmt1, stmt2, last)
@@ -159,6 +164,7 @@ for scoping, but the slot numbering already prevents collisions.
     (aset a i (+ (aget a i) (rem j u)))
     (recur (inc j))))
 ```
+
 ```javascript
 var _recur1 = false, _recurArgs1;
 var l_j = 0;
@@ -189,11 +195,13 @@ allocations. V8's young-generation GC handles small allocations well, but
 
 For multi-arg recur where bindings cross-reference (e.g., `(recur b a)`),
 use individual temp vars:
+
 ```javascript
 var _t0 = l_b, _t1 = l_a; l_a = _t0; l_b = _t1;
 ```
 
 For single-arg recur (extremely common), emit direct assignment:
+
 ```javascript
 l_j = (l_j + 1);  // no temp needed when only one binding
 ```
@@ -207,6 +215,7 @@ l_j = (l_j + 1);  // no temp needed when only one binding
 ### What happens
 
 `(nth s1 i)` compiles to a call to `core.js:nth()`, which does:
+
 1. Null check on index
 2. typeof check on index
 3. Null check on collection
@@ -238,6 +247,7 @@ case 'nth':
 Better: add a `char-at` intrinsic that compiles to `s.charCodeAt(i)` or
 `s[i]` for known-string contexts. The levenshtein benchmark could use
 `.charAt` interop directly:
+
 ```clojure
 (= (.charAt a (dec j)) (.charAt b (dec i)))
 ```
@@ -253,6 +263,7 @@ Better: add a `char-at` intrinsic that compiles to `s.charCodeAt(i)` or
 `(= (nth s1 j) (nth s2 i))` compiles to `$._valEq($.nth(s1,j), $.nth(s2,i))`.
 
 `_valEq` (runtime.js:1108):
+
 ```javascript
 function(a, b) {
   if (a === b) return true;
@@ -294,21 +305,21 @@ V8 can't prove it's always a number, so it inserts type guards.
 
 ## Impact Estimates
 
-| Fix | fibonacci | loops | levenshtein |
-|-----|----------|-------|-------------|
-| #1 Direct closure binding | **1.5–2x** | — | minor |
-| #2 Eliminate IIFEs | 1.1x | **1.5–2x** | **1.3–2x** |
-| #3 Eliminate recur arrays | — | **2–4x** | minor |
-| #4 Intrinsify nth/charAt | — | — | **1.5–2x** |
-| #5 Emit === for primitives | — | — | 1.1x |
-| **Combined** | **~2x** | **~4–8x** | **~3–4x** |
+| Fix                        | fibonacci  | loops      | levenshtein |
+| -------------------------- | ---------- | ---------- | ----------- |
+| #1 Direct closure binding  | **1.5–2x** | —          | minor       |
+| #2 Eliminate IIFEs         | 1.1x       | **1.5–2x** | **1.3–2x**  |
+| #3 Eliminate recur arrays  | —          | **2–4x**   | minor       |
+| #4 Intrinsify nth/charAt   | —          | —          | **1.5–2x**  |
+| #5 Emit === for primitives | —          | —          | 1.1x        |
+| **Combined**               | **~2x**    | **~4–8x**  | **~3–4x**   |
 
 ### Projected numbers after fixes
 
-| Benchmark | Current | Projected | Python | Ruby |
-|-----------|---------|-----------|--------|------|
-| fibonacci | 3,247ms | ~1,600ms | 2,508ms | 2,142ms |
-| loops | 36,373ms | ~5,000ms | 4,783ms | 5,463ms |
+| Benchmark   | Current  | Projected | Python   | Ruby    |
+| ----------- | -------- | --------- | -------- | ------- |
+| fibonacci   | 3,247ms  | ~1,600ms  | 2,508ms  | 2,142ms |
+| loops       | 36,373ms | ~5,000ms  | 4,783ms  | 5,463ms |
 | levenshtein | 36,005ms | ~10,000ms | 10,572ms | 5,690ms |
 
 With all fixes applied, ValueScript would be **competitive with Python/Ruby**

@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/wfr-module-for
 source src/vs/jit_wasm.vs
 span sha256:77e067b2d107bccd807f2bbb6522bb0bac1cc23e86b4d5d49f3d5f797d76b1fe 2380
-order 160
 module fn fn.wasm sha256:2d0399317792d5ad36ea85b1e017502d89c42053e7cf1104db79f06c4073d511 3304 kind=1
 leaf fn 0 "vs.jit-wasm/w4-fixed-native?"
 leaf fn 1 "vs.jit-wasm/contains-recur"
@@ -44,4 +43,4 @@ inline vs.jit-wasm/param-count
 inline vs.jit-wasm/w4-param-env
 inline vs.jit-wasm/w4-scalar-native?
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

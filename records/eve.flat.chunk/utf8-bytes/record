@@ -5,7 +5,7 @@ span sha256:3cec9d781cba9d4de65fd600b97c2541fe40e3b16ea232081ceaec6e67543800 48
 module meta meta.wasm sha256:573e42182dffed902b765eec2630cc328d34c1d8d0d0f2d7ff58af4fd79940aa 785 kind=0
 module value value.wasm sha256:5722b205928cbf3b38aa7264a1b01a0e69fa9d9454dbb4ec33a40894556dfe56 399 kind=2
 module meta.1 meta.1.wasm sha256:e5f4a35bc874f54e66be50b5d4d485b999c514a8d58805740e0f31425b33649e 624 kind=0
-module fn fn.wasm sha256:14d6ceefc3ec8e1ebfa2b45b1c8d371f1d57d2506bdbff6733a1daa1f3828164 1166 kind=1 arity=65
+module fn fn.wasm sha256:28e4fca91a908742513292e19aa4e4317f62e13fb313d7c0885f9592201dba6d 1333 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/utf8-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,8 +51,10 @@ leaf fn 9 "vs.core/num-lt"
 leaf fn 10 "vs.core/num-add"
 leaf fn 11 "mmap/u8"
 leaf fn 12 "vs.core/num-ubyte"
-leaf fn 13 "aset"
-leaf fn 14 "vs.core/num-inc"
+leaf fn 13 "vs.core/rt-store!"
+leaf fn 14 "vs.core/rt-acc-set"
+leaf fn 15 "aset"
+leaf fn 16 "vs.core/num-inc"
 inline eve.encoding/utf8-bytes
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

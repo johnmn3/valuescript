@@ -52,6 +52,7 @@ vs.core/char-count
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-lt
+vs.core/prog-h-c9-site
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
@@ -60,7 +61,6 @@ vs.macros/and-core
 vs.macros/cond-core
 vs.macros/cond-thread-chain
 vs.macros/defn-core
-vs.macros/expand-auto-thread-last
 vs.macros/expand-for
 vs.macros/lazy-seq-core
 vs.macros/or-core

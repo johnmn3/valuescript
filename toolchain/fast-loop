@@ -7,7 +7,7 @@
 # The dev image is the `:redef` link of the tree's records (BYFORM_LINK_POLICY=redef byform-link; its .symtab beside it).
 # The session runs as `session exec lazy` — exec: THE INLINER off and the fn modules' invoke.d0-d3; lazy: the
 # loaded-record registry names each definition's record (boot.vs $rec_add → program-runtime `rowname`) — under
-# vs/term/hosts/c/vs-embed `--exec-load abi` (built by vs/term/hosts/c/build when absent).
+# vs/term/hosts/c/vs-embed `--exec-load abi` (built by vs/term/hosts/c/build when absent or stale).
 #
 # Four gating cases and three pending ones (the last, the KERNEL-FILE edit: U4.4b, a vars.vs defn through THE SESSION's
 # kernel arm and the embedder's kernel row — `kecall`), each from its own source file (the shipped text is read and must still be there): a compiler form,
@@ -36,7 +36,7 @@ IMG="$(cd "$(dirname "${1:?usage: fast-loop <dev-image.wasm> [<work-dir>]}")" &&
 [ -s "${IMG%.wasm}.symtab" ] || { echo "fast-loop: no ${IMG%.wasm}.symtab beside the dev image" >&2; exit 2; }
 W="${2:-$VS/.work/fast-loop}"; mkdir -p "$W"; W="$(cd "$W" && pwd)"
 EMBED="$VS/term/hosts/c/vs-embed"
-[ -x "$EMBED" ] || bash "$VS/term/hosts/c/build" >&2 || { echo "fast-loop: vs-embed did not build" >&2; exit 2; }
+bash "$VS/term/hosts/c/build" --if-stale >&2 || { echo "fast-loop: vs-embed did not build" >&2; exit 2; }
 SES="$W/ses"; rm -rf "$SES"; mkdir -p "$SES"; : > "$W/rows"; : > "$W/err"
 et() { TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET'; }
 # the shipped text of a defn, by its first line in its file (the receipt edits that text, so it must still be there)

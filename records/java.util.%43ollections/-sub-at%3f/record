@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Collections/-sub-at?
 source src/java/util/Collections.vs
 span sha256:1c31cc7e960a8567604cb09469622fab7351f0d12b1a2c70ce6f0203fe7a2165 122
-order 1007366
+order 1007375
 module fn fn.wasm sha256:eb52e70fea6fa7d1d9a44da28a07daf4202d0633b30ca96d6df421eabf1b6d6e 486 kind=1 arity=67
 leaf fn 0 "true?"
 leaf fn 1 "lookup-value"
@@ -12,4 +12,4 @@ leaf fn 4 "range"
 leaf fn 5 "map"
 leaf fn 6 "every?"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

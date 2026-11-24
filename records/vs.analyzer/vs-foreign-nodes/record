@@ -2,22 +2,20 @@ vs-record 1
 name vs.analyzer/vs-foreign-nodes
 source src/vs/analyzer.vs
 span sha256:840a10b6e223ba22bac86f0dd972d333009be5e5793e10f4e93ee7f4b01139ba 700
-order 796
-module fn fn.wasm sha256:7d314f227be84ef7cad2bda93956cda84dcac343f18b9a1d73557510be343b47 1769 kind=1
+module fn fn.wasm sha256:e9b10de18105f29a12b1a60d710f94a834ce595106238d36c7625e969c564b67 1725 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
-leaf fn 1 "vs.analyzer-scope/nsc-wasm-modules"
-leaf fn 2 "vs.analyzer-scope/nsc-wit-modules"
-leaf fn 3 "vs.analyzer-scope/nsmod-count"
-leaf fn 4 "vs.analyzer/accumulator-push"
-leaf fn 5 "vs.analyzer-scope/nsmod-at"
-leaf fn 6 "vs.analyzer/vs-wasm-module-forms"
-leaf fn 7 "vs.analyzer-scope/nsmod-ns"
-leaf fn 8 "vs.analyzer-scope/nsc-new"
-leaf fn 9 "js-nth"
-leaf fn 10 "form-count"
-leaf fn 11 "vs.analyzer-scope/nsmod-set-bound!"
-leaf fn 12 "vs.analyzer/vs-analyze"
-leaf fn 13 "vs.analyzer/vs-wit-module-forms"
-inline vs.analyzer/vs-foreign-analyze
+leaf fn 1 "vs.analyzer-scope/ns-context-abs"
+leaf fn 2 "nsc: not an NsContext (no NSCTX)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/accumulator-push"
+leaf fn 7 "vs.analyzer/vs-wasm-module-forms"
+leaf fn 8 "vs.analyzer/vs-foreign-analyze"
+leaf fn 9 "vs.analyzer/vs-wit-module-forms"
+inline vs.analyzer-scope/nsc-wasm-modules
+inline vs.analyzer-scope/nsc-wit-modules
+inline vs.analyzer-scope/nsmod-at
+inline vs.analyzer-scope/nsmod-count
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -4,7 +4,7 @@
 (origin/main). Written 2026-10-11 (US Eastern).
 
 **Problem.** `vs/bench/1brc/bench_parallel_wasm.vs` at 500k rows is correct under 1, 2 and 4 workers
-(byte-identical 407-station output) but scales *negatively*: 1 worker 4 s, 2 workers 14 s, 4 workers 35 s.
+(byte-identical 407-station output) but scales _negatively_: 1 worker 4 s, 2 workers 14 s, 4 workers 35 s.
 The April JavaScript runtime ("VSv1") scaled a sibling 1BRC program 4.1× on 4 cores at 100k rows; this
 program's own April ancestor never produced a parallel result (§0). This document designs one solution
 per identified bottleneck, each anchored to what VSv1 actually did and why it worked.
@@ -13,10 +13,10 @@ per identified bottleneck, each anchored to what VSv1 actually did and why it wo
 
 ## 0. Provenance — what was read, what could not be verified here
 
-**Vocabulary.** Throughout, *VSv1* is the April 2026 JavaScript-hosted runtime — trunk commit `1b37d45e`
+**Vocabulary.** Throughout, _VSv1_ is the April 2026 JavaScript-hosted runtime — trunk commit `1b37d45e`
 (2026-04-27), the reference `vs/bench/VS-PERF-HISTORY-2026-10.md` uses for the same name — plus the three
 2026-04-30 commits that produced its 1BRC parallel result (`fe8d1afda`, `0cc11c980`, `67a2cd0d4`).
-*VSv2* is the current wasm runtime (`vs/src/vs/kernel/wasm/*`, `vs/src/vs/*.vs`, `vs/wasm-threads/*`).
+_VSv2_ is the current wasm runtime (`vs/src/vs/kernel/wasm/*`, `vs/src/vs/*.vs`, `vs/wasm-threads/*`).
 All five commits are reachable in this clone and every VSv1 citation below is of the form
 `<commit>:<path>:<lines>`, read with `git show`.
 
@@ -39,7 +39,7 @@ carries timings, and no bench doc or perf-history file records 4 s / 14 s / 35 s
 byte read was `prog--aget--2` → `rt-aget1`, returning a stored box offset that `file-bytes` had minted once
 per byte at load (small values, cache hits) — zero fresh boxes per read — and that version OOM'd at 2 and
 4 workers per its own commit message. So the `charCodeAt` boxing component of bottleneck 1 (§3.2, §4.1
-step 5) exists only at the tip and is tagged *tip only*; the numeric-tower boxing, the allocator convoy,
+step 5) exists only at the tip and is tagged _tip only_; the numeric-tower boxing, the allocator convoy,
 the replay and the clock are common to both versions. The brief's measurements should be re-attributed
 to a version by whoever holds the measurement log, or re-run (§7).
 
@@ -49,11 +49,11 @@ to a version by whoever holds the measurement log, or re-run (§7).
   exist** in this container (`ls` fails; nothing matching is committed on any fetched branch). The
   measured figures quoted from them (48× allocation blowup at 4 workers, 67 MB → 1196 MB, 2.08 clock
   bumps per row, the clock no-op A/B 4.6× → 4.0×) are carried verbatim from the task brief and are
-  tagged *(research brief, unverified here)* wherever used.
+  tagged _(research brief, unverified here)_ wherever used.
 - The toolchain was **absent when the first revision was written**; it was installed for the 2026-10-11
   revision (wasmtime 45.0.1, wabt 1.0.39, the `vs` launcher — `scripts/ensure-wasm-toolchain`, now run by
   the session hook). The compiled bench's shape is now **measured**, not inferred — the block below; claims
-  that still rest on reading alone keep their *inferred* tag.
+  that still rest on reading alone keep their _inferred_ tag.
 - Rule 19 (estimates carry their basis): every magnitude in §5 names the measurement it rests on.
 
 **Measured on this box (2026-10-11, after the toolchain install; the commands, logs and the compiled
@@ -116,29 +116,29 @@ row**. Each worker was a separate V8 isolate with its own JS heap. In the thread
 (`bench_parallel.vs` — as written; on that trunk it produced no output, §0) the whole hot loop lived in
 that private heap: the file bytes were a Node `Buffer`, the hash table JS arrays, integer arithmetic raw
 JS operators on unboxed numbers. In the fold bench that
-produced the recorded 4.1× (`idiomatic_1brc_fold.vs`), every row *did* allocate in the shared slab — a
+produced the recorded 4.1× (`idiomatic_1brc_fold.vs`), every row _did_ allocate in the shared slab — a
 transient-map `assoc!` and a small map literal per row — but **through the worker's own thread-owned
 pages**, so no per-block compare-and-swap was shared with any other thread. In neither bench did a store
 bump a shared clock. The shared slab carried what had to cross threads: closure references, per-chunk
 results, and (in the fold bench) the per-chunk partial maps. Startup was concurrent and workers
-initialised by *attaching* to main's state, never by re-running the program.
+initialised by _attaching_ to main's state, never by re-running the program.
 
 VSv2 inverted every one of those properties without intending to:
 
-| Property | VSv1 (why it scaled) | VSv2 today (why it collapses) |
-|---|---|---|
-| Per-row integer math | JS operators, V8 small-int, zero allocation (`1b37d45e:src/vs/jit.js:892-897`) | every `*`, `bit-xor`, `bit-and`, `inc` is a numeric-tower call that returns a *boxed* Long; boxes ≥ 4096 miss the cache and allocate (`program_runtime.vs:3702-3718, 4266-4280, 2501-2507, 15102-15125`) |
-| Where allocation lands | per-isolate heap, or the slab through **thread-owned pages** with no compare-and-swap on the allocation path (`1b37d45e:src/vs/eve/thread_alloc.js:14-26`) | every box is a slab block from a **shared** per-class current page with an atomic cursor and a compare-and-swap per claim (`alloc.vs:928-980, 596-660`) |
-| Array stores | `a[i] = v` inline (`jit.js:947-956`) | `aset` first bumps a **single shared 64-bit clock** with an atomic read-modify-write (`core.vs:8667-8668`, `program_runtime.vs:14926-14927`) |
-| Worker init | attach slab, create per-thread allocator, wait for messages (`thread.js:2196-2217`) | replay the whole of `_start`'s initialisation, input `slurp`, merge and the compiler template's own inlined init included (`transform.py:184-231, 320-330`; §3.5) |
-| Worker spawn | all N spawned concurrently (`thread.js:647-660`) | sequential spawn, per-worker compile, serialised init (`mesh.mjs:60-104`, `main.rs:110-141`) |
+| Property               | VSv1 (why it scaled)                                                                                                                                       | VSv2 today (why it collapses)                                                                                                                                                                            |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Per-row integer math   | JS operators, V8 small-int, zero allocation (`1b37d45e:src/vs/jit.js:892-897`)                                                                             | every `*`, `bit-xor`, `bit-and`, `inc` is a numeric-tower call that returns a _boxed_ Long; boxes ≥ 4096 miss the cache and allocate (`program_runtime.vs:3702-3718, 4266-4280, 2501-2507, 15102-15125`) |
+| Where allocation lands | per-isolate heap, or the slab through **thread-owned pages** with no compare-and-swap on the allocation path (`1b37d45e:src/vs/eve/thread_alloc.js:14-26`) | every box is a slab block from a **shared** per-class current page with an atomic cursor and a compare-and-swap per claim (`alloc.vs:928-980, 596-660`)                                                  |
+| Array stores           | `a[i] = v` inline (`jit.js:947-956`)                                                                                                                       | `aset` first bumps a **single shared 64-bit clock** with an atomic read-modify-write (`core.vs:8667-8668`, `program_runtime.vs:14926-14927`)                                                             |
+| Worker init            | attach slab, create per-thread allocator, wait for messages (`thread.js:2196-2217`)                                                                        | replay the whole of `_start`'s initialisation, input `slurp`, merge and the compiler template's own inlined init included (`transform.py:184-231, 320-330`; §3.5)                                        |
+| Worker spawn           | all N spawned concurrently (`thread.js:647-660`)                                                                                                           | sequential spawn, per-worker compile, serialised init (`mesh.mjs:60-104`, `main.rs:110-141`)                                                                                                             |
 
 The five designs below restore each property in the current substrate, in the order that moves the
 scoreboard fastest (§5). None of them adds JavaScript: every runtime change is `.vs` or WAT in the
 kernel, the transform change is Python, and the host change is in the Rust host (`main.rs`). The Node
 host `vs/wasm-threads/mesh.mjs` is JavaScript the tree's own policy does not admit — run here,
 `bash vs/scripts/js-census --check` prints `NOT-ADMITTED other vs/wasm-threads/mesh.mjs … FAILED`, and
-`vs/CLAUDE.md` says "write no JavaScript" — so this design only *deletes* from it (§4.5) and adds nothing.
+`vs/CLAUDE.md` says "write no JavaScript" — so this design only _deletes_ from it (§4.5) and adds nothing.
 
 ---
 
@@ -170,12 +170,12 @@ This section is the shared evidence base; each design in §4 points back here.
   main-side merges instead of 98 (`67a2cd0d4:src/vs/macros.js:3105-3124`); removing the workers'
   `resourceLimits`, whose OOM kills had capped parallelism at 2–3 of 4 workers
   (`67a2cd0d4:src/vs/thread.js:482-494`); and O(n) iterator materialisation of the lazy partition seq.
-  Per dispatch VSv1 paid real overhead — a page-sync of *every* slab page before each call
+  Per dispatch VSv1 paid real overhead — a page-sync of _every_ slab page before each call
   (`1b37d45e:src/vs/thread.js:183-197`, ≤ 50 ms), closure recompilation from source on every call
   (`:1934-1948`) — and won by amortising it over few, large chunks; the current wasm mesh's mailbox
   dispatch is far cheaper and already uses one chunk per worker.
 - **Blocking without the event loop.** `pmapSync` had workers post results on a transferred
-  `MessageChannel` port *and* `Atomics.add` a shared counter; main did `Atomics.wait` on the counter and
+  `MessageChannel` port _and_ `Atomics.add` a shared counter; main did `Atomics.wait` on the counter and
   drained the ports synchronously with `receiveMessageOnPort` (`fe8d1afda` message). The current wasm
   mesh's mailbox + `memory.atomic.wait32` is the same shape and is **not** a bottleneck (the brief
   exonerates it; nothing below touches it).
@@ -208,7 +208,7 @@ property read `$.<munged>` (`jit.js:868-872`), and on 04-30 those reads were sti
 had landed (`runtime.js:1406-1410`: "$ns reads/writes go through the shared slab atom at slot 0"), so the
 runtime source, not the plan, is the record of April state.
 
-`bench_parallel.vs` was written to have each worker re-read the *file* privately
+`bench_parallel.vs` was written to have each worker re-read the _file_ privately
 (`(thread-future (fn [] (process-chunk (file-bytes fpath) start end-pos)))`,
 `1b37d45e:bench/1brc/bench_parallel.vs:78-89`) — a `readFileSync` into the worker's own heap, not a
 replay of the program — but on that trunk it produced no output (§0). The program that did scale read
@@ -244,9 +244,9 @@ the file once on main and shipped each worker its partition of lines by structur
   317-330`). That is the configuration under which 4.1× was measured.
 
 **Semantic note the design must not copy blindly:** VSv1 numbers were JS doubles. `(* (bit-xor h b)
-0x01000193)` was *inexact* past 2^53 and `(unsigned-bit-shift-right x 0)` truncated via ToUint32.
+0x01000193)` was _inexact_ past 2^53 and `(unsigned-bit-shift-right x 0)` truncated via ToUint32.
 VSv2's numeric tower is Clojure's: exact 64-bit longs with overflow detection (`b1973a4` message). The
-unboxing design in §4.1 keeps VSv2's semantics; it only removes the *boxing* of results, not the
+unboxing design in §4.1 keeps VSv2's semantics; it only removes the _boxing_ of results, not the
 arithmetic contract.
 
 ### 2.4 Allocator under contention: thread-owned pages
@@ -262,7 +262,7 @@ plus a byte write into a slot." (`1b37d45e:src/vs/eve/thread_alloc.js:1-32`). Me
 2. `free(addr)`: if `page.owner === this.threadId`, clear the bit and push to the free list; otherwise
    push the offset onto the page's return queue with one atomic add (`thread_alloc.js:311-345`,
    `:413-433`).
-3. The only contended operation is claiming a *page*, once per page, not per block
+3. The only contended operation is claiming a _page_, once per page, not per block
    (`docs/thread-owned-pages-plan.md:72-110`); page creation itself touches no shared compare-and-swap
    (`1b37d45e:src/vs/eve/page_pool.js:263-291`). Orphaned pages are adopted by a compare-and-swap on the
    page header's owner field when a thread finds none of its own free (`thread_alloc.js:247-273` call
@@ -273,7 +273,7 @@ plus a byte write into a slot." (`1b37d45e:src/vs/eve/thread_alloc.js:1-32`). Me
 
 The thread id came from Node (`thread.js:2205-2210`: "Without this, every worker inits at threadId=0 and
 parallel allocs from different workers race on the same owned-page lists"). The plan that introduced
-this model lists exactly today's VSv2 symptoms as its *before* state: "Bitmap CAS contention: Every
+this model lists exactly today's VSv2 symptoms as its _before_ state: "Bitmap CAS contention: Every
 allocation does `Atomics.compareExchange` on shared bitmap words" and "Slab growth races"
 (`docs/thread-owned-pages-plan.md:41-50`).
 
@@ -332,7 +332,7 @@ and a row ends with 2–4 `aset`s into `make-array` slots and an `int-array` (li
   (`vs/bench/VS-PERF-HISTORY-2026-10.md` §"nqueen's memory growth", items 2–4: the `box_big` probe runs
   700 ms / 146 MB on the routed builder against 50 ms / 23.5 MB on the pre-routing builder
   `f87257fc`, whose emitted code kept "the arithmetic inline").
-- `.charCodeAt` is a *host-served* method name (`vs/src/vs/analyzer_scope.vs:535-541`): the call keeps the
+- `.charCodeAt` is a _host-served_ method name (`vs/src/vs/analyzer_scope.vs:535-541`): the call keeps the
   bake's `h.c1` ground row — `ground.json` row 415 `{"leg":"h.c1","name":"charCodeAt","target":"cca"}`.
   The arm is `cca`: `(runtime/runtime_box_i32 (kernel/string_byte_at s (uzp i)))`
   (`program_runtime.vs:7953-7954`; WAT twin `program-runtime.wat:8841-8842`, where `$box_i32` is the raw
@@ -362,7 +362,7 @@ and a row ends with 2–4 `aset`s into `make-array` slots and an `int-array` (li
   reading) and the join widens f64 or i32 with an offset to an offset (`w5-join-skip`, `:2178-2190`), so
   the bench's `p`, `i`, `idx` are boxed locals, and `(inc p)` is a by-name crossing whose `mk_lng` result
   at an offset ≥ 4096 is a `bdm` miss — a fresh block per byte. (The self-recursive-fn `pbyte` rule at
-  `:1425-1434` is about fn *parameters*, not body-loop slots.) `h` starts as the literal `0x811c9dc5`,
+  `:1425-1434` is about fn _parameters_, not body-loop slots.) `h` starts as the literal `0x811c9dc5`,
   which `d-emit-literal` types f64 because it is above i32 range (`backend.vs:598-604`), and is fed
   `HOST`; its join **is** the float box — `w5-join-skip` joins an offset feed with an f64 init to
   `HOST-F64` (`jit_wasm.vs:2182-2190`) — so each `recur` normalises the crossing's result
@@ -376,8 +376,8 @@ and a row ends with 2–4 `aset`s into `make-array` slots and an `int-array` (li
   `<args> · i32.const <leaf S> · call u.d<n>`, and THE LINK resolves `(S, n)` once, rewriting it to a direct
   `call F` (or an adapter) — not a run-time walk of the closure dispatch chains (`boot.wat:573-575,
   3194-3200`). So each routed `vs.core/num-*` crossing in the bench is one direct wasm call plus its operand
-  boxing; the per-op *allocation*, not dispatch, is what the design charges. Two costs sit beside it:
-  (i) `byte-at` is a `def`'d fn *value*, applied through a funcref-table row by `call_indirect`
+  boxing; the per-op _allocation_, not dispatch, is what the design charges. Two costs sit beside it:
+  (i) `byte-at` is a `def`'d fn _value_, applied through a funcref-table row by `call_indirect`
   (`boot.wat:3194-3200`), twice per byte; (ii) every value-position read of a `def`'d constant —
   `TABLE-MASK`, the seven `SLOT-*` indices, about ten per row — is emitted as `call h.V(<interned name>)`
   (`backend.vs:703-720`; the inline-constant probe exists but "A production mb carries neither env",
@@ -421,7 +421,7 @@ that holds `NEXT_FIT` next to the read-only fields the scan plain-loads first (`
 header comment is explicit that this is single-thread machinery: "The single-thread `alloc_block` above
 maintains a shared `cur_page` table per class — not race-free under concurrent allocation"
 (`:982-988`). When the page is full, `scan_pages_for_free` walks every claimed region, takes any
-class-matching page **regardless of owner**, and on a hit overwrites the *global* class slot (`:684-756`,
+class-matching page **regardless of owner**, and on a hit overwrites the _global_ class slot (`:684-756`,
 `:731-736`); `claim_region` bumps the global region counter and may `memory.grow` (`:445-470`);
 concurrent slow paths can each mint a page and the last `set_cur_page` wins (`:955-979`).
 
@@ -502,7 +502,7 @@ row; the window is implicit between `rt-win-open` and the statement's commit.
   subset `lk_init_trim`, `:7794`, keeps) **and the compiler corpus's own form entries and value-def
   stores**, byte-copied with no index remap; then the program's relocation loop (`:8781-8809`); then the
   program's entries, per top-level form `i32.const <form> · local.set 1 · call $entry · [call leg:def.set] ·
-  drop` (`:8811-8836`). `proc_exit` sits *outside* the `try_table` (`:8846-8849`), which is why the replay
+  drop` (`:8811-8836`). `proc_exit` sits _outside_ the `try_table` (`:8846-8849`), which is why the replay
   does not exit the worker. The template's leaves dominate the global count. A compiled program links over
   **`valuescript-core.wasm`** (the compile receipt's `LINK-TEMPLATE` line; `core.vs`'s header calls it "the
   template every compiled program links over"), which carries 1,580 globals — 395 immutable i32, 68 immutable
@@ -513,7 +513,7 @@ row; the window is implicit between `rt-win-open` and the statement's commit.
   compiler's, not a program's. The compiled bench carries 1,700 globals (1,237 mutable): the template's plus
   120 of its own, and its `_start` sets 625 — the 505 template relocations `lk_init_trim` kept (receipt
   `I 505 1116 1348 13039`) plus the program's 120 (§0, measured). A worker that never runs `_start` reads 0 — nil — for every literal and every name:
-  the "Expected string, got nil" of `923011fcc`. Program `def` **values** are *not* per-instance: `_start`
+  the "Expected string, got nil" of `923011fcc`. Program `def` **values** are _not_ per-instance: `_start`
   stores each through `leg:def.set` → `vars/vr-set` into the slab var registry rooted at header cell 264
   (`program_runtime.vs:20102-20111`; `vars.wat:24-33, 67-70`) — the emitter side is `emit-wat-def`'s
   `def_store` import (`jit_wasm.vs:1253-1282`, `jit/runtime_abi.vs:118-128, 375`), which the link binds to
@@ -565,8 +565,8 @@ risks and prototypes. Names are spelled out; no new abbreviations.
 
 **VSv1 precedent.** Arithmetic and bit operations were JS operators (`jit.js:892-897`); array reads
 were property access (`jit.js:940-946`). V8 kept loop variables as unboxed small integers, so the hash
-loop allocated nothing. The mechanism that made it work: *values that never escape the loop never
-take a heap representation.*
+loop allocated nothing. The mechanism that made it work: _values that never escape the loop never
+take a heap representation._
 
 **Current mechanism.** §3.2: each operation is a by-name crossing that boxes its arguments and its
 `mk_lng` result; the hash, the product and the byte offset all exceed the 4096-entry static cache, the
@@ -580,7 +580,7 @@ builder from before the routing (`f87257fc`) ran the same counting loop 14× fas
 
 **Proposed solution — an unboxed Long rung with escape-only boxing.**
 
-1. *Add an i64 "Long" operand rung to the backend.* The backend already carries typed rungs — `0x7f`
+1. _Add an i64 "Long" operand rung to the backend._ The backend already carries typed rungs — `0x7f`
    i32, `0x7c` f64, `HOST` (boxed) — with coercion forms `unbox-int-form`, `canon-box-form`,
    `wh-fi-box-i32` (`vs/src/vs/wasm/backend.vs:85, 101-102, 271-386`) and it decodes `0x7e` as i64
    (`:85`). The f64 rung the emitter already has was chosen to reproduce the JS arm's double semantics —
@@ -588,7 +588,7 @@ builder from before the routing (`f87257fc`) ran the same counting loop 14× fas
    self-recursive fns (`:1425-1432`) — VSv1's number model, not VSv2's: a Clojure long past 2^53 loses
    bits the moment it lands in an f64 slot. Adding i64 as the rung for a value the analyzer knows is a
    Clojure long is therefore both the speed fix and the exactness fix.
-2. *Static long-typing of loop locals.* Extend the slot lattice (`jit_wasm.vs:3004-3047`) with i64 so
+2. _Static long-typing of loop locals._ Extend the slot lattice (`jit_wasm.vs:3004-3047`) with i64 so
    that a `loop`/`recur` local stays on the i64 rung when its init and every `recur` argument are
    long-typed expressions: integer literals of any size (today a literal above i32 range becomes an f64
    form, `d-emit-literal`, `backend.vs:598-604`), `inc`/`dec`/`+`/`-`/`*` of long-typed operands, any `bit-*` operation
@@ -599,7 +599,7 @@ builder from before the routing (`f87257fc`) ran the same counting loop 14× fas
    discriminated `unbox-int-form` (`backend.vs:288-303`) and never again. Anything untypable stays `HOST`
    exactly as today. This is the analysis VSv1 delegated to V8's type feedback, done once at compile
    time.
-3. *Give the routed names an inline arm, keeping Clojure semantics.* In `d-emit-uni-call`
+3. _Give the routed names an inline arm, keeping Clojure semantics._ In `d-emit-uni-call`
    (`backend.vs:2420-2493`), ahead of the generic by-name `:else` arm, recognise the routed callees
    `vs.core/num-{add,sub,mul,inc,dec,band,bor,bxor,shl,shr,ushr,lt,gt,le,ge,equals,not-equals,zero?}`
    (the exact list is `analyzer.vs:6752-6806`) and, when every operand is statically long, emit
@@ -611,12 +611,12 @@ builder from before the routing (`f87257fc`) ran the same counting loop 14× fas
    literal < 2^25 cannot overflow). Comparisons on long-typed operands become `i64.eq` etc. producing
    i32 truth — no `box_bool`. Clojure's own `*unchecked-math*` is the sanctioned switch for the
    check-free variant and is the natural first validation target for the arm.
-4. *Box only at escape.* A long-typed value is boxed through `mk_lng` exactly where it leaves the
+4. _Box only at escape._ A long-typed value is boxed through `mk_lng` exactly where it leaves the
    typed world: stored into a collection or array slot, passed to a non-inlined call, returned,
    captured by a closure, or compared with a non-long. The emitted box call is the existing
    `mk_lng`/`cbox_i32` pair, so the escaping value is bit-identical to today's.
-5. *`charCodeAt` and byte reads — two steps, the first a one-liner (tip only: the `charCodeAt` path
-   exists since `259c586fa`, §0).* (a) Interim, independent of the rung work: `cca` (and `slen`) must box through `cbox_i32` instead of the raw `runtime_box_i32`
+5. _`charCodeAt` and byte reads — two steps, the first a one-liner (tip only: the `charCodeAt` path
+   exists since `259c586fa`, §0)._ (a) Interim, independent of the rung work: `cca` (and `slen`) must box through `cbox_i32` instead of the raw `runtime_box_i32`
    import (`program_runtime.vs:7953-7954`, `program-runtime.wat:8841-8842`). Every byte value is
    < 4096 and hits the static table, so the per-byte block disappears (the box is the same INT32
    value; `cbox_i32` is what the emitter's own boxing already uses, `:15102`). Two things to state
@@ -628,7 +628,7 @@ builder from before the routing (`f87257fc`) ran the same counting loop 14× fas
    answer (−1) is safe: `cbox_i32` compares unsigned (`:15104`) and takes the hashed path.
    (b) With (1)–(3), `(.charCodeAt s i)` in a long context is emitted as a direct call to
    the kernel's `string_byte_at` (a kernel export the kernel WATs already import, `vars.wat:48`,
-   `program-runtime.wat:77`; the *user module's* frame does not import it today, so the import is added
+   `program-runtime.wat:77`; the _user module's_ frame does not import it today, so the import is added
    where the frame declares its runtime imports — `jit/runtime_abi.vs:315-362`, the `wext-frame-open-ex`
    pattern) returning a raw i32 widened to i64, with the index passed unboxed — the analyzer's own precedent
    is the reader's "native byte load" `cursor-peek-byte` (`vs/src/vs/analyzer.vs:4924-4930`). That
@@ -647,7 +647,7 @@ change and is listed in §6. Two arms need guards the tower has and a bare instr
 inline as `i64.div_s`/`i64.rem_s` **only** behind a divisor-zero branch to the tower's "Divide by zero"
 throw (`n_qr`, `program_runtime.vs:3761`) and a divisor-is-−1 branch that emits `(i64.sub 0 x)` for
 `quot` and `0` for `rem` (`:3765`, Java's wrap of MIN/−1); without both, the inline form traps where
-today's row throws a catchable exception or wraps. The *VSv1* semantics (inexact doubles) are
+today's row throws a catchable exception or wraps. The _VSv1_ semantics (inexact doubles) are
 deliberately **not** reproduced. What could break: an analysis bug that types a local long when a
 `recur` can feed it a Double would produce a wrong `i64.trunc`; the guard is that untypable expressions
 default to `HOST`, never to i64 (the backend's existing "gap, byte-identical" discipline,
@@ -678,8 +678,8 @@ follow-up, not a blocker. (c) The sweep of raw-import boxers includes `slen` and
 (`program-runtime.wat:8839-8842, 5601-5605`; an INT32 box from `cbox_i32` has the same typekey and
 layout, so their call sites' inline unbox is unaffected). Sharing is retire-safe: `retire.vs:38-50`
 frees a value block only under the owned-blob rule (a class-15 string leaf), never an INT32 box.
-(d) *Adjacent lever, not one
-of the five bottlenecks:* the row's ≈ 130 routed-row calls are already direct `call F` after the link
+(d) _Adjacent lever, not one
+of the five bottlenecks:_ the row's ≈ 130 routed-row calls are already direct `call F` after the link
 (§3.2), so dispatch is not the cost there. Two neighbouring costs are: the ≈ 10 value-position reads of
 `def`'d constants per row, each an uncached linear scan of the var registry through `h.V` → `vr-get`
 (`vars.wat:129-158`) — constant-folding a `def` whose init is an integer literal into `i32.const` (the
@@ -694,7 +694,7 @@ lookup per global read after the worker's hydration (`runtime.js:1418-1454`).
 **VSv1 precedent.** §2.2: a worker attached the shared slab, stamped its thread id, created its
 allocator and waited for calls; the program's top-level forms ran once, on main. State a worker needed
 reached it through shared memory (slab-resident registries) or rode along with the call (closure
-values, conveyed bindings). This worked because *everything cross-thread lived in the slab* — the
+values, conveyed bindings). This worked because _everything cross-thread lived in the slab_ — the
 principle `docs/cross-thread-state-plan.md` set out and that VSv2's kernel now satisfies better than
 VSv1 did (var registry, intern table, keyword table and box cache are all slab-resident, §3.5).
 
@@ -715,9 +715,9 @@ the template's and the program's def stores and forms — writes shared memory t
 ways to hand them over; the first is the smaller transform change and is recommended first, the second is
 the one that removes init-time allocation and so unlocks §4.5 on its own.
 
-*Option A — replay the relocation prefix only (recommended first).* This is what the legacy extractor
+_Option A — replay the relocation prefix only (recommended first)._ This is what the legacy extractor
 intended (`transform.py:155-182`) before `923011fcc` replaced it with the whole body. Fix the extractor
-properly instead: collect *every* relocation group in the `try_table` body **by shape alone** — the
+properly instead: collect _every_ relocation group in the `try_table` body **by shape alone** — the
 ten-instruction sequence ending in `global.set` that the writer emits (`boot.wat:8785-8809`), wherever it
 occurs — with no contiguity break, no `len(seqs) < 10` guard, and **no requirement that every group call
 the same `leaf.buf` / `leaf.intern` function index** (the template's inlined statements are byte-copied
@@ -737,7 +737,7 @@ while init stays serialised, until §4.3 Phase A gives each thread its own pages
 interns nothing on workers. Cost per worker: |G| intern lookups (|G| = 625 for the bench, §0) plus one `leg!buf` scratch block per leaf (`alloc_sized (n + 8)`,
 `program_runtime.vs:20417`, not freed by the emitted sequence — a bounded leak the implementation lane
 closes by freeing after the intern). No IO, no def stores, no `boot-init`, no WASI needed during init, no
-host reorder. *Why the legacy extractor produced "Expected string, got nil" is not reproducible here* (§0, measured):
+host reorder. _Why the legacy extractor produced "Expected string, got nil" is not reproducible here_ (§0, measured):
 run on today's `wasm2wat` text of the compiled bench, the extractor as of `923011fcc^` returns the complete
 625-`global.set` body with one `leaf.buf` / `leaf.intern` pair (2091, 2092) — no `n1 == n2 == n3` break, no
 `startswith("i32.const")` break (`:168-171`), the uniformity check (`:173`) passing, the `< 10` guard moot.
@@ -749,33 +749,33 @@ is still accepted), and its first gate is a worker run under either host — a w
 for a name would mean the missing state is something other than a relocated global, which would be new
 information. The regex itself is at `:162`.
 
-*Option B — publish/adopt (zero per-worker interning, zero per-worker allocation).* The option that
+_Option B — publish/adopt (zero per-worker interning, zero per-worker allocation)._ The option that
 makes worker init allocation-free, and therefore the one §4.5 depends on unless §4.3 Phase A lands first.
 (There is no "leaf interned after the first spawn" case to cover: relocated-leaf globals are set exactly
 once in `_start`, and a string or keyword a task interns at run time is a slab value, never a global.)
 
-1. *Transform: collect `_start`'s `global.set` targets* — all relocation sets, by the argument above; the
+1. _Transform: collect `_start`'s `global.set` targets_ — all relocation sets, by the argument above; the
    transform still prints any `global.set` it cannot match to the relocation pattern and refuses the
    module if one exists (today it prints only a count, `:486-489`). Globals the module declares but
    `_start` never sets (thread-id stamps, keystream flags, regex bands) are **never** copied — with one
    exception handled in the adopt: `KS_ON_G` (`ks.vs:77`) mirrors header slot 480 and `ks.vs:70-76` requires
    every non-main instance to call `ks_sync` (`:87-89`) after attaching; nothing calls it today (§3.5). The
    adopt step calls `ks_sync` once; on a keystream-off build it reads 0 either way.
-2. *Transform: emit `vs_globals_publish` and `vs_globals_adopt`.* Publish stores each image global to a
+2. _Transform: emit `vs_globals_publish` and `vs_globals_adopt`._ Publish stores each image global to a
    table **appended to** the task control block: today's block is fully occupied by its 16-byte header
    and 64 × 64 mailboxes (`TCB_SIZE` = 65,552, `transform.py:19-23, 233-240`), so `TCB_SIZE` grows by
    16 bytes × N image globals and `place_tcb` re-derives the region fence from it (`:47-63`); the
    `vs_thread_init` bump then covers the table too. Publish ends with an `i32.atomic.store` of a
    "published" flag (wasm threads atomics have no release/acquire variants; every `i32.atomic.*` is
    sequentially consistent); adopt copies the table into the instance's globals once.
-3. *When — the ordering constraint both hosts impose.* Main's leaf globals are set only inside `_start`,
-   and both hosts run every worker's init *before* main's `_start` (`main.rs:243-247`; `mesh.mjs:91-105`),
+3. _When — the ordering constraint both hosts impose._ Main's leaf globals are set only inside `_start`,
+   and both hosts run every worker's init _before_ main's `_start` (`main.rs:243-247`; `mesh.mjs:91-105`),
    so nothing can be copied at init time. The publish is inserted into `_start` by the existing
    `replace_func` surgery (`transform.py:424-451`) **immediately after the last `global.set` in the
-   `try_table` body** — the end of the *program's* relocation loop — and before the program's first
+   `try_table` body** — the end of the _program's_ relocation loop — and before the program's first
    `i32.const <form> · local.set 1`. It must be located by the last `global.set`, **not** by the first form
    entry: with the template's init inlined (§3.5) the first `i32.const <form> · local.set 1` in the body is
-   a *template* entry, which precedes the program's relocation loop, and a publish placed there would copy
+   a _template_ entry, which precedes the program's relocation loop, and a publish placed there would copy
    0 for every program leaf — `923011fcc`'s "Expected string, got nil", reproduced by design. (The
    template's entries run before the program's relocations and read only template globals, which are set
    by then.) The adopt runs in `vs_worker_loop` **once, on the first wake, between the mailbox
@@ -786,11 +786,11 @@ once in `_start`, and a string or keyword a task interns at run time is a slab v
    relocated-leaf globals are set exactly once and never again. `vs_worker_init` shrinks to nothing; the
    thread-id stamps stay host-side.
 
-*Under either option:* `init_active` is deleted — with no replay there is no spawn-during-init, and the
-cell is a *shared* TCB word that is correct today only because init is serialised before main's `_start`
+_Under either option:_ `init_active` is deleted — with no replay there is no spawn-during-init, and the
+cell is a _shared_ TCB word that is correct today only because init is serialised before main's `_start`
 (`transform.py:231-240, 275-277, 299-301`). The "workers need WASI during init" requirement
 (`transform.py:215-220`, `mesh.mjs:162-167`) goes away; workers keep a WASI instance for the tasks. Both
-hosts stamp the thread ids *after* `vs_worker_init` returns (`mesh.mjs:131-136`, `main.rs:118-133`), so
+hosts stamp the thread ids _after_ `vs_worker_init` returns (`mesh.mjs:131-136`, `main.rs:118-133`), so
 the stamps stay host-side and `vs_worker_init` is left empty (Option B) or holds only the relocation
 prefix (Option A).
 
@@ -802,7 +802,7 @@ the brief asks for, with no new mechanism.
 
 **Semantic alignment.** VSv1 workers resolved vars lazily from shared state at call time; VSv2 workers
 will resolve `def`s the same way (registry) and receive literals by image. A function body that refers
-to a var defined *after* the future was spawned behaves as in VSv1 (registry lookup at call time). The
+to a var defined _after_ the future was spawned behaves as in VSv1 (registry lookup at call time). The
 one divergence from today: the replayed `_start` also ran any top-level side effect on every worker
 (prints, file reads); after this change those run once, which is VSv1's behaviour and the only
 reasonable one.
@@ -828,19 +828,19 @@ foreign module (`boot.wat:3574-3586`) brings that module's globals too, includin
 `__stack_pointer` (`vs/src/vs/wasm/parse.vs:5457`) whose per-instance init expression gives every worker
 the same shadow-stack base in shared memory; such programs need a per-worker stack base before this
 design applies. The bench links none (`bench_parallel_wasm.vs:16-17` requires only `vs.thread`). (c) Keyword and string literals interned on main
-before publish are reachable by offset from workers. A *string* a worker task interns at run time (e.g. a
+before publish are reachable by offset from workers. A _string_ a worker task interns at run time (e.g. a
 `str` result) goes through the locked `string_intern` (`string.vs:206-213`, "same bytes → same"); a
-*keyword* minted at run time goes through `tab_intern`, whose root publish is a plain store that races
+_keyword_ minted at run time goes through `tab_intern`, whose root publish is a plain store that races
 (`program_runtime.vs:18374-18400`) — a keyword minted twice still compares by its bytes, so values do not
 diverge, but the table can hold two blocks for one keyword; the claim-once publish in (e) is the fix.
 (d) **The var registry's stated contract is single-writer-before-workers**: "population runs in `_start`
 before any worker exists; reads after boot are data-race-free on an append-only table. Plain
 (non-atomic) i32 ops" (`vars.wat:38-41`), and a full table regrows by copying the rows and re-pointing
 root 264 with a plain store (`:103-121`). The bench already exceeds that contract — it `def`s `futures`,
-`merged` and `entries` *after* spawning (`bench_parallel_wasm.vs:146-176`) while workers read by name —
+`merged` and `entries` _after_ spawning (`bench_parallel_wasm.vs:146-176`) while workers read by name —
 and §4.2 keeps that shape. **The read path also writes**: `var_lookup` (`program_runtime.vs:20203-20231`),
 reached from every `h.V` read, falls back to `vars/vr-get-tail` and on a hit caches the alias with
-`vars/vr-set` (`:20228-20229`), so a worker's *first bare read of a qualified name appends a registry row*
+`vars/vr-set` (`:20228-20229`), so a worker's _first bare read of a qualified name appends a registry row_
 — and can regrow the table and re-point root 264 with a plain store (`vars.wat:104-121`) — while main is
 still `def`ing. What makes it hold today is the write order (row before count, count last, the regrown
 table's predecessor never freed), true of the WAT as written but not promised. The implementation lane
@@ -863,7 +863,7 @@ host's side.
 
 **VSv1 precedent.** §2.4: eve's `ThreadAllocator` — owned pages, a per-thread current page and free
 list, plain (non-atomic) owner bitmap writes, foreign frees through a per-page return queue, orphan
-adoption; one compare-and-swap per *page claim*, none per block. It worked because the hot path's only
+adoption; one compare-and-swap per _page claim_, none per block. It worked because the hot path's only
 shared operation was moved from per-block to per-page, so contention scaled with pages (≈ 1 per
 32 K blocks), not with allocations.
 
@@ -875,7 +875,7 @@ has no caller.
 
 **Proposed solution — move VSv1's `ThreadAllocator` policy into the kernel, in two phases.**
 
-*Phase A — per-thread current pages (small, removes the convoy).*
+_Phase A — per-thread current pages (small, removes the convoy)._
 
 1. A per-instance **allocator thread id global** in the kernel, set by a new export at worker init — the
    pattern `vec_set_current_thread_id` already uses ("sets each worker instance's copy", `vec.vs:84-90`;
@@ -916,7 +916,7 @@ has no caller.
    **caller's** row of the table instead of the global slot (`:733-736`). `free_block_off` reads the
    owner with an atomic load, not `read_page_owner`'s plain load (`:1095-1096`).
 
-*Phase B — owner-only allocation, foreign frees by queue (the full VSv1 model).*
+_Phase B — owner-only allocation, foreign frees by queue (the full VSv1 model)._
 
 4. Give `bitmap_alloc_in_page` the body its comment promises: today it is literally `(bitmap_alloc page)`
    (`alloc.vs:1052-1053`). On an owned page the single writer uses plain loads/stores for the bitmap
@@ -954,15 +954,15 @@ has no caller.
    `3c67b0483` and `retire_sweep` disabled by `11815fa87`, both 2026-10-10, `retire.vs:293-298`); by epoch
    once that TODO closes. In both cases a thread freeing another thread's blocks returns them by queue,
    never by touching its bitmap. Note the dependency the other way: Phase B's plain owner stores assume
-   every foreign free is queued, and the immediate path exercises foreign frees on *every* cross-thread
+   every foreign free is queued, and the immediate path exercises foreign frees on _every_ cross-thread
    commit (a main-thread `swap!` of a worker-built value), so the queue, its drain and its overflow
    fallback must land with Phase B, not after it.
 
 **Semantic alignment with rule 12 (verbatim constraints).** No zeroing: blocks are still handed back
 as-is and the builder overwrites every live field. No arenas: pages remain ordinary shared-slab pages,
-readable by every thread, reclaimed block-by-block by bitmap and epoch — ownership is an *allocation
-right*, not a lifetime. Free lists out of band: the bitmap plus the per-page return queue (the two
-structures rule 12 itself names from eve). Nothing here is thread-local *memory*: the only per-instance
+readable by every thread, reclaimed block-by-block by bitmap and epoch — ownership is an _allocation
+right_, not a lifetime. Free lists out of band: the bitmap plus the per-page return queue (the two
+structures rule 12 itself names from eve). Nothing here is thread-local _memory_: the only per-instance
 state is the thread id global, so no `ThreadUnsafe…` name is needed. Rule 12's own text names "eve
 `thread_alloc.js`" — VSv1's thread-owned-page allocator — as an allocator it governs and cites its
 `_myFreeLists[cls]` as the exemplar (CLAUDE.md rule 12, free-list clause), so thread-owned pages in
@@ -970,19 +970,19 @@ shared memory are a governed design, not a banned one. The stronger "no thread-l
 only as paraphrase. `vs/wasm-threads/DESIGN.md:177-178, 194-196` reads: "must avoid thread-local arenas
 (per John's constraint) and fit the non-thread-local allocation model … compatible with the
 non-thread-local model because the nursery is SHARED, not per-thread. The bump pointer is global
-(atomic), not thread-local." That note describes a bump-and-reset *nursery* whose region is rewound per
+(atomic), not thread-local." That note describes a bump-and-reset _nursery_ whose region is rewound per
 epoch — a lifetime. Here no bytes are set aside and nothing is rewound: pages stay ordinary shared-slab
-pages, blocks are freed one bit at a time, and the only per-thread fact is which thread may *set* bits
+pages, blocks are freed one bit at a time, and the only per-thread fact is which thread may _set_ bits
 on a page — the `_myFreeLists[cls]` / `page.owner` shape rule 12 itself names. An `ir.vs` comment
 carries the same paraphrase ("the EVE non-thread-local rule", `:2744-2745`); the operator's verbatim
 words are not in the tree (verifier search). Under rule 16's verbatim standard this document reads the
 ruling as rule 12's literal text — no bump-and-reset arena, no thread-local backing store — which this
-design satisfies; if the ruling was meant to forbid thread *affinity* of shared-slab pages, §4.3 falls
+design satisfies; if the ruling was meant to forbid thread _affinity_ of shared-slab pages, §4.3 falls
 and only §4.1's volume reduction remains for this bottleneck. That is the one open operator question in
 this document (§7). Behavioural change visible to programs: none — addresses
 handed out differ, values do not.
 
-**Expected impact.** Removes the per-block shared compare-and-swap and cursor traffic for *all*
+**Expected impact.** Removes the per-block shared compare-and-swap and cursor traffic for _all_
 allocation, including the escapes that remain after §4.1 and every kernel-internal allocation (hash
 maps, vectors, strings) a worker makes. Basis: the one measured VSv1 scaling result (4.1×, `67a2cd0d4`)
 was obtained on a bench that allocated in the slab on **every row** (§2.3, fold bench) — on thread-owned
@@ -999,7 +999,7 @@ than 10 KB are rare in the hot loop) and Phase B must give it an owner too. (b) 
 walking only owned pages may leave free blocks stranded on a departed worker's pages until adoption —
 VSv1 accepted the same. (c) Page-claim fairness when one worker allocates far more than others: the
 region counter is still global and monotonic, so no new race, but memory growth attribution changes.
-(d) Reader-side: any kernel code that *scans* bitmaps for diagnostics (W7DBG ring, `alloc-track.wat`)
+(d) Reader-side: any kernel code that _scans_ bitmaps for diagnostics (W7DBG ring, `alloc-track.wat`)
 must be checked for the plain-store relaxation in Phase B; admitting legacy owner-0 pages to a Phase B
 owner's scan would mix plain and atomic access on one word, so Phase B should treat owner-0 pages as
 atomic-only or adopt them first. (e) Phase B's queued frees depend on a working drain and, for
@@ -1060,14 +1060,14 @@ no store".
 
 **Proposed solution — an "open windows" gate in front of `store_bump`.**
 
-1. Add a 32-bit *open-window count* in a **dedicated slab-header cell — and the header has no free word
+1. Add a 32-bit _open-window count_ in a **dedicated slab-header cell — and the header has no free word
    today**, so one is made: 53320–53327 was the band's only gap and the clock took it (`alloc.vs:225-228`);
    53328..65488 is the W7DBG ring's record area, overwritten whenever `W7DBG_EN` at 53312 is set
    (`:275-289`); 65488..65532 is fully assigned, with 65508 reserved as the symbol-table root
    (`boot.vs:58-62`); and the 452..516 band is full. The cheapest home is to shrink the ring by one record
    — `W7DBG_CAP` 760 → 759 (`alloc.vs:278`) — which frees 65472..65487; the count takes 65472 (zero in fresh
    memory, so it starts closed), and 65476 is available for §4.3's per-thread table root. The box table's
-   `+32792` "spare" (`program_runtime.vs:15025`) is *not* usable: `vars.wat` imports no `bcache` accessor
+   `+32792` "spare" (`program_runtime.vs:15025`) is _not_ usable: `vars.wat` imports no `bcache` accessor
    (`vars.wat:44-56`), the table does not exist until the first cached box (`:15035-15042`), and the slot
    is in fact already in use at the tip as a 128-slot table (`:18447, 18493-18497`). Never fold the count
    into the clock's unused top 16 bits: `c15_stamp` copies the whole i64 into the birth words
@@ -1080,14 +1080,14 @@ no store".
    produced by the analyzer's `vs-stmt-form` rewrite (`analyzer.vs:404, 429-433`), whose window is opened
    by their first three operands, evaluated before the swap's own operands; each has a known-fn arm
    ending in `prog-h-state-commit` and an unknown-fn arm `prog-h-state-swap-any` (`:9049`), both under the
-   opened window, so the close follows both — emitted as a try/finally *inside* each entry around the
+   opened window, so the close follows both — emitted as a try/finally _inside_ each entry around the
    body, never also around the statement. `rt-win-close` is a compare-and-swap loop that refuses to take
    the count below 0. The entry needs its own `try_table` for that finally: the
    rows' exception machinery `prog--try-runtime` runs its finally for program exceptions but a "trip"
    (a missing arm, a host throw, a trap) skips it (`core.vs:9251-9268`), so a trip leaves the count stuck
    high — the safe direction, today's always-bump, accepted as the fail-safe outcome.
 3. `store_bump` becomes: `if (atomic-load count) != 0 then atomic-rmw-add 53320 65536`. On the hot
-   path this is one shared *read* of a line that is read-mostly (no write while no window is open),
+   path this is one shared _read_ of a line that is read-mostly (no write while no window is open),
    which every core caches — no coherence traffic.
 
 **Why this is exactly equivalent.** Every code site that touches cell 53320 (grep, this session and a
@@ -1098,34 +1098,34 @@ verifier's) is one of five, each present in a hand-written WAT module and its `.
 volatile writes, a won `compare-and-set!`, atom meta, lazy-seq realisation, array push, the `*out*`
 StringWriter's piece push, transient assoc/dissoc, `rt-store!`, the multimethod table, var meta, var
 set/root and `stream-set!` (`:11774, 14835, 14864, 14892, 18260, 20407, 20972, 20985, 21178, 21224, 27335,
-27455, 27469, 27574`; two verifiers' census) — so gating *inside* `store_bump` and `vr_set`, in both the
+27455, 27469, 27574`; two verifiers' census) — so gating _inside_ `store_bump` and `vr_set`, in both the
 WAT and the port, covers every store (`vr_set` included, so a `def` inside a hot loop is covered too);
 the other three sites are unchanged. At every one of those callers the value being stored already exists
 when `store_bump` runs (a parameter, or — the lazy seq, `:18254-18260` — computed and stored first), which
 is the fact the equivalence argument below needs. `rt-win-fresh?` only
-ever asks "did any store happen *since this window opened*" (`win_fresh`, `:21171-21176`); `c15_stamp`
-*writes* a class-15 block's birth from the clock at hand-out (`alloc.vs:1272-1275, 1490`), and the
+ever asks "did any store happen _since this window opened_" (`win_fresh`, `:21171-21176`); `c15_stamp`
+_writes_ a class-15 block's birth from the clock at hand-out (`alloc.vs:1272-1275, 1490`), and the
 compare against the window's opening value is `alloc_c15_birth_ge` (`:1281-1303`), reached through
 `retire_blob_fresh` (`retire.vs:1146-1148`). A store that happens while **no** window is open on any
 thread cannot be "since" any window that is later opened, because the later open advances the clock
-past every earlier stamp. A store while *some* window is open — on any thread — still bumps, because
+past every earlier stamp. A store while _some_ window is open — on any thread — still bumps, because
 the count is global. The clock stays monotonic, so stamps keep their order. The failure directions are
-asymmetric. *Under-close* — an operand of the statement throws before the entry runs (the open is the
+asymmetric. _Under-close_ — an operand of the statement throws before the entry runs (the open is the
 first operand) — leaves the count ≥ 1 for the rest of the run: the clock is back to today's always-bump,
-safe, with this design's gain lost from that point. *Over-close* is the unsafe direction: a count driven
+safe, with this design's gain lost from that point. _Over-close_ is the unsafe direction: a count driven
 to 0 while another thread's window is open silences that thread's stores, and its `rt-win-fresh?` could
 then claim a blob a store had kept. Only exactly-one-close-per-open prevents that case — a stray close
 while another thread's window is open takes the count to 0 with or without a floor. The floor at 0 guards
-the other case: a stray close while *no* window is open, which without the floor would park the count at
+the other case: a stray close while _no_ window is open, which without the floor would park the count at
 −1 and silence the next window that opens. An adversarial pass could not break the gate; the invariant it
 proved and its four preconditions are recorded in §8.
 
 **Alternative (held in reserve).** Per-thread store counters (one cache line each) with `win_open`
 and `win_fresh` summing all of them: removes even the shared read, at the cost of N loads per window
-and a thread-count-sized table. It is safe only with *atomic* per-thread increments and atomic summing
+and a thread-count-sized table. It is safe only with _atomic_ per-thread increments and atomic summing
 reads, compared by inequality, on cells that are never reset (a plain increment on thread B could be
 invisible to A's fresh-time sum — a real miss), and — the condition that actually decides it — with
-`win_open` reading every counter *before* it advances the clock and `win_fresh` reading them *after* it
+`win_open` reading every counter _before_ it advances the clock and `win_fresh` reading them _after_ it
 reads the clock: a counter read after the clock +1 can already include a store of a blob stamped at the
 new opening value (thread B allocates `s` at the new value, stores it, bumps its counter; thread A sums,
 then reads `s` as its operand → equal sums, born ≥ w → "own" while the store still holds `s`). Exited
@@ -1147,7 +1147,7 @@ exceptional exit must still emit the close — if the analyzer wraps the swap in
 close goes in the catch arm; otherwise the under-close fail-safe above holds — and today the entries have
 no try at all, so after one escaped exception the count stays ≥ 1 for the rest of the run unless a
 `try_table` is added around the call to `f`. (c) The freed cell 65472 must not be one `boot.wat`'s slab
-image snapshots (`boot.wat:1673` copies 64..124 and 168..184 only, so it is not). (d) Operational: while *any* window is open on *any* thread,
+image snapshots (`boot.wat:1673` copies 64..124 and 168..184 only, so it is not). (d) Operational: while _any_ window is open on _any_ thread,
 every thread bumps again, so a statement `swap!` whose operand evaluation spans a parallel phase (for
 example `(swap! a conj (thread-join f))` in statement position) re-creates today's traffic for its
 duration. The bench has no such form. (e) The clock's introducing commit is beyond this clone's shallow
@@ -1168,12 +1168,12 @@ worker: the worker bootstrap enables V8's compile cache "so second-run workers s
 entirely" (`thread.js:2188-2190`) — the same "compile once, instantiate many" intent as step 1 below.
 
 **Current mechanism.** §3.5: Node host compiles the module once per worker and serialises both spawn
-and init; the Rust host shares the module but serialises init under a mutex because init *allocates*
+and init; the Rust host shares the module but serialises init under a mutex because init _allocates_
 (the replay) on the non-thread-safe shared current pages.
 
 **Proposed solution.**
 
-1. *Rust host (`vs/wasm-threads/wasmtime-host/src/main.rs`), the production runtime:* it already shares one
+1. _Rust host (`vs/wasm-threads/wasmtime-host/src/main.rs`), the production runtime:_ it already shares one
    compiled `Arc<Module>` across threads (`:206`) and instantiates concurrently (`:230-235`). Once §4.2
    **Option B** lands — or Option A together with §4.3 Phase A — `vs_worker_init` allocates nothing on
    shared pages, so the `init_mutex` and the `init_done` barrier (`:110-141, 243`) are deleted; workers
@@ -1182,9 +1182,9 @@ and init; the Rust host shares the module but serialises init under a mutex beca
    (`leg!buf`, `string_intern`'s scratch block, `tab_intern`'s 32-byte key and its path copies) and the
    mutex stays. Independently of that, the three thread-id setter calls (`:123-133`) move out of the
    mutex block in the same change: they write only the instance's own globals and need no serialisation.
-2. *Node host (`mesh.mjs`):* deletions only, because the file is JavaScript the tree's policy does not
+2. _Node host (`mesh.mjs`):_ deletions only, because the file is JavaScript the tree's policy does not
    admit (§1). The sequential `init` loop (`:86-104`) and its "boot allocator is not thread-safe" rationale
-   go with §4.2; the sequential spawn (`:60-79`) can become one `Promise.all` only by *removing* the
+   go with §4.2; the sequential spawn (`:60-79`) can become one `Promise.all` only by _removing_ the
    per-worker await, not by adding orchestration. The obvious further saving — compile once on main and
    post the `WebAssembly.Module` to the workers instead of each worker's own `WebAssembly.compile`
    (`:157`) — is **not** proposed, because it would grow `mesh.mjs`; it is noted here so no lane
@@ -1222,18 +1222,18 @@ thread-owned pages (§4.3 Phase A) move ahead of the init change because the con
 remaining allocations — kernel-internal ones included — into negative scaling, and because §4.2 and
 §4.5 are host/transform-only work that an independent lane can run in parallel with the kernel lanes.
 
-| Order | Design | Touches | Expected scoreboard movement (basis) |
-|---|---|---|---|
-| 1 | §4.1 unboxed Long rung + `charCodeAt` through the box cache | `jit_wasm.vs`, `backend.vs` (corpus: one bake), `program_runtime.vs` + `program-runtime.wat` (`cca`/`slen`/`$flen`), the name table | 1-worker time down several times; per-run memory from ≈ 1.1–1.5 GB (brief's measurement / static count) to tens of MB (basis: `box_big` 14× / 6× memory, nqueen 1.47× / 3.4×, `VS-PERF-HISTORY-2026-10.md`) |
-| 2 | §4.3 Phase A per-thread current pages | `alloc.vs` (kernel rebuild + re-cut), `boot.vs` keep-list, the hosts' setter lists | 2w/4w stop regressing: the measured 48× microbench convoy (brief) is removed; scaling then tracks the remaining allocation volume |
-| 3 | §4.2 relocation-prefix-only worker init (Option A), publish/adopt (Option B) as the follow-up — or B directly when 4 is wanted before §4.3 Phase A | `transform.py` only; `init_active` and the init-time WASI requirement deleted from both hosts | N−1 input reads, `boot-init`, template-init, def-store and merge replays gone; garbage output gone; init allocation gone with B (A still interns 625 leaves per worker for the bench, serialised) |
-| 4 | §4.5 parallel worker init (needs 3 as Option B, or 3 as Option A plus 2) | `main.rs` (the init mutex and barrier go; the thread-id setters leave the mutex); deletions only in `mesh.mjs` | startup cost ÷ N |
-| 5 | §4.4 window-gated store clock | `program-runtime.wat` + `program_runtime.vs` (`store_bump`, `win_open`, new `rt-win-close`), `vars.wat` + `vars.vs` (`vr_set` gate), `core.vs` statement entries, one header cell in `alloc.vs` | ~16 % of the 2-worker gap (brief's A/B) |
-| 6 | §4.3 Phase B owner-only pages + queues | `alloc.vs` | removes the last per-block atomics; needed for VSv1-level linearity on allocation-heavy workloads |
+| Order | Design                                                                                                                                             | Touches                                                                                                                                                                                         | Expected scoreboard movement (basis)                                                                                                                                                                        |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | §4.1 unboxed Long rung + `charCodeAt` through the box cache                                                                                        | `jit_wasm.vs`, `backend.vs` (corpus: one bake), `program_runtime.vs` + `program-runtime.wat` (`cca`/`slen`/`$flen`), the name table                                                             | 1-worker time down several times; per-run memory from ≈ 1.1–1.5 GB (brief's measurement / static count) to tens of MB (basis: `box_big` 14× / 6× memory, nqueen 1.47× / 3.4×, `VS-PERF-HISTORY-2026-10.md`) |
+| 2     | §4.3 Phase A per-thread current pages                                                                                                              | `alloc.vs` (kernel rebuild + re-cut), `boot.vs` keep-list, the hosts' setter lists                                                                                                              | 2w/4w stop regressing: the measured 48× microbench convoy (brief) is removed; scaling then tracks the remaining allocation volume                                                                           |
+| 3     | §4.2 relocation-prefix-only worker init (Option A), publish/adopt (Option B) as the follow-up — or B directly when 4 is wanted before §4.3 Phase A | `transform.py` only; `init_active` and the init-time WASI requirement deleted from both hosts                                                                                                   | N−1 input reads, `boot-init`, template-init, def-store and merge replays gone; garbage output gone; init allocation gone with B (A still interns 625 leaves per worker for the bench, serialised)           |
+| 4     | §4.5 parallel worker init (needs 3 as Option B, or 3 as Option A plus 2)                                                                           | `main.rs` (the init mutex and barrier go; the thread-id setters leave the mutex); deletions only in `mesh.mjs`                                                                                  | startup cost ÷ N                                                                                                                                                                                            |
+| 5     | §4.4 window-gated store clock                                                                                                                      | `program-runtime.wat` + `program_runtime.vs` (`store_bump`, `win_open`, new `rt-win-close`), `vars.wat` + `vars.vs` (`vr_set` gate), `core.vs` statement entries, one header cell in `alloc.vs` | ~16 % of the 2-worker gap (brief's A/B)                                                                                                                                                                     |
+| 6     | §4.3 Phase B owner-only pages + queues                                                                                                             | `alloc.vs`                                                                                                                                                                                      | removes the last per-block atomics; needed for VSv1-level linearity on allocation-heavy workloads                                                                                                           |
 
 **Target.** VSv1's recorded result is 4.1× with 6 workers on 4 cores at 100k rows on the fold bench,
 2.0× at 10k and 0.6× at 1k (`67a2cd0d4`; §0) — scaling that depended on chunk size, on a program that
-allocated per row through thread-owned pages. It is a *scaling* precedent, not a speed target: that
+allocated per row through thread-owned pages. It is a _scaling_ precedent, not a speed target: that
 bench's serial pipe was 24.4 s for 100k rows, ≈ 244 µs per row (`67a2cd0d4`'s results block), where the
 current bench's 1-worker run is 4 s for 500k rows, ≈ 8 µs per row (brief) — VSv2 is already ~30× faster
 serially, and what §4.3 borrows from VSv1 is the allocator model that let its per-row allocation scale,
@@ -1280,17 +1280,17 @@ are the executable ones:
 
 ## 6. Semantic differences, VSv1 → VSv2, and how each design bridges them
 
-| Topic | VSv1 | VSv2 | Bridge |
-|---|---|---|---|
-| Numbers | JS doubles (inexact > 2^53), ToUint32 shifts | Clojure longs, overflow throws, full tower | §4.1 keeps VSv2's contract; unboxing is representation only |
-| Where private state lives | per-isolate JS heap | there is no private heap: everything is slab | §4.1 keeps non-escaping values in wasm locals (the only private storage in wasm); §4.3 gives each thread private *allocation rights* over shared pages |
-| How workers see defs | hydration of the worker runtime from the slab `:ns` map; function defs recompiled from `:fn-source` text; `$.<munged>` mirror fixed and a per-call `:ns` walk added on 04-30 (`bc163eb8b`); closure fns recompiled per call (`runtime.js:6316-6339`, `thread.js:1934-1948`) | slab var registry by name (`vars.wat`), read at call time | §4.2: registry reads need no new mechanism; main-side `def`s after spawn need the atomic count/root store (§4.2 risk d); only instance globals need an image |
-| Literals | interned per isolate (JS strings) | interned once into the shared intern table, pointer in an instance global | §4.2 image |
-| Input file | fold bench: read once on main, lines copied to workers by structured clone (`pmap-sync`); thread-future bench: written to re-read per worker, but produced no result | read once into a slab string | §4.2 removes the replayed re-read; sharing is free |
-| Allocation | thread-owned pages, host-side policy in JS | shared pages, policy in the kernel | §4.3 moves the same policy into `alloc.vs` (rule 16 arm (a): computation in `.vs`) |
-| Store clock | none | global atomic per store | §4.4 gates it; VSv1-equivalent cost when no window is open |
-| Startup | parallel spawn, lazy runtime creation | sequential spawn, serialised replay | §4.5 after §4.2 Option B (or Option A plus §4.3 Phase A) |
-| Longs beyond 2^53 through an f64 parameter slot | n/a (doubles) | inexact today (`backend.vs:307-318` reads the f64 at +16) | §4.1's i64 rung makes them exact — a deliberate correctness change |
+| Topic                                           | VSv1                                                                                                                                                                                                                                                                        | VSv2                                                                      | Bridge                                                                                                                                                       |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Numbers                                         | JS doubles (inexact > 2^53), ToUint32 shifts                                                                                                                                                                                                                                | Clojure longs, overflow throws, full tower                                | §4.1 keeps VSv2's contract; unboxing is representation only                                                                                                  |
+| Where private state lives                       | per-isolate JS heap                                                                                                                                                                                                                                                         | there is no private heap: everything is slab                              | §4.1 keeps non-escaping values in wasm locals (the only private storage in wasm); §4.3 gives each thread private _allocation rights_ over shared pages       |
+| How workers see defs                            | hydration of the worker runtime from the slab `:ns` map; function defs recompiled from `:fn-source` text; `$.<munged>` mirror fixed and a per-call `:ns` walk added on 04-30 (`bc163eb8b`); closure fns recompiled per call (`runtime.js:6316-6339`, `thread.js:1934-1948`) | slab var registry by name (`vars.wat`), read at call time                 | §4.2: registry reads need no new mechanism; main-side `def`s after spawn need the atomic count/root store (§4.2 risk d); only instance globals need an image |
+| Literals                                        | interned per isolate (JS strings)                                                                                                                                                                                                                                           | interned once into the shared intern table, pointer in an instance global | §4.2 image                                                                                                                                                   |
+| Input file                                      | fold bench: read once on main, lines copied to workers by structured clone (`pmap-sync`); thread-future bench: written to re-read per worker, but produced no result                                                                                                        | read once into a slab string                                              | §4.2 removes the replayed re-read; sharing is free                                                                                                           |
+| Allocation                                      | thread-owned pages, host-side policy in JS                                                                                                                                                                                                                                  | shared pages, policy in the kernel                                        | §4.3 moves the same policy into `alloc.vs` (rule 16 arm (a): computation in `.vs`)                                                                           |
+| Store clock                                     | none                                                                                                                                                                                                                                                                        | global atomic per store                                                   | §4.4 gates it; VSv1-equivalent cost when no window is open                                                                                                   |
+| Startup                                         | parallel spawn, lazy runtime creation                                                                                                                                                                                                                                       | sequential spawn, serialised replay                                       | §4.5 after §4.2 Option B (or Option A plus §4.3 Phase A)                                                                                                     |
+| Longs beyond 2^53 through an f64 parameter slot | n/a (doubles)                                                                                                                                                                                                                                                               | inexact today (`backend.vs:307-318` reads the f64 at +16)                 | §4.1's i64 rung makes them exact — a deliberate correctness change                                                                                           |
 
 ---
 
@@ -1301,7 +1301,7 @@ are the executable ones:
    pair, 15 template entries before the program's relocations, and the legacy extractor extracting all of
    it. What remains is behavioural: run the bench's workers with a relocation-only `vs_worker_init` under a
    host and confirm every worker resolves every name (§4.2 Option A's first gate).
-1a. **Which `vars` source is assembled** — `vars.wat` (no lock, plain root load, `vars.wat:40-41, 61,
+   1a. **Which `vars` source is assembled** — `vars.wat` (no lock, plain root load, `vars.wat:40-41, 61,
    95-97`) or its `.vs` twin (`VARS_LOCK` on cell 580 and an atomic root, `vars.vs:77-99`): they diverge
    at this tip although the port gate claims identity (`vs/scripts/dsl-port-gate:26, 42-43`), and the
    answer decides whether §4.2 risk (d) is a real race today. `vs/CLAUDE.md` names `bake-cut` as the
@@ -1316,23 +1316,23 @@ are the executable ones:
    §4.1 risk (a). Size the change there.
 4. **The ring shrink for the two header words** (§4.4 step 1, §4.3 step 2): confirm `W7DBG_CAP` 760 → 759
    frees 65472..65487 cleanly (`alloc.vs:275-289`) and that no other module addresses those bytes.
-6. **The operator's verbatim words behind "per John's constraint"** (`vs/wasm-threads/DESIGN.md:177-178`):
-   whether the ruling forbids thread-local *backing stores and arenas* (rule 12's text, which §4.3
-   satisfies) or thread *affinity* of shared-slab pages (which would rule §4.3 out). Not in the tree;
+5. **The operator's verbatim words behind "per John's constraint"** (`vs/wasm-threads/DESIGN.md:177-178`):
+   whether the ruling forbids thread-local _backing stores and arenas_ (rule 12's text, which §4.3
+   satisfies) or thread _affinity_ of shared-slab pages (which would rule §4.3 out). Not in the tree;
    needs the operator.
-7. **Why `retire_min_safe_epoch` trapped** (`retire.vs:293-298`): the root cause gates deferred
+6. **Why `retire_min_safe_epoch` trapped** (`retire.vs:293-298`): the root cause gates deferred
    retirement, which §4.3 Phase B's queued frees ride on. Phase A does not depend on it.
-8. **Which bench version produced 4 s / 14 s / 35 s** (§0): pre-`259c586fa` (`aget` on an int-array of
+7. **Which bench version produced 4 s / 14 s / 35 s** (§0): pre-`259c586fa` (`aget` on an int-array of
    boxes) or the tip (`charCodeAt`). Needs the measurement log or a re-run of both.
-9. **"Strings/keywords do not survive the worker→main trip yet (they read back as nil)"**
+8. **"Strings/keywords do not survive the worker→main trip yet (they read back as nil)"**
    (`bench_parallel_wasm.vs:6-8`): with the intern and keyword tables slab-resident, the likeliest cause is
    the same per-instance relocated-leaf globals §4.2 fixes (a worker without them reads 0 for every name).
    Retest after §4.2; if it persists, read `closures.wat`'s result handling and the keyword table rooted at
    the box table's `+32788`.
-10. **The registry row count** each `h.V` → `vr-get` scan walks for the bench (≈ 22 defs plus `vs.thread`'s
+9. **The registry row count** each `h.V` → `vr-get` scan walks for the bench (≈ 22 defs plus `vs.thread`'s
    and any prelude rows; `vars.wat:129-144` is linear): from the linked program's registry or `.names`.
-11. **Whether applying the `def`'d fn value `byte-at` allocates** (a frame or captures block): read
-   `boot.wat` §5.3's resolution order for `(S, n)` and `closures.wat`'s `invoke.d1` chain.
+10. **Whether applying the `def`'d fn value `byte-at` allocates** (a frame or captures block): read
+    `boot.wat` §5.3's resolution order for `(S, n)` and `closures.wat`'s `invoke.d1` chain.
 
 **Closed by static reading in this pass** (no prototype needed): the charCodeAt arm's boxing (`cca` →
 raw `runtime_box_i32`, §3.2); every reader of the clock cell (five sites, §4.4); `int-array` element

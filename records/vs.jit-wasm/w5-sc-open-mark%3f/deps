@@ -1,0 +1,9 @@
+>=
+nil?
+not
+vs.jit-wasm/numbox-scratch
+vs.jit-wasm/w5-floor-row
+vs.jit-wasm/w5-hold-fi
+vs.jit-wasm/w5-scope-reads?
+vs.macros/and-core
+vs.macros/defn-core

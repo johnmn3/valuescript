@@ -1,4 +1,7 @@
-(ns up1-ns-reflection-test
+;; Every scenario runs through load-string, which a static artifact refuses (the 2026-10-06 ruling: static artifacts
+;; don't eval, REPL artifacts do): the ns name carries ^{:vs/repl true}, as up1_compiler_macro_test.vs does. MEASURED
+;; before (CP17 9556c54e, with and without the library stream): 0 passed, 10 failed — every row the refusal.
+(ns ^{:vs/repl true} up1-ns-reflection-test
   (:require [clojure.test :refer [deftest is testing]]))
 
 ;; UP1 ns-reflection unit: run-time namespace reflection was not modelled, so

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-3693d33367720bfe
+source src/vs/interop.vs
+order 95
+module clo-3693d33367720bfe clo-3693d33367720bfe.wasm sha256:e087ecbfda804d162f824dd8317050dee9976dbb0c281eb7dad9b69fcbe09cc8 494 kind=1 cid=clo-3693d33367720bfe capc=0 argc=3
+leaf clo-3693d33367720bfe 0 "vs.core/rt-tuple?"
+leaf clo-3693d33367720bfe 1 "nth"
+leaf clo-3693d33367720bfe 2 "vs.interop/-jinvoke"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

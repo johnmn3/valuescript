@@ -3,9 +3,9 @@ name eve.map/make-collision-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:8e11a2cb8e9903bd49e31127ff5bb07c1f971c79ebe139fbb35a6f8160080238 608
 module meta meta.wasm sha256:906812e030bb8177010466632811c7500b141c656d365de0c4b5531490fe23a3 925 kind=0
-module fn fn.wasm sha256:2bef5d78eb2140f2b50c8c055bb49fe81f7c586c2e64eff1501d17883d9a68e6 6985 kind=1 arity=67
+module fn fn.wasm sha256:2ee4a443087cb96d76d0c301b79fde6bfe19c753eb6a30599ea1f5001cb9848e 15310 kind=1 arity=67
 module clo-cff45180c9e171f1 clo-cff45180c9e171f1.wasm sha256:00f9c9141dce3987fede29b4f7eecef27c886cdb1b213d2a33425b464c5894d5 1404 kind=1 cid=clo-cff45180c9e171f1 capc=1 argc=1 arity=66
-module clo-f3a83b97e4d1e5de clo-f3a83b97e4d1e5de.wasm sha256:dad5e886fc7e52656bfd2ab88373d19dee99b875f71d97196b69746314c28fa5 2496 kind=1 cid=clo-f3a83b97e4d1e5de capc=3 argc=2 arity=69
+module clo-f3a83b97e4d1e5de clo-f3a83b97e4d1e5de.wasm sha256:4f5c1b8d32cfa1f65655b2000ae9465c57b04b120217ddda6932b7ea52712b02 4426 kind=1 cid=clo-f3a83b97e4d1e5de capc=3 argc=2 arity=69
 leaf meta 0 "eve.map/make-collision-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,19 +44,17 @@ leaf fn 12 "nth"
 leaf fn 13 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 14 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 15 "eve.map/NODE_TYPE_COLLISION"
-leaf fn 16 "vs.core/num-band"
-leaf fn 17 "vs.core/num-ushr"
-leaf fn 18 "vs.core/num-mul"
-leaf fn 19 "mmap/u8!"
-leaf fn 20 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 21 "mmap/u16!"
-leaf fn 22 "eve.deftype-proto.alloc/-sio-write-u16!"
-leaf fn 23 "vs.core/num-zero?"
-leaf fn 24 "mmap/store-i32!"
-leaf fn 25 "mmap/i32!"
-leaf fn 26 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 27 "clo-6c8958af04c63109"
-leaf fn 28 "vs.core/num-long"
+leaf fn 16 "vs.core/num-bnot"
+leaf fn 17 "vs.core/num-mul"
+leaf fn 18 "mmap/u8!"
+leaf fn 19 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 20 "mmap/u16!"
+leaf fn 21 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 22 "mmap/store-i32!"
+leaf fn 23 "mmap/i32!"
+leaf fn 24 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 25 "clo-6c8958af04c63109"
+leaf fn 26 "vs.core/num-long"
 leaf clo-cff45180c9e171f1 0 "first"
 leaf clo-cff45180c9e171f1 1 "vs.core/num-long"
 leaf clo-cff45180c9e171f1 2 "vs.core/rt-lng-bits"
@@ -66,16 +64,15 @@ leaf clo-f3a83b97e4d1e5de 1 "ffirst"
 leaf clo-f3a83b97e4d1e5de 2 "vs.core/num-long"
 leaf clo-f3a83b97e4d1e5de 3 "vs.core/rt-lng-bits"
 leaf clo-f3a83b97e4d1e5de 4 "vs.core/num-ulong"
-leaf clo-f3a83b97e4d1e5de 5 "vs.core/num-shl"
+leaf clo-f3a83b97e4d1e5de 5 "vs.core/num-bnot"
 leaf clo-f3a83b97e4d1e5de 6 "vs.core/char-count"
-leaf clo-f3a83b97e4d1e5de 7 "vs.core/num-bor"
-leaf clo-f3a83b97e4d1e5de 8 "first"
-leaf clo-f3a83b97e4d1e5de 9 "conj"
-leaf clo-f3a83b97e4d1e5de 10 "vs.core/num-add"
-leaf clo-f3a83b97e4d1e5de 11 "eve.hamt-batch/build"
+leaf clo-f3a83b97e4d1e5de 7 "first"
+leaf clo-f3a83b97e4d1e5de 8 "conj"
+leaf clo-f3a83b97e4d1e5de 9 "vs.core/num-add"
+leaf clo-f3a83b97e4d1e5de 10 "eve.hamt-batch/build"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

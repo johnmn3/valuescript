@@ -2,7 +2,6 @@ vs-record 1
 name vs.ir/vs-emit-def
 source src/vs/ir.vs
 span sha256:393e2f65212dd7247a9424a2f67747125d666ca1478b4837323abd48c5cdcd27 252
-order 47
 module fn fn.wasm sha256:6268d637a693183fd62cbca59d6d95e96a76416994d7db9842c6fa002b5ce469 709 kind=1
 leaf fn 0 "nameId"
 leaf fn 1 "init"
@@ -10,4 +9,4 @@ leaf fn 2 "vs.ir/vs-emit-ir-inner"
 leaf fn 3 "meta"
 leaf fn 4 "vs.ir/vs-emit-meta-map"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

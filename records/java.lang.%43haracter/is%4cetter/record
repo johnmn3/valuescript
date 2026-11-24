@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Character/isLetter
 source src/java/lang/Character.vs
 span sha256:fe8c9a47c8bedadf6dc51115248666cf2ef5f41d86f54691f5e6262c742dd720 39
-order 1006957
+order 1006966
 module fn fn.wasm sha256:faaa3669840c082e87270775a73b56251a93ac7cb0cb6337edaa5cda29b3b99a 1675 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"
@@ -26,4 +26,4 @@ leaf fn 18 "nth"
 leaf fn 19 "greater-or-equal"
 leaf fn 20 "less-or-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

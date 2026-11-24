@@ -40,7 +40,7 @@ cp "$SCRIPT_DIR/hello_world.clj" "$LANGUAGES_DIR/hello-world/valuescript/run.clj
 
 # --- Register in languages.sh (if not already) ---
 if ! grep -q 'ValueScript' "$LANGUAGES_DIR/languages.sh"; then
-  sed -i "/run 'Rust'/a\\  run 'ValueScript' 'valuescript/run.clj' 'valuescript valuescript/run.clj'" \
+  sed -i "/run 'Rust'/a\\  run 'ValueScript' 'valuescript/run.clj' 'valuescript run valuescript/run.clj'" \
     "$LANGUAGES_DIR/languages.sh"
   echo "Registered ValueScript in languages.sh"
 else

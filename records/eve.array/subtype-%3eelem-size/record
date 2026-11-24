@@ -3,7 +3,7 @@ name eve.array/subtype->elem-size
 source vendor/eve/src/eve/array.cljc
 span sha256:95747e40cca400556a84444b0a80cc3fa1ce2ddb51cb5190e132aa8890cfc6a0 122
 module meta meta.wasm sha256:a61833a44d7d00a057031387ba505b437b632655d56c9faac8baed2499ee41e1 744 kind=0
-module fn fn.wasm sha256:8287f4739d8646246bb81d82e2c0acd7346de0cd0535a99d00e4836a5c247c5c 1455 kind=1 arity=65
+module fn fn.wasm sha256:272a71669872b61869deec965fbf76b643633368ea8bed78b25ecdf6431b00bd 1688 kind=1 arity=65
 leaf meta 0 "eve.array/subtype->elem-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,7 +27,8 @@ leaf fn 3 "No matching clause: "
 leaf fn 4 "str"
 leaf fn 5 "vs.core/prog-h-throwable"
 leaf fn 6 "throw-error"
-leaf fn 7 "vs.core/num-shl"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "vs.core/rt-lng-bits"
 inline eve.array/subtype->elem-shift
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

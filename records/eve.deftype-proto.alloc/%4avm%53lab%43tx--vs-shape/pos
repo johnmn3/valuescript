@@ -1,28 +1,14 @@
-== meta.5
-vs-pos 1 relative
-408 2 1 1 1 38
-415 0 0 0 0 0
 == meta.7
 vs-pos 1 relative
 408 2 1 1 1 46
 422 2 1 1 1 42
 429 2 1 1 1 46
 461 0 0 0 0 0
+== meta.9
+vs-pos 1 relative
+408 2 1 1 1 47
+461 0 0 0 0 0
 == meta.11
-vs-pos 1 relative
-422 2 1 1 1 42
-429 0 0 0 0 0
-== meta.14
-vs-pos 1 relative
-415 2 1 1 1 34
-422 0 0 0 0 0
-462 2 1 1 1 35
-492 0 0 0 0 0
-== meta.17
-vs-pos 1 relative
-362 2 1 1 1 40
-492 0 0 0 0 0
-== meta.19
 vs-pos 1 relative
 422 2 1 1 1 42
 429 0 0 0 0 0

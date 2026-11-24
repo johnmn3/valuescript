@@ -2,8 +2,8 @@ vs-record 1
 name clo-c363b26e44f4412e
 source vendor/eve/src/eve/list.cljc
 span sha256:61799815771d1b6e1816f2efd739d4cb043d80a7e55fff7aad8159d81ecb82fb 704
-order 1011196
-module clo-c363b26e44f4412e clo-c363b26e44f4412e.wasm sha256:79cc0dbf55fa84b63f4532d556e9a0304ac22d3a917a8ed46eba5334e3625d92 6183 kind=1 cid=clo-c363b26e44f4412e capc=3 argc=0 arity=67
+order 1011211
+module clo-c363b26e44f4412e clo-c363b26e44f4412e.wasm sha256:509800f146e149a8cbaa98106d816b24cd301c070b7d5cdd1f86adc246bece0d 8650 kind=1 cid=clo-c363b26e44f4412e capc=3 argc=0 arity=67
 leaf clo-c363b26e44f4412e 0 "eve.list/NODE_VLEN_OFFSET"
 leaf clo-c363b26e44f4412e 1 "lookup-value"
 leaf clo-c363b26e44f4412e 2 "number?"
@@ -11,23 +11,23 @@ leaf clo-c363b26e44f4412e 3 "vs.core/rt-lng-bits"
 leaf clo-c363b26e44f4412e 4 "vs.core/num-mul"
 leaf clo-c363b26e44f4412e 5 "vs.core/num-add"
 leaf clo-c363b26e44f4412e 6 "mmap/i32"
-leaf clo-c363b26e44f4412e 7 "vs.core/num-band"
-leaf clo-c363b26e44f4412e 8 "vs.core/num-zero?"
-leaf clo-c363b26e44f4412e 9 "mmap/load-i32"
-leaf clo-c363b26e44f4412e 10 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf clo-c363b26e44f4412e 11 "eve.list/NODE_VDATA_OFFSET"
-leaf clo-c363b26e44f4412e 12 "byte-array"
-leaf clo-c363b26e44f4412e 13 "vs.core/num-lt"
-leaf clo-c363b26e44f4412e 14 "mmap/u8"
-leaf clo-c363b26e44f4412e 15 "vs.core/num-ubyte"
-leaf clo-c363b26e44f4412e 16 "aset"
-leaf clo-c363b26e44f4412e 17 "vs.core/num-inc"
-leaf clo-c363b26e44f4412e 18 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf clo-c363b26e44f4412e 19 "eve.codec/eve-bytes->value"
-leaf clo-c363b26e44f4412e 20 "eve.list/NODE_NEXT_OFFSET"
-leaf clo-c363b26e44f4412e 21 "vs.core/num-dec"
-leaf clo-c363b26e44f4412e 22 "eve.list/list-seq"
-leaf clo-c363b26e44f4412e 23 "cons"
-leaf clo-c363b26e44f4412e 24 "vs.core/num-ushr"
+leaf clo-c363b26e44f4412e 7 "vs.core/num-bnot"
+leaf clo-c363b26e44f4412e 8 "mmap/load-i32"
+leaf clo-c363b26e44f4412e 9 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-c363b26e44f4412e 10 "eve.list/NODE_VDATA_OFFSET"
+leaf clo-c363b26e44f4412e 11 "byte-array"
+leaf clo-c363b26e44f4412e 12 "vs.core/num-lt"
+leaf clo-c363b26e44f4412e 13 "mmap/u8"
+leaf clo-c363b26e44f4412e 14 "vs.core/num-ubyte"
+leaf clo-c363b26e44f4412e 15 "vs.core/rt-store!"
+leaf clo-c363b26e44f4412e 16 "vs.core/rt-acc-set"
+leaf clo-c363b26e44f4412e 17 "aset"
+leaf clo-c363b26e44f4412e 18 "vs.core/num-inc"
+leaf clo-c363b26e44f4412e 19 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf clo-c363b26e44f4412e 20 "eve.codec/eve-bytes->value"
+leaf clo-c363b26e44f4412e 21 "eve.list/NODE_NEXT_OFFSET"
+leaf clo-c363b26e44f4412e 22 "vs.core/num-dec"
+leaf clo-c363b26e44f4412e 23 "eve.list/list-seq"
+leaf clo-c363b26e44f4412e 24 "cons"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

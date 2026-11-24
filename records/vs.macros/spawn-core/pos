@@ -1,38 +1,38 @@
 == fn
 vs-pos 1 relative
-369 2 5 16 5 48
-378 2 5 7 5 51 vs.macros/-val-eq
-765 2 5 3 18 43
-792 2 7 17 7 31
-805 2 7 5 18 42
-807 2 8 11 8 28
-923 2 8 7 18 41
-925 2 9 17 9 38 vs.macros/-sym
-941 2 9 9 9 45 vs.macros/-list2
-1362 2 8 7 18 41
-1363 2 10 13 10 45
-1452 2 10 9 18 40
-1454 2 11 19 11 40 vs.macros/-sym
-1470 2 11 11 14 52 vs.macros/-list2
-1472 2 12 21 12 32 vs.macros/-sym
-1488 2 12 13 14 51 vs.macros/-list3
-1490 2 13 21 13 28 vs.macros/-vec0
-1891 2 12 13 14 51 vs.macros/-list3
-1893 2 14 32 14 49
-1906 2 14 21 14 50
-1913 2 12 13 14 51 vs.macros/-list3
-2343 2 11 11 14 52 vs.macros/-list2
-2764 2 10 9 18 40
-2765 2 -11 3 -6 53 vs.macros/-sym
-2781 2 15 11 18 39 vs.macros/-list2
-2783 2 16 21 16 32 vs.macros/-sym
-2799 2 16 13 18 38 vs.macros/-list3
-2801 2 17 21 17 28 vs.macros/-vec0
-3202 2 16 13 18 38 vs.macros/-list3
-3204 2 18 21 18 37
-3213 2 16 13 18 38 vs.macros/-list3
-3643 2 15 11 18 39 vs.macros/-list2
-4064 2 10 9 18 40
-4065 2 8 7 18 41
-4066 2 5 3 18 43
-4067 0 0 0 0 0
+b0+39 2 5 16 5 48
+b0+45 2 5 7 5 51 vs.macros/-val-eq
+b0+429 2 5 3 18 43
+b0+444 2 7 17 7 31
+b0+454 2 7 5 18 42
+b0+456 2 8 11 8 28
+b0+572 2 8 7 18 41
+b0+574 2 9 17 9 38 vs.macros/-sym
+b0+584 2 9 9 9 45 vs.macros/-list2
+b0+975 2 8 7 18 41
+b0+976 2 10 13 10 45
+b0+1062 2 10 9 18 40
+b0+1064 2 11 19 11 40 vs.macros/-sym
+b0+1074 2 11 11 14 52 vs.macros/-list2
+b0+1076 2 12 21 12 32 vs.macros/-sym
+b0+1086 2 12 13 14 51 vs.macros/-list3
+b0+1088 2 13 21 13 28 vs.macros/-vec0
+b0+1465 2 12 13 14 51 vs.macros/-list3
+b0+1467 2 -11 7 -11 51 vs.macros/-val-eq
+b0+1477 2 14 21 14 50
+b0+1481 2 12 13 14 51 vs.macros/-list3
+b0+1878 2 11 11 14 52 vs.macros/-list2
+b0+2269 2 10 9 18 40
+b0+2270 2 15 19 15 40 vs.macros/-sym
+b0+2280 2 15 11 18 39 vs.macros/-list2
+b0+2282 2 16 21 16 32 vs.macros/-sym
+b0+2292 2 16 13 18 38 vs.macros/-list3
+b0+2294 2 17 21 17 28 vs.macros/-vec0
+b0+2671 2 16 13 18 38 vs.macros/-list3
+b0+2673 2 18 21 18 37
+b0+2679 2 16 13 18 38 vs.macros/-list3
+b0+3076 2 15 11 18 39 vs.macros/-list2
+b0+3467 2 10 9 18 40
+b0+3468 2 8 7 18 41
+b0+3469 2 5 3 18 43
+b0+3470 0 0 0 0 0

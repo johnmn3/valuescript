@@ -2,13 +2,13 @@ vs-record 1
 name clo-aa3806c50dc91330
 source vendor/eve/src/eve/mem.cljc
 span sha256:2739fb43a7d0957a53ab010a80c72388d86dbc7d15414ec162a5570821dd2d64 1178
-order 1005198
-module clo-aa3806c50dc91330 clo-aa3806c50dc91330.wasm sha256:f4be11af1ec93e313a16fe36571b0fe38f0227f77a8bb91567a66c263c60bd64 1448 kind=1 cid=clo-aa3806c50dc91330 capc=1 argc=1 arity=66
+order 1005205
+module clo-aa3806c50dc91330 clo-aa3806c50dc91330.wasm sha256:17a1f0220a1cab91147d18d28f9a5a6e3b1d79be1e80beb21127ea453d61ea19 2691 kind=1 cid=clo-aa3806c50dc91330 capc=1 argc=1 arity=66
 leaf clo-aa3806c50dc91330 0 "vs.core/rt-lng-bits"
 leaf clo-aa3806c50dc91330 1 "vs.core/num-mul"
 leaf clo-aa3806c50dc91330 2 "vs.core/num-add"
-leaf clo-aa3806c50dc91330 3 "vs.core/num-shl"
+leaf clo-aa3806c50dc91330 3 "vs.core/num-bnot"
 leaf clo-aa3806c50dc91330 4 "vs.core/num-bor"
 leaf clo-aa3806c50dc91330 5 "vs.core/num-uint"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

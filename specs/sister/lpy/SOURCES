@@ -1,0 +1,12 @@
+# Every artifact the basilisp-on-CPython-WASI leg fetched (operator 2026-11-23: "Yes, use the official sources."), sha256 then name then URL.
+99dbc847fb6a3fb26358370fb4c591215864116ebb584f2b89ab0b74c51dfa2a  Python-3.13.18.tgz  https://www.python.org/ftp/python/3.13.18/Python-3.13.18.tgz
+c6c38aab56e5de88adf6c1ebc9c3ae8da72f88ec2b656fb024eda8d4167a0bc5  wasi-sdk-24.0-x86_64-linux.tar.gz  https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-24/wasi-sdk-24.0-x86_64-linux.tar.gz  (the SDK CPython v3.13.18's own CI installs: .github/workflows/reusable-wasi.yml WASI_SDK_VERSION 24)
+beaed768776c45b9b63042bcb5f5632db13746d7c5df1ae72d600d0095ed334d  basilisp-0.5.1-py3-none-any.whl  https://files.pythonhosted.org/packages/b0/23/74c350bed33b7e47657177fd4f4cec560d9b6e272cedb66dc749e3ad6289/basilisp-0.5.1-py3-none-any.whl
+c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309  attrs-26.1.0-py3-none-any.whl  https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl
+b55ffaf0449790242feb4c56ab799ea7af92801a0a43f9e2f4f8af2ab24dfc4a  immutables-0.21.tar.gz  https://files.pythonhosted.org/packages/69/41/0ccaa6ef9943c0609ec5aa663a3b3e681c1712c1007147b84590cec706a0/immutables-0.21.tar.gz
+01c0891d7f9237d5e339f7d3e42cdae80b7534abb1c7c0e3352efba6231492f2  prompt_toolkit-3.0.53-py3-none-any.whl  https://files.pythonhosted.org/packages/54/6f/84908cad2d6aa5144abcf7b42709fe4fdb459bc640ec7ac5786e7693dabc/prompt_toolkit-3.0.53-py3-none-any.whl
+c55acc4733aad6560a7f5f818466631f07efc001fd023f34a6c203f8b6df0f0b  pyrsistent-0.20.0-py3-none-any.whl  https://files.pythonhosted.org/packages/23/88/0acd180010aaed4987c85700b7cc17f9505f3edb4e5873e4dc67f613e338/pyrsistent-0.20.0-py3-none-any.whl
+481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8  typing_extensions-4.16.0-py3-none-any.whl  https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl
+ef205150ff317032d633de2d8ca26d03dc8d5ba6a00294f6acfd1d0cfe1365d6  wcwidth-0.9.5-py3-none-any.whl  https://files.pythonhosted.org/packages/ca/77/61587cff9534a911b3116009f42de1edb2fa12bbb7c45ca92c4a415993f1/wcwidth-0.9.5-py3-none-any.whl
+# built here, 2026-11-23 10:48-10:52 ET: Python-3.13.18 Tools/wasm/wasi.py build (WASI_SDK_PATH = the SDK above)
+d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868  cross-build/wasm32-wasip1/python.wasm

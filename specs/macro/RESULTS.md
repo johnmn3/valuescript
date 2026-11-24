@@ -8,13 +8,13 @@ python3 `/usr/local/bin/python3`, bb 1.13.229 (the Clojure reference for the tab
 
 `claude/tender-cori-vvq56x` = `release/vs` 1138a72d3 + the unlanded macro fixes found on other branches:
 
-| commit (here) | from | what |
-|---|---|---|
+| commit (here)         | from                                                                              | what                                                                                                                                                                                              |
+| --------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0885487ea … fc63572f3 | `claude/pensive-einstein-3n121g` 85cfc483d..c9deceb26 (11 commits, VS files only) | the brave-davinci VS fixes (Double/Float without `def-nan`, session vocab), their records, kernel 3e0c1ae9, the landed pair builder ce1145cd; the cohost-vs standing lane's compile_session fixes |
-| b81871169 | `lane-m/vs-session-macros` 698bc7541 | launcher: the session compile runs in `VS_CLI_SESSION_IMAGE` with `--exec-load abi` |
-| 1f9b0410d | `claude/nice-keller-r7n2fz` e8cfd5ee2 | `VS_SESSION_KEEP=1` (session_done only; the two lanes' compile_session disagree on the dump renumber — this branch keeps no-renumber) |
-| … | `claude/awesome-sagan-ri6xi7` 5b8f41cd1, 1cbe0ac7b, 9e33ef843 | the rest-arm join in the loader; its record; the session-macro repros |
-| 027c77aef | — | eac6bb1b5's 3-line `#vs/dialect "vs"` reader hunk held back (no record; the shipped builder's mint of reader.vs diverges from the tree's builder of record on 122 records) |
+| b81871169             | `lane-m/vs-session-macros` 698bc7541                                              | launcher: the session compile runs in `VS_CLI_SESSION_IMAGE` with `--exec-load abi`                                                                                                               |
+| 1f9b0410d             | `claude/nice-keller-r7n2fz` e8cfd5ee2                                             | `VS_SESSION_KEEP=1` (session_done only; the two lanes' compile_session disagree on the dump renumber — this branch keeps no-renumber)                                                             |
+| …                     | `claude/awesome-sagan-ri6xi7` 5b8f41cd1, 1cbe0ac7b, 9e33ef843                     | the rest-arm join in the loader; its record; the session-macro repros                                                                                                                             |
+| 027c77aef             | —                                                                                 | eac6bb1b5's 3-line `#vs/dialect "vs"` reader hunk held back (no record; the shipped builder's mint of reader.vs diverges from the tree's builder of record on 122 records)                        |
 
 Records: `records.py check` stale 0 · doubled 0 — run through a `vs/` layout (`/home/user/vsroot/vs -> ../valuescript`):
 in the standalone repo the toolchain resolves `vs/src/...` one directory too high and reads all 9,258 stale.
@@ -34,10 +34,10 @@ in the standalone repo the toolchain resolves `vs/src/...` one directory too hig
 Each case `(defmacro m [] (let [r <expr>] (list 'quote r)))` + `(println (pr-str (m)))`, its own fresh directory,
 `VS_CLI_SESSION_IMAGE=<dev image> VS_CLI_HOST=embed VS_CLI_COMPILE=session bin/vs run`, 40 s kill.
 
-| image | tree | result |
-|---|---|---|
-| 0f081aff (`:redef`, before) | 027c77aef | of the 10 run: SPIN cons, cons-vec, rest, next, seq, into · TRAP conj-list · OK conj-vec, first, concat (stopped early) |
-| a0888723 (`:redef`, both fixes) | 3db0ce951 | **51/53 OK** — `try` matches by intent (bb cannot read `:default`); SPIN syntax-quote with `~@` (below) |
+| image                           | tree      | result                                                                                                                  |
+| ------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 0f081aff (`:redef`, before)     | 027c77aef | of the 10 run: SPIN cons, cons-vec, rest, next, seq, into · TRAP conj-list · OK conj-vec, first, concat (stopped early) |
+| a0888723 (`:redef`, both fixes) | 3db0ce951 | **51/53 OK** — `try` matches by intent (bb cannot read `:default`); SPIN syntax-quote with `~@` (below)                 |
 
 Other probes on a0888723: `rest_arg_macro.vs` `u3 1` · `cons_in_macro_body.vs` `v2 2` (was a spin) ·
 `conj_list_in_macro_body.vs` `x3 3` (was a trap) · `s1.vs` `S1 1 3 5 3` in 1.9 s (no `VALUESCRIPT_PATH` /
@@ -53,10 +53,10 @@ Other probes on a0888723: `rest_arg_macro.vs` `u3 1` · `cons_in_macro_body.vs` 
 
 ## Eve (2026-11-16 ~9:30 PM ET) — image a0888723, eve = atom.broker `release/eve-0.9.3.2` @ 84bfc7c81 (worktree, `VS_EVE_ROOT`)
 
-| probe | result |
-|---|---|
-| `lk1.vs` | `LK true true`, rc 0, 2.6 s |
-| `flat1.vs`, prelude filtered (c9deceb26's default) | compiles through THE SESSION in 323 s; links with 1 unresolved callee; runs its first line (`persistent map x407 … 5207 us`) then `RUN-TRIP form 5 eve.flat.chunk/pack` — the file's own requires dropped from the prelude never reach the dump |
+| probe                                              | result                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `lk1.vs`                                           | `LK true true`, rc 0, 2.6 s                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `flat1.vs`, prelude filtered (c9deceb26's default) | compiles through THE SESSION in 323 s; links with 1 unresolved callee; runs its first line (`persistent map x407 … 5207 us`) then `RUN-TRIP form 5 eve.flat.chunk/pack` — the file's own requires dropped from the prelude never reach the dump                                                                                                                                                                                                              |
 | `flat1.vs`, `VS_SESSION_PRELUDE=whole` (29c115dfa) | past `eve.host/defcore` and its first invocation (`eve.host/aget`, 67 s), through form 803 `eve.host/lock-table`, then `unreachable` at form 804 (`lock-slot`, the plan's "form 749" — now 804, image pages 3137 ≈ 196 MB). Frames (VS_EMBED_TRAP_TRACE, innermost first): f1048 · f1098 · f367 · f2891 · program/kcas · f1751 · vars/vr-set · program/unrarm · f1707 · f1737 · f1739 · _start — kernel functions with no name in .names or the name section |
 
 Next (S3): name f1048 / f1098 / f367 / f2891 (the template's assembly map), and read whether the trap is an allocation
@@ -78,6 +78,7 @@ pair link's chain, whose arms match the name by content (leafeq) and bind the IM
 the ground row `accconj`; its `concat` the builder's vs-cons family).
 
 **The fix, b7ca915c + its follow-up (three kernel ports, records with them):**
+
 - `program_runtime.vs` `fn_fi` step (0L): an override row's LOADED TWIN, the row keyed `S/L`, answers before S's own
   override row. Only the member's by-name route asks fn-fi; THE LINK's `$st_resolve` reads `S` and `S/<n>`, so an
   image's own sites and a linked program keep S. One twin exists: `prog:lookup-value/L`.
@@ -98,14 +99,14 @@ edited defn: its HEAD text under the new context == the tree's `k1.body`; unedit
 **Measured on the dev image f7201240ca3659f9** (tree b7ca915c; link 310 s; unresolved callees CLEAN, arm check CLEAN;
 its sealed table holds the row `lookup-value/L`, a0888723's does not):
 
-| check | result |
-|---|---|
-| `c4.vs` | `CJ (2 1)` (was the trap) |
-| `u1.vs` | `SU (su1.main/foo 2 3)`, 2.2 s (was the spin) |
-| `c1.vs` · `s1.vs` | `CJ (2 1)` · `S1 1 3 5 3` |
-| the macro-body table, 53 cases (`mt.sh`, bb in `(ns mt.main)`) | **52 OK + `try`** (VS 9; bb cannot read `:default`) — syntax-quote now OK |
-| `cases-value.tsv`, 20 value-read / splice cases | **19 OK**: conj / concat / rest / cons / into as values, `(map conj …)`, `(reduce conj …)`, `(apply concat …)` at 2 and 5, `mapcat rest`, `comp`, `partial`, `(apply str …)` at 5, `(let [f +] (f 1 2 3 4 5))`, splices into a list / vector / map. WRONG: `(identical? conj conj)` false — each read minted its block; fixed in the follow-up (one block a name), not yet in an image |
-| `toolchain/fast-loop` | 30/30 right · T-edit max 894 ms · 0 traps -> GREEN |
+| check                                                          | result                                                                                                                                                                                                                                                                                                                                                                                 |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `c4.vs`                                                        | `CJ (2 1)` (was the trap)                                                                                                                                                                                                                                                                                                                                                              |
+| `u1.vs`                                                        | `SU (su1.main/foo 2 3)`, 2.2 s (was the spin)                                                                                                                                                                                                                                                                                                                                          |
+| `c1.vs` · `s1.vs`                                              | `CJ (2 1)` · `S1 1 3 5 3`                                                                                                                                                                                                                                                                                                                                                              |
+| the macro-body table, 53 cases (`mt.sh`, bb in `(ns mt.main)`) | **52 OK + `try`** (VS 9; bb cannot read `:default`) — syntax-quote now OK                                                                                                                                                                                                                                                                                                              |
+| `cases-value.tsv`, 20 value-read / splice cases                | **19 OK**: conj / concat / rest / cons / into as values, `(map conj …)`, `(reduce conj …)`, `(apply concat …)` at 2 and 5, `mapcat rest`, `comp`, `partial`, `(apply str …)` at 5, `(let [f +] (f 1 2 3 4 5))`, splices into a list / vector / map. WRONG: `(identical? conj conj)` false — each read minted its block; fixed in the follow-up (one block a name), not yet in an image |
+| `toolchain/fast-loop`                                          | 30/30 right · T-edit max 894 ms · 0 traps -> GREEN                                                                                                                                                                                                                                                                                                                                     |
 
 ## Open item 2 — the "form-804 trap" is a write that never wins, hiding an error (session 2, ~10:10 PM ET)
 
@@ -137,12 +138,12 @@ a block holding any other form keep the reader rule.
 **Measured on the dev image 9cc3a6422cbcc01a** (tree 1195b4b7 = the ledger fix + f75a57d9's one-block-a-name; link
 311 s, unresolved callees CLEAN, arm check CLEAN):
 
-| check | result |
-|---|---|
-| `probes/fwd1.vs` | rc 1, `E 1 1 2 2 1425 3715 Unable to resolve symbol: h in this context` (was the hang; plain `vs run` of the same file: `X 2 0 1393 Unable to resolve symbol: h in this context`) |
-| `probes/mwm1.vs` | rc 1 in 1.7 s, `E 1 3 2 15 1441 11267 macroexpand: the macro mwm1.main/unsigned-bit-shift-right is not loaded …` (was the hang) — cause 2, now named |
-| `(identical? conj conj)` · `(let [a concat b concat] [(identical? a b) (= a b) (identical? conj concat)])` | `true` · `[true true false]`, as bb |
-| `c4.vs` | `CJ (2 1)` |
+| check                                                                                                      | result                                                                                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `probes/fwd1.vs`                                                                                           | rc 1, `E 1 1 2 2 1425 3715 Unable to resolve symbol: h in this context` (was the hang; plain `vs run` of the same file: `X 2 0 1393 Unable to resolve symbol: h in this context`) |
+| `probes/mwm1.vs`                                                                                           | rc 1 in 1.7 s, `E 1 3 2 15 1441 11267 macroexpand: the macro mwm1.main/unsigned-bit-shift-right is not loaded …` (was the hang) — cause 2, now named                              |
+| `(identical? conj conj)` · `(let [a concat b concat] [(identical? a b) (= a b) (identical? conj concat)])` | `true` · `[true true false]`, as bb                                                                                                                                               |
+| `c4.vs`                                                                                                    | `CJ (2 1)`                                                                                                                                                                        |
 
 ## S4 — THE MACRO ROUTE: plain `vs run` / `vs compile`, no environment (session 2, ~10:40 PM ET)
 
@@ -157,12 +158,12 @@ shipped core by the shipped builder; the image only compiles.
 **Acceptance 1 — PASS.** Tree d90b556d, wasmtime 45.0.1, fresh dir each, `VS_CLI_SESSION_IMAGE` / `VS_CLI_HOST` /
 `VS_CLI_COMPILE` unset, `/home/user/valuescript/bin/vs run`:
 
-| run | result |
-|---|---|
-| `s1.vs`, first on the box | `S1 1 3 5 3`, rc 0, **618 s** — the launcher linked the macro image itself (a9f5ca06c993c2b1; its template rebuilt, the link's other path having built the last one) |
-| `s1.vs`, again | `S1 1 3 5 3`, 1.9 s |
-| `c4.vs` · `u1.vs` | `CJ (2 1)` 1.5 s · `SU (su1.main/foo 2 3)` 1.6 s |
-| `fwd1.vs` (no defmacro: the plain compile, unchanged) | rc 75, `X 2 0 1393 Unable to resolve symbol: h in this context` |
+| run                                                   | result                                                                                                                                                               |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `s1.vs`, first on the box                             | `S1 1 3 5 3`, rc 0, **618 s** — the launcher linked the macro image itself (a9f5ca06c993c2b1; its template rebuilt, the link's other path having built the last one) |
+| `s1.vs`, again                                        | `S1 1 3 5 3`, 1.9 s                                                                                                                                                  |
+| `c4.vs` · `u1.vs`                                     | `CJ (2 1)` 1.5 s · `SU (su1.main/foo 2 3)` 1.6 s                                                                                                                     |
+| `fwd1.vs` (no defmacro: the plain compile, unchanged) | rc 75, `X 2 0 1393 Unable to resolve symbol: h in this context`                                                                                                      |
 
 Open on this route: (1) the first compile's link is 618 s here and `byform-link`'s TWO-TIMES STOP is 694 s (prices.tsv
 `link` 347 s x 2): a slower box loses the image to the guard. (2) S1's choice stands as the plan left it: (a) land the
@@ -175,12 +176,12 @@ dev image beside the pair (`valuescript-dev.wasm` + `.symtab`: 14.4 MB + 0.45 MB
 The rule that loads such a form is `boot.vs ses_unit`'s `dr` (3dbc297a … bb6eac12). Four texts on four images did not
 load `(defcore)` (no K / L rows after its V row; the use answered `macroexpand: the macro … is not loaded`); the fifth does:
 
-| image | tree | the text | why it could not fire (read after the run) |
-|---|---|---|---|
-| cd94907d | 39f90554 | root an IRDo of IRDefs | a defmacro analyzes `(do (def …) name (var name))` |
-| 59997165 / a9f5ca06 | 4094de52 / d90b556d | the same shape, on `pnode` | `pnode` is the analyzer's node; the IR kinds are stage 3's (`pir`) |
-| 64d66573 | fdf90279 | stage 3's roots: fn def / read / block | — (the form's six emitted records are all FORM records: two x def, read, var) |
-| 4b4abffa | 9d0b221d | the fn def told by kind alone | — unknown; a receipt of the roots' kinds is the next step, not a fifth text |
+| image               | tree                | the text                               | why it could not fire (read after the run)                                    |
+| ------------------- | ------------------- | -------------------------------------- | ----------------------------------------------------------------------------- |
+| cd94907d            | 39f90554            | root an IRDo of IRDefs                 | a defmacro analyzes `(do (def …) name (var name))`                            |
+| 59997165 / a9f5ca06 | 4094de52 / d90b556d | the same shape, on `pnode`             | `pnode` is the analyzer's node; the IR kinds are stage 3's (`pir`)            |
+| 64d66573            | fdf90279            | stage 3's roots: fn def / read / block | — (the form's six emitted records are all FORM records: two x def, read, var) |
+| 4b4abffa            | 9d0b221d            | the fn def told by kind alone          | — unknown; a receipt of the roots' kinds is the next step, not a fifth text   |
 
 | b1feda5b, 0cd042ee | (uncommitted receipts) | — | two diagnostic images printed stage 3's roots: every form is ONE root; a defmacro is NDO of 3 = [NDO of 2 = (NDEF, NCAL), NSYM, NCAL]; `(defcore)` is an NDO of two such |
 | **ae8b9e05** | **bb6eac12** | the receipt's shape (`ses_fnblock_p`) | **loads**: `mwm1.vs` -> `MWM1 2`, rc 0; s1 `S1 1 3 5 3`, c4 `CJ (2 1)`, u1 `SU (su1.main/foo 2 3)` unchanged; link 311 s, unresolved callees CLEAN, arm check CLEAN |
@@ -217,12 +218,12 @@ eve's `.cljc` taking a branch VS has no arm for (the lane-m VERDICT's boundary: 
 
 ## State at the end of session 2 (tree d8ec1a54 + this file), for whoever picks the lane up
 
-| # | acceptance | status |
-|---|---|---|
-| 1 | `s1.vs` under plain `bin/vs run` | **PASS** (no env; first run on a box links the macro image, 618 s here; then 1.9 s) |
-| 2 | `flat1.vs` compiles and runs to `equal? true` | **NO** — the macro wall is passed (1,828 forms); 15 E rows and a wasmtime panic remain (above) |
-| 3 | eve's `:vs` row, `bb test:vs` | not attempted |
-| 4 | no regression in the shipped pair | nothing landed: every fix lives in kernel-port records + the launcher; the shipped pair's bytes are unchanged, its land SPEED-GATE has not been run over these records |
+| # | acceptance                                    | status                                                                                                                                                                 |
+| - | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 | `s1.vs` under plain `bin/vs run`              | **PASS** (no env; first run on a box links the macro image, 618 s here; then 1.9 s)                                                                                    |
+| 2 | `flat1.vs` compiles and runs to `equal? true` | **NO** — the macro wall is passed (1,828 forms); 15 E rows and a wasmtime panic remain (above)                                                                         |
+| 3 | eve's `:vs` row, `bb test:vs`                 | not attempted                                                                                                                                                          |
+| 4 | no regression in the shipped pair             | nothing landed: every fix lives in kernel-port records + the launcher; the shipped pair's bytes are unchanged, its land SPEED-GATE has not been run over these records |
 
 Regression on the final image **ae8b9e05** (tree bb6eac12, `mt.sh`, fresh dir per case): the macro-body table 52 OK of
 53 + `try` (VS 9; bb cannot read `:default`); `cases-value.tsv` **20 OK of 20** (`(identical? conj conj)` true);
@@ -234,6 +235,7 @@ b7ca915c + f75a57d9 a core fn read as a value by a loaded record · 1195b4b7 the
 vs-embed's `M <pages> <region counter>` trap line · `tools/ndefn.sh` (several kernel-port defns a pass).
 
 Open, in the order this session would take them:
+
 1. **The top-level unrolling, Clojure's rule** (`CLOJURE-MACROS.md` §2) in place of `ses_fnblock_p`'s shape test: an
    `analyzer.vs` entry (a compiler-file mint — check its builder equivalence first: the handoff's reader.vs note) and
    the per-form loop in `boot.vs ses_unit`. Awaiting the operator's word (asked ~11:40 PM ET).
@@ -254,12 +256,12 @@ The operator's order: macros on Vars, `&env`, syntax-quote, macros that define a
 semantics have to match". The measure: `specs/macro/sem/` (each probe a program `clojure -M` loads as it stands; its
 output is the probe's `.want`), run through THE SESSION route. `CLOJURE-MACROS.md` §2 has the row-by-row table.
 
-| | dev image | tree | probes equal to Clojure |
-|---|---|---|---|
-| batch 1 (syntax-quote, `&env`) | 69c49c56 | 84a74493 | `sq1` `sq2` `env1` |
-| batch 2 (the Var, the top-level rule — neither yet working) | d0c716d0 | adf2ed4b | 2 of 9: `sq1` `sq2` |
-| the Var, the top-level rule, a loaded form's literals | b3a0f9db | 0670b7fe | 5 of 10 |
-| **final** | **013a4daf** | **ee676160** | **7 of 12**: `env1` `lit1` `sq1` `sq2` `top1` `var1` `var2` |
+|                                                             | dev image    | tree         | probes equal to Clojure                                     |
+| ----------------------------------------------------------- | ------------ | ------------ | ----------------------------------------------------------- |
+| batch 1 (syntax-quote, `&env`)                              | 69c49c56     | 84a74493     | `sq1` `sq2` `env1`                                          |
+| batch 2 (the Var, the top-level rule — neither yet working) | d0c716d0     | adf2ed4b     | 2 of 9: `sq1` `sq2`                                         |
+| the Var, the top-level rule, a loaded form's literals       | b3a0f9db     | 0670b7fe     | 5 of 10                                                     |
+| **final**                                                   | **013a4daf** | **ee676160** | **7 of 12**: `env1` `lit1` `sq1` `sq2` `top1` `var1` `var2` |
 
 The five that differ are two questions. **A** (`state1`, `alt1`; `arity1` and `priv1` in their output before an error
 that is itself equal to Clojure's): Clojure runs every top-level form while it compiles; a compile here loads only what
@@ -306,18 +308,17 @@ Open, in order: question A (the operator's) · the image as a whole runtime (`cc
 cut to a probe first · question B · items 3–5 of the list above (the prelude filter, the image's first link, a landing
 and its SPEED-GATE, eve's `:vs` row).
 
-
 ## Session 4 (2026-11-17, from ~10:15 AM ET) — U2, U3's first defects, U5; branch `claude/optimistic-cray-i901zo`
 
 A fresh box. The tree at `378a5041` (+ the tip `0760a01a`) linked to **013a4daf** — byte-identical to session 3's dev14,
 so the tree reproduces. eve = atom.broker `release/eve-0.9.3.2` @ **bbc78f5ff** (newer than 84bfc7c81): `flat1` on
 013a4daf gave the same 19 E rows at the same form numbers, so the newer head moved nothing.
 
-| image | sha | carries | scoreboard (sem, JVM 1.12.0) | eve `flat1` (whole prelude) |
-|---|---|---|---|---|
-| dev15 | `013a4daf` | the handoff's tree | 7 OK of 12 (+ new `di1` DIFF) | 19 E rows + panic, 466.5 s |
-| dev16 | `4ed2e503` | `88698bd4`: U2 text arms, `definterface`, U5 | **9 OK of 13** (`di1`, `spec1` new) | — |
-| dev17 | `ada4c932` | `f23a4033`: `splw` RUN-KEPT | — | **4 E rows** + panic, 497.7 s |
+| image | sha        | carries                                      | scoreboard (sem, JVM 1.12.0)        | eve `flat1` (whole prelude)   |
+| ----- | ---------- | -------------------------------------------- | ----------------------------------- | ----------------------------- |
+| dev15 | `013a4daf` | the handoff's tree                           | 7 OK of 12 (+ new `di1` DIFF)       | 19 E rows + panic, 466.5 s    |
+| dev16 | `4ed2e503` | `88698bd4`: U2 text arms, `definterface`, U5 | **9 OK of 13** (`di1`, `spec1` new) | —                             |
+| dev17 | `ada4c932` | `f23a4033`: `splw` RUN-KEPT                  | —                                   | **4 E rows** + panic, 497.7 s |
 
 - **U2 — done bar met** (dev16): `cc1` prints `CC 98 122 65`; a loaded `.charCodeAt` (literal and built receiver),
   `.indexOf`, `.toLowerCase`, `.substring` all `0:ran` (`/home/user/w/probes/cc4.vs`). The fix: a host leg's
@@ -350,6 +351,7 @@ of acceptance 2: `assertion failed: fault.is_none()` in `wasmtime::runtime::trap
 `D` row, no `p.rec`; 9,825 pages. Bisecting by prelude size next.
 
 Two defects measured on the way, neither a macro defect, neither fixed:
+
 - **`println` prints collections readably.** The shipped builder, no macros: `(println ["x" \a {:k "v"}] "y")` →
   `["x" \a {:k "v"}] y`; JVM 1.12.0 → `[x a {:k v}] y` (`print` and `prn` agree with JVM). A core defect; it reaches
   linked programs only through a landing. `sem/ov1` passes a symbol instead so it tests the overloads alone.
@@ -394,6 +396,7 @@ fns the session compiled that the dump or the shipped link does not resolve. Not
 ## Session 5 (2026-11-18, ~8:50–11 PM ET) — the landings
 
 **Landed** (`byform-land`, nine files copied, `.unresolved-callees` CLEAN unchanged):
+
 - `39fe89e4f` — builder `b284ffc7590b8ec7`, core `a707bcafee156cbc`, from `57ed8c133`: the lane's U2–U5 work, the
   closure mint in both worlds, `Class/forName` of array descriptors, Java collections as seqs (seq family), the host
   legs' text arms, the session's wide call as `(apply S <vector>)`.
@@ -401,6 +404,7 @@ fns the session compiled that the dump or the shipped link does not resolve. Not
   `$pitems` (every item reader: `rt-items`, `psort`, …) and in core's lazy HOFs and `keys`/`vals`.
 
 **The core walk's coarse fallback — found by its path, after two wrong guesses (both banked as corrections):**
+
 - Receipt on every land since the spread: `E 1482 32040 33554433 0` (reason 2: an unknown reaches the mint's cid).
 - Wrong guess 1 (`d846315d1`, reverted in `05de7f68f`): the (function, param, constant) value set full. The doubled
   set gave the same receipt, its origin not the full-set marker.

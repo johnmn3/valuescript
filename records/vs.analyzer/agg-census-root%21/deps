@@ -6,6 +6,7 @@ form-nth
 nil?
 reset!
 vs.analyzer/agg-census
+vs.analyzer/agg-census-expansion?
 vs.analyzer/agg-census-walk
 vs.analyzer/agg-root-count
 vs.analyzer/agg-vec-append

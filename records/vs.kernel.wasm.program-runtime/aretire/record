@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/aretire
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:6ea0b583ab4071055d65ed1556bc1a0fd30f94f045d43eaae7077140fc34815f 659
-module kbody k1.body sha256:823532712c358dbf728f6d8ea7922e48b08f8abeeb6605e142884dd5ebefc359 5 mode=k1
+module kbody k1.body sha256:337a5b27c431a5f9bf965c3d9aa114cdd46ecc2fc6b0cff84c10d2e167a93f7a 5 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

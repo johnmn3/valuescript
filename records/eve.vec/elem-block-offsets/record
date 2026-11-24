@@ -3,7 +3,7 @@ name eve.vec/elem-block-offsets
 source vendor/eve/src/eve/vec.cljc
 span sha256:6783ae78168d60d1dd4f059570cbf84f104fdc59450bfdd605edf6419e1b5b1e 1131
 module meta meta.wasm sha256:92c7acea91fb1a315460018a47d78c396aeaf7ae63937fa47dedf962f5ac127b 813 kind=0
-module fn fn.wasm sha256:cb8653ad7fbe7a39e29089a1c9ce2a747b3646e5a64f069c020889810a502a70 1171 kind=1 arity=65
+module fn fn.wasm sha256:550ce0a210b10003a1a93529dbf3da229573fca36a1811ffe82c182e450e731d 1793 kind=1 arity=65
 leaf meta 0 "eve.vec/elem-block-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,10 +30,10 @@ leaf fn 6 "nth"
 leaf fn 7 "eve.vec/NODE_SIZE"
 leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.core/num-dec"
-leaf fn 10 "eve.vec/SHIFT_STEP"
-leaf fn 11 "vs.core/num-ushr"
-leaf fn 12 "vs.core/num-shl"
-leaf fn 13 "clo-51849c5de1b10259"
+leaf fn 10 "vs.core/num-bnot"
+leaf fn 11 "eve.vec/SHIFT_STEP"
+leaf fn 12 "clo-51849c5de1b10259"
+leaf fn 13 "vs.core/rt-lng-bits"
 leaf fn 14 "vector"
 leaf fn 15 "clo-4c4ad29d29b50551"
 leaf fn 16 "range"
@@ -43,4 +43,4 @@ inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.vec/tail-offset-calc
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

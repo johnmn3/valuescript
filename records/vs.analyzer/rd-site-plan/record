@@ -1,48 +1,56 @@
 vs-record 1
 name vs.analyzer/rd-site-plan
 source src/vs/analyzer.vs
-span sha256:58659d744745161523e2ce05b672d1194b476d76f2fa341ab2c457f7310513fa 837
-order 519
-module fn fn.wasm sha256:7f414a6ae6546be923463eceacc19376f0320a95c24b7bb0466aa1b22f4efdeb 6554 kind=1
+span sha256:a2489697161d95aeb3c5955656c28c339484be166f92f0713d27d6287520b815 873
+module fn fn.wasm sha256:cdc5f6609871534d35ab93f525a6c4a4a91599b45bdf4a72265ef09c1a9869a2 7542 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
 leaf fn 3 "def"
 leaf fn 4 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 5 "vs.analyzer/f1-meta-rebind?"
-leaf fn 6 "vs.macros/f6-on?"
-leaf fn 7 "vs.analyzer/agg-defs"
-leaf fn 8 "lookup-value"
-leaf fn 9 "deref"
-leaf fn 10 "vs.analyzer/reader-accum-new"
-leaf fn 11 "vs.analyzer/make-vector"
-leaf fn 12 "vs.analyzer-scope/nsc-name"
-leaf fn 13 "/"
-leaf fn 14 "str"
-leaf fn 15 "vs.analyzer/accumulator-6"
-leaf fn 16 "greater-than"
-leaf fn 17 "persistent!"
-leaf fn 18 "vs.analyzer/f1-core-head?"
-leaf fn 19 "vs.analyzer/rd-f1-norm"
-leaf fn 20 "vs.analyzer/f1-site"
-leaf fn 21 "ROW-OFF "
-leaf fn 22 ": F1 finds no reducible site in the def's init (VS_RUNG=why names F1's gate)"
-leaf fn 23 "vs.analyzer/rd-trace-mode"
-leaf fn 24 "VS_ROW_TRACE"
-leaf fn 25 "System/getenv"
-leaf fn 26 "1"
-leaf fn 27 "reset!"
-leaf fn 28 "VS_ROW_TRACE "
-leaf fn 29 "println"
-leaf fn 30 "vs.analyzer/rd-count"
-leaf fn 31 "ROW-OFF site: the lines var is named more than once"
-leaf fn 32 "vs.analyzer/rd-site-plan-f1"
-leaf fn 33 "site: VS_F6=0, the site stays as written"
+leaf fn 6 "vs.macros/f6-mode"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "VS_F6"
+leaf fn 10 "System/getenv"
+leaf fn 11 "0"
+leaf fn 12 "reset!"
+leaf fn 13 "vs.analyzer/rd-row-mode"
+leaf fn 14 "VS_ROW"
+leaf fn 15 "vs.analyzer/agg-defs"
+leaf fn 16 "vs.analyzer/reader-accum-new"
+leaf fn 17 "vs.analyzer/make-vector"
+leaf fn 18 "vs.analyzer-scope/ns-context-abs"
+leaf fn 19 "nsc: not an NsContext (no NSCTX)"
+leaf fn 20 "ex-info"
+leaf fn 21 "throw-error"
+leaf fn 22 "/"
+leaf fn 23 "str"
+leaf fn 24 "vs.analyzer/accumulator-6"
+leaf fn 25 "greater-than"
+leaf fn 26 "persistent!"
+leaf fn 27 "vs.analyzer/f1-core-head?"
+leaf fn 28 "vs.analyzer/rd-f1-norm"
+leaf fn 29 "vs.analyzer/f1-site"
+leaf fn 30 "ROW-OFF "
+leaf fn 31 ": F1 finds no reducible site in the def's init (VS_RUNG=why names F1's gate)"
+leaf fn 32 "vs.analyzer/rd-trace-mode"
+leaf fn 33 "VS_ROW_TRACE"
+leaf fn 34 "1"
+leaf fn 35 "VS_ROW_TRACE "
+leaf fn 36 "println"
+leaf fn 37 "vs.analyzer/rd-count"
+leaf fn 38 "ROW-OFF site: the lines var is named more than once"
+leaf fn 39 "vs.analyzer/rd-site-plan-f1"
+leaf fn 40 "site: VS_F6=0 or VS_ROW=0, the site stays as written"
 inline vs.analyzer/f6-direct-def-init
 inline vs.analyzer/f6-direct-head?
 inline vs.analyzer/rd-cx
 inline vs.analyzer/rd-def-head?
 inline vs.analyzer/rd-f1-site
+inline vs.analyzer/rd-row-on?
 inline vs.analyzer/rd-trace!
+inline vs.macros/f6-on?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/coll-contains-rest
 source src/vs/core.vs
 span sha256:41e5da3914bb8db56c00f9d2b600f1e39827301c8512eafe94984bd7b163fe2e 876
-order 306
-module fn fn.wasm sha256:aa0e601b31cdfd7db7cdb7d62705e5c1f08f9395c916f02198a0b3bb9adf51fb 2514 kind=1
+module fn fn.wasm sha256:b2154372e4fc03acc4174537a743d2fb3c6d1fc5e973886e2b4f97e390590148 3246 kind=1
 leaf fn 0 "vs.core/js-typeof"
 leaf fn 1 "number"
 leaf fn 2 "string"
@@ -24,4 +23,4 @@ leaf fn 16 "set"
 inline vs.core/coll-jsmap-tagged?
 inline vs.core/coll-jsset-tagged?
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

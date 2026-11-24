@@ -1,0 +1,76 @@
+From d9f8944b5ccf93efb468dc126e3673c3feffb969 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 23 Nov 2026 05:44:37 +0000
+Subject: [PATCH 1/3] =?UTF-8?q?GenBridges:=20a=20covariant=20bridge=20grou?=
+ =?UTF-8?q?p's=20every=20interface=20key=20=E2=80=94=20WIP25-PREFLIGHT-COH?=
+ =?UTF-8?q?OST=20green=20(1699/1699)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+PRODUCER: Clojure 1.12's deftype emits covariant bridges for one name + params declared with several returns (JDK 21:
+java.util.List / SequencedCollection / java.util.Comparator reversed(), cohost.memory-eve's EveBackedVector implements
+List and Comparator), each delegating to ONE interface's method — the one reflection lists first. The census's AOT
+compile picked List.reversed (census/cohost/memory_eve/EveBackedVector.class), the JVM seat's run-time compile picked
+Comparator.reversed (rec/000068.class of the cohost preflight), so the contract lacked {V java/util/Comparator reversed
+()Ljava/util/Comparator;}: EveBackedVector refused and six classes naming it with it (7 refused).
+
+Change: for a census type declaring a name + params with two or more returns, every interface of the type that
+declares that name + params contributes its V key, whichever the compiler picks.
+
+MEASURED (pin b4ff5be + this, JDK 21.0.13, 2026-11-23 ET): preflight.sh <fresh> cohost ->
+before PREFLIGHT-FAIL classes=1699 compiled=1692 refused=7 keys=3391 (wip25 run 21:5x, rerun 23:59-00:00),
+after PREFLIGHT-PASS classes=1699 compiled=1699 refused=0 keys=3393 (00:43-00:44).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SZEb4CXgvZmRE88zjQLu3G
+---
+ .../teavm/late/gen/spike/late/GenBridges.java | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/multi-bodied/teavm/late/gen/spike/late/GenBridges.java b/multi-bodied/teavm/late/gen/spike/late/GenBridges.java
+index 8c5687e..3e6b90c 100644
+--- a/multi-bodied/teavm/late/gen/spike/late/GenBridges.java
++++ b/multi-bodied/teavm/late/gen/spike/late/GenBridges.java
+@@ -313,8 +313,10 @@ public class GenBridges {
+     if (!emitted(cr.getClassName()) && !Arrays.asList(cr.getInterfaces()).contains("clojure/lang/IType")) return;
+     scanned++;
+     final String self = cr.getClassName();
++    final Map<String, Set<String>> returnsByNP = new HashMap<>();   // name + params -> the returns the type declares
+     cr.accept(new ClassVisitor(Opcodes.ASM9) {
+       public MethodVisitor visitMethod(int acc, String n, String d, String s, String[] e) {
++        returnsByNP.computeIfAbsent(n + d.substring(0, d.indexOf(')') + 1), k -> new HashSet<>()).add(d.substring(d.indexOf(')') + 1));
+         return new MethodVisitor(Opcodes.ASM9) {
+           public void visitMethodInsn(int op, String o, String name, String desc, boolean itf) {
+             if (emitted(o) || o.startsWith("[")) return;
+@@ -337,6 +339,27 @@ public class GenBridges {
+         };
+       }
+     }, ClassReader.SKIP_FRAMES | ClassReader.SKIP_DEBUG);
++    // D1 (pin25 preflight red): a type declaring one name + params with several returns is Clojure's covariant
++    // bridge group (deftype implementing java.util.List AND java.util.Comparator on JDK 21: reversed() returns
++    // List / SequencedCollection / Comparator). Clojure's compiler makes every member of the group call ONE
++    // interface's method, the one reflection lists first — an order that differs between the census's AOT compile
++    // (List.reversed, measured) and the seat's run-time compile (Comparator.reversed, measured: rec/000068 of the
++    // cohost preflight), so the census held the key the image did not need and missed the one it did. Every
++    // interface of the type that declares the name + params contributes its key, whichever the compiler picks.
++    for (Map.Entry<String, Set<String>> g : returnsByNP.entrySet()) {
++      if (g.getValue().size() < 2) continue;
++      String np = g.getKey(), name = np.substring(0, np.indexOf('(')), params = np.substring(np.indexOf('('));
++      for (String i : cr.getInterfaces()) {
++        if (emitted(i)) continue;
++        try {
++          for (Method m : cls(i).getMethods()) {
++            if (Modifier.isStatic(m.getModifiers()) || !m.getName().equals(name)) continue;
++            String md = Type.getMethodDescriptor(m);
++            if (md.startsWith(params)) keys.add("V " + Type.getInternalName(m.getDeclaringClass()) + " " + name + " " + md);
++          }
++        } catch (Throwable t) { /* an interface this JVM cannot load names no key */ }
++      }
++    }
+   }
+ 
+   // ---------------------------------------------------------------- overload closure
+-- 
+2.43.0
+

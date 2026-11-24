@@ -33,24 +33,24 @@ not substitute the pair-6 tree or the pair-6 pair.
 
 From `~/workspace/1brc-pickup/impl-tests/` on hatch. Must include:
 
-| Piece | Why |
-|---|---|
-| `vs/` (290 MB) | The source tree the dev image is built FROM (see identity, §2). Contains `src/vs/` sources, `toolchain/` (mint-records, records.py, byform-link), `term/hosts/c/` (embed source + build), `test/vs/` (session tests), `records/` (seed records), `src/vs/kernel/wasm/valuescript.wasm` (the builder), `node_modules/` (wabt 1.0.39). |
-| `run-local.sh` | The build driver: stages A (records copy) → B (mint) → C (linkstream) → D (redef link) → embed build → session phase. Stamp-resumable. |
-| `session_tests.py` | The session test driver (run-local's phase + step 4 below). |
-| `shim/` (`sitecustomize.py`) | PYTHONPATH shim run-local sets. A hatch write-fault workaround; harmless on a healthy box. Keep it. |
+| Piece                        | Why                                                                                                                                                                                                                                                                                                                                  |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `vs/` (290 MB)               | The source tree the dev image is built FROM (see identity, §2). Contains `src/vs/` sources, `toolchain/` (mint-records, records.py, byform-link), `term/hosts/c/` (embed source + build), `test/vs/` (session tests), `records/` (seed records), `src/vs/kernel/wasm/valuescript.wasm` (the builder), `node_modules/` (wabt 1.0.39). |
+| `run-local.sh`               | The build driver: stages A (records copy) → B (mint) → C (linkstream) → D (redef link) → embed build → session phase. Stamp-resumable.                                                                                                                                                                                               |
+| `session_tests.py`           | The session test driver (run-local's phase + step 4 below).                                                                                                                                                                                                                                                                          |
+| `shim/` (`sitecustomize.py`) | PYTHONPATH shim run-local sets. A hatch write-fault workaround; harmless on a healthy box. Keep it.                                                                                                                                                                                                                                  |
 
 EXCLUDE from the copy (stale hatch state, ~300 MB): `local-devimg/`,
 `mint-work/`, `mint-work2/`, `records-mint/`, `*.log`, `__pycache__/`.
 
 ### B. Lane files — kilobytes
 
-| File (hatch path) | Role |
-|---|---|
-| `lanes/W12FIX/probe.py` | The discriminator (step 3). Usage: `probe.py <embed> <img> <ses-dir> <vs-root>`; it extracts the `(declare …)` forms + W12 forms from `<vs-root>/src/vs/core.vs` itself. |
-| `lanes/W12FIX2/impl_w12_cache_direct_test.vs` | The corrected session test (step 4): 3 arms (vector, range, wrong-answer guard) driving the installed `prog-h-fold-slices` directly. |
-| `lanes/W12FIX2/watch_and_probe.sh` | REFERENCE ONLY — do not run it (its paths are absolute `/home/hatch/…` and its phase 0 relaunches run-local). Steps 3–4 below are its phases 2–3 transcribed. |
-| `lanes/W12FIX/impl_w12_cache_accept_test.vs` | Optional passenger: the pair-level acceptance test, for the later pair witness. Not used by this package's run. |
+| File (hatch path)                             | Role                                                                                                                                                                     |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `lanes/W12FIX/probe.py`                       | The discriminator (step 3). Usage: `probe.py <embed> <img> <ses-dir> <vs-root>`; it extracts the `(declare …)` forms + W12 forms from `<vs-root>/src/vs/core.vs` itself. |
+| `lanes/W12FIX2/impl_w12_cache_direct_test.vs` | The corrected session test (step 4): 3 arms (vector, range, wrong-answer guard) driving the installed `prog-h-fold-slices` directly.                                     |
+| `lanes/W12FIX2/watch_and_probe.sh`            | REFERENCE ONLY — do not run it (its paths are absolute `/home/hatch/…` and its phase 0 relaunches run-local). Steps 3–4 below are its phases 2–3 transcribed.            |
+| `lanes/W12FIX/impl_w12_cache_accept_test.vs`  | Optional passenger: the pair-level acceptance test, for the later pair witness. Not used by this package's run.                                                          |
 
 ## 2. The tree under test — identity (verify BEFORE building)
 
@@ -204,6 +204,6 @@ into the chat.
   against a missing session dir.
 - Never run two run-local instances against the same work dir — concurrent
   mints corrupt each other's windows.
-- A warm `~/.cache/vs/compile` silently voids compile *timing* measurements;
+- A warm `~/.cache/vs/compile` silently voids compile _timing_ measurements;
   this run is correctness-only, so it does not matter here — but move the
   cache aside if anyone quotes times from these logs.

@@ -1,0 +1,14 @@
+load 1.25 1.89 2.65 01:14:42 AM ET
+cp17 ag run 1 :: aget 5000000 0 208 ms
+cp18 ag run 1 :: aget 5000000 0 233 ms
+cp17 ag run 2 :: aget 5000000 0 217 ms
+cp18 ag run 2 :: aget 5000000 0 231 ms
+cp17 ag run 3 :: aget 5000000 0 218 ms
+cp18 ag run 3 :: aget 5000000 0 248 ms
+cp17 as run 1 :: aset 5000000 14999823 10528 ms
+cp18 as run 1 :: aset 5000000 14999823 10590 ms
+cp17 as run 2 :: aset 5000000 14999823 10369 ms
+cp18 as run 2 :: aset 5000000 14999823 11062 ms
+cp17 as run 3 :: aset 5000000 14999823 10425 ms
+cp18 as run 3 :: aset 5000000 14999823 11432 ms
+load 2.13 2.03 2.57

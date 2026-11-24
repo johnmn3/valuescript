@@ -2,9 +2,8 @@ vs-record 1
 name vs.ir/lit-intern-value?
 source src/vs/ir.vs
 span sha256:42384105c89ccaf9f2553a7905b5cd499e9c726d2b1c9eba3f33d9462cc048fe 163
-order 74
 module fn fn.wasm sha256:450c5e8c984f5997a29e6a887c8a652ab5aeac82a9e49f539a138154bcf0facb 1052 kind=1
 leaf fn 0 "value"
 leaf fn 1 "values-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

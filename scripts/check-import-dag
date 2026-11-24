@@ -6,7 +6,7 @@
 #   layer 1  kernel.wasm    the memory and no function (bake.vs load-inputs refuses one)
 #   layer 2  runtime.wasm   kernel.wasm's exports, by name whatever the namespace; host.* stays an import no body of the
 #                           cut reaches (bake.vs plan-closures-linked resolves the one and refuses the other)
-#   layer 3  the kernel WATs  slab-io vars program-runtime closures, assembled as bake-cut assembles them:
+#   layer 3  the kernel WATs  slab-io vars program-runtime closures mesh, assembled as bake-cut assembles them:
 #                           kernel.* runtime.* program.* vars.* closures.* (slab-io has no namespace), WASI,
 #                           and bake.* (a bake-time constant: an interned name's offset). bake-cut assembles the WAT each
 #                           module's wasm-DSL port emits (src/vs/kernel/wasm/<module>.vs, VS-DSL phase 2); this gate
@@ -43,7 +43,7 @@ H = os.path.dirname(os.path.abspath(__file__)); VS = os.path.dirname(H); sys.pat
 from wasmlite import uleb, _limits
 
 KW = os.path.join(VS, 'src', 'vs', 'kernel', 'wasm')
-SIX = ['boot', 'slab-io', 'vars', 'program-runtime', 'closures']
+SIX = ['boot', 'slab-io', 'vars', 'program-runtime', 'closures', 'mesh']   # mesh: docs/mesh-in-the-link.md item 2
 EMIT = os.path.join(VS, os.environ.get('DSL_PORT_WORK', os.path.join('.work', 'dsl-port-gate')))   # the emitted WATs
 KERNEL_WATS = [w for w in SIX if w != 'boot']                                                     # layer 3; boot is 5
 SIBLING = {'program': 'program-runtime', 'vars': 'vars', 'closures': 'closures'}
@@ -194,7 +194,7 @@ def layered(cfg, asm):
            [(f'{w}.wat', 3, asm.get(w)) for w in KERNEL_WATS] + \
            [('boot.wat', 5, asm.get('boot'))]
 
-def resolve(layer, mod, nm, kind, t):
+def resolve(layer, mod, nm, kind, t, lab=None):
     """one import of a layer-`layer` module -> (its provider, the provider's layer, why nothing provides it or None).
     The layer is 0-5, or 'host' (WASI; a host.* of runtime.wasm), 'const' (a bake-time constant) or 'legs' (a host leg
     of the pair, which the bake resolves below the corpus)"""
@@ -214,6 +214,10 @@ def resolve(layer, mod, nm, kind, t):
         return (mod, '?', f'the pair imports the memory and its host legs ({" ".join(LEGS)}) only')
     if mod in ('wasi_snapshot_preview1', 'wasi'): return ('WASI', 'host', None)
     if mod == 'bake': return ('bake-time constants: interned names\' offsets', 'const', None)
+    # THE LINK STUBS (bake.vs resolve-one / synthesize-constants): mesh's link.* inputs — the globals image the mesh link
+    # writes — and a mesh program.* row program-runtime does not export (a corpus helper the template need not carry)
+    if mod == 'link' or (lab == 'mesh.wat' and mod == 'program' and nm not in t.get('program-runtime.wat', ())):
+        return ('link stubs: bodies the bake synthesizes, THE LINK writes the mesh link\'s', 'const', None)
     if mod in ('kernel', 'runtime'):
         lab = f'{mod}.wasm'
         return (f'`{lab}`', NAMED[mod], None) if nm in t[lab] else (lab, '?', f'{lab} exports no function of that name')
@@ -248,7 +252,7 @@ def dag(cfg, mods):
     for lab, layer, _ in mods:
         if lab not in b: continue                    # a WAT wabt did not assemble: the floor reported it
         for mod, nm, kind in imports(b[lab]):
-            prov, pl, why = resolve(layer, mod, nm, kind, t)
+            prov, pl, why = resolve(layer, mod, nm, kind, t, lab)
             edges.append((lab, layer, mod, nm, kind, prov, pl))
             if why: fails.append(('UNRESOLVED', f'{lab} imports {mod}.{nm} ({kind}): {why}'))
     return edges, fails

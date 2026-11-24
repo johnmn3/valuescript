@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/coll-lazy?
 source src/vs/core.vs
 span sha256:4722e4447045aa4c4d7d000c34093da186e24ad597a670f456440abc101fffc7 74
-order 296
-module fn fn.wasm sha256:6566be9d92abfeb68a035de5225cef46a81a1705e0e392a626edb8d1de4fd527 540 kind=1
+module fn fn.wasm sha256:8b56008394a5f22e996a890f8a9db8dafefe04267b29721cf823b7e5d43ee557 723 kind=1
 leaf fn 0 "_isLazySeq"
 leaf fn 1 "aget"
 leaf fn 2 "values-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

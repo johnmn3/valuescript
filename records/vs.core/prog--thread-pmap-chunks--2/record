@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--thread-pmap-chunks--2
 source src/vs/core.vs
 span sha256:ecb9e446d23fcdfcbcfdcad7830675e4ebd69223bcc72ecf9c13db2cffdaa62d 222
-order 150
 module fn fn.wasm sha256:270cf216014033f5976e6af288c201339d08e7a27d83567d66ed229ef94058f2 1555 kind=1
 module clo-5c95c49276cb51de clo-5c95c49276cb51de.wasm sha256:74f939f8356dbe2200de350c36dccf1564091894183d4eae3e32380565c12d0f 392 kind=1 cid=clo-5c95c49276cb51de capc=1 argc=1
 leaf fn 0 "vs.core/prog--vec--1"
@@ -27,4 +26,4 @@ leaf fn 18 "vs.core/prog-h-par-dispatch"
 leaf clo-5c95c49276cb51de 0 "vs.core/prog-h-par-stat!"
 inline vs.core/prog--mapv
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

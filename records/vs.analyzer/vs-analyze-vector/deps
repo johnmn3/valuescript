@@ -13,6 +13,8 @@ vs.analyzer/reader-accum-push
 vs.analyzer/rtail
 vs.analyzer/tuple-force-skip
 vs.analyzer/tuple-force?
+vs.analyzer/tuple-lit-form
+vs.analyzer/tuple-lit?
 vs.analyzer/vs-analyze
 vs.analyzer/vs-analyze-child
 vs.macros/defn-core

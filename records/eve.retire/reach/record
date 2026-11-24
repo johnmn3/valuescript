@@ -3,7 +3,7 @@ name eve.retire/reach
 source vendor/eve/src/eve/retire.cljc
 span sha256:f2fa776bcd81da7379e66d7d72ebbe336d6ab83c0a984962918202c232c78293 516
 module meta meta.wasm sha256:505b6b24de6a6cfa4c25055225cf53033c77a51a2f5b04fdff2c1708e1ec4f8b 765 kind=0
-module fn fn.wasm sha256:eae439fbdee6c3aaabfad674cfc0555d57c17ed952d3ed989dfb42513c64834a 1197 kind=1 arity=66
+module fn fn.wasm sha256:e0ae0888b9bf3e7e0057916785c7986523e1a5bcad67a866f1285b89f7801e81 1432 kind=1 arity=66
 leaf meta 0 "eve.retire/reach"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,8 +30,8 @@ leaf fn 5 "empty?"
 leaf fn 6 "peek"
 leaf fn 7 "nth"
 leaf fn 8 "pop"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.core/num-band"
+leaf fn 9 "vs.core/num-bnot"
+leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "contains?"
 leaf fn 12 "clo-245d7836964a7560"
 leaf fn 13 "map"
@@ -40,4 +40,4 @@ leaf fn 15 "into"
 leaf fn 16 "conj"
 inline eve.retire/u32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -16,4 +16,5 @@ vs.core/prog-h-throwable
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core
+vs.reader/vs-anon-fn-form?
 vs.reader/vs-arg-literal-ok?

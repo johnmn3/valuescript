@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/thread-last-head?
 source src/vs/macros.vs
 span sha256:a8b691168c755e122901bb34b12bf5b07a60a75d94bc1b88653c311d496bbc74 384
-order 254
 module fn fn.wasm sha256:8c3ed50ed601f9d20dbe2c4a946b38830e82b2c507ad9751162e7a44949de1e9 3875 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"
@@ -17,4 +16,4 @@ leaf fn 9 "apply"
 leaf fn 10 "par-xf-apply"
 inline vs.macros/-val-eq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

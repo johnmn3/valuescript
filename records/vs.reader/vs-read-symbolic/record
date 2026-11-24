@@ -2,7 +2,6 @@ vs-record 1
 name vs.reader/vs-read-symbolic
 source src/vs/reader.vs
 span sha256:61518b2197072d33c9e169fe6f1228a720293d398955f831d8c68d37caea0a57 308
-order 90
 module fn fn.wasm sha256:b311b48569ae26421cfd5c207ac28c21f596ba6e0027b691862b30cb21f68502 2079 kind=1
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-pos"
@@ -27,4 +26,4 @@ leaf fn 19 "vs.reader/float-nan"
 leaf fn 20 "Unknown symbolic value: ##"
 inline vs.reader/vs-read-token
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

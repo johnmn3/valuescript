@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Iterator/-over
 source src/java/util/Iterator.vs
 span sha256:54518f513fa216171f2b439af84310dc99db6b0e089b9eab939161ccc6c52ae7 239
-order 1006882
+order 1006891
 module fn fn.wasm sha256:8ecb75e099397ba45c4ad963da82acf88a351cfd40f8cdd4acfb5d9c6efa5b4b 532 kind=1 arity=66
 leaf fn 0 "\x02:items"
 leaf fn 1 "vec"
@@ -15,4 +15,4 @@ leaf fn 7 "\x02:vs-type"
 leaf fn 8 "java.util.Iterator"
 leaf fn 9 "assoc"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

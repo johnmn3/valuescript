@@ -1,0 +1,50 @@
+;; valuescript carve exceptions — vars kept despite no static caller in
+;; the gate paths, in five groups, each with its reason. (Carve reads
+;; this file as a plain symbol list; the reasons live in these comments
+;; and in the Phase 2 commit.)
+;;
+;; 1. The codec kernel sets' entry points: jvm_codec.clj runs a set by
+;;    (resolve (symbol (name n) "run")) — resolve-by-symbol, invisible
+;;    to static analysis.
+eve-kernel-test.arrays/run
+eve-kernel-test.colls/run
+eve-kernel-test.lazy/run
+eve-kernel-test.numbers/run
+eve-kernel-test.preds/run
+eve-kernel-test.strings/run
+eve-kernel-test.throwables/run
+eve-kernel-test.types/run
+;; 2. Probe libraries loaded by name from .vs probes: sp1.vs requires
+;;    [sp1.lib :as l] and calls e1–e5/c3; the cohost-parfuse quoted-
+;;    require probe's subject vars are t/f and t/g in the fixture
+;;    namespace t (see specs/fold-fix/cohost-parfuse/LOG.md).
+sp1.lib/e1
+sp1.lib/e2
+sp1.lib/e3
+sp1.lib/e4
+sp1.lib/e5
+sp1.lib/c3
+t/f
+t/g
+;; 3. EM4 differential entries consumed by name: record.vs iterates
+;;    d/suite; replay.clj conj's impls by
+;;    (resolve 'em4.differential-eve-sorted/impl-eve).
+em4.differential/suite
+em4.differential-eve-sorted/impl-eve
+;; 4. Reader-analyzer fixtures: a/f, my.prog.util/hello and
+;;    ra.fixture.deep/twice are the analyzer tests' input data,
+;;    loaded by path from test-xfail/reader-analyzer/*.vs.
+a/f
+my.prog.util/hello
+ra.fixture.deep/twice
+;; 5. Class-load libraries the .vs tests require by name and read
+;;    through the lib alias: java_static_load_test.vs requires
+;;    [java-static-load-lib :as lib]; register_class_load_test.vs
+;;    requires [register-class-load-lib :as lib] and reads
+;;    lib/registered after registering.
+java-static-load-lib/mx
+java-static-load-lib/pos-inf
+java-static-load-lib/nan
+java-static-load-lib/fnan
+java-static-load-lib/width
+register-class-load-lib/registered

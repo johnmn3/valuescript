@@ -54,22 +54,22 @@ produced by the pilot/matrix lanes on j.slaa.us under clearance.
 
 ## Suite index (verification state)
 
-| Workload | Track | State |
-|---|---|---|
-| binary-trees | 1 | 8/8 at N=10; N=21 per-cell state in its README (pilot gate) |
-| sawtooth-churn | 3 | card executed; per-cell state in its README (pilot gate 2) |
-| fasta | 1 | 8/8 at n=1000 |
-| reverse-complement | 1 | 8/8 on fasta n=1000 input |
-| k-nucleotide | 1 | 8/8 on fasta n=1000 input |
-| regex-redux | 1 | 8/8 on fasta n=1000 input |
-| pidigits | 1 | 8/8 at n=1000 (exact) |
-| spectral-norm | 1 | 8/8 at n=100; C reference matches the published value at n=5500 |
-| n-body | 1 | 8/8 at N=1000; C reference matches both published energies at 50M |
-| kostya-base64 | 2 | 8/8 at size=131072, reps=3 |
-| kostya-matmul | 2 | 8/8 at n=101; size-boundary notes in its README |
-| kostya-brainfuck | 2 | 5 cells full bench.b; Clojure + VS verified on bench-small.b (see its README) |
-| json (parse + canonical re-serialize) | 2 | 7 cells at N=20000; VS verified at N=2000 only, N=10000/20000 slab-OOM to pilot (see its README + STATUS erratum) |
-| fannkuch-redux | 1 (optional) | 8/8 at n=9 |
-| 1brc | 3 | 5 references byte-identical at 200k rows; VS cell dispositioned in its README |
-| alloc-pattern | 3 | glibc/jemalloc/mimalloc MATCH at the full card; VS MATCH at reduced card (full card to pilot) |
-| micro-ops | 3 | predictions banked pre-run; opcost2 executes; Java/Clojure/Node anchors cross-verified |
+| Workload                              | Track        | State                                                                                                             |
+| ------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------- |
+| binary-trees                          | 1            | 8/8 at N=10; N=21 per-cell state in its README (pilot gate)                                                       |
+| sawtooth-churn                        | 3            | card executed; per-cell state in its README (pilot gate 2)                                                        |
+| fasta                                 | 1            | 8/8 at n=1000                                                                                                     |
+| reverse-complement                    | 1            | 8/8 on fasta n=1000 input                                                                                         |
+| k-nucleotide                          | 1            | 8/8 on fasta n=1000 input                                                                                         |
+| regex-redux                           | 1            | 8/8 on fasta n=1000 input                                                                                         |
+| pidigits                              | 1            | 8/8 at n=1000 (exact)                                                                                             |
+| spectral-norm                         | 1            | 8/8 at n=100; C reference matches the published value at n=5500                                                   |
+| n-body                                | 1            | 8/8 at N=1000; C reference matches both published energies at 50M                                                 |
+| kostya-base64                         | 2            | 8/8 at size=131072, reps=3                                                                                        |
+| kostya-matmul                         | 2            | 8/8 at n=101; size-boundary notes in its README                                                                   |
+| kostya-brainfuck                      | 2            | 5 cells full bench.b; Clojure + VS verified on bench-small.b (see its README)                                     |
+| json (parse + canonical re-serialize) | 2            | 7 cells at N=20000; VS verified at N=2000 only, N=10000/20000 slab-OOM to pilot (see its README + STATUS erratum) |
+| fannkuch-redux                        | 1 (optional) | 8/8 at n=9                                                                                                        |
+| 1brc                                  | 3            | 5 references byte-identical at 200k rows; VS cell dispositioned in its README                                     |
+| alloc-pattern                         | 3            | glibc/jemalloc/mimalloc MATCH at the full card; VS MATCH at reduced card (full card to pilot)                     |
+| micro-ops                             | 3            | predictions banked pre-run; opcost2 executes; Java/Clojure/Node anchors cross-verified                            |

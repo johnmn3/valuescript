@@ -10,6 +10,9 @@ reader-symbol-name
 reader-symbol-ns
 reader-symbol?
 vs.analyzer/auto-walk-skip-head?
+vs.analyzer/f6-c9-opaque
+vs.analyzer/f6-c9-opaque-head?
+vs.analyzer/f6-c9-site
 vs.analyzer/f6-direct-arm-a
 vs.analyzer/f6-direct-kids
 vs.analyzer/f6-direct-let

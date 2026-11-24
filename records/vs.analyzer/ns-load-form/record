@@ -2,20 +2,27 @@ vs-record 1
 name vs.analyzer/ns-load-form
 source src/vs/analyzer.vs
 span sha256:b7fc47434767f702fc4e24e06a5f7c58bb486c3533527a8a4ad99cf188cd5e49 684
-order 1148
-module fn fn.wasm sha256:15dd0e612dde8af92b7377cbe16d4cfc00920f580693767606900f0253705e52 1466 kind=1
+module fn fn.wasm sha256:145af027b8d8a51b33f87f055a1d83f771c689b3d9b0808fe7b3af2da2b8bd21 2981 kind=1
 leaf fn 0 "vs."
 leaf fn 1 "prog-h-ns-load!"
 leaf fn 2 "vs.core"
 leaf fn 3 "vs.reader-host/sym"
 leaf fn 4 ""
-leaf fn 5 "vs.analyzer-scope/nsc-aliases-text"
-leaf fn 6 "vs.analyzer-scope/nsc-excludes-text"
-leaf fn 7 "vs.analyzer-scope/nsc-refers-text"
-leaf fn 8 "vs.analyzer-scope/nsc-onlys-text"
-leaf fn 9 "vs.analyzer/reader-accum-new"
-leaf fn 10 "vs.analyzer/reader-accum-push"
-leaf fn 11 "vs.analyzer/make-list"
+leaf fn 5 "vs.analyzer-scope/ns-context-abs"
+leaf fn 6 "nsc: not an NsContext (no NSCTX)"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "values-equal"
+leaf fn 10 " "
+leaf fn 11 "str"
+leaf fn 12 "identity"
+leaf fn 13 "vs.analyzer-scope/nsc-excludes-text"
+leaf fn 14 "vs.analyzer-scope/nsc-onlys-text"
+leaf fn 15 "vs.analyzer/reader-accum-new"
+leaf fn 16 "vs.analyzer/reader-accum-push"
+leaf fn 17 "vs.analyzer/make-list"
+inline vs.analyzer-scope/nsc-aliases-text
+inline vs.analyzer-scope/nsc-refers-text
 inline vs.analyzer/accumulator-6
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

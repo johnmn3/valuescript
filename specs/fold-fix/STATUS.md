@@ -23,10 +23,10 @@ no member serves. The rule is written in the tree: macros.vs, `-agg-extract-3`, 
 
 Direct witness (probe `probes/d_arity.vs`, dev image 9fe98806b43f3304, `in-ns 'vs.analyzer`):
 
-| defn | call | answer |
-|---|---|---|
-| `(defn zz7 [a b c d e f g] …)` | from a defn | `8` |
-| `(defn zz8 [a b c d e f g h] …)` | from a defn | `9` |
+| defn                               | call        | answer                |
+| ---------------------------------- | ----------- | --------------------- |
+| `(defn zz7 [a b c d e f g] …)`     | from a defn | `8`                   |
+| `(defn zz8 [a b c d e f g h] …)`   | from a defn | `9`                   |
 | `(defn zz9 [a b c d e f g h i] …)` | from a defn | `E vs.core/cons-cell` |
 
 Every program holding a 4-form `(reduce f init coll)` reaches `f6-direct-walk`'s call of `f6-direct-emit`, so every
@@ -113,11 +113,11 @@ at link, so re-sending `-agg-loop` alone changed nothing; that was the 05:40 ent
 
 Sources (sha256 of the composed tree's files, pinned in `scripts/pair-build.sh` preflight):
 
-| file | sha256 (16) | carries |
-|---|---|---|
-| analyzer.vs | 9512d0bd9e9cc04d | the rebuilt F6 DIRECT region (arms A, A'; let reorganisation under F1's purity gate), `agg-note-def!`'s guard |
-| macros.vs | ea763557729051e7 | `-agg-loop`'s line arm (`-agg-line-arm`) |
-| core.vs | 9b510db37be7b969 | `prog-h-line-parts`, `prog-h-line-chunks`, `prog-h-fold-line-chunks`, `prog-h-fold-counted?`, `prog-h-fold-site` |
+| file        | sha256 (16)      | carries                                                                                                          |
+| ----------- | ---------------- | ---------------------------------------------------------------------------------------------------------------- |
+| analyzer.vs | 9512d0bd9e9cc04d | the rebuilt F6 DIRECT region (arms A, A'; let reorganisation under F1's purity gate), `agg-note-def!`'s guard    |
+| macros.vs   | ea763557729051e7 | `-agg-loop`'s line arm (`-agg-line-arm`)                                                                         |
+| core.vs     | 9b510db37be7b969 | `prog-h-line-parts`, `prog-h-line-chunks`, `prog-h-fold-line-chunks`, `prog-h-fold-counted?`, `prog-h-fold-site` |
 
 Two changes made after the 05:40 entry, both before the mint:
 
@@ -142,13 +142,13 @@ file. Program: main's `vanilla_1brc.vs` (`git show origin/main:vs/bench/1brc/van
 transplant). Pair: c0ed2a399106 (entry 30). Data generated here (`generate.js`, unseeded): v500k.txt sha256
 43880dd0256c5ed5, m5.txt c89492c3483698ac. cfast: `cc -O3 -march=native -pthread`.
 
-| row | wall | ns/row | hash | MAIN phases (ms) | note |
-|---|---|---|---|---|---|
-| cfast 500k 1w | 0.018 s | 36 | b8bc86228a959bc4 | — | |
-| cfast 5M 1w | 0.110 s | 22 | e1037b4a65aad44a | — | |
-| cfast 5M 4w | 0.061 s | 12 | e1037b4a65aad44a | — | |
+| row                          | wall    | ns/row | hash                     | MAIN phases (ms)                               | note                             |
+| ---------------------------- | ------- | ------ | ------------------------ | ---------------------------------------------- | -------------------------------- |
+| cfast 500k 1w                | 0.018 s | 36     | b8bc86228a959bc4         | —                                              |                                  |
+| cfast 5M 1w                  | 0.110 s | 22     | e1037b4a65aad44a         | —                                              |                                  |
+| cfast 5M 4w                  | 0.061 s | 12     | e1037b4a65aad44a         | —                                              |                                  |
 | vanilla, stock pair, 500k 1w | 7.891 s | 15,782 | b8bc86228a959bc4 = cfast | slurp 100 · split 1464 · fold 5107 · format 63 | the mint was running (load1 1.4) |
-| vanilla, stock pair, 500k 4w | 5.303 s | 10,606 | b8bc86228a959bc4 = cfast | slurp 59 · split 1600 · fold 3379 · format 78 | same |
+| vanilla, stock pair, 500k 4w | 5.303 s | 10,606 | b8bc86228a959bc4 = cfast | slurp 59 · split 1600 · fold 3379 · format 78  | same                             |
 
 These are loaded-box rows (the pair's mint held one core); the ladder is re-run alternating old/new on the quiet box
 after the land. `probes/edge_probe.vs` (64 sites: eight file shapes × four chunk sizes × two chunk fns, each compared
@@ -159,14 +159,14 @@ its expectations are the written forms' own.
 
 `scripts/pair-build.sh mint` over the frozen tree (builder c0ed2a399106, serial):
 
-| file | wall | E rows | records changed |
-|---|---|---|---|
-| macros.vs | 243.6 s | 0 | 59 of 559 |
-| analyzer.vs | (log) | 0 | 98 of 958 |
-| core.vs | (log) | 0 | 81 of 2632 |
-| jit_wasm.vs | (log) | 0 | 62 of 1156 |
-| wasm/backend.vs | 63.2 s | 0 | 6 of 249 |
-| wasm/encode.vs | 34.2 s | 0 | 53 of 163 |
+| file            | wall    | E rows | records changed |
+| --------------- | ------- | ------ | --------------- |
+| macros.vs       | 243.6 s | 0      | 59 of 559       |
+| analyzer.vs     | (log)   | 0      | 98 of 958       |
+| core.vs         | (log)   | 0      | 81 of 2632      |
+| jit_wasm.vs     | (log)   | 0      | 62 of 1156      |
+| wasm/backend.vs | 63.2 s  | 0      | 6 of 249        |
+| wasm/encode.vs  | 34.2 s  | 0      | 53 of 163       |
 
 `RECORDS-CHECK: definitions 9982 · stale 0 · doubled 0 · untagged 0 · unpriced 0`. The handoff's "stale 27" is gone:
 its classes were the three files the composition changed and nobody minted (jit_wasm, backend, encode) and the three
@@ -194,25 +194,25 @@ lines) to 7a6d04ebdfb59572. Until it rides a pair the true vanilla cannot run on
 **B. The rewrite is right and it is SLOWER than the form as written.** 500k rows, `250000 phases`, answers all equal
 to cfast's (b8bc86228a959bc4):
 
-| variant | workers | wall | fold-ms | split-ms |
-|---|---|---|---|---|
-| fold walk on | 1 | 11.66 s | 9467 | 1112 |
-| fold walk on | 4 | 8.82 s | 7278 | 1240 |
-| fold walk off (`VS_F6=0`) | 1 | 8.78 s | 6486 | 1267 |
-| fold walk off | 4 | 6.83 s | 5369 | 1139 |
+| variant                   | workers | wall    | fold-ms | split-ms |
+| ------------------------- | ------- | ------- | ------- | -------- |
+| fold walk on              | 1       | 11.66 s | 9467    | 1112     |
+| fold walk on              | 4       | 8.82 s  | 7278    | 1240     |
+| fold walk off (`VS_F6=0`) | 1       | 8.78 s  | 6486    | 1267     |
+| fold walk off             | 4       | 6.83 s  | 5369    | 1139     |
 
 My estimate of the line arm (3–4.5 µs/row) was wrong, and wrong in the hopeful direction: I priced a kernel row called
 from an unboxed-less frame at tens of nanoseconds. Measured here (`probes/fold_cost.vs`, one thread, 250,000 lines):
 
-| piece | ms | per line |
-|---|---|---|
-| `prog-h-fold-line-chunks` over 500,000 lines (one `line-range-eol` each) | 1849 | 3.7 µs |
-| `line-range-eol` × 250,000 | 1448 | 5.8 µs |
-| `line-range-eol` + `line-range-line` × 250,000 | 2026 | 8.1 µs |
-| `fold-chunk` over a LineRange chunk (the line arm) | 8468 | 33.9 µs |
-| `fold-chunk` over the vector's partition (the window arm) | 3806 | 15.2 µs |
-| `parse-line` × 250,000 | 2021 | 8.1 µs |
-| `split-lines` of the whole text (500,000 lines) | 1976 | 3.95 µs |
+| piece                                                                    | ms   | per line |
+| ------------------------------------------------------------------------ | ---- | -------- |
+| `prog-h-fold-line-chunks` over 500,000 lines (one `line-range-eol` each) | 1849 | 3.7 µs   |
+| `line-range-eol` × 250,000                                               | 1448 | 5.8 µs   |
+| `line-range-eol` + `line-range-line` × 250,000                           | 2026 | 8.1 µs   |
+| `fold-chunk` over a LineRange chunk (the line arm)                       | 8468 | 33.9 µs  |
+| `fold-chunk` over the vector's partition (the window arm)                | 3806 | 15.2 µs  |
+| `parse-line` × 250,000                                                   | 2021 | 8.1 µs   |
+| `split-lines` of the whole text (500,000 lines)                          | 1976 | 3.95 µs  |
 
 and by hand on the same pair (`probes/proto/proto1.vs`): 500,000 lines skipped by a byte loop in a plain defn — 22 ms;
 the line scan alone — 21 ms; that scan with a `bw-view` line, `parse-line` and the helper — 7772 ms. So line discovery
@@ -235,17 +235,17 @@ route (F1's line fold with site inlining) does not compile vanilla. (ii) The 5M 
 `probes/proto/proto{1..5}.vs`, each over the whole 500,000-row text on one thread, each answer compared with the
 compiler's own (`equal true` on every row); pair 23818e80, quiet box:
 
-| shape | ms | µs/row |
-|---|---|---|
-| REF — the compiler's line arm as built in pair 1 | 8130–8630 | 16.6 |
-| P2 — the scan as an inline byte loop, the line a `bw-view` string, `parse-line`, the helper | 7772 | 15.5 |
-| P3 — P2 with the stage chain written into the loop (`parse-line` → `parse-tenths`), string key | 5746 | 11.5 |
-| P4 — the row read from bytes, the key a window (`add-row-w!`), no string made | 3218 | 6.4 |
-| P5 — P4 with the table hit inline (`probe`, `ld64`, `st64!`) | 1390 | 2.8 |
-| P6 — P5 with the hit's fields read by `mmap/i64` in lets | 2186 | 4.4 |
-| P7 — the byte row with no table | 588 | 1.2 |
-| P2b — the line scan alone | 21 | 0.04 |
-| P1 — 500,000 lines skipped by a byte loop (the chunk cutter's job) | 22 | 0.04 |
+| shape                                                                                          | ms        | µs/row |
+| ---------------------------------------------------------------------------------------------- | --------- | ------ |
+| REF — the compiler's line arm as built in pair 1                                               | 8130–8630 | 16.6   |
+| P2 — the scan as an inline byte loop, the line a `bw-view` string, `parse-line`, the helper    | 7772      | 15.5   |
+| P3 — P2 with the stage chain written into the loop (`parse-line` → `parse-tenths`), string key | 5746      | 11.5   |
+| P4 — the row read from bytes, the key a window (`add-row-w!`), no string made                  | 3218      | 6.4    |
+| P5 — P4 with the table hit inline (`probe`, `ld64`, `st64!`)                                   | 1390      | 2.8    |
+| P6 — P5 with the hit's fields read by `mmap/i64` in lets                                       | 2186      | 4.4    |
+| P7 — the byte row with no table                                                                | 588       | 1.2    |
+| P2b — the line scan alone                                                                      | 21        | 0.04   |
+| P1 — 500,000 lines skipped by a byte loop (the chunk cutter's job)                             | 22        | 0.04   |
 
 Read: line discovery is free once it is a byte loop; a kernel row called per row costs 0.3–6 µs from this kind of
 frame (`add-row-w!` with its eleven operands ≈ 5 µs; `probe` + four `ld64` + four `st64!` ≈ 1.6 µs); P6 and P7 are
@@ -254,12 +254,12 @@ already name — so they are NOT the floor. The floor on record is the hand benc
 
 **Build 2 carries (sources frozen at these hashes before its mint):**
 
-| file | sha256 (12) | change |
-|---|---|---|
+| file                           | sha256 (12)  | change                                                                                 |
+| ------------------------------ | ------------ | -------------------------------------------------------------------------------------- |
 | kernel/wasm/program_runtime.vs | 7a6d04ebdfb5 | Landing E's `prog:wasi/fd-filestat/1` row (`collate/E-pr-delta.diff`) — port re-encode |
-| core.vs | cd0307fbfa47 | `prog-h-line-skip` (the byte loop); `prog-h-line-chunks` cuts with it |
-| macros.vs | 9ad6760f4fe0 | `-agg-line-arm` emits P2's shape (inline scan, `bw-view` line) |
-| analyzer.vs | 743b828685e5 | the site hands rf and chunk-fn over as the values it wrote (no wrapper fn) |
+| core.vs                        | cd0307fbfa47 | `prog-h-line-skip` (the byte loop); `prog-h-line-chunks` cuts with it                  |
+| macros.vs                      | 9ad6760f4fe0 | `-agg-line-arm` emits P2's shape (inline scan, `bw-view` line)                         |
+| analyzer.vs                    | 743b828685e5 | the site hands rf and chunk-fn over as the values it wrote (no wrapper fn)             |
 
 and `fold_site_test.vs`'s redefinition rows now compare the site with the form as written (`no-fuse` twins). A rebuild
 for the line arm's cost was foreseeable had I measured a kernel row's price before designing on it; charged: one
@@ -269,11 +269,11 @@ build, ~35 minutes of this box.
 
 `probes/proto/proto6.vs`, same text, same thread; scale by REF (10,607 here against 8,130–8,630 quiet):
 
-| shape | ms (loaded) | note |
-|---|---|---|
-| P8 — key a window, table hit inline, value by the program's own `parse-tenths` over the value field's string | 4,688 | 2.2× the compiler's loop; `equal true` |
-| P8b — one `bw-view` string a row, counted and dropped, nothing else | 1,600 | one short string ≈ 2.5–3 µs |
-| P8c — `parse-tenths` of a constant string × 500,000 | 2,102 | ≈ 3.3–4 µs a call |
+| shape                                                                                                        | ms (loaded) | note                                   |
+| ------------------------------------------------------------------------------------------------------------ | ----------- | -------------------------------------- |
+| P8 — key a window, table hit inline, value by the program's own `parse-tenths` over the value field's string | 4,688       | 2.2× the compiler's loop; `equal true` |
+| P8b — one `bw-view` string a row, counted and dropped, nothing else                                          | 1,600       | one short string ≈ 2.5–3 µs            |
+| P8c — `parse-tenths` of a constant string × 500,000                                                          | 2,102       | ≈ 3.3–4 µs a call                      |
 
 The session check of build 2's emitters (dev image 9fe98806, `impl/sxfix-10.log`, no error row): the lowered
 `fold-chunk` carries `(clojure.core/long (clojure.core/+ (vs.core/rt-addr lf__agg1) 24))`, the inline scan
@@ -290,10 +290,10 @@ what changed), then commit, link, land.
 
 While it minted (so these walls are loaded-box walls; the answers are not affected):
 
-| row | wall | rc | answer | MAIN |
-|---|---|---|---|---|
-| main's vanilla, STOCK pair c0ed2a39, 5M rows, 1 worker | 75.4 s (15,075 ns/row) | 0 | e1037b4a65aad44a = cfast | slurp 1005 · split 16,733 · fold 57,260 · format 60 |
-| `vanilla_diag` (text by `wasi/path-read`), pair 1, fold walk OFF, 5M rows, 1 worker | 23.2 s | 134 | none | trap |
+| row                                                                                 | wall                   | rc  | answer                   | MAIN                                                |
+| ----------------------------------------------------------------------------------- | ---------------------- | --- | ------------------------ | --------------------------------------------------- |
+| main's vanilla, STOCK pair c0ed2a39, 5M rows, 1 worker                              | 75.4 s (15,075 ns/row) | 0   | e1037b4a65aad44a = cfast | slurp 1005 · split 16,733 · fold 57,260 · format 60 |
+| `vanilla_diag` (text by `wasi/path-read`), pair 1, fold walk OFF, 5M rows, 1 worker | 23.2 s                 | 134 | none                     | trap                                                |
 
 The second row's trap is `unreachable` on main inside `prog:vs.core/rt-cs-split`, called by
 `vs.core/prog--clojure-string--split-lines` from the program's `(def lines (str/split-lines text))` (frames mapped
@@ -316,28 +316,28 @@ quiet box, load1 0.00 before them.)
 
 main's `vanilla_1brc.vs` unchanged (true `slurp`), 500,000 rows, every answer b8bc86228a959bc4 = cfast:
 
-| variant | chunk | workers | wall | slurp | split | fold | format |
-|---|---|---|---|---|---|---|---|
-| fold walk on | 250,000 | 1 | 19.83 s | 569 | 1190 | 17,124 | 59 |
-| fold walk on | 250,000 | 4 | 17.30 s | 64 | 1149 | 15,856 | 66 |
-| fold walk on | 20,000 | 1 | 20.66 s | 67 | 1106 | 19,173 | 116 |
-| fold walk on | 20,000 | 4 | 16.49 s | 58 | 1088 | 15,079 | 73 |
-| fold walk off (`VS_F6=0`) | 250,000 | 1 | 7.98 s | 61 | 1109 | 5,764 | 59 |
-| fold walk off | 250,000 | 4 | 5.23 s | 58 | 1178 | 3,757 | 70 |
-| fold walk off | 20,000 | 4 | 4.24 s | 61 | 1104 | 2,852 | 58 |
-| cfast | — | 1 | 0.016 s | | | | |
+| variant                   | chunk   | workers | wall    | slurp | split | fold   | format |
+| ------------------------- | ------- | ------- | ------- | ----- | ----- | ------ | ------ |
+| fold walk on              | 250,000 | 1       | 19.83 s | 569   | 1190  | 17,124 | 59     |
+| fold walk on              | 250,000 | 4       | 17.30 s | 64    | 1149  | 15,856 | 66     |
+| fold walk on              | 20,000  | 1       | 20.66 s | 67    | 1106  | 19,173 | 116    |
+| fold walk on              | 20,000  | 4       | 16.49 s | 58    | 1088  | 15,079 | 73     |
+| fold walk off (`VS_F6=0`) | 250,000 | 1       | 7.98 s  | 61    | 1109  | 5,764  | 59     |
+| fold walk off             | 250,000 | 4       | 5.23 s  | 58    | 1178  | 3,757  | 70     |
+| fold walk off             | 20,000  | 4       | 4.24 s  | 61    | 1104  | 2,852  | 58     |
+| cfast                     | —       | 1       | 0.016 s |       |       |        |        |
 
 `edge_probe` (true `slurp`): 64 of 64 at 1 and 4 workers. `fold_site_test`: 30 passed, 0 failed.
 
 The pieces (`probes/fold_cost.vs` on pair 2, one thread):
 
-| piece | ms |
-|---|---|
-| `prog-h-fold-line-chunks` over 500,000 lines | **10,509** |
-| `fold-chunk` over a LineRange chunk of 250,000 lines (the line arm as rebuilt) | 3,481 |
-| `fold-chunk` over the vector's first partition of 250,000 lines (the window arm) | 2,920 |
-| `split-lines` of the whole text | 1,122 |
-| `parse-line` × 250,000 | 1,984 |
+| piece                                                                            | ms         |
+| -------------------------------------------------------------------------------- | ---------- |
+| `prog-h-fold-line-chunks` over 500,000 lines                                     | **10,509** |
+| `fold-chunk` over a LineRange chunk of 250,000 lines (the line arm as rebuilt)   | 3,481      |
+| `fold-chunk` over the vector's first partition of 250,000 lines (the window arm) | 2,920      |
+| `split-lines` of the whole text                                                  | 1,122      |
+| `parse-line` × 250,000                                                           | 1,984      |
 
 So the line arm is where it should be (per row it equals the window arm plus the split it replaces: 13.9 µs against
 11.7 + 2.2), and the whole loss is the chunk cutter: the byte loop I wrote in core.vs runs at 1.5 µs a BYTE there. The
@@ -352,12 +352,12 @@ All on pair 07fa0eee, quiet box unless a row says otherwise.
 
 **The chunk cutter.** `probes/proto/proto7.vs`, `proto8.vs`, `proto9.vs` (500,000 lines, 6.85 MB):
 
-| shape | ms |
-|---|---|
-| the byte loop in a user defn, operands cast to long (S-A; three params, S-E) | 21 · 32 |
-| the same loop through `apply` — its own frame, boxed operands (S-I) | 25 |
-| the same loop with no casts, 20,000 lines only (S-B) | 103 (≈ 2.6 s for the file) |
-| `vs.core/prog-h-fold-line-chunks` as built into pair 2 (S-D) | 13,485 |
+| shape                                                                        | ms                         |
+| ---------------------------------------------------------------------------- | -------------------------- |
+| the byte loop in a user defn, operands cast to long (S-A; three params, S-E) | 21 · 32                    |
+| the same loop through `apply` — its own frame, boxed operands (S-I)          | 25                         |
+| the same loop with no casts, 20,000 lines only (S-B)                         | 103 (≈ 2.6 s for the file) |
+| `vs.core/prog-h-fold-line-chunks` as built into pair 2 (S-D)                 | 13,485                     |
 
 **The chunk object.** `probes/proto/proto10.vs`: five `line-range` structs over the text 207 ms (41 ms each); after
 `(hash text)` (120 ms) five more 210 ms; 25 vectors holding the text itself 1,061 ms; 25 vectors holding ONE LineRange
@@ -371,12 +371,12 @@ what it costs, and it belongs with the row work.
 **Arm A** (the written partitions as the engine's units; `probes/vanilla_armA.vs`, 500,000 rows; the box was loaded
 by compiles, load1 2.1–2.5, so read the pairs, not the absolutes):
 
-| chunk | workers | arm A wall · fold | as written wall · fold |
-|---|---|---|---|
-| 250,000 | 1 | 9.66 s · 6,801 | 9.07 s · 6,588 |
-| 250,000 | 4 | 5.67 s · 3,891 | 6.20 s · 4,388 |
-| 20,000 | 1 | 10.30 s · 8,710 | 9.30 s · 7,973 |
-| 20,000 | 4 | 5.28 s · 3,555 | 4.95 s · 3,311 |
+| chunk   | workers | arm A wall · fold | as written wall · fold |
+| ------- | ------- | ----------------- | ---------------------- |
+| 250,000 | 1       | 9.66 s · 6,801    | 9.07 s · 6,588         |
+| 250,000 | 4       | 5.67 s · 3,891    | 6.20 s · 4,388         |
+| 20,000  | 1       | 10.30 s · 8,710   | 9.30 s · 7,973         |
+| 20,000  | 4       | 5.28 s · 3,555    | 4.95 s · 3,311         |
 
 **`slurp` answers no deferred text to a program** (`bench/dt/dt_probe.vs` under vs-mesh): `wasi/open` 4, filetype 4,
 `wasi/fd-filestat` non-nil, `file-stamp-of-fd` `[1 1873726966 6854121 1593835349]`, `file-range-of` non-nil — and
@@ -398,11 +398,11 @@ the regex module and compiles 425 windows (`hv_v3`: > 120 s where `hb1`, the sam
 
 **Build 3 carries:**
 
-| file | sha256 (12) | change |
-|---|---|---|
-| analyzer.vs | 9b68e6ff53f3 | arm A' taken only with `VS_F6_LINES=1`; every site otherwise arm A |
-| macros.vs | 01381092f951 | `f6-hint` reads a symbol's reader meta form; the canonical list falls back to its rf's |
-| scripts/vs-wasm-leg | c04105272ddd | forwards `VS_F6_LINES` |
+| file                | sha256 (12)  | change                                                                                 |
+| ------------------- | ------------ | -------------------------------------------------------------------------------------- |
+| analyzer.vs         | 9b68e6ff53f3 | arm A' taken only with `VS_F6_LINES=1`; every site otherwise arm A                     |
+| macros.vs           | 01381092f951 | `f6-hint` reads a symbol's reader meta form; the canonical list falls back to its rf's |
+| scripts/vs-wasm-leg | c04105272ddd | forwards `VS_F6_LINES`                                                                 |
 
 Mint of the two files over pair 2's records started 10:12:49 AM ET. Consumers: main's vanilla at parity with the form
 as written; `fold_site_test`; `fold_par_test`'s S2/S3 rows and `hint_probe` under vs-mesh for the hinted reduce.
@@ -438,12 +438,12 @@ ratio 0.92 (tolerance 1.034) -> PASS`.
 main's `vanilla_1brc.vs`, 500,000 rows; every answer b8bc86228a959bc4 = cfast; best of the two rounds, the other in
 brackets):
 
-| chunk | workers | STOCK pair c0ed wall · fold | pair 3, walk off wall · fold | pair 3, walk on (arm A) wall · fold |
-|---|---|---|---|---|
-| 250,000 | 1 | 5.36 s (5.41) · 3,921 | 7.87 s (8.16) · 6,425 | 7.39 s (8.82) · 6,054 |
-| 250,000 | 4 | 3.95 s (4.72) · 2,506 | 6.23 s (6.96) · 4,686 | 5.56 s (6.66) · 4,047 |
-| 20,000 | 1 | 5.45 s (5.47) · 3,973 | 8.00 s (8.03) · 6,510 | 8.30 s (8.79) · 6,870 |
-| 20,000 | 4 | 3.58 s (3.66) · 2,096 | 4.24 s (4.60) · 2,854 | 4.88 s (5.02) · 3,302 |
+| chunk   | workers | STOCK pair c0ed wall · fold | pair 3, walk off wall · fold | pair 3, walk on (arm A) wall · fold |
+| ------- | ------- | --------------------------- | ---------------------------- | ----------------------------------- |
+| 250,000 | 1       | 5.36 s (5.41) · 3,921       | 7.87 s (8.16) · 6,425        | 7.39 s (8.82) · 6,054               |
+| 250,000 | 4       | 3.95 s (4.72) · 2,506       | 6.23 s (6.96) · 4,686        | 5.56 s (6.66) · 4,047               |
+| 20,000  | 1       | 5.45 s (5.47) · 3,973       | 8.00 s (8.03) · 6,510        | 8.30 s (8.79) · 6,870               |
+| 20,000  | 4       | 3.58 s (3.66) · 2,096       | 4.24 s (4.60) · 2,854        | 4.88 s (5.02) · 3,302               |
 
 cfast: 0.016 s at 1 worker, 0.014 s at 4. 5,000,000 rows, chunk 250,000: stock pair 50.05 s at 1 worker (split
 11,218 · fold 37,914) and 28.41 s at 4 (split 10,743 · fold 16,803), answers e1037b4a65aad44a = cfast; pair 3 rc 134
@@ -456,15 +456,15 @@ ms on one worker). That is the collated landings', not the fold walk's.
 
 **Where the 1.6× is** (`probes/cost_min.vs`, one thread, both pairs back to back):
 
-| piece | stock | pair 3 |
-|---|---|---|
-| `split-lines`, 500,000 lines | 1,004 | 1,072 |
+| piece                                                                    | stock     | pair 3    |
+| ------------------------------------------------------------------------ | --------- | --------- |
+| `split-lines`, 500,000 lines                                             | 1,004     | 1,072     |
 | `fold-chunk` over a vector partition of 250,000 lines (the lowered loop) | **1,894** | **2,792** |
-| `parse-line` × 250,000 | 2,034 | 1,782 |
-| `subs` × 250,000 | 657 | 543 |
-| a 2-vector × 250,000 | 947 | 899 |
-| `parse-long` × 250,000 | 371 | 350 |
-| `index-of` × 250,000 | 726 | 673 |
+| `parse-line` × 250,000                                                   | 2,034     | 1,782     |
+| `subs` × 250,000                                                         | 657       | 543       |
+| a 2-vector × 250,000                                                     | 947       | 899       |
+| `parse-long` × 250,000                                                   | 371       | 350       |
+| `index-of` × 250,000                                                     | 726       | 673       |
 
 Every primitive is as fast or faster on the composed pair; the lowered aggregation loop is 47 % slower. Switches on
 pair 3 (one worker, fold-ms): walk off 6,154 · and `VS_F5_SPLICE=0` 5,876 · and `VS_F1=0` 26,049.
@@ -479,11 +479,11 @@ this namespace) and compares keywords with `=`. The classifier behind the hint h
 `probes/pscr_cost.vs`, pair f6f77930, one thread, 250,000 rows over 407 stations, both ways into the same kind of table
 and the two tables equal:
 
-| row | ms | net of the loop | per row |
-|---|---|---|---|
-| `(add-row! tab name t t t 1 0 0 0)` — SPEED-UNIT-2 item E, what the generated helper calls | 1,833 | 1,239 | 4.96 µs |
-| `(stage! tab 0 t) (stage! tab 1 t) (stage! tab 2 t) (stage! tab 3 1) (add! tab name)` — the helper before item E | 837 | 243 | 0.97 µs |
-| the loop alone | 594 | | |
+| row                                                                                                              | ms    | net of the loop | per row |
+| ---------------------------------------------------------------------------------------------------------------- | ----- | --------------- | ------- |
+| `(add-row! tab name t t t 1 0 0 0)` — SPEED-UNIT-2 item E, what the generated helper calls                       | 1,833 | 1,239           | 4.96 µs |
+| `(stage! tab 0 t) (stage! tab 1 t) (stage! tab 2 t) (stage! tab 3 1) (add! tab name)` — the helper before item E | 837   | 243             | 0.97 µs |
+| the loop alone                                                                                                   | 594   |                 |         |
 
 Item E's change list carried an estimate of −0.5 … −0.7 µs a row and no pair measurement. A call of nine operands is
 past the fixed-operand limit (the same limit as the walk's nine-parameter defn of the 05:27 entry) and pays the
@@ -510,12 +510,12 @@ ratio 0.91 (tolerance 1.034) -> PASS`. `edge_probe` 64 of 64 at 1 and 4 workers;
 **The ladder** (`scripts/after-land.sh ladder2`, two alternating rounds, load1 1.2–1.5; main's `vanilla_1brc.vs`,
 500,000 rows; every answer b8bc86228a959bc4 = cfast; fold-ms, best of the two rounds, the other in brackets):
 
-| chunk | workers | STOCK pair c0ed | pair 4, walk off | pair 4, walk on (arm A) |
-|---|---|---|---|---|
-| 250,000 | 1 | 3,818 (3,949) | 4,019 (4,159) | 3,924 (3,984) |
-| 250,000 | 4 | 2,771 (2,782) | 2,502 (3,585) | 2,617 (2,813) |
-| 20,000 | 1 | 3,850 (3,870) | 4,331 (4,390) | 4,390 (4,748) |
-| 20,000 | 4 | 2,005 (2,088) | 1,762 (1,865) | **2,538 (2,587)** |
+| chunk   | workers | STOCK pair c0ed | pair 4, walk off | pair 4, walk on (arm A) |
+| ------- | ------- | --------------- | ---------------- | ----------------------- |
+| 250,000 | 1       | 3,818 (3,949)   | 4,019 (4,159)    | 3,924 (3,984)           |
+| 250,000 | 4       | 2,771 (2,782)   | 2,502 (3,585)    | 2,617 (2,813)           |
+| 20,000  | 1       | 3,850 (3,870)   | 4,331 (4,390)    | 4,390 (4,748)           |
+| 20,000  | 4       | 2,005 (2,088)   | 1,762 (1,865)    | **2,538 (2,587)**       |
 
 Walls: stock 5.17–5.39 s at 1 worker, 3.30–4.29 s at 4; pair 4 5.35–6.16 s and 3.25–5.04 s. split-ms 1,000–1,300 in
 every row. cfast 0.015–0.017 s at 1 worker, 0.014 s at 4. 5,000,000 rows: stock pair 49.8 s at 1 worker (split 10,222 ·
@@ -556,11 +556,11 @@ those callees by the bare and `vs.core/` spellings only (program_runtime.vs `bw_
 
 **Build 5 carries** (frozen 11:35 AM ET):
 
-| file | sha256 (12) | change |
-|---|---|---|
-| core.vs | c4d01aa73de7 | `prog-h-fold-site` walks pmap's own lazy window (`prog--thread-pmap--2` over the unit runner) and hands each partial to rf as its unit joins |
-| kernel/wasm/program_runtime.vs | c2e8558a0140 | `cs_split_leaf` appends each part by `vjl` (the generic arm's linear conj): no staging block, no count pass, no `vec_concat` |
-| macros.vs | d4ef183743c6 | the F6 classifier region in this namespace's vocabulary (`f6-hint` reads the reader's meta form; `-f6-quot`, `-f6-max`; `analyzer-string?`; `-strict-eq`; recipes and spell markers as strings by `-val-eq`); `-f1-let-covered?` without `quot`; the line arm's base / scan / `\r` test in `-f1-helper`'s spelling, `long` `<` `=` added to `-agg-core-shadowed?`'s roster |
+| file                           | sha256 (12)  | change                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------ | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| core.vs                        | c4d01aa73de7 | `prog-h-fold-site` walks pmap's own lazy window (`prog--thread-pmap--2` over the unit runner) and hands each partial to rf as its unit joins                                                                                                                                                                                                                               |
+| kernel/wasm/program_runtime.vs | c2e8558a0140 | `cs_split_leaf` appends each part by `vjl` (the generic arm's linear conj): no staging block, no count pass, no `vec_concat`                                                                                                                                                                                                                                               |
+| macros.vs                      | d4ef183743c6 | the F6 classifier region in this namespace's vocabulary (`f6-hint` reads the reader's meta form; `-f6-quot`, `-f6-max`; `analyzer-string?`; `-strict-eq`; recipes and spell markers as strings by `-val-eq`); `-f1-let-covered?` without `quot`; the line arm's base / scan / `\r` test in `-f1-helper`'s spelling, `long` `<` `=` added to `-agg-core-shadowed?`'s roster |
 
 Consumers: the ladder at 2 and 25 chunks against the stock pair; 5M rows at 1 and 4 workers (the answer cfast's);
 `fold_site_test`, `fold_par_test` (its hinted-dispatch row), `hint_probe` under vs-mesh, `split_lines_contract_test`,
@@ -580,14 +580,14 @@ of macros.vs and core.vs 555 s, `stale 0 · doubled 0`; byform-link 362 s, `byfo
 
 **Holds on pair 5** (`after-land.sh probe`, load1 0.9–1.7; main's vanilla, 500,000 rows, every answer cfast's):
 
-| row | fold-ms |
-|---|---|
-| walk on, 2 chunks, 1 worker | 3,863 |
-| walk on, 2 chunks, 4 workers | 2,664 |
-| walk off, 2 chunks, 1 worker | 3,871 |
-| walk on, 25 chunks, 1 worker | 4,356 |
-| walk on, 25 chunks, 4 workers | 2,023 |
-| walk off, 25 chunks, 4 workers | 2,044 |
+| row                            | fold-ms |
+| ------------------------------ | ------- |
+| walk on, 2 chunks, 1 worker    | 3,863   |
+| walk on, 2 chunks, 4 workers   | 2,664   |
+| walk off, 2 chunks, 1 worker   | 3,871   |
+| walk on, 25 chunks, 1 worker   | 4,356   |
+| walk on, 25 chunks, 4 workers  | 2,023   |
+| walk off, 25 chunks, 4 workers | 2,044   |
 
 The engine's schedule is the written form's now (pair 4: 2,538 / 2,587 against 1,762 / 1,865). `edge_probe` 64 of 64 at
 1 and 4 workers; `fold_site_test` 30 passed, 0 failed. **5,000,000 rows run on the composed tree**: 4 workers 28.1 s
@@ -643,12 +643,12 @@ with `VS_F6=0` and on pair 2); `pscr_agg_test` compiles now and stops at a Class
 
 **Ladder** (`after-land.sh ladder2`, two alternating rounds; main's vanilla, every answer cfast's; fold-ms, both rounds):
 
-| rows · chunks | workers | STOCK c0ed | pair 6 walk on | pair 6 walk off |
-|---|---|---|---|---|
-| 500k · 2 | 1 | 3,967 · 3,780 | 4,020 · 4,070 | 4,301 · 4,066 |
-| 500k · 2 | 4 | 2,151 · 3,377 | 3,443 · 3,109 | 3,379 · 3,021 |
-| 500k · 25 | 1 | 4,081 · 4,219 | 4,481 · 4,366 | 4,228 · 4,402 |
-| 500k · 25 | 4 | 2,192 · 2,041 | 2,176 · 2,020 | 2,331 · 2,004 |
+| rows · chunks | workers | STOCK c0ed    | pair 6 walk on | pair 6 walk off |
+| ------------- | ------- | ------------- | -------------- | --------------- |
+| 500k · 2      | 1       | 3,967 · 3,780 | 4,020 · 4,070  | 4,301 · 4,066   |
+| 500k · 2      | 4       | 2,151 · 3,377 | 3,443 · 3,109  | 3,379 · 3,021   |
+| 500k · 25     | 1       | 4,081 · 4,219 | 4,481 · 4,366  | 4,228 · 4,402   |
+| 500k · 25     | 4       | 2,192 · 2,041 | 2,176 · 2,020  | 2,331 · 2,004   |
 
 Walls 5.2–5.7 s at 1 worker and 3.3–4.8 s at 4 on both pairs. 5,000,000 rows: stock 47.5 s (1 worker) and 30.5 s (4);
 pair 6 at 4 workers 27.7 s (split 10,596 · fold 16,240), cfast's answer; cfast 0.140 s and 0.048 s.
@@ -656,13 +656,13 @@ pair 6 at 4 workers 27.7 s (split 10,596 · fold 16,240), cfast's answer; cfast 
 **The target prototype** (`probes/vanilla_target.vs`, hand-written, NOT a compiler result) and the hand-tuned
 `bench_stream.vs`, same pair, same box, two rounds:
 
-| | 500k 1w | 500k 4w | 5M 1w | 5M 4w |
-|---|---|---|---|---|
-| vanilla, pair 6 (wall) | 5.3 s | 3.3–4.8 s | (stock 47.5 s) | 27.7 s |
-| prototype, the user's chunk size (wall · fold-ms) | 0.46 s · 117–126 | 0.41–0.45 s · 116–120 | 2.23–2.30 s · 1,008–1,162 | 1.80–1.84 s · 721 |
-| prototype, 4 chunks (wall · fold-ms) | | | 1.89–1.91 s · 758–793 | 1.39–1.45 s · 363–379 |
-| bench_stream (wall · worker-ms) | 0.30 s · 39–43 | 0.24–0.29 s · 23–26 | 0.53–0.55 s · 330 | 0.38–0.42 s · 140–150 |
-| cfast (wall) | 0.017 s | 0.014 s | 0.140 s | 0.048 s |
+|                                                   | 500k 1w          | 500k 4w               | 5M 1w                     | 5M 4w                 |
+| ------------------------------------------------- | ---------------- | --------------------- | ------------------------- | --------------------- |
+| vanilla, pair 6 (wall)                            | 5.3 s            | 3.3–4.8 s             | (stock 47.5 s)            | 27.7 s                |
+| prototype, the user's chunk size (wall · fold-ms) | 0.46 s · 117–126 | 0.41–0.45 s · 116–120 | 2.23–2.30 s · 1,008–1,162 | 1.80–1.84 s · 721     |
+| prototype, 4 chunks (wall · fold-ms)              |                  |                       | 1.89–1.91 s · 758–793     | 1.39–1.45 s · 363–379 |
+| bench_stream (wall · worker-ms)                   | 0.30 s · 39–43   | 0.24–0.29 s · 23–26   | 0.53–0.55 s · 330         | 0.38–0.42 s · 140–150 |
+| cfast (wall)                                      | 0.017 s          | 0.014 s               | 0.140 s                   | 0.048 s               |
 
 The prototype's remaining time at 5M is the read (slurp 550–690 ms), the serial line cut (220–270 ms) and the user's
 merge (26 ms a merge of 407 stations). Against stock vanilla on 17 edge inputs × 3 chunk sizes × 2 worker counts it

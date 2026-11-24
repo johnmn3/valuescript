@@ -1,0 +1,2 @@
+afnrep.vs (CP17, load 1.5-3.6, 10^6 calls, ms): defn-as-value 208/225/190 · local-fn 237/207/195 · afn-list 501/476/413 · afn-vector 557/473/472
+afnrep2.vs (CP17): local-fn 197/203/200 · cst 57/59/60 · afn-list 2nd arm 441/439/441 · 1st arm 354/392/400

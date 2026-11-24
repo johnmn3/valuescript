@@ -1,0 +1,38 @@
+From e6492d64eeffedc8e19bddb163d5d65b78daa5d2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 23 Nov 2026 05:24:21 +0000
+Subject: [PATCH] D2 probe rows: kernel laps for the fn-value read
+ (prog:vs.core/rt-d2p-*), carried by the post-CP18 probe pair and reverted
+ after it
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SZEb4CXgvZmRE88zjQLu3G
+---
+ src/vs/kernel/wasm/program_runtime.vs | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/src/vs/kernel/wasm/program_runtime.vs b/src/vs/kernel/wasm/program_runtime.vs
+index 08fb4f5405..0b1256d9f0 100644
+--- a/src/vs/kernel/wasm/program_runtime.vs
++++ b/src/vs/kernel/wasm/program_runtime.vs
+@@ -27290,6 +27290,17 @@
+      ;; answered 0 and bug_repro_test.vs's second assertion FAILed with expected (5 5), actual (5 5).
+      ;; L20: a def read is the registry's identity cache first (vars.vs THE IDENTITY CACHE) — a hit is the answer the
+      ;; registry's own scan gives, and no special name below is ever a registry row; MEASURED before: ~160 ns a read
++     ;; ── D2 PROBE ROWS (lane D2 unit 3; THE ONE PROBE PAIR after CP18, rule 22: carried by that pair and REVERTED after
++     ;; it — commit "D2 probe rows", reverted by name). A core fn read as a value costs 256 B a read on pair 9556c54e and
++     ;; a user defn 896 B whatever the name's length, bare or qualified, while a def'd var reads at 0 B and $fnval's
++     ;; per-thread memo answers a repeat name without a block. These rows run each step of the read alone so a program can
++     ;; lap them (vs.memstat): the identity cache, the registry read, the whole lookup, the memo'd mint.
++     (wasm/defn d2p_cached {:export "prog:vs.core/rt-d2p-cached"} [name] (vars/vr-cached name))
++     (wasm/defn d2p_find {:export "prog:vs.core/rt-d2p-find"} [name] (vars/vr-find-str name))
++     (wasm/defn d2p_lookup {:export "prog:vs.core/rt-d2p-lookup"} [name] (var_lookup name))
++     (wasm/defn d2p_vof {:export "prog:vs.core/rt-d2p-vof"} [name] (var_or_fnval name))
++     (wasm/defn d2p_fnval {:export "prog:vs.core/rt-d2p-fnval"} [name] (fnval name))
++     (wasm/defn d2p_lv {:export "prog:vs.core/rt-d2p-lookup-value"} [name] (f1024 name))
+      (wasm/defn f1024 {:export "prog:lookup-value"} [name]
+        (wasm/let [v 0]
+          (wasm/set! v (vars/vr-cached name))
+-- 
+2.43.0
+

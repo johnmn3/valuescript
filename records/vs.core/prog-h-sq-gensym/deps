@@ -1,9 +1,8 @@
 -
 vs.core/-c2-get3
-vs.core/prog-h-str1
+vs.core/prog-h-gensym-label
 vs.core/rt-atom-peek
 vs.core/rt-atom-write!
-vs.core/rt-gensym-next
 vs.core/rt-mksym2
 vs.core/rt-nil
 vs.core/rt-nil?

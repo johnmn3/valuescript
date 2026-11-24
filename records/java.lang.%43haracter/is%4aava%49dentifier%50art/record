@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Character/isJavaIdentifierPart
 source src/java/lang/Character.vs
 span sha256:e21e5550a0e4fb07fcc45352c0568e9cad4edfea8a76969a1ccaad195432b7dc 100
-order 1006972
+order 1006981
 module fn fn.wasm sha256:03f71b7a3d42435200e61de33c4a6f83058dc41e5470829a593f6f2d1cf46324 2938 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"
@@ -28,4 +28,4 @@ leaf fn 20 "less-or-equal"
 leaf fn 21 "java.lang.Character/digit-zeros"
 leaf fn 22 "values-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

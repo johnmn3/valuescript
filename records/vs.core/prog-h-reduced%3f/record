@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/prog-h-reduced?
 source src/vs/core.vs
 span sha256:d37d3233ce4646b7021516c71663e04e0ffcb1efb6bc4753ce9133ea28426064 54
-order 782
 module fn fn.wasm sha256:d0a918ecf87c9bc514b3a7412f98a486ec1f4ca5385d30ae0b9976a9f9e828d6 573 kind=1
 leaf fn 0 "values-equal"
 inline vs.core/lazy-tag
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

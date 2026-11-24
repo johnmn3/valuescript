@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Character/isUpperCase
 source src/java/lang/Character.vs
 span sha256:bc99bdfcf0172977a36d82bd5b716419ce76562295f11b41fdf1ad71fcf1cd45 46
-order 1006981
+order 1006990
 module fn fn.wasm sha256:687e549f7c38c77e493cfaf37793c666592a3bec3bf21a14ae6cb4e2eb06fd4f 1225 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"
@@ -22,4 +22,4 @@ leaf fn 14 "java.lang.ClassCastException"
 leaf fn 15 "java.lang.Character/lower-cp"
 leaf fn 16 "values-not-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

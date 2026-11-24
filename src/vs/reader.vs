@@ -1167,6 +1167,35 @@
 ;; untouched — no rebuild, so list/vector/map/set brands and nested
 ;; sub-form offsets are preserved by construction. The reader therefore
 ;; has no array-set call site and no `aset` in its import surface.
+;; NESTED #(…) (F3: bench/plb2/auto_bench.vs Bench 2, `#(->> data … (map #(* % %)) …)`). An inner #(…) is read first, into the
+;; (fn [%1 …] …) below, and the enclosing #(…)'s walks then met ITS arg literals as the enclosing fn's own: the outer read as
+;; (fn [%1] …), and a call of it with no argument threw ArityException "Wrong number of args (0) passed to a fn" (MEASURED at
+;; c67d1de2e9: `(defn tm [f] (f)) (tm #(vec (map #(* % %) [1 2 3])))`). Clojure's reader refuses a nested #(…) outright
+;; (IllegalStateException "Nested #()s are not allowed"); this reader keeps each one's arg literals its own: the walks below do not
+;; descend into a form this reader synthesized — (fn [%1 … %n] …) with optional `& %&`, a non-empty param vector of exactly that
+;; spelling. A written (fn [x] … % …) inside #(…) is no such form, so its % stays the enclosing #(…)'s, as Clojure reads it; an
+;; inner #(…) that names no arg reads (fn [] …) and holds no arg literal, so it needs no skip.
+(defn vs-anon-fn-form? [form]
+  (if (form-list? form)
+    (if (= (form-count form) 3)
+      (let [h (form-nth form 0) v (form-nth form 1)]
+        (if (and (reader-symbol? h) (= (reader-symbol-name h) "fn") (form-vector? v) (> (form-count v) 0))
+          (let [n (form-count v)]
+            (loop [i 0]
+              (if (< i n)
+                (let [p (form-nth v i)]
+                  (if (if (reader-symbol? p)
+                        (let [pn (reader-symbol-name p)]
+                          (or (= pn (str "%" (+ i 1)))
+                              (and (= pn "&") (= i (- n 2)))
+                              (and (= pn "%&") (= i (- n 1)) (> i 0))))
+                        false)
+                    (recur (+ i 1))
+                    false))
+                true)))
+          false))
+      false)
+    false))
 (defn vs-find-max-arg [form]
   (cond
     (reader-symbol? form)
@@ -1178,6 +1207,7 @@
         (let [n (vs-parse-radix (.substring xn 1) 10)]
           (if (js-nan? n) 0 n))
         :else 0))
+    (vs-anon-fn-form? form) 0
     (reader-array? form)
     ;; a native loop over the reader's own form accessors (form-count / form-nth), NOT a `.reduce`:
     ;; the reduce is host computation (rule 16), and its capturing lambda cannot ride the u.r1 fold
@@ -1207,6 +1237,7 @@
 (defn vs-has-bare-percent? [form]
   (cond
     (reader-symbol? form) (= (reader-symbol-name form) "%")
+    (vs-anon-fn-form? form) false
     (reader-array? form)
     (let [n (form-count form)]
       (loop [i 0]
@@ -1220,6 +1251,7 @@
 (defn vs-has-rest-arg? [form]
   (cond
     (reader-symbol? form) (= (reader-symbol-name form) "%&")
+    (vs-anon-fn-form? form) false
     (reader-array? form)
     (let [n (form-count form)]
       (loop [i 0]
@@ -1253,6 +1285,7 @@
         (if (and (nil? (reader-symbol-ns form)) (> (count n) 0) (= (subs n 0 1) "%") (not (vs-arg-literal-ok? n)))
           (throw (vs.core/prog-h-throwable "java.lang.IllegalStateException" "arg literal must be %, %& or %integer"))
           nil))
+    (vs-anon-fn-form? form) nil
     (reader-array? form)
       (let [n (form-count form)]
         (loop [i 0] (if (< i n) (do (vs-check-arg-literals (form-nth form i)) (recur (inc i))) nil)))

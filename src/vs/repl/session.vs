@@ -277,19 +277,35 @@
   (throw (vs.core/prog-h-throwable "java.lang.UnsupportedOperationException"
                                    (str "No JavaScript host on this runtime: " nm " (vs/docs/architecture.md)"))))
 
+;; THE RUNTIME'S NAMESPACE DB (core.vs prog-h-ns-load!'s maps: "aliases" sym -> namespace, "refers" sym -> "ns/name"):
+;; what ns-resolve, ns-refers, ns-aliases and resolve read at run time. The session's own require / refer / alias / use
+;; wrote only the analyzer's context, so a run-time reflection of them answered nothing. MEASURED before
+;; (up1_ns_reflection_test under the REPL, CP17): `(ns-resolve 'user 'st6/upper-case)` after `(require '[clojure.string
+;; :as st6])`, `(ns-refers 'user)` after `(refer 'clojure.string)` or `(require '[clojure.set :refer :all])`, and
+;; `(ns dst.xapp (:use [src.xa]))` over run-time interns — each false or a throw
+(declare publics-of)
+
+(defn- rt-alias! [cur a target]
+  (vs.core/prog-h-ns-create! cur)
+  (vs.core/prog-h-ns-assoc-in! cur "aliases" (fn [al] (assoc al (symbol (str a)) (vs.core/rt-ns-of (str target))))))
+(defn- rt-refers! [cur pairs]
+  (when (seq pairs)
+    (vs.core/prog-h-ns-create! cur)
+    (vs.core/prog-h-ns-assoc-in! cur "refers" (fn [rf] (reduce (fn [m [k q]] (assoc m (symbol (str k)) q)) rf pairs)))))
+
 (defn- require-one [spec]
   (when (js-module-spec? spec) (refuse-js-module (str (nth spec 0))))
   (let [[nm opts] (spec-parts spec)
         nsc (nsc-for (ev/current-ns))]
     (load-ns! nm)
-    (when-let [a (:as opts)] (vs.analyzer-scope/nsc-add-alias! nsc (str a) nm))
-    (let [r (:refer opts)]
-      (cond
-        (= r :all) (doseq [k (keys @ev/globals)]
-                     (when (str/starts-with? k (str nm "/"))
-                       (vs.analyzer-scope/nsc-add-refer! nsc (subs k (inc (count nm))) k)))
-        (sequential? r) (doseq [s r] (vs.analyzer-scope/nsc-add-refer! nsc (str s) (str nm "/" s)))
-        :else nil))))
+    (vs.core/prog-h-ns-create! nm)   ;; a required namespace exists at run time (find-ns, ns-name; c2331)
+    (when-let [a (:as opts)]
+      (vs.analyzer-scope/nsc-add-alias! nsc (str a) nm)
+      (rt-alias! (ev/current-ns) a nm))
+    (let [r (:refer opts)
+          names (cond (= r :all) (seq (publics-of nm)) (sequential? r) (map str r) :else nil)]
+      (doseq [s names] (vs.analyzer-scope/nsc-add-refer! nsc s (str nm "/" s)))
+      (rt-refers! (ev/current-ns) (map (fn [s] [s (str nm "/" s)]) names)))))
 
 (defn- r-require [& specs]
   (doseq [s specs] (when-not (keyword? s) (require-one s)))
@@ -321,7 +337,8 @@
           (when-not (contains? exclude s)
             (when-not (or core? (contains? pubs s))
               (throw (vs.core/prog-h-throwable "java.lang.IllegalAccessError" (str s " does not exist"))))
-            (vs.analyzer-scope/nsc-add-refer! nsc (str (get rename (symbol s) s)) (str nm "/" s)))))
+            (vs.analyzer-scope/nsc-add-refer! nsc (str (get rename (symbol s) s)) (str nm "/" s))
+            (rt-refers! (ev/current-ns) [[(str (get rename (symbol s) s)) (str nm "/" s)]]))))
       nil)))
 
 (defn- r-use [& specs]
@@ -339,10 +356,36 @@
       (throw (vs.core/prog-h-throwable "java.lang.IllegalStateException"
                                        (str "Alias " a " already exists in namespace " (ev/current-ns) ", aliasing " cur))))
     (vs.analyzer-scope/nsc-add-alias! nsc (str a) (str target))
+    (rt-alias! (ev/current-ns) a target)
     nil))
 
 (defn- r-in-ns [sym]
   (let [nm (str sym)] (nsc-for nm) (swap! ev/ctx assoc :ns nm) (symbol nm)))
+
+(defn- r-resolve
+  "Clojure's resolve in the session's namespace: nil when env binds sym; a session def its Var (the program's when the
+   table holds it, else the REPL's mark); else ns-resolve in the session's namespace. MEASURED before
+   (up1_compiler_macro_test, JVM Clojure 1.12.0 answers 7 and :defined): `Unable to resolve symbol: resolve in this
+   context` — the runtime's resolve reads the runtime's current namespace, so the generated vocabulary leaves it out"
+  [env s]
+  (if (and env (contains? env s))
+    nil
+    (let [cur (ev/current-ns)
+          qn (if (namespace s) (str s) (str cur "/" (name s)))]
+      (cond
+        (contains? @ev/globals qn) (let [pv (ev/program-var-any qn)] (if (nil? pv) (ev/var-mark qn) pv))
+        :else
+        ;; never a throw: a session namespace the runtime does not know (find-ns nil) resolves nothing. MEASURED before
+        ;; (the cohost boot, vanilla through cohost.boot/eval-str): `No namespace: cohost.string found`
+        (let [r (let [n (find-ns (symbol cur))]
+                  (if (nil? n) nil (let [x (vs.core/rt-try-any (fn [] (ns-resolve n s)))]
+                                     (if (or (vs.core/rt-thrown? x) (vs.core/rt-trip? x)) nil x))))]
+          ;; a name the session's analyzer interned with no def run yet — a macro template's def, interned when the
+          ;; defmacro was analyzed (syntax-quote, UP1 c0174; JVM Clojure 1.12.0 answers :defined): its var, unbound
+          (if (and (nil? r) (or (nil? (namespace s)) (= (namespace s) cur))
+                   (vs.analyzer-scope/nsc-defs-has? (nsc-for cur) (name s)))
+            (ev/var-mark (str cur "/" (name s)))
+            r))))))
 
 (defn- source-dir
   "\".\" when the launcher preopened the program's SOURCE directory (VS_REPL_SOURCE is set: vs-wasm-leg repl_source_args), else
@@ -402,6 +445,11 @@
    "println" r-println "print" r-print "prn" r-prn "pr" r-pr "newline" r-newline
    "pr-str" r-pr-str "prn-str" r-prn-str "print-str" r-print-str "println-str" r-println-str
    "read-string" r-read-string "require" r-require "in-ns" r-in-ns "load-file" r-load-file
+   "resolve" (fn ([s] (r-resolve nil s)) ([env s] (r-resolve env s)))
+   ;; the analyzer's String .indexOf / .lastIndexOf arm (IDXOF, analyzer.vs, 2026-11-15) tests its receiver with the
+   ;; string? ROW, vs.core/prog--string?--1, which repl/gen-vocab.py's tables do not list. MEASURED before (CP17,
+   ;; hi_repl_methods_test): `(.indexOf "abc" "b")` threw `Unable to resolve symbol: vs.core/prog--string?--1`
+   "prog--string?--1" (fn [x] (string? x))
    ;; ONE REGISTRY (vs-cohost unit 1): the program's own namespace reads and interns, now that the session's namespaces
    ;; and defs are in the program's table — names repl/gen-vocab.py leaves out as "the REPL provides its own"
    "find-ns" (fn [a] (find-ns a)) "intern" (fn ([a b] (intern a b)) ([a b c] (intern a b c)))
@@ -614,7 +662,15 @@
     (doseq [clause (drop 2 v)]
       (when (and (seq? clause) (= :require (first clause)))
         (doseq [spec (rest clause)]
-          (load-ns! (str (if (vector? spec) (first spec) spec))))))
+          (load-ns! (str (if (vector? spec) (first spec) spec)))))
+      ;; :use — each spec's namespace loaded and its run-time interns referred, :only / :exclude honored, as the
+      ;; compiled ns form's (vs.core/prog-h-use!, analyzer.vs ns-use-op-form; c2327 c2328)
+      (when (and (seq? clause) (= :use (first clause)))
+        (doseq [spec (rest clause)]
+          (let [[tn opts] (spec-parts spec)
+                names (fn [k] (str/join " " (map str (get opts k))))]
+            (load-ns! tn)
+            (when-not (= tn "clojure.core") (vs.core/prog-h-use! nm tn (names :only) (names :exclude)))))))
     nil))
 
 (defn- failed
@@ -625,6 +681,8 @@
     (swap! ev/ctx assoc :*e e)
     (if (and (vs.core/rt-thrown? r) (ev/output-limit-abort? e)) (assoc res :abort true) res)))
 
+(declare read-forms form-text)
+
 (defn eval-form
   "one reader form -> a result map"
   [f]
@@ -632,6 +690,14 @@
   (let [v (ev/form-val f)
         h (head-name v)
         res (cond
+              ;; a top-level (do …): its forms one by one, as Clojure's Compiler.eval (eval1, below) — the first
+              ;; failure is the result
+              (= h "do")
+              (loop [xs (rest v) r {:value nil :printed "nil"}]
+                (if (seq xs)
+                  (let [r2 (eval-form (nth (read-forms (form-text (first xs))) 0))]
+                    (if (:error r2) r2 (recur (rest xs) r2)))
+                  r))
               (= h "ns")
               (let [r (vs.core/rt-try-any (fn [] (eval-ns-form! f v)))]
                 (if (caught? r) (failed :eval r) {:value nil :printed "nil"}))
@@ -766,14 +832,48 @@
 
 (defn- reader-exception [why] (vs.core/prog-h-throwable "clojure.lang.LispReader$ReaderException" why))
 
+(defn- top-macro-fn
+  "the fn of the user macro the data form x calls — its head resolves (r-resolve) to a Var whose metadata says :macro —
+   else nil; the language's own macros (when, defn …) are the analyzer's, never expanded here"
+  [x]
+  (if (and (seq? x) (symbol? (first x)) (not (special-symbol? (first x))))
+    (let [pv (vs.core/rt-try-any (fn [] (r-resolve nil (first x))))]
+      (if (and pv (not (caught? pv)) (not (ev/var-mark? pv)) (var? pv) (get (meta pv) :macro))
+        (let [g (var-get pv)] (if (fn? g) g nil))
+        nil))
+    nil))
+
 (defn- eval1
   "one reader form in the current namespace -> its value, evaluated as eval-form evaluates one (the REPL's `ns`; the
    compiler's analyzer, then the evaluator), a failure raised"
   [f]
-  (let [v (ev/form-val f)]
-    (if (= (head-name v) "ns")
+  (let [v (ev/form-val f)
+        mf (if (= (head-name v) "ns") nil (top-macro-fn v))]   ;; the REPL's own `ns` (below) before any ns macro
+    (cond
+      ;; a top-level call of a user macro is expanded HERE, its value kept as data — a lazy part of it unrealized —
+      ;; and evaluated as Clojure's Compiler.eval evaluates `(macroexpand form)`: a (do …) one form at a time, each
+      ;; read (form-text realizes it) only when its turn comes, so a def earlier in the expansion is in effect when a
+      ;; later form's lazy part runs. MEASURED before (c0174, JVM Clojure 1.12.0 :defined; with `~(…)` in place of
+      ;; `~@(map …)` the JVM answers :undefined too, scratchpad twice.clj): the analyzer printed the whole expansion at
+      ;; the macro's return, so the template's `(resolve 'sq-lz-w)` ran before the def — :undefined
+      mf
+      (let [r (let [x (vs.core/rt-try-any (fn [] (apply mf v nil (rest v))))]   ;; a throwing expansion: Clojure's
+                (if (caught? x) (raise! :analyze x) x))]                               ;; CompilerException
+        (if (and (seq? r) (= (head-name r) "do"))
+          (loop [xs (rest r) out nil]
+            (if (seq xs) (recur (rest xs) (eval1 (nth (read-forms (form-text (first xs))) 0))) out))
+          (eval1 (nth (read-forms (form-text r)) 0))))
+      ;; a top-level (do …) is its forms evaluated one by one (Clojure's Compiler.eval), so a require or a defmacro
+      ;; in it is in effect for the forms after it. MEASURED before (up1_compiler_macro_test, JVM Clojure 1.12.0 answers
+      ;; "A" "A" 7 :defined [true true]): the do analyzed whole — `No such namespace: st9`, and a macro called in the
+      ;; do that defines it compiled as a call, `Syntax error`
+      (= (head-name v) "do")
+      (loop [xs (rest v) r nil]
+        (if (seq xs) (recur (rest xs) (eval1 (nth (read-forms (form-text (first xs))) 0))) r))
+      (= (head-name v) "ns")
       (let [r (vs.core/rt-try-any (fn [] (eval-ns-form! f v)))]
         (if (caught? r) (raise! :eval r) nil))
+      :else
       (let [node (vs.core/rt-try-any
                    (fn [] (vs.analyzer/vs-analyze f (vs.analyzer-scope/sc-new) (nsc-for (ev/current-ns)) -analyze-opts)))]
         (if (caught? node)

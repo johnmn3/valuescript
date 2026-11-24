@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/-notify-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
-order 1008361
+order 1008370
 module fn fn.wasm sha256:a92f660ca2f7d765ec31b223ab948d6b3f774742fb4fb1608b1ae9e618be60b5 423 kind=1 arity=67
 module clo-bf086b2af0339eb3 clo-bf086b2af0339eb3.wasm sha256:8edf63c043e629c33b91e93f716f6716418912f8f0e4ceb72fb6b2bd85bd6809 5427 kind=1 cid=clo-bf086b2af0339eb3 capc=0 argc=1 arity=65
 leaf fn 0 "eve.mem/IMemRegion--vs-t--notify-i32!"
@@ -78,4 +78,4 @@ leaf clo-bf086b2af0339eb3 66 "vs.core/prog-h-throwable"
 leaf clo-bf086b2af0339eb3 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

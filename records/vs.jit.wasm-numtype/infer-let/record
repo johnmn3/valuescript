@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit.wasm-numtype/infer-let
 source src/vs/jit/wasm_numtype.vs
 span sha256:19eafdd5a9268f04bf6b6e74c173d0268a902a506a714fe4c11203d0cfbd72c3 426
-order 31
 module fn fn.wasm sha256:819b6b01736052959e523a069617945fa16fd2f221d04b3760e2717e7742683b 1995 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "count"
@@ -25,4 +24,4 @@ inline vs.jit.wasm-numtype/infer-type
 inline vs.jit.wasm-numtype/let-binds
 inline vs.jit.wasm-numtype/let-body
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,22 +2,23 @@ vs-record 1
 name vs.analyzer/ovl-prim-pred
 source src/vs/analyzer.vs
 span sha256:601b7fd1695cbd9bcdfb03c574d7db9071dae68cec668f38d0f26bb34de1f2d9 459
-order 974
-module fn fn.wasm sha256:17f22d4ecbc0b349dd6b26f2e20ec4d6b4920a821722651fde54d34af2b1b41a 2035 kind=1
+module fn fn.wasm sha256:f3070f93ffc345daaa27d53aa01cab1b0c312c9ed8966171d6fcdb1da0cd3386 2603 kind=1
 leaf fn 0 "vs.analyzer/reader-symbol-meta"
-leaf fn 1 "tag"
-leaf fn 2 "vs.analyzer-scope/meta-get"
-leaf fn 3 "int"
+leaf fn 1 "scope-form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "tag"
 leaf fn 4 "values-equal"
-leaf fn 5 "long"
-leaf fn 6 "short"
-leaf fn 7 "byte"
-leaf fn 8 "double"
-leaf fn 9 "float"
-leaf fn 10 "number?"
-leaf fn 11 "char"
-leaf fn 12 "char?"
-leaf fn 13 "boolean"
-leaf fn 14 "boolean?"
+leaf fn 5 "int"
+leaf fn 6 "long"
+leaf fn 7 "short"
+leaf fn 8 "byte"
+leaf fn 9 "double"
+leaf fn 10 "float"
+leaf fn 11 "number?"
+leaf fn 12 "char"
+leaf fn 13 "char?"
+leaf fn 14 "boolean"
+leaf fn 15 "boolean?"
+inline vs.analyzer-scope/meta-get
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

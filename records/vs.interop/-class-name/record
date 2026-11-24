@@ -2,8 +2,8 @@ vs-record 1
 name vs.interop/-class-name
 source src/vs/interop.vs
 span sha256:bc38df83ad0cce9da8a7feae0e450bd4bff69dbce0c3dee043fe645edbd03ad0 507
-order 1000209
-module fn fn.wasm sha256:a4a5eb0789c9e4f736f989f35dce0f780b6a4b39b468c9bbea0d05138b7e403f 1283 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:6183937c6ae94426aaed3434db639f8acf895dcd9ccc636dfda646652079a1eb 1185 kind=1 arity=65
 leaf fn 0 "L."
 leaf fn 1 "clojure.string/starts-with?"
 leaf fn 2 "clojure.lang."
@@ -20,4 +20,4 @@ leaf fn 12 "java.util.regex."
 leaf fn 13 "I."
 leaf fn 14 "java.io."
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

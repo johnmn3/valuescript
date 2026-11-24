@@ -1,0 +1,65 @@
+;; bb.edn — babashka tasks for ValueScript.
+;;
+;; This repo's product sources are .vs (src/, test/, specs/, bench/ —
+;; see AGENTS.md for the .vs coverage law). The Clojure-family sources
+;; the fleet syntax gate covers are the toolchain's test/bench/fixture
+;; trees listed in LINT-PATHS below. Two measured exclusions, with
+;; the full census and reasons in CENSUS.md: test/src-editing (the
+;; coal-mine fixture corpus — problem/solution test data whose
+;; checker namespace is supplied by the test harness, not this repo)
+;; and vendor/ (byte-synced vendored trees whose home repos run
+;; their own gates).
+;;
+;; --- Fleet syntax-formalization tasks (syntax/formalization-1) ---
+;; Identical task names in every adopted repo; the fleet templates
+;; in ~/workspace/syntax-formalization/templates/ are the source of
+;; truth for the config files these tasks read (.cljfmt.edn,
+;; .clj-kondo/config.edn, .splint.edn are byte-identical copies).
+;; Splint needs babashka >= 1.12.205 on PATH.
+{:tasks
+ {:init
+  (do
+   (def lint-paths
+        ["test/cljs" "test/eve-kernel" "test/vs" "bench" "specs"
+         "test-xfail" "test-kernels" "test-fixtures" "hosts"
+         "test-browser" "test-cljs-thread"
+         "ex" "deps.edn" "bb.edn"])
+   (def lint-paths-str (clojure.string/join " " lint-paths)))
+
+  splint
+  {:doc "Run the Splint linter (fleet pin 1.25.0): bb splint [paths]"
+   :extra-deps {io.github.noahtheduke/splint {:mvn/version "1.25.0"}}
+   :task noahtheduke.splint/-main}
+
+  lint-kondo
+  {:doc "clj-kondo at the default fail level — warnings fail"
+   :task (shell (str "clj-kondo --lint " lint-paths-str))}
+
+  lint-splint
+  {:doc "Splint shape/smell rules"
+   :task (shell (str "bb splint " lint-paths-str))}
+
+  carve-report
+  {:doc "fail if any unused var is reported"
+   :task (shell (str "carve --opts '{:paths ["
+                     (clojure.string/join " "
+                                          (map (fn [p] (str "\"" p "\""))
+                                               (filter (fn [p] (.isDirectory (java.io.File. p)))
+                                                       lint-paths)))
+                     "] :report {:format :text}}'"))}
+
+  fmt-check
+  {:doc "cljfmt check — the fleet .cljfmt.edn is the rules"
+   :task (shell (str "cljfmt check " lint-paths-str))}
+
+  fmt
+  {:doc "apply the fleet formatting"
+   :task (shell (str "cljfmt fix " lint-paths-str))}
+
+  lint-docs
+  {:doc "dprint check over docs/config (config: dprint.json)"
+   :task (shell "dprint check")}
+
+  lint
+  {:doc "the whole gate"
+   :depends [lint-kondo lint-splint carve-report fmt-check lint-docs]}}}

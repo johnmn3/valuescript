@@ -4,5 +4,7 @@ aget
 alength
 vs.core/__vs-strConcat
 vs.core/hash-map-get-arm
+vs.core/prog-h-tuple?
+vs.core/rt-hm-get3
 vs.core/vs-pr-str
 vs.macros/defn-core

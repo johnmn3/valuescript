@@ -21,6 +21,13 @@ A stream directory holds
                                                               evestream: toolchain/eve-closure.txt's sources, nothing
                                                               compiled), then files.sha256, namespaces and eve.vsrb
                                                               (the same records as THE SESSION's install bundle)
+  served-stream records <records root> <stream dir> <tree root> <srcs>
+                                                              the same over a SUBSET of the closure (a file, one source a
+                                                              line, in closure order: java-closure's answer)
+  served-stream java-closure <records root> <tree root> <src>...
+                                                              THE JAVA PRELUDE SERVED: the closure sources a Java prelude
+                                                              links against, in closure order (its sources and every
+                                                              source their records reference, transitively)
   served-stream calls-macro <stream dir> <file>...            rc 0 when a file's code calls a served macro through an
                                                               alias or a refer of its namespace (the files named on
                                                               stdout), rc 1 when none does
@@ -111,12 +118,13 @@ def cmd_manifest(sdir, root, premap):
     return 0
 
 
-def cmd_records(rroot, sdir, root):
+def cmd_records(rroot, sdir, root, srcs=None):
     R = records()
-    R.cmd_evestream(rroot, sdir)
+    R.cmd_evestream(rroot, sdir, srcs)
+    srcs = srcs or R.EVE_ORDER
     nss = []
     with open(os.path.join(sdir, 'files.sha256'), 'w', encoding='utf-8') as f:
-        for src in R.EVE_ORDER:
+        for src in srcs:
             b = open(os.path.join(root, src), 'rb').read()
             f.write(f'{hashlib.sha256(b).hexdigest()}  {src}\n')
             for n in ns_names(b.decode('utf-8', 'replace')):
@@ -151,7 +159,65 @@ def cmd_records(rroot, sdir, root):
     # bundle, the stream's load order kept), `inst`-ed first under THE MACROS POSTURE, which runs them (boot.vs inst)
     names = [l.rstrip('\n') for l in open(os.path.join(sdir, 'names'), encoding='latin1') if l.strip()]
     R.cmd_bundle(rroot, os.path.join(sdir, 'eve.vsrb'), names, keep_order=True, keep_drophc=True)
-    print(f'SERVED-STREAM: {sdir} · from records · files {len(R.EVE_ORDER)} · namespaces {len(nss)}')
+    print(f'SERVED-STREAM: {sdir} · from records · files {len(srcs)} · namespaces {len(nss)}')
+    return 0
+
+
+def cmd_java_closure(rroot, root, files):
+    """THE JAVA PRELUDE SERVED (E15b): the closure sources a Java prelude needs at its link, in closure order — the
+    given ones (scripts/vs-wasm-leg java_libs: interop, the class files) and, transitively, every closure source that
+    defines a name their RECORDS reference (a leaf `<ns>/<name>`: eve-mint compiled each in the closure's context, so a
+    class file's record may call another class file it never requires). rc 1, the reason on stderr, when a given source
+    is outside the closure (the prelude is then compiled in front, as before)"""
+    R = records()
+    order = R.EVE_ORDER
+    want = []
+    for f in files:
+        rel = os.path.relpath(f, root) if os.path.isabs(f) else f
+        if rel not in order:
+            sys.stderr.write(f'java-closure: {rel} is outside the closure\n')
+            return 1
+        want.append(rel)
+    ns_src = {}
+    for src in order:
+        for n in ns_names(open(os.path.join(root, src), 'rb').read().decode('utf-8', 'replace')):
+            ns_src.setdefault(n, src)
+    # the graph: a source -> the sources and closure cids its records' leaves name; a cid -> those its carrier's module
+    # names (records.py evestream links a cid a subset names from whichever record carries it)
+    refs = {}
+
+    # a name is linked from the source whose RECORD defines it, which is not always its namespace's file — MEASURED:
+    # java.lang.Object/string-hash's record has source src/clojure/lang/Util.vs (the mint's attribution), so a subset by
+    # namespace left it out and pkt_a2_numbers_test linked `unresolved callee java.lang.Object/string-hash`
+    recs = []; name_src = {}
+    for _, _, d in R.all_defs(rroot):
+        r = R.read_record(d)
+        if r['source'] not in order or r['link'] in R.KERNEL_LINKS: continue
+        recs.append(r)
+        name_src.setdefault(r['name'][3:] if r['name'].startswith('\x01va') else r['name'], r['source'])
+        for m in r['mods']:
+            if m.get('fname'): name_src.setdefault(R.unesc(m['fname']), r['source'])
+
+    def edges(out, names):
+        for nm in names:
+            if isinstance(nm, bytes): nm = nm.decode('latin1')
+            if nm.startswith('\x01va'): nm = nm[3:]
+            if nm.startswith('clo-'): out.add(nm)
+            elif nm in name_src: out.add(name_src[nm])
+            elif '/' in nm[1:] and nm.split('/', 1)[0] in ns_src: out.add(ns_src[nm.split('/', 1)[0]])
+    for r in recs:
+        out = refs.setdefault(r['source'], set())
+        for names in r['leaves'].values(): edges(out, names)
+        for m in r['mods']:
+            if m.get('cid') and m['cid'] not in refs:
+                edges(refs.setdefault(m['cid'], set()), r['leaves'].get(m['role'], []))
+    seen = set(); todo = list(want)
+    while todo:
+        x = todo.pop()
+        if x in seen: continue
+        seen.add(x); todo.extend(refs.get(x, ()))
+    for src in order:
+        if src in seen: print(src)
     return 0
 
 
@@ -185,13 +251,16 @@ def cmd_join(out, sdir, precs, nstub=0):
     base = int(open(os.path.join(sdir, 'forms')).read())
     allrec = bytearray(open(os.path.join(sdir, 'p.rec'), 'rb').read())
     if nstub and precs: drop_forms(R, precs[0], nstub)
+    # every program run's forms are numbered after the stream's by ONE base: a window's records carry their WHOLE-FILE
+    # form index (boot.vs `compile pair w<S>:<C>`), so run k's first form is already past run k-1's last. MEASURED before
+    # (2026-11-23, up1_compiler_macro_test served, program windows w0 and w15): a base that grew by each run's count
+    # labelled the second window's forms 15 past the indices attach-sourcemap reads (--form-base + form), every label
+    # missed, and the tool's backward search restarted per record over a builder-sized names file — > 10 min at full CPU
     for p in precs:
         recs, clos = R.parse_prec(open(p, 'rb').read())
         b = bytearray()
-        mx = -1
         for r in recs:
             nm = r['name'].encode('latin1')
-            mx = max(mx, r['form'])
             b += R.enc_u(1) + R.enc_u(base + r['form']) + R.enc_u(r['kind']) + R.enc_u(len(nm)) + nm + R.enc_u(len(r['leaves']))
             for a, lb in r['leaves']:
                 b += R.enc_u(a) + R.enc_u(len(lb)) + lb
@@ -202,7 +271,6 @@ def cmd_join(out, sdir, precs, nstub=0):
             b += R.enc_u(len(x)) + x + R.enc_u(a) + R.enc_u(c)
         b += R.enc_u(0)
         allrec += b
-        base += mx + 1
     open(out, 'wb').write(allrec)
     return 0
 
@@ -248,11 +316,158 @@ def cmd_calls_macro(sdir, files):
     return 0 if hit else 1
 
 
+FEATURES = {'vs': {'vs', 'default'}, 'clj': {'clj', 'vs', 'default'}, 'cljs': {'cljs', 'vs', 'default'}}
+DELIM = ' \t\r\n,()[]{}";'
+
+
+def read_forms(text, dialect='clj'):
+    """THE LIBRARY STREAM's reader (lib-mint): the top-level forms of a composed library text as the compile reads them —
+    nested lists ('(' / '[' / '{' + items), strings ('"', text), tokens (str) — with comments, `#_` discards and
+    character literals dropped, metadata (`^x`) dropped, a `#?`/`#?@` conditional resolved by the first arm whose
+    feature the current dialect selects (vs.reader rc-feature?), and `#vs/dialect "d"` switching the dialect for the
+    forms after it (the launcher writes one in front of each library). Enough to see defn heads; not a Clojure reader."""
+    n = len(text); i = 0; feats = FEATURES.get(dialect, FEATURES['clj'])
+
+    def ws(i):
+        while i < n:
+            c = text[i]
+            if c in ' \t\r\n,': i += 1
+            elif c == ';':
+                while i < n and text[i] != '\n': i += 1
+            else: break
+        return i
+
+    def form(i):
+        """-> (value, next i); value None for a form that reads as nothing (a discard, an unselected conditional)"""
+        nonlocal feats
+        i = ws(i)
+        if i >= n: return None, n
+        c = text[i]
+        if c in '([{':
+            close = {'(': ')', '[': ']', '{': '}'}[c]; items = [c]; i += 1
+            while True:
+                i = ws(i)
+                if i >= n: return items, n
+                if text[i] == close: return items, i + 1
+                if text[i] in ')]}': return items, i + 1
+                v, i = form(i)
+                if v is not None: items.extend(v[1] if isinstance(v, tuple) and v[0] == '@splice' else [v])
+        if c in ')]}': return None, i + 1
+        if c == '"':
+            j = i + 1
+            while j < n and text[j] != '"': j += 2 if text[j] == '\\' else 1
+            return ('"', text[i + 1:j]), j + 1
+        if c == '\\':
+            j = i + 2
+            while j < n and text[j] not in DELIM: j += 1
+            return None, j
+        if c == '^':
+            _, i = form(i + 1)          # the metadata
+            return form(i)
+        if c in "'`~@":
+            if c == '~' and i + 1 < n and text[i + 1] == '@': i += 1
+            return form(i + 1)
+        if c == '#':
+            d = text[i + 1] if i + 1 < n else ''
+            if d == '_':
+                _, i = form(i + 2); return None, i
+            if d == '"':
+                j = i + 2
+                while j < n and text[j] != '"': j += 2 if text[j] == '\\' else 1
+                return ('"', text[i + 2:j]), j + 1
+            if d == '?':
+                j = i + 2; splice = j < n and text[j] == '@'
+                if splice: j += 1
+                body, j = form(j)
+                pick = None
+                if isinstance(body, list):
+                    k = 1
+                    while k + 1 < len(body):
+                        f = body[k]
+                        if isinstance(f, str) and f.lstrip(':') in feats: pick = body[k + 1]; break
+                        k += 2
+                if pick is None: return None, j
+                if splice and isinstance(pick, list): return ('@splice', pick[1:]), j
+                return pick, j
+            if d in '({': return form(i + 1)
+            if d == "'": return form(i + 2)
+            if d == '#':                    # ##Inf ##NaN: a symbolic value, one token
+                j = i + 2
+                while j < n and text[j] not in DELIM: j += 1
+                return text[i:j], j
+            j = i + 1
+            while j < n and text[j] not in DELIM: j += 1
+            tag = text[i + 1:j]
+            v, j = form(j)
+            if tag == 'vs/dialect' and isinstance(v, tuple):
+                feats = FEATURES.get(v[1], FEATURES['clj'])
+                return None, j
+            return v, j
+        j = i
+        while j < n and text[j] not in DELIM: j += 1
+        return text[i:j], max(j, i + 1)
+
+    out = []
+    while True:
+        i = ws(i)
+        if i >= n: break
+        v, i = form(i)
+        if isinstance(v, tuple) and v[0] == '@splice': out.extend(v[1])
+        elif v is not None: out.append(v)
+    return out
+
+
+def cmd_lib_mint(sdir, pre, libbytes):
+    """THE LIBRARY STREAM (scripts/vs-wasm-leg lib_stream_*): a composed prelude's library part, compiled once by the
+    windowed compile into the runs r0 … r<k-1> of <sdir> and their record streams concatenated as <sdir>/p.rec, made
+    servable: `forms` (the stream's root count: a program's forms are numbered after it), `namespaces` (what the text
+    defines), `macros` (none: a library that defines one is never served — the macro route), and THE SHAPES — a stub
+    `(defn <name> [p1 … & r] nil)` under its `(ns …)` for every single-arity rest defn of the text, read as the compile
+    reads it (read_forms), composed first in a served program's prelude so its calls pack their rest as a compiled
+    caller's do; the join drops their records (`shapes.forms`)."""
+    R = records()
+    recs, _ = R.parse_prec(open(os.path.join(sdir, 'p.rec'), 'rb').read())
+    open(os.path.join(sdir, 'forms'), 'w').write(f'{max((r["form"] for r in recs), default=-1) + 1}\n')
+    text = open(pre, 'rb').read()[:int(libbytes)].decode('utf-8', 'replace')
+    ns = 'user'; nss = []; by_ns = {}
+    for f in read_forms(text):
+        if not (isinstance(f, list) and f[0] == '(' and len(f) > 2 and isinstance(f[1], str)): continue
+        if f[1] == 'ns' and isinstance(f[2], str):
+            ns = f[2]
+            if ns not in nss: nss.append(ns)
+            continue
+        if f[1] not in ('defn', 'defn-') or not isinstance(f[2], str): continue
+        k = 3
+        while k < len(f) and (isinstance(f[k], tuple) or (isinstance(f[k], list) and f[k][0] == '{')): k += 1
+        if k >= len(f) or not (isinstance(f[k], list) and f[k][0] == '['): continue   # a multi-arity defn: the link's
+        ps = [p for p in f[k][1:] if isinstance(p, str) or isinstance(p, list)]
+        if '&' not in ps: continue
+        by_ns.setdefault(ns, []).append((f[2], ps.index('&')))
+    open(os.path.join(sdir, 'namespaces'), 'w', encoding='utf-8').write(''.join(n + '\n' for n in nss))
+    open(os.path.join(sdir, 'macros'), 'w').write('')
+    nforms = 0
+    with open(os.path.join(sdir, 'shapes.vs'), 'w', encoding='utf-8') as fo:
+        for n, defs in by_ns.items():
+            fo.write(f'(ns {n})\n'); nforms += 1
+            for nm, c in defs:
+                fo.write(f'(defn {nm} [' + ' '.join(f'p{i}' for i in range(1, c + 1)) + (' ' if c else '') + '& r] nil)\n')
+                nforms += 1
+    open(os.path.join(sdir, 'shapes.forms'), 'w').write(f'{nforms}\n')
+    print(f'LIB-STREAM: {sdir} · records {len(recs)} · forms {open(os.path.join(sdir, "forms")).read().strip()} · '
+          f'namespaces {len(nss)} · rest shapes {sum(len(v) for v in by_ns.values())}')
+    return 0
+
+
 def main(argv):
+    if len(argv) >= 5 and argv[1] == 'lib-mint':
+        return cmd_lib_mint(argv[2], argv[3], argv[4])
     if len(argv) >= 5 and argv[1] == 'manifest':
         return cmd_manifest(argv[2], argv[3], argv[4])
     if len(argv) >= 5 and argv[1] == 'records':
-        return cmd_records(argv[2], argv[3], argv[4])
+        return cmd_records(argv[2], argv[3], argv[4],
+                           [l.strip() for l in open(argv[5]) if l.strip()] if len(argv) >= 6 else None)
+    if len(argv) >= 4 and argv[1] == 'java-closure':
+        return cmd_java_closure(argv[2], argv[3], argv[4:])
     if len(argv) >= 4 and argv[1] == 'join':
         a = argv[4:]; nstub = 0
         if a and a[0].startswith('--drop-forms='): nstub = int(a[0].split('=', 1)[1]); a = a[1:]

@@ -1,6 +1,12 @@
 == fn
 vs-pos 1 relative
-349 2 1 33 1 42 vs.jit-wasm/-vempty
-836 2 1 25 1 45 vs.jit-wasm/-vconj
-1777 2 0 23 0 32 vs.jit-wasm/-vempty
-2718 0 0 0 0 0
+b0+19 2 1 33 1 42 vs.jit-wasm/-vempty
+b0+482 2 1 25 1 45 vs.jit-wasm/-vconj
+b0+725 2 -193 27 -193 59
+b0+729 2 -191 29 -191 68
+b0+731 2 -193 27 -193 59
+b0+740 2 1 25 1 45 vs.jit-wasm/-vconj
+b0+759 2 -191 76 -191 83
+b0+764 2 1 25 1 45 vs.jit-wasm/-vconj
+b0+1396 2 0 23 0 32 vs.jit-wasm/-vempty
+b0+2310 0 0 0 0 0

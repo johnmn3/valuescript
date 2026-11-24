@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/transient-scope
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:da224f500b2ccec6e1dbe40352e0f7d9ae0d2cb5d89cf7e6410b224725d505d9 506
 module meta meta.wasm sha256:7c5a9fd6cc61c40d7ae4bdf4ecc4220bed14aeec2f3990e59a52e1da43365a12 1019 kind=0
-module fn fn.wasm sha256:f356a060496f4db0762bcab053d3625cddb302c15edfde4063c9d0855228bd2f 1240 kind=1 arity=65
+module fn fn.wasm sha256:30f4b0c0bb29ca5cf3ddc6f7e8116ed28787c8559e2416e628f986866fc97b6d 1177 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/transient-scope"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,8 +34,7 @@ leaf fn 10 "atom"
 leaf fn 11 "eve.deftype-proto.alloc/LoggingSlabIO--vs-shape"
 leaf fn 12 "\x02:vs-lay--1679067756"
 leaf fn 13 "vs.core/rt-struct-alloc-t"
-leaf fn 14 "vs.core/rt-dbl-bits"
-leaf fn 15 "vs.core/rt-struct-set-mut"
+leaf fn 14 "vs.core/rt-struct-set-mut"
 inline eve.deftype-proto.alloc/scope-sio
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

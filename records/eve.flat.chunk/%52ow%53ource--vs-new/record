@@ -2,14 +2,13 @@ vs-record 1
 name eve.flat.chunk/RowSource--vs-new
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2eac9048a132869e1b916e105ea314f81ff1566ab49ba4499d404f87f56ff2e6 260
-order 1009215
-module fn fn.wasm sha256:5adece233d7770fdd9f47ccb13f403b6452ff0eeb626e71fe542a719d5b6f0df 661 kind=1 arity=68
+order 1009224
+module fn fn.wasm sha256:eadc0d9ab06f6099ced6d5e1a838495d79e561558ceac4fdc2daf82af1627aea 581 kind=1 arity=68
 leaf fn 0 "eve.flat.chunk/RowSource--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1724047067"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
-leaf fn 4 "vs.core/rt-dbl-bits"
-leaf fn 5 "vs.core/rt-struct-set-mut"
-leaf fn 6 "vs.core/num-long"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+leaf fn 5 "vs.core/num-long"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

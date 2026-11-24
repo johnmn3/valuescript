@@ -1,0 +1,14 @@
++
+<
+conj
+count
+deref
+form-nth
+nth
+reader-symbol-name
+reader-symbol?
+reset!
+vs.analyzer/rd-reads?
+vs.analyzer/ses-file-defs
+vs.analyzer/ses-io-form?
+vs.macros/defn-core

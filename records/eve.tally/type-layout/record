@@ -3,7 +3,7 @@ name eve.tally/type-layout
 source vendor/eve/src/eve/tally.cljc
 span sha256:5cc6d6e13f85e1b4cbbcdf1d96d6684537fde2488c4bd4c166c212e9c3f7aef1 462
 module meta meta.wasm sha256:3b9dcc32f7c22ea250c0632f5891c145cb462599e59f08835ec4c181bb1672ba 954 kind=0
-module fn fn.wasm sha256:2cddb54d8bc07010a5628a8b5dc59ce6cb049288cf05c5a5c574d81d51c1dc95 6087 kind=1 arity=66
+module fn fn.wasm sha256:8737473fc5ccafc4b5e633b5e1d9efdea8fa933108dd3df036c9ac1dd7712ce8 10492 kind=1 arity=66
 leaf meta 0 "eve.tally/type-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,17 +28,15 @@ leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
 leaf fn 4 "mmap/u8"
 leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 6 "vs.core/num-shl"
+leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "vs.core/num-bor"
 leaf fn 8 "eve.deftype-proto.serialize/type-refs-registry"
 leaf fn 9 "lookup-value"
 leaf fn 10 "deref"
 leaf fn 11 "vs.core/num-int"
 leaf fn 12 "get-in"
-leaf fn 13 "vs.core/num-band"
-leaf fn 14 "vs.core/num-ushr"
-leaf fn 15 "mmap/i32"
+leaf fn 13 "mmap/i32"
 inline eve.deftype-proto.serialize/type-refs
 inline eve.slab-io/read-u8
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

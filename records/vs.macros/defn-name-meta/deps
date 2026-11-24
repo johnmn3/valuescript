@@ -5,6 +5,9 @@
 analyzer-string?
 form-map?
 nil?
+reader-symbol-name
+reader-symbol-ns
+vs.core/rt-reader-meta-form
 vs.form-runtime/formCount
 vs.form-runtime/isList
 vs.form-runtime/isVector
@@ -18,8 +21,10 @@ vs.macros/-make-map
 vs.macros/-make-vector
 vs.macros/-sym
 vs.macros/-tail-of
+vs.macros/-truthy?
 vs.macros/-vec2
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/defn-meta-entries
+vs.reader-host/sym
 vs.reader/__vs-attachMeta

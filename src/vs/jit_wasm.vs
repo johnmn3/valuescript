@@ -74,6 +74,8 @@
 (declare w5-rng w5-rng-env w5-rng-loop-env w5-loop-rngs w5-rng-carried-env w5-collect-recur-rngs w5-rng-env-get w5-rngs-put w5-rng-union w5-rng-narrow w5-rng-let-env)
 
 (declare w1-emit-interned)              ;; slice-strings: string/keyword slab-intern leaf
+(declare w5-floor-row)                  ;; THE READ FLOOR AT THE SCOPE: w5-aget? asks it before its defn (the mint, MEASURED)
+(declare w5-holds-kids?)                ;; w5-holds?'s fallback arm, defined after it
 
 ;; ── spine node-accessors — pure .vs over the kernel reads ir-get / ir-nth /
 ;; ir-count. Same-name defns SHADOW any host registration of the same
@@ -2168,7 +2170,8 @@
 ;; is a hold scalar) · VS_F3c (a store's computed value through the i64 scratch) · VS_F3d (num-min / num-max, ops 65 / 66) ·
 ;; VS_F3e (the rung body's own slot typing: the boxed body's demotions stay the boxed body's) · VS_F3f (THE LONG BINDING EDGE:
 ;; num-long over a boxed operand; nil? / reduced? of a rung value) · VS_F3h (THE LENGTH READ, op 67, and THE SERVED SHAPE) ·
-;; VS_F3r (THE RANGE PROOF). VS_RUNG=why prints, on stdout at compile (w5-why-line), a `RUNG-OFF <frame> <reason>` line for each frame that
+;; VS_F3r (THE RANGE PROOF) · VS_F3i (THE BIT DOOR: a bit op over an operand the rung does not class) · VS_F3j (THE ARRAY READ / WRITE
+;; INLINE: aget / aset over a builder at the call site). VS_RUNG=why prints, on stdout at compile (w5-why-line), a `RUNG-OFF <frame> <reason>` line for each frame that
 ;; falls off unboxed code and a `SCOPE-OPEN <frame> loop first-impure=<what>` line for each rung loop that still opens a scope
 ;; an iteration. Read once a thread (the bits of one int, memoized as gap-why? memoizes VS_UNI_FRAME): every thread reads the
 ;; same environment, so the per-thread copies agree (rule 11)
@@ -2179,7 +2182,7 @@
 (defn w5-f3-read-mask []
   (+ (w5-f3-on-bit "VS_F3a" 1) (w5-f3-on-bit "VS_F3b" 2) (w5-f3-on-bit "VS_F3c" 4) (w5-f3-on-bit "VS_F3d" 8)
      (w5-f3-on-bit "VS_F3e" 16) (w5-f3-on-bit "VS_F3f" 32) (w5-f3-on-bit "VS_F3h" 64) (w5-f3-on-bit "VS_F3r" 128)
-     (if (= (System/getenv "VS_RUNG") "why") 256 0)))
+     (if (= (System/getenv "VS_RUNG") "why") 256 0) (w5-f3-on-bit "VS_F3i" 512) (w5-f3-on-bit "VS_F3j" 1024)))
 (defn w5-f3-mask []
   (let [m (deref w5-f3-mask-memo)]
     (if (< m 0) (let [v (w5-f3-read-mask)] (reset! w5-f3-mask-memo v) v) m)))
@@ -2193,6 +2196,7 @@
 (defn w5-f3h? [] (w5-f3-bit? 64))
 (defn w5-f3r? [] (w5-f3-bit? 128))
 (defn w5-rung-why? [] (w5-f3-bit? 256))
+(defn w5-f3i? [] (w5-f3-bit? 512))
 ;; a frame's name for the why lines: `<def>/<arity>`. The IRFn meta carries no defName (the kernel's irfnmeta builds only
 ;; {variadic paramCount closedOver restParam selfSlot zone}, program_runtime.vs irfnmeta; defName is an AST aux key), so the
 ;; def comes from w5-why-def, which wuni-param-env sets under VS_RUNG=why from the frame's 'WBUF' slot 49 — the def's nameId
@@ -3535,6 +3539,20 @@
     (if (< i n)
       (if (= (w5-rung-mt (call-arg node i) env) 0xF2) (recur (inc i)) -1)
       0xF2)))
+;; THE BIT DOOR (VS_F3i, perf lane 2026-11-22): a bit op's answer is a Long whatever its operands are (Numbers.bitOpsCast: a
+;; Long's value, anything else throws), so a bit op over operands each a long or of no rung class at all is a rung long — an
+;; unclassed operand passes the door (w5-emit-rung-bit-door) and a Double-classed one keeps the call (it throws there).
+;; MEASURED before (CP15 pair 59fb28bf, an (aget a i) in a 5M-step `bit-or` loop): the aget's unclassed answer sent the op to
+;; the num-bor / num-band rows and boxed the loop's accumulator — 2.65 s over startup; `(long (aget …))` by hand (F3f's door)
+;; 1.10 s
+(defn w5-rung-bit-door-ok-n [node n env]          ;; every one of the first n operands long or unclassed
+  (loop [i 0]
+    (if (< i n)
+      (if (= (w5-rung-mt (call-arg node i) env) 0xF3) false (recur (inc i)))
+      true)))
+(defn w5-rung-bit-mt [node n env]
+  (let [r (w5-rung-long-n node n env)]
+    (if (and (< r 0) (w5-f3i?) (w5-rung-bit-door-ok-n node n env)) 0xF2 r)))
 (defn w5-rung-fold-mt [node argc env]             ;; the left fold's class: dbl once any operand is dbl, -1 when one is not rung
   (loop [i 0 r 0xF2]
     (if (< i argc)
@@ -3551,8 +3569,8 @@
       (or (= op 4) (= op 5)) (if (= argc 1) (w5-rung-mt (call-arg node 0) env) -1)
       (and (>= op 6) (<= op 8)) (if (= argc 2) (w5-rung-long-n node 2 env) -1)
       (or (= op 9) (= op 10)) (if (= argc 1) (w5-rung-long-n node 1 env) -1)
-      (and (>= op 22) (<= op 28)) (if (= argc 2) (w5-rung-long-n node 2 env) -1)   ;; THE BIT OPS IN THE RUNG: two longs
-      (= op 29) (if (= argc 1) (w5-rung-long-n node 1 env) -1)
+      (and (>= op 22) (<= op 28)) (if (= argc 2) (w5-rung-bit-mt node 2 env) -1)   ;; THE BIT OPS IN THE RUNG: two longs (THE BIT DOOR)
+      (= op 29) (if (= argc 1) (w5-rung-bit-mt node 1 env) -1)
       (or (= op 32) (= op 33)) (if (= argc 1)                                    ;; THE INT CASTS IN THE RUNG: a long
                                  (let [r (w5-rung-long-n node 1 env)]
                                    (if (and (< r 0) (= op 32) (w5-f3f?)) 0xF2 r))   ;; F3f: (long x) of a boxed / Double x, THE LONG BINDING EDGE
@@ -5253,12 +5271,13 @@
 ;; unsigned-bit-shift-right 411, (bit-and x 0xFFFFFFFF) 534 + 62 B — the num-* rows over boxes. eve.slab-io's address
 ;; (adapters/slab-io/vs: `(unsigned-bit-shift-right (bit-and off 0xFFFFFFFF) 29)`), the allocator's bitmaps and Murmur3 are
 ;; these ops: p4's slab read-i32 459 ns over the loop where the memory arm itself is ~2 ns
+(declare w5-emit-rung-bit-operand)
 (defn w5-emit-rung-bit [mb node env op]
-  (w5-emit-rung mb (call-arg node 0) env 0xF2)
+  (w5-emit-rung-bit-operand mb (call-arg node 0) env)
   (cond
     (= op 29) (do (w5-i64-const mb -1) (w5-op mb 0x85))
-    (= op 25) (do (w5-emit-rung mb (call-arg node 1) env 0xF2) (w5-i64-const mb -1) (w5-op mb 0x85) (w5-op mb 0x83))
-    :else (do (w5-emit-rung mb (call-arg node 1) env 0xF2)
+    (= op 25) (do (w5-emit-rung-bit-operand mb (call-arg node 1) env) (w5-i64-const mb -1) (w5-op mb 0x85) (w5-op mb 0x83))
+    :else (do (w5-emit-rung-bit-operand mb (call-arg node 1) env)
               (w5-op mb (cond (= op 22) 0x83 (= op 23) 0x84 (= op 24) 0x85 (= op 26) 0x86 (= op 27) 0x87 :else 0x88)))))
 ;; THE INT CASTS IN THE RUNG (EM1 EVM-8): (long x) 32 — a long is itself · (unchecked-int x) 33 — its low 32 bits sign-extended
 ;; (i32.wrap_i64 · i64.extend_i32_s) · (unchecked-multiply-int a b) 34 — java's int multiply over the operands' CHECKED int casts
@@ -5687,6 +5706,35 @@
         (w5-emit-lng-of mb t)
         (vs.jit.wasm-builder/wasm-buffer-end mb)))))
 
+;; ── THE BIT DOOR (VS_F3i; w5-rung-bit-mt above) ──────────────────────────────────────────────────────────────────────────────────────
+;; A bit op's operand the rung classes long is emitted raw; any other is the door: evaluated boxed into the derived i32 scratch, a
+;; Long in i32 ($i32p) unboxed in place, anything else the num-bnot row by name over the box — the tower's bitl reads it, so a Long
+;; past i32 answers its complement and every other operand throws there what the op's own row throws (IllegalArgumentException "bit
+;; operation not supported for: class <C>", nil NullPointerException) — its Long answer read as the long and complemented back. The
+;; one order it does not keep: the JVM checks the operands after evaluating both, the door each as it is produced, so a first operand
+;; that is no Long AND a second whose evaluation throws report the first's exception where the JVM reports the second's (F3h's
+;; served shape, above, holds an operand at its production the same way). vs.wasm.backend's d-rung-bit-door is the DSL twin
+(defn w5-emit-rung-bit-door [mb a env]
+  (let [t (w5-mmap-scratch mb)
+        noff (wasm-intern-str "vs.core/num-bnot")]
+    (if (< noff 0)
+      (emit-gap)
+      (do
+        (w5-emit-as-boxed mb a env (w6-mt-host))
+        (vs.jit.wasm-builder/local-set mb t)
+        (w5-emit-guard-test-one mb t)
+        (vs.jit.wasm-builder/if-result mb 0x7e)
+        (w5-emit-unbox-q mb t)
+        (vs.jit.wasm-builder/wasm-buffer-else mb)
+        (vs.jit.wasm-builder/local-get mb t)
+        (w5-emit-dcall mb noff (wu-fi-d1))
+        (vs.jit.wasm-builder/local-set mb t)
+        (w5-emit-lng-of mb t)
+        (w5-i64-const mb -1) (w5-op mb 0x85)
+        (vs.jit.wasm-builder/wasm-buffer-end mb)))))
+(defn w5-emit-rung-bit-operand [mb a env]
+  (if (= (w5-rung-mt a env) 0xF2) (w5-emit-rung mb a env 0xF2) (w5-emit-rung-bit-door mb a env)))
+
 ;; ── THE FIELD READ INLINE (L20 C4, HOT-2; vs.wasm.backend's d-emit-field is its DSL twin, form for form) ───────────────────────────
 ;; (vs.core/rt-field x lay ak kw) and (vs.core/rt-field2 x lay1 ak1 lay2 ak2 kw) — a deftype field's read, compiled against its layouts
 ;; (macros.vs -leg-layout: lay the layout's keyword, ak the field's block offset · 8 + its type code) — are the read itself at the
@@ -5777,6 +5825,169 @@
     (vs.jit.wasm-builder/wasm-buffer-end mb)
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     (w5-emit-field-slow mb node env t)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (w6-mt-host)))
+
+;; ── THE ARRAY READ / WRITE INLINE (E15a, VS_F3j; vs.wasm.backend's d-emit-aget / d-emit-aset are the DSL twins, form for form) ──────
+;; MEASURED before (CP16, the shipped pair 3535c2e5): an `aget` cost ~0.2-0.56 µs, nearly all of it the crossing from compiled code into
+;; the row (vs.core prog--aget--2 -> rt-aget1 -> program-runtime aget1); an `aset` is five row calls (rt-acc? · rt-store! · rt-idx ·
+;; prog-h-aset-coerce's rt-arr-kind · rt-acc-set). A program's array is a builder (program-runtime THE BUILDER: type word 'ACCB'
+;; 1111704385 @+0, element kind @+12, data @+24, length @+28; the data's slots @+24, one value each — eve_core.vs ec_accp / ec_aget read
+;; it the same way). So, at the call site, with a the array a local holding a boxed value (its read one local.get, re-read where needed —
+;; a read with no effect, so an operand evaluated ahead of it is an order no program observes, as F3c's store spill):
+;;   (aget a i) — i evaluated once: a rung long raw into the i64 scratch s0, any other boxed into the derived i32 scratch t. A builder whose
+;;   length bounds i (a Long in i32, w5-emit-guard-test-one) answers its slot in place (a nil slot nil, as $aget1 and prog-h-aget-nil
+;;   answer it); anything else is the row by name over a and the boxed index — a map, a form, an eventually-linear array, an index out of
+;;   bounds (its ArrayIndexOutOfBoundsException), a Double index (RT.intCast), nil.
+;;   (aset a i v) — i a rung long local or literal, a bit op over two of them, or a local holding a boxed value (w5-aset-ix-pure?); v evaluated once into t.
+;;   A builder of no primitive kind (prog-h-aset-coerce casts kinds 1-8 only) whose length bounds i is the row's own two calls by name,
+;;   vs.core/rt-store! then vs.core/rt-acc-set, the index passed as it is (a raw one below 65536, $uzp's raw scalar): THE STORE RULE
+;;   (pstore: tally_store / tally_release / tally_drop_ruled) is rt-acc-set's and runs exactly as the row runs it. Anything else the row.
+;; Inline only where the call holds no argument (w5-ah-locals empty: the inline path drops no hold the call would take) and the frame
+;; has the numbox scratch; otherwise the call as before.
+(declare w5-ah-locals)
+(defn w5-f3j? [] (w5-f3-bit? 1024))
+(defn w5-aget-name? [nm] (or (= nm "aget") (= nm "clojure.core/aget") (= nm "vs.core/aget")))
+(defn w5-aset-name? [nm] (or (= nm "aset") (= nm "clojure.core/aset") (= nm "vs.core/aset")))
+;; a local holding a boxed value (its env type w6-mt-host): its read is one local.get
+(defn w5-arr-local? [mb node env]
+  (if (= (ir-type-key node) 0x4e4c4f43)
+    (if (< (local-fnidx mb node) 0)
+      (let [slot (ir-local-slot node)] (if (< slot 0) false (= (w5-env-get env slot) (w6-mt-host))))
+      false)
+    false))
+;; an aset index whose evaluation has no effect, throws nothing and takes no scratch — so it may run after the value, and again where
+;; it is needed: a rung long local or literal, or a bit op (22-28, THE BIT OPS IN THE RUNG: one i64 instruction, no door) over two
+(defn w5-aset-ix-pure? [node env]
+  (if (w5-rung-simple? node env)
+    true
+    (let [op (w5-rung-op node)]
+      (and (>= op 22) (<= op 28) (= (ir-call-argc node) 2) (= (w5-rung-mt node env) 0xF2)
+           (w5-rung-simple? (call-arg node 0) env) (w5-rung-simple? (call-arg node 1) env)))))
+(defn w5-aget? [mb node env]
+  (if (< (numbox-scratch mb) 0)
+    false
+    (and (w5-f3j?) (= (ir-call-argc node) 2) (w5-aget-name? (uni-callee-name node)) (>= (-wcoff node) 0)
+         (> (w5-sc-depth env) 0) (>= (w5-floor-row) 0)   ;; THE READ FLOOR AT THE SCOPE: inside a scope of this frame, opened marking
+         (w5-arr-local? mb (call-arg node 0) env) (= (-vcount (w5-ah-locals mb node env)) 0))))
+(defn w5-aset? [mb node env]
+  (if (< (numbox-scratch mb) 0)
+    false
+    (and (w5-f3j?) (= (ir-call-argc node) 3) (w5-aset-name? (uni-callee-name node)) (>= (-wcoff node) 0)
+         (>= (wasm-intern-str "vs.core/rt-store!") 0) (>= (wasm-intern-str "vs.core/rt-acc-set") 0)
+         (w5-arr-local? mb (call-arg node 0) env)
+         (or (w5-aset-ix-pure? (call-arg node 1) env) (w5-arr-local? mb (call-arg node 1) env))
+         (= (-vcount (w5-ah-locals mb node env)) 0))))
+;; is local lw a builder: inside the slab, its type word 'ACCB' (eve_core.vs ec_accp) — an i32 0 / 1
+(defn w5-emit-acc-test [mb lw]
+  (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-lt-u mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/local-get mb lw)
+  (vs.jit.wasm-builder/memory-size mb) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-mul mb)
+  (vs.jit.wasm-builder/i32-lt-u mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 0)
+  (vs.jit.wasm-builder/i32-const-int mb 1111704385) (vs.jit.wasm-builder/i32-eq mb)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-end mb)
+  (vs.jit.wasm-builder/wasm-buffer-end mb))
+;; local p's Long as an i32 (p passed $i32p): a raw scalar as it is, an INT32 box's payload
+(defn w5-emit-aidx [mb p]
+  (vs.jit.wasm-builder/local-get mb p) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-lt-u mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/local-get mb p)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/local-get mb p) (vs.jit.wasm-builder/i32-load mb 2 16)
+  (vs.jit.wasm-builder/wasm-buffer-end mb))
+;; local p holds a Long in i32 below the length of the builder in local lw — an i32 0 / 1
+(defn w5-emit-aidx-ok [mb p lw]
+  (w5-emit-guard-test-one mb p)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (w5-emit-aidx mb p)
+  (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 28)
+  (vs.jit.wasm-builder/i32-lt-u mb)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-end mb))
+(defn w5-emit-aget [mb node env]
+  (let [ix (call-arg node 1) t (w5-mmap-scratch mb) s0 (w5-rung-s mb 0) lw (local-windex mb (call-arg node 0))
+        rung-ix (= (w5-rung-mt ix env) 0xF2)]
+    ;; the index, once
+    (if rung-ix
+      (do (w5-emit-rung mb ix env 0xF2) (vs.jit.wasm-builder/local-set mb s0))
+      (do (w5-emit-as-boxed mb ix env (w6-mt-host)) (vs.jit.wasm-builder/local-set mb t)))
+    ;; a builder whose length bounds it
+    (w5-emit-acc-test mb lw)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (if rung-ix
+      (do (vs.jit.wasm-builder/local-get mb s0)
+          (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 28) (w5-op mb 0xad)
+          (w5-op mb 0x54))
+      (w5-emit-aidx-ok mb t lw))
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    ;; its slot, in place — handed out uncounted; the scope it is read in was opened marking (THE READ FLOOR AT THE SCOPE,
+    ;; w5-emit-sc-open-for), so the read itself pays nothing
+    (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 24)
+    (if rung-ix (do (vs.jit.wasm-builder/local-get mb s0) (w5-op mb 0xa7)) (w5-emit-aidx mb t))
+    (vs.jit.wasm-builder/i32-const mb 2) (vs.jit.wasm-builder/i32-shl mb) (vs.jit.wasm-builder/i32-add mb)
+    (vs.jit.wasm-builder/i32-load mb 2 24)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    ;; the row by name
+    (vs.jit.wasm-builder/local-get mb lw)
+    (if rung-ix (w5-emit-box-local mb s0 0xF2) (vs.jit.wasm-builder/local-get mb t))
+    (w5-emit-dcall mb (-wcoff node) (wu-fi-d2))
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (w6-mt-host)))
+(defn w5-emit-aset [mb node env]
+  (let [ix (call-arg node 1) t (w5-mmap-scratch mb) lw (local-windex mb (call-arg node 0))
+        rung-ix (w5-aset-ix-pure? ix env) li (if rung-ix -1 (local-windex mb ix))]
+    ;; the value, once
+    (w5-emit-as-boxed mb (call-arg node 2) env (w6-mt-host))
+    (vs.jit.wasm-builder/local-set mb t)
+    ;; a builder of no primitive kind whose length bounds the index
+    (w5-emit-acc-test mb lw)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 12)
+    (vs.jit.wasm-builder/i32-const mb 1) (vs.jit.wasm-builder/i32-sub mb)
+    (vs.jit.wasm-builder/i32-const mb 8) (vs.jit.wasm-builder/i32-ge-u mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (if rung-ix
+      (do (w5-emit-rung mb ix env 0xF2)
+          (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 28) (w5-op mb 0xad)
+          (w5-op mb 0x54)
+          (vs.jit.wasm-builder/if-result-i32 mb)
+          (w5-emit-rung mb ix env 0xF2) (w5-op mb 0xa7)
+          (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-lt-u mb)
+          (vs.jit.wasm-builder/wasm-buffer-else mb)
+          (vs.jit.wasm-builder/i32-const mb 0)
+          (vs.jit.wasm-builder/wasm-buffer-end mb))
+      (w5-emit-aidx-ok mb li lw))
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    ;; the row's own two calls: the store counted, then the slot written under THE STORE RULE
+    (w5-emit-dcall mb (wasm-intern-str "vs.core/rt-store!") (wu-fi-d0))
+    (vs.jit.wasm-builder/wasm-buffer-drop mb)
+    (vs.jit.wasm-builder/local-get mb lw)
+    (if rung-ix (do (w5-emit-rung mb ix env 0xF2) (w5-op mb 0xa7)) (vs.jit.wasm-builder/local-get mb li))
+    (vs.jit.wasm-builder/local-get mb t)
+    (w5-emit-dcall mb (wasm-intern-str "vs.core/rt-acc-set") (wu-fi-d3))
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    ;; the row by name
+    (vs.jit.wasm-builder/local-get mb lw)
+    (w5-emit-as-boxed mb ix env (w6-mt-host))
+    (vs.jit.wasm-builder/local-get mb t)
+    (w5-emit-dcall mb (-wcoff node) (wu-fi-d3))
     (vs.jit.wasm-builder/wasm-buffer-end mb)
     (w6-mt-host)))
 
@@ -6358,6 +6569,8 @@
                              (w5-mmap-store? node env) (w5-emit-mmap-store mb node env)   ;; L20 C5: a store arm inline (THE MEMORY ARMS INLINE)
                              (w5-mmap-load? mb node env) (w5-emit-mmap-load mb node env)   ;; L20 C5: a load arm in a boxed frame
                              (w5-field? mb node env) (w5-emit-field mb node env)   ;; L20 C4: a field read inline (THE FIELD READ INLINE)
+                             (w5-aget? mb node env) (w5-emit-aget mb node env)   ;; E15a: an array read inline (THE ARRAY READ / WRITE INLINE)
+                             (w5-aset? mb node env) (w5-emit-aset mb node env)   ;; E15a: an array write inline, the store rule rt-acc-set's
                              (w5-rung-boxed? node env) (w5-emit-rung-boxed mb node env)   ;; K8: a rung op where an offset is wanted — raw, its answer boxed once
                              :else (w5-emit-call-ah mb node env))   ;; the call (a self-call, b2: direct self-recursion → call 0, or a named call), its in-flight arguments held across it
       (= tn 0x4e494620)      (w5-emit-if-value mb node env)
@@ -10443,6 +10656,104 @@
 (defn w5-emit-sc-open [mb env li]                  ;; → the handle in local li
   (vs.jit.wasm-builder/wasm-buffer-call mb (w5-sc-fi-open env))
   (vs.jit.wasm-builder/local-set mb li))
+;; ── THE READ FLOOR AT THE SCOPE (tally.vs tl_floor_rel; 2026-11-23, CP18's speed gate: a mark per inline aget —
+;; rt-floor-mark -> tally_floor_mark, ~5 ns — cost +11% on an aget-only loop). A read must not pay for the release design,
+;; so the mark moves to the scope: a scope whose own region (its body, less the nested loops that certainly open scopes of
+;; their own, less fn literals — other frames) holds an `aget` opens through the row vs.core/rt-scope-open-mark (kernel
+;; tally_scope_open_mark: the open, and its depth marked) INSTEAD of r.so — the same one call, the mark folded in. An inline
+;; aget is emitted only inside a scope of its frame (w5-aget?: w5-sc-depth > 0), and the innermost such scope's region
+;; holds it, so its depth is marked before the read — the soundness the per-read mark had. A loop is CERTAIN to open when
+;; its inits or body hold a node w5-sc-pure? refuses in every env (w5-ci?: any call but a numeric or memory op, any node
+;; kind it does not list); else the walk goes into it (its reads may run at our depth). Over-marking costs nothing at run
+;; time (the open is one call either way) and only keeps a released value longer
+(defn w5-floor-row [] (wasm-intern-str "vs.core/rt-scope-open-mark"))
+(defn w5-mem-op? [node] (let [op (w5-rung-op node)] (or (and (>= op 40) (<= op 45)) (and (>= op 50) (<= op 55)))))
+(defn w5-any-n? [f pred n] (loop [i 0] (if (< i n) (if (pred (f i)) true (recur (inc i))) false)))
+(defn w5-ci? [node]                                      ;; certainly impure: w5-sc-pure? refuses it in every env
+  (if (nil? node)
+    false
+    (let [tn (ir-type-key node)]
+      (cond
+        (or (= tn 0x4e4c4954) (= tn 0x4e4c4f43)) false
+        (= tn 0x4e494620) (or (w5-ci? (ir-if-test node)) (w5-ci? (ir-if-then node)) (w5-ci? (ir-if-else node)))
+        (= tn 0x4e444f20) (w5-any-n? (fn [i] (forms-nth node i)) w5-ci? (forms-count node))
+        (= tn 0x4e43414c) (or (not (or (w5-sc-numeric-call? node) (w5-mem-op? node)))
+                              (w5-any-n? (fn [i] (call-arg node i)) w5-ci? (ir-call-argc node)))
+        (or (= tn 0x4e4c4554) (= tn 0x4e4c5020)) (or (w5-any-n? (fn [i] (bind-init node i)) w5-ci? (nbinds node))
+                                                    (w5-ci? (ir-body node)))
+        (= tn 0x4e524543) (w5-any-n? (fn [i] (w5-recur-arg node i)) w5-ci? (recur-argc node))
+        :else true))))
+;; a numeric consumer: its operands are read into a number and let go — + - * (two or more operands: a lone operand of + or
+;; * is answered as it is), the NUMERIC comparisons < > <= >= (w5-compare?), the bit ops, inc, dec, / (jit_wasm.vs
+;; w5-ah-numeric-callee?, whose callees hold no argument either). None dispatches to user code: = not= compare and
+;; identical? are not in the set (= on a deftype or record can run a user equiv / compareTo that does an aset — a release
+;; inside the window), so an aget they read marks its scope
+(defn w5-num-consumer? [node]
+  (let [nm (call-core-name node)]
+    (and (w5-ah-numeric-callee? node)
+         (or (>= (ir-call-argc node) 2) (not (or (= nm "+") (= nm "*")))))))
+(defn w5-rel-free? [node]                               ;; no release point inside: numeric ops, agets, locals, literals
+  (if (nil? node)
+    true
+    (let [tn (ir-type-key node)]
+      (cond
+        (or (= tn 0x4e4c4954) (= tn 0x4e4c4f43)) true
+        (= tn 0x4e494620) (and (w5-rel-free? (ir-if-test node)) (w5-rel-free? (ir-if-then node)) (w5-rel-free? (ir-if-else node)))
+        (= tn 0x4e43414c) (and (or (w5-ah-numeric-callee? node) (w5-aget-name? (uni-callee-name node)))
+                               (not (w5-any-n? (fn [i] (call-arg node i)) (fn [a] (not (w5-rel-free? a))) (ir-call-argc node))))
+        :else false))))
+;; the region HOLDS an aget's value past a point that may release it: an aget whose value is not consumed at once — bound
+;; by a let or a loop, a recur's operand, an argument of any call but a numeric consumer, or an operand of one with a
+;; release point evaluated after it (THE READ FLOOR's T3: a callee's store under its caller's uncounted read). Consumed
+;; (c true): a numeric consumer's operand with nothing but numeric ops and agets after it, an `if` test, a statement's
+;; value, an aget's index, the region's own value (its close keeps it in the parent scope, tally_scope_close)
+(defn w5-holds? [node c lh]
+  (if (nil? node)
+    false
+    (let [tn (ir-type-key node)]
+      (cond
+        (or (= tn 0x4e4c4954) (= tn 0x4e4c4f43)) false
+        (= tn 0x4e494620) (or (w5-holds? (ir-if-test node) true lh) (w5-holds? (ir-if-then node) c lh) (w5-holds? (ir-if-else node) c lh))
+        (= tn 0x4e444f20) (let [n (forms-count node)]
+                            (w5-any-n? (fn [i] i) (fn [i] (w5-holds? (forms-nth node i) (if (< i (- n 1)) true c) lh)) n))
+        (= tn 0x4e43414c)
+        (let [n (ir-call-argc node)]
+          (cond
+            (w5-aget-name? (uni-callee-name node)) (or (not c) (w5-any-n? (fn [i] (call-arg node i)) (fn [a] (w5-holds? a true lh)) n))
+            (w5-num-consumer? node)
+            (w5-any-n? (fn [i] i)
+                       (fn [i] (w5-holds? (call-arg node i)
+                                          (not (w5-any-n? (fn [j] (call-arg node (+ i 1 j))) (fn [a] (not (w5-rel-free? a))) (- n (+ i 1)))) lh))
+                       n)
+            :else (w5-any-n? (fn [i] (call-arg node i)) (fn [a] (w5-holds? a false lh)) n)))
+        (= tn 0x4e4c4554) (or (w5-any-n? (fn [i] (bind-init node i)) (fn [a] (w5-holds? a false lh)) (nbinds node)) (w5-holds? (ir-body node) c lh))
+        ;; a loop local is COUNTED in a frame that holds its loop locals (lh: leg r.hs, a tally hold — program_runtime.vs
+        ;; THE BINDING HOLD COUNTS — or the carry scope's keep; a scalar-typed slot holds a raw number): its init and a
+        ;; recur's operand are consumed there
+        (= tn 0x4e4c5020) (or (w5-any-n? (fn [i] (bind-init node i)) (fn [a] (w5-holds? a lh lh)) (nbinds node))   ;; inits run at our depth
+                              (and (not (w5-ci? node)) (w5-holds? (ir-body node) c lh)))                       ;; a body in a scope of its own: its own
+        (= tn 0x4e524543) (w5-any-n? (fn [i] (w5-recur-arg node i)) (fn [a] (w5-holds? a lh lh)) (recur-argc node))
+        ;; no inline read here: a var's root (IRSymRef, VarRef), a quote, a nested fn (its body opens its own scopes, each
+        ;; decided by its own w5-emit-sc-open-for). Was `:else true` with the arms below: the speed gate's probe marked its
+        ;; message loop for a `.charCodeAt` and its output loop for a var ref (MEASURED, F2 probe pair 843b03a1)
+        (or (= tn 0x4e53594d) (= tn 0x4e565246) (= tn 0x4e515420) (= tn 0x4e464e20)) false
+        ;; an interop is read like an aget (a field may be a store-ruled slot): held unless consumed, its operands held
+        (= tn 0x4e494e54) (or (not c) (w5-holds-kids? node tn lh))
+        :else (w5-holds-kids? node tn lh)))))
+;; any child of a node w5-holds? has no arm for holds an aget's value: each is an operand the node may keep (c false)
+(defn w5-holds-kids? [node tk lh]
+  (or (w5-any-n? (fn [i] (ir-get node (w7i-node-ref tk i))) (fn [k] (w5-holds? k false lh)) (w7i-node-ref-count tk))
+      (w5-any-n? (fn [i] (ir-get node (w7i-seq-ref tk i)))
+                 (fn [s] (and (not (nil? s)) (w5-any-n? (fn [j] (ir-nth s j)) (fn [k] (w5-holds? k false lh)) (ir-count s))))
+                 (w7i-seq-ref-count tk))))
+(defn w5-scope-reads? [node lh] (w5-holds? node true lh))      ;; the region marks its scope when an aget's value may be held
+(defn w5-sc-open-mark? [mb env body]
+  (and (not (nil? body)) (>= (numbox-scratch mb) 0) (>= (w5-floor-row) 0) (w5-scope-reads? body (>= (w5-hold-fi env) 0))))
+(defn w5-emit-sc-open-for [mb env li body]         ;; → the handle in local li; a region that reads opens marking
+  (if (w5-sc-open-mark? mb env body)
+    (w5-emit-dcall mb (w5-floor-row) (wu-fi-d0))
+    (vs.jit.wasm-builder/wasm-buffer-call mb (w5-sc-fi-open env)))
+  (vs.jit.wasm-builder/local-set mb li))
 (defn w5-emit-sc-close-pass [mb env li]            ;; v on the stack → v, the scope in li closed (v kept into its parent)
   (vs.jit.wasm-builder/local-get mb li)
   (vs.jit.wasm-builder/wasm-buffer-call mb (w5-sc-fi-close env)))
@@ -10515,7 +10826,7 @@
   (let [nb (nbinds node)
         sc (w5-sc-open? mb node env)                                   ;; L24: this let opens a scope (not elided)
         d0 (w5-sc-depth env)
-        env (if sc (do (w5-emit-sc-open mb env (+ (w5-sc-base mb env) d0)) (w5-sc-open-env env)) env)]
+        env (if sc (do (w5-emit-sc-open-for mb env (+ (w5-sc-base mb env) d0) node) (w5-sc-open-env env)) env)]
     (loop [i 0 e env held (-vempty)]
       (if (< i nb)
         (let [slot (ir-bind-slot node i) init (bind-init node i)
@@ -10576,7 +10887,7 @@
         :ok))
     ;; L24 K7: the carry scope opens at the loop's depth, each carried local kept at its slot
     (when cx
-      (w5-emit-sc-open mb env (+ (w5-sc-base mb env) d0))
+      (w5-emit-sc-open-for mb env (+ (w5-sc-base mb env) d0) (ir-body node))
       (w5-emit-cx-keep-ps mb env (+ (w5-sc-base mb env) d0) slots ps))
     (w5-loop-open mb (w6-valtype rmt))             ;; loop (result rmt) — w6-valtype maps an offset/FLOAT-box rmt → i32; identity for scalars
     ;; L24: the ITERATION's scope opens at the loop head (re-entered by every recur's br), one above the carry scope when
@@ -10584,7 +10895,7 @@
     (let [envi (if cx (w5-sc-open-env env) env)
           sc (w5-sc-open-loop? mb node envi)                   ;; VS_RUNG=why names a rung loop that still opens
           d1 (w5-sc-depth envi)]
-      (when sc (w5-emit-sc-open mb env (+ (w5-sc-base mb env) d1)))
+      (when sc (w5-emit-sc-open-for mb env (+ (w5-sc-base mb env) d1) (ir-body node)))
       ;; the body's env: the loop's depth and a mark on each held loop local (a leaf releases them, a recur replaces them)
       ;; — or, when the loop carries, the carry scope's depth and each carried local's keep index
       (w5-emit-tail mb (ir-body node)
@@ -10635,7 +10946,7 @@
       (let [nb (nbinds node)
             lid (w5-hold-loop-id env)
             sc (w5-sc-open? mb node env)                                 ;; L24: a tail let opens; a leaf or a recur closes it
-            env (if sc (do (w5-emit-sc-open mb env (+ (w5-sc-base mb env) (w5-sc-depth env))) (w5-sc-open-env env)) env)
+            env (if sc (do (w5-emit-sc-open-for mb env (+ (w5-sc-base mb env) (w5-sc-depth env)) node) (w5-sc-open-env env)) env)
             e2 (loop [i 0 e env]
                  (if (< i nb)
                    (let [slot (ir-bind-slot node i) init (bind-init node i)

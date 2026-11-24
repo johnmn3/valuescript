@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.source/IFieldSource--vs-fn
 source vendor/eve/src/eve/flat/source.cljc
 span sha256:160e296de1676c87d712c1c003a04981ae60901ec15d70e1321adfca8f36cfa5 453
-order 1008760
+order 1008769
 module fn fn.wasm sha256:d4681de8ceed586b5e55540d03c7fae1da6ef3194775fe7702c2c63703e63fe0 5403 kind=1 arity=66
 leaf fn 0 "eve.flat.source/IFieldSource"
 leaf fn 1 "lookup-value"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

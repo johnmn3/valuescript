@@ -3,7 +3,7 @@ name eve.slab-io/bytes-equal-at?
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:889d8fb11fbbd4aa4920125aa26dda947d2a2e03e83f3ab464266f46385da219 432
 module meta meta.wasm sha256:8fc38f640d7a09423223240df96abf317b65cffdfcd6249b41eb4fad4fa7f53c 842 kind=0
-module fn fn.wasm sha256:bf03d82ea0e714d689afb4d3813439a79289dcffebd6788b1e2090ae92a7b6c8 4082 kind=1 arity=68
+module fn fn.wasm sha256:058b09e3c8363461c5f8ef84c749662c47aa4498bfb330769c3446b51b93596e 5509 kind=1 arity=68
 leaf meta 0 "eve.slab-io/bytes-equal-at?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,15 +31,13 @@ leaf fn 4 "alength"
 leaf fn 5 "vs.core/num-ge"
 leaf fn 6 "mmap/u8"
 leaf fn 7 "aget"
-leaf fn 8 "vs.core/num-band"
-leaf fn 9 "vs.core/num-equals"
-leaf fn 10 "vs.core/num-inc"
-leaf fn 11 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 12 "=="
-leaf fn 13 "vs.core/num-not-equals"
-leaf fn 14 "vs.core/num-ushr"
-leaf fn 15 "mmap/i32"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 11 "=="
+leaf fn 12 "vs.core/num-not-equals"
+leaf fn 13 "mmap/i32"
 inline eve.encoding/bytes=
 inline eve.slab-io/addr
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

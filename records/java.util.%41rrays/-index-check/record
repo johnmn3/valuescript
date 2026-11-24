@@ -2,12 +2,12 @@ vs-record 1
 name java.util.Arrays/-index-check
 source src/java/util/Arrays.vs
 span sha256:9456238ab95091781726f4ba54849a9e91f3d5451535f4e378321c923559c4e6 256
-order 1007119
+order 1007128
 module fn fn.wasm sha256:cb5a85f0696d0b30f4e4c9cdcf963211fb1999de957841d71e18e79495477185 805 kind=1 arity=66
 module clo-97ce7304949c93d2 clo-97ce7304949c93d2.wasm sha256:bc118f4be1bdcb14ff342b257f603622c87b8cedefdd7e52118e2efbd4af32ad 364 kind=1 cid=clo-97ce7304949c93d2 capc=0 argc=1 arity=65
 module clo-75142ed5b1f9b62f clo-75142ed5b1f9b62f.wasm sha256:d2c28fb66690218010936500aedb9759503be914ee77b222e1afd3843dd4e0cb 390 kind=1 cid=clo-75142ed5b1f9b62f capc=0 argc=1 arity=65
 module clo-6d144c9120a94535 clo-6d144c9120a94535.wasm sha256:531315ba977aa0635af9d87831b10b0c56b8ca2491f29122269e5be8243a8c95 887 kind=1 cid=clo-6d144c9120a94535 capc=0 argc=2 arity=66
-module clo-681f1a647c939940 clo-681f1a647c939940.wasm sha256:8a5120125e0f3f15a1997e4f2b23dbe4d9495bac0bb0e455ef3d4c9809ba9d7a 1528 kind=1 cid=clo-681f1a647c939940 capc=0 argc=3 arity=67
+module clo-681f1a647c939940 clo-681f1a647c939940.wasm sha256:8934d2047c71b8612c06c47c1a4190c22c9d0b487fc4af43c8f260edeb0aa485 1757 kind=1 cid=clo-681f1a647c939940 capc=0 argc=3 arity=67
 module clo-3a1545fd90bd52f5 clo-3a1545fd90bd52f5.wasm sha256:f7b6694d270ea53040f212a69db223726cc825d53db014782aa3a94a0fc972ad 1777 kind=1 cid=clo-3a1545fd90bd52f5 capc=0 argc=2 arity=66
 module clo-a6e69f65f89cde22 clo-a6e69f65f89cde22.wasm sha256:c80847395d9b5257a6ef84f0ed336413a1a865622f89a8fa4dc40e16dff96023 1747 kind=1 cid=clo-a6e69f65f89cde22 capc=0 argc=2 arity=66
 module clo-57b40e697a53af6c clo-57b40e697a53af6c.wasm sha256:d4d5d73d554a28460fdfa4d1b747beb73188ecab6b49d00b3c2eb3f693a1bf54 362 kind=1 cid=clo-57b40e697a53af6c capc=0 argc=1 arity=65
@@ -75,7 +75,9 @@ leaf clo-681f1a647c939940 17 "vs.core/rt-acc?"
 leaf clo-681f1a647c939940 18 "true?"
 leaf clo-681f1a647c939940 19 "java.lang.UnsupportedOperationException"
 leaf clo-681f1a647c939940 20 "a ValueScript vector is immutable: make the array with int-array / long-array / double-array / make-array"
-leaf clo-681f1a647c939940 21 "aset"
+leaf clo-681f1a647c939940 21 "vs.core/rt-store!"
+leaf clo-681f1a647c939940 22 "vs.core/rt-acc-set"
+leaf clo-681f1a647c939940 23 "aset"
 leaf clo-3a1545fd90bd52f5 0 "\x02:array"
 leaf clo-3a1545fd90bd52f5 1 "get"
 leaf clo-3a1545fd90bd52f5 2 "vec"
@@ -215,4 +217,4 @@ leaf clo-f56d65a66d05d003 3 "\x02:cause"
 leaf clo-f56d65a66d05d003 4 "vs.core/rt-kvmap-own"
 leaf clo-f56d65a66d05d003 5 "throw-error"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
