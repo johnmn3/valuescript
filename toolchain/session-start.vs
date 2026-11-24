@@ -36,7 +36,9 @@
    <root>/vs/records) · --ns <ns> (repeatable) · --cache <dir> (else VS_SESSION_CACHE, XDG_CACHE_HOME/vs-session,
    HOME/.cache/vs-session) · --work <dir> (else <cache>/work/work-<ms>) · --keep-work · --word <w> (repeatable: a
    posture word of the session) · --wt <words> (wasmtime flags) · --no-cwasm (the builder's .wasm, no image) ·
-   --quiet. <root> is the layout root holding vs/ (session-start.py's REPO). The work dir is removed unless --work or
+   --aot <vs-aot> (THE SESSION on the native launcher instead of wasmtime: `<vs-aot> --dir <work>::/ <builder> session
+   [--word…] session.vs`, the builder's native object found or built by vs-aot's cache law; no precompiled image, no
+   --wt; BUILD-CUTOVER §5 C4) · --quiet. <root> is the layout root holding vs/ (session-start.py's REPO). The work dir is removed unless --work or
    --keep-work keeps it.
 
    Exit 0 · 1 refused (the reason on stderr), the records check stale or the session's exit not 0 (serve: the session's
@@ -54,9 +56,9 @@
   [code & xs]
   (throw (ex-info (apply str xs) {:exit code})))
 
-(defn- usage [] (die 2 "usage: session-start --root <dir> [--builder w] [--records d] [--ns n]… [--cache d] [--work d] [--keep-work] [--word w]… [--wt words] [--no-cwasm] [--quiet] prepare | harvest <path>=<logical>… | exec <cmd>… | serve"))
+(defn- usage [] (die 2 "usage: session-start --root <dir> [--builder w] [--records d] [--ns n]… [--cache d] [--work d] [--keep-work] [--word w]… [--wt words] [--no-cwasm] [--aot vs-aot] [--quiet] prepare | harvest <path>=<logical>… | exec <cmd>… | serve"))
 
-(def value-opts #{"root" "builder" "records" "ns" "cache" "work" "word" "wt"})
+(def value-opts #{"root" "builder" "records" "ns" "cache" "work" "word" "wt" "aot"})
 
 (def flag-opts #{"no-cwasm" "keep-work" "quiet"})
 
@@ -106,6 +108,7 @@
      :wt (or (get o "wt") "")
      :word (or (get o "word") [])
      :no-cwasm (get o "no-cwasm")
+     :aot (get o "aot")
      :quiet (get o "quiet")}))
 
 (def wflags ["-W" "exceptions=y" "-W" "shared-memory=y" "-W" "threads=y" "-W" "max-wasm-stack=67108864"])
@@ -145,7 +148,7 @@
    (vs.toolchain.image lookup); absent, made here once (image make!) and looked up again; refused or unbuildable, the
    builder's .wasm with the refusal. --no-cwasm: the .wasm, nothing looked up"
   [c]
-  (if (:no-cwasm c)
+  (if (or (:no-cwasm c) (:aot c))
     [(:builder c) false nil]
     (let [b (:builder c) r (image/lookup b)]
       (case (:rc r)
@@ -159,10 +162,13 @@
 
 (defn- session-argv
   "session-start.py start_session's command: wasmtime run <flags> [--allow-precompiled] --dir <work>::/ [--wt]
-   <builder or image> session [--word…] session.vs"
+   <builder or image> session [--word…] session.vs — under --aot the native launcher's: <vs-aot> --dir <work>::/
+   <builder> session [--word…] session.vs"
   [c work builder-path]
-  (vec (concat [(find-wasmtime) "run"] wflags (if (not= builder-path (:builder c)) ["--allow-precompiled"] [])
-               ["--dir" (str work "::/")] (words (:wt c)) [builder-path "session"] (:word c) ["session.vs"])))
+  (if-let [aot (:aot c)]
+    (vec (concat [aot "--dir" (str work "::/") builder-path "session"] (:word c) ["session.vs"]))
+    (vec (concat [(find-wasmtime) "run"] wflags (if (not= builder-path (:builder c)) ["--allow-precompiled"] [])
+               ["--dir" (str work "::/")] (words (:wt c)) [builder-path "session"] (:word c) ["session.vs"]))))
 
 (defn- run-session!
   "THE SESSION run once over a whole request stream (no interleaving): stdin the stream, stdout into <work>/session.out,

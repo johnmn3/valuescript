@@ -35,8 +35,10 @@ IMG="$(cd "$(dirname "${1:?usage: fast-loop <dev-image.wasm> [<work-dir>]}")" &&
 [ -s "$IMG" ] || { echo "fast-loop: no dev image $IMG" >&2; exit 2; }
 [ -s "${IMG%.wasm}.symtab" ] || { echo "fast-loop: no ${IMG%.wasm}.symtab beside the dev image" >&2; exit 2; }
 W="${2:-$VS/.work/fast-loop}"; mkdir -p "$W"; W="$(cd "$W" && pwd)"
-EMBED="$VS/term/hosts/c/vs-embed"
-bash "$VS/term/hosts/c/build" --if-stale >&2 || { echo "fast-loop: vs-embed did not build" >&2; exit 2; }
+# VS_EMBED names another embedder of vs-embed's argv — the native one, spike/chicory-selfhost/aot/out/vs-embed-native
+# (BUILD-CUTOVER §5 C4: the same receipt on both embedders over one dev image); unset, vs-embed, built when stale
+EMBED="${VS_EMBED:-$VS/term/hosts/c/vs-embed}"
+[ -n "${VS_EMBED:-}" ] || bash "$VS/term/hosts/c/build" --if-stale >&2 || { echo "fast-loop: vs-embed did not build" >&2; exit 2; }
 SES="$W/ses"; rm -rf "$SES"; mkdir -p "$SES"; : > "$W/rows"; : > "$W/err"
 et() { TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET'; }
 # the shipped text of a defn, by its first line in its file (the receipt edits that text, so it must still be there)

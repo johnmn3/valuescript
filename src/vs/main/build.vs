@@ -16,10 +16,11 @@
 ;; computation is VS here: sha256sum (vs.crypto), cksum (the prelude's key: sha256 here), mktemp / cp / mv / rm / cat /
 ;; wc (the WASI arms, vs.main.fs), the awk and grep scans, scripts/core-modules.
 ;;
-;; Not served (named, exit 69): a source THE MACRO ROUTE sends to THE SESSION (it or a library spells a defmacro: the
-;; session compile runs vs-embed over a :redef dev image linked by the Python toolchain — waits on C4, records loaded
-;; natively) and a program THE SERVED STREAM would serve (its chain reaches the vendored eve: the stream is minted and
-;; joined by toolchain/served-stream, Python). THE LIBRARY STREAM is served and minted here, its bookkeeping
+;; A source THE MACRO ROUTE sends to THE SESSION (it or a library spells a defmacro) compiles in THE SESSION on the
+;; native embedder (vs-embed-native, `--exec-load abi`, over the box's `:redef` dev image: compile-session, BUILD-CUTOVER
+;; §5 C4); the image is found as the bash finds it, never linked here (the bash's link of an absent one is Python's).
+;; Not served (named, exit 69): a program THE SERVED STREAM would serve (its chain reaches the vendored eve: the stream
+;; is minted and joined by toolchain/served-stream, Python). THE LIBRARY STREAM is served and minted here, its bookkeeping
 ;; vs.toolchain.served's in-process (lib-mint, join: served-stream's verbs, byte-identical to the Python).
 ;; A user namespace (Clojure's model); text is read by byte through .charCodeAt, .-length and .slice.
 
@@ -928,6 +929,229 @@
                    (catch :default _ false))
       (die "compile: cannot join the library stream with the program's runs" 1))))
 
+;; ── THE MACRO ROUTE: THE SESSION AS THE COMPILE (session_route, macro_image, compile_session) ────────────────────────
+;; A source that defines a user macro compiles in THE SESSION: the builder's session over a `:redef` dev image, in THE
+;; MACROS POSTURE (boot.vs `session lazy macros <name>`: each defmacro loaded into the running image before the forms
+;; after it, every other form emitted as a compile emits it), `load` → `emit` → `dump`, and the dump linked by the
+;; compile's own link (link-stream). The bash runs it on vs-embed (wasmtime); here on the native embedder,
+;; vs-embed-native (spike/chicory-selfhost/aot: the same protocol, the image and each loaded record native objects —
+;; BUILD-CUTOVER §5 C4). VS_EMBED names another embedder of the same argv (vs-embed itself, for an A/B).
+
+(defn records-tree-id
+  "`git -C <vsroot> rev-parse HEAD:records`, its first 16 hex (nil when git answers none) — the records tree a box's
+   dev image is linked from, part of its name (macro_image)."
+  [ctx]
+  (memo ctx [:records-tree-id]
+        (fn []
+          (let [r (h/proc-run ["git" "-C" (:vsroot ctx) "rev-parse" "HEAD:records"] {:out :capture :err :null :in :null})
+                t (str/trim (or (:out r) ""))]
+            (when (and (= 0 (:exit r)) (>= (.-length t) 16)) (.slice t 0 16))))))
+
+(defn session-image-box
+  "This box's dev image directory, as the bash names it: <cache>/vs-hosts/dev-image/<the artifact's sha16>-<the records
+   tree's id16, or norev>."
+  [ctx]
+  (str (cache-home ctx) "/vs-hosts/dev-image/" (.slice (file-sha ctx (artifact ctx)) 0 16) "-" (or (records-tree-id ctx) "norev")))
+
+(defn session-image
+  "macro_image: the image THE SESSION of a compile runs in — VS_CLI_SESSION_IMAGE when set; else the one landed beside
+   the pair, <pair dir>/valuescript-dev.wasm with its .symtab; else this box's (session-image-box)/byform.wasm with its
+   .symtab. nil when there is none. Not made here: the bash links an absent one once (records.py linkstream +
+   byform-link under :redef, Python and bash); the native front names it absent (compile-session, exit 3)."
+  [ctx]
+  (or (env ctx "VS_CLI_SESSION_IMAGE")
+      (let [d (str (fs/dirname (artifact ctx)) "/valuescript-dev.wasm")]
+        (when (and (fs/file? (path ctx d)) (fs/file? (path ctx (str (.slice d 0 (- (.-length d) 5)) ".symtab")))) d))
+      (let [c (session-image-box ctx)]
+        (when (and (fs/file? (str c "/byform.wasm")) (fs/file? (str c "/byform.symtab"))) (str c "/byform.wasm")))))
+
+(defn session-image-id
+  "_session_image_id (scripts/mesh-fast): the session image's identity in a compile-cache key — image:<path>,
+   landed:<sha16>, or dev:<artifact sha16>-<records tree id16>."
+  [ctx]
+  (if-let [v (env ctx "VS_CLI_SESSION_IMAGE")]
+    (str "image:" v)
+    (let [d (str (fs/dirname (artifact ctx)) "/valuescript-dev.wasm")]
+      (if (fs/file? (path ctx d))
+        (str "landed:" (.slice (file-sha ctx d) 0 16))
+        (str "dev:" (.slice (file-sha ctx (artifact ctx)) 0 16) "-" (or (records-tree-id ctx) ""))))))
+
+(defn session-route?
+  "session_route: does this compile take THE SESSION — VS_CLI_COMPILE=windowed never; VS_CLI_HOST=embed with
+   VS_CLI_COMPILE=session always; an eve macro expanded (VS_EVE_STREAM_SESSION with VS_EVE_STREAM_USE); else THE MACRO
+   ROUTE's test (macro-source?)."
+  [ctx file]
+  (cond (= "windowed" (env ctx "VS_CLI_COMPILE")) false
+        (and (= "embed" (env ctx "VS_CLI_HOST")) (= "session" (env ctx "VS_CLI_COMPILE"))) true
+        (and (env ctx "VS_EVE_STREAM_SESSION") (env ctx "VS_EVE_STREAM_USE")) true
+        :else (macro-source? ctx file)))
+
+(defn embedder
+  "THE SESSION's embedder: VS_EMBED, else vs-embed-native beside the native launcher."
+  [ctx]
+  (or (env ctx "VS_EMBED") (str (fs/dirname (aot ctx)) "/vs-embed-native")))
+
+(defn- uleb
+  "[value next-position] of the unsigned LEB128 at byte `p` of `s`"
+  [s p]
+  (loop [p p r 0 m 1]
+    (let [b (.charCodeAt s p) r (+ r (* (rem b 128) m))]
+      (if (< b 128) [r (inc p)] (recur (inc p) r (* m 128))))))
+
+(defn- uleb-skip [s p n] (loop [i 0 p p] (if (< i n) (recur (inc i) (second (uleb s p))) p)))
+
+(defn session-moves
+  "The walk of scripts/vs-session-renumber over a session dump's bytes, with pairlink's grammar: a session dump is a
+   delta-flavored record stream (boot.vs $pairlink) — a tag-5 row sets the module base (base = value - k, k counting
+   tag-1 records) and each tag-1 record's module file is m<base+k>.wasm in the session dir. {:moves [[j src modlen] …]
+   :base b} — record j's module is m<src>.wasm, `modlen` bytes — or {:err why} for a multi-run stream or an unknown tag."
+  [data]
+  (let [n (.-length data)]
+    (loop [pos 0 k 0 base 0 mv []]
+      (if (>= pos n)
+        {:moves mv :base base}
+        (let [[tag pos] (uleb data pos)]
+          (cond
+            (= tag 0) (if (not= pos n) {:err "multi-run stream — out of scope"} (recur pos k base mv))
+            (or (= tag 2) (= tag 3))
+            (let [[cnt pos] (uleb data pos)
+                  pos (loop [i 0 pos pos]
+                        (if (< i cnt)
+                          (let [[nl pos] (uleb data pos)] (recur (inc i) (uleb-skip data (+ pos nl) 2)))
+                          pos))]
+              (recur pos k base mv))
+            (= tag 5) (let [[v pos] (uleb data pos)] (recur pos k (- v k) mv))
+            (or (= tag 6) (= tag 7))
+            (let [[cnt pos] (uleb data pos)] (recur (uleb-skip data pos (* cnt (if (= tag 7) 2 1))) k base mv))
+            (= tag 1)
+            (let [pos (uleb-skip data pos 2)
+                  [nl pos] (uleb data pos)
+                  [nleaf pos] (uleb data (+ pos nl))
+                  pos (loop [i 0 pos pos]
+                        (if (< i nleaf)
+                          (let [[ln pos] (uleb data (uleb-skip data pos 1))] (recur (inc i) (+ pos ln)))
+                          pos))
+                  [modlen pos] (uleb data pos)]
+              (recur pos (inc k) base (conj mv [k (+ base k) modlen])))
+            :else {:err (str "unknown tag " tag)}))))))
+
+(defn session-renumber
+  "scripts/vs-session-renumber, ported (its Python, 72 lines): link-stream's program link reads a run's modules
+   positionally (m<k>.wasm), a session dump names each record's module by its base (session-moves), so each record's
+   module is copied to its program position m<j>.wasm; the stream's bytes untouched. Refused, named: what session-moves
+   refuses, a module file missing or sized differently from its record. On stderr `vs-session-renumber: <n> records
+   renumbered (base <b>)`, as the Python's; true, or false with the reason on stderr."
+  [ctx rec ses]
+  (let [walk (session-moves (or (fs/read-text rec) ""))
+        bad (fn [msg] (errln! ctx (str "vs-session-renumber: " msg)) false)]
+    (if-let [e (:err walk)]
+      (bad e)
+      (let [moves (:moves walk)
+            miss (some (fn [[j src modlen]]
+                         (let [sp (str ses "/m" src ".wasm") sz (fs/size sp)]
+                           (cond (not (fs/file? sp)) (str "record " j ": module " sp " missing")
+                                 (not= sz modlen) (str "record " j ": m" src ".wasm is " sz " B, record says " modlen))))
+                       moves)]
+        (if miss
+          (bad miss)
+          (do (doseq [[j src] moves] (fs/copy-file (str ses "/m" src ".wasm") (str ses "/.renum-" j ".wasm")))
+              (doseq [[j] moves] (fs/rename (str ses "/.renum-" j ".wasm") (str ses "/m" j ".wasm")))
+              (errln! ctx (str "vs-session-renumber: " (count moves) " records renumbered (base " (:base walk) ")"))
+              true))))))
+
+(defn- session-rows!
+  "THE SESSION run once over the request stream: stdin the stream, stdout read as it comes, stderr into `errf`. THE
+   FIRST E ROW ENDS THE SESSION, as the bash's watch ends it (an E row of any stage fails the compile; MEASURED before in
+   the bash, CP18 2026-11-23: an eve `inst` E row left the prelude's `load` unanswered and every eve test walled at its
+   bound). {:exit rc :rows the stdout text}"
+  [argv stream errf]
+  (let [ph (h/proc-open argv {:in :pipe :out :pipe :err :file :err-file errf})]
+    (h/net-write (:in ph) stream :text)
+    (h/net-close (:in ph))
+    (loop [buf "" killed false]
+      (let [chunk (h/net-read (:out ph) 65536 :text)]
+        (if (nil? chunk)
+          (do (h/net-close (:out ph))
+              {:exit (:exit (h/proc-wait (:id ph))) :rows buf})
+          (let [buf (str buf chunk)
+                e? (and (not killed) (or (str/starts-with? buf "E ") (str/includes? buf "\nE ")))]
+            (when e? (h/proc-kill (:id ph) nil))
+            (recur buf (or killed e?))))))))
+
+(defn compile-session
+  "compile_session: THE SESSION AS THE COMPILE of the scratch copy `src` — staged in <lk>/r0 as <stem>.vs with the
+   composed prelude (compose's pre.vs, staged WHOLE as vs-session-pre.vs: EVE-IN-LANDING-PLAN D13), the session run as
+   `<embedder> --exec-load abi --dir <lk>/r0::/ <image> session lazy macros <stem>.vs` over [inst eve.vsrb] [load
+   vs-session-pre.vs] load <stem>.vs · emit · dump · quit. Its success read from the session's own replies (a D 1 row,
+   a D 3 row, p.rec written, no E row and no X row of stages 0-3 on either stream — the `quit` after a whole dump traps
+   `unreachable`, rc 134, the teardown's); its dump renumbered (session-renumber), linked over the core (link-stream),
+   its source map attached (r0's marks, the prelude's piece map), <stem>.wasm and <stem>.names beside `src`. The rc;
+   VS_SESSION_KEEP=1 keeps the scratch dir and names it, VS_SESSION_DUMP_TO moves the session dir there instead of
+   linking (THE SERVED STREAM's mint). Named, as the bash's: a compile's foreign --dirs are not preopened here."
+  [ctx src]
+  (let [base (fs/basename src)
+        stem (fs/stem base)
+        dir (fs/dirname src)
+        lk (or (fs/temp-dir (tmpdir ctx) "vs-session-compile") (die "compile: no scratch directory" 1))
+        ses (str lk "/r0")
+        done (fn [] (if (= "1" (env ctx "VS_SESSION_KEEP")) (errln! ctx (str "vs: compile: session: kept " lk)) (fs/rm-rf lk)))
+        _ (when-not (and (fs/mkdirs ses) (fs/copy-file src (str ses "/" stem ".vs"))) (die (str "compile: cannot stage " src) 1))
+        comp (compose ctx src)
+        pre (:pre comp)
+        pl (when (and pre (fs/file? pre))
+             (when-not (fs/copy-file pre (str ses "/vs-session-pre.vs")) (die (str "compile: cannot stage " pre) 1))
+             "vs-session-pre.vs")
+        img (or (session-image ctx)
+                (do (done)
+                    (die (str "compile: no macro image for THE SESSION: a user macro needs a `:redef` link of the records tree"
+                              " (VS_CLI_SESSION_IMAGE, or valuescript-dev.wasm beside the pair, or " (session-image-box ctx)
+                              "/byform.wasm); the native front does not link one") 3)))
+        _ (when-not (fs/file? (path ctx img)) (done) (die (str "VS_CLI_SESSION_IMAGE: no such image: " img) 3))
+        eve (env ctx "VS_EVE_STREAM_USE")
+        ib (when (and eve (fs/size (str eve "/eve.vsrb")) (pos? (fs/size (str eve "/eve.vsrb"))))
+             (when-not (fs/copy-file (str eve "/eve.vsrb") (str ses "/eve.vsrb")) (die "compile: cannot stage eve's bundle" 1))
+             "eve.vsrb")
+        rq (fn [op id t] (str op " " id " " (.-length t) "\n" t))
+        stream (str (if ib (rq "inst" 6 ib) "") (if pl (rq "load" 5 pl) "") (rq "load" 1 (str stem ".vs"))
+                    (rq "emit" 2 "") (rq "dump" 3 "") (rq "quit" 4 ""))
+        errf (str lk "/err")
+        r (session-rows! [(embedder ctx) "--exec-load" "abi" "--dir" (str ses "::/") (path ctx img) "session" "lazy" "macros" (str stem ".vs")]
+                         stream errf)
+        rows (lines-of (:rows r))
+        erows (lines-of (or (fs/read-text errf) ""))
+        rec (str ses "/p.rec")
+        has? (fn [ls re] (some (fn [l] (re-find re l)) ls))
+        ok (and (has? rows #"^D 1 ") (has? rows #"^D 3 ") (fs/file? rec) (not (has? (concat rows erows) #"^(E |X [0-3] )")))]
+    (fs/write-file (str lk "/rows") (:rows r))
+    (if-not ok
+      (do (when-not (fs/file? rec)
+            (errln! ctx (str "vs: session compile of " src " produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)")))
+          (err! ctx (render-lines (map (fn [l] (str "vs: compile: session: E row fails the compile: " l))
+                                       (filter (fn [l] (str/starts-with? l "E ")) (concat rows erows)))))
+          (err! ctx (render-lines (filter (fn [l] (re-find #"^(V|E|X|D) " l)) rows)))
+          (err! ctx (render-lines (remove (fn [l] (str/starts-with? l "W ")) erows)))
+          (done)
+          1)
+      (if-let [to (env ctx "VS_SESSION_DUMP_TO")]
+        (do (when-let [m (env ctx "VS_SESSION_DUMP_MAP")]
+              (when (and pre (fs/file? (str (.slice pre 0 (- (.-length pre) 3)) ".map")))
+                (fs/copy-file (str (.slice pre 0 (- (.-length pre) 3)) ".map") m)))
+            (let [moved (fs/rename ses to)] (done) (if moved 0 1)))
+        (let [rc (cond
+                   (not (fs/copy-file rec (str lk "/" stem ".rec"))) 1
+                   (not (session-renumber ctx (str lk "/" stem ".rec") ses)) 1
+                   eve (link-stream (assoc-in ctx [:env "VS_SOURCEMAP"] "0") lk stem)
+                   :else (let [rc (link-stream ctx lk stem)]
+                           (cond (not= rc 0) rc
+                                 (not (fs/file? (str lk "/" stem ".wasm"))) rc
+                                 (not (attach-sourcemap ctx lk stem src pre nil)) 1
+                                 :else 0)))]
+          (when (and (= rc 0) (fs/file? (str lk "/" stem ".wasm")))
+            (when (fs/file? (str lk "/" stem ".names")) (fs/rename (str lk "/" stem ".names") (str dir "/" stem ".names")))
+            (fs/rename (str lk "/" stem ".wasm") (str dir "/" stem ".wasm")))
+          (done)
+          rc)))))
+
 ;; ── THE WINDOWED COMPILE (compile_windowed) ──────────────────────────────────────────────────────────────────────────
 
 (defn- numeric-lines [s] (filter (fn [l] (re-matches #"[0-9]+" l)) (lines-of s)))
@@ -963,10 +1187,10 @@
           (recur todo (dissoc running (:id r))))
         :else nil))))
 
-(defn compile-windowed
-  "compile_windowed: THE WINDOWED COMPILE of the source `file` (a scratch copy) — `single` one window over the whole
-   file, linked over the core (THE MINIMAL CORE) — writing <stem>.wasm and <stem>.names beside it; the receipts on
-   stdout and stderr as the in-process compile prints them; the rc."
+(defn- compile-windowed*
+  "compile_windowed's windows: THE WINDOWED COMPILE of the source `file` (a scratch copy) — `single` one window over
+   the whole file, linked over the core (THE MINIMAL CORE) — writing <stem>.wasm and <stem>.names beside it; the
+   receipts on stdout and stderr as the in-process compile prints them; the rc."
   [ctx file single]
   (let [dir (fs/dirname file) base (fs/basename file)
         stem (fs/stem base)
@@ -1068,6 +1292,12 @@
                       (cleanup)
                       0)))))))))
 
+(defn compile-windowed
+  "compile_windowed: a source THE MACRO ROUTE sends to THE SESSION (session-route?) compiles there (compile-session);
+   every other one in THE WINDOWED COMPILE's windows (compile-windowed*). The rc."
+  [ctx file single]
+  (if (session-route? ctx file) (compile-session ctx file) (compile-windowed* ctx file single)))
+
 (defn parse-double*
   "awk's numeric reading of a field: its leading number, 0 when none."
   [s]
@@ -1127,8 +1357,6 @@
     (cond
       (served-stream-reached? ctx src)
       (die "compile: this program composes the vendored eve, which THE SERVED STREAM serves (toolchain/served-stream, Python): not served by the native front — waits on the stream's port (BUILD-CUTOVER §5a group 3)" 69)
-      (macro-source? ctx src)
-      (die "compile: this program defines a macro, which compiles in THE SESSION (vs-embed over a :redef dev image): not served by the native front — waits on C4, records loaded natively (BUILD-CUTOVER §5 C4)" 69)
       :else
       (or (missing-ns-row ctx src)
           (let [comp (compose ctx src)
@@ -1181,6 +1409,8 @@
           (if (:pre-text comp) (str "prelude\n" (sha256-hex (:pre-text comp)) "  -\n") "")
           (if repl? (str "repl-libs\n" (str/join (map (fn [l] (sha-line ctx l)) (conj (c/lib-chain ctx (str v "/src/vs/repl/embed.vs")) (str v "/src/vs/repl/embed.vs"))))) "")
           "builder\n" (sha-line ctx (artifact ctx))
+          ;; a program THE SESSION compiles is compiled by the session image's analyzer: its identity is in the key
+          (if (session-route? ctx file) (str "session-image " (session-image-id ctx) "\n") "")
           "eve-stream=none\n"
           (if (c/file? ctx (core ctx)) (str "core\n" (sha-line ctx (core ctx))) "no-core\n")
           (if (c/file? ctx (core-modules-file ctx)) (str "modules\n" (sha-line ctx (core-modules-file ctx))) "")

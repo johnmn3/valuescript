@@ -152,7 +152,16 @@
                            ["#?@(:clj [(defmacro m [] 1)])\n" true false]
                            ["#?(:cljs ^:x (defmacro m [] 1))\n" false false]]]
       (is (= clj (b/macro-live? text "clj")) (pr-str text))
-      (is (= vs (b/macro-live? text "vs")) (pr-str text)))))
+      (is (= vs (b/macro-live? text "vs")) (pr-str text))))
+  (testing "THE SESSION's dump renumbered (scripts/vs-session-renumber's walk): a tag-5 base, then each tag-1 record's
+            module m<base+k>.wasm moved to its program position m<k>.wasm; a second run or an unknown tag refused"
+    (let [bytes (fn [xs] (apply str (map char xs)))]
+      ;; base 10; record 0: form 0, kind 0, name "a", one leaf (0, "x"), module 7 B; record 1: no name, no leaf, 100 B; end
+      (is (= {:moves [[0 10 7] [1 11 100]] :base 10}
+             (b/session-moves (bytes [5 10 1 0 0 1 97 1 0 1 120 7 1 0 0 0 0 100 0]))))
+      (is (= {:moves [] :base 0} (b/session-moves "")))
+      (is (= {:err "multi-run stream — out of scope"} (b/session-moves (bytes [5 3 0 5 3]))))
+      (is (= {:err "unknown tag 9"} (b/session-moves (bytes [5 3 9])))))))
 
 (deftest the-wait
   (testing "a verb whose work is a host the front launches is parsed, then waits on its §5a group (exit 69)"
