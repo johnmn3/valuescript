@@ -293,7 +293,7 @@ The library `vs.toolchain.records` (each verb a function a `.vs` build program c
 records.wasm` and run as `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864
 --env PWD=$PWD --dir /::/ records.wasm <verb> …`. Every receipt is records.py and records.wasm on the same input, run
 from this tree's root at the same commit; "identical" is `diff -r` of the trees or directories they wrote (empty) and
-`cmp` of their stdout (2026-11-24, ~12:35-1:55 AM ET).
+`cmp` of their stdout (2026-11-23, ~7:35-8:55 PM ET; CORRECTION: first written "2026-11-24, ~12:35-1:55 AM ET", the UTC clock read as ET).
 
 | verb         | input                                                                                                                                                         | result                                                                                                                       | records.wasm wall |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------- |
@@ -319,13 +319,79 @@ NullPointerException; records.py reads 0) and read an empty subset file as a sub
 `say` writes that byte as the char. records.py's own, kept byte for byte so the outputs stay identical: it reads names
 Latin-1 and writes `deps`, `pos`, `names` and stdout as UTF-8 text, so a name with a byte >= 0x80 is written
 double-encoded (no such name in this tree; `py-text` reproduces it); `verify` reads a sealed record with no modules
-(`record <n> <digest> `, a trailing space) as "modules changed".
+(`record <n> <digest> `, a trailing space) as "modules changed"; `census` stops on a tree that holds kernel-port records
+(`_record_offsets` reads their `k1.body` and `context` as wasm: `AssertionError: not a wasm module`), so the census of
+this tree runs only with them removed — records.wasm refuses the same way, exit 1.
 
-Remainder: records.py's `stream`, `closure`/`keepset`, `restream`, `seal`, `stats`, `census`, `layout` and `minter`
-verbs; and its callers, which import it as a Python library — `session-start.py`, `pmint.py`, `pmint2.py`,
-`mint-records`, `eve-mint`, `eve-mint-par`, `served-stream`, `kernel-records`, `fixed-point` — so records.py stays
-until they are `.vs` and call `vs.toolchain.records`. Where a verb's caller spawns a process (a session, the compiler)
-the gap is the native launcher's (`spike/chicory-selfhost/aot/`), not this file's.
+**Every verb ported (2026-11-23, ~9:30 PM ET to 2026-11-24 ~1 AM ET).** The rest of records.py's verbs, the same method:
+
+| verb                 | input                                                                                | result                                                                           | records.wasm / records.py |
+| -------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ------------------------- |
+| `stream`             | 40 names from a file; 3 names `--session=` an eve group's dump                       | r0/, r1/ (1,514 records), all.rec identical                                      | 0.4 s, 2.9 s / 0.2 s      |
+| `closure`, `keepset` | a names file `--out`; a `d<id>.rec`; a session dump                                  | 3,957 / 3,838 / 7,986 definitions, the `--out` file identical                    | 7-11 min / 1.7-3.9 min    |
+| `restream`           | a whole census stream; one with 16 earlier installs                                  | identical directory; the same refusal, exit 1                                    | 0.1 s                     |
+| `seal`               | no closure; a closure file (42 records outside)                                      | identical `.seal` and stdout, exit 0 / 1                                         | 0.3 s                     |
+| `stats`              | the tree; three names                                                                | identical (`per def 2150 B`: the half-to-even tie of 2149.5)                     | 23 s / 1.4 s              |
+| `census`             | the tree without its 3,570 kernel-port records (11,690 records); the whole tree      | 501 lines identical; on the whole tree both refuse (`not a wasm module`, exit 1) | 43 s / 4.7 s              |
+| `layout`, `minter`   | a plain copy with layout lines dropped, doubled and mis-tagged, minter lines dropped | the trees identical (4 records rewritten; 2 given a minter)                      | 60 s, 9 s / 5.6 s, 0.3 s  |
+
+`toolchain/kernel-records` → `toolchain/kernel-records.vs` (vs.toolchain.records/kernel-records): boot.vs (480 defns)
+and program_runtime.vs (3,031 defns; its ground, guard and leg data lines) from `.work/vs-build-k`'s plans and
+`encode.out`, and boot's defns under `vs.kernel.wasm.vars` (the core-name roster; 36 defns removed), each into a root
+seeded with that namespace and a stale record: the trees and stdout identical (2.6 / 15.0 / 2.3 s against 0.1-0.4 s).
+
+`toolchain/served-stream` → `toolchain/served-stream.vs` over `src/vs/toolchain/served.vs`: `manifest` (a library
+stream's dump and its prelude map), `records` (20 closure sources: evestream, files.sha256, namespaces, THE SHAPES,
+then eve's bundle refused as records.py refuses it, exit 1), `java-closure` (two preludes; a source outside, exit 1),
+`join` (two runs; `--drop-forms=3` renumbering a run's modules in place), `calls-macro` (eve's 67 macros over six test
+files, none calling; over five crafted files: alias, refer, refer :all, a comment and a string, a look-alike
+namespace), `lib-mint` (a prelude; a crafted library with reader conditionals, splices, discards, metadata, `#vs/dialect`
+and a cut at 300 bytes): stdout, exit codes, stream directories and join outputs identical.
+
+**SPEED (measured, wasmtime, records.py beside it).** Attributed by phase (`VS_RECORDS_TRACE=1` prints
+`RECORDS-PROF` totals; wasmtime's guest profiler writes nothing for a program that ends in `proc_exit`) and fixed at
+the producer, each verb re-run identical after: `esc`/`unesc` joined a piece a byte (22 s of stamps); `read-record`
+split a record into a vector of lines and assoc'd a map a leaf (14.3 s + 16.5 s over the tree); `mem-offsets` conj'd
+a set a load or store (43.5 s); `write` snapshotted the whole tree (12.4 s) and rebuilt the session's cid map a unit
+(16.9 s); `canonical` and `session-form` cut a piece an instruction (35.6 s) and the record's offsets and calls took
+two more walks; `vs.toolchain.sha256/hex` built a digest from 64 `subs` (3.8 s); `sort-strings` ran a `.vs` merge
+sort where the runtime's native `sort` is 40x faster (it refuses a string that begins with 0x01: those keep the merge
+sort). Before → after: stamps 97 → 38.7 s (records.py 3.8 s), check ~140 → 72.9 s (9.6 s), an eve group's write
+117 → 43.4 s (3.1 s). The final build, every verb re-run identical against records.py on the current tree (2026-11-23 ~11:00 PM-midnight ET):
+
+| verb (input)                             | before | after (wasmtime) | after (native: vs-aot --host) | records.py |
+| ---------------------------------------- | ------ | ---------------- | ----------------------------- | ---------- |
+| `stamps` (the perturbed copy)            | 97 s   | 37.5 s           | 27.2 s                        | 3.8 s      |
+| `check` (the tree)                       | ~140 s | 72.9 s           | 52.7 s                        | 9.5 s      |
+| `write` --forms (eve group, 1,362 units) | 117 s  | 45.3 s           | —                             | 3.2 s      |
+| `write` whole-file (the same session)    | 394 s  | 112 s            | —                             | 39.0 s     |
+| `write` whole-file (7 corpus files)      | 554 s  | 243 s            | —                             | 19.8 s     |
+| `linkstream`                             | 130 s  | 71 s             | —                             | ~4 s       |
+| `evestream` (the closure)                | 202 s  | 116 s            | —                             | ~5 s       |
+| `bundle --templates` (the corpus)        | 202 s  | 90 s             | —                             | ~4 s       |
+
+The native run is vs-aot's object of the same records.wasm (`--build` 28 s, once), its output identical. CORRECTION
+(this round): the first comparison of `linkstream`, `family value` and `bundle --keep-order` read DIFFER against
+records.py references taken before the branch merge rewrote 1,350 records files (3,571 kernel records, 6,975
+definitions where the references had 3,570 and 6,973); re-taken on the current tree they are identical — a stale
+reference, not a defect.
+
+**The gap to ~3x is the runtime's per-operation cost**, MEASURED on this box (wasmtime): a persistent map assoc
+45 us (CPython's dict ~0.05 us), a transient assoc! 18 us, a vector conj 9 us, a lazy-seq step 28 us (mapcat), a
+`join-bytes` part 7.5 us, `subs` 2 us, a loop iteration 0.2 us and a byte read 0.5 us; `str` and `str/join` are 17x
+faster than `join-bytes` but drop a leading 0x01 and re-encode bytes >= 0x80, so byte strings cannot use them. A
+records.vs verb is a walk of instructions, lines and maps, so it runs 10-15x CPython's C builtins; closing that is the
+runtime's (its map and seq costs), not this file's.
+
+**records.py stays.** Its callers import it or run it, and none can switch here: `scripts/vs-wasm-leg` (FROZEN:
+`linkstream`, `evestream`, `served-stream`), `toolchain/session-start.vs` (hashes records.py's bytes into its bundle
+key), `toolchain/vs-build` (bash: check, linkstream, kernel-records), `scripts/check-artifact-freshness` and
+`scripts/check-procedure-current` (bash, records.py named), and the Python tools other item-8 lanes port —
+`session-start.py`, `pmint.py`, `pmint2.py`, `mint-records`, `eve-mint`, `eve-mint-par`, `fixed-point`. The
+`.vs` tools (`vs-build.vs`, `session-start.vs`, `mintplan.vs`, `kernel-assemble.vs`) name records.py in comments only.
+`toolchain/kernel-records` and `toolchain/served-stream` stay for the same reason: their callers are `toolchain/vs-build`
+(bash) and `scripts/vs-wasm-leg` (FROZEN). Where a caller spawns a process (a session, the compiler) the gap is the
+native launcher's (`spike/chicory-selfhost/aot/`, vs.host `proc-run`), not this file's.
 
 **The spawn and the front (operator, 2026-11-23 evening).** `scripts/vs-wasm-leg` is FROZEN: a change to the CLI's front
 goes to the native lane's `vs.main`, never the bash. A `.vs` build tool spawns through `vs.host`'s proc family

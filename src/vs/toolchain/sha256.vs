@@ -7,14 +7,21 @@
 
 (def ^:private hex-digits "0123456789abcdef")
 
+(def ^:private hex-pairs
+  ;; the two hex digits of each byte, built once: a digest's hex is 32 lookups, not 64 subs (MEASURED 2026-11-24:
+  ;; the subs cost ~0.25 ms a digest — 3.8 s of records.vs's 15,261 record digests)
+  (let [a (make-array 256)]
+    (dotimes [b 256]
+      (aset a b (str (subs hex-digits (unsigned-bit-shift-right b 4) (+ (unsigned-bit-shift-right b 4) 1))
+                     (subs hex-digits (bit-and b 15) (+ (bit-and b 15) 1)))))
+    a))
+
 (defn hex
   "the sha256 of the bytes of s, lowercase hex (FIPS 180-4)"
   [s]
-  (let [d (vs.core/rt-crypto-sha256 s) out (make-array 64)]
+  (let [d (vs.core/rt-crypto-sha256 s) out (make-array 32)]
     (loop [i 0]
       (when (< i 32)
-        (let [b (bit-and (.charCodeAt d i) 255)]
-          (aset out (* 2 i) (subs hex-digits (unsigned-bit-shift-right b 4) (+ (unsigned-bit-shift-right b 4) 1)))
-          (aset out (+ (* 2 i) 1) (subs hex-digits (bit-and b 15) (+ (bit-and b 15) 1))))
+        (aset out i (aget hex-pairs (bit-and (.charCodeAt d i) 255)))
         (recur (+ i 1))))
     (apply str out)))
