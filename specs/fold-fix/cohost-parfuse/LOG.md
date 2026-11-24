@@ -3866,3 +3866,20 @@ every row taken inside the defn, the map equal to the generic fold's. Its one wh
 the kernel-probe row; it runs 407 times). The relink R1d carries: macros.vs THE INLINE PROBE (flat) and the
 two-loop byte loop; analyzer.vs + core.vs the text unforced and unsealed at the site (196da740dd). Expected: a
 unit's 28 ms toward 4; the fold's 555–637 ms at 4 workers toward ~350, the merges (225 ms) then the largest piece.
+
+### 10:58–11:02 AM ET — relink R1d started; the merge through the table committed unproven; the operator's second question
+
+- R1d: `/home/user/w/r1d.sh 749a23348a R1d` — harvest of analyzer.vs, core.vs, macros.vs at 749a23348a (the flat
+  inline probe + the unsealed text), link, land, then witness / vanilla / the three twins / site_cost / tests /
+  profile. Started 10:58:20 AM ET.
+- 1d364c2cf3 (UNPROVEN, the relink after R1d): the fold site's merge through one scratch table — program_runtime.vs
+  `pscr_absorb` made safe to call (it was never called by an emitted program: clean refusals, Long checks, no trap on
+  overflow), core.vs `prog-h-fold-site-m`, macros.vs `f6-merge-open-form`, analyzer.vs `f6-direct-engine` under the
+  merge's own identity check; `test/vs/fold_merge_table_test.vs` (JVM: 50 assertions, 0 failures).
+- The operator asked (11:00 AM ET) whether each of the six matched pieces gets its own optimisation. Answered: in the
+  deleted recogniser none did (six checks, one hand-written replacement). In the general path there are four
+  mechanisms — the fold line and its chunking (byte ranges, no line made), the row's parse compiled over bytes (the
+  line parser and the number parser together, by the string operations they use), the per-row step into a table of
+  raw fields, the merge (written in place; next, through one table). Said plainly: the step and the table merge still
+  read a FAMILY of shapes (a map of key -> vector of numbers, six combiners), and a program outside it — twin_parse:
+  maps, a char loop — gets none of it and still takes 16 s.
