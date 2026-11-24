@@ -197,3 +197,44 @@ Python spawner. The split with the native lane (BUILD-CUTOVER.md §3): stream 5 
 the scheduler and the driver (`pmint2.py`, `mint-records`, `vs-build`) and the harvest side of `session-start.py`; the
 native lane owns the session's boot from records (C2), `vs.cli` and `vs.main` (which retire `scripts/vs-wasm-leg`). The
 native lane's branch is merged here at aed77612c0.
+
+## 8. Item 8 in `.vs`: the ports and their identities (2026-11-24)
+
+Each port is held byte-identical to the Python or bash it replaces before that file is deleted; a subsection per tool.
+
+### session-start
+
+`toolchain/session-start.vs` (the tool, 245 lines) over `src/vs/toolchain/session.vs` (the library, 723 lines): the
+BUILD side of `toolchain/session-start.py`, its scope fixed by the coordinator. Ported: the partition of the startup set
+by the records rules (installable · drop-hc · stale with its reason; the stamp digest with THE MACRO EDGE), the
+forms-digest cache, the install bundle's key and its selection — built in-process by `vs.toolchain.records/bundle` when
+absent — and the harvest: the eve-closure refusal, HARVEST-CLOSURE, the duplicate-name and ns-form refusals, the work
+dir, THE SESSION's request stream (`inst`, per file `eval` of its ns form and `load` of its base name, `dump`), and
+after the session `harvest-check <work> [written]`: an E row refuses; the records write is named; once it ran,
+`records/stamps` and `records/check` run in-process and print the HARVEST line. Commits 2f61e9168f, 05b12d91e3.
+
+Not here, named by the tool (exit 3), never spawned: the session's boot from records (BUILD-CUTOVER.md C2, the native
+lane: `<builder> session session.vs` on the request stream, the precompiled image, exec / serve) and `records.py write`
+(`vs.toolchain.records` does not carry `write` yet). The bundle's key still hashes `records.py`'s bytes, as Python's
+does; it moves to `records.vs` with the deletion of `records.py`.
+
+Identity, Python against `.vs`, 2026-11-24 (a nested root `R/vs` → this tree; fixture `rec2`: a records copy with six
+constructed stale cases — a span moved, a source gone, a deleted and a changed dependency, the macro edge through
+cond-core, a drop-hc record):
+
+| piece                                                      | compared                                                                                             | result                                                                    | wall, Python / `.vs`            |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------- |
+| prepare, this tree                                         | `session-start.py --no-cwasm prepare` stdout                                                         | identical but `total_s` (fresh 2,761 · stale 0)                           | 0.16 / 3.8 s                    |
+| prepare, fixture, cold forms cache                         | the same; the forms cache written                                                                    | identical (stale 93); forms cache identical                               | 0.16 / 6.3 s                    |
+| prepare, fixture, cold bundle cache                        | the same; the bundle built                                                                           | identical but the bundle's tmp suffix; bundle 4,404,897 B identical       | 1.9 / 58.8 s (`records/bundle`) |
+| split-forms, split-forms-text, def names, ns form, doubles | records.py `split_forms`, session-start.py `split_forms_text`, `DEF_HEAD`, `duplicate_defs`          | identical over all 494 `.vs` files (30.3 MB)                              | 5.9 / 127 s                     |
+| harvest (text.vs, session.vs; the closure adds core.vs)    | the request stream (the session stubbed), the records steps, HARVEST-CLOSURE, START counts           | identical (2,680 B)                                                       | partition 0.47 / 6.5 s          |
+| harvest of an eve-closure source                           | stderr, exit code                                                                                    | identical (rc 1)                                                          | —                               |
+| harvest-check written                                      | records.py `cmd_stamps` + `cmd_check` + mode_harvest's HARVEST line, on hard-linked copies of `rec2` | stdout identical (stale 2, rc 1); stamped trees identical (42,274 stamps) | 12.4 / 236 s                    |
+
+**A defect found and fixed:** the string scans searched for the next backslash without a bound, so a file of many
+strings and few backslashes was quadratic (program_runtime.vs: 112,640 quotes, 160 backslash lines — the split did not
+finish in 140 s); bounded to the string's own span, all 494 files split in 127 s. **Open, not this lane's:** the
+in-process records verbs run far behind Python (the cold-bundle prepare 58.8 s against 1.9 s, 31x; stamps + check
+236 s against 12.4 s, 19x) — measured here, owned by the records port. The harvest partitions once where session-start.py partitioned twice with
+nothing written between.
