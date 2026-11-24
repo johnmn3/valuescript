@@ -161,15 +161,12 @@
                 ;; INNER_OFFSET @+16 read, the block freed (program-runtime $katom_now's read). The caller pins. A deref that
                 ;; gave up (atom.vs ATOM_DEREF_RETRY_CAP: only a writer wedged holding the WIP bit) left the block unwritten:
                 ;; refused, never read (L04 deref-answer)
+                ;; stream 7 (2026-11-23): the INNER_OFFSET word read alone under the atom's seqlock (kernel tally_atom_now,
+                ;; the same wedge backstop: a trap) — no 64-B block allocated and freed per registry read. MEASURED before
+                ;; (pair 9556c54e, a compiled program, 20,000 reads): a core fn read as a value (`+`) 256 B a read, its
+                ;; registry lookups' staging among them
                 (wasm/defn- vr_reg [a]
-                  (wasm/let [s 0
-                             v 0]
-                    (wasm/set! s (kernel/alloc_block 4))
-                    (wasm/when (wasm/< s 0) (wasm/unreachable))
-                    (wasm/when (wasm/zero? (kernel/atom_deref a s)) (wasm/unreachable))
-                    (wasm/set! v (wasm/i32-load s :offset 16))
-                    (wasm/drop (kernel/free_block_off s))
-                    v))
+                  (kernel/tally_atom_now a))
                 ;; the map key of key k: a string leaf is its own key; any other k the interned leaf "\0\0" + k's 4 bytes
                 ;; (built in a call-local block, interned, the block freed — string_intern copies the bytes)
                 (wasm/defn- vr_mkey [k]

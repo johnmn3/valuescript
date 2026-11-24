@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/f6-direct-cap-raw!
+source src/vs/analyzer.vs
+span sha256:fd3dc19e77fbc0715bb653cfa127221f6ad3cf0fe2665ddd5e67b3c4c011b77b 472
+module fn fn.wasm sha256:fda2296d30a19e0f4fd4a539d98d49658838ba388d6db6a34f09b134aaad33c6 1872 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "__f6cap"
+leaf fn 2 "str"
+leaf fn 3 "deref"
+leaf fn 4 "form-count"
+leaf fn 5 "values-equal"
+leaf fn 6 "def"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "rt-var-get"
+leaf fn 9 "vs.core"
+leaf fn 10 "var"
+leaf fn 11 "vs.analyzer/accumulator-2"
+leaf fn 12 "vs.analyzer/make-list"
+leaf fn 13 "vs.analyzer/accumulator-3"
+leaf fn 14 "vs.analyzer/reader-accum-new"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "vs.analyzer/make-vector"
+leaf fn 17 "reset!"
+inline vs.analyzer/f6-direct-bound?
+inline vs.analyzer/f6-direct-core
+inline vs.analyzer/f6-direct-l2
+inline vs.analyzer/f6-direct-l3
+inline vs.analyzer/f6-direct-pushv
+inline vs.analyzer/f6-direct-sym
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

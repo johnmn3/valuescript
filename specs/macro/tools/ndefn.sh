@@ -27,11 +27,13 @@ run "$WP" plan "$port" 65536 --context "$rel/context" --defns "$rel/defns" > "$K
 python3 -I "$HERE/ndefn.py" texts "$VS" "$K" "$port" "$@"
 enc1() {   # <i> <name> <mode>: one defn a process
   local i=$1 dn=$2 mode=$3
+  # NDEFN_RESUME=1: a defn whose encode already wrote its K line is kept (a restarted --all run, more jobs)
+  if [ -n "${NDEFN_RESUME:-}" ] && grep -q "^K $i " "$K/enc-$i.out" 2>/dev/null; then return 0; fi
   run "$ENC" "$rel/context" "$rel/t-$i-new.vs" "$i" k1 > "$K/enc-$i.out" 2> "$K/enc-$i.err" || { echo "encode of $dn failed: $(tail -c 600 "$K/enc-$i.err")" >&2; return 1; }
   if [ "$mode" = edit ]; then run "$ENC" "$rel/context" "$rel/t-$i-old.vs" "$i" k1 > "$K/enc-$i-old.out" 2> "$K/enc-$i-old.err" || { echo "control encode of $dn failed: $(tail -c 600 "$K/enc-$i-old.err")" >&2; return 1; }; fi
 }
 if grep -q ' all$' "$K/jobs"; then   # --all: every defn of the port, four at a time
-  rm -f "$K"/enc-*.out "$K"/enc-*.err
+  [ -n "${NDEFN_RESUME:-}" ] || rm -f "$K"/enc-*.out "$K"/enc-*.err
   export -f enc1 run; export VS K ENC rel
   xargs -P "${NDEFN_JOBS:-4}" -L 1 bash -c 'enc1 "$@"' _ < "$K/jobs" || { echo "an encode failed" >&2; exit 1; }
 else

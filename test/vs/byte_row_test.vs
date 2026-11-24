@@ -1,10 +1,10 @@
 ;; byte_row_test.vs — THE BYTE ROW (C11 lane A2, 2026-11-23; macros.vs -agg-byte-row): a spliced line fold whose stage
 ;; reads its line only through str/index-of, subs, parse-long, first, = and Long arithmetic — the stage's closure defns
 ;; inlined — is compiled to byte reads of the line's own bytes, its key probed in the table by its bytes
-;; (vs.ThreadUnsafePscr/probe). Nothing is spelled by the program. The byte row is OFF unless VS_BYTEROW=1 at compile
-;; (macros.vs byterow-on?: it boxes every numeric temporary in the fused frame — 2,204 B a row on probe pair 28e7c53d), so
-;; run this file both ways: the answers must be the generic fold's either way. A stage that reads its line any other way
-;; keeps today's row, and every row the byte row does not model — a
+;; (in line for a row whose key is already in the table — macros.vs THE INLINE PROBE, 2026-11-24 — else
+;; vs.ThreadUnsafePscr/probe). Nothing is spelled by the program. The byte row is the row wherever its tests hold (no
+;; switch since 2026-11-24; it runs in a frame of its own, THE BYTE LOOP): the answers must be the generic fold's.
+;; A stage that reads its line any other way keeps the per-row arm, and every row the byte row does not model — a
 ;; non-ASCII char before a literal subs offset, a parse-long it does not take, a key the table refuses — deopts to the
 ;; generic step from that row, so the answers are the generic fold's.
 (ns byte-row-test
@@ -59,10 +59,12 @@
   (is (= (generic parse-line lines) (fold-chunk lines)) "the byte row answers the generic fold's map")
   (is (pos? (bytes-of fold-chunk lines))))
 
-(deftest the-line-range-chunk-takes-the-byte-row
+;; (a chunk was a LineRange struct until 2026-11-24; it is a line chunk now — core.vs prog-h-line-chunk — because a
+;; LineRange's build hashes the whole text. The line arm's door takes both: vs.core/prog-h-line-parts.)
+(deftest the-line-chunk-takes-the-byte-row
   (let [lr (first (vs.core/prog-h-fold-line-chunks (text-of lines) 100000))]
-    (is (vs.core/line-range? lr))
-    (is (= (generic parse-line lines) (fold-chunk lr)) "a LineRange chunk: the generic fold's map, no line made")
+    (is (some? (vs.core/prog-h-line-parts lr)) "the chunk is one the line arm's door takes")
+    (is (= (generic parse-line lines) (fold-chunk lr)) "a line chunk: the generic fold's map, no line made")
     (is (pos? (bytes-of fold-chunk lr)))))
 
 (deftest rows-it-does-not-model-deopt

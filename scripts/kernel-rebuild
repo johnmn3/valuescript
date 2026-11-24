@@ -58,10 +58,12 @@ echo "kernel-rebuild: KERNEL_KEYSTREAM=$KERNEL_KEYSTREAM (kernel leg — $([ "$K
 # read_dialect and ns_read (L3 wave 2, a9fa7bee3f: the ns reader moved to awk, ns_requires reads the dialect through
 # them; eve_stream_has_ns / eve_stream_has_file, lib_path's served-stream probes): MEASURED without them at CP18 (2026-11-23), `read_dialect: command not found` · `ns_read: command not found`
 # and the same `RUN-TRIP form 2 vs.wasm.transpile/build-module-ctx` — no kernel rebuilt since CP15 had met it.
-# art_sha_prime and its two globals (the launcher's artifact-sha memo, which lib_chain now calls first and art_table
-# reads under set -u): MEASURED without them (stream 8's probe pair, 2026-11-23 2:43 PM ET) `art_sha_prime: command not
-# found`, `_ART_SHA_OF: unbound variable` and `grep: : No such file or directory` — art_table died in its subshell, so
-# art_has_ns saw no symbol table and lib_chain skipped no carried namespace (the kernel still built, from more source).
+# art_sha_prime and its two globals (the launcher's artifact-sha memo, 21e12e9e5e: the artifact's sha computed once a
+# compose; lib_chain calls it first and art_table reads the globals under set -u) come with art_table. MEASURED without
+# them, twice on 2026-11-23 — streams 2/3/7's probe build and stream 8's probe pair (2:43 PM ET): `art_sha_prime:
+# command not found`, `_ART_SHA_OF: unbound variable`, `grep: : No such file or directory` — art_table died in its
+# subshell, so art_has_ns saw no symbol table and lib_chain skipped no carried namespace (the kernel still built, from
+# more source). Sourced once, below the function list.
 source <(sed -n '/^ns_read()/,/^}/p;/^read_dialect()/,/^}/p;/^eve_stream_has_ns()/,/^}/p;/^eve_stream_has_file()/,/^}/p;/^ns_requires()/,/^}/p;/^ns_requires_raw()/,/^}/p;/^lib_roots()/,/^}/p;/^lib_path()/,/^}/p;/^file_dialect()/,/^}/p;/^requires_of()/,/^}/p;/^lib_chain()/,/^}/p;/^art_table()/,/^}/p;/^art_has_ns()/,/^}/p;/^code_text()/,/^}/p;/^eve_vs_roots()/,/^}/p' "$VS/scripts/vs-wasm-leg")
 source <(sed -n '/^_ART_SHA=""; _ART_SHA_OF=""$/,/_ART_SHA_OF="$ARTIFACT"; }$/p' "$VS/scripts/vs-wasm-leg")
 # LIBS_DIR is lib_roots' (the launcher sets it at vs-wasm-leg:345). MEASURED without it (2026-10-18): `LIBS_DIR: unbound

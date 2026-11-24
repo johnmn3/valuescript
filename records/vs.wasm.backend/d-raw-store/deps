@@ -1,0 +1,8 @@
+=
+vs.compiler-utils/dsl-list2
+vs.compiler-utils/dsl-list5
+vs.compiler-utils/dsl-list6
+vs.macros/cond-core
+vs.macros/defn-core
+vs.wasm.backend/d-raw-addr
+vs.wasm.backend/d-raw-kind=

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-fold-line-chunks
 source src/vs/core.vs
-span sha256:30145edf9cd547bf039e5d3f2e8138928ff447f1ab6271002d38eb3dc773a854 413
-module fn fn.wasm sha256:9803d524fd30103741afcf7c725d0a41437ee65a7b445a8706292bc3aa43b30b 2368 kind=1
+span sha256:b658a75a658b2519d69b152f1aa11006ca81753b93e8ff11085c8c8b358bb012 460
+module fn fn.wasm sha256:d725742518d44ad3a8a0174ca30a4b52a8f0f8569c8d3ef86408fcf8218472d7 2121 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/num-float?"
 leaf fn 2 "vs.core/num-int?"
@@ -16,16 +16,9 @@ leaf fn 9 "vs.core/rt-strlen"
 leaf fn 10 "less-than"
 leaf fn 11 "vs.core/rt-str-byte-at"
 leaf fn 12 "values-equal"
-leaf fn 13 "vs.core/line-range-shape"
-leaf fn 14 " vs-line-range-word"
-leaf fn 15 "vs.core/rt-var-find"
-leaf fn 16 " vs-line-range-lay"
-leaf fn 17 "vs.core/rt-struct-alloc-t"
-leaf fn 18 "vs.core/rt-struct-set-mut"
-leaf fn 19 "vs.core/prog-h-line-chunks"
-leaf fn 20 "vs.core/rt-nil"
-inline vs.core/line-range
+leaf fn 13 "vs.core/prog-h-line-chunks-of"
+leaf fn 14 "vs.core/rt-nil"
 inline vs.core/line-range-lim
 inline vs.core/prog-h-lzcount
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

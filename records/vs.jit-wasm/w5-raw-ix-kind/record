@@ -1,0 +1,24 @@
+vs-record 1
+name vs.jit-wasm/w5-raw-ix-kind
+source src/vs/jit_wasm.vs
+span sha256:8fe8cdc0c846da7c390d7da1810a71845014f299c778a22f9e1a8a98d4accc29 650
+module fn fn.wasm sha256:88a0a6a296ce4a2fd7bb71c1a8006eaed92ff8149a9a73f08b5b9fd99893b5f9 2340 kind=1
+leaf fn 0 "vs.jit-wasm/w5-rung-mt"
+leaf fn 1 "values-equal"
+leaf fn 2 "kind"
+leaf fn 3 "vs.jit-wasm/ir-get"
+leaf fn 4 "value"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "less-or-equal"
+leaf fn 7 "vs.jit-wasm/local-fnidx"
+leaf fn 8 "slot"
+leaf fn 9 "vs.jit-wasm/w5-env-get"
+leaf fn 10 "vs.jit-wasm/w5-value-mt"
+leaf fn 11 "vs.jit-wasm/w6-mt-host"
+inline vs.jit-wasm/ir-lit-int
+inline vs.jit-wasm/ir-local-slot
+inline vs.jit-wasm/w5-lit-i32?
+inline vs.jit-wasm/w5-rung-simple?
+inline vs.jit-wasm/w5-rung-type?
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

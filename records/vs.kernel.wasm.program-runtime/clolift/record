@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/clolift
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:dda794b1edaac91ae87681cdc3826b5b55f1c523c44bbff858e0fa7bdac84e01 4339
-module kbody k1.body sha256:395efe60350d7eee5284ac49a13951f421595024c551101f3031579bf94004d6 686 mode=k1
+module kbody k1.body sha256:5522fece3b6db595dcccaccb8f780d3c92f0fdfa91e44558749c222c4822e81d 686 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

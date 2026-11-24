@@ -1,0 +1,10 @@
+(ns release2)
+;; stream 3: is matmul's kept set the floor chain waiting for a flush? the j-loop shape's live growth, then after rt-sweep
+(defn audit [] (js/kr.alloc_class_audit))
+(defn ldiff [x y] (mapv (fn [c] (- (nth y c) (nth x c))) (range 15)))
+(defn growth [churn! sweep?] (churn!) (churn!) (let [x (audit) y (audit) cost (ldiff x y) a0 (audit)] (churn!) (when sweep? (vs.core/rt-sweep) (vs.core/rt-sweep)) (mapv - (ldiff a0 (audit)) cost)))
+(def drow (double-array 100))
+(defn shape [] (dotimes [k 100] (let [t (aget drow k)] (dotimes [j 100] (aset drow j (+ (aget drow j) (* t 0.5)))))))
+(println "j-loop shape          " (growth shape false))
+(println "j-loop shape + 2 sweep" (growth shape true))
+(println "x20 the shape, no sweep" (growth (fn [] (dotimes [r 20] (shape))) false))

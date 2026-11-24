@@ -1,0 +1,4 @@
+vs.compiler-utils/dsl-list3
+vs.compiler-utils/dsl-list4
+vs.macros/defn-core
+vs.wasm.backend/d-raw-idx

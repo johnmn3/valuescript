@@ -1,0 +1,18 @@
+;; ops.repl — stream 4 item 1: REPL-side operations timed inside a boot program (us a call, REPL-evaluated thunks), run
+;; on the fast boot19-configuration program and the slow current one alike, so the same script and session show which
+;; operation the slow program pays for: eval of a defn (read + analyze + closure-compile + run), read-string,
+;; macroexpand, symbol / keyword making, with-meta, binding, resolve, assoc, str, an interpreted loop.
+(defn us [f k] (let [t0 (cohost.adapter/nano-time)] (dotimes [_ k] (f)) (quot (- (cohost.adapter/nano-time) t0) (* 1000 k))))
+(println "OP eval-defn" (us (fn [] (eval '(defn zz [x] (inc x)))) 20))
+(println "OP eval-call" (us (fn [] (eval '(zz 3))) 50))
+(println "OP read-string" (us (fn [] (read-string "(defn f [x] (let [a 1] (+ a x)))")) 200))
+(println "OP macroexpand" (us (fn [] (macroexpand '(when x y))) 200))
+(println "OP symbol" (us (fn [] (symbol "user" "abc")) 2000))
+(println "OP keyword" (us (fn [] (keyword "user" "abc")) 2000))
+(println "OP with-meta" (us (fn [] (with-meta '(a b) {:line 1})) 2000))
+(println "OP binding" (us (fn [] (binding [*print-length* 3] *print-length*)) 2000))
+(println "OP resolve" (us (fn [] (resolve 'clojure.core/map)) 2000))
+(println "OP assoc" (us (fn [] (assoc {:a 1} :b 2)) 2000))
+(println "OP str" (us (fn [] (str "a" 1 :b)) 2000))
+(println "OP interp-loop-100" (us (fn [] (loop [i 0] (if (< i 100) (recur (inc i)) i))) 200))
+(println "OP DONE")

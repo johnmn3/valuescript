@@ -1,7 +1,0 @@
->
-vs.core/prog-h-mm-methods
-vs.core/rt-count
-vs.core/rt-nil
-vs.core/rt-nil?
-vs.core/rt-var-find
-vs.macros/defn-core

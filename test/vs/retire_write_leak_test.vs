@@ -44,9 +44,14 @@
       (is (= x y))
       (is (= [nil nil] [x y])))))
 
+(def kept (atom []))
 (deftest a-closure-per-call-is-the-only-class-4-a-program-asks-for
-  ;; the control: a closure a program makes IS a value (class 4), never released -- the census still sees it
-  (let [g (growth (fn [] (dotimes [i 500] (let [f (fn [a b] (+ a b))] (f i 1)))))]
+  ;; the control: a closure a program makes and KEEPS is a value (class 4) -- the census sees it. Retargeted 2026-11-23
+  ;; (stream 7): it was a capture-free (fn [a b] (+ a b)) made and dropped each iteration, and it relied on that block never
+  ;; being released; MEASURED on CP17 (pair 9556c54e) the assertion failed (class 4 gained < 400 over 500 calls: the program
+  ;; no longer keeps what it drops), so the control measured a leak, not the census. Now each closure captures i (a block a
+  ;; call) and is kept: 34 passed, 0 failed on CP17.
+  (let [g (growth (fn [] (dotimes [i 500] (let [f (fn [a] (+ a i))] (f 1) (swap! kept conj f)))))]
     (is (>= (nth g 4) 400))))
 
 (deftest a-statement-swap-leaves-nothing

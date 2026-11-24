@@ -1,0 +1,30 @@
+vs-record 1
+name vs.wasm.backend/d-raw-store
+source src/vs/wasm/backend.vs
+span sha256:71431ccf9e015e94e4d846763afbfb6a49f92ce083698e9030a248aa539009bb 1073
+module fn fn.wasm sha256:9c918248055ea5066f12b11fb53acacfc7b9c5b34d8d33679f40ba945dc773fe 1546 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "\x01wasm\x00f64-store"
+leaf fn 2 "\x01wasm\x00+"
+leaf fn 3 "\x01wasm\x00i32-load"
+leaf fn 4 "\x02:offset"
+leaf fn 5 "vs.compiler-utils/dsl-list4"
+leaf fn 6 "\x01wasm\x00shl"
+leaf fn 7 "vs.wasm.backend/d-raw-idx"
+leaf fn 8 "vs.compiler-utils/dsl-list3"
+leaf fn 9 "vs.compiler-utils/dsl-list5"
+leaf fn 10 "\x01wasm\x00if"
+leaf fn 11 "\x02:-"
+leaf fn 12 "\x02:none"
+leaf fn 13 "\x01wasm\x00="
+leaf fn 14 "\x01wasm\x00f64-convert-i32"
+leaf fn 15 "vs.compiler-utils/dsl-list2"
+leaf fn 16 "\x01wasm\x00f64-convert-i64"
+leaf fn 17 "\x01wasm\x00i64-store"
+leaf fn 18 "\x01wasm\x00i64-extend-i32-s"
+leaf fn 19 "\x01wasm\x00i32-trunc-sat-f64-s"
+leaf fn 20 "vs.compiler-utils/dsl-list6"
+inline vs.wasm.backend/d-raw-addr
+inline vs.wasm.backend/d-raw-kind=
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

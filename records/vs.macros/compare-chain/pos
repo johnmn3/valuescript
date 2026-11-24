@@ -3,6 +3,8 @@ vs-pos 1 relative
 b0+19 2 2 12 2 24
 b0+29 2 2 3 6 87
 b0+31 2 -4 40 -4 96 vs.macros/-cmp-inline?
+b0+303 2 -4 87 -4 94
+b0+316 2 -4 40 -4 96 vs.macros/-cmp-inline?
 b0+839 2 3 5 6 86
 b0+841 2 4 17 4 47
 b0+859 2 4 7 4 48 vs.macros/-cmp-and

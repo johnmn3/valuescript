@@ -18,8 +18,7 @@ b0+944 2 6 42 6 59 vs.jit-wasm/call-arg
 b0+989 2 6 30 6 64
 b0+995 2 6 14 6 78 vs.jit-wasm/w5-rng-within?
 b0+1376 2 6 9 6 144 and
-b0+1378 2 -3 52 -3 71 vs.jit-wasm/param-slot
-b0+1460 2 -5 23 -5 52
+b0+1378 2 -5 23 -5 52
 b0+1462 2 6 107 6 124 vs.jit-wasm/call-arg
 b0+1507 2 6 95 6 129
 b0+1513 2 6 79 6 143 vs.jit-wasm/w5-rng-within?

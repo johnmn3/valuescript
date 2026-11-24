@@ -10,6 +10,7 @@ vs.jit-wasm/forms-count
 vs.jit-wasm/forms-nth
 vs.jit-wasm/ir-body
 vs.jit-wasm/ir-call-argc
+vs.jit-wasm/ir-get
 vs.jit-wasm/ir-if-else
 vs.jit-wasm/ir-if-test
 vs.jit-wasm/ir-if-then

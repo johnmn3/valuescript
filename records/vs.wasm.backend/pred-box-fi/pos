@@ -1,8 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+5 2 -1 15 -1 53
-b0+7 2 -13 9 -13 62 and
+b0+5 2 -29 9 -27 65 and
+b0+7 2 -25 31 -25 75 vs.wasm.backend/d-emit-as
 b0+9 2 5 18 5 28 vs.wasm.backend/cx-mb
 b0+19 2 5 3 5 29
-b0+23 2 -19 20 -17 51
-b0+27 0 0 0 0 0
+b0+23 0 0 0 0 0

@@ -1,0 +1,23 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-raw-idx
+source src/vs/jit_wasm.vs
+span sha256:78108ee3e588083a0e85a485bccb04394900af58f6387c4b3edc4a07d9c18c5f 512
+module fn fn.wasm sha256:cab1b20d0cb00056f474959f9f9ec61fa906ccd9c1f6e2a5119c2f31f6e94338 1365 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "value"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 4 "vs.jit.wasm-builder/local-get"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 6 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 7 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 9 "vs.jit.wasm-builder/i32-load"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 11 "vs.jit-wasm/w5-emit-rung"
+inline vs.jit-wasm/ir-lit-int
+inline vs.jit-wasm/w5-emit-aidx
+inline vs.jit-wasm/w5-emit-trunc-sat
+inline vs.jit-wasm/w5-op
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -4,11 +4,15 @@ not
 reader-symbol?
 vs.form-runtime/formCount
 vs.macros/-agg-extract-2
+vs.macros/-agg-fields-reading
 vs.macros/-agg-get-split
+vs.macros/-agg-hoist-row
 vs.macros/-agg-ksym
 vs.macros/-agg-row-bindings
 vs.macros/-agg-subst
 vs.macros/-agg-vsym
 vs.macros/-fnth
 vs.macros/-kw
+vs.macros/-vec2
+vs.macros/-vec3
 vs.macros/defn-core

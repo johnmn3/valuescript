@@ -2,11 +2,13 @@
 vs-pos 1 relative
 b0+11 2 2 16 2 24
 b0+148 2 2 12 2 48
-b0+155 2 -1 49 -1 67 vs.jit-wasm/w5-rng-min
-b0+165 2 -3 12 -3 41 vs.jit-wasm/w5-rng-within?
+b0+150 2 -1 81 -1 99 vs.jit-wasm/w5-rng-max
+b0+154 2 2 12 2 48
+b0+155 2 2 35 2 44
+b0+165 2 -1 49 -1 67 vs.jit-wasm/w5-rng-min
 b0+173 2 2 12 2 48
 b0+174 2 2 3 6 22
-b0+176 2 -68 28 -68 47
+b0+176 2 2 56 2 64
 b0+313 2 2 52 2 88
 b0+320 2 2 75 2 84
 b0+330 2 2 71 2 87
@@ -19,20 +21,18 @@ b0+527 2 3 26 3 58 vs.jit-wasm/w5-rng-min
 b0+529 2 3 48 3 57
 b0+539 2 3 26 3 58 vs.jit-wasm/w5-rng-min
 b0+610 2 3 5 6 21 cond
-b0+616 2 -72 77 -72 92 vs.jit-wasm/w5-op
+b0+616 2 3 23 3 59
 b0+628 2 3 5 6 21 cond
-b0+629 2 -1 18 -1 68 vs.jit-wasm/w5-rng-min
-b0+713 2 4 14 4 27
+b0+713 2 -2 98 -2 107
 b0+721 2 4 17 4 26
-b0+731 2 4 14 4 27
-b0+733 2 -1 18 -1 68 vs.jit-wasm/w5-rng-min
-b0+734 2 -1 69 -1 119 vs.jit-wasm/w5-rng-max
+b0+731 2 -2 98 -2 107
+b0+733 2 3 5 6 21 cond
+b0+734 2 -2 71 -2 80
+b0+816 2 3 5 6 21 cond
 b0+818 2 5 14 5 27
 b0+826 2 5 17 5 26
 b0+836 2 5 14 5 27
-b0+838 2 -1 69 -1 119 vs.jit-wasm/w5-rng-max
-b0+839 2 -68 32 -68 40
-b0+843 2 -1 69 -1 119 vs.jit-wasm/w5-rng-max
-b0+844 2 -1 18 -1 68 vs.jit-wasm/w5-rng-min
-b0+845 2 3 5 6 21 cond
+b0+838 2 3 5 6 21 cond
+b0+839 2 -1 69 -1 119 vs.jit-wasm/w5-rng-max
+b0+843 2 3 5 6 21 cond
 b0+846 0 0 0 0 0

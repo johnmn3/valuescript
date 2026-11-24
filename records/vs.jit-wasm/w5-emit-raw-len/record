@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-raw-len
+source src/vs/jit_wasm.vs
+span sha256:bb4b3bb00f0f34a5f073b6ca0f959584b23afdc8bb81bce242ca9cccb3f7bc5c 106
+module fn fn.wasm sha256:9d8159351a88b6de3835bd66e13761f81de0202af6782efc06a3a9dc8cc431d2 411 kind=1
+leaf fn 0 "vs.jit.wasm-builder/local-get"
+leaf fn 1 "vs.jit.wasm-builder/i32-load"
+layout none
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

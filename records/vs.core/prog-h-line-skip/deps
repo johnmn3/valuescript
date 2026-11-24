@@ -1,6 +1,7 @@
-+
-<
-=
 mmap/u8
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-long
+vs.core/num-lt
 vs.core/rt-addr
 vs.macros/defn-core

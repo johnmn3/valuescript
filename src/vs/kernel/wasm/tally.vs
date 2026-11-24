@@ -873,6 +873,8 @@
          (wasm/when (wasm/= lo (wasm/global-get TALLY_RTYP_TAG)) (wasm/return 1))   ;; a record's type box (Unit D)
          (wasm/when (wasm/= lo (wasm/global-get TALLY_LOCS_TAG)) (wasm/return 1))   ;; the source-location state: its every reference read (D10-4)
          (wasm/when (wasm/= lo 1919383664) (wasm/return 1))   ;; 'rgxp': a regex value, its source inline, no reference (Unit E)
+         ;; 'rawa': a raw array's data block (program_runtime.vs THE RAW ARRAY) — 8-byte numbers, no reference
+         (wasm/when (wasm/= lo 1635213682) (wasm/return (wasm/zero? (wasm/i32-load (wasm/+ b 4) :memory data))))
          ;; 'keyw': the READER's keyword form (program_runtime.vs kw2 / kw_of_str: its bytes inline, no reference), minted
          ;; fresh for every keyword a read reads — never the runtime keyword value ('kwlf', interned for the run). Unit F;
          ;; MEASURED before on the interim builder: one 64-B block every keyword a read-string read, the same `:a` each time
@@ -1001,6 +1003,8 @@
            (wasm/set! n (rt_form_n b lo))
            (wasm/when (wasm/< n 0) (tl_cnt (wasm/global-get TALLY_CNT_UNKNOWN_OFF) 1) (wasm/return w))
            (wasm/return (tl_slots mode w b 0 n)))
+         ;; a raw array's data block 'rawa' (program_runtime.vs THE RAW ARRAY): 8-byte numbers, no edge
+         (wasm/when (wasm/= lo 1635213682) (wasm/return w))
          (wasm/when (wasm/= lo (wasm/global-get RT_TK_ACCB))
            ;; the builder handle holds its data block; a NUMERIC builder's (kinds 1-8) slots are numbers: held as a leaf
            (wasm/set! kind (wasm/i32-load (wasm/+ b (wasm/global-get RT_ACCB_KIND_OFF)) :memory data))

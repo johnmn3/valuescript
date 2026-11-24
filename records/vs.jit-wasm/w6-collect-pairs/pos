@@ -15,9 +15,9 @@ b0+281 2 8 39 8 57 vs.jit-wasm/catch-count
 b0+442 2 8 36 8 60
 b0+450 2 8 23 8 61 and
 b0+454 2 5 7 18 12
-b0+456 2 -29 29 -29 47 vs.jit-wasm/catch-body
-b0+540 2 -35 19 -35 37 vs.jit-wasm/catch-nth
-b0+585 2 -29 29 -29 47 vs.jit-wasm/catch-body
+b0+456 2 9 23 9 60
+b0+540 2 9 37 9 55 vs.jit-wasm/catch-nth
+b0+585 2 9 23 9 60
 b0+591 2 5 7 18 12
 b0+593 2 10 23 10 48 vs.jit-wasm/w6-tail-throw-expr
 b0+1320 2 5 7 18 12

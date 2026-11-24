@@ -11,7 +11,14 @@
    Plan: the L07 plan C10 (gap ATOM-01, the epoch hand-off)."
   (:require [clojure.test :refer [deftest testing is]]))
 
+;; THE WARM-UP (stream 7, 2026-11-23): a program's FIRST reset! makes its write lambda's var-table row
+;; (core.vs prog-h-state-aset-fn: rt-var-put-absent!), a registry write — itself a won CAS that advances the epoch. MEASURED on
+;; CP17 (pair 9556c54e, specs/fold-fix/probes/s7/epoch2.vs): the first reset! of a program +2, the second +1, the forcing shape below
+;; +2 once warm; inside the bracket it read c1 + 3 (expected: 1044, actual: 1045). One reset! of a scratch atom before c0 keeps
+;; that one-time write out of the bracket, so the bracket holds exactly the writes it names.
+(def warm (atom nil))
 (deftest a-won-cas-increments-the-epoch-once-a-lost-attempt-not-at-all
+  (reset! warm 0)
   (let [a (atom {:x 1})
         c0 (js/kr.retire_epoch_current)
         _ (swap! a assoc :k 1)

@@ -1,0 +1,20 @@
+vs-record 1
+name vs.core/line-chunk-of
+source src/vs/core.vs
+span sha256:a0d263e82b01eda01bdb8b0471358ef833e249c9657c6ff5c323c9e66cc89fe2 268
+module fn fn.wasm sha256:7e9b17fc91ba643384b4fc1e0dc436eea31140985b39ac8774fdbfa5580cb1c6 1713 kind=1
+leaf fn 0 "vs.core/line-range-leaf?"
+leaf fn 1 "vs.core/rt-strlen"
+leaf fn 2 "less-than"
+leaf fn 3 "vs.core/rt-str-byte-at"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.core/prog-h-line-chunk"
+leaf fn 6 "vs.core/deferred-text?"
+leaf fn 7 "vs.core/deferred-text-range"
+leaf fn 8 "vs.core/file-range?"
+leaf fn 9 "\x0a"
+leaf fn 10 "vs.core/rt-cs-split"
+inline vs.core/line-range-lim
+inline vs.core/prog--clojure-string--split-lines
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

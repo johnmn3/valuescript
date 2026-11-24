@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit.runtime-abi/wext-module-for
 source src/vs/jit/runtime_abi.vs
-span sha256:ea79d78b1190716bfaebb21bf683d84cc8375b39160bb7059d073cdfb874b255 4880
-module fn fn.wasm sha256:088b9ea7de73364d2205db89dc73bf301da445146674f0740aaf67cda4a878d2 5442 kind=1
+span sha256:207259332d0ce2507bb5e845be2250ead75f542539e7904d5499491859ea3990 4949
+module fn fn.wasm sha256:1a351cbb24578d4ba230adf2b0374e374ffdc3912b3b6c7ec1ceaa1f217e7765 5495 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -30,7 +30,7 @@ leaf fn 23 "vs.jit-wasm/w4-param-slots"
 leaf fn 24 "vs.jit-wasm/w5-fn-cx-positions"
 leaf fn 25 "vs.jit-wasm/-vempty"
 leaf fn 26 "vs.jit-wasm/w5-fn-cx?"
-leaf fn 27 "vs.jit-wasm/w5-fn-sc-env"
+leaf fn 27 "vs.jit-wasm/w5-fn-sc-env-for"
 leaf fn 28 "vs.jit-wasm/wext-sc-local-bytes"
 leaf fn 29 "vs.jit-wasm/w5-code-begin-wide"
 leaf fn 30 "vs.jit-wasm/w5-sc-base"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-try-site
 source src/vs/macros.vs
 span sha256:46007fdced98d70b74481c3ad62349c5747e01b937edbec56062ce1fe7a46226 10728
-module fn fn.wasm sha256:9646e7e5e551e88176da0a0bd731fe1cd5992e9c92d3a6e46a2563acfc4ab9e0 22323 kind=1
+module fn fn.wasm sha256:fc1c9818d3e43a25841aee1b05f70f34eda2f6d02cba6ddc52e3b865887d53e1 21720 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "values-equal"
@@ -40,22 +40,13 @@ leaf fn 33 "str"
 leaf fn 34 "__aggcap"
 leaf fn 35 "vs.macros/-agg-helper-defn"
 leaf fn 36 "vs.macros/-agg-merge-defn"
-leaf fn 37 "vs.macros/byterow-mode"
-leaf fn 38 "lookup-value"
-leaf fn 39 "deref"
-leaf fn 40 "VS_BYTEROW"
-leaf fn 41 "System/getenv"
-leaf fn 42 "1"
-leaf fn 43 "trace"
-leaf fn 44 "reset!"
-leaf fn 45 "greater-or-equal"
-leaf fn 46 "tab"
-leaf fn 47 "vs.reader-host/sym"
-leaf fn 48 "vs.macros/-agg-byte-loop-defn"
-leaf fn 49 "vs.macros/-agg-cap-defn"
-leaf fn 50 "identity"
-leaf fn 51 "lowered"
-leaf fn 52 "vs.macros/agg-emit-site"
+leaf fn 37 "tab"
+leaf fn 38 "vs.reader-host/sym"
+leaf fn 39 "vs.macros/-agg-byte-loop-defn"
+leaf fn 40 "vs.macros/-agg-cap-defn"
+leaf fn 41 "identity"
+leaf fn 42 "lowered"
+leaf fn 43 "vs.macros/agg-emit-site"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-acc1

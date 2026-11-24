@@ -1,0 +1,141 @@
+diff --git a/src/vs/analyzer.vs b/src/vs/analyzer.vs
+index d306a976f1..ed8df461d0 100644
+--- a/src/vs/analyzer.vs
++++ b/src/vs/analyzer.vs
+@@ -7144,8 +7144,8 @@
+ (def rd-forms (atom []))
+ (def rd-busy (atom false))
+ ;; the lines var the direct fold walk's arm A' emitted its site over while the var is deferred (f6-direct-emit-a's dsrc
+-;; branch sets it; auto-walk-analyze clears it around each root form): its bare name, else nil. rd-held-index reads it.
+-(def rd-walk-held (atom nil))
++;; branch sets it; auto-walk-analyze clears it around each root form): the bare names (the lines var; its text var when deferred too), else nil. rd-held? reads it.
++(def rd-walk-held (atom nil))   ;; a vector of bare names, or nil
+ (def rd-pending (atom nil))
+ (def rd-slurp-arm (atom false))
+ (def rd-trace-mode (atom 0))
+@@ -7467,6 +7467,19 @@
+                 entry)))
+     nil))
+ 
++;; is nm of namespace nsn a var the record holds under kind ("text" | "lines")
++(defn rd-kind-var? [nm nsn kind]
++  (let [vars (rd-vars-vec)
++        n (form-count vars)]
++    (loop [i 0]
++      (if (< i n)
++        (let [e (form-nth vars i)]
++          (if (if (= (form-nth e 0) nm) (if (= (form-nth e 1) kind) (= (form-nth e 2) nsn) false) false)
++            true
++            (recur (+ i 1))))
++        false))))
++;; is nm of namespace nsn a text var the record holds (its root a deferred text until forced)
++(defn rd-text-var? [nm nsn] (rd-kind-var? nm nsn "text"))
+ ;; is nm of namespace nsn a lines var the record holds (its root the file-range of a deferred text until forced)
+ (defn rd-lines-var? [nm nsn]
+   (let [vars (rd-vars-vec)
+@@ -7763,35 +7776,35 @@
+ ;;   force vanilla-1brc/lines before a form that may read it
+ ;; — every line of the file made at the site that exists to never make them: fold-ms 1,613 where the cut, the units
+ ;; and the merges measured apart sum to ~860 (probes/gen/unit_cost.vs), and 1,528 with ONE chunk.
+-;; rd-held-index: the index in vars of the lines var the walk's emission holds deferred, -1 for none — the walk said
+-;; so (rd-walk-held), the form is asked while the walk's result is analyzed (auto-walk-busy), and it holds the
+-;; emission's own raw capture NAME__f6cap (so a walk result that dropped the emission is forced as before). Every read
+-;; of the var in that emission is the walk's: the root as stored (f6-direct-ident-raw, f6-direct-cap-raw!) and the
+-;; site as written behind its own force (f6-direct-emit-a's orig) — and the as-written form named the var once, as the
+-;; site's source (rd-aware-index, rd-aprime-site?), or the hook would not have answered nil.
+-(defn rd-held-index [form vars nsn]
+-  (let [h (deref rd-walk-held)]
+-    (if (if (nil? h) false (if (deref auto-walk-busy) (< 0 (rd-count form (str h "__f6cap"))) false))
+-      (loop [i 0]
+-        (if (< i (form-count vars))
+-          (let [e (form-nth vars i)]
+-            (if (if (= (form-nth e 0) h) (if (= (form-nth e 1) "lines") (= (form-nth e 2) nsn) false) false)
+-              (do (rd-trace! (str "site emission: " h " stays deferred (arm A' reads its root raw and forces it before its fallback)"))
+-                  i)
+-              (recur (+ i 1))))
+-          -1))
+-      -1)))
++;; rd-held?: is the record entry e a var the walk's emission holds deferred — the walk said so (rd-walk-held: the
++;; lines var, and its text var when that is deferred too), the form is asked while the walk's result is analyzed
++;; (auto-walk-busy), and it holds the emission's own raw capture NAME__f6cap (so a walk result that dropped the
++;; emission is forced as before). Every read of such a var in that emission is the walk's: the root as stored
++;; (f6-direct-ident-raw, f6-direct-cap-raw!); for the lines var the site as written behind its own force
++;; (f6-direct-emit-a's orig); for the text var the one call that cuts the chunks, which reads a deferred text itself
++;; (vs.core/prog-h-fold-line-chunks). The as-written form named the lines var once, as the site's source
++;; (rd-aware-index, rd-aprime-site?), and the text var not at all, or the hook would not have answered nil.
++(defn rd-held? [form e nsn]
++  (let [h (deref rd-walk-held)
++        nm (form-nth e 0)]
++    (if (if (nil? h) false (if (deref auto-walk-busy) (= (form-nth e 2) nsn) false))
++      (if (loop [i 0] (if (< i (form-count h)) (if (= (form-nth h i) nm) true (recur (+ i 1))) false))
++        (if (< 0 (rd-count form (str nm "__f6cap")))
++          (do (rd-trace! (str "site emission: " nm " stays deferred (arm A' reads its root raw)"))
++              true)
++          false)
++        false)
++      false)))
+ 
+ ;; THE HOOK'S REWRITE: the root form as it is analyzed, nil when it stands as written and is no aware reader.
+ ;; Records a deferred text def and its lines def; forces every deferred var the form may read but the one it is the
+ ;; aware reader of — and, where the direct fold walk's arm A' takes the form's site over the lines var
+ ;; (rd-aprime-site?), not that lines var: A' reads the text, and its fallback forces lines itself. The walk's own
+-;; emission of such a site, asked about in its turn, is left the same way (rd-held-index).
++;; emission of such a site, asked about in its turn, is left the same way (rd-held?).
+ (defn rd-rewrite [form scope ns]
+   (let [vars (rd-vars-vec)
+         nv (form-count vars)
+         nsn (vs.analyzer-scope/nsc-name ns)
+-        hp (if (< 0 nv) (rd-held-index form vars nsn) -1)
+         dyn (if (< 0 nv) (rd-dyn? form) false)
+         ai0 (if (if (< 0 nv) (not dyn) false) (rd-aware-index form ns vars) -1)
+         lines? (if (< ai0 0) false (= (form-nth (form-nth vars ai0) 1) "lines"))
+@@ -7809,7 +7822,7 @@
+         nf (loop [i 0 k 0]
+              (if (< i nv)
+                (recur (+ i 1)
+-                      (if (if (= i ai) true (if (= i ap) true (= i hp)))
++                      (if (if (= i ai) true (if (= i ap) true (rd-held? form (form-nth vars i) nsn)))
+                         k
+                         (if (if dyn true (rd-reads? form (form-nth (form-nth vars i) 0) false)) (+ k 1) k)))
+                k))
+@@ -7825,7 +7838,7 @@
+                   (if (< i nv)
+                     (let [e (form-nth vars i)]
+                       (recur (+ i 1)
+-                             (if (if (= i ai) true (if (= i ap) true (= i hp)))
++                             (if (if (= i ai) true (if (= i ap) true (rd-held? form e nsn)))
+                                a
+                                (if (if dyn true (rd-reads? form (form-nth e 0) false))
+                                  (do (rd-trace! (str "force " (form-nth e 2) "/" (form-nth e 0) " before a form that may read it"))
+@@ -7939,19 +7952,28 @@
+       ;; the site as written, the fallback and the engine's rerun, forces it first, as the hook's force form would have
+       (let [nsn (vs.analyzer-scope/nsc-name (form-nth cx 5))
+             dsrc (rd-lines-var? (reader-symbol-name src) nsn)
++            ;; the text is deferred too: its root is checked as stored and the cut reads it itself — no force, so no
++            ;; string of the whole file is ever stored (a var's or a cell's store seals it: SHA-256 over every byte)
++            dtx (if dsrc (rd-text-var? (reader-symbol-name t) nsn) false)
+             orig0 (f6-direct-orig site n src)
+             orig (if dsrc
+                    (f6-direct-l3 (f6-direct-sym "do") (rd-force-form (reader-symbol-name src) nsn) orig0)
+                    orig0)]
+         (if dsrc
+-          (do (reset! rd-walk-held (reader-symbol-name src))
++          (do (reset! rd-walk-held
++                      (make-vector (if dtx
++                                     (accumulator-2 (reader-symbol-name src) (reader-symbol-name t))
++                                     (accumulator-1 (reader-symbol-name src)))))
+               (f6-direct-cap-raw! src cx)
+-              (f6-direct-caps! (make-vector (accumulator-2 t cfn)) cx))
++              (if dtx
++                (do (f6-direct-cap-raw! t cx)
++                    (f6-direct-caps! (make-vector (accumulator-1 cfn)) cx))
++                (f6-direct-caps! (make-vector (accumulator-2 t cfn)) cx)))
+           (f6-direct-caps! (make-vector (accumulator-3 src t cfn)) cx))
+         (f6-direct-l3 let-sym
+                       (make-vector (accumulator-4 n nform
+                                                   cs (f6-direct-l4 if-sym (if dsrc (f6-direct-ident-raw src) (f6-direct-ident src))
+-                                                                   (f6-direct-l4 if-sym (f6-direct-ident t)
++                                                                   (f6-direct-l4 if-sym (if dtx (f6-direct-ident-raw t) (f6-direct-ident t))
+                                                                                  (f6-direct-l4 if-sym (f6-direct-ident cfn)
+                                                                                                (f6-direct-l3 (f6-direct-core "prog-h-fold-line-chunks") t n)
+                                                                                                nil)

@@ -1,0 +1,54 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-aset-stmt
+source src/vs/jit_wasm.vs
+span sha256:45786e9d2d9a7320f5f1ed110b41b48e1b99d826fd220f45c73379631375bf5a 2672
+module fn fn.wasm sha256:580bdbc8b7d372b75cf025e73998d23c2a68d130a41b2da43e187dc1e4dd4ee1 4046 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/local-windex"
+leaf fn 3 "vs.jit-wasm/w5-raw-ix-kind"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.jit-wasm/w5-aset-stmt-vt"
+leaf fn 6 "vs.jit-wasm/numbox-scratch"
+leaf fn 7 "vs.jit-wasm/w5-emit-acc-test"
+leaf fn 8 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 9 "vs.jit.wasm-builder/local-get"
+leaf fn 10 "vs.jit.wasm-builder/i32-load"
+leaf fn 11 "vs.jit.wasm-builder/i32-const"
+leaf fn 12 "vs.jit.wasm-builder/i32-sub"
+leaf fn 13 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 16 "vs.jit-wasm/w5-emit-raw-ix-ok"
+leaf fn 17 "vs.jit.wasm-builder/i32-eq"
+leaf fn 18 "vs.jit-wasm/w5-emit-door-guard"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 20 "vs.jit-wasm/w5-emit-raw-idx"
+leaf fn 21 "vs.jit.wasm-builder/i32-shl"
+leaf fn 22 "vs.jit.wasm-builder/i32-add"
+leaf fn 23 "vs.jit-wasm/w5-emit-door-f64"
+leaf fn 24 "vs.jit-wasm/w5-emit-rung"
+leaf fn 25 "vs.jit-wasm/w5-emit-typed"
+leaf fn 26 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 27 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 28 "vs.jit.wasm-builder/local-set"
+leaf fn 29 "vs.jit-wasm/w5-emit-raw-kind-ok"
+leaf fn 30 "vs.jit-wasm/w5-emit-raw-store"
+leaf fn 31 "vs.jit-wasm/w5-emit-box-local"
+leaf fn 32 "vs.jit-wasm/w6-mt-host"
+leaf fn 33 "vs.jit-wasm/w5-coerce"
+leaf fn 34 "vs.jit-wasm/-wcoff"
+leaf fn 35 "vs.jit-wasm/wu-fi-d3"
+leaf fn 36 "vs.jit-wasm/w5-emit-dcall"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-emit-as
+inline vs.jit-wasm/w5-emit-raw-addr
+inline vs.jit-wasm/w5-emit-raw-box
+inline vs.jit-wasm/w5-emit-raw-kind=
+inline vs.jit-wasm/w5-emit-raw-test
+inline vs.jit-wasm/w5-mmap-scratch
+inline vs.jit-wasm/w5-op
+inline vs.jit-wasm/w5-raw-mem
+inline vs.jit-wasm/w5-raw-sv
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

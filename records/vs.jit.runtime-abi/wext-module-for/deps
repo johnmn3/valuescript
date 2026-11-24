@@ -19,7 +19,7 @@ vs.jit-wasm/w5-emit-tail
 vs.jit-wasm/w5-fn-cx-positions
 vs.jit-wasm/w5-fn-cx?
 vs.jit-wasm/w5-fn-recur-safe?
-vs.jit-wasm/w5-fn-sc-env
+vs.jit-wasm/w5-fn-sc-env-for
 vs.jit-wasm/w5-loop-open
 vs.jit-wasm/w5-sc-base
 vs.jit-wasm/w5-sc-pure?

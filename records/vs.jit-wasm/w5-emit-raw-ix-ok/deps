@@ -1,0 +1,17 @@
+=
+vs.jit-wasm/w5-emit-guard-test-one
+vs.jit-wasm/w5-emit-raw-idx
+vs.jit-wasm/w5-emit-raw-len
+vs.jit-wasm/w5-emit-rung
+vs.jit-wasm/w5-emit-trunc-sat
+vs.jit-wasm/w5-op
+vs.jit.wasm-builder/f64-convert-i32-s
+vs.jit.wasm-builder/f64-eq
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/i32-lt-u
+vs.jit.wasm-builder/if-result-i32
+vs.jit.wasm-builder/local-get
+vs.jit.wasm-builder/wasm-buffer-else
+vs.jit.wasm-builder/wasm-buffer-end
+vs.macros/cond-core
+vs.macros/defn-core

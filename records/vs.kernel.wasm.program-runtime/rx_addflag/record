@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rx_addflag
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f03d7c0929e9c70af9ad2b13f5aa80b51f502c512f5a921b5b92129fc32fd156 532
-module kbody k1.body sha256:20038c80dd78b91ea39d110841868718449fd84aa9b24e3423895d57c4f34b84 76 mode=k1
+module kbody k1.body sha256:36153e3aeda227b0dd8f35251a300be5865f108a9562f7da7294d1530aa8a39f 76 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

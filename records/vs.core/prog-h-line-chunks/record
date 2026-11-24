@@ -1,24 +1,9 @@
 vs-record 1
 name vs.core/prog-h-line-chunks
 source src/vs/core.vs
-span sha256:56e7a1f9d21c66b242ae17d31c5657fcdc5f40fc561c9a9ecc55353f0b16d4a0 361
-module fn fn.wasm sha256:ea50ac5a0c91ba8770d72e1b4f7b3eeb93d672f81ea2c06174765051606aaa10 2189 kind=1
+span sha256:a536c177a371c794979651a24642f72749b671d8d9d500eff81241e9c206a1ac 144
+module fn fn.wasm sha256:615ef8c4c251d77b48378139f2ef3aed24240effefcf2a2edaf03a28d7ef332a 427 kind=1
 leaf fn 0 "vs.core/rt-struct-get"
-leaf fn 1 "vs.core/rt-vec0"
-leaf fn 2 "vs.core/rt-addr"
-leaf fn 3 "mmap/u8"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/rt-num"
-leaf fn 6 "vs.core/rt-nan?"
-leaf fn 7 "vs.core/line-range-shape"
-leaf fn 8 " vs-line-range-word"
-leaf fn 9 "vs.core/rt-var-find"
-leaf fn 10 " vs-line-range-lay"
-leaf fn 11 "vs.core/rt-struct-alloc-t"
-leaf fn 12 "vs.core/rt-struct-set-mut"
-leaf fn 13 "vs.core/rt-vconj"
-inline vs.core/line-range
-inline vs.core/prog--min--2
-inline vs.core/prog-h-line-skip
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+leaf fn 1 "vs.core/prog-h-line-chunks-of"
+layout none
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

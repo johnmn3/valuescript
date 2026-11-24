@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/-agg-byte-loop-defn
 source src/vs/macros.vs
-span sha256:302eded4ad4c0c4ae52d2f538d669278748e65f12a285d5219ac3b28562f310a 2233
-module fn fn.wasm sha256:7b12c69265fa614704f21e7a754cae7e54b91db5a048b0c1a3181731670e9965 10851 kind=1
+span sha256:e56e17b6656fd3f2a3af575dcd808681bc1704297897bcfb4249d235a43996aa 2199
+module fn fn.wasm sha256:e8443f958362ce7a0315c38f8fa6f740fab364f8be54f38f411dcb2014b26bc4 10823 kind=1
 leaf fn 0 "vs.macros/-agg-byte-loop-name"
 leaf fn 1 "tab"
 leaf fn 2 "vs.reader-host/sym"
@@ -34,16 +34,14 @@ leaf fn 27 "let"
 leaf fn 28 "long"
 leaf fn 29 "loop"
 leaf fn 30 "<"
-leaf fn 31 "rt-scan16"
-leaf fn 32 "vs.core"
-leaf fn 33 "vs.macros/-list5"
-leaf fn 34 "="
-leaf fn 35 "-"
-leaf fn 36 "vs.macros/-wc-u8"
-leaf fn 37 "vs.macros/-list3"
-leaf fn 38 "vs.macros/-vec2"
-leaf fn 39 "vs.macros/-sym"
-leaf fn 40 "vs.macros/-list4"
+leaf fn 31 "vs.macros/-agg-byte-loop-eol"
+leaf fn 32 "="
+leaf fn 33 "-"
+leaf fn 34 "vs.macros/-wc-u8"
+leaf fn 35 "vs.macros/-list3"
+leaf fn 36 "vs.macros/-vec2"
+leaf fn 37 "vs.macros/-sym"
+leaf fn 38 "vs.macros/-list4"
 inline vs.macros/-acc-push
 inline vs.macros/-acc5
 inline vs.macros/-acc6

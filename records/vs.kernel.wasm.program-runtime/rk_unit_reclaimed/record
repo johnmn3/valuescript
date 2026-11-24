@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_unit_reclaimed
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:3f00d0e18ac4f94e198c4774c772903121cafd4e662cb75b09643c1cd3975ea5 94
-module kbody k1.body sha256:f7586030763794bac07834ee385d7a072a9b61c59a79b544e6374fc964e45170 7 mode=k1
+module kbody k1.body sha256:f0446ffe66e3a3e022fa234e684c8e299b7b32a90689a0183375d1c631ccd45a 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-unit-reclaimed"
 layout kernel

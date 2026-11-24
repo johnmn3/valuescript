@@ -4,10 +4,10 @@ b0+31 2 2 7 2 35
 b0+117 2 2 3 14 97
 b0+119 2 3 13 3 25 vs.macros/-sym
 b0+129 2 3 5 3 88 vs.macros/-list3
-b0+131 2 -12 11 -12 25 vs.macros/-agg-t
-b0+141 2 -10 7 -10 65 vs.macros/-acc4
+b0+131 2 -14 12 -14 26 vs.macros/-agg-t
+b0+141 2 -12 11 -12 25 vs.macros/-acc4
 b0+143 2 3 69 3 80
-b0+153 2 -10 7 -10 65 vs.macros/-acc4
+b0+153 2 -12 11 -12 25 vs.macros/-acc4
 b0+183 2 3 26 3 82 vs.macros/-make-vector
 b0+556 2 3 5 3 88 vs.macros/-list3
 b0+953 2 2 3 14 97

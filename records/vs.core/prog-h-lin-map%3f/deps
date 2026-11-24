@@ -1,0 +1,7 @@
+=
+vs.core/prog-h-host-obj?
+vs.core/rt-map?
+vs.core/rt-set?
+vs.core/rt-transient?
+vs.core/rt-typed-kind
+vs.macros/defn-core

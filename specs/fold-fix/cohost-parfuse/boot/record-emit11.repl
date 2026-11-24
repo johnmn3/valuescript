@@ -1,0 +1,29 @@
+;; record-emit11.repl — record-emit10.repl with cohost's boot profiler on (boot! {:profile? true} · print-profile!: the
+;; phases read / codemod / eval / scan / setup and the top 20 forms by eval and by codemod time), outputs under /w/s4, and
+;; the vanilla input /w/nk1/v2k.txt (the seeded generator's first 2,000 rows: `head -2000` of v500k). Stream 4 item 1:
+;; where the stock core.clj boot's time goes, A/B across a REPL-engine change (two boot programs, one script).
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/cp-lib.repl")
+(alter-var-root (var cohost.policy/host-overrides) update-in [:vs :stock] disj (quote load))
+(println "SEAM lists: host-shells?" (:host-shells? (cohost.policy/lists :vs false false))
+         "natives" (count (cohost.adapter/natives)))
+(def r (boot-root "/wt/cohost-main/resources/cohost/clojure-1.12.0" {:record? true :profile? true}))
+(cohost.boot/print-profile!)
+(def row-path (quote [subs parse-long min max get assoc! inc * = - persistent! transient conj! + < count nth]))
+(doseq [s row-path]
+  (let [cv (ns-resolve (quote cohost.core) s) hv (ns-resolve (quote clojure.core) s)]
+    (println "ROW-PATH" s (if (and cv hv (identical? (var-get cv) (var-get hv))) "HOST" "STOCK"))))
+(check "reduce" (quote (reduce + (map inc (range 10)))))
+(check "transient" (quote (persistent! (assoc! (transient {}) :a (inc 1)))))
+(check "parse" (quote [(parse-long "-12") (subs "abcdef" 1 3) (min 3 1 2) (max 3 1 2)]))
+(stock (quote (alter-var-root (var *command-line-args*) (constantly ["/w/nk1/v2k.txt" "250000" "phases"]))))
+(println "STAGE eval-str start")
+(def t0 (cohost.adapter/nano-time))
+(def v (try (cohost.boot/eval-str (slurp "/valuescript/specs/fold-fix/probes/vanilla_stream.vs"))
+            (catch Throwable e (println "EVAL-STR THREW" (pr-str e)) :threw)))
+(println "STAGE eval-str done ms" (quot (- (cohost.adapter/nano-time) t0) 1000000) "value" (pr-str v))
+(def ev (cohost.boot/snapshot-stop!))
+(println "STAGE record events" (count ev) (pr-str (frequencies (map :op ev))))
+(println "STAGE natives recorded" (pr-str (map (juxt :lib :sym) (filter (fn [e] (= :native (:op e))) ev))))
+(spit "/w/s4/vanilla-events11.edn" (pr-str ev))
+(def emit-out "/w/s4/cohost_vanilla11.vs")
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/emit-cp.repl")

@@ -1,0 +1,13 @@
+(ns arity9)
+;; stream 2: a compiled program's call of a 9- and an 11-parameter kernel row (add-row!, add-row-w!), and of a user defn
+;; of 9 and 11 fixed params — the generic path's fixed-operand limit (macros.vs -agg-helper-row's note)
+(defn f9 [a b c d e f g h i] (+ a b c d e f g h i))
+(defn f11 [a b c d e f g h i j k] (+ a b c d e f g h i j k))
+(println "user f9" (f9 1 2 3 4 5 6 7 8 9))
+(println "user f11" (f11 1 2 3 4 5 6 7 8 9 10 11))
+(def tab (vs.ThreadUnsafePscr/open! 4 (vs.core/prog-h-tuple-shape 4 5) 2 0 0))
+(println "open" (not= 0 tab))
+(println "add-row! 9" (vs.ThreadUnsafePscr/add-row! tab "oslo" 5 5 5 1 0 0 0))
+(println "add-row-w! 11" (vs.ThreadUnsafePscr/add-row-w! tab "xxosloyy" 2 6 9 9 9 1 0 0 0))
+(println "promote" (vs.ThreadUnsafePscr/promote tab))
+(vs.ThreadUnsafePscr/close! tab)

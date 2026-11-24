@@ -1510,6 +1510,13 @@
             outs (map (fn [[s]] (rd! s "out.txt")) wins)
             errs (map (fn [[s]] (rd! s "err.txt")) wins)
             _ (err! ctx (render-lines (mapcat (fn [o] (filter (fn [l] (re-find #"^(RUNG-OFF|SCOPE-OPEN|UNI-GAP) " l)) (lines-of o))) outs)))
+            ;; the analyzer's own trace lines (VS_ROW_TRACE: the defer hook's and the direct fold walk's decisions;
+            ;; VS_F5_TRACE: the aggregation's tier a site) go to stderr too, each ONCE, in first-seen order: every window
+            ;; walks the forms before its own, so one form's line repeats. This is scripts/vs-wasm-leg's 8a81a6ac67
+            ;; (`grep -hE '^(VS_ROW_TRACE|VS_F5_TRACE) ' "${outs[@]}" | awk '!seen[$0]++' >&2`), moved here when the
+            ;; launcher froze (2026-11-24). MEASURED before 8a81a6ac67 (2026-11-23, vanilla_main under VS_ROW_TRACE=1
+            ;; VS_F5_TRACE=1): the windowed compile printed none.
+            _ (err! ctx (render-lines (distinct (mapcat (fn [o] (filter (fn [l] (re-find #"^(VS_ROW_TRACE|VS_F5_TRACE) " l)) (lines-of o))) outs))))
             ;; read · analyze · ir from the LAST window: a window stops its walk at its own end (boot.vs, 2026-11-23),
             ;; so only the last (open-ended) one IRs every form and counts every root
             _ (out! ctx (render-lines (take 3 (numeric-lines (last outs)))))

@@ -1,0 +1,8 @@
+vs.core/num-long
+vs.core/num-lt
+vs.core/num-min
+vs.core/prog-h-line-chunk
+vs.core/prog-h-line-skip
+vs.core/rt-vconj
+vs.core/rt-vec0
+vs.macros/defn-core

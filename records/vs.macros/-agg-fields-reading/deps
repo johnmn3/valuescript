@@ -1,0 +1,16 @@
++
+<
+=
+reader-symbol-name
+reader-symbol?
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.form-runtime/isVector
+vs.macros/-agg-head
+vs.macros/-agg-plain-pattern?
+vs.macros/-agg-subst
+vs.macros/-fnth
+vs.macros/-list3
+vs.macros/-sym
+vs.macros/-val-eq
+vs.macros/defn-core

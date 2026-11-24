@@ -3,11 +3,13 @@ vs-pos 1 relative
 b0+11 2 2 13 2 41
 b0+19 2 2 3 10 12
 b0+21 2 3 14 3 28 vs.macros/-truthy?
-b0+104 2 -7 27 -4 74 and
+b0+104 2 -9 54 -9 79 vs.macros/-val-eq
 b0+156 2 3 14 3 28 vs.macros/-truthy?
 b0+257 2 -21 31 -21 52
 b0+261 2 3 14 3 28 vs.macros/-truthy?
 b0+466 2 3 9 8 53 and
+b0+521 2 -6 36 -6 65 vs.macros/-val-eq
+b0+533 2 3 9 8 53 and
 b0+552 2 4 19 4 40
 b0+560 2 4 14 4 41
 b0+641 2 -8 23 -8 52
@@ -19,16 +21,10 @@ b0+1047 2 -18 15 -2 64
 b0+1051 2 -39 23 -39 44
 b0+1052 2 -20 17 -20 46 vs.macros/-val-eq
 b0+1172 2 -20 13 -2 65
-b0+1265 2 -9 29 -9 53 vs.macros/-val-eq
-b0+1293 2 -66 44 -66 71 vs.macros/-make-vector
-b0+1305 2 -9 29 -9 53 vs.macros/-val-eq
-b0+1409 2 -7 32 -5 92 or
 b0+1506 2 -28 11 -25 19
 b0+1508 2 -24 13 -24 48
 b0+1512 2 -28 11 -25 19
-b0+1516 2 -7 32 -5 92 or
-b0+1517 2 -9 29 -9 53 vs.macros/-val-eq
-b0+1518 2 -20 13 -2 65
+b0+1516 2 -20 13 -2 65
 b0+1611 2 -20 17 -20 46 vs.macros/-val-eq
 b0+1612 2 -39 23 -39 44
 b0+1614 2 5 14 5 28 vs.macros/-js-obj?
@@ -36,33 +32,24 @@ b0+1620 2 -18 19 -18 53 vs.macros/-val-eq
 b0+1622 2 -9 25 -9 80 or
 b0+1704 2 -18 19 -18 53 vs.macros/-val-eq
 b0+1706 2 6 14 6 29 vs.macros/-truthy?
-b0+1814 2 -9 54 -9 79 vs.macros/-val-eq
-b0+1826 2 6 14 6 29 vs.macros/-truthy?
 b0+1845 2 -37 9 -37 53 vs.macros/-val-eq
 b0+1849 2 6 14 6 29 vs.macros/-truthy?
 b0+1850 2 -39 7 -39 45 or
 b0+1940 2 -37 5 -2 69
-b0+1983 2 -7 36 -7 61 vs.macros/-val-eq
-b0+2034 2 -37 5 -2 69
 b0+2150 2 6 14 6 29 vs.macros/-truthy?
 b0+2151 2 -18 19 -18 53 vs.macros/-val-eq
 b0+2153 2 -13 25 -13 51 vs.macros/-val-eq
-b0+2181 2 -7 62 -7 88 vs.macros/-val-eq
-b0+2193 2 -13 25 -13 51 vs.macros/-val-eq
 b0+2235 2 -18 19 -18 53 vs.macros/-val-eq
 b0+2237 2 7 24 7 46 vs.macros/-js-get
-b0+2404 2 -6 36 -6 65 vs.macros/-val-eq
-b0+2411 2 7 24 7 46 vs.macros/-js-get
 b0+2573 2 7 14 7 47 vs.macros/-truthy?
 b0+3020 2 -18 19 -18 53 vs.macros/-val-eq
 b0+3106 2 8 29 8 50 vs.macros/-js-get
+b0+3398 2 -7 36 -7 61 vs.macros/-val-eq
+b0+3403 2 8 29 8 50 vs.macros/-js-get
 b0+3442 2 -15 19 -14 79 vs.macros/-truthy?
-b0+3444 2 -7 32 -5 92 or
-b0+3501 2 -6 66 -6 93 vs.macros/-val-eq
-b0+3503 2 -15 19 -14 79 vs.macros/-truthy?
+b0+3472 2 -7 62 -7 88 vs.macros/-val-eq
+b0+3484 2 -15 19 -14 79 vs.macros/-truthy?
 b0+3889 2 -17 21 -17 59
-b0+3952 2 -4 58 -4 72
-b0+3957 2 -17 21 -17 59
 b0+3970 2 -18 19 -18 53 vs.macros/-val-eq
 b0+3982 2 -8 23 -8 52
 b0+3986 2 3 9 8 53 and

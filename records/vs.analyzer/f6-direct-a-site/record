@@ -1,0 +1,34 @@
+vs-record 1
+name vs.analyzer/f6-direct-a-site
+source src/vs/analyzer.vs
+span sha256:c2c27c06b84f8765c7a707298fe0570eed7c48b12cdf2012d24f821c19a3700f 1374
+module fn fn.wasm sha256:929b90de67b1c8fc4f4d90be0b4514acc7ee29836a0896c0ed1cba301db7dc1f 5921 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "vs.analyzer/rd-f1-norm"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/f1-site"
+leaf fn 5 "reduce"
+leaf fn 6 "values-equal"
+leaf fn 7 "map"
+leaf fn 8 "partition-all"
+leaf fn 9 "vs.analyzer/f1-core-head?"
+leaf fn 10 "clojure.core"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "vs.analyzer/accumulator-3"
+leaf fn 13 "vs.analyzer/make-list"
+leaf fn 14 "vs.analyzer/accumulator-4"
+leaf fn 15 "F6-A off: F1's site is not one map step over (partition-all N SRC)"
+leaf fn 16 "vs.analyzer/f6-direct-unit-def"
+leaf fn 17 "vs.analyzer/null-form?"
+leaf fn 18 "vs.analyzer/__vs-isNumberForm"
+leaf fn 19 "vs.analyzer/form-set?"
+leaf fn 20 "vs.macros/f6-reduced-scan"
+leaf fn 21 "F6-A off: RF / CFN not unit defns, INIT not simple, or a fn may make `reduced`"
+inline vs.analyzer/f6-direct-l3
+inline vs.analyzer/f6-direct-l4
+inline vs.analyzer/f6-direct-simple?
+inline vs.analyzer/rd-f1-site
+inline vs.analyzer/rd-pa?
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

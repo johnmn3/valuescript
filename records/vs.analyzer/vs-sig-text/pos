@@ -3,8 +3,6 @@ vs-pos 1 relative
 b0+19 2 2 3 3 69
 b0+21 2 -1 37 -1 61
 b0+104 2 2 12 2 34 vs.analyzer/vs-join-names
-b0+142 2 -24 70 -24 84
-b0+433 2 2 12 2 34 vs.analyzer/vs-join-names
 b0+446 2 2 42 2 57
 b0+529 2 2 39 2 60
 b0+532 2 2 35 2 68
@@ -13,8 +11,6 @@ b0+542 2 3 15 3 30
 b0+625 2 3 12 3 33
 b0+715 2 -2 13 -2 43 or
 b0+720 2 3 41 3 63 vs.analyzer/vs-join-names
-b0+1089 2 -39 44 -39 100 vs.analyzer/vs-bound-has?
-b0+1094 2 3 41 3 63 vs.analyzer/vs-join-names
 b0+1145 2 -2 13 -2 43 or
 b0+1146 2 2 3 3 69
 b0+1152 0 0 0 0 0

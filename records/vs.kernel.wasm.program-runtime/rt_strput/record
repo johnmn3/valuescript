@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_strput
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5525b29da4175fcaf1cb791eeef6dd99e64a77221b21e7a15cc833a961e96d8e 138
-module kbody k1.body sha256:c8b660b050ac9a7ea58c5356cf0b5a66e7448e89df8d900bbee8bfa82f367f96 24 mode=k1
+module kbody k1.body sha256:3e216f7aad3a8b1dd499a37e24f2e50b9af52c2180fa3c7b51e391746a5e17bc 24 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:__vs-rt-strput"
 layout kernel

@@ -2,6 +2,7 @@
 =
 >
 >=
+not
 vs.jit-wasm/-vcount
 vs.jit-wasm/-wcoff
 vs.jit-wasm/call-arg
@@ -14,5 +15,6 @@ vs.jit-wasm/w5-arr-local?
 vs.jit-wasm/w5-f3j?
 vs.jit-wasm/w5-floor-row
 vs.jit-wasm/w5-sc-depth
+vs.jit-wasm/w5-sc-lazy?
 vs.macros/and-core
 vs.macros/defn-core

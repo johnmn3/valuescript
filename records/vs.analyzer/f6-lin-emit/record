@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/f6-lin-emit
+source src/vs/analyzer.vs
+span sha256:ab24624e5791bee47d362725d75c754db2dfd55148ec8385dfd2210236693655 718
+module fn fn.wasm sha256:055b359c8fc6355a599a8b4942a4e6951f1554384d649113b4fd1469b670b817 1342 kind=1
+leaf fn 0 "i--vs-lin"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "c--vs-lin"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/f6-direct-walk"
+leaf fn 5 "let"
+leaf fn 6 "vs.analyzer/accumulator-4"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "if"
+leaf fn 9 "prog-h-lin-asis?"
+leaf fn 10 "vs.core"
+leaf fn 11 "vs.analyzer/accumulator-2"
+leaf fn 12 "vs.analyzer/make-list"
+leaf fn 13 "prog-h-lin-seal"
+leaf fn 14 "vs.analyzer/accumulator-3"
+inline vs.analyzer/f6-direct-core
+inline vs.analyzer/f6-direct-l2
+inline vs.analyzer/f6-direct-l3
+inline vs.analyzer/f6-direct-l4
+inline vs.analyzer/f6-direct-sym
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

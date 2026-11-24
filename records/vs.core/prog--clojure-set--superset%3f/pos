@@ -4,6 +4,8 @@ b0+11 2 -3 7 -3 61
 b0+97 2 2 11 2 35 vs.core/prog-h-cset-count
 b0+327 2 2 7 2 61
 b0+357 2 -3 36 -3 60 vs.core/prog-h-cset-count
+b0+507 2 -5 98 -5 113
+b0+532 2 -3 36 -3 60 vs.core/prog-h-cset-count
 b0+673 2 2 7 2 61
 b0+704 2 2 3 5 11
 b0+706 2 3 14 3 30

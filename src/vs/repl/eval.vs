@@ -223,11 +223,14 @@
    namespace table holds the name (a compiled def — MEASURED before (build17): cohost.shim/Symbol-intern, listed as a
    value def, read the registry row, which a compiled def never writes: \"nil cannot be called as a function\"), else
    the registry row (a var interned at run time; nil before its def has run — never a fn value minted from its name,
-   which would trap when called)"
+   which would trap when called). A def's root is read through vs.core/prog-h-var-get-forced: a root the analyzer
+   deferred (a top-level slurp's text, its split-lines, a flat map) is materialised and stored back at this read, as
+   Clojure's var holds it (RUNTIME UNDEFER, CP13 — forced here, at the read, instead of by core's hook sweeping every
+   var on every eval: 95 ms an eval in the cohost boot program, MEASURED 2026-11-23)"
   [qn]
   (if (= :fn (get @program-vars qn))
     (vs.core/rt-var-get (vs.core/rt-var-of-fn qn))
-    (let [pv (program-var qn)] (if (nil? pv) (vs.core/rt-var-find qn) (vs.core/rt-var-get pv)))))
+    (let [pv (program-var qn)] (if (nil? pv) (vs.core/rt-var-find qn) (vs.core/prog-h-var-get-forced pv)))))
 
 (defn- lookup-key
   "where a namespace-qualified name lives: [:g key] a REPL var, [:v value key] a runtime function, [:p key] a compiled
@@ -542,7 +545,7 @@
                              (fn [_] (if @mirror-defs?
                                        (let [v (vs.core/rt-var-find k)]
                                          (if (vs.core/rt-nil? v)
-                                           (let [pv (program-var k)] (if (nil? pv) (get @globals k) (vs.core/rt-var-get pv)))
+                                           (let [pv (program-var k)] (if (nil? pv) (get @globals k) (vs.core/prog-h-var-get-forced pv)))
                                            v))
                                        (get @globals k))))
           (= :p (nth r 0)) (let [k (nth r 1)] (fn [_] (program-value k)))  ;; the program's var: its current value

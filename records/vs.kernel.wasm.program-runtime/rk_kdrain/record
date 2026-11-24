@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_kdrain
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:9eeadff041a19ed4a3f6023fab79ee432a0ad24d1f8da64a165270d33cf9dc03 109
-module kbody k1.body sha256:775c1e6f4e0998a61a35f5f2f325722f826cf81011f1b3de45cd15a41c02606c 13 mode=k1
+module kbody k1.body sha256:65bf86b8c5fed0e970d6ed75618d0f5c5e99a373a94a6dfc644d3d25c03bbef4 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-drain"
 layout kernel

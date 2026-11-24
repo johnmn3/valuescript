@@ -2,52 +2,40 @@ vs-record 1
 name vs.wasm.backend/d-emit-self-call
 source src/vs/wasm/backend.vs
 span sha256:41f3a559667bbefa865de0f56177d3825799d297b4869abe9dd9e94b4ce1b1dd 880
-module fn fn.wasm sha256:de5c7548dc65f6ce97998c8e3b168e90825966685cbe3a5e7ff4f03780afb099 1523 kind=1
-module clo-41a1ec261bed3178 clo-41a1ec261bed3178.wasm sha256:b50377f9d3a0c61949053366c4ff9691c9333bba8d18c942490ad42c1edb69d3 811 kind=1 cid=clo-41a1ec261bed3178 capc=3 argc=1
+module fn fn.wasm sha256:63b060a1d58c32b24b1b911d84367b874f1bba417aac56ca62dd91e52d113c99 1125 kind=1
+module clo-41a1ec261bed3178 clo-41a1ec261bed3178.wasm sha256:5b3371ff0e05355e42b85196f0bce35a287c0d26f3595a60ef03eb30d644cafb 768 kind=1 cid=clo-41a1ec261bed3178 capc=3 argc=1
 module clo-40c3db0cdd75797b clo-40c3db0cdd75797b.wasm sha256:70678c043afa85622f9123386807445a224aa8807b42eb4cfc93aead9478ed35 315 kind=1 cid=clo-40c3db0cdd75797b capc=0 argc=1
-module clo-cbcbf9c36cdd6207 clo-cbcbf9c36cdd6207.wasm sha256:76e2245c52594b1c55a14fd4f3cb9f05b2893b6f26f410162c82804d0c8c9ce3 792 kind=1 cid=clo-cbcbf9c36cdd6207 capc=3 argc=1
+module clo-cbcbf9c36cdd6207 clo-cbcbf9c36cdd6207.wasm sha256:dee1d3411fccc8fb5f2aaf90e7805823508978e486805ba13e8120b59d1d282b 749 kind=1 cid=clo-cbcbf9c36cdd6207 capc=3 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "fn"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "values-equal"
-leaf fn 4 "slot"
-leaf fn 5 "vs.jit-wasm/w5-env-get"
-leaf fn 6 "args"
-leaf fn 7 "vs.jit-wasm/ir-count"
-leaf fn 8 "vs.jit-wasm/multi-maxarity"
-leaf fn 9 "vs.jit-wasm/self-funcidx"
-leaf fn 10 "vs.compiler-utils/dsl-list1"
-leaf fn 11 "clo-41a1ec261bed3178"
-leaf fn 12 "vs.compiler-utils/form-range"
-leaf fn 13 "vs.compiler-utils/form-concat"
-leaf fn 14 "clo-40c3db0cdd75797b"
-leaf fn 15 "vs.compiler-utils/form-range-from"
-leaf fn 16 "vs.wasm.backend/callee"
-leaf fn 17 "vs.compiler-utils/dsl-list*"
-leaf fn 18 "vs.wasm.backend/host-type"
-leaf fn 19 "lookup-value"
-leaf fn 20 "vs.compiler-utils/pair"
-leaf fn 21 "clo-cbcbf9c36cdd6207"
-leaf clo-41a1ec261bed3178 0 "args"
-leaf clo-41a1ec261bed3178 1 "vs.jit-wasm/ir-get"
-leaf clo-41a1ec261bed3178 2 "vs.wasm.backend/host-type"
-leaf clo-41a1ec261bed3178 3 "lookup-value"
-leaf clo-41a1ec261bed3178 4 "vs.jit-wasm/w5-rung-type?"
-leaf clo-41a1ec261bed3178 5 "vs.wasm.backend/d-emit-rung"
-leaf clo-41a1ec261bed3178 6 "vs.compiler-utils/pair"
-leaf clo-41a1ec261bed3178 7 "vs.wasm.backend/d-emit-as-boxed"
-leaf clo-41a1ec261bed3178 8 "vs.compiler-utils/pair-form"
-leaf clo-cbcbf9c36cdd6207 0 "args"
-leaf clo-cbcbf9c36cdd6207 1 "vs.jit-wasm/ir-get"
-leaf clo-cbcbf9c36cdd6207 2 "vs.jit-wasm/w5-env-get"
-leaf clo-cbcbf9c36cdd6207 3 "vs.jit-wasm/w5-rung-type?"
-leaf clo-cbcbf9c36cdd6207 4 "vs.wasm.backend/d-emit-rung"
-leaf clo-cbcbf9c36cdd6207 5 "vs.compiler-utils/pair"
-leaf clo-cbcbf9c36cdd6207 6 "vs.wasm.backend/d-emit-as-boxed"
-leaf clo-cbcbf9c36cdd6207 7 "vs.compiler-utils/pair-form"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/call-self-slot
-inline vs.jit-wasm/ir-call-argc
+leaf fn 1 "vs.jit-wasm/call-self-slot"
+leaf fn 2 "vs.jit-wasm/w5-env-get"
+leaf fn 3 "vs.jit-wasm/multi-maxarity"
+leaf fn 4 "vs.jit-wasm/self-funcidx"
+leaf fn 5 "vs.compiler-utils/dsl-list1"
+leaf fn 6 "clo-41a1ec261bed3178"
+leaf fn 7 "vs.compiler-utils/form-range"
+leaf fn 8 "vs.compiler-utils/form-concat"
+leaf fn 9 "clo-40c3db0cdd75797b"
+leaf fn 10 "vs.compiler-utils/form-range-from"
+leaf fn 11 "vs.wasm.backend/callee"
+leaf fn 12 "vs.compiler-utils/dsl-list*"
+leaf fn 13 "vs.wasm.backend/host-type"
+leaf fn 14 "lookup-value"
+leaf fn 15 "vs.compiler-utils/pair"
+leaf fn 16 "clo-cbcbf9c36cdd6207"
+leaf clo-41a1ec261bed3178 0 "vs.wasm.backend/host-type"
+leaf clo-41a1ec261bed3178 1 "lookup-value"
+leaf clo-41a1ec261bed3178 2 "vs.jit-wasm/w5-rung-type?"
+leaf clo-41a1ec261bed3178 3 "vs.wasm.backend/d-emit-rung"
+leaf clo-41a1ec261bed3178 4 "vs.compiler-utils/pair"
+leaf clo-41a1ec261bed3178 5 "vs.wasm.backend/d-emit-as-boxed"
+leaf clo-41a1ec261bed3178 6 "vs.compiler-utils/pair-form"
+leaf clo-cbcbf9c36cdd6207 0 "vs.jit-wasm/w5-env-get"
+leaf clo-cbcbf9c36cdd6207 1 "vs.jit-wasm/w5-rung-type?"
+leaf clo-cbcbf9c36cdd6207 2 "vs.wasm.backend/d-emit-rung"
+leaf clo-cbcbf9c36cdd6207 3 "vs.compiler-utils/pair"
+leaf clo-cbcbf9c36cdd6207 4 "vs.wasm.backend/d-emit-as-boxed"
+leaf clo-cbcbf9c36cdd6207 5 "vs.compiler-utils/pair-form"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as

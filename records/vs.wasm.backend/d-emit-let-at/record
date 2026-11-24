@@ -1,0 +1,62 @@
+vs-record 1
+name vs.wasm.backend/d-emit-let-at
+source src/vs/wasm/backend.vs
+span sha256:7d0abaee8b19c344a21aaa8d42f8ed6d7d7f99a7979e340108f41c4932e7956a 2269
+module fn fn.wasm sha256:deadc53d487d21929f222bb8c4c4c9bb90d4b6e1b1613d9011c00d60afb3c453 4170 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/nbinds"
+leaf fn 2 "vs.jit-wasm/w5-sc-open?"
+leaf fn 3 "vs.jit-wasm/w5-sc-depth"
+leaf fn 4 "vs.jit-wasm/w5-sc-base"
+leaf fn 5 "vs.jit-wasm/w5-sc-open-env-for"
+leaf fn 6 "vs.wasm.backend/d-sc-open"
+leaf fn 7 "vs.compiler-utils/dsl-list1"
+leaf fn 8 "vs.compiler-utils/dsl-list0"
+leaf fn 9 "vs.jit-wasm/-vempty"
+leaf fn 10 "vs.jit-wasm/ir-bind-slot"
+leaf fn 11 "vs.jit-wasm/bind-init"
+leaf fn 12 "vs.jit-wasm/w5-binding-mt"
+leaf fn 13 "vs.jit-wasm/w5-hold-slot?"
+leaf fn 14 "vs.jit-wasm/w5-hold-scalar-node?"
+leaf fn 15 "vs.jit-wasm/w5-rung-type?"
+leaf fn 16 "vs.wasm.backend/d-emit-rung"
+leaf fn 17 "vs.compiler-utils/pair"
+leaf fn 18 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 19 "vs.compiler-utils/pair-form"
+leaf fn 20 "vs.jit-wasm/w5-hold-fi"
+leaf fn 21 "vs.wasm.backend/callee"
+leaf fn 22 "vs.compiler-utils/dsl-list*"
+leaf fn 23 "vs.jit-wasm/w5-env-put"
+leaf fn 24 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 25 "values-equal"
+leaf fn 26 "greater-than"
+leaf fn 27 "vs.jit-wasm/w5-boolmark"
+leaf fn 28 "vs.jit-wasm/w5-nummark-env"
+leaf fn 29 "vs.jit-wasm/w5-typekey-call?"
+leaf fn 30 "vs.jit-wasm/w5-typekey-marker"
+leaf fn 31 "\x01wasm\x00set!"
+leaf fn 32 "vs.jit-wasm/windex"
+leaf fn 33 "l"
+leaf fn 34 "str"
+leaf fn 35 "vs.reader-host/sym"
+leaf fn 36 "vs.compiler-utils/dsl-list3"
+leaf fn 37 "vs.compiler-utils/form-conj"
+leaf fn 38 "vs.jit-wasm/-vconj"
+leaf fn 39 "vs.wasm.backend/d-emit-stmt"
+leaf fn 40 "vs.wasm.backend/d-rel-neutral"
+leaf fn 41 "\x01wasm\x00drop"
+leaf fn 42 "vs.jit-wasm/w5-sc-fi-close"
+leaf fn 43 "vs.compiler-utils/dsl-list2"
+leaf fn 44 "identity"
+leaf fn 45 "\x01wasm\x00do"
+leaf fn 46 "vs.wasm.backend/d-emit-typed"
+leaf fn 47 "vs.compiler-utils/pair-mt"
+leaf fn 48 "vs.wasm.backend/d-rel-all"
+leaf fn 49 "vs.wasm.backend/d-sc-close-all"
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-emit-as
+inline vs.wasm.backend/d-hold-form
+inline vs.wasm.backend/d-sc-close-neutral-all
+inline vs.wasm.backend/lsym
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

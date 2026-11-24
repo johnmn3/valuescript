@@ -1,0 +1,12 @@
+vs-record 1
+name vs.wasm.backend/d-raw-box
+source src/vs/wasm/backend.vs
+span sha256:69f21253760e3732106c6f7d622c857a267ab08b55bad50a0916dd6274d918b3 207
+module fn fn.wasm sha256:8d453e52d7a0fc628c68579e217667cf0bf395cdbfb47f30e1eacc6ba5b9e0a5 580 kind=1
+leaf fn 0 "vs.jit-wasm/w5-rung-type?"
+leaf fn 1 "vs.wasm.backend/d-box-local"
+leaf fn 2 "vs.wasm.backend/host-type"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.wasm.backend/d-coerce"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

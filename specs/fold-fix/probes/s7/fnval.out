@@ -1,0 +1,29 @@
+load 1.03 08:46 AM ET
+round 0
+read + as value      B/op 256 ns/op 2188 allocs [0 0 0 1 40005 20009 0 4 0 0 0 0 0 0 0 0]
+read user defn       B/op 897 ns/op 6577 allocs [0 0 0 80059 80183 80050 0 15 2 0 2 0 2 0 0 0]
+read def'd var       B/op 1 ns/op 477 allocs [0 0 0 38 124 46 0 11 1 0 0 0 1 0 0 0]
+call f=+ (f s 1)     B/op 26 ns/op 1102 allocs [0 0 0 15936 131 33 0 11 1 0 0 0 1 0 0 0]
+inline (+ s 1)       B/op 1 ns/op 36 allocs [0 0 0 36 128 32 0 11 1 0 0 0 1 0 0 0]
+swap! a + 1          B/op 673 ns/op 8954 allocs [0 0 0 20035 160131 20032 0 11 1 0 0 0 1 0 0 0]
+swap! a plus2 1      B/op 1313 ns/op 15765 allocs [0 0 0 100037 200123 80042 0 11 1 0 0 0 1 0 0 0]
+swap! a plus-var 1   B/op 417 ns/op 13209 allocs [0 0 0 20037 120121 48 0 11 1 0 0 0 1 0 0 0]
+swap! a inc          B/op 673 ns/op 13205 allocs [0 0 0 20037 160126 20040 0 11 1 0 0 0 1 0 0 0]
+swap! a (fn ..)      B/op 481 ns/op 7891 allocs [0 0 0 20037 140122 43 0 11 1 0 0 0 1 0 0 0]
+reset! a i           B/op 481 ns/op 8034 allocs [0 0 0 20037 140126 39 0 11 1 0 0 0 1 0 0 0]
+round 1
+read + as value      B/op 256 ns/op 3317 allocs [0 0 0 1 40003 20008 0 4 0 0 0 0 0 0 0 0]
+read user defn       B/op 897 ns/op 9795 allocs [0 0 0 80037 80127 80034 0 11 1 0 0 0 1 0 0 0]
+read def'd var       B/op 1 ns/op 818 allocs [0 0 0 37 122 45 0 11 1 0 0 0 1 0 0 0]
+call f=+ (f s 1)     B/op 1 ns/op 762 allocs [0 0 0 35 131 33 0 11 1 0 0 0 1 0 0 0]
+inline (+ s 1)       B/op 1 ns/op 63 allocs [0 0 0 35 129 31 0 11 1 0 0 0 1 0 0 0]
+swap! a + 1          B/op 673 ns/op 9839 allocs [0 0 0 20035 160131 20032 0 11 1 0 0 0 1 0 0 0]
+swap! a plus2 1      B/op 1313 ns/op 7705 allocs [0 0 0 100037 200123 80042 0 11 1 0 0 0 1 0 0 0]
+swap! a plus-var 1   B/op 417 ns/op 9891 allocs [0 0 0 20037 120121 48 0 11 1 0 0 0 1 0 0 0]
+swap! a inc          B/op 673 ns/op 11386 allocs [0 0 0 20037 160126 20039 0 11 1 0 0 0 1 0 0 0]
+swap! a (fn ..)      B/op 481 ns/op 8030 allocs [0 0 0 20037 140122 43 0 11 1 0 0 0 1 0 0 0]
+reset! a i           B/op 481 ns/op 8247 allocs [0 0 0 20037 140126 39 0 11 1 0 0 0 1 0 0 0]
+
+real	0m20.812s
+user	0m24.130s
+sys	0m2.630s

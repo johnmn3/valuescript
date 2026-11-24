@@ -1,0 +1,13 @@
++
+<
+>
+nil?
+not
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.form-runtime/formCount
+vs.form-runtime/isVector
+vs.macros/-fnth
+vs.macros/-val-eq
+vs.macros/defn-core

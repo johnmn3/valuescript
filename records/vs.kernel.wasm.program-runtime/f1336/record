@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/f1336
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f0e084631d563e0dcfc500349ed2164fef37ce9987d8dd326af9f064cbc3a62a 72
-module kbody k1.body sha256:652d58eed01facc0243b0a1edc2a5c2dd2188237a26b2c06ebbfd0ee60bcbabd 5 mode=k1
+module kbody k1.body sha256:d5a15f4b41a895c5da9e301af2fcd90f4066e0c2992602d42988218191e5afd0 5 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-nano-time"
 layout kernel
