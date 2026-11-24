@@ -1,11 +1,142 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-24, 11:00 AM ET (the native front's remainder: the sections below, newest first); before it,
+Last updated 2026-11-24, 3:00 PM ET (the session image linked natively: the section below); before it, 11:00 AM ET (the
+native front's remainder),
 5:05 AM ET (C4's last gap: a new record on the interpreter tier), 4:30 AM ET (C4: THE SESSION on the native embedder), 3:58 AM ET (THE LIBRARY STREAM in vs.main), 1:26 AM ET (group 5
 re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## The session image linked natively: change list (rule 22), written before the probe build (11:26 AM ET, 2026-11-24)
+
+Branch `native-seslink` (from `7de190a6ca`). The operator's ruling: the native front links THE SESSION's dev image
+itself, no bash or Python on the path. Every change the probe build must carry, frozen here:
+
+1. `src/vs/wasm/encode.vs` (corpus): `wasm/global-set` (the value at the global's type, then `0x24 <globalidx>`; a
+   statement, in `no-fall-through?` as transpile.vs's `no-fall-through-ops` has it) and `wasm/atomic-rmw-sub`
+   (`0xfe 0x25` i32 / `0xfe 0x26` i64 at natural alignment, then the offset; typed in `ftype` beside add and cas).
+   Its records harvested through THE SESSION (`session-start.py harvest`, procedure.md §1 step 5).
+2. The probe pair: `records.py linkstream` + one `byform-link` (`:direct`) over that records tree, with
+   `/home/user/w/kleg/{kernel,runtime}.wasm` swapped in for the link only and the shipped pair's restored after.
+3. Over the probe builder: `toolchain/kernel-encode.vs` compiled, `kernel-census` over `mesh.vs` (K1), held to wabt by
+   `kernel-encode-parity` (dsl-emit + wat2wasm 1.0.39), then `records/vs.kernel.wasm.mesh` by `kernel-records`;
+   `records.py check` read after.
+4. `toolchain/serving-table.py` ported into `.vs` (`vs.toolchain.serving`, beside records/served), held byte for byte to
+   C4's `serving.tsv`.
+5. vs.main's session-image fallback: the `:redef` dev image linked in-process from the records tree when none is given,
+   cached at the bash front's place (`<cache>/vs-hosts/dev-image/<artifact sha16>-<records id16>/`).
+
+**Unit 1, measured** (one heavy job at a time, private `XDG_CACHE_HOME` / `VS_AOT_CACHE`, load 8–13 on 4 shared cores):
+
+| step                                                                                   | result                                                                                                            | when (ET)            |
+| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------- |
+| `session-start.py harvest src/vs/wasm/encode.vs` (shipped builder a1e26109)            | 110 s · 3 records changed (`no-fall-through?`, `ftype`, `enc-form!`), the rest span moves · check **stale 0**     | 11:27:14–11:29:04 AM |
+| probe pair: `records.py linkstream` + `byform-link` (`:direct`, kleg kernel cc4bbbed)  | rc 0, **987 s** (template 345 s, pairlink 177 s) · `byform VALID 17965396 B sha 03c9f59e414cb1e0` · CLEAN · CLEAN | 11:30:24–11:46:51 AM |
+| shipped `kernel.wasm` / `runtime.wasm` restored after the link                         | ad3b0e7f423d5238 / cba89232d69736b6 (`git status` clean)                                                          | 11:46:51 AM          |
+| `kernel-encode.vs` compiled by the probe builder                                       | 21 s, `2d08d7393c195e90`                                                                                          | 11:47:16 AM          |
+| `kernel-census mesh.vs k1` (3 jobs)                                                    | 130 s · defns 81 · **written 81 · refused 0** · failed 0 (before: 76 written, 5 refused)                          | 11:47:16–11:49:26 AM |
+| `kernel-encode-parity` against dsl-emit + `wat2wasm` 1.0.39                            | **81/81 equal** · 0 refused · 0 differ; the wabt module 4,826 B, byte-equal to C4's `wat/mesh.wasm`               | 11:49:29 AM          |
+| `kernel-records … vs.kernel.wasm.mesh` (minter: the probe builder's sha256)            | 81 defns + context (82 records)                                                                                   | 11:49:29 AM          |
+| `records.py check records`                                                             | **stale 0 · doubled 0**; kernel-port records 3,691 (minter 03c9f59e414cb1e0: 82)                                  | 11:49:51 AM          |
+| `kernel-assemble k1 records:records/vs.kernel.wasm.mesh` (bake-cut's leg for the port) | 4,826 B, 82 functions, K1 — **byte-equal to wabt's module and to C4's**                                           | 11:49:51 AM          |
+
+What the landing re-mints of this: the 82 `vs.kernel.wasm.mesh` records (their `minter` is the probe builder, a pair
+that never ships — `kernel-records` again over the landed builder) and `vs.wasm.encode`'s three changed records with
+the corpus (minted by the shipped builder a1e26109, the tree's builder of record). Nothing else reads stale. With the
+records in the tree, bake-cut's loop takes `kernel-assemble` for mesh too, so no port of the template comes from WAT
+text any more. Not traced: this probe's template is 1,875,909 B where C4's was 1,875,908 B over the pre-harvest records.
+
+**Unit 2, measured:** `toolchain/serving-table.py` is now `vs.toolchain.serving` (`src/vs/toolchain/serving.vs`, beside
+records and served; the tool `toolchain/serving-table.vs`, serving-table.py's arguments and stdout). It reads bytes where
+the Python reads UTF-8 text; the two agree while the syntax the scan keys on is ASCII (its docstring names the three
+places they could differ). The Python stays: bake-cut still calls it.
+
+| run (the shipped pair; wasmtime 45.0.1)                                  | result                                                                | when (ET)            |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------- | -------------------- |
+| `vs compile toolchain/serving-table.vs`                                  | 173 s                                                                 | 11:52:11–11:55:04 AM |
+| `serving-table <C4's worktree> <out>` (C4's records, names, eve closure) | 52 s · `SERVING-TABLE: 229 rows` · **byte-equal to C4's serving.tsv** | 11:55:56 AM          |
+| `serving-table <this tree> <out>` against `serving-table.py <this tree>` | 29 s · 229 rows · **table and stdout byte-equal**                     | 11:56:25 AM          |
+
+**Unit 3, the change:** `vs.main.seslink` (`src/vs/main/seslink.vs`) is the bash's `macro_image_link` — linkstream plus
+byform-link under `:redef`, and the template bake-cut builds — with no bash or Python on the path; vs.main.build's
+`compile-session` calls it (`session-image-link!`) when `session-image` finds no image, and caches the result where the
+bash's link puts it (`<cache>/vs-hosts/dev-image/<artifact sha16>-<records id16>/byform.{wasm,symtab,names}`). The
+steps, tools, arguments and verdicts are byform-link's and bake-cut's in their order. What was Python or bash: the
+stream (`vs.toolchain.records/linkstream`, in-process), the serving table (`vs.toolchain.serving/table`, in-process), the
+seals (`vs.toolchain.seal` over the module's own `symtab -` image), the sha256 tool (the front's `file-sha`), `wasmtime
+compile` (the image's native build), cp / mv / rm (the WASI arms). Every kernel port, mesh included, comes from its
+records through `kernel-assemble.vs` (a port with none stops the link, named). The toolchain programs (wat-port.vs
+`generated`, kernel-assemble.vs, bake.vs `assemble`, dropdel.vs, the template's own `pairlink` and `symtab -`,
+unresolved.vs) are compiled by the front's `vs-tool` (`vs-tool-src` for wat-port.vs, which lives under the kernel) and
+run on the native engine. The one host program besides the engine: `ln -sfn ../.. .work/dev-image/vs`, the layout
+dropdel reads (`<repo>/vs/.dropdel-declared` and the corpus); the runtime has no symlink arm. A failed link exits 3 as
+the bash's does. `test/vs/main_test.vs` (`the-session-image-link`) pins the preflight and the serving table's two
+readers (`fn-type`, `file-sigs`, their expected values the Python's own answers on the same bytes).
+
+**Unit 3, measured** (`aot/out/vs compile twomac.vs -o …`: two defmacros, `twice` and `unless`, used at top level;
+no `VS_CLI_SESSION_IMAGE`, an empty `<cache>/vs-hosts/dev-image`, `VS_COMPILE_CACHE=0`, private caches; the kleg kernel
+leg swapped in for the runs, since the committed `kernel.wasm` ad3b0e7f predates `hm_cur_init`, which program_runtime's
+records import — the bash's link needs the same leg — and the shipped one restored after each; load 11–21 on 4 cores
+shared with other agents' builds):
+
+| step                                                                         | result                                                                                                                                                       | when (ET)            |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- |
+| `aot/build` (C launcher, loader, embedder, interpreter)                      | 24 s                                                                                                                                                         | 11:57:12–11:57:36 AM |
+| the front rebuilt from these sources (`vs --help`)                           | 2,815 s — the builder's own native build inside it (982 C files), then the front's compile and its native build                                              | 11:57:36–12:44:31 PM |
+| run 1: the link's stream, in-process                                         | 142 s · **byte-equal to records.py linkstream's** (7,525 modules, all.rec)                                                                                   | 12:44:46–12:47:08 PM |
+| run 1: the template (every tool compiled and natively built cold)            | 1,316 s · **276a6aab6ac3b6ce, byte-equal to the bash probe's template**, its `.names` and its in-process seal byte-equal too                                 | to 1:09 PM           |
+| run 1: the serving table, in-process                                         | 23 s · byte-equal to serving-table.py's                                                                                                                      |                      |
+| run 1: pairlink `:redef` (native)                                            | rc 0, 175 s, `L 18433143 16601 5 9077`                                                                                                                       |                      |
+| run 1: the image's native build (for its `symtab -`)                         | **failed: the disk** — `error writing to /tmp/cchM6P0Q.s: No space left on device` (the volume at 100 %, 3.7 MB free). Not a product defect                  | 1:27:22 PM           |
+| run 2 (my finished-build C dirs and probe scratch freed): **the first link** | **2,104 s** (its own clock) · `byform VALID: 18433143 B sha 8b219f0337910ae1` · dropdel `--verify` 22,656 of 22,656 reachable · arm check rc 0               | from 1:28:52 PM      |
+| … of which                                                                   | stream 192 s · template 79 s (tools warm) · pairlink 200 s · the image's native build (1,121 C files) and its `symtab -` ~1,150 s · the rest the tools' runs |                      |
+| run 2: THE SESSION's compile over it (vs-embed-native) and the program link  | rc 0, the whole compile **2,209 s** · `twomac.out.wasm` 1,560,529 B · `vs-session-renumber: 14 records renumbered (base 0)`                                  | 1:28:52–2:05:41 PM   |
+
+**The bar, against `bin/vs`** (its own cache, `XDG_CACHE_HOME` empty of images; the same program, the same kernel leg):
+
+| step                                                                                                | result                                                                                                                                                                                          | when (ET)          |
+| --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| bash run 1: `bin/vs compile` links its own image (`records.py linkstream` + `byform-link` `:redef`) | **stopped by its price guard** at 1,048 s (2× `link-redef`): its template 878 s, its tools compiled cold — this harness's `VS_COMPILE_CACHE=0` reached bake-cut's own `vs compile`s; load 17–20 | 2:05:58–2:23:53 PM |
+| the bash cache warmed (bake-cut's three compiles, the link's four tools), the leak removed          | 451 s                                                                                                                                                                                           | 2:25:14–2:32:45 PM |
+| bash run 2                                                                                          | **stopped by its price guard** again (1,066 s): template 497 s, pairlink 350 s at load 18–20, killed in the seal's VS sha256 of the image                                                       | 2:33:11–2:50:57 PM |
+| bash run 2's pairlink output against the native link's image                                        | **`all.wasm` byte-equal to the native `byform.wasm` (8b219f0337910ae1), its `.names` too**                                                                                                      | 2:49 PM            |
+| its last two steps run as byform-link runs them (`all.wasm symtab -`, the symtab tool's `seal`)     | 139 s · **`all.symtab` byte-equal to the native link's in-process seal**; the three placed in the bash's cache, where its link would put them                                                   | 2:51:19–2:53:38 PM |
+| `bin/vs compile twomac.vs -o …` over it (vs-embed)                                                  | rc 0, 150 s                                                                                                                                                                                     | 2:53:38–2:56:08 PM |
+| **the two modules**                                                                                 | **byte-identical**: 1,560,529 B, sha 8eaa6a1962f4f0b9, `.names` identical, the session's stderr rows equal; the module prints `42`, `two macros`                                                | 2:56 PM            |
+
+So the bar holds on the bytes: the native front's own link makes the image the bash's link makes (byte for byte,
+through pairlink and the seal), and the module compiled over it is bin/vs's. What the bash run did not finish on this
+box is its own price guard's, at a load the ledger's `link-redef` row (524 s) was not measured under; its image was
+already made. **The first link, natively: 2,104 s** at load 18–21, of which the image's native build (~1,150 s) is the
+object THE SESSION loads anyway; with the tools already built and compiled (run 2) the template is 79 s.
+
+**The change's own test, not green here:** `bin/vs test main_test` (2:56:59–3:08:15 PM ET) **WALLED** at its 600 s compile
+bound, `VS-TEST: files=1 pass=0 fail=0 walled=1`, at load 20–31 (the file's header measured its compile at 133–185 s at
+load 6–11). Not re-run at the same load (rule 7). A program with the test's serving assertions was stopped at the
+wind-down before it printed.
+
+**Handoff (wind-down, 3:12 PM ET), the remaining steps:**
+
+1. `vs test main_test` on a quieter box: `the-session-image-link` (the preflight, `ports`, `fn-type`, `file-sigs`;
+   expected values the Python's own) and the file's other deftests.
+2. The `vs-tool-src` names fix runs at the front's next rebuild (any `aot/out/vs` launch rebuilds it: its sources
+   changed); check that a tool's first run then hits vs-aot's cache (one `--build` per tool, not two).
+3. A bash `macro_image_link` end to end on a box where its price guard holds (`link-redef` 524 s): both runs here
+   stopped at 1,048 s (2x the row) at load 17–20; the image they made up to the stop is byte-equal to the native one.
+4. CP19 (the landing) carries this branch's corpus change: `vs.wasm.encode`'s two ops, its three changed records, and
+   the 82 `vs.kernel.wasm.mesh` records re-minted by `kernel-records` over the landed builder (their minter now is
+   the probe builder 03c9f59e414cb1e0). The committed `kernel.wasm` (ad3b0e7f) predates `hm_cur_init`; until the
+   landing's kernel rebuild, every link of these records (bash or native) needs the kleg leg (cc4bbbed) swapped in.
+5. `toolchain/serving-table.py` stays while bake-cut calls it; bake-cut's call can move to `serving-table.vs`.
+
+**A defect found and fixed at the producer** (`vs-tool-src`, src/vs/main/build.vs): a tool's compile validated it
+with its `.names` beside it — vs-aot keys such a module on both (`names:<sha256>`) — and the tool cache then dropped
+the names, so its first run built the whole module again, unnamed. MEASURED in run 1 (the `vs-aot --build` processes, watched): wat-port.wasm,
+kernel-assemble.wasm, bake.wasm and dropdel.wasm each natively built twice (bake: 12:59–1:02 PM as `bake-<key>.<n>.wasm`,
+then 1:03–1:06 PM as `bake-<key>.wasm`). The
+names now move with the module. Read from vs-aot's key code (vs-aot.c native_object); not yet run (the front's
+rebuild is the next launch's).
 
 ## ModC and the interpreter tier: multi-value — `multi` on every tier, aot/test/run 162 passed, 0 failed (10:29–10:31 AM ET, 2026-11-24)
 
@@ -145,6 +276,9 @@ core, the launcher, the lib_chain sources). eve's network itself stays bb (eve's
 ported here; the A/B it would take is the endpoints' answers against launch.py's over one `bb net:local`.
 
 ## The session image when none is given: the link half is not finished in .vs — what is missing, measured (10:20–10:30 AM ET, 2026-11-24)
+
+**Closed 2026-11-24, 3:00 PM ET** by the section at the top ("The session image linked natively"): encode.vs's two ops,
+the mesh records, the serving table in .vs and vs.main.seslink — the front links the image itself.
 
 Branch `native-front` (from `6843e538c5`). With no `VS_CLI_SESSION_IMAGE` and no image in the box cache, vs.main's
 compile-session still exits 3 where the bash links one (`macro_image_link`: `records.py linkstream` +

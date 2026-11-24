@@ -18,7 +18,8 @@
 ;;
 ;; A source THE MACRO ROUTE sends to THE SESSION (it or a library spells a defmacro) compiles in THE SESSION on the
 ;; native embedder (vs-embed-native, `--exec-load abi`, over the box's `:redef` dev image: compile-session, BUILD-CUTOVER
-;; §5 C4); the image is found as the bash finds it, never linked here (the bash's link of an absent one is Python's).
+;; §5 C4); the image is found as the bash finds it, and an absent one is linked here once (vs.main.seslink: the bash's
+;; macro_image_link — byform-link's steps — with no bash or Python on the path).
 ;; Not served (named, exit 69): a program THE SERVED STREAM would serve (its chain reaches the vendored eve: the stream
 ;; is minted and joined by toolchain/served-stream, Python). THE LIBRARY STREAM is served and minted here, its bookkeeping
 ;; vs.toolchain.served's in-process (lib-mint, join: served-stream's verbs, byte-identical to the Python).
@@ -34,6 +35,7 @@
             [vs.main.fs :as fs]
             [vs.main.java :as j]
             [vs.main.read :as rd]
+            [vs.main.seslink :as seslink]
             [vs.toolchain.served :as served]))
 
 ;; ── the context and the answers ──────────────────────────────────────────────────────────────────────────────────────
@@ -871,27 +873,39 @@
                 files (cons (str (:vsroot ctx) "/src/vs/main.vs") (map (fn [nm] (str d "/" nm)) names))]
             (sha256-hex (str/join (map (fn [p] (sha-line ctx p)) files)))))))
 
+(defn vs-tool-src
+  "vs_tool over the program at `src` (a toolchain program, or another the toolchain compiles as one: the kernel's
+   wat-port.vs), compiled once into <cache>/vs-tools/<name>-<key>.wasm; its path, or nil (vs-tool)."
+  [ctx name src]
+  (if-not (c/file? ctx src)
+    (do (errln! ctx (str "vs: the tool " src " is absent")) nil)
+    (let [cache (str (cache-home ctx) "/vs-tools")
+          files (concat [src (artifact ctx) (core ctx)] (c/lib-chain ctx src))
+          key (.slice (sha256-hex (str "vs-main-tool-key-v1 " name "\n" (str/join (map (fn [f] (str (file-sha ctx f) "\n")) files)))) 0 16)
+          out (str cache "/" name "-" key ".wasm")]
+      (if (and (fs/size out) (pos? (fs/size out)))
+        out
+        (do (fs/mkdirs cache)
+            (let [tmp (str cache "/" name "-" key "." (fs/unique) ".wasm")
+                  r (compile-file (assoc-in ctx [:env "VS_SOURCEMAP"] "0") src {:out tmp :quiet true})]
+              ;; the names move with the module: vs-aot keys a module with <stem>.names beside it on both (its cache law,
+              ;; "names:<sha256>"), so the compile's validation built the named key, and a tool left without its names
+              ;; was built a second time, whole, unnamed, at its first run. MEASURED (2026-11-24, 12:47 PM–1:05 PM ET, the native
+              ;; session-image link, load 11–20): wat-port.wasm, kernel-assemble.wasm and bake.wasm each built twice
+              (if (and (= 0 (:exit r)) (fs/file? tmp))
+                (let [tn (str (.slice tmp 0 (- (.-length tmp) 5)) ".names")]
+                  (fs/rename tmp out)
+                  (when-not (and (fs/file? tn) (fs/rename tn (str (.slice out 0 (- (.-length out) 5)) ".names"))) (fs/unlink tn))
+                  out)
+                (do (err! ctx (:log r)) (errln! ctx (str "vs: the tool " src " did not compile")) nil))))))))
+
 (defn vs-tool
   "vs_tool: the toolchain program toolchain/<name>.vs compiled once into <cache>/vs-tools (the key: the program, its
    chain, the builder, the core — each by its SHA-256; not this front, as stream 5's 77dc9780e7 (D13) stopped keying
    the tool on the launcher's bytes), its own compile attaching no source map; its path.
    A tool that does not compile: its compile output on stderr, nil."
   [ctx name]
-  (let [src (str (:vsroot ctx) "/toolchain/" name ".vs")]
-    (if-not (c/file? ctx src)
-      (do (errln! ctx (str "vs: the tool " src " is absent")) nil)
-      (let [cache (str (cache-home ctx) "/vs-tools")
-            files (concat [src (artifact ctx) (core ctx)] (c/lib-chain ctx src))
-            key (.slice (sha256-hex (str "vs-main-tool-key-v1 " name "\n" (str/join (map (fn [f] (str (file-sha ctx f) "\n")) files)))) 0 16)
-            out (str cache "/" name "-" key ".wasm")]
-        (if (and (fs/size out) (pos? (fs/size out)))
-          out
-          (do (fs/mkdirs cache)
-              (let [tmp (str cache "/" name "-" key "." (fs/unique) ".wasm")
-                    r (compile-file (assoc-in ctx [:env "VS_SOURCEMAP"] "0") src {:out tmp :quiet true})]
-                (if (and (= 0 (:exit r)) (fs/file? tmp))
-                  (do (fs/rename tmp out) (fs/unlink (str (.slice tmp 0 (- (.-length tmp) 5)) ".names")) out)
-                  (do (err! ctx (:log r)) (errln! ctx (str "vs: the tool toolchain/" name ".vs did not compile")) nil)))))))))
+  (vs-tool-src ctx name (str (:vsroot ctx) "/toolchain/" name ".vs")))
 
 (defn attach-sourcemap
   "attach_begin + attach_end, in sequence: the source map's tool over the windows <lk>/r<i>/ and the linked
@@ -1207,14 +1221,26 @@
 (defn session-image
   "macro_image: the image THE SESSION of a compile runs in — VS_CLI_SESSION_IMAGE when set; else the one landed beside
    the pair, <pair dir>/valuescript-dev.wasm with its .symtab; else this box's (session-image-box)/byform.wasm with its
-   .symtab. nil when there is none. Not made here: the bash links an absent one once (records.py linkstream +
-   byform-link under :redef, Python and bash); the native front names it absent (compile-session, exit 3)."
+   .symtab. nil when there is none. Not made here: an absent one is linked once by session-image-link!."
   [ctx]
   (or (env ctx "VS_CLI_SESSION_IMAGE")
       (let [d (str (fs/dirname (artifact ctx)) "/valuescript-dev.wasm")]
         (when (and (fs/file? (path ctx d)) (fs/file? (path ctx (str (.slice d 0 (- (.-length d) 5)) ".symtab")))) d))
       (let [c (session-image-box ctx)]
         (when (and (fs/file? (str c "/byform.wasm")) (fs/file? (str c "/byform.symtab"))) (str c "/byform.wasm")))))
+
+(defn session-image-link!
+  "macro_image_link, natively: with no VS_CLI_SESSION_IMAGE and no image landed beside the pair or in this box's cache,
+   the `:redef` dev image linked from the records tree in-process (vs.main.seslink: byform-link's steps, no bash or
+   Python) into session-image-box, where the bash's link puts it; its path, or nil with the reason on stderr."
+  [ctx]
+  (seslink/link! {:run (fn [opts module args popts] (run-module ctx opts module args popts))
+                  :tool (fn [name src] (vs-tool-src ctx name src))
+                  :sha (fn [p] (file-sha ctx p))
+                  :valid (fn [m] (native-build! ctx m))
+                  :log (fn [s] (errln! ctx s))
+                  :now (:now ctx)}
+                 (:vsroot ctx) (session-image-box ctx)))
 
 (defn session-image-id
   "_session_image_id (scripts/mesh-fast): the session image's identity in a compile-cache key — image:<path>,
@@ -1353,10 +1379,11 @@
              (when-not (fs/copy-file pre (str ses "/vs-session-pre.vs")) (die (str "compile: cannot stage " pre) 1))
              "vs-session-pre.vs")
         img (or (session-image ctx)
+                (session-image-link! ctx)
                 (do (done)
                     (die (str "compile: no macro image for THE SESSION: a user macro needs a `:redef` link of the records tree"
                               " (VS_CLI_SESSION_IMAGE, or valuescript-dev.wasm beside the pair, or " (session-image-box ctx)
-                              "/byform.wasm); the native front does not link one") 3)))
+                              "/byform.wasm), and none was linked (see above)") 3)))
         _ (when-not (fs/file? (path ctx img)) (done) (die (str "VS_CLI_SESSION_IMAGE: no such image: " img) 3))
         eve (env ctx "VS_EVE_STREAM_USE")
         ib (when (and eve (fs/size (str eve "/eve.vsrb")) (pos? (fs/size (str eve "/eve.vsrb"))))
